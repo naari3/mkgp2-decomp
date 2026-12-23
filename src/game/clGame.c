@@ -17,6 +17,7 @@ C_REGION_BEGIN
 #include "game/speed_curves.h"
 #include "game/types/ItemBoxSpawnEntry.h"
 #include "game/types/CoinSpawn.h"
+#include "game/types/Vec3f.h"
 
 /* ==== per-course tables (0x80401118..0x8040E1C4) ==== */
 /* RaceScene_GetPerspFovyForCup (0x8009B9D0): per-cup far-plane table
@@ -140,66 +141,66 @@ extern CoinSpawn g_yiLandShortRevCoinsClass2[];
 extern CoinSpawn g_yiLandLongRevCoinsClass2[];
 extern CoinSpawn g_dnStadiumShortRevCoinsClass2[];
 extern CoinSpawn g_dnStadiumLongRevCoinsClass2[];
-extern void *g_mrHighwayFinishLine[];
-extern void *g_mrHighwayRevFinishLine[];
-extern void *g_mrHighwayStartPos[];
-extern void *g_mrHighwayRevStartPos[];
-extern void *g_dkJungleFinishLine[];
-extern void *g_dkJungleRevFinishLine[];
-extern void *g_dkJungleStartPos[];
-extern void *g_dkJungleRevStartPos[];
-extern void *g_wcDcityFinishLine[];
-extern void *g_wcDcityRevFinishLine[];
-extern void *g_wcDcityStartPos[];
-extern void *g_wcDcityRevStartPos[];
-extern void *g_pcLandShortFinishLine[];
-extern void *g_pcLandLongFinishLine[];
-extern void *g_pcLandShortRevFinishLine[];
-extern void *g_pcLandLongRevFinishLine[];
-extern void *g_pcLandShortStartPos[];
-extern void *g_pcLandLongStartPos[];
-extern void *g_pcLandShortRevStartPos[];
-extern void *g_pcLandLongRevStartPos[];
-extern void *g_kpCastleFinishLine[];
-extern void *g_kpCastleRevFinishLine[];
-extern void *g_kpCastleStartPos[];
-extern void *g_kpCastleRevStartPos[];
-extern void *g_rbRoadFinishLine[];
-extern void *g_rbRoadRevFinishLine[];
-extern void *g_rbRoadStartPos[];
-extern void *g_rbRoadRevStartPos[];
-extern void *g_yiLandFinishLine[];
-extern void *g_yiLandRevFinishLine[];
-extern void *g_yiLandStartPos[];
-extern void *g_yiLandRevStartPos[];
+extern float g_mrHighwayFinishLine[];
+extern float g_mrHighwayRevFinishLine[];
+extern Vec3f g_mrHighwayStartPos[];
+extern Vec3f g_mrHighwayRevStartPos[];
+extern float g_dkJungleFinishLine[];
+extern float g_dkJungleRevFinishLine[];
+extern Vec3f g_dkJungleStartPos[];
+extern Vec3f g_dkJungleRevStartPos[];
+extern float g_wcDcityFinishLine[];
+extern float g_wcDcityRevFinishLine[];
+extern Vec3f g_wcDcityStartPos[];
+extern Vec3f g_wcDcityRevStartPos[];
+extern float g_pcLandShortFinishLine[];
+extern float g_pcLandLongFinishLine[];
+extern float g_pcLandShortRevFinishLine[];
+extern float g_pcLandLongRevFinishLine[];
+extern Vec3f g_pcLandShortStartPos[];
+extern Vec3f g_pcLandLongStartPos[];
+extern Vec3f g_pcLandShortRevStartPos[];
+extern Vec3f g_pcLandLongRevStartPos[];
+extern float g_kpCastleFinishLine[];
+extern float g_kpCastleRevFinishLine[];
+extern Vec3f g_kpCastleStartPos[];
+extern Vec3f g_kpCastleRevStartPos[];
+extern float g_rbRoadFinishLine[];
+extern float g_rbRoadRevFinishLine[];
+extern Vec3f g_rbRoadStartPos[];
+extern Vec3f g_rbRoadRevStartPos[];
+extern float g_yiLandFinishLine[];
+extern float g_yiLandRevFinishLine[];
+extern Vec3f g_yiLandStartPos[];
+extern Vec3f g_yiLandRevStartPos[];
 extern void *g_yiLandShortObjects[];
 extern void *g_yiLandLongObjects[];
-extern void *g_dnStadiumFinishLine[];
-extern void *g_dnStadiumRevFinishLine[];
-extern void *g_dnStadiumStartPos[];
-extern void *g_dnStadiumRevStartPos[];
+extern float g_dnStadiumFinishLine[];
+extern float g_dnStadiumRevFinishLine[];
+extern Vec3f g_dnStadiumStartPos[];
+extern Vec3f g_dnStadiumRevStartPos[];
 extern void *g_dnStadiumShortObjects[];
 extern void *g_dnStadiumLongObjects[];
 extern void *g_dnStadiumShortRevObjects[];
 extern void *g_dnStadiumLongRevObjects[];
-extern void *g_mrHighwayChallengeFinishLine[];
-extern void *g_mrHighwayChallengeStartPos[];
-extern void *g_dkJungleChallengeFinishLine[];
-extern void *g_dkJungleChallengeStartPos[];
-extern void *g_pcLandChallengeFinishLine[];
-extern void *g_pcLandChallengeStartPos[];
+extern float g_mrHighwayChallengeFinishLine[];
+extern Vec3f g_mrHighwayChallengeStartPos[];
+extern float g_dkJungleChallengeFinishLine[];
+extern Vec3f g_dkJungleChallengeStartPos[];
+extern float g_pcLandChallengeFinishLine[];
+extern Vec3f g_pcLandChallengeStartPos[];
 extern void *g_pcLandChallengeObjects[];
-extern void *g_kpCastleChallengeFinishLine[];
-extern void *g_kpCastleChallengeStartPos[];
-extern void *g_dnStadiumChallengeFinishLine[];
-extern void *g_dnStadiumChallengeRevFinishLine[];
-extern void *g_dnStadiumChallengeStartPos[];
-extern void *g_dnStadiumChallengeRevStartPos[];
+extern float g_kpCastleChallengeFinishLine[];
+extern Vec3f g_kpCastleChallengeStartPos[];
+extern float g_dnStadiumChallengeFinishLine[];
+extern float g_dnStadiumChallengeRevFinishLine[];
+extern Vec3f g_dnStadiumChallengeStartPos[];
+extern Vec3f g_dnStadiumChallengeRevStartPos[];
 extern void *g_dnStadiumChallengeObjects[];
-extern void *g_testCourseFinishLine[];
-extern void *g_testCourseStartPos[];
-extern void *g_testCourseRevFinishLine[];
-extern void *g_testCourseRevStartPos[];
+extern float g_testCourseFinishLine[];
+extern Vec3f g_testCourseStartPos[];
+extern float g_testCourseRevFinishLine[];
+extern Vec3f g_testCourseRevStartPos[];
 extern char *g_testCourseJointNames[];
 extern char *g_mrHighwayJointNames[];
 extern char *g_dkJungleJointNames[];
@@ -2830,197 +2831,229 @@ CoinSpawn g_dnStadiumLongRevCoinsClass2[11] = {
     { 4566.432f, 0.0f, -1783.66f, 1 },
     { 0.0f, 0.0f, 0.0f, 2 },
 };
-void *g_mrHighwayFinishLine[6] = {
-    (void *)0xC3285D11, (void *)0xC3285D11, (void *)0x44290A62, (void *)0x42B5FA8B,
-    (void *)0xC192E0DF, (void *)0x4429099E,
+float g_mrHighwayFinishLine[6] = {
+    -168.36354f, -168.36354f, 676.16223f,
+    90.98934f, -18.3598f, 676.15027f,
 };
-void *g_mrHighwayRevFinishLine[6] = {
-    (void *)0xC3285CFB, (void *)0xC199CDD3, (void *)0x4418CA30, (void *)0x42B5FAF5,
-    (void *)0xC19903BF, (void *)0x4418C9A4,
+float g_mrHighwayRevFinishLine[6] = {
+    -168.3632f, -19.2255f, 611.1592f,
+    90.99015f, -19.12683f, 611.15063f,
 };
-void *g_mrHighwayStartPos[24] = {
-    (void *)0x41F00000, (void *)0x00000000, (void *)0x449B0000, (void *)0xC1F00000,
-    (void *)0x00000000, (void *)0x44A14000, (void *)0x41F00000, (void *)0x00000000,
-    (void *)0x44A78000, (void *)0xC1F00000, (void *)0x00000000, (void *)0x44ADC000,
-    (void *)0x41F00000, (void *)0x00000000, (void *)0x44B40000, (void *)0xC1F00000,
-    (void *)0x00000000, (void *)0x44BA4000, (void *)0x41F00000, (void *)0x00000000,
-    (void *)0x44C08000, (void *)0xC1F00000, (void *)0x00000000, (void *)0x44C6C000,
+Vec3f g_mrHighwayStartPos[8] = {
+    { 3e+01f, 0.0f, 1.24e+03f },
+    { -3e+01f, 0.0f, 1.29e+03f },
+    { 3e+01f, 0.0f, 1.34e+03f },
+    { -3e+01f, 0.0f, 1.39e+03f },
+    { 3e+01f, 0.0f, 1.44e+03f },
+    { -3e+01f, 0.0f, 1.49e+03f },
+    { 3e+01f, 0.0f, 1.54e+03f },
+    { -3e+01f, 0.0f, 1.59e+03f },
 };
-void *g_mrHighwayRevStartPos[24] = {
-    (void *)0x41F00000, (void *)0x00000000, (void *)0xC2200000, (void *)0xC1F00000,
-    (void *)0x00000000, (void *)0xC2B40000, (void *)0x41F00000, (void *)0x00000000,
-    (void *)0xC30C0000, (void *)0xC1F00000, (void *)0x00000000, (void *)0xC33E0000,
-    (void *)0x41F00000, (void *)0x00000000, (void *)0xC3700000, (void *)0xC1F00000,
-    (void *)0x00000000, (void *)0xC3910000, (void *)0x41F00000, (void *)0x00000000,
-    (void *)0xC3AA0000, (void *)0xC1F00000, (void *)0x00000000, (void *)0xC3C30000,
+Vec3f g_mrHighwayRevStartPos[8] = {
+    { 3e+01f, 0.0f, -4e+01f },
+    { -3e+01f, 0.0f, -9e+01f },
+    { 3e+01f, 0.0f, -1.4e+02f },
+    { -3e+01f, 0.0f, -1.9e+02f },
+    { 3e+01f, 0.0f, -2.4e+02f },
+    { -3e+01f, 0.0f, -2.9e+02f },
+    { 3e+01f, 0.0f, -3.4e+02f },
+    { -3e+01f, 0.0f, -3.9e+02f },
 };
-void *g_dkJungleFinishLine[6] = {
-    (void *)0xC37A0000, (void *)0x00000000, (void *)0x43960000, (void *)0x437A0000,
-    (void *)0x00000000, (void *)0x43960000,
+float g_dkJungleFinishLine[6] = {
+    -2.5e+02f, 0.0f, 3e+02f,
+    2.5e+02f, 0.0f, 3e+02f,
 };
-void *g_dkJungleRevFinishLine[6] = {
-    (void *)0xC37A0000, (void *)0x00000000, (void *)0x43660000, (void *)0x437A0000,
-    (void *)0x00000000, (void *)0x43660000,
+float g_dkJungleRevFinishLine[6] = {
+    -2.5e+02f, 0.0f, 2.3e+02f,
+    2.5e+02f, 0.0f, 2.3e+02f,
 };
-void *g_dkJungleStartPos[24] = {
-    (void *)0x41D80000, (void *)0x00000000, (void *)0x44188000, (void *)0xC2040000,
-    (void *)0x00000000, (void *)0x44250000, (void *)0x41D80000, (void *)0x00000000,
-    (void *)0x44318000, (void *)0xC2040000, (void *)0x00000000, (void *)0x443E0000,
-    (void *)0x41D80000, (void *)0x00000000, (void *)0x444A8000, (void *)0xC2040000,
-    (void *)0x00000000, (void *)0x44570000, (void *)0x41D80000, (void *)0x00000000,
-    (void *)0x44638000, (void *)0xC2040000, (void *)0x00000000, (void *)0x44700000,
+Vec3f g_dkJungleStartPos[8] = {
+    { 27.0f, 0.0f, 6.1e+02f },
+    { -33.0f, 0.0f, 6.6e+02f },
+    { 27.0f, 0.0f, 7.1e+02f },
+    { -33.0f, 0.0f, 7.6e+02f },
+    { 27.0f, 0.0f, 8.1e+02f },
+    { -33.0f, 0.0f, 8.6e+02f },
+    { 27.0f, 0.0f, 9.1e+02f },
+    { -33.0f, 0.0f, 9.6e+02f },
 };
-void *g_dkJungleRevStartPos[24] = {
-    (void *)0xC2040000, (void *)0x00000000, (void *)0xC1F00000, (void *)0x41D80000,
-    (void *)0x00000000, (void *)0xC2A00000, (void *)0xC2040000, (void *)0x00000000,
-    (void *)0xC3020000, (void *)0x41D80000, (void *)0x00000000, (void *)0xC3340000,
-    (void *)0xC2040000, (void *)0x00000000, (void *)0xC3660000, (void *)0x41D80000,
-    (void *)0x00000000, (void *)0xC38C0000, (void *)0xC2040000, (void *)0x00000000,
-    (void *)0xC3A50000, (void *)0x41D80000, (void *)0x00000000, (void *)0xC3BE0000,
+Vec3f g_dkJungleRevStartPos[8] = {
+    { -33.0f, 0.0f, -3e+01f },
+    { 27.0f, 0.0f, -8e+01f },
+    { -33.0f, 0.0f, -1.3e+02f },
+    { 27.0f, 0.0f, -1.8e+02f },
+    { -33.0f, 0.0f, -2.3e+02f },
+    { 27.0f, 0.0f, -2.8e+02f },
+    { -33.0f, 0.0f, -3.3e+02f },
+    { 27.0f, 0.0f, -3.8e+02f },
 };
-void *g_wcDcityFinishLine[6] = {
-    (void *)0xC3160000, (void *)0x00000000, (void *)0xC3E10000, (void *)0x43160000,
-    (void *)0x00000000, (void *)0xC3E10000,
+float g_wcDcityFinishLine[6] = {
+    -1.5e+02f, 0.0f, -4.5e+02f,
+    1.5e+02f, 0.0f, -4.5e+02f,
 };
-void *g_wcDcityRevFinishLine[6] = {
-    (void *)0xC3160000, (void *)0x00000000, (void *)0xC3FA0000, (void *)0x43160000,
-    (void *)0x00000000, (void *)0xC3FA0000,
+float g_wcDcityRevFinishLine[6] = {
+    -1.5e+02f, 0.0f, -5e+02f,
+    1.5e+02f, 0.0f, -5e+02f,
 };
-void *g_wcDcityStartPos[24] = {
-    (void *)0x41F00000, (void *)0x00000000, (void *)0xC38C0000, (void *)0xC1F00000,
-    (void *)0x00000000, (void *)0xC3660000, (void *)0x41F00000, (void *)0x00000000,
-    (void *)0xC3340000, (void *)0xC1F00000, (void *)0x00000000, (void *)0xC3020000,
-    (void *)0x41F00000, (void *)0x00000000, (void *)0xC2A00000, (void *)0xC1F00000,
-    (void *)0x00000000, (void *)0xC1F00000, (void *)0x41F00000, (void *)0x00000000,
-    (void *)0x42A00000, (void *)0xC1F00000, (void *)0x00000000, (void *)0x43020000,
+Vec3f g_wcDcityStartPos[8] = {
+    { 3e+01f, 0.0f, -2.8e+02f },
+    { -3e+01f, 0.0f, -2.3e+02f },
+    { 3e+01f, 0.0f, -1.8e+02f },
+    { -3e+01f, 0.0f, -1.3e+02f },
+    { 3e+01f, 0.0f, -8e+01f },
+    { -3e+01f, 0.0f, -3e+01f },
+    { 3e+01f, 0.0f, 8e+01f },
+    { -3e+01f, 0.0f, 1.3e+02f },
 };
-void *g_wcDcityRevStartPos[24] = {
-    (void *)0x41F00000, (void *)0x00000000, (void *)0xC4278000, (void *)0xC1F00000,
-    (void *)0x00000000, (void *)0xC4340000, (void *)0x41F00000, (void *)0x00000000,
-    (void *)0xC4408000, (void *)0xC1F00000, (void *)0x00000000, (void *)0xC44D0000,
-    (void *)0x41F00000, (void *)0x00000000, (void *)0xC4598000, (void *)0xC1F00000,
-    (void *)0x00000000, (void *)0xC4660000, (void *)0x41F00000, (void *)0x00000000,
-    (void *)0x4485C000, (void *)0xC1F00000, (void *)0x00000000, (void *)0x448C0000,
+Vec3f g_wcDcityRevStartPos[8] = {
+    { 3e+01f, 0.0f, -6.7e+02f },
+    { -3e+01f, 0.0f, -7.2e+02f },
+    { 3e+01f, 0.0f, -7.7e+02f },
+    { -3e+01f, 0.0f, -8.2e+02f },
+    { 3e+01f, 0.0f, -8.7e+02f },
+    { -3e+01f, 0.0f, -9.2e+02f },
+    { 3e+01f, 0.0f, 1.07e+03f },
+    { -3e+01f, 0.0f, 1.12e+03f },
 };
-void *g_pcLandShortFinishLine[6] = {
-    (void *)0xC3960000, (void *)0x00000000, (void *)0xC4B04000, (void *)0x43960000,
-    (void *)0x00000000, (void *)0xC4B04000,
+float g_pcLandShortFinishLine[6] = {
+    -3e+02f, 0.0f, -1.41e+03f,
+    3e+02f, 0.0f, -1.41e+03f,
 };
-void *g_pcLandLongFinishLine[6] = {
-    (void *)0xC5814000, (void *)0x00000000, (void *)0xC56F4000, (void *)0xC55F2000,
-    (void *)0x00000000, (void *)0xC5739800,
+float g_pcLandLongFinishLine[6] = {
+    -4136.0f, 0.0f, -3828.0f,
+    -3.57e+03f, 0.0f, -3897.5f,
 };
-void *g_pcLandShortRevFinishLine[6] = {
-    (void *)0xC3960000, (void *)0x00000000, (void *)0xC4B72000, (void *)0x43960000,
-    (void *)0x00000000, (void *)0xC4B72000,
+float g_pcLandShortRevFinishLine[6] = {
+    -3e+02f, 0.0f, -1465.0f,
+    3e+02f, 0.0f, -1465.0f,
 };
-void *g_pcLandLongRevFinishLine[6] = {
-    (void *)0xC580719A, (void *)0x00000000, (void *)0xC567A19A, (void *)0xC55E2800,
-    (void *)0x00000000, (void *)0xC56EF800,
+float g_pcLandLongRevFinishLine[6] = {
+    -4110.2f, 0.0f, -3706.1f,
+    -3554.5f, 0.0f, -3823.5f,
 };
-void *g_pcLandShortStartPos[24] = {
-    (void *)0x41F00000, (void *)0x00000000, (void *)0xC47F0000, (void *)0xC1F00000,
-    (void *)0x00000000, (void *)0xC4728000, (void *)0x41F00000, (void *)0x00000000,
-    (void *)0xC4660000, (void *)0xC1F00000, (void *)0x00000000, (void *)0xC4598000,
-    (void *)0x41F00000, (void *)0x00000000, (void *)0xC44D0000, (void *)0xC1F00000,
-    (void *)0x00000000, (void *)0xC4408000, (void *)0xC1F00000, (void *)0x00000000,
-    (void *)0xC4408000, (void *)0xC1F00000, (void *)0x00000000, (void *)0xC4408000,
+Vec3f g_pcLandShortStartPos[8] = {
+    { 3e+01f, 0.0f, -1.02e+03f },
+    { -3e+01f, 0.0f, -9.7e+02f },
+    { 3e+01f, 0.0f, -9.2e+02f },
+    { -3e+01f, 0.0f, -8.7e+02f },
+    { 3e+01f, 0.0f, -8.2e+02f },
+    { -3e+01f, 0.0f, -7.7e+02f },
+    { -3e+01f, 0.0f, -7.7e+02f },
+    { -3e+01f, 0.0f, -7.7e+02f },
 };
-void *g_pcLandLongStartPos[24] = {
-    (void *)0xC5730000, (void *)0x00000000, (void *)0xC582B000, (void *)0xC56F4000,
-    (void *)0x00000000, (void *)0xC5844000, (void *)0xC5730000, (void *)0x00000000,
-    (void *)0xC585D000, (void *)0xC56F4000, (void *)0x00000000, (void *)0xC5876000,
-    (void *)0xC5730000, (void *)0x00000000, (void *)0xC588F000, (void *)0xC56F4000,
-    (void *)0x00000000, (void *)0xC58A8000, (void *)0xC56F4000, (void *)0x00000000,
-    (void *)0xC58A8000, (void *)0x461C4000, (void *)0x00000000, (void *)0x44548000,
+Vec3f g_pcLandLongStartPos[8] = {
+    { -3888.0f, 0.0f, -4182.0f },
+    { -3828.0f, 0.0f, -4232.0f },
+    { -3888.0f, 0.0f, -4282.0f },
+    { -3828.0f, 0.0f, -4332.0f },
+    { -3888.0f, 0.0f, -4382.0f },
+    { -3828.0f, 0.0f, -4432.0f },
+    { -3828.0f, 0.0f, -4432.0f },
+    { 1e+04f, 0.0f, 8.5e+02f },
 };
-void *g_pcLandShortRevStartPos[24] = {
-    (void *)0xC1F00000, (void *)0x00000000, (void *)0xC4E82000, (void *)0x41F00000,
-    (void *)0x00000000, (void *)0xC4EE6000, (void *)0xC1F00000, (void *)0x00000000,
-    (void *)0xC4F4A000, (void *)0x41F00000, (void *)0x00000000, (void *)0xC4FAE000,
-    (void *)0xC1F00000, (void *)0x00000000, (void *)0xC5009000, (void *)0x41F00000,
-    (void *)0x00000000, (void *)0xC503B000, (void *)0x41F00000, (void *)0x00000000,
-    (void *)0xC503B000, (void *)0x41F00000, (void *)0x00000000, (void *)0xC503B000,
+Vec3f g_pcLandShortRevStartPos[8] = {
+    { -3e+01f, 0.0f, -1857.0f },
+    { 3e+01f, 0.0f, -1907.0f },
+    { -3e+01f, 0.0f, -1957.0f },
+    { 3e+01f, 0.0f, -2007.0f },
+    { -3e+01f, 0.0f, -2057.0f },
+    { 3e+01f, 0.0f, -2107.0f },
+    { 3e+01f, 0.0f, -2107.0f },
+    { 3e+01f, 0.0f, -2107.0f },
 };
-void *g_pcLandLongRevStartPos[24] = {
-    (void *)0xC5636800, (void *)0x00000000, (void *)0xC5542000, (void *)0xC5658E66,
-    (void *)0x00000000, (void *)0xC54FBE66, (void *)0xC560DCCD, (void *)0x00000000,
-    (void *)0xC54E699A, (void *)0xC56304CD, (void *)0x00000000, (void *)0xC54A0800,
-    (void *)0xC55E519A, (void *)0x00000000, (void *)0xC548B4CD, (void *)0xC560799A,
-    (void *)0x00000000, (void *)0xC5445333, (void *)0xC560799A, (void *)0x00000000,
-    (void *)0xC5445333, (void *)0x461C4000, (void *)0x00000000, (void *)0x44548000,
+Vec3f g_pcLandLongRevStartPos[8] = {
+    { -3638.5f, 0.0f, -3394.0f },
+    { -3672.9f, 0.0f, -3323.9f },
+    { -3597.8f, 0.0f, -3302.6f },
+    { -3632.3f, 0.0f, -3232.5f },
+    { -3557.1f, 0.0f, -3211.3f },
+    { -3591.6f, 0.0f, -3141.2f },
+    { -3591.6f, 0.0f, -3141.2f },
+    { 1e+04f, 0.0f, 8.5e+02f },
 };
-void *g_kpCastleFinishLine[6] = {
-    (void *)0xC4A46000, (void *)0x00000000, (void *)0x4466E000, (void *)0xC470C000,
-    (void *)0x00000000, (void *)0x4466E000,
+float g_kpCastleFinishLine[6] = {
+    -1315.0f, 0.0f, 923.5f,
+    -963.0f, 0.0f, 923.5f,
 };
-void *g_kpCastleRevFinishLine[6] = {
-    (void *)0xC4A46000, (void *)0x00000000, (void *)0x44568000, (void *)0xC470C000,
-    (void *)0x00000000, (void *)0x44568000,
+float g_kpCastleRevFinishLine[6] = {
+    -1315.0f, 0.0f, 858.0f,
+    -963.0f, 0.0f, 858.0f,
 };
-void *g_kpCastleStartPos[24] = {
-    (void *)0xC489C000, (void *)0x00000000, (void *)0x4484C000, (void *)0xC4934000,
-    (void *)0x00000000, (void *)0x448B0000, (void *)0xC489C000, (void *)0x00000000,
-    (void *)0x44914000, (void *)0xC4934000, (void *)0x00000000, (void *)0x44978000,
-    (void *)0xC489C000, (void *)0x00000000, (void *)0x449DC000, (void *)0xC4934000,
-    (void *)0x00000000, (void *)0x44A40000, (void *)0xC489C000, (void *)0x00000000,
-    (void *)0x44708000, (void *)0xC4934000, (void *)0x00000000, (void *)0x447D0000,
+Vec3f g_kpCastleStartPos[8] = {
+    { -1102.0f, 0.0f, 1062.0f },
+    { -1178.0f, 0.0f, 1112.0f },
+    { -1102.0f, 0.0f, 1162.0f },
+    { -1178.0f, 0.0f, 1212.0f },
+    { -1102.0f, 0.0f, 1262.0f },
+    { -1178.0f, 0.0f, 1312.0f },
+    { -1102.0f, 0.0f, 962.0f },
+    { -1178.0f, 0.0f, 1012.0f },
 };
-void *g_kpCastleRevStartPos[24] = {
-    (void *)0xC4934000, (void *)0x00000000, (void *)0x44340000, (void *)0xC489C000,
-    (void *)0x00000000, (void *)0x44278000, (void *)0xC4934000, (void *)0x00000000,
-    (void *)0x441B0000, (void *)0xC489C000, (void *)0x00000000, (void *)0x440E8000,
-    (void *)0xC4934000, (void *)0x00000000, (void *)0x44020000, (void *)0xC489C000,
-    (void *)0x00000000, (void *)0x43EB0000, (void *)0xC4934000, (void *)0x00000000,
-    (void *)0x444D0000, (void *)0xC489C000, (void *)0x00000000, (void *)0x44408000,
+Vec3f g_kpCastleRevStartPos[8] = {
+    { -1178.0f, 0.0f, 7.2e+02f },
+    { -1102.0f, 0.0f, 6.7e+02f },
+    { -1178.0f, 0.0f, 6.2e+02f },
+    { -1102.0f, 0.0f, 5.7e+02f },
+    { -1178.0f, 0.0f, 5.2e+02f },
+    { -1102.0f, 0.0f, 4.7e+02f },
+    { -1178.0f, 0.0f, 8.2e+02f },
+    { -1102.0f, 0.0f, 7.7e+02f },
 };
-void *g_rbRoadFinishLine[6] = {
-    (void *)0x4596F000, (void *)0x00000000, (void *)0x44849000, (void *)0x45A3FC00,
-    (void *)0x00000000, (void *)0x44849000,
+float g_rbRoadFinishLine[6] = {
+    4.83e+03f, 0.0f, 1060.5f,
+    5247.5f, 0.0f, 1060.5f,
 };
-void *g_rbRoadRevFinishLine[6] = {
-    (void *)0x4596F000, (void *)0x00000000, (void *)0x4469E000, (void *)0x45A3FC00,
-    (void *)0x00000000, (void *)0x4469E000,
+float g_rbRoadRevFinishLine[6] = {
+    4.83e+03f, 0.0f, 935.5f,
+    5247.5f, 0.0f, 935.5f,
 };
-void *g_rbRoadStartPos[24] = {
-    (void *)0x459D2400, (void *)0x00000000, (void *)0x44A68000, (void *)0x459ABC00,
-    (void *)0x00000000, (void *)0x44ACC000, (void *)0x459D2400, (void *)0x00000000,
-    (void *)0x44B30000, (void *)0x459ABC00, (void *)0x00000000, (void *)0x44B94000,
-    (void *)0x459D2400, (void *)0x00000000, (void *)0x44BF8000, (void *)0x459ABC00,
-    (void *)0x00000000, (void *)0x44C5C000, (void *)0x459D2400, (void *)0x00000000,
-    (void *)0x44CC0000, (void *)0x459ABC00, (void *)0x00000000, (void *)0x44D24000,
+Vec3f g_rbRoadStartPos[8] = {
+    { 5028.5f, 0.0f, 1332.0f },
+    { 4951.5f, 0.0f, 1382.0f },
+    { 5028.5f, 0.0f, 1432.0f },
+    { 4951.5f, 0.0f, 1482.0f },
+    { 5028.5f, 0.0f, 1532.0f },
+    { 4951.5f, 0.0f, 1582.0f },
+    { 5028.5f, 0.0f, 1632.0f },
+    { 4951.5f, 0.0f, 1682.0f },
 };
-void *g_rbRoadRevStartPos[24] = {
-    (void *)0x459AB000, (void *)0x00000000, (void *)0x44230000, (void *)0x459D1800,
-    (void *)0x00000000, (void *)0x4417C000, (void *)0x459AB000, (void *)0x00000000,
-    (void *)0x440B4000, (void *)0x459D1800, (void *)0x00000000, (void *)0x43FD8000,
-    (void *)0x459AB000, (void *)0x00000000, (void *)0x43E20000, (void *)0x459D1800,
-    (void *)0x00000000, (void *)0x43C90000, (void *)0x459AB000, (void *)0x00000000,
-    (void *)0x43B00000, (void *)0x459E0800, (void *)0x00000000, (void *)0x43970000,
+Vec3f g_rbRoadRevStartPos[8] = {
+    { 4.95e+03f, 0.0f, 652.0f },
+    { 5027.0f, 0.0f, 607.0f },
+    { 4.95e+03f, 0.0f, 557.0f },
+    { 5027.0f, 0.0f, 507.0f },
+    { 4.95e+03f, 0.0f, 452.0f },
+    { 5027.0f, 0.0f, 402.0f },
+    { 4.95e+03f, 0.0f, 352.0f },
+    { 5057.0f, 0.0f, 302.0f },
 };
-void *g_yiLandFinishLine[6] = {
-    (void *)0xC4312000, (void *)0x00000000, (void *)0xC524B000, (void *)0xC38B4000,
-    (void *)0x00000000, (void *)0xC524B000,
+float g_yiLandFinishLine[6] = {
+    -708.5f, 0.0f, -2635.0f,
+    -278.5f, 0.0f, -2635.0f,
 };
-void *g_yiLandRevFinishLine[6] = {
-    (void *)0xC4312000, (void *)0x00000000, (void *)0xC5375000, (void *)0xC38B4000,
-    (void *)0x00000000, (void *)0xC5375000,
+float g_yiLandRevFinishLine[6] = {
+    -708.5f, 0.0f, -2933.0f,
+    -278.5f, 0.0f, -2933.0f,
 };
-void *g_yiLandStartPos[24] = {
-    (void *)0xC3E7C000, (void *)0x00000000, (void *)0xC5157000, (void *)0xC402E000,
-    (void *)0x00000000, (void *)0xC5125000, (void *)0xC3E7C000, (void *)0x00000000,
-    (void *)0xC50F3000, (void *)0xC402E000, (void *)0x00000000, (void *)0xC50C1000,
-    (void *)0xC3E7C000, (void *)0x00000000, (void *)0xC508F000, (void *)0xC402E000,
-    (void *)0x00000000, (void *)0xC505D000, (void *)0xC3E7C000, (void *)0x00000000,
-    (void *)0xC502B000, (void *)0xC402E000, (void *)0x00000000, (void *)0xC4FF2000,
+Vec3f g_yiLandStartPos[8] = {
+    { -463.5f, 0.0f, -2391.0f },
+    { -523.5f, 0.0f, -2341.0f },
+    { -463.5f, 0.0f, -2291.0f },
+    { -523.5f, 0.0f, -2241.0f },
+    { -463.5f, 0.0f, -2191.0f },
+    { -523.5f, 0.0f, -2141.0f },
+    { -463.5f, 0.0f, -2091.0f },
+    { -523.5f, 0.0f, -2041.0f },
 };
-void *g_yiLandRevStartPos[24] = {
-    (void *)0xC402E000, (void *)0x00000000, (void *)0xC5469000, (void *)0xC3E7C000,
-    (void *)0x00000000, (void *)0xC549B000, (void *)0xC402E000, (void *)0x00000000,
-    (void *)0xC54CD000, (void *)0xC3E7C000, (void *)0x00000000, (void *)0xC54FF000,
-    (void *)0xC402E000, (void *)0x00000000, (void *)0xC5531000, (void *)0xC3E7C000,
-    (void *)0x00000000, (void *)0xC5563000, (void *)0xC402E000, (void *)0x00000000,
-    (void *)0xC5595000, (void *)0xC3E7C000, (void *)0x00000000, (void *)0xC55C7000,
+Vec3f g_yiLandRevStartPos[8] = {
+    { -523.5f, 0.0f, -3177.0f },
+    { -463.5f, 0.0f, -3227.0f },
+    { -523.5f, 0.0f, -3277.0f },
+    { -463.5f, 0.0f, -3327.0f },
+    { -523.5f, 0.0f, -3377.0f },
+    { -463.5f, 0.0f, -3427.0f },
+    { -523.5f, 0.0f, -3477.0f },
+    { -463.5f, 0.0f, -3527.0f },
 };
 void *g_yiLandShortObjects[7] = {
     (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
@@ -3030,29 +3063,33 @@ void *g_yiLandLongObjects[7] = {
     (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
     (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
 };
-void *g_dnStadiumFinishLine[6] = {
-    (void *)0x43E60000, (void *)0x00000000, (void *)0xC58CA000, (void *)0x44520000,
-    (void *)0x00000000, (void *)0xC58CA000,
+float g_dnStadiumFinishLine[6] = {
+    4.6e+02f, 0.0f, -4.5e+03f,
+    8.4e+02f, 0.0f, -4.5e+03f,
 };
-void *g_dnStadiumRevFinishLine[6] = {
-    (void *)0x43E60000, (void *)0x00000000, (void *)0xC58FC000, (void *)0x44520000,
-    (void *)0x00000000, (void *)0xC58FC000,
+float g_dnStadiumRevFinishLine[6] = {
+    4.6e+02f, 0.0f, -4.6e+03f,
+    8.4e+02f, 0.0f, -4.6e+03f,
 };
-void *g_dnStadiumStartPos[24] = {
-    (void *)0x441D8000, (void *)0x00000000, (void *)0xC57BE000, (void *)0x440E8000,
-    (void *)0x00000000, (void *)0xC578C000, (void *)0x441D8000, (void *)0x00000000,
-    (void *)0xC575A000, (void *)0x440E8000, (void *)0x00000000, (void *)0xC5728000,
-    (void *)0x441D8000, (void *)0x00000000, (void *)0xC56F6000, (void *)0x440E8000,
-    (void *)0x00000000, (void *)0xC56C4000, (void *)0x441D8000, (void *)0x00000000,
-    (void *)0xC5692000, (void *)0x440E8000, (void *)0x00000000, (void *)0xC56C4000,
+Vec3f g_dnStadiumStartPos[8] = {
+    { 6.3e+02f, 0.0f, -4.03e+03f },
+    { 5.7e+02f, 0.0f, -3.98e+03f },
+    { 6.3e+02f, 0.0f, -3.93e+03f },
+    { 5.7e+02f, 0.0f, -3.88e+03f },
+    { 6.3e+02f, 0.0f, -3.83e+03f },
+    { 5.7e+02f, 0.0f, -3.78e+03f },
+    { 6.3e+02f, 0.0f, -3.73e+03f },
+    { 5.7e+02f, 0.0f, -3.78e+03f },
 };
-void *g_dnStadiumRevStartPos[24] = {
-    (void *)0x440E8000, (void *)0x00000000, (void *)0xC59E7000, (void *)0x441D8000,
-    (void *)0x00000000, (void *)0xC5A00000, (void *)0x440E8000, (void *)0x00000000,
-    (void *)0xC5A19000, (void *)0x441D8000, (void *)0x00000000, (void *)0xC5A32000,
-    (void *)0x440E8000, (void *)0x00000000, (void *)0xC5A4B000, (void *)0x441D8000,
-    (void *)0x00000000, (void *)0xC5A64000, (void *)0x440E8000, (void *)0x00000000,
-    (void *)0xC5A7D000, (void *)0x441D8000, (void *)0x00000000, (void *)0xC5A96000,
+Vec3f g_dnStadiumRevStartPos[8] = {
+    { 5.7e+02f, 0.0f, -5.07e+03f },
+    { 6.3e+02f, 0.0f, -5.12e+03f },
+    { 5.7e+02f, 0.0f, -5.17e+03f },
+    { 6.3e+02f, 0.0f, -5.22e+03f },
+    { 5.7e+02f, 0.0f, -5.27e+03f },
+    { 6.3e+02f, 0.0f, -5.32e+03f },
+    { 5.7e+02f, 0.0f, -5.37e+03f },
+    { 6.3e+02f, 0.0f, -5.42e+03f },
 };
 void *g_dnStadiumShortObjects[7] = {
     (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
@@ -3070,26 +3107,26 @@ void *g_dnStadiumLongRevObjects[7] = {
     (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
     (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
 };
-void *g_mrHighwayChallengeFinishLine[6] = {
-    (void *)0xC341B5CC, (void *)0x00000000, (void *)0x43EF8C0F, (void *)0x430BDD3E,
-    (void *)0x00000000, (void *)0x43F23AF3,
+float g_mrHighwayChallengeFinishLine[6] = {
+    -193.71014f, 0.0f, 479.0942f,
+    139.86423f, 0.0f, 484.46054f,
 };
-void *g_mrHighwayChallengeStartPos[3] = {
-    (void *)0x44F9C774, (void *)0xC3430000, (void *)0x43E1930E,
+Vec3f g_mrHighwayChallengeStartPos[1] = {
+    { 1998.2329f, -195.0f, 451.14886f },
 };
-void *g_dkJungleChallengeFinishLine[6] = {
-    (void *)0xC37A0000, (void *)0x00000000, (void *)0x432A0000, (void *)0x437A0000,
-    (void *)0x00000000, (void *)0x432A0000,
+float g_dkJungleChallengeFinishLine[6] = {
+    -2.5e+02f, 0.0f, 1.7e+02f,
+    2.5e+02f, 0.0f, 1.7e+02f,
 };
-void *g_dkJungleChallengeStartPos[3] = {
-    (void *)0x41F00000, (void *)0x00000000, (void *)0x439B0000,
+Vec3f g_dkJungleChallengeStartPos[1] = {
+    { 3e+01f, 0.0f, 3.1e+02f },
 };
-void *g_pcLandChallengeFinishLine[6] = {
-    (void *)0xC37A0000, (void *)0x00000000, (void *)0xC32A0000, (void *)0x437A0000,
-    (void *)0x00000000, (void *)0xC32A0000,
+float g_pcLandChallengeFinishLine[6] = {
+    -2.5e+02f, 0.0f, -1.7e+02f,
+    2.5e+02f, 0.0f, -1.7e+02f,
 };
-void *g_pcLandChallengeStartPos[3] = {
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
+Vec3f g_pcLandChallengeStartPos[1] = {
+    { 0.0f, 0.0f, 0.0f },
 };
 void *g_pcLandChallengeObjects[14] = {
     0, (void *)0xBF800000, (void *)0xBF800000, 0,
@@ -3097,26 +3134,26 @@ void *g_pcLandChallengeObjects[14] = {
     0, 0, 0, 0,
     0, 0,
 };
-void *g_kpCastleChallengeFinishLine[6] = {
-    (void *)0xC341B5CC, (void *)0x00000000, (void *)0x43EF8C0F, (void *)0x430BDD3E,
-    (void *)0x00000000, (void *)0x43F23AF3,
+float g_kpCastleChallengeFinishLine[6] = {
+    -193.71014f, 0.0f, 479.0942f,
+    139.86423f, 0.0f, 484.46054f,
 };
-void *g_kpCastleChallengeStartPos[3] = {
-    (void *)0x00000000, (void *)0x00000000, (void *)0x43B90000,
+Vec3f g_kpCastleChallengeStartPos[1] = {
+    { 0.0f, 0.0f, 3.7e+02f },
 };
-void *g_dnStadiumChallengeFinishLine[6] = {
-    (void *)0xC3C80000, (void *)0x00000000, (void *)0xC5CB2000, (void *)0xC4480000,
-    (void *)0x00000000, (void *)0xC4BB8000,
+float g_dnStadiumChallengeFinishLine[6] = {
+    -4e+02f, 0.0f, -6.5e+03f,
+    -8e+02f, 0.0f, -1.5e+03f,
 };
-void *g_dnStadiumChallengeRevFinishLine[6] = {
-    (void *)0xC3C80000, (void *)0x00000000, (void *)0xC4BB8000, (void *)0xC4480000,
-    (void *)0x00000000, (void *)0xC5CB2000,
+float g_dnStadiumChallengeRevFinishLine[6] = {
+    -4e+02f, 0.0f, -1.5e+03f,
+    -8e+02f, 0.0f, -6.5e+03f,
 };
-void *g_dnStadiumChallengeStartPos[3] = {
-    (void *)0x44160000, (void *)0x00000000, (void *)0xC4960000,
+Vec3f g_dnStadiumChallengeStartPos[1] = {
+    { 6e+02f, 0.0f, -1.2e+03f },
 };
-void *g_dnStadiumChallengeRevStartPos[3] = {
-    (void *)0x44160000, (void *)0x00000000, (void *)0xC5D48000,
+Vec3f g_dnStadiumChallengeRevStartPos[1] = {
+    { 6e+02f, 0.0f, -6.8e+03f },
 };
 void *g_dnStadiumChallengeObjects[63] = {
     0, (void *)0xBF800000, (void *)0xBF800000, 0,
@@ -3161,29 +3198,33 @@ char *g_debugCupLabels[17] = {
     "PC land Challenge", "KP castle Challenge", "RB road Challenge", "YI land Challenge",
     "DN stadium Challenge",
 };
-void *g_testCourseFinishLine[6] = {
-    (void *)0xC30E0000, (void *)0x00000000, (void *)0x44628000, (void *)0x42A00000,
-    (void *)0x00000000, (void *)0x44628000,
+float g_testCourseFinishLine[6] = {
+    -142.0f, 0.0f, 906.0f,
+    8e+01f, 0.0f, 906.0f,
 };
-void *g_testCourseStartPos[24] = {
-    (void *)0x41F00000, (void *)0x00000000, (void *)0x44848000, (void *)0xC1F00000,
-    (void *)0x00000000, (void *)0x448AC000, (void *)0x41F00000, (void *)0x00000000,
-    (void *)0x44910000, (void *)0xC1F00000, (void *)0x00000000, (void *)0x44974000,
-    (void *)0x41F00000, (void *)0x00000000, (void *)0x449D8000, (void *)0xC1F00000,
-    (void *)0x00000000, (void *)0x44A3C000, (void *)0x41F00000, (void *)0x00000000,
-    (void *)0x44AA0000, (void *)0xC1F00000, (void *)0x00000000, (void *)0x44B04000,
+Vec3f g_testCourseStartPos[8] = {
+    { 3e+01f, 0.0f, 1.06e+03f },
+    { -3e+01f, 0.0f, 1.11e+03f },
+    { 3e+01f, 0.0f, 1.16e+03f },
+    { -3e+01f, 0.0f, 1.21e+03f },
+    { 3e+01f, 0.0f, 1.26e+03f },
+    { -3e+01f, 0.0f, 1.31e+03f },
+    { 3e+01f, 0.0f, 1.36e+03f },
+    { -3e+01f, 0.0f, 1.41e+03f },
 };
-void *g_testCourseRevFinishLine[6] = {
-    (void *)0xC30E0000, (void *)0x00000000, (void *)0x44628000, (void *)0x42A00000,
-    (void *)0x00000000, (void *)0x44628000,
+float g_testCourseRevFinishLine[6] = {
+    -142.0f, 0.0f, 906.0f,
+    8e+01f, 0.0f, 906.0f,
 };
-void *g_testCourseRevStartPos[24] = {
-    (void *)0x41F00000, (void *)0x00000000, (void *)0x44848000, (void *)0xC1F00000,
-    (void *)0x00000000, (void *)0x448AC000, (void *)0x41F00000, (void *)0x00000000,
-    (void *)0x44910000, (void *)0xC1F00000, (void *)0x00000000, (void *)0x44974000,
-    (void *)0x41F00000, (void *)0x00000000, (void *)0x449D8000, (void *)0xC1F00000,
-    (void *)0x00000000, (void *)0x44A3C000, (void *)0x41F00000, (void *)0x00000000,
-    (void *)0x44AA0000, (void *)0xC1F00000, (void *)0x00000000, (void *)0x44B04000,
+Vec3f g_testCourseRevStartPos[8] = {
+    { 3e+01f, 0.0f, 1.06e+03f },
+    { -3e+01f, 0.0f, 1.11e+03f },
+    { 3e+01f, 0.0f, 1.16e+03f },
+    { -3e+01f, 0.0f, 1.21e+03f },
+    { 3e+01f, 0.0f, 1.26e+03f },
+    { -3e+01f, 0.0f, 1.31e+03f },
+    { 3e+01f, 0.0f, 1.36e+03f },
+    { -3e+01f, 0.0f, 1.41e+03f },
 };
 char *g_testCourseJointNames[18] = {
     "MR_highway_share_road_joint", "MR_highway_short_road_joint", "MR_highway_long_road_joint", "MR_highway_short_branch_joint",
@@ -3302,8 +3343,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_testCourseJointNames, g_testCourseJointNames, g_testCourseJointNames, g_testCourseJointNames },
             { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" },
             {
-                { g_testCourseFinishLine, (Vec3f *)g_testCourseStartPos, 180.0f, 0, { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" }, { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "", "", "", "" } },
-                { g_testCourseRevFinishLine, (Vec3f *)g_testCourseRevStartPos, 0.0f, 0, { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" }, { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "", "", "", "" } },
+                { g_testCourseFinishLine, g_testCourseStartPos, 180.0f, 0, { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" }, { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "", "", "", "" } },
+                { g_testCourseRevFinishLine, g_testCourseRevStartPos, 0.0f, 0, { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" }, { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "", "", "", "" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3312,8 +3353,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_testCourseJointNames, g_testCourseJointNames, g_testCourseJointNames, g_testCourseJointNames },
             { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" },
             {
-                { g_testCourseFinishLine, (Vec3f *)g_testCourseStartPos, 180.0f, "mr_highway_long_Auto.bin", { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" }, { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "", "", "", "" } },
-                { g_testCourseRevFinishLine, (Vec3f *)g_testCourseRevStartPos, 0.0f, "mr_highway_long_Auto_R.bin", { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" }, { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "", "", "", "" } },
+                { g_testCourseFinishLine, g_testCourseStartPos, 180.0f, "mr_highway_long_Auto.bin", { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" }, { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "", "", "", "" } },
+                { g_testCourseRevFinishLine, g_testCourseRevStartPos, 0.0f, "mr_highway_long_Auto_R.bin", { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" }, { "test_course_road.dat", "test_course_road.dat", "test_course_road.dat", "test_course_road.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "", "", "", "" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3324,8 +3365,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_mrHighwayJointNames, g_mrHighwayJointNames, g_mrHighwayJointNames, g_mrHighwayJointNames },
             { "MRA_s_day.dat", "MRA_s_eve.dat", "MRA_s_night.dat", "MRA_s_day.dat" },
             {
-                { g_mrHighwayFinishLine, (Vec3f *)g_mrHighwayStartPos, 180.0f, "mr_highway_short_Auto.bin", { "MR_highway_short_A.dat", "MR_highway_short_B.dat", "MR_highway_short_C.dat", "MR_highway_short_C.dat" }, { "MR_highway_short_A.dat", "MR_highway_short_B.dat", "MR_highway_short_C.dat", "MR_highway_short_C.dat" }, { 0, 0, 0, 0 }, { g_mrHighwayShortItemBoxes, g_mrHighwayShortItemBoxes, g_mrHighwayShortItemBoxes, g_mrHighwayShortItemBoxes }, { g_mrHighwayShortCoins, g_mrHighwayShortCoins, g_mrHighwayShortCoins, g_mrHighwayShortCoins }, { "mr_highway_short.bin", "mr_highway_short.bin", "mr_highway_short.bin", "mr_highway_short.bin" } },
-                { g_mrHighwayRevFinishLine, (Vec3f *)g_mrHighwayRevStartPos, 0.0f, "mr_highway_short_Auto_R.bin", { "MR_highway_short_A.dat", "MR_highway_short_B.dat", "MR_highway_short_C.dat", "MR_highway_short_C.dat" }, { "MR_highway_short_A.dat", "MR_highway_short_B.dat", "MR_highway_short_C.dat", "MR_highway_short_C.dat" }, { 0, 0, 0, 0 }, { g_mrHighwayShortRevItemBoxes, g_mrHighwayShortRevItemBoxes, g_mrHighwayShortRevItemBoxes, g_mrHighwayShortRevItemBoxes }, { g_mrHighwayShortRevCoins, g_mrHighwayShortRevCoins, g_mrHighwayShortRevCoins, g_mrHighwayShortRevCoins }, { "mr_highway_short.bin", "mr_highway_short.bin", "mr_highway_short.bin", "mr_highway_short.bin" } },
+                { g_mrHighwayFinishLine, g_mrHighwayStartPos, 180.0f, "mr_highway_short_Auto.bin", { "MR_highway_short_A.dat", "MR_highway_short_B.dat", "MR_highway_short_C.dat", "MR_highway_short_C.dat" }, { "MR_highway_short_A.dat", "MR_highway_short_B.dat", "MR_highway_short_C.dat", "MR_highway_short_C.dat" }, { 0, 0, 0, 0 }, { g_mrHighwayShortItemBoxes, g_mrHighwayShortItemBoxes, g_mrHighwayShortItemBoxes, g_mrHighwayShortItemBoxes }, { g_mrHighwayShortCoins, g_mrHighwayShortCoins, g_mrHighwayShortCoins, g_mrHighwayShortCoins }, { "mr_highway_short.bin", "mr_highway_short.bin", "mr_highway_short.bin", "mr_highway_short.bin" } },
+                { g_mrHighwayRevFinishLine, g_mrHighwayRevStartPos, 0.0f, "mr_highway_short_Auto_R.bin", { "MR_highway_short_A.dat", "MR_highway_short_B.dat", "MR_highway_short_C.dat", "MR_highway_short_C.dat" }, { "MR_highway_short_A.dat", "MR_highway_short_B.dat", "MR_highway_short_C.dat", "MR_highway_short_C.dat" }, { 0, 0, 0, 0 }, { g_mrHighwayShortRevItemBoxes, g_mrHighwayShortRevItemBoxes, g_mrHighwayShortRevItemBoxes, g_mrHighwayShortRevItemBoxes }, { g_mrHighwayShortRevCoins, g_mrHighwayShortRevCoins, g_mrHighwayShortRevCoins, g_mrHighwayShortRevCoins }, { "mr_highway_short.bin", "mr_highway_short.bin", "mr_highway_short.bin", "mr_highway_short.bin" } },
             },
             { "MR_highway_shade_s.dat", "MR_highway_shade_bs.dat", "MR_highway_shade_cs.dat", "MR_highway_shade_s.dat" },
         },
@@ -3334,8 +3375,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_mrHighwayJointNames, g_mrHighwayJointNames, g_mrHighwayJointNames, g_mrHighwayJointNames },
             { "MRA_l_day.dat", "MRA_l_eve.dat", "MRA_l_night.dat", "MR_highway_ground_C.dat" },
             {
-                { g_mrHighwayFinishLine, (Vec3f *)g_mrHighwayStartPos, 180.0f, "mr_highway_long_Auto.bin", { "MR_highway_long_A.dat", "MR_highway_long_B.dat", "MR_highway_long_C.dat", "MR_highway_long_C.dat" }, { "MR_highway_long_A.dat", "MR_highway_long_B.dat", "MR_highway_long_C.dat", "MR_highway_long_C.dat" }, { 0, 0, 0, 0 }, { g_mrHighwayLongItemBoxes, g_mrHighwayLongItemBoxes, g_mrHighwayLongItemBoxes, g_mrHighwayLongItemBoxes }, { g_mrHighwayLongCoins, g_mrHighwayLongCoins, g_mrHighwayLongCoins, g_mrHighwayLongCoins }, { "mr_highway_long.bin", "mr_highway_long.bin", "mr_highway_long.bin", "mr_highway_long.bin" } },
-                { g_mrHighwayRevFinishLine, (Vec3f *)g_mrHighwayRevStartPos, 0.0f, "mr_highway_long_Auto_R.bin", { "MR_highway_long_A.dat", "MR_highway_long_B.dat", "MR_highway_long_C.dat", "MR_highway_long_C.dat" }, { "MR_highway_long_A.dat", "MR_highway_long_B.dat", "MR_highway_long_C.dat", "MR_highway_long_C.dat" }, { 0, 0, 0, 0 }, { g_mrHighwayLongRevItemBoxes, g_mrHighwayLongRevItemBoxes, g_mrHighwayLongRevItemBoxes, g_mrHighwayLongRevItemBoxes }, { g_mrHighwayLongRevCoins, g_mrHighwayLongRevCoins, g_mrHighwayLongRevCoins, g_mrHighwayLongRevCoins }, { "mr_highway_long.bin", "mr_highway_long.bin", "mr_highway_long.bin", "mr_highway_long.bin" } },
+                { g_mrHighwayFinishLine, g_mrHighwayStartPos, 180.0f, "mr_highway_long_Auto.bin", { "MR_highway_long_A.dat", "MR_highway_long_B.dat", "MR_highway_long_C.dat", "MR_highway_long_C.dat" }, { "MR_highway_long_A.dat", "MR_highway_long_B.dat", "MR_highway_long_C.dat", "MR_highway_long_C.dat" }, { 0, 0, 0, 0 }, { g_mrHighwayLongItemBoxes, g_mrHighwayLongItemBoxes, g_mrHighwayLongItemBoxes, g_mrHighwayLongItemBoxes }, { g_mrHighwayLongCoins, g_mrHighwayLongCoins, g_mrHighwayLongCoins, g_mrHighwayLongCoins }, { "mr_highway_long.bin", "mr_highway_long.bin", "mr_highway_long.bin", "mr_highway_long.bin" } },
+                { g_mrHighwayRevFinishLine, g_mrHighwayRevStartPos, 0.0f, "mr_highway_long_Auto_R.bin", { "MR_highway_long_A.dat", "MR_highway_long_B.dat", "MR_highway_long_C.dat", "MR_highway_long_C.dat" }, { "MR_highway_long_A.dat", "MR_highway_long_B.dat", "MR_highway_long_C.dat", "MR_highway_long_C.dat" }, { 0, 0, 0, 0 }, { g_mrHighwayLongRevItemBoxes, g_mrHighwayLongRevItemBoxes, g_mrHighwayLongRevItemBoxes, g_mrHighwayLongRevItemBoxes }, { g_mrHighwayLongRevCoins, g_mrHighwayLongRevCoins, g_mrHighwayLongRevCoins, g_mrHighwayLongRevCoins }, { "mr_highway_long.bin", "mr_highway_long.bin", "mr_highway_long.bin", "mr_highway_long.bin" } },
             },
             { "MR_highway_shade_l.dat", "MR_highway_shade_bl.dat", "MR_highway_shade_cl.dat", "MR_highway_shade_l.dat" },
         },
@@ -3346,8 +3387,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_dkJungleJointNames, g_dkJungleJointNames, g_dkJungleJointNames, g_dkJungleJointNames },
             { "DKA_s_day.dat", "DKA_s_eve.dat", "DKA_s_night.dat", "DK_jungle_short_C.dat" },
             {
-                { g_dkJungleFinishLine, (Vec3f *)g_dkJungleStartPos, 180.0f, "dk_jungle_short_Auto.bin", { "DK_jungle_short_A.dat", "DK_jungle_short_B.dat", "DK_jungle_short_C.dat", "DK_jungle_short_C.dat" }, { "DK_jungle_short_A.dat", "DK_jungle_short_B.dat", "DK_jungle_short_C.dat", "DK_jungle_short_C.dat" }, { 0, 0, 0, 0 }, { g_dkJungleShortItemBoxes, g_dkJungleShortItemBoxes, g_dkJungleShortItemBoxes, g_dkJungleShortItemBoxes }, { g_dkJungleShortCoins, g_dkJungleShortCoins, g_dkJungleShortCoins, g_dkJungleShortCoins }, { "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin" } },
-                { g_dkJungleRevFinishLine, (Vec3f *)g_dkJungleRevStartPos, 0.0f, "dk_jungle_short_Auto_R.bin", { "DK_jungle_short_A.dat", "DK_jungle_short_B.dat", "DK_jungle_short_C.dat", "DK_jungle_short_C.dat" }, { "DK_jungle_short_A.dat", "DK_jungle_short_B.dat", "DK_jungle_short_C.dat", "DK_jungle_short_C.dat" }, { 0, 0, 0, 0 }, { g_dkJungleShortRevItemBoxes, g_dkJungleShortRevItemBoxes, g_dkJungleShortRevItemBoxes, g_dkJungleShortRevItemBoxes }, { g_dkJungleShortRevCoins, g_dkJungleShortRevCoins, g_dkJungleShortRevCoins, g_dkJungleShortRevCoins }, { "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin" } },
+                { g_dkJungleFinishLine, g_dkJungleStartPos, 180.0f, "dk_jungle_short_Auto.bin", { "DK_jungle_short_A.dat", "DK_jungle_short_B.dat", "DK_jungle_short_C.dat", "DK_jungle_short_C.dat" }, { "DK_jungle_short_A.dat", "DK_jungle_short_B.dat", "DK_jungle_short_C.dat", "DK_jungle_short_C.dat" }, { 0, 0, 0, 0 }, { g_dkJungleShortItemBoxes, g_dkJungleShortItemBoxes, g_dkJungleShortItemBoxes, g_dkJungleShortItemBoxes }, { g_dkJungleShortCoins, g_dkJungleShortCoins, g_dkJungleShortCoins, g_dkJungleShortCoins }, { "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin" } },
+                { g_dkJungleRevFinishLine, g_dkJungleRevStartPos, 0.0f, "dk_jungle_short_Auto_R.bin", { "DK_jungle_short_A.dat", "DK_jungle_short_B.dat", "DK_jungle_short_C.dat", "DK_jungle_short_C.dat" }, { "DK_jungle_short_A.dat", "DK_jungle_short_B.dat", "DK_jungle_short_C.dat", "DK_jungle_short_C.dat" }, { 0, 0, 0, 0 }, { g_dkJungleShortRevItemBoxes, g_dkJungleShortRevItemBoxes, g_dkJungleShortRevItemBoxes, g_dkJungleShortRevItemBoxes }, { g_dkJungleShortRevCoins, g_dkJungleShortRevCoins, g_dkJungleShortRevCoins, g_dkJungleShortRevCoins }, { "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3356,8 +3397,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_dkJungleJointNames, g_dkJungleJointNames, g_dkJungleJointNames, g_dkJungleJointNames },
             { "DKA_l_day.dat", "DKA_l_eve.dat", "DKA_l_night.dat", "DK_jungle_long_C.dat" },
             {
-                { g_dkJungleFinishLine, (Vec3f *)g_dkJungleStartPos, 180.0f, "dk_jungle_long_Auto.bin", { "DK_jungle_long_A.dat", "DK_jungle_long_B.dat", "DK_jungle_long_C.dat", "DK_jungle_long_C.dat" }, { "DK_jungle_long_A.dat", "DK_jungle_long_B.dat", "DK_jungle_long_C.dat", "DK_jungle_long_C.dat" }, { 0, 0, 0, 0 }, { g_dkJungleLongItemBoxes, g_dkJungleLongItemBoxes, g_dkJungleLongItemBoxes, g_dkJungleLongItemBoxes }, { g_dkJungleLongCoins, g_dkJungleLongCoins, g_dkJungleLongCoins, g_dkJungleLongCoins }, { "dk_jungle_long.bin", "dk_jungle_long.bin", "dk_jungle_long.bin", "dk_jungle_long.bin" } },
-                { g_dkJungleRevFinishLine, (Vec3f *)g_dkJungleRevStartPos, 0.0f, "dk_jungle_long_Auto_R.bin", { "DK_jungle_long_A.dat", "DK_jungle_long_B.dat", "DK_jungle_long_C.dat", "DK_jungle_long_C.dat" }, { "DK_jungle_long_A.dat", "DK_jungle_long_B.dat", "DK_jungle_long_C.dat", "DK_jungle_long_C.dat" }, { 0, 0, 0, 0 }, { g_dkJungleLongRevItemBoxes, g_dkJungleLongRevItemBoxes, g_dkJungleLongRevItemBoxes, g_dkJungleLongRevItemBoxes }, { g_dkJungleLongRevCoins, g_dkJungleLongRevCoins, g_dkJungleLongRevCoins, g_dkJungleLongRevCoins }, { "dk_jungle_long.bin", "dk_jungle_long.bin", "dk_jungle_long.bin", "dk_jungle_long.bin" } },
+                { g_dkJungleFinishLine, g_dkJungleStartPos, 180.0f, "dk_jungle_long_Auto.bin", { "DK_jungle_long_A.dat", "DK_jungle_long_B.dat", "DK_jungle_long_C.dat", "DK_jungle_long_C.dat" }, { "DK_jungle_long_A.dat", "DK_jungle_long_B.dat", "DK_jungle_long_C.dat", "DK_jungle_long_C.dat" }, { 0, 0, 0, 0 }, { g_dkJungleLongItemBoxes, g_dkJungleLongItemBoxes, g_dkJungleLongItemBoxes, g_dkJungleLongItemBoxes }, { g_dkJungleLongCoins, g_dkJungleLongCoins, g_dkJungleLongCoins, g_dkJungleLongCoins }, { "dk_jungle_long.bin", "dk_jungle_long.bin", "dk_jungle_long.bin", "dk_jungle_long.bin" } },
+                { g_dkJungleRevFinishLine, g_dkJungleRevStartPos, 0.0f, "dk_jungle_long_Auto_R.bin", { "DK_jungle_long_A.dat", "DK_jungle_long_B.dat", "DK_jungle_long_C.dat", "DK_jungle_long_C.dat" }, { "DK_jungle_long_A.dat", "DK_jungle_long_B.dat", "DK_jungle_long_C.dat", "DK_jungle_long_C.dat" }, { 0, 0, 0, 0 }, { g_dkJungleLongRevItemBoxes, g_dkJungleLongRevItemBoxes, g_dkJungleLongRevItemBoxes, g_dkJungleLongRevItemBoxes }, { g_dkJungleLongRevCoins, g_dkJungleLongRevCoins, g_dkJungleLongRevCoins, g_dkJungleLongRevCoins }, { "dk_jungle_long.bin", "dk_jungle_long.bin", "dk_jungle_long.bin", "dk_jungle_long.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3368,8 +3409,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_wcDcityJointNames, g_wcDcityJointNames, g_wcDcityJointNames, g_wcDcityJointNames },
             { "WA_AS.dat", "WA_BS.dat", "WA_BS.dat", "WA_CS.dat" },
             {
-                { g_wcDcityFinishLine, (Vec3f *)g_wcDcityStartPos, 180.0f, "wc_dcity_short_Auto.bin", { "WC_dcity_short_A.dat", "WC_dcity_short_B.dat", "WC_dcity_short_C.dat", "WC_dcity_short_C.dat" }, { "WC_dcity_short_A.dat", "WC_dcity_short_B.dat", "WC_dcity_short_C.dat", "WC_dcity_short_C.dat" }, { 0, 0, 0, 0 }, { g_wcDcityShortItemBoxes, g_wcDcityShortItemBoxes, g_wcDcityShortItemBoxes, g_wcDcityShortItemBoxes }, { g_wcDcityShortCoins, g_wcDcityShortCoins, g_wcDcityShortCoins, g_wcDcityShortCoins }, { "wc_dcity_short.bin", "wc_dcity_short.bin", "wc_dcity_short.bin", "wc_dcity_short.bin" } },
-                { g_wcDcityRevFinishLine, (Vec3f *)g_wcDcityRevStartPos, 0.0f, "wc_dcity_short_Auto_R.bin", { "WC_dcity_short_A.dat", "WC_dcity_short_B.dat", "WC_dcity_short_C.dat", "WC_dcity_short_C.dat" }, { "WC_dcity_short_A.dat", "WC_dcity_short_B.dat", "WC_dcity_short_C.dat", "WC_dcity_short_C.dat" }, { 0, 0, 0, 0 }, { g_wcDcityShortRevItemBoxes, g_wcDcityShortRevItemBoxes, g_wcDcityShortRevItemBoxes, g_wcDcityShortRevItemBoxes }, { g_wcDcityShortRevCoins, g_wcDcityShortRevCoins, g_wcDcityShortRevCoins, g_wcDcityShortRevCoins }, { "wc_dcity_short.bin", "wc_dcity_short.bin", "wc_dcity_short.bin", "wc_dcity_short.bin" } },
+                { g_wcDcityFinishLine, g_wcDcityStartPos, 180.0f, "wc_dcity_short_Auto.bin", { "WC_dcity_short_A.dat", "WC_dcity_short_B.dat", "WC_dcity_short_C.dat", "WC_dcity_short_C.dat" }, { "WC_dcity_short_A.dat", "WC_dcity_short_B.dat", "WC_dcity_short_C.dat", "WC_dcity_short_C.dat" }, { 0, 0, 0, 0 }, { g_wcDcityShortItemBoxes, g_wcDcityShortItemBoxes, g_wcDcityShortItemBoxes, g_wcDcityShortItemBoxes }, { g_wcDcityShortCoins, g_wcDcityShortCoins, g_wcDcityShortCoins, g_wcDcityShortCoins }, { "wc_dcity_short.bin", "wc_dcity_short.bin", "wc_dcity_short.bin", "wc_dcity_short.bin" } },
+                { g_wcDcityRevFinishLine, g_wcDcityRevStartPos, 0.0f, "wc_dcity_short_Auto_R.bin", { "WC_dcity_short_A.dat", "WC_dcity_short_B.dat", "WC_dcity_short_C.dat", "WC_dcity_short_C.dat" }, { "WC_dcity_short_A.dat", "WC_dcity_short_B.dat", "WC_dcity_short_C.dat", "WC_dcity_short_C.dat" }, { 0, 0, 0, 0 }, { g_wcDcityShortRevItemBoxes, g_wcDcityShortRevItemBoxes, g_wcDcityShortRevItemBoxes, g_wcDcityShortRevItemBoxes }, { g_wcDcityShortRevCoins, g_wcDcityShortRevCoins, g_wcDcityShortRevCoins, g_wcDcityShortRevCoins }, { "wc_dcity_short.bin", "wc_dcity_short.bin", "wc_dcity_short.bin", "wc_dcity_short.bin" } },
             },
             { "WC_dcity_shade_s.dat", 0, 0, "WC_dcity_shade_s.dat" },
         },
@@ -3378,8 +3419,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_wcDcityJointNames, g_wcDcityJointNames, g_wcDcityJointNames, g_wcDcityJointNames },
             { "WA_AS.dat", "WA_BS.dat", "WA_BS.dat", "WA_CS.dat" },
             {
-                { g_wcDcityFinishLine, (Vec3f *)g_wcDcityStartPos, 180.0f, "wc_dcity_long_Auto.bin", { "WC_dcity_long_A.dat", "WC_dcity_long_B.dat", "WC_dcity_long_C.dat", "WC_dcity_long_C.dat" }, { "WC_dcity_long_A.dat", "WC_dcity_long_B.dat", "WC_dcity_long_C.dat", "WC_dcity_long_C.dat" }, { 0, 0, 0, 0 }, { g_wcDcityLongItemBoxes, g_wcDcityLongItemBoxes, g_wcDcityLongItemBoxes, g_wcDcityLongItemBoxes }, { g_wcDcityLongCoins, g_wcDcityLongCoins, g_wcDcityLongCoins, g_wcDcityLongCoins }, { "wc_dcity_long.bin", "wc_dcity_long.bin", "wc_dcity_long.bin", "wc_dcity_long.bin" } },
-                { g_wcDcityRevFinishLine, (Vec3f *)g_wcDcityRevStartPos, 0.0f, "wc_dcity_long_Auto_R.bin", { "WC_dcity_long_A.dat", "WC_dcity_long_B.dat", "WC_dcity_long_C.dat", "WC_dcity_long_C.dat" }, { "WC_dcity_long_A.dat", "WC_dcity_long_B.dat", "WC_dcity_long_C.dat", "WC_dcity_long_C.dat" }, { 0, 0, 0, 0 }, { g_wcDcityLongRevItemBoxes, g_wcDcityLongRevItemBoxes, g_wcDcityLongRevItemBoxes, g_wcDcityLongRevItemBoxes }, { g_wcDcityLongRevCoins, g_wcDcityLongRevCoins, g_wcDcityLongRevCoins, g_wcDcityLongRevCoins }, { "wc_dcity_long.bin", "wc_dcity_long.bin", "wc_dcity_long.bin", "wc_dcity_long.bin" } },
+                { g_wcDcityFinishLine, g_wcDcityStartPos, 180.0f, "wc_dcity_long_Auto.bin", { "WC_dcity_long_A.dat", "WC_dcity_long_B.dat", "WC_dcity_long_C.dat", "WC_dcity_long_C.dat" }, { "WC_dcity_long_A.dat", "WC_dcity_long_B.dat", "WC_dcity_long_C.dat", "WC_dcity_long_C.dat" }, { 0, 0, 0, 0 }, { g_wcDcityLongItemBoxes, g_wcDcityLongItemBoxes, g_wcDcityLongItemBoxes, g_wcDcityLongItemBoxes }, { g_wcDcityLongCoins, g_wcDcityLongCoins, g_wcDcityLongCoins, g_wcDcityLongCoins }, { "wc_dcity_long.bin", "wc_dcity_long.bin", "wc_dcity_long.bin", "wc_dcity_long.bin" } },
+                { g_wcDcityRevFinishLine, g_wcDcityRevStartPos, 0.0f, "wc_dcity_long_Auto_R.bin", { "WC_dcity_long_A.dat", "WC_dcity_long_B.dat", "WC_dcity_long_C.dat", "WC_dcity_long_C.dat" }, { "WC_dcity_long_A.dat", "WC_dcity_long_B.dat", "WC_dcity_long_C.dat", "WC_dcity_long_C.dat" }, { 0, 0, 0, 0 }, { g_wcDcityLongRevItemBoxes, g_wcDcityLongRevItemBoxes, g_wcDcityLongRevItemBoxes, g_wcDcityLongRevItemBoxes }, { g_wcDcityLongRevCoins, g_wcDcityLongRevCoins, g_wcDcityLongRevCoins, g_wcDcityLongRevCoins }, { "wc_dcity_long.bin", "wc_dcity_long.bin", "wc_dcity_long.bin", "wc_dcity_long.bin" } },
             },
             { "WC_dcity_shade_l.dat", 0, 0, "WC_dcity_shade_l.dat" },
         },
@@ -3390,8 +3431,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_pcLandJointNames, g_pcLandJointNames, g_pcLandJointNames, g_pcLandJointNames },
             { "PCL_s_day.dat", "PCL_s_day.dat", "PCL_s_day.dat", "PCL_s_day.dat" },
             {
-                { g_pcLandShortFinishLine, (Vec3f *)g_pcLandShortStartPos, 180.0f, "pc_land_short_Auto.bin", { "PC_land_short_a.dat", "PC_land_short_a.dat", "PC_land_short_a.dat", "PC_land_short_a.dat" }, { "PC_land_short_a.dat", "PC_land_short_a.dat", "PC_land_short_a.dat", "PC_land_short_a.dat" }, { 0, 0, 0, 0 }, { g_pcLandShortItemBoxes, g_pcLandShortItemBoxes, g_pcLandShortItemBoxes, g_pcLandShortItemBoxes }, { g_pcLandShortCoins, g_pcLandShortCoins, g_pcLandShortCoins, g_pcLandShortCoins }, { "pc_land_short.bin", "pc_land_short_a.bin", "pc_land_short_b.bin", "pc_land_short_c.bin" } },
-                { g_pcLandShortRevFinishLine, (Vec3f *)g_pcLandShortRevStartPos, 0.0f, "pc_land_short_Auto_R.bin", { "PC_land_short_a.dat", "PC_land_short_a.dat", "PC_land_short_a.dat", "PC_land_short_a.dat" }, { "PC_land_short_a.dat", "PC_land_short_a.dat", "PC_land_short_a.dat", "PC_land_short_a.dat" }, { 0, 0, 0, 0 }, { g_pcLandShortRevItemBoxes, g_pcLandShortRevItemBoxes, g_pcLandShortRevItemBoxes, g_pcLandShortRevItemBoxes }, { g_pcLandShortRevCoins, g_pcLandShortRevCoins, g_pcLandShortRevCoins, g_pcLandShortRevCoins }, { "pc_land_short.bin", "pc_land_short_a.bin", "pc_land_short_b.bin", "pc_land_short_c.bin" } },
+                { g_pcLandShortFinishLine, g_pcLandShortStartPos, 180.0f, "pc_land_short_Auto.bin", { "PC_land_short_a.dat", "PC_land_short_a.dat", "PC_land_short_a.dat", "PC_land_short_a.dat" }, { "PC_land_short_a.dat", "PC_land_short_a.dat", "PC_land_short_a.dat", "PC_land_short_a.dat" }, { 0, 0, 0, 0 }, { g_pcLandShortItemBoxes, g_pcLandShortItemBoxes, g_pcLandShortItemBoxes, g_pcLandShortItemBoxes }, { g_pcLandShortCoins, g_pcLandShortCoins, g_pcLandShortCoins, g_pcLandShortCoins }, { "pc_land_short.bin", "pc_land_short_a.bin", "pc_land_short_b.bin", "pc_land_short_c.bin" } },
+                { g_pcLandShortRevFinishLine, g_pcLandShortRevStartPos, 0.0f, "pc_land_short_Auto_R.bin", { "PC_land_short_a.dat", "PC_land_short_a.dat", "PC_land_short_a.dat", "PC_land_short_a.dat" }, { "PC_land_short_a.dat", "PC_land_short_a.dat", "PC_land_short_a.dat", "PC_land_short_a.dat" }, { 0, 0, 0, 0 }, { g_pcLandShortRevItemBoxes, g_pcLandShortRevItemBoxes, g_pcLandShortRevItemBoxes, g_pcLandShortRevItemBoxes }, { g_pcLandShortRevCoins, g_pcLandShortRevCoins, g_pcLandShortRevCoins, g_pcLandShortRevCoins }, { "pc_land_short.bin", "pc_land_short_a.bin", "pc_land_short_b.bin", "pc_land_short_c.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3400,8 +3441,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_pcLandJointNames, g_pcLandJointNames, g_pcLandJointNames, g_pcLandJointNames },
             { "PCL_l_day.dat", "PCL_l_day.dat", "PCL_l_day.dat", "PCL_l_day.dat" },
             {
-                { g_pcLandLongFinishLine, (Vec3f *)g_pcLandLongStartPos, 0.0f, "pc_land_long_Auto.bin", { "PC_land_long_a.dat", "PC_land_long_a.dat", "PC_land_long_a.dat", "PC_land_long_a.dat" }, { "PC_land_long_a.dat", "PC_land_long_a.dat", "PC_land_long_a.dat", "PC_land_long_a.dat" }, { 0, 0, 0, 0 }, { g_pcLandLongItemBoxes, g_pcLandLongItemBoxes, g_pcLandLongItemBoxes, g_pcLandLongItemBoxes }, { g_pcLandLongCoins, g_pcLandLongCoins, g_pcLandLongCoins, g_pcLandLongCoins }, { "pc_land_long.bin", "pc_land_long_a.bin", "pc_land_long_b.bin", "pc_land_long_c.bin" } },
-                { g_pcLandLongRevFinishLine, (Vec3f *)g_pcLandLongRevStartPos, 204.0f, "pc_land_long_Auto_R.bin", { "PC_land_long_a.dat", "PC_land_long_a.dat", "PC_land_long_a.dat", "PC_land_long_a.dat" }, { "PC_land_long_a.dat", "PC_land_long_a.dat", "PC_land_long_a.dat", "PC_land_long_a.dat" }, { 0, 0, 0, 0 }, { g_pcLandLongRevItemBoxes, g_pcLandLongRevItemBoxes, g_pcLandLongRevItemBoxes, g_pcLandLongRevItemBoxes }, { g_pcLandLongRevCoins, g_pcLandLongRevCoins, g_pcLandLongRevCoins, g_pcLandLongRevCoins }, { "pc_land_long.bin", "pc_land_long_a.bin", "pc_land_long_b.bin", "pc_land_long_c.bin" } },
+                { g_pcLandLongFinishLine, g_pcLandLongStartPos, 0.0f, "pc_land_long_Auto.bin", { "PC_land_long_a.dat", "PC_land_long_a.dat", "PC_land_long_a.dat", "PC_land_long_a.dat" }, { "PC_land_long_a.dat", "PC_land_long_a.dat", "PC_land_long_a.dat", "PC_land_long_a.dat" }, { 0, 0, 0, 0 }, { g_pcLandLongItemBoxes, g_pcLandLongItemBoxes, g_pcLandLongItemBoxes, g_pcLandLongItemBoxes }, { g_pcLandLongCoins, g_pcLandLongCoins, g_pcLandLongCoins, g_pcLandLongCoins }, { "pc_land_long.bin", "pc_land_long_a.bin", "pc_land_long_b.bin", "pc_land_long_c.bin" } },
+                { g_pcLandLongRevFinishLine, g_pcLandLongRevStartPos, 204.0f, "pc_land_long_Auto_R.bin", { "PC_land_long_a.dat", "PC_land_long_a.dat", "PC_land_long_a.dat", "PC_land_long_a.dat" }, { "PC_land_long_a.dat", "PC_land_long_a.dat", "PC_land_long_a.dat", "PC_land_long_a.dat" }, { 0, 0, 0, 0 }, { g_pcLandLongRevItemBoxes, g_pcLandLongRevItemBoxes, g_pcLandLongRevItemBoxes, g_pcLandLongRevItemBoxes }, { g_pcLandLongRevCoins, g_pcLandLongRevCoins, g_pcLandLongRevCoins, g_pcLandLongRevCoins }, { "pc_land_long.bin", "pc_land_long_a.bin", "pc_land_long_b.bin", "pc_land_long_c.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3412,8 +3453,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_kpCastleJointNames, g_kpCastleJointNames, g_kpCastleJointNames, g_kpCastleJointNames },
             { "KPC_s_day.dat", "KPC_s_day.dat", "KPC_s_day.dat", "KP_castle_ground_A.dat" },
             {
-                { g_kpCastleFinishLine, (Vec3f *)g_kpCastleStartPos, 180.0f, "kp_castle_short_Auto.bin", { "KP_castle_ground_A.dat", "KP_castle_ground_A.dat", "KP_castle_ground_A.dat", "KP_castle_ground_A.dat" }, { "KP_castle_ground_A.dat", "KP_castle_ground_A.dat", "KP_castle_ground_A.dat", "KP_castle_ground_A.dat" }, { 0, 0, 0, 0 }, { g_kpCastleShortItemBoxes, g_kpCastleShortItemBoxes, g_kpCastleShortItemBoxes, g_kpCastleShortItemBoxes }, { g_kpCastleShortCoins, g_kpCastleShortCoins, g_kpCastleShortCoins, g_kpCastleShortCoins }, { "kp_castle_short.bin", "kp_castle_short.bin", "kp_castle_short.bin", "kp_castle_short.bin" } },
-                { g_kpCastleRevFinishLine, (Vec3f *)g_kpCastleRevStartPos, 0.0f, "kp_castle_short_Auto_R.bin", { "KP_castle_ground_A.dat", "KP_castle_ground_A.dat", "KP_castle_ground_A.dat", "KP_castle_ground_A.dat" }, { "KP_castle_ground_A.dat", "KP_castle_ground_A.dat", "KP_castle_ground_A.dat", "KP_castle_ground_A.dat" }, { 0, 0, 0, 0 }, { g_kpCastleShortRevItemBoxes, g_kpCastleShortRevItemBoxes, g_kpCastleShortRevItemBoxes, g_kpCastleShortRevItemBoxes }, { g_kpCastleShortRevCoins, g_kpCastleShortRevCoins, g_kpCastleShortRevCoins, g_kpCastleShortRevCoins }, { "kp_castle_short.bin", "kp_castle_short.bin", "kp_castle_short.bin", "kp_castle_short.bin" } },
+                { g_kpCastleFinishLine, g_kpCastleStartPos, 180.0f, "kp_castle_short_Auto.bin", { "KP_castle_ground_A.dat", "KP_castle_ground_A.dat", "KP_castle_ground_A.dat", "KP_castle_ground_A.dat" }, { "KP_castle_ground_A.dat", "KP_castle_ground_A.dat", "KP_castle_ground_A.dat", "KP_castle_ground_A.dat" }, { 0, 0, 0, 0 }, { g_kpCastleShortItemBoxes, g_kpCastleShortItemBoxes, g_kpCastleShortItemBoxes, g_kpCastleShortItemBoxes }, { g_kpCastleShortCoins, g_kpCastleShortCoins, g_kpCastleShortCoins, g_kpCastleShortCoins }, { "kp_castle_short.bin", "kp_castle_short.bin", "kp_castle_short.bin", "kp_castle_short.bin" } },
+                { g_kpCastleRevFinishLine, g_kpCastleRevStartPos, 0.0f, "kp_castle_short_Auto_R.bin", { "KP_castle_ground_A.dat", "KP_castle_ground_A.dat", "KP_castle_ground_A.dat", "KP_castle_ground_A.dat" }, { "KP_castle_ground_A.dat", "KP_castle_ground_A.dat", "KP_castle_ground_A.dat", "KP_castle_ground_A.dat" }, { 0, 0, 0, 0 }, { g_kpCastleShortRevItemBoxes, g_kpCastleShortRevItemBoxes, g_kpCastleShortRevItemBoxes, g_kpCastleShortRevItemBoxes }, { g_kpCastleShortRevCoins, g_kpCastleShortRevCoins, g_kpCastleShortRevCoins, g_kpCastleShortRevCoins }, { "kp_castle_short.bin", "kp_castle_short.bin", "kp_castle_short.bin", "kp_castle_short.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3422,8 +3463,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_kpCastleJointNames, g_kpCastleJointNames, g_kpCastleJointNames, g_kpCastleJointNames },
             { "KPC_l_day.dat", "KPC_l_day.dat", "KPC_l_day.dat", "KP_castle_ground_B.dat" },
             {
-                { g_kpCastleFinishLine, (Vec3f *)g_kpCastleStartPos, 180.0f, "kp_castle_long_Auto.bin", { "KP_castle_ground_B.dat", "KP_castle_ground_B.dat", "KP_castle_ground_B.dat", "KP_castle_ground_B.dat" }, { "KP_castle_ground_B.dat", "KP_castle_ground_B.dat", "KP_castle_ground_B.dat", "KP_castle_ground_B.dat" }, { 0, 0, 0, 0 }, { g_kpCastleLongItemBoxes, g_kpCastleLongItemBoxes, g_kpCastleLongItemBoxes, g_kpCastleLongItemBoxes }, { g_kpCastleLongCoins, g_kpCastleLongCoins, g_kpCastleLongCoins, g_kpCastleLongCoins }, { "kp_castle_long.bin", "kp_castle_long.bin", "kp_castle_long.bin", "kp_castle_long.bin" } },
-                { g_kpCastleRevFinishLine, (Vec3f *)g_kpCastleRevStartPos, 0.0f, "kp_castle_long_Auto_R.bin", { "KP_castle_ground_B.dat", "KP_castle_ground_B.dat", "KP_castle_ground_B.dat", "KP_castle_ground_B.dat" }, { "KP_castle_ground_B.dat", "KP_castle_ground_B.dat", "KP_castle_ground_B.dat", "KP_castle_ground_B.dat" }, { 0, 0, 0, 0 }, { g_kpCastleLongRevItemBoxes, g_kpCastleLongRevItemBoxes, g_kpCastleLongRevItemBoxes, g_kpCastleLongRevItemBoxes }, { g_kpCastleLongRevCoins, g_kpCastleLongRevCoins, g_kpCastleLongRevCoins, g_kpCastleLongRevCoins }, { "kp_castle_long.bin", "kp_castle_long.bin", "kp_castle_long.bin", "kp_castle_long.bin" } },
+                { g_kpCastleFinishLine, g_kpCastleStartPos, 180.0f, "kp_castle_long_Auto.bin", { "KP_castle_ground_B.dat", "KP_castle_ground_B.dat", "KP_castle_ground_B.dat", "KP_castle_ground_B.dat" }, { "KP_castle_ground_B.dat", "KP_castle_ground_B.dat", "KP_castle_ground_B.dat", "KP_castle_ground_B.dat" }, { 0, 0, 0, 0 }, { g_kpCastleLongItemBoxes, g_kpCastleLongItemBoxes, g_kpCastleLongItemBoxes, g_kpCastleLongItemBoxes }, { g_kpCastleLongCoins, g_kpCastleLongCoins, g_kpCastleLongCoins, g_kpCastleLongCoins }, { "kp_castle_long.bin", "kp_castle_long.bin", "kp_castle_long.bin", "kp_castle_long.bin" } },
+                { g_kpCastleRevFinishLine, g_kpCastleRevStartPos, 0.0f, "kp_castle_long_Auto_R.bin", { "KP_castle_ground_B.dat", "KP_castle_ground_B.dat", "KP_castle_ground_B.dat", "KP_castle_ground_B.dat" }, { "KP_castle_ground_B.dat", "KP_castle_ground_B.dat", "KP_castle_ground_B.dat", "KP_castle_ground_B.dat" }, { 0, 0, 0, 0 }, { g_kpCastleLongRevItemBoxes, g_kpCastleLongRevItemBoxes, g_kpCastleLongRevItemBoxes, g_kpCastleLongRevItemBoxes }, { g_kpCastleLongRevCoins, g_kpCastleLongRevCoins, g_kpCastleLongRevCoins, g_kpCastleLongRevCoins }, { "kp_castle_long.bin", "kp_castle_long.bin", "kp_castle_long.bin", "kp_castle_long.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3434,8 +3475,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_rbRoadJointNames, g_rbRoadJointNames, g_rbRoadJointNames, g_rbRoadJointNames },
             { "rb_light_A.dat", "rb_light_B.dat", "rb_light_C.dat", "rb_light_D.dat" },
             {
-                { g_rbRoadFinishLine, (Vec3f *)g_rbRoadStartPos, 180.0f, "rb_road_short_Auto.bin", { "RB_road_short_a.dat", "RB_road_short_b.dat", "RB_road_short_c.dat", "RB_road_short_d.dat" }, { "RB_road_short_a.dat", "RB_road_short_b.dat", "RB_road_short_c.dat", "RB_road_short_d.dat" }, { 0, 0, 0, 0 }, { g_rbRoadShortItemBoxes, g_rbRoadShortItemBoxes, g_rbRoadShortItemBoxes, g_rbRoadShortItemBoxes }, { g_rbRoadShortCoins, g_rbRoadShortCoins, g_rbRoadShortCoins, g_rbRoadShortCoins }, { "rb_road_short.bin", "rb_road_short.bin", "rb_road_short.bin", "rb_road_short.bin" } },
-                { g_rbRoadRevFinishLine, (Vec3f *)g_rbRoadRevStartPos, 0.0f, "rb_road_short_Auto_R.bin", { "RB_road_short_a.dat", "RB_road_short_b.dat", "RB_road_short_c.dat", "RB_road_short_d.dat" }, { "RB_road_short_a.dat", "RB_road_short_b.dat", "RB_road_short_c.dat", "RB_road_short_d.dat" }, { 0, 0, 0, 0 }, { g_rbRoadShortRevItemBoxes, g_rbRoadShortRevItemBoxes, g_rbRoadShortRevItemBoxes, g_rbRoadShortRevItemBoxes }, { g_rbRoadShortRevCoins, g_rbRoadShortRevCoins, g_rbRoadShortRevCoins, g_rbRoadShortRevCoins }, { "rb_road_short.bin", "rb_road_short.bin", "rb_road_short.bin", "rb_road_short.bin" } },
+                { g_rbRoadFinishLine, g_rbRoadStartPos, 180.0f, "rb_road_short_Auto.bin", { "RB_road_short_a.dat", "RB_road_short_b.dat", "RB_road_short_c.dat", "RB_road_short_d.dat" }, { "RB_road_short_a.dat", "RB_road_short_b.dat", "RB_road_short_c.dat", "RB_road_short_d.dat" }, { 0, 0, 0, 0 }, { g_rbRoadShortItemBoxes, g_rbRoadShortItemBoxes, g_rbRoadShortItemBoxes, g_rbRoadShortItemBoxes }, { g_rbRoadShortCoins, g_rbRoadShortCoins, g_rbRoadShortCoins, g_rbRoadShortCoins }, { "rb_road_short.bin", "rb_road_short.bin", "rb_road_short.bin", "rb_road_short.bin" } },
+                { g_rbRoadRevFinishLine, g_rbRoadRevStartPos, 0.0f, "rb_road_short_Auto_R.bin", { "RB_road_short_a.dat", "RB_road_short_b.dat", "RB_road_short_c.dat", "RB_road_short_d.dat" }, { "RB_road_short_a.dat", "RB_road_short_b.dat", "RB_road_short_c.dat", "RB_road_short_d.dat" }, { 0, 0, 0, 0 }, { g_rbRoadShortRevItemBoxes, g_rbRoadShortRevItemBoxes, g_rbRoadShortRevItemBoxes, g_rbRoadShortRevItemBoxes }, { g_rbRoadShortRevCoins, g_rbRoadShortRevCoins, g_rbRoadShortRevCoins, g_rbRoadShortRevCoins }, { "rb_road_short.bin", "rb_road_short.bin", "rb_road_short.bin", "rb_road_short.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3444,8 +3485,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_rbRoadJointNames, g_rbRoadJointNames, g_rbRoadJointNames, g_rbRoadJointNames },
             { "rb_light_A.dat", "rb_light_B.dat", "rb_light_C.dat", "rb_light_D.dat" },
             {
-                { g_rbRoadFinishLine, (Vec3f *)g_rbRoadStartPos, 180.0f, "rb_road_long_Auto.bin", { "RB_road_long_a.dat", "RB_road_long_b.dat", "RB_road_long_c.dat", "RB_road_long_d.dat" }, { "RB_road_long_a.dat", "RB_road_long_b.dat", "RB_road_long_c.dat", "RB_road_long_d.dat" }, { 0, 0, 0, 0 }, { g_rbRoadLongItemBoxes, g_rbRoadLongItemBoxes, g_rbRoadLongItemBoxes, g_rbRoadLongItemBoxes }, { g_rbRoadLongCoins, g_rbRoadLongCoins, g_rbRoadLongCoins, g_rbRoadLongCoins }, { "rb_road_long.bin", "rb_road_long.bin", "rb_road_long.bin", "rb_road_long.bin" } },
-                { g_rbRoadRevFinishLine, (Vec3f *)g_rbRoadRevStartPos, 0.0f, "rb_road_long_Auto_R.bin", { "RB_road_long_a_r.dat", "RB_road_long_b_r.dat", "RB_road_long_c_r.dat", "RB_road_long_d_r.dat" }, { "RB_road_long_a_r.dat", "RB_road_long_b_r.dat", "RB_road_long_c_r.dat", "RB_road_long_d_r.dat" }, { 0, 0, 0, 0 }, { g_rbRoadLongRevItemBoxes, g_rbRoadLongRevItemBoxes, g_rbRoadLongRevItemBoxes, g_rbRoadLongRevItemBoxes }, { g_rbRoadLongRevCoins, g_rbRoadLongRevCoins, g_rbRoadLongRevCoins, g_rbRoadLongRevCoins }, { "rb_road_long_r.bin", "rb_road_long_r.bin", "rb_road_long_r.bin", "rb_road_long_r.bin" } },
+                { g_rbRoadFinishLine, g_rbRoadStartPos, 180.0f, "rb_road_long_Auto.bin", { "RB_road_long_a.dat", "RB_road_long_b.dat", "RB_road_long_c.dat", "RB_road_long_d.dat" }, { "RB_road_long_a.dat", "RB_road_long_b.dat", "RB_road_long_c.dat", "RB_road_long_d.dat" }, { 0, 0, 0, 0 }, { g_rbRoadLongItemBoxes, g_rbRoadLongItemBoxes, g_rbRoadLongItemBoxes, g_rbRoadLongItemBoxes }, { g_rbRoadLongCoins, g_rbRoadLongCoins, g_rbRoadLongCoins, g_rbRoadLongCoins }, { "rb_road_long.bin", "rb_road_long.bin", "rb_road_long.bin", "rb_road_long.bin" } },
+                { g_rbRoadRevFinishLine, g_rbRoadRevStartPos, 0.0f, "rb_road_long_Auto_R.bin", { "RB_road_long_a_r.dat", "RB_road_long_b_r.dat", "RB_road_long_c_r.dat", "RB_road_long_d_r.dat" }, { "RB_road_long_a_r.dat", "RB_road_long_b_r.dat", "RB_road_long_c_r.dat", "RB_road_long_d_r.dat" }, { 0, 0, 0, 0 }, { g_rbRoadLongRevItemBoxes, g_rbRoadLongRevItemBoxes, g_rbRoadLongRevItemBoxes, g_rbRoadLongRevItemBoxes }, { g_rbRoadLongRevCoins, g_rbRoadLongRevCoins, g_rbRoadLongRevCoins, g_rbRoadLongRevCoins }, { "rb_road_long_r.bin", "rb_road_long_r.bin", "rb_road_long_r.bin", "rb_road_long_r.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3456,8 +3497,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_yiLandJointNames, g_yiLandJointNames, g_yiLandJointNames, g_yiLandJointNames },
             { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" },
             {
-                { g_yiLandFinishLine, (Vec3f *)g_yiLandStartPos, 180.0f, "yi_land_short_Auto.bin", { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects }, { g_yiLandShortItemBoxes, g_yiLandShortItemBoxes, g_yiLandShortItemBoxes, g_yiLandShortItemBoxes }, { g_yiLandShortCoins, g_yiLandShortCoins, g_yiLandShortCoins, g_yiLandShortCoins }, { "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin" } },
-                { g_yiLandRevFinishLine, (Vec3f *)g_yiLandRevStartPos, 0.0f, "yi_land_short_Auto_R.bin", { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects }, { g_yiLandShortRevItemBoxes, g_yiLandShortRevItemBoxes, g_yiLandShortRevItemBoxes, g_yiLandShortRevItemBoxes }, { g_yiLandShortRevCoins, g_yiLandShortRevCoins, g_yiLandShortRevCoins, g_yiLandShortRevCoins }, { "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin" } },
+                { g_yiLandFinishLine, g_yiLandStartPos, 180.0f, "yi_land_short_Auto.bin", { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects }, { g_yiLandShortItemBoxes, g_yiLandShortItemBoxes, g_yiLandShortItemBoxes, g_yiLandShortItemBoxes }, { g_yiLandShortCoins, g_yiLandShortCoins, g_yiLandShortCoins, g_yiLandShortCoins }, { "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin" } },
+                { g_yiLandRevFinishLine, g_yiLandRevStartPos, 0.0f, "yi_land_short_Auto_R.bin", { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects }, { g_yiLandShortRevItemBoxes, g_yiLandShortRevItemBoxes, g_yiLandShortRevItemBoxes, g_yiLandShortRevItemBoxes }, { g_yiLandShortRevCoins, g_yiLandShortRevCoins, g_yiLandShortRevCoins, g_yiLandShortRevCoins }, { "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3466,8 +3507,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_yiLandJointNames, g_yiLandJointNames, g_yiLandJointNames, g_yiLandJointNames },
             { "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat" },
             {
-                { g_yiLandFinishLine, (Vec3f *)g_yiLandStartPos, 180.0f, "yi_land_long_Auto.bin", { "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat" }, { "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat" }, { g_yiLandLongObjects, g_yiLandLongObjects, g_yiLandLongObjects, g_yiLandLongObjects }, { g_yiLandLongItemBoxes, g_yiLandLongItemBoxes, g_yiLandLongItemBoxes, g_yiLandLongItemBoxes }, { g_yiLandLongCoins, g_yiLandLongCoins, g_yiLandLongCoins, g_yiLandLongCoins }, { "yi_land_long.bin", "yi_land_long.bin", "yi_land_long.bin", "yi_land_long.bin" } },
-                { g_yiLandRevFinishLine, (Vec3f *)g_yiLandRevStartPos, 0.0f, "yi_land_long_Auto_R.bin", { "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat" }, { "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat" }, { g_yiLandLongObjects, g_yiLandLongObjects, g_yiLandLongObjects, g_yiLandLongObjects }, { g_yiLandLongRevItemBoxes, g_yiLandLongRevItemBoxes, g_yiLandLongRevItemBoxes, g_yiLandLongRevItemBoxes }, { g_yiLandLongRevCoins, g_yiLandLongRevCoins, g_yiLandLongRevCoins, g_yiLandLongRevCoins }, { "yi_land_long.bin", "yi_land_long.bin", "yi_land_long.bin", "yi_land_long.bin" } },
+                { g_yiLandFinishLine, g_yiLandStartPos, 180.0f, "yi_land_long_Auto.bin", { "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat" }, { "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat" }, { g_yiLandLongObjects, g_yiLandLongObjects, g_yiLandLongObjects, g_yiLandLongObjects }, { g_yiLandLongItemBoxes, g_yiLandLongItemBoxes, g_yiLandLongItemBoxes, g_yiLandLongItemBoxes }, { g_yiLandLongCoins, g_yiLandLongCoins, g_yiLandLongCoins, g_yiLandLongCoins }, { "yi_land_long.bin", "yi_land_long.bin", "yi_land_long.bin", "yi_land_long.bin" } },
+                { g_yiLandRevFinishLine, g_yiLandRevStartPos, 0.0f, "yi_land_long_Auto_R.bin", { "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat" }, { "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat", "YI_land_long_a.dat" }, { g_yiLandLongObjects, g_yiLandLongObjects, g_yiLandLongObjects, g_yiLandLongObjects }, { g_yiLandLongRevItemBoxes, g_yiLandLongRevItemBoxes, g_yiLandLongRevItemBoxes, g_yiLandLongRevItemBoxes }, { g_yiLandLongRevCoins, g_yiLandLongRevCoins, g_yiLandLongRevCoins, g_yiLandLongRevCoins }, { "yi_land_long.bin", "yi_land_long.bin", "yi_land_long.bin", "yi_land_long.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3478,8 +3519,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_dnStadiumJointNames, g_dnStadiumJointNames, g_dnStadiumJointNames, g_dnStadiumJointNames },
             { "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat" },
             {
-                { g_dnStadiumFinishLine, (Vec3f *)g_dnStadiumStartPos, 180.0f, "dn_stadium_short_Auto.bin", { "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat" }, { "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat" }, { g_dnStadiumShortObjects, g_dnStadiumShortObjects, g_dnStadiumShortObjects, g_dnStadiumShortObjects }, { g_dnStadiumShortItemBoxes, g_dnStadiumShortItemBoxes, g_dnStadiumShortItemBoxes, g_dnStadiumShortItemBoxes }, { g_dnStadiumShortCoins, g_dnStadiumShortCoins, g_dnStadiumShortCoins, g_dnStadiumShortCoins }, { "dn_stadium_short.bin", "dn_stadium_short.bin", "dn_stadium_short.bin", "dn_stadium_short.bin" } },
-                { g_dnStadiumRevFinishLine, (Vec3f *)g_dnStadiumRevStartPos, 0.0f, "dn_stadium_short_Auto_R.bin", { "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat" }, { "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat" }, { g_dnStadiumShortRevObjects, g_dnStadiumShortRevObjects, g_dnStadiumShortRevObjects, g_dnStadiumShortRevObjects }, { g_dnStadiumShortRevItemBoxes, g_dnStadiumShortRevItemBoxes, g_dnStadiumShortRevItemBoxes, g_dnStadiumShortRevItemBoxes }, { g_dnStadiumShortRevCoins, g_dnStadiumShortRevCoins, g_dnStadiumShortRevCoins, g_dnStadiumShortRevCoins }, { "dn_stadium_short.bin", "dn_stadium_short.bin", "dn_stadium_short.bin", "dn_stadium_short.bin" } },
+                { g_dnStadiumFinishLine, g_dnStadiumStartPos, 180.0f, "dn_stadium_short_Auto.bin", { "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat" }, { "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat" }, { g_dnStadiumShortObjects, g_dnStadiumShortObjects, g_dnStadiumShortObjects, g_dnStadiumShortObjects }, { g_dnStadiumShortItemBoxes, g_dnStadiumShortItemBoxes, g_dnStadiumShortItemBoxes, g_dnStadiumShortItemBoxes }, { g_dnStadiumShortCoins, g_dnStadiumShortCoins, g_dnStadiumShortCoins, g_dnStadiumShortCoins }, { "dn_stadium_short.bin", "dn_stadium_short.bin", "dn_stadium_short.bin", "dn_stadium_short.bin" } },
+                { g_dnStadiumRevFinishLine, g_dnStadiumRevStartPos, 0.0f, "dn_stadium_short_Auto_R.bin", { "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat" }, { "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat" }, { g_dnStadiumShortRevObjects, g_dnStadiumShortRevObjects, g_dnStadiumShortRevObjects, g_dnStadiumShortRevObjects }, { g_dnStadiumShortRevItemBoxes, g_dnStadiumShortRevItemBoxes, g_dnStadiumShortRevItemBoxes, g_dnStadiumShortRevItemBoxes }, { g_dnStadiumShortRevCoins, g_dnStadiumShortRevCoins, g_dnStadiumShortRevCoins, g_dnStadiumShortRevCoins }, { "dn_stadium_short.bin", "dn_stadium_short.bin", "dn_stadium_short.bin", "dn_stadium_short.bin" } },
             },
             { "dn_stadium_shade_as.dat", 0, 0, 0 },
         },
@@ -3488,8 +3529,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_dnStadiumJointNames, g_dnStadiumJointNames, g_dnStadiumJointNames, g_dnStadiumJointNames },
             { "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat" },
             {
-                { g_dnStadiumFinishLine, (Vec3f *)g_dnStadiumStartPos, 180.0f, "dn_stadium_long_Auto.bin", { "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat" }, { "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat" }, { g_dnStadiumLongObjects, g_dnStadiumLongObjects, g_dnStadiumLongObjects, g_dnStadiumLongObjects }, { g_dnStadiumLongItemBoxes, g_dnStadiumLongItemBoxes, g_dnStadiumLongItemBoxes, g_dnStadiumLongItemBoxes }, { g_dnStadiumLongCoins, g_dnStadiumLongCoins, g_dnStadiumLongCoins, g_dnStadiumLongCoins }, { "dn_stadium_long.bin", "dn_stadium_long.bin", "dn_stadium_long.bin", "dn_stadium__long.bin" } },
-                { g_dnStadiumRevFinishLine, (Vec3f *)g_dnStadiumRevStartPos, 0.0f, "dn_stadium_long_Auto_R.bin", { "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat" }, { "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat" }, { g_dnStadiumLongRevObjects, g_dnStadiumLongRevObjects, g_dnStadiumLongRevObjects, g_dnStadiumLongRevObjects }, { g_dnStadiumLongRevItemBoxes, g_dnStadiumLongRevItemBoxes, g_dnStadiumLongRevItemBoxes, g_dnStadiumLongRevItemBoxes }, { g_dnStadiumLongRevCoins, g_dnStadiumLongRevCoins, g_dnStadiumLongRevCoins, g_dnStadiumLongRevCoins }, { "dn_stadium_long.bin", "dn_stadium_long.bin", "dn_stadium_long.bin", "dn_stadium__long.bin" } },
+                { g_dnStadiumFinishLine, g_dnStadiumStartPos, 180.0f, "dn_stadium_long_Auto.bin", { "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat" }, { "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat" }, { g_dnStadiumLongObjects, g_dnStadiumLongObjects, g_dnStadiumLongObjects, g_dnStadiumLongObjects }, { g_dnStadiumLongItemBoxes, g_dnStadiumLongItemBoxes, g_dnStadiumLongItemBoxes, g_dnStadiumLongItemBoxes }, { g_dnStadiumLongCoins, g_dnStadiumLongCoins, g_dnStadiumLongCoins, g_dnStadiumLongCoins }, { "dn_stadium_long.bin", "dn_stadium_long.bin", "dn_stadium_long.bin", "dn_stadium__long.bin" } },
+                { g_dnStadiumRevFinishLine, g_dnStadiumRevStartPos, 0.0f, "dn_stadium_long_Auto_R.bin", { "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat" }, { "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat", "dn_stadium_long_a.dat" }, { g_dnStadiumLongRevObjects, g_dnStadiumLongRevObjects, g_dnStadiumLongRevObjects, g_dnStadiumLongRevObjects }, { g_dnStadiumLongRevItemBoxes, g_dnStadiumLongRevItemBoxes, g_dnStadiumLongRevItemBoxes, g_dnStadiumLongRevItemBoxes }, { g_dnStadiumLongRevCoins, g_dnStadiumLongRevCoins, g_dnStadiumLongRevCoins, g_dnStadiumLongRevCoins }, { "dn_stadium_long.bin", "dn_stadium_long.bin", "dn_stadium_long.bin", "dn_stadium__long.bin" } },
             },
             { "dn_stadium_shade_al.dat", 0, 0, 0 },
         },
@@ -3500,8 +3541,8 @@ CourseData g_courseParamTable[17][2] = {
             { Block2, Block2, Block2, Block2 },
             { "MRA_s_day.dat", "MRA_s_day.dat", "MRA_s_day.dat", "MRA_s_day.dat" },
             {
-                { g_mrHighwayChallengeFinishLine, (Vec3f *)g_mrHighwayChallengeStartPos, 330.0f, 0, { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" }, { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "mr_highway_challenge.bin", "mr_highway_challenge.bin", "mr_highway_challenge.bin", "mr_highway_challenge.bin" } },
-                { g_mrHighwayChallengeFinishLine, (Vec3f *)g_mrHighwayChallengeStartPos, 330.0f, 0, { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" }, { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "mr_highway_challenge.bin", "mr_highway_challenge.bin", "mr_highway_challenge.bin", "mr_highway_challenge.bin" } },
+                { g_mrHighwayChallengeFinishLine, g_mrHighwayChallengeStartPos, 330.0f, 0, { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" }, { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "mr_highway_challenge.bin", "mr_highway_challenge.bin", "mr_highway_challenge.bin", "mr_highway_challenge.bin" } },
+                { g_mrHighwayChallengeFinishLine, g_mrHighwayChallengeStartPos, 330.0f, 0, { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" }, { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "mr_highway_challenge.bin", "mr_highway_challenge.bin", "mr_highway_challenge.bin", "mr_highway_challenge.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3510,8 +3551,8 @@ CourseData g_courseParamTable[17][2] = {
             { Block2, Block2, Block2, Block2 },
             { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" },
             {
-                { g_mrHighwayChallengeFinishLine, (Vec3f *)g_mrHighwayChallengeStartPos, 330.0f, 0, { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" }, { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "mr_highway_challenge.bin", "mr_highway_challenge.bin", "mr_highway_challenge.bin", "mr_highway_challenge.bin" } },
-                { g_mrHighwayChallengeFinishLine, (Vec3f *)g_mrHighwayChallengeStartPos, 330.0f, 0, { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" }, { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "mr_highway_challenge.bin", "mr_highway_challenge.bin", "mr_highway_challenge.bin", "mr_highway_challenge.bin" } },
+                { g_mrHighwayChallengeFinishLine, g_mrHighwayChallengeStartPos, 330.0f, 0, { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" }, { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "mr_highway_challenge.bin", "mr_highway_challenge.bin", "mr_highway_challenge.bin", "mr_highway_challenge.bin" } },
+                { g_mrHighwayChallengeFinishLine, g_mrHighwayChallengeStartPos, 330.0f, 0, { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" }, { "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat", "MR_highway_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "mr_highway_challenge.bin", "mr_highway_challenge.bin", "mr_highway_challenge.bin", "mr_highway_challenge.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3522,8 +3563,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_dkJungleChallengeJointNames, g_dkJungleChallengeJointNames, g_dkJungleChallengeJointNames, g_dkJungleChallengeJointNames },
             { "DKA_s_day.dat", "DKA_s_day.dat", "DKA_s_day.dat", "DKA_s_day.dat" },
             {
-                { g_dkJungleChallengeFinishLine, (Vec3f *)g_dkJungleChallengeStartPos, 180.0f, 0, { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" }, { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin" } },
-                { g_dkJungleChallengeFinishLine, (Vec3f *)g_dkJungleChallengeStartPos, 180.0f, 0, { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" }, { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin" } },
+                { g_dkJungleChallengeFinishLine, g_dkJungleChallengeStartPos, 180.0f, 0, { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" }, { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin" } },
+                { g_dkJungleChallengeFinishLine, g_dkJungleChallengeStartPos, 180.0f, 0, { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" }, { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3532,8 +3573,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_dkJungleChallengeJointNames, g_dkJungleChallengeJointNames, g_dkJungleChallengeJointNames, g_dkJungleChallengeJointNames },
             { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" },
             {
-                { g_dkJungleChallengeFinishLine, (Vec3f *)g_dkJungleChallengeStartPos, 180.0f, 0, { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" }, { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin" } },
-                { g_dkJungleChallengeFinishLine, (Vec3f *)g_dkJungleChallengeStartPos, 180.0f, 0, { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" }, { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin" } },
+                { g_dkJungleChallengeFinishLine, g_dkJungleChallengeStartPos, 180.0f, 0, { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" }, { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin" } },
+                { g_dkJungleChallengeFinishLine, g_dkJungleChallengeStartPos, 180.0f, 0, { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" }, { "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat", "DK_jungle_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin", "dk_jungle_short.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3544,8 +3585,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_wcDcityJointNames, g_wcDcityJointNames, g_wcDcityJointNames, g_wcDcityJointNames },
             { "WA_AS.dat", "WA_AS.dat", "WA_AS.dat", "WA_AS.dat" },
             {
-                { g_wcDcityFinishLine, (Vec3f *)g_wcDcityStartPos, 180.0f, 0, { "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat" }, { "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "wc_dcity_short.bin", "wc_dcity_short.bin", "wc_dcity_short.bin", "wc_dcity_short.bin" } },
-                { g_wcDcityFinishLine, (Vec3f *)g_wcDcityStartPos, 180.0f, 0, { "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat" }, { "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "wc_dcity_short.bin", "wc_dcity_short.bin", "wc_dcity_short.bin", "wc_dcity_short.bin" } },
+                { g_wcDcityFinishLine, g_wcDcityStartPos, 180.0f, 0, { "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat" }, { "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "wc_dcity_short.bin", "wc_dcity_short.bin", "wc_dcity_short.bin", "wc_dcity_short.bin" } },
+                { g_wcDcityFinishLine, g_wcDcityStartPos, 180.0f, 0, { "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat" }, { "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "wc_dcity_short.bin", "wc_dcity_short.bin", "wc_dcity_short.bin", "wc_dcity_short.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3554,8 +3595,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_wcDcityJointNames, g_wcDcityJointNames, g_wcDcityJointNames, g_wcDcityJointNames },
             { "WA_AS.dat", "WA_AS.dat", "WA_AS.dat", "WA_AS.dat" },
             {
-                { g_wcDcityFinishLine, (Vec3f *)g_wcDcityStartPos, 180.0f, 0, { "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat" }, { "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "wc_dcity_challenge.bin", "wc_dcity_challenge.bin", "wc_dcity_challenge.bin", "wc_dcity_challenge.bin" } },
-                { g_wcDcityFinishLine, (Vec3f *)g_wcDcityStartPos, 180.0f, 0, { "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat" }, { "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "wc_dcity_challenge.bin", "wc_dcity_challenge.bin", "wc_dcity_challenge.bin", "wc_dcity_challenge.bin" } },
+                { g_wcDcityFinishLine, g_wcDcityStartPos, 180.0f, 0, { "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat" }, { "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "wc_dcity_challenge.bin", "wc_dcity_challenge.bin", "wc_dcity_challenge.bin", "wc_dcity_challenge.bin" } },
+                { g_wcDcityFinishLine, g_wcDcityStartPos, 180.0f, 0, { "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat" }, { "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat", "WC_dcity_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "wc_dcity_challenge.bin", "wc_dcity_challenge.bin", "wc_dcity_challenge.bin", "wc_dcity_challenge.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3566,8 +3607,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_pcLandChallengeJointNames, g_pcLandChallengeJointNames, g_pcLandChallengeJointNames, g_pcLandChallengeJointNames },
             { "PCL_s_day.dat", "PCL_s_day.dat", "PCL_s_day.dat", "PCL_s_day.dat" },
             {
-                { g_pcLandChallengeFinishLine, (Vec3f *)g_pcLandChallengeStartPos, 180.0f, 0, { "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat" }, { "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat" }, { g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "pc_land_challenge.bin", "pc_land_challenge.bin", "pc_land_challenge.bin", "pc_land_challenge.bin" } },
-                { g_pcLandChallengeFinishLine, (Vec3f *)g_pcLandChallengeStartPos, 180.0f, 0, { "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat" }, { "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat" }, { g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "pc_land_challenge.bin", "pc_land_challenge.bin", "pc_land_challenge.bin", "pc_land_challenge.bin" } },
+                { g_pcLandChallengeFinishLine, g_pcLandChallengeStartPos, 180.0f, 0, { "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat" }, { "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat" }, { g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "pc_land_challenge.bin", "pc_land_challenge.bin", "pc_land_challenge.bin", "pc_land_challenge.bin" } },
+                { g_pcLandChallengeFinishLine, g_pcLandChallengeStartPos, 180.0f, 0, { "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat" }, { "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat" }, { g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "pc_land_challenge.bin", "pc_land_challenge.bin", "pc_land_challenge.bin", "pc_land_challenge.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3576,8 +3617,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_pcLandChallengeJointNames, g_pcLandChallengeJointNames, g_pcLandChallengeJointNames, g_pcLandChallengeJointNames },
             { "PCL_l_day.dat", "PCL_l_day.dat", "PCL_l_day.dat", "PCL_l_day.dat" },
             {
-                { g_pcLandChallengeFinishLine, (Vec3f *)g_pcLandChallengeStartPos, 180.0f, 0, { "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat" }, { "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat" }, { g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "pc_land_challenge.bin", "pc_land_challenge.bin", "pc_land_challenge.bin", "pc_land_challenge.bin" } },
-                { g_pcLandChallengeFinishLine, (Vec3f *)g_pcLandChallengeStartPos, 180.0f, 0, { "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat" }, { "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat" }, { g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "pc_land_challenge.bin", "pc_land_challenge.bin", "pc_land_challenge.bin", "pc_land_challenge.bin" } },
+                { g_pcLandChallengeFinishLine, g_pcLandChallengeStartPos, 180.0f, 0, { "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat" }, { "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat" }, { g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "pc_land_challenge.bin", "pc_land_challenge.bin", "pc_land_challenge.bin", "pc_land_challenge.bin" } },
+                { g_pcLandChallengeFinishLine, g_pcLandChallengeStartPos, 180.0f, 0, { "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat" }, { "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat", "PC_land_challenge.dat" }, { g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects, g_pcLandChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "pc_land_challenge.bin", "pc_land_challenge.bin", "pc_land_challenge.bin", "pc_land_challenge.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3588,8 +3629,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_kpCastleChallengeJointNames, g_kpCastleChallengeJointNames, g_kpCastleChallengeJointNames, g_kpCastleChallengeJointNames },
             { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" },
             {
-                { g_kpCastleChallengeFinishLine, (Vec3f *)g_kpCastleChallengeStartPos, 180.0f, 0, { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" }, { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "kp_castle_challenge.bin", "kp_castle_challenge.bin", "kp_castle_challenge.bin", "kp_castle_challenge.bin" } },
-                { g_kpCastleChallengeFinishLine, (Vec3f *)g_kpCastleChallengeStartPos, 180.0f, 0, { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" }, { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "kp_castle_challenge.bin", "kp_castle_challenge.bin", "kp_castle_challenge.bin", "kp_castle_challenge.bin" } },
+                { g_kpCastleChallengeFinishLine, g_kpCastleChallengeStartPos, 180.0f, 0, { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" }, { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "kp_castle_challenge.bin", "kp_castle_challenge.bin", "kp_castle_challenge.bin", "kp_castle_challenge.bin" } },
+                { g_kpCastleChallengeFinishLine, g_kpCastleChallengeStartPos, 180.0f, 0, { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" }, { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "kp_castle_challenge.bin", "kp_castle_challenge.bin", "kp_castle_challenge.bin", "kp_castle_challenge.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3598,8 +3639,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_kpCastleChallengeJointNames, g_kpCastleChallengeJointNames, g_kpCastleChallengeJointNames, g_kpCastleChallengeJointNames },
             { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" },
             {
-                { g_kpCastleChallengeFinishLine, (Vec3f *)g_kpCastleChallengeStartPos, 180.0f, 0, { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" }, { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "kp_castle_challenge.bin", "kp_castle_challenge.bin", "kp_castle_challenge.bin", "kp_castle_challenge.bin" } },
-                { g_kpCastleChallengeFinishLine, (Vec3f *)g_kpCastleChallengeStartPos, 180.0f, 0, { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" }, { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "kp_castle_challenge.bin", "kp_castle_challenge.bin", "kp_castle_challenge.bin", "kp_castle_challenge.bin" } },
+                { g_kpCastleChallengeFinishLine, g_kpCastleChallengeStartPos, 180.0f, 0, { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" }, { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "kp_castle_challenge.bin", "kp_castle_challenge.bin", "kp_castle_challenge.bin", "kp_castle_challenge.bin" } },
+                { g_kpCastleChallengeFinishLine, g_kpCastleChallengeStartPos, 180.0f, 0, { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" }, { "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat", "KP_castle_challenge.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "kp_castle_challenge.bin", "kp_castle_challenge.bin", "kp_castle_challenge.bin", "kp_castle_challenge.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3610,8 +3651,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_rbRoadJointNames, g_rbRoadJointNames, g_rbRoadJointNames, g_rbRoadJointNames },
             { "rb_light_C.dat", "rb_light_C.dat", "rb_light_C.dat", "rb_light_C.dat" },
             {
-                { g_rbRoadFinishLine, (Vec3f *)g_rbRoadStartPos, 180.0f, 0, { "RB_road_short_c.dat", "RB_road_short_c.dat", "RB_road_short_c.dat", "RB_road_short_c.dat" }, { "RB_road_short_c.dat", "RB_road_short_c.dat", "RB_road_short_c.dat", "RB_road_short_c.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "rb_road_short.bin", "rb_road_short.bin", "rb_road_short.bin", "rb_road_short.bin" } },
-                { g_rbRoadFinishLine, (Vec3f *)g_rbRoadStartPos, 180.0f, 0, { "RB_road_short_c.dat", "RB_road_short_c.dat", "RB_road_short_c.dat", "RB_road_short_c.dat" }, { "RB_road_short_c.dat", "RB_road_short_c.dat", "RB_road_short_c.dat", "RB_road_short_c.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "rb_road_short.bin", "rb_road_short.bin", "rb_road_short.bin", "rb_road_short.bin" } },
+                { g_rbRoadFinishLine, g_rbRoadStartPos, 180.0f, 0, { "RB_road_short_c.dat", "RB_road_short_c.dat", "RB_road_short_c.dat", "RB_road_short_c.dat" }, { "RB_road_short_c.dat", "RB_road_short_c.dat", "RB_road_short_c.dat", "RB_road_short_c.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "rb_road_short.bin", "rb_road_short.bin", "rb_road_short.bin", "rb_road_short.bin" } },
+                { g_rbRoadFinishLine, g_rbRoadStartPos, 180.0f, 0, { "RB_road_short_c.dat", "RB_road_short_c.dat", "RB_road_short_c.dat", "RB_road_short_c.dat" }, { "RB_road_short_c.dat", "RB_road_short_c.dat", "RB_road_short_c.dat", "RB_road_short_c.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "rb_road_short.bin", "rb_road_short.bin", "rb_road_short.bin", "rb_road_short.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3620,8 +3661,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_rbRoadJointNames, g_rbRoadJointNames, g_rbRoadJointNames, g_rbRoadJointNames },
             { "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat" },
             {
-                { g_rbRoadFinishLine, (Vec3f *)g_rbRoadStartPos, 180.0f, 0, { "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat" }, { "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "rb_road_challenge.bin", "rb_road_challenge.bin", "rb_road_challenge.bin", "rb_road_challenge.bin" } },
-                { g_rbRoadFinishLine, (Vec3f *)g_rbRoadStartPos, 180.0f, 0, { "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat" }, { "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "rb_road_challenge.bin", "rb_road_challenge.bin", "rb_road_challenge.bin", "rb_road_challenge.bin" } },
+                { g_rbRoadFinishLine, g_rbRoadStartPos, 180.0f, 0, { "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat" }, { "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "rb_road_challenge.bin", "rb_road_challenge.bin", "rb_road_challenge.bin", "rb_road_challenge.bin" } },
+                { g_rbRoadFinishLine, g_rbRoadStartPos, 180.0f, 0, { "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat" }, { "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat", "RB_road_long_c.dat" }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "rb_road_challenge.bin", "rb_road_challenge.bin", "rb_road_challenge.bin", "rb_road_challenge.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3632,8 +3673,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_yiLandJointNames, g_yiLandJointNames, g_yiLandJointNames, g_yiLandJointNames },
             { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" },
             {
-                { g_yiLandFinishLine, (Vec3f *)g_yiLandStartPos, 180.0f, 0, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin" } },
-                { g_yiLandFinishLine, (Vec3f *)g_yiLandStartPos, 180.0f, 0, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin" } },
+                { g_yiLandFinishLine, g_yiLandStartPos, 180.0f, 0, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin" } },
+                { g_yiLandFinishLine, g_yiLandStartPos, 180.0f, 0, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3642,8 +3683,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_yiLandJointNames, g_yiLandJointNames, g_yiLandJointNames, g_yiLandJointNames },
             { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" },
             {
-                { g_yiLandFinishLine, (Vec3f *)g_yiLandStartPos, 180.0f, 0, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin" } },
-                { g_yiLandFinishLine, (Vec3f *)g_yiLandStartPos, 180.0f, 0, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin" } },
+                { g_yiLandFinishLine, g_yiLandStartPos, 180.0f, 0, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin" } },
+                { g_yiLandFinishLine, g_yiLandStartPos, 180.0f, 0, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat", "YI_land_short_a.dat" }, { g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects, g_yiLandShortObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin", "yi_land_short.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3654,8 +3695,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_dnStadiumJointNames, g_dnStadiumJointNames, g_dnStadiumJointNames, g_dnStadiumJointNames },
             { "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat" },
             {
-                { g_dnStadiumChallengeFinishLine, (Vec3f *)g_dnStadiumChallengeStartPos, 180.0f, 0, { "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat" }, { "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat" }, { g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "dn_stadium_challenge.bin", "dn_stadium_challenge.bin", "dn_stadium_challenge.bin", "dn_stadium_challenge.bin" } },
-                { g_dnStadiumChallengeRevFinishLine, (Vec3f *)g_dnStadiumChallengeRevStartPos, 0.0f, 0, { "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat" }, { "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat" }, { g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "dn_stadium_challenge.bin", "dn_stadium_challenge.bin", "dn_stadium_challenge.bin", "dn_stadium_challenge.bin" } },
+                { g_dnStadiumChallengeFinishLine, g_dnStadiumChallengeStartPos, 180.0f, 0, { "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat" }, { "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat" }, { g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "dn_stadium_challenge.bin", "dn_stadium_challenge.bin", "dn_stadium_challenge.bin", "dn_stadium_challenge.bin" } },
+                { g_dnStadiumChallengeRevFinishLine, g_dnStadiumChallengeRevStartPos, 0.0f, 0, { "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat" }, { "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat" }, { g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "dn_stadium_challenge.bin", "dn_stadium_challenge.bin", "dn_stadium_challenge.bin", "dn_stadium_challenge.bin" } },
             },
             { 0, 0, 0, 0 },
         },
@@ -3664,8 +3705,8 @@ CourseData g_courseParamTable[17][2] = {
             { g_dnStadiumJointNames, g_dnStadiumJointNames, g_dnStadiumJointNames, g_dnStadiumJointNames },
             { "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat", "dn_stadium_short_a.dat" },
             {
-                { g_dnStadiumChallengeFinishLine, (Vec3f *)g_dnStadiumChallengeStartPos, 180.0f, 0, { "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat" }, { "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat" }, { g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "dn_stadium_challenge.bin", "dn_stadium_challenge.bin", "dn_stadium_challenge.bin", "dn_stadium_challenge.bin" } },
-                { g_dnStadiumChallengeRevFinishLine, (Vec3f *)g_dnStadiumChallengeRevStartPos, 0.0f, 0, { "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat" }, { "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat" }, { g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "dn_stadium_challenge.bin", "dn_stadium_challenge.bin", "dn_stadium_challenge.bin", "dn_stadium_challenge.bin" } },
+                { g_dnStadiumChallengeFinishLine, g_dnStadiumChallengeStartPos, 180.0f, 0, { "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat" }, { "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat" }, { g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "dn_stadium_challenge.bin", "dn_stadium_challenge.bin", "dn_stadium_challenge.bin", "dn_stadium_challenge.bin" } },
+                { g_dnStadiumChallengeRevFinishLine, g_dnStadiumChallengeRevStartPos, 0.0f, 0, { "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat" }, { "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat", "dn_stadium_challenge.dat" }, { g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects, g_dnStadiumChallengeObjects }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { "dn_stadium_challenge.bin", "dn_stadium_challenge.bin", "dn_stadium_challenge.bin", "dn_stadium_challenge.bin" } },
             },
             { 0, 0, 0, 0 },
         },
