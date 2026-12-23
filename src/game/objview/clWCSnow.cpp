@@ -6,12 +6,6 @@
 void *operator new(size_t);
 void operator delete(void *) throw();
 #include "game/types/ZoneVolume.h"
-struct ViewParticle {
-    unsigned char active;
-    unsigned char pad[3];
-    float x, y, depth, alpha;
-    float speed, amplitude, angle, angularSpeed;
-};
 #include "game/types/clWCSnow.h"
 extern "C" {
 void CObj_GetEyePosition(void *, Vec3f *);
@@ -48,7 +42,7 @@ clWCSnow::clWCSnow() {
     model = new clNormal3D("ef_snow.dat", 1);
     clNormal3D_SetFlags(model, 0x40000000, 0);
     table = new ZoneVolume(sSnowZones, 2);
-    particles = (ViewParticle *)AllocArray(50 * sizeof(ViewParticle));
+    particles = (SnowParticle *)AllocArray(50 * sizeof(SnowParticle));
     for (i = 0; i < 50; i++) {
         particles[i].active = 0;
     }
@@ -59,7 +53,7 @@ clWCSnow::~clWCSnow() {
     MemoryManager_Free(particles);
     DebugPrintf(" DeleteMapEffect : clWCSnow\n");
 }
-static inline ViewParticle *FindFree(clWCSnow *o) {
+static inline SnowParticle *FindFree(clWCSnow *o) {
     int i;
     for (i = 0; i < 50; i++) {
         if (o->particles[i].active == 0) return &o->particles[i];
@@ -86,10 +80,10 @@ static inline float RandomParam(clWCSnow *o, float lo, float hi) {
 static inline void UpdateParticles(clWCSnow *o, float motion) {
     {
         int j;
-        ViewParticle *q;
+        SnowParticle *q;
         int offset;
-        for (j = 0, offset = 0; j < 50; offset += sizeof(ViewParticle), j++) {
-            q = (ViewParticle *)((char *)o->particles + offset);
+        for (j = 0, offset = 0; j < 50; offset += sizeof(SnowParticle), j++) {
+            q = (SnowParticle *)((char *)o->particles + offset);
             if (q->active) {
                 float speed;
                 q->angle += q->angularSpeed;
@@ -123,7 +117,7 @@ static inline void UpdateParticles(clWCSnow *o, float motion) {
 void clWCSnow::Update() {
     clWCSnow *o = this;
     int i;
-    ViewParticle *p;
+    SnowParticle *p;
     unsigned char wasEnabled;
     void *scene;
     float motion = 0.0f;
@@ -197,7 +191,7 @@ void clWCSnow::Update() {
 }
 void clWCSnow::Draw() {
     clWCSnow *o = this;
-    ViewParticle *p;
+    SnowParticle *p;
     void *scene;
     int i;
     Mtx *view;

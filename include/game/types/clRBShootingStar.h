@@ -2,10 +2,24 @@
 #define GAME_TYPES_CLRBSHOOTINGSTAR_H
 
 #include "game/types/clMapEffectParts.h"
+#include "game/types/HSD_JObj.h"
+#include "game/types/Vec3f.h"
 
 struct clNormal3D;
-struct ViewMatrixParticle;
-struct ViewBillboardParticle;
+
+/* One star: a copy of a star joint's world matrix, stretched at random. */
+struct ShootingStar {
+    float age;
+    HSD_JObj *joint;
+    float matrix[3][4];
+};
+
+/* One sparkle of a star's tail, drawn with the billboard model. */
+struct StarSparkle {
+    float age, scale, alpha;
+    Vec3f pos;
+    float speed, maxAlpha;
+};
 
 /* The RB course's shooting stars (objview/clRBShootingStar.cpp). */
 class clRBShootingStar : public clMapEffectParts {
@@ -16,8 +30,8 @@ public:
     clRBShootingStar(clNormal3D *);
     clNormal3D *model, *billboard;
     int count;
-    ViewMatrixParticle *matrices;
-    ViewBillboardParticle *particles;
+    ShootingStar *matrices;
+    StarSparkle *particles;
     int delay, randomIndex, variationIndex;
 };
 
