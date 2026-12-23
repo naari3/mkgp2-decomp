@@ -5893,11 +5893,11 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   -> clShadow, DemoCam -> HomingMarker; clFlowBtPlease RankingSpriteSlot,
   KartInfoPanel SpritePtr -> SpriteHolder; clEnemyFace Vec3c ->
   SpecialFaceVec (FaceIcon / FaceRing / clEFaceModel done:
-  include/game/types/clEName3D.h, clEFacePoly.h); DbgMenu MenuJointView -> clCSSceneAttract; clMenuInput /
-  BootDispatcher ServiceMenu -> clTestMode; NamCamFlow NamCamText ->
+  include/game/types/clEName3D.h, clEFacePoly.h); DbgMenu MenuJointView -> clCSSceneAttract; NamCamFlow NamCamText ->
   TextManager; ThinkBoxCreate AIKart -> clEnemyThink; WarpDashMgr
-  WarpCorner -> SpecialFaceVec; KartItem HUD28 -> clFAllDisp; PCBCheck
-  LifecycleListener -> PcbListener; HomingMarker EffectObj -> TPLHolder.
+  WarpCorner -> SpecialFaceVec; KartItem HUD28 -> clFAllDisp. (Done 12-23:
+  ServiceMenu -> clTestMode, LifecycleListener -> PcbListener, HomingMarker
+  EffectObj -> TPLHolder.)
 - Tried: HudManager.cpp's constructor is written on the stand-in
   HUDInitView. On the real class with `list(new FlowSceneList)` it is 264
   bytes against 276: the 12 bytes are the base class's vtable store. The

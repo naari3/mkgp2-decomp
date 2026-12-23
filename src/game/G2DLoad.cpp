@@ -82,14 +82,7 @@ struct SpriteTex801F : DrawDesc801F {
 };
 #include "game/types/clTPLLoad.h"
 
-/* Owns one clTPLLoad: TPLHolder_ctor (0x801F7D50) loads it by name,
- * TPLHolder_dtor (0x801F7CD8) deletes it. The sprite functions draw from
- * its textures. */
-struct TPLHolder {
-    clTPLLoad *p;
-    TPLHolder(const char *name);
-    ~TPLHolder();
-};
+#include "game/types/TPLHolder.h"
 struct TextureRect801F { float x, y, width, height; };
 #include "game/types/TEXDescriptor.h"
 extern "C" TEXDescriptor *TEXGetPaletteEntry(void *, unsigned int);

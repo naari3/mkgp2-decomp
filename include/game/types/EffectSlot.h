@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_EFFECTSLOT_H
 #define GAME_TYPES_EFFECTSLOT_H
 
-/* One 2D sprite instance of an EffectObj (0x94: G2DSprite_Init,
+/* One 2D sprite instance of a TPLHolder (0x94: G2DSprite_Init,
  * SpriteParams_SetColor; HomingMarker's markers, clEzMenu's menu sprites). */
 struct EffectSlot {
     EffectSlot();

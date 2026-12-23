@@ -12,7 +12,7 @@
 #pragma inline_max_size(10000)
 #include "game/BootDispatcher_private.h"
 #include "game/TestMenuPage.h"
-#include "game/types/ServiceMenu.h"
+#include "game/types/clTestMode.h"
 #include "game/types/GXTexObj.h"
 
 extern "C" {
@@ -389,10 +389,10 @@ extern "C" unsigned char ServiceButton_Handler() {
     if (InputMgr_GetPlayer(GetInputManager(),0)->IsHeld(0x800)) {
         if (InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x1000)) {
             AcLib_DisableCoinInput();
-            ServiceMenu *menu=new ServiceMenu(11);
+            clTestMode *menu=new clTestMode(11);
             SetSyncTarget(0x35);
             while (menu->pageId!=0x20) {
-                ServiceFrame(); menu->Tick(); menu->Draw();
+                ServiceFrame(); menu->Update(); menu->Draw();
             }
             delete menu;
             Shutdown();

@@ -1012,6 +1012,18 @@ Offset- or number-style names left alone, and why:
   v14 -> pos, f20 -> scale, owner -> kart, mtxA/mtxB -> mtx[2], and the
   effect's pad20 -> faceScale.
 
+## Stand-in classes replaced by the real ones (12-23, fable thread)
+
+- ServiceMenu (clMenuInput.cpp, BootDispatcher.cpp, ServiceButtonPrivate.h)
+  is clTestMode, now in include/game/types/clTestMode.h (was defined in
+  CardCreate_Page.cpp); its Tick() is the real `int Update()`.
+- LifecycleListener (PCBCheck.c) is PcbListener, now in
+  include/game/types/PcbListener.h; g_pcbListener is a `PcbListener *` and
+  PCBComm_Shutdown deletes it instead of calling PcbListener_Dtor.
+- EffectObj (HomingMarker.cpp) is TPLHolder, now in
+  include/game/types/TPLHolder.h (was defined in G2DLoad.cpp).
+  include/game/types/ServiceMenu.h and EffectObj.h are gone.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX

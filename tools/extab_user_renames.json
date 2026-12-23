@@ -237,7 +237,6 @@
     "@283": "@eti_800215C0"
   },
   "src/game/clYokome.cpp": {
-    "__ct__9JobTask15Fv": "__ct__14clResultType00Fv",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@192": "@eti_80029AF8",
@@ -5961,7 +5960,6 @@
   "src/game/clMenuInput.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__11ServiceMenuFi": "__ct__10clTestModeFi",
     "__dt__26teSingleton<11clMenuInput>Fv": "SmallObj_Dtor_VtableB",
     "__vt__11clMenuInput": "clMenuInput_vtable_803FDF40",
     "__vt__26teSingleton<11clMenuInput>": "clMenuInput_data_803FDF28",
@@ -6945,7 +6943,6 @@
     "@89": "global:lbl_803EF91C"
   },
   "src/game/BootDispatcher.cpp": {
-    "__ct__11ServiceMenuFi": "__ct__10clTestModeFi",
     "__ct__11BootDisplayFv": "DisplayContext_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -10446,7 +10443,7 @@
     "@1624": "@eti_80021908",
     "__ct__6TexMgrFv": "TexMgr_Init",
     "__dt__6TexMgrFv": "TextManager_Dtor",
-    "__ct__17LifecycleListenerFv": "__ct__11PcbListenerFv",
+    "__dt__11PcbListenerFv": "PcbListener_Dtor",
     "__ct__13TCPConnObjectFv": "PcbConn_MarkDisabled",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -11140,9 +11137,8 @@
     "@116": "@eti_8002AF80"
   },
   "src/game/HomingMarker.cpp": {
-    "__dt__9EffectObjFv": "TPLHolder_dtor",
+    "__dt__9TPLHolderFv": "TPLHolder_dtor",
     "__dt__10EffectSlotFv": "EffectSlot_dtor",
-    "__ct__9EffectObjFPCc": "__ct__9TPLHolderFPCc",
     "__ct__10EffectSlotFv": "G2DNodeDesc_ctor",
     "@93": "@etb_80010954",
     "@94": "@eti_800264A4",
