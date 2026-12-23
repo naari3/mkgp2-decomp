@@ -48,7 +48,7 @@ void clCamera_DebugDraw(SceneCamera *cam);
 void Jyugemu_ReverseFlag_Render(void *p);
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
-void AISystem_RenderAll(void *p, int flag);
+#include "game/ThinkBoxCreate.h"
 #include "game/clObjCollChecker.h"
 void SoundDirection_DebugDraw(void);
 void DrawEffect_TickAndCull(void);

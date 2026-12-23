@@ -243,7 +243,7 @@ unsigned char IsRaceStarted(void);
 float CalcSoundDirection(void *render, void *path, float *steer, int flag);
 int GetCoinMilage(PlayerData *playerData);
 #include "game/ISESlot.h"
-void RankingMgr_UpdatePositions(void *ai);
+#include "game/ThinkBoxCreate.h"
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
 #include "game/clObjCollChecker.h"
 unsigned char LakituStart_UpdateCountdown(void *lakitu);
@@ -297,7 +297,6 @@ void Jyugemu_ReverseFlag_Render(void *p);
 void CourseEnvironment_RenderObjects_Timed(void *p);
 void CourseEnvironment_RenderSubsystemPass2_Timed(void *p);
 void CourseEnvironment_RenderSubsystemPass4_Timed(void *p);
-void AISystem_RenderAll(void *p, int flag);
 void SoundDirection_DebugDraw(void);
 void DrawEffect_TickAndCull(void);
 void clItemBoxManager_Draw(void *mgr);

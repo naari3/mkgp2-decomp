@@ -695,7 +695,7 @@ signed char AIItemSlot_GetItemTarget(int slot);
 signed char AIItemSlot_GetItemUse(int slot);
 void *GetRaceContextPtr(void);
 void ItemObjectManager_PerFrameUpdate(void *ctx);
-void RankingMgr_UpdatePositions(void *ai);
+#include "game/ThinkBoxCreate.h"
 #include "game/clObjCollChecker.h"
 long long OSGetTime(void);
 float CalcSoundDirection(void *render, void *path, float *steer, int pathSlot);
