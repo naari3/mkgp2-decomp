@@ -723,7 +723,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
 /* 0x801EE7F0..0x801EECD8 (was AI_CalcRivalAvoidance.cpp) */
 namespace unit_AI_CalcRivalAvoidance {
 extern "C" {
-extern void *g_pathSystem;
+extern struct PathManager *g_pathSystem;
 extern AIPairRecord g_aiPairRecords[8];
 extern const float lbl_806DA4E0,lbl_806DA4E8,lbl_806DA4EC,lbl_806DA4F0;
 extern float lbl_806DA4F4,lbl_806DA4F8,lbl_806DA448;

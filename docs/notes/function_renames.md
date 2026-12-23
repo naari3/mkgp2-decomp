@@ -1456,3 +1456,8 @@ Offset- or number-style names left alone, and why:
   __ct__14SpeedInitOwnerFPv -> __ct__14SpeedInitOwnerFP11clCarObject.
 - 12-23, lane 1: ISESlot_Dtor -> __dt__7ISESlotFv (KartItem.cpp, which has a
   mkgp2-pc port patch, now uses `delete seSlots[i]`).
+- 12-23, lane 2: PathManager_RegisterCarObject ->
+  RegisterCarObject__11PathManagerFPfPfPfPvPvi (the json rename that kept the
+  old name is gone; clGameBattle.cpp and TaMode_FrameUpdate.cpp, which have a
+  mkgp2-pc port patch, call `path->RegisterCarObject(...)`; clEnemyThink's
+  path field and its g_pathSystem extern are `PathManager *`).

@@ -36,6 +36,7 @@ extern int g_roundIndex, g_cupId;
 #include "game/types/clHitReaction.h"
 #include "game/types/ItemObject.h"
 
+struct PathManager;
 class clEnemyThink : public clItemBoxResponder, clHitReaction {
 public:
     clEnemyThink(int chara, int id, int character, int arg);
@@ -57,7 +58,7 @@ public:
     AIPosition position;                  /* 0x30 */
     AIPosition previous;                  /* 0x3C */
     float matrix[12];                     /* 0x48 */
-    void *path;                           /* 0x78 */
+    PathManager *path;                    /* 0x78 */
     int pathId, kartId, characterId, arg7;
     float maxSpeed, minSpeed;             /* 0x8C: target speeds (straight, sharpest corner) */
     unsigned char flag94;                 /* 0x94: set when an item box hits */
@@ -218,8 +219,9 @@ unsigned char EnemyParam_IsDebugTextOn(void *);
 #include "game/Profiler.h"
 }
 extern "C" {
-extern void *g_pathSystem;
+extern PathManager *g_pathSystem;
 #include "game/PathManager.h"
+#include "game/types/PathManager.h"
 void GetStartPosition(int, float *, float *, float *);
 #include "game/Debug.h"
 void KartItem_SetParticipantIndex(KartDriver *, int);
@@ -287,7 +289,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int arg)
     Mtx4x4_TransposeTo4x3(m, matrix);
     driver.p->hitReaction = this;
     if (path) {
-        pathId = PathManager_RegisterCarObject(path, &position.x, &position.y, &position.z, 0, driver.p, -1);
+        pathId = path->RegisterCarObject(&position.x, &position.y, &position.z, 0, driver.p, -1);
         if (pathId == -1) DebugPrintf("clEnemyThink : entry error.\n");
     }
     KartItem_SetParticipantIndex(driver.p, pathId);

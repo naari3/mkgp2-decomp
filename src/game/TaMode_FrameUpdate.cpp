@@ -16,7 +16,7 @@ static inline int KartVariant_Get() { return g_kartVariant; }
 static inline void Render_SetReady(void *p) { ((KartDriver *)p)->effectsEnabled = 1; }
 
 static inline int RegisterGhost(float *matrix, void *render) {
-    return PathManager_RegisterCarObject(g_taPathManager, matrix + 12, matrix + 13, matrix + 14, g_taGhostCar, render, 1);
+    return g_taPathManager->RegisterCarObject(matrix + 12, matrix + 13, matrix + 14, g_taGhostCar, render, 1);
 }
 
 /* The shared speed table opens .rodata; the ghost file names (literals in
