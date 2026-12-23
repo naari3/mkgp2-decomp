@@ -2621,10 +2621,10 @@ extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float 
     self->animation->DriveAnimAndSkin(30.0f, 0.0f, self->parts[0]);
     ObjectTree_BlendOrCopy_Timed(self->driver, Archive_GetRootJObj(self->animation), Archive_GetRootJObj(self->driver), 0.0f, 0);
     HeapStats_DumpForTag("model", heap);
-    self->wheel[0] = (struct HSD_JObj *)ResolveJointByName(self->model, mario_cart_tire_fl_joint[characterId]);
-    self->wheel[1] = (struct HSD_JObj *)ResolveJointByName(self->model, mario_cart_tire_fr_joint[characterId]);
-    self->wheel[2] = (struct HSD_JObj *)ResolveJointByName(self->model, mario_cart_tire_rl_joint[characterId]);
-    self->wheel[3] = (struct HSD_JObj *)ResolveJointByName(self->model, mario_cart_tire_rr_joint[characterId]);
+    self->wheel[0] = ResolveJointByName(self->model, mario_cart_tire_fl_joint[characterId]);
+    self->wheel[1] = ResolveJointByName(self->model, mario_cart_tire_fr_joint[characterId]);
+    self->wheel[2] = ResolveJointByName(self->model, mario_cart_tire_rl_joint[characterId]);
+    self->wheel[3] = ResolveJointByName(self->model, mario_cart_tire_rr_joint[characterId]);
     self->ground[0] = ResolveJointByName(self->model, mario_cart_ground_fl_joint[characterId]);
     self->ground[1] = ResolveJointByName(self->model, mario_cart_ground_fr_joint[characterId]);
     self->ground[2] = ResolveJointByName(self->model, mario_cart_ground_rl_joint[characterId]);
@@ -2666,15 +2666,15 @@ extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float 
         self->positionJoint = 0;
     if (self->chara == CHARA_WALUIGI) {
         if (mode == 2 || mode == 3)
-            self->suspensionJoint = (struct HSD_JObj *)ResolveJointByName(self->model, sWaluigiSuspensionJoint);
+            self->suspensionJoint = ResolveJointByName(self->model, sWaluigiSuspensionJoint);
         else
             self->suspensionJoint = 0;
     } else
         self->suspensionJoint = 0;
     if (self->chara == CHARA_BLINKY) {
         if (mode == 2 || mode == 3) {
-            self->propellerJoint = (struct HSD_JObj *)ResolveJointByName(self->model, sMonsterKartPropellerJoint);
-            self->wingJoint = (struct HSD_JObj *)ResolveJointByName(self->model, sMonsterKartWingJoint);
+            self->propellerJoint = ResolveJointByName(self->model, sMonsterKartPropellerJoint);
+            self->wingJoint = ResolveJointByName(self->model, sMonsterKartWingJoint);
         } else {
             self->wingJoint = 0;
             self->propellerJoint = 0;
@@ -2776,10 +2776,10 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     this->animation->DriveAnimAndSkin(30.0f, 0.0f, this->parts[0]);
     BlendRoots(this,Archive_GetRootJObj(this->driver));
     HeapStats_DumpForTag("model",heap);
-    this->wheel[0]=(struct HSD_JObj *)ResolveJointByName(this->model,mario_cart_tire_fl_joint[characterId]);
-    this->wheel[1]=(struct HSD_JObj *)ResolveJointByName(this->model,mario_cart_tire_fr_joint[characterId]);
-    this->wheel[2]=(struct HSD_JObj *)ResolveJointByName(this->model,mario_cart_tire_rl_joint[characterId]);
-    this->wheel[3]=(struct HSD_JObj *)ResolveJointByName(this->model,mario_cart_tire_rr_joint[characterId]);
+    this->wheel[0]=ResolveJointByName(this->model,mario_cart_tire_fl_joint[characterId]);
+    this->wheel[1]=ResolveJointByName(this->model,mario_cart_tire_fr_joint[characterId]);
+    this->wheel[2]=ResolveJointByName(this->model,mario_cart_tire_rl_joint[characterId]);
+    this->wheel[3]=ResolveJointByName(this->model,mario_cart_tire_rr_joint[characterId]);
     this->ground[0]=ResolveJointByName(this->model,mario_cart_ground_fl_joint[characterId]);
     this->ground[1]=ResolveJointByName(this->model,mario_cart_ground_fr_joint[characterId]);
     this->ground[2]=ResolveJointByName(this->model,mario_cart_ground_rl_joint[characterId]);
@@ -2819,13 +2819,13 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     if (mode==2 || mode==3) this->positionJoint=ResolveJointByName(this->model,mario_cart_position_joint[characterId]);
     else this->positionJoint=0;
     if (this->chara==CHARA_WALUIGI) {
-        if (mode==2 || mode==3) this->suspensionJoint=(struct HSD_JObj *)ResolveJointByName(this->model,sWaluigiSuspensionJoint);
+        if (mode==2 || mode==3) this->suspensionJoint=ResolveJointByName(this->model,sWaluigiSuspensionJoint);
         else this->suspensionJoint=0;
     } else this->suspensionJoint=0;
     if (this->chara==CHARA_BLINKY) {
         if (mode==2 || mode==3) {
-            this->propellerJoint=(struct HSD_JObj *)ResolveJointByName(this->model,sMonsterKartPropellerJoint);
-            this->wingJoint=(struct HSD_JObj *)ResolveJointByName(this->model,sMonsterKartWingJoint);
+            this->propellerJoint=ResolveJointByName(this->model,sMonsterKartPropellerJoint);
+            this->wingJoint=ResolveJointByName(this->model,sMonsterKartWingJoint);
         } else { this->wingJoint=0; this->propellerJoint=0; }
     } else { this->wingJoint=0; this->propellerJoint=0; }
     this->baseRotZ=0.0f;
