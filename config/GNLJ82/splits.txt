@@ -1870,6 +1870,7 @@ game/Item_Tick_MameDrink.c:
 	extab       start:0x8000BAB4 end:0x8000BABC
 	extabindex  start:0x80024524 end:0x80024530
 	.text       start:0x8011BE4C end:0x8011C008
+	.sbss       start:0x806D14E8 end:0x806D14F0
 	.sdata2     start:0x806D6CD0 end:0x806D6CD8
 
 game/Item_TibikkoGusuri.c:
