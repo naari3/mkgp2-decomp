@@ -98,13 +98,13 @@ static void Item_Kamen_GroundFade(ItemObject *self, ItemWorkCommon *sub)
 static void Item_Kamen_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 2.0f);
@@ -254,7 +254,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
     float speedCap;
 
     switch (self->subStep) {
-    case 0:
+    case ITEM_STEP_SETUP:
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
         self->hitState = 1;
@@ -266,7 +266,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
         sub->timers[1] = 0;
         sub->u18.f = 0.0f;
         self->subStep++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_HomingScanAndSteer(self, &self->rotation.y, 0);

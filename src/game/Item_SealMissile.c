@@ -99,7 +99,7 @@ extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int tim
 static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 1.0f);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
@@ -107,7 +107,7 @@ static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w)
         Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
         w->timers[0] = 30;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
@@ -125,13 +125,13 @@ static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w)
 static void Item_SealMissile_TetherToKart(ItemObject *self, SealMissileWork *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         w->u14.tether = 0.0f;
         w->u18.tetherScale = self->scale;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(w->u18.tetherScale, 0.087266445f, 0.087266445f, self, &w->u14.tether)) {
@@ -169,12 +169,12 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
         self->subStep++;
     case 1:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 1.0f);
             w->u14.pitchVel = 0.0f;
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         Vec3_Lerp(&self->position, target, self->position, w->u14.pitchVel);
@@ -408,12 +408,12 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
         self->subStep++;
     case 1:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 1.0f);
             w->u14.pitchVel = 0.0f;
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         Vec3_Lerp(&self->position, target, self->position, w->u14.pitchVel);
@@ -579,7 +579,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
 void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &w->u14.groundY, 0);
         if (self->mode != 5) {
             w->timers[0] = 10;
@@ -601,7 +601,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w)
             SpriteSlot_SetScale(&self->sprite, 1.0f);
         }
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
 

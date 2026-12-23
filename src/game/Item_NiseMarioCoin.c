@@ -71,13 +71,13 @@ static void Item_NiseMarioCoin_BobFade(ItemObject *self, BobItemWork *sub)
 static void Item_NiseMarioCoin_OrbitBack(ItemObject *self, BobItemWork *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 0.8f);

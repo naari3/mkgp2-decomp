@@ -668,12 +668,12 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub)
     Vec se;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         sub->u14.angle = 2.0f;
         se = self->position;
         SoundMgr_PlaySE_Positional(0xAB, &se, 0);
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     sub->u14.angle -= 0.2f;
@@ -709,12 +709,12 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
     unsigned char *spark;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         work->u14.speed = 2.0f;
         work->timers[0] = 0x14;
         work->timers[1] = 0;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
 

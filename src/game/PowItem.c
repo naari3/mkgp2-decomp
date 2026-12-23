@@ -141,7 +141,7 @@ static void PowItem_OrbitBack(ItemObject *self, PowWork *sub)
     int code;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&sub->anchorOffset.x, &self->position.x,
@@ -149,7 +149,7 @@ static void PowItem_OrbitBack(ItemObject *self, PowWork *sub)
         sub->timer = 0x1e;
         self->step++;
         break;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 3.0f);
@@ -167,14 +167,14 @@ static void PowItem_TetherToKart(ItemObject *self, PowWork *sub)
     int code;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
         self->sprite.castShadow = 0;
         sub->groundY = 0.0f;
         sub->tetherScale = self->scale;
         self->step++;
         break;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     code = Item_AdvanceTetherToJoint13(sub->tetherScale, 0.087266445f, 0.087266445f, self, &sub->groundY);
@@ -194,7 +194,7 @@ void PowItem_TickHitResolve(ItemObject *self, PowWork *sub)
     Vec probePos;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         posCopy = self->position;
         ItemObject_GetGroundTypeAt((float *)&posCopy, &sub->groundY, 0);
         if ((int)(unsigned char)self->mode != 5) {
@@ -211,7 +211,7 @@ void PowItem_TickHitResolve(ItemObject *self, PowWork *sub)
         }
         self->step++;
         break;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (sub->timer == 0) {

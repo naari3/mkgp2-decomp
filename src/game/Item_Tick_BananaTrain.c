@@ -55,7 +55,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
     ItemObject *n;
 
     switch (self->subStep) {
-    case 0:
+    case ITEM_STEP_SETUP:
         for (i = 0; i < 3; i++) {
             if (ITEM(sub, i) != 0) {
                 ItemTracker_AcquireLock(ITEM(sub, i));
@@ -68,7 +68,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
         sub->timers[0] = 600;
         sub->timers[1] = 60;
         self->subStep++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
 

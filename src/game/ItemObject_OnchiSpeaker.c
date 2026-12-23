@@ -61,7 +61,7 @@ extern int Item_OrbitAnchorKart(ItemObject *, Vec *, unsigned int, float, float)
 static void OnchiSpeaker_OrbitBack(ItemObject *item, OnchiSpeakerTickState *state)
 {
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
         item->sprite.castShadow = 0;
         SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
@@ -70,7 +70,7 @@ static void OnchiSpeaker_OrbitBack(ItemObject *item, OnchiSpeakerTickState *stat
         state->timer = 30;
         item->step++;
         break;
-    case 1: break;
+    case ITEM_STEP_RUN: break;
     }
     Item_DecayVelocityScalar(item, 3.0f);
     if (Item_OrbitAnchorKart(item, &state->delta, state->timer, 0.26179934f, 0.26179934f)) {
@@ -83,7 +83,7 @@ static void OnchiSpeaker_OrbitBack(ItemObject *item, OnchiSpeakerTickState *stat
 static void OnchiSpeaker_TetherToKart(ItemObject *item, OnchiSpeakerTickState *state)
 {
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
         item->sprite.castShadow = 0;
         SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
@@ -92,7 +92,7 @@ static void OnchiSpeaker_TetherToKart(ItemObject *item, OnchiSpeakerTickState *s
         state->lift = item->scale;
         item->step++;
         break;
-    case 1: break;
+    case ITEM_STEP_RUN: break;
     }
     if (Item_AdvanceTetherToJoint13(state->lift, 0.087266445f, 0.087266445f, item, &state->height)) {
         item->sprite.animated = 0;
@@ -122,7 +122,7 @@ void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
         item->subStep = 0;
     case 1:
         switch (item->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 2, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 1.0f);
             GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
@@ -139,7 +139,7 @@ void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
             }
             item->subStep++;
             break;
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         if (FinalLapCoinJump_CheckActiveForObject(state->target)) {
@@ -196,14 +196,14 @@ void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
     case 2:
         Mtx44_GetTranslation_RowMajor(&kart, KartDriver_GetKartRootMtx(state->target));
         switch (item->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 1.0f);
             Vec3_Subtract_DestFirst(&state->anchor, &item->position, &kart);
             GetSpawnPosition(&state->vel, 0.0f, 2.0f, 0.0f);
             item->subStep++;
             break;
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         item->sprite.alpha -= 0.05f;
@@ -237,7 +237,7 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
     Vec root;
     float height;
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
         SpriteSlot_SetScale(&item->sprite, 1.0f);
         ItemObject_GetGroundTypeAt(item->position, &state->height, 0);
@@ -252,7 +252,7 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
         }
         item->step++;
         break;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (state->timer == 0) {
@@ -393,7 +393,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
         break;
     case 2:
         switch (item->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             ItemTracker_AcquireLock(item);
             ItemTracker_SetTrackPhase(item, 1);
             item->hitState = 1;
@@ -406,7 +406,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
             state->timers[1] = 0;
             item->subStep++;
             break;
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         Item_HomingScanAndSteer(item, &item->rotation.y, 0);

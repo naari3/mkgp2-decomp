@@ -17,13 +17,13 @@ extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, flo
 static void Item_UsaMimi_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 2.0f);
@@ -182,7 +182,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
     int collision;
 
     switch (self->subStep) {
-    case 0:
+    case ITEM_STEP_SETUP:
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
@@ -194,7 +194,7 @@ void Item_UsaMimi_Homing(ItemObject *self, ItemWorkCommon *sub)
         sub->timers[0] = 300;
         sub->timers[1] = 0;
         self->subStep++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_HomingScanAndSteer(self, &self->rotation.y, 0);

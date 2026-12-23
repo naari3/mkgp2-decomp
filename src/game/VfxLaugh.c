@@ -36,13 +36,13 @@ void VfxLaugh_Tick(DrawEffect *self, const Vec *pos, signed char visible, float 
 void VfxLaughInner_Tick(DrawEffect *self)
 {
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&self->slot, 0x56, 0);
         self->slot.visible = 1;
         self->flags[0] = 0;
         self->state++;
         break;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
 }

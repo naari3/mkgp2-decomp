@@ -28,13 +28,13 @@ extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int tim
 static void Item_KinokoNoKona_OrbitBack(ItemObject *self, ItemWorkCommon *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
         w->timers[0] = 30;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 2.0f);
@@ -48,13 +48,13 @@ static void Item_KinokoNoKona_OrbitBack(ItemObject *self, ItemWorkCommon *w)
 static void Item_KinokoNoKona_TetherToKart(ItemObject *self, ItemWorkCommon *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         w->u14.tether = 0.0f;
         w->u18.tetherScale = self->scale;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(w->u18.tetherScale, 0.087266445f, 0.087266445f, self, &w->u14.tether)) {
@@ -69,7 +69,7 @@ static void Item80100828_SpawnAndFade(ItemObject *self, ItemWorkCommon *w)
     unsigned char *p;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         p = ItemObject_SpawnWithAlias(0x66, 0xFF);
         if (p != 0) {
             p[0x1DC] = w->aliased;
@@ -80,7 +80,7 @@ static void Item80100828_SpawnAndFade(ItemObject *self, ItemWorkCommon *w)
             *(unsigned int *)(p + 0x184) = (unsigned int)w->driver;
         }
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Vec3_Scale(0.5f, &self->velocity, &self->velocity);
@@ -95,10 +95,10 @@ static void Item80100828_SpawnAndFade(ItemObject *self, ItemWorkCommon *w)
 static void Item_KinokoNoKona_Fall(ItemObject *self, ItemWorkCommon *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         w->timers[0] = 10;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     self->velocity.y += -0.1f;
@@ -172,7 +172,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
             self->hitState = 1;
@@ -180,7 +180,7 @@ void Item_KinokoNoKona_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             sub->timers[0] = 10;
             sub->timers[1] = 0;
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         self->velocity.y += -0.1f;

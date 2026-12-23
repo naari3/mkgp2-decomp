@@ -77,4 +77,12 @@ typedef struct DrawEffectLinks {
     /* 0xC4 */ signed char flags[4];
 } DrawEffectLinks;
 
+/* The first two values of DrawEffect::state (and step): the first case of an
+ * effect's `switch (state)` binds its resources and advances (falling
+ * through); the second only waits for the per-frame code after it. */
+enum DrawEffectStatePhase {
+    DRAWEFFECT_STATE_SETUP = 0,
+    DRAWEFFECT_STATE_RUN = 1
+};
+
 #endif /* GAME_TYPES_DRAWEFFECT_H */

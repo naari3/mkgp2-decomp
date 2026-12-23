@@ -106,14 +106,14 @@ extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int tim
 static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
         w->timers[0] = 30;
         Item_FireBall_SpawnHitFlash(self, w, 6, 0.0f);
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 1.2f);
@@ -127,13 +127,13 @@ static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w)
 static void Item_FireBall_TetherToKart(ItemObject *self, ThrownItemWork *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         w->u18.groundY = 0.0f;
         w->tetherScale = self->scale;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->u18.groundY)) {
@@ -149,7 +149,7 @@ static void Item8010670C_GroundFade(ItemObject *self, ThrownItemWork *w)
     float gy;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
         if (self->mode != 5) {
             w->timers[0] = 10;
@@ -157,7 +157,7 @@ static void Item8010670C_GroundFade(ItemObject *self, ThrownItemWork *w)
             w->timers[0] = 0;
         }
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (w->timers[0] == 0) {
@@ -473,10 +473,10 @@ static inline void Item8010670C_Rebound(ItemObject *self, ThrownItemWork *w)
     Vec tp;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_PrepareHitRebound(self, &w->offset, &w->anchor, &w->timers[0]);
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (w->timers[0] == 0) {

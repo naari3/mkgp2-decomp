@@ -59,12 +59,12 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub, Vec *g1, Vec *g
     float gy;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         *g1 = self->position;
         ItemObject_GetGroundTypeAt(g1, &sub->u14.groundY, 0);
         self->velocity.y = 0.0f;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     self->sprite.alpha = self->sprite.alpha - 0.1f;
@@ -85,13 +85,13 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub, Vec *g1, Vec *g
 static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 2.0f);
@@ -112,7 +112,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
     int collision;
 
     switch (self->subStep) {
-    case 0:
+    case ITEM_STEP_SETUP:
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
         self->hitState = 1;
@@ -124,7 +124,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
         sub->timers[1] = 0;
         sub->fx = DrawEffect_SpawnDirect(Effect_Res76_MatrixSource_Init);
         self->subStep++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
@@ -227,13 +227,13 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub)
     unsigned char *e;
 
     switch (self->subStep) {
-    case 0:
+    case ITEM_STEP_SETUP:
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         sub->child = ItemObject_AllocGabyou();
         self->sprite.animated = 1;
         self->sprite.alpha = 0.0f;
         self->subStep++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_RenderFlyingFromKart(self, sub->child, 1, 1.0f, 2.6179934f, 1.5f);
@@ -340,11 +340,11 @@ void Item_Tick_HigeMissile(ItemObject *self)
         switch (self->mode) {
         case 0:
             switch (self->step) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
                 Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
                 self->step++;
-            case 1:
+            case ITEM_STEP_RUN:
                 break;
             }
             c = sub->anchor;

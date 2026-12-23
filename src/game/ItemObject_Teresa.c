@@ -78,7 +78,7 @@ static void Teresa_Burst(ItemObject *self, TeresaWork *sub)
 static void Teresa_OrbitBack(ItemObject *self, TeresaWork *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
@@ -86,7 +86,7 @@ static void Teresa_OrbitBack(ItemObject *self, TeresaWork *sub)
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 1.0f);
@@ -100,7 +100,7 @@ static void Teresa_OrbitBack(ItemObject *self, TeresaWork *sub)
 static void Teresa_TetherToKart(ItemObject *self, TeresaWork *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
@@ -108,7 +108,7 @@ static void Teresa_TetherToKart(ItemObject *self, TeresaWork *sub)
         sub->u14.groundY = 0.0f;
         sub->tetherScale = self->scale;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(sub->tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.groundY) != 0) {
@@ -249,12 +249,12 @@ extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, fl
 static void Teresa_Fade(ItemObject *self, TeresaWork *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 4, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 1.0f);
         sub->timers[0] = 40;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 1.0f);

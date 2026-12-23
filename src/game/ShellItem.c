@@ -323,7 +323,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             self->sprite.animated = 1;
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
@@ -336,7 +336,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             sub->timers[1] = 0;
             self->subStep = 1;
             /* fallthrough */
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);

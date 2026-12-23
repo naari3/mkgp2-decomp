@@ -32,7 +32,7 @@ void KartFootEffect_Tick(DrawEffect *self) {
     Vec *camera;
     if (self->driver) Mtx44_GetTranslation_RowMajor(&parent,KartDriver_GetKartRootMtx(self->driver));
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         self->slot.resource=g_kartFootResources[BANK][ROLE][SLOT];
         VfxSlot_BindResourceEx(&self->slot,(unsigned char)self->slot.resource,0);
         if (ROLE==1) self->rot.z=0.017453289f*footRoleScale[SLOT];
@@ -41,7 +41,7 @@ void KartFootEffect_Tick(DrawEffect *self) {
         if(self->driver) Vec3_Subtract_DestFirst(&self->offset,&self->pos,&parent);
         self->state++;
         break;
-    case 1: break;
+    case DRAWEFFECT_STATE_RUN: break;
     }
     self->param[0]+=0.6666667f;
     phase=self->param[0];

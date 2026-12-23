@@ -69,14 +69,14 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
 static void BananaTriple_OrbitBack(ItemObject *item, BananaState *state)
 {
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
         item->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&state->delta, &item->position, &item->hitBy->position);
         state->timer = 30;
         item->step++;
         break;
-    case 1: break;
+    case ITEM_STEP_RUN: break;
     }
     if (item->kind != ITEM_JUMBO_BANANA) Item_DecayVelocityScalar(item, 2.5f);
     else Item_DecayVelocityScalar(item, 8.0f);
@@ -88,14 +88,14 @@ static void BananaTriple_OrbitBack(ItemObject *item, BananaState *state)
 static void BananaTriple_TetherToKart(ItemObject *item, BananaState *state)
 {
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
         item->sprite.castShadow = 0;
         state->height = 0.0f;
         state->lift = item->scale;
         item->step++;
         break;
-    case 1: break;
+    case ITEM_STEP_RUN: break;
     }
     if (Item_AdvanceTetherToJoint13(state->lift, 0.08726644515991211f, 0.08726644515991211f, item, &state->height)) {
         item->sprite.animated = 0; item->state = 3; item->step = 0;
@@ -130,7 +130,7 @@ void BananaTriple_StuckOnDriverTick_32to36(ItemObject *item, BananaDriverState *
         break;
     case 2:
         switch (item->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             if (state->dispatchHit) ItemHit_Dispatch(item, 0, &item->position, state->driver);
             state->delta.y = 2.0f;
             state->delta.x *= 0.5f;
@@ -142,7 +142,7 @@ void BananaTriple_StuckOnDriverTick_32to36(ItemObject *item, BananaDriverState *
             }
             item->subStep++;
             break;
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         if (state->timer == 0) {
@@ -183,7 +183,7 @@ void BananaTriple_OnImpactTick_32to36(ItemObject *item, ItemWorkCommon *state)
 {
     float height;
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY, 0);
         if ((int)(unsigned char)item->mode != 5) state->timers[0] = 10;
         else state->timers[0] = 0;
@@ -193,7 +193,7 @@ void BananaTriple_OnImpactTick_32to36(ItemObject *item, ItemWorkCommon *state)
         }
         item->step++;
         break;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (state->timers[0] == 0) {

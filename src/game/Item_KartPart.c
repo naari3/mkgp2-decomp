@@ -169,13 +169,13 @@ static void Item8010376C_Explode(ItemObject *self, ThrownItemWork *w)
 static void Item_KartPart_OrbitBack(ItemObject *self, ThrownItemWork *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
         w->timers[0] = 30;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 2.0f);
@@ -189,13 +189,13 @@ static void Item_KartPart_OrbitBack(ItemObject *self, ThrownItemWork *w)
 static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         w->u18.groundY = 0.0f;
         w->tetherScale = self->scale;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->u18.groundY)) {
@@ -248,7 +248,7 @@ static void Item8010376C_GroundFade(ItemObject *self, ThrownItemWork *w)
     float gy;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
         if (self->mode != 5) {
             w->timers[0] = 10;
@@ -259,7 +259,7 @@ static void Item8010376C_GroundFade(ItemObject *self, ThrownItemWork *w)
             self->velocity.y = 0.0f;
         }
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (w->timers[0] == 0) {

@@ -201,13 +201,13 @@ static void GreenShell_Break(ItemObject *self, GreenShellWork *w)
 static void GreenShell_OrbitBack(ItemObject *self, GreenShellWork *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&w->launchPos, &self->position, &self->hitBy->position);
         w->timers[0] = 30;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 1.75f);
@@ -221,13 +221,13 @@ static void GreenShell_OrbitBack(ItemObject *self, GreenShellWork *w)
 static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         w->groundY = 0.0f;
         w->spin = self->scale;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(w->spin, 0.087266445f, 0.087266445f, self, &w->groundY)) {
@@ -242,10 +242,10 @@ static void GreenShell_Rebound(ItemObject *self, GreenShellWork *w)
     Vec root;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_PrepareHitRebound(self, &w->rebound, &w->launchPos, &w->timers[0]);
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (w->timers[0] == 0) {
@@ -266,7 +266,7 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w)
     float gy;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0);
         if (self->mode != 5) {
             w->timers[0] = 10;
@@ -277,7 +277,7 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w)
             self->velocity.y = 0.0f;
         }
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (w->timers[0] == 0) {

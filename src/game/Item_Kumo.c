@@ -160,7 +160,7 @@ extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, flo
 static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 1.0f);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
@@ -168,7 +168,7 @@ static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub)
         Vec3_Subtract_DestFirst(&sub->offset, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 3.0f);
@@ -182,7 +182,7 @@ static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub)
 static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 1.0f);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
@@ -190,7 +190,7 @@ static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub)
         sub->u14.grow = 0.0f;
         sub->tetherScale = self->scale;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(sub->tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.grow)) {
@@ -464,7 +464,7 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub)
     float gy;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         g1 = self->position;
         ItemObject_GetGroundTypeAt(&g1, &sub->u14.grow, 0);
         if (self->mode != 5) {
@@ -476,7 +476,7 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub)
             self->velocity.y = 0.0f;
         }
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (sub->timers[0] == 0) {
