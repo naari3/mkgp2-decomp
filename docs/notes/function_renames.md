@@ -101,6 +101,10 @@ if it spells them):
   snapNext (skip smoothing for one frame), mtx1C -> smoothedMtx, fade60/64 ->
   fade/fadeStep, vec70 -> fixedPosition, heightA4 -> heightOffset, bumpA8 ->
   groundBump, spinB0/B4 -> tiltStep/tilt, fxD0 -> effectLevel.
+- clCSKartModel (from the joint and file names it loads): obj8 -> tires
+  (cart_tire.dat), obj10 -> kartPose, anims14 -> anims, obj24/jobj28 ->
+  ponytail/ponytailJoint (pony.dat, Peach), jobj2C..38 -> tireSetFL/FR/RL/RR,
+  jobj3C/40/44 -> handGooJoint/handPaJoint/handFinJoint.
 
 ## Kept as they are (12-23)
 
