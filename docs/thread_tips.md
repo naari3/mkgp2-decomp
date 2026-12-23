@@ -8017,3 +8017,26 @@ changes main.dol or does not compile:
 
 To retry one: `rmlocal`-style removal of the declaration, a clean build
 (`rm -rf build/GNLJ82/src`), and `python3 -I tools/host_check.py`.
+
+## Static inline copies of an extern function are not needed (sysdolphin, 12-23)
+
+Several sysdolphin units carried `static inline` copies of functions the
+header declares extern (texp_inline.h, lobj_inline.h, `Private*` copies,
+"own static copy" blocks with `__<unit>` rename macros for other
+compilers), switched on per old piece with `#define`/`#undef`. None was
+needed: the units compile with `-inline auto`, so a plain definition of the
+real function earlier in the file is expanded at every later use, and the
+linker drops the out-of-line copy when nothing calls it (the unit keeps its
+.comment). What to do with another such copy:
+
+- Put the real function where melee has it (before its first use), as a
+  plain function, and call it by its real name. Assert texts are a check:
+  `#cond` spells the name the original wrote (texp's asserts say
+  `HSD_TExpGetType(texp)`).
+- Use melee's storage class (`static`, `static inline`, extern) where melee
+  has the function; a helper melee lacks is game-version code, leave it.
+- Plain `static` helpers (lobj setup_*_lightobj) are still compiled in
+  place by the deferred inliner, so their literals are pooled where they
+  stand: that put lobj's 50.0F before 1048576.0F and let lobj_constants.c go.
+- Not every copy goes: lobj's LObjGetActiveByIndex/ByID/GetNbActive differ
+  from the real ones in register use, and stay with a comment.
