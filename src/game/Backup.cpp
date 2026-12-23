@@ -7,6 +7,7 @@
  * game/BackupShadowCopy.h: BackupData plus the two views the copy routines
  * read it through. */
 
+extern "C" {
 #include "game/Backup_GetMinutesSinceBoot_private.h"
 #include "game/types/CoinCounters.h"
 #include "game/types/HiScoreName.h"
@@ -32,18 +33,17 @@ PcbIpEntry g_pcbIpTable[4] = {
 extern int acModifyMyIPaddr(const char *ip, int mask);
 extern unsigned int AcSock_InetAddr(const char *ip);
 
-typedef unsigned short wchar;
+typedef wchar_t wchar;
 
-/* The unit's small zero data, 0x806D1110..0x806D1130. A C unit emits these
- * tentative definitions in reverse, so the highest address comes first. */
-int g_taLastInsertedRank; /* last inserted rank */
-int g_backupBusy;
-int g_backupWriteDelay;
-unsigned char g_backupAvailable;
-const char *g_buildDate; /* __DATE__ of the build, "Feb  6 2007" */
-const char *g_buildTime; /* __TIME__ of the build */
-int g_bootCountdownFrames;
+/* The unit's small zero data, 0x806D1110..0x806D1130, in address order. */
 int g_frameCounter;
+int g_bootCountdownFrames;
+const char *g_buildTime; /* __TIME__ of the build */
+const char *g_buildDate; /* __DATE__ of the build, "Feb  6 2007" */
+unsigned char g_backupAvailable;
+int g_backupWriteDelay;
+int g_backupBusy;
+int g_taLastInsertedRank; /* last inserted rank */
 /* The name and the kart of each cup's default records: full-width
  * "Mario", "DK", "Wario", "Pac", "KING" and "Peach" (Shift-JIS codes). */
 #define W_MARIO L"\x826C\x8281\x8292\x8289\x828F"
@@ -640,7 +640,7 @@ void Backup_Shutdown(void)
  * same messages as PcbIdToIpAndModify and shares this file's string pool,
  * so it is the same translation unit. Still written against its own view of
  * the record (aggregate copies of the four blocks). */
-#pragma cplusplus on
+} /* extern "C" */
 #pragma options align=packed
 struct BootPair { virtual void key(); unsigned long long value; };
 #pragma options align=reset
