@@ -1298,7 +1298,6 @@ void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
 {
     DrawEffectLinks *ext;
     HornBlastCurve *curve;
-    unsigned char **child;
     int i;
     int j;
 

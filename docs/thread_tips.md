@@ -5241,6 +5241,8 @@ checked against the traces of this unit:
   Update and Draw grow by 44 to 52 bytes). Making SceneCache_Acquire inline
   does not protect the wrappers; it is expanded as well (its estimate is
   under 512).
+  (Later the same day: the pragma is gone; the unit is built with
+  `-inline deferred,noauto`, see "Marks re-read with the inlining rules".)
 - Reading of the target's order with these rules:
   clCSPartsSales's constructor is an inline function (it follows
   clCSPartsSales_Create in the tables, which is where a stored inline
@@ -5382,6 +5384,40 @@ opposite `-inline auto` / `noauto` setting and compares. Result on 12-23:
   (ClearBuffers) and clFlowCourseBanner.h (CourseBanner_Update, 26
   statements) can each be traded for a unit-wide noauto with the same object.
   That only moves the setting, so they were left as they are.
+
+## Marks re-read with the inlining rules (12-23)
+
+- clNormal3D.cpp, PrepareRotations (call of clNormal3D_CountJObjs through a
+  local pointer): the reason is the 512 limit. Called by name, the recursive
+  counter is an automatic-inline candidate and its estimate is added to
+  PrepareRotations' own 462, so PrepareRotations is refused in
+  Object_DriveAnimAndSkin (trace: est=514). The pointer hides the callee.
+  Natural forms tried, all 4 instructions off (the clear loop's index in r28,
+  target r29): the test and the by-name call in the function with
+  AllocRotations / ResetRotations inlines around them (either order), one
+  inline with a `bool first` parameter called in both arms, the count passed
+  as an inline parameter. Everything written in the function: 53 to 73 off.
+  So the target has one more temporary in front of the clear index than
+  these forms give; the pointer local supplies it today.
+- clMnYesNoWindow_Create (`auto_inline off`): the unit is one unit (its float
+  pool is shared and deduplicated across the class and the YesNo_* service
+  functions), Create lies before YesNo_Open, so neither a split nor "no
+  deferred, target order" explains it. Other `X_Create` functions of three
+  statements stay out of line the same way (clMnSystem01Single_Create,
+  clCSPartsSales_Create in clCSSceneAttract); a common cause is likely and
+  not found.
+- clCSSceneAttract.cpp: its `#pragma auto_inline off` had no `reset`, so it
+  covered everything from clCSPartsSales_Create to the end of the file, and
+  nothing in front of it is expanded automatically either. The unit is now
+  built with `-inline deferred,noauto` and has no pragma (object identical).
+  A statement-form inline called inside `?:`, `&&`, `||` or the right side
+  of a comma is NOT a way to keep a call: CInline_ExpandStatement serializes
+  such a statement into ifs and expands it anyway (tried on the Sales call
+  site: both callers still expand Create).
+- clCSResultChallenge_TickHud: without `deferred` and without the pragma all
+  functions are identical, but the order is then the source order (reverse
+  of the target), and in target order TickHud is defined before Update and
+  gets expanded.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
@@ -6189,3 +6225,38 @@ copies with guessed names. Method that kept every step byte-identical:
   stack `OnHitEvent` it passes is an ItemObject-shaped event (kind at 0x08,
   position at 0xA0). Still a view: `KartItemObj`, the destructor written in
   C with its own owner wrappers (for the extab).
+
+## Partial views: what is left and why (lane 2, 12-23 04:10Z)
+
+A "partial view" here is a struct in src/game with a `pad`/`unk` array
+member. 164 on 12-23 03:45Z, 115 after this round. Classes:
+
+- Real type already in a header: 37 -> 3. Left: PodiumPose's SceneModel (= LObjList)
+  and clCSSceneAttract's CourseCamAnim (= clACamera; that file only takes
+  mechanical renames), car.cpp's KartItemObj (the C body of ~clCarObject;
+  needs a real destructor). KartItem.c's joint getter reads KartDriver's
+  18 named joints from 0xE8 (wheel[4], ground[4], barJoint ... fireJoint).
+- Real type known, no header yet: 43 -> 30. Most are one file's own struct
+  (PowWork, LampTester, ObjGroup, PCB comm blocks) or the clAction* family
+  in EffectSteering.c; ThinkBoxCreate.cpp has several views of one AI class
+  (AIFrameOwner, KartAI, GPOwner, AIItemOwner, AIItemState).
+- Stride cursors: 5 (car.cpp ItemLane*, ItemCat*, StlListValRef).
+- Unknown: 48 -> 47. Not views (complete structs with alignment padding):
+  31 -> 30. Unused views were dropped. clMenu and clFAllDisp have headers
+  now; clFAllDisp is abstract there (a pure slot keeps its table), so
+  KartItem.c still news a sized HUD28 stand-in for it.
+
+Findings that may help later:
+- A Scene3D is clCamera. Scene3D.c's C half now names `struct clCamera`;
+  0x24 is the recorded point count, 0x28 (archive) is what the C helpers
+  test, 0x34 holds 1024 recorded points before the projection block at
+  0x3034. A 0x3090-byte camera with restart/speed/frame at 0x3084 is a
+  clACamera (ChallengeGoalCamera, the attract course camera).
+- HSD_CObj (game/types/HSD_CObj.h) and HSD_ClassInfo
+  (game/types/HSD_ClassInfo.h, the class.h layout; release 0x30, destroy
+  0x34) are shared now; HSD_DObj has pobj at 0x0C (DObj.h is gone).
+- ItemObject work slots: a held item's kart is common.driver (0x98 of the
+  work), the carrot's kart is common.target (0x9C); "launch" (0xA0) is also
+  the flag that frees the await-then-free placeholder and the homing match.
+- RivalRun: RRRivalAI is the C view of RIRival; both share RIRivalInfo
+  (0x04 is the drift boost; > 0 marks a fast rival).

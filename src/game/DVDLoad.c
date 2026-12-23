@@ -143,7 +143,7 @@ Archive *DVDLoad_OpenAllocReadRelocSync(const char *path)
 
     if (archive->header.nb_reloc != 0) {
         size = archive->header.nb_reloc * 4;
-            archive->reloc_info = HSD_MemAlloc(ROUND32(size));
+        archive->reloc_info = HSD_MemAlloc(ROUND32(size));
         if (archive->reloc_info == 0) {
             goto fail;
         }
@@ -154,7 +154,7 @@ Archive *DVDLoad_OpenAllocReadRelocSync(const char *path)
     }
     if (archive->header.nb_public != 0) {
         size = archive->header.nb_public * 8;
-            archive->public_info = HSD_MemAlloc(ROUND32(size));
+        archive->public_info = HSD_MemAlloc(ROUND32(size));
         if (archive->public_info == 0) {
             goto fail;
         }
@@ -165,7 +165,7 @@ Archive *DVDLoad_OpenAllocReadRelocSync(const char *path)
     }
     if (archive->header.nb_extern != 0) {
         size = archive->header.nb_extern * 8;
-            archive->extern_info = HSD_MemAlloc(ROUND32(size));
+        archive->extern_info = HSD_MemAlloc(ROUND32(size));
         if (archive->extern_info == 0) {
             goto fail;
         }
@@ -175,7 +175,7 @@ Archive *DVDLoad_OpenAllocReadRelocSync(const char *path)
         offset += size;
     }
     if ((size = archive->header.file_size - offset) != 0) {
-            archive->symbols = HSD_MemAlloc(ROUND32(size));
+        archive->symbols = HSD_MemAlloc(ROUND32(size));
         if (archive->symbols == 0) {
             goto fail;
         }

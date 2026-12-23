@@ -37,7 +37,6 @@ void Item_UsaMimi_DropAndFade(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec pos;
     float groundY;
-    float h;
 
     switch (self->step) {
     case 0:
@@ -107,7 +106,6 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub)
     Vec dir;
     int i;
     unsigned char *e;
-    float r;
 
     Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(sub->target));
     switch (self->step) {

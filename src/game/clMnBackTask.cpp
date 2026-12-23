@@ -607,7 +607,6 @@ void clMnPedalSprTask::Update() {
     type = self->type;
     count = self->counter;
     int i;
-    CountdownResStep *e;
     switch (type) {
     case 0:
         LOOKUP_BANNER_RES();

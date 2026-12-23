@@ -1545,8 +1545,6 @@ void clDNStartDino::SpawnFire() {
 
 void clDNStartDino::Draw() {
     Mtx m;
-    Hinoko *h;
-    int c;
     int i;
 
     if (hideGate == 1) {

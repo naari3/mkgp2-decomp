@@ -424,10 +424,7 @@ extern "C" void DebugLog_LvIdMsg(int lv, int id, const char *msg);
 
 #include "game/types/FlowEntry.h"
 
-struct SeqMenuScene {
-    char pad[0x14];
-    SeqMenuScene(FlowEntry *entries);
-};
+#include "game/types/clMenu.h"
 
 #include "game/types/FlowDispatcher.h"
 
@@ -436,7 +433,7 @@ inline FlowDispatcher::FlowDispatcher(FlowEntry *t, int s) {
     currentIndex = s;
     DebugPrintf(kFlowDebugText);
     HeapStats_DumpForTag(lbl_806D2264, 0);
-    menu = (FlowObject *)new SeqMenuScene(entries);
+    menu = (FlowObject *)new clMenu((MenuEntry *)entries);
     if (s == -4) {
         current = menu;
     } else {

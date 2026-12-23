@@ -13,8 +13,8 @@
 extern int Object_RenderJObjTree(void *jobj, int flag);
 
 #pragma exceptions on
-int SuikaBallObj_Render(void **param_1) {
-    void *jobj = *param_1;
+int SuikaBallObj_Render(void **self) {
+    void *jobj = *self;
     if (jobj != 0) {
         return Object_RenderJObjTree(jobj, 7);
     }

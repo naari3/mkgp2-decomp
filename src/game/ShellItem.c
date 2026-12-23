@@ -477,7 +477,6 @@ void ShellItem_Update(ItemObject *self)
     Vec pos;
     Vec rot;
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
-    int code;
 
     switch (self->state) {
     case 0:
