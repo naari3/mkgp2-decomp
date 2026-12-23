@@ -440,7 +440,7 @@ game/clItemBoxResponder.cpp:
 	.data       start:0x803F9D00 end:0x803F9D10
 	.sdata      start:0x806CEEB8 end:0x806CEEC0
 
-game/ItemSelect.c:
+game/ItemSelect.cpp:
 	extab       start:0x80007DC0 end:0x80007E10
 	extabindex  start:0x80020D5C end:0x80020DBC
 	.text       start:0x8006012C end:0x80061054
@@ -2047,7 +2047,7 @@ game/clCGameMR.cpp:
 game/autodata/sdata2_806D7300.c:
 	.sdata2     start:0x806D7300 end:0x806D7318
 
-game/BiribiriLand.c:
+game/BiribiriLand.cpp:
 	extab       start:0x8000CE64 end:0x8000D014
 	extabindex  start:0x80024B6C end:0x80024BA8
 	.text       start:0x801341E4 end:0x8013558C
@@ -2060,7 +2060,7 @@ game/BiribiriLand.c:
 game/autodata/sdata2_806D7320.c:
 	.sdata2     start:0x806D7320 end:0x806D7378
 
-game/RivalRun.c:
+game/RivalRun.cpp:
 	extab       start:0x8000D014 end:0x8000D228
 	extabindex  start:0x80024BA8 end:0x80024C20
 	.text       start:0x8013558C end:0x801375D8
@@ -2262,9 +2262,6 @@ game/clCSPartsYNWindow.c:
 	.sdata      start:0x806CF7A0 end:0x806CF7B0
 	.sdata2     start:0x806D7B58 end:0x806D7C18
 
-game/autodata/sdata2_806D7C18.c:
-	.sdata2     start:0x806D7C18 end:0x806D7CD8
-
 game/clCSResultChallenge.cpp:
 	extab       start:0x8000DFAC end:0x8000E208
 	extabindex  start:0x80025328 end:0x800253DC
@@ -2272,6 +2269,7 @@ game/clCSResultChallenge.cpp:
 	.rodata     start:0x80362778 end:0x80362858
 	.data       start:0x8048F000 end:0x8048F038
 	.sdata      start:0x806CF7B0 end:0x806CF7C8
+	.sdata2     start:0x806D7C18 end:0x806D7CD8
 
 game/clCSResultGP.cpp:
 	extab       start:0x8000E208 end:0x8000E2A0
@@ -3078,7 +3076,7 @@ game/clFlowCourse.cpp:
 	.sdata2     start:0x806D9ED8 end:0x806D9F70
 
 game/autodata/sdata2_806D9F70.c:
-	.sdata2     start:0x806D9F70 end:0x806DA020
+	.sdata2     start:0x806D9F70 end:0x806D9FA8
 
 game/clFlowBtPlease.cpp:
 	extab       start:0x80014EB4 end:0x80015204
@@ -3087,6 +3085,7 @@ game/clFlowBtPlease.cpp:
 	.rodata     start:0x8039BF88 end:0x8039C600
 	.data       start:0x8049B4A8 end:0x8049B550
 	.sdata      start:0x806CFE78 end:0x806CFE98
+	.sdata2     start:0x806D9FA8 end:0x806DA020
 
 game/autodata/data_8049B550.c:
 	.data       start:0x8049B550 end:0x8049B5C8
@@ -3941,13 +3940,10 @@ game/EnmyFaceEffect.cpp:
 	.sbss       start:0x806D1A80 end:0x806D1A88
 	.sdata2     start:0x806DB5E0 end:0x806DB680
 
-game/FaceIcon_Reset.c:
-	.text       start:0x802300C8 end:0x802300CC
-
 game/EName3D.cpp:
 	extab       start:0x8001C15C end:0x8001C1DC
 	extabindex  start:0x8002A98C end:0x8002A9D4
-	.text       start:0x802300CC end:0x80230644
+	.text       start:0x802300C8 end:0x80230644
 	.rodata     start:0x803DAE88 end:0x803DAF98
 	.data       start:0x804EE1C8 end:0x804EE248
 	.sdata      start:0x806D0630 end:0x806D0640

@@ -3,13 +3,7 @@
 #pragma use_lmw_stmw on
 #include "game/ObjectChainRenderPrivate.h"
 #include "game/GameIds.h"
-static inline unsigned char ChainNeedsEval(HSD_JObj *j) {
-    unsigned char result;
-    if (!j) __assert("jobj.h", 0x25d, "jobj");
-    result = 0;
-    if (!(j->flags & JOBJ_USER_DEFINED_MTX) && (j->flags & JOBJ_MTX_DIRTY)) result = 1;
-    return result;
-}
+#include "game/JObjInline.h"
 /* ASSUMED: a function the linker dropped. The file's pool starts with 0.0f
  * in front of the "jobj.h" strings, but ObjectChain_RenderInZRange reaches
  * the strings first. Something generated in front of it used 0.0f; its name
@@ -36,7 +30,7 @@ void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, voi
         ChainMtx *mtx;
         ChainVec pos;
         if (!node) __assert("jobj.h", 0x47c, "jobj");
-        if (node && ChainNeedsEval(node)) HSD_JObjSetupMatrixSub(node);
+        if (node && HSD_JObjMtxIsDirty(node)) HSD_JObjSetupMatrixSub(node);
         mtx = (ChainMtx *)((char *)node + 0x44);
         if (hi >= 0.0f) {
             pos.x = (*mtx)[0][3] - cam->eye.x;

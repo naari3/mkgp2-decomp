@@ -5,7 +5,7 @@
 
 struct CarObject; struct ChallengeGoalCamera; struct CourseEnvironment; struct HSD_LObj; struct LakituStart; struct clObjCollChecker; struct PathManager; struct RIRival; struct RaceHud; struct clCamera; struct clJobRunner; struct clShadow;
 
-/* The RB rival-run challenge (src/game/RivalRun.c). */
+/* The RB rival-run challenge (src/game/RivalRun.cpp). */
 struct clCGameRB : clCGame {
     virtual int Update();
     virtual void Draw();

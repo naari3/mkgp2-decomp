@@ -1,6 +1,9 @@
 /* ItemSelect, 0x8006012C..0x80061054: a kart's item roulette. */
 /* Item roulette state of a kart: cancel a pending drop, hand over an item
  * (or queue it while one is held), and start a roulette spin. */
+#include "game/ItemSelectChildSprite.h"
+
+extern "C" {
 #include "game/ItemBoxProcessPickupPrivate.h"
 #include "game/GameIds.h"
 
@@ -296,8 +299,6 @@ void ItemBox_ProcessPickup(ItemSelect *self, void *car, int unused, void *input,
     }
 }
 
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /* Slot helpers and lifecycle. The slot count depends on g_itemChoiceMode:
  * 4 slots when it is 1, 6 otherwise. For the player's roulette (playSE == 1)
  * the item button lights of the cabinet are cleared through the StrPcb. */
@@ -309,8 +310,6 @@ extern BackupData g_backupData;
 
 /* Heap / child-object helpers */
 #include "game/MemoryManager_Alloc.h"
-extern void __dt__21ItemSelectChildSpriteFv(void *child, int flag);   /* child-obj free */
-extern void __ct__21ItemSelectChildSpriteFi(void *child, int mode);   /* child-obj init  */
 
 /* Init retains the ordinary three-argument C ABI. */
 void *ItemSelect_Init(void *self, void *vtable, int mode);
@@ -357,7 +356,7 @@ void ItemSelect_Reset(ItemSelect *self, unsigned char newValue) {
 
 void *ItemSelect_Dtor(ItemSelect *self, short freeSelf) {
     if (self != 0) {
-        __dt__21ItemSelectChildSpriteFv(self->hud, 1);
+        delete self->hud;
         self->hud = 0;
         self->cooldown = 0;
         if (self->playSE == 1) {
@@ -371,17 +370,7 @@ void *ItemSelect_Dtor(ItemSelect *self, short freeSelf) {
 }
 
 
-/* The child constructor's observed ABI is (self, mode), and its layout
- * reaches +0x40. A real new expression supplies allocation-failure cleanup. */
-C_REGION_END
-#pragma cplusplus on
-class ItemSelectChild {
-    unsigned char storage[0x44];
-public:
-    ItemSelectChild(int mode);
-};
-
-extern "C" void *ItemSelect_Init(void *selfArg, void *vtable, int mode) {
+void *ItemSelect_Init(void *selfArg, void *vtable, int mode) {
     ItemSelect *self = (ItemSelect *)selfArg;
     ItemSlot *cursor = self->slots;
     int i = 0;
@@ -401,7 +390,7 @@ extern "C" void *ItemSelect_Init(void *selfArg, void *vtable, int mode) {
     self->spinning = 0;
     self->pad_74 = 0;
     self->queuedItem = -1;
-    self->hud = new ItemSelectChild(mode);
+    self->hud = new ItemSelectChildSprite(mode);
     self->playSE = mode;
     self->cooldown = 0;
     if (self->playSE == 1) {
@@ -409,3 +398,5 @@ extern "C" void *ItemSelect_Init(void *selfArg, void *vtable, int mode) {
     }
     return self;
 }
+
+} /* extern "C" */

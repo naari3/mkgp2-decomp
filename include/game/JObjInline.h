@@ -12,6 +12,7 @@
  * (tools/extab_renumber.py).
  */
 #include "game/types/HSD_JObj.h"
+#include "game/JObjNav.h"
 
 #ifdef __cplusplus
 extern "C" {

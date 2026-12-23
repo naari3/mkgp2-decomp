@@ -1,6 +1,9 @@
-#include "game/types/c_region.h"
+#include "game/types/VObj.h"
+#include "game/types/clDrawManager.h"
+#include "game/types/clScreenEffect.h"
+extern VObj *g_itemBoxManager;
+extern "C" {
 #include "game/HudPartMask.h"
-C_REGION_BEGIN
 /* Exact asm_fn implementation for the remaining RivalRun unit members. */
 /* Generated from the nine dtk auto_RivalRun_* target assembly fragments. */
 /* Keep function/extab/extabindex order aligned with the target ranges. */
@@ -45,8 +48,7 @@ typedef struct RRRivalAI {
     void *rivalRender;         /* 0x50 */
 } RRRivalAI;
 
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 #include "game/SceneFog.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/sprite/Sprite.h"
@@ -65,7 +67,6 @@ struct clObjCollChecker; struct RIRival;
 /* Race a rival kart (MiniGame mode 3). */
 #include "game/types/clCGameRB.h"
 
-C_REGION_BEGIN
 
 #include "game/types/HSD_LObj.h"
 
@@ -632,14 +633,12 @@ float g_rivalAiSteerDeadzone = 0.4f;
 float g_rivalAiSpeedBase = 100.0f;
 float g_rivalAiSpeedRange = 100.0f;
 float g_rivalAiSteerFull = 1.0f;
-C_REGION_END
 /* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): an uncalled
  * type check puts the RTTI names "clCGameRB",
  * "clCGame" (.sdata2) and "clJobRunner" here in the pool, ahead of the
  * Lakitu file name; mwld strips the function. */
 clCGameRB *clCGameRB::CheckType(clJobRunner *p) { return dynamic_cast<clCGameRB *>(p); }
-#pragma cplusplus reset
-C_REGION_BEGIN
+extern "C" {
 extern const char g_lakituStartFile[] = "jyugemu_start.dat";
 
 /* === extracted from auto_RivalRun_Draw_text === */
@@ -664,16 +663,12 @@ extern void HudManager_DrawAll(void *);
 extern void HSD_StateInvalidate(int);
 
 /* --- extern decls: sda21-referenced data --- */
-extern void *g_screenEffect;
-extern void *g_drawManager;
-extern void *g_itemBoxManager;
 
 /* --- function index (1 fns, .text 0x8013558C..0x80135734) ---
  * [  0] 0x8013558C size:0x1A8   global RivalRun_Draw
  */
 
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 
 #pragma exceptions on
 
@@ -709,8 +704,7 @@ void clCGameRB::Draw() {
     }
 }
 
-#pragma cplusplus reset
-C_REGION_BEGIN
+extern "C" {
 
 /* === extracted from auto_RivalRun_Update_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -769,8 +763,7 @@ unsigned int g_rivalRunCamInterest[3];
  */
 
 /* --- forward decls --- */
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 #include "game/types/clInputInterface.h"
 
 /* The idle test is an inline helper: written in Update's body, its 0.1f is
@@ -875,8 +868,7 @@ int clCGameRB::Update()
     }
     return -2;
 }
-#pragma cplusplus reset
-C_REGION_BEGIN
+extern "C" {
 
 /* === extracted from auto_RivalRun_RivalAIUpda_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -1536,10 +1528,9 @@ extern unsigned int g_objCollChecker;
  * [  0] 0x80136BA8 size:0x2F8   global __dt__9clCGameRBFv
  */
 
-/* --- native C++ island (deleting-destructor shape, see BiribiriLand.c) --- */
+/* --- native C++ island (deleting-destructor shape, see BiribiriLand.cpp) --- */
 
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 struct RRVirtual {
     virtual ~RRVirtual();
 };
@@ -1613,21 +1604,20 @@ clCGameRB::~clCGameRB()
         VfxSlotMgr_Shutdown();
         ClRomTable_PurgeAll();
         RankingTable_Init(GetRaceContextPtr());
-        delete (RRVirtual *)g_itemBoxManager;
+        delete g_itemBoxManager;
         g_itemBoxManager = 0;
         SceneDrawList_Reset();
-        delete (RRVirtual *)g_screenEffect;
+        delete g_screenEffect;
         g_screenEffect = 0;
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
         delete (RRVirtual *)g_courseData;
         g_courseData = 0;
-        delete (RRVirtual *)g_drawManager;
+        delete g_drawManager;
         g_drawManager = 0;
     }
 }
-#pragma cplusplus reset
-C_REGION_BEGIN
+extern "C" {
 
 /* === extracted from auto_RivalRun_Init_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -1658,11 +1648,9 @@ extern unsigned int g_totalLaps;
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-extern unsigned int __vt__7clCGame[];
 
 /* --- native C++ ctor (same shape as clCGameWC::clCGameWC / clCGameDN::clCGameDN) --- */
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 void *operator new(size_t size);
 
 typedef struct RIVec { float x, y, z; } RIVec;
@@ -1796,13 +1784,11 @@ clCGameRB::clCGameRB() {
     }
     SetResourceLoadingFlag(1);
 }
-#pragma cplusplus reset
-C_REGION_BEGIN
+extern "C" {
 
 extern int PathManager_RegisterCarObject(void *path, float *x, float *y, float *z,
                                          void *car, void *render, int arg);
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 
 RIRival::RIRival(PathManager *p, int startSlot, void *course) {
     int i;
@@ -1862,7 +1848,7 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
     }
 }
 #ifdef __MWERKS__
-#pragma cplusplus reset
+extern "C" {
 #endif
 
 /*
@@ -1881,4 +1867,4 @@ RRPathFollower *RivalRun_PathFollowerInit(RRPathFollower *self, const RRVec3 *po
     RivalRun_UpdatePathFollower(self, pos);
     return self;
 }
-
+} /* extern "C" */
