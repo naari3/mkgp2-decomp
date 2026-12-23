@@ -15,15 +15,15 @@ static inline unsigned char FaceHidden(KartDriver *k) {
     return (k->itemBus->mask & 0x8000000000ULL) == 0 ? 0 : 1;
 }
 
-static inline void FaceScale(clEFaceModel *model, float scale) {
+static inline void FaceScale(clEFacePoly *model, float scale) {
     model->scale = scale;
-    model->sub->scale = scale;
+    model->effect->faceScale = scale;
 }
 
-static inline void FacePosition(clEFaceModel *model, clEFace3D *face) {
-    model->x = face->position.x;
-    model->y = face->position.y;
-    model->z = face->position.z;
+static inline void FacePosition(clEFacePoly *model, clEFace3D *face) {
+    model->pos.x = face->position.x;
+    model->pos.y = face->position.y;
+    model->pos.z = face->position.z;
 }
 
 static inline void FaceDepthRange(clCamera *scene) {

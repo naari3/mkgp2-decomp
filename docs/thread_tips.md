@@ -1050,7 +1050,7 @@ trees take about 10 GB with `--keep`.
 - When cutting an autodata file in two, the second half needs the `#include` lines and those `extern` declarations of the first half that its own definitions use.
 
 ## Rival face TUs: game/EnmyFaceEffect.cpp and game/EName3D.cpp (2026-12-04)
-- EnemyFace_exact5.cpp (clEFaceModel::Trigger, 0x8022BF2C) is the last function of EnmyFaceEffect.cpp's source (deferred, so first in the text). It is written like the file's Draw, as `extern "C" void Trigger__12clEFaceModelFi(FaceDrawModel *self, int arg)`: the file's own FaceDrawModel view and types/clEnemyFace.h's clEFaceModel cannot be included together yet (Vec3c, KartRender are defined twice). Unifying those views is open.
+- EnemyFace_exact5.cpp (clEFacePoly::Trigger, 0x8022BF2C) is the last function of EnmyFaceEffect.cpp's source (deferred, so first in the text). It is written like the file's Draw, as `extern "C" void Trigger__12clEFaceModelFi(FaceDrawModel *self, int arg)`: the file's own FaceDrawModel view and types/clEnemyFace.h's clEFaceModel cannot be included together yet (Vec3c, KartRender are defined twice). Unifying those views is open.
 - EnmyFaceEffect's pool (0x806DB5E0..0x806DB680) is not owned. With every label replaced by its literal the object has the right set of values in the wrong order: the target numbers 10, -30, -0.25, 0.75, 0.025 right after FaceDrawModel_Draw's values and 0.04, 0.0333 before 8.0, the plain build has them later. Lead: dropped static helpers again (see the three TUs above), probably the per-item set-up blocks of clEFacePolyEffect::Start/Update.
 - EName3D.cpp, FaceRing_Reset.c and ENo3D.cpp are one deferred GC/2.6 TU (0x802300CC..0x80230644): source order is clENo3D (ctor, dtor, SetPos, Draw, Reset), then clEName3D. It owns .sdata2 0x806DB680..0x806DB6DC. What was the label `lbl_806DB6B8` (-35.0) is the first element of a two-float `static const` table (-35, -51) that sits in .sdata2 because it is 8 bytes; the 8-byte character names of the name tables are there for the same reason (-rostr). An unreferenced float right after a referenced one in the pool is a hint for such a small table.
 - The empty function at 0x80230400 is `clENo3D::Update` (once `Reset__8FaceRingFv`, when clEnemyFace.cpp called it through a FaceRing stand-in).
@@ -5892,8 +5892,8 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   clCSSceneAttract KartDrv -> KartDriver, SprRes -> TPLHolder, RaceCamera
   -> clShadow, DemoCam -> HomingMarker; clFlowBtPlease RankingSpriteSlot,
   KartInfoPanel SpritePtr -> SpriteHolder; clEnemyFace Vec3c ->
-  SpecialFaceVec, clEFaceModel -> clEFacePoly (FaceIcon / FaceRing done:
-  include/game/types/clEName3D.h); DbgMenu MenuJointView -> clCSSceneAttract; clMenuInput /
+  SpecialFaceVec (FaceIcon / FaceRing / clEFaceModel done:
+  include/game/types/clEName3D.h, clEFacePoly.h); DbgMenu MenuJointView -> clCSSceneAttract; clMenuInput /
   BootDispatcher ServiceMenu -> clTestMode; NamCamFlow NamCamText ->
   TextManager; ThinkBoxCreate AIKart -> clEnemyThink; WarpDashMgr
   WarpCorner -> SpecialFaceVec; KartItem HUD28 -> clFAllDisp; PCBCheck
@@ -5912,6 +5912,21 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   CarElem, Vec3c) share one class whose only name so far is the symbol
   SpecialFaceVec. Both families need one shared header each before the
   single units can be done.
+
+## A local copy of a class with a copy constructor: assignment and construction differ (12-23)
+
+- clEFacePoly::DrawPoly copies the effect's offset into a local before adding
+  it to a matrix. The target copies three words through the stack and reloads
+  them as floats. With `Vec3c : Vec3` (user copy constructor
+  `Vec3c(const Vec3c &v) : Vec3(v) {}`), `Vec3c local(src);` gives exactly
+  that (the base is copied as a block); `Vec3c local; local = src;` and
+  `Vec3c local = src;` copy float by float (12 bytes shorter), and a plain
+  `Vec3 local` loses the destructor's frame slot (24 bytes shorter). The old
+  source needed a union view (FaceVecView) to get the block copy.
+- The three views of this class (clEFacePoly in the unit, clEFaceModel for
+  clEnemyFace, FaceDrawModel / FaceDrawSub for the draw code) are one class
+  now. When a draw function is written on a `...Model` / `...Sub` view with
+  `self->`, look for the class with the same offsets in the same unit first.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 

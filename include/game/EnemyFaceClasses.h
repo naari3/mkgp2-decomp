@@ -5,26 +5,10 @@
  * (inline or out of line, per unit) and KartDriver first. */
 #include "game/types/clEName3D.h"
 
-#include "game/types/FaceModelSub.h"
 #include "game/GameIds.h"
 
-struct clNormal3D;
-
-struct clEFaceModel {
-    virtual ~clEFaceModel();
-    char pad04[0x14 - 4];
-    float x, y, z;
-    float scale;
-    char pad24[0x2C - 0x24];
-    FaceModelSub *sub;
-    clNormal3D *models[2];
-    int state;
-
-    clEFaceModel(KartDriver *kart, int a, int b, int c);
-    void Draw();
-    void Update();
-    void Trigger(int arg);
-};
+typedef float Mtx[3][4];
+#include "game/types/clEFacePoly.h"
 
 extern "C" {
 extern int g_gameMode;
@@ -40,7 +24,7 @@ struct clEFace3D {
     int param;
     int slot;
     int a, b, c;
-    clEFaceModel *model;
+    clEFacePoly *model;
 
     clEFace3D(KartDriver *k, int p) : kart(k), scale(1.0f), param(p), c(-1) {
         slot = kart->GetSlot();
@@ -50,7 +34,7 @@ struct clEFace3D {
         if (g_gameMode == GAMEMODE_VS && !FaceEffect_GetSlotRes(&b, &a, &c, slot, k->chara)) {
             a = FaceEffect_GetNameRes(6, k->chara, 0);
         }
-        model = new clEFaceModel(k, a, b, c);
+        model = new clEFacePoly(k, a, b, c);
     }
 };
 

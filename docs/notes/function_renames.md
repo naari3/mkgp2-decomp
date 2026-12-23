@@ -990,6 +990,14 @@ Offset- or number-style names left alone, and why:
   include/game/types/clEName3D.h. Reset__8FaceIconFv -> Update__9clEName3DFv,
   Reset__8FaceRingFv -> Update__7clENo3DFv; the callers' Place/Update are
   the real SetPos/Draw.
+- EnmyFaceEffect.cpp / clEnemyFace.cpp: the views clEFaceModel, FaceModelSub,
+  FaceDrawModel and FaceDrawSub are gone; the one class is clEFacePoly (with
+  clEFacePolyEffect) in the new include/game/types/clEFacePoly.h.
+  Trigger__12clEFaceModelFi -> Trigger__11clEFacePolyFi,
+  Draw__12clEFaceModelFv -> Draw__11clEFacePolyFv, Draw__13FaceDrawModelFv ->
+  DrawPoly__11clEFacePolyFv. Fields: resId/resId2/i10 -> face/left/right,
+  v14 -> pos, f20 -> scale, owner -> kart, mtxA/mtxB -> mtx[2], and the
+  effect's pad20 -> faceScale.
 
 ## Result screen data (12-23, lane 3)
 
