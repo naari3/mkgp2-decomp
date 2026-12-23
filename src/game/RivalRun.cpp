@@ -744,7 +744,7 @@ extern void clItemBoxManager_Update(void *);
 /* --- extern decls: sda21-referenced data --- */
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
-extern unsigned int g_raceTimeRemaining;
+extern float g_raceTimeRemaining;
 extern unsigned int g_weatherSystem;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
@@ -815,7 +815,7 @@ int clCGameRB::Update()
     CObj_GetInterest(scene, g_rivalRunCamInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(*(RRVec3 *)g_rivalRunCamEye, *(RRVec3 *)g_rivalRunCamInterest);
-    if (IsRaceStarted() && finished == 0 && *(float *)&g_raceTimeRemaining >= 0.0f) {
+    if (IsRaceStarted() && finished == 0 && g_raceTimeRemaining >= 0.0f) {
         mine = ((KartDriver *)car->GetDriver())->lap;
         rival = ((KartDriver *)this->rival->car->GetDriver())->lap;
         if (mine <= 0) {
@@ -826,16 +826,16 @@ int clCGameRB::Update()
             finished = 1;
             KartMovement_ResetOnTimeout(car->GetDriver());
         } else {
-            *(float *)&g_raceTimeRemaining -= 0.016666668f;
-            if (*(float *)&g_raceTimeRemaining < 0.0f) {
-                *(float *)&g_raceTimeRemaining = 0.0f;
+            g_raceTimeRemaining -= 0.016666668f;
+            if (g_raceTimeRemaining < 0.0f) {
+                g_raceTimeRemaining = 0.0f;
                 finished = 1;
                 KartMovement_ResetOnTimeout(car->GetDriver());
             }
         }
     }
     SprSlot_ClearAll();
-    hud->SetSpeed(*(float *)&g_raceTimeRemaining);
+    hud->SetSpeed(g_raceTimeRemaining);
     hud->FrameUpdate();
     TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
     if (finished) {
@@ -1700,7 +1700,7 @@ clCGameRB::clCGameRB() {
     *(unsigned char *)&g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     *(unsigned char *)&g_raceEnded = 0;
-    *(float *)&g_raceTimeRemaining = MiniGame_GetTimerValue();
+    g_raceTimeRemaining = MiniGame_GetTimerValue();
     g_totalLaps = 1;
     PreloadEffectResources(9);
     PreloadEffectResources(0xA);
