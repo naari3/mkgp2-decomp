@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemTracker.h"
 #include "game/SpriteSlot.h"
 #include "game/ItemObjectManager.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
@@ -16,10 +17,6 @@ extern "C" {
 void GabyouItem_BuildLocalTransformFromHandJoint(float, float, float, ItemObject *, int);
 unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
 void Item_InitLaunchFromKart(float, float, ItemObject *, const Vec *);
-void ItemTracker_AcquireLock(ItemObject *);
-void ItemTracker_SetTrackPhase(ItemObject *, int);
-void ItemTracker_ReleaseLock(ItemObject *);
-KartDriver *ItemTracker_GetTargetKart(ItemObject *);
 int ItemHitRegistry_AddEntry(ItemObject *);
 unsigned char ItemHitRegistry_RemoveEntry(ItemObject *, unsigned int, int *);
 void Item_HomingScanAndSteer(ItemObject *, float *, int);

@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemTracker.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/speed_curves.h"
@@ -276,10 +277,6 @@ extern "C" {
 void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *, int);
 void SpriteSlot_SetAnimFrameAndApplyScale(void *, signed char, float);
 void SpriteSlot_SetScale(SpriteSlot *, float);
-void ItemTracker_AcquireLock(ItemObject *);
-void ItemTracker_SetTrackPhase(ItemObject *, int);
-void ItemTracker_ReleaseLock(ItemObject *);
-KartDriver *ItemTracker_GetTargetKart(ItemObject *);
 #ifdef __MWERKS__
 signed char ItemObject_GetGroundTypeAt(Vec, float *, int);
 #else

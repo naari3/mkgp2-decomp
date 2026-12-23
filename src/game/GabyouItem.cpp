@@ -5,6 +5,7 @@
  * the scale expression so it remains a temporary across the magnitude call.
  */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
 #include "game/Mtx_TransposeToMtx44.h"
@@ -50,8 +51,6 @@ ItemObject *ItemObject_AllocGabyou();
 void Item_RenderFlyingFromKart(ItemObject *,void *,int,float,float,float);
 unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
 void Item_InitLaunchFromKart(float, float, ItemObject *, int);
-void ItemTracker_AcquireLock(ItemObject *);
-void ItemTracker_SetTrackPhase(ItemObject *,int);
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec a0, float *a1, int a2) { return ItemObject_GetGroundTypeAt(&a0, a1, a2); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 void Item_AccelClampVelocity(ItemObject *,float,float);
@@ -59,9 +58,7 @@ void Item_HomingScanAndSteer(ItemObject *,float *,int);
 void Item_DecayVelocityScalar(void *, float);
 int ItemCollision_Check(ItemObject *);
 short ItemAlias_HitRemapLookup(int);
-KartDriver *ItemTracker_GetTargetKart(ItemObject *);
 void ItemHit_Dispatch(ItemObject *,int,int,int);
-void ItemTracker_ReleaseLock(ItemObject *);
 void SoundMgr_PlaySE_Positional(int,Vec,int);
 void Effect_HitFlash_Update(void *);
 DrawEffect *DrawEffect_SpawnDirect(void (*)(void *));

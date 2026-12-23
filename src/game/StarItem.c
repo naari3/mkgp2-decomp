@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemTracker.h"
 #include "game/SpriteSlot.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
@@ -377,10 +378,6 @@ void StarItem_FallRecoveryTick(ItemObject *item, StarWork *work)
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 int ItemAlias_HitRemapLookup();
-extern void ItemTracker_AcquireLock();
-void *ItemTracker_GetTargetKart();
-extern void ItemTracker_ReleaseLock();
-extern void ItemTracker_SetTrackPhase();
 #ifdef __MWERKS__
 #else /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
