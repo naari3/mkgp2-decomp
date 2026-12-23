@@ -186,13 +186,8 @@ void clNoDisp::Update() {
         state = 4;
         slide->Set(0.0f, 220.0f, 7);
     }
-    /* fakematch (permuter): the redundant sign-bit mask triggers a second
-     * schedule of the table-address and Y-fader loads.
-     * natural: index the two positions directly with index. */
-    float offset = g_nameDispPlatePos[(unsigned)index & 0x7FFFFFFFu].x
-                 - slide->Value();
-    clFloatCounter *y = scale.get();
-    SpriteHandle_SetScale(sprite, y->Value(), y->Value());
+    float offset = g_nameDispPlatePos[index].x - slide->Value();
+    SpriteHandle_SetScale(sprite, scale->Value(), scale->Value());
     SpriteHandle_SetPos(sprite, offset, g_nameDispPlatePos[index].y);
     SpriteHandle_SetActiveFlag(sprite, 1);
     SpriteHandle_RecomputeCull(sprite);
