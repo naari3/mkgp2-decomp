@@ -94,9 +94,7 @@ void ItemDisplay_Hide(ItemDisplay *d);
 #include "game/UISeHelpers.h"
 #include "game/Debug.h"
 void CoinCounter_dtor(CoinCounter *p, int flag);
-void CoinCounter_Draw(CoinCounter *p);
-void CoinCounter_Update(CoinCounter *p);
-void CoinCounter_Show(CoinCounter *p);
+#include "game/ContinueScene.h"
 void CourseBanner_Update(CourseBanner *b);
 float PcbSyncTable_LookupValueByState(int state);
 void *GetInputManager(void);
