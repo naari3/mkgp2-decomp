@@ -2718,7 +2718,7 @@ int RaceContextSlot_AllocDriver(void *,int,int,void*,KartDriver*,int);
 int RaceSlot_SetDriverPtr(int,KartDriver*);
 HSD_JObj *ResolveJointByName(clNormal3D*,const char*);
 JointMatrix *KartDriver_GetJointByIdx(KartDriver*,int);
-void SceneRender_CmdB_8aa20(void*,void*);
+#include "game/shadow.h"
 int clNormal3D_SetScale(clNormal3D*,float,clNormal3D*,float,float,float);
 }
 extern "C"{
