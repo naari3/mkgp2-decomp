@@ -1586,7 +1586,7 @@ void SpriteHandlePool_GC(void);
  * drawn negated) and namCamOffsetX ("H POSITION", -16..16). */
 extern "C"{
 
-extern void *g_testModeSprite;
+extern Sprite *g_testModeSprite;
 void MemoryManager_Free(void *p);
 void *AllocArray(int size);
 unsigned char GetVBlankFlag(void);
@@ -1639,7 +1639,7 @@ class CameraImage {
 };
 extern "C"void FlashFadeOverlay_Draw_p26(CameraImage *img, float x0, float y0, float x1, float y1, float dx, float dy);
 extern "C"{
-void *g_testModeSprite;
+Sprite *g_testModeSprite;
 CameraImage *g_cameraTestImage;
 int g_printFontSent;
 }
@@ -1877,7 +1877,7 @@ clTestMode::clTestMode(int pageId_)
 clTestMode::~clTestMode()
 {
     void *ctx;
-    Sprite_Destroy((Sprite *)g_testModeSprite, 1);
+    Sprite_Destroy(g_testModeSprite, 1);
     g_testModeSprite = 0;
     SpriteSystem_End(0);
     SpriteSystem_EnsureInit();
@@ -2959,8 +2959,8 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int arg)
                 FlashFadeOverlay_Draw_p26(g_cameraTestImage, 98.0f, 2.0f, 542.0f, 286.0f,
                     (float)self->data->namCamOffsetX, (float)self->data->namCamOffsetY);
                 SprSlot_ClearAll();
-                Sprite_AdvanceAnim((Sprite *)g_testModeSprite, 0.0165f);
-                SpriteAnim_Draw((Sprite *)g_testModeSprite);
+                Sprite_AdvanceAnim(g_testModeSprite, 0.0165f);
+                SpriteAnim_Draw(g_testModeSprite);
                 SpriteHandle_DrawAllLayersThunk1();
                 SpriteHandlePool_GC();
             }
