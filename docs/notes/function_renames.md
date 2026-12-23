@@ -600,6 +600,8 @@ KartItemSubObject_Ctor	__ct__12C7ItemOwnersFPv
 EffectSpeed_Init	__ct__14SpeedInitOwnerFPv
 EffectSpeed_Dtor	__dt__14SpeedInitOwnerFv
 InputCmd_Dtor	__dt__8InputCmdFv
+PlayCamera_Init	__ct__12clPlayCameraFiiiP12KartMovementUcUcUcf
+PlayCamera_Dtor	__dt__12clPlayCameraFv
 ```
 
 ## Kept as they are (12-23)

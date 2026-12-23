@@ -705,6 +705,7 @@
     "@245": "@eti_80021758"
   },
   "src/game/ShadowBillboard.c": {
+    "PlayCamera_Dtor": "__dt__12clPlayCameraFv",
     "@1324": "lbl_802EE4FC",
     "extab_Mtx34_Orthonormalize": "@etb_80007E8C",
     "extab_ShadowBillboard_Tick": "@etb_80007E9C",
@@ -716,7 +717,6 @@
     "extabindex_Camera_RotateByYaw": "@eti_80020E40",
     "extabindex_PlayCamera_Init": "@eti_80020E58",
     "extabindex_Mtx34_Orthonormalize": "@eti_80020E64",
-    "__ct__12clPlayCameraFiiiP12KartMovementUcUcUcf": "PlayCamera_Init",
     "__dt__6PCVec3Fv": "Vec3c_Dtor",
     "__dt__8PCMtxBufFv": "PCMtxBuf_Dtor",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -1509,7 +1509,6 @@
     "__dt__5Vec3cFv": "Vec3c_Dtor",
     "__dt__14EffectSteeringFv": "EffectSteering_Dtor",
     "__dt__21KartEffectFadeTransitFv": "KartEffectFadeTransit_Dtor",
-    "__dt__12clPlayCameraFv": "PlayCamera_Dtor",
     "__dt__13TornadoEffectFv": "VisualEffectHolder_Dtor",
     "__dt__10KartDriverFv": "KartDriver_Dtor",
     "__dt__16KartAudioChannelFv": "AudioChannel_DtorWithSeStop",
@@ -1517,7 +1516,6 @@
     "__dt__Q23std12length_errorFv": "ClStrPcb_Dtor",
     "__ct__11clCarObjectFiifffiiUciUcUc": "CarObject_Init",
     "__ct__21KartEffectFadeTransitFP12KartMovementP13TornadoEffectP12clPlayCameraUc": "KartEffectFadeTransit_Init",
-    "__ct__12clPlayCameraFiiiP12KartMovementUcUcUcf": "PlayCamera_Init",
     "__ct__10KartDriverFiiPviii": "KartDriver_New_Full",
     "__ct__12KartMovementFiPvP16KartAudioChannelfff": "KartMovement_Init",
     "__ct__16KartAudioChannelFiUcUciPf": "KartAudioChannel_Init",
