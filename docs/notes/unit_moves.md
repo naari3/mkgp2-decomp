@@ -68,12 +68,14 @@ src/game/clCSPartsYNWindow.c	src/game/clCSPartsYNWindow.cpp
 src/game/ShadowTree.c	src/game/ShadowTree.cpp
 src/game/nokonoko/NokoNoko.c	src/game/nokonoko/NokoNoko.cpp
 src/game/BananaField.c	src/game/BananaField.cpp
+src/game/mapeffect/WeatherSystem.c	src/game/mapeffect/WeatherSystem.cpp
 src/game/auto_ONKARTHIT_block.c	src/game/car.cpp
 include/game/auto_ONKARTHIT_block.h	include/game/car.h
 ```
 
 ## Edits to files that have a mkgp2-pc patch (not moves)
 
+- WeatherSystem members (12-23, lane 3): the frame call is `g_weatherSystem->Update()` (or `((WeatherSystem *)g_weatherSystem)->Update()` where the file sees another type) in CoinChallenge.cpp, RivalRun.cpp, TaMode_FrameUpdate.cpp, clCSScenePlayDemo.cpp and clGameBattle.cpp, and RivalRun/BiribiriLand `delete` it; their local WeatherSystem_Dtor / _Update prototypes went.
 - src/game/nokonoko/NokoNoko.cpp (was NokoNoko.c, 12-23, lane 3): the
   `#ifdef __MWERKS__` return of NokoNoko_CheckHitAndKill from the port's
   NokoNoko.c.patch is in the source now, so that patch can go.

@@ -87,6 +87,9 @@ public:
     float GetMatrixYaw();
     float GetAngularVelocity();
     float GetSpeed();
+    int GetPath();
+    int GetWaypointIndex() const;
+    void PickRunChance();
 };
 
 class clEnemyRunType1 : public clEnemyRunInterface {

@@ -4,8 +4,8 @@
  * suppressed while it is muted.
  *
  * Built with -inline deferred, which emits the functions in reverse source
- * order: the file reads from WeatherSystem_Init (0x8016C730) down to
- * WeatherSystem_Update (0x8016B32C).
+ * order: the file reads from the constructor (0x8016C730) down to
+ * Update (0x8016B32C).
  *
  * Names from the callers: StartRace when Lakitu's countdown releases the
  * karts, OnLap / OnFinalLap at a lap change, OnFinish(first place) at the
@@ -16,6 +16,7 @@
 
 typedef struct Vec16B { float x,y,z; } Vec16B;
 #include "game/types/KartDriver.h"
+extern "C" {
 extern KartDriver *GetKartSlotKartVariant(int);
 extern float *KartDriver_GetKartRootMtx(KartDriver *);
 extern void PSMTXCopy(const float *, float *);
@@ -63,113 +64,104 @@ extern int ClSound_Stop(unsigned int id);
 extern int ClSound_FadeOut(unsigned int id, unsigned char step);
 extern int ClSound_Calc3DParams(unsigned int id, const void *position, unsigned char *volume, unsigned char *pan, unsigned char *surround);
 
-void WeatherSystem_Command(WeatherSystem *c, unsigned int cmd, int arg);
-
-WeatherSystem *WeatherSystem_Init(WeatherSystem *w, unsigned char kind) {
-    w->kind = kind;
-    w->volume = WeatherSystem_PickVariant(-1);
+WeatherSystem::WeatherSystem(unsigned char kind) {
+    this->kind = kind;
+    volume = WeatherSystem_PickVariant(-1);
     switch (g_cupId) {
-    case CUP_MR: w->bgm = kBgmIdList_Cup1; break;
-    case CUP_DK: w->bgm = kBgmIdList_Cup2; break;
-    case CUP_WC: w->bgm = kBgmIdList_Cup3; break;
-    case CUP_PC: w->bgm = kBgmIdList_Cup4; break;
-    case CUP_KP: w->bgm = kBgmIdList_Cup5; break;
-    case CUP_RB: w->bgm = kBgmIdList_Cup6; break;
-    case CUP_YI: w->bgm = kBgmIdList_Cup7; break;
-    case CUP_DN: w->bgm = kBgmIdList_Cup8; break;
+    case CUP_MR: bgm = kBgmIdList_Cup1; break;
+    case CUP_DK: bgm = kBgmIdList_Cup2; break;
+    case CUP_WC: bgm = kBgmIdList_Cup3; break;
+    case CUP_PC: bgm = kBgmIdList_Cup4; break;
+    case CUP_KP: bgm = kBgmIdList_Cup5; break;
+    case CUP_RB: bgm = kBgmIdList_Cup6; break;
+    case CUP_YI: bgm = kBgmIdList_Cup7; break;
+    case CUP_DN: bgm = kBgmIdList_Cup8; break;
     case CUP_MR_CHALLENGE: case CUP_DK_CHALLENGE: case CUP_WC_CHALLENGE: case CUP_PC_CHALLENGE: case CUP_KP_CHALLENGE: case CUP_RB_CHALLENGE: case CUP_YI_CHALLENGE: case CUP_DN_CHALLENGE:
-        w->bgm = kBgmIdList_CupsExtra; break;
+        bgm = kBgmIdList_CupsExtra; break;
     }
-    if (w->bgm == 0) w->bgm = kBgmIdList_DefaultFallback;
-    w->mode = 0;
-    w->phase = 0;
-    w->loopA8On = 0;
-    w->loopA8Fade = 0.0f;
-    w->loopCAOn = 0;
-    w->loopCAFade = 0.0f;
-    w->level = 0;
-    w->loopBFFade = 0.0f;
-    w->duck = 1.0f;
-    w->muted = 0;
-    w->player = -1;
+    if (bgm == 0) bgm = kBgmIdList_DefaultFallback;
+    mode = 0;
+    phase = 0;
+    loopA8On = 0;
+    loopA8Fade = 0.0f;
+    loopCAOn = 0;
+    loopCAFade = 0.0f;
+    level = 0;
+    loopBFFade = 0.0f;
+    duck = 1.0f;
+    muted = 0;
+    player = -1;
     g_weatherSystemInitialized = 1;
-    return w;
 }
 
-WeatherSystem *WeatherSystem_Dtor(WeatherSystem *self, short flag) {
-    if (self) {
-        ClSound_Stop(0x40000050);
-        ClSound_Stop(0x40000051);
-        if (self->bgm) {
-            if (clStream_IsPlaying(self->bgm[0])) {
-                clStream_stop(self->bgm[0]);
-            }
-            if (clStream_IsPlaying(self->bgm[1])) {
-                clStream_stop(self->bgm[1]);
-            }
+WeatherSystem::~WeatherSystem() {
+    ClSound_Stop(0x40000050);
+    ClSound_Stop(0x40000051);
+    if (bgm) {
+        if (clStream_IsPlaying(bgm[0])) {
+            clStream_stop(bgm[0]);
         }
-        self->bgm = 0;
-        ClSound_FadeOutGroup(2, 5);
-        ClSound_FadeOutGroup(3, 5);
-        ClSound_FadeOutGroup(4, 5);
-        ClSound_FadeOutGroup(5, 5);
-        ClSound_FadeOutGroup(6, 5);
-        ClSound_FadeOutGroup(7, 5);
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
+        if (clStream_IsPlaying(bgm[1])) {
+            clStream_stop(bgm[1]);
         }
     }
-    return self;
+    bgm = 0;
+    ClSound_FadeOutGroup(2, 5);
+    ClSound_FadeOutGroup(3, 5);
+    ClSound_FadeOutGroup(4, 5);
+    ClSound_FadeOutGroup(5, 5);
+    ClSound_FadeOutGroup(6, 5);
+    ClSound_FadeOutGroup(7, 5);
 }
 
 void WeatherSystem_StartRace(void) {
     if (g_weatherSystem) {
-        WeatherSystem_Command(g_weatherSystem, 0, 0);
+        g_weatherSystem->Command(0, 0);
     }
 }
 
 void WeatherSystem_OnLap(void) {
     if (g_weatherSystem) {
-        WeatherSystem_Command(g_weatherSystem, 2, 0);
+        g_weatherSystem->Command(2, 0);
     }
 }
 
 void WeatherSystem_OnFinalLap(void) {
     if (g_weatherSystem) {
-        WeatherSystem_Command(g_weatherSystem, 3, 0);
+        g_weatherSystem->Command(3, 0);
     }
 }
 
 void WeatherSystem_OnFinish(unsigned char on) {
     if (g_weatherSystem) {
-        WeatherSystem_Command(g_weatherSystem, 4, on != 0);
+        g_weatherSystem->Command(4, on != 0);
     }
 }
 
 void WeatherSystem_SetReverseWarning(unsigned char on) {
     if (g_weatherSystem) {
-        WeatherSystem_Command(g_weatherSystem, 5, on != 0);
+        g_weatherSystem->Command(5, on != 0);
     }
 }
 
 /* The next three start/stop the looping SEs 0xA8, 0xCA and 0xBF (counted:
- * 0xBF plays while any request is open); WeatherSystem_Update fades them in
+ * 0xBF plays while any request is open); Update fades them in
  * and out and ducks the BGM under them. */
 void WeatherSystem_SetDuckLoopA8(unsigned char on) {
     if (g_weatherSystem) {
-        WeatherSystem_Command(g_weatherSystem, 6, on != 0);
+        g_weatherSystem->Command(6, on != 0);
     }
 }
 
 void WeatherSystem_SetDuckLoopCA(unsigned char on) {
     if (g_weatherSystem) {
-        WeatherSystem_Command(g_weatherSystem, 7, on != 0);
+        g_weatherSystem->Command(7, on != 0);
     }
 }
 
 void WeatherSystem_CountDuckLoopBF(unsigned char on) {
     if (g_weatherSystem) {
-        WeatherSystem_Command(g_weatherSystem, 8, on != 0);
+        g_weatherSystem->Command(8, on != 0);
     }
 }
 
@@ -301,32 +293,32 @@ int SoundMgr_Calc3DParams(unsigned int id, const void *position, unsigned char *
     return ClSound_Calc3DParams(id, position, volume, pan, surround);
 }
 
-void WeatherSystem_Command(WeatherSystem *c, unsigned int cmd, int arg) {
-    if (c->bgm == 0) return;
+void WeatherSystem::Command(unsigned int cmd, int arg) {
+    if (this->bgm == 0) return;
     switch (cmd) {
     case 0:
-        c->mode = 2;
-        c->phase = 0;
+        this->mode = 2;
+        this->phase = 0;
         break;
     case 1:
-        c->mode = 1;
-        c->phase = 0;
+        this->mode = 1;
+        this->phase = 0;
         break;
     case 2:
-        c->mode = 3;
-        c->phase = 0;
+        this->mode = 3;
+        this->phase = 0;
         break;
     case 3:
-        c->mode = 4;
-        c->phase = 0;
+        this->mode = 4;
+        this->phase = 0;
         break;
     case 4:
         if (arg != 0) {
-            c->mode = 6;
-            c->phase = 0;
+            this->mode = 6;
+            this->phase = 0;
         } else {
-            c->mode = 5;
-            c->phase = 0;
+            this->mode = 5;
+            this->phase = 0;
         }
         break;
     case 5:
@@ -337,19 +329,19 @@ void WeatherSystem_Command(WeatherSystem *c, unsigned int cmd, int arg) {
         }
         break;
     case 6:
-        if (arg != 0) c->loopA8On = 1;
-        else c->loopA8On = 0;
+        if (arg != 0) this->loopA8On = 1;
+        else this->loopA8On = 0;
         break;
     case 7:
-        if (arg != 0) c->loopCAOn = 1;
-        else c->loopCAOn = 0;
+        if (arg != 0) this->loopCAOn = 1;
+        else this->loopCAOn = 0;
         break;
     case 8:
         if (arg != 0) {
-            c->level++;
+            this->level++;
         } else {
-            c->level--;
-            if (c->level < 0) c->level = 0;
+            this->level--;
+            if (this->level < 0) this->level = 0;
         }
         break;
     }
@@ -360,29 +352,29 @@ static inline void KartPosition(KartDriver *k, Vec16B *p) {
     p->y=KartDriver_GetKartRootMtx(k)[7];
     p->z=KartDriver_GetKartRootMtx(k)[11];
 }
-void WeatherSystem_Update(WeatherSystem *w) {
+void WeatherSystem::Update() {
     if (g_weatherSystemInitialized) {
         int i;
         g_weatherSystemInitialized=0;
         for (i=0;i<8;++i) {
             KartDriver *k=GetKartSlotKartVariant(i);
             if (k) {
-                if (k->localPlayer) w->player=i;
-                PSMTXCopy(KartDriver_GetKartRootMtx(k), &w->matrix[i][0][0]);
+                if (k->localPlayer) this->player=i;
+                PSMTXCopy(KartDriver_GetKartRootMtx(k), &this->matrix[i][0][0]);
             }
         }
     } else {
-        float old=w->duck;
-        if (!w->muted) {
-            if (w->player >= 0) {
+        float old=this->duck;
+        if (!this->muted) {
+            if (this->player >= 0) {
                 Vec16B p, q, delta;
                 int i;
                 int nearest=-1;
                 float dist;
-                KartDriver *k=GetKartSlotKartVariant(w->player);
+                KartDriver *k=GetKartSlotKartVariant(this->player);
                 KartPosition(k,&p);
                 for (i=0;i<8;++i) {
-                    if (i != w->player) {
+                    if (i != this->player) {
                         k=GetKartSlotKartVariant(i);
                         if (k) {
                             float d;
@@ -399,9 +391,9 @@ void WeatherSystem_Update(WeatherSystem *w) {
                     float speed;
                     k=GetKartSlotKartVariant(nearest);
                     KartPosition(k,&p);
-                    q.x=w->matrix[nearest][0][3];
-                    q.y=w->matrix[nearest][1][3];
-                    q.z=w->matrix[nearest][2][3];
+                    q.x=this->matrix[nearest][0][3];
+                    q.y=this->matrix[nearest][1][3];
+                    q.z=this->matrix[nearest][2][3];
                     Vec3_Subtract(&p,&q,&delta);
                     speed=Saturate_Double(Vec3_Magnitude(&delta)/18.0f,0.0f,1.0f);
                     pitch=(int)(8191.0f*speed)+0x2000;
@@ -411,9 +403,9 @@ void WeatherSystem_Update(WeatherSystem *w) {
                     if (speed < 0.2f) {
                         if ((unsigned char)SoundMgr_IsActive(0x40000051)) SoundMgr_Stop(0x40000051);
                     } else {
-                        q.x=w->matrix[nearest][0][2];
-                        q.y=w->matrix[nearest][1][2];
-                        q.z=w->matrix[nearest][2][2];
+                        q.x=this->matrix[nearest][0][2];
+                        q.y=this->matrix[nearest][1][2];
+                        q.z=this->matrix[nearest][2][2];
                         Vec3_Normalize(&q,&q);
                         Vec3_Normalize(&delta,&delta);
                         if (Vec3_Dot(&q,&delta) < 0.98f) {
@@ -424,97 +416,97 @@ void WeatherSystem_Update(WeatherSystem *w) {
                 }
                 for (i=0;i<8;++i) {
                     k=GetKartSlotKartVariant(i);
-                    if (k) PSMTXCopy(KartDriver_GetKartRootMtx(k), &w->matrix[i][0][0]);
+                    if (k) PSMTXCopy(KartDriver_GetKartRootMtx(k), &this->matrix[i][0][0]);
                 }
             }
-            if (w->loopA8On) {
-                w->loopA8Fade += 0.02f;
-                if (w->loopA8Fade > 1.0f) w->loopA8Fade=1.0f;
+            if (this->loopA8On) {
+                this->loopA8Fade += 0.02f;
+                if (this->loopA8Fade > 1.0f) this->loopA8Fade=1.0f;
                 if (!(unsigned char)SoundMgr_IsActive(0xa8)) SoundMgr_PlaySE(0xa8);
-                SoundMgr_SetVolume(0xa8,(int)(127.0f*w->loopA8Fade));
+                SoundMgr_SetVolume(0xa8,(int)(127.0f*this->loopA8Fade));
             } else {
-                w->loopA8Fade -= 0.02f;
-                if (w->loopA8Fade < 0.0f) w->loopA8Fade=0.0f;
+                this->loopA8Fade -= 0.02f;
+                if (this->loopA8Fade < 0.0f) this->loopA8Fade=0.0f;
                 if ((unsigned char)SoundMgr_IsActive(0xa8)) {
-                    SoundMgr_SetVolume(0xa8,(int)(127.0f*w->loopA8Fade));
-                    if (0.0f == w->loopA8Fade) SoundMgr_Stop(0xa8);
+                    SoundMgr_SetVolume(0xa8,(int)(127.0f*this->loopA8Fade));
+                    if (0.0f == this->loopA8Fade) SoundMgr_Stop(0xa8);
                 }
             }
-            if (w->loopCAOn) {
-                w->loopCAFade += 0.02f;
-                if (w->loopCAFade > 1.0f) w->loopCAFade=1.0f;
+            if (this->loopCAOn) {
+                this->loopCAFade += 0.02f;
+                if (this->loopCAFade > 1.0f) this->loopCAFade=1.0f;
                 if (!(unsigned char)SoundMgr_IsActive(0xca)) SoundMgr_PlaySE(0xca);
             } else {
-                w->loopCAFade -= 0.02f;
-                if (w->loopCAFade < 0.0f) w->loopCAFade=0.0f;
+                this->loopCAFade -= 0.02f;
+                if (this->loopCAFade < 0.0f) this->loopCAFade=0.0f;
                 if ((unsigned char)SoundMgr_IsActive(0xca)) SoundMgr_Stop(0xca);
             }
-            if (w->level > 0) {
+            if (this->level > 0) {
                 if (!(unsigned char)SoundMgr_IsActive(0xbf)) SoundMgr_PlaySE(0xbf);
-                w->loopBFFade += 0.02f;
-                if (w->loopBFFade > 1.0f) w->loopBFFade=1.0f;
+                this->loopBFFade += 0.02f;
+                if (this->loopBFFade > 1.0f) this->loopBFFade=1.0f;
             } else {
-                w->loopBFFade -= 0.02f;
-                if (w->loopBFFade < 0.0f) {
-                    w->loopBFFade=0.0f;
+                this->loopBFFade -= 0.02f;
+                if (this->loopBFFade < 0.0f) {
+                    this->loopBFFade=0.0f;
                     if ((unsigned char)SoundMgr_IsActive(0xbf)) SoundMgr_Stop(0xbf);
                 }
             }
-            if ((unsigned char)SoundMgr_IsActive(0xbf)) SoundMgr_SetVolume(0xbf,(int)(127.0f*w->loopBFFade));
-            w->duck = 1.0f - Saturate_Double(w->loopBFFade+(w->loopA8Fade+w->loopCAFade),0.0f,1.0f);
+            if ((unsigned char)SoundMgr_IsActive(0xbf)) SoundMgr_SetVolume(0xbf,(int)(127.0f*this->loopBFFade));
+            this->duck = 1.0f - Saturate_Double(this->loopBFFade+(this->loopA8Fade+this->loopCAFade),0.0f,1.0f);
         }
-        if (old != w->duck) {
-            if (clStream_IsPlaying(w->bgm[0])) clStream_setVolume(w->bgm[0],(float)w->volume*w->duck);
-            if (clStream_IsPlaying(w->bgm[1])) clStream_setVolume(w->bgm[1],(float)w->volume*w->duck);
+        if (old != this->duck) {
+            if (clStream_IsPlaying(this->bgm[0])) clStream_setVolume(this->bgm[0],(float)this->volume*this->duck);
+            if (clStream_IsPlaying(this->bgm[1])) clStream_setVolume(this->bgm[1],(float)this->volume*this->duck);
         }
     }
-    if (w->bgm && w->mode) {
-        switch (w->mode) {
+    if (this->bgm && this->mode) {
+        switch (this->mode) {
         case 1:
-            if (clStream_IsPlaying(w->bgm[0])) clStream_stop(w->bgm[0]);
-            if (clStream_IsPlaying(w->bgm[1])) clStream_stop(w->bgm[1]);
-            w->mode=0; w->phase=0;
+            if (clStream_IsPlaying(this->bgm[0])) clStream_stop(this->bgm[0]);
+            if (clStream_IsPlaying(this->bgm[1])) clStream_stop(this->bgm[1]);
+            this->mode=0; this->phase=0;
             break;
         case 2:
-            if (clStream_IsPlaying(w->bgm[0])) clStream_stop(w->bgm[0]);
-            if (w->kind) {
-                if (ClSound_PlayBgmStream(w->bgm[0],0)) {
-                    clStream_setVolume(w->bgm[0],(float)w->volume*w->duck);
-                    w->mode=0; w->phase=0;
+            if (clStream_IsPlaying(this->bgm[0])) clStream_stop(this->bgm[0]);
+            if (this->kind) {
+                if (ClSound_PlayBgmStream(this->bgm[0],0)) {
+                    clStream_setVolume(this->bgm[0],(float)this->volume*this->duck);
+                    this->mode=0; this->phase=0;
                 }
-            } else { w->mode=0; w->phase=0; }
+            } else { this->mode=0; this->phase=0; }
             break;
         case 3:
-            if ((unsigned char)SoundMgr_Play(0x49)) { w->mode=0; w->phase=0; }
+            if ((unsigned char)SoundMgr_Play(0x49)) { this->mode=0; this->phase=0; }
             break;
         case 4:
-            switch (w->phase) {
+            switch (this->phase) {
             case 0:
-                if (w->kind) {
-                    if (ClSound_PlayBgmStream(w->bgm[1],0)) {
-                        clStream_setVolume(w->bgm[1],(float)w->volume*w->duck);
-                        w->phase++;
+                if (this->kind) {
+                    if (ClSound_PlayBgmStream(this->bgm[1],0)) {
+                        clStream_setVolume(this->bgm[1],(float)this->volume*this->duck);
+                        this->phase++;
                     }
-                } else w->phase++;
+                } else this->phase++;
                 break;
             case 1:
-                if (clStream_IsPlaying(w->bgm[0])) clStream_fade(w->bgm[0],1);
-                w->mode=0; w->phase=0;
+                if (clStream_IsPlaying(this->bgm[0])) clStream_fade(this->bgm[0],1);
+                this->mode=0; this->phase=0;
                 break;
             }
             break;
         case 5: case 6:
-            switch (w->phase) {
+            switch (this->phase) {
             case 0:
-                if (w->mode==6) { if ((unsigned char)SoundMgr_Play(0x1c)) w->phase++; }
-                else { if ((unsigned char)SoundMgr_Play(0x1e)) w->phase++; }
-                w->muted=1;
+                if (this->mode==6) { if ((unsigned char)SoundMgr_Play(0x1c)) this->phase++; }
+                else { if ((unsigned char)SoundMgr_Play(0x1e)) this->phase++; }
+                this->muted=1;
                 ClSound_FadeOutGroup(4,2); ClSound_FadeOutGroup(5,2); ClSound_FadeOutGroup(6,2); ClSound_FadeOutGroup(7,2);
                 break;
             case 1:
-                if (clStream_IsPlaying(w->bgm[0])) clStream_fade(w->bgm[0],1);
-                if (clStream_IsPlaying(w->bgm[1])) clStream_fade(w->bgm[1],1);
-                w->mode=0; w->phase=0;
+                if (clStream_IsPlaying(this->bgm[0])) clStream_fade(this->bgm[0],1);
+                if (clStream_IsPlaying(this->bgm[1])) clStream_fade(this->bgm[1],1);
+                this->mode=0; this->phase=0;
                 break;
             }
             break;
@@ -522,3 +514,4 @@ void WeatherSystem_Update(WeatherSystem *w) {
     }
 }
 
+} /* extern "C" */

@@ -40,7 +40,6 @@ void CollisionMgr_dtor(void *, int);
 void LapBannerScene_Dtor(void *, int);
 void PathParticipantArray_Dtor(void *, int);
 void SceneFlow_SetPlayDemoActive(unsigned char);
-void CourseEnvironment_Dtor(void *, int);
 void *GetRaceContextPtr();
 void RankingTable_Init(void *);
 void CoinSystem_Shutdown();

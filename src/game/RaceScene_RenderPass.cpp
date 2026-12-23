@@ -803,7 +803,7 @@ int clGameSingle::Update()
     Jyugemu_Flag_Tick(this->jyugemuFlag);
     Jyugemu_ReverseFlag_Tick(this->jyugemuReverse);
     LapBannerScene_UpdateAndDriveAnim(this->lapBanner);
-    CourseEnvironment_UpdateAndCullZones_Timed(this->environment);
+    this->environment->UpdateAndCullZones_Timed();
     CObj_GetEyePosition(this->scene, &g_raceCamEye);
     CObj_GetInterest(this->scene, &g_raceCamInterest);
     ItemObjectManager_Update();
@@ -906,7 +906,7 @@ int clGameSingle::Update()
     clItemBoxManager_Update(ItemBoxMgr());
     CoinSystem_TimedUpdate();
     if (g_weatherSystem != 0) {
-        WeatherSystem_Update(g_weatherSystem);
+        g_weatherSystem->Update();
     }
     if (!g_ezTopUseMenuSystem && pad->IsPressed(0x400) == 1) {
         return 2;
@@ -936,8 +936,8 @@ void clGameSingle::Draw()
         Jyugemu_Flag_Render(this->jyugemuFlag);
         Jyugemu_ReverseFlag_Render(this->jyugemuReverse);
         LapBannerScene_RenderIfActive(this->lapBanner);
-        CourseEnvironment_RenderObjects_Timed(this->environment);
-        CourseEnvironment_RenderSubsystemPass2_Timed(this->environment);
+        this->environment->RenderObjects_Timed();
+        this->environment->RenderSubsystemPass2_Timed();
         AISystem_RenderAll(this->ai, 1);
         CollisionMgr_Render(this->coll);
         SoundDirection_DebugDraw();
@@ -955,7 +955,7 @@ void clGameSingle::Draw()
         clItemBoxManager_Draw(ItemBoxMgr());
         clDrawMan_EndFrame_NoOp(DrawMan());
         clDrawMan_Buckets_Dispatch(DrawMan());
-        CourseEnvironment_RenderSubsystemPass4_Timed(this->environment);
+        this->environment->RenderSubsystemPass4_Timed();
         TransitionEffect_RenderPass(Transition(), 5);
         TransitionEffect_RenderPass(Transition(), 3);
         if (IsRaceStarted() == 1) {

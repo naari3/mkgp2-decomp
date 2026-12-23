@@ -506,7 +506,6 @@ extern int g_currentSceneState, g_battleLoadDone;
 extern PathManager *g_vsPathManager;
 extern HSD_LObj *g_vsShadowLight;
 
-void WeatherSystem_Dtor(void *, int);
 void ItemShowcase_dtor(void *, int);
 
 void ItemObjectManager_Reset(void);
@@ -553,7 +552,7 @@ clGameBattle::~clGameBattle() {
             g_carObjects[i] = 0;
         }
         if (this->camera) delete this->camera;
-        CourseEnvironment_Dtor(this->environment, 1);
+        delete this->environment;
         ProcessSystemTick("car shadow free!");
         if (g_vsShadowLight) {
             Release((RefObject162 *)g_vsShadowLight);
@@ -1129,7 +1128,7 @@ int clGameBattle::Update()
     Jyugemu_Flag_Tick(flag);
     Jyugemu_ReverseFlag_Tick(reverseFlag);
     LapBannerScene_UpdateAndDriveAnim(lapBanner);
-    CourseEnvironment_UpdateAndCullZones_Timed(environment);
+    environment->UpdateAndCullZones_Timed();
 
     /* rank among the humans, and the gap to the neighbours */
     for (int i = 0; i < 4; i++) {
@@ -1264,7 +1263,7 @@ int clGameBattle::Update()
     clItemBoxManager_Update(SINGLETON_INSTANCE(g_itemBoxManager));
     CoinSystem_TimedUpdate();
     if (g_weatherSystem != 0) {
-        WeatherSystem_Update(g_weatherSystem);
+        g_weatherSystem->Update();
     }
     if (g_isCommHost) {
         /* host: publish each kart's next roulette value */

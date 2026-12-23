@@ -295,7 +295,6 @@ extern "C" {
 extern char g_tplTestStageNames[];
 extern DbgModel *g_itemBoxManager;
 extern DbgModel *g_drawManager;
-extern void CourseEnvironment_Dtor(void *p, int flag);
 extern void Object_DtorWithGXSync(void *p, int flag);
 extern void ItemObjectManager_Reset(void);
 extern void VfxSlotMgr_Shutdown(void);
@@ -304,12 +303,9 @@ extern void SceneDrawList_Reset(void);
 extern void clDrawMan_Buckets_Reset(DbgModel *m);
 extern void clDrawMan_EndFrame_NoOp(DbgModel *m);
 extern void clDrawMan_Buckets_Dispatch(DbgModel *m);
-extern void CourseEnvironment_RenderObjects_Timed(void *e);
-extern void CourseEnvironment_RenderSubsystemPass2_Timed(void *e);
 extern void clItemBoxManager_Draw(DbgModel *m);
 extern void clItemBoxManager_Update(DbgModel *m);
 extern void Object_SetJObjPositionVec(void *o, Vec3 *v);
-extern void CourseEnvironment_Ctor(void *p);
 extern KartModelFiles *GetKartModelNameEntry(int charId, int variant);
 extern void GetStartPosition(int a, float *x, float *y, float *z);
 extern float GetCourseStartYaw(void);
@@ -330,7 +326,6 @@ extern void DebugPrintf(char *fmt, ...);
 extern void CObj_LoadIntoGX(clCamera *s, Vec3 *v);
 extern void CObj_ApplyViewport(clCamera *s, Vec3 *v);
 extern void SetCourseScene3D(clCamera *s);
-extern void CourseEnvironment_UpdateAndCullZones_Timed(void *e);
 extern float FAbs_FloatAsDouble(float x);
 extern void DbgScene03_TplTest_PollInput(clHidaka_test02 *s);
 extern void DbgScene03_TplTest_SelectStage(clHidaka_test02 *s);
@@ -365,11 +360,7 @@ class MenuJointView {
 public:
     MenuJointView(int, int);
 };
-class MenuInputManager {
-    char opaque[0x37C];
-public:
-    MenuInputManager();
-};
+#include "game/types/CourseEnvironment.h"
 
 class clHidaka_test00 : public clHidaka_base {
 public:
@@ -438,7 +429,7 @@ public:
     Vec3 a;
     Vec3 b;
     Vec3 c;
-    void *env;
+    CourseEnvironment *env;
     clCamera *scene;
     clNormal3D *obj;
 public:
@@ -1306,7 +1297,7 @@ extern "C" void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *self)
         g_longRoundFlag = self->lr;
         SetReverseRoundFlag(self->rev);
         g_courseVariantIdx = self->variant;
-        self->env = new MenuInputManager;
+        self->env = new CourseEnvironment;
         self->scene = new clCamera(GetKartModelNameEntry(0, -1)->full);
         GetStartPosition(0, &self->pos.x, &self->pos.y, &self->pos.z);
         self->pos.y += 20.0f;
@@ -1427,11 +1418,11 @@ extern "C" void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *self)
     CObj_ApplyViewport(self->scene, &self->target);
     SetCourseScene3D(self->scene);
     clItemBoxManager_Update(ItemBoxMan());
-    CourseEnvironment_UpdateAndCullZones_Timed(self->env);
+    self->env->UpdateAndCullZones_Timed();
     if (self->quit) {
         delete g_itemBoxManager;
         g_itemBoxManager = 0;
-        CourseEnvironment_Dtor(self->env, 1);
+        delete self->env;
         self->env = 0;
         delete self->scene;
         self->scene = 0;
@@ -1448,8 +1439,8 @@ void clHidaka_test02::Draw()
     if (self->scene != 0 && self->env != 0 && self->scene->Ready()) {
         clDrawMan_Buckets_Reset(DrawMan());
         self->scene->DebugFlush();
-        CourseEnvironment_RenderObjects_Timed(self->env);
-        CourseEnvironment_RenderSubsystemPass2_Timed(self->env);
+        self->env->RenderObjects_Timed();
+        self->env->RenderSubsystemPass2_Timed();
         clItemBoxManager_Draw(ItemBoxMan());
         self->obj->SetJObjFlagsAll(0x800);
         Object_SetJObjPositionVec(self->obj, &self->target);
@@ -1468,7 +1459,7 @@ clHidaka_test02::~clHidaka_test02()
 {
     clHidaka_test02 *self = this;
     if (self->env != 0) {
-        CourseEnvironment_Dtor(self->env, 1);
+        delete self->env;
     }
     if (self->scene != 0) {
         delete self->scene;

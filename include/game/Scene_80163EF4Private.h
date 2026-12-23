@@ -39,7 +39,6 @@ void LakituStart_UpdateCountdown(void *);
 void Jyugemu_Flag_Tick(void *);
 void Jyugemu_ReverseFlag_Tick(void *);
 void LapBannerScene_UpdateAndDriveAnim(void *);
-void CourseEnvironment_UpdateAndCullZones_Timed(void *);
 void TransitionEffect_Tick(void *);
 void KartItem_OnFallOffOrDeath(void *);
 void CoinJumpFlasher_SetArmed(void *, int);

@@ -97,8 +97,8 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
             Jyugemu_Flag_Render(self->jyugemuFlag);
             Jyugemu_ReverseFlag_Render(self->jyugemuReverse);
             LapBannerScene_RenderIfActive(self->lapBanner);
-            CourseEnvironment_RenderObjects_Timed(self->environment);
-            CourseEnvironment_RenderSubsystemPass2_Timed(self->environment);
+            self->environment->RenderObjects_Timed();
+            self->environment->RenderSubsystemPass2_Timed();
             SoundDirection_DebugDraw();
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
@@ -106,7 +106,7 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
             clItemBoxManager_Draw(ItemBoxMgr());
             clDrawMan_EndFrame_NoOp(DrawMan());
             clDrawMan_Buckets_Dispatch(DrawMan());
-            CourseEnvironment_RenderSubsystemPass4_Timed(self->environment);
+            self->environment->RenderSubsystemPass4_Timed();
             TransitionEffect_RenderPass(Transition(), 5);
             self->hud->DrawMasked(g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
             if (g_taSound != 0) {

@@ -396,6 +396,10 @@ ZoneTable_FindContaining	FindContaining__9ZoneTableFP4Vec3
 clItemboxCheck_FindWithinRadiusXZ	FindWithinRadiusXZ__14clItemboxCheckFP3Vec
 EffectHandle_Draw	Draw__12HomingMarkerFv
 clCSPartsPlatform_IsDone	IsDone__17clCSPartsPlatformFv
+WeatherSystem_Init	__ct__13WeatherSystemFUc
+WeatherSystem_Dtor	__dt__13WeatherSystemFv
+WeatherSystem_Command	Command__13WeatherSystemFUii
+WeatherSystem_Update	Update__13WeatherSystemFv
 clMrrDisp2_CalcCenter	CalcCenter__10clMrrDisp2FiPC13RivalPosition
 clMrrDisp2_UpdateFaces	UpdateFaces__10clMrrDisp2Fv
 clItemBoxManager_Draw_Inner	Draw_Inner__16clItemBoxManagerFv
@@ -446,6 +450,9 @@ PathFollower_GetPath	GetPath__12PathFollowerFv
 PathFollower_SetWaypointIndex	SetWaypointIndex__12PathFollowerFi
 PathFollower_AdvanceWaypoint	AdvanceWaypoint__12PathFollowerFv
 PathFollower_Update	Update__12PathFollowerFv
+PhysicsState_GetPath	GetPath__19clEnemyRunInterfaceFv
+PhysicsState_GetWaypointIndex	GetWaypointIndex__19clEnemyRunInterfaceCFv
+EnemyRun_PickRunChance	PickRunChance__19clEnemyRunInterfaceFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -1191,3 +1198,19 @@ Offset- or number-style names left alone, and why:
   (the RaceHudSlots view is gone: lapDisp/rankDisp are parts[3]/parts[4],
   currentLap is lap).
   clTimeupDisp_Create -> Create__12clTimeupDispFii (static, beside Preload/Unload).
+- 12-23, lane 1: CourseEnvironment is a real class (include/game/types/CourseEnvironment.h
+  holds the fields; CourseEnvironmentView and the 0x37C-byte stand-ins
+  RaceInputManager (clCSSceneAttract) and MenuInputManager (DbgMenu) are gone).
+  CourseEnvironment_Ctor -> __ct__17CourseEnvironmentFv, CourseEnvironment_Dtor ->
+  __dt__17CourseEnvironmentFv (callers `delete`), CourseScene_Load ->
+  Load__17CourseEnvironmentFi, CourseEnvironment_ZeroInit / _RenderObjects /
+  _RenderObjects_Timed / _UpdateAndCullZones / _UpdateAndCullZones_Timed /
+  _RenderSubsystemPass2_Timed / _RenderSubsystemPass4_Timed -> the same names
+  __17CourseEnvironmentFv, CourseEnvironment_ResolveJointInSlot0 ->
+  ResolveJointInSlot0__17CourseEnvironmentFPCc. Port-patched callers touched:
+  clGameBattle.cpp, CoinChallenge.cpp, RivalRun.cpp (call lines only).
+- 12-23, lane 1: clCGameDN members: JumpDistanceMode_HandlePhysics /
+  _UpdateGameplay / _PredictLanding -> HandlePhysics / UpdateGameplay /
+  PredictLanding__9clCGameDNFv; the compiler-made JumpDistanceMode_CopyKartMovement
+  and JumpDistanceMode_InitTimerDisplay keep their mangled names
+  (__ct__12KartMovementFRC12KartMovement, __ct__12TimerDisplayFi).

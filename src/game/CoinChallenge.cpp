@@ -372,7 +372,7 @@ int clCGameYI::Update() {
     }
     Fog_UpdateFromCourseScene3D();
     LakituStart_UpdateCountdown(lakitu);
-    CourseEnvironment_UpdateAndCullZones_Timed(env);
+    env->UpdateAndCullZones_Timed();
     before = CarObject_GetRenderObj(car)->coins;
     CoinSystem_TimedUpdate();
     if (g_raceEnded != 1) {
@@ -433,7 +433,7 @@ int clCGameYI::Update() {
             ++resultFrames;
         }
     }
-    if (g_weatherSystem) WeatherSystem_Update(g_weatherSystem);
+    if (g_weatherSystem) g_weatherSystem->Update();
     return -2;
 }
 
@@ -447,15 +447,15 @@ void clCGameYI::Draw() {
             SceneFog_Apply();
             KartItem_RenderPipelinedWithEffects(car, 0);
             Object_RenderJObjIfWithinRange(lakitu);
-            CourseEnvironment_RenderObjects_Timed(env);
+            env->RenderObjects_Timed();
             CoinRows_DrawTimed();
             clItemBoxManager_Draw(PresentOrNull(g_itemBoxManager));
-            CourseEnvironment_RenderSubsystemPass2_Timed(env);
+            env->RenderSubsystemPass2_Timed();
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
             clDrawMan_EndFrame_NoOp(PresentOrNull(g_drawManager));
             clDrawMan_Buckets_Dispatch(PresentOrNull(g_drawManager));
-            CourseEnvironment_RenderSubsystemPass4_Timed(env);
+            env->RenderSubsystemPass4_Timed();
             TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), 2);
             TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), 4);
             TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), 6);

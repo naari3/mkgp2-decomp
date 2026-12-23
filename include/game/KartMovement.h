@@ -134,7 +134,7 @@ typedef struct KartMovement {
     /* +0x320 */ struct KartAudioChannel *audioChannel;
 #ifdef __cplusplus
     /* No copy constructor of its own: clCGameDN's jump-distance mode copies
-     * the kart with the compiler-generated one (JumpDistanceMode_CopyKartMovement). */
+     * the kart with the compiler-generated one (__ct__12KartMovementFRC12KartMovement, emitted in clCGameDN.cpp). */
     /* KartMovement_Init (car.cpp creates one per kart). */
     KartMovement(int, void *, struct KartAudioChannel *, float, float, float);
     ~KartMovement();

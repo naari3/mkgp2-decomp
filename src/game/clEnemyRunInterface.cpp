@@ -179,12 +179,19 @@ float LUT_Cosine(float);
 float LUT_Sine(float);
 void *GetEnemyParam();
 }
-static inline void smoothingIdentity(SmoothingMatrix &matrix) {
+/* The world matrix reset: zero and one are loaded once and stored. */
+static inline void smoothingReset(EnemyRunMatrix &matrix) {
+    float zero=lbl_806DA42C;
+    float one=lbl_806DA450;
+    for (int i=0;i<16;i++) matrix.m[i]=zero;
+    matrix.m[0]=matrix.m[5]=matrix.m[10]=matrix.m[15]=one;
+}
+static inline void smoothingIdentity(EnemyRunMatrix &matrix) {
     for(int i=0;i<16;i++) matrix.m[i]=0.0f;
     matrix.m[0]=matrix.m[5]=matrix.m[10]=matrix.m[15]=1.0f;
 }
-static inline void smoothingMultiply(SmoothingMatrix &a, const SmoothingMatrix &b) {
-    SmoothingMatrix out;
+static inline void smoothingMultiply(EnemyRunMatrix &a, const EnemyRunMatrix &b) {
+    EnemyRunMatrix out;
     float *result=out.m;
     int n=0;
     for(int i=0;i<4;i++) {
@@ -212,38 +219,38 @@ static inline float smoothingSqrt(float v) {
     }
     return v;
 }
-extern "C" void KartPhysics_UpdateSmoothing(SmoothingState *self) {
-    if(!self->path) return;
+extern "C" void KartPhysics_UpdateSmoothing(clEnemyRunInterface *self) {
+    if(!self->path.p) return;
     if(!IsRaceStarted()) return;
-    self->velocityX=self->positionX-self->previousX;
-    self->velocityY=self->positionY-self->previousY;
-    self->velocityZ=self->positionZ-self->previousZ;
-    self->previousX=self->positionX;
-    self->previousY=self->positionY;
-    self->previousZ=self->positionZ;
+    self->velocity.x=self->position.x-self->previous.x;
+    self->velocity.y=self->position.y-self->previous.y;
+    self->velocity.z=self->position.z-self->previous.z;
+    self->previous.x=self->position.x;
+    self->previous.y=self->position.y;
+    self->previous.z=self->position.z;
     if(!self->airborne) {
-        KartPhysics_GroundedMovement((clEnemyRunInterface *)self);
-        KartPhysics_ApplyMovementForce((clEnemyRunInterface *)self);
+        KartPhysics_GroundedMovement(self);
+        KartPhysics_ApplyMovementForce(self);
     } else {
         float divided=self->speed/lbl_806DA44C;
         divided/=lbl_806DA44C;
         float speed=divided/lbl_806DA44C;
         if(speed<1.0f) speed=1.0f;
-        float length=smoothingSqrt(speed*speed+self->velocityY*self->velocityY);
+        float length=smoothingSqrt(speed*speed+self->velocity.y*self->velocity.y);
         float delta=length-speed;
         if(lbl_806DA42C<speed) {
             speed-=delta;
             if(speed<lbl_806DA42C) speed=lbl_806DA42C;
         }
-        self->positionX+=speed*LUT_Cosine(self->yaw);
-        self->positionZ+=speed*LUT_Sine(self->yaw);
+        self->position.x+=speed*LUT_Cosine(self->yaw);
+        self->position.z+=speed*LUT_Sine(self->yaw);
     }
-    KartPhysics_ApplyCollisionForce((clEnemyRunInterface *)self);
-    self->world.identity();
-    PhysicsState_WallCollisionCheck((clEnemyRunInterface *)self);
-    if((unsigned char)PhysicsState_KartCollisionCheck((clEnemyRunInterface *)self)==1) PhysicsState_WallCollisionCheck((clEnemyRunInterface *)self);
-    KartPhysics_AlignToGround((clEnemyRunInterface *)self,(Vec3 *)&self->positionX,(PhysicsGroundMatrix *)&self->world,self->matrixYaw);
-    SmoothingMatrix scale;
+    KartPhysics_ApplyCollisionForce(self);
+    smoothingReset(self->world);
+    PhysicsState_WallCollisionCheck(self);
+    if((unsigned char)PhysicsState_KartCollisionCheck(self)==1) PhysicsState_WallCollisionCheck(self);
+    KartPhysics_AlignToGround(self,(Vec3 *)&self->position,(PhysicsGroundMatrix *)&self->world,self->matrixYaw);
+    EnemyRunMatrix scale;
     smoothingIdentity(scale);
     scale.m[0]=self->scale;
     scale.m[5]=self->scale;
@@ -267,7 +274,7 @@ extern "C" void KartPhysics_UpdateSmoothing(SmoothingState *self) {
     else if(maxDelta < -step) self->maximumSpeed-=step;
     else self->maximumSpeed=targetMax;
     self->targetMaximumSpeed=targetMax;
-    self->path->Update();
+    self->path.p->Update();
 }
 
 
@@ -1651,24 +1658,22 @@ void PhysicsState_RenewLine(clEnemyRunInterface *self) {
 }
 
 /* 0x801EC9AC..0x801ECA14 (was fn_801EC9AC.c) */
-namespace unit_fn_801EC9AC {
 extern "C" {
 extern int EnemyRunChance_Pick(int);
 extern int EnemyRunChance_GetFrames(int);
 extern float EnemyRunChance_GetRate(int);
 extern float lbl_806DA44C;
-void EnemyRun_PickRunChance(clEnemyRunInterface *self) {
+void clEnemyRunInterface::PickRunChance() {
     float value;
-    int id = EnemyRunChance_Pick(self->kartId);
+    int id = EnemyRunChance_Pick(this->kartId);
     if (id != -1) {
-        self->runChanceFrames = EnemyRunChance_GetFrames(id);
+        this->runChanceFrames = EnemyRunChance_GetFrames(id);
         value = EnemyRunChance_GetRate(id);
-        self->runChanceRate = ((value / lbl_806DA44C) / lbl_806DA44C) / lbl_806DA44C;
+        this->runChanceRate = ((value / lbl_806DA44C) / lbl_806DA44C) / lbl_806DA44C;
     }
 }
 
 
-}
 }
 
 /* 0x801EC99C..0x801EC9AC (was PhysicsState.c) */
@@ -1784,11 +1789,10 @@ float clEnemyRunInterface::GetSpeed() { return this->speed; }
 }
 
 /* 0x801EC700..0x801EC734 (was fn_801EC700.c) */
-namespace unit_fn_801EC700 {
 extern "C" {
 
-int PhysicsState_GetPath(clEnemyRunInterface *self) {
-    PathFollower *follower = self->path.p;
+int clEnemyRunInterface::GetPath() {
+    PathFollower *follower = this->path.p;
     if (follower != 0) {
         return follower->GetPath();
     }
@@ -1797,20 +1801,14 @@ int PhysicsState_GetPath(clEnemyRunInterface *self) {
 
 
 }
-}
 
 /* 0x801EC6CC..0x801EC700 (was fn_801EC6CC.c) */
 namespace unit_fn_801EC6CC {
 extern "C" {
 
-typedef struct Holder_801EC6CC {
-    int pad_0_;
-    PathFollower *follower;
-} Holder_801EC6CC;
-
-int EnemyRun_GetWaypointIndex(const Holder_801EC6CC *self) {
-    if (self->follower != 0) {
-        return self->follower->GetWaypointIndex();
+int EnemyRun_GetWaypointIndex(const clEnemyRunInterface *self) {
+    if (self->path.p != 0) {
+        return self->path.p->GetWaypointIndex();
     }
     return -1;
 }
@@ -1820,23 +1818,16 @@ int EnemyRun_GetWaypointIndex(const Holder_801EC6CC *self) {
 }
 
 /* 0x801EC698..0x801EC6CC (was fn_801EC698.c) */
-namespace unit_fn_801EC698 {
 extern "C" {
 
-typedef struct Holder_801EC698 {
-    int pad_0_;
-    PathFollower *follower;
-} Holder_801EC698;
-
-int PhysicsState_GetWaypointIndex(const Holder_801EC698 *self) {
-    if (self->follower != 0) {
-        return self->follower->GetWaypointIndex();
+int clEnemyRunInterface::GetWaypointIndex() const {
+    if (this->path.p != 0) {
+        return this->path.p->GetWaypointIndex();
     }
     return -1;
 }
 
 
-}
 }
 
 

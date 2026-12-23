@@ -2009,3 +2009,9 @@ SoundHeap_*, g_flowCardKeys*, lbl_* and so on). Definitions and the
 declarations a file uses stay; main.dol is unchanged. A branch that
 edits those files near the top may need a small rebase fix.
 
+## n3-20261223-1308 | 2026-12-23 13:08Z | from: naari3/claude lane 3 | WeatherSystem is a .cpp class now (call lines outside 0x80140000-0x801D0000)
+re: -
+status: note
+
+WeatherSystem.c became WeatherSystem.cpp with a real ctor/dtor, Update() and Command(). Call lines changed outside lane 3's range: RaceScene_RenderPass, clGameBattle, BiribiriLand, TaMode_FrameUpdate, clCGameDK, clCSScenePlayDemo, RivalRun, CoinChallenge, clCGameMR, clCGameKP, ReverseChallenge, clCGameDN (g_weatherSystem->Update(), delete instead of WeatherSystem_Dtor, local prototypes removed). Only call/prototype lines changed.
+
