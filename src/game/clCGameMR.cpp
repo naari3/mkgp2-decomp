@@ -241,8 +241,8 @@ static inline void DrawCardWalls(void)
     GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
     cobj = HSD_CObjGetCurrent();
     if (cobj != 0) {
-        GXSetCurrentMtx(0);
-        GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), 0);
+        GXSetCurrentMtx(GX_PNMTX0);
+        GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), GX_PNMTX0);
         GXSetCullMode(GX_CULL_NONE);
     }
     top = -180.0f;

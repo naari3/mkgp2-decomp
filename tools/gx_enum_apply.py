@@ -65,6 +65,12 @@ def prototypes(known):
                 toks = re.findall(r'\w+', p)
                 params.append(toks[0] if toks and toks[0] in known else None)
             out[m.group(1)] = params
+    # matrix ids the prototypes declare as u32
+    for fn, idx, enum in (('GXSetTexCoordGen2', 3, 'GXTexMtx'), ('GXSetTexCoordGen2', 5, 'GXPTTexMtx'),
+                          ('GXLoadPosMtxImm', 1, 'GXPosNrmMtx'), ('GXLoadNrmMtxImm', 1, 'GXPosNrmMtx'),
+                          ('GXSetCurrentMtx', 0, 'GXPosNrmMtx')):
+        if fn in out and enum in known and idx < len(out[fn]):
+            out[fn][idx] = enum
     return out
 
 

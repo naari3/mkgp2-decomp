@@ -2740,11 +2740,11 @@ void FlashFadeOverlay_Draw(struct FlashOverlay *self, float x0, float y0, float 
         up.y = -(float)sin((float)(0.017453292519943295 * g_flashUpAngle));
         target = vectors->target;
         C_MTXLookAt(view, &eye, &up, &target);
-        GXLoadPosMtxImm(view, 0);
+        GXLoadPosMtxImm(view, GX_PNMTX0);
         GXInitTexObj(&texture, self->texture, 320, 240, GX_TF_RGBA8, GX_CLAMP, GX_CLAMP, 0);
         GXLoadTexObj(&texture, GX_TEXMAP0);
         GXSetNumTexGens(1);
-        GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX3x4, GX_TG_TEX0, 60, 0, 125);
+        GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX3x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
         GXSetNumTevStages(1);
         GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
         GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
