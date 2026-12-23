@@ -37,9 +37,9 @@ int NamCam_GetImageHandle_bss_806D1074;
 NamCam *g_namCam;
 extern volatile int __OSCurrHeap;
 
-long THPDecGetInfo(unsigned char *data, void *desc);
-unsigned long THPDecGetWorkSize(void *desc);
-long THPVideoDecode(THPDecHandle *handle, unsigned char *statusOut, void *work, void *data, void *desc);
+long THPDecGetInfo(unsigned char *data, struct THPDecDesc *desc);
+unsigned long THPDecGetWorkSize(struct THPDecDesc *desc);
+long THPVideoDecode(struct THPDecHandle *handle, unsigned char *statusOut, struct THPFileInfo *work, void *data, struct THPDecDesc *desc);
 void THPDecDecode(THPDecHandle *handle, void *tileY, void *tileU, void *tileV);
 void THPDecDecodeYUYV(THPDecHandle *handle, unsigned char *dst, unsigned long width, unsigned long height);
 void THPDecDecodePlanar(THPDecHandle *handle, unsigned char *tileY, unsigned char *tileU, unsigned char *tileV);

@@ -16,7 +16,7 @@ TDrawSlot g_transparentDrawSlots[32];
 unsigned int DMAChannelManager_Init_data_806CEF20 = 8;
 #include "game/clRom.h"
 DrawArchive* HSD_ArchiveGetPublicAddress(void*, const char*);
-void TransparentDraw_InitEntry(void*, SceneDrawNode*);
+void TransparentDraw_InitEntry(TDrawEntry *, SceneDrawNode *);
 void TransparentDraw_DestroyEntry(void*, int);
 }
 static inline TDrawSlot* FindSlot() {

@@ -186,7 +186,7 @@ extern void PSMTXCopy(const Mtx src, Mtx dst);
 extern void PSMTXRotRad(Mtx m, char axis, float rad);
 extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 extern void Object_BindMatrixSource(void *obj, Mtx m, int flag);
-extern void Object_DriveAnimMatrix(void *obj);
+extern void Object_DriveAnimMatrix(clNormal3D *obj);
 #ifdef __MWERKS__
 extern void ItemObject_WritePositionTo(void *obj, Vec3 v);
 #else
@@ -1988,11 +1988,11 @@ void *KartDriver_GetJObjRootIfReady(KartDriver *self) {
 #include "game/ItemEffectBusPrivate.h"
 extern void *GetCourseScene3D(void);
 extern void CObj_GetEyePosition(void *scene, Vec *out);
-extern void Object_GetJObjPositionVec(void *obj, Vec *out);
+extern void Object_GetJObjPositionVec(clNormal3D *obj, Vec *out);
 extern float PSVECSquareDistance(const Vec *a, const Vec *b);
 #include "game/Cull_SphereInFrustum.h"
 extern unsigned char IsRaceStarted(void);
-extern void Object_RenderJObjTree(void *obj, int flags);
+extern void Object_RenderJObjTree(clNormal3D *obj, int flags);
 inline unsigned char KartDriver::IsHidden() {
     return (this->itemBus->mask & 0x8000000000ULL) == 0 ? 0 : 1;
 }
@@ -2083,15 +2083,15 @@ extern "C"{
 void C_MTXTrans(Mtx, float, float, float);
 void C_MTXConcat(const Mtx, const Mtx, Mtx);
 void PSMTXCopy(const Mtx, Mtx);
-HSD_JObj *Archive_GetRootJObj(void *);
+HSD_JObj *Archive_GetRootJObj(clNormal3D *);
 void ObjectTree_BlendOrCopy_Timed(void *, HSD_JObj *, HSD_JObj *, float, HSD_JObj *);
-void clNormal3D_Exec(void *);
+void clNormal3D_Exec(clNormal3D *);
 /* _p27/_p28 below: both are defined in this merged unit; called by their own
  * names the compiler would inline them, which the original separate TUs
  * could not. tools/extab_user_renames.json links them to the real symbols. */
 void KartDriver_SetEulerY_4Joints_LastMirrored_p27(KartDriver *, float);
 void ItemEffectMgr_TickPickLowestTimer(void *);
-void Object_StartAnim(void *, float, float, float);
+void Object_StartAnim(clNormal3D *, float, float, float);
 float (*CObj_GetViewMatrix_Cached(void *))[4];
 extern unsigned char g_finalLapCoinJumpEnabled;
 #include "game/KartJointData.h"

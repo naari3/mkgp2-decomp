@@ -464,7 +464,7 @@ u8 card_unpack_v1(LegacyCardData *dest, void *pack, u8 publish_character)
 }
 
 /* Packed card integrity check; the first argument is unused by this format. */
-extern void bitpack_write_field(void *, u32, const char *, int);
+extern void bitpack_write_field(Bitpack *, u32, const char *, int);
 
 int Card_VerifyChecksum(void *unused, u8 *raw)
 {

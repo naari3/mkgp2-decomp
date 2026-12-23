@@ -1861,7 +1861,7 @@ char *Sci2Card_BuildItemGetReceiptLine(void) {
 }
 
 /* ==== game/Sci2Card_PopulateRankRowByMode.c (0x800997e4) ==== */
-extern unsigned char PlayerData_HasReachedRound(void *data, int key, int rank, int kind);
+extern unsigned char PlayerData_HasReachedRound(PlayerData *data, int key, int rank, int kind);
 #include "game/clGame.h"
 void Sci2Card_PopulateRankRowByMode(int *key, unsigned char *ranks, unsigned char *mode) {
     PlayerData *alt = &g_playerDataBackup;

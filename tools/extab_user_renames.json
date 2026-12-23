@@ -11773,10 +11773,10 @@
   "src/game/KartEffectFadeTransit.c": {
     "@30": "@etb_8000754C",
     "@31": "@eti_800206E4",
-    "@69": "@etb_80007554",
-    "@70": "@eti_800206F0",
-    "@87": "@etb_8000755C",
-    "@88": "@eti_800206FC"
+    "@69": "@eti_800206F0",
+    "@87": "@eti_800206FC",
+    "@68": "@etb_80007554",
+    "@86": "@etb_8000755C"
   },
   "src/game/sprite/Sprite.cpp": {
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
