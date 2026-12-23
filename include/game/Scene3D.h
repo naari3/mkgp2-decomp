@@ -4,7 +4,7 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-struct SceneCamera;
+struct clCamera;
 struct Vec;
 struct Vec3f;
 
@@ -22,7 +22,7 @@ void CObj_LoadIntoGX(void *cam, struct Vec *v);
 void CObj_UpdatePerspParam(clCamera *scene, float fovy);
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 void Scene3D_SetupProjection(void *scene, float a, float b);
-void clCamera_DebugDraw(struct SceneCamera *cam);
+void clCamera_DebugDraw(struct clCamera *cam);
 
 #ifdef __cplusplus
 }
