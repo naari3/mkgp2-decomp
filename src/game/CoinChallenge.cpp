@@ -66,7 +66,6 @@ void CObj_DebugVizPathFlush(void*);
 #include "game/auto_ONKARTHIT_block.h"
 void Object_RenderJObjIfWithinRange(void*);
 #include "game/CourseEnvironment.h"
-void CoinRows_DrawTimed();
 #include "game/clItemBoxManager.h"
 void DrawEffect_TickAndCull();
 void TransitionEffect_RenderPass(void*, int);
@@ -84,7 +83,6 @@ unsigned char IsRaceStarted();
 unsigned char NokoNokoChallenge_HandleBrakeInput(void *, int);
 void ChallengeGoalCamera_Update(void *, void *, void *);
 void LakituStart_UpdateCountdown(void *);
-void CoinSystem_TimedUpdate();
 void SpriteLayer_SetResource(void *, int);
 unsigned char IsCardValid();
 int CObj_GetEyePosition(void *, Vec3 *);
