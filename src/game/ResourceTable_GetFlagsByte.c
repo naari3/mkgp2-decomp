@@ -4808,11 +4808,11 @@ const char *const kResourcePathTable[4804] = {
 const char *const g_resTableExtName = "master";
 const float g_faceIconScaleX = 0.45410156f;
 const float g_faceIconScaleY = 0.4947917f;
-const void *const g_namcamPhotoPaths[4] = {
-    (void *)"namcam1",
-    (void *)"namcam2",
-    (void *)"namcam3",
-    (void *)"namcam4"
+const char *const g_namcamPhotoPaths[4] = {
+    "namcam1",
+    "namcam2",
+    "namcam3",
+    "namcam4"
 };
 const char *const g_namcamPhotoNames[4] = {
     "namcam_photo1",
@@ -15897,36 +15897,41 @@ int IsValidResourceId(int id);
 
 /* --- asm function bodies (.text order = fn address order) --- */
 
-unsigned char ResourceTable_GetFlagsByte(int id) {
-    ResourceTableEntry *entry;
+/* The lookup every getter below inlines: entries 0..0x2AFF are indexed
+   directly, the four extension entries are searched by id, and the last
+   hit is cached. */
+static inline ResourceTableEntry *ResourceTable_Find(int id) {
     ResourceTableEntry *p;
     int i;
 
     if (id == (int)gResTableCacheKey) {
         if (id < 0x2b00) {
-            entry = &((ResourceTableEntry *)kResourceTableMain)[gResTableCacheIdx];
-        } else {
-            entry = &((ResourceTableEntry *)kResourceTableExt)[gResTableCacheIdx];
+            return &kResourceTableMain[gResTableCacheIdx];
         }
-    } else if (id < 0x2b00) {
+        return &kResourceTableExt[gResTableCacheIdx];
+    }
+    if (id < 0x2b00) {
         gResTableCacheIdx = id;
         gResTableCacheKey = id;
-        entry = &((ResourceTableEntry *)kResourceTableMain)[id];
-    } else {
-        p = (ResourceTableEntry *)kResourceTableExt;
-        for (i = 0; i < 4; i++) {
-            if (id == p->id) {
-                gResTableCacheKey = id;
-                gResTableCacheIdx = i;
-                entry = &((ResourceTableEntry *)kResourceTableExt)[i];
-                goto check_entry;
-            }
-            p++;
-        }
-        entry = 0;
+        return &kResourceTableMain[id];
     }
+    p = kResourceTableExt;
+    for (i = 0; i < 4; i++) {
+        if (id == p->id) {
+            gResTableCacheKey = id;
+            gResTableCacheIdx = i;
+            return &kResourceTableExt[i];
+        }
+        p++;
+    }
+    return 0;
+}
 
-check_entry:
+
+unsigned char ResourceTable_GetFlagsByte(int id) {
+    ResourceTableEntry *entry;
+
+    entry = ResourceTable_Find(id);
     if (entry != 0) {
         return entry->flags;
     }
@@ -15935,36 +15940,10 @@ check_entry:
 
 void ResourceTable_GetScaleXY(int id, float *outX, float *outY) {
     ResourceTableEntry *entry;
-    ResourceTableEntry *p;
     float sx = 1.0f;
     float sy = sx;
-    int i;
 
-    if (id == (int)gResTableCacheKey) {
-        if (id < 0x2b00) {
-            entry = &((ResourceTableEntry *)kResourceTableMain)[gResTableCacheIdx];
-        } else {
-            entry = &((ResourceTableEntry *)kResourceTableExt)[gResTableCacheIdx];
-        }
-    } else if (id < 0x2b00) {
-        gResTableCacheIdx = id;
-        gResTableCacheKey = id;
-        entry = &((ResourceTableEntry *)kResourceTableMain)[id];
-    } else {
-        p = (ResourceTableEntry *)kResourceTableExt;
-        for (i = 0; i < 4; i++) {
-            if (id == p->id) {
-                gResTableCacheKey = id;
-                gResTableCacheIdx = i;
-                entry = &((ResourceTableEntry *)kResourceTableExt)[i];
-                goto check_entry;
-            }
-            p++;
-        }
-        entry = 0;
-    }
-
-check_entry:
+    entry = ResourceTable_Find(id);
     if (entry != 0) {
         sx = entry->scaleX;
         sy = entry->scaleY;
@@ -15975,34 +15954,8 @@ check_entry:
 
 short ResourceTable_GetChainNextId(int id) {
     ResourceTableEntry *entry;
-    ResourceTableEntry *p;
-    int i;
 
-    if (id == (int)gResTableCacheKey) {
-        if (id < 0x2b00) {
-            entry = &((ResourceTableEntry *)kResourceTableMain)[gResTableCacheIdx];
-        } else {
-            entry = &((ResourceTableEntry *)kResourceTableExt)[gResTableCacheIdx];
-        }
-    } else if (id < 0x2b00) {
-        gResTableCacheIdx = id;
-        gResTableCacheKey = id;
-        entry = &((ResourceTableEntry *)kResourceTableMain)[id];
-    } else {
-        p = (ResourceTableEntry *)kResourceTableExt;
-        for (i = 0; i < 4; i++) {
-            if (id == p->id) {
-                gResTableCacheKey = id;
-                gResTableCacheIdx = i;
-                entry = &((ResourceTableEntry *)kResourceTableExt)[i];
-                goto check_entry;
-            }
-            p++;
-        }
-        entry = 0;
-    }
-
-check_entry:
+    entry = ResourceTable_Find(id);
     if (entry != 0) {
         return entry->chain_next_id;
     }
@@ -16011,39 +15964,13 @@ check_entry:
 
 void ResourceTable_GetSizeXY(int id, float *out_x, float *out_y) {
     ResourceTableEntry *entry;
-    ResourceTableEntry *p;
-    int i;
     float x;
     float y;
 
     x = 1.0f;
     y = x;
 
-    if (id == (int)gResTableCacheKey) {
-        if (id < 0x2b00) {
-            entry = &((ResourceTableEntry *)kResourceTableMain)[gResTableCacheIdx];
-        } else {
-            entry = &((ResourceTableEntry *)kResourceTableExt)[gResTableCacheIdx];
-        }
-    } else if (id < 0x2b00) {
-        gResTableCacheIdx = id;
-        gResTableCacheKey = id;
-        entry = &((ResourceTableEntry *)kResourceTableMain)[id];
-    } else {
-        p = (ResourceTableEntry *)kResourceTableExt;
-        for (i = 0; i < 4; i++) {
-            if (id == p->id) {
-                gResTableCacheKey = id;
-                gResTableCacheIdx = i;
-                entry = &((ResourceTableEntry *)kResourceTableExt)[i];
-                goto check_entry;
-            }
-            p++;
-        }
-        entry = 0;
-    }
-
-check_entry:
+    entry = ResourceTable_Find(id);
     if (entry != 0) {
         x = entry->size_x;
         y = entry->size_y;
@@ -16054,36 +15981,10 @@ check_entry:
 
 void ResourceTable_GetOffsetXY(int id, float *outX, float *outY) {
     ResourceTableEntry *entry;
-    ResourceTableEntry *p;
-    int i;
     float x = 0.0f;
     float y = x;
 
-    if (id == (int)gResTableCacheKey) {
-        if (id < 0x2b00) {
-            entry = &((ResourceTableEntry *)kResourceTableMain)[gResTableCacheIdx];
-        } else {
-            entry = &((ResourceTableEntry *)kResourceTableExt)[gResTableCacheIdx];
-        }
-    } else if (id < 0x2b00) {
-        gResTableCacheIdx = id;
-        gResTableCacheKey = id;
-        entry = &((ResourceTableEntry *)kResourceTableMain)[id];
-    } else {
-        p = (ResourceTableEntry *)kResourceTableExt;
-        for (i = 0; i < 4; i++) {
-            if (id == p->id) {
-                gResTableCacheKey = id;
-                gResTableCacheIdx = i;
-                entry = &((ResourceTableEntry *)kResourceTableExt)[i];
-                goto check_entry;
-            }
-            p++;
-        }
-        entry = 0;
-    }
-
-check_entry:
+    entry = ResourceTable_Find(id);
     if (entry != 0) {
         x = entry->offset_x;
         y = entry->offset_y;
@@ -16094,34 +15995,8 @@ check_entry:
 
 short ResourceTable_GetSlotIndex(int id) {
     ResourceTableEntry *entry;
-    ResourceTableEntry *p;
-    int i;
 
-    if (id == (int)gResTableCacheKey) {
-        if (id < 0x2b00) {
-            entry = &((ResourceTableEntry *)kResourceTableMain)[gResTableCacheIdx];
-        } else {
-            entry = &((ResourceTableEntry *)kResourceTableExt)[gResTableCacheIdx];
-        }
-    } else if (id < 0x2b00) {
-        gResTableCacheIdx = id;
-        gResTableCacheKey = id;
-        entry = &((ResourceTableEntry *)kResourceTableMain)[id];
-    } else {
-        p = (ResourceTableEntry *)kResourceTableExt;
-        for (i = 0; i < 4; i++) {
-            if (id == p->id) {
-                gResTableCacheKey = id;
-                gResTableCacheIdx = i;
-                entry = &((ResourceTableEntry *)kResourceTableExt)[i];
-                goto check_entry;
-            }
-            p++;
-        }
-        entry = 0;
-    }
-
-check_entry:
+    entry = ResourceTable_Find(id);
     if (entry != 0) {
         return entry->slot_index;
     }
@@ -16130,35 +16005,9 @@ check_entry:
 
 const char *ResourceTable_GetName(int id) {
     ResourceTableEntry *entry;
-    ResourceTableEntry *p;
-    int i;
 
     if (id < 0x2b00) {
-        if (id == (int)gResTableCacheKey) {
-            if (id < 0x2b00) {
-                entry = &((ResourceTableEntry *)kResourceTableMain)[gResTableCacheIdx];
-            } else {
-                entry = &((ResourceTableEntry *)kResourceTableExt)[gResTableCacheIdx];
-            }
-        } else if (id < 0x2b00) {
-            gResTableCacheIdx = id;
-            gResTableCacheKey = id;
-            entry = &((ResourceTableEntry *)kResourceTableMain)[id];
-        } else {
-            p = (ResourceTableEntry *)kResourceTableExt;
-            for (i = 0; i < 4; i++) {
-                if (id == p->id) {
-                    gResTableCacheKey = id;
-                    gResTableCacheIdx = i;
-                    entry = &((ResourceTableEntry *)kResourceTableExt)[i];
-                    goto check_entry;
-                }
-                p++;
-            }
-            entry = 0;
-        }
-
-    check_entry:
+        entry = ResourceTable_Find(id);
         if (entry != 0) {
             return g_resTableExtName;
         }
@@ -16169,75 +16018,23 @@ const char *ResourceTable_GetName(int id) {
 
 const char *ResourceTable_GetFilePathPtr(int id) {
     ResourceTableEntry *entry;
-    ResourceTableEntry *p;
-    int i;
     short path_idx;
 
     if (id < 0x2b00) {
-        if (id == (int)gResTableCacheKey) {
-            if (id < 0x2b00) {
-                entry = &((ResourceTableEntry *)kResourceTableMain)[gResTableCacheIdx];
-            } else {
-                entry = &((ResourceTableEntry *)kResourceTableExt)[gResTableCacheIdx];
-            }
-        } else if (id < 0x2b00) {
-            gResTableCacheIdx = id;
-            gResTableCacheKey = id;
-            entry = &((ResourceTableEntry *)kResourceTableMain)[id];
-        } else {
-            p = (ResourceTableEntry *)kResourceTableExt;
-            for (i = 0; i < 4; i++) {
-                if (id == p->id) {
-                    gResTableCacheKey = id;
-                    gResTableCacheIdx = i;
-                    entry = &((ResourceTableEntry *)kResourceTableExt)[i];
-                    goto check_entry;
-                }
-                p++;
-            }
-            entry = 0;
-        }
-
-    check_entry:
+        entry = ResourceTable_Find(id);
         if (entry != 0) {
             path_idx = entry->path_index;
-            return (const char *)kResourcePathTable[path_idx];
+            return kResourcePathTable[path_idx];
         }
         return 0;
     }
-    return (const char *)g_namcamPhotoPaths[id - 0x2b00];
+    return g_namcamPhotoPaths[id - 0x2b00];
 }
 
 short ResourceTable_GetGroupKey(int id) {
     ResourceTableEntry *entry;
-    ResourceTableEntry *p;
-    int i;
 
-    if (id == (int)gResTableCacheKey) {
-        if (id < 0x2b00) {
-            entry = &((ResourceTableEntry *)kResourceTableMain)[gResTableCacheIdx];
-        } else {
-            entry = &((ResourceTableEntry *)kResourceTableExt)[gResTableCacheIdx];
-        }
-    } else if (id < 0x2b00) {
-        gResTableCacheIdx = id;
-        gResTableCacheKey = id;
-        entry = &((ResourceTableEntry *)kResourceTableMain)[id];
-    } else {
-        p = (ResourceTableEntry *)kResourceTableExt;
-        for (i = 0; i < 4; i++) {
-            if (id == p->id) {
-                gResTableCacheKey = id;
-                gResTableCacheIdx = i;
-                entry = &((ResourceTableEntry *)kResourceTableExt)[i];
-                goto check_entry;
-            }
-            p++;
-        }
-        entry = 0;
-    }
-
-check_entry:
+    entry = ResourceTable_Find(id);
     if (entry != 0) {
         return entry->path_index;
     }
