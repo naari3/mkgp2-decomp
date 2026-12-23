@@ -19,7 +19,7 @@ struct RoundResult {
     int nextRound;              /* 0x08 */
     unsigned char challengeShown; /* 0x0C the accolade offered the coin challenge;
                                    RaceHudTransition then moves to cup + 8 */
-    unsigned char showResult;   /* 0x0D RoundResult_UpdateShowResult */
+    unsigned char showResult;   /* 0x0D RoundResult::UpdateShowResult */
     unsigned char flagE;        /* 0x0E read by clMnSystem (card mode) */
     unsigned char flagF;        /* 0x0F read by clMnSystem (card mode) */
     int ending;                 /* 0x10 clCSSceneEnding index, -1 for none */
@@ -56,6 +56,7 @@ struct RoundResult {
         nextCup = cup;
         nextRound = round;
     }
+    void UpdateShowResult();
 #endif
 };
 
@@ -63,7 +64,6 @@ struct RoundResult {
 extern "C" {
 #endif
 RoundResult *RoundResult_GetInstance(void);
-void RoundResult_UpdateShowResult(RoundResult *r);
 void RoundResult_Destroy(void);
 #ifdef __cplusplus
 }

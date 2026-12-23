@@ -56,8 +56,8 @@ static inline bool ShouldShowResult() {
     return 0;
 }
 
-extern "C" void RoundResult_UpdateShowResult(RoundResult *r) {
-    r->showResult = ShouldShowResult();
+void RoundResult::UpdateShowResult() {
+    this->showResult = ShouldShowResult();
 }
 
 extern "C" void RoundResult_Destroy(void) {
