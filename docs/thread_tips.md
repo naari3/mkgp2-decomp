@@ -6124,6 +6124,17 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   include/libc/stdarg.h defers to <cstdarg> when `_MSL_VA_LIST_TYPE` is
   defined, dolphin/types.h defines INT_MAX only if it is not defined yet.
 
+## A float advanced with `++` (12-23)
+
+- TripleBladeRing_SetWorldYaw (DrawEffectSpriteFx.c) had `#pragma
+  opt_common_subs off` and a pragma mark: with `self->masterPhase += 1.0f;`
+  the 1.0 and the 90.0 of the following wrap test come out in each
+  other's registers (f1 / f0, 7 words). `self->masterPhase++;` gives the
+  target's code without the pragma (`x = x + 1.0f` and `1.0f + x` are 8
+  words off, `x > 90.0f` for `90.0f < x` changes nothing). Mark removed.
+  Worth trying wherever a float counter is stepped by one and two float
+  constants swap registers.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,

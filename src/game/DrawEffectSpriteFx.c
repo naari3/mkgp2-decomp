@@ -863,9 +863,6 @@ void TripleBladeRing_Update(TripleBladeRing *self)
     }
 }
 
-/* fakematch (pragma): opt_common_subs off only around these two functions; the target
- * does not come out without it. natural: the same code without the pragma. */
-#pragma opt_common_subs off
 /* ---- TripleBladeRing_SetWorldYaw.c ---- */
 /*
  * TripleBladeRing_SetWorldYaw (0x800B3ED4 size:0x1C0)
@@ -875,10 +872,9 @@ void TripleBladeRing_Update(TripleBladeRing *self)
  * phase + sin phase + 3 staggered per-arm blade phases (wrap-normalize
  * against sdata2 limits, staggers from rodata (*(TBRVec3 *)g_tripleBladeRingStagger)).
  *
- * The constants are read directly (no named locals) and the function is
- * built with opt_common_subs off: the target's FPR homes come from the
- * backend's constant temps, not from frontend CSE temps
- * (regalloc_patterns §29).
+ * The master phase is advanced with `++`: written `+= 1.0f` the 1.0 and
+ * the 90.0 of the wrap test swap their registers (f0 / f1), which used to
+ * be worked around with `#pragma opt_common_subs off`.
  */
 void TripleBladeRing_SetWorldYaw(TripleBladeRing *self, void *worldMtx, float yaw)
 {
@@ -889,9 +885,9 @@ void TripleBladeRing_SetWorldYaw(TripleBladeRing *self, void *worldMtx, float ya
         self->angle = yaw;
         Mtx44_GetTranslation_ColMajor((Vec *)&self->pos, (float (*)[4])self->mtx);
 
-        self->masterPhase += 1.0f;
+        self->masterPhase++;
         if (90.0f < self->masterPhase) {
-            self->masterPhase = self->masterPhase - 90.0f;
+            self->masterPhase -= 90.0f;
         }
 
         self->phaseSin = self->masterPhase;
@@ -915,7 +911,6 @@ void TripleBladeRing_SetWorldYaw(TripleBladeRing *self, void *worldMtx, float ya
         }
     }
 }
-#pragma opt_common_subs reset
 
 void TripleBladeRing_DrawCb(TripleBladeRing *self)
 {
