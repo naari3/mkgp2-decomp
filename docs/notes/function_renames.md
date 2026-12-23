@@ -223,6 +223,8 @@ ModelHandle_DecRefcountToZero	DecRefcountToZero__11ModelHandleFv
 ModelHandle_IncRefcount	IncRefcount__11ModelHandleFv
 ModelHandle_GetInstance	GetInstance__11ModelHandleFv
 ModelHandle_GetArchive	GetArchive__11ModelHandleFv
+SpriteHandle_Draw	Draw__12SpriteHandleFv
+SpriteHandle_UpdateClipFlags	UpdateClipFlags__12SpriteHandleFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)

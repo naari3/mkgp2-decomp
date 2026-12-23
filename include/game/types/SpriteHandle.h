@@ -55,6 +55,8 @@ struct SpriteHandle {
     /* 0x0DB */ unsigned char pad_0DB[0x1];
     /* 0x0DC */ void (*callback)(void *arg);
     /* 0x0E0 */ void *callbackArg;
+    void Draw();
+    void UpdateClipFlags();
 };
 
 #endif /* GAME_TYPES_SPRITEHANDLE_H */

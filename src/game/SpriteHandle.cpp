@@ -416,22 +416,22 @@ extern SavedGXState g_spriteSavedGXState;
 void SpriteHandle_DrawDefault(SpriteHandle *h);
 }
 
-extern "C" void SpriteHandle_Draw(SpriteHandle *h) {
-    if (h && h->active && !h->released) {
-        if (h->hasCallback == 1 && h->callbackOn == 1) {
-            if (h->callback) {
-                h->callback(h->callbackArg);
+void SpriteHandle::Draw() {
+    if (this && this->active && !this->released) {
+        if (this->hasCallback == 1 && this->callbackOn == 1) {
+            if (this->callback) {
+                this->callback(this->callbackArg);
             } else {
-                SpriteHandle_DrawDefault(h);
+                SpriteHandle_DrawDefault(this);
             }
         }
-        h->released = 1;
-        if (!h->keep) {
-            h->active = 0;
-            g_spriteHandleTypeCounts[h->type]--;
+        this->released = 1;
+        if (!this->keep) {
+            this->active = 0;
+            g_spriteHandleTypeCounts[this->type]--;
         }
-        if (h->next != -1) {
-            SpriteHandle_Draw(POOL_ENTRY(h->next));
+        if (this->next != -1) {
+            (POOL_ENTRY(this->next))->Draw();
         }
     }
 }
@@ -619,7 +619,7 @@ extern "C" void SpriteHandle_DrawLayer(int type) {
         next = node->next;
         h = POOL_ENTRY(node->index);
         if (type == h->type) {
-            SpriteHandle_Draw(h);
+            h->Draw();
         }
     }
 }
@@ -728,7 +728,6 @@ unsigned char PreloadResource(int id);
 void SpriteHandlePool_GC(void);
 void SpriteHandle_ResetAll(void);
 void SpriteHandle_InitSystem(void);
-void SpriteHandle_UpdateClipFlags(SpriteHandle *s);
 int SpriteResId_Resolve(int x);
 unsigned char ResCtrl_IsOnScreen(ResCtrl *r);
 void ResCtrl_Clear(ResCtrl *r);
@@ -903,7 +902,7 @@ extern "C" void SpriteHandle_RecomputeCull(int h) {
         if (s->dirty) {
             int i;
             float maxY, maxX, minX, minY;
-            SpriteHandle_UpdateClipFlags(s);
+            s->UpdateClipFlags();
             minX = s->corner[0][0];
             minY = s->corner[0][1];
             maxX = minX;
@@ -1322,7 +1321,7 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
         h->blendType = 2;
         h->blendOp = a->blendOp;
     }
-    SpriteHandle_UpdateClipFlags(h);
+    h->UpdateClipFlags();
     if (h->tevMode != 2) {
         int slot0 = ResourceTable_GetSlotIndex(baseId);
         TEXDescriptor *d0 = TEXGetPaletteEntry(e->palette, slot0);
@@ -1594,43 +1593,43 @@ extern "C" void SpriteHandle_InitSystem(void) {
 }
 #pragma use_lmw_stmw reset
 
-extern "C" void SpriteHandle_UpdateClipFlags(SpriteHandle *s) {
+void SpriteHandle::UpdateClipFlags() {
     float sx;
     float sy;
     int i;
-    ResourceTable_GetScaleXY(s->resId, &sx, &sy);
-    signed char kind = ResourceTable_GetFlagsByte(s->resId);
-    s->uvFlip = 0;
-    if (s->scaleX < 0.0f) {
-        s->uvFlip |= 1;
+    ResourceTable_GetScaleXY(this->resId, &sx, &sy);
+    signed char kind = ResourceTable_GetFlagsByte(this->resId);
+    this->uvFlip = 0;
+    if (this->scaleX < 0.0f) {
+        this->uvFlip |= 1;
     }
-    if (s->scaleY < 0.0f) {
-        s->uvFlip |= 2;
+    if (this->scaleY < 0.0f) {
+        this->uvFlip |= 2;
     }
-    float w = sx * (s->texW * (float)__fabs(s->scaleX));
-    float h = sy * (s->texH * (float)__fabs(s->scaleY));
-    float cs = LUT_Cosine(s->rot);
-    float sn = LUT_Sine(s->rot);
+    float w = sx * (this->texW * (float)__fabs(this->scaleX));
+    float h = sy * (this->texH * (float)__fabs(this->scaleY));
+    float cs = LUT_Cosine(this->rot);
+    float sn = LUT_Sine(this->rot);
     if (kind == 9) {
         float c9[4][2] = { { -0.5f, 0.5f }, { -0.5f, -0.5f }, { 0.5f, -0.5f }, { 0.5f, 0.5f } };
         for (i = 0; i < 4; i++) {
-            s->corner[i][0] = sn * (w * c9[i][0]) - cs * (h * c9[i][1]);
-            s->corner[i][1] = cs * (w * c9[i][0]) + sn * (h * c9[i][1]);
-            if (s->posMode_026 == 1) {
-                s->corner[i][0] += s->x;
-                s->corner[i][1] += s->y;
+            this->corner[i][0] = sn * (w * c9[i][0]) - cs * (h * c9[i][1]);
+            this->corner[i][1] = cs * (w * c9[i][0]) + sn * (h * c9[i][1]);
+            if (this->posMode_026 == 1) {
+                this->corner[i][0] += this->x;
+                this->corner[i][1] += this->y;
             } else {
-                s->corner[i][0] += s->texW / 2.0f + s->x;
-                s->corner[i][1] += s->texH / 2.0f + s->y;
+                this->corner[i][0] += this->texW / 2.0f + this->x;
+                this->corner[i][1] += this->texH / 2.0f + this->y;
             }
         }
-    } else if (s->hasUV) {
+    } else if (this->hasUV) {
         float cm[4][2] = { { -0.5f, 0.5f }, { -0.5f, -0.5f }, { 0.5f, -0.5f }, { 0.5f, 0.5f } };
         for (i = 0; i < 4; i++) {
             float xx = w * cm[i][0];
             float yy = h * cm[i][1];
-            s->corner[i][0] = xx * s->uv[0] + yy * s->uv[1] + s->uv[2];
-            s->corner[i][1] = xx * s->uv[3] + yy * s->uv[4] + s->uv[5];
+            this->corner[i][0] = xx * this->uv[0] + yy * this->uv[1] + this->uv[2];
+            this->corner[i][1] = xx * this->uv[3] + yy * this->uv[4] + this->uv[5];
         }
     } else {
         float cb[4][2] = { { 0.0f, 1.0f }, { 0.0f, 0.0f }, { 1.0f, 0.0f }, { 1.0f, 1.0f } };
@@ -1645,10 +1644,10 @@ extern "C" void SpriteHandle_UpdateClipFlags(SpriteHandle *s) {
             float yy = h * cb[i][1];
             xx += w * o[0];
             yy += h * o[1];
-            s->corner[i][0] = xx * sn - yy * cs;
-            s->corner[i][1] = xx * cs + yy * sn;
-            s->corner[i][0] += s->x;
-            s->corner[i][1] += s->y;
+            this->corner[i][0] = xx * sn - yy * cs;
+            this->corner[i][1] = xx * cs + yy * sn;
+            this->corner[i][0] += this->x;
+            this->corner[i][1] += this->y;
         }
     }
 }
@@ -1777,7 +1776,7 @@ __declspec(section ".ctors") static void *const __sinit_SpriteHandle_cpp_ref = (
 
 /* SpriteHandle_DrawDefault copies this table of texture coordinates (which
  * corner of the texture each vertex takes, per flip mode). Defined last: its
- * place in .rodata is after the clip tables of SpriteHandle_UpdateClipFlags. */
+ * place in .rodata is after the clip tables of SpriteHandle::UpdateClipFlags. */
 extern "C" const SpriteUVTable g_spriteUVTable = { { { {0, 1}, {0, 0}, {1, 0}, {1, 1} }, { {1, 0}, {1, 1}, {0, 1}, {0, 0} }, { {0, 0}, {0, 1}, {1, 1}, {1, 0} }, { {1, 1}, {1, 0}, {0, 0}, {0, 1} } } };
 /* Two debug texts after the table that nothing in the game reads. */
 extern "C" const char lbl_80332650[] = "id:%d, pos:%f,%f rot:%f";
