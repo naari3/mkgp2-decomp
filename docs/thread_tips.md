@@ -6680,6 +6680,27 @@ literals. Writing them as literals (26 labels, values from the image:
   found which; candidates are inline members of a shared header used by
   ThinkBox_Create or the think box constructors.
 
+## clRecDisp.cpp: std::list<float>, the digit tables' own initializer, RaceDigitList.cpp merged in (12-23)
+
+- RaceDigitList.cpp was the tail of clRecDisp.cpp: the `std::list<float>`
+  members the lap list instantiates (range erase, insert, the deleter's
+  constructor, `init(n, value)`) and the unit's static initializer, written
+  by hand as RaceDigits_BuildPositions with its own `.ctors` entry. One unit
+  now; `clRecDisp::list` is `std::list<float>`, built with `list(5)`
+  (the `float()` it passes is the 4-byte object RaceDigits_data_806D0860).
+- RaceDigits_BuildPositions is the compiler's `__sinit_clRecDisp_cpp`: in
+  g_recDigitOffsets and g_recDigitPanelPositions each element after the
+  first is written as a step plus the element before it
+  (`{ 11.0f + g_recDigitOffsets[0][0][0], 0.0f }`), which cannot be folded
+  and is stored at startup. A hand-written function registered in `.ctors`
+  that only fills tables from their own earlier elements is this.
+- `#pragma optimization_level 3` at the top is reset at the end of the
+  file. Template members are instantiated at the end of the file and take the
+  level current there: `__list_imp<float>::init` is 4 bytes longer at the
+  default level (one register copy is not propagated) and that is the
+  image's. The other list members are the same at both levels. A unit-wide
+  pragma can be checked this way wherever the unit instantiates templates.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,

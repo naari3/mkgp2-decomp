@@ -1019,7 +1019,6 @@ config.libs = [
             MslObject(Matching, "game/clMslDisp.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", *cflags_msl_cpp]),
             MslObject(Matching, "game/clNameDisp.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto", *cflags_msl_cpp]),
             MslObject(Matching, "game/clRecDisp.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on", *cflags_msl_cpp]),
-            MslObject(Matching, "game/RaceDigitList.cpp", extra_cflags=["-Cpp_exceptions on", *cflags_msl_cpp]),
             MslObject(Matching, "game/HudResultFlow.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred", "-rostr", "-sym on", *cflags_msl_cpp]),
             MslObject(Matching, "game/HudAlternate.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred", "-rostr", "-sym on", *cflags_msl_cpp]),
             MslObject(Matching, "game/RaceHudTransition.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred", "-rostr", *cflags_msl_cpp]),

@@ -1515,6 +1515,25 @@ is `std::auto_ptr<clEnemyThinkBoxInterface>` and the header includes
 `<memory>`. `box.p` is `box.get()` / `box->`. include/game/ThinkBoxStorageDtor.h
 is removed. AISystemBox_Dtor in symbols.txt is the auto_ptr destructor.
 
+## RaceDigitList.cpp merged into clRecDisp.cpp (12-23, fable thread)
+
+`src/game/RaceDigitList.cpp`, `include/game/RaceDigitListPrivate.h` and
+`include/game/RaceFloatListPrivate.h` are gone; `game/clRecDisp.cpp` now runs
+to 0x80248028 and owns the `.ctors` entry and `.sdata2` 0x806DBF40..58. The
+lap list is `std::list<float>` (RaceDigitsPrivate.h includes `<list>`);
+DigitNode, DigitIter, DigitListBase, DigitListMid, DigitList, LapNode,
+RaceDigitNode, RaceDigitIterator, RaceDigitList, RaceFloatList are removed.
+Names kept in symbols.txt and given by tools/extab_user_renames.json:
+
+| symbol | source |
+| --- | --- |
+| `__dt__9DigitListFv` | `std::list<float>` destructor |
+| `__dt__13DigitListBaseFv` / `__ct__13DigitListBaseFv` | `std::__list_deleter<float>` destructor / constructor |
+| DigitListBase_Erase | `__list_deleter<float>::erase(iterator, iterator)` |
+| RaceDigitList_Insert | `__list_deleter<float>::insert(iterator, const float &)` |
+| `Init__12DigitListMidFiPCi` | `__list_imp<float>::init(size_type, const float &)` |
+| RaceDigits_BuildPositions | the unit's static initializer |
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
