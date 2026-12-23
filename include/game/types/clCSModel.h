@@ -19,6 +19,10 @@ struct clCSModel : clCSModelInterface {
     void SetPos(float x, float y, float z);
     void SetRotation(float rx, float ry, float rz);
     void SetAlpha(float a);
+    void SetScreenPos(float x, float y);
+    void SetScale(float x, float y, float z);
+    void SetRotationY(float ry);
+    void SetColor(float r, float g, float b, float a);
 };
 
 #endif /* GAME_TYPES_CLCSMODEL_H */

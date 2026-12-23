@@ -248,8 +248,6 @@ extern void VfxSlotMgr_Update(struct VfxVec *, struct VfxVec *);
 #endif
 void __assert(char *file, int line, char *expr);
 float Vec3_DistanceSqrt(void *a, void *b);
-void clCSModel_SetScale(void *p, float x, float y, float z);
-void clCSModel_SetScreenPos(void *p, float x, float y);
 void PreviewModel_Queue(void *p, int layer);
 VoiceClip *VoiceClip_Get(int id);
 extern unsigned int g_pcbSyncReady;
@@ -345,14 +343,14 @@ struct VObjPair {
             int k;
             for (k = 0; k < 5; k++) {
                 if (on[k] && pos[k].x > 0.0f) {
-                    clCSModel_SetScreenPos(b, pos[k].x, pos[k].y);
-                    clCSModel_SetScale(b, scale[k].x, scale[k].y, scale[k].x);
+                    b->SetScreenPos(pos[k].x, pos[k].y);
+                    b->SetScale(scale[k].x, scale[k].y, scale[k].x);
                     b->Draw();
                 }
             }
             if (aOn) {
-                clCSModel_SetScreenPos(a, aPos.x, aPos.y);
-                clCSModel_SetScale(a, aScale.x, aScale.y, aScale.x);
+                a->SetScreenPos(aPos.x, aPos.y);
+                a->SetScale(aScale.x, aScale.y, aScale.x);
                 a->Draw();
             }
         }
@@ -3257,12 +3255,12 @@ void clCSPartsSales2::Update() {
             }
         }
         s *= 0.01f;
-        clCSModel_SetScreenPos(this->coin, x, y);
+        this->coin->SetScreenPos(x, y);
         this->coin->SetPos(0.0f, -0.16f, 0.0f);
         this->coin->SetRotation(0.0f, rot, 0.0f);
         {
             float k = 0.02f;
-            clCSModel_SetScale(this->coin, s * k, s * k, s * k);
+            this->coin->SetScale(s * k, s * k, s * k);
         }
         this->coin->SetAlpha(1.0f);
         this->coin->Exec();

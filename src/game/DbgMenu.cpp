@@ -148,8 +148,6 @@ extern void PreviewModel_InitLists(void);
 extern void PreviewModel_FreeLists(void);
 extern ScaleVec *Item_GetDisplayXform(int item);
 extern void *ItemRes_LookupByKey_Thunk(int item);
-extern void clCSModel_SetScreenPos(clCSModel *p, float a, float b);
-extern void clCSModel_SetScale(clCSModel *p, float x, float y, float z);
 extern void PreviewModel_Queue(clCSModel *p, int a);
 extern void PreviewModel_RenderLayer(int a);
 extern int Item_GetIconSprite(int item, int a);
@@ -619,12 +617,12 @@ public:
             v = Item_GetDisplayXform(p->item);
             p->model = new clCSModel(ItemRes_LookupByKey_Thunk(p->item), 1);
             p->model->SetScreenScale(0.0f, 1.0f);
-            clCSModel_SetScreenPos(p->model, 114.0f, 358.0f);
+            p->model->SetScreenPos(114.0f, 358.0f);
             p->model->SetPos(0.02f * v->a[0], 0.02f * v->a[1], 0.02f * v->a[2]);
             p->model->SetRotation(0.017453292f * v->b[0], 0.017453292f * v->b[1], 0.017453292f * v->b[2]);
             {
                 float s = 0.02f * v->c;
-                clCSModel_SetScale(p->model, s, s, s);
+                p->model->SetScale(s, s, s);
             }
             PreloadResource(0x14E2);
         }

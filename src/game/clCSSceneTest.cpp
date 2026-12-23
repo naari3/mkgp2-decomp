@@ -51,8 +51,6 @@ char *Item_GetLocalizedVariantText(int, int);
 }
 struct clCSModel;
 extern "C" {
-void clCSModel_SetScreenPos(clCSModel *, float, float);
-void clCSModel_SetScale(clCSModel *, float, float, float);
 void PreviewModel_Queue(clCSModel *, int);
 }
 
@@ -333,11 +331,11 @@ public:
             model->SetScreenScale(0.0f, 1.0f);
         }
         if (model) {
-            clCSModel_SetScreenPos(model, 114.0f, 358.0f);
+            model->SetScreenPos(114.0f, 358.0f);
             model->SetPos(0.02f * p->v[0], 0.02f * p->v[1], 0.02f * p->v[2]);
             model->SetRotation(0.017453292f * p->v[3], 0.017453292f * p->v[4], 0.017453292f * p->v[5]);
             float scale = 0.02f * p->v[6];
-            clCSModel_SetScale(model, scale, scale, scale);
+            model->SetScale(scale, scale, scale);
             Draw2D_TextF1(layer, 70.0f, 24.0f * (cursor + 1) + 50.0f, ">");
             Draw2D_TextF1(layer, 100.0f, 50.0f, "アイテムＮＯ %03d", item);
             Draw2D_TextF1(layer, 100.0f, 74.0f, "ＴＸ：%f", p->v[0]);

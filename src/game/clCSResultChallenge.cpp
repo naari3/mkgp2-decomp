@@ -30,9 +30,6 @@ extern int g_cupId;
 void *GetInputManager(void);
 class clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
 #include "game/SpriteGroupCreate.h"
-void clCSModel_SetRotationY(void *m, float a);
-void clCSModel_SetScale(void *m, float x, float y, float z);
-void clCSModel_SetScreenPos(void *m, float x, float y);
 #include "game/LUT_Trig.h"
 int rand(void);
 extern void CardName_ReleaseTexture();
@@ -40,7 +37,6 @@ extern void CardName_ReleaseTexture();
 int GetCoinCount(void);
 extern "C" void DebugPrintf(const char *, ...);
 extern unsigned long strlen(const char *);
-void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
 void clCSResultChallenge_Load(void);
 
@@ -162,10 +158,10 @@ inline void Record_DrawSparks(clCSResultChallenge *self) {
     for (i = 0; i < 5; i++) {
         if (self->sparks[i].life >= 0) {
             float a = 1.0f - self->sparks[i].life / 10.0f;
-            clCSModel_SetScreenPos((self->sparkModel.p), self->sparks[i].x, self->sparks[i].y);
+            ((self->sparkModel.p))->SetScreenPos(self->sparks[i].x, self->sparks[i].y);
             ((self->sparkModel.p))->SetAlpha(a);
             float sc = 0.1f * a;
-            clCSModel_SetScale((self->sparkModel.p), sc, sc, sc);
+            ((self->sparkModel.p))->SetScale(sc, sc, sc);
             self->sparkModel.p->Draw();
         }
     }
@@ -310,10 +306,10 @@ clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int md, int 
         counter = CreateCpopFail(layer);
     }
     coinModel.p->SetScreenScale(0.0f, 1.0f);
-    clCSModel_SetScale(coinModel.p, 0.1f, 0.1f, 0.1f);
+    coinModel.p->SetScale(0.1f, 0.1f, 0.1f);
     coinModel.p->SetPos(sRecordModelPos[0], sRecordModelPos[1], sRecordModelPos[2]);
     sparkModel.p->SetScreenScale(0.0f, 1.0f);
-    clCSModel_SetScale(sparkModel.p, 0.1f, 0.1f, 0.1f);
+    sparkModel.p->SetScale(0.1f, 0.1f, 0.1f);
     sparkModel.p->SetPos(sRecordModelPos[0], sRecordModelPos[1], sRecordModelPos[2]);
     cx = 320.0f;
     cy = 700.0f;
@@ -401,8 +397,8 @@ void clCSResultChallenge::Draw() {
         this->confetti->Draw();
     }
     HudResSet_Draw(this->step.p);
-    clCSModel_SetScreenPos((this->coinModel.p), this->cx, this->cy);
-    clCSModel_SetRotationY((this->coinModel.p), 0.017453292f * this->rot);
+    ((this->coinModel.p))->SetScreenPos(this->cx, this->cy);
+    ((this->coinModel.p))->SetRotationY(0.017453292f * this->rot);
     this->coinModel.p->Draw();
     Record_DrawSparks(this);
 }

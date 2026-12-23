@@ -1214,3 +1214,7 @@ Offset- or number-style names left alone, and why:
   PredictLanding__9clCGameDNFv; the compiler-made JumpDistanceMode_CopyKartMovement
   and JumpDistanceMode_InitTimerDisplay keep their mangled names
   (__ct__12KartMovementFRC12KartMovement, __ct__12TimerDisplayFi).
+- 12-23, lane 1: clCSModel members: clCSModel_SetScreenPos -> SetScreenPos__9clCSModelFff,
+  clCSModel_SetScale -> SetScale__9clCSModelFfff, clCSModel_SetRotationY ->
+  SetRotationY__9clCSModelFf, clCSModel_SetColor -> SetColor__9clCSModelFffff
+  (callers in 12 files).

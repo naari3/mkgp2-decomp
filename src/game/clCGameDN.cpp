@@ -89,7 +89,6 @@ void SetCourseScene3D(void *scene);
 int MiniGame_GetTimerValue(void);
 #include "game/PreloadEffectResources.h"
 float *MiniGame_GetCourseData(void);
-void clCSModel_SetScale(void *obj, float x, float y, float z);
 }
 
 #include "game/types/KartDriver.h"
@@ -160,11 +159,11 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
     sparkle = 0;
     markers[0] = new clCSModel((void *)m0, 1);
     markers[0]->SetScreenScale(0.0f, 1.0f);
-    clCSModel_SetScale(markers[0], 0.015f, 0.015f, 0.015f);
+    markers[0]->SetScale(0.015f, 0.015f, 0.015f);
     markers[0]->SetPos(pos->x, pos->y, pos->z);
     markers[1] = new clCSModel((void *)m1, 1);
     markers[1]->SetScreenScale(0.0f, 1.0f);
-    clCSModel_SetScale(markers[1], 0.015f, 0.015f, 0.015f);
+    markers[1]->SetScale(0.015f, 0.015f, 0.015f);
     markers[1]->SetPos(pos->x, pos->y, pos->z);
     for (i = 0; i < 15; i++) {
         cells[i].x = cells2[i].x = xs[i % 5];
@@ -879,17 +878,16 @@ static inline VObj *GetItemBoxMan() {
     return SINGLETON_INSTANCE(g_itemBoxManager);
 }
 
-extern "C" { void clCSModel_SetScreenPos(clCSModel *,float,float); void clCSModel_SetRotationY(clCSModel *,float); }
 static inline void DrawDigit(LandingGrid *d, GridCell *g) {
     GridCell *h = g;
-    clCSModel_SetScreenPos(d->markers[0], h->x, g->y);
-    clCSModel_SetRotationY(d->markers[0], 0.017453292f * h->rot);
+    d->markers[0]->SetScreenPos(h->x, g->y);
+    d->markers[0]->SetRotationY(0.017453292f * h->rot);
     d->markers[0]->SetAlpha(h->alpha);
     d->markers[0]->Draw();
     for (int i = 0; i < 5; i++) {
         GridSlot *t = &h->slots[i];
         if (t->age >= 0) {
-            clCSModel_SetScreenPos(d->markers[1], t->x, t->y);
+            d->markers[1]->SetScreenPos(t->x, t->y);
             d->markers[1]->SetAlpha(1.0f - (float)t->age / 10.0f);
             d->markers[1]->Draw();
         }

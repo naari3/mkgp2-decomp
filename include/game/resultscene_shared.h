@@ -377,8 +377,6 @@ struct ResultFlakes {
 };
 
 extern "C" {
-extern void clCSModel_SetScreenPos(clCSModel *p, float x, float y);
-extern void clCSModel_SetScale(clCSModel *p, float x, float y, float z);
 extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void SetCourseScene3D(clCamera *s);
 extern void LObjList_ApplyForCObj(void *l);
@@ -393,16 +391,16 @@ static inline void ResultStar_Draw(ResultFlakes *p, ResultStar *e) {
                     float t;
                     float ssc = 0.035f * (t = 1.0f - (float)e->subs[j].n / 15.0f);
                     clCSModel *b = p->b;
-                    clCSModel_SetScreenPos(b, e->subs[j].x, e->subs[j].y);
+                    b->SetScreenPos(e->subs[j].x, e->subs[j].y);
                     p->b->SetAlpha(t);
-                    clCSModel_SetScale(p->b, ssc, ssc, ssc);
+                    p->b->SetScale(ssc, ssc, ssc);
                     p->b->Draw();
                 }
             }
             sc = 0.05f * e->scale;
-            clCSModel_SetScreenPos(p->a, e->x, e->y);
+            p->a->SetScreenPos(e->x, e->y);
             p->a->SetRotation(0.017453292f * e->rx, 0.017453292f * e->ry, 0.017453292f * e->rz);
-            clCSModel_SetScale(p->a, sc, sc, sc);
+            p->a->SetScale(sc, sc, sc);
             p->a->Draw();
         }
 }
@@ -794,10 +792,10 @@ inline ResultFlakes::ResultFlakes() {
     b = new clCSModel((void *)"k_kira13.dat", 1);
     a->SetScreenScale(0.0f, 1.0f);
     { const ResultVec *v = (const ResultVec *)kResultModelPosA; a->SetPos(kResultModelPosA[0], v->y, v->z); }
-    clCSModel_SetScale(a, 0.05f, 0.05f, 0.05f);
+    a->SetScale(0.05f, 0.05f, 0.05f);
     b->SetScreenScale(0.0f, 1.0f);
     { const ResultVec *v = (const ResultVec *)kResultModelPosB; b->SetPos(kResultModelPosB[0], v->y, v->z); }
-    clCSModel_SetScale(b, 0.035f, 0.035f, 0.035f);
+    b->SetScale(0.035f, 0.035f, 0.035f);
     for (i = 0; i < 3; i++) ResultStar_Reset(&e[i]);
 }
 
