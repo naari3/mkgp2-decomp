@@ -6366,3 +6366,24 @@ clFlowTitle.cpp, clGame.c, clGameBattle.cpp, clLineManager.cpp,
 clsound/ClSound.c, clstream/ClStream.c, main.c, mapobject/*, objview/*,
 clCSSceneAttract.cpp (Draw2D_*), sprite/Sprite.cpp, voice/RaceVoice.c, and
 src/triforce acsocket.c, amnet.c, amsys.c.
+
+## Named ids: include/game/GameIds.h (lane 1, 12-23)
+
+One shared header for the ids the game keeps in plain ints: GameMode
+(g_gameMode), CcClass (g_ccClass), CupId (g_cupId), CharacterId, FlowStep
+(kart2 flow steps) and ItemId (ItemObject::kind). Variables stay `int`;
+only the values are named, so the code does not change. Each enum's
+comment gives its source string or table.
+
+`python3 tools/enum_apply.py VAR_REGEX PREFIX FILE...` replaces literals
+compared with, assigned to or switched on VAR by the PREFIX constants and
+adds the include. Check its diff for range checks (`x < 0` should stay 0).
+
+Not applied (left as numbers): files patched by mkgp2-pc (see the list in
+"Function-body readability" above), lane 3's 0x8014-0x801D range, and
+units other threads hold. Remaining literal compares/assignments at the
+first pass: g_gameMode 113, g_ccClass 31, g_cupId 23, g_characterId 13.
+Kept as numbers for lack of a name source: cup 0 (collision file "grd"),
+g_roundIndex 0-7, SE ids (no name table in the DOL), item ids named "***".
+BGM (ClSound stream file table) and voice ids (RaceVoice file table) have
+names but live in lane 3's range.
