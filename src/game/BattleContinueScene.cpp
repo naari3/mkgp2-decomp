@@ -88,7 +88,7 @@ void SpritePairOwner_FadeOut(SpritePairOwner *p);
 void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
 void ChoicePanel_Update(ChoicePanel *p, int dir, int b);
 void **PtrVec_At(void *list, int index);
-void TweenI_Set(clIntCounter *f, int a, int b, int c);
+#include "game/clFloatCntScheduler.h"
 ItemDisplay *ItemDisplay_GetOrCreate(void);
 void ItemDisplay_Hide(ItemDisplay *d);
 void UiSE_CountdownTick(int t);

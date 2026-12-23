@@ -3,10 +3,7 @@
 #include "game/types/clCDispInterface.h"
 extern "C" {
 #include "game/types/tween_set_order.h"
-void Tween_Set(clFloatCounter *,int,float,float);
-float Tween_GetValue(clFloatCounter *);
-int TweenI_GetValue(clIntCounter *);
-void TweenI_Set(clIntCounter *,int,int,int);
+#include "game/clFloatCntScheduler.h"
 void SpriteHandle_SetRot(int,float);
 
 }
