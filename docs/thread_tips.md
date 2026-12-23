@@ -7951,6 +7951,19 @@ AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
   (Open/SetPos), `: FKPosition(other) {}` 48/48, a struct assignment 220/184.
 - clGame clGame ctor CPU slots: one loop over 0..6, or slot 0 written with
   `[slot]` everywhere: 140 off.
+- clEzMenu counters (solved): the unit renamed FlowScene.h's counters to
+  FlowFader / FlowFaderI and declared them again at the end. One
+  declaration now: types/clCounters.h takes its base from
+  types/clCounterInterface.h, with knobs CLCOUNTERS_INLINE_BASE_DTOR and
+  CLINTCOUNTER_DTOR_KEY. Under -sym on a weak inline destructor's .text is
+  filed under the header that defines it, so the base must stay in
+  clCounterInterface.h (defined in clCounters.h, its weak copy shared a
+  section with __sinit and could not be stripped). Losing the weak
+  FlowFaderI dtor renumbered the extab keys: +2 for @192..@966, -6 from
+  @1012, @995/996 unchanged (extab_renumber said RISKY, so shifted by hand).
+  NamCamCounters.h and clFloatCounter.h stay separate for the same -sym on
+  reason; clNameDisp's ten-pure-virtual clCounterInterface is a second class
+  of the same name in the target, so its rename stays.
 
 ## C units that hold C++ become .cpp (lane 2, 12-23)
 

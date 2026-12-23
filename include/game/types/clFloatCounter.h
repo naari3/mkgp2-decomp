@@ -1,6 +1,7 @@
 #ifndef GAME_TYPES_CLFLOATCOUNTER_H
 #define GAME_TYPES_CLFLOATCOUNTER_H
 
+#define CLCOUNTERS_INLINE_BASE_DTOR
 #include "game/types/clCounterInterface.h"
 
 /* Float counter (clFloatCounter of game/FlowScene.h), inline destructor. */
