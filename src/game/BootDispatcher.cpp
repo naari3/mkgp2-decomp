@@ -267,8 +267,8 @@ static const unsigned char lbl_802E94FC[0x10] = {1,42,0,10,1,1,1,1,2,1,1,1,1,1,1
 /* The two messages of Frame_PostDraw_BackupBuffer keep their names: as
  * literals they come out behind the "BD ID" strings of the overlay, whose
  * function is compiled first; the target has them ahead (docs/thread_tips.md). */
-static const char lbl_802E950C[0x2C] = "clLibrary::backupBuffer error align no 32b\n";
-static const char lbl_802E9538[0x30] = "clLibrary::backupBuffer error buffer size over\n";
+static const char sBackupBufferAlignError[0x2C] = "clLibrary::backupBuffer error align no 32b\n";
+static const char sBackupBufferSizeError[0x30] = "clLibrary::backupBuffer error buffer size over\n";
 
 #ifdef __MWERKS__
 void *operator new(size_t);
@@ -447,11 +447,11 @@ extern "C" void Frame_PostDraw_BackupBuffer(void)
     if (g_backupBufferCopyEnabled==1) {
         ScopedTimer timer(21);
         if ((unsigned int)g_backupBufferTexture & 31) {
-            DebugPrintf(lbl_802E950C);
+            DebugPrintf(sBackupBufferAlignError);
             return;
         }
         if (GXGetTexBufferSize(640,480,4,0,0)>0x96000) {
-            DebugPrintf(lbl_802E9538);
+            DebugPrintf(sBackupBufferSizeError);
             return;
         }
         GXSetTexCopySrc(0,0,640,480);
