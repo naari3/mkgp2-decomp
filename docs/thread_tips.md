@@ -5888,6 +5888,20 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   TextManager; ThinkBoxCreate AIKart -> clEnemyThink; WarpDashMgr
   WarpCorner -> SpecialFaceVec; KartItem HUD28 -> clFAllDisp; PCBCheck
   LifecycleListener -> PcbListener; HomingMarker EffectObj -> TPLHolder.
+- Tried: HudManager.cpp's constructor is written on the stand-in
+  HUDInitView. On the real class with `list(new FlowSceneList)` it is 264
+  bytes against 276: the 12 bytes are the base class's vtable store. The
+  list is a clCTaskManager (the key `__dt__12HUDListOwnerFv ->
+  __dt__25VHolder<14clCTaskManager>Fv` says so), not a FlowSceneList;
+  HudManager.h would have to hold `VHolder<clCTaskManager>`, which pulls
+  `<list>` into its 21 includers, and HudManager.cpp has no MSL include
+  path. Not done.
+- The Sprite owners (SpritePtr, SpriteHolder, OwnPtr<Sprite>, Own<Sprite>)
+  are all `std::auto_ptr<Sprite>` (one key maps that template's destructor
+  to SpriteHolder's); the Vec3-with-constructor stand-ins (WarpCorner,
+  CarElem, Vec3c) share one class whose only name so far is the symbol
+  SpecialFaceVec. Both families need one shared header each before the
+  single units can be done.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
