@@ -80,7 +80,7 @@ int ItemSelect_GiveItemOrQueueDrop(ItemSelect *self, KartDriver *kart, int item,
         return 0;
     }
     self->slots[3].itemId = item;
-    self->slots[4].uses = 1;
+    self->slots[3].uses = 1;
     self->slot = 3;
     self->lastSlot = 3;
     self->timer = 1;
@@ -174,7 +174,7 @@ static inline void SetLights(void) {
 static inline void GiveItem(ItemSelect *self, void *car, int item) {
     if (IsBusy(self, car) == 1) return;
     self->slots[3].itemId = item;
-    self->slots[4].uses = 1;
+    self->slots[3].uses = 1;
     self->slot = 3;
     self->lastSlot = 3;
     self->timer = 1;
@@ -187,7 +187,7 @@ static inline void GiveItem(ItemSelect *self, void *car, int item) {
     }
 }
 static inline unsigned char UseItem(ItemSelect *self, void *car, int slot, float value) {
-    if (self->slots[slot+1].uses <= 0) return 0;
+    if (self->slots[slot].uses <= 0) return 0;
     if (!ItemUse_Gateway(car, self->slots[slot].itemId, value)) return 0;
     self->cooldown = 30;
     self->visible = 1;
@@ -321,8 +321,6 @@ extern BackupData g_backupData;
 /* Heap / child-object helpers */
 #include "game/MemoryManager_Alloc.h"
 
-/* Init retains the ordinary three-argument C ABI. */
-void *ItemSelect_Init(void *self, void *vtable, int mode);
 
 
 int ItemSelect_GetSlotItemId(ItemSelect *self, int idx) {
@@ -336,19 +334,13 @@ int ItemSelect_GetSlotItemId(ItemSelect *self, int idx) {
     return self->slots[idx].itemId;
 }
 
-int ItemSelect_AddSlotItem(ItemSelect *self, int itemId, int slot8) {
-    ItemSlot *arr = self->slots;
-    ItemSlot *cursor = arr;
-    int mode = g_itemChoiceMode;
-    int i = 0;
-    while (i < ((mode == 1) ? 3 : 5) + 1) {
-        if (cursor->itemId == 0) {
-            arr[i].itemId = itemId;
-            arr[i + 1].uses = slot8;
+int ItemSelect_AddSlotItem(ItemSelect *self, int itemId, int uses) {
+    for (int i = 0; i < ((g_itemChoiceMode == 1) ? 3 : 5) + 1; i++) {
+        if (self->slots[i].itemId == 0) {
+            self->slots[i].itemId = itemId;
+            self->slots[i].uses = uses;
             return 1;
         }
-        cursor++;
-        i++;
     }
     return 0;
 }
@@ -364,49 +356,35 @@ void ItemSelect_Reset(ItemSelect *self, unsigned char newValue) {
     self->playSE = newValue;
 }
 
-void *ItemSelect_Dtor(ItemSelect *self, short freeSelf) {
-    if (self != 0) {
-        delete self->hud;
-        self->hud = 0;
-        self->cooldown = 0;
-        if (self->playSE == 1) {
-            ClearLights();
-        }
-        if (freeSelf > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
-
-
-void *ItemSelect_Init(void *selfArg, void *vtable, int mode) {
-    ItemSelect *self = (ItemSelect *)selfArg;
-    ItemSlot *cursor = self->slots;
-    int i = 0;
-    *(void **)&self->slots[0].uses = vtable;
-    while (i < ((g_itemChoiceMode == 1) ? 3 : 5) + 1) {
-        cursor->itemId = 0;
-        cursor++;
-        i++;
-    }
-    self->slot = -1;
-    self->lastSlot = -1;
-    self->result = -1;
-    self->timer = 0;
-    self->pad_68 = 0;
-    self->state = 0;
-    self->active = 1;
-    self->spinning = 0;
-    self->pad_74 = 0;
-    self->queuedItem = -1;
-    self->hud = new ItemSelectChildSprite(mode);
-    self->playSE = mode;
-    self->cooldown = 0;
-    if (self->playSE == 1) {
+extern "C++" ItemSelect::~ItemSelect() {
+    delete hud;
+    hud = 0;
+    cooldown = 0;
+    if (playSE == 1) {
         ClearLights();
     }
-    return self;
+}
+
+extern "C++" ItemSelect::ItemSelect(int kart, int player) : kart(kart) {
+    for (int i = 0; i < ((g_itemChoiceMode == 1) ? 3 : 5) + 1; i++) {
+        slots[i].itemId = 0;
+    }
+    slot = -1;
+    lastSlot = -1;
+    result = -1;
+    timer = 0;
+    pad_68 = 0;
+    state = 0;
+    active = 1;
+    spinning = 0;
+    pad_74 = 0;
+    queuedItem = -1;
+    hud = new ItemSelectChildSprite(player);
+    playSE = player;
+    cooldown = 0;
+    if (playSE == 1) {
+        ClearLights();
+    }
 }
 
 } /* extern "C" */

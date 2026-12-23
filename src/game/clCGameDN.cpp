@@ -110,7 +110,7 @@ static inline int GetChara() { return g_characterId; }
 #include "game/types/ChallengeGoalCamera.h"
 /* PredictLanding steps a copy of the kart movement. */
 #include "game/KartMovement.h"
-#include "game/types/HUD.h"
+#include "game/HudManager.h"
 struct SpriteHandle;
 #include "game/types/clCGameDN.h"
 inline TimerDisplay::~TimerDisplay() { for (int i=0;i<7;i++) SpriteHandle_Destroy(digits[i]); }
@@ -356,7 +356,7 @@ clCGameDN::clCGameDN() {
     Scene3D_GetCameraPos(scene, &camA, &camB);
     camA += 10.0f;
     Scene3D_SetupProjection(scene, camA, camB);
-    hud = new HUD(0);
+    hud = new HudManager(0);
     HUD_RegisterOverlay(hud, 6, 0);
     HUD_RegisterOverlay(hud, 0x11, 0);
     HUD_RegisterOverlay(hud, 0x12, 0);
@@ -674,13 +674,11 @@ void HUD_FrameUpdate(void *);
 #include "game/CoinMilage.h"
 int MiniGame_GetTargetDistance();
 int NokoNokoChallenge_CalcResultText(void *, int, int);
-void HudManager_ShowChallengeResult(void *, int, int, int);
 
 void KartMovement_ResetOnGoal(void *);
 void KartMovement_ResetOnTimeout(void *);
 void NokoNokoChallenge_SaveResult(void *, int, unsigned char);
 #include "game/CObjLineBuffer.h"
-unsigned char HudManager_ResultOverlayDone(void *);
 int NokoNokoChallenge_TransitionToResult(void *);
 }
 
@@ -851,10 +849,10 @@ int clCGameDN::Update() {
                 distance = this->distance;
                 ok = distance >= (float)ok;
                 if (reached != 0) {
-                    HudManager_ShowChallengeResult(hud, 1, NokoNokoChallenge_CalcResultText(this, 1, ok), (int)distance);
+                    hud->ShowChallengeResult(1, NokoNokoChallenge_CalcResultText(this, 1, ok), (int)distance);
                     KartMovement_ResetOnGoal(CarObject_GetRenderObj(car));
                 } else {
-                    HudManager_ShowChallengeResult(hud, 0, NokoNokoChallenge_CalcResultText(this, 0, ok), (int)distance);
+                    hud->ShowChallengeResult(0, NokoNokoChallenge_CalcResultText(this, 0, ok), (int)distance);
                     KartMovement_ResetOnTimeout(CarObject_GetRenderObj(car));
                 }
                 NokoNokoChallenge_SaveResult(this, coinCount, reached);
@@ -865,7 +863,7 @@ int clCGameDN::Update() {
                 }
                 CObj_SetMode(scene, 1);
                 g_lakituStartAnimDone = 0;
-            } else if (HudManager_ResultOverlayDone(hud)) {
+            } else if (hud->ResultOverlayDone()) {
                 return NokoNokoChallenge_TransitionToResult(this);
             }
             resultFrames++;

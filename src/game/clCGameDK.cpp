@@ -47,7 +47,7 @@ struct VObj {
 
 
 #include "game/types/clJobRunner.h"
-struct CarObject; struct LakituStart; struct CourseEnvironment; struct clCamera; struct ChallengeGoalCamera; struct clShadow; struct HUD; struct IconSet; struct clWater; struct clCGameDKCoin;
+struct CarObject; struct LakituStart; struct CourseEnvironment; struct clCamera; struct ChallengeGoalCamera; struct clShadow; struct HudManager; struct IconSet; struct clWater; struct clCGameDKCoin;
 #include "game/types/clCGame.h"
 
 
@@ -99,7 +99,6 @@ extern void Vec3c_Dtor();
 #include "game/MemoryManager_Alloc.h"
 void VfxSlotMgr_Shutdown(void);
 void __destroy_arr(void *block, void *dtor, unsigned long size, unsigned long count);
-void HudManager_dtor(void *hud, int del);
 void __dt__7ResCtrlFv(void);
 extern void *__vt__9clCGameDK[];
 extern void WeatherSystem_Init();
@@ -242,11 +241,9 @@ void HudManager_SetSpeedPercent(void *, float);
 void HudManager_SetKartSpeed(void *, float);
 void HUD_FrameUpdate(void *);
 #include "game/CoinMilage.h"
-void HudManager_ShowChallengeResult(void *, int, int, int);
 void KartMovement_ResetOnGoal(void *);
 void KartMovement_ResetOnTimeout(void *);
 #include "game/CObjLineBuffer.h"
-unsigned char HudManager_ResultOverlayDone(void *);
 }
 
 static inline KartDriver *NkGetRender(clCGameDK *self) {
@@ -332,7 +329,7 @@ static inline int GetChara() { return g_characterId; }
 #include "game/types/clCamera.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clWater.h"
-#include "game/types/HUD.h"
+#include "game/HudManager.h"
 #include "game/types/WeatherSystem.h"
 #include "game/types/clNormal3D.h"
 
@@ -461,7 +458,7 @@ clCGameDK::clCGameDK() {
     Scene3D_GetCameraPos(scene, &camA, &camB);
     camA += 10.0f;
     Scene3D_SetupProjection(scene, camA, camB);
-    hud = new HUD(0);
+    hud = new HudManager(0);
     HUD_RegisterOverlay(hud, 6, 0);
     HUD_RegisterOverlay(hud, 0x11, 0);
     HUD_RegisterOverlay(hud, 0x12, 0);
@@ -521,7 +518,7 @@ clCGameDK::~clCGameDK()
             __destroy_arr(icons, (void *)__dt__7ResCtrlFv, 0x58, 8);
             MemoryManager_TimedFree(icons);
         }
-        HudManager_dtor(hud, 1);
+        delete hud;
         NokoNoko_Shutdown();
         ItemObjectManager_Reset();
         VfxSlotMgr_Shutdown();
@@ -688,18 +685,18 @@ int clCGameDK::Update()
                     SetCoinCount(coins);
                 }
                 if (x36 != 0) {
-                    HudManager_ShowChallengeResult(hud, 1, NokoNokoChallenge_CalcResultText(this, 1, 0), Clamp_Int(NokoNoko_CountDefeated(), 0, count));
+                    hud->ShowChallengeResult(1, NokoNokoChallenge_CalcResultText(this, 1, 0), Clamp_Int(NokoNoko_CountDefeated(), 0, count));
                     icons->exiting = 1;
                     KartMovement_ResetOnGoal(CarObject_GetRenderObj(car));
                 } else {
-                    HudManager_ShowChallengeResult(hud, 0, NokoNokoChallenge_CalcResultText(this, 0, 0), Clamp_Int(NokoNoko_CountDefeated(), 0, count));
+                    hud->ShowChallengeResult(0, NokoNokoChallenge_CalcResultText(this, 0, 0), Clamp_Int(NokoNoko_CountDefeated(), 0, count));
                     icons->exiting = 1;
                     KartMovement_ResetOnTimeout(CarObject_GetRenderObj(car));
                 }
                 NokoNokoChallenge_SaveResult(this, coins, x36);
                 CObj_SetMode(scene, 1);
                 g_lakituStartAnimDone = 0;
-            } else if (HudManager_ResultOverlayDone(hud)) {
+            } else if (hud->ResultOverlayDone()) {
                 return NokoNokoChallenge_TransitionToResult(this);
             }
             x3C++;

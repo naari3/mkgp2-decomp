@@ -124,8 +124,6 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 eye, Vec3 at) { VfxSlotMgr_Upd
 #endif
 extern double atan2(double y, double x);
 extern void clNormal3D_Exec(void *o);
-extern unsigned char HudManager_ResultOverlayDone(void *hud);
-extern void HudManager_ShowChallengeResult(void *hud, int goal, int text, int flag);
 extern void HudManager_SetSpeedPercent(void *hud, float v);
 extern void HudManager_SetKartSpeed(void *hud, float v);
 extern void HudManager_SetSpeed(void *hud, float t);
@@ -147,7 +145,6 @@ void RankingTable_Init(void *ctx);
 extern void VfxSlotMgr_Shutdown();
 void __dt__7clCGameFv(void *p, int flag);
 void SuikaBallObj_Dtor(void *p, int flag);
-void HudManager_dtor(void *p, int flag);
 extern Deletable *g_itemBoxManager;
 extern char __vt__9clCGameMR[];
 void SoundChannels_ClearAll(void);
@@ -401,7 +398,7 @@ static inline void FreeBufs(SuikaBall *self)
 static inline int GetChara() { return g_characterId; }
 #include "game/types/PlayerCar.h"
 #include "game/types/clCamera.h"
-#include "game/types/HUD.h"
+#include "game/HudManager.h"
 #include "game/types/WeatherSystem.h"
 #include "game/types/clNormal3D.h"
 
@@ -528,7 +525,7 @@ clCGameMR::clCGameMR() {
     Scene3D_GetCameraPos(scene, &camA, &camB);
     camA += 10.0f;
     Scene3D_SetupProjection(scene, camA, camB);
-    hud = new HUD(0);
+    hud = new HudManager(0);
     HUD_RegisterOverlay(hud, 6, 0);
     HUD_RegisterOverlay(hud, 0x11, 0);
     HUD_RegisterOverlay(hud, 0x12, 0);
@@ -609,7 +606,7 @@ clCGameMR::~clCGameMR()
             HsdRef_Unref(self->lights);
         }
         delete self->environment;
-        HudManager_dtor(self->hud, 1);
+        delete self->hud;
         SuikaBallObj_Dtor(self->suikaBall, 1);
         if (self->goalLine != 0) {
             MemoryManager_TimedFree(self->goalLine);
@@ -797,17 +794,17 @@ int clCGameMR::Update()
             ClSound_FadeOut(0xd5, 2);
             if (self->goalReached != 0) {
                 KartMovement_ResetOnGoal(CarObject_GetRenderObj(self->car));
-                HudManager_ShowChallengeResult(self->hud, 1, NokoNokoChallenge_CalcResultText(self, 1, 0), 0);
+                self->hud->ShowChallengeResult(1, NokoNokoChallenge_CalcResultText(self, 1, 0), 0);
                 CObj_SetMode(self->scene, 1);
                 SoundMgr_Play(0xd6);
             } else {
-                HudManager_ShowChallengeResult(self->hud, 0, NokoNokoChallenge_CalcResultText(self, 0, 0), 0);
+                self->hud->ShowChallengeResult(0, NokoNokoChallenge_CalcResultText(self, 0, 0), 0);
                 CObj_SetMode(self->scene, 1);
             }
             NokoNokoChallenge_SaveResult(self, self->coins, self->goalReached);
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
-        } else if (self->state > 0 && HudManager_ResultOverlayDone(self->hud)) {
+        } else if (self->state > 0 && self->hud->ResultOverlayDone()) {
             return NokoNokoChallenge_TransitionToResult(self);
         }
         self->state++;

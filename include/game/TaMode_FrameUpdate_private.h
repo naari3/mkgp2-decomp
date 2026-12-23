@@ -83,7 +83,6 @@ extern void VfxSlotMgr_Update(Vec *, Vec *);
 static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&a, &b); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
-void HudManager_ShowTimeUp(void *hud);
 void WeatherSystem_OnFinish(int flag);
 void Tachometer_RenderDigits(void);
 void HUD_SetCurrentLap(void *hud, int lap);
@@ -93,15 +92,11 @@ void HudManager_SetSpeedPercent(void *hud, float v);
 float KartItem_GetCurrentSpeedWithBonus(void *car);
 void HudManager_SetKartSpeed(void *hud, float v);
 void HudManager_SetLapScale(void *hud, float v);
-void HudManager_SetBestLapTime(void *hud, float v);
 void HUD_SetRacePosition(void *hud, int pos);
-void HudManager_SetCoinCount(void *hud, int v);
 void TransitionEffect_Tick(void *fx);
-void HudManager_ShowFinalLap(void *hud);
 void KartItem_OnFallOffOrDeath(void *car);
 void CoinJumpFlasher_SetArmed(void *car, int armed);
 int GetKartSlotCharId(int slot);
-void HudManager_ShowFinish(void *hud);
 void CObj_SetMode(void *scene, int v);
 void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
 void RankLog_SetRaceResult(void *stats, int display, int pos, int time);
@@ -214,6 +209,5 @@ void PlayerData_IncStreak(PlayerData *);
 void PlayStats_IncTaBestRecord(void);
 void TitleStats_CaptureRoundContext(void *, int, float);
 void TitleStats_FinalizeRace_PlayCountThenTitle(void *);
-unsigned char HudManager_ResultOverlayDone(void *);
 }
 #endif

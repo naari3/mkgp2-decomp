@@ -29,7 +29,6 @@ extern void ItemObjectManager_Reset();
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
 extern void __dt__7clCGameFv(void *, int);
-extern void HudManager_dtor(void *, int);
 
 /* --- extern decls: sda21-referenced data --- */
 #include "game/clGame.h"
@@ -166,8 +165,6 @@ extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 static inline void VfxSlotMgr_Update_ByValue(Vec3 proj, Vec3 scissor) { VfxSlotMgr_Update(&proj, &scissor); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
-extern unsigned char HudManager_ResultOverlayDone(void *hud);
-extern void HudManager_ShowChallengeResult(void *hud, int won, int text, int time);
 extern void HudManager_SetSpeedPercent(void *hud, float v);
 extern void HudManager_SetKartSpeed(void *hud, float v);
 extern void HudManager_SetSpeed(void *hud, float v);
@@ -260,7 +257,7 @@ struct RCPlayerCar : CarObject {
         : CarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, BuildOrientationFromYaw(GetCourseStartYaw() + 3.141592f), 0, 0, 1, 0, 0, 0) {}
 };
 #include "game/types/KartDriver.h"
-#include "game/types/HUD.h"
+#include "game/HudManager.h"
 #include "game/types/WeatherSystem.h"
 
 struct RCDirLine {
@@ -344,7 +341,7 @@ clCGameWC::clCGameWC() {
     Scene3D_GetCameraPos(scene, &camA, &camB);
     camA += 10.0f;
     Scene3D_SetupProjection(scene, camA, camB);
-    hud = new HUD(0);
+    hud = new HudManager(0);
     HUD_RegisterOverlay(hud, 6, 0);
     HUD_RegisterOverlay(hud, 0x11, 0);
     HUD_RegisterOverlay(hud, 0x12, 0);
@@ -528,16 +525,16 @@ int clCGameWC::Update()
             }
             SetCoinCount(coins);
             if (x42) {
-                HudManager_ShowChallengeResult(hud, 1, NokoNokoChallenge_CalcResultText(this, 1, 0), (int)RC_TIME);
+                hud->ShowChallengeResult(1, NokoNokoChallenge_CalcResultText(this, 1, 0), (int)RC_TIME);
                 CObj_SetMode(scene, 1);
             } else {
-                HudManager_ShowChallengeResult(hud, 0, NokoNokoChallenge_CalcResultText(this, 0, 0), (int)RC_TIME);
+                hud->ShowChallengeResult(0, NokoNokoChallenge_CalcResultText(this, 0, 0), (int)RC_TIME);
                 CObj_SetMode(scene, 1);
             }
             NokoNokoChallenge_SaveResult(this, coins, x42);
             RC_ENDED = 1;
             *(unsigned char *)&g_lakituStartAnimDone = 0;
-        } else if (HudManager_ResultOverlayDone(hud)) {
+        } else if (hud->ResultOverlayDone()) {
             return NokoNokoChallenge_TransitionToResult(this);
         }
         x44++;
@@ -596,7 +593,7 @@ clCGameWC::~clCGameWC()
         if (lights)
             RCLightUnref(lights);
         delete environment;
-        HudManager_dtor(hud, 1);
+        delete hud;
         if (dirLine)
             MemoryManager_TimedFree(dirLine);
         ItemObjectManager_Reset();

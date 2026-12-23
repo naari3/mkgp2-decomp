@@ -235,6 +235,13 @@ clAreaData_Append	Append__10clAreaDataFP10clAreaData
 JumpGauge_Update	Update__9JumpGaugeFP11clCarObject
 LandingGrid_Update	Update__11LandingGridFv
 clCSOrgKartModel_SetViewOffset	SetViewOffset__16clCSOrgKartModelFff
+HudManager_ShowTimeUp	ShowTimeUp__10HudManagerFv
+HudManager_ShowChallengeResult	ShowChallengeResult__10HudManagerFUcii
+HudManager_ShowFinish	ShowFinish__10HudManagerFv
+HudManager_ShowFinalLap	ShowFinalLap__10HudManagerFv
+HudManager_SetCoinCount	SetCoinCount__10HudManagerFi
+HudManager_SetBestLapTime	SetBestLapTime__10HudManagerFf
+HudManager_ResultOverlayDone	ResultOverlayDone__10HudManagerCFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -602,6 +609,8 @@ EffectSpeed_Dtor	__dt__14SpeedInitOwnerFv
 InputCmd_Dtor	__dt__8InputCmdFv
 PlayCamera_Init	__ct__12clPlayCameraFiiiP12KartMovementUcUcUcf
 PlayCamera_Dtor	__dt__12clPlayCameraFv
+__ct__11HUDInitViewFi	__ct__10HudManagerFP11PathManager
+HudManager_dtor	__dt__10HudManagerFv
 ```
 
 ## Kept as they are (12-23)
@@ -709,6 +718,49 @@ Offset- or number-style names left alone, and why:
   symbol alias is __ct__11clCarObjectFiifffiiUciUcUc (CarObject_Init).
   Most of car.cpp's former C blocks (HandleObstacleHit .. KartItem_Tick, the
   hand extab tables) are compiled as C++ now; the prototype block, the
-  CarObject_FrameUpdate/ApplyInput block (C++ emits CmuQuat's weak dtor with
-  an extab entry), the ItemEffect_* block (one function schedules
-  differently) and the tail stay C.
+  CarObject_FrameUpdate alone (compiled as C++ it makes CmuQuat's weak
+  dtor get an extab entry) and the tail stay C. The ItemEffect_* block followed
+  later: ItemEffect_Trap/_Projectile copy their id/flag pair through the
+  shared IdFlagPair (a function-local struct type is copied differently in
+  C++).
+- car.cpp (12-23, lane 1): the kart's accessors are clCarObject members;
+  their symbols keep the C names through json aliases, so no caller or
+  symbols.txt line changed: GetCurrentSpeed (KartItem_GetCurrentSpeedWithBonus),
+  GetTransformMatrix, GetMovement (CarObject_GetKartMovementPtr), GetTornado
+  (KartItem_GetCarObjectSoundCh), GetDriver (CarObject_GetRenderObj),
+  IsInWarpZone, IsAirborne, IsJumping (KartItem_IsJumping), ResetWheel
+  (KartItem_ResetStrPcbToIdle), SetWheelPosition / SetWheelVibration /
+  SetWheelDamper / SetWheelForce (KartItem_SetStrPcb*). CarObject_GetDrift
+  stays free (its __restrict parameters keep the load order).
+- car.cpp (12-23, lane 1), second batch of clCarObject members with C-name
+  aliases: GetBoostLevel, GetSpeedRatio (CarObject_CalcSpeedRatio),
+  SetGripScale (KartMovement_SetMueScale), SetSpeedScale
+  (KartMovement_SetSpeedScale), SetVelocity (KartItem_SetCarVelocityVec3),
+  SetTireColorY (KartItem_StopCarObjectSE), TryHop
+  (KartItem_TryArmBoostOnLanding), SetMaxFallSpeed, SetYaw, SetPosition,
+  SetMatrix, SetRotation. KartItem_GetMaxSpeedWithBonus stays free (as a
+  member its loop gets other registers).
+- car.cpp (12-23, lane 1): the head of the unit (ItemUse_Gateway, the
+  CoinEvent_* functions, the extern declarations and the item tables) is
+  C++ inside `extern "C"` (MWCC only; c_region.h covers the host). Three
+  things changed for it: the .sbss globals are declared in address order
+  (C lays them out backwards, C++ forwards), ObstacleHitEvent is one union
+  block (`evt->head.kind8`) and IdFlagPair is `int v[2]`, so that C++
+  copies them as a whole like C did, and the open prototypes
+  (`extern void Foo();`) of constructors and destructors are gone.
+  The prototype block before the definitions is C++ in `extern "C"` too;
+  what stays C is CarObject_FrameUpdate and the tail (docs/thread_tips.md,
+  "Weak inline functions in a .c unit with C++ regions") and the Vec3.h
+  include at the top.
+- car.cpp (12-23, lane 1): CarSubOwned and the C view ItemStateBlock are
+  one type, ItemStateBlock (owner clCarObject*, guard AIOwn<C7ItemOwners>,
+  curItemId, activeId, activeFlag). Symbol __dt__20AIOwn<11CarSubOwned>Fv ->
+  __dt__23AIOwn<14ItemStateBlock>Fv. AIOwn (include/game/AIOwn.h) has
+  operator-> and operator* now.
+- car.cpp (12-23, lane 1): CarState50 -> ItemSecondaryLane and CarBlend4c ->
+  ItemEffectTable (one type each, owner clCarObject*; ItemEffectTable's
+  +0x4/+0x8 are `steering` (EffectSteering) and `speed` (SpeedInitOwner),
+  formerly effectState/mediaReq). Symbols __dt__19AIOwn<10CarState50>Fv ->
+  __dt__26AIOwn<17ItemSecondaryLane>Fv, __dt__19AIOwn<10CarBlend4c>Fv ->
+  __dt__24AIOwn<15ItemEffectTable>Fv. Twelve calls still cast the owner to
+  the C view CarObject (free functions that take CarObject*).

@@ -27,7 +27,8 @@ public:
     ResCtrl resource;            /* 0x24 */
     int result;                  /* 0x7C */
     SpriteAnimHandle *groups[5]; /* 0x80: three reels, frame, prompt */
-    int sprite[1];               /* 0x94 */
+    enum { SPRITE_COUNT = 1 };
+    int sprite[SPRITE_COUNT];    /* 0x94: sprite handles, destroyed in a loop over the array */
     TextManager *textures[3][4];      /* 0x98 */
     int unlocked[5];             /* 0xC8 */
     RandomState *random[3];      /* 0xDC */

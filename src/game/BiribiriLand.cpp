@@ -218,8 +218,6 @@ extern void VfxSlotMgr_Update(Vec *, Vec *);
 static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&a, &b); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
-unsigned char HudManager_ResultOverlayDone(void *hud);
-void HudManager_ShowChallengeResult(void *hud, int success, int text, int time);
 void HudManager_SetSpeedPercent(void *hud, float v);
 void HudManager_SetKartSpeed(void *hud, float v);
 void HudManager_SetSpeed(void *hud, float v);
@@ -384,16 +382,16 @@ int clCGamePC::Update()
             }
             SetCoinCount(coins);
             if (self->success) {
-                HudManager_ShowChallengeResult(self->hud, 1, NokoNokoChallenge_CalcResultText(self, 1, 0), (int)g_raceTimeRemaining);
+                self->hud->ShowChallengeResult(1, NokoNokoChallenge_CalcResultText(self, 1, 0), (int)g_raceTimeRemaining);
                 CObj_SetMode(self->scene, 1);
             } else {
-                HudManager_ShowChallengeResult(self->hud, 0, NokoNokoChallenge_CalcResultText(self, 0, 0), (int)g_raceTimeRemaining);
+                self->hud->ShowChallengeResult(0, NokoNokoChallenge_CalcResultText(self, 0, 0), (int)g_raceTimeRemaining);
                 CObj_SetMode(self->scene, 1);
             }
             NokoNokoChallenge_SaveResult(self, coins, self->success);
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
-        } else if (HudManager_ResultOverlayDone(self->hud)) {
+        } else if (self->hud->ResultOverlayDone()) {
             return NokoNokoChallenge_TransitionToResult(self);
         }
         self->resultTimer++;
@@ -506,7 +504,6 @@ extern void Object_DtorWithGXSync(void *, int);
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
 extern void WeatherSystem_Dtor(void *, int);
-extern void HudManager_dtor(void *, int);
 
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned int g_weatherSystem;
@@ -582,7 +579,7 @@ clCGamePC::~clCGamePC()
         if (self->lights)
             BiribiriLightUnref(self->lights);
         delete self->environment;
-        HudManager_dtor(self->hud, 1);
+        delete self->hud;
         BiribiriDestroyObstacles(self->obstacles);
         if (self->goal)
             MemoryManager_TimedFree(self->goal);
@@ -630,7 +627,7 @@ struct BLPlayerCar : CarObject {
         : CarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, GetCourseStartYaw(), 0, 0, 1, 3, 0, 0) {}
 };
 #include "game/types/KartDriver.h"
-#include "game/types/HUD.h"
+#include "game/HudManager.h"
 #include "game/types/WeatherSystem.h"
 #include "game/types/clNormal3D.h"
 
@@ -726,7 +723,7 @@ clCGamePC::clCGamePC() {
     Scene3D_GetCameraPos(scene, &camA, &camB);
     camA += 10.0f;
     Scene3D_SetupProjection(scene, camA, camB);
-    hud = new HUD(0);
+    hud = new HudManager(0);
     HUD_RegisterOverlay(hud, 6, 0);
     HUD_RegisterOverlay(hud, 0x11, 0);
     HUD_RegisterOverlay(hud, 0x12, 0);

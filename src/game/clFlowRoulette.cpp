@@ -293,7 +293,7 @@ clFlowRoulette::~clFlowRoulette()
             groups[i] = 0;
         }
     }
-    for (int i = 0; i < 1; ++i) SpriteHandle_Destroy(sprite[i]);
+    for (int i = 0; i < SPRITE_COUNT; ++i) SpriteHandle_Destroy(sprite[i]);
     for (int i = 0; i < 3; ++i) {
         if (random[i]) {
             delete random[i];

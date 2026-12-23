@@ -68,7 +68,7 @@ struct RIRival {
 /* The mini-game classes (RTTI names "clCGameRB", "clCGame", "clJobRunner"). */
 #include "game/types/clJobRunner.h"
 struct CarObject; struct LakituStart; struct CourseEnvironment; 
-struct ChallengeGoalCamera; struct clShadow; struct HSD_LObj; struct PathManager; struct RaceHud;
+struct ChallengeGoalCamera; struct clShadow; struct HSD_LObj; struct PathManager; struct HudManager;
 struct clObjCollChecker; struct RIRival;
 #include "game/types/clCGame.h"
 /* Race a rival kart (MiniGame mode 3). */
@@ -747,8 +747,6 @@ static inline void VfxSlotMgr_Update_ByValue(RRVec3 a, RRVec3 b) { VfxSlotMgr_Up
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
 extern void clItemBoxManager_Update(void *);
-extern unsigned char HudManager_ResultOverlayDone(void *hud);
-extern void HudManager_ShowChallengeResult(void *, int, int, int);
 extern void HudManager_SetSpeed(void *hud, float v);
 
 /* --- extern decls: sda21-referenced data --- */
@@ -851,17 +849,17 @@ int clCGameRB::Update()
         if (resultFrames == 0) {
             if (won) {
                 SetCoinCount(*NokoNokoChallenge_GetCoinDivisor());
-                HudManager_ShowChallengeResult(hud, 1, NokoNokoChallenge_CalcResultText(this, 1, 0), 15);
+                hud->ShowChallengeResult(1, NokoNokoChallenge_CalcResultText(this, 1, 0), 15);
                 WeatherSystem_OnFinish(1);
             } else {
                 SetCoinCount(0);
-                HudManager_ShowChallengeResult(hud, 0, NokoNokoChallenge_CalcResultText(this, 0, 0), 0);
+                hud->ShowChallengeResult(0, NokoNokoChallenge_CalcResultText(this, 0, 0), 0);
                 WeatherSystem_OnFinish(0);
             }
             NokoNokoChallenge_SaveResult(this, won ? 15 : 0, won);
             *(unsigned char *)&g_raceEnded = 1;
             *(unsigned char *)&g_lakituStartAnimDone = 0;
-        } else if (HudManager_ResultOverlayDone(hud)) {
+        } else if (hud->ResultOverlayDone()) {
             return NokoNokoChallenge_TransitionToResult(this);
         }
         resultFrames++;
@@ -1509,7 +1507,6 @@ extern void RankingTable_Init(void *);
 extern void VfxSlotMgr_Shutdown();
 extern void WeatherSystem_Dtor(void *, int);
 extern void CollisionMgr_dtor(void *, int);
-extern void HudManager_dtor(void *, int);
 
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned int g_courseData;
@@ -1591,7 +1588,7 @@ clCGameRB::~clCGameRB()
         if (lights)
             RRLightUnref(lights);
         CourseEnvironment_Dtor(environment, 1);
-        HudManager_dtor(hud, 1);
+        delete hud;
         PathParticipantArray_Dtor(participants, 1);
         ItemObjectManager_Reset();
         VfxSlotMgr_Shutdown();
@@ -1652,7 +1649,7 @@ static inline int RIGetChara() { return (int)g_characterId; }
 
 #include "game/types/PathManager.h"
 #include "game/types/clObjCollChecker.h"
-#include "game/types/RaceHud.h"
+#include "game/HudManager.h"
 #include "game/types/WeatherSystem.h"
 
 clCGameRB::clCGameRB() {
@@ -1719,7 +1716,7 @@ clCGameRB::clCGameRB() {
     Scene3D_GetCameraPos(scene, &camA, &camB);
     camA += 10.0f;
     Scene3D_SetupProjection(scene, camA, camB);
-    hud = new RaceHud(participants);
+    hud = new HudManager(participants);
     HUD_RegisterOverlay(hud, 6, 0);
     HUD_RegisterOverlay(hud, 0xA, 0);
     HUD_RegisterOverlay(hud, 0xC, 0);

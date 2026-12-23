@@ -18,7 +18,7 @@ public:
     ChallengeGoalCamera *goalCamera;
     clShadow *shadow;
     HSD_LObj *lights;
-    void *hud;
+    struct HudManager *hud;
     unsigned char visible, brake, finished, success;
     int resultTimer;
     BiribiriObstacles *obstacles;

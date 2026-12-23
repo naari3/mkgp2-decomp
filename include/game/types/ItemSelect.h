@@ -1,13 +1,12 @@
 #ifndef GAME_TYPES_ITEMSELECT_H
 #define GAME_TYPES_ITEMSELECT_H
 
-/* A kart's item roulette (0x88 bytes;
- * ItemSelect.cpp has its members, the race scenes create it). Slot 3 is also the direct-give staging
- * slot: the given item goes to slots[3].itemId and slots[4].uses is set. */
-typedef struct ItemSlot { int uses; int itemId; } ItemSlot;
+/* A kart's item roulette (0x88 bytes; ItemSelect.cpp has its members, the
+ * race scenes create it). Slot 3 is also the direct-give staging slot. */
+typedef struct ItemSlot { int itemId; int uses; } ItemSlot;
 typedef struct ItemSelect {
-    ItemSlot slots[10];       /* 0x00; slots[0].uses holds the constructor's first argument */
-    int pad_50;
+    int kart;                 /* 0x00 the kart's start slot */
+    ItemSlot slots[10];       /* 0x04 */
     int slot, lastSlot, result; /* 0x54 */
     unsigned char spinning, active, pad62[2]; /* 0x60 */
     int timer, pad_68, state, queuedItem, pad_74; /* 0x64 */
@@ -16,7 +15,8 @@ typedef struct ItemSelect {
     int cooldown;             /* 0x80 */
     unsigned char visible;    /* 0x84: blink phase of the lights; set when a drop is cancelled */
 #ifdef __cplusplus
-    ItemSelect(int slot, int flag);
+    ItemSelect(int kart, int player);
+    ~ItemSelect();
 #endif
 } ItemSelect;
 

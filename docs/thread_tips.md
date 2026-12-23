@@ -5645,6 +5645,13 @@ Writing the real member in the defining unit is a pure restoration:
    otherwise the link fails with `undefined: 'Old_Name'`.
 4. `extab_renumber.py --write`, `fix_at_keys.py`, reconfigure, clean build.
 
+Not every such name is a constructor: TexMgr_Init calls memset and does
+not hand `self` back in r3 (as `TextManager::TextManager()` it is one
+instruction longer, 9 words off), so it is a plain Init function and the
+header's inline `TextManager() { TexMgr_Init(this); }` is the right form;
+the `TEXTMANAGER_EXTERN_CTOR` users with the `__ct__11TextManagerFv` rename
+are the stand-in. A leaf that never touches r3 cannot tell the two apart.
+
 Done: WarpDashMgr.cpp (WarpAutoRun), TransparentDraw.cpp (TDrawEntry),
 LObjList.cpp (LObjList), Sprite.cpp (Sprite, 3 + 1), MnPromptPair.cpp (its
 two users now `delete` it), CollisionFile.cpp (destructor, with an inline
@@ -5658,8 +5665,11 @@ PathCursor_Free / _InitFromPath (PathCursor.c), CourseEnvironment_Ctor /
 _Dtor, Quat_Dtor (auto_ONKARTHIT_block.c), KartEffectFadeTransit_Init /
 _Dtor, AudioChannel_DtorWithSeStop / KartAudioChannel_Init, ItemSelect_Init
 (takes the vtable as a parameter now), PlayCamera_Dtor (ShadowBillboard.c),
-GXChannel_Init / _Dtor (extlib.cpp uses the C struct of GXChannelPrivate.h;
-needs the class of types/GXChannel.h),
+GXChannel_Init / _Dtor (extlib.cpp uses the C struct of GXChannelPrivate.h
+inside a C region: with the class of types/GXChannel.h in its place
+GXChannel_PushTransform, an `int` function that falls off its end, stops
+compiling with "return value expected"; the unit has to leave the C region
+first),
 PcbConn_MarkDisabled (the class is a stand-in `TCPConnObject` in
 PCBCheck.c), LapBannerScene_Dtor, MemoryManager_TimedFreeIfActive and
 CardTaskPrintJob_InitStateVector (PrintState), ItemEffectBus_Init / _Dtor,
@@ -5668,6 +5678,24 @@ WeatherSystem_Init / _Dtor, DistanceSwitchList_Destroy,
 RainScreen_Dtor, ZProbe_Register, DisplayContext_Init / _Dtor,
 NamCamTexture_ctor, TexMgr_Init. The .c units need
 the C++ conversion first.
+
+- 12-23, clCSScenePlayDemo.cpp: DemoRace_Init / DemoRace_Destroy are now
+  `DemoRace::DemoRace(void *, int)` and `~DemoRace()`. The scene destructor
+  keeps its own test (`if (loader) delete loader;`, 136 bytes; without it
+  128). The view header no longer needs its `DeleteView` namespace. The
+  numbered data keys of the unit (`@N` for the jump table and strings) are
+  not moved by extab_renumber.py and fix_at_keys.py skipped the unit: find
+  the new numbers with `objdump -t` on the raw object (section and offset
+  against the target object) and edit the four keys by hand.
+
+- 12-23, ItemSelect.cpp: the struct starts with the kart's start slot and
+  the ten slots are `{ itemId, uses }` pairs from 0x04 (the old view had the
+  pairs from 0x00 as `{ uses, itemId }`, so a slot's count was written
+  `slots[i + 1].uses`). With that layout ItemSelect_AddSlotItem and the
+  constructor are plain `for` loops over `self->slots[i]`; the cursor and
+  `arr` locals went away. Sign to look for elsewhere: a store to
+  `x[i + 1].field` next to `x[i].other`, or a constructor argument stored
+  through a cast into the first array element.
 
 ## A hand copy of a function inside its caller: count the statements (12-23)
 
@@ -5739,6 +5767,53 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   clNormal3D, clPCFruit, LensFlare; Mtx_TransposeToMtx44 in MathLib;
   Sci2Card_PrintReceipt_StartFlow and card_force_backup_now in the card
   units.
+
+## Is a unit without `-inline deferred` really not deferred? (12-23)
+
+- Count over src/game C++ units (mangled names of a trial compile, classes
+  that have both a constructor and a destructor in the unit's .text):
+  units built `-inline deferred`: destructor first 147, constructor first 5;
+  units built without it: destructor first 53, constructor first 1.
+  Deferred generates last definition first, so the first line is a file
+  written constructor first. The second line is the same ratio, which makes
+  one wonder whether those units are deferred files too.
+- It is not proof. 143 of the 328 plain units (4 functions or more) give
+  identical bodies with `-inline deferred` added, so for them the flag
+  cannot be read from the code. And some plain units are certainly not
+  deferred: with the flag Sprite.cpp inlines SpriteAnimData_Free into the
+  destructor (8 functions change), clNormal3D.cpp 2, HomingMarker.cpp 2,
+  STLContainer.cpp 2, CardSetupFlowDraw.cpp 2, StrPcbDevice.cpp 3,
+  SceneRoleRender.cpp 1, clObjCollChecker.cpp 1. Those were written
+  destructor first, or their callee came from another file.
+- What does prove it for one unit: the target inlines a function that is
+  defined later in .text (MathLib, above). Without deferred that cannot
+  happen; in the source it shows as a hand copy or `_Inline` twin of a
+  function further down. Deferred inlines a function wherever it is defined
+  (Matrix4_Identity moved to the end of MathLib.c still expands).
+- So: reverse a unit and add the flag only with that proof. The scan
+  scripts were throwaway (`ninja -t commands` for the unit's compile line,
+  ` -inline deferred` added, bodies compared by name).
+
+## A call to a large inline candidate makes its caller too large (12-23)
+
+- clNormal3D.cpp, Object_DriveAnimAndSkin: clNormal3D_CountJObjs is small
+  (9 statements) and recursive; the compiler expands it into itself eight
+  levels deep, which brings its estimate to 521. It is then refused
+  everywhere, but every inline helper that calls it by name carries those
+  521 and is refused too. So in the original the count call stood in a
+  function that is not inlined, here Object_DriveAnimAndSkin itself.
+  Defining the helper before clNormal3D_CountJObjs changes nothing.
+- Forms tried for the block without the function-pointer call (words off):
+  whole block written in the function 73; save half in the function, reset
+  half in a helper 53; count and allocation in the function, save half and
+  reset half in one helper each 4; allocation inside the save helper 4; one
+  helper with a bool 4; count passed as an argument 8; clear and restore as
+  separate helpers 70. The 4 is always the clear loop index in r28 where the
+  target has r29. The loop helpers (reference parameters, byte offsets) are
+  themselves shaped for the allocator, so the next attempt should rewrite
+  those first.
+- Use: when a helper is not inlined and inltrace shows `est` just above
+  512 with the same number as one of its callees, the callee is the cause.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
@@ -6615,8 +6690,9 @@ header 3 -> 2, noheader 30 -> 21, cursor 5, unknown 47 -> 25, notview 30.
   ItemObject.h there pulls KartDriver.h and a weak Vec3c_Dtor the binary
   lacks (the dol grows), so they stay with a note.
 - clCamera's 0x48-byte projection block (0x3034, CObj_GetLineBufferPtr)
-  has three views still: LineBuffer (clCGameDemoYI), ProjParams (LensFlare)
-  and Cam (RainScreen). A struct for it in clCamera.h would fold all three.
+  is the view frustum Frustum_Build writes: game/types/CameraFrustum.h
+  (right/left/bottom/top planes, then nearZ, farZ). LensFlare and
+  RainScreen use it (lane 3); clCGameDemoYI's LineBuffer view is left.
 - Known but left as views: CoinJumpFlasher_Partial (ISESlot.c) is
   clCarObject (0x20 isPlayer, 0x38 camera, 0xFF renderGateFF) and
   VisualEffectHolder (KartItemRender.c) is TornadoEffect, but both units
@@ -7155,3 +7231,27 @@ original header (texp.h `HSD_TExpGetType`-style helpers) rather than reorder
 functions. Sites that already use `__FILE__` and a literal (dobj.c) convert
 cleanly; id.c and util.c carry their own typedefs and cannot include debug.h
 without a header cleanup.
+
+## Weak inline functions in a .c unit with C++ regions (car.cpp, 12-23)
+
+CW emits a pending out-of-line inline function (an inline destructor that
+an EH cleanup action needs, e.g. `__dt__7CmuQuatFv`,
+`__dt__15StlInsNodeGuardFv`) right after the next function definition. If
+that next function is compiled as C (`#pragma cplusplus off`), the weak
+function gets no extab entry; if it is C++, it gets one, whatever
+`#pragma exceptions` says around either definition. That is why
+auto_ONKARTHIT_block.c keeps CarObject_FrameUpdate (after
+CarObject_MainUpdate) and the tail StlList_InitEmpty /
+KartMovement_UpdateBoostVisualBlend (after StlList_InsertBefore) as C: an
+extra extabindex entry renames every later `@etb`/`@eti` and breaks the
+DOL. Check with the extabindex relocation list of the raw object (compile
+command without the postprocess steps).
+
+A function-local `typedef struct { int a, b; } Pair;` copied with
+`*(Pair *)&x = *(const Pair *)&y;` schedules differently in C++ than in C;
+a file-scope struct type copies the same in both.
+
+Inline budget: CarObject_MainUpdate is one `always_inline` body
+(CmuMainBody) with nested inlines. Three extra `AIOwn::get()` calls in it
+were enough for CW to emit CmuMainBody and CmuRotateByAxis out of line;
+reading the member (`guard.p`) there keeps the body inlined.

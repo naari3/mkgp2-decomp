@@ -22,14 +22,15 @@ struct InputCmd;
 struct TornadoEffect;
 struct clPlayCamera;
 struct KartEffectFadeTransit;
-struct CarSubOwned;
+struct ItemStateBlock;
 struct EffectSteering;
 struct SpeedInitOwner;
-struct CarBlend4c;
-struct CarState50;
+struct ItemEffectTable;
+struct ItemSecondaryLane;
 struct WarpAutoRun;
 struct CollisionObject;
 struct ItemObject;
+struct Vec3;
 
 class clCarObject : public clItemBoxResponder, clHitReaction {
 public:
@@ -46,11 +47,11 @@ public:
     AIOwn<TornadoEffect> tornado;             /* 0x34 */
     AIOwn<clPlayCamera> camera;              /* 0x38 */
     AIOwn<KartEffectFadeTransit> fade;                /* 0x3c */
-    AIOwn<CarSubOwned> stateBlock;             /* 0x40 */
+    AIOwn<ItemStateBlock> stateBlock;             /* 0x40 */
     AIOwn<EffectSteering> steering;            /* 0x44 */
     AIOwn<SpeedInitOwner> speed;            /* 0x48: ef_speed.cpp */
-    AIOwn<CarBlend4c> effectTable;            /* 0x4c */
-    AIOwn<CarState50> secondary;            /* 0x50 */
+    AIOwn<ItemEffectTable> effectTable;            /* 0x4c */
+    AIOwn<ItemSecondaryLane> secondary;            /* 0x50 */
     AIOwn<WarpAutoRun> autoRun;             /* 0x54 */
     CollisionObject *probe58;                  /* 0x58 */
     CollisionObject *probe5c;                  /* 0x5c */
@@ -79,6 +80,31 @@ public:
     unsigned char resultSePlayed;     /* 0x108 */
     float engineVolume, postFxU, postFxV;             /* 0x10c */
     unsigned char autoRunMode(int pathId) const;  /* car.cpp */
+    float GetCurrentSpeed() const;
+    float *GetTransformMatrix();
+    KartMovement *GetMovement();
+    TornadoEffect *GetTornado();
+    KartDriver *GetDriver();
+    unsigned char IsInWarpZone();
+    unsigned char IsAirborne();
+    unsigned char IsJumping();
+    void ResetWheel();
+    void SetWheelPosition(float speed);
+    void SetWheelVibration(float value);
+    void SetWheelDamper(float value);
+    void SetWheelForce(float value);
+    unsigned int GetBoostLevel() const;
+    float GetSpeedRatio();
+    void SetGripScale(float v);
+    void SetSpeedScale(float v);
+    void SetVelocity(Vec3 *v);
+    void SetTireColorY(float y);
+    unsigned char TryHop(unsigned char spin);
+    void SetMaxFallSpeed(float v);
+    void SetYaw(float v);
+    void SetPosition(void *pos);
+    void SetMatrix(float *mtx) const;
+    void SetRotation(float *m) const;
     clCarObject(int slot, int character, float x, float y, float z, int a18, int a1c, unsigned char isPlayer, int pathId, unsigned char camArg, unsigned char keepWheelState);
     /* ApplyIncomingItem is the key function (first declared, defined here
      * as a member, so the vtable, the RTTI and the `this -= 12` thunks are
