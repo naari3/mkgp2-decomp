@@ -393,7 +393,7 @@ int clCGameWC::Update()
         }
         Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetKartRootMtx(car->GetDriver()));
         if (RC_InsideStartQuad(&pos, (float *)edges) == 1) {
-            int yaw = ((CarObject *)car)->movement->yaw;
+            int yaw = car->movement->yaw;
             if (yaw < 0) {
                 yaw = -yaw % 360 - 360;
             } else {
@@ -543,7 +543,7 @@ void clCGameWC::Draw()
             scene->Render();
         }
         hud->DrawMasked(g_hudPartMask16);
-        ((HudManager *)hud)->DrawAll();
+        hud->DrawAll();
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
         HSD_StateInvalidate(0x7f);
     }
