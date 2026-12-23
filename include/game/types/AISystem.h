@@ -22,12 +22,13 @@ struct AISystemBox {
 };
 
 /* The CPU kart system (ThinkBoxCreate.cpp): AI_SystemInit is the
- * constructor, AI_SystemDtor the destructor, RankingMgr_UpdatePositions
+ * constructor, ~AISystem (AI_SystemDtor) the destructor, RankingMgr_UpdatePositions
  * the per-frame update. The karts and pair records it drives are globals
  * (Read_U32, g_aiPairRecords). */
 struct AISystem {
     AISystemBox box;
     AISystem(PathManager *path, clObjCollChecker *coll, int flag);
+    ~AISystem();
 };
 
 #endif /* GAME_TYPES_AISYSTEM_H */

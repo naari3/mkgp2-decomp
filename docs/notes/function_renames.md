@@ -357,6 +357,7 @@ ChallengeResultHud_AnimResult	AnimResult__9HudResSetFv
 ChallengeResultHud_AnimExtra	AnimExtra__9HudResSetFv
 clFlowEntry_Poll	Poll__11clFlowEntryFv
 clFlowTitle_PollEntry	PollEntry__11clFlowTitleFv
+AI_SystemDtor	__dt__8AISystemFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)

@@ -2899,43 +2899,37 @@ static inline void KartDriver_DetachModel(KartDriver *self)
 }
 
 
-extern "C" KartDriver *KartDriver_Dtor(KartDriver *self, short flags)
+KartDriver::~KartDriver()
 {
     int i;
 
-    if (self != 0) {
-        KartDriver_DetachModel(self);
-        Object_DtorWithGXSync(self->lodFar, 1);
-        Object_DtorWithGXSync(self->lodMid, 1);
-        Object_DtorWithGXSync(self->model, 1);
-        Object_DtorWithGXSync(self->driver, 1);
-        Object_DtorWithGXSync(self->animation, 1);
-        Object_DtorWithGXSync(self->other, 1);
-        delete self->homingMarker;
-        ItemEffectBus_Dtor(self->itemBus, 1);
-        Object_DtorWithGXSync(self->shadow, 1);
-        delete self->tireFX;
-        MemoryManager_TimedFree(self->effectState);
-        Object_DtorWithGXSync(self->ponytail, 1);
-        MemoryManager_TimedFree(self->itemStats);
-        delete self->fAllDisp;
-        delete self->mslDisp;
-        delete self->rubDisp;
-        delete self->rubStar;
-        for (i = 0; i < 10; i++) {
-            ISESlot_Dtor(self->seSlots[i], 1);
-        }
-        for (i = 0; i < 49; i++) {
-            Object_DtorWithGXSync(self->parts[i], 1);
-        }
-        Object_DtorWithGXSync(self->accessory, 1);
-        self->accessory = 0;
-        RaceSlot_SetDriverPtr((int)(unsigned long)self->raceSlot, 0);
-        if (flags > 0) {
-            MemoryManager_TimedFree(self);
-        }
+    KartDriver_DetachModel(this);
+    Object_DtorWithGXSync(lodFar, 1);
+    Object_DtorWithGXSync(lodMid, 1);
+    Object_DtorWithGXSync(model, 1);
+    Object_DtorWithGXSync(driver, 1);
+    Object_DtorWithGXSync(animation, 1);
+    Object_DtorWithGXSync(other, 1);
+    delete homingMarker;
+    ItemEffectBus_Dtor(itemBus, 1);
+    Object_DtorWithGXSync(shadow, 1);
+    delete tireFX;
+    MemoryManager_TimedFree(effectState);
+    Object_DtorWithGXSync(ponytail, 1);
+    MemoryManager_TimedFree(itemStats);
+    delete fAllDisp;
+    delete mslDisp;
+    delete rubDisp;
+    delete rubStar;
+    for (i = 0; i < 10; i++) {
+        ISESlot_Dtor(seSlots[i], 1);
     }
-    return self;
+    for (i = 0; i < 49; i++) {
+        Object_DtorWithGXSync(parts[i], 1);
+    }
+    Object_DtorWithGXSync(accessory, 1);
+    accessory = 0;
+    RaceSlot_SetDriverPtr((int)(unsigned long)raceSlot, 0);
 }
 
 /* ---- KartDriver::Init (0x80045B50, DisplayStruct_Init) ---- */

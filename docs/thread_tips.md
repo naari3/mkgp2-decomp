@@ -5720,8 +5720,14 @@ the C++ conversion first.
   users' key names the class `KPRival`, which does not matter because the
   link name is the old C name), FlowPanel and CardTaskManager (lane 2;
   BootDispatcher's `card`/`other` locals are unsigned char, which is why the
-  call passes them without clrlwi). Left:
-  KartDriver_Dtor, AI_SystemDtor, the clCSSceneAttract lists (lane 2's
+  call passes them without clrlwi), AISystem and KartDriver (lane 2;
+  KartDriver_Dtor keeps its C name because clFlowKart_Init.c calls it, and
+  each C++ unit that writes `delete` maps __dt__10KartDriverFv to it in the
+  rename json; only clCGameKP does so far: the demo scenes hold a
+  `DemoDriver *` (a derived helper), so `delete` there runs DemoDriver's
+  implicit destructor (__dt(p,0) + operator delete, 28 bytes longer), and in
+  clCSSceneAttract `delete drivers[i]` is 4 bytes shorter than the call, as
+  in clFlowItem). Left: the clCSSceneAttract lists (lane 2's
   units), CourseEnvironment_Dtor (view type), LGuard_dtor, clModelMgr_Delete.
 - Users: `X_Dtor(p, 1)` became `delete p` in RaceScene_RenderPass.cpp,
   clGameBattle.cpp, clCSScenePlayDemo.cpp (ItemSelect) and clFlowItem.cpp
