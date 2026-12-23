@@ -5,6 +5,7 @@
  * the scale expression so it remains a temporary across the magnitude call.
  */
 #include "game/voice/RaceVoice.h"
+#include "game/types/DrawEffect.h"
 #include "game/types/ItemObject.h"
 #include "game/types/Vec.h"
 #include "game/KartItem.h"
@@ -53,13 +54,7 @@ struct FlightContext {
     unsigned char pad10[4]; float ground;
     unsigned char pad18[0x44]; void *sprite;
     unsigned char pad60[0x1C]; unsigned int homing;
-    unsigned char pad80[0x18]; void *kart,*target; signed char command;
-};
-struct FlightEffect {
-    unsigned char pad00[0x10]; int enabled; unsigned char pad14[0x78];
-    Vec position; unsigned char pad98[0xC]; Vec velocity;
-    unsigned char padB0[0x1C]; int id;
-    unsigned char padD0[0x4C]; void *target;
+    unsigned char pad80[0x18]; KartDriver *kart,*target; signed char command;
 };
 extern "C" {
 #ifdef __MWERKS__
@@ -99,12 +94,12 @@ void Item_HomingScanAndSteer(ItemObject *,float *,int);
 void Item_DecayVelocityScalar(void *, float);
 int ItemCollision_Check(ItemObject *);
 short ItemAlias_HitRemapLookup(int);
-void *ItemTracker_GetTargetKart(ItemObject *);
+KartDriver *ItemTracker_GetTargetKart(ItemObject *);
 void ItemHit_Dispatch(ItemObject *,int,int,int);
 void ItemTracker_ReleaseLock(ItemObject *);
 void SoundMgr_PlaySE_Positional(int,Vec,int);
 void Effect_HitFlash_Update(void *);
-FlightEffect *DrawEffect_SpawnDirect(void (*)(void *));
+DrawEffect *DrawEffect_SpawnDirect(void (*)(void *));
 void Vec3_Copy(Vec *,const Vec *);
 float Rand_RangeFloat(float,float);
 void GetSpawnPosition(Vec *,float,float,float);
@@ -150,11 +145,11 @@ float AngleStepForward_OrSnap(float,float,float);
 void Vec3_Scale(float, Vec *, const Vec *);
 }
 
-static void InitializeParticle(FlightEffect *effect, ItemObject *item, FlightContext *context, int kind, float angle)
+static void InitializeParticle(DrawEffect *effect, ItemObject *item, FlightContext *context, int kind, float angle)
 {
     Vec velocity;
-    effect->enabled=1;
-    Vec3_Copy(&effect->position,&item->position);
+    effect->variant=1;
+    Vec3_Copy(&effect->pos,&item->position);
     GetSpawnPosition(&velocity,0.0f,0.0f,Rand_RangeFloat(1.0f,1.5f));
     if(kind==0) {
         Vec2_RotateX(&velocity,&velocity,0.017453289f*Rand_RangeFloat((-90.0f),(-30.0f)));
@@ -169,9 +164,9 @@ static void InitializeParticle(FlightEffect *effect, ItemObject *item, FlightCon
         Vec2_RotateX(&velocity,&velocity,BuildOrientationFromYaw(0.017453289f*Rand_RangeFloat(30.0f,90.0f)+item->rotation.x));
         Vec2_RotateY(&velocity,&velocity,item->rotation.y);
     }
-    Vec3_Copy(&effect->velocity,&velocity);
-    effect->target=context->target;
-    if(kind==1) effect->id=(int)item->hitBy;
+    Vec3_Copy(&effect->vel,&velocity);
+    effect->driver=context->target;
+    if(kind==1) effect->target=(unsigned char *)item->hitBy;
 }
 /* Tick state dispatch. Local views contain only the observed object fields. */
 struct GabyouTickContext {
@@ -431,7 +426,7 @@ void GabyouItem_FallRecoveryTick(ItemObject *item, GabyouFallContext *context)
 }
 
 #define SET_REASON(n) do { item->state=2; item->step=0; item->mode=(n); } while(0)
-#define PARTICLES(kind,angle) for(i=0;i<8;++i) { FlightEffect *effect=DrawEffect_SpawnDirect(Effect_HitFlash_Update); if(effect) InitializeParticle(effect,item,context,kind,angle); }
+#define PARTICLES(kind,angle) for(i=0;i<8;++i) { DrawEffect *effect=DrawEffect_SpawnDirect(Effect_HitFlash_Update); if(effect) InitializeParticle(effect,item,context,kind,angle); }
 extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,FlightContext *context)
 {
     Vec hand,wall;
@@ -530,7 +525,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,FlightContext *c
                 item->velocity.y=2.0f; item->velocity.x*=0.1f; item->velocity.z*=0.1f;
                 SET_REASON(4); return;
             }
-            for(;i<8;++i) { FlightEffect *effect=DrawEffect_SpawnDirect(Effect_HitFlash_Update); if(effect) InitializeParticle(effect,item,context,1,0.0f); }
+            for(;i<8;++i) { DrawEffect *effect=DrawEffect_SpawnDirect(Effect_HitFlash_Update); if(effect) InitializeParticle(effect,item,context,1,0.0f); }
             SET_REASON(6); return;
         }
         if(Item_CheckWallCollision(item,&wall,0)) {

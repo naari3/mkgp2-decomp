@@ -1,5 +1,6 @@
 #include "game/voice/RaceVoice.h"
 #include "game/speed_curves.h"
+#include "game/types/DrawEffect.h"
 #include "game/types/ItemObject.h"
 #include "game/types/Vec.h"
 #include "game/types/CameraView.h"
@@ -13,14 +14,8 @@
  * No inline ASM or manually emitted EH is used. */
 struct GabyouHitContext {
     unsigned char pad00[0x94]; void *owner; KartDriver *driver;
-    void *target; unsigned char padA0[0x50]; signed char mode;
+    KartDriver *target; unsigned char padA0[0x50]; signed char mode;
     unsigned char padF1[3]; unsigned int modeData;
-};
-struct GabyouHitEffect {
-    unsigned char pad00[0x8C]; Vec position;
-    unsigned char pad98[0xC]; Vec velocity;
-    unsigned char padB0[0x6C]; void *owner; Vec scale;
-    unsigned char pad12C[0x64]; unsigned char flags[4];
 };
 extern "C" {
 ItemObject *ItemObject_SpawnWithAlias(int, int);
@@ -173,19 +168,19 @@ void GabyouItem_OnHitFlush_2Eto31(ItemObject *item, GabyouHitContext *context)
     case 0x30: case 0x31:
         if (context->mode == 0) {
             for (int i = 0; i < 3; ++i) {
-                GabyouHitEffect *effect = (GabyouHitEffect *)DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+                DrawEffect *effect = (DrawEffect *)DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
                 if (effect) {
-                    Vec3_Copy(&effect->position, &item->position);
-                    GetSpawnPosition(&effect->velocity, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-                    Vec2_RotateX(&effect->velocity, &effect->velocity,
+                    Vec3_Copy(&effect->pos, &item->position);
+                    GetSpawnPosition(&effect->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
+                    Vec2_RotateX(&effect->vel, &effect->vel,
                         0.017453289f * Rand_RangeFloat((-60.0f), 0.0f));
-                    Vec2_RotateY(&effect->velocity, &effect->velocity,
+                    Vec2_RotateY(&effect->vel, &effect->vel,
                         0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
                     effect->flags[0] = 1;
                     effect->flags[1] = 1;
                     effect->flags[2] = 1;
-                    effect->owner = context->target;
-                    GetSpawnPosition(&effect->scale, 0.5f, 0.5f, 1.0f);
+                    effect->driver = context->target;
+                    GetSpawnPosition(&effect->offset, 0.5f, 0.5f, 1.0f);
                     effect->flags[3] = 1;
                 }
             }
