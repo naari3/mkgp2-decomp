@@ -39,7 +39,7 @@ void CreditHud::Update() {
         if (mode == 3 && g_backupData.freeCardRenew == 1) {
             free = 1;
         }
-        if (mode == 4 && g_backupData.freeSlot4 == 1) {
+        if (mode == 4 && g_backupData.freeCardRewrite == 1) {
             free = 1;
         }
         int coins = CreditMgr_GetCoinCount(0, -1);

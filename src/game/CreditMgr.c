@@ -30,7 +30,7 @@ void PlayStats_PublishCoinCreditShadow(void);
 #include "game/PlayStats.h"
 void PlayStats_IncCardBuy(void);
 void PlayStats_IncCardOut(void);
-void PlayStats_IncRenewOrSlot4(void);
+void PlayStats_IncFreeCardService(void);
 int CreditMgr_GetCreditCount(int slot);
 
 double fmod(double x, double y);
@@ -363,7 +363,7 @@ int CreditMgr_GetCreditCount(int slot) {
     if (slot == 3 && g_backupData.freeCardRenew == 1) {
         return 0;
     }
-    if (slot == 4 && g_backupData.freeSlot4 == 1) {
+    if (slot == 4 && g_backupData.freeCardRewrite == 1) {
         return 0;
     }
     AmCoin_GetConfig(&cfg);
@@ -412,7 +412,7 @@ int CreditMgr_GetCoinsPerCredit(int slot) {
     if (slot == 3 && g_backupData.freeCardRenew == 1) {
         return 0;
     }
-    if (slot == 4 && g_backupData.freeSlot4 == 1) {
+    if (slot == 4 && g_backupData.freeCardRewrite == 1) {
         return 0;
     }
     AmCoin_GetConfig(&cfg);
@@ -476,12 +476,12 @@ int CreditMgr_TryConfirmPlay(int mode) {
     }
     if (mode == 3 && g_backupData.freeCardRenew == 1) {
         PlayStats_IncCardOut();
-        PlayStats_IncRenewOrSlot4();
+        PlayStats_IncFreeCardService();
         return 1;
     }
-    if (mode == 4 && g_backupData.freeSlot4 == 1) {
+    if (mode == 4 && g_backupData.freeCardRewrite == 1) {
         PlayStats_IncCardRewrite();
-        PlayStats_IncRenewOrSlot4();
+        PlayStats_IncFreeCardService();
         return 1;
     }
 
@@ -501,11 +501,11 @@ int CreditMgr_TryConfirmPlay(int mode) {
     }
     if (mode == 3) {
         PlayStats_IncCardOut();
-        PlayStats_IncRenewOrSlot4();
+        PlayStats_IncFreeCardService();
     }
     if (mode == 4) {
         PlayStats_IncCardRewrite();
-        PlayStats_IncRenewOrSlot4();
+        PlayStats_IncFreeCardService();
     }
     return 1;
 }
