@@ -23,7 +23,7 @@ struct Sprite {
     /* 0x28 */ struct SpriteAnimData *data;
     /* 0x2C */ int pad2C;
 #ifdef __cplusplus
-    Sprite(int anim, unsigned char loop, short *params); /* params: -1 terminated, or none */
+    Sprite(int anim, unsigned char preload, short *params); /* params: -1 terminated, or none; loop is not set */
     Sprite(int anim, int loop, float x, float y);
     Sprite(int anim, int loop, float x, float y, float scaleX, float scaleY, float rot, float alpha);
     ~Sprite();

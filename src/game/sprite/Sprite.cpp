@@ -649,71 +649,66 @@ int g_sprSlotCount;
 int g_spriteAnimDataRefCount;
 extern void MemoryManager_TimedFree(void *);  /* MemoryManager_TimedFree */
 
-void *Sprite_Destroy(Sprite *self, short deleteFlag) {
+/* Linked as Sprite_Destroy. */
+extern "C++" Sprite::~Sprite() {
     void *handle;
-    if (self != 0) {
-        handle = self->data;
-        if (handle != 0) {
-            SpriteAnimData_Free((SpriteAnimData *)handle);
-            self->data = 0;
-            self->name = 0;
-        }
-        g_liveSpriteCount = g_liveSpriteCount - 1;
-        if (deleteFlag > 0) {
-            MemoryManager_TimedFree(self);
-        }
+    handle = data;
+    if (handle != 0) {
+        SpriteAnimData_Free((SpriteAnimData *)handle);
+        data = 0;
+        name = 0;
     }
-    return self;
+    g_liveSpriteCount = g_liveSpriteCount - 1;
 }
 
-SpriteAnim *Sprite_CreateWithParams(SpriteAnim *s, int id, unsigned char flag, float c0, float c1, float c2, float c3, float c4, float c5) {
-    s->name = 0;
-    s->data = 0;
-    if (SpriteAnim_Load(s, id, 1, 0)) {
-        s->x = c0;
-        s->y = c1;
-        s->scaleX = c2;
-        s->scaleY = c3;
-        s->rot = c4;
-        s->alpha = c5;
-        s->loop = flag;
-        s->layer = 4;
+/* Linked as Sprite_CreateWithParams. */
+extern "C++" Sprite::Sprite(int anim, int loop, float x, float y, float scaleX, float scaleY, float rot, float alpha) {
+    name = 0;
+    data = 0;
+    if (SpriteAnim_Load(this, anim, 1, 0)) {
+        this->x = x;
+        this->y = y;
+        this->scaleX = scaleX;
+        this->scaleY = scaleY;
+        this->rot = rot;
+        this->alpha = alpha;
+        this->loop = loop;
+        layer = 4;
     }
     g_liveSpriteCount++;
-    return s;
 }
 
-SpriteAnim *SpriteAnim_Create(SpriteAnim *s, int id, unsigned char flag, float x, float y) {
-    s->name = 0;
-    s->data = 0;
-    if (SpriteAnim_Load(s, id, 1, 0)) {
-        s->x = x;
-        s->y = y;
-        s->scaleX = 1.0f;
-        s->scaleY = 1.0f;
-        s->rot = 0.0f;
-        s->alpha = 1.0f;
-        s->loop = flag;
-        s->layer = 4;
+/* Linked as SpriteAnim_Create. */
+extern "C++" Sprite::Sprite(int anim, int loop, float x, float y) {
+    name = 0;
+    data = 0;
+    if (SpriteAnim_Load(this, anim, 1, 0)) {
+        this->x = x;
+        this->y = y;
+        scaleX = 1.0f;
+        scaleY = 1.0f;
+        rot = 0.0f;
+        alpha = 1.0f;
+        this->loop = loop;
+        layer = 4;
     }
     g_liveSpriteCount++;
-    return s;
 }
 
-SpriteAnim *Sprite_InitWithAnim(SpriteAnim *s, int id, unsigned char preload, short *params) {
-    s->name = 0;
-    s->data = 0;
-    if (SpriteAnim_Load(s, id, preload, params)) {
-        s->x = 0.0f;
-        s->y = 0.0f;
-        s->scaleX = 1.0f;
-        s->scaleY = 1.0f;
-        s->rot = 0.0f;
-        s->alpha = 1.0f;
-        s->layer = 4;
+/* Linked as Sprite_InitWithAnim. */
+extern "C++" Sprite::Sprite(int anim, unsigned char preload, short *params) {
+    name = 0;
+    data = 0;
+    if (SpriteAnim_Load(this, anim, preload, params)) {
+        x = 0.0f;
+        y = 0.0f;
+        scaleX = 1.0f;
+        scaleY = 1.0f;
+        rot = 0.0f;
+        alpha = 1.0f;
+        layer = 4;
     }
     g_liveSpriteCount++;
-    return s;
 }
 
 int SpriteSystem_End(unsigned char force) {
