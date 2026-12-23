@@ -6625,8 +6625,9 @@ header 3 -> 2, noheader 30 -> 21, cursor 5, unknown 47 -> 25, notview 30.
   ItemObject.h there pulls KartDriver.h and a weak Vec3c_Dtor the binary
   lacks (the dol grows), so they stay with a note.
 - clCamera's 0x48-byte projection block (0x3034, CObj_GetLineBufferPtr)
-  has three views still: LineBuffer (clCGameDemoYI), ProjParams (LensFlare)
-  and Cam (RainScreen). A struct for it in clCamera.h would fold all three.
+  is the view frustum Frustum_Build writes: game/types/CameraFrustum.h
+  (right/left/bottom/top planes, then nearZ, farZ). LensFlare and
+  RainScreen use it (lane 3); clCGameDemoYI's LineBuffer view is left.
 - Known but left as views: CoinJumpFlasher_Partial (ISESlot.c) is
   clCarObject (0x20 isPlayer, 0x38 camera, 0xFF renderGateFF) and
   VisualEffectHolder (KartItemRender.c) is TornadoEffect, but both units

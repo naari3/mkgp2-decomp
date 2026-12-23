@@ -4,13 +4,13 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-struct ProjParams;
+struct CameraFrustum;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-struct ProjParams *CObj_GetLineBufferPtr(void *);
+struct CameraFrustum *CObj_GetLineBufferPtr(void *);
 int CObj_SetMode(void *, int);
 
 #ifdef __cplusplus
