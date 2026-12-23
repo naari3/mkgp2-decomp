@@ -103,7 +103,7 @@ extern void ItemHitRegistry_AddEntry(void *self, int phase);
 extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mode);
 extern void Item_HomingScanAndSteer(void *self, float *yaw, int mode);
 extern int ItemCollision_Check(void *self);
-extern short ItemAlias_HitRemapLookup(unsigned int itemId);
+#include "game/ItemAlias.h"
 extern void Item_ComputeYawRelativeApproach(Vec3 *vel, void *kart, Vec3 *pos, Vec3 *prevVel);
 extern void ItemHit_Dispatch(void *self, int a, Vec3 *pos, int b);
 extern int Item_CheckWallCollision(void *self, Vec3 *outNormal, int mode);
@@ -168,7 +168,6 @@ void GabyouTripleChild_TickHitResolve(GabyouTripleChild *self, GabyouTripleChild
 
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 extern ItemObject *ItemObject_AllocGabyou(void);
-extern void ItemObject_NullTick(void);
 extern void Item_RenderFlyingFromKart(ItemObject *self, ItemObject *obj, int a, float x, float y, float z);
 extern void Mtx_Copy(void *dst, void *src);
 #define WORK(o) ((ItemWorkCommon *)(o)->work)

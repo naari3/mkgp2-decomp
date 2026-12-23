@@ -32,7 +32,7 @@ extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, unsigned int 
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
-extern short ItemAlias_HitRemapLookup(unsigned int itemId);
+#include "game/ItemAlias.h"
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, int b);
 #ifdef __MWERKS__
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec pos, Vec v);

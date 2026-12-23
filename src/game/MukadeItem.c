@@ -8,7 +8,7 @@ extern float BuildOrientationFromYaw(float);
 extern void *DrawEffect_SpawnDirect();
 extern unsigned char FinalLapCoinJump_CheckActiveForObject();
 extern void GetSpawnPosition(Vec *, float, float, float);
-extern short ItemAlias_HitRemapLookup();
+#include "game/ItemAlias.h"
 extern void ItemHit_Dispatch();
 extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
 extern void Item_DecayVelocityScalar(void *, float);

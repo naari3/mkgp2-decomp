@@ -14,7 +14,7 @@ extern void Item_HomingScanAndSteer(ItemObject *self, float *heading, int flag);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
-extern int ItemAlias_HitRemapLookup(int itemId);
+#include "game/ItemAlias.h"
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern char * DrawEffect_SpawnDirect(void *);
 extern void TwinSpriteOverlay_Update(void);
@@ -675,7 +675,6 @@ AnimEntry g_pumpAnimB[7] = {
     { 10, { 0, 0, 0 }, &g_pumpAnimBCh10Values },
     { 13, { 0, 0, 0 }, 0 }
 };
-extern void ItemObject_NullTick(ItemObject *self);
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
 extern void AnimStatePool_Free(void *p);
 extern void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub);

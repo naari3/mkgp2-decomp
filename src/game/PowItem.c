@@ -57,7 +57,7 @@ extern void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, int mode);
 extern HitEffect *DrawEffect_SpawnDirect(void *factory);
 extern float FAbs_FloatAsDouble(float x);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, void *self, int mode);
-extern short ItemAlias_HitRemapLookup(unsigned int itemId);
+#include "game/ItemAlias.h"
 extern int ItemCollision_Check(void *self);
 extern void ItemHitRegistry_AddEntry(void *self, int phase);
 extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mode);

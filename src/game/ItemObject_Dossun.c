@@ -200,7 +200,7 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, flo
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
 extern int ItemCollision_Check(ItemObject *self);
-extern short ItemAlias_HitRemapLookup(unsigned int itemId);
+#include "game/ItemAlias.h"
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, int b);
 
 static inline void Dossun_Kick(ItemObject *self, DossunWork *w)

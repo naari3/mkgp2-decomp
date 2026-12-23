@@ -10,7 +10,7 @@
 #include "game/clGame.h"
 
 extern signed char ItemObject_GetGroundTypeAt(void *, float *outGroundY, int flag);
-extern int ItemAlias_HitRemapLookup(int itemId);
+#include "game/ItemAlias.h"
 extern float Vec3_ToYaw(float *v);
 extern void GetSpawnPosition(void *, float x, float y, float z);
 extern void * DrawEffect_SpawnDirect(void *);

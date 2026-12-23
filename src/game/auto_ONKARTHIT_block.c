@@ -104,7 +104,7 @@ extern unsigned char KartMovement_CanReceiveItem(void *, int);
 struct ItemSecondaryLane;
 extern int CarObject_HandleItemEffect(struct ItemSecondaryLane *, int);
 extern unsigned char RenderObj_UseItem(void *, unsigned char, unsigned char);
-extern int ItemClass_GetFlagByte1(int id);
+#include "game/ItemAlias.h"
 extern void RankLog_OnPlayerVictory(void *, int, int);
 
 static inline unsigned char has_flag(CarItemBusView *flags, unsigned long long mask) {
@@ -242,7 +242,6 @@ extern void InputMgr_GetPlayer(void *, int);
 extern void InterpolationStep(void *, float, float);
 extern unsigned char IsAudioMutedItem(void *soundCtrl, int channel);
 extern unsigned char IsRaceStarted(void);
-extern int ItemClass_GetFlagByte1(int id);
 #include "game/ItemEffectBus.h"
 extern void ItemEffectBus_ClearByTable8(void *, int);
 extern void ItemEffectBus_RegisterBonkPosition(void *, float, float, float);

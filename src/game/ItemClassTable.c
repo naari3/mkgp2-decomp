@@ -38,7 +38,7 @@ extern void StarItem_Tick(struct ItemObject *);
 extern void TaruItem_Dispatch_25(struct ItemObject *);
 extern void TornadoItem_HoldTick(struct ItemObject *);
 extern void TornadoLaunch_Tick(struct ItemObject *);
-extern void ItemObject_NullTick(struct ItemObject *);
+#include "game/ItemAlias.h"
 extern void Item_Tick_KinokoNoKona(struct ItemObject *);
 extern void Item_Tick_SealMissile(struct ItemObject *);
 extern void Item_Tick_KartPart(struct ItemObject *);

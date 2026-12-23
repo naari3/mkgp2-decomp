@@ -204,7 +204,7 @@ static inline void DrawEffect_ItemHitOriented_Spawn_ByValue(Vec pos, Vec vel, in
 #define DrawEffect_ItemHitOriented_Spawn DrawEffect_ItemHitOriented_Spawn_ByValue
 #endif
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern int ItemAlias_HitRemapLookup(int itemId);
+#include "game/ItemAlias.h"
 extern int ItemCollision_Check(ItemObject *self);
 #ifdef __MWERKS__
 extern void Item_ComputeYawRelativeApproach(float *vel, void *target, Vec pos, Vec curVel);

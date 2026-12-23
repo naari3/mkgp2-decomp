@@ -1186,7 +1186,7 @@ typedef struct {
 } PulseTable;
 
 extern CameraView g_drawEffectCamera;
-extern void ItemObject_NullTick(ItemObject *self);
+#include "game/ItemAlias.h"
 extern void SpriteSlot_SetTranslateDxDy(void *slot, float dx, float dy);
 extern void CoinJumpFx_SpawnSlots(unsigned char *self);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
@@ -1637,7 +1637,6 @@ extern const char lbl_8032E618[];
 extern void SpriteSlot_SetJointScaleByName(void *slot, const char *name, float x, float y, float z);
 extern void DrawEffect_Cb_KartShadow_TwoSlot(unsigned char *self);
 extern int ItemCollision_Check(ItemObject *self);
-extern short ItemAlias_HitRemapLookup(unsigned int itemId);
 extern void ItemHit_Dispatch(ItemObject *self, int a, Vec *pos, int b);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif

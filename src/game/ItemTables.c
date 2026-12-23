@@ -69,7 +69,6 @@ unsigned char ItemUnlock_Contains(int id)
 #include "game/types/ItemDescriptor.h"
 #include "game/BootDispatcher.h"
 
-extern int ItemAlias_DestToSource(int destId, unsigned char *foundOut);
 extern unsigned int g_itemIdToIndexTable[0x148];
 extern struct ItemDescriptor g_itemDescriptors[];
 /* Two entry points to ItemRes_LookupDatPathByKey: the item resource .dat
