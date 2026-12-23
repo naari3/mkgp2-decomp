@@ -687,7 +687,7 @@ int clCGameMR::Update()
         ChallengeGoalCamera_Update(self->goalCamera, self->scene, KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car)));
     }
     Fog_UpdateFromCourseScene3D();
-    LakituStart_UpdateCountdown(self->lakitu);
+    self->lakitu->UpdateCountdown();
     self->environment->UpdateAndCullZones_Timed();
 
     mtx = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car));

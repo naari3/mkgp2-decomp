@@ -565,7 +565,7 @@ int clCGameDK::Update()
         NkGetRender(this)->itemResult = -1;
     }
     Fog_UpdateFromCourseScene3D();
-    LakituStart_UpdateCountdown(lakitu);
+    lakitu->UpdateCountdown();
     this->input->UpdateAndCullZones_Timed();
     water->Update();
 

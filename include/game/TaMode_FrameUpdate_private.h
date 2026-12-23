@@ -67,7 +67,6 @@ void CoinJumpFlasher_Toggle(void *car);
 int GetDisplayBufferIndex(void);
 void KartItem_UpdateShadowBillboardAndViewport(void *car, void *scene, int flag);
 void PathManager_UpdateAll(void *path);
-unsigned char LakituStart_UpdateCountdown(void *lakitu);
 void Jyugemu_Flag_Tick(void *flag);
 void Jyugemu_ReverseFlag_Tick(void *flag);
 void LapBannerScene_UpdateAndDriveAnim(void *banner);

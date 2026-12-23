@@ -814,7 +814,7 @@ int clCGameRB::Update()
     this->rival->Update();
     Fog_UpdateFromCourseScene3D();
     PathManager_UpdateAll(participants);
-    LakituStart_UpdateCountdown(lakitu);
+    lakitu->UpdateCountdown();
     environment->UpdateAndCullZones_Timed();
     CObj_GetEyePosition(scene, g_rivalRunCamEye);
     CObj_GetInterest(scene, g_rivalRunCamInterest);

@@ -478,6 +478,7 @@ clItemBoxResponder_GetBoundPosVec3	GetBoundPosVec3__18clItemBoxResponderFv
 clItemBoxResponder_IsCmdSlotFree	IsCmdSlotFree__18clItemBoxResponderFv
 BananaField_CheckCollision	CheckCollision__11BananaFieldFPA4_fP4Vec3
 BananaField_Render	Render__11BananaFieldFv
+LakituStart_UpdateCountdown	UpdateCountdown__11LakituStartFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)

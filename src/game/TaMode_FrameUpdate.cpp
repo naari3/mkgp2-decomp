@@ -636,7 +636,7 @@ int clGameTimeAttack::Update()
     } else KartItem_UpdateShadowBillboardAndViewport(tafu::g_carObjects[0], scene, 0);
     Fog_UpdateFromCourseScene3D();
     PathManager_UpdateAll(tafu::g_taPathManager);
-    LakituStart_UpdateCountdown(lakitu);
+    lakitu->UpdateCountdown();
     Jyugemu_Flag_Tick(jyugemuFlag);
     Jyugemu_ReverseFlag_Tick(jyugemuReverse);
     LapBannerScene_UpdateAndDriveAnim(lapBanner);

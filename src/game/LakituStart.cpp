@@ -58,12 +58,12 @@ static inline void HideCountdown(LakituStart *self) {
         JObj_Hide(self->model, ResolveJointByName(self->model, g_lakituCountdownJointNames[i]), 0x10);
 }
 struct SyncFlags { BITFIELDS2(unsigned char countdown:5, unsigned char flags:3) };
-extern "C" int LakituStart_UpdateCountdown(LakituStart *self) {
-    if (!self->model) return 0;
-    if (self->frame >= g_lakituStartEndFrame) return 0;
-    if (self->holdFrames > 0) {
-        int hold = self->holdFrames;
-        self->holdFrames = hold - 1;
+unsigned char LakituStart::UpdateCountdown() {
+    if (!this->model) return 0;
+    if (this->frame >= g_lakituStartEndFrame) return 0;
+    if (this->holdFrames > 0) {
+        int hold = this->holdFrames;
+        this->holdFrames = hold - 1;
         if (hold > 0) return 1;
     }
     g_lakituDropStarted = 1;
@@ -76,80 +76,80 @@ extern "C" int LakituStart_UpdateCountdown(LakituStart *self) {
         Vec3_Subtract(&at, &eye, &dir);
         dir.y = 0.0f;
         Vec3_Normalize(&dir, &dir);
-        offset.x = g_lakituStartOffsetX + self->x;
-        offset.z = g_lakituStartOffsetZ + self->z;
+        offset.x = g_lakituStartOffsetX + this->x;
+        offset.z = g_lakituStartOffsetZ + this->z;
         const float dy = dir.y;
         const float dx = dir.x;
         float height;
-        height = g_lakituStartOffsetY + self->y;
+        height = g_lakituStartOffsetY + this->y;
         result.x = dx * offset.z + (-dir.z * offset.x + eye.x);
-        HSD_JObjSetTranslateX(Archive_GetRootJObj(self->model), result.x);
+        HSD_JObjSetTranslateX(Archive_GetRootJObj(this->model), result.x);
         result.y = height + (dir.y * offset.z + (dy * offset.x + eye.y));
-        HSD_JObjSetTranslateY(Archive_GetRootJObj(self->model), result.y);
+        HSD_JObjSetTranslateY(Archive_GetRootJObj(this->model), result.y);
         result.z = dir.z * offset.z + (dx * offset.x + eye.z);
-        HSD_JObjSetTranslateZ(Archive_GetRootJObj(self->model), result.z);
+        HSD_JObjSetTranslateZ(Archive_GetRootJObj(this->model), result.z);
         Vec3f rotation;
         rotation.y = g_lakituStartYawOffset + (float)atan2(dir.x, dir.z);
-        HSD_JObjSetRotationY(Archive_GetRootJObj(self->model), rotation.y);
+        HSD_JObjSetRotationY(Archive_GetRootJObj(this->model), rotation.y);
     }
-    self->frame = self->model->GetAnimFrame();
-    if (0.0f == self->released && self->frame >= g_lakituStartReleaseFrame) {
-        self->released = 1.0f;
+    this->frame = this->model->GetAnimFrame();
+    if (0.0f == this->released && this->frame >= g_lakituStartReleaseFrame) {
+        this->released = 1.0f;
         SetRaceStartFlag(1);
         if (SyncSlot_GetHostSend()) {
             ((SyncFlags *)SyncSlot_GetHostSend())->countdown = 3;
         } else WeatherSystem_StartRace();
     }
-    if (self->frame < 120.0f) {
-        if (self->phase < 1) {
-            self->phase = 1;
-            HideCountdown(self);
+    if (this->frame < 120.0f) {
+        if (this->phase < 1) {
+            this->phase = 1;
+            HideCountdown(this);
         }
     }
-    else if (self->frame < 180.0f) {
-        if (self->phase < 2) {
-            self->phase = 2;
-            HideCountdown(self);
+    else if (this->frame < 180.0f) {
+        if (this->phase < 2) {
+            this->phase = 2;
+            HideCountdown(this);
             g_countdownPhase = 3;
-            JObj_Show(self->model, ResolveJointByName(self->model, g_lakituCountdownJointNames[0]), 0x10);
+            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[0]), 0x10);
             SoundMgr_PlaySE(69);
         }
     }
-    else if (self->frame < 240.0f) {
-        if (self->phase < 3) {
-            self->phase = 3;
-            HideCountdown(self);
+    else if (this->frame < 240.0f) {
+        if (this->phase < 3) {
+            this->phase = 3;
+            HideCountdown(this);
             g_countdownPhase = 2;
-            JObj_Show(self->model, ResolveJointByName(self->model, g_lakituCountdownJointNames[0]), 0x10);
-            JObj_Show(self->model, ResolveJointByName(self->model, g_lakituCountdownJointNames[1]), 0x10);
+            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[0]), 0x10);
+            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[1]), 0x10);
             SoundMgr_PlaySE(69);
         }
     }
-    else if (self->frame < 300.0f) {
-        if (self->phase < 4) {
-            self->phase = 4;
-            HideCountdown(self);
+    else if (this->frame < 300.0f) {
+        if (this->phase < 4) {
+            this->phase = 4;
+            HideCountdown(this);
             g_countdownPhase = 1;
-            JObj_Show(self->model, ResolveJointByName(self->model, g_lakituCountdownJointNames[0]), 0x10);
-            JObj_Show(self->model, ResolveJointByName(self->model, g_lakituCountdownJointNames[1]), 0x10);
-            JObj_Show(self->model, ResolveJointByName(self->model, g_lakituCountdownJointNames[2]), 0x10);
+            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[0]), 0x10);
+            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[1]), 0x10);
+            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[2]), 0x10);
             SoundMgr_PlaySE(69);
         }
     }
     else if (true) {
-        if (self->phase < 6) {
-            self->phase = 6;
-            HideCountdown(self);
+        if (this->phase < 6) {
+            this->phase = 6;
+            HideCountdown(this);
             g_countdownPhase = 0;
-            JObj_Show(self->model, ResolveJointByName(self->model, g_lakituCountdownJointNames[3]), 0x10);
-            JObj_Show(self->model, ResolveJointByName(self->model, g_lakituCountdownJointNames[4]), 0x10);
-            JObj_Show(self->model, ResolveJointByName(self->model, g_lakituCountdownJointNames[5]), 0x10);
+            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[3]), 0x10);
+            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[4]), 0x10);
+            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[5]), 0x10);
             SoundMgr_PlaySE(70);
         }
     }
-    clNormal3D_Exec(self->model);
-    Object_DriveAnimMatrix(self->model);
-    if (self->frame >= g_lakituStartEndFrame) g_lakituStartAnimDone = 1;
+    clNormal3D_Exec(this->model);
+    Object_DriveAnimMatrix(this->model);
+    if (this->frame >= g_lakituStartEndFrame) g_lakituStartAnimDone = 1;
     return 1;
 }
 

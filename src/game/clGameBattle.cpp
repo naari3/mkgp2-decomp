@@ -698,7 +698,6 @@ unsigned char JObj_IsForwardDotBelowThreshold(void *render, VsVec *a, VsVec *b);
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
 int GetDisplayBufferIndex(void);
 void PathManager_UpdateAll(void *path);
-unsigned char LakituStart_UpdateCountdown(void *lakitu);
 void __dt__11LakituStartFv(void *lakitu, int flag);
 #include "game/JyugemuFlag.h"
 void Jyugemu_ReverseFlag_Tick(void *flag);
@@ -1118,7 +1117,7 @@ int clGameBattle::Update()
     }
     Fog_UpdateFromCourseScene3D();
     PathManager_UpdateAll(g_vsPathManager);
-    if (lakitu != 0 && !LakituStart_UpdateCountdown(lakitu)) {
+    if (lakitu != 0 && !lakitu->UpdateCountdown()) {
         /* the destructor is called directly with the delete flag: a
          * delete-expression would test lakitu for null a second time */
         __dt__11LakituStartFv(lakitu, 1);
