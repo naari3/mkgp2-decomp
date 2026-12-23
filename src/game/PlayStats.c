@@ -125,31 +125,31 @@ void PlayStats_AccumulateFinishByRank(void) {
     if (rank == 1) {
         PLAYSTATS_INC6(nonCardPlays);
     }
-    if (g_characterId == 0) {
+    if (g_characterId == CHARA_MARIO) {
         PLAYSTATS_INC6(charPlays[0][rank]);
-    } else if (g_characterId == 1) {
+    } else if (g_characterId == CHARA_LUIGI) {
         PLAYSTATS_INC6(charPlays[1][rank]);
-    } else if (g_characterId == 3) {
+    } else if (g_characterId == CHARA_PEACH) {
         PLAYSTATS_INC6(charPlays[2][rank]);
-    } else if (g_characterId == 4) {
+    } else if (g_characterId == CHARA_BOWSER) {
         PLAYSTATS_INC6(charPlays[3][rank]);
-    } else if (g_characterId == 5) {
+    } else if (g_characterId == CHARA_TOAD) {
         PLAYSTATS_INC6(charPlays[4][rank]);
-    } else if (g_characterId == 2) {
+    } else if (g_characterId == CHARA_WARIO) {
         PLAYSTATS_INC6(charPlays[5][rank]);
-    } else if (g_characterId == 6) {
+    } else if (g_characterId == CHARA_DK) {
         PLAYSTATS_INC6(charPlays[6][rank]);
-    } else if (g_characterId == 7) {
+    } else if (g_characterId == CHARA_YOSHI) {
         PLAYSTATS_INC6(charPlays[7][rank]);
-    } else if (g_characterId == 8) {
+    } else if (g_characterId == CHARA_PACMAN) {
         PLAYSTATS_INC6(charPlays[8][rank]);
-    } else if (g_characterId == 9) {
+    } else if (g_characterId == CHARA_MSPACMAN) {
         PLAYSTATS_INC6(charPlays[9][rank]);
-    } else if (g_characterId == 10) {
+    } else if (g_characterId == CHARA_BLINKY) {
         PLAYSTATS_INC6(charPlays[10][rank]);
-    } else if (g_characterId == 12) {
+    } else if (g_characterId == CHARA_MAMETCH) {
         PLAYSTATS_INC6(charPlays[11][rank]);
-    } else if (g_characterId == 11) {
+    } else if (g_characterId == CHARA_WALUIGI) {
         PLAYSTATS_INC6(charPlays[12][rank]);
     }
 }

@@ -846,7 +846,7 @@ static inline float ItemStarAura_GetPitch(KartDriver *driver)
         return 1.0f;
     }
     pitch = 0.0f;
-    if (driver->chara == 11) {
+    if (driver->chara == CHARA_WALUIGI) {
         pitch = (-35.0f);
     }
     return pitch;

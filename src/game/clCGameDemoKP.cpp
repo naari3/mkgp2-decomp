@@ -11,6 +11,7 @@
 #define DEMO_SCENE_INLINE_DTOR
 #include "game/miyazakishare/DListUtil.h"
 #include "game/DemoVfx.h"
+#include "game/GameIds.h"
 #include "game/clsound/ClSound.h"
 #include "game/ChallengeDemoPrivate.h"
 #include "game/types/clCGameDemo.h"
@@ -175,7 +176,7 @@ clCGameDemoKP::clCGameDemoKP() {
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
     anchor = ResolveJointByName(normal, g_demoKPPlayerJointName);
-    if (g_characterId == 4) {
+    if (g_characterId == CHARA_BOWSER) {
         extra = new clNormal3D("boss_meka_koopa.dat", 0);
         joint = ResolveJointByName(extra, "challenge_meka_koopa_effect_set_joint");
     } else {

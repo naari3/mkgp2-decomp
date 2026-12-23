@@ -43,4 +43,24 @@ enum CupId {
     CUP_DN_CHALLENGE = 16
 };
 
+/* Character ids (g_characterId, KartDriver::chara, ...), in the order of the
+ * card-create debug page's name table ("MARIO" .. "MAMETCH") and of the
+ * driver model names (mario, luigi, wario, peach, koopa, kinopio, donkey,
+ * yoshi, pacman, mspacman, monster, waluigi, mametch). */
+enum CharacterId {
+    CHARA_MARIO = 0,
+    CHARA_LUIGI = 1,
+    CHARA_WARIO = 2,
+    CHARA_PEACH = 3,
+    CHARA_BOWSER = 4,
+    CHARA_TOAD = 5,
+    CHARA_DK = 6,
+    CHARA_YOSHI = 7,
+    CHARA_PACMAN = 8,
+    CHARA_MSPACMAN = 9,
+    CHARA_BLINKY = 10,
+    CHARA_WALUIGI = 11,
+    CHARA_MAMETCH = 12
+};
+
 #endif

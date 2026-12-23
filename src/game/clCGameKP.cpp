@@ -1,5 +1,6 @@
 #include "game/DemoVfx.h"
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/GameIds.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/Rumble.h"
 #include "game/DebrisBurst.h"
@@ -987,7 +988,7 @@ inline BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC
     this->waitMin = waitMin;
     this->waitMax = waitMax;
     fireball = new KoopaFireball("koopa_fire.dat");
-    if (g_characterId == 4) {
+    if (g_characterId == CHARA_BOWSER) {
         anims[0] = new clNormal3D("boss_meka_koopa_tamb.dat", 0);
         anims[1] = new clNormal3D("boss_meka_koopa_frame.dat", 0);
         anims[2] = new clNormal3D("boss_meka_koopa_damage_l.dat", 0);
@@ -1028,7 +1029,7 @@ inline DefeatDemo::DefeatDemo() { /* 0x801303E4 size:0x2A8 */
     wheelAngleA = 0.0f;
     wheelAngleB = 0.0f;
     flash = 0;
-    if (g_characterId == 4) {
+    if (g_characterId == CHARA_BOWSER) {
         body = new clNormal3D("challenge_demo_KP_end.dat", 0);
         hand = new clNormal3D("boss_meka_koopa_end.dat", 0);
     } else {
@@ -1419,7 +1420,7 @@ extern "C" inline void DefeatDemo_Update(DefeatDemo *self) { /* 0x8012E69C size:
             self->frame = 269.0f;
         }
     }
-    if (self->frame == 180.0f && g_characterId != 4) {
+    if (self->frame == 180.0f && g_characterId != CHARA_BOWSER) {
         SoundMgr_Play(0x13B);
     }
     CoinScene3D_SetAnimFrame(self->scene, self->frame);

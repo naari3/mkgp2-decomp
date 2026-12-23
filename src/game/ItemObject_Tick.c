@@ -1,5 +1,6 @@
 /* ---- ItemObject_Tick.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/types/HornWork.h"
 #include "game/types/Vec.h"
@@ -1818,7 +1819,7 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
         self->scale = self->scale * (1.0f + sinf(3.141592f * w->grow));
     }
     Vec3_Lerp_ByValue(&lp, g_shellPoses[self->variant].far, g_shellPoses[self->variant].near, sinf(3.141592f * w->grow));
-    if (w->driver->chara == 0xC && self->kind == 8) {
+    if (w->driver->chara == CHARA_MAMETCH && self->kind == 8) {
         Vec3_Lerp_ByValue(&lp, g_shellLerpEnds[1], g_shellLerpEnds[0], sinf(3.141592f * w->grow));
     }
     rot.x = 0.017453289f * g_shellPoses[self->variant].rot.x;
