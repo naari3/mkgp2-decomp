@@ -17,7 +17,7 @@ struct PlayCamera;
 struct KartEffectFadeTransit;
 struct EffectSteering;
 struct SpeedInitOwner;
-struct WarpAutoRun;
+struct clWarpAutoRun;
 struct CollisionObject;
 struct ItemStateBlock;
 struct ItemEffectTable;
@@ -44,7 +44,7 @@ struct CarObject {
     /* 0x048 */ struct SpeedInitOwner *speed;
     /* 0x04C */ struct ItemEffectTable *effectTable;
     /* 0x050 */ struct ItemSecondaryLane *secondary;
-    /* 0x054 */ struct WarpAutoRun *autoRun;
+    /* 0x054 */ struct clWarpAutoRun *autoRun;
     /* 0x058 */ struct CollisionObject *probe58;
     /* 0x05C */ struct CollisionObject *probe5c;
     /* 0x060 */ float worldMatrix[12];  /* KartMovement::orientation transposed to 4x3 */

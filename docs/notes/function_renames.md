@@ -993,3 +993,12 @@ Offset- or number-style names left alone, and why:
   (clEnemyThink.cpp and ThinkBoxCreate.cpp hold an AIOwn<SteerMgr>;
   `__dt__19AIOwn<10AISteering>Fv` is `__dt__16AIOwn<8SteerMgr>Fv`). The
   postures' IsBlocking/IsDone return unsigned char.
+- 12-23, lane 1: WarpAutoRun is clWarpAutoRun (the unit's message "error
+  clWarpAutoRun::getParam"), in include/game/types/WarpAutoRun.h. Members:
+  WarpAutoRun_GetParam -> getParam__13clWarpAutoRunFPfPfPfPf,
+  WarpAutoRun_OnEnter -> OnEnter__13clWarpAutoRunFfffffff,
+  WarpAutoRun_HasZone -> HasZone__13clWarpAutoRunFv (returns unsigned char),
+  DashZone_ProcessAutoRun -> ProcessAutoRun__13clWarpAutoRunFffff,
+  WarpZone_CheckEntry -> CheckEntry__13clWarpAutoRunFfff; ctor/dtor
+  __ct__13clWarpAutoRunFb / __dt__13clWarpAutoRunFv, and
+  __dt__22AIOwn<13clWarpAutoRun>Fv in car.cpp.
