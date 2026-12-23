@@ -8665,3 +8665,50 @@ Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
 - car.cpp PerFrameStep v_vb: `PfsVecSet(&v_nb, v_vb.x, v_vb.y, v_vb.z)`
   and `v_nb = v_vb;` are 14 lines off; member stores, or locals read x,y,z
   or z,y,x, are 12 off: only x and z of the copy swap f4 and f6.
+
+## car.cpp under -sym on (12-23 night, lane 1)
+
+car.cpp's text order needs no table any more (113 entries gone). What did it:
+
+- The target's extab is in generation order, and read next to the text
+  order it shows the file layout: under `-sym on` every file that functions
+  are generated from gets its own .text, in the order its first function
+  (including weak copies the linker drops) was generated, and inside one
+  .text the functions are in generation order. A function whose extab entry
+  sits early but whose code comes after the unit's own functions is in
+  another file. For car.cpp: RunCollisionSweep's entry follows MainUpdate's,
+  ~clCollPlayer's follows ~clCarObject's, but both are coded behind
+  CarObject_GetWallPoint; so they are a file of their own
+  (src/game/car_clCollPlayer.inc), and so are Quat_Dtor (CmuQuat's
+  destructor, include/game/types/CmuQuat.h), the teSingleton destructor
+  (include/game/types/teSingletonCarList.h) and
+  KartMovement_UpdateBoostVisualBlend (src/game/car_BoostVisualBlend.inc).
+- The section order then follows: car.cpp, car_clCollPlayer.inc, <vector>
+  (std::vector<bool>; the `this -= 12` thunks, generated at the end of the
+  unit, land in the .text that is current then), CmuQuat.h, <list> (created
+  early by a dropped __list_deleter destructor), teSingletonCarList.h,
+  AIOwn.h, car_BoostVisualBlend.inc.
+- In the target RunCollisionSweep, Bitset_Dtor, TickLanes, TickStatus and
+  Quat_Dtor are generated right after MainUpdate in that order: last-in
+  first-out of the inline functions MainUpdate referenced. So in the original
+  RunCollisionSweep is an inline function that was not expanded, and
+  ItemEffectTable's TickLanes/TickStatus (and probably the other functions
+  whose entries jump: ItemSecondaryLane::Handle, the ItemEffectTable and
+  ItemStateBlock members, the OnApply functions) are inline member functions
+  in headers. Here that clashes with CmuMainBody's `always_inline`: under it
+  every inline function is expanded (CInline.c: `if (copts.alwaysinline)
+  return TRUE`), and an inline RunCollisionSweep in reach makes CmuMainBody's
+  estimate 515 > 512, so MainUpdate stops expanding it. RunCollisionSweep is
+  therefore an ordinary function included before MainUpdate, which gives the
+  same sections; only its extab entry comes before MainUpdate's (the extab
+  order stays declared).
+- Quat_Dtor needs its compiler extab entry: a pending inline destructor is
+  generated when the next definition starts, with the exceptions state in
+  force there. MainUpdate keeps its hand-written table with `#pragma
+  exceptions off` inside its body and `reset` after it.
+- The @N keys moved: `at_label_remap.py snapshot` on the old tree, then
+  `apply --write` (139 keys; it edits the json as text).
+- tools/reorder_text.py moves functions inside one .text only, so it cannot
+  be combined with `-sym on`; its docstring's example (clEnemyHitPosture,
+  inline copies coded after the deque members but generated before them) is
+  the same pattern and worth the same reading.
