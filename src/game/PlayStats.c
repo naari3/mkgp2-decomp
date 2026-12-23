@@ -443,8 +443,7 @@ void PlayStats_AddTotalPlaySeconds(unsigned int seconds)
 
 
 int DailyClock_GetCurrentSeconds(void *clock);
-void OperationClock_Commit(void);
-void Backup_PublishShadowCopy_Inline(void);
+#include "game/Backup.h"
 void PlayStats_AccumulateFinishByRank(void);
 
 typedef struct PlayStatsPair {

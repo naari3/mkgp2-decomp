@@ -332,7 +332,7 @@ unsigned char TaTitle_CheckAllCoursesRecorded(void);
 extern long long OSGetTime(void);
 extern void OSTicksToCalendarTime(long long t, OSCalendarTime *td);
 extern void MemoryManager_TimedFree(void *p);
-extern void *TaRecord_GetEntry_Indexed(int a, int b, int c, int d, int e);
+#include "game/Backup.h"
 extern int wcscmp(const void *a, const void *b);
 
 void RankLog_InitStartRace(void *self);

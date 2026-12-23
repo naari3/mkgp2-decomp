@@ -1848,7 +1848,7 @@ extern u8 g_isCommHost;
 extern int g_gameMode;
 long long OSGetTime(void);
 u8 TCPListen_Poll(TCPListenState *, u8);
-u32 PcbIdToIp_GetCached(int);
+#include "game/Backup.h"
 void TCPConn_Close(TCPConn *);
 void TCPConn_Init(TCPConn *, int, int, u32);
 int PcbListener_TakeAcceptedSocket(TCPListenState *);

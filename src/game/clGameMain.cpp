@@ -32,7 +32,7 @@ extern void CardRegister_Session_Tick(void);
 extern void RankLog_UpdatePerFrame(void *);
 extern void *g_rankLog;
 extern int g_objCollChecker;
-extern void Backup_PublishShadowCopy_Inline(void);
+#include "game/Backup.h"
 extern void ZoneTable_Destroy(void);
 extern void HSD_FObjForceLinearInterp(int);
 extern PlayerData g_playerData;

@@ -25,7 +25,7 @@ InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 void JvsInput_SetSteeringCalibration(int value);
 void JvsInput_SetAccelCalibration(int value);
 void JvsInput_SetBrakeCalibration(int value);
-void Backup_PublishShadowCopy_Inline(void);
+#include "game/Backup.h"
 
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
