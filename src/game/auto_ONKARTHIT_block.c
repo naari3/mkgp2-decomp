@@ -131,28 +131,28 @@ static inline void *rank_log(void) {
     return log;
 }
 
-int ItemUse_Gateway(clCarObject *kart, int item, float distance) {
+int clCarObject::UseItem(int item, float distance) { /* ItemUse_Gateway */
     int effect;
     unsigned char strong;
     unsigned char close;
     void *log;
 
-    if (WarpAutoRun_HasZone(kart->autoRun.get()) == 1) {
+    if (WarpAutoRun_HasZone(this->autoRun.get()) == 1) {
         return 0;
     }
-    if (has_flag(kart->driver->itemBus, 0x40000000) == 1) {
+    if (has_flag(this->driver->itemBus, 0x40000000) == 1) {
         return 0;
     }
-    if (ItemStateGuard_IsActive(kart->stateBlock->guard.get()) == 1) {
+    if (ItemStateGuard_IsActive(this->stateBlock->guard.get()) == 1) {
         return 0;
     }
     if (item == 0x7D) {
         item = 0x17;
     }
-    if (!KartMovement_CanReceiveItem(kart->driver.get(), 1)) {
+    if (!KartMovement_CanReceiveItem(this->driver.get(), 1)) {
         return 0;
     }
-    effect = (kart->secondary.get())->Handle(item);
+    effect = (this->secondary.get())->Handle(item);
     if (effect == 1) {
         return 0;
     }
@@ -164,12 +164,12 @@ int ItemUse_Gateway(clCarObject *kart, int item, float distance) {
     if (distance < 0.1f) {
         close = 1;
     }
-    if (!RenderObj_UseItem(kart->driver.get(), strong, close)) {
+    if (!RenderObj_UseItem(this->driver.get(), strong, close)) {
         return 0;
     }
     log = rank_log();
     if (log != 0 && item < 0x115) {
-        RankLog_OnPlayerVictory(log, kart->kartSlot, (signed char)ItemClass_GetCategory(item));
+        RankLog_OnPlayerVictory(log, this->kartSlot, (signed char)ItemClass_GetCategory(item));
     }
     return 1;
 }

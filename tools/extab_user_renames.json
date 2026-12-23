@@ -1542,6 +1542,7 @@
     "SetPosition__11clCarObjectFPv": "CarObject_SetPosition",
     "SetMatrix__11clCarObjectCFPf": "CarObject_SetMatrix",
     "SetRotation__11clCarObjectCFPf": "CarObject_SetRotation",
+    "UseItem__11clCarObjectFif": "ItemUse_Gateway",
     "TryStartByCategory__14ItemStateBlockFiPv": "ItemEffect_TryStartByCategory",
     "Explosion__14ItemStateBlockFiPCv": "ItemEffect_Explosion",
     "Trap__14ItemStateBlockFiPv": "ItemEffect_Trap",

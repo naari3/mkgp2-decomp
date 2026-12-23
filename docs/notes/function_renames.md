@@ -803,3 +803,4 @@ Offset- or number-style names left alone, and why:
   Then ItemStateBlock::TryStartByCategory, ::Explosion, ::Trap and
   ::Projectile (ItemEffect_*; their hand extabindex entries name the
   mangled symbols through extern "C" declarations).
+  And clCarObject::UseItem (ItemUse_Gateway; ItemSelect.cpp calls the C name).
