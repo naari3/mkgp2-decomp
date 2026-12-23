@@ -27,7 +27,7 @@ struct KartDriver {
     /* 0x020 */ struct clNormal3D *ponytail;  /* Peach only: sPeachPonytailModel */
     /* 0x024 */ struct clNormal3D *parts[49];  /* also: slots */
     /* 0x0E8 */ struct HSD_JObj *wheel[4];  /* also: tires */
-    /* 0x0F8 */ void *ground[4];
+    /* 0x0F8 */ struct HSD_JObj *ground[4];
     /* 0x108 */ struct HSD_JObj *barJoint;  /* Mametchi kart bar joint (modes 2/3) */
     /* 0x10C */ struct HSD_JObj *engine;
     /* 0x110 */ struct HSD_JObj *body;

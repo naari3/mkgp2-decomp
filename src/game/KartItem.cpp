@@ -1701,16 +1701,16 @@ float (*KartDriver_GetJointByIdx_p8(KartDriver *driver, int idx))[4] {
         return JointMatrix_p8(driver->wheel[3]);
     }
     if (idx == 4) {
-        return JointMatrix_p8((HSD_JObj *)driver->ground[0]);
+        return JointMatrix_p8(driver->ground[0]);
     }
     if (idx == 5) {
-        return JointMatrix_p8((HSD_JObj *)driver->ground[1]);
+        return JointMatrix_p8(driver->ground[1]);
     }
     if (idx == 6) {
-        return JointMatrix_p8((HSD_JObj *)driver->ground[2]);
+        return JointMatrix_p8(driver->ground[2]);
     }
     if (idx == 7) {
-        return JointMatrix_p8((HSD_JObj *)driver->ground[3]);
+        return JointMatrix_p8(driver->ground[3]);
     }
     if (idx == 8) {
         return JointMatrix_p8(driver->engine);
