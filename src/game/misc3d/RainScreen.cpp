@@ -24,6 +24,8 @@ static inline void SetHidden(void *dobj, int hidden) {
     }
 }
 
+/* fakematch (pragma): opt_propagation off only around this function; the target
+ * does not come out without it. natural: the same code without the pragma. */
 #pragma opt_propagation off
 /* RainScreen_Draw: draws the visible rain overlay at its place and size. */
 void RainScreen_Draw(RainScreen *self) {

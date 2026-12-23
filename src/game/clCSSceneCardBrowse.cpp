@@ -714,6 +714,8 @@ extern "C" void CardBrowse_DrawVersusData(clCSSceneCardBrowse *self, int layer, 
     }
 }
 
+/* fakematch (pragma): opt_loop_invariants off only around this function; the target
+ * does not come out without it. natural: the same code without the pragma. */
 #pragma push
 #pragma opt_loop_invariants off
 extern "C" void CardBrowse_DrawTimeAttackData(clCSSceneCardBrowse *self, int layer, float x, float y, float alpha)

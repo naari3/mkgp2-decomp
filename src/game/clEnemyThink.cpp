@@ -709,6 +709,8 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
 }
 
 /* 0x801E66B4: pushed by another kart */
+/* fakematch (pragma): opt_common_subs off only around this function; the target
+ * does not come out without it. natural: the same code without the pragma. */
 #pragma opt_common_subs off
 unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
     KartDriver *other = otherKart;

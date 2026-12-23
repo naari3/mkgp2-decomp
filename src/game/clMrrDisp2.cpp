@@ -330,6 +330,8 @@ extern "C" void ItemPanel_DrawCaution(clMrrFace *owner, float x, float y, float 
     }
 }
 
+/* fakematch (pragma): opt_lifetimes off only around this function; the target
+ * does not come out without it. natural: the same code without the pragma. */
 #pragma push
 #pragma opt_lifetimes off
 extern "C" void ItemPanel_Draw(clMrrFace *self) {

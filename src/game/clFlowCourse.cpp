@@ -382,6 +382,8 @@ static inline int FadeOutAlpha(int timer) {
 extern "C" int FlowCourse_GetCup(int i) { return FlowCourseCup(i); }
 
 /* Fakematch: leave duplicate sprite arguments to backend load elimination. */
+/* fakematch (pragma): opt_common_subs off only around this function; the target
+ * does not come out without it. natural: the same code without the pragma. */
 #pragma push
 #pragma opt_common_subs off
 clFlowCourse::clFlowCourse() {
@@ -454,6 +456,8 @@ clFlowCourse::clFlowCourse() {
 }
 
 #pragma pop
+/* fakematch (pragma): opt_propagation off only around this function; the target
+ * does not come out without it. natural: the same code without the pragma. */
 #pragma push
 #pragma opt_propagation off
 clFlowCourse::~clFlowCourse() {
@@ -535,6 +539,8 @@ static inline void UpdateRemoteIcons(clFlowCourse *self, float &pageX) {
 }
 #include "game/clFlowCourseBanner.h"
 namespace course_update {
+/* fakematch (pragma): opt_propagation off only around this function; the target
+ * does not come out without it. natural: the same code without the pragma. */
 #pragma push
 #pragma opt_propagation off
 extern "C" int clFlowCourse_Update(clFlowCourse *self) {

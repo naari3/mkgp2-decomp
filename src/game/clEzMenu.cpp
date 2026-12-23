@@ -192,6 +192,8 @@ void clEzMenu::TickFinish() {
 }
 
 /* The target indexes sprites[i] without strength reduction in this function. */
+/* fakematch (pragma): opt_strength_reduction off only around this function; the target
+ * does not come out without it. natural: the same code without the pragma. */
 #pragma opt_strength_reduction off
 void clEzMenu::TickLevelFadeOut() {
     clEzMenu *self = this;

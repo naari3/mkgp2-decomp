@@ -104,6 +104,8 @@ clCrsDisp::clCrsDisp(int unused, int layer_)
     others[7] = 0;
 }
 
+/* fakematch (pragma): opt_common_subs off only around this function; the target
+ * does not come out without it. natural: the same code without the pragma. */
 #pragma push
 #pragma opt_common_subs off
 clCrsDisp::~clCrsDisp() {

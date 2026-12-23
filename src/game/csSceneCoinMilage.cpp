@@ -923,6 +923,8 @@ void ItemWnd::Open() {
     }
     }
 }
+/* fakematch (pragma): opt_propagation off opt_lifetimes off only around this function; the target
+ * does not come out without it. natural: the same code without the pragma. */
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 void ItemWnd::ShowItem() {

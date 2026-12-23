@@ -852,6 +852,8 @@ void TripleBladeRing_Update(TripleBladeRing *self)
     }
 }
 
+/* fakematch (pragma): opt_common_subs off only around these two functions; the target
+ * does not come out without it. natural: the same code without the pragma. */
 #pragma opt_common_subs off
 /* ---- TripleBladeRing_SetWorldYaw.c ---- */
 /*
