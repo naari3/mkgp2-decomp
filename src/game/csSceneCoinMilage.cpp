@@ -1895,7 +1895,7 @@ void ItemWnd::Setup(int n, MilageItem *e) {
                 delete kart;
                 kart = 0;
             }
-            kart = new clCSModel((void *)ItemRes_LookupByKey_Thunk(itemId), 1);
+            kart = new clCSModel(ItemRes_LookupByKey_Thunk(itemId), 1);
             kart->SetScreenScale(0.0f, 1.0f);
             kart->SetScreenPos(200.0f, 262.0f);
             kart->SetPos(0.02f * pose->pos[0], 0.02f * pose->pos[1], 0.02f * pose->pos[2]);
