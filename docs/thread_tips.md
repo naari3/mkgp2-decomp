@@ -6019,3 +6019,35 @@ copies with guessed names. Method that kept every step byte-identical:
   switch the file's `Vec3` to `Vec` (ItemObject and DrawEffect use Vec).
 - Signedness is visible: ItemObject::hitSource is plain `char` because the
   item code compares it without `extsb`.
+
+## Declarations and unnamed data, lane 1 (12-23)
+
+- Owner headers: `tools/owner_header.py` (functions) and `tools/data_header.py`
+  (`extern` data) write a unit's header from its users' own declarations and
+  move the users onto it one unit at a time (`use HEADER FILE`; `--loose` lets
+  pointer parameters differ, `--any` drops every local copy and lets the build
+  decide). The include goes where the first local copy was, so a declaration
+  that sat after some code still comes before its users. Skip classes whose
+  functions are emitted right behind their first user: those were inline in
+  a header (ChoicePanel; see "Why a header function is generated behind its
+  user" above).
+- g_drawManager is `clDrawManager *` (include/game/types/clDrawManager.h).
+  The header's inline Insert holds a string literal, so units that include it
+  renumber their `@N`: run `tools/at_label_remap.py snapshot` before and
+  `apply --write` after (clCGameDK, clCGameKP).
+- g_raceCamera holds the clShadow every game mode creates and passes to
+  SetActiveCamera, but declaring it `struct clShadow *` in clGame.h changes
+  the register choice in clCGameMR (r23 -> r26 around AddBallToCamera): it
+  stays `void *` there, with the clShadow views in TaModeInitPrivate.h,
+  RaceScene_RenderPass.cpp and clGameBattle.cpp.
+- g_screenEffect is the teSingleton<clScreenEffect> of TransitionEffect.cpp;
+  its users see it as VObj/Deletable/void *. Giving them the class means
+  moving clScreenEffect and its TransitionOwner members into a header (not
+  done).
+- Unnamed data that code uses by name (restoration.py, 3,464 on 12-23): most
+  are `.sdata2` floats (about 1,000 outside autodata; literals once their pool
+  is written out) and `.rodata` strings kept named for pool order. Of the
+  rest, tables named after the files they point at: g_itemAnimRanges_<model>
+  (ItemModelTables.c) and g_zoneObjects_<first model> (CourseEnvironment).
+  The small `.bss`/`.sdata` ones left are mostly only ever reset, which says
+  nothing about what they hold.
