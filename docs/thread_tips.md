@@ -5877,7 +5877,10 @@ the same unit). Each same-unit hit was tried as a call to the real function.
 - Fix for one: include the real class's header in the user, replace the
   stand-in's name, delete the stand-in header and the keys, `trynat`, clean
   build. Done: ShowShellA/ShowShellB (TripleHolder/PairHolder), ShowAnim
-  (clCSAnim) in ItemShowcase.cpp.
+  (clCSAnim) in ItemShowcase.cpp; TweenI (clIntCounter), SpriteAnimParamBlock
+  (SpriteAnimHandle), BootCardManager (CardTaskManager), RankingDriver and
+  RankingDriverSlot (KartDriver, AIOwn<KartDriver>), ResultDriver
+  (KartDriver), DemoDriver pointers (KartDriver) by lane 2.
 - Open on 12-23 (unit: stand-in -> real): clEnemyRunInterface EnemyRunPath
   -> PathFollower; clEnemyThink AISteering -> SteerMgr, AIAux ->
   DriveBehavior, AIRun1/2 -> clEnemyRunType1/2; KartMovement CarElem ->
