@@ -2,6 +2,7 @@
  * one float pool. -inline deferred emits the functions in reverse source
  * order, so PreviewModel (the later addresses) comes first. */
 #include "game/types/c_region.h"
+#include "game/GameIds.h"
 C_REGION_BEGIN
 /* clCSModel and the eight preview layers (0x8013D4B0..0x8013DD38).
  * -inline deferred: the definitions are in reverse address order. The key
@@ -710,7 +711,7 @@ extern "C" void clCSKartModel_PlayWinAnim(clCSKartModel *p) {
     p->anim_state = 2;
     p->frame = 0.0f;
     p->end_frame = GetCharacterDataEntry(p->chara)->winAnimEnd;
-    if (p->chara == 3) {
+    if (p->chara == CHARA_PEACH) {
         HSD_JObjClearFlags(p->handPaJoint, 0x10);
         HSD_JObjSetFlags(p->handGooJoint, 0x10);
         HSD_JObjSetFlags(p->handFinJoint, 0x10);

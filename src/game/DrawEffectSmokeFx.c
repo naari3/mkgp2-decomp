@@ -944,8 +944,6 @@ void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *self, Vec *pos, float sc
     float k;
     float t;
     float sn;
-    float inv;
-    float m;
     int i;
 
     if (self != 0) {

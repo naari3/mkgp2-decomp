@@ -14,6 +14,7 @@
  */
 
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
@@ -340,22 +341,22 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         }
         self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
         switch (self->kind) {
-        case 0x47:
-            range = (g_ccClass == 0) ? 1.0f : 2.0f;
-            speedCap = (g_ccClass == 0) ? 17.0f : 22.0f;
+        case ITEM_DOKU_KINOKO:
+            range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
+            speedCap = (g_ccClass == CCCLASS_50) ? 17.0f : 22.0f;
             Item_AccelClampVelocity(self, speedCap, range);
             RaceVoice_OnItemMove(&self->position.x);
             break;
-        case 0x48:
+        case ITEM_GENKAKU_KINOKO:
             Item_HomingScanAndSteer(self, &self->rotation.y, 1);
-            range = (g_ccClass == 0) ? 1.0f : 2.0f;
-            speedCap = (g_ccClass == 0) ? 12.0f : 17.0f;
+            range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
+            speedCap = (g_ccClass == CCCLASS_50) ? 12.0f : 17.0f;
             Item_AccelClampVelocity(self, speedCap, range);
             break;
         case 0x49:
             Item_HomingScanAndSteer(self, &self->rotation.y, 1);
             speedCap = 1.0f / Vec3_HorizontalMagnitude(&self->velocity.x);
-            scaleF = speedCap * ((g_ccClass == 0) ? 30.0f : 40.0f);
+            scaleF = speedCap * ((g_ccClass == CCCLASS_50) ? 30.0f : 40.0f);
             if (sub->homing != 0) {
                 Mtx44_GetTranslation_RowMajor((float *)&kartPos,
                                               KartDriver_GetKartRootMtx(sub->homing));
@@ -363,7 +364,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 relPos.x = kartPos.x - self->position.x;
                 relPos.z = kartPos.z - self->position.z;
                 dist = Vec3_HorizontalMagnitude((float *)&relPos);
-                if (dist < ((g_ccClass == 0) ? 30.0f : 40.0f)) {
+                if (dist < ((g_ccClass == CCCLASS_50) ? 30.0f : 40.0f)) {
                     scaleF = speedCap * dist;
                 }
             }
@@ -477,15 +478,14 @@ void ShellItem_Update(ItemObject *self)
     Vec pos;
     Vec rot;
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
-    int code;
 
     switch (self->state) {
     case 0:
         switch (self->kind) {
-        case 0x47:
+        case ITEM_DOKU_KINOKO:
             SpriteSlot_InitNonLoop(&self->sprite, 0x4a);
             break;
-        case 0x48:
+        case ITEM_GENKAKU_KINOKO:
             SpriteSlot_InitNonLoop(&self->sprite, 0x4b);
             break;
         case 0x49:

@@ -12,6 +12,7 @@
  * matched with; they keep their C names, which the rest of the game calls.
  */
 #include "game/types/size_t.h"
+#include "game/GameIds.h"
 #include "game/types/KartTuningEntry.h"
 #include "game/types/Vec3c.h"
 #include "game/types/clEnemyItemDegu.h"
@@ -412,7 +413,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     PhysicsState_SetWarped(self->run.p,0);
     void *warp=WarpDashMgr_GetInstance(0);
     int zone=WarpZone_FindContaining(warp,self->position.x,self->position.y,self->position.z);
-    if ((zone!=-1 && g_cupId==7) || zone==self->driver.p->lapSegment) {
+    if ((zone!=-1 && g_cupId==CUP_YI) || zone==self->driver.p->lapSegment) {
         AIPosition exit;
         float angle;
         WarpZone_CalcExitPosition(warp, zone, &exit.x, &exit.y, &exit.z, &angle, self->position.x, self->position.y, self->position.z);

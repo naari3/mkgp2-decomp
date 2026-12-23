@@ -1,5 +1,6 @@
 /* ---- BananaTriple_StuckOnDriverTick.c ---- */
 #include "game/BananaTripleStuckPrivate.h"
+#include "game/GameIds.h"
 #include "game/speed_curves.h"
 #include "game/types/Vec.h"
 /* .rodata 0x8032EFF0..0x8032F544: after the shared speed table, the held
@@ -77,7 +78,7 @@ static void BananaTriple_OrbitBack(ItemObject *item, BananaState *state)
         break;
     case 1: break;
     }
-    if (item->kind != 0x34) Item_DecayVelocityScalar(item, 2.5f);
+    if (item->kind != ITEM_JUMBO_BANANA) Item_DecayVelocityScalar(item, 2.5f);
     else Item_DecayVelocityScalar(item, 8.0f);
     if (Item_OrbitAnchorKart(item, &state->delta, state->timer, 0.26179933547973633f, 0.26179933547973633f)) {
         item->sprite.animated = 0; item->state = 3; item->step = 0;
@@ -159,7 +160,7 @@ void BananaTriple_StuckOnDriverTick_32to36(ItemObject *item, BananaDriverState *
         break;
     }
     Vec3_Add_DestFirst(&item->position, &root, &state->offset);
-    if (item->kind != 0x34) Item_DecayVelocityScalar(item, 2.5f);
+    if (item->kind != ITEM_JUMBO_BANANA) Item_DecayVelocityScalar(item, 2.5f);
     else Item_DecayVelocityScalar(item, 8.0f);
     if (FinalLapCoinJump_CheckActiveForObject(state->driver)) item->sprite.animated = 0;
     else item->sprite.animated = 1;
@@ -204,7 +205,7 @@ void BananaTriple_OnImpactTick_32to36(ItemObject *item, ItemWorkCommon *state)
             return;
         }
     }
-    if (item->kind != 0x34) Item_DecayVelocityScalar(item, 2.5f);
+    if (item->kind != ITEM_JUMBO_BANANA) Item_DecayVelocityScalar(item, 2.5f);
     else Item_DecayVelocityScalar(item, 8.0f);
     if ((int)(unsigned char)item->mode != 5) {
         if (ItemObject_GetGroundTypeAt(item->position, &height, 0)) {
@@ -376,7 +377,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
         switch (self->subStep) {
         case 0:
             w->applyTransform = 0;
-            if (self->kind != 0x34) {
+            if (self->kind != ITEM_JUMBO_BANANA) {
                 SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 5, 0.0f);
                 SpriteSlot_SetScale(&self->sprite, 0.0f);
             } else {
@@ -388,7 +389,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             self->subStep++;
             /* fallthrough */
         case 1:
-            if (self->kind != 0x34) {
+            if (self->kind != ITEM_JUMBO_BANANA) {
                 Item_RenderCharacterScaledFromJoint12(self, sHeldOffset, sHeldRotation, 1,
                                                       1.7f);
             } else {
@@ -449,15 +450,15 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             break;
         case 1:
             Item_HomingScanAndSteer(self, &self->rotation.y, 0);
-            Item_AccelClampVelocity(self, g_ccClass == 0 ? 17.0f : 22.0f,
-                                    g_ccClass == 0 ? 1.0f : 2.0f);
+            Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
+                                    g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
             if (w->timers[0] == 0) {
                 self->subStep++;
             }
             break;
         case 2:
             BananaTriple_Fall(self, -0.1f);
-            if (self->kind == 0x32 || self->kind == 0x33 || self->kind == 0x34) {
+            if (self->kind == ITEM_BANANA || self->kind == ITEM_GOLD_BANANA || self->kind == ITEM_JUMBO_BANANA) {
                 Item_HomingScanAndSteer(self, &self->rotation.y, 1);
             }
             break;
@@ -468,7 +469,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
         if (w->timers[1] == 0) {
             BananaTriple_SetIdleAnim(self);
         }
-        if (self->kind != 0x34) {
+        if (self->kind != ITEM_JUMBO_BANANA) {
             Item_DecayVelocityScalar(self, 2.5f);
         } else {
             Item_DecayVelocityScalar(self, 8.0f);
@@ -553,7 +554,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             return;
         }
         if (self->subStep != 3 && Item_CheckWallCollision(self, &n, 0)) {
-            if (self->kind != 0x34) {
+            if (self->kind != ITEM_JUMBO_BANANA) {
                 Item_BounceOffWall(0.1f, 0.0f, self, n, 0, 2);
             } else {
                 Item_BounceOffWall(0.1f, 0.0f, self, n, 0, 3);
@@ -571,14 +572,14 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
                 self->rotation.x = Vec3_ToPitch(&self->velocity);
             }
         } else {
-            if (self->kind != 0x34) {
+            if (self->kind != ITEM_JUMBO_BANANA) {
                 result = Item_AdvanceFallingDrop(self, (-2.0f), &landed, &groundY);
             } else {
                 result = Item_AdvanceFallingDrop(self, (-2.0f), &landed, &groundY);
             }
             if (landed != 0) {
                 if (self->subStep == 2) {
-                    if (self->kind != 0x34) {
+                    if (self->kind != ITEM_JUMBO_BANANA) {
                         DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 2);
                     } else {
                         DrawEffect_ItemHitBurst_Spawn(self->position, self->velocity, 3);
@@ -639,9 +640,9 @@ void BananaTriple_Dispatch_32to36(ItemObject *item)
     case 0:
         state->active = 1;
         switch (item->kind) {
-        case 0x32: state->variant = 0; break;
-        case 0x33: state->variant = 1; break;
-        case 0x34: state->variant = 2; break;
+        case ITEM_BANANA: state->variant = 0; break;
+        case ITEM_GOLD_BANANA: state->variant = 1; break;
+        case ITEM_JUMBO_BANANA: state->variant = 2; break;
         case 0x35: state->variant = 3; break;
         case 0x36: state->variant = 4; break;
         }
@@ -652,12 +653,12 @@ void BananaTriple_Dispatch_32to36(ItemObject *item)
         SpriteSlot_SetJointVisibilityByName(&item->sprite, g_bananaTripleJointNames[state->variant][0], 16, 1);
         SpriteSlot_SetJointVisibilityByName(&item->sprite, g_bananaTripleJointNames[state->variant][1], 16, 0);
         switch (item->kind) {
-        case 0x32: case 0x33: case 0x35:
+        case ITEM_BANANA: case ITEM_GOLD_BANANA: case 0x35:
             item->hitPriority = 2; item->hitState = 0; break;
-        case 0x34: case 0x36:
+        case ITEM_JUMBO_BANANA: case 0x36:
             item->hitPriority = 3; item->hitState = 0; break;
         }
-        if (item->kind == 0x33) state->effect = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
+        if (item->kind == ITEM_GOLD_BANANA) state->effect = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
         item->state = 1; item->step = 0;
     case 1:
         BananaTriple_Tick_HeldAndHoming_32to36((ItemObject *)item, (BananaWork *)state);
@@ -673,7 +674,7 @@ void BananaTriple_Dispatch_32to36(ItemObject *item)
         }
         break;
     case 3:
-        if (item->kind == 0x33) {
+        if (item->kind == ITEM_GOLD_BANANA) {
             if (state->effect) state->effect->step = 1;
             state->effect = 0;
         }
@@ -692,7 +693,7 @@ void BananaTriple_Dispatch_32to36(ItemObject *item)
         DbgScene_CopyMatrix3x4Transpose(item->sprite.matrix, matrix);
     }
     SpriteSlot_TickAnim(&item->sprite);
-    if (item->kind == 0x33) {
+    if (item->kind == ITEM_GOLD_BANANA) {
         JointByName_GetWorldPosition(&position, &item->sprite, (char *)g_bananaHitJointName);
         /* This dispatcher consumes the visibility flag as a signed byte. */
         if (*(signed char *)&item->sprite.animated) Effect_SparkSpray_PlaceChildren(state->effect, position, 1.5f * item->scale, item->sprite.alpha);

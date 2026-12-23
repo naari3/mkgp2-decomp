@@ -1,5 +1,6 @@
 /* Countdown HUD, retained after the result-popup class split. */
 #include "game/FadeLogo.h"
+#include "game/GameIds.h"
 
 extern "C" {
 #include "game/clFloatCntScheduler.h"
@@ -45,7 +46,7 @@ clCoinDisp::clCoinDisp(int layer_)
     slide.p->Set((-220.0f), 0.0f, 7);
     zoom.p->Set(1.0f, 1.0f, 1);
     Tachometer_SetDisplaySpeedRef(slide.p->Value());
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         {
             ResCtrl a;
             a.resId = 0xBD4;
@@ -163,7 +164,7 @@ void clCoinDisp::Update() {
     }
     float off = slide.p->Value();
     int big = 0;
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         big = 1;
     }
     SpriteLayer_SetResource(sprites[2], Fraction_GetDigit(value, 1) + 0xB69);

@@ -6027,7 +6027,7 @@ typedef struct RankSlotName {
 } RankSlotName;
 
 
-int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, RankSlotName *name,
+int RankSlot_AppendOrUpdate(unsigned char kart, int slotIndex, int character, RankSlotName *name,
                             unsigned char b18, unsigned char b19, int icon, unsigned char b28,
                             float f20, float f24, int index)
 {
@@ -6043,8 +6043,8 @@ int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, RankSlotName *na
     p = &g_rankSlots[slot];
     g_rankSlotCount = slot + 1;
     p->active = kart;
-    p->slot = a1;
-    p->character = a2;
+    p->slot = slotIndex;
+    p->character = character;
     p->flag18 = b18;
     p->flag19 = b19;
     p->icon = icon;
@@ -6399,7 +6399,7 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
     NameCode *close, *p, *next;
     int j;
     NameBool found, invalid;
-    int word, i, k, part, position, length, count;
+    int word, i, k, position, count;
     unsigned int group;
     int boundary_count;
     wcscpy(buf, name);

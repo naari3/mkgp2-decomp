@@ -5419,6 +5419,51 @@ opposite `-inline auto` / `noauto` setting and compares. Result on 12-23:
   of the target), and in target order TickHud is defined before Update and
   gets expanded.
 
+## Register-allocation marks retried against the types of 12-23
+
+79 marks in src and include on 12-23 (28 hand, 24 permuter, 8 register
+allocation / regalloc, 5 pragma, 4 scheduling, 10 single kinds; 11 of them in
+auto_ONKARTHIT_block.c, 9 in src/triforce). The stated `natural:` form of
+each of these was compiled against today's headers; none matches. Lines are
+differing instructions in the one function that changes:
+
+| mark | natural form tried | off by |
+| --- | --- | --- |
+| NamCamFlow NamCam_TickCountdown | `UiSE_TimeVoice(self->timer)` | 45 |
+| ItemAliasSprite::Draw | `DrawPrimarySprite(this)` | 46 |
+| clCSSceneCourceAdj Update | `&g_adjCourseModels[g_adjCourse]` | same size, registers |
+| TaPassword_Build | `swap = g_taPasswordSwaps[schedule]` | 5 |
+| clGetCoinLine::Layout | `f` and `v` as two statements | 8 |
+| PhysicsState_KartCollisionCheck | `if (HasCollisionFlag(...)) return 1;` | 24 bytes shorter |
+| PhysicsState_WallCollisionCheck | set, then `*= scale` per component | same size, FPRs |
+| MorphNode constructor (clRipple) | `cur = n;` | same size |
+| clNoDisp::Update | `g_nameDispPlatePos[index].x` | 2 |
+| clMrrDisp2_CalcCenter | `x *= scale` in the constructor body | 7 |
+| FlowPanel_Open / SetPos | `icon->Show(p.x, p.y, 1.0f)` / `icon->y = p.y` | 4 / 23 |
+| Hinoko::Spawn (clDNStartDino) | `ember->vel` read directly, four shapes | 16 to 156 |
+
+- clNoDisp::Update, further: an `(unsigned)index` cast alone and the slide
+  value in a local are the same 2 (the `scale.p` load comes one instruction
+  early); `y` declared first 9; a `const HudPosition &` 182.
+- FlowPanel_Open: the odd site is the fourth icon (x in f0, y in f1; the
+  three FKShowIcon sites have them the other way). A named FKPosition local
+  66, a reference 36, FKShowIconAt 4, the sums written out 199.
+- Do not test a float-literal idea by mixing a literal into a unit that still
+  names its constants: the literal becomes a second pool entry and the load
+  count changes (clDNStartDino: +4 bytes). Convert the unit first.
+- tools/own_pool.py refuses every marked unit that still qualifies, and the
+  reason is information: clFlowRound, clDNStartDino and ThinkBoxCreate fail
+  with "order of literals". The pool order of the target is the order in
+  which the original created its literals, so for these units our source
+  order or inline structure is not the original's. clFlowRound's target pool
+  starts with Update's and the constructor's constants, RoundTiles_SetState's
+  come later, although SetState is first in .text; our source has it first
+  (with `defer_codegen off` behind it). With `offset = K; if (...) offset =
+  -offset;` and no pragma the pool has the right length (the `-K` form adds
+  8 bytes) but a `-15` literal appears that the target does not have.
+  PodiumPose fails on padding inside the pool, clEnemyRunInterface on a
+  shared header alias.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -6223,5 +6268,101 @@ copies with guessed names. Method that kept every step byte-identical:
   and "+0x3C onKartCollide" were ApplyIncomingItem and Collide called through
   clCarObject; KartItem_OnKartHit and the collision sweep now do that. The
   stack `OnHitEvent` it passes is an ItemObject-shaped event (kind at 0x08,
-  position at 0xA0). Still a view: `KartItemObj`, the destructor written in
-  C with its own owner wrappers (for the extab).
+  position at 0xA0). The destructor is the real ~clCarObject (12-23 04:40Z,
+  extab included): the AIOwn members and the bases are left to the compiler,
+  and `delete probe58` calls CollisionObject's destructor with no null test
+  because MWCC destructors test `this` themselves. The old note that a
+  template holder deferred it past CarObject_Init no longer holds now that
+  the constructor is C++ too. Removing the holder structs renumbers `@N`.
+
+## Partial views: what is left and why (lane 2, 12-23 04:10Z)
+
+A "partial view" here is a struct in src/game with a `pad`/`unk` array
+member. 164 on 12-23 03:45Z, 115 after this round. Classes:
+
+- Real type already in a header: 37 -> 3. Left: PodiumPose's SceneModel (= LObjList)
+  and clCSSceneAttract's CourseCamAnim (= clACamera; that file only takes
+  mechanical renames), car.cpp's KartItemObj (the C body of ~clCarObject;
+  needs a real destructor). KartItem.c's joint getter reads KartDriver's
+  18 named joints from 0xE8 (wheel[4], ground[4], barJoint ... fireJoint).
+- Real type known, no header yet: 43 -> 30. Most are one file's own struct
+  (PowWork, LampTester, ObjGroup, PCB comm blocks) or the clAction* family
+  in EffectSteering.c; ThinkBoxCreate.cpp has several views of one AI class
+  (AIFrameOwner, KartAI, GPOwner, AIItemOwner, AIItemState).
+- Stride cursors: 5 (car.cpp ItemLane*, ItemCat*, StlListValRef).
+- Unknown: 48 -> 47. Not views (complete structs with alignment padding):
+  31 -> 30. Unused views were dropped. clMenu and clFAllDisp have headers
+  now; clFAllDisp is abstract there (a pure slot keeps its table), so
+  KartItem.c still news a sized HUD28 stand-in for it.
+
+Findings that may help later:
+- A Scene3D is clCamera. Scene3D.c's C half now names `struct clCamera`;
+  0x24 is the recorded point count, 0x28 (archive) is what the C helpers
+  test, 0x34 holds 1024 recorded points before the projection block at
+  0x3034. A 0x3090-byte camera with restart/speed/frame at 0x3084 is a
+  clACamera (ChallengeGoalCamera, the attract course camera).
+- HSD_CObj (game/types/HSD_CObj.h) and HSD_ClassInfo
+  (game/types/HSD_ClassInfo.h, the class.h layout; release 0x30, destroy
+  0x34) are shared now; HSD_DObj has pobj at 0x0C (DObj.h is gone).
+- ItemObject work slots: a held item's kart is common.driver (0x98 of the
+  work), the carrot's kart is common.target (0x9C); "launch" (0xA0) is also
+  the flag that frees the await-then-free placeholder and the homing match.
+- RivalRun: RRRivalAI is the C view of RIRival; both share RIRivalInfo
+  (0x04 is the drift boost; > 0 marks a fast rival).
+## Function-body readability, lane 1 (12-23)
+
+`python3 tools/decomp_style.py [--unused]` counts decompiler leftovers in
+src/game and include/game: placeholder parameter/local names, gotos, raw
+`(char *)p + N` offsets, and (with `--unused`) locals MWCC reports with
+`-w unusedvar`. It skips `#ifndef __MWERKS__` host code. Start 12-23:
+names 97, goto 153, offsets 42, unused 40; after the first pass: 88 / 84 /
+42 / 14.
+
+- A goto chain that restarts a frame counter (`if (step > 0) { if (end >=
+  start) goto reset; goto skip; } else if (end > start) goto skip;`) is an
+  inlined method with early returns: `if (step > 0) { if (end < start)
+  return; } else if (end > start) return; ...reset...`. A bool-returning
+  helper or a `?:` condition does not match (MWCC materialises the bool).
+  Used for ESCounter::Restart (EffectSteering) and ef_speed's RestartTimer.
+- A lookup inlined into several getters with `goto check_entry` becomes a
+  static inline returning the entry (ResourceTable_Find).
+- A `goto done` out of a top-tested loop can be `break` (PathManager), but
+  a `return` inside an inline function adds a jump to a shared exit.
+- Kept on purpose: `goto fail` error paths (DVDLoad, clRipple, clSea,
+  CoinSystem, ClSound, ClStream); clButtonLamp's on/off mask gotos (if/else
+  becomes two tests); WarpDashMgr's `goto done` (moving `zone = -1` before
+  the loop changes code); Item.c's `null_item` (returns `(int)item`).
+- Most raw offsets are strided cursors or `jobj + 0x44` with matching notes;
+  left alone.
+- Many "placeholder" hits are colour channels (r/g/b/a) and ratios; names
+  were only given where a caller or a field says what the value is.
+
+`tools/reindent.py FILE` fixes code left in column 0 without moving lines
+(so __LINE__ and the object stay the same); `--all` also re-indents lines
+that have some indentation, but it disagrees with several existing case
+styles, so check its diff. It handles `extern "C" {`, `#if/#else` braces,
+labels and initializers; it refuses a file when a top-level declaration
+would be indented. Whitespace-only commits go into `.git-blame-ignore-revs`.
+
+Only 10 files still have unindented bodies, and none were re-indented,
+because each one is patched by mkgp2-pc (port/patches/src/game/*.patch;
+re-indenting breaks the next upstream merge) or held by another lane:
+RaceVoice.c (patched, lane 3 range), CardCreate_Page.cpp and
+Sci2Card_BuildRetryReceiptLine.c / Sci2Card_ReceiptTables.c (card units,
+noauto work), Item.c, KartItem.c, ThinkBoxCreate.cpp, clFlow.cpp
+(patched), clCSSceneNextRace.cpp (lane 3), objview/clRipple.cpp (1 line).
+
+Files that mkgp2-pc patches (as of 12-23), to leave out of whitespace
+sweeps; the patch names are older unit names, mapped to today's files:
+BootDispatcher.cpp, CoinChallenge.cpp, CollisionFile*, CalcSoundDirection.c
+(CourseBgm_Load), DVDLoad.c, Debug.c, Scene3D.c (DebugTextOutput),
+DrawNamCamImage.c, EnemyItemTable.c, FlowDispatcher.cpp (Flow_TransitionTo,
+MainGameLoop), GabyouItem*, Backup.c (GameBoot_Init), Item.c, KartItem.c
+(ItemHandler_Star), KartFx*, MukadeItem.c, clCGameDK.cpp
+(NokoNoko_CheckHitAndKill), PCBCheck*, SpriteHandle*, texPalette.cpp,
+TaMode_FrameUpdate.cpp, EName3D.cpp (TexMgr_SetTextureW), ThinkBoxCreate.cpp,
+clCSScenePlayDemo.cpp, clFlow.cpp, clFlowEntry.cpp, clFlowItem.cpp,
+clFlowTitle.cpp, clGame.c, clGameBattle.cpp, clLineManager.cpp,
+clsound/ClSound.c, clstream/ClStream.c, main.c, mapobject/*, objview/*,
+clCSSceneAttract.cpp (Draw2D_*), sprite/Sprite.cpp, voice/RaceVoice.c, and
+src/triforce acsocket.c, amnet.c, amsys.c.

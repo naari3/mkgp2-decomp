@@ -1,4 +1,5 @@
 #include "game/miyazakishare/DListUtil.h"
+#include "game/GameIds.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/types/TrackKey.h"
 #include "game/types/DinoMotionFile.h"
@@ -1324,7 +1325,7 @@ clDNStartDino::clDNStartDino(HSD_JObj *at) {
     challenge = 0;
     DebugPrintf(" CreateMapEffect : clDNStartDino\n");
     anim = new clMapAnimManager;
-    if (g_cupId >= 9) {
+    if (g_cupId >= CUP_MR_CHALLENGE) {
         challenge = 1;
         gate = new clNormal3D("DNA_startgate_challenge.dat", 0);
         anim->Load("DNA_startgate_challenge.dat", 0, gate, kStartGateMotions);
@@ -1399,7 +1400,7 @@ void clDNStartDino::Update() {
     }
     hideFire = 1;
     hideGate = 1;
-    if (g_cupId >= 9) {
+    if (g_cupId >= CUP_MR_CHALLENGE) {
         CObj_GetEyePosition(GetCourseScene3D(), &eye9);
         float z = eye9.z;
         hideGate = 0;
@@ -1424,7 +1425,7 @@ void clDNStartDino::Update() {
             }
         }
     }
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         Animate();
         return;
     }
@@ -1545,8 +1546,6 @@ void clDNStartDino::SpawnFire() {
 
 void clDNStartDino::Draw() {
     Mtx m;
-    Hinoko *h;
-    int c;
     int i;
 
     if (hideGate == 1) {
@@ -1637,7 +1636,7 @@ Hinoko::Hinoko() {
     model = 0;
     cooldown = 0;
     rnd = 0;
-    if (g_gameMode != 2) {
+    if (g_gameMode != GAMEMODE_VS) {
         model = new clNormal3D("ef_hinokos.dat", 1);
         joints[0] = ResolveJointByName(model, "_hinoko_o_joint");
         joints[1] = ResolveJointByName(model, "_hinoko_r_joint");

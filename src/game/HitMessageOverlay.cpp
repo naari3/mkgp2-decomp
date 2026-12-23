@@ -16,6 +16,7 @@
  * ~clFloatCounter, Init, ~clCounterInterface).
  */
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/GameIds.h"
 #include "game/types/LineTable.h"
 
 #include "game/types/KartDriver.h"
@@ -230,7 +231,7 @@ extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned
     line = -1;
     LineTable voices = { { 11008, 11009, 11010, 11011 } };
     set = src->slot;
-    if (g_gameMode == 0) {
+    if (g_gameMode == GAMEMODE_GP) {
         if (set != 6 && g_namCamFlag == 1) {
             line = FaceEffect_GetNameRes(set, src->chara, 1);
             g_hitMessageLineRes = voices.lines[set];
@@ -243,7 +244,7 @@ extern "C" int HitMessageOverlay_Show(KartDriver *src, KartDriver *dst, unsigned
             g_hitMessageScaleIndex = 0;
         }
     }
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         if (set != 6) {
             if (FaceEffect_GetSlotRes(&g_hitMessageLineRes, &line, &g_hitMessageEmblemRes, set, src->chara) == 0) {
                 line = FaceEffect_GetNameRes(6, src->chara, 0);

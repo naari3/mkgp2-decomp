@@ -1,3 +1,4 @@
+#include "game/GameIds.h"
 #ifndef GAME_TYPES_CLSEQENDING_H
 #define GAME_TYPES_CLSEQENDING_H
 
@@ -41,7 +42,7 @@ struct clSeqEnding : clJobRunner {
         state = 0;
         scene = 0;
         if (input_state() == 0) CreateInputState();
-        g_characterId = 0;
+        g_characterId = CHARA_MARIO;
         scene = clCSSceneEnding_Create(0);
     }
 };

@@ -1,4 +1,5 @@
 #include "game/types/c_region.h"
+#include "game/GameIds.h"
 C_REGION_BEGIN
 /* Tachometer_Init @ 0x800AB77C (size 0x1DC): C++ island. The three ResCtrl
  * locals have an empty inline dtor (__dt__7ResCtrlFv), which gives the extab
@@ -34,7 +35,7 @@ extern "C" int Tachometer_Init(void)
     }
     g_tachometer_isInitialized = 1;
     TACH_IDX = g_backupData.speedKmh;
-    g_tachometer_ccOffset = (g_ccClass == 0) ? 0 : 6;
+    g_tachometer_ccOffset = (g_ccClass == CCCLASS_50) ? 0 : 6;
     g_tachometer_coinTier = 0;
     g_tachometer_coinCount = 0;
     *(float *)&g_tachometer_offsetX = TACH_ZERO;

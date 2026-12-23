@@ -68,7 +68,6 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
     float m1[16];
     float inv[16];
     float m[16];
-    Vec pos;
 
     switch (self->step) {
     case 0:

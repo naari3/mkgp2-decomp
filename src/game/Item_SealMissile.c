@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/DrawEffectAccess.h"
 #include "game/types/ItemObject.h"
 #include "game/types/SealMissileWork.h"
@@ -109,7 +110,7 @@ static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w)
     case 1:
         break;
     }
-    if (self->kind == 0x59) {
+    if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
         Item_DecayVelocityScalar(self, 2.0f);
     } else {
         Item_DecayVelocityScalar(self, 1.5f);
@@ -643,7 +644,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w)
         self->rotation.x = BuildOrientationFromYaw(0.052359864f + self->rotation.x);
         break;
     }
-    if (self->kind == 0x59) {
+    if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
         Item_DecayVelocityScalar(self, 2.0f);
     } else {
         Item_DecayVelocityScalar(self, 1.5f);
@@ -697,7 +698,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
             self->sprite.alpha = 0.0f;
             self->subStep++;
         case 1:
-            if (self->kind == 0x59) {
+            if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
                 Item_RenderCharacterScaledFromJoint12(self, sRenderOffset59, sRenderRotation59, 1, 2.0f);
             } else {
                 Item_RenderCharacterScaledFromJoint12(self, sRenderOffset, sRenderRotation, 1, 1.4f);
@@ -751,14 +752,14 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
             }
             break;
         case 2:
-            Item_AccelClampVelocity(self, g_ccClass == 0 ? 17.0f : 22.0f,
-                                    g_ccClass == 0 ? 1.0f : 2.0f);
+            Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
+                                    g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&self->position);
             break;
         }
         Item_HomingScanAndSteer(self, &self->rotation.y, 0);
         self->rotation.x = Vec3_ToPitch(&self->velocity);
-        if (self->kind == 0x59) {
+        if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
             Item_DecayVelocityScalar(self, 2.0f);
         } else {
             Item_DecayVelocityScalar(self, 1.5f);
@@ -839,7 +840,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
         if (Item_CheckWallCollision(self, &n, 0)) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            if (self->kind == 0x59) {
+            if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
                 Item_BounceOffWall(0.2f, 2.0f, self, n, 0xAA, 2);
             } else {
                 Item_BounceOffWall(0.2f, 2.0f, self, n, 0x95, 2);
@@ -899,7 +900,7 @@ void Item_Tick_SealMissile(ItemObject *self)
 
     switch (self->state) {
     case 0:
-        if (self->kind == 0x59) {
+        if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
             SpriteSlot_InitNonLoop(&self->sprite, 0x58);
         } else {
             SpriteSlot_InitNonLoop(&self->sprite, 0x59);
@@ -914,7 +915,7 @@ void Item_Tick_SealMissile(ItemObject *self)
     case 2:
         switch (self->mode) {
         case 0:
-            if (self->kind == 0x59) {
+            if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
                 Item_SealMissile_ClampOn59(self, w);
             } else {
                 Item_SealMissile_ClampOn(self, w);

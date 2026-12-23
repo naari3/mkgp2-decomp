@@ -380,28 +380,8 @@ int CalcEarnedCoins(void) {
 
 /* The coin ticket and milestone tables and their lookups. */
 /* --- owned .data 0x804EDB40..0x804EDB90 (tools/own_data.py) --- */
-extern "C" 
 #include "game/types/CoinTimeTable.h"
 
-/*
- * Coin reward tables inside the rodata pool at 0x803C3F50. The original
- * TU owned them as static const arrays (addressed off the pool base), so
- * CalcEarnedCoins does not match until that rodata is split into this TU.
- */
-typedef struct CoinRodata {
-    char pad000[0x408];
-    int winBonus[3];
-    int positionGP[4][4];
-    int positionVS[3][4];
-    int timeBonusA[4];
-    int timeBonusB[4];
-    int perfectBonus[3];
-    float parTime[8][2];
-    char pad530[0x7DC - 0x530];
-    CoinTimeTable timesFwd;
-    char pad8DC[0xAFC - 0x8DC];
-    CoinTimeTable timesRev;
-} CoinRodata;
 
 
 

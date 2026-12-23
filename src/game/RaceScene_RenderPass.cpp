@@ -1,6 +1,7 @@
 /* clGameSingle (0x800A0BE8..0x800A28D4): the race scene. The compiler emits
  * its vtable, base list and RTTI; deferred generation reverses method order. */
 #include "game/SceneFog.h"
+#include "game/GameIds.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/voice/RaceVoice.h"
 #include "game/clsound/ClSound.h"
@@ -392,7 +393,7 @@ clGameSingle::clGameSingle()
 
     HSD_RandSeedPtr = &g_raceSceneContextSwitch;
     *HSD_RandSeedPtr = g_frameCounter;
-    g_gameMode = 0;
+    g_gameMode = GAMEMODE_GP;
     SetSyncTarget(0x2A);
     g_isCommHost = 0;
     g_spawnedKartCount = 6;
@@ -528,28 +529,28 @@ clGameSingle::clGameSingle()
     SetResourceLoadingFlag(1);
     g_raceFrameCounterLo2digits = 0;
     switch (g_cupId) {
-    case 1:
+    case CUP_MR:
         PreloadEffectResources(1);
         break;
-    case 2:
+    case CUP_DK:
         PreloadEffectResources(2);
         break;
-    case 3:
+    case CUP_WC:
         PreloadEffectResources(3);
         break;
-    case 4:
+    case CUP_PC:
         PreloadEffectResources(4);
         break;
-    case 5:
+    case CUP_KP:
         PreloadEffectResources(5);
         break;
-    case 6:
+    case CUP_RB:
         PreloadEffectResources(6);
         break;
-    case 7:
+    case CUP_YI:
         PreloadEffectResources(7);
         break;
-    case 8:
+    case CUP_DN:
         PreloadEffectResources(8);
         break;
     }
@@ -744,7 +745,7 @@ int clGameSingle::Update()
 
         steer = QuantizeInput(pad->GetAccelerator());
         brake = QuantizeInput(pad->GetBrake());
-        if (g_ccClass != 2) {
+        if (g_ccClass != CCCLASS_150) {
             if (!IsRaceStarted()) {
                 g_prevFrameTimestampLo = (unsigned int)now;
                 g_prevFrameTimestampHi = (unsigned int)(now >> 32);

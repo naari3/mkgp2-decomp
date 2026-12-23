@@ -2820,13 +2820,6 @@ g_voiceOpeningCallDone = 1;
 }
 }
 
-/* ==== game/sprite/VoiceEvent_PushRace.c (0x801ad534) ==== */
-
-typedef struct RaceEventVoiceClip {
-unsigned char playCount, pad1[3];
-float length;
-void *path;
-} RaceEventVoiceClip;
 
 extern int g_currentRaceEventPlayer;
 extern OSTime g_raceEventStartTime;

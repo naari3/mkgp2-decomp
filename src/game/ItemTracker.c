@@ -1,5 +1,6 @@
 /* Acquire, phase and release an item's slot in the race contact registry. */
 #include "game/types/ItemObject.h"
+#include "game/GameIds.h"
 #include "game/types/RaceContextSlot.h"
 
 #include "game/clGame.h"
@@ -81,7 +82,7 @@ void ItemTracker_AcquireLock(ItemObject *self) {
         return;
     }
     switch (self->kind) {
-    case 0x2B:
+    case ITEM_TERESA:
         self->common.contactSlot = RaceContextSlot_AllocItem(
             GetRaceContextPtr(), 0xE, self, self->common.ownerSlot, self->common.driver);
         break;

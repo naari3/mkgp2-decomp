@@ -367,8 +367,6 @@ extern int WarpZone_FindContaining(void *mgr, float x, float y, float z);
 extern void clHitReaction_Init();
 extern void __unexpected();
 extern void clItemBoxResponder_Ctor();
-extern void __dt__18clItemBoxResponderFv();
-extern void __dt__13clHitReactionFv();
 extern void __dt__15CollisionObjectFv(void *, int);
 extern void KartMovement_SetMatrix(void *, float *);
 extern void KartMovement_SetRotation(void *, float *); /* ForwardToCarMovement_8019a6a4 forwards its own second argument (r4 is left alone) */
@@ -474,7 +472,6 @@ extern unsigned int __vt__Q23std9exception[];
 short CarObject_HandleItemEffect_data_803F75D0[14] = {
     0x24, 0x26, 0x25, 0x0C, 0x14, 0x0D, 0x11, 0x18, 0x13, 0x27, 0x0F, 0x8B, 0x91, 0
 };
-extern unsigned int __vt__11clCarObject[];
 
 /* --- function index (107 fns, .text 0x8004A238..0x80052F20) ---
  * [  0] 0x8004A238 size:0x680   global KartItem_OnKartHit
@@ -933,8 +930,6 @@ void CarObject_ApplyInput(CarObject *self, float in1, float in2, float in3, unsi
 C_REGION_END
 #pragma cplusplus on
 #include "game/voice/RaceVoice.h"
-struct KartItemObj;
-extern "C" void *KartItem_Dtor(KartItemObj *self, short flag);
 #pragma cplusplus off
 C_REGION_BEGIN
 void KartItem_UpdateShadowBillboardAndViewport(CarObject *self, int arg2, int arg3);
@@ -3319,76 +3314,13 @@ void CarObject_ApplyInput(CarObject *self, float in1, float in2, float in3, unsi
     }
 }
 
-/* KartItem_Dtor: native C++ (exceptions on). Owned pointees whose deleting
- * dtors are renamed in tools/extab_user_renames.json (__dt__11WarpAutoRunFv,
- * ...). The owned-pointer member holders are plain structs, not AIOwn<T>, on
- * purpose: a template instantiation makes MWCC defer KartItem_Dtor past the
- * following asm CarObject_Init, which breaks the link order. */
+/* ~clCarObject: the members' AIOwn holders and the two bases are destroyed
+ * by the compiler after the body; `delete` of the CollisionObject probes calls
+ * their destructor directly, since MWCC destructors test `this` themselves.
+ * The owned classes' deleting destructors are renamed in
+ * tools/extab_user_renames.json (__dt__11WarpAutoRunFv, ...). */
 C_REGION_END
 #pragma cplusplus on
-struct KartItemSubHolder {
-    void *sub; /* 0x0: KartItemSubObject */
-    ~KartItemSubHolder() throw() {
-        KartItemSubObject_Dtor(sub, 1);
-    }
-};
-struct KartItemSubOwned {
-    char pad_0x0[0x4];
-    KartItemSubHolder subHolder; /* 0x4 */
-};
-
-struct KartItemPlain {
-    char opaque;
-};
-/* owned-pointer members (auto_ptr-like, inline throw() dtor) */
-struct KartItemOwn_Audio {
-    KartAudioChannel *p;
-    ~KartItemOwn_Audio() throw() { delete p; }
-};
-struct KartItemOwn_KartMovement {
-    KartMovement *p;
-    ~KartItemOwn_KartMovement() throw() { delete p; }
-};
-struct KartItemOwn_Driver {
-    KartDriver *p;
-    ~KartItemOwn_Driver() throw() { delete p; }
-};
-struct KartItemOwn_InputCmd {
-    InputCmd *p;
-    ~KartItemOwn_InputCmd() throw() { delete p; }
-};
-struct KartItemOwn_Tornado {
-    TornadoEffect *p;
-    ~KartItemOwn_Tornado() throw() { delete p; }
-};
-struct KartItemOwn_PlayCamera {
-    PlayCamera *p;
-    ~KartItemOwn_PlayCamera() throw() { delete p; }
-};
-struct KartItemOwn_KartEffectFadeTransit {
-    KartEffectFadeTransit *p;
-    ~KartItemOwn_KartEffectFadeTransit() throw() { delete p; }
-};
-struct KartItemOwn_KartItemSubOwned {
-    KartItemSubOwned *p;
-    ~KartItemOwn_KartItemSubOwned() throw() { delete p; }
-};
-struct KartItemOwn_EffectSteering {
-    EffectSteering *p;
-    ~KartItemOwn_EffectSteering() throw() { delete p; }
-};
-struct KartItemOwn_EffectSpeed {
-    EffectSpeed *p;
-    ~KartItemOwn_EffectSpeed() throw() { delete p; }
-};
-struct KartItemOwn_KartItemPlain {
-    KartItemPlain *p;
-    ~KartItemOwn_KartItemPlain() throw() { delete p; }
-};
-struct KartItemOwn_WarpAutoRun {
-    WarpAutoRun *p;
-    ~KartItemOwn_WarpAutoRun() throw() { delete p; }
-};
 struct KartItemListEq {
 };
 struct KartItemListKey {
@@ -3396,86 +3328,35 @@ struct KartItemListKey {
     void *val;
     KartItemListKey(const KartItemListEq &o, void *v) : op(o), val(v) {}
 };
-struct KartItemObj {
-    void *vptr;                                 /* 0x0 */
-    char responderState[8];                     /* 0x4 */
-    void *warpVptr;                             /* 0xc */
-    char pad_0x10[0x10];                        /* 0x10 */
-    unsigned char f20;                          /* 0x20 */
-    unsigned char f21;                          /* 0x21 */
-    KartItemOwn_Audio audio;           /* 0x24 */
-    KartItemOwn_KartMovement car;             /* 0x28 */
-    KartItemOwn_Driver driver;          /* 0x2c */
-    KartItemOwn_InputCmd input;           /* 0x30 */
-    KartItemOwn_Tornado visual;          /* 0x34 */
-    KartItemOwn_PlayCamera camera;          /* 0x38 */
-    KartItemOwn_KartEffectFadeTransit fade;            /* 0x3c */
-    KartItemOwn_KartItemSubOwned sub;             /* 0x40 */
-    KartItemOwn_EffectSteering steering;        /* 0x44 */
-    KartItemOwn_EffectSpeed pending;         /* 0x48 */
-    KartItemOwn_KartItemPlain plain4c;         /* 0x4c */
-    KartItemOwn_KartItemPlain plain50;         /* 0x50 */
-    KartItemOwn_WarpAutoRun owned54;         /* 0x54 */
-    void *probe58;                              /* 0x58 */
-    void *probe5c;                              /* 0x5c */
-};
-struct KartItemCarList {
-    virtual void Release(int);
-    char list[0xc];
-};
 typedef void (*KartItemRemoveFn)(void *, KartItemListKey);
-#define gCarList (*(KartItemCarList **)&g_carObjectList)
-extern "C" void *KartItem_Dtor(KartItemObj *self, short flag) { /* 0x8004E2B0 size:0x368 */
-    if (self) {
-        self->vptr = (void *)__vt__11clCarObject;
-        self->warpVptr = (char *)__vt__11clCarObject + 0x10;
-        g_playerCarObject = 0;
-        if (self->f20 == 1 && self->f21 == 0 && self->f20 != 0) {
-            StrPcb_SetForceLevel(StrPcb_GetInstance(), 0x28);
-            StrPcb_SetDamperLevel(StrPcb_GetInstance(), 0x1e);
-            StrPcb_SetPositionOffset(StrPcb_GetInstance(), 0);
-            StrPcb_SetVibrationLevel(StrPcb_GetInstance(), 0);
-        }
-        {
-            void *me = self;
-            char *l = (gCarList == 0 ? (KartItemCarList *)0 : gCarList)->list;
-            KartItemListEq eq;
-            KartItemListKey key(eq, me);
-            ((KartItemRemoveFn)StlList_RemoveByValueField)(l, key);
-        }
-        {
-            KartItemCarList *l = gCarList;
-            if ((l == 0 ? (KartItemCarList *)0 : l) != 0) {
-                if (--g_carObjectCount <= 0) {
-                    if (l) {
-                        l->Release(1);
-                    }
-                    gCarList = 0;
-                }
+#define gCarList (*(clCollPlayer **)&g_carObjectList)
+clCarObject::~clCarObject()
+{
+    g_playerCarObject = 0;
+    if (isPlayer == 1 && flag21 == 0 && isPlayer != 0) {
+        StrPcb_SetForceLevel(StrPcb_GetInstance(), 0x28);
+        StrPcb_SetDamperLevel(StrPcb_GetInstance(), 0x1e);
+        StrPcb_SetPositionOffset(StrPcb_GetInstance(), 0);
+        StrPcb_SetVibrationLevel(StrPcb_GetInstance(), 0);
+    }
+    {
+        void *me = this;
+        char *l = (char *)&(gCarList == 0 ? (clCollPlayer *)0 : gCarList)->list;
+        KartItemListEq eq;
+        KartItemListKey key(eq, me);
+        ((KartItemRemoveFn)StlList_RemoveByValueField)(l, key);
+    }
+    {
+        clCollPlayer *l = gCarList;
+        if ((l == 0 ? (clCollPlayer *)0 : l) != 0) {
+            if (--g_carObjectCount <= 0) {
+                delete l;
+                gCarList = 0;
             }
         }
-        ((void (*)(void *, int))__dt__15CollisionObjectFv)(self->probe58, 1);
-        ((void (*)(void *, int))__dt__15CollisionObjectFv)(self->probe5c, 1);
-        self->owned54.~KartItemOwn_WarpAutoRun();
-        self->plain50.~KartItemOwn_KartItemPlain();
-        self->plain4c.~KartItemOwn_KartItemPlain();
-        self->pending.~KartItemOwn_EffectSpeed();
-        self->steering.~KartItemOwn_EffectSteering();
-        self->sub.~KartItemOwn_KartItemSubOwned();
-        self->fade.~KartItemOwn_KartEffectFadeTransit();
-        self->camera.~KartItemOwn_PlayCamera();
-        self->visual.~KartItemOwn_Tornado();
-        self->input.~KartItemOwn_InputCmd();
-        self->driver.~KartItemOwn_Driver();
-        self->car.~KartItemOwn_KartMovement();
-        self->audio.~KartItemOwn_Audio();
-        ((void (*)(void *, int))__dt__13clHitReactionFv)(&self->warpVptr, 0);
-        ((void (*)(void *, int))__dt__18clItemBoxResponderFv)(self, 0);
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
     }
-    return self;
+    delete probe58;
+    delete probe5c;
 }
 #undef gCarList
 C_REGION_BEGIN
@@ -5456,7 +5337,7 @@ static inline StlEraseIter StlList_EraseInl(StlList *l, StlEraseIter first, StlE
     return last;
 }
 /* std::list::remove(value): erase every run of nodes whose obj equals key.val.
- * The key is passed by value, as its caller in KartItem_Dtor passes it. */
+ * The key is passed by value, as its caller in ~clCarObject passes it. */
 extern "C" void StlList_RemoveByValueField(StlList *l, StlListValRef key) { /* 0x80052508 size:0xCC */
     StlEraseIter last((StlListNode *)&l->head);
     StlEraseIter first(last.node->next);

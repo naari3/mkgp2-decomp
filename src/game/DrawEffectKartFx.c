@@ -1,4 +1,5 @@
 #include "game/types/KartFxState.h"
+#include "game/GameIds.h"
 #include "game/DrawEffectAccess.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
@@ -428,11 +429,11 @@ static inline int BurnCharacter(KartDriver *kart) {
     int c;
     if (!kart) return -1;
     if (kart->slot < 0 || kart->slot > 3) return -1;
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         if ((((unsigned int)PcbSlot_GetByIndex(kart->slot)[6] >> 1)&3U)<2U) return -1;
     } else {
         if (g_kartVariant < 2) return -1;
-        if (g_cupId >= 9) return -1;
+        if (g_cupId >= CUP_MR_CHALLENGE) return -1;
     }
     c=kart->chara;
     if (c<0 || c>=15) return -1;
@@ -503,11 +504,11 @@ static inline int CharacterIndex(KartDriver *kart) {
     int index;
     if (!kart) return -1;
     if (kart->slot < 0 || kart->slot > 3) return -1;
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         if ((((unsigned int)PcbSlot_GetByIndex(kart->slot)[6] >> 1) & 3U) < 2U) return -1;
     } else {
         if (g_kartVariant < 2) return -1;
-        if (g_cupId >= 9) return -1;
+        if (g_cupId >= CUP_MR_CHALLENGE) return -1;
     }
     index = kart->chara;
     if (index < 0 || index >= 15) return -1;
@@ -530,7 +531,7 @@ static inline int KartTrail_GetCharacter(KartDriver *driver)
     if (slot < 0 || slot > 3) {
         return -1;
     }
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         if (((unsigned int)PcbSlot_GetByIndex(slot)[6] >> 1 & 3) < 2) {
             return -1;
         }
@@ -538,7 +539,7 @@ static inline int KartTrail_GetCharacter(KartDriver *driver)
         if (g_kartVariant < 2) {
             return -1;
         }
-        if (g_cupId >= 9) {
+        if (g_cupId >= CUP_MR_CHALLENGE) {
             return -1;
         }
     }
@@ -567,7 +568,7 @@ static inline int DriftSpark_GetCharacter(KartDriver *driver)
     if (slot < 0 || slot > 3) {
         return -1;
     }
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         if (((unsigned int)PcbSlot_GetByIndex(slot)[6] >> 1 & 3) < 2) {
             return -1;
         }
@@ -575,7 +576,7 @@ static inline int DriftSpark_GetCharacter(KartDriver *driver)
         if (g_kartVariant < 2) {
             return -1;
         }
-        if (g_cupId >= 9) {
+        if (g_cupId >= CUP_MR_CHALLENGE) {
             return -1;
         }
     }
@@ -684,13 +685,13 @@ static inline int Chain_GetColorIndex(KartDriver *kart)
     if (ch < 0 || ch > 3) {
         return -1;
     }
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         if ((unsigned int)((PcbSlot_GetByIndex(ch)[6] >> 1) & 3) < 2) {
             return -1;
         }
     } else if (g_kartVariant < 2) {
         return -1;
-    } else if (g_cupId >= 9) {
+    } else if (g_cupId >= CUP_MR_CHALLENGE) {
         return -1;
     }
     v = kart->chara;
@@ -845,7 +846,7 @@ static inline float ItemStarAura_GetPitch(KartDriver *driver)
         return 1.0f;
     }
     pitch = 0.0f;
-    if (driver->chara == 11) {
+    if (driver->chara == CHARA_WALUIGI) {
         pitch = (-35.0f);
     }
     return pitch;
@@ -863,7 +864,7 @@ static inline int ItemStarAura_GetCharacter(KartDriver *driver)
     if (slot < 0 || slot > 3) {
         return -1;
     }
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         if (((unsigned int)PcbSlot_GetByIndex(slot)[6] >> 1 & 3) < 2) {
             return -1;
         }
@@ -871,7 +872,7 @@ static inline int ItemStarAura_GetCharacter(KartDriver *driver)
         if (g_kartVariant < 2) {
             return -1;
         }
-        if (g_cupId >= 9) {
+        if (g_cupId >= CUP_MR_CHALLENGE) {
             return -1;
         }
     }
@@ -1057,7 +1058,7 @@ void KartFx_DispatchGroupB_AuxStarBurst(void *owner, KartFxState *payload, void 
             }
         } }
     }
-    if (g_gameMode == 2 && payload->kart->localPlayer == 0) return;
+    if (g_gameMode == GAMEMODE_VS && payload->kart->localPlayer == 0) return;
     if (enabled && edge) {
         { int variant; for (variant = 0; variant < 2; ++variant) {
             if (variant != 0 && payload->kart->effectsEnabled == 0) continue;
@@ -1298,7 +1299,6 @@ void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
 {
     DrawEffectLinks *ext;
     HornBlastCurve *curve;
-    unsigned char **child;
     int i;
     int j;
 
@@ -1446,7 +1446,7 @@ void KartFx_DispatchGroupD_RingBurst(void *owner, KartFxState *payload, void *mo
                 angle = BuildOrientationFromYaw(0.26179934f + angle);
             } }
         }
-        if (g_cupId != 8 && enabled) {
+        if (g_cupId != CUP_DN && enabled) {
             DrawEffect *effect = DrawEffect_SpawnDirect(EffectVfx86_BoostRingCenter_Tick);
             if (effect) effect->driver = payload->kart;
         }

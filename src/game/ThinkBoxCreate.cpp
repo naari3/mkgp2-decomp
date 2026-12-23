@@ -3,8 +3,11 @@
  * three race kinds derive from clEnemyThinkBoxInterface and the unit emits
  * their tables and RTTI. -inline deferred, so the parts are in reverse
  * address order. The parts are the old units (tools/merge_tus.py); their
- * part suffixes are gone, each extern now has one prototype; the
- * members still read the object through their part's view type.
+ * part suffixes are gone and each extern has one prototype. The members
+ * and the C helpers (AI_CalcItemSpeedBonus, AI_UpdateItemUseLogic,
+ * AI_DecideAndUseItem_PairTracking, RankingMgr_UpdatePositions) take the
+ * think box classes below; the sizes follow from ThinkBox_Create's new
+ * (GrandPrix 0x30, the others 0x14).
  */
 class clEnemyThinkBoxInterface {
 public:
@@ -12,7 +15,8 @@ public:
     virtual void Update() = 0;
     virtual void UpdateKart(int kart) = 0;
     virtual void CalcTargetSpeed(int kart) = 0;
-    void *car, *partnerCar;
+    void *car;         /* the human player's car ranked last (RankingMgr_UpdatePositions) */
+    void *partnerCar;  /* and the one ranked first */
     int frame, characterCount;
 };
 /* Versus, client cabinet. */
@@ -38,14 +42,13 @@ public:
     virtual void Update();
     virtual void UpdateKart(int kart);
     virtual void CalcTargetSpeed(int kart);
-    int pathInterval;
-    unsigned char flag18, flag19;
-    /* Two (count, time) pairs the constructor clears and nothing in this
-     * TU reads; names are guesses. */
-    int pairCountA;
-    float pairTimeA;
-    int pairCountB;
-    float pairTimeB;
+    int followDistance;      /* a tenth of the path, in waypoints */
+    unsigned char useBoost;  /* Update: a kart is behind the player */
+    unsigned char useBrake;  /* Update: a kart is ahead */
+    int boostTimer;          /* AI_CalcItemSpeedBonus: bonk penalty frames left */
+    float boostPenalty;
+    int hitTimer;            /* hit penalty frames left */
+    float hitPenalty;
     int selectedKart;
 };
 /* 19 TUs merged by tools/merge_tus.py, .text 0x801e93ac..0x801ec404.
@@ -96,13 +99,13 @@ for (int i = 0; i < 8; ++i)
 if (GetKartSlotCharId(i) == 6) ++characterCount;
 }
 inline clEnemyThinkBoxGrandPrix::clEnemyThinkBoxGrandPrix() {
-pathInterval = Path_GetTotalCount(g_pathSystem) / 10;
-flag18 = 0;
-flag19 = 0;
-pairCountA = 0;
-pairTimeA = lbl_806DA3F4;
-pairCountB = 0;
-pairTimeB = lbl_806DA3F4;
+followDistance = Path_GetTotalCount(g_pathSystem) / 10;
+useBoost = 0;
+useBrake = 0;
+boostTimer = 0;
+boostPenalty = lbl_806DA3F4;
+hitTimer = 0;
+hitPenalty = lbl_806DA3F4;
 selectedKart = -1;
 for (int i = 0; i < 8; ++i) {
 KartDriver *driver = (KartDriver *)g_aiPairRecords[i].driver;
@@ -114,7 +117,6 @@ break;
 }
 inline clEnemyThinkBoxVSsvr::clEnemyThinkBoxVSsvr() { AIItemSlot_ResetAll(); }
 inline clEnemyThinkBoxVScli::clEnemyThinkBoxVScli() { AIItemSlot_ResetAll(); }
-struct ThinkBoxStorage { void *storage; };
 extern "C"clEnemyThinkBoxInterface *ThinkBox_Create() {
 if (g_gameMode == 0) return new clEnemyThinkBoxGrandPrix;
 if (g_isCommHost) {
@@ -180,7 +182,6 @@ int timer26, timer99, timer9A, timer8C, timer9B, timer9D;
 int itemTimer, hitTimer; /* count down each frame in the item-use logic */
 AIKart(int, int, int, int);
 };
-struct ThinkBoxBase;
 extern "C"{
 extern int g_gameMode, g_roundIndex, g_cupId, g_pseudoRandomCounter;
 extern void *g_pathSystem, *g_aiCollisionMgr;
@@ -197,18 +198,7 @@ void AI_SetAvoidance(AIKart *, int);
 void AI_PickRunChance(AIKart *);
 KartDriver *CarObjects_FindByEventType(int, int *);
 }
-struct AISystemBox {
-ThinkBoxBase *p;
-AISystemBox() : p(0) {}
-~AISystemBox() { MemoryManager_TimedFree(p); }
-void reset(ThinkBoxBase *q) {
-if (p != q) { MemoryManager_TimedFree(p); p = q; }
-}
-};
-struct AISystemInitOwner {
-AISystemBox box;
-AISystemInitOwner(void *, void *, int);
-};
+#include "game/types/AISystem.h"
 static inline void ResetRecord(AIPairRecord *p) {
 p->kartId = -1;
 p->driver = 0;
@@ -252,7 +242,7 @@ g_aiPairRecords[i].driver = CarObjects_FindByEventType(driver, &g_aiPairRecords[
 g_aiPairRecords[i].avoidState = 0;
 g_aiPairRecords[i].avoidTimer = -1;
 }
-AISystemInitOwner::AISystemInitOwner(void *path, void *coll, int flag) {
+AISystem::AISystem(PathManager *path, clObjCollChecker *coll, int flag) {
 g_pseudoRandomCounter = 0;
 g_pathSystem = path;
 for (int i = 0; i < 8; ++i) ResetRecord(&g_aiPairRecords[i]);
@@ -265,7 +255,7 @@ PathFollower_EnsureAuxAlloc();
 EnemyItemTable_GetAux();
 EnemyParam_GetAux();
 for (int i = 0; i < 8; ++i) InitializeSlot(i, flag);
-box.reset((ThinkBoxBase *)ThinkBox_Create());
+box.reset(ThinkBox_Create());
 } else {
 g_aiCollisionMgr = 0;
 if (box.p) { MemoryManager_TimedFree(box.p); box.p = 0; }
@@ -280,7 +270,6 @@ public:
     virtual void v8();
     virtual ~AIOwnedController();
 };
-struct AISystemOwner { void *storage; };
 extern "C" {
 void EnemyParam_ReleaseAux();
 void EnemyItemTable_ReleaseAux();
@@ -312,7 +301,7 @@ static inline void ResetRecordSlot(AIPairRecord *p)
     p->avoidTimer = -1;
 }
 
-extern "C" AISystemOwner *AI_SystemDtor(AISystemOwner *self, short deleting)
+extern "C" AISystem *AI_SystemDtor(AISystem *self, short deleting)
 {
     if (self) {
         int offset = 7 * sizeof(Read_U32[0]);
@@ -335,7 +324,7 @@ extern "C" AISystemOwner *AI_SystemDtor(AISystemOwner *self, short deleting)
         EnemyItemTable_Release();
         g_aiCollisionMgr = 0;
         g_pathSystem = 0;
-        if (self) MemoryManager_TimedFree(self->storage);
+        if (self) MemoryManager_TimedFree(self->box.p);
         if (deleting > 0) MemoryManager_TimedFree(self);
     }
     return self;
@@ -346,12 +335,6 @@ extern "C" AISystemOwner *AI_SystemDtor(AISystemOwner *self, short deleting)
 /* ==== game/RankingMgr_UpdatePositions.cpp (0x801eb99c) ==== */
 #pragma use_lmw_stmw on
 extern "C"{
-typedef struct AISpeedOwner {
-void *vtable;
-void *car;
-void *partnerCar;
-int frame;
-} AISpeedOwner;
 extern int g_cupId, g_roundIndex, g_totalLaps;
 extern const float lbl_806DA3E0, lbl_806DA3E4;
 extern float GetBaseSpeedMin(void *, int, int);
@@ -382,14 +365,6 @@ int difference = AI_GetLapDifference(ctrl);
 return AI_CalcLapSpeedBonus(kart, g_totalLaps - lap, difference, rank);
 }
 }
-class RankingThinkBox {
-public:
-virtual void Update();
-virtual void UpdateKart(int);
-void *lastCar;
-void *firstCar;
-};
-struct RankingManager { RankingThinkBox *box; };
 extern "C"{
 void *GetPlayerCarBySlot(int);
 void AIItemSlot_UpdateAll();
@@ -425,26 +400,26 @@ static inline void Notify(void *ctrl) {
 void *coll = g_aiCollisionMgr;
 if (coll) CollisionMgr_Add(coll, AI_GetCollidedObject(ctrl), 0);
 }
-static inline void UpdateKart(RankingManager *self, int i) {
+static inline void UpdateKart(AISystem *self, int i) {
 void *ctrl = Read_U32[i];
 if (ctrl) {
-self->box->UpdateKart(i);
+self->box.p->UpdateKart(i);
 Notify(ctrl);
 }
 }
-static inline void UpdateAll(RankingManager *self) {
+static inline void UpdateAll(AISystem *self) {
 for (int i = 0; i < 8; ++i) UpdateKart(self, i);
 }
-static inline RankingThinkBox *GetThinkBox(RankingManager *self) {
-return self->box;
+static inline clEnemyThinkBoxInterface *GetThinkBox(AISystem *self) {
+return self->box.p;
 }
-void RankingMgr_UpdatePositions(RankingManager *self) {
+void RankingMgr_UpdatePositions(AISystem *self) {
 if (g_gameMode == 1) return;
 if (IsRaceStarted()) {
-RankingThinkBox *box = GetThinkBox(self);
-box->lastCar = FindLast();
-box->firstCar = FindFirst();
-self->box->Update();
+clEnemyThinkBoxInterface *box = GetThinkBox(self);
+box->car = FindLast();
+box->partnerCar = FindFirst();
+self->box.p->Update();
 AIItemSlot_UpdateAll();
 }
 UpdateAll(self);
@@ -515,12 +490,6 @@ float PSVECSquareDistance(const Vec *a, const Vec *b);
 void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
 #include "game/PathCursor.h"
 }
-struct AIFrameOwner : AISpeedOwner {
-char opaque10[8];
-unsigned char flag18, flag19;
-char opaque1A[0x12];
-int selectedKart;
-};
 struct AIFramePosition : Vec {
 AIFramePosition(float a, float b, float c) { x=a; y=b; z=c; }
 ~AIFramePosition() {}
@@ -610,20 +579,19 @@ rivalRemaining *= count;
 playerProgress += playerRemaining;
 rivalProgress += rivalRemaining;
 }
-#define self ((AIFrameOwner *)this)
 void clEnemyThinkBoxGrandPrix::Update() {
 float distance;
 int maxFrames = g_aiStartPhaseFrames;
-++self->frame;
-if (maxFrames < self->frame) self->frame=maxFrames;
-KartDriver *player = CarObject_GetRenderObj(self->car);
+++this->frame;
+if (maxFrames < this->frame) this->frame=maxFrames;
+KartDriver *player = CarObject_GetRenderObj(this->car);
 float *mtx = KartDriver_GetKartRootMtx(player);
 float px=mtx[3],py=mtx[7],pz=mtx[11];
 int pairIndex;
 FrameUpdatePairs(pairIndex, player, px, py, pz);
 int waypoint;
-if (self->selectedKart < 0) waypoint=Waypoint_FindNearest(g_pathSystem,0,px,py,pz,lbl_806DA3E8);
-else waypoint=g_aiPairRecords[self->selectedKart].waypoint;
+if (this->selectedKart < 0) waypoint=Waypoint_FindNearest(g_pathSystem,0,px,py,pz,lbl_806DA3E8);
+else waypoint=g_aiPairRecords[this->selectedKart].waypoint;
 {
 int nearest=-1;
 AIFramePosition pos(mtx[3],mtx[7],mtx[11]);
@@ -655,7 +623,7 @@ p->catchupDistanceSq=lbl_806DA3F4;
 }
 }
 int behindIndex;
-self->flag18 = behindIndex = 0;
+this->useBoost = behindIndex = 0;
 if (player->rank == 0) {
 KartDriver *behind = 0;
 AIPairRecord *behindRecord;
@@ -666,12 +634,12 @@ FrameRaceProgress(player, waypoint, behind, behindRecord, playerProgress, rivalP
 clEnemyParam4Player_Get();
 if (clEnemyParam4Player_GetLeadGap() <= lbl_806DA3E0 * (float)playerProgress -
 lbl_806DA3E0 * (float)rivalProgress) {
-self->flag18 = 1;
+this->useBoost = 1;
 }
 }
 }
 int aheadIndex;
-self->flag19 = aheadIndex = 0;
+this->useBrake = aheadIndex = 0;
 if (player->rank == 5) {
 KartDriver *ahead = 0;
 AIPairRecord *aheadRecord;
@@ -682,7 +650,7 @@ FrameRaceProgress(player, waypoint, ahead, aheadRecord, playerProgress, rivalPro
 clEnemyParam4Player_Get();
 if (clEnemyParam4Player_GetTrailGap() <= lbl_806DA3E0 * (float)rivalProgress -
 lbl_806DA3E0 * (float)playerProgress) {
-self->flag19 = 1;
+this->useBrake = 1;
 }
 }
 }
@@ -724,16 +692,9 @@ if (p) p->speedBonus=lbl_806DA3F4;
 }
 #pragma use_lmw_stmw reset
 
-#undef self
 /* ==== game/AI_PerKartUpdate.cpp (0x801eaca0) ==== */
 #pragma use_lmw_stmw on
 #include "game/types/AIItemSlot.h"
-class KartAI {
-public:
-virtual void v8();
-virtual void vC();
-virtual void Think(int kart);
-};
 extern "C"{
 extern int g_cupId;
 extern int g_roundIndex;
@@ -773,7 +734,6 @@ mode = g_gameMode;
 items = AI_GetItemList(GetEnemyParam(), mode, cup, round, kart);
 return items;
 }
-#define self ((KartAI *)this)
 void clEnemyThinkBoxGrandPrix::UpdateKart(int kart) {
 void *ctrl = Read_U32[kart];
 if (ctrl == 0) return;
@@ -781,7 +741,7 @@ if (!IsRaceStarted()) {
 float speed = StartSpeed(kart);
 KartController_SetTargetSpeed(ctrl, speed, speed);
 } else {
-self->Think(kart);
+CalcTargetSpeed(kart);
 }
 KartController_TimedUpdate(ctrl);
 if (AI_HasItemBoxHit(ctrl)) {
@@ -795,15 +755,13 @@ AI_SetItemRestore(ctrl, items[ReplayRandCursor_Advance(items, count, 0)]);
 }
 #pragma use_lmw_stmw reset
 
-#undef self
 /* ==== game/AI_CalcGPTargetSpeed.c (0x801ea6f0) ==== */
 #pragma use_lmw_stmw on
 extern "C" {
-typedef struct GPOwner { AISpeedOwner common; int field10, followDistance; } GPOwner;
 extern GPSpeedParams *GetKartTuningGPSpeedParams(void *, int, int, int);
 extern int abs(int);
-extern float AI_CalcItemSpeedBonus(struct AIItemState *, int, float, float);
-extern void AI_UpdateItemUseLogic(struct AIItemOwner *, int);
+extern float AI_CalcItemSpeedBonus(struct clEnemyThinkBoxGrandPrix *, int, float, float);
+extern void AI_UpdateItemUseLogic(clEnemyThinkBoxInterface *, int);
 static inline void GPSetSpeed(void *ctrl, float min, float max) {
 KartController_SetTargetSpeed(ctrl, 10.0f * (1000.0f * min), 10.0f * (1000.0f * max));
 }
@@ -827,9 +785,9 @@ int difference = AI_GetLapDifference(ctrl);
 return AI_CalcLapSpeedBonus(kart, g_totalLaps - lap, difference, rank);
 }
 }
-static inline float GPDistanceBonus(GPOwner *self, void *ctrl, int kart) {
+static inline float GPDistanceBonus(clEnemyThinkBoxGrandPrix *self, void *ctrl, int kart) {
 int rank = KartController_GetRenderObj(ctrl)->rank;
-return AI_CalcDistanceSpeedBonus(kart, CarObject_GetRenderObj(self->common.car)->rank, rank);
+return AI_CalcDistanceSpeedBonus(kart, CarObject_GetRenderObj(self->car)->rank, rank);
 }
 static inline int HasFlags(ItemEffectBus *status, unsigned long long mask) {
 unsigned long long flags = status->mask;
@@ -861,7 +819,7 @@ static inline float GPScaleFollowDelta(int delta, float factor) {
 float value = delta;
 return factor * value;
 }
-static inline float FollowBonus(GPOwner *self, AIPairRecord *record, AIPairRecord *other, int mode) {
+static inline float FollowBonus(clEnemyThinkBoxGrandPrix *self, AIPairRecord *record, AIPairRecord *other, int mode) {
 int delta;
 float bonus;
 if (record->avoidState) return 0.0f;
@@ -874,10 +832,9 @@ else { if (bonus < 0.0f) bonus = -bonus; }
 return bonus;
 }
 }
-#define self ((GPOwner *)this)
 void clEnemyThinkBoxGrandPrix::CalcTargetSpeed(int kart) {
 AIPairRecord *record = &g_aiPairRecords[kart];
-if (self->common.frame < g_aiStartPhaseFrames) {
+if (this->frame < g_aiStartPhaseFrames) {
 GPInitialSpeed(kart);
 record->avoidState = 2;
 record->avoidTimer = 1;
@@ -909,7 +866,7 @@ driver = (KartDriver *)other->driver;
 if (driver && (candidateRank = driver->rank, targetRank = rank - distance, targetRank == candidateRank)) {
 if (driver->slot < 0 || driver->slot > 3) break;
 if (candidateRank == 0) {
-bonus = FollowBonus(self, record, other, 1);
+bonus = FollowBonus(this, record, other, 1);
 min += bonus; max += bonus;
 break;
 } else {
@@ -922,12 +879,12 @@ if (record->avoidState == 0) {
 if (!other) record->avoidTimer = -1;
 else if (!HasFlags(((KartDriver *)other->driver)->itemBus, ~(unsigned long long)0)) {
 int separation = abs(record->waypoint - other->waypoint);
-if (separation < self->followDistance) {
-bonus = FollowBonus(self, record, other, 2);
+if (separation < this->followDistance) {
+bonus = FollowBonus(this, record, other, 2);
 min += bonus; max += bonus;
 }
-if (self->followDistance < separation) {
-bonus = FollowBonus(self, record, other, 1);
+if (this->followDistance < separation) {
+bonus = FollowBonus(this, record, other, 1);
 min += bonus; max += bonus;
 }
 } else record->avoidTimer = -1;
@@ -939,40 +896,22 @@ if (record->avoidTimer <= 0) { record->avoidState = 0; record->avoidTimer = -1; 
 }
 bonus = GPLapBonus(ctrl, kart);
 max += bonus; min += bonus;
-bonus = AI_CalcItemSpeedBonus((struct AIItemState *)self, kart, min, max);
+bonus = AI_CalcItemSpeedBonus(this, kart, min, max);
 min += bonus; max += bonus;
-bonus = GPDistanceBonus(self, ctrl, kart);
+bonus = GPDistanceBonus(this, ctrl, kart);
 min += bonus; max += bonus;
 bonus = record->speedBonus;
 min += bonus; max += bonus;
-AI_UpdateItemUseLogic((struct AIItemOwner *)self, kart);
+AI_UpdateItemUseLogic(this, kart);
 GPSetSpeed(ctrl, min, max);
 }
 }
 #pragma use_lmw_stmw reset
 
-#undef self
 /* ==== game/AI_CalcItemSpeedBonus.c (0x801ea500) ==== */
 #pragma use_lmw_stmw on
 #pragma cplusplus off
 C_REGION_BEGIN
-typedef struct KartObj KartObj;
-struct KartObj {
-unsigned char pad_000[0xF0];
-int hitCooldown;
-};
-typedef struct AIItemState {
-char pad0[0x4];
-void *car;
-char pad8[0x10];
-unsigned char useBoost;
-unsigned char useBrake;
-char pad1A[2];
-int boostTimer;
-float boostPenalty;
-int hitTimer;
-float hitPenalty;
-} AIItemState;
 extern void *clEnemyParam4Player_Get(void);
 extern float clEnemyParam4Player_GetBoostBonus(void *param);
 extern float clEnemyParam4Player_GetBrakePenalty(void *param);
@@ -986,12 +925,12 @@ unsigned long long f = s->mask;
 f |= s->snapshot;
 return (f & mask) != 0;
 }
-float AI_CalcItemSpeedBonus(AIItemState *self, int kart, float min, float max) {
+float AI_CalcItemSpeedBonus(struct clEnemyThinkBoxGrandPrix *self, int kart, float min, float max) {
 ItemEffectBus *status;
-KartObj *kartObj;
+struct AIKart *kartObj;
 void *param;
 float bonus;
-kartObj = (KartObj *)Read_U32[kart];
+kartObj = (struct AIKart *)Read_U32[kart];
 param = clEnemyParam4Player_Get();
 status = CarObject_GetRenderObj(self->car)->itemBus;
 bonus = 0.0f;
@@ -1019,8 +958,8 @@ self->hitPenalty = clEnemyParam4Player_GetHitPenalty(param);
 }
 if (KartStatus_HasFlag(status, 0x10000)) {
 int cooldown = AI_GetHitCooldown(kart);
-if (cooldown > 0 && kartObj->hitCooldown < cooldown) {
-kartObj->hitCooldown = cooldown;
+if (cooldown > 0 && kartObj->hitTimer < cooldown) {
+kartObj->hitTimer = cooldown;
 }
 }
 if (self->hitTimer > 0) {
@@ -1043,10 +982,6 @@ C_REGION_END
 #include "game/clNormal3D.h"
 #include "game/auto_ONKARTHIT_block.h"
 #include "game/AIItemSlot.h"
-struct AIItemOwner {
-void *vtable;
-void *car;
-};
 extern "C"{
 extern int g_totalLaps;
 KartDriver *KartController_GetRenderObj(void *);
@@ -1073,7 +1008,7 @@ static inline void Decrement(int timer, int &result) {
 result = timer;
 if (timer > 0) result = timer - 1;
 }
-extern "C"void AI_UpdateItemUseLogic(AIItemOwner *self, int kart) {
+extern "C"void AI_UpdateItemUseLogic(clEnemyThinkBoxInterface *self, int kart) {
 AIKart *ctrl = (AIKart *)Read_U32[kart];
 int rank;
 int laps;
@@ -1207,7 +1142,7 @@ record->inSpeedRange = 0;
 static inline float GetRangeSq( ) { float range = GroupBonusRule_GetRadius( ); range *= range; return range; }
 }
 void clEnemyThinkBoxVSsvr::Update() {
-AISpeedOwner *self = (AISpeedOwner *)this;
+clEnemyThinkBoxVSsvr *self = this;
 KartDriver *player;
 Vec3 position;
 AIPairRecord *base;
@@ -1284,7 +1219,6 @@ unsigned char KartMovement_CanReceiveItem(void *, int);
 static inline int ItemAt(const int *items, unsigned int index) {
 return items[index];
 }
-#define self ((KartAI *)this)
 void clEnemyThinkBoxVSsvr::UpdateKart(int kart) {
 void *ctrl = Read_U32[kart];
 if (!ctrl) return;
@@ -1293,7 +1227,7 @@ if (!IsRaceStarted()) {
 float speed = StartSpeed(kart);
 KartController_SetTargetSpeed(ctrl, speed, speed);
 } else {
-self->Think(kart);
+CalcTargetSpeed(kart);
 }
 AIItemSlot_SetPosition(kart, AI_GetPosition(ctrl));
 g_aiItemSlots[kart].speed = AI_GetYawF(ctrl);
@@ -1317,7 +1251,6 @@ AIItemSlot_SetGrantedItem(kart, item);
 }
 #pragma use_lmw_stmw reset
 
-#undef self
 /* ==== game/AI_CalcTargetSpeed_PairTracking.c (0x801e9a84) ==== */
 #pragma use_lmw_stmw on
 extern "C" {
@@ -1328,7 +1261,7 @@ extern "C" {
 static inline void PairSetSpeed(void *ctrl, float min, float max) {
 KartController_SetTargetSpeed(ctrl, 10.0f * (1000.0f * min), 10.0f * (1000.0f * max));
 }
-extern void AI_DecideAndUseItem_PairTracking(AISpeedOwner *, int);
+extern void AI_DecideAndUseItem_PairTracking(clEnemyThinkBoxInterface *, int);
 static inline float PairLapBonus(void *ctrl, int kart, int rank, int lap) {
 int difference = AI_GetLapDifference(ctrl);
 return AI_CalcLapSpeedBonus(kart, (long)g_totalLaps - lap, difference, rank);
@@ -1394,7 +1327,7 @@ rank = KartController_GetRenderObj(ctrl)->rank;
 lap = KartController_GetRenderObj(ctrl)->lap;
 bonus = PairLapBonus(ctrl, kart, rank, lap);
 min += bonus; max += bonus;
-AI_DecideAndUseItem_PairTracking((AISpeedOwner *)self, kart);
+AI_DecideAndUseItem_PairTracking((clEnemyThinkBoxInterface *)self, kart);
 bonus = record->speedBonus;
 min += bonus; max += bonus;
 PairSetSpeed(ctrl, min, max);
@@ -1420,7 +1353,7 @@ extern unsigned char AI_CheckTargetInRange(int, Vec3, Vec3, float);
 extern unsigned char AI_RollItemUseProbability(int);
 extern int GetCourseSectionType(int);
 extern void AI_UseItem(void *, void *);
-void AI_DecideAndUseItem_PairTracking(AISpeedOwner *self, int kart) {
+void AI_DecideAndUseItem_PairTracking(clEnemyThinkBoxInterface *self, int kart) {
 AIKart *ctrl = (AIKart *)Read_U32[kart];
 AIPairRecord *record = &g_aiPairRecords[kart];
 int decisionValue;
@@ -1475,12 +1408,6 @@ AIItemSlot_SetItemTarget(kart, ((KartDriver *)target)->raceSlot);
 /* ==== game/fn_801E96BC.c (0x801e96bc) ==== */
 #pragma use_lmw_stmw on
 extern "C" {
-typedef struct AISystemState {
-void *vtable;
-void *car;
-void *partnerCar; /* clEnemyThinkBoxInterface layout */
-int frame;
-} AISystemState;
 typedef Vec3 AIVec;
 extern const float lbl_806DA3E8;
 extern const float lbl_806DA3EC;
@@ -1513,7 +1440,6 @@ record->nearestDriver = other->driver;
 }
 }
 }
-#define self ((AISystemState *)this)
 void clEnemyThinkBoxVScli::Update() {
 AIPairRecord *record;
 AIPairRecord *base;
@@ -1521,8 +1447,8 @@ int i;
 AIVec p;
 AIVec pos;
 base = (AIPairRecord *)g_aiStartPhaseFrames;
-self->frame++;
-if ((int)base < self->frame) self->frame = (int)base;
+this->frame++;
+if ((int)base < this->frame) this->frame = (int)base;
 base = g_aiPairRecords;
 for (i = 0; i < 8; ++i) {
 record = &base[i];
@@ -1539,7 +1465,6 @@ FindNearestKart(record, base, &pos, &p);
 }
 #pragma use_lmw_stmw reset
 
-#undef self
 /* ==== game/fn_801E9594.cpp (0x801e9594) ==== */
 extern "C"{
 float GetKartTuningSpeedFactor(void *param, int cup, int round, int kart);
@@ -1550,7 +1475,6 @@ void AI_SetYaw(void *kart, float v);
 void AI_SetPosition(void *kart, int v);
 void AI_SetItemRestore(void *kart, int v);
 }
-#define self ((KartAI *)this)
 void clEnemyThinkBoxVScli::UpdateKart(int kart) {
 void *ctrl = Read_U32[kart];
 int target;
@@ -1561,7 +1485,7 @@ if (!IsRaceStarted()) {
 float speed = StartSpeed(kart);
 KartController_SetTargetSpeed(ctrl, speed, speed);
 } else {
-self->Think(kart);
+CalcTargetSpeed(kart);
 }
 AI_SetPosition(ctrl, AIItemSlot_GetEntry(kart));
 AI_SetYaw(ctrl, g_aiItemSlots[kart].speed);
@@ -1573,7 +1497,6 @@ AI_SetItemRestore(ctrl, target);
 }
 }
 
-#undef self
 /* ==== game/AI_CalcVSTargetSpeed.c (0x801e93ac) ==== */
 #pragma use_lmw_stmw on
 extern "C" {

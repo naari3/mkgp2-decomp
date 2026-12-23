@@ -1,0 +1,6 @@
+# Whitespace-only commits, skipped by `git blame` when
+# `git config blame.ignoreRevsFile .git-blame-ignore-revs` is set
+# (GitHub reads this file by itself).
+
+# Re-indent EffectSteering and Item_Pooka (tools/reindent.py)
+d49d66c59f94d89bce3a58fac4c806824cae31ed

@@ -1,5 +1,6 @@
 #define STRIPPED_HEADER_FUNCTION HudFlow_StrippedHeaderFunction
 #include "game/types/StrippedHeaderFunction.h"
+#include "game/GameIds.h"
 #include "game/types/clResultType00.h"
 clResultType00::clResultType00() {
     int cup=g_cupId;
@@ -49,7 +50,7 @@ void clResultType00::Leave(unsigned int state) {
         case 1: self->state=2; break;
         case 2:
             self->state=4;
-            if (RoundResult_GetInstance()->rankImproved == 1 && g_roundIndex != 3 && g_roundIndex != 7 && g_cupId < 9) {
+            if (RoundResult_GetInstance()->rankImproved == 1 && g_roundIndex != 3 && g_roundIndex != 7 && g_cupId < CUP_MR_CHALLENGE) {
                 FlashFx_FadeOut(g_flashFx); self->state=3;
             }
             if ((unsigned char)(RoundResult_GetInstance()->ending >= 0) == 1) {

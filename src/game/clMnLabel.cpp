@@ -4,6 +4,7 @@
 
 #define GAME_FLOWFADERF_DEFAULT_CTOR_OUT_OF_LINE
 #include "game/FlowCountdown.h"
+#include "game/GameIds.h"
 #include "game/types/clMnTaskInterface.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
@@ -135,7 +136,7 @@ void clMnLabel::Finish() {
 }
 
 clMnLabel::~clMnLabel() {
-    if (g_ccClass != 0) {
+    if (g_ccClass != CCCLASS_50) {
         ReleaseResource(0x8C5);
     }
     MnTaskManager_KillAll(list.p);
@@ -146,7 +147,7 @@ clMnLabel::clMnLabel(int cur_, int layer_, int id)
     : clMnTaskInterface(id), list(new clMnTaskManager), cur(cur_), prev(cur_), layer(layer_),
       fade(new clFloatCounter(0.0f)), slideOut(new clFloatCounter(0.0f)),
       slideIn(new clFloatCounter(0.0f)), scale(new clFloatCounter(0.0f)) {
-    if (g_ccClass != 0) {
+    if (g_ccClass != CCCLASS_50) {
         PreloadResource(0x8C5);
     }
     bg = new clFloatCounter[2];

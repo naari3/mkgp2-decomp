@@ -7,6 +7,7 @@
  */
 
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/GameIds.h"
 #include "game/HudManager.h"
 #include "game/FlowScene.h"
 #include "game/types/RaceHudSlots.h"
@@ -370,13 +371,13 @@ extern "C" void HudManager_ShowChallengeResult(HudManager *self, unsigned char a
 
 extern "C" void HudManager_ShowFinish(HudManager *self) {
     if (!FlowSceneList_Contains(self->list.p, 0x10)) {
-        if (g_gameMode != 2) {
+        if (g_gameMode != GAMEMODE_VS) {
             clStartNum_Unload();
             clStartGo_Unload();
             clRaceCountNum_Unload();
             clTimeupDisp::Unload();
         }
-        if (g_gameMode == 1) {
+        if (g_gameMode == GAMEMODE_TA) {
             FlowSceneList *list = self->list.p;
             TaskList_Add(list, new clCSResultTA(5, 0x10), 0);
             self->style = 1;
@@ -604,7 +605,7 @@ HUDInitView::HUDInitView(int value) : owner(new HUDList)
     unused74 = 0.0f;
     style = -1;
     memset(entries, 0, sizeof(entries));
-    if (g_cupId >= 9 && g_cupId <= 16) {
+    if (g_cupId >= CUP_MR_CHALLENGE && g_cupId <= CUP_DN_CHALLENGE) {
         clStartGo_Load();
         clCpopSuccess_Preload();
         clCpopFail_Preload();
@@ -619,7 +620,7 @@ HUDInitView::HUDInitView(int value) : owner(new HUDList)
         clMrrDisp2_Load();
         clCoinDisp_Load();
     }
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         clCSResultGP_Load();
     }
 }

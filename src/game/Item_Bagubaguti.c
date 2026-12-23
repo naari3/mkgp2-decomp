@@ -51,12 +51,6 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub)
     float d;
     Vec dir;
     float sn;
-    float dx;
-    float dz;
-    float nx;
-    float nz;
-    float ox;
-    float oz;
     int collision;
 
     switch (self->subStep) {
@@ -179,7 +173,6 @@ void Item_Tick_Bagubaguti(ItemObject *self)
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     Vec pos;
     Vec rot;
-    int landed;
 
     switch (self->state) {
     case 0:

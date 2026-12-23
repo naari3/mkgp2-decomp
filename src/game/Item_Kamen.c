@@ -1,5 +1,6 @@
 /* ---- Item_Kamen.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
@@ -269,8 +270,8 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
         break;
     }
     Item_HomingScanAndSteer(self, &self->rotation.y, 0);
-    range = (g_ccClass == 0) ? 1.0f : 2.0f;
-    speedCap = (g_ccClass == 0) ? 17.0f : 22.0f;
+    range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
+    speedCap = (g_ccClass == CCCLASS_50) ? 17.0f : 22.0f;
     Item_AccelClampVelocity(self, speedCap, range);
     RaceVoice_OnItemMove(&self->position.x);
     Item_DecayVelocityScalar(self, 2.0f);
@@ -410,7 +411,7 @@ void Item_Tick_Kamen(ItemObject *self)
 
     switch (self->state) {
     case 0:
-        if (g_gameMode == 2) {
+        if (g_gameMode == GAMEMODE_VS) {
             self->variant = 0;
         } else {
             self->variant = Rand_RangeIntMax(2);

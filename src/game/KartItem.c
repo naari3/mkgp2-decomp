@@ -18,8 +18,10 @@ struct KartDriver;
 typedef struct KartDriver Driver; /* EffectBus.h names it Driver */
 struct Accessory { unsigned char opaque[48]; Accessory(KartDriver*); };
 struct EffectState { unsigned char opaque[40]; EffectState(KartDriver*); };
+/* clFAllDisp (game/types/clFAllDisp.h) is abstract there (a pure slot keeps
+ * its table in place), so it cannot be new-ed here: HUD28 stands in. */
 struct HUD28 { unsigned char pad00[8]; float x,y; unsigned char pad10[12]; HUD28(); };
-struct HUD16 { unsigned char pad00[8]; float x,y; HUD16(); };
+#include "game/types/clMslDisp.h"
 struct HUD12 { unsigned char opaque[12]; HUD12(); };
 struct HUD36 { unsigned char opaque[36]; HUD36(); };
 #include "game/types/clNormal3D.h"
@@ -61,48 +63,42 @@ int JObj_IsForwardDotBelowThreshold(KartDriver *o, Vec3 *from, Vec3 *to)
     return 0;
 }
 
-/* JObj_SetExpressionByIndex @ 0x8003DDAC: show the face joint for the
- * requested expression and hide the other three. */
-
 void JObj_Show(void *character, void *joint, unsigned int flags);
 void JObj_Hide(void *character, void *joint, unsigned int flags);
 
-typedef struct ExprObj {
-    unsigned char pad0[0x1C];
-    void *character;
-    unsigned char pad20[0x140 - 0x20];
-    void *face[4];
-} ExprObj;
 
-int JObj_SetExpressionByIndex(ExprObj *self, int index)
+/* JObj_SetExpressionByIndex @ 0x8003DDAC: show the bazooka accessory's
+ * joint for the shot (banana, poison banana, dash mushroom or killer) and
+ * hide the other three. */
+int JObj_SetExpressionByIndex(KartDriver *self, int index)
 {
-    if (self->character == 0) {
+    if (self->accessory == 0) {
         return 0;
     }
     switch (index) {
     case 0:
-        if (self->face[0]) JObj_Show(self->character, self->face[0], 0x10);
-        if (self->face[1]) JObj_Hide(self->character, self->face[1], 0x10);
-        if (self->face[2]) JObj_Hide(self->character, self->face[2], 0x10);
-        if (self->face[3]) JObj_Hide(self->character, self->face[3], 0x10);
+        if (self->bazookaBananaJoint) JObj_Show(self->accessory, self->bazookaBananaJoint, 0x10);
+        if (self->bazookaPoisonBananaJoint) JObj_Hide(self->accessory, self->bazookaPoisonBananaJoint, 0x10);
+        if (self->bazookaDashMushroomJoint) JObj_Hide(self->accessory, self->bazookaDashMushroomJoint, 0x10);
+        if (self->bazookaKillerJoint) JObj_Hide(self->accessory, self->bazookaKillerJoint, 0x10);
         break;
     case 1:
-        if (self->face[0]) JObj_Hide(self->character, self->face[0], 0x10);
-        if (self->face[1]) JObj_Show(self->character, self->face[1], 0x10);
-        if (self->face[2]) JObj_Hide(self->character, self->face[2], 0x10);
-        if (self->face[3]) JObj_Hide(self->character, self->face[3], 0x10);
+        if (self->bazookaBananaJoint) JObj_Hide(self->accessory, self->bazookaBananaJoint, 0x10);
+        if (self->bazookaPoisonBananaJoint) JObj_Show(self->accessory, self->bazookaPoisonBananaJoint, 0x10);
+        if (self->bazookaDashMushroomJoint) JObj_Hide(self->accessory, self->bazookaDashMushroomJoint, 0x10);
+        if (self->bazookaKillerJoint) JObj_Hide(self->accessory, self->bazookaKillerJoint, 0x10);
         break;
     case 2:
-        if (self->face[0]) JObj_Hide(self->character, self->face[0], 0x10);
-        if (self->face[1]) JObj_Hide(self->character, self->face[1], 0x10);
-        if (self->face[2]) JObj_Show(self->character, self->face[2], 0x10);
-        if (self->face[3]) JObj_Hide(self->character, self->face[3], 0x10);
+        if (self->bazookaBananaJoint) JObj_Hide(self->accessory, self->bazookaBananaJoint, 0x10);
+        if (self->bazookaPoisonBananaJoint) JObj_Hide(self->accessory, self->bazookaPoisonBananaJoint, 0x10);
+        if (self->bazookaDashMushroomJoint) JObj_Show(self->accessory, self->bazookaDashMushroomJoint, 0x10);
+        if (self->bazookaKillerJoint) JObj_Hide(self->accessory, self->bazookaKillerJoint, 0x10);
         break;
     default:
-        if (self->face[0]) JObj_Hide(self->character, self->face[0], 0x10);
-        if (self->face[1]) JObj_Hide(self->character, self->face[1], 0x10);
-        if (self->face[2]) JObj_Hide(self->character, self->face[2], 0x10);
-        if (self->face[3]) JObj_Show(self->character, self->face[3], 0x10);
+        if (self->bazookaBananaJoint) JObj_Hide(self->accessory, self->bazookaBananaJoint, 0x10);
+        if (self->bazookaPoisonBananaJoint) JObj_Hide(self->accessory, self->bazookaPoisonBananaJoint, 0x10);
+        if (self->bazookaDashMushroomJoint) JObj_Hide(self->accessory, self->bazookaDashMushroomJoint, 0x10);
+        if (self->bazookaKillerJoint) JObj_Show(self->accessory, self->bazookaKillerJoint, 0x10);
         break;
     }
     return 1;
@@ -766,7 +762,7 @@ void KartItem_SetParticipantIndex(KartDriver *obj, int value)
  * Kart rank-slot registration, 0x8003F418..0x8003F518.
  */
 
-int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, void *name,
+int RankSlot_AppendOrUpdate(unsigned char kart, int slotIndex, int character, void *name,
                             unsigned char b18, unsigned char b19, int icon, unsigned char b28,
                             float f20, float f24, int index);
 
@@ -843,14 +839,14 @@ void KartItem_TriggerStateAction(KartDriver *item) {
 
 /* The kart's movement side is the KartDriver itself. */
 
-unsigned int KartMovement_CanReceiveItem(KartDriver *km, unsigned char param_2) {
+unsigned int KartMovement_CanReceiveItem(KartDriver *km, unsigned char checkNoItems) {
     int state = km->currentState;
     if (state == -1) return 0;
     if (state == -1) return 0;
     if (state == 0x17) return 0;
     if (state == 0x1c) return 0;
     if (km->refusesItems == 1) return 0;
-    if ((param_2 != 0) && (km->noItems == 1)) return 0;
+    if ((checkNoItems != 0) && (km->noItems == 1)) return 0;
     return 1;
 }
 
@@ -1417,13 +1413,13 @@ kart->face = 0;
 }
 if (GetItemKind(kart->currentItemId) == 9) {
 if (kart->currentItemId == 0x6C) {
-JObj_SetExpressionByIndex((ExprObj *)kart, 0);
+JObj_SetExpressionByIndex(kart, 0);
 } else if (kart->currentItemId == 0x6D) {
-JObj_SetExpressionByIndex((ExprObj *)kart, 1);
+JObj_SetExpressionByIndex(kart, 1);
 } else if (kart->currentItemId == 0x6E) {
-JObj_SetExpressionByIndex((ExprObj *)kart, 2);
+JObj_SetExpressionByIndex(kart, 2);
 } else if (kart->currentItemId == 0x6F) {
-JObj_SetExpressionByIndex((ExprObj *)kart, 3);
+JObj_SetExpressionByIndex(kart, 3);
 }
 kart->showAccessory = 1;
 }
@@ -1752,10 +1748,6 @@ out[3][2] = m[2][3];
 typedef struct HSD_AObj HSD_AObj;
 typedef struct HSD_DObj HSD_DObj;
 typedef struct HSD_RObj HSD_RObj;
-typedef struct KartDriverJoints {
-unsigned char pad000[0xE8];
-HSD_JObj *joints[18];
-} KartDriverJoints;
 extern void __assert(const char *file, int line, const char *expr);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 static inline unsigned char HSD_JObjMtxIsDirty_p8(HSD_JObj *jobj)
@@ -1775,58 +1767,58 @@ static inline float (*JointMatrix_p8(HSD_JObj *jobj))[4]
 return jobj == 0 ? 0 : HSD_JObjGetMtxPtr(jobj);
 }
 
-float (*KartDriver_GetJointByIdx_p8(KartDriverJoints *driver, int idx))[4]
+float (*KartDriver_GetJointByIdx_p8(KartDriver *driver, int idx))[4]
 {
 if (idx == 0) {
-return JointMatrix_p8(driver->joints[0]);
+return JointMatrix_p8(driver->wheel[0]);
 }
 if (idx == 1) {
-return JointMatrix_p8(driver->joints[1]);
+return JointMatrix_p8(driver->wheel[1]);
 }
 if (idx == 2) {
-return JointMatrix_p8(driver->joints[2]);
+return JointMatrix_p8(driver->wheel[2]);
 }
 if (idx == 3) {
-return JointMatrix_p8(driver->joints[3]);
+return JointMatrix_p8(driver->wheel[3]);
 }
 if (idx == 4) {
-return JointMatrix_p8(driver->joints[4]);
+return JointMatrix_p8((HSD_JObj *)driver->ground[0]);
 }
 if (idx == 5) {
-return JointMatrix_p8(driver->joints[5]);
+return JointMatrix_p8((HSD_JObj *)driver->ground[1]);
 }
 if (idx == 6) {
-return JointMatrix_p8(driver->joints[6]);
+return JointMatrix_p8((HSD_JObj *)driver->ground[2]);
 }
 if (idx == 7) {
-return JointMatrix_p8(driver->joints[7]);
+return JointMatrix_p8((HSD_JObj *)driver->ground[3]);
 }
 if (idx == 8) {
-return JointMatrix_p8(driver->joints[9]);
+return JointMatrix_p8(driver->engine);
 }
 if (idx == 9) {
-return JointMatrix_p8(driver->joints[10]);
+return JointMatrix_p8(driver->body);
 }
 if (idx == 12) {
-return JointMatrix_p8(driver->joints[13]);
+return JointMatrix_p8(driver->handNull);
 }
 if (idx == 13) {
-return JointMatrix_p8(driver->joints[14]);
+return JointMatrix_p8(driver->teresa);
 }
 if (idx == 14) {
-return JointMatrix_p8(driver->joints[15]);
+return JointMatrix_p8(driver->info);
 }
 if (idx == 15) {
-return JointMatrix_p8(driver->joints[16]);
+return JointMatrix_p8(driver->head);
 }
-if (idx == 16 && driver->joints[17] != 0) {
-return JointMatrix_p8(driver->joints[17]);
+if (idx == 16 && driver->fireJoint != 0) {
+return JointMatrix_p8(driver->fireJoint);
 }
 if (idx == 10) {
-return JointMatrix_p8(driver->joints[11]);
+return JointMatrix_p8(driver->mufflerL);
 }
 if (idx == 11) {
-return JointMatrix_p8(driver->joints[12]);
+return JointMatrix_p8(driver->mufflerR);
 }
 return 0;
 }
@@ -2912,10 +2904,10 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,float
     }
     if (self->localPlayer==1) {
         self->fAllDisp=(struct KartHelper *)new HUD28();
-        self->mslDisp=(struct KartHelper *)new HUD16();
+        self->mslDisp=(struct KartHelper *)new clMslDisp();
         HUD28 *h28=(HUD28 *)self->fAllDisp;
         if (h28) { h28->x=390.0f; h28->y=350.0f; }
-        HUD16 *h16=(HUD16 *)self->mslDisp;
+        clMslDisp *h16=(clMslDisp *)self->mslDisp;
         if (h16) { h16->x=310.0f; h16->y=180.0f; }
     } else { self->fAllDisp=0; self->mslDisp=0; }
     self->tireFX=new TireFX(characterId,mode,self->wheel[0],self->wheel[1],self->wheel[2],self->wheel[3]);

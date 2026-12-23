@@ -19,6 +19,7 @@
  * included headers is spelled FlowFader here so the two do not collide. */
 #define clCounterInterface FlowFader
 #include "game/RaceDigitGapPrivate.h"
+#include "game/GameIds.h"
 #include "game/types/PlayerData.h"
 #include "game/types/clCDispInterface.h"
 #include "game/types/HudPosition.h"
@@ -132,7 +133,7 @@ clNoDisp::clNoDisp(int layer_)
     sprite = SpriteHandle_CreateDefault(&ctrl, layer);
     SpriteHandle_SetActiveFlag(sprite, 0);
     SpriteHandle_RecomputeCull(sprite);
-    if (g_gameMode != 2) state = 5;
+    if (g_gameMode != GAMEMODE_VS) state = 5;
 }
 
 clNoDisp::~clNoDisp() {
@@ -227,7 +228,7 @@ clNameDisp::clNameDisp(int layer_)
     }
     if (ServiceEnable_Get() && !ServiceValue_Get() && Sci2Card_IsCardInReader())
         index = 0;
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         index += 2;
         TexMgr_SetAlign(text, 0);
     } else {

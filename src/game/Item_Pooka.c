@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
@@ -207,8 +208,8 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             }
             break;
         case 2:
-            Item_AccelClampVelocity(self, g_ccClass == 0 ? 12.0f : 17.0f,
-                                    g_ccClass == 0 ? 1.0f : 2.0f);
+            Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
+                                    g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&self->position);
             sub->u14.f += 0.3f;
             if (5.0f < sub->u14.f) {
@@ -375,21 +376,21 @@ void Item_Tick_Pooka(ItemObject *self)
                     ItemHit_Dispatch(self, 0, &self->position, sub->target);
                 }
                 {
-    unsigned char *e;
-    Vec snd;
+                    unsigned char *e;
+                    Vec snd;
 
-    e = DrawEffect_SpawnDirect(Effect_FourSpark_Res65_68_Update);
-    if (e != 0) {
-        JointByName_GetWorldPosition(e + 0x8C, &self->sprite, "item_center_joint");
-        *(float *)(e + 0xB0) = self->scale;
-        *(void **)(e + 0x11C) = sub->target;
-    }
-    snd = self->position;
-    SoundMgr_PlaySE_Positional(0xBB, &snd, 0);
-    self->sprite.animated = 0;
-    self->state = 3;
-    self->step = 0;
-}
+                    e = DrawEffect_SpawnDirect(Effect_FourSpark_Res65_68_Update);
+                    if (e != 0) {
+                        JointByName_GetWorldPosition(e + 0x8C, &self->sprite, "item_center_joint");
+                        *(float *)(e + 0xB0) = self->scale;
+                        *(void **)(e + 0x11C) = sub->target;
+                    }
+                    snd = self->position;
+                    SoundMgr_PlaySE_Positional(0xBB, &snd, 0);
+                    self->sprite.animated = 0;
+                    self->state = 3;
+                    self->step = 0;
+                }
                 break;
             }
             Item_CheckOpenAnim(self);
@@ -404,42 +405,42 @@ void Item_Tick_Pooka(ItemObject *self)
             break;
         case 4:
             {
-    unsigned char *e;
-    Vec snd;
+                unsigned char *e;
+                Vec snd;
 
-    e = DrawEffect_SpawnDirect(Effect_FourSpark_Res65_68_Update);
-    if (e != 0) {
-        JointByName_GetWorldPosition(e + 0x8C, &self->sprite, "item_center_joint");
-        *(float *)(e + 0xB0) = self->scale;
-        *(void **)(e + 0x11C) = sub->target;
-    }
-    snd = self->position;
-    SoundMgr_PlaySE_Positional(0xBB, &snd, 0);
-    self->sprite.animated = 0;
-    self->state = 3;
-    self->step = 0;
-}
+                e = DrawEffect_SpawnDirect(Effect_FourSpark_Res65_68_Update);
+                if (e != 0) {
+                    JointByName_GetWorldPosition(e + 0x8C, &self->sprite, "item_center_joint");
+                    *(float *)(e + 0xB0) = self->scale;
+                    *(void **)(e + 0x11C) = sub->target;
+                }
+                snd = self->position;
+                SoundMgr_PlaySE_Positional(0xBB, &snd, 0);
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
+            }
             break;
         case 6:
             Item_Pooka_OrbitBack(self, sub);
             break;
         case 7:
             {
-    unsigned char *e;
-    Vec snd;
+                unsigned char *e;
+                Vec snd;
 
-    e = DrawEffect_SpawnDirect(Effect_FourSpark_Res65_68_Update);
-    if (e != 0) {
-        JointByName_GetWorldPosition(e + 0x8C, &self->sprite, "item_center_joint");
-        *(float *)(e + 0xB0) = self->scale;
-        *(void **)(e + 0x11C) = sub->target;
-    }
-    snd = self->position;
-    SoundMgr_PlaySE_Positional(0xBB, &snd, 0);
-    self->sprite.animated = 0;
-    self->state = 3;
-    self->step = 0;
-}
+                e = DrawEffect_SpawnDirect(Effect_FourSpark_Res65_68_Update);
+                if (e != 0) {
+                    JointByName_GetWorldPosition(e + 0x8C, &self->sprite, "item_center_joint");
+                    *(float *)(e + 0xB0) = self->scale;
+                    *(void **)(e + 0x11C) = sub->target;
+                }
+                snd = self->position;
+                SoundMgr_PlaySE_Positional(0xBB, &snd, 0);
+                self->sprite.animated = 0;
+                self->state = 3;
+                self->step = 0;
+            }
             break;
         case 9:
             Item_Pooka_TickFallFade(self, sub, &f9a, &f9b);

@@ -4,6 +4,7 @@
  * headers see the same tag. */
 #pragma cplusplus on
 #include "game/types/clNormal3D.h"
+#include "game/GameIds.h"
 #pragma cplusplus reset
 #pragma push
 #pragma use_lmw_stmw on
@@ -541,10 +542,10 @@ void ItemObjectManager_TickActiveItems(ItemObjectManager *m)
             if (a->hitPriority == 5 && b->hitPriority == 5) {
                 continue;
             }
-            if (a->kind == 0x69 && b->kind == 0x69) {
+            if (a->kind == ITEM_KANNSYAKU_DAMA && b->kind == ITEM_KANNSYAKU_DAMA) {
                 continue;
             }
-            if (a->kind == 0x46 && b->kind == 0x46) {
+            if (a->kind == ITEM_GABYOU && b->kind == ITEM_GABYOU) {
                 continue;
             }
             if (a->hitPriority == 5) {

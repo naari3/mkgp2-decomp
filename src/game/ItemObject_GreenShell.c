@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/types/GreenShellWork.h"
 #include "game/types/Vec.h"
@@ -157,8 +158,8 @@ static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int c
     Vec s;
 
     switch (self->kind) {
-    case 0x3D:
-    case 0x3F:
+    case ITEM_MIDORI_KOURA:
+    case ITEM_GOLD_KOURA:
         for (i = 0; i < 15; i++) {
             e = DrawEffect_SpawnDirect(Effect_SpinBurst_Update);
             if (e != 0) {
@@ -174,7 +175,7 @@ static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int c
             }
         }
         break;
-    case 0x3E:
+    case ITEM_BLACK_KOURA:
         e = ItemObject_SpawnWithAlias(0x63, 0xFF);
         if (e != 0) {
             e[0x1DC] = w->shellColor;
@@ -306,7 +307,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
     switch (self->step) {
     case 0:
         if (self->variant != 0) {
-            Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y, g_ccClass == 0 ? 17.0f : 22.0f, 0.0f);
+            Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f, 0.0f);
             KartDriver_TransformWorldToLocalY0(&self->position, self->position, w->driver);
             self->scale = 1.75f;
             self->sprite.alpha = 1.0f;
@@ -368,7 +369,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
             self->sprite.castShadow = 1;
             ItemObject_GetGroundTypeAt(self->position, &w->groundY, 0);
             w->groundY = self->position.y - w->groundY;
-            if (self->kind != 0x3E) {
+            if (self->kind != ITEM_BLACK_KOURA) {
                 w->bounces = 8;
             } else {
                 w->bounces = 1;
@@ -380,24 +381,24 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
             w->eff = DrawEffect_SpawnDirect(Effect_Cluster16_Update);
             if (w->eff != 0) {
                 switch (self->kind) {
-                case 0x3D:
+                case ITEM_MIDORI_KOURA:
                     *(int *)(w->eff + 0x10) = 0;
                     break;
-                case 0x3E:
+                case ITEM_BLACK_KOURA:
                     *(int *)(w->eff + 0x10) = 1;
                     break;
-                case 0x3F:
+                case ITEM_GOLD_KOURA:
                     *(int *)(w->eff + 0x10) = 0;
                     break;
                 }
                 switch (self->kind) {
-                case 0x3D:
+                case ITEM_MIDORI_KOURA:
                     GetSpawnPosition(w->eff + 0x30, 0.0f, 1.0f, 0.0f);
                     break;
-                case 0x3E:
+                case ITEM_BLACK_KOURA:
                     GetSpawnPosition(w->eff + 0x30, 0.2f, 0.0f, 1.0f);
                     break;
-                case 0x3F:
+                case ITEM_GOLD_KOURA:
                     GetSpawnPosition(w->eff + 0x30, 1.0f, 1.0f, 0.0f);
                     break;
                 }
@@ -407,7 +408,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
         case 1:
             break;
         }
-        Item_AccelClampVelocity(self, g_ccClass == 0 ? 17.0f : 22.0f, g_ccClass == 0 ? 1.0f : 2.0f);
+        Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f, g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&self->position);
         w->spin += 0.034906577f;
         if (1.0471973f < w->spin) {
@@ -541,19 +542,19 @@ void ItemObject_Tick_Kind3dTo3f_GreenShell(ItemObject *self)
     switch (self->state) {
     case 0:
         switch (self->kind) {
-        case 0x3D:
+        case ITEM_MIDORI_KOURA:
             SpriteSlot_InitNonLoop(&self->sprite, 0x41);
             break;
-        case 0x3E:
+        case ITEM_BLACK_KOURA:
             SpriteSlot_InitNonLoop(&self->sprite, 0x42);
             break;
-        case 0x3F:
+        case ITEM_GOLD_KOURA:
             SpriteSlot_InitNonLoop(&self->sprite, 0x43);
             break;
         }
         self->hitPriority = 3;
         self->hitState = 0;
-        if (self->kind == 0x3F) {
+        if (self->kind == ITEM_GOLD_KOURA) {
             w->spark = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
         }
         self->state = 1;

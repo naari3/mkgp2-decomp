@@ -209,16 +209,12 @@ void clEzMenu::TickLevelFadeOut() {
 
 void clEzMenu::DrawLevel() {
     clEzMenu *self = this;
-    int offset;
-    int i;
     DrawRange(self, 26, 32, (-1.0f));
     DrawRange(self, 32, 35, (-1.0f));
 }
 
 void clEzMenu::TickLevel() {
     clEzMenu *self = this;
-    int offset;
-    int i;
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
     float v = input->GetSteering();
     if (v >= (-1.0f) && v <= (-0.6666f)) self->level = 0;
@@ -244,8 +240,6 @@ void clEzMenu::TickLevel() {
 
 void clEzMenu::DrawOptionAndLevel() {
     clEzMenu *self = this;
-    int offset;
-    int i;
     DrawRange(self, 6, 12, (-1.0f));
     DrawRange(self, 19, 26, (-1.0f));
     DrawRange(self, 26, 32, (-1.0f));
@@ -334,16 +328,12 @@ void clEzMenu::TickOptionToLevel() {
 
 void clEzMenu::DrawOption() {
     clEzMenu *self = this;
-    int offset;
-    int i;
     DrawRange(self, 6, 12, (-1.0f));
     DrawRange(self, 19, 26, (-1.0f));
 }
 
 void clEzMenu::TickOption() {
     clEzMenu *self = this;
-    int i;
-    int offset;
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
     if (input->IsPressed(0x10) == 1) self->option = 0;
     else if (input->IsPressed(0x20) == 1) self->option = 1;
@@ -363,8 +353,6 @@ void clEzMenu::TickOption() {
 
 void clEzMenu::DrawSelectAndOption() {
     clEzMenu *self = this;
-    int offset;
-    int i;
     DrawRange(self, 6, 12, (-1.0f));
     DrawRange(self, 19, 26, (-1.0f));
     DrawRange(self, 12, 19, (-1.0f));
@@ -398,16 +386,12 @@ void clEzMenu::TickSelectToOption() {
 
 void clEzMenu::DrawSelect() {
     clEzMenu *self = this;
-    int offset;
-    int i;
     DrawRange(self, 6, 12, (-1.0f));
     DrawRange(self, 12, 19, (-1.0f));
 }
 
 void clEzMenu::TickSelect() {
     clEzMenu *self = this;
-    int offset;
-    int i;
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
     if (input->IsPressed(0x10) == 1) self->selection = 0;
     else if (input->IsPressed(0x20) == 1) self->selection = 1;
@@ -449,8 +433,6 @@ void clEzMenu::TickSelectFadeIn() {
 
 void clEzMenu::DrawTitleAndSelect() {
     clEzMenu *self = this;
-    int offset;
-    int i;
     DrawRange(self, 6, 12, (-1.0f));
     DrawRange(self, 12, 19, (-1.0f));
     DrawRange(self, 0, 6, (-1.0f));

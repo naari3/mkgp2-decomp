@@ -4,6 +4,7 @@
  * constants that closes the unit.
  */
 #include "game/PathFollowerPrivate.h"
+#include "game/GameIds.h"
 #include "game/types/AIPairRecord.h"
 
 extern "C" {
@@ -70,7 +71,7 @@ static inline void ResetFollower(PathFollower *self)
 
 extern "C" void PathFollower_Update(PathFollower *self)
 {
-    if (g_gameMode != 0) return;
+    if (g_gameMode != GAMEMODE_GP) return;
     if (self->cooldown > 0) {
         self->cooldown--;
         return;

@@ -7,12 +7,6 @@
  * and the TU's string pool (pedal names, "clJobRunner", overlay formats)
  * are all owned here. */
 
-struct JvsOperatorInput {
-    unsigned char pad_0x00[0x8];
-    unsigned short steer; /* 0x08 */
-    unsigned short accel; /* 0x0A */
-    unsigned short brake; /* 0x0C */
-};
 
 /* backup shadow block @ g_backupData, calibration slice */
 
@@ -29,7 +23,8 @@ void JvsInput_SetBrakeCalibration(int value);
 
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern JvsOperatorInput g_jvsOperatorBits;
+/* g_jvsOperatorBits: the operator inputs; 4 = steering, 5 = accel, 6 = brake. */
+#include "game/clInputJAMMA.h"
 }
 
 static const char *const s_pedalNames[2] = { "RIGHT PEDAL", "LEFT  PEDAL" };
@@ -58,8 +53,8 @@ struct clCab : clJobRunner {
         steerMin = 0x7A3F;
         steerMax = 0x7A41;
         unused0C = 1;
-        brake = g_jvsOperatorBits.brake;
-        accel = g_jvsOperatorBits.accel;
+        brake = g_jvsOperatorBits[6];
+        accel = g_jvsOperatorBits[5];
         accelMin = accel;
         accelMax = accel;
         brakeMin = brake;
@@ -115,9 +110,9 @@ int clCab::Update()
     int i;
     int s;
 
-    v[0] = g_jvsOperatorBits.accel;
-    v[1] = g_jvsOperatorBits.brake;
-    s = g_jvsOperatorBits.steer;
+    v[0] = g_jvsOperatorBits[5];
+    v[1] = g_jvsOperatorBits[6];
+    s = g_jvsOperatorBits[4];
     steer = s;
     if (steerMin > s) {
         steerMin = s;

@@ -3,6 +3,7 @@
  * spawns a blast trail when triggered, and scales its two bell joints along
  * keyframe curves while the second animation plays. */
 #include "game/types/ItemObject.h"
+#include "game/GameIds.h"
 #include "game/types/HornWork.h"
 #include "game/types/Vec.h"
 #include "game/types/FloatTriple.h"
@@ -120,7 +121,7 @@ void ItemObject_Tick_Kind2c_Horn(ItemObject *self)
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 1.0f);
         memset(&hit, 0, sizeof(ItemObject));
-        hit.kind = 0x2C;
+        hit.kind = ITEM_KLAXON;
         hit.sprite.cls = 0x9B;
         ((HornWork *)hit.work)->driver = w->driver;
         Vec3_Copy(&hit.position, &pos);

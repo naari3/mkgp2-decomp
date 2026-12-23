@@ -1,4 +1,5 @@
 #include "game/clFlow.h"
+#include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/types/PlayerData.h"
@@ -362,7 +363,7 @@ int clFlowKart::HandleConfirm() {
         }
         pd = &g_playerData;
         flag = 0;
-        if (g_gameMode != 2) {
+        if (g_gameMode != GAMEMODE_VS) {
             if (pd->volumeFlag == 0) {
                 flag = 1;
             }
@@ -373,7 +374,7 @@ int clFlowKart::HandleConfirm() {
             flag = 1;
         }
         if (!flag) {
-            if (g_gameMode == 0) {
+            if (g_gameMode == GAMEMODE_GP) {
                 result = 0x15;
             } else {
                 result = 0x17;
@@ -413,7 +414,6 @@ static void SetupDrivers(clFlowKart *self, int character) {
 void clFlowKart::UpdateDisplay(int kart) {
 
     int level = 0;
-    FKParams params;
     if (selection >= 1) {
         if (GetCoinMilage(&g_playerData) >= g_kartEnhancedFirstLevelMileage[kart]) level = 1;
         if (GetCoinMilage(&g_playerData) >= g_kartEnhancedUnlockThreshold[kart]) level = 2;

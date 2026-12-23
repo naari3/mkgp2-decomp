@@ -320,25 +320,6 @@ void KartMovement_SetTravelProgress(KartMovement *k, float p) {
 #pragma cplusplus off
 #include "game/types/Vec3.h"
 
-typedef struct KartJumpView {
-    unsigned char pad0[0x40];
-    Vec3 pos;
-    unsigned char pad4c[0x68 - 0x4c];
-    Vec3 up;
-    unsigned char pad74[0x17c - 0x74];
-    Vec3 vel;
-    unsigned char pad188[0x194 - 0x188];
-    Vec3 x194;
-    unsigned char pad1a0[0x254 - 0x1a0];
-    unsigned char ground[4];
-    unsigned char pad258[0x298 - 0x258];
-    Vec3 x298;
-    unsigned char pad2a4[0x2a8 - 0x2a4];
-    float x2a8;
-    unsigned char pad2ac[4];
-    Vec3 x2b0;
-    unsigned char x2bc;
-} KartJumpView;
 
 extern const float lbl_806D96D0;
 extern const float lbl_806D96D4;
@@ -357,36 +338,36 @@ static inline void RemoveComponent(Vec3 *v, Vec3 *n) {
     v->z -= n->z * d;
 }
 
-int KartMovement_TryJump(KartJumpView *k, float f) {
+int KartMovement_TryJump(struct KartMovement *k, float f) {
     int n;
     float zero;
 
     n = 0;
-    if (k->ground[0] == 1) {
+    if (k->wheelFlags[0] == 1) {
         n++;
     }
-    if (k->ground[1] == 1) {
+    if (k->wheelFlags[1] == 1) {
         n++;
     }
-    if (k->ground[2] == 1) {
+    if (k->wheelFlags[2] == 1) {
         n++;
     }
-    if (k->ground[3] == 1) {
+    if (k->wheelFlags[3] == 1) {
         n++;
     }
-    if (n <= 1 || k->x2a8 > (zero = lbl_806D96D0)) {
+    if (n <= 1 || k->liftVelocity.y > (zero = lbl_806D96D0)) {
         return 0;
     }
-    k->x2a8 = lbl_806D9700 * (lbl_806D96D4 - k->up.y) + lbl_806D9700 * f;
-    VecSet(&k->x2b0, k->up.x, k->up.y, k->up.z);
-    RemoveComponent(&k->vel, &k->x2b0);
-    k->x194.x = zero;
-    k->x194.y = zero;
-    k->x194.z = zero;
-    k->x298.x = k->pos.x;
-    k->x298.y = k->pos.y;
-    k->x298.z = k->pos.z;
-    k->x2bc = 1;
+    k->liftVelocity.y = lbl_806D9700 * (lbl_806D96D4 - k->orientation[1][1]) + lbl_806D9700 * f;
+    VecSet(&k->supportNormal, k->orientation[1][0], k->orientation[1][1], k->orientation[1][2]);
+    RemoveComponent(&k->velocity, &k->supportNormal);
+    k->fallVelocity.x = zero;
+    k->fallVelocity.y = zero;
+    k->fallVelocity.z = zero;
+    k->supportPoint.x = k->posXYZ.x;
+    k->supportPoint.y = k->posXYZ.y;
+    k->supportPoint.z = k->posXYZ.z;
+    k->jumping = 1;
     return 1;
 }
 #pragma cplusplus reset
@@ -804,54 +785,41 @@ extern "C" void KartMovement_CollisionUpdate(KartCollisionState* k) {
 #include "game/types/Vec3f.h"
 
 
-typedef struct KartFrame {
-    char pad0[0x44];
-    float height;
-    char pad48[0x58 - 0x48];
-    float mtx[3][4];
-    char pad88[0x8c - 0x88];
-    float height2;
-    char pad90[0x258 - 0x90];
-    Vec3f cornerB;
-    Vec3f cornerA;
-    Vec3f cornerD;
-    Vec3f cornerC;
-} KartFrame;
 
 extern "C" {
 extern void QuadFrame_FromPackedCorners(Vec *corners, Vec *axes, float *h);
 extern void Mtx34_Orthonormalize(float *mtx);
 }
 
-extern "C" void KartMovement_OrientFromCorners(KartFrame *k) {
+extern "C" void KartMovement_OrientFromCorners(KartMovement *k) {
     Vec c[4];
     Vec axes[3];
     float h;
-    c[0].x = k->cornerA.x;
-    c[0].y = k->cornerA.y;
-    c[0].z = k->cornerA.z;
-    c[1].x = k->cornerB.x;
-    c[1].y = k->cornerB.y;
-    c[1].z = k->cornerB.z;
-    c[2].x = k->cornerC.x;
-    c[2].y = k->cornerC.y;
-    c[2].z = k->cornerC.z;
-    c[3].x = k->cornerD.x;
-    c[3].y = k->cornerD.y;
-    c[3].z = k->cornerD.z;
+    c[0].x = ((Vec3 *)&k->elems[1])->x;
+    c[0].y = ((Vec3 *)&k->elems[1])->y;
+    c[0].z = ((Vec3 *)&k->elems[1])->z;
+    c[1].x = ((Vec3 *)&k->elems[0])->x;
+    c[1].y = ((Vec3 *)&k->elems[0])->y;
+    c[1].z = ((Vec3 *)&k->elems[0])->z;
+    c[2].x = ((Vec3 *)&k->elems[3])->x;
+    c[2].y = ((Vec3 *)&k->elems[3])->y;
+    c[2].z = ((Vec3 *)&k->elems[3])->z;
+    c[3].x = ((Vec3 *)&k->elems[2])->x;
+    c[3].y = ((Vec3 *)&k->elems[2])->y;
+    c[3].z = ((Vec3 *)&k->elems[2])->z;
     QuadFrame_FromPackedCorners(c, axes, &h);
-    k->height = h;
-    k->mtx[0][0] = axes[0].x;
-    k->mtx[0][1] = axes[0].y;
-    k->mtx[0][2] = axes[0].z;
-    k->mtx[1][0] = axes[1].x;
-    k->mtx[1][1] = axes[1].y;
-    k->mtx[1][2] = axes[1].z;
-    k->mtx[2][0] = axes[2].x;
-    k->mtx[2][1] = axes[2].y;
-    k->mtx[2][2] = axes[2].z;
-    k->height2 = h;
-    Mtx34_Orthonormalize(&k->mtx[0][0]);
+    k->posXYZ.y = h;
+    k->orientation[0][0] = axes[0].x;
+    k->orientation[0][1] = axes[0].y;
+    k->orientation[0][2] = axes[0].z;
+    k->orientation[1][0] = axes[1].x;
+    k->orientation[1][1] = axes[1].y;
+    k->orientation[1][2] = axes[1].z;
+    k->orientation[2][0] = axes[2].x;
+    k->orientation[2][1] = axes[2].y;
+    k->orientation[2][2] = axes[2].z;
+    k->orientation[3][1] = h;
+    Mtx34_Orthonormalize(&k->orientation[0][0]);
 }
 
 /* ---- KartMovement_UpdateSuspension ---- */
@@ -860,28 +828,20 @@ extern "C" void KartMovement_OrientFromCorners(KartFrame *k) {
 
 #include "game/types/SuspParam.h"
 
-typedef struct Car {
-    unsigned char pad0[0x6c];
-    float speed;
-    unsigned char pad70[0x254 - 0x70];
-    unsigned char active[4];
-    Vec3 corner[4];
-    float susp[4];
-} Car;
 
 extern SuspParam g_suspParams[];
 extern const float lbl_806D96D0;
 extern const float lbl_806D9740;
 extern double __fabs(double);
 
-void KartMovement_UpdateSuspension(Car *car) {
+void KartMovement_UpdateSuspension(struct KartMovement *car) {
     int i;
-    if (car->speed < lbl_806D96D0) {
+    if (car->orientation[1][1] < lbl_806D96D0) {
         return;
     }
     for (i = 0; i < 4; i++) {
-        float v = car->susp[i];
-        if (car->active[i] == 1) {
+        float v = car->wheelValues[i];
+        if (car->wheelFlags[i] == 1) {
             SuspParam *p = &g_suspParams[i >> 1];
             float *tgt = &p->target;
             float d = *tgt - v;
@@ -896,8 +856,8 @@ void KartMovement_UpdateSuspension(Car *car) {
                     v = *tgt;
                 }
             }
-            car->susp[i] = v;
-            car->corner[i].y += v;
+            car->wheelValues[i] = v;
+            ((Vec3 *)&car->elems[i])->y += v;
         }
     }
 }
@@ -1513,8 +1473,8 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
     KartMovement_CollisionUpdate((KartCollisionState *)k);
     KartMovement_UpdateGroundContact(k);
     Clear(k->impulse);
-    KartMovement_UpdateSuspension((Car *)k);
-    KartMovement_OrientFromCorners((KartFrame *)k);
+    KartMovement_UpdateSuspension((KartMovement *)k);
+    KartMovement_OrientFromCorners((KartMovement *)k);
     unsigned char collision = k->hit;
     k->hit = 0;
     KartMovement_CollisionUpdate((KartCollisionState *)k);

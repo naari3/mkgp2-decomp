@@ -12,6 +12,7 @@
  * docs/thread_tips.md, "RsContinue00.cpp".
  */
 #include "game/ChoicePanelClass.h"
+#include "game/GameIds.h"
 #include "game/types/clButtonLamp.h"
 #include "game/types/clRsContinueTask.h"
 #include "game/ChoicePanelInline.h"
@@ -204,7 +205,7 @@ confirmed:
     g_continueChosen = 1;
     {
         RoundResult *res = RoundResult_GetInstance();
-        if (g_gameMode == 0) {
+        if (g_gameMode == GAMEMODE_GP) {
             int cup;
             bool clear;
             cup = g_cupId;
@@ -224,7 +225,7 @@ confirmed:
                 int round = g_roundIndex;
                 res->SetNext(cup, round);
             }
-        } else if (g_gameMode == 2) {
+        } else if (g_gameMode == GAMEMODE_VS) {
             g_continueAsBattleGuest = 1;
         }
     }

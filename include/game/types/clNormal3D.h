@@ -12,14 +12,16 @@ struct clNormal3D {
     unsigned char _pad_00;        /* +0x00 */
     unsigned char flag_01;        /* +0x01 */
     unsigned char changed;        /* +0x02: frame was set since the last Exec */
-    unsigned char animated;       /* +0x03: an animation row is attached */
+    unsigned char animated;       /* +0x03: an animation row is attached (the joints
+                                   * then need no dependency check) */
     int   jointCount;     /* +0x04 */
     float frame;          /* +0x08: animation frame, -1 = none */
     float loopFrame;      /* +0x0c: where the frame goes back to past endFrame */
     float endFrame;       /* +0x10: 0 = no loop */
     float speed;          /* +0x14: added to frame by Exec */
-    void *mtx_18;         /* +0x18: when set, the getters use this matrix, not the root joint */
-    int   pos_1c;         /* +0x1c */
+    float (*mtx)[4];      /* +0x18: copied into boundJoint each frame (Object_BindMatrixSource);
+                           * when set, the getters use it, not the root joint */
+    float (*animMtx)[4];  /* +0x1c: the same, set by Object_SetAnimBinding */
     Quat *savedRotation;  /* +0x20: joint rotations kept across Exec */
     void *archive;        /* +0x24 */
     AnimRows *sceneData;  /* +0x28: the archive's public symbol */
@@ -29,7 +31,7 @@ struct clNormal3D {
     unsigned char flag_38;        /* +0x38 */
     unsigned char flag_39;        /* +0x39 */
     unsigned char _pad_3a[2];     /* +0x3a */
-    int   animIdx;        /* +0x3c */
+    HSD_JObj *boundJoint; /* +0x3c: the joint mtx/animMtx drive (the root by default) */
     HSD_JObj **table;     /* +0x40: every joint of the model */
     int   count;          /* +0x44: entries in table, -1 before Load */
     unsigned char enabled;        /* +0x48 */

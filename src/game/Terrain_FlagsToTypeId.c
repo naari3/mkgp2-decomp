@@ -1,5 +1,6 @@
 /* ---- Terrain_FlagsToTypeId.c ---- */
 #include "game/types/RaceContextSlot.h"
+#include "game/GameIds.h"
 #include "game/types/TerrainTypeEntry.h"
 #include "game/clGame.h"
 
@@ -51,7 +52,7 @@ int Terrain_FlagsToTypeId(unsigned int flags)
 unsigned int Terrain_ApplyCup2FlagPatch(unsigned int flags)
 {
     unsigned int r = flags & 0xFF0FFFFF;
-    if (g_cupId == 2 && (flags & 0x80)) {
+    if (g_cupId == CUP_DK && (flags & 0x80)) {
         r &= ~0x80;
         r |= 0x40;
     }
@@ -93,7 +94,7 @@ float Terrain_GetTractionFactor(unsigned int flags)
 {
     unsigned int hi = flags;
     unsigned int f = flags & 0xFF0FFFFF;
-    if (g_cupId == 2 && (f & 0x80)) {
+    if (g_cupId == CUP_DK && (f & 0x80)) {
         f &= ~0x80;
         f |= 0x40;
         hi = Terrain_PatchHi(flags);
@@ -166,7 +167,7 @@ char *Terrain_FlagsToDebugString(unsigned int flags)
     memset(buf, 0, 0x400);
     g = flags;
     f = flags & ~0x00F00000;
-    if (g_cupId == 2 && (f & 0x80)) {
+    if (g_cupId == CUP_DK && (f & 0x80)) {
         f &= ~0x80;
         f |= 0x40;
         Terrain_PatchHiInPlace(&g);

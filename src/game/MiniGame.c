@@ -10,6 +10,7 @@
  * address to the first.
  */
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/GameIds.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/clJobRunner.h"
 #include "game/types/size_t.h"
@@ -481,21 +482,21 @@ void *MiniGame_CreateByCourseid(void) {
     g_courseVariantIdx = 0;
 
     switch (g_cupId) {
-    case 9:
+    case CUP_MR_CHALLENGE:
         return new clCGameMR;
-    case 10:
+    case CUP_DK_CHALLENGE:
         return new clCGameDK;
-    case 11:
+    case CUP_WC_CHALLENGE:
         return new clCGameWC;
-    case 12:
+    case CUP_PC_CHALLENGE:
         return new clCGamePC;
-    case 13:
+    case CUP_KP_CHALLENGE:
         return new clCGameKP;
-    case 14:
+    case CUP_RB_CHALLENGE:
         return new clCGameRB;
-    case 15:
+    case CUP_YI_CHALLENGE:
         return new clCGameYI;
-    case 16:
+    case CUP_DN_CHALLENGE:
         return new clCGameDN;
     default:
         return 0;
@@ -622,20 +623,21 @@ int NokoNokoChallenge_CalcResultText(void *self, unsigned char goal, int text) {
 /* Win and lose voice per character (.rodata 0x80355840..0x803558A8). */
 const int g_nokoNokoResultSounds[13][2] = { 234, 219, 255, 249, 268, 270, 297, 293, 318, 303, 340, 338, 361, 345, 382, 367, 403, 397, 424, 420, 445, 441, 467, 452, 488, 473 };
 
-void NokoNokoChallenge_SaveResult(void *param_1, int param_2, unsigned int param_3) {
+void NokoNokoChallenge_SaveResult(void *game, int coins, unsigned int won) {
     int characterId = g_characterId;
     if (IsCardValid() == 1) {
-        param_3 = ((unsigned int)(-param_2 & ~param_2)) >> 31;
+        /* With a card, any coin counts as a win: coins > 0. */
+        won = ((unsigned int)(-coins & ~coins)) >> 31;
     }
-    if ((param_3 & 0xff) == 1) {
+    if ((won & 0xff) == 1) {
         WeatherSystem_OnFinish(1);
-        if (g_cupId == 0xe) {
+        if (g_cupId == CUP_RB_CHALLENGE) {
             ClSound_StopGroup(g_characterId + 9);
         }
         SoundMgr_PlaySE(g_nokoNokoResultSounds[characterId][0]);
     } else {
         WeatherSystem_OnFinish(0);
-        if (g_cupId == 0xe) {
+        if (g_cupId == CUP_RB_CHALLENGE) {
             ClSound_StopGroup(g_characterId + 9);
         }
         SoundMgr_PlaySE(g_nokoNokoResultSounds[characterId][1]);
@@ -648,7 +650,7 @@ typedef struct BrakeHoldState {
 } BrakeHoldState;
 
 unsigned char NokoNokoChallenge_HandleBrakeInput(BrakeHoldState *self, unsigned char brake) {
-    if (!brake || g_ccClass == 2) {
+    if (!brake || g_ccClass == CCCLASS_150) {
         self->holdTime = 0.0f;
         return 0;
     }

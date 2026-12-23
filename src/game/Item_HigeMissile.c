@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
@@ -126,8 +127,8 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
     case 1:
         break;
     }
-    range = (g_ccClass == 0) ? 1.0f : 2.0f;
-    speedCap = (g_ccClass == 0) ? 17.0f : 22.0f;
+    range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
+    speedCap = (g_ccClass == CCCLASS_50) ? 17.0f : 22.0f;
     Item_AccelClampVelocity(self, speedCap, range);
     RaceVoice_OnItemMove(&self->position.x);
     Item_HomingScanAndSteer(self, &self->rotation.y, 0);

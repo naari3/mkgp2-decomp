@@ -15,13 +15,9 @@ extern int g_gameMode;
 extern unsigned char g_noCreditAtTitle;
 extern signed char g_playConfirmed;
 
-struct EntryWait {
-    char pad_0[4];
-    int timer;
-    int next;
-};
+#include "game/types/clFlowTitle.h"
 
-extern "C" int clFlowTitle_PollEntry(EntryWait *self) {
+extern "C" int clFlowTitle_PollEntry(clFlowTitle *self) {
     unsigned char ready;
     InputPlayer *player;
     unsigned char confirmed;
