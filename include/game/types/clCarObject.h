@@ -1,9 +1,11 @@
 #ifndef GAME_TYPES_CLCAROBJECT_H
 #define GAME_TYPES_CLCAROBJECT_H
 
-/* A race kart (car.cpp, car.cpp). The scenes create it with
- * CarObject_Init (the constructor) and delete it through the primary table
- * (Respond, then the deleting destructor).
+/* A race kart (car.cpp). The scenes create it with `new clCarObject`
+ * (the constructor keeps its name CarObject_Init through the scenes' rename
+ * keys) and hold it as clCarObject * (g_carObjects, GetPlayerCarObject).
+ * The challenge scenes build it through PlayerCar helpers derived from the
+ * view below and keep it as clCarObject * after one cast.
  *
  * types/CarObject.h is the same object with the same member names and
  * offsets, for C code and for the PlayerCar construction helpers: C cannot
@@ -94,7 +96,7 @@ public:
     void SetWheelVibration(float value);
     void SetWheelDamper(float value);
     void SetWheelForce(float value);
-    unsigned int GetBoostLevel() const;
+    int GetBoostLevel() const;
     float GetSpeedRatio();
     void SetGripScale(float v);
     void SetSpeedScale(float v);
@@ -119,10 +121,10 @@ public:
     int CancelEffects();
     unsigned char ApplyBoost(int id, float amount);
     void OnFallOff();
-    void UpdateCamera(int arg2, int arg3);
+    void UpdateCamera(void *scene, int arg3);
     void ApplyInputAI(unsigned char active, float in1, float in2, float in3, float in4);
     void ApplyInput(float in1, float in2, float in3, unsigned char active);
-    void Render();
+    void Render(int);
     void UpdateCoinBonus();
     void ProcessWarp();
     int HandleObstacleHit(ObstacleHitEvent *evt);
@@ -132,8 +134,7 @@ public:
      * as a member, so the vtable, the RTTI and the `this -= 12` thunks are
      * generated in this unit). The declaration order also gives the order of
      * the overriders appended to the primary table. PlayHitSE is a member
-     * too; the others are the C view functions below, renamed in
-     * tools/extab_user_renames.json. */
+     * too. */
     virtual unsigned char ApplyIncomingItem(ItemObject *item, int id);
     virtual void PlayHitSE(KartDriver *victim, int channel);
     virtual int Respond(float *x, float *y, float *z);

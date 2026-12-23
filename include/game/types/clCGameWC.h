@@ -13,7 +13,7 @@ struct clCGameWC : clCGame {
     CourseEnvironment *environment;
     clShadow *shadow;
     HSD_LObj *lights;
-    CarObject *car;
+    struct clCarObject *car;
     LakituStart *lakitu;
     clCamera *scene;
     ChallengeGoalCamera *goalCam;

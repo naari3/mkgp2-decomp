@@ -1,5 +1,6 @@
 /* Reverse-run minigame: real clCGameWC and compiler-emitted RTTI. */
 #include "game/types/ItemObject.h"
+#include "game/types/clCarObject.h"
 #include "game/HudManager.h"
 #include "game/GameIds.h"
 #include "game/SceneFog.h"
@@ -204,7 +205,6 @@ extern "C" {
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 #include "game/types/size_t.h"
-extern void CarObject_SetReverse(void *car, int arg);
 extern void CourseObjectManager_Init();
 #include "game/clGameMain.h"
 extern int IsUraCourseFromSubMode(void);
@@ -309,10 +309,10 @@ clCGameWC::clCGameWC() {
     g_pcbSlotMode = 0;
     SoundDriver_GetOrCreate(0);
     GetSpawnPosition(&pos, 0.0f, 0.0f, 0.0f);
-    car = new RCPlayerCar(&pos, g_characterId);
-    CarObject_SetPosition(car, &pos);
+    car = (clCarObject *)new RCPlayerCar(&pos, g_characterId);
+    car->SetPosition(&pos);
     {
-        KartDriver *r = (KartDriver *)CarObject_GetRenderObj(car);
+        KartDriver *r = car->GetDriver();
         r->effectsEnabled = 1;
     }
     SetPlayerCarObject(car);
@@ -344,7 +344,7 @@ clCGameWC::clCGameWC() {
     x34 = 0.0f;
     x38 = 0.0f;
     x3C = 0.0f;
-    CarObject_SetReverse(car, 1);
+    car->SetReverse(1);
     dirLine = new RCDirLine;
     edges = new RCQuadEdges;
     if (g_weatherSystem == 0) {
@@ -400,7 +400,7 @@ int clCGameWC::Update()
         if (NokoNokoChallenge_HandleBrakeInput(this, holding) == 1) {
             accel = 1.0f;
         }
-        Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetKartRootMtx(CarObject_GetRenderObj(((CarObject *)car))));
+        Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetKartRootMtx(car->GetDriver()));
         if (RC_InsideStartQuad(&pos, (float *)edges) == 1) {
             int yaw = ((CarObject *)car)->movement->yaw;
             if (yaw < 0) {
@@ -416,13 +416,13 @@ int clCGameWC::Update()
             }
             accel = 1.0f;
         }
-        CarObject_ApplyInput(((CarObject *)car), steer, accel, brake, IsRaceStarted());
+        car->ApplyInput(steer, accel, brake, IsRaceStarted());
         CarObject_FrameUpdate(((CarObject *)car), 0);
-        KartItem_UpdateShadowBillboardAndViewport(((CarObject *)car), scene, 0);
+        car->UpdateCamera(scene, 0);
         CObj_GetEyePosition(scene, &eye);
         CObj_GetInterest(scene, &at);
         Vec3_Subtract_DestFirst(&dir, &at, &eye);
-        Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(CarObject_GetRenderObj(((CarObject *)car))));
+        Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(car->GetDriver()));
         Vec3_Subtract_DestFirst(&off, &eye, &kartPos);
         Vec2_RotateY(&off, &off, 3.141592f);
         Vec3_Add_DestFirst(&eye, &kartPos, &off);
@@ -431,17 +431,17 @@ int clCGameWC::Update()
         CObj_LoadIntoGX(scene, &eye);
         CObj_ApplyViewport(scene, &at);
     } else {
-        CarObject_ApplyInput(((CarObject *)car), 0.0f, 0.0f, 0.0f, 1);
-        KartMovement_SetSpeedScale(((CarObject *)car), 0.5f);
+        car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
+        car->SetSpeedScale(0.5f);
         CarObject_FrameUpdate(((CarObject *)car), 0);
         ChallengeGoalCamera_Update(goalCam, scene,
-                                   KartDriver_GetKartRootMtx(CarObject_GetRenderObj(((CarObject *)car))));
+                                   KartDriver_GetKartRootMtx(car->GetDriver()));
     }
     Fog_UpdateFromCourseScene3D();
     lakitu->UpdateCountdown();
     environment->UpdateAndCullZones_Timed();
     {
-        float (*m)[4] = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(((CarObject *)car)));
+        float (*m)[4] = KartDriver_GetKartRootMtx(car->GetDriver());
         cur.x = m[0][3];
         cur.y = m[1][3];
         cur.z = m[2][3];
@@ -456,17 +456,17 @@ int clCGameWC::Update()
             info.position.y = cur.y;
             info.position.z = cur.z;
             info.kind = ITEM_BANANA;
-            CarObject_HandleObstacleHit(((CarObject *)car), &info);
+            car->HandleObstacleHit((ObstacleHitEvent *)&info); /* an ItemObject: car.cpp copies it through a full-size view */
         }
     }
     if (x41 == 0) {
         RCDirLine *goal;
-        Mtx44_GetTranslation_RowMajor(&p, KartDriver_GetKartRootMtx(CarObject_GetRenderObj(((CarObject *)car))));
+        Mtx44_GetTranslation_RowMajor(&p, KartDriver_GetKartRootMtx(car->GetDriver()));
         goal = dirLine;
         if (RC_PastGoal(&p, goal)) {
             x42 = 1;
             x41 = 1;
-            KartMovement_ResetOnGoal(CarObject_GetRenderObj(((CarObject *)car)));
+            KartMovement_ResetOnGoal(car->GetDriver());
         }
     }
     CObj_GetEyePosition(scene, &g_reverseChallengeCamEye);
@@ -480,13 +480,13 @@ int clCGameWC::Update()
             if (RC_TIME < zero) {
                 RC_TIME = zero;
                 x41 = 1;
-                KartMovement_ResetOnTimeout(CarObject_GetRenderObj(((CarObject *)car)));
+                KartMovement_ResetOnTimeout(car->GetDriver());
             }
         }
     }
     hud->SetSpeed(RC_TIME);
-    hud->SetSpeedPercent(100.0f * CarObject_CalcSpeedRatio(((CarObject *)car)));
-    hud->SetKartSpeed(KartItem_GetCurrentSpeedWithBonus(((CarObject *)car)));
+    hud->SetSpeedPercent(100.0f * car->GetSpeedRatio());
+    hud->SetKartSpeed(car->GetCurrentSpeed());
     hud->FrameUpdate();
     TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
     if (x41) {
@@ -535,7 +535,7 @@ void clCGameWC::Draw()
             TransparentDraw_SortAndDispatch();
             scene->DebugFlush();
             SceneFog_Apply();
-            KartItem_RenderPipelinedWithEffects(car, 0);
+            car->Render(0);
             Object_RenderJObjIfWithinRange(lakitu);
             environment->RenderObjects_Timed();
             environment->RenderSubsystemPass2_Timed();

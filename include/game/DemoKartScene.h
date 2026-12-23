@@ -107,7 +107,7 @@ void SceneDrawList_Reset(void);
 void TransparentDraw_RemoveByOwner(int handle);
 void TransparentDraw_SortAndDispatch(void);
 void SetActiveCamera(int a, int b);
-void SetPlayerCarObject(void *obj);
+void SetPlayerCarObject(struct clCarObject *car);
 void clDrawMan_Buckets_Reset(DrawMan *dm);
 void clDrawMan_EndFrame_NoOp(DrawMan *dm);
 void clDrawMan_Buckets_Dispatch(DrawMan *dm);

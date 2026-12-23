@@ -1505,3 +1505,44 @@ Offset- or number-style names left alone, and why:
   __dt__5AIAuxFv -> __dt__13DriveBehaviorFv;
   __dt__13AIOwn<5AIAux>Fv -> __dt__22AIOwn<13DriveBehavior>Fv. The two json
   renames that tied AIAux to DriveBehavior are gone.
+- 12-23, lane 1: the kart is clCarObject * everywhere. g_carObjects
+  (clGameMain.cpp and every declaration), g_taGhostCar, GetPlayerCarObject /
+  SetPlayerCarObject (clGame.c, `struct clCarObject *`), GetPlayerCarBySlot,
+  VoiceSystem_BindKartCarObject, RaceEntry::item (RaceVoice) and the car
+  fields of clCGamePC/DK/MR/WC are typed clCarObject *; the four scenes
+  that made the kart through the CarObject view use `new clCarObject` (the
+  constructor stays CarObject_Init through their rename keys, now keyed
+  __ct__11clCarObjectFiifffiiUciUcUc). The remaining 23 C-named members are
+  called as members and their symbols use the mangled names:
+  KartItem_GetCurrentSpeedWithBonus -> GetCurrentSpeed__11clCarObjectCFv,
+  CarObject_GetTransformMatrix -> GetTransformMatrix__11clCarObjectFv,
+  CarObject_GetRenderObj -> GetDriver__11clCarObjectFv,
+  CarObject_IsInWarpZone -> IsInWarpZone__11clCarObjectFv,
+  CarObject_IsAirborne -> IsAirborne__11clCarObjectFv,
+  KartItem_GetBoostLevel -> GetBoostLevel__11clCarObjectCFv (returns int),
+  CarObject_CalcSpeedRatio -> GetSpeedRatio__11clCarObjectFv,
+  KartMovement_SetSpeedScale -> SetSpeedScale__11clCarObjectFf,
+  KartItem_TryArmBoostOnLanding -> TryHop__11clCarObjectFUc,
+  KartItem_SetYaw -> SetYaw__11clCarObjectFf,
+  CarObject_SetPosition -> SetPosition__11clCarObjectFPv,
+  CarObject_SetMatrix -> SetMatrix__11clCarObjectCFPf,
+  CoinEvent_PlayResultSE -> PlayCoinResultSE__11clCarObjectFi,
+  CarObject_SetReverse -> SetReverse__11clCarObjectFi,
+  CarObject_ApplyDriftBoost -> ApplyBoost__11clCarObjectFif,
+  CarObject_ApplyInput_AI -> ApplyInputAI__11clCarObjectFUcffff,
+  CarObject_ApplyInput -> ApplyInput__11clCarObjectFfffUc,
+  KartItem_CancelActiveEffect -> CancelEffects__11clCarObjectFv,
+  KartItem_GetCarVelocityVec3 -> GetVelocity__11clCarObjectFP4Vec3,
+  CarObject_HandleObstacleHit -> HandleObstacleHit__11clCarObjectFP16ObstacleHitEvent,
+  KartItem_OnFallOffOrDeath -> OnFallOff__11clCarObjectFv,
+  KartItem_RenderPipelinedWithEffects -> Render__11clCarObjectFi (the callers
+  pass an int the function ignores),
+  KartItem_UpdateShadowBillboardAndViewport -> UpdateCamera__11clCarObjectFPvi
+  (scene, mode). Also __ct__11PathManagerFPvP9CarObjectPvPfPfPf ->
+  __ct__11PathManagerFPvP11clCarObjectPvPfPfPf. Left with C names: the
+  constructor (CarObject_Init, see above), CarObject_FrameUpdate and the five
+  steering-wheel members (KartItem_SetStrPcb*, KartItem_ResetStrPcbToIdle,
+  called from EffectSteering.c, a C unit). Files with a mkgp2-pc port patch
+  touched: CoinChallenge.cpp, KartItem.cpp, RivalRun.cpp,
+  TaMode_FrameUpdate.cpp, ThinkBoxCreate.cpp, clCSScenePlayDemo.cpp, clGame.c,
+  clGameBattle.cpp.

@@ -3,6 +3,7 @@
  * float pool. -inline deferred emits the functions in reverse source order,
  * so clMrrItem (the later addresses) comes first. */
 #include "game/types/clMrrItem.h"
+#include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 
 /* The burst marker a clMrrItem spawns; only this file builds one. */
@@ -457,10 +458,10 @@ static inline float ScaleFromOffset(float offset, float range, float factor, flo
 
 void clMrrDisp2::UpdateFaces() {
     float fade = Tween_GetValue(this->fade.p);
-    void *player = GetPlayerCarObject();
+    clCarObject *player = GetPlayerCarObject();
     if (player) {
         RivalPosition position;
-        float *matrix = CarObject_GetTransformMatrix(player);
+        float *matrix = player->GetTransformMatrix();
         position.x = matrix[12];
         position.y = matrix[13];
         position.z = matrix[14];
@@ -484,7 +485,7 @@ void clMrrDisp2::UpdateFaces() {
                 while (delta[i] >= total) delta[i] -= total;
                 while (delta[i] <= -total) delta[i] += total;
                 /* 0x23C (KartDriver::rank) compared as a lap count */
-                if (CarObject_GetRenderObj(player)->rank < this->karts[i]->rank && delta[i] < 0) delta[i] += total;
+                if (player->GetDriver()->rank < this->karts[i]->rank && delta[i] < 0) delta[i] += total;
                 float ratio = (120.0f - (otherDistance - playerDistance)) / 120.0f;
                 float scale = ScaleFromOffset((float)(delta[i] - 1), 29.0f, 0.6f, 0.4f);
                 float x = 261.0f * ratio;

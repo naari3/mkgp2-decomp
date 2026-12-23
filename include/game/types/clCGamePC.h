@@ -11,7 +11,7 @@ public:
     virtual int Update();
     virtual void Draw();
     virtual ~clCGamePC();
-    void *car;
+    struct clCarObject *car;
     LakituStart *lakitu;
     CourseEnvironment *environment;
     clCamera *scene;

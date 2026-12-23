@@ -1,4 +1,5 @@
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/pmf.h"
@@ -537,7 +538,7 @@ void clDNBress::Update() {
     case 0: {
         KartDriver *kart = FindActiveKart();
         if (kart == 0 && GetPlayerCarObject()) {
-            kart = CarObject_GetRenderObj(GetPlayerCarObject());
+            kart = (GetPlayerCarObject())->GetDriver();
         }
         if (kart) {
             HSD_JObj *jobj = GetJObj(model);

@@ -1,6 +1,7 @@
 /* clNormal3D is a class (constructed further down); declare it in C++ mode
  * before the item headers name it. */
 #include "game/types/WeatherSystem.h"
+#include "game/types/clCarObject.h"
 #include "game/types/clNormal3D.h"
 #include "game/HudManager.h"
 #include "game/types/VObj.h"
@@ -138,7 +139,7 @@ void clCGamePC::Draw()
         TransparentDraw_SortAndDispatch();
         self->scene->DebugFlush();
         SceneFog_Apply();
-        KartItem_RenderPipelinedWithEffects(self->car, 0);
+        self->car->Render(0);
         Object_RenderJObjIfWithinRange(self->lakitu);
         self->environment->RenderObjects_Timed();
         self->environment->RenderSubsystemPass2_Timed();
@@ -182,7 +183,6 @@ void *GetInputManager(void);
 clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
 #include "game/RaceContext.h"
 BiribiriMtx *KartDriver_GetKartRootMtx(void *obj);
-void KartItem_CancelActiveEffect(void *car);
 void KartMovement_ResetOnGoal(void *obj);
 void KartMovement_ResetOnTimeout(void *obj);
 void KartReaction_Rear(void *obj);
@@ -294,14 +294,14 @@ int clCGamePC::Update()
         if (NokoNokoChallenge_HandleBrakeInput(self, accelerator < lbl_806D732C && brake < lbl_806D732C && IsRaceStarted()) == 1) {
             accelerator = lbl_806D7328;
         }
-        CarObject_ApplyInput(self->car, input->GetSteering(), accelerator, brake, IsRaceStarted());
+        self->car->ApplyInput(input->GetSteering(), accelerator, brake, IsRaceStarted());
         CarObject_FrameUpdate(self->car, 0);
-        KartItem_UpdateShadowBillboardAndViewport(self->car, self->scene, 0);
+        self->car->UpdateCamera(self->scene, 0);
     } else {
-        CarObject_ApplyInput(self->car, lbl_806D7330, lbl_806D7330, lbl_806D7330, 1);
-        KartMovement_SetSpeedScale(self->car, lbl_806D7334);
+        self->car->ApplyInput(lbl_806D7330, lbl_806D7330, lbl_806D7330, 1);
+        self->car->SetSpeedScale(lbl_806D7334);
         CarObject_FrameUpdate(self->car, 0);
-        ChallengeGoalCamera_Update(self->goalCamera, self->scene, KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car)));
+        ChallengeGoalCamera_Update(self->goalCamera, self->scene, KartDriver_GetKartRootMtx(self->car->GetDriver()));
     }
     Fog_UpdateFromCourseScene3D();
     self->lakitu->UpdateCountdown();
@@ -309,25 +309,25 @@ int clCGamePC::Update()
     BiribiriLand_UpdateObstacles(self->obstacles);
     if (self->finished == 0) {
         Vec pos;
-        BiribiriMtx *mtx = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car));
+        BiribiriMtx *mtx = KartDriver_GetKartRootMtx(self->car->GetDriver());
         pos.x = (*mtx)[0][3];
         pos.y = (*mtx)[1][3];
         pos.z = (*mtx)[2][3];
         if (BiribiriCheckObstacleHit(self->obstacles, &pos)) {
             ItemObject info;
-            KartReaction_Rear(CarObject_GetRenderObj(self->car));
+            KartReaction_Rear(self->car->GetDriver());
             memset(&info, 0, sizeof(info));
             info.position.x = pos.x;
             info.position.y = pos.y;
             info.position.z = pos.z;
             info.kind = 8;
-            CarObject_HandleObstacleHit(self->car, &info);
+            self->car->HandleObstacleHit((ObstacleHitEvent *)&info); /* an ItemObject: car.cpp copies it through a full-size view */
         }
         if (BiribiriCheckGoal(self->goal, &pos)) {
             self->success = 1;
             self->finished = 1;
-            KartItem_CancelActiveEffect(self->car);
-            KartMovement_ResetOnGoal(CarObject_GetRenderObj(self->car));
+            self->car->CancelEffects();
+            KartMovement_ResetOnGoal(self->car->GetDriver());
         }
     }
     CObj_GetEyePosition(self->scene, &g_biribiriCamEye);
@@ -339,13 +339,13 @@ int clCGamePC::Update()
         if (g_raceTimeRemaining < 0.0f) {
             g_raceTimeRemaining = 0.0f;
             self->finished = 1;
-            KartItem_CancelActiveEffect(self->car);
-            KartMovement_ResetOnTimeout(CarObject_GetRenderObj(self->car));
+            self->car->CancelEffects();
+            KartMovement_ResetOnTimeout(self->car->GetDriver());
         }
     }
     self->hud->SetSpeed(g_raceTimeRemaining);
-    self->hud->SetSpeedPercent(lbl_806D7344 * CarObject_CalcSpeedRatio(self->car));
-    self->hud->SetKartSpeed(KartItem_GetCurrentSpeedWithBonus(self->car));
+    self->hud->SetSpeedPercent(lbl_806D7344 * self->car->GetSpeedRatio());
+    self->hud->SetKartSpeed(self->car->GetCurrentSpeed());
     self->hud->FrameUpdate();
     TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
     if (self->finished) {
@@ -686,10 +686,10 @@ clCGamePC::clCGamePC() {
     g_pcbSlotMode = 0;
     SoundDriver_GetOrCreate(0);
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
-    car = new BLPlayerCar(&pos, g_characterId);
-    CarObject_SetPosition(car, &pos);
+    car = (clCarObject *)new BLPlayerCar(&pos, g_characterId);
+    car->SetPosition(&pos);
     {
-        KartDriver *r = (KartDriver *)CarObject_GetRenderObj(car);
+        KartDriver *r = car->GetDriver();
         r->effectsEnabled = 1;
     }
     SetPlayerCarObject(car);

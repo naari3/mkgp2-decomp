@@ -26,7 +26,7 @@ struct CarObject;
 int VoiceSystem_Init(void);
 int VoiceSystem_Shutdown(void);
 int VoiceSystem_BindKartDriver(int kart, int playerType, int character, struct KartDriver *driver);
-int VoiceSystem_BindKartCarObject(int kart, struct CarObject *carObject);
+int VoiceSystem_BindKartCarObject(int kart, struct clCarObject *carObject);
 void VoiceSystem_SetCheckpointsForTotalLaps(int totalLaps);
 void VoiceSystem_CountCoinStreak(void);
 void VoiceSystem_StartGoalFanfare(void);

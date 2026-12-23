@@ -6,6 +6,7 @@
  *
  * -inline deferred: the functions are defined in reverse address order. */
 #include "game/mapeffect/clItemboxCheck.h"
+#include "game/types/clCarObject.h"
 #include "game/objtable/ZoneTable.h"
 #include "game/types/size_t.h"
 
@@ -1103,7 +1104,7 @@ void RankLog_UpdatePerFrame(void)
 {
     int section;
     int air;
-    void *car;
+    clCarObject *car;
     float speed;
     float maxSpeed;
     ZoneTable *zones;
@@ -1119,14 +1120,14 @@ void RankLog_UpdatePerFrame(void)
     if (g_raceEnded != 0) {
         return;
     }
-    air = CarObject_GetRenderObj(car)->rank;
-    section = CarObject_GetRenderObj(car)->coins;
-    float *m = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(car));
+    air = car->GetDriver()->rank;
+    section = car->GetDriver()->coins;
+    float *m = KartDriver_GetKartRootMtx(car->GetDriver());
     Vec pos = {0.0f, 0.0f, 0.0f};
     pos.x = m[3];
     pos.y = m[7];
     pos.z = m[11];
-    speed = KartItem_GetCurrentSpeedWithBonus(car);
+    speed = car->GetCurrentSpeed();
     maxSpeed = KartItem_GetMaxSpeedWithBonus(car);
     if (g_airStateFrames == -1) {
         g_rankLogPrevAir = air;
@@ -1138,7 +1139,7 @@ void RankLog_UpdatePerFrame(void)
             g_airStateFrames = 0;
         }
     }
-    if (0.0f == KartMovement_GetVelocityMagnitude(CarObject_GetRenderObj(car)) && air == 0) {
+    if (0.0f == KartMovement_GetVelocityMagnitude(car->GetDriver()) && air == 0) {
         g_rankLogStandstillFrames++;
         if (g_rankLogStandstillFrames > g_maxCoins) {
             g_maxCoins = g_rankLogStandstillFrames;

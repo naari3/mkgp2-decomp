@@ -1,4 +1,5 @@
 #include "game/types/EffectHandle.h"
+#include "game/types/clCarObject.h"
 #include "game/types/DemoVfx.h"
 #include "game/HudManager.h"
 #include "game/mapeffect/WeatherSystem.h"
@@ -120,7 +121,7 @@ extern void ClRomTable_PurgeAll(void);
 extern void ItemObjectManager_Reset(void);
 #include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
-extern void SetPlayerCarObject(void *);
+extern void SetPlayerCarObject(struct clCarObject *car);
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown(void);
 extern void *g_raceCamera;

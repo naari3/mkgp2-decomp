@@ -11,7 +11,7 @@ struct clCGameMR : clCGame {
     virtual void Draw();
     virtual ~clCGameMR();
     float *courseData;
-    Destroyable *car;
+    struct clCarObject *car;
     LakituStart *lakitu;
     CourseEnvironment *environment;
     clCamera *scene;

@@ -3,6 +3,7 @@
  * the other karts before the local one. */
 
 #include "game/SceneFog.h"
+#include "game/types/clCarObject.h"
 #include "game/types/clCamera.h"
 #include "game/types/clGameBattle.h"
 #include "game/HudPartMask.h"
@@ -97,7 +98,7 @@ extern "C" void RaceScene_RenderFrame(clGameBattle *self)
             DrawEffect_TickAndCull();
             for (i = 0; i < 4; i++) {
                 if (i != g_vsMyPcb && g_carObjects[i] != 0) {
-                    KartItem_RenderPipelinedWithEffects(g_carObjects[i], 0);
+                    g_carObjects[i]->Render(0);
                 }
             }
             for (j = 0; j < 8; j++) {
@@ -107,7 +108,7 @@ extern "C" void RaceScene_RenderFrame(clGameBattle *self)
                     KartItem_IsAtStartSlot(kart);
                 }
             }
-            KartItem_RenderPipelinedWithEffects(g_carObjects[g_vsMyPcb], 0);
+            g_carObjects[g_vsMyPcb]->Render(0);
             CoinRows_DrawTimed();
             clItemBoxManager_Draw(ItemBoxMgr());
             clDrawMan_EndFrame_NoOp(DrawMan());

@@ -20,9 +20,9 @@ extern void *g_itemBoxManager;
 extern unsigned char g_raceEnded;
 extern int g_ccClass;
 #ifdef __MWERKS__
-extern void *g_carObjects[];
+extern class clCarObject *g_carObjects[];
 #else /* this namespace sees g_carObjects with another type: a view of the same object */
-static void * *const g_carObjects = (void * *)::g_carObjects;
+static class clCarObject * *const g_carObjects = (class clCarObject * *)::g_carObjects;
 #endif
 extern PlayerData g_playerData;
 extern unsigned char g_rendererGateFlag;
@@ -54,18 +54,11 @@ void *GetRaceContextPtr(void);
 void ItemObjectManager_PerFrameUpdate(void *ctx);
 long long OSGetTime(void);
 unsigned char IsRaceStarted(void);
-#ifdef __MWERKS__
-::KartDriver *CarObject_GetRenderObj(void *car);
-#else /* this namespace declares CarObject_GetRenderObj with other types: a view of the same object */
-static inline ::KartDriver * CarObject_GetRenderObj(void * a0) { return ((::KartDriver * (*)(void *))&::CarObject_GetRenderObj)(a0); }
-#endif
 float CalcSoundDirection(void *render, void *path, float *steer, int flag);
-void CarObject_ApplyInput(void *car, float accel, float steer, float brake, unsigned char started);
 void CarObject_FrameUpdate(void *car, unsigned int held);
 int GetCoinMilage(PlayerData *playerData);
 void CoinJumpFlasher_Toggle(void *car);
 int GetDisplayBufferIndex(void);
-void KartItem_UpdateShadowBillboardAndViewport(void *car, void *scene, int flag);
 void PathManager_UpdateAll(void *path);
 void Jyugemu_Flag_Tick(void *flag);
 void Jyugemu_ReverseFlag_Tick(void *flag);
@@ -83,10 +76,7 @@ static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&
 #endif
 void WeatherSystem_OnFinish(int flag);
 void Tachometer_RenderDigits(void);
-float CarObject_CalcSpeedRatio(void *car);
-float KartItem_GetCurrentSpeedWithBonus(void *car);
 void TransitionEffect_Tick(void *fx);
-void KartItem_OnFallOffOrDeath(void *car);
 void CoinJumpFlasher_SetArmed(void *car, int armed);
 int GetKartSlotCharId(int slot);
 void CObj_SetMode(void *scene, int v);
@@ -127,10 +117,11 @@ struct TaRecord { int character; const char *name; int score; float time; };
 extern Vec g_taCamEye, g_taCamInterest;
 extern ::ItemSelectChildSprite *g_taSound;
 #ifdef __MWERKS__
-extern void *g_taPathManager, *g_taGhostCar;
+extern void *g_taPathManager;
+extern class clCarObject *g_taGhostCar;
 #else /* this namespace sees them with another type: views of the same objects */
 static void * &g_taPathManager = *(void * *)&::g_taPathManager;
-static void * &g_taGhostCar = *(void * *)&::g_taGhostCar;
+static class clCarObject * &g_taGhostCar = *(class clCarObject * *)&::g_taGhostCar;
 #endif
 #ifdef __MWERKS__
 extern void *g_raceCamera;
@@ -160,11 +151,9 @@ extern int g_longRoundFlag, g_reverseRoundFlag;
 extern float g_taFinishTime;
 int __ptmf_test(const void *);
 int KartMovement_GetCurrentItemId(::KartDriver *);
-unsigned char CarObject_IsInWarpZone(void *);
 unsigned char Input_IsItemButtonPressed(int buttons);
 unsigned char RenderObj_UseItem(::KartDriver *, int, int);
 void RankLog_OnPlayerVictory(void *, int, int);
-void CarObject_ApplyDriftBoost(void *, int, float);
 #ifdef __MWERKS__
 void KartMovement_EquipItem(::KartDriver *, int);
 #else /* this namespace declares KartMovement_EquipItem with other types: a view of the same object */
@@ -180,11 +169,6 @@ void Vec3_Subtract(const Vec *, const Vec *, Vec *);
 void Vec3_Normalize(const Vec *, Vec *);
 void CObj_LoadIntoGX(void *, Vec *);
 void CObj_ApplyViewport(void *, Vec *);
-#ifdef __MWERKS__
-float *CarObject_GetTransformMatrix(void *);
-#else /* this namespace declares CarObject_GetTransformMatrix with other types: a view of the same object */
-static inline float * CarObject_GetTransformMatrix(void * a0) { return ((float * (*)(void *))&::CarObject_GetTransformMatrix)(a0); }
-#endif
 void SceneRender_SetViewportRect(void *, float, float, float, float, float, float);
 int TaRecord_InsertResult(PlayerData *, int, int, int, int, float);
 

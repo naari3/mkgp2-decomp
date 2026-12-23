@@ -69,7 +69,7 @@ struct C7ItemOwners {
     ~C7ItemOwners();
 
     bool IsLanded() {
-        if (CarObject_IsAirborne(kart) == 1 || kart->IsJumping() == 1) {
+        if (kart->IsAirborne() == 1 || kart->IsJumping() == 1) {
             return true;
         }
         return false;
@@ -172,7 +172,7 @@ public:
 inline void nsCarBodyDamage::clDamageAction::SetKartPos(float x, float y, float z) {
     Vec3c p;
     p.Set(x, y, z);
-    CarObject_SetPosition(owner->kart, &p);
+    owner->kart->SetPosition(&p);
 }
 
 /* 0x80055640 */
@@ -212,7 +212,7 @@ inline void nsCarBodyDamage::clTornadoDamage::Work() {
     if (axis.y < 0.0f) {
         axis.y = 0.0f;
     }
-    CarObject_SetMatrix(owner->kart, &mtx);
+    owner->kart->SetMatrix(mtx.v);
 }
 
 inline void nsCarBodyDamage::clFlyDamage::Snap() {
@@ -258,7 +258,7 @@ inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
     Mtx44RotateY(&mtx, &mtx, 0.20943952f);
     Mtx44SetTranslation(&mtx, start.v[12], start.v[13], start.v[14]);
     timer--;
-    CarObject_SetMatrix(owner->kart, &mtx);
+    owner->kart->SetMatrix(mtx.v);
 }
 
 /* Declarations for the functions below (some are called before their
@@ -299,7 +299,7 @@ extern "C" int ItemEffect_BossGrab(C7ItemOwners *__restrict owners, const FxMatr
     spin->pos.x=x; spin->pos.y=y; spin->pos.z=z;
     ((unsigned char *)spin->owner->kart)[0xD4] = 0;
     spin->armed = flags;
-    ItemEffectBus_OrMask(CarObject_GetRenderObj(spin->owner->kart)->itemBus, 0x20000000000ULL);
+    ItemEffectBus_OrMask(spin->owner->kart->GetDriver()->itemBus, 0x20000000000ULL);
     return 1;
 }
 
@@ -345,7 +345,7 @@ void nsCarBodyDamage::clTractorBeamDamage::Init()
     timer = 0;
     owner->kart->SetMaxFallSpeed(35.0f);
     ((unsigned char *)owner->kart)[0xD4] = 1;
-    ItemEffectBus_ClearMask(CarObject_GetRenderObj(owner->kart)->itemBus, 0x20000000000ULL);
+    ItemEffectBus_ClearMask(owner->kart->GetDriver()->itemBus, 0x20000000000ULL);
     armed = 0;
 }
 
@@ -933,7 +933,7 @@ bool nsCarBodyDamage::clSlipDamage::Tick() {
     }
     timer--;
     value += step;
-    KartItem_SetYaw(owner->kart, value);
+    owner->kart->SetYaw(value);
     owner->kart->SetVelocity(&vel);
     return true;
 }
@@ -951,12 +951,12 @@ bool nsCarBodyDamage::clFlyDamage::Tick() {
         Mtx44SetTranslation(&mtx, start.v[12], start.v[13], start.v[14]);
         vel.y += -1.0f;
         timer--;
-        CarObject_SetMatrix(owner->kart, &mtx);
+        owner->kart->SetMatrix(mtx.v);
     }
     if (vel.y < 0.0f) {
         bool landed = owner->IsLanded();
         if (!landed) {
-            KartItem_TryArmBoostOnLanding(owner->kart, 0);
+            owner->kart->TryHop(0);
         }
         return landed;
     }

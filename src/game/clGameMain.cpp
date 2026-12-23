@@ -1,4 +1,5 @@
 #include "game/objtable/ZoneTable.h"
+#include "game/types/clCarObject.h"
 /* clGameMain: the race game mode job (clJobRunner) and the race scene globals
  * around it. One original translation unit (0x800A07B4..0x800A0BE8): the
  * five former units GameModeBase_FrameUpdate2.cpp, GameModeBase.cpp,
@@ -180,7 +181,7 @@ extern "C" void *GameMode_DispatchSceneInit(void) {
 /* Race scene per-player slot tables (car object, item select and slot id
  * for each of the 4 players). */
 extern "C" {
-void *g_carObjects[4];
+clCarObject *g_carObjects[4];
 struct ItemSelect *g_itemSelects[4];
 int g_carPathIds[4];
 }
@@ -190,7 +191,7 @@ extern "C" KartDriver *CarObjects_FindByEventType(int type, int *outIndex) {
 
     for (i = 0; i < 4; i++) {
         if (g_carObjects[i] != 0) {
-            KartDriver *render = CarObject_GetRenderObj(g_carObjects[i]);
+            KartDriver *render = g_carObjects[i]->GetDriver();
 
             if (type == render->slot) {
                 if (outIndex != 0) {
@@ -206,7 +207,7 @@ extern "C" KartDriver *CarObjects_FindByEventType(int type, int *outIndex) {
     return 0;
 }
 
-extern "C" void *GetPlayerCarBySlot(int slot) {
+extern "C" clCarObject *GetPlayerCarBySlot(int slot) {
     if (slot < 0 || slot >= 4) {
         return 0;
     }

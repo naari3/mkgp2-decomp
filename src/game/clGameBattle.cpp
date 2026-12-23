@@ -16,6 +16,7 @@
  * update reads the karts and item roulettes through CarObject and
  * ItemSelectView layouts. */
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/types/clCarObject.h"
 #include "game/voice/RaceVoice.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/KartModelFiles.h"
@@ -150,7 +151,7 @@ extern "C" {
 
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern CarObject* g_carObjects[4];
+extern class clCarObject *g_carObjects[4];
 extern ItemSelect* g_itemSelects[4];
 extern int g_carPathIds[];
 extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag, g_localPcbRole, g_ccClass;
@@ -201,7 +202,7 @@ int GetKartSlotCharId(int);
 #include "game/car.h"
 void KartItem_SetPlayerName(void*, unsigned short*);
 void KartItem_SetRankIcon(void*, int);
-void SetPlayerCarObject(CarObject*);
+void SetPlayerCarObject(struct clCarObject *car);
 void* CourseData_GetDefaultPathKey_Safe();
 void LakituStart_SetCountdownHoldFrames(LakituStart*, int);
 KartModelFiles *GetKartModelNameEntry(int, int);
@@ -302,32 +303,32 @@ void VSMode_Init(void* self_)
             DebugPrintf("PCB%d : grid %d, p %d, chara %d\n", i, slot, i, peer->info.display.character);
             float x, z;
             GetStartPosition(slot, &x, 0, &z);
-            g_carObjects[i] = new CarObject(i, GetKartSlotCharId(slot), x, z, GetCourseStartYaw(), VS_cc(), peer->info.classes.bytes.kart, human, -1, 1, 0);
-            KartItem_SetPlayerName(CarObject_GetRenderObj(g_carObjects[i]), peer->info.name);
+            g_carObjects[i] = new clCarObject(i, GetKartSlotCharId(slot), x, z, GetCourseStartYaw(), VS_cc(), peer->info.classes.bytes.kart, human, -1, 1, 0);
+            KartItem_SetPlayerName(g_carObjects[i]->GetDriver(), peer->info.name);
             if (g_namCamFlag)
-                KartItem_SetRankIcon(CarObject_GetRenderObj(g_carObjects[i]), cameraPeer);
+                KartItem_SetRankIcon(g_carObjects[i]->GetDriver(), cameraPeer);
             VoiceSystem_BindKartCarObject(slot, g_carObjects[i]);
         } else {
             g_carObjects[i] = 0;
         }
     }
     ProcessSystemTick("OK Player car");
-    g_playerRenderObj = CarObject_GetRenderObj(g_carObjects[g_vsMyPcb]);
+    g_playerRenderObj = g_carObjects[g_vsMyPcb]->GetDriver();
     SetPlayerCarObject(g_carObjects[g_vsMyPcb]);
     g_playerRenderObj->effectsEnabled = 1;
 
     for (i = 0; i < 4; ++i) {
         if (g_carObjects[i]) {
-            float* matrix = CarObject_GetTransformMatrix(g_carObjects[i]);
+            float* matrix = g_carObjects[i]->GetTransformMatrix();
             if (!g_vsPathManager) {
                 g_vsPathManager = new PathManager(CourseData_GetDefaultPathKey_Safe(),
-                    g_carObjects[i], CarObject_GetRenderObj(g_carObjects[i]),
+                    g_carObjects[i], g_carObjects[i]->GetDriver(),
                     matrix + 12, matrix + 13, matrix + 14);
                 g_carPathIds[i] = 0;
             } else {
                 g_carPathIds[i] = g_vsPathManager->RegisterCarObject(
                     matrix + 12, matrix + 13, matrix + 14, g_carObjects[i],
-                    CarObject_GetRenderObj(g_carObjects[i]), -1);
+                    g_carObjects[i]->GetDriver(), -1);
             }
         }
     }
@@ -390,7 +391,7 @@ void VSMode_Init(void* self_)
             else g_itemSelects[i] = new ItemSelect(slot, 0);
             g_carObjects[i]->itemSelect = g_itemSelects[i];
             ItemSelect* select = g_itemSelects[i];
-            CarObject_GetRenderObj(g_carObjects[i])->itemSelect = select;
+            g_carObjects[i]->GetDriver()->itemSelect = select;
             if (g_itemChoiceMode == 1) {
                 g_itemSelects[i]->AddSlotItem(peer->info.items[0], 1);
                 g_itemSelects[i]->AddSlotItem(peer->info.items[1], 1);
@@ -660,7 +661,7 @@ void PlayStats_IncVsPeerCount(void);
 void *GetInputManager(void);
 clInputInterface *InputMgr_GetPlayer(void *mgr, int index);
 int GetCoinMilage(PlayerData *playerData);
-void *GetPlayerCarObject(void);
+struct clCarObject *GetPlayerCarObject(void);
 #include "game/ISESlot.h"
 CommKartSlot *RingBuffer_GetKartSlot(int kart);
 void VIWaitForRetrace(void);
@@ -690,7 +691,6 @@ void ItemObjectManager_PerFrameUpdate(void *ctx);
 long long OSGetTime(void);
 float CalcSoundDirection(void *render, void *path, float *steer, int pathSlot);
 unsigned char IsRaceStarted(void);
-void CarObject_ApplyInput_AI(void *car, unsigned char started, float accel, float padAccel, float steer, float brake);
 void ItemBox_ProcessPickup(void *sel, void *car, int a, unsigned int held, int local, float steer);
 
 float *Path_LookupCheckpointOffset(void *path, int slot, int which);
@@ -902,7 +902,7 @@ int clGameBattle::Update()
         int finished = 0;
         int peers = CountPeersWithRole(-1);
         for (int i = 0; i < 4; i++) {
-            if (g_carObjects[i] != 0 && CarObject_GetRenderObj(g_carObjects[i])->goalReached != 0) {
+            if (g_carObjects[i] != 0 && g_carObjects[i]->GetDriver()->goalReached != 0) {
                 finished++;
             }
         }
@@ -991,9 +991,9 @@ int clGameBattle::Update()
             steer = 0.0f;
             slot->steer = 0.0f;
             slot->brake = 0.0f;
-        } else if (CarObject_GetRenderObj(g_carObjects[i])->goalReached == 1) {
+        } else if (g_carObjects[i]->GetDriver()->goalReached == 1) {
             /* finished: drive automatically */
-            accel = CalcSoundDirection(CarObject_GetRenderObj(g_carObjects[i]), g_vsPathManager, &steer, g_carPathIds[i]);
+            accel = CalcSoundDirection(g_carObjects[i]->GetDriver(), g_vsPathManager, &steer, g_carPathIds[i]);
             brake = 0.0f;
             started = 1;
             h = 0;
@@ -1028,21 +1028,21 @@ int clGameBattle::Update()
         }
 
         if (g_isCommHost == 1) {
-            float *m = CarObject_GetTransformMatrix(g_carObjects[i]);
+            float *m = g_carObjects[i]->GetTransformMatrix();
             slot->held = h;
             slot->pos[0] = m[12];
             slot->pos[1] = m[13];
             slot->pos[2] = m[14];
-            slot->yaw = ((CarObject *)g_carObjects[i])->movement->yaw;
+            slot->yaw = (g_carObjects[i])->movement->yaw;
         } else {
-            CarObject_SetPosition(g_carObjects[i], slot->pos);
-            KartItem_SetYaw(g_carObjects[i], slot->yaw);
+            g_carObjects[i]->SetPosition(slot->pos);
+            g_carObjects[i]->SetYaw(slot->yaw);
         }
 
         if (i == g_vsMyPcb) {
-            CarObject_ApplyInput_AI(g_carObjects[i], started, accel, VsQuantizeInput(pad->GetSteering()), steer, brake);
+            g_carObjects[i]->ApplyInputAI(started, accel, VsQuantizeInput(pad->GetSteering()), steer, brake);
         } else {
-            CarObject_ApplyInput_AI(g_carObjects[i], started, accel, accel, steer, brake);
+            g_carObjects[i]->ApplyInputAI(started, accel, accel, steer, brake);
         }
         CarObject_FrameUpdate(g_carObjects[i], h);
         if (i == g_vsMyPcb) {
@@ -1053,15 +1053,15 @@ int clGameBattle::Update()
         if (g_isCommHost == 1) {
             slot->rouletteResult = ((ItemSelectView *)g_itemSelects[i])->result;
         }
-        if (send != 0 && ((VsSyncBits *)send)->phase < 4 && CarObject_GetRenderObj(g_carObjects[i])->lap == 1) {
+        if (send != 0 && ((VsSyncBits *)send)->phase < 4 && g_carObjects[i]->GetDriver()->lap == 1) {
             ((VsSyncBits *)send)->phase = 4;
         }
     }
 
     if (!g_isCommHost) {
         for (int i = 0; i < 4; i++) {
-            if (g_carObjects[i] != 0 && CarObject_GetRenderObj(g_carObjects[i])->goalReached == 0) {
-                g_itemSelects[i]->StartRouletteSpin(CarObject_GetRenderObj(g_carObjects[i]), 0, RingBuffer_GetKartSlot(i)->rouletteSlot);
+            if (g_carObjects[i] != 0 && g_carObjects[i]->GetDriver()->goalReached == 0) {
+                g_itemSelects[i]->StartRouletteSpin(g_carObjects[i]->GetDriver(), 0, RingBuffer_GetKartSlot(i)->rouletteSlot);
             }
         }
     }
@@ -1091,7 +1091,7 @@ int clGameBattle::Update()
         if (g_isCommHost == 1) {
             for (int i = 0; i < 4; i++) {
                 if (g_carObjects[i] != 0) {
-                    KartDriver *render = CarObject_GetRenderObj(g_carObjects[i]);
+                    KartDriver *render = g_carObjects[i]->GetDriver();
                     float *c0 = Path_LookupCheckpointOffset(g_vsPathManager, g_carPathIds[i], 0);
                     float *c1 = Path_LookupCheckpointOffset(g_vsPathManager, g_carPathIds[i], 1);
                     VsVec p = {0.0f, 0.0f, 0.0f};
@@ -1111,7 +1111,7 @@ int clGameBattle::Update()
     }
 
     shadowMode = 0;
-    KartItem_UpdateShadowBillboardAndViewport(GetPlayerCarObject(), scene, shadowMode);
+    (GetPlayerCarObject())->UpdateCamera(scene, shadowMode);
     if (!g_vsFirstFrameDone) {
         g_vsFirstFrameDone = 1;
     }
@@ -1131,11 +1131,11 @@ int clGameBattle::Update()
     /* rank among the humans, and the gap to the neighbours */
     for (int i = 0; i < 4; i++) {
         if (g_carObjects[i] != 0) {
-            KartDriver *render = CarObject_GetRenderObj(g_carObjects[i]);
+            KartDriver *render = g_carObjects[i]->GetDriver();
             int n = 0;
             for (int j = 0; j < 4; j++) {
                 if (i != j && g_carObjects[j] != 0 &&
-                    CarObject_GetRenderObj(g_carObjects[j])->rank < render->rank) {
+                    g_carObjects[j]->GetDriver()->rank < render->rank) {
                     n++;
                 }
             }
@@ -1144,20 +1144,20 @@ int clGameBattle::Update()
     }
     for (int i = 0; i < 4; i++) {
         if (g_carObjects[i] != 0) {
-            KartDriver *render = CarObject_GetRenderObj(g_carObjects[i]);
+            KartDriver *render = g_carObjects[i]->GetDriver();
             if (render->humanRank == 0) {
                 render->gapToLeader = -1;
                 render->gapToNext = -1;
                 for (int j = 0; j < 4; j++) {
                     if (g_carObjects[j] != 0) {
                         int gap = Race_CompareKartProgress(g_vsPathManager, g_carPathIds[i], g_carPathIds[j]);
-                        CarObject_GetRenderObj(g_carObjects[j])->gapToLeader = gap;
+                        g_carObjects[j]->GetDriver()->gapToLeader = gap;
                     }
                 }
             } else {
                 for (int j = 0; j < 4; j++) {
                     if (g_carObjects[j] != 0) {
-                        if (VsRank(CarObject_GetRenderObj(g_carObjects[j])) == VsRank(render) - 1) {
+                        if (VsRank(g_carObjects[j]->GetDriver()) == VsRank(render) - 1) {
                             render->gapToNext =
                                 Race_CompareKartProgress(g_vsPathManager, g_carPathIds[j], g_carPathIds[i]);
                         }
@@ -1198,8 +1198,8 @@ int clGameBattle::Update()
     HitMessageOverlay_FrameUpdate();
     hud->SetCurrentLap(g_currentLap);
     hud->SetSpeed(g_raceTimeRemaining);
-    hud->SetSpeedPercent(100.0f * CarObject_CalcSpeedRatio(GetPlayerCarObject()));
-    hud->SetKartSpeed(KartItem_GetCurrentSpeedWithBonus(GetPlayerCarObject()));
+    hud->SetSpeedPercent(100.0f * GetPlayerCarObject()->GetSpeedRatio());
+    hud->SetKartSpeed((GetPlayerCarObject())->GetCurrentSpeed());
     hud->SetLapScale(g_currentLapTime);
     hud->SetBestLapTime(g_bestLapTime);
     hud->SetRacePosition(g_finalRacePosition);
@@ -1216,7 +1216,7 @@ int clGameBattle::Update()
                 CoinJumpFlasher_Toggle(GetPlayerCarObject());
             }
             g_hitMessageEnabled = 0;
-            KartItem_OnFallOffOrDeath(g_carObjects[g_vsMyPcb]);
+            g_carObjects[g_vsMyPcb]->OnFallOff();
             CoinJumpFlasher_SetArmed(g_carObjects[g_vsMyPcb], 0);
             g_itemSelects[g_vsMyPcb]->Reset(0);
             g_finalRacePosition = g_playerRenderObj->rank;
@@ -1233,7 +1233,7 @@ int clGameBattle::Update()
             } else {
                 WeatherSystem_OnFinish(0);
             }
-            CoinEvent_PlayResultSE(g_carObjects[g_vsMyPcb], g_finalRacePosition);
+            g_carObjects[g_vsMyPcb]->PlayCoinResultSE(g_finalRacePosition);
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
             g_vsFramesSinceFinish++;

@@ -426,9 +426,9 @@ int PathManager_UpdateAll(UpdateManager *self)
                     if (e->kart->rank == 0) KartMovement_ResetOnGoal(e->kart);
                     else KartMovement_ResetOnTimeout(e->kart);
                     if (e->item && !e->kart->localPlayer) {
-                        KartItem_OnFallOffOrDeath(e->item);
+                        e->item->OnFallOff();
                         CoinJumpFlasher_SetArmed(e->item,0);
-                        CoinEvent_PlayResultSE(e->item,e->rank);
+                        e->item->PlayCoinResultSE(e->rank);
                     }
                     KartItem_SetGoalReached(e->kart,1);
                 } else if (e->kart->slot >= 0 && e->kart->slot <= 3 && e->lap-1 == self->bonusLap) {
@@ -637,7 +637,7 @@ PathManager::~PathManager()
  * manager embeds the path cursor at offset 0 (PathCursor_InitFromPath /
  * PathCursor_Free); types/PathManager.h has the layout. */
 
-PathManager::PathManager(void *pathKey, CarObject *car, void *driver, float *x, float *y, float *z) : cursor(0)
+PathManager::PathManager(void *pathKey, clCarObject *car, void *driver, float *x, float *y, float *z) : cursor(0)
 {
     DetachAll();
     DetachAll();

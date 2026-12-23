@@ -9,6 +9,7 @@
 /* The kart driver's C++ member objects (KartDriver_InitFull constructs
  * them) are declared first, so the C parts below find the tags defined. */
 #include "game/HomingMarker.h"
+#include "game/types/clCarObject.h"
 #include "game/types/ISESlot.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/miyazakishare/DListUtil.h"
@@ -657,17 +658,17 @@ int RenderObj_CleanupItem(KartDriver *kart, void *arg)
 
 #include "game/types/KartDriver.h"
 
-extern void *GetPlayerCarObject(void *item);
+extern struct clCarObject *GetPlayerCarObject(void *item);
 #include "game/car.h"
 
 /* 0x8003F2D8: pass a parameter to the player car's render object and ISE. */
 void KartItem_BroadcastParamToCarAndISE(KartDriver *item, int param)
 {
-    void *car = GetPlayerCarObject(item);
+    clCarObject *car = GetPlayerCarObject(item);
     void *target;
 
     if (car != 0) {
-        target = CarObject_GetRenderObj(car)->rubStar;
+        target = car->GetDriver()->rubStar;
         if (target != 0) {
             ((clRubStar *)target)->OnItem(param, item);
         }

@@ -10,7 +10,7 @@ struct clCGameDK : clCGame {
     virtual int Update();
     virtual void Draw();
     virtual ~clCGameDK();
-    CarObject *car;
+    struct clCarObject *car;
     LakituStart *lakitu;
     CourseEnvironment *input;
     clCamera *scene;

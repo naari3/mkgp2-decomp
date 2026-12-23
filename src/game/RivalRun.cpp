@@ -1,4 +1,5 @@
 #include "game/types/WeatherSystem.h"
+#include "game/types/clCarObject.h"
 #include "game/types/VObj.h"
 #include "game/HudManager.h"
 #include "game/types/clDrawManager.h"
@@ -684,11 +685,11 @@ void clCGameRB::Draw() {
             TransparentDraw_SortAndDispatch();
             scene->DebugFlush();
             SceneFog_Apply();
-            KartItem_RenderPipelinedWithEffects(car, 0);
+            car->Render(0);
             Object_RenderJObjIfWithinRange(lakitu);
             environment->RenderObjects_Timed();
             environment->RenderSubsystemPass2_Timed();
-            KartItem_RenderPipelinedWithEffects(rival->car, 0);
+            rival->car->Render(0);
             ItemObjectManager_Render();
             clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
             hud->DrawMasked(g_hudPartMask6);
@@ -801,14 +802,14 @@ int clCGameRB::Update()
         if (NokoNokoChallenge_HandleBrakeInput(this, flag) == 1) {
             accelerator = 1.0f;
         }
-        CarObject_ApplyInput(car, input->GetSteering(), accelerator, brake, IsRaceStarted());
+        car->ApplyInput(input->GetSteering(), accelerator, brake, IsRaceStarted());
         CarObject_FrameUpdate(car, 0);
-        KartItem_UpdateShadowBillboardAndViewport(car, scene, 0);
+        car->UpdateCamera(scene, 0);
     } else {
-        CarObject_ApplyInput(car, 0.0f, 0.0f, 0.0f, 1);
-        KartMovement_SetSpeedScale(car, 0.5f);
+        car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
+        car->SetSpeedScale(0.5f);
         CarObject_FrameUpdate(car, 0);
-        ChallengeGoalCamera_Update(goalCamera, scene, KartDriver_GetKartRootMtx(CarObject_GetRenderObj(car)));
+        ChallengeGoalCamera_Update(goalCamera, scene, KartDriver_GetKartRootMtx(car->GetDriver()));
     }
     }
     this->rival->Update();
@@ -821,21 +822,21 @@ int clCGameRB::Update()
     ItemObjectManager_Update();
     VfxSlotMgr_Update(*(RRVec3 *)g_rivalRunCamEye, *(RRVec3 *)g_rivalRunCamInterest);
     if (IsRaceStarted() && finished == 0 && *(float *)&g_raceTimeRemaining >= 0.0f) {
-        mine = ((KartDriver *)CarObject_GetRenderObj(car))->lap;
-        rival = ((KartDriver *)CarObject_GetRenderObj(this->rival->car))->lap;
+        mine = ((KartDriver *)car->GetDriver())->lap;
+        rival = ((KartDriver *)this->rival->car->GetDriver())->lap;
         if (mine <= 0) {
             finished = 1;
             won = 1;
-            KartMovement_ResetOnGoal(CarObject_GetRenderObj(car));
+            KartMovement_ResetOnGoal(car->GetDriver());
         } else if (rival <= 0) {
             finished = 1;
-            KartMovement_ResetOnTimeout(CarObject_GetRenderObj(car));
+            KartMovement_ResetOnTimeout(car->GetDriver());
         } else {
             *(float *)&g_raceTimeRemaining -= 0.016666668f;
             if (*(float *)&g_raceTimeRemaining < 0.0f) {
                 *(float *)&g_raceTimeRemaining = 0.0f;
                 finished = 1;
-                KartMovement_ResetOnTimeout(CarObject_GetRenderObj(car));
+                KartMovement_ResetOnTimeout(car->GetDriver());
             }
         }
     }
@@ -908,8 +909,8 @@ extern "C++" void RIRival::Update() {
 
     accel = steer = 0.0f;
 
-    mtx = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(this->car));
-    speed = KartItem_GetCurrentSpeedWithBonus(this->car);
+    mtx = KartDriver_GetKartRootMtx(this->car->GetDriver());
+    speed = this->car->GetCurrentSpeed();
     this->Tactics();
     Vec3_Subtract(&this->aim, &this->pos, &toAim);
     toAim.y = 0.0f;
@@ -946,9 +947,9 @@ extern "C++" void RIRival::Update() {
         }
         accel *= this->accelScale;
         if (this->driftDir == 0) {
-            if (speed > 80.0f && !CarObject_IsAirborne(this->car)) {
+            if (speed > 80.0f && !this->car->IsAirborne()) {
                 if (steer >= g_rivalAiSteerFull || steer <= -g_rivalAiSteerFull) {
-                    KartItem_TryArmBoostOnLanding(this->car, 1);
+                    this->car->TryHop(1);
                     if (steer > 0.0f) {
                         this->driftDir = 1;
                     } else {
@@ -968,12 +969,12 @@ extern "C++" void RIRival::Update() {
 
     if (this->holdFrames != 0) {
         unsigned char started = IsRaceStarted();
-        CarObject_ApplyInput(this->car, 0.0f, 0.0f, 0.0f, started);
+        this->car->ApplyInput(0.0f, 0.0f, 0.0f, started);
     } else {
-        CarObject_ApplyInput(this->car, steer, accel, 0.0f, IsRaceStarted());
+        this->car->ApplyInput(steer, accel, 0.0f, IsRaceStarted());
     }
     CarObject_FrameUpdate(this->car, 0);
-    ItemEffectBus_OrMask(((KartDriver *)CarObject_GetRenderObj(this->car))->itemBus, 0x0080000000000000ULL);
+    ItemEffectBus_OrMask(((KartDriver *)this->car->GetDriver())->itemBus, 0x0080000000000000ULL);
     this->pos.x = mtx[3];
     this->pos.y = mtx[7];
     this->pos.z = mtx[11];
@@ -1256,7 +1257,7 @@ extern "C++" void RIRival::Tactics() {
         return;
     }
     if (this->fast) {
-        if (CarObject_ApplyDriftBoost(this->car, 4, ((RIRivalInfo *)this->info)->driftBoost)) {
+        if (this->car->ApplyBoost(4, ((RIRivalInfo *)this->info)->driftBoost)) {
             this->fast = 0;
         }
     }
@@ -1268,10 +1269,10 @@ extern "C++" void RIRival::Tactics() {
     if (this->render == 0) {
         return;
     }
-    if (RR_Lap(this->render) != RR_Lap(CarObject_GetRenderObj(this->car))) {
+    if (RR_Lap(this->render) != RR_Lap(this->car->GetDriver())) {
         return;
     }
-    mtx = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(this->car));
+    mtx = KartDriver_GetKartRootMtx(this->car->GetDriver());
     {
         float *o = KartDriver_GetKartRootMtx(this->render);
         me.x = mtx[3];
@@ -1366,15 +1367,15 @@ extern "C++" void RIRival::Tactics() {
                 char *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), this->raceSlot);
                 *(int *)(slot + 0x90) = 0;
             }
-            if (KartMovement_EquipItem(CarObject_GetRenderObj(this->car), this->item)) {
+            if (KartMovement_EquipItem(this->car->GetDriver(), this->item)) {
                 this->aimFrames = ((RIRivalInfo *)this->info)->aimFrames;
             } else {
                 this->item = 0;
             }
         }
     } else if (dist < 50.0f && dist > -50.0f) {
-        KartItem_CancelIfNotForced(CarObject_GetRenderObj(this->car));
-        KartItem_CancelAndQueueDefault(CarObject_GetRenderObj(this->car));
+        KartItem_CancelIfNotForced(this->car->GetDriver());
+        KartItem_CancelAndQueueDefault(this->car->GetDriver());
         this->item = 0;
         this->itemCooldown = ((RIRivalInfo *)this->info)->itemCooldown + (int)(60.0f * RivalRun_RandF());
     } else if (this->aimFrames > 0) {
@@ -1392,7 +1393,7 @@ extern "C++" void RIRival::Tactics() {
                 this->aim.z = other.z;
             }
         }
-    } else if (RenderObj_UseItem(CarObject_GetRenderObj(this->car), 0, 0)) {
+    } else if (RenderObj_UseItem(this->car->GetDriver(), 0, 0)) {
         this->item = 0;
         this->itemCooldown = ((RIRivalInfo *)this->info)->itemCooldown + (int)(60.0f * RivalRun_RandF());
     }
@@ -1687,19 +1688,19 @@ clCGameRB::clCGameRB() {
     g_kartStartSlot = 0;
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
     car = new clCarObject(GetDisplayBufferIndex(), RIGetChara(), pos.x, pos.z, GetCourseStartYaw(), RIGetCC(), 0, 1, -1, 0, 0);
-    CarObject_SetPosition(car, &pos);
+    car->SetPosition(&pos);
     {
-        KartDriver *r = (KartDriver *)CarObject_GetRenderObj(car);
+        KartDriver *r = (KartDriver *)car->GetDriver();
         r->effectsEnabled = 1;
     }
-    *(void **)&g_playerRenderObj = CarObject_GetRenderObj(car);
+    *(void **)&g_playerRenderObj = car->GetDriver();
     SetPlayerCarObject(car);
-    mtx = CarObject_GetTransformMatrix(car);
-    participants = new PathManager(CourseData_GetDefaultPathKey_Safe(), (CarObject *)car, CarObject_GetRenderObj(car), &mtx[12], &mtx[13], &mtx[14]);
+    mtx = car->GetTransformMatrix();
+    participants = new PathManager(CourseData_GetDefaultPathKey_Safe(), car, car->GetDriver(), &mtx[12], &mtx[13], &mtx[14]);
     collision = new clObjCollChecker;
     *(clObjCollChecker **)&g_objCollChecker = collision;
     rival = new RIRival(participants, 1, course);
-    rival->render = CarObject_GetRenderObj(car);
+    rival->render = car->GetDriver();
     lakitu = new LakituStart(g_lakituStartFile, 0, 0.0f, 0.0f, 0.0f);
     scene = new clCamera(*GetKartModelNameEntry((int)g_characterId, -1));
     goalCamera = new ChallengeGoalCamera;
@@ -1744,11 +1745,11 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
     } else {
         car = new clCarObject(6, 0, pos.x, pos.z, GetCourseStartYaw(), RIGetCC(), 0, 0, -1, 0, 0);
     }
-    CarObject_SetPosition(car, &pos);
-    ItemEffectBus_OrMask(((KartDriver *)CarObject_GetRenderObj(car))->itemBus, 0x0080000000000000ULL);
+    car->SetPosition(&pos);
+    ItemEffectBus_OrMask(((KartDriver *)car->GetDriver())->itemBus, 0x0080000000000000ULL);
     pathSlot = -1;
     pathSlot = path->RegisterCarObject(
-        &pos.x, &pos.y, &pos.z, car, CarObject_GetRenderObj(car), -1);
+        &pos.x, &pos.y, &pos.z, car, car->GetDriver(), -1);
     raceSlot = 0;
     follower = new RRPathFollower(&pos);
     laneCooldown = 0;
@@ -1764,7 +1765,7 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
     render = 0;
     for (i = 0; i < 0x80; i++) {
         char *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
-        if (slot != 0 && *(void **)(slot + 0xB4) == CarObject_GetRenderObj(car)) {
+        if (slot != 0 && *(void **)(slot + 0xB4) == car->GetDriver()) {
             raceSlot = i;
             break;
         }
