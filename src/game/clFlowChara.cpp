@@ -52,9 +52,51 @@ struct FrameParam {
 extern "C" {
 
 signed char g_charaStatTable[3][13][3] = {
-    { { 3, 3, 3 }, { 3, 3, 3 }, { 2, 4, 4 }, { 5, 2, 2 }, { 2, 4, 4 }, { 4, 2, 3 }, { 2, 4, 4 }, { 5, 2, 2 }, { 3, 3, 3 }, { 4, 2, 3 }, { 5, 2, 2 }, { 3, 3, 3 }, { 4, 2, 3 } },
-    { { 2, 3, 4 }, { 2, 3, 4 }, { 1, 4, 5 }, { 4, 2, 3 }, { 1, 4, 5 }, { 3, 2, 4 }, { 1, 4, 5 }, { 4, 2, 3 }, { 2, 3, 4 }, { 3, 2, 4 }, { 4, 2, 3 }, { 2, 3, 4 }, { 3, 2, 4 } },
-    { { 3, 3, 4 }, { 3, 3, 4 }, { 2, 4, 5 }, { 5, 2, 3 }, { 2, 4, 5 }, { 4, 2, 4 }, { 2, 4, 5 }, { 5, 2, 3 }, { 3, 3, 4 }, { 4, 2, 4 }, { 5, 2, 3 }, { 3, 3, 4 }, { 4, 2, 4 } },
+    { /* variant 0 */
+        { 3, 3, 3 }, /* CHARA_MARIO */
+        { 3, 3, 3 }, /* CHARA_LUIGI */
+        { 2, 4, 4 }, /* CHARA_WARIO */
+        { 5, 2, 2 }, /* CHARA_PEACH */
+        { 2, 4, 4 }, /* CHARA_BOWSER */
+        { 4, 2, 3 }, /* CHARA_TOAD */
+        { 2, 4, 4 }, /* CHARA_DK */
+        { 5, 2, 2 }, /* CHARA_YOSHI */
+        { 3, 3, 3 }, /* CHARA_PACMAN */
+        { 4, 2, 3 }, /* CHARA_MSPACMAN */
+        { 5, 2, 2 }, /* CHARA_BLINKY */
+        { 3, 3, 3 }, /* CHARA_WALUIGI */
+        { 4, 2, 3 } /* CHARA_MAMETCH */
+    },
+    { /* variant 1 */
+        { 2, 3, 4 }, /* CHARA_MARIO */
+        { 2, 3, 4 }, /* CHARA_LUIGI */
+        { 1, 4, 5 }, /* CHARA_WARIO */
+        { 4, 2, 3 }, /* CHARA_PEACH */
+        { 1, 4, 5 }, /* CHARA_BOWSER */
+        { 3, 2, 4 }, /* CHARA_TOAD */
+        { 1, 4, 5 }, /* CHARA_DK */
+        { 4, 2, 3 }, /* CHARA_YOSHI */
+        { 2, 3, 4 }, /* CHARA_PACMAN */
+        { 3, 2, 4 }, /* CHARA_MSPACMAN */
+        { 4, 2, 3 }, /* CHARA_BLINKY */
+        { 2, 3, 4 }, /* CHARA_WALUIGI */
+        { 3, 2, 4 } /* CHARA_MAMETCH */
+    },
+    { /* variant 2 */
+        { 3, 3, 4 }, /* CHARA_MARIO */
+        { 3, 3, 4 }, /* CHARA_LUIGI */
+        { 2, 4, 5 }, /* CHARA_WARIO */
+        { 5, 2, 3 }, /* CHARA_PEACH */
+        { 2, 4, 5 }, /* CHARA_BOWSER */
+        { 4, 2, 4 }, /* CHARA_TOAD */
+        { 2, 4, 5 }, /* CHARA_DK */
+        { 5, 2, 3 }, /* CHARA_YOSHI */
+        { 3, 3, 4 }, /* CHARA_PACMAN */
+        { 4, 2, 4 }, /* CHARA_MSPACMAN */
+        { 5, 2, 3 }, /* CHARA_BLINKY */
+        { 3, 3, 4 }, /* CHARA_WALUIGI */
+        { 4, 2, 4 } /* CHARA_MAMETCH */
+    }
 };
 
 FrameParam g_charaFrameParams[13] = {
