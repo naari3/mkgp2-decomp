@@ -227,8 +227,7 @@ extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern int ItemCollision_Check(ItemObject *self);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern void *ItemObject_AllocFromPool(void (*fn)(void));
-extern void KartPair3ArmUpdate(void);
-extern void EffectActor_BindKartTargetPair(void *o, void *a, void *b);
+#include "game/DrawEffectSpriteFx.h"
 extern void Item_ComputeYawRelativeApproach(float *vel, void *target, float *pos, float *outVel);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
