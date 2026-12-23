@@ -1,4 +1,5 @@
 #include "game/types/pmf.h"
+#include "game/InputButtons.h"
 /* FAKEMATCH: game/types/clIntCounter801F.h at the end of this unit declares
  * the counters a second time; the first declaration (game/FlowScene.h) is
  * spelled FlowFader / FlowFaderI here so the two do not collide. */
@@ -232,7 +233,7 @@ void clEzMenu::TickLevel() {
         SetColorRange(self, 19, 26, 0xFFFFFF00);
         self->state = 10;
     }
-    if (input->IsPressed(0x100) == 1) {
+    if (input->IsPressed(INPUT_ACCEL) == 1) {
         TweenI_Set(self->fade.p, 255, 0, 22);
         self->state = 12;
     }
@@ -335,15 +336,15 @@ void clEzMenu::DrawOption() {
 void clEzMenu::TickOption() {
     clEzMenu *self = this;
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
-    if (input->IsPressed(0x10) == 1) self->option = 0;
-    else if (input->IsPressed(0x20) == 1) self->option = 1;
+    if (input->IsPressed(INPUT_STEER_MINUS) == 1) self->option = 0;
+    else if (input->IsPressed(INPUT_STEER_PLUS) == 1) self->option = 1;
     SetOption(self);
     if (input->IsPressed(2) == 1) {
         TweenI_Set(self->fade.p, 0, 255, 22);
         SetColorRange(self, 12, 19, 0xFFFFFF00);
         self->state = 7;
     }
-    if (input->IsPressed(0x100) == 1) {
+    if (input->IsPressed(INPUT_ACCEL) == 1) {
         TweenI_Set(self->fade.p, 0, 255, 22);
         SetColorRange(self, 26, 32, 0xFFFFFF00);
         SetColorRange(self, 32, 35, 0xFFFFFF00);
@@ -393,15 +394,15 @@ void clEzMenu::DrawSelect() {
 void clEzMenu::TickSelect() {
     clEzMenu *self = this;
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
-    if (input->IsPressed(0x10) == 1) self->selection = 0;
-    else if (input->IsPressed(0x20) == 1) self->selection = 1;
+    if (input->IsPressed(INPUT_STEER_MINUS) == 1) self->selection = 0;
+    else if (input->IsPressed(INPUT_STEER_PLUS) == 1) self->selection = 1;
     ScrollState_SetPosHalfVel(&self->sprites[18], &menuSelectRects[self->selection], 1.0f);
     if (input->IsPressed(2) == 1) {
         TweenI_Set(self->fade.p, 255, 0, 22);
         SetColorRange(self, 0, 6, 0xFFFFFF00);
         self->state = 3;
     }
-    if (input->IsPressed(0x100) == 1) {
+    if (input->IsPressed(INPUT_ACCEL) == 1) {
         TweenI_Set(self->fade.p, 0, 255, 22);
         SetColorRange(self, 19, 26, 0xFFFFFF00);
         SetOption(self);

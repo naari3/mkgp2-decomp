@@ -1,5 +1,6 @@
 #ifndef GAME_TYPES_CLINPUTINTERFACE_H
 #define GAME_TYPES_CLINPUTINTERFACE_H
+#include "game/InputButtons.h"
 class clInputInterface {
 public:
     virtual ~clInputInterface();
