@@ -1,3 +1,4 @@
+#include "game/clstream/ClStream.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/bitfields.h"
 /* 13 TUs merged by tools/merge_tus.py, .text 0x800668fc..0x8006b32c; CardRW_ErrorDisplay
@@ -1884,8 +1885,6 @@ void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, 
 extern "C"{
 
 void Backup_PublishShadowCopy_Inline(void);
-void ClStream_SetBus0Volume(unsigned char v);
-void ClStream_SetBus1Volume(unsigned char v);
 }
 extern "C"int SpeakerTest_Page(TestPage *self, int phase, int arg);
 
