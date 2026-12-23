@@ -267,7 +267,7 @@ extern "C" {
 
 extern void MemoryManager_TimedFree(void *p);
 extern void SpriteHandle_DrawOnce(void *p, int n);
-extern void ChoicePanel_Update(void *self, int n, bool confirm);
+extern void ChoicePanel_Update(ChoicePanel *o, int n, bool confirm);
 extern void ChoicePanel_StartConfirm(ChoicePanel *self);
 
 int ChoicePanel_Choose(ChoicePanel *o, int v, bool unused);
@@ -481,7 +481,7 @@ static inline int Popup_CountIdle(ChoicePanel *o) {
     return cnt;
 }
 
-void ChoicePanel_Update(void *self, int step, bool confirm) ;
+void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm) ;
 }
 
 extern "C" {
