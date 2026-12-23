@@ -2,17 +2,9 @@ extern void *__OSCurrHeap;
 extern void OSFreeToHeap(void *heap, void *ptr);
 extern void *OSAllocFromHeap(void *heap, unsigned long size);
 
-typedef struct StreamBuf {
-    unsigned char state;
-    unsigned char pad1[0xf];
-    unsigned int flags;
-    unsigned char pad14[0x60 - 0x14];
-    unsigned char head;
-    unsigned char pad61[3];
-    unsigned int used;
-} StreamBuf;
+#include "game/types/ClStream.h"
 
-int ClStream_FillCallback(int unused0, unsigned int avail, int unused2, unsigned int extra, StreamBuf *s) {
+int ClStream_FillCallback(int unused0, unsigned int avail, int unused2, unsigned int extra, ClStream *s) {
     unsigned int total = avail + extra;
     int freed = 0;
     int i;
@@ -25,10 +17,10 @@ int ClStream_FillCallback(int unused0, unsigned int avail, int unused2, unsigned
         if (idx >= 4) {
             idx -= 4;
         }
-        if (((s->used >> (idx * 2)) & 3) != 3) {
+        if (((s->mask >> (idx * 2)) & 3) != 3) {
             break;
         }
-        s->used &= ~(3 << (idx * 2));
+        s->mask &= ~(3 << (idx * 2));
         total -= 0x5dd8;
         freed += 0x5dd8;
     }
@@ -502,7 +494,7 @@ void ClStream_Shutdown(void) {
 
 extern unsigned int sndStreamAllocEx(unsigned int, void *, unsigned int, unsigned int,
     unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int,
-    unsigned int, int (*)(int, unsigned int, int, unsigned int, StreamBuf *), ClStream *, unsigned int);
+    unsigned int, int (*)(int, unsigned int, int, unsigned int, ClStream *), ClStream *, unsigned int);
 
 void ClStream_Init(void) {
     int i;
