@@ -246,7 +246,7 @@ unsigned char ShadowAreaMgr_QueryPoint(void *,float,float,float);
 void TornadoEffect_TriggerField140(void *),ItemEffectBus_TickTornadoCooldown(void *);
 unsigned char EnemyParam_IsDebugTextOn(void *);
 int PhysicsState_GetPath(void *),PhysicsState_GetWaypointIndex(void *);
-void OverlayText(int layer,int x,int y,const char *,...);
+#include "game/Profiler.h"
 }
 extern "C" {
 extern void *g_pathSystem;
