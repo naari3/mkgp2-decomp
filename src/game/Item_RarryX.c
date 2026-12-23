@@ -9,8 +9,7 @@
 #include "game/ItemTracker.h"
 
 extern void SpriteSlot_InitLoop(void *slot, int id);
-extern void ItemHitRegistry_AddEntry(ItemObject *self);
-extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, unsigned int timer, int flag);
+#include "game/ItemHitRegistry.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemAlias.h"
 extern void SpriteSlot_Container_Free(ItemObject *self);

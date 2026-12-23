@@ -27,8 +27,7 @@ static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *self, Vec 
 #endif
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void ItemHitRegistry_AddEntry(ItemObject *self);
-extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, unsigned int id, int flag);
+#include "game/ItemHitRegistry.h"
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);

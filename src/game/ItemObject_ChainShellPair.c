@@ -147,7 +147,6 @@ extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outGroundY, int m
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_HomingScanAndSteer(ItemObject *self, float *yaw, int mode);
 #include "game/ItemHitRegistry.h"
-extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int entryId, int mode);
 extern void Effect_SmokeRing3_Update(unsigned char *self);
 extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
