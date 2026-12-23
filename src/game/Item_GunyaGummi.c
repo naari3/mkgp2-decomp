@@ -1,5 +1,6 @@
 /* ---- Item_GunyaGummi.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemObjectManager.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
@@ -486,7 +487,6 @@ extern void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *w);
 extern void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w);
 extern void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *w);
 extern void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *w);
-extern void SpriteSlot_Container_Free(void *self);
 
 void Item_Tick_GunyaGummi(ItemObject *self)
 {

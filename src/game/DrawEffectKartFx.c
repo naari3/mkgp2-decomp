@@ -541,12 +541,8 @@ static inline void Vec3_Lerp_ByValue(Vec *a0, Vec a1, Vec a2, float a3) { Vec3_L
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
 
-#ifdef __MWERKS__
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec a0, float *a1, int a2) { return ItemObject_GetGroundTypeAt(&a0, a1, a2); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
-#endif
 
 #ifdef __MWERKS__
 extern float Item_ProbeForwardGroundPitch(Vec, float, float, float);

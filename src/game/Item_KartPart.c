@@ -15,13 +15,9 @@
 /* The part model's base scale; the anim keys below scale it per axis. */
 static const Vec sKartPartBaseScale = { 1.0f, 1.0f, 1.0f };
 
-#ifdef __MWERKS__
 #include "game/ItemObjectManager.h"
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *y, void *n) { return ItemObject_GetGroundTypeAt(&pos, y, n); }
+static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
-#endif
 extern void Effect_Cluster16_Update(unsigned char *self);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void VfxEffect_InitVariantAndResetPos(void *e, int variant, float a, float b, float c);

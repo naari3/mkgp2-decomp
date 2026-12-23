@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemObjectManager.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
@@ -487,7 +488,6 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 extern void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub);
-extern void SpriteSlot_Container_Free(ItemObject *self);
 
 void Item_Tick_BossGaraga(ItemObject *self)
 {

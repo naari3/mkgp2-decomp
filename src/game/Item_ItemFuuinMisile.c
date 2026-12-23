@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemObjectManager.h"
 #include "game/Item.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
@@ -113,7 +114,6 @@ void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
 #include "game/ItemAlias.h"
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
@@ -292,7 +292,6 @@ void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 
 extern void Item_ItemFuuinMisile_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_ItemFuuinMisile_HitRebound(ItemObject *self, ItemWorkCommon *sub);
-extern void SpriteSlot_Container_Free(ItemObject *self);
 
 static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub)
 {

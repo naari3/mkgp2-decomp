@@ -52,13 +52,9 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled
 extern float Vec3_DistanceSqrt(void *a, void *b);
 extern float Mtx44_GetYawOfPosZ(float m[4][4]);
 extern float FAbs_FloatAsDouble(float x);
-#ifdef __MWERKS__
 #include "game/ItemObjectManager.h"
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *y, void *n) { return ItemObject_GetGroundTypeAt(&pos, y, n); }
+static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
-#endif
 #ifdef __MWERKS__
 extern void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, int mode);
 #else
