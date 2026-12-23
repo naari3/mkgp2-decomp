@@ -259,12 +259,6 @@ extern void KartAudioChannel_StopSE8a(void *snd, int a);
 extern void KartBody_SetWarpTransitFlag(void *body, int flag);
 extern void *KartDriver_GetKartRootMtx(void *driver);
 extern void KartDriver_RenderTimed(void *, int, int);
-extern void KartDriver_SetWheel0TranslateY(void *, float);
-extern void KartDriver_SetWheel1TranslateY(void *, float);
-extern void KartDriver_SetWheel2TranslateY(void *, float);
-extern void KartDriver_SetWheel3TranslateY(void *, float);
-extern void KartDriver_SetTireYaw(void *, float);
-extern void KartDriver_SetTirePitchAndPropeller(void *, float);
 extern unsigned int KartEffectFadeTransit_GetLevel(void *);
 extern unsigned char KartEffectFadeTransit_IsActive(void *obj);
 extern void KartEffectFadeTransit_Tick(void *);
@@ -2442,17 +2436,17 @@ void clCarObject::PerFrameStep(void *arg) { /* 0x8004C320 size:0xC44  KartItem_P
     TornadoEffect_ComposeRenderMatrix(this->tornado.p, this->movement.p->previous[0], mtxC);
     Mtx4x4_TransposeTo4x3(mtxC, this->worldMatrix);
     drv = this->driver.p;
-    KartDriver_SetWheel0TranslateY(drv, -this->movement.p->GetWheelDrop(0));
+    drv->SetWheel0TranslateY(-this->movement.p->GetWheelDrop(0));
     drv = this->driver.p;
-    KartDriver_SetWheel1TranslateY(drv, -this->movement.p->GetWheelDrop(1));
+    drv->SetWheel1TranslateY(-this->movement.p->GetWheelDrop(1));
     drv = this->driver.p;
-    KartDriver_SetWheel2TranslateY(drv, -this->movement.p->GetWheelDrop(2));
+    drv->SetWheel2TranslateY(-this->movement.p->GetWheelDrop(2));
     drv = this->driver.p;
-    KartDriver_SetWheel3TranslateY(drv, -this->movement.p->GetWheelDrop(3));
+    drv->SetWheel3TranslateY(-this->movement.p->GetWheelDrop(3));
     drv = this->driver.p;
-    KartDriver_SetTirePitchAndPropeller(drv, TornadoEffect_GetSpinAngle(this->tornado.p));
+    drv->SetTirePitchAndPropeller(TornadoEffect_GetSpinAngle(this->tornado.p));
     drv = this->driver.p;
-    KartDriver_SetTireYaw(drv, TornadoEffect_GetSpinAngle(this->tornado.p));
+    drv->SetTireYaw(TornadoEffect_GetSpinAngle(this->tornado.p));
     if (this->isPlayer == 1) {
         HSD_FObjForceLinearInterp(0);
     }

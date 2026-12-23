@@ -224,7 +224,6 @@ void ItemEffectBus_SnapshotAndFullReset(void *bus);
 void ItemEffectBus_TickTornadoCooldown(void *bus);
 void ItemObjectManager_Update(void);
 void *KartDriver_GetJointByIdx(void *drv, int idx);
-void KartDriver_SetTirePitchAndPropeller(void *drv, float z);
 float Mtx44_GetPitchOfPosZ_Padded(void *m);
 void Mtx44_GetTranslation_RowMajor(void *out, void *m);
 float Mtx44_GetYawOfPosZ_Padded(void *m);
@@ -712,7 +711,6 @@ void *clCSPartsPlayDemo_Create(void *);
 extern bool g_noCreditAtTitle;
 extern unsigned char g_playConfirmed;
 void CoinSystem_Init(const void *tbl, int n);
-void KartDriver_InitFull(void *k, int a, int id, void *mtx, int slot, int b, int c);
 void SoundDriver_GetOrCreate(const void *tbl);
 extern unsigned int g_kartStartSlot;
 void *clCSPartsExplain_Create(void);
@@ -851,7 +849,7 @@ public:
         pos[1] = 0.0f;
         pos[2] = 0.0f;
         robj = new KartDriver;
-        KartDriver_InitFull(robj, 0, id, mtx, slot, 0, 0);
+        robj->InitFull(0, id, mtx, slot, 0, 0);
         effect = new TornadoFx(0, robj, 0.0f, 0.0f, id, 1, 0.0f);
     }
 };
@@ -3188,7 +3186,7 @@ void clCSPartsSales2::Update() {
                     TornadoEffect_SetTerrainTypes(this->effects[i], col, col);
                     TornadoEffect_Tick(this->effects[i], 0);
                     if (this->drivers[i]->chara == 10) {
-                        KartDriver_SetTirePitchAndPropeller(this->drivers[i], -Mtx44_GetPitchOfPosZ_Padded(KartDriver_GetJointByIdx(this->drivers[i], 0)));
+                        this->drivers[i]->SetTirePitchAndPropeller(-Mtx44_GetPitchOfPosZ_Padded(KartDriver_GetJointByIdx(this->drivers[i], 0)));
                     }
                     this->active[i] = 1;
                 } else {
