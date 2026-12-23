@@ -2525,7 +2525,7 @@ autodata files gone). Flags `-RTTI on -rostr -inline deferred,auto`.
   `clMnTaskManager *` (with the base pointer, ~clYTaskManager was generated
   right after ~clEzNamCam2 instead of after the constructor).
 
-### clCarObject, clCollPlayer, teSingleton<clCollPlayer> (auto_ONKARTHIT_block.c, GC/2.6, 2026-12-01, lane 1)
+### clCarObject, clCollPlayer, teSingleton<clCollPlayer> (car.cpp, GC/2.6, 2026-12-01, lane 1)
 
 The hit block (0x8004A238..0x80052F20) stays one TU (C with C++ islands);
 the three classes are now real and the compiler generates their tables,
@@ -3121,7 +3121,7 @@ Looked at and not done:
 | clEnemyRunType1 / clEnemyRunInterface | `EnemyRunType1_CalcSteering.c` .. `fn_801F0BD4.cpp` | **Landed 2026-12-01 by lane 2**, see "clEnemyRun: 27 units merged into clEnemyRunInterface.cpp". |
 | clFlowCard | `clFlowCard_Draw.cpp`, `clFlowCard_Update.cpp` | **Landed 2026-12-01 by lane 2**, see "clFlowCard: Draw merged into clFlowCard.cpp". |
 | nsMenuUtil::clStringNode (TextNode) | `clFlowCard_Update.cpp` | **Landed 2026-12-01 by lane 2** with clFlowCard (same section). |
-| nsCarBodyDamage::* (6 classes), clCarObject, clCollPlayer | `ItemEffect*.c`, `ItemEffectTicks.cpp`, `auto_ONKARTHIT_block.c` | **All landed 2026-12-01** (CarBodyDamage.cpp; clCarObject/clCollPlayer by lane 1, see their section). |
+| nsCarBodyDamage::* (6 classes), clCarObject, clCollPlayer | `ItemEffect*.c`, `ItemEffectTicks.cpp`, `car.cpp` | **All landed 2026-12-01** (CarBodyDamage.cpp; clCarObject/clCollPlayer by lane 1, see their section). |
 | clFlowBtPlease + nsFlowBtPlease::clPlayerPlate | (done) | Landed by lane 2 on 2026-12-01: see "clFlowBtPlease: 6 units merged into clFlowBtPlease.cpp". |
 | clMnPopup/clMnPopupCoin/clMnTaskManager (landed 2026-12-01, see "clMnPopup"), clCTaskManager, nsG2DLoad, clTPLLoad (landed 2026-12-01) | | Keyless shared FlowScene classes; a ~12-file patchwork; MSL std::list with mixed compilers; many tiny units. (n3, 2026-12-01; the clEzNamCam2 family is done, see its section) nsG2DLoad tried 2026-12-01: merging the 12 units 801F6BD0..801F8A34 into one `G2DLoad.cpp` (deferred, RTTI) reproduces every section layout (vtables, RTTI, sinit, G2DGXState global, data carves). Blocker is the compiler: under GC/2.0..2.7 four C helpers (TextureSprite_SetRect, 6D58, 6F7C, 7040) hoist pointer-param loads into the prologue (target is 1.3.2-like), and under GC/1.3.2 NodeDesc::operator= (LBuf_ctor) needs 2.x prologue interleaving. peephole/scheduling pragmas, param forms and temporaries did not help. WIP source and the splits/renames diff: `docs/wip/classes/G2DLoad.cpp`, `G2DLoad.splits_renames.diff`. (n3) |
 | clCSPartsTest family + clCSSceneTest | | Done, see "clCSSceneTest and its five pages". |

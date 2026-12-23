@@ -77,7 +77,7 @@ int g_sceneTransitionTimer = -1;
 #include "game/types/clGameBattle.h"
 #include "game/types/clGameTimeAttack.h"
 #include "game/types/clGameSingle.h"
-#include "game/auto_ONKARTHIT_block.h"
+#include "game/car.h"
 #include "game/clGame.h"
 
 class clGameMain : public clJobRunner {

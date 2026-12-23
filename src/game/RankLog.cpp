@@ -1094,7 +1094,7 @@ TitleCheckFn RankLog_BtTitleChecks[40] = {
  * in a file of its own so that under -sym on its .text follows the main
  * file's (docs/notes/rtti_classes.md). */
 #include "src/game/RankLog_singleton.inc"
-#include "game/auto_ONKARTHIT_block.h"
+#include "game/car.h"
 
 clRankLog::~clRankLog() {}
 

@@ -1,5 +1,5 @@
-#ifndef GAME_AUTO_ONKARTHIT_BLOCK_H
-#define GAME_AUTO_ONKARTHIT_BLOCK_H
+#ifndef GAME_CAR_H
+#define GAME_CAR_H
 
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
@@ -36,4 +36,4 @@ void KartMovement_SetSpeedScale(void *car, float scale);
 }
 #endif
 
-#endif /* GAME_AUTO_ONKARTHIT_BLOCK_H */
+#endif /* GAME_CAR_H */

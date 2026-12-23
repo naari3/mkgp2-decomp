@@ -658,7 +658,7 @@ extern const char g_lakituStartFile[] = "jyugemu_start.dat";
 #include "game/CourseEnvironment.h"
 extern void DrawEffect_TickAndCull();
 extern void ItemObjectManager_Render();
-#include "game/auto_ONKARTHIT_block.h"
+#include "game/car.h"
 extern void Object_RenderJObjIfWithinRange(void *);
 extern void TransitionEffect_RenderPass(void *, int);
 #include "game/TransparentDraw.h"

@@ -194,7 +194,7 @@ int GetKartStartSlot(int displayIdx);
 void GetStartPosition(int slot, float *x, int flag, float *y);
 float GetCourseStartYaw(void);
 int GetKartSlotCharId(int slot);
-#include "game/auto_ONKARTHIT_block.h"
+#include "game/car.h"
 void SetPlayerCarObject(CarObject *car);
 void *CourseData_GetDefaultPathKey_Safe(void);
 void LakituStart_SetCountdownHoldFrames(LakituStart *lakitu, int frames);

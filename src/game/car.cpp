@@ -1,4 +1,5 @@
 #include "game/types/c_region.h"
+#pragma cplusplus off /* Vec3.h goes in as C (see below) */
 C_REGION_BEGIN
 /* ---- was CarObject_Head.c (0x80049F3C) ---- */
 /* The headers go in as C++: KartDriver.h names `struct clHitReaction`, which as a C tag would clash with

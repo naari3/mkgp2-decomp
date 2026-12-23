@@ -1374,7 +1374,7 @@
     "@2639": "@etb_80012848",
     "@2640": "@eti_800274DC"
   },
-  "src/game/auto_ONKARTHIT_block.c": {
+  "src/game/car.cpp": {
     "@1721": "lbl_802EDA20",
     "@3881": "lbl_802EDA80",
     "@3170": "jumptable_803F7640",

@@ -822,3 +822,7 @@ Offset- or number-style names left alone, and why:
   ItemEffectTable::GenericHandler; its speed boost branch is a plain
   `owner->ApplyBoost(5, ...)` call (inlined by CW), which replaces the old
   reuse of `self` as the owner pointer.
+- 12-23, lane 1: src/game/auto_ONKARTHIT_block.c is src/game/car.cpp again
+  (its header include/game/auto_ONKARTHIT_block.h is include/game/car.h).
+  The unit compiles as C++ by default now; `#pragma cplusplus off` keeps the
+  Vec3.h include, CarObject_FrameUpdate and the tail in C.

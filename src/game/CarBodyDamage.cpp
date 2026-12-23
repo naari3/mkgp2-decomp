@@ -30,7 +30,7 @@
 
 extern "C" {
 #include "game/StrPcbDevice.h"
-#include "game/auto_ONKARTHIT_block.h"
+#include "game/car.h"
 unsigned char KartItem_IsJumping(void *kart);
 void KartItem_SetMaxFallSpeed(void *kart, float v);
 void KartItem_SetCarVelocityVec3(void *kart, void *v);

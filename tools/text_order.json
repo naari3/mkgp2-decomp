@@ -102,7 +102,7 @@
 "SprListC_dtor",
 "SceneListA_dtor", "ObjList_EraseRange", "ObjList_Erase", "ObjList_Insert", "ObjList_Init", "CacheList_EraseRange", "CacheList_Erase", "CacheList_Insert", "CacheList_Init", "SetSubList_EraseRange", "LList_Insert"
 ],
-  "src/game/auto_ONKARTHIT_block.c": [
+  "src/game/car.cpp": [
     "CarObject_SetReverse",
     "CoinEvent_PlayResultSE",
     "CoinEvent_PlayAlternatingSE",

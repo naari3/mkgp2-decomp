@@ -53,7 +53,7 @@ member is also called `cmd`.
   The port folds the `_pN` names itself.
 - `_ctors` / `_dtors` and `THPDec_bss_806A4A40`: runtime and SDK, replaced on
   the port side.
-- Not a source problem: `auto_ONKARTHIT_block.c` and `RankPanel_80144430.cpp`
+- Not a source problem: `car.cpp` and `RankPanel_80144430.cpp`
   define their names correctly, but the port's link census compiles with
   `-fno-exceptions` and both units contain a `throw`.
 - Types: a shared object is still declared with different types in different

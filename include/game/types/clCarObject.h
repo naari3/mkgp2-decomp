@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CLCAROBJECT_H
 #define GAME_TYPES_CLCAROBJECT_H
 
-/* A race kart (car.cpp, auto_ONKARTHIT_block.c). The scenes create it with
+/* A race kart (car.cpp, car.cpp). The scenes create it with
  * CarObject_Init (the constructor) and delete it through the primary table
  * (Respond, then the deleting destructor).
  *
