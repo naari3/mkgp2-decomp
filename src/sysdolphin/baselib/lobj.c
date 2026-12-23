@@ -98,8 +98,6 @@ void HSD_LObjClearActive(void)
     nb_active_lights = 0;
 }
 
-#include "lobj_private.h"
-
 HSD_LObjInfo hsdLObj = { LObjInfoInit };
 
 /// @private
@@ -183,7 +181,6 @@ void LObjUpdateFunc(void* obj, enum_t type, HSD_ObjData* val)
         break;
     }
 }
-
 
 static inline int LObjNormalize(Vec3* src, Vec3* dst)
 {
@@ -610,8 +607,6 @@ void HSD_LObjSetupInit(HSD_CObj* cobj)
     }
 }
 
-
-
 static inline void PrivateRefINC(void* o)
 {
     if (o != NULL) {
@@ -819,7 +814,6 @@ bool HSD_LObjGetInterest(HSD_LObj* lobj, Vec3* interest)
     }
     return false;
 }
-
 
 void HSD_LObjSetColor(HSD_LObj* lobj, GXColor color)
 {

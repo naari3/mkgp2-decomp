@@ -132,16 +132,6 @@ void order_dag(int num, u32* dep, u32* full_dep, HSD_TExpDag* list, int depth,
     }
 }
 
-#include "texpdag.h"
-
-#include <placeholder.h>
-#include <string.h>
-
-#include "debug.h"
-#include "texp.h"
-#include "tobj.h"
-
-
 #undef HSD_ASSERT
 #undef __FILE__
 #define __FILE__ "texpdag.c"
@@ -301,7 +291,6 @@ int HSD_TExpMakeDag(HSD_TExp* root, HSD_TExpDag* list)
     return num;
 }
 
-
 #undef HSD_ASSERT
 
 static void make_dependancy_mtx(int num, HSD_TExpDag* list, u32* dep_mtx)
@@ -354,7 +343,6 @@ void HSD_TExpSchedule(int num, HSD_TExpDag* list, HSD_TExp** result,
     static int c_in[4] = { GX_CC_C0, GX_CC_C1, GX_CC_C2, GX_CC_CPREV };
     static int a_in[4] = { GX_CC_A0, GX_CC_A1, GX_CC_A2, GX_CC_APREV };
     static int args[5] = { GX_CA_A0, GX_CA_A1, GX_CA_A2, GX_CA_APREV };
-
 
     u32 dep_mtx[32];
     u32 full_dep_matrix[32];
@@ -838,8 +826,6 @@ int SimplifyThis(HSD_TExp* texp)
     return result;
 }
 
-#include "texpdag.h"
-
 static inline int HasColorConstant(HSD_TExp* exp)
 {
     int result = 0;
@@ -1206,15 +1192,6 @@ done:
     return result;
 }
 
-#include "texpdag.h"
-
-#include <placeholder.h>
-#include <string.h>
-
-#include "debug.h"
-#include "texp.h"
-#include "tobj.h"
-
 void CalcRange(HSD_TETev* tev)
 {
     int i;
@@ -1328,15 +1305,6 @@ alpha:
     tev->a_range = r > 0x100;
 }
 
-#include "texpdag.h"
-
-#include <placeholder.h>
-#include <string.h>
-
-#include "debug.h"
-#include "texp.h"
-#include "tobj.h"
-
 void CalcRange(HSD_TETev* tev);
 
 int HSD_TExpSimplify(HSD_TExp* texp_)
@@ -1360,15 +1328,6 @@ int HSD_TExpSimplify(HSD_TExp* texp_)
     CalcRange(&texp->tev);
     return res;
 }
-
-#include "texpdag.h"
-
-#include <placeholder.h>
-#include <string.h>
-
-#include "debug.h"
-#include "texp.h"
-#include "tobj.h"
 
 int HSD_TExpSimplify2(HSD_TExp* texp_)
 {

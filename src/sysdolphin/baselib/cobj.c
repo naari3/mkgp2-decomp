@@ -91,7 +91,6 @@ void CObjUpdateFunc(void* obj, int type, HSD_ObjData* val)
     }
 }
 
-
 void HSD_CObjAnim(HSD_CObj* cobj)
 {
     if (cobj == NULL) {
@@ -495,14 +494,6 @@ float HSD_CObjGetEyeDistance(HSD_CObj* cobj)
     return VECMag(&look_vector);
 }
 
-
-
-
-
-
-
-
-
 extern inline int HSD_CObjGetEyeVector(HSD_CObj* cobj, Vec3* eye)
 {
     Vec3 eyepos;
@@ -611,24 +602,6 @@ int HSD_CObjGetUpVector(HSD_CObj* cobj, Vec3* up)
     return roll2upvec(cobj, up, cobj->u.roll);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 extern inline f32 cobj_get_up_x(Vec3* up)
 {
     return up->x;
@@ -660,7 +633,6 @@ void HSD_CObjSetUpVector(HSD_CObj* cobj, Vec3* up)
     }
 }
 #pragma pop
-
 
 void HSD_CObjSetMtxDirty(HSD_CObj* cobj)
 {
@@ -703,32 +675,7 @@ MtxPtr HSD_CObjGetInvViewingMtxPtr(HSD_CObj* cobj)
     return HSD_CObjGetInvViewingMtxPtrDirect(cobj);
 }
 
-
-
-
-
-
-
-
-
-
-
 // Internal callers provide a local output vector.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 void HSD_CObjSetRoll(HSD_CObj* cobj, float roll)
 {
@@ -751,12 +698,6 @@ void HSD_CObjSetRoll(HSD_CObj* cobj, float roll)
 
 HSD_ClassInfo* default_class = NULL;
 HSD_CObj* current = NULL;
-
-
-
-
-
-
 
 float HSD_CObjGetFov(HSD_CObj* cobj)
 {
@@ -1080,7 +1021,6 @@ void CObjAmnesia(HSD_ClassInfo* info)
     }
     HSD_OBJECT_PARENT_INFO(&hsdCObj)->amnesia(info);
 }
-
 
 void CObjInfoInit(void)
 {

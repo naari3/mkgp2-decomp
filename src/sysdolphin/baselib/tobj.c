@@ -457,7 +457,6 @@ extern f32 tobj_reflection_offset_u;
 extern f32 tobj_reflection_offset_v;
 extern int tobj_reflection_offset_on;
 
-
 extern GXTexCoordID pos_texgen_coord;
 extern Mtx pos_texgen_mtx;
 
