@@ -5665,8 +5665,11 @@ PathCursor_Free / _InitFromPath (PathCursor.c), CourseEnvironment_Ctor /
 _Dtor, Quat_Dtor (auto_ONKARTHIT_block.c), KartEffectFadeTransit_Init /
 _Dtor, AudioChannel_DtorWithSeStop / KartAudioChannel_Init, ItemSelect_Init
 (takes the vtable as a parameter now), PlayCamera_Dtor (ShadowBillboard.c),
-GXChannel_Init / _Dtor (extlib.cpp uses the C struct of GXChannelPrivate.h;
-needs the class of types/GXChannel.h),
+GXChannel_Init / _Dtor (extlib.cpp uses the C struct of GXChannelPrivate.h
+inside a C region: with the class of types/GXChannel.h in its place
+GXChannel_PushTransform, an `int` function that falls off its end, stops
+compiling with "return value expected"; the unit has to leave the C region
+first),
 PcbConn_MarkDisabled (the class is a stand-in `TCPConnObject` in
 PCBCheck.c), LapBannerScene_Dtor, MemoryManager_TimedFreeIfActive and
 CardTaskPrintJob_InitStateVector (PrintState), ItemEffectBus_Init / _Dtor,
