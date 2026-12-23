@@ -16,6 +16,7 @@
    ItemSelect_Update and the ItemSelectState ctor only match with the data owned
    here. */
 #include "game/types/clTimerDisp.h"
+#include "game/TextRenderer_Draw.h"
 #include "game/ItemDisplay.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
@@ -108,9 +109,6 @@ void SpriteHandle_SetPos(int, float, float);
 void ReleaseResource(int);
 unsigned char PlayerData_HasItem(PlayerData *, int, int);
 #include "game/BootDispatcher.h"
-void TexMgr_SetTexture(TextManager *, const char *, ...);
-void TexMgr_SetPos(TextManager *, float, float);
-void TexMgr_ApplyAlign(TextManager *);
 void UiSE_Decide();
 void UiSE_KeyPress();
 #include "game/UISeHelpers.h"
@@ -392,8 +390,6 @@ static inline int ChoiceItemRC(int row, int column) {
 
 extern "C" {
 extern int g_gameMode;
-extern void *TextRenderer_GetInstance(void);
-extern void TextRenderer_Draw(void *ctx, void *item, int mode);
 
 
 

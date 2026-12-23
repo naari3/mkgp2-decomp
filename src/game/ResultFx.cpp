@@ -1,5 +1,7 @@
 extern "C" {
 #include "game/misc3d/Draw2D.h"
+#include "game/TextRenderer_Draw.h"
+#include "game/MiniGame.h"
 #include "game/GameIds.h"
 /* --- owned .rodata 0x80360498..0x803604F8 (tools/own_data.py) --- */
 extern const int g_resultCupModelRes[8][2] = { 2720, 2721, 2692, 2693, 2678, 2679, 2734, 2735, 2706, 2707, 2752, 2753, 2772, 2773, 2762, 2763 };
@@ -25,12 +27,8 @@ extern void PreloadResource(int resId);
 extern void ReleaseResource(int resId);
 extern void SpriteHandle_Destroy(int h);
 extern void SpriteGroup_CreateOrInit(void *out, const char *name, int mode, float a, float b);
-extern void TexMgr_SetTexture(void *self, const char *fmt, ...);
-extern void TexMgr_Apply(void *self);
 extern const char *GetTextureByIdAndLang(int id, int lang);
 extern int Cup_GetName(int id, int lang);
-extern void *TextRenderer_GetInstance(void);
-extern void TextRenderer_Draw(void *p, void *tm, int n);
 }
 
 #include "game/types/InputPlayer.h"
@@ -43,12 +41,6 @@ extern "C" {
 extern void SpriteHandle_DrawOnce(void *res, int n);
 extern const char *Course_GetTexture(int cup, int line, int lang);
 extern unsigned char IsCardValid(void);
-extern int MiniGame_GetTimerValue(void);
-extern const float *MiniGame_GetCourseData(void);
-extern void TexMgr_SetPos(void *tm, float x, float y);
-extern void TexMgr_SetAlign(void *tm, int on);
-extern void TexMgr_SetScale(void *tm, float sx, float sy);
-extern void TexMgr_ApplyAlign(void *tm);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern unsigned long strlen(const char *s);
 

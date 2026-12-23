@@ -16,6 +16,8 @@
  * update reads the karts and item roulettes through CarObject and
  * ItemSelectView layouts. */
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/ItemTables.h"
+#include "game/clGameMain.h"
 #include "game/Scene3D.h"
 #include "game/ItemObjectManager.h"
 #include "game/types/clCarObject.h"
@@ -47,7 +49,6 @@ extern "C" {
 #include "game/Debug.h"
 void ItemUse_ResetAllKartUseSlots();
 void ProcessSystemTick(const char *name);
-void RaceScene_ClearPlayerSlotPointers();
 void RaceSlot_ResetAll();
 void SetSyncTarget(int);
 extern unsigned char g_finalLapCoinJumpEnabled;
@@ -185,7 +186,6 @@ unsigned char* SyncSlot_GetHostSend();
 #include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
 #include "game/clLineManager.h"
-void* GetCourseDataPtr();
 HSD_LObj *HSD_LObjLoadDesc(void *);
 #include "game/BootDispatcher.h"
 void SoundChannels_ClearAll();
@@ -204,7 +204,6 @@ int GetKartSlotCharId(int);
 void KartItem_SetPlayerName(void*, unsigned short*);
 void KartItem_SetRankIcon(void*, int);
 void SetPlayerCarObject(struct clCarObject *car);
-void* CourseData_GetDefaultPathKey_Safe();
 void LakituStart_SetCountdownHoldFrames(LakituStart*, int);
 KartModelFiles *GetKartModelNameEntry(int, int);
 float RaceScene_GetPerspFovyForCup();
@@ -218,7 +217,6 @@ void SetCourseScene3D(clCamera*);
 void CourseBgm_Load();
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
-int Item_GetResourceId(int);
 #include "game/SpriteHandle.h"
 void* GetEnemyParam();
 void clEnemyParam_FillItemListIds(void*, int, int, int);

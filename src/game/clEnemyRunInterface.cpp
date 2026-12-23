@@ -14,6 +14,7 @@
  * The seven floats at 0x806D1930 are this TU's globals; their dynamic
  * initialisation is the TU's __sinit (0x801F0C80). */
 #include "game/ItemEffectBusPrivate.h"
+#include "game/LUT_Trig.h"
 #include "game/Debug.h"
 #include "game/TornadoEffect.h"
 #include "game/KartItem.h"
@@ -178,8 +179,6 @@ namespace unit_KartPhysics_UpdateSmoothing {
 extern "C" {
 extern float lbl_806DA448, lbl_806DA44C;
 extern int g_roundIndex, g_cupId;
-float LUT_Cosine(float);
-float LUT_Sine(float);
 void *GetEnemyParam();
 }
 /* The world matrix reset: zero and one are loaded once and stored. */
@@ -318,8 +317,6 @@ static inline void Vec3_Lerp_ByValue(PhysicsPlainVec *out, PhysicsPlainVec a, Ph
 #endif
 float Vec3_HorizontalYawTo(const PhysicsPlainVec *, const PhysicsPlainVec *);
 void Vec3_Copy(PhysicsPlainVec *, const PhysicsPlainVec *);
-float LUT_Sine(float);
-float LUT_Cosine(float);
 float EnemyParam_GetSlipScalePercent();
 }
 
@@ -732,8 +729,6 @@ extern float g_enemyAvoidAngle,g_enemyAvoidSteer;
 PathEntry *PathManager_GetEntrySubStruct(void *, int);
 int Waypoint_FindNearest(void *, int, float,float,float,float);
 int Path_GetTotalCount(void *);
-float LUT_Cosine(float);
-float LUT_Sine(float);
 float PSVECSquareDistance(const void *,const void *);
 }
 static inline float rivalSegmentYaw(const RivalWaypoint *a, const RivalWaypoint *b) {

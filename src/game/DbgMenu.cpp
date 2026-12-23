@@ -3,6 +3,7 @@
  * The unconverted test00 scene keeps its existing external table. */
 
 #include "game/sprite/Sprite.h"
+#include "game/ItemTables.h"
 #include "game/clGame.h"
 #include "game/Debug.h"
 #include "game/MemoryManager_Alloc.h"
@@ -142,10 +143,8 @@ extern int CardReward_GetItem(void);
 extern void PreviewModel_InitLists(void);
 extern void PreviewModel_FreeLists(void);
 extern ScaleVec *Item_GetDisplayXform(int item);
-extern void *ItemRes_LookupByKey_Thunk(int item);
 extern void PreviewModel_Queue(clCSModel *p, int a);
 extern void PreviewModel_RenderLayer(int a);
-extern int Item_GetIconSprite(int item, int a);
 extern void ItemShowcase_dtor(void *p, int flag);
 extern void ItemShowcase_Draw(void *p);
 extern unsigned char ItemShowcase_Update(void *p);
