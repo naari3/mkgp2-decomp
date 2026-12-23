@@ -180,9 +180,9 @@ struct DefeatDemo {
     clACamera *scene;
     float frame;
     unsigned char first;
-    void *spinA;
-    void *spinB;
-    void *spinC;
+    HSD_JObj *spinA;
+    HSD_JObj *spinB;
+    HSD_JObj *spinC;
     HSD_JObj *wheelA;
     HSD_JObj *wheelB;
     float wheelAngleA;
@@ -1401,9 +1401,9 @@ inline void DefeatDemo::Update() { /* 0x8012E69C size:0x5A8 */
     clNormal3D_Exec(this->hand);
     this->effect->SetAnimFrame(this->frame);
     clNormal3D_Exec(this->effect);
-    JObjTree_TranslateTObjs((HSD_JObj *)this->spinA, 0.0f, 0.002f);
-    JObjTree_TranslateTObjs((HSD_JObj *)this->spinB, 0.0f, -0.002f);
-    JObjTree_TranslateTObjs((HSD_JObj *)this->spinC, 0.0f, -0.002f);
+    JObjTree_TranslateTObjs(this->spinA, 0.0f, 0.002f);
+    JObjTree_TranslateTObjs(this->spinB, 0.0f, -0.002f);
+    JObjTree_TranslateTObjs(this->spinC, 0.0f, -0.002f);
     this->wheelAngleA += 0.00087266444f;
     if (this->wheelAngleA >= 6.283184f) {
         this->wheelAngleA -= 6.283184f;
@@ -1727,9 +1727,9 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     particles->Update();
     debris->Update();
     demoVfx->Update();
-    JObjTree_TranslateTObjs((HSD_JObj *)lavaJointA, 0.0f, 0.002f);
-    JObjTree_TranslateTObjs((HSD_JObj *)lavaJointB, 0.0f, -0.002f);
-    JObjTree_TranslateTObjs((HSD_JObj *)lavaJointC, 0.0f, -0.002f);
+    JObjTree_TranslateTObjs(lavaJointA, 0.0f, 0.002f);
+    JObjTree_TranslateTObjs(lavaJointB, 0.0f, -0.002f);
+    JObjTree_TranslateTObjs(lavaJointC, 0.0f, -0.002f);
     skydomeAngle += 0.00087266444f;
     if (skydomeAngle >= 6.283184f) {
         skydomeAngle -= 6.283184f;
