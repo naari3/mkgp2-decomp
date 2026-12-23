@@ -3940,7 +3940,7 @@ game/EnmyFaceEffect.cpp:
 	.sbss       start:0x806D1A80 end:0x806D1A88
 	.sdata2     start:0x806DB5E0 end:0x806DB680
 
-game/FaceIcon_Reset.c:
+game/FaceIcon_Reset.cpp:
 	.text       start:0x802300C8 end:0x802300CC
 
 game/EName3D.cpp:
