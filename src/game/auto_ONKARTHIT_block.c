@@ -1633,11 +1633,11 @@ public:
 #include "game/types/ScopedTimer.h"
 class clCarObject : public clItemBoxResponder, clHitReaction {
 public:
-    int slot10;                         /* 0x10 */
-    int character14;                    /* 0x14 */
-    int arg18;                          /* 0x18 */
-    int arg1c;                          /* 0x1c */
-    unsigned char isPlayer20;           /* 0x20 */
+    int kartSlot;                         /* 0x10 */
+    int character;                    /* 0x14 */
+    int ccClass;                          /* 0x18 */
+    int kartType;                          /* 0x1c */
+    unsigned char isPlayer;           /* 0x20 */
     unsigned char flag21;               /* 0x21 */
     AIOwn<KartAudioChannel> audio;               /* 0x24 */
     AIOwn<KartMovement> movement;            /* 0x28 */
@@ -1646,40 +1646,40 @@ public:
     AIOwn<TornadoEffect> tornado;             /* 0x34 */
     AIOwn<PlayCamera> camera;              /* 0x38 */
     AIOwn<KartEffectFadeTransit> fade;                /* 0x3c */
-    AIOwn<CarSubOwned> sub;             /* 0x40 */
+    AIOwn<CarSubOwned> stateBlock;             /* 0x40 */
     AIOwn<EffectSteering> steering;            /* 0x44 */
     AIOwn<EffectSpeed> speed;               /* 0x48 */
-    AIOwn<CarBlend4c> blend;            /* 0x4c */
-    AIOwn<CarState50> state;            /* 0x50 */
+    AIOwn<CarBlend4c> effectTable;            /* 0x4c */
+    AIOwn<CarState50> secondary;            /* 0x50 */
     AIOwn<WarpAutoRun> autoRun;             /* 0x54 */
     CollisionObject *probe58;                  /* 0x58 */
     CollisionObject *probe5c;                  /* 0x5c */
-    float matrix[12];                   /* 0x60 */
+    float worldMatrix[12];                   /* 0x60 */
     Vec3c position;                     /* 0x90 */
-    float f9c, fa0, fa4;                /* 0x9c */
-    unsigned char fa8;                  /* 0xa8 */
-    float fac;                          /* 0xac */
-    unsigned char fb0, fb1;             /* 0xb0 */
-    float fb4, fb8, fbc;                /* 0xb4 */
-    int fc0, fc4, coinCountC8;          /* 0xc0 */
-    float fcc;                          /* 0xcc */
-    int fd0;                            /* 0xd0 */
-    unsigned char physicsOn, fd5;             /* 0xd4 */
-    int fd8;                            /* 0xd8 */
-    unsigned char fdc;                  /* 0xdc */
-    int fe0;                            /* 0xe0 */
-    float fe4, fe8;                     /* 0xe4 */
-    int fec, ff0;                       /* 0xec */
-    unsigned char ff4;                  /* 0xf4 */
-    int ff8;                            /* 0xf8 */
-    unsigned char ffc, ffd, ffe, fff;   /* 0xfc */
-    int f100;                           /* 0x100 */
-    int f104;                           /* 0x104 */
-    bool autoRun108;
-    unsigned char f109;     /* 0x108 */
-    float f10c, f110, f114;             /* 0x10c */
+    float spd0, spd1, spd2;                /* 0x9c */
+    unsigned char gateA8;                  /* 0xa8 */
+    float progressSnap;                          /* 0xac */
+    unsigned char boostArmedB0, perfectGateB1;             /* 0xb0 */
+    float boostTimer, airTimerB8, airCapBC;                /* 0xb4 */
+    int timerC0, timerC4, coinCount;          /* 0xc0 */
+    float smoothBonusCC;                          /* 0xcc */
+    int aiTimerD0;                            /* 0xd0 */
+    unsigned char physicsOn, flagD5;             /* 0xd4 */
+    int aiTimer;                            /* 0xd8 */
+    unsigned char driftFlagDC;                  /* 0xdc */
+    int boostCounterE0;                            /* 0xe0 */
+    float decayE4, inputE8;                     /* 0xe4 */
+    int unkEC, prevSyncF0;                       /* 0xec */
+    unsigned char inWarpF4;                  /* 0xf4 */
+    int slowTimerF8;                            /* 0xf8 */
+    unsigned char fellOffFC, coinSePending, coinBonusEnabledFE, renderGateFF;   /* 0xfc */
+    int unk100;                           /* 0x100 */
+    int itemSelect;                           /* 0x104 */
+    bool autoDrive;
+    unsigned char resultSePlayed;     /* 0x108 */
+    float driftTimer10C, postFxU, postFxV;             /* 0x10c */
     unsigned char autoRunMode(int pathId) const {
-        return pathId == -1 && slot10 == 4 && (int)g_gameMode == 1;
+        return pathId == -1 && kartSlot == 4 && (int)g_gameMode == 1;
     }
     clCarObject(int slot, int character, float x, float y, float z, int a18, int a1c, unsigned char isPlayer, int pathId, int camArg, unsigned char flag21);
     /* ApplyIncomingItem is the key function (first declared, defined here
@@ -1701,7 +1701,7 @@ public:
  * order (regalloc_patterns 91). */
 inline CarBlend4c::CarBlend4c(clCarObject *o) {
     unsigned char act; EffectSpeed *sp; EffectSteering *st;
-    st = o->steering.p; sp = o->speed.p; act = o->isPlayer20;
+    st = o->steering.p; sp = o->speed.p; act = o->isPlayer;
     owner = o; steering = st; speed = sp; active = act;
     f10 = lbl_806D26FC; f14 = 0; f1c = 0; f20 = lbl_806D26EC; f24 = lbl_806D26EC; f28 = -1; f2c = -1; f30 = 0; f34 = 0; f38 = 0;
     f3c = lbl_806D26FC; f40 = -1; f44 = -1; f48 = 0; f4c = 0; f50 = 0; f54 = lbl_806D26FC;
@@ -3607,42 +3607,42 @@ C_REGION_BEGIN
  * Mangled names are bridged in tools/extab_user_renames.json. */
 C_REGION_END
 #define gCarList (*(clCollPlayer **)&g_carObjectList)
-clCarObject::clCarObject(int slot, int character, float x, float y, float z, int a18, int a1c, unsigned char isPlayer, int pathId, int camArg, unsigned char flag)
+clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18, int a1c, unsigned char player, int pathId, int camArg, unsigned char flag)
     : clItemBoxResponder(&position.x), clHitReaction(),
-      slot10(slot), character14(character), arg18(a18), arg1c(a1c), isPlayer20(isPlayer), flag21(flag),
-      audio(new ((const char *)lbl_806D27DC, 0x180) KartAudioChannel(character14, isPlayer, isPlayer,
-            ((int (*)(int))GetKartStartSlot)(slot10), matrix)),
-      movement(new ((const char *)lbl_806D27DC, 0x181) KartMovement(slot10,
-            ((void *(*)(int, int, int, int))GetKartParamBlock)(character14, arg18, arg1c, pathId), audio.get(), x, y, z)),
-      driver(new ((const char *)lbl_806D27DC, 0x182) KartDriver(slot10, character14, matrix,
-            ((int (*)(int))GetKartStartSlot)(slot10), 0, a1c)),
+      kartSlot(slot), character(chara), ccClass(a18), kartType(a1c), isPlayer(player), flag21(flag),
+      audio(new ((const char *)lbl_806D27DC, 0x180) KartAudioChannel(character, player, player,
+            ((int (*)(int))GetKartStartSlot)(kartSlot), worldMatrix)),
+      movement(new ((const char *)lbl_806D27DC, 0x181) KartMovement(kartSlot,
+            ((void *(*)(int, int, int, int))GetKartParamBlock)(character, ccClass, kartType, pathId), audio.get(), x, y, z)),
+      driver(new ((const char *)lbl_806D27DC, 0x182) KartDriver(kartSlot, character, worldMatrix,
+            ((int (*)(int))GetKartStartSlot)(kartSlot), 0, a1c)),
       input(new ((const char *)lbl_806D27DC, 0x183) InputCmd(0x3c)),
-      tornado(new ((const char *)lbl_806D27DC, 0x184) TornadoEffect(1, driver.get(), x, 0.0f, character14, isPlayer20, y)),
-      camera(new ((const char *)lbl_806D27DC, 0x185) PlayCamera(character14, a1c,
-            ((int (*)(int))GetKartStartSlot)(slot10), movement.get(), isPlayer, camArg, 0, z)),
-      fade(new ((const char *)lbl_806D27DC, 0x186) KartEffectFadeTransit(movement.p, tornado.p, CameraArg(camera), isPlayer)),
-      sub(new ((const char *)lbl_806D27DC, 0x187) CarSubOwned(this)),
-      steering(new ((const char *)lbl_806D27DC, 0x188) EffectSteering(this, isPlayer20)),
+      tornado(new ((const char *)lbl_806D27DC, 0x184) TornadoEffect(1, driver.get(), x, 0.0f, character, isPlayer, y)),
+      camera(new ((const char *)lbl_806D27DC, 0x185) PlayCamera(character, a1c,
+            ((int (*)(int))GetKartStartSlot)(kartSlot), movement.get(), player, camArg, 0, z)),
+      fade(new ((const char *)lbl_806D27DC, 0x186) KartEffectFadeTransit(movement.p, tornado.p, CameraArg(camera), player)),
+      stateBlock(new ((const char *)lbl_806D27DC, 0x187) CarSubOwned(this)),
+      steering(new ((const char *)lbl_806D27DC, 0x188) EffectSteering(this, isPlayer)),
       speed(new ((const char *)lbl_806D27DC, 0x189) EffectSpeed(this)),
-      blend(new ((const char *)lbl_806D27DC, 0x18a) CarBlend4c(this)),
-      state(new ((const char *)lbl_806D27DC, 0x18c) CarState50(this, isPlayer20)),
+      effectTable(new ((const char *)lbl_806D27DC, 0x18a) CarBlend4c(this)),
+      secondary(new ((const char *)lbl_806D27DC, 0x18c) CarState50(this, isPlayer)),
       autoRun(new ((const char *)lbl_806D27DC, 0x18b) WarpAutoRun(autoRunMode(pathId))),
       probe58(new ((const char *)lbl_806D27DC, 0x18d) CollisionObject(-1, 0)),
       probe5c(new ((const char *)lbl_806D27DC, 0x18e) CollisionObject(-1, 0)),
-      f9c(lbl_806D26EC), fa0(lbl_806D26EC), fa4(lbl_806D26EC), fa8(0), fac(lbl_806D26EC),
-      fb0(0), fb1(0), fb4(lbl_806D26EC), fb8(lbl_806D26EC), fbc(lbl_806D26FC),
-      fc0(0x3c), fc4(0), coinCountC8(0), fcc(lbl_806D26EC), fd0(0), physicsOn(1), fd5(0), fd8(0), fdc(0),
-      fe0(0), fe4(lbl_806D26FC), fe8(lbl_806D26EC), fec(0), ff0(-1), ff4(0), ff8(0),
-      ffc(0), ffd(1), ffe(1), fff(0), f100(0),
-      autoRun108(autoRunMode(pathId)), f109(0),
-      f10c(lbl_806D275C), f110(lbl_806D26EC), f114(lbl_806D26EC)
+      spd0(lbl_806D26EC), spd1(lbl_806D26EC), spd2(lbl_806D26EC), gateA8(0), progressSnap(lbl_806D26EC),
+      boostArmedB0(0), perfectGateB1(0), boostTimer(lbl_806D26EC), airTimerB8(lbl_806D26EC), airCapBC(lbl_806D26FC),
+      timerC0(0x3c), timerC4(0), coinCount(0), smoothBonusCC(lbl_806D26EC), aiTimerD0(0), physicsOn(1), flagD5(0), aiTimer(0), driftFlagDC(0),
+      boostCounterE0(0), decayE4(lbl_806D26FC), inputE8(lbl_806D26EC), unkEC(0), prevSyncF0(-1), inWarpF4(0), slowTimerF8(0),
+      fellOffFC(0), coinSePending(1), coinBonusEnabledFE(1), renderGateFF(0), unk100(0),
+      autoDrive(autoRunMode(pathId)), resultSePlayed(0),
+      driftTimer10C(lbl_806D275C), postFxU(lbl_806D26EC), postFxV(lbl_806D26EC)
 {
-    if (isPlayer20 == 1 && flag21 == 0) {
+    if (isPlayer == 1 && flag21 == 0) {
         if (*(unsigned char *)&g_ezTopUseMenuSystem == 0) {
             StrPcb_ForceRun_Neutral(StrPcb_GetInstance());
             StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
         }
-        if (isPlayer20 != 0) {
+        if (isPlayer != 0) {
             StrPcb_SetForceLevel(StrPcb_GetInstance(), 0x28);
             StrPcb_SetDamperLevel(StrPcb_GetInstance(), 0x1e);
             StrPcb_SetPositionOffset(StrPcb_GetInstance(), 0);
@@ -3665,13 +3665,13 @@ clCarObject::clCarObject(int slot, int character, float x, float y, float z, int
         CarObject_MainUpdate((struct CarObject *)this, 0);
         void *tracker = g_rankLog == 0 ? (void *)0 : g_rankLog;
         if (tracker) {
-            TitleTracker_Empty_PreFinalizeHook((unsigned int)tracker, slot10);
+            TitleTracker_Empty_PreFinalizeHook((unsigned int)tracker, kartSlot);
         }
-        if (isPlayer20 == 1) {
+        if (isPlayer == 1) {
             void *mv = movement.p;
             float max = KartMovement_CalcMaxSpeed(mv, 1);
             Tachometer_UpdateDisplaySpeed(KartMovement_CalcCurrentSpeed(mv, 1), max);
-            Tachometer_SetCoinCount(coinCountC8);
+            Tachometer_SetCoinCount(coinCount);
         }
     }
     if ((int)g_gameMode != 1) {
