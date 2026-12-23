@@ -374,12 +374,14 @@ struct TripleHolder {
     ~TripleHolder();
 };
 
+/* A task in the clYTaskInterface layout (destructor, Finish, Update, Draw)
+ * with one more slot that reports when it is done. */
 struct Runner {
-    virtual void m08();
-    virtual void m0C();
-    virtual void m10();
-    virtual void m14();
-    virtual unsigned char m18();
+    virtual ~Runner();
+    virtual void Finish();
+    virtual void Update();
+    virtual void Draw();
+    virtual unsigned char IsDone();
 };
 
 struct RunnerOwner {
@@ -449,11 +451,11 @@ public:
 };
 
 extern "C" unsigned char ModelView_UpdateDone(RunnerOwner *o) {
-    o->runner->m10();
-    return o->runner->m18();
+    o->runner->Update();
+    return o->runner->IsDone();
 }
 extern "C" void ModelView_Draw(RunnerOwner *o) {
-    o->runner->m14();
+    o->runner->Draw();
     HSD_StateInvalidate(-1);
 }
 extern "C" TripleHolder *ItemTrio_Init(TripleHolder *h, int arg, float x, float y, float s) {
