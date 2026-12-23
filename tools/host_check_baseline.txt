@@ -1,6 +1,8 @@
 # Units the host compiler (clang, PC port) rejects today, and their error count.
 # Written by `python3 -I tools/host_check.py --all --update-baseline`; see tools/host_check.py.
+src/game/DrawEffectPool.cpp 1
 src/game/Item.c 1
 src/game/KartItem.cpp 1
 src/game/STLContainer.cpp 1
+src/game/cLNormal3DWrap.cpp 1
 src/sysdolphin/baselib/debug.c 1

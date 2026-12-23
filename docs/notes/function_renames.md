@@ -1449,6 +1449,24 @@ have yet (tools/host_check.py reports "'map' file not found" until it does).
 Nothing in the game uses the map, so a minimal `std::map` with `insert` and
 `std::make_pair` is enough.
 
+## cLNormal3DWrap's map is a std::map (12-23, fable thread)
+
+`src/game/AssocTree.c` and `include/game/AssocTreeFreeAll.h` are removed;
+its eight functions are template instances of `src/game/cLNormal3DWrap.cpp`
+now (0x80088C7C..0x80089C58). No symbol changed its name: `AssocTree_*` and
+`Allocator_*_Noop` / `Allocator_Identity_VoidVoid` are mapped from the MSL
+names in tools/extab_user_renames.json. `clNodeManager<K, V>`
+(include/game/types/clNodeManager.h) has a `std::map<K, V> m_map` member in
+place of `unsigned char m_map[0x10]`; clNodeTree, clNodeMap, clNodeKeyCmp
+and clNodeAlloc no longer exist. `src/game/DrawEffectPool.cpp` includes the
+header and is built with the MSL include path.
+
+For the port: both units need `<map>` in port/compat/include
+(tools/host_check_baseline.txt lists them until it exists). The game only
+constructs and destroys this map; the object must be 0x10 bytes
+(count, header pointer, comparator byte, leftmost... see AssocTree's old
+layout: 4 words) so that clNormal3DNodeManager keeps its 0x24 bytes.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX

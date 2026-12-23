@@ -651,7 +651,7 @@ config.libs = [
             Object(Matching, "game/PreloadEffectResources.c", extra_cflags=["-Cpp_exceptions on"]),
             # group2 batch (0x8009B98C..0x801077C8)
             Object(Matching, "game/VSModeIntro.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),  #g2
-            Object(Matching, "game/DrawEffectPool.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
+            MslObject(Matching, "game/DrawEffectPool.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", *cflags_msl_cpp]),
             Object(Matching, "game/DrawEffectKartFx.c", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred"]),
             Object(Matching, "game/DrawEffectSmokeFx.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred"]),
             Object(Matching, "game/DrawEffectHitFx.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline deferred", "-rostr"]),
@@ -760,7 +760,6 @@ config.libs = [
             Object(Matching, "game/CardSavedata_LoadShadow_TriggerUnused.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             MslObject(Matching, "game/KartItem.cpp", extab_padding=b"", extra_cflags=["-rostr", "-Cpp_exceptions on", "-use_lmw_stmw on", *cflags_msl_cpp]),
             Object(Matching, "game/GetTextureByIdAndLang.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/AssocTree.c", extra_cflags=["-use_lmw_stmw on"]),
             MslObject(Matching, "game/ItemSelect.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", *cflags_msl_cpp]),
             Object(Matching, "game/clItemBox.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline deferred", "-rostr", "-use_lmw_stmw on"]),
             Object(Matching, "game/ItemBoxSpawn.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline deferred"]),
@@ -880,7 +879,7 @@ config.libs = [
             MslObject(Matching, "game/ItemSelectChildSprite.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", *cflags_msl_cpp]),
             Object(Matching, "game/clLineManager.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on"]),
             Object(Matching, "game/ef_speed.cpp", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred,auto", "-rostr", "-sym on"], extab_padding=b""),
-            Object(Matching, "game/cLNormal3DWrap.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline noauto,deferred", "-sym on", "-rostr"]),
+            MslObject(Matching, "game/cLNormal3DWrap.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline noauto,deferred", "-sym on", "-rostr", *cflags_msl_cpp]),
             # Phase 3a-small: 11-fn dtk reversed-extab group bundle (no extab
             # entries, just .text). All 11 fns initially asm_fn; promote to
             # matched 1 fn at a time via sub-agent dispatch.

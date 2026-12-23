@@ -713,19 +713,14 @@ util/bitpack.c:
 	.sdata2     start:0x806D3278 end:0x806D3280
 
 game/cLNormal3DWrap.cpp:
-	extab       start:0x80008F34 end:0x80008FE4
-	extabindex  start:0x80021A64 end:0x80021ADC
-	.text       start:0x80088C7C end:0x80089834
+	extab       start:0x80008F34 end:0x80008FF4
+	extabindex  start:0x80021A64 end:0x80021AF4
+	.text       start:0x80088C7C end:0x80089C58
 	.rodata     start:0x80312810 end:0x80312850
 	.data       start:0x803FE458 end:0x803FE480
 	.sdata      start:0x806CEFD0 end:0x806CEFE0
 	.sbss       start:0x806D11D8 end:0x806D11E0
 	.sdata2     start:0x806D3280 end:0x806D3290
-
-game/AssocTree.c:
-	extab       start:0x80008FE4 end:0x80008FF4
-	extabindex  start:0x80021ADC end:0x80021AF4
-	.text       start:0x80089834 end:0x80089C58
 
 game/CardTaskManager_RenderOverlay.cpp:
 	extab       start:0x80008FF4 end:0x80009260
