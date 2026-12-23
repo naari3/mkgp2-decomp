@@ -1475,15 +1475,12 @@ inline ItemEffectTable::ItemEffectTable(clCarObject *o) {
 C_REGION_BEGIN
 
 C_REGION_END
-#define self this
 void clCarObject::PlayHitSE(KartDriver *victim, int channel) { /* 0x8004A8B8 size:0x60 KartItem_PlayHitSE_DifferentVictim */
-    if (IsAudioMutedItem(self->audio.get(), channel) && victim != self->driver.get()) {
-        SoundObj_PlaySE(self->audio.get(), 0xb);
+    if (IsAudioMutedItem(this->audio.get(), channel) && victim != this->driver.get()) {
+        SoundObj_PlaySE(this->audio.get(), 0xb);
     }
 }
-#undef self
 
-#define self this
 unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg) { /* 0x8004A918 size:0x510 CarObject_OnItemHit */
     int id;
     ItemEffectBus *bus;
@@ -1509,13 +1506,13 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     unsigned char b;
 
     blocked = 0;
-    if (WarpAutoRun_HasZone(self->autoRun.p) == 1) {
+    if (WarpAutoRun_HasZone(this->autoRun.p) == 1) {
         blocked = 1;
-    } else if (ItemStateGuard_IsActive(self->stateBlock.p->guard.p) == 1) {
+    } else if (ItemStateGuard_IsActive(this->stateBlock.p->guard.p) == 1) {
         blocked = 1;
-    } else if ((unsigned char)(self->effectTable.p->run14 > 0) == 1) {
+    } else if ((unsigned char)(this->effectTable.p->run14 > 0) == 1) {
         blocked = 1;
-    } else if (self->itemHitCooldown > 0) {
+    } else if (this->itemHitCooldown > 0) {
         blocked = 1;
     }
     if (itemIdArg < 0) {
@@ -1525,13 +1522,13 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     }
     if (blocked == 1) {
         if (id == 0x6b) {
-            ItemEffectBus_ClearMask(self->driver.p->itemBus, 0x6bULL);
+            ItemEffectBus_ClearMask(this->driver.p->itemBus, 0x6bULL);
         }
         return 0;
     }
-    bus = self->driver.p->itemBus;
+    bus = this->driver.p->itemBus;
     if (!ItemEffectBus_ArmTornadoAndQuery(bus, id)) {
-        if (self->drifting == 1) {
+        if (this->drifting == 1) {
             /* class-1 recipe: explicit ==0 compare, then=0 / else=1 arm order */
             if ((bus->mask & 0x40ULL) == 0) {
                 b = 0;
@@ -1543,7 +1540,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
                     stats = 0;
                 }
                 if (stats != 0 && id < 0x115) {
-                    TitleStats_IncPerfectCount(stats, self->kartSlot, (signed char)ItemClass_GetCategory(id));
+                    TitleStats_IncPerfectCount(stats, this->kartSlot, (signed char)ItemClass_GetCategory(id));
                 }
             }
         }
@@ -1553,13 +1550,13 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         stats = 0;
     }
     if (stats) {
-        RankLog_OnHit(stats, self->kartSlot);
+        RankLog_OnHit(stats, this->kartSlot);
     }
-    switch ((self->stateBlock.p)->TryStart(id, itemObj)) {
+    switch ((this->stateBlock.p)->TryStart(id, itemObj)) {
     case 2:
         return 0;
     case 0:
-        tbl = self->effectTable.p;
+        tbl = this->effectTable.p;
         cursor = (ItemLaneCursor *)tbl;
         for (i = 0; i < 2; i++) {
             itemId = cursor->itemId;
@@ -1586,8 +1583,8 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         tbl->run1c = 0;
         tbl->runBlend20 = lbl_806D26EC;
         tbl->runBlend24 = lbl_806D26EC;
-        self->hopping = 0;
-        sec = self->secondary.p;
+        this->hopping = 0;
+        sec = this->secondary.p;
         if (sec->itemId >= 0) {
             TornadoEffect_ApplyItemVisual_Primary(sec->owner->tornado.p, sec->itemId);
             KartItemAudio_StopSEByItemId(sec->owner->audio.p, sec->itemId);
@@ -1596,23 +1593,23 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
             sec->blend = lbl_806D26EC;
         }
         ItemEffectBus_ApplyItemEventSet(bus, id, 0);
-        TornadoEffect_ApplyItemVisual_Secondary(self->tornado.p, id, 1);
-        KartItemAudio_PlayHitConfirmSE(self->audio.p, id);
-        if (self->coinSePending != 0) {
-            if (self->kartSlot != 4) {
-                CoinSystem_RemoveCoins(self->driver.p, 1);
+        TornadoEffect_ApplyItemVisual_Secondary(this->tornado.p, id, 1);
+        KartItemAudio_PlayHitConfirmSE(this->audio.p, id);
+        if (this->coinSePending != 0) {
+            if (this->kartSlot != 4) {
+                CoinSystem_RemoveCoins(this->driver.p, 1);
             } else {
-                drv = self->driver.p;
+                drv = this->driver.p;
                 t = drv->coins - 1;
                 if (t < 0) {
                     t = 0;
                 }
                 drv->coins = t;
             }
-            self->coinCount = self->driver.p->coins;
+            this->coinCount = this->driver.p->coins;
         }
-        self->itemHitCooldown = 0x2d;
-        mv = self->movement.p;
+        this->itemHitCooldown = 0x2d;
+        mv = this->movement.p;
         mv->velocity.x = mv->velocity.x * lbl_806D26EC;
         mv->velocity.y = mv->velocity.y * lbl_806D26EC;
         mv->velocity.z = mv->velocity.z * lbl_806D26EC;
@@ -1626,13 +1623,13 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     default:
         break;
     }
-    switch ((self->effectTable.p)->Apply(id, itemObj, -1)) {
+    switch ((this->effectTable.p)->Apply(id, itemObj, -1)) {
     case 2:
         return 0;
     case 0:
-        self->hopping = 0;
-        sec2 = self->secondary.p;
-        id2 = self->effectTable.p->run18;
+        this->hopping = 0;
+        sec2 = this->secondary.p;
+        id2 = this->effectTable.p->run18;
         if (sec2->itemId >= 0) {
             TornadoEffect_ApplyItemVisual_Primary(sec2->owner->tornado.p, sec2->itemId);
             KartItemAudio_StopSEByItemId(sec2->owner->audio.p, sec2->itemId);
@@ -1640,34 +1637,33 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
             sec2->itemId = -1;
             sec2->blend = lbl_806D26EC;
         }
-        tbl2 = self->effectTable.p;
+        tbl2 = this->effectTable.p;
         if ((unsigned char)(tbl2->lanes[0].itemId >= 0) == 1) {
             arg5 = tbl2->lanes[0].state10;
         } else {
             arg5 = 0;
         }
         ItemEffectBus_ApplyItemEventSet(bus, id2, arg5);
-        TornadoEffect_ApplyItemVisual_Secondary(self->tornado.p, id2, 1);
-        KartItemAudio_PlayHitConfirmSE(self->audio.p, id2);
-        if (self->coinSePending != 0) {
-            if (self->kartSlot != 4) {
-                CoinSystem_RemoveCoins(self->driver.p, 1);
+        TornadoEffect_ApplyItemVisual_Secondary(this->tornado.p, id2, 1);
+        KartItemAudio_PlayHitConfirmSE(this->audio.p, id2);
+        if (this->coinSePending != 0) {
+            if (this->kartSlot != 4) {
+                CoinSystem_RemoveCoins(this->driver.p, 1);
             } else {
-                drv = self->driver.p;
+                drv = this->driver.p;
                 t = drv->coins - 1;
                 if (t < 0) {
                     t = 0;
                 }
                 drv->coins = t;
             }
-            self->coinCount = self->driver.p->coins;
+            this->coinCount = this->driver.p->coins;
         }
         return 1;
     default:
         return 0;
     }
 }
-#undef self
 C_REGION_BEGIN
 
 int clCarObject::HandleObstacleHit(ObstacleHitEvent *evt) { /* 0x8004AE28 size:0x2F0  CarObject_HandleObstacleHit */
