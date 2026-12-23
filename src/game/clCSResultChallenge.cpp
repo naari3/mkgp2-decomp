@@ -135,16 +135,16 @@ static inline void HudTail_SetScale(HudResSet *o, float sx, float sy) {
     }
 }
 
-inline void ResTrio_Draw(ResTrio *t, int layer) {
-    SpriteHandle_DrawOnce(&t->res[0], layer);
-    SpriteHandle_DrawOnce(&t->res[1], layer);
-    SpriteHandle_DrawOnce(&t->res[2], layer);
+inline void ResTrio::Draw(int layer) {
+    SpriteHandle_DrawOnce(&this->res[0], layer);
+    SpriteHandle_DrawOnce(&this->res[1], layer);
+    SpriteHandle_DrawOnce(&this->res[2], layer);
 }
 
 inline void HudResSet_Draw(HudResSet *res) {
     int i;
     void *ctx = TextRenderer_GetInstance();
-    ResTrio_Draw(&res->tail, res->layer);
+    (&res->tail)->Draw(res->layer);
     for (i = 0; i < 3; i++) {
         TextRenderer_Draw(ctx, &res->texts[i], res->layer);
     }

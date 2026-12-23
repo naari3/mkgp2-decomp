@@ -16,6 +16,7 @@ struct ResTrio {
 #else
     ~ResTrio() {}
 #endif
+    void Draw(int layer);
 };
 
 #endif /* GAME_TYPES_RESTRIO_H */
