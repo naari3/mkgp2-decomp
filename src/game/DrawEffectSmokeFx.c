@@ -43,7 +43,6 @@ extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 
 extern float FAbs_FloatAsDouble(float x);
 
-extern void SoundMgr_PlaySE_Positional(int id, Vec pos, int a);
 
 double sin(double);
 

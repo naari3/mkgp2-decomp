@@ -17,7 +17,7 @@ extern float Vec3_HorizontalYawTo(const Vec *from, const Vec *to);
 extern float Vec3_HorizontalDistance(const Vec *a, const Vec *b);
 extern float AngleStepTowards_Shortest(float cur, float target, float step);
 extern void ItemTracker_SetTrackPhase(ItemObject *item, int phase);
-extern void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch);
+#include "game/SoundMgr_SE.h"
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 #include "game/KartItem.h"
 extern void Mtx_TransposeToMtx44(float dst[4][4], float src[3][4]);
