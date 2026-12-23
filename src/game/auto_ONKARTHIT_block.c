@@ -811,7 +811,7 @@ typedef struct SweepCarObjVt {
 struct SweepCarObj {
     SweepCarObjVt *vt;      /* 0x0 */
     char pad_0x4[0x24];
-    void *body28;           /* 0x28: transform holder, +0x58 = 4x4 mtx */
+    KartMovement *movement; /* 0x28 */
     void *coll2c;           /* 0x2c: collision payload passed to the vcall */
 };
 
@@ -4401,7 +4401,7 @@ extern "C" int ItemEffect_SelectAndDispatch(ItemEffectTable *self, int itemId, v
     if (id != -1) {
         struct { char pad0[8]; int id; char pad_c[0x94]; Vec3 pos; char rest[0x1f0 - 0xac]; } msg;
         CarObject *o = self->owner;
-        float *pos = (float *)((char *)o->movement + 0x88);
+        float *pos = o->movement->orientation[3];
         msg.id = id;
         msg.pos.x = pos[0];
         msg.pos.y = pos[1];
@@ -5434,7 +5434,7 @@ void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
         if (!((unsigned char (*)(Bitset *, int))Bitset_TestBit)(&bs, i)) {
             j = 0;
             __ct__15CollisionObjectFii(&objA, -1, 0);
-            mt = (float *)((char *)na->obj->body28 + 0x58);
+            mt = na->obj->movement->orientation[0];
             Mtx4x4_TransposeTo4x3(mt, mtxA);
             HSD_MtxGetRotation(mtxA, scrA);
             halfA = sSweepHalfExtentA;
@@ -5452,7 +5452,7 @@ void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
                     ref3.b = &bs;
                     if (!Bitset_TestBit(&bs, j)) {
                         __ct__15CollisionObjectFii(&objB, -1, 0);
-                        mt = (float *)((char *)nb->obj->body28 + 0x58);
+                        mt = nb->obj->movement->orientation[0];
                         Mtx4x4_TransposeTo4x3(mt, mtxB);
                         HSD_MtxGetRotation(mtxB, scrB);
                         halfB = sSweepHalfExtentB;
