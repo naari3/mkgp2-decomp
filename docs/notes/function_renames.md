@@ -547,6 +547,13 @@ RivalRun_PathFollowerInit	__ct__14RRPathFollowerFPC6RRVec3
 clFlowCup_Draw	Draw__9clFlowCupFv
 clFlowCup_Update	Update__9clFlowCupFv
 clFlowCup_Dtor	__dt__9clFlowCupFv
+clRsCardT1_Finish	Finish__10clRsCardT1Fv
+clRsCardT1_Update	Update__10clRsCardT1Fv
+clRsCardT1_Draw	Draw__10clRsCardT1Fv
+clRsCard_dtor	__dt__8clRsCardFv
+clRsCard_Draw	Draw__8clRsCardFv
+clRsCard_Update	Update__8clRsCardFv
+clRsCard_Destroy	Destroy__8clRsCardFv
 ```
 
 ## Kept as they are (12-23)
