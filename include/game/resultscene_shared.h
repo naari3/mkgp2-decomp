@@ -1,6 +1,8 @@
 #ifndef GAME_RESULTSCENE_SHARED_H
 #define GAME_RESULTSCENE_SHARED_H
 
+#include "game/ConfettiField.h"
+
 #include "game/sprite/Sprite.h"
 
 #include "game/Rumble.h"
@@ -129,7 +131,6 @@ extern void HSD_StateInvalidate(int state);
 extern "C" {
 extern int g_cupId;
 extern void DebugPrintf(const char *fmt, ...);
-extern void ConfettiField_Draw(void *p);
 extern void SpriteHandle_DrawSingleLayer(int i);
 }
 
@@ -170,7 +171,6 @@ struct ResultBuf2 : ResultBufMid {
 };
 
 extern "C" {
-extern void ConfettiField_dtor(void *p, int flag);
 extern void SpriteHandle_ResetAll(void);
 }
 
@@ -479,10 +479,6 @@ static inline int Popup_CountIdle(ChoicePanel *o) {
 void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm) ;
 }
 
-extern "C" {
-extern void ConfettiField_Update(void *p);
-
-}
 
 extern "C" {
 extern const float lbl_806D8818, lbl_806D881C, lbl_806D8850, lbl_806D8854;
