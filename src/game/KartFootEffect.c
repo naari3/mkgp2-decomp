@@ -30,7 +30,6 @@ void KartFootEffect_Tick(DrawEffect *self) {
     Vec parent,delta,pos,attractor;
     float t0,t1,t2,s0,s1,s2,a0,a1,a2,phase,blend;
     Vec *camera;
-    const float *keys;
     if (self->driver) Mtx44_GetTranslation_RowMajor(&parent,KartDriver_GetKartRootMtx(self->driver));
     switch (self->state) {
     case 0:

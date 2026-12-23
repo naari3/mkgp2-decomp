@@ -398,7 +398,6 @@ void StrPcb_InputTick(StrPcbCmd *pcb)
 
 void StrPcb_OutputTick(StrPcbCmd *pcb)
 {
-    int i;
     int delta;
 
     if (pcb->linkState == 4 || pcb->stickyError == 1) {

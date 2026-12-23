@@ -413,7 +413,6 @@ static void SetupDrivers(clFlowKart *self, int character) {
 void clFlowKart::UpdateDisplay(int kart) {
 
     int level = 0;
-    FKParams params;
     if (selection >= 1) {
         if (GetCoinMilage(&g_playerData) >= g_kartEnhancedFirstLevelMileage[kart]) level = 1;
         if (GetCoinMilage(&g_playerData) >= g_kartEnhancedUnlockThreshold[kart]) level = 2;

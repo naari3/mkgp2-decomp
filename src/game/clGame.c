@@ -6399,7 +6399,7 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
     NameCode *close, *p, *next;
     int j;
     NameBool found, invalid;
-    int word, i, k, part, position, length, count;
+    int word, i, k, position, count;
     unsigned int group;
     int boundary_count;
     wcscpy(buf, name);

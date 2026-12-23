@@ -59,7 +59,6 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
     int alias;
     int lastHit;
     float s;
-    float g;
 
     switch (self->subStep) {
     case 0:

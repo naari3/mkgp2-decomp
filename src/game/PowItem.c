@@ -634,7 +634,6 @@ void PowItem_Update(ItemObject *self)
     Vec posCopy;
     float mtx[16];
     PowWork *sub = (PowWork *)self->work;
-    int code;
 
     switch (self->state) {
     case 0:
