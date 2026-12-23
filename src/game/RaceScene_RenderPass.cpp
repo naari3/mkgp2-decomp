@@ -248,7 +248,7 @@ void RankingMgr_UpdatePositions(void *ai);
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
 void CollisionMgr_Update(void *coll);
 unsigned char LakituStart_UpdateCountdown(void *lakitu);
-void Jyugemu_Flag_Tick(void *flag);
+#include "game/JyugemuFlag.h"
 void Jyugemu_ReverseFlag_Tick(void *flag);
 void LapBannerScene_UpdateAndDriveAnim(void *banner);
 #include "game/CourseEnvironment.h"
@@ -282,7 +282,6 @@ void PlayerData_RecordRoundClear(PlayerData *playerData, int cup, int round, int
 void PlayerData_SetMissGp(PlayerData *playerData);
 void HudManager_ShowFinish(void *hud);
 void Object_SetByte10_Return1(void *scene, int v);
-void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
 void PlayStats_OnRace1stPlace_Stub(void);
 void LapBannerScene_TriggerBannerAnim(void *banner);
 void HUD_FrameUpdate(void *hud);
@@ -297,7 +296,6 @@ void CObj_DebugVizPathFlush(clCamera *scene);
 void IsTimerModeEnabled(void);
 void clCamera_DebugDraw(clCamera *scene);
 void Object_RenderJObjIfWithinRange(void *obj);
-void Jyugemu_Flag_Render(void *p);
 void Jyugemu_ReverseFlag_Render(void *p);
 void LapBannerScene_RenderIfActive(void *p);
 void CourseEnvironment_RenderObjects_Timed(void *p);

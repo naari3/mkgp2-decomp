@@ -712,7 +712,7 @@ int GetDisplayBufferIndex(void);
 void PathManager_UpdateAll(void *path);
 unsigned char LakituStart_UpdateCountdown(void *lakitu);
 void __dt__11LakituStartFv(void *lakitu, int flag);
-void Jyugemu_Flag_Tick(void *flag);
+#include "game/JyugemuFlag.h"
 void Jyugemu_ReverseFlag_Tick(void *flag);
 void LapBannerScene_UpdateAndDriveAnim(void *banner);
 #include "game/CourseEnvironment.h"
@@ -750,7 +750,6 @@ int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
 void SetRaceResultLatestPtr(REG_ARGS1(void *p));
 void HudManager_ShowFinish(void *hud);
 void Object_SetByte10_Return1(void *scene, int v);
-void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
 void LapBannerScene_TriggerBannerAnim(void *banner);
 void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
