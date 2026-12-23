@@ -513,6 +513,11 @@ KartDriver_SetWheel3TranslateY	SetWheel3TranslateY__10KartDriverFf
 KartDriver_SetTireYaw	SetTireYaw__10KartDriverFf
 KartDriver_SetTirePitchAndPropeller	SetTirePitchAndPropeller__10KartDriverFf
 KartDriver_InitFull	InitFull__10KartDriverFiiPA4_fiii
+PlayerData_Reset	Reset__10PlayerDataFUc
+PlayerData_GrantItem	GrantItem__10PlayerDataFiUc
+PlayerData_HasExtraItem	HasExtraItem__10PlayerDataFv
+PlayerData_CountItems	CountItems__10PlayerDataFv
+PlayerData_GetItemTotal	GetItemTotal__10PlayerDataFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -1579,3 +1584,11 @@ Offset- or number-style names left alone, and why:
   CheckCollision__11BananaFieldFPA4_fP4Vec3,
   SetPosition__12KartMovementFP4Vec3Uc.
   (DebugDraw_Quad/Line/Point keep their C names; only their extab_user_renames keys changed.) Port-patched files touched: TaMode_FrameUpdate.cpp (g_taCamEye/g_taCamInterest are plain Vec, no longer tafu::Vec), car.cpp (comments only).
+- 12-23, lane 2: PlayerData_{Reset, GrantItem, HasExtraItem, CountItems,
+  GetItemTotal} -> PlayerData members (`Reset__10PlayerDataFUc`,
+  `GrantItem__10PlayerDataFiUc`, `HasExtraItem__10PlayerDataFv` (returns
+  unsigned char, as both callers expected), `CountItems__10PlayerDataFv`,
+  `GetItemTotal__10PlayerDataFv`). clGame.c, which has a mkgp2-pc port patch,
+  calls `g_playerData.Reset(1)`; clFlowCard declares g_playerDataBackup as
+  PlayerData instead of char[]. RecordCupClear stays free (its caller sits in
+  MiniGame.c's C region), and so do GetStreak and IsCurrentCupStageCleared.

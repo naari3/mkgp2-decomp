@@ -1778,9 +1778,6 @@ extern const char *lbl_803FFDF0_p19[10];
 
 
 extern char lbl_805AC5A4_p19[64];
-extern int PlayerData_CountItems(PlayerData *);
-extern int PlayerData_GetItemTotal(PlayerData *);
-extern unsigned char PlayerData_HasExtraItem(PlayerData *);
 extern int ItemAlias_DestToSource(int, unsigned char *);
 
 
@@ -1815,15 +1812,15 @@ const char *hundreds;
 const char *tens;
 const char *ones;
 player = &g_playerData;
-count = PlayerData_CountItems(player);
-if (count >= PlayerData_GetItemTotal(&g_playerData)) {
+count = player->CountItems();
+if (count >= g_playerData.GetItemTotal()) {
 if (isJapanese() == 0) return (char *)sItemGetLinesJa[6];
 else return (char *)sItemGetLinesEn[6];
 }
-extra = PlayerData_HasExtraItem(player);
+extra = player->HasExtraItem();
 ordinary = 0;
 special = 0;
-remaining = PlayerData_GetItemTotal(player) - count;
+remaining = player->GetItemTotal() - count;
 if (player->lastGetItem != 0x7F) {
 int itemClass = Receipt_ItemClass(g_playerData.lastGetItem);
 if (itemClass >= 0 && itemClass <= 1) ordinary = 1;

@@ -101,7 +101,7 @@ extern const float g_cardEntryCaptionScale[2];
 extern const float g_cardEntryCaptionX[2];
 extern const float g_cardEntryCaptionSpacing[2];
 extern const char lbl_806D9A44[4];
-extern char g_playerDataBackup[];
+extern PlayerData g_playerDataBackup;
 extern PlayerData g_playerData;
 
 void DebugPrintf(const char *fmt, ...);
@@ -125,7 +125,6 @@ void CoinCounter_Show(CoinCounter *v);
 
 
 
-void PlayerData_Reset(void *p, int a);
 unsigned char PlayerData_HasItem(void *pd, int id, int a);
 #include "game/clGame.h"
 void PlayStats_IncCardRewrite(void);

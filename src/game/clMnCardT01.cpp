@@ -47,7 +47,6 @@ void clTimerDisp_SetTime(clTimerDisp *, float);
 void UiSE_CountdownTick(int); void UiSE_SelectChange(); void UiSE_Decide2();
 
 void card_save_trigger(int);
-unsigned char PlayerData_HasExtraItem(void *);
 void clFlowKart_SetupTextLayout(void *, int);
 }
 static inline unsigned char IsCreditOnly() {
@@ -178,7 +177,7 @@ purchase:
     self->state = 6; self->subState = 1;
     card_save_trigger(0);
     if (*(int *)self->window.p) self->window.p->Close();
-    if (PlayerData_HasExtraItem(&g_playerData) == 1) clFlowKart_SetupTextLayout(self->window.p, 1);
+    if (g_playerData.HasExtraItem() == 1) clFlowKart_SetupTextLayout(self->window.p, 1);
     else clFlowKart_SetupTextLayout(self->window.p, 0);
 }
 

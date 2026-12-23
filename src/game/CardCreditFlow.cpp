@@ -97,7 +97,7 @@ void clMnCardRenew::Eject() {
         if((unsigned char)(this->text->state==0)==1) {
             this->text->autoClose=0; this->subState=1; this->fader.p->Set(0,g_cardRenewFadeLength,(short)g_cardRenewFadeLength);
             if(g_cardRenewSaving==1) clFlowKart_SetupTextLayout(this->text,3); else clFlowKart_SetupTextLayout(this->text,2);
-            card_eject_init(); PlayerData_Reset(&g_playerData,1);
+            card_eject_init(); g_playerData.Reset(1);
         } break;
     case 1:
         if(card_eject_state_machine()) {
