@@ -1122,8 +1122,6 @@ static inline unsigned int VersusPlayCount(TestPage *self)
 /* ==== game/NetDiag_PacketRatioPage.c (0x80069ab0) ==== */
 
 
-
-
 /* ==== game/OperationTime_Page.cpp (0x8006a160) ==== */
 extern "C"{
 
@@ -1178,7 +1176,6 @@ struct RenewCount {
     unsigned char used;
 };
 extern "C"{
-extern PlayerData g_playerData;
 
 
 int Sci2Card_GetPrintErrorCode();
@@ -1309,7 +1306,6 @@ static inline unsigned char Reprint_HasFatalError(TestPage *self)
 extern "C"{
 
 
-extern PlayerData g_playerData;
 }
 static inline BackupData *Repair_GetBackup(TestPage *self)
 {
@@ -1321,7 +1317,6 @@ static inline BackupData *Repair_GetBackup(TestPage *self)
 extern "C"{
 
 
-extern PlayerData g_playerData;
 void PlayerData_ResetForFlow(void);
 }
 static inline unsigned char CardDataTransfer_IsError(TestPage *self)
@@ -1408,7 +1403,6 @@ static inline void CardDataTransfer_DrawItems(TestPage *self, int sel)
 extern "C"{
 
 
-extern PlayerData g_playerData;
 }
 static inline unsigned char CardDataCheck_IsError(TestPage *self)
 {
@@ -1743,7 +1737,6 @@ static inline void SwitchTest_DrawItems(TestPage *self, MenuItem *it, int sel)
 
 /* ==== game/HandleInitialize_Page.cpp (0x80071ae0) ==== */
 extern "C"{
-extern unsigned short g_jvsOperatorBits[16];
 
 void StrPcb_BeginTimedNeutral(void *pcb);
 int StrPcb_TimerTick(void *pcb);
@@ -1840,7 +1833,6 @@ extern void PreloadResource(int resId);
 extern void StrPcb_ResetCommands_NeutralDefault(void *self);
 
 extern BackupData g_backupData;
-extern void *g_testModeSprite;
 extern unsigned char g_testModeActive;
 }
 #include "game/types/DisplayContext.h"

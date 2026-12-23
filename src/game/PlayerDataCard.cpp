@@ -225,7 +225,6 @@ typedef unsigned char u8;
 #include "game/types/LegacyCardData.h"
 extern "C" {
 void bitpack_write_field(void *, unsigned int, const char *, int);
-extern const char PlayerData_GrantItem_rodata_8039C718[];
 extern u8 g_cardVersionBitFields[];
 extern signed char lbl_806DA110[4];
 extern const char lbl_806DA114[4], lbl_806DA118[4];
@@ -343,11 +342,6 @@ typedef unsigned short u16;
 extern "C" {
 extern unsigned short wchar_to_card_char(const unsigned short *);
 extern void calc_title_params(void *, u16 *, u8 *, u8, u8, u8);
-extern const char PlayerData_GrantItem_rodata_8039C718[];
-extern u8 g_cardFieldLayout[];
-extern void *g_rankLog;
-extern const char lbl_806DA0E0[5], lbl_806DA0E8[6], lbl_806DA0F0[7], lbl_806DA0F8[5];
-extern const char lbl_806DA100[5], lbl_806DA108[8];
 }
 
 static inline u8 CupCleared(PlayerData *p, int cc, int cup, int round) {

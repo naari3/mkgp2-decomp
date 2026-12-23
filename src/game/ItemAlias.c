@@ -82,7 +82,6 @@ int ItemAlias_HitRemapLookup(int srcId) {
 #include "game/types/ItemAliasEntry.h"
 #include "game/types/ItemClassRow.h"
 
-extern ItemAliasEntry g_itemAliasTable[156];
 extern ItemClassRow g_itemClassTable[278];
 
 int ItemAliasTable_LookupSlotIndex(int id)
@@ -123,8 +122,6 @@ ItemClassRow *GetItemDataEntry(int id)
 #include "game/types/ItemClassRow.h"
 #include "game/types/size_t.h"
 
-extern ItemAliasEntry g_itemAliasTable[156];
-extern ItemClassRow g_itemClassTable[278];
 extern void *memcpy(void *dst, const void *src, size_t n);
 
 static inline int ItemAlias_FindSource(int id, signed char *found)

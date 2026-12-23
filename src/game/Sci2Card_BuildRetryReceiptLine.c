@@ -623,9 +623,6 @@ return line;
 }
 
 /* ==== game/Sci2Card_WriteTrackData.c (0x80095c5c) ==== */
-extern int g_cardReceiptMode;
-extern int g_cardReceiptLine;
-extern unsigned char g_cardCmdResult;
 static inline void Sci2Card_SetFailCode_p2(void) {
     void *card = Sci2Card_Singleton_Get();
     unsigned char status1;

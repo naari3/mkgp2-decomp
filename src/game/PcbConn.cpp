@@ -238,8 +238,6 @@ int PcbConn_TryReceiveAck(TCPConn *conn)
 #pragma use_lmw_stmw on
 /* Only fields observed by the send path are modeled. */
 
-extern unsigned int lbl_806DCF10;
-extern unsigned int lbl_806DCF14;
 
 static inline unsigned int TCPConn_SendMask(unsigned int bit)
 {

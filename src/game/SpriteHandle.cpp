@@ -669,7 +669,6 @@ typedef ResourceSlot ResEntry;
 
 extern "C" {
 void SpriteHandle_DrawLayer(int type);
-extern SavedGXState g_spriteSavedGXState;
 void C_MTXLookAt(float (*)[4], const Vec3 *, const Vec3 *, const Vec3 *);
 void C_MTXOrtho(float (*)[4], float, float, float, float, float, float);
 void GXGetCullMode(int *);
@@ -680,9 +679,7 @@ void GXLoadPosMtxImm(float (*)[4], unsigned int);
 void GXSetCurrentMtx(unsigned int);
 void GXSetProjection(float (*)[4], int);
 extern unsigned int g_spriteCachedTexSlots[];
-extern SpriteHandle g_SpriteHandlePool[];
 extern ResEntry g_spriteResSlots[600];
-extern float g_spriteProfileTimes[];
 extern int g_spriteResRefCounts[600];
 void DisplayBuffers_Reset(void);
 #include "game/LUT_Trig.h"

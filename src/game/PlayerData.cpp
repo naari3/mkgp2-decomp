@@ -320,7 +320,6 @@ extern int g_pendingEnding;
 
 #pragma push
 #include "game/PlayerDataProgressPrivate.h"
-extern int g_pendingEnding;
 extern PlayerData g_playerData;
 #include "game/clGame.h"
 #include "game/types/BackupData.h"
@@ -462,7 +461,6 @@ extern int isJapanese(void);
 extern char *strcpy(char *, const char *);
 extern int rand(void);
 extern const char *g_defaultPlayerNames[][2];
-extern PlayerData g_playerData;
 #include "game/CardReward.h"
 extern int CoinMilestone_FindIndex(int);
 extern CoinMilestone *CoinMilestone_Get(int);
@@ -945,14 +943,6 @@ extern char __RTTI__10clFlowKart[];
 extern char clFlowProcess_RTTI_806CFED8[];
 extern char __RTTI__12clFlowFigure[];
 extern char __RTTI__12clAdjustment[];
-extern char lbl_806DA080[];
-extern char lbl_806DA088[];
-extern char lbl_806DA090[];
-extern char lbl_806DA098[];
-extern char lbl_806DA0A0[];
-extern char lbl_806DA0A8[];
-extern char lbl_806DA0B0[];
-extern char lbl_806DA0B8[];
 extern char lbl_806DA0C0[];
 extern char lbl_806DA0C8[];
 extern char lbl_806DA0D0[];
