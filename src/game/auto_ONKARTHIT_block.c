@@ -1109,34 +1109,6 @@ struct KartItemHit {
 
 /* --- views for KartItem_Tick --- */
 
-typedef struct KartMovementTickView {
-    char pad_0x0[0x8];
-    int tableIdx;               /* 0x8 */
-    float speed;                /* 0xc */
-    char pad_0x10[0x10];
-    unsigned char byte20;       /* 0x20 */
-    char pad_0x21[0x1];
-    unsigned char capFlag22;    /* 0x22 */
-    char pad_0x23[0x1];
-    SpeedTable *table;     /* 0x24 */
-    char pad_0x28[0x70];
-    float mtx98[16];            /* 0x98: 3x4 transform + position row */
-    char pad_0xd8[0xa4];
-    float velX;                 /* 0x17c */
-    float velY;                 /* 0x180 */
-    float velZ;                 /* 0x184 */
-    char pad_0x188[0x134];
-    unsigned char jumping;     /* 0x2bc */
-    unsigned char airborne;  /* 0x2bd */
-    unsigned char landed;      /* 0x2be */
-    char pad_0x2bf[0x5];
-    int col2c4;                 /* 0x2c4 */
-    int col2c8;                 /* 0x2c8 */
-    char pad_0x2cc[0x8];
-    float maxFallSpeed;             /* 0x2d4 */
-    char pad_0x2d8[0x4];
-    unsigned char yawThresholdExceeded;      /* 0x2dc */
-} KartMovementTickView;
 
 typedef struct KartItemTickView {
     char pad_0x0[0x10];
@@ -1145,7 +1117,7 @@ typedef struct KartItemTickView {
     unsigned char strPcbGate20;     /* 0x20 */
     char pad_0x21[0x3];
     void *soundCtrl;                /* 0x24 */
-    KartMovementTickView *movement; /* 0x28 */
+    KartMovement *movement; /* 0x28 */
     KartDriverBusView *ownerDriver; /* 0x2c */
     char pad_0x30[0x4];
     void *effectObj;                /* 0x34 */
@@ -2537,12 +2509,12 @@ void KartItem_RenderPipelinedWithEffects(KartItemRenderView *self) { /* 0x8004B9
  * strength-reduced `i * 8` starts as `mr` from it, see docs/regalloc_patterns.md section 113, item 5)
  * while the entry pointer has to be numbered below `mv5`.
  * natural: one inline (or the function itself) owning both `i` and the entry pointer. */
-static inline void TickFindSpeed(KartMovementTickView *mv5, float *best, SpeedTable **pe) {
+static inline void TickFindSpeed(KartMovement *mv5, float *best, SpeedTable **pe) {
     int i2;
     *best = 0.0f;
-    for (i2 = 0; i2 < (*pe = &mv5->table[mv5->tableIdx])->count; i2++) {
+    for (i2 = 0; i2 < (*pe = &mv5->speedTable[mv5->speedClass])->count; i2++) {
         if ((float)__fabs((*pe)->pts[i2].key - (*pe)->maxProgress) < 1.0f) {
-            *best = mv5->table[mv5->tableIdx].pts[i2].speed;
+            *best = mv5->speedTable[mv5->speedClass].pts[i2].speed;
             break;
         }
     }
@@ -2593,15 +2565,15 @@ void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
     int mode;
     int st;
 
-    mtx = self->movement->mtx98;
+    mtx = self->movement->previous[0];
     if (GetCourseScene3D() != 0 && CObj_GetViewMatrix_Cached(GetCourseScene3D()) != 0) {
         float *vm;
-        KartMovementTickView *mv2;
+        KartMovement *mv2;
         int i;
 
         vm = CObj_GetViewMatrix_Cached(GetCourseScene3D());
         mv2 = self->movement;
-        TickVecSet(s.vel, mv2->velX, mv2->velY, mv2->velZ);
+        TickVecSet(s.vel, mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
         for (i = 0; i < 16; i++) {
             s.m[i] = 0.0f;
         }
@@ -2700,13 +2672,13 @@ void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
     TornadoEffect_SetModelMatrix(self->effectObj, mtx);
     TornadoEffect_SetSteer(self->effectObj, self->spd9C);
     {
-        KartMovementTickView *mv3;
+        KartMovement *mv3;
 
         mv3 = self->movement;
-        s.col2c4 = mv3->col2c4;
-        s.col2c8 = mv3->col2c8;
+        s.col2c4 = mv3->terrainL;
+        s.col2c8 = mv3->terrainR;
         if (mv3->jumping == 0 && mv3->airborne == 0) {
-            KartMovementTickView *mv4;
+            KartMovement *mv4;
 
             if (ItemStateGuard_IsActive(self->stateBlock->guard) == 0) {
                 TornadoEffect_SetTerrainTypes(self->effectObj, s.col2c4, s.col2c8);
@@ -2759,7 +2731,7 @@ void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
         }
     }
     {
-        KartMovementTickView *mv5;
+        KartMovement *mv5;
 
         gate = self->gateA8;
         drift = self->driftTimer10C;
@@ -2767,13 +2739,13 @@ void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
         if (gate == 1) {
             if (mv5->airborne == 1 && self->airTimerB8 > 0.06666667f) {
                 drift *= 1.1f;
-                vol = Saturate_Double(drift * (mv5->speed / mv5->table[mv5->tableIdx].maxProgress),
+                vol = Saturate_Double(drift * (mv5->progress / mv5->speedTable[mv5->speedClass].maxProgress),
                                       0.0f, drift);
-            } else if (mv5->byte20 == 1) {
+            } else if (mv5->capped == 1) {
                 SpeedTable *e;
 
                 TickFindSpeed(mv5, &best, &e);
-                if (mv5->capFlag22 == 1) {
+                if (mv5->clamp == 1) {
                     if (best >= 55.555557f) {
                         best = 55.555557f;
                     }
@@ -2781,11 +2753,11 @@ void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
                 vol = Saturate_Double(drift * (KartMovement_CalcSpeedWithCoinBonus(self->movement, 0) / (3.6f * best)),
                                       0.0f, drift);
             } else {
-                float rr2 = mv5->speed / mv5->table[mv5->tableIdx].maxProgress - 0.1f;
+                float rr2 = mv5->progress / mv5->speedTable[mv5->speedClass].maxProgress - 0.1f;
                 vol = Saturate_Double(rr2 * drift, 0.0f, drift);
             }
         } else {
-            float rr = mv5->speed / mv5->table[mv5->tableIdx].maxProgress;
+            float rr = mv5->progress / mv5->speedTable[mv5->speedClass].maxProgress;
             vol = Saturate_Double(rr * drift, 0.0f, drift);
         }
         SoundCtrl_SetVolume(self->soundCtrl, vol);
@@ -2819,30 +2791,6 @@ void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
 #undef VF
 
 /* --- views for KartItem_PerFrameStep (0x8004C320) --- */
-typedef struct PfsMovementView {
-    char pad_0x0[0x58];
-    float mtx[16];              /* 0x58: transform matrix */
-    float mtx98[16];            /* 0x98: render-source matrix */
-    char pad_0xd8[0xa4];
-    float velX;                 /* 0x17c */
-    float velY;                 /* 0x180 */
-    float velZ;                 /* 0x184 */
-    char pad_0x188[0x50];
-    float spin1d8;              /* 0x1d8 */
-    char pad_0x1dc[0xc];
-    float driveWheelSpin;             /* 0x1e8 */
-    char pad_0x1ec[0x58];
-    unsigned char gate244;      /* 0x244 */
-    char pad_0x245[0x79];
-    unsigned char gate2be;      /* 0x2be */
-    char pad_0x2bf[0x5];
-    unsigned int mode2c4;       /* 0x2c4 */
-    unsigned int mode2c8;       /* 0x2c8 */
-    char pad_0x2cc[0x4];
-    unsigned char flag2d0;      /* 0x2d0 */
-    char pad_0x2d1[0x2b];
-    unsigned char flag2fc;      /* 0x2fc */
-} PfsMovementView;
 
 typedef struct PfsKartView {
     char pad_0x0[0x10];
@@ -2851,7 +2799,7 @@ typedef struct PfsKartView {
     unsigned char strPcbGate20; /* 0x20 */
     char pad_0x21[0x3];
     void *soundCtrl;            /* 0x24 */
-    PfsMovementView *movement;  /* 0x28 */
+    KartMovement *movement;  /* 0x28 */
     KartDriverBusView *ownerDriver; /* 0x2c */
     char pad_0x30[0x4];
     void *effectObj;            /* 0x34 */
@@ -2936,13 +2884,13 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
     float fwdSpeed;
 
     v_scaled = *(Vec3 *)KartItem_PerFrameStep_rodata_802ED9F4;
-    v_scaled.x = 0.016666668f * self->movement->velX;
-    v_scaled.y = 0.016666668f * self->movement->velY;
-    v_scaled.z = 0.016666668f * self->movement->velZ;
+    v_scaled.x = 0.016666668f * self->movement->velocity.x;
+    v_scaled.y = 0.016666668f * self->movement->velocity.y;
+    v_scaled.z = 0.016666668f * self->movement->velocity.z;
     KartItem_SetVelocity(self->ownerDriver, &v_scaled);
 
     {
-        PfsMovementView *mv = self->movement;
+        KartMovement *mv = self->movement;
         unsigned char mode;
         /* The previous matrix is its own local, written through a pointer
          * local: its stores then have an object alias and the sixteen loads
@@ -2955,7 +2903,7 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
         float *mp = mtxPrev;
         int ci;
         for (ci = 0; ci < 16; ci++) {
-            mp[ci] = mv->mtx[ci];
+            mp[ci] = mv->orientation[0][ci];
         }
         if (mode == 1) {
             KartMovement_PhysicsStep(mv, self->spd0, self->spd1, self->spd2, self->gateA8);
@@ -2963,12 +2911,12 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
             KartMovement_SyncPrevMatrices(mv);
         }
     }
-    fwdSpeed = mtxPrev[4] * self->movement->mtx[4] + mtxPrev[5] * self->movement->mtx[5] + mtxPrev[6] * self->movement->mtx[6];
+    fwdSpeed = mtxPrev[4] * self->movement->orientation[1][0] + mtxPrev[5] * self->movement->orientation[1][1] + mtxPrev[6] * self->movement->orientation[1][2];
     if (self->slowTimerF8 > 0) {
         self->slowTimerF8--;
     }
-    *pmA = self->movement->mode2c4;
-    *pmB = self->movement->mode2c8;
+    *pmA = self->movement->terrainL;
+    *pmB = self->movement->terrainR;
     if (KartMovement_CalcSpeedWithCoinBonus(self->movement, 0) > 0.0f) {
         if (fwdSpeed < 0.999f || *pmA == 4 || *pmB == 4) {
             if (self->slowTimerF8 <= 0) {
@@ -2981,12 +2929,12 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
             }
         }
     }
-    if (self->movement->gate2be == 1) {
+    if (self->movement->landed == 1) {
         if (self->boostArmedB0 == 1) {
             SoundObj_PlaySE_Direct(self->soundCtrl, 0x57);
             self->perfectGateB1 = 1;
             self->timerB4 = 0.0f;
-            self->movement->flag2fc = 1;
+            self->movement->jumpBoost = 1;
             KartAudioChannel_SetMode(self->soundCtrl, 1);
             TornadoEffect_SetFullTireStrength(self->effectObj, 1);
             TornadoEffect_SetTargetLean(self->effectObj, (self->spd0 < 0.0f) ? 7.0f : -7.0f);
@@ -2995,7 +2943,7 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
         }
         self->boostArmedB0 = 0;
     }
-    if (self->movement->gate244 == 1) {
+    if (self->movement->hit == 1) {
         if (self->timerC0 <= 0) {
             if ((self->ownerDriver->itemBus->flags & 0x30000000ULL) == 0) {
                 CarObject_GetWallPoint(&v304, (CarObjAux304View *)self->movement);
@@ -3014,8 +2962,8 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
                 }
                 self->perfectGateB1 = 0;
                 self->timerB4 = 0.0f;
-                self->movement->flag2d0 = 0;
-                self->movement->flag2fc = 0;
+                self->movement->unk2D0 = 0;
+                self->movement->jumpBoost = 0;
                 TornadoEffect_SetFullTireStrength(self->effectObj, 0);
                 TornadoEffect_SetTargetLean(self->effectObj, 0.0f);
                 ItemEffectBus_ClearMask(self->ownerDriver->itemBus, 0x40ULL);
@@ -3089,12 +3037,12 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
         flag = 0;
         self->timerB4 += 0.016666668f;
         {
-            PfsMovementView *mv2 = self->movement;
-            PfsVecSet(&v_vb, mv2->mtx[8], mv2->mtx[9], mv2->mtx[10]);
-            if (mv2->spin1d8 >= 0.2f) {
+            KartMovement *mv2 = self->movement;
+            PfsVecSet(&v_vb, mv2->orientation[2][0], mv2->orientation[2][1], mv2->orientation[2][2]);
+            if (mv2->response >= 0.2f) {
                 flag = 1;
             } else {
-                PfsVecSet(&v_na, mv2->velX, mv2->velY, mv2->velZ);
+                PfsVecSet(&v_na, mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
                 v_na.y = 0.0f;
                 PfsVecNormalize(&v_na);
                 /* fakematch (hand): v_vb read through a float pointer, so the
@@ -3129,8 +3077,8 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
             }
             self->perfectGateB1 = 0;
             self->timerB4 = 0.0f;
-            self->movement->flag2d0 = 0;
-            self->movement->flag2fc = 0;
+            self->movement->unk2D0 = 0;
+            self->movement->jumpBoost = 0;
             TornadoEffect_SetFullTireStrength(self->effectObj, 0);
             TornadoEffect_SetTargetLean(self->effectObj, 0.0f);
             ItemEffectBus_ClearMask(self->ownerDriver->itemBus, 0x40ULL);
@@ -3175,15 +3123,15 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
         float px;
         float py;
         float pz;
-        pz = self->movement->mtx[14];
-        py = self->movement->mtx[13];
-        px = self->movement->mtx[12];
+        pz = self->movement->orientation[3][2];
+        py = self->movement->orientation[3][1];
+        px = self->movement->orientation[3][0];
         self->velSnapX = px;
         self->velSnapY = py;
         self->velSnapZ = pz;
     }
     TornadoEffect_SetSpinAngle(self->effectObj, self->movement->driveWheelSpin);
-    TornadoEffect_ComposeRenderMatrix(self->effectObj, self->movement->mtx98, mtxC);
+    TornadoEffect_ComposeRenderMatrix(self->effectObj, self->movement->previous[0], mtxC);
     Mtx4x4_TransposeTo4x3(mtxC, self->xfrm60);
     drv = self->ownerDriver;
     KartDriver_SetWheel0TranslateY(drv, -KartMovement_GetWheelDrop(self->movement, 0));
