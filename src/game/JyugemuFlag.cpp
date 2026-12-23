@@ -19,9 +19,6 @@ void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 #include "game/clNormal3D.h"
 static inline JointTransform *Transform(HSD_JObj *j) { return (JointTransform *)&j->rotate; }
 #include "game/JObjInline.h"
-static inline void Dirty(HSD_JObj *j) {
-    if (j && !HSD_JObjMtxIsDirty(j)) HSD_JObjSetMtxDirtySub(j);
-}
 JyugemuFlag::JyugemuFlag(clCamera *scene_) {
     clNormal3D *n;
 

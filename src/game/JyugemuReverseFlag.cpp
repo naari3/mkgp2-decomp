@@ -33,9 +33,6 @@ void clNormal3D_SetAnimLoop(clNormal3D *n, float a, int mode, float b, float c, 
 #include "game/types/JointTransform.h"
 static inline JointTransform *Transform(HSD_JObj *j) { return (JointTransform *)&j->rotate; }
 #include "game/JObjInline.h"
-static inline void Dirty(HSD_JObj *j) {
-    if (j && !HSD_JObjMtxIsDirty(j)) HSD_JObjSetMtxDirtySub(j);
-}
 /* Add the animated vertical displacement to the kart-relative height. */
 static inline float FlagHeight(float y, float bob) { return y + bob; }
 
