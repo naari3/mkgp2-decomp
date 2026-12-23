@@ -162,8 +162,7 @@ extern "C" void VfxSlotMgr_Shutdown() {
 }
 
 /* The effect camera and the per-frame slot update. MgrVec is the C++ vector
- * the original copies by value; MgrSlot is the view of a pool entry this part
- * of the file was written against. */
+ * the original copies by value. */
 struct MgrVec {
     float x,y,z;
     MgrVec() {}
@@ -177,11 +176,6 @@ struct MgrVec {
 };
 struct EulerAngles { float x,y,z; };
 struct Camera { Matrix view,inverse; MgrVec position,target; };
-struct MgrSlot {
-    signed char active; char pad1[3]; void (*tick)(MgrSlot*);
-    char pad8[0x84]; MgrVec position; char pad98[0x18]; float scale;
-    char padB4[4]; MgrVec renderPosition; float renderScale; char padC8[0x104];
-};
 extern "C" {
 void Vec3_Subtract_DestFirst(MgrVec*,const MgrVec*,const MgrVec*);
 void Vec3_ToYawPitch(const MgrVec*,float*,float*);
@@ -220,14 +214,14 @@ static inline void SetCamera(const MgrVec* position,const MgrVec* target) {
     CameraInputs inputs(position,target);
     BuildCamera(inputs.position,inputs.target);
 }
-static inline void UpdateSlots(MgrSlot *slot) {
+static inline void UpdateSlots(DrawEffect *slot) {
     int i=0;
     do {
         if(slot->active) {
-            if(slot->tick) slot->tick(slot);
-            Vec3_Copy((Vec *)&slot->renderPosition,(const Vec *)&slot->position);
-            slot->renderScale=20.0f*slot->scale;
-            if(slot->renderScale<0.0f) slot->renderScale=1.0f;
+            if(slot->callback) ((void (*)(DrawEffect *))slot->callback)(slot);
+            Vec3_Copy(&slot->cullCenter,&slot->pos);
+            slot->cullRadius=20.0f*slot->scale;
+            if(slot->cullRadius<0.0f) slot->cullRadius=1.0f;
         }
         ++i;
         ++slot;
@@ -236,7 +230,7 @@ static inline void UpdateSlots(MgrSlot *slot) {
 extern "C" void VfxSlotMgr_Update(const MgrVec *position,const MgrVec *target) {
     ScopedTimer timer(25);
     SetCamera(position,target);
-    UpdateSlots((MgrSlot *)g_drawEffectSlots);
+    UpdateSlots(g_drawEffectSlots);
 }
 
 /* Pool start-up: every slot free, a new model manager. */

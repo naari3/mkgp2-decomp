@@ -5342,6 +5342,38 @@ opposite `-inline auto` / `noauto` setting and compares. Result on 12-23:
 - Plain automatic inlining without `deferred` gives identical functions in
   clFlowRoulette, clMnPopup and clCTaskManager, but the functions then come
   out in source order (the reverse of the target), so main.dol differs.
+- Without `deferred`, automatic inlining only expands a function that is
+  already defined when its caller is compiled. So a unit whose kept callees
+  all lie AFTER their callers in the target can be built with plain auto and
+  its functions in target order instead of `deferred,noauto` (lane 1,
+  12-23): SceneRoleRender (the constructor after clRsContinue00_Create) and
+  StrPcbDevice (game/Clamp.h included at the end, after a prototype; its
+  ASSUMED compiled-out assertion is still needed, because InputTick comes
+  before OutputTick). Tried and not taken: RacePopups (the weak
+  ~PopupRoot / ~clIntCounter are then generated and kept, the Finish
+  functions move), cLNormal3DWrap (the class-name strings and the template
+  destructor's place change), WarpZoneVector_Insert (the destructor is
+  generated first). It cannot help when a kept callee lies before its
+  caller (ISESlot, Tachometer, AnimState, clCTaskManager, most of
+  csSceneCoinMilage): in target order it is defined first and gets
+  expanded.
+- For the units that lane 1's form above cannot explain (a kept callee
+  lies before its caller), both settings look real (12-23):
+  - BootDispatcher cannot be built without automatic inlining. With
+    `inline` on Frame_Begin and the four others and `-inline noauto`, the
+    main loop is identical but the five out-of-line copies are not emitted
+    (nothing in the unit refers to them), and other units call them.
+  - The other way, a small function defined before its caller cannot stay
+    out of line under automatic inlining: CInline_CanExpand only asks for an
+    ordinary function or a non-virtual call, and a toy test shows that even
+    a virtual function called on an object is expanded.
+  - Units of both kinds alternate through the whole address range (ISESlot
+    needs noauto; BootDispatcher before it and Backup, CreditMgr after it
+    need auto), so it is not one setting per library either. Per-file
+    settings or pragmas in the original are the simplest reading for
+    ShadowTree, BBox, Sci2Card, clFlowNamcam, clFlowRoulette, clMnPopup and
+    KartMovement (all callees before their callers). Spend time on such a
+    unit only when a function sits at 29 to 31 statements.
 - Ten units carried a noauto setting they did not need; it was removed
   (ReverseChallenge, clCSSceneCardBrowse, resultscene_nm1, clCSScenePlayDemo,
   clFlow, clFlowEntry, clFlowCard, clMnCardT01, clFlowEntryBT,
@@ -6139,3 +6171,21 @@ copies with guessed names. Method that kept every step byte-identical:
   the code although the type already matches. Item.c `ItemObject_p14` reads
   0xC8 unsigned (ItemObject::state is signed). DrawEffectKartFx `KartFxKart`
   types 0x304 as KartState where KartDriver has itemBus.
+- clCarObject (12-23): the class lives in types/clCarObject.h; car.cpp
+  includes it where the definition was, and defines the inline autoRunMode
+  after it (g_gameMode has different types in the units that include the
+  header). types/CarObject.h stays a second definition with the same names
+  and offsets, because C code cannot see a class with bases and AIOwn
+  members, and PlayerCar/RIPlayerCar/BLPlayerCar derive from it so as not to
+  emit a vtable in their units. Units that include clCarObject.h renumber
+  their `@N` (TaMode_FrameUpdate): snapshot/apply with at_label_remap.py.
+- clCarObject's table (__vt__11clCarObject): RTTI, 0, Respond (+0x08), the
+  destructor (+0x0C), then the clHitReaction table (+0x10..+0x30, the
+  `this -= 12` thunks), then the overriders the class appends: +0x34
+  ApplyIncomingItem, +0x38 PlayHitSE, +0x3C Collide (KartItem_OnKartHit),
+  +0x40 CancelItem, +0x44 GrantItem. So the old views' "+0x34 applyEffect"
+  and "+0x3C onKartCollide" were ApplyIncomingItem and Collide called through
+  clCarObject; KartItem_OnKartHit and the collision sweep now do that. The
+  stack `OnHitEvent` it passes is an ItemObject-shaped event (kind at 0x08,
+  position at 0xA0). Still a view: `KartItemObj`, the destructor written in
+  C with its own owner wrappers (for the extab).

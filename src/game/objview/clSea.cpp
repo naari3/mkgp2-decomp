@@ -18,23 +18,19 @@
 
 struct HSD_JObj;
 
-/* A display object's vertex attribute list (HSD_VtxDescList). */
 #include "game/types/VtxDesc.h"
-struct VtxHandle {
-    char pad[8];
-    VtxDesc *attrs;
-};
-#include "game/types/DObj.h"
+#include "game/types/HSD_DObj.h"
+#include "game/types/HSD_PObj.h"
 
 extern "C" {
-DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
+HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 void *HSD_MemAlloc(unsigned int size);
 void HSD_Free(void *p);
 void *memcpy(void *dst, const void *src, unsigned int n);
-int DList_CountVertices(VtxHandle *h);
-unsigned char DList_GetIndices(VtxHandle *h, int attr, void *out, int count);
-unsigned char DList_SetSequentialIndices(VtxHandle *h, int attr);
-void DList_SetIndices(VtxHandle *h, int attr, void *indices, int count);
+int DList_CountVertices(HSD_PObj *h);
+unsigned char DList_GetIndices(HSD_PObj *h, int attr, void *out, int count);
+unsigned char DList_SetSequentialIndices(HSD_PObj *h, int attr);
+void DList_SetIndices(HSD_PObj *h, int attr, void *indices, int count);
 void *HSD_MObjGetTObj(void *mobj);
 void DCFlushRange(void *p, unsigned int n);
 void Object_RenderJObjTree(clNormal3D *model, int mask);
@@ -51,8 +47,8 @@ struct WaveTex {
     float scaleU, scaleV;
     float ampU, ampV;
     float freqU, freqV;
-    DObj *node;
-    VtxHandle *handle;
+    HSD_DObj *node;
+    HSD_PObj *handle;
     VtxDesc *copy, *original;
     int attrIndex, count;
     unsigned short *indices;
@@ -63,7 +59,7 @@ struct WaveTex {
     ~WaveTex() {
         if (handle != 0) {
             DList_SetIndices(handle, 13, indices, count);
-            handle->attrs = original;
+            handle->verts = original;
         }
         if (copy != 0) HSD_Free(copy);
         if (indices != 0) HSD_Free(indices);
@@ -121,9 +117,9 @@ WaveTex::WaveTex(HSD_JObj *joint) {
     int i, bytes, attr;
     Reset();
     node = HSD_JObjGetDObj(joint);
-    handle = node ? (VtxHandle *)node->pobj : 0;
+    handle = node ? (HSD_PObj *)node->pobj : 0;
     if (!handle) goto fail;
-    original = handle->attrs;
+    original = handle->verts;
     for (i = 0; (attr = original[i].attr) != 255; i++) {
         VtxDesc *a = &original[i];
         if (attr == 13) {
@@ -146,7 +142,7 @@ WaveTex::WaveTex(HSD_JObj *joint) {
     if (!output) goto fail;
     if (!DList_GetIndices(handle, 13, indices, count)) goto fail;
     if (!DList_SetSequentialIndices(handle, 13)) goto fail;
-    handle->attrs = copy;
+    handle->verts = copy;
     copy[attrIndex].array = (float *)output;
     return;
 fail:

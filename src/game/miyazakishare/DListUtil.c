@@ -793,19 +793,10 @@ static inline void ExtendBounds__DList_Bounds(BoundsVec *lo, BoundsVec *hi, Boun
         if (v->z>hi->z) hi->z=v->z;
     }
 }
-/* The tree links, which the partial sysdolphin header leaves out. */
-typedef struct JObjLinks {
-    char pad[8];
-    struct JObjLinks *next, *parent, *child;
-} JObjLinks;
-typedef struct DObjLinks {
-    void *parent;
-    struct DObjLinks *next;
-} DObjLinks;
-static inline JObjLinks *GetChild__DList_Bounds(JObjLinks *p) { return p == 0 ? 0 : p->child; }
-static inline JObjLinks *GetNext__DList_Bounds(JObjLinks *p) { return p == 0 ? 0 : p->next; }
-static inline JObjLinks *GetParent__DList_Bounds(JObjLinks *p) { return p == 0 ? 0 : p->parent; }
-static inline DObjLinks *DNext__DList_Bounds(DObjLinks *p) { return p ? p->next : 0; }
+static inline HSD_JObj *GetChild__DList_Bounds(HSD_JObj *p) { return p == 0 ? 0 : p->child; }
+static inline HSD_JObj *GetNext__DList_Bounds(HSD_JObj *p) { return p == 0 ? 0 : p->next; }
+static inline HSD_JObj *GetParent__DList_Bounds(HSD_JObj *p) { return p == 0 ? 0 : p->parent; }
+static inline HSD_DObj *DNext__DList_Bounds(HSD_DObj *p) { return p ? p->next : 0; }
 static inline unsigned char ReadQuadPosition__DList_WorldQuads(unsigned char *p, Vec *out, DListVtxEntry *entries) {
     int i;
     for (i = 0; i < 22; ++i) {
@@ -904,7 +895,7 @@ int DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, BoundsVec *out, float *radi
 
 int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, BoundsVec *lo, BoundsVec *hi);
 
-int JObjTree_GetBounds(JObjLinks *root, BoundsVec *min, BoundsVec *max);
+int JObjTree_GetBounds(HSD_JObj *root, BoundsVec *min, BoundsVec *max);
 
 int DList_GetPObjWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuad *out);
 
@@ -1329,19 +1320,19 @@ int DList_GetPObjWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuad *out) {
 
 #pragma push
 #pragma use_lmw_stmw on
-int JObjTree_GetBounds(JObjLinks *root, BoundsVec *min, BoundsVec *max) {
-    JObjLinks *jobj;
-    DObjLinks *dobj;
+int JObjTree_GetBounds(HSD_JObj *root, BoundsVec *min, BoundsVec *max) {
+    HSD_JObj *jobj;
+    HSD_DObj *dobj;
     int depth;
-    JObjLinks *next;
+    HSD_JObj *next;
     if (!root) return 0;
     jobj = root;
     depth = 0;
     while (jobj) {
-        if (!(HSD_JObjGetFlags((HSD_JObj *)jobj) & 0x10)) {
-            for (dobj=(DObjLinks *)HSD_JObjGetDObj((HSD_JObj *)jobj); dobj; dobj=DNext__DList_Bounds(dobj))
-                DObj_ExtendBounds((HSD_JObj *)jobj,(HSD_DObj *)dobj,min,max);
-            if (!(HSD_JObjGetFlags((HSD_JObj *)jobj) & 0x1000)) {
+        if (!(HSD_JObjGetFlags(jobj) & 0x10)) {
+            for (dobj=HSD_JObjGetDObj(jobj); dobj; dobj=DNext__DList_Bounds(dobj))
+                DObj_ExtendBounds(jobj,dobj,min,max);
+            if (!(HSD_JObjGetFlags(jobj) & 0x1000)) {
                 next=GetChild__DList_Bounds(jobj);
                 if (next) { ++depth; goto advance; }
             }

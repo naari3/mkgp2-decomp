@@ -9,7 +9,8 @@ C_REGION_END
 #pragma cplusplus on
 #include "game/SceneFog.h"
 
-#include "game/types/SceneCamera.h"
+#include "game/types/clCamera.h"
+#include "game/types/clGameTimeAttack.h"
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 #include "game/clGameMain.h"
@@ -17,19 +18,6 @@ C_REGION_END
 struct ISESlotOwner {
     unsigned char pad00[0x18];
     unsigned char *iseState; /* 0x18 */
-};
-
-struct BtScene {
-    void *vtable;
-    void *object;          /* 0x04 */
-    void *jyugemuFlag;     /* 0x08 */
-    void *jyugemuReverse;  /* 0x0C */
-    void *lapBanner;       /* 0x10 */
-    void *environment;     /* 0x14 */
-    void *pad18;
-    SceneCamera *camera;   /* 0x1C */
-    void *pad20[3];
-    void *hud;             /* 0x2C */
 };
 
 extern "C" {
@@ -43,10 +31,10 @@ extern void *g_screenEffect;
 
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
-void CObj_DebugVizPathFlush(SceneCamera *cam);
+void CObj_DebugVizPathFlush(clCamera *cam);
 #include "game/clGame.h"
 #include "game/auto_ONKARTHIT_block.h"
-void clCamera_DebugDraw(SceneCamera *cam);
+void clCamera_DebugDraw(clCamera *cam);
 #include "game/LakituStart.h"
 #include "game/JyugemuFlag.h"
 void Jyugemu_ReverseFlag_Render(void *p);
@@ -87,15 +75,15 @@ static inline void *Transition(void)
     return g_screenEffect;
 }
 
-extern "C" void BtMode_RenderFrame(BtScene *self)
+extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
 {
     int i;
 
     if (g_taFirstFrameDone == 1) {
-        if (self->camera->Begin() == 1) {
+        if (self->scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(DrawMan());
             TransparentDraw_SortAndDispatch();
-            CObj_DebugVizPathFlush(self->camera);
+            CObj_DebugVizPathFlush(self->scene);
             SceneFog_Apply();
             if (g_cupId == 0) {
                 IsTimerModeEnabled();
@@ -110,8 +98,8 @@ extern "C" void BtMode_RenderFrame(BtScene *self)
                 }
                 KartItem_RenderPipelinedWithEffects(g_taGhostCar, 0);
             }
-            clCamera_DebugDraw(self->camera);
-            Object_RenderJObjIfWithinRange(self->object);
+            clCamera_DebugDraw(self->scene);
+            Object_RenderJObjIfWithinRange(self->lakitu);
             Jyugemu_Flag_Render(self->jyugemuFlag);
             Jyugemu_ReverseFlag_Render(self->jyugemuReverse);
             LapBannerScene_RenderIfActive(self->lapBanner);
@@ -142,7 +130,7 @@ extern "C" void BtMode_RenderFrame(BtScene *self)
             TransitionEffect_RenderPass(Transition(), 2);
             TransitionEffect_RenderPass(Transition(), 4);
             TransitionEffect_RenderPass(Transition(), 6);
-            self->camera->End();
+            self->scene->Render();
         }
         HudManager_DrawAll(self->hud);
         HSD_StateInvalidate(0x7F);

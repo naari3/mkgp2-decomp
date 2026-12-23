@@ -51,7 +51,6 @@
 
 
 
-#include "game/types/SceneCamera.h"
 #include "game/types/Vec.h"
 #include "game/types/reg_args.h"
 #include "game/singleton.h"
