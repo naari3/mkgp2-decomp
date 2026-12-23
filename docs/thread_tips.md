@@ -6341,7 +6341,13 @@ Other holders checked the same day (each was a struct with `T *p` and
   (0x80053D80), which is defined just before it and calls it after
   `owners->damp.get()`. The other four TryArm functions use `get()` too and
   stay in place. Left as it is.
-- Not tried yet: clFlowCard's Own and OwnX, OwnPtr, PrintOwn (no
+- clFlowCard's Own and OwnX (flowcard/own.hpp): as std::auto_ptr the unit
+  compiles and the four destructors stay together, but `-sym on` puts them
+  in front of ~KeyBoard and ~KeyboardGroups (0x801C1CE0) where the target
+  has them behind (0x801C1D40..). `<memory>` is included at line 17 and
+  own.hpp at line 51, both before KeyBoard.h (line 672), so the order of
+  the header sections is not the order of inclusion. Left as it is.
+- Not tried yet: OwnPtr, PrintOwn (no
   constructor, so not auto_ptr as written), and the ones without `throw()`
   (ImageOwner, TransitionOwner, DetailHolder).
 - A header change needs `rm -rf build/GNLJ82/src` before judging: a stale
