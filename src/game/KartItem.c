@@ -2772,7 +2772,7 @@ self->sway=1.0f; self->swayPhase=0.0f;
 if (g_raceCamera) {
 self->shadow=new clNormal3D((const char *)(*(const char * (*)[])&mario_shadow_dat)[characterId],0);
 void *camera=g_raceCamera;
-SceneRender_CmdB_8aa20(camera,Archive_GetRootJObj(self->shadow));
+clShadow_AddObject(camera,Archive_GetRootJObj(self->shadow));
 } else self->shadow=0;
 self->accessory=0; self->fAllDisp=0; self->mslDisp=0;
 self->tireFX=new TireFX(characterId,mode,self->wheel[0],self->wheel[1],self->wheel[2],self->wheel[3]);
@@ -2910,7 +2910,7 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,float
         if (mode==2 || mode==3) self->shadow=new clNormal3D((const char *)shadowFar[characterId],0);
         else self->shadow=new clNormal3D((const char *)shadowNear[characterId],0);
         void *camera=g_raceCamera;
-        SceneRender_CmdB_8aa20(camera,Archive_GetRootJObj(self->shadow));
+        clShadow_AddObject(camera,Archive_GetRootJObj(self->shadow));
     } else self->shadow=0;
     self->accessory=new clNormal3D((const char *)lbl_802EAD0C,0);
     if (self->accessory) {
@@ -2959,7 +2959,7 @@ HSD_JObj *Archive_GetRootJObj(void *obj);
 void ISESlot_Dtor(void *slot, int flags);
 #include "game/MemoryManager_Alloc.h"
 void Object_DtorWithGXSync(void *obj, int flags);
-void SceneRender_CmdA_8a9e8(void *camera, void *jobj);
+void clShadow_DeleteObject(void *shadow, void *jobj);
 void ItemEffectBus_Dtor(void *obj, int flags);
 
 extern void *g_raceCamera;
@@ -2969,7 +2969,7 @@ static inline void KartDriver_DetachModel(KartDriver *self)
 {
     void *camera = g_raceCamera;
     if (camera != 0 && self->shadow != 0) {
-        SceneRender_CmdA_8a9e8(camera, Archive_GetRootJObj(self->shadow));
+        clShadow_DeleteObject(camera, Archive_GetRootJObj(self->shadow));
     }
 }
 

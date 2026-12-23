@@ -78,6 +78,8 @@ KartItem_SetRaceTime	KartItem_SetPlayerName
 KartItem_SetField358	KartItem_SetRankIcon
 ShadowBillboard_SetField0xA4	ShadowBillboard_SetHeightOffset
 ShadowBillboard_SetVec3At0x70	ShadowBillboard_SetFixedPosition
+SceneRender_CmdA_8a9e8	clShadow_DeleteObject
+SceneRender_CmdB_8aa20	clShadow_AddObject
 ```
 
 Members renamed along with them (struct fields, so they matter to a patch only
@@ -108,6 +110,7 @@ if it spells them):
 - WeatherSystem: flag10/fade14 -> loopA8On/loopA8Fade, flag18/fade1c ->
   loopCAOn/loopCAFade, fade24 -> loopBFFade (the looping SEs it fades and
   ducks the BGM under).
+- clCGameMR: m1C -> goalCamera, m3C -> suikaBall.
 
 ## Kept as they are (12-23)
 
