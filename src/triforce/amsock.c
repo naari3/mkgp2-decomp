@@ -97,11 +97,11 @@ s32 NetSys_Request106(void) {
     return NetReply(id);
 }
 
-u8 NetSock_SocketRequest(s32 mask, u32 a0, u32 a1, u32 a2);
+u8 NetSock_SocketRequest(s32 mask, u32 domain, u32 type, u32 protocol);
 
-s32 NetSock_Socket(u32 a0, u32 a1, u32 a2) {
+s32 NetSock_Socket(u32 domain, u32 type, u32 protocol) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = NetSock_SocketRequest(8, a0, a1, a2);
+    u8 id = NetSock_SocketRequest(8, domain, type, protocol);
 
     if (id == 0) {
         return -2;
@@ -132,7 +132,7 @@ s32 NetSock_PollReply(u8 id) {
     return ret;
 }
 
-u8 NetSock_SocketRequest(s32 mask, u32 a0, u32 a1, u32 a2) {
+u8 NetSock_SocketRequest(s32 mask, u32 domain, u32 type, u32 protocol) {
     u8 dev;
     u8 id;
     NetPacket* p;
@@ -147,9 +147,9 @@ u8 NetSock_SocketRequest(s32 mask, u32 a0, u32 a1, u32 a2) {
     NetChan_SetDevice(id, dev);
     p = NetChan_GetTx(id);
     p->result = 0;
-    p->arg[0] = BSWAP32(a0);
-    p->arg[1] = BSWAP32(a1);
-    p->arg[2] = BSWAP32(a2);
+    p->arg[0] = BSWAP32(domain);
+    p->arg[1] = BSWAP32(type);
+    p->arg[2] = BSWAP32(protocol);
     p->id = id;
     p->sub = 0;
     p->flags = 0xB04;
@@ -201,7 +201,7 @@ u8 NetSock_SetTimeOutsRequest(s32 mask, u32 a0, u32 a1, u32 a2, u32 a3) {
     return id;
 }
 
-u8 NetSock_SendRequest(s32 mask, u32 a0, u32 a1, u32 a2, u32 a3) {
+u8 NetSock_SendRequest(s32 mask, u32 s, u32 buf, u32 len, u32 flags) {
     u8 dev;
     u8 id;
     NetPacket* p;
@@ -216,22 +216,22 @@ u8 NetSock_SendRequest(s32 mask, u32 a0, u32 a1, u32 a2, u32 a3) {
     NetChan_SetDevice(id, dev);
     p = NetChan_GetTx(id);
     p->result = 0;
-    p->arg[0] = BSWAP32(a0);
-    p->arg[1] = BSWAP32(a1);
-    p->arg[2] = BSWAP32(a2);
-    p->arg[3] = BSWAP32(a3);
+    p->arg[0] = BSWAP32(s);
+    p->arg[1] = BSWAP32(buf);
+    p->arg[2] = BSWAP32(len);
+    p->arg[3] = BSWAP32(flags);
     p->id = id;
-    p->sub = a0;
+    p->sub = s;
     p->flags = 0xA04;
     NetChan_Send(id);
     return id;
 }
 
-u8 NetSock_SelectRequest(s32 mask, u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);
+u8 NetSock_SelectRequest(s32 mask, u32 nfds, u32 readfds, u32 writefds, u32 exceptfds, u32 tv);
 
-s32 NetSock_Select(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
+s32 NetSock_Select(u32 nfds, u32 readfds, u32 writefds, u32 exceptfds, u32 tv) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = NetSock_SelectRequest(8, a0, a1, a2, a3, a4);
+    u8 id = NetSock_SelectRequest(8, nfds, readfds, writefds, exceptfds, tv);
 
     if (id == 0) {
         return -2;
@@ -245,7 +245,7 @@ s32 NetSock_Select(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     return NetReply(id);
 }
 
-u8 NetSock_SelectRequest(s32 mask, u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
+u8 NetSock_SelectRequest(s32 mask, u32 nfds, u32 readfds, u32 writefds, u32 exceptfds, u32 tv) {
     u8 dev;
     u8 id;
     NetPacket* p;
@@ -260,11 +260,11 @@ u8 NetSock_SelectRequest(s32 mask, u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     NetChan_SetDevice(id, dev);
     p = NetChan_GetTx(id);
     p->result = 0;
-    p->arg[0] = BSWAP32(a0);
-    p->arg[1] = BSWAP32(a1);
-    p->arg[2] = BSWAP32(a2);
-    p->arg[3] = BSWAP32(a3);
-    p->arg[4] = BSWAP32(a4);
+    p->arg[0] = BSWAP32(nfds);
+    p->arg[1] = BSWAP32(readfds);
+    p->arg[2] = BSWAP32(writefds);
+    p->arg[3] = BSWAP32(exceptfds);
+    p->arg[4] = BSWAP32(tv);
     p->id = id;
     p->sub = 0;
     p->flags = 0xC04;
@@ -272,7 +272,7 @@ u8 NetSock_SelectRequest(s32 mask, u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     return id;
 }
 
-u8 NetSock_RecvRequest(s32 mask, u32 a0, u32 a1, u32 a2, u32 a3) {
+u8 NetSock_RecvRequest(s32 mask, u32 s, u32 buf, u32 len, u32 flags) {
     u8 dev;
     u8 id;
     NetPacket* p;
@@ -287,22 +287,22 @@ u8 NetSock_RecvRequest(s32 mask, u32 a0, u32 a1, u32 a2, u32 a3) {
     NetChan_SetDevice(id, dev);
     p = NetChan_GetTx(id);
     p->result = 0;
-    p->arg[0] = BSWAP32(a0);
-    p->arg[1] = BSWAP32(a1);
-    p->arg[2] = BSWAP32(a2);
-    p->arg[3] = BSWAP32(a3);
+    p->arg[0] = BSWAP32(s);
+    p->arg[1] = BSWAP32(buf);
+    p->arg[2] = BSWAP32(len);
+    p->arg[3] = BSWAP32(flags);
     p->id = id;
-    p->sub = a0;
+    p->sub = s;
     p->flags = 0x904;
     NetChan_Send(id);
     return id;
 }
 
-u8 NetSock_ModifyMyIPaddrRequest(s32 mask, u32 a0, u32 a1, u32 a2);
+u8 NetSock_ModifyMyIPaddrRequest(s32 mask, u32 addr, u32 len, u32 netmask);
 
-s32 NetSock_ModifyMyIPaddr(u32 a0, u32 a1, u32 a2) {
+s32 NetSock_ModifyMyIPaddr(u32 addr, u32 len, u32 netmask) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = NetSock_ModifyMyIPaddrRequest(8, a0, a1, a2);
+    u8 id = NetSock_ModifyMyIPaddrRequest(8, addr, len, netmask);
 
     if (id == 0) {
         return -2;
@@ -316,7 +316,7 @@ s32 NetSock_ModifyMyIPaddr(u32 a0, u32 a1, u32 a2) {
     return NetReply(id);
 }
 
-u8 NetSock_ModifyMyIPaddrRequest(s32 mask, u32 a0, u32 a1, u32 a2) {
+u8 NetSock_ModifyMyIPaddrRequest(s32 mask, u32 addr, u32 len, u32 netmask) {
     u8 dev;
     u8 id;
     NetPacket* p;
@@ -331,9 +331,9 @@ u8 NetSock_ModifyMyIPaddrRequest(s32 mask, u32 a0, u32 a1, u32 a2) {
     NetChan_SetDevice(id, dev);
     p = NetChan_GetTx(id);
     p->result = 0;
-    p->arg[0] = BSWAP32(a0);
-    p->arg[1] = BSWAP32(a1);
-    p->arg[2] = a2;
+    p->arg[0] = BSWAP32(addr);
+    p->arg[1] = BSWAP32(len);
+    p->arg[2] = netmask;
     p->id = id;
     p->sub = 0;
     p->flags = 0x1504;
@@ -341,11 +341,11 @@ u8 NetSock_ModifyMyIPaddrRequest(s32 mask, u32 a0, u32 a1, u32 a2) {
     return id;
 }
 
-u8 NetSock_ListenRequest(s32 mask, u32 a0, u32 a1);
+u8 NetSock_ListenRequest(s32 mask, u32 s, u32 backlog);
 
-s32 NetSock_Listen(u32 a0, u32 a1) {
+s32 NetSock_Listen(u32 s, u32 backlog) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = NetSock_ListenRequest(8, a0, a1);
+    u8 id = NetSock_ListenRequest(8, s, backlog);
 
     if (id == 0) {
         return -2;
@@ -359,7 +359,7 @@ s32 NetSock_Listen(u32 a0, u32 a1) {
     return NetReply(id);
 }
 
-u8 NetSock_ListenRequest(s32 mask, u32 a0, u32 a1) {
+u8 NetSock_ListenRequest(s32 mask, u32 s, u32 backlog) {
     u8 dev;
     u8 id;
     NetPacket* p;
@@ -374,20 +374,20 @@ u8 NetSock_ListenRequest(s32 mask, u32 a0, u32 a1) {
     NetChan_SetDevice(id, dev);
     p = NetChan_GetTx(id);
     p->result = 0;
-    p->arg[0] = BSWAP32(a0);
-    p->arg[1] = BSWAP32(a1);
+    p->arg[0] = BSWAP32(s);
+    p->arg[1] = BSWAP32(backlog);
     p->id = id;
-    p->sub = a0;
+    p->sub = s;
     p->flags = 0x804;
     NetChan_Send(id);
     return id;
 }
 
-u8 NetSock_InetAddrRequest(s32 mask, u32 a0, u32 a1);
+u8 NetSock_InetAddrRequest(s32 mask, u32 str, u32 len);
 
-s32 NetSock_InetAddr(u32 a0, u32 a1) {
+s32 NetSock_InetAddr(u32 str, u32 len) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = NetSock_InetAddrRequest(8, a0, a1);
+    u8 id = NetSock_InetAddrRequest(8, str, len);
 
     if (id == 0) {
         return -2;
@@ -401,7 +401,7 @@ s32 NetSock_InetAddr(u32 a0, u32 a1) {
     return NetReplyRaw(id);
 }
 
-u8 NetSock_InetAddrRequest(s32 mask, u32 a0, u32 a1) {
+u8 NetSock_InetAddrRequest(s32 mask, u32 str, u32 len) {
     u8 dev;
     u8 id;
     NetPacket* p;
@@ -416,8 +416,8 @@ u8 NetSock_InetAddrRequest(s32 mask, u32 a0, u32 a1) {
     NetChan_SetDevice(id, dev);
     p = NetChan_GetTx(id);
     p->result = 0;
-    p->arg[0] = BSWAP32(a0);
-    p->arg[1] = BSWAP32(a1);
+    p->arg[0] = BSWAP32(str);
+    p->arg[1] = BSWAP32(len);
     p->id = id;
     p->sub = 0;
     p->flags = 0x604;
@@ -442,11 +442,11 @@ s32 NetSock_PollReplyRaw(u8 id) {
     return ret;
 }
 
-u8 NetSock_GetLastErrorRequest(s32 mask, u32 a0);
+u8 NetSock_GetLastErrorRequest(s32 mask, u32 s);
 
-s32 NetSock_GetLastError(u32 a0) {
+s32 NetSock_GetLastError(u32 s) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = NetSock_GetLastErrorRequest(8, a0);
+    u8 id = NetSock_GetLastErrorRequest(8, s);
 
     if (id == 0) {
         return -2;
@@ -460,7 +460,7 @@ s32 NetSock_GetLastError(u32 a0) {
     return NetReply(id);
 }
 
-u8 NetSock_GetLastErrorRequest(s32 mask, u32 a0) {
+u8 NetSock_GetLastErrorRequest(s32 mask, u32 s) {
     u8 dev;
     u8 id;
     NetPacket* p;
@@ -475,15 +475,15 @@ u8 NetSock_GetLastErrorRequest(s32 mask, u32 a0) {
     NetChan_SetDevice(id, dev);
     p = NetChan_GetTx(id);
     p->result = 0;
-    p->arg[0] = BSWAP32(a0);
+    p->arg[0] = BSWAP32(s);
     p->id = id;
-    p->sub = a0;
+    p->sub = s;
     p->flags = 0x1104;
     NetChan_Send(id);
     return id;
 }
 
-u8 NetSock_ConnectRequest(s32 mask, u32 a0, u32 a1, u32 a2) {
+u8 NetSock_ConnectRequest(s32 mask, u32 s, u32 addr, u32 addrlen) {
     u8 dev;
     u8 id;
     NetPacket* p;
@@ -498,21 +498,21 @@ u8 NetSock_ConnectRequest(s32 mask, u32 a0, u32 a1, u32 a2) {
     NetChan_SetDevice(id, dev);
     p = NetChan_GetTx(id);
     p->result = 0;
-    p->arg[0] = BSWAP32(a0);
-    p->arg[1] = BSWAP32(a1);
-    p->arg[2] = BSWAP32(a2);
+    p->arg[0] = BSWAP32(s);
+    p->arg[1] = BSWAP32(addr);
+    p->arg[2] = BSWAP32(addrlen);
     p->id = id;
-    p->sub = a0;
+    p->sub = s;
     p->flags = 0x404;
     NetChan_Send(id);
     return id;
 }
 
-u8 NetSock_ClosesocketRequest(s32 mask, u32 a0);
+u8 NetSock_ClosesocketRequest(s32 mask, u32 s);
 
-s32 NetSock_Closesocket(u32 a0) {
+s32 NetSock_Closesocket(u32 s) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = NetSock_ClosesocketRequest(8, a0);
+    u8 id = NetSock_ClosesocketRequest(8, s);
 
     if (id == 0) {
         return -2;
@@ -526,7 +526,7 @@ s32 NetSock_Closesocket(u32 a0) {
     return NetReply(id);
 }
 
-u8 NetSock_ClosesocketRequest(s32 mask, u32 a0) {
+u8 NetSock_ClosesocketRequest(s32 mask, u32 s) {
     u8 dev;
     u8 id;
     NetPacket* p;
@@ -541,19 +541,19 @@ u8 NetSock_ClosesocketRequest(s32 mask, u32 a0) {
     NetChan_SetDevice(id, dev);
     p = NetChan_GetTx(id);
     p->result = 0;
-    p->arg[0] = BSWAP32(a0);
+    p->arg[0] = BSWAP32(s);
     p->id = id;
-    p->sub = a0;
+    p->sub = s;
     p->flags = 0x304;
     NetChan_Send(id);
     return id;
 }
 
-u8 NetSock_BindRequest(s32 mask, u32 a0, u32 a1, u32 a2);
+u8 NetSock_BindRequest(s32 mask, u32 s, u32 addr, u32 addrlen);
 
-s32 NetSock_Bind(u32 a0, u32 a1, u32 a2) {
+s32 NetSock_Bind(u32 s, u32 addr, u32 addrlen) {
     volatile s32 timeout = Net_GetTimeout();
-    u8 id = NetSock_BindRequest(8, a0, a1, a2);
+    u8 id = NetSock_BindRequest(8, s, addr, addrlen);
 
     if (id == 0) {
         return -2;
@@ -567,7 +567,7 @@ s32 NetSock_Bind(u32 a0, u32 a1, u32 a2) {
     return NetReply(id);
 }
 
-u8 NetSock_BindRequest(s32 mask, u32 a0, u32 a1, u32 a2) {
+u8 NetSock_BindRequest(s32 mask, u32 s, u32 addr, u32 addrlen) {
     u8 dev;
     u8 id;
     NetPacket* p;
@@ -582,17 +582,17 @@ u8 NetSock_BindRequest(s32 mask, u32 a0, u32 a1, u32 a2) {
     NetChan_SetDevice(id, dev);
     p = NetChan_GetTx(id);
     p->result = 0;
-    p->arg[0] = BSWAP32(a0);
-    p->arg[1] = BSWAP32(a1);
-    p->arg[2] = BSWAP32(a2);
+    p->arg[0] = BSWAP32(s);
+    p->arg[1] = BSWAP32(addr);
+    p->arg[2] = BSWAP32(addrlen);
     p->id = id;
-    p->sub = a0;
+    p->sub = s;
     p->flags = 0x204;
     NetChan_Send(id);
     return id;
 }
 
-u8 NetSock_AcceptRequest(s32 mask, u32 a0, u32 a1, u32 a2) {
+u8 NetSock_AcceptRequest(s32 mask, u32 s, u32 addr, u32 addrlen) {
     u8 dev;
     u8 id;
     NetPacket* p;
@@ -607,11 +607,11 @@ u8 NetSock_AcceptRequest(s32 mask, u32 a0, u32 a1, u32 a2) {
     NetChan_SetDevice(id, dev);
     p = NetChan_GetTx(id);
     p->result = 0;
-    p->arg[0] = BSWAP32(a0);
-    p->arg[1] = BSWAP32(a1);
-    p->arg[2] = BSWAP32(a2);
+    p->arg[0] = BSWAP32(s);
+    p->arg[1] = BSWAP32(addr);
+    p->arg[2] = BSWAP32(addrlen);
     p->id = id;
-    p->sub = a0;
+    p->sub = s;
     p->flags = 0x104;
     NetChan_Send(id);
     return id;

@@ -590,3 +590,17 @@ Offset- or number-style names left alone, and why:
   clMnSetting: flag194 -> standalone.
 - BackupData: freeSlot4 -> freeCardRewrite (credit mode 4 is the card rewrite);
   PlayStats: renewOrSlot4 -> freeCardServices.
+
+## AM library data (12-23, lane 1)
+
+- acsocket.c: acsocket_nm7_bss_806992A0 -> g_acSockRxBounce,
+  acsocket_nm6_bss_8069D2A0 -> g_acSockTxBounce, acsocket_nm7_bss_806A12A0 ->
+  g_acSockBuf, acsocket_nm7_bss_806A14A0 -> g_acSockState (the RxBounce,
+  TxBounce, Buf, State macros of acsocket_private.h).
+- amnet.c: amnet_nm3_bss_80693940 -> g_amNetLog, amnet_nm3_bss_806D1E40 ->
+  g_amNetLogPos (the LOG() ring), lbl_806DC930 -> kAmMediaBoardIds.
+- amcoin: lbl_806DC920 -> kAmCoinFmtCredit, lbl_806DC928 ->
+  kAmCoinFmtCoinsPerCredit.
+- amsock.c: the request parameters a0..a4 have their socket names (domain,
+  type, protocol, s, buf, len, flags, addr, addrlen, backlog, nfds, readfds,
+  writefds, exceptfds, tv, str, netmask); no symbol changed.

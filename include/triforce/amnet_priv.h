@@ -109,10 +109,10 @@ void Net_AfterSendKind1(void);
 void Net_AckIrqKind1(void);
 
 extern NetTrace g_amNetTrace[8];
-extern u32 amnet_nm3_bss_80693940[0x1000];
+extern u32 g_amNetLog[0x1000];
 extern NetChan g_amNetChans[64];
 extern NetState g_amNet;
-extern u32 amnet_nm3_bss_806D1E40;
+extern u32 g_amNetLogPos;
 extern u32 g_amNetTraceSeq;
 extern void (*g_amNetIrqHandlers[5])(void);
 extern void (*g_amNetAfterSendHandlers[5])(void);
@@ -120,10 +120,10 @@ extern const u32 kNetSockCfgKind1[10];
 extern const NetHandler kAmSrvHandlers0000[12];
 extern const NetHandler kAmSrvHandlers0300[4];
 extern const NetDispatch kAmSrvDispatch[3];
-extern const u8 lbl_806DC930[3];
+extern const u8 kAmMediaBoardIds[3];
 extern const char lbl_806DC934[5];
 
-#define LOG(v) (amnet_nm3_bss_80693940[amnet_nm3_bss_806D1E40++ & 0xFFF] = (v))
+#define LOG(v) (g_amNetLog[g_amNetLogPos++ & 0xFFF] = (v))
 #define ALIGN32(p) ((void*)(((u32)(p) + 0x1F) & ~0x1F))
 #define BSWAP16(v) ((((v) & 0xFFu) << 8) | (((v) & 0xFF00u) >> 8))
 #define BSWAP32(v) ((((v) & 0xFFu) << 24) | (((v) & 0xFF00u) << 8) | (((v) & 0xFF0000u) >> 8) | ((v) >> 24))

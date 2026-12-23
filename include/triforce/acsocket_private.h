@@ -58,14 +58,14 @@ extern u8 NetSock_AcceptRequest(s32 mask, s32 a0, u32 a1, u32 a2);
 
 #define BSWAP32(v) (((v) << 24) | (((v) << 8) & 0xFF0000) | (((v) >> 8) & 0xFF00) | ((v) >> 24))
 
-extern u8 acsocket_nm7_bss_806992A0[0x4000];
-extern u8 acsocket_nm6_bss_8069D2A0[0x4000];
-extern u8 acsocket_nm7_bss_806A12A0[0x200];
-extern AcState acsocket_nm7_bss_806A14A0;
-#define RxBounce acsocket_nm7_bss_806992A0
-#define TxBounce acsocket_nm6_bss_8069D2A0
-#define Buf acsocket_nm7_bss_806A12A0
-#define State acsocket_nm7_bss_806A14A0
+extern u8 g_acSockRxBounce[0x4000];
+extern u8 g_acSockTxBounce[0x4000];
+extern u8 g_acSockBuf[0x200];
+extern AcState g_acSockState;
+#define RxBounce g_acSockRxBounce
+#define TxBounce g_acSockTxBounce
+#define Buf g_acSockBuf
+#define State g_acSockState
 
 static inline u32 SockAddr(AcSock* k, u32 off) {
     return k->bufAddr + off;

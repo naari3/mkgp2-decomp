@@ -668,10 +668,10 @@ s32 AcSock_ReadRxBuf(u32 off, u8* dst, s32 len) {
 #pragma cplusplus on
 extern "C" {
 #endif
-u8 acsocket_nm7_bss_806992A0[0x4000] ATTRIBUTE_ALIGN(32);
-u8 acsocket_nm6_bss_8069D2A0[0x4000] ATTRIBUTE_ALIGN(32);
-u8 acsocket_nm7_bss_806A12A0[0x200] ATTRIBUTE_ALIGN(32);
-AcState acsocket_nm7_bss_806A14A0;
+u8 g_acSockRxBounce[0x4000] ATTRIBUTE_ALIGN(32);
+u8 g_acSockTxBounce[0x4000] ATTRIBUTE_ALIGN(32);
+u8 g_acSockBuf[0x200] ATTRIBUTE_ALIGN(32);
+AcState g_acSockState;
 #ifdef __MWERKS__
 }
 #endif
