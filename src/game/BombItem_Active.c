@@ -13,7 +13,7 @@
 static const Vec sHeldOffset = { 0.0f, -1.0f, -2.5f };
 static const Vec sHeldRotation = { -0.5235987f, 2.8797927f, 0.0f };
 static const char sEffectJoint[] = "item_effect_joint";
-extern void Effect_TwoChild_Res8F_Update(unsigned char *self);
+#include "game/DrawEffectItemFx.h"
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int anim, float frame);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
@@ -81,7 +81,6 @@ extern void SpriteSlot_Container_Free(ItemObject *);
 extern void SpriteSlot_InitNonLoop(void *, int);
 extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
 extern void SpriteSlot_TickAnim(void *);
-extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(void *, Vec *, float, float);
 
 /* Plain static helpers of BombItem_Update, inlined there: defined here, their
  * constants open the unit's pool. */
