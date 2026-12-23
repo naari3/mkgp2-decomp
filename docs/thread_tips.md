@@ -6907,3 +6907,28 @@ What the first pass did:
   variables an interrupt or another thread reads, so they keep their marks.
   clActionDelay: plain `float out`, `float out[1]`, a pointer copy and a
   one-member struct all let the inlined Pop keep the value in a register.
+
+## Data tables by name (lane 1, 12-23)
+
+- `tools/table_enum.py FILE TABLE PREFIX` writes the ids in one initializer
+  as `include/game/GameIds.h` names (`--cols`, `--width` for struct rows and
+  flat arrays); `--row-comments [BASE]` writes one row per line with the id
+  name of row BASE + i (0 for tables read with `[g_cupId]`, 1 for
+  `[g_cupId - 1]`; check the reader first). It flattens rows that already
+  span several lines, so rename an existing `/* cup N */` by hand instead.
+  A brace-elided 2-D array (`int t[13][2] = { a, b, c, ... }`) needs its
+  rows written out by hand.
+- `tools/float_lits.py FILE [TABLE...]` writes `1.79999995f` as `1.8f`
+  (same float). Run on src/game and include/game except files the PC port
+  patches, card/PlayerData units, parked units and LUT_Trig.c.
+- Done 12-23: ItemClassRow (selectable), g_roundItemTable, g_multiItemByCount
+  (now [box][count - 1]), every KartCond row of clEnemyParam (mode, cup, cc
+  class), g_aiItemLists, g_itemTargetingTable rows, per-character tables in
+  DrawEffectKartFx, BananaField, FaceEffect, KartAudioChannel, MiniGame,
+  clFlowChara, clFlowKart_Init, per-cup tables in CSPartsResultStage,
+  CourseUiTables, clFlowRound, clCSPartsTARanking, RaceScene_RenderPass.
+- Left, with the reason: RaceVoice, EnemyItemTable, clGame's
+  g_courseParamTable and GabyouItemHeld's `kind == 0x31` (the PC port patches
+  those files); g_itemUnlockGrid holds card unlock indices, not item ids;
+  RowLayout a/b/c and RoundResPair a/b are the resources of sprite parts
+  0x19AC/0x19B0/0x19AE, whose names nothing in the game shows.
