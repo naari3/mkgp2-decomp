@@ -8829,6 +8829,7 @@
     "__RTTI__Q216clCSSceneAttract15clTaskInterface": "data_80490ACC_data_806CF970"
   },
   "src/game/clCSScenePlayDemo.cpp": {
+    "__dt__10ItemSelectFv": "ItemSelect_Dtor",
     "__dt__16clObjCollCheckerFv": "CollisionMgr_dtor",
     "__dt__17CourseEnvironmentFv": "CourseEnvironment_Dtor",
     "__dt__11PathManagerFv": "PathParticipantArray_Dtor",
