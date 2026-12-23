@@ -6,34 +6,28 @@ extern "C" struct Vec { float x, y, z;
     Vec &operator=(const Vec &v) { x=v.x; y=v.y; z=v.z; return *this; }
     void Set(float a, float b, float c) { x=a; y=b; z=c; }
 };
-typedef struct SpawnPoint { float x, y, z; int tag; } SpawnPoint;
+#include "game/mapeffect/clItemboxCheck.h"
 
 extern "C" {
 extern const float lbl_806D8B00, lbl_806D8B04;
 extern float PSVECSquareMag(const Vec *);
-extern unsigned char IsSpawnTableTerminator(const SpawnPoint *);
 extern void DebugPrintf(const char *, ...);
 extern void *AllocArray(int);
 void MemoryManager_Free(void *);
 }
 
-struct clItemboxCheck {
-    int count;
-    Vec *pts;
-
-    clItemboxCheck(const SpawnPoint *);
-    ~clItemboxCheck() {
-        if (pts) {
-            MemoryManager_Free(pts);
-        }
-        count = 0;
-        pts = 0;
+inline clItemboxCheck::~clItemboxCheck() {
+    if (pts) {
+        MemoryManager_Free(pts);
     }
-};
+    count = 0;
+    pts = 0;
+}
 
 clItemboxCheck *g_itemboxCheck;
 
-extern "C" int clItemboxCheck_FindWithinRadiusXZ(clItemboxCheck *l, Vec *pos) {
+int clItemboxCheck::FindWithinRadiusXZ(Vec *pos) {
+    clItemboxCheck *l = this;
     int i;
     float lim, pz, py, px;
     Vec d;
@@ -51,12 +45,12 @@ extern "C" int clItemboxCheck_FindWithinRadiusXZ(clItemboxCheck *l, Vec *pos) {
     return -1;
 }
 
-clItemboxCheck::clItemboxCheck(const SpawnPoint *spawn) {
+clItemboxCheck::clItemboxCheck(const ItemBoxSpawnEntry *spawn) {
     clItemboxCheck *l = this;
     Vec points[20];
     Vec delta;
     int j, n;
-    const SpawnPoint *cur;
+    const ItemBoxSpawnEntry *cur;
     l->count = 0;
     l->pts = 0;
     if (!spawn) return;
@@ -107,7 +101,7 @@ extern "C" void clItemboxCheck_Destroy(void) {
     }
 }
 
-extern "C" void clItemboxCheck_Create(const SpawnPoint *table) {
+extern "C" void clItemboxCheck_Create(const ItemBoxSpawnEntry *table) {
     if (g_itemboxCheck == 0) {
         g_itemboxCheck = new clItemboxCheck(table);
     }

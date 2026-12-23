@@ -17,7 +17,6 @@ void HomingTarget_Update(void *self);
 void PosCache_SetPosition(void *self, struct Vec3 *pos);
 void MarkerHandle_Reset(void *self);
 void MarkerHandle_Arm(void *self);
-void EffectHandle_Draw(void *self);
 
 void __dt__12HomingMarkerFv(void *self, int flags);
 

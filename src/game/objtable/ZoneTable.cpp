@@ -2,33 +2,27 @@
 #include "game/MathInline.h"
 #include "game/GameIds.h"
 
-#include "game/types/ZoneVolume.h"
+#include "game/objtable/ZoneTable.h"
 
 extern "C" {
 extern int g_cupId, g_longRoundFlag;
 void *AllocArray(unsigned long);
 void MemoryManager_Free(void *p);
-unsigned char Contains__10ZoneVolumeFP4Vec3(void *item, void *key);
 }
 
-struct ZoneTable {
-    ZoneVolume **items;
-    int count;
-    ZoneTable();
-    ~ZoneTable() {
-        if (count > 0) {
-            for (int i = 0; i < count; i++) {
-                if (items[i] != 0) {
-                    delete items[i];
-                    items[i] = 0;
-                }
+inline ZoneTable::~ZoneTable() {
+    if (count > 0) {
+        for (int i = 0; i < count; i++) {
+            if (items[i] != 0) {
+                delete items[i];
+                items[i] = 0;
             }
-            MemoryManager_Free(items);
         }
-        items = 0;
-        count = 0;
+        MemoryManager_Free(items);
     }
-};
+    items = 0;
+    count = 0;
+}
 
 ZoneTable *g_zoneTable;
 
@@ -113,13 +107,13 @@ static const ZoneSrc sRBZones2[1] = {
     {{{3839.0f, 0.0f, 443.0f}, {4086.0f, 0.0f, 634.0f}, {4086.0f, 0.0f, 1148.0f}, {3839.0f, 0.0f, 1345.0f}}, 4, 0.0f, 0.0f},
 };
 
-extern "C" int ZoneTable_FindContaining(ZoneTable *t, void *key) {
+int ZoneTable::FindContaining(Vec3 *pos) {
     int i;
-    if (t->count == 0) {
+    if (count == 0) {
         return -1;
     }
-    for (i = 0; i < t->count; i++) {
-        if (t->items[i] != 0 && Contains__10ZoneVolumeFP4Vec3(t->items[i], key)) {
+    for (i = 0; i < count; i++) {
+        if (items[i] != 0 && items[i]->Contains(pos)) {
             return i;
         }
     }

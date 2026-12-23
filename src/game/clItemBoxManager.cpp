@@ -149,7 +149,7 @@ clItemBoxManager::clItemBoxManager(void *table)
         for (entry = static_cast<const ItemBoxSpawnEntry *>(table); !IsSpawnTableTerminator(entry); ++entry) {
             boxes.push_back(clItemBox_FactoryCreate(entry));
         }
-        clItemboxCheck_Create(table);
+        clItemboxCheck_Create(static_cast<const ItemBoxSpawnEntry *>(table));
     }
 }
 
