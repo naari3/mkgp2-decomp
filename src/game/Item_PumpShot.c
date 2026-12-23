@@ -338,10 +338,7 @@ void Item_Tick_PumpShot(ItemObject *self)
 
 extern void AnimState_SetGlobalScale(void *anim, float s);
 extern void AnimState_SetEnabledTimers(void *anim, float t);
-extern void AnimState_Step(void *anim);
-extern float AnimState_GetTotalScaleX(void *anim);
-extern float AnimState_GetTotalScaleY(void *anim);
-extern float AnimState_GetTotalScaleZ(void *anim);
+#include "game/AnimState.h"
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, void *);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 #ifdef __MWERKS__
@@ -680,7 +677,6 @@ AnimEntry g_pumpAnimB[7] = {
 };
 extern void ItemObject_NullTick(ItemObject *self);
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
-extern void *AnimStatePool_Alloc(void *pool);
 extern void AnimStatePool_Free(void *p);
 extern void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub);
 extern void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub);
