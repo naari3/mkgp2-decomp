@@ -1,0 +1,19 @@
+#ifndef GAME_PROFILER_H
+#define GAME_PROFILER_H
+
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void DeadCounter_Set_ced48(unsigned int v);
+void OverlayText(int, int, int, const char *, ...);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* GAME_PROFILER_H */

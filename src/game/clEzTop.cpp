@@ -68,7 +68,7 @@ int CupRoundTable_GetRound(void *, int, int);
 signed char ItemClass_GetFlagByte0(int);
 void ItemSelectChildSprite_SetItem(ItemSelectChildSprite *, int, unsigned char);
 void ItemSelectChildSprite_Update(ItemSelectChildSprite *, int);
-void OverlayText(int, int, int, const char *, ...);
+#include "game/Profiler.h"
 const char *DebugOverlay_GetCupLabel(int);
 const char *DebugOverlay_GetLongRoundLabel(int);
 const char *DebugOverlay_GetDaytimeLabel(int);

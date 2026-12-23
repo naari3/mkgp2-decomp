@@ -14,7 +14,7 @@ extern "C" {
 #include "game/MemoryManager_Alloc.h"
 void *memset(void *, int, unsigned long);
 #include "game/Debug.h"
-void OverlayText(int, int, int, const char *, ...);
+#include "game/Profiler.h"
 void BootStateStruct_RefreshIfDue();
 unsigned int PPCMfhid0();
 void PPCMthid0(unsigned int);
