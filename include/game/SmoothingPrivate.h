@@ -29,7 +29,7 @@ struct SmoothingMatrix {
 };
 struct SmoothingState {
     char reserved0[0x4];
-    void * path;
+    struct PathFollower *path;
     char reserved8[0x8];
     int kartId;
     char reserved14[0x38];

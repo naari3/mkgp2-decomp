@@ -34,6 +34,15 @@ struct PathFollower {
     int requested;
     PathFollower(KartDriver *, int);
     ~PathFollower();
+    void RequestPath(int value);
+    int FindNearestWaypoint(float x, float y, float z, float maxDist);
+    Waypoint *GetWaypointAhead(int offset);
+    FollowerCursor *GetCursor();
+    int GetWaypointIndex() const;
+    int GetPath();
+    void SetWaypointIndex(int index);
+    void AdvanceWaypoint();
+    void Update();
 };
 
 #endif /* GAME_TYPES_PATHFOLLOWER_H */
