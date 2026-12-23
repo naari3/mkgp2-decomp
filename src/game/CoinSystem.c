@@ -49,11 +49,7 @@ void CoinRows_DrawTimed(void);
 
 #include "game/extlib.h"
 
-static inline HSD_JObj *JObjNext(HSD_JObj *j)
-{
-    return j == 0 ? 0 : j->next;
-}
-
+#include "game/JObjNav.h"
 /* 4x4 matrix helpers, compiled as C. */
 #pragma cplusplus off
 #include "game/types/c_region.h"
@@ -144,8 +140,8 @@ extern "C" void CoinRows_Draw(void)
         }
     }
     {
-        HSD_JObj *jobj = JObjNext(Object_GetFirstChildJObj(g_marioCoinModel, 0));
-        GXChannel ch(jobj, HSD_JObjGetDObj(JObjNext(Object_GetFirstChildJObj(g_marioCoinModel, 0))), 0x40000000, 1);
+        HSD_JObj *jobj = HSD_JObjGetNext(Object_GetFirstChildJObj(g_marioCoinModel, 0));
+        GXChannel ch(jobj, HSD_JObjGetDObj(HSD_JObjGetNext(Object_GetFirstChildJObj(g_marioCoinModel, 0))), 0x40000000, 1);
         for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == 2) {
                 Object_SetColorAlphaOnly(g_marioCoinModel, o->scale, 0);
