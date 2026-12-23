@@ -7,17 +7,10 @@
 #include "game/types/MObjClassView.h"
 #include "game/types/ModelDesc.h"
 
-/* A JObj class info as far as this file uses it. */
-typedef struct MJObjClassInfo {
-    void (*info_init)(void);
-    unsigned char pad04[0x28];
-    int (*member_init)(MJObj *self);
-    unsigned char pad30[0x24];
-} MJObjClassInfo;
 
 typedef struct Tev Tev;
 
-extern MJObjClassInfo hsdJObj;
+extern HSD_JObjInfo hsdJObj;
 extern MObjClassView hsdMObj;
 char *g_mobjLoadOwner;
 
@@ -41,14 +34,14 @@ extern void __assert(const char *file, int line, const char *cond);
 void MJObj_SetColorRGBA(MJObj *self, int r, int g, int b, int a);
 void *MObj1_TEVStateInit(MObjView *, void *, void **);
 int MObj_InitMember(MObjView *, void *);
-int MJObj_InitMember_RGBA(MJObj *self);
+int MJObj_InitMember_RGBA(void *obj);
 void model_jobj_ClassInit(void);
 void MObj_ClassInit(void);
 void MObj1_ClassInit(void);
 
 /* The three classes, .data 0x803F57E0..0x803F58DC. Each record starts with
  * the function that fills it in on first use. */
-MJObjClassInfo g_mjobjClassInfo = { model_jobj_ClassInit };
+HSD_JObjInfo g_mjobjClassInfo = { model_jobj_ClassInit };
 MObjClassView g_modelMObjClassInfo = { MObj_ClassInit };
 MObjClassView g_mobj1ClassInfo = { MObj1_ClassInit };
 
@@ -128,14 +121,15 @@ int MObj_InitMember(MObjView *self, void *arg) {
 
 void model_jobj_ClassInit(void) {
     hsdInitClassInfo(&g_mjobjClassInfo, &hsdJObj, "my class library", "model jobj", 0x54, 0x8C);
-    g_mjobjClassInfo.member_init = MJObj_InitMember_RGBA;
+    g_mjobjClassInfo.parent.init = MJObj_InitMember_RGBA;
 }
 
 /* MJObj member init: run the parent class init, then default the RGBA
  * colour to opaque white. */
-int MJObj_InitMember_RGBA(MJObj *self)
+int MJObj_InitMember_RGBA(void *obj)
 {
-    int ret = hsdJObj.member_init(self);
+    MJObj *self = obj;
+    int ret = hsdJObj.parent.init(self);
 
     if (ret != 0) {
         return ret;

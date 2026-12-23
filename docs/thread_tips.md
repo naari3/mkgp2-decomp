@@ -5504,6 +5504,43 @@ clFlowRound.c lost its fakematch mark (`opt_common_subs off`), both
   and the functions compare equal, commit, then
   `OWN_POOL_PADOK=1 tools/own_pool.py` for splits and autodata.
 
+- clDNStartDino.cpp, same reading (12-23): target pool `0.5 0.7 -0.5 0.02
+  0.008 0.01 0.975 0 | 3 2.5 0.1 1 -0.01 0.005 | 800 | -4400 0.98 | 0.6 4 ...`
+  against .text Hinoko::Spawn, Hinoko::Update, Draw, SpawnFire, Update. The
+  caller's literals come before the callee's twice, so the ember movement
+  (Hinoko::MoveEmber, last in the file), the puff movement (MovePuff) and the
+  camera test (UpdateVisible, both between SpawnFire and Draw) are ordinary
+  members again; with literals the float part of the pool is then exactly
+  the target's. Landed with the named constants still in place, because
+  Hinoko::Spawn does not match with literals yet (18 words, registers only:
+  the target gives 0.5 and 0.7 the highest FPRs f5/f4 and the three scale
+  components f3..f1, i.e. the constants were created before the scale was
+  read; with literals ours come out the other way round). Tried on the
+  literal version, all 18 to 22 words off: the volatile form as it is, the
+  plain form, sums written out in Spawn, scale locals first, `half` as a
+  local or as a parameter, the scale as three float parameters or a
+  reference, the z velocity as a local before the call. Two bounds found on
+  the way: a helper for the whole ember set-up, or an inline taking six
+  parameters, brings Spawn under 31 statements and Hinoko::Update then
+  swallows it (1076 bytes), so the original body was written out in Spawn.
+  The pool also holds "jobj.h" and "jobj" behind the floats (own_pool.py
+  writes those).
+
+- ThinkBoxCreate.cpp, same reading (12-23), owns 0x806DA3E0..0x806DA428 now:
+  target `... 0 | 2.4 conv | 4.2 | 60 0.25 | ...` where our one inline
+  FollowBonus(mode) gave `60 0.25 4.2 2.4 conv`. Two ordinary functions
+  behind CalcTargetSpeed (FollowBonusFar, then FollowBonusNear) give the
+  target order; the `mode == 2 ? 2.4f : 4.2000003f` went away, and
+  4.2000003f is `2.4f * 1.75f` folded (4.2f has other bits).
+- A float register swap that appears only with literals (a literal in f30
+  where the target has f31, next to a variable): the literal was an inline
+  function's parameter. clEnemyThinkBoxVSsvr::Update: nine forms with the 0
+  as a local, hoisted or written in place stayed 4 words off; the record
+  loop as an inline `UpdateRecords(int &i, base, &position, 0.0f,
+  position.z)` (the shape FrameUpdatePairs already has on the Grand Prix
+  side) matches. With its own `int i` the same inline is 39 words off
+  (integer registers), so the counter is the caller's.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -6435,6 +6472,33 @@ vtables whose register is reused, loop end pointers. What was left:
   .rodata) are not a reliable unit boundary: units that never included the
   header have none.
 
+### C units that match as C++ (lane 2, 12-23 05:30Z)
+
+ISESlot.c, KartItemRender.c and ObjGroup.c (joined into clCSOrgKartModel.cpp)
+build as C++ now, so they use the real classes (ISESlot's constructor and
+destructor, clCarObject, TornadoEffect, clCSOrgKartModel). What changed in
+the code when a C unit became C++:
+- A struct assignment copies member by member in C++ (`tmp = color` of a
+  GXColor became four byte copies, a Vec three float copies), where C
+  copies words. An initialization (`GXColor tmp = color;`) or passing the
+  struct by value (ItemObject_SetDirection takes its Vec by value, as
+  ItemTracker.h said) gives the word copy back.
+- ISESlot_FrameUpdate's stack order (vec below its by-value copy) came out
+  only with the aim step in an inline helper (AimItem).
+- A call to an inline member (`camera.get()`) moved CoinJumpFlasher_Toggle
+  after the next function; `camera.p` keeps the order.
+- In C++ `void (*)()` takes no arguments, so callbacks of other shapes
+  need a cast.
+- The C names of constructors and destructors come back through
+  tools/extab_user_renames.json (`__dt__13TornadoEffectFv` ->
+  VisualEffectHolder_Dtor, `__dl__FPv` -> MemoryManager_TimedFree). The
+  renames only run for units with `extab_padding` in configure.py; without
+  it the link fails on the mangled names.
+- at_label_remap's snapshot is per path: copy
+  build/at_label_snapshots/src__game__X.c.json to X.cpp.json before `apply`.
+- auto_ONKARTHIT_block.c sees ItemObject as 0xEC bytes (its frame shrank by
+  0x100 with an ItemObject local), so the 0x1EC-byte hit event views stay.
+
 ## Function-body readability, lane 1 (12-23)
 
 `python3 tools/decomp_style.py [--unused]` counts decompiler leftovers in
@@ -6532,3 +6596,23 @@ names but live in lane 3's range.
   button each is stays unproven, so they keep their numbers.
 - Applying: `ENUM_HDR=<struct header> python3 tools/enum_apply.py VAR PREFIX
   FILES`; check each receiver's type (a file can have several `self` types).
+
+## Folding hand-expanded inlines (lane 1, 12-23)
+
+- `python3 tools/dup_blocks.py [--names] [FILES]` lists runs of lines that
+  repeat (data tables left out); `--names` ignores variable names.
+- Shared inlines go in small headers included only by their users
+  (game/ItemTimer.h, game/JObjInline.h): an inline added to a widely included
+  header renumbers the @N extab names of every TU that includes it, and
+  tools/extab_renumber.py rewrites extab_user_renames.json with json.dumps,
+  which we do not run.
+- game/JObjInline.h holds the sysdolphin jobj.h accessors under their HSD
+  names (the assert line names each). Still local: KartPreview (different
+  code), KartTireFX (SetScale also asserts "scale"), and units in lane 3's
+  range or patched by mkgp2-pc.
+- Does not match: a block whose locals sit higher in the frame than the
+  caller's own. MWCC puts an inline's locals at the bottom of the frame, so
+  these stayed written out: the challenge demos' follow-the-joint block
+  (ChallengeDemoObj/Shell/Tornado/Ura, as a template too), and MathLib's
+  Mtx44_GetYawOfPosZ / GetPitchOfPosZ / GetPitchOfNegX_Lean, whose bodies
+  equal the AngleOf_* inlines of the _Padded variants.

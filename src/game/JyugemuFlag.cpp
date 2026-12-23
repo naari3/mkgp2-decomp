@@ -18,40 +18,10 @@ void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 #include "game/types/JointTransform.h"
 #include "game/clNormal3D.h"
 static inline JointTransform *Transform(HSD_JObj *j) { return (JointTransform *)&j->rotate; }
-static inline unsigned char MatrixDirty(HSD_JObj *j) {
-    unsigned int flags;
-    unsigned char clean;
-    if (!j) __assert("jobj.h", 0x25d, "jobj");
-    flags = j->flags;
-    clean = 0;
-    if (!(flags & 0x800000) && (flags & 0x40)) clean = 1;
-    return clean;
-}
+#include "game/JObjInline.h"
 static inline void Dirty(HSD_JObj *j) {
-    if (j && !MatrixDirty(j)) HSD_JObjSetMtxDirtySub(j);
+    if (j && !HSD_JObjMtxIsDirty(j)) HSD_JObjSetMtxDirtySub(j);
 }
-static inline void SetX(HSD_JObj *j, float v) {
-    if (!j) __assert("jobj.h", 0x3b8, "jobj");
-    Transform(j)->translation[0] = v;
-    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) Dirty(j);
-}
-static inline void SetY(HSD_JObj *j, float v) {
-    if (!j) __assert("jobj.h", 0x3c6, "jobj");
-    Transform(j)->translation[1] = v;
-    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) Dirty(j);
-}
-static inline void SetZ(HSD_JObj *j, float v) {
-    if (!j) __assert("jobj.h", 0x3d4, "jobj");
-    Transform(j)->translation[2] = v;
-    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) Dirty(j);
-}
-static inline void RotateY(HSD_JObj *j, float v) {
-    if (!j) __assert("jobj.h", 0x2b8, "jobj");
-    if (j->flags & JOBJ_USE_QUATERNION) __assert("jobj.h", 0x2b9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-    Transform(j)->rotation[1] = v;
-    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) Dirty(j);
-}
-
 JyugemuFlag::JyugemuFlag(clCamera *scene_) {
     clNormal3D *n;
 
@@ -84,10 +54,10 @@ inline int JyugemuFlag::Update() {
     if (!this->driver) return 0;
     scene = this->scene;
     matrix = KartDriver_GetKartRootMtx(this->driver);
-    SetX(Archive_GetRootJObj(this->model), scene->offsetX + matrix[0][3]);
-    SetY(Archive_GetRootJObj(this->model), scene->offsetY + matrix[1][3]);
-    SetZ(Archive_GetRootJObj(this->model), scene->offsetZ + matrix[2][3]);
-    RotateY(Archive_GetRootJObj(this->model), 0.017453292f * this->scene->yaw);
+    HSD_JObjSetTranslateX(Archive_GetRootJObj(this->model), scene->offsetX + matrix[0][3]);
+    HSD_JObjSetTranslateY(Archive_GetRootJObj(this->model), scene->offsetY + matrix[1][3]);
+    HSD_JObjSetTranslateZ(Archive_GetRootJObj(this->model), scene->offsetZ + matrix[2][3]);
+    HSD_JObjSetRotationY(Archive_GetRootJObj(this->model), 0.017453292f * this->scene->yaw);
     clNormal3D_Exec(this->model);
     Object_DriveAnimMatrix(this->model);
     return 1;

@@ -1,5 +1,5 @@
 /*
- * 0x8021A7C8..0x8021B568: clCSOrgKartModel, the kart + driver model shown
+ * 0x8021A430..0x8021B568: clCSOrgKartModel, the kart + driver model shown
  * on the result / course select screens (vtable __vt__16clCSOrgKartModel, base
  * __vt__18clCSModelInterface). One TU, built with -inline deferred and -RTTI on, so the
  * functions are written in reverse address order (ctor, dtor, Update, Draw).
@@ -34,6 +34,13 @@ void PreviewLight_Deactivate(void *l);
 void PreviewLight_Release(void);
 void PreviewLight_Acquire(void);
 void Object_RenderJObjTree(clNormal3D *n, int mask);
+void Object_SetColorAlphaOnly(clNormal3D *obj, float a, int mode);
+void Object_SetColorRGBA(clNormal3D *obj, int mode, float r, float g, float b, float a);
+void Object_SetJObjRotationX(clNormal3D *obj, float v);
+void Object_SetJObjRotationY(clNormal3D *obj, float v);
+void Object_SetJObjRotationZ(clNormal3D *obj, float v);
+void Object_SetJObjScaleXYZ(clNormal3D *obj, float x, float y, float z);
+void Object_SetJObjPositionXYZ(clNormal3D *obj, float x, float y, float z);
 void Object_SetAnimBinding(clNormal3D *n, void *anim, int a);
 void Object_DriveAnimMatrix(clNormal3D *n);
 void clNormal3D_Exec(clNormal3D *n);
@@ -47,52 +54,7 @@ CharacterData *GetCharacterDataEntry(int character);
 int sprintf(char *buf, const char *fmt, ...);
 }
 
-static inline unsigned char JObjMtxIsDirty(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x25D, "jobj");
-    }
-    unsigned int flags = jobj->flags;
-    unsigned char dirty = 0;
-    if (!(flags & 0x00800000) && (flags & 0x40)) {
-        dirty = 1;
-    }
-    return dirty;
-}
-
-static inline void JObjSetupMatrix(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x47C, "jobj");
-    }
-    if (jobj != 0) {
-        if (JObjMtxIsDirty(jobj)) {
-            HSD_JObjSetupMatrixSub(jobj);
-        }
-    }
-}
-
-static inline void JObjGetTranslation(HSD_JObj *jobj, Vec3 *t) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x3E4, "jobj");
-    }
-    t->x = jobj->translate.x;
-    t->y = jobj->translate.y;
-    t->z = jobj->translate.z;
-}
-
-static inline void JObjSetTranslate(HSD_JObj *jobj, Vec3 *t) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x3A9, "jobj");
-    }
-    jobj->translate.x = t->x;
-    jobj->translate.y = t->y;
-    jobj->translate.z = t->z;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        if (jobj != 0 && !JObjMtxIsDirty(jobj)) {
-            HSD_JObjSetMtxDirtySub(jobj);
-        }
-    }
-}
-
+#include "game/JObjInline.h"
 #define CLCSORGKARTMODEL_IMPL
 #include "game/types/clCSOrgKartModel.h"
 
@@ -162,17 +124,17 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
     tireJoints[3] = ResolveJointByName(tires, "cart_tireset_rr_joint");
     Vec3 t;
     sprintf(buf, "%s_cart_tire_fl_joint", drivers[character]);
-    JObjGetTranslation(ResolveJointByName(kart, buf), &t);
-    JObjSetTranslate(tireJoints[0], &t);
+    HSD_JObjGetTranslation(ResolveJointByName(kart, buf), &t);
+    HSD_JObjSetTranslate(tireJoints[0], &t);
     sprintf(buf, "%s_cart_tire_fr_joint", drivers[character]);
-    JObjGetTranslation(ResolveJointByName(kart, buf), &t);
-    JObjSetTranslate(tireJoints[1], &t);
+    HSD_JObjGetTranslation(ResolveJointByName(kart, buf), &t);
+    HSD_JObjSetTranslate(tireJoints[1], &t);
     sprintf(buf, "%s_cart_tire_rl_joint", drivers[character]);
-    JObjGetTranslation(ResolveJointByName(kart, buf), &t);
-    JObjSetTranslate(tireJoints[2], &t);
+    HSD_JObjGetTranslation(ResolveJointByName(kart, buf), &t);
+    HSD_JObjSetTranslate(tireJoints[2], &t);
     sprintf(buf, "%s_cart_tire_rr_joint", drivers[character]);
-    JObjGetTranslation(ResolveJointByName(kart, buf), &t);
-    JObjSetTranslate(tireJoints[3], &t);
+    HSD_JObjGetTranslation(ResolveJointByName(kart, buf), &t);
+    HSD_JObjSetTranslate(tireJoints[3], &t);
     HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_big_tire_fl_joint"), 0x10);
     HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_big_tire_fr_joint"), 0x10);
     HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_big_tire_rl_joint"), 0x10);
@@ -301,4 +263,77 @@ void clCSOrgKartModel::Draw() {
 extern "C" void clCSOrgKartModel_SetViewOffset(clCSOrgKartModel *m, float x, float y) {
     m->viewX = x;
     m->viewY = y;
+}
+
+/* ---- was ObjGroup.c (0x8021A430..0x8021A7BC): the setters that apply a
+ * colour or a transform to every model of the kart (kart and tires, then
+ * the driver pair, then the pony). Emitted first, so written last. ---- */
+extern "C" void ObjGroup_SetPos(clCSOrgKartModel *g, float x, float y, float z) {
+    if (g->kart != 0) {
+        Object_SetJObjPositionXYZ(g->kart, x, y, z);
+        Object_SetJObjPositionXYZ(g->tires, x, y, z);
+        if (g->driver != 0) {
+            Object_SetJObjPositionXYZ(g->driver, x, y, z);
+            Object_SetJObjPositionXYZ(g->driverAnim, x, y, z);
+        }
+    }
+}
+
+extern "C" void ObjGroup_SetScale(clCSOrgKartModel *g, float x, float y, float z) {
+    if (g->kart != 0) {
+        Object_SetJObjScaleXYZ(g->kart, x, y, z);
+        Object_SetJObjScaleXYZ(g->tires, x, y, z);
+        if (g->driver != 0) {
+            Object_SetJObjScaleXYZ(g->driver, x, y, z);
+            Object_SetJObjScaleXYZ(g->driverAnim, x, y, z);
+            if (g->pony != 0) {
+                Object_SetJObjScaleXYZ(g->pony, x, y, z);
+            }
+        }
+    }
+}
+
+extern "C" void ObjGroup_SetRotation(clCSOrgKartModel *g, float x, float y, float z) {
+    if (g->kart != 0) {
+        Object_SetJObjRotationX(g->kart, x);
+        Object_SetJObjRotationY(g->kart, y);
+        Object_SetJObjRotationZ(g->kart, z);
+        Object_SetJObjRotationX(g->tires, x);
+        Object_SetJObjRotationY(g->tires, y);
+        Object_SetJObjRotationZ(g->tires, z);
+        if (g->driver != 0) {
+            Object_SetJObjRotationX(g->driver, x);
+            Object_SetJObjRotationY(g->driver, y);
+            Object_SetJObjRotationZ(g->driver, z);
+            Object_SetJObjRotationX(g->driverAnim, x);
+            Object_SetJObjRotationY(g->driverAnim, y);
+            Object_SetJObjRotationZ(g->driverAnim, z);
+        }
+    }
+}
+
+extern "C" void ObjGroup_SetColor(clCSOrgKartModel *g, float r, float gr, float b, float a) {
+    if (g->kart != 0) {
+        Object_SetColorRGBA(g->kart, 0, r, gr, b, a);
+        Object_SetColorRGBA(g->tires, 0, r, gr, b, a);
+        if (g->driver != 0) {
+            Object_SetColorRGBA(g->driver, 0, r, gr, b, a);
+            if (g->pony != 0) {
+                Object_SetColorRGBA(g->pony, 0, r, gr, b, a);
+            }
+        }
+    }
+}
+
+extern "C" void ObjGroup_SetAlpha(clCSOrgKartModel *g, float a) {
+    if (g->kart != 0) {
+        Object_SetColorAlphaOnly(g->kart, a, 0);
+        Object_SetColorAlphaOnly(g->tires, a, 0);
+        if (g->driver != 0) {
+            Object_SetColorAlphaOnly(g->driver, a, 0);
+            if (g->pony != 0) {
+                Object_SetColorAlphaOnly(g->pony, a, 0);
+            }
+        }
+    }
 }

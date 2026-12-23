@@ -56,7 +56,7 @@ struct clCSOrgKartModel : clCSModelInterface {
         if (pony != 0) {
             HSD_JObj *j = ponyJoint;
             if (j != 0) {
-                JObjSetupMatrix(j);
+                HSD_JObjSetupMatrix(j);
                 Object_SetAnimBinding(pony, j->mtx, 0);
                 Object_DriveAnimMatrix(pony);
                 Object_RenderJObjTree(pony, 7);

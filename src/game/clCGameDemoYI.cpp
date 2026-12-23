@@ -36,27 +36,6 @@ void CollisionFile_Destroy(CollisionFile *c, int del);
 void CoinSystem_Init(DemoCoinSet *coins, int arg);
 }
 
-static inline float HSD_JObjGetTranslationX(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x3F1, "jobj");
-    }
-    return jobj->translate.x;
-}
-
-static inline float HSD_JObjGetTranslationY(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x3FD, "jobj");
-    }
-    return jobj->translate.y;
-}
-
-static inline float HSD_JObjGetTranslationZ(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x409, "jobj");
-    }
-    return jobj->translate.z;
-}
-
 clCGameDemoYI::clCGameDemoYI() {
     first = 1;
     time = 0.0f;

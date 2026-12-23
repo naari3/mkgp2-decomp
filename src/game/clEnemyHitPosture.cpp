@@ -156,6 +156,32 @@ public:
     int arg;
     int timer;
     float scale;
+
+protected:
+    /* Raise the kart by its rolled height: |h sin(ang)| while it leans less
+     * than 90 degrees either way, the full height otherwise. The wrapped
+     * angle n is computed but not used, in all three hit postures. */
+    void LiftForRoll(float ang) {
+        float n = ang;
+        float h;
+        while (6.2831855f <= n) {
+            n -= 6.2831855f;
+        }
+        while (n < 0.0f) {
+            n += 6.2831855f;
+        }
+        h = kEnemyKartExtent[1];
+        if (ang < 1.5707964f || 4.712389f < ang) {
+            float sv = sin(ang);
+            trans.m[3][0] = 0.0f;
+            trans.m[3][1] = __fabs(h * sv);
+            trans.m[3][2] = 0.0f;
+        } else {
+            trans.m[3][0] = 0.0f;
+            trans.m[3][1] = h;
+            trans.m[3][2] = 0.0f;
+        }
+    }
 };
 
 #define ENEMY_HIT_POSTURE(name)               \
@@ -289,27 +315,7 @@ void clEnemyHitSmall::Update() {
     m.RotX(ang);
     m.Mul(this->rot);
     this->rot = m;
-    {
-        float n = ang;
-        float h;
-        while (6.2831855f <= n) {
-            n -= 6.2831855f;
-        }
-        while (n < 0.0f) {
-            n += 6.2831855f;
-        }
-        h = kEnemyKartExtent[1];
-        if (ang < 1.5707964f || 4.712389f < ang) {
-            float sv = sin(ang);
-            this->trans.m[3][0] = 0.0f;
-            this->trans.m[3][1] = __fabs(h * sv);
-            this->trans.m[3][2] = 0.0f;
-        } else {
-            this->trans.m[3][0] = 0.0f;
-            this->trans.m[3][1] = h;
-            this->trans.m[3][2] = 0.0f;
-        }
-    }
+    LiftForRoll(ang);
 }
 
 clEnemyHitMedium::~clEnemyHitMedium() {}
@@ -329,27 +335,7 @@ void clEnemyHitMedium::Update() {
     m.RotX(ang);
     m.Mul(this->rot);
     this->rot = m;
-    {
-        float n = ang;
-        float h;
-        while (6.2831855f <= n) {
-            n -= 6.2831855f;
-        }
-        while (n < 0.0f) {
-            n += 6.2831855f;
-        }
-        h = kEnemyKartExtent[1];
-        if (ang < 1.5707964f || 4.712389f < ang) {
-            float sv = sin(ang);
-            this->trans.m[3][0] = 0.0f;
-            this->trans.m[3][1] = __fabs(h * sv);
-            this->trans.m[3][2] = 0.0f;
-        } else {
-            this->trans.m[3][0] = 0.0f;
-            this->trans.m[3][1] = h;
-            this->trans.m[3][2] = 0.0f;
-        }
-    }
+    LiftForRoll(ang);
 }
 
 clEnemyHitLarge::~clEnemyHitLarge() {}
@@ -369,27 +355,7 @@ void clEnemyHitLarge::Update() {
     m.RotX(ang);
     m.Mul(this->rot);
     this->rot = m;
-    {
-        float n = ang;
-        float h;
-        while (6.2831855f <= n) {
-            n -= 6.2831855f;
-        }
-        while (n < 0.0f) {
-            n += 6.2831855f;
-        }
-        h = kEnemyKartExtent[1];
-        if (ang < 1.5707964f || 4.712389f < ang) {
-            float sv = sin(ang);
-            this->trans.m[3][0] = 0.0f;
-            this->trans.m[3][1] = __fabs(h * sv);
-            this->trans.m[3][2] = 0.0f;
-        } else {
-            this->trans.m[3][0] = 0.0f;
-            this->trans.m[3][1] = h;
-            this->trans.m[3][2] = 0.0f;
-        }
-    }
+    LiftForRoll(ang);
 }
 
 clEnemyHitFuttobi::~clEnemyHitFuttobi() {}
