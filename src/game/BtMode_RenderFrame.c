@@ -51,9 +51,7 @@ void Object_RenderJObjIfWithinRange(void *obj);
 void Jyugemu_Flag_Render(void *p);
 void Jyugemu_ReverseFlag_Render(void *p);
 void LapBannerScene_RenderIfActive(void *p);
-void CourseEnvironment_RenderObjects_Timed(void *p);
-void Subsystem36c_DispatchPass2_Timed(void *p);
-void Subsystem36c_DispatchPass4_Timed(void *p);
+#include "game/CourseEnvironment.h"
 void SoundDirection_DebugDraw(void);
 void DrawEffect_TickAndCull(void);
 void CoinRows_DrawTimed(void);

@@ -30,7 +30,7 @@ extern "C" {
 extern HSD_JObj *Archive_GetRootJObj(void *);
 extern void CObj_DebugVizPathFlush(void *);
 extern float (*CObj_GetProjMatrix_Cached(void *))[4];
-extern void CourseEnvironment_RenderObjects_Timed(void *);
+#include "game/CourseEnvironment.h"
 extern void DrawEffect_TickAndCull(void);
 extern void GXChannel_PushTransform(GXChannel *, float (*)[4]);
 extern void *GetCourseScene3D(void);
@@ -46,8 +46,6 @@ extern void Object_SetColorAlphaOnly(void *, float, int);
 extern void PSMTXConcat(float (*)[4], float (*)[4], float (*)[4]);
 extern void PSMTXRotRad(float (*)[4], char, float);
 extern void PSMTXScale(float (*)[4], float, float, float);
-extern void Subsystem36c_DispatchPass2_Timed(void *);
-extern void Subsystem36c_DispatchPass4_Timed(void *);
 extern void TransitionEffect_RenderPass(CoinVObj *, int);
 extern void TransparentDraw_SortAndDispatch(void);
 extern void clDrawMan_Buckets_Dispatch(CoinVObj *);
@@ -75,7 +73,6 @@ extern void CObj_LoadIntoGX(void *, void *);
 extern void CObj_GetEyePosition(void *, void *);
 extern void ChallengeGoalCamera_Update(void *, void *, float (*)[4]);
 extern float Cosf_LUT_Wrap(float);
-extern void CourseEnvironment_UpdateAndCullZones_Timed(void *);
 extern void DebugPrintf(const char *, ...);
 int GetDisplayBufferIndex(void);
 extern void *GetInputManager(void);

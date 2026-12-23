@@ -646,13 +646,11 @@ extern const char g_lakituStartFile[] = "jyugemu_start.dat";
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 extern void CObj_DebugVizPathFlush(void *);
-extern void CourseEnvironment_RenderObjects_Timed(void *);
+#include "game/CourseEnvironment.h"
 extern void DrawEffect_TickAndCull();
 extern void ItemObjectManager_Render();
 #include "game/auto_ONKARTHIT_block.h"
 extern void Object_RenderJObjIfWithinRange(void *);
-extern void Subsystem36c_DispatchPass2_Timed(void *);
-extern void Subsystem36c_DispatchPass4_Timed(void *);
 extern void TransitionEffect_RenderPass(void *, int);
 extern void TransparentDraw_SortAndDispatch();
 extern void clDrawMan_Buckets_Dispatch(void *);
@@ -722,7 +720,6 @@ C_REGION_BEGIN
 extern void CObj_GetInterest(void *, void *);
 extern void CObj_GetEyePosition(void *, void *);
 extern void ChallengeGoalCamera_Update(void *, void *, void *);
-extern void CourseEnvironment_UpdateAndCullZones_Timed(void *);
 extern void *GetInputManager(void);
 extern void HUD_FrameUpdate(void *);
 extern void *InputMgr_GetPlayer(void *mgr, int idx);
@@ -1523,7 +1520,6 @@ float RivalRun_CalcPathDistance(RRPathFollower *pf, RRVec3 *from, RRVec3 *to) {
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 extern void ClRomTable_PurgeAll();
-extern void CourseEnvironment_Dtor(void *, int);
 extern void ItemObjectManager_Reset();
 extern void MemoryManager_TimedFree(void *);
 extern void PathParticipantArray_Dtor(void *, int);
