@@ -225,8 +225,9 @@ SpritePairOwner_FadeIn	FadeIn__15SpritePairOwnerFv
 These were member functions (or constructors and destructors) in the source
 already; only config/GNLJ82/symbols.txt called them by a free-function name,
 through a "mangled": "Alias" line in tools/extab_user_renames.json. The
-symbol is the mangled name now, and those lines are gone. No source spelled
-the old names. Old name, then the symbol:
+symbol is the mangled name now, and those lines are gone. No source calls
+the old names (the unused declarations that spelled some of them went too).
+Old name, then the symbol:
 
 ```
 FloatCntSchedule_Append	Append__18clFloatCntScheduleFif
@@ -455,6 +456,47 @@ clCSSceneCardBrowse_Draw	Draw__19clCSSceneCardBrowseFv
 EffectHandle_ctor	__ct__12EffectHandleFv
 CObj_GlobalProjPushFrame	Render__8clCameraFv
 CObj_RenderPass_Execute	Ready__8clCameraFv
+BananaPositionData_Init	__ct__11BananaFieldFi
+BiribiriLand_Update	Update__9clCGamePCFv
+DisplayStruct_Init	Init__10KartDriverFv
+DriveBehavior_ctor	__ct__13DriveBehaviorFPvPv
+EnemyRunType1_Init	__ct__15clEnemyRunType1Fiiiii
+EnemyRunType2_Init	__ct__15clEnemyRunType2Fiiiii
+FinalLapBanner_Init	__ct__14FinalLapBannerFPv
+FlowFaderI_ctor	__ct__12clIntCounterFv
+GameModeBase_FrameUpdate2	Draw__10clGameMainFv
+HUD_Init	__ct__11HUDInitViewFi
+ISESlot_Construct	__ct__7ISESlotFv
+InitializeFrameSelection	__ct__13clFlowProcessFv
+Jyugemu_Flag_Ctor	__ct__11JyugemuFlagFP8clCamera
+KartDriver_New_Empty	__ct__10KartDriverFv
+LBuf_ctor	__as__13SpriteTex801FFRC13SpriteTex801F
+MiniGame_CoinChallenge_Update	Update__9clCGameYIFv
+NokoNokoChallenge_Update	Update__9clCGameDKFv
+PathFollower_Init	__ct__12PathFollowerFP10KartDriveri
+PathManager_Init	__ct__11PathManagerFPvP9CarObjectPvPfPfPf
+RaceScene_FrameUpdate	Update__12clGameSingleFv
+RaceScene_RenderPass	Draw__12clGameSingleFv
+ReverseChallenge_Render	Draw__9clCGameWCFv
+ReverseChallenge_Update	Update__9clCGameWCFv
+RivalRun_Draw	Draw__9clCGameRBFv
+RivalRun_RivalInit	__ct__7RIRivalFP11PathManageriPv
+RivalRun_Update	Update__9clCGameRBFv
+ScoreDisplay_Init	__ct__9CoinIconsFi
+SpriteAnimHandle_Create	__ct__16SpriteAnimHandleFi
+SteerMgr_dtor	__dt__8SteerMgrFv
+SteeringMgr_Init	__ct__8SteerMgrFP10KartDriverPv
+StrPcb_Init	__ct__6StrPcbFi
+TPLHolder_ctor	__ct__9TPLHolderFPCc
+clCSAnim_dtor	__dt__8clCSAnimFv
+clCSSceneCardBrowse_ctor	__ct__19clCSSceneCardBrowseFv
+clFlowCard_Update	Update__10clFlowCardFv
+clFlowChara_Destructor	__dt__11clFlowCharaFv
+clFlowChara_Update	Update__11clFlowCharaFv
+clItemBox_TransitionToDebris	TransitionToDebris__9clItemBoxFfff
+clMapAnimManager_Ctor	__ct__16clMapAnimManagerFv
+clPathNode_Append	Append__10clPathNodeFP10clPathNode
+__sinit_StrPcbDevice_c	__sinit_StrPcbDevice_cpp
 ```
 
 ## Kept as they are (12-23)
