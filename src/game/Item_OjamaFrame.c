@@ -1,6 +1,7 @@
 #include "game/voice/RaceVoice.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/Vec.h"
@@ -328,13 +329,6 @@ extern void Vec3_Copy(void *dst, void *src);
 extern void Mtx_Copy(void *dst, void *src);
 
 extern CameraView g_drawEffectCamera;
-
-static inline void ItemObject_TickTimer(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
 
 void Item_Tick_OjamaFrame(ItemObject *self)
 {

@@ -50,32 +50,9 @@ extern "C" int Object_RenderJObjIfWithinRange(LakituStart *self)
     return 1;
 }
 
-static inline unsigned char NeedsEval(HSD_JObj *j) {
-    unsigned char result;
-    if (!j) __assert("jobj.h", 0x25d, "jobj");
-    result = 0;
-    if (!(j->flags & JOBJ_USER_DEFINED_MTX) && (j->flags & JOBJ_MTX_DIRTY)) result = 1;
-    return result;
-}
+#include "game/JObjInline.h"
 static inline void Dirty(HSD_JObj *j) {
-    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT) && j && !NeedsEval(j)) HSD_JObjSetMtxDirtySub(j);
-}
-static inline void SetX(HSD_JObj *j, float v) {
-    if (!j) __assert("jobj.h", 0x3b8, "jobj");
-    j->translate.x = v; Dirty(j);
-}
-static inline void SetY(HSD_JObj *j, float v) {
-    if (!j) __assert("jobj.h", 0x3c6, "jobj");
-    j->translate.y = v; Dirty(j);
-}
-static inline void SetZ(HSD_JObj *j, float v) {
-    if (!j) __assert("jobj.h", 0x3d4, "jobj");
-    j->translate.z = v; Dirty(j);
-}
-static inline void SetYaw(HSD_JObj *j, float v) {
-    if (!j) __assert("jobj.h", 0x2b8, "jobj");
-    if (j->flags & JOBJ_USE_QUATERNION) __assert("jobj.h", 0x2b9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-    j->rotate.y = v; Dirty(j);
+    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT) && j && !HSD_JObjMtxIsDirty(j)) HSD_JObjSetMtxDirtySub(j);
 }
 static inline void HideCountdown(LakituStart *self) {
     for (unsigned i = 0; i < 6; ++i)
@@ -107,14 +84,14 @@ extern "C" int LakituStart_UpdateCountdown(LakituStart *self) {
         float height;
         height = g_lakituStartOffsetY + self->y;
         result.x = dx * offset.z + (-dir.z * offset.x + eye.x);
-        SetX(Archive_GetRootJObj(self->model), result.x);
+        HSD_JObjSetTranslateX(Archive_GetRootJObj(self->model), result.x);
         result.y = height + (dir.y * offset.z + (dy * offset.x + eye.y));
-        SetY(Archive_GetRootJObj(self->model), result.y);
+        HSD_JObjSetTranslateY(Archive_GetRootJObj(self->model), result.y);
         result.z = dir.z * offset.z + (dx * offset.x + eye.z);
-        SetZ(Archive_GetRootJObj(self->model), result.z);
+        HSD_JObjSetTranslateZ(Archive_GetRootJObj(self->model), result.z);
         Vec3f rotation;
         rotation.y = g_lakituStartYawOffset + (float)atan2(dir.x, dir.z);
-        SetYaw(Archive_GetRootJObj(self->model), rotation.y);
+        HSD_JObjSetRotationY(Archive_GetRootJObj(self->model), rotation.y);
     }
     self->frame = Object_GetAnimFrame(self->model);
     if (0.0f == self->released && self->frame >= g_lakituStartReleaseFrame) {

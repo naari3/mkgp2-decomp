@@ -224,54 +224,12 @@ void Object_SetColorAlphaOnly(clNormal3D *obj, float a, void *model) {
 extern void __assert(char *, int, char *);
 extern void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 
-static inline void set_mtx_dirty(HSD_JObj *jobj) {
-    unsigned int flags;
-    unsigned char skip;
-
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x25D, "jobj");
-        }
-        flags = jobj->flags;
-        skip = 0;
-        if (!(flags & 0x00800000) && (flags & 0x40)) {
-            skip = 1;
-        }
-        if (!skip) {
-            HSD_JObjSetMtxDirtySub(jobj);
-        }
-    }
-}
-
-static inline void set_scale_x(HSD_JObj *jobj, float x) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x325, "jobj");
-    }
-    jobj->scale.x = x;
-    set_mtx_dirty(jobj);
-}
-
-static inline void set_scale_y(HSD_JObj *jobj, float y) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x333, "jobj");
-    }
-    jobj->scale.y = y;
-    set_mtx_dirty(jobj);
-}
-
-static inline void set_scale_z(HSD_JObj *jobj, float z) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x341, "jobj");
-    }
-    jobj->scale.z = z;
-    set_mtx_dirty(jobj);
-}
-
+#include "game/JObjInline.h"
 void JObj_SetScale(void *object, HSD_JObj *jobj, float x, float y, float z) {
     if (jobj != 0) {
-        set_scale_x(jobj, x);
-        set_scale_y(jobj, y);
-        set_scale_z(jobj, z);
+        HSD_JObjSetScaleX(jobj, x);
+        HSD_JObjSetScaleY(jobj, y);
+        HSD_JObjSetScaleZ(jobj, z);
     }
 }
 
@@ -610,21 +568,6 @@ void Object_SetEnabled(clNormal3D *object, unsigned char value)
 extern void HSD_MtxGetTranslate(void *, float *);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *);
 
-static inline unsigned char mtx_is_dirty(HSD_JObj *jobj) {
-    unsigned int flags;
-    unsigned char dirty;
-
-    if (jobj == 0) {
-        __assert("jobj.h", 0x25D, "jobj");
-    }
-    flags = jobj->flags;
-    dirty = 0;
-    if (!(flags & 0x00800000) && (flags & 0x40)) {
-        dirty = 1;
-    }
-    return dirty;
-}
-
 int Object_GetJObjPositionVec(clNormal3D *object, float *position) {
     HSD_JObj *jobj = object->root;
 
@@ -659,7 +602,7 @@ void *Object_GetJObjLocalMatrix(clNormal3D *object) {
     if (jobj == 0) {
         __assert("jobj.h", 0x47C, "jobj");
     }
-    if (jobj != 0 && mtx_is_dirty(jobj)) {
+    if (jobj != 0 && HSD_JObjMtxIsDirty(jobj)) {
         HSD_JObjSetupMatrixSub(jobj);
     }
     return jobj->mtx;
@@ -729,18 +672,10 @@ void ObjectTree_BlendOrCopy(void *object, HSD_JObj *src, HSD_JObj *dst, HSD_JObj
 }
 
 
-static inline unsigned char JObj_IsMatrixIndependent(HSD_JObj *jobj)
-{
-    if (jobj == 0) {
-        __assert("jobj.h", 0x25D, "jobj");
-    }
-    return !(jobj->flags & JOBJ_USER_DEFINED_MTX) && (jobj->flags & JOBJ_MTX_DIRTY);
-}
-
 static inline void JObj_RequestMatrixDirty(HSD_JObj *jobj)
 {
     if (jobj != 0) {
-        if (!JObj_IsMatrixIndependent(jobj)) {
+        if (!HSD_JObjMtxIsDirty(jobj)) {
             HSD_JObjSetMtxDirtySub(jobj);
         }
     }
@@ -809,17 +744,6 @@ extern void PSQUATAdd(const Quat *p, const Quat *q, Quat *r);
 extern void PSQUATSubtract(const Quat *p, const Quat *q, Quat *r);
 extern float PSQUATDotProduct(const Quat *p, const Quat *q);
 extern void C_QUATLerp(const Quat *p, const Quat *q, Quat *r, float t);
-
-static inline void HSD_JObjGetRotation(HSD_JObj *jobj, Quat *quat)
-{
-    if (jobj == 0) {
-        __assert("jobj.h", 0x2DD, "jobj");
-    }
-    quat->x = jobj->rotate.x;
-    quat->y = jobj->rotate.y;
-    quat->z = jobj->rotate.z;
-    quat->w = jobj->rotate.w;
-}
 
 void ObjectTree_BlendQuatLerp(void *object, HSD_JObj *src, HSD_JObj *dst,
                               HSD_JObj *blend, float weight)
@@ -1409,18 +1333,6 @@ static inline unsigned char jobj_mtx_is_dirty(HSD_JObj *jobj)
     return result;
 }
 
-static inline void jobj_set_mtx_dirty(HSD_JObj *jobj)
-{
-    if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x25D, "jobj");
-        }
-        if (!jobj_mtx_is_dirty(jobj)) {
-            HSD_JObjSetMtxDirtySub(jobj);
-        }
-    }
-}
-
 static inline void jobj_clear_flags(HSD_JObj *jobj, unsigned int flags)
 {
     if (jobj == 0) {
@@ -1439,7 +1351,7 @@ static inline void jobj_copy_mtx(HSD_JObj *jobj, float (*mtx)[4])
     }
     PSMTXCopy(mtx, jobj->mtx);
     jobj->flags |= (JOBJ_USER_DEFINED_MTX | JOBJ_MTX_INDEPEND_PARNT | JOBJ_MTX_INDEPEND_SRT);
-    jobj_set_mtx_dirty(jobj);
+    HSD_JObjSetMtxDirty(jobj);
 }
 
 extern "C" int Object_ClearAnimBinding(clNormal3D *self)
@@ -1454,7 +1366,7 @@ extern "C" int Object_ClearAnimBinding(clNormal3D *self)
     jobj = self->boundJoint;
     if (jobj != 0) {
         jobj_clear_flags(jobj, 0x03800000);
-        jobj_set_mtx_dirty(jobj);
+        HSD_JObjSetMtxDirty(jobj);
     }
     self->boundJoint = 0;
     return 1;

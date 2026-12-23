@@ -1,6 +1,7 @@
 #include "game/voice/RaceVoice.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/KuppaShellWork.h"
 #include "game/types/Vec.h"
 #include "game/KartItem.h"
@@ -344,13 +345,6 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
 
-static inline void Timer_Tick(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
-
 void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self)
 {
     KuppaShellWork *w = (KuppaShellWork *)(self->work);
@@ -399,9 +393,9 @@ void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self)
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
-    Timer_Tick(&w->timers[0]);
-    Timer_Tick(&w->timers[1]);
-    Timer_Tick(&w->timers[2]);
-    Timer_Tick(&w->timers[3]);
+    ItemObject_TickTimer(&w->timers[0]);
+    ItemObject_TickTimer(&w->timers[1]);
+    ItemObject_TickTimer(&w->timers[2]);
+    ItemObject_TickTimer(&w->timers[3]);
 }
 

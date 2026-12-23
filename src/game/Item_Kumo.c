@@ -1,6 +1,7 @@
 #include "game/voice/RaceVoice.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/CloudItemWork.h"
 #include "game/types/DrawEffect.h"
 #include "game/types/Vec.h"
@@ -683,13 +684,6 @@ extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(void *self);
 extern void VfxEffect_UpdateChildPosScaleAlpha_Helper(void *e, Vec *pos, float scale, float alpha);
 extern void VfxEffect_UpdateChildVisScale_Helper(void *e, Vec *pos, float scale, float alpha);
-
-static inline void ItemObject_TickTimer(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
 
 void Item_Tick_Kumo(ItemObject *self)
 {

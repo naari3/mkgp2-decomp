@@ -47,52 +47,7 @@ CharacterData *GetCharacterDataEntry(int character);
 int sprintf(char *buf, const char *fmt, ...);
 }
 
-static inline unsigned char JObjMtxIsDirty(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x25D, "jobj");
-    }
-    unsigned int flags = jobj->flags;
-    unsigned char dirty = 0;
-    if (!(flags & 0x00800000) && (flags & 0x40)) {
-        dirty = 1;
-    }
-    return dirty;
-}
-
-static inline void JObjSetupMatrix(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x47C, "jobj");
-    }
-    if (jobj != 0) {
-        if (JObjMtxIsDirty(jobj)) {
-            HSD_JObjSetupMatrixSub(jobj);
-        }
-    }
-}
-
-static inline void JObjGetTranslation(HSD_JObj *jobj, Vec3 *t) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x3E4, "jobj");
-    }
-    t->x = jobj->translate.x;
-    t->y = jobj->translate.y;
-    t->z = jobj->translate.z;
-}
-
-static inline void JObjSetTranslate(HSD_JObj *jobj, Vec3 *t) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x3A9, "jobj");
-    }
-    jobj->translate.x = t->x;
-    jobj->translate.y = t->y;
-    jobj->translate.z = t->z;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        if (jobj != 0 && !JObjMtxIsDirty(jobj)) {
-            HSD_JObjSetMtxDirtySub(jobj);
-        }
-    }
-}
-
+#include "game/JObjInline.h"
 #define CLCSORGKARTMODEL_IMPL
 #include "game/types/clCSOrgKartModel.h"
 
@@ -162,17 +117,17 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
     tireJoints[3] = ResolveJointByName(tires, "cart_tireset_rr_joint");
     Vec3 t;
     sprintf(buf, "%s_cart_tire_fl_joint", drivers[character]);
-    JObjGetTranslation(ResolveJointByName(kart, buf), &t);
-    JObjSetTranslate(tireJoints[0], &t);
+    HSD_JObjGetTranslation(ResolveJointByName(kart, buf), &t);
+    HSD_JObjSetTranslate(tireJoints[0], &t);
     sprintf(buf, "%s_cart_tire_fr_joint", drivers[character]);
-    JObjGetTranslation(ResolveJointByName(kart, buf), &t);
-    JObjSetTranslate(tireJoints[1], &t);
+    HSD_JObjGetTranslation(ResolveJointByName(kart, buf), &t);
+    HSD_JObjSetTranslate(tireJoints[1], &t);
     sprintf(buf, "%s_cart_tire_rl_joint", drivers[character]);
-    JObjGetTranslation(ResolveJointByName(kart, buf), &t);
-    JObjSetTranslate(tireJoints[2], &t);
+    HSD_JObjGetTranslation(ResolveJointByName(kart, buf), &t);
+    HSD_JObjSetTranslate(tireJoints[2], &t);
     sprintf(buf, "%s_cart_tire_rr_joint", drivers[character]);
-    JObjGetTranslation(ResolveJointByName(kart, buf), &t);
-    JObjSetTranslate(tireJoints[3], &t);
+    HSD_JObjGetTranslation(ResolveJointByName(kart, buf), &t);
+    HSD_JObjSetTranslate(tireJoints[3], &t);
     HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_big_tire_fl_joint"), 0x10);
     HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_big_tire_fr_joint"), 0x10);
     HSD_JObjSetFlagsAll(ResolveJointByName(tires, "cart_big_tire_rl_joint"), 0x10);

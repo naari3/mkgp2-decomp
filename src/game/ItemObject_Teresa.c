@@ -1,6 +1,7 @@
 #include "game/voice/RaceVoice.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/TeresaWork.h"
 #include "game/types/Vec.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -471,13 +472,6 @@ extern void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 
-static inline void Timer_Tick(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
-
 void ItemObject_Tick_Kind2b_Teresa(ItemObject *self)
 {
     TeresaWork *sub = (TeresaWork *)self->work;
@@ -528,9 +522,9 @@ void ItemObject_Tick_Kind2b_Teresa(ItemObject *self)
 
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
-    Timer_Tick(&sub->timers[0]);
-    Timer_Tick(&sub->timers[1]);
-    Timer_Tick(&sub->timers[2]);
-    Timer_Tick(&sub->timers[3]);
+    ItemObject_TickTimer(&sub->timers[0]);
+    ItemObject_TickTimer(&sub->timers[1]);
+    ItemObject_TickTimer(&sub->timers[2]);
+    ItemObject_TickTimer(&sub->timers[3]);
 }
 

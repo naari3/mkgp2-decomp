@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/BobItemWork.h"
 #include "game/types/c_region.h"
 #include "game/types/Vec.h"
@@ -273,13 +274,6 @@ extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
-
-static inline void ItemObject_TickTimer(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
 
 void Item_Tick_NiseMarioCoin(ItemObject *self)
 {

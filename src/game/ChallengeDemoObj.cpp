@@ -4,29 +4,11 @@
  */
 #include "game/DemoKartScene.h"
 #include "game/types/clCGameDemoMR.h"
+#include "game/JObjInline.h"
 
 extern "C" {
 const char *g_challengeMapMHFile = "MH_challenge_map.dat";
 const char *g_challengeDemoMHPlayerJoint = "MH_challenge_demo_player_set_joint";
-}
-
-static inline void SetupJointMatrix(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x47C, "jobj");
-    }
-    if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x25D, "jobj");
-        }
-        unsigned int flags = jobj->flags;
-        unsigned char dirty = 0;
-        if (!(flags & 0x00800000) && (flags & 0x40)) {
-            dirty = 1;
-        }
-        if (dirty) {
-            HSD_JObjSetupMatrixSub(jobj);
-        }
-    }
 }
 
 clCGameDemoMR::clCGameDemoMR() {
@@ -113,7 +95,7 @@ int clCGameDemoMR::Update() {
     float angle = 0.0f;
     PSMTXScale(matrix, 1.45f, 1.45f, 1.45f);
     HSD_JObj *j = joint;
-    SetupJointMatrix(j);
+    HSD_JObjSetupMatrix(j);
     PSMTXConcat(j->mtx, matrix, matrix);
     Vec cur;
     cur.x = matrix[0][3];

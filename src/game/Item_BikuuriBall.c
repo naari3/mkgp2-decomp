@@ -1,6 +1,7 @@
 /* ---- Item_BikuuriBall.c ---- */
 #include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/Item.h"
@@ -204,13 +205,6 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 }
 
 extern void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
-
-static inline void ItemObject_TickTimer(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
 
 void Item_Tick_BikuuriBall(ItemObject *self)
 {

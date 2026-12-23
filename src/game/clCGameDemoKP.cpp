@@ -45,21 +45,9 @@ void HSD_JObjSetFlagsAll(HSD_JObj *jobj, unsigned int flags);
 void HSD_JObjClearFlagsAll(HSD_JObj *jobj, unsigned int flags);
 }
 
-/* jobj.h inlines */
-static inline unsigned char DemoJObjMtxIsDirty(HSD_JObj *jobj) {
-    unsigned char result;
-    if (!jobj) {
-        __assert("jobj.h", 0x25D, "jobj");
-    }
-    result = 0;
-    if (!(jobj->flags & JOBJ_USER_DEFINED_MTX) && (jobj->flags & JOBJ_MTX_DIRTY)) {
-        result = 1;
-    }
-    return result;
-}
-
+#include "game/JObjInline.h"
 static inline void DemoJObjSetMtxDirty(HSD_JObj *jobj) {
-    if (jobj && !DemoJObjMtxIsDirty(jobj)) {
+    if (jobj && !HSD_JObjMtxIsDirty(jobj)) {
         HSD_JObjSetMtxDirtySub(jobj);
     }
 }
@@ -68,7 +56,7 @@ static inline void DemoJObjSetupMatrix(HSD_JObj *jobj) {
     if (!jobj) {
         return;
     }
-    if (DemoJObjMtxIsDirty(jobj)) {
+    if (HSD_JObjMtxIsDirty(jobj)) {
         HSD_JObjSetupMatrixSub(jobj);
     }
 }
@@ -79,49 +67,6 @@ static inline float (*DemoJObjGetMtxPtr(HSD_JObj *jobj))[4] {
     }
     DemoJObjSetupMatrix(jobj);
     return jobj->mtx;
-}
-
-static inline void DemoJObjSetRotationY(HSD_JObj *jobj, float y) {
-    if (!jobj) {
-        __assert("jobj.h", 0x2B8, "jobj");
-    }
-    if (jobj->flags & JOBJ_USE_QUATERNION) {
-        __assert("jobj.h", 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-    }
-    jobj->rotate.y = y;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        DemoJObjSetMtxDirty(jobj);
-    }
-}
-
-static inline void DemoJObjSetScaleX(HSD_JObj *jobj, float x) {
-    if (!jobj) {
-        __assert("jobj.h", 0x325, "jobj");
-    }
-    jobj->scale.x = x;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        DemoJObjSetMtxDirty(jobj);
-    }
-}
-
-static inline void DemoJObjSetScaleY(HSD_JObj *jobj, float y) {
-    if (!jobj) {
-        __assert("jobj.h", 0x333, "jobj");
-    }
-    jobj->scale.y = y;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        DemoJObjSetMtxDirty(jobj);
-    }
-}
-
-static inline void DemoJObjSetScaleZ(HSD_JObj *jobj, float z) {
-    if (!jobj) {
-        __assert("jobj.h", 0x341, "jobj");
-    }
-    jobj->scale.z = z;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        DemoJObjSetMtxDirty(jobj);
-    }
 }
 
 static inline void DemoJObjSetTranslate(HSD_JObj *jobj, const Vec *t) {
@@ -262,9 +207,9 @@ int clCGameDemoKP::Update() {
         } else {
             HSD_JObjClearFlagsAll(effectJoints[0], JOBJ_HIDDEN);
             float k = Saturate_Double((time - 85.0f) / 15.0f, 0.0f, 1.0f);
-            DemoJObjSetScaleX(effectJoints[0], 1.2f * k + 1.0f);
-            DemoJObjSetScaleY(effectJoints[0], 0.5f * k + 1.0f);
-            DemoJObjSetScaleZ(effectJoints[0], 1.2f * k + 1.0f);
+            HSD_JObjSetScaleX(effectJoints[0], 1.2f * k + 1.0f);
+            HSD_JObjSetScaleY(effectJoints[0], 0.5f * k + 1.0f);
+            HSD_JObjSetScaleZ(effectJoints[0], 1.2f * k + 1.0f);
             JObjTree_SetAdjustColorAlpha(effectJoints[0], 255 - (int)(255.0f * k));
         }
     }
@@ -274,9 +219,9 @@ int clCGameDemoKP::Update() {
         } else {
             HSD_JObjClearFlagsAll(effectJoints[1], JOBJ_HIDDEN);
             float k = Saturate_Double((time - 90.0f) / 15.0f, 0.0f, 1.0f);
-            DemoJObjSetScaleX(effectJoints[1], 1.2f * k + 1.0f);
-            DemoJObjSetScaleY(effectJoints[1], 0.5f * k + 1.0f);
-            DemoJObjSetScaleZ(effectJoints[1], 1.2f * k + 1.0f);
+            HSD_JObjSetScaleX(effectJoints[1], 1.2f * k + 1.0f);
+            HSD_JObjSetScaleY(effectJoints[1], 0.5f * k + 1.0f);
+            HSD_JObjSetScaleZ(effectJoints[1], 1.2f * k + 1.0f);
             JObjTree_SetAdjustColorAlpha(effectJoints[1], 255 - (int)(255.0f * k));
         }
     }
@@ -294,8 +239,8 @@ int clCGameDemoKP::Update() {
             DemoJObjSetTranslate(effectJoints[2], &pos);
             if (time >= 70.0f) {
                 float k = Saturate_Double((time - 70.0f) / 10.0f, 0.0f, 1.0f);
-                DemoJObjSetScaleX(effectJoints[2], 0.8f * k + 1.0f);
-                DemoJObjSetScaleY(effectJoints[2], 1.0f - 0.9f * k);
+                HSD_JObjSetScaleX(effectJoints[2], 0.8f * k + 1.0f);
+                HSD_JObjSetScaleY(effectJoints[2], 1.0f - 0.9f * k);
             }
             JObjTree_TranslateTObjs(effectJoints[2], g_demoKPEffectTexU, g_demoKPEffectTexV);
         }
@@ -319,8 +264,8 @@ int clCGameDemoKP::Update() {
     if (boneSpeed >= 6.283184f) {
         boneSpeed -= 6.283184f;
     }
-    DemoJObjSetRotationY(bones[3], boneFrame);
-    DemoJObjSetRotationY(bones[4], boneSpeed);
+    HSD_JObjSetRotationY(bones[3], boneFrame);
+    HSD_JObjSetRotationY(bones[4], boneSpeed);
     Vec prev;
     prev.x = matrix[0][3];
     prev.y = matrix[1][3];

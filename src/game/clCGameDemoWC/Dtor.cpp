@@ -50,20 +50,7 @@ clCGameDemoWC::clCGameDemoWC()
     SetResourceLoadingFlag(1);
 }
 
-/* HSD jobj.h inlines retain their independent argument assertions. */
-static inline int JointMatrixIsDirty(HSD_JObj *joint)
-{
-    unsigned char dirty;
-    if (!joint) __assert("jobj.h", 0x25d, "jobj");
-    dirty = 0;
-    if (!(joint->flags & JOBJ_USER_DEFINED_MTX) && (joint->flags & JOBJ_MTX_DIRTY)) dirty = 1;
-    return dirty;
-}
-static inline void JointSetupMatrix(HSD_JObj *joint)
-{
-    if (!joint) __assert("jobj.h", 0x47c, "jobj");
-    if (joint && JointMatrixIsDirty(joint)) HSD_JObjSetupMatrixSub(joint);
-}
+#include "game/JObjInline.h"
 static inline void SceneSetFrame(clACamera *scene, float frame)
 {
     if (!(scene->frame < 0.0f) && !(frame < 0.0f)) {
@@ -91,7 +78,7 @@ int clCGameDemoWC::Update()
     previous.z = this->matrix[2][3];
     PSMTXScale(this->matrix, 1.45f, 1.45f, 1.45f);
     joint = this->joint;
-    JointSetupMatrix(joint);
+    HSD_JObjSetupMatrix(joint);
     PSMTXConcat(joint->mtx, this->matrix, this->matrix);
     current.x = this->matrix[0][3];
     current.y = this->matrix[1][3];

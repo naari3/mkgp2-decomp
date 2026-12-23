@@ -1,5 +1,6 @@
 #include "game/types/BoomerangWork.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/types/Vec.h"
 #include "game/types/PaceKey.h"
@@ -525,13 +526,6 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
 
-static inline void Timer_Tick(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
-
 void BoomerangItem_Tick(ItemObject *self)
 {
     BoomerangWork *w = &self->boomerang;
@@ -627,9 +621,9 @@ void BoomerangItem_Tick(ItemObject *self)
         w->sub->sprite.animated = self->sprite.animated;
         SpriteSlot_SetTransform(&w->sub->sprite, w->sub->position, w->sub->rotation, w->sub->scale);
     }
-    Timer_Tick(&w->timers[0]);
-    Timer_Tick(&w->timers[1]);
-    Timer_Tick(&w->timers[2]);
-    Timer_Tick(&w->timers[3]);
+    ItemObject_TickTimer(&w->timers[0]);
+    ItemObject_TickTimer(&w->timers[1]);
+    ItemObject_TickTimer(&w->timers[2]);
+    ItemObject_TickTimer(&w->timers[3]);
 }
 

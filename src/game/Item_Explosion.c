@@ -1,5 +1,6 @@
 #include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/Item.h"
@@ -20,13 +21,6 @@ extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
 extern void Effect_DustBurst4_Update(unsigned char *self);
-
-static inline void ItemObject_TickTimer(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
 
 void Item_Tick_BikuuriBallBurst(ItemObject *self)
 {

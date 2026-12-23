@@ -17,28 +17,7 @@ extern void KartTireFX_ApplyAndRender(void *fx);
 extern void Object_SetAnimBinding(void *obj, float (*mtx)[4], int flag);
 extern void Object_DriveAnimMatrix(void *obj);
 
-static inline void SetupJointMatrix(HSD_JObj *jobj)
-{
-    if (jobj == 0) {
-        __assert("jobj.h", 0x47C, "jobj");
-    }
-    if (jobj != 0) {
-        unsigned int flags;
-        unsigned char dirty;
-        if (jobj == 0) {
-            __assert("jobj.h", 0x25D, "jobj");
-        }
-        flags = jobj->flags;
-        dirty = 0;
-        if (!(flags & 0x00800000) && (flags & 0x40)) {
-            dirty = 1;
-        }
-        if (dirty) {
-            HSD_JObjSetupMatrixSub(jobj);
-        }
-    }
-}
-
+#include "game/JObjInline.h"
 void KartPreview_Draw(KartPreview *self)
 {
     HSD_JObj *j;
@@ -50,7 +29,7 @@ void KartPreview_Draw(KartPreview *self)
     KartTireFX_ApplyAndRender(self->tireFx);
     Object_RenderJObjTree(self->body, 7);
     if (self->attach != 0 && (j = self->attachJoint) != 0) {
-        SetupJointMatrix(j);
+        HSD_JObjSetupMatrix(j);
         Object_SetAnimBinding(self->attach, j->mtx, 0);
         Object_DriveAnimMatrix(self->attach);
         Object_RenderJObjTree(self->attach, 7);
@@ -89,42 +68,6 @@ float Vec3_Magnitude(float *v);
 void __assert(const char *file, int line, const char *expr);
 void clNormal3D_Exec(void *obj);
 extern float g_kartSteerStep;
-}
-
-static inline int HSD_JObjMtxIsDirty(HSD_JObj *jobj)
-{
-    unsigned char result;
-    if (!jobj) {
-        __assert("jobj.h", 0x25d, "jobj");
-    }
-    result = 0;
-    if (!(jobj->flags & JOBJ_USER_DEFINED_MTX) && (jobj->flags & JOBJ_MTX_DIRTY)) {
-        result = 1;
-    }
-    return result;
-}
-
-static inline void HSD_JObjSetTranslateY(HSD_JObj *jobj, float y)
-{
-    if (!jobj) {
-        __assert("jobj.h", 0x3c6, "jobj");
-    }
-    jobj->translate.y = y;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        if (jobj != 0 && !HSD_JObjMtxIsDirty(jobj)) {
-            HSD_JObjSetMtxDirtySub(jobj);
-        }
-    }
-}
-
-static inline void HSD_JObjSetupMatrix(HSD_JObj *jobj)
-{
-    if (jobj == 0) {
-        __assert("jobj.h", 0x47C, "jobj");
-    }
-    if (jobj != 0 && HSD_JObjMtxIsDirty(jobj)) {
-        HSD_JObjSetupMatrixSub(jobj);
-    }
 }
 
 extern "C" int KartPreview_Update(KartPreview *s, float target)
@@ -410,23 +353,11 @@ void KartTireFX_SetVisibleAll4Wheels(KartTireFX *fx, int visible);
 void clNormal3D_SetAnimLoop(clNormal3D *obj, float t, int anim, float a, float b, float c);
 }
 
-static inline bool JObjMtxIsDirty(HSD_JObj *jobj) {
-    bool result;
-    if (jobj == 0) {
-        __assert("jobj.h", 0x25D, "jobj");
-    }
-    result = false;
-    if (!(jobj->flags & JOBJ_USER_DEFINED_MTX) && (jobj->flags & JOBJ_MTX_DIRTY)) {
-        result = true;
-    }
-    return result;
-}
-
 static inline void JObjSetupMatrix(HSD_JObj *jobj) {
     if (jobj == 0) {
         return;
     }
-    if (JObjMtxIsDirty(jobj)) {
+    if (HSD_JObjMtxIsDirty(jobj)) {
         HSD_JObjSetupMatrixSub(jobj);
     }
 }

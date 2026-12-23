@@ -140,6 +140,7 @@ struct Hinoko {
     }
     void Spawn();
     void Update();
+    void MoveEmber(Ember *e);
 };
 
 #include "game/types/clMapEffectParts.h"
@@ -1386,8 +1387,6 @@ clDNStartDino::~clDNStartDino() {
 
 void clDNStartDino::Update() {
     Vec3f local;
-    Vec3f eye9;
-    Vec3f eye;
     if (gate == 0 || fire == 0) {
         return;
     }
@@ -1398,33 +1397,7 @@ void clDNStartDino::Update() {
         Animate();
         return;
     }
-    hideFire = 1;
-    hideGate = 1;
-    if (g_cupId >= CUP_MR_CHALLENGE) {
-        CObj_GetEyePosition(GetCourseScene3D(), &eye9);
-        float z = eye9.z;
-        hideGate = 0;
-        hideFire = 0;
-        if (z >= lbl_806DB544) {
-            if (jointSet != 0) {
-                fireL = ResolveJointByName(gate, "DNA_FIRE_L_joint");
-                fireR = ResolveJointByName(gate, "DNA_FIRE_R_joint");
-            }
-        } else if (jointSet != 1) {
-            fireL = ResolveJointByName(gate, "DNA_FIRE_L_1_joint");
-            fireR = ResolveJointByName(gate, "DNA_FIRE_R_1_joint");
-        }
-    } else {
-        CObj_GetEyePosition(GetCourseScene3D(), &eye);
-        if (eye.x >= kFireShowArea[0] && eye.x <= kFireShowArea[2]) {
-            if (eye.z >= kFireShowArea[1] && eye.z <= kFireShowArea[3]) {
-                hideFire = 0;
-            }
-            if (eye.z >= kGateShowArea[1] && eye.z <= kGateShowArea[3]) {
-                hideGate = 0;
-            }
-        }
-    }
+    UpdateVisible();
     if (g_gameMode == GAMEMODE_VS) {
         Animate();
         return;
@@ -1470,17 +1443,7 @@ void clDNStartDino::Update() {
             }
         } else {
             FirePuff *p = &puffs[i];
-            p->pos.x = p->vel.x * p->speed + p->pos.x;
-            p->pos.y = p->vel.y * p->speed + p->pos.y;
-            p->pos.z = p->vel.z * p->speed + p->pos.z;
-            p->scale += p->dscale;
-            p->vel.y += p->lift;
-            p->speed -= lbl_806DB514;
-            p->alpha -= p->fade;
-            p->dscale *= lbl_806DB548;
-            if (p->alpha <= lbl_806DB524) {
-                p->active = 0;
-            }
+            MovePuff(p);
         }
     }
     if (hideFire == 0) {
@@ -1544,6 +1507,63 @@ void clDNStartDino::SpawnFire() {
     }
 }
 
+/* ASSUMED function boundaries (MovePuff, UpdateVisible here, Hinoko::MoveEmber
+ * at the end of the file). The float pool has -4400 and 0.98 between Draw's
+ * and SpawnFire's literals although Update, which uses them, is compiled
+ * after SpawnFire; and it starts with the ember movement's literals although
+ * Hinoko::Spawn is first in .text. So these parts of the two Update functions
+ * were ordinary member functions at these places: -inline deferred compiles
+ * the file from the bottom up, automatic inlining expands them into Update
+ * and the linker drops their own copies. Checked with the constants written
+ * as literals (docs/thread_tips.md, "Reading the source structure from the
+ * float pool"); the names are ours. */
+void clDNStartDino::MovePuff(FirePuff *p) {
+    p->pos.x = p->vel.x * p->speed + p->pos.x;
+    p->pos.y = p->vel.y * p->speed + p->pos.y;
+    p->pos.z = p->vel.z * p->speed + p->pos.z;
+    p->scale += p->dscale;
+    p->vel.y += p->lift;
+    p->speed -= lbl_806DB514;
+    p->alpha -= p->fade;
+    p->dscale *= lbl_806DB548;
+    if (p->alpha <= lbl_806DB524) {
+        p->active = 0;
+    }
+}
+
+void clDNStartDino::UpdateVisible() {
+    Vec3f eye;
+    Vec3f challengeEye;
+
+    hideFire = 1;
+    hideGate = 1;
+    if (g_cupId >= CUP_MR_CHALLENGE) {
+        CObj_GetEyePosition(GetCourseScene3D(), &challengeEye);
+        float z = challengeEye.z;
+        hideGate = 0;
+        hideFire = 0;
+        if (z >= lbl_806DB544) {
+            if (jointSet != 0) {
+                fireL = ResolveJointByName(gate, "DNA_FIRE_L_joint");
+                fireR = ResolveJointByName(gate, "DNA_FIRE_R_joint");
+            }
+        } else if (jointSet != 1) {
+            fireL = ResolveJointByName(gate, "DNA_FIRE_L_1_joint");
+            fireR = ResolveJointByName(gate, "DNA_FIRE_R_1_joint");
+        }
+    } else {
+        CObj_GetEyePosition(GetCourseScene3D(), &eye);
+        if (eye.x >= kFireShowArea[0] && eye.x <= kFireShowArea[2]) {
+            if (eye.z >= kFireShowArea[1] && eye.z <= kFireShowArea[3]) {
+                hideFire = 0;
+            }
+            if (eye.z >= kGateShowArea[1] && eye.z <= kGateShowArea[3]) {
+                hideGate = 0;
+            }
+        }
+    }
+}
+
 void clDNStartDino::Draw() {
     Mtx m;
     int i;
@@ -1580,19 +1600,7 @@ void Hinoko::Update() {
     for (int i = 0; i < 20; i++) {
         Ember *e = &embers[i];
         if (e->active == 1) {
-            e->pos.x += e->vel.x * e->speed * (lbl_806DB50C * Rand() + lbl_806DB508);
-            e->pos.y += e->vel.y * e->speed + lbl_806DB510 * Rand();
-            e->pos.z += e->vel.z * e->speed + (Rand() - lbl_806DB508);
-            e->vel.x += e->accel.x;
-            e->vel.y += e->accel.y;
-            e->vel.z += e->accel.z;
-            e->speed -= lbl_806DB514;
-            e->scale += lbl_806DB518;
-            e->alpha -= lbl_806DB51C;
-            e->vel.y *= lbl_806DB520;
-            if (e->alpha <= lbl_806DB524) {
-                e->active = 0;
-            }
+            MoveEmber(e);
         } else if (active == 1 && cooldown == 0) {
             Spawn();
         }
@@ -1652,5 +1660,22 @@ Hinoko::Hinoko() {
         for (int i = 0; i < 20; i++) {
             embers[i].active = 0;
         }
+    }
+}
+
+/* ASSUMED boundary, see MovePuff: compiled first, its literals open the float pool. */
+void Hinoko::MoveEmber(Ember *e) {
+    e->pos.x += e->vel.x * e->speed * (lbl_806DB50C * Rand() + lbl_806DB508);
+    e->pos.y += e->vel.y * e->speed + lbl_806DB510 * Rand();
+    e->pos.z += e->vel.z * e->speed + (Rand() - lbl_806DB508);
+    e->vel.x += e->accel.x;
+    e->vel.y += e->accel.y;
+    e->vel.z += e->accel.z;
+    e->speed -= lbl_806DB514;
+    e->scale += lbl_806DB518;
+    e->alpha -= lbl_806DB51C;
+    e->vel.y *= lbl_806DB520;
+    if (e->alpha <= lbl_806DB524) {
+        e->active = 0;
     }
 }

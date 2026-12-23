@@ -14,6 +14,7 @@
 #include "game/types/text_word.h"
 #include "game/types/Vec.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/AnimState.h"
@@ -161,12 +162,6 @@ static inline void Mtx44_Translate_ByValue__CharaPop12_Update(float dst[4][4], f
 #endif
 extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
 extern void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
-static inline void ItemObject_TickTimer(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
 /* The callee takes the struct by value here: block-scope prototype. */
 #ifdef __MWERKS__
 #define SpriteSlot_SetTransform_ByValue__KartAttachedSpin_Update(arg0_, arg1_, arg2_, arg3_) { extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale); SpriteSlot_SetTransform(arg0_, arg1_, arg2_, arg3_); }

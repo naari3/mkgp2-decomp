@@ -1,5 +1,6 @@
 #include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/Item.h"
@@ -258,13 +259,6 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
 extern void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
-
-static inline void ItemObject_TickTimer(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
 
 void Item_Tick_HanakusoBakudan(ItemObject *self)
 {

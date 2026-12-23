@@ -1,5 +1,6 @@
 #include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/EnrakuWork.h"
 #include "game/types/Vec.h"
 #include "game/ItemTracker.h"
@@ -324,13 +325,6 @@ extern void SpriteSlot_TickAnim(void *slot);
 extern void JointByName_GetWorldPosition(void *out, void *slot, const char *name);
 extern void Effect_SmokeCloud_DriveSubslots(unsigned char *e, Vec pos, Vec dir, float alpha);
 
-static inline void Timer_Tick(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
-
 void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
 {
     EnrakuWork *w = (EnrakuWork *)(self->work);
@@ -418,9 +412,9 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
             Effect_SmokeCloud_DriveSubslots(w->eff, jp, d, 0.0f);
         }
     }
-    Timer_Tick(&w->timers[0]);
-    Timer_Tick(&w->timers[1]);
-    Timer_Tick(&w->timers[2]);
-    Timer_Tick(&w->timers[3]);
+    ItemObject_TickTimer(&w->timers[0]);
+    ItemObject_TickTimer(&w->timers[1]);
+    ItemObject_TickTimer(&w->timers[2]);
+    ItemObject_TickTimer(&w->timers[3]);
 }
 

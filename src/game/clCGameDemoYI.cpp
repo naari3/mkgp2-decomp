@@ -19,6 +19,7 @@ struct LineBuffer {
 
 #include "game/types/CollisionFile.h"
 #include "game/types/clCGameDemoYI.h"
+#include "game/JObjInline.h"
 
 extern "C" {
 int sprintf(char *s, const char *format, ...);
@@ -33,46 +34,6 @@ const char *GetCollisionFilename(void);
 void Collision_SetGlobalData(void *data, int arg);
 void CollisionFile_Destroy(CollisionFile *c, int del);
 void CoinSystem_Init(DemoCoinSet *coins, int arg);
-}
-
-static inline float HSD_JObjGetTranslationX(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x3F1, "jobj");
-    }
-    return jobj->translate.x;
-}
-
-static inline float HSD_JObjGetTranslationY(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x3FD, "jobj");
-    }
-    return jobj->translate.y;
-}
-
-static inline float HSD_JObjGetTranslationZ(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x409, "jobj");
-    }
-    return jobj->translate.z;
-}
-
-static inline void SetupJointMatrix(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x47C, "jobj");
-    }
-    if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x25D, "jobj");
-        }
-        unsigned int flags = jobj->flags;
-        unsigned char dirty = 0;
-        if (!(flags & 0x00800000) && (flags & 0x40)) {
-            dirty = 1;
-        }
-        if (dirty) {
-            HSD_JObjSetupMatrixSub(jobj);
-        }
-    }
 }
 
 clCGameDemoYI::clCGameDemoYI() {
@@ -175,7 +136,7 @@ int clCGameDemoYI::Update() {
     prev.z = matrix[2][3];
     PSMTXScale(matrix, 1.45f, 1.45f, 1.45f);
     HSD_JObj *j = joint;
-    SetupJointMatrix(j);
+    HSD_JObjSetupMatrix(j);
     PSMTXConcat(j->mtx, matrix, matrix);
     Vec cur;
     cur.x = matrix[0][3];

@@ -5504,6 +5504,43 @@ clFlowRound.c lost its fakematch mark (`opt_common_subs off`), both
   and the functions compare equal, commit, then
   `OWN_POOL_PADOK=1 tools/own_pool.py` for splits and autodata.
 
+- clDNStartDino.cpp, same reading (12-23): target pool `0.5 0.7 -0.5 0.02
+  0.008 0.01 0.975 0 | 3 2.5 0.1 1 -0.01 0.005 | 800 | -4400 0.98 | 0.6 4 ...`
+  against .text Hinoko::Spawn, Hinoko::Update, Draw, SpawnFire, Update. The
+  caller's literals come before the callee's twice, so the ember movement
+  (Hinoko::MoveEmber, last in the file), the puff movement (MovePuff) and the
+  camera test (UpdateVisible, both between SpawnFire and Draw) are ordinary
+  members again; with literals the float part of the pool is then exactly
+  the target's. Landed with the named constants still in place, because
+  Hinoko::Spawn does not match with literals yet (18 words, registers only:
+  the target gives 0.5 and 0.7 the highest FPRs f5/f4 and the three scale
+  components f3..f1, i.e. the constants were created before the scale was
+  read; with literals ours come out the other way round). Tried on the
+  literal version, all 18 to 22 words off: the volatile form as it is, the
+  plain form, sums written out in Spawn, scale locals first, `half` as a
+  local or as a parameter, the scale as three float parameters or a
+  reference, the z velocity as a local before the call. Two bounds found on
+  the way: a helper for the whole ember set-up, or an inline taking six
+  parameters, brings Spawn under 31 statements and Hinoko::Update then
+  swallows it (1076 bytes), so the original body was written out in Spawn.
+  The pool also holds "jobj.h" and "jobj" behind the floats (own_pool.py
+  writes those).
+
+- ThinkBoxCreate.cpp, same reading (12-23), owns 0x806DA3E0..0x806DA428 now:
+  target `... 0 | 2.4 conv | 4.2 | 60 0.25 | ...` where our one inline
+  FollowBonus(mode) gave `60 0.25 4.2 2.4 conv`. Two ordinary functions
+  behind CalcTargetSpeed (FollowBonusFar, then FollowBonusNear) give the
+  target order; the `mode == 2 ? 2.4f : 4.2000003f` went away, and
+  4.2000003f is `2.4f * 1.75f` folded (4.2f has other bits).
+- A float register swap that appears only with literals (a literal in f30
+  where the target has f31, next to a variable): the literal was an inline
+  function's parameter. clEnemyThinkBoxVSsvr::Update: nine forms with the 0
+  as a local, hoisted or written in place stayed 4 words off; the record
+  loop as an inline `UpdateRecords(int &i, base, &position, 0.0f,
+  position.z)` (the shape FrameUpdatePairs already has on the Grand Prix
+  side) matches. With its own `int i` the same inline is 39 words off
+  (integer registers), so the counter is the caller's.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -6395,6 +6432,46 @@ header 3 -> 2, noheader 30 -> 21, cursor 5, unknown 47 -> 25, notview 30.
   CoinStrPcb (clCGameKP), Pair (clCSPartsTARanking), JointByNameView
   (SpriteSlot, lane 3), Node (clMiyazaki), SceneTpl (DbgMenu).
 
+### ModelBank.cpp + ItemModelSet.cpp were one unit (lane 2, 12-23 05:10Z)
+
+Evidence: ItemModelSet's constructor reached its strings as
+ModelBank_rodata_803BF440 + 0x708.. (one base register for the unit's
+.rodata, so both had to be in one unit); .text, extab and extabindex are
+contiguous; the character names in .sdata2 (0x806DA778.., an autodata unit)
+sit right before ItemModelSet's .sdata2; ItemModelSet's strings are in
+.rodata, so it was built with -rostr like ModelBank. After
+`join_units.py` (which dropped both units' rename entries: restore
+ModelBank's by hand) the ItemModelPool view and the owned byte array became
+plain string literals, and the character names became literals too: the
+short ones land in .sdata2 by themselves and "MSPACMAN" (9 bytes) in .rodata.
+
+### Searching for units that are one file (lane 2, 12-23 05:10Z)
+
+Two mechanical scans over build/GNLJ82/src/**/*.o (scripts were throwaway):
+1. a base register formed with `addi rX, sym@l` and then used with a
+   displacement that leaves `sym` and lands in another unit's section;
+2. a relocation to an unnamed object (`lbl_`, `X_rodata_N`, `@N`) that splits.txt
+   places in a different real unit.
+Most hits are noise: autodata .sdata2 float pools shared by many units,
+vtables whose register is reused, loop end pointers. What was left:
+- joined: ModelBank + ItemModelSet (base + 0x708), ItemAliasSprite + ItemTables
+  (ItemTables' strings interleaved with ItemAliasSprite's .rodata objects).
+- strong but blocked: PlayerDataCard -> PlayerData_AllCupsCleared3rd ->
+  PlayerData.cpp. PlayerDataCard reads its messages as offsets from
+  PlayerData's .rodata, but AllCupsCleared3rd sits between them and only
+  matches with GC/1.2.5n (its 8-step loop is unrolled with `addi r3,r3,1`
+  per step; the default compiler folds the offsets), and PlayerData.cpp uses
+  `-inline deferred,noauto`.
+- weak, left alone: Item_WaraiBukuro .. Item_Tick_Killer2Shot (8 units): the
+  strings and tables of RarryX, KannsyakuDama, PetitMonster, BossGaraga and
+  Killer2Shot sit in WaraiBukuro's .rodata range, but in .text order with no
+  padding, so separate units fit too. clCSPartsPlayDemo reads two strings of
+  clCSScenePlayDemo (lane 3's range). Five units read clMenuInput_data_803FDF28
+  and two read clTimeupDisp_data_804ECAC0: shared globals, not one file.
+- The `sSpeedCurves` copies (63 of them, each at the start of a unit's
+  .rodata) are not a reliable unit boundary: units that never included the
+  header have none.
+
 ## Function-body readability, lane 1 (12-23)
 
 `python3 tools/decomp_style.py [--unused]` counts decompiler leftovers in
@@ -6473,3 +6550,22 @@ Kept as numbers for lack of a name source: cup 0 (collision file "grd"),
 g_roundIndex 0-7, SE ids (no name table in the DOL), item ids named "***".
 BGM (ClSound stream file table) and voice ids (RaceVoice file table) have
 names but live in lane 3's range.
+
+## Flags and state numbers (lane 1, 12-23)
+
+- `JOBJ_*` (all bits, sysdolphin names) live in game/types/HSD_JObj.h; the
+  game's own assert strings ("!(jobj->flags & JOBJ_USE_QUATERNION)") match.
+- ItemObject.h: `ITEM_STATE_SPAWN/ACTIVE/REACT/DONE` (state 0-3, the same in
+  every item tick) and `ITEM_STEP_SETUP/RUN` for the switches whose first
+  case sets up and falls into a case that only breaks. DrawEffect.h has
+  `DRAWEFFECT_STATE_SETUP/RUN` for the same idiom. Other step/subStep/mode
+  values differ per item and keep their numbers.
+- clResultInterface::State (result scene per state) and clRsContinue::Route
+  (scene per continue route) are class enums read off the scene each case
+  creates.
+- InputButtons.h names only the bits clInputJAMMA derives from the analog
+  inputs (steer past +-0.6, pedals past 0.7). The cabinet buttons (0x400,
+  0x800, 0x1000, ...) are cursor/decide in the test menus, but which JVS
+  button each is stays unproven, so they keep their numbers.
+- Applying: `ENUM_HDR=<struct header> python3 tools/enum_apply.py VAR PREFIX
+  FILES`; check each receiver's type (a file can have several `self` types).

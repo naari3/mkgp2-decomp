@@ -38,6 +38,8 @@ struct clDNStartDino : clMapEffectParts {
     virtual void Update();
     virtual void Draw();
     void SpawnFire();
+    void MovePuff(FirePuff *p);
+    void UpdateVisible();
     void Animate();
 };
 

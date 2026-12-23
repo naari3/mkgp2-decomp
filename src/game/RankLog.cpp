@@ -6,6 +6,7 @@
  *
  * -inline deferred: the functions are defined in reverse address order. */
 #include "game/mapeffect/clItemboxCheck.h"
+#include "game/objtable/ZoneTable.h"
 #include "game/types/size_t.h"
 
 void operator delete(void *) throw();
@@ -554,8 +555,6 @@ extern int g_rankLogPrevZone;  /* previous hazard zone */
 extern float *KartDriver_GetKartRootMtx(void *driver);
 extern float KartItem_GetMaxSpeedWithBonus(void *car);
 extern float KartMovement_GetVelocityMagnitude(KartDriver *obj);
-extern void *ZoneTable_Get(void);
-extern int ZoneTable_FindContaining(void *zones, Vec *pos);
 
 
 }

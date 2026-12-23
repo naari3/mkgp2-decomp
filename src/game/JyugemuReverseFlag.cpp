@@ -32,49 +32,10 @@ void clNormal3D_SetAnimLoop(clNormal3D *n, float a, int mode, float b, float c, 
 
 #include "game/types/JointTransform.h"
 static inline JointTransform *Transform(HSD_JObj *j) { return (JointTransform *)&j->rotate; }
-static inline unsigned char MatrixDirty(HSD_JObj *j) {
-    unsigned int flags;
-    unsigned char clean;
-    if (!j) __assert("jobj.h", 0x25d, "jobj");
-    flags = j->flags;
-    clean = 0;
-    if (!(flags & 0x800000) && (flags & 0x40)) clean = 1;
-    return clean;
-}
+#include "game/JObjInline.h"
 static inline void Dirty(HSD_JObj *j) {
-    if (j && !MatrixDirty(j)) HSD_JObjSetMtxDirtySub(j);
+    if (j && !HSD_JObjMtxIsDirty(j)) HSD_JObjSetMtxDirtySub(j);
 }
-static inline void SetX(HSD_JObj *j, float v) {
-    if (!j) __assert("jobj.h", 0x3b8, "jobj");
-    Transform(j)->translation[0] = v;
-    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) Dirty(j);
-}
-static inline void SetY(HSD_JObj *j, float v) {
-    if (!j) __assert("jobj.h", 0x3c6, "jobj");
-    Transform(j)->translation[1] = v;
-    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) Dirty(j);
-}
-static inline void SetZ(HSD_JObj *j, float v) {
-    if (!j) __assert("jobj.h", 0x3d4, "jobj");
-    Transform(j)->translation[2] = v;
-    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) Dirty(j);
-}
-static inline void RotateY(HSD_JObj *j, float v) {
-    if (!j) __assert("jobj.h", 0x2b8, "jobj");
-    if (j->flags & JOBJ_USE_QUATERNION) __assert("jobj.h", 0x2b9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-    Transform(j)->rotation[1] = v;
-    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) Dirty(j);
-}
-
-
-static inline void SetScale(HSD_JObj *j, Vec3 *scale) {
-    if (!j) __assert("jobj.h", 0x316, "jobj");
-    Transform(j)->scale[0] = scale->x;
-    Transform(j)->scale[1] = scale->y;
-    Transform(j)->scale[2] = scale->z;
-    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) Dirty(j);
-}
-
 /* Add the animated vertical displacement to the kart-relative height. */
 static inline float FlagHeight(float y, float bob) { return y + bob; }
 
@@ -93,7 +54,7 @@ JyugemuReverseFlag::JyugemuReverseFlag(void *driver_) {
     if (this->model == 0) return;
     clNormal3D_SetAnimLoop(this->model, 0.0f, 0, 1.0f, 0.0f, 100.0f);
     Vec3 scale = { 0.75f, 0.75f, 0.75f };
-    SetScale(Archive_GetRootJObj(this->model), &scale);
+    HSD_JObjSetScale(Archive_GetRootJObj(this->model), &scale);
     this->driver = driver_;
 }
 
@@ -127,9 +88,9 @@ int JyugemuReverseFlag::Tick() {
     }
     bob = 40.0f * (float)sin(this->phase);
     matrix = KartDriver_GetKartRootMtx(this->driver);
-    SetX(Archive_GetRootJObj(this->model), matrix[0][3]);
-    SetY(Archive_GetRootJObj(this->model), FlagHeight(28.0f + matrix[1][3], bob));
-    SetZ(Archive_GetRootJObj(this->model), matrix[2][3]);
+    HSD_JObjSetTranslateX(Archive_GetRootJObj(this->model), matrix[0][3]);
+    HSD_JObjSetTranslateY(Archive_GetRootJObj(this->model), FlagHeight(28.0f + matrix[1][3], bob));
+    HSD_JObjSetTranslateZ(Archive_GetRootJObj(this->model), matrix[2][3]);
     camera = GetCourseScene3D();
     if (camera) {
         CObj_GetEyePosition(camera, &eye);
@@ -137,7 +98,7 @@ int JyugemuReverseFlag::Tick() {
         Vec3_Subtract(&target, &eye, &direction);
         direction.y = 0.0f;
         Vec3_Normalize(&direction, &direction);
-        RotateY(Archive_GetRootJObj(this->model), 3.1415927f + (float)atan2(direction.x, direction.z));
+        HSD_JObjSetRotationY(Archive_GetRootJObj(this->model), 3.1415927f + (float)atan2(direction.x, direction.z));
     }
     clNormal3D_Exec(this->model);
     Object_DriveAnimMatrix(this->model);

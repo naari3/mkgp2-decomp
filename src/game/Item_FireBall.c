@@ -2,6 +2,7 @@
 #include "game/GameIds.h"
 #include "game/types/DrawEffect.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/ThrownItemWork.h"
 #include "game/types/Vec.h"
 #include "game/KartItem.h"
@@ -443,13 +444,6 @@ extern void SpriteSlot_SetScaleUniform(void *slot, float s);
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 
-static inline void Timer_Tick(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
-
 static inline void Item8010670C_Finish(ItemObject *self, ThrownItemWork *w)
 {
     switch (self->mode) {
@@ -577,9 +571,9 @@ void Item_Tick_FireBall(ItemObject *self)
         w->fx[0x28] = self->sprite.animated;
         *(float *)(w->fx + 0x154) = self->sprite.frame / 15.0f;
     }
-    Timer_Tick(&w->timers[0]);
-    Timer_Tick(&w->timers[1]);
-    Timer_Tick(&w->timers[2]);
-    Timer_Tick(&w->timers[3]);
+    ItemObject_TickTimer(&w->timers[0]);
+    ItemObject_TickTimer(&w->timers[1]);
+    ItemObject_TickTimer(&w->timers[2]);
+    ItemObject_TickTimer(&w->timers[3]);
 }
 
