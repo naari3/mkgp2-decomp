@@ -6309,9 +6309,9 @@ Findings that may help later:
   the flag that frees the await-then-free placeholder and the homing match.
 - RivalRun: RRRivalAI is the C view of RIRival; both share RIRivalInfo
   (0x04 is the drift boost; > 0 marks a fast rival).
-### Second round (lane 2, 12-23 05:00Z): 115 -> 87
+### Second round (lane 2, 12-23 05:00Z): 115 -> 86
 
-header 3 -> 2, noheader 30 -> 21, cursor 5, unknown 47 -> 29, notview 30.
+header 3 -> 2, noheader 30 -> 21, cursor 5, unknown 47 -> 28, notview 30.
 
 - ThinkBoxCreate: one clEnemyThinkBox family (GrandPrix 0x30, the others
   0x14) plus AISystem (game/types/AISystem.h; AI_SystemInit is its
@@ -6330,7 +6330,11 @@ header 3 -> 2, noheader 30 -> 21, cursor 5, unknown 47 -> 29, notview 30.
   the star ItemObject and its StarWork, Spinner = G2DLoad's sprite
   description (its 0x08/0x0C are sin and -cos of the angle, not an anchor),
   PosCache and MarkerHandle (HomingMarker.cpp) = EffectHandle,
-  BrakeHoldState = clCGame (0x04 is the idle-input hold time).
+  BrakeHoldState = clCGame (0x04 is the idle-input hold time), SpecialFace
+  (clRom.cpp) = SpecialFaceSource (0x30 is the corner count, 3).
+- clCamera's 0x48-byte projection block (0x3034, CObj_GetLineBufferPtr)
+  has three views still: LineBuffer (clCGameDemoYI), ProjParams (LensFlare)
+  and Cam (RainScreen). A struct for it in clCamera.h would fold all three.
 - Known but left as views: CoinJumpFlasher_Partial (ISESlot.c) is
   clCarObject (0x20 isPlayer, 0x38 camera, 0xFF renderGateFF) and
   VisualEffectHolder (KartItemRender.c) is TornadoEffect, but both units
