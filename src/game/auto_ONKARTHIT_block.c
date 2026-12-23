@@ -890,15 +890,6 @@ struct KartDriver;
 
 
 
-/* kart root matrix view (3x4 row-major, translation at column 3) */
-typedef struct KartRootMtxView {
-    char pad_0x0[0xc];
-    float posX;             /* 0xc */
-    char pad_0x10[0xc];
-    float posY;             /* 0x1c */
-    char pad_0x20[0xc];
-    float posZ;             /* 0x2c */
-} KartRootMtxView;
 
 /* frame-update view of the car object (kart slot, player flag, movement, coins) */
 
@@ -1314,7 +1305,7 @@ extern "C" unsigned char KartItem_OnKartHit(clCarObject *self, KartDriver *victi
     OnHitEvent ev;              /* sp+0x94 */
     ItemEffectBus *bus;          /* r25 */
     unsigned char fresh;        /* r26 */
-    KartRootMtxView *rm;        /* r29 */
+    float (*rm)[4];             /* r29: the victim's root matrix, translation in column 3 */
     unsigned char b28;          /* r28 */
     unsigned char b27;          /* r27 */
     unsigned char b26;          /* r26 (reuse) */
@@ -1338,7 +1329,7 @@ extern "C" unsigned char KartItem_OnKartHit(clCarObject *self, KartDriver *victi
                 return 0;
             }
         }
-        rm = (KartRootMtxView *)KartDriver_GetKartRootMtx(victim);
+        rm = (float (*)[4])KartDriver_GetKartRootMtx(victim);
         drv = self->driver.p;
         if ((drv->itemBus->mask & 0x30000000ULL) == 0) {
             float *t;
@@ -1350,7 +1341,7 @@ extern "C" unsigned char KartItem_OnKartHit(clCarObject *self, KartDriver *victi
             }
             {
                 float dot;
-                OnHit_Sub3(pd, rm->posX, rm->posY, rm->posZ, pA);
+                OnHit_Sub3(pd, rm[0][3], rm[1][3], rm[2][3], pA);
                 dot = pd[0] * pA[0] + pd[1] * pA[1] + pd[2] * pA[2];
                 if (dot > 0.0f) {
                     KartReaction_Side(drv);
@@ -1396,7 +1387,7 @@ extern "C" unsigned char KartItem_OnKartHit(clCarObject *self, KartDriver *victi
                 self->coinCount = self->driver.p->coins;
             }
         }
-        KartItem_ApplyImpactImpulseAndRumble((CarObject *)self, 1, rm->posX, rm->posY, rm->posZ);
+        KartItem_ApplyImpactImpulseAndRumble((CarObject *)self, 1, rm[0][3], rm[1][3], rm[2][3]);
         if (self->resultSePlayed == 1) {
             return 1;
         }
@@ -1425,9 +1416,9 @@ extern "C" unsigned char KartItem_OnKartHit(clCarObject *self, KartDriver *victi
                 float mb12 = pB[12];
                 float mb13 = pB[13];
                 float mb14 = pB[14];
-                float sy = rm->posY + mb13;
-                float sx = rm->posX + mb12;
-                float sz = rm->posZ + mb14;
+                float sy = rm[1][3] + mb13;
+                float sx = rm[0][3] + mb12;
+                float sz = rm[2][3] + mb14;
                 my = 0.5f * sy;
                 mx = 0.5f * sx;
                 mz = 0.5f * sz;
