@@ -7778,6 +7778,12 @@ file-scope prototype that repeats an earlier one (same return and parameter
 types; names, `void`, `extern "C"` ignored; #if blocks left alone). On 12-23
 it took about 300 lines out of 35 units below 0x80140000 with the dol
 unchanged. Build, check the sha and run host_check after it.
+`python3 -I tools/reindent_flat.py FILE` clang-formats only the function and
+struct bodies that were pasted flush left (ColumnLimit 0, includes not
+sorted, the file's own function brace style); run it until it prints
+"none". It changes no code, but a file with a PC port patch then fails that
+patch's hunks, so leave patched files alone (CardCreate_Page, KartItem and
+Sci2Card_BuildRetryReceiptLine were done on 12-23).
 
 ## Free functions left as they are, and why (lane 2, 12-23)
 
