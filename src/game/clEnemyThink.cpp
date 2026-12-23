@@ -253,9 +253,8 @@ void OverlayText(int layer,int x,int y,const char *,...);
 }
 extern "C" {
 extern void *g_pathSystem;
-void Path_ResetCursorForKart(void *, int);
+#include "game/PathManager.h"
 void GetStartPosition(int, float *, float *, float *);
-int PathManager_RegisterCarObject(void *, float *, float *, float *, int, KartDriver *, int);
 void DebugPrintf(const char *, ...);
 void KartItem_SetField2ac(KartDriver *, int);
 KartTuningEntry *GetKartTuningEntry(void *, int, int, int);
