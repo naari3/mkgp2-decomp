@@ -1,5 +1,6 @@
 /* Reverse-run minigame: real clCGameWC and compiler-emitted RTTI. */
 #include "game/types/ItemObject.h"
+#include "game/ClRomTable_PurgeAll.h"
 #include "game/Scene3D.h"
 #include "game/ItemObjectManager.h"
 #include "game/types/clCarObject.h"
@@ -24,7 +25,6 @@ extern "C" {
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern void ClRomTable_PurgeAll();
 #include "game/MemoryManager_Alloc.h"
 #include "game/RaceContext.h"
 #include "game/SceneDrawList.h"

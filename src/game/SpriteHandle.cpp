@@ -1,4 +1,5 @@
 #include "game/types/c_region.h"
+#include "game/clItemBoxManager.h"
 C_REGION_BEGIN
 /*
  * Sprite handle TU, 0x8011D890..0x801223E8: texture slot loading
@@ -702,7 +703,6 @@ signed char ResourceTable_GetFlagsByte(int id);
 void ResourceTable_GetScaleXY(int id, float *x, float *y);
 void *memset(void *p, int c, unsigned long n);
 void __destroy_arr(void *, void *, unsigned long, unsigned long);
-void DoublyLinkedList_Init(void *);
 extern unsigned int g_spriteLists[];
 void __construct_array(void *, void *, void *, unsigned long, unsigned long);
 void *__register_global_object(void *, void *, void *);

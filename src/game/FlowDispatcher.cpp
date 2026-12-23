@@ -1,4 +1,5 @@
 #include "game/sprite/Sprite.h"
+#include "game/TCPConn.h"
 #include "game/clsound/ClSound.h"
 #include "game/FlowDispatcher_private.h"
 
@@ -286,7 +287,6 @@ int Vtable_CallSlot2(FlowObject *);
 void GXDrawDone();
 void Flow_TransitionTo(FlowDispatcher *, int);
 void DebugOverlay_Dispatch(FlowDispatcher *);
-void Timer_Decrement();
 #include "game/PCBCheck.h"
 unsigned char ServiceButton_Handler();
 void Profiler_ResetWriteIndex();

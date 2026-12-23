@@ -5,6 +5,7 @@
  */
 
 #include "game/SceneFog.h"
+#include "game/ClRomTable_PurgeAll.h"
 #include "game/Scene3D.h"
 #include "game/ItemObjectManager.h"
 #include "game/clNormal3D.h"
@@ -126,7 +127,6 @@ extern unsigned int lbl_806D72E4;
 extern unsigned int lbl_806D72E8;
 Vec3 g_suikaCamEye;
 Vec3 g_suikaCamInterest;
-extern void ClRomTable_PurgeAll();
 #include "game/MemoryManager_Alloc.h"
 #include "game/SceneDrawList.h"
 #include "game/clRom.h"

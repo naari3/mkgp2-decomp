@@ -179,7 +179,6 @@ namespace unit_KartPhysics_UpdateSmoothing {
 extern "C" {
 extern float lbl_806DA448, lbl_806DA44C;
 extern int g_roundIndex, g_cupId;
-void *GetEnemyParam();
 }
 /* The world matrix reset: zero and one are loaded once and stored. */
 static inline void smoothingReset(EnemyRunMatrix &matrix) {

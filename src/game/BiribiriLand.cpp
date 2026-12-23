@@ -1,6 +1,8 @@
 /* clNormal3D is a class (constructed further down); declare it in C++ mode
  * before the item headers name it. */
 #include "game/types/WeatherSystem.h"
+#include "game/LakituStart.h"
+#include "game/ClRomTable_PurgeAll.h"
 #include "game/Scene3D.h"
 #include "game/clNormal3D.h"
 #include "game/types/clCarObject.h"
@@ -28,7 +30,6 @@ void DrawEffect_TickAndCull(void);
 #include "game/ItemObjectManager.h"
 #include "game/types/ItemObject.h"
 #include "game/car.h"
-void Object_RenderJObjIfWithinRange(void *o);
 #include "game/TransitionEffect.h"
 #include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
@@ -477,7 +478,6 @@ extern "C" {
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern void ClRomTable_PurgeAll();
 #include "game/MemoryManager_Alloc.h"
 #include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"

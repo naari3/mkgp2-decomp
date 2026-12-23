@@ -1,5 +1,6 @@
 #pragma cplusplus on
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/Cull_SphereInFrustum.h"
 #include "game/Scene3D.h"
 #include "game/KartItem.h"
 #include "game/clNormal3D.h"
@@ -36,7 +37,6 @@ HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 void PSVECAdd(const Vec *a, const Vec *b, Vec *ab);
 double cos(double);
 double sin(double);
-unsigned char Cull_SphereVisibleEx(const Vec *p, Vec *out, float r);
 void CourseObjects_Activate(void);
 void CoinRows_CollectAll(void);
 void CoinRows_Draw(void);

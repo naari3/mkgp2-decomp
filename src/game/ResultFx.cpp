@@ -1,5 +1,8 @@
 extern "C" {
 #include "game/misc3d/Draw2D.h"
+#include "game/SpriteGroupCreate.h"
+#include "game/CourseTables.h"
+#include "game/GetTextureByIdAndLang.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/MiniGame.h"
 #include "game/GameIds.h"
@@ -26,9 +29,6 @@ extern "C" {
 extern void PreloadResource(int resId);
 extern void ReleaseResource(int resId);
 extern void SpriteHandle_Destroy(int h);
-extern void SpriteGroup_CreateOrInit(void *out, const char *name, int mode, float a, float b);
-extern const char *GetTextureByIdAndLang(int id, int lang);
-extern int Cup_GetName(int id, int lang);
 }
 
 #include "game/types/InputPlayer.h"
@@ -40,7 +40,6 @@ inline ResCtrl::~ResCtrl() {}
 extern "C" {
 extern void SpriteHandle_DrawOnce(void *res, int n);
 extern const char *Course_GetTexture(int cup, int line, int lang);
-extern unsigned char IsCardValid(void);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern unsigned long strlen(const char *s);
 
