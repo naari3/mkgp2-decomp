@@ -14,7 +14,7 @@ extern "C" {
 extern int g_cardErrorCode;
 extern int g_cardErrorAction;
 extern PlayerData g_playerData;
-extern const char clCardErrCheck_rodata_803BFEF8[];
+extern const char g_mnCardSysSourceFile[];
 void DebugPrintf(const char *fmt, ...);
 void card_save_trigger(int mode);
 #include "game/Sci2CardRW.h"
@@ -178,7 +178,7 @@ extern "C" int CardErr_CheckRead(int code) {
     case 2:
     case 6:
     default:
-        DebugPrintf("%s %d\n", clCardErrCheck_rodata_803BFEF8, 0xD7);
+        DebugPrintf("%s %d\n", g_mnCardSysSourceFile, 0xD7);
         card_send_read_cmd_init();
         g_cardErrorAction = 9;
         break;
@@ -217,7 +217,7 @@ extern "C" int CardErr_CheckCleaning(int code, unsigned char clean) {
     case 6:
     default:
         if (clean == 1) {
-            DebugPrintf("%s %d\n", clCardErrCheck_rodata_803BFEF8, 0x6D);
+            DebugPrintf("%s %d\n", g_mnCardSysSourceFile, 0x6D);
             card_send_cleaning_cmd_init();
         }
         g_cardErrorAction = 9;

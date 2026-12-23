@@ -1029,7 +1029,7 @@ static const char sBazookaBananaJoint[28] = "item_bazooka_banana_joint";
 static const char sBazookaPoisonBananaJoint[32] = "item_bazooka_doku_banana_joint";
 static const char sBazookaDashMushroomJoint[32] = "item_bazooka_dash_kinoko_joint";
 static const char sBazookaKillerJoint[28] = "item_bazooka_killer_joint";
-extern const char KartDriver_InitFull_rodata_802EADBC[40] = "!(jobj->flags & JOBJ_USE_QUATERNION)";
+extern const char sJObjNoQuatAssert[40] = "!(jobj->flags & JOBJ_USE_QUATERNION)";
 static const char sMametchiHappyHeadJoint[32] = "hchara_mametch_haed_happy_joint";
 static const char sMametchiNormalHeadJoint[32] = "chara_mametch_haed_normal_joint";
 static const char sMametchiSadHeadJoint[32] = "chara_mametch_haed_sad_joint";
@@ -1816,7 +1816,7 @@ static inline void HSD_JObjSetRotationY(HSD_JObj *jobj, float y) {
         __assert("jobj.h", 0x2b8, "jobj");
     }
     if (jobj->flags & JOBJ_USE_QUATERNION) {
-        __assert("jobj.h", 0x2b9, KartDriver_InitFull_rodata_802EADBC);
+        __assert("jobj.h", 0x2b9, sJObjNoQuatAssert);
     }
     jobj->rotate.y = y;
     if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
@@ -1922,7 +1922,7 @@ static inline void HSD_JObjSetRotationZ(HSD_JObj *jobj, float z) {
         __assert("jobj.h", 0x2cc, "jobj");
     }
     if (jobj->flags & JOBJ_USE_QUATERNION) {
-        __assert("jobj.h", 0x2cd, KartDriver_InitFull_rodata_802EADBC);
+        __assert("jobj.h", 0x2cd, sJObjNoQuatAssert);
     }
     jobj->rotate.z = z;
     if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
@@ -2432,7 +2432,7 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
         steering = (float)bounce;
         HSD_JObj *joint = obj->barJoint;
         if (!joint) __assert("jobj.h", 0x2A4, "jobj");
-        if (joint->flags & JOBJ_USE_QUATERNION) __assert("jobj.h", 0x2A5, KartDriver_InitFull_rodata_802EADBC);
+        if (joint->flags & JOBJ_USE_QUATERNION) __assert("jobj.h", 0x2A5, sJObjNoQuatAssert);
         joint->rotate.x = (float)(0.017453292519943295 * steering);
         if (!(joint->flags & JOBJ_MTX_INDEPEND_SRT) && joint && !MatrixDirty(joint)) HSD_JObjSetMtxDirtySub(joint);
     }

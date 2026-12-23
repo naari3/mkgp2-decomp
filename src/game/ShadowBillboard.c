@@ -34,7 +34,7 @@ extern const float g_shadowBillboardCamTable[13][2][4] = {
     {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 55.0f, 10.0f}},
 };
 extern const float lbl_802EE4C0[3] = {1.0f, 0.7f, 0.9f};
-extern const float ShadowBillboard_LerpMtx4x4_rodata_802EE4CC[3] = {0.075f, 0.075f, 0.075f};
+extern const float sShadowLerpRates[3] = {0.075f, 0.075f, 0.075f};
 
 #include "game/MathInline.h"
 
@@ -149,7 +149,7 @@ void ShadowBillboard_LerpMtx4x4(ShadowBillboard *sb, const float *target, float 
     t = Saturate_Double(70.0f * t, 0.6f, 1.0f);
     for (i = 0; i < 3; i++) {
         int row = i * 4;
-        LerpRow(sb, target, t, ShadowBillboard_LerpMtx4x4_rodata_802EE4CC[i], row);
+        LerpRow(sb, target, t, sShadowLerpRates[i], row);
     }
     Mtx34_Orthonormalize((float (*)[4])sb->camMtx);
     CopyPosition((Vec3f *)(sb->camMtx + 12), (const Vec3f *)(target + 12));

@@ -7,11 +7,9 @@
 #include "game/types/CountdownResStep.h"
 
 
-const char clCardErrCheck_rodata_803BFEF8[52] = {
-    77, 110, 67, 97, 114, 100, 83, 121, 115, 46, 99, 112,
-    112, 0, 0, 0, 99, 108, 89, 84, 97, 115, 107, 77,
-    97, 110, 97, 103, 101, 114, 60, 99, 108, 77, 110, 84,
-    97, 115, 107, 73, 110, 116, 101, 114, 102, 97, 99, 101,
-    62, 0, 0, 0
-};
+/* The source file name clCardErrCheck prints with a line number, then the task manager
+ * class name the code never reads. */
+const char g_mnCardSysSourceFile[52] =
+    "MnCardSys.cpp\0\0\0"
+    "clYTaskManager<clMnTaskInterface>\0\0";
 
