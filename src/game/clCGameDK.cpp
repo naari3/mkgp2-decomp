@@ -254,7 +254,7 @@ void HUD_FrameUpdate(void *);
 void HudManager_ShowChallengeResult(void *, int, int, int);
 void KartMovement_ResetOnGoal(void *);
 void KartMovement_ResetOnTimeout(void *);
-int Object_SetByte10_Return1(void *, int);
+#include "game/CObjLineBuffer.h"
 unsigned char HudManager_ResultOverlayDone(void *);
 }
 
