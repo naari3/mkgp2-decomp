@@ -105,6 +105,9 @@ if it spells them):
   (cart_tire.dat), obj10 -> kartPose, anims14 -> anims, obj24/jobj28 ->
   ponytail/ponytailJoint (pony.dat, Peach), jobj2C..38 -> tireSetFL/FR/RL/RR,
   jobj3C/40/44 -> handGooJoint/handPaJoint/handFinJoint.
+- WeatherSystem: flag10/fade14 -> loopA8On/loopA8Fade, flag18/fade1c ->
+  loopCAOn/loopCAFade, fade24 -> loopBFFade (the looping SEs it fades and
+  ducks the BGM under).
 
 ## Kept as they are (12-23)
 
