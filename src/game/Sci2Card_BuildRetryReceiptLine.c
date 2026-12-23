@@ -19,9 +19,9 @@ static const char lbl_80317D90[] = "  %s %6s%s";
 static const char lbl_80317D9C[] = " %4s%2s%2s%2s%2s";
 /* The score receipt layout: one format string and its printer line per row. */
 typedef struct ScoreReceiptFormat {
-const char *format;
-unsigned char line;
-unsigned char reserved[3];
+    const char *format;
+    unsigned char line;
+    unsigned char reserved[3];
 } ScoreReceiptFormat;
 static const ScoreReceiptFormat sScoreReceiptFormats[10] = {
     { (const char *)&sScoreReceiptTitleFormat, 0 },
@@ -256,9 +256,9 @@ extern const char *g_receiptRetryTitle[2];
 extern unsigned char g_cardSaveMode;
 extern char g_receiptNumberText[7];
 typedef struct RetryReceiptFormat {
-const char *format;
-unsigned char rows;
-unsigned char reserved[3];
+    const char *format;
+    unsigned char rows;
+    unsigned char reserved[3];
 } RetryReceiptFormat;
 static inline const char *Retry_WinLabel(void) { if (isJapanese() == 0) return (const char *)sReceiptVsRace; return "VERSUS"; }
 static inline char *Retry_WinDigits(void) {
@@ -744,9 +744,8 @@ unsigned char Sci2Card_WriteTrackData_StartFlow(void) {
     g_cardCmdResult = card_send_track_data(Sci2Card_Singleton_Get(), g_cardTrackBuf, 0x45, 0);
     return 1;
 }
-static inline unsigned char Eject_IsPending(void)
-{
-return g_cardEjected != 0;
+static inline unsigned char Eject_IsPending(void) {
+    return g_cardEjected != 0;
 }
 unsigned char Sci2Card_EjectAndFinalize_Step(void) {
     if (!ServiceLatch_CheckTriggered()) {
@@ -1096,38 +1095,36 @@ unsigned char option);
 #include "game/types/Stopwatch.h"
 extern "C" {
 extern struct Stopwatch g_cardSaveStartTick;
-unsigned char card_rw_kick_state_machine(void)
-{
-if (g_abortReceiptPending == 1) {
-return 0;
+unsigned char card_rw_kick_state_machine(void) {
+    if (g_abortReceiptPending == 1) {
+        return 0;
+    }
+    g_cardSaveStartTick.m_start = OSGetTick();
+    g_cardPrintErrorCode = 0;
+    g_cardCmdBusy = 1;
+    g_cardCmdResult = 0;
+    g_cardCmdRetriesLeft = 5;
+    if (!ServiceLatch_CheckTriggered()) {
+        g_cardPrintErrorCode = 1;
+        return 1;
+    }
+    g_cardEjected = 0;
+    g_cardCmdStep = 0;
+    g_cardRwSubState = 0;
+    card_rw_state_machine();
+    return 1;
 }
-g_cardSaveStartTick.m_start = OSGetTick();
-g_cardPrintErrorCode = 0;
-g_cardCmdBusy = 1;
-g_cardCmdResult = 0;
-g_cardCmdRetriesLeft = 5;
-if (!ServiceLatch_CheckTriggered()) {
-g_cardPrintErrorCode = 1;
-return 1;
-}
-g_cardEjected = 0;
-g_cardCmdStep = 0;
-g_cardRwSubState = 0;
-card_rw_state_machine();
-return 1;
-}
-unsigned char card_read_tick(void)
-{
-if (!ServiceLatch_CheckTriggered()) {
-return 1;
-}
-if (card_read_state_machine() == 1) {
-if (g_cardPrintErrorCode == 1 && g_cardUnpackStatus != 5) {
-g_registerReceiptStep = 0;
-}
-return 1;
-}
-return 0;
+unsigned char card_read_tick(void) {
+    if (!ServiceLatch_CheckTriggered()) {
+        return 1;
+    }
+    if (card_read_state_machine() == 1) {
+        if (g_cardPrintErrorCode == 1 && g_cardUnpackStatus != 5) {
+            g_registerReceiptStep = 0;
+        }
+        return 1;
+    }
+    return 0;
 }
 unsigned char card_send_read_cmd_init(void) {
     g_cardPrintErrorCode = 0;
@@ -1314,7 +1311,7 @@ unsigned char card_send_read_cmd_init_dup_unused(void) {
 
 /* ==== game/card_is_ejected.c (0x8009838c) ==== */
 unsigned int card_is_ejected(void) {
-return g_cardEjected != 0;
+    return g_cardEjected != 0;
 }
 
 /* ==== game/CardPingCommand.c (0x800983a0) ==== */
@@ -1460,9 +1457,9 @@ unsigned char card_send_ping_cmd_init(void) {
 
 /* ==== game/card_ping_clear_pending_flag.c (0x80098790) ==== */
 void card_ping_clear_pending_flag(void) {
-if (g_cardInReader == 0) {
-g_cleaningForceReset = 0;
-}
+    if (g_cardInReader == 0) {
+        g_cleaningForceReset = 0;
+    }
 }
 
 /* ==== game/CardCleaningCommand.c (0x800987a8) ==== */
@@ -1677,9 +1674,8 @@ unsigned char card_eject_init(void) {
 }
 
 /* ==== game/card_rw_get_substate.c (0x80098e48) ==== */
-int card_rw_get_substate(void)
-{
-return g_cardCmdSubStep;
+int card_rw_get_substate(void) {
+    return g_cardCmdSubStep;
 }
 
 /* ==== game/CardForceBackup.c (0x80098e50) ==== */
@@ -1702,16 +1698,16 @@ extern "C" {
 /* ==== game/Sci2Card_FlagReceiptTestEnable.c (0x800991d8) ==== */
 extern unsigned char g_cardReceiptTestFlag;
 void Sci2Card_FlagReceiptTestEnable(void) {
-g_cardReceiptTestFlag = 1;
+    g_cardReceiptTestFlag = 1;
 }
 unsigned char Sci2Card_GetReceiptTestFlag(void) {
-return g_cardReceiptTestFlag;
+    return g_cardReceiptTestFlag;
 }
 int Sci2Card_GetUnpackStatusCode(void) {
-return g_cardUnpackStatus;
+    return g_cardUnpackStatus;
 }
 unsigned char Sci2Card_IsCardInReader(void) {
-return g_cardInReader;
+    return g_cardInReader;
 }
 
 /* ==== game/Sci2Card_PollResponseStatusTri.c (0x800991fc) ==== */
@@ -1736,9 +1732,8 @@ int Sci2Card_PollResponseStatusTri(void) {
 
 
 /* ==== game/Sci2Card_GetPrintErrorCode.c (0x8009927c) ==== */
-int Sci2Card_GetPrintErrorCode(void)
-{
-return g_cardPrintErrorCode;
+int Sci2Card_GetPrintErrorCode(void) {
+    return g_cardPrintErrorCode;
 }
 
 /* ==== game/Sci2Card_ResetRetryAndStatus.c (0x80099284) ==== */
