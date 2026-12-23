@@ -58,7 +58,7 @@ clMnCardT0::~clMnCardT0() {
 void clMnCardT0::Start() { clMnCardT0 *self = this;
 
     int mode;
-    void *p;
+    clMnTaskInterface *p;
 
     if (ServiceValue_Get()) {
         self->fade->Set(0, 0x78, 0x78);
@@ -73,7 +73,7 @@ void clMnCardT0::Start() { clMnCardT0 *self = this;
     }
     p = MnTaskManager_Find(self->seq.get(), 8);
     if (p != 0) {
-        clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>((clMnTaskInterface *)p), g_cardMenuTimeouts[0] + 1);
+        clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>(p), g_cardMenuTimeouts[0] + 1);
     }
     {
         StepSeq *seq = (StepSeq *)self->seq.get();
@@ -100,10 +100,10 @@ void clMnCardT0::Start() { clMnCardT0 *self = this;
 
 inline void clMnCardT0::Close() {
     clMnTaskManager_Kill(seq.get(), 8);
-    void *p = MnTaskManager_Find(seq.get(), 9);
-    if (p) clMnPedalSprTask_Close(dynamic_cast<clMnPedalSprTask *>((clMnTaskInterface *)p));
+    clMnTaskInterface *p = MnTaskManager_Find(seq.get(), 9);
+    if (p) clMnPedalSprTask_Close(dynamic_cast<clMnPedalSprTask *>(p));
     p = MnTaskManager_Find(seq.get(), 10);
-    if (p) clMnHandleTask_Close(dynamic_cast<clMnHandleTask *>((clMnTaskInterface *)p));
+    if (p) clMnHandleTask_Close(dynamic_cast<clMnHandleTask *>(p));
     MsgPopup_Close(); state = 9;
 }
 
@@ -113,8 +113,8 @@ void clMnCardT0::Advance() { clMnCardT0 *self = this;
     if (p) self->result = dynamic_cast<clMnCardT00 *>((clMnTaskInterface *)p)->cursor;
     int n = 0;
     if (p) n = dynamic_cast<clMnCardT00 *>((clMnTaskInterface *)p)->timer;
-    void *o = MnTaskManager_Find(self->seq.get(), 8);
-    if (o) clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>((clMnTaskInterface *)o), n);
+    clMnTaskInterface *o = MnTaskManager_Find(self->seq.get(), 8);
+    if (o) clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>(o), n);
     if (!p) {
         p = (void *)clMnSetting_GetInstance()->mode;
         if (self->result == 0) {
@@ -144,7 +144,7 @@ void clMnCardT0::Advance() { clMnCardT0 *self = this;
 void clMnCardT0::Update() { clMnCardT0 *self = this;
 
     int n4;
-    void *p4;
+    clMnTaskInterface *p4;
     clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
     switch (self->state) {
     case 0: Start(); break;
@@ -168,22 +168,22 @@ void clMnCardT0::Update() { clMnCardT0 *self = this;
     case 3: Advance(); break;
     case 4: {
         p4 = MnTaskManager_Find(self->seq.get(), 3);
-        if (p4) self->result = dynamic_cast<clMnCardT01 *>((clMnTaskInterface *)p4)->cursor;
+        if (p4) self->result = dynamic_cast<clMnCardT01 *>(p4)->cursor;
         n4 = 0;
-        if (p4) n4 = dynamic_cast<clMnCardT01 *>((clMnTaskInterface *)p4)->timer;
-        void *q = MnTaskManager_Find(self->seq.get(), 8);
-        if (q) clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>((clMnTaskInterface *)q), n4);
+        if (p4) n4 = dynamic_cast<clMnCardT01 *>(p4)->timer;
+        clMnTaskInterface *q = MnTaskManager_Find(self->seq.get(), 8);
+        if (q) clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>(q), n4);
         if (!p4) self->state = 8;
         break;
     }
     case 5: {
         int n;
-        void *p = MnTaskManager_Find(self->seq.get(), 4);
-        if (p) self->result = dynamic_cast<clMnCardT02 *>((clMnTaskInterface *)p)->cursor;
+        clMnTaskInterface *p = MnTaskManager_Find(self->seq.get(), 4);
+        if (p) self->result = dynamic_cast<clMnCardT02 *>(p)->cursor;
         n = 0;
-        if (p) n = dynamic_cast<clMnCardT02 *>((clMnTaskInterface *)p)->timer;
-        void *q = MnTaskManager_Find(self->seq.get(), 8);
-        if (q) clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>((clMnTaskInterface *)q), n);
+        if (p) n = dynamic_cast<clMnCardT02 *>(p)->timer;
+        clMnTaskInterface *q = MnTaskManager_Find(self->seq.get(), 8);
+        if (q) clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>(q), n);
         if (!p) self->state = 8;
         break;
     }
@@ -227,7 +227,7 @@ void clMnCard::Update() {
     if (done == 0) {
         clMnTaskInterface *p = MnTaskManager_Find(seq.get(), 0);
         if (p != 0) {
-            step = dynamic_cast<clMnCardT0 *>((clMnTaskInterface *)p)->result;
+            step = dynamic_cast<clMnCardT0 *>(p)->result;
         }
         if (seq->entries.count <= 0) done = 1;
         seq->Update();

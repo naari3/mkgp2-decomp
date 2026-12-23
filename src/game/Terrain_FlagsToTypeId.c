@@ -107,7 +107,7 @@ static inline float Terrain_SlipForFlags(unsigned int flags, int cup)
 {
     unsigned int f = flags & 0xA00000;
     float v = 1.0f;
-    if (cup == 2 && g_courseVariantIdx == 1) {
+    if (cup == CUP_DK && g_courseVariantIdx == 1) {
         v = 0.9f;
     }
     if (f & 0x200000) {
@@ -127,7 +127,7 @@ float Terrain_GetSlipFactor(unsigned int flags)
     unsigned int hi = flags;
     unsigned int f = flags & 0xFF0FFFFF;
     long cup = g_cupId;
-    if (cup == 2 && (f & 0x80)) {
+    if (cup == CUP_DK && (f & 0x80)) {
         f &= ~0x80;
         f |= 0x40;
         hi = Terrain_PatchHi(flags);

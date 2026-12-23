@@ -266,8 +266,8 @@ void GabyouTripleChild_Update(ItemObject *self)
     if (sub->fx != 0) {
         trail = sTrailEnd;
         Mtx_TransposeToMtx44(m44b, self->sprite.matrix);
-        Mtx44_TransformVec3(&((DrawEffect *)sub->fx)->pos, m44b, trail);
-        ((DrawEffect *)sub->fx)->scale = self->scale;
+        Mtx44_TransformVec3(&sub->fx->pos, m44b, trail);
+        sub->fx->scale = self->scale;
     }
     if (sub->timers[0] != 0) {
         sub->timers[0] = sub->timers[0] - 1;

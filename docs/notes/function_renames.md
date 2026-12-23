@@ -1389,6 +1389,18 @@ name (addresses unchanged):
 names (the two holders that stay VHolder). 89 more units build with the MSL
 include path (`MslObject` in configure.py).
 
+### Local holders that were std::auto_ptr too (12-23, fable thread)
+
+| old | new |
+|---|---|
+| `__dt__10DigitOwnerFv` | `__dt__Q23std22auto_ptr<10DigitPanel>Fv` |
+| `__dt__19FollowerCursorOwnerFv` | `__dt__Q23std26auto_ptr<14FollowerCursor>Fv` |
+| `__dt__15GpPayloadHolderFv` | `__dt__Q23std25auto_ptr<13KartInfoPanel>Fv` |
+
+DigitOwner stays as a typedef of `std::auto_ptr<DigitPanel>`; FollowerCursorOwner,
+GpPayloadHolder, C8PromptHolder and C8BoxHolder are gone (their members are
+`std::auto_ptr<T>`).
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
@@ -1761,3 +1773,12 @@ include path (`MslObject` in configure.py).
 - 2026-12-23 lane 2: `g_variantItemTables` (CardSaveData_Parser.cpp, read by Items.cpp) is `const int *[6]`; its rows no longer cast away const. No symbol names changed.
 - 2026-12-23 lane 2: Tachometer.c's `g_tachometer_slideX`, `_displaySpeed`, `_offsetX`, `_offsetY` are `float` (were `unsigned int` read through `*(float *)&` / `TACH_F`); ReverseChallenge.cpp declares `g_raceTimeRemaining` as the float it is (its `RC_TIME` macro is gone). No symbol names changed.
 - 2026-12-23 lane 2: data renames (symbols.txt): `ShadowBillboard_rodata_802EE320` -> `g_shadowBillboardCamTable` (ShadowBillboard.c), `kDateTabA` -> `kDateGrpPos`, `kCharaTabA` -> `kCharaFrames` (FlowCardCheck.cpp); the alias macros that gave them these names are gone, as are KartItem's `specialEntries` and the NameCheck_ScanBannedWords table aliases in clGame.c.
+- 2026-12-23 lane 1: `__OSIsGcam` (weak, .sdata 0x806D0C00) moves from game/autodata/sdata_806D0C00.c (removed) into dolphin/si/SISamplingRate.c.
+- 2026-12-23 lane 1: sysdolphin/baselib/texp_inline.h is deleted. texp.c calls HSD_TExpGetType/HSD_TExpRef/HSD_TExpUnref by name everywhere and -inline auto expands them after their definitions; the TExpGetTypeInline/TExpRefInline/TExpUnrefInline copies and the per-piece macro toggles are gone (the assert texts "HSD_TExpGetType(texp) == HSD_TE_TEV" show the original spelled the call this way).
+- 2026-12-23 lane 1: sysdolphin/baselib/lobj_inline.h is deleted; lobj.c defines HSD_LObjGetFlags/SetFlags/ClearFlags/GetLightMaskAttnFunc/GetType/SetActive/ClearActive and SetColor..SetInterestWObj as plain functions in their melee places (uncalled copies are dead-stripped). The static inline `PrivateHSD_LObj*`, `PrivateInlineHSD_LObj*`, `LObjSetup` and `LObjType` copies are gone; `LObjGetActiveByIndex/ByID/GetNbActive` stay (comment).
+- 2026-12-23 lane 1: cobj.c: makeProjectionMtx, HSD_CObjSetScissor and HSD_CObjSetViewport are plain extern functions again (were static inline copies; the non-MWCC rename macros are gone); setupOffscreenCamera/setupNormalCamera are plain statics.
+- 2026-12-23 lane 1: the "own static copy" pattern is gone from sysdolphin: texp.c HSD_TExpFree, video.c HSD_VIGetXFBDrawEnable/WaitXFBDrawEnable/GXSetDrawDone/SetXFBWaitDone/DrawDoneXFB, pobj.c HSD_PObjSetMtxMark/GetMtxMark, tobj.c HSD_TObjAddAnim/ReqAnimByFlags/Anim/Remove/GetDefaultClass are plain extern functions (no `__<unit>` rename macros for other compilers). tobj.c no longer switches functions on MUST_MATCH: HSD_TObjRemoveAnim/RemoveAnimAll/ReqAnim/ReqAnimAll, HSD_TlutFree, HSD_TObjTevFree/TevRemove and HSD_ImageDescCopyFromEFB are always compiled (uncalled, dead-stripped).
+- 2026-12-23 lane 1: amcoin.c compiles with `-rostr`; `kAmCoinFmtCredit`/`kAmCoinFmtCoinsPerCredit` are plain literals in AmCoin_GetCreditString (symbols.txt names kept; the externs in amcoin_private.h are gone).
+- 2026-12-23 lane 2: include/game/SpriteGroupCreate.h declares `SpriteGroup_CreateOrInit(void *out, const int *resource, int mode, float x, float y)` like its definition (was `const char *name`); ResultFx.cpp passes its resource ids without casts. No symbol names changed.
+- 2026-12-23 lane 2: `Sci2Card_IsStatus1Zero` is declared with `void *card` like the other status checks (include/game/Sci2Card_Status.h; was `int *self`); Sci2Card_BuildRetryReceiptLine.c holds the card as `void *` without casts. No symbol names changed.
+- 2026-12-23 lane 2: `BombWork::fx` (include/game/types/BombWork.h) is `struct DrawEffect *fx[4]` (was `unsigned char *`); BombItem.c and BombItem_Active.c reach the effects' slot and `finished` by name instead of by byte offset. No symbol names changed.

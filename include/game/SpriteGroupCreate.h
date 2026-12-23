@@ -10,7 +10,7 @@ extern "C" {
 #endif
 
 unsigned char IsCardValid(void);
-void SpriteGroup_CreateOrInit(void *out, const char *name, int mode, float a, float b);
+void SpriteGroup_CreateOrInit(void *out, const int *resource, int mode, float x, float y);
 
 #ifdef __cplusplus
 }

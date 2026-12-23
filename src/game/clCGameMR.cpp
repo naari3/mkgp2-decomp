@@ -227,28 +227,28 @@ static inline void DrawCardWalls(void)
     int i;
 
     GXClearVtxDesc();
-    GXSetVtxDesc(9, 1);
-    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
-    GXSetVtxDesc(0xb, 1);
-    GXSetVtxAttrFmt(0, 0xb, 1, 5, 0);
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
     GXSetNumChans(1);
-    GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
+    GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_NONE, GX_AF_NONE);
     GXSetNumTexGens(0);
     GXSetNumTevStages(1);
-    GXSetTevOrder(0, 0xff, 0xff, 4);
-    GXSetTevOp(0, 4);
-    GXSetZMode(1, 3, 1);
-    GXSetBlendMode(1, 4, 5, 0);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
+    GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
+    GXSetZMode(1, GX_LEQUAL, 1);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_CLEAR);
     cobj = HSD_CObjGetCurrent();
     if (cobj != 0) {
-        GXSetCurrentMtx(0);
-        GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), 0);
-        GXSetCullMode(0);
+        GXSetCurrentMtx(GX_PNMTX0);
+        GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), GX_PNMTX0);
+        GXSetCullMode(GX_CULL_NONE);
     }
     top = -180.0f;
     bottom = -200.0f;
     for (i = 0; i < 4; i++) {
-        GXBegin(0x80, 0, 4);
+        GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         GXPosition3f32(g_suikaBallFenceEdges[i][1].x, top, g_suikaBallFenceEdges[i][1].z);
         GXColor1u32(0xE0202000);
         GXPosition3f32(g_suikaBallFenceEdges[i][0].x, top, g_suikaBallFenceEdges[i][0].z);
@@ -258,7 +258,7 @@ static inline void DrawCardWalls(void)
         GXPosition3f32(g_suikaBallFenceEdges[i][1].x, bottom, g_suikaBallFenceEdges[i][1].z);
         GXColor1u32(0xE0202080);
     }
-    GXSetCullMode(2);
+    GXSetCullMode(GX_CULL_BACK);
     HSD_StateInvalidate(0x7e);
 }
 

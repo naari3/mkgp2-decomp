@@ -2723,11 +2723,11 @@ void FlashFadeOverlay_Draw(struct FlashOverlay *self, float x0, float y0, float 
     Vec eye, up, target;
     float u0, v0, u1, v1, pu, pv;
     if (GetVBlankFlag() && self->enabled) {
-        GXSetZMode(0, (GXCompare)0, 0);
+        GXSetZMode(0, GX_NEVER, 0);
         GXSetZCompLoc(0);
-        GXSetCullMode((GXCullMode)2);
+        GXSetCullMode(GX_CULL_BACK);
         C_MTXOrtho(projection, 240.0f, -240.0f, -320.0f, 320.0f, 100.0f, 1000.0f);
-        GXSetProjection(projection, (GXProjectionType)1);
+        GXSetProjection(projection, GX_ORTHOGRAPHIC);
         GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
         GXSetScissor(0, 0, 640, 480);
         eye = vectors->eye;
@@ -2740,24 +2740,24 @@ void FlashFadeOverlay_Draw(struct FlashOverlay *self, float x0, float y0, float 
         up.y = -(float)sin((float)(0.017453292519943295 * g_flashUpAngle));
         target = vectors->target;
         C_MTXLookAt(view, &eye, &up, &target);
-        GXLoadPosMtxImm(view, 0);
-        GXInitTexObj(&texture, self->texture, 320, 240, (GXTexFmt)6, (GXTexWrapMode)0, (GXTexWrapMode)0, 0);
-        GXLoadTexObj(&texture, (GXTexMapID)0);
+        GXLoadPosMtxImm(view, GX_PNMTX0);
+        GXInitTexObj(&texture, self->texture, 320, 240, GX_TF_RGBA8, GX_CLAMP, GX_CLAMP, 0);
+        GXLoadTexObj(&texture, GX_TEXMAP0);
         GXSetNumTexGens(1);
-        GXSetTexCoordGen2((GXTexCoordID)0, (GXTexGenType)0, (GXTexGenSrc)4, 60, 0, 125);
+        GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX3x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
         GXSetNumTevStages(1);
-        GXSetTevOrder((GXTevStageID)0, (GXTexCoordID)0, (GXTexMapID)0, (GXChannelID)4);
-        GXSetTevOp((GXTevStageID)0, (GXTevMode)0);
-        GXSetBlendMode((GXBlendMode)1, (GXBlendFactor)4, (GXBlendFactor)5, (GXLogicOp)15);
-        GXSetChanCtrl((GXChannelID)4, 0, (GXColorSrc)1, (GXColorSrc)1, 0, (GXDiffuseFn)0, (GXAttnFn)2);
+        GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+        GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
+        GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
+        GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_NONE, GX_AF_NONE);
         GXSetNumChans(1);
         GXClearVtxDesc();
-        GXSetVtxAttrFmt((GXVtxFmt)0, (GXAttr)9, (GXCompCnt)0, (GXCompType)4, 0);
-        GXSetVtxDesc((GXAttr)9, (GXAttrType)1);
-        GXSetVtxAttrFmt((GXVtxFmt)0, (GXAttr)11, (GXCompCnt)1, (GXCompType)5, 0);
-        GXSetVtxDesc((GXAttr)11, (GXAttrType)1);
-        GXSetVtxAttrFmt((GXVtxFmt)0, (GXAttr)13, (GXCompCnt)1, (GXCompType)4, 0);
-        GXSetVtxDesc((GXAttr)13, (GXAttrType)1);
+        GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XY, GX_F32, 0);
+        GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+        GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+        GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+        GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
+        GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
         x0 -= 320.0f;
         y0 -= 240.0f;
         x1 -= 320.0f;
@@ -2768,7 +2768,7 @@ void FlashFadeOverlay_Draw(struct FlashOverlay *self, float x0, float y0, float 
         pv = (1.0f / 240.0f) * (12.0f + v);
         u1 = 1.0f - pu;
         v1 = 1.0f - pv;
-        GXBegin((GXPrimitive)0x80, (GXVtxFmt)0, 4);
+        GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         GXPosition2f32(x0, y0);
         GXColor1u32(0xFFFFFFFF);
         GXTexCoord2f32(u0, v0);
@@ -2781,7 +2781,7 @@ void FlashFadeOverlay_Draw(struct FlashOverlay *self, float x0, float y0, float 
         GXPosition2f32(x0, y1);
         GXColor1u32(0xFFFFFFFF);
         GXTexCoord2f32(u0, v1);
-        GXSetChanCtrl((GXChannelID)4, 1, (GXColorSrc)1, (GXColorSrc)1, 1, (GXDiffuseFn)2, (GXAttnFn)2);
+        GXSetChanCtrl(GX_COLOR0A0, 1, GX_SRC_VTX, GX_SRC_VTX, 1, GX_DF_CLAMP, GX_AF_NONE);
         HSD_StateInvalidate(0x7F);
     }
 }

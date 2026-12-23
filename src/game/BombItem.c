@@ -177,7 +177,7 @@ void BombExplosion_UpdateShockwaveVfx(ItemObject *self, void *mtx)
     self->scale = 15.0f * Bomb_Scale(self);
     Item_PropagateHitToDriversInRadius(self, w->driver);
 
-    e = (DrawEffect *)w->fx[0];
+    e = w->fx[0];
     if (e != 0) {
         Mtx_Copy(e->slot.mtx, mtx);
         Mtx44_GetTranslation_RowMajor(&e->pos, e->slot.mtx);
@@ -205,7 +205,7 @@ void BombExplosion_UpdateShockwaveVfx(ItemObject *self, void *mtx)
         reach = Vec3_HorizontalDistance(&ctr, &hit);
     }
 
-    e = (DrawEffect *)w->fx[1];
+    e = w->fx[1];
     if (e != 0) {
         if (blocked) {
             Vec3_Copy(&e->pos, &hit);
@@ -239,7 +239,7 @@ void BombExplosion_UpdateShockwaveVfx(ItemObject *self, void *mtx)
         }
     }
 
-    e = (DrawEffect *)w->fx[2];
+    e = w->fx[2];
     if (e != 0) {
         if (ItemObject_GetGroundTypeAt(hit, &gy, 0)) {
             t = reach / dist;
@@ -285,7 +285,7 @@ void BombExplosion_UpdateShockwaveVfx(ItemObject *self, void *mtx)
         }
     }
 
-    e = (DrawEffect *)w->fx[3];
+    e = w->fx[3];
     if (e != 0) {
         r = reach - 5.0f;
         if (0.0f < r) {
@@ -351,21 +351,21 @@ void BombExplosion_InitOrDestroy(ItemObject *self)
         self->released = 0;
         self->kind = 0x53;
         self->sprite.cls = 0x9B;
-        work->fx[0] = (unsigned char *)DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+        work->fx[0] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
         if (work->fx[0] != 0) {
-            VfxSlot_BindResource(SLOT(work->fx[0]), 0x4F);
-            VfxSlot_SetMatrixSourceEnabled(SLOT(work->fx[0]), 1);
-            work->fx[0][0x14] = 4;
-            VfxSlot_SetAnimSpeed(SLOT(work->fx[0]), 0.3f);
-            work->fx[0][0x28] = 0;
+            VfxSlot_BindResource(&work->fx[0]->slot, 0x4F);
+            VfxSlot_SetMatrixSourceEnabled(&work->fx[0]->slot, 1);
+            work->fx[0]->slot.active = 4;
+            VfxSlot_SetAnimSpeed(&work->fx[0]->slot, 0.3f);
+            work->fx[0]->slot.visible = 0;
         }
         for (i = 1; i < 4; i++) {
-            work->fx[i] = (unsigned char *)DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+            work->fx[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (work->fx[i] != 0) {
-                VfxSlot_BindResource(SLOT(work->fx[i]), 0x8A);
-                VfxSlot_SetMatrixSourceEnabled(SLOT(work->fx[i]), 1);
-                work->fx[i][0x14] = 4;
-                work->fx[i][0x28] = 0;
+                VfxSlot_BindResource(&work->fx[i]->slot, 0x8A);
+                VfxSlot_SetMatrixSourceEnabled(&work->fx[i]->slot, 1);
+                work->fx[i]->slot.active = 4;
+                work->fx[i]->slot.visible = 0;
             }
         }
         self->state = ITEM_STATE_ACTIVE;

@@ -7,6 +7,10 @@
 
 static u32 SamplingRate = 0;
 
+/* Its .sdata sits between SIBios.c's and this unit's sections; which SDK file
+ * really defined it is a guess (lane 1, 12-23). */
+__declspec(weak) int __OSIsGcam = 1;
+
 typedef struct XY {
     u16 line;
     u8 count;

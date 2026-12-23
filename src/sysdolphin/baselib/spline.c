@@ -170,7 +170,7 @@ static inline f32 spl_IterateSimpsonsMiddle(const f32 coeffs[5], const f32 dx,
     return sum;
 }
 
-static inline f32 spl_GetArcLengthDx(f32 start, f32 midpoint)
+static f32 spl_GetArcLengthDx(f32 start, f32 midpoint)
 {
     return (midpoint - start) / 8.0F;
 }

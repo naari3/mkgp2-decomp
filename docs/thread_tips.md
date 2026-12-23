@@ -3656,6 +3656,10 @@ Left, with what was found:
   offset in the target object, extab keys by extab_renumber), then check
   with `tools/extab_renumber.py`. A data_order.json entry names such a key:
   a wrong key shows up as a .rodata size change.
+- An unnamed `enum { ... }` takes an @N number too: one added to a shared
+  header shifts every unit that includes it (clMnYesNoWindow lost
+  YesNoPool_string_803C26F0 when PlayerData.h got one). Give header enums
+  a tag (`enum PlayerDataSize { ... }`) (lane 2, 12-23).
 - `tools/unalias_renames.py [--functions] [--globals]` gives symbols.txt
   the unit's own name where the json only aliased it to an address label.
 - A pointer table of strings that sits in autodata right before its unit's
@@ -6295,7 +6299,13 @@ Left as VHolder, with what was tried:
 
 - `VHolder<clCamera>` and `VHolder<LObjList>` (clMnPedalTasks.h): explicit
   specialisations whose destructors clMnBackTask_holders.inc writes out of
-  line to place them after ~clMnHandleFont. Not tried with auto_ptr yet.
+  line. Tried as plain std::auto_ptr members: every function matches and
+  the two destructors land at their addresses (0x8020203C, 0x802020B8) by
+  themselves, so the .text side needs no device. Only the unit's extab
+  order differs: the target has the two destructors' entries first, before
+  clMnBackTask::Draw's; as template instances their entries come last,
+  after the constructor's. What makes them be generated that early is the
+  open question.
 - `clCSResultChallenge::step`: with auto_ptr, Draw swaps r28/r29 in the
   spark loop. Tried `HudResSet_Draw(step.get())`, `(&*step)`, a local
   pointer first, and the helper as a member `step->Draw()`.
@@ -6303,6 +6313,39 @@ Left as VHolder, with what was tried:
   in r28 instead of r30 around `AddInitialTask`. Tried the call written out
   (`MnTaskManager_Add(list.get(), ...)`) and a helper taking the auto_ptr by
   reference. clMnSystem01Single's constructor matches with the same line.
+
+Other holders checked the same day (each was a struct with `T *p` and
+`~X() throw() { delete p; }`):
+
+- std::auto_ptr and matching: DigitOwner, FollowerCursorOwner,
+  GpPayloadHolder, C8PromptHolder, C8BoxHolder, PrintKartHolder,
+  CoinWindowHolder (the last two hold a FlowPanel; its destructor's home is
+  still named `__dt__15Own<9FlowPanel>Fv` in clFlowCard, reached through a
+  key in each unit's block).
+- The `Own<T>` of anon_8021BC44Types.h (clCSSceneAccoladeTA): with auto_ptr
+  the constructor differs by 24 bytes at 0x8021C4FC. Left as it is.
+- NamCamFlow's three (NamCamSessionHolder, NamCamScaleHolder,
+  NamCamListHolder) compile to the same code as auto_ptr but the unit's
+  weak destructors change order. Target: ~SessionHolder, ~BufferOwner,
+  ~ImageOwner, ~ByteHolder, ~auto_ptr<clFloatCounter>,
+  ~auto_ptr<FlowSceneList>. With auto_ptr for Scale and List only, the two
+  auto_ptr destructors come first; with Session as auto_ptr too, all three
+  come first. So either the session holder is not auto_ptr, or BufferOwner,
+  ImageOwner and ByteHolder are templates of the same header as well. Left
+  as they are.
+- AIOwn (clCarObject, clEnemyThink) has auto_ptr's interface, but see the
+  clCarObject::Tick note above before converting it.
+- C7Owner (CarBodyDamage.cpp, `-sym on`): with auto_ptr the four destructors
+  land where the target has them and everything matches except one swap:
+  `clSlipDamage::Init` (0x80053E68) is emitted before ItemEffectDamp_TryArm
+  (0x80053D80), which is defined just before it and calls it after
+  `owners->damp.get()`. The other four TryArm functions use `get()` too and
+  stay in place. Left as it is.
+- Not tried yet: clFlowCard's Own and OwnX, OwnPtr, PrintOwn (no
+  constructor, so not auto_ptr as written), and the ones without `throw()`
+  (ImageOwner, TransitionOwner, DetailHolder).
+- A header change needs `rm -rf build/GNLJ82/src` before judging: a stale
+  object of another unit made this batch look 36,000 bytes off.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
@@ -7345,6 +7388,8 @@ comment gives its source string or table.
 `python3 tools/enum_apply.py VAR_REGEX PREFIX FILE...` replaces literals
 compared with, assigned to or switched on VAR by the PREFIX constants and
 adds the include. Check its diff for range checks (`x < 0` should stay 0).
+With ITEM_ it also turns "no item" zeros into ITEM_TEST (`item = 0`,
+`itemId == 0`); put those back to 0 (lane 2, 12-23).
 
 Not applied (left as numbers): files patched by mkgp2-pc (see the list in
 "Function-body readability" above), lane 3's 0x8014-0x801D range, and
@@ -7978,3 +8023,32 @@ changes main.dol or does not compile:
 
 To retry one: `rmlocal`-style removal of the declaration, a clean build
 (`rm -rf build/GNLJ82/src`), and `python3 -I tools/host_check.py`.
+- tools/gx_enum_apply.py (12-23, lane 2) writes GX enum names for literal
+  or cast-literal arguments of GX calls (types from the prototypes in
+  include/dolphin/gx, names from GXEnum.h; GXSetVtxAttrFmt's count and type
+  names follow the attribute). Used on CardCreate_Page. DrawNamCamImage.c
+  was left as is: the mkgp2-pc patch rewrites those GX lines and two hunks
+  stop applying. Compare the patch's dry run before taking a file.
+
+## Static inline copies of an extern function are not needed (sysdolphin, 12-23)
+
+Several sysdolphin units carried `static inline` copies of functions the
+header declares extern (texp_inline.h, lobj_inline.h, `Private*` copies,
+"own static copy" blocks with `__<unit>` rename macros for other
+compilers), switched on per old piece with `#define`/`#undef`. None was
+needed: the units compile with `-inline auto`, so a plain definition of the
+real function earlier in the file is expanded at every later use, and the
+linker drops the out-of-line copy when nothing calls it (the unit keeps its
+.comment). What to do with another such copy:
+
+- Put the real function where melee has it (before its first use), as a
+  plain function, and call it by its real name. Assert texts are a check:
+  `#cond` spells the name the original wrote (texp's asserts say
+  `HSD_TExpGetType(texp)`).
+- Use melee's storage class (`static`, `static inline`, extern) where melee
+  has the function; a helper melee lacks is game-version code, leave it.
+- Plain `static` helpers (lobj setup_*_lightobj) are still compiled in
+  place by the deferred inliner, so their literals are pooled where they
+  stand: that put lobj's 50.0F before 1048576.0F and let lobj_constants.c go.
+- Not every copy goes: lobj's LObjGetActiveByIndex/ByID/GetNbActive differ
+  from the real ones in register use, and stay with a comment.

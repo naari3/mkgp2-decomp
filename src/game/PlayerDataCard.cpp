@@ -11,6 +11,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 #include "game/types/PlayerData.h"
+#include "game/GameIds.h"
 
 typedef struct ItemUnlockEntry {
     int pad0;
@@ -59,8 +60,8 @@ static inline u8 RankReached(PlayerData *p, int cc, int cup, int round) {
 
 static inline u8 AllCupsCleared(PlayerData *p, int cc) {
     u8 ok = 1;
-    for (int cup = 1; cup < 9; cup++) {
-        if (cup == 6) {
+    for (int cup = CUP_MR; cup <= CUP_DN; cup++) {
+        if (cup == CUP_RB) {
             continue;
         }
         if (!RankReached(p, cc, cup, 3)) {
@@ -172,7 +173,7 @@ extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
         }
     }
     getItem = 0;
-    for (int i = 0; i < 0x69; i++) {
+    for (int i = 0; i < PLAYERDATA_EXTRA_COUNT; i++) {
         bitpack_read_field_by_name(pack, messages + 0x12DC, &getItem, i);
         self->extraFlags[i] = getItem != 0;
     }
@@ -413,7 +414,7 @@ extern "C" int card_pack(PlayerData *self, u8 *out) {
     bitpack_write_field(&pack, self->volume, lbl_806DA0F0, 0);
     bitpack_write_field(&pack, self->wins, lbl_806DA0F8, 0);
     bitpack_write_field(&pack, self->losses, lbl_806DA100, 0);
-    for (int i = 0; i < 0x69; i++) {
+    for (int i = 0; i < PLAYERDATA_EXTRA_COUNT; i++) {
         bitpack_write_field(&pack, self->extraFlags[i] == 1 ? 1 : 0, messages + 0x12DC, i);
     }
     bitpack_write_field(&pack, self->lastGetItem, messages + 0x12EC, 0);

@@ -22,13 +22,6 @@
 #include <dolphin/os.h>
 #include "initialize.h"
 
-/* This file has its own static copy of functions the header declares extern.
- * Metrowerks accepts that; for other compilers the copy gets a name of its own. */
-#ifndef __MWERKS__
-#define HSD_PObjSetMtxMark HSD_PObjSetMtxMark__pobj
-#define HSD_PObjGetMtxMark HSD_PObjGetMtxMark__pobj
-#endif
-
 /* mkgp2 (HSD 1.3.x): the shape-anim aobj lives in HSD_PObj, so HSD_ShapeSet
  * ends before its aobj field (aobj.c still reads the old field). */
 #define SHAPESET_SIZE offsetof(HSD_ShapeSet, aobj)
@@ -980,7 +973,7 @@ void HSD_PObjClearMtxMark(void* obj, u32 mark)
     }
 }
 
-static inline void HSD_PObjSetMtxMark(int idx, void* obj, u32 mark)
+void HSD_PObjSetMtxMark(int idx, void* obj, u32 mark)
 {
     if (idx >= 2) {
         return;
@@ -993,7 +986,7 @@ static inline void HSD_PObjSetMtxMark(int idx, void* obj, u32 mark)
     }
 }
 
-static inline void HSD_PObjGetMtxMark(int idx, void** obj, u32* mark)
+void HSD_PObjGetMtxMark(int idx, void** obj, u32* mark)
 {
     HSD_ASSERT(1655, obj);
     HSD_ASSERT(1656, mark);

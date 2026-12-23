@@ -1193,10 +1193,10 @@ struct CardReadRec {
     unsigned int rec[16];
 };
 struct CardReadArr {
-    unsigned char unlockFlags[0x79];
+    unsigned char unlockFlags[PLAYERDATA_ITEM_COUNT];
 };
 struct CardReadArr2 {
-    unsigned char bytes121[0x69];
+    unsigned char extraFlags[PLAYERDATA_EXTRA_COUNT];
 };
 struct CardReadInv {
     CardReadT3 t18C;
@@ -1585,10 +1585,10 @@ unsigned char card_send_cleaning_cmd_init(void) {
 }
 
 /* ==== game/CardEjectCommand.c (0x80098a90) ==== */
-extern unsigned int card_eject_p12(int *self);
-extern unsigned int Sci2Card_SendCmdSpace(int *self);
-extern unsigned char Sci2Card_IsStatus1OneTwoThree_p12(int *self);
-extern unsigned char Sci2Card_IsStatus1Zero(int *self);
+extern unsigned int card_eject_p12(void *card);
+extern unsigned int Sci2Card_SendCmdSpace(void *card);
+extern unsigned char Sci2Card_IsStatus1OneTwoThree_p12(void *card);
+extern unsigned char Sci2Card_IsStatus1Zero(void *card);
 extern int g_cardEjectRetriesLeft[2];
 static inline unsigned char CardEject_Begin(void) {
     g_cardPrintErrorCode = 0;
@@ -1600,12 +1600,12 @@ static inline unsigned char CardEject_Begin(void) {
         return 1;
     }
     g_cardEjected = 0;
-    g_cardCmdResult = card_eject_p12((int *)Sci2Card_Singleton_Get());
+    g_cardCmdResult = card_eject_p12(Sci2Card_Singleton_Get());
     g_receiptSkipHeader = 0;
     return 1;
 }
 unsigned char card_eject_state_machine(void) {
-    int *card;
+    void *card;
     if (!ServiceLatch_CheckTriggered()) {
         g_cardPrintErrorCode = 1;
         return 1;
@@ -1613,7 +1613,7 @@ unsigned char card_eject_state_machine(void) {
     if (g_cardPrintErrorCode != 0) {
         return 1;
     }
-    card = (int *)Sci2Card_Singleton_Get();
+    card = Sci2Card_Singleton_Get();
     if (g_cardEjected == 0) {
         if (g_cardCmdResult == 0) {
             g_cardCmdResult = CardEject_Begin();
@@ -1673,7 +1673,7 @@ unsigned char card_eject_init(void) {
         return 1;
     }
     g_cardEjected = 0;
-    g_cardCmdResult = card_eject_p12((int *)Sci2Card_Singleton_Get());
+    g_cardCmdResult = card_eject_p12(Sci2Card_Singleton_Get());
     g_receiptSkipHeader = 0;
     return 1;
 }
@@ -1801,7 +1801,7 @@ char *Sci2Card_BuildItemGetReceiptLine(void) {
     ordinary = 0;
     special = 0;
     remaining = player->GetItemTotal() - count;
-    if (player->lastGetItem != 0x7F) {
+    if (player->lastGetItem != PLAYERDATA_NO_LAST_ITEM) {
         int itemClass = Receipt_ItemClass(g_playerData.lastGetItem);
         if (itemClass >= 0 && itemClass <= 1) ordinary = 1;
         if (Receipt_IsSpecialItem(player->lastGetItem) == 1) special = 1;

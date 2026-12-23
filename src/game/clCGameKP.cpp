@@ -1874,7 +1874,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
         }
     }
     hud->DrawMasked(g_hudPartMask16);
-    ((HudManager *)hud)->DrawAll();
+    hud->DrawAll();
     TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
     HSD_StateInvalidate(0x7F);
 }

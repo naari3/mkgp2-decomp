@@ -303,14 +303,14 @@ clFlowTaPlease::clFlowTaPlease() : prompt(new SpritePairOwner(0x74,-1,0x1872,-1,
     Sprite_SetAnimParam(sprite,0x1E1D,0x1E20);
     Sprite_SetAnimParam(sprite,0x17A4,0x17A6);
     SpriteAnim_Preload(sprite);
-    prompt.p->SetFrontPos(256.0f,454.0f);
-    prompt.p->SetFrontHandlePos(345.0f,450.0f);
+    prompt->SetFrontPos(256.0f,454.0f);
+    prompt->SetFrontHandlePos(345.0f,450.0f);
     if(g_reverseRoundFlag==1) {
-        box.p->sprite->layer=5;
+        box->sprite->layer=5;
         float x=Course_GetRecordCursorX(g_cupId,g_longRoundFlag);
-        box.p->sprite->x=x;
-        box.p->sprite->y=45.0f;
-        C8SpriteBox *p=box.p;
+        box->sprite->x=x;
+        box->sprite->y=45.0f;
+        C8SpriteBox *p=box.get();
         if(p->enabled!=1 || p->mode!=0) { p->enabled=1;p->mode=0;p->timer=0; }
     }
     InitRumbleController(1);
@@ -383,8 +383,8 @@ int clFlowTaPlease::Update() {
     SpriteAnim_Sample(self->sprite, (int)(*self->params[3]), &pos);
     TexMgr_SetPos(self->texts[2], pos.x, pos.y);
     Sprite_AdvanceAnim(self->sprite, 0.0165f);
-    SpritePairOwner_Tick(self->prompt.p);
-    C8SpriteBox *badge = self->box.p;
+    SpritePairOwner_Tick(self->prompt.get());
+    C8SpriteBox *badge = self->box.get();
     if (badge->enabled) {
         if (badge->timer <= 8) {
             float scale;
@@ -416,9 +416,9 @@ void clFlowTaPlease::Draw()
     int i;
 
     SpriteAnim_Draw(self->sprite);
-    self->prompt.p->Draw();
-    if (self->box.p->enabled) {
-        SpriteAnim_Draw((Sprite *)self->box.p->sprite);
+    self->prompt->Draw();
+    if (self->box->enabled) {
+        SpriteAnim_Draw((Sprite *)self->box->sprite);
     }
     mgr = TextRenderer_GetInstance();
     TextRenderer_Draw(mgr, self->text, 5);

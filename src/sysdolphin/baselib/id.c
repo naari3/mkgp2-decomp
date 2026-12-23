@@ -40,7 +40,7 @@ HSD_ObjAllocData hsd_iddata;
 
 HSD_IDTable default_table;
 
-static inline HSD_ObjAllocData* HSD_IDGetAllocData(void)
+HSD_ObjAllocData* HSD_IDGetAllocData(void)
 {
     return &hsd_iddata;
 }
