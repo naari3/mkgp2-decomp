@@ -65,12 +65,17 @@ src/game/CSPartsResultRank.c	src/game/CSPartsResultRank.cpp
 src/game/CSPartsResultStage.c	src/game/CSPartsResultStage.cpp
 src/game/CSPartsResultTimeNum.c	src/game/CSPartsResultTimeNum.cpp
 src/game/clCSPartsYNWindow.c	src/game/clCSPartsYNWindow.cpp
+src/game/ShadowTree.c	src/game/ShadowTree.cpp
+src/game/nokonoko/NokoNoko.c	src/game/nokonoko/NokoNoko.cpp
 src/game/auto_ONKARTHIT_block.c	src/game/car.cpp
 include/game/auto_ONKARTHIT_block.h	include/game/car.h
 ```
 
 ## Edits to files that have a mkgp2-pc patch (not moves)
 
+- src/game/nokonoko/NokoNoko.cpp (was NokoNoko.c, 12-23, lane 3): the
+  `#ifdef __MWERKS__` return of NokoNoko_CheckHitAndKill from the port's
+  NokoNoko.c.patch is in the source now, so that patch can go.
 - src/game/BootDispatcher.cpp (12-23, lane 1): `#pragma opt_propagation off`
   is now the first line of the file, and the `push` / `opt_propagation off` /
   `pop` lines and the fakematch comment around `BootDispatcher()` are gone. No

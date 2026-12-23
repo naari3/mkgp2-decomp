@@ -563,25 +563,25 @@
     "@443": "@eti_80021998",
     "__dt__7PcbConnFv": "PcbConn_Close"
   },
-  "src/game/nokonoko/NokoNoko.c": {
+  "src/game/nokonoko/NokoNoko.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__ct__8NokoNokoFPC3Vec": "NokoNoko_InitEntity",
-    "@138": "@etb_80011D1C",
-    "@139": "@eti_80026D74",
-    "@176": "@etb_80011D24",
-    "@177": "@eti_80026D80",
-    "@200": "@etb_80011D2C",
-    "@201": "@eti_80026D8C",
-    "@238": "@etb_80011D34",
-    "@239": "@eti_80026D98",
-    "@271": "@etb_80011D3C",
-    "@272": "@eti_80026DA4",
-    "@297": "@etb_80011D44",
-    "@298": "@eti_80026DB0",
-    "@321": "@etb_80011D4C",
-    "@322": "@eti_80026DBC",
-    "@381": "@etb_80011D54",
-    "@382": "@eti_80026DC8"
+    "@144": "@etb_80011D1C",
+    "@145": "@eti_80026D74",
+    "@182": "@etb_80011D24",
+    "@183": "@eti_80026D80",
+    "@206": "@etb_80011D2C",
+    "@207": "@eti_80026D8C",
+    "@244": "@etb_80011D34",
+    "@245": "@eti_80026D98",
+    "@277": "@etb_80011D3C",
+    "@278": "@eti_80026DA4",
+    "@303": "@etb_80011D44",
+    "@304": "@eti_80026DB0",
+    "@327": "@etb_80011D4C",
+    "@328": "@eti_80026DBC",
+    "@398": "@etb_80011D54",
+    "@399": "@eti_80026DC8"
   },
   "src/game/ItemEffectBus.c": {
     "#preserve_comment": "1",
@@ -999,7 +999,7 @@
     "@226": "lbl_8036E8A0",
     "__RTTI__16clMapEffectParts": "data_804911C4_data_806CFAB8"
   },
-  "src/game/ShadowTree.c": {
+  "src/game/ShadowTree.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@196": "ShadowCaster_rodata_80370858",
