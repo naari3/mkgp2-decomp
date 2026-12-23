@@ -11769,17 +11769,7 @@
   },
   "src/game/KartPreviewObj.cpp": {
     "#preserve_comment": "1",
-    "__ct__10KartTireFXFiiP8HSD_JObjP8HSD_JObjP8HSD_JObjP8HSD_JObj": "KartTireFX_Ctor",
-    "@36": "@etb_8000C690",
-    "@37": "@eti_80024A1C",
-    "@261": "@etb_8000C698",
-    "@262": "@eti_80024A28",
-    "@295": "@etb_8000C6A0",
-    "@296": "@eti_80024A34",
-    "@379": "@etb_8000C6A8",
-    "@380": "@eti_80024A40",
-    "@497": "@etb_8000C720",
-    "@498": "@eti_80024A4C"
+    "__ct__10KartTireFXFiiP8HSD_JObjP8HSD_JObjP8HSD_JObjP8HSD_JObj": "KartTireFX_Ctor"
   },
   "src/game/DbgScene_InitAnimSlotArray.cpp": {
     "@2": "@etb_8000B0BC",
