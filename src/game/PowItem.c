@@ -53,7 +53,7 @@ extern void DbgScene_CopyMatrix3x4Transpose(float *dst, float *src);
 /* --- extern decls: callees used only by TickActive --- */
 extern float AngleStepForward_OrSnap(float current, float target, float step);
 extern void DrawEffect_Free(void *effect);
-extern void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, int mode);
+#include "game/DrawEffectCallbacks.h"
 extern DrawEffect *DrawEffect_SpawnDirect(void *factory);
 extern float FAbs_FloatAsDouble(float x);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, void *self, int mode);
