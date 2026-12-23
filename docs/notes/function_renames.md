@@ -627,3 +627,13 @@ Offset- or number-style names left alone, and why:
   SimplifySrc puts in place of a folded source). Parameter names in
   state_cache.c (the GX names: enable, func, update, comp0, ref0, op, ...),
   mtx.c, texpdag.c and spline.c, and m2c locals in aobj/fobj/jobj/spline.
+- sysdolphin data (12-23, lane 1): aobj.c HSD_AObj_804D762C / HSD_AObj_804D7630
+  -> aobj_still_count / aobj_running_count (AObjs updated with and without
+  AOBJ_NO_ANIM; end callbacks run when only still ones were seen); tobj.c
+  HSD_TObjSetupTextureCoordGen_data_806D0C90 / _bss_806CCF80 ->
+  pos_texgen_coord / pos_texgen_mtx, HSD_TObjSetupTextureCoordGen_data_804FBAAC
+  -> bump_texgen, TObjSetupMtx_data_804FBA7C -> const_st_mtx; texp.c
+  TExpAssignReg_data_804FDBC4 -> alpha_reg_args; cobj.c
+  upvec2roll_data_804FC5A0 / _804FC5AC -> upvec2roll_orig / upvec2roll_uy
+  (the `orig` and `uy` of cobj_private.h), CObjLoad_data_804FC5F0 ->
+  cobjload_default_up.

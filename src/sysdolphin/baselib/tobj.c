@@ -1,6 +1,6 @@
 #include "tobj.h"
 
-GXTexCoordID HSD_TObjSetupTextureCoordGen_data_806D0C90 = GX_TEXCOORD_NULL;
+GXTexCoordID pos_texgen_coord = GX_TEXCOORD_NULL;
 char lbl_806D0C94[7] = "tobj.c";
 char lbl_806D0C9C[5] = "tobj";
 char lbl_806D0CA4[5] = "cobj";
@@ -12,7 +12,7 @@ char HSD_Index2TexMtx_data_806D0CB8[4] = "";
 char lbl_806D0CBC[4] = "new";
 char lbl_806D0CC0[4] = "tev";
 char lbl_806D0CC4[6] = "idesc";
-Mtx HSD_TObjSetupTextureCoordGen_bss_806CCF80;
+Mtx pos_texgen_mtx;
 
 #include <placeholder.h>
 #include <string.h>
@@ -512,8 +512,8 @@ extern char lbl_806D0CA4[5];
 
 char lbl_804FBA58[33] = "tobj->repeat_s && tobj->repeat_t";
 
-extern GXTexCoordID HSD_TObjSetupTextureCoordGen_data_806D0C90;
-extern Mtx HSD_TObjSetupTextureCoordGen_bss_806CCF80;
+extern GXTexCoordID pos_texgen_coord;
+extern Mtx pos_texgen_mtx;
 
 void MakeTextureMtx(HSD_TObj* tobj)
 {
@@ -621,11 +621,11 @@ static void TObjSetupMtx(HSD_TObj* tobj)
 
             GXLoadTexMtxImm(mtx, tobj->mtxid, GX_MTX3x4);
         } else {
-            static Mtx TObjSetupMtx_data_804FBA7C = {
+            static Mtx const_st_mtx = {
                 0.0F, 0.0F, 0.0F, 1.0F, 0.0F, 0.0F,
                 0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 0.0F
             };
-            GXLoadTexMtxImm(TObjSetupMtx_data_804FBA7C, tobj->mtxid, GX_MTX3x4);
+            GXLoadTexMtxImm(const_st_mtx, tobj->mtxid, GX_MTX3x4);
         }
     } break;
 
@@ -676,11 +676,11 @@ static void setupTextureCoordGen(HSD_TObj* tobj)
         if (tobj_bump(tobj)) {
             GXSetTexCoordGen(tobj->coord, GX_TG_MTX2x4, tobj->src,
                              tobj->mtxid);
-        } else if (tobj->coord != HSD_TObjSetupTextureCoordGen_data_806D0C90) {
+        } else if (tobj->coord != pos_texgen_coord) {
             GXSetTexCoordGen2(tobj->coord, GX_TG_MTX2x4, tobj->src,
                               GX_IDENTITY, GX_DISABLE, tobj->mtxid);
         } else {
-            GXLoadTexMtxImm(HSD_TObjSetupTextureCoordGen_bss_806CCF80, GX_TEXMTX1, GX_MTX3x4);
+            GXLoadTexMtxImm(pos_texgen_mtx, GX_TEXMTX1, GX_MTX3x4);
             GXSetTexCoordGen2(tobj->coord, GX_TG_MTX3x4, GX_TG_POS,
                               GX_TEXMTX1, GX_DISABLE, GX_PTIDENTITY);
         }
@@ -691,7 +691,7 @@ static void setupTextureCoordGenBump(HSD_TObj* bump)
 {
     u32 mask;
     int i;
-    static GXTexGenType HSD_TObjSetupTextureCoordGen_data_804FBAAC[] = {
+    static GXTexGenType bump_texgen[] = {
         GX_TG_BUMP0, GX_TG_BUMP1, GX_TG_BUMP2, GX_TG_BUMP3,
         GX_TG_BUMP4, GX_TG_BUMP5, GX_TG_BUMP6, GX_TG_BUMP7,
     };
@@ -707,7 +707,7 @@ static void setupTextureCoordGenBump(HSD_TObj* bump)
         i = 0;
     }
 
-    GXSetTexCoordGen((GXTexCoordID) (bump->coord + 1), HSD_TObjSetupTextureCoordGen_data_804FBAAC[i],
+    GXSetTexCoordGen((GXTexCoordID) (bump->coord + 1), bump_texgen[i],
                      HSD_TexCoordID2TexGenSrc(bump->coord), GX_IDENTITY);
 }
 

@@ -52,11 +52,11 @@ extern char lbl_804FC560[29];
 extern char lbl_804FC580[13];
 extern char lbl_804FC590[15];
 extern char HSD_CObjSetRoll_data_804FC5B8[56];
-extern Vec3 upvec2roll_data_804FC5A0;
-extern Vec3 upvec2roll_data_804FC5AC;
-extern Vec3 CObjLoad_data_804FC5F0;
-#define orig upvec2roll_data_804FC5A0
-#define uy upvec2roll_data_804FC5AC
+extern Vec3 upvec2roll_orig;
+extern Vec3 upvec2roll_uy;
+extern Vec3 cobjload_default_up;
+#define orig upvec2roll_orig
+#define uy upvec2roll_uy
 #define DegToRad(a) ((a) * 0.01745329252F)
 #define COBJ_ASSERT(line, cond, text) ((cond) ? (void) 0 : __assert(lbl_806D0D50, line, text))
 void CObjUpdateFunc(void*, int, HSD_ObjData*);
