@@ -6032,6 +6032,49 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   struct/union/enum/class definition"). Those define VEC3C_PLAIN before the
   include and get the plain three-float form.
 
+## Unit settings the dropped weak copies give away (12-23)
+
+- tools/weak_audit.py compares the template instances and inline
+  destructors a unit emits but the linker dropped. They cost nothing in
+  main.dol, so a wrong unit setting shows there and nowhere else:
+  - clFlowEntry.cpp and clFlowGpPlease.cpp had no `-use_lmw_stmw on`; their
+    copies of `std::__vector_pod<Ul>::init` and of the list node insert
+    called `_savegpr_27` where the linked copies use `stmw`. No target
+    game object calls `_savegpr_*`, so the flag is on for the whole game.
+    Both units have it now (their own functions save too few registers to
+    tell).
+  - CardCreditFlow.cpp, NamCamFlow.cpp, clTimeupDisp.cpp and
+    GameMode_TitleSelect.cpp were built with `mw_version="GC/1.3.2"`, a
+    leftover of the time their functions were matched one by one. Their
+    copies of `__vector_pod::init` / the list erase differed from the
+    linked ones (1.3.2 reloads `*value` in the fill loop, 2.6 hoists it).
+    All four match with the game's compiler GC/2.6; the override is gone.
+- Eight game units still carry their own compiler version, and each needs
+  it for one or two functions (tried with GC/2.6 on 12-23; everything else
+  in them matches). These are unmarked settings fakematches, the game was
+  built with one compiler:
+  - CarBodyDamage.cpp (GC/2.0): ExplosionTumble_Init, same size, 151 words
+    differ; ItemEffectImpact_TryArmInit 1628 bytes for 1644.
+  - MathLib.c (GC/2.0): Matrix4_Multiply 644 bytes for 324 (2.6 does not
+    unroll it the same way).
+  - Scene3D.c (GC/1.3.2): CObj_LinePath_Step 1144 for 1152.
+  - Cull_SphereInFrustum.cpp (GC/1.3): Cull_SphereVisibleEx 704 for 728,
+    Occluder::Init 656 for 660.
+  - PlayerData_AllCupsCleared3rd.c (GC/1.2.5n): its one function, 200 for
+    224.
+  - mapobject/mapobject.cpp (GC/1.3.2): clModelGroup constructor, same
+    size, 16 words differ.
+  - miyazakishare/DListUtil.c (GC/1.3.2): Curve_QuadBezier, same size, 27
+    words differ.
+  - objview/clWater.cpp (GC/1.3.2): WaterGroup constructor, same size, 88
+    words differ.
+  To retry one: drop `mw_version=...` from its configure.py line,
+  reconfigure, compare the unit function by function.
+- Not a finding: local functions that a built object has and the target
+  object lacks (198 in game units). The target objects are cut from the
+  linked DOL, where the linker had already removed every unreferenced
+  function, so their absence says nothing about the original source.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
