@@ -5776,6 +5776,27 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   scripts were throwaway (`ninja -t commands` for the unit's compile line,
   ` -inline deferred` added, bodies compared by name).
 
+## A call to a large inline candidate makes its caller too large (12-23)
+
+- clNormal3D.cpp, Object_DriveAnimAndSkin: clNormal3D_CountJObjs is small
+  (9 statements) and recursive; the compiler expands it into itself eight
+  levels deep, which brings its estimate to 521. It is then refused
+  everywhere, but every inline helper that calls it by name carries those
+  521 and is refused too. So in the original the count call stood in a
+  function that is not inlined, here Object_DriveAnimAndSkin itself.
+  Defining the helper before clNormal3D_CountJObjs changes nothing.
+- Forms tried for the block without the function-pointer call (words off):
+  whole block written in the function 73; save half in the function, reset
+  half in a helper 53; count and allocation in the function, save half and
+  reset half in one helper each 4; allocation inside the save helper 4; one
+  helper with a bool 4; count passed as an argument 8; clear and restore as
+  separate helpers 70. The 4 is always the clear loop index in r28 where the
+  target has r29. The loop helpers (reference parameters, byte offsets) are
+  themselves shaped for the allocator, so the next attempt should rewrite
+  those first.
+- Use: when a helper is not inlined and inltrace shows `est` just above
+  512 with the same number as one of its callees, the callee is the cause.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
