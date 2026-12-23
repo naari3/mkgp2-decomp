@@ -34,4 +34,19 @@ struct CreditHud {
     void Update();
 };
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+struct CreditHud;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void CreditHud_dtor(struct CreditHud *, int);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif
