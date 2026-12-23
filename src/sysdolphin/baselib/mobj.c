@@ -688,10 +688,6 @@ void HSD_MObjDestroy(HSD_MObj* mobj)
     }
 }
 
-#undef __FILE__
-#define __FILE__ "mobj.c"
-#undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? (void) 0 : __assert(__FILE__, line, #cond))
 HSD_Material* HSD_MaterialAlloc(void)
 {
     HSD_Material* mat = hsdAllocMemPiece(sizeof(HSD_Material));
@@ -701,10 +697,6 @@ HSD_Material* HSD_MaterialAlloc(void)
     return mat;
 }
 
-#undef __FILE__
-#define __FILE__ "mobj.c"
-#undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? (void) 0 : __assert(__FILE__, line, #cond))
 void HSD_MObjAddShadowTexture(HSD_TObj* tobj)
 {
     HSD_TObj* cur;
