@@ -1770,7 +1770,7 @@ void clCarObject::ApplyImpact(int mode, float x, float y, float z) { /* 0x8004B4
         len = lbl_806D2740 - len;
         if (len < lbl_806D26EC) len = 1.0f;
         len *= 0.2f;
-    } else if (ItemBus_TestFlags((ItemEffectBus *)this->driver.p->itemBus, 0x10000000ULL) == 1) { /* the cast changes the code even though itemBus already has this type */
+    } else if (ItemBus_TestFlags(this->driver->itemBus, 0x10000000ULL) == 1) {
         len = lbl_806D2740 - len;
         if (len < lbl_806D26EC) len = 1.0f;
         len *= 0.2f;
