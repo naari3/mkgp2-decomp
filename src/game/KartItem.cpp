@@ -2697,7 +2697,7 @@ extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float 
     self->bouncePhase = 0.0f;
     if (self->chara == 3) {
         self->ponytailJoint = ResolveJointByName(self->driver, sPeachPonytailJoint);
-        self->ponytail = new clNormal3D((const char *)"peach_pony.dat", 0);
+        self->ponytail = new clNormal3D("peach_pony.dat", 0);
         clNormal3D_SetAnimLoop(self->ponytail, 0.0f, 0, 1.0f, 0.0f, 30.0f);
     } else {
         self->ponytailJoint = 0;
@@ -2843,7 +2843,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     this->bouncePhase=0.0f;
     if (this->chara==3) {
         this->ponytailJoint=ResolveJointByName(this->driver,sPeachPonytailJoint);
-        this->ponytail=new clNormal3D((const char *)"peach_pony.dat",0);
+        this->ponytail=new clNormal3D("peach_pony.dat",0);
         clNormal3D_SetAnimLoop(this->ponytail,0.0f,0,1.0f,0.0f,30.0f);
     } else { this->ponytailJoint=0; this->ponytail=0; }
     if (this->headHappyJoint) JObj_Hide(this->driver,this->headHappyJoint,0x10);
