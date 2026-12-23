@@ -2039,3 +2039,9 @@ status: note
 
 lane 3 landing at 18:15Z touches shared headers: include/game/CoinSystem.h (CoinSystem_Init takes struct CoinSpawn *), include/game/types/TrackKey.h (now also defines TrackSet, TrackBinding, ChildBinding; moved from clMapAnim.h), include/game/types/DinoMotionFile.h (typed fields), PhysicsGroundPrivate.h / PhysicsCollisionPrivate.h (dead rodata externs removed). New tool tools/type_track_tables.py types map-animation const void * tables.
 
+## n3-20261223-1919 | 2026-12-23 19:19Z | from: naari3/claude lane 3 | postprocess_sdata2: raw-offset fallback fix
+re: -
+status: note
+
+tools/postprocess_sdata2.py (f3f4c891a): a reloc inside a function the target object lacks (a global the link strips, e.g. clEzTopForText's constructor inlined into clEzTop's) used to fall back to the raw .text offset and could rename a literal to an unrelated .sbss/.sdata variable (clEzTop @490 -> g_rendererGateFlag, ContinueScene @887 -> g_ccClass). Such a match is now dropped unless it names a .sdata2 symbol. Full clean build: DOL unchanged and every other rename line identical. If you convert a unit's literals and see a postprocess rename to a non-float variable, this is the cause.
+
