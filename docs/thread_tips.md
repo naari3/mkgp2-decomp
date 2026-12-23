@@ -5357,6 +5357,23 @@ opposite `-inline auto` / `noauto` setting and compares. Result on 12-23:
   caller (ISESlot, Tachometer, AnimState, clCTaskManager, most of
   csSceneCoinMilage): in target order it is defined first and gets
   expanded.
+- For the units that lane 1's form above cannot explain (a kept callee
+  lies before its caller), both settings look real (12-23):
+  - BootDispatcher cannot be built without automatic inlining. With
+    `inline` on Frame_Begin and the four others and `-inline noauto`, the
+    main loop is identical but the five out-of-line copies are not emitted
+    (nothing in the unit refers to them), and other units call them.
+  - The other way, a small function defined before its caller cannot stay
+    out of line under automatic inlining: CInline_CanExpand only asks for an
+    ordinary function or a non-virtual call, and a toy test shows that even
+    a virtual function called on an object is expanded.
+  - Units of both kinds alternate through the whole address range (ISESlot
+    needs noauto; BootDispatcher before it and Backup, CreditMgr after it
+    need auto), so it is not one setting per library either. Per-file
+    settings or pragmas in the original are the simplest reading for
+    ShadowTree, BBox, Sci2Card, clFlowNamcam, clFlowRoulette, clMnPopup and
+    KartMovement (all callees before their callers). Spend time on such a
+    unit only when a function sits at 29 to 31 statements.
 - Ten units carried a noauto setting they did not need; it was removed
   (ReverseChallenge, clCSSceneCardBrowse, resultscene_nm1, clCSScenePlayDemo,
   clFlow, clFlowEntry, clFlowCard, clMnCardT01, clFlowEntryBT,
