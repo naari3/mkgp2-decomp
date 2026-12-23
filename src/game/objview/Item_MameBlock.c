@@ -1,7 +1,7 @@
 #include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
-#include "game/types/HitEffect.h"
+#include "game/types/DrawEffect.h"
 
 /* Per-character lift of the block above the kart (by identity index). */
 const float kMameBlockCharacterLift[12] = {
@@ -29,8 +29,8 @@ extern short ItemAlias_HitRemapLookup(int);
 extern void *ItemTracker_GetTargetKart(ItemObject *);
 extern void ItemHit_Dispatch(ItemObject *, int, Vec *, void *);
 extern void SoundMgr_PlaySE_Positional(int, Vec, int);
-extern void Effect_KartJoint15_Res7B_Update(HitEffect *);
-extern HitEffect *DrawEffect_SpawnDirect(void (*)(HitEffect *));
+extern void Effect_KartJoint15_Res7B_Update(DrawEffect *);
+extern DrawEffect *DrawEffect_SpawnDirect(void (*)(DrawEffect *));
 extern void Vec3_Copy(void *dst, void *src);
 extern void Vec3_Subtract_DestFirst(Vec *, Vec *, Vec *);
 extern void Vec3_Add_DestFirst(Vec *, Vec *, Vec *);
@@ -118,7 +118,7 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
     Vec root;
     Vec joint;
     int result;
-    HitEffect *effect;
+    DrawEffect *effect;
     Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(state->target));
     switch (self->step) {
     case 0:
@@ -171,9 +171,9 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 effect = DrawEffect_SpawnDirect(Effect_KartJoint15_Res7B_Update);
                 if (effect != 0) {
-                    Vec3_Copy(&effect->position, &self->position);
+                    Vec3_Copy(&effect->pos, &self->position);
                     effect->scale = self->scale;
-                    effect->target = state->target;
+                    effect->driver = state->target;
                 }
                 break;
             case 2:
