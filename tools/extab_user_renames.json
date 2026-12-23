@@ -4463,9 +4463,6 @@
     "@829": "@eti_80025268",
     "@838": "@etb_8000DE54",
     "@839": "@eti_80025274",
-    "@296": "lbl_80361DE4",
-    "@298": "lbl_80361DF8",
-    "@297": "sdata_806CF750_data_8048EEE8",
     "@779": "global:clCSPartsTARanking_data_8048EF14",
     "@860": "global:clCSPartsTARanking_data_8048EF48",
     "@857": "global:clCSPartsTARanking_data_8048EF54",
@@ -4475,7 +4472,10 @@
     "@827": "global:lbl_80361E60",
     "@856": "global:lbl_80361E98",
     "@858": "global:lbl_80361EAC",
-    "@859": "global:lbl_80361EBC"
+    "@859": "global:lbl_80361EBC",
+    "@296": "lbl_80361DE4",
+    "@298": "lbl_80361DF8",
+    "@297": "sdata_806CF750_data_8048EEE8"
   },
   "src/game/clCGameDK.cpp": {
     "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
@@ -10686,18 +10686,16 @@
     "Update__12ItemShowcaseFv": "ItemShowcase_Update",
     "__dt__10ShowShellAFv": "__dt__12TripleHolderFv",
     "__dt__10ShowShellBFv": "__dt__10PairHolderFv",
-    "__dt__8ShowAnimFv": "__dt__8clCSAnimFv",
     "__ct__10ShowShellAFifff": "ItemTrio_Init",
     "__ct__10ShowShellBFifff": "PumpPair_Init",
-    "__ct__8ShowAnimFiiiPCvi": "__ct__8clCSAnimFiiiPCvi",
-    "@27": "@etb_800194B8",
-    "@28": "@eti_80029BA0",
-    "@48": "@etb_800194C0",
-    "@49": "@eti_80029BAC",
-    "@90": "@etb_800194C8",
-    "@91": "@eti_80029BB8",
-    "@123": "@etb_800194D0",
-    "@124": "@eti_80029BC4"
+    "@29": "@etb_800194B8",
+    "@30": "@eti_80029BA0",
+    "@50": "@etb_800194C0",
+    "@51": "@eti_80029BAC",
+    "@92": "@etb_800194C8",
+    "@93": "@eti_80029BB8",
+    "@125": "@etb_800194D0",
+    "@126": "@eti_80029BC4"
   },
   "src/game/clMnYesNoWindow.cpp": {
     "#preserve_comment": "1",

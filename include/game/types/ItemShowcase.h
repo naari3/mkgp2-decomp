@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_ITEMSHOWCASE_H
 #define GAME_TYPES_ITEMSHOWCASE_H
 
-#include "game/types/ShowAnim.h"
+#include "game/types/clCSAnim.h"
 struct clCSModel;
 #include "game/types/ShowShellA.h"
 #include "game/types/ShowShellB.h"
@@ -13,7 +13,7 @@ struct ItemShowcase {
     bool loaded;
     float glow;
     float alpha;
-    ShowAnim *anim;
+    clCSAnim *anim;
     ShowShellA *shellA;
     ShowShellB *shellB;
     ItemShowcase(int t);

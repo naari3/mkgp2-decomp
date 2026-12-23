@@ -339,6 +339,11 @@ FigureUnlocks_Refresh	RefreshUnlocks__9clFlowCupFi
 FigureSlot_Tick	TickSlot__9clFlowCupFi
 CupTile_StateChange	SetTileState__9clFlowCupFii
 RoundTiles_SetState	SetTileState__11clFlowRoundFii
+CSAnim_DrawTrack	DrawTrack__8clCSAnimFii
+clCSAnim_update	update__8clCSAnimFfff
+CSAnim_ResetTrack	ResetTrack__8clCSAnimFi
+CSAnim_PlayTrack	PlayTrack__8clCSAnimFi
+CSAnim_Append	Append__8clCSAnimFP8clCSAnim
 ```
 
 ## Symbols of member functions that had free-function names (12-23)

@@ -14,7 +14,7 @@ void operator delete(void *p) throw();
 
 #include "game/types/ShowShellB.h"
 
-#include "game/types/ShowAnim.h"
+#include "game/types/clCSAnim.h"
 
 struct ShowAnimSet {
     char a[0x18C];
@@ -32,11 +32,9 @@ void ItemTrio_Update(ShowShellA *s);
 void PumpPair_SetAlpha(ShowShellB *s, float alpha);
 void PumpPair_Queue(ShowShellB *s);
 void PumpPair_Update(ShowShellB *s);
-void CSAnim_DrawTrack(ShowAnim *a, int layer, int frame);
-void clCSAnim_update(ShowAnim *a, float x, float y, float alpha);
-void CSAnim_ResetTrack(ShowAnim *a, int frame);
+
 #include "game/csAnim.h"
-void CSAnim_Append(ShowAnim *a, ShowAnim *next);
+
 }
 
 #include "game/types/ItemShowcase.h"
@@ -83,7 +81,7 @@ void ItemShowcase::Draw() {
         }
         PreviewModel_RenderAll();
         if (anim != 0) {
-            CSAnim_DrawTrack(anim, 4, -1);
+            anim->DrawTrack(4, -1);
         }
         SpriteHandle_DrawAllLayersThunk2();
     }
@@ -95,7 +93,7 @@ int ItemShowcase::Update() {
     }
     timer--;
     if (timer < 20.0f) {
-        CSAnim_ResetTrack(anim, -1);
+        anim->ResetTrack(-1);
         glow -= 0.05f;
         if (glow < 0.0f) {
             glow = 0.0f;
@@ -130,7 +128,7 @@ int ItemShowcase::Update() {
         PumpPair_Update(shellB);
     }
     if (anim != 0) {
-        clCSAnim_update(anim, 0.0f, 0.0f, alpha);
+        anim->update(0.0f, 0.0f, alpha);
     }
     return 0;
 }
@@ -151,10 +149,7 @@ void ItemTrio_Update(ShowShellA *s);
 void PumpPair_SetAlpha(ShowShellB *s, float alpha);
 void PumpPair_Queue(ShowShellB *s);
 void PumpPair_Update(ShowShellB *s);
-void CSAnim_DrawTrack(ShowAnim *a, int layer, int frame);
-void clCSAnim_update(ShowAnim *a, float x, float y, float alpha);
-void CSAnim_ResetTrack(ShowAnim *a, int frame);
-void CSAnim_Append(ShowAnim *a, ShowAnim *next);
+
 }
 
 struct ShowAnimCommand {
@@ -253,9 +248,9 @@ ItemShowcase::ItemShowcase(int t) {
     PreloadResource(0xBFF);
     loaded = true;
     PreloadResource(0x96A);
-    anim = new ShowAnim(0x96A, 0, 1, sparkleA, 0);
-    CSAnim_Append(anim, new ShowAnim(0x96A, 0, 1, sparkleB, 0));
-    CSAnim_Append(anim, new ShowAnim(0x96A, 0, 1, sparkleC, 0));
-    CSAnim_PlayTrack(anim, -1);
+    anim = new clCSAnim(0x96A, 0, 1, sparkleA, 0);
+    anim->Append(new clCSAnim(0x96A, 0, 1, sparkleB, 0));
+    anim->Append(new clCSAnim(0x96A, 0, 1, sparkleC, 0));
+    anim->PlayTrack(-1);
 }
 
