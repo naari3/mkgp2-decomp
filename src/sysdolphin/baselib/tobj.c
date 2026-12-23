@@ -21,8 +21,6 @@ Mtx pos_texgen_mtx;
 
 #undef __FILE__
 #define __FILE__ "tobj.c"
-#undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? (void) 0 : __assert(__FILE__, line, #cond))
 
 /* .sbss comes out in reverse order of definition. */
 HSD_TObj* tobj_head;

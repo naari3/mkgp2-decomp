@@ -132,10 +132,8 @@ void order_dag(int num, u32* dep, u32* full_dep, HSD_TExpDag* list, int depth,
     }
 }
 
-#undef HSD_ASSERT
 #undef __FILE__
 #define __FILE__ "texpdag.c"
-#define HSD_ASSERT(line, cond) ((cond) ? (void) 0 : __assert(__FILE__, line, #cond))
 
 void CalcDistance(HSD_TExp** tevs, int* dist, HSD_TExp* tev, int num,
                   int depth)
@@ -291,7 +289,6 @@ int HSD_TExpMakeDag(HSD_TExp* root, HSD_TExpDag* list)
     return num;
 }
 
-#undef HSD_ASSERT
 
 static void make_dependancy_mtx(int num, HSD_TExpDag* list, u32* dep_mtx)
 {

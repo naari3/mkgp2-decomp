@@ -506,8 +506,6 @@ HSD_TExp* MObjMakeTExp(HSD_MObj* mobj, HSD_TObj* tobj_top, HSD_TExp** list)
 
 #undef __FILE__
 #define __FILE__ "mobj.c"
-#undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? (void) 0 : __assert(__FILE__, line, #cond))
 void HSD_MObjCompileTev(HSD_MObj* mobj)
 {
     HSD_TObj *tobj, **tail;

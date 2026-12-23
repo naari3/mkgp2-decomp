@@ -1,9 +1,5 @@
 #include "texp.h"
 
-#undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
-#undef HSD_ASSERTMSG
-#define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
 #undef __FILE__
 #define __FILE__ "texp.c"
 
