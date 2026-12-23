@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/types/DrawEffect.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
 #include "game/GameIds.h"
@@ -13,7 +14,7 @@
 #include "game/clGame.h"
 
 extern void EffectVfx88_DustHelix_Tick(void);
-extern unsigned char *DrawEffect_SpawnDirect(void (*fn)(void));
+extern DrawEffect *DrawEffect_SpawnDirect(void (*fn)(void));
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
@@ -69,7 +70,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub)
     Vec dir;
     Vec pos;
     int i;
-    unsigned char *e;
+    DrawEffect *e;
 
     switch (self->step) {
     case 0:
@@ -104,8 +105,8 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub)
             for (i = 0; i < 6; i++) {
                 e = DrawEffect_SpawnDirect(EffectVfx88_DustHelix_Tick);
                 if (e) {
-                    Vec3_Copy((Vec *)(e + 0x8C), &self->position);
-                    *(void **)(e + 0x11C) = sub->target;
+                    Vec3_Copy(&e->pos, &self->position);
+                    e->driver = sub->target;
                 }
             }
             pos = self->position;

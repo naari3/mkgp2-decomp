@@ -1,5 +1,6 @@
 /* ---- Item_RarryX.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/types/DrawEffect.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
@@ -14,7 +15,7 @@ extern void SpriteSlot_InitLoop(void *slot, int id);
 #include "game/SoundMgr_SE.h"
 #include "game/ItemAlias.h"
 extern void SpriteSlot_Container_Free(ItemObject *self);
-extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
+extern DrawEffect *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void DrawEffect_Cb_RalySmokeSpawner_4Wheel(unsigned char *e);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale);
@@ -28,16 +29,16 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 static inline void Item80107040_Smoke(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
-    unsigned char *e;
+    DrawEffect *e;
 
     switch (self->step) {
     case 0:
         e = DrawEffect_SpawnDirect(DrawEffect_Cb_RalySmokeSpawner_4Wheel);
         if (e != 0) {
-            *(int *)(e + 0x10) = 0;
-            Vec3_Copy((Vec *)(e + 0x8C), &self->position);
-            *(float *)(e + 0xB0) = self->scale;
-            *(void **)(e + 0x11C) = w->target;
+            e->variant = 0;
+            Vec3_Copy(&e->pos, &self->position);
+            e->scale = self->scale;
+            e->driver = w->target;
         }
         SoundMgr_PlaySE_Positional(0x87, self->position, 0);
         self->step++;
