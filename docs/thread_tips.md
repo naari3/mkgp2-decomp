@@ -7959,6 +7959,14 @@ AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
   (Open/SetPos), `: FKPosition(other) {}` 48/48, a struct assignment 220/184.
 - clGame clGame ctor CPU slots: one loop over 0..6, or slot 0 written with
   `[slot]` everywhere: 140 off.
+- RaceVoice `_pN` calls (solved, 12-24): the unit is one TU (one .sdata2
+  pool for 0x801A1798..0x801B70EC with no repeated constants), so there is
+  no unit boundary behind the three marks. It builds with `-inline noauto`
+  instead: every earlier-defined function is then called directly, and only
+  BgmStateTimedOut, compiled in place (its 8.0 before TickItemAttackCall's
+  2.5) and inlined into Race_PerFrameTickAndAudio, sits in `#pragma
+  auto_inline on`. CheckGoalTrigger returns unsigned char (the caller tests
+  `clrlwi.`); its own code is the same.
 - clEzMenu counters (solved): the unit renamed FlowScene.h's counters to
   FlowFader / FlowFaderI and declared them again at the end. One
   declaration now: types/clCounters.h takes its base from
