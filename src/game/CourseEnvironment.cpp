@@ -593,7 +593,12 @@ static inline void PrintRendererStatistics(const char *format, CourseEnvironment
 }
 
 /* fakematch (pragma): opt_dead_assignments off only around this function; the target
- * does not come out without it. natural: the same code without the pragma. */
+ * does not come out without it. natural: the same code without the pragma.
+ * What the pragma buys is only the reverse flag of the two WarpDashMgr calls:
+ * the target turns it into 0/1 twice (`neg; or; srwi` two times). Tried 12-23
+ * without the pragma, all fold to one test (3212 bytes for 3236): bool or int
+ * or unsigned char helper, `!= 0`, `? true : false`, `== true`, an if/else
+ * helper, an inline wrapper with bool parameters. */
 #pragma push
 #pragma opt_dead_assignments off
 int CourseEnvironment::Load(int course) {

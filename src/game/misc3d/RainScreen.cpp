@@ -25,7 +25,11 @@ static inline void SetHidden(void *dobj, int hidden) {
 }
 
 /* fakematch (pragma): opt_propagation off only around this function; the target
- * does not come out without it. natural: the same code without the pragma. */
+ * does not come out without it. natural: the same code without the pragma.
+ * The target really compares two zeros it has loaded into registers
+ * (`li r0,0 ... li r4,0; cmpw r4,r0; bne`) and leaves Draw altogether when
+ * the display object is null. Tried 12-23: the unit's SetHidden inline with
+ * a literal 0 folds the test away (136 bytes for 164). */
 #pragma opt_propagation off
 /* Draw: draws the visible rain overlay at its place and size. */
 void RainScreen::Draw() {
