@@ -729,7 +729,6 @@ void SpriteHandlePool_GC(void);
 void SpriteHandle_ResetAll(void);
 void SpriteHandle_InitSystem(void);
 int SpriteResId_Resolve(int x);
-unsigned char ResCtrl_IsOnScreen(ResCtrl *r);
 void ResCtrl_Clear(ResCtrl *r);
 ResCtrl *ResCtrl_Init(ResCtrl *r);
 void *LListImpArray16_Destroy(void *self, short flag);
@@ -1239,7 +1238,7 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
     if (a == 0) {
         return 0;
     }
-    if (!c && !ResCtrl_IsOnScreen(a)) {
+    if (!c && !a->IsOnScreen()) {
         return 0;
     }
     int id = a->resId;
@@ -1664,7 +1663,7 @@ static inline void SortPair(float &a, float &b) {
 #include "src/game/SpriteHandle_lists.inc"
 #undef SH_LIST_PART
 
-extern "C" unsigned char ResCtrl_IsOnScreen(ResCtrl *r) {
+unsigned char ResCtrl::IsOnScreen() {
     int id;
     float sx;
     float sy;
@@ -1684,29 +1683,29 @@ extern "C" unsigned char ResCtrl_IsOnScreen(ResCtrl *r) {
     float y;
 
     id = 0x1B8C;
-    if (r->mode != 2) {
-        id = r->resId;
+    if (this->mode != 2) {
+        id = this->resId;
     }
-    sx = r->scaleX;
-    sy = r->scaleY;
-    w = r->width;
-    h = r->height;
-    if (r->resId != 2) {
+    sx = this->scaleX;
+    sy = this->scaleY;
+    w = this->width;
+    h = this->height;
+    if (this->resId != 2) {
         ResourceTable_GetSizeXY(id, &w, &h);
     }
-    x = r->x;
-    y = r->y;
+    x = this->x;
+    y = this->y;
     minX = x;
     maxX = x;
     minY = y;
     maxY = y;
-    c = LUT_Cosine(r->rotation);
-    sn = LUT_Sine(r->rotation);
+    c = LUT_Cosine(this->rotation);
+    sn = LUT_Sine(this->rotation);
     hw = w * sx;
     hh = h * sy;
     ex = 0.5f * (sn * hw - c * hh);
     ey = 0.5f * (c * hw + sn * hh);
-    if (!r->flag) {
+    if (!this->flag) {
         minX += 0.5f * hw;
         minY += 0.5f * hh;
         maxX += 0.5f * hw;
