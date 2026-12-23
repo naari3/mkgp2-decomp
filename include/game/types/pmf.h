@@ -8,6 +8,7 @@
  *   PMF_OF(&Class::Method)                 the constant
  *   PMF_OF_AS(Type, &Derived::Method)      the constant as a PMF_TYPE of a base class
  *   PMF_IS_SET(pmf)                        (pmf) as a condition: not null
+ *   PMF_CLEAR(pmf)                         pmf = 0
  *
  * Under MWCC these are exactly the plain C++ forms. MWCC's pointer to member
  * function is 12 bytes:
@@ -31,6 +32,7 @@
 #define PMF_OF(method) (method)
 #define PMF_OF_AS(Type, method) ((Type)(method))
 #define PMF_IS_SET(pmf) (pmf)
+#define PMF_CLEAR(pmf) ((pmf) = 0)
 
 #else
 
@@ -140,6 +142,7 @@ template <class T, class F> inline T port_pmf_as(F method) {
 #define PMF_OF_AS(Type, method) (port_pmf_as<Type>(method))
 /* MWCC's test (__ptmf_test): null is all three words zero. */
 #define PMF_IS_SET(pmf) ((pmf).raw.thisDelta != 0 || (pmf).raw.vtableOffset != 0 || (pmf).raw.u.func != 0)
+#define PMF_CLEAR(pmf) ((pmf).raw.thisDelta = 0, (pmf).raw.vtableOffset = 0, (pmf).raw.u.func = 0)
 
 #endif
 

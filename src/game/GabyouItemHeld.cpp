@@ -151,7 +151,7 @@ void GabyouItem_OnHitFlush_2Eto31(ItemObject *item, ItemWorkCommon *context)
     case 0x30: case 0x31:
         if (context->aliased == 0) {
             for (int i = 0; i < 3; ++i) {
-                DrawEffect *effect = (DrawEffect *)DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+                DrawEffect *effect = (DrawEffect *)DrawEffect_SpawnDirect((void *)Effect_ExplosionPiece_Update);
                 if (effect) {
                     Vec3_Copy(&effect->pos, &item->position);
                     GetSpawnPosition(&effect->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
@@ -310,10 +310,6 @@ KartDriver *ItemTracker_GetTargetKart(ItemObject *);
 #ifdef __MWERKS__
 signed char ItemObject_GetGroundTypeAt(Vec, float *, int);
 #else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern signed char ItemObject_GetGroundTypeAt(Vec *, float *, int);
-static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec a0, float *a1, int a2) { return ItemObject_GetGroundTypeAt(&a0, a1, a2); }
-#define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
 void Item_AccelClampVelocity(ItemObject *, float, float);
 void Item_HomingScanAndSteer(ItemObject *, float *, int);
@@ -525,7 +521,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
             }
             context->timers[1] = 10;
             if (item->kind == 0x2E || item->kind == 0x2F)
-                context->effect = (DrawEffect *)DrawEffect_SpawnDirect(Effect_TwoChild_Res8F_Update);
+                context->effect = (DrawEffect *)DrawEffect_SpawnDirect((void *)Effect_TwoChild_Res8F_Update);
             SoundMgr_PlaySE_Positional(0x98, item->position, 0);
             ++item->subStep;
             item->mode = 0;
@@ -700,7 +696,7 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
             }
             break;
         case 0x31:
-            context->effect = (DrawEffect *)DrawEffect_SpawnDirect(Effect_TwoChild_Res3C_3D_Init);
+            context->effect = (DrawEffect *)DrawEffect_SpawnDirect((void *)Effect_TwoChild_Res3C_3D_Init);
             if (context->effect) Effect_TwoChild_Res3C_3D_Init(context->effect);
             break;
         }

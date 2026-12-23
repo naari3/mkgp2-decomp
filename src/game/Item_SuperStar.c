@@ -4,7 +4,11 @@
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 
+#ifdef __MWERKS__
 extern void Effect_KartOrbitSpark_Update(void);
+#else /* with its parameter, as the definition has it */
+#include "game/DrawEffectHitFx.h"
+#endif
 extern unsigned char *DrawEffect_SpawnDirect(void (*fn)(void));
 extern void Vec3_Copy(void *dst, void *src);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
@@ -81,7 +85,9 @@ typedef struct SparkOffsets {
     Vec spark;
 } SparkOffsets;
 
+#ifdef __MWERKS__ /* elsewhere DrawEffectHitFx.h declares it with its parameter */
 extern void Effect_SparkSprayCompound_Update(void);
+#endif
 #ifdef __MWERKS__
 extern void Effect_SparkSpray_PlaceChildren(unsigned char *effect, Vec pos, float scale, float alpha);
 #else

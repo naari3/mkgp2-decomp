@@ -339,7 +339,7 @@ void AnimState_Reset(AnimState *self, void *entries)
         self->d[i] = 1.0f;
     }
     self->weight = 1.0f;
-    AnimState_Init(self, entries); /* the second argument goes straight through */
+    AnimState_Init(self, (AnimEntry *)entries); /* the second argument goes straight through */
 }
 
 AnimState *AnimState_New(AnimState *self, void *entries)
@@ -360,7 +360,7 @@ AnimState *AnimState_New(AnimState *self, void *entries)
         self->d[i] = 1.0f;
     }
     self->weight = 1.0f;
-    AnimState_Init(self, entries); /* the second argument goes straight through */
+    AnimState_Init(self, (AnimEntry *)entries); /* the second argument goes straight through */
     return self;
 }
 

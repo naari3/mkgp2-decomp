@@ -7,8 +7,10 @@
 #include "game/types/GrowEntry.h"
 #include "game/types/KartDriver.h"
 #include "game/types/DListQuadInfo.h"
+extern "C++" {
 void *operator new(size_t);
 void operator delete(void *);
+}
 #include "game/types/clNormal3D.h"
 struct GrowDObj { char pad00[0xC]; void *pobj; };
 struct GrowFace { char data[0x34]; };

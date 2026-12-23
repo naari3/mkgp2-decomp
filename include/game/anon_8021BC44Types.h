@@ -28,8 +28,10 @@
  * (src/game/clCSSceneAccoladeTA_rodata.inc, then the compiler's literal pool).
  */
 
+extern "C++" {
 void *operator new(size_t size);
 void operator delete(void *p) throw();
+}
 
 #include "game/types/InputState.h"
 

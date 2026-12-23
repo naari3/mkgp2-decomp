@@ -1,4 +1,6 @@
 /* ---- BananaTriple_StuckOnDriverTick.c ---- */
+#include "game/types/c_region.h"
+C_REGION_BEGIN
 #include "game/BananaTripleStuckPrivate.h"
 #include "game/GameIds.h"
 #include "game/speed_curves.h"
@@ -222,7 +224,6 @@ void BananaTriple_OnImpactTick_32to36(ItemObject *item, ItemWorkCommon *state)
 
 /* ---- BananaTriple_Tick_HeldAndHoming.c ---- */
 #include "game/types/c_region.h"
-C_REGION_BEGIN
 /* BananaTriple_Tick_HeldAndHoming_32to36 (0x800E8CAC): banana variants
  * 0x32..0x36 while held on the kart (state 1) and while thrown/homing or
  * lying on the ground (state 2). w is the item's work area (BananaWork).
@@ -240,8 +241,8 @@ extern "C" {
 
 extern float AngleStepTowards_Shortest(float cur, float target, float step);
 extern float BuildOrientationFromYaw(float yaw);
-#ifdef __MWERKS__
 #include "game/DrawEffectCallbacks.h"
+#ifdef __MWERKS__
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
@@ -658,7 +659,7 @@ void BananaTriple_Dispatch_32to36(ItemObject *item)
         case ITEM_JUMBO_BANANA: case 0x36:
             item->hitPriority = 3; item->hitState = 0; break;
         }
-        if (item->kind == ITEM_GOLD_BANANA) state->effect = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
+        if (item->kind == ITEM_GOLD_BANANA) state->effect = (ItemObject *)DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
         item->state = ITEM_STATE_ACTIVE; item->step = 0;
     case ITEM_STATE_ACTIVE:
         BananaTriple_Tick_HeldAndHoming_32to36((ItemObject *)item, (BananaWork *)state);

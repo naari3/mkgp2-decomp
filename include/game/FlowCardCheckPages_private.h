@@ -9,8 +9,10 @@
 #include "game/types/size_t.h"
 /* Private layouts and declarations shared by the scene-update and page TUs. */
 
+extern "C++" {
 void *operator new(size_t size);
 void operator delete(void *p) throw();
+}
 
 #include "game/types/Vec2.h"
 

@@ -11,6 +11,8 @@
 #pragma cplusplus on
 #include "game/types/clCamera.h"
 #pragma cplusplus reset
+#include "game/types/c_region.h"
+C_REGION_BEGIN
 #include "game/types/Vec3.h"
 
 typedef float Matrix3x4[3][4];
@@ -307,8 +309,6 @@ float *CObj_GetViewMatrix_Cached(struct clCamera *self) {
     return (float *)HSD_CObjGetViewingMtxPtr(self->cobj);
 }
 
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /* clCamera: 0x80030A48..0x80030D24.
  * Keep the SDK reference-counting helpers in C mode: their comparison result
  * type affects the inlined IR and the deleting destructor register allocation. */

@@ -430,7 +430,7 @@ int PCBCheck_RecvLinkData(unsigned char advanceRead)
                             }
                             if (type == 3) {
                                 unsigned char* packet = payload;
-                                unsigned char* context = GetDisplayContext(i);
+                                unsigned char* context = (unsigned char *)GetDisplayContext(i);
                                 memcpy(context + *(int*)packet * 0x200, packet + 4, 0x200);
                             }
                             if (type == 4) {
@@ -1230,7 +1230,7 @@ int ResetIOPorts(void) {
     if (g_localPcbRole == 0) {
         return 0;
     }
-    g_localDisplayContext = GetDisplayContext(g_myPcbId - 1);
+    g_localDisplayContext = (unsigned char *)GetDisplayContext(g_myPcbId - 1);
     role = g_localPcbRole;
     port = g_pcbLinkSlots;
     for (i = 0; i < 4; i++, port++) {

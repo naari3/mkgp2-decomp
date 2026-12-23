@@ -3,6 +3,9 @@
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
+#ifdef __cplusplus
+extern "C" {
+#endif
 extern void *g_carObjects[];
 extern void *g_itemSelects[];
 extern int g_raceResultCode;
@@ -20,6 +23,9 @@ void *CourseData_GetDefaultPathKey_Safe(void);
 void *GetCourseDataPtr(void);
 void RaceScene_ClearPlayerSlotPointers(void);
 
+#ifdef __cplusplus
+}
+#endif
 #ifdef __cplusplus
 }
 #endif

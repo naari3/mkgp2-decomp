@@ -7020,3 +7020,20 @@ What the first pass did:
   than item ids (not settled; its rows mix unrelated items);
   RowLayout a/b/c and RoundResPair a/b are the resources of sprite parts
   0x19AC/0x19B0/0x19AE, whose names nothing in the game shows.
+
+## Member functions with free-function symbol names (lane 2, 12-23)
+
+- A matching main.dol does not check symbols.txt names. A free-style alias in
+  symbols.txt for a real member function comes from a `"mangled": "Alias"`
+  line in tools/extab_user_renames.json in the defining unit. To give the
+  symbol its mangled name, rename it in symbols.txt and the name tables (the
+  identity line then goes), and check with `python3 -I tools/symcheck.py NAME`
+  that main.elf has it at that address.
+- Skip an alias that a source file still defines as a free function (a
+  stand-in class's constructor mapped onto it, as in clCSSceneAttract's
+  lists), or that a C unit or a mkgp2-pc patch calls.
+- Do not rename a word that is also a unit file name with a plain text
+  replace: `src/game/RaceScene_RenderPass.cpp` is a key of the renames json.
+- A caller that read the old free function's result as a byte needs the
+  member to return `unsigned char` (KartPreview::AnimHoldShell) or `int`
+  (clEnemyItemDegu::GetItemType) as the caller compares it.

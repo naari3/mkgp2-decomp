@@ -166,7 +166,6 @@ extern const float lbl_806DA5CC, lbl_806DA5D0, lbl_806DA5D4;
 extern const int lbl_806DA858;
 void ReleaseResource(int);
 void CardName_ReleaseTexture();
-extern const int kNamCamModes[][2], kNamCamIcons[][4];
 void *AllocArray(unsigned long);
 void NamCam_Init();
 unsigned char GetVBlankFlag();
@@ -180,6 +179,5 @@ extern const char lbl_806DA5AC[1];
 extern const float lbl_806DA570[2], lbl_806DA5B0;
 extern const int lbl_806DA850, lbl_806DA84C;
 extern const char *lbl_806DA94C[], *lbl_806DA9EC[];
-extern const float kNamCamEnglish[4], kNamCamJapanese[4];
 }
 #endif

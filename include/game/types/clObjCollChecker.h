@@ -4,7 +4,9 @@
 #include "game/types/size_t.h"
 
 struct CollisionObject;
+extern "C++" {
 void operator delete(void *);
+}
 
 /* clObjCollChecker (the name the race scenes log its heap use under): the
  * object collision manager of src/game/CollisionMgr.cpp, 0x18 bytes. Two

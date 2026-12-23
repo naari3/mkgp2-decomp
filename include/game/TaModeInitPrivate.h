@@ -4,8 +4,10 @@
 #include "game/voice/RaceVoice.h"
 #include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
+extern "C++" {
 void *operator new(size_t);
 void operator delete(void *);
+}
 #include "game/types/RaceParams.h"
 
 #define CLGAMEWORLD_VTABLE_ELSEWHERE

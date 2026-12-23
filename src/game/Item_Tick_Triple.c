@@ -6,12 +6,6 @@
 
 extern ItemObject *ItemObject_SpawnWithAlias(int kind, int alias);
 extern void ItemObject_SetLaunch(ItemObject *obj, int v);
-#ifdef __MWERKS__
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void ItemObject_WriteVec3At0x190To_ByValue(void *obj, Vec v) { ItemObject_SetDirection(obj, &v); }
-#define ItemObject_SetDirection ItemObject_WriteVec3At0x190To_ByValue
-#endif
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
 void Item_Tick_Triple(ItemObject *self)

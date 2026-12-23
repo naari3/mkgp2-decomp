@@ -79,6 +79,12 @@ static inline float PathCursor_OffsetDistance(PathCursor *path, int step, float 
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
+#ifdef __cplusplus
+extern "C" {
+#endif
 extern void *g_courseData;
+#ifdef __cplusplus
+}
+#endif
 
 #endif

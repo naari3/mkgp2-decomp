@@ -15,8 +15,10 @@
  *     DemoBase (vtable __vt__11clCGameDemo, inline)
  */
 
+extern "C++" {
 void *operator new(size_t size);
 void operator delete(void *p) throw();
+}
 
 typedef float Mtx[3][4];
 
