@@ -156,10 +156,9 @@ extern void RankingTable_Init(void *);
 extern void SceneDrawList_Reset(void);
 #include "game/BootDispatcher.h"
 extern void SetPlayerCarObject(void *);
-extern void SetResourceLoadingFlag(unsigned char);
+#include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown(void);
 extern void VisualEffectHolder_Dtor(void *, int);
-extern void clRom_PurgeAll(void);
 extern void KartPreview_dtor(void *, int);
 extern void HudManager_dtor(void *, int);
 extern void *g_raceCamera;

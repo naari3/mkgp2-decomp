@@ -147,9 +147,8 @@ void MemoryManager_Free(void *p);
 void MemoryManager_TimedFree(void *p);
 void RankingTable_Init(void *ctx);
 extern void SceneDrawList_Reset();
-void SetResourceLoadingFlag(int flag);
+#include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
-extern void clRom_PurgeAll();
 void __dt__7clCGameFv(void *p, int flag);
 void SuikaBallObj_Dtor(void *p, int flag);
 void HudManager_dtor(void *p, int flag);

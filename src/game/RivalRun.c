@@ -1527,9 +1527,8 @@ extern void Path_ResetCursorForKart(void *, int);
 extern void RankingTable_Init(void *);
 extern void SceneDrawList_Reset();
 #include "game/BootDispatcher.h"
-extern void SetResourceLoadingFlag(int);
+#include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
-extern void clRom_PurgeAll();
 extern void WeatherSystem_Dtor(void *, int);
 extern void CollisionMgr_dtor(void *, int);
 extern void HudManager_dtor(void *, int);

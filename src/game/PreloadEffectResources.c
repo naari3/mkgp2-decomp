@@ -2,7 +2,7 @@
 #include "game/ItemModelTables.h"
 
 struct clRom;
-extern struct clRom *FileLoader_Open(const char *name);
+#include "game/clRom.h"
 
 void PreloadEffectResources(int set) {
     switch (set) {

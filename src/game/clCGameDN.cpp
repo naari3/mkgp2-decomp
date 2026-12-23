@@ -63,7 +63,7 @@ extern struct WeatherSystem *g_weatherSystem;
 extern int g_pcbSlotMode;
 
 void DrawManager_GetOrCreate(void);
-void SetResourceLoadingFlag(unsigned char on);
+#include "game/clRom.h"
 void DMAChannelManager_Init(void);
 void TransitionEffect_GetOrCreate(void);
 void SoundChannels_ClearAll(void);
@@ -206,8 +206,6 @@ void *GetRaceContextPtr(void);
 void RankingTable_Init(void *ctx);
 void SceneDrawList_Reset(void);
 void SpriteHandle_ResetAll(void);
-void SetResourceLoadingFlag(unsigned char on);
-void clRom_PurgeAll(void);
 }
 
 

@@ -125,8 +125,7 @@ void ClRomTable_PurgeAll(void);
 void RankingTable_Init(void *ctx);
 void SceneDrawList_Reset(void);
 void SpriteHandle_ResetAll(void);
-void SetResourceLoadingFlag(unsigned char on);
-void clRom_PurgeAll(void);
+#include "game/clRom.h"
 
 /* constructor */
 void* DrawManager_GetOrCreate();

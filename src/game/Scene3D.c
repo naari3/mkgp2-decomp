@@ -350,9 +350,7 @@ typedef struct HSDObj {
 } HSDObj;
 
 
-void clRom_Release(void *archive);
-void *FileLoader_Open(const char *name);
-void *Archive_GetCurrent(void *archive);
+#include "game/clRom.h"
 void *HSD_ArchiveGetPublicAddress(void *archive, const char *name);
 HSDObj *HSD_CObjLoadDesc(void *desc);
 float HSD_CObjGetNear(HSDObj *cobj);

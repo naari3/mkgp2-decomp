@@ -520,7 +520,6 @@ extern void SceneDrawList_Reset();
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
-extern void clRom_PurgeAll();
 extern void __dt__7clCGameFv(void *, int);
 extern void WeatherSystem_Dtor(void *, int);
 extern void HudManager_dtor(void *, int);

@@ -61,7 +61,7 @@ extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 
 void DrawManager_GetOrCreate(void);
-void SetResourceLoadingFlag(int on);
+#include "game/clRom.h"
 void DMAChannelManager_Init(void);
 void TransitionEffect_GetOrCreate(void);
 void SoundChannels_ClearAll(void);
@@ -107,7 +107,6 @@ void MemoryManager_TimedFree(void *p);
 void SceneDrawList_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void __destroy_arr(void *block, void *dtor, unsigned long size, unsigned long count);
-void clRom_PurgeAll(void);
 void NokoNoko_Shutdown(void);
 void HudManager_dtor(void *hud, int del);
 void __dt__7ResCtrlFv(void);
