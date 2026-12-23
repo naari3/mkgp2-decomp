@@ -223,7 +223,8 @@ inline void nsMenuUtil::clFilterNode::Draw() {
     ctrl.width = 640.0f;
     ctrl.height = 480.0f;
     ctrl.Show(320.0f, 240.0f, 1.0f);
-    ctrl.SetColor(PackColor(r, g, b, (unsigned char)(255.0f * tracks[0].value)));
+    unsigned char a = (unsigned char)(255.0f * tracks[0].value);
+    ctrl.SetColor((r << 24) | (g << 16) | (b << 8) | a);
     SpriteHandle_DrawOnce(&ctrl, layer);
 }
 typedef nsMenuUtil::clFilterNode FilterNode;

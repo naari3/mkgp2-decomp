@@ -17,12 +17,7 @@ typedef float Mtx[3][4];
 #include "game/types/WGPipe.h"
 #define GXFIFO (*(volatile WGPipe *)0xCC008000)
 
-struct Vec3c {
-    float x, y, z;
-    Vec3c() : x(0.0f), y(0.0f), z(0.0f) {}
-    Vec3c(float a, float b, float c) : x(a), y(b), z(c) {}
-    ~Vec3c() {}
-};
+#include "game/types/Vec3c.h"
 
 #include "game/types/Vec3f.h"
 
