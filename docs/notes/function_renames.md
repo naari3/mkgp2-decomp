@@ -1720,3 +1720,5 @@ clCGameDemoDN.cpp and ChallengeDemo_Create.cpp are MSL units.
 - 2026-12-23 lane 1: sysdolphin/baselib/mobj.c: the .sdata strings (`lbl_806D0CE8`..`lbl_806D0D04`, macros before), `lbl_804FC24C` and `MObjSetupTev_data_804FC270` are literals now; the line-keyed HSD_ASSERT is `#cond`. `lbl_804FC2DC`/`lbl_804FC2FC` stay named: their owner HSD_MObjSetToonTextureImage has no caller and this unit is linked without .comment, so the linker would keep a compiled copy.
 
 - 2026-12-23 lane 1: sysdolphin/baselib/texpdag.c: `lbl_804FDCF0` "texpdag.c", `texpdag_root_assert` and `texpdag_max_assert` are literals (HSD_ASSERT `#cond`, HSD_ASSERT_S gone); `texpdag_c_in`/`texpdag_a_in`/`texpdag_args` are the function statics `c_in`/`a_in`/`args` of HSD_TExpSchedule again, as in the melee source (their symbols.txt names are kept).
+
+- 2026-12-23 lane 1 (later): texp.c's .data strings are literals too: `lbl_804FD988`, `lbl_804FD994`, `texp_data_804FD9B0`, `lbl_804FDB04` and `texp_data_804FDC64` are gone from the source (HSD_ASSERT `#cond`; the two `char *strings` pool locals were the compiler's own section base). texp.c no longer defines any named string.

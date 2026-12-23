@@ -7675,9 +7675,21 @@ HSD_TExpGetType, as in the melee source; they are inlined everywhere, so
 moving them does not move .text, and their "texp" then comes before
 FreeList's "0". And "tevdesc" belongs to `HSD_ASSERT(0x650, tevdesc)` in
 HSD_TExpCompile: texp_compile.c was the tail of texp.c (it only had .text
-and read texp.c's strings), so it is merged back. The .data blobs
-(lbl_804FD988, texp_data_*, lbl_804FDB04) are still named: two functions
-read them off one `strings` base.
+and read texp.c's strings), so it is merged back. The .data blobs went the
+same way: the `char *strings` base of two functions is what MWCC does by
+itself for three or more literals in one function.
+
+Same evening: tobj, lobj, cobj, mobj and texpdag. What it took, per unit:
+one `__FILE__` literal and a `#cond` HSD_ASSERT instead of the line-keyed
+macros; function statics back inside their function (texpdag's c_in/a_in/
+args, cobj's up vectors defined beside their users) so literals interleave
+with them; header-style alloc functions extern again (lobj's HSD_LObjAlloc,
+inlined anyway); and the melee functions that have no caller in this game
+(Set*DefaultClass, HSD_LObjSetPosition/SetInterest) compiled again, because
+their asserts are the unreferenced strings in the target. That last step
+needs the unit's .comment: mobj.c is linked without it
+(postprocess_data_alignment.py), so the linker keeps an uncalled function
+there and its two toon strings stay named.
 Sites that already use `__FILE__` and a literal (dobj.c) convert
 cleanly; id.c and util.c carry their own typedefs and cannot include debug.h
 without a header cleanup.
