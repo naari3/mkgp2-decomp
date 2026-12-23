@@ -5241,6 +5241,8 @@ checked against the traces of this unit:
   Update and Draw grow by 44 to 52 bytes). Making SceneCache_Acquire inline
   does not protect the wrappers; it is expanded as well (its estimate is
   under 512).
+  (Later the same day: the pragma is gone; the unit is built with
+  `-inline deferred,noauto`, see "Marks re-read with the inlining rules".)
 - Reading of the target's order with these rules:
   clCSPartsSales's constructor is an inline function (it follows
   clCSPartsSales_Create in the tables, which is where a stored inline
@@ -5382,6 +5384,40 @@ opposite `-inline auto` / `noauto` setting and compares. Result on 12-23:
   (ClearBuffers) and clFlowCourseBanner.h (CourseBanner_Update, 26
   statements) can each be traded for a unit-wide noauto with the same object.
   That only moves the setting, so they were left as they are.
+
+## Marks re-read with the inlining rules (12-23)
+
+- clNormal3D.cpp, PrepareRotations (call of clNormal3D_CountJObjs through a
+  local pointer): the reason is the 512 limit. Called by name, the recursive
+  counter is an automatic-inline candidate and its estimate is added to
+  PrepareRotations' own 462, so PrepareRotations is refused in
+  Object_DriveAnimAndSkin (trace: est=514). The pointer hides the callee.
+  Natural forms tried, all 4 instructions off (the clear loop's index in r28,
+  target r29): the test and the by-name call in the function with
+  AllocRotations / ResetRotations inlines around them (either order), one
+  inline with a `bool first` parameter called in both arms, the count passed
+  as an inline parameter. Everything written in the function: 53 to 73 off.
+  So the target has one more temporary in front of the clear index than
+  these forms give; the pointer local supplies it today.
+- clMnYesNoWindow_Create (`auto_inline off`): the unit is one unit (its float
+  pool is shared and deduplicated across the class and the YesNo_* service
+  functions), Create lies before YesNo_Open, so neither a split nor "no
+  deferred, target order" explains it. Other `X_Create` functions of three
+  statements stay out of line the same way (clMnSystem01Single_Create,
+  clCSPartsSales_Create in clCSSceneAttract); a common cause is likely and
+  not found.
+- clCSSceneAttract.cpp: its `#pragma auto_inline off` had no `reset`, so it
+  covered everything from clCSPartsSales_Create to the end of the file, and
+  nothing in front of it is expanded automatically either. The unit is now
+  built with `-inline deferred,noauto` and has no pragma (object identical).
+  A statement-form inline called inside `?:`, `&&`, `||` or the right side
+  of a comma is NOT a way to keep a call: CInline_ExpandStatement serializes
+  such a statement into ifs and expands it anyway (tried on the Sales call
+  site: both callers still expand Create).
+- clCSResultChallenge_TickHud: without `deferred` and without the pragma all
+  functions are identical, but the order is then the source order (reverse
+  of the target), and in target order TickHud is defined before Update and
+  gets expanded.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
