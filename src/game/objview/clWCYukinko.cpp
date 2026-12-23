@@ -32,7 +32,6 @@ HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 void PSMTXScale(Mtx, float, float, float);
 void PSMTXConcat(const Mtx, const Mtx, Mtx);
 void Object_SetColorAlphaOnly(clNormal3D *, float, int);
-void GXChannel_PushTransform(GXChannel *, Mtx);
 void Object_GetJObjPositionVec(clNormal3D *, Vec3f *);
 void clNormal3D_Exec(clNormal3D *);
 void Object_RenderJObjTree(clNormal3D *, int);
@@ -247,7 +246,7 @@ static inline void DrawParticles(Owner *o, Mtx *view, int& i) {
                 m[1][3] = p->pos.y;
                 m[2][3] = p->pos.z;
                 Object_SetColorAlphaOnly(o->model, p->alpha, 0);
-                GXChannel_PushTransform(&ch, m);
+                ch.PushTransform(m);
             }
         }
 }

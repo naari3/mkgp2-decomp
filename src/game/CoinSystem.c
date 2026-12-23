@@ -47,7 +47,6 @@ void CoinRows_DrawTimed(void);
 
 #include "game/types/GXChannel.h"
 
-#include "game/extlib.h"
 
 #include "game/JObjNav.h"
 /* 4x4 matrix helpers, compiled as C. */
@@ -125,7 +124,7 @@ extern "C" void CoinRows_Draw(void)
         for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == 1) {
                 Object_SetColorAlphaOnly(g_itemCoinModel, o->scale, 0);
-                GXChannel_PushTransform(&ch, o->mtx);
+                ch.PushTransform(o->mtx);
             }
         }
     }
@@ -135,7 +134,7 @@ extern "C" void CoinRows_Draw(void)
         for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == 2) {
                 Object_SetColorAlphaOnly(g_marioCoinModel, o->scale, 0);
-                GXChannel_PushTransform(&ch, o->mtx);
+                ch.PushTransform(o->mtx);
             }
         }
     }
@@ -145,7 +144,7 @@ extern "C" void CoinRows_Draw(void)
         for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == 2) {
                 Object_SetColorAlphaOnly(g_marioCoinModel, o->scale, 0);
-                GXChannel_PushTransform(&ch, o->mtx);
+                ch.PushTransform(o->mtx);
             }
         }
     }
@@ -174,7 +173,7 @@ extern "C" void CoinRows_Draw(void)
                         Mtx44SetTranslation(&m, pos.x, pos.y, pos.z);
                         Mtx4x4_TransposeTo4x3(&m, mtx);
                         Object_SetColorAlphaOnly(g_coinSparkleModel, alpha, 0);
-                        GXChannel_PushTransform(&ch, mtx);
+                        ch.PushTransform(mtx);
                     }
                 }
             }

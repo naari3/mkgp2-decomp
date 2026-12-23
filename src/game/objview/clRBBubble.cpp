@@ -57,7 +57,6 @@ unsigned char Cull_SphereVisible(Vec3 *pos, float radius);
 void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 void Object_SetColorAlphaOnly(clNormal3D *model, float alpha, int idx);
-void GXChannel_PushTransform(GXChannel *ch, Mtx m);
 void *GetCourseScene3D(void);
 void CObj_GetEyePosition(void *, Vec3 *);
 void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
@@ -246,7 +245,7 @@ void clRBBubble::Draw() {
                 m[1][3] = p->pos.y;
                 m[2][3] = p->offset * inv[2][0] + p->pos.z;
                 Object_SetColorAlphaOnly(o->models[i], p->alpha, 0);
-                GXChannel_PushTransform(&ch, m);
+                ch.PushTransform(m);
             }
         }
     }

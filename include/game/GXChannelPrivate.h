@@ -2,7 +2,7 @@
 #define GAME_GXCHANNEL_PRIVATE_H
 
 /* GX channel: binds an HSD JObj/DObj pair (with its MObj and first PObj)
- * as the current GX render state.  Shared by the GXChannel_* TUs
+ * as the current GX render state.  Used by extlib.cpp
  * (0x8007D11C..0x8007DC08).  The HSD types below are minimal views of the
  * sysdolphin baselib objects; GX enums mirror <dolphin/gx/GXEnum.h>. */
 
@@ -57,7 +57,7 @@ typedef struct HSD_PObj {
 
 typedef struct HSD_MObjInfo {
     u8 pad00[0x50];
-    void (*unset)(struct HSD_MObj *mobj, void *arg); /* 0x50 */
+    void (*unset)(struct HSD_MObj *mobj, u32 renderMode); /* 0x50 */
 } HSD_MObjInfo;
 
 typedef struct HSD_MObj {
@@ -74,13 +74,8 @@ typedef struct HSD_MObj {
 
 /* JOBJ_* flags: game/types/HSD_JObj.h */
 
-typedef struct GXChannel {
-    HSD_JObj *jobj; /* 0x00 */
-    HSD_DObj *dobj; /* 0x04 */
-    void *arg;      /* 0x08 */
-    u8 bound;       /* 0x0C */
-    MtxPtr view_mtx; /* 0x10: current CObj view matrix */
-} GXChannel;
+
+/* The channel object itself: class GXChannel, game/types/GXChannel.h. */
 
 #define POBJ_CULLFRONT (1 << 14)
 #define POBJ_CULLBACK (1 << 15)
@@ -89,9 +84,8 @@ extern HSD_CObj *HSD_CObjGetCurrent(void);
 extern void HSD_JObjSetCurrent(HSD_JObj *jobj);
 extern void HSD_DObjSetCurrent(HSD_DObj *dobj);
 extern void HSD_MObjSetCurrent(HSD_MObj *mobj);
-extern void HSD_MObjSetup(HSD_MObj *mobj, void *arg);
+extern void HSD_MObjSetup(HSD_MObj *mobj, u32 renderMode);
 extern void HSD_StateSetCullMode(GXCullMode mode);
 
-extern int GXChannel_Bind(GXChannel *self);
 
 #endif

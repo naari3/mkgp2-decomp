@@ -196,7 +196,7 @@ void clRBShootingStar::Draw() {
             m[1][3] = q->pos.y;
             m[2][3] = q->pos.z;
             Object_SetColorAlphaOnly(o->billboard, q->alpha, 0);
-            GXChannel_PushTransform(&ch, m);
+            ch.PushTransform(m);
         }
     }
 }

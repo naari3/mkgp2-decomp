@@ -223,7 +223,7 @@ void clWCSnow::Draw() {
                 px = pos.x; py = pos.y; z = pos.z;
                 m[0][3] = px; m[1][3] = py; m[2][3] = z;
                 Object_SetColorAlphaOnly(o->model, p->alpha, 0);
-                GXChannel_PushTransform(&ch, m);
+                ch.PushTransform(m);
             }
         }
     }

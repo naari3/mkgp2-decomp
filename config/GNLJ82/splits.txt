@@ -2589,7 +2589,7 @@ game/ZoneVisibility.cpp:
 	.rodata     start:0x8036E978 end:0x80370858
 	.data       start:0x804912F8 end:0x804914B8
 
-game/ShadowTree.c:
+game/ShadowTree.cpp:
 	extab       start:0x80010A94 end:0x80010B10
 	extabindex  start:0x80026558 end:0x800265DC
 	.text       start:0x80174698 end:0x801752C0
@@ -2691,7 +2691,7 @@ game/objview/clMRPukupuku.cpp:
 	.sdata      start:0x806CFBC8 end:0x806CFBD8
 	.sdata2     start:0x806D92F0 end:0x806D9318
 
-game/nokonoko/NokoNoko.c:
+game/nokonoko/NokoNoko.cpp:
 	extab       start:0x80011D1C end:0x80011DAC
 	extabindex  start:0x80026D74 end:0x80026DD4
 	.text       start:0x80187D2C end:0x801891C4

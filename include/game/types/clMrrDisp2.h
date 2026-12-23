@@ -7,6 +7,7 @@
 struct KartDriver;
 struct RivalPath;
 struct clMrrFace;
+struct RivalPosition;
 class clMrrDisp2 : public clCDispInterface {
 public:
     int layer;
@@ -28,6 +29,11 @@ public:
     virtual void Update();
     virtual void Draw();
     virtual void Start(int delay);
+#ifdef __cplusplus
+public:
+    float CalcCenter(int index, const RivalPosition *position);
+    void UpdateFaces();
+#endif
 };
 
 #endif /* GAME_TYPES_CLMRRDISP2_H */

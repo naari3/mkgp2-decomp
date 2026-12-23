@@ -1,8 +1,8 @@
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /* ---- ShadowTree_Counts.c ---- */
-int g_shadowDObjCount;
+extern "C" {
+/* in reverse: the unit was C here, which emits zero data last-defined first */
 int g_shadowJObjCount;
+int g_shadowDObjCount;
 
 /* Live counts of the objects ShadowTree_CloneJoint allocates; CourseEnvironment
  * prints them with the sizes 0x88 (HSD_JObj) and 0x18 (HSD_DObj). */
@@ -17,8 +17,7 @@ int ShadowTree_GetJObjCount(void) {
 /* ---- ShadowCaster.cpp ---- */
 #pragma push
 #pragma exceptions on
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 /*
  * 0x801746A8..0x80174D94: a shadow caster bound to a model's joint tree.
  * Setup walks the tree once to optionally swap flagged joints for proxy
@@ -31,7 +30,9 @@ C_REGION_END
  */
 
 #include "game/types/HSD_JObj.h"
+extern "C" {
 #include "sysdolphin/baselib/dobj.h"
+}
 
 
 #include "game/types/Vec3f.h"
@@ -279,6 +280,7 @@ Proxy::~Proxy() {
     }
 }
 #pragma pop
+extern "C" {
 
 /* ---- ShadowTree.c ---- */
 #pragma push
@@ -380,3 +382,4 @@ HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj) {
     if (dobj != 0) return dobj->next;
     return 0;
 }
+} /* extern "C" */
