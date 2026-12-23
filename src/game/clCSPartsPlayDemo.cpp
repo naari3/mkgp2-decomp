@@ -82,9 +82,9 @@ clCSPartsPlayDemo::~clCSPartsPlayDemo() {
 }
 void clCSPartsPlayDemo::Update() {
     if (!done && loader) {
-        if (DemoRace_Tick(loader) == 1) done = 1;
+        if (loader->Tick() == 1) done = 1;
     }
 }
 void clCSPartsPlayDemo::Draw() {
-    if (!done && loader) DemoRace_Draw(loader);
+    if (!done && loader) loader->Draw();
 }
