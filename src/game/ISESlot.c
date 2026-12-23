@@ -35,7 +35,7 @@ void ISESlot_Launch(ISESlot *self) {
             vec.z *= -1.0f;
         }
         tmp = vec;
-        ItemObject_WriteVec3At0x190To(self->item, &tmp);
+        ItemObject_SetDirection(self->item, &tmp);
     }
 }
 
@@ -188,7 +188,7 @@ int ISESlot_FrameUpdate(ISESlot *self) {
                     vec.z *= -1.0f;
                 }
                 tmp = vec;
-                ItemObject_WriteVec3At0x190To(self->item, &tmp);
+                ItemObject_SetDirection(self->item, &tmp);
                 ItemObject_SetLaunch(self->item, 1);
                 self->item = 0;
                 self->active = 0;

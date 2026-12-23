@@ -8,8 +8,8 @@ extern void ItemObject_SetLaunch(ItemObject *obj, int v);
 #ifdef __MWERKS__
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void ItemObject_WriteVec3At0x190To_ByValue(void *obj, Vec v) { ItemObject_WriteVec3At0x190To(obj, &v); }
-#define ItemObject_WriteVec3At0x190To ItemObject_WriteVec3At0x190To_ByValue
+static inline void ItemObject_WriteVec3At0x190To_ByValue(void *obj, Vec v) { ItemObject_SetDirection(obj, &v); }
+#define ItemObject_SetDirection ItemObject_WriteVec3At0x190To_ByValue
 #endif
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
@@ -72,7 +72,7 @@ void Item_Tick_Triple(ItemObject *self)
         if (w->u00.directHit || w->launch == 1) {
             if (w->child) {
                 ItemObject_SetLaunch(w->child, 1);
-                ItemObject_WriteVec3At0x190To(w->child, w->dir);
+                ItemObject_SetDirection(w->child, w->dir);
                 ItemObject_SetHomingTarget(w->child, (int)w->homing);
                 w->child = 0;
             }

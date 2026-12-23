@@ -340,11 +340,11 @@ extern void TitleTracker_Empty_PreFinalizeHook(unsigned int tracker, int kartSlo
 extern void TornadoEffect_ApplyItemVisual_Compact(void *, int, int);
 extern void TornadoEffect_ApplyItemVisual_Primary(void *, int);
 extern void TornadoEffect_ApplyItemVisual_Secondary(void *fx, int itemId, int flag);
-extern void TornadoEffect_ClearFlagC0AndSetC4(void *obj, float v);
+extern void TornadoEffect_ResumeTireEffect(void *obj, float v);
 extern void TornadoEffect_ComposeRenderMatrix(void *, void *, void *);
 extern void TornadoEffect_Ctor();
 extern float TornadoEffect_GetSpinAngle(void *effect);
-extern void TornadoEffect_SetColorPairC8CC(void *obj, int a, int b);
+extern void TornadoEffect_SetTerrainTypes(void *obj, int a, int b);
 #ifdef __MWERKS__
 extern void TornadoEffect_SetColorRGBLerp(void *fx, int mode, float r, float g, float b);
 #else /* the definition's order (TornadoEffect.c) */
@@ -356,15 +356,15 @@ extern void TornadoEffect_SetSpinAngle(void *, float);
 extern void TornadoEffect_SetTargetLean(void *, float);
 extern void TornadoEffect_SetSecondaryVisualState(void *, int, int);
 extern void TornadoEffect_SetSteer(void *obj, float v);
-extern void TornadoEffect_SetFlagB4(void *, int);
-extern void TornadoEffect_SetFlagC0(void *obj);
+extern void TornadoEffect_SetFullTireStrength(void *, int);
+extern void TornadoEffect_SuppressTireEffect(void *obj);
 extern void TornadoEffect_SetModelMatrix(void *obj, float *m);
 extern void TornadoEffect_SetMatrixRow0_5c(void *obj, float x, float y, float z);
-extern void TornadoEffect_SetScalePairB0BC(void *obj, float a, float b);
+extern void TornadoEffect_SetTireStrengthAndRate(void *obj, float a, float b);
 extern void TornadoEffect_SubmitRender(void *);
 extern void TornadoEffect_Tick(void *obj, int score);
 extern void TornadoEffect_TriggerShadowArea(void *obj);
-extern void TornadoEffect_TriggerFlagD2WithTimer(void *);
+extern void TornadoEffect_StartWarpTransit(void *);
 extern void TornadoEffect_TriggerWheelScaleAnim(void *fx, float scale);
 extern void EffectSpeed_Dtor();
 extern void VisualEffectHolder_Dtor();
@@ -2765,7 +2765,7 @@ void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
             KartMovementTickView *mv4;
 
             if (ItemStateGuard_IsActive(self->stateBlock->guard) == 0) {
-                TornadoEffect_SetColorPairC8CC(self->effectObj, s.col2c4, s.col2c8);
+                TornadoEffect_SetTerrainTypes(self->effectObj, s.col2c4, s.col2c8);
             }
             {
                 void *snd = self->soundCtrl;
@@ -2773,7 +2773,7 @@ void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
                                                   KartMovement_CalcSpeedWithCoinBonus(self->movement, 0));
             }
             if (self->movement->flag2be == 1) {
-                TornadoEffect_ClearFlagC0AndSetC4(self->effectObj, 2.3f * self->airTimerB8);
+                TornadoEffect_ResumeTireEffect(self->effectObj, 2.3f * self->airTimerB8);
                 if (self->strPcbGate20 != 0) {
                     StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, -1.0f);
                 }
@@ -2782,19 +2782,19 @@ void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
             cond = (mv4->airborne2bd == 1) ? 0 : mv4->flag2dc;
             if (cond == 1) {
                 MediaBoard_PollCompletion(self->soundCtrl, 1.0f);
-                TornadoEffect_SetScalePairB0BC(self->effectObj, 1.0f, 0.0f);
+                TornadoEffect_SetTireStrengthAndRate(self->effectObj, 1.0f, 0.0f);
             } else {
                 MediaBoard_PollCompletion(self->soundCtrl, 0.0f);
-                TornadoEffect_SetScalePairB0BC(self->effectObj, 0.0f, 1.0f);
+                TornadoEffect_SetTireStrengthAndRate(self->effectObj, 0.0f, 1.0f);
             }
         } else {
             if (ItemStateGuard_IsActive(self->stateBlock->guard) == 1) {
-                TornadoEffect_SetColorPairC8CC(self->effectObj, 0, 0);
+                TornadoEffect_SetTerrainTypes(self->effectObj, 0, 0);
             }
             MediaBoard_PollCompletion(self->soundCtrl, 0.0f);
             KartAudioChannel_PlayColorMatchSE(self->soundCtrl, 0, 0, 0.0f);
             TireEffect_ResetSpin(self->effectObj, 0.0f, 0.0f);
-            TornadoEffect_SetFlagC0(self->effectObj);
+            TornadoEffect_SuppressTireEffect(self->effectObj);
         }
     }
     if (self->movement->airborne2bd == 1) {
@@ -3044,7 +3044,7 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
             self->timerB4 = 0.0f;
             self->movement->flag2fc = 1;
             KartAudioChannel_SetMode(self->soundCtrl, 1);
-            TornadoEffect_SetFlagB4(self->effectObj, 1);
+            TornadoEffect_SetFullTireStrength(self->effectObj, 1);
             TornadoEffect_SetTargetLean(self->effectObj, (self->spd0 < 0.0f) ? 7.0f : -7.0f);
         } else if (IsRaceStarted() == 1) {
             SoundObj_PlaySE_Direct(self->soundCtrl, 0x57);
@@ -3072,7 +3072,7 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
                 self->timerB4 = 0.0f;
                 self->movement->flag2d0 = 0;
                 self->movement->flag2fc = 0;
-                TornadoEffect_SetFlagB4(self->effectObj, 0);
+                TornadoEffect_SetFullTireStrength(self->effectObj, 0);
                 TornadoEffect_SetTargetLean(self->effectObj, 0.0f);
                 ItemEffectBus_ClearMask(self->ownerDriver->itemBus, 0x40ULL);
                 KartAudioChannel_SetMode(self->soundCtrl, 0);
@@ -3187,7 +3187,7 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
             self->timerB4 = 0.0f;
             self->movement->flag2d0 = 0;
             self->movement->flag2fc = 0;
-            TornadoEffect_SetFlagB4(self->effectObj, 0);
+            TornadoEffect_SetFullTireStrength(self->effectObj, 0);
             TornadoEffect_SetTargetLean(self->effectObj, 0.0f);
             ItemEffectBus_ClearMask(self->ownerDriver->itemBus, 0x40ULL);
             KartAudioChannel_SetMode(self->soundCtrl, 0);
@@ -3642,7 +3642,7 @@ static inline void CmuMainBody(CarObjMainView *self, void *arg) {
     ItemEffectBus_SnapshotAndFullReset(bus);
     CarObject_ProcessWarpAndDash((CarObjWarpView *)self);
     if (self->coinCount < self->renderObj->coinCount) {
-        TornadoEffect_TriggerFlagD2WithTimer(self->kartBody);
+        TornadoEffect_StartWarpTransit(self->kartBody);
     }
     self->coinCount = self->renderObj->coinCount;
     self->spd0 = EffectSpeed_TickAndGet(self->effSpeedA);
@@ -3691,7 +3691,7 @@ static inline void CmuMainBody(CarObjMainView *self, void *arg) {
         self->spd2 = 0.0f;
         MediaBoard_PollCompletion(self->soundCtrl, 0.0f);
         KartAudioChannel_PlayColorMatchSE(self->soundCtrl, 0, 0.0f, 0);
-        TornadoEffect_SetColorPairC8CC(self->kartBody, 0, 0);
+        TornadoEffect_SetTerrainTypes(self->kartBody, 0, 0);
         TireEffect_ResetSpin(self->kartBody, 0.0f, 0.0f);
         self->timerD0 = 0x2d;
         break;
@@ -3784,7 +3784,7 @@ static inline void CmuMainBody(CarObjMainView *self, void *arg) {
                     }
                     SoundObj_PlaySE_Direct(self->soundCtrl, 0x56);
                     SetAnimSpin(self->renderObj);
-                    TornadoEffect_SetFlagC0(self->kartBody);
+                    TornadoEffect_SuppressTireEffect(self->kartBody);
                     self->flagB0 = 1;
                 }
             } else if (self->isPlayer != 0) {
@@ -4446,7 +4446,7 @@ unsigned char KartItem_TryArmBoostOnLanding(KartItemOpsView *self, unsigned char
     SoundObj_PlaySE_Direct(self->soundCtrl, 0x56);
     if (spin == 1) {
         SetAnimSpin(self->ownerDriver);
-        TornadoEffect_SetFlagC0(self->effectObj);
+        TornadoEffect_SuppressTireEffect(self->effectObj);
         self->boostArmedB0 = 1;
     }
     return 1;

@@ -17,7 +17,7 @@ C_REGION_BEGIN
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
 
-void DrawEffect_SetBytePairD4D5(void *, signed char, signed char);
+void DrawEffect_SetTerrainTypes(void *, signed char, signed char);
 void DrawEffect_SetWarpTransit(void *, int);
 unsigned int Terrain_ApplyCup2FlagPatch(unsigned int);
 int Terrain_FlagsToTypeId(unsigned int);
@@ -77,14 +77,14 @@ void TornadoEffect_SetMatrixRow0_5c(TornadoEffect *e, float x, float y, float z)
 void TornadoEffect_SetSteer(TornadoEffect *e, float v);
 void TornadoEffect_SetModelMatrix(TornadoEffect *e, const float *m);
 void TireEffect_ResetSpin(TornadoEffect *e, float a, float b);
-void TornadoEffect_SetScalePairB0BC(TornadoEffect *e, float a, float b);
-void TornadoEffect_SetFlagC0(TornadoEffect *e);
-void TornadoEffect_ClearFlagC0AndSetC4(TornadoEffect *e, float v);
+void TornadoEffect_SetTireStrengthAndRate(TornadoEffect *e, float a, float b);
+void TornadoEffect_SuppressTireEffect(TornadoEffect *e);
+void TornadoEffect_ResumeTireEffect(TornadoEffect *e, float v);
 void TornadoEffect_SetTargetLean(TornadoEffect *e, float v);
-void TornadoEffect_SetFlagB4(TornadoEffect *e, unsigned char on);
-void TornadoEffect_SetColorPairC8CC(TornadoEffect *e, unsigned int a, unsigned int b);
+void TornadoEffect_SetFullTireStrength(TornadoEffect *e, unsigned char on);
+void TornadoEffect_SetTerrainTypes(TornadoEffect *e, unsigned int a, unsigned int b);
 void KartBody_SetWarpTransitFlag(TornadoEffect *e, unsigned char on);
-void TornadoEffect_TriggerFlagD2WithTimer(TornadoEffect *e);
+void TornadoEffect_StartWarpTransit(TornadoEffect *e);
 void TornadoEffect_Tick(TornadoEffect *e);
 void TornadoEffect_SubmitRender(TornadoEffect *self);
 void TornadoEffect_RenderCallback(void *e);
@@ -776,19 +776,19 @@ void TireEffect_ResetSpin(TornadoEffect *e, float a, float b) {
 }
 
 /* 0x800577FC size:0x60 */
-void TornadoEffect_SetScalePairB0BC(TornadoEffect *e, float a, float b) {
+void TornadoEffect_SetTireStrengthAndRate(TornadoEffect *e, float a, float b) {
     e->initialTireStrength = Saturate_Double(a, 0.0f, 1.0f);
     e->tireRate = Saturate_Double(b, 0.0f, 1.0f);
 }
 
 /* 0x800577C8 size:0x34 */
-void TornadoEffect_SetFlagC0(TornadoEffect *e) {
+void TornadoEffect_SuppressTireEffect(TornadoEffect *e) {
     e->suppressTireEffect = 1;
-    DrawEffect_SetBytePairD4D5(e->effect, 0, 0);
+    DrawEffect_SetTerrainTypes(e->effect, 0, 0);
 }
 
 /* 0x800577B0 size:0x18 */
-void TornadoEffect_SetFlagB4(TornadoEffect *e, unsigned char on) {
+void TornadoEffect_SetFullTireStrength(TornadoEffect *e, unsigned char on) {
     e->fullTireStrength = on;
     if (!on) {
         e->targetLean = 0.0f;
@@ -801,7 +801,7 @@ void TornadoEffect_SetTargetLean(TornadoEffect *e, float v) {
 }
 
 /* 0x8005778C size:0x1C */
-void TornadoEffect_ClearFlagC0AndSetC4(TornadoEffect *e, float v) {
+void TornadoEffect_ResumeTireEffect(TornadoEffect *e, float v) {
     if (e->suppressTireEffect == 1) {
         e->pendingTireStrength = v;
     }
@@ -809,7 +809,7 @@ void TornadoEffect_ClearFlagC0AndSetC4(TornadoEffect *e, float v) {
 }
 
 /* 0x80057738 size:0x54 */
-void TornadoEffect_SetColorPairC8CC(TornadoEffect *e, unsigned int a, unsigned int b) {
+void TornadoEffect_SetTerrainTypes(TornadoEffect *e, unsigned int a, unsigned int b) {
     e->leftTerrainType = Terrain_FlagsToTypeId(Terrain_ApplyCup2FlagPatch(a));
     e->rightTerrainType = Terrain_FlagsToTypeId(Terrain_ApplyCup2FlagPatch(b));
 }
@@ -823,7 +823,7 @@ void KartBody_SetWarpTransitFlag(TornadoEffect *e, unsigned char on) {
 }
 
 /* 0x800576D8 size:0x44 */
-void TornadoEffect_TriggerFlagD2WithTimer(TornadoEffect *e) {
+void TornadoEffect_StartWarpTransit(TornadoEffect *e) {
     DrawEffect_SetWarpTransit(e->effect, 0);
     e->warpTransit = 1;
     e->warpFrames = 15;
@@ -965,12 +965,12 @@ void TornadoEffect_Tick(TornadoEffect *e)
     }
 
     if (e->suppressTireEffect == 1) {
-        DrawEffect_SetBytePairD4D5(e->effect, 0, 0);
+        DrawEffect_SetTerrainTypes(e->effect, 0, 0);
     } else {
         if (e->tireEffectsEnabled == 1) {
-            DrawEffect_SetBytePairD4D5(e->effect, e->leftTerrainType, e->rightTerrainType);
+            DrawEffect_SetTerrainTypes(e->effect, e->leftTerrainType, e->rightTerrainType);
         } else {
-            DrawEffect_SetBytePairD4D5(e->effect, 0, 0);
+            DrawEffect_SetTerrainTypes(e->effect, 0, 0);
         }
         if (e->pendingTireStrength > 0.0f && e->tireEffectsEnabled == 1) {
             DrawEffect_SetPendingTireStrength(e->effect, e->pendingTireStrength);

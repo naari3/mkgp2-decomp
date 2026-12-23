@@ -239,7 +239,7 @@ void CollisionObject_SetPosAndBounds(void *, const void *, const void *, float, 
 void PhysicsState_SetCollidedObject(void *,void *);
 float PhysicsState_GetSpeed(void *),PhysicsState_GetAngularVelocity(void *);
 void RenderObj_ItemStateMachine_Timed(void *,int,float,float);
-void TornadoEffect_SetScalePairB0BC(void *,float,float),TornadoEffect_SetColorPairC8CC(void *,int,int);
+void TornadoEffect_SetTireStrengthAndRate(void *,float,float),TornadoEffect_SetTerrainTypes(void *,int,int);
 unsigned char Terrain_GetGroundHeightWithPenetration(const void *,float *,void *,int *,float);
 void TornadoEffect_SetMatrixRow0_5c(void *,float,float,float),TornadoEffect_SetModelMatrix(void *,const void *),TornadoEffect_Tick(void *,int);
 unsigned char ShadowAreaMgr_QueryPoint(void *,float,float,float);
@@ -1044,7 +1044,7 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
  * after Respond's, as in the target. */
 static void *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat, KCVec &left, KCVec &right, KCVec &normal, float &ground, int &color) {
     void *tornado=self->tornado.p;
-    TornadoEffect_SetScalePairB0BC(tornado,0.0f,1.0f);
+    TornadoEffect_SetTireStrengthAndRate(tornado,0.0f,1.0f);
     int c0,c1; // Inline locals permit the shared zero to coalesce.
     c0=0; c1=0;
     const KCVec *coords=sKartCorners;
@@ -1070,7 +1070,7 @@ static void *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat, KCVec 
     if (Terrain_GetGroundHeightWithPenetration(&left, &ground, &normal, &color, 10.0f)) c0 = color;
 #endif
     if(Terrain_GetGroundHeightWithPenetration(&right,&ground,&normal,&color,10.0f)) c1=color;
-    TornadoEffect_SetColorPairC8CC(tornado,c0,c1);
+    TornadoEffect_SetTerrainTypes(tornado,c0,c1);
     return tornado;
 }
 

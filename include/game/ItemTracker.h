@@ -12,7 +12,7 @@ extern "C" {
 
 int ItemObject_GetWorkByte(void *itemObj, int idx);
 void ItemObject_SetHomingTarget(struct ItemObject *obj, int v);
-void ItemObject_WriteVec3At0x190To(struct ItemObject *obj, Vec v);
+void ItemObject_SetDirection(struct ItemObject *obj, Vec v);
 void ItemTracker_AcquireLock(struct ItemObject *self);
 void *ItemTracker_GetTargetKart(struct ItemObject *self);
 void ItemTracker_ReleaseLock(struct ItemObject *self);

@@ -12,7 +12,7 @@ extern const char *g_roboMarioWFile;
 extern const char *g_challengeMapFile;
 extern const char *g_challengeDemoRLPlayerJoint;
 void TireEffect_ResetSpin(TornadoEffect *t, float a, float b);
-void TornadoEffect_SetColorPairC8CC(TornadoEffect *t, int a, int b);
+void TornadoEffect_SetTerrainTypes(TornadoEffect *t, int a, int b);
 }
 
 extern "C" {
@@ -70,7 +70,7 @@ clCGameDemoRB::clCGameDemoRB() {
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 1, 0.0f);
     TireEffect_ResetSpin(tornado, 0.0f, 1.0f);
-    TornadoEffect_SetColorPairC8CC(tornado, 1, 1);
+    TornadoEffect_SetTerrainTypes(tornado, 1, 1);
     joint = ResolveJointByName(normal, g_challengeDemoRLPlayerJoint);
     ProcessSystemTick(0);
     if (IsUraCourseFromSubMode() == 0) {

@@ -102,7 +102,7 @@ void *ResolveJointByName(void *root, char *name);
 void SetResourceLoadingFlag(int on);
 extern void SoundChannels_ClearAll();
 void TexMgr_SetTexture(void *t, const char *fmt, ...);
-void TornadoEffect_SetFlagC0(void *e);
+void TornadoEffect_SuppressTireEffect(void *e);
 extern void __construct_array();
 extern void __ct__10clNormal3DFPCcUc();
 void clNormal3D_SetAnimLoop(void *o, float x, int a, float y, float z, float w);
@@ -241,9 +241,9 @@ void PSMTXCopy(const void *src, void *dst);
 unsigned char *PcbSyncTable_Ptr(void);
 void RenderObj_ItemStateMachine_Timed(void *o, int a, float b, float c);
 void SceneRender_SetViewportRect(void *cam, float a, float b, float c, float d, float e, float f);
-void TornadoEffect_SetColorPairC8CC(void *e, int a, int b);
-void TornadoEffect_SetFlagB4(void *e, int f);
-void TornadoEffect_SetScalePairB0BC(void *e, float a, float b);
+void TornadoEffect_SetTerrainTypes(void *e, int a, int b);
+void TornadoEffect_SetFullTireStrength(void *e, int f);
+void TornadoEffect_SetTireStrengthAndRate(void *e, float a, float b);
 void TornadoEffect_Tick(void *e, int a);
 void Vec3_Copy(void *dst, void *src);
 #ifdef __MWERKS__
@@ -312,7 +312,7 @@ void ItemEffectBus_ApplyItemEventClear(void *bus, int item);
 void ItemEffectBus_ApplyItemEventSet(void *bus, int item, int a);
 void TornadoEffect_ApplyItemVisual_Primary(void *e, int item);
 void TornadoEffect_ApplyItemVisual_Secondary(void *e, int item, int a);
-void TornadoEffect_ClearFlagC0AndSetC4(void *e, float v);
+void TornadoEffect_ResumeTireEffect(void *e, float v);
 ListPos CacheList_Insert(List *l, const ListPos &pos, const struct ListValue &value);
 struct LPos LList_Insert(struct LList *l, const struct LPos &pos, const struct LValue &value);
 void SpriteTex_SetRect(void *d, void *name, int a, int b);
@@ -1541,12 +1541,12 @@ static inline void CourseScene_UpdateJoints(clCSPartsSales *self) {
         if (self->jobjs[i] != 0) {
             PSMTXCopy(JObjGetMtxPtr(self->jobjs[i]), self->mtx[i]);
             if (self->hidden[i]) {
-                TornadoEffect_ClearFlagC0AndSetC4(self->effects[i], 0.0f);
+                TornadoEffect_ResumeTireEffect(self->effects[i], 0.0f);
                 self->hidden[i] = 0;
             }
         } else if (!self->hidden[i]) {
             self->mtx[i][1][3] = -800.0f;
-            TornadoEffect_SetFlagC0(self->effects[i]);
+            TornadoEffect_SuppressTireEffect(self->effects[i]);
             self->hidden[i] = 1;
         }
     }
@@ -1849,7 +1849,7 @@ inline void clCSPartsExplain::Update() {
             JObjSetupMatrix(jobj);
             VObjD_SetMtx(this->objs[i], ((HSD_JObj *)jobj)->mtx);
             if (this->hidden[i]) {
-                TornadoEffect_ClearFlagC0AndSetC4(this->objs[i]->effect, 0.0f);
+                TornadoEffect_ResumeTireEffect(this->objs[i]->effect, 0.0f);
                 TireEffect_ResetSpin(this->objs[i]->effect, 0.0f, 1.0f);
                 this->hidden[i] = 0;
             }
@@ -1857,7 +1857,7 @@ inline void clCSPartsExplain::Update() {
             float m[3][4];
             PSMTXTrans(m, 0.0f, -800.0f, 0.0f);
             VObjD_SetMtx(this->objs[i], m);
-            TornadoEffect_SetFlagC0(this->objs[i]->effect);
+            TornadoEffect_SuppressTireEffect(this->objs[i]->effect);
             this->hidden[i] = 1;
         }
         RenderObj_ItemStateMachine_Timed(this->objs[i]->robj, 0, 0.0f, 0.0f);
@@ -2259,18 +2259,18 @@ inline void clCSPartsSales::Update() {
             }
     }
     if (1080.0f == this->t) {
-        TornadoEffect_SetFlagC0(this->effects[2]);
-        TornadoEffect_SetFlagC0(this->effects[4]);
-        TornadoEffect_SetFlagC0(this->effects[5]);
+        TornadoEffect_SuppressTireEffect(this->effects[2]);
+        TornadoEffect_SuppressTireEffect(this->effects[4]);
+        TornadoEffect_SuppressTireEffect(this->effects[5]);
     }
     if (1234.0f == this->t) {
-        TornadoEffect_ClearFlagC0AndSetC4(this->effects[2], 1.0f);
+        TornadoEffect_ResumeTireEffect(this->effects[2], 1.0f);
     }
     if (1243.0f == this->t) {
-        TornadoEffect_ClearFlagC0AndSetC4(this->effects[5], 1.0f);
+        TornadoEffect_ResumeTireEffect(this->effects[5], 1.0f);
     }
     if (1270.0f == this->t) {
-        TornadoEffect_ClearFlagC0AndSetC4(this->effects[4], 1.0f);
+        TornadoEffect_ResumeTireEffect(this->effects[4], 1.0f);
     }
     if (1560.0f == this->t) {
         this->color = 16;
@@ -2281,9 +2281,9 @@ inline void clCSPartsSales::Update() {
         RenderObj_ItemStateMachine_Timed(this->drivers[i], 0, 0.0f, 0.0f);
         TornadoEffect_Tick(this->effects[i], 0);
         if (this->jobjs[i] != 0) {
-            TornadoEffect_SetColorPairC8CC(this->effects[i], this->color, this->color);
+            TornadoEffect_SetTerrainTypes(this->effects[i], this->color, this->color);
         } else {
-            TornadoEffect_SetColorPairC8CC(this->effects[i], 0, 0);
+            TornadoEffect_SetTerrainTypes(this->effects[i], 0, 0);
         }
     }
     for (n = 0; n < 6; n++) {
@@ -3218,9 +3218,9 @@ void clCSPartsSales2::Update() {
                     if (this->timer < g_salesPages[this->mode].tintUntil) {
                         col = 0x20;
                     }
-                    TornadoEffect_SetScalePairB0BC(this->effects[i], 0.0f, 1.0f);
-                    TornadoEffect_SetFlagB4(this->effects[i], 0);
-                    TornadoEffect_SetColorPairC8CC(this->effects[i], col, col);
+                    TornadoEffect_SetTireStrengthAndRate(this->effects[i], 0.0f, 1.0f);
+                    TornadoEffect_SetFullTireStrength(this->effects[i], 0);
+                    TornadoEffect_SetTerrainTypes(this->effects[i], col, col);
                     TornadoEffect_Tick(this->effects[i], 0);
                     if (((KartDriver *)this->drivers[i])->chara == 10) {
                         KartDriver_SetTirePitchAndPropeller(this->drivers[i], -Mtx44_GetPitchOfPosZ_Padded(KartDriver_GetJointByIdx(this->drivers[i], 0)));
@@ -3228,7 +3228,7 @@ void clCSPartsSales2::Update() {
                     this->active[i] = 1;
                 } else {
                     this->active[i] = 0;
-                    TornadoEffect_SetColorPairC8CC(this->effects[i], 0, 0);
+                    TornadoEffect_SetTerrainTypes(this->effects[i], 0, 0);
                 }
             }
         }
@@ -4211,7 +4211,7 @@ clCSPartsSales::clCSPartsSales(int a)
         KartDriver_Init(drivers[i], 0, g_opDemoCharacters[i], mtx[i], i, 0, 0);
         effects[i] = new TornadoFx(0, drivers[i], 0.0f, 0.0f, g_opDemoCharacters[i], 1, 0.0f);
         jobjs[i] = 0;
-        TornadoEffect_SetFlagC0(effects[i]);
+        TornadoEffect_SuppressTireEffect(effects[i]);
         hidden[i] = 1;
     }
     color = 1;
@@ -4364,7 +4364,7 @@ clCSPartsExplain::clCSPartsExplain()
     g_kartStartSlot = -1;
     for (i = 0; i < 2; i++) {
         objs[i] = new clCSPartsKart(kDemoKartCharas[i], i);
-        TornadoEffect_SetColorPairC8CC(objs[i]->effect, 0x20, 0x20);
+        TornadoEffect_SetTerrainTypes(objs[i]->effect, 0x20, 0x20);
         TireEffect_ResetSpin(objs[i]->effect, 0.0f, 1.0f);
         hidden[i] = 0;
         jobjs[i] = 0;

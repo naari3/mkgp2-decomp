@@ -1081,7 +1081,7 @@ clCGameKP::clCGameKP() {
     driver->visible_238 = 1;
     tornado = new TornadoEffect(1, driver, lbl_806D7150, lbl_806D7150, g_characterId, 1, lbl_806D7150);
     TireEffect_ResetSpin(tornado, lbl_806D7150, lbl_806D7140);
-    TornadoEffect_SetColorPairC8CC(tornado, 1, 1);
+    TornadoEffect_SetTerrainTypes(tornado, 1, 1);
     audio = new KartAudioChannel(g_characterId, 1, 1, 0, 0);
     KartAudioChannel_ResetSEsAndSetFlag(audio, 1);
     rival = new KPRival(g_characterId, kartMtx);
@@ -1620,7 +1620,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
 
             if (!busy && InputCmd_GetDetectedFlag(cmd)) {
                 jumpT = 0.0f;
-                TornadoEffect_SetFlagC0(tornado);
+                TornadoEffect_SuppressTireEffect(tornado);
                 SoundObj_PlaySE_Direct(audio, 0x56);
                 KartPreview_AnimJump(rival);
                 busy = 1;
@@ -1642,7 +1642,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     }
                     if (lane != laneTarget) {
                         CoinShell_UpdateAim(shellSet, s_laneTargets + laneTarget * 3);
-                        TornadoEffect_SetFlagC0(tornado);
+                        TornadoEffect_SuppressTireEffect(tornado);
                         SoundObj_PlaySE_Direct(audio, 0x56);
                         KartPreview_AnimJump(rival);
                     }
@@ -1656,7 +1656,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 pos.y += 10.0f * LUT_Sin12Bit(6.0f * jumpT);
             }
             if (30.0f == jumpT) {
-                TornadoEffect_ClearFlagC0AndSetC4(tornado, 0.5f);
+                TornadoEffect_ResumeTireEffect(tornado, 0.5f);
                 SoundObj_PlaySE_Direct(audio, 0x57);
             } else if (jumpT > 35.0f) {
                 jumpT = -1.0f;
@@ -1672,7 +1672,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 yaw = s_laneYaw[laneTarget];
             }
             if (15.0f == laneT) {
-                TornadoEffect_ClearFlagC0AndSetC4(tornado, 0.2f);
+                TornadoEffect_ResumeTireEffect(tornado, 0.2f);
                 SoundObj_PlaySE_Direct(audio, 0x57);
             } else if (laneT > 20.0f) {
                 lane = laneTarget;

@@ -998,7 +998,7 @@ extern double sin(double angle);
 void DrawEffect_SetPendingTireStrength(DrawEffectParamView *self, float value);
 void DrawEffect_SetWarpTransit(DrawEffectParamView *self, unsigned char value);
 void DrawEffect_SetDrawSpecialEffect(DrawEffectParamView *self, unsigned char value);
-void DrawEffect_SetBytePairD4D5(DrawEffectParamView *self, unsigned char left, unsigned char right);
+void DrawEffect_SetTerrainTypes(DrawEffectParamView *self, unsigned char left, unsigned char right);
 void DrawEffect_SetAverageTireStrength(DrawEffectParamView *self, float a, float b);
 DrawEffectParamView *DrawEffect_SetU32CC(DrawEffectParamView *self, int value);
 void DrawEffect_ReleaseCallbackResources(DrawEffect *self);
@@ -5512,7 +5512,7 @@ void DrawEffect_SetAverageTireStrength(DrawEffectParamView *self, float a, float
     }
 }
 
-void DrawEffect_SetBytePairD4D5(DrawEffectParamView *self, unsigned char left, unsigned char right)
+void DrawEffect_SetTerrainTypes(DrawEffectParamView *self, unsigned char left, unsigned char right)
 {
     if (self != 0) {
         self->leftTerrainType = left;

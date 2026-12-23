@@ -207,12 +207,12 @@ static inline void ItemObject_WritePositionTo_ByValue(void *obj, Vec3 v) { ItemO
 #define ItemObject_WritePositionTo ItemObject_WritePositionTo_ByValue
 #endif
 #ifdef __MWERKS__
-extern void ItemObject_WriteVec3At0x190To(void *obj, Vec3 v);
+extern void ItemObject_SetDirection(void *obj, Vec3 v);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void ItemObject_WriteVec3At0x190To(void *, Vec3 *);
-static inline void ItemObject_WriteVec3At0x190To_ByValue(void *obj, Vec3 v) { ItemObject_WriteVec3At0x190To(obj, &v); }
-#define ItemObject_WriteVec3At0x190To ItemObject_WriteVec3At0x190To_ByValue
+extern void ItemObject_SetDirection(void *, Vec3 *);
+static inline void ItemObject_WriteVec3At0x190To_ByValue(void *obj, Vec3 v) { ItemObject_SetDirection(obj, &v); }
+#define ItemObject_SetDirection ItemObject_WriteVec3At0x190To_ByValue
 #endif
 extern void ItemObject_SetOwner(void *obj, int a, KartDriver *kart);
 extern void ItemObject_SetHomingTarget(void *obj, KartDriver *kart);
@@ -301,7 +301,7 @@ int AnimState_UpdateEquipped(KartDriver *kart)
             dir.z = m[2][2];
             Vec3_Normalize(&dir, &dir);
             ItemObject_WritePositionTo(obj, pos);
-            ItemObject_WriteVec3At0x190To(obj, dir);
+            ItemObject_SetDirection(obj, dir);
             ItemObject_SetOwner(obj, kart->contextSlot, kart);
             if (kart->itemKind == 6 && HomingMarker_IsLockedOn(kart->driver_29C) && kart->effectState != 0 &&
                 ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
