@@ -10,7 +10,7 @@
 
 
 #include "game/Debug.h"
-int acGetLastError(int sock);
+#include "triforce/acsocket.h"
 
 
 
@@ -74,17 +74,6 @@ typedef struct NamCamFdSet {
 #define NAMCAM_FD_BIT(fd) NAMCAM_SWAP32((unsigned int)1 << ((fd) & 31))
 
 extern void AcError_LogIfError(int sock, int err);
-extern int acClosesocket(int sock);
-extern int acConnect(int sock, void *addr, int len);
-extern int acPollResponse(int sock);
-extern int acReadResponse(int sock);
-extern int acRecv(int sock, void *buf, int len, int flags);
-extern int acSelect(int n, NamCamFdSet *rd, NamCamFdSet *wr, NamCamFdSet *ex, NamCamTimeout *tv);
-extern int acSend(int sock, unsigned int a, unsigned int b, int flags);
-extern int acSetTimeOuts(int sock, int a, int b, int c);
-extern int acSocket(int domain, int type, int proto);
-extern unsigned int AcSock_WriteTxBuf(char *req, unsigned int offset, unsigned int len);
-extern void AcSock_ReadRxBuf(int a, char *dst, int len);
 extern void *memset(void *dst, int c, unsigned int n);
 
 extern const NamCamTimeout lbl_806DCF00;
@@ -121,7 +110,6 @@ extern const NamCamTimeout lbl_806DCF08;
 #include "game/BootDispatcher.h"
 
 extern char *PcbIdToIpString(int pcb);
-extern unsigned int acInetAddr(const char *str);
 
 
 int NamCam_GetImageHandle(char **outData, unsigned int *outSize);
@@ -293,7 +281,7 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
             if (!(fds.bits[(unsigned int)NAMCAM_CONN->socket / 32] & NAMCAM_FD_BIT(NAMCAM_CONN->socket))) {
                 return 0;
             }
-            len = AcSock_WriteTxBuf(request, NAMCAM_CONN->sent, 0x1A - NAMCAM_CONN->sent);
+            len = AcSock_WriteTxBuf((unsigned char *)request, NAMCAM_CONN->sent, 0x1A - NAMCAM_CONN->sent);
             if (len != 0x1A - NAMCAM_CONN->sent) {
                 DebugPrintf("%d %d \n", NAMCAM_CONN->sent, len);
                 for (;;) {
@@ -356,7 +344,7 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
             }
             n = acReadResponse(NAMCAM_CONN->socket);
             if (n > 0) {
-                AcSock_ReadRxBuf(0, g_namCam->frame + NAMCAM_CONN->received, n);
+                AcSock_ReadRxBuf(0, (unsigned char *)g_namCam->frame + NAMCAM_CONN->received, n);
             }
             if (n < 0) {
                 DebugPrintf("ERROR ReceiveErr: %d\n", n);
@@ -430,12 +418,12 @@ int NamCam_GetImageBlocking(char *buffer, int size)
         DebugPrintf("ERROR Connect: %d\n", n);
         return 0;
     }
-    n = acSend(sock, AcSock_WriteTxBuf(request, 0, 0x1A), 0x1A, 0);
+    n = acSend(sock, AcSock_WriteTxBuf((unsigned char *)request, 0, 0x1A), 0x1A, 0);
     if (n < 0) {
         DebugPrintf("ERROR Send   : %d\n", n);
         return 0;
     }
-    n = acRecv(sock, buffer, size, 0);
+    n = acRecv(sock, (unsigned int)buffer, size, 0);
     if (n < 0) {
         DebugPrintf("ERROR ReceiveErr: %d\n", n);
         return 0;
