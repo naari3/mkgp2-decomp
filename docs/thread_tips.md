@@ -6154,15 +6154,31 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   function generated first; `static const float` does not do that (it folds
   into a literal). A marked never-called routine after the last function
   now makes them (generated first under -inline deferred, dropped by the
-  linker), as in csSceneCoinMilage. Units that still use the
-  `extern const float X; ... extern const float X = v;` device for pool
-  order (59 files have such declarations) may hide the same pragma need.
+  linker), as in csSceneCoinMilage. No other unit under src/game defines
+  scalar `extern const float` objects of its own any more.
 - Checking only the functions is not enough for either change: both moved
   `@N` numbers. In clEzMenu the two RTTI base lists and four RTTI names are
   keyed by `@N` in tools/extab_user_renames.json; tools/fix_at_keys.py
   skipped the unit ("has no @N in the raw object") and the keys had to be
   shifted by hand (+8), otherwise the vtables come out in another order
   (154 bytes differ, far from the unit). New pool literals need keys too.
+- Optimisation pragmas around single functions that carry no fakematch mark
+  (found with `grep -rn "^#pragma opt_\|^#pragma scheduling" src/game`):
+  Backup.cpp FrameUpdate (opt_common_subs off: the target takes the record's
+  address twice, before and after the calibration words; the hand-expanded
+  record copy follows), ItemSelectAllowed.c, clMnPopup.cpp
+  clMnPopupManager_Update, CardSaveData_Parser.cpp, Sci2Card.cpp
+  Sci2Card_Tick, and CollisionFile.cpp (opt_strength_reduction off for the
+  whole file). They are not counted on the pages; whether they get a mark is
+  not decided.
+- Also tried 12-23 and recorded at the marks: clPlaneHitManager's destructor
+  (9 lines of register choice in every plain form), clCSSceneCardBrowse's
+  DrawTimeAttackData (without the pragma the row offsets move out of the
+  loop into f20..f31), Terrain_GetGroundHeightWithPenetration (plain reads
+  give the right order with the sentinel and x in each other's registers).
+  CarBodyDamage's ArmCrossCopy: `Vec3c axis = up; Cross(&axis, &v)` with a
+  const second parameter, a three-pointer cross and a temporary Vec3c give
+  1656, 1632 and 1680 bytes for 1644.
 - Not matched, forms recorded at the marks: RainScreen::Draw (target compares
   two zeros held in registers), CourseEnvironment::Load (the reverse flag is
   made 0/1 twice), ItemWnd::ShowItem (the white constant is copied between
