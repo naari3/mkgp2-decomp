@@ -71,8 +71,8 @@ static const AnimationKey animationKeys[18][7] = {
     { {0.0f, 0.0f}, {500.0f, 83.333336f}, {1000.0f, 83.333336f}, {2000.0f, 83.333336f}, {3000.0f, 83.333336f}, {4000.0f, 83.333336f}, {5000.0f, 83.333336f} },
 };
 static const char *const characterNames[13] = {"MARIO", "LUIGI", "WARIO", "PEACH", "KOOPA", "KINOPIO", "DONKEY", "YOSHI", "PACMAN", "MSPACMAN", "MONSTER", "WALUIGI", "MAMETCH"};
-static const void *const demoModels[13] = {"kart_demo_mario.dat", "kart_demo_luigi.dat", "kart_demo_wario.dat", "kart_demo_peach.dat", "kart_demo_koopa.dat", "kart_demo_kinopio.dat", "kart_demo_donkey.dat", "kart_demo_yoshi.dat", "kart_demo_pacman.dat", "kart_demo_mspacman.dat", "kart_demo_monster.dat", "kart_demo_waluigi.dat", "kart_demo_mametch.dat"};
-static const void *const selectModels[13] = {"select_mario.dat", "select_luigi.dat", "select_wario.dat", "select_peach.dat", "select_koopa.dat", "select_kinopio.dat", "select_donkey.dat", "select_yoshi.dat", "select_pacman.dat", "select_mspacman.dat", "select_monster.dat", "select_waluigi.dat", "select_mametch.dat"};
+static const char *const demoModels[13] = {"kart_demo_mario.dat", "kart_demo_luigi.dat", "kart_demo_wario.dat", "kart_demo_peach.dat", "kart_demo_koopa.dat", "kart_demo_kinopio.dat", "kart_demo_donkey.dat", "kart_demo_yoshi.dat", "kart_demo_pacman.dat", "kart_demo_mspacman.dat", "kart_demo_monster.dat", "kart_demo_waluigi.dat", "kart_demo_mametch.dat"};
+static const char *const selectModels[13] = {"select_mario.dat", "select_luigi.dat", "select_wario.dat", "select_peach.dat", "select_koopa.dat", "select_kinopio.dat", "select_donkey.dat", "select_yoshi.dat", "select_pacman.dat", "select_mspacman.dat", "select_monster.dat", "select_waluigi.dat", "select_mametch.dat"};
 #include "game/types/shared_data.h"
 #ifndef __MWERKS__ /* the names other units use (tools/alias_census.py) */
 #define destroyLog lbl_803BFB08
@@ -83,7 +83,7 @@ SHARED_STATIC const char destroyLog[] = "clCharSelTank _dt\n";
 inline ModelPair::ModelPair(int n) : id(n) {
     obj[0] = 0;
     obj[1] = 0;
-    const void *desc;
+    const char *desc;
     for (int i = 0; i < 2; i++) {
         desc = 0;
         int index = id;
@@ -98,7 +98,7 @@ inline ModelPair::ModelPair(int n) : id(n) {
                 desc = selectModels[index];
                 break;
             }
-            if (desc) obj[i] = new clNormal3D((const char *)desc, 0);
+            if (desc) obj[i] = new clNormal3D(desc, 0);
         }
     }
 }
