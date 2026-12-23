@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
@@ -301,7 +302,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
 
     switch (self->state) {
     case 0:
-        self->kind = 0x69;
+        self->kind = ITEM_KANNSYAKU_DAMA;
         SpriteSlot_InitNonLoop(&self->sprite, g_kannsyakuDamaSpriteAnims[self->variant]);
         sub->active = 1;
         self->hitPriority = 2;

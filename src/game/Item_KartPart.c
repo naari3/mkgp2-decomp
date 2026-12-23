@@ -131,13 +131,13 @@ static inline void Item8010376C_SpawnPieces(ItemObject *self, ThrownItemWork *w)
             e[0x191] = 2;
             *(void **)(e + 0x11C) = w->target;
             switch (self->kind) {
-            case 0x5B:
+            case ITEM_ONBORO_HANDLE:
                 k = idx.v[0][i];
                 break;
-            case 0x5C:
+            case ITEM_DEKATIBI_TIYA:
                 k = idx.v[1][i];
                 break;
-            case 0x5D:
+            case ITEM_KAKUKAKU_TIYA:
                 k = idx.v[2][i];
                 break;
             }
@@ -298,7 +298,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             self->sprite.alpha = 0.0f;
             self->subStep++;
         case 1:
-            if (self->kind != 0x5B) {
+            if (self->kind != ITEM_ONBORO_HANDLE) {
                 GabyouItem_BuildLocalTransformFromHandJoint(3.0f, -0.785398f, 1.2f, self, 1);
             } else {
                 GabyouItem_BuildLocalTransformFromHandJoint(3.0f, -0.26179934f, 1.2f, self, 1);
@@ -476,13 +476,13 @@ void Item_Tick_KartPart(ItemObject *self)
     switch (self->state) {
     case 0:
         switch (self->kind) {
-        case 0x5B:
+        case ITEM_ONBORO_HANDLE:
             SpriteSlot_InitNonLoop(&self->sprite, 0x5A);
             break;
-        case 0x5C:
+        case ITEM_DEKATIBI_TIYA:
             SpriteSlot_InitNonLoop(&self->sprite, 0x5B);
             break;
-        case 0x5D:
+        case ITEM_KAKUKAKU_TIYA:
             SpriteSlot_InitNonLoop(&self->sprite, 0x5C);
             break;
         }
@@ -549,7 +549,7 @@ void Item_Tick_KartPart(ItemObject *self)
         Mtx44_Translate(m, m, self->position);
         DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
     }
-    if (self->kind == 0x5C) {
+    if (self->kind == ITEM_DEKATIBI_TIYA) {
         if (self->sprite.anim != 1) {
             w->frame += 2.0f;
             if (140.0f <= w->frame) {
@@ -577,18 +577,18 @@ void Item_Tick_KartPart(ItemObject *self)
     }
     SpriteSlot_TickAnim(&self->sprite);
     switch (self->kind) {
-    case 0x5B:
+    case ITEM_ONBORO_HANDLE:
         JointByName_GetWorldPosition(&jp, &self->sprite, "handle_motion_4_motion_joint");
         break;
-    case 0x5C:
+    case ITEM_DEKATIBI_TIYA:
         JointByName_GetWorldPosition(&jp, &self->sprite, "taiya_5_center_joint");
         break;
-    case 0x5D:
+    case ITEM_KAKUKAKU_TIYA:
         JointByName_GetWorldPosition(&jp, &self->sprite, "kaku_taiya_motion_motion_joint");
         break;
     }
     if (w->fx != 0) {
-        if (self->kind == 0x5C) {
+        if (self->kind == ITEM_DEKATIBI_TIYA) {
             *(float *)(w->fx + 0x150) = w->frame / 140.0f;
         } else {
             *(float *)(w->fx + 0x150) += 0.007142857f;

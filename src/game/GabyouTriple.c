@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/types/Vec.h"
 #include "game/types/FloatTriple.h"
 #include "game/types/GabyouTripleWork.h"
@@ -212,7 +213,7 @@ void GabyouTripleChild_Update(ItemObject *self)
     switch (self->state) {
     case 0:
         sub->active = 1;
-        self->kind = 0x46;
+        self->kind = ITEM_GABYOU;
         SpriteSlot_InitNonLoop(&self->sprite, 0x49);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         sub->u00.flag = 1;

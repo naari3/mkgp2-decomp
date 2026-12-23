@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/GameIds.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/ItemTracker.h"
@@ -23,43 +24,43 @@ void Item_Tick_Triple(ItemObject *self)
         w->u00.directHit = 0;
         w->child = 0;
         switch (self->kind) {
-        case 0x7B:
+        case ITEM_TRIPLE_SHELL:
             w->child = ItemObject_SpawnWithAlias(0x3D, 0xFF);
             break;
-        case 0x7C:
+        case ITEM_TRIPLE_BANANA:
             w->child = ItemObject_SpawnWithAlias(0x32, 0xFF);
             break;
-        case 0x7D:
+        case ITEM_TRIPLE_KINOKO:
             w->child = ItemObject_SpawnWithAlias(0x17, 0xFF);
             break;
-        case 0x7E:
+        case ITEM_TRIPLE_PIE:
             w->child = ItemObject_SpawnWithAlias(0x50, 0xFF);
             break;
-        case 0x7F:
+        case ITEM_TRIPLE_TARAI:
             w->child = ItemObject_SpawnWithAlias(0x39, 0xFF);
             break;
-        case 0x80:
+        case ITEM_TRIPLE_ENMAKU:
             w->child = ItemObject_SpawnWithAlias(0x40, 0xFF);
             break;
-        case 0x81:
+        case ITEM_TRIPLE_TERESA:
             w->child = ItemObject_SpawnWithAlias(0x2B, 0xFF);
             break;
-        case 0x82:
+        case ITEM_TRIPLE_GABYOU:
             w->child = ItemObject_SpawnWithAlias(0x46, 0xFF);
             break;
-        case 0x83:
+        case ITEM_TRIPLE_KAKUKAKU_TIYA:
             w->child = ItemObject_SpawnWithAlias(0x5D, 0xFF);
             break;
-        case 0x84:
+        case ITEM_TRIPLE_HARISENBON:
             w->child = ItemObject_SpawnWithAlias(0x2D, 0xFF);
             break;
-        case 0x85:
+        case ITEM_TRIPLE_RAKUGAKI_PEN:
             w->child = ItemObject_SpawnWithAlias(0x55, 0xFF);
             break;
-        case 0x86:
+        case ITEM_TRIPLE_TATUMAKI:
             w->child = ItemObject_SpawnWithAlias(0x4E, 0xFF);
             break;
-        case 0x87:
+        case ITEM_TRIPLE_KURO_KOURA:
             w->child = ItemObject_SpawnWithAlias(0x3E, 0xFF);
             break;
         }

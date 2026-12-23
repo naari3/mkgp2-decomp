@@ -20,7 +20,7 @@ void Item_FireBall_SpawnHitFlash(ItemObject *src, ThrownItemWork *work, signed c
     for (i = 0; i < 8; i++) {
         DrawEffect *e = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
         if (e != 0) {
-            if (src->kind == 0x5F) {
+            if (src->kind == ITEM_FIRE_BALL_M) {
                 e->variant = 3;
             } else {
                 e->variant = 4;
@@ -253,10 +253,10 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             w->fx = (void *)DrawEffect_SpawnDirect(Effect_Cluster16_Update);
             if (w->fx != 0) {
                 switch (self->kind) {
-                case 0x5F:
+                case ITEM_FIRE_BALL_M:
                     *(int *)(w->fx + 0x10) = 2;
                     break;
-                case 0x60:
+                case ITEM_FIRE_BALL_L:
                     *(int *)(w->fx + 0x10) = 3;
                     break;
                 }
@@ -503,7 +503,7 @@ void Item_Tick_FireBall(ItemObject *self)
 
     switch (self->state) {
     case 0:
-        if (self->kind == 0x5F) {
+        if (self->kind == ITEM_FIRE_BALL_M) {
             SpriteSlot_InitLoop(&self->sprite, 0x5E);
         } else {
             SpriteSlot_InitLoop(&self->sprite, 0x5F);

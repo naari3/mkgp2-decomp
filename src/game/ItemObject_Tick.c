@@ -186,7 +186,7 @@ void ItemObject_TickHornBlastShockwave(ItemObject *self)
                 }
                 if (w->timers[0] == 0) {
                     memcpy(&hit, self, sizeof(ItemObject));
-                    hit.kind = 0x2A;
+                    hit.kind = ITEM_CONGA;
                     hit.sprite.cls = 0x9B;
                     ((HornWork *)hit.work)->aliased = w->aliased;
                     Vec3_Copy(&hit.position, &self->position);
@@ -811,42 +811,42 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
     switch (self->state) {
     case 0:
         switch (self->kind) {
-        case 0x24:
+        case ITEM_STAR:
             self->variant = 0;
             break;
-        case 0x25:
+        case ITEM_SPECIAL_COIN_L:
             self->variant = 1;
             break;
-        case 0x26:
+        case ITEM_SPECIAL_COIN_M:
             self->variant = 2;
             break;
-        case 0x27:
+        case ITEM_FAIRY:
             self->variant = 3;
             break;
-        case 0x28:
+        case ITEM_MONSTER_SHIELD:
             self->variant = 4;
             break;
-        case 0x29:
+        case ITEM_USO_ALARM:
             self->variant = 5;
             break;
         }
         switch (self->kind) {
-        case 0x24:
+        case ITEM_STAR:
             SpriteSlot_InitNonLoop(&self->sprite, 0x24);
             break;
-        case 0x25:
+        case ITEM_SPECIAL_COIN_L:
             SpriteSlot_InitNonLoop(&self->sprite, 0x25);
             break;
-        case 0x26:
+        case ITEM_SPECIAL_COIN_M:
             SpriteSlot_InitNonLoop(&self->sprite, 0x26);
             break;
-        case 0x27:
+        case ITEM_FAIRY:
             SpriteSlot_InitNonLoop(&self->sprite, 0x27);
             break;
-        case 0x28:
+        case ITEM_MONSTER_SHIELD:
             SpriteSlot_InitNonLoop(&self->sprite, 0x28);
             break;
-        case 0x29:
+        case ITEM_USO_ALARM:
             SpriteSlot_InitNonLoop(&self->sprite, 0x29);
             break;
         }
@@ -855,24 +855,24 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
         sub->applyTransform = 1;
         sub->u14.angle = 0.0f;
         switch (self->kind) {
-        case 0x24:
+        case ITEM_STAR:
             sub->fx = (void *)DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
             break;
-        case 0x25:
-        case 0x26:
+        case ITEM_SPECIAL_COIN_L:
+        case ITEM_SPECIAL_COIN_M:
             sub->fx = (void *)DrawEffect_SpawnDirect(Effect_BindRes25_Init);
             break;
-        case 0x27:
+        case ITEM_FAIRY:
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
             sub->fx = (void *)DrawEffect_SpawnDirect(Effect_BindRes25_Init);
             break;
-        case 0x28:
+        case ITEM_MONSTER_SHIELD:
             SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x4F8, 0x10, 1);
             SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x508, 0x10, 0);
             SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x51C, 0x10, 1);
             sub->fx = (void *)DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
             break;
-        case 0x29:
+        case ITEM_USO_ALARM:
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
             break;
         }
@@ -887,7 +887,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
         rot.x = 0.017453289f * g_handheldPosesKind24[self->variant].rot.x;
         rot.y = 0.017453289f * g_handheldPosesKind24[self->variant].rot.y;
         rot.z = 0.017453289f * g_handheldPosesKind24[self->variant].rot.z;
-        if (self->kind == 0x24 || self->kind == 0x25 || self->kind == 0x26) {
+        if (self->kind == ITEM_STAR || self->kind == ITEM_SPECIAL_COIN_L || self->kind == ITEM_SPECIAL_COIN_M) {
             sub->u14.angle = BuildOrientationFromYaw(0.087266445f + sub->u14.angle);
             rot.y = BuildOrientationFromYaw(rot.y + sub->u14.angle);
             ofs.y = (1.0f + sinf(sub->u14.angle)) / 2.0f + ofs.y;
@@ -928,22 +928,22 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
         break;
     case 2:
         switch (self->kind) {
-        case 0x24:
+        case ITEM_STAR:
             ItemObject_Tick_Kind2426_FastDrop(self, sub);
             break;
-        case 0x25:
+        case ITEM_SPECIAL_COIN_L:
             SpinDrop_Tick(self, sub);
             break;
-        case 0x26:
+        case ITEM_SPECIAL_COIN_M:
             SpinDrop_Tick(self, sub);
             break;
-        case 0x27:
+        case ITEM_FAIRY:
             ItemObject_Tick_Kind27_TimedDrop(self, sub);
             break;
-        case 0x28:
+        case ITEM_MONSTER_SHIELD:
             ItemObject_Tick_Kind28_BananaTrioSpawner(self, sub);
             break;
-        case 0x29:
+        case ITEM_USO_ALARM:
             ItemObject_Tick_Kind29_LightAttachment(self, sub);
             break;
         }
@@ -961,7 +961,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
     Mtx_TransposeToMtx44(m, self->sprite.matrix);
     if (sub->fx != 0) {
         switch (self->kind) {
-        case 0x24:
+        case ITEM_STAR:
             GetSpawnPosition(&v, 0.0f, 2.5f, 0.0f);
             Mtx44_TransformVec3_ByValue(&v, m, v);
             if (self->sprite.animated) {
@@ -970,8 +970,8 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
                 Effect_TwoChildPlace_AndForward_E4(sub->fx, v, 2.0f * self->scale, 0.0f);
             }
             break;
-        case 0x25:
-        case 0x26:
+        case ITEM_SPECIAL_COIN_L:
+        case ITEM_SPECIAL_COIN_M:
             GetSpawnPosition(&v, 0.0f, 2.5f, 0.0f);
             Mtx44_TransformVec3_ByValue(&v, m, v);
             if (self->sprite.animated) {
@@ -980,7 +980,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
                 Effect_BuildYawPitchScaleMtx_48(sub->fx, v, 2.5f * self->scale, 0.0f);
             }
             break;
-        case 0x27:
+        case ITEM_FAIRY:
             GetSpawnPosition(&v, 0.0f, 1.5f, 0.0f);
             Mtx44_TransformVec3_ByValue(&v, m, v);
             if (self->sprite.animated) {
@@ -989,7 +989,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
                 Effect_BuildYawPitchScaleMtx_48(sub->fx, v, 1.3f * self->scale, 0.0f);
             }
             break;
-        case 0x28:
+        case ITEM_MONSTER_SHIELD:
             GetSpawnPosition(&v, 0.0f, 1.0f, 0.0f);
             Mtx44_TransformVec3_ByValue(&v, m, v);
             if (self->sprite.animated) {
@@ -998,7 +998,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
                 Effect_TwoChildPlace_AndForward_E4(sub->fx, v, self->scale, 0.0f);
             }
             break;
-        case 0x29:
+        case ITEM_USO_ALARM:
             JointByName_GetMatrix4x4Transposed(jm, &self->sprite, names + 0x530);
             if (self->sprite.animated) {
                 Effect_ApplyParentToChildPair_DcDe(sub->fx, jm, self->sprite.alpha);
@@ -1040,42 +1040,42 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
     switch (self->state) {
     case 0:
         switch (self->kind) {
-        case 0x1E:
+        case ITEM_WARIO_CAR:
             self->variant = 0;
             break;
-        case 0x1F:
+        case ITEM_SHELL_BODY:
             self->variant = 1;
             break;
-        case 0x20:
+        case ITEM_TAMAGO_BODY:
             self->variant = 2;
             break;
-        case 0x21:
+        case ITEM_REIKONKA:
             self->variant = 3;
             break;
-        case 0x22:
+        case ITEM_SHIELD:
             self->variant = 4;
             break;
-        case 0x23:
+        case ITEM_HANSYA_SHIELD:
             self->variant = 5;
             break;
         }
         switch (self->kind) {
-        case 0x1E:
+        case ITEM_WARIO_CAR:
             SpriteSlot_InitNonLoop(&self->sprite, 0x1E);
             break;
-        case 0x1F:
+        case ITEM_SHELL_BODY:
             SpriteSlot_InitNonLoop(&self->sprite, 0x1F);
             break;
-        case 0x20:
+        case ITEM_TAMAGO_BODY:
             SpriteSlot_InitNonLoop(&self->sprite, 0x20);
             break;
-        case 0x21:
+        case ITEM_REIKONKA:
             SpriteSlot_InitNonLoop(&self->sprite, 0x21);
             break;
-        case 0x22:
+        case ITEM_SHIELD:
             SpriteSlot_InitLoop(&self->sprite, 0x22);
             break;
-        case 0x23:
+        case ITEM_HANSYA_SHIELD:
             SpriteSlot_InitLoop(&self->sprite, 0x23);
             break;
         }
@@ -1084,17 +1084,17 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
         self->sprite.alpha = 0.0f;
         w->u14.spin = 0.0f;
         switch (self->kind) {
-        case 0x1E:
-        case 0x1F:
-        case 0x20:
+        case ITEM_WARIO_CAR:
+        case ITEM_SHELL_BODY:
+        case ITEM_TAMAGO_BODY:
             w->fx = (void *)DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
             break;
-        case 0x21:
+        case ITEM_REIKONKA:
             break;
-        case 0x22:
-        case 0x23:
+        case ITEM_SHIELD:
+        case ITEM_HANSYA_SHIELD:
             w->fx = (void *)DrawEffect_SpawnDirect(Effect_BindRes31or34_Init);
-            if (w->fx != 0 && self->kind == 0x23) {
+            if (w->fx != 0 && self->kind == ITEM_HANSYA_SHIELD) {
                 *(int *)(w->fx + 0x10) = 1;
             }
             break;
@@ -1120,7 +1120,7 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
     rot.x = 0.017453289f * g_handheldPosesKind1E[self->variant].rot.x;
     rot.y = 0.017453289f * g_handheldPosesKind1E[self->variant].rot.y;
     rot.z = 0.017453289f * g_handheldPosesKind1E[self->variant].rot.z;
-    if (self->kind == 0x21) {
+    if (self->kind == ITEM_REIKONKA) {
         w->u14.spin = BuildOrientationFromYaw(0.087266445f + w->u14.spin);
         rot.y = BuildOrientationFromYaw(rot.y + w->u14.spin);
     }
@@ -1134,7 +1134,7 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
     Mtx_TransposeToMtx44(m, self->sprite.matrix);
     if (w->fx != 0) {
         switch (self->kind) {
-        case 0x1E:
+        case ITEM_WARIO_CAR:
             GetSpawnPosition(&v, 0.0f, 1.0f, 0.0f);
             Mtx44_TransformVec3_ByValue(&v, m, v);
             if (self->sprite.animated) {
@@ -1143,14 +1143,14 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
                 Effect_TwoChildPlace_AndForward_E4(w->fx, v, 2.0f * self->scale, 0.0f);
             }
             break;
-        case 0x1F:
+        case ITEM_SHELL_BODY:
             if (self->sprite.animated) {
                 Effect_TwoChildPlace_AndForward_E4(w->fx, self->position, 2.6f * self->scale, self->sprite.alpha);
             } else {
                 Effect_TwoChildPlace_AndForward_E4(w->fx, self->position, 2.6f * self->scale, 0.0f);
             }
             break;
-        case 0x20:
+        case ITEM_TAMAGO_BODY:
             GetSpawnPosition(&v, 0.0f, 4.0f, 0.0f);
             Mtx44_TransformVec3_ByValue(&v, m, v);
             if (self->sprite.animated) {
@@ -1159,8 +1159,8 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
                 Effect_TwoChildPlace_AndForward_E4(w->fx, v, 1.1f * (4.0f * self->scale), 0.0f);
             }
             break;
-        case 0x22:
-        case 0x23:
+        case ITEM_SHIELD:
+        case ITEM_HANSYA_SHIELD:
             if (self->sprite.animated) {
                 Effect_ApplyUvScrollAlong_E4(w->fx, self->position, 1.3 * self->scale, self->sprite.alpha);
             } else {
@@ -1233,28 +1233,28 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
     switch (self->state) {
     case 0:
         switch (self->kind) {
-        case 0x16:
+        case ITEM_MIRACLE_KINOKO:
             SpriteSlot_InitNonLoop(&self->sprite, 0x16);
             break;
-        case 0x17:
+        case ITEM_DASH_KINOKO:
             SpriteSlot_InitNonLoop(&self->sprite, 0x17);
             break;
-        case 0x18:
+        case ITEM_GENKI_KINOKO:
             SpriteSlot_InitNonLoop(&self->sprite, 0x18);
             break;
-        case 0x19:
+        case ITEM_KYODAIKA_KINOKO:
             SpriteSlot_InitNonLoop(&self->sprite, 0x19);
             break;
-        case 0x1A:
+        case ITEM_KYUUSYUU_KINOKO:
             SpriteSlot_InitNonLoop(&self->sprite, 0x1A);
             break;
-        case 0x1B:
+        case ITEM_NURUNURU_KINOKO:
             SpriteSlot_InitNonLoop(&self->sprite, 0x1B);
             break;
-        case 0x1C:
+        case ITEM_TOUMEI_KINOKO:
             SpriteSlot_InitNonLoop(&self->sprite, 0x1C);
             break;
-        case 0x1D:
+        case ITEM_HEAVY_KINOKO:
             SpriteSlot_InitNonLoop(&self->sprite, 0x1D);
             break;
         }
@@ -1265,21 +1265,21 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
         w->phase = 0.0f;
         Mtx44_GetTranslation_RowMajor(&self->position, KartDriver_GetJointByIdx(w->driver, 12));
         switch (self->kind) {
-        case 0x16:
+        case ITEM_MIRACLE_KINOKO:
             w->fx = (void *)DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
             break;
-        case 0x17:
+        case ITEM_DASH_KINOKO:
             break;
-        case 0x18:
+        case ITEM_GENKI_KINOKO:
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
             w->fx = (void *)DrawEffect_SpawnDirect(Effect_BindRes25_Init);
             break;
-        case 0x19:
+        case ITEM_KYODAIKA_KINOKO:
             break;
-        case 0x1A:
+        case ITEM_KYUUSYUU_KINOKO:
             w->fx = (void *)DrawEffect_SpawnDirect(CoinJumpFx_SpawnSlots);
             break;
-        case 0x1B:
+        case ITEM_NURUNURU_KINOKO:
             SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x544, 0x10, 0);
             SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x558, 0x10, 1);
             w->child = (void *)ItemObject_AllocFromPool((void (*)())ItemObject_NullTick);
@@ -1310,12 +1310,12 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
         SpriteSlot_Container_Free(self);
         return;
     }
-    if (self->kind == 0x16) {
+    if (self->kind == ITEM_MIRACLE_KINOKO) {
         GabyouItem_BuildLocalTransformFromHandJoint(1.0f, 2.8797927f, 1.0f, self, 0);
     } else {
         GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 1.0f, self, 0);
     }
-    if (self->kind == 0x19) {
+    if (self->kind == ITEM_KYODAIKA_KINOKO) {
         tbl = *(const PulseTable *)(names + 0x3FC);
         k = tbl.axis;
         out = &s.x;
@@ -1357,7 +1357,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
         self->sprite.animated = 1;
     }
     switch (self->kind) {
-    case 0x16:
+    case ITEM_MIRACLE_KINOKO:
         if (w->fx != 0) {
             JointByName_GetWorldPosition(&v, &self->sprite, names + 0x574);
             if (self->sprite.animated) {
@@ -1367,7 +1367,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
             }
         }
         break;
-    case 0x18:
+    case ITEM_GENKI_KINOKO:
         if (w->fx != 0) {
             JointByName_GetWorldPosition(&v2, &self->sprite, names + 0x58C);
             if (self->sprite.animated) {
@@ -1377,7 +1377,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
             }
         }
         break;
-    case 0x1A:
+    case ITEM_KYUUSYUU_KINOKO:
         if (w->fx != 0) {
             JointByName_GetWorldPosition(&v3, &self->sprite, names + 0x5A0);
             if (self->sprite.animated) {
@@ -1387,7 +1387,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
             }
         }
         break;
-    case 0x1B:
+    case ITEM_NURUNURU_KINOKO:
         if (w->child != 0) {
             Mtx_Copy(w->child->sprite.matrix, self->sprite.matrix);
             Vec3_Copy(&w->child->position, &self->position);
@@ -1408,7 +1408,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
             w->timers[0] = 60;
         }
         break;
-    case 0x1C:
+    case ITEM_TOUMEI_KINOKO:
         w->phase = BuildOrientationFromYaw(0.034906577f + w->phase);
         self->sprite.alpha *= 0.2f * sinf(w->phase) + 0.6f;
         break;
@@ -1452,66 +1452,66 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
     switch (self->state) {
     case 0:
         switch (self->kind) {
-        case 0xC:
+        case ITEM_CAKE:
             self->variant = 0;
             break;
-        case 0xD:
+        case ITEM_NINNIKU:
             self->variant = 1;
             break;
-        case 0xE:
+        case ITEM_POWER_ESA:
             self->variant = 2;
             break;
-        case 0xF:
+        case ITEM_MONSTER_ESA:
             self->variant = 3;
             break;
-        case 0x10:
+        case ITEM_STAR_BANANA:
             self->variant = 4;
             break;
-        case 0x11:
+        case ITEM_MELON:
             self->variant = 5;
             break;
-        case 0x12:
+        case ITEM_HONOO_NO_MOTO:
             self->variant = 6;
             break;
-        case 0x13:
+        case ITEM_OISII_BANANA:
             self->variant = 7;
             break;
-        case 0x14:
+        case ITEM_NIKU:
             self->variant = 8;
             break;
-        case 0x15:
+        case ITEM_PRINCESS_DRINK:
             self->variant = 9;
             break;
         }
         switch (self->kind) {
-        case 0xC:
+        case ITEM_CAKE:
             SpriteSlot_InitNonLoop(&self->sprite, 0xC);
             break;
-        case 0xD:
+        case ITEM_NINNIKU:
             SpriteSlot_InitNonLoop(&self->sprite, 0xD);
             break;
-        case 0xE:
+        case ITEM_POWER_ESA:
             SpriteSlot_InitLoop(&self->sprite, 0xE);
             break;
-        case 0xF:
+        case ITEM_MONSTER_ESA:
             SpriteSlot_InitLoop(&self->sprite, 0xF);
             break;
-        case 0x10:
+        case ITEM_STAR_BANANA:
             SpriteSlot_InitNonLoop(&self->sprite, 0x10);
             break;
-        case 0x11:
+        case ITEM_MELON:
             SpriteSlot_InitNonLoop(&self->sprite, 0x11);
             break;
-        case 0x12:
+        case ITEM_HONOO_NO_MOTO:
             SpriteSlot_InitLoop(&self->sprite, 0x12);
             break;
-        case 0x13:
+        case ITEM_OISII_BANANA:
             SpriteSlot_InitNonLoop(&self->sprite, 0x13);
             break;
-        case 0x14:
+        case ITEM_NIKU:
             SpriteSlot_InitNonLoop(&self->sprite, 0x14);
             break;
-        case 0x15:
+        case ITEM_PRINCESS_DRINK:
             SpriteSlot_InitNonLoop(&self->sprite, 0x15);
             break;
         }
@@ -1519,17 +1519,17 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->sprite.alpha = 0.0f;
         switch (self->kind) {
-        case 0xE:
-        case 0x10:
-        case 0x15:
+        case ITEM_POWER_ESA:
+        case ITEM_STAR_BANANA:
+        case ITEM_PRINCESS_DRINK:
             w->fx = (void *)DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
             break;
-        case 0xC:
-        case 0xD:
-        case 0xF:
-        case 0x11:
-        case 0x13:
-        case 0x14:
+        case ITEM_CAKE:
+        case ITEM_NINNIKU:
+        case ITEM_MONSTER_ESA:
+        case ITEM_MELON:
+        case ITEM_OISII_BANANA:
+        case ITEM_NIKU:
             w->fx = (void *)DrawEffect_SpawnDirect(Effect_BindRes25_Init);
             break;
         }
@@ -1540,13 +1540,13 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
 
     if (w->release) {
         switch (self->kind) {
-        case 0x13:
+        case ITEM_OISII_BANANA:
             break;
-        case 0x14:
+        case ITEM_NIKU:
             se1 = self->position;
             SoundMgr_PlaySE_Positional(0xB4, &se1, 0);
             break;
-        case 0x15:
+        case ITEM_PRINCESS_DRINK:
             se2 = self->position;
             SoundMgr_PlaySE_Positional(0xB0, &se2, 0);
             break;
@@ -1584,13 +1584,13 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
     }
     SpriteSlot_TickAnim(&self->sprite);
     switch (self->kind) {
-    case 0x13:
+    case ITEM_OISII_BANANA:
         JointByName_GetWorldPosition(&v, &self->sprite, ItemObject_Tick_DispatchcTo15_rodata_8032E5EC);
         break;
-    case 0x10:
+    case ITEM_STAR_BANANA:
         JointByName_GetWorldPosition(&v, &self->sprite, ItemObject_Tick_DispatchcTo15_rodata_8032E5EC);
         break;
-    case 0xC:
+    case ITEM_CAKE:
         JointByName_GetWorldPosition(&v, &self->sprite, ItemObject_Tick_DispatchcTo15_rodata_8032E5EC);
         break;
     default:
@@ -1601,21 +1601,21 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
     }
     k = self->scale * g_effectAnchorsKind0C[self->variant].scale;
     switch (self->kind) {
-    case 0xE:
-    case 0x10:
-    case 0x15:
+    case ITEM_POWER_ESA:
+    case ITEM_STAR_BANANA:
+    case ITEM_PRINCESS_DRINK:
         if (self->sprite.animated) {
             Effect_TwoChildPlace_AndForward_E4(w->fx, v, k, self->sprite.alpha);
         } else {
             Effect_TwoChildPlace_AndForward_E4(w->fx, v, k, 0.0f);
         }
         break;
-    case 0xC:
-    case 0xD:
-    case 0xF:
-    case 0x11:
-    case 0x13:
-    case 0x14:
+    case ITEM_CAKE:
+    case ITEM_NINNIKU:
+    case ITEM_MONSTER_ESA:
+    case ITEM_MELON:
+    case ITEM_OISII_BANANA:
+    case ITEM_NIKU:
         if (self->sprite.animated) {
             Effect_BuildYawPitchScaleMtx_48(w->fx, v, k, self->sprite.alpha);
         } else {
@@ -1679,43 +1679,43 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
     switch (self->state) {
     case 0:
         switch (self->kind) {
-        case 1:
+        case ITEM_HAMMER_L:
             self->variant = 0;
             break;
-        case 2:
+        case ITEM_HAMMER_M:
             self->variant = 1;
             break;
-        case 3:
+        case ITEM_KINOKO_HAMMER:
             self->variant = 2;
             break;
-        case 4:
+        case ITEM_PIKOPIKO_HAMMER:
             self->variant = 3;
             break;
-        case 5:
+        case ITEM_PIKOPIKO_HAMMER_W:
             self->variant = 4;
             break;
-        case 6:
+        case ITEM_10T_HAMMER:
             self->variant = 5;
             break;
-        case 7:
+        case ITEM_MONSTER_HAMMER:
             self->variant = 6;
             break;
-        case 9:
+        case ITEM_HARISEN:
             self->variant = 7;
             break;
-        case 0xA:
+        case ITEM_FRYING_PAN:
             self->variant = 8;
             break;
-        case 8:
+        case ITEM_DENGEKI_STICK:
             self->variant = 9;
             break;
-        case 0xB:
+        case ITEM_BIYOYON_PUNCH:
             self->variant = 10;
             break;
-        case 0x89:
+        case ITEM_SPANNER:
             self->variant = 11;
             break;
-        case 0x8F:
+        case ITEM_DODEKA_ENPITU:
             self->variant = 12;
             break;
         }
@@ -1725,10 +1725,10 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 0);
         w->grow = 1.0f;
-        if (self->kind == 0xB) {
+        if (self->kind == ITEM_BIYOYON_PUNCH) {
             SpriteSlot_SetJointScaleByName(&self->sprite, lbl_8032E618, 1.5f, 1.6f, 1.0f);
         }
-        if (self->kind == 8) {
+        if (self->kind == ITEM_DENGEKI_STICK) {
             w->trail = (void *)DrawEffect_SpawnDirect(DrawEffect_Cb_KartShadow_TwoSlot);
             w->seCh = -1;
         }
@@ -1770,7 +1770,7 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
         break;
     }
     if (done) {
-        if (self->kind == 8) {
+        if (self->kind == ITEM_DENGEKI_STICK) {
             if (w->trail != 0) {
                 ((DrawEffect *)w->trail)->finished = 1;
             }
@@ -1787,17 +1787,17 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
     }
     if (w->fired != 0) {
         w->grow = 0.0f;
-        if (self->kind == 0xB) {
+        if (self->kind == ITEM_BIYOYON_PUNCH) {
             se2 = self->position;
             SoundMgr_PlaySE_Positional(0xB6, &se2, 0);
             w->timers[0] = 0;
-        } else if (self->kind != 4 && self->kind != 5) {
+        } else if (self->kind != ITEM_PIKOPIKO_HAMMER && self->kind != ITEM_PIKOPIKO_HAMMER_W) {
             se3 = self->position;
             SoundMgr_PlaySE_Positional(0x67, &se3, 0);
         }
         w->fired = 0;
     }
-    if (self->kind == 0xB) {
+    if (self->kind == ITEM_BIYOYON_PUNCH) {
         if (w->timers[0] == 0) {
             w->grow += 0.05f;
         }
@@ -1819,7 +1819,7 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
         self->scale = self->scale * (1.0f + sinf(3.141592f * w->grow));
     }
     Vec3_Lerp_ByValue(&lp, g_shellPoses[self->variant].far, g_shellPoses[self->variant].near, sinf(3.141592f * w->grow));
-    if (w->driver->chara == CHARA_MAMETCH && self->kind == 8) {
+    if (w->driver->chara == CHARA_MAMETCH && self->kind == ITEM_DENGEKI_STICK) {
         Vec3_Lerp_ByValue(&lp, g_shellLerpEnds[1], g_shellLerpEnds[0], sinf(3.141592f * w->grow));
     }
     rot.x = 0.017453289f * g_shellPoses[self->variant].rot.x;
@@ -1827,11 +1827,11 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
     rot.z = 0.017453289f * g_shellPoses[self->variant].rot.z;
     KartDriver_BuildJoint12EulerTransform(&self->sprite, w->driver, lp, rot, self->scale);
     Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
-    if (self->kind == 0xB) {
+    if (self->kind == ITEM_BIYOYON_PUNCH) {
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 20.0f * w->grow);
         SpriteSlot_SetScale(&self->sprite, 0.0f);
     }
-    if (self->kind == 8) {
+    if (self->kind == ITEM_DENGEKI_STICK) {
         if (self->sprite.animated) {
             DrawEffect_KartItemTrail_ExplodeAndPropagate(w->trail, self->sprite.matrix, self->sprite.alpha);
         } else {

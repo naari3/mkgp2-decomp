@@ -12,6 +12,7 @@
  */
 
 #include "game/types/HitItem.h"
+#include "game/GameIds.h"
 
 typedef struct ItemHitEntry {
     HitItem *item;       /* 0x0 */
@@ -82,7 +83,7 @@ int ItemHitRegistry_AddEntry(HitItem *item) {
             g_itemHitRegistry[i].item = item;
             g_itemHitRegistry[i].flag = 0;
             g_itemHitRegistry[i].kind = item->kind;
-            if (item->kind == 0x46 || item->kind == 0x82) {
+            if (item->kind == ITEM_GABYOU || item->kind == ITEM_TRIPLE_GABYOU) {
                 g_itemHitKind46Count++;
                 if (g_itemHitKind46Count % 3 == 0) {
                     g_itemHitTotal++;
@@ -92,7 +93,7 @@ int ItemHitRegistry_AddEntry(HitItem *item) {
                 if (g_itemHitKind62Count % 3 == 0) {
                     g_itemHitTotal++;
                 }
-            } else if (item->kind == 0x69) {
+            } else if (item->kind == ITEM_KANNSYAKU_DAMA) {
                 g_itemHitKind69Count++;
                 if (g_itemHitKind69Count % 5 == 0) {
                     g_itemHitTotal++;
@@ -124,7 +125,7 @@ void ItemHitRegistry_PruneStale(void) {
         }
         if (g_itemHitTotal > 3 || stale == 1) {
             g_itemHitRegistry[i].flag = 1;
-            if (it->kind == 0x46 || it->kind == 0x82) {
+            if (it->kind == ITEM_GABYOU || it->kind == ITEM_TRIPLE_GABYOU) {
                 g_itemHitKind46Count--;
                 if (g_itemHitKind46Count % 3 == 0) {
                     g_itemHitTotal--;
@@ -134,7 +135,7 @@ void ItemHitRegistry_PruneStale(void) {
                 if (g_itemHitKind62Count % 3 == 0) {
                     g_itemHitTotal--;
                 }
-            } else if (it->kind == 0x69) {
+            } else if (it->kind == ITEM_KANNSYAKU_DAMA) {
                 g_itemHitKind69Count--;
                 if (g_itemHitKind69Count % 5 == 0) {
                     g_itemHitTotal--;
