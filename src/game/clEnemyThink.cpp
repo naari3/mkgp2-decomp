@@ -746,6 +746,30 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
 #pragma opt_common_subs reset
 
 /* 0x801E6670, 0x801E65B8 */
+/* Start an item effect for `duration` frames: confirm it on the item bus
+ * and show it on the tornado visuals. */
+static inline void EffectTimer_Start(clEnemyThink *self, void *bus, int &timer, int duration, int id)
+{
+    timer = duration;
+    ItemEffectBus_ApplyItemConfirm(bus, id);
+    TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, id, 1);
+}
+
+/* Count an item effect's timer down; when it runs out, clear the effect
+ * from the item bus and the tornado visuals. Each timer is named after its
+ * item event id (timer52 for 0x52). */
+static inline void EffectTimer_Expire(clEnemyThink *self, void *bus, int &timer, int id)
+{
+    if (timer > 0) {
+        --timer;
+        if (timer <= 0) {
+            ItemEffectBus_ApplyItemEventClear(bus, id);
+            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, id);
+            self->category = -1;
+        }
+    }
+}
+
 int clEnemyThink::CancelItem() {
     int result = KartItem_CancelIfNotForced(driver.p);
     Cancel__15clEnemyItemDeguFv(item.p);
@@ -804,57 +828,39 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
         switch (EnemyItemTable_GetEffectKind(EnemyItemTable_Get(), category)) {
         case 14:
             ResetEffects(self, category);
-            self->timer52 = EnemyItemTable_GetDuration(catalog, category);
-            ItemEffectBus_ApplyItemConfirm(bus, 82);
-            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 82, 1);
+            EffectTimer_Start(self, bus, self->timer52, EnemyItemTable_GetDuration(catalog, category), 82);
             break;
         case 15:
             ResetEffects(self, category);
-            self->timer1B = EnemyItemTable_GetDuration(catalog, category);
-            ItemEffectBus_ApplyItemConfirm(bus, 27);
-            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 27, 1);
+            EffectTimer_Start(self, bus, self->timer1B, EnemyItemTable_GetDuration(catalog, category), 27);
             break;
         case 16:
             ResetEffects(self, category);
-            self->timer23 = EnemyItemTable_GetDuration(catalog, category);
-            ItemEffectBus_ApplyItemConfirm(bus, 35);
-            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 35, 1);
+            EffectTimer_Start(self, bus, self->timer23, EnemyItemTable_GetDuration(catalog, category), 35);
             break;
         case 17:
             ResetEffects(self, category);
-            self->timer1D = EnemyItemTable_GetDuration(catalog, category);
-            ItemEffectBus_ApplyItemConfirm(bus, 29);
-            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 29, 1);
+            EffectTimer_Start(self, bus, self->timer1D, EnemyItemTable_GetDuration(catalog, category), 29);
             break;
         case 18:
             ResetEffects(self, category);
-            self->timer1C = EnemyItemTable_GetDuration(catalog, category);
-            ItemEffectBus_ApplyItemConfirm(bus, 28);
-            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 28, 1);
+            EffectTimer_Start(self, bus, self->timer1C, EnemyItemTable_GetDuration(catalog, category), 28);
             break;
         case 19:
             ResetEffects(self, category);
-            self->timer1A = EnemyItemTable_GetDuration(catalog, category);
-            ItemEffectBus_ApplyItemConfirm(bus, 26);
-            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 26, 1);
+            EffectTimer_Start(self, bus, self->timer1A, EnemyItemTable_GetDuration(catalog, category), 26);
             break;
         case 20:
             ResetEffects(self, category);
-            self->timer22 = EnemyItemTable_GetDuration(catalog, category);
-            ItemEffectBus_ApplyItemConfirm(bus, 34);
-            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 34, 1);
+            EffectTimer_Start(self, bus, self->timer22, EnemyItemTable_GetDuration(catalog, category), 34);
             break;
         case 21:
             ResetEffects(self, category);
-            self->timer55 = EnemyItemTable_GetDuration(catalog, category);
-            ItemEffectBus_ApplyItemConfirm(bus, 85);
-            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 85, 1);
+            EffectTimer_Start(self, bus, self->timer55, EnemyItemTable_GetDuration(catalog, category), 85);
             break;
         case 22:
             ResetEffects(self, category);
-            self->timer55 = EnemyItemTable_GetDuration(catalog, category);
-            ItemEffectBus_ApplyItemConfirm(bus, 117);
-            TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 117, 1);
+            EffectTimer_Start(self, bus, self->timer55, EnemyItemTable_GetDuration(catalog, category), 117);
             break;
         case 23:
             ResetEffects(self, category);
@@ -905,78 +911,15 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
             break;
         }
     }
-    if (self->timer52 > 0) {
-        --self->timer52;
-        if (self->timer52 <= 0) {
-            ItemEffectBus_ApplyItemEventClear(bus, 82);
-            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 82);
-            self->category = -1;
-        }
-    }
-    if (self->timer1B > 0) {
-        --self->timer1B;
-        if (self->timer1B <= 0) {
-            ItemEffectBus_ApplyItemEventClear(bus, 27);
-            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 27);
-            self->category = -1;
-        }
-    }
-    if (self->timer23 > 0) {
-        --self->timer23;
-        if (self->timer23 <= 0) {
-            ItemEffectBus_ApplyItemEventClear(bus, 35);
-            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 35);
-            self->category = -1;
-        }
-    }
-    if (self->timer1D > 0) {
-        --self->timer1D;
-        if (self->timer1D <= 0) {
-            ItemEffectBus_ApplyItemEventClear(bus, 29);
-            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 29);
-            self->category = -1;
-        }
-    }
-    if (self->timer1C > 0) {
-        --self->timer1C;
-        if (self->timer1C <= 0) {
-            ItemEffectBus_ApplyItemEventClear(bus, 28);
-            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 28);
-            self->category = -1;
-        }
-    }
-    if (self->timer1A > 0) {
-        --self->timer1A;
-        if (self->timer1A <= 0) {
-            ItemEffectBus_ApplyItemEventClear(bus, 26);
-            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 26);
-            self->category = -1;
-        }
-    }
-    if (self->timer22 > 0) {
-        --self->timer22;
-        if (self->timer22 <= 0) {
-            ItemEffectBus_ApplyItemEventClear(bus, 34);
-            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 34);
-            self->category = -1;
-        }
-    }
-    if (self->timer55 > 0) {
-        --self->timer55;
-        if (self->timer55 <= 0) {
-            ItemEffectBus_ApplyItemEventClear(bus, 85);
-            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 85);
-            self->category = -1;
-        }
-    }
-    if (self->timer75 > 0) {
-        --self->timer75;
-        if (self->timer75 <= 0) {
-            ItemEffectBus_ApplyItemEventClear(bus, 117);
-            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 117);
-            self->category = -1;
-        }
-    }
+    EffectTimer_Expire(self, bus, self->timer52, 82);
+    EffectTimer_Expire(self, bus, self->timer1B, 27);
+    EffectTimer_Expire(self, bus, self->timer23, 35);
+    EffectTimer_Expire(self, bus, self->timer1D, 29);
+    EffectTimer_Expire(self, bus, self->timer1C, 28);
+    EffectTimer_Expire(self, bus, self->timer1A, 26);
+    EffectTimer_Expire(self, bus, self->timer22, 34);
+    EffectTimer_Expire(self, bus, self->timer55, 85);
+    EffectTimer_Expire(self, bus, self->timer75, 117);
     if (self->speedTimer > 0) {
         --self->speedTimer;
         if (self->speedTimer > 0) self->fa4 = 2.0f;
@@ -986,54 +929,12 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
         }
         PhysicsState_SetScale(self->run.p, self->fa4);
     }
-    if (self->timer26 > 0) {
-        --self->timer26;
-        if (self->timer26 <= 0) {
-            ItemEffectBus_ApplyItemEventClear(bus, 38);
-            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 38);
-            self->category = -1;
-        }
-    }
-    if (self->timer99 > 0) {
-        --self->timer99;
-        if (self->timer99 <= 0) {
-            ItemEffectBus_ApplyItemEventClear(bus, 153);
-            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 153);
-            self->category = -1;
-        }
-    }
-    if (self->timer9A > 0) {
-        --self->timer9A;
-        if (self->timer9A <= 0) {
-            ItemEffectBus_ApplyItemEventClear(bus, 154);
-            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 154);
-            self->category = -1;
-        }
-    }
-    if (self->timer8C > 0) {
-        --self->timer8C;
-        if (self->timer8C <= 0) {
-            ItemEffectBus_ApplyItemEventClear(bus, 140);
-            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 140);
-            self->category = -1;
-        }
-    }
-    if (self->timer9B > 0) {
-        --self->timer9B;
-        if (self->timer9B <= 0) {
-            ItemEffectBus_ApplyItemEventClear(bus, 155);
-            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 155);
-            self->category = -1;
-        }
-    }
-    if (self->timer9D > 0) {
-        --self->timer9D;
-        if (self->timer9D <= 0) {
-            ItemEffectBus_ApplyItemEventClear(bus, 157);
-            TornadoEffect_ApplyItemVisual_Primary(self->tornado.p, 157);
-            self->category = -1;
-        }
-    }
+    EffectTimer_Expire(self, bus, self->timer26, 38);
+    EffectTimer_Expire(self, bus, self->timer99, 153);
+    EffectTimer_Expire(self, bus, self->timer9A, 154);
+    EffectTimer_Expire(self, bus, self->timer8C, 140);
+    EffectTimer_Expire(self, bus, self->timer9B, 155);
+    EffectTimer_Expire(self, bus, self->timer9D, 157);
 }
 
 /* 0x801E5A84: the key function; the class data come out here */

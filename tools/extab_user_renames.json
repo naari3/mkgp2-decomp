@@ -2612,7 +2612,7 @@
     "@402": "@etb_8000D358",
     "@403": "@eti_80024CF8"
   },
-  "src/game/KartPreview.c": {
+  "src/game/KartPreview.cpp": {
     "__RTTI__18clCSModelInterface": "global:lbl_806CF650",
     "__dt__12PreviewModelFv": "__dt__9clCSModelFv",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -2654,45 +2654,25 @@
     "@472": "@etb_8000D448",
     "@473": "@eti_80024E30",
     "@588": "@etb_8000D450",
-    "@589": "@eti_80024E3C",
     "@592": "@etb_8000D538",
-    "@593": "@eti_80024F20",
     "@596": "@etb_8000D540",
-    "@597": "@eti_80024E48",
     "@599": "@etb_8000D548",
-    "@600": "@eti_80024E54",
     "@604": "@etb_8000D550",
-    "@605": "@eti_80024E60",
     "@609": "@etb_8000D558",
-    "@610": "@eti_80024E6C",
     "@614": "@etb_8000D560",
-    "@615": "@eti_80024E78",
     "@619": "@etb_8000D568",
-    "@620": "@eti_80024E84",
     "@625": "@etb_8000D570",
-    "@626": "@eti_80024E90",
     "@631": "@etb_8000D578",
-    "@632": "@eti_80024E9C",
     "@636": "@etb_8000D580",
-    "@637": "@eti_80024EA8",
     "@644": "@etb_8000D588",
-    "@645": "@eti_80024EB4",
     "@650": "@etb_8000D590",
-    "@651": "@eti_80024EC0",
     "@665": "@etb_8000D5C4",
-    "@666": "@eti_80024ECC",
     "@670": "@etb_8000D5CC",
-    "@671": "@eti_80024F2C",
     "@719": "@etb_8000D5D4",
-    "@720": "@eti_80024ED8",
     "@762": "@etb_8000D5DC",
-    "@763": "@eti_80024EE4",
     "@773": "@etb_8000D5E4",
-    "@774": "@eti_80024EF0",
     "@791": "@etb_8000D5EC",
-    "@792": "@eti_80024EFC",
     "@799": "@etb_8000D5F4",
-    "@800": "@eti_80024F08",
     "@819": "@etb_8000D5FC",
     "@820": "@eti_80024F14",
     "@368": "lbl_803600FC",
@@ -2732,10 +2712,9 @@
     "@585": "lbl_803603F8",
     "@586": "lbl_80360410",
     "@587": "lbl_80360428",
-    "@821": "lbl_80360440",
-    "@822": "sdata_806CF1C0_data_8048EAF8"
+    "@821": "lbl_80360440"
   },
-  "src/game/ZoneList.c": {
+  "src/game/ZoneList.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@311": "global:lbl_803558B8",
@@ -11354,7 +11333,8 @@
     "@714": "@etb_8000D2F0",
     "@715": "@eti_80024CA4"
   },
-  "src/game/bbox/BBox.c": {
+  "src/game/bbox/BBox.cpp": {
+    "__dl__FPv": "MemoryManager_TimedFree",
     "__nw__FUl": "Alloc",
     "@27": "@etb_80011DBC",
     "@28": "@eti_80026DEC",
@@ -11366,10 +11346,10 @@
     "@219": "@eti_80026E10",
     "@225": "@etb_80011DEC",
     "@226": "@eti_80026E1C",
-    "@276": "@etb_80011DF4",
-    "@277": "@eti_80026E28",
-    "@282": "@etb_80011DFC",
-    "@283": "@eti_80026E34"
+    "@274": "@etb_80011DF4",
+    "@275": "@eti_80026E28",
+    "@280": "@etb_80011DFC",
+    "@281": "@eti_80026E34"
   },
   "src/game/BananaField.c": {
     "__ct__11BananaFieldFi": "BananaPositionData_Init",
@@ -12549,7 +12529,7 @@
     "@194": "@etb_80008818",
     "@195": "@eti_8002162C"
   },
-  "src/game/ClRomTable_PurgeAll.c": {
+  "src/game/ClRomTable_PurgeAll.cpp": {
     "@42": "@etb_80005F6C",
     "@43": "@eti_8001FC10"
   },

@@ -1,5 +1,3 @@
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /*
  * Ref-counted light set (an HSD LObj) used by the kart preview
  * (0x8013C334..0x8013C4A4), same shape as OrthoCam.
@@ -12,8 +10,10 @@ C_REGION_BEGIN
 
 #include "game/types/CharacterData.h"
 
-RenderTargetHolder *g_previewLight;
+extern "C" {
+/* Written in the reverse of their .sbss order: C++ places them backwards. */
 unsigned int g_previewLightRefCount;
+RenderTargetHolder *g_previewLight;
 #include "game/types/hsd_desc.h"
 /* The preview light HSD_LObjLoadDesc builds (.data): a point position, a
  * directional light, and the ambient light that heads the list; then the
@@ -35,8 +35,6 @@ BuiltinLightDescPad g_renderTargetLightDesc = {
     { 0, &g_previewLightDirDesc, 0x0004, 0, { 0x80, 0x80, 0x80, 0xFF },
     0, 0, 0 }, 0
 };
-extern char __vt__13clCSKartModel[];
-extern char __vt__18clCSModelInterface[];
 
 extern void HSD_LObjDeleteCurrentAll(int);
 extern void HSD_LObjAddCurrent(void *rt);
@@ -104,23 +102,20 @@ void PreviewLight_Release(void) {
     }
 }
 
-C_REGION_END
-#pragma cplusplus on
+}
+
 void *operator new(size_t size);
 void operator delete(void *p);
-struct RenderTargetObj {
-    unsigned char active;
-    void *rt;
-    RenderTargetObj() {
-        active = 0;
-        rt = HSD_LObjLoadDesc(&g_renderTargetLightDesc);
-    }
-};
+
+inline RenderTargetHolder::RenderTargetHolder() {
+    active = 0;
+    rt = HSD_LObjLoadDesc(&g_renderTargetLightDesc);
+}
 
 extern "C" int PreviewLight_Acquire(void) {
     if (g_previewLightRefCount == 0) {
-        RenderTargetObj *h = new RenderTargetObj;
-        g_previewLight = (RenderTargetHolder *)h;
+        RenderTargetHolder *h = new RenderTargetHolder;
+        g_previewLight = h;
         if (h == 0) {
             return 0;
         }

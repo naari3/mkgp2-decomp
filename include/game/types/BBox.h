@@ -17,7 +17,8 @@ typedef struct ShadowEntry {
 typedef struct BBox {
     Vec3 min, max, center;
     float radius;
-    int oct, parent;
+    int oct;
+    struct BBox *parent;
     struct BBox *next, *child;
     ShadowEntry *head;
     int cursor;

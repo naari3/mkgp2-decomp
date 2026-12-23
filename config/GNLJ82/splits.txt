@@ -242,7 +242,7 @@ game/shadow.cpp:
 	.sdata      start:0x806CEDA8 end:0x806CEDB8
 	.sdata2     start:0x806D24A8 end:0x806D24D8
 
-game/ClRomTable_PurgeAll.c:
+game/ClRomTable_PurgeAll.cpp:
 	extab       start:0x80005F6C end:0x80005F74
 	extabindex  start:0x8001FC10 end:0x8001FC1C
 	.text       start:0x8003AC84 end:0x8003AD4C
@@ -1918,7 +1918,7 @@ game/MiniGame.c:
 	.sdata      start:0x806CF460 end:0x806CF470
 	.sdata2     start:0x806D6E18 end:0x806D6E50
 
-game/ZoneList.c:
+game/ZoneList.cpp:
 	extab       start:0x8000BD9C end:0x8000BE44
 	extabindex  start:0x800247AC end:0x8002483C
 	.text       start:0x8012347C end:0x80123F34
@@ -2123,7 +2123,7 @@ game/GetTextureByIdAndLang.c:
 	extabindex  start:0x80024D94 end:0x80024DA0
 	.text       start:0x8013C2D4 end:0x8013C334
 
-game/RenderTargetSingleton.c:
+game/RenderTargetSingleton.cpp:
 	extab       start:0x8000D3D8 end:0x8000D400
 	extabindex  start:0x80024DA0 end:0x80024DC4
 	.text       start:0x8013C334 end:0x8013C4A4
@@ -2131,7 +2131,7 @@ game/RenderTargetSingleton.c:
 	.sdata      start:0x806CF648 end:0x806CF650
 	.sbss       start:0x806D1558 end:0x806D1560
 
-game/KartPreview.c:
+game/KartPreview.cpp:
 	extab       start:0x8000D400 end:0x8000D630
 	extabindex  start:0x80024DC4 end:0x80024F38
 	.text       start:0x8013C4A4 end:0x8013DD38
@@ -2708,7 +2708,7 @@ game/nokonoko/BBox_HideAll.c:
 	extabindex  start:0x80026DD4 end:0x80026DEC
 	.text       start:0x801891C4 end:0x80189808
 
-game/bbox/BBox.c:
+game/bbox/BBox.cpp:
 	extab       start:0x80011DBC end:0x80011E04
 	extabindex  start:0x80026DEC end:0x80026E40
 	.text       start:0x80189808 end:0x8018A32C
