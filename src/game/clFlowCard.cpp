@@ -108,9 +108,6 @@ void DebugPrintf(const char *fmt, ...);
 void SpriteHandle_DrawAllLayersThunk2(void);
 void TexMgr_SetTextureW(void *t, const char *s, ...);
 const char *GetTextureByIdAndLang(int id, int lang);
-
-void ChoicePanel_Update(ChoicePanel *p, int dir, bool press);
-
 void clFlowKart_SetupTextLayout(FlowPanel *w, int kind);
 
 
@@ -243,20 +240,14 @@ struct CardEntry {
 };
 
 extern "C" {
-void CardEntry_Update(CardEntry *self);
 }
 
-extern "C" void CardEntry_Update(CardEntry *self);
 
-extern "C" void CardEntry_TickEject(CardEntry *self);
 
 extern "C" void CardEntry_Finish(CardEntry *self);
 
-extern "C" void CardEntry_TickAccepted(CardEntry *self);
 
-extern "C" void CardEntry_TickChoice(CardEntry *self);
 
-extern "C" void CardEntry_TickPanelOpen(CardEntry *self);
 
 /* 0x24: "buy a new card" step (main flow +0x20). */
 struct CardBuy {
@@ -294,9 +285,7 @@ int card_rw_get_substate(void);
 unsigned char card_rw_state_machine(void);
 }
 
-extern "C" void CardBuy_Update(CardBuy *self);
 
-extern "C" void CardBuy_TickEject(CardBuy *self);
 
 extern "C" void CardBuy_Finish(CardBuy *self);
 
@@ -325,11 +314,8 @@ static inline bool CardBuy_RWError(CardBuy *self) {
     return false;
 }
 
-extern "C" void CardBuy_TickRewrite(CardBuy *self);
 
-extern "C" void CardBuy_TickCreate(CardBuy *self);
 
-extern "C" void CardBuy_TickChoice(CardBuy *self);
 
 /* 0x20: "insert coins" step (main flow +0x10). */
 struct CoinWait {
@@ -357,19 +343,13 @@ void *GetInputManager(void);
 void *InputMgr_GetPlayer(void *mgr, int idx);
 }
 
-extern "C" void CoinWait_TickFinish(CoinWait *self);
 
-extern "C" void CoinWait_Update(CoinWait *self);
 
 extern "C" void CoinWait_Finish(CoinWait *self);
 
-extern "C" void CoinWait_TickCardSave(CoinWait *self);
 
-extern "C" void CoinWait_TickChoice(CoinWait *self);
 
-extern "C" void CoinWait_TickPanelOpen(CoinWait *self);
 
-extern "C" void CoinWait_ShowReceiptTest(CoinWait *self);
 
 /* 0x30: card check / cleaning / read step (main flow +0x0C). */
 struct CardRead {
@@ -421,23 +401,16 @@ void *Sci2Card_Singleton_Get(void);
 unsigned char Sci2Card_IsStatus1OneTwoThree(void *c);
 }
 
-extern "C" void CardRead_Update(CardRead *self);
 
-extern "C" void CardRead_TickRetryOut(CardRead *self);
 
 extern "C" void CardRead_Finish(CardRead *self);
 
-extern "C" void CardRead_TickEject(CardRead *self);
 
 extern "C" unsigned char CardRead_ConsumeRetry(CardRead *self);
 
-extern "C" void CardRead_TickCleanThenPing(CardRead *self);
 
-extern "C" void CardRead_TickPing(CardRead *self);
 
-extern "C" void CardRead_TickRead(CardRead *self);
 
-extern "C" void CardRead_TickCleaning(CardRead *self);
 
 extern "C" {
 extern const float lbl_806D9A48;
