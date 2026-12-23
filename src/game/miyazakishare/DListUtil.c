@@ -638,7 +638,6 @@ typedef struct FlagObj {
 #pragma cplusplus reset
 C_REGION_BEGIN
 
-void DebugDraw_ScreenFill(void *scene, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char additive, float depth);
 
 void DebugDraw_Quad(Vec3f *p0, Vec3f *p1, Vec3f *p2, Vec3f *p3, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char zalways);
 
@@ -646,23 +645,16 @@ void DebugDraw_Line(Vec3f *p0, Vec3f *p1, unsigned char r, unsigned char g, unsi
 
 void DebugDraw_Point(Vec3f *p0, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char zalways);
 
-void Curve_QuadBezier(const Vec3f *p0, const Vec3f *p1, const Vec3f *p2, Vec3f *out, float t);
 
-void Curve_SinArcPoint(const Vec3f *a, const Vec3f *b, const Vec3f *c, Vec3f *out, float t);
 
 C_REGION_END
 #pragma cplusplus on
 extern "C" void MObj_SetRenderModeFlags(FlagObj *obj, unsigned int flags);
 
-extern "C" int MObjDefaultClass_Override(void);
 
-extern "C" void MObjDefaultClass_Restore(void);
 
-extern "C" void SetMObjFlag(HSD_MObj *mobj, int v);
 
-extern "C" void SetJObjDObjsFlag(HSD_JObj *jobj, int v);
 
-extern "C" void JObjTree_SetAdjustColorAlpha(HSD_JObj *jobj, int v);
 
 extern "C" void AdjustColorMObj_InitClass(void);
 
@@ -676,7 +668,6 @@ extern "C" void PSMTXTrans(float m[3][4], float x, float y, float z);
 extern "C" void PSMTXConcat(float a[3][4], float b[3][4], float ab[3][4]);
 extern "C" HSD_TObj *HSD_MObjGetTObj(void *mobj);
 extern "C" HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
-extern "C" void TObjTranslate(HSD_TObj *tobj, float x, float y);
 extern "C" void DObjsTranslate(HSD_DObj *dobj, float x, float y);
 #pragma cplusplus reset
 C_REGION_BEGIN
@@ -879,13 +870,10 @@ extern void DebugPrintf(const char *, ...);
 
 C_REGION_END
 #pragma cplusplus on
-extern "C" void JObjTranslateDObjs(HSD_JObj *jobj, float x, float y);
 
-extern "C" void JObjTree_TranslateTObjs(HSD_JObj *jobj, float x, float y);
 
 extern "C" void DObjsTranslate(HSD_DObj *dobj, float x, float y);
 
-extern "C" void TObjTranslate(HSD_TObj *tobj, float x, float y);
 #pragma cplusplus reset
 C_REGION_BEGIN
 
@@ -914,13 +902,9 @@ int DList_GetWorldFaces(HSD_JObj *jobj, DListPObj *pobj, DListFace *faces, int c
 int DList_GetWorldQuad(HSD_JObj *jobj, DListPObj *pobj, DListVec *a, DListVec *b, DListVec *c, DListVec *d);
 
 
-float LookupCos(float a);
 
-float LookupSin(float a);
 
-float LUT_CosineDeg(float x);
 
-float LUT_Sin12Bit(float angle);
 
 /* LUT_Sin12Bit
  *
@@ -1745,7 +1729,6 @@ void *hsdAllocMemPiece(unsigned int size);
 void *memcpy(void *dst, const void *src, unsigned long n);
 }
 extern "C" void MObj_SetBuffer(HSD_MObj *mobj, void *src);
-extern "C" void JObjTree_SetMObjBuffers(HSD_JObj *jobj, void *src);
 extern "C" void JObj_SetMObjBuffers(HSD_JObj *jobj, void *src);
 static inline void *GetSrc(int mode) {
     switch (mode) {
