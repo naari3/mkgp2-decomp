@@ -7,7 +7,7 @@
 #undef HSD_ASSERTMSG
 #define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
 #undef __FILE__
-#define __FILE__ lbl_806D0F38
+#define __FILE__ "texp.c"
 #undef HSD_TExpGetType
 #undef HSD_TExpRef
 #undef HSD_TExpUnref
@@ -29,11 +29,6 @@ char texp_data_804FD9B0[0x138] = "HSD_TExpGetType(texp) == HSD_TE_TEV\0"
     "\0"
     "\0"
     "swap == HSD_TE_UNDEF || tev->ras_swap == swap";
-char lbl_806D0F38[0x8] = "texp.c";
-char lbl_806D0F40[0x8] = "texp";
-char lbl_806D0F48[0x4] = "0";
-char lbl_806D0F4C[0x8] = "desc";
-char lbl_806D0F54[0x8] = "tevdesc";
 
 /* ---- texp.c ---- */
 #undef HSD_ASSERT
@@ -41,7 +36,7 @@ char lbl_806D0F54[0x8] = "tevdesc";
 #undef HSD_ASSERTMSG
 #define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
 #undef __FILE__
-#define __FILE__ lbl_806D0F38
+#define __FILE__ "texp.c"
 #undef HSD_TExpGetType
 #undef HSD_TExpRef
 #undef HSD_TExpUnref
@@ -67,6 +62,20 @@ HSD_TExpType HSD_TExpGetType(HSD_TExp* texp)
         return HSD_TE_RAS;
     }
     return texp->type;
+}
+
+static HSD_TExp* TevAlloc(void)
+{
+    HSD_TExp* texp = hsdAllocMemPiece(sizeof(HSD_TETev));
+    HSD_ASSERT(0x3F, texp);
+    return texp;
+}
+
+static HSD_TExp* CnstAlloc(void)
+{
+    HSD_TExp* texp = hsdAllocMemPiece(sizeof(HSD_TECnst));
+    HSD_ASSERT(0x47, texp);
+    return texp;
 }
 
 void HSD_TExpRef(HSD_TExp* texp, u8 sel)
@@ -124,7 +133,7 @@ void HSD_TExpUnref(HSD_TExp* texp, u8 sel)
 #undef HSD_ASSERTMSG
 #define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
 #undef __FILE__
-#define __FILE__ lbl_806D0F38
+#define __FILE__ "texp.c"
 #undef HSD_TExpGetType
 #undef HSD_TExpRef
 #undef HSD_TExpUnref
@@ -149,12 +158,10 @@ void HSD_TExpUnref(HSD_TExp* texp, u8 sel)
 #define HSD_TExpFree HSD_TExpFree__texp
 #endif
 #undef __FILE__
-#define __FILE__ lbl_806D0F38
-extern char lbl_806D0F38[];
-extern char lbl_806D0F48[];
+#define __FILE__ "texp.c"
 #undef HSD_TExpUnref
 #undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? (void)0 : __assert(lbl_806D0F38, line, lbl_806D0F48))
+#define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
 
 static inline void HSD_TExpFree(HSD_TExp* texp)
 {
@@ -251,7 +258,7 @@ HSD_TExp* HSD_TExpFreeList(HSD_TExp* texp_list, HSD_TExpType type, s32 all)
 #undef HSD_ASSERTMSG
 #define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
 #undef __FILE__
-#define __FILE__ lbl_806D0F38
+#define __FILE__ "texp.c"
 #undef HSD_TExpGetType
 #undef HSD_TExpRef
 #undef HSD_TExpUnref
@@ -269,27 +276,11 @@ HSD_TExp* HSD_TExpFreeList(HSD_TExp* texp_list, HSD_TExpType type, s32 all)
 #include "tobj.h"
 
 #include "texp_inline.h"
-extern char lbl_806D0F38[];
-extern char lbl_806D0F40[];
 extern char lbl_804FD988[];
 extern char lbl_804FD994[];
 extern char texp_data_804FD9B0[];
 #undef __FILE__
-#define __FILE__ lbl_806D0F38
-
-static HSD_TExp* TevAlloc(void)
-{
-    HSD_TExp* texp = hsdAllocMemPiece(sizeof(HSD_TETev));
-    HSD_ASSERTMSG(0x3F, texp, lbl_806D0F40);
-    return texp;
-}
-
-static HSD_TExp* CnstAlloc(void)
-{
-    HSD_TExp* texp = hsdAllocMemPiece(sizeof(HSD_TECnst));
-    HSD_ASSERTMSG(0x47, texp, lbl_806D0F40);
-    return texp;
-}
+#define __FILE__ "texp.c"
 
 HSD_TExp* HSD_TExpTev(HSD_TExp** texp_list)
 {
@@ -354,7 +345,7 @@ HSD_TExp* HSD_TExpCnst(void* val, HSD_TEInput comp, HSD_TEType type,
 void HSD_TExpColorOp(HSD_TExp* texp, GXTevOp op, GXTevBias bias,
                      GXTevScale scale, u8 clamp)
 {
-    HSD_ASSERTMSG(0x19A, texp, lbl_806D0F40);
+    HSD_ASSERT(0x19A, texp);
     HSD_ASSERTMSG(0x19B, HSD_TExpGetType(texp) == HSD_TE_TEV, texp_data_804FD9B0);
 
     texp->tev.c_op = op;
@@ -371,7 +362,7 @@ void HSD_TExpColorOp(HSD_TExp* texp, GXTevOp op, GXTevBias bias,
 void HSD_TExpAlphaOp(HSD_TExp* texp, GXTevOp op, GXTevBias bias,
                      GXTevScale scale, u8 clamp)
 {
-    HSD_ASSERTMSG(0x1B4, texp, lbl_806D0F40);
+    HSD_ASSERT(0x1B4, texp);
     HSD_ASSERTMSG(0x1B5, HSD_TExpGetType(texp) == HSD_TE_TEV, texp_data_804FD9B0);
 
     texp->tev.a_op = op;
@@ -391,7 +382,7 @@ void HSD_TExpAlphaOp(HSD_TExp* texp, GXTevOp op, GXTevBias bias,
 #undef HSD_ASSERTMSG
 #define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
 #undef __FILE__
-#define __FILE__ lbl_806D0F38
+#define __FILE__ "texp.c"
 #undef HSD_TExpGetType
 #undef HSD_TExpRef
 #undef HSD_TExpUnref
@@ -411,11 +402,9 @@ void HSD_TExpAlphaOp(HSD_TExp* texp, GXTevOp op, GXTevBias bias,
 #include "texp_inline.h"
 /* The original texp TU shares one assertion-string pool. */
 extern char lbl_804FD988[];
-extern char lbl_806D0F38[];
-extern char lbl_806D0F48[];
 #undef HSD_TExpUnref
 #undef __FILE__
-#define __FILE__ lbl_806D0F38
+#define __FILE__ "texp.c"
 
 void HSD_TExpColorInSub(HSD_TETev* tev, HSD_TEInput sel, HSD_TExp* exp,
                                s32 idx)
@@ -473,7 +462,7 @@ void HSD_TExpColorInSub(HSD_TETev* tev, HSD_TEInput sel, HSD_TExp* exp,
             ksel = GX_TEV_KCSEL_7_8;
             break;
         default:
-            HSD_ASSERTMSG(0x1F4, 0, lbl_806D0F48);
+            HSD_ASSERT(0x1F4, 0);
             break;
         }
 
@@ -556,7 +545,7 @@ void HSD_TExpColorInSub(HSD_TETev* tev, HSD_TEInput sel, HSD_TExp* exp,
                 tev->c_in[idx].arg = GX_CC_TEXA;
                 break;
             default:
-                HSD_ASSERTMSG(0x22F, 0, lbl_806D0F48);
+                HSD_ASSERT(0x22F, 0);
                 break;
             }
             if (tev->tex_swap == HSD_TE_UNDEF) {
@@ -588,7 +577,7 @@ void HSD_TExpColorInSub(HSD_TETev* tev, HSD_TEInput sel, HSD_TExp* exp,
                 tev->c_in[idx].arg = GX_CC_RASA;
                 break;
             default:
-                HSD_ASSERTMSG(0x25F, 0, lbl_806D0F48);
+                HSD_ASSERT(0x25F, 0);
                 break;
             }
             if (tev->ras_swap == HSD_TE_UNDEF) {
@@ -598,7 +587,7 @@ void HSD_TExpColorInSub(HSD_TETev* tev, HSD_TEInput sel, HSD_TExp* exp,
             }
         } break;
         default:
-            HSD_ASSERTMSG(0x276, 0, lbl_806D0F48);
+            HSD_ASSERT(0x276, 0);
             break;
         }
     }
@@ -612,7 +601,7 @@ void HSD_TExpColorInSub(HSD_TETev* tev, HSD_TEInput sel, HSD_TExp* exp,
 #undef HSD_ASSERTMSG
 #define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
 #undef __FILE__
-#define __FILE__ lbl_806D0F38
+#define __FILE__ "texp.c"
 #undef HSD_TExpGetType
 #undef HSD_TExpRef
 #undef HSD_TExpUnref
@@ -636,7 +625,7 @@ char lbl_804FDB04[0x84] = "tev->kasel == ksel\0"
 #undef HSD_ASSERTMSG
 #define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
 #undef __FILE__
-#define __FILE__ lbl_806D0F38
+#define __FILE__ "texp.c"
 #undef HSD_TExpGetType
 #undef HSD_TExpRef
 #undef HSD_TExpUnref
@@ -654,13 +643,11 @@ char lbl_804FDB04[0x84] = "tev->kasel == ksel\0"
 #include "tobj.h"
 
 #include "texp_inline.h"
-extern char lbl_806D0F38[];
-extern char lbl_806D0F40[];
 extern char lbl_804FD988[];
 extern char lbl_804FD994[];
 extern char texp_data_804FD9B0[];
 #undef __FILE__
-#define __FILE__ lbl_806D0F38
+#define __FILE__ "texp.c"
 
 extern void HSD_TExpColorInSub(HSD_TETev*, HSD_TEInput, HSD_TExp*, s32);
 
@@ -670,7 +657,7 @@ void HSD_TExpColorIn(HSD_TExp* texp, HSD_TEInput sel_a, HSD_TExp* exp_a,
 {
     HSD_TETev* tev;
 
-    HSD_ASSERTMSG(0x2B5, texp, lbl_806D0F40);
+    HSD_ASSERT(0x2B5, texp);
     HSD_ASSERTMSG(0x2B6, HSD_TExpGetType(texp) == HSD_TE_TEV, texp_data_804FD9B0);
 
     tev = &texp->tev;
@@ -686,7 +673,7 @@ void HSD_TExpColorIn(HSD_TExp* texp, HSD_TEInput sel_a, HSD_TExp* exp_a,
 #undef HSD_ASSERTMSG
 #define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
 #undef __FILE__
-#define __FILE__ lbl_806D0F38
+#define __FILE__ "texp.c"
 #undef HSD_TExpGetType
 #undef HSD_TExpRef
 #undef HSD_TExpUnref
@@ -706,11 +693,9 @@ void HSD_TExpColorIn(HSD_TExp* texp, HSD_TEInput sel_a, HSD_TExp* exp_a,
 #include "texp_inline.h"
 /* The original texp TU shares one assertion-string pool. */
 extern char lbl_804FD988[];
-extern char lbl_806D0F38[];
-extern char lbl_806D0F48[];
 #undef HSD_TExpUnref
 #undef __FILE__
-#define __FILE__ lbl_806D0F38
+#define __FILE__ "texp.c"
 
 void HSD_TExpAlphaInSub(HSD_TETev* tev, HSD_TEInput sel, HSD_TExp* exp,
                                s32 idx)
@@ -805,7 +790,7 @@ void HSD_TExpAlphaInSub(HSD_TETev* tev, HSD_TEInput sel, HSD_TExp* exp,
             tev->a_in[idx].arg = GX_CA_RASA;
             break;
         default:
-            HSD_ASSERTMSG(0x318, 0, lbl_806D0F48);
+            HSD_ASSERT(0x318, 0);
             break;
         }
     }
@@ -819,7 +804,7 @@ void HSD_TExpAlphaInSub(HSD_TETev* tev, HSD_TEInput sel, HSD_TExp* exp,
 #undef HSD_ASSERTMSG
 #define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
 #undef __FILE__
-#define __FILE__ lbl_806D0F38
+#define __FILE__ "texp.c"
 #undef HSD_TExpGetType
 #undef HSD_TExpRef
 #undef HSD_TExpUnref
@@ -837,13 +822,11 @@ void HSD_TExpAlphaInSub(HSD_TETev* tev, HSD_TEInput sel, HSD_TExp* exp,
 #include "tobj.h"
 
 #include "texp_inline.h"
-extern char lbl_806D0F38[];
-extern char lbl_806D0F40[];
 extern char lbl_804FD988[];
 extern char lbl_804FD994[];
 extern char texp_data_804FD9B0[];
 #undef __FILE__
-#define __FILE__ lbl_806D0F38
+#define __FILE__ "texp.c"
 
 extern void HSD_TExpAlphaInSub(HSD_TETev*, HSD_TEInput, HSD_TExp*, s32);
 
@@ -853,7 +836,7 @@ void HSD_TExpAlphaIn(HSD_TExp* texp, HSD_TEInput sel_a, HSD_TExp* exp_a,
 {
     HSD_TETev* tev;
 
-    HSD_ASSERTMSG(0x337, texp, lbl_806D0F40);
+    HSD_ASSERT(0x337, texp);
     HSD_ASSERTMSG(0x338, HSD_TExpGetType(texp) == HSD_TE_TEV, texp_data_804FD9B0);
 
     tev = &texp->tev;
@@ -865,7 +848,7 @@ void HSD_TExpAlphaIn(HSD_TExp* texp, HSD_TEInput sel_a, HSD_TExp* exp_a,
 
 void HSD_TExpOrder(HSD_TExp* texp, HSD_TObj* tex, GXChannelID chan)
 {
-    HSD_ASSERTMSG(0x347, texp, lbl_806D0F40);
+    HSD_ASSERT(0x347, texp);
     HSD_ASSERTMSG(0x348, HSD_TExpGetType(texp) == HSD_TE_TEV, texp_data_804FD9B0);
 
     texp->tev.tex = tex;
@@ -882,7 +865,7 @@ void HSD_TExpOrder(HSD_TExp* texp, HSD_TObj* tex, GXChannelID chan)
 #undef HSD_ASSERTMSG
 #define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
 #undef __FILE__
-#define __FILE__ lbl_806D0F38
+#define __FILE__ "texp.c"
 #undef HSD_TExpGetType
 #undef HSD_TExpRef
 #undef HSD_TExpUnref
@@ -1081,7 +1064,7 @@ int AssignAlphaKonst(HSD_TETev* tev, int idx, HSD_TExpRes* res)
 #undef HSD_ASSERTMSG
 #define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
 #undef __FILE__
-#define __FILE__ lbl_806D0F38
+#define __FILE__ "texp.c"
 #undef HSD_TExpGetType
 #undef HSD_TExpRef
 #undef HSD_TExpUnref
@@ -1100,10 +1083,7 @@ int AssignAlphaKonst(HSD_TETev* tev, int idx, HSD_TExpRes* res)
 
 #include "texp_inline.h"
 #undef __FILE__
-#define __FILE__ lbl_806D0F38
-extern char lbl_806D0F38[];
-extern char lbl_806D0F40[];
-extern char lbl_806D0F4C[];
+#define __FILE__ "texp.c"
 extern char texp_data_804FDC64[];
 extern int AssignColorReg(HSD_TETev*, int, HSD_TExpRes*);
 extern int AssignColorKonst(HSD_TETev*, int, HSD_TExpRes*);
@@ -1244,7 +1224,7 @@ int TExpAssignReg(HSD_TExp* texp, HSD_TExpRes* res)
 #undef HSD_ASSERTMSG
 #define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
 #undef __FILE__
-#define __FILE__ lbl_806D0F38
+#define __FILE__ "texp.c"
 #undef HSD_TExpGetType
 #undef HSD_TExpRef
 #undef HSD_TExpUnref
@@ -1263,8 +1243,7 @@ int TExpAssignReg(HSD_TExp* texp, HSD_TExpRes* res)
 
 #include "texp_inline.h"
 #undef __FILE__
-#define __FILE__ lbl_806D0F38
-extern char lbl_806D0F38[];
+#define __FILE__ "texp.c"
 extern int AssignColorReg(HSD_TETev*, int, HSD_TExpRes*);
 extern int AssignColorKonst(HSD_TETev*, int, HSD_TExpRes*);
 extern int AssignAlphaKonst(HSD_TETev*, int, HSD_TExpRes*);
@@ -1290,8 +1269,8 @@ void TExp2TevDesc(HSD_TExp* texp, HSD_TExpTevDesc* desc,
 
     HSD_TETev* tev;
 
-    HSD_ASSERTMSG(0x509, texp, lbl_806D0F40);
-    HSD_ASSERTMSG(0x50A, desc, lbl_806D0F4C);
+    HSD_ASSERT(0x509, texp);
+    HSD_ASSERT(0x50A, desc);
     HSD_ASSERTMSG(0x50B, HSD_TExpGetType(texp) == HSD_TE_TEV, texp_data_804FD9B0);
 
     tev = &texp->tev;
@@ -1536,3 +1515,117 @@ void HSD_TExpSetReg(HSD_TExp* texp)
 }
 #pragma pop
 #undef clist
+
+/* ---- HSD_TExpSetupTev .. HSD_TExpFreeTevDesc (was texp_compile.c) ---- */
+#undef HSD_ASSERT
+#define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
+#undef HSD_ASSERTMSG
+#define HSD_ASSERTMSG(line, cond, msg) ((cond) ? ((void) 0) : __assert(__FILE__, line, msg))
+#undef __FILE__
+#define __FILE__ "texp.c"
+extern char lbl_804FD988[];
+extern char texp_data_804FDC64[];
+
+static inline HSD_TExpType TExpGetType(HSD_TExp* texp)
+{
+    if (texp == NULL) {
+        return HSD_TE_ZERO;
+    }
+    if (texp == HSD_TEXP_TEX) {
+        return HSD_TE_TEX;
+    }
+    if (texp == HSD_TEXP_RAS) {
+        return HSD_TE_RAS;
+    }
+    return texp->type;
+}
+
+static inline void TExpRef(HSD_TExp* texp, u8 sel)
+{
+    HSD_TExpType type = TExpGetType(texp);
+    switch (type) {
+    case HSD_TE_TEV:
+        if (sel == true) {
+            texp->tev.c_ref += 1;
+            return;
+        } else {
+            texp->tev.a_ref += 1;
+            return;
+        }
+        break;
+    case HSD_TE_CNST:
+        texp->cnst.ref += 1;
+        break;
+    default:
+        break;
+    }
+}
+
+void HSD_TExpSetupTev(HSD_TExpTevDesc* tevdesc, HSD_TExp* texp)
+{
+    HSD_TExpSetReg(texp);
+    for (; tevdesc != NULL; tevdesc = (HSD_TExpTevDesc*) tevdesc->desc.next) {
+        if (tevdesc->tobj != NULL) {
+            tevdesc->desc.map = tevdesc->tobj->id;
+            tevdesc->desc.coord = tevdesc->tobj->coord;
+        }
+        HSD_StateAssignTev();
+        HSD_SetupTevStage(&tevdesc->desc);
+    }
+}
+
+int HSD_TExpCompile(HSD_TExp* texp, HSD_TExpTevDesc** tevdesc,
+                    HSD_TExp** texp_list)
+{
+    int num, i, val;
+    HSD_TExpRes res;
+    HSD_TExp* order[32];
+    HSD_TExpDag list[32];
+    int init_cprev = 1;
+    int init_aprev = 1;
+
+    HSD_ASSERT(0x650, tevdesc);
+    HSD_ASSERTMSG(0x651, texp_list, lbl_804FD988);
+
+    memset(&res, 0, sizeof(HSD_TExpRes));
+
+    TExpRef(texp, HSD_TE_RGB);
+    TExpRef(texp, HSD_TE_A);
+    HSD_TExpSimplify(texp);
+
+    num = HSD_TExpMakeDag(texp, list);
+    HSD_TExpSchedule(num, list, order, &res);
+    for (i = 0; i < num; ++i) {
+        val = TExpAssignReg(order[i], &res);
+        HSD_ASSERTMSG(0x671, val >= 0, texp_data_804FDC64);
+    }
+
+    for (i = num - 1; i >= 0; --i) {
+        HSD_TExpSimplify2(order[i]);
+    }
+
+    num = HSD_TExpMakeDag(texp, list);
+    HSD_TExpSchedule(num, list, order, &res);
+    *tevdesc = NULL;
+    for (i = 0; i < num; ++i) {
+        HSD_TExpTevDesc* tdesc = hsdAllocMemPiece(sizeof(HSD_TExpTevDesc));
+        tdesc->desc.stage = HSD_Index2TevStage(i);
+        TExp2TevDesc(order[(num - i) - 1], tdesc, &init_cprev, &init_aprev);
+        tdesc->desc.next = &(*tevdesc)->desc;
+        *tevdesc = tdesc;
+    }
+
+    *texp_list = HSD_TExpFreeList(*texp_list, HSD_TE_TEV, 1);
+    *texp_list = HSD_TExpFreeList(*texp_list, HSD_TE_CNST, 0);
+    return num;
+}
+
+void HSD_TExpFreeTevDesc(HSD_TExpTevDesc* tdesc)
+{
+    HSD_TExpTevDesc* next = tdesc;
+    while (next != NULL) {
+        HSD_TExpTevDesc* temp = (HSD_TExpTevDesc*) next->desc.next;
+        hsdFreeMemPiece(next, sizeof(HSD_TExpTevDesc));
+        next = temp;
+    }
+}
