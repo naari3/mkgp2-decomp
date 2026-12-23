@@ -98,7 +98,53 @@ static inline void ApplyFlowInput(clFlowKart* self, InputState* state) { self->s
 struct FKParams { int v[5]; };
 
 extern "C" {
-signed char g_kartSelectStatTable[3][13][3] = { 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x02, 0x04, 0x04, 0x05, 0x02, 0x02, 0x02, 0x04, 0x04, 0x04, 0x02, 0x03, 0x02, 0x04, 0x04, 0x05, 0x02, 0x02, 0x03, 0x03, 0x03, 0x04, 0x02, 0x03, 0x05, 0x02, 0x02, 0x03, 0x03, 0x03, 0x04, 0x02, 0x03, 0x02, 0x03, 0x04, 0x02, 0x03, 0x04, 0x01, 0x04, 0x05, 0x04, 0x02, 0x03, 0x01, 0x04, 0x05, 0x03, 0x02, 0x04, 0x01, 0x04, 0x05, 0x04, 0x02, 0x03, 0x02, 0x03, 0x04, 0x03, 0x02, 0x04, 0x04, 0x02, 0x03, 0x02, 0x03, 0x04, 0x03, 0x02, 0x04, 0x03, 0x03, 0x04, 0x03, 0x03, 0x04, 0x02, 0x04, 0x05, 0x05, 0x02, 0x03, 0x02, 0x04, 0x05, 0x04, 0x02, 0x04, 0x02, 0x04, 0x05, 0x05, 0x02, 0x03, 0x03, 0x03, 0x04, 0x04, 0x02, 0x04, 0x05, 0x02, 0x03, 0x03, 0x03, 0x04, 0x04, 0x02, 0x04 };
+signed char g_kartSelectStatTable[3][13][3] = {
+    { /* level 0 */
+        { 3, 3, 3 }, /* CHARA_MARIO */
+        { 3, 3, 3 }, /* CHARA_LUIGI */
+        { 2, 4, 4 }, /* CHARA_WARIO */
+        { 5, 2, 2 }, /* CHARA_PEACH */
+        { 2, 4, 4 }, /* CHARA_BOWSER */
+        { 4, 2, 3 }, /* CHARA_TOAD */
+        { 2, 4, 4 }, /* CHARA_DK */
+        { 5, 2, 2 }, /* CHARA_YOSHI */
+        { 3, 3, 3 }, /* CHARA_PACMAN */
+        { 4, 2, 3 }, /* CHARA_MSPACMAN */
+        { 5, 2, 2 }, /* CHARA_BLINKY */
+        { 3, 3, 3 }, /* CHARA_WALUIGI */
+        { 4, 2, 3 } /* CHARA_MAMETCH */
+    },
+    { /* level 1 */
+        { 2, 3, 4 }, /* CHARA_MARIO */
+        { 2, 3, 4 }, /* CHARA_LUIGI */
+        { 1, 4, 5 }, /* CHARA_WARIO */
+        { 4, 2, 3 }, /* CHARA_PEACH */
+        { 1, 4, 5 }, /* CHARA_BOWSER */
+        { 3, 2, 4 }, /* CHARA_TOAD */
+        { 1, 4, 5 }, /* CHARA_DK */
+        { 4, 2, 3 }, /* CHARA_YOSHI */
+        { 2, 3, 4 }, /* CHARA_PACMAN */
+        { 3, 2, 4 }, /* CHARA_MSPACMAN */
+        { 4, 2, 3 }, /* CHARA_BLINKY */
+        { 2, 3, 4 }, /* CHARA_WALUIGI */
+        { 3, 2, 4 } /* CHARA_MAMETCH */
+    },
+    { /* level 2 */
+        { 3, 3, 4 }, /* CHARA_MARIO */
+        { 3, 3, 4 }, /* CHARA_LUIGI */
+        { 2, 4, 5 }, /* CHARA_WARIO */
+        { 5, 2, 3 }, /* CHARA_PEACH */
+        { 2, 4, 5 }, /* CHARA_BOWSER */
+        { 4, 2, 4 }, /* CHARA_TOAD */
+        { 2, 4, 5 }, /* CHARA_DK */
+        { 5, 2, 3 }, /* CHARA_YOSHI */
+        { 3, 3, 4 }, /* CHARA_PACMAN */
+        { 4, 2, 4 }, /* CHARA_MSPACMAN */
+        { 5, 2, 3 }, /* CHARA_BLINKY */
+        { 3, 3, 4 }, /* CHARA_WALUIGI */
+        { 4, 2, 4 } /* CHARA_MAMETCH */
+    }
+};
 short g_kartSelectCharaSprites[14] = {
     5759, 5760, 5769, 5763, 5771, 5768, 5770, 5764, 5761, 5766, 5765, 5762,
     5767, 0

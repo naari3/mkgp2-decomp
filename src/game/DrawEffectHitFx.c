@@ -122,7 +122,7 @@ void Effect_Cluster16_Update(DrawEffect *effect) {
                 }
                 VfxSlot_SetPositionFromVec_ByValue(&group->children[i]->slot,group->children[i]->pos);
                 if(effect->variant==2 || effect->variant==3)
-                    VfxSlot_SetRotationZ(0.017453288659453392f*Rand_RangeFloat(-180.0f,180.0f), &group->children[i]->slot);
+                    VfxSlot_SetRotationZ(0.017453289f*Rand_RangeFloat(-180.0f,180.0f), &group->children[i]->slot);
                 scale=0.9f*((16.0f-(ordinal-8.0f))/16.0f)+0.1f;
                 if(1.0f<scale) scale=1.0f;
                 switch(effect->variant) {

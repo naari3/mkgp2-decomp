@@ -968,7 +968,7 @@ extern "C" void DriveBehavior_QueueItemReaction(DriveBehavior *self, int wp) {
 }
 
 static inline float DriveWave(float phase) {
-    return sin(3.1415927410125732f * phase);
+    return sin(3.1415927f * phase);
 }
 
 extern "C" void DriveBehavior_HandleWpType(DriveBehavior *self, int waypoint) {
@@ -1014,7 +1014,7 @@ extern "C" void DriveBehavior_HandleWpType(DriveBehavior *self, int waypoint) {
     case 11: {
         float wave;
         float first;
-        self->phase += 0.008333333767950535f;
+        self->phase += 0.008333334f;
         if (self->phase > 1.0f) self->phase -= 1.0f;
         wave = DriveWave(self->phase);
         first = 1.1f * wave + 0.1f;

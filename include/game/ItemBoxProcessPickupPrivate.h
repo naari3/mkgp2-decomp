@@ -7,7 +7,7 @@ extern int g_gameMode, g_itemChoiceMode;
 extern unsigned char g_isCommHost;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern int g_multiItemByCount[39];
+extern int g_multiItemByCount[13][3];
 extern void *CarObject_GetRenderObj(void *);
 extern int KartMovement_GetCurrentItemId(void *);
 extern unsigned char KartMovement_EquipItem(void *, int);

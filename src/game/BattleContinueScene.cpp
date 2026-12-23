@@ -78,14 +78,7 @@ extern const float lbl_806DC080;
 #include "game/CreditMgr.h"
 void SpritePairOwner_dtor(SpritePairOwner *p, int flag);
 void SpritePairOwner_Reset(SpritePairOwner *p);
-void SpritePairOwner_SetFrontPos(SpritePairOwner *p, float a, float b);
-void SpritePairOwner_SetFrontHandlePos(SpritePairOwner *p, float a, float b);
-void SpritePairOwner_SetBackPos(SpritePairOwner *p, float a, float b);
-void SpritePairOwner_SetBackHandlePos(SpritePairOwner *p, float a, float b);
-void SpritePairOwner_Draw(SpritePairOwner *p);
 void SpritePairOwner_Tick(SpritePairOwner *p);
-void SpritePairOwner_FadeIn(SpritePairOwner *p);
-void SpritePairOwner_FadeOut(SpritePairOwner *p);
 #include "game/TimerDisp.h"
 void **PtrVec_At(void *list, int index);
 #include "game/clFloatCntScheduler.h"
@@ -200,10 +193,10 @@ clRsContinueTaskBT::clRsContinueTaskBT(int id)
     CreditMgr_SetActiveSlot(1);
     waiter = new clCSPartsContPlayerBT;
     counter = new CoinCounter(1);
-    SpritePairOwner_SetFrontPos(prompt.p, lbl_806DC078, lbl_806DC07C);
-    SpritePairOwner_SetFrontHandlePos(prompt.p, lbl_806DC054, lbl_806DC050);
-    SpritePairOwner_SetBackPos(prompt.p, lbl_806DC080, lbl_806DC050);
-    SpritePairOwner_SetBackHandlePos(prompt.p, lbl_806DC04C, lbl_806DC050);
+    prompt.p->SetFrontPos(lbl_806DC078, lbl_806DC07C);
+    prompt.p->SetFrontHandlePos(lbl_806DC054, lbl_806DC050);
+    prompt.p->SetBackPos(lbl_806DC080, lbl_806DC050);
+    prompt.p->SetBackHandlePos(lbl_806DC04C, lbl_806DC050);
     SpritePairOwner_Reset(prompt.p);
 }
 
@@ -380,7 +373,7 @@ void clRsContinueTaskBT::Update() {
             coins = CreditMgr_GetCoinCount(0, -1);
             noCredit = IsNoCredit();
             state = 2;
-            SpritePairOwner_FadeIn(prompt.p);
+            prompt.p->FadeIn();
         }
         break;
     case 2:
@@ -443,7 +436,7 @@ void clRsContinueTaskBT::Update() {
         break;
     case 9:
         ChoicePanel_Close(detail);
-        SpritePairOwner_FadeOut(prompt.p);
+        prompt.p->FadeOut();
         ItemMsg_Get()->Reset();
         ItemDisplay_Hide(ItemDisplay_GetOrCreate());
         state = 10;
@@ -477,7 +470,7 @@ void clRsContinueTaskBT::Update() {
 void clRsContinueTaskBT::Draw() {
     waiter->Draw();
     list.p->Draw();
-    SpritePairOwner_Draw(prompt.p);
+    prompt.p->Draw();
     if (detail) {
         ChoicePanel_Draw(detail);
     }

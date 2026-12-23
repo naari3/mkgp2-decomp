@@ -80,7 +80,7 @@ static void BananaTriple_OrbitBack(ItemObject *item, BananaState *state)
     }
     if (item->kind != ITEM_JUMBO_BANANA) Item_DecayVelocityScalar(item, 2.5f);
     else Item_DecayVelocityScalar(item, 8.0f);
-    if (Item_OrbitAnchorKart(item, &state->delta, state->timer, 0.26179933547973633f, 0.26179933547973633f)) {
+    if (Item_OrbitAnchorKart(item, &state->delta, state->timer, 0.26179934f, 0.26179934f)) {
         item->sprite.animated = 0; item->state = ITEM_STATE_DONE; item->step = 0;
     }
 }
@@ -97,7 +97,7 @@ static void BananaTriple_TetherToKart(ItemObject *item, BananaState *state)
         break;
     case ITEM_STEP_RUN: break;
     }
-    if (Item_AdvanceTetherToJoint13(state->lift, 0.08726644515991211f, 0.08726644515991211f, item, &state->height)) {
+    if (Item_AdvanceTetherToJoint13(state->lift, 0.087266445f, 0.087266445f, item, &state->height)) {
         item->sprite.animated = 0; item->state = ITEM_STATE_DONE; item->step = 0;
     }
 }

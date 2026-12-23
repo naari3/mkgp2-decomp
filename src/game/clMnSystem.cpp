@@ -4,6 +4,7 @@
  * clMnSystem is private, so its RTTI is absent from the public base list while
  * MWCC still emits its deleting-destructor adjustment. */
 #include "game/singleton.h"
+#include "game/GameIds.h"
 #include "game/types/clMnSystem.h"
 
 int g_cardMode;
@@ -41,9 +42,9 @@ clMnSystem::clMnSystem() : task(0), state(0) {
             if (GetInput() == 0) {
                 CreateInputState();
             }
-            if (!clStream_IsPlaying(1)) {
-                ClSound_PlayBgmStream(1, 0);
-                clStream_setVolume(1, ClSound_GetBgmVolume());
+            if (!clStream_IsPlaying(BGM_SYS_SLT)) {
+                ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
+                clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
             }
         }
     }
@@ -61,8 +62,8 @@ clMnSystem::~clMnSystem() {
     g_roundItemChoices[2] = items[2];
     SpriteHandle_TeardownHook();
     clRom_DumpListOverlay();
-    if (clStream_IsPlaying(1)) {
-        clStream_stop(1);
+    if (clStream_IsPlaying(BGM_SYS_SLT)) {
+        clStream_stop(BGM_SYS_SLT);
     }
     SpriteHandle_ResetAll();
     PcbLink_Destroy();
@@ -333,8 +334,8 @@ clMnSystem01Single::clMnSystem01Single() : list(new clMnTaskManager), fade(new c
         break;
     }
     TweenI_Set(fade.p, 0xFF, 0, 0xF);
-    ClSound_PlayBgmStream(1, 0);
-    clStream_setVolume(1, ClSound_GetBgmVolume());
+    ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
+    clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
     AddInitialTask(list.p);
     {
         /* Keep the initial dispatch in this constructor: its locals share
@@ -602,8 +603,8 @@ void clMnSystem01Battle::OnTaskDone(int st) {
 void clMnSystem01Battle::Update() {
     if (!bgmStarted) {
         if (SyncSlot_GetRecv()->kind == 1) {
-            ClSound_PlayBgmStream(1, 0);
-            clStream_setVolume(1, ClSound_GetBgmVolume());
+            ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
+            clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
             bgmStarted = true;
         }
     }

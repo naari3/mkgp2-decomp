@@ -26,7 +26,7 @@ static inline void Effect_BuildYawPitchScaleMtx_48_ByValue(unsigned char *e, Vec
 #define Effect_BuildYawPitchScaleMtx_48 Effect_BuildYawPitchScaleMtx_48_ByValue
 #endif
 extern int g_mameDrinkSpriteClass;
-extern float g_mameDrinkHandHeight;
+float g_mameDrinkHandHeight;
 extern float g_mameDrinkHandYaw;
 extern float g_mameDrinkHandScale;
 extern float g_mameDrinkFxHeight;

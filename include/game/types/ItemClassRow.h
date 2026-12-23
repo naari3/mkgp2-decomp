@@ -6,20 +6,12 @@ struct ItemObject;
 /* One row of g_itemClassTable per item id. */
 typedef struct ItemClassRow {
     void (*tick)(struct ItemObject *);
-    unsigned char flag0;
+    unsigned char selectable; /* 1 for items a kart can hold; the debug item
+                                * picker (clEzTop) skips rows with 0 */
     signed char category;  /* -1 for the final item class; read by the voice lines, rank log and homing */
-    union {
-        unsigned char b6;
-        signed char canThrowBackward;
-    };
-    union {
-        unsigned char b7;
-        signed char throwType;
-    };
-    union {
-        signed char b8;
-        signed char equipEffect;
-    };
+    signed char canThrowBackward;
+    signed char throwType;
+    signed char equipEffect;
     unsigned char pad9[3];
     const char *name;
     unsigned char effect;

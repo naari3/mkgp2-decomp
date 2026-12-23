@@ -57,6 +57,17 @@ public:
     HSD_JObj *snowTireFR; /* 0xB8 */
     HSD_JObj *snowTireRL; /* 0xBC */
     HSD_JObj *snowTireRR; /* 0xC0 */
+    int ApplyAndRender();
+    void SetPitch(float value);
+    void SetYaw(float value);
+    void AddSpinBoth(float delta);
+    void AddPitch(float delta);
+    void AddYaw(float delta);
+    void SetVisibleAll4Wheels(int stage);
+    void SetLeftStage(int stage);
+    void SetRightStage(int stage);
+    unsigned char ResolveJoints(int kind, int mode);
+    void ShowGearStageJObjs();
 };
 
 #endif /* GAME_TYPES_KARTTIREFX_H */

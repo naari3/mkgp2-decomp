@@ -61,3 +61,6 @@ src/game/KartItem.c	src/game/KartItem.cpp
   is now the first line of the file, and the `push` / `opt_propagation off` /
   `pop` lines and the fakematch comment around `BootDispatcher()` are gone. No
   other line changed; a port hunk near either spot needs its context adjusted.
+- include/game/BootDispatcher_private.h (12-23, lane 1): BootState's
+  `unk11`, `unk16`, `unk5C` are `pad11`, `pad16`, `pad5C` (padding of
+  amsys.c's AmInfo).

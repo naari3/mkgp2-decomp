@@ -98,7 +98,6 @@ extern void DrawManager_GetOrCreate();
 void *AllocArray(int size);
 extern void ItemObjectManager_Init();
 extern void KartDriver_Init(void *drv, int a, int kart, float (*mtx)[4], int slot, int b, int c);
-extern void KartDriver_New_Empty();
 void MemoryManager_Free(void *p);
 void Object_ReleaseAnimResource(void *o);
 extern void PSMTXIdentity(float (*m)[4]);
@@ -323,7 +322,6 @@ void Spinner_SetAngle(void *d, float rot);
 void ScrollState_SetXY(void *d, float x, float y, float z);
 void G2DSprite_SelectTexture(void *res, void *d, int a);
 void G2DSprite_Init(void *res, void *d);
-extern void TPLHolder_ctor();
 void G2DNodeDesc_ctor(void *d);
 void HSD_JObjClearFlagsAll(void *j, int flags);
 void HSD_JObjDispAll(void *j, int a, int b, int c);
@@ -1868,13 +1866,13 @@ inline void clCSPartsExplain::Update() {
     t = this->t;
     if (t >= 300.0f && t < 600.0f) {
         if (300.0f == t) {
-            HomingMarker_SetTarget(this->marker, this->objs[1]->robj);
-            HomingMarker_Start(this->marker);
+            ((HomingMarker *)this->marker)->SetTarget(this->objs[1]->robj);
+            ((HomingMarker *)this->marker)->Start();
         }
         if (550.0f == this->t) {
-            HomingMarker_Stop(this->marker);
+            ((HomingMarker *)this->marker)->Stop();
         }
-        HomingMarker_Update(this->marker);
+        ((HomingMarker *)this->marker)->Update();
     }
 
     t = this->t;

@@ -323,13 +323,13 @@ void clCSSceneAccoladeTA::Update() {
         if (timer >= lbl_806DB0D0) {
             timer = lbl_806DB074;
             state = 2;
-            SpritePairOwner_FadeIn(prompt.p);
+            prompt.p->FadeIn();
         }
         break;
     case 2:
         DrawResult(lbl_806DB07C);
         if (timer >= lbl_806DB0D4 || pressed) {
-            SpritePairOwner_FadeOut(prompt.p);
+            prompt.p->FadeOut();
             timer = lbl_806DB074;
             if (showBanner == 1) {
                 state = 4;
@@ -599,7 +599,7 @@ void clCSSceneAccoladeTA::Draw() {
             band.SetColor(c2);
             SpriteHandle_DrawOnce(&band, 0);
         }
-        SpritePairOwner_Draw(prompt.p);
+        prompt.p->Draw();
         if (banner != 0) {
             banner->Draw();
         }
@@ -663,8 +663,8 @@ clCSSceneAccoladeTA::clCSSceneAccoladeTA()
     title = dynamic_cast<clCSSceneGetTitle *>(clCSSceneGetTitle_Create());
     showBanner = RoundResult_GetInstance()->firstClear;
     SpritePairOwner_Reset(prompt.p);
-    SpritePairOwner_SetFrontPos(prompt.p, lbl_806DB08C, lbl_806DB090);
-    SpritePairOwner_SetFrontHandlePos(prompt.p, lbl_806DB094, lbl_806DB098);
+    prompt.p->SetFrontPos(lbl_806DB08C, lbl_806DB090);
+    prompt.p->SetFrontHandlePos(lbl_806DB094, lbl_806DB098);
     entry = 0;
     course.p->layer = 0;
     course.p->SetPos(lbl_806DB09C, lbl_806DB0A0);

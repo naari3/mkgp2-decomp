@@ -235,4 +235,32 @@ enum ItemId {
     ITEM_NO_EQUIP = 0x9F
 };
 
+/* BGM stream ids (ClSound_PlayBgmStream, clStream_*), named after the
+ * stream files in kBgmDspFilenameTable (clsound/ClSound.c), one L/R pair per
+ * id. STG1-STG8 are the stages' music; each has a second file whose name
+ * ends in "s" (the _S ids). */
+enum BgmId {
+    BGM_DEMO = 0, /* bgm01_demo */
+    BGM_SYS_SLT = 1, /* bgm03_sysSlt */
+    BGM_SYS_END = 2, /* bgm07_sysend */
+    BGM_CHA_SYS = 3, /* bgm08_chasys */
+    BGM_CHA_GAM = 4, /* bgm09_chagam */
+    BGM_STG1 = 5, /* bgm11_stg1_1 */
+    BGM_STG1_S = 6, /* bgm11_stg1_1s */
+    BGM_STG2 = 7, /* bgm13_stg2_1 */
+    BGM_STG2_S = 8, /* bgm13_stg2_1s */
+    BGM_STG3 = 9, /* bgm15_stg3_1 */
+    BGM_STG3_S = 10, /* bgm15_stg3_1s */
+    BGM_STG4 = 11, /* bgm17_stg4_1 */
+    BGM_STG4_S = 12, /* bgm17_stg4_1s */
+    BGM_STG5 = 13, /* bgm19_stg5_1 */
+    BGM_STG5_S = 14, /* bgm19_stg5_1s */
+    BGM_STG6 = 15, /* bgm21_stg6_1 */
+    BGM_STG6_S = 16, /* bgm21_stg6_1s */
+    BGM_STG7 = 17, /* bgm22_stg7 */
+    BGM_STG7_S = 18, /* bgm22_stg7s */
+    BGM_STG8 = 19, /* bgm23_stg8 */
+    BGM_STG8_S = 20 /* bgm23_stg8s */
+};
+
 #endif

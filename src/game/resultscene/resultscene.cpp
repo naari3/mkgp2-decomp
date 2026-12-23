@@ -10,6 +10,7 @@
  * clCSSceneEnding_Create, not last). */
 #define STRIPPED_HEADER_FUNCTION resultscene_StrippedHeaderFunction
 #include "game/sprite/Sprite.h"
+#include "game/GameIds.h"
 #include "game/types/StrippedHeaderFunction.h"
 #define RESULTSCENE_INLINE_SPRITE_HOLDER
 #define CLTASKINTERFACE_INLINE
@@ -438,7 +439,7 @@ void clStaffrollTask::Update() {
     }
     if ((InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x2000) || InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x100)) &&
         fade < 0.0f) {
-        if (clStream_IsPlaying(2)) clStream_fade(2, 1);
+        if (clStream_IsPlaying(BGM_SYS_END)) clStream_fade(BGM_SYS_END, 1);
         fade = 0.0f;
     }
     if (fade >= 0.0f) {
@@ -475,7 +476,7 @@ void clCSSceneEnding::Destroy() {
 
 clCSSceneEnding::~clCSSceneEnding() {
     if (task) delete task;
-    if (clStream_IsPlaying(2)) clStream_stop(2);
+    if (clStream_IsPlaying(BGM_SYS_END)) clStream_stop(BGM_SYS_END);
 }
 
 clStaffrollTask::clStaffrollTask(int n) {
@@ -525,8 +526,8 @@ clStaffrollTask::clStaffrollTask(int n) {
         PreloadResource(0x35a);
     }
     PreloadResource(0x50a);
-    ClSound_PlayBgmStream(2, 0);
-    clStream_setVolume(2, ClSound_GetBgmVolume());
+    ClSound_PlayBgmStream(BGM_SYS_END, 0);
+    clStream_setVolume(BGM_SYS_END, ClSound_GetBgmVolume());
 }
 
 /* The message task's sprite (resource 0x99). */

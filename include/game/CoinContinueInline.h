@@ -15,12 +15,12 @@ inline CoinContinue::CoinContinue()
     ChoicePanel *popup = detail.p;
     popup->SetRect(lbl_806DB100, lbl_806DB104, lbl_806DB108, lbl_806DB104);
     ItemDisplay_Start(ItemDisplay_GetOrCreate(), 0x1AE8);
-    SpritePairOwner_SetFrontPos(prompt.p, lbl_806DB110, lbl_806DB090);
-    SpritePairOwner_SetFrontHandlePos(prompt.p, lbl_806DB0CC, lbl_806DB098);
-    SpritePairOwner_SetBackPos(prompt.p, lbl_806DB114, lbl_806DB098);
-    SpritePairOwner_SetBackHandlePos(prompt.p, lbl_806DB0C8, lbl_806DB098);
+    prompt.p->SetFrontPos(lbl_806DB110, lbl_806DB090);
+    prompt.p->SetFrontHandlePos(lbl_806DB0CC, lbl_806DB098);
+    prompt.p->SetBackPos(lbl_806DB114, lbl_806DB098);
+    prompt.p->SetBackHandlePos(lbl_806DB0C8, lbl_806DB098);
     SpritePairOwner_Reset(prompt.p);
-    SpritePairOwner_FadeIn(prompt.p);
+    prompt.p->FadeIn();
     FadeObj *o = new FadeText((const unsigned short *)GetTextureByIdAndLang(0x75, -1), lbl_806DB118);
     o->tracks[0].Set(lbl_806DB074, lbl_806DB07C, lbl_806DB0F4);
     ((FadeText *)o)->layer = 5;
@@ -61,7 +61,7 @@ inline void CoinContinue::Select() {
         state = 2;
     }
     if (state == 2) {
-        SpritePairOwner_FadeOut(prompt.p);
+        prompt.p->FadeOut();
         timer = -1.0f;
     }
 }
@@ -101,7 +101,7 @@ inline void CoinContinue::Draw() {
     for (std::vector<FadeObj *>::iterator it = objs.begin(); it != objs.end(); it++) {
         (*it)->Render();
     }
-    SpritePairOwner_Draw(prompt.p);
+    prompt.p->Draw();
     ChoicePanel_Draw(detail.p);
 }
 inline CoinContinue::~CoinContinue() {

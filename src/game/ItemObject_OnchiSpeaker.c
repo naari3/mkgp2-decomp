@@ -366,7 +366,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
             item->sprite.alpha = 0.0f;
             item->subStep++;
         case 1:
-            GabyouItem_BuildLocalTransformFromHandJoint(3.0f, 2.8797926902770996f, 1.2f, item, 1);
+            GabyouItem_BuildLocalTransformFromHandJoint(3.0f, 2.8797927f, 1.2f, item, 1);
             if (FinalLapCoinJump_CheckActiveForObject(state->driver)) item->sprite.animated = 0;
             else item->sprite.animated = 1;
             switch (state->launch) {

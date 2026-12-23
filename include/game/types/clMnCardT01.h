@@ -39,12 +39,7 @@ void CreditHud_SetActiveSlot(int mode);
 void SpritePairOwner_dtor(SpritePairOwner *p, int flag);
 void FlowPanel_Destroy(FlowPanel *p, int flag);
 void SpritePairOwner_Reset(SpritePairOwner *p);
-void SpritePairOwner_SetFrontPos(SpritePairOwner *p, float a, float b);
-void SpritePairOwner_SetFrontHandlePos(SpritePairOwner *p, float a, float b);
-void SpritePairOwner_SetBackPos(SpritePairOwner *p, float a, float b);
-void SpritePairOwner_SetBackHandlePos(SpritePairOwner *p, float a, float b);
 void SpritePairOwner_Tick(SpritePairOwner *p);
-void SpritePairOwner_FadeIn(SpritePairOwner *p);
 }
 
 struct CoinWindowHolder {

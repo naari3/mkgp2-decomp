@@ -1,22 +1,63 @@
 #include "game/ItemSelectAllowedPrivate.h"
+#include "game/GameIds.h"
 
 /* .rodata 0x803DC378..0x803DC530: per cup/round item slots, the default
  * slots and the two debug strings, pooled off one base. */
 const int g_roundItemTable[8][4][3] = {
-    {{0x5D, 0x2B, 0x39}, {0x2D, 0x5C, 0x73}, {0x5D, 0x5B, 0x71}, {0x73, 0x71, 0x3C}},
-    {{0x39, 0x5B, 0x4E}, {0x3D, 0x4E, 0x3E}, {0x8, 0x3E, 0x22}, {0x3E, 0x22, 0x9B}},
-    {{0x2B, 0x2D, 0x4A}, {0x39, 0x32, 0x69}, {0x5B, 0x50, 0x40}, {0x2D, 0x40, 0x6C}},
-    {{0x39, 0x2D, 0x2E}, {0x31, 0x2E, 0x46}, {0x2B, 0x4E, 0x96}, {0x2B, 0x96, 0x19}},
-    {{0x2B, 0x39, 0x32}, {0x72, 0x4E, 0x46}, {0x72, 0x6D, 0x8}, {0x72, 0x6D, 0x1C}},
-    {{0x2E, 0x2D, 0x39}, {0x17, 0x17, 0x17}, {0x8, 0x8, 0x8}, {0x4E, 0x74, 0x23}},
-    {{0x5D, 0x39, 0x2D}, {0x2B, 0x5C, 0x94}, {0x5B, 0x94, 0x93}, {0x94, 0x95, 0x93}},
-    {{0x5C, 0x2D, 0x39}, {0x5D, 0x2B, 0x98}, {0x5D, 0x98, 0x9D}, {0x98, 0x9D, 0x97}}
+    { /* CUP_MR */
+        { ITEM_KAKUKAKU_TIYA, ITEM_TERESA, ITEM_TARAI },
+        { ITEM_HARISENBON, ITEM_DEKATIBI_TIYA, ITEM_AMA_GUMO },
+        { ITEM_KAKUKAKU_TIYA, ITEM_ONBORO_HANDLE, ITEM_RAI_UN },
+        { ITEM_AMA_GUMO, ITEM_RAI_UN, ITEM_ONCHI_SPEAKER }
+    },
+    { /* CUP_DK */
+        { ITEM_TARAI, ITEM_ONBORO_HANDLE, ITEM_TATUMAKI },
+        { ITEM_MIDORI_KOURA, ITEM_TATUMAKI, ITEM_BLACK_KOURA },
+        { ITEM_DENGEKI_STICK, ITEM_BLACK_KOURA, ITEM_SHIELD },
+        { ITEM_BLACK_KOURA, ITEM_SHIELD, ITEM_BANANA_TRAIN }
+    },
+    { /* CUP_WC */
+        { ITEM_TERESA, ITEM_HARISENBON, ITEM_NEBANEBA_OIL },
+        { ITEM_TARAI, ITEM_BANANA, ITEM_KANNSYAKU_DAMA },
+        { ITEM_ONBORO_HANDLE, ITEM_PIE, ITEM_ENRAKU },
+        { ITEM_HARISENBON, ITEM_ENRAKU, ITEM_BANANA_HOU_2 }
+    },
+    { /* CUP_PC */
+        { ITEM_TARAI, ITEM_HARISENBON, ITEM_JIGEN_BAKUDAN_SMALL },
+        { ITEM_MEMAI_KIN, ITEM_JIGEN_BAKUDAN_SMALL, ITEM_GABYOU },
+        { ITEM_TERESA, ITEM_TATUMAKI, ITEM_NEZUMI_BAKUDAN },
+        { ITEM_TERESA, ITEM_NEZUMI_BAKUDAN, ITEM_KYODAIKA_KINOKO }
+    },
+    { /* CUP_KP */
+        { ITEM_TERESA, ITEM_TARAI, ITEM_BANANA },
+        { ITEM_YUKI_GUMO, ITEM_TATUMAKI, ITEM_GABYOU },
+        { ITEM_YUKI_GUMO, ITEM_DOKU_BANANA_HOU_2, ITEM_DENGEKI_STICK },
+        { ITEM_YUKI_GUMO, ITEM_DOKU_BANANA_HOU_2, ITEM_TOUMEI_KINOKO }
+    },
+    { /* CUP_RB */
+        { ITEM_JIGEN_BAKUDAN_SMALL, ITEM_HARISENBON, ITEM_TARAI },
+        { ITEM_DASH_KINOKO, ITEM_DASH_KINOKO, ITEM_DASH_KINOKO },
+        { ITEM_DENGEKI_STICK, ITEM_DENGEKI_STICK, ITEM_DENGEKI_STICK },
+        { ITEM_TATUMAKI, ITEM_ITEM_FUUIN_MISILE, ITEM_HANSYA_SHIELD }
+    },
+    { /* CUP_YI */
+        { ITEM_KAKUKAKU_TIYA, ITEM_TARAI, ITEM_HARISENBON },
+        { ITEM_TERESA, ITEM_DEKATIBI_TIYA, ITEM_OJAMA_FRAME },
+        { ITEM_ONBORO_HANDLE, ITEM_OJAMA_FRAME, ITEM_KAMEN },
+        { ITEM_OJAMA_FRAME, ITEM_USA_MIMI, ITEM_KAMEN }
+    },
+    { /* CUP_DN */
+        { ITEM_DEKATIBI_TIYA, ITEM_HARISENBON, ITEM_TARAI },
+        { ITEM_KAKUKAKU_TIYA, ITEM_TERESA, ITEM_GUNYA_GUMMI },
+        { ITEM_KAKUKAKU_TIYA, ITEM_GUNYA_GUMMI, ITEM_PUMP },
+        { ITEM_GUNYA_GUMMI, ITEM_PUMP, ITEM_BIKURI_HAKO }
+    }
 };
 
 #pragma push
 #pragma opt_propagation off
 unsigned char IsItemSelectAllowed(void) {
-    int selected[3] = {0x3D, 0x2B, 0x39};
+    int selected[3] = {ITEM_MIDORI_KOURA, ITEM_TERESA, ITEM_TARAI};
     int cup, round;
     g_roundItemChoices[0] = selected[0];
     g_roundItemChoices[1] = selected[1];

@@ -12,7 +12,7 @@ BuiltinCObjDesc g_orthoCamDesc = {
     &g_orthoCamInterestDesc,
     0.0f, 0,
     0.1f, 32768.0f,
-    41.539440155029296875f, 1.18f
+    41.53944f, 1.18f
 };
 /*
  * Orthographic HSD camera wrapper and its ref-counted singleton

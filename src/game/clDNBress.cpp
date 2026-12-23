@@ -162,14 +162,14 @@ float g_dnBressRangeDistSq[2] = {
 float g_dnBressAngleA0 = 45.0f;
 float g_dnBressAngleA1 = 6e+01f;
 float g_dnBressAngleARad[2] = {
-    -(0.017453288659453392f * g_dnBressAngleA0),
-    -(0.017453288659453392f * g_dnBressAngleA1)
+    -(0.017453289f * g_dnBressAngleA0),
+    -(0.017453289f * g_dnBressAngleA1)
 };
 float g_dnBressAngleB0 = 15.0f;
 float g_dnBressAngleB1 = 135.0f;
 float g_dnBressAngleBRad[2] = {
-    -(0.017453288659453392f * g_dnBressAngleB0),
-    -(0.017453288659453392f * g_dnBressAngleB1)
+    -(0.017453289f * g_dnBressAngleB0),
+    -(0.017453289f * g_dnBressAngleB1)
 };
 float g_dnBressBreathDirX = 0.0f;
 float g_dnBressBreathDirY = 0.0f;
@@ -354,7 +354,7 @@ void clDNBress::SpawnFire2() {
     freeSlot->grow = 0.1f * g_randTable48[randIdx] + 0.1f;
     freeSlot->active = 1;
     *(Vec3f*)freeSlot->c = *(const Vec3f*)g_dnBressStartColor;
-    float a = 3.141592025756836f * g_randTable48[randIdx] - 1.570796012878418f;
+    float a = 3.141592f * g_randTable48[randIdx] - 1.570796f;
     freeSlot->dvx = dir.x * LUT_Cosine(a);
     freeSlot->dvz = dir.z * LUT_Sine(a);
     freeSlot->dvy = -0.015f;

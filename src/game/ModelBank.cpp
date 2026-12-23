@@ -32,7 +32,11 @@ inline ModelBank::~ModelBank() {
     DebugPrintf(lbl_803BFB08);
 }
 
-extern "C" ModelBank *g_modelBank;
+struct ItemModelSet;
+extern "C" {
+ItemModelSet *g_itemModelSet;
+ModelBank *g_modelBank;
+}
 
 extern "C" void ModelBank_Destroy(void) {
     if (g_modelBank) {
