@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/types/DrawEffect.h"
 #include "game/Item.h"
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
@@ -286,7 +287,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
 }
 
 extern void KartShellRibbon_Update(void *e);
-extern unsigned char *DrawEffect_SpawnDirect(void (*cb)(void *));
+extern DrawEffect *DrawEffect_SpawnDirect(void (*cb)(void *));
 extern void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
 extern void SpriteSlot_Container_Free(ItemObject *self);
@@ -307,7 +308,7 @@ void Item_Tick_OjamaFrame(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x8D);
         sub->fx = DrawEffect_SpawnDirect(KartShellRibbon_Update);
         if (sub->fx != 0) {
-            *(void **)(sub->fx + 0x11C) = sub->driver;
+            sub->fx->driver = sub->driver;
         }
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->hitPriority = 3;
@@ -381,7 +382,7 @@ void Item_Tick_OjamaFrame(ItemObject *self)
         break;
     case ITEM_STATE_DONE:
         if (sub->fx != 0) {
-            (sub->fx)[0xC9] = 1;
+            sub->fx->finished = 1;
         }
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);
@@ -400,12 +401,12 @@ void Item_Tick_OjamaFrame(ItemObject *self)
     Mtx44_Translate(m.m, m.m, &tp);
     DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m.m);
     if (sub->fx != 0) {
-        Vec3_Copy((Vec *)(sub->fx + 0x8C), &self->position);
-        Mtx_Copy(sub->fx + 0x48, self->sprite.matrix);
+        Vec3_Copy(&sub->fx->pos, &self->position);
+        Mtx_Copy(sub->fx->slot.mtx, self->sprite.matrix);
         if (self->sprite.animated != 0) {
-            *(float *)(sub->fx + 0x2C) = self->sprite.alpha;
+            sub->fx->slot.alpha = self->sprite.alpha;
         } else {
-            *(float *)(sub->fx + 0x2C) = 0.0f;
+            sub->fx->slot.alpha = 0.0f;
         }
     }
     ItemObject_TickTimer(&sub->timers[0]);

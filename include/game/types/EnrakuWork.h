@@ -14,7 +14,7 @@ struct EnrakuWork {
     /* 0x01C */ unsigned char pad_01C[0x18];
     /* 0x034 */ Vec anchor;
     /* 0x040 */ unsigned char pad_040[0xC];
-    /* 0x04C */ unsigned char *eff;
+    /* 0x04C */ struct DrawEffect *eff;
     /* 0x050 */ unsigned char pad_050[0x2C];
     /* 0x07C */ int approach;
     /* 0x080 */ unsigned char pad_080[0x14];

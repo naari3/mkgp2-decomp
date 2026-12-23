@@ -23,8 +23,8 @@ struct ThrownItemWork {
     /* 0x020 */ unsigned char pad_020[0x14];
     /* 0x034 */ Vec anchor;  /* launch point; rebound direction */
     /* 0x040 */ Vec offset;  /* position relative to the hit kart */
-    /* 0x04C */ unsigned char *fx;   /* DrawEffect following the item */
-    /* 0x050 */ unsigned char *fx2;
+    /* 0x04C */ struct DrawEffect *fx;   /* DrawEffect following the item */
+    /* 0x050 */ struct DrawEffect *fx2;
     /* 0x054 */ unsigned char pad_054[0x28];
     /* 0x07C */ int approach;
     /* 0x080 */ unsigned char pad_080[0x18];

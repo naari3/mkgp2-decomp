@@ -688,7 +688,7 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub)
 void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
 {
     float m[4][4];
-    unsigned char *spark;
+    DrawEffect *spark;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -729,10 +729,10 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
     }
 
     if (work->timers[1] == 0) {
-        spark = (unsigned char *)DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
+        spark = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
         if (spark != 0) {
-            Vec3_Copy(V_(spark, 0x8C), &self->position);
-            *(void **)(spark + 0x11C) = work->driver;
+            Vec3_Copy(&spark->pos, &self->position);
+            spark->driver = work->driver;
         }
         work->timers[1] = 5;
     }
@@ -757,15 +757,15 @@ extern void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork 
 extern void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork *sub);
 extern void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *sub);
 #ifdef __MWERKS__
-extern void Effect_TwoChildPlace_AndForward_E4(unsigned char *e, Vec pos, float scale, float alpha);
+extern void Effect_TwoChildPlace_AndForward_E4(DrawEffect *e, Vec pos, float scale, float alpha);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Effect_TwoChildPlace_AndForward_E4(unsigned char *, Vec *, float, float);
+extern void Effect_TwoChildPlace_AndForward_E4(DrawEffect *, Vec *, float, float);
 static inline void Effect_TwoChildPlace_AndForward_E4_ByValue(unsigned char *e, Vec pos, float scale, float alpha) { Effect_TwoChildPlace_AndForward_E4(e, &pos, scale, alpha); }
 #define Effect_TwoChildPlace_AndForward_E4 Effect_TwoChildPlace_AndForward_E4_ByValue
 #endif
 #ifdef __MWERKS__
-extern void Effect_BuildYawPitchScaleMtx_48(unsigned char *e, Vec pos, float scale, float alpha);
+extern void Effect_BuildYawPitchScaleMtx_48(DrawEffect *e, Vec pos, float scale, float alpha);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/DrawEffectCoinFx.h"
@@ -773,7 +773,7 @@ static inline void Effect_BuildYawPitchScaleMtx_48_ByValue(unsigned char *e, Vec
 #define Effect_BuildYawPitchScaleMtx_48 Effect_BuildYawPitchScaleMtx_48_ByValue
 #endif
 extern void JointByName_GetMatrix4x4Transposed(float dst[4][4], void *slot, const char *name);
-extern void Effect_ApplyParentToChildPair_DcDe(unsigned char *e, float m[4][4], float alpha);
+extern void Effect_ApplyParentToChildPair_DcDe(DrawEffect *e, float m[4][4], float alpha);
 
 static inline float sinf(float x)
 {
@@ -1005,10 +1005,10 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
 extern void SpriteSlot_InitLoop(void *slot, int id);
 extern void Effect_BindRes31or34_Init(unsigned char *self);
 #ifdef __MWERKS__
-extern void Effect_ApplyUvScrollAlong_E4(unsigned char *e, Vec pos, float scale, float alpha);
+extern void Effect_ApplyUvScrollAlong_E4(DrawEffect *e, Vec pos, float scale, float alpha);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Effect_ApplyUvScrollAlong_E4(unsigned char *, Vec *, float, float);
+extern void Effect_ApplyUvScrollAlong_E4(DrawEffect *, Vec *, float, float);
 static inline void Effect_ApplyUvScrollAlong_E4_ByValue(unsigned char *e, Vec pos, float scale, float alpha) { Effect_ApplyUvScrollAlong_E4(e, &pos, scale, alpha); }
 #define Effect_ApplyUvScrollAlong_E4 Effect_ApplyUvScrollAlong_E4_ByValue
 #endif
@@ -1078,7 +1078,7 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
         case ITEM_HANSYA_SHIELD:
             w->fx = (void *)DrawEffect_SpawnDirect(Effect_BindRes31or34_Init);
             if (w->fx != 0 && self->kind == ITEM_HANSYA_SHIELD) {
-                *(int *)(w->fx + 0x10) = 1;
+                w->fx->variant = 1;
             }
             break;
         }
@@ -1177,7 +1177,7 @@ extern void CoinJumpFx_SpawnSlots(unsigned char *self);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern void JointByName_GetWorldPosition(Vec *out, void *slot, const char *name);
 #ifdef __MWERKS__
-extern void CoinJumpFx_UpdateParticleGrid(unsigned char *e, Vec pos, float scale, float alpha);
+extern void CoinJumpFx_UpdateParticleGrid(DrawEffect *e, Vec pos, float scale, float alpha);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void CoinJumpFx_UpdateParticleGrid_ByValue(unsigned char *e, Vec pos, float scale, float alpha) { CoinJumpFx_UpdateParticleGrid(e, &pos, scale, alpha); }

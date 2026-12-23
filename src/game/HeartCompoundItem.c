@@ -23,7 +23,7 @@ typedef float Mtx44[4][4];
 typedef float Mtx34[3][4];
 
 extern DrawEffect *DrawEffect_SpawnDirect(void *callback);
-extern void Effect_CompoundRing_PlaceChildren(unsigned char *ring, Mtx34 *m, float yaw, float scale, float alpha);
+extern void Effect_CompoundRing_PlaceChildren(DrawEffect *ring, Mtx34 *m, float yaw, float scale, float alpha);
 extern double sin(double x);
 #include "game/clGame.h"
 static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *item, Vec ofs, Vec rot, int flag, float scale) { Item_RenderHandheldByCharacter(item, &ofs, &rot, flag, scale); }
@@ -200,7 +200,7 @@ void HeartCompoundItem_Update(ItemObject *self) {
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, g_heartCompoundAnimId);
         self->sprite.flags = 4;
-        sub->fx = (unsigned char *)DrawEffect_SpawnDirect(Effect_KartAuraCompound_Update);
+        sub->fx = DrawEffect_SpawnDirect(Effect_KartAuraCompound_Update);
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         self->subStep = 0;

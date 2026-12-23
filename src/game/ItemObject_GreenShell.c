@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/types/DrawEffect.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
@@ -40,7 +41,7 @@ extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *po
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 extern void Effect_Cluster16_Update(unsigned char *self);
-extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
+extern DrawEffect *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern double sin(double x);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
@@ -112,10 +113,10 @@ extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #ifdef __MWERKS__
-extern void Effect_SparkSpray_PlaceChildren(unsigned char *e, Vec pos, float scale, float alpha);
+extern void Effect_SparkSpray_PlaceChildren(DrawEffect *e, Vec pos, float scale, float alpha);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Effect_SparkSpray_PlaceChildren(unsigned char *, Vec *, float, float);
+extern void Effect_SparkSpray_PlaceChildren(DrawEffect *, Vec *, float, float);
 static inline void Effect_SparkSpray_PlaceChildren_ByValue(unsigned char *e, Vec pos, float scale, float alpha) { Effect_SparkSpray_PlaceChildren(e, &pos, scale, alpha); }
 #define Effect_SparkSpray_PlaceChildren Effect_SparkSpray_PlaceChildren_ByValue
 #endif
@@ -138,7 +139,7 @@ static inline void GreenShell_Spin(ItemObject *self, GreenShellWork *w)
 
 static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTimer)
 {
-    unsigned char *e;
+    DrawEffect *e;
     ItemObject *o;
     int i;
     Vec v;
@@ -150,15 +151,15 @@ static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int c
         for (i = 0; i < 15; i++) {
             e = DrawEffect_SpawnDirect(Effect_SpinBurst_Update);
             if (e != 0) {
-                *(int *)(e + 0x10) = self->kind;
-                Vec3_Copy((Vec *)(e + 0x8C), &self->position);
+                e->variant = self->kind;
+                Vec3_Copy(&e->pos, &self->position);
                 GetSpawnPosition(&v, 0.0f, 0.0f, Rand_RangeFloatMax(7.0f));
                 Vec2_RotateX(&v, &v, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
                 Vec2_RotateY(&v, &v, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
                 Vec3_Scale(0.2f, &s, &self->velocity);
-                Vec3_Lerp(e + 0xA4, v, s, 0.5f);
-                *(float *)(e + 0xB0) = 0.4f * self->scale;
-                *(void **)(e + 0x11C) = w->target;
+                Vec3_Lerp(&e->vel, v, s, 0.5f);
+                e->scale = 0.4f * self->scale;
+                e->driver = w->target;
             }
         }
         break;
@@ -369,24 +370,24 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
             if (w->eff != 0) {
                 switch (self->kind) {
                 case ITEM_MIDORI_KOURA:
-                    *(int *)(w->eff + 0x10) = 0;
+                    w->eff->variant = 0;
                     break;
                 case ITEM_BLACK_KOURA:
-                    *(int *)(w->eff + 0x10) = 1;
+                    w->eff->variant = 1;
                     break;
                 case ITEM_GOLD_KOURA:
-                    *(int *)(w->eff + 0x10) = 0;
+                    w->eff->variant = 0;
                     break;
                 }
                 switch (self->kind) {
                 case ITEM_MIDORI_KOURA:
-                    GetSpawnPosition((Vec *)(w->eff + 0x30), 0.0f, 1.0f, 0.0f);
+                    GetSpawnPosition(&w->eff->slot.color, 0.0f, 1.0f, 0.0f);
                     break;
                 case ITEM_BLACK_KOURA:
-                    GetSpawnPosition((Vec *)(w->eff + 0x30), 0.2f, 0.0f, 1.0f);
+                    GetSpawnPosition(&w->eff->slot.color, 0.2f, 0.0f, 1.0f);
                     break;
                 case ITEM_GOLD_KOURA:
-                    GetSpawnPosition((Vec *)(w->eff + 0x30), 1.0f, 1.0f, 0.0f);
+                    GetSpawnPosition(&w->eff->slot.color, 1.0f, 1.0f, 0.0f);
                     break;
                 }
             }
@@ -577,10 +578,10 @@ void ItemObject_Tick_Kind3dTo3f_GreenShell(ItemObject *self)
         break;
     case ITEM_STATE_DONE:
         if (w->eff != 0) {
-            w->eff[0xC9] = 1;
+            w->eff->finished = 1;
         }
         if (w->spark != 0) {
-            w->spark[0xC9] = 1;
+            w->spark->finished = 1;
         }
         w->eff = 0;
         w->spark = 0;
@@ -590,10 +591,10 @@ void ItemObject_Tick_Kind3dTo3f_GreenShell(ItemObject *self)
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     if (w->eff != 0) {
-        Vec3_Copy((Vec *)(w->eff + 0x8C), &self->position);
-        *(float *)(w->eff + 0xB0) = 0.7f * self->scale;
-        *(float *)(w->eff + 0x2C) = self->sprite.alpha;
-        w->eff[0x28] = self->sprite.animated;
+        Vec3_Copy(&w->eff->pos, &self->position);
+        w->eff->scale = 0.7f * self->scale;
+        w->eff->slot.alpha = self->sprite.alpha;
+        *(unsigned char *)&w->eff->slot.visible = self->sprite.animated; /* stored as a plain byte: the target reloads after it */
     }
     if (w->spark != 0) {
         if (self->sprite.animated) {

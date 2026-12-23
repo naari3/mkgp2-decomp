@@ -230,13 +230,13 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             if (w->fx != 0) {
                 switch (self->kind) {
                 case ITEM_FIRE_BALL_M:
-                    *(int *)(w->fx + 0x10) = 2;
+                    w->fx->variant = 2;
                     break;
                 case ITEM_FIRE_BALL_L:
-                    *(int *)(w->fx + 0x10) = 3;
+                    w->fx->variant = 3;
                     break;
                 }
-                GetSpawnPosition((Vec *)(w->fx + 0x30), 1.0f, 1.0f, 1.0f);
+                GetSpawnPosition(&w->fx->slot.color, 1.0f, 1.0f, 1.0f);
             }
             SoundMgr_PlaySE_Positional(0xA9, self->position, 0);
             self->subStep++;
@@ -508,7 +508,7 @@ void Item_Tick_FireBall(ItemObject *self)
         break;
     case ITEM_STATE_DONE:
         if (w->fx != 0) {
-            w->fx[0xC9] = 1;
+            w->fx->finished = 1;
         }
         w->fx = 0;
         ItemObject_DecrementCategoryBudget(self);
@@ -530,11 +530,11 @@ void Item_Tick_FireBall(ItemObject *self)
         DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, mA);
     }
     if (w->fx != 0) {
-        Vec3_Copy((Vec *)(w->fx + 0x8C), &self->position);
-        *(float *)(w->fx + 0xB0) = self->scale;
-        *(float *)(w->fx + 0x2C) = self->sprite.alpha;
-        w->fx[0x28] = self->sprite.animated;
-        *(float *)(w->fx + 0x154) = self->sprite.frame / 15.0f;
+        Vec3_Copy(&w->fx->pos, &self->position);
+        w->fx->scale = self->scale;
+        w->fx->slot.alpha = self->sprite.alpha;
+        *(unsigned char *)&w->fx->slot.visible = self->sprite.animated; /* stored as a plain byte: the target reloads after it */
+        w->fx->param[1] = self->sprite.frame / 15.0f;
     }
     for (i = 0; i < 4; i++) {
         ItemObject_TickTimer(&w->timers[i]);

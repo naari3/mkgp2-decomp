@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/types/DrawEffect.h"
 #include "game/MathLib.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
@@ -6,16 +7,16 @@
 #include "game/SpriteSlot.h"
 #include "game/ItemObjectManager.h"
 
-extern unsigned char * DrawEffect_SpawnDirect(void *);
+extern DrawEffect *DrawEffect_SpawnDirect(void *);
 #include "game/Mtx_TransposeToMtx44.h"
 extern void Effect_BindRes25_Init(void);
 static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec *)out, m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #ifdef __MWERKS__
-extern void Effect_BuildYawPitchScaleMtx_48(unsigned char *e, Vec pos, float scale, float yaw);
+extern void Effect_BuildYawPitchScaleMtx_48(DrawEffect *e, Vec pos, float scale, float yaw);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Effect_BuildYawPitchScaleMtx_48(unsigned char *, Vec *, float, float);
+extern void Effect_BuildYawPitchScaleMtx_48(DrawEffect *, Vec *, float, float);
 static inline void Effect_BuildYawPitchScaleMtx_48_ByValue(unsigned char *e, Vec pos, float scale, float yaw) { Effect_BuildYawPitchScaleMtx_48(e, &pos, scale, yaw); }
 #define Effect_BuildYawPitchScaleMtx_48 Effect_BuildYawPitchScaleMtx_48_ByValue
 #endif
@@ -62,7 +63,7 @@ void Item_Tick_MameDrink(ItemObject *self)
     }
     if (w->launch) {
         if (w->fx) {
-            (w->fx)[0xC9] = 1;
+            w->fx->finished = 1;
         }
         w->fx = 0;
         SpriteSlot_Container_Free(self);

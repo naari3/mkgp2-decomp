@@ -12,7 +12,7 @@ struct BoomerangWork {
     /* 0x018 */ float tether;
     /* 0x01C */ float tetherScale;
     /* 0x020 */ unsigned char pad_020[0x2C];
-    /* 0x04C */ unsigned char *fx;
+    /* 0x04C */ struct DrawEffect *fx;
     /* 0x050 */ unsigned char pad_050[0xC];
     /* 0x05C */ struct ItemObject *sub;  /* hand part, kind 0x57 */
     /* 0x060 */ unsigned char pad_060[0x1C];

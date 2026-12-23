@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/types/DrawEffect.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
 #include "game/types/EnrakuWork.h"
@@ -17,7 +18,7 @@ extern const Vec g_enrakuHeldOffset;
 extern const Vec g_enrakuHeldRotation;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void Effect_SmokeCloud_Update(unsigned char *self);
-extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
+extern DrawEffect *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void Item_RenderCharacterScaledFromJoint12(ItemObject *self, Vec ofs, Vec rot, int c, float scale);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
@@ -43,7 +44,7 @@ extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, flo
 static inline void Enraku_KillSmoke(EnrakuWork *w)
 {
     if (w->eff != 0) {
-        w->eff[0xC9] = 1;
+        w->eff->finished = 1;
     }
     w->eff = 0;
 }
@@ -156,7 +157,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             w->eff = DrawEffect_SpawnDirect(Effect_SmokeCloud_Update);
             if (w->eff != 0) {
-                Vec3_Copy((Vec *)(w->eff + 0x8C), &self->position);
+                Vec3_Copy(&w->eff->pos, &self->position);
             }
             self->sprite.animated = 1;
             self->sprite.alpha = 0.0f;
@@ -181,7 +182,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
                 w->launch = 0;
                 self->sprite.animated = 0;
                 if (w->eff != 0) {
-                    w->eff[0xC9] = 1;
+                    w->eff->finished = 1;
                 }
                 w->eff = 0;
                 self->state = ITEM_STATE_DONE;
@@ -323,7 +324,7 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 #endif
 extern void SpriteSlot_TickAnim(void *slot);
 extern void JointByName_GetWorldPosition(void *out, void *slot, const char *name);
-extern void Effect_SmokeCloud_DriveSubslots(unsigned char *e, Vec pos, Vec dir, float alpha);
+extern void Effect_SmokeCloud_DriveSubslots(DrawEffect *e, Vec pos, Vec dir, float alpha);
 
 void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
 {
