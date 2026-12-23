@@ -2056,7 +2056,8 @@ destructors, positions, orders, normal and deferred). The source takes
 (a) and (c): inline destructors, the functions in reverse order (Init,
 Destroy, FrameUpdate, Show) under `-inline deferred`, which generates
 ~clFloatCounter right after Destroy. Solved 2026-12-02 without the text
-order entry: the two classes live in `game/types/clFloatCounter.h` and
+order entry: the two classes live in `game/types/clCounters.h` (was
+`clFloatCounter.h`, merged 12-23 with `CLCOUNTERS_INLINE_DTORS`) and
 `game/types/clCounterInterface.h` and the unit is built with `-sym on`, so
 each destructor's .text goes to its header's section after the unit's own
 (b holds with the generation order unchanged). The `(x == 1) + 1` results in Show are written

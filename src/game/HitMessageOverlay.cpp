@@ -10,7 +10,7 @@
  * order, which is why the source runs Init, Destroy, FrameUpdate, Show. That
  * gives the data order (clCounterInterface's table first) and ~clFloatCounter
  * inlining ~clCounterInterface's body as in the target. The two counters are
- * in their headers (game/types/clFloatCounter.h, clCounterInterface.h) and
+ * in their headers (game/types/clCounters.h, clCounterInterface.h) and
  * the unit is built with -sym on, so their destructors' .text follows this
  * file's in that order (generation: Show, FrameUpdate, Destroy,
  * ~clFloatCounter, Init, ~clCounterInterface).
@@ -25,7 +25,8 @@ extern "C" {
 #include "game/MemoryManager_Alloc.h"
 }
 
-#include "game/types/clFloatCounter.h"
+#define CLCOUNTERS_INLINE_DTORS /* this unit emits the counters' tables */
+#include "game/types/clCounters.h"
 
 /* Sprite draw request (ResCtrl_Init / __dt__7ResCtrlFv). */
 #include "game/types/ResCtrl.h"

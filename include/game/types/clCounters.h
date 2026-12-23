@@ -17,11 +17,10 @@ extern "C" void MemoryManager_TimedFree(void *p);
  *   CLINTCOUNTER_DTOR_KEY                     ~clIntCounter() is the key
  *       function instead of _key2 (game/clEzMenu.cpp defines it).
  *   CLCOUNTERS_INLINE_DTORS                   all three destructors inline,
- *       no _key2 (game/NamCamCounters.h).
- * The base class is types/clCounterInterface.h. types/clFloatCounter.h is
- * still a separate float counter with inline destructors (members named
- * t / value / speed) for HitMessageOverlay.cpp, whose -sym on build files
- * each weak destructor's .text under the header that defines it.
+ *       no _key2 (game/NamCamCounters.h, HitMessageOverlay.cpp).
+ * The base class is types/clCounterInterface.h: under -sym on a weak
+ * destructor's .text is filed under the header that defines it, and the
+ * base's must stay apart from the float / int counters'.
  */
 #ifdef CLCOUNTERS_INLINE_DTORS
 #define CLCOUNTERS_INLINE_BASE_DTOR

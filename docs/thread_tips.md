@@ -7969,8 +7969,9 @@ AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
   section with __sinit and could not be stripped). Losing the weak
   FlowFaderI dtor renumbered the extab keys: +2 for @192..@966, -6 from
   @1012, @995/996 unchanged (extab_renumber said RISKY, so shifted by hand).
-  NamCamCounters.h and clFloatCounter.h stay separate for the same -sym on
-  reason; clNameDisp's ten-pure-virtual clCounterInterface is a second class
+  NamCamCounters.h (NamCamFlow) and clFloatCounter.h (HitMessageOverlay,
+  both -sym on) then folded in too with CLCOUNTERS_INLINE_DTORS: only the
+  base has to sit in its own header. clNameDisp's ten-pure-virtual clCounterInterface is a second class
   of the same name in the target, so its rename stays.
 
 ## C units that hold C++ become .cpp (lane 2, 12-23)
