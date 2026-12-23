@@ -365,6 +365,9 @@ RainScreen_Update	Update__10RainScreenFP13CameraFrustumPA4_f
 clModelMgr_Draw	Draw__10clModelMgrFv
 clModelMgr_Update	Update__10clModelMgrFv
 clModelMgr_Delete	__dt__10clModelMgrFv
+DbgMenu_ReadInput	ReadInput__4MenuFv
+DbgMenu_Draw	Draw__4MenuFiiUc
+DbgMenu_DeleteChildren	DeleteChildren__4MenuFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
