@@ -350,7 +350,7 @@ extern unsigned long strlen(const char *);
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned int g_gameMode;
 extern unsigned char g_lakituDropStarted;
-extern void *g_objCollChecker;
+extern struct clObjCollChecker *g_objCollChecker;
 extern unsigned int g_ezTopUseMenuSystem;
 extern void *g_shadowAreaMgr;
 extern void *g_rankLog;
