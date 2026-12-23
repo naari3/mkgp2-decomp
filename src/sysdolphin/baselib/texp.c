@@ -1195,41 +1195,6 @@ void HSD_TExpSetReg(HSD_TExp* texp)
 #pragma pop
 #undef clist
 
-static inline HSD_TExpType TExpGetType(HSD_TExp* texp)
-{
-    if (texp == NULL) {
-        return HSD_TE_ZERO;
-    }
-    if (texp == HSD_TEXP_TEX) {
-        return HSD_TE_TEX;
-    }
-    if (texp == HSD_TEXP_RAS) {
-        return HSD_TE_RAS;
-    }
-    return texp->type;
-}
-
-static inline void TExpRef(HSD_TExp* texp, u8 sel)
-{
-    HSD_TExpType type = TExpGetType(texp);
-    switch (type) {
-    case HSD_TE_TEV:
-        if (sel == true) {
-            texp->tev.c_ref += 1;
-            return;
-        } else {
-            texp->tev.a_ref += 1;
-            return;
-        }
-        break;
-    case HSD_TE_CNST:
-        texp->cnst.ref += 1;
-        break;
-    default:
-        break;
-    }
-}
-
 void HSD_TExpSetupTev(HSD_TExpTevDesc* tevdesc, HSD_TExp* texp)
 {
     HSD_TExpSetReg(texp);
@@ -1258,8 +1223,8 @@ int HSD_TExpCompile(HSD_TExp* texp, HSD_TExpTevDesc** tevdesc,
 
     memset(&res, 0, sizeof(HSD_TExpRes));
 
-    TExpRef(texp, HSD_TE_RGB);
-    TExpRef(texp, HSD_TE_A);
+    HSD_TExpRef(texp, HSD_TE_RGB);
+    HSD_TExpRef(texp, HSD_TE_A);
     HSD_TExpSimplify(texp);
 
     num = HSD_TExpMakeDag(texp, list);
