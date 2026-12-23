@@ -2518,7 +2518,7 @@ JointMatrix *KartDriver_GetJointByIdx(KartDriver*,int);
 int clNormal3D_SetAnimLoop(clNormal3D*,float,clNormal3D*,float,float,float);
 }
 extern "C"{
-extern int g_kartStartSlot; extern void *g_raceCamera;
+extern int g_kartStartSlot; extern clShadow *g_raceCamera;
 extern const char *chara_mario_head_null_joint[];
 extern const char *mario_cart_ground_fl_joint[];
 extern const char *mario_cart_ground_fr_joint[];
@@ -2652,8 +2652,8 @@ extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float 
     self->swayPhase = 0.0f;
     if (g_raceCamera) {
         self->shadow = new clNormal3D(mario_shadow_dat[characterId], 0);
-        void *camera = g_raceCamera;
-        ((clShadow *)camera)->AddObject(Archive_GetRootJObj(self->shadow));
+        clShadow *camera = g_raceCamera;
+        camera->AddObject(Archive_GetRootJObj(self->shadow));
     } else
         self->shadow = 0;
     self->accessory = 0;
@@ -2803,8 +2803,8 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     if (g_raceCamera) {
         if (mode==2 || mode==3) this->shadow=new clNormal3D(mario_sp_shadow_dat[characterId],0);
         else this->shadow=new clNormal3D(mario_shadow_dat[characterId],0);
-        void *camera=g_raceCamera;
-        ((clShadow *)camera)->AddObject(Archive_GetRootJObj(this->shadow));
+        clShadow *camera = g_raceCamera;
+        camera->AddObject(Archive_GetRootJObj(this->shadow));
     } else this->shadow=0;
     this->accessory=new clNormal3D(sBazookaModelFile,0);
     if (this->accessory) {
@@ -2851,14 +2851,14 @@ extern "C" {
 void Object_DtorWithGXSync(void *obj, int flags);
 void ItemEffectBus_Dtor(void *obj, int flags);
 
-extern void *g_raceCamera;
+extern clShadow *g_raceCamera;
 }
 
 inline void KartDriver::DetachModel()
 {
-    void *camera = g_raceCamera;
+    clShadow *camera = g_raceCamera;
     if (camera != 0 && shadow != 0) {
-        ((clShadow *)camera)->DeleteObject(Archive_GetRootJObj(shadow));
+        camera->DeleteObject(Archive_GetRootJObj(shadow));
     }
 }
 
