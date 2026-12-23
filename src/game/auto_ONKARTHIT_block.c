@@ -597,6 +597,14 @@ extern unsigned int __vt__11clCarObject[];
  * [106] 0x80052DBC size:0x164   global KartMovement_UpdateBoostVisualBlend
  */
 
+#include "game/types/Vec3.h"
+#pragma cplusplus on
+#include "game/KartMovement.h"
+#include "game/types/KartDriver.h"
+#include "game/ItemEffectBusPrivate.h"
+#pragma cplusplus reset
+#include "game/types/SpeedTable.h"
+
 /* --- struct views for promoted fns --- */
 typedef struct KartItemHitSEView {
     char pad_0x0[0x24];
@@ -632,15 +640,11 @@ typedef struct KartItemRenderView {
     float postFxParamV;             /* 0x114 */
 } KartItemRenderView;
 
-typedef struct KartMovementProgView {
-    char pad_0x0[0xc];
-    float progress;                 /* 0xc */
-} KartMovementProgView;
 
 typedef struct CarObjInputAIView {
     char pad_0x0[0x24];
     void *soundCtrl;                /* 0x24 */
-    KartMovementProgView *movement; /* 0x28 */
+    KartMovement *movement; /* 0x28 */
     char pad_0x2c[0x8];
     void *kartBody;                 /* 0x34 */
     char pad_0x38[0x4];
@@ -660,13 +664,6 @@ typedef struct CarObjInputAIView {
     float inputE8;                  /* 0xe8 */
 } CarObjInputAIView;
 
-#include "game/types/Vec3.h"
-#pragma cplusplus on
-#include "game/KartMovement.h"
-#include "game/types/KartDriver.h"
-#include "game/ItemEffectBusPrivate.h"
-#pragma cplusplus reset
-#include "game/types/SpeedTable.h"
 
 /* views for the 0x8004EFD8 small getter cluster */
 
@@ -735,10 +732,6 @@ typedef struct IdFlagPair {
 } IdFlagPair;
 
 /* CarObject aux view: Vec3 copied out by CarObject_GetWallPoint */
-typedef struct CarObjAux304View {
-    char pad_0x0[0x304];
-    Vec3 wallPoint;                       /* 0x304 */
-} CarObjAux304View;
 
 typedef struct ItemEffectLane {
     int itemId;                        /* +0x00 (table+0x28) */
@@ -1437,7 +1430,7 @@ int ItemTable_FindTornadoItem(ItemCatEntry12 *tbl, int count, int itemId);
 int ItemTable_FindExplosionItem(ItemCatEntry12 *tbl, int count, int itemId);
 int ItemTable_FindTrapItem(ItemCatEntry24 *tbl, int count, int itemId);
 int ItemTable_FindProjectileItem(ItemCatEntry20 *tbl, int count, int itemId);
-void CarObject_GetWallPoint(Vec3 *out, CarObjAux304View *car);
+void CarObject_GetWallPoint(Vec3 *out, KartMovement *car);
 void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self);
 Bitset *Bitset_Dtor(Bitset *self, short flag);
 unsigned char Bitset_TestBit(Bitset *self, unsigned long idx);
@@ -2907,7 +2900,7 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
     if (self->movement->hit == 1) {
         if (self->timerC0 <= 0) {
             if ((self->ownerDriver->itemBus->mask & 0x30000000ULL) == 0) {
-                CarObject_GetWallPoint(&v304, (CarObjAux304View *)self->movement);
+                CarObject_GetWallPoint(&v304, self->movement);
                 *(Vec3 *)&v_pos = v304;
                 SoundObj_PlaySE(self->soundCtrl, 0x11);
                 SoundObj_PlaySE_Direct(self->soundCtrl, 0x59);
@@ -3290,10 +3283,6 @@ typedef struct KartItemEventView {
     void *eventObj;                  /* 0x38 */
 } KartItemEventView;
 
-typedef struct KartMovementMtxView {
-    char pad_0x0[0x98];
-    float mtx[16];                   /* 0x98 */
-} KartMovementMtxView;
 
 typedef struct CarObjMainView {
     char pad_0x0[0x10];
@@ -3302,7 +3291,7 @@ typedef struct CarObjMainView {
     unsigned char isPlayer;          /* 0x20 */
     char pad_0x21[0x3];
     void *soundCtrl;                 /* 0x24 */
-    KartMovementMtxView *movement;   /* 0x28 */
+    KartMovement *movement;   /* 0x28 */
     KartDriver *renderObj;    /* 0x2c */
     void *inputCmd;                  /* 0x30 */
     void *kartBody;                  /* 0x34 */
@@ -3573,24 +3562,24 @@ static inline void CmuMainBody(CarObjMainView *self, void *arg) {
     }
     case 0: {
         float t[16]; CmuMtx b; CmuMtx a2;
-        KartMovementMtxView *mv = self->movement;
+        KartMovement *mv = self->movement;
         const float *row = a2.f;
-        a2.f[0] = mv->mtx[0];
-        a2.f[1] = mv->mtx[1];
-        a2.f[2] = mv->mtx[2];
-        a2.f[3] = mv->mtx[3];
-        a2.f[4] = mv->mtx[4];
-        a2.f[5] = mv->mtx[5];
-        a2.f[6] = mv->mtx[6];
-        a2.f[7] = mv->mtx[7];
-        a2.f[8] = mv->mtx[8];
-        a2.f[9] = mv->mtx[9];
-        a2.f[10] = mv->mtx[10];
-        a2.f[11] = mv->mtx[11];
-        a2.f[12] = mv->mtx[12];
-        a2.f[13] = mv->mtx[13];
-        a2.f[14] = mv->mtx[14];
-        a2.f[15] = mv->mtx[15];
+        a2.f[0] = mv->previous[0][0];
+        a2.f[1] = mv->previous[0][1];
+        a2.f[2] = mv->previous[0][2];
+        a2.f[3] = mv->previous[0][3];
+        a2.f[4] = mv->previous[1][0];
+        a2.f[5] = mv->previous[1][1];
+        a2.f[6] = mv->previous[1][2];
+        a2.f[7] = mv->previous[1][3];
+        a2.f[8] = mv->previous[2][0];
+        a2.f[9] = mv->previous[2][1];
+        a2.f[10] = mv->previous[2][2];
+        a2.f[11] = mv->previous[2][3];
+        a2.f[12] = mv->previous[3][0];
+        a2.f[13] = mv->previous[3][1];
+        a2.f[14] = mv->previous[3][2];
+        a2.f[15] = mv->previous[3][3];
         if (a2.f[5] < (float)cos(0.7853981852531433)) {
             PfsVec axis;
             PfsVec colY;
@@ -5676,7 +5665,7 @@ int ItemTable_FindProjectileItem(ItemCatEntry20 *tbl, int count, int itemId) { /
     return -1;
 }
 
-void CarObject_GetWallPoint(Vec3 *out, CarObjAux304View *car) { /* 0x80051DD0 size:0x1C */
+void CarObject_GetWallPoint(Vec3 *out, KartMovement *car) { /* 0x80051DD0 size:0x1C */
     *out = car->wallPoint;
 }
 
