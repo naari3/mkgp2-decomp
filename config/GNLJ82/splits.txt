@@ -2784,7 +2784,7 @@ game/objview/clRBShootingStar.cpp:
 	.sdata      start:0x806CFC40 end:0x806CFC58
 	.sdata2     start:0x806D9440 end:0x806D9488
 
-game/zprobe/ZProbe.c:
+game/zprobe/ZProbe.cpp:
 	extab       start:0x80012044 end:0x80012054
 	extabindex  start:0x80026FE4 end:0x80026FFC
 	.text       start:0x8018F088 end:0x8018F1B0

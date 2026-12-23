@@ -973,9 +973,7 @@
     "@194": "lbl_8036E860",
     "@225": "lbl_8036E880",
     "@226": "lbl_8036E8A0",
-    "__RTTI__16clMapEffectParts": "data_804911C4_data_806CFAB8",
-    "__ct__10FlareStateFv": "ZProbe_Register",
-    "__dt__10FlareStateFv": "__dt__6ZProbeFv"
+    "__RTTI__16clMapEffectParts": "data_804911C4_data_806CFAB8"
   },
   "src/game/ShadowTree.c": {
     "__nw__FUl": "Alloc",
