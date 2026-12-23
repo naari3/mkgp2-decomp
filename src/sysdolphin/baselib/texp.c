@@ -800,7 +800,7 @@ extern int AssignColorKonst(HSD_TETev*, int, HSD_TExpRes*);
 extern int AssignAlphaKonst(HSD_TETev*, int, HSD_TExpRes*);
 extern GXTevAlphaArg alpha_reg_args[4];
 
-static inline int AssignAlphaReg(HSD_TETev* tev, int idx, HSD_TExpRes* res)
+static int AssignAlphaReg(HSD_TETev* tev, int idx, HSD_TExpRes* res)
 {
 
     HSD_TECnst* cnst;

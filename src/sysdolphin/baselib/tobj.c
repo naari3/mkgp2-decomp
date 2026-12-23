@@ -684,7 +684,7 @@ extern void* tobj_uv_mtx;
 extern f32 tobj_reflection_offset_u;
 extern f32 tobj_reflection_offset_v;
 extern int tobj_reflection_offset_on;
-static inline void TObjSetupTevModulateShadow(HSD_TObj* shadow)
+static void TObjSetupTevModulateShadow(HSD_TObj* shadow)
 {
     static HSD_TevDesc tevdesc = {
         NULL,           TEVCONF_MODE,  (GXTevStageID) (-1), GX_TEXCOORD_NULL,
@@ -706,7 +706,7 @@ static inline void TObjSetupTevModulateShadow(HSD_TObj* shadow)
     }
 }
 
-static inline void SetupEmbossBumpTev(HSD_TObj* bump)
+static void SetupEmbossBumpTev(HSD_TObj* bump)
 {
     static HSD_TevDesc tevdesc = {
         NULL,           TEVCONF_MODE, (GXTevStageID) (-1), GX_TEXCOORD_NULL,
@@ -1302,7 +1302,7 @@ extern int tobj_reflection_offset_on;
 static HSD_TexLODDesc default_lod = {
     GX_LIN_MIP_LIN, 0.0F, GX_FALSE, GX_FALSE, GX_ANISO_1,
 };
-static inline bool DifferentTluts(HSD_Tlut* t0, HSD_Tlut* t1)
+static bool DifferentTluts(HSD_Tlut* t0, HSD_Tlut* t1)
 {
     bool diff_tluts = true;
     if (t0->n_entries == t1->n_entries) {
