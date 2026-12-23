@@ -4,12 +4,13 @@
 /* Saturate_Double, Saturate_Int, Clamp_Int (0x80038778..0x800387D8): defined
  * in a header in the original. StrPcbDevice.c is built with -sym on, so they
  * go to this header's .text after that file's functions; the whole game
- * calls these copies. No exception table entries. That file is also built
- * with -inline deferred, which emits them last to first. */
+ * calls these copies. No exception table entries. The file includes this
+ * header after its own functions, so automatic inlining has not seen them
+ * there and the callers keep their calls. */
 #pragma push
 #pragma exceptions off
 
-int Clamp_Int(int v, int lo, int hi) {
+float Saturate_Double(float v, float lo, float hi) {
     if (v > hi) return hi;
     if (v < lo) return lo;
     return v;
@@ -21,7 +22,7 @@ int Saturate_Int(int v, int lo, int hi) {
     return v;
 }
 
-float Saturate_Double(float v, float lo, float hi) {
+int Clamp_Int(int v, int lo, int hi) {
     if (v > hi) return hi;
     if (v < lo) return lo;
     return v;
