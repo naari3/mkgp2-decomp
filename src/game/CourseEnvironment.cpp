@@ -408,7 +408,7 @@ void *CObj_GetViewMatrix_Cached(void *);
 void PSMTXCopy(void *, void *);
 void CObj_GetEyePosition(void *, void *);
 void clNormal3D_Exec(void *);
-void ZoneVisibility_Update(void *);
+void ZoneVisibility_Update(ZoneVisibility *);
 void clModelMgr_Update(clModelMgr *);
 unsigned char TaskBucket_UpdateGroup(void *, int);
 void JObj_Show(void *, HSD_JObj *, int);

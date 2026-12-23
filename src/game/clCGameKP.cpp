@@ -52,7 +52,7 @@ extern void KartPreview_Draw(void *);
 extern void SceneFog_Apply(void);
 extern void DebrisBurst_Draw(void *);
 extern void DemoVfx_Draw(void *);
-extern void HomingTarget_Draw(void *);
+extern void HomingTarget_Draw(struct EffectHandle *);
 extern float g_koopaFlameOuterScale;
 extern float g_koopaFlameOuterAlpha;
 extern float g_koopaFlameInnerScale;
