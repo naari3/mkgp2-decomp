@@ -45,7 +45,6 @@ extern "C" const Vec2 g_cardCheckTitlePos = { 430.0f, 100.0f };
 extern "C" const char *g_cardCheckCcNames[3] = {
     "50cc", "100cc", "150cc"
 };
-#define kCCNames g_cardCheckCcNames
 
 /* A table no code here reads: it only holds its place in .rodata. Cut by
  * value: fifteen RGB colours (black, green, orange, then blue), three scales and
@@ -898,7 +897,7 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
     text[3]->font = 0;
     TexMgr_SetTexture(text[0], "%d/8", this->cc + 5);
     TexMgr_SetTexture(text[1], GetTextureByIdAndLang(0x81, -1));
-    TexMgr_SetTexture(text[2], kCCNames[this->cc]);
+    TexMgr_SetTexture(text[2], g_cardCheckCcNames[this->cc]);
     TexMgr_SetTexture(text[3], GetTextureByIdAndLang(0x79, -1));
     text[0]->advance = -6.0f;
     text[3]->advance = -1.0f;
