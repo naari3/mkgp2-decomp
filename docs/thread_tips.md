@@ -6663,8 +6663,10 @@ units other threads hold. Remaining literal compares/assignments at the
 first pass: g_gameMode 113, g_ccClass 31, g_cupId 23, g_characterId 13.
 Kept as numbers for lack of a name source: cup 0 (collision file "grd"),
 g_roundIndex 0-7, SE ids (no name table in the DOL), item ids named "***".
-BGM (ClSound stream file table) and voice ids (RaceVoice file table) have
-names but live in lane 3's range.
+BgmId (lane 3): the BGM stream ids, named after kBgmDspFilenameTable's
+files, applied to the ClSound_PlayBgmStream / clStream_* callers and
+WeatherSystem's per-cup lists (not in the mkgp2-pc patched files).
+Voice ids (RaceVoice file table) have names but are not applied yet.
 
 ## Flags and state numbers (lane 1, 12-23)
 
