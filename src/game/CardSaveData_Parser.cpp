@@ -181,7 +181,6 @@ static const signed char kAppCode[3] = { 'M', 'K', 'A' };
 extern u32 isJapanese(void);
 extern void *memset(void *, int, unsigned int);
 extern u16 CardChar_ToSjis(u16);
-extern u8 NameCheck_CardName(u16 *);
 #include "game/clGame.h"
 
 /* `flag` is declared before `progress` so that, with copy propagation off,
@@ -378,7 +377,6 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
 
 extern void *memset(void *dst, int value, unsigned int size);
 extern u16 CardChar_ToSjis(u16 value);
-extern u8 NameCheck_CardName(u16 *name);
 
 /* Sizes are the actual symbols.txt string extents, not guessed SDA hints. */
 

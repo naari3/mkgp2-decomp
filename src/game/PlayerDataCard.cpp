@@ -30,8 +30,7 @@ extern void TitleDecode(void *, u8 *, u8 *, u8 *, u16, u8);
 extern void SetKartVariant(int);
 extern const char PlayerData_GrantItem_rodata_8039C718[];
 extern void *g_rankLog;
-extern int g_characterId;
-extern u8 g_allCupsComplete[3];
+#include "game/clGame.h"
 extern const char lbl_806DA0C0[8], lbl_806DA0C8[8], lbl_806DA0D0[7], lbl_806DA0D8[7];
 extern const char lbl_806DA0E0[5], lbl_806DA0E8[6], lbl_806DA0F0[7], lbl_806DA0F8[5];
 extern const char lbl_806DA100[5], lbl_806DA108[8];
@@ -289,7 +288,6 @@ u8 card_unpack_legacy_dispatch(LegacyCardData *, const void *, u8);
 void MemoryManager_TimedFree(void *);
 void SetCardVolumeFlagByte(u8);
 extern u8 g_cardFieldLayout[];
-extern u8 g_cardHasUra;
 }
 void *operator new(size_t);
 void operator delete(void *);
@@ -360,7 +358,6 @@ extern void calc_title_params(void *, u16 *, u8 *, u8, u8, u8);
 extern const char PlayerData_GrantItem_rodata_8039C718[];
 extern u8 g_cardFieldLayout[];
 extern void *g_rankLog;
-extern int g_ccClass;
 extern const char lbl_806DA0E0[5], lbl_806DA0E8[6], lbl_806DA0F0[7], lbl_806DA0F8[5];
 extern const char lbl_806DA100[5], lbl_806DA108[8];
 }
@@ -502,9 +499,6 @@ extern "C" int card_pack(PlayerData *self, u8 *out) {
 extern "C" {
 #include "game/types/PlayerData.h"
 
-extern int g_roundIndex;
-extern int g_ccClass;
-extern int g_cupId;
 
 int PlayerData_GetStreak(PlayerData *p) {
     return p->streak;

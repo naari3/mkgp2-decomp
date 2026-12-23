@@ -34,7 +34,7 @@ unsigned char Input_IsItemButtonPressed(int buttons);
 unsigned char IsRaceStarted(void);
 int IsTimerModeEnabled(void);
 void ItemUse_ResetAllKartUseSlots(void);
-unsigned char NameCheck_CardName(unsigned short *);
+unsigned char NameCheck_CardName(const unsigned short *name);
 void PlayerData_ResetForFlow(void);
 void ProcessSystemTick(const char *msg);
 void RaceFlow_ResetState_FullColdInit(void);
