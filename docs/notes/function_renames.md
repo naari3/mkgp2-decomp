@@ -665,3 +665,5 @@ Offset- or number-style names left alone, and why:
 - car.cpp (12-23, lane 1): the kart's speed effect is SpeedInitOwner (ef_speed.cpp)
   in clCarObject.h and CarObject.h too, not EffectSpeed; symbol
   __dt__20AIOwn<11EffectSpeed>Fv -> __dt__23AIOwn<14SpeedInitOwner>Fv.
+- car.cpp: its CarSubObject view is C7ItemOwners (CarBodyDamage.cpp), constructor (void *kart); symbol
+  __dt__21AIOwn<12CarSubObject>Fv -> __dt__21AIOwn<12C7ItemOwners>Fv where it appears.

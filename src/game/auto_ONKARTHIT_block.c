@@ -1451,18 +1451,19 @@ inline PlayCamera *CameraArg(const AIOwn<PlayCamera> &h) {
     PlayCamera *r = h.p;
     return r;
 }
-struct CarSubObject {
+/* The car body's damage actions (CarBodyDamage.cpp, defined there). */
+struct C7ItemOwners {
     char opaque[0x1c];
-    CarSubObject(clCarObject *);
-    ~CarSubObject();
+    C7ItemOwners(void *kart);
+    ~C7ItemOwners();
 };
 struct CarSubOwned {
     clCarObject *owner;
-    AIOwn<CarSubObject> sub;
+    AIOwn<C7ItemOwners> sub;
     int a8;
     int ac;
     int a10;
-    CarSubOwned(clCarObject *o) : owner(o), sub(new CarSubObject(o)), a8(-1), ac(-1), a10(0) {}
+    CarSubOwned(clCarObject *o) : owner(o), sub(new C7ItemOwners(o)), a8(-1), ac(-1), a10(0) {}
 };
 struct CarBlend4c {
     clCarObject *owner;
