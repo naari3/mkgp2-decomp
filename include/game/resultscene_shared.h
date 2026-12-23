@@ -1,7 +1,7 @@
 #ifndef GAME_RESULTSCENE_SHARED_H
 #define GAME_RESULTSCENE_SHARED_H
 
-#include "game/ConfettiField.h"
+#include "game/types/ConfettiField.h"
 #include "game/misc3d/Backup_Region.h"
 
 #include "game/sprite/Sprite.h"
@@ -177,7 +177,6 @@ extern void SpriteHandle_ResetAll(void);
 #include "game/types/SpriteHolder.h"
 
 extern "C" {
-extern void KartDriver_Dtor(void *k, int flag);
 }
 
 #include "game/types/ResCtrl.h"
@@ -643,14 +642,14 @@ extern void ProcessSystemTick(int);
 extern const short g_resultFrameAnimBase[4];
 }
 
-struct ResultDriver { char d[0x384]; ResultDriver(int a, int id, float *mtx, int b, int c, int d); };
+#include "game/types/KartDriver.h"
 
 struct ResultKartSlot {
     ResultKartSlot(int n) {
         float t[3][4];
         float s[3][4];
         float r[3][4];
-        driver = new ResultDriver(6, n, &out[0][0], 0, 0, 0);
+        driver = new KartDriver(6, n, &out[0][0], 0, 0, 0);
         id = n;
         x = -1000.0f;
         KartMovement_ResetOnGoal(driver);
@@ -664,8 +663,8 @@ struct ResultKartSlot {
         PSMTXTrans(t, -100.0f, -100.0f, -40.0f);
         PSMTXConcat(t, m, out);
     }
-    ~ResultKartSlot() { KartDriver_Dtor(driver, 1); }
-    ResultDriver *driver;
+    ~ResultKartSlot() { delete driver; }
+    KartDriver *driver;
     int id;
     float x;
     float out[3][4];
@@ -803,9 +802,9 @@ inline ResultFlakes::ResultFlakes() {
 }
 
 extern "C" {
-extern void KartDriver_TriggerSlotC3Action(ResultDriver *d, float t);
-extern void KartDriver_AddTirePitch(ResultDriver *d, float t);
-extern void RenderObj_ItemStateMachine_Timed(ResultDriver *d, int n, float a, float b);
+extern void KartDriver_TriggerSlotC3Action(KartDriver *d, float t);
+extern void KartDriver_AddTirePitch(KartDriver *d, float t);
+extern void RenderObj_ItemStateMachine_Timed(KartDriver *d, int n, float a, float b);
 extern float Saturate_Double(float v, float lo, float hi);
 
 static inline void Slot_ResetPose(ResultKartSlot *k) {

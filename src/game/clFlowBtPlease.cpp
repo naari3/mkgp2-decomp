@@ -43,11 +43,11 @@ unsigned char FaceEffect_IsSlotActive(int);
 int GetDisplayBufferIndex();
 short FaceEffect_GetEmblemId(int);
 int FaceEffect_GetEmblemRes(int);
-void RenderObj_ItemStateMachine_Timed(RankingDriver *, int, float, float);
+void RenderObj_ItemStateMachine_Timed(KartDriver *, int, float, float);
 void *TextRenderer_GetInstance();
 void TextRenderer_Draw(void *, void *, int);
 #include "game/LObjList.h"
-void KartDriver_RenderTimed(RankingDriver *, int, int);
+void KartDriver_RenderTimed(KartDriver *, int, int);
 }
 #include "game/types/clCamera.h"
 #include "game/types/LObjList.h"
@@ -77,7 +77,7 @@ public:
     virtual void Draw();
     const RankingPlacement *placement;
     RankingSpriteSlot back, front, mark;
-    RankingDriverSlot driver;
+    AIOwn<KartDriver> driver;
     float from, to, speed, time, value;
     clCamera *scene;
     LObjList *lights;
@@ -331,7 +331,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
       placement(&rankingPlacements[position]),
       back(new Sprite(0x1E1, 1, 0)), front(new Sprite(0x1E0, 1, 0)),
       mark(new Sprite(0xCA, 1, 0)),
-      driver(new RankingDriver(6, character, matrix, 0, 0, variant == 1 ? RankingDriverAlternate : RankingDriverNormal)),
+      driver(new KartDriver(6, character, matrix, 0, 0, variant == 1 ? RankingDriverAlternate : RankingDriverNormal)),
       speed(0.0f), time(0.0f), scene(scene_), lights(lights_), y(panelY), hideMark(0) {
     alternate = 0;
     labelVariant = 0;

@@ -27,7 +27,7 @@ struct EffectSteering;
 struct SpeedInitOwner;
 struct ItemEffectTable;
 struct ItemSecondaryLane;
-struct WarpAutoRun;
+struct clWarpAutoRun;
 struct CollisionObject;
 struct ItemObject;
 struct Vec3;
@@ -53,7 +53,7 @@ public:
     AIOwn<SpeedInitOwner> speed;            /* 0x48: ef_speed.cpp */
     AIOwn<ItemEffectTable> effectTable;            /* 0x4c */
     AIOwn<ItemSecondaryLane> secondary;            /* 0x50 */
-    AIOwn<WarpAutoRun> autoRun;             /* 0x54 */
+    AIOwn<clWarpAutoRun> autoRun;             /* 0x54 */
     CollisionObject *probe58;                  /* 0x58 */
     CollisionObject *probe5c;                  /* 0x5c */
     float worldMatrix[12];                   /* 0x60 */

@@ -12,6 +12,7 @@
 #include "game/types/TornadoEffect.h"
 #include "game/types/KartAudioChannel.h"
 #include "game/types/CollisionObject.h"
+#include "game/types/SteerMgr.h"
 
 struct AIPosition {
     float x, y, z;
@@ -30,12 +31,6 @@ struct AIRun2 : AIRun {
 struct AIRun1 : AIRun {
     char opaque[0x194];
     AIRun1(KartDriver *, TornadoEffect *, int, int, int);
-};
-/* SteeringMgr_Init / SteerMgr_dtor. */
-struct AISteering {
-    char opaque[0x118];
-    AISteering(KartDriver *, TornadoEffect *);
-    ~AISteering();
 };
 /* DriveBehavior_ctor / DriveBehavior_dtor. */
 struct AIAux {

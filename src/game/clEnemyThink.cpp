@@ -52,7 +52,7 @@ public:
     AIOwn<CollisionObject> extra;                 /* 0x1C */
     AIOwn<AIRun> run;                     /* 0x20 */
     AIOwn<clEnemyItemInterface> item;     /* 0x24 */
-    AIOwn<AISteering> steering;           /* 0x28 */
+    AIOwn<SteerMgr> steering;           /* 0x28 */
     AIOwn<AIAux> aux;                     /* 0x2C */
     AIPosition position;                  /* 0x30 */
     AIPosition previous;                  /* 0x3C */
@@ -84,7 +84,6 @@ extern void TornadoEffect_ApplyItemVisual_Compact(void *, int, int);
 extern void TornadoEffect_ApplyItemVisual_Primary(void *, int);
 extern void PhysicsState_SetItemHitMode(void *, int);
 extern void PhysicsState_SetScale(void *, float);
-extern void SteerMgr_ClearItem(void *);
 void AI_UpdateItemEffects(class clEnemyThink *self);
 }
 
@@ -111,7 +110,6 @@ extern int KartItem_CancelIfNotForced(void *item);
 #include "game/ItemEffectBusPrivate.h"
 extern "C" {
 extern float *KartDriver_GetKartRootMtx(void *);
-extern void SteerMgr_ForcePosture(void *, int);
 }
 static inline unsigned char HasFlag(unsigned long long flags, unsigned long long mask) {
     if ((flags & mask) == 0) return 0;
@@ -135,7 +133,6 @@ extern "C" {
 unsigned char ItemObject_GetWorkByte(void *, int);
 int EnemyItemTable_GetCooldown(void *, int);
 int EnemyItemTable_GetReaction(void *, int);
-void SteerMgr_ApplyItemHit(void *, int, void *);
 void DriveBehavior_QueueItemReaction(void *, int);
 void KartItemAudio_PlaySEByItemId(void *, int);
 }
@@ -209,9 +206,9 @@ struct KCMatrix {
 };
 extern "C" {
 extern void *g_shadowAreaMgr;
-unsigned char SteerMgr_IsBlocking(void *),SteerMgr_IsDone(void *),DriveBehavior_GetWpType9Flag(void *),DriveBehavior_ShouldSpin(void *);
-float SteerMgr_GetScale(void *),DriveBehavior_GetSpeedFactor(void *),DriveBehavior_GetSpeedScale(void *),DriveBehavior_GetAcceleration(void *);
-int SteerMgr_GetState(void *),SteerMgr_GetPush(void *),PhysicsState_IsColliding(void *);
+unsigned char DriveBehavior_GetWpType9Flag(void *),DriveBehavior_ShouldSpin(void *);
+float DriveBehavior_GetSpeedFactor(void *),DriveBehavior_GetSpeedScale(void *),DriveBehavior_GetAcceleration(void *);
+int PhysicsState_IsColliding(void *);
 void PhysicsState_SetAccel(void *,int),PhysicsState_SetBrake(void *,int);
 void PhysicsState_SetSpeedImmediate(void *,float,float),PhysicsState_AccelInterpolate(void *,float,float);
 void PhysicsState_SetYawBias(void *,float),PhysicsState_SetTurnStep(void *,float);
@@ -221,9 +218,9 @@ int WarpZone_FindContaining(void *,float,float,float);
 void WarpZone_CalcExitPosition(void *, int, float *, float *, float *, float *, float, float, float);
 void PhysicsState_AddYaw(void *,float),PhysicsState_RenewLine(void *);
 void RenderObj_ToggleLapSegment(void *,int),KartPhysics_UpdateSmoothing(void *);
-void PhysicsState_AddPush(void *,int),SteerMgr_SetHold(void *,int),SteerMgr_Update(void *),DriveBehavior_Update(void *),PhysicsState_StartSpin(void *);
+void PhysicsState_AddPush(void *,const float *),DriveBehavior_Update(void *),PhysicsState_StartSpin(void *);
 int PhysicsState_GetCollisionKartIdx(void *);
-KCMatrix *SteerMgr_GetRotMatrix(void *),*DriveBehavior_GetMatrix(void *),*PhysicsState_GetOrientMatrixPtr(void *),*SteerMgr_GetTransMatrix(void *);
+KCMatrix *DriveBehavior_GetMatrix(void *),*PhysicsState_GetOrientMatrixPtr(void *);
 AIPosition *PhysicsState_GetPositionPtr(void *);
 void *KartDriver_GetJObjRootIfReady(void *);
 void PSMTXMultVec(const void *,const void *,void *),PSVECAdd(const void *,const void *,void *),PSVECScale(const void *,void *,float);
@@ -282,7 +279,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int arg)
     extra.reset(new CollisionObject(1, id));
     run.reset(0);
     item.reset(0);
-    steering.reset(new AISteering(driver.p, tornado.p));
+    steering.reset(new SteerMgr(driver.p, tornado.p));
     aux.reset(new AIAux(driver.p, tornado.p));
     path = g_pathSystem;
     pathId = -1;
@@ -387,12 +384,12 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     self->previous.x=self->position.x;
     self->previous.y=self->position.y;
     self->previous.z=self->position.z;
-    if (SteerMgr_IsBlocking(self->steering.p)) PhysicsState_SetAccel(self->run.p,0);
+    if (self->steering.p->IsBlocking()) PhysicsState_SetAccel(self->run.p,0);
     else PhysicsState_SetAccel(self->run.p,1);
-    if (SteerMgr_IsDone(self->steering.p)) PhysicsState_SetBrake(self->run.p,0);
+    if (self->steering.p->IsDone()) PhysicsState_SetBrake(self->run.p,0);
     else PhysicsState_SetBrake(self->run.p,1);
     void *aux=self->aux.p;
-    float steeringScale=SteerMgr_GetScale(self->steering.p);
+    float steeringScale=self->steering.p->GetScale();
     float auxScale=DriveBehavior_GetSpeedFactor(aux);
     float scale=auxScale*steeringScale;
     if(scale<1.0f) PhysicsState_SetSpeedImmediate(self->run.p,self->minSpeed*scale,self->maxSpeed*scale);
@@ -402,7 +399,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     physics=self->run.p;
     PhysicsState_SetTurnStep(physics,DriveBehavior_GetAcceleration(self->aux.p));
     int grounded=0;
-    if(SteerMgr_GetState(self->steering.p)==0 && !DriveBehavior_GetWpType9Flag(self->aux.p)) grounded=1;
+    if(self->steering.p->GetState()==0 && !DriveBehavior_GetWpType9Flag(self->aux.p)) grounded=1;
     PhysicsState_SetGrounded(self->run.p,grounded);
     PhysicsState_SetWarped(self->run.p,0);
     void *warp=WarpDashMgr_GetInstance(0);
@@ -419,10 +416,10 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     }
     KartPhysics_UpdateSmoothing(self->run.p);
     physics=self->run.p;
-    PhysicsState_AddPush(physics,SteerMgr_GetPush(self->steering.p));
-    void *steering=self->steering.p;
-    SteerMgr_SetHold(steering,PhysicsState_IsColliding(self->run.p));
-    SteerMgr_Update(self->steering.p);
+    PhysicsState_AddPush(physics,self->steering.p->GetPush());
+    SteerMgr *steering=self->steering.p;
+    steering->SetHold(PhysicsState_IsColliding(self->run.p));
+    self->steering.p->Update();
     DriveBehavior_Update(self->aux.p);
     if(DriveBehavior_ShouldSpin(self->aux.p)) PhysicsState_StartSpin(self->run.p);
     void *bus=self->driver.p->itemBus;
@@ -431,7 +428,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     KCMatrix mat;
     const float *baseRow=&mat.m[0][0];
     {
-        KCMatrix *rhs = SteerMgr_GetRotMatrix(self->steering.p);
+        KCMatrix *rhs = (KCMatrix *)self->steering.p->GetRotMatrix();
         const float *row = baseRow;
         mat.multiply<const float *&>(*rhs, row);
     }
@@ -460,7 +457,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     AIPosition *pos=PhysicsState_GetPositionPtr(self->run.p);
     self->position.x=pos->x; self->position.y=pos->y; self->position.z=pos->z;
     mat.setTranslation(self->position);
-    mat.multiply<const float *&>(*SteerMgr_GetTransMatrix(self->steering.p),baseRow);
+    mat.multiply<const float *&>(*(KCMatrix *)self->steering.p->GetTransMatrix(),baseRow);
     KCMatrix scaled;
     for (int i = 0; i < 3; ++i) {
         scaled.m[i][i] = 1.2f;
@@ -696,7 +693,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
         ((clEnemyItemDegu *)self->item.p)->Cancel();
         break;
     }
-    SteerMgr_ApplyItemHit(self->steering.p, item, itemObj);
+    self->steering.p->ApplyItemHit(item, (char *)itemObj);
     DriveBehavior_QueueItemReaction(self->aux.p, item);
     KartItemAudio_PlaySEByItemId(self->audio.p, item);
     return 1;
@@ -730,7 +727,7 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
     strength = 0.5f * (16.0f - distance);
     dx *= strength; dy *= strength; dz *= strength;
     self->position.x += dx; self->position.y += dy; self->position.z += dz;
-    if (((status->mask & 0x20000000) != 0)) SteerMgr_ForcePosture(self->steering.p, 2);
+    if (((status->mask & 0x20000000) != 0)) self->steering.p->ForcePosture(2);
     return 1;
 }
 #pragma opt_common_subs reset
@@ -863,7 +860,7 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
             PhysicsState_SetItemHitMode(self->run.p, 1);
             break;
         case 24:
-            SteerMgr_ClearItem(self->steering.p);
+            self->steering.p->ClearItem();
             self->category = category;
             ItemEffectBus_ApplyItemConfirm(bus, 0x26);
             TornadoEffect_ApplyItemVisual_Compact(self->tornado.p, 0x26, 1);

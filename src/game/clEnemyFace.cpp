@@ -15,15 +15,15 @@ static inline unsigned char FaceHidden(KartDriver *k) {
     return (k->itemBus->mask & 0x8000000000ULL) == 0 ? 0 : 1;
 }
 
-static inline void FaceScale(clEFaceModel *model, float scale) {
+static inline void FaceScale(clEFacePoly *model, float scale) {
     model->scale = scale;
-    model->sub->scale = scale;
+    model->effect->faceScale = scale;
 }
 
-static inline void FacePosition(clEFaceModel *model, clEFace3D *face) {
-    model->x = face->position.x;
-    model->y = face->position.y;
-    model->z = face->position.z;
+static inline void FacePosition(clEFacePoly *model, clEFace3D *face) {
+    model->pos.x = face->position.x;
+    model->pos.y = face->position.y;
+    model->pos.z = face->position.z;
 }
 
 static inline void FaceDepthRange(clCamera *scene) {
@@ -51,8 +51,8 @@ clEnemyFace::clEnemyFace(void *path, int p) : state(1), param(p), holder(0) {
             if (slot != GetDisplayBufferIndex(e->kart) && slot != 6) {
                 karts[i] = e->kart;
                 faces[i] = new clEFace3D(e->kart, param);
-                icons[i] = new FaceIcon(e->kart, param);
-                rings[i] = new FaceRing(e->kart, param);
+                icons[i] = new clEName3D(e->kart, param);
+                rings[i] = new clENo3D(e->kart, param);
             }
         }
         dist[i] = 0.0f;
@@ -191,8 +191,8 @@ void clEnemyFace::Update() {
                 FaceScale(f->model, s);
                 f->model->Update();
             }
-            icons[k]->Update();
-            rings[k]->Update();
+            icons[k]->Draw();
+            rings[k]->Draw();
         }
     }
 }
@@ -209,11 +209,11 @@ void clEnemyFace::Draw() {
     for (int i = 0; i < 4; i++) {
         int k = order[i];
         if (faces[k]) {
-            icons[k]->Reset();
-            rings[k]->Reset();
+            icons[k]->Update();
+            rings[k]->Update();
             *(Vec3c *)&faces[k]->position.x = world[k]; /* struct copy into x/y/z */
-            icons[k]->Place(&screen[k]);
-            rings[k]->Place(&screen[k]);
+            icons[k]->SetPos(&screen[k].x);
+            rings[k]->SetPos(&screen[k].x);
             faces[k]->scale = faceScale[k];
             icons[k]->scale = iconScale[k];
             rings[k]->scale = iconScale[k];

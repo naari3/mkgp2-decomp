@@ -594,16 +594,16 @@ unsigned char *PlayerData_Reset(PlayerData *self, unsigned char updateVolume) {
 
 #pragma push
 #pragma use_lmw_stmw on
-void PlayerData_Construct(PlayerData *self, int character, int count, int b, int c,
+void PlayerData::Construct(int character, int count, int b, int c,
     unsigned char freePlay, unsigned char allRare, unsigned char special,
     int value, int coins, unsigned char allItems) {
-    strcpy((char *)self->name, g_defaultPlayerNames[character][isJapanese()]);
-    self->wins = value;
-    self->coinMilage = coins;
-    self->special = special;
-    if (freePlay == 1) self->playsLeft = 0;
-    if (special == 1) self->playsLeft = 0;
-    if (self->special != 1) {
+    strcpy((char *)this->name, g_defaultPlayerNames[character][isJapanese()]);
+    this->wins = value;
+    this->coinMilage = coins;
+    this->special = special;
+    if (freePlay == 1) this->playsLeft = 0;
+    if (special == 1) this->playsLeft = 0;
+    if (this->special != 1) {
         int modes[3] = { count, b, c };
         int cc;
         int mode;
@@ -623,25 +623,25 @@ void PlayerData_Construct(PlayerData *self, int character, int count, int b, int
                             g_roundIndex = r;
                             CardReward_RollRandomItem();
                             CardReward_Pick(cup, round);
-                            PlayerData_GrantItem(self, CardReward_GetItem(), 1);
+                            PlayerData_GrantItem(this, CardReward_GetItem(), 1);
                         }
-                        self->cupRank[cc][cup - 1] = mode == 0 ? 5 : 10;
+                        this->cupRank[cc][cup - 1] = mode == 0 ? 5 : 10;
                     }
                 }
             }
         }
         if (allItems == 1) {
-            for (i = 14; i <= 59; i++) self->unlockFlags[i] = 1;
-            for (i = 3; i <= 48; i++) self->extraFlags[i] = 1;
+            for (i = 14; i <= 59; i++) this->unlockFlags[i] = 1;
+            for (i = 3; i <= 48; i++) this->extraFlags[i] = 1;
         }
         if (allRare == 1) {
-            self->extraFlags[0] = 1;
-            self->extraFlags[1] = 1;
-            self->extraFlags[2] = 1;
+            this->extraFlags[0] = 1;
+            this->extraFlags[1] = 1;
+            this->extraFlags[2] = 1;
         } else {
-            self->extraFlags[0] = RollRareItem() != 0;
-            self->extraFlags[1] = RollRareItem() != 0;
-            self->extraFlags[2] = RollRareItem() != 0;
+            this->extraFlags[0] = RollRareItem() != 0;
+            this->extraFlags[1] = RollRareItem() != 0;
+            this->extraFlags[2] = RollRareItem() != 0;
         }
         {
             int maximum;
@@ -700,28 +700,28 @@ unsigned char PlayerData_HasItem(unsigned char *self, int id, unsigned char alia
 
 #pragma push
 #pragma use_lmw_stmw on
-void PlayerData_RefreshAllCupsComplete(PlayerData *self) {
+void PlayerData::RefreshAllCupsComplete() {
     int cc;
     for (cc = 0; cc < 3; cc++) {
-        if (AllCupsCompleteSigned(self, cc) == 1) g_allCupsComplete[cc] = 1;
+        if (AllCupsCompleteSigned(this, cc) == 1) g_allCupsComplete[cc] = 1;
     }
 }
 #pragma pop
 
 #pragma push
 #pragma use_lmw_stmw on
-void PlayerData_RecordRoundClear(PlayerData *self, int cup, int round, unsigned char update) {
+void PlayerData::RecordRoundClear(int cup, int round, unsigned char update) {
     g_pendingEnding = -1;
     if (update) {
-        PlayerData old = *self;
+        PlayerData old = *this;
         int award = -1;
         int cc = g_ccClass;
         if (round <= 3) {
-            if (self->cupRank[cc][cup] < round + 1) self->cupRank[cc][cup] = round + 1;
+            if (this->cupRank[cc][cup] < round + 1) this->cupRank[cc][cup] = round + 1;
         } else {
-            if (self->cupRank[cc][cup] < round + 2) self->cupRank[cc][cup] = round + 2;
+            if (this->cupRank[cc][cup] < round + 2) this->cupRank[cc][cup] = round + 2;
         }
-        if (old.cupRank[cc][cup] != self->cupRank[cc][cup]) {
+        if (old.cupRank[cc][cup] != this->cupRank[cc][cup]) {
             RoundResult *status = RoundResult_GetInstance();
             status->rankImproved = 1;
             if (cc == 1) award = 2;
@@ -747,43 +747,45 @@ void PlayerData_RecordRoundClear(PlayerData *self, int cup, int round, unsigned 
             g_pendingEnding = award;
             RoundResult_GetInstance()->ending = award;
         }
-        if (AllCupsComplete(self, cc) == 1) g_allCupsComplete[cc] = 1;
-        self->lastClearCupClass = cc;
-        self->lastClearCupUra = round >= 4;
+        if (AllCupsComplete(this, cc) == 1) g_allCupsComplete[cc] = 1;
+        this->lastClearCupClass = cc;
+        this->lastClearCupUra = round >= 4;
     }
 }
 #pragma pop
 
 #pragma push
 #pragma use_lmw_stmw on
-void PlayerData_SetMissGp(PlayerData *self) {
-    if (self->missGp == 0) {
-        self->missGp = 1;
+void PlayerData::SetMissGp() {
+    if (this->missGp == 0) {
+        this->missGp = 1;
     }
 }
 #pragma pop
 
-void PlayerProgress_MarkCourseCompleted(PlayerProgress *self) {
+void PlayerData::MarkCourseCompleted() {
     int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
     int cc = g_ccClass;
     if (cc <= 0 || cc > 2) return;
-    self = (PlayerProgress *)((unsigned char *)self + (cc - 1) * 32);
-    self = (PlayerProgress *)((unsigned char *)self + index);
-    if (self->completed[0][0] == 0) {
+    PlayerData *p = (PlayerData *)((unsigned char *)this + (cc - 1) * 32);
+    p = (PlayerData *)((unsigned char *)p + index);
+    unsigned char *flag = &p->completed[0][0][0];
+    if (*flag == 0) {
         RoundResult *result = RoundResult_GetInstance();
         result->firstClear = 1;
-        self->completed[0][0] = 1;
+        *flag = 1;
     }
 }
 
-void PlayerProgress_MarkCourseVisited(PlayerProgress *self) {
+void PlayerData::MarkCourseVisited() {
     int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
     int cc = g_ccClass;
     if (cc <= 0 || cc > 2) return;
-    self = (PlayerProgress *)((unsigned char *)self + (cc - 1) * 32);
-    self = (PlayerProgress *)((unsigned char *)self + index);
-    if (self->visited[0][0] == 0) {
-        self->visited[0][0] = 1;
+    PlayerData *p = (PlayerData *)((unsigned char *)this + (cc - 1) * 32);
+    p = (PlayerData *)((unsigned char *)p + index);
+    unsigned char *flag = &p->visited[0][0][0];
+    if (*flag == 0) {
+        *flag = 1;
     }
 }
 
@@ -816,24 +818,24 @@ void PlayerData_RecordCupClear(PlayerData *self, int cup, int mode, unsigned cha
 
 #pragma push
 #pragma use_lmw_stmw on
-void PlayerData_GrantSpecialItems(PlayerData *self, unsigned char a, unsigned char b, unsigned char c, int d) {
+void PlayerData::GrantSpecialItems(unsigned char a, unsigned char b, unsigned char c, int d) {
     if (a == 1) {
-        PlayerData_GrantItem(self, 0x3A, 1);
+        PlayerData_GrantItem(this, 0x3A, 1);
     }
     if (b == 1) {
-        PlayerData_GrantItem(self, 0x3F, 1);
+        PlayerData_GrantItem(this, 0x3F, 1);
     }
     if (c == 1) {
-        PlayerData_GrantItem(self, 0x33, 1);
+        PlayerData_GrantItem(this, 0x33, 1);
     }
     if (a == 1 || b == 1 || c == 1) {
         SoundMgr_Play(1);
-        if (self->title == 0) {
-            self->title = 0x72;
+        if (this->title == 0) {
+            this->title = 0x72;
         }
     }
-    self->volumeFlag = 1;
-    SetCardVolumeFlagByte(self->volumeFlag);
+    this->volumeFlag = 1;
+    SetCardVolumeFlagByte(this->volumeFlag);
     if (d == 0) {
         return;
     }
@@ -909,17 +911,17 @@ int PlayerData_GetItemTotal(PlayerData *p) {
     return ExcludePairs(p, 0x79);
 }
 
-void PlayerData_IncPlayCount(PlayerData *p) {
-    if (p->playCount < 50) {
-        p->playCount++;
+void PlayerData::IncPlayCount() {
+    if (this->playCount < 50) {
+        this->playCount++;
     }
 }
 
-void PlayerData_SetVariant(PlayerData *p, int v) {
+void PlayerData::SetVariant(int v) {
     if (v < 0 || v >= 13) {
         v = 0;
     }
-    p->variant = v;
+    this->variant = v;
 }
 
 void SetKartVariantOnPlayer(PlayerData *p, int v) {

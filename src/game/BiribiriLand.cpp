@@ -23,7 +23,7 @@ extern "C" {
 void DrawEffect_TickAndCull(void);
 #include "game/ItemObjectManager.h"
 #include "game/types/ItemObject.h"
-void KartItem_RenderPipelinedWithEffects(void *car, int arg);
+#include "game/car.h"
 void Object_RenderJObjIfWithinRange(void *o);
 void Object_RenderJObjTree(void *o, int mask);
 void Object_SetJObjPositionZ(void *o, float v);
@@ -180,11 +180,6 @@ typedef float BiribiriMtx[3][4];
 extern "C" {
 void CObj_GetInterest(void *scene, Vec *v);
 void CObj_GetEyePosition(void *scene, Vec *v);
-void CarObject_ApplyInput(void *car, float steering, float accelerator, float brake, unsigned char started);
-float CarObject_CalcSpeedRatio(void *car);
-void CarObject_FrameUpdate(void *car, int arg);
-void *CarObject_GetRenderObj(void *car);
-void CarObject_HandleObstacleHit(void *car, ItemObject *info);
 #include "game/ChallengeGoalCamera.h"
 void *GetInputManager(void);
 void HUD_FrameUpdate(void *hud);
@@ -192,11 +187,8 @@ clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
 #include "game/RaceContext.h"
 BiribiriMtx *KartDriver_GetKartRootMtx(void *obj);
 void KartItem_CancelActiveEffect(void *car);
-float KartItem_GetCurrentSpeedWithBonus(void *car);
-void KartItem_UpdateShadowBillboardAndViewport(void *car, void *scene, int arg);
 void KartMovement_ResetOnGoal(void *obj);
 void KartMovement_ResetOnTimeout(void *obj);
-void KartMovement_SetSpeedScale(void *car, float scale);
 void KartReaction_Rear(void *obj);
 void LakituStart_UpdateCountdown(void *lakitu);
 int MiniGame_GetTimerValue(void);
@@ -610,7 +602,6 @@ void CourseObjectManager_Init(void);
 #include "game/clGameMain.h"
 struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/clItemBoxManager.h"
-void CarObject_SetPosition(void *car, Vec *pos);
 void Vec3_Normalize(Vec *src, Vec *dst);
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 void Scene3D_SetupProjection(void *scene, float a, float b);

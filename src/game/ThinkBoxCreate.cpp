@@ -162,7 +162,7 @@ AIOwn<KartAudioChannel> audio;
 AIOwn<CollisionObject> extra;
 AIOwn<AIRun> run;
 AIOwn<AIItem> item;
-AIOwn<AISteering> steering;
+AIOwn<SteerMgr> steering;
 AIOwn<AIAux> aux;
 AIPosition position;
 AIPosition previous;
@@ -300,33 +300,28 @@ static inline void ResetRecordSlot(AIPairRecord *p)
     p->avoidTimer = -1;
 }
 
-extern "C" AISystem *AI_SystemDtor(AISystem *self, short deleting)
+AISystem::~AISystem()
 {
-    if (self) {
-        int offset = 7 * sizeof(Read_U32[0]);
-        for (int i = 7; i >= 0; --i, offset -= (int)sizeof(Read_U32[0])) {
-            AIOwnedController **slot = (AIOwnedController **)((char *)&Read_U32 + offset);
-            if (*slot) {
-                delete *slot;
-                *slot = 0;
-            }
+    int offset = 7 * sizeof(Read_U32[0]);
+    for (int i = 7; i >= 0; --i, offset -= (int)sizeof(Read_U32[0])) {
+        AIOwnedController **slot = (AIOwnedController **)((char *)&Read_U32 + offset);
+        if (*slot) {
+            delete *slot;
+            *slot = 0;
         }
-        for (unsigned int offset = 0; offset < sizeof(g_aiPairRecords); offset += sizeof(AIPairRecord)) {
-            ResetRecordSlot((AIPairRecord *)((char *)&g_aiPairRecords + offset));
-        }
-        EnemyParam_ReleaseAux();
-        EnemyItemTable_ReleaseAux();
-        PathFollower_ReleaseAuxAlloc();
-        PathFollower_ReleaseGlobalAlloc();
-        clEnemyParam4Player_Release();
-        clEnemyParam_Release();
-        EnemyItemTable_Release();
-        g_aiCollisionMgr = 0;
-        g_pathSystem = 0;
-        if (self) MemoryManager_TimedFree(self->box.p);
-        if (deleting > 0) MemoryManager_TimedFree(self);
     }
-    return self;
+    for (unsigned int offset = 0; offset < sizeof(g_aiPairRecords); offset += sizeof(AIPairRecord)) {
+        ResetRecordSlot((AIPairRecord *)((char *)&g_aiPairRecords + offset));
+    }
+    EnemyParam_ReleaseAux();
+    EnemyItemTable_ReleaseAux();
+    PathFollower_ReleaseAuxAlloc();
+    PathFollower_ReleaseGlobalAlloc();
+    clEnemyParam4Player_Release();
+    clEnemyParam_Release();
+    EnemyItemTable_Release();
+    g_aiCollisionMgr = 0;
+    g_pathSystem = 0;
 }
 #pragma opt_propagation reset
 #pragma use_lmw_stmw reset

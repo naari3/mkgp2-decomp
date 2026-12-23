@@ -22,7 +22,6 @@
  * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
  */
 #include "game/clstream/ClStream.h"
-#include "game/ConfettiField.h"
 #include "game/misc3d/Backup_Region.h"
 #include "game/HomingMarker.h"
 #include "game/clFlow.h"
@@ -774,12 +773,6 @@ struct clCSPartsNamcam : clCSSceneAttract::clTaskInterface {
     }
 };
 
-class KartDrv {
-public:
-    char data[0x384];
-    KartDrv();
-};
-
 class TornadoFx {
 public:
     char data[0x154];
@@ -862,7 +855,7 @@ class clCSPartsKart : public clItemBoxResponder {
 public:
     virtual ~clCSPartsKart();
     virtual int Respond(float *x, float *y, float *z);
-    KartDrv *robj;
+    KartDriver *robj;
     TornadoFx *effect;
     float mtx[3][4];
     float pos[3];
@@ -872,7 +865,7 @@ public:
         pos[0] = 0.0f;
         pos[1] = 0.0f;
         pos[2] = 0.0f;
-        robj = new KartDrv;
+        robj = new KartDriver;
         KartDriver_InitFull(robj, 0, id, mtx, slot, 0, 0);
         effect = new TornadoFx(0, robj, 0.0f, 0.0f, id, 1, 0.0f);
     }
@@ -1041,7 +1034,7 @@ public:
     char pad2A[2];
     unsigned int keyIdx;
     float keyT;
-    KartDrv *drivers[6];
+    KartDriver *drivers[6];
     TornadoFx *effects[6];
     float mtx[6][3][4];
     void *jobjs[6];
@@ -1346,7 +1339,7 @@ public:
     RaceCam *objs[21];
     void *lists[21];
     void *models[21];
-    KartDrv *drivers[11];
+    KartDriver *drivers[11];
     TornadoFx *effects[11];
     float mtx[11][3][4];
     unsigned char active[11];
@@ -1833,7 +1826,7 @@ inline void clCSPartsExplain::Update() {
     SetCourseScene3D(this->cam);
 
     for (i = 0; i < 2; i++) {
-        ItemEffectBus_SnapshotAndFullReset(((KartDriver *)this->objs[i]->robj)->itemBus);
+        ItemEffectBus_SnapshotAndFullReset(this->objs[i]->robj->itemBus);
         this->jobjs[i] = ResolveJointByName(this->scene, (char *)g_dkDemoJointNames[i]);
         jobj = this->jobjs[i];
         if (jobj != 0) {
@@ -1853,7 +1846,7 @@ inline void clCSPartsExplain::Update() {
         }
         RenderObj_ItemStateMachine_Timed(this->objs[i]->robj, 0, 0.0f, 0.0f);
         TornadoEffect_Tick(this->objs[i]->effect, 0);
-        ItemEffectBus_TickTornadoCooldown(((KartDriver *)this->objs[i]->robj)->itemBus);
+        ItemEffectBus_TickTornadoCooldown(this->objs[i]->robj->itemBus);
     }
 
     t = this->t;
@@ -2119,7 +2112,7 @@ inline void clCSPartsSales::Draw() {
         this->cam->Render();
     }
     if (this->confettiOn) {
-        ConfettiField_Draw(this->confetti);
+        this->confetti->Draw();
     }
     SpriteHandle_DrawSingleLayer(0);
     this->list->FlushAll();
@@ -2227,7 +2220,7 @@ inline void clCSPartsSales::Update() {
     SetCourseScene3D(this->cam);
     CourseScene_UpdateJoints(this);
     for (n = 0; n < 6; n++) {
-        ItemEffectBus_SnapshotAndFullReset(((KartDriver *)this->drivers[n])->itemBus);
+        ItemEffectBus_SnapshotAndFullReset(this->drivers[n]->itemBus);
     }
     for (i = 0;; i++) {
         if (kDemoItemEvents[i].time < 0.0f) {
@@ -2235,16 +2228,16 @@ inline void clCSPartsSales::Update() {
         }
             if (this->t == kDemoItemEvents[i].time) {
                 if (kDemoItemEvents[i].set) {
-                    ItemEffectBus_ApplyItemEventSet(((KartDriver *)this->drivers[kDemoItemEvents[i].kart])->itemBus, kDemoItemEvents[i].item, 1);
+                    ItemEffectBus_ApplyItemEventSet(this->drivers[kDemoItemEvents[i].kart]->itemBus, kDemoItemEvents[i].item, 1);
                     TornadoEffect_ApplyItemVisual_Secondary(this->effects[kDemoItemEvents[i].kart], kDemoItemEvents[i].item, 1);
                     if (kDemoItemEvents[i].item == 50) {
-                        ((KartDriver *)this->drivers[kDemoItemEvents[i].kart])->itemBus->slipYawRate = 0.20943947f;
+                        this->drivers[kDemoItemEvents[i].kart]->itemBus->slipYawRate = 0.20943947f;
                     }
                 } else {
-                    ItemEffectBus_ApplyItemEventClear(((KartDriver *)this->drivers[kDemoItemEvents[i].kart])->itemBus, kDemoItemEvents[i].item);
+                    ItemEffectBus_ApplyItemEventClear(this->drivers[kDemoItemEvents[i].kart]->itemBus, kDemoItemEvents[i].item);
                     TornadoEffect_ApplyItemVisual_Primary(this->effects[kDemoItemEvents[i].kart], kDemoItemEvents[i].item);
                     if (kDemoItemEvents[i].item == 50) {
-                        ((KartDriver *)this->drivers[kDemoItemEvents[i].kart])->itemBus->slipYawRate = 0.0f;
+                        this->drivers[kDemoItemEvents[i].kart]->itemBus->slipYawRate = 0.0f;
                     }
                 }
             }
@@ -2278,7 +2271,7 @@ inline void clCSPartsSales::Update() {
         }
     }
     for (n = 0; n < 6; n++) {
-        ItemEffectBus_TickTornadoCooldown(((KartDriver *)this->drivers[n])->itemBus);
+        ItemEffectBus_TickTornadoCooldown(this->drivers[n]->itemBus);
     }
     for (i = 0; this->tracks[i].keys != 0; i++) {
         CourseSprKey *k = this->tracks[i].keys;
@@ -2314,7 +2307,7 @@ inline void clCSPartsSales::Update() {
         this->confettiOn = 0;
     }
     if (this->confettiOn) {
-        ConfettiField_Update(this->confetti);
+        this->confetti->Update();
     }
     if (this->t >= 1710.0f) {
         if (this->pair == 0) {
@@ -2453,7 +2446,7 @@ inline clCSPartsSales::~clCSPartsSales() {
         delete this->flare;
     }
     if (this->confetti != 0) {
-        ConfettiField_dtor(this->confetti, 1);
+        delete this->confetti;
     }
     if (this->pair != 0) {
         delete this->pair;
@@ -2969,7 +2962,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
         uv[i].u = 0.0f;
         uv[i].v = 0.0f;
         if (g_salesKarts[i].enabled) {
-            drivers[i] = new KartDrv;
+            drivers[i] = new KartDriver;
             if (drivers[i] != 0) {
                 KartDriver_Init(drivers[i], 0, g_salesKarts[i].character, mtx[i], i, 0, 0);
             }
@@ -3180,7 +3173,7 @@ void clCSPartsSales2::Update() {
     }
     for (i = 0; i < 11; i++) {
         if (this->drivers[i] != 0) {
-            ItemEffectBus_SnapshotAndFullReset(((KartDriver *)this->drivers[i])->itemBus);
+            ItemEffectBus_SnapshotAndFullReset(this->drivers[i]->itemBus);
         }
     }
     {
@@ -3213,7 +3206,7 @@ void clCSPartsSales2::Update() {
                     TornadoEffect_SetFullTireStrength(this->effects[i], 0);
                     TornadoEffect_SetTerrainTypes(this->effects[i], col, col);
                     TornadoEffect_Tick(this->effects[i], 0);
-                    if (((KartDriver *)this->drivers[i])->chara == 10) {
+                    if (this->drivers[i]->chara == 10) {
                         KartDriver_SetTirePitchAndPropeller(this->drivers[i], -Mtx44_GetPitchOfPosZ_Padded(KartDriver_GetJointByIdx(this->drivers[i], 0)));
                     }
                     this->active[i] = 1;
@@ -3226,7 +3219,7 @@ void clCSPartsSales2::Update() {
     }
     for (i = 0; i < 11; i++) {
         if (this->drivers[i] != 0) {
-            ItemEffectBus_TickTornadoCooldown(((KartDriver *)this->drivers[i])->itemBus);
+            ItemEffectBus_TickTornadoCooldown(this->drivers[i]->itemBus);
         }
     }
     if (this->objs[this->mode] != 0 && this->env != 0) {
@@ -3495,7 +3488,7 @@ extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg) 
         const RaceKartDescR *k = g_salesKarts;
         for (i = 0; i < 11; i++) {
             if (arg == (int)k[i].character) {
-                self->drivers[i] = new KartDrv;
+                self->drivers[i] = new KartDriver;
                 if (self->drivers[i] != 0) {
                     KartDriver_Init(self->drivers[i], 0, k[i].character, self->mtx[i], i, 0, 2);
                 }
@@ -4198,7 +4191,7 @@ clCSPartsSales::clCSPartsSales(int a)
     g_kartStartSlot = -1;
     for (i = 0; i < 6; i++) {
         PSMTXIdentity(mtx[i]);
-        drivers[i] = new KartDrv;
+        drivers[i] = new KartDriver;
         KartDriver_Init(drivers[i], 0, g_opDemoCharacters[i], mtx[i], i, 0, 0);
         effects[i] = new TornadoFx(0, drivers[i], 0.0f, 0.0f, g_opDemoCharacters[i], 1, 0.0f);
         jobjs[i] = 0;

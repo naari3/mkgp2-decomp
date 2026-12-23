@@ -111,7 +111,7 @@ DemoRace::~DemoRace() {
     MemoryManager_Free(inputs);
     ProcessSystemTick(0);
     SetActiveCamera(0, 0);
-    AI_SystemDtor(ai, 1);
+    delete ai;
     delete collision;
     delete (ItemSelect *)g_itemSelects[0];
     SetCourseScene3D(0);

@@ -1,4 +1,3 @@
-#include "game/ConfettiField.h"
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
@@ -80,7 +79,7 @@ struct GtItemPose *Item_GetDisplayXform(int id);
 void PreviewModel_InitLists(void);
 struct clSceneInterface;
 clSceneInterface *clCSSceneGetTitle_Create(void);
-int PlayerData_GetCupRank(void *pd, int cc, int cup);
+
 void PlayerData_AllCupsCleared3rd(PlayerData *pd, int cc);
 unsigned char PlayerData_HasItem(PlayerData *pd, int item, int flag);
 void SetTableVariant(int mode);
@@ -398,7 +397,7 @@ public:
     /* 0x008 */ clCSPartsPlatform *platform;
     /* 0x00C */ clCSPartsResultStage *resultStage;
     /* 0x010 */ clCSPartsWindowArrow *windowArrow;
-    /* 0x014 */ void *confetti;
+    /* 0x014 */ ConfettiField *confetti;
     /* 0x018 */ void *prompt;
     /* 0x01C */ unsigned char pad_01C[0x4];
     /* 0x020 */ unsigned char updated;
@@ -606,7 +605,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
                     g_continueAfterGpClear = 1;
                 }
                 done = 0;
-                n = PlayerData_GetCupRank(&g_playerData, cc, cup);
+                n = g_playerData.GetCupRank(cc, cup);
                 if (n >= (round >= 4 ? 9 : 4)) {
                     done = 1;
                 }
@@ -718,7 +717,7 @@ clCSSceneAccolade::~clCSSceneAccolade() {
         delete self->platform;
         delete self->resultStage;
         delete self->windowArrow;
-        ConfettiField_dtor(self->confetti, 1);
+        delete self->confetti;
         SpritePairOwner_dtor(self->prompt, 1);
         if (self->itemTrio != 0) {
             delete self->itemTrio;
@@ -1080,7 +1079,7 @@ void clCSSceneAccolade::Update() {
         break;
     }
     self->platform->Update();
-    ConfettiField_Update(self->confetti);
+    self->confetti->Update();
     if (self->itemFader != 0) {
         Sprite_AdvanceAnim(self->itemFader, 0.0165f);
     }
@@ -1164,7 +1163,7 @@ void clCSSceneAccolade::Draw()
     DrawScreenFill(0, 0.0f, 0.0f, 0.0f, self->titleFade);
     if (self->updated == 1) {
         self->platform->Render();
-        ConfettiField_Draw(self->confetti);
+        self->confetti->Draw();
         if (self->state >= 11 && self->state <= 13 && self->titlePanel != 0) {
             self->titlePanel->Stop();
         }

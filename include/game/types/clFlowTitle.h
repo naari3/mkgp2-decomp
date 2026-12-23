@@ -11,6 +11,7 @@ public:
     virtual ~clFlowTitle();
     virtual int Update();
     virtual void Draw();
+    int PollEntry();
     int timer;
     int next;
     char pad_C[4];

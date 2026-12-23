@@ -340,14 +340,14 @@ static inline void GroupDraw(clModelGroup *g, int mask) {
     }
 }
 
-extern "C" void clModelMgr_Draw(clModelMgr *mgr) {
+void clModelMgr::Draw() {
     int mask;
-    if (mgr->zones != 0 && mgr->zones->cur >= 0) {
-        mask = 1 << mgr->zones->cur;
+    if (this->zones != 0 && this->zones->cur >= 0) {
+        mask = 1 << this->zones->cur;
     } else {
         mask = -1;
     }
-    for (clModelGroup *g = mgr->groups; g != 0; g = g->next) {
+    for (clModelGroup *g = this->groups; g != 0; g = g->next) {
         GroupDraw(g, mask);
     }
 }
@@ -385,8 +385,8 @@ void clModel::Draw() {
 
 /* The course's model groups (mapobject.h): updates each group's models. */
 
-extern "C" void clModelMgr_Update(clModelMgr *mgr) {
-    for (clModelGroup *g = mgr->groups; g != 0; g = g->next) {
+void clModelMgr::Update() {
+    for (clModelGroup *g = this->groups; g != 0; g = g->next) {
         GroupUpdate(g);
     }
 }
@@ -396,25 +396,8 @@ void clModel::Update() {
     UpdateFrame();
 }
 
-typedef struct Inner Inner;
-extern "C" void __dt__12clModelGroupFv(Inner *p, short flag);
-extern "C" void MemoryManager_TimedFree(void *p);
-
-typedef struct Outer {
-    void *x0;
-    Inner *inner;
-} Outer;
-
-extern "C" Outer *clModelMgr_Delete(Outer *self, short flag) {
-    if (self) {
-        if (self->inner) {
-            __dt__12clModelGroupFv(self->inner, 1);
-        }
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
+clModelMgr::~clModelMgr() {
+    if (groups) delete groups;
 }
 
 inline clModel::~clModel() {

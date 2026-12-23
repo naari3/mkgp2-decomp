@@ -206,7 +206,6 @@ static inline void SetActiveCamera(void * a0, int a1) { ((void (*)(void *, int))
 #endif
 void ItemShowcase_dtor(void *p, int flag);
 void ProcessSystemTick(const char *msg);
-void AI_SystemDtor(void *p, int flag);
 void CollisionMgr_dtor(void *p, int flag);
 void ItemSelect_Dtor(void *p, int flag);
 void Tachometer_Destroy(void);
@@ -681,17 +680,17 @@ int clGameTimeAttack::Update()
             Jyugemu_Flag_SetKartDriver(jyugemuFlag, CarObject_GetRenderObj(tafu::g_carObjects[0]));
             if (tafu::g_ccClass == 2) {
                 if (tafu::g_taGhostEnabled) {
-                    if (tafu::g_finalRacePosition == 0) PlayerProgress_MarkCourseVisited(&tafu::g_playerData);
+                    if (tafu::g_finalRacePosition == 0) tafu::g_playerData.MarkCourseVisited();
                 } else {
                     float time = tafu::g_totalRaceTime;
                     TaRecord *record;
                     SelectTaRecord(record, tafu::g_reverseRoundFlag, tafu::g_cupId);
                     if (time < record->time) {
-                        PlayerProgress_MarkCourseCompleted(&tafu::g_playerData);
+                        tafu::g_playerData.MarkCourseCompleted();
                         PlayStats_IncTaBestRecord();
                     }
                 }
-            } else if (tafu::g_ccClass == 1 && rank < 3) PlayerData_IncStreak(&tafu::g_playerData);
+            } else if (tafu::g_ccClass == 1 && rank < 3) (&tafu::g_playerData)->IncStreak();
             void *stats = TitleStats();
             if (stats) {
                 RankLog_SetRaceResult(stats, tafu::GetDisplayBufferIndex(), tafu::g_finalRacePosition, (int)tafu::g_raceTimeRemaining);

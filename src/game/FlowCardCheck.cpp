@@ -286,7 +286,7 @@ clFlowCCDate::~clFlowCCDate() {
         else TextDraw_ReleaseNormalGlyphs(text[i]);
     }
     for (int i = 0; i < 6; i++) {
-        if (grp[i] != 0) { SpriteAnimHandle_Destroy(grp[i], 1); grp[i] = 0; }
+        if (grp[i] != 0) { delete grp[i]; grp[i] = 0; }
     }
     for (int i = 0; i < 12; i++) {
         if (text[i] != 0) { delete text[i]; text[i] = 0; }
@@ -483,7 +483,7 @@ clFlowCCItem::~clFlowCCItem() {
         else TextDraw_ReleaseNormalGlyphs(text[i]);
     }
     for (int i = 0; i < 7; i++) {
-        if (grp[i] != 0) { SpriteAnimHandle_Destroy(grp[i], 1); grp[i] = 0; }
+        if (grp[i] != 0) { delete grp[i]; grp[i] = 0; }
     }
     for (int i = 0; i < 8; i++) {
         if (text[i] != 0) { delete text[i]; text[i] = 0; }
@@ -712,7 +712,7 @@ clFlowCCCharaItem::~clFlowCCCharaItem() {
         ReleaseResource(kCharaFrames[which][i][1]);
     }
     for (int i = 0; i < 11; i++) {
-        if (grp[i] != 0) { SpriteAnimHandle_Destroy(grp[i], 1); grp[i] = 0; }
+        if (grp[i] != 0) { delete grp[i]; grp[i] = 0; }
     }
     for (int i = 0; i < 8; i++) {
         if (text[i] != 0) { delete text[i]; text[i] = 0; }
@@ -859,7 +859,7 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
     int i;
     for (i = 0; i < 8; i++) {
         if (kGPCupIds[i] != 6 || g_allCupsComplete[this->cc] != 0) {
-            int rank = PlayerData_GetCupRank(pd, this->cc, kGPCupIds[i]) - sub;
+            int rank = pd->GetCupRank(this->cc, kGPCupIds[i]) - sub;
             if (rank < -1) {
                 rank = -1;
             }
@@ -943,7 +943,7 @@ clFlowCCGP::~clFlowCCGP() {
     ReleaseResource(0x15DB);
     for (int i = 0; i < 9; i++) {
         if (grp[i] != 0) {
-            SpriteAnimHandle_Destroy(grp[i], 1);
+            delete grp[i];
             grp[i] = 0;
         }
     }
@@ -1091,7 +1091,7 @@ clFlowCCBattle::~clFlowCCBattle() {
     }
     for (int i = 0; i < 3; i++) {
         if (grp[i] != 0) {
-            SpriteAnimHandle_Destroy(grp[i], 1);
+            delete grp[i];
             grp[i] = 0;
         }
     }

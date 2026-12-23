@@ -1,0 +1,122 @@
+#ifndef GAME_TYPES_CLEFACEPOLY_H
+#define GAME_TYPES_CLEFACEPOLY_H
+
+/* clEFacePoly, the face polygon of a rival drawn by clEnemyFace, and
+ * clEFacePolyEffect, its reaction to an item hit (EnmyFaceEffect.cpp has
+ * the members). The includer defines Vec3c, Mtx and KartDriver first.
+ * C++ only. */
+struct clNormal3D;
+
+extern "C" {
+void PSMTXIdentity(Mtx m);
+int rand(void);
+}
+
+class clEFacePolyEffect {
+public:
+    virtual ~clEFacePolyEffect();
+
+    int timer;
+    int state;
+    int type;
+    int sub;
+    int i14;
+    float speed;
+    float f1C;
+    float faceScale; /* set by clEnemyFace next to clEFacePoly::scale */
+    Vec3c pos;
+    Vec3c rot;
+    float scale;
+    Mtx mtx[2];
+    Vec3c pos2;
+    float scale2;
+    Mtx mtxC;
+    int mode;
+    unsigned char done;
+    float alpha;
+    int anim;
+    Vec3c vF0;
+    KartDriver *owner;
+
+    clEFacePolyEffect(KartDriver *o) : timer(0), state(0), type(0), sub(0) {
+        speed = 0.0f;
+        scale = 1.0f;
+        scale2 = 1.0f;
+        mode = -1;
+        done = 0;
+        alpha = 1.0f;
+        anim = -1;
+        owner = o;
+        pos.x = pos.y = pos.z = 0.0f;
+        rot.x = rot.y = rot.z = 0.0f;
+        pos2.x = pos2.y = pos2.z = 0.0f;
+        vF0.x = vF0.y = vF0.z = 0.0f;
+        PSMTXIdentity(mtx[0]);
+        PSMTXIdentity(mtx[1]);
+        PSMTXIdentity(mtxC);
+    }
+
+    void Clear() {
+        sub = 0;
+        i14 = 0;
+        speed = 0.0f;
+        f1C = 0.0f;
+        timer = 0;
+        state = 0;
+        scale = 1.0f;
+        scale2 = 1.0f;
+        alpha = 1.0f;
+        mode = -1;
+        anim = -1;
+        type = 0;
+        done = 0;
+        pos.x = pos.y = pos.z = 0.0f;
+        rot.x = rot.y = rot.z = 0.0f;
+        pos2.x = pos2.y = pos2.z = 0.0f;
+        vF0.x = vF0.y = vF0.z = 0.0f;
+        PSMTXIdentity(mtx[0]);
+        PSMTXIdentity(mtx[1]);
+        PSMTXIdentity(mtxC);
+    }
+
+    void Shake() {
+        pos.x = 0.5f * (rand() % 10 - 5);
+        pos.z = 0.5f * (rand() % 10 - 5);
+    }
+
+    void UpdSpin();
+    void UpdDrop();
+    void UpdBounce();
+    void UpdSquash();
+    void UpdStar();
+    void UpdBanana();
+    void UpdWobble();
+    void UpdSlide();
+    void Update();
+    void Start(int item);
+};
+
+class clEFacePoly {
+public:
+    virtual ~clEFacePoly();
+
+    unsigned char hasPal;
+    int face;  /* resource ids of the face and of its two side parts */
+    int left;
+    int right;
+    Vec3c pos;
+    float scale;
+    int palIdx;
+    KartDriver *kart;
+    clEFacePolyEffect *effect;
+    clNormal3D *models[2];
+    int timer;
+
+    clEFacePoly(KartDriver *o, int a, int b, int c);
+    void Update();
+    void Draw();
+    void DrawPoly();
+    void Trigger(int item);
+};
+
+#endif /* GAME_TYPES_CLEFACEPOLY_H */

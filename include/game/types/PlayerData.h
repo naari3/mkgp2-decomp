@@ -49,6 +49,23 @@ struct PlayerData {
     /* 0x1D8 */ unsigned char lastClearCupUra; /* LAST-CLEAR-CUP-URA-TAG (round >= 4) */
     /* 0x1D9 */ signed char cardState; /* card format version (PlayerData_LoadFromCard: 2 = current, 0/1 = legacy) */
     /* 0x1DA */ signed char streak; /* RANKIN-TAG */
+#ifdef __cplusplus
+    void MarkCourseCompleted();
+    void MarkCourseVisited();
+    void Construct(int character, int count, int b, int c,
+                   unsigned char freePlay, unsigned char allRare, unsigned char special,
+                   int value, int coins, unsigned char allItems);
+    void RefreshAllCupsComplete();
+    void RecordRoundClear(int cup, int round, unsigned char update);
+    void SetMissGp();
+    void GrantSpecialItems(unsigned char a, unsigned char b, unsigned char c, int d);
+    void IncPlayCount();
+    void SetVariant(int v);
+    void IncStreak();
+    int GetCupRank(int cc, int cup);
+    unsigned char IsCupCleared150(int cup, int flag);
+    unsigned char FromLegacyCard(struct LegacyCardData *card);
+#endif
 };
 
 typedef char PlayerData_size_check[sizeof(PlayerData) == 0x1DC ? 1 : -1];

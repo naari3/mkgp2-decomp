@@ -256,11 +256,6 @@ int WarpZone_FindContaining(WarpDashMgr *mgr, float x, float y, float z);
 void WarpDashMgr_Cleanup(void);
 WarpDashMgr *WarpDashMgr_GetInstance(unsigned char id);
 WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char course, unsigned char reverse, unsigned char id);
-int DashZone_ProcessAutoRun(WarpAutoRun *self, float x, float y, float z, float yaw);
-int WarpAutoRun_GetParam(WarpAutoRun *self, float *vx, float *vy, float *vz, float *yaw);
-void WarpAutoRun_OnEnter(WarpAutoRun *self, float f1, float f2, float f3, float f4, float vx, float vy, float vz);
-unsigned char WarpZone_CheckEntry(WarpAutoRun *self, float x, float y, float z);
-int WarpAutoRun_HasZone(WarpAutoRun *self);
 
 } /* extern "C" */
 struct WarpVec {
@@ -375,7 +370,7 @@ extern "C" WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char course, u
     return g_warpDashMgrs[id != 0];
 }
 
-extern "C++" WarpAutoRun::~WarpAutoRun() {}
+clWarpAutoRun::~clWarpAutoRun() {}
 
 /* fakematch (scheduling 603): the target keeps the zero-float load between
  * the two r0 constants (`li r0,0; lfs; stw; li r0,-1`); the default model
@@ -387,7 +382,7 @@ extern "C++" WarpAutoRun::~WarpAutoRun() {}
  * file breaks six other functions (docs/thread_tips.md). */
 #pragma push
 #pragma scheduling 603
-extern "C++" WarpAutoRun::WarpAutoRun(bool id) {
+clWarpAutoRun::clWarpAutoRun(bool id) {
     state = 0;
     zone = -1;
     timer = 0.0f;
@@ -398,26 +393,26 @@ extern "C++" WarpAutoRun::WarpAutoRun(bool id) {
 }
 #pragma pop
 
-int DashZone_ProcessAutoRun(WarpAutoRun *self, float x, float y, float z, float yaw) {
+int clWarpAutoRun::ProcessAutoRun(float x, float y, float z, float yaw) {
     WarpDashMgr *mgr;
     float angle;
     float diff;
     float step;
-    mgr = WarpDashMgr_GetInstance(self->mgrId);
-    if (mgr == 0 || self->timer <= 0.0f || self->zone == -1) {
-        self->vel.x = 0.0f;
-        self->vel.y = 0.0f;
-        self->vel.z = 0.0f;
-        if (self->state == 1) {
-            self->state = 2;
+    mgr = WarpDashMgr_GetInstance(this->mgrId);
+    if (mgr == 0 || this->timer <= 0.0f || this->zone == -1) {
+        this->vel.x = 0.0f;
+        this->vel.y = 0.0f;
+        this->vel.z = 0.0f;
+        if (this->state == 1) {
+            this->state = 2;
         } else {
-            self->state = 0;
+            this->state = 0;
         }
-        return self->state;
+        return this->state;
     }
-    self->timer -= 0.016666668f;
-    WarpZone_GetOBBSpeed(mgr, self->zone, &self->yaw);
-    self->yawTarget = self->yaw;
+    this->timer -= 0.016666668f;
+    WarpZone_GetOBBSpeed(mgr, this->zone, &this->yaw);
+    this->yawTarget = this->yaw;
     angle = yaw;
     if (angle > 0.0f) {
         while (angle >= 360.0f) {
@@ -428,7 +423,7 @@ int DashZone_ProcessAutoRun(WarpAutoRun *self, float x, float y, float z, float 
             angle += 360.0f;
         }
     }
-    diff = self->yaw - angle;
+    diff = this->yaw - angle;
     if (diff > 180.0f) {
         diff -= 360.0f;
     } else if (diff < -180.0f) {
@@ -437,58 +432,58 @@ int DashZone_ProcessAutoRun(WarpAutoRun *self, float x, float y, float z, float 
     if (diff > 0.0f) {
         step = (float)__fabs(diff) * 0.05f;
         angle += step;
-        if (self->yaw < angle) {
-            angle = self->yaw;
+        if (this->yaw < angle) {
+            angle = this->yaw;
         }
     } else {
         step = (float)__fabs(diff) * 0.05f;
         angle -= step;
-        if (self->yaw > angle) {
-            angle = self->yaw;
+        if (this->yaw > angle) {
+            angle = this->yaw;
         }
     }
-    self->yaw = angle;
+    this->yaw = angle;
     return 1;
 }
 
-int WarpAutoRun_GetParam(WarpAutoRun *self, float *vx, float *vy, float *vz, float *yaw) {
+int clWarpAutoRun::getParam(float *vx, float *vy, float *vz, float *yaw) {
     WarpDashMgr *mgr;
     int zone;
     float len;
     float scale;
 
-    zone = self->zone;
+    zone = this->zone;
     if (zone == -1) {
         return 0;
     }
-    mgr = WarpDashMgr_GetInstance(self->mgrId);
+    mgr = WarpDashMgr_GetInstance(this->mgrId);
     if (mgr != 0) {
-        self->vel.x += WarpAutoRun_sinf(0.017453292519943295 * self->yawTarget);
-        self->vel.z += WarpAutoRun_cosf(0.017453292519943295 * self->yawTarget);
+        this->vel.x += WarpAutoRun_sinf(0.017453292519943295 * this->yawTarget);
+        this->vel.z += WarpAutoRun_cosf(0.017453292519943295 * this->yawTarget);
     } else {
         DebugPrintf(g_warpAutoRunParamErrorMsg, zone);
         return 0;
     }
-    len = MathInline_sqrtf(self->vel.x * self->vel.x + self->vel.y * self->vel.y + self->vel.z * self->vel.z);
+    len = MathInline_sqrtf(this->vel.x * this->vel.x + this->vel.y * this->vel.y + this->vel.z * this->vel.z);
     if (len > 100.0f) {
         scale = 100.0f / len;
-        self->vel.x *= scale;
-        self->vel.y *= scale;
-        self->vel.z *= scale;
+        this->vel.x *= scale;
+        this->vel.y *= scale;
+        this->vel.z *= scale;
     }
-    *vx = self->vel.x;
-    *vy = self->vel.y;
-    *vz = self->vel.z;
-    *yaw = self->yaw;
+    *vx = this->vel.x;
+    *vy = this->vel.y;
+    *vz = this->vel.z;
+    *yaw = this->yaw;
     return 1;
 }
 
-void WarpAutoRun_OnEnter(WarpAutoRun *self, float f1, float f2, float f3, float f4, float vx, float vy, float vz) {
-    self->timer = 5.0f;
-    self->vel.x = vx;
-    self->vel.y = vy;
-    self->vel.z = vz;
-    self->state = 1;
+void clWarpAutoRun::OnEnter(float x, float y, float z, float yaw, float vx, float vy, float vz) {
+    this->timer = 5.0f;
+    this->vel.x = vx;
+    this->vel.y = vy;
+    this->vel.z = vz;
+    this->state = 1;
 }
 
 /* The manager must be a local of an inline function that is loaded straight
@@ -496,7 +491,7 @@ void WarpAutoRun_OnEnter(WarpAutoRun *self, float f1, float f2, float f3, float 
  * and declared before `i`: that numbers it between the loop counter and the
  * zone pointer (r5 / r6 / r7). The search loop of WarpZone_FindContainingOBB is
  * written out here for the same reason. regalloc_patterns 50. */
-static inline unsigned char WarpAutoRun_FindZone(WarpAutoRun *self, float x, float y, float z) {
+static inline unsigned char WarpAutoRun_FindZone(clWarpAutoRun *self, float x, float y, float z) {
     WarpDashMgr *mgr;
     int i;
     int zone;
@@ -523,12 +518,12 @@ done:
     return zone != -1;
 }
 
-extern "C" unsigned char WarpZone_CheckEntry(WarpAutoRun *self, float x, float y, float z) {
-    return WarpAutoRun_FindZone(self, x, y, z);
+unsigned char clWarpAutoRun::CheckEntry(float x, float y, float z) {
+    return WarpAutoRun_FindZone(this, x, y, z);
 }
 
-int WarpAutoRun_HasZone(WarpAutoRun *self) {
-    return self->zone != -1;
+unsigned char clWarpAutoRun::HasZone() {
+    return zone != -1;
 }
 
 static inline void WarpZone_SetVec(WarpPlainVector *v, float x, float y, float z) {

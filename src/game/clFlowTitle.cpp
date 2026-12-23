@@ -106,13 +106,11 @@ clFlowTitle::~clFlowTitle() {
     g_flowTitleActive = 0;
 }
 
-extern "C" int clFlowTitle_PollEntry(void *self);
-
 int clFlowTitle::Update() {
     if (child != 0) {
         child->v8();
     }
-    return clFlowTitle_PollEntry(this);
+    return this->PollEntry();
 }
 
 void clFlowTitle::Draw() {

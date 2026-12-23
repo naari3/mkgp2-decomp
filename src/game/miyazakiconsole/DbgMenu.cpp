@@ -24,9 +24,6 @@ void DbgConsole_Printf(int, int, const char *, ...);
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);
 
-void DbgMenu_DeleteChildren(Menu *m);
-void DbgMenu_Draw(Menu *m, int x, int y, unsigned char dim);
-unsigned int DbgMenu_ReadInput(Menu *m);
 }
 
 extern "C" Menu *DbgMenu_Push(const char *name) {
@@ -52,7 +49,7 @@ extern "C" void DbgMenu_Pop(void) {
         delete g_dbgMenuTop->child;
         g_dbgMenuTop->child = 0;
     } else {
-        DbgMenu_DeleteChildren(g_dbgMenuRoot);
+        g_dbgMenuRoot->DeleteChildren();
         delete g_dbgMenuRoot;
         g_dbgMenuRoot = 0;
         g_dbgMenuTop = 0;
@@ -65,7 +62,7 @@ extern "C" void DbgMenu_CloseAll(void) {
         g_dbgMenuPopup = 0;
     }
     if (g_dbgMenuRoot != 0) {
-        DbgMenu_DeleteChildren(g_dbgMenuRoot);
+        g_dbgMenuRoot->DeleteChildren();
         delete g_dbgMenuRoot;
         g_dbgMenuRoot = 0;
         g_dbgMenuTop = 0;
@@ -81,7 +78,7 @@ extern "C" void DbgMenu_Update(void) {
     }
     if (g_dbgMenuActive != 0) {
         if (g_dbgMenuPopup != 0) {
-            switch (DbgMenu_ReadInput(g_dbgMenuPopup)) {
+            switch (g_dbgMenuPopup->ReadInput()) {
             case 1: {
                 unsigned int sel = g_dbgMenuPopup->cursor;
                 delete g_dbgMenuPopup;
@@ -99,7 +96,7 @@ extern "C" void DbgMenu_Update(void) {
             }
             return;
         }
-        unsigned int key = DbgMenu_ReadInput(g_dbgMenuTop);
+        unsigned int key = g_dbgMenuTop->ReadInput();
         if (key != 0) {
             Menu *m = g_dbgMenuTop;
             if (m->callback != 0) {
@@ -115,7 +112,7 @@ extern "C" void DbgMenu_Update(void) {
 
 #define REPEAT() (++g_dbgMenuRepeatTimer > 15 && g_dbgMenuRepeatTimer % 5 == 0)
 
-extern "C" unsigned int DbgMenu_ReadInput(Menu *m) {
+unsigned int Menu::ReadInput() {
     clInputInterface *in = InputMgr_GetPlayer(GetInputManager(), 0);
 
     if (in->IsPressed(0x10)) {
@@ -137,43 +134,43 @@ extern "C" unsigned int DbgMenu_ReadInput(Menu *m) {
             return 6;
         }
     } else if (in->IsPressed(0x40)) {
-        if (m->count != 0) {
-            if (m->cursor != 0) {
-                m->cursor--;
+        if (this->count != 0) {
+            if (this->cursor != 0) {
+                this->cursor--;
             } else {
-                m->cursor = m->count - 1;
+                this->cursor = this->count - 1;
             }
             g_dbgMenuBlinkTimer = 0;
             g_dbgMenuRepeatTimer = 0;
             return 7;
         }
     } else if (in->IsHeld(0x40)) {
-        if (m->count != 0 && REPEAT()) {
-            if (m->cursor != 0) {
-                m->cursor--;
+        if (this->count != 0 && REPEAT()) {
+            if (this->cursor != 0) {
+                this->cursor--;
             } else {
-                m->cursor = m->count - 1;
+                this->cursor = this->count - 1;
             }
             g_dbgMenuBlinkTimer = 0;
             return 7;
         }
     } else if (in->IsPressed(0x80)) {
-        if (m->count != 0) {
-            if (m->cursor < m->count - 1) {
-                m->cursor++;
+        if (this->count != 0) {
+            if (this->cursor < this->count - 1) {
+                this->cursor++;
             } else {
-                m->cursor = 0;
+                this->cursor = 0;
             }
             g_dbgMenuBlinkTimer = 0;
             g_dbgMenuRepeatTimer = 0;
             return 8;
         }
     } else if (in->IsHeld(0x80)) {
-        if (m->count != 0 && REPEAT()) {
-            if (m->cursor < m->count - 1) {
-                m->cursor++;
+        if (this->count != 0 && REPEAT()) {
+            if (this->cursor < this->count - 1) {
+                this->cursor++;
             } else {
-                m->cursor = 0;
+                this->cursor = 0;
             }
             g_dbgMenuBlinkTimer = 0;
             return 8;
@@ -219,7 +216,7 @@ extern "C" void DbgMenu_DrawAll(void) {
     }
     if (g_dbgMenuActive != 0) {
         if (g_dbgMenuPopup != 0) {
-            DbgMenu_Draw(g_dbgMenuTop, g_dbgMenuX, g_dbgMenuY, 0);
+            g_dbgMenuTop->Draw(g_dbgMenuX, g_dbgMenuY, 0);
             if (g_dbgMenuPopupAtCursor != 0) {
                 unsigned int n = g_dbgMenuTop->count;
                 int line;
@@ -232,12 +229,12 @@ extern "C" void DbgMenu_DrawAll(void) {
                 } else {
                     line = 4;
                 }
-                DbgMenu_Draw(g_dbgMenuPopup, g_dbgMenuX + 2, g_dbgMenuY + line + 3, 1);
+                g_dbgMenuPopup->Draw(g_dbgMenuX + 2, g_dbgMenuY + line + 3, 1);
             } else {
-                DbgMenu_Draw(g_dbgMenuPopup, g_dbgMenuX + 2, g_dbgMenuY + 2, 1);
+                g_dbgMenuPopup->Draw(g_dbgMenuX + 2, g_dbgMenuY + 2, 1);
             }
         } else {
-            DbgMenu_Draw(g_dbgMenuTop, g_dbgMenuX, g_dbgMenuY, 1);
+            g_dbgMenuTop->Draw(g_dbgMenuX, g_dbgMenuY, 1);
         }
     }
     for (m = g_dbgMenuRoot; m != 0; m = m->child) {
@@ -268,33 +265,33 @@ static inline void DrawBorderFrame(int x, int y, int lines) {
         DbgConsole_Printf(x, y + row, buf.text);
     }
 }
-extern "C" void DbgMenu_Draw(Menu *m, int x, int y, unsigned char dim) {
-    if (m->count == 0) {
+void Menu::Draw(int x, int y, unsigned char dim) {
+    if (this->count == 0) {
         DrawBorderFrame(x, y, 4);
         DbgConsole_Printf(x+22, y, "[0000/0000]");
-        DbgConsole_Printf(x+1, y+1, m->title);
+        DbgConsole_Printf(x+1, y+1, this->title);
         DbgConsole_Printf(x+2, y+2, "None Item...");
     } else {
         unsigned int start = 0;
         int lines;
-        lines = (m->count < 9 ? m->count : 9) + 3;
+        lines = (this->count < 9 ? this->count : 9) + 3;
         DrawBorderFrame(x, y, lines);
-        DbgConsole_Printf(x+22, y, "[%04d/%04d]", m->cursor+1, m->count);
-        if (m->count > 9) {
-            if (m->cursor < 4) start=0;
-            else if (m->cursor+4 >= m->count) start=m->count-9;
-            else start=m->cursor-4;
+        DbgConsole_Printf(x+22, y, "[%04d/%04d]", this->cursor+1, this->count);
+        if (this->count > 9) {
+            if (this->cursor < 4) start=0;
+            else if (this->cursor+4 >= this->count) start=this->count-9;
+            else start=this->cursor-4;
         }
-        DbgConsole_Printf(x+1, y+1, m->title);
+        DbgConsole_Printf(x+1, y+1, this->title);
         int top;
         int i;
         MenuItem *item;
-        item=m->head;
+        item=this->head;
         top=y+2;
-        for (i=0; i<m->count; i++) {
+        for (i=0; i<this->count; i++) {
             if (item != 0) {
                 if (i>=start && i<start+9) {
-                    if (i==m->cursor) {
+                    if (i==this->cursor) {
                         if (g_dbgMenuBlinkTimer<=15 || !dim) DbgConsole_Printf(x+1, top+i-start, ">");
                     }
                     DbgConsole_Printf(x+2, top+i-start, item->name);
@@ -371,10 +368,10 @@ void Menu::Clear() {
 MenuItem::~MenuItem() {}
 
 #pragma push
-extern "C" void DbgMenu_DeleteChildren(Menu *m) {
-    if (m->child != 0) {
-        DbgMenu_DeleteChildren(m->child);
-        delete m->child;
-        m->child = 0;
+void Menu::DeleteChildren() {
+    if (this->child != 0) {
+        this->child->DeleteChildren();
+        delete this->child;
+        this->child = 0;
     }
 }

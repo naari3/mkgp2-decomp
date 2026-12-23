@@ -5,8 +5,8 @@
  * .data 0x804EE1C8..0x804EE248 and .sdata2 0x806DB680..0x806DB6DC: the short
  * names (-rostr), the badge offsets, the float pool and the "clENo3D" RTTI
  * name. Built with -inline deferred, so clENo3D comes first in the source.
- * The empty Reset methods of the two face sprites, FaceRing (between the
- * two classes) and FaceIcon (0x802300C8, defined last), are here too.
+ * Each class has an empty Update: clENo3D's lies between the two classes,
+ * clEName3D's (0x802300C8) is defined last.
  */
 
 #include "game/types/size_t.h"
@@ -43,24 +43,8 @@ static const char *kNamesE[13] = {
 static const float kOffsetX[4] = {7.0f, 0.0f, 14.0f, 0.0f};
 
 #include "game/types/Vec3c.h"
-#include "game/types/FaceSprite.h"
-#include "game/EnemyFaceClasses.h"
+#include "game/types/clEName3D.h"
 
-class clEName3D {
-public:
-    virtual ~clEName3D();
-    KartDriver *kart;
-    Vec3c pos;
-    float scale;
-    int prio;
-    int big;
-    TextManager *tex;
-    void *list;
-
-    clEName3D(KartDriver *k, int p);
-    void Draw();
-    void SetPos(const float *pos);
-};
 
 
 /*
@@ -75,26 +59,6 @@ static const float kBadgeOffsetX[2] = {-35.0f, -51.0f};
 #include "game/clGame.h"
 
 
-/* Badge position; its empty inline dtor is the shared Vec3c_Dtor. */
-struct ENo3DPos {
-    float x, y, z;
-    ~ENo3DPos() {}
-};
-
-class clENo3D {
-public:
-    virtual ~clENo3D();
-    KartDriver *kart;
-    ENo3DPos pos;
-    float scale;
-    int prio;
-    unsigned char enabled;
-    int resId;
-
-    clENo3D(KartDriver *k, int p);
-    void Draw();
-    void SetPos(const float *pos);
-};
 
 clENo3D::clENo3D(KartDriver *k, int p) {
     kart = k;
@@ -154,7 +118,7 @@ void clENo3D::Draw() {
     }
 }
 
-void FaceRing::Reset() {}
+void clENo3D::Update() {}
 
 /* clEName3D (0x802300CC..0x80230400). */
 clEName3D::clEName3D(KartDriver *k, int p) {
@@ -228,5 +192,5 @@ void clEName3D::Draw() {
     }
 }
 
-/* FaceIcon::Reset (0x802300C8); the last definition comes first. */
-void FaceIcon::Reset() {}
+/* clEName3D::Update (0x802300C8); the last definition comes first. */
+void clEName3D::Update() {}

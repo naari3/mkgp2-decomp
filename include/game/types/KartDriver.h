@@ -152,7 +152,7 @@ struct KartDriver {
     KartDriver(int disp, int chara, void *start, int a, int b, int c);
     KartDriver(); /* KartDriver_New_Empty */
     void Init();  /* DisplayStruct_Init: clears the members */
-    ~KartDriver(); /* KartDriver_Dtor */
+    ~KartDriver(); /* link name KartDriver_Dtor */
     int GetSlot() const { return slot; }
     float GetSpeed() const { return speed; }  /* clCGameDN jump gauge */
 #endif

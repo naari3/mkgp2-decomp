@@ -355,6 +355,30 @@ DemoRace_Tick	Tick__8DemoRaceFv
 ChallengeResultHud_Update	Update__9HudResSetFv
 ChallengeResultHud_AnimResult	AnimResult__9HudResSetFv
 ChallengeResultHud_AnimExtra	AnimExtra__9HudResSetFv
+clFlowEntry_Poll	Poll__11clFlowEntryFv
+clFlowTitle_PollEntry	PollEntry__11clFlowTitleFv
+AI_SystemDtor	__dt__8AISystemFv
+PlayerProgress_MarkCourseCompleted	MarkCourseCompleted__10PlayerDataFv
+PlayerProgress_MarkCourseVisited	MarkCourseVisited__10PlayerDataFv
+PlayerData_Construct	Construct__10PlayerDataFiiiiUcUcUciiUc
+PlayerData_GrantSpecialItems	GrantSpecialItems__10PlayerDataFUcUcUci
+PlayerData_IncPlayCount	IncPlayCount__10PlayerDataFv
+PlayerData_RecordRoundClear	RecordRoundClear__10PlayerDataFiiUc
+PlayerData_RefreshAllCupsComplete	RefreshAllCupsComplete__10PlayerDataFv
+PlayerData_SetMissGp	SetMissGp__10PlayerDataFv
+PlayerData_SetVariant	SetVariant__10PlayerDataFi
+PlayerData_GetCupRank	GetCupRank__10PlayerDataFii
+PlayerData_IncStreak	IncStreak__10PlayerDataFv
+PlayerData_IsCupCleared150	IsCupCleared150__10PlayerDataFii
+PlayerData_FromLegacyCard	FromLegacyCard__10PlayerDataFP14LegacyCardData
+RainScreen_Draw	Draw__10RainScreenFv
+RainScreen_Update	Update__10RainScreenFP13CameraFrustumPA4_f
+clModelMgr_Draw	Draw__10clModelMgrFv
+clModelMgr_Update	Update__10clModelMgrFv
+clModelMgr_Delete	__dt__10clModelMgrFv
+DbgMenu_ReadInput	ReadInput__4MenuFv
+DbgMenu_Draw	Draw__4MenuFiiUc
+DbgMenu_DeleteChildren	DeleteChildren__4MenuFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -375,6 +399,10 @@ AI_GrantItem	GrantItem__12clEnemyThinkFiUc
 AI_Collide	Collide__12clEnemyThinkFP10KartDriver
 DemoRace_Init	__ct__8DemoRaceFPvi
 DemoRace_Destroy	__dt__8DemoRaceFv
+clFlowCourse_Update	Update__12clFlowCourseFv
+ConfettiField_Draw	Draw__13ConfettiFieldFv
+ConfettiField_Update	Update__13ConfettiFieldFv
+ConfettiField_dtor	__dt__13ConfettiFieldFv
 AI_ApplyIncomingItem	ApplyIncomingItem__12clEnemyThinkFP10ItemObjecti
 AI_KartInit	__ct__12clEnemyThinkFiiii
 clFlowItemSelect_CommitSlotAnim	CommitSlotAnim__14clFlowRouletteFii
@@ -955,9 +983,49 @@ Offset- or number-style names left alone, and why:
   hidden result pointer is the old first argument). The file-local PfsVec
   struct is gone; its users take Vec3c (include/game/types/Vec3c.h).
 
+## Rival face sprites (12-23, fable thread)
+
+- EName3D.cpp / clEnemyFace.cpp: the stand-in classes FaceIcon and FaceRing
+  are gone; clEnemyFace uses the real clEName3D and clENo3D from the new
+  include/game/types/clEName3D.h. Reset__8FaceIconFv -> Update__9clEName3DFv,
+  Reset__8FaceRingFv -> Update__7clENo3DFv; the callers' Place/Update are
+  the real SetPos/Draw.
+- EnmyFaceEffect.cpp / clEnemyFace.cpp: the views clEFaceModel, FaceModelSub,
+  FaceDrawModel and FaceDrawSub are gone; the one class is clEFacePoly (with
+  clEFacePolyEffect) in the new include/game/types/clEFacePoly.h.
+  Trigger__12clEFaceModelFi -> Trigger__11clEFacePolyFi,
+  Draw__12clEFaceModelFv -> Draw__11clEFacePolyFv, Draw__13FaceDrawModelFv ->
+  DrawPoly__11clEFacePolyFv. Fields: resId/resId2/i10 -> face/left/right,
+  v14 -> pos, f20 -> scale, owner -> kart, mtxA/mtxB -> mtx[2], and the
+  effect's pad20 -> faceScale.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
   (where each of the six result models stops after sliding in from x 718).
 - resultscene.cpp: lbl_806D8664 -> g_resultFrameAnimBase (first resource id
   of the 13-frame animation, per half; preloaded and stepped through).
+- 12-23, lane 1: include/game/car.h declares CarObject_HandleObstacleHit with
+  `struct ItemObject *` (was BiribiriHitInfo *); nsEffectSpeed.h,
+  ItemBoxProcessPickupPrivate.h and PhysicsCollisionPrivate.h declare
+  CarObject_GetRenderObj as returning `struct KartDriver *` (was void *).
+  BiribiriLand.cpp, ReverseChallenge.cpp and ef_speed.cpp include car.h
+  instead of their own copies.
+- 12-23, lane 1: SteerMgr (clEnemyHitPosture.cpp) has its class in
+  include/game/types/SteerMgr.h (with Mtx44f) and its SteerMgr_* functions
+  are members: SteerMgr_Update -> Update__8SteerMgrFv, and likewise
+  GetRotMatrix, GetTransMatrix, GetState, IsBlocking (CFv), IsDone (CFv),
+  GetScale, GetPush, ForcePosture (Fi), ApplyItemHit (FiPc), SetHold (Fi),
+  ClearItem. The AISteering stand-in in EnemyKartParts.h is gone
+  (clEnemyThink.cpp and ThinkBoxCreate.cpp hold an AIOwn<SteerMgr>;
+  `__dt__19AIOwn<10AISteering>Fv` is `__dt__16AIOwn<8SteerMgr>Fv`). The
+  postures' IsBlocking/IsDone return unsigned char.
+- 12-23, lane 1: WarpAutoRun is clWarpAutoRun (the unit's message "error
+  clWarpAutoRun::getParam"), in include/game/types/WarpAutoRun.h. Members:
+  WarpAutoRun_GetParam -> getParam__13clWarpAutoRunFPfPfPfPf,
+  WarpAutoRun_OnEnter -> OnEnter__13clWarpAutoRunFfffffff,
+  WarpAutoRun_HasZone -> HasZone__13clWarpAutoRunFv (returns unsigned char),
+  DashZone_ProcessAutoRun -> ProcessAutoRun__13clWarpAutoRunFffff,
+  WarpZone_CheckEntry -> CheckEntry__13clWarpAutoRunFfff; ctor/dtor
+  __ct__13clWarpAutoRunFb / __dt__13clWarpAutoRunFv, and
+  __dt__22AIOwn<13clWarpAutoRun>Fv in car.cpp.

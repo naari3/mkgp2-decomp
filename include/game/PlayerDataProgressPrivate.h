@@ -1,11 +1,5 @@
 #ifndef PLAYER_DATA_PROGRESS_PRIVATE_H
 #define PLAYER_DATA_PROGRESS_PRIVATE_H
-/* Private view of the completion flag matrices, 32 entries per CC class. */
-typedef struct PlayerProgress {
-    unsigned char prefix[0x28];
-    unsigned char completed[2][32];
-    unsigned char visited[2][32];
-} PlayerProgress;
 extern int g_cupId, g_reverseRoundFlag, g_ccClass, g_longRoundFlag;
 #include "game/types/RoundResult.h"
 

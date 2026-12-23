@@ -81,7 +81,7 @@ clCGameDemoDN::~clCGameDemoDN() {
     delete scene;
     delete normal;
     delete tornado;
-    KartDriver_Dtor(driver, 1);
+    delete driver;
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();

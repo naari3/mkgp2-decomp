@@ -97,8 +97,7 @@ extern "C" {
 unsigned char CardSave_Tick();
 void *GetInputManager();
 MiyoshiInput *InputMgr_GetPlayer(void *, int);
-void PlayerData_Construct(void *, int, int, int, int, unsigned char, unsigned char, unsigned char, int, int,
-                          unsigned char);
+
 int WrapInRange(int, int, int);
 void card_rw_kick_state_machine();
 unsigned char card_rw_state_machine();
@@ -163,7 +162,7 @@ int clMiyoshi::Update() {
                 } else {
                     points = state->points * 100 - 1;
                 }
-                PlayerData_Construct(&g_playerData, state->character, state->cc0, state->cc1, state->cc2, state->flag0,
+                g_playerData.Construct(state->character, state->cc0, state->cc1, state->cc2, state->flag0,
                                      state->flag1, state->flag2, sMiyWins[state->kart], points, state->flag3);
                 card_save_trigger(0);
                 state->status = 1;
