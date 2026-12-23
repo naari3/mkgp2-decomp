@@ -153,7 +153,7 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 proj, Vec3 scissor) { VfxSlotM
 #endif
 #include "game/DrawEffectPool.h"
 
-extern unsigned int g_raceTimeRemaining;
+extern float g_raceTimeRemaining;
 
 extern const RCQuadPtsC g_reverseStartQuad = {
     { {1045.0f,-340.0f}, {913.4f,250.0f}, {650.0f,330.9f}, {650.0f,-150.0f} }
@@ -162,8 +162,6 @@ Vec3 g_reverseChallengeCamEye;
 Vec3 g_reverseChallengeCamInterest;
 
 #define RCF(x) (*(const float *)&(x))
-#define RC_ENDED (*(unsigned char *)&g_raceEnded)
-#define RC_TIME (*(float *)&g_raceTimeRemaining)
 
 static inline unsigned char RC_InsideStartQuad(Vec3 *p, float *n)
 {
@@ -321,10 +319,10 @@ clCGameWC::clCGameWC() {
     hud->RegisterOverlay(0x11, 0);
     hud->RegisterOverlay(0x12, 0);
     hud->RegisterOverlay(0xE, 0);
-    *(unsigned char *)&g_lakituStartAnimDone = 0;
+    g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
-    *(unsigned char *)&g_raceEnded = 0;
-    *(float *)&g_raceTimeRemaining = MiniGame_GetTimerValue();
+    g_raceEnded = 0;
+    g_raceTimeRemaining = MiniGame_GetTimerValue();
     PreloadEffectResources(1);
     PreloadEffectResources(9);
     PreloadEffectResources(0xA);
@@ -377,7 +375,7 @@ int clCGameWC::Update()
     }
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     input = InputMgr_GetPlayer(GetInputManager(), 0);
-    if (RC_ENDED != 1) {
+    if (g_raceEnded != 1) {
         if (g_autoAccelerate == 0) {
             a = input->GetAccelerator();
         } else {
@@ -468,16 +466,16 @@ int clCGameWC::Update()
     VfxSlotMgr_Update(g_reverseChallengeCamEye, g_reverseChallengeCamInterest);
     if (IsRaceStarted() && x41 == 0) {
         float zero = 0.0f;
-        if (zero <= RC_TIME) {
-            RC_TIME -= 0.016666668f;
-            if (RC_TIME < zero) {
-                RC_TIME = zero;
+        if (zero <= g_raceTimeRemaining) {
+            g_raceTimeRemaining -= 0.016666668f;
+            if (g_raceTimeRemaining < zero) {
+                g_raceTimeRemaining = zero;
                 x41 = 1;
                 KartMovement_ResetOnTimeout(car->GetDriver());
             }
         }
     }
-    hud->SetSpeed(RC_TIME);
+    hud->SetSpeed(g_raceTimeRemaining);
     hud->SetSpeedPercent(100.0f * car->GetSpeedRatio());
     hud->SetKartSpeed(car->GetCurrentSpeed());
     hud->FrameUpdate();
@@ -486,7 +484,7 @@ int clCGameWC::Update()
         if (x44 == 0) {
             int t;
             int coins;
-            t = (float)MiniGame_GetTimerValue() - RC_TIME;
+            t = (float)MiniGame_GetTimerValue() - g_raceTimeRemaining;
             coins = 0;
             RCCoinTier **tbl = NokoNokoChallenge_GetCoinDivisor();
             if (tbl != 0 && x42 == 1) {
@@ -500,15 +498,15 @@ int clCGameWC::Update()
             }
             SetCoinCount(coins);
             if (x42) {
-                hud->ShowChallengeResult(1, NokoNokoChallenge_CalcResultText(this, 1, 0), (int)RC_TIME);
+                hud->ShowChallengeResult(1, NokoNokoChallenge_CalcResultText(this, 1, 0), (int)g_raceTimeRemaining);
                 CObj_SetMode(scene, 1);
             } else {
-                hud->ShowChallengeResult(0, NokoNokoChallenge_CalcResultText(this, 0, 0), (int)RC_TIME);
+                hud->ShowChallengeResult(0, NokoNokoChallenge_CalcResultText(this, 0, 0), (int)g_raceTimeRemaining);
                 CObj_SetMode(scene, 1);
             }
             NokoNokoChallenge_SaveResult(this, coins, x42);
-            RC_ENDED = 1;
-            *(unsigned char *)&g_lakituStartAnimDone = 0;
+            g_raceEnded = 1;
+            g_lakituStartAnimDone = 0;
         } else if (hud->ResultOverlayDone()) {
             return NokoNokoChallenge_TransitionToResult(this);
         }

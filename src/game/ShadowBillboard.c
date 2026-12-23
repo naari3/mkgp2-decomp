@@ -18,7 +18,7 @@ C_REGION_BEGIN
  */
 
 /* .rodata 0x802EE320..0x802EE50B: play camera tables */
-extern const float ShadowBillboard_rodata_802EE320[13][2][4] = {
+extern const float g_shadowBillboardCamTable[13][2][4] = {
     {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
     {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
     {{18.0f, 25.0f, 50.0f, 10.0f}, {18.0f, 30.0f, 57.0f, 10.0f}},
@@ -35,7 +35,6 @@ extern const float ShadowBillboard_rodata_802EE320[13][2][4] = {
 };
 extern const float lbl_802EE4C0[3] = {1.0f, 0.7f, 0.9f};
 extern const float ShadowBillboard_LerpMtx4x4_rodata_802EE4CC[3] = {0.075f, 0.075f, 0.075f};
-#define sCamTable ShadowBillboard_rodata_802EE320
 
 #include "game/MathInline.h"
 
@@ -586,10 +585,10 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
             if (sb->groundBump > 0.0f) {
                 sb->groundBump *= 0.8f;
             }
-            x = 0.8333333f * sCamTable[sb->mode][sb->level][0];
-            y = 0.8333333f * sCamTable[sb->mode][sb->level][1] - sb->heightOffset;
-            lo = 0.8333333f * sCamTable[sb->mode][sb->level][2] + 0.8333333f * (15.0f * sb->saturation);
-            hi = 0.8333333f * sCamTable[sb->mode][sb->level][3] + lo;
+            x = 0.8333333f * g_shadowBillboardCamTable[sb->mode][sb->level][0];
+            y = 0.8333333f * g_shadowBillboardCamTable[sb->mode][sb->level][1] - sb->heightOffset;
+            lo = 0.8333333f * g_shadowBillboardCamTable[sb->mode][sb->level][2] + 0.8333333f * (15.0f * sb->saturation);
+            hi = 0.8333333f * g_shadowBillboardCamTable[sb->mode][sb->level][3] + lo;
             if (sb->fadeMode == 0) {
                 hi = lo;
             } else {
@@ -693,10 +692,10 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
                     out[1][0] += sh.y;
                     out[2][0] += sh.z;
                 }
-                x = 0.8333333f * sCamTable[sb->mode][sb->level][0];
-                y = 0.8333333f * sCamTable[sb->mode][sb->level][1] - sb->heightOffset;
-                lo = 0.8333333f * sCamTable[sb->mode][sb->level][2] + 0.8333333f * (15.0f * sb->saturation);
-                hi = 0.8333333f * sCamTable[sb->mode][sb->level][3] + lo;
+                x = 0.8333333f * g_shadowBillboardCamTable[sb->mode][sb->level][0];
+                y = 0.8333333f * g_shadowBillboardCamTable[sb->mode][sb->level][1] - sb->heightOffset;
+                lo = 0.8333333f * g_shadowBillboardCamTable[sb->mode][sb->level][2] + 0.8333333f * (15.0f * sb->saturation);
+                hi = 0.8333333f * g_shadowBillboardCamTable[sb->mode][sb->level][3] + lo;
                 if (sb->fadeMode == 0) {
                     hi = lo;
                 } else {
@@ -753,10 +752,10 @@ void ShadowBillboard_StepSimple(ShadowBillboard *sb, void *lineCam, void *worldO
     }
 
     if (lineCam != 0) {
-        y = 0.8333333f * sCamTable[sb->mode][sb->level][0] + sb->heightOffset;
-        x = 0.8333333f * sCamTable[sb->mode][sb->level][1];
-        lo = 0.8333333f * sCamTable[sb->mode][sb->level][2];
-        hi = 0.8333333f * sCamTable[sb->mode][sb->level][3] + lo;
+        y = 0.8333333f * g_shadowBillboardCamTable[sb->mode][sb->level][0] + sb->heightOffset;
+        x = 0.8333333f * g_shadowBillboardCamTable[sb->mode][sb->level][1];
+        lo = 0.8333333f * g_shadowBillboardCamTable[sb->mode][sb->level][2];
+        hi = 0.8333333f * g_shadowBillboardCamTable[sb->mode][sb->level][3] + lo;
         src = sb->src;
         if (sb->holdMode == 0) {
             Vec3f sh = SBShake_GetOffset(&sb->shake);

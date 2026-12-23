@@ -136,7 +136,7 @@ static inline void DrawButtonSprites(clMnSelNo *button) {
     ResCtrl c;
     int lay = button->layer;
     unsigned int col = button->Color();
-    float f = Tween_GetValue(button->fade.p);
+    float f = Tween_GetValue(button->fade.get());
     ResCtrl_Clear(&c);
     c.resId = 0x72F;
     PlaceButtonSprite(button, c, col, lbl_806DAB00[0], lbl_806DAB08[0]);
@@ -190,7 +190,7 @@ static inline void DrawBackground(clMnSelYes *button) {
     ResCtrl c;
     int lay = button->layer;
     unsigned int col = button->Color();
-    float f = -Tween_GetValue(button->fade.p);
+    float f = -Tween_GetValue(button->fade.get());
     ResCtrl_Clear(&c);
     c.resId = 0x72F;
     c.SetColor(col);
@@ -261,12 +261,12 @@ clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int laye
 static inline void CloseButton(clMnYesNoInterface *b) {
     if (b && b->state <= 1) {
         if (b->selected) {
-            Tween_Set(b->appear.p, 5, 1.0f, 0.8f);
-            Tween_Set(b->offX.p, 0xA, 0.0f, 0.0f);
-            Tween_Set(b->offY.p, 0xA, 0.0f, 0.0f);
-            b->alphaF.p->Set(0xFF, 0xFF, 0xA);
+            Tween_Set(b->appear.get(), 5, 1.0f, 0.8f);
+            Tween_Set(b->offX.get(), 0xA, 0.0f, 0.0f);
+            Tween_Set(b->offY.get(), 0xA, 0.0f, 0.0f);
+            b->alphaF->Set(0xFF, 0xFF, 0xA);
         } else {
-            Tween_Set(b->appear.p, 0xA, 1.0f, 0.0f);
+            Tween_Set(b->appear.get(), 0xA, 1.0f, 0.0f);
         }
         b->state = 2;
     }
@@ -352,7 +352,7 @@ int YesNo_SetPromptActive(unsigned char v) {
     if (t) {
         clMnYesNoWindow *task = CastYesNoTask(t);
         task->promptActive = v;
-        clMnSelYes *l = CastYesNoButtonL(MnTaskManager_Find(task->list.p, 0));
+        clMnSelYes *l = CastYesNoButtonL(MnTaskManager_Find(task->list.get(), 0));
         if (l) {
             if (l->promptActive != v) {
                 SetButtonPrompt(l, v);
@@ -376,11 +376,11 @@ int YesNo_Close(void) {
     clMnTaskInterface *t = MnTaskManager_Find(g_yesNoTasks, 0);
     if (t) {
         clMnYesNoWindow *task = CastYesNoTask(t);
-        clMnSelYes *l = CastYesNoButtonL(MnTaskManager_Find(task->list.p, 0));
-        clMnSelNo *r = CastYesNoButtonR(MnTaskManager_Find(task->list.p, 1));
+        clMnSelYes *l = CastYesNoButtonL(MnTaskManager_Find(task->list.get(), 0));
+        clMnSelNo *r = CastYesNoButtonR(MnTaskManager_Find(task->list.get(), 1));
         CloseButton(l);
         CloseButton(r);
-        ((clMnTaskManager *)task->list.p)->Kill(0xA);
+        ((clMnTaskManager *)task->list.get())->Kill(0xA);
         return 1;
     }
     return 0;
@@ -415,8 +415,8 @@ void YesNo_ShowButtonText(bool show) {
     clMnTaskInterface *t = MnTaskManager_Find(g_yesNoTasks, 0);
     if (t) {
         clMnYesNoWindow *task = CastYesNoTask(t);
-        clMnSelYes *l = CastYesNoButtonL(MnTaskManager_Find(task->list.p, 0));
-        clMnSelNo *r = CastYesNoButtonR(MnTaskManager_Find(task->list.p, 1));
+        clMnSelYes *l = CastYesNoButtonL(MnTaskManager_Find(task->list.get(), 0));
+        clMnSelNo *r = CastYesNoButtonR(MnTaskManager_Find(task->list.get(), 1));
         l->showText = show;
         r->showText = show;
     }
@@ -443,104 +443,104 @@ clMnYesNoInterface::clMnYesNoInterface(int kind_, bool flag, int layer_, int id)
     scaleX = scale;
     scaleY = scale;
     alpha = 0xFF;
-    Tween_Set(fade.p, 1, 0.0f, 0.0f);
-    Tween_Set(appear.p, 0xF, 0.0f, 1.1f);
-    Tween_Set(offX.p, 1, 0.0f, 0.0f);
-    Tween_Set(offY.p, 1, 0.0f, 0.0f);
-    alphaF.p->Set(0xFF, 0xFF, 1);
+    Tween_Set(fade.get(), 1, 0.0f, 0.0f);
+    Tween_Set(appear.get(), 0xF, 0.0f, 1.1f);
+    Tween_Set(offX.get(), 1, 0.0f, 0.0f);
+    Tween_Set(offY.get(), 1, 0.0f, 0.0f);
+    alphaF->Set(0xFF, 0xFF, 1);
     if (selected) {
-        Tween_Set(pulse.p, 1, 1.0f, 1.0f);
+        Tween_Set(pulse.get(), 1, 1.0f, 1.0f);
     } else {
-        Tween_Set(pulse.p, 1, 0.8f, 0.8f);
+        Tween_Set(pulse.get(), 1, 0.8f, 0.8f);
     }
-    Tween_Set(zoomX.p, 1, 1.0f, 1.0f);
-    Tween_Set(zoomY.p, 1, 1.0f, 1.0f);
+    Tween_Set(zoomX.get(), 1, 1.0f, 1.0f);
+    Tween_Set(zoomY.get(), 1, 1.0f, 1.0f);
 }
 
 clMnYesNoInterface::~clMnYesNoInterface() {}
 
 void clMnYesNoInterface::Animate() {
     bool sel = selected;
-    slideX = Tween_GetValue(offX.p);
-    slideY = Tween_GetValue(offY.p);
-    clFloatCounter *ap = appear.p;
-    float p = Tween_GetValue(pulse.p);
+    slideX = Tween_GetValue(offX.get());
+    slideY = Tween_GetValue(offY.get());
+    clFloatCounter *ap = appear.get();
+    float p = Tween_GetValue(pulse.get());
     float a = Tween_GetValue(ap);
     a *= p;
     scale = 0.8f * a;
-    scaleX = scale * Tween_GetValue(zoomX.p);
-    scaleY = scale * Tween_GetValue(zoomY.p);
-    alpha = alphaF.p->Value();
-    fade.p->Step();
-    pulse.p->Step();
-    if (pulse.p->Done()) {
-        float v = Tween_GetValue(pulse.p);
+    scaleX = scale * Tween_GetValue(zoomX.get());
+    scaleY = scale * Tween_GetValue(zoomY.get());
+    alpha = alphaF->Value();
+    fade->Step();
+    pulse->Step();
+    if (pulse->Done()) {
+        float v = Tween_GetValue(pulse.get());
         if (1.06f == v) {
             if (sel) {
-                Tween_Set(fade.p, 5, 30.0f, 20.0f);
-                Tween_Set(pulse.p, 5, 1.06f, 1.0f);
+                Tween_Set(fade.get(), 5, 30.0f, 20.0f);
+                Tween_Set(pulse.get(), 5, 1.06f, 1.0f);
             } else {
-                Tween_Set(fade.p, 5, 30.0f, (-1.0f));
-                Tween_Set(pulse.p, 5, 1.06f, 0.73f);
+                Tween_Set(fade.get(), 5, 30.0f, (-1.0f));
+                Tween_Set(pulse.get(), 5, 1.06f, 0.73f);
             }
         } else if (0.73f == v) {
             if (sel) {
-                Tween_Set(fade.p, 5, (-1.0f), 30.0f);
-                Tween_Set(pulse.p, 5, 0.73f, 1.06f);
+                Tween_Set(fade.get(), 5, (-1.0f), 30.0f);
+                Tween_Set(pulse.get(), 5, 0.73f, 1.06f);
             } else {
-                Tween_Set(fade.p, 5, (-1.0f), 0.0f);
-                Tween_Set(pulse.p, 5, 0.73f, 0.8f);
+                Tween_Set(fade.get(), 5, (-1.0f), 0.0f);
+                Tween_Set(pulse.get(), 5, 0.73f, 0.8f);
             }
         }
     }
-    zoomX.p->Step();
-    zoomY.p->Step();
+    zoomX->Step();
+    zoomY->Step();
     if (sel) {
-        if (zoomX.p->Done()) {
-            float v = Tween_GetValue(zoomX.p);
+        if (zoomX->Done()) {
+            float v = Tween_GetValue(zoomX.get());
             if (1.06f == v) {
-                Tween_Set(zoomX.p, 5, 1.06f, 1.04f);
-                Tween_Set(zoomY.p, 5, 1.04f, 1.06f);
+                Tween_Set(zoomX.get(), 5, 1.06f, 1.04f);
+                Tween_Set(zoomY.get(), 5, 1.04f, 1.06f);
             } else if (1.04f == v) {
-                Tween_Set(zoomX.p, 0xF, 1.04f, 0.96f);
-                Tween_Set(zoomY.p, 0xF, 1.06f, 0.94f);
+                Tween_Set(zoomX.get(), 0xF, 1.04f, 0.96f);
+                Tween_Set(zoomY.get(), 0xF, 1.06f, 0.94f);
             } else if (0.96f == v) {
-                Tween_Set(zoomX.p, 5, 0.96f, 0.94f);
-                Tween_Set(zoomY.p, 5, 0.94f, 0.96f);
+                Tween_Set(zoomX.get(), 5, 0.96f, 0.94f);
+                Tween_Set(zoomY.get(), 5, 0.94f, 0.96f);
             } else if (0.94f == v) {
-                Tween_Set(zoomX.p, 0xA, 0.94f, 1.0f);
-                Tween_Set(zoomY.p, 0xA, 0.96f, 1.0f);
+                Tween_Set(zoomX.get(), 0xA, 0.94f, 1.0f);
+                Tween_Set(zoomY.get(), 0xA, 0.96f, 1.0f);
             } else {
-                Tween_Set(zoomX.p, 0xF, 1.0f, 1.06f);
-                Tween_Set(zoomY.p, 0xF, 1.0f, 1.04f);
+                Tween_Set(zoomX.get(), 0xF, 1.0f, 1.06f);
+                Tween_Set(zoomY.get(), 0xF, 1.0f, 1.04f);
             }
         }
     }
-    appear.p->Step();
-    offX.p->Step();
-    offY.p->Step();
-    alphaF.p->Step();
-    if (appear.p->Done()) {
-        float v = Tween_GetValue(appear.p);
+    appear->Step();
+    offX->Step();
+    offY->Step();
+    alphaF->Step();
+    if (appear->Done()) {
+        float v = Tween_GetValue(appear.get());
         switch (state) {
         case 0:
             if (1.1f == v) {
-                Tween_Set(appear.p, 5, 1.1f, 1.0f);
+                Tween_Set(appear.get(), 5, 1.1f, 1.0f);
                 return;
             }
-            Tween_Set(appear.p, 1, 1.0f, 1.0f);
+            Tween_Set(appear.get(), 1, 1.0f, 1.0f);
             state = 1;
             return;
         case 2:
             if (0.8f == v) {
-                Tween_Set(appear.p, 5, 0.8f, 0.75f);
+                Tween_Set(appear.get(), 5, 0.8f, 0.75f);
                 return;
             }
             if (0.75f == v) {
-                Tween_Set(appear.p, 0xF, 0.75f, 2.5f);
-                Tween_Set(offX.p, 0xF, 0.0f, 320.0f - x);
-                Tween_Set(offY.p, 0xF, 0.0f, 262.0f - y);
-                alphaF.p->Set(0xFF, 0, 0xF);
+                Tween_Set(appear.get(), 0xF, 0.75f, 2.5f);
+                Tween_Set(offX.get(), 0xF, 0.0f, 320.0f - x);
+                Tween_Set(offY.get(), 0xF, 0.0f, 262.0f - y);
+                alphaF->Set(0xFF, 0, 0xF);
                 return;
             }
             state = 3;
@@ -564,7 +564,7 @@ void clMnSelYes::Finish() {
 void clMnSelYes::DrawLabel() {
     ResCtrl c;
     int lay = layer;
-    float f = -Tween_GetValue(fade.p);
+    float f = -Tween_GetValue(fade.get());
     float oy = 0.0f;
     unsigned int col = Color();
     if (kind == 1) {
@@ -573,9 +573,9 @@ void clMnSelYes::DrawLabel() {
     if (promptActive && state <= 1) {
         ResCtrl_Clear(&c);
         c.resId = 0x730;
-        c.SetColor((col & ~0xFF) | fader70.p->Value());
-        float sy = scaleY * Tween_GetValue(fader78.p);
-        float sx = scaleX * Tween_GetValue(fader74.p);
+        c.SetColor((col & ~0xFF) | fader70->Value());
+        float sy = scaleY * Tween_GetValue(fader78.get());
+        float sx = scaleX * Tween_GetValue(fader74.get());
         c.SetScaleXY(sx, sy);
         float px = scaleX * (kYesLabelOffsetX[0] + f) + (x + slideX);
         float py = scaleY * (kYesLabelOffsetY[0] + oy) + (y + slideY);
@@ -617,7 +617,7 @@ void clMnSelYes::DrawCredits() {
     const char *pool = (const char *)clMnSelYes_DrawCredits_rodata_803C25A8;
     int lay = layer;
     float oy;
-    float f = -Tween_GetValue(fade.p);
+    float f = -Tween_GetValue(fade.get());
     oy = 0.0f;
     unsigned int col = Color();
     if (kind == 1) {
@@ -700,36 +700,36 @@ void clMnSelYes::Update() {
     }
     Animate();
     if (promptActive) {
-        fader70.p->Step();
-        fader74.p->Step();
-        fader78.p->Step();
-        if (fader74.p->Done()) {
-            float v = Tween_GetValue(fader74.p);
+        fader70->Step();
+        fader74->Step();
+        fader78->Step();
+        if (fader74->Done()) {
+            float v = Tween_GetValue(fader74.get());
             if (2.65f == v) {
-                Tween_Set(fader74.p, 5, 2.65f, 2.6f);
-                Tween_Set(fader78.p, 5, 2.6f, 2.65f);
+                Tween_Set(fader74.get(), 5, 2.65f, 2.6f);
+                Tween_Set(fader78.get(), 5, 2.6f, 2.65f);
                 return;
             }
             if (2.6f == v) {
-                Tween_Set(fader74.p, 0xF, 2.6f, 2.4f);
-                Tween_Set(fader78.p, 0xF, 2.65f, 2.35f);
+                Tween_Set(fader74.get(), 0xF, 2.6f, 2.4f);
+                Tween_Set(fader78.get(), 0xF, 2.65f, 2.35f);
                 return;
             }
             if (2.4f == v) {
-                fader70.p->Set(0xFF, 0, 0xF);
-                Tween_Set(fader74.p, 5, 2.4f, 2.35f);
-                Tween_Set(fader78.p, 5, 2.35f, 2.4f);
+                fader70->Set(0xFF, 0, 0xF);
+                Tween_Set(fader74.get(), 5, 2.4f, 2.35f);
+                Tween_Set(fader78.get(), 5, 2.35f, 2.4f);
                 return;
             }
             if (2.35f == v) {
-                fader70.p->Set(0xFF, 0, 0xF);
-                Tween_Set(fader74.p, 0xA, 2.35f, 2.47f);
-                Tween_Set(fader78.p, 0xA, 2.4f, 2.47f);
+                fader70->Set(0xFF, 0, 0xF);
+                Tween_Set(fader74.get(), 0xA, 2.35f, 2.47f);
+                Tween_Set(fader78.get(), 0xA, 2.4f, 2.47f);
                 return;
             }
-            fader70.p->Set(0, 0xFF, 0x14);
-            Tween_Set(fader74.p, 0xF, 2.5f, 2.65f);
-            Tween_Set(fader78.p, 0xF, 2.5f, 2.6f);
+            fader70->Set(0, 0xFF, 0x14);
+            Tween_Set(fader74.get(), 0xF, 2.5f, 2.65f);
+            Tween_Set(fader78.get(), 0xF, 2.5f, 2.6f);
         }
     }
 }
@@ -747,7 +747,7 @@ void clMnSelNo::Finish() {
 void clMnSelNo::DrawLabel() {
     ResCtrl c;
     int lay = layer;
-    float f = Tween_GetValue(fade.p);
+    float f = Tween_GetValue(fade.get());
     float oy = 0.0f;
     float tx;
     unsigned int col = Color();
@@ -803,9 +803,9 @@ void clMnCdAllowDraw::Finish() {
 
 void clMnCdAllowDraw::Update() {
     ResCtrl c;
-    float off = Tween_GetValue(offset.p);
-    float s = Tween_GetValue(scale.p);
-    unsigned int col = (unsigned int)(255.0f * Tween_GetValue(alpha.p)) | ~0xFF;
+    float off = Tween_GetValue(offset.get());
+    float s = Tween_GetValue(scale.get());
+    unsigned int col = (unsigned int)(255.0f * Tween_GetValue(alpha.get())) | ~0xFF;
     float px;
     if (flag) {
         px = x + off;
@@ -819,12 +819,12 @@ void clMnCdAllowDraw::Update() {
     c.flipX = flag == 0;
     c.flipY = 0;
     SpriteHandle_DrawOnce(&c, layer);
-    offset.p->Step();
-    scale.p->Step();
-    alpha.p->Step();
-    if (alpha.p->Done()) {
-        if (1.0f == Tween_GetValue(alpha.p)) {
-            Tween_Set(alpha.p, 0xA, 1.0f, 0.3f);
+    offset->Step();
+    scale->Step();
+    alpha->Step();
+    if (alpha->Done()) {
+        if (1.0f == Tween_GetValue(alpha.get())) {
+            Tween_Set(alpha.get(), 0xA, 1.0f, 0.3f);
             return;
         }
         finishState = 1;
@@ -834,7 +834,7 @@ void clMnCdAllowDraw::Update() {
 void clMnCdAllowDraw::Draw() {}
 
 clMnCdAllow::~clMnCdAllow() {
-    MnTaskManager_KillAll(list.p);
+    MnTaskManager_KillAll(list.get());
     ReleaseResource(0x8A3);
 }
 
@@ -843,7 +843,7 @@ void clMnCdAllow::Finish() {
 }
 
 void clMnCdAllow::Update() {
-    int t = timer.p->Value();
+    int t = timer->Value();
     if (t % 15 == 0) {
         int id = (t / 15) * 2;
         FlowSceneList *l;
@@ -851,36 +851,36 @@ void clMnCdAllow::Update() {
         int lay;
         float px;
         float py;
-        l = list.p;
+        l = list.get();
         lay = layer;
         f = visible;
         py = y;
         px = x;
         MnTaskManager_Add(l, new clMnCdAllowDraw(id, lay, px, py, f), 0);
     }
-    list.p->Update();
-    timer.p->Step();
-    if (timer.p->Done()) {
-        timer.p->frame = 0;
+    list->Update();
+    timer->Step();
+    if (timer->Done()) {
+        timer->frame = 0;
     }
 }
 
 void clMnCdAllow::Draw() {
-    list.p->Draw();
+    list->Draw();
 }
 
 clMnYesNoWindow::clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, int id)
     : clMnTaskInterface(id), list(new clMnTaskManager), layer(layer_), kind(kind_), choice(defYes ? 0 : 1), promptActive(0) {
     {
-        FlowSceneList *l = list.p;
+        FlowSceneList *l = list.get();
         MnTaskManager_Add(l, new clMnSelYes(kind_, layer_), 0);
     }
     {
-        FlowSceneList *l = list.p;
+        FlowSceneList *l = list.get();
         MnTaskManager_Add(l, new clMnSelNo(kind_, layer_), 0);
     }
     {
-        clMnYesNoInterface *b = CastYesNoButton(MnTaskManager_Find(list.p, 0));
+        clMnYesNoInterface *b = CastYesNoButton(MnTaskManager_Find(list.get(), 0));
         if (b) {
             if (kind_ == 0xD) {
                 b->x = 216.0f;
@@ -893,7 +893,7 @@ clMnYesNoWindow::clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, in
         }
     }
     {
-        clMnYesNoInterface *b = CastYesNoButton(MnTaskManager_Find(list.p, 1));
+        clMnYesNoInterface *b = CastYesNoButton(MnTaskManager_Find(list.get(), 1));
         if (b) {
             if (kind_ == 0xD) {
                 b->x = 442.0f;
@@ -906,10 +906,10 @@ clMnYesNoWindow::clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, in
         }
     }
     {
-        FlowSceneList *l = list.p;
+        FlowSceneList *l = list.get();
         MnTaskManager_Add(l, new clMnCdAllow(layer_), 0x14);
     }
-    clMnTaskInterface *c = MnTaskManager_Find(list.p, 0xA);
+    clMnTaskInterface *c = MnTaskManager_Find(list.get(), 0xA);
     if (c) {
         bool v = choice == 0;
         CastYesNoCursor(c)->visible = v;
@@ -923,13 +923,13 @@ clMnYesNoWindow::clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, in
  * out-of-line copy is dropped at link. */
 static void SetButtonPrompt(clMnSelYes *l, unsigned char v) {
     if (v) {
-        l->fader70.p->Set(0, 0xFF, 0x14);
-        Tween_Set(l->fader74.p, 0xF, 2.5f, 2.65f);
-        Tween_Set(l->fader78.p, 0xF, 2.5f, 2.6f);
+        l->fader70->Set(0, 0xFF, 0x14);
+        Tween_Set(l->fader74.get(), 0xF, 2.5f, 2.65f);
+        Tween_Set(l->fader78.get(), 0xF, 2.5f, 2.6f);
     } else {
-        l->fader70.p->Set(0, 0, 1);
-        Tween_Set(l->fader74.p, 1, 0.5f, 0.5f);
-        Tween_Set(l->fader78.p, 1, 0.5f, 0.5f);
+        l->fader70->Set(0, 0, 1);
+        Tween_Set(l->fader74.get(), 1, 0.5f, 0.5f);
+        Tween_Set(l->fader78.get(), 1, 0.5f, 0.5f);
     }
 }
 
@@ -949,28 +949,28 @@ void clMnYesNoWindow::Finish() {
 }
 
 void clMnYesNoWindow::Update() {
-    clMnTaskInterface *t0 = MnTaskManager_Find(list.p, 0);
+    clMnTaskInterface *t0 = MnTaskManager_Find(list.get(), 0);
     clMnSelYes *l = CastYesNoButtonL(t0);
-    clMnTaskInterface *t1 = MnTaskManager_Find(list.p, 1);
+    clMnTaskInterface *t1 = MnTaskManager_Find(list.get(), 1);
     clMnSelNo *r = CastYesNoButtonR(t1);
     int sel = choice;
     if (l && r) {
         YESNO_SET_SELECTED(l, sel == 0);
         YESNO_SET_SELECTED(r, sel != 0);
     }
-    clMnTaskInterface *c = MnTaskManager_Find(list.p, 0xA);
+    clMnTaskInterface *c = MnTaskManager_Find(list.get(), 0xA);
     if (c) {
         clMnCdAllow *cur = CastYesNoCursor(c);
         cur->visible = sel == 0;
     }
-    if (list.p->entries.count <= 0) {
+    if (list->entries.count <= 0) {
         finishState = 1;
     }
-    list.p->Update();
+    list->Update();
 }
 
 void clMnYesNoWindow::Draw() {
-    list.p->Draw();
+    list->Draw();
 }
 
 /* Uncalled pool-order member, as clLineManager::PrintLines (layout fakematch).

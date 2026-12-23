@@ -21,9 +21,9 @@ void CoinCounter_Draw(void *);
 #include "game/ChoicePanelInline.h"
 static inline void BuyFadeTick(clIntCounter *f) { f->Step(); }
 static inline void StepSaveFade(clMnCardT01 *self, InputState *input) {
-    clIntCounter *f = (clIntCounter *)self->fader.p;
+    clIntCounter *f = (clIntCounter *)self->fader.get();
     BuyFadeTick(f);
-    if (input->held == 1 || ((clIntCounter *)self->fader.p)->Done()) {
+    if (input->held == 1 || ((clIntCounter *)self->fader.get())->Done()) {
         self->window.p->Close();
         self->subState = 3;
     }
@@ -134,7 +134,7 @@ void clMnCardT01::Select() {
     self->coins = coins;
     creditOnly = IsCreditOnly();
     if (creditOnly && self->creditOnly != creditOnly && !self->creditOnlyShown && self->cursor > 0) {
-        self->fader.p->Set(0, 15, 15);
+        self->fader->Set(0, 15, 15);
         self->creditOnlyShown = 1; self->state = 3; self->kind = 2;
     }
     if (input->held == 1) {
@@ -160,7 +160,7 @@ void clMnCardT01::Select() {
     if (old != self->cursor) UiSE_SelectChange();
     if (self->timer <= 0) {
         if (self->cursor == 0) {
-            self->fader.p->Set(0, 15, 15);
+            self->fader->Set(0, 15, 15);
             self->state = 4; self->kind = 7; ChoicePanel_Close(self->detail);
         } else { UiSE_Decide2(); self->state = 7; ChoicePanel_Close(self->detail); }
     }
@@ -179,13 +179,13 @@ purchase:
 
 void clMnCardT01::FadeOut() {
     ChoicePanel_Choose(detail, 0, 0);
-    fader.p->Step();
-    if (fader.p->Done()) { cursor = 0; state = kind; }
+    fader->Step();
+    if (fader->Done()) { cursor = 0; state = kind; }
 }
 void clMnCardT01::FadeIn() {
     ChoicePanel_Choose(detail, 1, 0);
-    fader.p->Step();
-    if (fader.p->Done()) { cursor = 1; state = kind; }
+    fader->Step();
+    if (fader->Done()) { cursor = 1; state = kind; }
 }
 
 void clMnCardT01::Update() {
@@ -200,12 +200,12 @@ void clMnCardT01::Update() {
     case 0:
         self->detail = new ChoicePanel(0, 0, 4);
         self->detail->SetRect(lbl_806DA7F0, lbl_806DA7F4, lbl_806DA7F8, lbl_806DA7F4);
-        self->fader.p->Set(0, 30, 30); self->state = 1;
+        self->fader->Set(0, 30, 30); self->state = 1;
         break;
     case 1: {
-        clIntCounter *f = (clIntCounter *)self->fader.p;
+        clIntCounter *f = (clIntCounter *)self->fader.get();
         BuyFadeTick(f);
-        if (((clIntCounter *)self->fader.p)->Done()) {
+        if (((clIntCounter *)self->fader.get())->Done()) {
             int coins = CreditMgr_GetCoinCount(0, -1);
             if (self->coins != coins) self->timer = g_cardMenuRetryTimeouts[1] + 1;
             self->coins = coins;
@@ -229,7 +229,7 @@ void clMnCardT01::Update() {
                 switch (CardErr_CheckSaveAlt(Sci2Card_GetPrintErrorCode())) {
                 case 0:
                     self->subState = 2;
-                    self->fader.p->Set(0, lbl_806DA848, (short)lbl_806DA848);
+                    self->fader->Set(0, lbl_806DA848, (short)lbl_806DA848);
                     CreditMgr_TryConfirmPlay(2);
                     break;
                 case 6: case 7: self->window.p->Close(); self->state = -1; break;

@@ -12,7 +12,7 @@ struct clFRnkDisp : clCDispInterface {
     int layer, phase, choice;
     clFaceRank *child;
     clFaceEffect *other;
-    VHolder<clFloatCounter> fade, scale;
+    std::auto_ptr<clFloatCounter> fade, scale;
     KartDriver *render;
     int state, selected;
     float x, y, vx, vy;

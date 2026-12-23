@@ -41,8 +41,8 @@ void clRsContinueTask::Update() {
     case -1: break;
     case 0: break;
     case 1:
-        this->fader.p->Step();
-        if (this->fader.p->Done()) {
+        this->fader->Step();
+        if (this->fader->Done()) {
             int coins = CreditMgr_GetCoinCount(0, -1);
             if (this->coins != coins) this->timer = g_continueTimerStart + 1;
             this->coins = coins;
@@ -65,7 +65,7 @@ void clRsContinueTask::Update() {
         ItemDisplay_GetOrCreate()->Hide();
         break;
     case 8:
-        if (this->list.p->entries.count <= 0) {
+        if (this->list->entries.count <= 0) {
             if (detail->Closed() == 1) {
                 this->finishState = 1;
                 this->state = -1;
@@ -73,7 +73,7 @@ void clRsContinueTask::Update() {
         }
         break;
     }
-    this->list.p->Update();
+    this->list->Update();
     SpritePairOwner_Tick(this->prompt.p);
     if (this->detail) {
         if (this->state == 5) ChoicePanel_Update(this->detail, 0, 0);

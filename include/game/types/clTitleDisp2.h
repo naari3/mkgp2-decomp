@@ -58,8 +58,8 @@ struct clTitleDisp2 : clCDispInterface {
     int title;
     int titleParam;
     int titleName;
-    VHolder<clFloatCounter> slide;
-    VHolder<clFloatCounter> scale;
+    std::auto_ptr<clFloatCounter> slide;
+    std::auto_ptr<clFloatCounter> scale;
     char name[0x200];
     float xs[22];
     clTitleDisp2(int layer_);

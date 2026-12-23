@@ -26,8 +26,6 @@ HSD_CObjInfo hsdCObj = { CObjInfoInit };
 char lbl_804FC50C[14] = "ref_width > 0";
 char lbl_804FC51C[15] = "ref_height > 0";
 
-/* ---- cobj.c ---- */
-
 void HSD_CObjAddAnim(HSD_CObj* cobj, HSD_CameraAnim* canim)
 {
     if (cobj == NULL) {
@@ -128,8 +126,6 @@ void HSD_CObjReqAnim(HSD_CObj* cobj, float startframe)
     HSD_WObjReqAnim(cobj->interest, startframe);
 }
 
-/* ---- cobj_nm1.c ---- */
-
 bool setupTopHalfCamera(HSD_CObj* cobj)
 {
     GXProjectionType projection_type;
@@ -210,8 +206,6 @@ bool setupTopHalfCamera(HSD_CObj* cobj)
 
     return true;
 }
-
-/* ---- cobj_bottom.c ---- */
 
 bool setupBottomHalfCamera(HSD_CObj* cobj)
 {
@@ -298,8 +292,6 @@ bool setupBottomHalfCamera(HSD_CObj* cobj)
 
     return true;
 }
-
-/* ---- cobj_view.c ---- */
 
 static inline GXProjectionType makeProjectionMtx(HSD_CObj* cobj, Mtx44 mtx)
 {
@@ -511,8 +503,6 @@ float HSD_CObjGetEyeDistance(HSD_CObj* cobj)
     return VECMag(&look_vector);
 }
 
-/* ---- cobj_nm2.c ---- */
-
 
 
 
@@ -617,8 +607,6 @@ int roll2upvec(HSD_CObj* cobj, Vec3* up, float roll)
     return 1;
 }
 
-/* ---- cobj_up.c ---- */
-
 int HSD_CObjGetUpVector(HSD_CObj* cobj, Vec3* up)
 {
     if (cobj == NULL || up == NULL) {
@@ -630,8 +618,6 @@ int HSD_CObjGetUpVector(HSD_CObj* cobj, Vec3* up)
     }
     return roll2upvec(cobj, up, cobj->u.roll);
 }
-
-/* ---- cobj_nm3.c ---- */
 
 
 
@@ -682,8 +668,6 @@ void HSD_CObjSetUpVector(HSD_CObj* cobj, Vec3* up)
 #pragma pop
 
 
-/* ---- cobj_mtx.c ---- */
-
 void HSD_CObjSetMtxDirty(HSD_CObj* cobj)
 {
     cobj->flags |= (1 << 30) | (1 << 31);
@@ -724,8 +708,6 @@ MtxPtr HSD_CObjGetInvViewingMtxPtr(HSD_CObj* cobj)
     HSD_CObjSetupViewingMtx(cobj);
     return HSD_CObjGetInvViewingMtxPtrDirect(cobj);
 }
-
-/* ---- cobj_nm4.c ---- */
 
 
 
@@ -772,8 +754,6 @@ void HSD_CObjSetRoll(HSD_CObj* cobj, float roll)
         cobj->u.roll = roll;
     }
 }
-
-/* ---- cobj_tail.c ---- */
 
 HSD_ClassInfo* default_class = NULL;
 HSD_CObj* current = NULL;
@@ -1106,8 +1086,6 @@ void CObjAmnesia(HSD_ClassInfo* info)
     }
     HSD_OBJECT_PARENT_INFO(&hsdCObj)->amnesia(info);
 }
-
-/* ---- cobj_info_nm.c ---- */
 
 
 void CObjInfoInit(void)

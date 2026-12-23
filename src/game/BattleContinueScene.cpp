@@ -163,7 +163,7 @@ struct clRsContinueTaskBT : clMnCardT0Interface {
     CoinCounter *counter;
     ChoicePanel *detail;
     CoinPromptHolder prompt;
-    VHolder<CourseBanner> panel;
+    std::auto_ptr<CourseBanner> panel;
     clRsContinueTaskBT(int id);
     virtual ~clRsContinueTaskBT();
     virtual void Finish();
@@ -187,7 +187,7 @@ clRsContinueTaskBT::clRsContinueTaskBT(int id)
     autoQuit = 1;
     detail = new ChoicePanel(0, 0, 8);
     detail->SetRect(lbl_806DC06C, lbl_806DC070, lbl_806DC074, lbl_806DC070);
-    fader.p->Set(0, 0x1E, 0x1E);
+    fader->Set(0, 0x1E, 0x1E);
     state = 1;
     CreditMgr_SetActiveSlot(1);
     waiter = new clCSPartsContPlayerBT;
@@ -266,7 +266,7 @@ void clRsContinueTaskBT::Select() {
     UiSE_CountdownTick((int)timeLeft);
     clTimerDisp_SetTime(ItemMsg_Get(), timeLeft);
     if (timeLeft > lbl_806DC05C && noCred && noCredit != noCred && !started && cursor > 0) {
-        fader.p->Set(0, 0xF, 0xF);
+        fader->Set(0, 0xF, 0xF);
         started = 1;
         state = 4;
     }
@@ -324,7 +324,7 @@ confirmed_:
     ChoicePanel_Choose(detail, 0, 1);
     DebugPrintf("Continue  - RsContinueTaskBT.cpp\n");
     {
-        CourseBanner *p = panel.p;
+        CourseBanner *p = panel.get();
         if (p->state == 3) {
             p->state = 0;
             p->timer = 0;
@@ -338,8 +338,8 @@ confirmed_:
 
 void clRsContinueTaskBT::Cancel() {
     ChoicePanel_Choose(detail, 0, 0);
-    fader.p->Step();
-    if (fader.p->Done()) {
+    fader->Step();
+    if (fader->Done()) {
         cursor = 0;
         state = 2;
     }
@@ -350,8 +350,8 @@ void clRsContinueTaskBT::Confirm() {
     ChoicePanel_Choose(detail, 1, 0);
     ChoicePanel_Close(detail);
     SetLocalPcbRole(0);
-    fader.p->Step();
-    if (fader.p->Done()) {
+    fader->Step();
+    if (fader->Done()) {
         cursor = 1;
         state = 9;
     }
@@ -367,8 +367,8 @@ void clRsContinueTaskBT::Update() {
     }
     switch (state) {
     case 1:
-        fader.p->Step();
-        if (fader.p->Done()) {
+        fader->Step();
+        if (fader->Done()) {
             coins = CreditMgr_GetCoinCount(0, -1);
             noCredit = IsNoCredit();
             state = 2;
@@ -394,7 +394,7 @@ void clRsContinueTaskBT::Update() {
         if (waiting > 0) {
             if ((float)OSTicksToMilliseconds(OSGetTime() - waitStart) / lbl_806DC058 >= lbl_806DC05C) {
                 if (PCBComm_ConfirmHostBattle() == 1) {
-                    CourseBanner *p = panel.p;
+                    CourseBanner *p = panel.get();
                     if (p->state == 0 || p->state == 1) {
                         p->state = 2;
                         p->timer = 0;
@@ -445,14 +445,14 @@ void clRsContinueTaskBT::Update() {
     case 7:
         break;
     case 10:
-        if (list.p->entries.count <= 0 && detail->Closed() == 1) {
+        if (list->entries.count <= 0 && detail->Closed() == 1) {
             finishState = 1;
             state = -1;
         }
         break;
     }
     waiter->Update();
-    list.p->Update();
+    list->Update();
     SpritePairOwner_Tick(prompt.p);
     if (detail) {
         if (state == 6) {
@@ -462,13 +462,13 @@ void clRsContinueTaskBT::Update() {
         }
     }
     CoinCounter_Draw(counter);
-    CourseBanner_Update(panel.p);
+    CourseBanner_Update(panel.get());
 }
 
 
 void clRsContinueTaskBT::Draw() {
     waiter->Draw();
-    list.p->Draw();
+    list->Draw();
     prompt.p->Draw();
     if (detail) {
         ChoicePanel_Draw(detail);
@@ -477,7 +477,7 @@ void clRsContinueTaskBT::Draw() {
         CoinCounter_Update(counter);
     }
     {
-        CourseBanner *p = panel.p;
+        CourseBanner *p = panel.get();
         if (p->state != 3) {
             SpriteHandle_DrawOnce(&p->main, 6);
             SpriteHandle_DrawOnce(&p->labels[0], 6);

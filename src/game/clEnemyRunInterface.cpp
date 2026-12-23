@@ -25,7 +25,7 @@
 #include "game/PhysicsGroundPrivate.h"
 #include "game/types/Vec.h"
 #include "game/RivalAvoidanceUnlockPrivate.h"
-#include "libc/stddef.h"
+#include <stddef.h>
 #include "game/GroundedMovementPrivate.h"
 #include "game/singleton.h"
 #include "game/SmoothingPrivate.h"
@@ -113,7 +113,7 @@ float g_enemyType2SteerGain = lbl_806DA548;
 
 /* 0x801F0644 */
 clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,TornadoEffect *tornado,int kart,int pathIndex,int character) {
-    path.Reset(new PathFollower(owner,kart));
+    path.reset(new PathFollower(owner,kart));
     this->owner=owner;
     this->tornado=tornado;
     kartId=kart;
@@ -253,7 +253,7 @@ static inline float smoothingSqrt(float v) {
     return v;
 }
 extern "C" void KartPhysics_UpdateSmoothing(clEnemyRunInterface *self) {
-    if(!self->path.p) return;
+    if(!self->path.get()) return;
     if(!IsRaceStarted()) return;
     self->velocity.x=self->position.x-self->previous.x;
     self->velocity.y=self->position.y-self->previous.y;
@@ -307,7 +307,7 @@ extern "C" void KartPhysics_UpdateSmoothing(clEnemyRunInterface *self) {
     else if(maxDelta < -step) self->maximumSpeed-=step;
     else self->maximumSpeed=targetMax;
     self->targetMaximumSpeed=targetMax;
-    self->path.p->Update();
+    self->path->Update();
 }
 
 
@@ -442,7 +442,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     switch (self->avoidanceMode) {
     case 0: case 1: case 2: case 3:
         if (self->avoidanceTimer<=0) {
-            if (self->selectedPath!=-1) self->path.p->RequestPath(self->previousSelectedPath);
+            if (self->selectedPath!=-1) self->path->RequestPath(self->previousSelectedPath);
             self->avoidanceOffset=0.0f;
             self->selectedPath=-1;
             self->previousSelectedPath=-1;
@@ -489,11 +489,11 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
                 float leftDistance=0.0f;
                 int left=-1, right=-1;
                 float rightDistance=leftDistance;
-                PathFollower *follower=self->path.p;
+                PathFollower *follower=self->path.get();
                 void *course=courseData();
                 GroundedWaypoint *path=CourseData_GetPath(course,follower->GetPath());
                 int count=CourseData_ResolveByKey(courseData(),path);
-                int index=self->path.p->GetWaypointIndex()%count;
+                int index=self->path->GetWaypointIndex()%count;
                 PhysicsPlainVec start = {0.0f, 0.0f, 0.0f};
                 groundedSetWaypoint(start, path, index);
                 index=(index+1)%count;
@@ -505,9 +505,9 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
                 float directionZ = direction.z;
                 for (int i=0;i<5;i++) {
                     GroundedWaypoint *candidate=CourseData_GetPath(courseData(),i);
-                    if (candidate && i!=self->path.p->GetPath()) {
+                    if (candidate && i!=self->path->GetPath()) {
                         int n=CourseData_ResolveByKey(courseData(),candidate);
-                        int j=self->path.p->GetWaypointIndex()%n;
+                        int j=self->path->GetWaypointIndex()%n;
                         PhysicsPlainVec point = {0.0f, 0.0f, 0.0f};
                         /* Target reads +0x10 for this z, across the record boundary. */
                         GroundedWaypoint *record=candidate+j;
@@ -536,7 +536,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
                     else self->selectedPath=left;
                 }
                 if (self->selectedPath!=-1) {
-                    self->path.p->RequestPath(self->selectedPath);
+                    self->path->RequestPath(self->selectedPath);
                     self->lateralWander=0.0f;
                     self->wanderTimer=self->avoidanceTimer;
                 }
@@ -548,7 +548,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
         break;
     }
 
-    void *path=self->path.p->GetCursor();
+    void *path=self->path->GetCursor();
     GroundedWaypoint *ahead=(GroundedWaypoint *)Path_GetWaypointPtr(path,PathIndex_AdvanceCircular(path,2));
     float yaw=self->yaw;
     float bend=(float)atan2(ahead->x-self->position.x,ahead->z-self->position.z)-yaw;
@@ -565,7 +565,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     if (self->maximumSpeed<=self->speed) self->speed=self->maximumSpeed;
     else if (self->speed<=self->minimumSpeed) self->speed=self->minimumSpeed;
 
-    int selected=self->path.p->GetPath();
+    int selected=self->path->GetPath();
     if (self->selectedPath!=-1) selected=self->selectedPath;
     if (self->currentPath!=selected) {
         float zero=0.0f;
@@ -580,19 +580,19 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     PhysicsPlainVec current = {0.0f, 0.0f, 0.0f};
     int currentPath=self->currentPath;
     if (currentPath==-1) {
-        PathFollower *follower=self->path.p;
+        PathFollower *follower=self->path.get();
         GroundedWaypoint *p=(GroundedWaypoint *)follower->GetWaypointAhead(follower->GetWaypointIndex());
         GetSpawnPosition(&current,p->x,p->y,p->z);
     } else {
         GroundedWaypoint *p=CourseData_GetPath(courseData(),currentPath);
         int count=CourseData_ResolveByKey(courseData(),p);
-        int index=self->path.p->GetWaypointIndex()%count;
+        int index=self->path->GetWaypointIndex()%count;
         GetSpawnPosition(&current,p[index].x,p[index].y,p[index].z);
         int previousPath=self->previousPath;
         if (previousPath!=-1 && 1.0f!=self->pathBlend) {
             p=CourseData_GetPath(courseData(),previousPath);
             count=CourseData_ResolveByKey(courseData(),p);
-            index=self->path.p->GetWaypointIndex()%count;
+            index=self->path->GetWaypointIndex()%count;
             PhysicsPlainVec previous = {0.0f, 0.0f, 0.0f};
             previous.x=p[index].x;
             previous.y=p[index].y;
@@ -603,19 +603,19 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     PhysicsPlainVec next = {0.0f, 0.0f, 0.0f};
     currentPath=self->currentPath;
     if (currentPath==-1) {
-        PathFollower *follower=self->path.p;
+        PathFollower *follower=self->path.get();
         GroundedWaypoint *p=(GroundedWaypoint *)follower->GetWaypointAhead(follower->GetWaypointIndex()+1);
         GetSpawnPosition(&next,p->x,p->y,p->z);
     } else {
         GroundedWaypoint *p=CourseData_GetPath(courseData(),currentPath);
         int count=CourseData_ResolveByKey(courseData(),p);
-        int index=(self->path.p->GetWaypointIndex()+1)%count;
+        int index=(self->path->GetWaypointIndex()+1)%count;
         GetSpawnPosition(&next,p[index].x,p[index].y,p[index].z);
         int previousPath=self->previousPath;
         if (previousPath!=-1 && 1.0f!=self->pathBlend) {
             p=CourseData_GetPath(courseData(),previousPath);
             count=CourseData_ResolveByKey(courseData(),p);
-            index=self->path.p->GetWaypointIndex()%count;
+            index=self->path->GetWaypointIndex()%count;
             PhysicsPlainVec previous = {0.0f, 0.0f, 0.0f};
             previous.x=p[index].x;
             previous.y=p[index].y;
@@ -639,9 +639,9 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
         if (difference>0.0f) offset.x-=wander;
         else offset.x+=wander;
     }
-    int pathId=self->path.p ? self->path.p->GetPath() : -1;
+    int pathId=self->path.get() ? self->path->GetPath() : -1;
     if (pathId==1 && offset.x>0.0f) offset.x=0.0f;
-    pathId=self->path.p ? self->path.p->GetPath() : -1;
+    pathId=self->path.get() ? self->path->GetPath() : -1;
     if (pathId==5 && offset.x<0.0f) offset.x=0.0f;
     Vec2_RotateY(&offset,&offset,pathYaw);
     Vec3_Add_DestFirst(&current,&current,&offset);
@@ -658,16 +658,16 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     Vec3_Copy(&self->targetPosition,&current);
     int advanced=0;
     if (distance<120.0f || (side<=0.0f && distance<40.0f)) {
-        self->path.p->AdvanceWaypoint();
+        self->path->AdvanceWaypoint();
         advanced=1;
     } else {
-        PathFollower *follower=self->path.p;
+        PathFollower *follower=self->path.get();
         GroundedWaypoint *p=(GroundedWaypoint *)follower->GetWaypointAhead(follower->GetWaypointIndex()-1);
         PhysicsPlainVec previous = {0.0f, 0.0f, 0.0f};
         previous.x=p->x;
         previous.y=p->y;
         previous.z=p->z;
-        follower=self->path.p;
+        follower=self->path.get();
         p=(GroundedWaypoint *)follower->GetWaypointAhead(follower->GetWaypointIndex());
         PhysicsPlainVec point = {0.0f, 0.0f, 0.0f};
         point.x=p->x;
@@ -679,7 +679,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
         passed.y=self->position.y-current.y;
         passed.z=self->position.z-current.z;
         Vec2_RotateY(&passed,&passed,angle);
-        if (0.0f<passed.z) { self->path.p->AdvanceWaypoint(); advanced=1; }
+        if (0.0f<passed.z) { self->path->AdvanceWaypoint(); advanced=1; }
     }
     float steering=heading;
     if (self->avoidanceEnabled) {
@@ -821,7 +821,7 @@ extern "C" float AI_CalcRivalAvoidance(clEnemyRunInterface *self) {
     static float angleLo = -angleHi;
     if(candidate.angle>angleHi) return -amount;
     if(angleLo>candidate.angle) return amount;
-    void *path=self->path.p->GetCursor();
+    void *path=self->path->GetCursor();
     /* fakematch: the ray origin is materialized after the path lookup.
      * natural: pass &candidate.position to both raycasts. */
     PhysicsPlainVec *rayStart = reinterpret_cast<PhysicsPlainVec *>(
@@ -1605,15 +1605,15 @@ extern "C" {
 extern const float lbl_806DA468;
 
 void PhysicsState_RenewLine(clEnemyRunInterface *self) {
-    PathFollower *path = self->path.p;
+    PathFollower *path = self->path.get();
     Waypoint *point;
     path->SetWaypointIndex(path->FindNearestWaypoint(self->position.x, self->position.y, self->position.z, lbl_806DA468) + 2);
     DebugPrintf("*************************************\n");
-    DebugPrintf("renewal line %d\n", self->path.p->GetWaypointIndex());
+    DebugPrintf("renewal line %d\n", self->path->GetWaypointIndex());
     DebugPrintf("%f %f %f\n", self->position.x, self->position.y, self->position.z);
-    path = self->path.p;
+    path = self->path.get();
     point = path->GetWaypointAhead(path->GetWaypointIndex());
-    DebugPrintf("%d %f %f %f\n", self->path.p->GetWaypointIndex(), point->x, point->y, point->z);
+    DebugPrintf("%d %f %f %f\n", self->path->GetWaypointIndex(), point->x, point->y, point->z);
 }
 
 
@@ -1753,7 +1753,7 @@ float clEnemyRunInterface::GetSpeed() { return this->speed; }
 extern "C" {
 
 int clEnemyRunInterface::GetPath() {
-    PathFollower *follower = this->path.p;
+    PathFollower *follower = this->path.get();
     if (follower != 0) {
         return follower->GetPath();
     }
@@ -1768,8 +1768,8 @@ namespace unit_fn_801EC6CC {
 extern "C" {
 
 int EnemyRun_GetWaypointIndex(const clEnemyRunInterface *self) {
-    if (self->path.p != 0) {
-        return self->path.p->GetWaypointIndex();
+    if (self->path.get() != 0) {
+        return self->path->GetWaypointIndex();
     }
     return -1;
 }
@@ -1782,8 +1782,8 @@ int EnemyRun_GetWaypointIndex(const clEnemyRunInterface *self) {
 extern "C" {
 
 int clEnemyRunInterface::GetWaypointIndex() const {
-    if (this->path.p != 0) {
-        return this->path.p->GetWaypointIndex();
+    if (this->path.get() != 0) {
+        return this->path->GetWaypointIndex();
     }
     return -1;
 }

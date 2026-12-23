@@ -1,4 +1,3 @@
-/* ---- lobj.c ---- */
 #include "lobj_private.h"
 #undef __FILE__
 #define __FILE__ "lobj.c"
@@ -42,12 +41,9 @@ HSD_LObj* HSD_LObjGetActiveByIndex(s32 idx)
     }
 }
 
-/* ---- lobj_nm1.c ---- */
 #include "lobj_private.h"
 #undef __FILE__
 #define __FILE__ "lobj.c"
-
-/* ---- lobj.c ---- */
 
 HSD_LObjInfo hsdLObj = { LObjInfoInit };
 
@@ -133,8 +129,6 @@ void LObjUpdateFunc(void* obj, enum_t type, HSD_ObjData* val)
     }
 }
 
-/* ---- lobj_vector_nm.c ---- */
-
 
 static inline int LObjNormalize(Vec3* src, Vec3* dst)
 {
@@ -168,8 +162,6 @@ void HSD_LObjGetLightVector(HSD_LObj* lobj, Vec3* dir)
         dir->z = 1.0F;
     }
 }
-
-/* ---- lobj_setup.c ---- */
 
 static inline u32 LObjType(HSD_LObj* lobj)
 {
@@ -214,8 +206,6 @@ void HSD_LObjSetup(HSD_LObj* lobj, GXColor color, f32 shininess)
         }
     }
 }
-
-/* ---- lobj_init_nm.c ---- */
 
 #include "lobj_inline.h"
 #undef HSD_LObjGetPosition
@@ -337,7 +327,7 @@ void HSD_LObjSetupSpecularInit(Mtx pmtx)
     }
 }
 
-static inline void setup_diffuse_lightobj(HSD_LObj* lobj)
+static void setup_diffuse_lightobj(HSD_LObj* lobj)
 {
     GXInitLightColor(&lobj->lightobj, lobj->color);
     lobj->hw_color = lobj->color;
@@ -362,16 +352,14 @@ static inline void setup_diffuse_lightobj(HSD_LObj* lobj)
     }
 }
 
-extern const f32 lbl_806DCBFC;
-
-static inline void setup_spec_lightobj(HSD_LObj* lobj, Mtx mtx, s32 spec_id)
+static void setup_spec_lightobj(HSD_LObj* lobj, Mtx mtx, s32 spec_id)
 {
     f32 x;
 
     lobj->spec_id = spec_id;
     if (spec_id != 0) {
         GXInitLightColor(&lobj->spec_lightobj, lobj->color);
-        lobj->shininess = lbl_806DCBFC;
+        lobj->shininess = 50.0F;
 
         x = lobj->shininess;
 
@@ -397,7 +385,7 @@ static inline void setup_spec_lightobj(HSD_LObj* lobj, Mtx mtx, s32 spec_id)
     }
 }
 
-static inline void setup_infinite_lightobj(HSD_LObj* lobj, MtxPtr vmtx)
+static void setup_infinite_lightobj(HSD_LObj* lobj, MtxPtr vmtx)
 {
     Vec3 lpos;
 
@@ -415,7 +403,7 @@ static inline void setup_infinite_lightobj(HSD_LObj* lobj, MtxPtr vmtx)
     }
 }
 
-static inline void setup_point_lightobj(HSD_LObj* lobj, Mtx mtx)
+static void setup_point_lightobj(HSD_LObj* lobj, Mtx mtx)
 {
     Vec3 lpos;
 
@@ -444,7 +432,7 @@ static inline void setup_point_lightobj(HSD_LObj* lobj, Mtx mtx)
     }
 }
 
-static inline void setup_spot_lightobj(HSD_LObj* lobj, Mtx mtx)
+static void setup_spot_lightobj(HSD_LObj* lobj, Mtx mtx)
 {
     Vec3 lpos;
     Vec3 ldir;
@@ -620,8 +608,6 @@ void HSD_LObjSetupInit(HSD_CObj* cobj)
 #undef HSD_LObjGetPosition
 #undef HSD_LObjGetInterest
 
-/* ---- lobj_current.c ---- */
-
 
 static inline void PrivateRefINC(void* o)
 {
@@ -735,8 +721,6 @@ HSD_LObj* HSD_LObjGetCurrentByType(u16 flags)
     return NULL;
 }
 
-/* ---- lobj_id.c ---- */
-
 u32 HSD_LightID2Index(GXLightID id)
 {
     u32 index;
@@ -775,8 +759,6 @@ u32 HSD_LightID2Index(GXLightID id)
     return index;
 }
 
-/* ---- lobj_index.c ---- */
-
 s32 HSD_Index2LightID(u32 index)
 {
     switch (index) {
@@ -802,8 +784,6 @@ s32 HSD_Index2LightID(u32 index)
         return GX_LIGHT_NULL;
     }
 }
-
-/* ---- lobj_position.c ---- */
 
 static inline void PrivateHSD_LObjUnrefThis(HSD_LObj* lobj)
 {
@@ -863,8 +843,6 @@ bool HSD_LObjGetInterest(HSD_LObj* lobj, Vec3* interest)
     }
     return false;
 }
-
-/* ---- lobj_load.c ---- */
 
 
 static inline void PrivateHSD_LObjSetFlags(HSD_LObj* lobj, u32 flags)
@@ -1105,8 +1083,6 @@ void LObjAmnesia(HSD_ClassInfo* info)
     }
     HSD_OBJECT_PARENT_INFO(&hsdLObj)->amnesia(info);
 }
-
-/* ---- lobj_load_nm.c ---- */
 
 extern int LObjLoad(HSD_LObj*, HSD_LightDesc*);
 extern void LObjRelease(HSD_Class*);

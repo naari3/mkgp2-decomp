@@ -491,7 +491,6 @@ config.libs = [
             Object(Matching, "sysdolphin/baselib/tev.c"),
             Object(Matching, "sysdolphin/baselib/mobj.c"),
             Object(Matching, "sysdolphin/baselib/lobj.c"),
-            Object(Matching, "sysdolphin/baselib/lobj_constants.c"),
             Object(Matching, "sysdolphin/baselib/cobj.c"),
             Object(Matching, "sysdolphin/baselib/cobj_constants.c"),
             Object(Matching, "sysdolphin/baselib/aobj.c"),
@@ -1408,15 +1407,12 @@ config.libs = [
             Object(Matching, "triforce/amboot.c"),
             Object(Matching, "triforce/ambackup.c", extra_cflags=["-use_lmw_stmw on"], mw_version="GC/1.3"),
             Object(Matching, "triforce/amcoin.c", extra_cflags=["-use_lmw_stmw on"]),
-            Object(Matching, "triforce/amcoin_state.c", extra_cflags=["-use_lmw_stmw on"]),
-            Object(Matching, "triforce/amcoin_tables.c", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "triforce/amjvs.c", extra_cflags=["-rostr", "-use_lmw_stmw on"]),
             Object(Matching, "triforce/amnet.c", extra_cflags=["-rostr", "-use_lmw_stmw on"]),
             Object(Matching, "triforce/amsock.c", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "triforce/amsrv.c", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "triforce/acsocket.c", extra_cflags=["-rostr", "-use_lmw_stmw on"]),
             Object(Matching, "triforce/amuart.c", extra_cflags=["-use_lmw_stmw on"]),
-            Object(Matching, "triforce/amuart_state.c", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "triforce/amsys.c", extra_cflags=["-rostr", "-use_lmw_stmw on"]),
             Object(Matching, "triforce/jvsboot.c", extra_cflags=["-str reuse,readonly"]),
         ],
@@ -1689,11 +1685,8 @@ def _inject_jvs_metrics_ctor_bridge() -> None:
 # and relocations stay native.
 DATA_ALIGN4_TUS = [
     "game/autodata/data_803F776C",
-    "game/clFlow",
-    "game/ItemSelect",
     "game/PreloadEffectResources",
     "sysdolphin/baselib/mobj",
-    "game/ContinueSceneTick",
     "game/ItemUseStats",
     "game/KartItemRender",
 ]
@@ -1747,6 +1740,9 @@ DATA_ALIGN4_WEAK_TUS = [
     "game/Item_KannsyakuDama",
     "game/Item_GunyaGummi",
     "game/ItemObject_Tick",
+    "game/clFlow",
+    "game/ItemSelect",
+    "game/ContinueSceneTick",
 ]
 
 

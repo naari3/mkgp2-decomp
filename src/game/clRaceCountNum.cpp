@@ -14,16 +14,16 @@ extern const int kRaceCountNumResIds[6] = {2846, 2846, 2847, 2848, 2849, 2850};
 struct clRaceCountNum : clCTaskInterface {
     int layer;
     int kind;
-    VHolder<clIntCounter> alpha;
-    VHolder<clFloatCounter> scale;
+    std::auto_ptr<clIntCounter> alpha;
+    std::auto_ptr<clFloatCounter> scale;
     clRaceCountNum(int kind_, int layer_, int id_)
         : clCTaskInterface(id_), layer(layer_), kind(kind_), alpha(new clIntCounter),
           scale(new clFloatCounter(0.0f)) {
         if (kind_ < 1 || kind_ > 5) {
             kind = 1;
         }
-        alpha.p->Set(0, 0xFF, 15);
-        scale.p->Set(0.25f, 1.1f, 15);
+        alpha->Set(0, 0xFF, 15);
+        scale->Set(0.25f, 1.1f, 15);
     }
     ~clRaceCountNum();
     void Finish();
@@ -60,26 +60,26 @@ extern "C" void clRaceCountNum_Unload(void) {
 
 void clRaceCountNum::Update() {
     ResCtrl rc;
-    unsigned int c = alpha.p->Value() | 0xFFFFFF00;
-    float s = scale.p->Value();
+    unsigned int c = alpha->Value() | 0xFFFFFF00;
+    float s = scale->Value();
     rc.resId = kRaceCountNumResIds[kind];
     rc.Show(320.0f, 160.0f, 1.0f);
     rc.SetColor(c);
     rc.SetScale(s);
     SpriteHandle_DrawOnce(&rc, layer);
-    alpha.p->Step();
-    scale.p->Step();
-    if (scale.p->Done()) {
-        float v = scale.p->Value();
+    alpha->Step();
+    scale->Step();
+    if (scale->Done()) {
+        float v = scale->Value();
         if (1.1f == v) {
-            scale.p->Set(1.1f, 1.0f, 5);
+            scale->Set(1.1f, 1.0f, 5);
         } else if (1.0f == v) {
-            scale.p->Set(1.0f, 0.99f, 20);
+            scale->Set(1.0f, 0.99f, 20);
         } else if (0.99f == v) {
-            scale.p->Set(0.99f, 0.85f, 5);
+            scale->Set(0.99f, 0.85f, 5);
         } else if (0.85f == v) {
-            alpha.p->Set(0xFF, 0, 15);
-            scale.p->Set(0.85f, 1.5f, 15);
+            alpha->Set(0xFF, 0, 15);
+            scale->Set(0.85f, 1.5f, 15);
         } else {
             finishState = 1;
         }

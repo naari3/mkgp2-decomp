@@ -5051,20 +5051,16 @@ triforce/amboot.c:
 	.rodata     start:0x803F25F0 end:0x803F2668
 	.sdata      start:0x806D0C20 end:0x806D0C28
 
-triforce/amcoin_tables.c:
-	.rodata     start:0x803F2668 end:0x803F2768
-
 triforce/ambackup.c:
 	.text       start:0x80288048 end:0x80288CC8
 	.bss        start:0x806835E0 end:0x80690E20
 	.sdata2     start:0x806DC918 end:0x806DC920
 
-triforce/amcoin_state.c:
-	.bss        start:0x80690E20 end:0x806910B8
-	.sdata2     start:0x806DC920 end:0x806DC930
-
 triforce/amcoin.c:
 	.text       start:0x80288CC8 end:0x8028A598
+	.rodata     start:0x803F2668 end:0x803F2768
+	.bss        start:0x80690E20 end:0x806910B8
+	.sdata2     start:0x806DC920 end:0x806DC930
 
 triforce/amjvs.c:
 	.text       start:0x8028A598 end:0x8028C158
@@ -5093,11 +5089,9 @@ triforce/acsocket.c:
 	.bss        start:0x806992A0 end:0x806A1CDC
 	.sdata2     start:0x806DC940 end:0x806DC948
 
-triforce/amuart_state.c:
-	.bss        start:0x806A1CE0 end:0x806A1DB8
-
 triforce/amuart.c:
 	.text       start:0x8029321C end:0x80293BBC
+	.bss        start:0x806A1CE0 end:0x806A1DB8
 
 triforce/amsys.c:
 	.text       start:0x80293BBC end:0x80294E6C
@@ -5343,12 +5337,6 @@ sysdolphin/baselib/aobj.c:
 	.sbss       start:0x806D2150 end:0x806D2160
 	.sdata2     start:0x806DCBD8 end:0x806DCBE0
 
-sysdolphin/baselib/lobj_constants.c:
-	.sdata2     start:0x806DCBE0 end:0x806DCC08
-
-sysdolphin/baselib/cobj_constants.c:
-	.sdata2     start:0x806DCC08 end:0x806DCC58
-
 sysdolphin/baselib/lobj.c:
 	.text       start:0x802C4010 end:0x802C6430
 	.rodata     start:0x803F2BB8 end:0x803F2BD0
@@ -5356,6 +5344,10 @@ sysdolphin/baselib/lobj.c:
 	.bss        start:0x806CD080 end:0x806CD0A4
 	.sdata      start:0x806D0D20 end:0x806D0D48
 	.sbss       start:0x806D2160 end:0x806D217C
+	.sdata2     start:0x806DCBE0 end:0x806DCC08
+
+sysdolphin/baselib/cobj_constants.c:
+	.sdata2     start:0x806DCC08 end:0x806DCC58
 
 sysdolphin/baselib/cobj.c:
 	.text       start:0x802C6430 end:0x802C8B48

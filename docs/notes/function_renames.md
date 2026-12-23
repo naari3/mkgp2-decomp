@@ -1362,6 +1362,33 @@ clCGameDemoDN.cpp and ChallengeDemo_Create.cpp are MSL units.
 | `__dt__21PtrVec<P10clNormal3D>Fv` (0x8020FFB0) | `__dt__Q23std54vector<P10clNormal3D,Q23std24allocator<P10clNormal3D>>Fv` |
 | `__dt__17PtrVec<P7DemoObj>Fv` (0x80210014) | `__dt__Q23std66vector<P16clMapEffectParts,Q23std30allocator<P16clMapEffectParts>>Fv` |
 
+## Holder destructors: VHolder is std::auto_ptr (12-23, fable thread)
+
+The stand-in `VHolder<T>` (include/game/types/VHolder.h) became the real
+`std::auto_ptr<T>` of `<memory>`; its member `p` is reached with `get()` /
+`operator->`, `Reset` is `reset`. Thirteen destructors changed their mangled
+name (addresses unchanged):
+
+| old | new |
+|---|---|
+| `__dt__19VHolder<9clRubBack>Fv` | `__dt__Q23std20auto_ptr<9clRubBack>Fv` |
+| `__dt__19VHolder<9clRubMark>Fv` | `__dt__Q23std20auto_ptr<9clRubMark>Fv` |
+| `__dt__23VHolder<12CourseBanner>Fv` | `__dt__Q23std24auto_ptr<12CourseBanner>Fv` |
+| `__dt__23VHolder<12EnemyRunPath>Fv` | `__dt__Q23std24auto_ptr<12EnemyRunPath>Fv` |
+| `__dt__23VHolder<12clIntCounter>Fv` | `__dt__Q23std24auto_ptr<12clIntCounter>Fv` |
+| `__dt__24VHolder<13FlowSceneList>Fv` | `__dt__Q23std25auto_ptr<13FlowSceneList>Fv` |
+| `__dt__25VHolder<14clCTaskManager>Fv` | `__dt__Q23std26auto_ptr<14clCTaskManager>Fv` |
+| `__dt__25VHolder<14clFloatCounter>Fv` | `__dt__Q23std26auto_ptr<14clFloatCounter>Fv` |
+| `__dt__25VHolder<14clMnHandleFont>Fv` | `__dt__Q23std26auto_ptr<14clMnHandleFont>Fv` |
+| `__dt__28VHolder<17clMnPedalFontLeft>Fv` | `__dt__Q23std29auto_ptr<17clMnPedalFontLeft>Fv` |
+| `__dt__29VHolder<18clFloatCntSchedule>Fv` | `__dt__Q23std30auto_ptr<18clFloatCntSchedule>Fv` |
+| `__dt__29VHolder<18clMnPedalFontRight>Fv` | `__dt__Q23std30auto_ptr<18clMnPedalFontRight>Fv` |
+| `__dt__30VHolder<19clFloatCntScheduler>Fv` | `__dt__Q23std31auto_ptr<19clFloatCntScheduler>Fv` |
+
+`__dt__18VHolder<8LObjList>Fv` and `__dt__18VHolder<8clCamera>Fv` keep their
+names (the two holders that stay VHolder). 89 more units build with the MSL
+include path (`MslObject` in configure.py).
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
@@ -1724,3 +1751,13 @@ clCGameDemoDN.cpp and ChallengeDemo_Create.cpp are MSL units.
 - 2026-12-23 lane 1 (later): texp.c's .data strings are literals too: `lbl_804FD988`, `lbl_804FD994`, `texp_data_804FD9B0`, `lbl_804FDB04` and `texp_data_804FDC64` are gone from the source (HSD_ASSERT `#cond`; the two `char *strings` pool locals were the compiler's own section base). texp.c no longer defines any named string.
 - 2026-12-23 lane 2: `RenderObj_CleanupItem` (KartItem.cpp) takes `int cleanupMode` in place of `void *arg` (the value goes to StartCleanup). KartItem.cpp's shadow file name macros and clGame.c's `RACE_SLOTS`/`g_raceKartSlots` cast macros are gone; CardCreate_Page's `CardRWTopStep::run` is a `CardRWStepFn`. No symbol names changed.
 - 2026-12-23 lane 2: include/game/types/ItemPick.h (a per-TU view used only by KartItem.cpp) is gone; KartItem.cpp uses the real type, `RearTarget` (new include/game/types/RearTarget.h, moved out of ItemEffectState.cpp): `->index` is `->side`, the raw `[3]`/`[0]` reads are `->repeat`/`->kart`. No symbol names changed. Port-patched file touched: KartItem.cpp (its patch's dry run fails the same 2 hunks as before; the first hunk's last context line was the ItemPick include).
+
+- 2026-12-23 lane 1: triforce/amcoin_state.c is merged into triforce/amcoin.c (unit removed; splits.txt and configure.py updated). `Coin`, `Event`, `StrBuf` are defined at the end of amcoin.c, `kAmCoinFmtCredit`/`kAmCoinFmtCoinsPerCredit` at its top. No port patch names either file.
+- 2026-12-23 lane 1: triforce/amcoin_tables.c is merged into triforce/amcoin.c as well (`DefaultConfig`, `CoinTable` at the top).
+- 2026-12-23 lane 1: sysdolphin/baselib/lobj_constants.c is gone: its .sdata2 is lobj.c's own literal pool again (`lbl_806DCBFC` is the literal 50.0F; setup_*_lightobj are plain statics as in melee). The `lbl_806DCBE0`..`lbl_806DCC00` names in symbols.txt stay.
+- 2026-12-23 lane 1: triforce/amuart_state.c is merged into triforce/amuart.c (`g_amUart`, `g_amUartRxBuffer` defined at its end).
+- 2026-12-23 lane 2: clGame.c `g_kpCastleChallengeJointNames` is `char *[18]` (size 0x48 in symbols.txt) and the rest of the old 88-word object is the new symbol `g_testCourseObjects` (`CourseObject[10]`, .data 0x8040B7F4, size 0x118; the test course's objects, which no course row names).
+- 2026-12-23 lane 2: clGame.c `clGame_data_8040E204` (dropped-code data) is `int[49][3]` item triples written with ItemId names; the kart slot and round item assignments use ItemId names too. No symbol names changed.
+- 2026-12-23 lane 2: `g_variantItemTables` (CardSaveData_Parser.cpp, read by Items.cpp) is `const int *[6]`; its rows no longer cast away const. No symbol names changed.
+- 2026-12-23 lane 2: Tachometer.c's `g_tachometer_slideX`, `_displaySpeed`, `_offsetX`, `_offsetY` are `float` (were `unsigned int` read through `*(float *)&` / `TACH_F`); ReverseChallenge.cpp declares `g_raceTimeRemaining` as the float it is (its `RC_TIME` macro is gone). No symbol names changed.
+- 2026-12-23 lane 2: data renames (symbols.txt): `ShadowBillboard_rodata_802EE320` -> `g_shadowBillboardCamTable` (ShadowBillboard.c), `kDateTabA` -> `kDateGrpPos`, `kCharaTabA` -> `kCharaFrames` (FlowCardCheck.cpp); the alias macros that gave them these names are gone, as are KartItem's `specialEntries` and the NameCheck_ScanBannedWords table aliases in clGame.c.

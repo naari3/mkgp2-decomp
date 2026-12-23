@@ -5,7 +5,7 @@ clCrsDisp::clCrsDisp(int unused, int layer_)
     : state(-1), layer(layer_), variant(0), resId(0), order(0), path(0), self(0), x(0.0f),
       y(0.0f), scale(0.0f), blink(new clIntCounter), slide(new clFloatCounter(0.0f)),
       zoom(new clFloatCounter(0.0f)) {
-    zoom.p->Set(1.0f, 1.0f, 1);
+    zoom->Set(1.0f, 1.0f, 1);
     order = new int[8];
     resId = 0xC0C;
     int cup = CupIndex();
@@ -62,7 +62,7 @@ clCrsDisp::clCrsDisp(int unused, int layer_)
     for (int i = 0; i < 8; i++) {
         order[i] = -1;
     }
-    blink.p->Set(0x7F, 0xFF, 30);
+    blink->Set(0x7F, 0xFF, 30);
     {
     ResCtrl a;
     a.resId = resId;
@@ -95,7 +95,8 @@ clCrsDisp::clCrsDisp(int unused, int layer_)
 }
 
 /* fakematch (pragma): opt_common_subs off only around this function; the target
- * does not come out without it. natural: the same code without the pragma. */
+ * does not come out without it. natural: the same code without the pragma.
+ * Retried 12-23 with the auto_ptr members: still one register off throughout. */
 #pragma push
 #pragma opt_common_subs off
 clCrsDisp::~clCrsDisp() {
@@ -259,7 +260,7 @@ void clCrsDisp::UpdateMarkers() {
         SpriteHandle_SetPos(sprites[slot], px, pz);
         SetMarkerVisible(sprites[slot], marker.cup7, marker.localTeam == e->kart->lapSegment);
         if (marker.playerId == me) {
-            SpriteHandle_SetCornerAlpha(sprites[1], blink.p->Value());
+            SpriteHandle_SetCornerAlpha(sprites[1], blink->Value());
             SpriteHandle_SetPos(sprites[1], px, pz);
             SpriteHandle_SetActiveFlag(sprites[1], 1);
         }
@@ -272,34 +273,34 @@ void clCrsDisp::Update() {
     case -1:
         if (g_countdownPhase < 4) {
             state = 0;
-            slide.p->Set((-220.0f), 0.0f, 7);
+            slide->Set((-220.0f), 0.0f, 7);
         }
         break;
     case 0:
-        slideX = slide.p->Value();
-        slide.p->Step();
-        if (slide.p->Done()) {
+        slideX = slide->Value();
+        slide->Step();
+        if (slide->Done()) {
             state = 1;
             slideX = 0.0f;
         }
         break;
     case 1:
         if (g_countdownPhase <= 2) {
-            zoom.p->Set(1.0f, 1.2f, 4);
+            zoom->Set(1.0f, 1.2f, 4);
             state = 2;
         }
         break;
     case 2:
-        if (zoom.p->Done() && 1.0f == zoom.p->Value()) {
+        if (zoom->Done() && 1.0f == zoom->Value()) {
             state = 3;
         }
         break;
     case 3:
         break;
     case 4:
-        slideX = slide.p->Value();
-        slide.p->Step();
-        if (slide.p->Done()) {
+        slideX = slide->Value();
+        slide->Step();
+        if (slide->Done()) {
             state = 5;
             for (int i = 0; i < 11; i++) {
                 SpriteHandle_SetActiveFlag(sprites[i], 0);
@@ -326,7 +327,7 @@ void clCrsDisp::Update() {
         if (id <= 0) {
             id = 0;
             state = 4;
-            slide.p->Set(0.0f, (-220.0f), 7);
+            slide->Set(0.0f, (-220.0f), 7);
         }
     }
     if (self != 0) {
@@ -372,24 +373,24 @@ void clCrsDisp::Update() {
         SpriteHandle_SetActiveFlag(sprites[0], 1);
         UpdateMarkers();
     }
-    blink.p->Step();
-    if (blink.p->Done()) {
-        if (blink.p->Value() == 0x7F) {
-            blink.p->Set(0x7F, 0xFF, 30);
+    blink->Step();
+    if (blink->Done()) {
+        if (blink->Value() == 0x7F) {
+            blink->Set(0x7F, 0xFF, 30);
         } else {
-            blink.p->Set(0xFF, 0x7F, 30);
+            blink->Set(0xFF, 0x7F, 30);
         }
     }
-    zoom.p->Step();
-    if (zoom.p->Done()) {
-        float v = zoom.p->Value();
+    zoom->Step();
+    if (zoom->Done()) {
+        float v = zoom->Value();
         if (1.2f == v) {
-            zoom.p->Set(1.2f, 1.0f, 4);
+            zoom->Set(1.2f, 1.0f, 4);
         } else if (1.0f == v) {
-            zoom.p->Set(1.0f, 1.0f, 1);
+            zoom->Set(1.0f, 1.0f, 1);
         }
     }
-    float z = zoom.p->Value();
+    float z = zoom->Value();
     for (int i = 0; i < 3; i++) {
         SpriteHandle_SetScale(sprites[i], z, z);
         SpriteHandle_RecomputeCull(sprites[i]);
@@ -398,9 +399,9 @@ void clCrsDisp::Update() {
     for (int i = 3; i < 11; i++) {
         float s;
         if (others[i - 3] == 1) {
-            s = k * zoom.p->Value();
+            s = k * zoom->Value();
         } else {
-            s = zoom.p->Value();
+            s = zoom->Value();
         }
         SpriteHandle_SetScale(sprites[i], s, s);
         SpriteHandle_RecomputeCull(sprites[i]);

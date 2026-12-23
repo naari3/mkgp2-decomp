@@ -1,6 +1,7 @@
 #ifndef CLMNSYSTEM01BATTLE_H
 #define CLMNSYSTEM01BATTLE_H
 
+#include "game/types/VHolder.h"
 #include "game/clsound/ClSound.h"
 /*
  * 0x8020B4F8..0x8020BD68: battle menu scene (menuFactory state machine that
@@ -49,8 +50,9 @@ int Sci2Card_GetUnpackStatusCode(void);
 /* CreateInputState comes from clMnSystem.h (same TU). */
 
 struct clMnSystem01Battle : clSceneInterface {
+    /* std::auto_ptr here colours the constructor differently (docs/thread_tips.md). */
     VHolder<FlowSceneList> list;
-    VHolder<clIntCounter> fade;
+    std::auto_ptr<clIntCounter> fade;
     clSceneInterface *task;
     int state;
     bool bgmStarted;
@@ -81,8 +83,8 @@ struct clMnSystem01Battle : clSceneInterface {
                 task = clMnCard_Create();
                 break;
             case 7:
-                if (fade.p->Value() == 0xFF) {
-                    fade.p->Set(0, 0, 1);
+                if (fade->Value() == 0xFF) {
+                    fade->Set(0, 0, 1);
                     task = clEzNamCam2_Create(chara, 1);
                 }
                 break;

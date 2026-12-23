@@ -333,15 +333,18 @@ used to force an order.
   returning the entry, over the local table or g_clRomTable, changes code). SuikaBallObj's goto went away (an `if` around the block).
 - **void * tables left in lane 2's range** (12-23, after typing clGame.c's
   spawn/finish/start tables, PlayerData's BitpackEntry layouts and the
-  card checker texts): clGame.c's
-  `g_kpCastleChallengeJointNames[88]` is a joint name list followed by object
-  rows in one object (two tables joined?); the object tables themselves
-  are typed since 18:15Z (CourseObject moved to game/types/CourseObject.h).
+  card checker texts): clGame.c has none left (the 88-word
+  `g_kpCastleChallengeJointNames` was the 18 joint names plus an unreferenced
+  `CourseObject g_testCourseObjects[10]`, split in symbols.txt on 12-23).
   CardCreate_Page's step tables cast only the two PostRace_StartScoreEntryFlow
   functions now (they really return void; the other prototypes match their
   unsigned char definitions since 12-23 evening). MiniGame.c's
   g_nokoNokoCoinTables mixes step tables with plain int arrays (YI), so its
   casts stay.
+  FlowDispatcher.cpp still prints its debug messages as `text + 0x42c` off
+  sSpeedCurves (the .rodata base) and kFlowDebugText: as literals they would
+  have to come out in kFlowDebugText's order ("application\n" first, which no
+  function before the inline constructor uses), not tried yet.
 
 ## Local structs that copy a shared type (lane 2, 12-23)
 
@@ -374,7 +377,14 @@ What the 35 left are:
   DbgMenu.cpp ×2, clCGameKP.cpp ×2, clFlow.cpp, clCSSceneAttract.cpp (ListValueNode → clCSAnim).
 - 0x80140000-0x801D0000, third lane (9): clFlowChara CharaJoint (HSD_JObj), clFlowCourse,
   CourseMarker, DebrisBurst, SceneFog, clDKOstrich, MapEffectFA, clRBBubble, clWater.
+  Checked 12-23 (lane 3): the eight still listed are unrelated records that share offsets
+  (EffectKey is a five-word magic-stick key, not CSAnimKey; BubbleParticle is not Ember;
+  DKBirdMarker / JDCamera, Debris / KartTireFX, ArrowLayout / RivalAvoidanceCandidate,
+  WaterItem / ShadowEntry, Ostrich / clWarpAutoRun likewise), so nothing to fold.
 - SpriteSlot.c SpriteSlotInit: SpriteSlot typing belongs to the third lane.
+  Not a copy (12-23, lane 3): SpriteSlotInit keeps a scale at 0x18 and a position at 0x1C
+  where the merged SpriteSlot has alpha and r, g, b, and a completed flag at 0xA where it
+  has state; folding it needs the merged SpriteSlot split back by user first.
 - Kept, kartmove/KartMovement.cpp SpeedCurve / SpeedCurveTbl (MovementSettings /
   KartSpeedCurve): the file's views are tied to KartMovement_Dtor matching (see
   docs/thread_tips.md, the reverted KartMovement view unification); fold them together with that.

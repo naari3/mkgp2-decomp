@@ -11,7 +11,7 @@ extern "C" {
  * (tools/extab_user_renames.json maps the symbols back). */
 /* ==== pool (tools/data2c.py) ==== */
 #include "game/speed_curves.h"
-static const unsigned char sScoreReceiptTitleFormat[12] = { 0x20, 0x20, 0x11, 0x25, 0x2D, 0x31, 0x31, 0x73, 0x14, 0x00, 0x00, 0x00 };
+static const char sScoreReceiptTitleFormat[12] = "  \x11%-11s\x14";
 static const char lbl_80317D50[] = "             %s %s";
 static const char lbl_80317D64[] = "                    %s";
 static const char lbl_80317D7C[] = "              %5d";
@@ -24,15 +24,15 @@ typedef struct ScoreReceiptFormat {
     unsigned char reserved[3];
 } ScoreReceiptFormat;
 static const ScoreReceiptFormat sScoreReceiptFormats[10] = {
-    { (const char *)&sScoreReceiptTitleFormat, 0 },
-    { (const char *)&lbl_80317D50, 0 },
-    { (const char *)&lbl_80317D64, 0 },
-    { (const char *)&lbl_80317D7C, 0 },
-    { (const char *)&lbl_80317D90, 0 },
+    { sScoreReceiptTitleFormat, 0 },
+    { lbl_80317D50, 0 },
+    { lbl_80317D64, 0 },
+    { lbl_80317D7C, 0 },
+    { lbl_80317D90, 0 },
     { "  %s", 3 },
     { "  %s", 3 },
-    { (const char *)&lbl_80317D9C, 6 },
-    { (const char *)&lbl_80317D9C, 7 },
+    { lbl_80317D9C, 6 },
+    { lbl_80317D9C, 7 },
     { " %s", 9 }
 };
 /* The two titles of g_receiptRetryTitle (still in autodata .sdata). */
@@ -50,7 +50,12 @@ static const int sReceiptClassedItems[67] = {
     110, 111, 112, 113, 114, 115, 116, 117,
     118, 119, 120
 };
-static const unsigned int sReceiptSpecialItems[12] = { 0x0000002E, 0x00000030, 0x00000033, 0x0000002F, 0x00000031, 0x00000032, 0x00000034, 0x00000035, 0x00000036, 0x00000039, 0x00000037, 0x00000038 };
+/* Items the receipt lists apart (ItemId; 0x35 and 0x36 have no name). */
+static const unsigned int sReceiptSpecialItems[12] = {
+    ITEM_JIGEN_BAKUDAN_SMALL, ITEM_HANDLE_KIN, ITEM_GOLD_BANANA, ITEM_JIGEN_BAKUDAN_BIG,
+    ITEM_MEMAI_KIN, ITEM_BANANA, ITEM_JUMBO_BANANA, 0x35,
+    0x36, ITEM_TARAI, ITEM_TARU, ITEM_GOROGOR_TAMAGO
+};
 static const char sItemGetJa_Count[28] = "%s%s%s個                 ";
 static const char sItemGetJa_Basic[28] = "%s%s%s個 基本ｱｲﾃﾑｹﾞｯﾄ！  ";
 static const char sItemGetJa_Gold[28] = "%s%s%s個 ｺﾞｰﾙﾄﾞｱｲﾃﾑｹﾞｯﾄ！";

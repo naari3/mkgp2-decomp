@@ -213,7 +213,7 @@ extern char *g_yiLandJointNames[];
 extern char *g_dnStadiumJointNames[];
 extern char *g_dkJungleChallengeJointNames[];
 extern char *g_pcLandChallengeJointNames[];
-extern void *g_kpCastleChallengeJointNames[];
+extern char *g_kpCastleChallengeJointNames[];
 
 char *g_kartModelFileNames[3][13][3] = {
     "cart_mario.dat", "cart_mario_mid.dat", "cart_mario_low.dat", "cart_luigi.dat",
@@ -3296,29 +3296,26 @@ char *g_pcLandChallengeJointNames[18] = {
     "PC_land_long_alpha_joint", 0, "PC_land_short_normal_joint", "PC_land_long_normal_joint",
     "PC_land_short_reverse_joint", "PC_land_long_reverse_joint",
 };
-void *g_kpCastleChallengeJointNames[88] = {
-    (void *)"KP_castle_share_road_joint", (void *)"KP_castle_short_road_joint", (void *)"KP_castle_long_road_joint", (void *)"KP_castle_short_branch_joint",
-    (void *)"KP_castle_long_branch_joint", (void *)"KP_castle_short_occlusion_joint", (void *)"KP_castle_long_occlusion_joint", (void *)"KP_castle_short_branch_joint",
-    (void *)"KP_castle_long_branch_joint", (void *)"KP_castle_opac_joint", (void *)"KP_castle_alpha_joint", (void *)"KP_castle_short_alpha_joint",
-    (void *)"KP_castle_long_alpha_joint", (void *)"KP_castle_nofog_joint", (void *)"KP_castle_short_normal_joint", (void *)"KP_castle_long_normal_joint",
-    (void *)"KP_castle_short_reverse_joint", (void *)"KP_castle_long_reverse_joint", 0, (void *)0xBF800000,
-    (void *)0xBF800000, 0, 0, (void *)"poihana_b.dat",
-    (void *)"test_course_poihana_b_joint", 0, (void *)0xBF800000, (void *)0xBF800000,
-    0, 0, (void *)"poihana_r.dat", (void *)"test_course_poihana_r_joint",
-    0, (void *)0x42C80000, (void *)0xC4160000, 0,
-    0, (void *)"p_flower.dat", (void *)"test_course_p_flower_joint", 0,
-    (void *)0x42C80000, (void *)0xC3C80000, 0, 0,
-    (void *)"kinopio_byebye.dat", (void *)"test_course_kinopio_byebye_joint", 0, (void *)0x42C80000,
-    (void *)0xC3C80000, 0, 0, (void *)"kinopio_jump.dat",
-    (void *)"test_course_kinopio_jump_joint", 0, (void *)0x42C80000, (void *)0xC3C80000,
-    0, 0, (void *)"kinopio_sit.dat", (void *)"test_course_kinopio_sit_joint",
-    0, (void *)0xBF800000, (void *)0xBF800000, 0,
-    0, (void *)"test_course_f_ship.dat", (void *)"test_course_f_ship_joint", 0,
-    (void *)0x43480000, (void *)0xC4960000, 0, 0,
-    (void *)"test_course_start_gate.dat", (void *)"test_course_start_gate_joint", (void *)0x01000000, (void *)0x42C80000,
-    (void *)0xC4960000, 0, 0, (void *)"test_course_coconut.dat",
-    (void *)"test_course_coconut_joint", 0, 0, 0,
-    0, 0, 0, 0,
+char *g_kpCastleChallengeJointNames[18] = {
+    "KP_castle_share_road_joint", "KP_castle_short_road_joint", "KP_castle_long_road_joint", "KP_castle_short_branch_joint",
+    "KP_castle_long_branch_joint", "KP_castle_short_occlusion_joint", "KP_castle_long_occlusion_joint", "KP_castle_short_branch_joint",
+    "KP_castle_long_branch_joint", "KP_castle_opac_joint", "KP_castle_alpha_joint", "KP_castle_short_alpha_joint",
+    "KP_castle_long_alpha_joint", "KP_castle_nofog_joint", "KP_castle_short_normal_joint", "KP_castle_long_normal_joint",
+    "KP_castle_short_reverse_joint", "KP_castle_long_reverse_joint",
+};
+/* The test course's objects. No course row names them (nothing in the game
+ * reads this table), so the symbol table had them inside the joint names. */
+CourseObject g_testCourseObjects[10] = {
+    { 0, { 0 }, -1.0f, -1.0f, 0, 0, "poihana_b.dat", "test_course_poihana_b_joint" },
+    { 0, { 0 }, -1.0f, -1.0f, 0, 0, "poihana_r.dat", "test_course_poihana_r_joint" },
+    { 0, { 0 }, 100.0f, -600.0f, 0, 0, "p_flower.dat", "test_course_p_flower_joint" },
+    { 0, { 0 }, 100.0f, -400.0f, 0, 0, "kinopio_byebye.dat", "test_course_kinopio_byebye_joint" },
+    { 0, { 0 }, 100.0f, -400.0f, 0, 0, "kinopio_jump.dat", "test_course_kinopio_jump_joint" },
+    { 0, { 0 }, 100.0f, -400.0f, 0, 0, "kinopio_sit.dat", "test_course_kinopio_sit_joint" },
+    { 0, { 0 }, -1.0f, -1.0f, 0, 0, "test_course_f_ship.dat", "test_course_f_ship_joint" },
+    { 0, { 0 }, 200.0f, -1200.0f, 0, 0, "test_course_start_gate.dat", "test_course_start_gate_joint" },
+    { 1, { 0 }, 100.0f, -1200.0f, 0, 0, "test_course_coconut.dat", "test_course_coconut_joint" },
+    { 0 },
 };
 #include "game/types/CourseData.h"
 
@@ -3961,12 +3958,12 @@ clGame::clGame() {
     g_raceKartSlots[7].unused08 = 1;
     g_raceKartSlots[7].unused0C = 0;
     g_raceKartSlots[7].kartVariant = 0;
-    g_raceKartSlots[7].items[0] = 0x2B;
-    g_raceKartSlots[7].items[1] = 0x2D;
-    g_raceKartSlots[7].items[2] = 0x32;
-    g_roundItemChoices[0] = 0x2B;
-    g_roundItemChoices[1] = 0x2D;
-    g_roundItemChoices[2] = 0x32;
+    g_raceKartSlots[7].items[0] = ITEM_TERESA;
+    g_raceKartSlots[7].items[1] = ITEM_HARISENBON;
+    g_raceKartSlots[7].items[2] = ITEM_BANANA;
+    g_roundItemChoices[0] = ITEM_TERESA;
+    g_roundItemChoices[1] = ITEM_HARISENBON;
+    g_roundItemChoices[2] = ITEM_BANANA;
     g_lakituStartAnimDone = 0;
     g_autoAccelerate = 0;
     g_itemChoiceMode = 1;
@@ -4180,9 +4177,9 @@ static inline void SetDefaultCourseParams(void)
         g_raceKartSlots[i].driverId = -1;
         g_raceKartSlots[i].charId = -1;
         g_raceKartSlots[i].unused08 = 1;
-        g_raceKartSlots[i].items[0] = 0x24;
-        g_raceKartSlots[i].items[1] = 0x25;
-        g_raceKartSlots[i].items[2] = 0x26;
+        g_raceKartSlots[i].items[0] = ITEM_STAR;
+        g_raceKartSlots[i].items[1] = ITEM_SPECIAL_COIN_L;
+        g_raceKartSlots[i].items[2] = ITEM_SPECIAL_COIN_M;
         g_raceKartSlots[i].kartVariant = 0;
 #ifdef __MWERKS__
         g_raceSlotCounters[i] = 0;
@@ -4249,9 +4246,9 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
         g_raceKartSlots[i].driverId = -1;
         g_raceKartSlots[i].charId = -1;
         g_raceKartSlots[i].unused08 = 1;
-        g_raceKartSlots[i].items[0] = 0x24;
-        g_raceKartSlots[i].items[1] = 0x25;
-        g_raceKartSlots[i].items[2] = 0x26;
+        g_raceKartSlots[i].items[0] = ITEM_STAR;
+        g_raceKartSlots[i].items[1] = ITEM_SPECIAL_COIN_L;
+        g_raceKartSlots[i].items[2] = ITEM_SPECIAL_COIN_M;
         g_raceKartSlots[i].kartVariant = 0;
 #ifdef __MWERKS__
         g_raceSlotCounters[i] = 0;
@@ -5431,20 +5428,58 @@ char *g_debugDaytimeLabels[4] = {
 /* Left behind by code the original link dropped. */
 char clGame_data_8040E1D4[24] = "ERROR! No stage number.";
 char clGame_data_8040E1EC[24] = "ERROR! No stage type.";
-int clGame_data_8040E204[147] = {
-    0x2B, 0x2D, 0x39, 0x2B, 0x5D, 0x39, 0x2D, 0x5C, 0x73, 0x5D, 0x5B, 0x71,
-    0x73, 0x71, 0x3C, 0x73, 0x71, 0x3C, 0x73, 0x71, 0x3C, 0x73, 0x71, 0x3C,
-    0x73, 0x71, 0x3C, 0x39, 0x5B, 0x4E, 0x3D, 0x4E, 0x3E, 0x8, 0x22, 0x2B,
-    0x3E, 0x22, 0x1B, 0x3E, 0x22, 0x1B, 0x3E, 0x22, 0x1B, 0x3E, 0x22, 0x1B,
-    0x3E, 0x22, 0x1B, 0x3D, 0x2D, 0x5C, 0x2B, 0x32, 0x69, 0x46, 0x50, 0x40,
-    0x69, 0x40, 0x6C, 0x69, 0x40, 0x6C, 0x69, 0x40, 0x6C, 0x69, 0x40, 0x6C,
-    0x69, 0x40, 0x6C, 0x39, 0x5B, 0x4A, 0x31, 0x2E, 0x32, 0x1A, 0x46, 0x50,
-    0x31, 0x1A, 0x19, 0x31, 0x1A, 0x19, 0x31, 0x1A, 0x19, 0x31, 0x1A, 0x19,
-    0x31, 0x1A, 0x19, 0x2B, 0x39, 0x32, 0x72, 0x4E, 0x46, 0x72, 0x54, 0x8,
-    0x72, 0x54, 0x1C, 0x72, 0x54, 0x1C, 0x72, 0x54, 0x1C, 0x72, 0x54, 0x1C,
-    0x72, 0x54, 0x1C, 0x3D, 0x2D, 0x5C, 0x17, 0x17, 0x17, 0x8, 0x8, 0x8,
-    0x3D, 0x3E, 0x3F, 0x3D, 0x3E, 0x3F, 0x3D, 0x3E, 0x3F, 0x3D, 0x3E, 0x3F,
-    0x3D, 0x3E, 0x3F,
+/* Item triples (the three items of a kart slot or a round, as in
+ * RaceKartSlot::items and g_roundItemChoices). */
+int clGame_data_8040E204[49][3] = {
+    { ITEM_TERESA, ITEM_HARISENBON, ITEM_TARAI },
+    { ITEM_TERESA, ITEM_KAKUKAKU_TIYA, ITEM_TARAI },
+    { ITEM_HARISENBON, ITEM_DEKATIBI_TIYA, ITEM_AMA_GUMO },
+    { ITEM_KAKUKAKU_TIYA, ITEM_ONBORO_HANDLE, ITEM_RAI_UN },
+    { ITEM_AMA_GUMO, ITEM_RAI_UN, ITEM_ONCHI_SPEAKER },
+    { ITEM_AMA_GUMO, ITEM_RAI_UN, ITEM_ONCHI_SPEAKER },
+    { ITEM_AMA_GUMO, ITEM_RAI_UN, ITEM_ONCHI_SPEAKER },
+    { ITEM_AMA_GUMO, ITEM_RAI_UN, ITEM_ONCHI_SPEAKER },
+    { ITEM_AMA_GUMO, ITEM_RAI_UN, ITEM_ONCHI_SPEAKER },
+    { ITEM_TARAI, ITEM_ONBORO_HANDLE, ITEM_TATUMAKI },
+    { ITEM_MIDORI_KOURA, ITEM_TATUMAKI, ITEM_BLACK_KOURA },
+    { ITEM_DENGEKI_STICK, ITEM_SHIELD, ITEM_TERESA },
+    { ITEM_BLACK_KOURA, ITEM_SHIELD, ITEM_NURUNURU_KINOKO },
+    { ITEM_BLACK_KOURA, ITEM_SHIELD, ITEM_NURUNURU_KINOKO },
+    { ITEM_BLACK_KOURA, ITEM_SHIELD, ITEM_NURUNURU_KINOKO },
+    { ITEM_BLACK_KOURA, ITEM_SHIELD, ITEM_NURUNURU_KINOKO },
+    { ITEM_BLACK_KOURA, ITEM_SHIELD, ITEM_NURUNURU_KINOKO },
+    { ITEM_MIDORI_KOURA, ITEM_HARISENBON, ITEM_DEKATIBI_TIYA },
+    { ITEM_TERESA, ITEM_BANANA, ITEM_KANNSYAKU_DAMA },
+    { ITEM_GABYOU, ITEM_PIE, ITEM_ENRAKU },
+    { ITEM_KANNSYAKU_DAMA, ITEM_ENRAKU, ITEM_BANANA_HOU_2 },
+    { ITEM_KANNSYAKU_DAMA, ITEM_ENRAKU, ITEM_BANANA_HOU_2 },
+    { ITEM_KANNSYAKU_DAMA, ITEM_ENRAKU, ITEM_BANANA_HOU_2 },
+    { ITEM_KANNSYAKU_DAMA, ITEM_ENRAKU, ITEM_BANANA_HOU_2 },
+    { ITEM_KANNSYAKU_DAMA, ITEM_ENRAKU, ITEM_BANANA_HOU_2 },
+    { ITEM_TARAI, ITEM_ONBORO_HANDLE, ITEM_NEBANEBA_OIL },
+    { ITEM_MEMAI_KIN, ITEM_JIGEN_BAKUDAN_SMALL, ITEM_BANANA },
+    { ITEM_KYUUSYUU_KINOKO, ITEM_GABYOU, ITEM_PIE },
+    { ITEM_MEMAI_KIN, ITEM_KYUUSYUU_KINOKO, ITEM_KYODAIKA_KINOKO },
+    { ITEM_MEMAI_KIN, ITEM_KYUUSYUU_KINOKO, ITEM_KYODAIKA_KINOKO },
+    { ITEM_MEMAI_KIN, ITEM_KYUUSYUU_KINOKO, ITEM_KYODAIKA_KINOKO },
+    { ITEM_MEMAI_KIN, ITEM_KYUUSYUU_KINOKO, ITEM_KYODAIKA_KINOKO },
+    { ITEM_MEMAI_KIN, ITEM_KYUUSYUU_KINOKO, ITEM_KYODAIKA_KINOKO },
+    { ITEM_TERESA, ITEM_TARAI, ITEM_BANANA },
+    { ITEM_YUKI_GUMO, ITEM_TATUMAKI, ITEM_GABYOU },
+    { ITEM_YUKI_GUMO, ITEM_MAGIC_HAND, ITEM_DENGEKI_STICK },
+    { ITEM_YUKI_GUMO, ITEM_MAGIC_HAND, ITEM_TOUMEI_KINOKO },
+    { ITEM_YUKI_GUMO, ITEM_MAGIC_HAND, ITEM_TOUMEI_KINOKO },
+    { ITEM_YUKI_GUMO, ITEM_MAGIC_HAND, ITEM_TOUMEI_KINOKO },
+    { ITEM_YUKI_GUMO, ITEM_MAGIC_HAND, ITEM_TOUMEI_KINOKO },
+    { ITEM_YUKI_GUMO, ITEM_MAGIC_HAND, ITEM_TOUMEI_KINOKO },
+    { ITEM_MIDORI_KOURA, ITEM_HARISENBON, ITEM_DEKATIBI_TIYA },
+    { ITEM_DASH_KINOKO, ITEM_DASH_KINOKO, ITEM_DASH_KINOKO },
+    { ITEM_DENGEKI_STICK, ITEM_DENGEKI_STICK, ITEM_DENGEKI_STICK },
+    { ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA, ITEM_GOLD_KOURA },
+    { ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA, ITEM_GOLD_KOURA },
+    { ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA, ITEM_GOLD_KOURA },
+    { ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA, ITEM_GOLD_KOURA },
+    { ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA, ITEM_GOLD_KOURA },
 };
 /* Race/course data accessors (0x8009BEF4..0x8009CBFC): display buffers,
  * race result ranking, the per-course data table (g_courseParamTable, indexed
@@ -5540,9 +5575,9 @@ void RaceSlot_ResetAll(void)
         g_raceKartSlots[i].driverId = -1;
         g_raceKartSlots[i].charId = -1;
         g_raceKartSlots[i].unused08 = 1;
-        g_raceKartSlots[i].items[0] = 0x24;
-        g_raceKartSlots[i].items[1] = 0x25;
-        g_raceKartSlots[i].items[2] = 0x26;
+        g_raceKartSlots[i].items[0] = ITEM_STAR;
+        g_raceKartSlots[i].items[1] = ITEM_SPECIAL_COIN_L;
+        g_raceKartSlots[i].items[2] = ITEM_SPECIAL_COIN_M;
         g_raceKartSlots[i].kartVariant = 0;
         g_raceSlotCounters[i] = 0;
     }
@@ -6301,17 +6336,17 @@ static inline int extract_two(const NameCode *buf, NameCode *out, int position,
     position = 0; \
     for (part = 0; part < 5; part++) { \
         length = 0; \
-        COLLECT_RUN(upper, 26); \
+        COLLECT_RUN(sUpper, 26); \
         if (length > 0) continue; \
-        COLLECT_RUN(lower, 26); \
+        COLLECT_RUN(sLower, 26); \
         if (length > 0) continue; \
-        COLLECT_RUN(katakana, 81); \
+        COLLECT_RUN(sHiragana, 81); \
         if (length > 0) continue; \
-        COLLECT_RUN(hiragana, 81); \
+        COLLECT_RUN(sKatakana, 81); \
         if (length > 0) continue; \
-        COLLECT_RUN(digits, 10); \
+        COLLECT_RUN(sDigits, 10); \
         if (length > 0) continue; \
-        if (WITH_SYMBOLS) { COLLECT_RUN(symbols, 25); } \
+        if (WITH_SYMBOLS) { COLLECT_RUN(sSymbols, 25); } \
     }
 
 #define CHECK_WORD(WORD) \
@@ -6353,12 +6388,6 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
     NameCode first[6], second[6];
     NameCode parts[5][5];
     NameCode single[2];
-#define upper sUpper
-#define lower sLower
-#define katakana sHiragana /* this function's names were swapped: 0x80320728 holds hiragana */
-#define hiragana sKatakana
-#define digits sDigits
-#define symbols sSymbols
     NameCode *open;
     const NameCode *boundary_set;
     NameCode *close, *p, *next;
@@ -6392,11 +6421,11 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
         }
     }
     for (group = 0; group < 12; group++) {
-        boundary_set = katakana;
+        boundary_set = sHiragana;
         boundary_count = 81;
-        if ((int)group >= 11) { boundary_set = lower; boundary_count = 26; }
-        else if ((int)group >= 10) { boundary_set = upper; boundary_count = 26; }
-        else if ((int)group >= 5) { boundary_set = hiragana; boundary_count = 81; }
+        if ((int)group >= 11) { boundary_set = sLower; boundary_count = 26; }
+        else if ((int)group >= 10) { boundary_set = sUpper; boundary_count = 26; }
+        else if ((int)group >= 5) { boundary_set = sKatakana; boundary_count = 81; }
         next = find_code(buf, g_nameDelimiterPairs[group].open);
         open = next;
         if (next) {
@@ -6419,7 +6448,7 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
                     DebugPrintf("%s\n", single);
                     found = 0;
                     for (j = 0; j < 25; j++) {
-                        if (*p == symbols[j]) { found = 1; break; }
+                        if (*p == sSymbols[j]) { found = 1; break; }
                     }
                     if (!found) { invalid = 1; break; }
                 }
@@ -6446,17 +6475,17 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
             }
             prefix_found = 0;
             for (j = 0; j < 25; j++) {
-                if (*p == symbols[j]) { prefix_found = 1; break; }
+                if (*p == sSymbols[j]) { prefix_found = 1; break; }
             }
             if (!prefix_found) count = 0;
         }
         if (count >= 2) {
             for (j = 0; j < 26; j++) {
-                if (*open == upper[j]) { prefix_found = 1; break; }
+                if (*open == sUpper[j]) { prefix_found = 1; break; }
                 if (prefix_found == 1) break;
             }
-            set = upper; bcount = 26;
-            if (prefix_found == 1) { set = lower; bcount = 26; }
+            set = sUpper; bcount = 26;
+            if (prefix_found == 1) { set = sLower; bcount = 26; }
             found = 0;
             if (open + 1) {
                 q = set;
@@ -6479,18 +6508,18 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
             }
             prefix_found = 0;
             for (j = 0; j < 25; j++) {
-                if (*p == symbols[j]) { prefix_found = 1; break; }
+                if (*p == sSymbols[j]) { prefix_found = 1; break; }
             }
             if (!prefix_found) count = 0;
         }
         DebugPrintf("Counter is%d\n", count);
         if (count >= 1) {
             for (j = 0; j < 26; j++) {
-                if (*open == upper[j]) { prefix_found = 1; break; }
+                if (*open == sUpper[j]) { prefix_found = 1; break; }
                 if (prefix_found == 1) break;
             }
-            set = upper; bcount = 26;
-            if (prefix_found == 1) { set = lower; bcount = 26; }
+            set = sUpper; bcount = 26;
+            if (prefix_found == 1) { set = sLower; bcount = 26; }
             found = 0;
             if (open + 2) {
                 q = set;
@@ -6506,41 +6535,41 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
     found = 0;
     for (k = 0; k < 5; k++) {
         for (j = 0; j < 81; j++) {
-            if (buf[k] == katakana[j]) { found = 1; break; }
+            if (buf[k] == sHiragana[j]) { found = 1; break; }
         }
         if (found) break;
     }
     for (k = 0; k < 5; k++) {
         for (j = 0; j < 81; j++) {
-            if (buf[k] == hiragana[j]) { found = 1; break; }
+            if (buf[k] == sKatakana[j]) { found = 1; break; }
         }
         if (found) break;
     }
     if (!found) {
         count = 0;
         for (k = 0; k < 5; k++) {
-            for (j = 0; j < 26; j++) if (buf[k] == upper[j]) { count++; break; }
+            for (j = 0; j < 26; j++) if (buf[k] == sUpper[j]) { count++; break; }
         }
         if (count >= 2) found = 1;
     }
     if (!found) {
         count = 0;
         for (k = 0; k < 5; k++) {
-            for (j = 0; j < 26; j++) if (buf[k] == lower[j]) { count++; break; }
+            for (j = 0; j < 26; j++) if (buf[k] == sLower[j]) { count++; break; }
         }
         if (count >= 2) found = 1;
     }
     if (!found) {
         count = 0;
         for (k = 0; k < 5; k++) {
-            for (j = 0; j < 10; j++) if (buf[k] == digits[j]) { count++; break; }
+            for (j = 0; j < 10; j++) if (buf[k] == sDigits[j]) { count++; break; }
         }
         if (count >= 2) found = 1;
     }
     if (found) {
         for (k = 0; k < 5;) {
             for (j = 0; j < 25; j++) {
-                if (buf[k] == symbols[j]) {
+                if (buf[k] == sSymbols[j]) {
                     for (j = k; j < 5; j++) buf[j] = buf[j + 1];
                     break;
                 }

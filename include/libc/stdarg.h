@@ -5,6 +5,9 @@
  * from the MSL prefix header; this file would define it a second time. */
 #ifdef _MSL_VA_LIST_TYPE
 #include <cstdarg>
+#ifdef _MSL_USING_NAMESPACE
+using std::va_list;
+#endif
 #else
 
 #ifdef __cplusplus

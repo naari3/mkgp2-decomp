@@ -72,13 +72,13 @@ extern "C" unsigned int Fraction_GetDigit(unsigned int value, int pos) {
 
 void clFloatCntSchedule::Append(int dur, float to) {
     clFloatCntSchedule *tail = this;
-    clFloatCntSchedule *n = next.p;
+    clFloatCntSchedule *n = next.get();
     while (n != 0) {
         tail = n;
-        n = n->next.p;
+        n = n->next.get();
     }
     float from = tail->to;
-    tail->next.Reset(new clFloatCntSchedule(dur, from, to));
+    tail->next.reset(new clFloatCntSchedule(dur, from, to));
 }
 
 void clIntCounter::Set(int f, int t, short d) {
@@ -138,15 +138,15 @@ clFloatCntScheduler::clFloatCntScheduler(clFloatCntSchedule *h, bool l)
 
 bool clFloatCntScheduler::Done() {
     if (!loop) {
-        Tween *t = tween.p;
+        Tween *t = tween.get();
         return t->Done() && cur == 0;
     }
     return false;
 }
 
 void clFloatCntScheduler::Update() {
-    tween.p->Step();
-    if (tween.p->Done()) {
+    tween->Step();
+    if (tween->Done()) {
         if (cur != 0) {
             Load();
         } else if (loop) {

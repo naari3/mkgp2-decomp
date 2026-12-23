@@ -744,7 +744,7 @@ extern void clItemBoxManager_Update(void *);
 /* --- extern decls: sda21-referenced data --- */
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
-extern unsigned int g_raceTimeRemaining;
+extern float g_raceTimeRemaining;
 extern unsigned int g_weatherSystem;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
@@ -780,10 +780,10 @@ int clCGameRB::Update()
     {
     unsigned char flag;
     clInputInterface *input = (clInputInterface *)InputMgr_GetPlayer(GetInputManager(), 0);
-    if (*(unsigned char *)&g_raceEnded != 1) {
+    if (g_raceEnded != 1) {
         float accelerator;
         float brake;
-        if (*(unsigned char *)&g_autoAccelerate == 0) {
+        if (g_autoAccelerate == 0) {
             accelerator = input->GetAccelerator();
         } else {
             accelerator = 0.8f;
@@ -815,7 +815,7 @@ int clCGameRB::Update()
     CObj_GetInterest(scene, g_rivalRunCamInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(*(RRVec3 *)g_rivalRunCamEye, *(RRVec3 *)g_rivalRunCamInterest);
-    if (IsRaceStarted() && finished == 0 && *(float *)&g_raceTimeRemaining >= 0.0f) {
+    if (IsRaceStarted() && finished == 0 && g_raceTimeRemaining >= 0.0f) {
         mine = ((KartDriver *)car->GetDriver())->lap;
         rival = ((KartDriver *)this->rival->car->GetDriver())->lap;
         if (mine <= 0) {
@@ -826,16 +826,16 @@ int clCGameRB::Update()
             finished = 1;
             KartMovement_ResetOnTimeout(car->GetDriver());
         } else {
-            *(float *)&g_raceTimeRemaining -= 0.016666668f;
-            if (*(float *)&g_raceTimeRemaining < 0.0f) {
-                *(float *)&g_raceTimeRemaining = 0.0f;
+            g_raceTimeRemaining -= 0.016666668f;
+            if (g_raceTimeRemaining < 0.0f) {
+                g_raceTimeRemaining = 0.0f;
                 finished = 1;
                 KartMovement_ResetOnTimeout(car->GetDriver());
             }
         }
     }
     SprSlot_ClearAll();
-    hud->SetSpeed(*(float *)&g_raceTimeRemaining);
+    hud->SetSpeed(g_raceTimeRemaining);
     hud->FrameUpdate();
     TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
     if (finished) {
@@ -850,8 +850,8 @@ int clCGameRB::Update()
                 WeatherSystem_OnFinish(0);
             }
             NokoNokoChallenge_SaveResult(this, won ? 15 : 0, won);
-            *(unsigned char *)&g_raceEnded = 1;
-            *(unsigned char *)&g_lakituStartAnimDone = 0;
+            g_raceEnded = 1;
+            g_lakituStartAnimDone = 0;
         } else if (hud->ResultOverlayDone()) {
             return NokoNokoChallenge_TransitionToResult(this);
         }
@@ -1317,7 +1317,7 @@ extern "C++" void RIRival::Tactics() {
         this->laneCooldown = 120;
     }
 
-    if (*(unsigned char *)&g_raceEnded) {
+    if (g_raceEnded) {
         return;
     }
     if (this->itemCooldown > 0) {
@@ -1697,10 +1697,10 @@ clCGameRB::clCGameRB() {
     hud->RegisterOverlay(0x11, 0);
     hud->RegisterOverlay(0x12, 0);
     hud->RegisterOverlay(0xE, 0);
-    *(unsigned char *)&g_lakituStartAnimDone = 0;
+    g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
-    *(unsigned char *)&g_raceEnded = 0;
-    *(float *)&g_raceTimeRemaining = MiniGame_GetTimerValue();
+    g_raceEnded = 0;
+    g_raceTimeRemaining = MiniGame_GetTimerValue();
     g_totalLaps = 1;
     PreloadEffectResources(9);
     PreloadEffectResources(0xA);

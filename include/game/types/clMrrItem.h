@@ -20,11 +20,11 @@ struct clMrrItem {
     void *context;
     int state, item, cat568, cat79, bananas, shells, category;
     float x,y,scale;
-    VHolder<clFloatCounter> fade;
-    VHolder<clIntCounter> alpha;
-    VHolder<clFloatCounter> size;
-    VHolder<clIntCounter> color, flash;
-    VHolder<clFloatCounter> offset;
+    std::auto_ptr<clFloatCounter> fade;
+    std::auto_ptr<clIntCounter> alpha;
+    std::auto_ptr<clFloatCounter> size;
+    std::auto_ptr<clIntCounter> color, flash;
+    std::auto_ptr<clFloatCounter> offset;
     clMrrItemEffect *burst;
     clMrrItem(KartDriver *, int, void *);
     void SetPos(float px, float py) { x=px; y=py; }

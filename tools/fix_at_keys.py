@@ -23,6 +23,7 @@ the whole file); a block whose other lines would change is skipped.
 
     python3 -I tools/fix_at_keys.py src/game/Foo.cpp ...   [--dry-run]
     python3 -I tools/fix_at_keys.py --shift [REF] src/game/Foo.cpp ...
+    python3 -I tools/fix_at_keys.py --place [REF] src/game/Foo.cpp ...
 
 --shift is for a unit whose keys were right at REF (default HEAD) and that
 only gained or lost anonymous objects in one run (new literals): it builds
@@ -30,6 +31,13 @@ the REF version of src/ and include/ in a scratch tree, and when the new
 numbers are the old ones with one block of k numbers inserted (or removed)
 at some point, it moves every key from there on by k. It works where the
 placement above cannot (units whose data is reordered after compiling).
+
+--place is for a unit whose keys were right at REF (default HEAD) and whose
+sections keep their layout (a header change that only renumbers, such as a
+new #include): it compiles the REF version and today's, and every @N key
+becomes the @M that today's raw object has at the same section, offset and
+size. It needs nothing from the target object, so it also places keys that
+name objects of other units.
 
 Then rebuild, check main.dol, and check with tools/extab_renumber.py.
 """
@@ -78,10 +86,19 @@ def fix_unit(src, renames):
         if r.returncode != 0 or not raw.exists():
             return None, "compile failed"
         raw_at = {}
-        for (sec, off), lst in placed(raw).items():
+        raw_placed = placed(raw)
+        # An MSL unit starts its .sdata2 with the two constants of <cmath>'s
+        # inline sqrtf (weak, never used); the linker drops them, so the
+        # target object's offsets do not count them.
+        dropped = {}
+        for (sec, off), lst in raw_placed.items():
+            for size, name in lst:
+                if name.endswith("$sqrtf__3stdFf") and "$localstatic" in name:
+                    dropped[sec] = max(dropped.get(sec, 0), off + size)
+        for (sec, off), lst in raw_placed.items():
             for size, name in lst:
                 if E.is_anon(name):
-                    raw_at[(sec, off)] = (size, name)
+                    raw_at[(sec, off - dropped.get(sec, 0))] = (size, name)
         raw_names = by_name(raw)
     tgt = by_name(target)
     is_data = lambda k, v: E.is_anon(k) and not v.startswith(("@etb_", "@eti_"))
@@ -183,6 +200,59 @@ def shift_unit(src, ref, text):
     return text[:s] + blk2 + text[e:], f"{moved} keys moved by {k:+d} from @{at}"
 
 
+def raw_anon(cmd, cwd, outdir, name):
+    """{@N: (section, offset, size)} of a freshly compiled object, offsets
+    without the unused <cmath> constants an MSL unit starts .sdata2 with."""
+    r = subprocess.run(cmd, shell=True, cwd=cwd, capture_output=True, text=True)
+    raw = Path(outdir) / name
+    if r.returncode != 0 or not raw.exists():
+        raise SystemExit(f"compile failed in {cwd}:\n{r.stdout}{r.stderr}")
+    secs = E.section_names(raw)
+    syms = [(secs.get(ndx, "?"), val, size, name) for val, size, typ, ndx, name in E.symbols(raw) if ndx >= 0]
+    dropped = {}
+    for sec, off, size, name in syms:
+        if name.endswith("$sqrtf__3stdFf") and "$localstatic" in name:
+            dropped[sec] = max(dropped.get(sec, 0), off + size)
+    return {name: (sec, off - dropped.get(sec, 0), size) for sec, off, size, name in syms if E.is_anon(name)}
+
+
+def place_unit(src, ref, text):
+    built, _target = E.src_to_obj(src)
+    with tempfile.TemporaryDirectory() as td:
+        cmd = E.mwcc_command(built, td)
+        new = raw_anon(cmd, E.ROOT, td, built.name)
+        tree = Path(td) / "ref"
+        tree.mkdir()
+        arch = subprocess.run(["git", "archive", ref, "src", "include"], cwd=E.ROOT,
+                              capture_output=True, check=True).stdout
+        subprocess.run(["tar", "-x", "-C", str(tree)], input=arch, check=True)
+        (tree / "build").symlink_to(E.ROOT / "build")
+        old = raw_anon(cmd, tree, td, built.name)
+    at = {}
+    for name, place in new.items():
+        at.setdefault(place, []).append(name)
+    head = "  " + json.dumps(src, ensure_ascii=False) + ": {\n"
+    s = text.find(head)
+    e = text.find("\n  }", s)
+    if s < 0 or e < 0:
+        return None, "block not found"
+    blk = text[s:e]
+    keys = re.findall(r'"(@\d+)":', blk)
+    to = {}
+    for k in keys:
+        if k not in old:
+            return None, f"{k} is not an object of the {ref} build"
+        hit = at.get(old[k], [])
+        if len(hit) != 1:
+            return None, f"{k} {old[k]} has {len(hit)} objects in today's build"
+        to[k] = hit[0]
+    if len(set(to.values())) != len(to):
+        return None, "two keys land on one object"
+    moved = sum(1 for k, v in to.items() if k != v)
+    blk2 = re.sub(r'"(@\d+)":', lambda m: '"%s":' % to[m.group(1)], blk)
+    return text[:s] + blk2 + text[e:], f"{moved} keys placed"
+
+
 def main():
     dry = "--dry-run" in sys.argv
     args = sys.argv[1:]
@@ -192,8 +262,24 @@ def main():
         ref = "HEAD"
         if i + 1 < len(args) and not args[i + 1].startswith(("src/", "-")):
             ref = args.pop(i + 1)
+    place = None
+    if "--place" in args:
+        i = args.index("--place")
+        place = "HEAD"
+        if i + 1 < len(args) and not args[i + 1].startswith(("src/", "-")):
+            place = args.pop(i + 1)
     srcs = [a for a in args if not a.startswith("--")]
     text = E.RENAMES.read_text(encoding="utf-8")
+    if place:
+        for src in srcs:
+            new, why = place_unit(src, place, text)
+            print(f"{src}: {why}")
+            if new is not None:
+                text = new
+        json.loads(text)
+        if not dry:
+            E.RENAMES.write_text(text, encoding="utf-8")
+        return
     if ref:
         for src in srcs:
             new, why = shift_unit(src, ref, text)

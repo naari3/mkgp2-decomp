@@ -333,10 +333,10 @@ clMnSystem01Single::clMnSystem01Single() : list(new clMnTaskManager), fade(new c
         }
         break;
     }
-    fade.p->Set(0xFF, 0, 0xF);
+    fade->Set(0xFF, 0, 0xF);
     ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
     clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
-    AddInitialTask(list.p);
+    AddInitialTask(list.get());
     {
         /* Keep the initial dispatch in this constructor: its locals share
          * registers with the earlier mode and cup selections. */
@@ -363,8 +363,8 @@ clMnSystem01Single::clMnSystem01Single() : list(new clMnTaskManager), fade(new c
                 task = clCSSceneCardBrowse_Create();
                 break;
             case 7:
-                if (fade.p->Value() == 0xFF) {
-                    fade.p->Set(0, 0, 1);
+                if (fade->Value() == 0xFF) {
+                    fade->Set(0, 0, 1);
                     task = clEzNamCam2_Create(chara, 0);
                 }
                 break;
@@ -384,7 +384,7 @@ clMnSystem01Single::clMnSystem01Single() : list(new clMnTaskManager), fade(new c
 }
 
 clMnSystem01Single::~clMnSystem01Single() {
-    MnTaskManager_KillAll(list.p);
+    MnTaskManager_KillAll(list.get());
     clMnLabelManager_Free();
 }
 
@@ -417,7 +417,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
             } else if (g_playerData.camera == 0) {
                 state = 0;
             } else {
-                fade.p->Set(0, 0xFF, 0xF);
+                fade->Set(0, 0xFF, 0xF);
                 state = 7;
             }
             break;
@@ -431,7 +431,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
                 if (g_playerData.camera == 0) {
                     state = 0;
                 } else {
-                    fade.p->Set(0, 0xFF, 0xF);
+                    fade->Set(0, 0xFF, 0xF);
                     state = 7;
                 }
             } else {
@@ -442,12 +442,12 @@ void clMnSystem01Single::OnTaskDone(int st) {
             if (pd->camera == 0) {
                 state = 0;
             } else {
-                fade.p->Set(0, 0xFF, 0xF);
+                fade->Set(0, 0xFF, 0xF);
                 state = 7;
             }
             break;
         case 7:
-            fade.p->Set(0xFF, 0, 0xF);
+            fade->Set(0xFF, 0, 0xF);
             state = 0;
             break;
         case 6:
@@ -458,7 +458,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
             break;
         case 12:
             state = -1;
-            fade.p->Set(0, 0xFF, 0xF);
+            fade->Set(0, 0xFF, 0xF);
             break;
         }
         if (task != 0) {
@@ -470,10 +470,10 @@ void clMnSystem01Single::OnTaskDone(int st) {
 
 void clMnSystem01Single::Update() {
     clMnLabelManager_Update();
-    list.p->Update();
+    list->Update();
     if (task == 0) {
-        if (state == -1 && fade.p->Value() == 0xFF) {
-            clMnTaskManager_Kill(list.p, 0);
+        if (state == -1 && fade->Value() == 0xFF) {
+            clMnTaskManager_Kill(list.get(), 0);
             done = true;
         } else {
             Factory();
@@ -487,17 +487,17 @@ void clMnSystem01Single::Update() {
         }
     }
     ResCtrl ctrl;
-    unsigned char a = fade.p->Value();
+    unsigned char a = fade->Value();
     ctrl.mode = 2;
     ctrl.SetSize(640.0f, 480.0f);
     ctrl.Show(320.0f, 240.0f, 1.0f);
     ctrl.SetColor(a);
     SpriteHandle_DrawOnce(&ctrl, 7);
-    fade.p->Step();
+    fade->Step();
 }
 
 void clMnSystem01Single::Draw() {
-    list.p->Draw();
+    list->Draw();
     if (task != 0) {
         task->Draw();
     }
@@ -519,7 +519,7 @@ clMnSystem01Battle::clMnSystem01Battle() : list(new clMnTaskManager), fade(new c
     } else {
         state = 2;
     }
-    fade.p->Set(0xFF, 0, 0xF);
+    fade->Set(0xFF, 0, 0xF);
     if (SyncSlot_GetHostSend() != 0) {
         SyncSlot_GetHostSend()->kind = 1;
     }
@@ -578,11 +578,11 @@ void clMnSystem01Battle::OnTaskDone(int st) {
             break;
         case 4:
         case 5:
-            fade.p->Set(0, 0xFF, 0xF);
+            fade->Set(0, 0xFF, 0xF);
             state = 7;
             break;
         case 7:
-            fade.p->Set(0xFF, 0, 0xF);
+            fade->Set(0xFF, 0, 0xF);
             state = 0xB;
             break;
         case 11:
@@ -590,7 +590,7 @@ void clMnSystem01Battle::OnTaskDone(int st) {
             break;
         case 12:
             state = -1;
-            fade.p->Set(0, 0xFF, 0xF);
+            fade->Set(0, 0xFF, 0xF);
             break;
         }
         if (task != 0) {
@@ -611,7 +611,7 @@ void clMnSystem01Battle::Update() {
     clMnLabelManager_Update();
     list.p->Update();
     if (task == 0) {
-        if (state == -1 && fade.p->Value() == 0xFF) {
+        if (state == -1 && fade->Value() == 0xFF) {
             clMnTaskManager_Kill(list.p, 0);
             done = true;
         } else {
@@ -626,13 +626,13 @@ void clMnSystem01Battle::Update() {
         }
     }
     ResCtrl ctrl;
-    unsigned char a = fade.p->Value();
+    unsigned char a = fade->Value();
     ctrl.mode = 2;
     ctrl.SetSize(640.0f, 480.0f);
     ctrl.Show(320.0f, 240.0f, 1.0f);
     ctrl.SetColor(a);
     SpriteHandle_DrawOnce(&ctrl, 7);
-    fade.p->Step();
+    fade->Step();
 }
 
 void clMnSystem01Battle::Draw() {

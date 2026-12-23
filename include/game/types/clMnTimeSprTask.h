@@ -9,8 +9,8 @@ struct clMnTimeLightsSpr : clMnTaskInterface {
     int layer;
     float x;
     float y;
-    VHolder<clFloatCounter> scale;
-    VHolder<clIntCounter> fade;
+    std::auto_ptr<clFloatCounter> scale;
+    std::auto_ptr<clIntCounter> fade;
     void SetPos(float px, float py) {
         x = px;
         y = py;
@@ -24,8 +24,8 @@ struct clMnTimeLightsSpr : clMnTaskInterface {
             index = idx;
         }
         PreloadResource(kCountdownLightResIds[index]);
-        Tween_Set(scale.p, 1, lbl_806DA878, lbl_806DA878);
-        fade.p->Set(0, 0, 1);
+        Tween_Set(scale.get(), 1, lbl_806DA878, lbl_806DA878);
+        fade->Set(0, 0, 1);
     }
     ~clMnTimeLightsSpr();
     virtual void Finish();
@@ -39,8 +39,8 @@ struct clMnTimeNumSpr : clMnTaskInterface {
     float x;
     float y;
     int seconds;
-    VHolder<clFloatCounter> scale;
-    VHolder<clIntCounter> fade;
+    std::auto_ptr<clFloatCounter> scale;
+    std::auto_ptr<clIntCounter> fade;
     void SetPos(float px, float py) {
         x = px;
         y = py;
@@ -56,8 +56,8 @@ struct clMnTimeNumSpr : clMnTaskInterface {
         for (i = 0, res = kCountdownDigitResIds; i < 10; i++, res++) {
             PreloadResource(*res);
         }
-        Tween_Set(scale.p, 0x1E, lbl_806DA878, lbl_806DA87C);
-        fade.p->Set(0xFF, 0, 0x3C);
+        Tween_Set(scale.get(), 0x1E, lbl_806DA878, lbl_806DA87C);
+        fade->Set(0xFF, 0, 0x3C);
     }
     ~clMnTimeNumSpr();
     virtual void Finish();
@@ -67,11 +67,11 @@ struct clMnTimeNumSpr : clMnTaskInterface {
 
 /* clMnTimeSprTask host (vtable __vt__15clMnTimeSprTask). */
 struct clMnTimeSprTask : clMnTaskInterface {
-    VHolder<FlowSceneList> list;
+    std::auto_ptr<FlowSceneList> list;
     int layer;
     float x;
     float y;
-    VHolder<clIntCounter> fade;
+    std::auto_ptr<clIntCounter> fade;
     int timer;
     int unused28;
     clMnTimeSprTask(int layer_, int id);

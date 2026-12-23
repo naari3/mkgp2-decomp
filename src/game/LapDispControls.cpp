@@ -17,8 +17,8 @@ clLapDisp::clLapDisp(int mode_, int layer_)
     PreloadResource(0xB3C);
     if (g_longRoundFlag == 1) totalLaps = 6;
     else totalLaps = 9;
-    fade.p->Set((-220.0f), 0.0f, 7);
-    scale.p->Set(1.0f, 1.2f, 4);
+    fade->Set((-220.0f), 0.0f, 7);
+    scale->Set(1.0f, 1.2f, 4);
     ResCtrl res;
     ResCtrl_Clear(&res);
     res.resId = 0xB3B;
@@ -56,23 +56,23 @@ void clLapDisp::Update() {
         if(g_countdownPhase<4) state=0;
         return;
     case 0:
-        fade.p->Step();
-        if(fade.p->Done()) state=1;
+        fade->Step();
+        if(fade->Done()) state=1;
         break;
     case 1:
-        if(g_countdownPhase<=2) { state=2; Tween_Set(scale.p,4,1.0f,1.2f); }
+        if(g_countdownPhase<=2) { state=2; Tween_Set(scale.get(),4,1.0f,1.2f); }
         break;
     case 2:
-        scale.p->Step();
-        if(scale.p->Done()) { state=3; Tween_Set(scale.p,4,1.2f,1.0f); }
+        scale->Step();
+        if(scale->Done()) { state=3; Tween_Set(scale.get(),4,1.2f,1.0f); }
         break;
     case 3:
-        scale.p->Step();
-        if(scale.p->Done()) state=4;
+        scale->Step();
+        if(scale->Done()) state=4;
         break;
     case 5:
-        fade.p->Step();
-        if(fade.p->Done()) {
+        fade->Step();
+        if(fade->Done()) {
             state=6;
             for(int i=0;i<3;i++) { SpriteHandle_SetActiveFlag(sprites[i],0); SpriteHandle_RecomputeCull(sprites[i]); }
         }
@@ -85,13 +85,13 @@ void clLapDisp::Update() {
         id--;
         if(id<=0) {
             id=0; state=5;
-            Tween_Set(fade.p,7,0.0f,(-220.0f));
+            Tween_Set(fade.get(),7,0.0f,(-220.0f));
         }
     }
     if(state!=4) {
         int position=this->position;
-        float offset=Tween_GetValue(fade.p);
-        float scale=Tween_GetValue(this->scale.p);
+        float offset=Tween_GetValue(fade.get());
+        float scale=Tween_GetValue(this->scale.get());
         for(int i=0;i<3;i++) {
             SpriteHandle_SetPos(sprites[i],sLapDispBasePos[position][0]+sLapDispSpriteOffsets[i][0]-offset,sLapDispBasePos[position][1]+sLapDispSpriteOffsets[i][1]);
             SpriteHandle_SetScale(sprites[i],scale,scale);
