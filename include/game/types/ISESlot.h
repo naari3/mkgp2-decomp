@@ -28,6 +28,7 @@ struct ISESlot {
     int SetItemLaunch(char val);
     int Deactivate();
     int Init(struct KartDriver *owner, int mode, int ownerSlot, int type);
+    void Launch();
 #endif
 };
 
