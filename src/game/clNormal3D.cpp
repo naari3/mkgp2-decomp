@@ -793,7 +793,7 @@ extern "C" void ObjectTree_BlendOrCopy_Timed(void *object, HSD_JObj *source, HSD
 {
     ScopedTimer timer(9);
     ObjectTree_BlendOrCopy(object, source, destination, blend, weight);
-    if (blend != 0 && !(blend->flags & 0x02000000)) {
+    if (blend != 0 && !(blend->flags & JOBJ_MTX_INDEPEND_SRT)) {
         JObj_RequestMatrixDirty(blend);
     }
 }
@@ -920,7 +920,7 @@ static inline void Request(clNormal3D *self, clNormal3D *source) {
             HSD_JObjReqAnimByFlags(*cursor, 0x7FF, frame);
     }
 }
-static inline bool HasDObj(HSD_JObj *node) { return !(node->flags & 0x4020); }
+static inline bool HasDObj(HSD_JObj *node) { return !(node->flags & (JOBJ_PTCL | JOBJ_SPLINE)); }
 static inline void Animate(HSD_JObj **table, int count) {
     if (table != 0) {
         HSD_JObj **cursor = table;
@@ -1190,7 +1190,7 @@ static inline void ConvertRotations(clNormal3D *self) {
         }
     }
 }
-static inline int HasDObjDrive(HSD_JObj *node) { if (node->flags & 0x4020) return 0; return 1; }
+static inline int HasDObjDrive(HSD_JObj *node) { if (node->flags & (JOBJ_PTCL | JOBJ_SPLINE)) return 0; return 1; }
 static inline void AnimateDrive(HSD_JObj **table, int count, int &index) {
     if (table != 0) {
         HSD_JObj **cursor = table;
@@ -1278,7 +1278,7 @@ static inline void RequestSelf(clNormal3D *self) {
             HSD_JObjReqAnimByFlags(*cursor, 0x7FF, frame);
     }
 }
-static inline int HasDObjScale(HSD_JObj *node) { if (node->flags & 0x4020) return 0; return 1; }
+static inline int HasDObjScale(HSD_JObj *node) { if (node->flags & (JOBJ_PTCL | JOBJ_SPLINE)) return 0; return 1; }
 extern "C" int clNormal3D_SetAnimLoop(clNormal3D *self, float frame,
     clNormal3D *source, float speed, float loopFrame, float endFrame)
 {
