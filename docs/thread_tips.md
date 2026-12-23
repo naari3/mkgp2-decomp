@@ -7800,3 +7800,34 @@ whose name is already at its address: a .sdata2 literal can change size.
 - A unit whose static initializer is `__sinit_<name>_c` in the target was a .c file compiled as C++: keep the .c name and add `-lang=c++` (Sci2Card_BuildRetryReceiptLine.c, clGame.c, like clFlowKart_Init.c); a .cpp rename gives `__sinit_<name>_cpp`.
 - Stay C: Item_MameBlock and DListUtil.
 - Turning `X_Foo(T *self)` into `T::Foo()` by deleting `self->`: watch for locals that shadow a member (SharedRef::Update has `float t = Clamp(self->t / 10.0f)` blocks; those reads must stay `this->t`). They pass a `Vec` by value (or copy one), and C++ copies the trivially copyable struct with `lwz`/`stw` where the original has `lfs`/`stfs` (Item_Tick_MameBlock's FindNearestDriverWithinConeAndRadius call).
+
+## Own declarations left beside an owner header, and why (lane 1, 12-23)
+
+Most units now include the owner header (include/game/<Unit>.h) of the
+functions they call, with the header's types taken from the definition.
+The units below keep a hand-written declaration on purpose; switching them
+changes main.dol or does not compile:
+
+- `g_raceCamera`: clGame.h says `void *`; clCGameMR's constructor allocates
+  different registers when it is `clShadow *` (car.cpp, RaceScene_RenderPass
+  and TaModeInitPrivate.h keep `clShadow *`).
+- `SpriteHandle_SetCornerAlpha` / `SetActiveFlag`: the definition takes
+  `unsigned char`; SpritePairOwner.h, KartAlertPanel, ResultFx and clFlowItem
+  pass `int` and their call code depends on it. Units that hold handles as
+  pointers (CoinChallenge, ItemBanner) or `unsigned int` (Tachometer .inc
+  files) keep theirs too.
+- `SoundMgr_PlaySE_Positional` is defined by value; callers that pass `&pos`
+  without a copy (EggItem, ShellItem, TaruItem, MukadeItem, PowItem,
+  TornadoItem/TornadoFlight) keep a pointer declaration.
+- `ItemObject_GetGroundTypeAt` and `SpriteSlot_SetTransform`: the headers take
+  pointers (the definitions'); units that pass by value use a
+  `static inline *_ByValue` wrapper, except where the wrapper moves a float
+  load (BombItem, GabyouItem*, PowItem, ... keep their own declarations).
+- MathLib.h: PowItem, GabyouTriple, HandOverItem (float-order and by-value
+  differences) and clEnemyRunInterface (its own `PhysicsPlainVec`, a C++
+  type with a `set` method).
+- Including MiniGame.h in clCGameMR/RivalRun, TornadoEffect.h or
+  ItemTracker.h in car.cpp/KartItem.cpp changes code; they keep theirs.
+
+To retry one: `rmlocal`-style removal of the declaration, a clean build
+(`rm -rf build/GNLJ82/src`), and `python3 -I tools/host_check.py`.
