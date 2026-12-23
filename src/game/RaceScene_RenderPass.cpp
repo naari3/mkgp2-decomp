@@ -45,7 +45,7 @@
 
 #include "game/types/WeatherSystem.h"
 
-#include "game/types/RaceHud.h"
+#include "game/HudManager.h"
 
 #include "game/types/ItemShowcase.h"
 
@@ -170,7 +170,7 @@ extern float g_lapBonusTimeDelta;
 extern WeatherSystem *g_weatherSystem;
 extern int g_raceFrameCounterLo2digits;
 extern int g_roundIndex;
-extern RaceHud *g_raceHud;
+extern HudManager *g_raceHud;
 extern int g_humanPlayerCount;
 extern PathManager *g_raceRankingPathObject;
 
@@ -214,9 +214,9 @@ void PlayStats_OnRaceSceneInit_Stub(void);
 #include "game/Debug.h"
 #include "game/Tachometer.h"
 void HitMessageOverlay_Init(void);
-void HUD_RegisterOverlay(RaceHud *hud, int id, int flag);
-void HudManager_SetScale(RaceHud *hud, float scale);
-void HUD_SetTotalLaps(RaceHud *hud, int laps);
+void HUD_RegisterOverlay(HudManager *hud, int id, int flag);
+void HudManager_SetScale(HudManager *hud, float scale);
+void HUD_SetTotalLaps(HudManager *hud, int laps);
 long long OSGetTime(void);
 int TEXPalette_GetTotalLoadedSize(void);
 int CardReward_GetItem(void);
@@ -259,23 +259,18 @@ extern void VfxSlotMgr_Update(Vec *, Vec *);
 static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&a, &b); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
-void HudManager_ShowTimeUp(void *hud);
 void HitMessageOverlay_FrameUpdate(void);
 void HUD_SetCurrentLap(void *hud, int lap);
 void HudManager_SetSpeed(void *hud, float time);
 void HudManager_SetSpeedPercent(void *hud, float v);
 void HudManager_SetKartSpeed(void *hud, float v);
 void HudManager_SetLapScale(void *hud, float v);
-void HudManager_SetBestLapTime(void *hud, float v);
 void HUD_SetRacePosition(void *hud, int pos);
-void HudManager_SetCoinCount(void *hud, int v);
-void HudManager_ShowFinalLap(void *hud);
 void RaceResult_StoreLatest(int charId, int pos, float best, float total);
 int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
 void SetRaceResultLatestPtr(REG_ARGS1(void *p));
 void PlayerData_RecordRoundClear(PlayerData *playerData, int cup, int round, int win);
 void PlayerData_SetMissGp(PlayerData *playerData);
-void HudManager_ShowFinish(void *hud);
 #include "game/CObjLineBuffer.h"
 void PlayStats_OnRace1stPlace_Stub(void);
 void HUD_FrameUpdate(void *hud);
@@ -301,7 +296,6 @@ extern Deletable *g_courseData;
 void AI_SystemDtor(void *p, int flag);
 void ItemSelect_Dtor(void *p, int flag);
 void HitMessageOverlay_Destroy(void);
-void HudManager_dtor(void *p, int flag);
 void VfxSlotMgr_Shutdown(void);
 #include "game/ClRomTable_PurgeAll.h"
 void CourseBgm_Free(void);
@@ -581,7 +575,7 @@ clGameSingle::clGameSingle()
     DebugPrintf("---LOAD SPRITE ---------------------------------\n");
     Tachometer_Init();
     HitMessageOverlay_Init();
-    hud = new RaceHud(g_pathManager);
+    hud = new HudManager(g_pathManager);
     g_raceHud = hud;
     HUD_RegisterOverlay(hud, 6, 0);
     HUD_RegisterOverlay(hud, 3, 0);
@@ -644,7 +638,7 @@ clGameSingle::~clGameSingle()
         Tachometer_Destroy();
         HitMessageOverlay_Destroy();
         ProcessSystemTick("citemsel tachometer hitface free!");
-        HudManager_dtor(this->hud, 1);
+        delete this->hud;
         delete this->scene;
         delete this->lakitu;
         delete this->jyugemuFlag;
@@ -834,7 +828,7 @@ int clGameSingle::Update()
         if (g_raceTimeRemaining < 0.0f) {
             g_raceTimeRemaining = 0.0f;
             if (!g_raceEnded) {
-                HudManager_ShowTimeUp(this->hud);
+                this->hud->ShowTimeUp();
                 g_sceneTransitionTimer = 0x3C;
                 WeatherSystem_OnFinish(0);
                 VoiceSystem_StartGoalFanfare();
@@ -850,13 +844,13 @@ int clGameSingle::Update()
     HudManager_SetSpeedPercent(this->hud, 100.0f * CarObject_CalcSpeedRatio(g_carObjects[0]));
     HudManager_SetKartSpeed(this->hud, KartItem_GetCurrentSpeedWithBonus(g_carObjects[0]));
     HudManager_SetLapScale(this->hud, g_currentLapTime);
-    HudManager_SetBestLapTime(this->hud, g_bestLapTime);
+    this->hud->SetBestLapTime(g_bestLapTime);
     HUD_SetRacePosition(this->hud, g_finalRacePosition);
-    HudManager_SetCoinCount(this->hud, ((KartDriver *)CarObject_GetRenderObj(g_carObjects[0]))->coins);
+    this->hud->SetCoinCount(((KartDriver *)CarObject_GetRenderObj(g_carObjects[0]))->coins);
     TransitionEffect_Tick(Transition());
     if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) {
         g_finalLapBannerShown = 1;
-        HudManager_ShowFinalLap(this->hud);
+        this->hud->ShowFinalLap();
     }
 
     if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
@@ -882,7 +876,7 @@ int clGameSingle::Update()
                 PlayerData_RecordRoundClear(&g_playerData, g_cupId - 1, g_roundIndex, 0);
                 PlayerData_SetMissGp(&g_playerData);
             }
-            HudManager_ShowFinish(this->hud);
+            this->hud->ShowFinish();
             CObj_SetMode(this->scene, 1);
             if (g_finalRacePosition == 0) {
                 Jyugemu_Flag_SetKartDriver(this->jyugemuFlag, CarObject_GetRenderObj(g_carObjects[0]));

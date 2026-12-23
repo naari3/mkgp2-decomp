@@ -366,18 +366,14 @@ void clCpopSuccess::Update() {
 void clCpopSuccess::Draw() {
 }
 
-extern "C" TextRow *TextRow_ctor(TextRow *row) {
-    row->sprites.cap = 0;
-    row->sprites.count = 0;
-    row->sprites.data = 0;
-    row->layer = 6;
-    row->align = 0;
-    row->font = 1;
-    row->alpha = 0xFF;
-    row->dirty = 0;
-    row->x = row->y = lbl_806DAEC0;
-    row->sx = row->sy = lbl_806DAED0;
-    return row;
+TextRow::TextRow() {
+    layer = 6;
+    align = 0;
+    font = 1;
+    alpha = 0xFF;
+    dirty = 0;
+    x = y = lbl_806DAEC0;
+    sx = sy = lbl_806DAED0;
 }
 
 #include "src/game/clCpop_successfinish.inc"

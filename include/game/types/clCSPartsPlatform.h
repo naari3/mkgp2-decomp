@@ -3,7 +3,7 @@
 
 /*
  * clCSPartsPlatform (RTTI): the podium of the award ceremony with up to six
- * posing drivers (game/PodiumPose.c). 0x48 bytes. The accolade scene and
+ * posing drivers (game/PodiumPose.cpp). 0x48 bytes. The accolade scene and
  * the ending's clAccoladeTask build one and place the drivers with
  * Spawn().
  */

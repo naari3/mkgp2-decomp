@@ -11,7 +11,6 @@ C_REGION_BEGIN
  * (CSPARTS_MEMBERS) and go to CSParts.h's .text after this file's.
  */
 C_REGION_END
-#pragma cplusplus on
 
 #define CSPARTS_MEMBERS
 #include "game/CSParts.h"

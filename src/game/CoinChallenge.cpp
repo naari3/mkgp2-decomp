@@ -47,7 +47,7 @@ typedef clInputInterface InputPlayer;
 #include "game/types/LakituStart.h"
 #include "game/types/CourseEnvironment.h"
 #include "game/types/ChallengeGoalCamera.h"
-#include "game/types/HUD.h"
+#include "game/HudManager.h"
 
 extern "C" {
 #include "game/types/clDrawManager.h"
@@ -102,10 +102,8 @@ void SpriteHandle_RecomputeCull(void *);
 void TransitionEffect_Tick(void *);
 #include "game/CoinMilage.h"
 int NokoNokoChallenge_CalcResultText(void *, int, int);
-void HudManager_ShowChallengeResult(void *, int, int, int);
 void NokoNokoChallenge_SaveResult(void *, int, unsigned int);
 #include "game/CObjLineBuffer.h"
-unsigned char HudManager_ResultOverlayDone(void *);
 int NokoNokoChallenge_TransitionToResult(void *);
 
 /* destructor */
@@ -131,7 +129,7 @@ struct CICar;
 const char** GetKartModelNameEntry(int,int);
 void Scene3D_GetCameraPos(clCamera*,float*,float*);
 int Scene3D_SetupProjection(clCamera*,float,float);
-void HUD_RegisterOverlay(HUD*,int,int); void SetCourseScene3D(clCamera*);
+void HUD_RegisterOverlay(HudManager*,int,int); void SetCourseScene3D(clCamera*);
 int MiniGame_GetTimerValue(); void PreloadEffectResources(int);
 const float* MiniGame_GetCourseData(); int* NokoNokoChallenge_GetCoinDivisor();
 void CourseObjects_Activate();
@@ -258,7 +256,7 @@ clCGameYI::clCGameYI() {
     float projectionX,projectionZ;
     Scene3D_GetCameraPos(scene,&projectionX,&projectionZ);
     projectionX+=10.0f; Scene3D_SetupProjection(scene,projectionX,projectionZ);
-    hud=new HUD(0);
+    hud=new HudManager(0);
     HUD_RegisterOverlay(hud,6,0); HUD_RegisterOverlay(hud,17,0);
     HUD_RegisterOverlay(hud,18,0); HUD_RegisterOverlay(hud,14,0);
     g_lakituStartAnimDone=0; SetCourseScene3D(scene); g_raceEnded=0;
@@ -425,18 +423,18 @@ int clCGameYI::Update() {
                 SetCoinCount(awards);
                 if (won != 0) {
                     KartDriver *render = CarObject_GetRenderObj(car);
-                    HudManager_ShowChallengeResult(hud, 1, NokoNokoChallenge_CalcResultText(this, 1, 0), render->coins);
+                    hud->ShowChallengeResult(1, NokoNokoChallenge_CalcResultText(this, 1, 0), render->coins);
                     KartMovement_ResetOnGoal(CarObject_GetRenderObj(car));
                 } else {
                     KartDriver *render = CarObject_GetRenderObj(car);
-                    HudManager_ShowChallengeResult(hud, 0, NokoNokoChallenge_CalcResultText(this, 0, 0), render->coins);
+                    hud->ShowChallengeResult(0, NokoNokoChallenge_CalcResultText(this, 0, 0), render->coins);
                     KartMovement_ResetOnTimeout(CarObject_GetRenderObj(car));
                 }
                 NokoNokoChallenge_SaveResult(this, awards, won);
                 icons->exiting = 1;
                 CObj_SetMode(scene, 1);
                 g_lakituStartAnimDone = 0;
-            } else if (HudManager_ResultOverlayDone(hud)) return NokoNokoChallenge_TransitionToResult(this);
+            } else if (hud->ResultOverlayDone()) return NokoNokoChallenge_TransitionToResult(this);
             ++resultFrames;
         }
     }

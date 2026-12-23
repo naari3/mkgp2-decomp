@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CLCSPARTSRESULTTIMENUM_H
 #define GAME_TYPES_CLCSPARTSRESULTTIMENUM_H
 
-/* clCSPartsResultTimeNum (game/CSPartsResultTimeNum.c): one digit of the
+/* clCSPartsResultTimeNum (game/CSPartsResultTimeNum.cpp): one digit of the
  * time attack clock on the result screen, a clCSParts whose two animation
  * nodes show sprite `res`. */
 #include "game/CSParts.h"

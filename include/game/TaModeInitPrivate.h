@@ -37,7 +37,7 @@ void operator delete(void *);
 
 #include "game/types/WeatherSystem.h"
 
-#include "game/types/RaceHud.h"
+#include "game/HudManager.h"
 
 #include "game/types/ItemShowcase.h"
 
@@ -95,7 +95,7 @@ extern float g_lapBonusTimeDelta;
 extern WeatherSystem *g_weatherSystem;
 extern int g_raceFrameCounterLo2digits;
 extern int g_roundIndex;
-extern RaceHud *g_raceHud;
+extern HudManager *g_raceHud;
 extern unsigned char g_fullThrottleHoldFlag;
 extern unsigned int g_prevFrameTimestampLo;
 extern unsigned int g_prevFrameTimestampHi;
@@ -155,9 +155,9 @@ void PlayStats_OnRaceSceneInit_Stub(void);
 void DebugPrintf(const char *fmt, ...);
 void Tachometer_Init(void);
 void HitMessageOverlay_Init(void);
-void HUD_RegisterOverlay(RaceHud *hud, int id, int flag);
-void HudManager_SetScale(RaceHud *hud, float scale);
-void HUD_SetTotalLaps(RaceHud *hud, int laps);
+void HUD_RegisterOverlay(HudManager *hud, int id, int flag);
+void HudManager_SetScale(HudManager *hud, float scale);
+void HUD_SetTotalLaps(HudManager *hud, int laps);
 long long OSGetTime(void);
 int TEXPalette_GetTotalLoadedSize(void);
 int CardReward_GetItem(void);
@@ -183,7 +183,6 @@ void *DVDFile_LoadSync(const char *);
 int PathManager_RegisterCarObject(PathManager *, float *, float *, float *, CarObject *, void *, int);
 void KartMovement_EquipItem(void *, int);
 void ItemEffectBus_OrMask(void *, unsigned long long);
-void ItemSelectChildSprite_SetItem(ItemSelectChildSprite *, int, int);
 void *StrPcb_GetInstance();
 void StrPcb_SetStatusBits(void *, int, int);
 int IsTimerModeEnabled();

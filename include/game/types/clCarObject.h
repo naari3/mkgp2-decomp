@@ -25,12 +25,13 @@ struct KartEffectFadeTransit;
 struct ItemStateBlock;
 struct EffectSteering;
 struct SpeedInitOwner;
-struct CarBlend4c;
-struct CarState50;
+struct ItemEffectTable;
+struct ItemSecondaryLane;
 struct WarpAutoRun;
 struct CollisionObject;
 struct ItemObject;
 struct Vec3;
+struct ObstacleHitEvent;
 
 class clCarObject : public clItemBoxResponder, clHitReaction {
 public:
@@ -50,8 +51,8 @@ public:
     AIOwn<ItemStateBlock> stateBlock;             /* 0x40 */
     AIOwn<EffectSteering> steering;            /* 0x44 */
     AIOwn<SpeedInitOwner> speed;            /* 0x48: ef_speed.cpp */
-    AIOwn<CarBlend4c> effectTable;            /* 0x4c */
-    AIOwn<CarState50> secondary;            /* 0x50 */
+    AIOwn<ItemEffectTable> effectTable;            /* 0x4c */
+    AIOwn<ItemSecondaryLane> secondary;            /* 0x50 */
     AIOwn<WarpAutoRun> autoRun;             /* 0x54 */
     CollisionObject *probe58;                  /* 0x58 */
     CollisionObject *probe5c;                  /* 0x5c */
@@ -105,6 +106,27 @@ public:
     void SetPosition(void *pos);
     void SetMatrix(float *mtx) const;
     void SetRotation(float *m) const;
+    int UseItem(int item, float distance);
+    void ApplyImpact(int mode, float x, float y, float z);
+    void Tick();
+    void PerFrameStep(void *arg);
+    void MainUpdate(void *arg);
+    void SetReverse(int v);
+    void PlayCoinResultSE(int result);
+    void PlayCoinSE();
+    void PlayCoinMissSE();
+    void PlaySE09();
+    int CancelEffects();
+    unsigned char ApplyBoost(int id, float amount);
+    void OnFallOff();
+    void UpdateCamera(int arg2, int arg3);
+    void ApplyInputAI(unsigned char active, float in1, float in2, float in3, float in4);
+    void ApplyInput(float in1, float in2, float in3, unsigned char active);
+    void Render();
+    void UpdateCoinBonus();
+    void ProcessWarp();
+    int HandleObstacleHit(ObstacleHitEvent *evt);
+    void GetVelocity(Vec3 *out);
     clCarObject(int slot, int character, float x, float y, float z, int a18, int a1c, unsigned char isPlayer, int pathId, unsigned char camArg, unsigned char keepWheelState);
     /* ApplyIncomingItem is the key function (first declared, defined here
      * as a member, so the vtable, the RTTI and the `this -= 12` thunks are

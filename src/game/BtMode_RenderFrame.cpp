@@ -10,6 +10,7 @@ extern "C" {
 
 #include "game/types/clCamera.h"
 #include "game/types/clGameTimeAttack.h"
+#include "game/ItemSelectChildSprite.h"
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 #include "game/clGameMain.h"
@@ -21,7 +22,7 @@ extern "C" {
 extern unsigned char g_taFirstFrameDone;
 extern int g_cupId;
 extern void *g_taGhostCar;
-extern void *g_taSound;
+extern struct ItemSelectChildSprite *g_taSound;
 extern void *g_drawManager;
 extern void *g_itemBoxManager;
 extern void *g_screenEffect;
@@ -42,7 +43,6 @@ void DrawEffect_TickAndCull(void);
 #include "game/clItemBoxManager.h"
 #include "game/TransitionEffect.h"
 void HudManager_DrawMasked(void *hud, unsigned int layers);
-void ItemSelectChildSprite_Draw(void *p);
 void HSD_StateInvalidate(int mask);
 }
 
@@ -112,7 +112,7 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
             TransitionEffect_RenderPass(Transition(), 5);
             HudManager_DrawMasked(self->hud, g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
             if (g_taSound != 0) {
-                ItemSelectChildSprite_Draw(g_taSound);
+                g_taSound->Draw();
             }
             HudManager_DrawMasked(self->hud, g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
                                        g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15 | g_hudPartMask16);

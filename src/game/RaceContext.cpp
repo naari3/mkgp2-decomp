@@ -287,44 +287,22 @@ void RankingTable_Init(RaceContextSlot* slots)
 
 } /* extern "C" */
 
-/* ---- RaceContextArray.cpp ---- */
-/* Observed 0xBC-byte slot view; unknown fields remain padding. */
-#include "game/types/RaceContextSlot.h"
-
-extern "C" {
-void *RaceContextSlot_Dtor(void*, short);
-void RaceContextSlot_Init(void*);
-void __destroy_arr(void*, void (*)(void*, short), unsigned long, unsigned long);
-void __construct_array(void*, void (*)(void*), void (*)(void*, short), unsigned long, unsigned long);
+/* ---- the slot array ---- */
+/* The 128 slots are one object, g_raceContexts (clGame.c). Its destructor
+ * and constructor are linked under their old names RaceContextArray_Dtor
+ * and RaceContextArray_Init, the slot's under RaceContextSlot_Init
+ * (Terrain_FlagsToTypeId.c) and RaceContextSlot_Dtor (below);
+ * tools/extab_user_renames.json. */
+#include "game/types/RaceContextArray.h"
 #include "game/MemoryManager_Alloc.h"
 
-RaceContextSlot* RaceContextArray_Dtor(RaceContextSlot* self, short freeFlag)
-{
-    if (self) {
-        __destroy_arr(self, (void (*)(void*, short))RaceContextSlot_Dtor, sizeof(RaceContextSlot), 128);
-        if (freeFlag > 0) MemoryManager_TimedFree(self);
-    }
-    return self;
-}
-}
-
-/* ---- RaceContextArrayInit.cpp ---- */
-/* Observed 0xBC-byte slot view; unknown fields remain padding. */
-#include "game/types/RaceContextSlot.h"
-
-extern "C" {
-void *RaceContextSlot_Dtor(void*, short);
-void RaceContextSlot_Init(void*);
-void __construct_array(void*, void (*)(void*), void (*)(void*, short), unsigned long, unsigned long);
-}
+RaceContextArray::~RaceContextArray() {}
 
 /* The constructor resets every slot with RankingTable_Init, which the
  * compiler inlines. */
-extern "C" RaceContextSlot* RaceContextArray_Init(RaceContextSlot* self)
+RaceContextArray::RaceContextArray()
 {
-    __construct_array(self, RaceContextSlot_Init, (void (*)(void*, short))RaceContextSlot_Dtor, sizeof(RaceContextSlot), 128);
-    RankingTable_Init(self);
-    return self;
+    RankingTable_Init(slots);
 }
 
 extern "C" {
@@ -410,12 +388,6 @@ int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float half
 /* ---- RaceContextSlot_Dtor.c ---- */
 #pragma push
 
-void *RaceContextSlot_Dtor(void *self, short flag)
-{
-    if (self != 0 && flag > 0) {
-        MemoryManager_TimedFree(self);
-    }
-    return self;
-}
+extern "C++" RaceContextSlot::~RaceContextSlot() {}
 #pragma pop
 } /* extern "C" */

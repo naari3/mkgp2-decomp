@@ -65,14 +65,11 @@ void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 #include "game/CupRoundTable.h"
 int CupRoundTable_GetRound(void *, int, int);
 signed char ItemClass_GetFlagByte0(int);
-void ItemSelectChildSprite_SetItem(ItemSelectChildSprite *, int, unsigned char);
-void ItemSelectChildSprite_Update(ItemSelectChildSprite *, int);
 #include "game/Profiler.h"
 const char *DebugOverlay_GetCupLabel(int);
 const char *DebugOverlay_GetLongRoundLabel(int);
 const char *DebugOverlay_GetDaytimeLabel(int);
 const char *GetCharacterName(int);
-void ItemSelectChildSprite_Draw(void *);
 extern const char lbl_806DA600[];
 extern const char lbl_806DA608[];
 extern const char lbl_806DA638[];
@@ -447,12 +444,12 @@ void clEzTopForText::Update() {
         }
         break;
     }
-    ItemSelectChildSprite_SetItem(self->widgets[0], self->items[0], 0);
-    ItemSelectChildSprite_SetItem(self->widgets[1], self->items[1], 0);
-    ItemSelectChildSprite_SetItem(self->widgets[2], self->items[2], 0);
-    ItemSelectChildSprite_Update(self->widgets[0], 1);
-    ItemSelectChildSprite_Update(self->widgets[1], 1);
-    ItemSelectChildSprite_Update(self->widgets[2], 1);
+    self->widgets[0]->SetItem(self->items[0], 0);
+    self->widgets[1]->SetItem(self->items[1], 0);
+    self->widgets[2]->SetItem(self->items[2], 0);
+    self->widgets[0]->Update(1);
+    self->widgets[1]->Update(1);
+    self->widgets[2]->Update(1);
     if (!input->IsHeld(1)) {
         if (input->IsPressed(0x40) == 1) self->state--;
         else if (input->IsPressed(0x80) == 1) self->state++;
@@ -492,9 +489,9 @@ void clEzTopForText::Draw() {
     OverlayText(2, 3, 19, "Item1 : %s", GetItemDataEntry_Bounded(self->items[1])->name);
     OverlayText(2, 3, 20, "Item2 : %s", GetItemDataEntry_Bounded(self->items[2])->name);
     OverlayText(2, 3, 22, "ITEM SELECT TEST->");
-    ItemSelectChildSprite_Draw(self->widgets[0]);
+    self->widgets[0]->Draw();
     if (self->modeFlag == 1) {
-        ItemSelectChildSprite_Draw(self->widgets[1]);
-        ItemSelectChildSprite_Draw(self->widgets[2]);
+        self->widgets[1]->Draw();
+        self->widgets[2]->Draw();
     }
 }

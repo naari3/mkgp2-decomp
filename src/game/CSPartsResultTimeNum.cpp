@@ -6,7 +6,6 @@ C_REGION_BEGIN
  * the result screen built from one resource id.
  */
 C_REGION_END
-#pragma cplusplus on
 
 #define CSPARTS_INLINE_DTOR
 #include "game/CSParts.h"

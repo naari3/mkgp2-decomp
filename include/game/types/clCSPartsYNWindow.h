@@ -25,7 +25,7 @@ struct XfSlot {
     }
 };
 
-/* The yes/no (continue) window (game/clCSPartsYNWindow.c, 0x84 bytes).
+/* The yes/no (continue) window (game/clCSPartsYNWindow.cpp, 0x84 bytes).
  * IsReady polls the input and says when the window is done; DrawExtra
  * draws the labels (the next-race credit panel overrides both). */
 class clCSPartsYNWindow : public clCSPartsInerface {

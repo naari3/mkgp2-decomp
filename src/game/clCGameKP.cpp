@@ -101,8 +101,6 @@ extern void Vec3_Normalize(Vec3 *, Vec3 *);
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 extern void __assert(const char *, int, const char *);
-extern unsigned char HudManager_ResultOverlayDone(void *);
-extern void HudManager_ShowChallengeResult(void *, int, int, int);
 extern void HudManager_SetSpeed(void *, float);
 extern unsigned char g_lakituStartAnimDone;
 extern struct InputState *g_pInputState;
@@ -137,7 +135,6 @@ extern void SetPlayerCarObject(void *);
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown(void);
 extern void KartPreview_dtor(void *, int);
-extern void HudManager_dtor(void *, int);
 extern void *g_raceCamera;
 extern CoinVObj *g_itemBoxManager;
 #include "game/MemoryManager_Alloc.h"
@@ -184,11 +181,8 @@ extern unsigned int lbl_806D7270;
 struct clCGameKP;
 void clCGameKP_DrawRace(clCGameKP *self);
 struct DefeatDemo;
-void DefeatDemo_Update(DefeatDemo *self);
 struct BossKoopa;
-void BossKoopa_UpdateAnim(BossKoopa *self);
 struct KoopaFireball;
-void KoopaFireball_Update(KoopaFireball *self);
 struct CoinShell;
 void Shell_UpdateState(CoinShell *self);
 void CGameCoin_InitFields(clCGameKP *self);
@@ -227,6 +221,7 @@ struct DefeatDemo {
 
     DefeatDemo();
     ~DefeatDemo();
+    void Update();
 };
 
 struct KoopaFlame {
@@ -270,6 +265,12 @@ struct KoopaFireball {
         model = new clNormal3D(modelPath, 1);
     }
     ~KoopaFireball() { delete model; }
+    void Draw();
+    unsigned char HitsPlayer(const Vec3 &pos);
+    void SetActive(unsigned char on);
+    float Rand64();
+    float Rand48();
+    void Update();
 };
 
 struct BossKoopa {
@@ -289,6 +290,10 @@ struct BossKoopa {
 
     BossKoopa(int waitMin, int waitMax);
     ~BossKoopa();
+    void Draw();
+    float Rand64();
+    float Rand48();
+    void UpdateAnim();
 };
 
 
@@ -327,7 +332,7 @@ static inline void CoinShell_Draw(CoinShell *self) {
     HomingTarget_Draw(self->effect);
 }
 
-static inline void KoopaFireball_Draw(KoopaFireball *self) {
+inline void KoopaFireball::Draw() {
     float (*proj)[4];
     int i;
     float scale;
@@ -335,47 +340,47 @@ static inline void KoopaFireball_Draw(KoopaFireball *self) {
     float m[3][4];
     float rot[3][4];
 
-    if (self->jobj == 0) {
+    if (this->jobj == 0) {
         return;
     }
     proj = CObj_GetProjMatrix_Cached(GetCourseScene3D());
-    GXChannel channel(Archive_GetRootJObj(self->model), HSD_JObjGetDObj(Archive_GetRootJObj(self->model)), 0x40000000, 1);
+    GXChannel channel(Archive_GetRootJObj(this->model), HSD_JObjGetDObj(Archive_GetRootJObj(this->model)), 0x40000000, 1);
     for (i = 0; i < 64; i++) {
-        if (self->flames[i].life < 0.0f) {
+        if (this->flames[i].life < 0.0f) {
             continue;
         }
-        scale = self->flames[i].scale * g_koopaFlameOuterScale;
-        alpha = self->flames[i].alpha * g_koopaFlameOuterAlpha;
+        scale = this->flames[i].scale * g_koopaFlameOuterScale;
+        alpha = this->flames[i].alpha * g_koopaFlameOuterAlpha;
         PSMTXScale(m, scale, scale, 1.0f);
         PSMTXConcat(m, proj, m);
         PSMTXRotRad(rot, 'X', -0.7853982f);
         PSMTXConcat(m, rot, m);
-        m[0][3] = self->flames[i].pos.x;
-        m[1][3] = self->flames[i].pos.y;
-        m[2][3] = self->flames[i].pos.z;
-        Object_SetColorAlphaOnly(self->model, alpha, 0);
+        m[0][3] = this->flames[i].pos.x;
+        m[1][3] = this->flames[i].pos.y;
+        m[2][3] = this->flames[i].pos.z;
+        Object_SetColorAlphaOnly(this->model, alpha, 0);
         GXChannel_PushTransform(&channel, m);
-        scale = self->flames[i].scale * g_koopaFlameInnerScale;
-        alpha = self->flames[i].alpha * g_koopaFlameInnerAlpha;
-        if (self->flames[i].life < 10.0f) {
-            alpha *= 0.1f * self->flames[i].life;
+        scale = this->flames[i].scale * g_koopaFlameInnerScale;
+        alpha = this->flames[i].alpha * g_koopaFlameInnerAlpha;
+        if (this->flames[i].life < 10.0f) {
+            alpha *= 0.1f * this->flames[i].life;
         }
         PSMTXScale(m, scale, scale, 1.0f);
         PSMTXConcat(m, proj, m);
-        m[0][3] = self->flames[i].pos.x;
-        m[1][3] = self->flames[i].pos.y;
-        m[2][3] = self->flames[i].pos.z;
-        Object_SetColorAlphaOnly(self->model, alpha, 0);
+        m[0][3] = this->flames[i].pos.x;
+        m[1][3] = this->flames[i].pos.y;
+        m[2][3] = this->flames[i].pos.z;
+        Object_SetColorAlphaOnly(this->model, alpha, 0);
         GXChannel_PushTransform(&channel, m);
     }
 }
 
-static inline void BossKoopa_Draw(BossKoopa *self) {
-    if (self->state >= 4) {
+inline void BossKoopa::Draw() {
+    if (this->state >= 4) {
         return;
     }
-    Object_RenderJObjTree(self->anims[self->state], 7);
-    KoopaFireball_Draw(self->fireball);
+    Object_RenderJObjTree(this->anims[this->state], 7);
+    this->fireball->Draw();
 }
 
 #include "game/types/ShotVec.h"
@@ -390,7 +395,7 @@ inline void ShotVec::Zero() { x = y = z = lbl_806D7150; }
 #include "game/types/clJobRunner.h"
 struct InputCmd; struct TornadoEffect; struct KPRival;
 struct LakituStart; struct CourseEnvironment; struct ChallengeGoalCamera;
-struct HUD; struct CastleDebris; struct DemoVfx; struct KPCourseData; struct clCGameKPCoin;
+struct HudManager; struct CastleDebris; struct DemoVfx; struct KPCourseData; struct clCGameKPCoin;
 struct KartAudioChannel;
 #include "game/types/KartDriver.h"
 #include "game/types/clCGame.h"
@@ -674,12 +679,12 @@ static inline void CoinShell_Arm(CoinShell *ss, const float *target) {
     }
 }
 
-static inline unsigned char KoopaFireball_HitsPlayer(KoopaFireball *fb, const Vec3 &pos) {
+inline unsigned char KoopaFireball::HitsPlayer(const Vec3 &pos) {
     Vec3 d;
     float dy;
     for (int i = 0; i < 64; i++) {
-        if (fb->flames[i].life < 0.0f) continue;
-        Vec3_Subtract((Vec3 *)&pos, &fb->flames[i].pos, &d);
+        if (this->flames[i].life < 0.0f) continue;
+        Vec3_Subtract((Vec3 *)&pos, &this->flames[i].pos, &d);
         d.y = 0.0f;
         if (!(PSVECSquareMag(&d) < 400.0f)) continue;
         dy = pos.y - d.y;
@@ -733,43 +738,43 @@ static inline float CoinQuantize(float v) {
 
 
 
-static inline void KoopaFireball_SetActive(KoopaFireball *fb, unsigned char on) {
-    if (fb->active != on) {
-        fb->active = on;
-        if (fb->active) {
-            fb->cooldown = 0;
-            fb->first = 1;
+inline void KoopaFireball::SetActive(unsigned char on) {
+    if (this->active != on) {
+        this->active = on;
+        if (this->active) {
+            this->cooldown = 0;
+            this->first = 1;
         }
     }
 }
 
-static inline float BossKoopa_Rand64(BossKoopa *self) {
-    if (self->waitRndIdx >= 64) {
-        self->waitRndIdx = 0;
+inline float BossKoopa::Rand64() {
+    if (this->waitRndIdx >= 64) {
+        this->waitRndIdx = 0;
     }
-    return g_randTable64[self->waitRndIdx++];
+    return g_randTable64[this->waitRndIdx++];
 }
 
-static inline float BossKoopa_Rand48(BossKoopa *self) {
-    if (self->attackRndIdx >= 48) {
-        self->attackRndIdx = 0;
+inline float BossKoopa::Rand48() {
+    if (this->attackRndIdx >= 48) {
+        this->attackRndIdx = 0;
     }
-    return g_randTable48[self->attackRndIdx++];
+    return g_randTable48[this->attackRndIdx++];
 }
 
 
-static inline float KoopaFireball_Rand64(KoopaFireball *self) {
-    if (self->rnd64 >= 64) {
-        self->rnd64 = 0;
+inline float KoopaFireball::Rand64() {
+    if (this->rnd64 >= 64) {
+        this->rnd64 = 0;
     }
-    return g_randTable64[self->rnd64++];
+    return g_randTable64[this->rnd64++];
 }
 
-static inline float KoopaFireball_Rand48(KoopaFireball *self) {
-    if (self->rnd48 >= 48) {
-        self->rnd48 = 0;
+inline float KoopaFireball::Rand48() {
+    if (this->rnd48 >= 48) {
+        this->rnd48 = 0;
     }
-    return g_randTable48[self->rnd48++];
+    return g_randTable48[this->rnd48++];
 }
 
 
@@ -847,7 +852,7 @@ struct KPRival {
     int x164;
     KPRival(int chara, void *start);
 };
-#include "game/types/HUD.h"
+#include "game/HudManager.h"
 #include "game/types/WeatherSystem.h"
 #include "game/types/EffectHandle.h"
 #include "game/types/CastleDebris.h"
@@ -910,8 +915,8 @@ inline CoinShell::~CoinShell() {
  * CoinShell) are inline (members written in their class bodies in the
  * original, probably). An inline function is generated right behind the
  * function that first names it, last named first: Update is followed by
- * DefeatDemo_Update, the coins' Update, BossKoopa_UpdateAnim (which brings
- * KoopaFireball_Update), Shell_UpdateState and CGameCoin_ProcessInput, the
+ * DefeatDemo::Update, the coins' Update, BossKoopa::UpdateAnim (which brings
+ * KoopaFireball::Update), Shell_UpdateState and CGameCoin_ProcessInput, the
  * reverse of the order Update calls them in; the constructor is followed by
  * the two helper constructors the same way. The coin class (CGameCoin.hpp)
  * and the input step (types/CoinInput.h) are inline functions of their
@@ -1074,7 +1079,7 @@ clCGameKP::clCGameKP() {
     scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
     goalCam = new ChallengeGoalCamera;
     ProcessSystemTick(0);
-    hud = new HUD(0);
+    hud = new HudManager(0);
     HUD_RegisterOverlay(hud, 6, 0);
     HUD_RegisterOverlay(hud, 0x11, 0);
     HUD_RegisterOverlay(hud, 0x12, 0);
@@ -1145,7 +1150,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
         ObjUnref(lights);
     }
     delete env;
-    HudManager_dtor(hud, 1);
+    delete hud;
     delete shellSet;
     delete koopa;
     delete debris;
@@ -1210,63 +1215,63 @@ extern "C" inline void Shell_UpdateState(CoinShell *self) { /* 0x8012F45C size:0
     HomingTarget_Update(self->effect);
 }
 
-extern "C" inline void KoopaFireball_Update(KoopaFireball *self) { /* 0x8012F07C size:0x3E0 */
+inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
     float (*mtx)[4];
     int i;
     float m[3][4];
     Vec3 d;
     float dot;
 
-    if (self->jobj == 0) {
+    if (this->jobj == 0) {
         return;
     }
-    if (self->cooldown != 0) {
-        self->cooldown--;
+    if (this->cooldown != 0) {
+        this->cooldown--;
     }
-    if (self->active) {
-        mtx = CoinJObj_GetMtxPtr(self->jobj);
+    if (this->active) {
+        mtx = CoinJObj_GetMtxPtr(this->jobj);
         for (i = 0; i < 64; i++) {
-            if (self->flames[i].life < 0.0f) {
-                self->flames[i].pos.x = mtx[0][3];
-                self->flames[i].pos.y = mtx[1][3];
-                self->flames[i].pos.z = mtx[2][3];
-                self->flames[i].vel.x = mtx[0][2];
-                self->flames[i].vel.y = mtx[1][2];
-                self->flames[i].vel.z = mtx[2][2];
-                PSMTXRotRad(m, 'X', 0.017453292f * self->angle);
-                PSMTXMultVec(m, &self->flames[i].vel, &self->flames[i].vel);
-                self->flames[i].scale = g_koopaFlameScaleRange * KoopaFireball_Rand64(self) + g_koopaFlameScaleMin;
-                self->flames[i].grow = g_koopaFlameGrowRange * KoopaFireball_Rand48(self) + g_koopaFlameGrowMin;
-                self->flames[i].alpha = 1.0f - 0.2f * KoopaFireball_Rand48(self);
-                if (self->cooldown != 0) {
-                    self->flames[i].alpha *= 0.5f;
+            if (this->flames[i].life < 0.0f) {
+                this->flames[i].pos.x = mtx[0][3];
+                this->flames[i].pos.y = mtx[1][3];
+                this->flames[i].pos.z = mtx[2][3];
+                this->flames[i].vel.x = mtx[0][2];
+                this->flames[i].vel.y = mtx[1][2];
+                this->flames[i].vel.z = mtx[2][2];
+                PSMTXRotRad(m, 'X', 0.017453292f * this->angle);
+                PSMTXMultVec(m, &this->flames[i].vel, &this->flames[i].vel);
+                this->flames[i].scale = g_koopaFlameScaleRange * this->Rand64() + g_koopaFlameScaleMin;
+                this->flames[i].grow = g_koopaFlameGrowRange * this->Rand48() + g_koopaFlameGrowMin;
+                this->flames[i].alpha = 1.0f - 0.2f * this->Rand48();
+                if (this->cooldown != 0) {
+                    this->flames[i].alpha *= 0.5f;
                 }
-                self->flames[i].life = 0.0f;
-                if (self->cooldown == 0) {
-                    if (self->first) {
-                        self->cooldown = g_koopaFireballCooldown;
-                        self->first = 0;
-                        self->dir.x = mtx[0][2];
-                        self->dir.y = mtx[1][2];
-                        self->dir.z = mtx[2][2];
-                        Vec3_Normalize(&self->dir, &self->dir);
+                this->flames[i].life = 0.0f;
+                if (this->cooldown == 0) {
+                    if (this->first) {
+                        this->cooldown = g_koopaFireballCooldown;
+                        this->first = 0;
+                        this->dir.x = mtx[0][2];
+                        this->dir.y = mtx[1][2];
+                        this->dir.z = mtx[2][2];
+                        Vec3_Normalize(&this->dir, &this->dir);
                     } else {
                         d.x = mtx[0][2];
                         d.y = mtx[1][2];
                         d.z = mtx[2][2];
                         Vec3_Normalize(&d, &d);
-                        dot = Vec3_Dot(&d, &self->dir);
+                        dot = Vec3_Dot(&d, &this->dir);
                         if (dot < 0.0f) {
                             dot = -dot;
                         }
                         if (dot > 0.999f) {
-                            self->cooldown = g_koopaFireballCooldown;
+                            this->cooldown = g_koopaFireballCooldown;
                         } else {
-                            self->cooldown = 0;
+                            this->cooldown = 0;
                         }
-                        self->dir.x = d.x;
-                        self->dir.y = d.y;
-                        self->dir.z = d.z;
+                        this->dir.x = d.x;
+                        this->dir.y = d.y;
+                        this->dir.z = d.z;
                     }
                 }
                 break;
@@ -1274,178 +1279,178 @@ extern "C" inline void KoopaFireball_Update(KoopaFireball *self) { /* 0x8012F07C
         }
     }
     for (i = 0; i < 64; i++) {
-        if (self->flames[i].life >= 0.0f) {
-            self->flames[i].pos.x += self->flames[i].vel.x * g_koopaFlameVelScale;
-            self->flames[i].pos.y += self->flames[i].vel.y * g_koopaFlameVelScale;
-            self->flames[i].pos.z += self->flames[i].vel.z * g_koopaFlameVelScale;
-            if (self->flames[i].vel.y < 0.5f) {
-                self->flames[i].vel.y += 0.01f;
-                if (self->flames[i].vel.y > 0.5f) {
-                    self->flames[i].vel.y = 0.5f;
+        if (this->flames[i].life >= 0.0f) {
+            this->flames[i].pos.x += this->flames[i].vel.x * g_koopaFlameVelScale;
+            this->flames[i].pos.y += this->flames[i].vel.y * g_koopaFlameVelScale;
+            this->flames[i].pos.z += this->flames[i].vel.z * g_koopaFlameVelScale;
+            if (this->flames[i].vel.y < 0.5f) {
+                this->flames[i].vel.y += 0.01f;
+                if (this->flames[i].vel.y > 0.5f) {
+                    this->flames[i].vel.y = 0.5f;
                 }
             }
-            self->flames[i].scale += self->flames[i].grow;
-            if ((self->flames[i].life += 1.0f) >= 64.0f) {
-                self->flames[i].life = -1.0f;
+            this->flames[i].scale += this->flames[i].grow;
+            if ((this->flames[i].life += 1.0f) >= 64.0f) {
+                this->flames[i].life = -1.0f;
             }
         }
     }
 }
 
-extern "C" inline void BossKoopa_UpdateAnim(BossKoopa *self) { /* 0x8012EC44 size:0x438 */
+inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
     float r;
     float t;
 
-    if (self->state != self->reqState) {
-        self->state = self->reqState;
-        self->frame = 0.0f;
-        self->justChanged = 1;
-        self->timer = 0.0f;
-        if (self->state == 0) {
-            self->wait = (int)((self->waitMax - self->waitMin) * BossKoopa_Rand64(self) + self->waitMin);
+    if (this->state != this->reqState) {
+        this->state = this->reqState;
+        this->frame = 0.0f;
+        this->justChanged = 1;
+        this->timer = 0.0f;
+        if (this->state == 0) {
+            this->wait = (int)((this->waitMax - this->waitMin) * this->Rand64() + this->waitMin);
         }
     }
-    if (self->state == 4) {
+    if (this->state == 4) {
         return;
     }
-    if (self->justChanged) {
-        self->justChanged = 0;
+    if (this->justChanged) {
+        this->justChanged = 0;
     } else {
-        self->timer += 1.0f;
+        this->timer += 1.0f;
     }
-    switch (self->state) {
+    switch (this->state) {
     case 0:
-        if (self->timer >= 60.0f) {
-            self->timer = 0.0f;
+        if (this->timer >= 60.0f) {
+            this->timer = 0.0f;
         }
-        self->frame = self->timer;
+        this->frame = this->timer;
         if (IsRaceStarted()) {
-            if (self->wait > 0) {
-                self->wait--;
+            if (this->wait > 0) {
+                this->wait--;
             } else {
-                self->reqState = 1;
-                r = BossKoopa_Rand48(self);
+                this->reqState = 1;
+                r = this->Rand48();
                 if (r < 0.5f) {
-                    self->attack = 0;
+                    this->attack = 0;
                 } else if (r < 0.75f) {
-                    self->attack = 1;
+                    this->attack = 1;
                 } else {
-                    self->attack = 2;
+                    this->attack = 2;
                 }
             }
         }
         break;
     case 1:
-        switch (self->attack) {
+        switch (this->attack) {
         case 0:
-            self->frame = self->timer;
-            if (self->timer > 198.0f) {
-                self->reqState = 0;
+            this->frame = this->timer;
+            if (this->timer > 198.0f) {
+                this->reqState = 0;
             }
             break;
         case 1:
-            self->frame = 1.2f * self->timer;
-            if (self->timer > 165.0f) {
-                self->reqState = 0;
+            this->frame = 1.2f * this->timer;
+            if (this->timer > 165.0f) {
+                this->reqState = 0;
             }
             break;
         case 2:
-            t = self->timer;
+            t = this->timer;
             if (t < 60.0f) {
-                self->frame = t;
+                this->frame = t;
             } else {
-                self->frame = 0.75f * (t - 60.0f) + 60.0f;
+                this->frame = 0.75f * (t - 60.0f) + 60.0f;
             }
-            if (self->timer > 244.0f) {
-                self->reqState = 0;
+            if (this->timer > 244.0f) {
+                this->reqState = 0;
             }
             break;
         case 3:
-            t = self->timer;
+            t = this->timer;
             if (t <= 150.0f) {
-                self->frame = t;
+                this->frame = t;
             } else if (t <= 200.0f) {
-                self->frame = 150.0f - (t - 150.0f);
+                this->frame = 150.0f - (t - 150.0f);
             } else {
-                self->frame = t - 100.0f;
+                this->frame = t - 100.0f;
             }
-            if (self->timer > 298.0f) {
-                self->reqState = 0;
+            if (this->timer > 298.0f) {
+                this->reqState = 0;
             }
             break;
         }
         break;
     case 2:
     case 3:
-        self->frame = self->timer;
-        if (self->timer >= 69.0f) {
-            self->reqState = 1;
-            self->attack = 3;
+        this->frame = this->timer;
+        if (this->timer >= 69.0f) {
+            this->reqState = 1;
+            this->attack = 3;
         }
         break;
     }
-    Object_SetAnimFrame(self->anims[self->state], self->frame);
-    clNormal3D_Exec(self->anims[self->state]);
-    if (self->state == 1 && self->frame >= 60.0f && self->frame <= 150.0f) {
-        KoopaFireball_SetActive(self->fireball, 1);
+    Object_SetAnimFrame(this->anims[this->state], this->frame);
+    clNormal3D_Exec(this->anims[this->state]);
+    if (this->state == 1 && this->frame >= 60.0f && this->frame <= 150.0f) {
+        this->fireball->SetActive(1);
         if (!SoundMgr_IsActive(0x37)) {
             SoundMgr_PlaySE(0x37);
         }
     } else {
-        KoopaFireball_SetActive(self->fireball, 0);
+        this->fireball->SetActive(0);
         if (SoundMgr_IsActive(0x37) == 1) {
             SoundMgr_Stop(0x37);
         }
     }
-    KoopaFireball_Update(self->fireball);
+    this->fireball->Update();
 }
 
-extern "C" inline void DefeatDemo_Update(DefeatDemo *self) { /* 0x8012E69C size:0x5A8 */
+inline void DefeatDemo::Update() { /* 0x8012E69C size:0x5A8 */
     float s;
 
-    if (self->first == 1) {
-        self->first = 0;
+    if (this->first == 1) {
+        this->first = 0;
     } else {
-        self->frame += 1.0f;
-        if (self->frame >= 270.0f) {
-            self->frame = 269.0f;
+        this->frame += 1.0f;
+        if (this->frame >= 270.0f) {
+            this->frame = 269.0f;
         }
     }
-    if (self->frame == 180.0f && g_characterId != CHARA_BOWSER) {
+    if (this->frame == 180.0f && g_characterId != CHARA_BOWSER) {
         SoundMgr_Play(0x13B);
     }
-    CoinScene3D_SetAnimFrame(self->scene, self->frame);
-    CoinScene3D_UpdateAnim(self->scene);
-    Object_SetAnimFrame(self->body, self->frame);
-    clNormal3D_Exec(self->body);
-    Object_SetAnimFrame(self->hand, self->frame);
-    clNormal3D_Exec(self->hand);
-    Object_SetAnimFrame(self->effect, self->frame);
-    clNormal3D_Exec(self->effect);
-    JObjTree_TranslateTObjs((HSD_JObj *)self->spinA, 0.0f, 0.002f);
-    JObjTree_TranslateTObjs((HSD_JObj *)self->spinB, 0.0f, -0.002f);
-    JObjTree_TranslateTObjs((HSD_JObj *)self->spinC, 0.0f, -0.002f);
-    self->wheelAngleA += 0.00087266444f;
-    if (self->wheelAngleA >= 6.283184f) {
-        self->wheelAngleA -= 6.283184f;
+    CoinScene3D_SetAnimFrame(this->scene, this->frame);
+    CoinScene3D_UpdateAnim(this->scene);
+    Object_SetAnimFrame(this->body, this->frame);
+    clNormal3D_Exec(this->body);
+    Object_SetAnimFrame(this->hand, this->frame);
+    clNormal3D_Exec(this->hand);
+    Object_SetAnimFrame(this->effect, this->frame);
+    clNormal3D_Exec(this->effect);
+    JObjTree_TranslateTObjs((HSD_JObj *)this->spinA, 0.0f, 0.002f);
+    JObjTree_TranslateTObjs((HSD_JObj *)this->spinB, 0.0f, -0.002f);
+    JObjTree_TranslateTObjs((HSD_JObj *)this->spinC, 0.0f, -0.002f);
+    this->wheelAngleA += 0.00087266444f;
+    if (this->wheelAngleA >= 6.283184f) {
+        this->wheelAngleA -= 6.283184f;
     }
-    self->wheelAngleB += 0.0005817763f;
-    if (self->wheelAngleB >= 6.283184f) {
-        self->wheelAngleB -= 6.283184f;
+    this->wheelAngleB += 0.0005817763f;
+    if (this->wheelAngleB >= 6.283184f) {
+        this->wheelAngleB -= 6.283184f;
     }
-    CoinJObj_SetRotationY(self->wheelA, self->wheelAngleA);
-    CoinJObj_SetRotationY(self->wheelB, self->wheelAngleB);
-    if (self->frame < 192.0f || self->frame > 230.0f) {
-        HSD_JObjSetFlagsAll(self->flash, JOBJ_HIDDEN);
+    CoinJObj_SetRotationY(this->wheelA, this->wheelAngleA);
+    CoinJObj_SetRotationY(this->wheelB, this->wheelAngleB);
+    if (this->frame < 192.0f || this->frame > 230.0f) {
+        HSD_JObjSetFlagsAll(this->flash, JOBJ_HIDDEN);
     } else {
-        HSD_JObjClearFlagsAll(self->flash, JOBJ_HIDDEN);
-        s = Saturate_Double((self->frame - 192.0f) / 3.0f, 0.0f, 1.0f);
-        CoinJObj_SetScaleX(self->flash, 0.5f * s + 0.5f);
-        CoinJObj_SetScaleZ(self->flash, 0.5f * s + 0.5f);
-        if (self->frame < 198.0f) {
-            CoinJObj_SetScaleY(self->flash, 8.0f * Saturate_Double((self->frame - 192.0f) / 6.0f, 0.0f, 1.0f) + 1.0f);
+        HSD_JObjClearFlagsAll(this->flash, JOBJ_HIDDEN);
+        s = Saturate_Double((this->frame - 192.0f) / 3.0f, 0.0f, 1.0f);
+        CoinJObj_SetScaleX(this->flash, 0.5f * s + 0.5f);
+        CoinJObj_SetScaleZ(this->flash, 0.5f * s + 0.5f);
+        if (this->frame < 198.0f) {
+            CoinJObj_SetScaleY(this->flash, 8.0f * Saturate_Double((this->frame - 192.0f) / 6.0f, 0.0f, 1.0f) + 1.0f);
         } else {
-            CoinJObj_SetScaleY(self->flash, 9.0f - 8.8f * Saturate_Double((self->frame - 198.0f) / 32.0f, 0.0f, 1.0f));
+            CoinJObj_SetScaleY(this->flash, 9.0f - 8.8f * Saturate_Double((this->frame - 198.0f) / 32.0f, 0.0f, 1.0f));
         }
     }
 }
@@ -1670,9 +1675,9 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         PSMTXTrans(tmp, pos.x, pos.y, pos.z);
         PSMTXConcat(tmp, me->kartMtx, me->kartMtx);
 
-        BossKoopa_UpdateAnim(koopa);
+        koopa->UpdateAnim();
         fb = koopa->fireball;
-        hitFlame = KoopaFireball_HitsPlayer(fb, pos);
+        hitFlame = fb->HitsPlayer(pos);
         if (hitFlame) {
             ss = shellSet;
             if (ss->state == 3 && course->loseShellOnHit) {
@@ -1803,7 +1808,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 if (SoundMgr_IsActive(0x37) == 1) {
                     SoundMgr_Stop(0x37);
                 }
-                HudManager_ShowChallengeResult(hud, 1, NokoNokoChallenge_CalcResultText(this, 1, 0), DebrisBurst_CountActive(debris));
+                hud->ShowChallengeResult(1, NokoNokoChallenge_CalcResultText(this, 1, 0), DebrisBurst_CountActive(debris));
                 SetCourseScene3D(defeatDemo->scene);
                 g_raceEnded = 1;
                 g_lakituStartAnimDone = 0;
@@ -1813,14 +1818,14 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     SoundMgr_Stop(0x37);
                 }
                 ((KartPreview *)rival)->StartPose();
-                HudManager_ShowChallengeResult(hud, 0, NokoNokoChallenge_CalcResultText(this, 0, 0), DebrisBurst_CountActive(debris));
+                hud->ShowChallengeResult(0, NokoNokoChallenge_CalcResultText(this, 0, 0), DebrisBurst_CountActive(debris));
                 CObj_SetMode(scene, 1);
                 WeatherSystem_OnFinish(0);
                 g_lakituStartAnimDone = 0;
             }
             NokoNokoChallenge_SaveResult(this, coins, defeated);
         } else if (defeated) {
-            DefeatDemo_Update(defeatDemo);
+            defeatDemo->Update();
         }
         demoFrame++;
         if (demoFrame == 200 && defeated == 1) {
@@ -1832,7 +1837,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             CoinShot_Spawn(particles, 2, coinPos, -25.0f);
             CoinShot_Spawn(particles, 2, coinPos, -50.0f);
         }
-        if (HudManager_ResultOverlayDone(hud)) {
+        if (hud->ResultOverlayDone()) {
             return NokoNokoChallenge_TransitionToResult(this);
         }
     } else {
@@ -1916,7 +1921,7 @@ extern "C" void clCGameKP_DrawRace(clCGameKP *self) { /* 0x8012BF5C size:0x370 *
         self->particles->Draw();
         CoinShell_Draw(self->shellSet);
         ItemObjectManager_Render();
-        BossKoopa_Draw(self->koopa);
+        self->koopa->Draw();
         DrawEffect_TickAndCull();
         DemoVfx_Draw(self->demoVfx);
         clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));

@@ -19,7 +19,7 @@ struct clCGameMR : clCGame {
     clShadow *shadow;
     HSD_LObj *lights;
     int x28;
-    void *hud;
+    struct HudManager *hud;
     unsigned char active, bgmOn, finished, goalReached;
     int state, x38;
     SuikaBallObj *suikaBall;

@@ -3,7 +3,7 @@
 
 #include "game/types/clCGame.h"
 
-struct clCarObject; struct ChallengeGoalCamera; struct CoinIcons; struct CourseEnvironment; struct HSD_LObj; struct HUD; struct LakituStart; struct clCamera; struct clShadow;
+struct clCarObject; struct ChallengeGoalCamera; struct CoinIcons; struct CourseEnvironment; struct HSD_LObj; struct HudManager; struct LakituStart; struct clCamera; struct clShadow;
 
 /* The YI coin challenge (src/game/CoinChallenge.cpp). */
 struct clCGameYI : clCGame {
@@ -15,7 +15,7 @@ struct clCGameYI : clCGame {
     /* 0x1C */ clShadow *shadow;
     /* 0x20 */ HSD_LObj *lights;
     /* 0x24 */ int x24;
-    /* 0x28 */ HUD *hud;
+    /* 0x28 */ HudManager *hud;
     /* 0x2C */ CoinIcons *icons;
     /* 0x30 */ unsigned char active, won;
     /* 0x34 */ int endDelay, resultFrames, targetCoins, awards, divisor;

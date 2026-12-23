@@ -235,6 +235,26 @@ clAreaData_Append	Append__10clAreaDataFP10clAreaData
 JumpGauge_Update	Update__9JumpGaugeFP11clCarObject
 LandingGrid_Update	Update__11LandingGridFv
 clCSOrgKartModel_SetViewOffset	SetViewOffset__16clCSOrgKartModelFff
+HudManager_ShowTimeUp	ShowTimeUp__10HudManagerFv
+HudManager_ShowChallengeResult	ShowChallengeResult__10HudManagerFUcii
+HudManager_ShowFinish	ShowFinish__10HudManagerFv
+HudManager_ShowFinalLap	ShowFinalLap__10HudManagerFv
+HudManager_SetCoinCount	SetCoinCount__10HudManagerFi
+HudManager_SetBestLapTime	SetBestLapTime__10HudManagerFf
+HudManager_ResultOverlayDone	ResultOverlayDone__10HudManagerCFv
+DefeatDemo_Update	Update__10DefeatDemoFv
+BossKoopa_UpdateAnim	UpdateAnim__9BossKoopaFv
+KoopaFireball_Update	Update__13KoopaFireballFv
+RefillChoice_Update	Update__12RefillChoiceFv
+RefillChoice_MoveCursor	MoveCursor__12RefillChoiceFi
+ItemSelectChildSprite_ApplyLayout	ApplyLayout__21ItemSelectChildSpriteFi
+ItemSelectChildSprite_OnItemDecided	OnItemDecided__21ItemSelectChildSpriteFv
+ItemSelectChildSprite_OnRouletteStart	OnRouletteStart__21ItemSelectChildSpriteFv
+ItemSelectChildSprite_SetItem	SetItem__21ItemSelectChildSpriteFiUc
+ItemSelectChildSprite_Draw	Draw__21ItemSelectChildSpriteFv
+ItemSelectChildSprite_Update	Update__21ItemSelectChildSpriteFi
+ShadowAreaEntry_ComputeEdgeNormals	ComputeEdgeNormals__15ShadowAreaEntryFP13ShadowAreaSrc
+ShadowAreaMgr_BuildFromArchive	BuildFromArchive__15clShadowManagerFPv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -602,6 +622,16 @@ EffectSpeed_Dtor	__dt__14SpeedInitOwnerFv
 InputCmd_Dtor	__dt__8InputCmdFv
 PlayCamera_Init	__ct__12clPlayCameraFiiiP12KartMovementUcUcUcf
 PlayCamera_Dtor	__dt__12clPlayCameraFv
+__ct__11HUDInitViewFi	__ct__10HudManagerFP11PathManager
+HudManager_dtor	__dt__10HudManagerFv
+BossKoopa_Init	__ct__9BossKoopaFii
+CGameCoin_InitDefeatDemo	__ct__10DefeatDemoFv
+CoinParticle_Update	Update__13clCGameKPCoinFv
+CoinParticle_Draw	Draw__13clCGameKPCoinFv
+RefillChoice_ctor	__ct__12RefillChoiceFv
+LampTester_Select	Select__12clAdjustmentFi
+LampTester_Update	Update__12clAdjustmentFv
+LampTester_Draw	Draw__12clAdjustmentFv
 ```
 
 ## Kept as they are (12-23)
@@ -748,3 +778,47 @@ Offset- or number-style names left alone, and why:
   curItemId, activeId, activeFlag). Symbol __dt__20AIOwn<11CarSubOwned>Fv ->
   __dt__23AIOwn<14ItemStateBlock>Fv. AIOwn (include/game/AIOwn.h) has
   operator-> and operator* now.
+- car.cpp (12-23, lane 1): CarState50 -> ItemSecondaryLane and CarBlend4c ->
+  ItemEffectTable (one type each, owner clCarObject*; ItemEffectTable's
+  +0x4/+0x8 are `steering` (EffectSteering) and `speed` (SpeedInitOwner),
+  formerly effectState/mediaReq). Symbols __dt__19AIOwn<10CarState50>Fv ->
+  __dt__26AIOwn<17ItemSecondaryLane>Fv, __dt__19AIOwn<10CarBlend4c>Fv ->
+  __dt__24AIOwn<15ItemEffectTable>Fv. Twelve calls still cast the owner to
+  the C view CarObject (free functions that take CarObject*).
+- car.cpp (12-23, lane 1): every function in the unit takes clCarObject*
+  instead of the C view CarObject* (C linkage, so no symbol changed), except
+  CarObject_FrameUpdate, which is still compiled as C. CarObject.h stays for
+  that one function and for the other units.
+- car.cpp (12-23, lane 1), third batch of clCarObject members with C-name
+  aliases: PlaySE09 (KartItem_PlaySE_0x09), CancelEffects
+  (KartItem_CancelActiveEffect), ApplyBoost (CarObject_ApplyDriftBoost),
+  OnFallOff (KartItem_OnFallOffOrDeath), UpdateCamera
+  (KartItem_UpdateShadowBillboardAndViewport), ApplyInputAI, ApplyInput,
+  Render (KartItem_RenderPipelinedWithEffects), UpdateCoinBonus
+  (CarObject_UpdateCoinSpeedBonus), ProcessWarp (CarObject_ProcessWarpAndDash),
+  HandleObstacleHit, GetVelocity (KartItem_GetCarVelocityVec3).
+- car.cpp (12-23, lane 1), fourth batch: SetReverse (CarObject_SetReverse),
+  PlayCoinResultSE (CoinEvent_PlayResultSE), PlayCoinSE
+  (CoinEvent_PlayAlternatingSE), PlayCoinMissSE (CoinEvent_PlaySE_0x13),
+  ApplyImpact (KartItem_ApplyImpactImpulseAndRumble), Tick (KartItem_Tick),
+  PerFrameStep (KartItem_PerFrameStep), MainUpdate (CarObject_MainUpdate).
+  The hand-written extabindex entries name the members through
+  `extern "C"` declarations of their mangled names, like Collide.
+- car.cpp (12-23, lane 1): members of the kart's parts, with C-name aliases:
+  ItemSecondaryLane::Handle (CarObject_HandleItemEffect),
+  ItemEffectTable::Apply (ItemEffect_SelectAndDispatch_Wrap),
+  ::SelectAndDispatch, ::OnHit (ItemEffect_OnHit), ::TickLanes
+  (KartItem_TickActiveEffectsTwoLane), ::TickStatus
+  (KartItem_TickStatusEffectsByFlag), ItemStateBlock::TryStart
+  (ItemEffect_TryStartByCategory_Wrap).
+  Then ItemStateBlock::TryStartByCategory, ::Explosion, ::Trap and
+  ::Projectile (ItemEffect_*; their hand extabindex entries name the
+  mangled symbols through extern "C" declarations).
+  And clCarObject::UseItem (ItemUse_Gateway; ItemSelect.cpp calls the C name).
+- car.cpp (12-23, lane 1): the C view CarObjectManager is gone;
+  CarObjectManager_RunKartKartCollisionSweep is clCollPlayer::RunCollisionSweep
+  (alias keeps the C name), clCollPlayer::f10 is `frame`.
+- car.cpp (12-23, lane 1): ItemEffect_GenericHandler is
+  ItemEffectTable::GenericHandler; its speed boost branch is a plain
+  `owner->ApplyBoost(5, ...)` call (inlined by CW), which replaces the old
+  reuse of `self` as the owner pointer.

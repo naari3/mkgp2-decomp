@@ -7,7 +7,7 @@
  *
  * The callers' view decides three return types: Sprite_AdvanceAnim,
  * SpriteAnim_IsPlaying and SpriteAnim_IsPlaying2 return unsigned char,
- * and SpriteAnim_SetFlag takes the flag as an int. ResultFxScene.c (which
+ * and SpriteAnim_SetFlag takes the flag as an int. ResultFxScene.cpp (which
  * passes the sample id as a short) and clFlowGpPlease.cpp (int key and
  * value for Sprite_SetAnimParam) keep their own prototypes. */
 

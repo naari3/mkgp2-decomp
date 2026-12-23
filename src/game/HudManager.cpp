@@ -345,28 +345,28 @@ void clStartGo_Unload(void);
 void clRaceCountNum_Unload(void);
 }
 
-extern "C" void HudManager_ShowTimeUp(HudManager *self) {
-    if (!FlowSceneList_Contains(self->list.p, 0x13)) {
-        FlowSceneList *list = self->list.p;
+void HudManager::ShowTimeUp() {
+    if (!FlowSceneList_Contains(this->list.p, 0x13)) {
+        FlowSceneList *list = this->list.p;
         TaskList_Add(list, clTimeupDisp_Create(4, 0x13), 0);
     }
 }
 
-extern "C" bool HudManager_ResultOverlayDone(const HudManager *self) {
-    return !FlowSceneList_Contains(self->list.p, 0x10);
+bool HudManager::ResultOverlayDone() const {
+    return !FlowSceneList_Contains(this->list.p, 0x10);
 }
 
-extern "C" void HudManager_ShowChallengeResult(HudManager *self, unsigned char active, int unused, int mode) {
-    if (!FlowSceneList_Contains(self->list.p, 0x10)) {
-        FlowSceneList *list = self->list.p;
+void HudManager::ShowChallengeResult(unsigned char active, int unused, int mode) {
+    if (!FlowSceneList_Contains(this->list.p, 0x10)) {
+        FlowSceneList *list = this->list.p;
         TaskList_Add(list, new clCSResultChallenge(5, active, mode, 0x10), 0);
-        self->style = 2;
-        self->HideAll();
+        this->style = 2;
+        this->HideAll();
     }
 }
 
-extern "C" void HudManager_ShowFinish(HudManager *self) {
-    if (!FlowSceneList_Contains(self->list.p, 0x10)) {
+void HudManager::ShowFinish() {
+    if (!FlowSceneList_Contains(this->list.p, 0x10)) {
         if (g_gameMode != GAMEMODE_VS) {
             clStartNum_Unload();
             clStartGo_Unload();
@@ -374,15 +374,15 @@ extern "C" void HudManager_ShowFinish(HudManager *self) {
             clTimeupDisp::Unload();
         }
         if (g_gameMode == GAMEMODE_TA) {
-            FlowSceneList *list = self->list.p;
+            FlowSceneList *list = this->list.p;
             TaskList_Add(list, new clCSResultTA(5, 0x10), 0);
-            self->style = 1;
+            this->style = 1;
         } else {
-            FlowSceneList *list = self->list.p;
+            FlowSceneList *list = this->list.p;
             TaskList_Add(list, new clCSResultGP(5, 0x10), 0);
-            self->style = 0;
+            this->style = 0;
         }
-        self->HideAll();
+        this->HideAll();
     }
 }
 
@@ -391,9 +391,8 @@ extern "C" void HudManager_ShowFinish(HudManager *self) {
  * left (the callers set g_finalLapBannerShown themselves). */
 
 extern "C" {
-
-void HudManager_ShowFinalLap(HudManager *self) {
-    FlowSceneList_Contains(self->list.p, 0xF);
+void HudManager::ShowFinalLap() {
+    FlowSceneList_Contains(this->list.p, 0xF);
 }
 }
 
@@ -407,9 +406,9 @@ extern "C" {
 void SetValue__10clCoinDispFi(void *disp, int value);
 }
 
-extern "C" void HudManager_SetCoinCount(HudManager *self, int value) {
-    if (self->parts[8]) {
-        SetValue__10clCoinDispFi(AsCoinDisp(self->parts[8]), value);
+void HudManager::SetCoinCount(int value) {
+    if (this->parts[8]) {
+        SetValue__10clCoinDispFi(AsCoinDisp(this->parts[8]), value);
     }
 }
 
@@ -459,8 +458,8 @@ void HudManager::SetLapScale(float v) {
 
 /* ---- was src/game/HudManager_SetBestLapTime.c ---- */
 
-extern "C" void HudManager_SetBestLapTime(HudManager *self, float time) {
-    self->bestLapTime = time;
+void HudManager::SetBestLapTime(float time) {
+    this->bestLapTime = time;
 }
 
 /* ---- was src/game/HUD_SetTotalLaps.c ---- */
