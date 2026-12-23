@@ -33,12 +33,10 @@ void AmCoin_GetConfig(CoinConfig *out);
 void PlayStats_IncCoinInserted(void);
 void PlayStats_IncServiceCredit(void);
 void PlayStats_PublishCoinCreditShadow(void);
-void PlayStats_IncPlayCount(void);
+#include "game/PlayStats.h"
 void PlayStats_IncCardBuy(void);
 void PlayStats_IncCardOut(void);
 void PlayStats_IncRenewOrSlot4(void);
-void PlayStats_IncCardRewrite(void);
-void PlayStats_BeginPlaySession(void);
 int CreditMgr_GetCreditCount(int slot);
 
 double fmod(double x, double y);
