@@ -803,24 +803,11 @@ typedef struct CarObjectManager {
     int frame;              /* 0x10: sweep cadence counter, signed cmp vs g_carObjectCount */
 } CarObjectManager;
 
-typedef struct SweepCarObj SweepCarObj;
-
-typedef struct SweepCarObjVt {
-    char pad_0x0[0x3c];
-    void (*onKartCollide)(SweepCarObj *self, void *other);  /* 0x3c */
-} SweepCarObjVt;
-
-struct SweepCarObj {
-    SweepCarObjVt *vt;      /* 0x0 */
-    char pad_0x4[0x24];
-    KartMovement *movement; /* 0x28 */
-    void *coll2c;           /* 0x2c: collision payload passed to the vcall */
-};
 
 struct StlListNode {
     StlListNode *prev;      /* 0x0 */
     StlListNode *next;      /* 0x4 */
-    SweepCarObj *obj;       /* 0x8 */
+    struct clCarObject *obj; /* 0x8 */
 };
 
 /* collision sweep scratch object inited by __ct__15CollisionObjectFii / destroyed by __dt__15CollisionObjectFv */
@@ -833,7 +820,7 @@ typedef struct CollProbe {
  * (consumed by the parked RemoveByValueField C, HANDOFF appendix A) */
 typedef struct StlListValRef {
     char pad_0x0[0x4];
-    SweepCarObj *val;       /* 0x4 */
+    struct clCarObject *val; /* 0x4 */
 } StlListValRef;
 
 /* vector<bool>::reference-style proxy temp; the original keeps the dead ctor
@@ -5267,13 +5254,6 @@ void CarObject_GetWallPoint(Vec3 *out, KartMovement *car) { /* 0x80051DD0 size:0
  * is coalesced with it, and &bs is written at each use instead of a pointer local. */
 C_REGION_END
 #pragma cplusplus on
-struct SweepKartBase {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38();
-    virtual void OnKartCollide(void *other);
-};
 void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
     CollProbe objA;
     CollProbe objB;
@@ -5331,7 +5311,7 @@ void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
         if (!((unsigned char (*)(Bitset *, int))Bitset_TestBit)(&bs, i)) {
             j = 0;
             __ct__15CollisionObjectFii(&objA, -1, 0);
-            mt = na->obj->movement->orientation[0];
+            mt = na->obj->movement.p->orientation[0];
             Mtx4x4_TransposeTo4x3(mt, mtxA);
             HSD_MtxGetRotation(mtxA, scrA);
             halfA = sSweepHalfExtentA;
@@ -5349,7 +5329,7 @@ void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
                     ref3.b = &bs;
                     if (!Bitset_TestBit(&bs, j)) {
                         __ct__15CollisionObjectFii(&objB, -1, 0);
-                        mt = nb->obj->movement->orientation[0];
+                        mt = nb->obj->movement.p->orientation[0];
                         Mtx4x4_TransposeTo4x3(mt, mtxB);
                         HSD_MtxGetRotation(mtxB, scrB);
                         halfB = sSweepHalfExtentB;
@@ -5363,8 +5343,8 @@ void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
                         CollisionObject_SetBox(&objB, &centerB, &halfB, lbl_806D2704, lbl_806D27B0, lbl_806D2714);
                         if (g_objCollChecker) {
                             if (CollisionTest_CalcPenetration(g_objCollChecker, &objA, &objB) > lbl_806D26EC) {
-                                ((SweepKartBase *)na->obj)->OnKartCollide(nb->obj->coll2c);
-                                ((SweepKartBase *)nb->obj)->OnKartCollide(na->obj->coll2c);
+                                na->obj->Collide(nb->obj->driver.p);
+                                nb->obj->Collide(na->obj->driver.p);
                                 *(volatile int *)&ref4.i = i;
                                 ref4.b = &bs;
                                 ((void (*)(Bitset *, int, unsigned char))Bitset_SetBit)(&bs, i, 1);

@@ -6162,8 +6162,13 @@ copies with guessed names. Method that kept every step byte-identical:
   members, and PlayerCar/RIPlayerCar/BLPlayerCar derive from it so as not to
   emit a vtable in their units. Units that include clCarObject.h renumber
   their `@N` (TaMode_FrameUpdate): snapshot/apply with at_label_remap.py.
-- Still views of clCarObject in car.cpp: `KartItemObj` (the destructor
-  written in C with its own owner wrappers, for the extab), `KartItemHit`
-  and `SweepCarObj` (they call through table slots 0x34 and 0x3C, which are
-  not in clCarObject's primary table as declared; which table they read is
-  not settled).
+- clCarObject's table (__vt__11clCarObject): RTTI, 0, Respond (+0x08), the
+  destructor (+0x0C), then the clHitReaction table (+0x10..+0x2C, the
+  `this -= 12` thunks), then the overriders the class appends: +0x34
+  ApplyIncomingItem, +0x38 PlayHitSE, +0x3C Collide (KartItem_OnKartHit),
+  +0x40 CancelItem, +0x44 GrantItem. So the old views' "+0x34 applyEffect"
+  and "+0x3C onKartCollide" were ApplyIncomingItem and Collide called through
+  clCarObject; KartItem_OnKartHit and the collision sweep now do that. The
+  stack `OnHitEvent` it passes is an ItemObject-shaped event (kind at 0x08,
+  position at 0xA0). Still a view: `KartItemObj`, the destructor written in
+  C with its own owner wrappers (for the extab).
