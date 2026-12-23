@@ -681,56 +681,16 @@ void SteerMgr::ClearItem() {
 /* Waypoint behaviour                                                       */
 /* ------------------------------------------------------------------------ */
 
-struct DriveStep {
-    int waypoint;
-    int duration;
-};
-
-struct DriveMtx {
-    float m[4][4];
-
-    void Identity() {
-        m[0][0] = 0.0f; m[0][1] = 0.0f; m[0][2] = 0.0f; m[0][3] = 0.0f;
-        m[1][0] = 0.0f; m[1][1] = 0.0f; m[1][2] = 0.0f; m[1][3] = 0.0f;
-        m[2][0] = 0.0f; m[2][1] = 0.0f; m[2][2] = 0.0f; m[2][3] = 0.0f;
-        m[3][0] = 0.0f; m[3][1] = 0.0f; m[3][2] = 0.0f; m[3][3] = 0.0f;
-        m[3][3] = 1.0f;
-        m[2][2] = 1.0f;
-        m[1][1] = 1.0f;
-        m[0][0] = 1.0f;
-    }
-};
-
-class DriveBehavior {
-public:
-    DriveBehavior(void *owner, void *path);
-    ~DriveBehavior();
-
-    void *owner;
-    void *path;
-    int waypoint;
-    int remaining;
-    int direction;
-    unsigned char itemLocked;
-    unsigned char flag15;
-    float speedScale;
-    float acceleration;
-    float speedFactor;
-    float phase;
-    unsigned char flag28;
-    unsigned char pad29[7];
-    DriveMtx mtx;
-    std::deque<DriveStep> queue;
-};
+#include "game/types/DriveBehavior.h"
 
 extern "C" {
 extern const int kEnemyPostureDurations[11] = {0, 30, 60, 90, 60, 0, 30, 0, 1, 120, 0};
-void DriveBehavior_HandleWpType(DriveBehavior *self, int waypoint);
+
 }
 
-DriveBehavior::DriveBehavior(void *owner, void *path) : queue(1) {
+DriveBehavior::DriveBehavior(KartDriver *owner, TornadoEffect *tornado) : queue(1) {
     this->owner = owner;
-    this->path = path;
+    this->tornado = tornado;
     EnemyItemTable_Get();
     direction = 0;
     itemLocked = 0;
@@ -747,101 +707,101 @@ DriveBehavior::~DriveBehavior() {
     EnemyItemTable_Release();
 }
 
-extern "C" void DriveBehavior_Update(DriveBehavior *self) {
-    self->mtx.Identity();
-    DriveBehavior_HandleWpType(self, self->waypoint);
-    if (self->remaining > 0) {
-        --self->remaining;
-        if (self->remaining <= 0) {
-            self->queue.pop_front();
-            if (self->queue.size() == 0) {
-                self->remaining = 0;
-                self->waypoint = 0;
+void DriveBehavior::Update() {
+    this->mtx.Identity();
+    HandleWpType(this->waypoint);
+    if (this->remaining > 0) {
+        --this->remaining;
+        if (this->remaining <= 0) {
+            this->queue.pop_front();
+            if (this->queue.size() == 0) {
+                this->remaining = 0;
+                this->waypoint = 0;
             } else {
-                self->remaining = self->queue.front().duration;
-                self->waypoint = self->queue.front().waypoint;
-                switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), self->waypoint)) {
+                this->remaining = this->queue.front().duration;
+                this->waypoint = this->queue.front().waypoint;
+                switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), this->waypoint)) {
                 case 3:
                 case 4:
-                    self->direction = 1;
-                    self->speedScale = 0.0f;
-                    self->acceleration = g_enemyDriveType34Accel;
+                    this->direction = 1;
+                    this->speedScale = 0.0f;
+                    this->acceleration = g_enemyDriveType34Accel;
                     break;
-                case 5: self->speedScale = g_enemyDriveType5Speed; break;
-                case 6: self->speedScale = g_enemyDriveType6Speed; break;
+                case 5: this->speedScale = g_enemyDriveType5Speed; break;
+                case 6: this->speedScale = g_enemyDriveType6Speed; break;
                 case 10: break;
-                case 11: self->phase = 0.0f; break;
+                case 11: this->phase = 0.0f; break;
                 }
             }
         }
     }
 }
 
-extern "C" DriveMtx *DriveBehavior_GetMatrix(DriveBehavior *self) {
-    return &self->mtx;
+DriveMtx *DriveBehavior::GetMatrix() {
+    return &this->mtx;
 }
 
-extern "C" unsigned char PathFollower_IsItemLocked(DriveBehavior *self) {
-    return self->itemLocked;
+unsigned char DriveBehavior::IsItemLocked() {
+    return this->itemLocked;
 }
 
-extern "C" unsigned char DriveBehavior_GetWpType9Flag(DriveBehavior *self) {
-    return self->flag15;
+unsigned char DriveBehavior::GetWpType9Flag() {
+    return this->flag15;
 }
 
-extern "C" float DriveBehavior_GetSpeedScale(DriveBehavior *self) {
-    return self->speedScale;
+float DriveBehavior::GetSpeedScale() {
+    return this->speedScale;
 }
 
-extern "C" float DriveBehavior_GetAcceleration(DriveBehavior *self) {
-    return self->acceleration;
+float DriveBehavior::GetAcceleration() {
+    return this->acceleration;
 }
 
-extern "C" float DriveBehavior_GetSpeedFactor(DriveBehavior *self) {
-    return self->speedFactor;
+float DriveBehavior::GetSpeedFactor() {
+    return this->speedFactor;
 }
 
-extern "C" unsigned char DriveBehavior_ShouldSpin(DriveBehavior *self) {
-    return self->flag28;
+unsigned char DriveBehavior::ShouldSpin() {
+    return this->flag28;
 }
 
-extern "C" void DriveBehavior_QueueItemReaction(DriveBehavior *self, int wp) {
+void DriveBehavior::QueueItemReaction(int wp) {
     DriveStep q;
     DriveStep p;
 
-    if (self->waypoint != 0) {
-        self->remaining = 0;
-        self->waypoint = 0;
-        self->queue.clear();
+    if (this->waypoint != 0) {
+        this->remaining = 0;
+        this->waypoint = 0;
+        this->queue.clear();
     }
-    if (self->remaining <= 0 && self->waypoint == 0) {
+    if (this->remaining <= 0 && this->waypoint == 0) {
         switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), wp)) {
         case 3:
         case 4:
-            self->direction = 1;
-            self->speedScale = 0.0f;
-            self->acceleration = g_enemyDriveType34Accel;
+            this->direction = 1;
+            this->speedScale = 0.0f;
+            this->acceleration = g_enemyDriveType34Accel;
             break;
         case 5:
-            self->speedScale = g_enemyDriveType5Speed;
+            this->speedScale = g_enemyDriveType5Speed;
             break;
         case 6:
-            self->speedScale = g_enemyDriveType6Speed;
+            this->speedScale = g_enemyDriveType6Speed;
             break;
         case 11:
-            self->phase = 0.0f;
+            this->phase = 0.0f;
             break;
         case 10:
             break;
         }
         p.duration = EnemyItemTable_GetDuration(EnemyItemTable_Get(), wp);
         p.waypoint = wp;
-        self->queue.push_front(p);
+        this->queue.push_front(p);
         q.duration = kEnemyPostureDurations[EnemyItemTable_GetPosture(EnemyItemTable_Get(), wp)];
         q.waypoint = 0;
-        self->queue.push_front(q);
-        self->remaining = q.duration;
-        self->waypoint = q.waypoint;
+        this->queue.push_front(q);
+        this->remaining = q.duration;
+        this->waypoint = q.waypoint;
     }
 }
 
@@ -849,7 +809,7 @@ static inline float DriveWave(float phase) {
     return sin(3.1415927f * phase);
 }
 
-extern "C" void DriveBehavior_HandleWpType(DriveBehavior *self, int waypoint) {
+void DriveBehavior::HandleWpType(int waypoint) {
     float speed;
     float acceleration;
     float limit;
@@ -860,63 +820,63 @@ extern "C" void DriveBehavior_HandleWpType(DriveBehavior *self, int waypoint) {
     step = g_enemyWeaveStep;
     switch (EnemyItemTable_GetDriveType(EnemyItemTable_Get(), waypoint)) {
     case 3: {
-        float current = self->speedScale;
-        if (current > limit) self->direction = -1;
-        if (current < -limit) self->direction = 1;
-        speed = step * self->direction + self->speedScale;
+        float current = this->speedScale;
+        if (current > limit) this->direction = -1;
+        if (current < -limit) this->direction = 1;
+        speed = step * this->direction + this->speedScale;
         break;
     }
     case 4: {
-        float current = self->speedScale;
-        if (current > limit) self->direction = -1;
-        if (current < -limit) self->direction = 1;
-        speed = step * self->direction + self->speedScale;
+        float current = this->speedScale;
+        if (current > limit) this->direction = -1;
+        if (current < -limit) this->direction = 1;
+        speed = step * this->direction + this->speedScale;
         break;
     }
     case 5: speed = g_enemyDriveType5Speed; break;
     case 6: speed = g_enemyDriveType6Speed; break;
     case 7: {
-        float current = self->speedScale;
-        if (current > limit) self->direction = -1;
-        if (current < -limit) self->direction = 1;
-        speed = step * self->direction + self->speedScale;
+        float current = this->speedScale;
+        if (current > limit) this->direction = -1;
+        if (current < -limit) this->direction = 1;
+        speed = step * this->direction + this->speedScale;
         break;
     }
-    case 8: self->itemLocked = 1; break;
-    case 9: self->flag15 = 1; break;
+    case 8: this->itemLocked = 1; break;
+    case 9: this->flag15 = 1; break;
     case 10:
-        self->mtx.m[0][0] = 0.75f;
-        self->mtx.m[1][1] = 0.75f;
-        self->mtx.m[2][2] = 0.75f;
+        this->mtx.m[0][0] = 0.75f;
+        this->mtx.m[1][1] = 0.75f;
+        this->mtx.m[2][2] = 0.75f;
         break;
     case 11: {
         float wave;
         float first;
-        self->phase += 0.008333334f;
-        if (self->phase > 1.0f) self->phase -= 1.0f;
-        wave = DriveWave(self->phase);
+        this->phase += 0.008333334f;
+        if (this->phase > 1.0f) this->phase -= 1.0f;
+        wave = DriveWave(this->phase);
         first = 1.1f * wave + 0.1f;
         wave = 1.0f - wave;
         wave = 1.1f * wave + 0.1f;
-        self->mtx.m[0][0] = first;
-        self->mtx.m[1][1] = wave;
+        this->mtx.m[0][0] = first;
+        this->mtx.m[1][1] = wave;
         break;
     }
     case 12:
-        if (!self->flag28) self->flag28 = 1;
+        if (!this->flag28) this->flag28 = 1;
         break;
     default:
-        self->direction = 0;
-        self->itemLocked = 0;
-        self->flag15 = 0;
-        self->speedScale = 0.0f;
-        self->acceleration = g_enemyDriveType34Accel;
-        if (self->flag28) self->flag28 = 0;
+        this->direction = 0;
+        this->itemLocked = 0;
+        this->flag15 = 0;
+        this->speedScale = 0.0f;
+        this->acceleration = g_enemyDriveType34Accel;
+        if (this->flag28) this->flag28 = 0;
         break;
     }
-    self->speedScale = speed;
-    self->acceleration = acceleration;
-    self->speedFactor = EnemyItemTable_GetDriveParam(EnemyItemTable_Get(), waypoint);
+    this->speedScale = speed;
+    this->acceleration = acceleration;
+    this->speedFactor = EnemyItemTable_GetDriveParam(EnemyItemTable_Get(), waypoint);
 }
 
 

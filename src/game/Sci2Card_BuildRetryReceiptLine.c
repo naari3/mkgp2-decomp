@@ -1,11 +1,10 @@
+extern "C" {
 #include "game/types/text_word.h"
-#include "game/types/c_region.h"
 /* PlayerData is a C++ struct: its copies are member by member. */
-#pragma cplusplus on
+} /* extern "C" */
 #include "game/bitread/TaPassword.h"
 #include "game/types/PlayerData.h"
-#pragma cplusplus reset
-C_REGION_BEGIN
+extern "C" {
 /* 23 TUs merged by tools/merge_tus.py, .text 0x80094d80..0x80099994.
  * Each section is the preprocessed original TU with its names suffixed _pN
  * (tools/extab_user_renames.json maps the symbols back). */
@@ -36,8 +35,8 @@ static const ScoreReceiptFormat sScoreReceiptFormats[10] = {
     { " %s", 9 }
 };
 /* The two titles of g_receiptRetryTitle (still in autodata .sdata). */
-const char g_receiptRetryTitleJa[] = "使用済";
-const char g_receiptRetryTitleEn[] = "[used]";
+extern const char g_receiptRetryTitleJa[] = "使用済";
+extern const char g_receiptRetryTitleEn[] = "[used]";
 /* element type read off the values (all small integers), not from code */
 static const int sReceiptClassedItems[67] = {
     60, 60, 61, 62, 70, 75, 80, 85,
@@ -803,9 +802,8 @@ return 0;
 }
 
 /* ==== card write and print state machines (0x80096034..0x8009755C) ==== */
-C_REGION_END
 #pragma push
-#pragma cplusplus on
+} /* extern "C" */
 extern "C" {
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
@@ -1085,7 +1083,7 @@ unsigned char card_rw_state_machine(void)
 }
 }
 #pragma pop
-C_REGION_BEGIN
+extern "C" {
 
 /* ==== game/CardReadCommand.c (0x8009755c) ==== */
 extern unsigned int OSGetTick(void);
@@ -1096,12 +1094,10 @@ unsigned char option);
 /* The tick stamp class of the card code (its destructor is the shared empty
  * one at 0x8002F978): two of this unit's globals are stopwatches, so the
  * unit has a static initializer that registers them for destruction. */
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 #define STOPWATCH_DTOR_EXTERN
 #include "game/types/Stopwatch.h"
-#pragma cplusplus reset
-C_REGION_BEGIN
+extern "C" {
 extern struct Stopwatch g_cardSaveStartTick;
 unsigned char card_rw_kick_state_machine(void)
 {
@@ -1157,7 +1153,7 @@ extern unsigned char Sci2Card_IsIdleOrExhausted(void *);
 extern unsigned char Sci2Card_IsStatusOkNonTerm(void *);
 extern void card_backup();
 #pragma push
-#pragma cplusplus on
+} /* extern "C" */
 #pragma inline_max_size(10000)
 extern "C" {
 extern unsigned char g_cardInReader;
@@ -1305,6 +1301,7 @@ unsigned char card_read_state_machine(void)
 }
 }
 #pragma pop
+extern "C" {
 
 /* ==== game/CardReadCommandUnused.c (0x80098320) ==== */
 extern unsigned char Sci2Card_SendCmdOptions(void *card, unsigned char read,
@@ -1705,8 +1702,7 @@ return g_cardCmdSubStep;
 /* ==== game/CardForceBackup.c (0x80098e50) ==== */
 
 
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 
 extern "C"{
 void card_force_backup_now(void)
@@ -1718,8 +1714,7 @@ void card_force_backup_now(void)
 }
 }
 
-#pragma cplusplus reset
-C_REGION_BEGIN
+extern "C" {
 
 /* ==== game/Sci2Card_FlagReceiptTestEnable.c (0x800991d8) ==== */
 extern unsigned char g_cardReceiptTestFlag;
@@ -1923,8 +1918,7 @@ ranks[r - 1] = 1;
 }
 
 /* ==== the unit's zero-initialized globals (.bss 0x805AC550, .sbss 0x806D122C) ==== */
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 extern "C" {
 unsigned char g_abortReceiptPending;
 unsigned char g_registerReceiptPending;
@@ -1947,5 +1941,3 @@ unsigned char Sci2Card_bss_805AC5F0[0x10];
 }
 /* (exceptions stay on to the end of the file: the static initializer is
  * generated there and has an exception table entry in the original) */
-C_REGION_BEGIN
-C_REGION_END

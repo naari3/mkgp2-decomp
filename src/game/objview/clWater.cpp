@@ -114,7 +114,7 @@ struct WaterGroup {
     clNormal3D *model;
     WaterItem *items;
 
-    WaterGroup(const WaterModelParams *p) {
+    WaterGroup(WaterModelParams *p) {
         int i;
         next = 0;
         items = 0;
@@ -230,7 +230,7 @@ clWater::clWater() {
     }
     if (params == 0 || count == 0) return;
     for (i = 0; i < count; i++) {
-        WaterGroup *g = new WaterGroup(&params[i]);
+        WaterGroup *g = new WaterGroup((WaterModelParams *)&params[i]);
         if (groups) groups->Append(g);
         else groups = g;
     }

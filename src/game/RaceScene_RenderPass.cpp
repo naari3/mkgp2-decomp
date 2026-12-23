@@ -241,7 +241,6 @@ int GetCoinMilage(PlayerData *playerData);
 #include "game/ThinkBoxCreate.h"
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
 #include "game/clObjCollChecker.h"
-unsigned char LakituStart_UpdateCountdown(void *lakitu);
 #include "game/JyugemuFlag.h"
 void Jyugemu_ReverseFlag_Tick(void *flag);
 #include "game/LapBanner.h"
@@ -796,7 +795,7 @@ int clGameSingle::Update()
     KartItem_UpdateShadowBillboardAndViewport(g_carObjects[0], this->scene, 0);
     Fog_UpdateFromCourseScene3D();
     PathManager_UpdateAll(g_pathManager);
-    if (this->lakitu != 0 && !LakituStart_UpdateCountdown(this->lakitu)) {
+    if (this->lakitu != 0 && !this->lakitu->UpdateCountdown()) {
         delete this->lakitu;
         this->lakitu = 0;
     }

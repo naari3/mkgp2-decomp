@@ -11,7 +11,6 @@ extern "C" {
 #endif
 
 void PathManager_RefreshFinishPositions(void *path);
-int PathManager_RegisterCarObject(void *, float *, float *, float *, int, struct KartDriver *, int);
 void PathManager_UpdateAll(void *path);
 float *Path_LookupCheckpointOffset(void *path, int a, int b);
 void Path_ResetCursorForKart(void *, int);

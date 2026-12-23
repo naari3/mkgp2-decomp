@@ -814,7 +814,7 @@ int clCGameRB::Update()
     this->rival->Update();
     Fog_UpdateFromCourseScene3D();
     PathManager_UpdateAll(participants);
-    LakituStart_UpdateCountdown(lakitu);
+    lakitu->UpdateCountdown();
     environment->UpdateAndCullZones_Timed();
     CObj_GetEyePosition(scene, g_rivalRunCamEye);
     CObj_GetInterest(scene, g_rivalRunCamInterest);
@@ -1730,11 +1730,6 @@ clCGameRB::clCGameRB() {
     }
     SetResourceLoadingFlag(1);
 }
-extern "C" {
-
-extern int PathManager_RegisterCarObject(void *path, float *x, float *y, float *z,
-                                         void *car, void *render, int arg);
-} /* extern "C" */
 
 RIRival::RIRival(PathManager *p, int startSlot, void *course) {
     int i;
@@ -1752,8 +1747,8 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
     CarObject_SetPosition(car, &pos);
     ItemEffectBus_OrMask(((KartDriver *)CarObject_GetRenderObj(car))->itemBus, 0x0080000000000000ULL);
     pathSlot = -1;
-    pathSlot = PathManager_RegisterCarObject(
-        path, &pos.x, &pos.y, &pos.z, car, CarObject_GetRenderObj(car), -1);
+    pathSlot = path->RegisterCarObject(
+        &pos.x, &pos.y, &pos.z, car, CarObject_GetRenderObj(car), -1);
     raceSlot = 0;
     follower = new RRPathFollower(&pos);
     laneCooldown = 0;

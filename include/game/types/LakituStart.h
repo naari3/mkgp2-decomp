@@ -18,6 +18,7 @@ struct LakituStart {
     int holdFrames;         /* 0x54 */
     LakituStart(const char *file, int start, float x, float y, float z);
     ~LakituStart();
+    unsigned char UpdateCountdown();
 };
 
 #endif /* GAME_TYPES_LAKITUSTART_H */

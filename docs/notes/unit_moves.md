@@ -83,6 +83,8 @@ include/game/auto_ONKARTHIT_block.h	include/game/car.h
 
 ## Edits to files that have a mkgp2-pc patch (not moves)
 
+- Sci2Card_BuildRetryReceiptLine.c and clGame.c (12-23, lane 3, for lane 2's PlayerData members): compiled with `-lang=c++` now (names kept: their static initializers are __sinit_*_c). clGame.c's source is unchanged; Sci2Card got an extern "C" block and `extern const` titles.
+- KartMovement members (12-23, lane 3): car.cpp calls movement->CalcMaxSpeed/CalcCurrentSpeed/CalcSpeedWithCoinBonus/GetWheelDrop/SetPosition/SetTravelProgress/TryJump/SyncPrevMatrices; its eight `extern ... KartMovement_*(void *...)` prototypes went.
 - KartMovement.cpp and clFlow.cpp (12-23, lane 3): `#pragma cplusplus off` / `reset` became `extern "C" {` / `}`; KartMovement.cpp also lost seven duplicate `extern const float lbl_806D96D0/D4/DC` and `g_suspParams` declarations inside those blocks (clang: different language linkage). The two port patches may need their context refreshed.
 - RaceVoice.c -> RaceVoice.cpp (12-23, lane 3): the three `return;` in RaceVoice_OnItemUse now carry the port patch's `#ifdef __MWERKS__` / `return (int)(g_bgmStateTime >> 32)` form in the decomp source, so RaceVoice.c.patch can be dropped; ClStream.c.patch must move to ClStream.cpp.
 - WeatherSystem members (12-23, lane 3): the frame call is `g_weatherSystem->Update()` (or `((WeatherSystem *)g_weatherSystem)->Update()` where the file sees another type) in CoinChallenge.cpp, RivalRun.cpp, TaMode_FrameUpdate.cpp, clCSScenePlayDemo.cpp and clGameBattle.cpp, and RivalRun/BiribiriLand `delete` it; their local WeatherSystem_Dtor / _Update prototypes went.

@@ -5,7 +5,7 @@
  * .sdata2 pool (0.017453292f from Scene3D is read again by the clCamera
  * constructor, and clCamera's literals follow Scene3D's at 0x806D22F4 with no
  * 8-byte break) and one .rodata block (Scene3D's two debug strings sit among
- * clCamera's). Scene3D matches under clCamera's GC/1.3.2 and flags. Joined
+ * clCamera's). Both halves build with the game's GC/2.6 and one set of flags. Joined
  * 12-22 from Scene3D.c and clCamera.c. The class itself is C++ (vtable at 0);
  * the C first half names it as struct clCamera. */
 #pragma cplusplus on
@@ -185,18 +185,16 @@ static inline float LinePath_sqrtf(float x) {
     return x;
 }
 
-int CObj_LinePath_Step(struct clCamera *self, const float *matrix,
+int CObj_LinePath_Step(struct clCamera *self, float *matrix,
                       float height, float y, float z) {
-    volatile LinePoint vector;
-    /* Preserve ordered component reads while assembling camera vectors. */
-    const volatile float *translation = matrix;
+    LinePoint vector;
     const char *formats = (const char *)&CObj_GlobalProjPushFrame_rodata_802E96B8;
     float x = 0.0f;
     if (self->archive == 0) return 0;
-    vector.x = translation[3];
-    vector.y = translation[7] + height;
-    vector.z = translation[11];
-    CObj_ApplyViewport(self, (const LinePoint *)&vector);
+    vector.x = matrix[3];
+    vector.y = matrix[7] + height;
+    vector.z = matrix[11];
+    CObj_ApplyViewport(self, &vector);
 
     if (self->mode == 1) {
         float a;
@@ -229,11 +227,11 @@ int CObj_LinePath_Step(struct clCamera *self, const float *matrix,
         float tx = (float)(double)x;
         float ty = (float)(double)y;
         float tz = (float)(double)z;
-        vector.x = tx + translation[3];
-        vector.y = ty + translation[7];
-        vector.z = tz + translation[11];
-    } else C_MTXMultVec(matrix, (const LinePoint *)&vector, (LinePoint *)&vector);
-    CObj_LoadIntoGX(self, (const LinePoint *)&vector);
+        vector.x = tx + matrix[3];
+        vector.y = ty + matrix[7];
+        vector.z = tz + matrix[11];
+    } else C_MTXMultVec(matrix, &vector, &vector);
+    CObj_LoadIntoGX(self, &vector);
 
     if (self->recording == 1 && self->pointCount > 10) {
         float dz = matrix[11] - self->points[1][2];

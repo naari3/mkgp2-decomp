@@ -28,6 +28,7 @@ extern int g_roundIndex, g_cupId;
 /* ---- the object's parts -------------------------------------------------- */
 
 #include "game/types/EnemyKartParts.h"
+#include "game/types/DriveBehavior.h"
 #include "game/AIOwn.h"
 
 
@@ -36,6 +37,7 @@ extern int g_roundIndex, g_cupId;
 #include "game/types/clHitReaction.h"
 #include "game/types/ItemObject.h"
 
+struct PathManager;
 class clEnemyThink : public clItemBoxResponder, clHitReaction {
 public:
     clEnemyThink(int chara, int id, int character, int arg);
@@ -53,11 +55,11 @@ public:
     AIOwn<clEnemyRunInterface> run;                     /* 0x20 */
     AIOwn<clEnemyItemInterface> item;     /* 0x24 */
     AIOwn<SteerMgr> steering;           /* 0x28 */
-    AIOwn<AIAux> aux;                     /* 0x2C */
+    AIOwn<DriveBehavior> aux;             /* 0x2C */
     AIPosition position;                  /* 0x30 */
     AIPosition previous;                  /* 0x3C */
     float matrix[12];                     /* 0x48 */
-    void *path;                           /* 0x78 */
+    PathManager *path;                    /* 0x78 */
     int pathId, kartId, characterId, arg7;
     float maxSpeed, minSpeed;             /* 0x8C: target speeds (straight, sharpest corner) */
     unsigned char flag94;                 /* 0x94: set when an item box hits */
@@ -76,7 +78,6 @@ public:
 /* ==== declarations ==================================================== */
 
 
-extern "C" unsigned char PathFollower_IsItemLocked(void *follower);
 extern "C" {
 #include "game/EnemyItemTable.h"
 extern int EnemyItemTable_GetEffectKind(void *, int);
@@ -131,7 +132,6 @@ extern "C" {
 unsigned char ItemObject_GetWorkByte(void *, int);
 int EnemyItemTable_GetCooldown(void *, int);
 int EnemyItemTable_GetReaction(void *, int);
-void DriveBehavior_QueueItemReaction(void *, int);
 void KartItemAudio_PlaySEByItemId(void *, int);
 }
 struct ItemVariants { int items[3]; };
@@ -195,15 +195,12 @@ struct KCMatrix {
 };
 extern "C" {
 extern void *g_shadowAreaMgr;
-unsigned char DriveBehavior_GetWpType9Flag(void *),DriveBehavior_ShouldSpin(void *);
-float DriveBehavior_GetSpeedFactor(void *),DriveBehavior_GetSpeedScale(void *),DriveBehavior_GetAcceleration(void *);
 void *WarpDashMgr_GetInstance(int);
 int WarpZone_FindContaining(void *,float,float,float);
 void WarpZone_CalcExitPosition(void *, int, float *, float *, float *, float *, float, float, float);
 void PhysicsState_RenewLine(void *);
 void RenderObj_ToggleLapSegment(void *,int),KartPhysics_UpdateSmoothing(clEnemyRunInterface *);
-void DriveBehavior_Update(void *);
-KCMatrix *DriveBehavior_GetMatrix(void *),*PhysicsState_GetOrientMatrixPtr(void *);
+KCMatrix *PhysicsState_GetOrientMatrixPtr(void *);
 AIPosition *PhysicsState_GetPositionPtr(void *);
 void *KartDriver_GetJObjRootIfReady(void *);
 void PSMTXMultVec(const void *,const void *,void *),PSVECAdd(const void *,const void *,void *),PSVECScale(const void *,void *,float);
@@ -218,8 +215,9 @@ unsigned char EnemyParam_IsDebugTextOn(void *);
 #include "game/Profiler.h"
 }
 extern "C" {
-extern void *g_pathSystem;
+extern PathManager *g_pathSystem;
 #include "game/PathManager.h"
+#include "game/types/PathManager.h"
 void GetStartPosition(int, float *, float *, float *);
 #include "game/Debug.h"
 void KartItem_SetParticipantIndex(KartDriver *, int);
@@ -259,7 +257,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int arg)
     run.reset(0);
     item.reset(0);
     steering.reset(new SteerMgr(driver.p, tornado.p));
-    aux.reset(new AIAux(driver.p, tornado.p));
+    aux.reset(new DriveBehavior(driver.p, tornado.p));
     path = g_pathSystem;
     pathId = -1;
     kartId = id;
@@ -287,7 +285,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int arg)
     Mtx4x4_TransposeTo4x3(m, matrix);
     driver.p->hitReaction = this;
     if (path) {
-        pathId = PathManager_RegisterCarObject(path, &position.x, &position.y, &position.z, 0, driver.p, -1);
+        pathId = path->RegisterCarObject(&position.x, &position.y, &position.z, 0, driver.p, -1);
         if (pathId == -1) DebugPrintf("clEnemyThink : entry error.\n");
     }
     KartItem_SetParticipantIndex(driver.p, pathId);
@@ -368,18 +366,18 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     else self->run.p->SetAccel(1);
     if (self->steering.p->IsDone()) self->run.p->SetBrake(0);
     else self->run.p->SetBrake(1);
-    void *aux=self->aux.p;
+    DriveBehavior *aux=self->aux.p;
     float steeringScale=self->steering.p->GetScale();
-    float auxScale=DriveBehavior_GetSpeedFactor(aux);
+    float auxScale=aux->GetSpeedFactor();
     float scale=auxScale*steeringScale;
     if(scale<1.0f) self->run.p->SetSpeedImmediate(self->minSpeed*scale,self->maxSpeed*scale);
     else self->run.p->AccelInterpolate(self->minSpeed*scale,self->maxSpeed*scale);
     clEnemyRunInterface *physics=self->run.p;
-    physics->SetYawBias(DriveBehavior_GetSpeedScale(self->aux.p));
+    physics->SetYawBias(self->aux.p->GetSpeedScale());
     physics=self->run.p;
-    physics->SetTurnStep(DriveBehavior_GetAcceleration(self->aux.p));
+    physics->SetTurnStep(self->aux.p->GetAcceleration());
     unsigned char grounded=0;
-    if(self->steering.p->GetState()==0 && !DriveBehavior_GetWpType9Flag(self->aux.p)) grounded=1;
+    if(self->steering.p->GetState()==0 && !self->aux.p->GetWpType9Flag()) grounded=1;
     self->run.p->SetGrounded(grounded);
     self->run.p->SetWarped(0);
     void *warp=WarpDashMgr_GetInstance(0);
@@ -400,8 +398,8 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     SteerMgr *steering=self->steering.p;
     steering->SetHold(self->run.p->IsColliding());
     self->steering.p->Update();
-    DriveBehavior_Update(self->aux.p);
-    if(DriveBehavior_ShouldSpin(self->aux.p)) self->run.p->StartSpin();
+    self->aux.p->Update();
+    if(self->aux.p->ShouldSpin()) self->run.p->StartSpin();
     void *bus=self->driver.p->itemBus;
     ItemEffectBus_SnapshotAndFullReset(bus);
     self->Collide((KartDriver *)self->run.p->GetCollisionKartIdx());
@@ -413,7 +411,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
         mat.multiply<const float *&>(*rhs, row);
     }
     {
-        KCMatrix *rhs = DriveBehavior_GetMatrix(self->aux.p);
+        KCMatrix *rhs = (KCMatrix *)self->aux.p->GetMatrix();
 #ifdef __MWERKS__
         /* fakematch: OR has the scheduling rank of ADDI and encodes as MR here.
          * Natural: copy the retained first row after the matrix getter. */
@@ -596,7 +594,7 @@ void AI_SetItemRestore(clEnemyThink *self, int enable) {
 
 void AI_UseItem(clEnemyThink *self, void *item) {
     if (self->item.p != 0) {
-        if (!PathFollower_IsItemLocked(self->aux.p)) {
+        if (!self->aux.p->IsItemLocked()) {
             self->item.p->SetTarget((unsigned int)item);
         }
     }
@@ -674,7 +672,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
         break;
     }
     self->steering.p->ApplyItemHit(item, (char *)itemObj);
-    DriveBehavior_QueueItemReaction(self->aux.p, item);
+    self->aux.p->QueueItemReaction(item);
     KartItemAudio_PlaySEByItemId(self->audio.p, item);
     return 1;
 }
@@ -963,7 +961,7 @@ int clEnemyThink::Respond(float *a, float *b, float *c) {
     if (item.p == 0) {
         return 0;
     }
-    if (PathFollower_IsItemLocked(aux.p)) {
+    if (aux.p->IsItemLocked()) {
         return 0;
     }
     current = category;

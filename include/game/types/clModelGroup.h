@@ -12,7 +12,7 @@ struct clModelGroup {
     clModelGroup *next;
     clNormal3D *obj;
     clModel *models;
-    clModelGroup(const ModelEntry *entry);
+    clModelGroup(ModelEntry *entry);
 #ifdef CLMODELGROUP_DTOR
     ~clModelGroup();
 #endif

@@ -1735,7 +1735,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     }
 
     Fog_UpdateFromCourseScene3D();
-    LakituStart_UpdateCountdown(lakitu);
+    lakitu->UpdateCountdown();
     env->UpdateAndCullZones_Timed();
     particles->Update();
     debris->Update();

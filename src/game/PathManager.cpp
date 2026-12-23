@@ -561,24 +561,23 @@ void Path_ResetCursorForKart(PathManager *self, int kart)
     }
 }
 
-/* PathManager_RegisterCarObject @ 0x8003CF44: claim a path participant slot
+/* PathManager::RegisterCarObject @ 0x8003CF44: claim a path participant slot
  * (first free one when slot == -1) for a car and reset its progress.
  * The free-slot search is a plain loop; mwcc fully unrolls it. */
 
 void KartItem_SetParticipantIndex(void *kart, int slot);
 
-int PathManager_RegisterCarObject(PathManager *self, float *px, float *py, float *pz, void *obj,
-                                  void *kart, int slot)
+int PathManager::RegisterCarObject(float *px, float *py, float *pz, void *obj, void *kart, int slot)
 {
     PathEntry *e;
 
-    if (PathManager_HasPathLoaded(self) == 0) {
+    if (PathManager_HasPathLoaded(this) == 0) {
         return -1;
     }
     if (slot == -1) {
         int i;
         for (i = 0; i < 8; i++) {
-            if (self->entries[i].node < 0) {
+            if (this->entries[i].node < 0) {
                 slot = i;
                 break;
             }
@@ -587,9 +586,9 @@ int PathManager_RegisterCarObject(PathManager *self, float *px, float *py, float
     if (slot == -1) {
         return -1;
     }
-    e = &self->entries[slot];
-    self->bonusLap = 0;
-    e->node = Waypoint_FindBestAhead(self, 0, 0, 3, *px, *py, *pz, &e->distance);
+    e = &this->entries[slot];
+    this->bonusLap = 0;
+    e->node = Waypoint_FindBestAhead(this, 0, 0, 3, *px, *py, *pz, &e->distance);
     e->unused08 = 0;
     e->px = px;
     e->py = py;
@@ -603,7 +602,7 @@ int PathManager_RegisterCarObject(PathManager *self, float *px, float *py, float
     e->unused44 = 0;
     e->crossedEnd = 1;
     e->progress = 0;
-    e->maxProgress = Path_GetTotalCount(self);
+    e->maxProgress = Path_GetTotalCount(this);
     e->lap = -1;
     e->rank = -1;
     e->unused5C = -1;

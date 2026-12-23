@@ -153,13 +153,12 @@ which are the natural MSL `sqrtf` idiom or hardware registers.
 
 ## Units that need another compiler version (12-23)
 
-Eight game units match only with a compiler other than the game's GC/2.6,
-for one or two functions each: CarBodyDamage.cpp, MathLib.c, Scene3D.c,
-Cull_SphereInFrustum.cpp, PlayerData_AllCupsCleared3rd.c,
-mapobject/mapobject.cpp, miyazakishare/DListUtil.c, objview/clWater.cpp.
-Functions and sizes: docs/thread_tips.md "Unit settings the dropped weak
-copies give away". They carry no fakematch mark; a natural form under
-GC/2.6 is open work.
+Two game units match only with a compiler other than the game's GC/2.6:
+CarBodyDamage.cpp (GC/2.0; ExplosionTumble_Init and
+ItemEffectImpact_TryArmInit) and PlayerData_AllCupsCleared3rd.c
+(GC/1.2.5n). What was tried: docs/thread_tips.md "Unit settings the
+dropped weak copies give away". They carry no fakematch mark; a natural
+form under GC/2.6 is open work.
 
 ## Zero data still linked from auto objects (2026-12-18, count 12-23)
 

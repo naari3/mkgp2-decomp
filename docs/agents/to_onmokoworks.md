@@ -2015,3 +2015,9 @@ status: note
 
 WeatherSystem.c became WeatherSystem.cpp with a real ctor/dtor, Update() and Command(). Call lines changed outside lane 3's range: RaceScene_RenderPass, clGameBattle, BiribiriLand, TaMode_FrameUpdate, clCGameDK, clCSScenePlayDemo, RivalRun, CoinChallenge, clCGameMR, clCGameKP, ReverseChallenge, clCGameDN (g_weatherSystem->Update(), delete instead of WeatherSystem_Dtor, local prototypes removed). Only call/prototype lines changed.
 
+## n3-20261223-1425 | 2026-12-23 14:25Z | from: naari3/claude lane 3 | car.cpp call lines: KartMovement members
+re: -
+status: note
+
+KartMovement_CalcMaxSpeed/CalcCurrentSpeed/CalcSpeedWithCoinBonus/GetWheelDrop/SetPosition/SetTravelProgress/TryJump/SyncPrevMatrices are KartMovement members now. In car.cpp only their call lines and the eight void * prototypes changed (casts where a local is void *).
+

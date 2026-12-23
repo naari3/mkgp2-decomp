@@ -6049,27 +6049,43 @@ the same unit). Each same-unit hit was tried as a call to the real function.
     copies of `__vector_pod::init` / the list erase differed from the
     linked ones (1.3.2 reloads `*value` in the fill loop, 2.6 hoists it).
     All four match with the game's compiler GC/2.6; the override is gone.
-- Eight game units still carry their own compiler version, and each needs
-  it for one or two functions (tried with GC/2.6 on 12-23; everything else
-  in them matches). These are unmarked settings fakematches, the game was
-  built with one compiler:
-  - CarBodyDamage.cpp (GC/2.0): ExplosionTumble_Init, same size, 151 words
-    differ; ItemEffectImpact_TryArmInit 1628 bytes for 1644.
-  - MathLib.c (GC/2.0): Matrix4_Multiply 644 bytes for 324 (2.6 does not
-    unroll it the same way).
-  - Scene3D.c (GC/1.3.2): CObj_LinePath_Step 1144 for 1152.
-  - Cull_SphereInFrustum.cpp (GC/1.3): Cull_SphereVisibleEx 704 for 728,
-    Occluder::Init 656 for 660.
-  - PlayerData_AllCupsCleared3rd.c (GC/1.2.5n): its one function, 200 for
-    224.
-  - mapobject/mapobject.cpp (GC/1.3.2): clModelGroup constructor, same
-    size, 16 words differ.
-  - miyazakishare/DListUtil.c (GC/1.3.2): Curve_QuadBezier, same size, 27
-    words differ.
-  - objview/clWater.cpp (GC/1.3.2): WaterGroup constructor, same size, 88
-    words differ.
-  To retry one: drop `mw_version=...` from its configure.py line,
-  reconfigure, compare the unit function by function.
+- Eight game units still carried their own compiler version on 12-23.
+  Six of them were on the wrong compiler only because of `const`: GC/2.6
+  gives data reached through a pointer to const its own alias set, so it
+  hoists `entry->defs` out of a loop, defers the stores to `out` behind
+  the loads from the const inputs, and so on; the older compilers do not,
+  which is how those functions had been matched. Without the `const` the
+  GC/2.6 code is the target's:
+  - miyazakishare/DListUtil.c: Curve_QuadBezier's three inputs.
+  - MathLib.c: every `const Matrix4` parameter (Matrix4_Multiply and the
+    PreMultiply functions; MathLib.h never had the const).
+  - Cull_SphereInFrustum.cpp: the `const Vec3f *` / `const Occluder *`
+    parameters; symbol `Init__8OccluderFP4Vec3P4Vec3P4Vec3P4Vec3`.
+  - mapobject/mapobject.cpp: `clModelGroup(ModelEntry *)`; the tables are
+    const (.rodata), the creation loop walks them with a plain
+    `ModelEntry *p = (ModelEntry *)e;`. Symbol
+    `__ct__12clModelGroupFP10ModelEntry`.
+  - objview/clWater.cpp: `WaterGroup(WaterModelParams *)`, cast at the
+    one call (same author, same table pattern as mapobject).
+  - Scene3D.c: CObj_LinePath_Step's matrix; the `const volatile float
+    *translation` alias and the `volatile` on its vector were devices for
+    the same thing and are gone. (`volatile float y` in the local sqrtf is
+    MSL's own; the `(float)(double)` casts are still needed.)
+  When a function reloads a field every time round a loop, or stores
+  between loads, under a `const T *` parameter: drop the const before
+  anything else.
+- Two units still need another compiler (unmarked settings fakematches):
+  - CarBodyDamage.cpp (GC/2.0): its six `__restrict` are the same kind of
+    device. Without them and under GC/2.6 ItemEffect_BossGrab matches;
+    ExplosionTumble_Init (1768 bytes for 1736) and
+    ItemEffectImpact_TryArmInit (1676 for 1644) do not: the target copies
+    the pose matrix twice with the loads running one ahead of the stores
+    and reuses the loaded values for the second copy, which the per-element
+    loops here do not give.
+  - PlayerData_AllCupsCleared3rd.c (GC/1.2.5n): the target's unrolled loop
+    steps the pointer (`lbz 443(r3); addi r3,r3,1` eight times), GC/2.6
+    folds the offsets (200 bytes for 224). Tried: `*r++`, `r++` in the
+    for header (204 bytes both), the CupRank inline (132).
 - Not a finding: local functions that a built object has and the target
   object lacks (198 in game units). The target objects are cut from the
   linked DOL, where the linker had already removed every unreferenced
@@ -7641,7 +7657,6 @@ a block that ends where its range ends.
 - Sci2Card_Tick: its only caller is BootDispatcher, and game/types/Sci2Card.h
   does not compile there (Sci2Port.h needs AmUart_* declarations);
   Sci2Card_Singleton_Get is `void *` in about ten units, two of them C.
-- ItemSelect_*, ItemStateGuard_*: car.cpp (lane 1) calls them through views.
 - clItemBoxManager Draw/Update/RegisterResponder/UnregisterResponder: the
   class holds two std::list members, so moving it to clItemBoxManager.h
   would make every caller (about 18 units, none built with cflags_msl_cpp)
@@ -7664,6 +7679,21 @@ a block that ends where its range ends.
 - KartDriver_GetJObjRootIfReady: the enemy AI calls it on `void *` drivers.
 - clCSSceneAttract: `delete drivers[i]` is 4 bytes shorter than the
   KartDriver_Dtor call, so the calls stay.
+- CollisionObject_SetBox/SetPosAndBounds: the callers pass three different
+  vector types (Vec3 in car.cpp, PhysicsPlainVec in clEnemyRunInterface,
+  Vec in clEnemyThink) where the definition takes const Vec *.
+- ChallengeGoalCamera_Update: it takes float (*)[4], and its eight callers
+  pass KartDriver_GetKartRootMtx, which units declare as float *, const
+  float * or float (*)[4]. Typing that function once comes first.
+- RaceDigitList_Insert: returns the iterator by hidden pointer; clRecDisp
+  and RaceDigitGapPrivate.h call it with their own DigitList/LapNode views.
+- ResourceSlot_Load/Clear: in a C region of SpriteHandle.cpp.
+- PtrHolder_Destroy: a deleting destructor written out by hand (flag
+  argument, returns this).
+- ItemStateGuard_IsActive/PruneIfDeadAndReport: ItemStateGuard is really
+  C7ItemOwners (active action at 0x18, CarBodyDamage.cpp has the full class);
+  the functions are its members once C7ItemOwners has a header that car.cpp,
+  CarBodyDamage.cpp and ItemStateGuard.cpp share.
 
 ## C units built with -Cpp_exceptions on, moved to .cpp (lane 3, 12-23)
 
@@ -7671,5 +7701,6 @@ a block that ends where its range ends.
 - What C allowed and C++ does not: `void *` from OSAllocFromHeap assigned to a typed pointer (cast it); a char array exactly filled by a string literal (`char a[32] = "..32 chars.."`, write it as a char list); file-scope `const` data is internal in C++ (`extern const` keeps it global); zero data is emitted in definition order in C++ and in reverse in C (swap the definitions).
 - ClSound stays C: as C++ eight functions with an early `return 1;` before an inline slot search (ClSound_Stop, _FadeOut, ...) set up the stack frame before the test instead of after it.
 - `#pragma cplusplus off` regions in .cpp units: KartMovement.cpp (8) and clFlow.cpp (6) compile to the same bytes as C++ inside `extern "C" { }`. clRBBubble.cpp's one region does not (clRBBubble::Update changes), so it stays.
+- A unit whose static initializer is `__sinit_<name>_c` in the target was a .c file compiled as C++: keep the .c name and add `-lang=c++` (Sci2Card_BuildRetryReceiptLine.c, clGame.c, like clFlowKart_Init.c); a .cpp rename gives `__sinit_<name>_cpp`.
 - Stay C: Item_MameBlock and DListUtil.
 - Turning `X_Foo(T *self)` into `T::Foo()` by deleting `self->`: watch for locals that shadow a member (SharedRef::Update has `float t = Clamp(self->t / 10.0f)` blocks; those reads must stay `this->t`). They pass a `Vec` by value (or copy one), and C++ copies the trivially copyable struct with `lwz`/`stw` where the original has `lfs`/`stfs` (Item_Tick_MameBlock's FindNearestDriverWithinConeAndRadius call).

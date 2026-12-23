@@ -203,7 +203,6 @@ void KartItem_SetPlayerName(void*, unsigned short*);
 void KartItem_SetRankIcon(void*, int);
 void SetPlayerCarObject(CarObject*);
 void* CourseData_GetDefaultPathKey_Safe();
-int PathManager_RegisterCarObject(PathManager*, float*, float*, float*, CarObject*, void*, int);
 void LakituStart_SetCountdownHoldFrames(LakituStart*, int);
 KartModelFiles *GetKartModelNameEntry(int, int);
 void Scene3D_GetCameraPos(clCamera*, float*, float*);
@@ -326,7 +325,7 @@ void VSMode_Init(void* self_)
                     matrix + 12, matrix + 13, matrix + 14);
                 g_carPathIds[i] = 0;
             } else {
-                g_carPathIds[i] = PathManager_RegisterCarObject(g_vsPathManager,
+                g_carPathIds[i] = g_vsPathManager->RegisterCarObject(
                     matrix + 12, matrix + 13, matrix + 14, g_carObjects[i],
                     CarObject_GetRenderObj(g_carObjects[i]), -1);
             }
@@ -699,7 +698,6 @@ unsigned char JObj_IsForwardDotBelowThreshold(void *render, VsVec *a, VsVec *b);
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
 int GetDisplayBufferIndex(void);
 void PathManager_UpdateAll(void *path);
-unsigned char LakituStart_UpdateCountdown(void *lakitu);
 void __dt__11LakituStartFv(void *lakitu, int flag);
 #include "game/JyugemuFlag.h"
 void Jyugemu_ReverseFlag_Tick(void *flag);
@@ -1119,7 +1117,7 @@ int clGameBattle::Update()
     }
     Fog_UpdateFromCourseScene3D();
     PathManager_UpdateAll(g_vsPathManager);
-    if (lakitu != 0 && !LakituStart_UpdateCountdown(lakitu)) {
+    if (lakitu != 0 && !lakitu->UpdateCountdown()) {
         /* the destructor is called directly with the delete flag: a
          * delete-expression would test lakitu for null a second time */
         __dt__11LakituStartFv(lakitu, 1);
