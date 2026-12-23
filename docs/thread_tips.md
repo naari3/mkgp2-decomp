@@ -5419,6 +5419,51 @@ opposite `-inline auto` / `noauto` setting and compares. Result on 12-23:
   of the target), and in target order TickHud is defined before Update and
   gets expanded.
 
+## Register-allocation marks retried against the types of 12-23
+
+79 marks in src and include on 12-23 (28 hand, 24 permuter, 8 register
+allocation / regalloc, 5 pragma, 4 scheduling, 10 single kinds; 11 of them in
+auto_ONKARTHIT_block.c, 9 in src/triforce). The stated `natural:` form of
+each of these was compiled against today's headers; none matches. Lines are
+differing instructions in the one function that changes:
+
+| mark | natural form tried | off by |
+| --- | --- | --- |
+| NamCamFlow NamCam_TickCountdown | `UiSE_TimeVoice(self->timer)` | 45 |
+| ItemAliasSprite::Draw | `DrawPrimarySprite(this)` | 46 |
+| clCSSceneCourceAdj Update | `&g_adjCourseModels[g_adjCourse]` | same size, registers |
+| TaPassword_Build | `swap = g_taPasswordSwaps[schedule]` | 5 |
+| clGetCoinLine::Layout | `f` and `v` as two statements | 8 |
+| PhysicsState_KartCollisionCheck | `if (HasCollisionFlag(...)) return 1;` | 24 bytes shorter |
+| PhysicsState_WallCollisionCheck | set, then `*= scale` per component | same size, FPRs |
+| MorphNode constructor (clRipple) | `cur = n;` | same size |
+| clNoDisp::Update | `g_nameDispPlatePos[index].x` | 2 |
+| clMrrDisp2_CalcCenter | `x *= scale` in the constructor body | 7 |
+| FlowPanel_Open / SetPos | `icon->Show(p.x, p.y, 1.0f)` / `icon->y = p.y` | 4 / 23 |
+| Hinoko::Spawn (clDNStartDino) | `ember->vel` read directly, four shapes | 16 to 156 |
+
+- clNoDisp::Update, further: an `(unsigned)index` cast alone and the slide
+  value in a local are the same 2 (the `scale.p` load comes one instruction
+  early); `y` declared first 9; a `const HudPosition &` 182.
+- FlowPanel_Open: the odd site is the fourth icon (x in f0, y in f1; the
+  three FKShowIcon sites have them the other way). A named FKPosition local
+  66, a reference 36, FKShowIconAt 4, the sums written out 199.
+- Do not test a float-literal idea by mixing a literal into a unit that still
+  names its constants: the literal becomes a second pool entry and the load
+  count changes (clDNStartDino: +4 bytes). Convert the unit first.
+- tools/own_pool.py refuses every marked unit that still qualifies, and the
+  reason is information: clFlowRound, clDNStartDino and ThinkBoxCreate fail
+  with "order of literals". The pool order of the target is the order in
+  which the original created its literals, so for these units our source
+  order or inline structure is not the original's. clFlowRound's target pool
+  starts with Update's and the constructor's constants, RoundTiles_SetState's
+  come later, although SetState is first in .text; our source has it first
+  (with `defer_codegen off` behind it). With `offset = K; if (...) offset =
+  -offset;` and no pragma the pool has the right length (the `-K` form adds
+  8 bytes) but a `-15` literal appears that the target does not have.
+  PodiumPose fails on padding inside the pool, clEnemyRunInterface on a
+  shared header alias.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
