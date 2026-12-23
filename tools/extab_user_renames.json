@@ -885,7 +885,7 @@
     "@126": "@etb_80009490",
     "@127": "@eti_80022004"
   },
-  "src/game/CardSave_Tick_CaptureAndStart.c": {
+  "src/game/CardSave_Tick_CaptureAndStart.cpp": {
     "@63": "@etb_80009498",
     "@64": "@eti_80022010"
   },

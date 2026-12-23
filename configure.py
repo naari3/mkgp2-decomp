@@ -626,7 +626,7 @@ config.libs = [
             Object(Matching, "game/BiribiriLand.cpp", extab_padding=b"\x00\x00", extra_cflags=["-RTTI on", "-rostr", "-use_lmw_stmw on"]),
             Object(Matching, "game/CardSave_Tick.c", extra_cflags=["-Cpp_exceptions on"], extab_padding=b""),
             Object(Matching, "game/CardSave_Tick_PollCleaningResult.c", extab_padding=b"\x00\x00"),
-            Object(Matching, "game/CardSave_Tick_CaptureAndStart.c", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on"]),
+            Object(Matching, "game/CardSave_Tick_CaptureAndStart.cpp", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "game/card_save_trigger.c", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "game/CardPrintJob_TickFontTransfer.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/CardPrintJob_KickFontTransfer.c", extra_cflags=["-Cpp_exceptions on"]),

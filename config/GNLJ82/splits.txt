@@ -925,7 +925,7 @@ game/CardSave_Tick_PollCleaningResult.c:
 	extabindex  start:0x80022004 end:0x80022010
 	.text       start:0x800934F0 end:0x800937D4
 
-game/CardSave_Tick_CaptureAndStart.c:
+game/CardSave_Tick_CaptureAndStart.cpp:
 	extab       start:0x80009498 end:0x800094A0
 	extabindex  start:0x80022010 end:0x8002201C
 	.text       start:0x800937D4 end:0x80093C28
