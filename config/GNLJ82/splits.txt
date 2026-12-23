@@ -930,7 +930,7 @@ game/CardSave_Tick_CaptureAndStart.cpp:
 	extabindex  start:0x80022010 end:0x8002201C
 	.text       start:0x800937D4 end:0x80093C28
 
-game/card_save_trigger.c:
+game/card_save_trigger.cpp:
 	extab       start:0x800094A0 end:0x800094A8
 	extabindex  start:0x8002201C end:0x80022028
 	.text       start:0x80093C28 end:0x8009450C
