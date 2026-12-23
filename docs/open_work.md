@@ -375,6 +375,38 @@ used to force an order.
   TaruState vs ItemWorkCommon, Tween_GetValue, TEXLoadPalette_Retry).
   SpriteGroup_CreateOrInit's was fixed on 12-23.
 
+## Fakematch marks, count by kind (lane 1, 12-23 21:40Z)
+
+145 marks in 80 files at main 1368816f8+ (tools/restoration.py
+`fakematch_numbers`, the number Pages shows as "Marked fakematches"): one per
+comment that says `fakematch`, in src/ and include/, libraries included.
+Comments that only say "not a fakematch" are left out. By the words of each
+comment (restoration.py FAKEMATCH_KINDS, first hit wins):
+
+| Kind | Marks |
+|---|---|
+| Compiler setting (pragma, scheduling, inlining) | 35 |
+| Source shape (casts, temporaries, statement order) | 32 |
+| Register allocation | 30 |
+| Function or data order (reorder tool, specialization, deferred codegen) | 18 |
+| Permuter output | 17 |
+| Uncalled function that only places strings or literals | 13 |
+
+By area: src/game 119, include 12, triforce 9, sysdolphin 2, thp 2, dolphin 1.
+Most marks: car.cpp 12, clEnemyRunInterface 6, clEnemyThink 5,
+KartMovement 5, NamCamFlow 4, DListUtil 4, acsocket 4.
+Not in the 145: the reorder tables, tools/text_order.json (clCSSceneAttract,
+car.cpp; 209 entries) and tools/data_order.json (car.cpp, clMnPopup, clEzMenu;
+21 entries). Pages lists them apart. tools/extab_order.json is a repair of
+hand-written tables and is not a fakematch.
+
+The count was 122 at 04:52Z and has gone up, not down, during 12-23:
+pragmas that used to carry no comment got one (amsrv, amnet, THPDec,
+cobj/texp, OSAudioSystem), and so did the .rodata-offset reads in
+clEnemyRunInterface/DListUtil. The "about 90" figure counted something
+narrower. `git grep -i "fakematch ("` (comments that name a kind in
+parentheses) gives 100, and src/game alone gives 119.
+
 ## Pool order above 0x801D0000 (lane 1, 12-23)
 
 Landed: clMnPopup, clFlowBtPlease, KartInfoPanel, clTPLLoad, clMnBackTask,
