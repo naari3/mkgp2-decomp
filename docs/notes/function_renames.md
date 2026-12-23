@@ -501,6 +501,10 @@ clRubStar_OnItem	OnItem__9clRubStarFiP10KartDriver
 clRubStar_Update	Update__9clRubStarFv
 clShadow_AddObject	AddObject__8clShadowFPv
 clShadow_DeleteObject	DeleteObject__8clShadowFPv
+clCrsDisp_SetPath	SetPath__9clCrsDispFP11PathManager
+RnkDisp_SetPosition	SetPosition__9clRnkDispFi
+LapDisp_SetTotalLaps	SetTotalLaps__9clLapDispFi
+LapDisp_SetCurrentLap	SetCurrentLap__9clLapDispFi
 ```
 
 ## Kept as they are (12-23)
