@@ -84,7 +84,7 @@ const float kCountdownDigitOffsets[2][2] = {
 };
 #include "game/clGame.h"
 void HSD_StateInvalidate(int);
-void LObjList_ApplyForCObj(void *);
+#include "game/LObjList.h"
 #include "game/Scene3D.h"
 void Object_RenderJObjTree(void *, int);
 void clNormal3D_Exec(void *);
