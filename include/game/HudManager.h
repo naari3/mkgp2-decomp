@@ -19,7 +19,7 @@ struct HudManager {
     HudPart *parts[23];
     int lap;
     float timeLeft;
-    float bestLapTime; /* HudManager_SetBestLapTime; no reader in this build */
+    float bestLapTime; /* SetBestLapTime; no reader in this build */
     float lapScale;
     int style;
     HudPart *CreatePart(int idx, unsigned char force);
@@ -34,6 +34,14 @@ struct HudManager {
     ~HudManager();
     void SetLapScale(float v);
     void SetSpeed(float v);
+    void SetScale(float);
+    void SetSpeedPercent(float);
+    void SetKartSpeed(float);
+    void FrameUpdate();
+    void RegisterOverlay(int kind, unsigned char flag);
+    void SetRacePosition(int pos);
+    void SetTotalLaps(int laps);
+    void SetCurrentLap(int lap);
     HudManager(struct PathManager *path);
     bool ResultOverlayDone() const;
     void ShowTimeUp();

@@ -97,7 +97,6 @@ void ItemObjectManager_Render(void);
 void BananaField_Render(void *);
 void DrawEffect_TickAndCull(void);
 #include "game/TransitionEffect.h"
-void HudManager_DrawMasked(void *, unsigned int);
 void HSD_StateInvalidate(int);
 }
 
@@ -132,7 +131,6 @@ extern void CObj_GetEyePosition(void *cam, void *out);
 #include "game/ChallengeGoalCamera.h"
 #include "game/CourseEnvironment.h"
 extern void *GetInputManager(void);
-extern void HUD_FrameUpdate(void *hud);
 extern clInputInterface *InputMgr_GetPlayer(void *mgr, int index);
 extern void ItemObjectManager_Update(void);
 extern float (*KartDriver_GetKartRootMtx(void *obj))[4];
@@ -157,9 +155,6 @@ extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 static inline void VfxSlotMgr_Update_ByValue(Vec3 proj, Vec3 scissor) { VfxSlotMgr_Update(&proj, &scissor); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
-extern void HudManager_SetSpeedPercent(void *hud, float v);
-extern void HudManager_SetKartSpeed(void *hud, float v);
-extern void HudManager_SetSpeed(void *hud, float v);
 #include "game/DrawEffectPool.h"
 
 extern unsigned int g_raceTimeRemaining;
@@ -213,7 +208,6 @@ extern "C" {
 extern void CarObject_SetReverse(void *car, int arg);
 extern void CourseObjectManager_Init();
 #include "game/clGameMain.h"
-extern void HUD_RegisterOverlay(void *hud, int id, int arg);
 extern int IsUraCourseFromSubMode(void);
 extern void ItemObjectManager_Init();
 #include "game/PreloadEffectResources.h"
@@ -331,10 +325,10 @@ clCGameWC::clCGameWC() {
     camA += 10.0f;
     Scene3D_SetupProjection(scene, camA, camB);
     hud = new HudManager(0);
-    HUD_RegisterOverlay(hud, 6, 0);
-    HUD_RegisterOverlay(hud, 0x11, 0);
-    HUD_RegisterOverlay(hud, 0x12, 0);
-    HUD_RegisterOverlay(hud, 0xE, 0);
+    hud->RegisterOverlay(6, 0);
+    hud->RegisterOverlay(0x11, 0);
+    hud->RegisterOverlay(0x12, 0);
+    hud->RegisterOverlay(0xE, 0);
     *(unsigned char *)&g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     *(unsigned char *)&g_raceEnded = 0;
@@ -491,10 +485,10 @@ int clCGameWC::Update()
             }
         }
     }
-    HudManager_SetSpeed(hud, RC_TIME);
-    HudManager_SetSpeedPercent(hud, 100.0f * CarObject_CalcSpeedRatio(((CarObject *)car)));
-    HudManager_SetKartSpeed(hud, KartItem_GetCurrentSpeedWithBonus(((CarObject *)car)));
-    HUD_FrameUpdate(hud);
+    hud->SetSpeed(RC_TIME);
+    hud->SetSpeedPercent(100.0f * CarObject_CalcSpeedRatio(((CarObject *)car)));
+    hud->SetKartSpeed(KartItem_GetCurrentSpeedWithBonus(((CarObject *)car)));
+    hud->FrameUpdate();
     TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
     if (x41) {
         if (x44 == 0) {
@@ -548,17 +542,17 @@ void clCGameWC::Draw()
             CourseEnvironment_RenderSubsystemPass2_Timed(environment);
             ItemObjectManager_Render();
             BananaField_Render(banana);
-            HudManager_DrawMasked(hud, g_hudPartMask6);
+            hud->DrawMasked(g_hudPartMask6);
             DrawEffect_TickAndCull();
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
             CourseEnvironment_RenderSubsystemPass4_Timed(environment);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
-            HudManager_DrawMasked(hud, g_hudPartMask14 | g_hudPartMask6);
+            hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
             scene->Render();
         }
-        HudManager_DrawMasked(hud, g_hudPartMask16);
+        hud->DrawMasked(g_hudPartMask16);
         ((HudManager *)hud)->DrawAll();
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
         HSD_StateInvalidate(0x7f);

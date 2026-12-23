@@ -1162,3 +1162,16 @@ Offset- or number-style names left alone, and why:
   G2DSprite_Draw -> Draw__9TPLHolderFP9G2DSprite, G2DSprite_DrawAtZ ->
   DrawAtZ__9TPLHolderFP9G2DSpritef. clCSSceneAttract's SprDraw view (0x98)
   is left as it is and cast at the calls.
+- 12-23, lane 1: HudManager callers use the members instead of C names
+  (13 caller files, including the port-patched CoinChallenge.cpp and
+  clGameBattle.cpp: only call and declaration lines changed). HudManager_CreatePart
+  -> CreatePart__10HudManagerFiUc, HudManager_DrawMasked ->
+  DrawMasked__10HudManagerFUi, HudManager_SetLapScale ->
+  SetLapScale__10HudManagerFf, HudManager_SetSpeed -> SetSpeed__10HudManagerFf,
+  the empty hooks HudManager_SetScale / _SetSpeedPercent / _SetKartSpeed ->
+  SetScale / SetSpeedPercent / SetKartSpeed__10HudManagerFf, HUD_FrameUpdate ->
+  FrameUpdate__10HudManagerFv, HUD_RegisterOverlay ->
+  RegisterOverlay__10HudManagerFiUc, HUD_SetRacePosition / HUD_SetTotalLaps /
+  HUD_SetCurrentLap -> SetRacePosition / SetTotalLaps / SetCurrentLap__10HudManagerFi
+  (the RaceHudSlots view is gone: lapDisp/rankDisp are parts[3]/parts[4],
+  currentLap is lap).

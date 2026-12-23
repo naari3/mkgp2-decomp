@@ -664,7 +664,6 @@ extern void TransitionEffect_RenderPass(void *, int);
 #include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
 extern void clItemBoxManager_Draw(void *);
-extern void HudManager_DrawMasked(void *, unsigned int);
 extern void HSD_StateInvalidate(int);
 
 /* --- extern decls: sda21-referenced data --- */
@@ -691,7 +690,7 @@ void clCGameRB::Draw() {
             KartItem_RenderPipelinedWithEffects(rival->car, 0);
             ItemObjectManager_Render();
             clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
-            HudManager_DrawMasked(hud, g_hudPartMask6);
+            hud->DrawMasked(g_hudPartMask6);
             DrawEffect_TickAndCull();
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
@@ -699,10 +698,10 @@ void clCGameRB::Draw() {
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 6);
-            HudManager_DrawMasked(hud, g_hudPartMask14 | g_hudPartMask6);
+            hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
             scene->Render();
         }
-        HudManager_DrawMasked(hud, g_hudPartMask16);
+        hud->DrawMasked(g_hudPartMask16);
         ((HudManager *)hud)->DrawAll();
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
         HSD_StateInvalidate(0x7F);
@@ -722,7 +721,6 @@ extern void CObj_GetInterest(void *, void *);
 extern void CObj_GetEyePosition(void *, void *);
 #include "game/ChallengeGoalCamera.h"
 extern void *GetInputManager(void);
-extern void HUD_FrameUpdate(void *);
 extern void *InputMgr_GetPlayer(void *mgr, int idx);
 extern void ItemObjectManager_PerFrameUpdate(void *);
 extern void ItemObjectManager_Update();
@@ -747,7 +745,6 @@ static inline void VfxSlotMgr_Update_ByValue(RRVec3 a, RRVec3 b) { VfxSlotMgr_Up
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
 extern void clItemBoxManager_Update(void *);
-extern void HudManager_SetSpeed(void *hud, float v);
 
 /* --- extern decls: sda21-referenced data --- */
 #include "game/clGame.h"
@@ -842,8 +839,8 @@ int clCGameRB::Update()
         }
     }
     SprSlot_ClearAll();
-    HudManager_SetSpeed(hud, *(float *)&g_raceTimeRemaining);
-    HUD_FrameUpdate(hud);
+    hud->SetSpeed(*(float *)&g_raceTimeRemaining);
+    hud->FrameUpdate();
     TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
     if (finished) {
         if (resultFrames == 0) {
@@ -1614,7 +1611,6 @@ extern "C" {
 #include "game/clGameMain.h"
 #include "game/clLineManager.h"
 extern void CourseObjectManager_Init();
-extern void HUD_RegisterOverlay(void *hud, int id, int arg);
 extern void ItemObjectManager_Init();
 extern void *MiniGame_GetCourseData(void);
 extern int MiniGame_GetTimerValue(void);
@@ -1712,12 +1708,12 @@ clCGameRB::clCGameRB() {
     camA += 10.0f;
     Scene3D_SetupProjection(scene, camA, camB);
     hud = new HudManager(participants);
-    HUD_RegisterOverlay(hud, 6, 0);
-    HUD_RegisterOverlay(hud, 0xA, 0);
-    HUD_RegisterOverlay(hud, 0xC, 0);
-    HUD_RegisterOverlay(hud, 0x11, 0);
-    HUD_RegisterOverlay(hud, 0x12, 0);
-    HUD_RegisterOverlay(hud, 0xE, 0);
+    hud->RegisterOverlay(6, 0);
+    hud->RegisterOverlay(0xA, 0);
+    hud->RegisterOverlay(0xC, 0);
+    hud->RegisterOverlay(0x11, 0);
+    hud->RegisterOverlay(0x12, 0);
+    hud->RegisterOverlay(0xE, 0);
     *(unsigned char *)&g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     *(unsigned char *)&g_raceEnded = 0;
