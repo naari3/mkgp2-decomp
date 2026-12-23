@@ -996,7 +996,7 @@ config.libs = [
             Object(Matching, "game/clLiveTest.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-inline deferred", "-rostr"]),
             Object(Matching, "game/clFlashViewer.cpp", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"], extab_padding=b""),
             Object(Matching, "game/PlayerData_FromLegacyCard.cpp", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/clPlaneHitManager.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on"]),
+            MslObject(Matching, "game/clPlaneHitManager.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on", *cflags_msl_cpp]),
             Object(Matching, "game/PlayerData.cpp", extra_cflags=["-rostr", "-inline deferred,noauto"]),
             Object(Matching, "game/KartInfoPanel.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/CourseUiTables.c"),

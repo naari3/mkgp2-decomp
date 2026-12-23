@@ -1335,6 +1335,22 @@ Symbol names in symbols.txt are unchanged (PtrVec_At, PtrVec_InsertFill,
 `__dt__18ScopedPtr<6Cursor>Fv`, `__dt__38PtrVector<...>Fv`); the unit's keys in
 tools/extab_user_renames.json map the MSL names to them.
 
+## clPlaneHitManager keeps its faces in std::vector (12-23, fable thread)
+
+include/game/FacePtrVec.h (hand-written storage, insert and reserve) is
+removed; the class moved to include/game/types/clPlaneHitManager.h with
+`std::vector<SpecialFaceNative *> faces`. clPlaneHitManager.cpp is an MSL
+unit and no longer defines Vec3c's constructor out of line
+(`VEC3C_CTOR_OUT_OF_LINE` is gone from types/Vec3c.h).
+
+| old | new |
+| --- | --- |
+| `__dt__10FacePtrVecFv` (0x8007C5E0) | `__dt__Q23std68vector<P17SpecialFaceNative,Q23std31allocator<P17SpecialFaceNative>>Fv` |
+
+PtrVec_InsertFill (0x8007C644) and PtrVec_Reserve (0x8007CABC) keep their
+names; they are `std::__vector_pod<unsigned long>::insert` and `reserve`,
+and this unit holds the linked copies.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX

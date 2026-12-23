@@ -6214,6 +6214,20 @@ the renames. A unit that declared `memcpy` itself has to include
 `<string.h>` instead once it is an MSL unit (the port has no `<cstring>` or
 `<stdexcept>` shim, and `<vector>` brings the exception classes anyway).
 
+clPlaneHitManager.cpp holds the linked copies of the vector's `insert`
+(0x478 bytes) and `reserve` (0x198), until now hand-written in
+game/FacePtrVec.h as PtrVec_InsertFill and PtrVec_Reserve. With
+`std::vector<SpecialFaceNative *>` the real templates give both, and two
+devices fall away: the destructor's `opt_strength_reduction off` (the loop
+is `for (int i = 0; i < faces.size(); i++) delete faces[i];`, an int counter
+against size(); with `unsigned int` two registers swap) and Vec3c's
+out-of-line constructor. Under -sym on the unit's own section is followed by
+one that holds the inline Vec3c() and the vector's implicit destructor, then
+`<vector>`'s section (insert, reserve), then teSingleton.h's: the target's
+order 0x8007C5DC, C5E0, C644, CABC, CC54. When a hand-written container
+helper has the size of an MSL member (0x478, 0x198, 0xD0 for `at`), try the
+real header first.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
