@@ -2221,6 +2221,9 @@ extern int g_lastPlayerIndexCrossingCheckpoint;
 
 extern int VoiceQueue_PushSimple(short id, short arg);
 extern short Voice_LookupCharacterLine(int character, int id, short variant);
+/* Queue a line at the mid-race priority, and a racer's name line. */
+#define QUEUE_VOICE(id) VoiceQueue_PushSimple((id), 4)
+#define ENTRY_NAME_VOICE(e) Voice_LookupCharacterLine((e)->character, (e)->id, 1)
 extern float VoiceQueue_GetRemainingSeconds(void);
 extern RaceEntry *RaceVoice_FindEntryByPlayer_p14(int rank);
 extern int Race_CompareKartProgress(void *path, int a, int b);
@@ -2260,19 +2263,19 @@ if (other) {
 if (other->distance >= 7) {
 switch (g_voiceTickCounter % 3) {
 case 0:
-VoiceQueue_PushSimple((0x1B5), 4) ;
-VoiceQueue_PushSimple((Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1)), 4) ;
-VoiceQueue_PushSimple((0x1B6), 4) ;
+QUEUE_VOICE(0x1B5);
+QUEUE_VOICE(Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1));
+QUEUE_VOICE(0x1B6);
 break;
 case 1:
-VoiceQueue_PushSimple((0x1B5), 4) ;
-VoiceQueue_PushSimple((Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1)), 4) ;
-VoiceQueue_PushSimple((0x1B7), 4) ;
-VoiceQueue_PushSimple((Voice_LookupCharacterLine(other->character, -1, 1)), 4) ;
+QUEUE_VOICE(0x1B5);
+QUEUE_VOICE(Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1));
+QUEUE_VOICE(0x1B7);
+QUEUE_VOICE(Voice_LookupCharacterLine(other->character, -1, 1));
 break;
 default:
-VoiceQueue_PushSimple((Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1)), 4) ;
-VoiceQueue_PushSimple((0x1A1), 4) ;
+QUEUE_VOICE(Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1));
+QUEUE_VOICE(0x1A1);
 break;
 }
 } else {
@@ -2282,14 +2285,14 @@ if (RaceVoice_FindEntryByPlayer_p14(2)) gap += RaceVoice_FindEntryByPlayer_p14(2
 if (gap <= 0) {
 switch (g_voiceTickCounter % 2) {
 case 0:
-VoiceQueue_PushSimple((Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1)), 4) ;
-VoiceQueue_PushSimple((RankVoice(g_raceEntryArray[g_taMinLapPlayerIndex].player)), 4) ;
-VoiceQueue_PushSimple((0x1A0), 4) ;
+QUEUE_VOICE(Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1));
+QUEUE_VOICE(RankVoice(g_raceEntryArray[g_taMinLapPlayerIndex].player));
+QUEUE_VOICE(0x1A0);
 break;
 default:
-VoiceQueue_PushSimple((0x1B2), 4) ;
-VoiceQueue_PushSimple((Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1)), 4) ;
-VoiceQueue_PushSimple((0x1AC), 4) ;
+QUEUE_VOICE(0x1B2);
+QUEUE_VOICE(Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1));
+QUEUE_VOICE(0x1AC);
 break;
 }
 }
@@ -2301,12 +2304,12 @@ case 2:
 other = RaceVoice_FindEntryByPlayer_p14(g_raceEntryArray[g_taMinLapPlayerIndex] .player + 1);
 if (other) {
 if (g_raceEntryArray[g_taMinLapPlayerIndex] .distance >= 7 && other->distance >= 7) {
-VoiceQueue_PushSimple((Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1)), 4) ;
-VoiceQueue_PushSimple((RankVoice(g_raceEntryArray[g_taMinLapPlayerIndex].player)), 4) ;
+QUEUE_VOICE(Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1));
+QUEUE_VOICE(RankVoice(g_raceEntryArray[g_taMinLapPlayerIndex].player));
 if (g_voiceTickCounter % 2 == 0) {
-VoiceQueue_PushSimple((0x1B3), 4) ;
+QUEUE_VOICE(0x1B3);
 } else {
-VoiceQueue_PushSimple((0x1B4), 4) ;
+QUEUE_VOICE(0x1B4);
 }
 } else {
 gap = 1000;
@@ -2315,14 +2318,14 @@ if (RaceVoice_FindEntryByPlayer_p14(2)) gap += RaceVoice_FindEntryByPlayer_p14(2
 if (gap <= 0) {
 switch (g_voiceTickCounter % 2) {
 case 0:
-VoiceQueue_PushSimple((Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1)), 4) ;
-VoiceQueue_PushSimple((RankVoice(g_raceEntryArray[g_taMinLapPlayerIndex].player)), 4) ;
-VoiceQueue_PushSimple((0x1A0), 4) ;
+QUEUE_VOICE(Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1));
+QUEUE_VOICE(RankVoice(g_raceEntryArray[g_taMinLapPlayerIndex].player));
+QUEUE_VOICE(0x1A0);
 break;
 default:
-VoiceQueue_PushSimple((0x1B2), 4) ;
-VoiceQueue_PushSimple((Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1)), 4) ;
-VoiceQueue_PushSimple((0x1AC), 4) ;
+QUEUE_VOICE(0x1B2);
+QUEUE_VOICE(Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1));
+QUEUE_VOICE(0x1AC);
 break;
 }
 }
@@ -2334,24 +2337,24 @@ case 4:
 other = RaceVoice_FindEntryByPlayer_p14(g_raceEntryArray[g_taMinLapPlayerIndex] .player + 1);
 if (other) {
 if (g_raceEntryArray[g_taMinLapPlayerIndex] .distance >= 7 && other->distance >= 7) {
-VoiceQueue_PushSimple((Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1)), 4) ;
-VoiceQueue_PushSimple((RankVoice(g_raceEntryArray[g_taMinLapPlayerIndex].player)), 4) ;
+QUEUE_VOICE(Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1));
+QUEUE_VOICE(RankVoice(g_raceEntryArray[g_taMinLapPlayerIndex].player));
 if (g_voiceTickCounter % 2 == 0) {
-VoiceQueue_PushSimple((0x1A3), 4) ;
+QUEUE_VOICE(0x1A3);
 } else {
-VoiceQueue_PushSimple((0x1AA), 4) ;
+QUEUE_VOICE(0x1AA);
 }
 } else if (g_raceEntryArray[g_taMinLapPlayerIndex] .distance <= 0 || other->distance <= 0) {
 switch (g_voiceTickCounter % 2) {
 case 0:
-VoiceQueue_PushSimple((Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1)), 4) ;
-VoiceQueue_PushSimple((RankVoice(g_raceEntryArray[g_taMinLapPlayerIndex].player)), 4) ;
-VoiceQueue_PushSimple((0x1A0), 4) ;
+QUEUE_VOICE(Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1));
+QUEUE_VOICE(RankVoice(g_raceEntryArray[g_taMinLapPlayerIndex].player));
+QUEUE_VOICE(0x1A0);
 break;
 default:
-VoiceQueue_PushSimple((0x1B1), 4) ;
-VoiceQueue_PushSimple((Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1)), 4) ;
-VoiceQueue_PushSimple((0x1AC), 4) ;
+QUEUE_VOICE(0x1B1);
+QUEUE_VOICE(Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1));
+QUEUE_VOICE(0x1AC);
 break;
 }
 }
@@ -2359,24 +2362,24 @@ break;
 break;
 default:
 if (g_raceEntryArray[g_taMinLapPlayerIndex] .distance >= 7) {
-VoiceQueue_PushSimple((Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1)), 4) ;
-VoiceQueue_PushSimple((RankVoice(g_raceEntryArray[g_taMinLapPlayerIndex].player)), 4) ;
+QUEUE_VOICE(Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1));
+QUEUE_VOICE(RankVoice(g_raceEntryArray[g_taMinLapPlayerIndex].player));
 if (g_voiceTickCounter % 2 == 0) {
-VoiceQueue_PushSimple((0x1A6), 4) ;
+QUEUE_VOICE(0x1A6);
 } else {
-VoiceQueue_PushSimple((0x1A5), 4) ;
+QUEUE_VOICE(0x1A5);
 }
 } else if (g_raceEntryArray[g_taMinLapPlayerIndex] .distance <= 0) {
 switch (g_voiceTickCounter % 2) {
 case 0:
-VoiceQueue_PushSimple((Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1)), 4) ;
-VoiceQueue_PushSimple((RankVoice(g_raceEntryArray[g_taMinLapPlayerIndex].player)), 4) ;
-VoiceQueue_PushSimple((0x1A0), 4) ;
+QUEUE_VOICE(Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1));
+QUEUE_VOICE(RankVoice(g_raceEntryArray[g_taMinLapPlayerIndex].player));
+QUEUE_VOICE(0x1A0);
 break;
 default:
-VoiceQueue_PushSimple((0x1B1), 4) ;
-VoiceQueue_PushSimple((Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1)), 4) ;
-VoiceQueue_PushSimple((0x1AC), 4) ;
+QUEUE_VOICE(0x1B1);
+QUEUE_VOICE(Voice_LookupCharacterLine(g_raceEntryArray[g_taMinLapPlayerIndex].character, -1, 1));
+QUEUE_VOICE(0x1AC);
 break;
 }
 }
@@ -2406,24 +2409,24 @@ else second = j;
 gap = Race_CompareKartProgress(g_raceRankingPathObject, MidRaceParticipant(byRank[first]), MidRaceParticipant(byRank[second])) ;
 if (gap >= 7) {
 if (g_voiceTickCounter % 3 == 0) {
-VoiceQueue_PushSimple((Voice_LookupCharacterLine((byRank[second])->character, (byRank[second])->id, 1)), 4) ;
-VoiceQueue_PushSimple((0x1A5), 4) ;
+QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[second]));
+QUEUE_VOICE(0x1A5);
 } else if (g_voiceTickCounter % 3 == 1) {
-VoiceQueue_PushSimple((Voice_LookupCharacterLine((byRank[second])->character, (byRank[second])->id, 1)), 4) ;
-VoiceQueue_PushSimple((0x1A6), 4) ;
+QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[second]));
+QUEUE_VOICE(0x1A6);
 } else {
-VoiceQueue_PushSimple((0x1A7), 4) ;
+QUEUE_VOICE(0x1A7);
 }
 g_voiceMidRaceIndex++;
 return;
 }
 if (gap <= 0) {
-VoiceQueue_PushSimple((Voice_LookupCharacterLine((byRank[first])->character, (byRank[first])->id, 1)), 4) ;
-VoiceQueue_PushSimple((Voice_LookupCharacterLine((byRank[second])->character, (byRank[second])->id, 1)), 4) ;
+QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[first]));
+QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[second]));
 if (g_voiceTickCounter % 2 == 0) {
-VoiceQueue_PushSimple((0x1A8), 4) ;
+QUEUE_VOICE(0x1A8);
 } else {
-VoiceQueue_PushSimple((0x1A9), 4) ;
+QUEUE_VOICE(0x1A9);
 }
 g_voiceMidRaceIndex++;
 return;
@@ -2445,47 +2448,47 @@ else third = j;
 }
 }
 if (Race_CompareKartProgress(g_raceRankingPathObject, MidRaceParticipant(byRank[first]), MidRaceParticipant(byRank[third])) <= 0) {
-VoiceQueue_PushSimple((Voice_LookupCharacterLine((byRank[first])->character, (byRank[first])->id, 1)), 4) ;
-VoiceQueue_PushSimple((Voice_LookupCharacterLine((byRank[second])->character, (byRank[second])->id, 1)), 4) ;
-VoiceQueue_PushSimple((Voice_LookupCharacterLine((byRank[third])->character, (byRank[third])->id, 1)), 4) ;
+QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[first]));
+QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[second]));
+QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[third]));
 if (g_voiceTickCounter % 2 == 0) {
-VoiceQueue_PushSimple((0x19D), 4) ;
+QUEUE_VOICE(0x19D);
 } else {
-VoiceQueue_PushSimple((0x1A0), 4) ;
+QUEUE_VOICE(0x1A0);
 }
 g_voiceMidRaceIndex++;
 return;
 }
 if (Race_CompareKartProgress(g_raceRankingPathObject, MidRaceParticipant(byRank[second]), MidRaceParticipant(byRank[third])) >= 7) {
-VoiceQueue_PushSimple((Voice_LookupCharacterLine((byRank[third])->character, (byRank[third])->id, 1)), 4) ;
+QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[third]));
 if (g_voiceTickCounter % 2 == 0) {
-VoiceQueue_PushSimple((0x1A5), 4) ;
+QUEUE_VOICE(0x1A5);
 } else {
-VoiceQueue_PushSimple((0x1A6), 4) ;
+QUEUE_VOICE(0x1A6);
 }
 g_voiceMidRaceIndex++;
 return;
 }
 if (Race_CompareKartProgress(g_raceRankingPathObject, MidRaceParticipant(byRank[first]), MidRaceParticipant(byRank[second])) >= 7 && Race_CompareKartProgress(g_raceRankingPathObject, MidRaceParticipant(byRank[second]), MidRaceParticipant(byRank[third])) <= 0) {
-VoiceQueue_PushSimple((Voice_LookupCharacterLine((byRank[second])->character, (byRank[second])->id, 1)), 4) ;
-VoiceQueue_PushSimple((Voice_LookupCharacterLine((byRank[third])->character, (byRank[third])->id, 1)), 4) ;
+QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[second]));
+QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[third]));
 if (g_voiceTickCounter % 2 == 0) {
-VoiceQueue_PushSimple((0x1A8), 4) ;
+QUEUE_VOICE(0x1A8);
 } else {
-VoiceQueue_PushSimple((0x1A0), 4) ;
+QUEUE_VOICE(0x1A0);
 }
 g_voiceMidRaceIndex++;
 return;
 }
 if (Race_CompareKartProgress(g_raceRankingPathObject, MidRaceParticipant(byRank[first]), MidRaceParticipant(byRank[second])) >= 7 && Race_CompareKartProgress(g_raceRankingPathObject, MidRaceParticipant(byRank[second]), MidRaceParticipant(byRank[third])) >= 7) {
 if (g_voiceTickCounter % 3 == 0) {
-VoiceQueue_PushSimple((Voice_LookupCharacterLine((byRank[third])->character, (byRank[third])->id, 1)), 4) ;
-VoiceQueue_PushSimple((0x1A3), 4) ;
+QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[third]));
+QUEUE_VOICE(0x1A3);
 } else if (g_voiceTickCounter % 3 == 1) {
-VoiceQueue_PushSimple((Voice_LookupCharacterLine((byRank[third])->character, (byRank[third])->id, 1)), 4) ;
-VoiceQueue_PushSimple((0x1AA), 4) ;
+QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[third]));
+QUEUE_VOICE(0x1AA);
 } else {
-VoiceQueue_PushSimple((0x1A7), 4) ;
+QUEUE_VOICE(0x1A7);
 }
 g_voiceMidRaceIndex++;
 return;
@@ -2494,58 +2497,58 @@ return;
 if (count == 4) {
 if (byRank[1]->distance + byRank[2]->distance + byRank[3]->distance <= 0) {
 if (g_voiceTickCounter % 2 == 0) {
-VoiceQueue_PushSimple((0x1AB), 4) ;
-VoiceQueue_PushSimple((Voice_LookupCharacterLine((byRank[3])->character, (byRank[3])->id, 1)), 4) ;
-VoiceQueue_PushSimple((0x1AC), 4) ;
+QUEUE_VOICE(0x1AB);
+QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[3]));
+QUEUE_VOICE(0x1AC);
 } else {
-VoiceQueue_PushSimple((0x1AD), 4) ;
-VoiceQueue_PushSimple((Voice_LookupCharacterLine((byRank[3])->character, (byRank[3])->id, 1)), 4) ;
-VoiceQueue_PushSimple((0x1AE), 4) ;
+QUEUE_VOICE(0x1AD);
+QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[3]));
+QUEUE_VOICE(0x1AE);
 }
 g_voiceMidRaceIndex++;
 return;
 }
 if (byRank[3]->distance <= 0) {
-VoiceQueue_PushSimple((Voice_LookupCharacterLine((byRank[3])->character, (byRank[3])->id, 1)), 4) ;
+QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[3]));
 if (g_voiceTickCounter % 2 == 0) {
-VoiceQueue_PushSimple((0x1A5), 4) ;
+QUEUE_VOICE(0x1A5);
 } else {
-VoiceQueue_PushSimple((0x1A6), 4) ;
+QUEUE_VOICE(0x1A6);
 }
 g_voiceMidRaceIndex++;
 return;
 }
 if (byRank[2]->distance >= 7 && byRank[3]->distance <= 0) {
-VoiceQueue_PushSimple((Voice_LookupCharacterLine((byRank[2])->character, (byRank[2])->id, 1)), 4) ;
-VoiceQueue_PushSimple((Voice_LookupCharacterLine((byRank[3])->character, (byRank[3])->id, 1)), 4) ;
+QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[2]));
+QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[3]));
 if (g_voiceTickCounter % 2 == 0) {
-VoiceQueue_PushSimple((0x1AF), 4) ;
+QUEUE_VOICE(0x1AF);
 } else {
-VoiceQueue_PushSimple((0x1B0), 4) ;
+QUEUE_VOICE(0x1B0);
 }
 g_voiceMidRaceIndex++;
 return;
 }
 if (byRank[1]->distance >= 7 && byRank[2]->distance <= 0 && byRank[3]->distance >= 7) {
-VoiceQueue_PushSimple((Voice_LookupCharacterLine((byRank[1])->character, (byRank[1])->id, 1)), 4) ;
-VoiceQueue_PushSimple((Voice_LookupCharacterLine((byRank[2])->character, (byRank[2])->id, 1)), 4) ;
+QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[1]));
+QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[2]));
 if (g_voiceTickCounter % 2 == 0) {
-VoiceQueue_PushSimple((0x1A8), 4) ;
+QUEUE_VOICE(0x1A8);
 } else {
-VoiceQueue_PushSimple((0x1A0), 4) ;
+QUEUE_VOICE(0x1A0);
 }
 g_voiceMidRaceIndex++;
 return;
 }
 if (byRank[1]->distance >= 7 && byRank[2]->distance > 0 && byRank[3]->distance >= 7) {
 if (g_voiceTickCounter % 3 == 0) {
-VoiceQueue_PushSimple((Voice_LookupCharacterLine((byRank[3])->character, (byRank[3])->id, 1)), 4) ;
-VoiceQueue_PushSimple((0x1A3), 4) ;
+QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[3]));
+QUEUE_VOICE(0x1A3);
 } else if (g_voiceTickCounter % 3 == 1) {
-VoiceQueue_PushSimple((Voice_LookupCharacterLine((byRank[3])->character, (byRank[3])->id, 1)), 4) ;
-VoiceQueue_PushSimple((0x1AA), 4) ;
+QUEUE_VOICE(ENTRY_NAME_VOICE(byRank[3]));
+QUEUE_VOICE(0x1AA);
 } else {
-VoiceQueue_PushSimple((0x1A7), 4) ;
+QUEUE_VOICE(0x1A7);
 }
 g_voiceMidRaceIndex++;
 return;
