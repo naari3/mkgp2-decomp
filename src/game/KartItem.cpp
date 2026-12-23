@@ -198,8 +198,8 @@ static inline void ItemObject_WritePositionTo_ByValue(void *obj, Vec3 v) { ItemO
 extern void ItemObject_SetDirection(void *obj, Vec3 v); /* by value, as ItemTracker.c defines it */
 extern void ItemObject_SetOwner(void *obj, int a, KartDriver *kart);
 extern void ItemObject_SetHomingTarget(void *obj, KartDriver *kart);
-#include "game/types/ItemPick.h"
-extern ItemPick *ItemEffectMgr_GetPickedSlot(void *state);
+#include "game/types/RearTarget.h"
+extern RearTarget *ItemEffectMgr_GetPickedSlot(void *state);
 
 int AnimState_UpdateEquipped(KartDriver *kart)
 {
@@ -393,7 +393,6 @@ int ItemHandler_Star(KartDriver *kart, void *input)
 #include "game/types/KartHelper.h"
 
 
-#include "game/types/ItemPick.h"
 
 
 int KartItem_TickEffectStage_a(KartDriver *kart)
@@ -403,7 +402,7 @@ int KartItem_TickEffectStage_a(KartDriver *kart)
 
         if (kart->stageLength < 0.0f) {
             if (kart->effectState != 0 && ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
-                scale = ItemEffectMgr_GetPickedSlot(kart->effectState)->index;
+                scale = ItemEffectMgr_GetPickedSlot(kart->effectState)->side;
                 kart->seSlots[kart->currentISESlot]->TickIfActiveNotBattle6(ItemEffectMgr_GetPickedSlot(kart->effectState)->kart, kart);
             }
         } else {
@@ -434,7 +433,6 @@ int KartItem_TickEffectStage_a(KartDriver *kart)
 #include "game/types/KartHelper.h"
 
 
-#include "game/types/ItemPick.h"
 
 int ItemHandler_Shell(KartDriver *kart)
 {
@@ -450,7 +448,7 @@ int ItemHandler_Shell(KartDriver *kart)
 
         if (kart->stageLength < 0.0f) {
             if (kart->effectState != 0 && ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
-                int rank = ItemEffectMgr_GetPickedSlot(kart->effectState)->index;
+                int rank = ItemEffectMgr_GetPickedSlot(kart->effectState)->side;
 
                 if (rank == 1) {
                     rank = 2;
@@ -490,7 +488,6 @@ int ItemHandler_Shell(KartDriver *kart)
 
 #include "game/types/Vec3f.h"
 
-#include "game/types/ItemPick.h"
 
 
 int KartItem_TickEffectStage_b(KartDriver *kart)
@@ -500,7 +497,7 @@ int KartItem_TickEffectStage_b(KartDriver *kart)
 
         if (kart->stageLength < 0.0f) {
             if (kart->effectState != 0 && ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
-                scale = ItemEffectMgr_GetPickedSlot(kart->effectState)->index;
+                scale = ItemEffectMgr_GetPickedSlot(kart->effectState)->side;
             }
         } else {
             scale = kart->stageLength;
@@ -2424,8 +2421,8 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
         if (!ItemEffectMgr_GetPickedSlot(obj->effectState)) {
             obj->homingMarker->SetTarget(0);
             obj->homingMarker->Start();
-        } else if (((int *)ItemEffectMgr_GetPickedSlot(obj->effectState))[3] <= 1) {
-            int id = ((int *)ItemEffectMgr_GetPickedSlot(obj->effectState))[0];
+        } else if (ItemEffectMgr_GetPickedSlot(obj->effectState)->repeat <= 1) {
+            int id = (int)ItemEffectMgr_GetPickedSlot(obj->effectState)->kart;
             if ((unsigned int)id == 0xFFFFFFFFU) {
                 obj->homingMarker->SetTarget(0);
                 obj->homingMarker->Stop();

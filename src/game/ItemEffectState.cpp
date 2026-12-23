@@ -20,20 +20,7 @@ float Vec3_Dot(Vec3 *, Vec3 *);
 #include "game/clGame.h"
 }
 
-struct RearTarget {
-    KartDriver *kart;
-    float distance;
-    int side;   /* 0 behind, 1 right, 2 left; -1 none */
-    int repeat; /* frames the same kart was picked */
-
-    void Reset()
-    {
-        kart = 0;
-        distance = 99999.9f;
-        side = -1;
-        repeat = 0;
-    }
-};
+#include "game/types/RearTarget.h"
 
 struct RearTargetPicker;
 PMF_TYPE(RearTargetTest, RearTargetPicker, int, (KartDriver *target, RearTarget *result));
