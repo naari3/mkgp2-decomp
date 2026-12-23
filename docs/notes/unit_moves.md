@@ -122,4 +122,5 @@ include/game/auto_ONKARTHIT_block.h	include/game/car.h
   objview/Item_MameBlock.c compare g_gameMode / g_ccClass / g_cupId /
   g_characterId with GAMEMODE_/CCCLASS_/CUP_/CHARA_ names instead of numbers
   and include "game/GameIds.h" after their first #include; a port hunk on
-  those lines needs its context adjusted.
+  those lines needs its context adjusted. clFlow.cpp also passes
+  BGM_SYS_SLT to its clStream/ClSound calls instead of 1.
