@@ -538,6 +538,7 @@ HudResSet_ctor	__ct__9HudResSetFiii
 ItemShowcase_ctor	__ct__12ItemShowcaseFi
 RainScreen_Dtor	__dt__10RainScreenFv
 DistanceSwitchList_Destroy	__dt__10SwitchListFv
+clCSAnim_ctor	__ct__8clCSAnimFiiiPCvi
 ```
 
 ## Kept as they are (12-23)
