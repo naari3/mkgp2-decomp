@@ -213,7 +213,7 @@ extern char *g_yiLandJointNames[];
 extern char *g_dnStadiumJointNames[];
 extern char *g_dkJungleChallengeJointNames[];
 extern char *g_pcLandChallengeJointNames[];
-extern void *g_kpCastleChallengeJointNames[];
+extern char *g_kpCastleChallengeJointNames[];
 
 char *g_kartModelFileNames[3][13][3] = {
     "cart_mario.dat", "cart_mario_mid.dat", "cart_mario_low.dat", "cart_luigi.dat",
@@ -3296,29 +3296,26 @@ char *g_pcLandChallengeJointNames[18] = {
     "PC_land_long_alpha_joint", 0, "PC_land_short_normal_joint", "PC_land_long_normal_joint",
     "PC_land_short_reverse_joint", "PC_land_long_reverse_joint",
 };
-void *g_kpCastleChallengeJointNames[88] = {
-    (void *)"KP_castle_share_road_joint", (void *)"KP_castle_short_road_joint", (void *)"KP_castle_long_road_joint", (void *)"KP_castle_short_branch_joint",
-    (void *)"KP_castle_long_branch_joint", (void *)"KP_castle_short_occlusion_joint", (void *)"KP_castle_long_occlusion_joint", (void *)"KP_castle_short_branch_joint",
-    (void *)"KP_castle_long_branch_joint", (void *)"KP_castle_opac_joint", (void *)"KP_castle_alpha_joint", (void *)"KP_castle_short_alpha_joint",
-    (void *)"KP_castle_long_alpha_joint", (void *)"KP_castle_nofog_joint", (void *)"KP_castle_short_normal_joint", (void *)"KP_castle_long_normal_joint",
-    (void *)"KP_castle_short_reverse_joint", (void *)"KP_castle_long_reverse_joint", 0, (void *)0xBF800000,
-    (void *)0xBF800000, 0, 0, (void *)"poihana_b.dat",
-    (void *)"test_course_poihana_b_joint", 0, (void *)0xBF800000, (void *)0xBF800000,
-    0, 0, (void *)"poihana_r.dat", (void *)"test_course_poihana_r_joint",
-    0, (void *)0x42C80000, (void *)0xC4160000, 0,
-    0, (void *)"p_flower.dat", (void *)"test_course_p_flower_joint", 0,
-    (void *)0x42C80000, (void *)0xC3C80000, 0, 0,
-    (void *)"kinopio_byebye.dat", (void *)"test_course_kinopio_byebye_joint", 0, (void *)0x42C80000,
-    (void *)0xC3C80000, 0, 0, (void *)"kinopio_jump.dat",
-    (void *)"test_course_kinopio_jump_joint", 0, (void *)0x42C80000, (void *)0xC3C80000,
-    0, 0, (void *)"kinopio_sit.dat", (void *)"test_course_kinopio_sit_joint",
-    0, (void *)0xBF800000, (void *)0xBF800000, 0,
-    0, (void *)"test_course_f_ship.dat", (void *)"test_course_f_ship_joint", 0,
-    (void *)0x43480000, (void *)0xC4960000, 0, 0,
-    (void *)"test_course_start_gate.dat", (void *)"test_course_start_gate_joint", (void *)0x01000000, (void *)0x42C80000,
-    (void *)0xC4960000, 0, 0, (void *)"test_course_coconut.dat",
-    (void *)"test_course_coconut_joint", 0, 0, 0,
-    0, 0, 0, 0,
+char *g_kpCastleChallengeJointNames[18] = {
+    "KP_castle_share_road_joint", "KP_castle_short_road_joint", "KP_castle_long_road_joint", "KP_castle_short_branch_joint",
+    "KP_castle_long_branch_joint", "KP_castle_short_occlusion_joint", "KP_castle_long_occlusion_joint", "KP_castle_short_branch_joint",
+    "KP_castle_long_branch_joint", "KP_castle_opac_joint", "KP_castle_alpha_joint", "KP_castle_short_alpha_joint",
+    "KP_castle_long_alpha_joint", "KP_castle_nofog_joint", "KP_castle_short_normal_joint", "KP_castle_long_normal_joint",
+    "KP_castle_short_reverse_joint", "KP_castle_long_reverse_joint",
+};
+/* The test course's objects. No course row names them (nothing in the game
+ * reads this table), so the symbol table had them inside the joint names. */
+CourseObject g_testCourseObjects[10] = {
+    { 0, { 0 }, -1.0f, -1.0f, 0, 0, "poihana_b.dat", "test_course_poihana_b_joint" },
+    { 0, { 0 }, -1.0f, -1.0f, 0, 0, "poihana_r.dat", "test_course_poihana_r_joint" },
+    { 0, { 0 }, 100.0f, -600.0f, 0, 0, "p_flower.dat", "test_course_p_flower_joint" },
+    { 0, { 0 }, 100.0f, -400.0f, 0, 0, "kinopio_byebye.dat", "test_course_kinopio_byebye_joint" },
+    { 0, { 0 }, 100.0f, -400.0f, 0, 0, "kinopio_jump.dat", "test_course_kinopio_jump_joint" },
+    { 0, { 0 }, 100.0f, -400.0f, 0, 0, "kinopio_sit.dat", "test_course_kinopio_sit_joint" },
+    { 0, { 0 }, -1.0f, -1.0f, 0, 0, "test_course_f_ship.dat", "test_course_f_ship_joint" },
+    { 0, { 0 }, 200.0f, -1200.0f, 0, 0, "test_course_start_gate.dat", "test_course_start_gate_joint" },
+    { 1, { 0 }, 100.0f, -1200.0f, 0, 0, "test_course_coconut.dat", "test_course_coconut_joint" },
+    { 0 },
 };
 #include "game/types/CourseData.h"
 

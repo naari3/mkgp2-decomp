@@ -1756,3 +1756,4 @@ include path (`MslObject` in configure.py).
 - 2026-12-23 lane 1: triforce/amcoin_tables.c is merged into triforce/amcoin.c as well (`DefaultConfig`, `CoinTable` at the top).
 - 2026-12-23 lane 1: sysdolphin/baselib/lobj_constants.c is gone: its .sdata2 is lobj.c's own literal pool again (`lbl_806DCBFC` is the literal 50.0F; setup_*_lightobj are plain statics as in melee). The `lbl_806DCBE0`..`lbl_806DCC00` names in symbols.txt stay.
 - 2026-12-23 lane 1: triforce/amuart_state.c is merged into triforce/amuart.c (`g_amUart`, `g_amUartRxBuffer` defined at its end).
+- 2026-12-23 lane 2: clGame.c `g_kpCastleChallengeJointNames` is `char *[18]` (size 0x48 in symbols.txt) and the rest of the old 88-word object is the new symbol `g_testCourseObjects` (`CourseObject[10]`, .data 0x8040B7F4, size 0x118; the test course's objects, which no course row names).
