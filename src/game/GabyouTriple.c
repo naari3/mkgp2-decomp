@@ -27,7 +27,6 @@ typedef float Mtx44[4][4];
 
 
 
-extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outGroundY, int mode);
 extern void Mtx44_GetTranslation_RowMajor(void *, void *);
 extern void Vec3_Subtract_DestFirst(Vec *dst, const Vec *a, const Vec *b);
 extern void Vec3_Add_DestFirst(Vec *dst, const Vec *a, const Vec *b);

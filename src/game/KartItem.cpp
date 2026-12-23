@@ -2735,7 +2735,8 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     int special=-1;
     if (g_cupId==CUP_RB_CHALLENGE && id==6) { characterId=CHARA_MARIO; special=(g_roundIndex>=4) ? 1 : 0; }
     int heap=HeapStats_DumpForTag("driver",0);
-    KartModelFiles *model; CharacterEntry *character;
+    KartModelFiles *model;
+    CharacterEntry *character;
     if (special>=0) {
         model=GetKartModelNameEntry(characterId,1);
         character=&s_specialCharacterEntries[special];
@@ -2743,13 +2744,17 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
         model=GetKartModelNameEntry(characterId,mode);
         character=GetCharacterDataEntry(characterId);
     }
-    this->slot=id; this->chara=characterId;
+    this->slot=id;
+    this->chara=characterId;
     this->model=new clNormal3D((const char *)model->full,0);
     this->driver=new clNormal3D((const char *)character->file,0);
     this->animation=new clNormal3D((const char *)character->anim,0);
     this->other=new clNormal3D((const char *)character->other,0);
     this->homingMarker=new HomingMarker(this);
-    this->a22C=a22C; this->rank=slot; this->raceSlot=slot; this->lapSegment=0;
+    this->a22C=a22C;
+    this->rank=slot;
+    this->raceSlot=slot;
+    this->lapSegment=0;
     if (!this->model || !this->driver || !this->animation || !this->other) return 0;
     if (mode==2 || mode==3) { this->lodMid=0; this->lodFar=0; }
     else { this->lodMid=new clNormal3D((const char *)model->mid,0); this->lodFar=new clNormal3D((const char *)model->low,0); }
@@ -2796,7 +2801,10 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
         this->handFinJoint=0;
         this->handGoo=ResolveJointByName(this->driver,g_jointNameHandGoo);
         this->handPa=ResolveJointByName(this->driver,g_jointNameHandPa);
-        this->fireJoint=0; this->headHappyJoint=0; this->headNormalJoint=0; this->headSadJoint=0;
+        this->fireJoint=0;
+        this->headHappyJoint=0;
+        this->headNormalJoint=0;
+        this->headSadJoint=0;
     } else {
         this->info=ResolveJointByName(this->driver,mario_cart_info_null_joint[characterId]);
         this->head=ResolveJointByName(this->driver,chara_mario_head_null_joint[characterId]);
@@ -2805,14 +2813,17 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
         if (this->chara==CHARA_BOWSER) this->fireJoint=ResolveJointByName(this->driver,"chara_koopa_fire_null_joint");
         else this->fireJoint=0;
         if (this->chara==CHARA_MAMETCH) {
-            this->handGoo=0; this->handPa=0;
+            this->handGoo=0;
+            this->handPa=0;
             this->headHappyJoint=ResolveJointByName(this->driver,sMametchiHappyHeadJoint);
             this->headNormalJoint=ResolveJointByName(this->driver,sMametchiNormalHeadJoint);
             this->headSadJoint=ResolveJointByName(this->driver,sMametchiSadHeadJoint);
         } else {
             this->handGoo=ResolveJointByName(this->driver,chara_mario_hand_goo_joint[characterId]);
             this->handPa=ResolveJointByName(this->driver,chara_mario_hand_pa_joint[characterId]);
-            this->headHappyJoint=0; this->headNormalJoint=0; this->headSadJoint=0;
+            this->headHappyJoint=0;
+            this->headNormalJoint=0;
+            this->headSadJoint=0;
         }
     }
     this->itemBus=(struct ItemEffectBus *)new EffectBus(this);
@@ -2844,7 +2855,8 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     if (this->headSadJoint) JObj_Hide(this->driver,this->headSadJoint,0x10);
     this->engineRestY=KartDriver_GetJointByIdx(this,8)->value;
     this->bodyRestY=KartDriver_GetJointByIdx(this,9)->value;
-    this->sway=1.0f; this->swayPhase=0.0f;
+    this->sway=1.0f;
+    this->swayPhase=0.0f;
     if (g_raceCamera) {
         if (mode==2 || mode==3) this->shadow=new clNormal3D(mario_sp_shadow_dat[characterId],0);
         else this->shadow=new clNormal3D(mario_shadow_dat[characterId],0);
@@ -2853,7 +2865,8 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     } else this->shadow=0;
     this->accessory=new clNormal3D((const char *)lbl_802EAD0C,0);
     if (this->accessory) {
-        this->showAccessory=0; this->equipTimer=0;
+        this->showAccessory=0;
+        this->equipTimer=0;
         this->bazookaItemJoint=ResolveJointByName(this->accessory,lbl_802EAD20);
         this->bazookaBananaJoint=ResolveJointByName(this->accessory,lbl_802EAD44);
         this->bazookaPoisonBananaJoint=ResolveJointByName(this->accessory,lbl_802EAD60);

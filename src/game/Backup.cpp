@@ -700,14 +700,18 @@ static inline void FinishBootBackup(char *backup) {
 extern "C" void GameBoot_Init() {
     OperationClockState_Reset(&g_operationClock);
     OperationClockState_StartTick(&g_operationClock);
-    g_scheduleGateReload = 1; g_scheduleGateValue = 0;
-    g_backupWriteDelay = 0; g_backupAvailable = 1;
-    g_bootCountdownFrames = 0x708; g_frameCounter = 0;
+    g_scheduleGateReload = 1;
+    g_scheduleGateValue = 0;
+    g_backupWriteDelay = 0;
+    g_backupAvailable = 1;
+    g_bootCountdownFrames = 0x708;
+    g_frameCounter = 0;
     Backup_LoadFromMemoryOrInit();
     Backup_ClearBookkeeping();
     SnapshotBootBackup();
     memcpy(&g_backupReadDesc, "MARIO KART", 8);
-    g_backupReadDesc.size = 0x6a20; g_backupReadDesc.type = 0x11;
+    g_backupReadDesc.size = 0x6a20;
+    g_backupReadDesc.type = 0x11;
     if (BackupReadConfigured(0, &g_backupData, &g_backupReadDesc) != 0 || g_backupData.head.tag != 15 || g_backupData.head.a08 != 0) {
         Backup_LoadFromMemoryOrInit();
         Backup_ClearHiScores();

@@ -222,8 +222,12 @@ clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashT
     indicator->SetBackHandlePos(576.0f, 376.0f);
     SpritePairOwner_Reset(indicator);
     indicator->FadeIn();
-    grp[0] = 0; grp[1] = 0; grp[2] = 0;
-    grp[3] = 0; grp[4] = 0; grp[5] = 0;
+    grp[0] = 0;
+    grp[1] = 0;
+    grp[2] = 0;
+    grp[3] = 0;
+    grp[4] = 0;
+    grp[5] = 0;
     PlayerData *pd = &g_playerData;
     datePage = pd->camera;
     dateMode = pd->live;
@@ -246,10 +250,18 @@ clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashT
         SpriteAnimParamBlock_SetAnimParamCached(grp[4], 0x15D2, 0x1ECD);
     }
     for (i = 0; i < 12; i++) text[i] = new TextManager();
-    text[0]->font = 1; text[1]->font = 1; text[2]->font = 1;
-    text[3]->font = 1; text[4]->font = 1; text[5]->font = 1;
-    text[6]->font = 0; text[7]->font = 0; text[8]->font = 0;
-    text[9]->font = 0; text[10]->font = 0; text[11]->font = 0;
+    text[0]->font = 1;
+    text[1]->font = 1;
+    text[2]->font = 1;
+    text[3]->font = 1;
+    text[4]->font = 1;
+    text[5]->font = 1;
+    text[6]->font = 0;
+    text[7]->font = 0;
+    text[8]->font = 0;
+    text[9]->font = 0;
+    text[10]->font = 0;
+    text[11]->font = 0;
     TexMgr_SetTexture(text[0], "1/8");
     TexMgr_SetTexture(text[1], GetTextureByIdAndLang(0x76, -1));
     TexMgr_SetTextureW(text[2], pd);
@@ -403,8 +415,13 @@ void clFlowCCDate::Unk14() {}
 
 clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), paramId(0x1E1D), first(0), indicator(0) {
     PlayerData *pd = &g_playerData;
-    grp[0] = 0; grp[1] = 0; grp[2] = 0; grp[3] = 0;
-    grp[4] = 0; grp[5] = 0; grp[6] = 0;
+    grp[0] = 0;
+    grp[1] = 0;
+    grp[2] = 0;
+    grp[3] = 0;
+    grp[4] = 0;
+    grp[5] = 0;
+    grp[6] = 0;
     indicator = new SpritePairOwner(-1, 0x4A, -1, 0x1875, 4);
     indicator->SetBackPos(597.0f + slide, 344.0f);
     indicator->SetBackHandlePos(597.0f + slide, 380.0f);
@@ -426,22 +443,33 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
             x = kItemX[col];
             y = kItemY[row];
             cards[i].Show(x, y, 1.0f);
-            cards[i].colors[0] = 0xC3CDF0FF; cards[i].colors[1] = 0xC3CDF0FF;
-            cards[i].colors[2] = 0xC3CDF0FF; cards[i].colors[3] = 0xC3CDF0FF;
-            cards[i].scaleX = 0.6f; cards[i].scaleY = 0.6f;
+            cards[i].colors[0] = 0xC3CDF0FF;
+            cards[i].colors[1] = 0xC3CDF0FF;
+            cards[i].colors[2] = 0xC3CDF0FF;
+            cards[i].colors[3] = 0xC3CDF0FF;
+            cards[i].scaleX = 0.6f;
+            cards[i].scaleY = 0.6f;
             handles[i] = SpriteHandle_CreateDefault(&cards[i], 4);
         }
     }
     ResCtrl rc;
-    rc.blendMode = 1; rc.blendSrc = 1; rc.blendDst = 1;
+    rc.blendMode = 1;
+    rc.blendSrc = 1;
+    rc.blendDst = 1;
     rc.resId = 0x1E3D;
     rc.Show(320.0f, 154.0f, 1.0f);
-    rc.scaleX = 1.2f; rc.scaleY = 1.0f;
+    rc.scaleX = 1.2f;
+    rc.scaleY = 1.0f;
     handle = SpriteHandle_CreateDefault(&rc, 4);
     for (i = 0; i < 8; i++) text[i] = new TextManager();
-    text[0]->font = 1; text[1]->font = 1;
-    text[2]->font = 0; text[3]->font = 0; text[4]->font = 0;
-    text[5]->font = 0; text[6]->font = 0; text[7]->font = 0;
+    text[0]->font = 1;
+    text[1]->font = 1;
+    text[2]->font = 0;
+    text[3]->font = 0;
+    text[4]->font = 0;
+    text[5]->font = 0;
+    text[6]->font = 0;
+    text[7]->font = 0;
     TexMgr_SetTexture(text[0], "2/8");
     TexMgr_SetTexture(text[1], GetTextureByIdAndLang(0x7E, -1));
     TexMgr_SetTexture(text[2], GetTextureByIdAndLang(0x79, -1));
@@ -454,8 +482,11 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
     TexMgr_SetTexture(text[5], " ");
     TexMgr_SetTexture(text[6], " ");
     TexMgr_SetTexture(text[7], " ");
-    text[0]->advance = -6.0f; text[2]->advance = -1.0f; text[1]->advance = -2.0f;
-    text[3]->advance = -1.0f; text[4]->advance = -1.0f;
+    text[0]->advance = -6.0f;
+    text[2]->advance = -1.0f;
+    text[1]->advance = -2.0f;
+    text[3]->advance = -1.0f;
+    text[4]->advance = -1.0f;
     TexMgr_SetPos(text[0], kItemTextPos[0].x, kItemTextPos[0].y);
     TexMgr_SetPos(text[1], kItemTextPos[1].x, kItemTextPos[1].y);
     TexMgr_SetPos(text[2], kItemTextPos[2].x, kItemTextPos[2].y);
@@ -509,10 +540,13 @@ int clFlowCCItem::Update() {
                 }
             }
             ResCtrl_Clear(&rc);
-            rc.blendMode = 1; rc.blendSrc = 1; rc.blendDst = 1;
+            rc.blendMode = 1;
+            rc.blendSrc = 1;
+            rc.blendDst = 1;
             rc.resId = 0x1E3D;
             rc.Show(320.0f, 154.0f, 1.0f);
-            rc.scaleX = 1.2f; rc.scaleY = 1.0f;
+            rc.scaleX = 1.2f;
+            rc.scaleY = 1.0f;
             SpriteHandle_Destroy(handle);
             handle = SpriteHandle_CreateDefault(&rc, 6);
         }
@@ -644,9 +678,14 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0)
     }
     int i;
     for (i = 0; i < 8; i++) text[i] = new TextManager();
-    text[0]->font = 1; text[1]->font = 1;
-    text[2]->font = 0; text[3]->font = 0; text[4]->font = 0;
-    text[5]->font = 0; text[6]->font = 0; text[7]->font = 0;
+    text[0]->font = 1;
+    text[1]->font = 1;
+    text[2]->font = 0;
+    text[3]->font = 0;
+    text[4]->font = 0;
+    text[5]->font = 0;
+    text[6]->font = 0;
+    text[7]->font = 0;
     TexMgr_SetTexture(text[0], "%d/8", this->which == 0 ? 3 : 4);
     TexMgr_SetTexture(text[1], GetTextureByIdAndLang(0x80, -1));
     TexMgr_SetTexture(text[2], GetTextureByIdAndLang(0x79, -1));
@@ -661,8 +700,11 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0)
     TexMgr_SetTexture(text[5], " ");
     TexMgr_SetTexture(text[6], " ");
     TexMgr_SetTexture(text[7], " ");
-    text[0]->advance = -6.0f; text[2]->advance = -1.0f; text[1]->advance = -2.0f;
-    text[3]->advance = -1.0f; text[4]->advance = -1.0f;
+    text[0]->advance = -6.0f;
+    text[2]->advance = -1.0f;
+    text[1]->advance = -2.0f;
+    text[3]->advance = -1.0f;
+    text[4]->advance = -1.0f;
     TexMgr_SetPos(text[0], kCharaTextPos[0].x, kCharaTextPos[0].y);
     TexMgr_SetPos(text[1], kCharaTextPos[1].x, kCharaTextPos[1].y);
     TexMgr_SetPos(text[2], kCharaTextPos[2].x, kCharaTextPos[2].y);

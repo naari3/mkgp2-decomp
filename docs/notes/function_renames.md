@@ -1432,6 +1432,23 @@ host build gets the same behaviour from its own `std::vector`.
 `WarpZone::operator=` is declared (it calls itself in the image and is never
 reached); host code must not assign WarpZone objects.
 
+## STLContainer is a std::map (12-23, fable thread)
+
+`src/game/NoOpStubs_38f54.c`, `src/game/Allocator_Deallocate.cpp`,
+`src/game/Stub_NoOp_38f80.c` and `include/game/STLContainerPrivate.h` are
+removed; `src/game/STLContainer.cpp` (0x80038824..0x80038F84) is now a global
+`std::map<int, int> g_stlMap` and one function that inserts into it (the
+function is not in the image). No function symbol changed its name: the
+image names (`STLContainer_*`, `Stub_NoOp_38dd0/38f54/38f58/38f80`,
+`Allocator_Deallocate`, `ClStrPcb_Dtor`, `SharedPtr_Init`) are kept and
+mapped from the MSL names in tools/extab_user_renames.json. One data symbol
+did: `STLContainer_GlobalInit_854_bss_80598554` is `g_stlMap`.
+
+For the port: the unit includes `<map>`, which port/compat/include does not
+have yet (tools/host_check.py reports "'map' file not found" until it does).
+Nothing in the game uses the map, so a minimal `std::map` with `insert` and
+`std::make_pair` is enough.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
@@ -1822,3 +1839,8 @@ reached); host code must not assign WarpZone objects.
 - 2026-12-23 lane 1: sysdolphin/baselib/state_render.c, state_color.c and state_cache.c (and state_private.h) are joined into state.c in that order; the unit builds with GC/2.7 (all of it matches there). splits: state.c .text 0x802C0938-0x802C1518 plus .sbss 0x806D20D0-0x806D2110 and .sdata2 0x806DCBB8-0x806DCBC8.
 - 2026-12-23 lane 2: clGame.c `g_courseCoinTables` is `CoinSpawn *[8][2][2][2]` and `GetCoinSpawnTable` returns `CoinSpawn *` (CoinSystem.c already declared it so). include/game/types/PlayerData.h gains `enum PlayerDataSize` (PLAYERDATA_ITEM_COUNT 0x79, PLAYERDATA_EXTRA_COUNT 0x69, PLAYERDATA_NO_LAST_ITEM 0x7F) for the array sizes. KartItemRender.cpp and DbgMenu.cpp include dolphin/gx/GXEnum.h and get `-i include/libc` in configure.py; SpriteHandle.cpp drops its own memset declaration. No symbol names changed.
 - 2026-12-23 lane 2: clGame.c `g_courseCoinTables` is `CoinSpawn *[8][2][2][2]` and `GetCoinSpawnTable` returns `CoinSpawn *` (CoinSystem.c already declared it so). include/game/types/PlayerData.h gains `enum PlayerDataSize` (PLAYERDATA_ITEM_COUNT 0x79, PLAYERDATA_EXTRA_COUNT 0x69, PLAYERDATA_NO_LAST_ITEM 0x7F) for the array sizes. KartItemRender.cpp and DbgMenu.cpp include dolphin/gx/GXEnum.h and get `-i include/libc` in configure.py; SpriteHandle.cpp drops its own memset declaration. clGame.c defines `g_playerRenderObj` as `struct KartDriver *`, as clGame.h declares it. No symbol names changed.
+- 2026-12-23 lane 1: src/init/__exception.s moved to src/TRK_MINNOW_DOLPHIN/__exception.s (MetroTRK file; still listed in the init_sdk lib of configure.py because it sits in .init).
+- 2026-12-23 lane 1: clMnPopup.cpp: its .sdata2 pool (game/autodata/sdata2_806DA910.c and sdata2_806DAAD8.c, removed) is literals again; clMnPopup .sdata2 0x806DA910-0x806DAAF8. New names: g_namCamHintJp (was lbl_806DA94C) and g_namCamHintEn (lbl_806DA9EC), the NamCamFlow shutter hint tables defined in clMnPopup.cpp; their lines kNamCamHintJpLine1/2 (clMnPopup_rodata_803C0784/07A8), kNamCamHintEnLine1/2 (lbl_803C10E4/10FC); kPopupBlank (lbl_806DAA80, a named " "). The clMnPopup @N keys in tools/extab_user_renames.json moved.
+- 2026-12-23 lane 1: clFlowBtPlease.cpp: game/autodata/sdata2_806D9F70.c (its short character names) is literals again; the clFlowBtPlease @N keys in tools/extab_user_renames.json moved.
+- 2026-12-23 lane 2: signature and member types only, no symbol names changed: CourseTables.c's Course_GetName/Cup_GetName/Round_GetName/Chara_GetName and GetTextureByIdAndLang return `const char *` (CourseTables.h's Cup_GetName said int); Terrain.h's Terrain_GetGroundHeight takes `float *outNormal, unsigned int *outAttr`; clNormal3D.h's JObjTree_TranslateAndMul and ObjectTree_BlendOrCopy_Timed take `HSD_JObj *` joints; KartDriver::ground[4] and clCGameKP's lavaJointA..C are `HSD_JObj *`; CardCreate_Page's g_testModeSprite is `Sprite *`; RivalRun declares g_weatherSystem as `WeatherSystem *`.
+- 2026-12-23 lane 2: signature and member types only, no symbol names changed: CourseTables.c's Course_GetName/Cup_GetName/Round_GetName/Chara_GetName and GetTextureByIdAndLang return `const char *` (CourseTables.h's Cup_GetName said int); Terrain.h's Terrain_GetGroundHeight takes `float *outNormal, unsigned int *outAttr`; clNormal3D.h's JObjTree_TranslateAndMul and ObjectTree_BlendOrCopy_Timed take `HSD_JObj *` joints; KartDriver::ground[4] and clCGameKP's lavaJointA..C are `HSD_JObj *`; CardCreate_Page's g_testModeSprite is `Sprite *`; RivalRun declares g_weatherSystem as `WeatherSystem *`. clGame.c defines g_playerDataBackup as `PlayerData` (was `unsigned char[0x1DC]`); TEXPalette_GetTotalLoadedSize returns `unsigned int`.

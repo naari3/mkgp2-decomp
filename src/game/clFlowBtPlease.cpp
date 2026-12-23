@@ -28,8 +28,6 @@ extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag, g_localPcbRole, g_chara
 extern unsigned char g_lakituStartAnimDone, g_autoAccelerate, g_rendererGateFlag;
 extern PlayerData g_playerData;
 extern struct RankLog *g_rankLog;
-extern const char lbl_806D9F70[], lbl_806D9F78[], lbl_806D9F80[], lbl_806D9F88[];
-extern const char lbl_806D9F90[], lbl_806D9F98[], lbl_806D9FA0[];
 
 #include "game/clGame.h"
 unsigned char IsSyncReached();
@@ -146,15 +144,15 @@ static const float rankingMirrorX[16] = {
 /* Indexed by character; RankingCharacterName shows the katakana row when
  * isJapanese() returns 0. */
 static const char *characterNamesKana[13] = {
-    lbl_806D9F70, nameLuigiKana, lbl_806D9F78, lbl_806D9F80,
-    lbl_806D9F88, nameKinopioKana, nameDonkeyKana, nameYoshiKana,
+    "マリオ", nameLuigiKana, "ワリオ", "ピーチ",
+    "クッパ", nameKinopioKana, nameDonkeyKana, nameYoshiKana,
     namePacmanKana, nameMsPacmanKana, nameAkabeiKana, nameWaluigiKana,
     nameMametchiKana
 };
 static const char *characterNamesRoman[13] = {
     nameMarioRoman, nameLuigiRoman, nameWarioRoman, namePeachRoman,
-    nameKingRoman, nameToadRoman, lbl_806D9F90, nameYoshiRoman,
-    lbl_806D9F98, nameMsPacmanRoman, lbl_806D9FA0, nameWaluigiRoman,
+    nameKingRoman, nameToadRoman, "ＤＫ", nameYoshiRoman,
+    "ＰＡＣ", nameMsPacmanRoman, "ＲＥＤ", nameWaluigiRoman,
     nameMametchiRoman
 };
 

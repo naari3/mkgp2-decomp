@@ -278,13 +278,17 @@ extern "C" unsigned char SpecialFaceMesh_Raycast(clPlaneHitManager *self,
 }
 
 static inline void SetVector(Vec3c *v, float x, float y, float z) {
-    v->x = x; v->y = y; v->z = z;
+    v->x = x;
+    v->y = y;
+    v->z = z;
 }
 static inline void CrossVector(Vec3c *out, const Vec3c *a, const Vec3c *b) {
     float x = a->y * b->z - a->z * b->y;
     float y = a->z * b->x - a->x * b->z;
     float z = a->x * b->y - a->y * b->x;
-    out->x = x; out->y = y; out->z = z;
+    out->x = x;
+    out->y = y;
+    out->z = z;
 }
 static inline void Normalize(Vec3c *v) {
     float yy = v->y * v->y;
@@ -295,7 +299,9 @@ static inline void Normalize(Vec3c *v) {
     if (len <= 0.0f) { v->x = v->y = v->z = 0.0f; }
     else {
         float inv = 1.0f / len;
-        v->x *= inv; v->y *= inv; v->z *= inv;
+        v->x *= inv;
+        v->y *= inv;
+        v->z *= inv;
     }
 }
 extern "C" inline void SpecialFace_BuildPlaneAndEdges(SpecialFaceNative *self, const SpecialFaceSource *src) {
@@ -311,7 +317,9 @@ extern "C" inline void SpecialFace_BuildPlaneAndEdges(SpecialFaceNative *self, c
         src->vertices[2].z - src->vertices[0].z);
     Normalize(&b);
     CrossVector(&b, &a, &b);
-    self->normal.x = b.x; self->normal.y = b.y; self->normal.z = b.z;
+    self->normal.x = b.x;
+    self->normal.y = b.y;
+    self->normal.z = b.z;
     self->distance = b.x * src->vertices[0].x + b.y * src->vertices[0].y + b.z * src->vertices[0].z;
     for (int i = 0; i < src->count; i++) {
         int next = (i + 1) % src->count;

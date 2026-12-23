@@ -13,17 +13,37 @@ unsigned char g_cardRenewSaving;
 int g_cardRenewWriteStep;
 }
 clMnCardRenew::clMnCardRenew(int mode_,int id) : clMnCardT0Interface(id) {
-    resumeState=5; mode=mode_; delay=0; coins=CreditMgr_GetCoinCount(0,-1);
-    first=1; slot=3; changing=0; unavailable=0; inputDelay=0; choice=0; text=0; mark=0;
-    state=0; subState=0; timer=1201;
-    CreditMgr_SetActiveSlot(slot); CreditHud_SetActiveSlot(slot);
-    prompt=new CoinCounter(slot); text=new FlowPanel; mark=new SpritePairOwner(0x74,0x4a,0x1874,0x1875,3);
-    mark->SetFrontPos(346.0f,454.0f); mark->SetFrontHandlePos(400.0f,450.0f);
-    mark->SetBackPos(193.0f,450.0f); mark->SetBackHandlePos(244.0f,450.0f); SpritePairOwner_Reset(mark);
+    resumeState=5;
+    mode=mode_;
+    delay=0;
+    coins=CreditMgr_GetCoinCount(0,-1);
+    first=1;
+    slot=3;
+    changing=0;
+    unavailable=0;
+    inputDelay=0;
+    choice=0;
+    text=0;
+    mark=0;
+    state=0;
+    subState=0;
+    timer=1201;
+    CreditMgr_SetActiveSlot(slot);
+    CreditHud_SetActiveSlot(slot);
+    prompt=new CoinCounter(slot);
+    text=new FlowPanel;
+    mark=new SpritePairOwner(0x74,0x4a,0x1874,0x1875,3);
+    mark->SetFrontPos(346.0f,454.0f);
+    mark->SetFrontHandlePos(400.0f,450.0f);
+    mark->SetBackPos(193.0f,450.0f);
+    mark->SetBackHandlePos(244.0f,450.0f);
+    SpritePairOwner_Reset(mark);
 }
 
 clMnCardRenew::~clMnCardRenew() {
-    CreditMgr_SetActiveSlot(0); CreditHud_SetActiveSlot(0); delete prompt;
+    CreditMgr_SetActiveSlot(0);
+    CreditHud_SetActiveSlot(0);
+    delete prompt;
     if(text) delete text;
     if(choice) delete choice;
     if(mark) SpritePairOwner_dtor(mark,1);
@@ -41,22 +61,33 @@ void clMnCardRenew::Select() {
     this->coins=coins;
     bool noCredit=CreditUnavailable(this);
     if(noCredit && this->unavailable!=noCredit && this->changing==0 && this->cursor>0) {
-        this->fader->Set(0,15,15); this->changing=1; this->state=6; this->resumeState=5;
+        this->fader->Set(0,15,15);
+        this->changing=1;
+        this->state=6;
+        this->resumeState=5;
     }
     if(in->held==1) {
         if(this->cursor==0) {
             UiSE_Decide2();
             if(CreditMgr_GetCreditCount(this->slot)<=0) {
-                this->state=10; this->subState=4; this->timer=-1; this->mark->FadeOut();
+                this->state=10;
+                this->subState=4;
+                this->timer=-1;
+                this->mark->FadeOut();
             } else {
-                CoinCounter_Show(this->prompt); this->state=8;
+                CoinCounter_Show(this->prompt);
+                this->state=8;
                 if(this->first) { this->first=0; this->timer=1201; }
             }
         } else {
-            UiSE_Decide2(); clMnSetting_Destroy(); g_cardRenewSaving=0;
+            UiSE_Decide2();
+            clMnSetting_Destroy();
+            g_cardRenewSaving=0;
             if((int)g_playerData.cardState==2) { PlayerData_ResetForFlow(); this->state=this->mode==1 ? 9 : 11; }
             else this->state=11;
-            this->subState=0; this->timer=-1; this->mark->FadeOut();
+            this->subState=0;
+            this->timer=-1;
+            this->mark->FadeOut();
         }
     }
     if(this->timer>0) --this->timer;
@@ -65,7 +96,8 @@ void clMnCardRenew::Select() {
     UiSE_CountdownTick(this->timer);
     if(oldCursor!=this->cursor) UiSE_SelectChange();
     if(this->timer<=0 && this->state==5) {
-        PlayerData_ResetForFlow(); clMnSetting_Destroy();
+        PlayerData_ResetForFlow();
+        clMnSetting_Destroy();
         if(this->cursor==0) { this->fader->Set(0,15,15); this->state=7; this->subState=0; }
         else {
             UiSE_Decide2();
@@ -81,12 +113,14 @@ void clMnCardRenew::Select() {
 }
 
 void clMnCardRenew::SelectNo() {
-    ChoicePanel_Choose(this->choice,0,0); this->fader->Step();
+    ChoicePanel_Choose(this->choice,0,0);
+    this->fader->Step();
     if(this->fader->Done()) { this->cursor=0; UiSE_Decide2(); this->state=this->resumeState; }
 }
 
 void clMnCardRenew::SelectYes() {
-    ChoicePanel_Choose(this->choice,1,0); this->fader->Step();
+    ChoicePanel_Choose(this->choice,1,0);
+    this->fader->Step();
     if(this->fader->Done()) { this->cursor=1; UiSE_Decide2(); this->state=this->resumeState; }
 }
 
@@ -95,9 +129,12 @@ void clMnCardRenew::Eject() {
     switch(this->subState) {
     case 0:
         if((unsigned char)(this->text->state==0)==1) {
-            this->text->autoClose=0; this->subState=1; this->fader->Set(0,g_cardRenewFadeLength,(short)g_cardRenewFadeLength);
+            this->text->autoClose=0;
+            this->subState=1;
+            this->fader->Set(0,g_cardRenewFadeLength,(short)g_cardRenewFadeLength);
             if(g_cardRenewSaving==1) clFlowKart_SetupTextLayout(this->text,3); else clFlowKart_SetupTextLayout(this->text,2);
-            card_eject_init(); g_playerData.Reset(1);
+            card_eject_init();
+            g_playerData.Reset(1);
         } break;
     case 1:
         if(card_eject_state_machine()) {
@@ -117,8 +154,13 @@ void clMnCardRenew::Create() {
     switch(this->subState) {
     case 4:
         if(this->text->state==0) {
-            card_save_trigger(1); this->text->Close(); clFlowKart_SetupTextLayout(this->text,10);
-            this->text->autoClose=0; this->subState=5; g_cardRenewSaving=1; g_cardRenewWriteStep=0;
+            card_save_trigger(1);
+            this->text->Close();
+            clFlowKart_SetupTextLayout(this->text,10);
+            this->text->autoClose=0;
+            this->subState=5;
+            g_cardRenewSaving=1;
+            g_cardRenewWriteStep=0;
         } break;
     case 5:
         if(CardSave_Tick()) {
@@ -161,16 +203,22 @@ void clMnCardRenew::Update() {
             if((unsigned char)g_playerData.legacyCard==0) { this->slot=3; this->text->Close(); clFlowKart_SetupTextLayout(this->text,8); }
             else { this->slot=4; this->text->Close(); clFlowKart_SetupTextLayout(this->text,12); }
         }
-        ItemDisplay_GetOrCreate()->Start(0x1ad6); CreditMgr_SetActiveSlot(this->slot);
-        this->fader->Set(0,g_cardRenewFadeLength,(short)g_cardRenewFadeLength); this->state=1; break;
+        ItemDisplay_GetOrCreate()->Start(0x1ad6);
+        CreditMgr_SetActiveSlot(this->slot);
+        this->fader->Set(0,g_cardRenewFadeLength,(short)g_cardRenewFadeLength);
+        this->state=1;
+        break;
     case 1:
         if(this->text->state==0) {
             if(pressed) PcbLink_GetInstance()->SetLamp0(0); else PcbLink_GetInstance()->SetLamp0(1);
             this->fader->Step();
             if(this->fader->Done() || pressed) {
                 if(Sci2Card_GetReceiptTestFlag()) {
-                    this->text->Close(); clFlowKart_SetupTextLayout(this->text,7);
-                    this->fader->Set(0,g_cardRenewFadeLength,(short)g_cardRenewFadeLength); this->delay=180; this->state=2;
+                    this->text->Close();
+                    clFlowKart_SetupTextLayout(this->text,7);
+                    this->fader->Set(0,g_cardRenewFadeLength,(short)g_cardRenewFadeLength);
+                    this->delay=180;
+                    this->state=2;
                 } else { this->text->Close(); this->state=3; }
             }
         } break;
@@ -180,14 +228,19 @@ void clMnCardRenew::Update() {
             this->fader->Step();
             if(this->delay!=0) --this->delay;
             else if(this->fader->Done() || pressed) {
-                this->text->Close(); PlayerData_ResetForFlow(); clMnSetting_Destroy();
-                g_cardRenewSaving=0; this->state=9; this->subState=0;
+                this->text->Close();
+                PlayerData_ResetForFlow();
+                clMnSetting_Destroy();
+                g_cardRenewSaving=0;
+                this->state=9;
+                this->subState=0;
             }
         } break;
     case 3:
         if(this->text->state==0) {
             if(!this->choice) this->choice=new ChoicePanel(0,0,5);
-            this->fader->Set(0,30,30); this->state=4;
+            this->fader->Set(0,30,30);
+            this->state=4;
         } break;
     case 4:
         this->fader->Step();
@@ -198,7 +251,8 @@ void clMnCardRenew::Update() {
             unsigned char noCredit;
             if(CreditMgr_GetPlayState(0)==3) noCredit=1;
             else if(CreditMgr_GetCreditCount(this->slot)==0) noCredit=1; else noCredit=0;
-            this->unavailable=noCredit; this->state=5;
+            this->unavailable=noCredit;
+            this->state=5;
             if(!this->choice) this->choice=new ChoicePanel(0,0,5);
             this->mark->FadeIn();
         }
@@ -222,7 +276,8 @@ void clMnCardRenew::Update() {
         break;
     }
     }
-    this->list->Update(); CoinCounter_Draw(this->prompt);
+    this->list->Update();
+    CoinCounter_Draw(this->prompt);
     if(this->text) { this->text->Update((oldState!=10 ? (unsigned char)pressed : 0) != 0); }
     if(this->choice) {
         if(this->state==5) ChoicePanel_Update(this->choice,in->dir,pressed);

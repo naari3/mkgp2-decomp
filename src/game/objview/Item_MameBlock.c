@@ -234,6 +234,18 @@ void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
         self->sprite.animated = 1;
     }
 }
+/* How a flying block ended (ItemObject::mode while state is 2): it found a
+ * kart, was knocked away by a hit (hitSource 1), timed out and drops, was
+ * struck by something else and orbits, or bounced off a wall. */
+enum MameBlockEnd {
+    MAMEBLOCK_HIT_KART = 0,
+    MAMEBLOCK_FADE = 1,
+    MAMEBLOCK_KNOCKED = 4,
+    MAMEBLOCK_TIMEOUT = 5,
+    MAMEBLOCK_STRUCK = 6,
+    MAMEBLOCK_WALL = 7
+};
+
 
 extern int g_ccClass;
 extern void Item_AccelClampVelocity(ItemObject *, float, float);
@@ -284,7 +296,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         ItemTracker_ReleaseLock(self);
         self->state = 2;
         self->step = 0;
-        self->mode = 0;
+        self->mode = MAMEBLOCK_HIT_KART;
         return;
     }
     if (self->hitState == 2) {
@@ -298,12 +310,12 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
             SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
             self->state = 2;
             self->step = 0;
-            self->mode = 4;
+            self->mode = MAMEBLOCK_KNOCKED;
             return;
         }
         self->state = 2;
         self->step = 0;
-        self->mode = 6;
+        self->mode = MAMEBLOCK_STRUCK;
         return;
     }
     if (Item_CheckWallCollision(self, &wall, 0)) {
@@ -313,7 +325,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
         self->state = 2;
         self->step = 0;
-        self->mode = 7;
+        self->mode = MAMEBLOCK_WALL;
         return;
     }
     if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->u14.groundY)) {
@@ -329,7 +341,7 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
         self->hitState = 0;
         self->state = 2;
         self->step = 0;
-        self->mode = 5;
+        self->mode = MAMEBLOCK_TIMEOUT;
     }
 }
 
@@ -404,22 +416,22 @@ void Item_Tick_MameBlock(ItemObject *self) {
         break;
     case 2:
         switch (self->mode) {
-        case 0:
+        case MAMEBLOCK_HIT_KART:
             Item_MameBlock_HitKart(self, state);
             break;
-        case 1:
+        case MAMEBLOCK_FADE:
             Fade(self, state);
             break;
-        case 4:
+        case MAMEBLOCK_KNOCKED:
             Fade(self, state);
             break;
-        case 6:
+        case MAMEBLOCK_STRUCK:
             Orbit(self, state);
             break;
-        case 7:
+        case MAMEBLOCK_WALL:
             Fade(self, state);
             break;
-        case 5:
+        case MAMEBLOCK_TIMEOUT:
             Drop(self, state);
             break;
         }

@@ -678,8 +678,11 @@ static inline void CoinCleanup()
     if (g_marioCoinModel) delete g_marioCoinModel;
     if (g_coinSparkleModel) delete g_coinSparkleModel;
     if (g_coinRows) MemoryManager_Free(g_coinRows);
-    g_itemCoinModel = 0; g_marioCoinModel = 0; g_coinSparkleModel = 0;
-    g_coinRows = 0; g_coinRowCount = 0;
+    g_itemCoinModel = 0;
+    g_marioCoinModel = 0;
+    g_coinSparkleModel = 0;
+    g_coinRows = 0;
+    g_coinRowCount = 0;
 }
 static inline void *CoinRankLog()
 {
@@ -720,8 +723,10 @@ extern "C" int CoinSystem_Init(CoinSpawn *table, int mode)
     if (mode == 0) goto fail;
     if (!IsCardValid()) mode = 1;
     g_coinChallengeBonusPending[0] = 0;
-    g_coinsCollectedBySlot[0] = 0; g_coinsCollectedBySlot[1] = 0;
-    g_coinsCollectedBySlot[2] = 0; g_coinsCollectedBySlot[3] = 0;
+    g_coinsCollectedBySlot[0] = 0;
+    g_coinsCollectedBySlot[1] = 0;
+    g_coinsCollectedBySlot[2] = 0;
+    g_coinsCollectedBySlot[3] = 0;
     g_itemCoinModel = new clNormal3D("item_coin.dat", 1);
     g_marioCoinModel = new clNormal3D("mario_coin.dat", 1);
     g_coinSparkleModel = new clNormal3D("k_kira13.dat", 1);
@@ -747,7 +752,9 @@ extern "C" int CoinSystem_Init(CoinSpawn *table, int mode)
     g_coinRows = (Coin *)AllocArray(g_coinRowCount * sizeof(Coin));
     if (!g_coinRows) goto fail;
     CoinFill(table, mode);
-    g_coinSparkDelay = 0; g_coinSparkAngleIdx = 0; g_coinSparkYIdx = 0;
+    g_coinSparkDelay = 0;
+    g_coinSparkAngleIdx = 0;
+    g_coinSparkYIdx = 0;
     {
         RoundResult *progress = RoundResult_GetInstance();
         progress->coinGoal = 0;

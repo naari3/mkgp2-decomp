@@ -14,6 +14,7 @@
  * emits the class names, RTTI, base list and vtable.
  */
 #include "game/miyazakishare/DListUtil.h"
+#include "game/types/HSD_JObj.h"
 #include "game/GameIds.h"
 #include "game/types/clWater.h"
 #include "game/types/clNormal3D.h"
@@ -89,7 +90,7 @@ struct WaterItem {
             pos.z = 0.5f * (min.z + max.z);
             Vec3_Subtract(&max, &pos, &min);
             radius = Vec3_Magnitude(&min);
-            HSD_JObjClearFlags(jobj, 0x10);
+            HSD_JObjClearFlags(jobj, JOBJ_HIDDEN);
         }
     }
     ~WaterItem() {

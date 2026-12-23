@@ -194,16 +194,27 @@ unsigned char clStream_IsPlaying(int); int WeatherSystem_PickVariant(int); int C
 void clCSSceneCardBrowse::Destroy() { delete this; }
 
 clCSSceneCardBrowse::clCSSceneCardBrowse() {
-    int i; int itemId; int extra;
-    SpriteHandle_ResetAll(); PreviewModel_InitLists();
-    active = 0; state = STATE_FADE_IN; timer = 0.0f; page = PAGE_BASIC;
-    driver = 0; player = &g_playerData; stickHeld = 0; toggleEnabled = 0; timeout = 0x708;
+    int i;
+    int itemId;
+    int extra;
+    SpriteHandle_ResetAll();
+    PreviewModel_InitLists();
+    active = 0;
+    state = STATE_FADE_IN;
+    timer = 0.0f;
+    page = PAGE_BASIC;
+    driver = 0;
+    player = &g_playerData;
+    stickHeld = 0;
+    toggleEnabled = 0;
+    timeout = 0x708;
     timeSpr = clMnTimeSprTask_Create(0,0);
     clMnTimeSprTask_SetPos(timeSpr,586.0f,55.0f);
     pedalSpr = clMnPedalSprTask_Create(2,0,0);
     pedalSpr->SetPos(315.0f,453.0f);
     badge = new clCSPartsPageChange;
-    badge->obj = 0; badge->SetPos(77.0f,453.0f);
+    badge->obj = 0;
+    badge->SetPos(77.0f,453.0f);
     prompt = new clCSPartsPedal;
     item = new clCSPartsHandle(0);
     character = (signed char)player->variant;
@@ -224,39 +235,59 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     digitsB[2] = (int)losses - (unsigned char)digitsB[0]*100 - (unsigned char)digitsB[1]*10;
     for (int i=0;i<4;++i) {
         time[i] = 0.0f;
-        course[i] = 0; mode[i] = 0; isNew[i] = 0; kind[i] = 0;
+        course[i] = 0;
+        mode[i] = 0;
+        isNew[i] = 0;
+        kind[i] = 0;
     }
     InitRumbleController(1);
-    SetRumbleOutput(0,1); SetRumbleOutput(1,1); SetRumbleMode(1,2,-1);
-    PreloadResource(0x63f); PreloadResource(0x640); PreloadResource(0x642);
+    SetRumbleOutput(0,1);
+    SetRumbleOutput(1,1);
+    SetRumbleMode(1,2,-1);
+    PreloadResource(0x63f);
+    PreloadResource(0x640);
+    PreloadResource(0x642);
     for(i=0;i<5;++i) { PreloadResource(i+0x676); PreloadResource(i+0x671); }
-    PreloadResource(0x67f); PreloadResource(0x7cf);
-    PreloadResource(Item_GetIconSprite(0,0)); PreloadResource(0x7c5);
+    PreloadResource(0x67f);
+    PreloadResource(0x7cf);
+    PreloadResource(Item_GetIconSprite(0,0));
+    PreloadResource(0x7c5);
     for(i=0;i<60;++i) {
         itemId = PlayerData_GetUnlockedItemIdByIndex_U8(i);
         extra = Item_GetOverlayIcon(itemId);
         PreloadResource(Item_GetIconSprite(itemId,0));
         if (extra >= 0) PreloadResource(extra+0x4f3);
     }
-    PreloadResource(0x641); PreloadResource(0x665); PreloadResource(0x666);
-    PreloadResource(0x667); PreloadResource(0x668);
+    PreloadResource(0x641);
+    PreloadResource(0x665);
+    PreloadResource(0x666);
+    PreloadResource(0x667);
+    PreloadResource(0x668);
     for(i=0;i<7;++i) PreloadResource(i+0x669);
     PreloadResource(0x670);
     for(i=0;i<5;++i) { PreloadResource(i+0x65f); PreloadResource(i+0x65a); }
     PreloadResource(0x664);
     for(i=0;i<10;++i) PreloadResource(i+0x3f7);
-    PreloadResource(0x645); PreloadResource(0x644); PreloadResource(0x7db);
-    PreloadResource(0x7dc); PreloadResource(0x7f0);
+    PreloadResource(0x645);
+    PreloadResource(0x644);
+    PreloadResource(0x7db);
+    PreloadResource(0x7dc);
+    PreloadResource(0x7f0);
     for(i=0;i<6;++i) PreloadResource(i+0x7dd);
     for(i=0;i<6;++i) PreloadResource(i+0x76c);
     for(i=0;i<12;++i) PreloadResource(i+0x7e4);
     switch(page) {
     case PAGE_BASIC:
-        blink = 0.0f; fade50 = 60.0f; fade54 = 25.0f;
+        blink = 0.0f;
+        fade50 = 60.0f;
+        fade54 = 25.0f;
         { i = volume; if(clStream_IsPlaying(BGM_SYS_SLT)) clStream_setVolume(BGM_SYS_SLT,WeatherSystem_PickVariant(i)); }
         break;
     case PAGE_ITEM:
-        i=0; blink2=0.0f; selItem=i; count=i;
+        i=0;
+        blink2=0.0f;
+        selItem=i;
+        count=i;
         for(;i<60;++i) {
             if(player->unlockFlags[i]) { ++count; if(selItem<0) selItem=i; }
         }
@@ -300,7 +331,8 @@ clCSSceneCardBrowse::~clCSSceneCardBrowse() {
 
 void clCSSceneCardBrowse::DrawBasicData(int layer, float x, float y, float alpha) {
     OptionDrawPoint rowOrigin;
-    float nameX, rowY, imageX, nameY, titleY; OptionDrawPoint tp;
+    float nameX, rowY, imageX, nameY, titleY;
+    OptionDrawPoint tp;
     float pulseScale, pulseAlpha;
     const float *positions;
     int count, i;

@@ -8,6 +8,7 @@
  */
 
 #include "game/types/Vec3f.h"
+#include "game/types/HSD_JObj.h"
 
 #include "game/types/clNormal3D.h"
 
@@ -69,7 +70,7 @@ clLavaSplash::clLavaSplash() {
         }
     }
     if (modelC) {
-        HSD_JObjSetFlags(Archive_GetRootJObj(modelC), 0x200);
+        HSD_JObjSetFlags(Archive_GetRootJObj(modelC), JOBJ_BILLBOARD);
     }
     randIdx = 0;
 }
@@ -177,9 +178,9 @@ void clLavaSplash::Draw() {
     for (b = bursts; b <= &bursts[29]; b++) {
         if (b->visible && b->t <= 15.0f) {
             for (i = 0; i < 8; i++) {
-                HSD_JObjSetFlags(joints[i], 0x10);
+                HSD_JObjSetFlags(joints[i], JOBJ_HIDDEN);
             }
-            HSD_JObjClearFlags(joints[(int)(b->t / 2.0f)], 0x10);
+            HSD_JObjClearFlags(joints[(int)(b->t / 2.0f)], JOBJ_HIDDEN);
             Object_SetJObjPositionVec(modelB, &b->pos);
             Object_SetJObjScaleXYZ(modelB, b->size, b->size, b->size);
             Object_RenderJObjTree(modelB, 7);

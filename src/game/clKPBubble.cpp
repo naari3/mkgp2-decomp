@@ -62,7 +62,7 @@ clKPBubble::clKPBubble(HSD_JObj *root) {
     if (!modelA || !modelB || !archive) return;
     Object_SetJObjScaleXYZ(modelA,3.0f,3.0f,3.0f);
     Object_SetJObjScaleXYZ(modelB,3.0f,3.0f,3.0f);
-    HSD_JObjSetFlags(Archive_GetRootJObj(archive),0x200);
+    HSD_JObjSetFlags(Archive_GetRootJObj(archive), JOBJ_BILLBOARD);
     nodes = HSD_JObjGetDObj(Archive_GetRootJObj(modelB));
     for (d = nodes; d; d = d->next) HSD_DObjSetFlags(d,1);
     for (HSD_JObj *j = (root == 0 ? 0 : root->child); j; j = j->next) ++count;

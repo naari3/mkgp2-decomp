@@ -12,12 +12,12 @@ extern "C" {
 #endif
 
 struct HSD_JObj *Archive_GetRootJObj(void *);
-void JObjTree_TranslateAndMul(void *object, float u, float v, int joint);
+void JObjTree_TranslateAndMul(void *object, float u, float v, struct HSD_JObj *jobj);
 void JObj_Hide(struct clNormal3D *, struct HSD_JObj *, int);
 void JObj_SetRotationQuat(void *model, float x, float y, float z);
 void JObj_Show(void *character, void *joint, unsigned int flags);
 struct HSD_JObj *Object_GetFirstChildJObj(void *o, struct HSD_JObj *target);
-void ObjectTree_BlendOrCopy_Timed(void *obj, void *a, void *b, float t, int);
+void ObjectTree_BlendOrCopy_Timed(void *object, struct HSD_JObj *source, struct HSD_JObj *destination, float weight, struct HSD_JObj *blend);
 void Object_BindMatrixSource(void *obj, float m[3][4], int flag);
 void Object_ClearAnimBinding(void *);
 void Object_DriveAnimMatrix(void *obj);

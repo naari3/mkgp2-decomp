@@ -149,7 +149,7 @@ void clKPThunder::Draw() {
             float pos[3];
             pos[0]=j->translate.x; pos[1]=j->translate.y; pos[2]=j->translate.z;
             if (Cull_SphereVisible(pos, 2200.0f)) {
-                for (int k=0; k<4; k++) HSD_JObjSetFlags(this->joints[k], 0x10);
+                for (int k=0; k<4; k++) HSD_JObjSetFlags(this->joints[k], JOBJ_HIDDEN);
                 int alphaA, alphaB;
                 HSD_JObj *a, *b;
                 switch (spark->index & 3) {
@@ -163,11 +163,11 @@ void clKPThunder::Draw() {
                 alphaB=(int)(255.0f - 255.0f * Clamp01((float)(spark->timer-10)/60.0f));
                 if ((unsigned char)alphaA) {
                     SetJObjDObjsFlag(a, alphaA);
-                    HSD_JObjClearFlags(a, 0x10);
+                    HSD_JObjClearFlags(a, JOBJ_HIDDEN);
                 }
                 if ((unsigned char)alphaB && spark->timer>5) {
                     SetJObjDObjsFlag(b, alphaB);
-                    HSD_JObjClearFlags(b, 0x10);
+                    HSD_JObjClearFlags(b, JOBJ_HIDDEN);
                 }
                 if (j) ApplyTransform(this,j);
                 Object_RenderJObjTree(this->modelB,7);

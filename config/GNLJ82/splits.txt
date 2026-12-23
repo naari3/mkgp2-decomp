@@ -147,25 +147,14 @@ game/StrPcbDevice.cpp:
 	.sdata2     start:0x806D23D8 end:0x806D2420
 
 game/STLContainer.cpp:
-	extab       start:0x80005D7C end:0x80005DE0
-	extabindex  start:0x8001F9DC end:0x8001FA3C
-	.text       start:0x80038824 end:0x80038F54
+	extab       start:0x80005D7C end:0x80005DE8
+	extabindex  start:0x8001F9DC end:0x8001FA48
+	.text       start:0x80038824 end:0x80038F84
 	.ctors      start:0x802E88EC end:0x802E88F0
 	.rodata     start:0x802E9898 end:0x802E98DC
 	.data       start:0x803F56D0 end:0x803F5720
 	.bss        start:0x80598548 end:0x80598568
 	.sdata      start:0x806CED60 end:0x806CED78
-
-game/NoOpStubs_38f54.c:
-	.text       start:0x80038F54 end:0x80038F5C
-
-game/Allocator_Deallocate.cpp:
-	extab       start:0x80005DE0 end:0x80005DE8
-	extabindex  start:0x8001FA3C end:0x8001FA48
-	.text       start:0x80038F5C end:0x80038F80
-
-game/Stub_NoOp_38f80.c:
-	.text       start:0x80038F80 end:0x80038F84
 
 game/Mtx4x4_TransposeTo4x3.c:
 	extab       start:0x80005DE8 end:0x80005DF0
@@ -3062,9 +3051,6 @@ game/clFlowCourse.cpp:
 	.sdata      start:0x806CFE68 end:0x806CFE78
 	.sdata2     start:0x806D9ED8 end:0x806D9F70
 
-game/autodata/sdata2_806D9F70.c:
-	.sdata2     start:0x806D9F70 end:0x806D9FA8
-
 game/clFlowBtPlease.cpp:
 	extab       start:0x80014EB4 end:0x80015204
 	extabindex  start:0x80027FD4 end:0x80028034
@@ -3072,7 +3058,7 @@ game/clFlowBtPlease.cpp:
 	.rodata     start:0x8039BF88 end:0x8039C600
 	.data       start:0x8049B4A8 end:0x8049B550
 	.sdata      start:0x806CFE78 end:0x806CFE98
-	.sdata2     start:0x806D9FA8 end:0x806DA020
+	.sdata2     start:0x806D9F70 end:0x806DA020
 
 game/autodata/data_8049B550.c:
 	.data       start:0x8049B550 end:0x8049B5C8
@@ -3535,9 +3521,6 @@ game/clMnLabel.cpp:
 	.sbss       start:0x806D19E0 end:0x806D19E8
 	.sdata2     start:0x806DA8C8 end:0x806DA910
 
-game/autodata/sdata2_806DA910.c:
-	.sdata2     start:0x806DA910 end:0x806DAAC8
-
 game/clMnPopup.cpp:
 	extab       start:0x80018974 end:0x80018C04
 	extabindex  start:0x80029744 end:0x8002984C
@@ -3546,10 +3529,7 @@ game/clMnPopup.cpp:
 	.data       start:0x804EC370 end:0x804EC418
 	.sdata      start:0x806D0250 end:0x806D0288
 	.sbss       start:0x806D19E8 end:0x806D19F8
-	.sdata2     start:0x806DAAC8 end:0x806DAAD8
-
-game/autodata/sdata2_806DAAD8.c:
-	.sdata2     start:0x806DAAD8 end:0x806DAAF8
+	.sdata2     start:0x806DA910 end:0x806DAAF8
 
 game/clMnTaskInterface.cpp:
 	extab       start:0x80018C04 end:0x80018C0C
@@ -4658,7 +4638,7 @@ TRK_MINNOW_DOLPHIN/targimpl.c:
 TRK_MINNOW_DOLPHIN/mpc_7xx_603e.c:
 	.text       start:0x8026F4BC end:0x8026F82C
 
-init/__exception.s:
+TRK_MINNOW_DOLPHIN/__exception.s:
 	.init       start:0x800034AC end:0x800053E0
 
 TRK_MINNOW_DOLPHIN/dolphin_trk.c:

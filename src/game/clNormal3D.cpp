@@ -862,12 +862,18 @@ static inline void SetDirty(HSD_JObj *j) {
 static inline void GetRotation(HSD_JObj *j, Quat *q) {
     if (!j) __assert("jobj.h",0x2DD,"jobj");
     if (!q) __assert("jobj.h",0x2DE,"rotate");
-    q->x=j->rotate.x; q->y=j->rotate.y; q->z=j->rotate.z; q->w=j->rotate.w;
+    q->x=j->rotate.x;
+    q->y=j->rotate.y;
+    q->z=j->rotate.z;
+    q->w=j->rotate.w;
 }
 static inline void SetRotation(HSD_JObj *j, Quat *q) {
     if (!j) __assert("jobj.h",0x290,"jobj");
     if (!q) __assert("jobj.h",0x291,"rotate");
-    j->rotate.x=q->x; j->rotate.y=q->y; j->rotate.z=q->z; j->rotate.w=q->w;
+    j->rotate.x=q->x;
+    j->rotate.y=q->y;
+    j->rotate.z=q->z;
+    j->rotate.w=q->w;
     if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) SetDirty(j);
 }
 
@@ -1096,7 +1102,9 @@ static inline void ConvertRotations(clNormal3D *self) {
             Vec3 v;
             Quat q;
             GetRotation(j,&q);
-            v.x=q.x; v.y=q.y; v.z=q.z;
+            v.x=q.x;
+            v.y=q.y;
+            v.z=q.z;
             EulerToQuat(&v,&q);
             SetRotation(j,&q);
             HSD_JObjSetFlags(j,JOBJ_USE_QUATERNION);

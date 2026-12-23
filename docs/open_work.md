@@ -92,7 +92,14 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   KartMovement_UpdateBoostVisualBlend, Bitset_MaxSize and the `@12@` thunks.
   AIOwn has std::auto_ptr's members and throw() specs, but compiling
   car.cpp with `std::auto_ptr` in its place leaves the destructors where
-  they were; `-inline deferred` reverses the whole unit.
+  they were; `-inline deferred` reverses the whole unit. Defining
+  `~AIOwn` outside the class template moves the AIOwn destructors to the
+  end of the unit (LIS 95 of 113), but still before the `@12@` thunks;
+  the target has the thunks right after Bitset_MaxSize and the template
+  members (Quat_Dtor, the std::list members, teSingleton, AIOwn) after
+  them, then KartMovement_UpdateBoostVisualBlend. `-sym on`, GC/2.5, 2.7
+  and 3.0a3, and `#pragma def_inline_tfuncs off` / `no_tfuncinline on`
+  change nothing useful (lane 1, 12-23 20:10Z).
   ThinkBoxCreate keeps its own CarObject_GetRenderObj declaration: it
   includes include/game/car.h only further down, and the line is context
   in its port patch),
@@ -129,7 +136,7 @@ SDK and library sources too (`tools/original_asm.json`); that is not work left.
 | Function names declared by hand in more than one file | 825 names in 184 owners | `python3 -I tools/owner_header.py survey`, then `write` / `use` one unit at a time |
 | `extern` data declared by hand in more than one file | 423 names in 82 owners (3375 local lines) | `python3 -I tools/data_header.py survey`; `tools/dup_decls.py` (279 local copies of what an included header already says, in 54 units) |
 | Marked fakematches | 140 comments in 76 files | see "Fakematch marks" below |
-| Units reordered after compiling | text 3 units / 222 functions (STLContainer, auto_ONKARTHIT_block, clCSSceneAttract); data 3 units / 19 symbols (auto_ONKARTHIT_block, clEzMenu, clMnPopup) | `-sym on` plus headers replaced most text orders (`docs/matching_rules.md` 12-02 line) |
+| Units reordered after compiling | text 2 units / 209 functions (car, clCSSceneAttract; STLContainer needs none since it uses the real std::map, 12-23); data 3 units / 19 symbols (auto_ONKARTHIT_block, clEzMenu, clMnPopup) | `-sym on` plus headers replaced most text orders (`docs/matching_rules.md` 12-02 line) |
 | Units with a declared extab order | 3 (auto_ONKARTHIT_block, clCSSceneAttract, KartMovement) | not counted as fakematch; parked |
 | Code-generation pragmas | 41 in 32 files (28 marked) | the unmarked 13 are file settings (BootDispatcher, clRecDisp, CollisionFile, ItemSelectAllowed, clCSOrgKartModel) or in parked units (Sci2Card, CardCreate_Page) plus Backup, CardSaveData_Parser, VolumeCalibration and two `on` lines in csSceneCoinMilage |
 | Units still NonMatching | 0 | |

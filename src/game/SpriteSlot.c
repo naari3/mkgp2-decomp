@@ -379,7 +379,7 @@ void SpriteSlot_Destroy(SpriteSlot *self)
 extern struct clDrawManager *g_drawManager;
 extern void SpriteSlot_Render(void *object);
 extern void Object_SetColorRGBA(void *object, int joint, float r, float g, float b, float a);
-extern void JObjTree_TranslateAndMul(void *object, float u, float v, int joint);
+extern void JObjTree_TranslateAndMul(void *object, float u, float v, struct HSD_JObj *jobj);
 extern void Object_GetJObjPositionVec(void *object, Vec *out);
 extern void clDrawMan_AddSorted_DepthRange(void *man, void (*draw)(void *), void *obj,
                                            float x, float y, float z, float depth);

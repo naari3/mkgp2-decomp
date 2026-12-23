@@ -15,6 +15,7 @@
  * (docs/notes/rtti_classes.md, "the test-mode scene").
  */
 #include "game/misc3d/Draw2D.h"
+#include "game/GameIds.h"
 #include "game/TestMenuPage.h"
 #include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
@@ -146,7 +147,7 @@ public:
     int variant;
     TitlePreview *preview;
     clCSPartsTitleTest() : clCTaskInterface(0) {
-        layer = 0; cursor = 0; repeat = 0; character = 0; title = 0; variant = 0; preview = 0;
+        layer = 0; cursor = 0; repeat = 0; character = CHARA_MARIO; title = 0; variant = 0; preview = 0;
         SpriteHandle_ResetAll();
         clTitleDisp2_Load();
     }
@@ -175,8 +176,8 @@ public:
             switch (cursor) {
             case 0:
                 character += step;
-                if (character < 0) character = 10;
-                if (character > 10) character = 0;
+                if (character < 0) character = CHARA_BLINKY;
+                if (character > CHARA_BLINKY) character = CHARA_MARIO;
                 break;
             case 1:
                 title += step;

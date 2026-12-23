@@ -64,6 +64,7 @@ union ConfettiColor {
 };
 
 #include <dolphin/gx/GXVert.h>
+#include <dolphin/gx/GXEnum.h>
 
 void ConfettiField::Draw() {
     Mtx view;
@@ -83,16 +84,16 @@ void ConfettiField::Draw() {
     }
     PreviewLight_Apply(PreviewLight_Get());
     OrthoCam_GetView()->SetupLights();
-    HSD_StateSetCullMode(0);
+    HSD_StateSetCullMode(GX_CULL_NONE);
     HSD_StateInitDirect(0, 0x40000002);
     HSD_CObjGetViewingMtx(HSD_CObjGetCurrent(), view);
-    GXSetCurrentMtx(0);
+    GXSetCurrentMtx(GX_PNMTX0);
     for (i = 0; i < 72; i++) {
         if (pieces[i].active) {
             PSMTXConcat(view, pieces[i].mtx, m);
-            GXLoadPosMtxImm(m, 0);
+            GXLoadPosMtxImm(m, GX_PNMTX0);
             c.rgba = kConfettiColors[pieces[i].color];
-            GXBegin(0x80, 0, 4);
+            GXBegin(GX_QUADS, GX_VTXFMT0, 4);
             GXPosition3f32(-size, -size, z);
             GXColor4u8(c.c.r, c.c.g, c.c.b, c.c.a);
             GXPosition3f32(size, -size, z);

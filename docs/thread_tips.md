@@ -6408,6 +6408,56 @@ Other hand-written copies of MSL instantiations probably hide the same way:
 look for a unit that follows its only user, throws length_error, and has
 functions named after a container operation.
 
+## STLContainer: a global std::map and nothing else (12-23)
+
+`game/STLContainer.cpp` had a hand-written tree, stand-ins for
+std::exception / logic_error / length_error and a reference-counted string,
+an invented first function that built a length_error, and a `text_order`
+entry; three more units (`NoOpStubs_38f54.c`, `Allocator_Deallocate.cpp`,
+`Stub_NoOp_38f80.c`) held the allocator members. The whole range
+0x80038824..0x80038F84 is what this gives under `-sym on`:
+
+    #include <map>
+    std::map<int, int> g_stlMap;
+    void STLContainer_Insert(int key, int value)
+    {
+        g_stlMap.insert(std::make_pair(key, value));
+    }
+
+How it was read from the image:
+
+- The groups of functions follow MSL's files (tree; exception; stdexcept;
+  RefCountedPtrArray.h; msl_utility; memory), so the unit is `-sym on`.
+- A global `std::set<int>` already gives every size, but its tree
+  constructor stores the header pointer at +8; the image stores a
+  comparator byte at +8 and the header at +0xC. A map's comparator
+  (`value_compare`, which holds the user's comparator) is not an empty
+  class, so the tree keeps it: it is a map (or a set with a comparator that
+  has state). The .bss size says the same (0xC for the registration record
+  plus 0x10, rounded to 8).
+- ~length_error and ~logic_error stand between nothing and the static
+  initializer, ahead of the tree's own functions, and the other exception
+  members come after the tree. A function of the unit that throws puts all
+  of them first (class tables are emitted at the end of the unit, before
+  the static initializer, and bring `what` and ~exception with them). What
+  gives the image's order is tree::insert, which throws length_error
+  itself: the implicit destructors are generated while insert is, into the
+  tree's .text, the static initializer joins the .text of the function
+  generated before it, and the class tables come out after it.
+- The inserting function, insert, the rebalancing code, their strings and
+  ~_MSLstring are in the object and not in the image: nothing calls them
+  and the linker drops them. An exception class, a string or a container
+  member that "should not be there" is usually the trace of such a dropped
+  function; look in the MSL headers for who throws it.
+- Tools used: a scratch compile with a unit's MSL flags and
+  `python3 -I tools/inltrace.py UNIT 'SRCFN|CLASSACT|SRCNEW'` (generation
+  order, class tables).
+
+Not known: the key and mapped types (both trivially destructible; int
+stands in). The object needs `extab_padding` in configure.py even though
+the value does not matter here: that option is what attaches
+tools/postprocess_extab_user.py (the renames) to a unit.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -8084,6 +8134,9 @@ changes main.dol or does not compile:
 
 To retry one: `rmlocal`-style removal of the declaration, a clean build
 (`rm -rf build/GNLJ82/src`), and `python3 -I tools/host_check.py`.
+- Lines with several statements were split one per line in lane 2's card and
+  pre-0x80140000 units (12-23); codegen does not change. A script doing this
+  must skip block comments (a `;` in comment prose is not a statement end).
 - tools/gx_enum_apply.py (12-23, lane 2) writes GX enum names for literal
   or cast-literal arguments of GX calls (types from the prototypes in
   include/dolphin/gx, names from GXEnum.h; GXSetVtxAttrFmt's count and type
@@ -8119,3 +8172,13 @@ linker drops the out-of-line copy when nothing calls it (the unit keeps its
   stand: that put lobj's 50.0F before 1048576.0F and let lobj_constants.c go.
 - Not every copy goes: lobj's LObjGetActiveByIndex/ByID/GetNbActive differ
   from the real ones in register use, and stay with a comment.
+
+## A unit split only because one function needed another compiler (lane 1, 12-23)
+
+sysdolphin's state.c was four units (state, state_render, state_color,
+state_cache) because HSD_SetMaterialColor matched only under GC/2.7 while
+the rest had been matched under the library's GC/1.3.2. All four also
+match under GC/2.7, so state.c is one unit again, built with GC/2.7. Before
+keeping a split whose only reason is a per-object `mw_version`, build the
+neighbours with that version too. The same check did not help cobj's pool
+order, MWRTTI_bad_cast's string order, or the pragmas left in cobj and texp.

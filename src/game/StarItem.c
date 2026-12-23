@@ -248,7 +248,9 @@ void StarItem_BoundToVictimTick(ItemObject *item, StarWork *work)
             if (work->timer == 0) {
                 item->sprite.alpha -= 0.05f;
                 if (item->sprite.alpha < 0.0f) {
-                    item->sprite.animated = 0; item->state = ITEM_STATE_DONE; item->step = ITEM_STEP_SETUP;
+                    item->sprite.animated = 0;
+                    item->state = ITEM_STATE_DONE;
+                    item->step = ITEM_STEP_SETUP;
                     return;
                 }
             }
@@ -276,14 +278,17 @@ void StarItem_BoundToVictimTick(ItemObject *item, StarWork *work)
             Mtx44_GetTranslation_RowMajor(&root, KartDriver_GetKartRootMtx(work->target));
             Vec3_Subtract_DestFirst(&work->delta, &item->position, &root);
             GetSpawnPosition(&work->velocity, 0.0f, 2.0f, 0.0f);
-            item->step = 2; item->subStep = 0;
+            item->step = 2;
+            item->subStep = 0;
             return;
         }
         break;
     case 2:
         item->sprite.alpha -= 0.05f;
         if (item->sprite.alpha < 0.0f) {
-            item->sprite.animated = 0; item->state = ITEM_STATE_DONE; item->step = ITEM_STEP_SETUP;
+            item->sprite.animated = 0;
+            item->state = ITEM_STATE_DONE;
+            item->step = ITEM_STEP_SETUP;
             return;
         }
         work->velocity.y += (-0.1f);
@@ -441,7 +446,9 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, StarWork *work)
                 return;
             case 2:
                 work->action = 0;
-                item->sprite.animated = 0; item->state = ITEM_STATE_DONE; item->step = ITEM_STEP_SETUP;
+                item->sprite.animated = 0;
+                item->state = ITEM_STATE_DONE;
+                item->step = ITEM_STEP_SETUP;
                 return;
             }
             Mtx44_GetTranslation_RowMajor(&work->delta, KartDriver_GetJointByIdx(work->owner, 12));
@@ -486,7 +493,10 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, StarWork *work)
             work->target = ItemTracker_GetTargetKart(item);
             ItemHit_Dispatch(item, 0, 0, 0);
             ItemTracker_ReleaseLock(item);
-            item->hitState = 0; item->state = ITEM_STATE_REACT; item->step = ITEM_STEP_SETUP; item->mode = 0;
+            item->hitState = 0;
+            item->state = ITEM_STATE_REACT;
+            item->step = ITEM_STEP_SETUP;
+            item->mode = 0;
             return;
         }
         case 2:
@@ -502,7 +512,9 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, StarWork *work)
             SpriteSlot_SetScale(&item->sprite, 0.0f);
             hitPos = item->position;
             SoundMgr_PlaySE_Positional(0x84, &hitPos, 0);
-            item->state = ITEM_STATE_REACT; item->step = ITEM_STEP_SETUP; item->mode = 1;
+            item->state = ITEM_STATE_REACT;
+            item->step = ITEM_STEP_SETUP;
+            item->mode = 1;
             return;
         case 3:
             RaceVoice_OnItemResult3(work->owner, ItemTracker_GetTargetKart(item));
@@ -522,7 +534,9 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, StarWork *work)
             Vec3_Copy(&item->position, &joint);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 0.0f);
-            item->state = ITEM_STATE_REACT; item->step = ITEM_STEP_SETUP; item->mode = 3;
+            item->state = ITEM_STATE_REACT;
+            item->step = ITEM_STEP_SETUP;
+            item->mode = 3;
             return;
         case 5: ItemTracker_SetTrackPhase(item, 1); break;
         }
@@ -541,11 +555,15 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, StarWork *work)
                 Item_SpawnHitBurstParticles(item, work, 0, 0.0f);
                 burstPos = item->position;
                 SoundMgr_PlaySE_Positional(0x84, &burstPos, 0);
-                item->state = ITEM_STATE_REACT; item->step = ITEM_STEP_SETUP; item->mode = 4;
+                item->state = ITEM_STATE_REACT;
+                item->step = ITEM_STEP_SETUP;
+                item->mode = 4;
                 return;
             }
             Item_SpawnHitBurstParticles(item, work, 2, 0.0f);
-            item->state = ITEM_STATE_REACT; item->step = ITEM_STEP_SETUP; item->mode = 6;
+            item->state = ITEM_STATE_REACT;
+            item->step = ITEM_STEP_SETUP;
+            item->mode = 6;
             return;
         }
         if (Item_CheckWallCollision(item, &wallNormal, &wallPoint)) {
@@ -565,17 +583,25 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, StarWork *work)
                 Vec3_Copy((Vec *)(effect + 0x8C), &item->position);
                 GetSpawnPosition((Vec *)(effect + 0x98), 0.0f, 3.141592f + work->height, 0.0f);
             }
-            item->state = ITEM_STATE_REACT; item->step = ITEM_STEP_SETUP; item->mode = 7;
+            item->state = ITEM_STATE_REACT;
+            item->step = ITEM_STEP_SETUP;
+            item->mode = 7;
             return;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &work->height) && item->subStep == 2) {
             ItemTracker_ReleaseLock(item);
-            item->hitState = 0; item->state = ITEM_STATE_REACT; item->step = ITEM_STEP_SETUP; item->mode = 9;
+            item->hitState = 0;
+            item->state = ITEM_STATE_REACT;
+            item->step = ITEM_STEP_SETUP;
+            item->mode = 9;
             return;
         }
         if (work->timer == 0 && item->subStep == 2) {
             ItemTracker_ReleaseLock(item);
-            item->hitState = 0; item->state = ITEM_STATE_REACT; item->step = ITEM_STEP_SETUP; item->mode = 5;
+            item->hitState = 0;
+            item->state = ITEM_STATE_REACT;
+            item->step = ITEM_STEP_SETUP;
+            item->mode = 5;
         }
         break;
     }

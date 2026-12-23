@@ -28,8 +28,8 @@ void ZoneVisibility::Update() {
             for (int i = 0; i < this->count; i++) {
                 HSD_JObj *joint = this->joints[i];
                 if (joint) {
-                    if (mask & (1 << i)) HSD_JObjClearFlagsAll(joint, 0x10);
-                    else HSD_JObjSetFlagsAll(joint, 0x10);
+                    if (mask & (1 << i)) HSD_JObjClearFlagsAll(joint, JOBJ_HIDDEN);
+                    else HSD_JObjSetFlagsAll(joint, JOBJ_HIDDEN);
                 }
             }
             this->cur = zone->id;

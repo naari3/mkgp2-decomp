@@ -57,8 +57,20 @@ inline bool CountDown(clCSPartsYNWindow *self) {
     }
     return 0;
 }
+/* clCSPartsYNWindow::mode: the window grows in, takes input, waits for the
+ * picked button's press animation, lets YES's slot finish, bursts the picked
+ * button out and fades the other, then stays hidden. */
+enum YNWindowMode {
+    YNWIN_OPENING = 0,
+    YNWIN_SELECTING = 1,
+    YNWIN_DECIDED = 2,
+    YNWIN_YES_SETTLE = 3,
+    YNWIN_CLOSING = 4,
+    YNWIN_DONE = 5
+};
+
 inline void Select(clCSPartsYNWindow *self, int idx) {
-    if (self->mode == 1 && self->cur != idx) {
+    if (self->mode == YNWIN_SELECTING && self->cur != idx) {
         if (self->slots[self->cur].t >= 0.0f) {
             self->slots[self->cur].t = (-1.0f);
         }
@@ -101,7 +113,7 @@ void clCSPartsYNWindow::Render()
 void clCSPartsYNWindow::Draw()
 {
     clCSPartsYNWindow *self = this;
-    if (self->mode == 5) {
+    if (self->mode == YNWIN_DONE) {
         return;
     }
     for (int i = 0; i < 2; i++) {
@@ -157,11 +169,11 @@ void clCSPartsYNWindow::Draw()
 void clCSPartsYNWindow::Update()
 {
     clCSPartsYNWindow *self = this;
-    if (self->mode == 5) {
+    if (self->mode == YNWIN_DONE) {
         return;
     }
     switch (self->mode) {
-    case 0: {
+    case YNWIN_OPENING: {
         float k = 0.06666667f * self->modeTimer;
         for (int i = 0; i < 2; i++) {
             self->slots[i].ox = 0.0f;
@@ -174,7 +186,7 @@ void clCSPartsYNWindow::Update()
             self->slots[i].alpha = 1.0f;
         }
         if ((self->modeTimer += 1.0f) >= 15.0f) {
-            self->mode = 1;
+            self->mode = YNWIN_SELECTING;
             self->modeTimer = 0.0f;
             self->prompts->ShowPedal();
             self->prompts->ShowHandle();
@@ -190,7 +202,7 @@ void clCSPartsYNWindow::Update()
         }
         break;
     }
-    case 1:
+    case YNWIN_SELECTING:
         for (int i = 0; i < 2; i++) {
             XfSlot *s = &self->slots[i];
             s->ox = 0.0f;
@@ -236,22 +248,22 @@ void clCSPartsYNWindow::Update()
             s->alpha = 1.0f;
         }
         if (self->IsReady()) {
-            self->mode = 2;
+            self->mode = YNWIN_DECIDED;
             self->modeTimer = 0.0f;
         }
         break;
-    case 2:
+    case YNWIN_DECIDED:
         for (int i = 0; i < 2; i++) {
             self->slots[i].Reset();
         }
         if (self->slots[self->cur].sel == 15.0f) {
             if (self->cur == 0) {
-                self->mode = 3;
+                self->mode = YNWIN_YES_SETTLE;
                 if (self->slots[0].t < 0.0f) {
                     self->slots[0].t = 0.0f;
                 }
             } else {
-                self->mode = 4;
+                self->mode = YNWIN_CLOSING;
             }
             self->modeTimer = 0.0f;
             self->prompts->ClosePedal();
@@ -259,7 +271,7 @@ void clCSPartsYNWindow::Update()
             UiSE_Decide2();
         }
         break;
-    case 3: {
+    case YNWIN_YES_SETTLE: {
         bool done = true;
         for (int i = 0; i < 2; i++) {
             self->slots[i].Reset();
@@ -268,12 +280,12 @@ void clCSPartsYNWindow::Update()
             }
         }
         if (done) {
-            self->mode = 4;
+            self->mode = YNWIN_CLOSING;
             self->modeTimer = 0.0f;
         }
         break;
     }
-    case 4:
+    case YNWIN_CLOSING:
         for (int i = 0; i < 2; i++) {
             XfSlot *s = &self->slots[i];
             if (i == self->cur) {
@@ -318,7 +330,7 @@ void clCSPartsYNWindow::Update()
             }
         }
         if ((self->modeTimer += 1.0f) >= 30.0f) {
-            self->mode = 5;
+            self->mode = YNWIN_DONE;
             self->modeTimer = 0.0f;
             self->finished = 1;
         }
@@ -367,7 +379,7 @@ void clCSPartsYNWindow::Update()
         if (s->t >= 0.0f) {
             s->t += 1.0f;
             if (s->t > 50.0f) {
-                if (self->mode == 1 || self->mode == 2) {
+                if (self->mode == YNWIN_SELECTING || self->mode == YNWIN_DECIDED) {
                     s->t = 0.0f;
                 } else {
                     s->t = -1.0f;
@@ -404,7 +416,7 @@ int clCSPartsYNWindow::SetCursor(int idx) {
     if (idx < 0 || idx >= 2) {
         return 0;
     }
-    if (this->mode == 1) {
+    if (this->mode == YNWIN_SELECTING) {
         if (this->cur != idx) {
             if (this->slots[this->cur].t >= 0.0f) {
                 this->slots[this->cur].t = -1.0f;
@@ -450,7 +462,7 @@ clCSPartsYNWindow::~clCSPartsYNWindow() {
 }
 clCSPartsYNWindow::clCSPartsYNWindow(int n) {
     int i;
-    mode = 0;
+    mode = YNWIN_OPENING;
     modeTimer = 0.0f;
     cur = n;
     timer = 1200;

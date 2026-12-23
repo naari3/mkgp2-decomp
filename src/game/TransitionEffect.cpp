@@ -47,8 +47,6 @@ double sin(double);
 #include "game/clGame.h"
 float (*CObj_GetProjMatrix_Cached(void *))[4];
 #include "game/clNormal3D.h"
-void Object_SetColorRGBA(void *, int, float, float, float, float);
-void JObjTree_TranslateAndMul(void *, float, float, int);
 GXTexObj *BackupBuffer_InitAsTexture();
 }
 #include "game/types/TransitionTextureVertex.h"
@@ -193,11 +191,18 @@ static inline void ScreenFlatQuad(unsigned char r, unsigned char g, unsigned cha
 {
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     float y1, x1, y0, x0;
-    x0 = -320.0f; y0 = -240.0f; x1 = 320.0f; y1 = 240.0f;
-    ScreenPosition(x0, y0); ScreenColor(r,g,b,a);
-    ScreenPosition(x1, y0); ScreenColor(r,g,b,a);
-    ScreenPosition(x1, y1); ScreenColor(r,g,b,a);
-    ScreenPosition(x0, y1); ScreenColor(r,g,b,a);
+    x0 = -320.0f;
+    y0 = -240.0f;
+    x1 = 320.0f;
+    y1 = 240.0f;
+    ScreenPosition(x0, y0);
+    ScreenColor(r,g,b,a);
+    ScreenPosition(x1, y0);
+    ScreenColor(r,g,b,a);
+    ScreenPosition(x1, y1);
+    ScreenColor(r,g,b,a);
+    ScreenPosition(x0, y1);
+    ScreenColor(r,g,b,a);
 }
 static inline void ScreenTableQuad(float ox, float oy)
 {
@@ -343,11 +348,18 @@ extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRoulette *self
     a = (int)Saturate_Double(255.0f * (0.7f * alpha), 0.0f, 255.0f);
     GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     float y1, x1, y0, x0;
-    x0 = -320.0f; y0 = -240.0f; x1 = 320.0f; y1 = 240.0f;
-    ScreenPosition(x0, y0); ScreenColor(r,g,b,a);
-    ScreenPosition(x1, y0); ScreenColor(r,g,b,a);
-    ScreenPosition(x1, y1); ScreenColor(r,g,b,a);
-    ScreenPosition(x0, y1); ScreenColor(r,g,b,a);
+    x0 = -320.0f;
+    y0 = -240.0f;
+    x1 = 320.0f;
+    y1 = 240.0f;
+    ScreenPosition(x0, y0);
+    ScreenColor(r,g,b,a);
+    ScreenPosition(x1, y0);
+    ScreenColor(r,g,b,a);
+    ScreenPosition(x1, y1);
+    ScreenColor(r,g,b,a);
+    ScreenPosition(x0, y1);
+    ScreenColor(r,g,b,a);
     RestoreScreenChannel();
 }
 
@@ -446,14 +458,23 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
         fadeAlpha = (int)Saturate_Double(200.0f * payload->remaining, 0.0f, 200.0f);
         GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         float y1, t1, x1, t0, y0, x0;
-        x0 = -320.0f; y0 = -240.0f; t0 = 0.0f; x1 = 320.0f; t1 = 1.0f; y1 = 240.0f;
-        ScreenPosition(x0, y0); ScreenColor(255,255,255,fadeAlpha);
+        x0 = -320.0f;
+        y0 = -240.0f;
+        t0 = 0.0f;
+        x1 = 320.0f;
+        t1 = 1.0f;
+        y1 = 240.0f;
+        ScreenPosition(x0, y0);
+        ScreenColor(255,255,255,fadeAlpha);
         ScreenPosition(t0, t0);
-        ScreenPosition(x1, y0); ScreenColor(255,255,255,fadeAlpha);
+        ScreenPosition(x1, y0);
+        ScreenColor(255,255,255,fadeAlpha);
         ScreenPosition(t1, t0);
-        ScreenPosition(x1, y1); ScreenColor(255,255,255,fadeAlpha);
+        ScreenPosition(x1, y1);
+        ScreenColor(255,255,255,fadeAlpha);
         ScreenPosition(t1, t1);
-        ScreenPosition(x0, y1); ScreenColor(255,255,255,fadeAlpha);
+        ScreenPosition(x0, y1);
+        ScreenColor(255,255,255,fadeAlpha);
         ScreenPosition(t0, t1);
         RestoreScreenChannel();
         break;
@@ -471,7 +492,10 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
         ScreenFlatMaterial(GX_BL_INVSRCALPHA);
         GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         float y1, x1, y0, x0;
-        x0 = -320.0f; y0 = -240.0f; x1 = 320.0f; y1 = 240.0f;
+        x0 = -320.0f;
+        y0 = -240.0f;
+        x1 = 320.0f;
+        y1 = 240.0f;
         ScreenPosition(x0, y0);
         *(volatile unsigned int *)0xCC008000 = 255;
         ScreenPosition(x1, y0);
