@@ -37,7 +37,6 @@ void PreloadResource(int id);
 unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mirror);
 unsigned char RoundIsUnlocked(PlayerData *data, int round);
 void SetSyncTarget(int);
-int RoundTiles_SetState(clFlowRound *self, int i, int flag);
 extern int g_ccClass;
 extern int g_cupId;
 extern int g_roundIndex;
@@ -157,14 +156,14 @@ static inline void SetScale(Sprite *spr, float x, float y) {
 
 /* ASSUMED function boundaries. The file is written from the constructor down
  * and -inline deferred compiles it from the bottom up, which gives the .text
- * order (RoundTiles_SetState, Draw, Update, destructor, constructor). The
+ * order (SetTileState, Draw, Update, destructor, constructor). The
  * float pool shows what else was compiled on the way: the literals of
  * PlaceArrows, CreateTitle and UpdateTile come before those of
- * RoundTiles_SetState, and those of CheckDecide between it and Draw. So these
+ * SetTileState, and those of CheckDecide between it and Draw. So these
  * were ordinary functions (not `inline`): each was compiled where it stands,
  * expanded into its only callers by automatic inlining, and its own copy was
  * dropped by the linker. CreateTile has no literal of its own; it is the body
- * RoundTiles_SetState and UpdateTile share. The names are ours. */
+ * SetTileState and UpdateTile share. The names are ours. */
 static void PlaceArrows(clFlowRound *self);
 static void CreateTitle(clFlowRound *self);
 static int CheckDecide(clFlowRound *self);
@@ -260,7 +259,7 @@ clFlowRound::clFlowRound() {
         } else {
             self->slots[i].variant = 2;
         }
-        RoundTiles_SetState(self, i, 1);
+        self->SetTileState(i, 1);
     }
     self->round = 0;
     self->nextScene = -1;
@@ -417,7 +416,7 @@ int clFlowRound::Update() {
             self->mirrorLabelAlpha = t;
         }
         if (self->phaseTimer == 30) {
-            RoundTiles_SetState(self, self->round, 4);
+            self->SetTileState(self->round, 4);
             FlowTimer_Set(self->timeLeft);
             g_flowHintFade = 1;
             g_flowHintVariant = 0;
@@ -445,8 +444,8 @@ int clFlowRound::Update() {
             }
         }
         if (prev != self->round) {
-            RoundTiles_SetState(self, prev, 2);
-            RoundTiles_SetState(self, self->round, 4);
+            self->SetTileState(prev, 2);
+            self->SetTileState(self->round, 4);
             PlaceArrows(self);
             SetTitle(self, self->round);
             PlaySelectChangeSE();
@@ -465,9 +464,9 @@ int clFlowRound::Update() {
         if (next != -1) {
             for (int i = 0; i < 4; i++) {
                 if (i == self->round) {
-                    RoundTiles_SetState(self, i, 5);
+                    self->SetTileState(i, 5);
                 } else {
-                    RoundTiles_SetState(self, i, 3);
+                    self->SetTileState(i, 3);
                 }
             }
             Sprite_Destroy(self->spr28, 1);
@@ -507,7 +506,7 @@ int clFlowRound::Update() {
         if (self->phaseTimer == 45) {
             Sprite_SetupAnim(self->sprF0, 0xC7, 1, 0);
             Sprite_SetAnimParam(self->sprF0, 0x1AD4, 0x1AE4);
-            RoundTiles_SetState(self, self->round, 6);
+            self->SetTileState(self->round, 6);
             FlowCaption_Exit();
             if (self->title != 0 && self->titleState == 1) {
                 self->titleState = 2;
@@ -692,10 +691,10 @@ static int CheckDecide(clFlowRound *self) {
     return next;
 }
 
-/* RoundTiles_SetState: sets one round tile's state and (re)creates its sprite. */
+/* SetTileState: sets one round tile's state and (re)creates its sprite. */
 extern "C" {
-int RoundTiles_SetState(clFlowRound *self, int index, int state) {
-    RoundSlot *slot = &self->slots[index];
+int clFlowRound::SetTileState(int index, int state) {
+    RoundSlot *slot = &this->slots[index];
     if (state == 1) { if (slot->state != 0) return 0; }
     else { if (slot->state == 0) return 0; }
     slot->state = state;
@@ -703,24 +702,24 @@ int RoundTiles_SetState(clFlowRound *self, int index, int state) {
     slot->frame = 0;
     switch (state) {
     case 1:
-        CreateTile(self, index, 0, 0.0f, 0.7f);
+        CreateTile(this, index, 0, 0.0f, 0.7f);
         break;
     case 2:
-        CreateTile(self, index, 15, 0.0f, 0.7f);
+        CreateTile(this, index, 15, 0.0f, 0.7f);
         SpriteAnim_SetFlag(slot->spr, 1);
         break;
     case 3:
-        CreateTile(self, index, 12, 0.0f, 0.7f);
+        CreateTile(this, index, 12, 0.0f, 0.7f);
         break;
     case 4:
-        CreateTile(self, index, 9, 10.0f, 1.0f);
+        CreateTile(this, index, 9, 10.0f, 1.0f);
         SpriteAnim_SetFlag(slot->spr, 1);
         break;
     case 5:
-        CreateTile(self, index, 6, 10.0f, 1.0f);
+        CreateTile(this, index, 6, 10.0f, 1.0f);
         break;
     case 6:
-        CreateTile(self, index, 3, 0.0f, 0.7f);
+        CreateTile(this, index, 3, 0.0f, 0.7f);
         break;
     }
     return 1;

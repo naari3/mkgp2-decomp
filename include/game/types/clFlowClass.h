@@ -6,7 +6,7 @@
  * extra/mirror pair when the extra mode is on).
  *
  *   ctor, dtor, Update, Draw    game/clFlowClass.cpp
- *   clFlowClass_TickConfirm     game/clFlowClass_TickConfirm.cpp
+ *   clFlowClass::TickConfirm    game/clFlowClass.cpp
  */
 #include "game/types/Sprite.h"
 #include "game/types/clFlowProcess.h"
@@ -17,6 +17,7 @@ public:
     virtual ~clFlowClass();
     virtual int Update();
     virtual void Draw();
+    int TickConfirm();
 
     /* state. advance steps to the next number. The other modes go SELECT,
      * CLEAR_OTHERS, CONFIRM, EXIT; versus jumps from SELECT to VS_DECIDED

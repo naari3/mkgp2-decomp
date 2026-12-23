@@ -7,7 +7,7 @@
 struct Sprite;
 struct SprFlag;
 
-/* One round tile: its animation state (RoundTiles_SetState), which tile art
+/* One round tile: its animation state (SetTileState), which tile art
  * it shows (0 cleared, 1 next to play, 2 locked), the step and frame of the
  * current animation, and its sprite. */
 struct RoundSlot {
@@ -50,6 +50,7 @@ struct clFlowRound : clFlowProcess {
     virtual ~clFlowRound();
     virtual int Update();
     virtual void Draw();
+    int SetTileState(int index, int state);
 };
 
 #endif
