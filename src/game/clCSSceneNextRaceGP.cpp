@@ -20,9 +20,7 @@ extern "C" {
 extern InputState *g_pInputState;
 extern RankLog *g_rankLog;
 #include "game/RoundResult.h"
-void FlowPanel_Update(FlowPanel *self, int pressed);
-void FlowPanel_Destroy(FlowPanel *self, short flag);
-void clFlowKart_SetupTextLayout(FlowPanel *self, int layout);
+#include "game/FlowPanel.h"
 void PlayStats_IncPlayCount(void);
 void FlowPanel_Draw(FlowPanel *panel);
 }
