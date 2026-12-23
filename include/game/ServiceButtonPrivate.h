@@ -29,7 +29,7 @@ void HSD_VICopyXFBAsync(int); void HSD_VIDrawDoneXFBAll();
 void VIWaitForRetrace(); void GXInvalidateTexAll();
 void Sci2Card_Tick(void *); void AcLib_Update();
 unsigned int OSGetTick();
-void InputObj_TickAndDispatch(void *); void *StrPcb_GetInstance();
+void *StrPcb_GetInstance();
 void StrPcb_OutputTick(void *); void ClSound_Update(); void FrameUpdate();
 void CreditMgr_PollInsertAndPlay(int);
 void PcbComm_Shutdown(); void FreeMediaBuffers();

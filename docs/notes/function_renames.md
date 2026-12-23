@@ -1603,3 +1603,8 @@ Offset- or number-style names left alone, and why:
   InputCmd::ClearSamples.
 
 - 2026-12-23 (lane 1): clNormal3D.h and ItemObjectManager.h compile on their own now (struct clNormal3D forward declaration, Vec.h); Object_RenderJObjTree returns int (the definition), Object_Get/SetJObjPositionVec take void *pos. About 27 more units take clNormal3D.h / ItemObjectManager.h instead of their own declarations. No symbol names changed. Port-patched files touched: GabyouItem.cpp, MukadeItem.c, RivalRun.cpp, clGameBattle.cpp.
+- 12-23, lane 2: InputObj_TickAndDispatch -> TickAndDispatch__12InputManagerFv.
+  InputObj/InputDevice were views of InputManager and clInputJAMMA (the call
+  through vtable slot 10 is clInputInterface::Read); InputManager moved to
+  include/game/types/InputManager.h, and TestMenuPage.h declares
+  GetInputManager as returning `struct InputManager *`.
