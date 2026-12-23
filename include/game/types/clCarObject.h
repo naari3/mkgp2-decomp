@@ -30,6 +30,7 @@ struct CarState50;
 struct WarpAutoRun;
 struct CollisionObject;
 struct ItemObject;
+struct Vec3;
 
 class clCarObject : public clItemBoxResponder, clHitReaction {
 public:
@@ -92,6 +93,18 @@ public:
     void SetWheelVibration(float value);
     void SetWheelDamper(float value);
     void SetWheelForce(float value);
+    unsigned int GetBoostLevel() const;
+    float GetSpeedRatio();
+    void SetGripScale(float v);
+    void SetSpeedScale(float v);
+    void SetVelocity(Vec3 *v);
+    void SetTireColorY(float y);
+    unsigned char TryHop(unsigned char spin);
+    void SetMaxFallSpeed(float v);
+    void SetYaw(float v);
+    void SetPosition(void *pos);
+    void SetMatrix(float *mtx) const;
+    void SetRotation(float *m) const;
     clCarObject(int slot, int character, float x, float y, float z, int a18, int a1c, unsigned char isPlayer, int pathId, unsigned char camArg, unsigned char keepWheelState);
     /* ApplyIncomingItem is the key function (first declared, defined here
      * as a member, so the vtable, the RTTI and the `this -= 12` thunks are

@@ -723,3 +723,11 @@ Offset- or number-style names left alone, and why:
   (KartItem_ResetStrPcbToIdle), SetWheelPosition / SetWheelVibration /
   SetWheelDamper / SetWheelForce (KartItem_SetStrPcb*). CarObject_GetDrift
   stays free (its __restrict parameters keep the load order).
+- car.cpp (12-23, lane 1), second batch of clCarObject members with C-name
+  aliases: GetBoostLevel, GetSpeedRatio (CarObject_CalcSpeedRatio),
+  SetGripScale (KartMovement_SetMueScale), SetSpeedScale
+  (KartMovement_SetSpeedScale), SetVelocity (KartItem_SetCarVelocityVec3),
+  SetTireColorY (KartItem_StopCarObjectSE), TryHop
+  (KartItem_TryArmBoostOnLanding), SetMaxFallSpeed, SetYaw, SetPosition,
+  SetMatrix, SetRotation. KartItem_GetMaxSpeedWithBonus stays free (as a
+  member its loop gets other registers).

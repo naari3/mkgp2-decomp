@@ -892,23 +892,11 @@ C_REGION_END
 #pragma cplusplus off
 C_REGION_BEGIN
 void KartItem_UpdateShadowBillboardAndViewport(CarObject *self, int arg2, int arg3);
-unsigned int KartItem_GetBoostLevel(const CarObject *self);
-float CarObject_CalcSpeedRatio(CarObject *self);
 float KartItem_GetMaxSpeedWithBonus(CarObject *self);
 unsigned char CarObject_GetDrift(CarObject *self, float *outTime);
 int KartItem_CancelActiveEffect(CarObject *self);
 unsigned char CarObject_ApplyDriftBoost(CarObject *self, int id, float amount);
-void KartMovement_SetMueScale(CarObject *self, float v);
-void KartMovement_SetSpeedScale(CarObject *self, float v);
 void KartItem_GetCarVelocityVec3(CarObject *self, Vec3 *out);
-void KartItem_SetCarVelocityVec3(CarObject *self, Vec3 *v);
-void KartItem_StopCarObjectSE(CarObject *self, float y);
-unsigned char KartItem_TryArmBoostOnLanding(CarObject *self, unsigned char spin);
-void KartItem_SetMaxFallSpeed(CarObject *self, float v);
-void KartItem_SetYaw(CarObject *self, float v);
-void CarObject_SetPosition(CarObject *self, void *pos);
-void CarObject_SetMatrix(const CarObject *self, float *mtx);
-void CarObject_SetRotation(const CarObject *self, float *m);
 void KartItem_OnFallOffOrDeath(CarObject *self);
 int CarObject_HandleItemEffect(ItemSecondaryLane *self, int itemId);
 int ItemEffect_SelectAndDispatch_Wrap(ItemEffectTable *self, int itemId, void *itemObj, int arg4);
@@ -3436,12 +3424,12 @@ void KartItem_UpdateShadowBillboardAndViewport(CarObject *self, int arg2, int ar
 /* Built with GC/2.6 (configure.py): with a const-qualified self its scheduler
  * hoists the field load above the LR save, as in the target. 1.3.2 never
  * does, and the rest of this TU compiles identically under both. */
-unsigned int KartItem_GetBoostLevel(const CarObject *self) { /* 0x8004EFD8 size:0x24 */
-    return KartEffectFadeTransit_GetLevel(self->fade);
+unsigned int clCarObject::GetBoostLevel() const { /* 0x8004EFD8 size:0x24 KartItem_GetBoostLevel */
+    return KartEffectFadeTransit_GetLevel(fade.get());
 }
 
-float CarObject_CalcSpeedRatio(CarObject *self) { /* 0x8004EFFC size:0x44 */
-    KartMovement *mv = self->movement;
+float clCarObject::GetSpeedRatio() { /* 0x8004EFFC size:0x44 CarObject_CalcSpeedRatio */
+    KartMovement *mv = movement.get();
     float ratio;
     if (mv->progress <= 0.0f) {
         return 0.0f;
@@ -3479,6 +3467,7 @@ static inline float KartItem_CalcMaxSpeedWithBonus_inl(CarObject *self) {
     return max;
 }
 
+/* Stays a free function: as a member the loop gets other registers. */
 float KartItem_GetMaxSpeedWithBonus(CarObject *self) { /* 0x8004F040 size:0xB8 */
     return KartItem_CalcMaxSpeedWithBonus_inl(self);
 }
@@ -3617,12 +3606,12 @@ unsigned char CarObject_ApplyDriftBoost(CarObject *self, int id, float amount) {
     return 1;
 }
 
-void KartMovement_SetMueScale(CarObject *self, float v) { /* 0x8004F4F4 size:0xC */
-    self->movement->gripScale = v;
+void clCarObject::SetGripScale(float v) { /* 0x8004F4F4 size:0xC KartMovement_SetMueScale */
+    movement.get()->gripScale = v;
 }
 
-void KartMovement_SetSpeedScale(CarObject *self, float v) { /* 0x8004F500 size:0xC */
-    self->movement->speedScale = v;
+void clCarObject::SetSpeedScale(float v) { /* 0x8004F500 size:0xC KartMovement_SetSpeedScale */
+    movement.get()->speedScale = v;
 }
 
 /* fakematch (volatile): the volatile z read pins the target z,y,x load order;
@@ -3646,55 +3635,55 @@ void KartItem_GetCarVelocityVec3(CarObject *self, Vec3 *out) { /* 0x8004F50C siz
     out->z = z;
 }
 
-void KartItem_SetCarVelocityVec3(CarObject *self, Vec3 *v) { /* 0x8004F540 size:0x20 */
-    KartMovement *mv = self->movement;
+void clCarObject::SetVelocity(Vec3 *v) { /* 0x8004F540 size:0x20 KartItem_SetCarVelocityVec3 */
+    KartMovement *mv = movement.get();
     mv->velocity.x = v->x;
     mv->velocity.y = v->y;
     mv->velocity.z = v->z;
 }
 
-void KartItem_StopCarObjectSE(CarObject *self, float y) { /* 0x8004F560 size:0x24 */
-    TornadoEffect_SetColorY(self->tornado, y);
+void clCarObject::SetTireColorY(float y) { /* 0x8004F560 size:0x24 KartItem_StopCarObjectSE */
+    TornadoEffect_SetColorY(tornado.get(), y);
 }
 
-unsigned char KartItem_TryArmBoostOnLanding(CarObject *self, unsigned char spin) { /* 0x8004F584 size:0xA4 */
+unsigned char clCarObject::TryHop(unsigned char spin) { /* 0x8004F584 size:0xA4 KartItem_TryArmBoostOnLanding */
     void *tracker;
-    if (!KartMovement_TryJump(self->movement, lbl_806D26FC)) {
+    if (!KartMovement_TryJump(movement.get(), lbl_806D26FC)) {
         return 0;
     }
     if ((tracker = g_rankLog) == 0) {
         tracker = 0;
     }
     if (tracker) {
-        TitleStats_IncTotalRaces(tracker, self->kartSlot);
+        TitleStats_IncTotalRaces(tracker, kartSlot);
     }
-    SoundObj_PlaySE_Direct(self->audio, 0x56);
+    SoundObj_PlaySE_Direct(audio.get(), 0x56);
     if (spin == 1) {
-        SetAnimSpin(self->driver);
-        TornadoEffect_SuppressTireEffect(self->tornado);
-        self->hopping = 1;
+        SetAnimSpin(driver.get());
+        TornadoEffect_SuppressTireEffect(tornado.get());
+        hopping = 1;
     }
     return 1;
 }
 
-void KartItem_SetMaxFallSpeed(CarObject *self, float v) { /* 0x8004F628 size:0xC */
-    self->movement->maxFallSpeed = v;
+void clCarObject::SetMaxFallSpeed(float v) { /* 0x8004F628 size:0xC KartItem_SetMaxFallSpeed */
+    movement.get()->maxFallSpeed = v;
 }
 
-void KartItem_SetYaw(CarObject *self, float v) { /* 0x8004F634 size:0xC */
-    self->movement->yaw = v;
+void clCarObject::SetYaw(float v) { /* 0x8004F634 size:0xC KartItem_SetYaw */
+    movement.get()->yaw = v;
 }
 
-void CarObject_SetPosition(CarObject *self, void *pos) { /* 0x8004F640 size:0x28 */
-    KartMovement_SetPosition(self->movement, pos, 0);
+void clCarObject::SetPosition(void *pos) { /* 0x8004F640 size:0x28 CarObject_SetPosition */
+    KartMovement_SetPosition(movement.get(), pos, 0);
 }
 
-void CarObject_SetMatrix(const CarObject *self, float *mtx) { /* 0x8004F668 size:0x24 */
-    KartMovement_SetMatrix(self->movement, mtx);
+void clCarObject::SetMatrix(float *mtx) const { /* 0x8004F668 size:0x24 CarObject_SetMatrix */
+    KartMovement_SetMatrix(movement.get(), mtx);
 }
 
-void CarObject_SetRotation(const CarObject *self, float *m) { /* 0x8004F68C size:0x24 */
-    KartMovement_SetRotation(self->movement, m);
+void clCarObject::SetRotation(float *m) const { /* 0x8004F68C size:0x24 CarObject_SetRotation */
+    KartMovement_SetRotation(movement.get(), m);
 }
 
 void KartItem_OnFallOffOrDeath(CarObject *self) { /* 0x8004F6B0 size:0x1A8 */
