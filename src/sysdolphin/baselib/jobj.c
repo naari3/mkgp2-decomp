@@ -1241,7 +1241,7 @@ void resolveIKJoint1(HSD_JObj* jobj)
     f32 len1Sq;
     f32 alongSq;
     Vec3 scale = { 1.0F, 1.0F, 1.0F };
-    static const Vec3 HSD_JObj_803B94C4 = { 0.0F, 0.0F, 0.0F };
+    static const Vec3 zero_vec = { 0.0F, 0.0F, 0.0F };
     f32 along;
     f32 len2;
     f32 height;
@@ -1272,7 +1272,7 @@ void resolveIKJoint1(HSD_JObj* jobj)
     flip = 0;
     len2 = 0.0F;
     joint2 = jobj_get_joint2(jobj->child);
-    origin = HSD_JObj_803B94C4;
+    origin = zero_vec;
     scl = jobj->scl;
     k = 1e-8F;
     if (scl != NULL) {
@@ -1378,7 +1378,7 @@ void resolveIKJoint1(HSD_JObj* jobj)
     }
 }
 
-static const Vec3 HSD_JObj_803B94D0 = { 1.0F, 1.0F, 1.0F };
+static const Vec3 unit_scale = { 1.0F, 1.0F, 1.0F };
 
 void resolveIKJoint2(HSD_JObj* jobj)
 {
@@ -1408,7 +1408,7 @@ void resolveIKJoint2(HSD_JObj* jobj)
     HSD_RObj* robj;
 
     parentScaleX = 1.0F;
-    scale = HSD_JObj_803B94D0;
+    scale = unit_scale;
     effector = jobj_get_effector_checked(jobj->child);
     if (effector == NULL || jobj->parent == NULL) {
         return;

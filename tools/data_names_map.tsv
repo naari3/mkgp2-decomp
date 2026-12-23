@@ -5077,7 +5077,7 @@ lbl_803F2960	pbOffsets$321
 lbl_803F2A88	sndSqrt_rodata_803F2A88
 lbl_803F2A94	sndCos_rodata_803F2A94
 lbl_803F2BD0	resolveIKJoint1_rodata_803F2BD0
-lbl_803F2BDC	HSD_JObj_803B94C4$3074
+lbl_803F2BDC	zero_vec$3074
 lbl_803F2BE8	resolveIKJoint2_rodata_803F2BE8
 lbl_803F2C08	robj_rodata_803F2C08
 lbl_803F2C60	crc_table

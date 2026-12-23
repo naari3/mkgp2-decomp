@@ -637,3 +637,7 @@ Offset- or number-style names left alone, and why:
   upvec2roll_data_804FC5A0 / _804FC5AC -> upvec2roll_orig / upvec2roll_uy
   (the `orig` and `uy` of cobj_private.h), CObjLoad_data_804FC5F0 ->
   cobjload_default_up.
+- initialize.c HSD_Init_804D5E1C -> light_black; jobj.c statics
+  HSD_JObj_803B94C4 / HSD_JObj_803B94D0 -> zero_vec / unit_scale (symbols.txt
+  `zero_vec$3074`); robj.c HSD_RObj_80406E74 -> col_scale_tracks (the three
+  track ids fed with the matrix column lengths). These were Melee addresses.
