@@ -1081,7 +1081,7 @@ int clFlowCard::Update() {
         }
     }
     if (state == 6) {
-        next = 11;
+        next = FLOW_CLASS;
     }
     return next;
 }
