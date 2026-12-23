@@ -727,7 +727,7 @@ void KartItemAudio_PlayThrowConfirmSE(KartAudioChannel *self, int itemId) {
 /* ASSUMED: a debug print of the engine ("e") and skid ("s") sound levels.
  * Nothing calls it and the linker dropped its code; only its two format
  * strings are left, after the file's tables. Name and arguments are a guess. */
-extern void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 void KartAudioChannel_DebugPrint(float en, float et, float sn, float st) {
     DebugPrintf("e n %f t %f", en, et);
     DebugPrintf("s n %f t %f", sn, st);

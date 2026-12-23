@@ -5,10 +5,9 @@ void operator delete(void *);
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
 void *memcpy(void *, const void *, unsigned long);
-void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 int Path_CountWaypointsAndSnapGround(void *);
-unsigned long DVDLoad_GetFileLength(const char *);
-void DVDLoad_ReadFileTimed(const char *, void *, unsigned long, int, int);
+#include "game/DVDLoad.h"
 }
 #include "game/types/teSingleton.h"
 class clLineManager;

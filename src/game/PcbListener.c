@@ -9,7 +9,7 @@ extern "C" {
 #pragma cplusplus reset
 
 /* ---- PcbListener_GetStateName.c ---- */
-extern const char *PcbConnStateIdToName(int state_id);
+#include "game/TCPConn.h"
 
 const char *PcbListener_GetStateName(TCPListenState *self)
 {

@@ -25,8 +25,8 @@
 struct HSD_JObj;
 
 /* The display object views this unit reads (HSD_DObj, HSD_VtxDescList). */
-typedef struct MorphAttr { int attr,unused,type,format; unsigned short unknown,stride; void *data; } MorphAttr;
-typedef struct MorphHandle { char pad[8]; MorphAttr *attrs; } MorphHandle;
+#include "game/types/VtxDesc.h"
+typedef struct MorphHandle { char pad[8]; VtxDesc *attrs; } MorphHandle;
 typedef struct MorphDObj { char pad8[8]; void *material; MorphHandle *handle; } MorphDObj;
 typedef struct MorphVec { float x,y,z; } MorphVec;
 
@@ -52,8 +52,8 @@ extern int g_courseVariantIdx;
 struct MorphNode {
     MorphNode *next;
     MorphDObj *obj[2];
-    MorphAttr *original[2];
-    MorphAttr *copy[2];
+    VtxDesc *original[2];
+    VtxDesc *copy[2];
     MorphVec *input[2];
     unsigned short *indices[2];
     MorphVec *output[2];
@@ -92,17 +92,17 @@ struct MorphNode {
         for (i=0;i<2;i++,h++,cur=(MorphNode *)((char *)cur+4),sz++) {
             cur->original[0]=(*h)->attrs;
             for (j=0;(attr=cur->original[0][j].attr)!=255;j++) {
-                MorphAttr *d=&cur->original[0][j];
+                VtxDesc *d=&cur->original[0][j];
                 if (attr==9) {
-                    if (d->type!=1) goto fail;
+                    if (d->count!=1) goto fail;
                     if (d->format!=4) goto fail;
                     *sz=j;
-                    cur->input[0]=(MorphVec *)cur->original[0][j].data;
+                    cur->input[0]=(MorphVec *)cur->original[0][j].array;
                 }
             }
             if (j<=0 || *sz<0) goto fail;
             bytes=(j+1)*24;
-            cur->copy[0]=(MorphAttr *)HSD_MemAlloc(bytes);
+            cur->copy[0]=(VtxDesc *)HSD_MemAlloc(bytes);
             if (!cur->copy[0]) goto fail;
             memcpy(cur->copy[0],cur->original[0],bytes);
             cur->indices[0]=(unsigned short *)HSD_MemAlloc(n->count*2);
@@ -115,9 +115,9 @@ struct MorphNode {
         if (!DList_SetSequentialIndices(handles[0],9)) goto fail;
         if (!DList_SetSequentialIndices(handles[1],9)) goto fail;
         handles[0]->attrs=n->copy[0];
-        n->copy[0][sizes[0]].data=n->output[0];
+        n->copy[0][sizes[0]].array=(float *)n->output[0];
         handles[1]->attrs=n->copy[1];
-        n->copy[1][sizes[1]].data=n->output[1];
+        n->copy[1][sizes[1]].array=(float *)n->output[1];
         return;
     fail:
         for (i=0;i<2;i++) {

@@ -41,8 +41,7 @@ unsigned char IsSyncReached();
 void SyncSlot_ApplyCourseChoice();
 void CObj_LoadIntoGX(void *, const float *);
 void CObj_ApplyViewport(void *, const float *);
-short Course_GetPreviewAnimId(int, int, int);
-short Cup_GetPanelSpriteId(int);
+#include "game/CourseUiTables.h"
 const char *Course_GetName(int, int, int);
 void TexMgr_SetTextureW(void *, const char *, ...);
 unsigned char IsCardValid();

@@ -20,7 +20,7 @@ struct HSD_Shadow {
 
 extern "C" {
 void __assert(const char *file, int line, const char *cond);
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 HSD_Shadow *HSD_ShadowAlloc(void);
 void HSD_ShadowSetSize(HSD_Shadow *shadow, unsigned short w, unsigned short h);
 void HSD_ShadowSetActive(HSD_Shadow *shadow, int active);

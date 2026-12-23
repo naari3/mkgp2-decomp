@@ -24,8 +24,7 @@ int g_figureBTPeerCountFrames[5] = {
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 int PcbSync_CountPeersAtSyncTargetPair_1_or_2(void);
-void PlayStats_IncPlayCount(void);
-void PlayStats_BeginPlaySession(void);
+#include "game/PlayStats.h"
 }
 
 #include "game/types/clFlowFigureBT.h"

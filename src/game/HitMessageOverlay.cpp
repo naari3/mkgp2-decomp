@@ -55,9 +55,8 @@ int g_hitMessageEmblemRes;
 int g_hitMessageScaleIndex;
 
 extern int FaceEffect_GetNameRes(int set, int character, int alt);
-extern int FaceEffect_GetEmblemRes(int set);
+#include "game/FaceEffect.h"
 extern unsigned char FaceEffect_IsEmblemId__Fi(int line);
-extern unsigned char FaceEffect_GetSlotRes(int *outVoice, int *outLine, int *outExtra, int set, int character);
 #include "game/types/tween_set_order.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"

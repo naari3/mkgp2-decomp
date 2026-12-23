@@ -21,7 +21,7 @@ extern InputState *g_pInputState;
 extern RankLog *g_rankLog;
 #include "game/RoundResult.h"
 #include "game/FlowPanel.h"
-void PlayStats_IncPlayCount(void);
+#include "game/PlayStats.h"
 void FlowPanel_Draw(FlowPanel *panel);
 }
 

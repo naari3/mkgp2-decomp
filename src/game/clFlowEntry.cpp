@@ -3,6 +3,7 @@
  * The compiler owns the vtable, base list, RTTI records and class-name pool;
  * per-TU symbol bridges retain the names used by the other flow units.
  */
+#include "game/ChoicePanelClass.h"
 #include "game/ChoicePanel.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
@@ -13,6 +14,7 @@
 #include "game/singleton.h"
 #include "game/types/Sprite.h"
 #include "game/types/clFlowEntry.h"
+#include "game/ChoicePanelInline.h"
 extern "C" {
 /* Entry-screen animation for 0..4 peers. */
 int g_entryPeerAnimIds[5] = {6936, 6937, 6938, 6939, 7874};
@@ -24,7 +26,7 @@ float PcbSyncTable_GetMyValue(); void FlowTimer_Set(float);
 
 void *GetInputManager(); clInputInterface *InputMgr_GetPlayer(void *, int);
 
-void ChoicePanel_Update(ChoicePanel *, int, int); int clFlowEntry_Poll(clFlowEntry *);
+int clFlowEntry_Poll(clFlowEntry *);
 void SetSyncTarget(int); unsigned char PCBComm_ConfirmHostLobby(); void SetTimerModeEnabled(int);
 extern InputState *g_pInputState;
 #include "game/types/BackupData.h"
@@ -82,7 +84,7 @@ clFlowEntry::~clFlowEntry() {
         input->enabled = 0; input->held = 0; input->edge = 0;
     }
     if (sprite) Sprite_SetAnimParam((Sprite *)sprite, (short)g_entryPeerAnimIds[peers], 0x1B18);
-    ChoicePanel_dtor(card, 1);
+    delete card;
     Sprite_Destroy((Sprite *)sprite, 1);
     Sprite_Destroy((Sprite *)fade, 1);
     FlowTimer_Set(lbl_806D9980);
@@ -105,11 +107,11 @@ int clFlowEntry::Update() {
         clInputInterface *pad = InputMgr_GetPlayer(GetInputManager(), 0);
         if (this->cardMode) {
             int dir = 0;
-            int held = 0;
+            bool held = false;
             if (this->cardDone) {
                 int finished = this->card->Closed();
                 if (finished) {
-                    ChoicePanel_dtor(this->card, 1);
+                    delete this->card;
                     this->card = 0;
                     this->cardMode = 0;
                 }
@@ -121,7 +123,7 @@ int clFlowEntry::Update() {
                 InputState *input = GetInput();
                 if (input) {
                     dir = input->dir;
-                    held = (unsigned char)(input->held == 1);
+                    held = input->Decided();
                     if (held) SetRumbleMode(0, 1, 1);
                 }
             }

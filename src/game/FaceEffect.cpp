@@ -22,8 +22,7 @@ extern "C" {
 void PSMTXIdentity(Mtx m);
 void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 void PSMTXMultVec(const Mtx m, const Vec3 *src, Vec3 *dst);
-float Sinf_LUT_Wrap(float deg);
-float Cosf_LUT_Wrap(float deg);
+#include "game/LUT_Trig.h"
 Mtx *CObj_GetProjMatrix_Cached(void *scene);
 }
 

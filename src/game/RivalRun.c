@@ -726,7 +726,7 @@ extern void ItemObjectManager_Update();
 extern float *KartDriver_GetKartRootMtx(void *render);
 extern void KartMovement_ResetOnGoal(void *);
 extern void KartMovement_ResetOnTimeout(void *);
-extern void LakituStart_UpdateCountdown(void *);
+#include "game/LakituStart.h"
 extern int NokoNokoChallenge_CalcResultText(void *self, int success, int arg);
 extern int *NokoNokoChallenge_GetCoinDivisor(void);
 extern unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, unsigned char brake);

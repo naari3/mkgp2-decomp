@@ -9,7 +9,7 @@
  */
 
 
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 int acGetLastError(int sock);
 
 
@@ -37,7 +37,6 @@ int NamCam_GetImageHandle_bss_806D1074;
 NamCam *g_namCam;
 extern volatile int __OSCurrHeap;
 
-void DebugPrintf(const char *fmt, ...);
 long THPDecGetInfo(unsigned char *data, void *desc);
 unsigned long THPDecGetWorkSize(void *desc);
 long THPVideoDecode(THPDecHandle *handle, unsigned char *statusOut, void *work, void *data, void *desc);
@@ -75,7 +74,6 @@ typedef struct NamCamFdSet {
 #define NAMCAM_FD_BIT(fd) NAMCAM_SWAP32((unsigned int)1 << ((fd) & 31))
 
 extern void AcError_LogIfError(int sock, int err);
-extern void DebugPrintf(const char *fmt, ...);
 extern int acClosesocket(int sock);
 extern int acConnect(int sock, void *addr, int len);
 extern int acPollResponse(int sock);
@@ -103,7 +101,6 @@ extern const NamCamTimeout lbl_806DCF08;
 
 #include "game/types/NamCam.h"
 
-extern void DebugPrintf(const char *fmt, ...);
 #include "game/MemoryManager_Alloc.h"
 
 
@@ -115,7 +112,6 @@ extern void DebugPrintf(const char *fmt, ...);
 
 #include "game/types/NamCam.h"
 
-extern void DebugPrintf(const char *fmt, ...);
 
 
 /* ---- NamCam_Init.c ---- */
@@ -126,7 +122,6 @@ extern void DebugPrintf(const char *fmt, ...);
 
 extern char *PcbIdToIpString(int pcb);
 extern unsigned int acInetAddr(const char *str);
-extern void DebugPrintf(const char *fmt, ...);
 
 
 int NamCam_GetImageHandle(char **outData, unsigned int *outSize);

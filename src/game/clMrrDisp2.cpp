@@ -259,7 +259,7 @@ extern int g_gameMode, g_cupId, g_roundIndex;
 #include "game/types/clCDispInterface.h"
 
 extern "C" {
-void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 double sin(double);
 double cos(double);
 double atan2(double, double);

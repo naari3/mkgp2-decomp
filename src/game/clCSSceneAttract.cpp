@@ -17,6 +17,7 @@
  * clCSPartsExplain and clCSPartsSales2 had to use their real members.
  * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
  */
+#include "game/ConfettiField.h"
 #include "game/HomingMarker.h"
 #include "game/clFlow.h"
 #include "game/miyazakishare/DListUtil.h"
@@ -304,7 +305,6 @@ void TEXReleasePalette(void **pal);
 extern void GXLoadTexObj(void *obj, int id);
 extern void GXSetTexCoordGen2(int dst, int func, int src, unsigned long mtx, unsigned char normalize, unsigned long postmtx);
 extern void NamCamTexture_Restore(void *p);
-void ConfettiField_dtor(void *p, int flag);
 extern void __destroy_arr(void *, void *, unsigned long, unsigned long);
 ListPos ObjList_EraseRange(List *l, ListPos first, ListPos last);
 ListPos CacheList_EraseRange(List *l, ListPos first, ListPos last);
@@ -313,7 +313,6 @@ void ItemEffectBus_ApplyItemEventSet(void *bus, int item, int a);
 void TornadoEffect_ApplyItemVisual_Primary(void *e, int item);
 void TornadoEffect_ApplyItemVisual_Secondary(void *e, int item, int a);
 void TornadoEffect_ClearFlagC0AndSetC4(void *e, float v);
-void ConfettiField_Update(void *o);
 ListPos CacheList_Insert(List *l, const ListPos &pos, const struct ListValue &value);
 struct LPos LList_Insert(struct LList *l, const struct LPos &pos, const struct LValue &value);
 void SpriteTex_SetRect(void *d, void *name, int a, int b);
@@ -329,7 +328,6 @@ void G2DNodeDesc_ctor(void *d);
 void HSD_JObjClearFlagsAll(void *j, int flags);
 void HSD_JObjDispAll(void *j, int a, int b, int c);
 void HSD_JObjSetFlagsAll(void *j, int flags);
-void ConfettiField_Draw(void *p);
 void CoinSystem_Shutdown(void);
 extern VObj *g_itemBoxManager;
 void PSMTXTrans(void *m, float x, float y, float z);

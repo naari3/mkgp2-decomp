@@ -438,7 +438,7 @@ void *clMapEffect_CreateForCup(void *, void *);
 void Occluder_CollectFromJObj(HSD_JObj *);
 struct HSD_JObj *Archive_GetRootJObj(void *);
 unsigned long long OSGetTime();
-void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 int ShadowTree_GetJObjCount(void *);
 int ShadowTree_GetDObjCount(void *);
 void WarpDashMgr_GetOrCreate(int, unsigned char, bool, int);

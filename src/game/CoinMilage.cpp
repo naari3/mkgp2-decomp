@@ -123,7 +123,7 @@ int GetCoinMilage(void *playerData);
 void CardReward_PickForCategory(int character);
 int CardReward_GetPicked(void);
 void PlayerData_GrantItem(void *playerData, int id, int on);
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 
 void SetCoinCount(int n) {
     g_extraCoinsToAdd = n;

@@ -11,7 +11,7 @@ void *operator new(size_t size);
 void operator delete(void *p);
 
 extern "C" {
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 #include "game/MemoryManager_Alloc.h"
 }
 

@@ -91,7 +91,7 @@ extern PlayerData g_playerData;
 PlayerData g_playerDataAtRaceStart;
 extern void PlayerData_IncPlayCount(PlayerData *p);
 extern RankEntry *RaceResult_GetRankEntry(int i);
-extern void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 void DetermineTitle(unsigned char arg);
 extern char *g_rankLogEmptyText;
 char g_titleTextBuf[0x200];

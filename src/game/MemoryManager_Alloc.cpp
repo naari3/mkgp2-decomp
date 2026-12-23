@@ -25,7 +25,7 @@
 #include "game/types/ScopedTimer.h"
 
 extern "C" {
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 void *OSAllocFromHeap(void *heap, unsigned long size);
 void OSFreeToHeap(void *heap, void *ptr);
 int snprintf(char *, unsigned long, const char *, ...);

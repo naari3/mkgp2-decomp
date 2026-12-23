@@ -6,6 +6,7 @@ extern unsigned char lbl_806D7CC0[4];
  * countdowns and their text holders).
  */
 
+#include "game/ConfettiField.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/VObj.h"
 #include "game/types/PlayerData.h"
@@ -53,7 +54,6 @@ void clCSModel_SetAlpha(void *model, float a);
 void clCSModel_SetRotationY(void *m, float a);
 void clCSModel_SetScale(void *m, float x, float y, float z);
 void clCSModel_SetScreenPos(void *m, float x, float y);
-void ConfettiField_Draw(void *p);
 void TextRenderer_Draw(void *ctx, void *tm, int layer);
 void *TextRenderer_GetInstance(void);
 extern const float lbl_806D7C74;
@@ -65,12 +65,10 @@ extern const float lbl_806D7C88;
 extern const float lbl_806D7C8C;
 float Cosf_LUT_Wrap(float a);
 float Sinf_LUT_Wrap(float a);
-void ConfettiField_Update(void *p);
 int rand(void);
 extern const float lbl_806D7C6C;
 extern const float lbl_806D7C90;
 void ReleaseResource(int id);
-void ConfettiField_dtor(void *p, int flag);
 extern void CardName_ReleaseTexture();
 int Clamp_Int(int v, int lo, int hi);
 int GetCoinCount(void);

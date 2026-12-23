@@ -5004,6 +5004,11 @@ Two estimate and register facts from the same unit:
   calls ChoicePanel_dtor therefore saw the inline destructor: include
   game/types/TextManager.h before game/FlowScene.h (clCSSceneNextRaceBT).
   clCSSceneAccoladeTA is the opposite case (expanded in the holder).
+- `bool press = (unsigned char)(in->held == 1);` (an `extrwi` to a byte kept
+  in a bool, three flow units) is an inline accessor that returns
+  `unsigned char`: `InputState::Decided()`. With it clFlowEntry and
+  clFlowEntryBT pass a bool to ChoicePanel_Update as the real declaration
+  wants, and clFlowCard's card state lost its cast mark.
 - A value read through an inline getter that has its own local
   (`static inline int InputDir() { int d = GetInput()->dir; return d; }`)
   gets an early temporary, numbered above the caller's named locals, and so a

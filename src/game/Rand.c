@@ -1,7 +1,7 @@
 /* ---- Rand.c ---- */
 extern unsigned short rand(void);
 extern void srand(int seed);
-extern void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 
 /* Rand_SetSeedDebug reseeds only while this is set (.sdata). */
 unsigned char g_randSeedDebugEnable = 1;
@@ -20,7 +20,6 @@ void Rand_SetSeedDebug(int seed) {
 
 /* ---- RandSeedDebug_SetEnable.c ---- */
 extern unsigned char g_randSeedDebugEnable;
-extern void DebugPrintf(const char *, ...);
 
 unsigned char RandSeedDebug_SetEnable(unsigned char enable) {
     unsigned char prev = g_randSeedDebugEnable;

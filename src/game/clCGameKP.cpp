@@ -69,8 +69,8 @@ extern void CObj_ApplyViewport(void *, void *);
 extern void CObj_LoadIntoGX(void *, void *);
 extern void CObj_GetEyePosition(void *, void *);
 extern void ChallengeGoalCamera_Update(void *, void *, float (*)[4]);
-extern float Cosf_LUT_Wrap(float);
-extern void DebugPrintf(const char *, ...);
+#include "game/LUT_Trig.h"
+#include "game/Debug.h"
 int GetDisplayBufferIndex(void);
 extern void *GetInputManager(void);
 extern void *GetRaceContextPtr(void);
@@ -78,15 +78,14 @@ extern void HSD_JObjSetMtxDirtySub(struct HSD_JObj *);
 extern void HSD_JObjSetupMatrixSub(struct HSD_JObj *);
 extern void HUD_FrameUpdate(void *);
 extern unsigned char InputCmd_GetDetectedFlag(void *);
-extern void InputCmd_PushSample(void *, int, float, float, float);
-extern void InputCmd_TickAndDetectAndClear(void *);
+#include "game/cmd.h"
 extern class clInputInterface *InputMgr_GetPlayer(void *, int);
 extern unsigned char Input_IsItemButtonPressed(unsigned int);
 extern unsigned char IsCardValid(void);
 extern unsigned char IsRaceStarted(void);
 extern void ItemObjectManager_PerFrameUpdate(void *);
 extern void ItemObjectManager_Update(void);
-extern void LakituStart_UpdateCountdown(void *);
+#include "game/LakituStart.h"
 #include "game/MiniGame.h"
 extern void Object_SetByte10_Return1(void *, int);
 extern void PSMTXCopy(float (*)[4], float (*)[4]);
@@ -95,8 +94,7 @@ extern float PSVECSquareMag(Vec3 *);
 #include "game/KartItem.h"
 #include "game/CoinMilage.h"
 extern void SetCourseScene3D(void *);
-extern float Sinf_LUT_Wrap(float);
-extern void SoundObj_PlaySE(void *, int);
+#include "game/KartAudioChannel.h"
 extern void SoundObj_PlaySE_Direct(void *, int);
 extern void SoundVolumePan_Update(void *);
 extern void Vec3_Normalize(Vec3 *, Vec3 *);
@@ -143,9 +141,7 @@ extern float g_koopaFlameGrowMin;
 extern float g_koopaFlameGrowRange;
 int g_koopaFireballCooldown;
 extern unsigned char Contains__10ZoneVolumeFP4Vec3(void *, Vec3 *);
-extern void AudioChannel_DtorWithSeStop(void *, int);
 extern void ClRomTable_PurgeAll(void);
-extern void InputCmd_Dtor(void *, int);
 extern void ItemObjectManager_Reset(void);
 extern void MemoryManager_TimedFree(void *);
 extern void RankingTable_Init(void *);

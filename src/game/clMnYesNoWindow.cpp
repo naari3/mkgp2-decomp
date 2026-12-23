@@ -251,7 +251,7 @@ extern unsigned char YesNoButtonR_RTTI_806D02C8[8];
  */
 
 extern "C" {
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 int YesNo_GetButtonRes(int msg);
 int YesNo_GetButtonResAlt(int msg);
 const char *YesNo_GetText(int msg, int line);
@@ -282,7 +282,6 @@ static inline void CloseButton(clMnYesNoInterface *b) {
  */
 
 extern "C" {
-void DebugPrintf(const char *fmt, ...);
 clMnYesNoWindow *clMnYesNoWindow_Create(int kind, unsigned char defYes, int layer, int id);
 FlowSceneList *g_yesNoTasks;
 int g_yesNoLayer;

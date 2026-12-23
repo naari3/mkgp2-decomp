@@ -45,7 +45,7 @@ extern void PlayerData_RefreshDerivedStats(GMPlayerRecord *rec);
 extern void card_force_backup_now(void);
 #include "game/clDrawManager.h"
 extern void PlayStats_AccumulateCcClassPlay(void);
-extern void PlayStats_AccumulatePlayTime(int);
+#include "game/PlayStats.h"
 extern void ZoneTable_Create(void);
 #include "game/PathCursor.h"
 extern void *CourseData_GetDefaultPathKey(void *);

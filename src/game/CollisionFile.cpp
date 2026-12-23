@@ -39,8 +39,7 @@ int g_collisionFileCount;
 #include "game/OSAlloc_Game.h"
 extern void OSFreeToHeap(void *, void *);
 extern void *OSAllocFromHeap(void *, u32);
-extern void DVDLoad_WaitIfSamePage(u32);
-extern void DVDLoad_RecordOpStart(u32);
+#include "game/DVDLoad.h"
 extern void *CollisionFile_FixupPointers(void *);
 
 }

@@ -4000,7 +4000,7 @@ C_REGION_BEGIN
 
 #include "game/BootDispatcher.h"
 #include "game/SpriteHandle.h"
-extern void Timer_Decrement(void);
+#include "game/TCPConn.h"
 #include "game/PCBCheck.h"
 
 void ProcessSystemTick(void) {
@@ -6217,7 +6217,7 @@ void *TaMode_GetDemoCameraBookend(void)
 #include "game/NameCheck_ScanBanned_private.h"
 
 extern NameCode *wcscpy(NameCode *, const NameCode *);
-extern void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 extern unsigned int wcslen(const unsigned short *);
 extern unsigned char NameCheck_ScanBannedWords(unsigned short *);
 

@@ -1,3 +1,4 @@
+#include "game/ConfettiField.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
@@ -41,12 +42,9 @@ class clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
 void clCSModel_SetAlpha(void *model, float a);
 void clCSModel_SetScale(void *m, float x, float y, float z);
 void clCSModel_SetScreenPos(void *m, float x, float y);
-void ConfettiField_Draw(void *p);
 void TextRenderer_Draw(void *ctx, void *tm, int layer);
 void *TextRenderer_GetInstance(void);
-void ConfettiField_Update(void *p);
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
-void ConfettiField_dtor(void *p, int flag);
 void clCSModel_SetPos(void *m, float x, float y, float z);
 void clCSModel_SetScreenScale(void *m, float a, float b);
 void TexMgr_SetPos(void *tm, float x, float y);

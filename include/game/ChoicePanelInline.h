@@ -23,13 +23,14 @@
 #include "game/types/ResCtrl.h"
 #include "game/types/SpriteHolder.h"
 #include "game/types/ChoicePanel.h"
+#include "game/types/BackupData.h"
 #include "game/singleton.h"
 
 extern "C" {
 extern const PopupAnim g_titlePopupAnims[];
 extern PopupInfo *g_popupInfoByLang[2];
 extern InputState *g_pInputState;
-extern unsigned char g_backupData[0x2a];
+extern BackupData g_backupData;
 extern const char lbl_806D884C[4];
 extern const float lbl_806D87C4, lbl_806D87C8, lbl_806D87CC, lbl_806D87D0, lbl_806D87D4, lbl_806D87D8;
 extern const float lbl_806D87DC, lbl_806D87E0, lbl_806D87E4, lbl_806D87E8, lbl_806D87EC, lbl_806D87F0;
@@ -94,6 +95,21 @@ static inline int Popup_CountIdle(ChoicePanel *o) {
 }
 #endif
 
+/* Move both buttons, their labels and the cursor. */
+inline void ChoicePanel::SetRect(float x0, float y0, float x1, float y1) {
+    ax = x0;
+    ay = y0;
+    bx = x1;
+    by = y1;
+    PopupSprite_SetPos(sprites.at(0), ax, ay);
+    PopupSprite_SetPos(sprites.at(1), bx, by);
+    TexMgr_SetPos(labels.at(0), ax + offs[0][0], ay + offs[0][1]);
+    TexMgr_SetPos(labels.at(1), ax + offs[1][0], ay + offs[1][1]);
+    TexMgr_SetPos(labels.at(2), bx + offs[2][0], by + offs[2][1]);
+    TexMgr_SetPos(labels.at(3), bx + offs[3][0], by + offs[3][1]);
+    PopupSprite_SetPos((Sprite *)cursor.s, 0.5f * (bx - ax) + ax, 0.5f * (by - ay) + ay);
+}
+
 inline ChoicePanel::~ChoicePanel() {
     for (std::vector<Sprite *>::iterator it = sprites.begin(); it != sprites.end(); ++it) Sprite_Destroy(*it, 1);
     for (std::vector<TextManager *>::iterator jt = labels.begin(); jt != labels.end(); ++jt) {
@@ -114,7 +130,7 @@ inline ChoicePanel::ChoicePanel(int initialMode, int enabled, int index)
         creditOn = 1;
         nextIdx = idxA;
         int idx = 3;
-        if (!g_backupData[0x27]) idx = 2;
+        if (!g_backupData.coin) idx = 2;
         idxA = idx;
         switch (nextIdx) {
         case 4: creditMgr = 2; break;
@@ -256,7 +272,7 @@ extern "C" inline void ChoicePanel_RefreshLayout(ChoicePanel *o) {
     Sprite_SetAnimParam(o->sprites.at(1), 0x1565, 0x1566);
     Sprite_SetAnimParam(o->sprites.at(1), 0x1cf5, 0x1cf6);
     Sprite_SetAnimParam(o->sprites.at(1), 0x1563, 0x1564);
-    if ((signed char)g_backupData[0x20] == 2) {
+    if (g_backupData.region == 2) {
         Sprite_SetAnimParam(o->sprites.at(0), 0x1cfb, 0x1d01);
     }
     if (o->mode == 0) {

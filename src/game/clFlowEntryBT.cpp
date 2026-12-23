@@ -3,6 +3,7 @@
  * the operator open the cleaning dialog and runs the card cleaning command.
  */
 
+#include "game/ChoicePanelClass.h"
 #include "game/ChoicePanel.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
@@ -42,7 +43,6 @@ InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 int PcbSync_CountPeersAtSyncTargetPair_0_or_1(void);
 void card_cleaning_state_machine(void);
 void card_send_cleaning_cmd_init(void);
-void ChoicePanel_Update(ChoicePanel *dlg, int dir, unsigned char edge);
 }
 
 #include "game/types/clFlowEntryBT.h"
@@ -50,12 +50,13 @@ void ChoicePanel_Update(ChoicePanel *dlg, int dir, unsigned char edge);
 #include "game/BootDispatcher.h"
 #include "game/clFlow.h"
 #include "game/clGame.h"
+#include "game/ChoicePanelInline.h"
 
 int clFlowEntryBT::Step() {
     SetSyncTarget(0x32);
     if (waiting) {
         if (PcbSync_CountPeersAtSyncTargetPair_0_or_1() == 0) {
-            ChoicePanel_dtor(dialog, 1);
+            delete dialog;
             waiting = 0;
             startTime = OSGetTime();
             active = 0;
@@ -128,10 +129,10 @@ int clFlowEntryBT::Update() {
         if (st == -1) {
             if (active) {
                 int dir = 0;
-                unsigned char edge = 0;
+                bool edge = false;
                 if (finished) {
                     if (dialog != 0 && dialog->state == 6) {
-                        ChoicePanel_dtor(dialog, 1);
+                        delete dialog;
                         dialog = 0;
                         active = 0;
                     }
@@ -144,7 +145,7 @@ int clFlowEntryBT::Update() {
                 } else {
                     InputState *ip = GetInput();
                     if (ip != 0) {
-                        unsigned char e = ip->held == 1;
+                        bool e = ip->Decided();
                         dir = ip->dir;
                         edge = e;
                         if (e) {
@@ -204,7 +205,7 @@ clFlowEntryBT::~clFlowEntryBT() {
     if (icon != 0) {
         Sprite_SetAnimParam(icon, g_entryBTPeerAnimIds[peerCount], 0x1B18);
     }
-    ChoicePanel_dtor(dialog, 1);
+    delete dialog;
     Sprite_Destroy(icon, 1);
     Sprite_Destroy(fade, 1);
     FlowTimer_Set(lbl_806DACD0);

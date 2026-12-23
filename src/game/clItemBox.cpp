@@ -17,7 +17,7 @@ void *operator new(size_t);
 void operator delete(void *);
 
 extern "C" {
-void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 }
 
 #include "game/types/GXChannel.h"

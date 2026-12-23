@@ -41,7 +41,7 @@ static VsVec s_vsScissor;
 
 /* ==== clGameBattle::clGameBattle ==== */
 extern "C" {
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 void ItemUse_ResetAllKartUseSlots();
 void ProcessSystemTick(const char *name);
 void RaceScene_ClearPlayerSlotPointers();
@@ -192,9 +192,8 @@ void* GetRaceContextPtr();
 void RankingTable_Init(void*);
 void* GetCourseBgmEntry();
 void SoundDriver_GetOrCreate(void*);
-void CoinSystem_Init(int, int);
+#include "game/CoinSystem.h"
 void TitleTracker_OnRaceStart_Stub(void*);
-void DebugPrintf(const char*, ...);
 void RaceSlot_InitSlot(int, int, int, int, int);
 int GetStartPosition(int, float*, float*, float*);
 float GetCourseStartYaw();
@@ -661,7 +660,6 @@ unsigned char IsSyncReached(void);
 void SyncSlot_ApplyCourseChoice(void);
 void VSMode_Init(void *self);
 void SetSyncTarget(int target);
-void DebugPrintf(const char *fmt, ...);
 #include "game/DrawEffectPool.h"
 unsigned char *SyncSlot_GetRecv(void);
 void Rand_SetSeedDebug(int seed);
@@ -677,7 +675,7 @@ void *GetPlayerCarObject(void);
 void CoinJumpFlasher_Toggle(void *car);
 CommKartSlot *RingBuffer_GetKartSlot(int kart);
 void VIWaitForRetrace(void);
-void Timer_Decrement(void);
+#include "game/TCPConn.h"
 void PCBComm_Process(int a, int b);
 unsigned char CommBroadcast_ScanForMySyncMatch(void);
 unsigned char *SyncSlot_GetHostSend(void);
@@ -756,7 +754,6 @@ void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
 void LapBannerScene_TriggerBannerAnim(void *banner);
 void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
-void CoinSystem_TimedUpdate(void);
 }
 
 static inline void *VsTitleStats(void)

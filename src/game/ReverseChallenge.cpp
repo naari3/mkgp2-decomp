@@ -92,7 +92,7 @@ extern "C" {
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(void *);
 void KartItem_RenderPipelinedWithEffects(void *, int);
-void Object_RenderJObjIfWithinRange(void *);
+#include "game/LakituStart.h"
 void CourseEnvironment_RenderObjects_Timed(void *);
 void Subsystem36c_DispatchPass2_Timed(void *);
 void ItemObjectManager_Render(void);
@@ -151,7 +151,6 @@ extern void KartItem_UpdateShadowBillboardAndViewport(RCCar *car, void *cam, int
 extern void KartMovement_ResetOnGoal(void *obj);
 extern void KartMovement_ResetOnTimeout(void *obj);
 extern void KartMovement_SetSpeedScale(RCCar *car, float scale);
-extern void LakituStart_UpdateCountdown(void *lakitu);
 extern int MiniGame_GetTimerValue(void);
 #include "game/MathLib.h"
 extern int NokoNokoChallenge_CalcResultText(void *self, int won, int arg);

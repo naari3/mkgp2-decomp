@@ -15,7 +15,7 @@ extern float Vec3_ToYaw(float *v);
 extern void GetSpawnPosition(void *, float x, float y, float z);
 extern void * DrawEffect_SpawnDirect(void *);
 #include "game/DrawEffectHitFx.h"
-extern void Effect_Res76_MatrixSource_Init(void);
+#include "game/DrawEffectItemFx.h"
 
 extern float Rand_RangeFloat(float lo, float hi);
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
@@ -296,7 +296,6 @@ extern void Mtx44_Scale_PerAxis(Mtx44 *dst, Mtx44 *src, float x, float y, float 
 extern void Matrix4_PreMultiplyRotY(float a, Mtx44 *dst, Mtx44 *src);
 extern void Mtx44_Translate(Mtx44 *dst, Mtx44 *src, Vec *v);
 extern void DbgScene_CopyMatrix3x4Transpose(Mtx34 *dst, Mtx44 *src);
-extern void VfxEffect_UpdateChildSpinMatrix_Helper(void *e, Mtx34 *m);
 
 static inline void ItemObject_TickTimer(unsigned int *t)
 {
