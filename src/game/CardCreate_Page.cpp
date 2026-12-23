@@ -303,52 +303,22 @@ struct MenuItem g_handleInitItems[8] = {
     {2, 11, "PRESS SERVICE BUTTON TO STORE THE RESULT"},
     {0, 0, 0},
 };
-void *g_switchTestMenuItems[45] = {
-    (void *)0x3,
-    (void *)0x1,
-    (void *)"               I/O TEST         ",
-    (void *)0x3,
-    (void *)0x2,
-    (void *)"              SWITCH TEST       ",
-    (void *)0x3,
-    (void *)0x3,
-    (void *)"               [ON:   ]         ",
-    (void *)0x3,
-    (void *)0x5,
-    (void *)"COIN                            ",
-    (void *)0x3,
-    (void *)0x6,
-    (void *)"SERVICE                         ",
-    (void *)0x3,
-    (void *)0x7,
-    (void *)"TEST                            ",
-    (void *)0x3,
-    (void *)0x8,
-    (void *)"STEERING                        ",
-    (void *)0x3,
-    (void *)0x9,
-    (void *)"GAS                             ",
-    (void *)0x3,
-    (void *)0xA,
-    (void *)"BRAKE                           ",
-    (void *)0x3,
-    (void *)0xB,
-    (void *)"ITEM BUTTON                     ",
-    (void *)0x3,
-    (void *)0xC,
-    (void *)"CANCEL BUTTON                   ",
-    (void *)0x3,
-    (void *)0x10,
-    (void *)"      HOLD SERVICE BUTTON ON AND",
-    (void *)0x3,
-    (void *)0x11,
-    (void *)"          PRESS TEST BUTTON     ",
-    (void *)0x3,
-    (void *)0x12,
-    (void *)"               TO EXIT          ",
-    (void *)0x0,
-    (void *)0x0,
-    (void *)0x0
+struct MenuItem g_switchTestMenuItems[15] = {
+    { 3, 1, "               I/O TEST         " },
+    { 3, 2, "              SWITCH TEST       " },
+    { 3, 3, "               [ON:   ]         " },
+    { 3, 5, "COIN                            " },
+    { 3, 6, "SERVICE                         " },
+    { 3, 7, "TEST                            " },
+    { 3, 8, "STEERING                        " },
+    { 3, 9, "GAS                             " },
+    { 3, 10, "BRAKE                           " },
+    { 3, 11, "ITEM BUTTON                     " },
+    { 3, 12, "CANCEL BUTTON                   " },
+    { 3, 16, "      HOLD SERVICE BUTTON ON AND" },
+    { 3, 17, "          PRESS TEST BUTTON     " },
+    { 3, 18, "               TO EXIT          " },
+    { 0, 0, 0x0 },
 };
 struct MenuItem g_lampTestIndivItems[8] = {
     {3, 1, "               I/O TEST         "},
@@ -2671,7 +2641,7 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
                 DrawText(self->text, 0x15E, 0x120, 7, 1.0f, "OFF");
             }
         }
-        SwitchTest_DrawItems((TestPage *)self, (*(MenuItem(*)[]) & g_switchTestMenuItems), -1);
+        SwitchTest_DrawItems((TestPage *)self, g_switchTestMenuItems, -1);
     }
     return 1;
 }
