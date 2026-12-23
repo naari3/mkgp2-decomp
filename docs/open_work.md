@@ -332,11 +332,11 @@ used to force an order.
   path). SuikaBallObj's goto went away (an `if` around the block).
 - **void * tables left in lane 2's range** (12-23, after typing clGame.c's
   spawn/finish/start tables, PlayerData's BitpackEntry layouts and the
-  card checker texts): clGame.c's `g_*Objects` course object tables need
-  CourseObject (a C++ private view in game/CourseEnvironmentPrivate.h with
-  clNormal3D / HSD_JObj pointers) in a header the C region can include;
+  card checker texts): clGame.c's
   `g_kpCastleChallengeJointNames[88]` is a joint name list followed by object
-  rows in one object (two tables joined?). CardCreate_Page's step tables
+  rows in one object (two tables joined?); the object tables themselves
+  are typed since 18:15Z (CourseObject moved to game/types/CourseObject.h).
+  CardCreate_Page's step tables
   cast their functions because the file's prototypes say `void f()` while
   most definitions return unsigned char (card_eject_init and
   PostRace_StartScoreEntryFlow really return void). MiniGame.c's

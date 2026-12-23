@@ -13,14 +13,7 @@ struct clNormal3D;
 #include "game/types/CourseEnvironment.h"
 
 /* Private views of the fields consumed by 80046D84..8004893C. */
-struct CourseObject {
-    unsigned char mode;
-    char reserved[3];
-    float nearZ, farZ;
-    clNormal3D *model;
-    HSD_JObj *joint;
-    const char *filename, *jointName;
-};
+#include "game/types/CourseObject.h"
 struct ZoneObject {
     signed char kind, variant;
     short slot;

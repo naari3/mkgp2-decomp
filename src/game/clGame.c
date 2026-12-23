@@ -18,6 +18,7 @@ C_REGION_BEGIN
 #include "game/types/ItemBoxSpawnEntry.h"
 #include "game/types/CoinSpawn.h"
 #include "game/types/Vec3f.h"
+#include "game/types/CourseObject.h"
 
 /* ==== per-course tables (0x80401118..0x8040E1C4) ==== */
 /* RaceScene_GetPerspFovyForCup (0x8009B9D0): per-cup far-plane table
@@ -173,30 +174,30 @@ extern float g_yiLandFinishLine[];
 extern float g_yiLandRevFinishLine[];
 extern Vec3f g_yiLandStartPos[];
 extern Vec3f g_yiLandRevStartPos[];
-extern void *g_yiLandShortObjects[];
-extern void *g_yiLandLongObjects[];
+extern CourseObject g_yiLandShortObjects[];
+extern CourseObject g_yiLandLongObjects[];
 extern float g_dnStadiumFinishLine[];
 extern float g_dnStadiumRevFinishLine[];
 extern Vec3f g_dnStadiumStartPos[];
 extern Vec3f g_dnStadiumRevStartPos[];
-extern void *g_dnStadiumShortObjects[];
-extern void *g_dnStadiumLongObjects[];
-extern void *g_dnStadiumShortRevObjects[];
-extern void *g_dnStadiumLongRevObjects[];
+extern CourseObject g_dnStadiumShortObjects[];
+extern CourseObject g_dnStadiumLongObjects[];
+extern CourseObject g_dnStadiumShortRevObjects[];
+extern CourseObject g_dnStadiumLongRevObjects[];
 extern float g_mrHighwayChallengeFinishLine[];
 extern Vec3f g_mrHighwayChallengeStartPos[];
 extern float g_dkJungleChallengeFinishLine[];
 extern Vec3f g_dkJungleChallengeStartPos[];
 extern float g_pcLandChallengeFinishLine[];
 extern Vec3f g_pcLandChallengeStartPos[];
-extern void *g_pcLandChallengeObjects[];
+extern CourseObject g_pcLandChallengeObjects[];
 extern float g_kpCastleChallengeFinishLine[];
 extern Vec3f g_kpCastleChallengeStartPos[];
 extern float g_dnStadiumChallengeFinishLine[];
 extern float g_dnStadiumChallengeRevFinishLine[];
 extern Vec3f g_dnStadiumChallengeStartPos[];
 extern Vec3f g_dnStadiumChallengeRevStartPos[];
-extern void *g_dnStadiumChallengeObjects[];
+extern CourseObject g_dnStadiumChallengeObjects[];
 extern float g_testCourseFinishLine[];
 extern Vec3f g_testCourseStartPos[];
 extern float g_testCourseRevFinishLine[];
@@ -3055,13 +3056,11 @@ Vec3f g_yiLandRevStartPos[8] = {
     { -523.5f, 0.0f, -3477.0f },
     { -463.5f, 0.0f, -3527.0f },
 };
-void *g_yiLandShortObjects[7] = {
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
+CourseObject g_yiLandShortObjects[1] = {
+    { 0 },
 };
-void *g_yiLandLongObjects[7] = {
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
+CourseObject g_yiLandLongObjects[1] = {
+    { 0 },
 };
 float g_dnStadiumFinishLine[6] = {
     460.0f, 0.0f, -4500.0f,
@@ -3091,21 +3090,17 @@ Vec3f g_dnStadiumRevStartPos[8] = {
     { 570.0f, 0.0f, -5370.0f },
     { 630.0f, 0.0f, -5420.0f },
 };
-void *g_dnStadiumShortObjects[7] = {
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
+CourseObject g_dnStadiumShortObjects[1] = {
+    { 0 },
 };
-void *g_dnStadiumLongObjects[7] = {
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
+CourseObject g_dnStadiumLongObjects[1] = {
+    { 0 },
 };
-void *g_dnStadiumShortRevObjects[7] = {
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
+CourseObject g_dnStadiumShortRevObjects[1] = {
+    { 0 },
 };
-void *g_dnStadiumLongRevObjects[7] = {
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
+CourseObject g_dnStadiumLongRevObjects[1] = {
+    { 0 },
 };
 float g_mrHighwayChallengeFinishLine[6] = {
     -193.71014f, 0.0f, 479.0942f,
@@ -3128,11 +3123,9 @@ float g_pcLandChallengeFinishLine[6] = {
 Vec3f g_pcLandChallengeStartPos[1] = {
     { 0.0f, 0.0f, 0.0f },
 };
-void *g_pcLandChallengeObjects[14] = {
-    0, (void *)0xBF800000, (void *)0xBF800000, 0,
-    0, (void *)"PCA_challenge.dat", (void *)"PC_land_PCA_challenge_joint", 0,
-    0, 0, 0, 0,
-    0, 0,
+CourseObject g_pcLandChallengeObjects[2] = {
+    { 0, { 0 }, -1.0f, -1.0f, 0, 0, "PCA_challenge.dat", "PC_land_PCA_challenge_joint" },
+    { 0 },
 };
 float g_kpCastleChallengeFinishLine[6] = {
     -193.71014f, 0.0f, 479.0942f,
@@ -3155,23 +3148,16 @@ Vec3f g_dnStadiumChallengeStartPos[1] = {
 Vec3f g_dnStadiumChallengeRevStartPos[1] = {
     { 600.0f, 0.0f, -6800.0f },
 };
-void *g_dnStadiumChallengeObjects[63] = {
-    0, (void *)0xBF800000, (void *)0xBF800000, 0,
-    0, (void *)"DNA_waluigi_tv.dat", (void *)"DN_stadium_DNA_all_joint", 0,
-    (void *)0xBF800000, (void *)0xBF800000, 0, 0,
-    (void *)"DNA_audience_all.dat", (void *)"DN_stadium_DNA_all_joint", 0, (void *)0xBF800000,
-    (void *)0xBF800000, 0, 0, (void *)"DNA_dino_f.dat",
-    (void *)"DN_stadium_DNA_all_joint", 0, (void *)0xBF800000, (void *)0xBF800000,
-    0, 0, (void *)"DNA_dino_as.dat", (void *)"DN_stadium_DNA_all_joint",
-    0, (void *)0xBF800000, (void *)0xBF800000, 0,
-    0, (void *)"DNA_dino_a_walk.dat", (void *)"DN_stadium_DNA_all_joint", 0,
-    (void *)0xBF800000, (void *)0xBF800000, 0, 0,
-    (void *)"DNA_spotlight_a.dat", (void *)"DN_stadium_DNA_all_joint", 0, (void *)0xBF800000,
-    (void *)0xBF800000, 0, 0, (void *)"DNA_dino_b.dat",
-    (void *)"DN_stadium_DNA_all_joint", 0, (void *)0xBF800000, (void *)0xBF800000,
-    0, 0, (void *)"DNA_airship_as.dat", (void *)"DN_stadium_DNA_all_joint",
-    0, 0, 0, 0,
-    0, 0, 0,
+CourseObject g_dnStadiumChallengeObjects[9] = {
+    { 0, { 0 }, -1.0f, -1.0f, 0, 0, "DNA_waluigi_tv.dat", "DN_stadium_DNA_all_joint" },
+    { 0, { 0 }, -1.0f, -1.0f, 0, 0, "DNA_audience_all.dat", "DN_stadium_DNA_all_joint" },
+    { 0, { 0 }, -1.0f, -1.0f, 0, 0, "DNA_dino_f.dat", "DN_stadium_DNA_all_joint" },
+    { 0, { 0 }, -1.0f, -1.0f, 0, 0, "DNA_dino_as.dat", "DN_stadium_DNA_all_joint" },
+    { 0, { 0 }, -1.0f, -1.0f, 0, 0, "DNA_dino_a_walk.dat", "DN_stadium_DNA_all_joint" },
+    { 0, { 0 }, -1.0f, -1.0f, 0, 0, "DNA_spotlight_a.dat", "DN_stadium_DNA_all_joint" },
+    { 0, { 0 }, -1.0f, -1.0f, 0, 0, "DNA_dino_b.dat", "DN_stadium_DNA_all_joint" },
+    { 0, { 0 }, -1.0f, -1.0f, 0, 0, "DNA_airship_as.dat", "DN_stadium_DNA_all_joint" },
+    { 0 },
 };
 void *g_courseCoinTables[8][2][2][2] = {
     g_mrHighwayShortCoins, g_mrHighwayShortCoinsClass2, g_mrHighwayShortRevCoins, g_mrHighwayShortRevCoinsClass2,
