@@ -20,11 +20,8 @@ struct AIPosition {
     AIPosition() {}
     ~AIPosition() {}
 };
-/* DriveBehavior_ctor / DriveBehavior_dtor. */
-struct AIAux {
-    char opaque[0x8c];
-    AIAux(KartDriver *, TornadoEffect *);
-    ~AIAux();
-};
+/* The kart's waypoint behaviour (types/DriveBehavior.h, needs the MSL C++
+ * headers). */
+struct DriveBehavior;
 
 #endif

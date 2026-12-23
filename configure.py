@@ -1006,7 +1006,7 @@ config.libs = [
             Object(Matching, "game/DisplayContext.c", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "game/PathFollower.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"]),
             Object(Matching, "game/PathData.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/clEnemyThink.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred", "-sym on"]),
+            MslObject(Matching, "game/clEnemyThink.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred", "-sym on", *cflags_msl_cpp]),
             Object(Matching, "game/TextDraw_ReleaseGlyphs.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/clFlowTitle_PollEntry.cpp"),
             Object(Matching, "game/clFlowTitle.cpp", extab_padding=b"", extra_cflags=["-RTTI on", "-rostr", "-inline deferred,auto"]),
