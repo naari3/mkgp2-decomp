@@ -242,17 +242,17 @@ void clCSOrgKartModel::Draw() {
             }
             DrawPony();
         } else {
-            CamView_ShiftFrustum(OrthoCam_GetView(), viewX, viewY);
-            if (CamView_Begin(OrthoCam_GetView())) {
+            OrthoCam_GetView()->ShiftFrustum(viewX, viewY);
+            if (OrthoCam_GetView()->Begin()) {
                 PreviewLight_Apply(PreviewLight_Get());
-                CamView_SetupLights(OrthoCam_GetView());
+                OrthoCam_GetView()->SetupLights();
                 Object_RenderJObjTree(kart, 7);
                 Object_RenderJObjTree(tires, 7);
                 if (driver != 0) {
                     Object_RenderJObjTree(driver, 7);
                 }
                 DrawPony();
-                CamView_End(OrthoCam_GetView());
+                OrthoCam_GetView()->End();
                 PreviewLight_Deactivate(PreviewLight_Get());
             }
         }

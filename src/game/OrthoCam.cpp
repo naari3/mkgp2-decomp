@@ -21,15 +21,7 @@ BuiltinCObjDesc g_orthoCamDesc = {
  */
 
 #include "game/types/HsdRefObj.h"
-
-typedef struct CamView {
-    unsigned char active;
-    void *cobj;
-    float a;
-    float b;
-    float c;
-    float d;
-} CamView;
+#include "game/OrthoCam.h"
 
 typedef struct CamHolder {
     int pad0;
@@ -51,56 +43,56 @@ extern void HSD_LObjSetupInit(void *cobj);
 extern void HSD_CObjSetCurrent(void *cobj);
 #include "game/MemoryManager_Alloc.h"
 
-float CamView_GetFov(CamView *v) {
-    if (v->cobj == 0) {
+float CamView::GetFov() {
+    if (this->cobj == 0) {
         return 0.0f;
     }
-    return 2.0f * (float)atan(v->c / HSD_CObjGetNear(v->cobj));
+    return 2.0f * (float)atan(this->c / HSD_CObjGetNear(this->cobj));
 }
 
-float CamView_GetAspect(CamView *v) {
-    if (v->cobj == 0) {
+float CamView::GetAspect() {
+    if (this->cobj == 0) {
         return 0.0f;
     }
-    return (v->a - v->b) / (v->d - v->c);
+    return (this->a - this->b) / (this->d - this->c);
 }
 
-void CamView_ShiftFrustum(CamView *v, float x, float y) {
+void CamView::ShiftFrustum(float x, float y) {
     float dx;
     float dy;
-    if (v->cobj) {
-        dx = ((x - 320.0f) / 640.0f) * (v->a - v->b);
-        dy = ((y - 240.0f) / 480.0f) * (v->c - v->d);
-        HSD_CObjSetFrustum(v->cobj, v->c + dy, v->d + dy, v->a + dx, v->b + dx);
+    if (this->cobj) {
+        dx = ((x - 320.0f) / 640.0f) * (this->a - this->b);
+        dy = ((y - 240.0f) / 480.0f) * (this->c - this->d);
+        HSD_CObjSetFrustum(this->cobj, this->c + dy, this->d + dy, this->a + dx, this->b + dx);
     }
 }
 
-void CamView_End(CamView *v) {
-    if (v->active) {
+void CamView::End() {
+    if (this->active) {
         HSD_CObjEndCurrent();
-        if (v->cobj) {
-            HSD_CObjSetFrustum(v->cobj, v->c, v->d, v->a, v->b);
+        if (this->cobj) {
+            HSD_CObjSetFrustum(this->cobj, this->c, this->d, this->a, this->b);
         }
-        v->active = 0;
+        this->active = 0;
     }
 }
 
-void CamView_SetupLights(CamView *v) {
-    if (v->cobj && v->active) {
-        HSD_LObjSetupInit(v->cobj);
+void CamView::SetupLights() {
+    if (this->cobj && this->active) {
+        HSD_LObjSetupInit(this->cobj);
     }
 }
 
-int CamView_Begin(CamView *v) {
-    void *cobj = v->cobj;
+unsigned char CamView::Begin() {
+    void *cobj = this->cobj;
     if (cobj == 0) {
         return 0;
     }
-    if (v->active) {
+    if (this->active) {
         return 1;
     }
     HSD_CObjSetCurrent(cobj);
-    v->active = 1;
+    this->active = 1;
     return 1;
 }
 

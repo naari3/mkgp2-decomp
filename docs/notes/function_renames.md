@@ -316,6 +316,12 @@ KartInfoPanel_SetAlpha	SetAlpha__13KartInfoPanelFf
 KartInfoPanel_SetPos	SetPos__13KartInfoPanelFff
 KartInfoPanel_SetLayer	SetLayer__13KartInfoPanelFi
 KartInfoPanel_SetLayerAndSprite	SetLayerAndSprite__13KartInfoPanelFi
+CamView_GetFov	GetFov__7CamViewFv
+CamView_GetAspect	GetAspect__7CamViewFv
+CamView_ShiftFrustum	ShiftFrustum__7CamViewFff
+CamView_End	End__7CamViewFv
+CamView_SetupLights	SetupLights__7CamViewFv
+CamView_Begin	Begin__7CamViewFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
