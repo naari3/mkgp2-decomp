@@ -90,7 +90,6 @@ void PlayStats_ShutdownStub();
 void Backup_Shutdown();
 void AcLib_Shutdown();
 void AmBoot_Reboot(int,void *);
-void SpriteHandle_ResetAll();
 void *DVDGetFSTLocation();
 void AcSock_CloseAll();
 void AmSrv_LinkARequest106();

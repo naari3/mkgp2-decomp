@@ -83,19 +83,19 @@ RenderTargetHolder *PreviewLight_Get(void) {
     return g_previewLight;
 }
 
-static inline void RenderTargetHolder_Free(RenderTargetHolder *h) {
-    if (h) {
-        if (h->rt) {
-            HSD_LObjRemoveAll(h->rt);
+inline void RenderTargetHolder::Free() {
+    if (this) {
+        if (this->rt) {
+            HSD_LObjRemoveAll(this->rt);
         }
-        MemoryManager_TimedFree(h);
+        MemoryManager_TimedFree(this);
     }
 }
 
 void PreviewLight_Release(void) {
     if (g_previewLightRefCount != 0) {
         if (--g_previewLightRefCount == 0) {
-            RenderTargetHolder_Free(g_previewLight);
+            g_previewLight->Free();
             g_previewLight = 0;
         }
     }

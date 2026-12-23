@@ -789,27 +789,27 @@ inline void SpriteList::Clear() {
     }
 }
 
-static inline void ResCtrl_Reset(ResCtrl *r) {
-    r->resId = -1;
-    r->chainId = -1;
-    r->mode = 0;
-    r->textMode = 0;
-    r->flag = 1;
-    r->z = 0.0f;
-    r->y = 0.0f;
-    r->x = 0.0f;
-    r->height = 1.0f;
-    r->width = 1.0f;
-    r->rotation = 0.0f;
-    r->scaleY = 1.0f;
-    r->scaleX = 1.0f;
-    r->flipY = 0;
-    r->flipX = 0;
-    r->blendMode = 1;
-    r->blendSrc = 4;
-    r->blendDst = 5;
-    r->blendOp = 0xF;
-    memset(r->colors, -1, 0x10);
+inline void ResCtrl::Reset() {
+    this->resId = -1;
+    this->chainId = -1;
+    this->mode = 0;
+    this->textMode = 0;
+    this->flag = 1;
+    this->z = 0.0f;
+    this->y = 0.0f;
+    this->x = 0.0f;
+    this->height = 1.0f;
+    this->width = 1.0f;
+    this->rotation = 0.0f;
+    this->scaleY = 1.0f;
+    this->scaleX = 1.0f;
+    this->flipY = 0;
+    this->flipX = 0;
+    this->blendMode = 1;
+    this->blendSrc = 4;
+    this->blendDst = 5;
+    this->blendOp = 0xF;
+    memset(this->colors, -1, 0x10);
 }
 
 static inline SpriteHandle *GetHandle(int h) {
@@ -1196,7 +1196,7 @@ extern "C" unsigned char SpriteHandle_DrawOnce(int a, int b) {
     return SpriteHandle_CreateEx((ResCtrl *)a, b, 0) != 0;
 }
 
-inline SpriteNode * SpriteList::Alloc() {
+inline SpriteNode *SpriteList::Alloc() {
     if (this->capacity <= this->count) {
         return 0;
     }
@@ -1730,11 +1730,11 @@ unsigned char ResCtrl::IsOnScreen() {
 }
 
 extern "C" void ResCtrl_Clear(ResCtrl *r) {
-    ResCtrl_Reset(r);
+    r->Reset();
 }
 
 extern "C" ResCtrl *ResCtrl_Init(ResCtrl *r) {
-    ResCtrl_Reset(r);
+    r->Reset();
     return r;
 }
 

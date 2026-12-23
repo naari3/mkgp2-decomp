@@ -45,14 +45,14 @@ struct SpeedMueHolder {
     ~SpeedMueHolder() throw();
 };
 struct SpeedInitOwner {
-    void *kart;
+    class clCarObject *kart;
     int startFrame, endFrame, frame, step;
     unsigned char running;
     int mode;
     SpeedInitAction *active;
     SpeedScaleHolder scale;
     SpeedMueHolder mue;
-    SpeedInitOwner(void *);
+    SpeedInitOwner(class clCarObject *);
     ~SpeedInitOwner();
 };
 #endif

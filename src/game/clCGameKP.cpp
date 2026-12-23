@@ -41,7 +41,6 @@ extern HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 extern void ItemObjectManager_Render(void);
 #include "game/KartItemRender.h"
 extern void Object_DriveAnimMatrix(void *);
-extern void Object_RenderJObjIfWithinRange(void *);
 extern void Object_RenderJObjTree(void *, int);
 extern void Object_SetColorAlphaOnly(void *, float, int);
 extern void PSMTXConcat(float (*)[4], float (*)[4], float (*)[4]);
@@ -72,7 +71,6 @@ extern void *GetInputManager(void);
 extern void *GetRaceContextPtr(void);
 extern void HSD_JObjSetMtxDirtySub(struct HSD_JObj *);
 extern void HSD_JObjSetupMatrixSub(struct HSD_JObj *);
-extern unsigned char InputCmd_GetDetectedFlag(void *);
 #include "game/cmd.h"
 extern class clInputInterface *InputMgr_GetPlayer(void *, int);
 extern unsigned char Input_IsItemButtonPressed(unsigned int);
@@ -91,8 +89,6 @@ extern float PSVECSquareMag(Vec3 *);
 #include "game/CoinMilage.h"
 extern void SetCourseScene3D(void *);
 #include "game/KartAudioChannel.h"
-extern void SoundObj_PlaySE_Direct(void *, int);
-extern void SoundVolumePan_Update(void *);
 extern void Vec3_Normalize(Vec3 *, Vec3 *);
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
@@ -122,7 +118,6 @@ int g_koopaFireballCooldown;
 #include "game/ZoneList.h"
 extern void ClRomTable_PurgeAll(void);
 extern void ItemObjectManager_Reset(void);
-extern void MemoryManager_TimedFree(void *);
 #include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 extern void SetPlayerCarObject(void *);
@@ -161,7 +156,6 @@ extern HSD_JObj *Object_GetFirstChildJObj(void *, HSD_JObj *);
 extern void Object_SetJObjPositionVec(void *, void *);
 extern void Object_SetJObjRotationY(void *, float);
 extern void Object_SetJObjScaleXYZ(void *, float, float, float);
-extern int Clamp_Int(int, int, int);
 extern void StrPcb_ResetCommands_Zero(struct CoinStrPcb *, int);
 extern int abs(int);
 extern const unsigned int g_kpHeldButtonBit;
@@ -659,7 +653,7 @@ inline void CoinShell::Aim(const float *target) {
     this->aim.x = target[0];
     this->aim.y = target[1];
     this->aim.z = target[2];
-    PosCache_SetPosition(this->effect, &this->aim);
+    this->effect->SetPosition(&this->aim);
 }
 
 inline void CoinShell::UpdateAim(const float *target) {
@@ -669,7 +663,7 @@ inline void CoinShell::UpdateAim(const float *target) {
 inline void CoinShell::Arm(const float *target) {
     if (this->state == 2) {
         Aim(target);
-        MarkerHandle_Arm(this->effect);
+        this->effect->Arm();
         this->state = 3;
         this->t = 0.0f;
         this->alpha = 0.0f;
@@ -721,7 +715,7 @@ inline void CoinShell::LaunchFromJoint() {
 
 inline void CoinShell::Launch() {
     if (IsReady()) {
-        MarkerHandle_Reset(this->effect);
+        this->effect->Reset();
         this->state = 4;
         this->t = 0.0f;
         this->alpha = 1.0f;
@@ -1205,7 +1199,7 @@ extern "C" inline void Shell_UpdateState(CoinShell *self) { /* 0x8012F45C size:0
         }
         break;
     }
-    HomingTarget_Update(self->effect);
+    self->effect->Update();
 }
 
 inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
@@ -1680,7 +1674,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 if (ss->state == 3) {
                     ss->state = 6;
                     ss->t = 0.0f;
-                    MarkerHandle_Reset(ss->effect);
+                    ss->effect->Reset();
                 }
                 rival->AnimDropShell();
             }

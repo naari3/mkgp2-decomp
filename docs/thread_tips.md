@@ -6075,6 +6075,27 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   linked DOL, where the linker had already removed every unreferenced
   function, so their absence says nothing about the original source.
 
+## clFlowBtPlease: the hand-written list was std::list (12-23)
+
+- weak_audit showed `RankingFlowList::~RankingFlowList` (renamed onto the
+  std::list destructor) four words off the linked copy. The unit now
+  includes <list> and uses `std::list<nsMenuUtil::clMenuNode *>` like
+  clFlowGpPlease.cpp: `push_back` for every row (the "insert before end"
+  of the fade row was a push_back too), and the two loops are the same
+  `TickNodes(it, end)` / `DrawNodes(begin, end)` inline helpers taking the
+  iterators by value. Tried first and wrong: a helper returning the end
+  iterator (not inlined, Update 988 bytes for 1292), and loops written in
+  the member functions (registers of node / end / entry swapped in Draw).
+- clFlow.cpp keeps a size-only declaration of the class, as for
+  clFlowGpPlease (reason in the comment there: with <list> it would emit
+  the weak sqrtf statics first). Built as an MSL unit it also fails to
+  link (`multiply-defined: std::_half$localstatic3$sqrtf` against car.o):
+  clFlow.o has no .comment section after post-processing, and mwld takes
+  the weak flag from there.
+- Two shared headers had to tolerate the MSL prefix header coming first:
+  include/libc/stdarg.h defers to <cstdarg> when `_MSL_VA_LIST_TYPE` is
+  defined, dolphin/types.h defines INT_MAX only if it is not defined yet.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -7603,6 +7624,17 @@ a block that ends where its range ends.
 
 ## Free functions left as they are, and why (lane 2, 12-23)
 
+- clCarObject's other C-named members (CarObject_GetRenderObj, _SetPosition,
+  _SetMatrix, _ApplyInput, KartItem_GetCurrentSpeedWithBonus and so on, lane 1
+  12-23): every caller must switch at once, and the callers hold the kart as
+  `void *` or as the C view CarObject (g_carObjects is `void *` in
+  clGameMain.cpp, CarObject * in clGameBattle, RaceScene_RenderPass and
+  TaModeInit, clCarObject * in TaMode_FrameUpdate). The PlayerCar helpers
+  (RCPlayerCar and the like) derive from the view on purpose (see
+  types/clCarObject.h). Typing g_carObjects as clCarObject * means
+  `new clCarObject` in the four scenes and clCarObject * parameters in
+  VoiceSystem_BindKartCarObject (RaceVoice), SetPlayerCarObject and the C
+  declarations: one coordinated pass, not started.
 - NamCamTexture_ctor/Restore: defined in a C region of clTPLLoad.cpp; the
   callers pass SavedGXState-shaped views (G2DGXState, TransitionEffect's
   rest + 3, NamCamFlow's display bytes, a local in clCSSceneAttract).
@@ -7638,4 +7670,6 @@ a block that ends where its range ends.
 - Done: WeatherSystem, ClStream, RaceVoice (its trailing zero data block reversed), ShadowTree, NokoNoko, BananaField, HomingTarget_Draw, SceneFog, TaPassword, DebugOverlay_KartPhysics, Backup_Region, BBox_HideAll. Steps: `git mv`, `tools/c_to_cpp.py`, rename the unit in configure.py / splits.txt / the json key, rerun configure (it decides from the json whether a unit gets the extab rename step), then `tools/extab_renumber.py`.
 - What C allowed and C++ does not: `void *` from OSAllocFromHeap assigned to a typed pointer (cast it); a char array exactly filled by a string literal (`char a[32] = "..32 chars.."`, write it as a char list); file-scope `const` data is internal in C++ (`extern const` keeps it global); zero data is emitted in definition order in C++ and in reverse in C (swap the definitions).
 - ClSound stays C: as C++ eight functions with an early `return 1;` before an inline slot search (ClSound_Stop, _FadeOut, ...) set up the stack frame before the test instead of after it.
-- Stay C: Item_MameBlock and DListUtil. They pass a `Vec` by value (or copy one), and C++ copies the trivially copyable struct with `lwz`/`stw` where the original has `lfs`/`stfs` (Item_Tick_MameBlock's FindNearestDriverWithinConeAndRadius call).
+- `#pragma cplusplus off` regions in .cpp units: KartMovement.cpp (8) and clFlow.cpp (6) compile to the same bytes as C++ inside `extern "C" { }`. clRBBubble.cpp's one region does not (clRBBubble::Update changes), so it stays.
+- Stay C: Item_MameBlock and DListUtil.
+- Turning `X_Foo(T *self)` into `T::Foo()` by deleting `self->`: watch for locals that shadow a member (SharedRef::Update has `float t = Clamp(self->t / 10.0f)` blocks; those reads must stay `this->t`). They pass a `Vec` by value (or copy one), and C++ copies the trivially copyable struct with `lwz`/`stw` where the original has `lfs`/`stfs` (Item_Tick_MameBlock's FindNearestDriverWithinConeAndRadius call).

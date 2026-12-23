@@ -33,7 +33,7 @@ struct PathEntry {
     /* 0x078 */ int unused78;
     /* 0x07C */ int pathVariant;
     /* 0x080 */ float previous[3];
-    /* 0x08C */ void *item;
+    /* 0x08C */ struct clCarObject *item;  /* the kart */
     /* 0x090 */ struct KartDriver *kart;
     /* 0x094 */ int unused94;
 };

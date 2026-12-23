@@ -77,7 +77,6 @@ void *GetRaceContextPtr(void);
 int GetKartStartSlot(int);
 void GetStartPosition(int idx, float *x, float *y, float *z);
 #include "game/car.h"
-void *CarObject_GetKartMovementPtr(void *car);
 void KartMovement_EquipItem(void *obj, int item);
 void SetPlayerCarObject(void *car);
 const char **GetKartModelNameEntry(int chara, int arg);
@@ -341,7 +340,7 @@ clCGameDN::clCGameDN() {
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
     scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
     goalCam = new ChallengeGoalCamera;
-    sim = new KartMovement(*(KartMovement *)CarObject_GetKartMovementPtr(car));
+    sim = new KartMovement(*car->GetMovement());
     introCam = new JDCamera(scene);
     lines[0] = new GoalLine(&sGoalLine0);
     lines[1] = new GoalLine(&sGoalLine1);
@@ -445,7 +444,6 @@ clCGameDN::~clCGameDN() {
 extern "C" {
 
 float *KartDriver_GetKartRootMtx(void *r);
-void *KartItem_GetCarObjectSoundCh(clCarObject *car);
 
 }
 
@@ -499,7 +497,7 @@ void JumpGauge::Update(clCarObject *car) {
         }
         if (++this->count >= this->div) {
             this->count = 0;
-            float h = TornadoEffect_GetSpinAngle(KartItem_GetCarObjectSoundCh(car));
+            float h = TornadoEffect_GetSpinAngle(car->GetTornado());
             memcpy(this->mtx, CarObject_GetTransformMatrix(car), 0x40);
             car->physicsOn = 1;
             CarObject_FrameUpdate(car, 0);
@@ -522,7 +520,7 @@ void JumpGauge::Update(clCarObject *car) {
             this->delta[12] = this->step * (x - pos.x);
             this->delta[13] = this->step * (y - pos.y);
             this->delta[14] = this->step * (z - pos.z);
-            this->spin = this->step * (TornadoEffect_GetSpinAngle(KartItem_GetCarObjectSoundCh(car)) - h);
+            this->spin = this->step * (TornadoEffect_GetSpinAngle(car->GetTornado()) - h);
             {
                 float lift = this->lift;
                 KartDriver *r = CarObject_GetRenderObj(car);
@@ -1306,7 +1304,7 @@ void clCGameDN::PredictLanding() {
     float camY;
     const float off = 50.0f;
 
-    memcpy(this->sim, CarObject_GetKartMovementPtr(this->car), sizeof(KartMovement));
+    memcpy(this->sim, this->car->GetMovement(), sizeof(KartMovement));
     grounded = 0;
     for (i = 0; i < 0xFFFF; i++) {
         if (this->launchTimer < 1.0f) {

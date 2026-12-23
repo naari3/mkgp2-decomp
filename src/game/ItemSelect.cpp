@@ -2,6 +2,7 @@
 /* Item roulette state of a kart: cancel a pending drop, hand over an item
  * (or queue it while one is held), and start a roulette spin. */
 #include "game/ItemSelectChildSprite.h"
+#include "game/types/clCarObject.h"
 
 extern "C" {
 #include "game/ItemBoxProcessPickupPrivate.h"
@@ -151,7 +152,7 @@ void ItemSelect_DrawUIHelperIfActive(ItemSelect *self)
 /* Queued pickups, selection, HUD feedback and item use.
  * The two switches intentionally retain the per-item presentation mapping. */
 
-static inline unsigned char IsBusy(ItemSelect *self, void *car) {
+static inline unsigned char IsBusy(ItemSelect *self, clCarObject *car) {
     if (KartMovement_GetCurrentItemId(CarObject_GetRenderObj(car)) != -1) return 1;
     if (self->timer != 0) return 1;
     return 0;
@@ -164,7 +165,7 @@ static inline void SetLights(void) {
     if (g_backupData.itemButtonBlue == 1) StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
     if (g_backupData.itemButtonRed == 1) StrPcb_SetStatusBits(StrPcb_GetInstance(), 8, 0);
 }
-static inline void GiveItem(ItemSelect *self, void *car, int item) {
+static inline void GiveItem(ItemSelect *self, clCarObject *car, int item) {
     if (IsBusy(self, car) == 1) return;
     self->slots[3].itemId = item;
     self->slots[3].uses = 1;
@@ -179,15 +180,15 @@ static inline void GiveItem(ItemSelect *self, void *car, int item) {
         self->state = 3; break;
     }
 }
-static inline unsigned char UseItem(ItemSelect *self, void *car, int slot, float value) {
+static inline unsigned char UseItem(ItemSelect *self, clCarObject *car, int slot, float value) {
     if (self->slots[slot].uses <= 0) return 0;
-    if (!ItemUse_Gateway(car, self->slots[slot].itemId, value)) return 0;
+    if (!car->UseItem(self->slots[slot].itemId, value)) return 0;
     self->cooldown = 30;
     self->visible = 1;
     return 1;
 }
 
-void ItemBox_ProcessPickup(ItemSelect *self, void *car, int unused, void *input, int frame, float value) {
+void ItemBox_ProcessPickup(ItemSelect *self, clCarObject *car, int unused, void *input, int frame, float value) {
     void *kart = CarObject_GetRenderObj(car);
     if (self->queuedItem >= 0 && !IsBusy(self, car)) {
         GiveItem(self, car, self->queuedItem);
@@ -237,7 +238,7 @@ void ItemBox_ProcessPickup(ItemSelect *self, void *car, int unused, void *input,
                 if (self->playSE == 1) ClearLights();
                 self->visible = 1;
                 if (self->playSE == 1) SetLights();
-                KartItem_PlaySE_0x09(car);
+                car->PlaySE09();
             } else self->timer = 1;
             if (self->hud) {
                 self->hud->OnItemDecided();
@@ -290,7 +291,7 @@ void ItemBox_ProcessPickup(ItemSelect *self, void *car, int unused, void *input,
         }
     } else {
         self->result = -1;
-        if (KartItem_IsJumping(car) != 1 && self->slot >= 0 && Input_IsItemButtonPressed(input)) {
+        if (car->IsJumping() != 1 && self->slot >= 0 && Input_IsItemButtonPressed(input)) {
             if (UseItem(self, car, self->slot, value) == 1) {
                 self->state--;
                 if (self->state <= 0) {

@@ -12,7 +12,6 @@ extern "C" {
 
 
 extern void __assert(const char *file, int line, const char *expr);
-extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 extern void Object_RenderJObjTree(void *obj, int mask);
 extern void Object_DriveAnimMatrix(void *obj);
 
@@ -52,8 +51,6 @@ void KartPreview::Draw() {
 extern "C" {
 void *Archive_GetRootJObj(void *obj);
 CharacterDataEntry *GetCharacterDataEntry(int id);
-void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
-void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 void JObj_Hide(void *obj, void *part, int flag);
 void JObj_Show(void *obj, void *part, int flag);
 void ObjectTree_BlendOrCopy_Timed(void *obj, void *a, void *b, float t, void *c);
@@ -420,17 +417,16 @@ extern "C" {
 
 extern float g_kartAnimFireballHitSpeed, g_kartAnimFireballHitBlendIn, g_kartAnimFireballHitBlendOut, g_kartAnimFireballHitWeight, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight, g_kartAnimKnockdownSpeed, g_kartAnimKnockdownBlendIn, g_kartAnimKnockdownBlendOut, g_kartAnimKnockdownWeight, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn, g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellWeight, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight;
 
-static inline void KartPreview_SetAnim(KartPreview *self, int anim)
-{
-    int cur = self->animNext;
+inline void KartPreview::SetAnim(int anim) {
+    int cur = this->animNext;
     if (cur == 0) {
-        self->animCur = cur + self->animBase;
+        this->animCur = cur + this->animBase;
     } else if (cur == -1) {
-        self->animCur = cur + self->animBase;
+        this->animCur = cur + this->animBase;
     } else {
-        self->animCur = cur;
+        this->animCur = cur;
     }
-    self->animNext = anim;
+    this->animNext = anim;
 }
 int KartPreview::AnimDropShell() {
     int base = this->animBase;
@@ -486,7 +482,7 @@ unsigned char KartPreview::AnimHoldShell() {
     if (this->animNext != 0) {
         return 0;
     }
-    KartPreview_SetAnim(this, 1);
+    SetAnim(1);
     this->speed = g_kartAnimHoldShellSpeed;
     this->inBlendStep = g_kartAnimHoldShellBlendIn;
     this->outBlendStep = g_kartAnimHoldShellBlendOut;
@@ -505,7 +501,7 @@ int KartPreview::AnimShellHit() {
     if (this->animBase != 0) {
         return 0;
     }
-    KartPreview_SetAnim(this, 0x25);
+    SetAnim(0x25);
     this->speed = g_kartAnimKnockdownSpeed;
     this->inBlendStep = g_kartAnimKnockdownBlendIn;
     this->outBlendStep = g_kartAnimKnockdownBlendOut;
@@ -520,7 +516,7 @@ int KartPreview::AnimJump() {
         return 0;
     }
     if (this->animBase == 0) {
-        KartPreview_SetAnim(this, 0x18);
+        SetAnim(0x18);
         this->speed = g_kartAnimJumpSpeed;
         this->inBlendStep = g_kartAnimJumpBlendIn;
         this->outBlendStep = g_kartAnimJumpBlendOut;
@@ -529,7 +525,7 @@ int KartPreview::AnimJump() {
         this->outBlend = 0.0f;
         this->frame = 0.0f;
     } else if (this->animBase == 3) {
-        KartPreview_SetAnim(this, 0x1A);
+        SetAnim(0x1A);
         this->speed = g_kartAnimJumpSpeed;
         this->inBlendStep = g_kartAnimJumpBlendIn;
         this->outBlendStep = g_kartAnimJumpBlendOut;
@@ -538,7 +534,7 @@ int KartPreview::AnimJump() {
         this->outBlend = 0.0f;
         this->frame = 0.0f;
     } else if (this->animBase == 4) {
-        KartPreview_SetAnim(this, 0x1B);
+        SetAnim(0x1B);
         this->speed = g_kartAnimJumpSpeed;
         this->inBlendStep = g_kartAnimJumpBlendIn;
         this->outBlendStep = g_kartAnimJumpBlendOut;
@@ -547,7 +543,7 @@ int KartPreview::AnimJump() {
         this->outBlend = 0.0f;
         this->frame = 0.0f;
     } else {
-        KartPreview_SetAnim(this, 0x19);
+        SetAnim(0x19);
         this->speed = g_kartAnimJumpSpeed;
         this->inBlendStep = g_kartAnimJumpBlendIn;
         this->outBlendStep = g_kartAnimJumpBlendOut;
@@ -559,7 +555,7 @@ int KartPreview::AnimJump() {
     return 1;
 }
 int KartPreview::AnimFireballHit() {
-    KartPreview_SetAnim(this, 0x14);
+    SetAnim(0x14);
     this->speed = g_kartAnimFireballHitSpeed;
     this->inBlendStep = g_kartAnimFireballHitBlendIn;
     this->outBlendStep = g_kartAnimFireballHitBlendOut;

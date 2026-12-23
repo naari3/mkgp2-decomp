@@ -74,7 +74,6 @@ extern void GXSetVtxDesc(int attr, int type);
 extern void GXSetZMode(unsigned char compare, int func, unsigned char update);
 extern void *HSD_CObjGetCurrent(void);
 extern void *HSD_CObjGetViewingMtxPtr(void *cobj);
-extern void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 extern void HSD_StateInvalidate(int state);
 #include "game/SpriteGroupCreate.h"
 extern void ItemObjectManager_Render(void);
@@ -107,7 +106,6 @@ extern int NokoNokoChallenge_TransitionToResult(void *self);
 #include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
 extern void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, float (*mtx)[4], Vec3 *delta, float radius);
-extern void TransitionEffect_Tick(void *te);
 extern float Vec3_Dot(Vec3 *a, Vec3 *b);
 extern void Vec3_Subtract(Vec3 *a, Vec3 *b, Vec3 *out);
 #ifdef __MWERKS__
@@ -130,9 +128,7 @@ Vec3 g_suikaCamEye;
 Vec3 g_suikaCamInterest;
 extern void ClRomTable_PurgeAll();
 extern void ItemObjectManager_Reset();
-void MemoryManager_Free(void *p);
 #include "game/MemoryManager_Alloc.h"
-void RankingTable_Init(void *ctx);
 #include "game/SceneDrawList.h"
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
@@ -153,7 +149,6 @@ float *MiniGame_GetCourseData(void);
 void *Archive_GetRootJObj(void *o);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 void clNormal3D_SetAnimLoop(void *obj, float a, int arg, float b, float c, float d);
-void *AllocArray(unsigned long size);
 void *ResolveJointByName(void *obj, const char *name);
 void Vec3_Normalize(Vec3 *src, Vec3 *dst);
 extern void *__vt__15clCGameCoinBase[];

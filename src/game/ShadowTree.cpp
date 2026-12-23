@@ -42,8 +42,6 @@ extern "C" {
 unsigned int HSD_JObjGetFlags(HSD_JObj *);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 unsigned char DObj_GetBoundingSphere(HSD_JObj *, HSD_DObj *, Vec3f *, float *);
-void BBox_Insert(BBox *, HSD_JObj *, HSD_DObj *, Vec3f *, float);
-void BBox_Cull(BBox *);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
 HSD_JObj *HSD_JObjAlloc(void);
 void ShadowTree_CloneJoint(HSD_JObj *, HSD_JObj *, HSD_JObj *, unsigned char);
@@ -107,9 +105,7 @@ static inline HSD_JObj *JObjParent(HSD_JObj *j) {
 #include "game/types/ShadowCaster.h"
 
 extern "C" {
-void BBox_Clear(BBox *);
 unsigned char JObjTree_GetBounds(HSD_JObj *, Vec3f *, Vec3f *);
-void BBox_SetBounds(BBox *, Vec3f *, Vec3f *);
 void ShadowTree_Free(HSD_JObj *, unsigned char);
 void HSD_JObjUnref(HSD_JObj *);
 }
@@ -118,7 +114,7 @@ void HSD_JObjUnref(HSD_JObj *);
 extern "C" {
 
 void Caster::Cull() {
-    BBox_Cull(&this->sub);
+    this->sub.Visible();
 }
 
 void Caster::InsertDObjs() {
@@ -136,7 +132,7 @@ void Caster::InsertDObjs() {
                         float r;
 
                         if (DObj_GetBoundingSphere(jobj, dobj, &pos, &r)) {
-                            BBox_Insert(&this->sub, jobj, dobj, &pos, r);
+                            this->sub.Insert((FlagObject *)jobj, (FlagObject *)dobj, &pos, r);
                         }
                     }
                 }
@@ -230,7 +226,7 @@ void Caster::CollectProxies() {
 }
 
 void Caster::Clear() {
-    BBox_Clear(&this->sub);
+    this->sub.Clear();
     this->FreeProxies();
     this->root = 0;
 }
@@ -249,7 +245,7 @@ int Caster::Setup(HSD_JObj *root, unsigned char proxy) {
         Vec3f max = {0.0f, 0.0f, 0.0f};
 
         if (JObjTree_GetBounds(this->root, &min, &max)) {
-            BBox_SetBounds(&this->sub, &min, &max);
+            this->sub.SetBounds(&min, &max);
         }
     }
     this->InsertDObjs();

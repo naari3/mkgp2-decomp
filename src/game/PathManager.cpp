@@ -3,6 +3,7 @@
  * class layout; the constructor at the end is the class member. */
 extern "C" {
 #include "game/types/PathSlot.h"
+#include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 #include "game/PathManager_UpdateAllPrivate.h"
 #include "game/types/PathParticipant.h"
@@ -261,7 +262,7 @@ static inline void UpdateRankFeedback(UpdateManager *self, PathEntry *own)
                         distance = ParticipantDistance(slot, (UpdateManager *)((char *)self + otherIndex*0x98));
                     }
                     if (distance > 800.0f) {
-                        CoinEvent_PlayAlternatingSE(feedbackEntry->item);
+                        feedbackEntry->item->PlayCoinSE();
                         feedbackEntry->rankImproved = 0;
                     }
                     break;
@@ -416,7 +417,7 @@ int PathManager_UpdateAll(UpdateManager *self)
                 if (e->lap+1 < 10) e->lapTimes[e->lap+1] = FRAME_TIME*(1.0f-t);
                 if (0.0f == e->bestLap || e->lapTimes[e->lap] < e->bestLap) {
                     e->bestLap = e->lapTimes[e->lap];
-                    if (e->item) CoinEvent_PlaySE_0x13(e->item);
+                    if (e->item) e->item->PlayCoinMissSE();
                 }
                 e->lap++;
                 if (g_gameMode == GAMEMODE_VS && g_isCommHost) CommBroadcast_SetKartLap(e->kart->raceSlot,(signed char)e->lap);
@@ -612,7 +613,7 @@ int PathManager_RegisterCarObject(PathManager *self, float *px, float *py, float
     e->totalTime = 0.0f;
     e->unused78 = 0;
     e->pathVariant = 0;
-    e->item = obj;
+    e->item = (clCarObject *)obj;
     e->kart = (struct KartDriver *)kart;
     for (int i = 0; i < 10; i++) {
         e->lapTimes[i] = 0.0f;

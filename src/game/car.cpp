@@ -58,7 +58,7 @@ void clCarObject::PlayCoinResultSE(int result) { /* CoinEvent_PlayResultSE */
     this->coinSePending = 0;
 }
 
-void clCarObject::PlayCoinSE() { /* CoinEvent_PlayAlternatingSE */
+void clCarObject::PlayCoinSE() { /* PlayCoinSE__11clCarObjectFv */
     if (g_coinSeAlternateInit == 0) {
         g_coinSeAlternate = 0;
         g_coinSeAlternateInit = 1;
@@ -67,7 +67,7 @@ void clCarObject::PlayCoinSE() { /* CoinEvent_PlayAlternatingSE */
     SoundObj_PlaySE(this->audio.get(), g_coinAlternatingSe[g_coinSeAlternate]);
 }
 
-void clCarObject::PlayCoinMissSE() { /* CoinEvent_PlaySE_0x13 */
+void clCarObject::PlayCoinMissSE() { /* PlayCoinMissSE__11clCarObjectFv */
     SoundObj_PlaySE(this->audio.get(), 0x13);
 }
 
@@ -77,11 +77,11 @@ void DebugOverlay_KartPhysicsForLocalPlayer(void) {
     }
 }
 #pragma exceptions reset
-/* ---- was ItemUse_Gateway.c (0x8004A0A4): reads this unit's pool (0.1f) ---- */
+/* ---- was UseItem__11clCarObjectFif.c (0x8004A0A4): reads this unit's pool (0.1f) ---- */
 /* The car body's damage actions (CarBodyDamage.cpp, defined there). */
 struct C7ItemOwners {
     char opaque[0x1c];
-    C7ItemOwners(void *kart);
+    C7ItemOwners(clCarObject *kart);
     ~C7ItemOwners();
 };
 /* The kart's second item lane (clCarObject +0x50). */
@@ -136,7 +136,7 @@ static inline void *rank_log(void) {
     return log;
 }
 
-int clCarObject::UseItem(int item, float distance) { /* ItemUse_Gateway */
+unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clCarObjectFif */
     int effect;
     unsigned char strong;
     unsigned char close;
@@ -461,7 +461,7 @@ short CarObject_HandleItemEffect_data_803F75D0[14] = {
  * [  1] 0x8004A8B8 size:0x60    global PlayHitSE__11clCarObjectFP10KartDriveri
  * [  2] 0x8004A918 size:0x510   global ApplyIncomingItem__11clCarObjectFP10ItemObjecti (key function)
  * [  3] 0x8004AE28 size:0x2F0   global CarObject_HandleObstacleHit
- * [  4] 0x8004B118 size:0x28    global KartItem_PlaySE_0x09
+ * [  4] 0x8004B118 size:0x28    global PlaySE09__11clCarObjectFv
  * [  5] 0x8004B140 size:0x254   global Respond__11clCarObjectFPfPfPf
  * [  6] 0x8004B394 size:0x9C    global GrantItem__11clCarObjectFiUc
  * [  7] 0x8004B430 size:0x6C    global CancelItem__11clCarObjectFv
@@ -483,13 +483,13 @@ short CarObject_HandleItemEffect_data_803F75D0[14] = {
  * [ 23] 0x8004F040 size:0xB8    global KartItem_GetMaxSpeedWithBonus
  * [ 24] 0x8004F0F8 size:0x28    global KartItem_GetCurrentSpeedWithBonus
  * [ 25] 0x8004F120 size:0xC     global CarObject_GetTransformMatrix
- * [ 26] 0x8004F12C size:0x8     global CarObject_GetKartMovementPtr
- * [ 27] 0x8004F134 size:0x8     global KartItem_GetCarObjectSoundCh
+ * [ 26] 0x8004F12C size:0x8     global GetMovement__11clCarObjectFv
+ * [ 27] 0x8004F134 size:0x8     global GetTornado__11clCarObjectFv
  * [ 28] 0x8004F13C size:0x8     global CarObject_GetRenderObj
  * [ 29] 0x8004F144 size:0x8     global CarObject_IsInWarpZone
  * [ 30] 0x8004F14C size:0x10    global CarObject_GetDrift
  * [ 31] 0x8004F15C size:0xC     global CarObject_IsAirborne
- * [ 32] 0x8004F168 size:0xC     global KartItem_IsJumping
+ * [ 32] 0x8004F168 size:0xC     global IsJumping__11clCarObjectFv
  * [ 33] 0x8004F174 size:0x58    global KartItem_ResetStrPcbToIdle
  * [ 34] 0x8004F1CC size:0x6C    global KartItem_SetStrPcbIntensityFromSpeed
  * [ 35] 0x8004F238 size:0x58    global KartItem_SetStrPcbVibrationLevel
@@ -497,17 +497,17 @@ short CarObject_HandleItemEffect_data_803F75D0[14] = {
  * [ 37] 0x8004F2E8 size:0x58    global KartItem_SetStrPcbForceLevel
  * [ 38] 0x8004F340 size:0x110   global KartItem_CancelActiveEffect
  * [ 39] 0x8004F450 size:0xA4    global CarObject_ApplyDriftBoost
- * [ 40] 0x8004F4F4 size:0xC     global KartMovement_SetMueScale
+ * [ 40] 0x8004F4F4 size:0xC     global SetGripScale__11clCarObjectFf
  * [ 41] 0x8004F500 size:0xC     global KartMovement_SetSpeedScale
  * [ 42] 0x8004F50C size:0x34    global KartItem_GetCarVelocityVec3
- * [ 43] 0x8004F540 size:0x20    global KartItem_SetCarVelocityVec3
- * [ 44] 0x8004F560 size:0x24    global KartItem_StopCarObjectSE
+ * [ 43] 0x8004F540 size:0x20    global SetVelocity__11clCarObjectFP4Vec3
+ * [ 44] 0x8004F560 size:0x24    global SetTireColorY__11clCarObjectFf
  * [ 45] 0x8004F584 size:0xA4    global KartItem_TryArmBoostOnLanding
- * [ 46] 0x8004F628 size:0xC     global KartItem_SetMaxFallSpeed
+ * [ 46] 0x8004F628 size:0xC     global SetMaxFallSpeed__11clCarObjectFf
  * [ 47] 0x8004F634 size:0xC     global KartItem_SetYaw
  * [ 48] 0x8004F640 size:0x28    global CarObject_SetPosition
  * [ 49] 0x8004F668 size:0x24    global CarObject_SetMatrix
- * [ 50] 0x8004F68C size:0x24    global CarObject_SetRotation
+ * [ 50] 0x8004F68C size:0x24    global SetRotation__11clCarObjectCFPf
  * [ 51] 0x8004F6B0 size:0x1A8   global KartItem_OnFallOffOrDeath
  * [ 52] 0x8004F858 size:0x7B8   global Handle__17ItemSecondaryLaneFi
  * [ 53] 0x80050010 size:0x20    global Apply__15ItemEffectTableFiPvi
@@ -1272,7 +1272,7 @@ class clHitReaction;
  * its inline operator new would replace the tagged allocator calls). */
 struct SpeedInitOwner {
     char opaque[0x28];
-    SpeedInitOwner(void *kart);
+    SpeedInitOwner(clCarObject *kart);
     ~SpeedInitOwner();
 };
 struct EffectSteering {
@@ -1633,7 +1633,7 @@ int clCarObject::HandleObstacleHit(ObstacleHitEvent *evt) { /* 0x8004AE28 size:0
     }
 }
 
-void clCarObject::PlaySE09() { /* 0x8004B118 size:0x28  KartItem_PlaySE_0x09 */
+void clCarObject::PlaySE09() { /* 0x8004B118 size:0x28  PlaySE09__11clCarObjectFv */
     SoundObj_PlaySE(this->audio.get(), 0x9);
 }
 
@@ -3255,11 +3255,11 @@ float *clCarObject::GetTransformMatrix() { /* 0x8004F120 size:0xC CarObject_GetT
     return movement.get()->orientation[0];
 }
 
-KartMovement *clCarObject::GetMovement() { /* 0x8004F12C size:0x8 CarObject_GetKartMovementPtr */
+KartMovement *clCarObject::GetMovement() { /* 0x8004F12C size:0x8 GetMovement__11clCarObjectFv */
     return movement.get();
 }
 
-TornadoEffect *clCarObject::GetTornado() { /* 0x8004F134 size:0x8 KartItem_GetCarObjectSoundCh */
+TornadoEffect *clCarObject::GetTornado() { /* 0x8004F134 size:0x8 GetTornado__11clCarObjectFv */
     return tornado.get();
 }
 
@@ -3280,7 +3280,7 @@ unsigned char clCarObject::IsAirborne() { /* 0x8004F15C size:0xC CarObject_IsAir
     return movement.get()->airborne;
 }
 
-unsigned char clCarObject::IsJumping() { /* 0x8004F168 size:0xC KartItem_IsJumping */
+unsigned char clCarObject::IsJumping() { /* 0x8004F168 size:0xC IsJumping__11clCarObjectFv */
     return movement.get()->jumping;
 }
 
@@ -3379,7 +3379,7 @@ unsigned char clCarObject::ApplyBoost(int id, float amount) { /* 0x8004F450 size
     return 1;
 }
 
-void clCarObject::SetGripScale(float v) { /* 0x8004F4F4 size:0xC KartMovement_SetMueScale */
+void clCarObject::SetGripScale(float v) { /* 0x8004F4F4 size:0xC SetGripScale__11clCarObjectFf */
     movement.get()->gripScale = v;
 }
 
@@ -3395,14 +3395,14 @@ void clCarObject::GetVelocity(Vec3 *out) { /* 0x8004F50C size:0x34  KartItem_Get
     out->z = v.z;
 }
 
-void clCarObject::SetVelocity(Vec3 *v) { /* 0x8004F540 size:0x20 KartItem_SetCarVelocityVec3 */
+void clCarObject::SetVelocity(Vec3 *v) { /* 0x8004F540 size:0x20 SetVelocity__11clCarObjectFP4Vec3 */
     KartMovement *mv = movement.get();
     mv->velocity.x = v->x;
     mv->velocity.y = v->y;
     mv->velocity.z = v->z;
 }
 
-void clCarObject::SetTireColorY(float y) { /* 0x8004F560 size:0x24 KartItem_StopCarObjectSE */
+void clCarObject::SetTireColorY(float y) { /* 0x8004F560 size:0x24 SetTireColorY__11clCarObjectFf */
     TornadoEffect_SetColorY(tornado.get(), y);
 }
 
@@ -3426,7 +3426,7 @@ unsigned char clCarObject::TryHop(unsigned char spin) { /* 0x8004F584 size:0xA4 
     return 1;
 }
 
-void clCarObject::SetMaxFallSpeed(float v) { /* 0x8004F628 size:0xC KartItem_SetMaxFallSpeed */
+void clCarObject::SetMaxFallSpeed(float v) { /* 0x8004F628 size:0xC SetMaxFallSpeed__11clCarObjectFf */
     movement.get()->maxFallSpeed = v;
 }
 
@@ -3442,7 +3442,7 @@ void clCarObject::SetMatrix(float *mtx) const { /* 0x8004F668 size:0x24 CarObjec
     movement.get()->SetMatrix(mtx);
 }
 
-void clCarObject::SetRotation(float *m) const { /* 0x8004F68C size:0x24 CarObject_SetRotation */
+void clCarObject::SetRotation(float *m) const { /* 0x8004F68C size:0x24 SetRotation__11clCarObjectCFPf */
     movement.get()->SetRotation(m);
 }
 

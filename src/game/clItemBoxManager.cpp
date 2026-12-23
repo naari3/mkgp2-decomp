@@ -12,13 +12,10 @@
 #include "game/types/size_t.h"
 
 /* A kart's item box pickup (clItemBoxResponder.cpp). */
-struct clItemBoxResponder;
+#include "game/types/clItemBoxResponder.h"
 
 extern "C" {
-float *clItemBoxResponder_GetBoundPosVec3(clItemBoxResponder *responder);
-unsigned char clItemBoxResponder_IsCmdSlotFree(clItemBoxResponder *responder);
 void clItemBoxResponder_CmdGetWorldPos(clItemBoxResponder *responder, float *x, float *y, float *z);
-void clItemBoxResponder_CmdSlotCountdown(clItemBoxResponder *responder);
 void clItemBoxManager_Bind(int index);
 void clItemBoxManager_UnbindCurrent(void);
 void clItemBoxManager_TeardownAssets(void);
@@ -80,7 +77,7 @@ void clItemBoxManager::Update_Inner() {
         }
         for (std::list<clItemBoxResponder *>::iterator rt = this->responders.begin(); rt != this->responders.end(); ++rt) {
             clItemBoxResponder *responder = *rt;
-            float *p = clItemBoxResponder_GetBoundPosVec3(responder);
+            float *p = responder->GetBoundPosVec3();
             Vec3c d(p[0], p[1], p[2]);
             d.x -= box->position.x;
             d.y -= box->position.y;
@@ -88,7 +85,7 @@ void clItemBoxManager::Update_Inner() {
             if (d.x * d.x + d.y * d.y + d.z * d.z < 225.0f) {
                 if (box->IsPickedUp() == 1) {
                     box->ResetTimer();
-                } else if (clItemBoxResponder_IsCmdSlotFree(responder) == 1) {
+                } else if (responder->IsCmdSlotFree() == 1) {
                     float x, y, z;
                     clItemBoxResponder_CmdGetWorldPos(responder, &x, &y, &z);
                     box->TransitionToDebris(x, y, z);
@@ -98,7 +95,7 @@ void clItemBoxManager::Update_Inner() {
         }
     }
     for (std::list<clItemBoxResponder *>::iterator rt = this->responders.begin(); rt != this->responders.end(); ++rt) {
-        clItemBoxResponder_CmdSlotCountdown(*rt);
+        (*rt)->CmdSlotCountdown();
     }
 }
 

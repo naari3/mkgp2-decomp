@@ -21,6 +21,8 @@ struct SharedRef {
     inline void Arm();
     inline SharedRef();
     inline ~SharedRef();
+    void Draw();
+    void Update();
 };
 
 #endif /* GAME_TYPES_SHAREDREF_H */

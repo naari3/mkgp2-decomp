@@ -12,7 +12,6 @@ unsigned char g_jyugemuReverseFlagEnabled = 1;
 void __assert(const char *, int, const char *);
 HSD_JObj *Archive_GetRootJObj(void *);
 float (*KartDriver_GetKartRootMtx(void *))[4];
-void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 void clNormal3D_Exec(void *);
 void Object_DriveAnimMatrix(void *);
 #include "game/clGame.h"

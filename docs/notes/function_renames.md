@@ -403,6 +403,20 @@ WeatherSystem_Update	Update__13WeatherSystemFv
 ClStream_FillChunk	FillChunk__8ClStreamFv
 HomingTarget_Draw	Draw__12EffectHandleFv
 GetFrameIdxFromVisualIdx	GetFrameIdxFromVisualIdx__11clFlowCharaFi
+HomingTarget_Update	Update__12EffectHandleFv
+PosCache_SetPosition	SetPosition__12EffectHandleFP4Vec3
+MarkerHandle_Reset	Reset__12EffectHandleFv
+MarkerHandle_Arm	Arm__12EffectHandleFv
+BBox_EnsureChild	EnsureChild__4BBoxFi
+BBox_FreeEntries	FreeEntries__4BBoxFv
+BBox_Insert	Insert__4BBoxFP10FlagObjectP10FlagObjectP4Vec3f
+BBox_Clear	Clear__4BBoxFv
+BBox_SetBounds	SetBounds__4BBoxFP4Vec3P4Vec3
+BBox_Cull	Visible__4BBoxFv
+BBox_HideAll	Hide__4BBoxFv
+BBox_HideEntries	HideList__4BBoxFv
+HomingTargetRef_Draw	Draw__9SharedRefFv
+HomingTargetRef_Update	Update__9SharedRefFv
 clMrrDisp2_CalcCenter	CalcCenter__10clMrrDisp2FiPC13RivalPosition
 clMrrDisp2_UpdateFaces	UpdateFaces__10clMrrDisp2Fv
 clItemBoxManager_Draw_Inner	Draw_Inner__16clItemBoxManagerFv
@@ -459,6 +473,11 @@ EnemyRun_PickRunChance	PickRunChance__19clEnemyRunInterfaceFv
 KartMovement_SetMatrix	SetMatrix__12KartMovementFPf
 KartMovement_SetRotation	SetRotation__12KartMovementFPf
 KartMovement_OrientFromCorners	OrientFromCorners__12KartMovementFv
+clItemBoxResponder_CmdSlotCountdown	CmdSlotCountdown__18clItemBoxResponderFv
+clItemBoxResponder_GetBoundPosVec3	GetBoundPosVec3__18clItemBoxResponderFv
+clItemBoxResponder_IsCmdSlotFree	IsCmdSlotFree__18clItemBoxResponderFv
+BananaField_CheckCollision	CheckCollision__11BananaFieldFPA4_fP4Vec3
+BananaField_Render	Render__11BananaFieldFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -1229,6 +1248,13 @@ Offset- or number-style names left alone, and why:
   definition (VEC3C_CTOR_OUT_OF_LINE), every other unit has the inline
   empty constructor.
 
+## clFlowBtPlease uses std::list (12-23, fable thread)
+
+- RankingFlowList / RankingFlowNode / RankingFlowIter (hand-written) are
+  gone: include/game/types/clFlowBtPlease.h includes <list>, the class
+  member is `std::list<nsMenuUtil::clMenuNode *> list`. clFlow.cpp no
+  longer includes that header (size-only declaration there).
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
@@ -1415,3 +1441,18 @@ Offset- or number-style names left alone, and why:
   KartItem_ApplyImpactImpulseAndRumble -> ApplyImpact__11clCarObjectFifff
   KartItem_PerFrameStep -> PerFrameStep__11clCarObjectFPv
   KartItem_Tick -> Tick__11clCarObjectFv
+- 12-23, lane 1: clCarObject members whose callers used C names now called as
+  members, symbols mangled: CarObject_GetKartMovementPtr -> GetMovement,
+  KartItem_GetCarObjectSoundCh -> GetTornado, CarObject_SetRotation ->
+  SetRotation (const), KartItem_SetCarVelocityVec3 -> SetVelocity,
+  KartItem_SetMaxFallSpeed -> SetMaxFallSpeed, KartItem_StopCarObjectSE ->
+  SetTireColorY, KartItem_IsJumping -> IsJumping, CoinEvent_PlayAlternatingSE
+  -> PlayCoinSE, CoinEvent_PlaySE_0x13 -> PlayCoinMissSE, ItemUse_Gateway ->
+  UseItem (returns unsigned char), KartItem_PlaySE_0x09 -> PlaySE09,
+  KartMovement_SetMueScale -> SetGripScale (all __11clCarObject). The kart
+  pointers PathEntry::item, C7ItemOwners::kart and SpeedInitOwner::kart are
+  clCarObject *, and so are the constructor parameters:
+  __ct__12C7ItemOwnersFPv -> __ct__12C7ItemOwnersFP11clCarObject,
+  __ct__14SpeedInitOwnerFPv -> __ct__14SpeedInitOwnerFP11clCarObject.
+- 12-23, lane 1: ISESlot_Dtor -> __dt__7ISESlotFv (KartItem.cpp, which has a
+  mkgp2-pc port patch, now uses `delete seSlots[i]`).

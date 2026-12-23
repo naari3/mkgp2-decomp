@@ -71,6 +71,9 @@ struct ResCtrl {
     }
 #endif
     unsigned char IsOnScreen();
+#ifdef __cplusplus
+    void Reset();
+#endif
 };
 
 #endif /* GAME_TYPES_RESCTRL_H */
