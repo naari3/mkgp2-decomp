@@ -46,12 +46,7 @@ void RainScreen_Draw(RainScreen *self) {
 #pragma opt_propagation reset
 
 
-typedef struct Cam {
-    unsigned char pad[0x10];
-    float a;
-    unsigned char pad14[4];
-    float b;
-} Cam;
+#include "game/types/CameraFrustum.h"
 
 /* The two rain layers: distance, texture repeat and scroll. */
 TexWrap g_rainScreenParams[2] = {
@@ -71,10 +66,10 @@ static inline void *GetMObj(HSD_DObj *h) {
 
 /* RainScreen_Update: puts the overlay on the camera's view axis at the
  * distance g_rainScreenParams[0], sizes it to the view and scrolls the drops. */
-void RainScreen_Update(RainScreen *o, Cam *cam, float (*m)[4]) {
+void RainScreen_Update(RainScreen *o, CameraFrustum *frustum, float (*m)[4]) {
     float inv[3][4];
     float *R;
-    if (cam == 0 || m == 0) {
+    if (frustum == 0 || m == 0) {
         return;
     }
     PSMTXInverse(m, inv);
@@ -86,7 +81,7 @@ void RainScreen_Update(RainScreen *o, Cam *cam, float (*m)[4]) {
     o->pos.y = 0.0f;
     o->pos.z = R[0];
     PSMTXMultVec(inv, &o->pos, &o->pos);
-    o->scale = cam->b * -R[0] / cam->a / 5.0f;
+    o->scale = frustum->left.z * -R[0] / frustum->left.x / 5.0f;
     TObjTranslate(HSD_MObjGetTObj((HSD_MObj *)GetMObj(o->dobjs[0])), R[2], R[3]);
 }
 

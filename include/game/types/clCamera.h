@@ -24,7 +24,7 @@ struct clCamera {
     Scene3DDesc *desc; /* 0x2C */
     unsigned char pad30[0x4];
     float points[1024][3]; /* 0x34: the recorded path (x, y, z) */
-    unsigned char projection[0x48]; /* 0x3034 */
+    unsigned char projection[0x48]; /* 0x3034: a CameraFrustum (Frustum_Build) */
     float nearClip; /* 0x307C */
     float farClip; /* 0x3080 */
 };
