@@ -22,14 +22,11 @@ SuspParam g_suspParams[2] = {
 #include "game/kartmove/ground_private.h"
 
 /* ---- KartMovement_CalcMaxSpeed ---- */
-#pragma cplusplus off
+extern "C" {
 #include "game/types/SpeedTable.h"
 
 
-extern const float lbl_806D96D0;
-extern const float lbl_806D96D4;
 extern const float lbl_806D96D8;
-extern const float lbl_806D96DC;
 extern double __fabs(double);
 
 static inline float LookupSpeed(KartMovement *k) {
@@ -51,10 +48,10 @@ static inline float LookupSpeed(KartMovement *k) {
 float KartMovement_CalcMaxSpeed(KartMovement *k) {
     return lbl_806D96DC * LookupSpeed(k);
 }
-#pragma cplusplus reset
+} /* extern "C" */
 
 /* ---- KartMovement_CalcCurrentSpeed ---- */
-#pragma cplusplus off
+extern "C" {
 #include "game/kartmove/speed_private.h"
 float KartMovement_CalcCurrentSpeed(const KartSpeedState *k) {
     float s;
@@ -74,7 +71,7 @@ float KartMovement_CalcSpeedWithCoinBonus(const KartSpeedState *k, unsigned char
     if (bonus == 1) result = s * (lbl_806D96D4 + k->coinBonus);
     return result * lbl_806D96DC;
 }
-#pragma cplusplus reset
+} /* extern "C" */
 
 /* ---- KartMovement_RotateByYaw ---- */
 #include "game/kartmove/carobject_private.h"
@@ -147,7 +144,7 @@ extern "C" void KartMovement_RotateByYaw(MovementInit *k, float angle) {
 }
 
 /* ---- KartMovement_SetPosition ---- */
-#pragma cplusplus off
+extern "C" {
 /*
  * KartMovement_SetPosition @ 0x8019A4A0 (size 0x40).
  *
@@ -204,7 +201,7 @@ void KartMovement_SetPosition(KartMovement *self, Vec3 *pos, u8 flag) {
         self->prevPos.z = z;
     }
 }
-#pragma cplusplus reset
+} /* extern "C" */
 
 /* ---- KartMovement::SetMatrix ---- */
 #include "game/MathInline.h"
@@ -287,7 +284,7 @@ void KartMovement::SetRotation(float *m) {
 }
 
 /* ---- KartMovement_GetWheelDrop ---- */
-#pragma cplusplus off
+extern "C" {
 #include "game/KartMovement.h"
 
 float KartMovement_GetWheelDrop(KartMovement *o, int i) {
@@ -310,15 +307,11 @@ void KartMovement_SetTravelProgress(KartMovement *k, float p) {
     }
     k->progress = p;
 }
-#pragma cplusplus reset
+} /* extern "C" */
 
 /* ---- KartMovement_TryJump ---- */
-#pragma cplusplus off
+extern "C" {
 #include "game/types/Vec3.h"
-
-
-extern const float lbl_806D96D0;
-extern const float lbl_806D96D4;
 extern const float lbl_806D9700;
 
 static inline void VecSet(Vec3 *d, float x, float y, float z) {
@@ -366,7 +359,7 @@ int KartMovement_TryJump(struct KartMovement *k, float f) {
     k->jumping = 1;
     return 1;
 }
-#pragma cplusplus reset
+} /* extern "C" */
 
 /* ---- KartMovement_PitchUpAndLift ---- */
 #include "game/kartmove/carobject_private.h"
@@ -447,7 +440,7 @@ extern "C" void KartMovement_PitchUpAndLift(MovementInit *k) {
 }
 
 /* ---- KartMovement_AddHorizontalImpulse ---- */
-#pragma cplusplus off
+extern "C" {
 #include "game/kartmove/speed_private.h"
 
 extern const float lbl_806D9710, lbl_806D9714;
@@ -543,7 +536,7 @@ void KartMovement_AddHorizontalImpulse(KartForceState *k, const Vec3 *input) {
         k->impulse.z *= scale;
     }
 }
-#pragma cplusplus reset
+} /* extern "C" */
 
 /* ---- KartMovement_CollisionUpdate ---- */
 #pragma push
@@ -819,14 +812,11 @@ void KartMovement::OrientFromCorners() {
 }
 
 /* ---- KartMovement_UpdateSuspension ---- */
-#pragma cplusplus off
+extern "C" {
 #include "game/types/Vec3.h"
 
 #include "game/types/SuspParam.h"
 
-
-extern SuspParam g_suspParams[];
-extern const float lbl_806D96D0;
 extern const float lbl_806D9740;
 extern double __fabs(double);
 
@@ -857,7 +847,7 @@ void KartMovement_UpdateSuspension(struct KartMovement *car) {
         }
     }
 }
-#pragma cplusplus reset
+} /* extern "C" */
 
 /* ---- KartMovement_UpdateGroundContact ---- */
 #pragma push
@@ -1086,7 +1076,7 @@ extern "C" void KartMovement_ApplyYaw(MovementInit *k) {
 }
 
 /* ---- KartMovement_SyncPrevMatrices ---- */
-#pragma cplusplus off
+extern "C" {
 #include "game/KartMovement.h"
 
 void KartMovement_SyncPrevMatrices(KartMovement *o) {
@@ -1103,7 +1093,7 @@ void KartMovement_SyncPrevMatrices(KartMovement *o) {
         }
     }
 }
-#pragma cplusplus reset
+} /* extern "C" */
 
 /* ---- KartMovement_PhysicsStep ---- */
 #include "game/kartmove/carobject_private.h"

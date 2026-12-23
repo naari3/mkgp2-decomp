@@ -84,7 +84,7 @@ extern "C" clFlow *clFlow_Create(void) {
     return new clFlow;
 }
 
-#pragma cplusplus off
+extern "C" {
 #include "game/types/CourseSelectEntry.h"
 
 #include "game/types/CupCourseEntry.h"
@@ -132,7 +132,7 @@ CourseSelectEntry *GetCourseSelectEntry(int idx) {
     return &g_courseSelectEntries[idx];
 }
 
-#pragma cplusplus reset
+} /* extern "C" */
 
 /* ==== game/fn_801B9928.cpp (0x801b9928) ==== */
 C_REGION_END
@@ -731,7 +731,7 @@ return 1;
 C_REGION_BEGIN
 
 /* ==== game/FlowModeBanner_SetAnim.c (0x801b89c8) ==== */
-#pragma cplusplus off
+extern "C" {
 extern struct Sprite *g_flowBgSprite;
 extern struct Sprite *g_flowBannerSprite;
 extern int g_gameMode;
@@ -758,7 +758,7 @@ break;
 }
 return 1;
 }
-#pragma cplusplus reset
+} /* extern "C" */
 
 /* ==== game/FlowGuide_Open.cpp (0x801b8918) ==== */
 C_REGION_END
@@ -788,7 +788,7 @@ return 1;
 C_REGION_BEGIN
 
 /* ==== game/FlowGuide_SetText.c (0x801b8874) ==== */
-#pragma cplusplus off
+extern "C" {
 extern struct Sprite *g_flowGuideSprite;
 extern int g_flowGuideMsgId;
 extern int g_flowGuideState;
@@ -810,10 +810,10 @@ SpriteObj_SetPos(g_flowGuideSprite, (-26.0f), 45.0f);
 SpriteAnim_SetFlag(g_flowGuideSprite, 1);
 return 1;
 }
-#pragma cplusplus reset
+} /* extern "C" */
 
 /* ==== game/FlowGuide_Close.c (0x801b87d8) ==== */
-#pragma cplusplus off
+extern "C" {
 extern struct Sprite *g_flowGuideSprite;
 extern int g_flowGuideMsgId;
 extern int g_flowGuideState;
@@ -845,7 +845,7 @@ return 1;
 }
 return g_flowGuideState != 0;
 }
-#pragma cplusplus reset
+} /* extern "C" */
 
 /* ==== game/FlowCaption_Open.cpp (0x801b85dc) ==== */
 C_REGION_END
@@ -899,7 +899,7 @@ return 1;
 C_REGION_BEGIN
 
 /* ==== game/FlowCaption_Decide.c (0x801b8540) ==== */
-#pragma cplusplus off
+extern "C" {
 extern struct Sprite *g_flowCaptionSprite;
 extern int g_flowCaptionTimer;
 extern int g_flowCaptionKind;
@@ -1088,7 +1088,7 @@ g_flowTimerShown = g_flowTimerValue;
 return 1;
 }
 
-#pragma cplusplus reset
+} /* extern "C" */
 
 C_REGION_END
 
@@ -1153,7 +1153,7 @@ extern "C" void FlowCoinDisplay_Show(int player) {
     }
 }
 
-#pragma cplusplus off
+extern "C" {
 
 void PlaySelectChangeSE(void) {
     SoundMgr_Play(5);
@@ -1258,3 +1258,4 @@ void EndScreenFade(unsigned char reset) {
         g_screenFadeOut = 1;
     }
 }
+} /* extern "C" */
