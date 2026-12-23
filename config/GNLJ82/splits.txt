@@ -3783,6 +3783,7 @@ game/FlashFx.cpp:
 	extabindex  start:0x8002A224 end:0x8002A26C
 	.text       start:0x80219FF4 end:0x8021A430
 	.rodata     start:0x803C4E50 end:0x803C4E60
+	.sbss       start:0x806D1A60 end:0x806D1A68
 	.sdata2     start:0x806DAF60 end:0x806DAF78
 
 game/clCSOrgKartModel.cpp:
