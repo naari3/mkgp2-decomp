@@ -2,6 +2,7 @@
  * when fired (g_itemAliasTable {111, 112}). Item_Killer2Shot_Fly is its homing
  * flight step: lock on, fly at 30 (40 above class 0), report the hit. */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemObjectManager.h"
 #include "game/Item.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
@@ -170,9 +171,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub);
-extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
 extern void DrawEffect_Free(void *e);
-extern void SpriteSlot_Container_Free(ItemObject *self);
 extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 extern void SpriteSlot_TickAnim(void *slot);
 extern void JointByName_GetLocalMatrix4x3(void *out, void *slot, const char *name);

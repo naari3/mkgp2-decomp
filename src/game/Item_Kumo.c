@@ -1,5 +1,6 @@
 #define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/voice/RaceVoice.h"
+#include "game/ItemObjectManager.h"
 #include "game/Item.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
@@ -440,7 +441,6 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
     }
 }
 
-extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
 #include "game/ItemAlias.h"
 
 
@@ -664,7 +664,6 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
 
 extern void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub);
 extern void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub);
-extern void SpriteSlot_Container_Free(void *self);
 extern void VfxEffect_UpdateChildPosScaleAlpha_Helper(void *e, Vec *pos, float scale, float alpha);
 extern void VfxEffect_UpdateChildVisScale_Helper(void *e, Vec *pos, float scale, float alpha);
 

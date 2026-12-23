@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemObjectManager.h"
 #include "game/GameIds.h"
 #include "game/types/Vec.h"
 #include "game/types/FloatTriple.h"
@@ -41,7 +42,6 @@ extern void ItemTracker_AcquireLock(void *self);
 extern void ItemTracker_SetTrackPhase(void *self, int phase);
 extern void ItemTracker_ReleaseLock(void *self);
 extern void *ItemTracker_GetTargetKart(void *self);
-extern void SpriteSlot_Container_Free(void *self);
 extern void ItemHitRegistry_AddEntry(void *self, int phase);
 extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mode);
 extern void Item_HomingScanAndSteer(void *self, float *yaw, int mode);
@@ -109,7 +109,6 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub);
  * gabyou. When released (launch == 1) it launches three
  * ItemObject objects in a spread and frees itself. */
 
-extern ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 extern ItemObject *ItemObject_AllocGabyou(void);
 extern void Item_RenderFlyingFromKart(ItemObject *self, ItemObject *obj, int a, float x, float y, float z);
 extern void Mtx_Copy(void *dst, void *src);

@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemObjectManager.h"
 #include "game/Item.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
@@ -129,7 +130,6 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 2.0f);
 }
 
-extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
 #include "game/ItemAlias.h"
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
@@ -322,7 +322,6 @@ void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 
 extern void Item_PrincessBird_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub);
-extern void SpriteSlot_Container_Free(ItemObject *self);
 
 void Item_Tick_PrincessBird(ItemObject *self)
 {

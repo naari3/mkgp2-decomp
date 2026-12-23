@@ -25,19 +25,16 @@ int WrapInRange(int v, int lo, int hi);
 
 extern int g_cardRewardItem;
 
-int CardReward_GetItem(void);
+#include "game/CardReward.h"
 int CardSnapshot_ResolveCommonItems(void **cards);
 extern PlayerData g_playerData;
 extern int g_cardRewardPicked;
 extern int g_cardRewardCategoryItems[65];
-int CardReward_PickForCategory(int);
 extern int g_ccClass;
 extern int g_cardRewardCommonItems;
 extern int g_cardRewardRandomItem;
 unsigned char PlayerData_HasReachedRound(PlayerData *pd, int cc, int course, int stage);
 void card_pack(PlayerData *pd, void *buf, int mode);
-int CardReward_Pick(int course, int stage);
-void CardReward_RollRandomItem(void);
 }
 
 static inline bool CardOK() {

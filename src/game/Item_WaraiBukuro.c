@@ -307,12 +307,8 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
  * ground. It fades out after 10 frames (immediately for kind 5) and spins
  * by kind. */
 
-#ifdef __MWERKS__
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
-#endif
 
 void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
 {

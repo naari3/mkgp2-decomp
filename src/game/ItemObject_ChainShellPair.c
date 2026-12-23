@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemObjectManager.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
@@ -437,7 +438,6 @@ ChainScaleKey g_chainShellScaleKeys[2] = {
     { { 0.0f, 10.0f, 14.0f, 24.0f }, { 0.85f, 0.43f, 1.3f, 1.0f } },
     { { 0.0f, 12.0f, 18.0f, 28.0f }, { 0.85f, 0.4f, 1.25f, 1.0f } },
 };
-extern ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale);
@@ -448,7 +448,6 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
 extern void SpriteSlot_TickAnim(void *slot);
-extern void SpriteSlot_Container_Free(void *self);
 extern void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub);
 extern void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *sub);
 extern void JointByName_GetMatrix4x4Transposed(float dst[4][4], void *slot, const char *name);
