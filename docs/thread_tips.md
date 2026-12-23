@@ -5750,6 +5750,32 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   Sci2Card_PrintReceipt_StartFlow and card_force_backup_now in the card
   units.
 
+## Is a unit without `-inline deferred` really not deferred? (12-23)
+
+- Count over src/game C++ units (mangled names of a trial compile, classes
+  that have both a constructor and a destructor in the unit's .text):
+  units built `-inline deferred`: destructor first 147, constructor first 5;
+  units built without it: destructor first 53, constructor first 1.
+  Deferred generates last definition first, so the first line is a file
+  written constructor first. The second line is the same ratio, which makes
+  one wonder whether those units are deferred files too.
+- It is not proof. 143 of the 328 plain units (4 functions or more) give
+  identical bodies with `-inline deferred` added, so for them the flag
+  cannot be read from the code. And some plain units are certainly not
+  deferred: with the flag Sprite.cpp inlines SpriteAnimData_Free into the
+  destructor (8 functions change), clNormal3D.cpp 2, HomingMarker.cpp 2,
+  STLContainer.cpp 2, CardSetupFlowDraw.cpp 2, StrPcbDevice.cpp 3,
+  SceneRoleRender.cpp 1, clObjCollChecker.cpp 1. Those were written
+  destructor first, or their callee came from another file.
+- What does prove it for one unit: the target inlines a function that is
+  defined later in .text (MathLib, above). Without deferred that cannot
+  happen; in the source it shows as a hand copy or `_Inline` twin of a
+  function further down. Deferred inlines a function wherever it is defined
+  (Matrix4_Identity moved to the end of MathLib.c still expands).
+- So: reverse a unit and add the flag only with that proof. The scan
+  scripts were throwaway (`ninja -t commands` for the unit's compile line,
+  ` -inline deferred` added, bodies compared by name).
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
