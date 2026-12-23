@@ -1235,7 +1235,7 @@ typedef struct RRRivalInfo {
 } RRRivalInfo;
 
 static inline int RR_Lap(void *r) {
-    return ((KartDriver *)r)->a24C;
+    return ((KartDriver *)r)->lapSegment;
 }
 
 #define RR_INFO(self) ((RRRivalInfo *)(self)->info)

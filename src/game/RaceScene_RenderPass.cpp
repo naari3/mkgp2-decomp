@@ -446,10 +446,10 @@ clGameSingle::clGameSingle()
         char *render = (char *)CarObject_GetRenderObj(g_carObjects[0]);
         *(int *)(render + 0x238) = 1;
     }
-    KartItem_SetRaceTime(CarObject_GetRenderObj(g_carObjects[0]), (unsigned char *)&g_playerData);
+    KartItem_SetPlayerName(CarObject_GetRenderObj(g_carObjects[0]), (unsigned char *)&g_playerData);
     VoiceSystem_BindKartCarObject(g_playerKartSlot, g_carObjects[0]);
     if (g_namCamFlag) {
-        KartItem_SetField358(CarObject_GetRenderObj(g_carObjects[0]), GetDisplayBufferIndex());
+        KartItem_SetRankIcon(CarObject_GetRenderObj(g_carObjects[0]), GetDisplayBufferIndex());
     }
     g_playerRenderObj = CarObject_GetRenderObj(g_carObjects[0]);
     heap = HeapStats_DumpForTag("player car", heap);

@@ -226,7 +226,7 @@ void clCrsDisp::UpdateMarkers() {
     int i;
     int slot;
     me = GetDisplayBufferIndex();
-    marker.localTeam = self->a24C;
+    marker.localTeam = self->lapSegment;
     if (g_cupId == 7) {
         marker.cup7 = 1;
     } else {
@@ -264,7 +264,7 @@ void clCrsDisp::UpdateMarkers() {
         pz = m[11];
         WorldToMap(this, &px, &pz);
         SpriteHandle_SetPos(sprites[slot], px, pz);
-        SetMarkerVisible(sprites[slot], marker.cup7, marker.localTeam == e->kart->a24C);
+        SetMarkerVisible(sprites[slot], marker.cup7, marker.localTeam == e->kart->lapSegment);
         if (marker.playerId == me) {
             SpriteHandle_SetCornerAlpha(sprites[1], blink.p->Value());
             SpriteHandle_SetPos(sprites[1], px, pz);
@@ -341,7 +341,7 @@ void clCrsDisp::Update() {
         int longRound = g_longRoundFlag;
         if (cup == 4) {
             if (longRound == 1) {
-                if (self->a24C == 0) {
+                if (self->lapSegment == 0) {
                     variant = 1;
                     resId = 0xC12;
                 } else {
@@ -350,7 +350,7 @@ void clCrsDisp::Update() {
                 }
             }
         } else if (cup == 6) {
-            if (self->a24C == 0) {
+            if (self->lapSegment == 0) {
                 variant = 0;
                 resId = 0xC16;
             } else if (longRound == 0) {

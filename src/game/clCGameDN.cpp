@@ -481,7 +481,7 @@ extern "C" void JumpGauge_Update(JumpGauge *g, clCarObject *car) {
             g->start = 0;
             if (!g->running && !g->landed) {
                 g->running = 1;
-                CarObject_GetRenderObj(car)->scale37C = g->step;
+                CarObject_GetRenderObj(car)->animStep = g->step;
                 CarObject_GetRenderObj(car)->dt = g->step;
                 {
                     float speed = CarObject_GetRenderObj(car)->GetSpeed();
@@ -497,7 +497,7 @@ extern "C" void JumpGauge_Update(JumpGauge *g, clCarObject *car) {
             g->running = 0;
             g->landed = 0;
             car->stepping = 1;
-            { KartDriver *r = CarObject_GetRenderObj(car); r->scale37C = 1.0f; }
+            { KartDriver *r = CarObject_GetRenderObj(car); r->animStep = 1.0f; }
             { KartDriver *r = CarObject_GetRenderObj(car); r->dt = 1.0f; }
             {
                 float speed = CarObject_GetRenderObj(car)->GetSpeed();

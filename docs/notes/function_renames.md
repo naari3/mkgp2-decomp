@@ -74,6 +74,8 @@ TornadoEffect_SetFlagC0	TornadoEffect_SuppressTireEffect
 TornadoEffect_SetScalePairB0BC	TornadoEffect_SetTireStrengthAndRate
 DrawEffect_SetBytePairD4D5	DrawEffect_SetTerrainTypes
 ItemObject_WriteVec3At0x190To	ItemObject_SetDirection
+KartItem_SetRaceTime	KartItem_SetPlayerName
+KartItem_SetField358	KartItem_SetRankIcon
 ```
 
 Members renamed along with them (struct fields, so they matter to a patch only
@@ -85,6 +87,14 @@ if it spells them):
   vibration), timer30/value34/value38 -> shakeLevel/shakeFrames/shakePeriod
   (alternating vibration), timer3C/value40 -> pulseLevel/pulseFrames.
 - clNormal3D: y/z/x at 0x0C/0x10/0x14 -> loopFrame/endFrame/speed.
+- StrPcbCmd: position10 -> position, position28 -> committedPosition,
+  dirty18 -> dirty, state20 -> linkState, status24/statusSent25/commError26/
+  positionAck27 -> status/statusSent/commError/positionAck, value48/value4C ->
+  gain/gainStep, value50/value54 -> neutralDone/neutralTimeout, stickyError5C
+  -> stickyError, state60 -> effectState, effectTimer64 -> effectTimer.
+- KartDriver: a178 -> equipTimer, flag205 -> throwBack, a24C -> lapSegment,
+  timer2A0 -> stageTimer, raceTime (0x34A, really the player name) ->
+  playerName, a358 -> rankIcon, scale37C -> animStep.
 
 ## Kept as they are (12-23)
 

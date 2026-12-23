@@ -176,7 +176,7 @@ static inline void ClearCurrentItem(KartDriver *kart)
     kart->effectPhase = 0;
     kart->currentISESlot = -1;
     kart->currentItemId = -1;
-    kart->flag205 = 0;
+    kart->throwBack = 0;
     if (kart->effectState != 0) {
         ItemEffectState_Init(kart->effectState, -1);
     }
@@ -261,15 +261,15 @@ int AnimState_UpdateEquipped(KartDriver *kart)
     m[2][3] = bodyMtx[2][3];
     Object_BindMatrixSource(kart->accessory, m, 0);
     Object_DriveAnimMatrix(kart->accessory);
-    if (kart->a178 != 0) {
-        kart->a178--;
-        if (kart->a178 == 0) {
+    if (kart->equipTimer != 0) {
+        kart->equipTimer--;
+        if (kart->equipTimer == 0) {
             ClearCurrentItem(kart);
             kart->currentState = 0;
             kart->animLoop = 1;
             kart->returnBlend = 1.2f;
         }
-        if (kart->a178 == 30) {
+        if (kart->equipTimer == 30) {
             int id = 0;
             int alias = 0xFF;
             void *obj;
@@ -345,7 +345,7 @@ void SetAnimState(void *obj, int state, int param, unsigned char loop,
     self->returnBlend = 0.0f;
     self->animFrame = 0.0f;
     self->animParam = param;
-    self->timer2A0 = 0.0f;
+    self->stageTimer = 0.0f;
     self->itemResult = 10;
     self->stageLength = (-1.0f);
     self->stageArmed = 1;
@@ -416,7 +416,7 @@ void ISESlot_TickIfActiveNotBattle6(void *slot, KartDriver *target, KartDriver *
 
 int KartItem_TickEffectStage_a(KartDriver *kart)
 {
-    if (kart->timer2A0 <= 0.0f) {
+    if (kart->stageTimer <= 0.0f) {
         float scale = 0.0f;
 
         if (kart->stageLength < 0.0f) {
@@ -431,17 +431,17 @@ int KartItem_TickEffectStage_a(KartDriver *kart)
         kart->animFrame = 30.0f * scale + kart->dt;
         ISESlot_StopEffect(kart->seSlots[kart->currentISESlot], 0, 1);
     }
-    kart->timer2A0 = kart->timer2A0 + kart->dt;
-    if (kart->timer2A0 >= 26.0f && kart->stageArmed == 1) {
+    kart->stageTimer = kart->stageTimer + kart->dt;
+    if (kart->stageTimer >= 26.0f && kart->stageArmed == 1) {
         kart->stageArmed = 0;
         if (kart->itemResult > 0 && --kart->itemResult == 0) {
             ClearCurrentItem(kart);
             kart->frameEnd = 2.0f + kart->animFrame;
         }
     }
-    if (kart->timer2A0 >= 29.0f && kart->itemResult != 0) {
+    if (kart->stageTimer >= 29.0f && kart->itemResult != 0) {
         kart->stageArmed = 1;
-        kart->timer2A0 = 0.0f;
+        kart->stageTimer = 0.0f;
     }
     return 1;
 }
@@ -463,11 +463,11 @@ int ItemHandler_Shell(KartDriver *kart)
     if (kart->animFrame < 10.0f) {
         kart->animFrame = kart->animFrame + kart->dt;
         if (kart->animFrame >= 10.0f) {
-            kart->timer2A0 = 0.0f;
+            kart->stageTimer = 0.0f;
         }
         return 1;
     }
-    if (kart->timer2A0 <= 0.0f) {
+    if (kart->stageTimer <= 0.0f) {
         float scale = 0.0f;
 
         if (kart->stageLength < 0.0f) {
@@ -487,17 +487,17 @@ int ItemHandler_Shell(KartDriver *kart)
         kart->animFrame = 20.0f * scale + 10.0f + kart->dt;
         ISESlot_StopEffect(kart->seSlots[kart->currentISESlot], 0, 1);
     }
-    kart->timer2A0 = kart->timer2A0 + kart->dt;
-    if (kart->timer2A0 >= 16.0f && kart->stageArmed == 1) {
+    kart->stageTimer = kart->stageTimer + kart->dt;
+    if (kart->stageTimer >= 16.0f && kart->stageArmed == 1) {
         kart->stageArmed = 0;
         if (kart->itemResult > 0 && --kart->itemResult == 0) {
             ClearCurrentItem(kart);
             kart->frameEnd = 2.0f + kart->animFrame;
         }
     }
-    if (kart->timer2A0 >= 19.0f && kart->itemResult != 0) {
+    if (kart->stageTimer >= 19.0f && kart->itemResult != 0) {
         kart->stageArmed = 1;
-        kart->timer2A0 = 0.0f;
+        kart->stageTimer = 0.0f;
     }
     return 1;
 }
@@ -521,7 +521,7 @@ float *Object_GetJObjLocalMatrix(void *object);
 
 int KartItem_TickEffectStage_b(KartDriver *kart)
 {
-    if (kart->timer2A0 <= 0.0f) {
+    if (kart->stageTimer <= 0.0f) {
         float scale = 0.0f;
 
         if (kart->stageLength < 0.0f) {
@@ -534,8 +534,8 @@ int KartItem_TickEffectStage_b(KartDriver *kart)
         kart->animFrame = 20.0f * scale + kart->dt;
         ISESlot_StopEffect(kart->seSlots[kart->currentISESlot], 0, 1);
     }
-    kart->timer2A0 = kart->timer2A0 + kart->dt;
-    if (kart->timer2A0 >= 13.0f && kart->stageArmed == 1) {
+    kart->stageTimer = kart->stageTimer + kart->dt;
+    if (kart->stageTimer >= 13.0f && kart->stageArmed == 1) {
         kart->stageArmed = 0;
         if (kart->currentItemId == 4 || kart->currentItemId == 5) {
             float *mtx;
@@ -557,9 +557,9 @@ int KartItem_TickEffectStage_b(KartDriver *kart)
             kart->frameEnd = 2.0f + kart->animFrame;
         }
     }
-    if (kart->timer2A0 >= 19.0f && kart->itemResult != 0) {
+    if (kart->stageTimer >= 19.0f && kart->itemResult != 0) {
         kart->stageArmed = 1;
-        kart->timer2A0 = 0.0f;
+        kart->stageTimer = 0.0f;
     }
     return 1;
 }
@@ -725,29 +725,29 @@ void KartItem_BroadcastParamToCarAndISE(KartDriver *item, int param)
 void RenderObj_ToggleLapSegment(KartDriver *obj, int segment)
 {
     if (segment == -1) {
-        obj->a24C = (obj->a24C + 1) % 2;
+        obj->lapSegment = (obj->lapSegment + 1) % 2;
     } else {
-        obj->a24C = segment;
+        obj->lapSegment = segment;
     }
 }
 
-void KartItem_SetField358(KartDriver *obj, int value)
+void KartItem_SetRankIcon(KartDriver *obj, int value)
 {
-    obj->a358 = value;
+    obj->rankIcon = value;
 }
 
-void KartItem_SetRaceTime(KartDriver *obj, unsigned short *src)
+void KartItem_SetPlayerName(KartDriver *obj, unsigned short *src)
 {
     if (src == 0) {
-        obj->raceTime[0] = 0;
+        obj->playerName[0] = 0;
         return;
     }
-    obj->raceTime[0] = src[0];
-    obj->raceTime[1] = src[1];
-    obj->raceTime[2] = src[2];
-    obj->raceTime[3] = src[3];
-    obj->raceTime[4] = src[4];
-    obj->raceTime[5] = 0;
+    obj->playerName[0] = src[0];
+    obj->playerName[1] = src[1];
+    obj->playerName[2] = src[2];
+    obj->playerName[3] = src[3];
+    obj->playerName[4] = src[4];
+    obj->playerName[5] = 0;
 }
 
 void KartItem_SetGoalReached(KartDriver *obj, unsigned char value)
@@ -772,8 +772,8 @@ void KartItem_SetParticipantIndex(KartDriver *obj, int value)
  * Kart rank-slot registration, 0x8003F418..0x8003F518.
  */
 
-int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, void *time,
-                            unsigned char b18, unsigned char b19, int a1c, unsigned char b28,
+int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, void *name,
+                            unsigned char b18, unsigned char b19, int icon, unsigned char b28,
                             float f20, float f24, int index);
 
 
@@ -781,8 +781,8 @@ int KartItem_GetOrAssignId(KartDriver *kart) {
     if (kart->rankFixed == 1) {
         return kart->rank;
     }
-    kart->rank = RankSlot_AppendOrUpdate(kart->localPlayer, kart->slot, kart->chara, kart->raceTime, 0, 0,
-                                             kart->a358, 1, 0.0f, 0.0f, kart->rank);
+    kart->rank = RankSlot_AppendOrUpdate(kart->localPlayer, kart->slot, kart->chara, kart->playerName, 0, 0,
+                                             kart->rankIcon, 1, 0.0f, 0.0f, kart->rank);
     kart->rankFixed = 1;
     return kart->rank;
 }
@@ -791,8 +791,8 @@ int KartMovement_CalcFinishPosition(KartDriver *kart, unsigned char finished) {
     if (kart->rankFixed == 1) {
         return kart->rank;
     }
-    kart->rank = RankSlot_AppendOrUpdate(kart->localPlayer, kart->slot, kart->chara, kart->raceTime, 0, 0,
-                                             kart->a358, finished, 0.0f, 0.0f, -1);
+    kart->rank = RankSlot_AppendOrUpdate(kart->localPlayer, kart->slot, kart->chara, kart->playerName, 0, 0,
+                                             kart->rankIcon, finished, 0.0f, 0.0f, -1);
     kart->rankFixed = 1;
     return kart->rank;
 }
@@ -883,7 +883,7 @@ static inline void CancelCurrentItem(KartDriver *kart) {
         kart->effectPhase = 0;
         kart->currentISESlot = -1;
         kart->currentItemId = -1;
-        kart->flag205 = 0;
+        kart->throwBack = 0;
         if (kart->effectState != 0) {
             ItemEffectState_Init(kart->effectState, -1);
         }
@@ -1291,15 +1291,15 @@ if (kart->currentItemId == 8) {
 ISESlot_StopEffect(kart->seSlots[kart->currentISESlot], 1, 1);
 }
 if (data->category == 9) {
-kart->a178 = 0x2C;
+kart->equipTimer = 0x2C;
 }
 if (data->category == 5) {
 kart->chargeIconPending = 1;
 }
 if (throwBack == 1) {
-kart->flag205 = 1;
+kart->throwBack = 1;
 } else {
-kart->flag205 = 0;
+kart->throwBack = 0;
 }
 if (kart->currentItemId == 0x54) {
 kart->noItems = 1;
@@ -1355,7 +1355,7 @@ kart->iseActive = 0;
 kart->effectPhase = 0;
 kart->currentISESlot = -1;
 kart->currentItemId = -1;
-kart->flag205 = 0;
+kart->throwBack = 0;
 if (kart->effectState != 0) {
 ItemEffectState_Init(kart->effectState, -1);
 }
@@ -1463,7 +1463,7 @@ int item;
 if (kart->currentISESlot == -1) {
 return -1;
 }
-if (kart->a178 > 0) {
+if (kart->equipTimer > 0) {
 return -1;
 }
 item = kart->currentItemId;
@@ -1505,7 +1505,7 @@ kart->iseActive = 0;
 kart->effectPhase = 0;
 kart->currentISESlot = -1;
 kart->currentItemId = -1;
-kart->flag205 = 0;
+kart->throwBack = 0;
 if (kart->effectState != 0) {
 ItemEffectState_Init(kart->effectState, -1);
 }
@@ -1543,7 +1543,7 @@ kart->iseActive = 0;
 kart->effectPhase = 0;
 kart->currentISESlot = -1;
 kart->currentItemId = -1;
-kart->flag205 = 0;
+kart->throwBack = 0;
 if (kart->effectState != 0) {
 ItemEffectState_Init(kart->effectState, -1);
 }
@@ -2421,7 +2421,7 @@ if (obj->returnBlend >= 1.0f) { obj->currentState = 0; obj->animLoop = 1; }
 } else {
 if (-0.26f < obj->turnBlend && obj->turnBlend < 0.26f && -0.26f < steering && steering < 0.26f) {
 obj->turnBank = 5;
-if ((obj->animFrame += obj->scale37C) > 60.0f) obj->animFrame = 0.0f;
+if ((obj->animFrame += obj->animStep) > 60.0f) obj->animFrame = 0.0f;
 ScopedTimer timer(24);
 Object_DriveAnimAndSkin(obj->animation, obj->animFrame, 0.0f, obj->parts[5 + obj->hitDir]);
 if (obj->turnTransition < 1.0f) {
@@ -2439,7 +2439,7 @@ ScopedTimer copyTimer(24);
 }
 else if (0.9f < obj->turnBlend) {
 obj->turnBank = 10;
-if ((obj->animFrame += obj->scale37C) > 60.0f) obj->animFrame = 0.0f;
+if ((obj->animFrame += obj->animStep) > 60.0f) obj->animFrame = 0.0f;
 ScopedTimer timer(24);
 Object_DriveAnimAndSkin(obj->animation, obj->animFrame, 0.0f, obj->parts[10 + obj->hitDir]);
 if (obj->turnTransition < 1.0f) {
@@ -2457,7 +2457,7 @@ ScopedTimer copyTimer(24);
 }
 else if (obj->turnBlend < (-0.9f)) {
 obj->turnBank = 15;
-if ((obj->animFrame += obj->scale37C) > 60.0f) obj->animFrame = 0.0f;
+if ((obj->animFrame += obj->animStep) > 60.0f) obj->animFrame = 0.0f;
 ScopedTimer timer(24);
 Object_DriveAnimAndSkin(obj->animation, obj->animFrame, 0.0f, obj->parts[15 + obj->hitDir]);
 if (obj->turnTransition < 1.0f) {
@@ -2551,7 +2551,7 @@ HomingMarker_Start(obj->driver_29C);
 }
 }
 }
-if (obj->flag205 == 1) RenderObj_CleanupItem((KartDriver *)obj, (void *)6);
+if (obj->throwBack == 1) RenderObj_CleanupItem((KartDriver *)obj, (void *)6);
 else if (obj->currentItemId == 0x2C) ItemHandler_Star((KartDriver *)obj, (void *)arg);
 else if (obj->currentState == 0x2D && obj->currentItemId == 0xB) ItemHandler_Shell((KartDriver *)obj);
 else if (obj->currentState == 0x2E && obj->currentItemId == 0xD) RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
@@ -2810,7 +2810,7 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,float
     self->animation=new clNormal3D((const char *)character->anim,0);
     self->other=new clNormal3D((const char *)character->other,0);
     self->driver_29C=new Accessory(self);
-    self->a22C=a8; self->rank=slot; self->raceSlot=slot; self->a24C=0;
+    self->a22C=a8; self->rank=slot; self->raceSlot=slot; self->lapSegment=0;
     if (!self->model || !self->driver || !self->animation || !self->other) return 0;
     if (mode==2 || mode==3) { self->lodMid=0; self->lodFar=0; }
     else { self->lodMid=new clNormal3D((const char *)model->mid,0); self->lodFar=new clNormal3D((const char *)model->low,0); }
@@ -2914,7 +2914,7 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,float
     } else self->shadow=0;
     self->accessory=new clNormal3D((const char *)lbl_802EAD0C,0);
     if (self->accessory) {
-        self->showAccessory=0; self->a178=0;
+        self->showAccessory=0; self->equipTimer=0;
         self->bazookaItemJoint=ResolveJointByName(self->accessory,lbl_802EAD20);
         self->bazookaBananaJoint=ResolveJointByName(self->accessory,lbl_802EAD44);
         self->bazookaPoisonBananaJoint=ResolveJointByName(self->accessory,lbl_802EAD60);
@@ -3065,7 +3065,7 @@ void KartDriver::Init()
     smoothSteering = 0.0f;
     turnBlend = 0.0f;
     dt = 0.0f;
-    scale37C = 1.0f;
+    animStep = 1.0f;
     blendStep = 0.0f;
     stateBlend = 0.0f;
     speed = 0.0f;
@@ -3088,7 +3088,7 @@ void KartDriver::Init()
     goalReached = 0;
     currentISESlot = -1;
     currentItemId = -1;
-    flag205 = 0;
+    throwBack = 0;
     itemKind = -1;
     finished = 0;
     participantIndex = -1;
@@ -3111,8 +3111,8 @@ void KartDriver::Init()
     accessory = 0;
     effectState = 0;
     itemStats = 0;
-    raceTime[0] = 0;
-    a358 = -1;
+    playerName[0] = 0;
+    rankIcon = -1;
     fAllDisp = 0;
     mslDisp = 0;
     itemSelect = 0;
