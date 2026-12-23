@@ -233,6 +233,7 @@ ItemAliasSprite_SetItem	SetItem__15ItemAliasSpriteFi
 ResCtrl_IsOnScreen	IsOnScreen__7ResCtrlFv
 clAreaData_Append	Append__10clAreaDataFP10clAreaData
 JumpGauge_Update	Update__9JumpGaugeFP11clCarObject
+LandingGrid_Update	Update__11LandingGridFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)

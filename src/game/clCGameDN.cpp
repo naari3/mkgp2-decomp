@@ -575,64 +575,64 @@ static inline void TickSlot(GridSlot *s, float rise) {
     }
 }
 
-extern "C" void LandingGrid_Update(LandingGrid *g) {
+void LandingGrid::Update() {
     if (IsCardValid()) {
         float rise = 0.3f;
         for (int i = 0; i < 15; i++) {
             for (int j = 0; j < 5; j++) {
-                TickSlot(&g->cells[i].slots[j], rise);
+                TickSlot(&this->cells[i].slots[j], rise);
             }
-            if (g->cells[i].visible > 0) {
-                g->cells[i].y -= 0.5f * Cosf_LUT_Wrap(2.25f * g->cells[i].frame);
-                g->cells[i].rot += 10.0f;
-                g->cells[i].alpha = 1.0f - g->cells[i].frame / 40.0f;
-                if ((g->cells[i].frame & 3) == 0) {
+            if (this->cells[i].visible > 0) {
+                this->cells[i].y -= 0.5f * Cosf_LUT_Wrap(2.25f * this->cells[i].frame);
+                this->cells[i].rot += 10.0f;
+                this->cells[i].alpha = 1.0f - this->cells[i].frame / 40.0f;
+                if ((this->cells[i].frame & 3) == 0) {
                     for (int j = 0; j < 5; j++) {
-                        if (g->cells[i].slots[j].age < 0) {
-                            g->cells[i].slots[j].age = 0;
-                            g->cells[i].slots[j].x = 10.0f * LUT_Sin12Bit(360.0f * g_randTable64[g->sparkle]) + g->cells[i].x;
-                            g->cells[i].slots[j].y = 5.0f * LUT_Sin12Bit(360.0f * g_randTable64[g->sparkle]) + g->cells[i].y;
-                            if (++g->sparkle >= 64) {
-                                g->sparkle = 0;
+                        if (this->cells[i].slots[j].age < 0) {
+                            this->cells[i].slots[j].age = 0;
+                            this->cells[i].slots[j].x = 10.0f * LUT_Sin12Bit(360.0f * g_randTable64[this->sparkle]) + this->cells[i].x;
+                            this->cells[i].slots[j].y = 5.0f * LUT_Sin12Bit(360.0f * g_randTable64[this->sparkle]) + this->cells[i].y;
+                            if (++this->sparkle >= 64) {
+                                this->sparkle = 0;
                             }
                             break;
                         }
                     }
                 }
-                if (g->cells[i].frame >= 50) {
-                    g->cells2[i].visible = 1;
-                    g->cells[i].visible = 0;
+                if (this->cells[i].frame >= 50) {
+                    this->cells2[i].visible = 1;
+                    this->cells[i].visible = 0;
                 }
-                if (g->cells[i].frame < 300) {
-                    g->cells[i].frame++;
+                if (this->cells[i].frame < 300) {
+                    this->cells[i].frame++;
                 }
             }
-            if (g->cells2[i].visible > 0) {
-                if (g->cells2[i].frame < 40) {
-                    g->cells2[i].alpha = g->cells2[i].frame / 40.0f;
+            if (this->cells2[i].visible > 0) {
+                if (this->cells2[i].frame < 40) {
+                    this->cells2[i].alpha = this->cells2[i].frame / 40.0f;
                 }
-                g->cells2[i].rot = g->spin;
-                if (g->cells2[i].frame < 300) {
-                    g->cells2[i].frame++;
+                this->cells2[i].rot = this->spin;
+                if (this->cells2[i].frame < 300) {
+                    this->cells2[i].frame++;
                 }
             }
         }
-        g->spin += 1.0f;
-        if (g->spin > 360.0f) {
-            g->spin -= 360.0f;
+        this->spin += 1.0f;
+        if (this->spin > 360.0f) {
+            this->spin -= 360.0f;
         }
-        if (g->pending > 0 && g->delay <= 0) {
-            g->cells[g->next].visible = 1;
-            g->next++;
-            g->pending--;
-            g->delay = 10;
+        if (this->pending > 0 && this->delay <= 0) {
+            this->cells[this->next].visible = 1;
+            this->next++;
+            this->pending--;
+            this->delay = 10;
             if (SoundMgr_IsActive(0xAB) == 1) {
                 SoundMgr_Stop(0xAB);
             }
             SoundMgr_PlaySE(0xAB);
         }
-        if (g->delay > 0) {
-            g->delay--;
+        if (this->delay > 0) {
+            this->delay--;
         }
     }
 }
@@ -826,7 +826,7 @@ int clCGameDN::Update() {
             g_raceEnded = 1;
         }
     }
-    LandingGrid_Update(grid);
+    grid->Update();
     HudManager_SetSpeed(hud, g_raceTimeRemaining);
     HudManager_SetSpeedPercent(hud, 100.0f * CarObject_CalcSpeedRatio(car));
     HudManager_SetKartSpeed(hud, KartItem_GetCurrentSpeedWithBonus(car));
