@@ -78,7 +78,13 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   function by 12 bytes. Tick's Vec3c sits at sp+0x14 above the sqrtf
   slot and the two terrain ints (sp+0x8..0x10): a block-scoped Vec3c gets
   the right range but the lowest slot, a function-scope one the right slot
-  but a range to the end, and block-local ints go to registers),
+  but a range to the end, and block-local ints go to registers. MainUpdate
+  gets the right range and slots with the quaternion as a local of an
+  inline that also makes the KartMovement_SetRotation call and the three
+  vectors in the `if` block, but its table lists the vectors in reverse
+  (target: axis 0x1c, colY 0x28, up 0x34, so axis is built last yet has
+  the lowest slot); nesting the declarations swaps the slots instead.
+  Doing it also means generating CmuQuat's destructor as Quat_Dtor),
   clMnPopup (data order), DbgMenu, Sci2Card, CardCreate_Page and RivalRun
   (pool order fixed by their literals).
 
