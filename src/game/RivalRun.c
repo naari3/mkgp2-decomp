@@ -11,8 +11,22 @@ C_REGION_BEGIN
 #include "game/types/KartDriver.h"
 
 /* rival driver block (built by RivalRun_RivalInit) */
+/* A rival's tuning, one per course (RIRival::RIRival copies the two
+ * timers; the rival AI reads the rest). */
+typedef struct RIRivalInfo {
+    int holdFrames;     /* 0x00 */
+    float driftBoost;   /* 0x04: > 0 makes the rival a fast one */
+    float accelFar;     /* 0x08 */
+    float accelMid;     /* 0x0C */
+    float accelNear;    /* 0x10 */
+    int itemCooldown;   /* 0x14 */
+    int aimFrames;      /* 0x18 */
+    int nearWeight[3];  /* 0x1C */
+    int farWeight[3];   /* 0x28 */
+} RIRivalInfo;
+/* The rival (RIRival in the C++ part) as the C AI code sees it. */
 typedef struct RRRivalAI {
-    void *info;                /* 0x00 */
+    RIRivalInfo *info;         /* 0x00 */
     void *car;                 /* 0x04 */
     RRVec3 pos;                /* 0x08 */
     void *path;                /* 0x14 */
@@ -55,16 +69,6 @@ C_REGION_BEGIN
 
 #include "game/types/HSD_LObj.h"
 
-/* per-rival AI block (self->rival) */
-typedef struct RRRival {
-    unsigned char pad0[4];
-    void *car;            /* 0x04 */
-    unsigned char pad8[0xC];
-    void *path;           /* 0x14 */
-    int pathSlot;         /* 0x18 */
-    unsigned char pad1C[4];
-    void *buffer;         /* 0x20 */
-} RRRival;
 
 #include "game/singleton.h"
 /* --- owned .rodata 0x803580F8..0x8035C23E (tools/own_data.py) --- */
@@ -684,7 +688,7 @@ void clCGameRB::Draw() {
             Object_RenderJObjIfWithinRange(lakitu);
             CourseEnvironment_RenderObjects_Timed(environment);
             CourseEnvironment_RenderSubsystemPass2_Timed(environment);
-            KartItem_RenderPipelinedWithEffects(((RRRival *)rival)->car, 0);
+            KartItem_RenderPipelinedWithEffects(((RRRivalAI *)rival)->car, 0);
             ItemObjectManager_Render();
             clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
             HudManager_DrawMasked(hud, g_hudPartMask6);
@@ -825,7 +829,7 @@ int clCGameRB::Update()
     VfxSlotMgr_Update(*(RRVec3 *)g_rivalRunCamEye, *(RRVec3 *)g_rivalRunCamInterest);
     if (IsRaceStarted() && finished == 0 && *(float *)&g_raceTimeRemaining >= 0.0f) {
         mine = ((KartDriver *)CarObject_GetRenderObj(car))->lap;
-        rival = ((KartDriver *)CarObject_GetRenderObj(((RRRival *)this->rival)->car))->lap;
+        rival = ((KartDriver *)CarObject_GetRenderObj(((RRRivalAI *)this->rival)->car))->lap;
         if (mine <= 0) {
             finished = 1;
             won = 1;
@@ -1222,23 +1226,12 @@ extern unsigned int g_randTable64[];
 void RivalRun_RivalTactics(RRRivalAI *self);
 
 /* --- asm function bodies (.text order = fn address order) --- */
-typedef struct RRRivalInfo {
-    unsigned char pad0[4];
-    float driftBoost;   /* 0x04 */
-    float accelFar;     /* 0x08 */
-    float accelMid;     /* 0x0C */
-    float accelNear;    /* 0x10 */
-    int itemCooldown;   /* 0x14 */
-    int aimFrames;      /* 0x18 */
-    int nearWeight[3];  /* 0x1C */
-    int farWeight[3];   /* 0x28 */
-} RRRivalInfo;
 
 static inline int RR_Lap(void *r) {
     return ((KartDriver *)r)->lapSegment;
 }
 
-#define RR_INFO(self) ((RRRivalInfo *)(self)->info)
+#define RR_INFO(self) ((RIRivalInfo *)(self)->info)
 
 static inline void RivalRun_CopyVec(RRVec3 *dst, RRVec3 *src) {
     dst->x = src->x;
@@ -1283,7 +1276,7 @@ void RivalRun_RivalTactics(RRRivalAI *self) {
         return;
     }
     if (self->fast) {
-        if (CarObject_ApplyDriftBoost(self->car, 4, ((RRRivalInfo *)self->info)->driftBoost)) {
+        if (CarObject_ApplyDriftBoost(self->car, 4, ((RIRivalInfo *)self->info)->driftBoost)) {
             self->fast = 0;
         }
     }
@@ -1394,7 +1387,7 @@ void RivalRun_RivalTactics(RRRivalAI *self) {
                 *(int *)(slot + 0x90) = 0;
             }
             if (KartMovement_EquipItem(CarObject_GetRenderObj(self->car), self->item)) {
-                self->aimFrames = ((RRRivalInfo *)self->info)->aimFrames;
+                self->aimFrames = ((RIRivalInfo *)self->info)->aimFrames;
             } else {
                 self->item = 0;
             }
@@ -1403,7 +1396,7 @@ void RivalRun_RivalTactics(RRRivalAI *self) {
         KartItem_CancelIfNotForced(CarObject_GetRenderObj(self->car));
         KartItem_CancelAndQueueDefault(CarObject_GetRenderObj(self->car));
         self->item = 0;
-        self->itemCooldown = ((RRRivalInfo *)self->info)->itemCooldown + (int)(60.0f * RivalRun_RandF());
+        self->itemCooldown = ((RIRivalInfo *)self->info)->itemCooldown + (int)(60.0f * RivalRun_RandF());
     } else if (self->aimFrames > 0) {
         self->aimFrames--;
         fwd.x = mtx[2];
@@ -1421,7 +1414,7 @@ void RivalRun_RivalTactics(RRRivalAI *self) {
         }
     } else if (RenderObj_UseItem(CarObject_GetRenderObj(self->car), 0, 0)) {
         self->item = 0;
-        self->itemCooldown = ((RRRivalInfo *)self->info)->itemCooldown + (int)(60.0f * RivalRun_RandF());
+        self->itemCooldown = ((RIRivalInfo *)self->info)->itemCooldown + (int)(60.0f * RivalRun_RandF());
     }
 }
 
@@ -1581,14 +1574,14 @@ static inline void RRCameraRelease(clShadow *camera)
         delete camera;
 }
 
-static inline void RRDestroyRival(RRRival *rival)
+static inline void RRDestroyRival(RRRivalAI *rival)
 {
     if (rival) {
         if (rival->path && rival->pathSlot >= 0)
             Path_ResetCursorForKart(rival->path, rival->pathSlot);
         delete (RRCarVirtual *)rival->car;
-        if (rival->buffer)
-            MemoryManager_TimedFree(rival->buffer);
+        if (rival->follower)
+            MemoryManager_TimedFree(rival->follower);
         MemoryManager_TimedFree(rival);
     }
 }
@@ -1608,7 +1601,7 @@ clCGameRB::~clCGameRB()
         delete goalCamera;
         SetPlayerCarObject(0);
         delete (RRCarVirtual *)car;
-        RRDestroyRival((RRRival *)rival);
+        RRDestroyRival((RRRivalAI *)rival);
         g_raceCamera = 0;
         RRCameraRelease(shadow);
         if (lights)
@@ -1684,12 +1677,6 @@ struct RIPlayerCar : CarObject {
 
 #include "game/types/PathManager.h"
 #include "game/types/clObjCollChecker.h"
-struct RIRivalInfo {
-    int holdFrames;    /* 0x00 */
-    float speed;       /* 0x04 */
-    char pad8[0xC];
-    int itemCooldown;  /* 0x14 */
-};
 /* PathFollowerInit constructs the 0x2C-byte state used by the update loop. */
 struct RIFollower {
     RRPathFollower state;
@@ -1863,7 +1850,7 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
          * after the hold store, as before. */
         float zero, speed;
         int hold = *(const volatile int *)&info->holdFrames;
-        speed = courseInfo->speed;
+        speed = courseInfo->driftBoost;
         *(volatile int *)&holdFrames = hold;
         zero = *(const volatile float *)&lbl_806D738C;
         itemCooldown = info->itemCooldown;
