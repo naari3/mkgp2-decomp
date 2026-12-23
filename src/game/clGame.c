@@ -3958,12 +3958,12 @@ clGame::clGame() {
     g_raceKartSlots[7].unused08 = 1;
     g_raceKartSlots[7].unused0C = 0;
     g_raceKartSlots[7].kartVariant = 0;
-    g_raceKartSlots[7].items[0] = 0x2B;
-    g_raceKartSlots[7].items[1] = 0x2D;
-    g_raceKartSlots[7].items[2] = 0x32;
-    g_roundItemChoices[0] = 0x2B;
-    g_roundItemChoices[1] = 0x2D;
-    g_roundItemChoices[2] = 0x32;
+    g_raceKartSlots[7].items[0] = ITEM_TERESA;
+    g_raceKartSlots[7].items[1] = ITEM_HARISENBON;
+    g_raceKartSlots[7].items[2] = ITEM_BANANA;
+    g_roundItemChoices[0] = ITEM_TERESA;
+    g_roundItemChoices[1] = ITEM_HARISENBON;
+    g_roundItemChoices[2] = ITEM_BANANA;
     g_lakituStartAnimDone = 0;
     g_autoAccelerate = 0;
     g_itemChoiceMode = 1;
@@ -4177,9 +4177,9 @@ static inline void SetDefaultCourseParams(void)
         g_raceKartSlots[i].driverId = -1;
         g_raceKartSlots[i].charId = -1;
         g_raceKartSlots[i].unused08 = 1;
-        g_raceKartSlots[i].items[0] = 0x24;
-        g_raceKartSlots[i].items[1] = 0x25;
-        g_raceKartSlots[i].items[2] = 0x26;
+        g_raceKartSlots[i].items[0] = ITEM_STAR;
+        g_raceKartSlots[i].items[1] = ITEM_SPECIAL_COIN_L;
+        g_raceKartSlots[i].items[2] = ITEM_SPECIAL_COIN_M;
         g_raceKartSlots[i].kartVariant = 0;
 #ifdef __MWERKS__
         g_raceSlotCounters[i] = 0;
@@ -4246,9 +4246,9 @@ int SetCourseParams(int cup, int longRound, int variant, int reverse)
         g_raceKartSlots[i].driverId = -1;
         g_raceKartSlots[i].charId = -1;
         g_raceKartSlots[i].unused08 = 1;
-        g_raceKartSlots[i].items[0] = 0x24;
-        g_raceKartSlots[i].items[1] = 0x25;
-        g_raceKartSlots[i].items[2] = 0x26;
+        g_raceKartSlots[i].items[0] = ITEM_STAR;
+        g_raceKartSlots[i].items[1] = ITEM_SPECIAL_COIN_L;
+        g_raceKartSlots[i].items[2] = ITEM_SPECIAL_COIN_M;
         g_raceKartSlots[i].kartVariant = 0;
 #ifdef __MWERKS__
         g_raceSlotCounters[i] = 0;
@@ -5428,20 +5428,58 @@ char *g_debugDaytimeLabels[4] = {
 /* Left behind by code the original link dropped. */
 char clGame_data_8040E1D4[24] = "ERROR! No stage number.";
 char clGame_data_8040E1EC[24] = "ERROR! No stage type.";
-int clGame_data_8040E204[147] = {
-    0x2B, 0x2D, 0x39, 0x2B, 0x5D, 0x39, 0x2D, 0x5C, 0x73, 0x5D, 0x5B, 0x71,
-    0x73, 0x71, 0x3C, 0x73, 0x71, 0x3C, 0x73, 0x71, 0x3C, 0x73, 0x71, 0x3C,
-    0x73, 0x71, 0x3C, 0x39, 0x5B, 0x4E, 0x3D, 0x4E, 0x3E, 0x8, 0x22, 0x2B,
-    0x3E, 0x22, 0x1B, 0x3E, 0x22, 0x1B, 0x3E, 0x22, 0x1B, 0x3E, 0x22, 0x1B,
-    0x3E, 0x22, 0x1B, 0x3D, 0x2D, 0x5C, 0x2B, 0x32, 0x69, 0x46, 0x50, 0x40,
-    0x69, 0x40, 0x6C, 0x69, 0x40, 0x6C, 0x69, 0x40, 0x6C, 0x69, 0x40, 0x6C,
-    0x69, 0x40, 0x6C, 0x39, 0x5B, 0x4A, 0x31, 0x2E, 0x32, 0x1A, 0x46, 0x50,
-    0x31, 0x1A, 0x19, 0x31, 0x1A, 0x19, 0x31, 0x1A, 0x19, 0x31, 0x1A, 0x19,
-    0x31, 0x1A, 0x19, 0x2B, 0x39, 0x32, 0x72, 0x4E, 0x46, 0x72, 0x54, 0x8,
-    0x72, 0x54, 0x1C, 0x72, 0x54, 0x1C, 0x72, 0x54, 0x1C, 0x72, 0x54, 0x1C,
-    0x72, 0x54, 0x1C, 0x3D, 0x2D, 0x5C, 0x17, 0x17, 0x17, 0x8, 0x8, 0x8,
-    0x3D, 0x3E, 0x3F, 0x3D, 0x3E, 0x3F, 0x3D, 0x3E, 0x3F, 0x3D, 0x3E, 0x3F,
-    0x3D, 0x3E, 0x3F,
+/* Item triples (the three items of a kart slot or a round, as in
+ * RaceKartSlot::items and g_roundItemChoices). */
+int clGame_data_8040E204[49][3] = {
+    { ITEM_TERESA, ITEM_HARISENBON, ITEM_TARAI },
+    { ITEM_TERESA, ITEM_KAKUKAKU_TIYA, ITEM_TARAI },
+    { ITEM_HARISENBON, ITEM_DEKATIBI_TIYA, ITEM_AMA_GUMO },
+    { ITEM_KAKUKAKU_TIYA, ITEM_ONBORO_HANDLE, ITEM_RAI_UN },
+    { ITEM_AMA_GUMO, ITEM_RAI_UN, ITEM_ONCHI_SPEAKER },
+    { ITEM_AMA_GUMO, ITEM_RAI_UN, ITEM_ONCHI_SPEAKER },
+    { ITEM_AMA_GUMO, ITEM_RAI_UN, ITEM_ONCHI_SPEAKER },
+    { ITEM_AMA_GUMO, ITEM_RAI_UN, ITEM_ONCHI_SPEAKER },
+    { ITEM_AMA_GUMO, ITEM_RAI_UN, ITEM_ONCHI_SPEAKER },
+    { ITEM_TARAI, ITEM_ONBORO_HANDLE, ITEM_TATUMAKI },
+    { ITEM_MIDORI_KOURA, ITEM_TATUMAKI, ITEM_BLACK_KOURA },
+    { ITEM_DENGEKI_STICK, ITEM_SHIELD, ITEM_TERESA },
+    { ITEM_BLACK_KOURA, ITEM_SHIELD, ITEM_NURUNURU_KINOKO },
+    { ITEM_BLACK_KOURA, ITEM_SHIELD, ITEM_NURUNURU_KINOKO },
+    { ITEM_BLACK_KOURA, ITEM_SHIELD, ITEM_NURUNURU_KINOKO },
+    { ITEM_BLACK_KOURA, ITEM_SHIELD, ITEM_NURUNURU_KINOKO },
+    { ITEM_BLACK_KOURA, ITEM_SHIELD, ITEM_NURUNURU_KINOKO },
+    { ITEM_MIDORI_KOURA, ITEM_HARISENBON, ITEM_DEKATIBI_TIYA },
+    { ITEM_TERESA, ITEM_BANANA, ITEM_KANNSYAKU_DAMA },
+    { ITEM_GABYOU, ITEM_PIE, ITEM_ENRAKU },
+    { ITEM_KANNSYAKU_DAMA, ITEM_ENRAKU, ITEM_BANANA_HOU_2 },
+    { ITEM_KANNSYAKU_DAMA, ITEM_ENRAKU, ITEM_BANANA_HOU_2 },
+    { ITEM_KANNSYAKU_DAMA, ITEM_ENRAKU, ITEM_BANANA_HOU_2 },
+    { ITEM_KANNSYAKU_DAMA, ITEM_ENRAKU, ITEM_BANANA_HOU_2 },
+    { ITEM_KANNSYAKU_DAMA, ITEM_ENRAKU, ITEM_BANANA_HOU_2 },
+    { ITEM_TARAI, ITEM_ONBORO_HANDLE, ITEM_NEBANEBA_OIL },
+    { ITEM_MEMAI_KIN, ITEM_JIGEN_BAKUDAN_SMALL, ITEM_BANANA },
+    { ITEM_KYUUSYUU_KINOKO, ITEM_GABYOU, ITEM_PIE },
+    { ITEM_MEMAI_KIN, ITEM_KYUUSYUU_KINOKO, ITEM_KYODAIKA_KINOKO },
+    { ITEM_MEMAI_KIN, ITEM_KYUUSYUU_KINOKO, ITEM_KYODAIKA_KINOKO },
+    { ITEM_MEMAI_KIN, ITEM_KYUUSYUU_KINOKO, ITEM_KYODAIKA_KINOKO },
+    { ITEM_MEMAI_KIN, ITEM_KYUUSYUU_KINOKO, ITEM_KYODAIKA_KINOKO },
+    { ITEM_MEMAI_KIN, ITEM_KYUUSYUU_KINOKO, ITEM_KYODAIKA_KINOKO },
+    { ITEM_TERESA, ITEM_TARAI, ITEM_BANANA },
+    { ITEM_YUKI_GUMO, ITEM_TATUMAKI, ITEM_GABYOU },
+    { ITEM_YUKI_GUMO, ITEM_MAGIC_HAND, ITEM_DENGEKI_STICK },
+    { ITEM_YUKI_GUMO, ITEM_MAGIC_HAND, ITEM_TOUMEI_KINOKO },
+    { ITEM_YUKI_GUMO, ITEM_MAGIC_HAND, ITEM_TOUMEI_KINOKO },
+    { ITEM_YUKI_GUMO, ITEM_MAGIC_HAND, ITEM_TOUMEI_KINOKO },
+    { ITEM_YUKI_GUMO, ITEM_MAGIC_HAND, ITEM_TOUMEI_KINOKO },
+    { ITEM_YUKI_GUMO, ITEM_MAGIC_HAND, ITEM_TOUMEI_KINOKO },
+    { ITEM_MIDORI_KOURA, ITEM_HARISENBON, ITEM_DEKATIBI_TIYA },
+    { ITEM_DASH_KINOKO, ITEM_DASH_KINOKO, ITEM_DASH_KINOKO },
+    { ITEM_DENGEKI_STICK, ITEM_DENGEKI_STICK, ITEM_DENGEKI_STICK },
+    { ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA, ITEM_GOLD_KOURA },
+    { ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA, ITEM_GOLD_KOURA },
+    { ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA, ITEM_GOLD_KOURA },
+    { ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA, ITEM_GOLD_KOURA },
+    { ITEM_MIDORI_KOURA, ITEM_BLACK_KOURA, ITEM_GOLD_KOURA },
 };
 /* Race/course data accessors (0x8009BEF4..0x8009CBFC): display buffers,
  * race result ranking, the per-course data table (g_courseParamTable, indexed
@@ -5537,9 +5575,9 @@ void RaceSlot_ResetAll(void)
         g_raceKartSlots[i].driverId = -1;
         g_raceKartSlots[i].charId = -1;
         g_raceKartSlots[i].unused08 = 1;
-        g_raceKartSlots[i].items[0] = 0x24;
-        g_raceKartSlots[i].items[1] = 0x25;
-        g_raceKartSlots[i].items[2] = 0x26;
+        g_raceKartSlots[i].items[0] = ITEM_STAR;
+        g_raceKartSlots[i].items[1] = ITEM_SPECIAL_COIN_L;
+        g_raceKartSlots[i].items[2] = ITEM_SPECIAL_COIN_M;
         g_raceKartSlots[i].kartVariant = 0;
         g_raceSlotCounters[i] = 0;
     }
