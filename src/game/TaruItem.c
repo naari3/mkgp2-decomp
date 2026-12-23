@@ -454,7 +454,7 @@ extern void DbgScene_CopyMatrix3x4Transpose(void *, float *);
 extern char g_taruJointName[], g_taruShardJointName[];
 void TaruItem_Dispatch_25(ItemObject *item)
 {
-    TaruState *state = (TaruState *)((char *)item + 0xec);
+    TaruState *state = (TaruState *)item->work;
     float matrix[16];
     Vec translation;
     switch (item->state) {
@@ -504,7 +504,7 @@ void TaruItem_Dispatch_25(ItemObject *item)
         Matrix4_PreMultiplyRotY(item->rotation.y, matrix, matrix);
         translation = item->position;
         Mtx44_Translate(matrix, matrix, &translation);
-        DbgScene_CopyMatrix3x4Transpose((char *)item + 0x48, matrix);
+        DbgScene_CopyMatrix3x4Transpose(item->sprite.matrix, matrix);
     }
     if (state->timer) state->timer--;
     if (state->timer2) state->timer2--;
