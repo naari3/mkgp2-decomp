@@ -375,6 +375,25 @@ used to force an order.
   TaruState vs ItemWorkCommon, Tween_GetValue, TEXLoadPalette_Retry).
   SpriteGroup_CreateOrInit's was fixed on 12-23.
 
+## Pool order above 0x801D0000 (lane 1, 12-23)
+
+Landed: clMnPopup, clFlowBtPlease, KartInfoPanel, clTPLLoad, clMnBackTask
+(see docs/notes/function_renames.md). Tried and left as autodata:
+
+- **clMnCardT01** (0x806DA7E0..0x806DA830): the weak ChoicePanel copies it
+  emits add 12.0, 1.0 and 0.8 to its pool, which the target run does not
+  have; ChoicePanel belongs to the fable thread. Its own constants also come
+  out in another order (target: " " 244 450 400 213 270 426 0.5 -1, sconv,
+  193 346 454 60 116 92 140 -2).
+- **NamCamFlow**: as literals, `(int)lbl` folds at compile time and the
+  stack frame changes; named kNamCamNamePos/kNamCamModePos objects and
+  literals in NamCamCountTask.h did not help.
+- **clDNStartDino**: register differences in Hinoko::Spawn.
+- **CardPrintFlow**: its autodata defines named g_nameKeys*Ptr objects.
+- **clEnemyRunInterface**: a dynamic initializer reads lbl_806DA548.
+- **clCardErrCheck**: needs the RTTI string clYTaskManager<clMnTaskInterface>;
+  its __FILE__ is "MnCardSys.cpp".
+
 ## Local structs that copy a shared type (lane 2, 12-23)
 
 `python3 -I tools/partial_views.py --md` lists structs defined inside a .c/.cpp whose
