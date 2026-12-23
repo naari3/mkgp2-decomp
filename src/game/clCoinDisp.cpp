@@ -2,7 +2,7 @@
 #include "game/FadeLogo.h"
 
 extern "C" {
-int Fraction_GetDigit(int value, int digit);
+#include "game/clFloatCntScheduler.h"
 void Tachometer_SetDisplaySpeedRef(float v);
 void Tachometer_SetMaxSpeedRef(float v);
 }

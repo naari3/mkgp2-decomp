@@ -7,7 +7,7 @@
 
 extern "C" {
 extern const int kRaceCountNumResIds[6] = {2846, 2846, 2847, 2848, 2849, 2850};
-int Fraction_GetDigit(int value, int digit);
+#include "game/clFloatCntScheduler.h"
 void Tachometer_SetDisplaySpeedRef(float v);
 void Tachometer_SetMaxSpeedRef(float v);
 }
