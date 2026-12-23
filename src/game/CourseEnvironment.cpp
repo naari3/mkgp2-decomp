@@ -398,7 +398,6 @@ extern int g_courseObjectLap;
 void DistanceSwitchList_Update(SwitchList *);
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
-void Object_RenderJObjEx(void *, HSD_JObj *, int);
 void TaskBucket_DrawGroup(void *, int);
 void *CObj_GetViewMatrix_Cached(void *);
 void PSMTXCopy(void *, void *);
@@ -468,9 +467,9 @@ void CourseEnvironment_RenderObjects(CourseEnvironmentView *self) {
     if (self->joint48) HSD_JObjSetFlags(self->joint48, JOBJ_HIDDEN);
     if (self->models[0]) {
         if (self->joint28 && self->joint2C) {
-            Object_RenderJObjEx(self->models[0], self->joint28, 7);
+            self->models[0]->RenderJObjEx(self->joint28, 7);
             if (self->subsystem) self->subsystem->Render(1);
-            Object_RenderJObjEx(self->models[0], self->joint2C, 7);
+            self->models[0]->RenderJObjEx(self->joint2C, 7);
         } else {
             Object_RenderJObjTree(self->models[0], 7);
             if (self->subsystem) self->subsystem->Render(1);
@@ -479,7 +478,7 @@ void CourseEnvironment_RenderObjects(CourseEnvironmentView *self) {
     if (self->joint48) {
         SceneFog_Disable();
         HSD_JObjClearFlags(self->joint48, JOBJ_HIDDEN);
-        Object_RenderJObjEx(self->models[0], self->joint48, 7);
+        self->models[0]->RenderJObjEx(self->joint48, 7);
         SceneFog_Apply();
     }
     if (self->objects) {

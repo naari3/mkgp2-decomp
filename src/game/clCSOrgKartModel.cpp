@@ -41,7 +41,6 @@ void Object_SetJObjRotationY(clNormal3D *obj, float v);
 void Object_SetJObjRotationZ(clNormal3D *obj, float v);
 void Object_SetJObjScaleXYZ(clNormal3D *obj, float x, float y, float z);
 void Object_SetJObjPositionXYZ(clNormal3D *obj, float x, float y, float z);
-void Object_SetAnimBinding(clNormal3D *n, void *anim, int a);
 void Object_DriveAnimMatrix(clNormal3D *n);
 void clNormal3D_Exec(clNormal3D *n);
 void clNormal3D_SetAnimLoop(clNormal3D *n, float t, void *anim, float a, float b, float c);
@@ -206,7 +205,7 @@ clCSOrgKartModel::~clCSOrgKartModel() {
 
 void clCSOrgKartModel::Update() {
     if (kartMtx != 0) {
-        Object_SetAnimBinding(kart, kartMtx, 0);
+        kart->SetAnimBinding(kartMtx, 0);
     }
     if (driver != 0) {
         clNormal3D *a;

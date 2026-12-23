@@ -42,7 +42,6 @@ extern void ItemObjectManager_Render(void);
 extern void Object_DriveAnimMatrix(void *);
 extern void Object_RenderJObjIfWithinRange(void *);
 extern void Object_RenderJObjTree(void *, int);
-extern void Object_SetAnimBinding(void *, void *, int);
 extern void Object_SetColorAlphaOnly(void *, float, int);
 extern void PSMTXConcat(float (*)[4], float (*)[4], float (*)[4]);
 extern void PSMTXRotRad(float (*)[4], char, float);
@@ -166,8 +165,7 @@ extern void Object_SetJObjPositionXYZ(void *, float, float, float);
 extern float g_koopaFireballAngleOther;
 extern float g_koopaFireballAngleKoopa;
 extern void PSMTXIdentity(float (*)[4]);
-extern void *Object_GetFirstChildJObj(void *, int);
-extern void Object_RenderJObjEx(void *, void *, int);
+extern HSD_JObj *Object_GetFirstChildJObj(void *, HSD_JObj *);
 extern void Object_SetJObjPositionVec(void *, void *);
 extern void Object_SetJObjRotationY(void *, float);
 extern void Object_SetJObjScaleXYZ(void *, float, float, float);
@@ -333,7 +331,7 @@ inline void CoinShell::Draw() {
     if (this->alpha <= 0.0f) {
         return;
     }
-    Object_SetAnimBinding(this->model, this->mtx, 0);
+    this->model->SetAnimBinding(this->mtx, 0);
     Object_DriveAnimMatrix(this->model);
     Object_SetColorAlphaOnly(this->model, this->alpha, 0);
     Object_RenderJObjTree(this->model, 7);

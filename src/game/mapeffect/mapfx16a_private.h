@@ -33,7 +33,6 @@ extern int g_longRoundFlag;
 void *AllocArray(unsigned long);
 DObj16A *HSD_JObjGetDObj(HSD_JObj *);
 TObj16A *HSD_MObjGetTObj(void *);
-void Object_RenderJObjEx(clNormal3D *, HSD_JObj *, int);
 void *GetKartSlotKartVariant(int);
 float *KartDriver_GetKartRootMtx(void *);
 void *GetCourseScene3D();

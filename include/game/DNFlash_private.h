@@ -53,7 +53,6 @@ void __assert(const char *file, int line, const char *cond);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *m);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
-float (*Object_GetJObjLocalMatrix(clNormal3D *m))[4];
 void Object_DtorWithGXSync(clNormal3D *m, int flag);
 void Object_SetColorAlphaOnly(clNormal3D *m, float alpha, int idx);
 void PSMTXScale(Mtx m, float x, float y, float z);

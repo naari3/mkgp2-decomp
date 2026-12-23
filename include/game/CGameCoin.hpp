@@ -130,9 +130,9 @@ struct clCGameDKCoin : clCGameCoinBase {
                 Object_SetJObjPositionVec(model, &((ShotSet *)this)->shots[i].pos);
                 Object_SetJObjRotationY(model, 0.017453289f * ((ShotSet *)this)->shots[i].rot);
                 Object_SetColorAlphaOnly(model, ((ShotSet *)this)->shots[i].alpha, 0);
-                Object_RenderJObjEx(model, Object_GetFirstChildJObj(model, 0), 7);
+                model->RenderJObjEx(Object_GetFirstChildJObj(model, 0), 7);
                 HSD_JObj *n = Object_GetFirstChildJObj(model, 0);
-                Object_RenderJObjEx(model, n == 0 ? 0 : n->next, 7);
+                model->RenderJObjEx(n == 0 ? 0 : n->next, 7);
                 for (int j = 0; j < trailCount; j++) {
                     float f = ((ShotSet *)this)->shots[i].trail[j].age / 10.0f;
                     float sc = 2.0f - f;
@@ -216,9 +216,9 @@ struct clCGameMRCoin : clCGameCoinBase {
                 Object_SetJObjPositionVec(model, &((ShotSet *)this)->shots[i].pos);
                 Object_SetJObjRotationY(model, 0.017453289f * ((ShotSet *)this)->shots[i].rot);
                 Object_SetColorAlphaOnly(model, ((ShotSet *)this)->shots[i].alpha, 0);
-                Object_RenderJObjEx(model, Object_GetFirstChildJObj(model, 0), 7);
+                model->RenderJObjEx(Object_GetFirstChildJObj(model, 0), 7);
                 HSD_JObj *n = Object_GetFirstChildJObj(model, 0);
-                Object_RenderJObjEx(model, n == 0 ? 0 : n->next, 7);
+                model->RenderJObjEx(n == 0 ? 0 : n->next, 7);
                 for (int j = 0; j < trailCount; j++) {
                     float f = ((ShotSet *)this)->shots[i].trail[j].age / 10.0f;
                     float sc = 2.0f - f;
@@ -336,9 +336,9 @@ struct clCGameKPCoin : clCGameCoinBase {
                 Object_SetJObjRotationY(model, 0.017453289f * shots[i].rot);
                 Object_SetJObjScaleXYZ(model, 1.2f, 1.2f, 1.2f);
                 Object_SetColorAlphaOnly(model, shots[i].alpha, 0);
-                Object_RenderJObjEx(model, Object_GetFirstChildJObj(model, 0), 7);
+                model->RenderJObjEx(Object_GetFirstChildJObj(model, 0), 7);
                 node = Object_GetFirstChildJObj(model, 0);
-                Object_RenderJObjEx(model, node == 0 ? 0 : ((HSD_JObj *)node)->next, 7);
+                model->RenderJObjEx(node == 0 ? 0 : ((HSD_JObj *)node)->next, 7);
                 for (j = 0; j < trailCount; j++) {
                     t = shots[i].trail[j].age / 10.0f;
                     scale = 2.0f - t;

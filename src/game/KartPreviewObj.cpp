@@ -14,7 +14,6 @@ extern "C" {
 extern void __assert(const char *file, int line, const char *expr);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 extern void Object_RenderJObjTree(void *obj, int mask);
-extern void Object_SetAnimBinding(void *obj, float (*mtx)[4], int flag);
 extern void Object_DriveAnimMatrix(void *obj);
 
 #include "game/JObjInline.h"
@@ -29,7 +28,7 @@ void KartPreview::Draw() {
     Object_RenderJObjTree(this->body, 7);
     if (this->attach != 0 && (j = this->attachJoint) != 0) {
         HSD_JObjSetupMatrix(j);
-        Object_SetAnimBinding(this->attach, j->mtx, 0);
+        this->attach->SetAnimBinding(j->mtx, 0);
         Object_DriveAnimMatrix(this->attach);
         Object_RenderJObjTree(this->attach, 7);
     }
@@ -58,10 +57,7 @@ void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 void JObj_Hide(void *obj, void *part, int flag);
 void JObj_Show(void *obj, void *part, int flag);
 void ObjectTree_BlendOrCopy_Timed(void *obj, void *a, void *b, float t, void *c);
-void Object_DriveAnimAndSkin(void *obj, float frame, float rate, void *anim);
 void Object_DriveAnimMatrix(void *obj);
-float Object_GetAnimFrame(void *obj);
-void Object_SetAnimBinding(void *obj, float (*mtx)[4], int flag);
 void Object_StartAnim(void *obj, float a, float b, float c);
 float Vec3_Magnitude(float *v);
 void __assert(const char *file, int line, const char *expr);
@@ -114,7 +110,7 @@ int KartPreview::Update(float target) {
     leanFrame = 30.0f * (2.0f - (1.0f + this->lean));
     action = this->animNext;
     if (action == 0x2a || action == 0x2b) {
-        Object_DriveAnimAndSkin(this->hand, this->frame, 0.0f, this->parts[action]);
+        this->hand->DriveAnimAndSkin(this->frame, 0.0f, this->parts[action]);
         ObjectTree_BlendOrCopy_Timed(this->body, Archive_GetRootJObj(this->hand), Archive_GetRootJObj(this->body), 0.0f, 0);
         if (this->animNext == 0x2a) {
             end = ((CharacterData *)GetCharacterDataEntry(this->characterId))->winAnimEnd;
@@ -125,28 +121,28 @@ int KartPreview::Update(float target) {
             this->frame = 0.0f;
         }
     } else if (action == 1) {
-        Object_DriveAnimAndSkin(this->hand, leanFrame, 0.0f, this->parts[this->animBase]);
-        Object_DriveAnimAndSkin(this->effect, -1.0f, 0.0f, this->parts[0]);
+        this->hand->DriveAnimAndSkin(leanFrame, 0.0f, this->parts[this->animBase]);
+        this->effect->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[0]);
         ObjectTree_BlendOrCopy_Timed(this->body, Archive_GetRootJObj(this->effect), Archive_GetRootJObj(this->hand), this->outBlend, Archive_GetRootJObj(this->body));
         if ((this->outBlend += this->outBlendStep) >= 1.0f) {
             this->animNext = 0;
         }
     } else if (action != 0) {
         if (action != -1 && this->frame < this->frameEnd) {
-            Object_DriveAnimAndSkin(this->hand, this->frame, 0.0f, this->parts[action]);
+            this->hand->DriveAnimAndSkin(this->frame, 0.0f, this->parts[action]);
             this->frame += this->speed;
             if (this->inBlend < 1.0f) {
-                Object_DriveAnimAndSkin(this->effect, -1.0f, 0.0f, this->parts[this->animCur]);
+                this->effect->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->animCur]);
                 ObjectTree_BlendOrCopy_Timed(this->body, Archive_GetRootJObj(this->effect), Archive_GetRootJObj(this->hand), this->inBlend, Archive_GetRootJObj(this->body));
                 this->inBlend += this->inBlendStep;
             } else {
                 clNormal3D_Exec(this->parts[this->animNext]);
-                Object_DriveAnimAndSkin(this->effect, this->frame, 0.0f, this->parts[this->animNext]);
+                this->effect->DriveAnimAndSkin(this->frame, 0.0f, this->parts[this->animNext]);
                 ObjectTree_BlendOrCopy_Timed(this->body, Archive_GetRootJObj(this->effect), Archive_GetRootJObj(this->body), 0.0f, 0);
             }
         } else {
-            Object_DriveAnimAndSkin(this->hand, leanFrame, 0.0f, this->parts[this->leanSet + this->animBase]);
-            Object_DriveAnimAndSkin(this->effect, -1.0f, 0.0f, this->parts[this->animNext]);
+            this->hand->DriveAnimAndSkin(leanFrame, 0.0f, this->parts[this->leanSet + this->animBase]);
+            this->effect->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->animNext]);
             ObjectTree_BlendOrCopy_Timed(this->body, Archive_GetRootJObj(this->effect), Archive_GetRootJObj(this->hand), this->outBlend, Archive_GetRootJObj(this->body));
             this->outBlend += this->outBlendStep;
             if (this->outBlend >= 1.0f) {
@@ -158,9 +154,9 @@ int KartPreview::Update(float target) {
         if ((this->frame += 1.0f) > 60.0f) {
             this->frame = 0.0f;
         }
-        Object_DriveAnimAndSkin(this->hand, this->frame, 0.0f, this->parts[this->animBase + 5]);
+        this->hand->DriveAnimAndSkin(this->frame, 0.0f, this->parts[this->animBase + 5]);
         if (this->leanBlend < 1.0f) {
-            Object_DriveAnimAndSkin(this->effect, -1.0f, 0.0f, this->parts[this->animBase]);
+            this->effect->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->animBase]);
             ObjectTree_BlendOrCopy_Timed(this->body, Archive_GetRootJObj(this->effect), Archive_GetRootJObj(this->hand), this->leanBlend, Archive_GetRootJObj(this->body));
             if ((this->leanBlend += 0.1f) >= 1.0f) {
                 this->leanBlend = 1.0f;
@@ -173,9 +169,9 @@ int KartPreview::Update(float target) {
         if ((this->frame += 1.0f) > 60.0f) {
             this->frame = 0.0f;
         }
-        Object_DriveAnimAndSkin(this->hand, this->frame, 0.0f, this->parts[this->animBase + 10]);
+        this->hand->DriveAnimAndSkin(this->frame, 0.0f, this->parts[this->animBase + 10]);
         if (this->leanBlend < 1.0f) {
-            Object_DriveAnimAndSkin(this->effect, -1.0f, 0.0f, this->parts[this->animBase]);
+            this->effect->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->animBase]);
             ObjectTree_BlendOrCopy_Timed(this->body, Archive_GetRootJObj(this->effect), Archive_GetRootJObj(this->hand), this->leanBlend, Archive_GetRootJObj(this->body));
             if ((this->leanBlend += 0.1f) >= 1.0f) {
                 this->leanBlend = 1.0f;
@@ -188,9 +184,9 @@ int KartPreview::Update(float target) {
         if ((this->frame += 1.0f) > 60.0f) {
             this->frame = 0.0f;
         }
-        Object_DriveAnimAndSkin(this->hand, this->frame, 0.0f, this->parts[this->animBase + 15]);
+        this->hand->DriveAnimAndSkin(this->frame, 0.0f, this->parts[this->animBase + 15]);
         if (this->leanBlend < 1.0f) {
-            Object_DriveAnimAndSkin(this->effect, -1.0f, 0.0f, this->parts[this->animBase]);
+            this->effect->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->animBase]);
             ObjectTree_BlendOrCopy_Timed(this->body, Archive_GetRootJObj(this->effect), Archive_GetRootJObj(this->hand), this->leanBlend, Archive_GetRootJObj(this->body));
             if ((this->leanBlend += 0.1f) >= 1.0f) {
                 this->leanBlend = 1.0f;
@@ -199,9 +195,9 @@ int KartPreview::Update(float target) {
             ObjectTree_BlendOrCopy_Timed(this->body, Archive_GetRootJObj(this->hand), Archive_GetRootJObj(this->body), 0.0f, 0);
         }
     } else {
-        Object_DriveAnimAndSkin(this->hand, leanFrame, 0.0f, this->parts[this->animBase]);
+        this->hand->DriveAnimAndSkin(leanFrame, 0.0f, this->parts[this->animBase]);
         if (this->leanBlend > 0.0f) {
-            Object_DriveAnimAndSkin(this->effect, -1.0f, 0.0f, this->parts[this->leanSet + this->animBase]);
+            this->effect->DriveAnimAndSkin(-1.0f, 0.0f, this->parts[this->leanSet + this->animBase]);
             ObjectTree_BlendOrCopy_Timed(this->body, Archive_GetRootJObj(this->effect), Archive_GetRootJObj(this->hand), 1.0f - this->leanBlend, Archive_GetRootJObj(this->body));
             if ((this->leanBlend -= 0.1f) <= 0.0f) {
                 this->leanBlend = 0.0f;
@@ -255,7 +251,7 @@ int KartPreview::Update(float target) {
         HSD_JObj *joint;
 
         clNormal3D_Exec(this->attach);
-        if ((int)Object_GetAnimFrame(this->attach) % 30 == 0) {
+        if ((int)this->attach->GetAnimFrame() % 30 == 0) {
             float mag;
 
             t = 0;
@@ -271,7 +267,7 @@ int KartPreview::Update(float target) {
         }
         joint = this->attachJoint;
         HSD_JObjSetupMatrix(joint);
-        Object_SetAnimBinding(this->attach, joint->mtx, 0);
+        this->attach->SetAnimBinding(joint->mtx, 0);
         clNormal3D_Exec(this->attach);
         Object_DriveAnimMatrix(this->attach);
     }
@@ -376,9 +372,9 @@ KartPreview::KartPreview(int id, void *anim) {
     body = new clNormal3D(chara->body, 0);
     hand = new clNormal3D(chara->hand, 0);
     effect = new clNormal3D(chara->effect, 0);
-    Object_SetAnimBinding(kart, (float (*)[4])anim, 0);
-    Object_SetAnimBinding(body, (float (*)[4])anim, 0);
-    Object_DriveAnimAndSkin(body, 0.0f, 1.0f, 0);
+    kart->SetAnimBinding((float (*)[4])anim, 0);
+    body->SetAnimBinding((float (*)[4])anim, 0);
+    body->DriveAnimAndSkin(0.0f, 1.0f, 0);
     for (i = 0; i < 0x31; i++) {
         if (chara->parts[i] != 0) {
             parts[i] = new clNormal3D(chara->parts[i], 0);
@@ -386,7 +382,7 @@ KartPreview::KartPreview(int id, void *anim) {
             parts[i] = 0;
         }
     }
-    Object_DriveAnimAndSkin(hand, 30.0f, 0.0f, parts[0]);
+    hand->DriveAnimAndSkin(30.0f, 0.0f, parts[0]);
     ObjectTree_BlendOrCopy_Timed(body, (HSD_JObj *)Archive_GetRootJObj(hand), (HSD_JObj *)Archive_GetRootJObj(body), 0.0f, 0);
     tireFL = ResolveJointByName(kart, mario_cart_tire_fl_joint[characterId]);
     tireFR = ResolveJointByName(kart, mario_cart_tire_fr_joint[characterId]);

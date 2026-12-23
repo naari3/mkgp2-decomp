@@ -998,7 +998,6 @@ void PSMTXConcat(const float (*)[4],const float (*)[4],FaceMtx);
 void PSMTXMultVec(const float (*)[4],const FaceDrawVec *,FaceDrawVec *);
 void Vec3_Normalize(FaceDrawVec *,FaceDrawVec *);
 unsigned char Resource_LoadTexUV(int,float *,float *);
-void Object_SetAnimBinding(void *,FaceMtx,int);
 void Object_SetAnimFrame(void *,float);
 void clNormal3D_Exec(void *); void Object_DriveAnimMatrix(void *);
 void Object_RenderJObjTree(void *,int);
@@ -1285,7 +1284,7 @@ void clEFacePoly::DrawPoly() {
         if (kind==0) frame+=360.0f;
         PSMTXConcat(projection,this->effect->mtxC,temporary);
         PSMTXConcat(translation,temporary,temporary);
-        Object_SetAnimBinding(this->models[kind],temporary,0);
+        this->models[kind]->SetAnimBinding(temporary, 0);
         Object_SetAnimFrame(this->models[kind],frame);
         if (kind==0) {
             clNormal3D_Exec(this->models[kind]);

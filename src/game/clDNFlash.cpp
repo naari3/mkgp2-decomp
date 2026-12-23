@@ -110,7 +110,7 @@ clDNFlash::clDNFlash(HSD_JObj *) {
     }
     free[0] = free[1] = 0;
     clNormal3D *path = new clNormal3D("DNA_cameraF_trans.dat", 0);
-    float(*lm)[4] = Object_GetJObjLocalMatrix(path);
+    float(*lm)[4] = path->GetJObjLocalMatrix();
     HSD_JObj *jobj = Archive_GetRootJObj(path);
     HSD_JObj *next = 0;
     for (; jobj; jobj = next) {

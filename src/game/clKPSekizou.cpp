@@ -13,9 +13,6 @@ void Object_GetJObjPositionVec(void *, Vec3f *);
 unsigned char Cull_SphereVisible(Vec3f *, float);
 void Object_RenderJObjTree(void *, int);
 void __assert(char *, int, char *);
-void Object_SetJObjPositionX(clNormal3D *, float);
-void Object_SetJObjPositionY(clNormal3D *, float);
-void Object_SetJObjPositionZ(clNormal3D *, float);
 void Object_SetJObjRotationY(clNormal3D *, float);
 }
 
@@ -48,9 +45,9 @@ clKPSekizou::clKPSekizou(HSD_JObj *at) {
     model = new clNormal3D("KP_sekizou.dat", 0);
     if (model) {
         if (at) {
-            Object_SetJObjPositionX(model, HSD_JObjGetTranslationX(at));
-            Object_SetJObjPositionY(model, HSD_JObjGetTranslationY(at));
-            Object_SetJObjPositionZ(model, HSD_JObjGetTranslationZ(at));
+            model->SetJObjPositionX(HSD_JObjGetTranslationX(at));
+            model->SetJObjPositionY(HSD_JObjGetTranslationY(at));
+            model->SetJObjPositionZ(HSD_JObjGetTranslationZ(at));
         }
         if (g_reverseRoundFlag == 0) {
             Object_SetJObjRotationY(model, -0.785398f);

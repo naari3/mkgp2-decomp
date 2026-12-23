@@ -337,7 +337,6 @@ extern void *HSD_LObjLoadDesc(void *desc);
 extern void Object_SetColorAlphaOnly(void *obj, float a, int);
 extern void __assert(char *file, int line, char *expr);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
-extern void Object_SetAnimBinding(void *obj, void *anim, int);
 extern void Object_DriveAnimMatrix(void *obj);
 extern void *Archive_GetRootJObj(void *obj);
 extern void ObjectTree_BlendOrCopy_Timed(void *obj, void *a, void *b, float t, int);
@@ -384,7 +383,7 @@ static inline void HSD_JObjSetupMatrix(HSD_JObj *jobj)
     }
 }
 
-static inline void *HSD_JObjGetMtxPtr(HSD_JObj *jobj)
+static inline float (*HSD_JObjGetMtxPtr(HSD_JObj *jobj))[4]
 {
     if (jobj == 0) {
         __assert("jobj.h", 0x47C, "jobj");
@@ -764,7 +763,7 @@ void clCSKartModel::Draw() {
     Object_RenderJObjTree(p->tires, 7);
     Object_RenderJObjTree(p->driver, 7);
     if (p->ponytail != 0 && p->ponytailJoint != 0) {
-        Object_SetAnimBinding(p->ponytail, HSD_JObjGetMtxPtr(p->ponytailJoint), 0);
+        p->ponytail->SetAnimBinding(HSD_JObjGetMtxPtr(p->ponytailJoint), 0);
         Object_DriveAnimMatrix(p->ponytail);
         Object_RenderJObjTree(p->ponytail, 7);
     }

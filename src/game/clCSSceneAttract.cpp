@@ -98,7 +98,6 @@ void *AllocArray(int size);
 extern void ItemObjectManager_Init();
 extern void KartDriver_Init(void *drv, int a, int kart, float (*mtx)[4], int slot, int b, int c);
 void MemoryManager_Free(void *p);
-void Object_ReleaseAnimResource(void *o);
 extern void PSMTXIdentity(float (*m)[4]);
 void PreloadEffectResources(int id);
 void PreloadItemResources(int id);
@@ -1024,7 +1023,7 @@ public:
     int state;
     float t;
     float alpha;
-    void *stage;
+    clNormal3D *stage;
     clACamera *cam;
     void *lobjs;
     void *scene;
@@ -4201,7 +4200,7 @@ clCSPartsSales::clCSPartsSales(int a)
     color = 1;
     stage = new clNormal3D("MR_highway_DEMO_A.dat", 0);
     flare = (CourseFx *)new clLensFlare("halation.dat", (HSD_JObj *)ResolveJointByName(stage, (char *)"MR_highway_sun_joint"), 1.0f, 1.0f);
-    Object_ReleaseAnimResource(stage);
+    stage->ReleaseAnimResource();
     confettiOn = 0;
     confetti = new ConfettiField;
     confetti->spawnInterval = 3;
