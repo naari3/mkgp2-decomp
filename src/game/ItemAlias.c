@@ -104,7 +104,7 @@ unsigned char ItemClass_GetCategory(int id)
 
 unsigned char ItemClass_GetFlagByte0(int id)
 {
-    return g_itemClassTable[id].flag0;
+    return g_itemClassTable[id].selectable;
 }
 
 ItemClassRow *GetItemDataEntry(int id)
