@@ -1,13 +1,14 @@
 #ifndef GAME_SCENE_8016234C_PRIVATE_H
 #define GAME_SCENE_8016234C_PRIVATE_H
 
+#include "game/clCSPartsYNWindow.h"
+
 #include "game/Rumble.h"
 
 #include "game/misc3d/Draw2D.h"
 
 /* Declarations for clCSSceneNextRace.cpp (next-race scene and its credit panel). */
 extern "C" {
-void clCSPartsYNWindow_SetTimer(void *, int);
 int CreditMgr_GetCreditCount(int);
 int CreditMgr_GetCoinsPerCredit(int);
 void CreditMgr_SetActiveSlot(int);
