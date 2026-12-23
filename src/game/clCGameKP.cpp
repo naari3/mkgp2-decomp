@@ -1886,7 +1886,7 @@ extern "C" void clCGameKP_DrawRace(clCGameKP *self) { /* 0x8012BF5C size:0x370 *
         self->scene->DebugFlush();
         SceneFog_Apply();
         KartItem_DispatchEffectRenderByState(self->tornado);
-        ((KartPreview *)self->rival)->Draw();
+        self->rival->Draw();
         KartItem_EndRenderOverride(self->tornado);
         Object_RenderJObjIfWithinRange(self->lakitu);
         self->env->RenderObjects_Timed();
