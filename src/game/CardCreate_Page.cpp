@@ -820,18 +820,18 @@ struct CleaningStep {
 };
 /* run function and "check the reader error" byte of each state */
 typedef struct CardRWTopStep {
-    void *run;
+    CardRWStepFn run;
     unsigned char checkError;
     unsigned char pad[3];
 } CardRWTopStep;
 CardRWTopStep g_cardRwTopSteps[8] = {
     { 0, 0, { 0, 0, 0 } },
-    { (void *)&CardSavedata_LoadShadow_TriggerUnused, 0, { 0, 0, 0 } },
-    { (void *)&CardSession_PollFsmStatus, 1, { 0, 0, 0 } },
-    { (void *)&PostRace_StartScoreEntryFlow, 0, { 0, 0, 0 } },
-    { (void *)&Sci2Card_PrintReceipt_PollState, 0, { 0, 0, 0 } },
-    { (void *)&card_eject_init, 0, { 0, 0, 0 } },
-    { (void *)&card_eject_state_machine, 0, { 0, 0, 0 } },
+    { (CardRWStepFn)CardSavedata_LoadShadow_TriggerUnused, 0, { 0, 0, 0 } },
+    { (CardRWStepFn)CardSession_PollFsmStatus, 1, { 0, 0, 0 } },
+    { (CardRWStepFn)PostRace_StartScoreEntryFlow, 0, { 0, 0, 0 } },
+    { (CardRWStepFn)Sci2Card_PrintReceipt_PollState, 0, { 0, 0, 0 } },
+    { (CardRWStepFn)card_eject_init, 0, { 0, 0, 0 } },
+    { (CardRWStepFn)card_eject_state_machine, 0, { 0, 0, 0 } },
     { 0, 0, { 0, 0, 0 } }
 };
 struct CleaningStep g_cleaningTestSteps[8] = {
@@ -3216,14 +3216,14 @@ int CardRW_TestTopMenu_Page(TestPage *self, int phase, int arg)
                 self->state = -2;
             else {
                 self->state = 5;
-                self->tick = (*(CardRWStep(*)[]) & g_cardRwTopSteps)[self->state].run;
+                self->tick = g_cardRwTopSteps[self->state].run;
             }
             return 1;
         }
         if (self->state >= 1) {
             if (self->tick() == 1) {
                 ++self->state;
-                self->tick = (*(CardRWStep(*)[]) & g_cardRwTopSteps)[self->state].run;
+                self->tick = g_cardRwTopSteps[self->state].run;
                 if (self->tick == 0) self->state = -2;
             }
             return 1;

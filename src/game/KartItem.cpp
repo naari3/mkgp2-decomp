@@ -2711,7 +2711,7 @@ extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float 
     self->sway = 1.0f;
     self->swayPhase = 0.0f;
     if (g_raceCamera) {
-        self->shadow = new clNormal3D((const char *)(*(const char *(*)[]) & mario_shadow_dat)[characterId], 0);
+        self->shadow = new clNormal3D(mario_shadow_dat[characterId], 0);
         void *camera = g_raceCamera;
         ((clShadow *)camera)->AddObject(Archive_GetRootJObj(self->shadow));
     } else
@@ -2729,8 +2729,6 @@ extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float 
     return 1;
 }
 
-#define shadowNear ((const char **)mario_shadow_dat)
-#define shadowFar ((const char **)mario_sp_shadow_dat)
 #define overrideTbl ((const char *(*)[4])mario_b_handle_dat)
 #define specialEntries s_specialCharacterEntries
 static inline clNormal3D *LoadNormal(const char **resource) { return new clNormal3D((const char *)*resource,0); }
@@ -2853,8 +2851,8 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     this->bodyRestY=KartDriver_GetJointByIdx(this,9)->value;
     this->sway=1.0f; this->swayPhase=0.0f;
     if (g_raceCamera) {
-        if (mode==2 || mode==3) this->shadow=new clNormal3D((const char *)shadowFar[characterId],0);
-        else this->shadow=new clNormal3D((const char *)shadowNear[characterId],0);
+        if (mode==2 || mode==3) this->shadow=new clNormal3D(mario_sp_shadow_dat[characterId],0);
+        else this->shadow=new clNormal3D(mario_shadow_dat[characterId],0);
         void *camera=g_raceCamera;
         ((clShadow *)camera)->AddObject(Archive_GetRootJObj(this->shadow));
     } else this->shadow=0;
