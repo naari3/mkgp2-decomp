@@ -1801,7 +1801,7 @@ char *Sci2Card_BuildItemGetReceiptLine(void) {
     ordinary = 0;
     special = 0;
     remaining = player->GetItemTotal() - count;
-    if (player->lastGetItem != 0x7F) {
+    if (player->lastGetItem != PLAYERDATA_NO_LAST_ITEM) {
         int itemClass = Receipt_ItemClass(g_playerData.lastGetItem);
         if (itemClass >= 0 && itemClass <= 1) ordinary = 1;
         if (Receipt_IsSpecialItem(player->lastGetItem) == 1) special = 1;

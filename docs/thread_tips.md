@@ -3656,6 +3656,10 @@ Left, with what was found:
   offset in the target object, extab keys by extab_renumber), then check
   with `tools/extab_renumber.py`. A data_order.json entry names such a key:
   a wrong key shows up as a .rodata size change.
+- An unnamed `enum { ... }` takes an @N number too: one added to a shared
+  header shifts every unit that includes it (clMnYesNoWindow lost
+  YesNoPool_string_803C26F0 when PlayerData.h got one). Give header enums
+  a tag (`enum PlayerDataSize { ... }`) (lane 2, 12-23).
 - `tools/unalias_renames.py [--functions] [--globals]` gives symbols.txt
   the unit's own name where the json only aliased it to an address label.
 - A pointer table of strings that sits in autodata right before its unit's
