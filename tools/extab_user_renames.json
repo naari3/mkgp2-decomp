@@ -1972,6 +1972,7 @@
     "extabindex_Backup_ClearHiScores": "@eti_80021254"
   },
   "src/game/clGameBattle.cpp": {
+    "__dt__10ItemSelectFv": "ItemSelect_Dtor",
     "__dt__16clObjCollCheckerFv": "CollisionMgr_dtor",
     "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
     "__dt__11PathManagerFv": "PathParticipantArray_Dtor",
@@ -8487,6 +8488,7 @@
     "@25": "@eti_800226A0"
   },
   "src/game/RaceScene_RenderPass.cpp": {
+    "__dt__10ItemSelectFv": "ItemSelect_Dtor",
     "__dt__16clObjCollCheckerFv": "CollisionMgr_dtor",
     "__dt__13WeatherSystemFv": "WeatherSystem_Dtor",
     "__dt__11PathManagerFv": "PathParticipantArray_Dtor",
