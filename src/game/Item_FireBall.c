@@ -105,7 +105,7 @@ static inline char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *y, void *n
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
-extern short ItemAlias_HitRemapLookup(int id);
+#include "game/ItemAlias.h"
 #ifdef __MWERKS__
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec pos, Vec v);
 #else

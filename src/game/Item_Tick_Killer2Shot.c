@@ -13,7 +13,7 @@
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outY, int a);
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
 extern unsigned char *DrawEffect_SpawnDirect(void *fn);
-extern short ItemAlias_HitRemapLookup(int id);
+#include "game/ItemAlias.h"
 extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 extern void Item_SpawnGroundExplosionAndFX(ItemObject *self);

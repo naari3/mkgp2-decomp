@@ -248,7 +248,7 @@ static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int k
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
 #endif
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern short ItemAlias_HitRemapLookup(int id);
+#include "game/ItemAlias.h"
 extern int ItemCollision_Check(ItemObject *self);
 extern void ItemHitRegistry_AddEntry(ItemObject *self);
 extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int id, int flag);

@@ -498,7 +498,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
-extern void ItemObject_NullTick(ItemObject *self);
+#include "game/ItemAlias.h"
 extern void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);

@@ -17,7 +17,7 @@ extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int id, int f
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 extern double sin(double);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
-extern short ItemAlias_HitRemapLookup(int id);
+#include "game/ItemAlias.h"
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
 extern void Effect_DustBurst4_Update(unsigned char *self);

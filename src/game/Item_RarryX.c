@@ -12,7 +12,7 @@ extern void SpriteSlot_InitLoop(void *slot, int id);
 extern void ItemHitRegistry_AddEntry(ItemObject *self);
 extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, unsigned int timer, int flag);
 extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
-extern short ItemAlias_HitRemapLookup(int id);
+#include "game/ItemAlias.h"
 extern void SpriteSlot_Container_Free(ItemObject *self);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void DrawEffect_Cb_RalySmokeSpawner_4Wheel(unsigned char *e);

@@ -7,7 +7,7 @@ extern int g_cardSlotItems[60];
 extern AliasRow g_ownedItemAliasRows[104];
 extern int *g_variantItemTables[6];
 extern PlayerData g_playerData;
-int ItemAlias_DestToSource(int, unsigned char*);
+#include "game/ItemAlias.h"
 }
 static inline int OwnedAlias(LegacyCardData* self, const AliasRow* row, int item) {
     if (row->source == item && self->getItemList[row->ownedIndex] == 1) return row->result;

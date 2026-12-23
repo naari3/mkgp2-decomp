@@ -7,7 +7,7 @@
 /* Bounds-checked: the signed flag byte 1 of the item class (0..0x115), 0
  * otherwise. */
 
-extern signed char ItemClass_GetFlagByte1(int idx);
+#include "game/ItemAlias.h"
 
 int GetCourseSectionType(int idx) {
     if (idx < 0 || 0x115 < idx) {

@@ -656,7 +656,7 @@ extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern float Vec3_ToPitch(void *v);
 extern int ItemCollision_Check(ItemObject *self);
-extern short ItemAlias_HitRemapLookup(int id);
+#include "game/ItemAlias.h"
 extern void ItemHit_Dispatch(void *self, int kind, void *pos, void *kart);
 extern float Vec3_ToYaw(void *v);
 #ifdef __MWERKS__
