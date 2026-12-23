@@ -89,7 +89,7 @@ void clPCFruit::Draw() {
     for (jobj = JObjGetChild(joint); jobj != 0; jobj = JObjGetNext(jobj)) {
         JObjGetTranslation(jobj, &v);
         if (Cull_SphereVisible(&v, 200.0f)) {
-            Object_RenderJObjEx(model, jobj, 7);
+            model->RenderJObjEx(jobj, 7);
         }
     }
 }

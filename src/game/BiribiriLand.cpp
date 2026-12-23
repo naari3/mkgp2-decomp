@@ -26,10 +26,7 @@ void DrawEffect_TickAndCull(void);
 #include "game/car.h"
 void Object_RenderJObjIfWithinRange(void *o);
 void Object_RenderJObjTree(void *o, int mask);
-void Object_SetJObjPositionZ(void *o, float v);
 void Object_SetJObjPositionVec(void *o, Vec *v);
-void Object_SetJObjPositionX(void *o, float v);
-void Object_SetJObjPositionY(void *o, float v);
 void Object_SetJObjRotationY(void *o, float r);
 #include "game/TransitionEffect.h"
 #include "game/TransparentDraw.h"
@@ -104,9 +101,9 @@ static inline void BiribiriDrawObstacles(BiribiriObstacles *obs)
         Object_SetJObjRotationY(obs->model[model], yaw);
         Object_RenderJObjTree(obs->model[model], 7);
         if (g_biribiriObstacles[i].glow) {
-            Object_SetJObjPositionX(obs->model[5], obs->obstacles[i].a.x);
-            Object_SetJObjPositionY(obs->model[5], obs->obstacles[i].a.y + g_biribiriGlowYOffset);
-            Object_SetJObjPositionZ(obs->model[5], obs->obstacles[i].a.z);
+            obs->model[5]->SetJObjPositionX(obs->obstacles[i].a.x);
+            obs->model[5]->SetJObjPositionY(obs->obstacles[i].a.y + g_biribiriGlowYOffset);
+            obs->model[5]->SetJObjPositionZ(obs->obstacles[i].a.z);
             Object_SetJObjRotationY(obs->model[5], yaw);
             Object_RenderJObjTree(obs->model[5], 7);
         }
@@ -114,9 +111,9 @@ static inline void BiribiriDrawObstacles(BiribiriObstacles *obs)
         Object_SetJObjRotationY(obs->model[model], yaw);
         Object_RenderJObjTree(obs->model[model], 7);
         if (g_biribiriObstacles[i].glow) {
-            Object_SetJObjPositionX(obs->model[5], obs->obstacles[i].b.x);
-            Object_SetJObjPositionY(obs->model[5], obs->obstacles[i].b.y + g_biribiriGlowYOffset);
-            Object_SetJObjPositionZ(obs->model[5], obs->obstacles[i].b.z);
+            obs->model[5]->SetJObjPositionX(obs->obstacles[i].b.x);
+            obs->model[5]->SetJObjPositionY(obs->obstacles[i].b.y + g_biribiriGlowYOffset);
+            obs->model[5]->SetJObjPositionZ(obs->obstacles[i].b.z);
             Object_SetJObjRotationY(obs->model[5], yaw);
             Object_RenderJObjTree(obs->model[5], 7);
         }

@@ -140,11 +140,11 @@ void Scene3D_SetupProjection(clCamera *scene, float x, float y);
 float RaceScene_GetPerspFovyForCup(void);
 void CObj_UpdatePerspParam(clCamera *scene, float fovy);
 unsigned char *GetKartSlotKartVariant(int slot);
-void ItemSelect_AddSlotItem(ItemSelect *sel, int item, int flag);
+
 void SetCourseScene3D(clCamera *scene);
 void CourseBgm_Load(void);
 void PreloadEffectResources(int set);
-unsigned char ItemSelect_GetSlotItemId(ItemSelect *sel, int slot);
+
 void PreloadItemResources(int item);
 int Item_GetResourceId(int item);
 void PreloadResource(int id);

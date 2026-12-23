@@ -97,7 +97,6 @@ void CourseObjectManager_Init(void);
 void ProcessSystemTick(int arg);
 unsigned char clNormal3D_SetAnimLoop(clNormal3D *n, float x, void *a, float y, float z, float w);
 void clNormal3D_Exec(clNormal3D *n);
-void Object_SetAnimFrame(clNormal3D *n, float t);
 void Object_RenderJObjTree(clNormal3D *n, int mask);
 void Object_DriveAnimMatrix(clNormal3D *n);
 void Object_DtorWithGXSync(clNormal3D *n, int del);

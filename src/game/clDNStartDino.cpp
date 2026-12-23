@@ -85,9 +85,6 @@ void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 void Object_SetColorAlphaOnly(clNormal3D *m, float alpha, int idx);
 void Object_RenderJObjTree(clNormal3D *m, int flags);
-void Object_SetJObjPositionX(clNormal3D *m, float v);
-void Object_SetJObjPositionY(clNormal3D *m, float v);
-void Object_SetJObjPositionZ(clNormal3D *m, float v);
 void clNormal3D_SetAnimLoop(clNormal3D *m, float t, int anim, float a, float b, float c);
 void clNormal3D_Exec(clNormal3D *m);
 void Object_DriveAnimMatrix(clNormal3D *m);
@@ -1335,9 +1332,9 @@ clDNStartDino::clDNStartDino(HSD_JObj *at) {
         anim->Load("DNA_startgate_a.dat", 0, gate, kStartGateMotions);
     }
     if (gate && at) {
-        Object_SetJObjPositionX(gate, JObjGetTranslationX(at));
-        Object_SetJObjPositionY(gate, JObjGetTranslationY(at));
-        Object_SetJObjPositionZ(gate, JObjGetTranslationZ(at));
+        gate->SetJObjPositionX(JObjGetTranslationX(at));
+        gate->SetJObjPositionY(JObjGetTranslationY(at));
+        gate->SetJObjPositionZ(JObjGetTranslationZ(at));
     }
     clNormal3D_SetAnimLoop(gate, lbl_806DB524, 0, lbl_806DB534, lbl_806DB524, lbl_806DB524);
     if (gate) {

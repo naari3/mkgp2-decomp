@@ -5,7 +5,7 @@ struct HSD_JObj;
 #include "game/types/AnimRow.h"
 struct Quat;
 
-/* A model loaded from a .dat archive (clNormal3D_Load). 0x5C bytes. The
+/* A model loaded from a .dat archive (clNormal3D::Load). 0x5C bytes. The
  * class file is src/game/clNormal3D.cpp; the destructor there is
  * Object_DtorWithGXSync. */
 struct clNormal3D {
@@ -21,7 +21,7 @@ struct clNormal3D {
     float speed;          /* +0x14: added to frame by Exec */
     float (*mtx)[4];      /* +0x18: copied into boundJoint each frame (Object_BindMatrixSource);
                            * when set, the getters use it, not the root joint */
-    float (*animMtx)[4];  /* +0x1c: the same, set by Object_SetAnimBinding */
+    float (*animMtx)[4];  /* +0x1c: the same, set by SetAnimBinding */
     Quat *savedRotation;  /* +0x20: joint rotations kept across Exec */
     void *archive;        /* +0x24 */
     AnimRows *sceneData;  /* +0x28: the archive's public symbol */
@@ -42,6 +42,26 @@ struct clNormal3D {
     float colorA;       /* +0x58 */
     clNormal3D(const char *file, unsigned char useSkinModel);
     ~clNormal3D();
+
+    int Load(const char *path, int slot, unsigned char construct);
+    void ReleaseAnimResource();
+    void SetEnabled(unsigned char value);
+    void SetFlags(unsigned int flags, HSD_JObj *jobj);
+    void SetJObjFlagsAll(unsigned int flags);
+    int SetAnimSpeed(float speed);
+    int SetAnimFrame(float frame);
+    void ClearJObjFlagsAll(unsigned int flags);
+    void SetJObjPositionX(float x);
+    void SetJObjPositionY(float y);
+    void SetJObjPositionZ(float z);
+    void SetJObjScaleVec(float *scale);
+    float GetJObjRotationX();
+    float GetJObjRotationZ();
+    float (*GetJObjLocalMatrix())[4];
+    float GetAnimFrame();
+    int DriveAnimAndSkin(float frame, float speed, clNormal3D *source);
+    int SetAnimBinding(float (*mtx)[4], HSD_JObj *jobj);
+    int RenderJObjEx(HSD_JObj *jobj, int mode);
 };
 
 #endif /* GAME_TYPES_CLNORMAL3D_H */

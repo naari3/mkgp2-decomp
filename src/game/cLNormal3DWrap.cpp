@@ -23,21 +23,17 @@ void PSMTXIdentity(float m[3][4]);
 int g_normal3DWrapActiveCount; /* active slot count */
 int g_normal3DWrapPeakCount; /* peak active slot count */
 
-void *ResolveJointByName(void *obj, const char *name);
+HSD_JObj *ResolveJointByName(void *obj, const char *name);
 void HSD_MtxGetTranslate(void *src, float *out);
 void Object_BindMatrixSource(void *obj, void *src, int arg);
 void Object_DriveAnimMatrix(void *obj);
 void Object_ClearAnimBinding(void *obj);
 void Object_SetJObjPositionVec(void *obj, float *v);
-void Object_SetJObjScaleVec(void *obj, float *v);
 void JObj_SetRotationQuat(void *obj, float x, float y, float z);
 void Object_SetColorRGBA(void *obj, int arg, float r, float g, float b, float a);
-void Object_ClearJObjFlagsAll(void *obj, int flags);
-void Object_SetJObjFlagsAll(void *obj, int flags);
 void HSD_TObjSetUVMtx(float (*m)[4]);
 void clNormal3D_SetAnimLoop(void *obj, float a, int arg, float b, float c, float d);
 void Object_RenderJObjTree(void *obj, int mask);
-void Object_RenderJObjEx(void *obj, void *joint, int mask);
 }
 
 class ModelHandle {
@@ -144,7 +140,7 @@ public:
     float uvMtx[3][4];
     float animFrame;
     float animSpeed;
-    void *joint;
+    HSD_JObj *joint;
     int modelIndex;
     unsigned char active;
 };
@@ -186,12 +182,12 @@ extern "C" void cLNormal3DWrap_Slot_Render(cLNormal3DWrap_Slot *slot)
     } else {
         Object_ClearAnimBinding(obj);
         Object_SetJObjPositionVec(obj, slot->pos);
-        Object_SetJObjScaleVec(obj, slot->scale);
+        obj->SetJObjScaleVec(slot->scale);
         JObj_SetRotationQuat(obj, slot->rot[0], slot->rot[1], slot->rot[2]);
     }
     Object_SetColorRGBA(obj, 0, slot->color[0], slot->color[1], slot->color[2], slot->color[3]);
-    Object_ClearJObjFlagsAll(obj, 0x800);
-    Object_SetJObjFlagsAll(obj, slot->renderFlags);
+    obj->ClearJObjFlagsAll(0x800);
+    obj->SetJObjFlagsAll(slot->renderFlags);
     if (slot->uvMtxValid == 1) {
         HSD_TObjSetUVMtx(slot->uvMtx);
     }
@@ -200,7 +196,7 @@ extern "C" void cLNormal3DWrap_Slot_Render(cLNormal3DWrap_Slot *slot)
     if (slot->joint == 0) {
         Object_RenderJObjTree(obj, 7);
     } else {
-        Object_RenderJObjEx(obj, slot->joint, 7);
+        obj->RenderJObjEx(slot->joint, 7);
     }
     HSD_TObjSetUVMtx(0);
 }

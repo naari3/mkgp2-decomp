@@ -211,9 +211,7 @@ void PSMTXConcat(CharaMatrix*, CharaMatrix*, CharaMatrix*);
 
 
 int clNormal3D_Exec(clNormal3D*);
-float Object_GetAnimFrame(clNormal3D*);
 int Object_DriveAnimMatrix(clNormal3D*);
-int Object_SetAnimBinding(clNormal3D*, CharaMatrix*, HSD_JObj*);
 void ObjGroup_SetScale(clCSOrgKartModel*, float, float, float);
 void ObjGroup_SetPos(clCSOrgKartModel*, float, float, float);
 void __assert(const char*, int, const char*);
@@ -453,7 +451,7 @@ int clFlowChara::Update()
         if (self->frame == 28) {
             for (int i = 0; i < 13; ++i) {
                 self->normals[i] = new clNormal3D(selectModels[i], 0);
-                Object_SetAnimBinding(self->normals[i], &self->matrix, 0);
+                self->normals[i]->SetAnimBinding(self->matrix, 0);
             }
         }
         if (self->frame == 29) {
@@ -627,7 +625,7 @@ int clFlowChara::Update()
         if (self->stats[2]) Sprite_AdvanceAnim(self->stats[2], 0.0165f);
         if (self->normals[self->selection]) {
             clNormal3D_Exec(self->normals[self->selection]);
-            if (self->state >= 3 && Object_GetAnimFrame(self->normals[self->selection]) >= (displayScale)[3]) {
+            if (self->state >= 3 && self->normals[self->selection]->GetAnimFrame() >= (displayScale)[3]) {
                 self->complete = 1;
                 float end = (displayScale)[3] - 1.0f;
                 clNormal3D_SetAnimLoop(self->normals[self->selection], end, 0, 1.0f, end, end);
@@ -636,12 +634,12 @@ int clFlowChara::Update()
         }
         if (self->alternateNormals[self->selection] && self->joint) {
             CharaMatrix* matrix = CharaJointMatrix(self->joint);
-            Object_SetAnimBinding(self->alternateNormals[self->selection], matrix, 0);
+            self->alternateNormals[self->selection]->SetAnimBinding(*matrix, 0);
             clNormal3D_Exec(self->alternateNormals[self->selection]);
             Object_DriveAnimMatrix(self->alternateNormals[self->selection]);
         } else if (self->models[self->selection] && self->joint) {
             CharaMatrix* matrix = CharaJointMatrix(self->joint);
-            self->models[self->selection]->kartMtx = matrix;
+            self->models[self->selection]->kartMtx = *matrix;
             self->models[self->selection]->Update();
         }
     }

@@ -68,7 +68,7 @@ int clCGameDemoWC::Update()
     else {
         if (270.0f <= (this->frame += 1.0f)) return 15;
     }
-    Object_SetAnimFrame(this->normal, this->frame);
+    this->normal->SetAnimFrame(this->frame);
     clNormal3D_Exec(this->normal);
     SceneSetFrame(this->scene, this->frame);
     this->scene->Tick((-1.0f));

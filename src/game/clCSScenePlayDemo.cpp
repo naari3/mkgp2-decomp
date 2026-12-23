@@ -107,7 +107,7 @@ DemoRace::~DemoRace() {
     SetActiveCamera(0, 0);
     delete ai;
     delete collision;
-    delete (ItemSelect *)g_itemSelects[0];
+    delete g_itemSelects[0];
     SetCourseScene3D(0);
     delete scene;
     delete lakitu;
@@ -290,7 +290,7 @@ unsigned char DemoRace::Tick() {
         if (g_currentLap >= g_totalLaps + 1) {
             KartItem_OnFallOffOrDeath(g_carObjects[0]);
             CoinJumpFlasher_SetArmed(g_carObjects[0], 0);
-            ItemSelect_Reset(g_itemSelects[0], 0);
+            g_itemSelects[0]->Reset(0);
             g_finalRacePosition = ((KartDriver *)g_playerRenderObj)->rank;
             RaceResult_StoreLatest(GetKartSlotCharId(this->slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
             g_raceResultCode = RaceResult_InsertSortedRank(GetKartSlotCharId(this->slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
@@ -464,18 +464,18 @@ DemoRace::DemoRace(void *desc, int record) {
     g_itemSelects[3] = 0;
     char *variant = (char *)GetKartSlotKartVariant(slot);
     variant[0x2d0] = 1;
-    void *select = new ItemSelect(slot, 0);
+    ItemSelect *select = new ItemSelect(slot, 0);
     g_itemSelects[0] = select;
     ((CarObject *)g_carObjects[0])->itemSelect = select;
     ((KartDriver *)CarObject_GetRenderObj(g_carObjects[0]))->itemSelect = g_itemSelects[0];
     if (g_itemChoiceMode == 1) {
-        ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[0], 1);
-        ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[1], 1);
-        ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[2], 1);
+        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[0], 1);
+        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[1], 1);
+        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[2], 1);
     } else {
-        ItemSelect_AddSlotItem(g_itemSelects[0], 0x3d, 1);
-        ItemSelect_AddSlotItem(g_itemSelects[0], 0x2b, 1);
-        ItemSelect_AddSlotItem(g_itemSelects[0], 0x32, 1);
+        g_itemSelects[0]->AddSlotItem(0x3d, 1);
+        g_itemSelects[0]->AddSlotItem(0x2b, 1);
+        g_itemSelects[0]->AddSlotItem(0x32, 1);
     }
     g_raceEnded = 0;
     g_finalRacePosition = 6;
@@ -507,7 +507,7 @@ DemoRace::DemoRace(void *desc, int record) {
     PreloadEffectResources(10);
     ProcessSystemTick(0);
     for (int i = 0; i < (g_itemChoiceMode == 1 ? 3 : 5); i++) {
-        unsigned char id = ItemSelect_GetSlotItemId(g_itemSelects[0], i);
+        unsigned char id = g_itemSelects[0]->GetSlotItemId(i);
         if (id) PreloadItemResources(id);
     }
     ProcessSystemTick(0);

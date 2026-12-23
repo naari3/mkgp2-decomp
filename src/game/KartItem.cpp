@@ -34,7 +34,6 @@ extern "C" {
 
 #include "game/PathCursor.h"
 
-extern float *Object_GetJObjLocalMatrix(void *obj);
 
 /* 0x8003DCD4: true if the XZ angle between the object's forward axis and
  * from->to is wider than the (-0.4f) cosine threshold. */
@@ -47,7 +46,7 @@ int JObj_IsForwardDotBelowThreshold(KartDriver *o, Vec3 *from, Vec3 *to)
     if (o->model == 0 || o->driver == 0) {
         m = 0;
     } else {
-        m = Object_GetJObjLocalMatrix(o->model);
+        m = *o->model->GetJObjLocalMatrix();
     }
     fwd.x = m[2];
     fwd.y = 0.0f;
@@ -330,7 +329,7 @@ void SetAnimState(void *obj, int state, int param, unsigned char loop,
     self->itemResult = 10;
     self->stageLength = (-1.0f);
     self->stageArmed = 1;
-    m = Object_GetJObjLocalMatrix(self->model);
+    m = *self->model->GetJObjLocalMatrix();
     if (state == 0x17) {
         SoundMgr_PlaySE(0x68);
         SoundMgr_SetPosXYZ(0x68, m[3], m[7], m[11]);
@@ -495,7 +494,6 @@ void ItemEffectState_Init(void *state, int id);
 
 #include "game/types/ItemPick.h"
 
-float *Object_GetJObjLocalMatrix(void *object);
 
 int KartItem_TickEffectStage_b(KartDriver *kart)
 {
@@ -523,7 +521,7 @@ int KartItem_TickEffectStage_b(KartDriver *kart)
             if (kart->model == 0 || kart->driver == 0) {
                 mtx = 0;
             } else {
-                mtx = Object_GetJObjLocalMatrix(kart->model);
+                mtx = *kart->model->GetJObjLocalMatrix();
             }
             pos.x = mtx[3];
             pos.y = mtx[7];
@@ -584,7 +582,6 @@ void ItemEffectState_Init(void *state, int id);
 
 #include "game/types/Vec3f.h"
 
-float *Object_GetJObjLocalMatrix(void *object);
 
 int KartItem_TickTrailingFx(KartDriver *kart)
 {
@@ -609,7 +606,7 @@ int KartItem_TickTrailingFx(KartDriver *kart)
         if (kart->model == 0 || kart->driver == 0) {
             mtx = 0;
         } else {
-            mtx = Object_GetJObjLocalMatrix(kart->model);
+            mtx = *kart->model->GetJObjLocalMatrix();
         }
         pos.x = mtx[3];
         pos.y = mtx[7];
@@ -1676,7 +1673,7 @@ static inline float (*KartDriver_GetRootMtx(KartDriver *self))[4]
 if (self->model == 0 || self->driver == 0) {
 return 0;
 }
-return (float (*)[4])Object_GetJObjLocalMatrix(self->model);
+return self->model->GetJObjLocalMatrix();
 }
 void KartDriver_GetJointPosition(KartDriver *self, int idx, float *out)
 {
@@ -1797,7 +1794,7 @@ void *KartDriver_GetKartRootMtx(KartDriver *self)
 if (self->model == 0 || self->driver == 0) {
 return 0;
 }
-return Object_GetJObjLocalMatrix(self->model);
+return self->model->GetJObjLocalMatrix();
 }
 
 struct HSD_JObj;
@@ -2214,12 +2211,10 @@ void C_MTXTrans(Mtx, float, float, float);
 void C_MTXConcat(const Mtx, const Mtx, Mtx);
 void PSMTXCopy(const Mtx, Mtx);
 void Object_DriveAnimMatrix(void *);
-void Object_DriveAnimAndSkin(void *, float, float, void *);
 HSD_JObj *Archive_GetRootJObj(void *);
 void ObjectTree_BlendOrCopy_Timed(void *, HSD_JObj *, HSD_JObj *, float, HSD_JObj *);
 CharacterEntry *GetCharacterDataEntry(int);
 void clNormal3D_Exec(void *);
-void Object_SetAnimBinding(void *, const Mtx, int);
 void HSD_JObjSetupMatrixSub(HSD_JObj *);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 void __assert(const char *, int, const char *);
@@ -2230,7 +2225,6 @@ void JObj_Show(void *, void *, unsigned int);
  * could not. tools/extab_user_renames.json links them to the real symbols. */
 void KartDriver_SetEulerY_4Joints_LastMirrored_p27(KartDriver *, float);
 void ItemEffectMgr_TickPickLowestTimer(void *);
-float Object_GetAnimFrame(void *);
 void Object_StartAnim(void *, float, float, float);
 void *GetCourseScene3D(void);
 float (*CObj_GetViewMatrix_Cached(void *))[4];
@@ -2305,9 +2299,9 @@ if (value > limit) obj->turnBlend = 1.0f;
 neutralFrame = 30.0f * (2.0f - (1.0f + obj->turnBlend));
 if (!obj->freezeAnim) {
 if (obj->currentState == 42 || obj->currentState == 43) {
-void *anim = obj->parts[obj->currentState];
+clNormal3D *anim = obj->parts[obj->currentState];
 ScopedTimer timer(24);
-Object_DriveAnimAndSkin(obj->animation, obj->animFrame, 0.0f, anim);
+obj->animation->DriveAnimAndSkin(obj->animFrame, 0.0f, anim);
 { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); } ;
 float end;
 if (obj->currentState == 42) end = GetCharacterDataEntry(obj->chara)->endFrame42;
@@ -2315,28 +2309,28 @@ else end = GetCharacterDataEntry(obj->chara)->endFrame43;
 if ((obj->animFrame += obj->dt) >= end) obj->animFrame = 0.0f;
 } else if (obj->currentState == 1) {
 ScopedTimer timer(24);
-Object_DriveAnimAndSkin(obj->animation, neutralFrame, 0.0f, obj->parts[obj->hitDir]);
-if (obj->localPlayer) { Object_DriveAnimAndSkin(obj->other, (-1.0f), 0.0f, obj->parts[0]); { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->other), Archive_GetRootJObj(obj->animation), obj->returnBlend, Archive_GetRootJObj(obj->driver)); }; } else { { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); }; } ;
+obj->animation->DriveAnimAndSkin(neutralFrame, 0.0f, obj->parts[obj->hitDir]);
+if (obj->localPlayer) { obj->other->DriveAnimAndSkin((-1.0f), 0.0f, obj->parts[0]); { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->other), Archive_GetRootJObj(obj->animation), obj->returnBlend, Archive_GetRootJObj(obj->driver)); }; } else { { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); }; } ;
 if ((obj->returnBlend += obj->speed) >= 1.0f) { obj->currentState = 0; obj->animLoop = 1; }
 } else if (obj->currentState != 0) {
 if (obj->currentState != -1 && obj->animFrame < obj->frameEnd) {
 ScopedTimer timer(24);
-Object_DriveAnimAndSkin(obj->animation, obj->animFrame, 0.0f, obj->parts[obj->currentState]);
+obj->animation->DriveAnimAndSkin(obj->animFrame, 0.0f, obj->parts[obj->currentState]);
 obj->animFrame += obj->dt;
 if (obj->stateBlend < 1.0f) {
 ScopedTimer blendTimer(24);
-if (obj->localPlayer) { Object_DriveAnimAndSkin(obj->other, (-1.0f), 0.0f, obj->parts[obj->previousState]); { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->other), Archive_GetRootJObj(obj->animation), obj->stateBlend, Archive_GetRootJObj(obj->driver)); }; } else { { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); }; } ;
+if (obj->localPlayer) { obj->other->DriveAnimAndSkin((-1.0f), 0.0f, obj->parts[obj->previousState]); { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->other), Archive_GetRootJObj(obj->animation), obj->stateBlend, Archive_GetRootJObj(obj->driver)); }; } else { { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); }; } ;
 obj->stateBlend += obj->blendStep;
 } else {
 ScopedTimer copyTimer(24);
 clNormal3D_Exec(obj->parts[obj->currentState]);
-Object_DriveAnimAndSkin(obj->other, obj->animFrame, 0.0f, obj->parts[obj->currentState]);
+obj->other->DriveAnimAndSkin(obj->animFrame, 0.0f, obj->parts[obj->currentState]);
 { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->other), Archive_GetRootJObj(obj->driver), 0.0f, 0); } ;
 }
 } else {
 ScopedTimer timer(24);
-Object_DriveAnimAndSkin(obj->animation, neutralFrame, 0.0f, obj->parts[obj->turnBank + obj->hitDir]);
-if (obj->localPlayer) { Object_DriveAnimAndSkin(obj->other, (-1.0f), 0.0f, obj->parts[obj->currentState]); { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->other), Archive_GetRootJObj(obj->animation), obj->returnBlend, Archive_GetRootJObj(obj->driver)); }; } else { { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); }; } ;
+obj->animation->DriveAnimAndSkin(neutralFrame, 0.0f, obj->parts[obj->turnBank + obj->hitDir]);
+if (obj->localPlayer) { obj->other->DriveAnimAndSkin((-1.0f), 0.0f, obj->parts[obj->currentState]); { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->other), Archive_GetRootJObj(obj->animation), obj->returnBlend, Archive_GetRootJObj(obj->driver)); }; } else { { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); }; } ;
 obj->returnBlend += obj->speed;
 if (obj->returnBlend >= 1.0f) { obj->currentState = 0; obj->animLoop = 1; }
 }
@@ -2345,10 +2339,10 @@ if (-0.26f < obj->turnBlend && obj->turnBlend < 0.26f && -0.26f < steering && st
 obj->turnBank = 5;
 if ((obj->animFrame += obj->animStep) > 60.0f) obj->animFrame = 0.0f;
 ScopedTimer timer(24);
-Object_DriveAnimAndSkin(obj->animation, obj->animFrame, 0.0f, obj->parts[5 + obj->hitDir]);
+obj->animation->DriveAnimAndSkin(obj->animFrame, 0.0f, obj->parts[5 + obj->hitDir]);
 if (obj->turnTransition < 1.0f) {
 ScopedTimer blendTimer(24);
-if (obj->localPlayer) { Object_DriveAnimAndSkin(obj->other, (-1.0f), 0.0f, obj->parts[obj->hitDir]); { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->other), Archive_GetRootJObj(obj->animation), obj->turnTransition, Archive_GetRootJObj(obj->driver)); }; } else { { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); }; } ;
+if (obj->localPlayer) { obj->other->DriveAnimAndSkin((-1.0f), 0.0f, obj->parts[obj->hitDir]); { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->other), Archive_GetRootJObj(obj->animation), obj->turnTransition, Archive_GetRootJObj(obj->driver)); }; } else { { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); }; } ;
 float limit = 1.0f;
 float step = 0.1f;
 float value = obj->turnTransition + step;
@@ -2363,10 +2357,10 @@ else if (0.9f < obj->turnBlend) {
 obj->turnBank = 10;
 if ((obj->animFrame += obj->animStep) > 60.0f) obj->animFrame = 0.0f;
 ScopedTimer timer(24);
-Object_DriveAnimAndSkin(obj->animation, obj->animFrame, 0.0f, obj->parts[10 + obj->hitDir]);
+obj->animation->DriveAnimAndSkin(obj->animFrame, 0.0f, obj->parts[10 + obj->hitDir]);
 if (obj->turnTransition < 1.0f) {
 ScopedTimer blendTimer(24);
-if (obj->localPlayer) { Object_DriveAnimAndSkin(obj->other, (-1.0f), 0.0f, obj->parts[obj->hitDir]); { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->other), Archive_GetRootJObj(obj->animation), obj->turnTransition, Archive_GetRootJObj(obj->driver)); }; } else { { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); }; } ;
+if (obj->localPlayer) { obj->other->DriveAnimAndSkin((-1.0f), 0.0f, obj->parts[obj->hitDir]); { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->other), Archive_GetRootJObj(obj->animation), obj->turnTransition, Archive_GetRootJObj(obj->driver)); }; } else { { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); }; } ;
 float limit = 1.0f;
 float step = 0.1f;
 float value = obj->turnTransition + step;
@@ -2381,10 +2375,10 @@ else if (obj->turnBlend < (-0.9f)) {
 obj->turnBank = 15;
 if ((obj->animFrame += obj->animStep) > 60.0f) obj->animFrame = 0.0f;
 ScopedTimer timer(24);
-Object_DriveAnimAndSkin(obj->animation, obj->animFrame, 0.0f, obj->parts[15 + obj->hitDir]);
+obj->animation->DriveAnimAndSkin(obj->animFrame, 0.0f, obj->parts[15 + obj->hitDir]);
 if (obj->turnTransition < 1.0f) {
 ScopedTimer blendTimer(24);
-if (obj->localPlayer) { Object_DriveAnimAndSkin(obj->other, (-1.0f), 0.0f, obj->parts[obj->hitDir]); { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->other), Archive_GetRootJObj(obj->animation), obj->turnTransition, Archive_GetRootJObj(obj->driver)); }; } else { { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); }; } ;
+if (obj->localPlayer) { obj->other->DriveAnimAndSkin((-1.0f), 0.0f, obj->parts[obj->hitDir]); { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->other), Archive_GetRootJObj(obj->animation), obj->turnTransition, Archive_GetRootJObj(obj->driver)); }; } else { { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); }; } ;
 float limit = 1.0f;
 float step = 0.1f;
 float value = obj->turnTransition + step;
@@ -2397,10 +2391,10 @@ ScopedTimer copyTimer(24);
 }
 else {
 ScopedTimer timer(24);
-Object_DriveAnimAndSkin(obj->animation, neutralFrame, 0.0f, obj->parts[obj->hitDir]);
+obj->animation->DriveAnimAndSkin(neutralFrame, 0.0f, obj->parts[obj->hitDir]);
 if (obj->turnTransition > 0.0f) {
 ScopedTimer blendTimer(24);
-if (obj->localPlayer) { Object_DriveAnimAndSkin(obj->other, (-1.0f), 0.0f, obj->parts[obj->turnBank + obj->hitDir]); { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->other), Archive_GetRootJObj(obj->animation), 1.0f - obj->turnTransition, Archive_GetRootJObj(obj->driver)); }; } else { { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); }; } ;
+if (obj->localPlayer) { obj->other->DriveAnimAndSkin((-1.0f), 0.0f, obj->parts[obj->turnBank + obj->hitDir]); { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->other), Archive_GetRootJObj(obj->animation), 1.0f - obj->turnTransition, Archive_GetRootJObj(obj->driver)); }; } else { { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); }; } ;
 float limit = 0.0f;
 float step = 0.1f;
 float value = obj->turnTransition - step;
@@ -2420,7 +2414,7 @@ if (obj->positionJoint) {
 const float (*matrix)[4];
 if (!obj->positionJoint) matrix = 0;
 else matrix = JointMatrix_p27(obj->positionJoint);
-Object_SetAnimBinding(obj->driver, matrix, 0);
+obj->driver->SetAnimBinding((float (*)[4])matrix, 0);
 }
 Object_DriveAnimMatrix(obj->driver);
 if (obj->lastFace != obj->face) {
@@ -2502,7 +2496,7 @@ Object_BindMatrixSource(obj->shadow, obj->matrixSource, 0);
 Mtx matrix;
 PSMTXCopy(obj->matrixSource, matrix);
 matrix[1][3] += 100000.0f;
-Object_SetAnimBinding(obj->shadow, matrix, 0);
+obj->shadow->SetAnimBinding(matrix, 0);
 }
 Object_DriveAnimMatrix(obj->shadow);
 }
@@ -2518,7 +2512,7 @@ if (!(joint->flags & 0x02000000) && joint && !MatrixDirty(joint)) HSD_JObjSetMtx
 }
 if (obj->propellerJoint) obj->baseRotZ += 0.1f;
 if (obj->ponytailJoint && obj->ponytail) {
-if ((int)Object_GetAnimFrame(obj->ponytail) % 30 == 0) {
+if ((int)obj->ponytail->GetAnimFrame() % 30 == 0) {
 int frame = 0;
 float speed = Vec3_Magnitude((Vec3 *)&obj->velocity);
 if (speed > 0.6f) frame = 90;
@@ -2526,7 +2520,7 @@ else if (speed > 0.4f) frame = 60;
 else if (speed > 0.2f) frame = 30;
 Object_StartAnim(obj->ponytail, (float)frame, 1.0f, (float)(frame + 30));
 }
-Object_SetAnimBinding(obj->ponytail, JointMatrix_p27(obj->ponytailJoint), 0);
+obj->ponytail->SetAnimBinding(JointMatrix_p27(obj->ponytailJoint), 0);
 clNormal3D_Exec(obj->ponytail);
 Object_DriveAnimMatrix(obj->ponytail);
 }
@@ -2537,7 +2531,7 @@ if (obj->mslDisp) {
 if (obj->mslDisp->active == 1) {
 float (*matrix)[4];
 if (!obj->model || !obj->driver) matrix = 0;
-else matrix = (float (*)[4])Object_GetJObjLocalMatrix(obj->model);
+else matrix = obj->model->GetJObjLocalMatrix();
 Vec3f forward;
 forward.x = matrix[0][0];
 forward.y = 0.0f;
@@ -2625,13 +2619,13 @@ self->matrixSource=matrix;
 self->contextSlot=RaceContextSlot_AllocDriver(GetRaceContextPtr(),id,characterId,matrix,self,slot);
 Object_BindMatrixSource(self->model,matrix,0);
 Object_BindMatrixSource(self->driver,matrix,0);
-Object_DriveAnimAndSkin(self->driver,0.0f,1.0f,0);
+self->driver->DriveAnimAndSkin(0.0f, 1.0f, 0);
 for (int i=0;i<49;++i) {
 if (i==0) self->parts[i]=new clNormal3D((const char *)character->motion[i],0);
 else self->parts[i]=0;
 }
 self->freezeAnim=1;
-Object_DriveAnimAndSkin(self->animation,30.0f,0.0f,self->parts[0]);
+self->animation->DriveAnimAndSkin(30.0f, 0.0f, self->parts[0]);
 ObjectTree_BlendOrCopy_Timed(self->driver,Archive_GetRootJObj(self->animation),Archive_GetRootJObj(self->driver),0.0f,0);
 HeapStats_DumpForTag("model",heap);
 self->wheel[0]=(struct HSD_JObj *)ResolveJointByName(self->model,mario_cart_tire_fl_joint[characterId]);
@@ -2743,7 +2737,7 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,float
     self->contextSlot=RaceContextSlot_AllocDriver(GetRaceContextPtr(),id,characterId,matrix,self,slot);
     Object_BindMatrixSource(self->model,matrix,0);
     Object_BindMatrixSource(self->driver,matrix,0);
-    Object_DriveAnimAndSkin(self->driver, 0.0f, 1.0f, 0);
+    self->driver->DriveAnimAndSkin(0.0f, 1.0f, 0);
     for (int i=0;i<49;++i) {
         if (g_cupId!=11) {
             if (character->motion[i]) self->parts[i]=new clNormal3D((const char *)character->motion[i],0);
@@ -2757,7 +2751,7 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,float
             else self->parts[i]=0;
         }
     }
-    Object_DriveAnimAndSkin(self->animation, 30.0f, 0.0f, self->parts[0]);
+    self->animation->DriveAnimAndSkin(30.0f, 0.0f, self->parts[0]);
     BlendRoots(self,Archive_GetRootJObj(self->driver));
     HeapStats_DumpForTag("model",heap);
     self->wheel[0]=(struct HSD_JObj *)ResolveJointByName(self->model,mario_cart_tire_fl_joint[characterId]);

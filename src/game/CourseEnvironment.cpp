@@ -398,7 +398,6 @@ extern int g_courseObjectLap;
 void DistanceSwitchList_Update(SwitchList *);
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
-void Object_RenderJObjEx(void *, HSD_JObj *, int);
 void TaskBucket_DrawGroup(void *, int);
 void *CObj_GetViewMatrix_Cached(void *);
 void PSMTXCopy(void *, void *);
@@ -424,7 +423,6 @@ void *SceneDrawList_RegisterArchive(void *, int);
 void clNormal3D_SetAnimLoop(void *, float, int, float, float, float);
 int strcmp(const char *, const char *);
 void MapAnim_LoadCupGroup(void *, const char *, int, void *);
-void clNormal3D_SetFlags(void *, unsigned int, HSD_JObj *);
 #include "game/Terrain.h"
 void clPlaneHitManager_Create(void *, int);
 void Collision_RegisterSpecialFaces();
@@ -468,9 +466,9 @@ void CourseEnvironment_RenderObjects(CourseEnvironmentView *self) {
     if (self->joint48) HSD_JObjSetFlags(self->joint48, JOBJ_HIDDEN);
     if (self->models[0]) {
         if (self->joint28 && self->joint2C) {
-            Object_RenderJObjEx(self->models[0], self->joint28, 7);
+            self->models[0]->RenderJObjEx(self->joint28, 7);
             if (self->subsystem) self->subsystem->Render(1);
-            Object_RenderJObjEx(self->models[0], self->joint2C, 7);
+            self->models[0]->RenderJObjEx(self->joint2C, 7);
         } else {
             Object_RenderJObjTree(self->models[0], 7);
             if (self->subsystem) self->subsystem->Render(1);
@@ -479,7 +477,7 @@ void CourseEnvironment_RenderObjects(CourseEnvironmentView *self) {
     if (self->joint48) {
         SceneFog_Disable();
         HSD_JObjClearFlags(self->joint48, JOBJ_HIDDEN);
-        Object_RenderJObjEx(self->models[0], self->joint48, 7);
+        self->models[0]->RenderJObjEx(self->joint48, 7);
         SceneFog_Apply();
     }
     if (self->objects) {
@@ -726,9 +724,9 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
     }
     ProcessSystemTick(0);
     if (self->models[0]) {
-        if (self->joint0) clNormal3D_SetFlags(self->models[0], 0x4000000, self->joint0);
+        if (self->joint0) self->models[0]->SetFlags(0x4000000, self->joint0);
         if (!g_longRoundFlag) {
-            if (self->joint4) clNormal3D_SetFlags(self->models[0], 0x4000000, self->joint4);
+            if (self->joint4) self->models[0]->SetFlags(0x4000000, self->joint4);
             if (self->joint18) JObj_Show(self->models[0], self->joint18, 0x10);
             if (self->joint4) JObj_Show(self->models[0], self->joint4, 0x10);
             if (self->joint30) JObj_Show(self->models[0], self->joint30, 0x10);
@@ -749,7 +747,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
                 if (self->joint44) JObj_Hide(self->models[0], self->joint44, 0x10);
             }
         } else {
-            if (self->joint8) clNormal3D_SetFlags(self->models[0], 0x4000000, self->joint8);
+            if (self->joint8) self->models[0]->SetFlags(0x4000000, self->joint8);
             if (self->joint1C) JObj_Show(self->models[0], self->joint1C, 0x10);
             if (self->joint8) JObj_Show(self->models[0], self->joint8, 0x10);
             if (self->joint34) JObj_Show(self->models[0], self->joint34, 0x10);

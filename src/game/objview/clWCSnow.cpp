@@ -16,7 +16,6 @@ extern float g_randTable64[];
 extern float g_randTable48[];
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);
-void clNormal3D_SetFlags(clNormal3D *, unsigned int, int);
 void *AllocArray(unsigned long);
 }
 static const ZoneSrc sSnowZones[2] = {
@@ -40,7 +39,7 @@ clWCSnow::clWCSnow() {
     randomParam = 0;
     randomDelay = 0;
     model = new clNormal3D("ef_snow.dat", 1);
-    clNormal3D_SetFlags(model, 0x40000000, 0);
+    model->SetFlags(0x40000000, 0);
     table = new ZoneVolume(sSnowZones, 2);
     particles = (SnowParticle *)AllocArray(50 * sizeof(SnowParticle));
     for (i = 0; i < 50; i++) {

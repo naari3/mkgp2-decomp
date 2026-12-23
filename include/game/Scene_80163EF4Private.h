@@ -43,7 +43,7 @@ void CourseEnvironment_UpdateAndCullZones_Timed(void *);
 void TransitionEffect_Tick(void *);
 void KartItem_OnFallOffOrDeath(void *);
 void CoinJumpFlasher_SetArmed(void *, int);
-void ItemSelect_Reset(void *, int);
+
 int GetKartSlotCharId(int);
 void RaceResult_StoreLatest(int, int, float, float);
 int RaceResult_InsertSortedRank(int, int, float, float);

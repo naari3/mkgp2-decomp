@@ -26,7 +26,6 @@ void HSD_JObjReqAnimAll(HSD_JObj *, float);
 void HSD_JObjAnimAll(HSD_JObj *);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 unsigned char Cull_SphereVisibleEx(Vec3f *pos, Vec3f *view, float radius);
-void Object_RenderJObjEx(clNormal3D *, HSD_JObj *, int);
 void *GetKartSlotKartVariant(int);
 float *KartDriver_GetKartRootMtx(void *);
 void *GetCourseScene3D();
@@ -185,7 +184,7 @@ void clDKOstrich::Draw() {
             HSD_JObjAnimAll(birds[i].joint);
             JObjSetTranslate(birds[i].joint, &birds[i].pos);
             JObjSetRotationY(birds[i].joint, birds[i].rot);
-            Object_RenderJObjEx(model, birds[i].joint, 7);
+            model->RenderJObjEx(birds[i].joint, 7);
         }
     }
 }

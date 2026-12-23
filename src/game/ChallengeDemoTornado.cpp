@@ -14,7 +14,6 @@ void TornadoEffect_SetTerrainTypes(TornadoEffect *t, int a, int b);
 void SetAnimSpin(KartDriver *d);
 void TornadoEffect_SuppressTireEffect(TornadoEffect *t);
 void TornadoEffect_ResumeTireEffect(TornadoEffect *t, float f);
-void clNormal3D_SetFlags(clNormal3D *n, unsigned int flags, int b);
 }
 
 #include "game/types/clCGameDemoPC.h"
@@ -50,7 +49,7 @@ clCGameDemoPC::clCGameDemoPC() {
     ProcessSystemTick(0);
     obj = new clNormal3D("PL_challenge_obj.dat", 0);
     clNormal3D_SetAnimLoop(obj, 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    clNormal3D_SetFlags(obj, 0x40000000, 0);
+    obj->SetFlags(0x40000000, 0);
     g_raceCamera = 0;
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
@@ -88,7 +87,7 @@ int clCGameDemoPC::Update() {
             return 0xF;
         }
     }
-    Object_SetAnimFrame(normal, time);
+    normal->SetAnimFrame(time);
     clNormal3D_Exec(normal);
     {
         clACamera *s = scene;
@@ -99,7 +98,7 @@ int clCGameDemoPC::Update() {
         }
     }
     scene->Tick(-1.0f);
-    Object_SetAnimFrame(obj, time);
+    obj->SetAnimFrame(time);
     clNormal3D_Exec(obj);
     Vec prev;
     prev.x = matrix[0][3];

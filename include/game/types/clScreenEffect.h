@@ -8,8 +8,6 @@
 
 extern "C" {
 void __ct__10clNormal3DFPCcUc(void *, const char *, int);
-void Object_SetJObjFlagsAll(void *, int);
-void Object_SetEnabled(void *, int);
 }
 
 struct TransitionFadeInit : TransitionFade {
@@ -37,6 +35,7 @@ struct TransitionModelInit {
     unsigned char opaque[0x5C];
     TransitionModelInit() { __ct__10clNormal3DFPCcUc(this, "warp.dat", 1); }
 };
+#include "game/types/clNormal3D.h"
 #include "game/TransitionEffectMembers.h"
 typedef TransitionModelOwnerT<TransitionModelInit> TransitionModelOwner;
 struct TransitionRouletteInit {
@@ -46,8 +45,8 @@ struct TransitionRouletteInit {
     float elapsed;
     unsigned char active;
     TransitionRouletteInit() {
-        Object_SetJObjFlagsAll(holder.object, 0x200);
-        Object_SetEnabled(holder.object, 1);
+        ((clNormal3D *)holder.object)->SetJObjFlagsAll(0x200);
+        ((clNormal3D *)holder.object)->SetEnabled(1);
         remaining = 0.0f;
     }
 };

@@ -30,7 +30,6 @@ BlossomEmitter kEmitters[7] = {
 
 extern "C" {
 extern int g_courseVariantIdx;
-extern void clNormal3D_SetFlags(clNormal3D *, unsigned int, int);
 extern void *AllocArray(unsigned long);
 extern void Vec3_Normalize(const Vec3f *, Vec3f *);
 }
@@ -51,7 +50,7 @@ clWCBlossom::clWCBlossom() {
     case 2: model = new clNormal3D("ef_cherryblossom_dawn.dat", 1); break;
     default: model = new clNormal3D("ef_cherryblossom.dat", 1); break;
     }
-    clNormal3D_SetFlags(model, 0x40000000, 0);
+    model->SetFlags(0x40000000, 0);
     directions = (BlossomWind *)AllocArray(0x70);
     particles = (BlossomPetal *)AllocArray(0x13B0);
     for (i = 0; i < 7; i++) {

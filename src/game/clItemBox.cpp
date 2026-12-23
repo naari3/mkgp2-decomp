@@ -193,7 +193,6 @@ extern unsigned char Cull_SphereVisibleEx(const Vec3f *pos, Vec3f *out, float ra
 extern void Object_SetColorAlphaOnly(void *object, float alpha, int joint);
 extern void Object_SetJObjPositionXYZ(void *object, float x, float y, float z);
 extern void Object_SetJObjRotationY(void *object, float y);
-extern void *Object_GetJObjLocalMatrix(void *object);
 }
 
 static inline void clItemBox_DrawModel(clItemBox *self)
@@ -202,9 +201,9 @@ static inline void clItemBox_DrawModel(clItemBox *self)
     Object_SetJObjPositionXYZ(g_itemBoxModel, self->position.x, 8.0f + self->position.y, self->position.z);
     Object_SetJObjRotationY(g_itemBoxModel, 0.017453292519943295 * (360.0f * self->rotation));
     if (g_itemBoxBoundChannel == 0) {
-        g_itemBoxChannelA->PushTransform((float (*)[4])Object_GetJObjLocalMatrix(g_itemBoxModel));
+        g_itemBoxChannelA->PushTransform(g_itemBoxModel->GetJObjLocalMatrix());
     } else {
-        g_itemBoxChannelB->PushTransform((float (*)[4])Object_GetJObjLocalMatrix(g_itemBoxModel));
+        g_itemBoxChannelB->PushTransform(g_itemBoxModel->GetJObjLocalMatrix());
     }
 }
 

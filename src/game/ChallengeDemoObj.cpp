@@ -75,7 +75,7 @@ int clCGameDemoMR::Update() {
             return 0xF;
         }
     }
-    Object_SetAnimFrame(normal, time);
+    normal->SetAnimFrame(time);
     clNormal3D_Exec(normal);
     {
         clACamera *s = scene;
@@ -86,7 +86,7 @@ int clCGameDemoMR::Update() {
         }
     }
     scene->Tick(-1.0f);
-    Object_SetAnimFrame(obj, time);
+    obj->SetAnimFrame(time);
     clNormal3D_Exec(obj);
     Vec prev;
     prev.x = matrix[0][3];

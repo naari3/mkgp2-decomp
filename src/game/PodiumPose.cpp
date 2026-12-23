@@ -81,15 +81,11 @@ extern void HSD_JObjSetFlagsAll(HSD_JObj *jobj, unsigned int flags);
 extern HSD_JObj *ResolveJointByName(void *model, const char *name);
 extern HSD_JObj *Archive_GetRootJObj(void *model);
 extern void Object_RenderJObjTree(void *model, int mask);
-extern void Object_RenderJObjEx(void *model, HSD_JObj *jobj, int mask);
 extern void Object_DtorWithGXSync(void *model, int flag);
 extern void Object_SetJObjScaleXYZ(void *model, float x, float y, float z);
 extern void Object_SetJObjPositionVec(void *model, Vec3 *pos);
 extern void JObj_SetRotationQuat(void *model, float x, float y, float z);
-extern void Object_SetAnimFrame(void *model, float frame);
-extern void Object_ClearJObjFlagsAll(void *model, int flags);
 extern void clNormal3D_Exec(void *model);
-extern void clNormal3D_SetFlags(void *model, unsigned int set, unsigned int clear);
 extern void clNormal3D_SetAnimLoop(void *model, float b, int a, float c, float d, float e);
 extern void LObjList_ApplyForCObj(LObjList *list);
 extern void CObj_GetEyePosition(clCamera *cam, Vec3 *v);
@@ -442,8 +438,8 @@ clCSPartsPlatform::clCSPartsPlatform(unsigned char setCam) {
     chars[4] = 0;
     chars[5] = 0;
     stage = new clNormal3D("ceremony.dat", 0);
-    Object_ClearJObjFlagsAll(stage, 0x10);
-    clNormal3D_SetFlags(stage, 0x40000000, 0);
+    stage->ClearJObjFlagsAll(0x10);
+    stage->SetFlags(0x40000000, 0);
     clNormal3D_SetAnimLoop(stage, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     cam = new clCamera("ceremony.dat");
     lights = new LObjList("ceremony.dat", 1);
@@ -550,7 +546,7 @@ void clCSPartsPlatform::Update() {
             }
             Object_SetJObjPositionVec(c->model, &c->pos);
             JObj_SetRotationQuat(c->model, c->rot.x, c->rot.y, c->rot.z);
-            Object_SetAnimFrame(c->model, c->frame);
+            c->model->SetAnimFrame(c->frame);
             clNormal3D_Exec(c->model);
         }
     }
@@ -620,13 +616,13 @@ void clCSPartsPlatform::Render() {
         front = !root ? 0 : root->child;
         back = !front ? 0 : front->next;
         Object_RenderJObjTree(stage, 1);
-        Object_RenderJObjEx(stage, back, 6);
+        stage->RenderJObjEx(back, 6);
         for (i = 5; i >= 0; i--) {
             if (chars[i]) {
                 chars[i]->Draw();
             }
         }
-        Object_RenderJObjEx(stage, front, 6);
+        stage->RenderJObjEx(front, 6);
         cam->Render();
     }
 }

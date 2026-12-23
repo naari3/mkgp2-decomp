@@ -21,7 +21,7 @@ void Sci2Card_PrintReceipt_StartFlow(int, int, int);
 #define CLMENUINPUT_DTOR_DEFINED
 #include "game/types/clMenuInput.h"
 
-#include "game/types/ServiceMenu.h"
+#include "game/types/clTestMode.h"
 
 clMenuInput::~clMenuInput() {}
 
@@ -29,7 +29,7 @@ extern "C" void *OpenFullServiceMenu(void)
 {
     ServiceButtonExtra_Set(1);
     SetSyncTarget(0x35);
-    return new ServiceMenu(-1);
+    return new clTestMode(-1);
 }
 
 extern "C" void PostRace_StartScoreEntryFlow(void)

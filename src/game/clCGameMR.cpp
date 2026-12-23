@@ -79,7 +79,6 @@ extern void HSD_StateInvalidate(int state);
 #include "game/SpriteGroupCreate.h"
 extern void ItemObjectManager_Render(void);
 #include "game/car.h"
-void Object_RenderJObjEx(void *o, void *node, int mask);
 #include "game/LakituStart.h"
 #include "game/TransitionEffect.h"
 #include "game/TransparentDraw.h"
@@ -157,7 +156,6 @@ void HUD_RegisterOverlay(void *hud, int id, int arg);
 int MiniGame_GetTimerValue(void);
 #include "game/PreloadEffectResources.h"
 float *MiniGame_GetCourseData(void);
-void clNormal3D_SetFlags(void *o, unsigned int flags, int arg);
 void *Archive_GetRootJObj(void *o);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 void clNormal3D_SetAnimLoop(void *obj, float a, int arg, float b, float c, float d);
@@ -844,7 +842,7 @@ void clCGameMR::Draw()
                     HSD_JObjSetRotation(slot->bufA[j], &q);
                     HSD_JObjGetScale(slot->bufB[j], &v);
                     HSD_JObjSetScale(slot->bufA[j], &v);
-                    Object_RenderJObjEx(slot->objA, slot->bufA[j], 7);
+                    slot->objA->RenderJObjEx(slot->bufA[j], 7);
                 }
             }
         }

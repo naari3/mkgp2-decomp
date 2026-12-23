@@ -21,9 +21,9 @@ clDNStartCamera::clDNStartCamera(HSD_JObj *at) {
     HSD_JObjSetFlags(Archive_GetRootJObj(flash), 0x200);
     clNormal3D_SetAnimLoop(cam, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     if (at) {
-        Object_SetJObjPositionX(cam, JObjGetTranslationX(at));
-        Object_SetJObjPositionY(cam, JObjGetTranslationY(at));
-        Object_SetJObjPositionZ(cam, JObjGetTranslationZ(at));
+        cam->SetJObjPositionX(JObjGetTranslationX(at));
+        cam->SetJObjPositionY(JObjGetTranslationY(at));
+        cam->SetJObjPositionZ(JObjGetTranslationZ(at));
     }
     char c = 'a';
     for (int i = 0; i < 10; i++) {

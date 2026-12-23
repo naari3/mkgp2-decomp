@@ -1,7 +1,5 @@
 #include "game/objview/part_render_private.h"
 extern "C" {
-void Object_SetAnimFrame(clNormal3D *, float);
-void Object_SetAnimBinding(clNormal3D *, Mtx, int);
 void Object_DriveAnimMatrix(clNormal3D *);
 }
 #include "game/types/clMapEffectParts.h"
@@ -174,8 +172,8 @@ void clRBShootingStar::Draw() {
             pos.y = p->matrix[1][3];
             pos.z = p->matrix[2][3];
             if (Cull_SphereVisible(&pos, 50.0f)) {
-                Object_SetAnimFrame(o->model, p->age);
-                Object_SetAnimBinding(o->model, p->matrix, 0);
+                o->model->SetAnimFrame(p->age);
+                o->model->SetAnimBinding(p->matrix, 0);
                 clNormal3D_Exec(o->model);
                 Object_DriveAnimMatrix(o->model);
                 Object_RenderJObjTree(o->model, 7);

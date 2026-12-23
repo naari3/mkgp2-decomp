@@ -518,7 +518,6 @@ struct SpriteSlotInit {
     Vec position;
 };
 extern "C" {
-void Object_SetJObjFlagsAll(clNormal3D*, unsigned int);
 void GetSpawnPosition(Vec*, float, float, float);
 
 static inline float SpriteSlotInit_GetFrame(SpriteSlotInit *slot)
@@ -546,8 +545,8 @@ void SpriteSlot_InitLoop(SpriteSlotInit* self, unsigned char modelIndex)
     self->state = 0;
     self->modelIndex = modelIndex;
     self->object = new clNormal3D(g_itemDescriptorTable[modelIndex].model, 1);
-    Object_SetJObjFlagsAll(self->object, 0x800);
-    Object_SetAnimSpeed(self->object, 0.0f);
+    self->object->SetJObjFlagsAll(0x800);
+    self->object->SetAnimSpeed(0.0f);
     self->speed = 1.0f;
     self->looping = 1;
     self->scale = 1.0f;
@@ -557,7 +556,7 @@ void SpriteSlot_InitLoop(SpriteSlotInit* self, unsigned char modelIndex)
         float scaleFrame = SpriteSlotInit_GetFrame(self);
         clNormal3D_SetAnimLoop(self->object, scaleFrame, 0,
             1.0f, 0.0f, 0.0f);
-        Object_SetAnimSpeed(self->object, 0.0f);
+        self->object->SetAnimSpeed(0.0f);
     }
 }
 }
@@ -579,7 +578,7 @@ void SpriteSlot_InitNonLoop(SpriteSlotInit* self, unsigned char modelIndex)
     self->state = 1;
     self->modelIndex = modelIndex;
     self->object = new clNormal3D(g_itemDescriptorTable[modelIndex].model, 1);
-    Object_SetAnimSpeed(self->object, 0.0f);
+    self->object->SetAnimSpeed(0.0f);
     self->speed = 1.0f;
     self->looping = 1;
     self->scale = 1.0f;
@@ -589,7 +588,7 @@ void SpriteSlot_InitNonLoop(SpriteSlotInit* self, unsigned char modelIndex)
         float scaleFrame = SpriteSlotInit_GetFrame(self);
         clNormal3D_SetAnimLoop(self->object, scaleFrame, 0,
             1.0f, 0.0f, 0.0f);
-        Object_SetAnimSpeed(self->object, 0.0f);
+        self->object->SetAnimSpeed(0.0f);
     }
 }
 }

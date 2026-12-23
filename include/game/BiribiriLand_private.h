@@ -10,7 +10,7 @@ typedef struct BiribiriObstacle {
     unsigned char pad[3];
 } BiribiriObstacle;
 typedef struct BiribiriObstacles {
-    void *model[7];
+    struct clNormal3D *model[7];
     BiribiriObstacle obstacles[9];
 } BiribiriObstacles;
 #include "game/types/HSD_ClassInfo.h"

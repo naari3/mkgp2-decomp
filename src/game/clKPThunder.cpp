@@ -87,9 +87,6 @@ void __assert(char *, int, char *);
 unsigned char Cull_SphereVisible(float *, float);
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
-void Object_SetJObjPositionX(clNormal3D *, float);
-void Object_SetJObjPositionY(clNormal3D *, float);
-void Object_SetJObjPositionZ(clNormal3D *, float);
 void Object_SetJObjRotationX(clNormal3D *, float);
 void Object_SetJObjRotationY(clNormal3D *, float);
 void Object_SetJObjRotationZ(clNormal3D *, float);
@@ -114,11 +111,11 @@ static inline void Check(HSD_JObj *j, int line) {
 #define Clamp01(value) ((value) < 0.0f ? 0.0f : ((value) > 1.0f ? 1.0f : (value)))
 static inline void ApplyTransform(clKPThunder *s, HSD_JObj *j) {
     Check(j, 0x3F1);
-    Object_SetJObjPositionX(s->modelB, j->translate.x);
+    s->modelB->SetJObjPositionX(j->translate.x);
     Check(j, 0x3FD);
-    Object_SetJObjPositionY(s->modelB, j->translate.y);
+    s->modelB->SetJObjPositionY(j->translate.y);
     Check(j, 0x409);
-    Object_SetJObjPositionZ(s->modelB, j->translate.z);
+    s->modelB->SetJObjPositionZ(j->translate.z);
     Check(j, 0x2EC);
     Object_SetJObjRotationX(s->modelB, j->rotate.x);
     Check(j, 0x2FA);
@@ -126,11 +123,11 @@ static inline void ApplyTransform(clKPThunder *s, HSD_JObj *j) {
     Check(j, 0x308);
     Object_SetJObjRotationZ(s->modelB, j->rotate.z);
     Check(j, 0x3F1);
-    Object_SetJObjPositionX(s->modelA, j->translate.x);
+    s->modelA->SetJObjPositionX(j->translate.x);
     Check(j, 0x3FD);
-    Object_SetJObjPositionY(s->modelA, j->translate.y);
+    s->modelA->SetJObjPositionY(j->translate.y);
     Check(j, 0x409);
-    Object_SetJObjPositionZ(s->modelA, j->translate.z);
+    s->modelA->SetJObjPositionZ(j->translate.z);
     Check(j, 0x2EC);
     Object_SetJObjRotationX(s->modelA, j->rotate.x);
     Check(j, 0x2FA);

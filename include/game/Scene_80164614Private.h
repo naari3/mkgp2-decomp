@@ -84,10 +84,10 @@ void Scene3D_SetupProjection(clCamera *, float, float);
 float RaceScene_GetPerspFovyForCup();
 void CObj_UpdatePerspParam(clCamera *, float);
 void LakituStart_SetCountdownHoldFrames(void *, int);
-void ItemSelect_AddSlotItem(void *, int, int);
+
 void CourseBgm_Load();
 void PreloadEffectResources(int);
-int ItemSelect_GetSlotItemId(void *, int);
+
 void PreloadItemResources(int);
 void *GetEnemyParam();
 void clEnemyParam_FillItemListIds(void *, int, int, int);

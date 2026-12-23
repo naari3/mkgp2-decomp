@@ -139,7 +139,7 @@ struct KartDriver {
     /* 0x358 */ int rankIcon;  /* RankSlot icon: the display buffer index or the camera peer */
     /* 0x35C */ struct KartHelper *fAllDisp;  /* clFAllDisp (localPlayer == 1 only) */
     /* 0x360 */ struct KartHelper *mslDisp;  /* clMslDisp (localPlayer == 1 only) */
-    /* 0x364 */ void *itemSelect;  /* the kart's ItemSelect */
+    /* 0x364 */ struct ItemSelect *itemSelect;  /* the kart's ItemSelect */
     /* 0x368 */ unsigned char freezeAnim;
     /* 0x36C */ float spinAngle;  /* AnimState_UpdateEquipped spins the held item */
     /* 0x370 */ int spinFrame;

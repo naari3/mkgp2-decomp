@@ -392,6 +392,14 @@ Caster_Clear	Clear__6CasterFv
 Caster_Setup	Setup__6CasterFP8HSD_JObjUc
 clMrrDisp2_CalcCenter	CalcCenter__10clMrrDisp2FiPC13RivalPosition
 clMrrDisp2_UpdateFaces	UpdateFaces__10clMrrDisp2Fv
+clItemBoxManager_Draw_Inner	Draw_Inner__16clItemBoxManagerFv
+clItemBoxManager_Update_Inner	Update_Inner__16clItemBoxManagerFv
+ItemSelect_OnDropAllCancel	OnDropAllCancel__10ItemSelectFP10KartDriver
+ItemSelect_GiveItemOrQueueDrop	GiveItemOrQueueDrop__10ItemSelectFP10KartDriveriUc
+ItemSelect_StartRouletteSpin	StartRouletteSpin__10ItemSelectFP10KartDriverii
+ItemSelect_GetSlotItemId	GetSlotItemId__10ItemSelectFi
+ItemSelect_AddSlotItem	AddSlotItem__10ItemSelectFii
+ItemSelect_Reset	Reset__10ItemSelectFUc
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -1012,6 +1020,18 @@ Offset- or number-style names left alone, and why:
   v14 -> pos, f20 -> scale, owner -> kart, mtxA/mtxB -> mtx[2], and the
   effect's pad20 -> faceScale.
 
+## Stand-in classes replaced by the real ones (12-23, fable thread)
+
+- ServiceMenu (clMenuInput.cpp, BootDispatcher.cpp, ServiceButtonPrivate.h)
+  is clTestMode, now in include/game/types/clTestMode.h (was defined in
+  CardCreate_Page.cpp); its Tick() is the real `int Update()`.
+- LifecycleListener (PCBCheck.c) is PcbListener, now in
+  include/game/types/PcbListener.h; g_pcbListener is a `PcbListener *` and
+  PCBComm_Shutdown deletes it instead of calling PcbListener_Dtor.
+- EffectObj (HomingMarker.cpp) is TPLHolder, now in
+  include/game/types/TPLHolder.h (was defined in G2DLoad.cpp).
+  include/game/types/ServiceMenu.h and EffectObj.h are gone.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
@@ -1051,3 +1071,31 @@ Offset- or number-style names left alone, and why:
   HSD_MObjSetup render mode, the fourth an unsigned char "bind now").
   GXChannel_PushChannelColors stays a C function. Callers in clItemBox.cpp,
   objview/*, clCGameKP.cpp and CoinSystem.c call the members.
+- 12-23, lane 1: clNormal3D members (no C region calls them), in
+  include/game/types/clNormal3D.h: clNormal3D_Load -> Load__10clNormal3DFPCciUc,
+  Object_ReleaseAnimResource -> ReleaseAnimResource__10clNormal3DFv,
+  Object_SetEnabled -> SetEnabled__10clNormal3DFUc,
+  Object_ClearJObjFlagsAll -> ClearJObjFlagsAll__10clNormal3DFUi,
+  Object_SetJObjPositionX/Y/Z -> SetJObjPositionX/Y/Z__10clNormal3DFf,
+  Object_SetJObjScaleVec -> SetJObjScaleVec__10clNormal3DFPf,
+  Object_GetJObjRotationX/Z -> GetJObjRotationX/Z__10clNormal3DFv,
+  Object_GetJObjLocalMatrix -> GetJObjLocalMatrix__10clNormal3DFv (returns
+  float (*)[4]), Object_GetAnimFrame -> GetAnimFrame__10clNormal3DFv,
+  Object_DriveAnimAndSkin -> DriveAnimAndSkin__10clNormal3DFffP10clNormal3D,
+  Object_SetAnimBinding -> SetAnimBinding__10clNormal3DFPA4_fP8HSD_JObj,
+  Object_RenderJObjEx -> RenderJObjEx__10clNormal3DFP8HSD_JObji. The other
+  Object_* / clNormal3D_* functions stay free: C regions (SpriteSlot.c,
+  BananaField.c, TornadoEffect.c, NokoNoko.c, LapBanner.c,
+  DrawEffectSpriteFx.c, CoinSystem.c) call them. Port patch file touched:
+  KartItem.cpp (call sites of GetJObjLocalMatrix / DriveAnimAndSkin /
+  SetAnimBinding / GetAnimFrame; KartDriver_GetKartRootMtx's body).
+  Member types fixed on the way: clCSOrgKartModel::kartMtx is float (*)[4],
+  BiribiriObstacles::model is clNormal3D *[7], clCSPartsSales::stage is
+  clNormal3D *, the cLNormal3DWrap slot's joint is HSD_JObj *.
+- 12-23, lane 1: four more clNormal3D members (their .c callers are all in
+  `#pragma cplusplus on` parts): clNormal3D_SetFlags ->
+  SetFlags__10clNormal3DFUiP8HSD_JObj, Object_SetJObjFlagsAll ->
+  SetJObjFlagsAll__10clNormal3DFUi, Object_SetAnimSpeed ->
+  SetAnimSpeed__10clNormal3DFf, Object_SetAnimFrame ->
+  SetAnimFrame__10clNormal3DFf. Object_SetJObjPositionVec stays free for now:
+  its callers pass Vec, Vec3 and Vec3f, three separate structs.
