@@ -106,7 +106,7 @@ static ShellPileConfig sPile44 = { 72, "item_m_center_joint", "item_m_block_join
  * owning kart's motion, and fades out after 30 frames. */
 
 #include "game/Mtx_TransposeToMtx44.h"
-extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
+#include "game/DbgScene_CopyMatrix3x4Transpose.h"
 
 static inline void Timer_Tick(unsigned int *t)
 {
