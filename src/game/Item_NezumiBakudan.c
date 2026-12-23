@@ -193,7 +193,8 @@ extern double sin(double);
 void Item_Tick_NezumiBakudan(ItemObject *self)
 {
     OrbitItemWork *sub = (OrbitItemWork *)self->work;
-    unsigned char *o;
+    ItemObject *o;
+    unsigned char *fx;
     Vec wp;
     Vec pos;
     Vec rot;
@@ -254,9 +255,9 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
         case 0:
             o = ItemObject_SpawnWithAlias(0x64, 0xFF);
             if (o) {
-                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
-                *(int *)(o + 0x180) = (int)sub->owner;
-                *(int *)(o + 0x184) = (int)sub->driver;
+                Vec3_Copy(&o->position, &self->position);
+                o->common.owner = sub->owner;
+                o->common.driver = sub->driver;
             }
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
@@ -265,9 +266,9 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
         case 4:
             o = ItemObject_SpawnWithAlias(0x64, 0xFF);
             if (o) {
-                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
-                *(int *)(o + 0x180) = (int)sub->owner;
-                *(int *)(o + 0x184) = (int)sub->driver;
+                Vec3_Copy(&o->position, &self->position);
+                o->common.owner = sub->owner;
+                o->common.driver = sub->driver;
             }
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
@@ -279,9 +280,9 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
         case 5:
             o = ItemObject_SpawnWithAlias(0x64, 0xFF);
             if (o) {
-                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
-                *(int *)(o + 0x180) = (int)sub->owner;
-                *(int *)(o + 0x184) = (int)sub->driver;
+                Vec3_Copy(&o->position, &self->position);
+                o->common.owner = sub->owner;
+                o->common.driver = sub->driver;
             }
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
@@ -306,9 +307,9 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
     if (sub->fx) {
         JointByName_GetWorldPosition(&wp, &self->sprite, "item_spark_joint");
         VfxEffect_UpdateTwoChildSpinAndSound_Helper(sub->fx, wp, self->scale, self->sprite.alpha);
-        o = DrawEffect_SpawnDirect((void *)Effect_Burst_Res8F_Update);
-        Vec3_Copy((Vec *)(o + 0x8C), &wp);
-        Effect_Burst_Res8F_Update(o);
+        fx = DrawEffect_SpawnDirect((void *)Effect_Burst_Res8F_Update);
+        Vec3_Copy((Vec *)(fx + 0x8C), &wp);
+        Effect_Burst_Res8F_Update(fx);
     }
     ItemObject_TickTimer(&sub->timers[0]);
     ItemObject_TickTimer(&sub->timers[1]);

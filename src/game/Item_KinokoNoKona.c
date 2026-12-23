@@ -55,18 +55,18 @@ static void Item_KinokoNoKona_TetherToKart(ItemObject *self, ItemWorkCommon *w)
 
 static void Item80100828_SpawnAndFade(ItemObject *self, ItemWorkCommon *w)
 {
-    unsigned char *p;
+    ItemObject *p;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
         p = ItemObject_SpawnWithAlias(0x66, 0xFF);
         if (p != 0) {
-            p[0x1DC] = w->aliased;
-            *(unsigned int *)(p + 0x1E0) = (unsigned int)w->aliasKind;
-            Vec3_Copy((Vec *)(p + 0xA0), &self->position);
-            Vec3_Copy((Vec *)(p + 0xB8), &self->velocity);
-            *(unsigned int *)(p + 0x180) = (unsigned int)w->owner;
-            *(unsigned int *)(p + 0x184) = (unsigned int)w->driver;
+            *(unsigned char *)&p->common.aliased = w->aliased; /* stored as a plain byte: the target reloads after it */
+            p->common.aliasKind = w->aliasKind;
+            Vec3_Copy(&p->position, &self->position);
+            Vec3_Copy(&p->velocity, &self->velocity);
+            p->common.owner = w->owner;
+            p->common.driver = w->driver;
         }
         self->step++;
     case ITEM_STEP_RUN:

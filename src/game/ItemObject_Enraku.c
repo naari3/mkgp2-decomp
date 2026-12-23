@@ -91,18 +91,18 @@ static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *w)
 
 static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w)
 {
-    unsigned char *o;
+    ItemObject *o;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
         o = ItemObject_SpawnWithAlias(0x65, 0xFF);
         if (o != 0) {
-            o[0x1DC] = w->shellColor;
-            *(int *)(o + 0x1E0) = w->shellTimer;
-            Vec3_Copy((Vec *)(o + 0xA0), &self->position);
-            Vec3_Copy((Vec *)(o + 0xB8), &self->velocity);
-            *(void **)(o + 0x180) = w->owner;
-            *(void **)(o + 0x184) = w->driver;
+            o->common.aliased = w->shellColor;
+            o->common.aliasKind = w->shellTimer;
+            Vec3_Copy(&o->position, &self->position);
+            Vec3_Copy(&o->velocity, &self->velocity);
+            o->common.owner = w->owner;
+            o->common.driver = w->driver;
         }
         Enraku_KillSmoke(w);
         self->step++;
@@ -328,7 +328,7 @@ extern void Effect_SmokeCloud_DriveSubslots(unsigned char *e, Vec pos, Vec dir, 
 void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
 {
     EnrakuWork *w = (EnrakuWork *)(self->work);
-    unsigned char *o;
+    ItemObject *o;
     Vec jp;
     Vec d;
 
@@ -371,12 +371,12 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
             case ITEM_STEP_SETUP:
                 o = ItemObject_SpawnWithAlias(0x65, 0xFF);
                 if (o != 0) {
-                    o[0x1DC] = w->shellColor;
-                    *(int *)(o + 0x1E0) = w->shellTimer;
-                    Vec3_Copy((Vec *)(o + 0xA0), &self->position);
-                    Vec3_Copy((Vec *)(o + 0xB8), &self->velocity);
-                    *(void **)(o + 0x180) = w->owner;
-                    *(void **)(o + 0x184) = w->driver;
+                    o->common.aliased = w->shellColor;
+                    o->common.aliasKind = w->shellTimer;
+                    Vec3_Copy(&o->position, &self->position);
+                    Vec3_Copy(&o->velocity, &self->velocity);
+                    o->common.owner = w->owner;
+                    o->common.driver = w->driver;
                 }
                 Enraku_KillSmoke(w);
                 self->step++;

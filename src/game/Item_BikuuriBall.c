@@ -212,7 +212,7 @@ void Item_Tick_BikuuriBall(ItemObject *self)
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     Vec pos;
     Vec rot;
-    unsigned char *o;
+    ItemObject *o;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -231,11 +231,11 @@ void Item_Tick_BikuuriBall(ItemObject *self)
         case 0:
             o = ItemObject_SpawnWithAlias(0x68, 0xFF);
             if (o) {
-                o[0x1DC] = sub->aliased;
-                *(int *)(o + 0x1E0) = sub->aliasKind;
-                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
-                *(int *)(o + 0x180) = (int)sub->owner;
-                *(int *)(o + 0x184) = (int)sub->driver;
+                *(unsigned char *)&o->common.aliased = sub->aliased; /* stored as a plain byte: the target reloads after it */
+                o->common.aliasKind = sub->aliasKind;
+                Vec3_Copy(&o->position, &self->position);
+                o->common.owner = sub->owner;
+                o->common.driver = sub->driver;
             }
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
@@ -247,11 +247,11 @@ void Item_Tick_BikuuriBall(ItemObject *self)
         case 4:
             o = ItemObject_SpawnWithAlias(0x68, 0xFF);
             if (o) {
-                o[0x1DC] = sub->aliased;
-                *(int *)(o + 0x1E0) = sub->aliasKind;
-                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
-                *(int *)(o + 0x180) = (int)sub->owner;
-                *(int *)(o + 0x184) = (int)sub->driver;
+                *(unsigned char *)&o->common.aliased = sub->aliased; /* stored as a plain byte: the target reloads after it */
+                o->common.aliasKind = sub->aliasKind;
+                Vec3_Copy(&o->position, &self->position);
+                o->common.owner = sub->owner;
+                o->common.driver = sub->driver;
             }
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
@@ -263,11 +263,11 @@ void Item_Tick_BikuuriBall(ItemObject *self)
         case 7:
             o = ItemObject_SpawnWithAlias(0x68, 0xFF);
             if (o) {
-                o[0x1DC] = sub->aliased;
-                *(int *)(o + 0x1E0) = sub->aliasKind;
-                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
-                *(int *)(o + 0x180) = (int)sub->owner;
-                *(int *)(o + 0x184) = (int)sub->driver;
+                *(unsigned char *)&o->common.aliased = sub->aliased; /* stored as a plain byte: the target reloads after it */
+                o->common.aliasKind = sub->aliasKind;
+                Vec3_Copy(&o->position, &self->position);
+                o->common.owner = sub->owner;
+                o->common.driver = sub->driver;
             }
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
@@ -276,11 +276,11 @@ void Item_Tick_BikuuriBall(ItemObject *self)
         case 8:
             o = ItemObject_SpawnWithAlias(0x68, 0xFF);
             if (o) {
-                o[0x1DC] = sub->aliased;
-                *(int *)(o + 0x1E0) = sub->aliasKind;
-                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
-                *(int *)(o + 0x180) = (int)sub->owner;
-                *(int *)(o + 0x184) = (int)sub->driver;
+                *(unsigned char *)&o->common.aliased = sub->aliased; /* stored as a plain byte: the target reloads after it */
+                o->common.aliasKind = sub->aliasKind;
+                Vec3_Copy(&o->position, &self->position);
+                o->common.owner = sub->owner;
+                o->common.driver = sub->driver;
             }
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
@@ -289,11 +289,11 @@ void Item_Tick_BikuuriBall(ItemObject *self)
         case 5:
             o = ItemObject_SpawnWithAlias(0x68, 0xFF);
             if (o) {
-                o[0x1DC] = sub->aliased;
-                *(int *)(o + 0x1E0) = sub->aliasKind;
-                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
-                *(int *)(o + 0x180) = (int)sub->owner;
-                *(int *)(o + 0x184) = (int)sub->driver;
+                *(unsigned char *)&o->common.aliased = sub->aliased; /* stored as a plain byte: the target reloads after it */
+                o->common.aliasKind = sub->aliasKind;
+                Vec3_Copy(&o->position, &self->position);
+                o->common.owner = sub->owner;
+                o->common.driver = sub->driver;
             }
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;

@@ -139,6 +139,7 @@ static inline void GreenShell_Spin(ItemObject *self, GreenShellWork *w)
 static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTimer)
 {
     unsigned char *e;
+    ItemObject *o;
     int i;
     Vec v;
     Vec s;
@@ -162,15 +163,15 @@ static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int c
         }
         break;
     case ITEM_BLACK_KOURA:
-        e = ItemObject_SpawnWithAlias(0x63, 0xFF);
-        if (e != 0) {
-            e[0x1DC] = w->shellColor;
+        o = ItemObject_SpawnWithAlias(0x63, 0xFF);
+        if (o != 0) {
+            o->common.aliased = w->shellColor;
             if (copyTimer) {
-                *(int *)(e + 0x1E0) = w->shellTimer;
+                o->common.aliasKind = w->shellTimer;
             }
-            Vec3_Copy((Vec *)(e + 0xA0), &self->position);
-            *(void **)(e + 0x180) = w->owner;
-            *(void **)(e + 0x184) = w->driver;
+            Vec3_Copy(&o->position, &self->position);
+            o->common.owner = w->owner;
+            o->common.driver = w->driver;
         }
         break;
     }
