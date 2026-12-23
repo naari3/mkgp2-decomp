@@ -1644,7 +1644,7 @@ C_REGION_BEGIN
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 #include "game/clGameMain.h"
-extern void CourseData_GetOrCreate(int a, int b, int c);
+#include "game/clLineManager.h"
 extern void CourseObjectManager_Init();
 extern void HUD_RegisterOverlay(void *hud, int id, int arg);
 extern void ItemObjectManager_Init();

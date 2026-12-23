@@ -181,7 +181,7 @@ unsigned char* SyncSlot_GetHostSend();
 #include "game/clRom.h"
 #include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
-void CourseData_GetOrCreate(int, int, int);
+#include "game/clLineManager.h"
 void* GetCourseDataPtr();
 HSD_LObj *HSD_LObjLoadDesc(void *);
 #include "game/BootDispatcher.h"
