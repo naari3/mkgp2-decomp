@@ -1023,12 +1023,12 @@ const char *g_jointNameHandPa = "chara_robo_mario_hand_pa_joint";
 const char *g_jointNameHead = "chara_robo_mario_head_null_joint";
 /* The strings of KartDriver::InitFull, file-local so that the function reaches
  * them through the unit's .rodata anchor. */
-static const char lbl_802EAD0C[20] = "item_bazooka.dat";
-static const char lbl_802EAD20[36] = "item_bazooka_item_position_joint";
-static const char lbl_802EAD44[28] = "item_bazooka_banana_joint";
-static const char lbl_802EAD60[32] = "item_bazooka_doku_banana_joint";
-static const char lbl_802EAD80[32] = "item_bazooka_dash_kinoko_joint";
-static const char lbl_802EADA0[28] = "item_bazooka_killer_joint";
+static const char sBazookaModelFile[20] = "item_bazooka.dat";
+static const char sBazookaItemJoint[36] = "item_bazooka_item_position_joint";
+static const char sBazookaBananaJoint[28] = "item_bazooka_banana_joint";
+static const char sBazookaPoisonBananaJoint[32] = "item_bazooka_doku_banana_joint";
+static const char sBazookaDashMushroomJoint[32] = "item_bazooka_dash_kinoko_joint";
+static const char sBazookaKillerJoint[28] = "item_bazooka_killer_joint";
 extern const char KartDriver_InitFull_rodata_802EADBC[40] = "!(jobj->flags & JOBJ_USE_QUATERNION)";
 static const char sMametchiHappyHeadJoint[32] = "hchara_mametch_haed_happy_joint";
 static const char sMametchiNormalHeadJoint[32] = "chara_mametch_haed_normal_joint";
@@ -2806,15 +2806,15 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
         void *camera=g_raceCamera;
         ((clShadow *)camera)->AddObject(Archive_GetRootJObj(this->shadow));
     } else this->shadow=0;
-    this->accessory=new clNormal3D((const char *)lbl_802EAD0C,0);
+    this->accessory=new clNormal3D(sBazookaModelFile,0);
     if (this->accessory) {
         this->showAccessory=0;
         this->equipTimer=0;
-        this->bazookaItemJoint=ResolveJointByName(this->accessory,lbl_802EAD20);
-        this->bazookaBananaJoint=ResolveJointByName(this->accessory,lbl_802EAD44);
-        this->bazookaPoisonBananaJoint=ResolveJointByName(this->accessory,lbl_802EAD60);
-        this->bazookaDashMushroomJoint=ResolveJointByName(this->accessory,lbl_802EAD80);
-        this->bazookaKillerJoint=ResolveJointByName(this->accessory,lbl_802EADA0);
+        this->bazookaItemJoint=ResolveJointByName(this->accessory,sBazookaItemJoint);
+        this->bazookaBananaJoint=ResolveJointByName(this->accessory,sBazookaBananaJoint);
+        this->bazookaPoisonBananaJoint=ResolveJointByName(this->accessory,sBazookaPoisonBananaJoint);
+        this->bazookaDashMushroomJoint=ResolveJointByName(this->accessory,sBazookaDashMushroomJoint);
+        this->bazookaKillerJoint=ResolveJointByName(this->accessory,sBazookaKillerJoint);
     }
     if (this->localPlayer==1) {
         this->fAllDisp=(struct KartHelper *)new HUD28();
