@@ -4370,7 +4370,7 @@ void DrawEffect_Cb_KartWheel_DualSpawn(DrawEffect *self)
         return;
     }
     {
-        ItemEffectBus *st = *(ItemEffectBus **)(d->driver + 0x304);
+        ItemEffectBus *st = d->driver->itemBus;
         int active = 0;
         if (has_flag(st, 8ULL)) {
             active = 1;
