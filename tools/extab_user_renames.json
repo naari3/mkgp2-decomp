@@ -7423,7 +7423,7 @@
     "@243": "@etb_8000D764",
     "@244": "@eti_80025040"
   },
-  "src/game/WarpDashMgr.c": {
+  "src/game/WarpDashMgr.cpp": {
     "__ct__11WarpDashMgrFiUcUcUc": "WarpDashMgr_Init",
     "__ct__8WarpZoneFPC8WarpNode": "WarpZone_CalcEdgeVectors",
     "__ct__10WarpCornerFv": "__ct__14SpecialFaceVecFv",

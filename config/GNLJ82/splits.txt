@@ -1083,7 +1083,7 @@ game/RankLog.cpp:
 	.sbss       start:0x806D13D0 end:0x806D1458
 	.sdata2     start:0x806D4910 end:0x806D4DE8
 
-game/WarpDashMgr.c:
+game/WarpDashMgr.cpp:
 	extab       start:0x80009E04 end:0x80009ED0
 	extabindex  start:0x800225A4 end:0x80022640
 	.text       start:0x800A8D34 end:0x800A9D84
