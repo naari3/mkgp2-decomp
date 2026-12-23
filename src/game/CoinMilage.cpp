@@ -122,8 +122,7 @@ extern int g_characterId;
 extern int g_coinMilestoneRewards[57];
 
 int GetCoinMilage(void *playerData);
-void CardReward_PickForCategory(int character);
-int CardReward_GetPicked(void);
+#include "game/CardReward.h"
 #include "game/Debug.h"
 
 void SetCoinCount(int n) {

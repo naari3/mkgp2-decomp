@@ -79,7 +79,7 @@ clSceneInterface *clCSSceneGetTitle_Create(void);
 void PlayerData_AllCupsCleared3rd(PlayerData *pd, int cc);
 unsigned char PlayerData_HasItem(PlayerData *pd, int item, int flag);
 void SetTableVariant(int mode);
-int CardReward_GetItem(void);
+#include "game/CardReward.h"
 unsigned char VsBonus_IsEnabled(void);
 unsigned char has_title_changed(void);
 /* s32 (long) in the original: the conversion into the int local loads it

@@ -198,7 +198,7 @@ unsigned char ServiceValue_Get(void);
 void *CupRoundTable_GetInstance(void);
 int CupRoundTable_GetCourse(void *p, int a, int b);
 int CupRoundTable_GetVariant(void *p, int a, int b);
-int CardReward_Pick(int a, int b);
+#include "game/CardReward.h"
 void CupRoundTable_Destroy(void);
 }
 

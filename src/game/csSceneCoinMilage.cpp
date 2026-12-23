@@ -111,7 +111,7 @@ void TexMgr_Apply(void *t);
 
 void CardSession_Start(int a);
 void CardSession_AbortForService(void);
-int CardReward_PickForCategory(int chara);
+#include "game/CardReward.h"
 int GetCoinMilageBeforeRace(void);
 int GetExtraBattleBonus(void);
 int GetBattleBonus(void);
