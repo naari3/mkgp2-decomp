@@ -1,6 +1,5 @@
 
 /* sdata symbols referenced from asm */
-extern unsigned char lbl_806D7CC0[4];
 /*
  * 0x80147470..0x8014CE74: race HUD controllers (lap/record panels,
  * countdowns and their text holders).
@@ -10,10 +9,6 @@ extern unsigned char lbl_806D7CC0[4];
 #include "game/clsound/ClSound.h"
 #include "game/types/VObj.h"
 #include "game/types/PlayerData.h"
-
-
-
-
 
 #include "game/types/LapSlot.h"
 
@@ -25,13 +20,6 @@ extern unsigned char lbl_806D7CC0[4];
 
 struct HudResSet;
 
-
-
-
-
-
-
-
 /* TOP-END */
 
 extern "C" {
@@ -39,49 +27,22 @@ const char *GetTextureByIdAndLang(int id, int lang);
 #include "game/SpriteHandle.h"
 #include "game/TextRenderer_Draw.h"
 extern int g_cupId;
-extern const float lbl_806D7C2C;
 void *GetInputManager(void);
 class clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
-extern const float lbl_806D7C38;
-extern const float lbl_806D7C40;
 #include "game/SpriteGroupCreate.h"
 void clCSModel_SetAlpha(void *model, float a);
 void clCSModel_SetRotationY(void *m, float a);
 void clCSModel_SetScale(void *m, float x, float y, float z);
 void clCSModel_SetScreenPos(void *m, float x, float y);
-extern const float lbl_806D7C74;
-extern const float lbl_806D7C78;
-extern const float lbl_806D7C7C;
-extern const float lbl_806D7C80;
-extern const float lbl_806D7C84;
-extern const float lbl_806D7C88;
-extern const float lbl_806D7C8C;
 #include "game/LUT_Trig.h"
 int rand(void);
-extern const float lbl_806D7C6C;
-extern const float lbl_806D7C90;
 extern void CardName_ReleaseTexture();
 #include "game/StrPcbDevice.h"
 int GetCoinCount(void);
 void clCSModel_SetPos(void *m, float x, float y, float z);
 void clCSModel_SetScreenScale(void *m, float a, float b);
-extern const float lbl_806D7C98;
 extern "C" void DebugPrintf(const char *, ...);
 extern unsigned long strlen(const char *);
-extern const float lbl_806D7C9C;
-extern const float lbl_806D7CA0;
-extern const float lbl_806D7CA4;
-extern const float lbl_806D7CA8;
-extern const float lbl_806D7CAC;
-extern const float lbl_806D7CB0;
-extern const float lbl_806D7CB4;
-extern const float lbl_806D7CB8;
-extern const float lbl_806D7CBC;
-extern const float lbl_806D7CC4;
-extern const float lbl_806D7CC8;
-extern const float lbl_806D7CCC;
-extern const float lbl_806D7CD0;
-extern const float lbl_806D7CD4;
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
 void clCSResultChallenge_Load(void);
@@ -91,7 +52,6 @@ void ChallengeResultHud_AnimResult(struct HudResSet *o);
 void ChallengeResultHud_AnimExtra(struct HudResSet *o);
 
 }
-
 
 /* The record panel's sprite set, as real classes: the constructor
  * (HudResSet_ctor) builds the member arrays itself and its exception table
@@ -115,21 +75,11 @@ inline ResTrio::~ResTrio() {}
 #include "game/types/TextManager.h"
 #include "game/types/HudResSet.h"
 
-
-
-
-
-
 #include "game/types/clInputInterface.h"
-
 
 #include "game/types/RankSlot.h"
 
-
-
 #include "game/types/clResultTask.h"
-
-
 
 #include "game/types/clCSModel.h"
 
@@ -143,7 +93,6 @@ static inline clCTaskInterface *CreateCpopSuccess(int layer) {
 static inline clCTaskInterface *CreateCpopFail(int layer) {
     return new clCpopFail(layer, 0);
 }
-
 
 struct TexIdPair {
     int a;
@@ -222,28 +171,28 @@ inline void Record_DrawSparks(clCSResultChallenge *self) {
     int i;
     for (i = 0; i < 5; i++) {
         if (self->sparks[i].life >= 0) {
-            float a = lbl_806D7C38 - self->sparks[i].life / lbl_806D7C88;
+            float a = 1.0f - self->sparks[i].life / 10.0f;
             clCSModel_SetScreenPos((self->sparkModel.p), self->sparks[i].x, self->sparks[i].y);
             clCSModel_SetAlpha((self->sparkModel.p), a);
-            float sc = lbl_806D7C8C * a;
+            float sc = 0.1f * a;
             clCSModel_SetScale((self->sparkModel.p), sc, sc, sc);
             self->sparkModel.p->Draw();
         }
     }
 }
 
-inline void Record_SpawnSpark(clCSResultChallenge *self) {
-    int i;
-    for (i = 0; i < 5; i++) {
-        if (self->sparks[i].life < 0) {
-            float ang = rand() % 360;
-            self->sparks[i].x = 90.0f * Cosf_LUT_Wrap(ang) + self->cx;
-            self->sparks[i].y = 90.0f * Sinf_LUT_Wrap(ang) + self->cy;
-            self->sparks[i].life = 0;
-            return;
-        }
-    }
-}
+/* ASSUMED function boundaries: the steps of Update. The float pool starts
+ * with 90 and the int-to-float constant (Record_SpawnSpark), then 180, 0
+ * (Record_WaitExit) and 160 (Record_WaitIntro), in front of the HUD
+ * functions' literals; the rise's 60 200 550 30 70 108 0.75 138 stand
+ * between ChallengeResultHud_AnimExtra's and Draw's. -inline deferred
+ * compiles the file from the bottom up, so these were ordinary functions at
+ * those places, expanded into Update by automatic inlining and dropped by
+ * the linker. The names are ours. */
+static void Record_SpawnSpark(clCSResultChallenge *self);
+static void Record_Rise(clCSResultChallenge *self);
+static void Record_WaitIntro(clCSResultChallenge *self);
+static void Record_WaitExit(clCSResultChallenge *self);
 
 HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
     int idx;
@@ -260,29 +209,29 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
     tail.res[0].resId = 0x1D56;
     tail.res[1].resId = 0x1D57;
     tail.res[2].resId = 0x1D58;
-    tail.res[0].Show(lbl_806D7C9C, lbl_806D7C90, lbl_806D7C38);
-    tail.res[1].Show(lbl_806D7CA0, lbl_806D7C90, lbl_806D7C38);
-    tail.res[2].Show(lbl_806D7CA4, lbl_806D7C90, lbl_806D7C38);
-    tail.res[0].scaleX = lbl_806D7C38;
-    tail.res[0].scaleY = lbl_806D7C2C;
-    tail.res[1].scaleX = lbl_806D7C38;
-    tail.res[1].scaleY = lbl_806D7C2C;
-    tail.res[2].scaleX = lbl_806D7C38;
-    tail.res[2].scaleY = lbl_806D7C2C;
+    tail.res[0].Show(156.5f, 360.0f, 1.0f);
+    tail.res[1].Show(412.5f, 360.0f, 1.0f);
+    tail.res[2].Show(576.0f, 360.0f, 1.0f);
+    tail.res[0].scaleX = 1.0f;
+    tail.res[0].scaleY = 0.0f;
+    tail.res[1].scaleX = 1.0f;
+    tail.res[1].scaleY = 0.0f;
+    tail.res[2].scaleX = 1.0f;
+    tail.res[2].scaleY = 0.0f;
     res[0].resId = 0x16D8;
-    res[0].Show(lbl_806D7CA8, lbl_806D7CAC, lbl_806D7C38);
+    res[0].Show(535.0f, 380.0f, 1.0f);
     v = coins / 10 + 0x14BA;
     if (coins / 10 == 0) v = 0x1ECD;
     res[1].resId = v;
-    res[1].Show(lbl_806D7CB0, lbl_806D7CB4, lbl_806D7C38);
+    res[1].Show(400.0f, 375.0f, 1.0f);
     res[3].resId = v;
-    res[3].Show(lbl_806D7CB0, lbl_806D7CB4, lbl_806D7C38);
+    res[3].Show(400.0f, 375.0f, 1.0f);
     res[3].mode = 3;
     v = coins % 10 + 0x14BA;
     res[2].resId = v;
-    res[2].Show(lbl_806D7CB8, lbl_806D7CB4, lbl_806D7C38);
+    res[2].Show(450.0f, 375.0f, 1.0f);
     res[4].resId = v;
-    res[4].Show(lbl_806D7CB8, lbl_806D7CB4, lbl_806D7C38);
+    res[4].Show(450.0f, 375.0f, 1.0f);
     res[4].mode = 3;
     t = sRecordDigitTex[param / 100];
     if (param / 100 == 0) t = 0x1ECD;
@@ -302,25 +251,25 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
         HudRes_FillColors(&res[i], 0xFFFFFF00);
     }
     TexMgr_SetTexture(&texts[0], GetTextureByIdAndLang(0x8A, -1));
-    TexMgr_SetPos(&texts[0], lbl_806D7CBC, lbl_806D7CAC);
+    TexMgr_SetPos(&texts[0], 80.0f, 380.0f);
     if (idx == 1 || idx == 6) {
         skipCheck = 0;
-        TexMgr_SetTexture(&texts[1], (const char *)lbl_806D7CC0);
-        TexMgr_SetTexture(&texts[2], (const char *)lbl_806D7CC0);
+        TexMgr_SetTexture(&texts[1], "");
+        TexMgr_SetTexture(&texts[2], "");
         res[5].resId = 0x1ECD;
         res[6].resId = 0x1ECD;
         res[7].resId = 0x1ECD;
         res[8].resId = 0x1ECD;
         res[9].resId = 0x1ECD;
         res[10].resId = 0x1ECD;
-        TexMgr_SetPos(&texts[0], lbl_806D7CBC, lbl_806D7C90);
-        res[1].Show(lbl_806D7CB0, lbl_806D7CC4, lbl_806D7C38);
-        res[3].Show(lbl_806D7CB0, lbl_806D7CC4, lbl_806D7C38);
-        res[2].Show(lbl_806D7CB8, lbl_806D7CC4, lbl_806D7C38);
-        res[4].Show(lbl_806D7CB8, lbl_806D7CC4, lbl_806D7C38);
-        res[0].Show(lbl_806D7CA8, lbl_806D7C90, lbl_806D7C38);
+        TexMgr_SetPos(&texts[0], 80.0f, 360.0f);
+        res[1].Show(400.0f, 355.0f, 1.0f);
+        res[3].Show(400.0f, 355.0f, 1.0f);
+        res[2].Show(450.0f, 355.0f, 1.0f);
+        res[4].Show(450.0f, 355.0f, 1.0f);
+        res[0].Show(535.0f, 360.0f, 1.0f);
     } else {
-        float w = isJapanese() == 0 ? lbl_806D7CC8 : lbl_806D7C40;
+        float w = isJapanese() == 0 ? 12.0f : 20.0f;
         int len1, len2, n, m, total;
         float x0, x;
         skipCheck = 1;
@@ -331,29 +280,29 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
         if (param / 100 > 0) n = 3;
         m = n;
         if (!isJapanese()) m = n * 2;
-        x0 = lbl_806D7C7C - lbl_806D7CCC * (w * (float)(len1 + m + len2 + 1));
-        TexMgr_SetPos(&texts[1], x0, lbl_806D7CD0);
+        x0 = 320.0f - 0.5f * (w * (float)(len1 + m + len2 + 1));
+        TexMgr_SetPos(&texts[1], x0, 330.0f);
         x = (float)(len1 + 1) * w + x0;
         switch (n) {
         case 3:
-            res[5].Show(x, lbl_806D7CD0, lbl_806D7C38);
-            res[8].Show(x, lbl_806D7CD0, lbl_806D7C38);
+            res[5].Show(x, 330.0f, 1.0f);
+            res[8].Show(x, 330.0f, 1.0f);
             x += (float)m * w / (float)n;
         case 2:
-            res[6].Show(x, lbl_806D7CD0, lbl_806D7C38);
-            res[9].Show(x, lbl_806D7CD0, lbl_806D7C38);
+            res[6].Show(x, 330.0f, 1.0f);
+            res[9].Show(x, 330.0f, 1.0f);
             x += (float)m * w / (float)n;
         case 1:
-            res[7].Show(x, lbl_806D7CD0, lbl_806D7C38);
-            res[10].Show(x, lbl_806D7CD0, lbl_806D7C38);
+            res[7].Show(x, 330.0f, 1.0f);
+            res[10].Show(x, 330.0f, 1.0f);
             x += (float)m * w / (float)n;
         }
-        TexMgr_SetPos(&texts[2], x, lbl_806D7CD0);
+        TexMgr_SetPos(&texts[2], x, 330.0f);
         TexMgr_SetTexture(&texts[1], GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].a, -1));
         TexMgr_SetTexture(&texts[2], GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].b, -1));
     }
     if (isJapanese() == 1) {
-        texts[0].advance = lbl_806D7CD4;
+        texts[0].advance = (-4.0f);
     }
     for (i = 0; i < 3; i++) {
         texts[i].color = 0xFFFFFF00;
@@ -363,7 +312,7 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
 }
 
 clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int md, int id)
-    : clCTaskInterface(id), active(act), layer(ly), state(0), t(lbl_806D7C2C), mode(md),
+    : clCTaskInterface(id), active(act), layer(ly), state(0), t(0.0f), mode(md),
       coinModel(new clCSModel((void *)"mario_coin.dat", 0)), sparkModel(new clCSModel((void *)"k_kira13.dat", 1)),
       confetti(new ConfettiField), counter(0), step(new HudResSet(Clamp_Int(GetCoinCount(), 0, 15), md, ly)) {
     int i;
@@ -373,16 +322,16 @@ clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int md, int 
     } else {
         counter = CreateCpopFail(layer);
     }
-    clCSModel_SetScreenScale(coinModel.p, lbl_806D7C2C, lbl_806D7C38);
-    clCSModel_SetScale(coinModel.p, lbl_806D7C8C, lbl_806D7C8C, lbl_806D7C8C);
+    clCSModel_SetScreenScale(coinModel.p, 0.0f, 1.0f);
+    clCSModel_SetScale(coinModel.p, 0.1f, 0.1f, 0.1f);
     clCSModel_SetPos(coinModel.p, sRecordModelPos[0], sRecordModelPos[1], sRecordModelPos[2]);
-    clCSModel_SetScreenScale(sparkModel.p, lbl_806D7C2C, lbl_806D7C38);
-    clCSModel_SetScale(sparkModel.p, lbl_806D7C8C, lbl_806D7C8C, lbl_806D7C8C);
+    clCSModel_SetScreenScale(sparkModel.p, 0.0f, 1.0f);
+    clCSModel_SetScale(sparkModel.p, 0.1f, 0.1f, 0.1f);
     clCSModel_SetPos(sparkModel.p, sRecordModelPos[0], sRecordModelPos[1], sRecordModelPos[2]);
-    cx = lbl_806D7C7C;
-    cy = lbl_806D7C98;
-    rot = lbl_806D7C2C;
-    rotSpeed = lbl_806D7C2C;
+    cx = 320.0f;
+    cy = 700.0f;
+    rot = 0.0f;
+    rotSpeed = 0.0f;
     for (i = 0; i < 5; i++) {
         sparks[i].life = -1;
     }
@@ -406,7 +355,7 @@ void clCSResultChallenge::Update() {
             this->counter->Update();
         }
         if (this->counter->finishState >= 2) {
-            this->t = lbl_806D7C2C;
+            this->t = 0.0f;
             this->state = 1;
             if (g_cupId == 13 && this->active == 1) {
                 this->state = 3;
@@ -417,42 +366,16 @@ void clCSResultChallenge::Update() {
         }
         break;
     case 3:
-        if (this->t >= 160.0f) {
-            this->state = 1;
-            this->t = lbl_806D7C2C;
-        }
+        Record_WaitIntro(this);
         break;
-    case 1: {
-        float t = this->t;
-        int frame = (int)t;
-        if (t < 60.0f) {
-            this->cy = 550.0f * Sinf_LUT_Wrap(90.0f * (t / 60.0f)) + 200.0f;
-            this->rotSpeed = 30.0f;
-            if ((frame & 3) == 0) {
-                Record_SpawnSpark(this);
-            }
-        } else if (t < 70.0f) {
-            if ((frame & 3) == 0) {
-                Record_SpawnSpark(this);
-            }
-        } else if (t < 108.0f) {
-            this->rotSpeed -= lbl_806D7C6C;
-        } else if (t < 138.0f) {
-            this->glow += 3;
-        } else {
-            this->t = lbl_806D7C2C;
-            this->state = 2;
-        }
+    case 1:
+        Record_Rise(this);
         break;
-    }
     case 2:
         clCSResultChallenge_TickHud(this);
         break;
     case 4:
-        if (this->t >= 180.0f) {
-            this->t = lbl_806D7C2C;
-            this->state = 5;
-        }
+        Record_WaitExit(this);
         break;
     case 5:
         this->finishState = 1;
@@ -473,15 +396,15 @@ void clCSResultChallenge::Update() {
     if (this->active == 1) {
         ConfettiField_Update(this->confetti);
     }
-    this->t += lbl_806D7C38;
+    this->t += 1.0f;
 }
 
 void clCSResultChallenge::Draw() {
     ResCtrl rc;
     rc.SetColor(this->glow);
     rc.mode = 2;
-    rc.SetSize(lbl_806D7C74, lbl_806D7C78);
-    rc.Show(lbl_806D7C7C, lbl_806D7C80, lbl_806D7C38);
+    rc.SetSize(640.0f, 480.0f);
+    rc.Show(320.0f, 240.0f, 1.0f);
     SpriteHandle_DrawOnce(&rc, this->layer);
     SpriteHandle_DrawSingleLayer(this->layer);
     if (this->state == 0 && this->counter->CanDraw() == 1) {
@@ -492,9 +415,32 @@ void clCSResultChallenge::Draw() {
     }
     HudResSet_Draw(this->step.p);
     clCSModel_SetScreenPos((this->coinModel.p), this->cx, this->cy);
-    clCSModel_SetRotationY((this->coinModel.p), lbl_806D7C84 * this->rot);
+    clCSModel_SetRotationY((this->coinModel.p), 0.017453292f * this->rot);
     this->coinModel.p->Draw();
     Record_DrawSparks(this);
+}
+
+static void Record_Rise(clCSResultChallenge *self) {
+    float t = self->t;
+    int frame = (int)t;
+    if (t < 60.0f) {
+        self->cy = 550.0f * Sinf_LUT_Wrap(90.0f * (t / 60.0f)) + 200.0f;
+        self->rotSpeed = 30.0f;
+        if ((frame & 3) == 0) {
+            Record_SpawnSpark(self);
+        }
+    } else if (t < 70.0f) {
+        if ((frame & 3) == 0) {
+            Record_SpawnSpark(self);
+        }
+    } else if (t < 108.0f) {
+        self->rotSpeed -= 0.75f;
+    } else if (t < 138.0f) {
+        self->glow += 3;
+    } else {
+        self->t = 0.0f;
+        self->state = 2;
+    }
 }
 
 extern "C" void ChallengeResultHud_AnimExtra(HudResSet *set) {
@@ -644,12 +590,11 @@ extern "C" void ChallengeResultHud_Update(HudResSet *set) {
 extern "C" void clCSResultChallenge_TickHud(clCSResultChallenge *self) {
     ChallengeResultHud_Update(self->step.p);
     if (self->step.p->state == 5) {
-        self->t = lbl_806D7C2C;
+        self->t = 0.0f;
         self->state = 4;
     }
 }
 #pragma auto_inline reset
-
 
 /* Views of the HudResSet sub-objects touched by the intro steps. */
 
@@ -668,5 +613,32 @@ extern "C" void clCSResultChallenge_Load(void) {
         TexMgr_Apply(&tm);
         TexMgr_SetTexture(&tm, GetTextureByIdAndLang(g_challengeCupTexIds[idx - 1].b, -1));
         TexMgr_Apply(&tm);
+    }
+}
+
+static void Record_WaitIntro(clCSResultChallenge *self) {
+    if (self->t >= 160.0f) {
+        self->state = 1;
+        self->t = 0.0f;
+    }
+}
+
+static void Record_WaitExit(clCSResultChallenge *self) {
+    if (self->t >= 180.0f) {
+        self->t = 0.0f;
+        self->state = 5;
+    }
+}
+
+static void Record_SpawnSpark(clCSResultChallenge *self) {
+    int i;
+    for (i = 0; i < 5; i++) {
+        if (self->sparks[i].life < 0) {
+            float ang = rand() % 360;
+            self->sparks[i].x = 90.0f * Cosf_LUT_Wrap(ang) + self->cx;
+            self->sparks[i].y = 90.0f * Sinf_LUT_Wrap(ang) + self->cy;
+            self->sparks[i].life = 0;
+            return;
+        }
     }
 }

@@ -5541,6 +5541,35 @@ clFlowRound.c lost its fakematch mark (`opt_common_subs off`), both
   side) matches. With its own `int i` the same inline is 39 words off
   (integer registers), so the counter is the caller's.
 
+- clCSResultChallenge.cpp, same reading (12-23), owns 0x806D7C18..0x806D7CD8:
+  target `90 conv | 180 0 | 160 | (HUD functions) | 60 200 550 30 70 108
+  0.75 138 | (Draw) | 360 4 ...`. The steps of Update are ordinary functions
+  again: Record_SpawnSpark last in the file, Record_WaitExit and
+  Record_WaitIntro in front of it (behind clCSResultChallenge_Load), the
+  rise (Record_Rise) between Draw and ChallengeResultHud_AnimExtra. Matched
+  at the first compile. The `auto_inline off` mark on
+  clCSResultChallenge_TickHud stays: it is the one step function of Update
+  that the target did not expand, and nothing found explains why. Ruled out
+  this time: the 512 estimate (ChallengeResultHud_Update as an inline
+  candidate, written with its inlines down to 29 statements, estimates 335,
+  TickHud 368, and then both are expanded), a destructor-carrying parameter
+  or result, more than 1024 bytes of locals (CInline_CanInline,
+  CInline_IsSmallFunction in the compiler source).
+- Units from `tools/own_pool.py --all` whose only obstacle is the literal
+  order, 12-23, none of them marked: Tachometer, clCSPartsTARanking,
+  PlayerDataCard, KartInfoPanel (the tool's own rewrite is needed first,
+  pool_literals.py misses their labels); clFlowEntry, clFlowEntryBT,
+  clMnCardT01, resultscene_nm1, BattleContinueScene, CardCreditFlow (their
+  compiled pool also holds the ChoicePanel inlines' literals 1.75 2.125 0.8
+  12, which the target keeps elsewhere: the ChoicePanel question, not an
+  order question); clFlowGpPlease (FADETRACK_ONE alias in a shared header),
+  clFlowBtPlease (two literals too many, 0.454102 0.494792, and 0.0165
+  pooled before the conversion constant), DisplayContext.
+  `OWN_POOL_KEEP=1 tools/own_pool.py UNIT` leaves the rewritten sources to
+  work on. MnPromptPair converts cleanly but its two literals lie in front
+  of pools of units that come before it in .text, and dtk refuses the link
+  order (cyclic dependency): not a candidate.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
