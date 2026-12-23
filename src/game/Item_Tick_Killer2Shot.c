@@ -177,7 +177,7 @@ extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float sc
 extern void SpriteSlot_TickAnim(void *slot);
 extern void JointByName_GetLocalMatrix4x3(void *out, void *slot, const char *name);
 extern void VfxEffect_UpdateChildSpinMatrix_Helper(DrawEffect *e, void *m);
-extern char lbl_80331680[];
+extern char g_itemCenterJointName[];
 
 void Item_Tick_Killer2Shot(ItemObject *self)
 {
@@ -273,7 +273,7 @@ void Item_Tick_Killer2Shot(ItemObject *self)
     pos = self->position;
     SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
     SpriteSlot_TickAnim(&self->sprite);
-    JointByName_GetLocalMatrix4x3(m, &self->sprite, lbl_80331680);
+    JointByName_GetLocalMatrix4x3(m, &self->sprite, g_itemCenterJointName);
     VfxEffect_UpdateChildSpinMatrix_Helper(sub->fx, m);
     ItemObject_TickTimer(&sub->timers[0]);
     ItemObject_TickTimer(&sub->timers[1]);

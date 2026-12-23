@@ -11,7 +11,6 @@
 #include "game/GameIds.h"
 #include "game/FadeLogo.h"
 #include "game/types/TextManager.h"
-#include "game/types/PtrVec.h"
 #include "game/types/TextRow.h"
 #include "game/types/clYTaskInterface.h"
 #include "game/types/clFloatCntScheduler.h"
@@ -382,7 +381,7 @@ TextRow::TextRow() {
 inline TextManager::~TextManager() {}
 
 TextRow::~TextRow() {
-    for (TextManager **it = sprites.begin(); it != sprites.end(); it++) {
+    for (std::vector<TextManager *>::iterator it = sprites.begin(); it != sprites.end(); it++) {
         delete *it;
     }
 }
@@ -394,7 +393,7 @@ TextRow::~TextRow() {
 
 extern "C" void TextRow_Draw(TextRow *row) {
     void *list = TextRenderer_GetInstance();
-    for (TextManager **it = row->sprites.begin(); it != row->sprites.end(); it++) {
+    for (std::vector<TextManager *>::iterator it = row->sprites.begin(); it != row->sprites.end(); it++) {
         TextRenderer_Draw(list, *it, row->layer);
     }
 }
@@ -416,7 +415,7 @@ extern "C" void TextRow_Layout(TextRow *row) {
     float gap;
     float width = lbl_806DAEC0;
     float x = row->x;
-    TextManager **it;
+    std::vector<TextManager *>::iterator it;
     if (row->font == 0) {
         gap = lbl_806DAEC4;
     } else {
@@ -449,7 +448,7 @@ static inline unsigned int PackColorB(unsigned char r, unsigned char g, unsigned
 extern "C" void TextRow_SetAlpha(TextRow *row, unsigned char alpha) {
     TextManager *sprite;
     row->alpha = alpha;
-    for (TextManager **it = row->sprites.begin(); it != row->sprites.end(); it++) {
+    for (std::vector<TextManager *>::iterator it = row->sprites.begin(); it != row->sprites.end(); it++) {
         unsigned char a;
         unsigned int color;
         sprite = *it;

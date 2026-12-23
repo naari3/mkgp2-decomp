@@ -16,7 +16,8 @@ enum GameMode {
 enum CcClass {
     CCCLASS_50 = 0,
     CCCLASS_100 = 1,
-    CCCLASS_150 = 2
+    CCCLASS_150 = 2,
+    CCCLASS_COUNT = 3
 };
 
 /* g_cupId. 1-8: the stages, named after the clMapEffect class each one
@@ -61,7 +62,8 @@ enum CharacterId {
     CHARA_MSPACMAN = 9,
     CHARA_BLINKY = 10,
     CHARA_WALUIGI = 11,
-    CHARA_MAMETCH = 12
+    CHARA_MAMETCH = 12,
+    CHARA_COUNT = 13
 };
 
 /* Steps of the kart2 flow (clFlow): the value a step's Update returns picks

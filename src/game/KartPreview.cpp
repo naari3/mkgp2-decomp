@@ -534,7 +534,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
     }
     ponytail = 0;
     ponytailJoint = 0;
-    if (chara < 0 || chara >= 13) {
+    if (chara < 0 || chara >= CHARA_COUNT) {
         return;
     }
     {

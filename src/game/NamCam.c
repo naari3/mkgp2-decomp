@@ -76,8 +76,8 @@ typedef struct NamCamFdSet {
 extern void AcError_LogIfError(int sock, int err);
 extern void *memset(void *dst, int c, unsigned int n);
 
-extern const NamCamTimeout lbl_806DCF00;
-extern const NamCamTimeout lbl_806DCF08;
+extern const NamCamTimeout g_namCamSendTimeout;
+extern const NamCamTimeout g_namCamRecvTimeout;
 
 
 
@@ -267,7 +267,7 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
             NAMCAM_CONN->sent = 0;
             NAMCAM_CONN->step++;
         case 1: {
-            NamCamTimeout tv = lbl_806DCF00;
+            NamCamTimeout tv = g_namCamSendTimeout;
             NamCamFdSet fds;
             unsigned int len;
 
@@ -321,7 +321,7 @@ int NamCam_GetImageHandle(char **outData, unsigned int *outSize)
             NAMCAM_CONN->received = 0;
             NAMCAM_CONN->step++;
         case 1: {
-            NamCamTimeout tv = lbl_806DCF08;
+            NamCamTimeout tv = g_namCamRecvTimeout;
             NamCamFdSet fds;
 
             memset(&fds, 0, sizeof(fds));

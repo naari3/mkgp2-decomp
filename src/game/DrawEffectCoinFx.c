@@ -42,7 +42,7 @@ static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) {
 
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { VfxSlot_SetPositionFromVec(slot, &pos); }
 
-extern unsigned char lbl_806CF310[6], lbl_806CF318[6];
+extern unsigned char g_spinBurstResIdsA[6], g_spinBurstResIdsB[6];
 
 
 
@@ -666,8 +666,8 @@ void Effect_SpinBurst_Update(DrawEffect *effect) {
     switch (effect->state) {
     case 0:
         switch (effect->variant) {
-        case 0x3D: VfxSlot_BindResourceEx(&effect->slot, lbl_806CF310[Rand_RangeIntMax(4)], 0); break;
-        case 0x3F: VfxSlot_BindResourceEx(&effect->slot, lbl_806CF318[Rand_RangeIntMax(4)], 0); break;
+        case 0x3D: VfxSlot_BindResourceEx(&effect->slot, g_spinBurstResIdsA[Rand_RangeIntMax(4)], 0); break;
+        case 0x3F: VfxSlot_BindResourceEx(&effect->slot, g_spinBurstResIdsB[Rand_RangeIntMax(4)], 0); break;
         }
         effect->rot.z = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
         effect->param[0] = 0.017453289f * Rand_RangeFloat((-20.0f), 20.0f);

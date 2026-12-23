@@ -236,7 +236,7 @@ static inline void ClearHit(CollisionObject *o) {
 }
 
 void clObjCollChecker::Update() {
-    PtrVec *v = lists;
+    std::vector<CollisionObject *> *v = lists;
     for (int i = 0; i < 2; i++, v++) {
         Vec zero = {0.0f, 0.0f, 0.0f};
         for (CollisionObject **p = v->begin(); p != v->end(); p++) {
@@ -255,7 +255,7 @@ void clObjCollChecker::Update() {
     CollisionObject **it;
     CollisionObject **jt;
     for (i = 0; i < 2; i++) {
-        PtrVec &v = lists[i];
+        std::vector<CollisionObject *> &v = lists[i];
         it = v.begin();
         while (it != v.end()) {
             for (jt = it + 1; jt != v.end(); jt++) {
@@ -271,8 +271,7 @@ void clObjCollChecker::Update() {
 }
 
 void clObjCollChecker::Add(CollisionObject *obj, int list) {
-    PtrVec &v = lists[list];
-    PtrVec_InsertFill(&v, v.end(), 1, &obj);
+    lists[list].push_back(obj);
 }
 
 clObjCollChecker::~clObjCollChecker() {}
@@ -324,26 +323,3 @@ CollisionObject::CollisionObject(int type, int ownerId) {
     rot.z = 0.0f;
     ClearHit(this);
 }
-
-static inline CollisionObject **PtrCopy(CollisionObject **first, CollisionObject **last, CollisionObject **out) {
-    while (first < last) {
-        *out++ = *first++;
-    }
-    return out;
-}
-
-PtrVec::PtrVec() {
-    cap = 0;
-    count = 0;
-    data = 0;
-}
-
-CollisionObject **PtrVec::erase(CollisionObject **pos) {
-    CollisionObject **e = end();
-    if (e - pos - 1 != 0) {
-        PtrCopy(pos + 1, e, pos);
-    }
-    count--;
-    return pos;
-}
-

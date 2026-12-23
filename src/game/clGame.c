@@ -4404,7 +4404,6 @@ C_REGION_END
  * the static initializer follows it (types/StrippedHeaderFunction.h). */
 #define STRIPPED_HEADER_FUNCTION clGame_StrippedHeaderFunction
 #include "game/types/StrippedHeaderFunction.h"
-class clGame;
 class clGame : public teSingleton<clGame> {
 public:
     clGame();

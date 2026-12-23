@@ -1467,6 +1467,18 @@ constructs and destroys this map; the object must be 0x10 bytes
 (count, header pointer, comparator byte, leftmost... see AssocTree's old
 layout: 4 words) so that clNormal3DNodeManager keeps its 0x24 bytes.
 
+## clObjCollChecker and TextRow use std::vector (12-23, fable thread)
+
+`include/game/types/clObjCollChecker.h` no longer defines PtrVecData,
+PtrVecBase and PtrVec; `clObjCollChecker::lists` is
+`std::vector<CollisionObject *> lists[2]`. `include/game/types/TextRow.h`
+has `std::vector<TextManager *> sprites` (was `PtrVec<TextManager *>`).
+Both headers include `<vector>`. No symbol changed: `__dt__6PtrVecFv`,
+`__ct__6PtrVecFv` and `erase__6PtrVecFPP15CollisionObject` keep their
+names in symbols.txt and are mapped from the std names in
+tools/extab_user_renames.json. clObjCollChecker.cpp and
+clCSScenePlayDemo.cpp are built with the MSL include path now.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
@@ -1872,3 +1884,11 @@ layout: 4 words) so that clNormal3DNodeManager keeps its 0x24 bytes.
 - 2026-12-23 lane 2: CardCreate_Page.cpp: the nine step-table structs (RenewStep, ReprintStep, CardStep, CardCheckStep, PrintStep, DispenseStep, ReadWriteStep, CleaningStep, CardRWTopStep) are one `CardFlowStep { CardRWStepFn tick; unsigned char checkError; }` (members run/fn are tick); no symbol names changed. TestPage.h already had a different CardRWStep (run, name).
 - 2026-12-23 lane 2: return types only, no symbol names changed: clGame.c's DebugOverlay_GetCupLabel/GetLongRoundLabel/GetDaytimeLabel, GetCharacterName, GetCollisionBinFilename, GetCollisionFilename and GetCourseModelFilename return `const char *` (were `void *`; the callers already declared `const char *`).
 - 2026-12-23 lane 2: types only, no symbol names changed: CourseData.h's CourseDir::finishLine is `float *`, objectTable `CourseObject *[4]`, itemBoxes `ItemBoxSpawnEntry *[4]`, CourseData::jointNames `char **[4]` (were `void *`); clGame.c's GetFinishLineSegment returns `float *`, GetJointNameTable `char **`, GetCourseObjectTable `CourseObject *`.
+- 2026-12-23 lane 1: lbl_806DA260 -> g_lamp0StatusBit (0x4), lbl_806DA261 -> g_lamp1StatusBit (0x8): the StrPcb status bits StatusOutput_Update sets for the two button lamps (autodata sdata2_806DA260.c).
+- 2026-12-23 lane 1: data names: lbl_803E863C -> kMapAnim_waterfallUvJoint, lbl_803D3AB0 -> kDNStartDino_waterfallUvJoint, lbl_806DB500 -> kDNStartDino_waterfallAnimated (clDNStartDino's copy of the waterfall joint list, still in autodata sdata2_806DB500.c), lbl_803F0A40 -> kRoundResultDtorLog, lbl_803F0A58 -> kRoundResultCtorLog (RoundResult.h).
+- 2026-12-23 lane 2: types only, no symbol names changed: TaruItem.c uses ItemWorkCommon for the barrel work area; its views TaruState (include/game/TaruItemDispatch25Private.h, removed) and TaruTimers are gone (render = u00.matrixEnabled, hit = directHit, timer..timer4 = timers[0..3], height/lift = u14.tether/u18.tetherScale, velocity = anchor, offset = vel, driver = target, linger = timers[0]). ShellPile.h declares ShellPile_Spawn with `ItemWorkCommon *` like its definition.
+- 2026-12-23 lane 2: PowItem.c uses ItemWorkCommon for its work area; the local view PowWork is gone (timer/effectTimer/trackingTimer/timer10 = timers[0..3], groundY/tetherScale = u14/u18, anchorOffset/anchorVelocity = anchor/vel, command = launch, alias = aliased).
+- 2026-12-23 lane 2: KartItem.cpp local strings named: lbl_802EAD0C -> sBazookaModelFile, lbl_802EAD20 -> sBazookaItemJoint, lbl_802EAD44 -> sBazookaBananaJoint, lbl_802EAD60 -> sBazookaPoisonBananaJoint, lbl_802EAD80 -> sBazookaDashMushroomJoint, lbl_802EADA0 -> sBazookaKillerJoint (symbols.txt too; all scope:local).
+- 2026-12-23 lane 2: Scene3D.c strings named: lbl_802E96D0 -> g_cobjErrorRule, lbl_802E96FC -> g_cobjNotPerspectiveMsg, lbl_802E9728 -> g_lineDumpHeader, lbl_802E9740 -> g_lineDumpPoint, lbl_802E9764 -> g_lineDumpEnd (the last three: the line-path dump strings, no code reads them).
+- 2026-12-23 lane 2: BootDispatcher.cpp strings named: lbl_802E950C -> sBackupBufferAlignError, lbl_802E9538 -> sBackupBufferSizeError (symbols.txt too).
+- 2026-12-23 lane 2: data named (symbols.txt too): lbl_806DCF00/lbl_806DCF08 -> g_namCamSendTimeout/g_namCamRecvTimeout (NamCam.c), lbl_802EE510 -> g_efSpeedSourceFile (ef_speed.cpp, nsEffectSpeed.h), lbl_802EE138 -> g_miyCardCommandNames, lbl_802EE1E0 -> g_miyCardTestWords (clMiyoshiCardCreate.cpp), lbl_802EE4E4/lbl_802EE4F0 -> sShadowZeroOffset/sShakeZeroOffset (ShadowBillboard.c).

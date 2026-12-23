@@ -3772,6 +3772,11 @@ the HEAD compile), not only the function you are looking at.
   which rejects non-constant initializers), placed where the copy happens (a
   nested `{ }` block after an early return), and add the unit's `.sbss2` split.
   Done: DListUtil (4 DebugDraw fns), SceneFog_SetColor.
+- PcbConn.cpp lbl_806DCF10/14 (12-23, lane 3, not done): TCPConn_Readable and
+  _Writable copy one 8-byte zero object (two 4-byte symbols, no owner in
+  splits) into their select() timeout. `RecvTimeout timeout = { 0, 0 };` in
+  both inlines gives two templates (@50, @181, 16 bytes), so the original
+  shares one object; left as the two externs.
 - clCSSceneAttract DrawColoredQuad: the same rewrite makes `-inline deferred`
   inline the function into seven Draw methods (.text +0xFB8). Left as the
   extern-template copy; a `#pragma dont_inline` would be an invented pragma.
@@ -6534,6 +6539,70 @@ Things worth reusing:
   function is put on the export list, one where it is taken off, and one
   where it is generated at once showed all of the above in a minute.
 
+## ChoicePanelInline.h with literals: ChoicePanel_Draw falls under the inline limit (12-23)
+
+Lane 1 saw that the units above 0x801D0000 that include the panel open
+their .sdata2 with 640 480 320 240 1.0 / 244 450 400, the order in which
+ChoicePanel_Draw reads lbl_806D87CC.. today, so the header's constants were
+literals. Writing them as literals (26 labels, values from the image:
+12, 0, 640, 480, 320, 240, 1, 130, 244, 450, 400, 15, 255, 346, 454, 193,
+10, 213, 426, 0.0165, 128, 3.141592, 0.8, "", 250, -3) is mechanical, but:
+
+- The estimate of ChoicePanel_Draw drops from 515 to 494
+  (`python3 -I tools/inltrace.py game/resultscene/resultscene_nm1
+  'INLCHK.*<- ChoicePanel_Draw'`): a literal is one node, a named object two.
+  At 512 or less clCSPartsGetTitle::Draw expands it (708 bytes instead of
+  276) and every other unit's caller would too. The constructor (514) and
+  the destructor (513) stay calls. tools/own_pool.py reports this as "rename
+  key @1172 (extab) has no function to follow".
+- What moves the estimate, measured: reading the four part sprites through
+  an inline accessor of the holder (`void *get() const { return s; }`, what
+  std::auto_ptr's get or operator-> would cost) is +4 each, 510 in all;
+  typed vector iterators in place of the `void **` casts are -6 (a pointer
+  cast is a node). So the natural form (literals, auto_ptr access, typed
+  iterators) is at 504, nine short, and the form in the tree only passes
+  because of its casts and named constants. The missing nodes are in
+  inline members we do not have (ResCtrl's SetSize / Show / SetColor are
+  themselves guesses that were sized to pass the limit, see "Inline size
+  limit" above). Nothing in the image says which.
+- Not done: inventing setters to reach 513. If a later finding fixes
+  ResCtrl's real inline members (another unit where the same members decide
+  an inlining), redo this: the rewrite is /tmp-free, 26 replacements in
+  include/game/ChoicePanelInline.h, then own_pool.py for resultscene_nm1
+  (pool 0x806D87C4..0x806D8858 in src/game/autodata/sdata2_806D8798.c) and
+  the pools of the eight other users in one landing, because the weak
+  copies put the literals into every user's pool.
+
+## clObjCollChecker and TextRow: two more PtrVec stand-ins are std::vector (12-23)
+
+- `clObjCollChecker::lists` is `std::vector<CollisionObject *> lists[2]`
+  and `TextRow::sprites` (clCpop.cpp) is `std::vector<TextManager *>`; the
+  hand-written PtrVecData / PtrVecBase / PtrVec of clObjCollChecker.h, its
+  `PtrVec::PtrVec()` and `PtrVec::erase` (a hand copy of
+  `__vector_pod<unsigned long>::erase`) are gone. Every function kept its
+  size. `push_back` is the old `PtrVec_InsertFill(v, end(), 1, &x)`.
+- clObjCollChecker.cpp needs `-sym on`, and the reason is worth knowing:
+  std::vector has no destructor of its own, so `~vector` is implicit and an
+  implicit function joins the .text of the function generated before it
+  (here ~clObjCollChecker, in the middle of the file), while `vector() {}`
+  is written in `<vector>` and goes to that file's .text behind all of the
+  unit's functions, followed by erase. An image with the vector destructor
+  among the unit's functions and the vector constructor at the end is a
+  `-sym on` unit; without the flag the constructor follows its first user.
+- Units that include a header which starts to include `<vector>` get other
+  `@N` numbers: `python3 -I tools/fix_at_keys.py --place HEAD <src>` for
+  each (it compares with the committed build; run it BEFORE
+  extab_renumber touches the block, or restore the block from HEAD first),
+  then `extab_renumber.py --write`. Here: TaMode_FrameUpdate,
+  RaceScene_RenderPass, RivalRun, ThinkBoxCreate, clGameBattle,
+  clCSScenePlayDemo (now an MslObject).
+- Again: never run sed on configure.py with a pattern that does not name
+  the unit. One such line took `-inline deferred` away from clYokome and
+  clFloatCntScheduler and showed up as shifted pools two units further on.
+- Left: `include/game/types/PtrVec.h` is still used by
+  include/game/anon_8021BC44Types.h (the AccoladeTA side, which waits for
+  the user).
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -7588,6 +7657,11 @@ BgmId (lane 3): the BGM stream ids, named after kBgmDspFilenameTable's
 files, applied to the ClSound_PlayBgmStream / clStream_* callers and
 WeatherSystem's per-cup lists (not in the mkgp2-pc patched files).
 Voice ids (RaceVoice file table) have names but are not applied yet.
+Range checks (lane 2, 12-23): `CUP_COUNT` (17), `CHARA_COUNT` (13) and
+`CCCLASS_COUNT` (3) end their enums for checks written `x >= 17` and the
+like; keep the comparison as written (`>= CUP_COUNT`, not `> CUP_DN_CHALLENGE`),
+so only the spelling changes (`> 16` was not tried). The 15-row
+character tables in clGame.c have no name (13 characters plus two rows).
 
 ## Flags and state numbers (lane 1, 12-23)
 

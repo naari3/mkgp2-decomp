@@ -277,7 +277,7 @@ extern const TrackKey kYIA_d_waterfall_a_Tracks2[];
 extern const TrackKey kYIA_d_waterfall_a_Tracks3[];
 extern const TrackSet kYIA_d_waterfall_a_Tracks;
 extern const TrackBinding kYIA_waterfall_Joints[];
-extern const char lbl_803D3AB0[];
+extern const char kDNStartDino_waterfallUvJoint[];
 extern const TrackKey kYIA_b_viking_kamome_a_Tracks5[];
 extern const TrackSet kYIA_b_viking_kamome_a_Tracks;
 extern const TrackKey kYIA_b_viking_kamome_b_Tracks5[];
@@ -646,7 +646,7 @@ extern const TrackBinding kDNA_startgate_a_Joints[];
 extern const float kEmberScaleBase[];
 extern const float kGateShowArea[];
 extern const float kFireShowArea[];
-extern const char *const lbl_806DB500[]; /* the waterfall joint name list (.sdata2) */
+extern const char *const kDNStartDino_waterfallAnimated[]; /* the waterfall joint name list (.sdata2) */
 
 #include "game/speed_curves.h"
 #include "game/clGame.h"
@@ -783,7 +783,7 @@ extern const TrackKey kYIA_d_waterfall_a_Tracks2[5] = { { 0, 0, -1150.0f }, { 75
 extern const TrackKey kYIA_d_waterfall_a_Tracks3[5] = { { 0, 0, 0.0f }, { 70, 0, 0.0f }, { 140, 0, 40.0f }, { 150, 0, 0.0f }, { -1, 0, 0.0f } };
 extern const TrackSet kYIA_d_waterfall_a_Tracks = {{0, kYIA_d_waterfall_a_Tracks1, kYIA_d_waterfall_a_Tracks2, kYIA_d_waterfall_a_Tracks3, 0, 0, 0, 0, 0}};
 extern const TrackBinding kYIA_waterfall_Joints[5] = {{"YIA_d_waterfall_a_joint", &kYIA_d_waterfall_a_Tracks}, {"YIA_waterfall_b_joint", &kYIA_waterfall_b_Tracks}, {"YIA_waterfall_c_joint", &kYIA_waterfall_c_Tracks}, {"YIA_waterfall_d_joint", &kYIA_waterfall_c_Tracks}, {0, &kNoTracks}};
-extern const char lbl_803D3AB0[0x1C] = "YIA_c_waterfall_UV_joint";
+extern const char kDNStartDino_waterfallUvJoint[0x1C] = "YIA_c_waterfall_UV_joint";
 extern const TrackKey kYIA_b_viking_kamome_a_Tracks5[6] = { { 0, 0, -20.0f }, { 75, 0, 20.0f }, { 150, 0, -20.0f }, { 225, 0, 20.0f }, { 300, 0, -20.0f }, { -1, 0, 0.0f } };
 extern const TrackSet kYIA_b_viking_kamome_a_Tracks = {{0, 0, 0, 0, 0, kYIA_b_viking_kamome_a_Tracks5, 0, 0, 0}};
 extern const TrackKey kYIA_b_viking_kamome_b_Tracks5[6] = { { 0, 0, 20.0f }, { 75, 0, -20.0f }, { 150, 0, 20.0f }, { 225, 0, -20.0f }, { 300, 0, 20.0f }, { -1, 0, 0.0f } };
@@ -911,7 +911,7 @@ extern const DinoMotionFile kDinoMotionFiles[23] = {
     { "YIA_train_a.dat", kYIA_train_a_Joints, 0, 0 },
     { "YIA_train_b.dat", kYIA_train_b_Joints, 0, 0 },
     { "YIA_viking.dat", kYIA_viking_Joints, 0, 0 },
-    { "YIA_waterfall.dat", kYIA_waterfall_Joints, 0, lbl_806DB500 },
+    { "YIA_waterfall.dat", kYIA_waterfall_Joints, 0, kDNStartDino_waterfallAnimated },
     { 0, 0, 0, 0 }
 };
 extern const TrackKey kDNA_airship_a_Tracks0[10] = { { 0, 0, 2502.95f }, { 562, 0, 768.05f }, { 1125, 0, 616.48f }, { 1612, 0, 934.33f }, { 2250, 0, 2502.95f }, { 2737, 0, 4448.04f }, { 3225, 0, 4593.63f }, { 3787, 0, 3681.13f }, { 4500, 0, 2502.95f }, { -1, 0, 0.0f } };

@@ -4404,8 +4404,8 @@ void DrawEffect_Cb_KartWheel_DualSpawn(DrawEffect *self)
         if (d->children[i] != 0) {
             Vec wheel;
             PhaseTable offs;
-            Vec local;
-            Vec local2;
+            Vec shownPos;
+            Vec hiddenPos;
             float k;
             if (i == 0) {
                 Mtx44_GetTranslation_RowMajor(&wheel, KartDriver_GetJointByIdx(d->driver, 2));
@@ -4415,11 +4415,11 @@ void DrawEffect_Cb_KartWheel_DualSpawn(DrawEffect *self)
             offs = g_wheelSpawnPhases;
             k = 0.8f * ((1.0f + sinf(BuildOrientationFromYaw(d->angle + offs.v[i]))) / 2.0f) + 0.2f;
             if (self->slot.visible) {
-                local = wheel;
-                DrawEffect_KartWheel_TripleChildUpdate(d->children[i], &local, 0.9f, self->slot.alpha * k);
+                shownPos = wheel;
+                DrawEffect_KartWheel_TripleChildUpdate(d->children[i], &shownPos, 0.9f, self->slot.alpha * k);
             } else {
-                local2 = wheel;
-                DrawEffect_KartWheel_TripleChildUpdate(d->children[i], &local2, 0.9f, 0.0f);
+                hiddenPos = wheel;
+                DrawEffect_KartWheel_TripleChildUpdate(d->children[i], &hiddenPos, 0.9f, 0.0f);
             }
             d->children[i]->param[0] += 0.007142857f;
             if (1.0f < d->children[i]->param[0]) {

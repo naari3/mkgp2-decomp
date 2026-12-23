@@ -10,7 +10,6 @@ int Path_CountWaypointsAndSnapGround(void *);
 #include "game/DVDLoad.h"
 }
 #include "game/types/teSingleton.h"
-class clLineManager;
 class clLineManager : public teSingleton<clLineManager> {
 public:
     void *keys;

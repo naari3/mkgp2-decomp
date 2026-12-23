@@ -162,5 +162,5 @@ const char ItemObject_Tick_DispatchcTo15_rodata_8032E5EC[44] = {
 };
 const char lbl_8032E618[] = "item_chn96_joint";
 /* 8-aligned in the original: probably the first object of a TU */
-const char lbl_8032E630[] __attribute__((aligned(8))) = "teresa_4_center_joint";
+const char g_teresaCenterJointName[] __attribute__((aligned(8))) = "teresa_4_center_joint";
 

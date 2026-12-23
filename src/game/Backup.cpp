@@ -21,6 +21,7 @@ extern "C" {
 #include "game/speed_curves.h"
 #include "game/BootDispatcher.h"
 #include "game/clGame.h"
+#include "game/GameIds.h"
 
 /* Each cabinet's own address and the address of its peer. */
 PcbIpEntry g_pcbIpTable[4] = {
@@ -273,9 +274,9 @@ void card_backup(void)
 }
 
 void *TaRecord_GetEntry_Indexed(int index, int cc, int cup, int longRound, int reverse) {
-    if (cc == 0) return 0;
-    if (cc < 0 || cc >= 3) return 0;
-    if (cup < 0 || cup >= 9) return 0;
+    if (cc == CCCLASS_50) return 0;
+    if (cc < CCCLASS_50 || cc >= CCCLASS_COUNT) return 0;
+    if (cup < 0 || cup >= CUP_MR_CHALLENGE) return 0;
     if (longRound < 0 || longRound >= 2) return 0;
     if (reverse < 0 || reverse >= 2) return 0;
     if (index < 0 || index >= 10) return 0;
@@ -287,9 +288,9 @@ void *TaRecord_GetEntry_Current(int index) {
     int cup = g_cupId;
     int longRound = g_longRoundFlag;
     int reverse = g_reverseRoundFlag;
-    if (cc == 0) return 0;
-    if (cc < 0 || cc >= 3) return 0;
-    if (cup < 0 || cup >= 9) return 0;
+    if (cc == CCCLASS_50) return 0;
+    if (cc < CCCLASS_50 || cc >= CCCLASS_COUNT) return 0;
+    if (cup < 0 || cup >= CUP_MR_CHALLENGE) return 0;
     if (longRound < 0 || longRound >= 2) return 0;
     if (reverse < 0 || reverse >= 2) return 0;
     if (index < 0 || index >= 10) return 0;
@@ -297,9 +298,9 @@ void *TaRecord_GetEntry_Current(int index) {
 }
 
 float TaRecord_GetTime_Indexed(int index, int cc, int cup, int longRound, int reverse) {
-    if (cc == 0) return 0.0f;
-    if (cc < 0 || cc >= 3) return 0.0f;
-    if (cup < 0 || cup >= 9) return 0.0f;
+    if (cc == CCCLASS_50) return 0.0f;
+    if (cc < CCCLASS_50 || cc >= CCCLASS_COUNT) return 0.0f;
+    if (cup < 0 || cup >= CUP_MR_CHALLENGE) return 0.0f;
     if (longRound < 0 || longRound >= 2) return 0.0f;
     if (reverse < 0 || reverse >= 2) return 0.0f;
     if (index < 0 || index >= 10) return 0.0f;
@@ -311,9 +312,9 @@ float TaRecord_GetTime_Current(int index) {
     int cup = g_cupId;
     int longRound = g_longRoundFlag;
     int reverse = g_reverseRoundFlag;
-    if (cc == 0) return 0.0f;
-    if (cc < 0 || cc >= 3) return 0.0f;
-    if (cup < 0 || cup >= 9) return 0.0f;
+    if (cc == CCCLASS_50) return 0.0f;
+    if (cc < CCCLASS_50 || cc >= CCCLASS_COUNT) return 0.0f;
+    if (cup < 0 || cup >= CUP_MR_CHALLENGE) return 0.0f;
     if (longRound < 0 || longRound >= 2) return 0.0f;
     if (reverse < 0 || reverse >= 2) return 0.0f;
     if (index < 0 || index >= 10) return 0.0f;
@@ -341,9 +342,9 @@ int TaRecord_InsertResult(wchar *name, unsigned char e0, unsigned char e1, unsig
     int n;
 
     g_taLastInsertedRank = -1;
-    if (cc == 0) return -1;
+    if (cc == CCCLASS_50) return -1;
     if (cls < 0 || cls >= 2) return -1;
-    if (cup < 0 || cup >= 9) return -1;
+    if (cup < 0 || cup >= CUP_MR_CHALLENGE) return -1;
     if (longRound < 0 || longRound >= 2) return -1;
     if (reverse < 0 || reverse >= 2) return -1;
 

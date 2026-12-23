@@ -4,11 +4,11 @@
  * type, or move a definition into the TU it belongs to (and shrink this file's
  * range in splits.txt). */
 #include "game/autodata.h"
-extern char lbl_803D3AB0[];
+extern char kDNStartDino_waterfallUvJoint[];
 
 /* decl: char */
-const char *const lbl_806DB500[2] = {
-    (const char *)&lbl_803D3AB0, 0
+const char *const kDNStartDino_waterfallAnimated[2] = {
+    (const char *)&kDNStartDino_waterfallUvJoint, 0
 };
 const float lbl_806DB508 = 0.5f;
 const float lbl_806DB50C = 0.7f;

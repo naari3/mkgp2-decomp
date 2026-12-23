@@ -1,12 +1,14 @@
 #ifndef GAME_TYPES_TEXTROW_H
 #define GAME_TYPES_TEXTROW_H
 
-#include "game/types/PtrVec.h"
+extern "C++" {
+#include <vector>
+}
 
 /* Declare TextManager before including (each user already does). */
 
 struct TextRow {
-    PtrVec<TextManager *> sprites;
+    std::vector<TextManager *> sprites;
     int layer;
     int align;
     int font;  /* copied to each TextManager::font */

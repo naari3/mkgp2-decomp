@@ -61,10 +61,10 @@ int CObj_UpdatePerspParam(struct clCamera *self, float farPlane)
     } else {
         /* Block scope: declared at file scope before the definition in the
          * clCamera part, the two strings would go to .data. */
-        extern const char lbl_802E96D0[], lbl_802E96FC[];
-        DebugPrintf(lbl_802E96D0);
-        DebugPrintf(lbl_802E96FC);
-        DebugPrintf(lbl_802E96D0);
+        extern const char g_cobjErrorRule[], g_cobjNotPerspectiveMsg[];
+        DebugPrintf(g_cobjErrorRule);
+        DebugPrintf(g_cobjNotPerspectiveMsg);
+        DebugPrintf(g_cobjErrorRule);
     }
     return 1;
 }
@@ -131,10 +131,10 @@ int Scene3D_SetupProjection(struct clCamera *scene, float fov, float aspectIn) {
     } else {
         /* Block scope: declared at file scope before the definition in the
          * clCamera part, the two strings would go to .data. */
-        extern const char lbl_802E96D0[], lbl_802E96FC[];
-        DebugPrintf(lbl_802E96D0);
-        DebugPrintf(lbl_802E96FC);
-        DebugPrintf(lbl_802E96D0);
+        extern const char g_cobjErrorRule[], g_cobjNotPerspectiveMsg[];
+        DebugPrintf(g_cobjErrorRule);
+        DebugPrintf(g_cobjNotPerspectiveMsg);
+        DebugPrintf(g_cobjErrorRule);
     }
     return 1;
 }
@@ -377,11 +377,11 @@ clCamera::~clCamera() {
 }
 // Fakematch: an uncalled diagnostic preserves the RTTI name's place in the pool.
 void clCamera::PrintTypeName() { DebugPrintf("clCamera"); }
-extern "C" const char lbl_802E96D0[] = "************************************** \n";
-extern "C" const char lbl_802E96FC[] = "CObj ProjectionType is not PERSPECTIVE \n";
-extern "C" const char lbl_802E9728[] = "stLine2 line_no1[] = {\n";
-extern "C" const char lbl_802E9740[] = "\tLINE1(% 14ff, % 14ff, % 14ff),\n";
-extern "C" const char lbl_802E9764[] = "\tLINE_END(%d),\n";
+extern "C" const char g_cobjErrorRule[] = "************************************** \n";
+extern "C" const char g_cobjNotPerspectiveMsg[] = "CObj ProjectionType is not PERSPECTIVE \n";
+extern "C" const char g_lineDumpHeader[] = "stLine2 line_no1[] = {\n";
+extern "C" const char g_lineDumpPoint[] = "\tLINE1(% 14ff, % 14ff, % 14ff),\n";
+extern "C" const char g_lineDumpEnd[] = "\tLINE_END(%d),\n";
 
 clCamera::clCamera(const char *name) {
 
@@ -406,9 +406,9 @@ clCamera::clCamera(const char *name) {
                 Frustum_Build(projection, 0.017453292f * HSD_CObjGetFov(cobj), aspect, nearClip,
                             farClip);
             } else {
-                DebugPrintf(lbl_802E96D0);
-                DebugPrintf(lbl_802E96FC);
-                DebugPrintf(lbl_802E96D0);
+                DebugPrintf(g_cobjErrorRule);
+                DebugPrintf(g_cobjNotPerspectiveMsg);
+                DebugPrintf(g_cobjErrorRule);
             }
         }
     }
