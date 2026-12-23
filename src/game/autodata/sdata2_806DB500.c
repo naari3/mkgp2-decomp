@@ -4,7 +4,6 @@
  * type, or move a definition into the TU it belongs to (and shrink this file's
  * range in splits.txt). */
 #include "game/autodata.h"
-extern char lbl_803C9BD0[];
 extern char lbl_803D3AB0[];
 
 /* decl: char */

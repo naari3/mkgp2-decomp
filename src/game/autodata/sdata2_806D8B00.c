@@ -5,17 +5,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern void SoundHeap_Free();
-extern void SoundHeap_Alloc();
-extern char g_flowCardKeysHiragana[];
-extern char g_flowCardKeysHiraganaDakuten[];
-extern char g_flowCardKeysHiraganaHandakuten[];
-extern char g_flowCardKeysKatakana[];
-extern char g_flowCardKeysKatakanaDakuten[];
-extern char g_flowCardKeysKatakanaHandakuten[];
-extern char g_flowCardKeysUpper[];
-extern char g_flowCardKeysLower[];
-
 /* anchor pool cut into its strings and numbers by value (text, floats, small integers),
  * not from code */
 typedef struct lbl_806D99A4_Pool {
