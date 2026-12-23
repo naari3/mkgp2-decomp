@@ -79,6 +79,19 @@ public:
     unsigned char resultSePlayed;     /* 0x108 */
     float engineVolume, postFxU, postFxV;             /* 0x10c */
     unsigned char autoRunMode(int pathId) const;  /* car.cpp */
+    float GetCurrentSpeed() const;
+    float *GetTransformMatrix();
+    KartMovement *GetMovement();
+    TornadoEffect *GetTornado();
+    KartDriver *GetDriver();
+    unsigned char IsInWarpZone();
+    unsigned char IsAirborne();
+    unsigned char IsJumping();
+    void ResetWheel();
+    void SetWheelPosition(float speed);
+    void SetWheelVibration(float value);
+    void SetWheelDamper(float value);
+    void SetWheelForce(float value);
     clCarObject(int slot, int character, float x, float y, float z, int a18, int a1c, unsigned char isPlayer, int pathId, unsigned char camArg, unsigned char keepWheelState);
     /* ApplyIncomingItem is the key function (first declared, defined here
      * as a member, so the vtable, the RTTI and the `this -= 12` thunks are

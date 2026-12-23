@@ -714,3 +714,12 @@ Offset- or number-style names left alone, and why:
   later: ItemEffect_Trap/_Projectile copy their id/flag pair through the
   shared IdFlagPair (a function-local struct type is copied differently in
   C++).
+- car.cpp (12-23, lane 1): the kart's accessors are clCarObject members;
+  their symbols keep the C names through json aliases, so no caller or
+  symbols.txt line changed: GetCurrentSpeed (KartItem_GetCurrentSpeedWithBonus),
+  GetTransformMatrix, GetMovement (CarObject_GetKartMovementPtr), GetTornado
+  (KartItem_GetCarObjectSoundCh), GetDriver (CarObject_GetRenderObj),
+  IsInWarpZone, IsAirborne, IsJumping (KartItem_IsJumping), ResetWheel
+  (KartItem_ResetStrPcbToIdle), SetWheelPosition / SetWheelVibration /
+  SetWheelDamper / SetWheelForce (KartItem_SetStrPcb*). CarObject_GetDrift
+  stays free (its __restrict parameters keep the load order).

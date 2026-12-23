@@ -895,20 +895,7 @@ void KartItem_UpdateShadowBillboardAndViewport(CarObject *self, int arg2, int ar
 unsigned int KartItem_GetBoostLevel(const CarObject *self);
 float CarObject_CalcSpeedRatio(CarObject *self);
 float KartItem_GetMaxSpeedWithBonus(CarObject *self);
-float KartItem_GetCurrentSpeedWithBonus(const CarObject *self);
-float *CarObject_GetTransformMatrix(CarObject *self);
-KartMovement *CarObject_GetKartMovementPtr(CarObject *self);
-void *KartItem_GetCarObjectSoundCh(CarObject *self);
-void *CarObject_GetRenderObj(CarObject *self);
-unsigned char CarObject_IsInWarpZone(CarObject *self);
 unsigned char CarObject_GetDrift(CarObject *self, float *outTime);
-unsigned char CarObject_IsAirborne(CarObject *self);
-unsigned char KartItem_IsJumping(CarObject *self);
-void KartItem_ResetStrPcbToIdle(CarObject *self);
-void KartItem_SetStrPcbIntensityFromSpeed(CarObject *self, float speed);
-void KartItem_SetStrPcbVibrationLevel(CarObject *self, float value);
-void KartItem_SetStrPcbDamperLevel(CarObject *self, float value);
-void KartItem_SetStrPcbForceLevel(CarObject *self, float value);
 int KartItem_CancelActiveEffect(CarObject *self);
 unsigned char CarObject_ApplyDriftBoost(CarObject *self, int id, float amount);
 void KartMovement_SetMueScale(CarObject *self, float v);
@@ -3496,28 +3483,30 @@ float KartItem_GetMaxSpeedWithBonus(CarObject *self) { /* 0x8004F040 size:0xB8 *
     return KartItem_CalcMaxSpeedWithBonus_inl(self);
 }
 
-float KartItem_GetCurrentSpeedWithBonus(const CarObject *self) { /* 0x8004F0F8 size:0x28 */
-    return KartMovement_CalcSpeedWithCoinBonus(self->movement, 0);
+/* The kart's accessors are members; their symbols keep the C view names
+ * (tools/extab_user_renames.json), which other units call. */
+float clCarObject::GetCurrentSpeed() const { /* 0x8004F0F8 size:0x28 KartItem_GetCurrentSpeedWithBonus */
+    return KartMovement_CalcSpeedWithCoinBonus(movement.get(), 0);
 }
 
-float *CarObject_GetTransformMatrix(CarObject *self) { /* 0x8004F120 size:0xC */
-    return self->movement->orientation[0];
+float *clCarObject::GetTransformMatrix() { /* 0x8004F120 size:0xC CarObject_GetTransformMatrix */
+    return movement.get()->orientation[0];
 }
 
-KartMovement *CarObject_GetKartMovementPtr(CarObject *self) { /* 0x8004F12C size:0x8 */
-    return self->movement;
+KartMovement *clCarObject::GetMovement() { /* 0x8004F12C size:0x8 CarObject_GetKartMovementPtr */
+    return movement.get();
 }
 
-void *KartItem_GetCarObjectSoundCh(CarObject *self) { /* 0x8004F134 size:0x8 */
-    return self->tornado;
+TornadoEffect *clCarObject::GetTornado() { /* 0x8004F134 size:0x8 KartItem_GetCarObjectSoundCh */
+    return tornado.get();
 }
 
-void *CarObject_GetRenderObj(CarObject *self) { /* 0x8004F13C size:0x8 */
-    return self->driver;
+KartDriver *clCarObject::GetDriver() { /* 0x8004F13C size:0x8 CarObject_GetRenderObj */
+    return driver.get();
 }
 
-unsigned char CarObject_IsInWarpZone(CarObject *self) { /* 0x8004F144 size:0x8 */
-    return self->inWarpZone;
+unsigned char clCarObject::IsInWarpZone() { /* 0x8004F144 size:0x8 CarObject_IsInWarpZone */
+    return inWarpZone;
 }
 
 unsigned char CarObject_GetDrift(CarObject *__restrict self, float *__restrict outTime) { /* 0x8004F14C size:0x10 */
@@ -3525,16 +3514,17 @@ unsigned char CarObject_GetDrift(CarObject *__restrict self, float *__restrict o
     return self->drifting;
 }
 
-unsigned char CarObject_IsAirborne(CarObject *self) { /* 0x8004F15C size:0xC */
-    return self->movement->airborne;
+unsigned char clCarObject::IsAirborne() { /* 0x8004F15C size:0xC CarObject_IsAirborne */
+    return movement.get()->airborne;
 }
 
-unsigned char KartItem_IsJumping(CarObject *self) { /* 0x8004F168 size:0xC */
-    return self->movement->jumping;
+unsigned char clCarObject::IsJumping() { /* 0x8004F168 size:0xC KartItem_IsJumping */
+    return movement.get()->jumping;
 }
 
-void KartItem_ResetStrPcbToIdle(CarObject *self) { /* 0x8004F174 size:0x58 */
-    if (self->isPlayer) {
+/* The steering wheel feedback (StrPcb) follows only a human kart. */
+void clCarObject::ResetWheel() { /* 0x8004F174 size:0x58 KartItem_ResetStrPcbToIdle */
+    if (isPlayer) {
         StrPcb_SetForceLevel(StrPcb_GetInstance(), 0x28);
         StrPcb_SetDamperLevel(StrPcb_GetInstance(), 0x1e);
         StrPcb_SetPositionOffset(StrPcb_GetInstance(), 0);
@@ -3542,8 +3532,8 @@ void KartItem_ResetStrPcbToIdle(CarObject *self) { /* 0x8004F174 size:0x58 */
     }
 }
 
-void KartItem_SetStrPcbIntensityFromSpeed(CarObject *self, float speed) { /* 0x8004F1CC size:0x6C */
-    if (self->isPlayer) {
+void clCarObject::SetWheelPosition(float speed) { /* 0x8004F1CC size:0x6C KartItem_SetStrPcbIntensityFromSpeed */
+    if (isPlayer) {
         float s = Saturate_Double(speed, lbl_806D26E4, lbl_806D26FC);
         float scaled;
         void *pcb = StrPcb_GetInstance();
@@ -3552,20 +3542,20 @@ void KartItem_SetStrPcbIntensityFromSpeed(CarObject *self, float speed) { /* 0x8
     }
 }
 
-void KartItem_SetStrPcbVibrationLevel(CarObject *self, float value) { /* 0x8004F238 size:0x58 */
-    if (self->isPlayer) {
+void clCarObject::SetWheelVibration(float value) { /* 0x8004F238 size:0x58 KartItem_SetStrPcbVibrationLevel */
+    if (isPlayer) {
         StrPcb_SetVibrationLevel(StrPcb_GetInstance(), (int)(lbl_806D27E8 * value));
     }
 }
 
-void KartItem_SetStrPcbDamperLevel(CarObject *self, float value) { /* 0x8004F290 size:0x58 */
-    if (self->isPlayer) {
+void clCarObject::SetWheelDamper(float value) { /* 0x8004F290 size:0x58 KartItem_SetStrPcbDamperLevel */
+    if (isPlayer) {
         StrPcb_SetDamperLevel(StrPcb_GetInstance(), (int)(lbl_806D27E8 * value));
     }
 }
 
-void KartItem_SetStrPcbForceLevel(CarObject *self, float value) { /* 0x8004F2E8 size:0x58 */
-    if (self->isPlayer) {
+void clCarObject::SetWheelForce(float value) { /* 0x8004F2E8 size:0x58 KartItem_SetStrPcbForceLevel */
+    if (isPlayer) {
         StrPcb_SetForceLevel(StrPcb_GetInstance(), (int)(lbl_806D27E8 * value));
     }
 }
