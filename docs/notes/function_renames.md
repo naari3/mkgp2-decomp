@@ -793,3 +793,10 @@ Offset- or number-style names left alone, and why:
   PerFrameStep (KartItem_PerFrameStep), MainUpdate (CarObject_MainUpdate).
   The hand-written extabindex entries name the members through
   `extern "C"` declarations of their mangled names, like Collide.
+- car.cpp (12-23, lane 1): members of the kart's parts, with C-name aliases:
+  ItemSecondaryLane::Handle (CarObject_HandleItemEffect),
+  ItemEffectTable::Apply (ItemEffect_SelectAndDispatch_Wrap),
+  ::SelectAndDispatch, ::OnHit (ItemEffect_OnHit), ::TickLanes
+  (KartItem_TickActiveEffectsTwoLane), ::TickStatus
+  (KartItem_TickStatusEffectsByFlag), ItemStateBlock::TryStart
+  (ItemEffect_TryStartByCategory_Wrap).
