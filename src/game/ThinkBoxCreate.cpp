@@ -162,7 +162,7 @@ AIOwn<KartAudioChannel> audio;
 AIOwn<CollisionObject> extra;
 AIOwn<AIRun> run;
 AIOwn<AIItem> item;
-AIOwn<AISteering> steering;
+AIOwn<SteerMgr> steering;
 AIOwn<AIAux> aux;
 AIPosition position;
 AIPosition previous;

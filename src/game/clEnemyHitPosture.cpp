@@ -56,88 +56,8 @@ extern "C" {
 extern const float kEnemyKartExtent[3] = {9.6f, 9.6f, 12.0f};
 }
 
-struct Mtx44f {
-    float m[4][4];
+#include "game/types/SteerMgr.h"
 
-    void Identity() {
-        int i, j;
-        for (i = 0; i < 4; i++) {
-            for (j = 0; j < 4; j++) {
-                m[i][j] = 0.0f;
-            }
-        }
-        m[0][0] = m[1][1] = m[2][2] = m[3][3] = 1.0f;
-    }
-
-    void Init() {
-        int i;
-        for (i = 0; i < 16; i++) {
-            (&m[0][0])[i] = 0.0f;
-        }
-        m[0][0] = m[1][1] = m[2][2] = m[3][3] = 1.0f;
-    }
-
-    void SetTrans(float x, float y, float z) {
-        m[3][0] = x;
-        m[3][1] = y;
-        m[3][2] = z;
-    }
-
-    void Copy(const Mtx44f &o) {
-        int i, j;
-        for (i = 0; i < 4; i++) {
-            for (j = 0; j < 4; j++) {
-                m[i][j] = o.m[i][j];
-            }
-        }
-    }
-
-    void RotX(float a) {
-        float c;
-        float s;
-        Identity();
-        c = cos(a);
-        s = sin(a);
-        m[2][2] = c;
-        m[2][1] = -s;
-        m[1][2] = s;
-        m[1][1] = c;
-    }
-
-    void RotY(float a) {
-        float c;
-        float s;
-        Identity();
-        c = cos(a);
-        s = sin(a);
-        m[0][0] = c;
-        m[0][2] = -s;
-        m[2][0] = s;
-        m[2][2] = c;
-    }
-
-    void Mul(const Mtx44f &b) {
-        float r[16];
-        float *t = r;
-        int j;
-        int n;
-        int i;
-        n = 0;
-        for (i = 0; i < 4; i++) {
-            for (j = 0; j < 4; j++) {
-                float s = (&m[0][0])[n + 0] * (&b.m[0][0])[j];
-                s += (&m[0][0])[n + 1] * (&b.m[0][0])[4 + j];
-                s += (&m[0][0])[n + 2] * (&b.m[0][0])[8 + j];
-                s += (&m[0][0])[n + 3] * (&b.m[0][0])[12 + j];
-                t[n + j] = s;
-            }
-            n += 4;
-        }
-        for (i = 0; i < 16; i++) {
-            (&m[0][0])[i] = t[i];
-        }
-    }
-};
 
 class clEnemyHitPostureInterface {
 public:
@@ -147,8 +67,8 @@ public:
     }
     virtual ~clEnemyHitPostureInterface();
     virtual int Start(int item) = 0;
-    virtual int IsBlocking() = 0;
-    virtual int IsDone() = 0;
+    virtual unsigned char IsBlocking() = 0;
+    virtual unsigned char IsDone() = 0;
     virtual void Update() = 0;
 
     Mtx44f rot;
@@ -190,8 +110,8 @@ protected:
         name() {}                             \
         virtual ~name();                      \
         virtual int Start(int item);          \
-        virtual int IsBlocking();             \
-        virtual int IsDone();                 \
+        virtual unsigned char IsBlocking();             \
+        virtual unsigned char IsDone();                 \
         virtual void Update();                \
     };
 
@@ -210,8 +130,8 @@ public:
     clEnemyHitTornado() : phase(-1) {}
     virtual ~clEnemyHitTornado();
     virtual int Start(int item);
-    virtual int IsBlocking();
-    virtual int IsDone();
+    virtual unsigned char IsBlocking();
+    virtual unsigned char IsDone();
     virtual void Update();
 
     int phase;
@@ -219,44 +139,9 @@ public:
 
 ENEMY_HIT_POSTURE(clEnemyHitJump)
 
-#include "game/SteerPtr.h"
 #include "game/ItemEffectBus.h"
 #include "game/TornadoEffect.h"
 
-class SteerMgr {
-public:
-    SteerMgr(KartDriver *kart, void *effect);
-    ~SteerMgr();
-
-    KartDriver *kart;
-    void *effect;
-    int pad08;
-    int state;
-    unsigned char hold;
-    int pad14;
-    int pad18;
-    float push[3];
-    int savedItem;
-    int pad2C;
-    int item;
-    int timer;
-    float scale;
-    Mtx44f rot;
-    Mtx44f trans;
-    clEnemyHitPostureInterface *cur;
-    clEnemyHitPostureInterface *actions[11];
-    SteerPtr<clEnemyHitNormal> a0;
-    SteerPtr<clEnemyHitSmall> a1;
-    SteerPtr<clEnemyHitMedium> a2;
-    SteerPtr<clEnemyHitLarge> a3;
-    SteerPtr<clEnemyHitFuttobi> a4;
-    SteerPtr<clEnemyHitGaraga> a5;
-    SteerPtr<clEnemyHitPress> a6;
-    SteerPtr<clEnemyHitAir> a7;
-    SteerPtr<clEnemyHitSlip> a8;
-    SteerPtr<clEnemyHitTornado> a9;
-    SteerPtr<clEnemyHitJump> a10;
-};
 
 static inline float Mul2(float a, float b) {
     return a * b;
@@ -284,9 +169,9 @@ clEnemyHitNormal::~clEnemyHitNormal() {}
 
 int clEnemyHitNormal::Start(int item) { return 0; }
 
-int clEnemyHitNormal::IsBlocking() { return 0; }
+unsigned char clEnemyHitNormal::IsBlocking() { return 0; }
 
-int clEnemyHitNormal::IsDone() { return 0; }
+unsigned char clEnemyHitNormal::IsDone() { return 0; }
 
 void clEnemyHitNormal::Update() {}
 
@@ -297,9 +182,9 @@ int clEnemyHitSmall::Start(int item) {
     return 30;
 }
 
-int clEnemyHitSmall::IsBlocking() { return 0; }
+unsigned char clEnemyHitSmall::IsBlocking() { return 0; }
 
-int clEnemyHitSmall::IsDone() { return 0; }
+unsigned char clEnemyHitSmall::IsDone() { return 0; }
 
 void clEnemyHitSmall::Update() {
     Mtx44f m;
@@ -325,9 +210,9 @@ int clEnemyHitMedium::Start(int item) {
     return 60;
 }
 
-int clEnemyHitMedium::IsBlocking() { return 0; }
+unsigned char clEnemyHitMedium::IsBlocking() { return 0; }
 
-int clEnemyHitMedium::IsDone() { return 0; }
+unsigned char clEnemyHitMedium::IsDone() { return 0; }
 
 void clEnemyHitMedium::Update() {
     Mtx44f m;
@@ -345,9 +230,9 @@ int clEnemyHitLarge::Start(int item) {
     return 90;
 }
 
-int clEnemyHitLarge::IsBlocking() { return 0; }
+unsigned char clEnemyHitLarge::IsBlocking() { return 0; }
 
-int clEnemyHitLarge::IsDone() { return 0; }
+unsigned char clEnemyHitLarge::IsDone() { return 0; }
 
 void clEnemyHitLarge::Update() {
     Mtx44f m;
@@ -365,9 +250,9 @@ int clEnemyHitFuttobi::Start(int item) {
     return 60;
 }
 
-int clEnemyHitFuttobi::IsBlocking() { return 1; }
+unsigned char clEnemyHitFuttobi::IsBlocking() { return 1; }
 
-int clEnemyHitFuttobi::IsDone() { return 0; }
+unsigned char clEnemyHitFuttobi::IsDone() { return 0; }
 
 void clEnemyHitFuttobi::Update() {
     Mtx44f m;
@@ -392,9 +277,9 @@ int clEnemyHitGaraga::Start(int item) {
     return this->timer;
 }
 
-int clEnemyHitGaraga::IsBlocking() { return 1; }
+unsigned char clEnemyHitGaraga::IsBlocking() { return 1; }
 
-int clEnemyHitGaraga::IsDone() { return 0; }
+unsigned char clEnemyHitGaraga::IsDone() { return 0; }
 
 void clEnemyHitGaraga::Update() {
     float k = g_enemyHitGaragaScale;
@@ -442,9 +327,9 @@ int clEnemyHitPress::Start(int item) {
     return 30;
 }
 
-int clEnemyHitPress::IsBlocking() { return 1; }
+unsigned char clEnemyHitPress::IsBlocking() { return 1; }
 
-int clEnemyHitPress::IsDone() { return 0; }
+unsigned char clEnemyHitPress::IsDone() { return 0; }
 
 void clEnemyHitPress::Update() {
     int e = 30 - this->timer;
@@ -467,9 +352,9 @@ int clEnemyHitAir::Start(int item) {
     return 60000;
 }
 
-int clEnemyHitAir::IsBlocking() { return 1; }
+unsigned char clEnemyHitAir::IsBlocking() { return 1; }
 
-int clEnemyHitAir::IsDone() { return 0; }
+unsigned char clEnemyHitAir::IsDone() { return 0; }
 
 void clEnemyHitAir::Update() {}
 
@@ -480,9 +365,9 @@ int clEnemyHitSlip::Start(int item) {
     return 60;
 }
 
-int clEnemyHitSlip::IsBlocking() { return 0; }
+unsigned char clEnemyHitSlip::IsBlocking() { return 0; }
 
-int clEnemyHitSlip::IsDone() { return 1; }
+unsigned char clEnemyHitSlip::IsDone() { return 1; }
 
 void clEnemyHitSlip::Update() {
     Mtx44f m;
@@ -499,9 +384,9 @@ int clEnemyHitTornado::Start(int item) {
     return 120;
 }
 
-int clEnemyHitTornado::IsBlocking() { return 1; }
+unsigned char clEnemyHitTornado::IsBlocking() { return 1; }
 
-int clEnemyHitTornado::IsDone() { return 0; }
+unsigned char clEnemyHitTornado::IsDone() { return 0; }
 
 void clEnemyHitTornado::Update() {
     int e = 120 - this->timer;
@@ -564,9 +449,9 @@ int clEnemyHitJump::Start(int item) {
     return 20;
 }
 
-int clEnemyHitJump::IsBlocking() { return 0; }
+unsigned char clEnemyHitJump::IsBlocking() { return 0; }
 
-int clEnemyHitJump::IsDone() { return 0; }
+unsigned char clEnemyHitJump::IsDone() { return 0; }
 
 /* --- steering actions --- */
 
@@ -626,23 +511,19 @@ SteerMgr::~SteerMgr() {
     EnemyItemTable_Release();
 }
 
-extern "C" {
-
-void SteerMgr_ClearItem(SteerMgr *self);
-
-void SteerMgr_Update(SteerMgr *self) {
+void SteerMgr::Update() {
     clEnemyHitPostureInterface *a;
-    self->rot.Identity();
-    self->trans.Identity();
-    if (self->state == 7 && !self->hold) {
-        self->state = 6;
-        self->cur = self->a6.p;
-        self->cur->Start(0);
-        self->timer = EnemyItemTable_GetDuration(EnemyItemTable_Get(), self->savedItem);
-        self->timer += 30;
-        self->savedItem = 0;
+    this->rot.Identity();
+    this->trans.Identity();
+    if (this->state == 7 && !this->hold) {
+        this->state = 6;
+        this->cur = this->a6.p;
+        this->cur->Start(0);
+        this->timer = EnemyItemTable_GetDuration(EnemyItemTable_Get(), this->savedItem);
+        this->timer += 30;
+        this->savedItem = 0;
     }
-    a = self->cur;
+    a = this->cur;
     if (a) {
         int active = 0;
         a->rot.Identity();
@@ -652,58 +533,58 @@ void SteerMgr_Update(SteerMgr *self) {
             a->timer--;
             active = 1;
         }
-        self->rot.Copy(self->cur->rot);
-        self->trans.Copy(self->cur->trans);
+        this->rot.Copy(this->cur->rot);
+        this->trans.Copy(this->cur->trans);
         if (!(unsigned char)active) {
-            self->kart->itemBus->slipYawRate = 0.0f;
-            self->cur = 0;
-            self->state = 0;
+            this->kart->itemBus->slipYawRate = 0.0f;
+            this->cur = 0;
+            this->state = 0;
         }
     }
-    if (self->timer > 0) {
-        self->timer--;
-        if (self->timer <= 0) {
-            SteerMgr_ClearItem(self);
+    if (this->timer > 0) {
+        this->timer--;
+        if (this->timer <= 0) {
+            ClearItem();
         }
     }
-    self->push[0] = 0.0f;
-    self->push[1] = 0.0f;
-    self->push[2] = 0.0f;
+    this->push[0] = 0.0f;
+    this->push[1] = 0.0f;
+    this->push[2] = 0.0f;
 }
 
-Mtx44f *SteerMgr_GetRotMatrix(SteerMgr *self) {
-    return &self->rot;
+Mtx44f *SteerMgr::GetRotMatrix() {
+    return &this->rot;
 }
 
-Mtx44f *SteerMgr_GetTransMatrix(SteerMgr *self) {
-    return &self->trans;
+Mtx44f *SteerMgr::GetTransMatrix() {
+    return &this->trans;
 }
 
-int SteerMgr_GetState(SteerMgr *self) {
-    return self->state;
+int SteerMgr::GetState() {
+    return this->state;
 }
 
-int SteerMgr_IsBlocking(const SteerMgr *self) {
-    if (self->cur) {
-        return self->cur->IsBlocking();
+unsigned char SteerMgr::IsBlocking() const {
+    if (this->cur) {
+        return this->cur->IsBlocking();
     }
     return 0;
 }
 
-int SteerMgr_IsDone(const SteerMgr *self) {
-    clEnemyHitPostureInterface *a = self->cur;
+unsigned char SteerMgr::IsDone() const {
+    clEnemyHitPostureInterface *a = this->cur;
     if (a) {
         return a->IsDone();
     }
     return 0;
 }
 
-float SteerMgr_GetScale(SteerMgr *self) {
-    return self->scale;
+float SteerMgr::GetScale() {
+    return this->scale;
 }
 
-float *SteerMgr_GetPush(SteerMgr *self) {
-    return self->push;
+float *SteerMgr::GetPush() {
+    return this->push;
 }
 
 static inline void ForceAction(SteerMgr *self, int state) {
@@ -723,81 +604,80 @@ static inline void ForceAction(SteerMgr *self, int state) {
     }
 }
 
-void SteerMgr_ForcePosture(SteerMgr *self, int state) {
+void SteerMgr::ForcePosture(int state) {
     if (state <= 0 || state >= 11 || state == 7) {
         return;
     }
-    ForceAction(self, state);
+    ForceAction(this, state);
 }
 
-void SteerMgr_ApplyItemHit(SteerMgr *self, int item, char *other) {
+void SteerMgr::ApplyItemHit(int item, char *other) {
     ItemEffectBus *bus;
     void *tbl;
     int st;
     int t;
-    if (self->state != 0) {
+    if (this->state != 0) {
         return;
     }
-    if (self->item != 0) {
-        SteerMgr_ClearItem(self);
+    if (this->item != 0) {
+        ClearItem();
     }
-    self->item = item;
+    this->item = item;
     if (item <= 0 || item >= 0x115) {
-        self->item = 0;
+        this->item = 0;
         return;
     }
-    bus = self->kart->itemBus;
-    ItemEffectBus_ApplyItemEventSet(bus, self->item, 0);
-    TornadoEffect_ApplyItemVisual_Secondary(self->effect, self->item, 1);
+    bus = this->kart->itemBus;
+    ItemEffectBus_ApplyItemEventSet(bus, this->item, 0);
+    TornadoEffect_ApplyItemVisual_Secondary(this->effect, this->item, 1);
     if (item == 0x6b || item == 0x102) {
         ItemEffectBus_OrMask(bus, 0x20000000000ULL);
     }
-    if (self->hold) {
-        self->state = 7;
-        self->savedItem = self->item;
-        self->cur = self->a7.p;
-        self->cur->Start(0);
+    if (this->hold) {
+        this->state = 7;
+        this->savedItem = this->item;
+        this->cur = this->a7.p;
+        this->cur->Start(0);
         return;
     }
     tbl = EnemyItemTable_Get();
-    if (EnemyItemTable_HasPushBack(tbl, self->item) && other) {
+    if (EnemyItemTable_HasPushBack(tbl, this->item) && other) {
         Vec3f v;
         Vec3_Copy(&v, (Vec3f *)(other + 0xb8));
         Vec3f tmp = v;
         Vec3_Normalize_SafeXZY(&v, &tmp);
         Vec3_Scale(6.0f, &v, &v);
-        self->push[0] = -v.x;
-        self->push[1] = -v.y;
-        self->push[2] = -v.z;
+        this->push[0] = -v.x;
+        this->push[1] = -v.y;
+        this->push[2] = -v.z;
     }
-    st = EnemyItemTable_GetPosture(tbl, self->item);
-    self->state = st;
-    self->cur = self->actions[st];
-    t = self->cur->Start(self->item);
+    st = EnemyItemTable_GetPosture(tbl, this->item);
+    this->state = st;
+    this->cur = this->actions[st];
+    t = this->cur->Start(this->item);
     if (st == 8) {
         bus->slipYawRate = g_enemyHitSlipAngle / 60.0f;
     }
-    self->timer = EnemyItemTable_GetDuration(tbl, self->item);
-    if (self->item != 0x6b && self->item != 0x102) {
-        self->timer += t;
+    this->timer = EnemyItemTable_GetDuration(tbl, this->item);
+    if (this->item != 0x6b && this->item != 0x102) {
+        this->timer += t;
     }
 }
 
-void SteerMgr_SetHold(SteerMgr *self, unsigned char hold) {
-    self->hold = hold;
+void SteerMgr::SetHold(int hold) {
+    this->hold = hold;
 }
 
-void SteerMgr_ClearItem(SteerMgr *self) {
-    ItemEffectBus *bus = self->kart->itemBus;
-    ItemEffectBus_ApplyItemEventClear(bus, self->item);
-    TornadoEffect_ApplyItemVisual_Primary(self->effect, self->item);
-    self->item = 0;
-    self->timer = 0;
-    self->scale = 1.0f;
+void SteerMgr::ClearItem() {
+    ItemEffectBus *bus = this->kart->itemBus;
+    ItemEffectBus_ApplyItemEventClear(bus, this->item);
+    TornadoEffect_ApplyItemVisual_Primary(this->effect, this->item);
+    this->item = 0;
+    this->timer = 0;
+    this->scale = 1.0f;
     ItemEffectBus_ClearMask(bus, 0x20000000000ULL);
 }
 
-} /* extern "C" */
 
 /* ------------------------------------------------------------------------ */
 /* Waypoint behaviour                                                       */

@@ -457,8 +457,6 @@
     "__dt__13TornadoEffectFv": "VisualEffectHolder_Dtor",
     "__ct__16KartAudioChannelFiUcUciPf": "KartAudioChannel_Init",
     "__dt__16KartAudioChannelFv": "AudioChannel_DtorWithSeStop",
-    "__ct__10AISteeringFP10KartDriverP13TornadoEffect": "__ct__8SteerMgrFP10KartDriverPv",
-    "__dt__10AISteeringFv": "__dt__8SteerMgrFv",
     "__ct__5AIAuxFP10KartDriverP13TornadoEffect": "__ct__13DriveBehaviorFPvPv",
     "__dt__5AIAuxFv": "DriveBehavior_dtor",
     "__ct__6AIRun2FP10KartDriverP13TornadoEffectiii": "__ct__15clEnemyRunType2Fiiiii",

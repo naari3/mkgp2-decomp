@@ -978,3 +978,12 @@ Offset- or number-style names left alone, and why:
   CarObject_GetRenderObj as returning `struct KartDriver *` (was void *).
   BiribiriLand.cpp, ReverseChallenge.cpp and ef_speed.cpp include car.h
   instead of their own copies.
+- 12-23, lane 1: SteerMgr (clEnemyHitPosture.cpp) has its class in
+  include/game/types/SteerMgr.h (with Mtx44f) and its SteerMgr_* functions
+  are members: SteerMgr_Update -> Update__8SteerMgrFv, and likewise
+  GetRotMatrix, GetTransMatrix, GetState, IsBlocking (CFv), IsDone (CFv),
+  GetScale, GetPush, ForcePosture (Fi), ApplyItemHit (FiPc), SetHold (Fi),
+  ClearItem. The AISteering stand-in in EnemyKartParts.h is gone
+  (clEnemyThink.cpp and ThinkBoxCreate.cpp hold an AIOwn<SteerMgr>;
+  `__dt__19AIOwn<10AISteering>Fv` is `__dt__16AIOwn<8SteerMgr>Fv`). The
+  postures' IsBlocking/IsDone return unsigned char.
