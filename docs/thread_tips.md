@@ -7165,3 +7165,22 @@ original header (texp.h `HSD_TExpGetType`-style helpers) rather than reorder
 functions. Sites that already use `__FILE__` and a literal (dobj.c) convert
 cleanly; id.c and util.c carry their own typedefs and cannot include debug.h
 without a header cleanup.
+
+## Weak inline functions in a .c unit with C++ regions (car.cpp, 12-23)
+
+CW emits a pending out-of-line inline function (an inline destructor that
+an EH cleanup action needs, e.g. `__dt__7CmuQuatFv`,
+`__dt__15StlInsNodeGuardFv`) right after the next function definition. If
+that next function is compiled as C (`#pragma cplusplus off`), the weak
+function gets no extab entry; if it is C++, it gets one, whatever
+`#pragma exceptions` says around either definition. That is why
+auto_ONKARTHIT_block.c keeps CarObject_FrameUpdate (after
+CarObject_MainUpdate) and the tail StlList_InitEmpty /
+KartMovement_UpdateBoostVisualBlend (after StlList_InsertBefore) as C: an
+extra extabindex entry renames every later `@etb`/`@eti` and breaks the
+DOL. Check with the extabindex relocation list of the raw object (compile
+command without the postprocess steps).
+
+A function-local `typedef struct { int a, b; } Pair;` copied with
+`*(Pair *)&x = *(const Pair *)&y;` schedules differently in C++ than in C;
+a file-scope struct type copies the same in both.
