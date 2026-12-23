@@ -143,6 +143,8 @@ void clEzNamCamCount::Update() {
     ResCtrl rc;
     rc.resId = self->resource + 0x68C;
     rc.Show(self->x, self->y, lbl_806DA590);
+    /* fakematch (intrinsic): __rlwimi keeps the alpha insert in one rlwimi.
+     * natural: rc.SetColor(0xFFFFFF00 | (unsigned char)self->fade.p->Value()); */
     rc.SetColor(__rlwimi(0xFFFFFF00, self->fade.p->Value(), 0, 24, 31));
     rc.SetScale(self->scale.p->Value());
     SpriteHandle_DrawOnce(&rc, self->layer);
