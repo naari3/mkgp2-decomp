@@ -674,7 +674,7 @@ config.libs = [
             Object(Matching, "game/ItemModelTables.c", extra_cflags=["-rostr"]),
             Object(Matching, "game/AnimState.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-inline noauto"]),  #g2
             Object(Matching, "game/ItemRes_LookupDatPathByKey.c", extra_cflags=["-rostr"]),  #g2
-            Object(Matching, "game/MathLib.c", mw_version="GC/2.0", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
+            Object(Matching, "game/MathLib.c", mw_version="GC/2.0", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-inline deferred"]),
             Object(Matching, "game/VfxLaugh.c", extra_cflags=["-Cpp_exceptions on"]),  #g2
             Object(Matching, "game/ZlibInflate_BufferToBuffer.c", extra_cflags=["-rostr", "-Cpp_exceptions on", "-use_lmw_stmw on", "-i src/zlib"]),  #g2
             Object(Matching, "game/Terrain_FlagsToTypeId.c", extra_cflags=["-rostr"]),  #g2
