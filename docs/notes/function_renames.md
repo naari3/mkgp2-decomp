@@ -242,6 +242,9 @@ HudManager_ShowFinalLap	ShowFinalLap__10HudManagerFv
 HudManager_SetCoinCount	SetCoinCount__10HudManagerFi
 HudManager_SetBestLapTime	SetBestLapTime__10HudManagerFf
 HudManager_ResultOverlayDone	ResultOverlayDone__10HudManagerCFv
+DefeatDemo_Update	Update__10DefeatDemoFv
+BossKoopa_UpdateAnim	UpdateAnim__9BossKoopaFv
+KoopaFireball_Update	Update__13KoopaFireballFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -611,6 +614,10 @@ PlayCamera_Init	__ct__12clPlayCameraFiiiP12KartMovementUcUcUcf
 PlayCamera_Dtor	__dt__12clPlayCameraFv
 __ct__11HUDInitViewFi	__ct__10HudManagerFP11PathManager
 HudManager_dtor	__dt__10HudManagerFv
+BossKoopa_Init	__ct__9BossKoopaFii
+CGameCoin_InitDefeatDemo	__ct__10DefeatDemoFv
+CoinParticle_Update	Update__13clCGameKPCoinFv
+CoinParticle_Draw	Draw__13clCGameKPCoinFv
 ```
 
 ## Kept as they are (12-23)
