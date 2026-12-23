@@ -7130,3 +7130,21 @@ editing mkgp2-pc too (list it in docs/notes/function_renames.md).
 (The last six still have their old names in mkgp2-pc: FlowDispatcher_Create_bss_806D0F80,
 PCBComm_BuildBroadcastSlot_bss_805A60C4, TaMode/VSMode_FrameUpdate_bss_*,
 lbl_806CF140, lbl_806D1500.)
+
+## sysdolphin assert strings as char objects (lane 1, 12-23)
+
+Most sysdolphin units (texp.c, tobj.c, mobj.c, lobj.c, cobj.c, texp_compile.c)
+still pass named char objects to `__assert` (`lbl_806D0F38` = "texp.c" in
+.sdata, pooled .data blobs for longer conditions) and redefine HSD_ASSERT per
+segment. Turning them back into `HSD_ASSERT(line, cond)` literals was tried on
+texp.c: the .data pool comes out identical with literals, but the .sdata
+order does not ("texp.c","texp","0","desc","tevdesc" in the target, the build
+gives "texp.c","0","texp","desc"). The unreferenced "tevdesc" suggests the
+original had literals from an inline that is parsed but never emitted, so
+literals are pooled at parse time. Moving TevAlloc/CnstAlloc earlier moves
+.text, `static inline` inlines them, `#pragma defer_codegen` breaks the unit.
+Parked; the next try should add the missing parse-only inline from the
+original header (texp.h `HSD_TExpGetType`-style helpers) rather than reorder
+functions. Sites that already use `__FILE__` and a literal (dobj.c) convert
+cleanly; id.c and util.c carry their own typedefs and cannot include debug.h
+without a header cleanup.
