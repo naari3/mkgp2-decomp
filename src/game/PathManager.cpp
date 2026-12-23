@@ -181,10 +181,8 @@ void *PathManager_GetEntrySubStruct(void *self, int kartIndex) {
 /*
  * PathManager_RefreshFinishPositions @ 0x8003B668 (size 0x5C).
  *
- * 1-fn loop over the 8 player slots of a PathManager (per-slot stride 0x98).
- * For each slot whose field 0x14 (active flag, signed) is >= 0, fetches an
- * id from the KartItem at field 0xA0 via KartItem_GetOrAssignId (still named
- * KartItem_GetOrAssignId in symbols.txt) and stores it into field 0x68.
+ * For each of the 8 path entries that is on a node (node >= 0), stores
+ * KartItem_GetOrAssignId of its kart as the entry's rank.
  *
  * Singleton dtk reversed-extab group `auto_PathManager_RefreshF_text` — the
  * function has an extab/extabindex entry (Large Frame: Yes / Saved GPR
@@ -195,19 +193,15 @@ void *PathManager_GetEntrySubStruct(void *self, int kartIndex) {
 
 extern int KartItem_GetOrAssignId(void *kartItem);
 
-void PathManager_RefreshFinishPositions(int self) {
-    int cursor;
+void PathManager_RefreshFinishPositions(PathManager *self) {
     int playerIdx;
 
-    cursor = self;
     playerIdx = 0;
     do {
-        if (*(int *)(cursor + 0x14) >= 0) {
-            *(int *)(cursor + 0x68) =
-                KartItem_GetOrAssignId(*(void **)(cursor + 0xA0));
+        if (self->entries[playerIdx].node >= 0) {
+            self->entries[playerIdx].rank = KartItem_GetOrAssignId(self->entries[playerIdx].kart);
         }
         playerIdx++;
-        cursor += 0x98;
     } while (playerIdx < 8);
 }
 
