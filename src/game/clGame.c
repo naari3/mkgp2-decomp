@@ -6171,25 +6171,25 @@ extern void *strcat(void *, const void *);
 #include "game/types/namecode_str.h"
 /* The bracket pairs and the separators the banned-word scan looks for. */
 NameDelimiterPair g_nameDelimiterPairs[12] = {
-    { (char *)"え", (char *)"ち" },
-    { (char *)"お", (char *)"こ" },
-    { (char *)"ち", (char *)"こ" },
-    { (char *)"ち", (char *)"ぽ" },
-    { (char *)"ま", (char *)"こ" },
-    { (char *)"エ", (char *)"チ" },
-    { (char *)"オ", (char *)"コ" },
-    { (char *)"チ", (char *)"コ" },
-    { (char *)"チ", (char *)"ポ" },
-    { (char *)"マ", (char *)"コ" },
-    { (char *)"ＳＨ", (char *)"Ｔ" },
-    { (char *)"ｓｈ", (char *)"ｔ" }
+    { "え", "ち" },
+    { "お", "こ" },
+    { "ち", "こ" },
+    { "ち", "ぽ" },
+    { "ま", "こ" },
+    { "エ", "チ" },
+    { "オ", "コ" },
+    { "チ", "コ" },
+    { "チ", "ポ" },
+    { "マ", "コ" },
+    { "ＳＨ", "Ｔ" },
+    { "ｓｈ", "ｔ" }
 };
 char *g_bannedNameWords[5] = {
-    (char *)"＊",
-    (char *)"×",
-    (char *)"◇",
-    (char *)"０",
-    (char *)"Ｏ"
+    "＊",
+    "×",
+    "◇",
+    "０",
+    "Ｏ"
 };
 /* The marks counted in front of a bracketed part: full-width "*", "@" and
  * the multiplication sign. */
