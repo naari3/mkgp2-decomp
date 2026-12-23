@@ -737,8 +737,8 @@ void KartItem_SetParticipantIndex(KartDriver *obj, int value)
  */
 
 int RankSlot_AppendOrUpdate(unsigned char kart, int slotIndex, int character, void *name,
-                            unsigned char b18, unsigned char b19, int icon, unsigned char b28,
-                            float f20, float f24, int index);
+                            unsigned char flag18, unsigned char flag19, int icon, unsigned char enabled,
+                            float value20, float value24, int index);
 
 
 int KartItem_GetOrAssignId(KartDriver *kart) {

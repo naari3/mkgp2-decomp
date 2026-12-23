@@ -6022,8 +6022,8 @@ typedef struct RankSlotName {
 
 
 int RankSlot_AppendOrUpdate(unsigned char kart, int slotIndex, int character, RankSlotName *name,
-                            unsigned char b18, unsigned char b19, int icon, unsigned char b28,
-                            float f20, float f24, int index)
+                            unsigned char flag18, unsigned char flag19, int icon, unsigned char enabled,
+                            float value20, float value24, int index)
 {
     int slot = g_rankSlotCount;
     RankSlot *p;
@@ -6039,12 +6039,12 @@ int RankSlot_AppendOrUpdate(unsigned char kart, int slotIndex, int character, Ra
     p->active = kart;
     p->slot = slotIndex;
     p->character = character;
-    p->flag18 = b18;
-    p->flag19 = b19;
+    p->flag18 = flag18;
+    p->flag19 = flag19;
     p->icon = icon;
-    p->value20 = f20;
-    p->value24 = f24;
-    p->enabled = b28;
+    p->value20 = value20;
+    p->value24 = value24;
+    p->enabled = enabled;
     if (name == 0) {
         p->name[0] = 0;
     } else {
