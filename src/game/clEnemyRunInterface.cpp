@@ -13,7 +13,7 @@
  *
  * The seven floats at 0x806D1930 are this TU's globals; their dynamic
  * initialisation is the TU's __sinit (0x801F0C80). */
-#include "game/types/ItemEffectBusView.h"
+#include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartTuningEntry.h"
 #include "game/types/KartDriver.h"
 #include "game/PhysicsCollisionPrivate.h"
@@ -1565,9 +1565,9 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
     }
     if (!hit) return 0;
     void *render = (void *)self->ownerId;
-    ItemEffectBusView *effects = (ItemEffectBusView *)((KartDriver *)render)->itemBus;
+    ItemEffectBus *effects = ((KartDriver *)render)->itemBus;
     void *reaction = (void *)self->driverId;
-    unsigned long long flags = effects->flags;
+    unsigned long long flags = effects->mask;
     /* fakematch (branch layout): switching on the byte preserves the mask
      * result in r5 across the join in GC/1.3.2.
      * natural: if (HasCollisionFlag(flags, 0x10000000ULL)) return 1; */
@@ -1577,8 +1577,8 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
     default:
         return 1;
     }
-    ItemEffectBusView *otherEffects = (ItemEffectBusView *)((KartDriver *)self->collidedKart)->itemBus;
-    if ((otherEffects->flags & 0x80ULL) != 0 || (flags & 0x80ULL) != 0) return 0;
+    ItemEffectBus *otherEffects = ((KartDriver *)self->collidedKart)->itemBus;
+    if ((otherEffects->mask & 0x80ULL) != 0 || (flags & 0x80ULL) != 0) return 0;
     PhysicsCollisionVec movement;
     TornadoEffect_SpawnHitEffect(reaction, self->previous.x, self->previous.y, self->previous.z, centerX, centerY, centerZ, 1.0f);
     if (!self->wallHit) {
