@@ -4000,7 +4000,7 @@ C_REGION_BEGIN
 
 #include "game/BootDispatcher.h"
 #include "game/SpriteHandle.h"
-extern void Timer_Decrement(void);
+#include "game/TCPConn.h"
 #include "game/PCBCheck.h"
 
 void ProcessSystemTick(void) {

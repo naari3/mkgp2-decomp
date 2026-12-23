@@ -677,7 +677,7 @@ void *GetPlayerCarObject(void);
 void CoinJumpFlasher_Toggle(void *car);
 CommKartSlot *RingBuffer_GetKartSlot(int kart);
 void VIWaitForRetrace(void);
-void Timer_Decrement(void);
+#include "game/TCPConn.h"
 void PCBComm_Process(int a, int b);
 unsigned char CommBroadcast_ScanForMySyncMatch(void);
 unsigned char *SyncSlot_GetHostSend(void);
