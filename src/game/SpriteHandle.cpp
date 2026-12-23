@@ -1,3 +1,5 @@
+#include "game/types/c_region.h"
+C_REGION_BEGIN
 /*
  * Sprite handle TU, 0x8011D890..0x801223E8: texture slot loading
  * (Resource_LoadTexUV, ResEntry_Release, ResourceSlot_Load,
@@ -159,9 +161,11 @@ extern signed char g_nextTlutName;
 /* SpriteResId_Resolve is an identity inline; ReleaseResource (below) inlines
  * this function into itself's levels and calls the stub out of line where the
  * depth runs out. */
+C_REGION_END
 #pragma cplusplus on
 extern "C" inline int SpriteResId_Resolve(int x) { return x; }
 #pragma cplusplus reset
+C_REGION_BEGIN
 
 void ResEntry_Release(ResourceSlot *slot) {
     if (slot->palette && SpriteResId_Resolve(slot->id) < 0x2B00) {
@@ -241,9 +245,9 @@ unsigned char ResourceSlot_Load(ResourceSlot *slot, int id) {
     slot->group = group;
     slot->id = id;
     slot->count = slot->palette->numDescriptors;
-    slot->texObjs = AllocArray(slot->count << 5);
-    slot->tlutObjs = AllocArray(slot->count * 0xC);
-    slot->tlutNames = AllocArray(slot->count);
+    slot->texObjs = (struct GXTexObj *)AllocArray(slot->count << 5);
+    slot->tlutObjs = (struct GXTlutObj *)AllocArray(slot->count * 0xC);
+    slot->tlutNames = (unsigned char *)AllocArray(slot->count);
     for (i = 0; i < slot->count; i++) {
         if (TEXGetPaletteEntry(slot->palette, i)->clut) {
             slot->tlutNames[i] = g_nextTlutName;
@@ -273,7 +277,6 @@ void ResourceSlot_Clear(ResourceSlot *slot) {
 
 /* ---- handle pool drawing ---- */
 #include "game/types/c_region.h"
-C_REGION_BEGIN
 /*
  * 0x8011DF98..0x8011EB1C: sprite handle pool. Drawing a handle runs its draw
  * callback (or the default quad), frees a one-frame handle's pool slot and
@@ -318,7 +321,11 @@ typedef union {
     unsigned int u32;
     float f32;
 } SHWGPipe;
+#ifdef __MWERKS__
 volatile SHWGPipe GXWGFifo : 0xCC008000;
+#else
+#define GXWGFifo (*(volatile SHWGPipe *)0xCC008000)
+#endif
 static inline void GXPosition2f32(float x, float y) { GXWGFifo.f32 = x; GXWGFifo.f32 = y; }
 static inline void GXPosition3f32(float x, float y, float z) { GXWGFifo.f32 = x; GXWGFifo.f32 = y; GXWGFifo.f32 = z; }
 static inline void GXTexCoord2f32(float s, float t) { GXWGFifo.f32 = s; GXWGFifo.f32 = t; }

@@ -1,9 +1,9 @@
-#ifdef __MWERKS__
 #include "game/clFlow.h"
 #include "game/GameIds.h"
 #include "game/types/CourseSelectEntry.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
+#ifdef __MWERKS__
 #include "libc/stddef.h"
 #else
 #include <stddef.h>
@@ -192,26 +192,6 @@ void CourseRows_Advance(clFlowCourse *, int);
 #else /* this namespace declares them with other types: views of the same functions */
 static inline void CourseRows_SetState(clFlowCourse *a0, int a1, int a2) { ((void (*)(clFlowCourse *, int, int))&course_rows::CourseRows_SetState)(a0, a1, a2); }
 static inline void CourseRows_Advance(clFlowCourse *a0, int a1) { ((void (*)(clFlowCourse *, int))&course_rows::CourseRows_Advance)(a0, a1); }
-#endif
-#ifdef __MWERKS__
-#else /* this namespace declares Sprite_SetAnimParam with other types: a view of the same object */
-static inline void Sprite_SetAnimParam(Sprite * a0, int a1, short a2) { ((void (*)(Sprite *, int, short))&course_rows::Sprite_SetAnimParam)(a0, a1, a2); }
-#endif
-#ifdef __MWERKS__
-#else /* this namespace declares Sprite_SetupAnim with other types: a view of the same object */
-static inline void Sprite_SetupAnim(Sprite * a0, int a1, int a2, int a3) { ((void (*)(Sprite *, int, int, int))&course_rows::Sprite_SetupAnim)(a0, a1, a2, a3); }
-#endif
-#ifdef __MWERKS__
-#else /* this namespace declares Sprite_AdvanceAnim with other types: a view of the same object */
-static inline unsigned char Sprite_AdvanceAnim(Sprite * a0, float a1) { return (unsigned char)((unsigned char (*)(Sprite *, float))&course_rows::Sprite_AdvanceAnim)(a0, a1); }
-#endif
-#ifdef __MWERKS__
-#else /* this namespace declares SpriteAnim_Preload with other types: a view of the same object */
-static inline void SpriteAnim_Preload(Sprite * a0) { ((void (*)(Sprite *))&course_rows::SpriteAnim_Preload)(a0); }
-#endif
-#ifdef __MWERKS__
-#else /* this namespace declares SpriteAnim_SetFlag with other types: a view of the same object */
-static inline void SpriteAnim_SetFlag(Sprite * a0, int a1) { ((void (*)(Sprite *, int))&course_rows::SpriteAnim_SetFlag)(a0, a1); }
 #endif
 #ifdef __MWERKS__
 void ResCtrl_Clear(ResCtrl *);
