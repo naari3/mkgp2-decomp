@@ -69,7 +69,7 @@ unsigned char ItemSelect::OnDropAllCancel(KartDriver *kart) {
 unsigned char ItemSelect::GiveItemOrQueueDrop(KartDriver *kart, int item, unsigned char queue) {
     if (IsBusy(kart) == 1) {
         if (queue == 1 && this->queuedItem == -1) {
-            if (KartMovement_GetCurrentItemId(kart) == 0x7a || KartMovement_GetCurrentItemId(kart) == 0xef) {
+            if (KartMovement_GetCurrentItemId(kart) == ITEM_BERO || KartMovement_GetCurrentItemId(kart) == 0xef) {
                 this->queuedItem = item;
             }
         }
@@ -83,19 +83,19 @@ unsigned char ItemSelect::GiveItemOrQueueDrop(KartDriver *kart, int item, unsign
     this->active = 1;
     this->state = 1;
     switch (this->slots[3].itemId) {
-    case 0x7b:
-    case 0x7c:
-    case 0x7d:
-    case 0x7e:
-    case 0x7f:
-    case 0x80:
-    case 0x81:
-    case 0x82:
-    case 0x83:
-    case 0x84:
-    case 0x85:
-    case 0x86:
-    case 0x87:
+    case ITEM_TRIPLE_SHELL:
+    case ITEM_TRIPLE_BANANA:
+    case ITEM_TRIPLE_KINOKO:
+    case ITEM_TRIPLE_PIE:
+    case ITEM_TRIPLE_TARAI:
+    case ITEM_TRIPLE_ENMAKU:
+    case ITEM_TRIPLE_TERESA:
+    case ITEM_TRIPLE_GABYOU:
+    case ITEM_TRIPLE_KAKUKAKU_TIYA:
+    case ITEM_TRIPLE_HARISENBON:
+    case ITEM_TRIPLE_RAKUGAKI_PEN:
+    case ITEM_TRIPLE_TATUMAKI:
+    case ITEM_TRIPLE_KURO_KOURA:
         this->state = 3;
         break;
     }
@@ -175,8 +175,19 @@ static inline void GiveItem(ItemSelect *self, clCarObject *car, int item) {
     self->active = 1;
     self->state = 1;
     switch (self->slots[3].itemId) {
-    case 0x7b: case 0x7c: case 0x7d: case 0x7e: case 0x7f: case 0x80:
-    case 0x81: case 0x82: case 0x83: case 0x84: case 0x85: case 0x86: case 0x87:
+    case ITEM_TRIPLE_SHELL:
+    case ITEM_TRIPLE_BANANA:
+    case ITEM_TRIPLE_KINOKO:
+    case ITEM_TRIPLE_PIE:
+    case ITEM_TRIPLE_TARAI:
+    case ITEM_TRIPLE_ENMAKU:
+    case ITEM_TRIPLE_TERESA:
+    case ITEM_TRIPLE_GABYOU:
+    case ITEM_TRIPLE_KAKUKAKU_TIYA:
+    case ITEM_TRIPLE_HARISENBON:
+    case ITEM_TRIPLE_RAKUGAKI_PEN:
+    case ITEM_TRIPLE_TATUMAKI:
+    case ITEM_TRIPLE_KURO_KOURA:
         self->state = 3; break;
     }
 }
@@ -226,8 +237,19 @@ void ItemBox_ProcessPickup(ItemSelect *self, clCarObject *car, int unused, void 
             self->slot = self->lastSlot;
             if (self->state == -2) {
                 switch (self->slots[self->slot].itemId) {
-                case 0x7b: case 0x7c: case 0x7d: case 0x7e: case 0x7f: case 0x80:
-                case 0x81: case 0x82: case 0x83: case 0x84: case 0x85: case 0x86: case 0x87:
+                case ITEM_TRIPLE_SHELL:
+                case ITEM_TRIPLE_BANANA:
+                case ITEM_TRIPLE_KINOKO:
+                case ITEM_TRIPLE_PIE:
+                case ITEM_TRIPLE_TARAI:
+                case ITEM_TRIPLE_ENMAKU:
+                case ITEM_TRIPLE_TERESA:
+                case ITEM_TRIPLE_GABYOU:
+                case ITEM_TRIPLE_KAKUKAKU_TIYA:
+                case ITEM_TRIPLE_HARISENBON:
+                case ITEM_TRIPLE_RAKUGAKI_PEN:
+                case ITEM_TRIPLE_TATUMAKI:
+                case ITEM_TRIPLE_KURO_KOURA:
                     count = 3; break;
                 default: count = 1; break;
                 }

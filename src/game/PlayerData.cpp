@@ -10,6 +10,7 @@
  * PlayerData_AllCupsCleared3rd sits between the two.
  */
 #include "game/clsound/ClSound.h"
+#include "game/GameIds.h"
 #include "game/types/PlayerData.h"
 
 extern "C" {
@@ -269,7 +270,7 @@ static inline int ExcludePairsFlags(PlayerData *p, int n) {
 }
 static inline int CountUnlocked(PlayerData *p) {
     int n = 0, i;
-    for (i = 0; i < 0x79; i++) if (p->unlockFlags[i] == 1) n++;
+    for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) if (p->unlockFlags[i] == 1) n++;
     return ExcludePairsFlags(p, n);
 }
 static inline int CheckRemap(PlayerData *p, const UnlockRemap *r, int id) {
@@ -279,7 +280,7 @@ static inline int CheckRemap(PlayerData *p, const UnlockRemap *r, int id) {
 static inline int Resolve(PlayerData *p, int idx) {
     const UnlockRemap *remap;
     int id, i, r;
-    if (idx < 0 || (unsigned int)idx >= 0x79) return 0;
+    if (idx < 0 || (unsigned int)idx >= PLAYERDATA_ITEM_COUNT) return 0;
     id = kItemBaseIdTable[idx];
     remap = kItemUnlockRemap;
     for (i = 0; i < 3; i++, remap++) {
@@ -399,7 +400,7 @@ static inline int ResolveHeld(unsigned char *self, int idx) {
     int r;
     const UnlockRemap *remap;
 
-    if (idx < 0 || (unsigned int)idx >= 0x79) {
+    if (idx < 0 || (unsigned int)idx >= PLAYERDATA_ITEM_COUNT) {
         return 0;
     }
     id = kItemBaseIdTable[idx];
@@ -500,8 +501,8 @@ unsigned char *PlayerData::Reset(unsigned char updateVolume) {
     unsigned char *p;
     int j;
     for (i = 0; i < 6; i++) this->name[i] = 0;
-    for (i = 0; i < 0x79; i++) this->unlockFlags[i] = 0;
-    for (j = 0; j < 0x69; j++) this->extraFlags[j] = 0;
+    for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) this->unlockFlags[i] = 0;
+    for (j = 0; j < PLAYERDATA_EXTRA_COUNT; j++) this->extraFlags[j] = 0;
     this->selected[0] = -1;
     this->selected[1] = -1;
     this->selected[2] = -1;
@@ -533,7 +534,7 @@ unsigned char *PlayerData::Reset(unsigned char updateVolume) {
     this->unlockFlags[11] = 1;
     this->unlockFlags[12] = 1;
     this->unlockFlags[13] = 1;
-    this->lastGetItem = 127;
+    this->lastGetItem = PLAYERDATA_NO_LAST_ITEM;
     this->title = 0;
     this->titleParam = 255;
     this->titleName = 0;
@@ -653,7 +654,7 @@ unsigned char PlayerData_HasItem(unsigned char *self, int id, unsigned char alia
     signed char idAlias = 0;
     int source = ItemAlias_DestToSource((unsigned char)id, &idAlias);
     int i;
-    for (i = 0; i < 0x79; i++) {
+    for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
         if (self[i + 0xA8] == 1) {
             int item = ResolveHeld(self, i);
             unsigned char found = 0;
@@ -667,9 +668,9 @@ unsigned char PlayerData_HasItem(unsigned char *self, int id, unsigned char alia
                     else if (itemAlias == 0 && idAlias == 0) found = 1;
                     else if (itemAlias == 1 && idAlias == 1) found = 1;
                 }
-                if (id == 0x3F && itemSource == 0x3D) found = 1;
-                if (id == 0x3A && itemSource == 0x39) found = 1;
-                if (id == 0x33 && itemSource == 0x32) found = 1;
+                if (id == ITEM_GOLD_KOURA && itemSource == ITEM_MIDORI_KOURA) found = 1;
+                if (id == ITEM_GOLD_TARAI && itemSource == ITEM_TARAI) found = 1;
+                if (id == ITEM_GOLD_BANANA && itemSource == ITEM_BANANA) found = 1;
             }
             if (found == 1) return 1;
         }
@@ -828,7 +829,7 @@ int PlayerData_ResolveUnlockedIdByIndex(unsigned char *self, int idx) {
     int r;
     const UnlockRemap *remap;
 
-    if (idx < 0 || (unsigned int)idx >= 0x79) {
+    if (idx < 0 || (unsigned int)idx >= PLAYERDATA_ITEM_COUNT) {
         return 0;
     }
     id = kItemBaseIdTable[idx];
@@ -858,11 +859,11 @@ void PlayerData::GrantItem(int id, unsigned char select) {
     }
     if (select == 1) {
         int after;
-        for (i = 0; i < 0x79; i++) {
+        for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
             if (id == Resolve(this, i)) { this->lastGetItem = i; break; }
         }
         after = CountUnlocked(this);
-        if (before != after && after == ExcludePairsFlags(this, 0x79)) {
+        if (before != after && after == ExcludePairsFlags(this, PLAYERDATA_ITEM_COUNT)) {
             this->allItems = 1;
             PlayStats_OnAllItemsUnlocked_Stub();
         }
@@ -879,7 +880,7 @@ unsigned char PlayerData::HasExtraItem() {
 int PlayerData::CountItems() {
     int n = 0;
     int i;
-    for (i = 0; i < 0x79; i++) {
+    for (i = 0; i < PLAYERDATA_ITEM_COUNT; i++) {
         if (this->unlockFlags[i] == 1) {
             n++;
         }
@@ -888,7 +889,7 @@ int PlayerData::CountItems() {
 }
 
 int PlayerData::GetItemTotal() {
-    return ExcludePairs(this, 0x79);
+    return ExcludePairs(this, PLAYERDATA_ITEM_COUNT);
 }
 
 void PlayerData::IncPlayCount() {

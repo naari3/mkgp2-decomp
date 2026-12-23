@@ -3656,6 +3656,10 @@ Left, with what was found:
   offset in the target object, extab keys by extab_renumber), then check
   with `tools/extab_renumber.py`. A data_order.json entry names such a key:
   a wrong key shows up as a .rodata size change.
+- An unnamed `enum { ... }` takes an @N number too: one added to a shared
+  header shifts every unit that includes it (clMnYesNoWindow lost
+  YesNoPool_string_803C26F0 when PlayerData.h got one). Give header enums
+  a tag (`enum PlayerDataSize { ... }`) (lane 2, 12-23).
 - `tools/unalias_renames.py [--functions] [--globals]` gives symbols.txt
   the unit's own name where the json only aliased it to an address label.
 - A pointer table of strings that sits in autodata right before its unit's
@@ -6337,7 +6341,24 @@ Other holders checked the same day (each was a struct with `T *p` and
   (0x80053D80), which is defined just before it and calls it after
   `owners->damp.get()`. The other four TryArm functions use `get()` too and
   stay in place. Left as it is.
-- Not tried yet: clFlowCard's Own and OwnX, OwnPtr, PrintOwn (no
+- clFlowCard's Own and OwnX (flowcard/own.hpp): as std::auto_ptr all 68
+  functions match, but the four destructors land in front of ~KeyBoard and
+  ~KeyboardGroups where the target has them behind (0x801C1D40..). Reason:
+  under `-sym on` the per-file .text sections of a unit are ordered by the
+  first function each file emits, not by inclusion. `OwnedSprite` is
+  already std::auto_ptr<Sprite>, its destructor is the first thing emitted
+  from `<memory>` (ahead of ~KeyBoard, which needs it), so everything else
+  from `<memory>` follows it there. With OwnedSprite as a class of another
+  file the four auto_ptr destructors do land behind the keyboard and the
+  whole image matches (tried, cmp 0). So the target only says that the
+  sprite holder and the four panel holders come from two different files;
+  which of the two is `<memory>` cannot be read from it. Kept as it is
+  (sprite holder = auto_ptr, panels = Own in own.hpp), which also keeps
+  the host build's unique_ptr branch working.
+  The same rule explains NamCamFlow's holders and C7Owner above: moving a
+  destructor into `<memory>` moves it to where `<memory>`'s first function
+  was emitted.
+- Not tried yet: OwnPtr, PrintOwn (no
   constructor, so not auto_ptr as written), and the ones without `throw()`
   (ImageOwner, TransitionOwner, DetailHolder).
 - A header change needs `rm -rf build/GNLJ82/src` before judging: a stale
@@ -7384,6 +7405,8 @@ comment gives its source string or table.
 `python3 tools/enum_apply.py VAR_REGEX PREFIX FILE...` replaces literals
 compared with, assigned to or switched on VAR by the PREFIX constants and
 adds the include. Check its diff for range checks (`x < 0` should stay 0).
+With ITEM_ it also turns "no item" zeros into ITEM_TEST (`item = 0`,
+`itemId == 0`); put those back to 0 (lane 2, 12-23).
 
 Not applied (left as numbers): files patched by mkgp2-pc (see the list in
 "Function-body readability" above), lane 3's 0x8014-0x801D range, and
@@ -8017,3 +8040,32 @@ changes main.dol or does not compile:
 
 To retry one: `rmlocal`-style removal of the declaration, a clean build
 (`rm -rf build/GNLJ82/src`), and `python3 -I tools/host_check.py`.
+- tools/gx_enum_apply.py (12-23, lane 2) writes GX enum names for literal
+  or cast-literal arguments of GX calls (types from the prototypes in
+  include/dolphin/gx, names from GXEnum.h; GXSetVtxAttrFmt's count and type
+  names follow the attribute). Used on CardCreate_Page. DrawNamCamImage.c
+  was left as is: the mkgp2-pc patch rewrites those GX lines and two hunks
+  stop applying. Compare the patch's dry run before taking a file.
+
+## Static inline copies of an extern function are not needed (sysdolphin, 12-23)
+
+Several sysdolphin units carried `static inline` copies of functions the
+header declares extern (texp_inline.h, lobj_inline.h, `Private*` copies,
+"own static copy" blocks with `__<unit>` rename macros for other
+compilers), switched on per old piece with `#define`/`#undef`. None was
+needed: the units compile with `-inline auto`, so a plain definition of the
+real function earlier in the file is expanded at every later use, and the
+linker drops the out-of-line copy when nothing calls it (the unit keeps its
+.comment). What to do with another such copy:
+
+- Put the real function where melee has it (before its first use), as a
+  plain function, and call it by its real name. Assert texts are a check:
+  `#cond` spells the name the original wrote (texp's asserts say
+  `HSD_TExpGetType(texp)`).
+- Use melee's storage class (`static`, `static inline`, extern) where melee
+  has the function; a helper melee lacks is game-version code, leave it.
+- Plain `static` helpers (lobj setup_*_lightobj) are still compiled in
+  place by the deferred inliner, so their literals are pooled where they
+  stand: that put lobj's 50.0F before 1048576.0F and let lobj_constants.c go.
+- Not every copy goes: lobj's LObjGetActiveByIndex/ByID/GetNbActive differ
+  from the real ones in register use, and stay with a comment.

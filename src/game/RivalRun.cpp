@@ -816,8 +816,8 @@ int clCGameRB::Update()
     ItemObjectManager_Update();
     VfxSlotMgr_Update(*(RRVec3 *)g_rivalRunCamEye, *(RRVec3 *)g_rivalRunCamInterest);
     if (IsRaceStarted() && finished == 0 && g_raceTimeRemaining >= 0.0f) {
-        mine = ((KartDriver *)car->GetDriver())->lap;
-        rival = ((KartDriver *)this->rival->car->GetDriver())->lap;
+        mine = car->GetDriver()->lap;
+        rival = this->rival->car->GetDriver()->lap;
         if (mine <= 0) {
             finished = 1;
             won = 1;
@@ -968,7 +968,7 @@ extern "C++" void RIRival::Update() {
         this->car->ApplyInput(steer, accel, 0.0f, IsRaceStarted());
     }
     CarObject_FrameUpdate(this->car, 0);
-    ItemEffectBus_OrMask(((KartDriver *)this->car->GetDriver())->itemBus, 0x0080000000000000ULL);
+    ItemEffectBus_OrMask(this->car->GetDriver()->itemBus, 0x0080000000000000ULL);
     this->pos.x = mtx[3];
     this->pos.y = mtx[7];
     this->pos.z = mtx[11];
@@ -1326,25 +1326,25 @@ extern "C++" void RIRival::Tactics() {
     }
     if (this->item == 0) {
         if (dist < -50.0f) {
-            this->item = 0x32;
+            this->item = ITEM_BANANA;
         } else if (dist > 50.0f) {
             if (dist < 500.0f) {
                 r = (int)RR_MILLISECONDS() % (RR_INFO(this)->nearWeight[0] + RR_INFO(this)->nearWeight[1] + RR_INFO(this)->nearWeight[2]);
                 if (r < RR_INFO(this)->nearWeight[0]) {
-                    this->item = 0x3E;
+                    this->item = ITEM_BLACK_KOURA;
                 } else if (r - RR_INFO(this)->nearWeight[0] < RR_INFO(this)->nearWeight[1]) {
-                    this->item = 0x6C;
+                    this->item = ITEM_BANANA_HOU_2;
                 } else {
-                    this->item = 0x3D;
+                    this->item = ITEM_MIDORI_KOURA;
                 }
             } else {
                 r = (int)RR_MILLISECONDS() % (RR_INFO(this)->farWeight[0] + RR_INFO(this)->farWeight[1] + RR_INFO(this)->farWeight[2]);
                 if (r < RR_INFO(this)->farWeight[0]) {
-                    this->item = 0x3E;
+                    this->item = ITEM_BLACK_KOURA;
                 } else if (r - RR_INFO(this)->farWeight[0] < RR_INFO(this)->farWeight[1]) {
-                    this->item = 0x6C;
+                    this->item = ITEM_BANANA_HOU_2;
                 } else {
-                    this->item = 0x3D;
+                    this->item = ITEM_MIDORI_KOURA;
                 }
             }
         }
@@ -1372,7 +1372,7 @@ extern "C++" void RIRival::Tactics() {
         Vec3_Normalize(&fwd, &fwd);
         if (Vec3_Dot(&n, &fwd) > 0.98f) {
             this->aimFrames = 0;
-        } else if (this->item != 0x32 && dist > 50.0f) {
+        } else if (this->item != ITEM_BANANA && dist > 50.0f) {
             if (!Terrain_RaycastWall(&other, &me, &hit, &nrm)) {
                 this->aim.x = other.x;
                 this->aim.y = other.y;
@@ -1672,7 +1672,7 @@ clCGameRB::clCGameRB() {
     car = new clCarObject(GetDisplayBufferIndex(), RIGetChara(), pos.x, pos.z, GetCourseStartYaw(), RIGetCC(), 0, 1, -1, 0, 0);
     car->SetPosition(&pos);
     {
-        KartDriver *r = (KartDriver *)car->GetDriver();
+        KartDriver *r = car->GetDriver();
         r->effectsEnabled = 1;
     }
     *(void **)&g_playerRenderObj = car->GetDriver();
@@ -1728,7 +1728,7 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
         car = new clCarObject(6, 0, pos.x, pos.z, GetCourseStartYaw(), RIGetCC(), 0, 0, -1, 0, 0);
     }
     car->SetPosition(&pos);
-    ItemEffectBus_OrMask(((KartDriver *)car->GetDriver())->itemBus, 0x0080000000000000ULL);
+    ItemEffectBus_OrMask(car->GetDriver()->itemBus, 0x0080000000000000ULL);
     pathSlot = -1;
     pathSlot = path->RegisterCarObject(
         &pos.x, &pos.y, &pos.z, car, car->GetDriver(), -1);

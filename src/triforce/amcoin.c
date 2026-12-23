@@ -13,8 +13,6 @@ const CoinTableEntry CoinTable[11] = {
     {0, 4, 1, 0, 1}, {0, 5, 1, 0, 1}, {1, 1, 1, 0, 1},
 };
 
-const char kAmCoinFmtCredit[6] = "%s%d ";
-const char kAmCoinFmtCoinsPerCredit[8] = "%s%d/%d";
 
 char* AmCoin_GetCreditString(u32 slot) {
     CoinState* st = &Coin;
@@ -32,10 +30,10 @@ char* AmCoin_GetCreditString(u32 slot) {
         s = &Coin.slot[slot];
         StrBuf[0] = 0;
         if (s->perCredit <= 1 || s->credit != 0) {
-            sprintf(StrBuf, kAmCoinFmtCredit, StrBuf, s->credit);
+            sprintf(StrBuf, "%s%d ", StrBuf, s->credit);
         }
         if (s->perCredit > 1 && (s->credit == 0 || s->coin != 0)) {
-            sprintf(StrBuf, kAmCoinFmtCoinsPerCredit, StrBuf, s->coin, s->perCredit);
+            sprintf(StrBuf, "%s%d/%d", StrBuf, s->coin, s->perCredit);
         }
         ret = StrBuf;
     }
@@ -720,7 +718,8 @@ s32 AmCoin_ApplyConfigBytes(CoinConfig* dst, u8* src) {
     if (tmp.coinSetting != 0) {
         /* fakematch (hand): natural code is `&CoinTable[tmp.coinSetting]`. Read
            through a cast, the second load is not a frontend CSE temp but a
-           backend one numbered after the src[4..7] loads (regfix diag). */
+           backend one numbered after the src[4..7] loads (regfix diag).
+           Retried 12-23 with CoinTable defined in this file: same. */
         t = &CoinTable[*(u8 *)&tmp.coinSetting];
         tmp.coinMul[0] = t->mul0;
         if (tmp.separate == 0 && t->perCredit != 1) {

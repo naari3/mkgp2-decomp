@@ -425,9 +425,9 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
     switch (pass) {
     case 0: break;
     case 1: {
-        void *payload;
+        TransitionFade *payload;
         payload = self->fade;
-        if (((TransitionFade *)payload)->delay <= 0.0f && ((TransitionFade *)payload)->remaining <= 0.0f) break;
+        if (payload->delay <= 0.0f && payload->remaining <= 0.0f) break;
         GXSetZMode(GX_DISABLE, GX_ALWAYS, GX_ENABLE);
         GXSetZCompLoc(GX_FALSE);
         GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
@@ -443,7 +443,7 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
         GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
         GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
         ScreenVertexFormat(true);
-        fadeAlpha = (int)Saturate_Double(200.0f * ((TransitionFade *)payload)->remaining, 0.0f, 200.0f);
+        fadeAlpha = (int)Saturate_Double(200.0f * payload->remaining, 0.0f, 200.0f);
         GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         float y1, t1, x1, t0, y0, x0;
         x0 = -320.0f; y0 = -240.0f; t0 = 0.0f; x1 = 320.0f; t1 = 1.0f; y1 = 240.0f;
@@ -459,9 +459,9 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
         break;
     }
     case 2: {
-        void *payload;
+        TransitionIris *payload;
         payload = self->iris;
-        if (((TransitionIris *)payload)->remaining <= 0.0f && ((TransitionIris *)payload)->closing == 1) break;
+        if (payload->remaining <= 0.0f && payload->closing == 1) break;
         GXSetZMode(GX_DISABLE, GX_ALWAYS, GX_ENABLE);
         GXSetZCompLoc(GX_FALSE);
         GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
@@ -476,27 +476,27 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
         *(volatile unsigned int *)0xCC008000 = 255;
         ScreenPosition(x1, y0);
         *(volatile unsigned int *)0xCC008000 = 255;
-        ScreenPosition(x1, y1 - ((TransitionIris *)payload)->radius);
+        ScreenPosition(x1, y1 - payload->radius);
         *(volatile unsigned int *)0xCC008000 = 0;
-        ScreenPosition(x0, y1 - ((TransitionIris *)payload)->radius);
+        ScreenPosition(x0, y1 - payload->radius);
         *(volatile unsigned int *)0xCC008000 = 0;
         RestoreScreenChannel();
         break;
     }
     case 3: {
-        void *payload;
+        TransitionFlash *payload;
         payload = self->flash;
-        if (!((TransitionFlash *)payload)->active) break;
+        if (!payload->active) break;
         GXSetZMode(GX_DISABLE, GX_ALWAYS, GX_ENABLE);
         GXSetZCompLoc(GX_FALSE);
         GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
         GXSetCullMode(GX_CULL_BACK);
         ScreenFlashSetup();
         ScreenFlatMaterial(GX_BL_INVSRCALPHA);
-        r = (int)Saturate_Double(255.0f * ((TransitionFlash *)payload)->r, 0.0f, 255.0f);
-        g = (int)Saturate_Double(255.0f * ((TransitionFlash *)payload)->g, 0.0f, 255.0f);
-        b = (int)Saturate_Double(255.0f * ((TransitionFlash *)payload)->b, 0.0f, 255.0f);
-        a = (int)Saturate_Double(255.0f * ((TransitionFlash *)payload)->alpha, 0.0f, 255.0f);
+        r = (int)Saturate_Double(255.0f * payload->r, 0.0f, 255.0f);
+        g = (int)Saturate_Double(255.0f * payload->g, 0.0f, 255.0f);
+        b = (int)Saturate_Double(255.0f * payload->b, 0.0f, 255.0f);
+        a = (int)Saturate_Double(255.0f * payload->alpha, 0.0f, 255.0f);
         ScreenFlatQuad(r,g,b,a);
         RestoreScreenChannel();
         break;
@@ -517,9 +517,9 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
         break;
     }
     case 5: {
-        void *payload;
+        TransitionQuad *payload;
         payload = self->quad;
-        if (!((TransitionQuad *)payload)->active) break;
+        if (!payload->active) break;
         GXSetZMode(GX_DISABLE, GX_ALWAYS, GX_ENABLE);
         GXSetZCompLoc(GX_FALSE);
         GXSetChanCtrl(GX_COLOR0A0, GX_DISABLE, GX_SRC_VTX, GX_SRC_VTX, GX_LIGHT_NULL, GX_DF_NONE, GX_AF_NONE);
@@ -527,10 +527,10 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
         ScreenProjection(projection5);
         FlashCamera(view5, 1.5707963705062866);
         ScreenFlatMaterial(GX_BL_INVSRCALPHA);
-        quadR = (int)Saturate_Double(255.0f * ((TransitionQuad *)payload)->r, 0.0f, 255.0f);
-        quadG = (int)Saturate_Double(255.0f * ((TransitionQuad *)payload)->g, 0.0f, 255.0f);
-        quadB = (int)Saturate_Double(255.0f * ((TransitionQuad *)payload)->b, 0.0f, 255.0f);
-        quadA = (int)Saturate_Double(255.0f * ((TransitionQuad *)payload)->alpha, 0.0f, 255.0f);
+        quadR = (int)Saturate_Double(255.0f * payload->r, 0.0f, 255.0f);
+        quadG = (int)Saturate_Double(255.0f * payload->g, 0.0f, 255.0f);
+        quadB = (int)Saturate_Double(255.0f * payload->b, 0.0f, 255.0f);
+        quadA = (int)Saturate_Double(255.0f * payload->alpha, 0.0f, 255.0f);
         ScreenFlatQuad(quadR,quadG,quadB,quadA);
         RestoreScreenChannel();
         break;

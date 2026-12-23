@@ -1305,11 +1305,11 @@ int KartMovement_EquipItem(KartDriver *kart, int item) {
         return 0;
     }
     effect = ItemClass_LookupBounded(item)->equipEffect;
-    if (item == 0x6C) {
+    if (item == ITEM_BANANA_HOU_2) {
         effect = 6;
-    } else if (item == 0x6D) {
+    } else if (item == ITEM_DOKU_BANANA_HOU_2) {
         effect = 6;
-    } else if (item == 0x6E) {
+    } else if (item == ITEM_KINOKO_HOU_2) {
         effect = 6;
     }
     kart->starLocked = 1;
@@ -1326,16 +1326,16 @@ int KartMovement_EquipItem(KartDriver *kart, int item) {
     kart->chargeIconPending = 0;
     kart->seSlots[slot]->Init(kart, kart->slot, kart->contextSlot, item);
     SetAnimState(kart, 1, 0, 1, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn, g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellWeight);
-    if (kart->chara == 2 && kart->currentItemId == ITEM_ONARA) {
+    if (kart->chara == CHARA_WARIO && kart->currentItemId == ITEM_ONARA) {
         kart->hitDir = 3;
         kart->face = 0;
-    } else if (kart->chara == 2 && kart->currentItemId == ITEM_HANAKUSO_BAKUDAN) {
+    } else if (kart->chara == CHARA_WARIO && kart->currentItemId == ITEM_HANAKUSO_BAKUDAN) {
         kart->hitDir = 4;
         kart->face = 2;
-    } else if (kart->chara == 6 && kart->currentItemId == ITEM_JUMBO_BANANA) {
+    } else if (kart->chara == CHARA_DK && kart->currentItemId == ITEM_JUMBO_BANANA) {
         kart->hitDir = 3;
         kart->face = 1;
-    } else if (kart->chara == 7 && kart->currentItemId == ITEM_BERO) {
+    } else if (kart->chara == CHARA_YOSHI && kart->currentItemId == ITEM_BERO) {
         kart->hitDir = 3;
         kart->face = 0;
     } else if (ItemClass_LookupBounded(kart->currentItemId)->throwType == 0) {
@@ -2646,7 +2646,7 @@ extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float 
     self->wingJoint = 0;
     self->barJoint = 0;
     self->bouncePhase = 0.0f;
-    if (self->chara == 12) {
+    if (self->chara == CHARA_MAMETCH) {
         self->handGoo = 0;
         self->handPa = 0;
         self->headHappyJoint = ResolveJointByName(self->driver, sMametchiHappyHeadJoint);
@@ -2664,14 +2664,14 @@ extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float 
         self->positionJoint = ResolveJointByName(self->model, mario_cart_position_joint[characterId]);
     else
         self->positionJoint = 0;
-    if (self->chara == 11) {
+    if (self->chara == CHARA_WALUIGI) {
         if (mode == 2 || mode == 3)
             self->suspensionJoint = (struct HSD_JObj *)ResolveJointByName(self->model, sWaluigiSuspensionJoint);
         else
             self->suspensionJoint = 0;
     } else
         self->suspensionJoint = 0;
-    if (self->chara == 10) {
+    if (self->chara == CHARA_BLINKY) {
         if (mode == 2 || mode == 3) {
             self->propellerJoint = (struct HSD_JObj *)ResolveJointByName(self->model, sMonsterKartPropellerJoint);
             self->wingJoint = (struct HSD_JObj *)ResolveJointByName(self->model, sMonsterKartWingJoint);
@@ -2684,7 +2684,7 @@ extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float 
         self->propellerJoint = 0;
     }
     self->baseRotZ = 0.0f;
-    if (self->chara == 12) {
+    if (self->chara == CHARA_MAMETCH) {
         if (mode == 2 || mode == 3)
             self->barJoint = ResolveJointByName(self->model, sMametchiKartBarJoint);
         else
@@ -2692,7 +2692,7 @@ extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float 
     } else
         self->barJoint = 0;
     self->bouncePhase = 0.0f;
-    if (self->chara == 3) {
+    if (self->chara == CHARA_PEACH) {
         self->ponytailJoint = ResolveJointByName(self->driver, sPeachPonytailJoint);
         self->ponytail = new clNormal3D("peach_pony.dat", 0);
         clNormal3D_SetAnimLoop(self->ponytail, 0.0f, 0, 1.0f, 0.0f, 30.0f);
@@ -2802,9 +2802,9 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
         this->head=ResolveJointByName(this->driver,chara_mario_head_null_joint[characterId]);
         this->handNull=ResolveJointByName(this->driver,chara_mario_r_hand_null_joint[characterId]);
         this->handFinJoint=ResolveJointByName(this->driver,chara_mario_hand_fin_joint[characterId]);
-        if (this->chara==4) this->fireJoint=ResolveJointByName(this->driver,"chara_koopa_fire_null_joint");
+        if (this->chara==CHARA_BOWSER) this->fireJoint=ResolveJointByName(this->driver,"chara_koopa_fire_null_joint");
         else this->fireJoint=0;
-        if (this->chara==12) {
+        if (this->chara==CHARA_MAMETCH) {
             this->handGoo=0; this->handPa=0;
             this->headHappyJoint=ResolveJointByName(this->driver,sMametchiHappyHeadJoint);
             this->headNormalJoint=ResolveJointByName(this->driver,sMametchiNormalHeadJoint);
@@ -2818,23 +2818,23 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     this->itemBus=(struct ItemEffectBus *)new EffectBus(this);
     if (mode==2 || mode==3) this->positionJoint=ResolveJointByName(this->model,mario_cart_position_joint[characterId]);
     else this->positionJoint=0;
-    if (this->chara==11) {
+    if (this->chara==CHARA_WALUIGI) {
         if (mode==2 || mode==3) this->suspensionJoint=(struct HSD_JObj *)ResolveJointByName(this->model,sWaluigiSuspensionJoint);
         else this->suspensionJoint=0;
     } else this->suspensionJoint=0;
-    if (this->chara==10) {
+    if (this->chara==CHARA_BLINKY) {
         if (mode==2 || mode==3) {
             this->propellerJoint=(struct HSD_JObj *)ResolveJointByName(this->model,sMonsterKartPropellerJoint);
             this->wingJoint=(struct HSD_JObj *)ResolveJointByName(this->model,sMonsterKartWingJoint);
         } else { this->wingJoint=0; this->propellerJoint=0; }
     } else { this->wingJoint=0; this->propellerJoint=0; }
     this->baseRotZ=0.0f;
-    if (this->chara==12) {
+    if (this->chara==CHARA_MAMETCH) {
         if (mode==2 || mode==3) this->barJoint=ResolveJointByName(this->model,sMametchiKartBarJoint);
         else this->barJoint=0;
     } else this->barJoint=0;
     this->bouncePhase=0.0f;
-    if (this->chara==3) {
+    if (this->chara==CHARA_PEACH) {
         this->ponytailJoint=ResolveJointByName(this->driver,sPeachPonytailJoint);
         this->ponytail=new clNormal3D("peach_pony.dat",0);
         clNormal3D_SetAnimLoop(this->ponytail,0.0f,0,1.0f,0.0f,30.0f);

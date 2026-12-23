@@ -211,15 +211,15 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
         collision = ItemCollision_Check(item);
         switch (collision) {
         case 1: {
-            RaceVoice_OnItemHitKart((KartDriver *)context->driver, (KartDriver *)(ItemTracker_GetTargetKart(item)),
+            RaceVoice_OnItemHitKart(context->driver, ItemTracker_GetTargetKart(item),
                 (short)ItemAlias_HitRemapLookup(item->kind), 0);
         }
         case 2:
             if (collision == 2)
-                RaceVoice_OnItemBlocked((KartDriver *)context->driver, (KartDriver *)(ItemTracker_GetTargetKart(item)));
+                RaceVoice_OnItemBlocked(context->driver, ItemTracker_GetTargetKart(item));
         case 3:
             if (collision == 3)
-                RaceVoice_OnItemResult3((KartDriver *)context->driver, (KartDriver *)(ItemTracker_GetTargetKart(item)));
+                RaceVoice_OnItemResult3(context->driver, ItemTracker_GetTargetKart(item));
             if ((int)(unsigned char)item->subStep == 1 && collision == 3) {
                 context->counter = 0;
                 Item_ComputeYawRelativeApproach(&item->velocity,
@@ -240,7 +240,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
                 return;
             }
         case 4:
-            RaceVoice_OnItemResult4((KartDriver *)context->driver, (KartDriver *)(ItemTracker_GetTargetKart(item)));
+            RaceVoice_OnItemResult4(context->driver, ItemTracker_GetTargetKart(item));
             context->target = ItemTracker_GetTargetKart(item);
             ItemTracker_ReleaseLock(item);
             item->hitState = 0;

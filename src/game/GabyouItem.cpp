@@ -399,7 +399,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
         Item_DecayVelocityScalar(item,2.0f);
         switch(ItemCollision_Check(item)) {
         case 1: {
-            RaceVoice_OnItemHitKart((KartDriver *)context->driver,(KartDriver *)(ItemTracker_GetTargetKart(item)),(short)ItemAlias_HitRemapLookup(item->kind),0);
+            RaceVoice_OnItemHitKart(context->driver,ItemTracker_GetTargetKart(item),(short)ItemAlias_HitRemapLookup(item->kind),0);
             ItemHit_Dispatch(item,0,0,0); context->target=ItemTracker_GetTargetKart(item);
             ItemTracker_ReleaseLock(item); item->hitState=0;
             SoundMgr_PlaySE_Positional(0x84,item->position,0);
@@ -410,17 +410,17 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
             SET_REASON(1); return;
         }
         case 2:
-            RaceVoice_OnItemBlocked((KartDriver *)context->driver,(KartDriver *)(ItemTracker_GetTargetKart(item)));
+            RaceVoice_OnItemBlocked(context->driver,ItemTracker_GetTargetKart(item));
             context->target=ItemTracker_GetTargetKart(item); ItemTracker_ReleaseLock(item); item->hitState=0;
             SoundMgr_PlaySE_Positional(0x84,item->position,0);
             item->velocity.y=2.0f; item->velocity.x*=0.2f; item->velocity.z*=0.2f;
             SET_REASON(1); return;
         case 3:
-            RaceVoice_OnItemResult3((KartDriver *)context->driver,(KartDriver *)(ItemTracker_GetTargetKart(item))); context->homing=0;
+            RaceVoice_OnItemResult3(context->driver,ItemTracker_GetTargetKart(item)); context->homing=0;
             Item_ComputeYawRelativeApproach(&item->velocity,ItemTracker_GetTargetKart(item),item->position,item->velocity);
             item->rotation.y=Vec3_ToYaw(&item->velocity); ItemTracker_SetTrackPhase(item,0); context->timers[2]=5; break;
         case 4:
-            RaceVoice_OnItemResult4((KartDriver *)context->driver,(KartDriver *)(ItemTracker_GetTargetKart(item)));
+            RaceVoice_OnItemResult4(context->driver,ItemTracker_GetTargetKart(item));
             context->target=ItemTracker_GetTargetKart(item); ItemTracker_ReleaseLock(item); item->hitState=0;
             SET_REASON(3); return;
         case 5: ItemTracker_SetTrackPhase(item,1); break;

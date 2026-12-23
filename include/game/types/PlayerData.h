@@ -8,11 +8,17 @@
  * copy of a struct with more than 42 members becomes an out-of-line
  * __as call, and named padding would be copied too. CardRW_DataRepair_Page
  * and the receipt and backup paths copy the whole record. */
+enum PlayerDataSize {
+    PLAYERDATA_ITEM_COUNT = 0x79,  /* unlockFlags entries, the card's item list */
+    PLAYERDATA_EXTRA_COUNT = 0x69, /* extraFlags entries (GET-ITEM-LIST) */
+    PLAYERDATA_NO_LAST_ITEM = 0x7F /* lastGetItem with no item */
+};
+
 typedef struct PlayerData PlayerData;
 struct PlayerData {
     /* 0x000 */ unsigned short name[6]; /* NAME, six UTF-16 units */
     /* 0x00C */ unsigned char volume; /* VOLUME, 0..4, default 2 (WeatherSystem_PickVariant maps it to a stream volume) */
-    /* 0x00D */ unsigned char lastGetItem; /* LAST-GET-ITEM, an item index, 0x7F for none */
+    /* 0x00D */ unsigned char lastGetItem; /* LAST-GET-ITEM, an item index, PLAYERDATA_NO_LAST_ITEM for none */
     /* 0x00E */ unsigned short wins; /* WINS */
     /* 0x010 */ unsigned short losses; /* LOSE */
     /* 0x014 */ unsigned int raceTime; /* TA-RECORD-TA */
@@ -24,8 +30,8 @@ struct PlayerData {
     /* 0x024 */ int kart; /* TA-RECORD-KART */
     /* 0x028 */ unsigned char completed[2][8][4]; /* [cc - 1][cup][reverse * 2 + long]; [1] is GHOST-xx */
     /* 0x068 */ unsigned char visited[2][8][4]; /* [1] is WIN-GHOST-xx */
-    /* 0x0A8 */ unsigned char unlockFlags[0x79];
-    /* 0x121 */ unsigned char extraFlags[0x69]; /* GET-ITEM-LIST */
+    /* 0x0A8 */ unsigned char unlockFlags[PLAYERDATA_ITEM_COUNT];
+    /* 0x121 */ unsigned char extraFlags[PLAYERDATA_EXTRA_COUNT]; /* GET-ITEM-LIST */
     /* 0x18C */ int selected[3]; /* ITEMPACK-1 */
     /* 0x198 */ signed char playsLeft; /* REMAIN: a written card starts with 50; shown on the card check page */
     /* 0x199 */ unsigned char update; /* UPDATE: set when a save starts */

@@ -60,7 +60,7 @@ void (**OSExceptionTable)(u8, OSContext*);
 BOOL AreWeInitialized;
 f32 ZeroPS[2];
 f64 ZeroF;
-// __OSIsGcam is defined (weak, .sdata) by another TU in this build.
+// __OSIsGcam is defined (weak, .sdata) in si/SISamplingRate.c in this build.
 
 // prototypes
 static void __OSInitFPRs(void);

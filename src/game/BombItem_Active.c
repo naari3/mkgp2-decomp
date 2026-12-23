@@ -1,6 +1,7 @@
 #include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
 #include "game/types/BombWork.h"
+#include "game/types/DrawEffect.h"
 #include "game/types/Vec.h"
 #include "game/ItemTracker.h"
 #include "game/MathLib.h"
@@ -16,7 +17,7 @@ static const char sEffectJoint[] = "item_effect_joint";
 #include "game/DrawEffectItemFx.h"
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int anim, float frame);
-extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
+extern struct DrawEffect *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 #ifdef __MWERKS__
 extern void Item_RenderHandheldByCharacter(ItemObject *self, Vec ofs, Vec rot, int c, float scale);
 #else
@@ -299,7 +300,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             if (w->fx[0] != 0) {
-                w->fx[0][0xC9] = 1;
+                w->fx[0]->finished = 1;
             }
             w->fx[0] = 0;
             ItemObject_DecrementCategoryBudget(self);

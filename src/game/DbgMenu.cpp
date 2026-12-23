@@ -3,6 +3,7 @@
  * The unconverted test00 scene keeps its existing external table. */
 
 #include "game/sprite/Sprite.h"
+#include "game/GameIds.h"
 #include "game/InputButtons.h"
 #include "game/ItemTables.h"
 #include "game/clGame.h"
@@ -551,9 +552,9 @@ public:
 static inline void SetupRaceDefaults(void)
 {
     SetTimerModeEnabled(1);
-    g_gameMode = 0;
-    g_ccClass = 0;
-    g_cupId = 1;
+    g_gameMode = GAMEMODE_GP;
+    g_ccClass = CCCLASS_50;
+    g_cupId = CUP_MR;
     g_longRoundFlag = 0;
     SetReverseRoundFlag(0);
     g_courseVariantIdx = 0;
@@ -1188,28 +1189,28 @@ extern "C" void DbgScene03_TplTest_SelectStage(clHidaka_test02 *self)
     case 0:
         OverlayText(2, 2, row++, STR(0x618));
         break;
-    case 1:
+    case CUP_MR:
         OverlayText(2, 2, row++, STR(0x624));
         break;
-    case 2:
+    case CUP_DK:
         OverlayText(2, 2, row++, STR(0x638));
         break;
-    case 3:
+    case CUP_WC:
         OverlayText(2, 2, row++, STR(0x648));
         break;
-    case 4:
+    case CUP_PC:
         OverlayText(2, 2, row++, STR(0x658));
         break;
-    case 5:
+    case CUP_KP:
         OverlayText(2, 2, row++, STR(0x668));
         break;
-    case 6:
+    case CUP_RB:
         OverlayText(2, 2, row++, STR(0x678));
         break;
-    case 7:
+    case CUP_YI:
         OverlayText(2, 2, row++, STR(0x688));
         break;
-    case 8:
+    case CUP_DN:
         OverlayText(2, 2, row++, STR(0x698));
         break;
     }

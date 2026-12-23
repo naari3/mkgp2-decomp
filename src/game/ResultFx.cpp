@@ -117,8 +117,8 @@ clCSPartsChallenge::clCSPartsChallenge() {
     PreloadResource(0x14F5);
     PreloadResource(0x1CDA);
     PreloadResource(0x1CDD);
-    SpriteGroup_CreateOrInit(&anims[0], (const char *)&sResultFxGroup0Id, 0, 320.0f, 120.0f);
-    SpriteGroup_CreateOrInit(&anims[2], (const char *)&sResultFxGroup2Id, 1, 302.0f, 120.0f);
+    SpriteGroup_CreateOrInit(&anims[0], &sResultFxGroup0Id, 0, 320.0f, 120.0f);
+    SpriteGroup_CreateOrInit(&anims[2], &sResultFxGroup2Id, 1, 302.0f, 120.0f);
     anims[2]->sprite->alpha = 0.0f;
     sprite = 0;
     PreloadResource(0x14E5);
@@ -219,7 +219,7 @@ void clCSPartsChallenge::Update() {
             done = 0;
             state++;
             t = 0.0f;
-            SpriteGroup_CreateOrInit(&anims[1], (const char *)&sResultFxGroup1Id, 0, 320.0f, 240.0f);
+            SpriteGroup_CreateOrInit(&anims[1], &sResultFxGroup1Id, 0, 320.0f, 240.0f);
             SoundMgr_Play(0x1A);
             int idx = cup - 1;
             SpriteAnimParamBlock_SetAnimParamCached(anims[1], 0xA9C, g_resultCupModelRes[idx][0]);

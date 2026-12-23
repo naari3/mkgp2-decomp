@@ -65,7 +65,7 @@ static char str___FUNCTION__[] = "__FUNCTION__";
 #endif
 static char str_HSD_GXSetFifoObj[] = "HSD_GXSetFifoObj";
 
-static inline void HSD_GXSetFifoObj(GXFifoObj* fifo)
+void HSD_GXSetFifoObj(GXFifoObj* fifo)
 {
     OSReport(str_HSD_GXSetFifoObj);
     memReport.gxfifo = iparam_fifo_size;
