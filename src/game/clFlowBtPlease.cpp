@@ -3,11 +3,14 @@
  * before the race starts (0x801D1800..0x801D3480)
  * (nsFlowBtPlease::clPlayerPlate).
  *
- * GC/1.3.2, `-inline deferred`, definitions in reverse address order.
+ * `-inline deferred`, definitions in reverse address order. The rows are
+ * a std::list<nsMenuUtil::clMenuNode *> (MSL headers), walked by the same
+ * TickNodes / DrawNodes loops as clFlowGpPlease.cpp.
  * The row classes nsMenuUtil::clStringNode / clSpriteNode / clFilterNode are
  * keyed elsewhere here; see docs/notes/rtti_classes.md ("clFlowBtPlease")
  * for the weak tables the original emitted after clPlayerPlate's table.
  */
+#include <list>
 #include "game/sprite/Sprite.h"
 /* The target passes the value as a const short here (it changes register
  * allocation in clPlayerPlate's constructor); a redeclaration may add it. */
@@ -175,22 +178,6 @@ struct RankingNodeInfo {
     char rest[0x28];
 };
 
-static inline RankingFlowIter RankingInsertAt(RankingFlowList *list, const RankingFlowIter &last, nsMenuUtil::clMenuNode *const &entry) {
-    return DoublyLinkedList_PushBefore(list, &last, &entry);
-}
-static inline void RankingAdd(RankingFlowList *list, nsMenuUtil::clMenuNode *const &entry) {
-    RankingInsertAt(list, RankingFlowIter(list->End()), entry);
-}
-static inline void RankingInsertFade(RankingFlowList *list, RankingFlowNode *end, nsMenuUtil::clMenuNode *const &fade) {
-    RankingInsertAt(list, RankingFlowIter(end), fade);
-}
-static inline bool operator!=(const RankingFlowIter &a, const RankingFlowIter &b) {
-    return a.node != b.node;
-}
-static inline RankingFlowIter &operator++(RankingFlowIter &it) {
-    it.node = it.node->next;
-    return it;
-}
 static inline void SetTrack(FadeTrack *t, float from, float to, float speed) {
     t->SetAll(from, to, speed, 0.0f, from);
 }
@@ -206,10 +193,9 @@ static inline bool RankingIsLongRound() {
 static inline float RankingPlacementY(const RankingPlacement *p) { return p->y; }
 static inline float RankingPlacementZ(const RankingPlacement *p) { return p->z; }
 
-static inline RankingFlowIter RankingAdvanceFlow(RankingFlowList *list) {
-    RankingFlowIter end(list->End());
-    for (RankingFlowIter node(list->first); node != end; ++node) {
-        nsMenuUtil::clMenuNode *entry = node.node->entry;
+static inline void TickNodes(RankingFlowIter node, RankingFlowIter end) {
+    for (; node != end; ++node) {
+        nsMenuUtil::clMenuNode *entry = *node;
         if (entry->delay > 0) {
             --entry->delay;
         } else {
@@ -233,7 +219,6 @@ static inline RankingFlowIter RankingAdvanceFlow(RankingFlowList *list) {
             }
         }
     }
-    return end;
 }
 
 static inline void UpdateRankingTransform(nsFlowBtPlease::clPlayerPlate *self) {
@@ -424,7 +409,7 @@ nsFlowBtPlease::clPlayerPlate::clPlayerPlate(int frames, float fromX, float toX,
     RenderObj_ItemStateMachine_Timed(driver.p, 0, 0.0f, 0.0f);
 }
 
-static int WaitSync(clFlowBtPlease *self, const RankingFlowIter &end);
+static int WaitSync(clFlowBtPlease *self);
 
 clFlowBtPlease::clFlowBtPlease() {
     world = new clCamera("cone.dat");
@@ -448,7 +433,7 @@ clFlowBtPlease::clFlowBtPlease() {
     sprite->x = 320.0f;
     sprite->y = 240.0f;
     sprite->layer = 0;
-    RankingAdd(&list, new nsMenuUtil::clMenuNode(sprite, 0));
+    list.push_back(new nsMenuUtil::clMenuNode(sprite, 0));
     nsMenuUtil::clMenuNode *entry;
     if (g_reverseRoundFlag == 1) {
         Sprite *mirror = new Sprite(0x9E, 1, rankingMirrorX[(g_cupId-1)*2+g_longRoundFlag],
@@ -456,24 +441,24 @@ clFlowBtPlease::clFlowBtPlease() {
         mirror->layer = 6;
         entry = new nsMenuUtil::clMenuNode(mirror, 20);
         SetTrack(&entry->tracks[0], 0.0f, 1.0f, 0.1f);
-        RankingAdd(&list, entry);
+        list.push_back(entry);
     }
     entry = new nsMenuUtil::clSpriteNode(320.0f, 70.0f, Cup_GetPanelSpriteId(g_cupId), 7, 20);
     SetTrack(&entry->tracks[0], 0.0f, 1.0f, 0.1f);
-    RankingAdd(&list, entry);
+    list.push_back(entry);
     entry = new nsMenuUtil::clSpriteNode(320.0f, 94.0f, 0x17AE, 7, 20);
     SetTrack(&entry->tracks[1], 0.0f, 1.45f, 0.05f);
     nsMenuUtil::clMenuNode *trackOwner = entry;
     SetTrack(&trackOwner->tracks[2], 1.0f, 1.0f, 1.0f);
     trackOwner = entry;
     SetTrack(&trackOwner->tracks[0], 0.0f, 1.0f, 0.1f);
-    RankingAdd(&list, entry);
+    list.push_back(entry);
     nsMenuUtil::clStringNode *text = new nsMenuUtil::clStringNode(320.0f, 110.0f, Course_GetName(g_cupId, g_longRoundFlag, -1), 20);
     text->layer = 5;
-    RankingAdd(&list, text);
+    list.push_back(text);
     entry = new nsMenuUtil::clFilterNode(10, 60, 40, 10, 1);
     SetTrack(&entry->tracks[0], 0.0f, 0.3f, 0.1f);
-    RankingAdd(&list, entry);
+    list.push_back(entry);
     for (int i = 0; i < 4; ++i) {
         players[i] = 0;
         PcbLinkSlot *slot = PcbSlot_GetByIndex(i);
@@ -495,16 +480,15 @@ clFlowBtPlease::clFlowBtPlease() {
                 !FaceEffect_IsSlotActive(i) ? -1 : PCB_SLOT_WINS(slot, info.classes.half.wins),
                 world, lights);
             players[i] = plate;
-            RankingAdd(&list, plate);
+            list.push_back(plate);
             ++count;
         }
     }
 }
 
 clFlowBtPlease::~clFlowBtPlease() {
-    RankingFlowIter end(list.End());
-    for (RankingFlowIter it(list.first); it != end; ++it) {
-        delete it.node->entry;
+    for (RankingFlowIter it = list.begin(); it != list.end(); ++it) {
+        delete *it;
     }
     delete world;
     delete lights;
@@ -520,12 +504,13 @@ int clFlowBtPlease::Update() {
             if (self->players[i]) self->players[i]->hideMark = 1;
         }
     }
-    RankingFlowIter end = RankingAdvanceFlow(&self->list);
+    RankingFlowIter it = self->list.begin();
+    TickNodes(it, self->list.end());
     if (self->phase == 0) {
         if (self->delay-- > 0) return -1;
-        return WaitSync(self, end);
+        return WaitSync(self);
     } else {
-        return WaitSync(self, end);
+        return WaitSync(self);
     }
 }
 
@@ -535,7 +520,7 @@ int clFlowBtPlease::Update() {
  * it was an ordinary function behind Update: -inline deferred compiles the
  * file from the bottom up, automatic inlining expands it twice and the
  * linker drops its own copy. The name is ours. */
-static int WaitSync(clFlowBtPlease *self, const RankingFlowIter &end) {
+static int WaitSync(clFlowBtPlease *self) {
     SetSyncTarget(0x28);
     ++self->timer;
     if (IsSyncReached() && self->phase == 0) {
@@ -543,7 +528,7 @@ static int WaitSync(clFlowBtPlease *self, const RankingFlowIter &end) {
         self->timer = 0;
         nsMenuUtil::clMenuNode *fade = new nsMenuUtil::clFilterNode;
         RankingStartFade(fade);
-        RankingInsertFade(&self->list, end.node, fade);
+        self->list.push_back(fade);
     }
     if (self->phase == 1) {
         if ((float)self->timer > 30.0f) {
@@ -560,18 +545,17 @@ static int WaitSync(clFlowBtPlease *self, const RankingFlowIter &end) {
     return self->state;
 }
 
-void clFlowBtPlease::Draw() {
-    nsMenuUtil::clMenuNode *e;
-    RankingFlowNode *node;
-    RankingFlowNode *end;
-    end = (RankingFlowNode *)&list.last;
-    for (node = list.first; node != end; node = node->next) {
-        e = node->entry;
+static inline void DrawNodes(RankingFlowIter it, RankingFlowIter end) {
+    for (; it != end; ++it) {
+        nsMenuUtil::clMenuNode *e = *it;
         if (e->active) {
             if (e->sprite != 0) SpriteAnim_Draw(e->sprite);
             e->Draw();
             if (e->flush == 1) SpriteHandle_DrawAllLayersThunk2();
         }
     }
+}
+void clFlowBtPlease::Draw() {
+    DrawNodes(list.begin(), list.end());
 }
 

@@ -1248,6 +1248,13 @@ Offset- or number-style names left alone, and why:
   definition (VEC3C_CTOR_OUT_OF_LINE), every other unit has the inline
   empty constructor.
 
+## clFlowBtPlease uses std::list (12-23, fable thread)
+
+- RankingFlowList / RankingFlowNode / RankingFlowIter (hand-written) are
+  gone: include/game/types/clFlowBtPlease.h includes <list>, the class
+  member is `std::list<nsMenuUtil::clMenuNode *> list`. clFlow.cpp no
+  longer includes that header (size-only declaration there).
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX

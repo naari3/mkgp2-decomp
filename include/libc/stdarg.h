@@ -1,6 +1,12 @@
 #ifndef _STDARG_H_
 #define _STDARG_H_
 
+/* A unit built with the MSL C++ headers (<list>, <vector>) gets va_list
+ * from the MSL prefix header; this file would define it a second time. */
+#ifdef _MSL_VA_LIST_TYPE
+#include <cstdarg>
+#else
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -35,5 +41,7 @@ typedef __builtin_va_list va_list;
 #ifdef __cplusplus
 }
 #endif
+
+#endif /* _MSL_VA_LIST_TYPE */
 
 #endif
