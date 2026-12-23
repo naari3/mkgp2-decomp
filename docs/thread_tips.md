@@ -6229,19 +6229,22 @@ copies with guessed names. Method that kept every step byte-identical:
 ## Partial views: what is left and why (lane 2, 12-23 04:10Z)
 
 A "partial view" here is a struct in src/game with a `pad`/`unk` array
-member. 164 on 12-23 03:45Z, 123 after this round. Classes:
+member. 164 on 12-23 03:45Z, 115 after this round. Classes:
 
 - Real type already in a header: 37 -> 3. Left: PodiumPose's SceneModel (= LObjList)
   and clCSSceneAttract's CourseCamAnim (= clACamera; that file only takes
   mechanical renames), car.cpp's KartItemObj (the C body of ~clCarObject;
   needs a real destructor). KartItem.c's joint getter reads KartDriver's
   18 named joints from 0xE8 (wheel[4], ground[4], barJoint ... fireJoint).
-- Real type known, no header yet: 43 -> 36. Most are one file's own struct
+- Real type known, no header yet: 43 -> 30. Most are one file's own struct
   (PowWork, LampTester, ObjGroup, PCB comm blocks) or the clAction* family
   in EffectSteering.c; ThinkBoxCreate.cpp has several views of one AI class
   (AIFrameOwner, KartAI, GPOwner, AIItemOwner, AIItemState).
 - Stride cursors: 5 (car.cpp ItemLane*, ItemCat*, StlListValRef).
-- Unknown: 48. Not views (complete structs with alignment padding): 31.
+- Unknown: 48 -> 47. Not views (complete structs with alignment padding):
+  31 -> 30. Unused views were dropped. clMenu and clFAllDisp have headers
+  now; clFAllDisp is abstract there (a pure slot keeps its table), so
+  KartItem.c still news a sized HUD28 stand-in for it.
 
 Findings that may help later:
 - A Scene3D is clCamera. Scene3D.c's C half now names `struct clCamera`;
