@@ -34,6 +34,7 @@ typedef FinalLapBanner LapBannerScene;
 #include "game/types/Vec3.h"
 
 
+extern void __assert(char *, int, char *);
 extern void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 extern void clNormal3D_SetAnimLoop(void *, float, int, float, float, float);
 extern void SetEnable__18JyugemuReverseFlagFUc(unsigned char);
