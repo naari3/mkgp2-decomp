@@ -4,10 +4,11 @@
  * emits its own RTTI record, as in the original shadow.cpp/callback.cpp.
  */
 
-struct SRSList { SRSList *next; void *data; };
+struct SRSList { SRSList *next; struct HSD_JObj *data; };
 struct HSD_CObj;
 
 #include "game/types/HSD_LObj.h"
+#include "game/types/HSD_JObj.h"
 
 struct HSD_Shadow {
     SRSList *objects;
@@ -164,7 +165,7 @@ void clShadow::Render() {
     HSD_ViewingRectInit(&rect, &pos, &interest, &up, (m_lobj->flags & 3) != 1);
     for (node = m_shadow->objects; node != 0; node = node->next) {
         float dx, dy, dz;
-        HSD_MtxGetTranslate((char *)node->data + 0x44, &pos);
+        HSD_MtxGetTranslate(node->data->mtx, &pos);
         dx = pos.x - interest.x;
         dy = pos.y - interest.y;
         dz = pos.z - interest.z;
