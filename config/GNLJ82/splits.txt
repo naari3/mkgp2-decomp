@@ -1010,6 +1010,7 @@ game/clGameMain.cpp:
 	.data       start:0x8040E780 end:0x8040E7D0
 	.bss        start:0x805D2AE0 end:0x805D2B10
 	.sdata      start:0x806CF168 end:0x806CF188
+	.sbss       start:0x806D1358 end:0x806D1360
 
 game/RaceScene_RenderPass.cpp:
 	extab       start:0x8000981C end:0x80009A60
@@ -2457,6 +2458,7 @@ game/mapeffect/WeatherSystem.c:
 	.text       start:0x8016B32C end:0x8016C850
 	.data       start:0x80491098 end:0x80491100
 	.sdata      start:0x806CFA28 end:0x806CFA30
+	.sbss       start:0x806D15C0 end:0x806D15C8
 	.sdata2     start:0x806D8A80 end:0x806D8B00
 
 game/autodata/sdata2_806D8B00.c:
