@@ -288,7 +288,7 @@ void PathFollower_ReleaseAuxAlloc();
 void PathFollower_ReleaseGlobalAlloc();
 void clEnemyParam4Player_Release();
 void clEnemyParam_Release();
-void EnemyItemTable_Release();
+#include "game/EnemyItemTable.h"
 }
 
 #pragma opt_propagation off
