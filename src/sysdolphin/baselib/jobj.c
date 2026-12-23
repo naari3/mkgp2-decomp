@@ -792,10 +792,10 @@ HSD_JObj* HSD_JObjFindByJoint(HSD_Joint* joint, HSD_Joint* joint_root,
 }
 #pragma pop
 
-HSD_JObj* HSD_JObjLoadJoint(HSD_Joint* arg0)
+HSD_JObj* HSD_JObjLoadJoint(HSD_Joint* joint)
 {
-    HSD_JObj* jobj = JObjLoadJointSub(arg0, 0);
-    HSD_JObjResolveRefsAll(jobj, arg0);
+    HSD_JObj* jobj = JObjLoadJointSub(joint, 0);
+    HSD_JObjResolveRefsAll(jobj, joint);
     return jobj;
 }
 
@@ -1136,13 +1136,13 @@ void HSD_JObjSetFlagsAll(HSD_JObj* jobj, u32 flags)
 }
 #pragma pop
 
-void HSD_JObjClearFlags(HSD_JObj* jobj, u32 arg1)
+void HSD_JObjClearFlags(HSD_JObj* jobj, u32 mask)
 {
     if (jobj != NULL) {
-        if ((jobj->flags ^ arg1) & JOBJ_CLASSICAL_SCALE) {
+        if ((jobj->flags ^ mask) & JOBJ_CLASSICAL_SCALE) {
             (HSD_JObjSetMtxDirty)(jobj);
         }
-        jobj->flags &= ~arg1;
+        jobj->flags &= ~mask;
     }
 }
 
