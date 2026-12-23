@@ -3,6 +3,7 @@
 include/game/GameIds.h.
 
   python3 tools/table_enum.py FILE TABLE PREFIX [--cols N,M,...] [--width W]
+  python3 tools/table_enum.py FILE TABLE PREFIX --row-comments [BASE]
 
 TABLE is the array name; every number in its initializer whose value has a
 PREFIX constant (e.g. ITEM_) is replaced.  With --cols only the numbers at
@@ -12,6 +13,10 @@ groups of W numbers instead of braces (for a flat array of rows).  Values
 with no constant stay numbers.  The file gets `#include "game/GameIds.h"`
 after its first #include if it lacks one.  The data bytes do not change,
 but build and compare anyway.
+
+--row-comments puts `/* NAME */` in front of each top-level row of a table
+indexed by an id (row i gets the PREFIX name of BASE + i, default 0) and
+leaves the numbers alone; rows with no name get no comment.
 """
 import os
 import re
@@ -31,8 +36,15 @@ def main():
         i = a.index('--cols'); cols = {int(x) for x in a[i + 1].split(',')}; del a[i:i + 2]
     if '--width' in a:
         i = a.index('--width'); width = int(a[i + 1]); del a[i:i + 2]
+    rowc = None
+    if '--row-comments' in a:
+        i = a.index('--row-comments')
+        rowc = int(a[i + 1], 0) if i + 1 < len(a) and a[i + 1].lstrip('-').isdigit() else 0
+        del a[i:i + (2 if i + 1 < len(a) and a[i + 1].lstrip('-').isdigit() else 1)]
     path, table, prefix = a
     names = constants(prefix)
+    if rowc is not None:
+        return row_comments(path, table, names, rowc)
     t = open(path).read()
     m = re.search(r'\b%s\s*(\[[^\]]*\]\s*)+=\s*\{' % re.escape(table), t)
     if not m:
@@ -84,6 +96,35 @@ def main():
         t = t[:p] + '#include "game/GameIds.h"\n' + t[p:]
     open(path, 'w').write(t)
     print('%s: %d ids in %s' % (path, n, table))
+
+
+def row_comments(path, table, names, base):
+    t = open(path).read()
+    m = re.search(r'\b%s\s*(\[[^\]]*\]\s*)+=\s*\{' % re.escape(table), t)
+    if not m:
+        sys.exit('table %s not found in %s' % (table, path))
+    i = m.end(); depth = 1; row = 0; out = []; n = 0
+    start = i
+    while depth:
+        c = t[i]
+        if c == '{':
+            if depth == 1:
+                name = names.get(base + row)
+                if name and not t[start:i].rstrip().endswith('*/'):
+                    out.append('/* %s */ ' % name); n += 1
+                row += 1
+            depth += 1
+        elif c == '}':
+            depth -= 1
+        elif c == '"':
+            e = i + 1
+            while t[e] != '"':
+                e += 2 if t[e] == '\\' else 1
+            out.append(t[i:e + 1]); i = e + 1; continue
+        out.append(c); i += 1
+    t = t[:start] + ''.join(out) + t[i:]
+    open(path, 'w').write(t)
+    print('%s: %d row comments in %s' % (path, n, table))
 
 
 if __name__ == '__main__':
