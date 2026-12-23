@@ -12,6 +12,7 @@
  * lists and vtables.
  */
 #include "game/types/clMapEffectParts.h"
+#include "game/GameIds.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/clKPCharaData.h"
 #include "game/types/CoursePropResource.h"
@@ -93,7 +94,7 @@ inline void clKPCharaData_NokoPata::Update() {
     float nt;
     for (i = 0; i < 8; i++) {
         k = GetKartSlotKartVariant(i);
-        if (k != 0 && k->chara == 4) {
+        if (k != 0 && k->chara == CHARA_BOWSER) {
             v.x = (*KartDriver_GetKartRootMtx(k))[0][3];
             v.y = (*KartDriver_GetKartRootMtx(k))[1][3];
             v.z = (*KartDriver_GetKartRootMtx(k))[2][3];
