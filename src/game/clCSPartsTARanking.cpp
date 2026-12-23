@@ -33,7 +33,8 @@ struct Cursor {
 typedef ScopedPtr<Cursor> CursorPtr;
 struct clCSPartsTARanking;
 typedef clCSPartsTARanking RankPanel;
-struct Pair { char pad[0xc]; float a, b; };
+#define FADETRACK_EXTERN_CTOR
+#include "game/types/FadeTrack.h"
 
 /* TOP-END */
 
@@ -47,7 +48,6 @@ extern int g_longRoundFlag;
 extern void *g_rankLog;
 extern const short kTaRankingCourseAnims[][2];
 void clCSPartsTARanking_Show(RankPanel *self);
-void Tween_ctor(Pair *p);
 
 }
 
@@ -211,11 +211,8 @@ extern "C++" void clCSPartsTARanking::AdjustColumns()
     }
 }
 
-extern "C" void Tween_ctor(Pair *p)
-{
-    p->a = 0.0f;
-    p->b = 0.0f;
-}
+/* This unit's copy of the menu node track constructor (linked as Tween_ctor). */
+FadeTrack::FadeTrack() : speed(0.0f), t(0.0f) {}
 
 extern "C" void clCSPartsTARanking_Show(RankPanel *self)
 {
