@@ -12,7 +12,7 @@
 
 static inline int CcClass_Get() { return g_ccClass; }
 static inline int KartVariant_Get() { return g_kartVariant; }
-static inline void Render_SetReady(void *p) { ((KartDriver *)p)->visible_238 = 1; }
+static inline void Render_SetReady(void *p) { ((KartDriver *)p)->effectsEnabled = 1; }
 
 static inline int RegisterGhost(float *matrix, void *render) {
     return PathManager_RegisterCarObject(g_taPathManager, matrix + 12, matrix + 13, matrix + 14, g_taGhostCar, render, 1);

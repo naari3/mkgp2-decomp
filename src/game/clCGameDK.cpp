@@ -455,7 +455,7 @@ clCGameDK::clCGameDK() {
     car = new PlayerCar(&x, &z, GetChara(), 0, 1);
     {
         KartDriver *r = CarObject_GetRenderObj(car);
-        r->visible_238 = 1;
+        r->effectsEnabled = 1;
     }
     {
         KartDriver *r = CarObject_GetRenderObj(car);

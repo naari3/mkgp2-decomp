@@ -191,7 +191,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
         sub->target = ItemTracker_GetTargetKart(self);
         if (collision == 1) {
             ItemHit_Dispatch(self, 0, 0, 0);
-            if (sub->target->visible_238 != 0) {
+            if (sub->target->effectsEnabled != 0) {
                 e = (void *)DrawEffect_SpawnDirect(TwinSpriteOverlay_Update);
                 *(void **)(e + 0x11c) = sub->target;
             }

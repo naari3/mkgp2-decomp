@@ -87,7 +87,7 @@ struct KartDriver {
     /* 0x230 */ unsigned char unk230;  /* 1 at Init; nothing else reads it */
     /* 0x231 */ unsigned char pad_231[0x3];
     /* 0x234 */ int animParam;  /* SetAnimState */
-    /* 0x238 */ int visible_238;  /* also: enabled, visible, wingEnabled */
+    /* 0x238 */ int effectsEnabled;  /* kart effects (sparks, dust, horn) are drawn while set; the challenge modes set it after creating the kart */
     /* 0x23C */ int rank;  /* race position, 0 = first (was airState; also: slot) */
     /* 0x240 */ int lap;
     /* 0x244 */ unsigned char rankFixed;  /* 1 once the finish rank is recorded (KartItem_GetOrAssignId) */

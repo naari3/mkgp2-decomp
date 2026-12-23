@@ -166,7 +166,7 @@ finalLap = 0;
 } else {
 if (item->common.target == 0) {
 finalLap = 0;
-} else if (item->common.target->visible_238 != 0) {
+} else if (item->common.target->effectsEnabled != 0) {
 finalLap = 1;
 } else {
 finalLap = 0;
@@ -1724,7 +1724,7 @@ return 0;
 }
 if (object == 0) {
 active = 0;
-} else if (object->visible_238 != 0) {
+} else if (object->effectsEnabled != 0) {
 active = 1;
 } else {
 active = 0;
@@ -1920,7 +1920,7 @@ static inline int Kart_HasCoinJumpSlot(KartDriver *kart)
     if (kart == 0) {
         return 0;
     }
-    if (kart->visible_238 != 0) {
+    if (kart->effectsEnabled != 0) {
         return 1;
     }
     return 0;

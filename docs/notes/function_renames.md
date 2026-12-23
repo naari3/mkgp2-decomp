@@ -114,7 +114,8 @@ if it spells them):
   -> stickyError, state60 -> effectState, effectTimer64 -> effectTimer.
 - KartDriver: a178 -> equipTimer, flag205 -> throwBack, a24C -> lapSegment,
   timer2A0 -> stageTimer, raceTime (0x34A, really the player name) ->
-  playerName, a358 -> rankIcon, scale37C -> animStep.
+  playerName, a358 -> rankIcon, scale37C -> animStep, visible_238 ->
+  effectsEnabled.
 - ShadowBillboard (the race camera): flag18 -> coinJumpEnabled, flag19 ->
   snapNext (skip smoothing for one frame), mtx1C -> smoothedMtx, fade60/64 ->
   fade/fadeStep, vec70 -> fixedPosition, heightA4 -> heightOffset, bumpA8 ->

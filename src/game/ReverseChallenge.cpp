@@ -259,7 +259,7 @@ struct RCPlayerCar : CarObject {
     RCPlayerCar(Vec3 *pos, int chara)
         : CarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, BuildOrientationFromYaw(GetCourseStartYaw() + 3.141592f), 0, 0, 1, 0, 0, 0) {}
 };
-struct RCRenderObj { char pad0[0x238]; int x238; };
+#include "game/types/KartDriver.h"
 #include "game/types/HUD.h"
 #include "game/types/WeatherSystem.h"
 
@@ -333,8 +333,8 @@ clCGameWC::clCGameWC() {
     car = new RCPlayerCar(&pos, g_characterId);
     CarObject_SetPosition(car, &pos);
     {
-        RCRenderObj *r = (RCRenderObj *)CarObject_GetRenderObj(car);
-        r->x238 = 1;
+        KartDriver *r = (KartDriver *)CarObject_GetRenderObj(car);
+        r->effectsEnabled = 1;
     }
     SetPlayerCarObject(car);
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);

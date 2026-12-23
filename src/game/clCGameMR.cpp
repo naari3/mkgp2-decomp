@@ -610,7 +610,7 @@ clCGameMR::clCGameMR() {
     CarObject_SetPosition(car, &pos);
     {
         KartDriver *r = (KartDriver *)CarObject_GetRenderObj(car);
-        r->visible_238 = 1;
+        r->effectsEnabled = 1;
     }
     SetPlayerCarObject(car);
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);

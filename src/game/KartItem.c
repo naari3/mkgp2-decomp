@@ -3096,7 +3096,7 @@ void KartDriver::Init()
     rankFixed = 0;
     rank = 0;
     raceSlot = 0;
-    visible_238 = 0;
+    effectsEnabled = 0;
     coins = 0;
     localPlayer = 0;
     turnTransition = 1.0f;

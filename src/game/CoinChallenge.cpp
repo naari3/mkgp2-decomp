@@ -251,7 +251,7 @@ clCGameYI::clCGameYI() {
     RankingTable_Init(GetRaceContextPtr()); g_pcbSlotMode=0; SoundDriver_GetOrCreate(0);
     float x,z; GetStartPosition(0,&x,0,&z);
     car=(clCarObject*)new CICar(&x,&z); car->coinSePending=0; car->coinSeFE=0;
-    {KartDriver*r=CarObject_GetRenderObj(car); r->visible_238=1;}
+    {KartDriver*r=CarObject_GetRenderObj(car); r->effectsEnabled=1;}
     {KartDriver*r=CarObject_GetRenderObj(car); r->localPlayer=1;}
     SetPlayerCarObject(car);
     lakitu=new LakituStart("jyugemu_start.dat",0,0.0f,0.0f,0.0f);

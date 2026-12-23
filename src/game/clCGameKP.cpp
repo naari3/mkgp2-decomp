@@ -1076,7 +1076,7 @@ clCGameKP::clCGameKP() {
     SoundDriver_GetOrCreate(0);
     GetStartPosition(0, &x, &y, &z);
     driver = new PlayerDriver(g_characterId, kartMtx);
-    driver->visible_238 = 1;
+    driver->effectsEnabled = 1;
     tornado = new TornadoEffect(1, driver, lbl_806D7150, lbl_806D7150, g_characterId, 1, lbl_806D7150);
     TireEffect_ResetSpin(tornado, lbl_806D7150, lbl_806D7140);
     TornadoEffect_SetTerrainTypes(tornado, 1, 1);

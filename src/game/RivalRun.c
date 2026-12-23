@@ -1681,7 +1681,7 @@ struct RIPlayerCar : CarObject {
     RIPlayerCar(RIVec *pos, int chara, int cc)
         : CarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, GetCourseStartYaw(), cc, 0, 1, -1, 0, 0) {}
 };
-struct RIRenderObj { char pad0[0x238]; int x238; };
+
 #include "game/types/PathManager.h"
 #include "game/types/clObjCollChecker.h"
 struct RIRivalInfo {
@@ -1768,8 +1768,8 @@ clCGameRB::clCGameRB() {
     car = new RIPlayerCar(&pos, RIGetChara(), RIGetCC());
     CarObject_SetPosition(car, &pos);
     {
-        RIRenderObj *r = (RIRenderObj *)CarObject_GetRenderObj(car);
-        r->x238 = 1;
+        KartDriver *r = (KartDriver *)CarObject_GetRenderObj(car);
+        r->effectsEnabled = 1;
     }
     *(void **)&g_playerRenderObj = CarObject_GetRenderObj(car);
     SetPlayerCarObject(car);

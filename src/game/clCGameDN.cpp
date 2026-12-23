@@ -333,7 +333,7 @@ clCGameDN::clCGameDN() {
     CarObject_SetPosition(car, &pos);
     {
         KartDriver *r = CarObject_GetRenderObj(car);
-        r->visible_238 = 1;
+        r->effectsEnabled = 1;
     }
     {
         KartDriver *r = CarObject_GetRenderObj(car);
