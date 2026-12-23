@@ -19,17 +19,10 @@
 struct HSD_JObj;
 
 /* A display object's vertex attribute list (HSD_VtxDescList). */
-struct VtxAttr {
-    int attr;
-    int unused;
-    int type;
-    int format;
-    unsigned short unknown, stride;
-    void *data;
-};
+#include "game/types/VtxDesc.h"
 struct VtxHandle {
     char pad[8];
-    VtxAttr *attrs;
+    VtxDesc *attrs;
 };
 #include "game/types/DObj.h"
 
@@ -60,7 +53,7 @@ struct WaveTex {
     float freqU, freqV;
     DObj *node;
     VtxHandle *handle;
-    VtxAttr *copy, *original;
+    VtxDesc *copy, *original;
     int attrIndex, count;
     unsigned short *indices;
     UV *output, *input;
@@ -132,17 +125,17 @@ WaveTex::WaveTex(HSD_JObj *joint) {
     if (!handle) goto fail;
     original = handle->attrs;
     for (i = 0; (attr = original[i].attr) != 255; i++) {
-        VtxAttr *a = &original[i];
+        VtxDesc *a = &original[i];
         if (attr == 13) {
-            if (a->type != 1) goto fail;
+            if (a->count != 1) goto fail;
             if (a->format != 4) goto fail;
             attrIndex = i;
-            input = (UV *)original[i].data;
+            input = (UV *)original[i].array;
         }
     }
     if (i <= 0 || attrIndex < 0) goto fail;
     bytes = (i + 1) * 24;
-    copy = (VtxAttr *)HSD_MemAlloc(bytes);
+    copy = (VtxDesc *)HSD_MemAlloc(bytes);
     if (!copy) goto fail;
     memcpy(copy, original, bytes);
     count = DList_CountVertices(handle);
@@ -154,7 +147,7 @@ WaveTex::WaveTex(HSD_JObj *joint) {
     if (!DList_GetIndices(handle, 13, indices, count)) goto fail;
     if (!DList_SetSequentialIndices(handle, 13)) goto fail;
     handle->attrs = copy;
-    copy[attrIndex].data = output;
+    copy[attrIndex].array = (float *)output;
     return;
 fail:
     if (copy) HSD_Free(copy);

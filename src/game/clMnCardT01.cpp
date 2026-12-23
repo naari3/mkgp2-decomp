@@ -1,5 +1,6 @@
 /* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
 #define TEXTMANAGER_EXTERN_CTOR
+#include "game/ChoicePanelClass.h"
 #include "game/types/clMnCardT01.h"
 #include "game/types/clButtonLamp.h"
 #include "game/types/PlayerData.h"
@@ -7,37 +8,19 @@
 extern "C" void TweenI_Set(void *, int, int, int);
 
 #include "game/singleton.h"
-/* One slot of a ChoicePanel list, as PtrVec_At returns it. */
-union PanelSlot { Sprite *sprite; TextManager *text; };
 extern "C" {
 extern const float lbl_806DA7F0, lbl_806DA7F4, lbl_806DA7F8, lbl_806DA7FC;
 extern const int lbl_806DA848;
-PanelSlot *PtrVec_At(void *, int);
 
 unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int CardErr_CheckSaveAlt(int);
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
 void FlowPanel_Close(void *); int MsgPopup_GetCurrent();
 void SpritePairOwner_FadeOut(void *); void clTimerDisp_SetTime(clTimerDisp *, float);
-void *TextRenderer_GetInstance(); void TextRenderer_Draw(void *, void *, int);
-void ChoicePanel_Update(void *, int, int); void CoinCounter_Draw(void *);
+void CoinCounter_Draw(void *);
 void FlowPanel_Update(void *, unsigned char); void SpritePairOwner_Tick(SpritePairOwner *);
 }
-static inline void SetSpritePos(Sprite *s, float x, float y) {
-    s->x = x;
-    s->y = y;
-}
-static inline void PanelPosition(ChoicePanel *p, float px, float py, float px2, float py2) {
-    p->ax = px; p->ay = py; p->bx = px2; p->by = py2;
-    SetSpritePos(PtrVec_At(&p->sprites, 0)->sprite, p->ax, p->ay);
-    SetSpritePos(PtrVec_At(&p->sprites, 1)->sprite, p->bx, p->by);
-    TexMgr_SetPos(PtrVec_At(&p->labels, 0)->text, p->ax + p->offs[0][0], p->ay + p->offs[0][1]);
-    TexMgr_SetPos(PtrVec_At(&p->labels, 1)->text, p->ax + p->offs[1][0], p->ay + p->offs[1][1]);
-    TexMgr_SetPos(PtrVec_At(&p->labels, 2)->text, p->bx + p->offs[2][0], p->by + p->offs[2][1]);
-    TexMgr_SetPos(PtrVec_At(&p->labels, 3)->text, p->bx + p->offs[3][0], p->by + p->offs[3][1]);
-    SetSpritePos(p->cursor,
-        p->ax + 0.5f * (p->bx - p->ax),
-        p->ay + 0.5f * (p->by - p->ay));
-}
+#include "game/TextRenderer.h"
+#include "game/ChoicePanelInline.h"
 static inline void BuyFadeTick(clIntCounter *f) { f->Step(); }
 static inline void StepSaveFade(clMnCardT01 *self, InputState *input) {
     clIntCounter *f = (clIntCounter *)self->fader.p;
@@ -120,7 +103,7 @@ clMnCardT01::clMnCardT01(int arg)
 clMnCardT01::~clMnCardT01() {
     clTimerDisp_SetTime(ItemMsg_Get(), lbl_806DA800);
     if (detail) {
-        ChoicePanel_dtor(detail, 1);
+        delete detail;
     }
     CoinCounter_dtor(counter, 1);
     delete[] texts;
@@ -221,7 +204,7 @@ void clMnCardT01::Update() {
     case -1: break;
     case 0:
         self->detail = new ChoicePanel(0, 0, 4);
-        PanelPosition(self->detail, lbl_806DA7F0, lbl_806DA7F4, lbl_806DA7F8, lbl_806DA7F4);
+        self->detail->SetRect(lbl_806DA7F0, lbl_806DA7F4, lbl_806DA7F8, lbl_806DA7F4);
         TweenI_Set(self->fader.p, 0, 30, 30); self->state = 1;
         break;
     case 1: {

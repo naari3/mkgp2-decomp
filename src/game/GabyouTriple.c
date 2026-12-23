@@ -19,27 +19,6 @@
 
 typedef float Mtx44[4][4];
 
-typedef struct GabyouTripleChildSub {
-    /* 0x00 */ unsigned char flag_00;
-    /* 0x01 */ char pad_01[3];
-    /* 0x04 */ unsigned int timer_04;
-    /* 0x08 */ unsigned int timer_08;
-    /* 0x0C */ unsigned int timer_0c;
-    /* 0x10 */ unsigned int timer_10;
-    /* 0x14 */ float f_14;
-    /* 0x18 */ float f_18;
-    /* 0x1C */ char pad_1c[0x18];
-    /* 0x34 */ Vec relPos_34;
-    /* 0x40 */ Vec velCopy_40;
-    /* 0x4C */ void *effect_4c;
-    /* 0x50 */ char pad_50[0x2C];
-    /* 0x7C */ int f_7c;
-    /* 0x80 */ char pad_80[0x10];
-    /* 0x90 */ unsigned char flag_90;
-    /* 0x91 */ char pad_91[7];
-    /* 0x98 */ void *f_98;
-    /* 0x9C */ void *kart_9c;
-} GabyouTripleChildSub;
 
 
 typedef struct DrawEffectPartial {
@@ -121,12 +100,12 @@ static inline void Mtx44_TransformVec3_ByValue(Vec *out, const Mtx44 m, Vec in) 
 
 /* Built with -inline deferred, which emits functions in reverse: written
  * Parent, Update, TickActive, TickHitResolve to come out in target order. */
-void GabyouTripleChild_TickActive(ItemObject *self, GabyouTripleChildSub *sub);
-static void GabyouTriple_OrbitBack(ItemObject *self, GabyouTripleChildSub *sub);
-static void GabyouTriple_TetherToKart(ItemObject *self, GabyouTripleChildSub *sub);
+void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub);
+static void GabyouTriple_OrbitBack(ItemObject *self, ItemWorkCommon *sub);
+static void GabyouTriple_TetherToKart(ItemObject *self, ItemWorkCommon *sub);
 
 void GabyouTripleChild_Update(ItemObject *self);
-void GabyouTripleChild_TickHitResolve(ItemObject *self, GabyouTripleChildSub *sub);
+void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub);
 
 /* GabyouTripleParent_Update (0x800F4914): triple-gabyou (thumbtack) item
  * held over the kart. It shows three sprite children around a carried
@@ -227,20 +206,20 @@ static const Vec sTrailEnd = { 0.0f, 4.0f, 0.0f };
 
 void GabyouTripleChild_Update(ItemObject *self)
 {
-    GabyouTripleChildSub *sub;
+    ItemWorkCommon *sub;
     Mtx44 m44;
     Mtx44 m44b;
     Vec trail;
     Vec pos;
 
-    sub = (GabyouTripleChildSub *)self->work;
+    sub = (ItemWorkCommon *)self->work;
     switch (self->state) {
     case 0:
-        sub->flag_90 = 1;
+        sub->active = 1;
         self->kind = 0x46;
         SpriteSlot_InitNonLoop(&self->sprite, 0x49);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-        sub->flag_00 = 1;
+        sub->u00.flag = 1;
         self->hitPriority = 2;
         self->hitState = 0;
         self->state = 1;
@@ -272,8 +251,8 @@ void GabyouTripleChild_Update(ItemObject *self)
         }
         break;
     case 3:
-        DrawEffect_Free(sub->effect_4c);
-        sub->effect_4c = 0;
+        DrawEffect_Free(sub->fx);
+        sub->fx = 0;
         if (self->variant == 0) {
             ItemObject_DecrementCategoryBudget(self);
         }
@@ -281,7 +260,7 @@ void GabyouTripleChild_Update(ItemObject *self)
         return;
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
-    if (sub->flag_00 != 0) {
+    if (sub->u00.flag != 0) {
         Matrix4_Identity(m44);
         Mtx44_Scale_Uniform(self->scale, m44, m44);
         Matrix4_PreMultiplyRotZ(self->rotation.z, m44, m44);
@@ -291,23 +270,23 @@ void GabyouTripleChild_Update(ItemObject *self)
         Mtx44_Translate(m44, m44, &pos);
         DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m44);
     }
-    if (sub->effect_4c != 0) {
+    if (sub->fx != 0) {
         trail = sTrailEnd;
         Mtx_TransposeToMtx44(m44b, self->sprite.matrix);
-        Mtx44_TransformVec3(&((DrawEffectPartial *)sub->effect_4c)->trailEnd_8c, m44b, trail);
-        ((DrawEffectPartial *)sub->effect_4c)->scale_b0 = self->scale;
+        Mtx44_TransformVec3(&((DrawEffectPartial *)sub->fx)->trailEnd_8c, m44b, trail);
+        ((DrawEffectPartial *)sub->fx)->scale_b0 = self->scale;
     }
-    if (sub->timer_04 != 0) {
-        sub->timer_04 = sub->timer_04 - 1;
+    if (sub->timers[0] != 0) {
+        sub->timers[0] = sub->timers[0] - 1;
     }
-    if (sub->timer_08 != 0) {
-        sub->timer_08 = sub->timer_08 - 1;
+    if (sub->timers[1] != 0) {
+        sub->timers[1] = sub->timers[1] - 1;
     }
-    if (sub->timer_0c != 0) {
-        sub->timer_0c = sub->timer_0c - 1;
+    if (sub->timers[2] != 0) {
+        sub->timers[2] = sub->timers[2] - 1;
     }
-    if (sub->timer_10 != 0) {
-        sub->timer_10 = sub->timer_10 - 1;
+    if (sub->timers[3] != 0) {
+        sub->timers[3] = sub->timers[3] - 1;
     }
 }
 
@@ -317,7 +296,7 @@ void GabyouTripleChild_Update(ItemObject *self)
  * with the args evaluated right to left (flag, remap, kart), which gives
  * hit/remap their target registers; `!!` makes the bool flag.
  */
-void GabyouTripleChild_TickActive(ItemObject *self, GabyouTripleChildSub *sub)
+void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
 {
     int hit;
     float groundY;
@@ -356,9 +335,9 @@ void GabyouTripleChild_TickActive(ItemObject *self, GabyouTripleChildSub *sub)
         self->sprite.castShadow = 1;
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 1.0f);
-        sub->timer_04 = 0x384;
-        sub->timer_08 = 0;
-        sub->timer_0c = 0;
+        sub->timers[0] = 0x384;
+        sub->timers[1] = 0;
+        sub->timers[2] = 0;
         ItemHitRegistry_AddEntry(self, (unsigned char)self->subStep++);
         /* fall through */
     case 1:
@@ -372,41 +351,41 @@ void GabyouTripleChild_TickActive(ItemObject *self, GabyouTripleChildSub *sub)
     hit = ItemCollision_Check(self);
     switch (hit) {
     case 1:
-        RaceVoice_OnItemHitKart(sub->f_98, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind),
+        RaceVoice_OnItemHitKart(sub->driver, ItemTracker_GetTargetKart(self), ItemAlias_HitRemapLookup(self->kind),
                     !!(self->subStep == 3 ? 1 : 0));
         /* fall through */
     case 2:
     case 3:
         if (self->subStep != 3 && hit == 3) {
-            sub->f_7c = 0;
+            sub->counter = 0;
             velCopy = self->velocity;
             posCopy4 = self->position;
             Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                             &posCopy4, &velCopy);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
-            sub->timer_0c = 5;
+            sub->timers[2] = 5;
             break;
         }
         if (hit == 1) {
             ItemHit_Dispatch(self, 0, &self->position, 0);
         }
-        sub->kart_9c = ItemTracker_GetTargetKart(self);
+        sub->target = ItemTracker_GetTargetKart(self);
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         self->velocity.y = 2.0f;
-        DrawEffect_Free(sub->effect_4c);
-        sub->effect_4c = 0;
+        DrawEffect_Free(sub->fx);
+        sub->fx = 0;
         self->state = 2;
         self->step = 0;
         self->mode = 0;
         return;
     case 4:
-        sub->kart_9c = ItemTracker_GetTargetKart(self);
+        sub->target = ItemTracker_GetTargetKart(self);
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
-        DrawEffect_Free(sub->effect_4c);
-        sub->effect_4c = 0;
+        DrawEffect_Free(sub->fx);
+        sub->fx = 0;
         self->state = 2;
         self->step = 0;
         self->mode = 3;
@@ -415,14 +394,14 @@ void GabyouTripleChild_TickActive(ItemObject *self, GabyouTripleChildSub *sub)
         ItemTracker_SetTrackPhase(self, 1);
         break;
     }
-    if (sub->timer_0c == 0) {
+    if (sub->timers[2] == 0) {
         ItemTracker_SetTrackPhase(self, 1);
     }
     if (self->hitState == 2) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
-        DrawEffect_Free(sub->effect_4c);
-        sub->effect_4c = 0;
+        DrawEffect_Free(sub->fx);
+        sub->fx = 0;
         if (self->hitSource == 1) {
             Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
             self->velocity.y = 2.0f;
@@ -459,11 +438,11 @@ void GabyouTripleChild_TickActive(ItemObject *self, GabyouTripleChildSub *sub)
         }
         break;
     case 2:
-        if (sub->timer_08 == 0) {
+        if (sub->timers[1] == 0) {
             fxVel = self->velocity;
             fxPos = self->position;
             DrawEffect_ItemHitOriented_Spawn(&fxPos, &fxVel, 1);
-            sub->timer_08 = 3;
+            sub->timers[1] = 3;
         }
         slope = 1.6666666f;
         slope = (float)sin((float)atan(slope));
@@ -483,7 +462,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, GabyouTripleChildSub *sub)
         self->rotation.x = AngleStepForward_OrSnap(self->rotation.x, pitch, 0.17453289f);
         if (FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x - pitch)) < 0.017453289f) {
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-            sub->effect_4c = DrawEffect_SpawnDirect(EffectVfx7F_PulseFan_Tick);
+            sub->fx = DrawEffect_SpawnDirect(EffectVfx7F_PulseFan_Tick);
             self->subStep = self->subStep + 1;
         }
         break;
@@ -500,20 +479,20 @@ void GabyouTripleChild_TickActive(ItemObject *self, GabyouTripleChildSub *sub)
     } else {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
-        DrawEffect_Free(sub->effect_4c);
-        sub->effect_4c = 0;
+        DrawEffect_Free(sub->fx);
+        sub->fx = 0;
         self->state = 2;
         self->step = 0;
         self->mode = 9;
         return;
     }
-    if (ItemHitRegistry_RemoveEntry(self, sub->timer_04, 0) != 0) {
+    if (ItemHitRegistry_RemoveEntry(self, sub->timers[0], 0) != 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
-        DrawEffect_Free(sub->effect_4c);
-        sub->effect_4c = 0;
-        DrawEffect_Free(sub->effect_4c);
-        sub->effect_4c = 0;
+        DrawEffect_Free(sub->fx);
+        sub->fx = 0;
+        DrawEffect_Free(sub->fx);
+        sub->fx = 0;
         if (self->variant == 0) {
             ItemObject_DecrementCategoryBudget(self);
         }
@@ -522,7 +501,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, GabyouTripleChildSub *sub)
     }
 }
 
-void GabyouTripleChild_TickHitResolve(ItemObject *self, GabyouTripleChildSub *sub)
+void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec kartPos;
     Vec kartPos2;
@@ -533,16 +512,16 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, GabyouTripleChildSub *su
     switch (self->step) {
     case 0:
         pos = self->position;
-        ItemObject_GetGroundTypeAt(&pos, &sub->f_14, 0);
+        ItemObject_GetGroundTypeAt(&pos, &sub->u14.f, 0);
         if (self->mode != 5) {
-            sub->timer_04 = 10;
+            sub->timers[0] = 10;
         } else {
-            sub->timer_04 = 0;
+            sub->timers[0] = 0;
         }
-        if (sub->kart_9c != 0) {
-            Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->kart_9c));
-            Vec3_Subtract_DestFirst(&sub->relPos_34, &self->position, &kartPos);
-            Vec3_Copy(&sub->velCopy_40, &self->velocity);
+        if (sub->target != 0) {
+            Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->target));
+            Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &kartPos);
+            Vec3_Copy(&sub->vel, &self->velocity);
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         }
         self->step = self->step + 1;
@@ -550,7 +529,7 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, GabyouTripleChildSub *su
     case 1:
         break;
     }
-    if (sub->timer_04 == 0) {
+    if (sub->timers[0] == 0) {
         self->sprite.alpha = self->sprite.alpha - 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
@@ -573,65 +552,65 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, GabyouTripleChildSub *su
         self->rotation.x = BuildOrientationFromYaw(0.087266445f + self->rotation.x);
         break;
     }
-    if ((unsigned char)FinalLapCoinJump_CheckActiveForObject(sub->kart_9c) != 0) {
+    if ((unsigned char)FinalLapCoinJump_CheckActiveForObject(sub->target) != 0) {
         self->sprite.animated = 0;
     } else {
         self->sprite.animated = 1;
     }
-    if (sub->kart_9c == 0) {
+    if (sub->target == 0) {
         if (self->mode != 5) {
             self->velocity.y += (-0.1f);
         }
         pos2 = self->position;
         if (ItemObject_GetGroundTypeAt(&pos2, &groundY, 0) != 0) {
-            self->position.y = self->position.y + (groundY - sub->f_14);
-            sub->f_14 = groundY;
+            self->position.y = self->position.y + (groundY - sub->u14.f);
+            sub->u14.f = groundY;
         }
     } else {
-        sub->velCopy_40.y += (-0.1f);
-        Vec3_Add_DestFirst(&sub->relPos_34, &sub->relPos_34, &sub->velCopy_40);
-        Mtx44_GetTranslation_RowMajor(&kartPos2, KartDriver_GetKartRootMtx(sub->kart_9c));
-        Vec3_Add_DestFirst(&self->position, &kartPos2, &sub->relPos_34);
+        sub->vel.y += (-0.1f);
+        Vec3_Add_DestFirst(&sub->anchor, &sub->anchor, &sub->vel);
+        Mtx44_GetTranslation_RowMajor(&kartPos2, KartDriver_GetKartRootMtx(sub->target));
+        Vec3_Add_DestFirst(&self->position, &kartPos2, &sub->anchor);
     }
 }
 
-static void GabyouTriple_TetherToKart(ItemObject *self, GabyouTripleChildSub *sub)
+static void GabyouTriple_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
     case 0:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
-        sub->f_14 = 0.0f;
-        sub->f_18 = self->scale;
+        sub->u14.f = 0.0f;
+        sub->u18.f = self->scale;
         self->step = self->step + 1;
         break;
     case 1:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(sub->f_18, 0.087266445f, 0.087266445f, self, &sub->f_14) != 0) {
+    if (Item_AdvanceTetherToJoint13(sub->u18.f, 0.087266445f, 0.087266445f, self, &sub->u14.f) != 0) {
         self->sprite.animated = 0;
         self->state = 3;
         self->step = 0;
     }
 }
 
-static void GabyouTriple_OrbitBack(ItemObject *self, GabyouTripleChildSub *sub)
+static void GabyouTriple_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
     case 0:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
-        Vec3_Subtract_DestFirst(&sub->relPos_34, &self->position,
+        Vec3_Subtract_DestFirst(&sub->anchor, &self->position,
                                 (const Vec *)((char *)self->hitBy + 0xA0));
-        sub->timer_04 = 0x1E;
+        sub->timers[0] = 0x1E;
         self->step = self->step + 1;
         break;
     case 1:
         break;
     }
     Item_DecayVelocityScalar(self, 1.5f);
-    if (Item_OrbitAnchorKart(self, &sub->relPos_34, 0.26179934f, 0.26179934f,
-                             sub->timer_04) != 0) {
+    if (Item_OrbitAnchorKart(self, &sub->anchor, 0.26179934f, 0.26179934f,
+                             sub->timers[0]) != 0) {
         self->sprite.animated = 0;
         self->state = 3;
         self->step = 0;

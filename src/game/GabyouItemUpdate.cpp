@@ -8,17 +8,6 @@
  * Reconstructed from the complete target and actual callee disassembly.
  * Ghidra was unavailable. Views are local and describe observed fields only.
  */
-struct GabyouActiveContext {
-    unsigned char launched;
-    unsigned char pad01[3];
-    unsigned int timer, pauseTimer;
-    unsigned char pad0C[0x70];
-    unsigned int approachCounter;
-    unsigned char pad80[0x18];
-    void *ownerKart;
-    void *hitKart;
-    signed char request;
-};
 extern "C" {
 void GabyouItem_BuildLocalTransformFromHandJoint(float, float, float, ItemObject *, int);
 unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
@@ -26,7 +15,7 @@ void Item_InitLaunchFromKart(float, float, ItemObject *, const Vec *);
 void ItemTracker_AcquireLock(ItemObject *);
 void ItemTracker_SetTrackPhase(ItemObject *, int);
 void ItemTracker_ReleaseLock(ItemObject *);
-void *ItemTracker_GetTargetKart(ItemObject *);
+KartDriver *ItemTracker_GetTargetKart(ItemObject *);
 int ItemHitRegistry_AddEntry(ItemObject *);
 unsigned char ItemHitRegistry_RemoveEntry(ItemObject *, unsigned int, int *);
 void Item_HomingScanAndSteer(ItemObject *, float *, int);
@@ -87,14 +76,6 @@ void SpriteSlot_Container_Free(void *);
 
 }
 /* Observed Gabyou item fields; no unobserved layout is asserted. */
-struct GabyouUpdateContext {
-    unsigned char matrixEnabled;
-    unsigned char pad01[3];
-    unsigned int timer04, timer08, timer0C, timer10;
-    float tetherTime, tetherScale;
-    unsigned char pad1C[0x74];
-    unsigned char flag90;
-};
 extern "C" {
 void GetSpawnPosition(Vec *, float, float, float);
 int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
@@ -120,36 +101,36 @@ static inline void ApplyGravityAndTurn(ItemObject *item, float turn)
 }
 /* Plain static helpers of GabyouItem_Update, inlined there: defined here,
  * in front of GabyouItem_TickActive, their constants open the unit's pool. */
-static void TetherToKart(ItemObject *item, GabyouUpdateContext *context)
+static void TetherToKart(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->step) {
     case 0:
         GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
         item->sprite.castShadow = 0;
-        context->tetherTime = 0.0f;
-        context->tetherScale = item->scale;
+        context->u14.tether = 0.0f;
+        context->u18.tetherScale = item->scale;
         ++item->step;
         break;
     case 1:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(context->tetherScale, 0.087266445f, 0.087266445f, item, &context->tetherTime) != 0)
+    if (Item_AdvanceTetherToJoint13(context->u18.tetherScale, 0.087266445f, 0.087266445f, item, &context->u14.tether) != 0)
         Retire(item);
 }
-static void TickExpiry(ItemObject *item, GabyouUpdateContext *context, int kind)
+static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int kind)
 {
     switch (item->step) {
     case 0:
         if (kind != 5)
-            context->timer04 = 10;
+            context->timers[0] = 10;
         else
-            context->timer04 = 0;
+            context->timers[0] = 0;
         ++item->step;
         break;
     case 1:
         break;
     }
-    if (context->timer04 == 0) {
+    if (context->timers[0] == 0) {
         if (DecayLifetime(item, 0.05f)) {
             Retire(item);
             return;
@@ -162,7 +143,7 @@ static void TickExpiry(ItemObject *item, GabyouUpdateContext *context, int kind)
 }
 
 
-void GabyouItem_TickActive(ItemObject *item, GabyouActiveContext *context)
+void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
 {
     Vec jointPosition;
     Vec wallNormal;
@@ -179,27 +160,27 @@ void GabyouItem_TickActive(ItemObject *item, GabyouActiveContext *context)
     case 1:
         switch (item->subStep) {
         case 0:
-            context->launched = 0;
+            context->u00.launched = 0;
             item->sprite.animated = 1;
             item->sprite.alpha = 0.0f;
             ++item->subStep;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(0.0f, (-0.26179934f), 1.0f, item, 1);
-            if (FinalLapCoinJump_CheckActiveForObject(context->ownerKart))
+            if (FinalLapCoinJump_CheckActiveForObject(context->driver))
                 item->sprite.animated = 0;
             else
                 item->sprite.animated = 1;
-            switch (context->request) {
+            switch (context->launch) {
             case 1:
                 item->sprite.animated = 1;
-                context->request = 0;
-                context->launched = 1;
+                context->launch = 0;
+                context->u00.launched = 1;
                 Item_InitLaunchFromKart(1.0f, 0.0f, item, 0);
                 ++item->step;
                 item->subStep = 0;
                 break;
             case 2:
-                context->request = 0;
+                context->launch = 0;
                 item->sprite.animated = 0;
                 item->state = 3;
                 item->step = 0;
@@ -215,8 +196,8 @@ void GabyouItem_TickActive(ItemObject *item, GabyouActiveContext *context)
             ItemTracker_SetTrackPhase(item, 1);
             item->hitState = 1;
             item->sprite.castShadow = 1;
-            context->timer = 900;
-            context->pauseTimer = 0;
+            context->timers[0] = 900;
+            context->timers[1] = 0;
             ++item->subStep;
             ItemHitRegistry_AddEntry(item);
         case 1:
@@ -236,27 +217,27 @@ void GabyouItem_TickActive(ItemObject *item, GabyouActiveContext *context)
         collision = ItemCollision_Check(item);
         switch (collision) {
         case 1: {
-            RaceVoice_OnItemHitKart((KartDriver *)context->ownerKart, (KartDriver *)(ItemTracker_GetTargetKart(item)),
+            RaceVoice_OnItemHitKart((KartDriver *)context->driver, (KartDriver *)(ItemTracker_GetTargetKart(item)),
                 (short)ItemAlias_HitRemapLookup(item->kind), 0);
         }
         case 2:
             if (collision == 2)
-                RaceVoice_OnItemBlocked((KartDriver *)context->ownerKart, (KartDriver *)(ItemTracker_GetTargetKart(item)));
+                RaceVoice_OnItemBlocked((KartDriver *)context->driver, (KartDriver *)(ItemTracker_GetTargetKart(item)));
         case 3:
             if (collision == 3)
-                RaceVoice_OnItemResult3((KartDriver *)context->ownerKart, (KartDriver *)(ItemTracker_GetTargetKart(item)));
+                RaceVoice_OnItemResult3((KartDriver *)context->driver, (KartDriver *)(ItemTracker_GetTargetKart(item)));
             if ((int)(unsigned char)item->subStep == 1 && collision == 3) {
-                context->approachCounter = 0;
+                context->counter = 0;
                 Item_ComputeYawRelativeApproach(&item->velocity,
                     ItemTracker_GetTargetKart(item), item->position, item->velocity);
                 item->rotation.y = Vec3_ToYaw(&item->velocity);
                 ItemTracker_SetTrackPhase(item, 0);
-                context->pauseTimer = 5;
+                context->timers[1] = 5;
                 break;
             } else {
                 if (collision == 1)
                     ItemHit_Dispatch(item, 0, 0, 0);
-                context->hitKart = ItemTracker_GetTargetKart(item);
+                context->target = ItemTracker_GetTargetKart(item);
                 ItemTracker_ReleaseLock(item);
                 item->hitState = 0;
                 item->state = 2;
@@ -265,8 +246,8 @@ void GabyouItem_TickActive(ItemObject *item, GabyouActiveContext *context)
                 return;
             }
         case 4:
-            RaceVoice_OnItemResult4((KartDriver *)context->ownerKart, (KartDriver *)(ItemTracker_GetTargetKart(item)));
-            context->hitKart = ItemTracker_GetTargetKart(item);
+            RaceVoice_OnItemResult4((KartDriver *)context->driver, (KartDriver *)(ItemTracker_GetTargetKart(item)));
+            context->target = ItemTracker_GetTargetKart(item);
             ItemTracker_ReleaseLock(item);
             item->hitState = 0;
             item->state = 2;
@@ -277,7 +258,7 @@ void GabyouItem_TickActive(ItemObject *item, GabyouActiveContext *context)
             ItemTracker_SetTrackPhase(item, 1);
             break;
         }
-        if (context->pauseTimer == 0)
+        if (context->timers[1] == 0)
             ItemTracker_SetTrackPhase(item, 1);
         if ((int)item->hitState == 2) {
             ItemTracker_ReleaseLock(item);
@@ -314,7 +295,7 @@ void GabyouItem_TickActive(ItemObject *item, GabyouActiveContext *context)
             item->mode = 9;
             return;
         }
-        if (ItemHitRegistry_RemoveEntry(item, context->timer, 0)) {
+        if (ItemHitRegistry_RemoveEntry(item, context->timers[0], 0)) {
             ItemTracker_ReleaseLock(item);
             item->hitState = 0;
             ItemObject_DecrementCategoryBudget(item);
@@ -331,7 +312,7 @@ extern "C" {
 void SpriteSlot_InitNonLoop(void *, int);
 void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *, int);
 void SpriteSlot_SetJointVisibilityByName(void *, const char *, int, int);
-void ShellPile_Spawn(ItemObject *, GabyouUpdateContext *);
+void ShellPile_Spawn(ItemObject *, ItemWorkCommon *);
 void GetSpawnPosition(Vec *, float, float, float);
 int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
 float BuildOrientationFromYaw(float);
@@ -346,17 +327,17 @@ void DbgScene_CopyMatrix3x4Transpose(float *, const float *);
 
 void GabyouItem_Update(ItemObject *item)
 {
-    GabyouUpdateContext *context = (GabyouUpdateContext *)item->work;
+    ItemWorkCommon *context = (ItemWorkCommon *)item->work;
     float matrix[16];
     switch (item->state) {
     case 0:
-        context->flag90 = 1;
+        context->active = 1;
         if (item->kind == 0x43)
             SpriteSlot_InitNonLoop(&item->sprite, 0x47);
         else
             SpriteSlot_InitNonLoop(&item->sprite, 0x48);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
-        context->matrixEnabled = 1;
+        context->u00.matrixEnabled = 1;
         if (item->kind == 0x43) {
             SpriteSlot_SetJointVisibilityByName(&item->sprite, "item2_l_block_joint", 0x10, 0);
             SpriteSlot_SetJointVisibilityByName(&item->sprite, "item2_hahen_joint", 0x10, 1);
@@ -370,7 +351,7 @@ void GabyouItem_Update(ItemObject *item)
         item->step = 0;
         /* fall through */
     case 1:
-        GabyouItem_TickActive((ItemObject *)item, (GabyouActiveContext *)context);
+        GabyouItem_TickActive((ItemObject *)item, (ItemWorkCommon *)context);
         break;
     case 2:
         switch ((signed char)item->mode) {
@@ -401,7 +382,7 @@ void GabyouItem_Update(ItemObject *item)
         return;
     }
     Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);
-    if (context->matrixEnabled != 0) {
+    if (context->u00.matrixEnabled != 0) {
         Matrix4_Identity(matrix);
         Mtx44_Scale_Uniform(item->scale, matrix, matrix);
         Matrix4_PreMultiplyRotZ(item->rotation.z, matrix, matrix);
@@ -411,10 +392,10 @@ void GabyouItem_Update(ItemObject *item)
         Mtx44_Translate(matrix, matrix, &matrixPosition);
         DbgScene_CopyMatrix3x4Transpose(item->sprite.matrix, matrix);
     }
-    if (context->timer04 != 0) --context->timer04;
-    if (context->timer08 != 0) --context->timer08;
-    if (context->timer0C != 0) --context->timer0C;
-    if (context->timer10 != 0) --context->timer10;
+    if (context->timers[0] != 0) --context->timers[0];
+    if (context->timers[1] != 0) --context->timers[1];
+    if (context->timers[2] != 0) --context->timers[2];
+    if (context->timers[3] != 0) --context->timers[3];
 }
 }
 
