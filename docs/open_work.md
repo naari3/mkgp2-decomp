@@ -65,7 +65,12 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
 - **Units parked with an unsolved order puzzle**: clCSSceneAttract
   (text order), KartMovement (extab order, three near misses in
   `docs/thread_tips.md`, "KartMovement without the size knob"),
-  car.cpp (text, data and extab order),
+  car.cpp (text, data and extab order; since 12-23 the unit is car.cpp
+  again, C++ except CarObject_FrameUpdate and the tail, 62 of its 84
+  functions members. Next there: its STL helpers are MSL templates, so the
+  unit could become an MslObject with the real `std::list` (StlList_*,
+  clCollPlayer's list) and `std::vector<bool>` (Bitset_*, the
+  "vector::construction length error" string); see docs/notes/msl_cpp.md),
   clMnPopup (data order), DbgMenu, Sci2Card, CardCreate_Page and RivalRun
   (pool order fixed by their literals).
 
