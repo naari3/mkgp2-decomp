@@ -1,3 +1,4 @@
+#include "game/ItemDisplay.h"
 #include "game/types/clButtonLamp.h"
 #include "game/types/clRsContinueTask.h"
 extern "C" {
@@ -61,7 +62,7 @@ void clRsContinueTask::Update() {
         this->prompt.p->FadeOut();
         ChoicePanel_Close(this->detail);
         this->state = 8;
-        ItemDisplay_Hide(ItemDisplay_GetOrCreate());
+        ItemDisplay_GetOrCreate()->Hide();
         break;
     case 8:
         if (this->list.p->entries.count <= 0) {

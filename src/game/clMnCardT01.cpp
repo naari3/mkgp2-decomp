@@ -1,5 +1,6 @@
 /* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
 #define TEXTMANAGER_EXTERN_CTOR
+#include "game/ItemDisplay.h"
 #include "game/ChoicePanelClass.h"
 #include "game/types/clMnCardT01.h"
 #include "game/types/clButtonLamp.h"
@@ -45,7 +46,7 @@ int CreditMgr_GetCreditCount(int);
 void CoinCounter_Show(void *);
 void clTimerDisp_SetTime(clTimerDisp *, float);
 void UiSE_CountdownTick(int); void UiSE_SelectChange(); void UiSE_Decide2();
-void *ItemDisplay_GetOrCreate(); void ItemDisplay_Hide(void *);
+
 void card_save_trigger(int);
 unsigned char PlayerData_HasExtraItem(void *);
 void clFlowKart_SetupTextLayout(void *, int);
@@ -172,7 +173,7 @@ void clMnCardT01::Select() {
     self->creditOnly = creditOnly;
     return;
 purchase:
-    ItemDisplay_Hide(ItemDisplay_GetOrCreate());
+    ItemDisplay_GetOrCreate()->Hide();
     clTimerDisp_SetTime(ItemMsg_Get(), lbl_806DA800);
     self->prompt.p->FadeOut(); ChoicePanel_Close(self->detail); UiSE_Decide2();
     self->state = 6; self->subState = 1;

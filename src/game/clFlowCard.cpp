@@ -1,3 +1,4 @@
+#include "game/ItemDisplay.h"
 #include "game/clFlow.h"
 #include "game/GameIds.h"
 /* The yes/no panel as the class it is, with its inline functions
@@ -118,11 +119,11 @@ void CoinCounter_Update(CoinCounter *v);
 void CoinCounter_Draw(CoinCounter *v);
 void CoinCounter_Show(CoinCounter *v);
 #include "game/TimerDisp.h"
-void *ItemDisplay_GetOrCreate(void);
-void ItemDisplay_Hide(void *d);
-void ItemDisplay_Draw(void *d);
-void ItemDisplay_Update(void *d);
-void ItemDisplay_Start(void *d, int id);
+
+
+
+
+
 
 void PlayerData_Reset(void *p, int a);
 unsigned char PlayerData_HasItem(void *pd, int id, int a);

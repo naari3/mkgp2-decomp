@@ -1,5 +1,6 @@
 #ifndef GAME_FLOWCARD_CARD_ENTRY_HPP
 #define GAME_FLOWCARD_CARD_ENTRY_HPP
+#include "game/ItemDisplay.h"
 
 /* CardEntry: the first step of the card flow. Members are inline: the target has
  * them in a .text group of their own behind clFlowCard's (a header's section
@@ -62,7 +63,7 @@ inline CardEntry::CardEntry(unsigned char items)
         FlowGuide_Open(0x1AD6);
         FlowTimer_Set(timeLeft);
     } else {
-        ItemDisplay_Start(ItemDisplay_GetOrCreate(), 0x1AD6);
+        ItemDisplay_GetOrCreate()->Start(0x1AD6);
         clTimerDisp_SetTime(GetFader(), timeLeft);
     }
     SetInput(1);
@@ -175,7 +176,7 @@ extern "C" inline void CardEntry_Finish(CardEntry *self) {
     if (self->withItems == 0) {
         FlowGuide_Close();
     } else {
-        ItemDisplay_Hide(ItemDisplay_GetOrCreate());
+        ItemDisplay_GetOrCreate()->Hide();
     }
     for (std::vector<FadeObj *>::iterator it = self->nodes.begin(); it != self->nodes.end(); it++) {
         FadeObj *n = *it;
@@ -258,7 +259,7 @@ extern "C" inline void CardEntry_Update(CardEntry *self) {
         FlowTimer_Set(self->timeLeft);
     } else {
         clTimerDisp_SetTime(GetFader(), self->timeLeft);
-        ItemDisplay_Update(ItemDisplay_GetOrCreate());
+        ItemDisplay_GetOrCreate()->Update();
     }
     for (std::vector<FadeObj *>::iterator it = self->nodes.begin(); it != self->nodes.end(); it++) {
         (*it)->Tick();
@@ -270,7 +271,7 @@ inline CardEntry::~CardEntry() {
         FlowGuide_Close();
         FlowTimer_Set(lbl_806D9AB0);
     } else {
-        ItemDisplay_Hide(ItemDisplay_GetOrCreate());
+        ItemDisplay_GetOrCreate()->Hide();
         clTimerDisp_SetTime(GetFader(), lbl_806D9AB0);
     }
     SetInput(0);
@@ -295,7 +296,7 @@ extern "C" inline void CardEntry_Draw(CardEntry *self) {
         }
         if (self->withItems == 1) {
             clTimerDisp_Draw(GetFader());
-            ItemDisplay_Draw(ItemDisplay_GetOrCreate());
+            ItemDisplay_GetOrCreate()->Draw();
         }
     }
 }

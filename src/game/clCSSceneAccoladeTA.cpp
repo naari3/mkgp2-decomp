@@ -23,6 +23,7 @@
  * are dropped by the linker. FadeTrack's inline constructor (0x8021ED0C)
  * is emitted after them as in the target.
  */
+#include "game/ItemDisplay.h"
 #include <vector>
 /* The panel as the class it is: std::vector lists, owning sprite slots and
  * the inline functions of game/ChoicePanelInline.h. */
@@ -394,7 +395,7 @@ void clCSSceneAccoladeTA::Update() {
         break;
     case 7:
         entry = new NameEntry(isJapanese() == 0);
-        ItemDisplay_Start(ItemDisplay_GetOrCreate(), 0x1AD8);
+        ItemDisplay_GetOrCreate()->Start(0x1AD8);
         state = 8;
         break;
     case 8:
@@ -411,7 +412,7 @@ void clCSSceneAccoladeTA::Update() {
             name.c[4] = buf[4];
             delete entry;
             entry = 0;
-            ItemDisplay_Hide(ItemDisplay_GetOrCreate());
+            ItemDisplay_GetOrCreate()->Hide();
             RecName *rec = TaRecord_GetEntry_Current(rank);
             rec->c[0] = name.c[0];
             rec->c[1] = name.c[1];

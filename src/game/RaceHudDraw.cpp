@@ -1,4 +1,5 @@
 /* Deferred generation: definitions are in reverse target-address order. */
+#include "game/ItemDisplay.h"
 #include "game/singleton.h"
 #include "game/types/clResultType01.h"
 #include "game/RaceHudMethodsPrivate.h"
@@ -24,7 +25,7 @@ void clResultInterface::Update() {
     if(GetInput()) { InputState *in=g_pInputState; CGameCoin_ProcessInput(SINGLETON_INSTANCE(in)); }
     if(!this->done) {
         g_flashFx->Update();
-        ItemDisplay_Update(ItemDisplay_GetOrCreate());
+        ItemDisplay_GetOrCreate()->Update();
         if(!this->child) {
             if(this->state == RESULT_NONE) this->done=1;
             else this->Enter(this->state);
@@ -45,7 +46,7 @@ void clResultInterface::Draw() {
     if (!this->done) {
         g_flashFx->Draw();
         if (this->child && !this->child->done) this->child->Draw();
-        ItemDisplay_Draw(ItemDisplay_GetOrCreate());
+        ItemDisplay_GetOrCreate()->Draw();
         clTimerDisp *msg=g_flowCardFader ? g_flowCardFader : (g_flowCardFader=new clTimerDisp);
         clTimerDisp_Draw(msg);
         DrawScenes();

@@ -304,6 +304,11 @@ FlowPanel_Close	Close__9FlowPanelFv
 FlowPanel_SetLayer	SetLayer__9FlowPanelFi
 FlowPanel_SetPos	SetPos__9FlowPanelFff
 FlowPanel_SetText	SetText__9FlowPanelFPCci
+ItemDisplay_Stop	Stop__11ItemDisplayFv
+ItemDisplay_Hide	Hide__11ItemDisplayFv
+ItemDisplay_Start	Start__11ItemDisplayFi
+ItemDisplay_Draw	Draw__11ItemDisplayFv
+ItemDisplay_Update	Update__11ItemDisplayFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)

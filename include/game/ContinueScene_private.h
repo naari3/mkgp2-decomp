@@ -1,5 +1,6 @@
 #ifndef CONTINUE_SCENE_PRIVATE_H
 #define CONTINUE_SCENE_PRIVATE_H
+#include "game/ItemDisplay.h"
 
 #include "game/ChoicePanel.h"
 /*
@@ -67,8 +68,8 @@ void SpritePairOwner_dtor(SpritePairOwner *p, int flag);
 void SpritePairOwner_Reset(SpritePairOwner *p);
 void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
 void TweenI_Set(clIntCounter *f, int a, int b, int c);
-ItemDisplay *ItemDisplay_GetOrCreate(void);
-void ItemDisplay_Hide(ItemDisplay *d);
+
+
 void UiSE_CountdownTick(int t);
 void TitleStats_ResetRaceStagingState(RankLog *log);
 void RankLog_OnRoundComplete(RankLog *log);

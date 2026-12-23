@@ -1,3 +1,4 @@
+#include "game/ItemDisplay.h"
 #include "game/Rumble.h"
 #include "game/FlowScene.h"
 #include "game/types/clSceneInterface.h"
@@ -160,9 +161,9 @@ void clMnHandleTask_Close(void *);
 void clMnPedalSprTask_Close(void *);
 void clMnTaskManager_Kill(FlowSceneList *, int);
 void PlayStats_AccumulatePlayTime(int);
-void *ItemDisplay_GetOrCreate();
-void ItemDisplay_Start(void *, int);
-void ItemDisplay_Hide(void *);
+
+
+
 void NameEntry_Draw(SetupName *);
 void NameEntry_Update(SetupName *);
 
@@ -241,7 +242,7 @@ void clRsCard::Update() {
             if (task) clMnPedalSprTask_Close(__dynamic_cast(task, 0, &__RTTI__16clMnPedalSprTask, &__RTTI__17clMnTaskInterface, 0));
             clMnTaskManager_Kill(this->list.p, 4);
             this->state = 14;
-            ItemDisplay_Hide(ItemDisplay_GetOrCreate());
+            ItemDisplay_GetOrCreate()->Hide();
             break;
         }
         case 14:
@@ -326,7 +327,7 @@ void clRsCard::Name() {
         MnTaskManager_Add(list, (clMnTaskInterface *)new clRsCardT1, 0);
         this->state = 6;
         card_force_backup_now();
-        ItemDisplay_Hide(ItemDisplay_GetOrCreate());
+        ItemDisplay_GetOrCreate()->Hide();
         CardSession_AbortForService();
     }
 }
@@ -348,7 +349,7 @@ void clRsCard::Select() {
         PlayStats_AccumulatePlayTime(1);
         if (this->selection == 0) {
             this->state = 4;
-            ItemDisplay_Start(ItemDisplay_GetOrCreate(), 0x1AD8);
+            ItemDisplay_GetOrCreate()->Start(0x1AD8);
         } else this->state = 13;
     }
 }
@@ -376,7 +377,7 @@ void clRsCard::Initial() {
             g_cardMenuStep = 5;
             FlowSceneList *list = this->list.p;
             MnTaskManager_Add(list, clMnCardT01_Create(1), 40);
-            ItemDisplay_Start(ItemDisplay_GetOrCreate(), 0x1AD5);
+            ItemDisplay_GetOrCreate()->Start(0x1AD5);
             this->state = 3;
         }
     } else if ((int)g_playerData.cardState != 2) this->state = 12;

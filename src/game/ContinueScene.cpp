@@ -11,6 +11,7 @@
  * as well and are still ContinueSceneTick.cpp and ContinueSceneDraw.cpp: see
  * docs/thread_tips.md, "RsContinue00.cpp".
  */
+#include "game/ItemDisplay.h"
 #include "game/ChoicePanelClass.h"
 #include "game/GameIds.h"
 #include "game/types/clButtonLamp.h"
@@ -237,7 +238,7 @@ confirmed:
             TitleStats_ResetRaceStagingState(log);
         }
     }
-    ItemDisplay_Hide(ItemDisplay_GetOrCreate());
+    ItemDisplay_GetOrCreate()->Hide();
 }
 
 void clRsContinueTask::Cancel() {
@@ -257,5 +258,5 @@ void clRsContinueTask::Confirm() {
         cursor = 1;
         state = 7;
     }
-    ItemDisplay_Hide(ItemDisplay_GetOrCreate());
+    ItemDisplay_GetOrCreate()->Hide();
 }

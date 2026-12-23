@@ -1,3 +1,4 @@
+#include "game/ItemDisplay.h"
 #include "game/FlowScene.h"
 #include "game/GameIds.h"
 #include "game/singleton.h"
@@ -23,10 +24,10 @@ struct RankLog;
 extern "C" {
 extern RankLog *g_rankLog;
 extern unsigned char g_continueChosen;
-ItemDisplay *ItemDisplay_GetOrCreate();
-void ItemDisplay_Hide(ItemDisplay *);
+
+
 void HSD_StateInvalidate(unsigned int);
-void ItemDisplay_Start(ItemDisplay *, int);
+
 void CardSession_AbortForService();
 void CardSession_Start(int);
 void PcbRole_PromoteToClientConfirmed(REG_ARGS1(int arg));
@@ -49,12 +50,12 @@ void clRsContinue00::Update() {
         if (task) {
             result = dynamic_cast<clMnCardT0Interface *>(task)->cursor;
         } else {
-            ItemDisplay_Hide(ItemDisplay_GetOrCreate());
+            ItemDisplay_GetOrCreate()->Hide();
             missing = 1;
         }
         if (list.p->entries.count <= 0) {
             done = 1;
-            ItemDisplay_Hide(ItemDisplay_GetOrCreate());
+            ItemDisplay_GetOrCreate()->Hide();
             RankLog *log = RoleRankLog();
             if (log) {
                 if (g_continueChosen == 1) {
@@ -72,12 +73,12 @@ void clRsContinue00::Destroy() { delete this; }
 extern "C" clRsContinue00 *clRsContinue00_Create() { return new clRsContinue00; }
 clRsContinue00::~clRsContinue00() {
     MnTaskManager_KillAll(list.p);
-    ItemDisplay_Hide(ItemDisplay_GetOrCreate());
+    ItemDisplay_GetOrCreate()->Hide();
 }
 
 clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing(0)
 {
-    ItemDisplay_Start(ItemDisplay_GetOrCreate(), 0x1ADC);
+    ItemDisplay_GetOrCreate()->Start(0x1ADC);
     InputState *in = GetInput();
     in->enabled = 1;
     in->held = 0;

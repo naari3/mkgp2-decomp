@@ -1,5 +1,6 @@
 #ifndef GAME_HUDFLOWPRIVATE_H
 #define GAME_HUDFLOWPRIVATE_H
+#include "game/ItemDisplay.h"
 
 #include "game/clsound/ClSound.h"
 struct HudDeleteView { virtual ~HudDeleteView(); };
@@ -19,7 +20,7 @@ extern "C" {
 extern int g_cupId, g_roundIndex;
 extern unsigned char g_raceEnded, g_continueChosen;
 #include "game/types/FlashFx.h"
-void *ItemDisplay_GetOrCreate(); void ItemDisplay_Stop(void *);
+
 clSceneInterface *clCSSceneAccolade_Create(); clSceneInterface *clCSSceneGetTitle_Create(); clSceneInterface *clCSSceneCoinMilage_Create(); clSceneInterface *clCSSceneGetRace_Create(); clSceneInterface *clRsContinueGP_Create(); clSceneInterface *clCSSceneEnding_Create(int);
 void SetTableVariant(int); unsigned char has_title_changed();
 void MemoryManager_TimedFree(void *);

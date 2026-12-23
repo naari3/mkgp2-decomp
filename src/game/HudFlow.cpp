@@ -1,4 +1,5 @@
 #define STRIPPED_HEADER_FUNCTION HudFlow_StrippedHeaderFunction
+#include "game/ItemDisplay.h"
 #include "game/types/StrippedHeaderFunction.h"
 #include "game/GameIds.h"
 #include "game/types/clResultType00.h"
@@ -60,7 +61,7 @@ void clResultType00::Leave(unsigned int state) {
             g_flashFx->Hide(); break;
         case RESULT_GET_RACE: self->state=RESULT_CONTINUE; g_flashFx->Show(); break;
         case RESULT_CONTINUE:
-            g_flashFx->FadeOut(); ItemDisplay_Stop(ItemDisplay_GetOrCreate());
+            g_flashFx->FadeOut(); ItemDisplay_GetOrCreate()->Stop();
             if (!g_continueChosen) self->state=RESULT_GAME_OVER; else self->state=RESULT_NONE; break;
         case RESULT_ENDING:
             ClSound_PlayBgmStream(BGM_SYS_SLT,0); clStream_setVolume(BGM_SYS_SLT,ClSound_GetBgmVolume()); self->state=RESULT_CONTINUE; break;

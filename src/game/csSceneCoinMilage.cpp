@@ -106,10 +106,10 @@ void TexMgr_SetPos(void *t, float x, float y);
 void TexMgr_SetTexture(void *t, const char *s, ...);
 void TexMgr_Apply(void *t);
 #include "game/GetTextureByIdAndLang.h"
-ItemDisplay *ItemDisplay_GetOrCreate(void);
-void ItemDisplay_Start(ItemDisplay *d, int id);
-void ItemDisplay_Stop(ItemDisplay *d);
-void ItemDisplay_Destroy(void);
+
+
+
+
 void CardSession_Start(int a);
 void CardSession_AbortForService(void);
 int CardReward_PickForCategory(int chara);
@@ -1439,7 +1439,7 @@ void clCSSceneCoinMilage::Update() {
     switch (state) {
     case 0:
         if (timer == 30) {
-            ItemDisplay_Start(ItemDisplay_GetOrCreate(), 0x1ADB);
+            ItemDisplay_GetOrCreate()->Start(0x1ADB);
         }
         if (ItemDisplay_GetOrCreate()->state == 2) {
             timer = 0;
@@ -1478,7 +1478,7 @@ void clCSSceneCoinMilage::Update() {
             wait = 0;
             state = 8;
             done = 1;
-            ItemDisplay_Stop(ItemDisplay_GetOrCreate());
+            ItemDisplay_GetOrCreate()->Stop();
             g_flashFx->Hide();
         }
         break;

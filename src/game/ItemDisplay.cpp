@@ -1,7 +1,7 @@
 /*
  * 0x8020AA98..0x8020AF08: the ItemDisplay singleton, the roulette sprite of
  * the item window (stop, hide, start, draw, per-frame update, destroy,
- * get-or-create). Joined from ItemDisplay_Stop.c, ItemDisplay.cpp,
+ * get-or-create). Joined from ItemDisplay::Stop.c, ItemDisplay.cpp,
  * ItemDisplay_m1.cpp, ItemDisplay_Destroy.c and ItemDisplay_GetOrCreate.c.
  */
 
@@ -20,79 +20,79 @@ static inline void Sprite_SetPos(Sprite *sprite, float x, float y) {
     sprite->y = y;
 }
 
-extern "C" void ItemDisplay_Stop(ItemDisplay *self) {
-    self->state = 0;
-    self->pendingItemId = -1;
-    if (self->sprite != 0) {
-        SpriteAnim_Release(self->sprite);
+void ItemDisplay::Stop() {
+    state = 0;
+    pendingItemId = -1;
+    if (sprite != 0) {
+        SpriteAnim_Release(sprite);
     }
 }
 
-extern "C" void ItemDisplay_Hide(ItemDisplay *self) {
-    if (self->state == 3 || self->state == 0) {
+void ItemDisplay::Hide() {
+    if (state == 3 || state == 0) {
         return;
     }
-    self->state = 3;
-    Sprite_SetupAnim(self->sprite, 0xC7, 1, 0);
-    Sprite_SetAnimParam(self->sprite, 0x1AD4, self->currentItemId);
+    state = 3;
+    Sprite_SetupAnim(sprite, 0xC7, 1, 0);
+    Sprite_SetAnimParam(sprite, 0x1AD4, currentItemId);
 }
 
-extern "C" void ItemDisplay_Start(ItemDisplay *self, int item) {
-    if (self->state != 0) {
-        self->pendingItemId = item;
+void ItemDisplay::Start(int item) {
+    if (state != 0) {
+        pendingItemId = item;
         return;
     }
-    self->state = 1;
-    if (self->sprite == 0) {
-        self->sprite = new Sprite(0xC8, 0, 0);
-        Sprite_SetAnimParam(self->sprite, 0x1AD4, item);
-        SpriteAnim_Preload(self->sprite);
+    state = 1;
+    if (sprite == 0) {
+        sprite = new Sprite(0xC8, 0, 0);
+        Sprite_SetAnimParam(sprite, 0x1AD4, item);
+        SpriteAnim_Preload(sprite);
     } else {
-        Sprite_SetupAnim(self->sprite, 0xC8, 1, 0);
-        Sprite_SetAnimParam(self->sprite, 0x1AD4, item);
+        Sprite_SetupAnim(sprite, 0xC8, 1, 0);
+        Sprite_SetAnimParam(sprite, 0x1AD4, item);
     }
-    self->currentItemId = item;
-    self->pendingItemId = -1;
-    Sprite_SetPos(self->sprite, (-26.0f), 45.0f);
-    self->sprite->layer = self->styleId;
+    currentItemId = item;
+    pendingItemId = -1;
+    Sprite_SetPos(sprite, (-26.0f), 45.0f);
+    sprite->layer = styleId;
 }
 
-extern "C" void ItemDisplay_Draw(ItemDisplay *self) {
-    if (self->sprite != 0) {
-        SpriteAnim_Draw(self->sprite);
+void ItemDisplay::Draw() {
+    if (sprite != 0) {
+        SpriteAnim_Draw(sprite);
     }
 }
 
-extern "C" void ItemDisplay_Update(ItemDisplay *self) {
-    switch (self->state) {
+void ItemDisplay::Update() {
+    switch (state) {
     case 0:
         break;
     case 1:
-        if (!SpriteAnim_IsPlaying(self->sprite)) {
-            Sprite_SetupAnim(self->sprite, 0x1DD, 1, 0);
-            Sprite_SetAnimParam(self->sprite, 0x1AD4, self->currentItemId);
-            self->state = 2;
+        if (!SpriteAnim_IsPlaying(sprite)) {
+            Sprite_SetupAnim(sprite, 0x1DD, 1, 0);
+            Sprite_SetAnimParam(sprite, 0x1AD4, currentItemId);
+            state = 2;
         }
         break;
     case 2:
-        if (self->pendingItemId >= 0) {
-            ItemDisplay_Hide(self);
+        if (pendingItemId >= 0) {
+            Hide();
         }
         break;
     case 3:
-        if (!SpriteAnim_IsPlaying(self->sprite)) {
-            self->state = 0;
-            int item = self->pendingItemId;
+        if (!SpriteAnim_IsPlaying(sprite)) {
+            state = 0;
+            int item = pendingItemId;
             if (item >= 0) {
-                ItemDisplay_Start(self, item);
+                Start(item);
             } else {
-                SpriteAnim_Release(self->sprite);
+                SpriteAnim_Release(sprite);
             }
         }
         break;
     }
-    if (self->sprite != 0) {
-        Sprite_AdvanceAnim(self->sprite, 0.0165f);
+    if (sprite != 0) {
+        Sprite_AdvanceAnim(sprite, 0.0165f);
     }
 }
 

@@ -1,3 +1,4 @@
+#include "game/ItemDisplay.h"
 #include "game/types/clRsCardT1.h"
 #include "game/types/PlayerData.h"
 #include "game/types/clRsContinue.h"
@@ -8,8 +9,8 @@ extern unsigned char g_continueChosen, g_continueAsBattleGuest, g_continueAfterG
 extern PlayerData g_playerData;
 void card_force_backup_now();
 void CardSession_AbortForService();
-void *ItemDisplay_GetOrCreate();
-void ItemDisplay_Hide(void *);
+
+
 #include "game/BootDispatcher.h"
 clSceneInterface *clCSSceneNextRaceBT_Create();
 clSceneInterface *clRsContinue00_Create();
@@ -51,7 +52,7 @@ inline clRsContinueGP::clRsContinueGP() {
 /* Deferred generation: reverse target order. */
 clRsContinue::~clRsContinue() {
     MnTaskManager_KillAll(list.p);
-    ItemDisplay_Hide(ItemDisplay_GetOrCreate());
+    ItemDisplay_GetOrCreate()->Hide();
     ReleaseResource(0x72F);
     ReleaseResource(0x734);
     ReleaseResource(0x730);
