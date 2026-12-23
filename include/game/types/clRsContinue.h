@@ -3,6 +3,14 @@
 #include "game/FlowScene.h"
 #include "game/types/clSceneInterface.h"
 struct clRsContinue : clSceneInterface {
+    /* route: the scene Start creates for it, as each Start case shows. */
+    enum Route {
+        ROUTE_NEXT_RACE = 4,     /* clCSSceneNextRaceGP / BT */
+        ROUTE_CONTINUE = 5,      /* clRsContinue00, the continue prompt */
+        ROUTE_CHANGE_SINGLE = 6, /* clCSSceneChangeSingle (battle) */
+        ROUTE_CARD = 7,          /* clRsCard */
+        ROUTE_FADE_OUT = 10      /* no scene: fade out, then done */
+    };
     clSceneInterface *child;
     int route;
     VHolder<FlowSceneList> list;
