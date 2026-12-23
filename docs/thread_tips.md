@@ -6225,3 +6225,37 @@ copies with guessed names. Method that kept every step byte-identical:
   stack `OnHitEvent` it passes is an ItemObject-shaped event (kind at 0x08,
   position at 0xA0). Still a view: `KartItemObj`, the destructor written in
   C with its own owner wrappers (for the extab).
+
+## Partial views: what is left and why (lane 2, 12-23 04:10Z)
+
+A "partial view" here is a struct in src/game with a `pad`/`unk` array
+member. 164 on 12-23 03:45Z, 131 after this round. Classes:
+
+- Real type already in a header: 37 -> 8. Left: the four kartmove views
+  (KartJumpView, KartFrame, Car, KartPhys = KartMovement; wait for lane 1's
+  declaration pass on those two files), PodiumPose's SceneModel (= LObjList)
+  and clCSSceneAttract's CourseCamAnim (= clACamera; that file only takes
+  mechanical renames), car.cpp's KartItemObj (the C body of ~clCarObject;
+  needs a real destructor), KartItem.c's KartDriverJoints (KartDriver from
+  0xE8 read as 18 joint pointers; KartDriver.h needs a union there).
+- Real type known, no header yet: 43 -> 39. Most are one file's own struct
+  (PowWork, LampTester, ObjGroup, PCB comm blocks) or the clAction* family
+  in EffectSteering.c; ThinkBoxCreate.cpp has several views of one AI class
+  (AIFrameOwner, KartAI, GPOwner, AIItemOwner, AIItemState).
+- Stride cursors: 5 (car.cpp ItemLane*, ItemCat*, StlListValRef).
+- Unknown: 48. Not views (complete structs with alignment padding): 31.
+
+Findings that may help later:
+- A Scene3D is clCamera. Scene3D.c's C half now names `struct clCamera`;
+  0x24 is the recorded point count, 0x28 (archive) is what the C helpers
+  test, 0x34 holds 1024 recorded points before the projection block at
+  0x3034. A 0x3090-byte camera with restart/speed/frame at 0x3084 is a
+  clACamera (ChallengeGoalCamera, the attract course camera).
+- HSD_CObj (game/types/HSD_CObj.h) and HSD_ClassInfo
+  (game/types/HSD_ClassInfo.h, the class.h layout; release 0x30, destroy
+  0x34) are shared now; HSD_DObj has pobj at 0x0C (DObj.h is gone).
+- ItemObject work slots: a held item's kart is common.driver (0x98 of the
+  work), the carrot's kart is common.target (0x9C); "launch" (0xA0) is also
+  the flag that frees the await-then-free placeholder and the homing match.
+- RivalRun: RRRivalAI is the C view of RIRival; both share RIRivalInfo
+  (0x04 is the drift boost; > 0 marks a fast rival).
