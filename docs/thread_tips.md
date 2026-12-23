@@ -6341,12 +6341,23 @@ Other holders checked the same day (each was a struct with `T *p` and
   (0x80053D80), which is defined just before it and calls it after
   `owners->damp.get()`. The other four TryArm functions use `get()` too and
   stay in place. Left as it is.
-- clFlowCard's Own and OwnX (flowcard/own.hpp): as std::auto_ptr the unit
-  compiles and the four destructors stay together, but `-sym on` puts them
-  in front of ~KeyBoard and ~KeyboardGroups (0x801C1CE0) where the target
-  has them behind (0x801C1D40..). `<memory>` is included at line 17 and
-  own.hpp at line 51, both before KeyBoard.h (line 672), so the order of
-  the header sections is not the order of inclusion. Left as it is.
+- clFlowCard's Own and OwnX (flowcard/own.hpp): as std::auto_ptr all 68
+  functions match, but the four destructors land in front of ~KeyBoard and
+  ~KeyboardGroups where the target has them behind (0x801C1D40..). Reason:
+  under `-sym on` the per-file .text sections of a unit are ordered by the
+  first function each file emits, not by inclusion. `OwnedSprite` is
+  already std::auto_ptr<Sprite>, its destructor is the first thing emitted
+  from `<memory>` (ahead of ~KeyBoard, which needs it), so everything else
+  from `<memory>` follows it there. With OwnedSprite as a class of another
+  file the four auto_ptr destructors do land behind the keyboard and the
+  whole image matches (tried, cmp 0). So the target only says that the
+  sprite holder and the four panel holders come from two different files;
+  which of the two is `<memory>` cannot be read from it. Kept as it is
+  (sprite holder = auto_ptr, panels = Own in own.hpp), which also keeps
+  the host build's unique_ptr branch working.
+  The same rule explains NamCamFlow's holders and C7Owner above: moving a
+  destructor into `<memory>` moves it to where `<memory>`'s first function
+  was emitted.
 - Not tried yet: OwnPtr, PrintOwn (no
   constructor, so not auto_ptr as written), and the ones without `throw()`
   (ImageOwner, TransitionOwner, DetailHolder).
