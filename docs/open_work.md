@@ -136,7 +136,7 @@ By kind, as the restoration page sorts them (approximate):
 | Function or data order | 16 | The reordered and extab-ordered units above. |
 | Uncalled function that only places strings | 10 | We recommend keeping them (the strings show dropped code); naari3 has not decided. A natural form that matches may replace one. |
 
-Files with the most marks: car.cpp 17 (parked), clEnemyRunInterface 6,
+Files with the most marks: car.cpp 12, clEnemyRunInterface 6,
 clEnemyThink 5, KartMovement 5 (parked), NamCamFlow 4, clFlowCourse 4, acsocket.c 4.
 
 Marks are allowed when no natural form matches, but each must say
