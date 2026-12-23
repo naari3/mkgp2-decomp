@@ -383,8 +383,8 @@ static inline unsigned char RankReached(PlayerData *p, int cc, int cup) {
 static inline unsigned char AllCupsComplete(PlayerData *self, int cc) {
     unsigned char all = 1;
     int cup;
-    for (cup = 1; cup <= 8; cup++) {
-        if (cup != 6 && RankReached(self, cc, cup) == 0) { all = 0; break; }
+    for (cup = CUP_MR; cup <= CUP_DN; cup++) {
+        if (cup != CUP_RB && RankReached(self, cc, cup) == 0) { all = 0; break; }
     }
     return all;
 }
@@ -404,8 +404,8 @@ static inline unsigned char RankReachedSigned(PlayerData *p, int cc, int cup) {
 static inline unsigned char AllCupsCompleteSigned(PlayerData *self, int cc) {
     unsigned char all = 1;
     int cup;
-    for (cup = 1; cup <= 8; cup++) {
-        if (cup != 6 && RankReachedSigned(self, cc, cup) == 0) { all = 0; break; }
+    for (cup = CUP_MR; cup <= CUP_DN; cup++) {
+        if (cup != CUP_RB && RankReachedSigned(self, cc, cup) == 0) { all = 0; break; }
     }
     return all;
 }
