@@ -1,6 +1,7 @@
 /* clNormal3D is a class (constructed further down); declare it in C++ mode
  * before the item headers name it. */
 #include "game/types/clNormal3D.h"
+#include "game/HudManager.h"
 #include "game/types/VObj.h"
 #include "game/types/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
@@ -35,7 +36,6 @@ void Object_SetJObjRotationY(void *o, float r);
 #include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
 void HudManager_DrawMasked(void *hud, unsigned int mask);
-void HudManager_DrawAll(void *hud);
 void HSD_StateInvalidate(int mask);
 
 float g_biribiriGlowYOffset = -20.0f;
@@ -157,7 +157,7 @@ void clCGamePC::Draw()
         self->scene->Render();
     }
     HudManager_DrawMasked(self->hud, g_hudPartMask16);
-    HudManager_DrawAll(self->hud);
+    ((HudManager *)self->hud)->DrawAll();
     TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
     HSD_StateInvalidate(0x7f);
 }

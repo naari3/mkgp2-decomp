@@ -5,6 +5,7 @@
  */
 
 #include "game/SceneFog.h"
+#include "game/HudManager.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/clsound/ClSound.h"
@@ -87,7 +88,6 @@ extern void SuikaBallObj_Render(void *o);
 extern void __assert(const char *file, int line, const char *cond);
 #include "game/clDrawManager.h"
 extern void HudManager_DrawMasked(void *hud, unsigned int flags);
-extern void HudManager_DrawAll(void *hud);
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
 extern const Vec3 g_suikaBallFenceEdges[4][2];
@@ -869,7 +869,7 @@ void clCGameMR::Draw()
         self->scene->Render();
     }
     HudManager_DrawMasked(self->hud, g_hudPartMask16);
-    HudManager_DrawAll(self->hud);
+    ((HudManager *)self->hud)->DrawAll();
     TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
     HSD_StateInvalidate(0x7f);
 }

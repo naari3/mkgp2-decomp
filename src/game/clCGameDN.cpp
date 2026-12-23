@@ -1,4 +1,5 @@
 #include "game/SceneFog.h"
+#include "game/HudManager.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/Rumble.h"
@@ -888,7 +889,6 @@ void CObj_DebugVizPathFlush(clCamera *scene);
 void ItemSelectChildSprite_Draw(void *p);
 void DrawEffect_TickAndCull(void);
 void HudManager_DrawMasked(void *p, unsigned int color);
-void HudManager_DrawAll(void *p);
 void HSD_StateInvalidate(int state);
 }
 
@@ -958,7 +958,7 @@ void clCGameDN::Draw() {
             }
         }
         HudManager_DrawMasked(hud, g_hudPartMask16);
-        HudManager_DrawAll(hud);
+        ((HudManager *)hud)->DrawAll();
         TransitionEffect_RenderPass(GetTransition(), 1);
         HSD_StateInvalidate(0x7F);
     }

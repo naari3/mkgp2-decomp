@@ -21,6 +21,7 @@ void operator delete(void *p);
 #include "game/types/Vec3.h"
 #define RESCTRL_EXTERN_DTOR
 #include "game/types/ResCtrl.h"
+#include "game/HudManager.h"
 #include "game/types/Trail.h"
 #include "game/types/Shot.h"
 #include "game/types/ShotSet.h"
@@ -91,7 +92,6 @@ void Object_RenderJObjIfWithinRange(void *o);
 void clDrawMan_SetMaxClipZ(void *dm, float z);
 void clItemBoxManager_Draw(void *m);
 void HudManager_DrawMasked(void *hud, unsigned int mask);
-void HudManager_DrawAll(void *hud);
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
 extern VObj *g_itemBoxManager;
@@ -743,7 +743,7 @@ void clCGameDK::Draw()
         scene->Render();
     }
     HudManager_DrawMasked(hud, g_hudPartMask16);
-    HudManager_DrawAll(hud);
+    ((HudManager *)hud)->DrawAll();
     TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
     HSD_StateInvalidate(0x7f);
 }

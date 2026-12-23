@@ -505,6 +505,7 @@ clCrsDisp_SetPath	SetPath__9clCrsDispFP11PathManager
 RnkDisp_SetPosition	SetPosition__9clRnkDispFi
 LapDisp_SetTotalLaps	SetTotalLaps__9clLapDispFi
 LapDisp_SetCurrentLap	SetCurrentLap__9clLapDispFi
+HudManager_DrawAll	DrawAll__10HudManagerFv
 ```
 
 ## Kept as they are (12-23)

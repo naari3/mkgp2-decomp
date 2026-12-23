@@ -1,5 +1,6 @@
 /* Reverse-run minigame: real clCGameWC and compiler-emitted RTTI. */
 #include "game/types/ItemObject.h"
+#include "game/HudManager.h"
 #include "game/GameIds.h"
 #include "game/SceneFog.h"
 #include "game/mapeffect/WeatherSystem.h"
@@ -99,7 +100,6 @@ void BananaField_Render(void *);
 void DrawEffect_TickAndCull(void);
 #include "game/TransitionEffect.h"
 void HudManager_DrawMasked(void *, unsigned int);
-void HudManager_DrawAll(void *);
 void HSD_StateInvalidate(int);
 }
 
@@ -574,7 +574,7 @@ void clCGameWC::Draw()
             scene->Render();
         }
         HudManager_DrawMasked(hud, g_hudPartMask16);
-        HudManager_DrawAll(hud);
+        ((HudManager *)hud)->DrawAll();
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
         HSD_StateInvalidate(0x7f);
     }
