@@ -536,8 +536,7 @@ static inline void GXColor4u8(unsigned char r, unsigned char g, unsigned char b,
 }
 #define PARTICLES(self) ((BurstParticle *)(self)->target)  /* the effect keeps its particle array there */
 extern void HSD_StateInitDirect(int a, int flags);
-extern BurstParticle *AllocArray(unsigned long size);
-extern void MemoryManager_Free(void *p);
+#include "game/MemoryManager_Alloc.h"
 void ParticleBurst_Draw(DrawEffect *self);
 typedef struct PBVec3 {
     float x, y, z;

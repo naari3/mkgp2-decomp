@@ -42,8 +42,7 @@ extern void HSD_LObjDeleteCurrentAll(int);
 extern void HSD_LObjAddCurrent(void *rt);
 extern void HSD_LObjRemoveAll(void *rt);
 extern void *HSD_LObjLoadDesc(void *desc);
-extern void *Alloc(unsigned int size);
-extern void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 extern void Object_SetColorAlphaOnly(void *obj, float a, int);
 extern void Object_SetColorRGBA(void *obj, int, float r, float g, float b, float a);
 extern void Object_SetJObjRotationY(void *obj, float r);

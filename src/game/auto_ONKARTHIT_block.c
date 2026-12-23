@@ -198,7 +198,7 @@ extern unsigned char lbl_806D27DC[8];
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern void *Alloc(unsigned long);
+#include "game/MemoryManager_Alloc.h"
 extern void AudioChannel_DtorWithSeStop();
 extern float *CObj_GetViewMatrix_Cached(void *scene);
 extern void CameraEffect_Apply(void *cam, float v, int kind);
@@ -226,7 +226,6 @@ extern void EffectSteering_InitForVibrate_Sub(void *, float, float);
 extern void EffectSteering_InitForViscosity(void *, float, float, float, float, float, float);
 extern void EffectSteering_InitForViscosity_Uniform(void *, float, float, float);
 extern void EffectSteering_InputViscosity_SetFieldC(void *steer, float v);
-extern void *AllocArray(unsigned long);
 extern unsigned char Field4NotMinusOne(void *ctx);
 extern void Free_IfOwnedShort();
 extern void *GetCourseScene3D(void);
@@ -305,8 +304,6 @@ extern void KartReaction_Front(void *);
 extern void KartReaction_Side(void *);
 extern void MediaBoard_PollCompletion(void *snd, float v);
 extern void MediaBoard_SendAndCheck(void *);
-extern void MemoryManager_AllocTagged();
-extern void MemoryManager_TimedFree(void *p);
 extern void Mtx4x4_TransposeTo4x3(void *, void *);
 extern void PlayCamera_Dtor();
 extern void PlayCamera_Init();

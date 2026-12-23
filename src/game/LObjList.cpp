@@ -5,7 +5,7 @@ void HSD_LObjDeleteCurrentAll(void*);
 void HSD_LObjAddCurrent(void*);
 void HSD_LObjRemoveAll(void*);
 #include "game/clRom.h"
-void MemoryManager_TimedFree(void*);
+#include "game/MemoryManager_Alloc.h"
 /* The head of the scene's light list (.sbss 0x806D1130). */
 void *g_sceneLights;
 

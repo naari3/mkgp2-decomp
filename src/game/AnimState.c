@@ -366,7 +366,7 @@ AnimState *AnimState_New(AnimState *self, void *entries)
 
 C_REGION_BEGIN
 /* AnimState pool management, 0x800AF240..0x800AF4F8. */
-extern void MemoryManager_TimedFree(void*);
+#include "game/MemoryManager_Alloc.h"
 unsigned int g_animStatePool[32];
 
 C_REGION_END

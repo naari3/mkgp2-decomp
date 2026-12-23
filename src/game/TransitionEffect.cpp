@@ -18,7 +18,7 @@
 void operator delete(void *) throw();
 
 extern "C" {
-void *Alloc(unsigned long);
+#include "game/MemoryManager_Alloc.h"
 void __ct__10clNormal3DFPCcUc(void *, const char *, int);
 void Object_JObjUpdate_870(void *, int);
 void Object_SetByte48(void *, int);

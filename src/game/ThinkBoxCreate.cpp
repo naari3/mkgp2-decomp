@@ -85,7 +85,7 @@ void *Read_U32[8];
 #include "game/clGame.h"
 int Path_GetTotalCount(void *);
 void AIItemSlot_ResetAll();
-void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 }
 inline clEnemyThinkBoxInterface::clEnemyThinkBoxInterface() {
 car = 0;
@@ -182,7 +182,6 @@ AIKart(int, int, int, int);
 };
 struct ThinkBoxBase;
 extern "C"{
-void MemoryManager_TimedFree(void *);
 extern int g_gameMode, g_roundIndex, g_cupId, g_pseudoRandomCounter;
 extern void *g_pathSystem, *g_aiCollisionMgr;
 void *GetEnemyParam();
@@ -290,7 +289,6 @@ void PathFollower_ReleaseGlobalAlloc();
 void clEnemyParam4Player_Release();
 void clEnemyParam_Release();
 void EnemyItemTable_Release();
-void MemoryManager_TimedFree(void *);
 }
 
 #pragma opt_propagation off

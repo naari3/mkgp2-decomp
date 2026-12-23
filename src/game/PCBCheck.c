@@ -1150,7 +1150,7 @@ int BootNotice_CheckEnterCondition(void) {
  * constructor is DisplayContext_Init.
  */
 
-extern void *Alloc(int size);
+#include "game/MemoryManager_Alloc.h"
 extern void DisplayContext_Init(REG_ARGS1(void *self));
 
 extern unsigned int g_displayContext;   // .sbss size 0x8: allocated state buffer ptr

@@ -190,7 +190,7 @@ void DrawText(DisplayContext *ctx, int x, int y, unsigned char color, float scal
 
 extern void *__OSCurrHeap;
 extern void OSFreeToHeap(void *heap, void *p);
-extern void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 
 /* DisplayContext destructor: frees the entry table and the font buffer. */
 DisplayContext *DisplayContext_Dtor(DisplayContext *self, short flag) {

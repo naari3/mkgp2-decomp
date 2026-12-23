@@ -61,7 +61,7 @@ void ItemEffectBus_Commit(ItemEffectBus *bus, ItemEffectMask mask)
 
 /* Contiguous incumbent dtor at 0x80091284; folded into this TU so the
  * promoted split remains a single uninterrupted .text range. */
-extern void MemoryManager_TimedFree(void *this);
+#include "game/MemoryManager_Alloc.h"
 void *ItemEffectBus_Dtor(void *bus, short deleting);
 
 void *ItemEffectBus_Dtor(void *bus, short deleting)

@@ -125,7 +125,7 @@ unsigned char KartEffectFadeTransit_IsActive(KartEffectFadeTransit *self)
     return self->timer != 0;
 }
 
-extern void MemoryManager_TimedFree(void *ptr);
+#include "game/MemoryManager_Alloc.h"
 
 KartEffectFadeTransit *KartEffectFadeTransit_Dtor(
     KartEffectFadeTransit *self, short shouldFree)

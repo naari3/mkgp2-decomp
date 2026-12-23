@@ -513,7 +513,7 @@ C_REGION_BEGIN
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 extern void ClRomTable_PurgeAll();
-extern void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 extern void Object_DtorWithGXSync(void *, int);
 extern void RankingTable_Init(void *);
 extern void SceneDrawList_Reset();

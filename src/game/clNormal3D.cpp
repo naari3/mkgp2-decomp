@@ -952,7 +952,7 @@ static inline void Animate(HSD_JObj **table, int count) {
     }
 }
 extern "C" {
-void *AllocArray(unsigned int);
+#include "game/MemoryManager_Alloc.h"
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
@@ -1617,8 +1617,6 @@ extern "C" {
 
 extern void GXDrawDone(void);
 extern void HSD_JObjUnref(void *);
-extern void MemoryManager_Free(void *);
-extern void MemoryManager_TimedFree(void *);
 
 clNormal3D *Object_DtorWithGXSync(clNormal3D *self, short flags) {
     if (self != 0) {

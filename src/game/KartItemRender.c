@@ -588,7 +588,7 @@ extern void HSD_MObjSetTevStageCallback(int arg);
 extern void DrawEffect_ReleaseCallbackResources(void *drawEffect);
 extern void HSD_MObjClearOverride(void);
 extern void Object_DtorWithGXSync(void *object, int flag);
-extern void MemoryManager_TimedFree(void *ptr);
+#include "game/MemoryManager_Alloc.h"
 
 VisualEffectHolder *VisualEffectHolder_Dtor(VisualEffectHolder *holder, short flag)
 {

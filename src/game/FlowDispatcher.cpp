@@ -415,7 +415,6 @@ extern "C" const char lbl_806D2264[];
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 extern "C" void DebugLog_LvIdMsg(int lv, int id, const char *msg);
-extern "C" void MemoryManager_TimedFree(void *);
 
 /* --- extern decls: sda21-referenced data --- */
 

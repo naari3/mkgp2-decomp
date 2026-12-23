@@ -5,7 +5,7 @@
  * the unit.
  */
 extern "C" {
-void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 void DebugPrintf(const char *fmt, ...);
 }
 

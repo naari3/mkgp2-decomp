@@ -333,7 +333,7 @@ void CoinSystem_Shutdown(void);
 void CourseBgm_Free(void);
 void SceneDrawList_Reset(void);
 #include "game/clRom.h"
-void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 }
 
 static inline void *DrawMan() { return SINGLETON_INSTANCE(g_drawManager); }

@@ -295,7 +295,7 @@ void *RaceContextSlot_Dtor(void*, short);
 void RaceContextSlot_Init(void*);
 void __destroy_arr(void*, void (*)(void*, short), unsigned long, unsigned long);
 void __construct_array(void*, void (*)(void*), void (*)(void*, short), unsigned long, unsigned long);
-void MemoryManager_TimedFree(void*);
+#include "game/MemoryManager_Alloc.h"
 
 RaceContextSlot* RaceContextArray_Dtor(RaceContextSlot* self, short freeFlag)
 {
@@ -420,7 +420,6 @@ int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float half
 
 /* ---- RaceContextSlot_Dtor.c ---- */
 #pragma push
-extern void MemoryManager_TimedFree(void *);
 
 void *RaceContextSlot_Dtor(void *self, short flag)
 {

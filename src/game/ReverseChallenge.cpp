@@ -20,7 +20,7 @@ extern "C" {
 /* refine if the real prototype matters for header consumers. */
 extern void ClRomTable_PurgeAll();
 extern void ItemObjectManager_Reset();
-extern void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 extern void RankingTable_Init(void *);
 extern void SceneDrawList_Reset();
 #include "game/clRom.h"

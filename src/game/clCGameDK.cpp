@@ -103,7 +103,7 @@ extern VObj *g_drawManager;
 extern VObj *g_itemBoxManager;
 extern void Vec3c_Dtor();
 void ClRomTable_PurgeAll(void);
-void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 void SceneDrawList_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void __destroy_arr(void *block, void *dtor, unsigned long size, unsigned long count);
@@ -111,7 +111,6 @@ void NokoNoko_Shutdown(void);
 void HudManager_dtor(void *hud, int del);
 void __dt__7ResCtrlFv(void);
 extern void *__vt__9clCGameDK[];
-extern void Alloc();
 extern void HUD_Init();
 extern void WeatherSystem_Init();
 extern void __construct_array();

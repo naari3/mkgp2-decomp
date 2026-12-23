@@ -6,8 +6,7 @@
  * single variable of a unit does (the main singleton's slot comes right
  * before it and belongs to the previous unit).
  */
-extern void *Alloc(int size);
-extern void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 void *g_enemyParamAux;
 
 /* Constant getters of the enemy parameters. The slip scale (60, a percent)

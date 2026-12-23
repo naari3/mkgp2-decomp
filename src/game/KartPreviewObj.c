@@ -346,7 +346,7 @@ extern "C" int KartPreview_Update(KartPreview *s, float target)
 
 extern void Object_DtorWithGXSync(void *obj, int del);
 extern void KartTireFX_Dtor(void *fx, int del);
-extern void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 
 KartPreview *KartPreview_dtor(KartPreview *self, short flag)
 {

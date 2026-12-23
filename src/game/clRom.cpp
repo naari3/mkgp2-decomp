@@ -42,7 +42,7 @@ int strcmp(const char *a, const char *b);
 void *DVDLoad_OpenAllocReadRelocSync(const char *path);
 int DVDLoad_GetFileLength(char *path);
 void DVDLoad_ReadFileTimed(char *path, void *buf, int size, int offset, int flags);
-void *AllocArray(int size);
+#include "game/MemoryManager_Alloc.h"
 void DebugPrintf(const char *fmt, ...);
 void OverlayText(int layer, int x, int y, const char *format, ...);
 void HSD_ArchiveFree(void *archive);

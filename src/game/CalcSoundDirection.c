@@ -22,7 +22,7 @@ extern float (*KartDriver_GetKartRootMtx(void *kart))[4];
 extern void PSMTXCopy(float (*src)[4], float (*dst)[4]);
 extern void PSMTXMultVec(float (*mtx)[4], float *src, float *dst);
 extern double atan2(double, double);
-extern void MemoryManager_Free(void *p);
+#include "game/MemoryManager_Alloc.h"
 extern char *GetCourseBgmFilePath(void);
 #include "game/clRom.h"
 
