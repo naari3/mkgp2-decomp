@@ -8,6 +8,7 @@
 
 struct CharacterDataEntry;
 struct KartDriver;
+struct RaceContextSlot;
 
 #ifdef __cplusplus
 extern "C" {
@@ -25,7 +26,7 @@ int GetKartSlotCharId(int slot);
 struct KartDriver *GetKartSlotKartVariant(int slot);
 int GetKartStartSlot(int);
 void *GetPlayerCarObject(void);
-void *GetRaceContextPtr(void);
+struct RaceContextSlot *GetRaceContextPtr(void);
 void GetStartPosition(int idx, float *x, float *y, float *z);
 unsigned char Input_IsItemButtonPressed(void *input);
 unsigned char IsRaceStarted(void);
@@ -62,6 +63,7 @@ int VSMode_SeedRandomItemSequence(int, int, int);
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
 struct KartDriver;
+struct RaceContextSlot;
 extern unsigned char g_allCupsComplete[3];
 extern unsigned char g_autoAccelerate;
 extern unsigned char g_cardHasUra;

@@ -325,7 +325,7 @@ game/NamCam.c:
 	.sbss       start:0x806D1070 end:0x806D1080
 	.sdata2     start:0x806D26B8 end:0x806D26C8
 
-game/ISESlot.c:
+game/ISESlot.cpp:
 	extab       start:0x80006888 end:0x800068D0
 	extabindex  start:0x80020138 end:0x800201A4
 	.text       start:0x80049940 end:0x80049F3C
