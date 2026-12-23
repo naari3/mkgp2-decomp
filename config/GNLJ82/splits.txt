@@ -3173,7 +3173,7 @@ game/clFlowFigure.cpp:
 	.sdata      start:0x806CFED8 end:0x806CFEE8
 	.sdata2     start:0x806DA200 end:0x806DA250
 
-game/LampTester.c:
+game/LampTester.cpp:
 	extab       start:0x8001566C end:0x8001568C
 	extabindex  start:0x80028244 end:0x8002825C
 	.text       start:0x801DAA84 end:0x801DAB20

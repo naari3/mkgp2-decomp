@@ -11819,7 +11819,7 @@
     "@3": "@eti_800236A8"
   },
   "src/game/LampTester_Draw.c": {},
-  "src/game/LampTester.c": {
+  "src/game/LampTester.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init"
   },
   "src/game/ModelBank.cpp": {
