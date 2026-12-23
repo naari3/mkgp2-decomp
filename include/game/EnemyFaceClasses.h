@@ -2,24 +2,8 @@
 #define GAME_ENEMYFACECLASSES_H
 /* The EnemyFace classes, shared by the EnemyFace units through
  * types/clEnemyFace.h; the includer defines Vec3c
- * (inline or out of line, per unit), KartDriver and FaceSprite first. */
-struct FaceIcon : FaceSprite {
-    char iconState[0x10];
-    virtual ~FaceIcon();
-    FaceIcon(KartDriver *kart, int param);
-    void Reset();
-    void Place(Vec3c *screen);
-    void Update();
-};
-
-struct FaceRing : FaceSprite {
-    char ringState[0xC];
-    virtual ~FaceRing();
-    FaceRing(KartDriver *kart, int param);
-    void Reset();
-    void Place(Vec3c *screen);
-    void Update();
-};
+ * (inline or out of line, per unit) and KartDriver first. */
+#include "game/types/clEName3D.h"
 
 #include "game/types/FaceModelSub.h"
 #include "game/GameIds.h"
@@ -79,8 +63,8 @@ struct clEnemyFace : clCDispInterface {
     int state;
     int param;
     FaceHolder holder;
-    FaceIcon *icons[8];
-    FaceRing *rings[8];
+    clEName3D *icons[8];
+    clENo3D *rings[8];
     clEFace3D *faces[8];
     KartDriver *karts[8];
     Vec3c screen[8];

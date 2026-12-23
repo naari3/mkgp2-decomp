@@ -983,6 +983,14 @@ Offset- or number-style names left alone, and why:
   hidden result pointer is the old first argument). The file-local PfsVec
   struct is gone; its users take Vec3c (include/game/types/Vec3c.h).
 
+## Rival face sprites (12-23, fable thread)
+
+- EName3D.cpp / clEnemyFace.cpp: the stand-in classes FaceIcon and FaceRing
+  are gone; clEnemyFace uses the real clEName3D and clENo3D from the new
+  include/game/types/clEName3D.h. Reset__8FaceIconFv -> Update__9clEName3DFv,
+  Reset__8FaceRingFv -> Update__7clENo3DFv; the callers' Place/Update are
+  the real SetPos/Draw.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
