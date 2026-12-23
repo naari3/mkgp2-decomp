@@ -6040,10 +6040,15 @@ copies with guessed names. Method that kept every step byte-identical:
   the register choice in clCGameMR (r23 -> r26 around AddBallToCamera): it
   stays `void *` there, with the clShadow views in TaModeInitPrivate.h,
   RaceScene_RenderPass.cpp and clGameBattle.cpp.
-- g_screenEffect is the teSingleton<clScreenEffect> of TransitionEffect.cpp;
-  its users see it as VObj/Deletable/void *. Giving them the class means
-  moving clScreenEffect and its TransitionOwner members into a header (not
-  done).
+- g_screenEffect is `clScreenEffect *` (include/game/types/clScreenEffect.h,
+  the class and its Transition*Init members cut from TransitionEffect.cpp).
+  Its "warp.dat" literal renumbers `@N` in every includer (remapped). Not
+  moved: TaMode_FrameUpdate (namespace view), the lane 3 Scene_* private
+  headers, and ReverseChallenge while another thread held its claim.
+- g_itemBoxManager stays a view (`void *`, VObj, Deletable...):
+  clItemBoxManager has two `std::list` members, and the users are built
+  without the MSL include path (`<list>` cannot be opened), so the class
+  cannot go into a header they include.
 - Unnamed data that code uses by name (restoration.py, 3,464 on 12-23): most
   are `.sdata2` floats (about 1,000 outside autodata; literals once their pool
   is written out) and `.rodata` strings kept named for pool order. Of the
