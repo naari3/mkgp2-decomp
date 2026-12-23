@@ -2,9 +2,9 @@
 #define GAME_TYPES_COINSPAWN_H
 
 /* One coin placement of a coin table (CoinSystem_Init). */
-struct CoinSpawn {
+typedef struct CoinSpawn {
     float x, y, z;
     unsigned int flags;
-};
+} CoinSpawn;
 
 #endif /* GAME_TYPES_COINSPAWN_H */
