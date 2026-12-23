@@ -392,6 +392,8 @@ Caster_Clear	Clear__6CasterFv
 Caster_Setup	Setup__6CasterFP8HSD_JObjUc
 clMrrDisp2_CalcCenter	CalcCenter__10clMrrDisp2FiPC13RivalPosition
 clMrrDisp2_UpdateFaces	UpdateFaces__10clMrrDisp2Fv
+clItemBoxManager_Draw_Inner	Draw_Inner__16clItemBoxManagerFv
+clItemBoxManager_Update_Inner	Update_Inner__16clItemBoxManagerFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)

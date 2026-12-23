@@ -7466,9 +7466,11 @@ a block that ends where its range ends.
   with `(int owner, int kart)` where PathFollower takes `(KartDriver *, int)`,
   and its follower pointer is `void *`.
 - ItemSelect_*, ItemStateGuard_*: car.cpp (lane 1) calls them through views.
-- clItemBoxManager_*: the class is defined only in clItemBoxManager.cpp and
-  every caller passes `void *` from the g_itemBoxManager singleton; it needs
-  the class moved to clItemBoxManager.h first.
+- clItemBoxManager Draw/Update/RegisterResponder/UnregisterResponder: the
+  class holds two std::list members, so moving it to clItemBoxManager.h
+  would make every caller (about 18 units, none built with cflags_msl_cpp)
+  need the MSL C++ headers. Draw_Inner and Update_Inner, called only inside
+  the unit, are members.
 - clMrrDisp2_SetPath: HudManager passes a PathManager * where clMrrDisp2
   keeps a RivalPath stand-in.
 - PlayerData_GetStreak: the body returns int (extsb in the callee) while
