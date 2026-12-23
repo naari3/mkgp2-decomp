@@ -47,7 +47,7 @@ struct RankSlot *RankSlot_GetByIndex(int i);
 extern const float g_faceIconScaleX;
 extern const float g_faceIconScaleY;
 extern int g_gameMode;
-void SpritePairOwner_dtor(void *p, int flag);
+void SpritePairOwner_dtor(struct SpritePairOwner *p, int flag);
 extern void HSD_StateInvalidate(int n);
 extern void PreviewModel_RenderLayer(int i);
 extern unsigned char FaceEffect_GetSlotRes(int *a, int *b, int *c, int slot, int chara);
@@ -104,6 +104,9 @@ inline PtrHolder *PtrHolder_Destroy(PtrHolder *self, short flag) throw() {
     return self;
 }
 
+/* ObjTrio and ObjPair have the layout of TripleHolder and PairHolder
+ * (game/types/ItemHolders.h) but are inline here, with a fixed place and
+ * scale; the holders' members are out of line for ItemShowcase.cpp. */
 struct ObjTrio {
     int layer;
     clCSModel *objs[3];
@@ -394,7 +397,7 @@ public:
     /* 0x00C */ clCSPartsResultStage *resultStage;
     /* 0x010 */ clCSPartsWindowArrow *windowArrow;
     /* 0x014 */ ConfettiField *confetti;
-    /* 0x018 */ void *prompt;
+    /* 0x018 */ struct SpritePairOwner *prompt;  /* never created here; only destroyed */
     /* 0x01C */ unsigned char pad_01C[0x4];
     /* 0x020 */ unsigned char updated;
     /* 0x021 */ unsigned char fanfareOn;
