@@ -1119,13 +1119,13 @@ extern "C"{
 
 int Sci2Card_GetPrintErrorCode();
 unsigned char Sci2Card_IsCardInReader();
-void *Sci2Card_Singleton_Get();
+struct Sci2Card *Sci2Card_Singleton_Get();
 #include "game/Sci2Card_Status.h"
 }
 static inline int Renew_CheckError()
 {
     int error = 1;
-    void *card = Sci2Card_Singleton_Get();
+    struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (Sci2Card_IsRetryExhausted(card) == 1)
         error = 101;
     else if (Sci2Card_IsStatus2Two(card) == 1)
@@ -1195,7 +1195,7 @@ static inline void HardwareInit_DrawItems(TestPage *self, MenuItem *it, int sel)
 static inline int Reprint_CheckError()
 {
     int error = 1;
-    void *card = Sci2Card_Singleton_Get();
+    struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (Sci2Card_IsRetryExhausted(card) == 1)
         error = 101;
     else if (Sci2Card_IsStatus2Two(card) == 1)
@@ -1301,7 +1301,7 @@ static inline unsigned char CardDataTransfer_IsError(TestPage *self)
 }
 static inline int CardDataTransfer_Begin(TestPage *self, int st)
 {
-    void *card;
+    struct Sci2Card *card;
     self->sub = 0x64;
     self->step = st;
     self->blink = 0;
@@ -1412,7 +1412,7 @@ struct PlayerDataImage { unsigned int words[sizeof(PlayerData) / 4]; };
 static inline int Print_CheckError()
 {
     int error = 1;
-    void *card = Sci2Card_Singleton_Get();
+    struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (Sci2Card_IsRetryExhausted(card) == 1)
         error = 101;
     else if (Sci2Card_IsStatus2Two(card) == 1)
@@ -1445,7 +1445,7 @@ static inline void Print_DrawItems(TestPage *self, MenuItem *it, int sel)
 static inline int Dispense_CheckError()
 {
     int error = 1;
-    void *card = Sci2Card_Singleton_Get();
+    struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (Sci2Card_IsRetryExhausted(card) == 1)
         error = 101;
     else if (Sci2Card_IsStatus2Two(card) == 1)
@@ -1478,7 +1478,7 @@ static inline void Dispense_DrawItems(TestPage *self, MenuItem *it, int sel)
 static inline int ReadWrite_CheckError()
 {
     int error = 1;
-    void *card = Sci2Card_Singleton_Get();
+    struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (Sci2Card_IsRetryExhausted(card) == 1)
         error = 101;
     else if (Sci2Card_IsStatus2Two(card) == 1)
@@ -3600,7 +3600,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int arg)
             if (pl->IsPressed(0x1000)) {
                 if (self->sub == 0) {
                     int st;
-                    void *card;
+                    struct Sci2Card *card;
                     self->sub = 0x64;
                     self->step = 1;
                     self->blink = 0;
@@ -4109,7 +4109,7 @@ extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int arg)
             Sci2Card_SendCmdRetry(Sci2Card_Singleton_Get(), 1);
             ++self->step;
         } else if (self->step == 2) {
-            void *card = Sci2Card_Singleton_Get();
+            struct Sci2Card *card = Sci2Card_Singleton_Get();
             if (Sci2Card_IsIdleOrExhausted(card) == 1) {
                 if (Sci2Card_IsStatusOkNonTerm(card))
                     ++self->step;

@@ -8,8 +8,6 @@ int GetDisplayBufferIndex();
 unsigned char ServiceEnable_Get();
 unsigned char ServiceValue_Get();
 unsigned char Sci2Card_IsCardInReader();
-struct LapNode { LapNode *prev,*next; float value; };
-void RaceDigitList_Insert(void *, DigitList *, LapNode **,float *);
 }
 struct AdvanceCard : DigitHudBase {
     int layer;

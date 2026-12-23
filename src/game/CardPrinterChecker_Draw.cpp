@@ -40,7 +40,7 @@ void TexMgr_SetTexture(TextManager *self, const char *text, ...);
 void TexMgr_SetPos(TextManager *self, float x, float y);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *mgr, TextManager *self, int flag);
-void *Sci2Card_Singleton_Get(void);
+struct Sci2Card *Sci2Card_Singleton_Get(void);
 #include "game/Sci2Card_Status.h"
 void TexMgr_DrawText_Format_Variant4(int mode, float x, float y, const char *fmt, ...);
 }
@@ -80,7 +80,7 @@ extern "C" void CardPrinterChecker_DrawStatusErrorLabel(int code)
 
 extern "C" int Sci2Card_ClassifyStatusToCode(void)
 {
-    void *card = Sci2Card_Singleton_Get();
+    struct Sci2Card *card = Sci2Card_Singleton_Get();
 
     if (Sci2Card_IsStatusOkNonTerm(card) == 1) {
         return 0;

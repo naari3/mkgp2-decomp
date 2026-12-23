@@ -4082,20 +4082,14 @@ game/clNameDisp.cpp:
 	.sdata2     start:0x806DBEE0 end:0x806DBF28
 
 game/clRecDisp.cpp:
-	extab       start:0x8001D5C0 end:0x8001DA34
-	extabindex  start:0x8002B274 end:0x8002B2EC
-	.text       start:0x80246460 end:0x80247B8C
+	extab       start:0x8001D5C0 end:0x8001DA54
+	extabindex  start:0x8002B274 end:0x8002B31C
+	.text       start:0x80246460 end:0x80248028
+	.ctors      start:0x802E8960 end:0x802E8964
 	.rodata     start:0x803EF7C0 end:0x803EF848
 	.data       start:0x804EE8F0 end:0x804EEAE0
 	.sdata      start:0x806D0860 end:0x806D0878
-	.sdata2     start:0x806DBF28 end:0x806DBF40
-
-game/RaceDigitList.cpp:
-	extab       start:0x8001DA34 end:0x8001DA54
-	extabindex  start:0x8002B2EC end:0x8002B31C
-	.text       start:0x80247B8C end:0x80248028
-	.ctors      start:0x802E8960 end:0x802E8964
-	.sdata2     start:0x806DBF40 end:0x806DBF58
+	.sdata2     start:0x806DBF28 end:0x806DBF58
 
 game/RaceHudTransition.cpp:
 	extab       start:0x8001DA54 end:0x8001DAFC

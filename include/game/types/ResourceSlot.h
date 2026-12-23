@@ -16,6 +16,9 @@ struct ResourceSlot {
     /* 0x010 */ struct GXTexObj *texObjs;
     /* 0x014 */ struct GXTlutObj *tlutObjs;
     /* 0x018 */ unsigned char *tlutNames;
+#ifdef __cplusplus
+    ResourceSlot();
+#endif
 };
 
 #endif /* GAME_TYPES_RESOURCESLOT_H */

@@ -1,21 +1,211 @@
 diff --git a/configure.py b/configure.py
-index 05faa1625..2ecae928b 100644
+index 2654df8ca..ed987c8d9 100644
 --- a/configure.py
 +++ b/configure.py
-@@ -1123,7 +1123,7 @@ config.libs = [
-             Object(Matching, "game/misc3d/Draw2D.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-inline deferred", "-rostr"]),
+@@ -1106,7 +1106,7 @@ config.libs = [
+             MslObject(Matching, "game/misc3d/Draw2D.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-inline deferred", "-rostr", *cflags_msl_cpp]),
              Object(Matching, "game/objview/clSea.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
-             MslObject(Matching, "game/resultscene/resultscene_nm1.cpp", extab_padding=b"\xc7\x02" * 2, extra_cflags=["-rostr", "-RTTI on", "-inline deferred,noauto", "-Cpp_exceptions on", "-use_lmw_stmw on", "-sym on", *cflags_msl_cpp]),
+             MslObject(Matching, "game/resultscene/resultscene_nm1.cpp", extab_padding=b"\xc7\x02" * 2, extra_cflags=["-rostr", "-RTTI on", "-inline deferred", "-Cpp_exceptions on", "-use_lmw_stmw on", "-sym on", *cflags_msl_cpp]),
 -            Object(Matching, "game/kartmove/KartMovement.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-inline noauto", "-pragma \"inline_max_size(100000)\""]),
 +            Object(Matching, "game/kartmove/KartMovement.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-inline noauto", "-sym on"]),
-             Object(Matching, "game/voice/RaceVoice.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-rostr", "-use_lmw_stmw on"]),
+             Object(Matching, "game/voice/RaceVoice.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-rostr", "-use_lmw_stmw on"]),
              # Data-only unit: the kart parameter sets GetKartParamBlock hands out.
              Object(Matching, "game/KartParamSets.c", extra_cflags=["-sdata 0", "-sdata2 0"]),
+diff --git a/include/game/kartmove/rotation_private.h b/include/game/kartmove/rotation_private.h
+index 7829e2683..04f154052 100644
+--- a/include/game/kartmove/rotation_private.h
++++ b/include/game/kartmove/rotation_private.h
+@@ -8,3 +8,76 @@ struct MovementQuat {
+     ~MovementQuat() {}
+ };
+ #endif
++
++#if defined(KM_MTX_FUNCS) && !defined(KM_MTX_FUNCS_DONE)
++#define KM_MTX_FUNCS_DONE
++extern "C" {
++float SpeedCurve_LookupFromProgress(SpeedCurve *s, float t);
++float SpeedCurve_LookupFromSpeed(SpeedCurve *s, float t);
++
++inline void Car_Mtx44TransformPoint(const Matrix44 *a, Vec3 *out, const Vec3 *v) {
++    float vx = v->x;
++    float vy = v->y;
++    float vz = v->z;
++    out->x = a->m[0][0] * vx + vy * a->m[1][0] + vz * a->m[2][0] + a->m[3][0];
++    out->y = a->m[0][1] * vx + vy * a->m[1][1] + vz * a->m[2][1] + a->m[3][1];
++    out->z = vx * a->m[0][2] + vy * a->m[1][2] + vz * a->m[2][2] + a->m[3][2];
++}
++
++#include "game/types/Mtx44S.h"
++
++/* Alias-safe 4x4 product (out may be a or b), result through a scratch buffer. */
++static inline void Mtx44S_Mul(Mtx44S *out, const Mtx44S *a, const Mtx44S *b) {
++    float tmp[16];
++    float *m;
++    int k;
++    int i;
++    int j;
++
++    if (out == a || out == b) {
++        m = tmp;
++    } else {
++        m = out->v;
++    }
++    k = 0;
++    for (i = 0; i < 4; i++) {
++        for (j = 0; j < 4; j++) {
++            float sum = a->v[k + 0] * b->v[0 * 4 + j];
++            sum += a->v[k + 1] * b->v[1 * 4 + j];
++            sum += a->v[k + 2] * b->v[2 * 4 + j];
++            sum += a->v[k + 3] * b->v[3 * 4 + j];
++            m[k + j] = sum;
++        }
++        k += 4;
++    }
++    if (out == a || out == b) {
++        for (i = 0; i < 16; i++) {
++            out->v[i] = tmp[i];
++        }
++    }
++}
++
++inline void Car_Mtx44PreRotateY(Matrix44 *a, float angle) {
++    Mtx44S rot;
++    Mtx44S *dst = (Mtx44S *)a;
++    float c;
++    float s;
++    int i;
++
++    for (i = 0; i < 16; i++) {
++        rot.v[i] = 0.0f;
++    }
++    rot.v[0] = rot.v[5] = rot.v[10] = rot.v[15] = 1.0f;
++    c = (float)cos(angle);
++    s = (float)sin(angle);
++    rot.v[0] = c;
++    rot.v[8] = s;
++    rot.v[10] = c;
++    rot.v[2] = -s;
++    Mtx44S_Mul(&rot, &rot, dst);
++    *dst = rot;
++}
++
++}
++
++#endif
+diff --git a/include/game/types/Vec3c.h b/include/game/types/Vec3c.h
+index fdde6053a..ed6d430ea 100644
+--- a/include/game/types/Vec3c.h
++++ b/include/game/types/Vec3c.h
+@@ -32,3 +32,78 @@ struct Vec3c : Vec3 {
+ #endif
+ 
+ #endif /* GAME_TYPES_VEC3C_H */
++
++#if defined(KM_VEC_FUNCS) && !defined(KM_VEC_FUNCS_DONE)
++#define KM_VEC_FUNCS_DONE
++extern "C" {
++
++static inline float VX(const Vec3 *v) { return v->x; }
++static inline float VY(const Vec3 *v) { return v->y; }
++static inline float VZ(const Vec3 *v) { return v->z; }
++
++inline float Car_Vec3CrossInPlace(Vec3 *a, const Vec3 *b) {
++    float x = VY(b) * VZ(a) - VZ(b) * VY(a);
++    float y = VZ(b) * VX(a) - VX(b) * VZ(a);
++    float z = VX(b) * VY(a) - VY(b) * VX(a);
++    a->x = x;
++    a->y = y;
++    a->z = z;
++    return x + y + z;
++}
++
++
++static inline float Car_sqrtf(float x) {
++    volatile float y;
++    if (x > 0.0f) {
++        double guess = __frsqrte(x);
++        guess = 0.5 * guess * (3.0 - x * (guess * guess));
++        guess = 0.5 * guess * (3.0 - x * (guess * guess));
++        guess = 0.5 * guess * (3.0 - x * (guess * guess));
++        y = (float)(x * guess);
++        return y;
++    }
++    return x;
++}
++
++inline float Car_Vec3Length(const Vec3 *v) {
++    volatile float y;
++    float len = v->x * v->x + v->y * v->y + v->z * v->z;
++    if (len > 0.0f) {
++        double guess = __frsqrte(len);
++        guess = 0.5 * guess * (3.0 - len * (guess * guess));
++        guess = 0.5 * guess * (3.0 - len * (guess * guess));
++        guess = 0.5 * guess * (3.0 - len * (guess * guess));
++        y = (float)(len * guess);
++        len = y;
++    }
++    return len;
++}
++
++inline float Car_Vec3Normalize(Vec3 *v) {
++    float len = v->x * v->x + v->y * v->y + v->z * v->z;
++    if (len > 0.0f) {
++        volatile float y;
++        double guess = __frsqrte(len);
++        guess = 0.5 * guess * (3.0 - len * (guess * guess));
++        guess = 0.5 * guess * (3.0 - len * (guess * guess));
++        guess = 0.5 * guess * (3.0 - len * (guess * guess));
++        y = (float)(len * guess);
++        len = y;
++    }
++    if (len <= 0.0f) {
++        v->x = v->y = v->z = 0.0f;
++        return 0.0f;
++    } else {
++        float inv = 1.0f / len;
++        v->x *= inv;
++        v->y *= inv;
++        v->z *= inv;
++    }
++    return len;
++}
++}
++
++inline CarTrivial::~CarTrivial() {}
++
++
++#endif
 diff --git a/src/game/kartmove/KartMovement.cpp b/src/game/kartmove/KartMovement.cpp
-index c401e6857..8f1cc4246 100644
+index e7c44742f..23f51337a 100644
 --- a/src/game/kartmove/KartMovement.cpp
 +++ b/src/game/kartmove/KartMovement.cpp
-@@ -1170,15 +1170,45 @@ extern const float lbl_806D9790, lbl_806D9794, lbl_806D9798, lbl_806D979C;
+@@ -977,6 +977,8 @@ extern "C" void KartMovement_UpdateGroundContact(MovementInit *k) {
+ #pragma pop
+ 
+ /* ---- KartMovement_ApplyYaw ---- */
++#define KM_VEC_FUNCS
++#include "game/types/Vec3c.h"
+ #include "game/kartmove/rotation_private.h"
+ #include "game/kartmove/speed_private.h"
+ 
+@@ -1049,6 +1051,8 @@ static inline void Turn(MovementInit *k, Vec3c &target, MovementQuat &q, float a
+     }
+ }
+ 
++#pragma push
++#pragma inline_max_size(10000)
+ extern "C" void KartMovement_ApplyYaw(MovementInit *k) {
+     float dz = k->orientation.m[2][2];
+     float dx = k->orientation.m[2][0];
+@@ -1074,6 +1078,7 @@ extern "C" void KartMovement_ApplyYaw(MovementInit *k) {
+     k->orientation.m[3][1] = k->pos.y;
+     k->orientation.m[3][2] = k->pos.z;
+ }
++#pragma pop
+ 
+ /* ---- KartMovement_SyncPrevMatrices ---- */
+ extern "C" {
+@@ -1108,15 +1113,45 @@ extern const float lbl_806D9790, lbl_806D9794, lbl_806D9798, lbl_806D979C;
  extern const float lbl_806D97A8;
  extern const double lbl_806D96F0, lbl_806D96F8, lbl_806D97A0;
  
@@ -45,8 +235,8 @@ index c401e6857..8f1cc4246 100644
 +    SpeedCurveTbl *tbl;
 +};
 +
-+#include "game/kartmove/km_vec.h"
-+#include "game/kartmove/km_mtx.h"
++#define KM_MTX_FUNCS
++#include "game/kartmove/rotation_private.h"
 +extern "C" {
 +float SpeedCurve_LookupFromProgress(struct SpeedCurve *s, float t);
 +float SpeedCurve_LookupFromSpeed(struct SpeedCurve *s, float t);
@@ -67,7 +257,33 @@ index c401e6857..8f1cc4246 100644
  void KartMovement_ApplyYaw(MovementInit *);
  void KartMovement_UpdateGroundContact(MovementInit *);
  unsigned char Terrain_GetGroundHeight(Vec3 *, float *, void *, void *);
-@@ -1547,13 +1577,9 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float
+@@ -1470,12 +1505,22 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float
+     offset *= lbl_806D97A8;
+     k->previous.m[3][1] = k->previous.m[3][1] - offset;
+     {
+-        Vec3c delta;
+-        ProjectOntoGround(delta, k, k->pos.x, k->pos.y, k->pos.z, k->supportNormal.y, k->supportNormal.z);
++        Vec3c delta(k->pos.x, k->pos.y, k->pos.z);
++        Sub(delta, k->supportPoint);
++        Vec3c projected(k->supportNormal.x, k->supportNormal.y, k->supportNormal.z);
++        ProjectScale(projected, -Dot(delta, k->supportNormal));
++        ProjectAdd(projected, k->pos);
++        Copy(k->supportPoint, projected);
+     }
+     float lift = Car_Vec3Length(&k->liftVelocity);
+     if (lift > lbl_806D96D0) {
+-        ApplyLift(k, lift);
++        Vec3c normal(k->supportNormal.x, k->supportNormal.y, k->supportNormal.z);
++        Scale(normal, lbl_806D9740 * lift);
++        Add(k->supportPoint, normal);
++        float height;
++        if (Terrain_GetGroundHeight(&k->supportPoint, &height, 0, 0) == 1 && height > k->supportPoint.y) {
++            k->supportPoint.y = height;
++        }
+     }
+     for (int i = 0; i < 16; ++i) ((float *)&k->matrixD8)[i] = ((float *)&k->orientation)[i];
+     Clear(k->positionOffset);
+@@ -1485,13 +1530,9 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float
  /* Car object / speed curve code, .text 0x8019E1A8..0x8019F5BC.
   * The exception tables are shared across this span. */
  
@@ -81,7 +297,7 @@ index c401e6857..8f1cc4246 100644
  }
  
  #include "game/kartmove/carobject_init_private.h"
-@@ -1684,302 +1710,3 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *audio, float
+@@ -1621,302 +1662,3 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *audio, float
      wallDamping = 0.7f; reverseSteer = 0;
  }
  
@@ -384,3 +600,14 @@ index c401e6857..8f1cc4246 100644
 -
 -}
 -
+diff --git a/tools/extab_order.json b/tools/extab_order.json
+index ad0d3d97d..5f57dd87b 100644
+--- a/tools/extab_order.json
++++ b/tools/extab_order.json
+@@ -1,5 +1,4 @@
+ {
+   "src/game/car.cpp": ["SetReverse__11clCarObjectFi", "PlayCoinResultSE__11clCarObjectFi", "PlayCoinSE__11clCarObjectFv", "PlayCoinMissSE__11clCarObjectFv", "DebugOverlay_KartPhysicsForLocalPlayer", "UseItem__11clCarObjectFif", "Handle__17ItemSecondaryLaneFi", "Collide__11clCarObjectFP10KartDriver", "PlayHitSE__11clCarObjectFP10KartDriveri", "ApplyIncomingItem__11clCarObjectFP10ItemObjecti", "Apply__15ItemEffectTableFiPvi", "SelectAndDispatch__15ItemEffectTableFiPvi", "GenericHandler__15ItemEffectTableFiPvi", "OnHit__15ItemEffectTableFPC14ItemEffectDesciPvi", "ItemEffect_Dispatch", "TryStart__14ItemStateBlockFiPv", "TryStartByCategory__14ItemStateBlockFiPv", "Explosion__14ItemStateBlockFiPCv", "Trap__14ItemStateBlockFiPv", "Projectile__14ItemStateBlockFiPv", "HandleObstacleHit__11clCarObjectFP16ObstacleHitEvent", "PlaySE09__11clCarObjectFv", "Respond__11clCarObjectFPfPfPf", "GrantItem__11clCarObjectFiUc", "CancelItem__11clCarObjectFv", "ApplyImpact__11clCarObjectFifff", "Render__11clCarObjectFi", "Tick__11clCarObjectFv", "PerFrameStep__11clCarObjectFPv", "UpdateCoinBonus__11clCarObjectFv", "ProcessWarp__11clCarObjectFv", "MainUpdate__11clCarObjectFPv", "RunCollisionSweep__12clCollPlayerFv", "Bitset_Dtor", "TickLanes__15ItemEffectTableFv", "TickStatus__15ItemEffectTableFv", "Quat_Dtor", "CarObject_FrameUpdate", "ApplyInputAI__11clCarObjectFUcffff", "ApplyInput__11clCarObjectFfffUc", "__dt__11clCarObjectFv", "__dt__12clCollPlayerFv", "CarObject_Init", "__dt__27teSingleton<12clCollPlayer>Fv", "__dt__22AIOwn<13clWarpAutoRun>Fv", "__dt__26AIOwn<17ItemSecondaryLane>Fv", "__dt__24AIOwn<15ItemEffectTable>Fv", "__dt__23AIOwn<14SpeedInitOwner>Fv", "__dt__23AIOwn<14EffectSteering>Fv", "__dt__23AIOwn<14ItemStateBlock>Fv", "__dt__21AIOwn<12C7ItemOwners>Fv", "__dt__30AIOwn<21KartEffectFadeTransit>Fv", "__dt__21AIOwn<12clPlayCamera>Fv", "__dt__22AIOwn<13TornadoEffect>Fv", "__dt__16AIOwn<8InputCmd>Fv", "__dt__19AIOwn<10KartDriver>Fv", "__dt__21AIOwn<12KartMovement>Fv", "__dt__25AIOwn<16KartAudioChannel>Fv", "UpdateCamera__11clCarObjectFPvi", "GetBoostLevel__11clCarObjectCFv", "GetCurrentSpeed__11clCarObjectCFv", "KartItem_ResetStrPcbToIdle", "KartItem_SetStrPcbIntensityFromSpeed", "KartItem_SetStrPcbVibrationLevel", "KartItem_SetStrPcbDamperLevel", "KartItem_SetStrPcbForceLevel", "CancelEffects__11clCarObjectFv", "ApplyBoost__11clCarObjectFif", "GetVelocity__11clCarObjectFP3Vec", "SetTireColorY__11clCarObjectFf", "TryHop__11clCarObjectFUc", "SetPosition__11clCarObjectFPv", "SetMatrix__11clCarObjectCFPf", "SetRotation__11clCarObjectCFPf", "OnFallOff__11clCarObjectFv", "ItemEffectDesc_OnApply_BoostLandingSE", "ItemEffectDesc_OnApply_FreezeKartOrSlowdown", "ItemEffectDesc_OnApply_MushroomBoost", "KartMovement_UpdateBoostVisualBlend", "StlList_RemoveByValueField", "StlList_EraseRange", "StlList_InsertBefore", "Bitset_Init", "Vec3c_Dtor", "__dt__11ScopedTimerFv", "__dt__Q23std54list<P11clCarObject,Q23std25allocator<P11clCarObject>>Fv", "__dt__Q23std38__list_imp<PCv,Q23std14allocator<PCv>>Fv", "__dt__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv", "ClStrPcb_Dtor", "__dt__Q23std11logic_errorFv", "__dt__Q23std10_MSLstringFv", "__dt__Q23std9exceptionFv", "__dt__Q23std34_RefCountedPtr<c,Q23std9_Array<c>>Fv", "SharedPtr_Init", "__dt__Q210Metrowerks171alloc_ptr<Q33std42__list_deleter<PCv,Q23std14allocator<PCv>>4node,RQ23std66allocator<Q33std42__list_deleter<PCv,Q23std14allocator<PCv>>4node>,Q210Metrowerks12number<Ul,1>>Fv"],
+-  "src/game/clCSSceneAttract.cpp": ["__ct__16clCSSceneAttractFiPv", "clCSPartsExplain_Create", "__ct__16clCSPartsExplainFv", "SceneCache_AcquireNormal", "SceneCache_Acquire", "SceneCache_AcquireModel", "SceneCache_AcquireACamera", "__dt__9LayerListFv", "__ct__9LayerListFv", "__dt__8SprListCFv", "__dt__10SceneListAFv", "__dt__Q216clCSSceneAttract15clTaskInterfaceFv", "clCSPartsSales_Create", "__ct__14clCSPartsSalesFi", "Draw__16clCSSceneAttractFv", "Update__16clCSSceneAttractFv", "Update__14clCSPartsTitleFv", "__dt__16clCSSceneAttractFv", "__ct__16clCSSceneAttractFv", "Destroy__16clCSSceneAttractFv", "clCSSceneAttract_DebugPrint", "clCSSceneAttract_Create", "__dt__16clCSPartsNamcam2Fv", "Release__16clCSPartsNamcam2Fv", "Draw__16clCSPartsNamcam2Fv", "Update__16clCSPartsNamcam2Fv", "__ct__16clCSPartsNamcam2Fv", "__dt__14clCSPartsRogo2Fv", "Release__14clCSPartsRogo2Fv", "Draw__14clCSPartsRogo2Fv", "Update__14clCSPartsRogo2Fv", "__ct__14clCSPartsRogo2Fii", "RaceScene_LoadModeModel", "RaceScene_ReleasePart", "__dt__15clCSPartsSales2Fv", "Release__15clCSPartsSales2Fv", "Draw__15clCSPartsSales2Fv", "Update__15clCSPartsSales2Fv", "__ct__15clCSPartsSales2FUci", "DrawColoredQuad", "Release__14clCSPartsTitleFv", "__dt__14clCSPartsTitleFv", "Draw__14clCSPartsTitleFv", "Release__16clCSPartsRankingFv", "__dt__16clCSPartsRankingFv", "Update__16clCSPartsRankingFv", "Draw__16clCSPartsRankingFv", "Release__14clCSPartsNamcoFv", "__dt__14clCSPartsNamcoFv", "Update__14clCSPartsNamcoFv", "Draw__14clCSPartsNamcoFv", "Release__17clCSPartsNintendoFv", "__dt__17clCSPartsNintendoFv", "Update__17clCSPartsNintendoFv", "Draw__17clCSPartsNintendoFv", "Release__14clCSPartsSalesFv", "__dt__14clCSPartsSalesFv", "ObjListSetFull_Destroy", "Update__14clCSPartsSalesFv", "Draw__8SprSceneFUiUiUifffffffff", "__dt__7SprInstFv", "Draw__14clCSPartsSalesFv", "__dt__13clCSPartsKartFv", "Release__16clCSPartsExplainFv", "__dt__16clCSPartsExplainFv", "Update__16clCSPartsExplainFv", "Draw__16clCSPartsExplainFv", "Release__15clCSPartsNamcamFv", "__dt__15clCSPartsNamcamFv", "Update__15clCSPartsNamcamFv", "Draw__15clCSPartsNamcamFv", "__dt__7ResCtrlFv", "__dt__16clSceneInterfaceFv", "__dt__11clMenuInputFv", "__dt__39TransitionRenderState<14clScreenEffect>Fv", "SmallObj_Dtor_VtableB", "__dt__9clACameraFv", "ObjList_EraseRange", "ObjList_Erase", "insert__14SceneCacheListFRC14SceneCacheIterRC15SceneCacheEntry", "CacheList_EraseRange", "CacheList_Erase", "CacheList_Insert", "SetSubList_EraseRange", "LList_Insert", "LGuard_dtor", "__dt__Q23std48__list_imp<7SprInst,Q23std19allocator<7SprInst>>Fv", "__dt__Q23std52__list_deleter<7SprInst,Q23std19allocator<7SprInst>>Fv", "__dt__Q23std58__list_imp<11SprCacheVal,Q23std24allocator<11SprCacheVal>>Fv", "__dt__Q23std62__list_deleter<11SprCacheVal,Q23std24allocator<11SprCacheVal>>Fv", "__dt__Q23std66__list_imp<15SceneCacheEntry,Q23std28allocator<15SceneCacheEntry>>Fv", "__dt__Q23std70__list_deleter<15SceneCacheEntry,Q23std28allocator<15SceneCacheEntry>>Fv", "__dt__Q210Metrowerks227alloc_ptr<Q33std70__list_deleter<15SceneCacheEntry,Q23std28allocator<15SceneCacheEntry>>4node,RQ23std94allocator<Q33std70__list_deleter<15SceneCacheEntry,Q23std28allocator<15SceneCacheEntry>>4node>,Q210Metrowerks12number<Ul,1>>Fv", "__dt__Q210Metrowerks211alloc_ptr<Q33std62__list_deleter<11SprCacheVal,Q23std24allocator<11SprCacheVal>>4node,RQ23std86allocator<Q33std62__list_deleter<11SprCacheVal,Q23std24allocator<11SprCacheVal>>4node>,Q210Metrowerks12number<Ul,1>>Fv"],
+-  "src/game/kartmove/KartMovement.cpp": ["CalcCurrentSpeed__12KartMovementCFi", "CalcSpeedWithCoinBonus__12KartMovementCFUc", "KartMovement_RotateByYaw", "SetMatrix__12KartMovementFPf", "SetRotation__12KartMovementFPf", "KartMovement_PitchUpAndLift", "KartMovement_AddHorizontalImpulse", "KartMovement_CollisionUpdate", "OrientFromCorners__12KartMovementFv", "KartMovement_UpdateGroundContact", "KartMovement_ApplyYaw", "KartMovement_PhysicsStep", "SpeedCurve_UpdateSpeedCap", "SpeedCurve_LookupFromProgress", "Curve_EvalCatmullRomInverse", "SpeedCurve_LookupFromSpeed", "Curve_EvalCatmullRom", "Car_Vec3Length", "Car_Mtx44PreRotateY", "Car_Vec3Normalize", "__dt__12KartMovementFv", "KartMovement_Init", "__dt__10CarTrivialFv", "Vec3c_Dtor", "Vec3c_Dtor", "Quat_Dtor", "Quat_Dtor"]
++  "src/game/clCSSceneAttract.cpp": ["__ct__16clCSSceneAttractFiPv", "clCSPartsExplain_Create", "__ct__16clCSPartsExplainFv", "SceneCache_AcquireNormal", "SceneCache_Acquire", "SceneCache_AcquireModel", "SceneCache_AcquireACamera", "__dt__9LayerListFv", "__ct__9LayerListFv", "__dt__8SprListCFv", "__dt__10SceneListAFv", "__dt__Q216clCSSceneAttract15clTaskInterfaceFv", "clCSPartsSales_Create", "__ct__14clCSPartsSalesFi", "Draw__16clCSSceneAttractFv", "Update__16clCSSceneAttractFv", "Update__14clCSPartsTitleFv", "__dt__16clCSSceneAttractFv", "__ct__16clCSSceneAttractFv", "Destroy__16clCSSceneAttractFv", "clCSSceneAttract_DebugPrint", "clCSSceneAttract_Create", "__dt__16clCSPartsNamcam2Fv", "Release__16clCSPartsNamcam2Fv", "Draw__16clCSPartsNamcam2Fv", "Update__16clCSPartsNamcam2Fv", "__ct__16clCSPartsNamcam2Fv", "__dt__14clCSPartsRogo2Fv", "Release__14clCSPartsRogo2Fv", "Draw__14clCSPartsRogo2Fv", "Update__14clCSPartsRogo2Fv", "__ct__14clCSPartsRogo2Fii", "RaceScene_LoadModeModel", "RaceScene_ReleasePart", "__dt__15clCSPartsSales2Fv", "Release__15clCSPartsSales2Fv", "Draw__15clCSPartsSales2Fv", "Update__15clCSPartsSales2Fv", "__ct__15clCSPartsSales2FUci", "DrawColoredQuad", "Release__14clCSPartsTitleFv", "__dt__14clCSPartsTitleFv", "Draw__14clCSPartsTitleFv", "Release__16clCSPartsRankingFv", "__dt__16clCSPartsRankingFv", "Update__16clCSPartsRankingFv", "Draw__16clCSPartsRankingFv", "Release__14clCSPartsNamcoFv", "__dt__14clCSPartsNamcoFv", "Update__14clCSPartsNamcoFv", "Draw__14clCSPartsNamcoFv", "Release__17clCSPartsNintendoFv", "__dt__17clCSPartsNintendoFv", "Update__17clCSPartsNintendoFv", "Draw__17clCSPartsNintendoFv", "Release__14clCSPartsSalesFv", "__dt__14clCSPartsSalesFv", "ObjListSetFull_Destroy", "Update__14clCSPartsSalesFv", "Draw__8SprSceneFUiUiUifffffffff", "__dt__7SprInstFv", "Draw__14clCSPartsSalesFv", "__dt__13clCSPartsKartFv", "Release__16clCSPartsExplainFv", "__dt__16clCSPartsExplainFv", "Update__16clCSPartsExplainFv", "Draw__16clCSPartsExplainFv", "Release__15clCSPartsNamcamFv", "__dt__15clCSPartsNamcamFv", "Update__15clCSPartsNamcamFv", "Draw__15clCSPartsNamcamFv", "__dt__7ResCtrlFv", "__dt__16clSceneInterfaceFv", "__dt__11clMenuInputFv", "__dt__39TransitionRenderState<14clScreenEffect>Fv", "SmallObj_Dtor_VtableB", "__dt__9clACameraFv", "ObjList_EraseRange", "ObjList_Erase", "insert__14SceneCacheListFRC14SceneCacheIterRC15SceneCacheEntry", "CacheList_EraseRange", "CacheList_Erase", "CacheList_Insert", "SetSubList_EraseRange", "LList_Insert", "LGuard_dtor", "__dt__Q23std48__list_imp<7SprInst,Q23std19allocator<7SprInst>>Fv", "__dt__Q23std52__list_deleter<7SprInst,Q23std19allocator<7SprInst>>Fv", "__dt__Q23std58__list_imp<11SprCacheVal,Q23std24allocator<11SprCacheVal>>Fv", "__dt__Q23std62__list_deleter<11SprCacheVal,Q23std24allocator<11SprCacheVal>>Fv", "__dt__Q23std66__list_imp<15SceneCacheEntry,Q23std28allocator<15SceneCacheEntry>>Fv", "__dt__Q23std70__list_deleter<15SceneCacheEntry,Q23std28allocator<15SceneCacheEntry>>Fv", "__dt__Q210Metrowerks227alloc_ptr<Q33std70__list_deleter<15SceneCacheEntry,Q23std28allocator<15SceneCacheEntry>>4node,RQ23std94allocator<Q33std70__list_deleter<15SceneCacheEntry,Q23std28allocator<15SceneCacheEntry>>4node>,Q210Metrowerks12number<Ul,1>>Fv", "__dt__Q210Metrowerks211alloc_ptr<Q33std62__list_deleter<11SprCacheVal,Q23std24allocator<11SprCacheVal>>4node,RQ23std86allocator<Q33std62__list_deleter<11SprCacheVal,Q23std24allocator<11SprCacheVal>>4node>,Q210Metrowerks12number<Ul,1>>Fv"]
+ }

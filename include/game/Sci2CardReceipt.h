@@ -5,7 +5,7 @@
 /* Receipt print flow shared by the card session ticks. The out-of-line
  * copies live in Sci2Card_PrintReceipt.c; the session ticks inline them. */
 
-extern void *Sci2Card_Singleton_Get(void);
+extern struct Sci2Card *Sci2Card_Singleton_Get(void);
 extern unsigned char Sci2Card_IsIdleOrExhausted(void *card);
 extern unsigned char Sci2Card_IsStatusOkNonTerm(void *card);
 extern unsigned char Sci2Card_IsStatus3Five(void *card);
@@ -42,7 +42,7 @@ extern PlayerData g_playerData;
 /* Map the card's failure status to an error code (0 = not determined). */
 static inline void Sci2Card_SetFailCode(void)
 {
-    void *card = Sci2Card_Singleton_Get();
+    struct Sci2Card *card = Sci2Card_Singleton_Get();
     unsigned char status1;
     unsigned char status2;
     unsigned char status3;

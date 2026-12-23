@@ -71,8 +71,8 @@ void ZProbe_SampleAll();
 void HSD_VICopyXFBAsync(int);
 void HSD_VIDrawDoneXFBAll();
 void GXInvalidateTexAll();
-void *Sci2Card_Singleton_Get();
-void Sci2Card_Tick(void *);
+struct Sci2Card *Sci2Card_Singleton_Get();
+void Sci2Card_Tick(struct Sci2Card *);
 void StrPcb_OutputTick(void *);
 void FrameUpdate();
 void CreditMgr_PollInsertAndPlay(int);
@@ -310,7 +310,7 @@ static inline void SetBootColor(BootColor color) {
 
 static inline void UpdatePerFrameState()
 {
-    void *card=Sci2Card_Singleton_Get();
+    struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (card) {
         unsigned char active;
         if (!g_serviceEnable) active=0;
@@ -383,7 +383,7 @@ static inline void ServiceFrame() {
 extern "C" unsigned char ServiceButton_Handler() {
     if (g_currentSceneState==0x35) return 0;
     if (g_serviceButtonExtra==1) return 0;
-    void *card=Sci2Card_Singleton_Get();
+    struct Sci2Card *card = Sci2Card_Singleton_Get();
     if (card && !Sci2Card_IsIdleOrExhausted(card)) return 0;
     if (InputMgr_GetPlayer(GetInputManager(),0)->IsHeld(0x800)) {
         if (InputMgr_GetPlayer(GetInputManager(),0)->IsPressed(0x1000)) {
