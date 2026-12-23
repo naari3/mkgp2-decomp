@@ -206,37 +206,37 @@ const int g_mgCoinYI[6] = {
     5,
     5
 };
-void *const g_mgCoinMR[6] = {
-    (void *)&g_miniGameCoinStepsA0,
-    (void *)&g_miniGameCoinStepsA1,
-    (void *)&g_miniGameCoinStepsA2,
-    (void *)&g_miniGameCoinStepsA3,
-    (void *)&g_miniGameCoinStepsA4,
-    (void *)&g_miniGameCoinStepsA5
+const MiniGameStep *const g_mgCoinMR[6] = {
+    g_miniGameCoinStepsA0,
+    g_miniGameCoinStepsA1,
+    g_miniGameCoinStepsA2,
+    g_miniGameCoinStepsA3,
+    g_miniGameCoinStepsA4,
+    g_miniGameCoinStepsA5
 };
-void *const g_mgCoinWC[6] = {
-    (void *)&g_miniGameCoinStepsB0,
-    (void *)&g_miniGameCoinStepsB1,
-    (void *)&g_miniGameCoinStepsB2,
-    (void *)&g_miniGameCoinStepsB3,
-    (void *)&g_miniGameCoinStepsB4,
-    (void *)&g_miniGameCoinStepsB5
+const MiniGameStep *const g_mgCoinWC[6] = {
+    g_miniGameCoinStepsB0,
+    g_miniGameCoinStepsB1,
+    g_miniGameCoinStepsB2,
+    g_miniGameCoinStepsB3,
+    g_miniGameCoinStepsB4,
+    g_miniGameCoinStepsB5
 };
-void *const g_mgCoinPC[6] = {
-    (void *)&g_miniGameCoinStepsC0,
-    (void *)&g_miniGameCoinStepsC1,
-    (void *)&g_miniGameCoinStepsC2,
-    (void *)&g_miniGameCoinStepsC3,
-    (void *)&g_miniGameCoinStepsC4,
-    (void *)&g_miniGameCoinStepsC5
+const MiniGameStep *const g_mgCoinPC[6] = {
+    g_miniGameCoinStepsC0,
+    g_miniGameCoinStepsC1,
+    g_miniGameCoinStepsC2,
+    g_miniGameCoinStepsC3,
+    g_miniGameCoinStepsC4,
+    g_miniGameCoinStepsC5
 };
-void *const g_mgCoinDN[6] = {
-    (void *)&g_miniGameCoinStepsD0,
-    (void *)&g_miniGameCoinStepsD1,
-    (void *)&g_miniGameCoinStepsD2,
-    (void *)&g_miniGameCoinStepsD3,
-    (void *)&g_miniGameCoinStepsD4,
-    (void *)&g_miniGameCoinStepsD5
+const MiniGameStep *const g_mgCoinDN[6] = {
+    g_miniGameCoinStepsD0,
+    g_miniGameCoinStepsD1,
+    g_miniGameCoinStepsD2,
+    g_miniGameCoinStepsD3,
+    g_miniGameCoinStepsD4,
+    g_miniGameCoinStepsD5
 };
 const int g_mgTimeLimit[8][3][2] = {
     { { 20, 15 }, { 20, 15 }, { 20, 15 } },
