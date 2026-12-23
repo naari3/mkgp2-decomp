@@ -11,7 +11,10 @@ struct ItemObject;
 typedef struct BananaWork BananaWork;
 struct BananaWork {
     /* 0x000 */ unsigned char applyTransform;  /* push position/rotation to the sprite */
-    /* 0x001 */ unsigned char landed;          /* lying on the ground */
+    /* 0x001 */ union {
+        unsigned char landed;   /* lying on the ground */
+        unsigned char rebound;  /* stuck on a kart: bounce off it first */
+    };
     /* 0x002 */ unsigned char directHit;
     /* 0x003 */ unsigned char variant;         /* kind - 0x32 */
     /* 0x004 */ unsigned int timers[4];        /* [0] life / hit registry id, [1] settle, [2] tracking */
@@ -20,13 +23,17 @@ struct BananaWork {
         float groundY;
         float lift;
     } u18;
-    /* 0x01C */ unsigned char pad_01C[0x30];
+    /* 0x01C */ unsigned char pad_01C[0x18];
+    /* 0x034 */ Vec delta;   /* offset from the kart it orbits or sticks to */
+    /* 0x040 */ Vec offset;  /* stuck on a kart: rebound offset */
     /* 0x04C */ struct ItemObject *chained;  /* item spawned with this one (kind 0x33: spark effect) */
     /* 0x050 */ unsigned char pad_050[0x2C];
     /* 0x07C */ int approach;
-    /* 0x080 */ unsigned char pad_080[0x18];
+    /* 0x080 */ unsigned char pad_080[0x10];
+    /* 0x090 */ unsigned char active;
+    /* 0x091 */ unsigned char pad_091[0x7];
     /* 0x098 */ KartDriver *driver;
-    /* 0x09C */ KartDriver *target;
+    /* 0x09C */ KartDriver *target;  /* stuck on a kart: that kart */
     /* 0x0A0 */ signed char launch;
 };
 

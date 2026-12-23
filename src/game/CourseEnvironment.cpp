@@ -391,19 +391,19 @@ extern "C" void *g_courseZoneObjectLists[243] = {
 #pragma force_active reset
 
 extern "C" {
-struct HSD_JObj *ResolveJointByName(void *, const char *);
+struct HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 #include "game/MemoryManager_Alloc.h"
 extern int g_cupId, g_gameMode, g_longRoundFlag, g_reverseRoundFlag;
 extern int g_courseObjectLap;
 void DistanceSwitchList_Update(SwitchList *);
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
-void TaskBucket_DrawGroup(void *, int);
+void TaskBucket_DrawGroup(clMapAnimManager *, int);
 void *CObj_GetViewMatrix_Cached(void *);
 void PSMTXCopy(void *, void *);
 void CObj_GetEyePosition(void *, void *);
-void clNormal3D_Exec(void *);
-unsigned char TaskBucket_UpdateGroup(void *, int);
+void clNormal3D_Exec(clNormal3D *);
+unsigned char TaskBucket_UpdateGroup(clMapAnimManager *, int);
 void JObj_Show(void *, HSD_JObj *, int);
 void JObj_Hide(void *, HSD_JObj *, int);
 void Occluder_FreeAll();
@@ -418,15 +418,15 @@ const char *GetCourseModelFilename();
 const char *GetCollisionBinFilename();
 CourseObject *GetCourseObjectTable();
 void *SceneDrawList_RegisterArchive(void *, int);
-void clNormal3D_SetAnimLoop(void *, float, int, float, float, float);
+void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
 int strcmp(const char *, const char *);
-void MapAnim_LoadCupGroup(void *, const char *, int, void *);
+void MapAnim_LoadCupGroup(clMapAnimManager *, const char *, int, void *);
 #include "game/Terrain.h"
 void clPlaneHitManager_Create(void *, int);
 void Collision_RegisterSpecialFaces();
-void *clMapEffect_CreateForCup(void *, void *);
+void *clMapEffect_CreateForCup(clNormal3D *, void *);
 void Occluder_CollectFromJObj(HSD_JObj *);
-struct HSD_JObj *Archive_GetRootJObj(void *);
+struct HSD_JObj *Archive_GetRootJObj(clNormal3D *);
 unsigned long long OSGetTime();
 #include "game/Debug.h"
 int ShadowTree_GetJObjCount(void *);

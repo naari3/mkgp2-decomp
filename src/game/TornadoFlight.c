@@ -1,5 +1,6 @@
 /* Homing child, flight and held tornado states. */
 #include "src/game/tornado_fragments/ti_shared.h"
+#include "game/types/HSD_JObj.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/types/ItemObject.h"

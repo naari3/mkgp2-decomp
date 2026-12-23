@@ -39,7 +39,7 @@ SHARED_STATIC const float cardPool_80315378[255] = {
     83.33333587646484f, 0.0f, 0.0f, 500.0f, 83.33333587646484f, 1000.0f, 83.33333587646484f, 2000.0f,
     83.33333587646484f, 3000.0f, 83.33333587646484f, 4000.0f, 83.33333587646484f, 5000.0f, 83.33333587646484f
 };
-static const int CardSaveData_Parser_rodata_80315774[61] = {
+static const int sItemPoolNormal[61] = {
     ITEM_TARAI, ITEM_TERESA, ITEM_HARISENBON, ITEM_KAKUKAKU_TIYA,
     ITEM_DEKATIBI_TIYA, ITEM_ONBORO_HANDLE, ITEM_JIGEN_BAKUDAN_SMALL, ITEM_MIDORI_KOURA,
     ITEM_BANANA, ITEM_TATUMAKI, ITEM_GABYOU, ITEM_NEBANEBA_OIL,
@@ -57,7 +57,7 @@ static const int CardSaveData_Parser_rodata_80315774[61] = {
     ITEM_KYUUSYUU_KINOKO, ITEM_SHIELD, ITEM_HANSYA_SHIELD, ITEM_JUMP_FUUIN_MISILE,
     ITEM_NURUNURU_KINOKO,
 };
-static const int CardSaveData_Parser_rodata_80315868[5] = {
+static const int sItemPoolNamco[5] = {
     ITEM_POWER_ESA, ITEM_PIKOPIKO_HAMMER, ITEM_RARRY_X, ITEM_FAIRY,
     ITEM_BOSS_GARAGA,
 };
@@ -71,23 +71,24 @@ static const int CardSaveData_Parser_rodata_8031587C[44] = {
 static const int CardSaveData_Parser_rodata_8031592C[6] = {
     258, 252, 254, 253, 257, 254
 };
-static const int CardSaveData_Parser_rodata_80315944[6] = {
+static const int sItemPoolTripleA[6] = {
     ITEM_TRIPLE_SHELL, ITEM_TRIPLE_BANANA, ITEM_TRIPLE_TARAI, ITEM_TRIPLE_ENMAKU,
     ITEM_TRIPLE_TERESA, ITEM_TRIPLE_PIE,
 };
-static const int CardSaveData_Parser_rodata_8031595C[6] = {
+static const int sItemPoolTripleB[6] = {
     ITEM_TRIPLE_GABYOU, ITEM_TRIPLE_KAKUKAKU_TIYA, ITEM_TRIPLE_HARISENBON, ITEM_TRIPLE_TATUMAKI,
     ITEM_TRIPLE_KURO_KOURA, ITEM_TRIPLE_RAKUGAKI_PEN,
 };
-static const struct CardPoolItemLists { int special[3]; struct { const void *items; int count; } lists[7]; } lbl_80315974 = {
-    {63, 51, 58}, {
-        {CardSaveData_Parser_rodata_80315774, 61},
+/* The item pools by kind; the last list is the three gold items at the start. */
+static const struct CardPoolItemLists { int gold[3]; struct { const void *items; int count; } lists[7]; } sItemPoolLists = {
+    {ITEM_GOLD_KOURA, ITEM_GOLD_BANANA, ITEM_GOLD_TARAI}, {
+        {sItemPoolNormal, 61},
         {CardSaveData_Parser_rodata_8031587C, 44},
-        {CardSaveData_Parser_rodata_80315944, 6},
-        {CardSaveData_Parser_rodata_8031595C, 6},
-        {CardSaveData_Parser_rodata_80315868, 5},
+        {sItemPoolTripleA, 6},
+        {sItemPoolTripleB, 6},
+        {sItemPoolNamco, 5},
         {CardSaveData_Parser_rodata_8031592C, 6},
-        {&lbl_80315974, 3},
+        {&sItemPoolLists, 3},
     }
 };
 SHARED_STATIC const int g_cardSlotItems[60] = {
@@ -227,7 +228,7 @@ SHARED_STATIC const int kVariantItems5[13] = {
 static const struct CardUnlockTable {
     CardUnlockRule rules[203];
     char names[8][12];
-} lbl_803160C0 = {
+} sCardUnlockTable = {
     {
         { 36, 36, 49, 1, 0 },
         { 95, 40, 73, 5, 0 },

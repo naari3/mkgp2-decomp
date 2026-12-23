@@ -41,6 +41,8 @@ struct ItemWorkCommon {
         float tether;
         float angle;
         float lift;     /* hop over the kart hit: height */
+        float spin;     /* spinning down: turn per frame */
+        float step;     /* blend step per frame (for u14.t) */
     } u18;
     /* 0x01C */ union {
         float f;

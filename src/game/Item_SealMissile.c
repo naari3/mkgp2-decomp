@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/types/HSD_JObj.h"
 #include "game/GameIds.h"
 #include "game/DrawEffectAccess.h"
 #include "game/types/ItemObject.h"
@@ -201,7 +202,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
         Vec3_Copy(&self->position, &target);
         switch (self->subStep) {
         case 0:
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, (char *)"item_null2_joint", 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, (char *)"item_null2_joint", JOBJ_HIDDEN, 1);
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             self->sprite.flags = 4;
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
@@ -352,7 +353,7 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
             Vec2_RotateY(&self->velocity, &self->velocity, self->rotation.y);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 4, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 1.0f);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, (char *)"item_null2_joint", 0x10, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, (char *)"item_null2_joint", JOBJ_HIDDEN, 0);
             w->timers[0] = 10;
             Vec3_Subtract_DestFirst(&w->anchor, &self->position, &rootPos);
             Vec3_Copy(&w->motion, &self->velocity);
@@ -439,7 +440,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
         Vec3_Copy(&self->position, &target);
         switch (self->subStep) {
         case 0:
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, (char *)"item_kase_joint", 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, (char *)"item_kase_joint", JOBJ_HIDDEN, 1);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 1.0f);
             w->timers[0] = 1200;
@@ -541,7 +542,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
             Vec2_RotateY(&self->velocity, &self->velocity, self->rotation.y);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 4, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 1.0f);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, (char *)"item_kase_joint", 0x10, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, (char *)"item_kase_joint", JOBJ_HIDDEN, 0);
             w->timers[0] = 10;
             Vec3_Subtract_DestFirst(&w->anchor, &self->position, &rootPos);
             Vec3_Copy(&w->motion, &self->velocity);

@@ -49,7 +49,7 @@ extern void GXSetCurrentMtx(u32 id);
 extern void GXLoadPosMtxImm(Mtx mtx, u32 id);
 extern void GXLoadNrmMtxImm(Mtx mtx, u32 id);
 extern void GXLoadTexMtxImm(Mtx mtx, u32 id, int type);
-extern void *_HSD_TObjGetCurrentByType(void *tobj, u32 mapping);
+extern void *_HSD_TObjGetCurrentByType(struct HSD_TObj *tobj, u32 mapping);
 struct TECnst;
 void GXChannel_PushChannelColors(struct TECnst *clist);
 extern void GXCallDisplayList(void *list, u32 nbytes);

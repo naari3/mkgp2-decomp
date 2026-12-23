@@ -32,6 +32,7 @@
 #include "game/misc3d/Draw2D.h"
 #include "game/types/bitfields.h"
 #include "game/types/size_t.h"
+#include <list>
 #include "game/singleton.h"
 #include "game/types/DrawEffect.h"
 #include "game/types/HSD_JObj.h"
@@ -51,8 +52,6 @@
 /* The animated-camera 3D scenes (SceneCache_AcquireACamera, the sales
  * reels); defined below with clCamera. */
 class clACamera;
-
-struct ObjListSet;
 
 struct VfxVec;
 struct GXColorB {
@@ -116,8 +115,6 @@ void SpriteHandle_ResetAll(void);
 void *SceneCache_AcquireNormal(void *spr, int phase);
 void *SceneCache_AcquireModel(void *spr, int phase);
 void *SceneCache_AcquireACamera(void *spr, int phase);
-extern void __ct__10SceneListAFv(struct List *l);
-extern void __ct__8SprListCFv(struct List *l);
 char *AmSys_GetInfo(void);
 int isJapanese(void);
 extern unsigned int g_kartStartSlot;
@@ -291,15 +288,11 @@ extern void GXLoadTexObj(void *obj, int id);
 extern void GXSetTexCoordGen2(int dst, int func, int src, unsigned long mtx, unsigned char normalize, unsigned long postmtx);
 extern void NamCamTexture_Restore(void *p);
 extern void __destroy_arr(void *, void *, unsigned long, unsigned long);
-ListPos ObjList_EraseRange(List *l, ListPos first, ListPos last);
-ListPos CacheList_EraseRange(List *l, ListPos first, ListPos last);
 void ItemEffectBus_ApplyItemEventClear(void *bus, int item);
 void ItemEffectBus_ApplyItemEventSet(void *bus, int item, int a);
 void TornadoEffect_ApplyItemVisual_Primary(void *e, int item);
 void TornadoEffect_ApplyItemVisual_Secondary(void *e, int item, int a);
 void TornadoEffect_ResumeTireEffect(void *e, float v);
-ListPos CacheList_Insert(List *l, const ListPos &pos, const struct ListValue &value);
-struct LPos LList_Insert(struct LList *l, const struct LPos &pos, const struct LValue &value);
 void G2DNodeDesc_ctor(void *d);
 void HSD_JObjClearFlagsAll(void *j, int flags);
 void HSD_JObjDispAll(void *j, int a, int b, int c);
@@ -386,60 +379,6 @@ struct CourseItemEvent {
     unsigned char set;
 };
 
-struct SetLLink {
-    struct SetLNode *prev;
-    struct SetLNode *next;
-};
-
-struct SetLNode : SetLLink {
-    void *obj;
-    char data[4];
-};
-
-class SetLIter {
-public:
-    SetLNode *n;
-    SetLIter(SetLNode *p) : n(p) {}
-    SetLIter(const SetLIter &o) : n(o.n) {}
-};
-
-struct SetSubList;
-extern "C" SetLIter SetSubList_EraseRange(SetSubList *l, SetLIter b, SetLIter e);
-
-struct SetSubList {
-    unsigned int size;
-    SetLLink anchor;
-    SetLNode *begin() { return anchor.next; }
-    SetLNode *end() { return (SetLNode *)&anchor; }
-    void clear() { SetSubList_EraseRange(this, begin(), end()); }
-};
-
-extern "C" void GX_EndDraw(int a);
-extern "C" void GX_BeginDraw(void);
-
-struct ObjListSet {
-    char pad0[0x18];
-    SetSubList sub[2];
-    void FlushLayer(unsigned int layer) {
-        if (layer < 2 && sub[layer].size != 0) {
-            SetLNode *e;
-            SetLNode *n;
-            GX_EndDraw(0);
-            e = sub[layer].end();
-            for (n = sub[layer].begin(); n != e; n = n->next) {
-                ((TPLHolder *)n->obj)->DrawAtZ((G2DSprite *)n->data, -1.0f);
-            }
-            GX_BeginDraw();
-            sub[layer].clear();
-        }
-    }
-    void FlushAll() {
-        unsigned int i;
-        for (i = 0; i < 2; i++) {
-            FlushLayer(i);
-        }
-    }
-};
 
 #include "game/types/HsdObj.h"
 
@@ -496,11 +435,6 @@ void clCSSceneAttract_DebugPrint(void);
 void *clCSSceneAttract_Create(void);
 extern "C" void RaceScene_LoadModeModel(clCSPartsSales2 *self, int mode);
 void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
-struct ObjListSetFull;
-ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag);
-void *__ct__9LayerListFv(void *l);
-ListHead *__dt__8SprListCFv(ListHead *self, short flag);
-ListHead *__dt__10SceneListAFv(ListHead *self, short flag);
 
 }
 
@@ -696,8 +630,6 @@ extern const char *g_attractKindNames[15] = {
 #include "game/types/ListNode.h"
 #include "game/types/ListIter.h"
 #include "game/types/List.h"
-extern "C" List *__dt__9LayerListFv(List *self, short flag);
-
 /* TOP-END */
 
 extern "C" {
@@ -763,36 +695,40 @@ public:
     TornadoFx(int a, void *kart, float x, float y, int id, int b, float z);
 };
 
-struct SprNodeBase {
-    SprNodeBase *prev;
-    SprNodeBase *next;
+struct SceneCacheEntry {
+    unsigned int key;  /* id | type << 29 */
+    int refCount;
+    void *obj;
 };
 
-struct SprNode : SprNodeBase {
-    unsigned int key;
-    int ref;
-    void *res;
-};
-
-struct SprList {
-    unsigned int count;
-    SprNodeBase end;
-};
-
-struct SprIter {
-    SprNodeBase *n;
-};
-struct SprScene {
-    char pad0[0xC];
-    SprList cache;
-    SprList layers[2];
-    void Draw(unsigned int layer, unsigned int id, unsigned int flags, float x, float y, float sx, float sy, float rot, float r, float g, float b, float a);
-};
-
+/* A sprite texture file, shared by reference count; key indexes
+ * g_attractSpriteFiles. */
 struct SprCacheVal {
     unsigned int key;
     int ref;
     void *res;
+};
+
+/* A G2DSprite's storage (0x94 bytes). G2DSprite's destructor is out of line
+ * in this tree, and the list's erase calls nothing, so this view keeps it
+ * out; the copy is G2DSprite's assignment. */
+struct SprDraw {
+    char pad0[0x2C];
+    int f2C;            /* G2DDrawDesc::drawMode */
+    char pad30[0x94 - 0x30];
+    SprDraw() {}
+    SprDraw(const SprDraw &o) { *(G2DSprite *)this = *(const G2DSprite *)&o; }
+};
+
+/* One queued sprite draw: its texture holder and sprite. */
+struct SprInst {
+    void *res;
+    SprDraw d;
+    SprInst(void *r) {
+        G2DNodeDesc_ctor(&d);
+        res = r;
+    }
+    ~SprInst();
 };
 
 class SprRes {
@@ -801,23 +737,93 @@ public:
     SprRes(char *name);
 };
 
-static inline void SprCache_Insert(SprList *l, SprCacheVal *v) {
-    SprIter ret;
-    SprIter pos;
-    pos.n = &l->end;
-    ((void (*)(void *, void *, void *, const void *))CacheList_Insert)(&ret, l, &pos, v);
-}
+static inline void *SprCache_Get(std::list<SprCacheVal> *cache, unsigned int key);
 
-static inline void *SprCache_Get(SprList *cache, unsigned int key) {
-    SprNodeBase *n;
+
+extern "C" void TPLHolder_dtor(void *obj, int flag);
+extern "C" void GX_EndDraw(int a);
+extern "C" void GX_BeginDraw(void);
+
+/* The attract parts' resources: scene objects and sprite textures cached
+ * by key, and two layers of sprite draws queued for the frame. */
+class SprScene {
+public:
+    std::list<SceneCacheEntry> scenes;
+    std::list<SprCacheVal> cache;
+    std::list<SprInst> layers[2];
+
+    ~SprScene();
+    void Draw(unsigned int layer, unsigned int id, unsigned int flags, float x, float y, float sx, float sy, float rot, float r, float g, float b, float a);
+    void Preload(unsigned int i) {
+        if (i < 80) {
+            SprCache_Get(&cache, g_attractSprites[i].key);
+        }
+    }
+    void FlushLayer(unsigned int layer) {
+        if (layer < 2 && layers[layer].size() != 0) {
+            std::list<SprInst>::iterator e;
+            std::list<SprInst>::iterator n;
+            GX_EndDraw(0);
+            e = layers[layer].end();
+            for (n = layers[layer].begin(); n != e; ++n) {
+                ((TPLHolder *)n->res)->DrawAtZ((G2DSprite *)&n->d, -1.0f);
+            }
+            GX_BeginDraw();
+            layers[layer].clear();
+        }
+    }
+    /* Frees the textures no sprite asked for since the last call. */
+    void ReleaseUnused() {
+        if (cache.size() != 0) {
+            std::list<SprCacheVal>::iterator n = cache.begin();
+            std::list<SprCacheVal>::iterator e = cache.end();
+            while (n != e) {
+                if ((*n).ref > 0) {
+                    (*n).ref = 0;
+                } else {
+                    if ((*n).res != 0) {
+                        TPLHolder_dtor((*n).res, 1);
+                    }
+                    n = cache.erase(n);
+                    continue;
+                }
+                ++n;
+            }
+        }
+    }
+    void ClearLayers() {
+        for (int i = 0; i < 2; i++) {
+            layers[i].clear();
+        }
+    }
+    void FreeSprites() {
+        while (cache.size() != 0) {
+            SprCacheVal &v = *cache.begin();
+            if (v.res != 0) {
+                TPLHolder_dtor(v.res, 1);
+            }
+            cache.erase(cache.begin());
+        }
+    }
+    void FreeScenes();
+    void FlushAll() {
+        unsigned int i;
+        for (i = 0; i < 2; i++) {
+            FlushLayer(i);
+        }
+    }
+};
+
+static inline void *SprCache_Get(std::list<SprCacheVal> *cache, unsigned int key) {
     if (key >= 12) {
         return 0;
     }
-    if (cache->count != 0) {
-        for (n = cache->end.next; n != &cache->end; n = n->next) {
-            if (((SprNode *)n)->key == key) {
-                ((SprNode *)n)->ref++;
-                return ((SprNode *)n)->res;
+    if (cache->size() != 0) {
+        for (std::list<SprCacheVal>::iterator n = cache->begin(); n != cache->end(); ++n) {
+            SprCacheVal &v = *n;
+            if (v.key == key) {
+                v.ref++;
+                return v.res;
             }
         }
     }
@@ -826,7 +832,7 @@ static inline void *SprCache_Get(SprList *cache, unsigned int key) {
         v.key = key;
         v.ref = 1;
         v.res = new SprRes((char *)g_attractSpriteFiles[key]);
-        SprCache_Insert(cache, &v);
+        cache->push_back(v);
         return v.res;
     }
 }
@@ -861,38 +867,6 @@ public:
     DemoCam(void *kart);
 };
 
-class SceneListA {
-public:
-    char data[0xC];
-    SceneListA();
-    ~SceneListA();
-};
-
-class SprListC : public SprList {
-public:
-    SprListC();
-    ~SprListC();
-};
-
-class LayerList {
-public:
-    char data[0xC];
-    LayerList();
-    ~LayerList();
-};
-
-class SprSceneC {
-public:
-    SceneListA scenes;
-    SprListC cache;
-    LayerList layers[2];
-
-    void Preload(unsigned int i) {
-        if (i < 80) {
-            SprCache_Get(&cache, g_attractSprites[i].key);
-        }
-    }
-};
 
 class clCSPartsExplain : public clCSSceneAttract::clTaskInterface {
 public:
@@ -919,13 +893,12 @@ public:
     unsigned char hidden[2];
     char pad46[2];
     DemoCam *marker;
-    SprSceneC *cache;
+    SprScene *cache;
 
     clCSPartsExplain();
 };
 
-struct SceneCacheList;
-extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsigned int type);
+extern "C" void *SceneCache_Acquire(SprScene *set, unsigned int id, unsigned int type);
 
 /* ---- formerly SceneCache_AcquireNormal.c ---- */
 
@@ -947,46 +920,11 @@ void operator delete(void *);
 
 #include "game/types/LObjList.h"
 
-struct SceneCacheEntry {
-    unsigned int key;  /* id | type << 29 */
-    int refCount;
-    void *obj;
-};
-
-struct SceneCacheLink {
-    SceneCacheLink *prev;
-    SceneCacheLink *next;
-};
-
-struct SceneCacheNode : SceneCacheLink {
-    SceneCacheEntry entry;
-};
-
-struct SceneCacheIter {
-    SceneCacheIter(SceneCacheLink *n) : node(n) {}
-    SceneCacheLink *node;
-};
-
-struct SceneCacheList {
-    unsigned int count;
-    SceneCacheLink anchor;
-    SceneCacheIter end() { return SceneCacheIter(&anchor); }
-    SceneCacheIter insert(const SceneCacheIter &pos, const SceneCacheEntry &entry);
-};
 
 /* ---- formerly SceneCache_AcquireModel.c / SceneCache_AcquireACamera.c ---- */
 
-/* ---- formerly __dt__9LayerListFv.cpp ---- */
-/*
- * 0x8014E04C..0x8014E0C4: list holder dtor.
- */
-
 /* TOP-END */
 
-extern "C" {
-List *__dt__9LayerListFv(List *self, short flag);
-
-}
 
 /* ---- Scene_8014E0C4 ---- */
 
@@ -1030,7 +968,7 @@ public:
     unsigned char confettiOn;
     char pad1B1[3];
     VObjPair *pair;
-    ObjListSet *list;
+    SprScene *list;
     TextManager *arr;
 
     clCSPartsSales(int a);
@@ -1362,49 +1300,7 @@ static inline void TaDrawTitle(void *db, TaEntry *e, float x, float y) {
     }
 }
 
-struct ObjNode {
-    ObjNode *prev;
-    ObjNode *next;
-    unsigned int flags;
-    int pad;
-    void *obj;
-};
 
-struct ObjListSetFull {
-    ListHead objs;
-    ListHead models;
-    SetSubList sub[2];
-};
-
-extern "C" void ObjList_Erase(LIter *ret, void *list, LIter *pos);
-extern "C" void CacheList_Erase(void *ret, void *list, void *pos);
-extern "C" void TPLHolder_dtor(void *obj, int flag);
-
-static inline void ModelsDtor1(ListHead *l) {
-    if (l != 0) {
-        LIter r;
-        LIter b;
-        LIter e;
-        LNode **a = &l->last;
-        e.n = (LNode *)a;
-        b.n = a[1];
-        ((void (*)(LIter *, void *, LIter *, LIter *))CacheList_EraseRange)(&r, l, &b, &e);
-    }
-}
-static inline void ModelsDtor2(ListHead *l) { if (l != 0) ModelsDtor1(l); }
-static inline void ModelsDtor3(ListHead *l) { if (l != 0) ModelsDtor2(l); }
-static inline void ObjsDtor1(ListHead *l) {
-    if (l != 0) {
-        LIter r;
-        LIter b;
-        LIter e;
-        e.n = (LNode *)&l->last;
-        b.n = l->first;
-        ((void (*)(LIter *, void *, LIter *, LIter *))ObjList_EraseRange)(&r, l, &b, &e);
-    }
-}
-static inline void ObjsDtor2(ListHead *l) { if (l != 0) ObjsDtor1(l); }
-static inline void ObjsDtor3(ListHead *l) { if (l != 0) ObjsDtor2(l); }
 
 inline VObjPair::VObjPair() {
     int k;
@@ -1473,30 +1369,6 @@ static inline void *JObjGetMtxPtr(void *j) {
     return (char *)j + 0x44;
 }
 
-static inline void SprScene_Sweep(clCSPartsSales *self, SprNodeBase *&e) {
-    SprNodeBase *n2;
-    SprScene *spr = (SprScene *)self->list;
-    if (spr->cache.count != 0) {
-        n2 = spr->cache.end.next;
-        e = &spr->cache.end;
-        while (n2 != e) {
-            if (((SprNode *)n2)->ref > 0) {
-                ((SprNode *)n2)->ref = 0;
-            } else {
-                SprIter ret;
-                SprIter pos;
-                if (((SprNode *)n2)->res != 0) {
-                    TPLHolder_dtor(((SprNode *)n2)->res, 1);
-                }
-                pos.n = n2;
-                CacheList_Erase(&ret, &spr->cache, &pos);
-                n2 = ret.n;
-                continue;
-            }
-            n2 = n2->next;
-        }
-    }
-}
 
 static inline void CourseScene_UpdateJoints(clCSPartsSales *self) {
     int i;
@@ -1516,28 +1388,6 @@ static inline void CourseScene_UpdateJoints(clCSPartsSales *self) {
     }
 }
 
-struct SprDraw {
-    char pad0[0x2C];
-    int f2C;
-    char pad30[0x98 - 0x30];
-};
-
-struct SprInst {
-    void *res;
-    SprDraw d;
-    SprInst(void *r) {
-        G2DNodeDesc_ctor(&d);
-        res = r;
-    }
-    ~SprInst();
-};
-
-static inline void SprList_PushBack(SprList *l, SprInst *h) {
-    SprIter ret;
-    SprIter pos;
-    pos.n = &l->end;
-    ((void (*)(void *, void *, void *, const void *))LList_Insert)(&ret, l, &pos, h);
-}
 
 static inline void VObjD_SetMtx(clCSPartsKart *o, void *m) {
     PSMTXCopy(m, o->mtx);
@@ -1548,9 +1398,9 @@ static inline void VObjD_SetMtx(clCSPartsKart *o, void *m) {
 
 #define SPR ((SprScene *)this->cache)
 
-static inline void CourseDraw(clCSPartsExplain *self, unsigned int id, unsigned int flags, float x, float y, float a) {
-    ((SprScene *)self->cache)->Draw(0, id, flags, x, y, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, a);
-}
+/* An unscaled, unrotated, untinted layer-0 sprite of clCSPartsExplain. */
+#define COURSE_DRAW(id, flags, x, y, a) \
+    this->cache->Draw(0, id, flags, x, y, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, a)
 
 extern "C" void *clCSPartsExplain_Create(void);
 extern "C" void *SceneCache_AcquireNormal(void *p0, int p1);
@@ -1561,10 +1411,6 @@ extern "C" void clCSSceneAttract_DebugPrint(void);
 extern "C" void *clCSSceneAttract_Create(void);
 extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg);
 extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
-extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag);
-extern "C" void *__ct__9LayerListFv(void *l);
-extern "C" ListHead *__dt__8SprListCFv(ListHead *self, short flag);
-extern "C" ListHead *__dt__10SceneListAFv(ListHead *self, short flag);
 
 inline SprInst::~SprInst() {}
 inline void clCSSceneAttract::clTaskInterface::Draw() {}
@@ -1572,46 +1418,6 @@ inline unsigned char clCSSceneAttract::clTaskInterface::IsDone() { return 1; }
 inline void clCSSceneAttract::clTaskInterface::Update() {}
 inline void clCSSceneAttract::clTaskInterface::Release() {}
 
-extern "C" ListHead *__dt__10SceneListAFv(ListHead *self, short flag) {
-    if (self != 0) {
-        if (self != 0) {
-            if (self != 0) {
-                LIter e;
-                LIter b;
-                LIter r;
-                e.n = (LNode *)&self->last;
-                b.n = self->first;
-                ((void (*)(LIter *, void *, LIter *, LIter *))ObjList_EraseRange)(&r, self, &b, &e);
-            }
-        }
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
-extern "C" ListHead *__dt__8SprListCFv(ListHead *self, short flag) {
-    if (self != 0) {
-        if (self != 0) {
-            if (self != 0) {
-                LIter e;
-                LIter b;
-                LIter r;
-                e.n = (LNode *)&self->last;
-                b.n = self->first;
-                ((void (*)(LIter *, void *, LIter *, LIter *))CacheList_EraseRange)(&r, self, &b, &e);
-            }
-        }
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
-extern "C" void *__ct__9LayerListFv(void *l) {
-    CardBrowseList_Init(l);
-    return l;
-}
 inline void clCSPartsNamcam::Draw() {
     clCSPartsNamcam *self = this;
     SpriteHandle_DrawSingleLayer(0);
@@ -1752,7 +1558,7 @@ inline void clCSPartsExplain::Draw() {
         }
         this->cam->Render();
     }
-    ((ObjListSet *)this->cache)->FlushAll();
+    this->cache->FlushAll();
     if (this->alpha > 0.0f) {
         DrawColoredQuad(0, 0, 0, (int)(255.0f * this->alpha), 0.0f, 0.0f, 640.0f, 480.0f);
     }
@@ -1765,9 +1571,6 @@ inline void clCSPartsExplain::Update() {
     int i;
     unsigned int n;
     void *jobj;
-    SprNodeBase *e;
-    SprScene *spr;
-    SprNodeBase *n2;
     float t;
     float fade;
     float s;
@@ -1855,29 +1658,29 @@ inline void clCSPartsExplain::Update() {
             s = -s;
         }
         if (this->mode == 1) {
-            CourseDraw(this, 0x46, 0, 169.5f, 121.5f, fade);
-            CourseDraw(this, 0x47, 0, 208.0f, 129.5f, fade);
-            CourseDraw(this, 0x47, 0, 240.0f, 129.5f, fade);
-            CourseDraw(this, 0x47, 0, 272.0f, 129.5f, fade);
-            CourseDraw(this, 0x47, 0, 304.0f, 129.5f, fade);
-            CourseDraw(this, 0x47, 0, 336.0f, 129.5f, fade);
-            CourseDraw(this, 0x48, 0, 372.0f, 129.5f, fade);
-            CourseDraw(this, 0x44, 0, 272.0f, 132.0f, fade);
-            CourseDraw(this, 0x49, 0, 281.5f, 207.5f, fade);
-            CourseDraw(this, 0x4A, 1, 313.0f, 239.0f, fade * s);
+            COURSE_DRAW(0x46, 0, 169.5f, 121.5f, fade);
+            COURSE_DRAW(0x47, 0, 208.0f, 129.5f, fade);
+            COURSE_DRAW(0x47, 0, 240.0f, 129.5f, fade);
+            COURSE_DRAW(0x47, 0, 272.0f, 129.5f, fade);
+            COURSE_DRAW(0x47, 0, 304.0f, 129.5f, fade);
+            COURSE_DRAW(0x47, 0, 336.0f, 129.5f, fade);
+            COURSE_DRAW(0x48, 0, 372.0f, 129.5f, fade);
+            COURSE_DRAW(0x44, 0, 272.0f, 132.0f, fade);
+            COURSE_DRAW(0x49, 0, 281.5f, 207.5f, fade);
+            COURSE_DRAW(0x4A, 1, 313.0f, 239.0f, fade * s);
         } else {
-            CourseDraw(this, 0x1C, 0, 169.5f, 121.5f, fade);
-            CourseDraw(this, 0x1D, 0, 208.0f, 129.5f, fade);
-            CourseDraw(this, 0x1D, 0, 240.0f, 129.5f, fade);
-            CourseDraw(this, 0x1D, 0, 272.0f, 129.5f, fade);
-            CourseDraw(this, 0x1D, 0, 304.0f, 129.5f, fade);
-            CourseDraw(this, 0x1D, 0, 336.0f, 129.5f, fade);
-            CourseDraw(this, 0x1D, 0, 368.0f, 129.5f, fade);
-            CourseDraw(this, 0x1D, 0, 400.0f, 129.5f, fade);
-            CourseDraw(this, 0x1E, 0, 436.0f, 129.5f, fade);
-            CourseDraw(this, 0x1A, 0, 310.0f, 132.0f, fade);
-            CourseDraw(this, 0x1F, 0, 281.5f, 207.5f, fade);
-            CourseDraw(this, 0x20, 1, 313.0f, 239.0f, fade * s);
+            COURSE_DRAW(0x1C, 0, 169.5f, 121.5f, fade);
+            COURSE_DRAW(0x1D, 0, 208.0f, 129.5f, fade);
+            COURSE_DRAW(0x1D, 0, 240.0f, 129.5f, fade);
+            COURSE_DRAW(0x1D, 0, 272.0f, 129.5f, fade);
+            COURSE_DRAW(0x1D, 0, 304.0f, 129.5f, fade);
+            COURSE_DRAW(0x1D, 0, 336.0f, 129.5f, fade);
+            COURSE_DRAW(0x1D, 0, 368.0f, 129.5f, fade);
+            COURSE_DRAW(0x1D, 0, 400.0f, 129.5f, fade);
+            COURSE_DRAW(0x1E, 0, 436.0f, 129.5f, fade);
+            COURSE_DRAW(0x1A, 0, 310.0f, 132.0f, fade);
+            COURSE_DRAW(0x1F, 0, 281.5f, 207.5f, fade);
+            COURSE_DRAW(0x20, 1, 313.0f, 239.0f, fade * s);
         }
     }
 
@@ -1895,31 +1698,31 @@ inline void clCSPartsExplain::Update() {
             n = 9 - n;
         }
         if (this->mode == 1) {
-            CourseDraw(this, 0x46, 0, 169.5f, 111.5f, fade);
-            CourseDraw(this, 0x47, 0, 208.0f, 119.5f, fade);
-            CourseDraw(this, 0x47, 0, 240.0f, 119.5f, fade);
-            CourseDraw(this, 0x47, 0, 272.0f, 119.5f, fade);
-            CourseDraw(this, 0x47, 0, 304.0f, 119.5f, fade);
-            CourseDraw(this, 0x47, 0, 336.0f, 119.5f, fade);
-            CourseDraw(this, 0x47, 0, 368.0f, 119.5f, fade);
-            CourseDraw(this, 0x47, 0, 400.0f, 119.5f, fade);
-            CourseDraw(this, 0x47, 0, 432.0f, 119.5f, fade);
-            CourseDraw(this, 0x48, 0, 468.0f, 119.5f, fade);
-            CourseDraw(this, 0x45, 0, 364.0f, 122.0f, fade);
-            CourseDraw(this, n + 0x3E, 0, 213.0f, 121.0f, fade);
+            COURSE_DRAW(0x46, 0, 169.5f, 111.5f, fade);
+            COURSE_DRAW(0x47, 0, 208.0f, 119.5f, fade);
+            COURSE_DRAW(0x47, 0, 240.0f, 119.5f, fade);
+            COURSE_DRAW(0x47, 0, 272.0f, 119.5f, fade);
+            COURSE_DRAW(0x47, 0, 304.0f, 119.5f, fade);
+            COURSE_DRAW(0x47, 0, 336.0f, 119.5f, fade);
+            COURSE_DRAW(0x47, 0, 368.0f, 119.5f, fade);
+            COURSE_DRAW(0x47, 0, 400.0f, 119.5f, fade);
+            COURSE_DRAW(0x47, 0, 432.0f, 119.5f, fade);
+            COURSE_DRAW(0x48, 0, 468.0f, 119.5f, fade);
+            COURSE_DRAW(0x45, 0, 364.0f, 122.0f, fade);
+            COURSE_DRAW(n + 0x3E, 0, 213.0f, 121.0f, fade);
         } else {
-            CourseDraw(this, 0x1C, 0, 169.5f, 111.5f, fade);
-            CourseDraw(this, 0x1D, 0, 208.0f, 119.5f, fade);
-            CourseDraw(this, 0x1D, 0, 240.0f, 119.5f, fade);
-            CourseDraw(this, 0x1D, 0, 272.0f, 119.5f, fade);
-            CourseDraw(this, 0x1D, 0, 304.0f, 119.5f, fade);
-            CourseDraw(this, 0x1D, 0, 336.0f, 119.5f, fade);
-            CourseDraw(this, 0x1D, 0, 368.0f, 119.5f, fade);
-            CourseDraw(this, 0x1D, 0, 400.0f, 119.5f, fade);
-            CourseDraw(this, 0x1D, 0, 432.0f, 119.5f, fade);
-            CourseDraw(this, 0x1E, 0, 468.0f, 119.5f, fade);
-            CourseDraw(this, 0x1B, 0, 364.0f, 122.0f, fade);
-            CourseDraw(this, n + 0x14, 0, 213.0f, 121.0f, fade);
+            COURSE_DRAW(0x1C, 0, 169.5f, 111.5f, fade);
+            COURSE_DRAW(0x1D, 0, 208.0f, 119.5f, fade);
+            COURSE_DRAW(0x1D, 0, 240.0f, 119.5f, fade);
+            COURSE_DRAW(0x1D, 0, 272.0f, 119.5f, fade);
+            COURSE_DRAW(0x1D, 0, 304.0f, 119.5f, fade);
+            COURSE_DRAW(0x1D, 0, 336.0f, 119.5f, fade);
+            COURSE_DRAW(0x1D, 0, 368.0f, 119.5f, fade);
+            COURSE_DRAW(0x1D, 0, 400.0f, 119.5f, fade);
+            COURSE_DRAW(0x1D, 0, 432.0f, 119.5f, fade);
+            COURSE_DRAW(0x1E, 0, 468.0f, 119.5f, fade);
+            COURSE_DRAW(0x1B, 0, 364.0f, 122.0f, fade);
+            COURSE_DRAW(n + 0x14, 0, 213.0f, 121.0f, fade);
         }
     }
 
@@ -1937,39 +1740,39 @@ inline void clCSPartsExplain::Update() {
             s = -s;
         }
         if (this->mode == 1) {
-            CourseDraw(this, 0x46, 0, 209.5f, 121.5f, fade);
-            CourseDraw(this, 0x47, 0, 248.0f, 129.5f, fade);
-            CourseDraw(this, 0x47, 0, 280.0f, 129.5f, fade);
-            CourseDraw(this, 0x47, 0, 312.0f, 129.5f, fade);
-            CourseDraw(this, 0x47, 0, 344.0f, 129.5f, fade);
-            CourseDraw(this, 0x47, 0, 376.0f, 129.5f, fade);
-            CourseDraw(this, 0x48, 0, 412.0f, 129.5f, fade);
-            CourseDraw(this, 0x43, 0, 312.5f, 132.0f, fade);
-            CourseDraw(this, 0x49, 0, 281.5f, 207.5f, fade);
-            CourseDraw(this, 0x4A, 1, 313.0f, 239.0f, fade * s);
+            COURSE_DRAW(0x46, 0, 209.5f, 121.5f, fade);
+            COURSE_DRAW(0x47, 0, 248.0f, 129.5f, fade);
+            COURSE_DRAW(0x47, 0, 280.0f, 129.5f, fade);
+            COURSE_DRAW(0x47, 0, 312.0f, 129.5f, fade);
+            COURSE_DRAW(0x47, 0, 344.0f, 129.5f, fade);
+            COURSE_DRAW(0x47, 0, 376.0f, 129.5f, fade);
+            COURSE_DRAW(0x48, 0, 412.0f, 129.5f, fade);
+            COURSE_DRAW(0x43, 0, 312.5f, 132.0f, fade);
+            COURSE_DRAW(0x49, 0, 281.5f, 207.5f, fade);
+            COURSE_DRAW(0x4A, 1, 313.0f, 239.0f, fade * s);
         } else {
-            CourseDraw(this, 0x1C, 0, 209.5f, 121.5f, fade);
-            CourseDraw(this, 0x1D, 0, 248.0f, 129.5f, fade);
-            CourseDraw(this, 0x1D, 0, 280.0f, 129.5f, fade);
-            CourseDraw(this, 0x1D, 0, 312.0f, 129.5f, fade);
-            CourseDraw(this, 0x1D, 0, 344.0f, 129.5f, fade);
-            CourseDraw(this, 0x1D, 0, 376.0f, 129.5f, fade);
-            CourseDraw(this, 0x1E, 0, 412.0f, 129.5f, fade);
-            CourseDraw(this, 0x19, 0, 313.0f, 132.0f, fade);
-            CourseDraw(this, 0x1F, 0, 281.5f, 207.5f, fade);
-            CourseDraw(this, 0x20, 1, 313.0f, 239.0f, fade * s);
+            COURSE_DRAW(0x1C, 0, 209.5f, 121.5f, fade);
+            COURSE_DRAW(0x1D, 0, 248.0f, 129.5f, fade);
+            COURSE_DRAW(0x1D, 0, 280.0f, 129.5f, fade);
+            COURSE_DRAW(0x1D, 0, 312.0f, 129.5f, fade);
+            COURSE_DRAW(0x1D, 0, 344.0f, 129.5f, fade);
+            COURSE_DRAW(0x1D, 0, 376.0f, 129.5f, fade);
+            COURSE_DRAW(0x1E, 0, 412.0f, 129.5f, fade);
+            COURSE_DRAW(0x19, 0, 313.0f, 132.0f, fade);
+            COURSE_DRAW(0x1F, 0, 281.5f, 207.5f, fade);
+            COURSE_DRAW(0x20, 1, 313.0f, 239.0f, fade * s);
         }
     }
 
     if (this->mode == 1) {
-        CourseDraw(this, 0x4B, 0, 506.0f, 400.0f, 1.0f);
+        COURSE_DRAW(0x4B, 0, 506.0f, 400.0f, 1.0f);
         if (this->blink >= 30.0f) {
-            CourseDraw(this, 0x4C, 0, 532.0f, 401.0f, 1.0f);
+            COURSE_DRAW(0x4C, 0, 532.0f, 401.0f, 1.0f);
         }
     } else if (this->blink < 30.0f) {
-        CourseDraw(this, 0x21, 0, 533.5f, 400.0f, 1.0f);
+        COURSE_DRAW(0x21, 0, 533.5f, 400.0f, 1.0f);
     } else {
-        CourseDraw(this, 0x22, 0, 533.5f, 400.0f, 1.0f);
+        COURSE_DRAW(0x22, 0, 533.5f, 400.0f, 1.0f);
     }
     if ((this->blink += 1.0f) >= 60.0f) {
         this->blink = 0.0f;
@@ -1990,29 +1793,7 @@ inline void clCSPartsExplain::Update() {
         VfxSlotMgr_Update(eye, target);
     }
     GXDrawDone();
-    {
-        spr = SPR;
-        if (spr->cache.count != 0) {
-            e = &spr->cache.end;
-            n2 = spr->cache.end.next;
-            while (n2 != e) {
-                if (((SprNode *)n2)->ref > 0) {
-                    ((SprNode *)n2)->ref = 0;
-                } else {
-                    SprIter pos;
-                    SprIter ret;
-                    if (((SprNode *)n2)->res != 0) {
-                        TPLHolder_dtor(((SprNode *)n2)->res, 1);
-                    }
-                    pos.n = n2;
-                    CacheList_Erase(&ret, &spr->cache, &pos);
-                    n2 = ret.n;
-                    continue;
-                }
-                n2 = n2->next;
-            }
-        }
-    }
+    this->cache->ReleaseUnused();
     {
         const float fadeLen = g_attractFadeFrames;
         if (this->t < fadeLen) {
@@ -2041,7 +1822,7 @@ inline clCSPartsExplain::~clCSPartsExplain() {
     if (this->stage != 0) {
         Object_DtorWithGXSync(this->stage, 1);
     }
-    ObjListSetFull_Destroy((ObjListSetFull *)this->cache, 1);
+    delete this->cache;
     delete g_itemBoxManager;
     g_itemBoxManager = 0;
     CoinSystem_Shutdown();
@@ -2106,7 +1887,13 @@ inline void clCSPartsSales::Draw() {
 inline unsigned char clCSPartsSales::IsDone() {
     return state == 9;
 }
-void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int flags, float x, float y, float sx, float sy, float rot, float r, float g, float b, float a) {
+/* push_back, written out: list<SprInst>::push_back is only instantiated
+ * after Draw is compiled, too late to be expanded in it. */
+static inline void SprList_PushBack(std::list<SprInst> *l, SprInst *h) {
+    l->insert(l->end(), *h);
+}
+
+inline void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int flags, float x, float y, float sx, float sy, float rot, float r, float g, float b, float a) {
     float hw;
     float hh;
     void *res;
@@ -2160,7 +1947,6 @@ void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int flags, flo
 }
 inline void clCSPartsSales::Update() {
     int i;
-    SprNodeBase *e;
     unsigned int n;
 
     if (this->state == 9) {
@@ -2267,7 +2053,7 @@ inline void clCSPartsSales::Update() {
                     CourseSprKey *b = &k[j];
                     CourseSprKey *a = b - 1;
                     float f = (this->t - a->time) / (b->time - a->time);
-                    ((SprScene *)this->list)->Draw(0, id, flags,
+                    this->list->Draw(0, id, flags,
                                 f * (b->x - a->x) + a->x, f * (b->y - a->y) + a->y,
                                 f * (b->sx - a->sx) + a->sx, f * (b->sy - a->sy) + a->sy,
                                 f * (b->rot - a->rot) + a->rot, f * (b->r - a->r) + a->r,
@@ -2333,7 +2119,7 @@ inline void clCSPartsSales::Update() {
         VfxSlotMgr_Update(eye, target);
     }
     GXDrawDone();
-    SprScene_Sweep(this, e);
+    this->list->ReleaseUnused();
     this->t += 1.0f;
     {
         const float fadeLen = g_attractFadeFrames;
@@ -2347,64 +2133,36 @@ inline void clCSPartsSales::Update() {
         this->state = 9;
     }
 }
-extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag) {
-    if (o != 0) {
-        int i;
-        ObjListSetFull *c;
-        for (i = 0, c = o; i < 2; i++) {
-            SetSubList *l = &c->sub[0];
-            l->clear();
-            c = (ObjListSetFull *)((char *)c + sizeof(SetSubList));
-        }
-        while ((unsigned int)o->models.count != 0) {
-            ObjNode *n = (ObjNode *)o->models.first;
-            if (n->obj != 0) {
-                TPLHolder_dtor(n->obj, 1);
-            }
-            {
-                LIter p;
-                LIter r;
-                p.n = o->models.first;
-                CacheList_Erase(&r, &o->models, &p);
-            }
-        }
-        while ((unsigned int)o->objs.count != 0) {
-            ObjNode *n = (ObjNode *)o->objs.first;
-            void *obj = n->obj;
-            if (obj != 0) {
-                switch (n->flags >> 29) {
-                case 0:
-                    Object_DtorWithGXSync(obj, 1);
-                    break;
-                case 1:
-                    delete (VObj *)obj;
-                    break;
-                case 2:
-                    delete (VObj *)obj;
-                    break;
-                case 3:
-                    delete (LObjList *)obj;
-                    break;
-                default:
-                    MemoryManager_TimedFree(obj);
-                    break;
-                }
-            }
-            {
-                LIter p;
-                LIter r;
-                p.n = o->objs.first;
-                ObjList_Erase(&r, &o->objs, &p);
+inline void SprScene::FreeScenes() {
+    while (scenes.size() != 0) {
+        SceneCacheEntry &n = *scenes.begin();
+        void *obj = n.obj;
+        if (obj != 0) {
+            switch (n.key >> 29) {
+            case 0:
+                Object_DtorWithGXSync(obj, 1);
+                break;
+            case 1:
+                delete (VObj *)obj;
+                break;
+            case 2:
+                delete (VObj *)obj;
+                break;
+            case 3:
+                delete (LObjList *)obj;
+                break;
+            default:
+                MemoryManager_TimedFree(obj);
+                break;
             }
         }
-        __destroy_arr(o->sub, (void *)__dt__9LayerListFv, 0xc, 2);
-        ModelsDtor3(&o->models);
-        ObjsDtor3(&o->objs);
-        if (flag > 0) {
-            MemoryManager_TimedFree(o);
-        }
+        scenes.erase(scenes.begin());
     }
-    return o;
+}
+inline SprScene::~SprScene() {
+    ClearLayers();
+    FreeSprites();
+    FreeScenes();
 }
 inline clCSPartsSales::~clCSPartsSales() {
     int i;
@@ -2431,7 +2189,7 @@ inline clCSPartsSales::~clCSPartsSales() {
     if (this->pair != 0) {
         delete this->pair;
     }
-    ObjListSetFull_Destroy((ObjListSetFull *)this->list, 1);
+    delete this->list;
     delete[] this->arr;
     this->arr = 0;
     delete g_drawManager;
@@ -4196,7 +3954,7 @@ clCSPartsSales::clCSPartsSales(int a)
     font = AmSys_GetInfo();
     TexMgr_SetTexture(&arr[0], "MAIN  BD ID %s", font + 0x18);
     TexMgr_SetTexture(&arr[1], "MEDIA BD ID %s", font + 0x2C);
-    list = (ObjListSet *)new SprSceneC;
+    list = new SprScene;
     SetResourceLoadingFlag(1);
     for (j = 0; j < 10; j++) {
         void *o;
@@ -4217,33 +3975,15 @@ extern "C" void *clCSPartsSales_Create(int a) {
     Frame_UpdatePerFrameState();
     return new clCSPartsSales(a);
 }
-extern "C" List *__dt__9LayerListFv(List *self, short flag)
-{
-    if (self) {
-        if (self) {
-            if (self) {
-                ListIter e, f, r;
-                e.n = &self->head;
-                f.n = self->head.next;
-                ((void (*)(ListIter *, List *, ListIter *, ListIter *))SetSubList_EraseRange)(&r, self, &f, &e);
-            }
-        }
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
+extern "C" inline void *SceneCache_AcquireACamera(void *p0, int p1) {
+    return SceneCache_Acquire((SprScene *)p0, p1, 2);
 }
-extern "C" void *SceneCache_AcquireACamera(void *p0, int p1) {
-    return SceneCache_Acquire((SceneCacheList *)p0, p1, 2);
+extern "C" inline void *SceneCache_AcquireModel(void *p0, int p1) {
+    return SceneCache_Acquire((SprScene *)p0, p1, 3);
 }
-extern "C" void *SceneCache_AcquireModel(void *p0, int p1) {
-    return SceneCache_Acquire((SceneCacheList *)p0, p1, 3);
-}
-extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsigned int type)
+extern "C" inline void *SceneCache_Acquire(SprScene *set, unsigned int id, unsigned int type)
 {
     SceneCacheEntry entry;
-    SceneCacheLink *node;
     unsigned int key;
 
     if (id >= 29 || type >= 4) {
@@ -4251,11 +3991,12 @@ extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsig
     }
 
     key = id | (type << 29);
-    if (list->count != 0) {
-        for (node = list->anchor.next; node != &list->anchor; node = node->next) {
-            if (((SceneCacheNode *)node)->entry.key == key) {
-                ((SceneCacheNode *)node)->entry.refCount++;
-                return ((SceneCacheNode *)node)->entry.obj;
+    if (set->scenes.size() != 0) {
+        for (std::list<SceneCacheEntry>::iterator node = set->scenes.begin(); node != set->scenes.end(); ++node) {
+            SceneCacheEntry &e = *node;
+            if (e.key == key) {
+                e.refCount++;
+                return e.obj;
             }
         }
     }
@@ -4294,13 +4035,11 @@ extern "C" void *SceneCache_Acquire(SceneCacheList *list, unsigned int id, unsig
         return 0;
     }
 
-    /* list->end() inline here would defer this function past SceneCache_AcquireACamera */
-    SceneCacheIter pos(&list->anchor);
-    list->insert(pos, entry);
+    set->scenes.push_back(entry);
     return entry.obj;
 }
-extern "C" void *SceneCache_AcquireNormal(void *p0, int p1) {
-    return SceneCache_Acquire((SceneCacheList *)p0, p1, 0);
+extern "C" inline void *SceneCache_AcquireNormal(void *p0, int p1) {
+    return SceneCache_Acquire((SprScene *)p0, p1, 0);
 }
 clCSPartsExplain::clCSPartsExplain()
 {
@@ -4333,7 +4072,7 @@ clCSPartsExplain::clCSPartsExplain()
         jobjs[i] = 0;
     }
     marker = new DemoCam(objs[0]->robj);
-    cache = new SprSceneC;
+    cache = new SprScene;
     SetResourceLoadingFlag(1);
     SceneCache_AcquireACamera(cache, 10);
     SceneCache_AcquireACamera(cache, 11);
@@ -4434,224 +4173,3 @@ clCSSceneAttract::clCSSceneAttract(int mode, void *arg)
  * Defined last: the functions above must not see its value, or they fold
  * it into a literal of their own. */
 extern "C" const float g_attractFadeFrames = 30.0f;
-
-/* ---- was SceneLists.cpp (0x80157940): the std::list instances this unit
- * uses, which the compiler put after the unit's own code ---- */
-/*
- * 0x80157940..0x80157DE0: std::list helpers (erase range, erase, insert, init)
- * for the object, cache and set lists of the attract / card browse scenes.
- */
-#include "game/types/size_t.h"
-
-#include "game/types/ListNode.h"
-
-#include "game/types/ListIter.h"
-
-#include "game/types/List.h"
-
-extern "C" {
-void MemoryManager_TimedFree(void *p);
-void *Alloc(unsigned long size);
-}
-
-inline void *operator new(size_t, void *p) { return p; }
-inline void operator delete(void *, void *) {}
-
-
-struct ListValue {
-    int a, b, c;
-    ListValue(const ListValue &v) : a(v.a), b(v.b), c(v.c) {}
-};
-
-struct ListValueNode {
-    ListNode link;
-    ListValue value;
-};
-
-struct ListNodeGuard {
-    ListNode **allocator;
-    ListValueNode *node;
-    ListNodeGuard(ListNode **a, ListValueNode *n) : allocator(a), node(n) {}
-    ~ListNodeGuard() { if (node) MemoryManager_TimedFree(node); }
-    ListValueNode *Release() {
-        ListValueNode *p = node;
-        node = 0;
-        return p;
-    }
-};
-
-static inline void UnlinkRange(ListNode *head, ListNode *last)
-{
-    ListNode *tail = last->prev;
-    head->prev->next = tail->next;
-    tail->next->prev = head->prev;
-}
-
-static inline ListPos InsertNode(List *l, ListNode *at, ListValueNode *node)
-{
-    at->prev->next = &node->link;
-    node->link.prev = at->prev;
-    at->prev = &node->link;
-    node->link.next = at;
-    ++l->size;
-    return ListPos(&node->link);
-}
-
-extern "C" ListPos ObjList_EraseRange(List *l, ListPos first, ListPos last)
-{
-    if (first.n == last.n) {
-        return last;
-    }
-    UnlinkRange(first.n, last.n);
-    while (first.n != last.n) {
-        ListNode *p = first.n;
-        first.n = p->next;
-        MemoryManager_TimedFree(p);
-        --l->size;
-    }
-    return last;
-}
-
-extern "C" void ObjList_Erase(LIter *ret_, void *list, LIter *it_)
-{
-    ListIter *ret = (ListIter *)ret_;
-    List *l = (List *)list;
-    ListIter *it = (ListIter *)it_;
-    ListNode *p = it->n;
-    ListNode *next = p->next;
-    ListNode *prev = p->prev;
-    it->n = next;
-    prev->next = next;
-    p->next->prev = p->prev;
-    MemoryManager_TimedFree(p);
-    ListNode *r = it->n;
-    int s = l->size;
-    l->size = --s;
-    ret->n = r;
-}
-
-extern "C" ListPos insert__14SceneCacheListFRC14SceneCacheIterRC15SceneCacheEntry(List *l, const ListPos &pos, const ListValue &value)
-{
-    ListNodeGuard guard(&l->head.prev, (ListValueNode *)Alloc(sizeof(ListValueNode)));
-    new (&guard.node->value) ListValue(value);
-    return InsertNode(l, pos.n, guard.Release());
-}
-
-extern "C" void __ct__10SceneListAFv(List *l)
-{
-    ListNode *h = &l->head;
-    l->size = 0;
-    h->next = h;
-    h->prev = h;
-}
-
-extern "C" ListPos CacheList_EraseRange(List *l, ListPos first, ListPos last)
-{
-    if (first.n == last.n) {
-        return last;
-    }
-    UnlinkRange(first.n, last.n);
-    while (first.n != last.n) {
-        ListNode *p = first.n;
-        first.n = p->next;
-        MemoryManager_TimedFree(p);
-        --l->size;
-    }
-    return last;
-}
-
-extern "C" void CacheList_Erase(void *ret_, void *list, void *it_)
-{
-    ListIter *ret = (ListIter *)ret_;
-    List *l = (List *)list;
-    ListIter *it = (ListIter *)it_;
-    ListNode *p = it->n;
-    ListNode *next = p->next;
-    ListNode *prev = p->prev;
-    it->n = next;
-    prev->next = next;
-    p->next->prev = p->prev;
-    MemoryManager_TimedFree(p);
-    ListNode *r = it->n;
-    int s = l->size;
-    l->size = --s;
-    ret->n = r;
-}
-
-extern "C" ListPos CacheList_Insert(List *l, const ListPos &pos, const ListValue &value)
-{
-    ListNodeGuard guard(&l->head.prev, (ListValueNode *)Alloc(sizeof(ListValueNode)));
-    new (&guard.node->value) ListValue(value);
-    return InsertNode(l, pos.n, guard.Release());
-}
-
-extern "C" void __ct__8SprListCFv(List *l)
-{
-    ListNode *h = &l->head;
-    l->size = 0;
-    h->next = h;
-    h->prev = h;
-}
-
-static inline void SetUnlinkRange(SetLNode *head, SetLNode *last)
-{
-    SetLNode *tail = last->prev;
-    head->prev->next = tail->next;
-    tail->next->prev = head->prev;
-}
-
-extern "C" SetLIter SetSubList_EraseRange(SetSubList *l, SetLIter first, SetLIter last)
-{
-    if (first.n == last.n) {
-        return last;
-    }
-    SetUnlinkRange(first.n, last.n);
-    while (first.n != last.n) {
-        SetLNode *p = first.n;
-        first.n = p->next;
-        MemoryManager_TimedFree(p);
-        --l->size;
-    }
-    return last;
-}
-
-/* LList_Insert: the insert of the other list type (LList, 0x94-byte values). */
-#include "game/types/LNode.h"
-#include "game/types/LList.h"
-struct LPos { LNode *n; LPos(LNode *p) : n(p) {} LPos(const LPos &p) : n(p.n) {} };
-struct LBuf {
-    int pad0;
-    void *data;
-    char rest[0x94 - 8];
-    LBuf(const LBuf &o); /* LBuf_ctor */
-};
-struct LValue {
-    int a;
-    LBuf b;
-    LValue(const LValue &v) : a(v.a), b(v.b) {}
-};
-struct LValueNode { LNode link; LValue value; };
-struct LGuard {
-    LNode **allocator;
-    LValueNode *node;
-    LGuard(LNode **a, LValueNode *n) : allocator(a), node(n) {}
-    ~LGuard() { if (node) MemoryManager_TimedFree(node); } /* weak copy = LGuard_dtor */
-    LValueNode *Release() { LValueNode *p = node; node = 0; return p; }
-};
-
-static inline LPos LInsert(LList *l, LNode *at, LValueNode *node)
-{
-    at->prev->next = &node->link;
-    node->link.prev = at->prev;
-    at->prev = &node->link;
-    node->link.next = at;
-    ++l->count;
-    return LPos(&node->link);
-}
-
-extern "C" LPos LList_Insert(LList *l, const LPos &pos, const LValue &value)
-{
-    LGuard guard(&l->end.prev, (LValueNode *)Alloc(sizeof(LValueNode)));
-    new (&guard.node->value) LValue(value);
-    return LInsert(l, pos.n, guard.Release());
-}

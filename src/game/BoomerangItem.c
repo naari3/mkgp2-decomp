@@ -1,4 +1,5 @@
 #include "game/types/BoomerangWork.h"
+#include "game/types/HSD_JObj.h"
 #include "game/MathLib.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
@@ -513,8 +514,8 @@ void BoomerangItem_Tick(ItemObject *self)
     case ITEM_STATE_SPAWN:
         w->spawned = 1;
         SpriteSlot_InitNonLoop(&self->sprite, 0x55);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_hati_joint", 0x10, 0);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_flower_joint", 0x10, 1);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_hati_joint", JOBJ_HIDDEN, 0);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_flower_joint", JOBJ_HIDDEN, 1);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         w->thrown = 1;
         self->sprite.flags = 4;
@@ -527,8 +528,8 @@ void BoomerangItem_Tick(ItemObject *self)
             w->sub->kind = 0x57;
             w->sub->parent = self;
             SpriteSlot_InitNonLoop(&w->sub->sprite, 0x56);
-            SpriteSlot_SetJointVisibilityByName(&w->sub->sprite, "item_hati_joint", 0x10, 1);
-            SpriteSlot_SetJointVisibilityByName(&w->sub->sprite, "item_flower_joint", 0x10, 0);
+            SpriteSlot_SetJointVisibilityByName(&w->sub->sprite, "item_hati_joint", JOBJ_HIDDEN, 1);
+            SpriteSlot_SetJointVisibilityByName(&w->sub->sprite, "item_flower_joint", JOBJ_HIDDEN, 0);
             w->sub->common.ownerSlot = w->owner.slot;
             w->sub->common.driver = w->driver;
             w->sub->hitPriority = 4;

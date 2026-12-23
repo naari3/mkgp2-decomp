@@ -9,7 +9,7 @@
 #include "game/types/UnlockGrant.h"
 typedef struct UnlockCategory { const int *ids; int count; } UnlockCategory;
 typedef struct UnlockCategories {
-    int first[3];
+    int gold[3]; /* the three gold item ids */
     UnlockCategory categories[7];
 } UnlockCategories;
 

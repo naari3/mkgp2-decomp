@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/types/HSD_JObj.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
 #include "game/GameIds.h"
@@ -389,11 +390,11 @@ void Item_Tick_PetitMonster(ItemObject *self)
     if (sub->timers[0] == 0) {
         sub->u00.directHit ^= 1;
         if (sub->u00.directHit) {
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_itemEye1JointName, 0x10, 0);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_itemEye2JointName, 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_itemEye1JointName, JOBJ_HIDDEN, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_itemEye2JointName, JOBJ_HIDDEN, 1);
         } else {
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_itemEye1JointName, 0x10, 1);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_itemEye2JointName, 0x10, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_itemEye1JointName, JOBJ_HIDDEN, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_itemEye2JointName, JOBJ_HIDDEN, 0);
         }
         sub->timers[0] = 30;
     }

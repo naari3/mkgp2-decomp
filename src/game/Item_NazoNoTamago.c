@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/types/HSD_JObj.h"
 #include "game/Item.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
@@ -272,10 +273,10 @@ static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub)
         ItemHit_Dispatch(self, 0, &self->position, sub->target);
         switch (sub->u00.directHit) {
         case 0:
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_mystery_egg_top_joint", 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
             break;
         case 1:
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_mystery_egg_top_joint", 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
             e = ItemObject_SpawnWithAlias(0x2B, 0xFF);
             if (e != 0) {
                 e->variant = 1;
@@ -297,7 +298,7 @@ static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub)
             break;
         }
     } else {
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_mystery_egg_top_joint", 0x10, 1);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_mystery_egg_top_joint", JOBJ_HIDDEN, 1);
     }
     self->sprite.animated = 0;
     self->state = ITEM_STATE_DONE;
@@ -313,8 +314,8 @@ void Item_Tick_NazoNoTamago(ItemObject *self)
     case ITEM_STATE_SPAWN:
         sub->active = 1;
         SpriteSlot_InitNonLoop(&self->sprite, 0x72);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_mystery_egg_top_joint", 0x10, 0);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_hahen_joint", 0x10, 1);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_mystery_egg_top_joint", JOBJ_HIDDEN, 0);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_hahen_joint", JOBJ_HIDDEN, 1);
         self->hitPriority = 3;
         self->hitState = 0;
         {

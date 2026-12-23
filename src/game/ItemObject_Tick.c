@@ -1,5 +1,6 @@
 /* ---- ItemObject_Tick.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/types/HSD_JObj.h"
 #include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
@@ -404,19 +405,19 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x28);
         switch (self->variant) {
         case 0:
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x4F8, 0x10, 0);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x508, 0x10, 1);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x51C, 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x4F8, JOBJ_HIDDEN, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x508, JOBJ_HIDDEN, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x51C, JOBJ_HIDDEN, 1);
             break;
         case 1:
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x4F8, 0x10, 1);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x508, 0x10, 0);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x51C, 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x4F8, JOBJ_HIDDEN, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x508, JOBJ_HIDDEN, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x51C, JOBJ_HIDDEN, 1);
             break;
         case 2:
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x4F8, 0x10, 1);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x508, 0x10, 1);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x51C, 0x10, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x4F8, JOBJ_HIDDEN, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x508, JOBJ_HIDDEN, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x51C, JOBJ_HIDDEN, 0);
             break;
         }
         self->sprite.alpha = 0.0f;
@@ -850,9 +851,9 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
             sub->fx = (void *)DrawEffect_SpawnDirect(Effect_BindRes25_Init);
             break;
         case ITEM_MONSTER_SHIELD:
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x4F8, 0x10, 1);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x508, 0x10, 0);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x51C, 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x4F8, JOBJ_HIDDEN, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x508, JOBJ_HIDDEN, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x51C, JOBJ_HIDDEN, 1);
             sub->fx = (void *)DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Init);
             break;
         case ITEM_USO_ALARM:
@@ -1254,14 +1255,14 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
             w->fx = (void *)DrawEffect_SpawnDirect(CoinJumpFx_SpawnSlots);
             break;
         case ITEM_NURUNURU_KINOKO:
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x544, 0x10, 0);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x558, 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x544, JOBJ_HIDDEN, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, names + 0x558, JOBJ_HIDDEN, 1);
             w->child = (void *)ItemObject_AllocFromPool((void (*)())ItemObject_NullTick);
             if (w->child != 0) {
                 SpriteSlot_InitNonLoop(&w->child->sprite, 0x1B);
                 SpriteSlot_SetTranslateDxDy(&w->child->sprite, 0.0f, -0.008333334f);
-                SpriteSlot_SetJointVisibilityByName(&w->child->sprite, names + 0x544, 0x10, 1);
-                SpriteSlot_SetJointVisibilityByName(&w->child->sprite, names + 0x558, 0x10, 0);
+                SpriteSlot_SetJointVisibilityByName(&w->child->sprite, names + 0x544, JOBJ_HIDDEN, 1);
+                SpriteSlot_SetJointVisibilityByName(&w->child->sprite, names + 0x558, JOBJ_HIDDEN, 0);
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&w->child->sprite, 1);
             }
             break;

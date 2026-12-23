@@ -1,4 +1,5 @@
 #include <dolphin/gx/GXEnum.h>
+#include "game/types/HSD_JObj.h"
 #include "game/types/c_region.h"
 #include "game/ItemObjectManager.h"
 #include "game/clNormal3D.h"
@@ -1487,7 +1488,7 @@ void CarrotItemEffect_Update(ItemObject *self)
     case 0:
         SpriteSlot_InitNonLoop(&self->sprite, 0x8E);
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_carrot_1_joint", 0x10, 1);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_carrot_1_joint", JOBJ_HIDDEN, 1);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->common.timers[0] = 600;
         self->common.timers[1] = 3;
@@ -1939,7 +1940,7 @@ void CharaPop12_Update(ItemObject *self)
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         for (i = 0; i < 14; i++) {
             if (self->variant != i) {
-                SpriteSlot_SetJointVisibilityByName(&self->sprite, g_charaPopJointNames[i], 0x10, 1);
+                SpriteSlot_SetJointVisibilityByName(&self->sprite, g_charaPopJointNames[i], JOBJ_HIDDEN, 1);
             }
         }
         JointByName_GetWorldPosition(&self->position, &self->sprite, g_charaPopJointNames[self->variant]);
