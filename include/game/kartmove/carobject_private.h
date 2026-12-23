@@ -4,9 +4,11 @@
 #include "game/KartMovement.h"
 #include "game/types/KartParamSet.h"
 
-struct CarTrivial {
+/* A Vec3 with an out-of-line constructor and destructor. Deriving from Vec3
+ * (rather than declaring x, y, z itself) keeps a copy of the kart a word copy
+ * (docs/thread_tips.md, KartMovement's implicit copy). */
+struct CarTrivial : Vec3 {
     CarTrivial();
-    float x, y, z;
     ~CarTrivial();
 };
 

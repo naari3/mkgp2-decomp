@@ -69,8 +69,8 @@ public:
     int timer52, timer1B, timer23, timer1D, timer1C;   /* 0xAC */
     int timer1A, timer22, timer55, timer75, speedTimer; /* 0xC0 */
     int timer26, timer99, timer9A, timer8C, timer9B, timer9D; /* 0xD4 */
-    int restoreCookie;                    /* 0xEC: EnemyParam_RollRandRange result */
-    int ff0;
+    int itemTimer;                        /* 0xEC: EnemyParam_RollRandRange result; the item-use logic counts it down */
+    int hitTimer;                         /* 0xF0: 120 after a hit; counted down by the item-use logic (ThinkBoxCreate) */
 };
 
 /* ==== declarations ==================================================== */
@@ -307,7 +307,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int arg)
     fa4 = 1.0f;
     timer1B = 0; timer1D = 0; timer1A = 0; timer1C = 0;
     timer26 = 0; timer99 = 0; timer9A = 0; timer8C = 0; timer9B = 0; timer9D = 0;
-    category = -1; restoreCookie = 0; ff0 = 0;
+    category = -1; itemTimer = 0; hitTimer = 0;
     GetStartPosition(kartId, &position.x, &position.y, &position.z);
     float m[16];
     int i;
@@ -630,7 +630,7 @@ void AI_SetItemRestore(clEnemyThink *self, int enable) {
     self->restoreItem = enable;
     if (enable != 0) {
         self->restoreTimer = 120;
-        self->restoreCookie = EnemyParam_RollRandRange(self);
+        self->itemTimer = EnemyParam_RollRandRange(self);
     }
 }
 

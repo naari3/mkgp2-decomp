@@ -170,10 +170,13 @@ void *path;
 int pathId, kartId, characterId, arg7;
 float maxSpeed, minSpeed;
 unsigned char flag94;
-int f98, f9c, fa0;
+/* 0x98..0xF0: clEnemyThink's names (clEnemyThink.cpp, the same class) */
+int restoreTimer, restoreItem, cooldown;
 float fa4;
-int fa8, fac, fb0, fb4, fb8, fbc, fc0, fc4, fc8, fcc;
-int fd0, fd4, fd8, fdc, fe0, fe4, fe8;
+int category;
+int timer52, timer1B, timer23, timer1D, timer1C;
+int timer1A, timer22, timer55, timer75, speedTimer;
+int timer26, timer99, timer9A, timer8C, timer9B, timer9D;
 int itemTimer, hitTimer; /* count down each frame in the item-use logic */
 AIKart(int, int, int, int);
 };

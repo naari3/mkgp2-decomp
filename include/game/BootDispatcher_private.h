@@ -3,11 +3,14 @@
 
 #include "game/types/Word2.h"
 
+/* The first 0x60 bytes of the media board information (AmInfo in
+ * src/triforce/amsys.c), copied each frame from AmSys_GetInfo(). */
 struct Word5 {
     Word2 a;
     Word2 b;
     unsigned int c;
 
+    /* Its own assignment makes BootState's implicit one memberwise. */
     Word5 &operator=(const Word5 &o)
     {
         Word5 *d = this;
@@ -19,43 +22,42 @@ struct Word5 {
 };
 
 struct BootState {
-    unsigned short f00;
-    unsigned short f02;
-    unsigned short f04;
-    unsigned short f06;
-    Word2 f08;
-    unsigned char f10;
-    unsigned char f11;
-    unsigned short f12;
-    unsigned short f14;
-    unsigned short f16;
-    Word5 f18;
-    Word5 f2C;
-    Word2 f40;
-    Word2 f48;
-    Word2 f50;
-    unsigned int f58;
-    unsigned int f5C;
+    unsigned short region;     /* 0x00 */
+    unsigned short jvsVer;
+    unsigned short jvsCmdVer;
+    unsigned short mbVer;
+    Word2 gameId;              /* 0x08 */
+    unsigned char commVer;     /* 0x10 */
+    unsigned char unk11;
+    unsigned short boardId;    /* 0x12 */
+    unsigned short netVer;
+    unsigned short unk16;
+    Word5 serial;              /* 0x18, "MAIN  BD ID" */
+    Word5 mbSerial;            /* 0x2C, "MEDIA BD ID" */
+    Word2 date;                /* 0x40 */
+    Word5 netSerial;           /* 0x48 */
+    unsigned int unk5C;
 
+    /* Written out: with the implicit one the compiler emits
+     * ServiceButton_Handler and Frame_UpdatePerFrameState after the
+     * functions that follow them. */
     BootState &operator=(const BootState &o)
     {
-        f00 = o.f00;
-        f02 = o.f02;
-        f04 = o.f04;
-        f06 = o.f06;
-        f08 = o.f08;
-        f10 = o.f10;
-        f11 = o.f11;
-        f12 = o.f12;
-        f14 = o.f14;
-        f16 = o.f16;
-        f18 = o.f18;
-        f2C = o.f2C;
-        f40 = o.f40;
-        f48 = o.f48;
-        f50 = o.f50;
-        f58 = o.f58;
-        f5C = o.f5C;
+        region = o.region;
+        jvsVer = o.jvsVer;
+        jvsCmdVer = o.jvsCmdVer;
+        mbVer = o.mbVer;
+        gameId = o.gameId;
+        commVer = o.commVer;
+        unk11 = o.unk11;
+        boardId = o.boardId;
+        netVer = o.netVer;
+        unk16 = o.unk16;
+        serial = o.serial;
+        mbSerial = o.mbSerial;
+        date = o.date;
+        netSerial = o.netSerial;
+        unk5C = o.unk5C;
         return *this;
     }
 };

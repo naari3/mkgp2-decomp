@@ -2,15 +2,13 @@
 /* KartPreview_Draw: draws the preview kart, its driver model and the optional
  * attachment bound to a joint of the driver. */
 #include "game/types/HSD_JObj.h"
+/* The model classes are C++; declare them before the C parts use them. */
+#pragma cplusplus on
+#include "game/types/clNormal3D.h"
+#include "game/types/KartTireFX.h"
+#include "game/types/KartPreview.h"
+#pragma cplusplus reset
 
-typedef struct KartPreviewDraw {
-    void *kart;
-    void *tires;
-    void *driver;
-    char pad0C[0x124 - 0xC];
-    void *attach;
-    HSD_JObj *attachJoint;
-} KartPreviewDraw;
 
 extern void __assert(const char *file, int line, const char *expr);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
@@ -41,16 +39,16 @@ static inline void SetupJointMatrix(HSD_JObj *jobj)
     }
 }
 
-void KartPreview_Draw(KartPreviewDraw *self)
+void KartPreview_Draw(KartPreview *self)
 {
     HSD_JObj *j;
 
-    if (self->kart == 0 || self->driver == 0) {
+    if (self->kart == 0 || self->body == 0) {
         return;
     }
     Object_RenderJObjTree(self->kart, 7);
-    KartTireFX_ApplyAndRender(self->tires);
-    Object_RenderJObjTree(self->driver, 7);
+    KartTireFX_ApplyAndRender(self->tireFx);
+    Object_RenderJObjTree(self->body, 7);
     if (self->attach != 0 && (j = self->attachJoint) != 0) {
         SetupJointMatrix(j);
         Object_SetAnimBinding(self->attach, j->mtx, 0);
@@ -74,43 +72,6 @@ void KartPreview_Draw(KartPreviewDraw *self)
 #include "game/types/CharacterData.h"
 #include "game/types/CharacterDataEntry.h"
 
-typedef struct ChallengeDriver {
-    void *kart;         /* 0x000 */
-    void *pad04;
-    void *driver;       /* 0x008 */
-    void *base;         /* 0x00C */
-    void *over;         /* 0x010 */
-    void *anim[50];     /* 0x014 */
-    float vel[3];       /* 0x0DC */
-    int charId;         /* 0x0E8 */
-    int overAnim;       /* 0x0EC */
-    int action;         /* 0x0F0 */
-    int dir;            /* 0x0F4 */
-    float steer;        /* 0x0F8 */
-    float lean;         /* 0x0FC */
-    float leanBlend;    /* 0x100 */
-    int leanSet;        /* 0x104 */
-    float frame;        /* 0x108 */
-    float speed;        /* 0x10C */
-    float frameEnd;     /* 0x110 */
-    float inBlend;      /* 0x114 */
-    float inBlendStep;  /* 0x118 */
-    float outBlend;     /* 0x11C */
-    float outBlendStep; /* 0x120 */
-    void *attach;       /* 0x124 */
-    HSD_JObj *attachJoint; /* 0x128 */
-    HSD_JObj *bob0;     /* 0x12C */
-    HSD_JObj *bob1;     /* 0x130 */
-    float bobAmp;       /* 0x134 */
-    float bobPhase;     /* 0x138 */
-    float bobBase0;     /* 0x13C */
-    float bobBase1;     /* 0x140 */
-    unsigned char pad144[0x10];
-    int partMode;       /* 0x154 */
-    void *part0;        /* 0x158 */
-    void *part1;        /* 0x15C */
-    void *part2;        /* 0x160 */
-} ChallengeDriver;
 
 extern "C" {
 void *Archive_GetRootJObj(void *obj);
@@ -167,7 +128,7 @@ static inline void HSD_JObjSetupMatrix(HSD_JObj *jobj)
     }
 }
 
-extern "C" int KartPreview_Update(ChallengeDriver *s, float target)
+extern "C" int KartPreview_Update(KartPreview *s, float target)
 {
     float leanFrame;
     float end;
@@ -175,7 +136,7 @@ extern "C" int KartPreview_Update(ChallengeDriver *s, float target)
     int action;
     int t;
 
-    if (s->kart == 0 || s->driver == 0) {
+    if (s->kart == 0 || s->body == 0) {
         return 0;
     }
     Object_DriveAnimMatrix(s->kart);
@@ -211,45 +172,45 @@ extern "C" int KartPreview_Update(ChallengeDriver *s, float target)
     }
 
     leanFrame = 30.0f * (2.0f - (1.0f + s->lean));
-    action = s->action;
+    action = s->animNext;
     if (action == 0x2a || action == 0x2b) {
-        Object_DriveAnimAndSkin(s->base, s->frame, 0.0f, s->anim[action]);
-        ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->base), Archive_GetRootJObj(s->driver), 0.0f, 0);
-        if (s->action == 0x2a) {
-            end = ((CharacterData *)GetCharacterDataEntry(s->charId))->anim1C;
+        Object_DriveAnimAndSkin(s->hand, s->frame, 0.0f, s->parts[action]);
+        ObjectTree_BlendOrCopy_Timed(s->body, Archive_GetRootJObj(s->hand), Archive_GetRootJObj(s->body), 0.0f, 0);
+        if (s->animNext == 0x2a) {
+            end = ((CharacterData *)GetCharacterDataEntry(s->characterId))->anim1C;
         } else {
-            end = ((CharacterData *)GetCharacterDataEntry(s->charId))->anim24;
+            end = ((CharacterData *)GetCharacterDataEntry(s->characterId))->anim24;
         }
         if ((s->frame += s->speed) >= end) {
             s->frame = 0.0f;
         }
     } else if (action == 1) {
-        Object_DriveAnimAndSkin(s->base, leanFrame, 0.0f, s->anim[s->dir]);
-        Object_DriveAnimAndSkin(s->over, -1.0f, 0.0f, s->anim[0]);
-        ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->over), Archive_GetRootJObj(s->base), s->outBlend, Archive_GetRootJObj(s->driver));
+        Object_DriveAnimAndSkin(s->hand, leanFrame, 0.0f, s->parts[s->animBase]);
+        Object_DriveAnimAndSkin(s->effect, -1.0f, 0.0f, s->parts[0]);
+        ObjectTree_BlendOrCopy_Timed(s->body, Archive_GetRootJObj(s->effect), Archive_GetRootJObj(s->hand), s->outBlend, Archive_GetRootJObj(s->body));
         if ((s->outBlend += s->outBlendStep) >= 1.0f) {
-            s->action = 0;
+            s->animNext = 0;
         }
     } else if (action != 0) {
         if (action != -1 && s->frame < s->frameEnd) {
-            Object_DriveAnimAndSkin(s->base, s->frame, 0.0f, s->anim[action]);
+            Object_DriveAnimAndSkin(s->hand, s->frame, 0.0f, s->parts[action]);
             s->frame += s->speed;
             if (s->inBlend < 1.0f) {
-                Object_DriveAnimAndSkin(s->over, -1.0f, 0.0f, s->anim[s->overAnim]);
-                ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->over), Archive_GetRootJObj(s->base), s->inBlend, Archive_GetRootJObj(s->driver));
+                Object_DriveAnimAndSkin(s->effect, -1.0f, 0.0f, s->parts[s->animCur]);
+                ObjectTree_BlendOrCopy_Timed(s->body, Archive_GetRootJObj(s->effect), Archive_GetRootJObj(s->hand), s->inBlend, Archive_GetRootJObj(s->body));
                 s->inBlend += s->inBlendStep;
             } else {
-                clNormal3D_Exec(s->anim[s->action]);
-                Object_DriveAnimAndSkin(s->over, s->frame, 0.0f, s->anim[s->action]);
-                ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->over), Archive_GetRootJObj(s->driver), 0.0f, 0);
+                clNormal3D_Exec(s->parts[s->animNext]);
+                Object_DriveAnimAndSkin(s->effect, s->frame, 0.0f, s->parts[s->animNext]);
+                ObjectTree_BlendOrCopy_Timed(s->body, Archive_GetRootJObj(s->effect), Archive_GetRootJObj(s->body), 0.0f, 0);
             }
         } else {
-            Object_DriveAnimAndSkin(s->base, leanFrame, 0.0f, s->anim[s->leanSet + s->dir]);
-            Object_DriveAnimAndSkin(s->over, -1.0f, 0.0f, s->anim[s->action]);
-            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->over), Archive_GetRootJObj(s->base), s->outBlend, Archive_GetRootJObj(s->driver));
+            Object_DriveAnimAndSkin(s->hand, leanFrame, 0.0f, s->parts[s->leanSet + s->animBase]);
+            Object_DriveAnimAndSkin(s->effect, -1.0f, 0.0f, s->parts[s->animNext]);
+            ObjectTree_BlendOrCopy_Timed(s->body, Archive_GetRootJObj(s->effect), Archive_GetRootJObj(s->hand), s->outBlend, Archive_GetRootJObj(s->body));
             s->outBlend += s->outBlendStep;
             if (s->outBlend >= 1.0f) {
-                s->action = 0;
+                s->animNext = 0;
             }
         }
     } else if (-0.26f < s->lean && s->lean < 0.26f) {
@@ -257,98 +218,98 @@ extern "C" int KartPreview_Update(ChallengeDriver *s, float target)
         if ((s->frame += 1.0f) > 60.0f) {
             s->frame = 0.0f;
         }
-        Object_DriveAnimAndSkin(s->base, s->frame, 0.0f, s->anim[s->dir + 5]);
+        Object_DriveAnimAndSkin(s->hand, s->frame, 0.0f, s->parts[s->animBase + 5]);
         if (s->leanBlend < 1.0f) {
-            Object_DriveAnimAndSkin(s->over, -1.0f, 0.0f, s->anim[s->dir]);
-            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->over), Archive_GetRootJObj(s->base), s->leanBlend, Archive_GetRootJObj(s->driver));
+            Object_DriveAnimAndSkin(s->effect, -1.0f, 0.0f, s->parts[s->animBase]);
+            ObjectTree_BlendOrCopy_Timed(s->body, Archive_GetRootJObj(s->effect), Archive_GetRootJObj(s->hand), s->leanBlend, Archive_GetRootJObj(s->body));
             if ((s->leanBlend += 0.1f) >= 1.0f) {
                 s->leanBlend = 1.0f;
             }
         } else {
-            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->base), Archive_GetRootJObj(s->driver), 0.0f, 0);
+            ObjectTree_BlendOrCopy_Timed(s->body, Archive_GetRootJObj(s->hand), Archive_GetRootJObj(s->body), 0.0f, 0);
         }
     } else if (0.9f < s->lean) {
         s->leanSet = 10;
         if ((s->frame += 1.0f) > 60.0f) {
             s->frame = 0.0f;
         }
-        Object_DriveAnimAndSkin(s->base, s->frame, 0.0f, s->anim[s->dir + 10]);
+        Object_DriveAnimAndSkin(s->hand, s->frame, 0.0f, s->parts[s->animBase + 10]);
         if (s->leanBlend < 1.0f) {
-            Object_DriveAnimAndSkin(s->over, -1.0f, 0.0f, s->anim[s->dir]);
-            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->over), Archive_GetRootJObj(s->base), s->leanBlend, Archive_GetRootJObj(s->driver));
+            Object_DriveAnimAndSkin(s->effect, -1.0f, 0.0f, s->parts[s->animBase]);
+            ObjectTree_BlendOrCopy_Timed(s->body, Archive_GetRootJObj(s->effect), Archive_GetRootJObj(s->hand), s->leanBlend, Archive_GetRootJObj(s->body));
             if ((s->leanBlend += 0.1f) >= 1.0f) {
                 s->leanBlend = 1.0f;
             }
         } else {
-            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->base), Archive_GetRootJObj(s->driver), 0.0f, 0);
+            ObjectTree_BlendOrCopy_Timed(s->body, Archive_GetRootJObj(s->hand), Archive_GetRootJObj(s->body), 0.0f, 0);
         }
     } else if (s->lean < -0.9f) {
         s->leanSet = 15;
         if ((s->frame += 1.0f) > 60.0f) {
             s->frame = 0.0f;
         }
-        Object_DriveAnimAndSkin(s->base, s->frame, 0.0f, s->anim[s->dir + 15]);
+        Object_DriveAnimAndSkin(s->hand, s->frame, 0.0f, s->parts[s->animBase + 15]);
         if (s->leanBlend < 1.0f) {
-            Object_DriveAnimAndSkin(s->over, -1.0f, 0.0f, s->anim[s->dir]);
-            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->over), Archive_GetRootJObj(s->base), s->leanBlend, Archive_GetRootJObj(s->driver));
+            Object_DriveAnimAndSkin(s->effect, -1.0f, 0.0f, s->parts[s->animBase]);
+            ObjectTree_BlendOrCopy_Timed(s->body, Archive_GetRootJObj(s->effect), Archive_GetRootJObj(s->hand), s->leanBlend, Archive_GetRootJObj(s->body));
             if ((s->leanBlend += 0.1f) >= 1.0f) {
                 s->leanBlend = 1.0f;
             }
         } else {
-            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->base), Archive_GetRootJObj(s->driver), 0.0f, 0);
+            ObjectTree_BlendOrCopy_Timed(s->body, Archive_GetRootJObj(s->hand), Archive_GetRootJObj(s->body), 0.0f, 0);
         }
     } else {
-        Object_DriveAnimAndSkin(s->base, leanFrame, 0.0f, s->anim[s->dir]);
+        Object_DriveAnimAndSkin(s->hand, leanFrame, 0.0f, s->parts[s->animBase]);
         if (s->leanBlend > 0.0f) {
-            Object_DriveAnimAndSkin(s->over, -1.0f, 0.0f, s->anim[s->leanSet + s->dir]);
-            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->over), Archive_GetRootJObj(s->base), 1.0f - s->leanBlend, Archive_GetRootJObj(s->driver));
+            Object_DriveAnimAndSkin(s->effect, -1.0f, 0.0f, s->parts[s->leanSet + s->animBase]);
+            ObjectTree_BlendOrCopy_Timed(s->body, Archive_GetRootJObj(s->effect), Archive_GetRootJObj(s->hand), 1.0f - s->leanBlend, Archive_GetRootJObj(s->body));
             if ((s->leanBlend -= 0.1f) <= 0.0f) {
                 s->leanBlend = 0.0f;
                 s->leanSet = 0;
             }
         } else {
-            ObjectTree_BlendOrCopy_Timed(s->driver, Archive_GetRootJObj(s->base), Archive_GetRootJObj(s->driver), 0.0f, 0);
+            ObjectTree_BlendOrCopy_Timed(s->body, Archive_GetRootJObj(s->hand), Archive_GetRootJObj(s->body), 0.0f, 0);
         }
     }
 
-    Object_DriveAnimMatrix(s->driver);
-    if (s->partMode == 2) {
-        if (s->part0 != 0) {
-            JObj_Hide(s->driver, s->part0, 0x10);
+    Object_DriveAnimMatrix(s->body);
+    if (s->pose == 2) {
+        if (s->handGoo != 0) {
+            JObj_Hide(s->body, s->handGoo, 0x10);
         }
-        if (s->part1 != 0) {
-            JObj_Hide(s->driver, s->part1, 0x10);
+        if (s->handPa != 0) {
+            JObj_Hide(s->body, s->handPa, 0x10);
         }
-        if (s->part2 != 0) {
-            JObj_Show(s->driver, s->part2, 0x10);
+        if (s->handFin != 0) {
+            JObj_Show(s->body, s->handFin, 0x10);
         }
-    } else if (s->partMode == 1) {
-        if (s->part0 != 0) {
-            JObj_Hide(s->driver, s->part0, 0x10);
+    } else if (s->pose == 1) {
+        if (s->handGoo != 0) {
+            JObj_Hide(s->body, s->handGoo, 0x10);
         }
-        if (s->part1 != 0) {
-            JObj_Show(s->driver, s->part1, 0x10);
+        if (s->handPa != 0) {
+            JObj_Show(s->body, s->handPa, 0x10);
         }
-        if (s->part2 != 0) {
-            JObj_Hide(s->driver, s->part2, 0x10);
+        if (s->handFin != 0) {
+            JObj_Hide(s->body, s->handFin, 0x10);
         }
     } else {
-        if (s->part0 != 0) {
-            JObj_Show(s->driver, s->part0, 0x10);
+        if (s->handGoo != 0) {
+            JObj_Show(s->body, s->handGoo, 0x10);
         }
-        if (s->part1 != 0) {
-            JObj_Hide(s->driver, s->part1, 0x10);
+        if (s->handPa != 0) {
+            JObj_Hide(s->body, s->handPa, 0x10);
         }
-        if (s->part2 != 0) {
-            JObj_Hide(s->driver, s->part2, 0x10);
+        if (s->handFin != 0) {
+            JObj_Hide(s->body, s->handFin, 0x10);
         }
     }
 
     s->bobPhase += 98.67f;
     bob = 0.2f * (s->bobAmp * LUT_Sin12Bit(s->bobPhase));
-    HSD_JObjSetTranslateY(s->bob0, bob + s->bobBase0);
+    HSD_JObjSetTranslateY(s->engine, bob + s->engineY);
     bob = 0.08f * (s->bobAmp * LUT_Sin12Bit(s->bobPhase));
-    HSD_JObjSetTranslateY(s->bob1, bob + s->bobBase1);
+    HSD_JObjSetTranslateY(s->cartBody, bob + s->bodyY);
 
     if (s->attach != 0 && s->attachJoint != 0) {
         HSD_JObj *joint;
@@ -382,13 +343,12 @@ extern "C" int KartPreview_Update(ChallengeDriver *s, float target)
 
 /* KartPreview_dtor: deleting destructor of the kart preview (kart, tires,
  * driver and the part models). */
-#include "game/types/KartPreviewParts.h"
 
 extern void Object_DtorWithGXSync(void *obj, int del);
 extern void KartTireFX_Dtor(void *fx, int del);
 extern void MemoryManager_TimedFree(void *p);
 
-KartPreviewParts *KartPreview_dtor(KartPreviewParts *self, short flag)
+KartPreview *KartPreview_dtor(KartPreview *self, short flag)
 {
     int i;
 
@@ -396,17 +356,17 @@ KartPreviewParts *KartPreview_dtor(KartPreviewParts *self, short flag)
         if (self->kart != 0) {
             Object_DtorWithGXSync(self->kart, 1);
         }
-        if (self->tires != 0) {
-            KartTireFX_Dtor(self->tires, 1);
+        if (self->tireFx != 0) {
+            KartTireFX_Dtor(self->tireFx, 1);
         }
-        if (self->driver != 0) {
-            Object_DtorWithGXSync(self->driver, 1);
+        if (self->body != 0) {
+            Object_DtorWithGXSync(self->body, 1);
         }
-        if (self->extraA != 0) {
-            Object_DtorWithGXSync(self->extraA, 1);
+        if (self->hand != 0) {
+            Object_DtorWithGXSync(self->hand, 1);
         }
-        if (self->extraB != 0) {
-            Object_DtorWithGXSync(self->extraB, 1);
+        if (self->effect != 0) {
+            Object_DtorWithGXSync(self->effect, 1);
         }
         for (i = 0; i < 49; i++) {
             Object_DtorWithGXSync(self->parts[i], 1);
@@ -430,34 +390,6 @@ KartPreviewParts *KartPreview_dtor(KartPreviewParts *self, short flag)
 
 #include "game/types/KartModelFiles.h"
 
-struct ChallengeScene {
-    clNormal3D *kart;
-    KartTireFX *tireFx;
-    clNormal3D *body;
-    clNormal3D *hand;
-    clNormal3D *effect;
-    clNormal3D *parts[0x31];
-    unsigned char padD8[0x10];
-    int id;
-    unsigned char padEC[0x38];
-    clNormal3D *extra;
-    HSD_JObj *extraJoint;
-    HSD_JObj *engine;
-    HSD_JObj *cartBody;
-    float scale;
-    float scale2;
-    float engineY;
-    float bodyY;
-    HSD_JObj *tireFL;
-    HSD_JObj *tireFR;
-    HSD_JObj *tireRL;
-    HSD_JObj *tireRR;
-    unsigned char pad154[4];
-    HSD_JObj *handGoo;
-    HSD_JObj *handPa;
-    HSD_JObj *handFin;
-    HSD_JObj *rHandNull;
-};
 
 extern "C" {
 extern char *chara_mario_hand_fin_joint[];
@@ -471,7 +403,7 @@ extern char *mario_cart_tire_fr_joint[];
 extern char *mario_cart_tire_rl_joint[];
 extern char *mario_cart_tire_rr_joint[];
 void __assert(const char *file, int line, const char *cond);
-void KartPreview_Clear(KartPreviewParts *s);
+void KartPreview_Clear(KartPreview *s);
 KartModelFiles *GetKartModelNameEntry(int id, int variant);
 CharacterDataEntry *GetCharacterDataEntry(int id);
 HSD_JObj *ResolveJointByName(clNormal3D *obj, const char *name);
@@ -508,18 +440,18 @@ static inline float JObjGetWorldY(HSD_JObj *jobj) {
     return jobj->mtx[1][3];
 }
 
-extern "C" ChallengeScene *KartPreview_ctor(ChallengeScene *s, int id, void *anim) {
+extern "C" KartPreview *KartPreview_ctor(KartPreview *s, int id, void *anim) {
     KartModelFiles *kart;
     CharacterDataEntry *chara;
     int i;
 
-    KartPreview_Clear((KartPreviewParts *)s);
-    s->id = id;
-    if (s->id < 0 || s->id >= 13) {
+    KartPreview_Clear(s);
+    s->characterId = id;
+    if (s->characterId < 0 || s->characterId >= 13) {
         return s;
     }
-    kart = GetKartModelNameEntry(s->id, -1);
-    chara = GetCharacterDataEntry(s->id);
+    kart = GetKartModelNameEntry(s->characterId, -1);
+    chara = GetCharacterDataEntry(s->characterId);
     s->kart = new clNormal3D(kart->full, 0);
     s->body = new clNormal3D(chara->body, 0);
     s->hand = new clNormal3D(chara->hand, 0);
@@ -536,31 +468,31 @@ extern "C" ChallengeScene *KartPreview_ctor(ChallengeScene *s, int id, void *ani
     }
     Object_DriveAnimAndSkin(s->hand, 30.0f, 0.0f, s->parts[0]);
     ObjectTree_BlendOrCopy_Timed(s->body, (HSD_JObj *)Archive_GetRootJObj(s->hand), (HSD_JObj *)Archive_GetRootJObj(s->body), 0.0f, 0);
-    s->tireFL = ResolveJointByName(s->kart, mario_cart_tire_fl_joint[s->id]);
-    s->tireFR = ResolveJointByName(s->kart, mario_cart_tire_fr_joint[s->id]);
-    s->tireRL = ResolveJointByName(s->kart, mario_cart_tire_rl_joint[s->id]);
-    s->tireRR = ResolveJointByName(s->kart, mario_cart_tire_rr_joint[s->id]);
-    s->engine = ResolveJointByName(s->kart, mario_cart_engine_joint[s->id]);
-    s->cartBody = ResolveJointByName(s->kart, mario_cart_body_joint[s->id]);
-    if (s->id != 12) {
-        s->handGoo = ResolveJointByName(s->body, chara_mario_hand_goo_joint[s->id]);
-        s->handPa = ResolveJointByName(s->body, chara_mario_hand_pa_joint[s->id]);
-        s->handFin = ResolveJointByName(s->body, chara_mario_hand_fin_joint[s->id]);
+    s->tireFL = ResolveJointByName(s->kart, mario_cart_tire_fl_joint[s->characterId]);
+    s->tireFR = ResolveJointByName(s->kart, mario_cart_tire_fr_joint[s->characterId]);
+    s->tireRL = ResolveJointByName(s->kart, mario_cart_tire_rl_joint[s->characterId]);
+    s->tireRR = ResolveJointByName(s->kart, mario_cart_tire_rr_joint[s->characterId]);
+    s->engine = ResolveJointByName(s->kart, mario_cart_engine_joint[s->characterId]);
+    s->cartBody = ResolveJointByName(s->kart, mario_cart_body_joint[s->characterId]);
+    if (s->characterId != 12) {
+        s->handGoo = ResolveJointByName(s->body, chara_mario_hand_goo_joint[s->characterId]);
+        s->handPa = ResolveJointByName(s->body, chara_mario_hand_pa_joint[s->characterId]);
+        s->handFin = ResolveJointByName(s->body, chara_mario_hand_fin_joint[s->characterId]);
     }
-    s->rHandNull = ResolveJointByName(s->body, chara_mario_r_hand_null_joint[s->id]);
+    s->rHandNull = ResolveJointByName(s->body, chara_mario_r_hand_null_joint[s->characterId]);
     s->tireFx = new KartTireFX(id, 0, s->tireFL, s->tireFR, s->tireRL, s->tireRR);
     if (s->tireFx != 0) {
         KartTireFX_SetVisibleAll4Wheels(s->tireFx, 0);
     }
-    if (s->id == 3) {
-        s->extraJoint = ResolveJointByName(s->body, "chara_peach_pony_null_joint");
-        s->extra = new clNormal3D("pony.dat", 0);
-        clNormal3D_SetScale(s->extra, 0.0f, 0, 1.0f, 0.0f, 30.0f);
+    if (s->characterId == 3) {
+        s->attachJoint = ResolveJointByName(s->body, "chara_peach_pony_null_joint");
+        s->attach = new clNormal3D("pony.dat", 0);
+        clNormal3D_SetScale(s->attach, 0.0f, 0, 1.0f, 0.0f, 30.0f);
     }
     s->engineY = JObjGetWorldY(s->engine);
     s->bodyY = JObjGetWorldY(s->cartBody);
-    s->scale = 1.0f;
-    s->scale2 = 0.0f;
+    s->bobAmp = 1.0f;
+    s->bobPhase = 0.0f;
     return s;
 }
 #ifdef __MWERKS__
@@ -573,7 +505,7 @@ extern "C" ChallengeScene *KartPreview_ctor(ChallengeScene *s, int id, void *ani
 
 extern float g_kartAnimFireballHitSpeed, g_kartAnimFireballHitBlendIn, g_kartAnimFireballHitBlendOut, g_kartAnimFireballHitWeight, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kartAnimJumpBlendOut, g_kartAnimJumpWeight, g_kartAnimKnockdownSpeed, g_kartAnimKnockdownBlendIn, g_kartAnimKnockdownBlendOut, g_kartAnimKnockdownWeight, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn, g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellWeight, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight;
 
-static inline void KartPreview_SetAnim(KartPreviewParts *self, int anim)
+static inline void KartPreview_SetAnim(KartPreview *self, int anim)
 {
     int cur = self->animNext;
     if (cur == 0) {
@@ -586,7 +518,7 @@ static inline void KartPreview_SetAnim(KartPreviewParts *self, int anim)
     self->animNext = anim;
 }
 
-int KartPreview_AnimDropShell(KartPreviewParts *self)
+int KartPreview_AnimDropShell(KartPreview *self)
 {
     int base = self->animBase;
     int cur;
@@ -602,18 +534,18 @@ int KartPreview_AnimDropShell(KartPreviewParts *self)
         self->animCur = cur;
     }
     self->animNext = -1;
-    self->f10C = 1.0f;
-    self->f118 = 1.0f;
-    self->f120 = 0.1f;
-    self->f110 = -1.0f;
-    self->f114 = 0.0f;
-    self->f11C = 0.0f;
-    self->f108 = 0.0f;
+    self->speed = 1.0f;
+    self->inBlendStep = 1.0f;
+    self->outBlendStep = 0.1f;
+    self->frameEnd = -1.0f;
+    self->inBlend = 0.0f;
+    self->outBlend = 0.0f;
+    self->frame = 0.0f;
     self->animBase = 0;
     return 1;
 }
 
-int KartPreview_AnimThrowShell(KartPreviewParts *self)
+int KartPreview_AnimThrowShell(KartPreview *self)
 {
     int base = self->animBase;
     int cur;
@@ -629,36 +561,36 @@ int KartPreview_AnimThrowShell(KartPreviewParts *self)
         self->animCur = cur;
     }
     self->animNext = 0x17;
-    self->f10C = g_kartAnimUseItemSpeed;
-    self->f118 = g_kartAnimUseItemBlendIn;
-    self->f120 = g_kartAnimUseItemBlendOut;
-    self->f110 = g_kartAnimUseItemWeight;
-    self->f114 = 0.0f;
-    self->f11C = 0.0f;
-    self->f108 = 0.0f;
+    self->speed = g_kartAnimUseItemSpeed;
+    self->inBlendStep = g_kartAnimUseItemBlendIn;
+    self->outBlendStep = g_kartAnimUseItemBlendOut;
+    self->frameEnd = g_kartAnimUseItemWeight;
+    self->inBlend = 0.0f;
+    self->outBlend = 0.0f;
+    self->frame = 0.0f;
     self->animBase = 0;
     return 1;
 }
 
-int KartPreview_AnimHoldShell(KartPreviewParts *self)
+int KartPreview_AnimHoldShell(KartPreview *self)
 {
     if (self->animNext != 0) {
         return 0;
     }
     KartPreview_SetAnim(self, 1);
-    self->f10C = g_kartAnimHoldShellSpeed;
-    self->f118 = g_kartAnimHoldShellBlendIn;
-    self->f120 = g_kartAnimHoldShellBlendOut;
-    self->f110 = g_kartAnimHoldShellWeight;
-    self->f114 = 0.0f;
-    self->f11C = 0.0f;
-    self->f108 = 0.0f;
+    self->speed = g_kartAnimHoldShellSpeed;
+    self->inBlendStep = g_kartAnimHoldShellBlendIn;
+    self->outBlendStep = g_kartAnimHoldShellBlendOut;
+    self->frameEnd = g_kartAnimHoldShellWeight;
+    self->inBlend = 0.0f;
+    self->outBlend = 0.0f;
+    self->frame = 0.0f;
     self->animBase = 1;
-    self->f154 = 1;
+    self->pose = 1;
     return 1;
 }
 
-int KartPreview_AnimShellHit(KartPreviewParts *self)
+int KartPreview_AnimShellHit(KartPreview *self)
 {
     if (self->animNext != 0) {
         return 0;
@@ -667,71 +599,71 @@ int KartPreview_AnimShellHit(KartPreviewParts *self)
         return 0;
     }
     KartPreview_SetAnim(self, 0x25);
-    self->f10C = g_kartAnimKnockdownSpeed;
-    self->f118 = g_kartAnimKnockdownBlendIn;
-    self->f120 = g_kartAnimKnockdownBlendOut;
-    self->f110 = g_kartAnimKnockdownWeight;
-    self->f114 = 0.0f;
-    self->f11C = 0.0f;
-    self->f108 = 0.0f;
+    self->speed = g_kartAnimKnockdownSpeed;
+    self->inBlendStep = g_kartAnimKnockdownBlendIn;
+    self->outBlendStep = g_kartAnimKnockdownBlendOut;
+    self->frameEnd = g_kartAnimKnockdownWeight;
+    self->inBlend = 0.0f;
+    self->outBlend = 0.0f;
+    self->frame = 0.0f;
     return 1;
 }
 
-int KartPreview_AnimJump(KartPreviewParts *self)
+int KartPreview_AnimJump(KartPreview *self)
 {
     if (self->animNext != 0) {
         return 0;
     }
     if (self->animBase == 0) {
         KartPreview_SetAnim(self, 0x18);
-        self->f10C = g_kartAnimJumpSpeed;
-        self->f118 = g_kartAnimJumpBlendIn;
-        self->f120 = g_kartAnimJumpBlendOut;
-        self->f110 = g_kartAnimJumpWeight;
-        self->f114 = 0.0f;
-        self->f11C = 0.0f;
-        self->f108 = 0.0f;
+        self->speed = g_kartAnimJumpSpeed;
+        self->inBlendStep = g_kartAnimJumpBlendIn;
+        self->outBlendStep = g_kartAnimJumpBlendOut;
+        self->frameEnd = g_kartAnimJumpWeight;
+        self->inBlend = 0.0f;
+        self->outBlend = 0.0f;
+        self->frame = 0.0f;
     } else if (self->animBase == 3) {
         KartPreview_SetAnim(self, 0x1A);
-        self->f10C = g_kartAnimJumpSpeed;
-        self->f118 = g_kartAnimJumpBlendIn;
-        self->f120 = g_kartAnimJumpBlendOut;
-        self->f110 = g_kartAnimJumpWeight;
-        self->f114 = 0.0f;
-        self->f11C = 0.0f;
-        self->f108 = 0.0f;
+        self->speed = g_kartAnimJumpSpeed;
+        self->inBlendStep = g_kartAnimJumpBlendIn;
+        self->outBlendStep = g_kartAnimJumpBlendOut;
+        self->frameEnd = g_kartAnimJumpWeight;
+        self->inBlend = 0.0f;
+        self->outBlend = 0.0f;
+        self->frame = 0.0f;
     } else if (self->animBase == 4) {
         KartPreview_SetAnim(self, 0x1B);
-        self->f10C = g_kartAnimJumpSpeed;
-        self->f118 = g_kartAnimJumpBlendIn;
-        self->f120 = g_kartAnimJumpBlendOut;
-        self->f110 = g_kartAnimJumpWeight;
-        self->f114 = 0.0f;
-        self->f11C = 0.0f;
-        self->f108 = 0.0f;
+        self->speed = g_kartAnimJumpSpeed;
+        self->inBlendStep = g_kartAnimJumpBlendIn;
+        self->outBlendStep = g_kartAnimJumpBlendOut;
+        self->frameEnd = g_kartAnimJumpWeight;
+        self->inBlend = 0.0f;
+        self->outBlend = 0.0f;
+        self->frame = 0.0f;
     } else {
         KartPreview_SetAnim(self, 0x19);
-        self->f10C = g_kartAnimJumpSpeed;
-        self->f118 = g_kartAnimJumpBlendIn;
-        self->f120 = g_kartAnimJumpBlendOut;
-        self->f110 = g_kartAnimJumpWeight;
-        self->f114 = 0.0f;
-        self->f11C = 0.0f;
-        self->f108 = 0.0f;
+        self->speed = g_kartAnimJumpSpeed;
+        self->inBlendStep = g_kartAnimJumpBlendIn;
+        self->outBlendStep = g_kartAnimJumpBlendOut;
+        self->frameEnd = g_kartAnimJumpWeight;
+        self->inBlend = 0.0f;
+        self->outBlend = 0.0f;
+        self->frame = 0.0f;
     }
     return 1;
 }
 
-int KartPreview_AnimFireballHit(KartPreviewParts *self)
+int KartPreview_AnimFireballHit(KartPreview *self)
 {
     KartPreview_SetAnim(self, 0x14);
-    self->f10C = g_kartAnimFireballHitSpeed;
-    self->f118 = g_kartAnimFireballHitBlendIn;
-    self->f120 = g_kartAnimFireballHitBlendOut;
-    self->f110 = g_kartAnimFireballHitWeight;
-    self->f114 = 0.0f;
-    self->f11C = 0.0f;
-    self->f108 = 0.0f;
+    self->speed = g_kartAnimFireballHitSpeed;
+    self->inBlendStep = g_kartAnimFireballHitBlendIn;
+    self->outBlendStep = g_kartAnimFireballHitBlendOut;
+    self->frameEnd = g_kartAnimFireballHitWeight;
+    self->inBlend = 0.0f;
+    self->outBlend = 0.0f;
+    self->frame = 0.0f;
     return 1;
 }
 
@@ -739,29 +671,29 @@ int KartPreview_AnimFireballHit(KartPreviewParts *self)
 
 extern CharacterDataEntry *GetCharacterDataEntry(int id);
 
-void KartPreview_StartPose(KartPreviewParts *self)
+void KartPreview_StartPose(KartPreview *self)
 {
     self->animNext = 0x2B;
-    self->f108 = 0.0f;
-    self->f10C = 1.0f;
-    self->f154 = GetCharacterDataEntry(self->characterId)->pose;
+    self->frame = 0.0f;
+    self->speed = 1.0f;
+    self->pose = GetCharacterDataEntry(self->characterId)->pose;
 }
 
 /* KartPreview_Clear: clears a kart preview before its models are loaded. */
 
-void KartPreview_Clear(KartPreviewParts *self)
+void KartPreview_Clear(KartPreview *self)
 {
     int i;
 
     self->kart = 0;
-    self->tires = 0;
-    self->driver = 0;
-    self->extraA = 0;
-    self->extraB = 0;
-    self->fD8 = 0;
-    self->fDC[0] = 0.0f;
-    self->fDC[1] = 0.0f;
-    self->fDC[2] = 0.0f;
+    self->tireFx = 0;
+    self->body = 0;
+    self->hand = 0;
+    self->effect = 0;
+    self->unkD8 = 0;
+    self->vel[0] = 0.0f;
+    self->vel[1] = 0.0f;
+    self->vel[2] = 0.0f;
     for (i = 0; i < 49; i++) {
         self->parts[i] = 0;
     }
@@ -769,26 +701,26 @@ void KartPreview_Clear(KartPreviewParts *self)
     self->animNext = 0;
     self->animCur = self->animNext;
     self->animBase = 0;
-    self->fF8 = 0.0f;
-    self->fFC = 0.0f;
-    self->f100 = 1.0f;
-    self->f104 = 0;
-    self->f108 = 0.0f;
-    self->f10C = 0.0f;
-    self->f110 = 0.0f;
-    self->f114 = 0.0f;
-    self->f118 = 0.0f;
-    self->f11C = 0.0f;
-    self->f120 = 0.0f;
+    self->steer = 0.0f;
+    self->lean = 0.0f;
+    self->leanBlend = 1.0f;
+    self->leanSet = 0;
+    self->frame = 0.0f;
+    self->speed = 0.0f;
+    self->frameEnd = 0.0f;
+    self->inBlend = 0.0f;
+    self->inBlendStep = 0.0f;
+    self->outBlend = 0.0f;
+    self->outBlendStep = 0.0f;
     self->attach = 0;
     self->attachJoint = 0;
-    self->f144 = 0;
-    self->f148 = 0;
-    self->f14C = 0;
-    self->f150 = 0;
-    self->f154 = 0;
-    self->f158 = 0;
-    self->f15C = 0;
-    self->f160 = 0;
-    self->f164 = 0;
+    self->tireFL = 0;
+    self->tireFR = 0;
+    self->tireRL = 0;
+    self->tireRR = 0;
+    self->pose = 0;
+    self->handGoo = 0;
+    self->handPa = 0;
+    self->handFin = 0;
+    self->rHandNull = 0;
 }

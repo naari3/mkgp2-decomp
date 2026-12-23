@@ -336,8 +336,8 @@ static inline void UpdatePerFrameState()
 static inline void PostDrawOverlay()
 {
     if (g_bootStatsOverlay==1) {
-        OverlayText(1,12,28,"MAIN  BD ID %s",&g_bootState.f18);
-        OverlayText(1,12,29,"MEDIA BD ID %s",&g_bootState.f2C);
+        OverlayText(1,12,28,"MAIN  BD ID %s",&g_bootState.serial);
+        OverlayText(1,12,29,"MEDIA BD ID %s",&g_bootState.mbSerial);
     }
     GXDrawDone();
     ZProbe_SampleAll();
