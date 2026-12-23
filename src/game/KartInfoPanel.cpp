@@ -50,22 +50,22 @@ static inline void FKDrawWhiteText(KartInfoPanel *self,KartInfoLabel *part) {
     t.color = 0xFFFFFF00 | (a & 0xFF);
     TextRenderer_Draw(TextRenderer_GetInstance(),&t,self->layer);
 }
-extern "C" void KartInfoPanel_Draw(KartInfoPanel *self) {
-    SpriteAnim_Draw(self->sprite.p);
-    if ((unsigned char)(g_kartInfoPanelEntries[self->kind].name >= 0) == 1)
-        FKDrawText(self,&self->name,0xE0,0x20,0x20);
+void KartInfoPanel::Draw() {
+    SpriteAnim_Draw(this->sprite.p);
+    if ((unsigned char)(g_kartInfoPanelEntries[this->kind].name >= 0) == 1)
+        FKDrawText(this,&this->name,0xE0,0x20,0x20);
     for (int i=0;i<3;++i) {
-        if ((unsigned char)(g_kartInfoPanelEntries[self->kind].text[i] >= 0) == 1) {
-            FKDrawWhiteText(self,&self->subs[i]);
+        if ((unsigned char)(g_kartInfoPanelEntries[this->kind].text[i] >= 0) == 1) {
+            FKDrawWhiteText(this,&this->subs[i]);
         }
     }
 }
 
 extern "C" {
 
-void KartInfoPanel_SetAlpha(KartInfoPanel *self, float v) {
-    self->sprite->alpha = v;
-    self->alpha = v;
+void KartInfoPanel::SetAlpha(float v) {
+    this->sprite->alpha = v;
+    this->alpha = v;
 }
 
 static inline void SetChildPos(Sprite *child, float x, float y) {
@@ -73,10 +73,10 @@ static inline void SetChildPos(Sprite *child, float x, float y) {
     child->y = y;
 }
 
-void KartInfoPanel_SetPos(KartInfoPanel *self, float x, float y) {
-    self->x = x;
-    self->y = y;
-    SetChildPos(self->sprite.p, self->x, self->y);
+void KartInfoPanel::SetPos(float x, float y) {
+    this->x = x;
+    this->y = y;
+    SetChildPos(this->sprite.p, this->x, this->y);
 }
 }
 
@@ -117,13 +117,13 @@ void ItemInfoPanel_SetItem(KartInfoPanel *self, int item, unsigned char loadText
 
 extern "C" {
 
-void KartInfoPanel_SetLayer(KartInfoPanel *self, int v) {
-    self->layer = v;
+void KartInfoPanel::SetLayer(int v) {
+    this->layer = v;
 }
 
-void KartInfoPanel_SetLayerAndSprite(KartInfoPanel *self, int v) {
-    self->layer = v;
-    self->sprite->layer = self->layer;
+void KartInfoPanel::SetLayerAndSprite(int v) {
+    this->layer = v;
+    this->sprite->layer = this->layer;
 }
 }
 

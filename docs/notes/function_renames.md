@@ -311,6 +311,11 @@ ItemDisplay_Draw	Draw__11ItemDisplayFv
 ItemDisplay_Update	Update__11ItemDisplayFv
 NamCamImage_Draw	Draw__11NamCamImageFv
 InputCmd_DetectGesturePattern	DetectGesturePattern__8InputCmdFv
+KartInfoPanel_Draw	Draw__13KartInfoPanelFv
+KartInfoPanel_SetAlpha	SetAlpha__13KartInfoPanelFf
+KartInfoPanel_SetPos	SetPos__13KartInfoPanelFff
+KartInfoPanel_SetLayer	SetLayer__13KartInfoPanelFi
+KartInfoPanel_SetLayerAndSprite	SetLayerAndSprite__13KartInfoPanelFi
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
