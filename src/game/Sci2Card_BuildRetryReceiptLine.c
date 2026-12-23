@@ -260,7 +260,7 @@ typedef struct RetryReceiptFormat {
     unsigned char rows;
     unsigned char reserved[3];
 } RetryReceiptFormat;
-static inline const char *Retry_WinLabel(void) { if (isJapanese() == 0) return (const char *)sReceiptVsRace; return "VERSUS"; }
+static inline const char *Retry_WinLabel(void) { if (isJapanese() == 0) return sReceiptVsRace; return "VERSUS"; }
 static inline char *Retry_WinDigits(void) {
     char number[4];
     char *cursor;
@@ -291,7 +291,7 @@ int Sci2Card_BuildRetryReceiptLine(int line) {
     switch (line) {
     case 0:
         memset(scratch, 0, 0x200);
-        sprintf(output, sScoreReceiptFormats[line].format, (const char *)sReceiptNamco);
+        sprintf(output, sScoreReceiptFormats[line].format, sReceiptNamco);
         if (g_receiptHighlightLine == line) update = 1;
         strcat(output, "\r");
         ++line;
@@ -345,14 +345,14 @@ int Sci2Card_BuildRetryReceiptLine(int line) {
     case 5:
         memset(scratch, 0, 0x200);
         if (g_receiptHighlightLine == line) update = 1;
-        sprintf(scratch, sScoreReceiptFormats[line].format, (const char *)sReceiptTestPrint);
+        sprintf(scratch, sScoreReceiptFormats[line].format, sReceiptTestPrint);
         strcat(output, scratch);
         strcat(output, "\r");
         ++line;
     case 6:
         memset(scratch, 0, 0x200);
         if (g_receiptHighlightLine == line) update = 1;
-        sprintf(scratch, sScoreReceiptFormats[line].format, (const char *)sReceiptTestPrintJa);
+        sprintf(scratch, sScoreReceiptFormats[line].format, sReceiptTestPrintJa);
         strcat(output, scratch);
         strcat(output, "\r\r");
         ++line;
