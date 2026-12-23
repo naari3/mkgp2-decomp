@@ -377,18 +377,29 @@ used to force an order.
 
 ## Pool order above 0x801D0000 (lane 1, 12-23)
 
-Landed: clMnPopup, clFlowBtPlease, KartInfoPanel, clTPLLoad, clMnBackTask
+Landed: clMnPopup, clFlowBtPlease, KartInfoPanel, clTPLLoad, clMnBackTask,
+MapAnim
 (see docs/notes/function_renames.md). Tried and left as autodata:
 
-- **clMnCardT01** (0x806DA7E0..0x806DA830): the weak ChoicePanel copies it
-  emits add 12.0, 1.0 and 0.8 to its pool, which the target run does not
+- **clMnCardT01** (0x806DA7E0..0x806DA830), **clFlowEntryBT**: the weak
+  ChoicePanel copies they emit add 12.0, 1.0 and 0.8 to the raw pool (the
+  link drops literals only the dropped copies use, so the order still
+  counts where 1.0 is shared), which the target run does not
   have; ChoicePanel belongs to the fable thread. Its own constants also come
   out in another order (target: " " 244 450 400 213 270 426 0.5 -1, sconv,
   193 346 454 60 116 92 140 -2).
 - **NamCamFlow**: as literals, `(int)lbl` folds at compile time and the
   stack frame changes; named kNamCamNamePos/kNamCamModePos objects and
   literals in NamCamCountTask.h did not help.
-- **clDNStartDino**: register differences in Hinoko::Spawn.
+- **clDNStartDino**: tools/own_pool.py gets the pool right (all but the named
+  eight-byte lbl_806DB500 in front), but Hinoko::Spawn changes registers
+  around the inlined SetEmberPosition: the half constant loads into f2 instead
+  of f5. Not fixed by dropping `half`, by moving its assignment, or by folding
+  `sample` into one expression.
+- **ContinueScene, CardCreditFlow, clMnCardT01** share one pool shape (244 450
+  400, conversion, 193 346 454, 60): the prompt layout calls. ContinueScene
+  also needs "" in .sdata2 (no -rostr today) and gets the weak ChoicePanel
+  constants. MapAnim landed (an ordinary StepTrack after Update).
 - **CardPrintFlow**: its autodata defines named g_nameKeys*Ptr objects.
 - **clEnemyRunInterface**: a dynamic initializer reads lbl_806DA548.
 - **clCardErrCheck**: needs the RTTI string clYTaskManager<clMnTaskInterface>;
