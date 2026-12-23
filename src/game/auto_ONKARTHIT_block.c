@@ -95,6 +95,10 @@ struct ItemStateBlock {
     int activeId;               /* 0xc */
     int activeFlag;             /* 0x10 */
     int TryStart(int itemId, void *arg);
+    int TryStartByCategory(int itemId, void *arg);
+    void Explosion(int idx, const void *arg);
+    void Trap(int idx, void *arg);
+    void Projectile(int idx, void *arg);
     inline ItemStateBlock(clCarObject *o);
 };
 
@@ -1099,10 +1103,6 @@ static const unsigned int KartItem_PerFrameStep_rodata_802ED9F4[3] = {
 };
 
 
-int ItemEffect_TryStartByCategory(ItemStateBlock *self, int itemId, void *arg);
-void ItemEffect_Explosion(ItemStateBlock *self, int idx, const void *arg);
-void ItemEffect_Trap(ItemStateBlock *self, int idx, void *arg);
-void ItemEffect_Projectile(ItemStateBlock *self, int idx, void *arg);
 int ItemTable_FindBossGrabItem(ItemCatEntry16 *tbl, int count, int itemId);
 int ItemTable_FindTornadoItem(ItemCatEntry12 *tbl, int count, int itemId);
 int ItemTable_FindExplosionItem(ItemCatEntry12 *tbl, int count, int itemId);
@@ -1155,6 +1155,10 @@ extern "C" void __dt__11ScopedTimerFv();
 extern "C" void Vec3c_Dtor();
 extern "C" void __dt__Q23std9exceptionFv();
 extern "C" void Collide__11clCarObjectFP10KartDriver(); /* clCarObject::Collide */
+extern "C" void TryStartByCategory__14ItemStateBlockFiPv(); /* ItemStateBlock::TryStartByCategory */
+extern "C" void Explosion__14ItemStateBlockFiPCv(); /* ItemStateBlock::Explosion */
+extern "C" void Trap__14ItemStateBlockFiPv(); /* ItemStateBlock::Trap */
+extern "C" void Projectile__14ItemStateBlockFiPv(); /* ItemStateBlock::Projectile */
 extern "C" void ApplyImpact__11clCarObjectFifff(); /* clCarObject::ApplyImpact */
 extern "C" void Tick__11clCarObjectFv(); /* clCarObject::Tick */
 extern "C" void PerFrameStep__11clCarObjectFPv(); /* clCarObject::PerFrameStep */
@@ -1195,16 +1199,16 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
     (void *)&CarObject_FrameUpdate, 0x00000114, (void *)&extab_CarObject_FrameUpdate
 };
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffect_TryStartByCategory = {
-    (void *)&ItemEffect_TryStartByCategory, 0x00000344, (void *)&extab_ItemEffect_TryStartByCategory
+    (void *)&TryStartByCategory__14ItemStateBlockFiPv, 0x00000344, (void *)&extab_ItemEffect_TryStartByCategory
 };
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffect_Explosion = {
-    (void *)&ItemEffect_Explosion, 0x000001EC, (void *)&extab_ItemEffect_Explosion
+    (void *)&Explosion__14ItemStateBlockFiPCv, 0x000001EC, (void *)&extab_ItemEffect_Explosion
 };
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffect_Trap = {
-    (void *)&ItemEffect_Trap, 0x0000023C, (void *)&extab_ItemEffect_Trap
+    (void *)&Trap__14ItemStateBlockFiPv, 0x0000023C, (void *)&extab_ItemEffect_Trap
 };
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffect_Projectile = {
-    (void *)&ItemEffect_Projectile, 0x00000248, (void *)&extab_ItemEffect_Projectile
+    (void *)&Projectile__14ItemStateBlockFiPv, 0x00000248, (void *)&extab_ItemEffect_Projectile
 };
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_CarObjectManager_RunKartKartCollisionSweep = {
     (void *)&CarObjectManager_RunKartKartCollisionSweep, 0x0000036C, (void *)&extab_CarObjectManager_RunKartKartCollisionSweep
@@ -4621,7 +4625,7 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject
 }
 
 int ItemStateBlock::TryStart(int itemId, void *arg) { /* 0x800512E4 size:0x20  ItemEffect_TryStartByCategory_Wrap */
-    return ItemEffect_TryStartByCategory(this, itemId, arg);
+    return this->TryStartByCategory(itemId, arg);
 }
 
 /* The category tables are file-local .rodata (see the definitions near the
@@ -4664,57 +4668,57 @@ static inline void TryStartBossGrab(ItemStateBlock *self, void *arg, int idx) {
     self->activeId = sBossGrabItems[idx].valB;
     self->activeFlag = sBossGrabItems[idx].valC;
 }
-int ItemEffect_TryStartByCategory(ItemStateBlock *self, int itemId, void *arg) { /* 0x80051304 size:0x344 */
+int ItemStateBlock::TryStartByCategory(int itemId, void *arg) { /* 0x80051304 size:0x344  ItemEffect_TryStartByCategory */
     int idx;
     Vec3 vt; /* sp+0x14, tornado branch */
 
     idx = ItemTable_FindProjectileItem((ItemCatEntry20 *)sProjectileItems, 0x1a, itemId);
     if (idx >= 0) {
-        if (self->curItemId >= 0) {
+        if (this->curItemId >= 0) {
             return 2;
         }
         if (itemId == 0x44 || itemId == 0x43) {
-            int st = self->owner->driver->chara;
+            int st = this->owner->driver->chara;
             if (st == 0 || st == 1) {
                 return 2;
             }
         }
-        self->curItemId = itemId;
-        ItemEffect_Projectile(self, idx, arg);
+        this->curItemId = itemId;
+        this->Projectile(idx, arg);
         return 0;
     }
     idx = ItemTable_FindTrapItem((ItemCatEntry24 *)sTrapItems, 0xb, itemId);
     if (idx >= 0) {
-        if (self->curItemId >= 0) {
+        if (this->curItemId >= 0) {
             return 2;
         }
-        self->curItemId = itemId;
-        ItemEffect_Trap(self, idx, arg);
+        this->curItemId = itemId;
+        this->Trap(idx, arg);
         return 0;
     }
     idx = ItemTable_FindExplosionItem((ItemCatEntry12 *)sExplosionItems, 0x9, itemId);
     if (idx >= 0) {
-        if (self->curItemId >= 0) {
+        if (this->curItemId >= 0) {
             return 2;
         }
-        self->curItemId = itemId;
-        ItemEffect_Explosion(self, idx, arg);
+        this->curItemId = itemId;
+        this->Explosion(idx, arg);
         return 0;
     }
     idx = ItemTable_FindTornadoItem((ItemCatEntry12 *)sTornadoItems, 0x1, itemId);
     if (idx >= 0) {
         void *bb;
 
-        if (self->curItemId >= 0) {
+        if (this->curItemId >= 0) {
             return 2;
         }
-        self->curItemId = itemId;
-        ItemEffect_TornadoLift(self->guard.get(), self->owner->movement->orientation[0]);
-        if (self->owner->isPlayer != 0) {
+        this->curItemId = itemId;
+        ItemEffect_TornadoLift(this->guard.get(), this->owner->movement->orientation[0]);
+        if (this->owner->isPlayer != 0) {
             StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, lbl_806D26E4);
         }
         {
-            KartMovement *m = self->owner->movement.get();
+            KartMovement *m = this->owner->movement.get();
             m->velocity.x = lbl_806D26EC;
             m->velocity.y = lbl_806D26EC;
             m->velocity.z = lbl_806D26EC;
@@ -4725,10 +4729,10 @@ int ItemEffect_TryStartByCategory(ItemStateBlock *self, int itemId, void *arg) {
             m->movementOffset.y = lbl_806D26EC;
             m->movementOffset.z = lbl_806D26EC;
         }
-        bb = self->owner->camera.get();
+        bb = this->owner->camera.get();
         ShadowBillboard_SetHoldMode(bb, 2);
         {
-            KartMovement *m2 = self->owner->movement.get();
+            KartMovement *m2 = this->owner->movement.get();
             float fx, fy, fz;
             fz = m2->orientation[3][2];
             fy = m2->orientation[3][1];
@@ -4738,17 +4742,17 @@ int ItemEffect_TryStartByCategory(ItemStateBlock *self, int itemId, void *arg) {
             vt.z = fz;
         }
         ShadowBillboard_SetFixedPosition(bb, &vt);
-        self->activeId = sTornadoItems[idx].valA;
-        self->activeFlag = sTornadoItems[idx].valB;
+        this->activeId = sTornadoItems[idx].valA;
+        this->activeFlag = sTornadoItems[idx].valB;
         return 0;
     }
     idx = ItemTable_FindBossGrabItem((ItemCatEntry16 *)sBossGrabItems, 0x1, itemId);
     if (idx >= 0) {
-        if (self->curItemId >= 0) {
+        if (this->curItemId >= 0) {
             return 2;
         }
-        self->curItemId = itemId;
-        TryStartBossGrab(self, arg, idx);
+        this->curItemId = itemId;
+        TryStartBossGrab(this, arg, idx);
         return 0;
     }
     return 1;
@@ -4770,7 +4774,7 @@ static inline float ItemEffect_sqrtf(float x) {
 }
 
 /* const arg: GC/2.6 then hoists the velocity loads into the prologue. */
-void ItemEffect_Explosion(ItemStateBlock *self, int idx, const void *arg) { /* 0x80051648 size:0x1EC */
+void ItemStateBlock::Explosion(int idx, const void *arg) { /* 0x80051648 size:0x1EC  ItemEffect_Explosion */
     const ItemObject *obj = (const ItemObject *)arg;
     Vec3 a; /* sp+0x24 */
     Vec3 d; /* sp+0x18 */
@@ -4796,12 +4800,12 @@ void ItemEffect_Explosion(ItemStateBlock *self, int idx, const void *arg) { /* 0
         d.y = d.y * inv;
         d.z = d.z * inv;
     }
-    ItemStateSlotC_TryArm(self->guard.get(), &a, &d, self->owner->movement->orientation[0]);
-    if (self->owner->isPlayer != 0) {
+    ItemStateSlotC_TryArm(this->guard.get(), &a, &d, this->owner->movement->orientation[0]);
+    if (this->owner->isPlayer != 0) {
         StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, lbl_806D26E4);
     }
     {
-        KartMovement *m = self->owner->movement.get();
+        KartMovement *m = this->owner->movement.get();
         m->velocity.x = lbl_806D26EC;
         m->velocity.y = lbl_806D26EC;
         m->velocity.z = lbl_806D26EC;
@@ -4812,10 +4816,10 @@ void ItemEffect_Explosion(ItemStateBlock *self, int idx, const void *arg) { /* 0
         m->movementOffset.y = lbl_806D26EC;
         m->movementOffset.z = lbl_806D26EC;
     }
-    bb = self->owner->camera.get();
+    bb = this->owner->camera.get();
     ShadowBillboard_SetHoldMode(bb, 3);
     {
-        KartMovement *m2 = self->owner->movement.get();
+        KartMovement *m2 = this->owner->movement.get();
         float fx, fy, fz;
         fz = m2->orientation[3][2];
         fy = m2->orientation[3][1];
@@ -4825,13 +4829,13 @@ void ItemEffect_Explosion(ItemStateBlock *self, int idx, const void *arg) { /* 0
         p.z = fz;
     }
     ShadowBillboard_SetFixedPosition(bb, &p);
-    *(IdFlagPair *)&self->activeId = *(const IdFlagPair *)&sExplosionItems[idx].valA;
+    *(IdFlagPair *)&this->activeId = *(const IdFlagPair *)&sExplosionItems[idx].valA;
 }
 
 /* ItemEffect_Trap / ItemEffect_Projectile: matched 2026-11-10, see regalloc_patterns §83
  * (literal 1/60, multiplier through Proj_scale, id/flag pair copied as a struct). */
 static inline void Proj_scale(float *v, float k) { v[0] = v[0] * k; v[1] = v[1] * k; v[2] = v[2] * k; }
-void ItemEffect_Trap(ItemStateBlock *self, int idx, void *arg) { /* 0x80051834 size:0x23C */
+void ItemStateBlock::Trap(int idx, void *arg) { /* 0x80051834 size:0x23C  ItemEffect_Trap */
     float scale = lbl_806D26FC;
     int i;
     if (arg != 0) {
@@ -4839,7 +4843,7 @@ void ItemEffect_Trap(ItemStateBlock *self, int idx, void *arg) { /* 0x80051834 s
         float mtx[16];
         float d[3];
         float dir[3];
-        float *t = self->owner->movement->orientation[0];
+        float *t = this->owner->movement->orientation[0];
         for (i = 0; i < 16; i++) mtx[i] = t[i];
         {
             float *q = mtx;
@@ -4863,7 +4867,7 @@ void ItemEffect_Trap(ItemStateBlock *self, int idx, void *arg) { /* 0x80051834 s
         scale *= sTrapItems[idx].scaleB;
     }
     {
-        KartMovement *mv = self->owner->movement.get();
+        KartMovement *mv = this->owner->movement.get();
         float v[3];
         float w[3];
         float *vel = &mv->velocity.x;
@@ -4880,15 +4884,15 @@ void ItemEffect_Trap(ItemStateBlock *self, int idx, void *arg) { /* 0x80051834 s
             Proj_scale(v, sTrapItems[idx].scaleA);
         }
         /* the declared sixth float (k) is not set up by this caller: f3 holds a leftover product */
-        ((void (*)(void *, float *, int, float, float))ItemEffectDamp_TryArm)(self->guard.get(), v, sTrapItems[idx].mode, mv->yaw, scale);
+        ((void (*)(void *, float *, int, float, float))ItemEffectDamp_TryArm)(this->guard.get(), v, sTrapItems[idx].mode, mv->yaw, scale);
     }
     {
-        self->owner->driver->itemBus->slipYawRate = scale;
-        *(IdFlagPair *)&self->activeId = *(const IdFlagPair *)&sTrapItems[idx].valC;
+        this->owner->driver->itemBus->slipYawRate = scale;
+        *(IdFlagPair *)&this->activeId = *(const IdFlagPair *)&sTrapItems[idx].valC;
     }
 }
 
-void ItemEffect_Projectile(ItemStateBlock *self, int idx, void *arg) { /* 0x80051A70 size:0x248 */
+void ItemStateBlock::Projectile(int idx, void *arg) { /* 0x80051A70 size:0x248  ItemEffect_Projectile */
     const ItemObject *obj = (const ItemObject *)arg;
     float mag2;
     float mag;
@@ -4919,7 +4923,7 @@ void ItemEffect_Projectile(ItemStateBlock *self, int idx, void *arg) { /* 0x8005
             dp[2] = dp[2] * inv;
         }
     }
-    mv = self->owner->movement.get();
+    mv = this->owner->movement.get();
     {
         float *vel = &mv->velocity.x;
         float *p;
@@ -4938,9 +4942,9 @@ void ItemEffect_Projectile(ItemStateBlock *self, int idx, void *arg) { /* 0x8005
     d.z = d.z * mag2;
     Proj_scale(&d.x, 1.0f / 60.0f);
     Proj_scale(&d.x, sProjectileItems[idx].scaleA);
-    ItemEffectImpact_TryArm(self->guard.get(), &d.x, self->owner->movement->orientation[0], sProjectileItems[idx].mode8);
+    ItemEffectImpact_TryArm(this->guard.get(), &d.x, this->owner->movement->orientation[0], sProjectileItems[idx].mode8);
     {
-        *(IdFlagPair *)&self->activeId = *(const IdFlagPair *)&sProjectileItems[idx].valC;
+        *(IdFlagPair *)&this->activeId = *(const IdFlagPair *)&sProjectileItems[idx].valC;
     }
 }
 

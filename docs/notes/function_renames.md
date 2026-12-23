@@ -800,3 +800,6 @@ Offset- or number-style names left alone, and why:
   (KartItem_TickActiveEffectsTwoLane), ::TickStatus
   (KartItem_TickStatusEffectsByFlag), ItemStateBlock::TryStart
   (ItemEffect_TryStartByCategory_Wrap).
+  Then ItemStateBlock::TryStartByCategory, ::Explosion, ::Trap and
+  ::Projectile (ItemEffect_*; their hand extabindex entries name the
+  mangled symbols through extern "C" declarations).
