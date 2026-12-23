@@ -1650,7 +1650,7 @@ extern void HUD_RegisterOverlay(void *hud, int id, int arg);
 extern void ItemObjectManager_Init();
 extern void *MiniGame_GetCourseData(void);
 extern int MiniGame_GetTimerValue(void);
-extern void PreloadEffectResources(int id);
+#include "game/PreloadEffectResources.h"
 extern void PreloadItemResources(int id);
 extern struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 extern void Scene3D_GetCameraPos(void *scene, float *a, float *b);

@@ -635,7 +635,7 @@ void Vec3_Normalize(Vec *src, Vec *dst);
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 void Scene3D_SetupProjection(void *scene, float a, float b);
 void HUD_RegisterOverlay(void *hud, int id, int arg);
-void PreloadEffectResources(int id);
+#include "game/PreloadEffectResources.h"
 void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
 void clNormal3D_SetAnimLoop(void *obj, float a, int arg, float b, float c, float d);
 extern const char *g_biribiriObjFiles[];

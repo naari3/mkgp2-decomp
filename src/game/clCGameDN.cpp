@@ -89,7 +89,7 @@ void Scene3D_SetupProjection(void *scene, float a, float b);
 void HUD_RegisterOverlay(void *hud, int id, int arg);
 void SetCourseScene3D(void *scene);
 int MiniGame_GetTimerValue(void);
-void PreloadEffectResources(int id);
+#include "game/PreloadEffectResources.h"
 float *MiniGame_GetCourseData(void);
 void clCSModel_SetScreenScale(void *obj, float a, float b);
 void clCSModel_SetScale(void *obj, float x, float y, float z);

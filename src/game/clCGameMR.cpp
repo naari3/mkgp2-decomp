@@ -161,7 +161,7 @@ void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 void Scene3D_SetupProjection(void *scene, float a, float b);
 void HUD_RegisterOverlay(void *hud, int id, int arg);
 int MiniGame_GetTimerValue(void);
-void PreloadEffectResources(int id);
+#include "game/PreloadEffectResources.h"
 float *MiniGame_GetCourseData(void);
 void clNormal3D_SetFlags(void *o, unsigned int flags, int arg);
 void *Archive_GetRootJObj(void *o);

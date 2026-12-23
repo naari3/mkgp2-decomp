@@ -74,7 +74,7 @@ void KartMovement_EquipItem(void *obj, int item);
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 void Scene3D_SetupProjection(void *scene, float a, float b);
 void HUD_RegisterOverlay(void *hud, int id, int arg);
-void PreloadEffectResources(int id);
+#include "game/PreloadEffectResources.h"
 void NokoNoko_Init(float speed);
 #include "game/SpriteHandle.h"
 void clNormal3D_SetFlags(void *o, unsigned int flags, int arg);

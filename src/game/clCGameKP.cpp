@@ -162,7 +162,7 @@ void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 void HUD_RegisterOverlay(void *hud, int id, int arg);
 void ItemObjectManager_Init(void);
 void KartAudioChannel_ResetSEsAndSetFlag(void *o, int flag);
-void PreloadEffectResources(int id);
+#include "game/PreloadEffectResources.h"
 void ProcessSystemTick(int arg);
 void SoundChannels_ClearAll(void);
 #include "game/clItemBoxManager.h"
