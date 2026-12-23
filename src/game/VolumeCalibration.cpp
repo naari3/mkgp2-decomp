@@ -101,7 +101,10 @@ void clCab::Draw()
  * The two pedals are a loop over a local array (the compiler unrolls it and
  * turns the array into registers): that gives accel r4 / brake r0 / steer r5
  * and r3 for the compare temporaries. Three named locals and three written
- * out blocks give accel r4 / brake r5 / steer r3 / temp r0. */
+ * out blocks give accel r4 / brake r5 / steer r3 / temp r0.
+ * Without the pragma, 9 words off in every form tried: member function, free
+ * function with a `self` parameter, the volume half or the pad half (or
+ * both) in an inline helper, a block-local copy of `this` (12-23). */
 #pragma scheduling 603
 int clCab::Update()
 {
