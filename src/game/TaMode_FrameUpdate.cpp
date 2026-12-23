@@ -176,11 +176,7 @@ extern clCarObject *g_taGhostCar;
 static clCarObject * &g_taGhostCar = *(clCarObject * *)&::g_taGhostCar;
 #endif
 extern void *g_taGhostFileData;
-#ifdef __MWERKS__
-extern void *g_taSound;
-#else /* this namespace sees g_taSound with another type: a view of the same object */
-static void * &g_taSound = *(void * *)&::g_taSound;
-#endif
+extern ::ItemSelectChildSprite *g_taSound;
 #ifdef __MWERKS__
 extern HsdRefObj *g_taShadowLight;
 #else /* this namespace sees g_taShadowLight with another type: a view of the same object */
@@ -237,7 +233,6 @@ static inline void SetCourseScene3D(void * a0) { ((void (*)(void *))&::SetCourse
 #endif
 void MemoryManager_TimedFree(void *p);
 void MemoryManager_Free(void *p);
-void __dt__21ItemSelectChildSpriteFv(void *p, int flag);
 }
 
 static inline int HsdRef_Dec(HsdRefObj *o)
@@ -399,7 +394,7 @@ clGameTimeAttack::clGameTimeAttack() {
     PreloadItemResources(0x17);
     KartMovement_EquipItem(CarObject_GetRenderObj(g_carObjects[0]), 0x17);
     g_taSound = new ItemSelectChildSprite(0);
-    if (g_taSound) ItemSelectChildSprite_SetItem(g_taSound, 0x117, 0);
+    if (g_taSound) g_taSound->SetItem(0x117, 0);
     StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
     StrPcb_SetStatusBits(StrPcb_GetInstance(), 8, 0);
     ProcessSystemTick("OK ENEMY Item Model load!");
@@ -455,7 +450,7 @@ clGameTimeAttack::~clGameTimeAttack()
     }
     tadtor::ProcessSystemTick("camera jugemu shadow free!");
     delete environment;
-    __dt__21ItemSelectChildSpriteFv(tadtor::g_taSound, 1);
+    delete tadtor::g_taSound;
     tadtor::ProcessSystemTick("map free!");
     if (tadtor::g_taShadowLight != 0) {
         HsdRef_Unref(tadtor::g_taShadowLight);
@@ -496,7 +491,6 @@ int clGameTimeAttack::Update()
     using namespace tafu;
     using tafu::CarObject_GetRenderObj;
     using tafu::CarObject_GetTransformMatrix;
-    using tafu::ItemSelectChildSprite_SetItem;
     clInputInterface *pad = InputMgr_GetPlayer(GetInputManager(), 0);
     if (tafu::g_sceneTransitionTimer > 0 && --tafu::g_sceneTransitionTimer == 0) {
         tafu::SetSyncTarget(0x2d);
@@ -510,7 +504,7 @@ int clGameTimeAttack::Update()
     void *camera;
     signed char started;
     ItemObjectManager_PerFrameUpdate(tafu::GetRaceContextPtr());
-    if (tafu::g_taSound) ItemSelectChildSprite_Update(tafu::g_taSound, __ptmf_test(taMemberFunction) != 0);
+    if (tafu::g_taSound) tafu::g_taSound->Update(__ptmf_test(taMemberFunction) != 0);
     if (tafu::g_raceEnded != 1) {
         unsigned long long now = tafu::OSGetTime();
         accel = QuantizeInput(pad->GetAccelerator());
@@ -544,9 +538,9 @@ int clGameTimeAttack::Update()
                         CarObject_ApplyDriftBoost(tafu::g_carObjects[0], 5, 3.0f);
                         --tafu::g_taBoostItemsLeft;
                         if (tafu::g_taSound) {
-                            if (tafu::g_taBoostItemsLeft == 2) ItemSelectChildSprite_SetItem(tafu::g_taSound, 0x116, 0);
-                            if (tafu::g_taBoostItemsLeft == 1) ItemSelectChildSprite_SetItem(tafu::g_taSound, 0x17, 0);
-                            if (tafu::g_taBoostItemsLeft == 0) ItemSelectChildSprite_SetItem(tafu::g_taSound, -1, 0);
+                            if (tafu::g_taBoostItemsLeft == 2) tafu::g_taSound->SetItem(0x116, 0);
+                            if (tafu::g_taBoostItemsLeft == 1) tafu::g_taSound->SetItem(0x17, 0);
+                            if (tafu::g_taBoostItemsLeft == 0) tafu::g_taSound->SetItem(-1, 0);
                         }
                         tafu::g_taItemUseCooldown = 30;
                     }
