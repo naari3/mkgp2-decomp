@@ -123,9 +123,6 @@ extern int DebrisBurst_TriggerNear(void *, Vec3 *, float);
 extern int DebrisBurst_CountActive(void *);
 extern unsigned char DebrisBurst_AllActive(void *);
 extern void DemoVfx_Update(void *);
-extern void PosCache_SetPosition(void *, Vec3 *);
-extern void MarkerHandle_Reset(void *);
-extern void MarkerHandle_Arm(void *);
 extern unsigned char HudManager_ResultOverlayDone(void *);
 extern void HudManager_ShowChallengeResult(void *, int, int, int);
 extern void HudManager_SetSpeed(void *, float);
@@ -153,7 +150,6 @@ extern float g_koopaFlameGrowMin;
 extern float g_koopaFlameGrowRange;
 int g_koopaFireballCooldown;
 extern unsigned char Contains__10ZoneVolumeFP4Vec3(void *, Vec3 *);
-extern void HomingTarget_Update(void *);
 extern void AudioChannel_DtorWithSeStop(void *, int);
 extern void ClRomTable_PurgeAll(void);
 extern void InputCmd_Dtor(void *, int);
@@ -684,6 +680,7 @@ static inline void CoinVec_Copy(Vec3 *dst, const Vec3 *src) {
 }
 C_REGION_END
 #pragma cplusplus on
+#include "game/HomingMarker.h"
 
 static inline void CoinShell_Aim(CoinShell *ss, const float *target) {
     ss->aim.x = target[0];

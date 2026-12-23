@@ -17,6 +17,7 @@
  * clCSPartsExplain and clCSPartsSales2 had to use their real members.
  * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
  */
+#include "game/HomingMarker.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/sprite/Sprite.h"
 #include "game/clsound/ClSound.h"
@@ -330,18 +331,12 @@ void HSD_JObjDispAll(void *j, int a, int b, int c);
 void HSD_JObjSetFlagsAll(void *j, int flags);
 void ConfettiField_Draw(void *p);
 void CoinSystem_Shutdown(void);
-void __dt__12HomingMarkerFv(void *o, int flag);
 extern VObj *g_itemBoxManager;
 void PSMTXTrans(void *m, float x, float y, float z);
 void clItemBoxManager_Update(void *mgr);
 void CoinSystem_TimedUpdate(void);
-void HomingMarker_Update(void *o);
-void HomingMarker_SetTarget(void *o, void *robj);
-void HomingMarker_Stop(void *o);
-void HomingMarker_Start(void *o);
 void clItemBoxManager_Draw(VObj *m);
 void CoinRows_DrawTimed(void);
-void EffectHandle_Draw(void *p);
 void CardBrowseList_Init(void *l);
 #include "game/types/clCSModel.h"
 

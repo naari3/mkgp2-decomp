@@ -10846,7 +10846,9 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__7ISESlotFv": "ISESlot_Construct",
-    "Init__13DisplayStructFv": "DisplayStruct_Init",
+    "Init__10KartDriverFv": "DisplayStruct_Init",
+    "__ct__10KartDriverFiiPviii": "KartDriver_New_Full",
+    "__ct__10KartDriverFv": "KartDriver_New_Empty",
     "@43": "@etb_800060F0",
     "@44": "@eti_8001FD00",
     "@105": "@etb_800060F8",
@@ -12360,15 +12362,6 @@
     "@15": "@eti_8001F8E0",
     "@183": "@etb_80005CA0",
     "@184": "@eti_8001F8EC"
-  },
-  "src/game/KartDriver_New.cpp": {
-    "__ct__15KartFullDisplayFv": "DisplayStruct_Init",
-    "__ct__14KartFullDriverFiiPfiii": "KartDriver_New_Full",
-    "__ct__14KartFullDriverFv": "KartDriver_New_Empty",
-    "@5": "@etb_80006688",
-    "@6": "@eti_8001FFA0",
-    "@11": "@etb_80006690",
-    "@12": "@eti_8001FFAC"
   },
   "src/game/ItemStateGuard.cpp": {
     "@10": "@etb_8000718C",

@@ -164,7 +164,7 @@ def main():
             o = own.get(n)
             if o and len({f for f, _, _ in uses if f != o}) >= 2:
                 cnt[o] += 1
-        for o, k in cnt.most_common(40):
+        for o, k in cnt.most_common(int(sys.argv[2]) if len(sys.argv) > 2 else 40):
             print("%4d %s" % (k, o))
         print("%d names in %d owners" % (sum(cnt.values()), len(cnt)))
     elif cmd == "plan":
@@ -175,6 +175,22 @@ def main():
         names = plan(owner)
         guard = "GAME_" + re.sub(r"\W", "_", os.path.splitext(hdr.split("include/game/", 1)[-1])[0]).upper() + "_H"
         os.makedirs(os.path.dirname(hdr), exist_ok=True)
+        if os.path.exists(hdr):
+            # an existing header keeps what it has; the names it does not declare yet
+            # go in a block of their own before its closing #endif
+            old = open(hdr).read()
+            have = set(re.findall(r"\b([A-Za-z_]\w*)\s*\(", old))
+            names = {n: v for n, v in names.items() if n not in have}
+            if not names:
+                print("%s: nothing to add" % hdr)
+                return
+            text = header_text("X", names).split("\n")
+            block = text[3:text.index("#endif /* X */")]
+            lines = old.rstrip("\n").split("\n")
+            last = max(i for i, l in enumerate(lines) if l.startswith("#endif"))
+            open(hdr, "w").write("\n".join(lines[:last] + block + lines[last:]) + "\n")
+            print("%s: %d declarations added" % (hdr, len(names)))
+            return
         open(hdr, "w").write(header_text(guard, names))
         print("%s: %d declarations" % (hdr, len(names)))
     elif cmd == "use":
