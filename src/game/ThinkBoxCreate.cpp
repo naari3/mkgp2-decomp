@@ -127,7 +127,6 @@ extern "C" clEnemyThinkBoxInterface *ThinkBox_Create() {
     }
     return new clEnemyThinkBoxVScli;
 }
-#include "game/ThinkBoxStorageDtor.h"
 
 /* ==== game/AI_SystemInit.cpp (0x801ebc8c) ==== */
 #pragma use_lmw_stmw on
@@ -256,10 +255,7 @@ AISystem::AISystem(PathManager *path, clObjCollChecker *coll, int flag) {
         box.reset(ThinkBox_Create());
     } else {
         g_aiCollisionMgr = 0;
-        if (box.p) {
-            MemoryManager_TimedFree(box.p);
-            box.p = 0;
-        }
+        box.reset();
     }
 }
 #pragma use_lmw_stmw reset
@@ -402,7 +398,7 @@ static inline void Notify(void *ctrl) {
 static inline void UpdateKart(AISystem *self, int i) {
     void *ctrl = Read_U32[i];
     if (ctrl) {
-        self->box.p->UpdateKart(i);
+        self->box->UpdateKart(i);
         Notify(ctrl);
     }
 }
@@ -410,7 +406,7 @@ static inline void UpdateAll(AISystem *self) {
     for (int i = 0; i < 8; ++i) UpdateKart(self, i);
 }
 static inline clEnemyThinkBoxInterface *GetThinkBox(AISystem *self) {
-    return self->box.p;
+    return self->box.get();
 }
 void RankingMgr_UpdatePositions(AISystem *self) {
     if (g_gameMode == GAMEMODE_TA) return;
@@ -418,7 +414,7 @@ void RankingMgr_UpdatePositions(AISystem *self) {
         clEnemyThinkBoxInterface *box = GetThinkBox(self);
         box->car = FindLast();
         box->partnerCar = FindFirst();
-        self->box.p->Update();
+        self->box->Update();
         AIItemSlot_UpdateAll();
     }
     UpdateAll(self);

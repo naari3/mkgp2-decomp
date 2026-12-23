@@ -1508,6 +1508,13 @@ in symbols.txt stay and are given by tools/extab_user_renames.json:
 linker drops: SpriteLists_Add, SpriteListHolder_Add, SpriteListHolder_Remove,
 SpriteLists_Clear.
 
+## AISystem's box is std::auto_ptr (12-23, fable thread)
+
+`struct AISystemBox` (include/game/types/AISystem.h) is gone; `AISystem::box`
+is `std::auto_ptr<clEnemyThinkBoxInterface>` and the header includes
+`<memory>`. `box.p` is `box.get()` / `box->`. include/game/ThinkBoxStorageDtor.h
+is removed. AISystemBox_Dtor in symbols.txt is the auto_ptr destructor.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX

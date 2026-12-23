@@ -6659,6 +6659,27 @@ literals. Writing them as literals (26 labels, values from the image:
   globals and the candidate functions, compiled with the unit's flags, then
   `readelf -s` sorted by section and address against the image's order.
 
+## ThinkBoxCreate.cpp: the box is std::auto_ptr; its static initializer stays written (12-23)
+
+- AISystemBox (pointer, destructor that frees it, `reset`) was
+  `std::auto_ptr<clEnemyThinkBoxInterface>`: same destructor (AISystemBox_Dtor),
+  same constructor and ~AISystem code, and the `if (p) { free; p = 0; }` in
+  the constructor's other branch is `box.reset()`. The second, hand-written
+  copy of the destructor (ThinkBoxStorageDtor.h) was not needed.
+- Not done: `__sinit_ThinkBoxCreate_cpp` is still a written function in
+  ThinkBoxSinit.h. The real thing is
+  `int g_aiStartPhaseFrames = EnemyParam_GetStartPhaseSeconds() * 60;` and it
+  compiles to the same 0x28 bytes, generated last as in the image, but it is
+  filed in the main file's .text behind ThinkBox_Create; the image has it
+  behind AISystemBox_Dtor, that is in a header's section. After the last
+  function the class tables are emitted, and each data object switches the
+  current file to that of the function unpacked last (declaredata in
+  CInit.c). So in the original the function unpacked last was a header's,
+  not ThinkBox_Create: a function this unit generated behind ThinkBox_Create
+  and the linker dropped (a weak copy an earlier unit already had). Not
+  found which; candidates are inline members of a shared header used by
+  ThinkBox_Create or the think box constructors.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,

@@ -679,9 +679,6 @@ void DisplayBuffers_Reset(void);
 #include "game/LUT_Trig.h"
 signed char ResourceTable_GetFlagsByte(int id);
 void ResourceTable_GetScaleXY(int id, float *x, float *y);
-void __destroy_arr(void *, void *, unsigned long, unsigned long);
-void __construct_array(void *, void *, void *, unsigned long, unsigned long);
-void *__register_global_object(void *, void *, void *);
 /* .bss 0x80657228..0x80677C58 is owned by this unit (definition order). */
 }
 struct SpriteListHolder {
