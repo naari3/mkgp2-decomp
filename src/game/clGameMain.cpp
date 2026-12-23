@@ -8,6 +8,7 @@
  * tables. kRaceParamsTable comes right after the vtable in .data, so it is
  * not this unit's (RaceScene_RenderPass.cpp, the next unit, defines it). */
 #include "game/sprite/Sprite.h"
+#include "game/GameIds.h"
 #include "game/types/size_t.h"
 #include "game/singleton.h"
 #include "game/GameModeBase_private.h"
@@ -94,9 +95,9 @@ public:
         ZoneTable_Create();
         g_tamagoPickCursor = 0;
         g_vsSharedSeed = 0;
-        if (g_gameMode == 2) {
+        if (g_gameMode == GAMEMODE_VS) {
             scene = (Scene *)new clGameBattle;
-        } else if (g_gameMode == 1) {
+        } else if (g_gameMode == GAMEMODE_TA) {
             scene = (Scene *)new clGameTimeAttack;
         } else {
             scene = (Scene *)new clGameSingle;

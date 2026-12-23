@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 extern float AngleStepTowards_Shortest(float, float, float);
 extern void DrawEffect_ItemHitBurst_Spawn();
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float, float, float, void *, int);
@@ -145,8 +146,8 @@ void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
             break;
         }
         Fall(self);
-        Item_AccelClampVelocity(self, g_ccClass == 0 ? 12.0f : 17.0f,
-                                g_ccClass == 0 ? 1.0f : 2.0f);
+        Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
+                                g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&self->position);
         self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, work->u14.angle, 0.087266445f);
         self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), 0.087266445f);

@@ -12,6 +12,7 @@
  */
 
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
@@ -157,8 +158,8 @@ void EggItem_OnGroundDriftTick_3B3C(ItemObject *self, ItemWorkCommon *sub)
         }
     }
     self->velocity.y += -0.2f;
-    range = (g_ccClass == 0) ? 1.0f : 2.0f;
-    speedCap = (g_ccClass == 0) ? 12.0f : 17.0f;
+    range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
+    speedCap = (g_ccClass == CCCLASS_50) ? 12.0f : 17.0f;
     Item_AccelClampVelocity(self, speedCap, range);
     self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);
     self->rotation.y =
@@ -273,8 +274,8 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             break;
         }
         self->velocity.y += -0.2f;
-        range = (g_ccClass == 0) ? 1.0f : 2.0f;
-        speedCap = (g_ccClass == 0) ? 12.0f : 17.0f;
+        range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
+        speedCap = (g_ccClass == CCCLASS_50) ? 12.0f : 17.0f;
         Item_AccelClampVelocity(self, speedCap, range);
         RaceVoice_OnItemMove(&self->position.x);
         self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);

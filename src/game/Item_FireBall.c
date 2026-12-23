@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/types/DrawEffect.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ThrownItemWork.h"
@@ -265,8 +266,8 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             self->subStep++;
         case 1:
             self->velocity.y += -0.5f;
-            Item_AccelClampVelocity(self, g_ccClass == 0 ? 17.0f : 22.0f,
-                                    g_ccClass == 0 ? 1.0f : 2.0f);
+            Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
+                                    g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&self->position);
             break;
         case 2:

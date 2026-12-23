@@ -2,6 +2,7 @@
 /* Item roulette state of a kart: cancel a pending drop, hand over an item
  * (or queue it while one is held), and start a roulette spin. */
 #include "game/ItemBoxProcessPickupPrivate.h"
+#include "game/GameIds.h"
 
 #include "game/types/KartDriver.h"
 
@@ -106,7 +107,7 @@ int ItemSelect_StartRouletteSpin(ItemSelect *self, KartDriver *kart, int unused,
     if (kart->noItems == 1) {
         return -1;
     }
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         if (g_isCommHost == 1) {
             ItemSelect_RollSlot(self);
         } else if (forced > 0) {
@@ -200,7 +201,7 @@ void ItemBox_ProcessPickup(ItemSelect *self, void *car, int unused, void *input,
     }
     if (self->hud) ItemSelectChildSprite_Update(self->hud, frame);
     if (self->timer > 0) {
-        if (g_gameMode != 2 || g_isCommHost != 0) {
+        if (g_gameMode != GAMEMODE_VS || g_isCommHost != 0) {
             if (self->timer > 1 && self->spinning && Input_IsItemButtonPressed(input)) {
                 self->lastSlot = (self->timer / 3) % (g_itemChoiceMode == 1 ? 3 : 5);
                 self->result = self->lastSlot;

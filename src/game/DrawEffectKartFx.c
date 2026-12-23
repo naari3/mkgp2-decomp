@@ -1,4 +1,5 @@
 #include "game/types/KartFxState.h"
+#include "game/GameIds.h"
 #include "game/DrawEffectAccess.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
@@ -428,7 +429,7 @@ static inline int BurnCharacter(KartDriver *kart) {
     int c;
     if (!kart) return -1;
     if (kart->slot < 0 || kart->slot > 3) return -1;
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         if ((((unsigned int)PcbSlot_GetByIndex(kart->slot)[6] >> 1)&3U)<2U) return -1;
     } else {
         if (g_kartVariant < 2) return -1;
@@ -503,7 +504,7 @@ static inline int CharacterIndex(KartDriver *kart) {
     int index;
     if (!kart) return -1;
     if (kart->slot < 0 || kart->slot > 3) return -1;
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         if ((((unsigned int)PcbSlot_GetByIndex(kart->slot)[6] >> 1) & 3U) < 2U) return -1;
     } else {
         if (g_kartVariant < 2) return -1;
@@ -530,7 +531,7 @@ static inline int KartTrail_GetCharacter(KartDriver *driver)
     if (slot < 0 || slot > 3) {
         return -1;
     }
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         if (((unsigned int)PcbSlot_GetByIndex(slot)[6] >> 1 & 3) < 2) {
             return -1;
         }
@@ -567,7 +568,7 @@ static inline int DriftSpark_GetCharacter(KartDriver *driver)
     if (slot < 0 || slot > 3) {
         return -1;
     }
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         if (((unsigned int)PcbSlot_GetByIndex(slot)[6] >> 1 & 3) < 2) {
             return -1;
         }
@@ -684,7 +685,7 @@ static inline int Chain_GetColorIndex(KartDriver *kart)
     if (ch < 0 || ch > 3) {
         return -1;
     }
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         if ((unsigned int)((PcbSlot_GetByIndex(ch)[6] >> 1) & 3) < 2) {
             return -1;
         }
@@ -863,7 +864,7 @@ static inline int ItemStarAura_GetCharacter(KartDriver *driver)
     if (slot < 0 || slot > 3) {
         return -1;
     }
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         if (((unsigned int)PcbSlot_GetByIndex(slot)[6] >> 1 & 3) < 2) {
             return -1;
         }
@@ -1057,7 +1058,7 @@ void KartFx_DispatchGroupB_AuxStarBurst(void *owner, KartFxState *payload, void 
             }
         } }
     }
-    if (g_gameMode == 2 && payload->kart->localPlayer == 0) return;
+    if (g_gameMode == GAMEMODE_VS && payload->kart->localPlayer == 0) return;
     if (enabled && edge) {
         { int variant; for (variant = 0; variant < 2; ++variant) {
             if (variant != 0 && payload->kart->effectsEnabled == 0) continue;

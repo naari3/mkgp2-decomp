@@ -1,6 +1,7 @@
 /* clGameSingle (0x800A0BE8..0x800A28D4): the race scene. The compiler emits
  * its vtable, base list and RTTI; deferred generation reverses method order. */
 #include "game/SceneFog.h"
+#include "game/GameIds.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/voice/RaceVoice.h"
 #include "game/clsound/ClSound.h"
@@ -392,7 +393,7 @@ clGameSingle::clGameSingle()
 
     HSD_RandSeedPtr = &g_raceSceneContextSwitch;
     *HSD_RandSeedPtr = g_frameCounter;
-    g_gameMode = 0;
+    g_gameMode = GAMEMODE_GP;
     SetSyncTarget(0x2A);
     g_isCommHost = 0;
     g_spawnedKartCount = 6;
@@ -744,7 +745,7 @@ int clGameSingle::Update()
 
         steer = QuantizeInput(pad->GetAccelerator());
         brake = QuantizeInput(pad->GetBrake());
-        if (g_ccClass != 2) {
+        if (g_ccClass != CCCLASS_150) {
             if (!IsRaceStarted()) {
                 g_prevFrameTimestampLo = (unsigned int)now;
                 g_prevFrameTimestampHi = (unsigned int)(now >> 32);

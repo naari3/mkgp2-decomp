@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/StarItemPrivate.h"
@@ -518,7 +519,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, StarWork *work)
             }
             break;
         case 2:
-            Item_AccelClampVelocity(item, g_ccClass == 0 ? 17.0f : 22.0f, g_ccClass == 0 ? 1.0f : 2.0f);
+            Item_AccelClampVelocity(item, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f, g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&item->position);
             break;
         }

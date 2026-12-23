@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/types/KuppaShellWork.h"
 #include "game/types/Vec.h"
@@ -127,7 +128,7 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w)
         }
     }
     self->velocity.y += -0.2f;
-    Item_AccelClampVelocity(self, g_ccClass == 0 ? 12.0f : 17.0f, g_ccClass == 0 ? 1.0f : 2.0f);
+    Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f, g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
     self->rotation.y = BuildOrientationFromYaw(0.26179934f + self->rotation.y);
     Item_DecayVelocityScalar(self, 8.0f);
     if (Item_CheckWallCollision(self, &n, 0)) {
@@ -210,7 +211,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
             break;
         }
         self->velocity.y += -0.2f;
-        Item_AccelClampVelocity(self, g_ccClass == 0 ? 12.0f : 17.0f, g_ccClass == 0 ? 1.0f : 2.0f);
+        Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f, g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&self->position);
         self->rotation.y = BuildOrientationFromYaw(0.26179934f + self->rotation.y);
         Item_DecayVelocityScalar(self, 8.0f);

@@ -1,4 +1,5 @@
 #include "game/sprite/Sprite.h"
+#include "game/GameIds.h"
 #include "game/singleton.h"
 #include "game/types/clButtonLamp.h"
 #include "game/SpritePairOwner.h"
@@ -72,7 +73,7 @@ clGameOver::clGameOver() : state(0), sprite(0), handle(-1), timer(0) {
 clGameOver::~clGameOver() {
     if (sprite) delete sprite;
     SetKartVariant(0);
-    g_gameMode = 0;
+    g_gameMode = GAMEMODE_GP;
     CardSession_Reset();
     if (SINGLETON_INSTANCE(g_rankLog))
         RankLog_Reset(SINGLETON_INSTANCE(g_rankLog));

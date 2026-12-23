@@ -1,4 +1,5 @@
 #include "game/types/clCrsDisp.h"
+#include "game/GameIds.h"
 
 clCrsDisp::clCrsDisp(int unused, int layer_)
     : state(-1), layer(layer_), variant(0), resId(0), order(0), path(0), self(0), x(0.0f),
@@ -243,7 +244,7 @@ void clCrsDisp::UpdateMarkers() {
             if (marker.playerId == me) {
                 slot = 2;
                 int res = 0xBCC;
-                if (g_gameMode == 2) {
+                if (g_gameMode == GAMEMODE_VS) {
                     res = marker.playerId + 0xBCD;
                 }
                 SpriteLayer_SetResource(sprites[2], res);

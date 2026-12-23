@@ -1,4 +1,5 @@
 #include "game/FlowScene.h"
+#include "game/GameIds.h"
 #include "game/singleton.h"
 #include "game/types/clSceneInterface.h"
 #include "game/types/reg_args.h"
@@ -83,7 +84,7 @@ clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing
     in->edge = 0;
     CardSession_AbortForService();
     CardSession_Start(0);
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         SetSyncTarget(0x31);
         PcbRole_PromoteToClientConfirmed(REG_ARGS1(0)); /* the callee only returns its argument, and the result is dropped */
         PCBComm_PromoteToClientConfirmed();

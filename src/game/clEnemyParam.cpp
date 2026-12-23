@@ -5,6 +5,7 @@
  * per-race item-list and speed tuning tables.
  */
 #include "game/types/size_t.h"
+#include "game/GameIds.h"
 #include "game/types/clEnemyParam.h"
 
 void *operator new(size_t size);
@@ -233,7 +234,7 @@ int EnemyParam_RollRandRange(void) {
     for (i = 0; i < g_enemyRandRangeCount; i++) {
         if (KartCond_MatchesRace(g_enemyRandRangeTable[i].cond)) {
             float t = PseudoRandom_Next();
-            if (g_gameMode == 2) {
+            if (g_gameMode == GAMEMODE_VS) {
                 t = SyncSlot_GetRecv()->randomSeed / 255.0f;
             }
             return g_enemyRandRangeTable[i].minValue + t * (g_enemyRandRangeTable[i].maxValue - g_enemyRandRangeTable[i].minValue);
@@ -305,7 +306,7 @@ float AI_CalcLapSpeedBonus(int kart, int lapsArg, int difference, int rankArg) {
     if (g_raceCounter <= 0) variant = 0;
     if (cup > 9) cup -= 9;
     bonus = 0.0f;
-    if (g_gameMode == 0) {
+    if (g_gameMode == GAMEMODE_GP) {
         int course = cup - 1;
         if (!FindBonus(g_ccClass, kAILapBonusRuleTable_RaceCourse[variant][course], round, kart, laps, difference, rank, &bonus)) {
             int course = cup - 1;
@@ -443,7 +444,7 @@ static inline int CourseTuning_Index(void) {
 }
 
 static inline const AICourseTuning *CourseTuning_Get(void) {
-    if (g_gameMode == 0) {
+    if (g_gameMode == GAMEMODE_GP) {
         return &g_aiCourseTuning[CourseTuning_Index()];
     }
     return 0;

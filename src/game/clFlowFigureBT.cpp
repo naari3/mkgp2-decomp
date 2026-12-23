@@ -4,6 +4,7 @@
  */
 
 #include "game/sprite/Sprite.h"
+#include "game/GameIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/Rumble.h"
 #include "game/FlowScene.h"
@@ -79,7 +80,7 @@ int clFlowFigureBT::Step() {
             SetRumbleMode(0, 1, 1);
             if (sync <= 0.5f || in->GetHeld(0x400)) {
                 SetLocalPcbRole(0);
-                g_gameMode = 0;
+                g_gameMode = GAMEMODE_GP;
                 SetTimerModeEnabled(0);
                 state = 9;
             } else {

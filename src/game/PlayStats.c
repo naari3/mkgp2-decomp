@@ -1,6 +1,7 @@
 /* ---- PlayStats.c ---- */
 /* ---- PlayStats_Accumulate.c ---- */
 #include "game/types/PlayerData.h"
+#include "game/GameIds.h"
 /*
  * Operator play statistics accumulated per race, 0x8008CB3C..0x8008D87C.
  */
@@ -60,15 +61,15 @@ void PlayStats_AccumulatePlayTime(unsigned char catchUp) {
         if (g_playStatsEnabled != 0) {
             PLAYSTATS_INC(cardPlays);
         }
-        if (g_gameMode == 0) {
+        if (g_gameMode == GAMEMODE_GP) {
             if (g_playStatsEnabled != 0) {
                 PLAYSTATS_INC(gpCardPlays);
             }
-        } else if (g_gameMode == 2) {
+        } else if (g_gameMode == GAMEMODE_VS) {
             if (g_playStatsEnabled != 0) {
                 PLAYSTATS_INC(vsCardPlays);
             }
-        } else if (g_gameMode == 1) {
+        } else if (g_gameMode == GAMEMODE_TA) {
             if (g_playStatsEnabled != 0) {
                 PLAYSTATS_INC(taCardPlays);
             }
@@ -77,35 +78,35 @@ void PlayStats_AccumulatePlayTime(unsigned char catchUp) {
 }
 
 void PlayStats_AccumulateCcClassPlay(void) {
-    if (g_gameMode == 0) {
+    if (g_gameMode == GAMEMODE_GP) {
         if (g_playStatsEnabled == 0) {
             return;
         }
-        if (g_ccClass == 0) {
+        if (g_ccClass == CCCLASS_50) {
             PLAYSTATS_INC(gpByCc[0]);
-        } else if (g_ccClass == 1) {
+        } else if (g_ccClass == CCCLASS_100) {
             PLAYSTATS_INC(gpByCc[1]);
-        } else if (g_ccClass == 2) {
+        } else if (g_ccClass == CCCLASS_150) {
             PLAYSTATS_INC(gpByCc[2]);
         }
-    } else if (g_gameMode == 1) {
+    } else if (g_gameMode == GAMEMODE_TA) {
         if (g_playStatsEnabled == 0) {
             return;
         }
-        if (g_ccClass == 1) {
+        if (g_ccClass == CCCLASS_100) {
             PLAYSTATS_INC(ta100cc);
-        } else if (g_ccClass == 2) {
+        } else if (g_ccClass == CCCLASS_150) {
             PLAYSTATS_INC(ta150cc);
         }
-    } else if (g_gameMode == 2) {
+    } else if (g_gameMode == GAMEMODE_VS) {
         if (g_playStatsEnabled == 0) {
             return;
         }
-        if (g_ccClass == 0) {
+        if (g_ccClass == CCCLASS_50) {
             PLAYSTATS_INC(vsByCc[0]);
-        } else if (g_ccClass == 1) {
+        } else if (g_ccClass == CCCLASS_100) {
             PLAYSTATS_INC(vsByCc[1]);
-        } else if (g_ccClass == 2) {
+        } else if (g_ccClass == CCCLASS_150) {
             PLAYSTATS_INC(vsByCc[2]);
         }
     }
@@ -286,12 +287,12 @@ void PlayStats_IncAllCupsClearedFinalMilestone(void)
     if (g_playStatsEnabled == 0) {
         return;
     }
-    if (g_ccClass == 0) {
+    if (g_ccClass == CCCLASS_50) {
         if (g_allCupsFinalCounted0 == 0) {
             g_allCupsFinalCounted0 = 1;
             PLAYSTATS_INC(allCupsFinal[0]);
         }
-    } else if (g_ccClass == 1) {
+    } else if (g_ccClass == CCCLASS_100) {
         if (g_allCupsFinalCounted1 == 0) {
             g_allCupsFinalCounted1 = 1;
             PLAYSTATS_INC(allCupsFinal[1]);
@@ -309,12 +310,12 @@ void PlayStats_IncAllCupsCleared3rdMilestone(void)
     if (g_playStatsEnabled == 0) {
         return;
     }
-    if (g_ccClass == 0) {
+    if (g_ccClass == CCCLASS_50) {
         if (g_allCups3rdCounted0 == 0) {
             g_allCups3rdCounted0 = 1;
             PLAYSTATS_INC(allCups3rd[0]);
         }
-    } else if (g_ccClass == 1) {
+    } else if (g_ccClass == CCCLASS_100) {
         if (g_allCups3rdCounted1 == 0) {
             g_allCups3rdCounted1 = 1;
             PLAYSTATS_INC(allCups3rd[1]);
@@ -479,7 +480,7 @@ int PlayStats_TickActiveSessionSeconds(void)
     }
     delta = DailyClock_GetCurrentSeconds(g_playStatsClock) - g_playSessionStartSeconds;
     g_playStats.playSeconds += delta;
-    if (g_gameMode == 0) {
+    if (g_gameMode == GAMEMODE_GP) {
         g_playStats.grandPrixSeconds += delta;
     }
     OperationClock_Commit();
@@ -496,7 +497,7 @@ int PlayStats_EndPlaySession(void)
     PlayStats_AccumulateFinishByRank();
     delta = DailyClock_GetCurrentSeconds(g_playStatsClock) - g_playSessionStartSeconds;
     g_playStats.playSeconds += delta;
-    if (g_gameMode == 0) {
+    if (g_gameMode == GAMEMODE_GP) {
         g_playStats.grandPrixSeconds += delta;
     }
     OperationClock_Commit();

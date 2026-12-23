@@ -10,6 +10,7 @@
  * address to the first.
  */
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/GameIds.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/clJobRunner.h"
 #include "game/types/size_t.h"
@@ -649,7 +650,7 @@ typedef struct BrakeHoldState {
 } BrakeHoldState;
 
 unsigned char NokoNokoChallenge_HandleBrakeInput(BrakeHoldState *self, unsigned char brake) {
-    if (!brake || g_ccClass == 2) {
+    if (!brake || g_ccClass == CCCLASS_150) {
         self->holdTime = 0.0f;
         return 0;
     }

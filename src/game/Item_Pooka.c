@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
@@ -207,8 +208,8 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             }
             break;
         case 2:
-            Item_AccelClampVelocity(self, g_ccClass == 0 ? 12.0f : 17.0f,
-                                    g_ccClass == 0 ? 1.0f : 2.0f);
+            Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
+                                    g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&self->position);
             sub->u14.f += 0.3f;
             if (5.0f < sub->u14.f) {

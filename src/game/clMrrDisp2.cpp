@@ -3,6 +3,7 @@
  * float pool. -inline deferred emits the functions in reverse source order,
  * so clMrrItem (the later addresses) comes first. */
 #include "game/types/clMrrItem.h"
+#include "game/GameIds.h"
 
 /* The burst marker a clMrrItem spawns; only this file builds one. */
 struct clMrrItemEffect {
@@ -404,7 +405,7 @@ extern "C" void clMrrDisp2_Load(void) {
     PreloadResource(0x1CD3);
     PreloadResource(0x1CD4);
     PreloadResource(0x1CD6);
-    if (g_gameMode != 1) {
+    if (g_gameMode != GAMEMODE_TA) {
         for (i = 0; i < 5; ++i) {
             round = g_roundIndex;
             cup = g_cupId;
@@ -591,7 +592,7 @@ static inline void LoadRivalResources() {
     ReleaseResource(0x1cd3);
     ReleaseResource(0x1cd4);
     ReleaseResource(0x1cd6);
-    if (g_gameMode != 1) {
+    if (g_gameMode != GAMEMODE_TA) {
         int *p;
         int mode, cup, round, i;
         for (i = 0; i < 5; ++i) {

@@ -1,4 +1,5 @@
 #include "game/miyazakishare/DListUtil.h"
+#include "game/GameIds.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/types/TrackKey.h"
 #include "game/types/DinoMotionFile.h"
@@ -1424,7 +1425,7 @@ void clDNStartDino::Update() {
             }
         }
     }
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         Animate();
         return;
     }
@@ -1635,7 +1636,7 @@ Hinoko::Hinoko() {
     model = 0;
     cooldown = 0;
     rnd = 0;
-    if (g_gameMode != 2) {
+    if (g_gameMode != GAMEMODE_VS) {
         model = new clNormal3D("ef_hinokos.dat", 1);
         joints[0] = ResolveJointByName(model, "_hinoko_o_joint");
         joints[1] = ResolveJointByName(model, "_hinoko_r_joint");

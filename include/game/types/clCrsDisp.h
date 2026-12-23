@@ -1,6 +1,7 @@
 #ifndef GAME_TYPES_CLCRSDISP_H
 #define GAME_TYPES_CLCRSDISP_H
 #include "game/types/clCDispInterface.h"
+#include "game/GameIds.h"
 /*
  * 0x80218F40..0x80219FF4: course minimap HUD (vtable clCrsDisp_vtable_804EDC2C, base
  * __vt__16clCDispInterface shared with the start countdown in anon_8021550C.cpp).
@@ -81,9 +82,9 @@ struct clCrsDisp : clCDispInterface {
     void SetPath(PathManager *pm);
     void Layout() {
         int m = 0;
-        if (g_gameMode == 1) {
+        if (g_gameMode == GAMEMODE_TA) {
             m = 1;
-        } else if (g_gameMode == 2) {
+        } else if (g_gameMode == GAMEMODE_VS) {
             m = 2;
         }
         x = clCrsDisp_rodata_803C4BF8[m][0];

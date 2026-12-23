@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 extern void DrawEffect_ItemHitFx_Spawn();
 extern void DrawEffect_ItemHitOriented_Spawn();
 extern short ItemAlias_HitRemapLookup();
@@ -51,8 +52,8 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
             break;
         case 2:
             Item_DecayVelocityScalar(self, 1.0f);
-            Item_AccelClampVelocity(self, g_ccClass == 0 ? 12.0f : 17.0f,
-                                    g_ccClass == 0 ? 1.0f : 2.0f);
+            Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f,
+                                    g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&self->position);
             break;
         }

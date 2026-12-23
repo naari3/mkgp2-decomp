@@ -2,6 +2,7 @@
 
 #pragma cplusplus on
 #include "game/types/ResCtrl.h"
+#include "game/GameIds.h"
 #include "game/types/size_t.h"
 #include "game/types/DebrisVec.h"
 #include "game/types/DebrisResponder.h"
@@ -1038,13 +1039,13 @@ static inline void NameSprites_Select(int *ids, KartDriver *driver)
     {
         int lines[4] = {0x2B00, 0x2B01, 0x2B02, 0x2B03};
         int slot = driver->slot;
-        if (g_gameMode == 0) {
+        if (g_gameMode == GAMEMODE_GP) {
             if (GetVBlankFlag() && VBlankValue_Get() != 1 && g_playerData.camera && g_namCamFlag &&
                 slot != 6) {
                 ids[0] = FaceEffect_GetNameRes(slot, driver->chara, 0);
                 ids[1] = lines[slot];
             }
-        } else if (g_gameMode == 2 && slot != 6 && PcbSlot_GetByIndex(slot)->hdr.bytes.status.confirmed) {
+        } else if (g_gameMode == GAMEMODE_VS && slot != 6 && PcbSlot_GetByIndex(slot)->hdr.bytes.status.confirmed) {
             ids[0] = FaceEffect_GetNameRes(slot, driver->chara, 1);
             ids[1] = lines[slot];
         }
