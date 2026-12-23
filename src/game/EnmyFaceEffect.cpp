@@ -1119,7 +1119,6 @@ void PSMTXConcat(const float (*)[4],const float (*)[4],FaceMtx);
 void PSMTXMultVec(const float (*)[4],const FaceDrawVec *,FaceDrawVec *);
 void Vec3_Normalize(FaceDrawVec *,FaceDrawVec *);
 unsigned char Resource_LoadTexUV(int,float *,float *);
-void DebugPrintf(const char *,...);
 void Object_SetAnimBinding(void *,FaceMtx,int);
 void Object_SetField8_AndDirty(void *,float);
 void clNormal3D_Exec(void *); void Object_DriveAnimMatrix(void *);

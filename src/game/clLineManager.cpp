@@ -5,7 +5,7 @@ void operator delete(void *);
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
 void *memcpy(void *, const void *, unsigned long);
-void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 int Path_CountWaypointsAndSnapGround(void *);
 #include "game/DVDLoad.h"
 }

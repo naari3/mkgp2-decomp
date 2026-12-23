@@ -70,7 +70,7 @@ extern void CObj_LoadIntoGX(void *, void *);
 extern void CObj_GetEyePosition(void *, void *);
 extern void ChallengeGoalCamera_Update(void *, void *, float (*)[4]);
 #include "game/LUT_Trig.h"
-extern void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 int GetDisplayBufferIndex(void);
 extern void *GetInputManager(void);
 extern void *GetRaceContextPtr(void);

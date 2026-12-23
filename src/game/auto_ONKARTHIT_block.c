@@ -207,7 +207,7 @@ extern void KartMovement_Dtor();
 extern void CoinSystem_RemoveCoins(void *, int);
 extern float CollisionTest_CalcPenetration(void *checker, void *a, void *b);
 extern int DashZone_ProcessAutoRun(void *ctx, float x, float y, float z, float yaw);
-extern void DebugPrintf(void *);
+#include "game/Debug.h"
 extern void EffectSpeed_ApplySpeedScale(void *req, float a, float b);
 extern void EffectSpeed_Init();
 extern float EffectSpeed_TickAndGet(void *obj);

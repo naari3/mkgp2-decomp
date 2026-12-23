@@ -20,7 +20,6 @@ void Rand_SetSeedDebug(int seed) {
 
 /* ---- RandSeedDebug_SetEnable.c ---- */
 extern unsigned char g_randSeedDebugEnable;
-extern void DebugPrintf(const char *, ...);
 
 unsigned char RandSeedDebug_SetEnable(unsigned char enable) {
     unsigned char prev = g_randSeedDebugEnable;

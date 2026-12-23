@@ -194,7 +194,6 @@ void* GetCourseBgmEntry();
 void SoundDriver_GetOrCreate(void*);
 #include "game/CoinSystem.h"
 void TitleTracker_OnRaceStart_Stub(void*);
-void DebugPrintf(const char*, ...);
 void RaceSlot_InitSlot(int, int, int, int, int);
 int GetStartPosition(int, float*, float*, float*);
 float GetCourseStartYaw();

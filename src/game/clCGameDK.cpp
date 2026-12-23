@@ -165,7 +165,6 @@ static const IconPos s_iconPos[8] = {
 };
 /* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): an uncalled
  * type check retains the original RTTI-name pool order. */
-extern "C" void DebugPrintf(const char *, ...);
 
 
 

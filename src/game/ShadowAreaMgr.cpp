@@ -11,7 +11,7 @@
 #include "game/ShadowAreaMgr_private.h"
 #include "libc/stddef.h"
 
-extern "C" void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 
 ShadowAreaEntry::ShadowAreaEntry() : valid(0)
 {

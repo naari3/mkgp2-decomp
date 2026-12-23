@@ -16,7 +16,7 @@ extern "C" {
 static int s_jumpMode = JUMP_INPUT_ACCEL_ADD_BRAKE;
 
 extern int WrapInRange(int value, int low, int high);
-extern void DebugPrintf(const char *format, ...);
+#include "game/Debug.h"
 int InputCmd_DetectGesturePattern(InputCmd *self);
 
 static void InputCmd_ClearSamples(InputCmd *self) {

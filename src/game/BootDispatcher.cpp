@@ -13,7 +13,7 @@
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
 void *memset(void *, int, unsigned long);
-void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 void OverlayText(int, int, int, const char *, ...);
 void BootStateStruct_RefreshIfDue();
 unsigned int PPCMfhid0();

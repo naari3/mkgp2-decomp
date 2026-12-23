@@ -252,7 +252,7 @@ extern "C" {
 extern void *g_pathSystem;
 #include "game/PathManager.h"
 void GetStartPosition(int, float *, float *, float *);
-void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 void KartItem_SetField2ac(KartDriver *, int);
 #include "game/clEnemyParam.h"
 int IsTimerModeEnabled();

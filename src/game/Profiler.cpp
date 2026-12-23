@@ -15,7 +15,7 @@ extern unsigned char IsDisplayModeEnabled(REG_ARGS1(int mode));
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern int vsprintf(char *, const char *, va_list);
-extern void OSReport(const char *msg, ...);
+#include "game/Debug.h"
 
 extern BackupData g_backupData;
 extern char g_debugTextBuffer[0x2010];

@@ -27,7 +27,7 @@ unsigned char DVDLoad_ReadFileTimed(const char *, void *, unsigned int, unsigned
 unsigned char DVDLoad_ReadChunkHandle(DVDFileInfo *, void *, unsigned int, unsigned int, int);
 void ZlibInflate_BufferToBuffer(void *, void *, unsigned int);
 void DCFlushRange(void *, unsigned int);
-void OSPanic(const char *, int, const char *, ...);
+#include "game/Debug.h"
 void GXInitTlutObj(void *tlut, void *data, int format, unsigned short count);
 void GXInitTexObj(void *obj, void *data, unsigned short width, unsigned short height, int format,
                   int wrapS, int wrapT, unsigned char mipmap);
