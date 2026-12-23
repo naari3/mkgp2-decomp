@@ -114,6 +114,10 @@ if it spells them):
 - clMapEffectKP (from its joint names and Update): x0c -> zoneFog, x10/x14 ->
   fragJoint/fragPhase, x18 -> zoneSe, x1c/x20 -> skydome/skycloud, x24/x28 ->
   skydomeYaw/skycloudYaw, x2c -> introSe.
+- YIState (the Yoshi Island ambient sounds): a/x04 -> introSeOn/introSeVolume
+  (SE 0x3E), b/x20 -> shortSeOn/shortSeFrames (0x3B), c/x14 ->
+  loopSeOn/loopSeVolume (0x40), d/x1c/x24 -> timedSeOn/timedSeVolume/
+  timedSeFrames (0x3F).
 
 ## Kept as they are (12-23)
 
