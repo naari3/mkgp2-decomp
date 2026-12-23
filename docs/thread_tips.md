@@ -7384,6 +7384,8 @@ comment gives its source string or table.
 `python3 tools/enum_apply.py VAR_REGEX PREFIX FILE...` replaces literals
 compared with, assigned to or switched on VAR by the PREFIX constants and
 adds the include. Check its diff for range checks (`x < 0` should stay 0).
+With ITEM_ it also turns "no item" zeros into ITEM_TEST (`item = 0`,
+`itemId == 0`); put those back to 0 (lane 2, 12-23).
 
 Not applied (left as numbers): files patched by mkgp2-pc (see the list in
 "Function-body readability" above), lane 3's 0x8014-0x801D range, and
