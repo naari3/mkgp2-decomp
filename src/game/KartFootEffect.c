@@ -6,13 +6,13 @@
 static const float footKeys[5][9] = {
     {1.0f, 5.0f, 7.0f, 0.5f, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f},
     {1.0f, 5.0f, 8.0f, 0.5f, 1.2f, 1.2f, 1.0f, 1.0f, 0.0f},
-    {1.0f, 6.0f, 1e+01f, 0.3f, 0.96f, 1.5f, 1.0f, 1.0f, 0.0f},
-    {1.0f, 6.0f, 1e+01f, 0.1f, 0.6f, 1.0f, 1.0f, 1.0f, 0.0f},
+    {1.0f, 6.0f, 10.0f, 0.3f, 0.96f, 1.5f, 1.0f, 1.0f, 0.0f},
+    {1.0f, 6.0f, 10.0f, 0.1f, 0.6f, 1.0f, 1.0f, 1.0f, 0.0f},
     {1.0f, 8.0f, 11.0f, 0.1f, 0.87f, 1.2f, 1.0f, 1.0f, 0.0f}
 };
 const unsigned char g_kartFootResources[3][3][3] = {{{0x1F, 0x22, 0x00}, {0x23, 0x00, 0x00}, {0x00, 0x00, 0x00}}, {{0x20, 0x22, 0x00}, {0x23, 0x23, 0x00}, {0x24, 0x00, 0x00}}, {{0x21, 0x22, 0x00}, {0x23, 0x23, 0x23}, {0x24, 0x24, 0x00}}};
 static const unsigned char footKeyIdx[3][3][3] = {{{0x00, 0x00, 0x00}, {0x02, 0x00, 0x00}, {0x00, 0x00, 0x00}}, {{0x01, 0x01, 0x00}, {0x02, 0x02, 0x00}, {0x03, 0x00, 0x00}}, {{0x01, 0x01, 0x00}, {0x02, 0x02, 0x02}, {0x04, 0x04, 0x00}}};
-static const float footRoleScale[3] = {0.0f, 2e+01f, 1e+02f};
+static const float footRoleScale[3] = {0.0f, 20.0f, 100.0f};
 static const float footBase[3][3] = {{0.0f, 0.0f, 0.0f}, {0.0f, 3.0f, 5.0f}, {0.0f, 4.0f, 0.0f}};
 #include "game/types/CameraView.h"
 #include "game/KartItem.h"

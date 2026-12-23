@@ -641,7 +641,7 @@ void BananaTriple_Dispatch_32to36(ItemObject *item)
         if (item->kind == ITEM_GOLD_BANANA) state->effect = (ItemObject *)DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
         item->state = ITEM_STATE_ACTIVE; item->step = ITEM_STEP_SETUP;
     case ITEM_STATE_ACTIVE:
-        BananaTriple_Tick_HeldAndHoming_32to36((ItemObject *)item, (BananaWork *)state);
+        BananaTriple_Tick_HeldAndHoming_32to36(item, (BananaWork *)state);
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {

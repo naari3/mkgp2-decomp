@@ -16,23 +16,23 @@
 #pragma cplusplus off
 #include "game/types/c_region.h"
 C_REGION_BEGIN
-void CardSavedata_LoadShadow_TriggerUnused();
-void CardSession_PollFsmStatus();
+unsigned char CardSavedata_LoadShadow_TriggerUnused();
+unsigned char CardSession_PollFsmStatus();
 void PostRace_StartScoreEntryFlow();
 void PostRace_StartScoreEntryFlow_WithCardSave();
-void Sci2Card_BeginCleaning();
-void Sci2Card_BeginReset();
-void Sci2Card_PrintReceipt_PollState();
-void Sci2Card_WaitCleaningComplete();
-void Sci2Card_WaitResetComplete();
-void Sci2Card_WriteTrackData_PollState();
-void Sci2Card_WriteTrackData_StartFlow();
-void card_cleaning_state_machine();
-void card_eject_init();
-void card_eject_state_machine();
-void card_read_state_machine();
-void card_send_cleaning_cmd_init();
-void card_send_read_cmd_init_dup_unused();
+unsigned char Sci2Card_BeginCleaning();
+unsigned char Sci2Card_BeginReset();
+unsigned char Sci2Card_PrintReceipt_PollState();
+unsigned char Sci2Card_WaitCleaningComplete();
+unsigned char Sci2Card_WaitResetComplete();
+unsigned char Sci2Card_WriteTrackData_PollState();
+unsigned char Sci2Card_WriteTrackData_StartFlow();
+unsigned char card_cleaning_state_machine();
+unsigned char card_eject_init();
+unsigned char card_eject_state_machine();
+unsigned char card_read_state_machine();
+unsigned char card_send_cleaning_cmd_init();
+unsigned char card_send_read_cmd_init_dup_unused();
 /* .rodata 0x8030E598..0x80310DB8: the test menu pages' texts and tables. */
 #include "game/types/text_word.h"
 
@@ -820,132 +820,132 @@ struct CleaningStep {
 };
 /* run function and "check the reader error" byte of each state */
 typedef struct CardRWTopStep {
-    void *run;
+    CardRWStepFn run;
     unsigned char checkError;
     unsigned char pad[3];
 } CardRWTopStep;
 CardRWTopStep g_cardRwTopSteps[8] = {
     { 0, 0, { 0, 0, 0 } },
-    { (void *)&CardSavedata_LoadShadow_TriggerUnused, 0, { 0, 0, 0 } },
-    { (void *)&CardSession_PollFsmStatus, 1, { 0, 0, 0 } },
-    { (void *)&PostRace_StartScoreEntryFlow, 0, { 0, 0, 0 } },
-    { (void *)&Sci2Card_PrintReceipt_PollState, 0, { 0, 0, 0 } },
-    { (void *)&card_eject_init, 0, { 0, 0, 0 } },
-    { (void *)&card_eject_state_machine, 0, { 0, 0, 0 } },
+    { CardSavedata_LoadShadow_TriggerUnused, 0, { 0, 0, 0 } },
+    { CardSession_PollFsmStatus, 1, { 0, 0, 0 } },
+    { (CardRWStepFn)PostRace_StartScoreEntryFlow, 0, { 0, 0, 0 } },
+    { Sci2Card_PrintReceipt_PollState, 0, { 0, 0, 0 } },
+    { card_eject_init, 0, { 0, 0, 0 } },
+    { card_eject_state_machine, 0, { 0, 0, 0 } },
     { 0, 0, { 0, 0, 0 } }
 };
 struct CleaningStep g_cleaningTestSteps[8] = {
     { 0, 0 },
-    { (unsigned char (*)())&card_send_cleaning_cmd_init, 0 },
-    { (unsigned char (*)())&card_cleaning_state_machine, 1 },
-    { (unsigned char (*)())&Sci2Card_BeginReset, 0 },
-    { (unsigned char (*)())&Sci2Card_WaitCleaningComplete, 1 },
-    { (unsigned char (*)())&card_eject_init, 0 },
-    { (unsigned char (*)())&card_eject_state_machine, 1 },
+    { card_send_cleaning_cmd_init, 0 },
+    { card_cleaning_state_machine, 1 },
+    { Sci2Card_BeginReset, 0 },
+    { Sci2Card_WaitCleaningComplete, 1 },
+    { card_eject_init, 0 },
+    { card_eject_state_machine, 1 },
     { 0, 0 }
 };
 struct ReadWriteStep g_readWriteTestSteps[10] = {
     { 0, 0 },
-    { (unsigned char (*)())&Sci2Card_BeginCleaning, 0 },
-    { (unsigned char (*)())&Sci2Card_WaitResetComplete, 1 },
-    { (unsigned char (*)())&Sci2Card_WriteTrackData_StartFlow, 0 },
-    { (unsigned char (*)())&Sci2Card_WriteTrackData_PollState, 1 },
-    { (unsigned char (*)())&card_send_read_cmd_init_dup_unused, 0 },
-    { (unsigned char (*)())&card_read_state_machine, 1 },
-    { (unsigned char (*)())&card_eject_init, 0 },
-    { (unsigned char (*)())&card_eject_state_machine, 1 },
+    { Sci2Card_BeginCleaning, 0 },
+    { Sci2Card_WaitResetComplete, 1 },
+    { Sci2Card_WriteTrackData_StartFlow, 0 },
+    { Sci2Card_WriteTrackData_PollState, 1 },
+    { card_send_read_cmd_init_dup_unused, 0 },
+    { card_read_state_machine, 1 },
+    { card_eject_init, 0 },
+    { card_eject_state_machine, 1 },
     { 0, 0 }
 };
 struct DispenseStep g_dispenseTestSteps[6] = {
     { 0, 0 },
-    { (unsigned char (*)())&Sci2Card_BeginCleaning, 0 },
-    { (unsigned char (*)())&Sci2Card_WaitResetComplete, 1 },
-    { (unsigned char (*)())&card_eject_init, 0 },
-    { (unsigned char (*)())&card_eject_state_machine, 1 },
+    { Sci2Card_BeginCleaning, 0 },
+    { Sci2Card_WaitResetComplete, 1 },
+    { card_eject_init, 0 },
+    { card_eject_state_machine, 1 },
     { 0, 0 }
 };
 struct PrintStep g_printTestSteps[8] = {
     { 0, 0 },
-    { (unsigned char (*)())&Sci2Card_BeginCleaning, 0 },
-    { (unsigned char (*)())&Sci2Card_WaitResetComplete, 1 },
-    { (unsigned char (*)())&PostRace_StartScoreEntryFlow_WithCardSave, 0 },
-    { (unsigned char (*)())&Sci2Card_PrintReceipt_PollState, 1 },
-    { (unsigned char (*)())&card_eject_init, 0 },
-    { (unsigned char (*)())&card_eject_state_machine, 1 },
+    { Sci2Card_BeginCleaning, 0 },
+    { Sci2Card_WaitResetComplete, 1 },
+    { (CardRWStepFn)PostRace_StartScoreEntryFlow_WithCardSave, 0 },
+    { Sci2Card_PrintReceipt_PollState, 1 },
+    { card_eject_init, 0 },
+    { card_eject_state_machine, 1 },
     { 0, 0 }
 };
 struct CardCheckStep g_cardCheckSteps[8] = {
     { 0, 0 },
-    { (unsigned char (*)())&card_send_cleaning_cmd_init, 0 },
-    { (unsigned char (*)())&card_cleaning_state_machine, 0 },
-    { (unsigned char (*)())&card_send_read_cmd_init_dup_unused, 0 },
-    { (unsigned char (*)())&card_read_state_machine, 1 },
-    { (unsigned char (*)())&card_eject_init, 0 },
-    { (unsigned char (*)())&card_eject_state_machine, 0 },
+    { card_send_cleaning_cmd_init, 0 },
+    { card_cleaning_state_machine, 0 },
+    { card_send_read_cmd_init_dup_unused, 0 },
+    { card_read_state_machine, 1 },
+    { card_eject_init, 0 },
+    { card_eject_state_machine, 0 },
     { 0, 0 }
 };
 struct CardStep g_cardTransferSteps[20] = {
     { 0, 0 },
-    { (unsigned char (*)())&card_send_cleaning_cmd_init, 0 },
-    { (unsigned char (*)())&card_cleaning_state_machine, 0 },
-    { (unsigned char (*)())&card_send_read_cmd_init_dup_unused, 0 },
-    { (unsigned char (*)())&card_read_state_machine, 1 },
-    { (unsigned char (*)())&Sci2Card_WriteTrackData_StartFlow, 0 },
-    { (unsigned char (*)())&Sci2Card_WriteTrackData_PollState, 1 },
-    { (unsigned char (*)())&PostRace_StartScoreEntryFlow, 0 },
-    { (unsigned char (*)())&Sci2Card_PrintReceipt_PollState, 1 },
-    { (unsigned char (*)())&card_eject_init, 0 },
-    { (unsigned char (*)())&card_eject_state_machine, 0 },
-    { (unsigned char (*)())&Sci2Card_BeginCleaning, 0 },
-    { (unsigned char (*)())&Sci2Card_WaitResetComplete, 1 },
-    { (unsigned char (*)())&Sci2Card_WriteTrackData_StartFlow, 0 },
-    { (unsigned char (*)())&Sci2Card_WriteTrackData_PollState, 1 },
-    { (unsigned char (*)())&PostRace_StartScoreEntryFlow, 0 },
-    { (unsigned char (*)())&Sci2Card_PrintReceipt_PollState, 1 },
-    { (unsigned char (*)())&card_eject_init, 0 },
-    { (unsigned char (*)())&card_eject_state_machine, 0 },
+    { card_send_cleaning_cmd_init, 0 },
+    { card_cleaning_state_machine, 0 },
+    { card_send_read_cmd_init_dup_unused, 0 },
+    { card_read_state_machine, 1 },
+    { Sci2Card_WriteTrackData_StartFlow, 0 },
+    { Sci2Card_WriteTrackData_PollState, 1 },
+    { (CardRWStepFn)PostRace_StartScoreEntryFlow, 0 },
+    { Sci2Card_PrintReceipt_PollState, 1 },
+    { card_eject_init, 0 },
+    { card_eject_state_machine, 0 },
+    { Sci2Card_BeginCleaning, 0 },
+    { Sci2Card_WaitResetComplete, 1 },
+    { Sci2Card_WriteTrackData_StartFlow, 0 },
+    { Sci2Card_WriteTrackData_PollState, 1 },
+    { (CardRWStepFn)PostRace_StartScoreEntryFlow, 0 },
+    { Sci2Card_PrintReceipt_PollState, 1 },
+    { card_eject_init, 0 },
+    { card_eject_state_machine, 0 },
     { 0, 0 }
 };
 struct ReprintStep g_dataRepairSteps[10] = {
     { 0, 0 },
-    { (unsigned char (*)())&card_send_cleaning_cmd_init, 0 },
-    { (unsigned char (*)())&card_cleaning_state_machine, 0 },
-    { (unsigned char (*)())&Sci2Card_WriteTrackData_StartFlow, 0 },
-    { (unsigned char (*)())&Sci2Card_WriteTrackData_PollState, 1 },
-    { (unsigned char (*)())&PostRace_StartScoreEntryFlow, 0 },
-    { (unsigned char (*)())&Sci2Card_PrintReceipt_PollState, 1 },
-    { (unsigned char (*)())&card_eject_init, 0 },
-    { (unsigned char (*)())&card_eject_state_machine, 0 },
+    { card_send_cleaning_cmd_init, 0 },
+    { card_cleaning_state_machine, 0 },
+    { Sci2Card_WriteTrackData_StartFlow, 0 },
+    { Sci2Card_WriteTrackData_PollState, 1 },
+    { (CardRWStepFn)PostRace_StartScoreEntryFlow, 0 },
+    { Sci2Card_PrintReceipt_PollState, 1 },
+    { card_eject_init, 0 },
+    { card_eject_state_machine, 0 },
     { 0, 0 }
 };
 struct ReprintStep g_reprintSteps[10] = {
     { 0, 0 },
-    { (unsigned char (*)())&card_send_cleaning_cmd_init, 0 },
-    { (unsigned char (*)())&card_cleaning_state_machine, 0 },
-    { (unsigned char (*)())&card_send_read_cmd_init_dup_unused, 0 },
-    { (unsigned char (*)())&card_read_state_machine, 1 },
-    { (unsigned char (*)())&PostRace_StartScoreEntryFlow, 0 },
-    { (unsigned char (*)())&Sci2Card_PrintReceipt_PollState, 1 },
-    { (unsigned char (*)())&card_eject_init, 0 },
-    { (unsigned char (*)())&card_eject_state_machine, 0 },
+    { card_send_cleaning_cmd_init, 0 },
+    { card_cleaning_state_machine, 0 },
+    { card_send_read_cmd_init_dup_unused, 0 },
+    { card_read_state_machine, 1 },
+    { (CardRWStepFn)PostRace_StartScoreEntryFlow, 0 },
+    { Sci2Card_PrintReceipt_PollState, 1 },
+    { card_eject_init, 0 },
+    { card_eject_state_machine, 0 },
     { 0, 0 }
 };
 struct RenewStep g_renewSteps[16] = {
     { 0, 0 },
-    { (unsigned char (*)())&card_send_cleaning_cmd_init, 0 },
-    { (unsigned char (*)())&card_cleaning_state_machine, 0 },
-    { (unsigned char (*)())&card_send_read_cmd_init_dup_unused, 0 },
-    { (unsigned char (*)())&card_read_state_machine, 1 },
-    { (unsigned char (*)())&card_eject_init, 0 },
-    { (unsigned char (*)())&card_eject_state_machine, 0 },
-    { (unsigned char (*)())&Sci2Card_BeginCleaning, 0 },
-    { (unsigned char (*)())&Sci2Card_WaitResetComplete, 1 },
-    { (unsigned char (*)())&Sci2Card_WriteTrackData_StartFlow, 0 },
-    { (unsigned char (*)())&Sci2Card_WriteTrackData_PollState, 1 },
-    { (unsigned char (*)())&PostRace_StartScoreEntryFlow, 0 },
-    { (unsigned char (*)())&Sci2Card_PrintReceipt_PollState, 1 },
-    { (unsigned char (*)())&card_eject_init, 0 },
-    { (unsigned char (*)())&card_eject_state_machine, 0 },
+    { card_send_cleaning_cmd_init, 0 },
+    { card_cleaning_state_machine, 0 },
+    { card_send_read_cmd_init_dup_unused, 0 },
+    { card_read_state_machine, 1 },
+    { card_eject_init, 0 },
+    { card_eject_state_machine, 0 },
+    { Sci2Card_BeginCleaning, 0 },
+    { Sci2Card_WaitResetComplete, 1 },
+    { Sci2Card_WriteTrackData_StartFlow, 0 },
+    { Sci2Card_WriteTrackData_PollState, 1 },
+    { (CardRWStepFn)PostRace_StartScoreEntryFlow, 0 },
+    { Sci2Card_PrintReceipt_PollState, 1 },
+    { card_eject_init, 0 },
+    { card_eject_state_machine, 0 },
     { 0, 0 }
 };
 C_REGION_END
@@ -3216,14 +3216,14 @@ int CardRW_TestTopMenu_Page(TestPage *self, int phase, int arg)
                 self->state = -2;
             else {
                 self->state = 5;
-                self->tick = (*(CardRWStep(*)[]) & g_cardRwTopSteps)[self->state].run;
+                self->tick = g_cardRwTopSteps[self->state].run;
             }
             return 1;
         }
         if (self->state >= 1) {
             if (self->tick() == 1) {
                 ++self->state;
-                self->tick = (*(CardRWStep(*)[]) & g_cardRwTopSteps)[self->state].run;
+                self->tick = g_cardRwTopSteps[self->state].run;
                 if (self->tick == 0) self->state = -2;
             }
             return 1;

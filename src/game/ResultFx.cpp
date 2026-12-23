@@ -90,6 +90,7 @@ extern "C" HandleF *clMnPedalSprTask_Create(int a, int obj, int b);
 #include "game/SpriteAnimHandle_private.h"
 #include "game/types/clCSPartsChallenge.h"
 #include "game/BootDispatcher.h"
+#include "game/InputButtons.h"
 
 /* Deferred unit: the definitions run from the last function in the binary
  * (the constructor) to the first (Draw). */
@@ -168,7 +169,7 @@ void clCSPartsChallenge::Update() {
     }
     pressed = 0;
     if (state == 1 || state == 6) {
-        if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x100) ||
+        if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(INPUT_ACCEL) ||
             InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x2000)) {
             SetRumbleMode(0, 1, 1);
             pressed = 1;

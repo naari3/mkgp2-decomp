@@ -106,11 +106,11 @@ extern PlayerData g_playerData;
 }
 extern "C" clMiyoshi *clMiyoshiCardCreate_Ctor() { return new clMiyoshi; }
 clMiyoshi::~clMiyoshi() {
-    MemoryManager_TimedFree((void *)g_miyoshiState);
+    MemoryManager_TimedFree(g_miyoshiState);
     g_miyoshiState = 0;
     /* Counterintuitive but authoritative: call when the pointer is NULL. */
     if (g_displayContext == 0) {
-        DisplayContext_Dtor((void *)g_displayContext, 1);
+        DisplayContext_Dtor(g_displayContext, 1);
         g_displayContext = 0;
     }
 }

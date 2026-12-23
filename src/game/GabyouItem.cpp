@@ -510,24 +510,24 @@ void GabyouItem_Tick(ItemObject *item) {
         item->state = ITEM_STATE_ACTIVE;
         item->step = ITEM_STEP_SETUP;
     case ITEM_STATE_ACTIVE:
-        GabyouItem_FlightAndLockOnTick(item, (ItemWorkCommon *)context);
+        GabyouItem_FlightAndLockOnTick(item, context);
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
-        case 0: GabyouItem_ReturnToHandTick(item, (ItemWorkCommon *)context); break;
-        case 1: GabyouItem_FallRecoveryTick(item, (ItemWorkCommon *)context); break;
+        case 0: GabyouItem_ReturnToHandTick(item, context); break;
+        case 1: GabyouItem_FallRecoveryTick(item, context); break;
         case 3:
             GabyouItem_TetherToKart(item, context);
             break;
-        case 4: GabyouItem_FallRecoveryTick(item, (ItemWorkCommon *)context); break;
+        case 4: GabyouItem_FallRecoveryTick(item, context); break;
         case 6:
             GabyouItem_OrbitBack(item, context);
             break;
         case 7:
             GabyouItem_SpinDown(item, context);
             break;
-        case 8: GabyouItem_FallRecoveryTick(item, (ItemWorkCommon *)context); break;
-        case 9: GabyouItem_FallRecoveryTick(item, (ItemWorkCommon *)context); break;
+        case 8: GabyouItem_FallRecoveryTick(item, context); break;
+        case 9: GabyouItem_FallRecoveryTick(item, context); break;
         default: break;
         }
         break;

@@ -1505,7 +1505,7 @@ extern "C" {
 clNormal3D::clNormal3D(const char *filename, unsigned char useSkinModel) {
     float defaultF = -1.0f;
 
-    archive    = (void *)0;
+    archive    = 0;
     sceneData  = 0;
     root       = 0;
     frame      = defaultF;
@@ -1515,7 +1515,7 @@ clNormal3D::clNormal3D(const char *filename, unsigned char useSkinModel) {
     savedRotation = 0;
     flag_01    = 0;
     root       = 0;   /* intentional double-store */
-    model      = (void *)0;
+    model      = 0;
     flag_38    = 0;
     flag_39    = 0;
     table      = 0;

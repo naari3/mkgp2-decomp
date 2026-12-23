@@ -198,8 +198,8 @@ static inline void ItemObject_WritePositionTo_ByValue(void *obj, Vec3 v) { ItemO
 extern void ItemObject_SetDirection(void *obj, Vec3 v); /* by value, as ItemTracker.c defines it */
 extern void ItemObject_SetOwner(void *obj, int a, KartDriver *kart);
 extern void ItemObject_SetHomingTarget(void *obj, KartDriver *kart);
-#include "game/types/ItemPick.h"
-extern ItemPick *ItemEffectMgr_GetPickedSlot(void *state);
+#include "game/types/RearTarget.h"
+extern RearTarget *ItemEffectMgr_GetPickedSlot(void *state);
 
 int AnimState_UpdateEquipped(KartDriver *kart)
 {
@@ -393,7 +393,6 @@ int ItemHandler_Star(KartDriver *kart, void *input)
 #include "game/types/KartHelper.h"
 
 
-#include "game/types/ItemPick.h"
 
 
 int KartItem_TickEffectStage_a(KartDriver *kart)
@@ -403,7 +402,7 @@ int KartItem_TickEffectStage_a(KartDriver *kart)
 
         if (kart->stageLength < 0.0f) {
             if (kart->effectState != 0 && ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
-                scale = ItemEffectMgr_GetPickedSlot(kart->effectState)->index;
+                scale = ItemEffectMgr_GetPickedSlot(kart->effectState)->side;
                 kart->seSlots[kart->currentISESlot]->TickIfActiveNotBattle6(ItemEffectMgr_GetPickedSlot(kart->effectState)->kart, kart);
             }
         } else {
@@ -434,7 +433,6 @@ int KartItem_TickEffectStage_a(KartDriver *kart)
 #include "game/types/KartHelper.h"
 
 
-#include "game/types/ItemPick.h"
 
 int ItemHandler_Shell(KartDriver *kart)
 {
@@ -450,7 +448,7 @@ int ItemHandler_Shell(KartDriver *kart)
 
         if (kart->stageLength < 0.0f) {
             if (kart->effectState != 0 && ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
-                int rank = ItemEffectMgr_GetPickedSlot(kart->effectState)->index;
+                int rank = ItemEffectMgr_GetPickedSlot(kart->effectState)->side;
 
                 if (rank == 1) {
                     rank = 2;
@@ -490,7 +488,6 @@ int ItemHandler_Shell(KartDriver *kart)
 
 #include "game/types/Vec3f.h"
 
-#include "game/types/ItemPick.h"
 
 
 int KartItem_TickEffectStage_b(KartDriver *kart)
@@ -500,7 +497,7 @@ int KartItem_TickEffectStage_b(KartDriver *kart)
 
         if (kart->stageLength < 0.0f) {
             if (kart->effectState != 0 && ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
-                scale = ItemEffectMgr_GetPickedSlot(kart->effectState)->index;
+                scale = ItemEffectMgr_GetPickedSlot(kart->effectState)->side;
             }
         } else {
             scale = kart->stageLength;
@@ -628,7 +625,7 @@ int KartItem_TickTrailingFx(KartDriver *kart)
 #include "game/types/KartHelper.h"
 
 
-int RenderObj_CleanupItem(KartDriver *kart, void *arg)
+int RenderObj_CleanupItem(KartDriver *kart, int cleanupMode)
 {
     if (kart->currentISESlot == -1) {
         return 0;
@@ -640,7 +637,7 @@ int RenderObj_CleanupItem(KartDriver *kart, void *arg)
                 kart->seSlots[kart->currentISESlot]->TickIfActiveNotBattle6(ItemEffectMgr_GetPickedSlot(kart->effectState)->kart, kart);
                 RaceVoice_SetHomingTarget(kart->raceSlot, ItemEffectMgr_GetPickedSlot(kart->effectState)->kart->raceSlot);
             }
-            kart->seSlots[kart->currentISESlot]->StartCleanup((int)arg);
+            kart->seSlots[kart->currentISESlot]->StartCleanup(cleanupMode);
         }
         kart->iseActive = 0;
         ClearCurrentItem(kart);
@@ -2424,8 +2421,8 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
         if (!ItemEffectMgr_GetPickedSlot(obj->effectState)) {
             obj->homingMarker->SetTarget(0);
             obj->homingMarker->Start();
-        } else if (((int *)ItemEffectMgr_GetPickedSlot(obj->effectState))[3] <= 1) {
-            int id = ((int *)ItemEffectMgr_GetPickedSlot(obj->effectState))[0];
+        } else if (ItemEffectMgr_GetPickedSlot(obj->effectState)->repeat <= 1) {
+            int id = (int)ItemEffectMgr_GetPickedSlot(obj->effectState)->kart;
             if ((unsigned int)id == 0xFFFFFFFFU) {
                 obj->homingMarker->SetTarget(0);
                 obj->homingMarker->Stop();
@@ -2436,41 +2433,41 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
         }
     }
     if (obj->throwBack == 1)
-        RenderObj_CleanupItem((KartDriver *)obj, (void *)6);
+        RenderObj_CleanupItem(obj, 6);
     else if (obj->currentItemId == ITEM_KLAXON)
-        ItemHandler_Star((KartDriver *)obj, (void *)arg);
+        ItemHandler_Star(obj, (void *)arg);
     else if (obj->currentState == 0x2D && obj->currentItemId == ITEM_BIYOYON_PUNCH)
-        ItemHandler_Shell((KartDriver *)obj);
+        ItemHandler_Shell(obj);
     else if (obj->currentState == 0x2E && obj->currentItemId == ITEM_NINNIKU)
-        RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
+        RenderObj_CleanupItem(obj, 5);
     else if (obj->currentState == 0x2F && obj->currentItemId == ITEM_ONARA)
-        RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
+        RenderObj_CleanupItem(obj, 5);
     else if (obj->currentState == 0x2D && obj->currentItemId == ITEM_PRINCESS_DRINK)
-        RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
+        RenderObj_CleanupItem(obj, 5);
     else if (obj->currentState == 0x2D && obj->currentItemId == ITEM_NIKU)
-        RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
+        RenderObj_CleanupItem(obj, 5);
     else if (obj->currentState == 0x2F && obj->currentItemId == ITEM_HONOO_NO_MOTO)
-        KartItem_TickTrailingFx((KartDriver *)obj);
+        KartItem_TickTrailingFx(obj);
     else if (obj->currentState == 0x2D && obj->currentItemId == ITEM_TARU)
-        RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
+        RenderObj_CleanupItem(obj, 5);
     else if (obj->currentState == 0x2F && obj->currentItemId == ITEM_OISII_BANANA)
-        RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
+        RenderObj_CleanupItem(obj, 5);
     else if (obj->currentState == 0x30 && obj->currentItemId == ITEM_CONGA)
-        KartItem_TickStunStateMachine((KartDriver *)obj);
+        KartItem_TickStunStateMachine(obj);
     else if (obj->currentState == 0x2D && obj->currentItemId == ITEM_MONSTER_ESA)
-        RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
+        RenderObj_CleanupItem(obj, 5);
     else if (obj->currentState == 0x2D && obj->currentItemId == ITEM_BERO)
-        KartItem_TickEffectStage_a((KartDriver *)obj);
+        KartItem_TickEffectStage_a(obj);
     else if (obj->currentState == 0x17)
-        RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
+        RenderObj_CleanupItem(obj, 5);
     else if (obj->currentState == 0x1C)
-        RenderObj_CleanupItem((KartDriver *)obj, (void *)6);
+        RenderObj_CleanupItem(obj, 6);
     else if (obj->currentState == 0x26)
-        RenderObj_CleanupItem((KartDriver *)obj, (void *)3);
+        RenderObj_CleanupItem(obj, 3);
     else if (obj->currentState == 0x1D)
-        RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
+        RenderObj_CleanupItem(obj, 5);
     else if (obj->currentState == 0x28)
-        KartItem_TickEffectStage_b((KartDriver *)obj);
+        KartItem_TickEffectStage_b(obj);
     for (int i = 0; i < 10; ++i) {
         if (obj->seSlots[i]->IsActive() == 1) obj->seSlots[i]->FrameUpdate();
     }
@@ -2513,7 +2510,7 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
         clNormal3D_Exec(obj->ponytail);
         Object_DriveAnimMatrix(obj->ponytail);
     }
-    AnimState_UpdateEquipped((KartDriver *)obj);
+    AnimState_UpdateEquipped(obj);
     if (obj->wallHitTimer != 0) --obj->wallHitTimer;
     if (obj->fAllDisp) ((clFAllDisp *)obj->fAllDisp)->Draw();
     if (obj->mslDisp) {
@@ -2697,7 +2694,7 @@ extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float 
     self->bouncePhase = 0.0f;
     if (self->chara == 3) {
         self->ponytailJoint = ResolveJointByName(self->driver, sPeachPonytailJoint);
-        self->ponytail = new clNormal3D((const char *)"peach_pony.dat", 0);
+        self->ponytail = new clNormal3D("peach_pony.dat", 0);
         clNormal3D_SetAnimLoop(self->ponytail, 0.0f, 0, 1.0f, 0.0f, 30.0f);
     } else {
         self->ponytailJoint = 0;
@@ -2711,7 +2708,7 @@ extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float 
     self->sway = 1.0f;
     self->swayPhase = 0.0f;
     if (g_raceCamera) {
-        self->shadow = new clNormal3D((const char *)(*(const char *(*)[]) & mario_shadow_dat)[characterId], 0);
+        self->shadow = new clNormal3D(mario_shadow_dat[characterId], 0);
         void *camera = g_raceCamera;
         ((clShadow *)camera)->AddObject(Archive_GetRootJObj(self->shadow));
     } else
@@ -2729,8 +2726,6 @@ extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float 
     return 1;
 }
 
-#define shadowNear ((const char **)mario_shadow_dat)
-#define shadowFar ((const char **)mario_sp_shadow_dat)
 #define overrideTbl ((const char *(*)[4])mario_b_handle_dat)
 #define specialEntries s_specialCharacterEntries
 static inline clNormal3D *LoadNormal(const char **resource) { return new clNormal3D((const char *)*resource,0); }
@@ -2843,7 +2838,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     this->bouncePhase=0.0f;
     if (this->chara==3) {
         this->ponytailJoint=ResolveJointByName(this->driver,sPeachPonytailJoint);
-        this->ponytail=new clNormal3D((const char *)"peach_pony.dat",0);
+        this->ponytail=new clNormal3D("peach_pony.dat",0);
         clNormal3D_SetAnimLoop(this->ponytail,0.0f,0,1.0f,0.0f,30.0f);
     } else { this->ponytailJoint=0; this->ponytail=0; }
     if (this->headHappyJoint) JObj_Hide(this->driver,this->headHappyJoint,0x10);
@@ -2853,8 +2848,8 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     this->bodyRestY=KartDriver_GetJointByIdx(this,9)->value;
     this->sway=1.0f; this->swayPhase=0.0f;
     if (g_raceCamera) {
-        if (mode==2 || mode==3) this->shadow=new clNormal3D((const char *)shadowFar[characterId],0);
-        else this->shadow=new clNormal3D((const char *)shadowNear[characterId],0);
+        if (mode==2 || mode==3) this->shadow=new clNormal3D(mario_sp_shadow_dat[characterId],0);
+        else this->shadow=new clNormal3D(mario_shadow_dat[characterId],0);
         void *camera=g_raceCamera;
         ((clShadow *)camera)->AddObject(Archive_GetRootJObj(this->shadow));
     } else this->shadow=0;

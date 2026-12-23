@@ -20,9 +20,6 @@ inline double fabs(double f)
 
 int ref_width = 640;
 int ref_height = 480;
-char lbl_806D0D50[7] = "cobj.c";
-char lbl_806D0D58[5] = "cobj";
-char lbl_806D0D60[2] = "0";
 
 HSD_CObjInfo hsdCObj = { CObjInfoInit };
 /* Assert texts of the dead-stripped HSD_CObjSetRefSize-style setter. */
@@ -104,13 +101,6 @@ void CObjUpdateFunc(void* obj, int type, HSD_ObjData* val)
     }
 }
 
-char lbl_804FC560[29] = "unkown type of render pass.\n";
-char lbl_804FC580[13] = "cobj->eyepos";
-char lbl_804FC590[15] = "cobj->interest";
-Vec3 upvec2roll_orig = { 0.0F, 0.0F, 0.0F };
-Vec3 upvec2roll_uy = { 0.0F, 1.0F, 0.0F };
-char HSD_CObjSetRoll_data_804FC5B8[56] = "illegal up vector.\0\0hsdIsDescendantOf(info, &hsdCObj)";
-Vec3 cobjload_default_up = { 0.0F, 1.0F, 0.0F };
 
 void HSD_CObjAnim(HSD_CObj* cobj)
 {
@@ -451,7 +441,7 @@ bool HSD_CObjSetCurrent(HSD_CObj* cobj)
         result = setupBottomHalfCamera(cobj);
         break;
     default:
-        HSD_Panic(lbl_806D0D50, 663, lbl_804FC560);
+        HSD_Panic(__FILE__, 663, "unkown type of render pass.\n");
         return false;
     }
     if (!result) {
@@ -470,37 +460,37 @@ void HSD_CObjEndCurrent(void)
 
 HSD_WObj* HSD_CObjGetInterestWObj(HSD_CObj* cobj)
 {
-    COBJ_ASSERT(700, cobj, lbl_806D0D58);
+    HSD_ASSERT(700, cobj);
     return cobj->interest;
 }
 
 HSD_WObj* HSD_CObjGetEyePositionWObj(HSD_CObj* cobj)
 {
-    COBJ_ASSERT(724, cobj, lbl_806D0D58);
+    HSD_ASSERT(724, cobj);
     return cobj->eyepos;
 }
 
 void HSD_CObjGetInterest(HSD_CObj* cobj, Vec3* interest)
 {
-    COBJ_ASSERT(748, cobj, lbl_806D0D58);
+    HSD_ASSERT(748, cobj);
     HSD_WObjGetPosition(HSD_CObjGetInterestWObj(cobj), interest);
 }
 
 void HSD_CObjSetInterest(HSD_CObj* cobj, Vec3* interest)
 {
-    COBJ_ASSERT(760, cobj, lbl_806D0D58);
+    HSD_ASSERT(760, cobj);
     HSD_WObjSetPosition(HSD_CObjGetInterestWObj(cobj), interest);
 }
 
 void HSD_CObjGetEyePosition(HSD_CObj* cobj, Vec3* position)
 {
-    COBJ_ASSERT(772, cobj, lbl_806D0D58);
+    HSD_ASSERT(772, cobj);
     HSD_WObjGetPosition(HSD_CObjGetEyePositionWObj(cobj), position);
 }
 
 void HSD_CObjSetEyePosition(HSD_CObj* cobj, Vec3* position)
 {
-    COBJ_ASSERT(784, cobj, lbl_806D0D58);
+    HSD_ASSERT(784, cobj);
     HSD_WObjSetPosition(HSD_CObjGetEyePositionWObj(cobj), position);
 }
 
@@ -513,8 +503,8 @@ float HSD_CObjGetEyeDistance(HSD_CObj* cobj)
     if (cobj == NULL) {
         return 0.0f;
     }
-    COBJ_ASSERT(831, cobj->eyepos, lbl_804FC580);
-    COBJ_ASSERT(832, cobj->interest, lbl_804FC590);
+    HSD_ASSERT(831, cobj->eyepos);
+    HSD_ASSERT(832, cobj->interest);
     HSD_CObjGetEyePosition(cobj, &position);
     HSD_CObjGetInterest(cobj, &interest);
     VECSubtract(&interest, &position, &look_vector);
@@ -556,6 +546,9 @@ extern inline float cobj_absf(float x)
     x = fabs(x);
     return x;
 }
+
+Vec3 upvec2roll_orig = { 0.0F, 0.0F, 0.0F };
+Vec3 upvec2roll_uy = { 0.0F, 1.0F, 0.0F };
 
 float upvec2roll(HSD_CObj* cobj, Vec3* up)
 {
@@ -668,15 +661,13 @@ extern inline f32 cobj_get_up_x(Vec3* up)
 void HSD_CObjSetUpVector(HSD_CObj* cobj, Vec3* up)
 {
     Vec3 v;
-    /* The shared cobj data pool starts at its class descriptor. Its intervening
-     * jump table is owned by cobj.c, so retain the existing external pool. */
     if (!cobj || !up) {
         return;
     }
     if ((cobj->flags & 1) != 0) {
         if (vec_normalize_check(up, &v)) {
-            OSReport(HSD_CObjSetRoll_data_804FC5B8);
-            __assert(lbl_806D0D50, 976, lbl_806D0D60);
+            OSReport("illegal up vector.");
+            HSD_ASSERT(976, 0);
         }
         if (cobj->u.up.x != cobj_get_up_x(&v) || cobj->u.up.y != v.y ||
             cobj->u.up.z != v.z)
@@ -984,11 +975,21 @@ HSD_CObj* HSD_CObjGetCurrent(void)
     return current;
 }
 
+/* No caller in this game (the linker drops it); its assert is the unit's
+ * "hsdIsDescendantOf" string. From the melee source; the line is a guess. */
+void HSD_CObjSetDefaultClass(HSD_ClassInfo* info)
+{
+    if (info) {
+        HSD_ASSERT(1925, hsdIsDescendantOf(info, &hsdCObj));
+    }
+    default_class = info;
+}
+
 HSD_CObj* HSD_CObjAlloc(void)
 {
     HSD_CObj* cobj = HSD_COBJ(
         hsdNew(default_class ? default_class : &hsdCObj.parent.parent));
-    COBJ_ASSERT(1936, cobj, lbl_806D0D58);
+    HSD_ASSERT(1936, cobj);
     return cobj;
 }
 
@@ -999,6 +1000,8 @@ static inline void CObjResetFlags(HSD_CObj* cobj, u32 flags)
     }
     cobj->flags = (cobj->flags & 0xC0000000) | (flags & ~0xC0000000);
 }
+
+Vec3 cobjload_default_up = { 0.0F, 1.0F, 0.0F };
 
 int CObjLoad(HSD_CObj* cobj, HSD_CObjDesc* desc)
 {
@@ -1034,7 +1037,7 @@ int CObjLoad(HSD_CObj* cobj, HSD_CObjDesc* desc)
                            desc->frustum.left, desc->frustum.right);
         break;
     default:
-        COBJ_ASSERT(1982, 0, lbl_806D0D60);
+        HSD_ASSERT(1982, 0);
         break;
     }
     return 0;
@@ -1052,7 +1055,7 @@ HSD_CObj* HSD_CObjLoadDesc(HSD_CObjDesc* desc)
             cobj = HSD_CObjAlloc();
         } else {
             cobj = hsdNew(info);
-            COBJ_ASSERT(2021, cobj, lbl_806D0D58);
+            HSD_ASSERT(2021, cobj);
         }
         HSD_COBJ_METHOD(cobj)->load(cobj, desc);
         return cobj;

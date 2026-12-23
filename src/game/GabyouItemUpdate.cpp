@@ -331,7 +331,7 @@ void GabyouItem_Update(ItemObject *item)
         item->step = ITEM_STEP_SETUP;
         /* fall through */
     case ITEM_STATE_ACTIVE:
-        GabyouItem_TickActive((ItemObject *)item, (ItemWorkCommon *)context);
+        GabyouItem_TickActive(item, context);
         break;
     case ITEM_STATE_REACT:
         switch ((signed char)item->mode) {

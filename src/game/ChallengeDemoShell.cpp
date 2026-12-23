@@ -150,7 +150,7 @@ int clCGameDemoDK::Update() {
     }
     if (100.0f == time) {
         RenderObj_UseItem(driver, 0, 0);
-        ((KartDriver *)driver)->itemResult = -1;
+        driver->itemResult = -1;
     }
     CObj_GetEyePosition(scene, &eye);
     CObj_GetInterest(scene, &target);

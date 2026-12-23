@@ -656,22 +656,22 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
         item->state = ITEM_STATE_ACTIVE;
         item->step = ITEM_STEP_SETUP;
     case ITEM_STATE_ACTIVE:
-        GabyouItem_Tick_HeldAndHoming_2Eto31(item, (ItemWorkCommon *)context);
+        GabyouItem_Tick_HeldAndHoming_2Eto31(item, context);
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
-        case 1: GabyouItem_OnHitFlush_2Eto31(item, (ItemWorkCommon *)context); break;
+        case 1: GabyouItem_OnHitFlush_2Eto31(item, context); break;
         case 3: GabyouItem_TetherToKart(item, context); break;
-        case 4: GabyouItem_OnHitFlush_2Eto31(item, (ItemWorkCommon *)context); break;
+        case 4: GabyouItem_OnHitFlush_2Eto31(item, context); break;
         case 6: GabyouItem_OrbitBack(item, context); break;
-        case 7: GabyouItem_OnHitFlush_2Eto31(item, (ItemWorkCommon *)context); break;
-        case 9: GabyouItem_OnImpactTick_2Eto31(item, (ItemWorkCommon *)context); break;
-        case 5: GabyouItem_OnImpactTick_2Eto31(item, (ItemWorkCommon *)context); break;
+        case 7: GabyouItem_OnHitFlush_2Eto31(item, context); break;
+        case 9: GabyouItem_OnImpactTick_2Eto31(item, context); break;
+        case 5: GabyouItem_OnImpactTick_2Eto31(item, context); break;
         case 0:
-            if (!context->u00.impactReady) GabyouItem_OnHitFlush_2Eto31(item, (ItemWorkCommon *)context);
+            if (!context->u00.impactReady) GabyouItem_OnHitFlush_2Eto31(item, context);
             else if (item->kind == ITEM_JIGEN_BAKUDAN_SMALL || item->kind == ITEM_JIGEN_BAKUDAN_BIG)
-                GabyouItem_OnImpactTick_2Eto31(item, (ItemWorkCommon *)context);
-            else GabyouItem_OnHitFlush_2Eto31(item, (ItemWorkCommon *)context);
+                GabyouItem_OnImpactTick_2Eto31(item, context);
+            else GabyouItem_OnHitFlush_2Eto31(item, context);
             break;
         case 2: break;
         case 8: break;
