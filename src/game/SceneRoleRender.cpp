@@ -35,34 +35,13 @@ clMnTaskInterface *clRsContinueTask_Create(int);
 }
 static inline RankLog *RoleRankLog() { return SINGLETON_INSTANCE(g_rankLog); }
 
-/* Deferred generation: reverse target address order. */
-clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing(0)
-{
-    ItemDisplay_Start(ItemDisplay_GetOrCreate(), 0x1ADC);
-    InputState *in = GetInput();
-    in->enabled = 1;
-    in->held = 0;
-    in->edge = 0;
-    CardSession_AbortForService();
-    CardSession_Start(0);
-    if (g_gameMode == 2) {
-        SetSyncTarget(0x31);
-        PcbRole_PromoteToClientConfirmed(REG_ARGS1(0)); /* the callee only returns its argument, and the result is dropped */
-        PCBComm_PromoteToClientConfirmed();
-        FlowSceneList *target = list.p;
-        MnTaskManager_Add(target, clRsContinueTaskBT_Create(0), 0x28);
-    } else {
-        FlowSceneList *target = list.p;
-        MnTaskManager_Add(target, clRsContinueTask_Create(0), 0x28);
+void clRsContinue00::Draw() {
+    if (!done) {
+        list.p->Draw();
+        HSD_StateInvalidate(~0U);
     }
 }
 
-clRsContinue00::~clRsContinue00() {
-    MnTaskManager_KillAll(list.p);
-    ItemDisplay_Hide(ItemDisplay_GetOrCreate());
-}
-extern "C" clRsContinue00 *clRsContinue00_Create() { return new clRsContinue00; }
-void clRsContinue00::Destroy() { delete this; }
 void clRsContinue00::Update() {
     if (!done) {
         clMnTaskInterface *task = MnTaskManager_Find(list.p, 0);
@@ -88,9 +67,30 @@ void clRsContinue00::Update() {
     }
 }
 
-void clRsContinue00::Draw() {
-    if (!done) {
-        list.p->Draw();
-        HSD_StateInvalidate(~0U);
+void clRsContinue00::Destroy() { delete this; }
+extern "C" clRsContinue00 *clRsContinue00_Create() { return new clRsContinue00; }
+clRsContinue00::~clRsContinue00() {
+    MnTaskManager_KillAll(list.p);
+    ItemDisplay_Hide(ItemDisplay_GetOrCreate());
+}
+
+clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing(0)
+{
+    ItemDisplay_Start(ItemDisplay_GetOrCreate(), 0x1ADC);
+    InputState *in = GetInput();
+    in->enabled = 1;
+    in->held = 0;
+    in->edge = 0;
+    CardSession_AbortForService();
+    CardSession_Start(0);
+    if (g_gameMode == 2) {
+        SetSyncTarget(0x31);
+        PcbRole_PromoteToClientConfirmed(REG_ARGS1(0)); /* the callee only returns its argument, and the result is dropped */
+        PCBComm_PromoteToClientConfirmed();
+        FlowSceneList *target = list.p;
+        MnTaskManager_Add(target, clRsContinueTaskBT_Create(0), 0x28);
+    } else {
+        FlowSceneList *target = list.p;
+        MnTaskManager_Add(target, clRsContinueTask_Create(0), 0x28);
     }
 }
