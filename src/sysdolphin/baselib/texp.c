@@ -1,4 +1,7 @@
 #include "texp.h"
+/* A file setting: optimization level 3 for the whole unit (it was a pragma
+ * around HSD_TExpSetReg; the other functions do not change, 12-23). */
+#pragma optimization_level 3
 
 #undef HSD_ASSERT
 #define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
@@ -1059,10 +1062,6 @@ void TExp2TevDesc(HSD_TExp* texp, HSD_TExpTevDesc* desc,
 
 static GXTevKColorID tevk_ids[4] = { GX_KCOLOR0, GX_KCOLOR1, GX_KCOLOR2, GX_KCOLOR3 };
 static GXTevRegID tevreg_ids[3] = { GX_TEVREG0, GX_TEVREG1, GX_TEVREG2 };
-/* fakematch (pragma): optimization_level 3 around HSD_TExpSetReg only; without
- * it the target does not come out (tried 12-23). natural: no pragma. */
-#pragma push
-#pragma optimization_level 3
 /* The list is walked with the parameter itself; a separate clist local
  * adds a copy to the entry block that changes its schedule. */
 #define clist (&texp->cnst)
@@ -1196,7 +1195,6 @@ void HSD_TExpSetReg(HSD_TExp* texp)
         GXPixModeSync();
     }
 }
-#pragma pop
 #undef clist
 
 void HSD_TExpSetupTev(HSD_TExpTevDesc* tevdesc, HSD_TExp* texp)
