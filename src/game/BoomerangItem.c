@@ -14,7 +14,7 @@
 #include "game/clGame.h"
 #include "game/RaceContext.h"
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *, signed char anim, float frame);
-extern void ItemTracker_SetTrackPhase(ItemObject *item, int phase);
+#include "game/ItemTracker.h"
 #include "game/SoundMgr_SE.h"
 #include "game/KartItem.h"
 #include "game/Mtx_TransposeToMtx44.h"
@@ -115,7 +115,6 @@ void Boomerang_ReturnAndAcquireTargetTick(ItemObject *item, BoomerangWork *work)
 
 /* The boomerang tick addresses its joints relative to this table. */
 #include "game/speed_curves.h"
-#include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
 
 const PaceKey Boomerang_LaunchAndTickStateMachine_rodata_80330794 = {
