@@ -85,3 +85,34 @@ if it spells them):
   vibration), timer30/value34/value38 -> shakeLevel/shakeFrames/shakePeriod
   (alternating vibration), timer3C/value40 -> pulseLevel/pulseFrames.
 - clNormal3D: y/z/x at 0x0C/0x10/0x14 -> loopFrame/endFrame/speed.
+
+## Kept as they are (12-23)
+
+Offset- or number-style names left alone, and why:
+
+- Defined in auto_ONKARTHIT_block.c, which another lane holds:
+  KartItem_SetStrPcbCmd2d/2e/2fFromFloat (they call StrPcb_SetForceLevel,
+  SetDamperLevel and SetVibrationLevel), KartItem_SetCarObjectField2d4Float,
+  KartItem_SetCarObjectField1c8Float (mkgp2-pc names it too),
+  CarObject_GetField304Vec3, ItemTable_FindEntryByIdStride12_v1/_v2/16/20/24,
+  KartItem_AdvanceAnim3c, KartItem_GetCarObjectState_2bc. Also
+  STLContainer_GlobalInit_854.
+- Named after data that lane 1 is naming: ServiceLatchAux96_Set,
+  ServiceLatchAux97_Set.
+- The member they touch has no known meaning yet: Object_SetByte10_Return1
+  (scene byte 0xA; set to 1 when a challenge ends, 0 for the demo camera),
+  KartItem_SetField358, ShadowBillboard_SetField0xA4 (height offset added to
+  the camera table), ShadowBillboard_SetVec3At0x70, ItemClass_GetFlagByte0
+  (pickable in the easy-mode roulette?), ItemClass_GetFlagByte1 (an item
+  category passed to the rank log), Sci2Card_IsStatusOk02,
+  PlayStats_IncRenewOrSlot4, AmSrv_SetStateWord7, AmSrv_SetStateWords9And10,
+  DeadCounter_Set_ced48, SceneRender_CmdA_8a9e8, SceneRender_CmdB_8aa20,
+  Stub_NoOp_38dd0/38f54/38f58/38f80, KartItem_TickEffectStage_a/_b,
+  KartItem_FlushPendingRender_v2, MukadeItem_*_3839 (mkgp2-pc names
+  MukadeItem_Tick_HeldAndHoming_3839).
+- The number is a real index, kind or menu id, not an address: KartFx_SlotNN,
+  EffectVfxNN, ItemObject_Tick_KindNN, Gabyou/TaruItem kind ranges,
+  DbgSceneNN, clMnSystem01, clResultTypeNN, clRsContinue00, TitleCheck_*,
+  CourseEnvironment_RenderSubsystemPass2/4 (the pass argument).
+- SDK, MusyX and Triforce library names kept as the libraries spell them
+  (DVDCmd65Sync, cbForCmd67Sync, sndFXCtrl14, TRKTargetAccessExtended1 ...).
