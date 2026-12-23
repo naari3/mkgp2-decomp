@@ -289,6 +289,8 @@ DebrisBurst_AllActive	AllActive__12CastleDebrisFv
 ItemObjectManager_RenderImpl	RenderImpl__17ItemObjectManagerFv
 ItemObjectManager_TickActiveItems	TickActiveItems__17ItemObjectManagerFv
 RoundResult_UpdateShowResult	UpdateShowResult__11RoundResultFv
+ItemObject_CheckKartCollision	CheckKartCollision__10ItemObjectFP10ItemObject
+ItemObject_CheckPairCollision	CheckPairCollision__10ItemObjectFP10ItemObject
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
