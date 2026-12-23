@@ -267,17 +267,17 @@ extern "C" float EffectSpeed_TickAndGet(ESDtor *s)
     return s->value;
 }
 
-static inline void ESCmd2d(ESCtor *s, float v)
+static inline void ESSetForce(ESCtor *s, float v)
 {
     KartItem_SetStrPcbForceLevel(s->owner, v * StrPcb_GetIntensityScale(StrPcb_GetInstance()));
 }
 
-static inline void ESCmd2e(ESCtor *s, float v)
+static inline void ESSetDamper(ESCtor *s, float v)
 {
     KartItem_SetStrPcbDamperLevel(s->owner, v * StrPcb_GetIntensityScale(StrPcb_GetInstance()));
 }
 
-static inline void ESCmd2f(ESCtor *s, float v)
+static inline void ESSetVibration(ESCtor *s, float v)
 {
     KartItem_SetStrPcbVibrationLevel(s->owner, v * StrPcb_GetIntensityScale(StrPcb_GetInstance()));
 }
@@ -561,11 +561,11 @@ struct EffectInputSplit {
     EffectSteeringResetState *owner;
     int value;
 };
-static inline void SplitCmd2d(EffectSteeringResetState *owner, float value) {
+static inline void SplitSetForce(EffectSteeringResetState *owner, float value) {
     KartItem_SetStrPcbForceLevel(owner->owner,
         value * StrPcb_GetIntensityScale(StrPcb_GetInstance()));
 }
-static inline void SplitCmd2e(EffectSteeringResetState *owner, float value) {
+static inline void SplitSetDamper(EffectSteeringResetState *owner, float value) {
     KartItem_SetStrPcbDamperLevel(owner->owner,
         value * StrPcb_GetIntensityScale(StrPcb_GetInstance()));
 }
@@ -603,8 +603,8 @@ selected_split:
     input = (EffectInputSplit *)self->inputs[3];
     input->reset();
     input->value = value;
-    SplitCmd2d(input->owner, 0.7f);
-    SplitCmd2e(input->owner, 1.0f);
+    SplitSetForce(input->owner, 0.7f);
+    SplitSetDamper(input->owner, 1.0f);
     return 1;
 }
 
@@ -947,10 +947,10 @@ void clActionInputViscosity::Reset() {
 void clActionInputViscosity::Step() {
     value = Saturate_Double(value + (target > value ? 0.01f : -0.01f),
                                   lo, hi);
-    ESCmd2e(owner, value);
+    ESSetDamper(owner, value);
     owner->out44 = owner->owner->speed;
     owner->out48 = 0.0f;
-    ESCmd2d(owner, out);
+    ESSetForce(owner, out);
 }
 void clActionShake::Step() {
     if (!counter.Tick()) {
@@ -976,7 +976,7 @@ void clActionShake::Step() {
     KartItem_SetStrPcbIntensityFromSpeed(owner->owner, accum);
     owner->out44 = owner->owner->speed;
     owner->out48 = accum;
-    ESCmd2d(owner, out);
+    ESSetForce(owner, out);
 }
 void clActionSplit::Step() {
     float k = 1000.0f;
@@ -993,9 +993,9 @@ void clActionSplit::Step() {
     }
     if (SetValue(Clamp_Int(speed * steps, -steps, steps)) == 1) {
         timer = 2;
-        ESCmd2e(owner, 0.0f);
+        ESSetDamper(owner, 0.0f);
         owner->out48 = 0.0f;
-        ESCmd2d(owner, 0.0f);
+        ESSetForce(owner, 0.0f);
     }
     if (timer > 0) {
         timer--;
@@ -1004,8 +1004,8 @@ void clActionSplit::Step() {
             s = owner;
             KartItem_ResetStrPcbToIdle(s->owner);
             s->out48 = 0.0f;
-            ESCmd2d(owner, 0.7f);
-            ESCmd2e(owner, 1.0f);
+            ESSetForce(owner, 0.7f);
+            ESSetDamper(owner, 1.0f);
         }
     }
 }
@@ -1026,10 +1026,10 @@ void clActionViscosity::Step() {
     } else {
         value = v;
     }
-    ESCmd2e(owner, value);
+    ESSetDamper(owner, value);
     owner->out44 = owner->owner->speed;
     owner->out48 = 0.0f;
-    ESCmd2d(owner, out);
+    ESSetForce(owner, out);
 }
 void clActionVibrate::Step() {
     if (!counter.Tick()) {
@@ -1038,9 +1038,9 @@ void clActionVibrate::Step() {
         counter.active = 1;
     }
     owner->out44 = owner->owner->speed;
-    ESCmd2f(owner, amp);
+    ESSetVibration(owner, amp);
     owner->out48 = amp;
-    ESCmd2d(owner, 0.0f);
+    ESSetForce(owner, 0.0f);
 }
 void clActionLock::Step() {
     owner->out44 = owner->owner->speed - offset;
