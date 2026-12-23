@@ -3183,6 +3183,13 @@ sits in front of the first function's own constants is a dropped function.
 - clItemboxCheck.cpp (2 constants): with literals FindWithinRadiusXZ
   loads pos->z before 0.0f into the callee-saved registers (f29/f30
   swapped); local declaration order and a Vec local do not change it.
+  Tried again 12-23 evening (lane 3): `d.y = 0.0f` in the loop, the
+  assignment of py first, four declaration orders: the same 10-line diff.
+- PodiumPose.cpp "mspacman" (12-23 evening, lane 3, landed): a long string
+  that sits after strings defined later in the file comes from a table
+  defined there. g_podiumCharacterNames moved after sPoseJointFmt puts its
+  only .rodata literal (the other names are .sdata2 strings) in place; the
+  unit's keys from @121 shift by one.
 
 ## clGame.c owns its short strings (thread B, 12-18)
 
