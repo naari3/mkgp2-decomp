@@ -1,5 +1,4 @@
-#include "game/types/c_region.h"
-C_REGION_BEGIN
+extern "C" {
 #include "game/types/text_word.h"
 /* --- owned .rodata 0x803134C0..0x80313648 (tools/own_data.py) --- */
 /* [error code - 1][isJapanese() == 0 ? Japanese : English][line] */
@@ -21,8 +20,7 @@ const char *const g_printerErrorLabels[6][2][2] = {
  * link together with its extab entry). Plain source order gives the extab.
  */
 
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 #pragma exceptions on
 
 #include "game/types/va_list.h"

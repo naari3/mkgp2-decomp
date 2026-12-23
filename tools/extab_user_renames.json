@@ -780,7 +780,7 @@
     "@747": "@etb_80008D04",
     "@748": "@eti_800217D0"
   },
-  "src/game/CardPrinterChecker_Draw.c": {
+  "src/game/CardPrinterChecker_Draw.cpp": {
     "__ct__11TextManagerFv": "TexMgr_Init",
     "__dt__11TextManagerFv": "TextManager_Dtor"
   },

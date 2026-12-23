@@ -808,7 +808,7 @@ game/CardPrinterChecker_StartCleaning.c:
 game/CardTaskPrintJob_InitStateVector.c:
 	.text       start:0x8008F5A4 end:0x8008F5D4
 
-game/CardPrinterChecker_Draw.c:
+game/CardPrinterChecker_Draw.cpp:
 	extab       start:0x80009328 end:0x80009370
 	extabindex  start:0x80021E48 end:0x80021E84
 	.text       start:0x8008F5D4 end:0x8008FA2C

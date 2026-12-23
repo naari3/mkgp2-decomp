@@ -720,7 +720,7 @@ config.libs = [
             Object(Matching, "game/CardPrinterChecker_StartCleaning.c", extra_cflags=["-rostr"]),
             Object(Matching, "game/CardTaskPrintJob_IsRunning_Thunk.cpp", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/CardTaskPrintJob_InitStateVector.c"),
-            Object(Matching, "game/CardPrinterChecker_Draw.c", extab_padding=b"", extra_cflags=["-rostr"]),
+            Object(Matching, "game/CardPrinterChecker_Draw.cpp", extab_padding=b"", extra_cflags=["-rostr"]),
             Object(Matching, "game/CardRW_GetSubState.c"),
             Object(Matching, "game/KartJointData.c", extra_cflags=["-rostr"]),
             Object(Matching, "game/CardSaveData_Parser.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-rostr"]),
