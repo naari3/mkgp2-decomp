@@ -41,11 +41,7 @@ void TexMgr_SetPos(void *self, float x, float y);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *mgr, void *self, int flag);
 void *Sci2Card_Singleton_Get(void);
-unsigned char Sci2Card_IsStatusOkNonTerm(void *card);
-unsigned char Sci2Card_IsRetryExhausted(void *card);
-unsigned char Sci2Card_IsStatus2Two(void *card);
-unsigned char Sci2Card_IsStatus2Three(void *card);
-unsigned char Sci2Card_IsStatus2Five(void *card);
+#include "game/Sci2Card_Status.h"
 void TexMgr_DrawText_Format_Variant4(int mode, float x, float y, const char *fmt, ...);
 }
 

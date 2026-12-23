@@ -1,14 +1,5 @@
 extern void *Sci2Card_Singleton_Get(void);
-extern unsigned char Sci2Card_IsIdleOrExhausted(void *card);
-extern unsigned char Sci2Card_IsStatusOkNonTerm(void *card);
-extern unsigned char Sci2Card_IsStatus3Five(void *card);
-extern unsigned char Sci2Card_IsRetryExhausted(void *card);
-extern unsigned char Sci2Card_IsStatus2Two(void *card);
-extern unsigned char Sci2Card_IsStatus2One(void *card);
-extern unsigned char Sci2Card_IsStatus2Three(void *card);
-extern unsigned char Sci2Card_IsStatus2Five(void *card);
-extern unsigned char Sci2Card_IsStatus2A(void *card);
-extern void Sci2Card_GetResponseStatus(void *card, unsigned char *a, unsigned char *b, unsigned char *c);
+#include "game/Sci2Card_Status.h"
 extern void Backup_PublishShadowCopy_Inline();
 
 extern int g_cardPrintErrorCode;
