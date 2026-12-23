@@ -32,6 +32,7 @@ struct clCSPartsTARanking : clCSPartsInerface {
     virtual void Draw();
     clCSPartsTARanking();
     clCSPartsTARanking(int a, int b, int c);
+    void AdjustColumns();
     void LoadColumns(Sprite *s) {
         for (int i = 0; i < 0x26; i++) {
             SpriteNodeInfo info;

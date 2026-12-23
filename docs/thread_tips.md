@@ -5589,6 +5589,22 @@ clFlowRound.c lost its fakematch mark (`opt_common_subs off`), both
     Init) is a deferred C++ file written Init first, with the two pieces as
     ordinary functions between UpdateDisplaySpeed and SetCoinCount. Restoring
     that is a rewrite of the unit, not a reordering.
+  - clFlowGpPlease.cpp: without the FADETRACK_ZERO/ONE aliases of
+    include/game/FlowGpPleaseNodes.h the only disagreement is `255` pooled
+    in front of `640 480` (clFilterNode::Draw). Computing the colour first
+    changes the code (29 to 46 words), and clSpriteNode::Draw, whose only
+    new literal is 255, is not emitted in that unit. Left as it was.
+- **A dropped function that nothing calls** (clCSPartsTARanking.cpp, owns
+  0x806D7AE0..0x806D7B50). The pool ends `9 16 394 255`, but both
+  constructors load 394 (the cursor sprite in the initializer list) before
+  the column code that uses 9 and 16. So 9 and 16 were pooled by a function
+  compiled in front of the constructors. As a helper the constructors call
+  (static or member, whole body or only the loop, eight loop spellings) the
+  pool is right and the loop counter and offset swap r3/r4 (6 words); with
+  the code left in the constructors and an uncalled member holding the same
+  lines (`AdjustColumns`, marked ASSUMED) everything matches. Check this
+  form when a helper explains the pool but costs a register swap. Also
+  there: the cursor fade in Update was `/ 8.0f`, not `* 0.125f`.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
