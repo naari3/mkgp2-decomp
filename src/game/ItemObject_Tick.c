@@ -501,10 +501,10 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
         if (w->u14.angle < 3.141592f) {
             int i;
             for (i = 0; i < 3; i++) {
-                unsigned char *child = (void *)ItemObject_AllocFromPool((void (*)())ItemObject_Tick_Kind28_BananaTrioChild);
+                ItemObject *child = (void *)ItemObject_AllocFromPool((void (*)())ItemObject_Tick_Kind28_BananaTrioChild);
                 if (child != 0) {
-                    *(unsigned int *)(child + 0x10) = (unsigned char)i;
-                    *(void **)(child + 0x184) = w->driver;
+                    child->variant = (unsigned char)i;
+                    child->common.driver = w->driver;
                 }
             }
             self->step++;
@@ -568,7 +568,7 @@ void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub)
     Vec v;
     Vec local;
     float h;
-    unsigned char *e;
+    DrawEffect *e;
 
     switch (self->step) {
     case 0:
@@ -632,8 +632,8 @@ void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub)
     if (sub->timers[0] == 0) {
         e = (void *)DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
         if (e != 0) {
-            Vec3_Copy((Vec *)(e + 0x8C), &self->position);
-            *(void **)(e + 0x11C) = sub->driver;
+            Vec3_Copy(&e->pos, &self->position);
+            e->driver = sub->driver;
         }
         sub->timers[0] = 2;
     }
