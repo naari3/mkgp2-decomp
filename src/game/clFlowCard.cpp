@@ -397,7 +397,7 @@ unsigned char card_read_tick(void);
 unsigned char Sci2Card_WaitPingStatus(void);
 void Sci2Card_ResetRetryAndStatus(void);
 void Sci2Card_BeginSpace(void);
-void *Sci2Card_Singleton_Get(void);
+struct Sci2Card *Sci2Card_Singleton_Get(void);
 unsigned char Sci2Card_IsStatus1OneTwoThree(void *c);
 }
 
