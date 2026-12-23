@@ -43,7 +43,7 @@ void *operator new(size_t);
 void operator delete(void *);
 extern "C" {
 void MemoryManager_TimedFree(void *);
-void MemoryManager_Free(void *);
+#include "game/MemoryManager_Alloc.h"
 void Stub_NoOp_38f54(void *);
 void Stub_NoOp_38f58(void *);
 void Stub_NoOp_38f80(void *, void *);

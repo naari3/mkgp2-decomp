@@ -208,7 +208,7 @@ extern void *g_screenEffect; /* camera effect singleton */
 
 void CObj_GetEyePosition(void *scene, Vec3f *out);
 void CameraEffect_Apply(void *effect, float value, int kind);
-void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
@@ -219,7 +219,6 @@ void CObj_LinePath_Step(void *cobj, float (*m)[4], float a, float b, float c);
 void CObj_LoadIntoGX(void *cobj, Vec3f *pos);
 void CObj_SetWorldMatrix(void *cobj, float (*m)[4]);
 float FAbs_FloatAsDouble(float x);
-void *MemoryManager_AllocTagged(unsigned int size, const char *file, int line);
 void Mtx4x4_TransposeTo4x3(const float *src, float (*dst)[4]);
 unsigned int PSMTXInverse(float (*src)[4], float (*dst)[4]);
 void PSMTXMultVec(float (*m)[4], Vec3f *src, Vec3f *dst);

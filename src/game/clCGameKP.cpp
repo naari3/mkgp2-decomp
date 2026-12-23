@@ -163,7 +163,7 @@ extern void KartPreview_dtor(void *, int);
 extern void HudManager_dtor(void *, int);
 extern void *g_raceCamera;
 extern CoinVObj *g_itemBoxManager;
-void *Alloc(unsigned long size);
+#include "game/MemoryManager_Alloc.h"
 struct HSD_JObj *CourseEnvironment_ResolveJointInSlot0(void *env, const char *name);
 void CourseObjectManager_Init(void);
 void DMAChannelManager_Init(void);

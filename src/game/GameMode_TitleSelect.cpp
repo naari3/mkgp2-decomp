@@ -20,7 +20,7 @@ void *operator new(size_t);
 void operator delete(void *);
 
 extern "C" {
-extern void *Alloc(unsigned long size);
+#include "game/MemoryManager_Alloc.h"
 extern void DEMOPuts(int x, int y, int color, const char *text);
 extern clSceneInterface *clCSSceneEnding_Create(int arg);
 #include "game/SpriteHandle.h"

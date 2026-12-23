@@ -144,7 +144,7 @@ Vec3 g_suikaCamInterest;
 extern void ClRomTable_PurgeAll();
 extern void ItemObjectManager_Reset();
 void MemoryManager_Free(void *p);
-void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 void RankingTable_Init(void *ctx);
 extern void SceneDrawList_Reset();
 #include "game/clRom.h"

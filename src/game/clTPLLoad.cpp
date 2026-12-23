@@ -23,7 +23,7 @@ struct PaletteTextureView {
 };
 extern "C" {
 void TEXReleasePalette(void **palette);
-void *AllocArray(unsigned long);
+#include "game/MemoryManager_Alloc.h"
 PaletteEntryView *TEXGetPaletteEntry(PaletteView *,int);
 void TEXBindPaletteEntry_CI(PaletteView *,void *,void *,int,int);
 void TEXBindPaletteEntry_RGB(PaletteView *,void *,int);

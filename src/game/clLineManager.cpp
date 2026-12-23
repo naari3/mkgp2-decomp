@@ -3,13 +3,12 @@
 void *operator new(size_t);
 void operator delete(void *);
 extern "C" {
-void *AllocArray(unsigned long);
+#include "game/MemoryManager_Alloc.h"
 void *memcpy(void *, const void *, unsigned long);
 void DebugPrintf(const char *, ...);
 int Path_CountWaypointsAndSnapGround(void *);
 unsigned long DVDLoad_GetFileLength(const char *);
 void DVDLoad_ReadFileTimed(const char *, void *, unsigned long, int, int);
-void MemoryManager_Free(void *);
 }
 #include "game/types/teSingleton.h"
 class clLineManager;

@@ -38,8 +38,7 @@ extern int clNormal3D_SetScale(void *obj, float frame, void *anim, float a, floa
 #include "game/types/clNormal3D.h"
 
 extern "C" {
-extern void *Alloc(unsigned long size);
-extern void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 extern void Object_SetJObjRotationZ(clNormal3D *obj, float r);
 extern void Object_SetJObjPositionXYZ(clNormal3D *obj, float x, float y, float z);
 extern int PreviewLight_Acquire(void);
@@ -346,8 +345,6 @@ extern void HSD_LObjDeleteCurrentAll(int);
 extern void HSD_LObjAddCurrent(void *rt);
 extern void HSD_LObjRemoveAll(void *rt);
 extern void *HSD_LObjLoadDesc(void *desc);
-extern void *Alloc(unsigned long size);
-extern void MemoryManager_TimedFree(void *p);
 extern void Object_SetColorAlphaOnly(void *obj, float a, int);
 extern void __assert(char *file, int line, char *expr);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);

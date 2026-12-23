@@ -21,8 +21,7 @@
 #include "game/types/KartDriver.h"
 
 extern "C" {
-extern void MemoryManager_TimedFree(void *p);
-extern void *Alloc(unsigned long size);
+#include "game/MemoryManager_Alloc.h"
 }
 
 #include "game/types/clFloatCounter.h"

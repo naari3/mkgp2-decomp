@@ -252,7 +252,7 @@ extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
 }
 
 /* ---- FlowDispatcher_Dtor.cpp ---- */
-extern "C" void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 
 #include "game/types/FlowObject.h"
 
