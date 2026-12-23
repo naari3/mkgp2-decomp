@@ -309,6 +309,7 @@ ItemDisplay_Hide	Hide__11ItemDisplayFv
 ItemDisplay_Start	Start__11ItemDisplayFi
 ItemDisplay_Draw	Draw__11ItemDisplayFv
 ItemDisplay_Update	Update__11ItemDisplayFv
+NamCamImage_Draw	Draw__11NamCamImageFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)

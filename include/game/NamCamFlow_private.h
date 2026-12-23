@@ -29,6 +29,7 @@ struct NamCamImage {
     char texture[0x20];
     NamCamImage();
     ~NamCamImage() {}
+    void Draw();
 };
 struct NamCamBuffers {
     int size;
@@ -137,7 +138,6 @@ public:
 extern "C" {
 void SpriteHandle_DrawSingleLayer(int);
 void SpriteHandle_DrawAllLayersThunk2();
-void NamCamImage_Draw(NamCamImage *);
 void ResCtrl_Clear(ResCtrl *);
 void SpriteHandle_DrawOnce(ResCtrl *, int);
 void *TextRenderer_GetInstance();
