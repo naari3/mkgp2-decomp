@@ -11,8 +11,10 @@
  * as well and are still ContinueSceneTick.cpp and ContinueSceneDraw.cpp: see
  * docs/thread_tips.md, "RsContinue00.cpp".
  */
+#include "game/ChoicePanelClass.h"
 #include "game/types/clButtonLamp.h"
 #include "game/types/clRsContinueTask.h"
+#include "game/ChoicePanelInline.h"
 
 extern "C" {
 extern const int lbl_806DA85C;
@@ -83,9 +85,6 @@ void CoinCounter::Update() {
     }
 }
 
-/* ASSUMED: the task's own functions are not expanded into each other in the
- * target (Create calls the constructor), the CoinCounter methods above are. */
-#pragma auto_inline off
 clRsContinueTask::clRsContinueTask(int id)
     : clMnCardT0Interface(id), retries(0), coins(CreditMgr_GetCoinCount(0, -1)), noCredit(0), started(0),
       counter(0), detail(0), prompt(new SpritePairOwner(0x74, 0x4A, 0x1874, 0x1875, 3)) {
@@ -108,7 +107,7 @@ clRsContinueTask::~clRsContinueTask() {
     CreditMgr_SetActiveSlot(0);
     delete counter;
     if (detail) {
-        ChoicePanel_dtor(detail, 1);
+        delete detail;
     }
 }
 

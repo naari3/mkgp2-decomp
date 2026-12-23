@@ -6,7 +6,6 @@
 #include "game/types/clButtonLamp.h"
 #include "game/types/clMnCardClasses.h"
 #include "game/types/PlayerData.h"
-#pragma auto_inline off
 #include "game/types/ChoicePanel.h"
 #include "game/types/FlowPanel.h"
 #include "game/types/CoinCounter.h"
