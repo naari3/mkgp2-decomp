@@ -14,8 +14,9 @@ float g_risingTextBoostAccel = 2.0f;
 float g_risingTextAccel = 0.4f;
 float g_risingTextBoostGrowth = 1.5f;
 float g_risingTextMaxScale = 15.0f;
-unsigned char lbl_806CF310[] = "?@ABC";
-unsigned char lbl_806CF318[] = "DEFGH";
+/* Effect_SpinBurst_Update picks one of the first four resource ids at random. */
+unsigned char g_spinBurstResIdsA[6] = { 0x3F, 0x40, 0x41, 0x42, 0x43, 0 };
+unsigned char g_spinBurstResIdsB[6] = { 0x44, 0x45, 0x46, 0x47, 0x48, 0 };
 int g_sprMng2TestResStopCount = 13;
 float data_8041A4F8_data_806CF324[2] = {
     0.0f, 1.0f

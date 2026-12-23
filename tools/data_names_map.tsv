@@ -8168,3 +8168,6 @@ lbl_80331628	g_kansakuPurpleJointName
 lbl_80331648	g_itemEye1JointName
 lbl_80331658	g_itemEye2JointName
 lbl_80331680	g_itemCenterJointName
+lbl_8032E630	g_teresaCenterJointName
+lbl_806CF310	g_spinBurstResIdsA
+lbl_806CF318	g_spinBurstResIdsB
