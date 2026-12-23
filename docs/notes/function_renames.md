@@ -255,6 +255,37 @@ ItemSelectChildSprite_Draw	Draw__21ItemSelectChildSpriteFv
 ItemSelectChildSprite_Update	Update__21ItemSelectChildSpriteFi
 ShadowAreaEntry_ComputeEdgeNormals	ComputeEdgeNormals__15ShadowAreaEntryFP13ShadowAreaSrc
 ShadowAreaMgr_BuildFromArchive	BuildFromArchive__15clShadowManagerFPv
+CardBrowse_UpdatePage	UpdatePage__19clCSSceneCardBrowseFi
+CardBrowse_DrawTimeAttackData	DrawTimeAttackData__19clCSSceneCardBrowseFifff
+CardBrowse_DrawVersusData	DrawVersusData__19clCSSceneCardBrowseFifff
+CardBrowse_DrawGrandPrixData	DrawGrandPrixData__19clCSSceneCardBrowseFifff
+CardBrowse_DrawItemData	DrawItemData__19clCSSceneCardBrowseFifff
+CardBrowse_DrawBasicData	DrawBasicData__19clCSSceneCardBrowseFifff
+clCSResultChallenge_TickHud	TickHud__19clCSResultChallengeFv
+ResultFlakes_Update	Update__12ResultFlakesFv
+MnPromptPair_CloseHandle	CloseHandle__12MnPromptPairFv
+MnPromptPair_ShowHandle	ShowHandle__12MnPromptPairFv
+MnPromptPair_ClosePedal	ClosePedal__12MnPromptPairFv
+MnPromptPair_ShowPedal	ShowPedal__12MnPromptPairFv
+MnPromptPair_ShowPedalAlt	ShowPedalAlt__12MnPromptPairFv
+MnPromptPair_Draw	Draw__12MnPromptPairFv
+MnPromptPair_Update	Update__12MnPromptPairFv
+MnPromptPair_dtor	__dt__12MnPromptPairFv
+MnPromptPair_ctor	__ct__12MnPromptPairFi
+CSParts_PlayTrack1	PlayTrack1__20clCSPartsWindowArrowFv
+CSParts_PlayTrack0	PlayTrack0__20clCSPartsWindowArrowFv
+clCSPartsTARanking_Show	Show__18clCSPartsTARankingFv
+MapEffectFA_Draw	Draw__11MapEffectFAFv
+MapEffectFA_Update	Update__11MapEffectFAFv
+ZoneVisibility_Update	Update__14ZoneVisibilityFv
+clCSResultGP_DrawModels	DrawModels__12clCSResultGPFv
+DemoVfx_Draw	Draw__7DemoVfxFv
+DemoVfx_Update	Update__7DemoVfxFv
+DebrisBurst_Draw	Draw__12CastleDebrisFv
+DebrisBurst_Update	Update__12CastleDebrisFv
+DebrisBurst_TriggerNear	TriggerNear__12CastleDebrisFP4Vec3f
+DebrisBurst_CountActive	CountActive__12CastleDebrisFv
+DebrisBurst_AllActive	AllActive__12CastleDebrisFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -822,3 +853,7 @@ Offset- or number-style names left alone, and why:
   ItemEffectTable::GenericHandler; its speed boost branch is a plain
   `owner->ApplyBoost(5, ...)` call (inlined by CW), which replaces the old
   reuse of `self` as the owner pointer.
+- 12-23, lane 1: src/game/auto_ONKARTHIT_block.c is src/game/car.cpp again
+  (its header include/game/auto_ONKARTHIT_block.h is include/game/car.h).
+  The unit compiles as C++ by default now; `#pragma cplusplus off` keeps the
+  Vec3.h include, CarObject_FrameUpdate and the tail in C.

@@ -198,7 +198,7 @@ void RaceSlot_InitSlot(int, int, int, int, int);
 int GetStartPosition(int, float*, float*, float*);
 float GetCourseStartYaw();
 int GetKartSlotCharId(int);
-#include "game/auto_ONKARTHIT_block.h"
+#include "game/car.h"
 void KartItem_SetPlayerName(void*, unsigned short*);
 void KartItem_SetRankIcon(void*, int);
 void SetPlayerCarObject(CarObject*);

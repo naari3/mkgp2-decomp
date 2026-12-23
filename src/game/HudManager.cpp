@@ -79,7 +79,6 @@ HudPart *clNameDisp_Create(int layer);
 HudPart *clNoDisp_Create(int layer);
 unsigned char Sci2Card_IsCardInReader(void);
 void SpriteHandle_DrawLayerMask(int flags);
-void clCSResultGP_DrawModels(clMnTaskInterface *task);
 }
 
 HudPart *HudManager::CreatePart(int idx, unsigned char force) {
@@ -171,7 +170,7 @@ void HudManager::DrawMasked(unsigned int mask) {
             switch (style) {
             case 0:
                 SpriteHandle_DrawSingleLayer(5);
-                clCSResultGP_DrawModels(t);
+                ((clCSResultGP *)t)->DrawModels();
                 SpriteHandle_DrawSingleLayer(6);
                 break;
             case 2:

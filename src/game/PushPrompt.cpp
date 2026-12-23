@@ -110,7 +110,7 @@ void clCSPartsMsgWindow::Update()
         if (self->t >= 15.0f) {
             self->state = 1;
             self->t = 0.0f;
-            MnPromptPair_ShowPedalAlt(self->prompts);
+            self->prompts->ShowPedalAlt();
         }
         break;
     case 1:
@@ -127,7 +127,7 @@ void clCSPartsMsgWindow::Update()
             InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x2000)) {
             self->state = 2;
             self->t = 0.0f;
-            MnPromptPair_ClosePedal(self->prompts);
+            self->prompts->ClosePedal();
             SetRumbleMode(0, 1, 1);
         }
         break;
@@ -171,12 +171,12 @@ void clCSPartsMsgWindow::Draw() {
     if (state != 3) {
         Draw2D_SpriteScaledAlpha(obj, px, py, sx, sy, fade, 0x57F, 0);
         DrawMessage();
-        MnPromptPair_Update(prompts);
+        prompts->Update();
     }
 }
 
 void clCSPartsMsgWindow::Render() {
-    MnPromptPair_Draw(prompts);
+    prompts->Draw();
 }
 
 void clCSPartsMsgWindow::DrawMessage() {

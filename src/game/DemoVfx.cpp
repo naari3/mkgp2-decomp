@@ -51,7 +51,7 @@ static inline float Rand48(int *idx) {
 
 extern "C" {
 
-void DemoVfx_Draw(DemoVfx *self) {
+void DemoVfx::Draw() {
     int layer;
     int i;
     void *scene;
@@ -61,7 +61,7 @@ void DemoVfx_Draw(DemoVfx *self) {
     float tanHalf;
     float tanHalfX;
 
-    if (self->model == 0) {
+    if (this->model == 0) {
         return;
     }
     scene = GetCourseScene3D();
@@ -70,45 +70,45 @@ void DemoVfx_Draw(DemoVfx *self) {
     tanHalf = tan(0.5f * (0.017453292f * fov));
     tanHalfX = tanHalf * aspect;
     for (layer = 0; layer < 3; layer++) {
-        GXChannel ch(self->roots[layer], HSD_JObjGetDObj(self->roots[layer]), 0x40000000, 1);
+        GXChannel ch(this->roots[layer], HSD_JObjGetDObj(this->roots[layer]), 0x40000000, 1);
 
         for (i = 0; i < 60; i++) {
-            if (self->parts[i].active && self->parts[i].layer == layer) {
+            if (this->parts[i].active && this->parts[i].layer == layer) {
                 Vec3f pos;
                 Mtx m;
-                float z = self->parts[i].depth;
+                float z = this->parts[i].depth;
                 float hh;
                 float hw;
                 hw = z * tanHalfX;
                 hh = -z * tanHalf;
 
-                pos.x = self->parts[i].u * (-hw - hw) + hw;
-                pos.y = self->parts[i].v * (-hh - hh) + hh;
+                pos.x = this->parts[i].u * (-hw - hw) + hw;
+                pos.y = this->parts[i].v * (-hh - hh) + hh;
                 pos.z = z;
                 PSMTXMultVec(proj, &pos, &pos);
-                PSMTXScale(m, self->parts[i].scale, self->parts[i].scale, self->parts[i].scale);
+                PSMTXScale(m, this->parts[i].scale, this->parts[i].scale, this->parts[i].scale);
                 PSMTXConcat(m, proj, m);
                 m[0][3] = pos.x;
                 m[1][3] = pos.y;
                 m[2][3] = pos.z;
-                Object_SetColorAlphaOnly(self->model, self->parts[i].alpha, 0);
+                Object_SetColorAlphaOnly(this->model, this->parts[i].alpha, 0);
                 ch.PushTransform(m);
             }
         }
     }
 }
 
-void DemoVfx_Update(DemoVfx *self) {
+void DemoVfx::Update() {
     int i;
 
-    if (self->model == 0) {
+    if (this->model == 0) {
         return;
     }
-    if (self->spawnTimer != 0) {
-        self->spawnTimer--;
+    if (this->spawnTimer != 0) {
+        this->spawnTimer--;
     }
     for (i = 0; i < 60; i++) {
-        ScreenParticle *p = &self->parts[i];
+        ScreenParticle *p = &this->parts[i];
 
         if (p->active) {
             p->u += 0.0055555557f * LookupSin(p->phase) + 0.0055555557f;
@@ -131,17 +131,17 @@ void DemoVfx_Update(DemoVfx *self) {
                     p->phase -= 6.2831855f;
                 }
             }
-        } else if (self->spawnTimer == 0) {
+        } else if (this->spawnTimer == 0) {
             p->active = 1;
-            p->u = Rand64(&self->randA);
+            p->u = Rand64(&this->randA);
             p->v = 1.0f;
-            p->depth = -18.0f * Rand48(&self->randB) + -12.0f;
-            p->layer = 3.0f * Rand64(&self->randC);
-            p->scale = 0.02f * Rand64(&self->randC) + 0.01f;
+            p->depth = -18.0f * Rand48(&this->randB) + -12.0f;
+            p->layer = 3.0f * Rand64(&this->randC);
+            p->scale = 0.02f * Rand64(&this->randC) + 0.01f;
             p->alpha = 1.0f;
             p->phase = 0.0f;
-            p->dphase = (12.566371f * Rand48(&self->randD) - 6.2831855f) / 60.0f;
-            self->spawnTimer = 4.0f * Rand48(&self->randE);
+            p->dphase = (12.566371f * Rand48(&this->randD) - 6.2831855f) / 60.0f;
+            this->spawnTimer = 4.0f * Rand48(&this->randE);
         }
     }
 }

@@ -40,6 +40,10 @@ struct RaceContextSlot {
     };
     /* 0x0B4 */ struct KartDriver *ownerKart;  /* the kart itself, or the kart that owns the item */
     /* 0x0B8 */ struct KartDriver *targetKart;
+#ifdef __cplusplus
+    RaceContextSlot();  /* RaceContextSlot_Init */
+    ~RaceContextSlot(); /* RaceContextSlot_Dtor */
+#endif
 };
 
 #endif /* GAME_TYPES_RACECONTEXTSLOT_H */

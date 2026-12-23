@@ -59,5 +59,11 @@ struct clCSSceneCardBrowse : clSceneInterface {
     int scroll, scrollTimer; /* page 3 */
     float time[6]; int course[6]; int mode[6]; int isNew[6]; int kind[6]; /* page 4 records */
     clCSSceneCardBrowse();
+    void UpdatePage(int mode);
+    void DrawTimeAttackData(int layer, float x, float y, float alpha);
+    void DrawVersusData(int layer, float x, float y, float alpha);
+    void DrawGrandPrixData(int layer, float x, float y, float alpha);
+    void DrawItemData(int layer, float x, float y, float alpha);
+    void DrawBasicData(int layer, float x, float y, float alpha);
 };
 #endif

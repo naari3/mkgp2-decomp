@@ -63,7 +63,7 @@ extern int g_characterId, g_roundIndex, g_ccClass, g_pcbSlotMode, g_courseObject
 /* Draw */
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
-#include "game/auto_ONKARTHIT_block.h"
+#include "game/car.h"
 #include "game/CourseEnvironment.h"
 #include "game/clItemBoxManager.h"
 void DrawEffect_TickAndCull();

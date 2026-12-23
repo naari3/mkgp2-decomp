@@ -210,7 +210,7 @@ void clKPTrap::Update() {
                 }
             }
         }
-        MapEffectFA_Update(e->sub);
+        e->sub->Update();
         switch (e->state) {
         case 1: {
             unsigned char done = e->sub->released;
@@ -258,7 +258,7 @@ void clKPTrap::Draw() {
             }
             HSD_JObjDispAll(e->jobj, 0, 7, 0);
         }
-        MapEffectFA_Draw(e->sub);
+        e->sub->Draw();
     }
 }
 

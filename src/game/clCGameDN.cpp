@@ -76,7 +76,7 @@ void *GetRaceContextPtr(void);
 #include "game/clItemBoxManager.h"
 int GetKartStartSlot(int);
 void GetStartPosition(int idx, float *x, float *y, float *z);
-#include "game/auto_ONKARTHIT_block.h"
+#include "game/car.h"
 void *CarObject_GetKartMovementPtr(void *car);
 void KartMovement_EquipItem(void *obj, int item);
 void SetPlayerCarObject(void *car);

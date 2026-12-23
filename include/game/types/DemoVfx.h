@@ -34,6 +34,8 @@ struct DemoVfx {
 
     DemoVfx();
     ~DemoVfx();
+    void Draw();
+    void Update();
 };
 
 #endif /* GAME_TYPES_DEMOVFX_H */

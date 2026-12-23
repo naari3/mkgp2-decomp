@@ -1,5 +1,5 @@
 {
-  "src/game/auto_ONKARTHIT_block.c": {
+  "src/game/car.cpp": {
     ".data": [
       "CarObject_HandleItemEffect_data_803F75D0",
       "data_803F75D0_data_803F75EC",

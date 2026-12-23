@@ -30,6 +30,7 @@ public:
     virtual void Finish();
     virtual void Update();
     virtual void Draw();
+    void DrawModels();
 };
 
 #endif

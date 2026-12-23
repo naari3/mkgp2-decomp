@@ -30,7 +30,7 @@ struct Zone {
 
 /* Which named parts of the course model are shown, by the zone the camera
  * is in (ZoneVisibility.cpp builds the zones from the course tables;
- * ZoneVisibility_Update runs once a frame). `cur` is the camera's zone id,
+ * Update runs once a frame). `cur` is the camera's zone id,
  * which ModelDef.mask and clModelMgr test. */
 typedef struct ZoneVisibility ZoneVisibility;
 struct ZoneVisibility {
@@ -41,6 +41,7 @@ struct ZoneVisibility {
 #ifdef __cplusplus
     ZoneVisibility(clNormal3D *model);
     ~ZoneVisibility();
+    void Update();
 #endif
 };
 

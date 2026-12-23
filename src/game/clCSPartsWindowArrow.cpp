@@ -60,18 +60,14 @@ clCSPartsWindowArrow::~clCSPartsWindowArrow() {
     model = 0;
 }
 
-/* The arrow's animation track at 0x18, restarted by clCSPartsYNWindow.
- * Deferred inlining emits these in reverse, so Track0 comes first here. */
-#include "game/types/CSPartsArrow.h"
+/* The arrow's animation nodes, played by clCSPartsYNWindow. Deferred
+ * inlining emits these in reverse, so PlayTrack0 comes first here. */
+extern "C" void CSAnim_PlayTrack(clCSAnim *m, int n);
 
-extern "C" {
-extern void CSAnim_PlayTrack(int, int);
-
-void CSParts_PlayTrack0(CSPartsArrow *self) {
-    CSAnim_PlayTrack(self->anim, 0);
+void clCSPartsWindowArrow::PlayTrack0() {
+    CSAnim_PlayTrack(model, 0);
 }
 
-void CSParts_PlayTrack1(CSPartsArrow *self) {
-    CSAnim_PlayTrack(self->anim, 1);
-}
+void clCSPartsWindowArrow::PlayTrack1() {
+    CSAnim_PlayTrack(model, 1);
 }

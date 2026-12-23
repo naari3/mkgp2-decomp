@@ -406,7 +406,6 @@ void *CObj_GetViewMatrix_Cached(void *);
 void PSMTXCopy(void *, void *);
 void CObj_GetEyePosition(void *, void *);
 void clNormal3D_Exec(void *);
-void ZoneVisibility_Update(ZoneVisibility *);
 void clModelMgr_Update(clModelMgr *);
 unsigned char TaskBucket_UpdateGroup(void *, int);
 void JObj_Show(void *, HSD_JObj *, int);
@@ -540,7 +539,7 @@ void CourseEnvironment_UpdateAndCullZones(CourseEnvironmentView *self) {
             if (self->objects[j].model) clNormal3D_Exec(self->objects[j].model);
         }
     }
-    if (self->zoneVisibility) ZoneVisibility_Update(self->zoneVisibility);
+    if (self->zoneVisibility) self->zoneVisibility->Update();
     if (self->effects) clModelMgr_Update(self->effects);
     if (self->subsystem) self->subsystem->Update();
     if (self->zones) {

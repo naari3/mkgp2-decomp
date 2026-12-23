@@ -128,16 +128,12 @@ extern "C" void SpriteAnimHandle_Flush(SpriteAnimHandle *self) {
     }
 }
 
-extern "C" SpriteAnimHandle *SpriteAnimHandle_Destroy(SpriteAnimHandle *self, short flag) {
-    if (self) {
-        self->Flush();
-        if (self->sprite) {
-            Sprite_Destroy(self->sprite, 1);
-            self->sprite = 0;
-        }
-        if (flag > 0) MemoryManager_TimedFree(self);
+SpriteAnimHandle::~SpriteAnimHandle() {
+    Flush();
+    if (sprite) {
+        delete sprite;
+        sprite = 0;
     }
-    return self;
 }
 
 SpriteAnimHandle::SpriteAnimHandle(int resource) : sprite(0) {

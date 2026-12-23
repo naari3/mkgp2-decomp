@@ -19,7 +19,7 @@ tools/extab_order.json:
       "ServiceMenu_Draw", "ServiceMenu_Tick", "ServiceMenu_Dtor",
       "ServiceMenu_Init"
     ],
-    "src/game/auto_ONKARTHIT_block.c": {
+    "src/game/car.cpp": {
       "extab":      ["dtor_...", "KartItem_...", "..."],
       "extabindex": ["KartItem_...", "dtor_...", "..."]
     }

@@ -169,18 +169,10 @@ void InputCmd_PushSample(InputCmd *self, int code, float x, float y, float z) {
 }
 }
 
-#pragma push
 #include "game/types/size_t.h"
 void *operator new[](size_t);
 void operator delete[](void *);
 void operator delete(void *);
-#ifndef __MWERKS__
-InputCmdSampleView::InputCmdSampleView()
-{
-    InputCmdSampleView_ctor(this);
-}
-#pragma pop
-#endif
 
 InputCmd::~InputCmd()
 {
@@ -220,10 +212,11 @@ void InputCmd_SetGlobalConfig(int jumpMode)
     s_jumpMode = jumpMode;
 }
 
-/* Preserve the unmangled external constructor bridge used by array lifetime. */
-InputCmdSampleView *InputCmdSampleView_ctor(InputCmdSampleView *self)
-{
-    self->live = 0;
-    return self;
 }
+
+/* Linked as InputCmdSampleView_ctor; `new InputCmdSampleView[n]` runs it for
+ * every sample. */
+InputCmdSampleView::InputCmdSampleView()
+{
+    live = 0;
 }

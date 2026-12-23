@@ -374,6 +374,7 @@ struct ResultFlakes {
     clCSModel *b;
     ResultStar e[3];
     ResultFlakes();
+    void Update();
     ~ResultFlakes() {
         delete a;
         delete b;
@@ -620,7 +621,6 @@ static inline void ResultFlakes_Spawn(ResultFlakes *p) {
     }
 }
 
-void ResultFlakes_Update(ResultFlakes *p) ;
 }
 
 extern "C" {

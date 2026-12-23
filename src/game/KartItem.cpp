@@ -668,7 +668,7 @@ int RenderObj_CleanupItem(KartDriver *kart, void *arg)
 #include "game/types/KartDriver.h"
 
 extern void *GetPlayerCarObject(void *item);
-#include "game/auto_ONKARTHIT_block.h"
+#include "game/car.h"
 
 /* 0x8003F2D8: pass a parameter to the player car's render object and ISE. */
 void KartItem_BroadcastParamToCarAndISE(KartDriver *item, int param)

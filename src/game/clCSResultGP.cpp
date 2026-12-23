@@ -20,12 +20,12 @@
 #include "game/clCSResultGP_Finish.h"
 
 extern const float clCSResultChallenge_rodata_80362858[6] = {80.0f,176.0f,272.0f,368.0f,464.0f,560.0f};
-extern "C" void clCSResultGP_DrawModels(clCSResultGP *self) {
-    if (self->on) {
+void clCSResultGP::DrawModels() {
+    if (this->on) {
         int i;
         for (i = 0; i < 6; i++) {
-            if (self->e[i].count > 1) {
-                self->e[i].obj->Draw();
+            if (this->e[i].count > 1) {
+                this->e[i].obj->Draw();
             }
         }
     }

@@ -78,7 +78,7 @@ extern void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 extern void HSD_StateInvalidate(int state);
 #include "game/SpriteGroupCreate.h"
 extern void ItemObjectManager_Render(void);
-#include "game/auto_ONKARTHIT_block.h"
+#include "game/car.h"
 void Object_RenderJObjEx(void *o, void *node, int mask);
 #include "game/LakituStart.h"
 extern void SuikaBallObj_Render(void *o);

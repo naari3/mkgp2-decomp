@@ -306,35 +306,35 @@ void clStaffrollTask::Draw() {
 }
 
 extern "C" {
-void ResultFlakes_Update(ResultFlakes *p) {
-    if (!p->stopped) {
-        if (++p->timer >= p->interval) {
-            ResultFlakes_Spawn(p);
-            p->timer = 0;
-            p->interval = rand() % 100 + 60;
+void ResultFlakes::Update() {
+    if (!this->stopped) {
+        if (++this->timer >= this->interval) {
+            ResultFlakes_Spawn(this);
+            this->timer = 0;
+            this->interval = rand() % 100 + 60;
         }
     }
     for (int i = 0; i < 3; ++i) {
-        if (p->e[i].on >= 0) {
-            p->e[i].vy += 0.1f;
-            p->e[i].x += p->e[i].vx;
-            p->e[i].y += p->e[i].vy;
-            p->e[i].on++;
-            if ((p->e[i].on & 3) == 0) {
-                ResultStar *entry = &p->e[i];
+        if (this->e[i].on >= 0) {
+            this->e[i].vy += 0.1f;
+            this->e[i].x += this->e[i].vx;
+            this->e[i].y += this->e[i].vy;
+            this->e[i].on++;
+            if ((this->e[i].on & 3) == 0) {
+                ResultStar *entry = &this->e[i];
                 for (int j = 0; j < 10; ++j) {
                     ResultSparkle *sub = &entry->subs[j];
                     if (sub->n < 0) {
                         sub->n = 0;
-                        sub->x = (0.1f * (float)(rand() % 70) + p->e[i].x) + 0.5f;
-                        sub->y = (p->e[i].y - 0.1f * (float)(rand() % 150)) - 5.0f;
-                        sub->z = p->e[i].z;
+                        sub->x = (0.1f * (float)(rand() % 70) + this->e[i].x) + 0.5f;
+                        sub->y = (this->e[i].y - 0.1f * (float)(rand() % 150)) - 5.0f;
+                        sub->z = this->e[i].z;
                         break;
                     }
                 }
             }
-            ResultStar_AdvanceSparkles(&p->e[i]);
-            if (p->e[i].y >= 550.0f) ResultStar_Reset(&p->e[i]);
+            ResultStar_AdvanceSparkles(&this->e[i]);
+            if (this->e[i].y >= 550.0f) ResultStar_Reset(&this->e[i]);
         }
     }
 }
@@ -405,7 +405,7 @@ void clStaffrollTask::Update() {
     if (2575.0f == timer) karts->on2 = 1;
     KartSet_Update(karts);
     if (2842.0f == timer) flakes->stopped = 1;
-    ResultFlakes_Update(flakes);
+    flakes->Update();
     {
         float base = 1.2785f * (timer - 20.0f) + -332.0f;
         for (i = 0;; i++) {

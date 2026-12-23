@@ -16,6 +16,7 @@ struct TextRow {
     float sx;
     float sy;
     unsigned char dirty;
+    TextRow();
     ~TextRow();
 };
 

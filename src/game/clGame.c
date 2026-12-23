@@ -3811,11 +3811,7 @@ int g_rankSlotCount; /* 806D12D8 */
 /* The 128 race context slots are one global object with a constructor and a
  * destructor (0x800A4D34 / 0x800A4CD4, another unit): the unit's static
  * initializer constructs it and registers it for destruction. */
-struct RaceContextArray {
-    RaceContextSlot slots[128];
-    RaceContextArray();
-    ~RaceContextArray();
-};
+#include "game/types/RaceContextArray.h"
 extern "C" {
 RaceContextArray g_raceContexts;
 RankEntry g_raceResultRankEntries[2][5];          /* best five per round length */

@@ -15,41 +15,41 @@ extern const float g_pedalPromptX, g_pedalPromptY;
 
 #pragma exceptions on
 
-void MnPromptPair_CloseHandle(MnPromptPair *self) {
-    if (self->handle) {
-        clMnHandleTask_Close(self->handle);
+void MnPromptPair::CloseHandle() {
+    if (this->handle) {
+        clMnHandleTask_Close(this->handle);
     }
 }
 
 /* Tests the handle but finishes the pedal prompt: the original does so. */
-void MnPromptPair_ShowHandle(MnPromptPair *self) {
-    if (self->handle) {
-        self->pedal->Finish();
+void MnPromptPair::ShowHandle() {
+    if (this->handle) {
+        this->pedal->Finish();
     }
-    self->handle = clMnHandleTask_Create(self->layer, 0);
-    self->handle->SetPos(g_handlePromptX, g_handlePromptY);
+    this->handle = clMnHandleTask_Create(this->layer, 0);
+    this->handle->SetPos(g_handlePromptX, g_handlePromptY);
 }
 
-void MnPromptPair_ClosePedal(MnPromptPair *self) {
-    if (self->pedal) {
-        clMnPedalSprTask_Close(self->pedal);
+void MnPromptPair::ClosePedal() {
+    if (this->pedal) {
+        clMnPedalSprTask_Close(this->pedal);
     }
 }
 
-void MnPromptPair_ShowPedal(MnPromptPair *self) {
-    if (self->pedal) {
-        self->pedal->Finish();
+void MnPromptPair::ShowPedal() {
+    if (this->pedal) {
+        this->pedal->Finish();
     }
-    self->pedal = clMnPedalSprTask_Create(0, self->layer, 0);
-    self->pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
+    this->pedal = clMnPedalSprTask_Create(0, this->layer, 0);
+    this->pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
 }
 
-void MnPromptPair_ShowPedalAlt(MnPromptPair *self) {
-    if (self->pedal) {
-        self->pedal->Finish();
+void MnPromptPair::ShowPedalAlt() {
+    if (this->pedal) {
+        this->pedal->Finish();
     }
-    self->pedal = clMnPedalSprTask_Create(1, self->layer, 0);
-    self->pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
+    this->pedal = clMnPedalSprTask_Create(1, this->layer, 0);
+    this->pedal->SetPos(g_pedalPromptX, g_pedalPromptY);
 }
 
 }
@@ -66,41 +66,40 @@ void MnPromptPair_ShowPedalAlt(MnPromptPair *self) {
 extern "C" {
 
 
-void MnPromptPair_Draw(MnPromptPair *self) {
-    if (self->pedal) {
-        if (self->pedal->CanDraw()) {
-            self->pedal->Draw();
+void MnPromptPair::Draw() {
+    if (this->pedal) {
+        if (this->pedal->CanDraw()) {
+            this->pedal->Draw();
         }
     }
-    if (self->handle) {
-        if (self->handle->CanDraw()) {
-            self->handle->Draw();
-        }
-    }
-}
-
-void MnPromptPair_Update(MnPromptPair *self) {
-    if (self->pedal) {
-        if (self->pedal->CanUpdate()) {
-            self->pedal->Update();
-        }
-        if (self->pedal->finishState >= 2) {
-            self->pedal->Finish();
-            self->pedal = 0;
-        }
-    }
-    if (self->handle) {
-        if (self->handle->CanUpdate()) {
-            self->handle->Update();
-        }
-        if (self->handle->finishState >= 2) {
-            self->handle->Finish();
-            self->handle = 0;
+    if (this->handle) {
+        if (this->handle->CanDraw()) {
+            this->handle->Draw();
         }
     }
 }
 
-/* Linked as MnPromptPair_dtor. */
+void MnPromptPair::Update() {
+    if (this->pedal) {
+        if (this->pedal->CanUpdate()) {
+            this->pedal->Update();
+        }
+        if (this->pedal->finishState >= 2) {
+            this->pedal->Finish();
+            this->pedal = 0;
+        }
+    }
+    if (this->handle) {
+        if (this->handle->CanUpdate()) {
+            this->handle->Update();
+        }
+        if (this->handle->finishState >= 2) {
+            this->handle->Finish();
+            this->handle = 0;
+        }
+    }
+}
+
 extern "C++" MnPromptPair::~MnPromptPair() {
     if (pedal) {
         pedal->Finish();
@@ -110,7 +109,6 @@ extern "C++" MnPromptPair::~MnPromptPair() {
     }
 }
 
-/* Linked as MnPromptPair_ctor. */
 extern "C++" MnPromptPair::MnPromptPair(int layer) {
     this->layer = layer;
     pedal = 0;
