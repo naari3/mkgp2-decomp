@@ -3,7 +3,7 @@
 
 #include "game/types/bitfields.h"
 
-/* A TCP connection of the cabinet link (TCPConn_*, PcbConn.c; the C++
+/* A TCP connection of the cabinet link (TCPConn_*, PcbConn.cpp; the C++
  * destructor there sees it as class PcbConn). 0x60 bytes: PCBComm_Init
  * allocates one per peer and direction. */
 typedef struct TCPConn {

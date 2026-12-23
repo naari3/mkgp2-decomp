@@ -1,6 +1,6 @@
 #ifndef GAME_TYPES_CLCSANIM_H
 #define GAME_TYPES_CLCSANIM_H
-/* One node of a result-screen sprite animation (csAnim.cpp: game/csAnim.c,
+/* One node of a result-screen sprite animation (game/csAnim.cpp,
  * 0x70 bytes): a keyframe track and the sprite it moves; the nodes of a
  * part are chained through next (CSAnim_Append). C++ only. */
 #include "game/types/ResCtrl.h"

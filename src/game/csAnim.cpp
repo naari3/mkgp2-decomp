@@ -4,7 +4,7 @@
  *
  * CSAnim_Reset (Reset) is inlined into its callers here; the weak
  * out-of-line copy CW emits is superseded by the strong definition in
- * csAnim_Reset.c, which sits at the address following this TU.
+ * csAnim_Reset.cpp, which sits at the address following this TU.
  *
  * clCSAnim_dtor is the clCSAnim destructor: deleting `next` inlines the dtor
  * recursively up to the inline depth limit, and only the innermost level

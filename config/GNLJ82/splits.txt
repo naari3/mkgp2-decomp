@@ -523,7 +523,7 @@ game/clMenuInput.cpp:
 	.data       start:0x803FDF28 end:0x803FDF50
 	.sdata      start:0x806CEF58 end:0x806CEF68
 
-game/Backup.c:
+game/Backup.cpp:
 	extab       start:0x800082D8 end:0x80008360
 	extabindex  start:0x800211F4 end:0x800212C0
 	.text       start:0x80073F6C end:0x80076370
@@ -686,7 +686,7 @@ game/PCBCheck.c:
 	.sbss       start:0x806D1188 end:0x806D11D0
 	.sdata2     start:0x806D3148 end:0x806D31A8
 
-game/PcbConn.c:
+game/PcbConn.cpp:
 	extab       start:0x80008E3C end:0x80008E94
 	extabindex  start:0x80021920 end:0x800219A4
 	.text       start:0x80086A0C end:0x80087894
@@ -2101,7 +2101,7 @@ game/csAnim.cpp:
 game/csAnim_Reset.cpp:
 	.text       start:0x8013BA78 end:0x8013BA90
 
-game/OrthoCam.c:
+game/OrthoCam.cpp:
 	extab       start:0x8000D360 end:0x8000D3A8
 	extabindex  start:0x80024D04 end:0x80024D58
 	.text       start:0x8013BA90 end:0x8013BE98
@@ -3173,7 +3173,7 @@ game/clFlowFigure.cpp:
 	.sdata      start:0x806CFED8 end:0x806CFEE8
 	.sdata2     start:0x806DA200 end:0x806DA250
 
-game/LampTester.c:
+game/LampTester.cpp:
 	extab       start:0x8001566C end:0x8001568C
 	extabindex  start:0x80028244 end:0x8002825C
 	.text       start:0x801DAA84 end:0x801DAB20

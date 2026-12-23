@@ -60,7 +60,7 @@ typedef struct BackupData {
     unsigned char pad061[3];
     /* 0x064 */ unsigned char captured; /* the player record below is a capture */
     unsigned char pad065[3];
-    /* 0x068 */ OSCalendarTime savedAt; /* when the player record was captured (Backup.c) */
+    /* 0x068 */ OSCalendarTime savedAt; /* when the player record was captured (Backup.cpp) */
     /* 0x090 */ PlayerData player;
     /* 0x26C */ int printCount; /* cards written since the last cleaning, capped at 200; the boot printer check asks for cleaning at 100 */
     /* 0x270 */ unsigned char receiptTest; /* set when the printer cleaning or reset failed; boot turns the receipt test back on (g_cardReceiptTestFlag) */

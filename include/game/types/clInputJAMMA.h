@@ -4,7 +4,7 @@
 #include "game/types/clInputInterface.h"
 
 /* The player input object read from the cabinet's JVS I/O board
- * (clInputJAMMA.cpp); InputManager (InputMgr.c) owns one. 0x28 bytes. */
+ * (clInputJAMMA.cpp); InputManager (InputMgr.cpp) owns one. 0x28 bytes. */
 class clInputJAMMA : public clInputInterface {
 public:
     clInputJAMMA(int port);

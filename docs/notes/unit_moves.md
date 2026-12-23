@@ -1,0 +1,49 @@
+# Unit moves (lane 2, from 12-23)
+
+Source files that were renamed (a C file that held C++ became `.cpp`) or
+joined into another unit. For merges into mkgp2-pc: a patch under
+`port/patches/src/game/` that names an old path has to move to the new one
+(and, for a join, its hunks go into the new file). One line per move, old path
+then new path, tab-separated, in the order they landed. None of the files below
+had a mkgp2-pc patch when it moved.
+
+The `.c` to `.cpp` moves keep every symbol name: the C parts now sit in
+`extern "C"` blocks. Where a hand-written mangled name went, the symbol is the
+same, only spelled as C++ now.
+
+```
+src/game/ItemModelSet.cpp	src/game/ModelBank.cpp
+src/game/ItemTables.c	src/game/ItemAliasSprite.c
+src/game/ISESlot.c	src/game/ISESlot.cpp
+src/game/KartItemRender.c	src/game/KartItemRender.cpp
+src/game/ObjGroup.c	src/game/clCSOrgKartModel.cpp
+src/game/ZoneList.c	src/game/ZoneList.cpp
+src/game/bbox/BBox.c	src/game/bbox/BBox.cpp
+src/game/ClRomTable_PurgeAll.c	src/game/ClRomTable_PurgeAll.cpp
+src/game/RenderTargetSingleton.c	src/game/RenderTargetSingleton.cpp
+src/game/KartPreview.c	src/game/KartPreview.cpp
+src/game/ItemSelect.c	src/game/ItemSelect.cpp
+src/game/BiribiriLand.c	src/game/BiribiriLand.cpp
+src/game/RivalRun.c	src/game/RivalRun.cpp
+src/game/FaceIcon_Reset.c	src/game/EName3D.cpp
+src/game/CObjLineBuffer.c	src/game/CObjLineBuffer.cpp
+src/game/InputMgr.c	src/game/InputMgr.cpp
+src/game/Metrics.c	src/game/Metrics.cpp
+src/game/clMiyoshiCardCreate.c	src/game/clMiyoshiCardCreate.cpp
+src/game/TransparentDraw.c	src/game/TransparentDraw.cpp
+src/game/PcbListener.c	src/game/PcbListener.cpp
+src/game/CardPrinterChecker_Draw.c	src/game/CardPrinterChecker_Draw.cpp
+src/game/CardSave_Tick_CaptureAndStart.c	src/game/CardSave_Tick_CaptureAndStart.cpp
+src/game/card_save_trigger.c	src/game/card_save_trigger.cpp
+src/game/RaceContext.c	src/game/RaceContext.cpp
+src/game/WarpDashMgr.c	src/game/WarpDashMgr.cpp
+src/game/ChallengeGoalCamera.c	src/game/ChallengeGoalCamera.cpp
+src/game/csAnim.c	src/game/csAnim.cpp
+src/game/csAnim_Reset.c	src/game/csAnim_Reset.cpp
+src/game/ResultFx.c	src/game/ResultFx.cpp
+src/game/FlowPanel.c	src/game/FlowPanel.cpp
+src/game/LampTester.c	src/game/LampTester.cpp
+src/game/OrthoCam.c	src/game/OrthoCam.cpp
+src/game/PcbConn.c	src/game/PcbConn.cpp
+src/game/Backup.c	src/game/Backup.cpp
+```

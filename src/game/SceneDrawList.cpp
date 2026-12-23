@@ -7,7 +7,7 @@ struct DrawArchive { void* a; void* b; DrawRoot** roots; };
 #include "game/types/TDrawSlot.h"
 extern "C" {
 /* The list's zero data: .sbss 0x806D10F0 and the slot table at .bss
- * 0x805987E0. TransparentDraw.c (the entry class and the sort) uses the
+ * 0x805987E0. TransparentDraw.cpp (the entry class and the sort) uses the
  * table, the flag and the chain head from here. */
 unsigned char g_transparentDrawActive;
 int g_sceneDrawListNextId;
