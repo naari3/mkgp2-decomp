@@ -12,6 +12,7 @@
  * matched with; they keep their C names, which the rest of the game calls.
  */
 #include "game/types/size_t.h"
+#include "game/ItemTracker.h"
 #include "game/KartItem.h"
 #include "game/GameIds.h"
 #include "game/types/KartTuningEntry.h"
@@ -128,7 +129,6 @@ static inline float Length(float value) {
 /* Matches with common-subexpression elimination off: the driver pointer is
  * kept in a local while its status pointer is re-read for the store. */
 extern "C" {
-unsigned char ItemObject_GetWorkByte(void *, int);
 int EnemyItemTable_GetCooldown(void *, int);
 int EnemyItemTable_GetReaction(void *, int);
 void KartItemAudio_PlaySEByItemId(void *, int);

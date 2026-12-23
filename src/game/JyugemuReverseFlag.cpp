@@ -2,6 +2,7 @@
  * the functions in reverse source order (target: SetState, Render, Tick,
  * destructor, constructor, SetEnable). */
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/Scene3D.h"
 #include "game/clNormal3D.h"
 #include "sysdolphin/baselib/jobj.h"
 #include "game/MathInline.h"
@@ -13,8 +14,6 @@ unsigned char g_jyugemuReverseFlagEnabled = 1;
 void __assert(const char *, int, const char *);
 float (*KartDriver_GetKartRootMtx(void *))[4];
 #include "game/clGame.h"
-void CObj_GetEyePosition(void *, Vec3 *);
-void CObj_GetInterest(void *, Vec3 *);
 void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 void Vec3_Normalize(Vec3 *, Vec3 *);
 double sin(double);

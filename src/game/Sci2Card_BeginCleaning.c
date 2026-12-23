@@ -4,7 +4,7 @@ extern unsigned char Sci2Card_SendCmdCleaning(void *self);
 extern int g_cardCmdRetriesLeft;
 extern int g_cardPrintErrorCode;
 extern unsigned char g_cardCmdResult;
-extern unsigned char g_cardCmdBusy;
+#include "game/Sci2CardRW.h"
 
 /* 0x80092F04: start a cleaning command and remember whether it was sent. */
 unsigned char Sci2Card_BeginCleaning(void)

@@ -6,8 +6,7 @@ extern int g_cardPrintErrorCode;
 extern int g_cardUnpackStatus;
 extern unsigned char g_cardInReader;
 extern unsigned char g_cardReceiptTestFlag;
-extern unsigned char g_cardCmdBusy;
-extern unsigned char g_cardReceiptRetry;
+#include "game/Sci2CardRW.h"
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 

@@ -13,7 +13,7 @@ extern "C" {
 unsigned char g_cardT02PopupAlt;
 int g_cardT02WaitStep;
 extern PlayerData g_playerData;
-extern int g_currentSceneState;
+#include "game/clGame.h"
 void MsgPopup_Open(int);
 void card_save_trigger(int);
 unsigned char CardSave_Tick();
@@ -36,7 +36,6 @@ void UiSE_SelectChange();
 void clMnSetting_Destroy();
 struct clMnSetting *clMnSetting_GetInstance();
 void UiSE_CountdownTick(int);
-void PlayerData_ResetForFlow();
 void YesNo_SetPromptActive(int);
 unsigned char Sci2Card_GetReceiptTestFlag();
 void YesNo_Open(int, int);

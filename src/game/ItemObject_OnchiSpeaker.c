@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
 #include "game/GameIds.h"
@@ -287,11 +288,7 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
 /* Held/launch/homing state for the Onchi Speaker item. */
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *, int);
-extern void ItemTracker_AcquireLock(ItemObject *);
-extern void ItemTracker_SetTrackPhase(ItemObject *, int);
 extern int ItemAlias_HitRemapLookup(int);
-extern void *ItemTracker_GetTargetKart(ItemObject *);
-extern void ItemTracker_ReleaseLock(ItemObject *);
 extern float Vec3_ToYaw(Vec *);
 extern void SoundMgr_PlaySE_Positional(int, Vec, int);
 static inline void Item_BounceOffWall_ByValue(float a4, float a5, ItemObject *a0, Vec a1, int a2, int a3) { Item_BounceOffWall(a4, a5, a0, &a1, a2, a3); }

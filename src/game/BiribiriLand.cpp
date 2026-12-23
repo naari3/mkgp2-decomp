@@ -1,6 +1,9 @@
 /* clNormal3D is a class (constructed further down); declare it in C++ mode
  * before the item headers name it. */
 #include "game/types/WeatherSystem.h"
+#include "game/LakituStart.h"
+#include "game/ClRomTable_PurgeAll.h"
+#include "game/Scene3D.h"
 #include "game/clNormal3D.h"
 #include "game/types/clCarObject.h"
 #include "game/types/clNormal3D.h"
@@ -27,7 +30,6 @@ void DrawEffect_TickAndCull(void);
 #include "game/ItemObjectManager.h"
 #include "game/types/ItemObject.h"
 #include "game/car.h"
-void Object_RenderJObjIfWithinRange(void *o);
 #include "game/TransitionEffect.h"
 #include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
@@ -174,8 +176,6 @@ typedef struct BiribiriCoinRank {
 typedef float BiribiriMtx[3][4];
 
 extern "C" {
-void CObj_GetInterest(void *scene, Vec *v);
-void CObj_GetEyePosition(void *scene, Vec *v);
 #include "game/ChallengeGoalCamera.h"
 void *GetInputManager(void);
 clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
@@ -207,6 +207,7 @@ void *memset(void *p, int c, unsigned long n);
 
 extern unsigned int g_weatherSystem;
 #include "game/clGame.h"
+#include "game/types/KartModelFiles.h"
 extern float g_raceTimeRemaining;
 extern const float lbl_806D7324;
 extern const float lbl_806D7328;
@@ -477,7 +478,6 @@ extern "C" {
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern void ClRomTable_PurgeAll();
 #include "game/MemoryManager_Alloc.h"
 #include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
@@ -587,8 +587,6 @@ void CourseObjectManager_Init(void);
 struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/clItemBoxManager.h"
 void Vec3_Normalize(Vec *src, Vec *dst);
-void Scene3D_GetCameraPos(void *scene, float *a, float *b);
-void Scene3D_SetupProjection(void *scene, float a, float b);
 #include "game/PreloadEffectResources.h"
 extern const char *g_biribiriObjFiles[];
 }
@@ -689,7 +687,7 @@ clCGamePC::clCGamePC() {
     }
     SetPlayerCarObject(car);
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
+    scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
     goalCamera = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     Scene3D_GetCameraPos(scene, &camA, &camB);

@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
 #include "game/GameIds.h"
 #include "game/types/Vec.h"
@@ -38,10 +39,6 @@ extern void Item_DecayVelocityScalar(void *item, float scalar);
 extern float BuildOrientationFromYaw(float yaw);
 extern float FAbs_FloatAsDouble(float x);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *object);
-extern void ItemTracker_AcquireLock(void *self);
-extern void ItemTracker_SetTrackPhase(void *self, int phase);
-extern void ItemTracker_ReleaseLock(void *self);
-extern void *ItemTracker_GetTargetKart(void *self);
 extern void ItemHitRegistry_AddEntry(void *self, int phase);
 extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mode);
 extern void Item_HomingScanAndSteer(void *self, float *yaw, int mode);

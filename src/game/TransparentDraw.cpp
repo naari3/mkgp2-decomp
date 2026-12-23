@@ -16,6 +16,7 @@
 
 extern "C" {
 #include "game/types/Vec3.h"
+#include "game/Scene3D.h"
 
 #include "game/types/TDrawEntry.h"
 
@@ -61,8 +62,6 @@ extern TDrawSlot g_transparentDrawSlots[32];  /* .bss: slot table */
 extern TDrawObj *HSD_LObjLoadDesc(void *);
 #include "game/MemoryManager_Alloc.h"
 #include "game/clGame.h"
-extern void *CObj_GetViewMatrix_Cached(void *);
-extern void CObj_GetEyePosition(void *, Vec3 *);
 extern void PSMTXCopy(void *, float (*)[4]);
 extern void PSMTXMultVec(float (*)[4], Vec3 *, Vec3 *);
 extern void HSD_LObjDeleteCurrentAll(int);

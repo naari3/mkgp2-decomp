@@ -1,4 +1,6 @@
 #include "game/voice/RaceVoice.h"
+#include "game/SoundMgr_SE.h"
+#include "game/ItemTracker.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/speed_curves.h"
@@ -18,7 +20,6 @@ extern "C" {
 ItemObject *ItemObject_SpawnWithAlias(int, int);
 void * DrawEffect_SpawnDirect(void *);
 #include "game/DrawEffectHitFx.h"
-void SoundMgr_PlaySE_Positional(int, Vec, int);
 #include "game/DrawEffectPool.h"
 
 extern "C" /* Local ABI views, recovered from the complete dispatch disassembly. */
@@ -276,10 +277,6 @@ extern "C" {
 void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *, int);
 void SpriteSlot_SetAnimFrameAndApplyScale(void *, signed char, float);
 void SpriteSlot_SetScale(SpriteSlot *, float);
-void ItemTracker_AcquireLock(ItemObject *);
-void ItemTracker_SetTrackPhase(ItemObject *, int);
-void ItemTracker_ReleaseLock(ItemObject *);
-KartDriver *ItemTracker_GetTargetKart(ItemObject *);
 #ifdef __MWERKS__
 signed char ItemObject_GetGroundTypeAt(Vec, float *, int);
 #else

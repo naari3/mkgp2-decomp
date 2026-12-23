@@ -1,4 +1,5 @@
 #include "game/types/EffectHandle.h"
+#include "game/ClRomTable_PurgeAll.h"
 #include "game/clNormal3D.h"
 #include "game/ItemObjectManager.h"
 #include "game/types/clCarObject.h"
@@ -112,7 +113,6 @@ extern float g_koopaFlameGrowMin;
 extern float g_koopaFlameGrowRange;
 int g_koopaFireballCooldown;
 #include "game/ZoneList.h"
-extern void ClRomTable_PurgeAll(void);
 #include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 extern void SetPlayerCarObject(struct clCarObject *car);

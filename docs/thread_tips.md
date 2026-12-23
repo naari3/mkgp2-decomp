@@ -6083,6 +6083,16 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   const too. ItemEffect_BossGrab needs neither. What counts is the
   constness of the function's own parameter: a helper inline that takes
   `const T *` changes nothing when the caller's pointer is not const.
+- The other `__restrict` in game code were the same device and are const
+  parameters now: `clPlaneHitManager(const FaceSourceGroup *, int)`
+  (symbol `__ct__17clPlaneHitManagerFPC15FaceSourceGroupi`) and
+  `SpriteGroup_CreateOrInit(.., const int *resource, ..)` with
+  `SpriteAnimHandle(const int *source)` (the id is read before the
+  `sprite = 0` store). STLContainer.cpp's `STLNode *__restrict node` in
+  DisposeBranch also matches as `const STLNode *` plus a cast at the
+  free; left as it is, the four hand-unrolled levels there are a stand-in
+  for the library's recursive tree erase anyway. car.cpp's one is lane
+  1's.
 - One unit still needs another compiler (unmarked settings fakematch):
   - PlayerData_AllCupsCleared3rd.c (GC/1.2.5n): the target's unrolled loop
     steps the pointer (`lbz 443(r3); addi r3,r3,1` eight times), GC/2.6
@@ -6113,6 +6123,58 @@ the same unit). Each same-unit hit was tried as a call to the real function.
 - Two shared headers had to tolerate the MSL prefix header coming first:
   include/libc/stdarg.h defers to <cstdarg> when `_MSL_VA_LIST_TYPE` is
   defined, dolphin/types.h defines INT_MAX only if it is not defined yet.
+
+## A float advanced with `++` (12-23)
+
+- TripleBladeRing_SetWorldYaw (DrawEffectSpriteFx.c) had `#pragma
+  opt_common_subs off` and a pragma mark: with `self->masterPhase += 1.0f;`
+  the 1.0 and the 90.0 of the following wrap test come out in each
+  other's registers (f1 / f0, 7 words). `self->masterPhase++;` gives the
+  target's code without the pragma (`x = x + 1.0f` and `1.0f + x` are 8
+  words off, `x > 90.0f` for `90.0f < x` changes nothing). Mark removed.
+  Worth trying wherever a float counter is stepped by one and two float
+  constants swap registers.
+
+## Pragma marks retried with plain source forms (12-23)
+
+- clEzMenu::TickLevelFadeOut needed `opt_strength_reduction off` only because
+  the packed grey sat in a local (`unsigned int c = MenuRGBA(v, v, v, 255)`):
+  the local takes a saved register and the loop offset gets another one.
+  With `MenuRGBA(v, v, v, 255)` written in each `SetColor` call the function
+  matches without a pragma. A range helper (`SetColorRange`) gives the right
+  size with the counter and the offset swapped.
+- clFlowCourse's constructor needed `opt_common_subs off` because the sprite
+  arguments were named `extern const float` objects: a named object read
+  twice is merged before the arguments are ordered, a float literal is not
+  (the backend turns the second load into `fmr` afterwards). With literals,
+  and the input singleton written the usual way (`if (SINGLETON_INSTANCE(g))
+  { T *p = SINGLETON_INSTANCE(g); ... }`), it matches without a pragma. The
+  nine named constants were also what put 640, 1, 0, 255, 265, 388, 0.0165,
+  1/60, -1 at the head of the unit's pool, ahead of the literals of the
+  function generated first; `static const float` does not do that (it folds
+  into a literal). A marked never-called routine after the last function
+  now makes them (generated first under -inline deferred, dropped by the
+  linker), as in csSceneCoinMilage. Units that still use the
+  `extern const float X; ... extern const float X = v;` device for pool
+  order (59 files have such declarations) may hide the same pragma need.
+- Checking only the functions is not enough for either change: both moved
+  `@N` numbers. In clEzMenu the two RTTI base lists and four RTTI names are
+  keyed by `@N` in tools/extab_user_renames.json; tools/fix_at_keys.py
+  skipped the unit ("has no @N in the raw object") and the keys had to be
+  shifted by hand (+8), otherwise the vtables come out in another order
+  (154 bytes differ, far from the unit). New pool literals need keys too.
+- Not matched, forms recorded at the marks: RainScreen::Draw (target compares
+  two zeros held in registers), CourseEnvironment::Load (the reverse flag is
+  made 0/1 twice), ItemWnd::ShowItem (the white constant is copied between
+  registers and the alpha inserted twice: `li r4,-256 ... mr r5,r4`, then
+  `rlwimi` into both; without the pragmas the label colour becomes
+  `li r5,-256` plus `or`, 27 lines differ at the same size, and with both
+  colours written as the same mask-and-insert they merge, 1864 bytes for
+  1880; the note is here because the unit does not pass tools/host_check.py
+  at the moment, '_' file not found, so it was left untouched), clFlowCourse's destructor
+  (8 lines of register choice left with plain loops and
+  `int offset = 4; ... if (!reverse) offset = 0;`), clFlowCourse::Update
+  (over a thousand lines move without its pragma).
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 

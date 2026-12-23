@@ -1,5 +1,6 @@
 /* ---- BananaTriple_StuckOnDriverTick.c ---- */
 #include "game/types/c_region.h"
+#include "game/ItemTracker.h"
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
@@ -241,10 +242,6 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemHitRegistry.h"
 extern void ItemObject_DecrementCategoryBudget(void *self);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern KartDriver *ItemTracker_GetTargetKart(ItemObject *self);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float gravity, int *landed, float *groundY);
 extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *groundY);

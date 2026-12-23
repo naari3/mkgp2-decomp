@@ -16,6 +16,9 @@
  * update reads the karts and item roulettes through CarObject and
  * ItemSelectView layouts. */
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/ItemTables.h"
+#include "game/clGameMain.h"
+#include "game/Scene3D.h"
 #include "game/ItemObjectManager.h"
 #include "game/types/clCarObject.h"
 #include "game/voice/RaceVoice.h"
@@ -46,7 +49,6 @@ extern "C" {
 #include "game/Debug.h"
 void ItemUse_ResetAllKartUseSlots();
 void ProcessSystemTick(const char *name);
-void RaceScene_ClearPlayerSlotPointers();
 void RaceSlot_ResetAll();
 void SetSyncTarget(int);
 extern unsigned char g_finalLapCoinJumpEnabled;
@@ -184,7 +186,6 @@ unsigned char* SyncSlot_GetHostSend();
 #include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
 #include "game/clLineManager.h"
-void* GetCourseDataPtr();
 HSD_LObj *HSD_LObjLoadDesc(void *);
 #include "game/BootDispatcher.h"
 void SoundChannels_ClearAll();
@@ -203,13 +204,9 @@ int GetKartSlotCharId(int);
 void KartItem_SetPlayerName(void*, unsigned short*);
 void KartItem_SetRankIcon(void*, int);
 void SetPlayerCarObject(struct clCarObject *car);
-void* CourseData_GetDefaultPathKey_Safe();
 void LakituStart_SetCountdownHoldFrames(LakituStart*, int);
 KartModelFiles *GetKartModelNameEntry(int, int);
-void Scene3D_GetCameraPos(clCamera*, float*, float*);
-void Scene3D_SetupProjection(clCamera*, float, float);
 float RaceScene_GetPerspFovyForCup();
-void CObj_UpdatePerspParam(clCamera*, float);
 void CommBroadcast_SetKartRankNibble(int, int);
 void Tachometer_Init();
 void HitMessageOverlay_Init();
@@ -220,7 +217,6 @@ void SetCourseScene3D(clCamera*);
 void CourseBgm_Load();
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
-int Item_GetResourceId(int);
 #include "game/SpriteHandle.h"
 void* GetEnemyParam();
 void clEnemyParam_FillItemListIds(void*, int, int, int);
@@ -703,8 +699,6 @@ void Jyugemu_ReverseFlag_Tick(void *flag);
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
 int Race_CompareKartProgress(void *path, int a, int b);
-void CObj_GetEyePosition(void *scene, VsVec *v);
-void CObj_GetInterest(void *scene, VsVec *v);
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(VsVec a, VsVec b);
 #else

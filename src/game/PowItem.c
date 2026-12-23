@@ -7,6 +7,7 @@
  */
 
 #include "game/voice/RaceVoice.h"
+#include "game/ItemTracker.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/DrawEffect.h"
@@ -62,10 +63,6 @@ extern int ItemCollision_Check(void *self);
 extern void ItemHitRegistry_AddEntry(void *self, int phase);
 extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int entryId, int mode);
 extern void ItemHit_Dispatch(void *self, int a, void *pos, int b);
-extern void ItemTracker_AcquireLock(void *self);
-extern char *ItemTracker_GetTargetKart(void *self);
-extern void ItemTracker_ReleaseLock(void *self);
-extern void ItemTracker_SetTrackPhase(void *self, int phase);
 extern void Item_BounceOffWall(float f1, float f2, void *self, Vec *normal, int a, int b);
 extern int Item_CheckWallCollision(void *self, Vec *outNormal, int mode);
 extern void Item_ComputeYawRelativeApproach(float *vel, void *kart, Vec *pos, Vec *prevVel);

@@ -6,7 +6,7 @@ extern unsigned char Sci2Card_SendCmdPrint(void *card, int page, void *payload);
 extern unsigned int OSGetTick(void);
 
 extern int g_cardCmdStep;
-extern int g_printFontPage;
+#include "game/Sci2CardRW.h"
 extern unsigned int g_cardFontTransferStartTick;
 
 /* 0x8009450C: send the receipt font to the printer one page at a time. */

@@ -1,4 +1,6 @@
 #include "game/miyazakishare/DListUtil.h"
+#include "game/Cull_SphereInFrustum.h"
+#include "game/Scene3D.h"
 #include "game/clNormal3D.h"
 #include "game/GameIds.h"
 #include "game/mapeffect/WeatherSystem.h"
@@ -85,8 +87,6 @@ void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXMultVecSR(Mtx m, Vec3f *src, Vec3f *dst);
-void CObj_GetEyePosition(void *cobj, Vec3f *pos);
-unsigned char Cull_SphereVisible(Vec3f *pos, float radius);
 }
 #pragma pop
 

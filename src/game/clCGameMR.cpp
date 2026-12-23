@@ -5,6 +5,8 @@
  */
 
 #include "game/SceneFog.h"
+#include "game/ClRomTable_PurgeAll.h"
+#include "game/Scene3D.h"
 #include "game/ItemObjectManager.h"
 #include "game/clNormal3D.h"
 #include "game/types/clCarObject.h"
@@ -88,8 +90,6 @@ extern void __assert(const char *file, int line, const char *cond);
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
 extern const Vec3 g_suikaBallFenceEdges[4][2];
-extern void CObj_GetInterest(void *cobj, Vec3 *v);
-extern void CObj_GetEyePosition(void *cobj, Vec3 *v);
 #include "game/ChallengeGoalCamera.h"
 #include "game/Debug.h"
 extern void *GetInputManager(void);
@@ -119,6 +119,7 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 eye, Vec3 at) { VfxSlotMgr_Upd
 #endif
 extern double atan2(double y, double x);
 #include "game/clGame.h"
+#include "game/types/KartModelFiles.h"
 extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 extern unsigned int lbl_806D72E0;
@@ -126,7 +127,6 @@ extern unsigned int lbl_806D72E4;
 extern unsigned int lbl_806D72E8;
 Vec3 g_suikaCamEye;
 Vec3 g_suikaCamInterest;
-extern void ClRomTable_PurgeAll();
 #include "game/MemoryManager_Alloc.h"
 #include "game/SceneDrawList.h"
 #include "game/clRom.h"
@@ -139,8 +139,6 @@ void CourseObjectManager_Init(void);
 #include "game/clGameMain.h"
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/clItemBoxManager.h"
-void Scene3D_GetCameraPos(void *scene, float *a, float *b);
-void Scene3D_SetupProjection(void *scene, float a, float b);
 int MiniGame_GetTimerValue(void);
 #include "game/PreloadEffectResources.h"
 float *MiniGame_GetCourseData(void);
@@ -493,7 +491,7 @@ clCGameMR::clCGameMR() {
     }
     SetPlayerCarObject(car);
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
+    scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
     goalCamera = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     Scene3D_GetCameraPos(scene, &camA, &camB);

@@ -50,7 +50,7 @@ class clPlaneHitManager;
 class clPlaneHitManager : public teSingleton<clPlaneHitManager> {
 public:
     FacePtrVec faces;
-    clPlaneHitManager(FaceSourceGroup *, int);
+    clPlaneHitManager(const FaceSourceGroup *, int);
     virtual ~clPlaneHitManager();
 };
 
@@ -355,7 +355,7 @@ inline SpecialFaceNative::SpecialFaceNative(const SpecialFaceSource *src) {
         if (maxZ < source.vertices[i].z) maxZ = source.vertices[i].z;
 }
 
-clPlaneHitManager::clPlaneHitManager(FaceSourceGroup *__restrict src, int extra) {
+clPlaneHitManager::clPlaneHitManager(const FaceSourceGroup *src, int extra) {
     PtrVec_Reserve(&faces, src->count + extra);
     int count;
     const unsigned char *data;

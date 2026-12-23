@@ -5,8 +5,7 @@ extern void Backup_PublishShadowCopy(void *backup);
 extern void Backup_PublishShadowCopy_Inline();
 
 extern int g_cardPrintErrorCode;
-extern unsigned char g_cardCmdBusy;
-extern unsigned char g_cardReceiptRetry;
+#include "game/Sci2CardRW.h"
 extern BackupData g_backupData;
 
 /* Map the card's failure status to an error code (0 = not determined). */
