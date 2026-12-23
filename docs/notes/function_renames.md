@@ -523,6 +523,7 @@ FlashFx_Hide	Hide__7FlashFxFv
 FlashFx_Restart	Restart__7FlashFxFv
 FlashFx_Show	Show__7FlashFxFv
 FlashFx_Update	Update__7FlashFxFv
+DigitPanel_Update	Update__10DigitPanelFv
 ```
 
 ## Kept as they are (12-23)
