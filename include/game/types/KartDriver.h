@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_KARTDRIVER_H
 #define GAME_TYPES_KARTDRIVER_H
 
-struct Accessory;
+struct HomingMarker;
 struct ItemUseStats;
 struct EffectState;
 struct HSD_JObj;
@@ -97,7 +97,7 @@ struct KartDriver {
     /* 0x290 */ int itemResult;  /* 1 = an item it fired hit a kart; the demo resets it to -1; the item effect stages and ItemHandler_Star also count it down */
     /* 0x294 */ float stageLength;  /* item effect stage length (KartItem_TickEffectStage_b) */
     /* 0x298 */ unsigned char stageArmed;
-    /* 0x29C */ struct Accessory *driver_29C;  /* also: accessory, driver */
+    /* 0x29C */ struct HomingMarker *homingMarker;  /* lock-on marker over the homing target */
     /* 0x2A0 */ float stageTimer;  /* item effect stage timer, advanced by dt */
     /* 0x2A4 */ int hitDir;
     /* 0x2A8 */ signed char face;  /* Mametchi head: 0 happy, 1 normal, 2 sad */

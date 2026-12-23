@@ -3,9 +3,9 @@
  * reactions, joints, the per-frame item state machine, the constructor),
  * the destructor and the display block constructor. One unit: the parts
  * share one float literal pool (tools/float_pool_bounds.py).
- * The state machine calls ItemHandler_Star out of line: four compiled-out
- * assertions there (ASSUMED) make it too heavy to auto-inline (three are
- * not enough). */
+ * The state machine calls ItemHandler_Star out of line: five compiled-out
+ * assertions there (ASSUMED) make it too heavy to auto-inline (four were
+ * enough while the HomingMarker calls were free functions). */
 /* The kart driver's C++ member objects (KartDriver_InitFull constructs
  * them) are declared first, so the C parts below find the tags defined. */
 #include "game/HomingMarker.h"
@@ -15,7 +15,6 @@
 /* Observed views only; external constructors own opaque allocation storage. */
 struct KartDriver;
 typedef struct KartDriver Driver; /* EffectBus.h names it Driver */
-struct Accessory { unsigned char opaque[48]; Accessory(KartDriver*); };
 struct EffectState { unsigned char opaque[40]; EffectState(KartDriver*); };
 /* clFAllDisp (game/types/clFAllDisp.h) is abstract there (a pure slot keeps
  * its table in place), so it cannot be new-ed here: HUD28 stands in. */
@@ -172,15 +171,15 @@ static inline void ClearCurrentItem(KartDriver *kart)
         ItemEffectState_Init(kart->effectState, -1);
     }
     kart->showAccessory = 0;
-    HomingMarker_SetTarget(kart->driver_29C, 0);
-    HomingMarker_Stop(kart->driver_29C);
+    kart->homingMarker->SetTarget(0);
+    kart->homingMarker->Stop();
     if (kart->fAllDisp != 0) {
         kart->fAllDisp->active = 0;
     }
     if (kart->mslDisp != 0) {
         kart->mslDisp->active = 0;
     }
-    HomingMarker_Stop(kart->driver_29C);
+    kart->homingMarker->Stop();
 }
 
 extern void PSMTXCopy(const Mtx src, Mtx dst);
@@ -294,7 +293,7 @@ int AnimState_UpdateEquipped(KartDriver *kart)
             ItemObject_WritePositionTo(obj, pos);
             ItemObject_SetDirection(obj, dir);
             ItemObject_SetOwner(obj, kart->contextSlot, kart);
-            if (kart->itemKind == 6 && HomingMarker_IsLockedOn(kart->driver_29C) && kart->effectState != 0 &&
+            if (kart->itemKind == 6 && kart->homingMarker->IsLockedOn() && kart->effectState != 0 &&
                 ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
                 ItemObject_SetHomingTarget(obj, ItemEffectMgr_GetPickedSlot(kart->effectState)->kart);
             }
@@ -364,7 +363,7 @@ unsigned char Input_IsItemButtonPressed(void *input);
 int RenderObj_UseItem(struct KartDriver *kart, unsigned char force, unsigned char throwBack);
 
 /* ASSUMED: compiled-out assertions (the conditions cannot be recovered);
- * with four the state machine no longer auto-inlines this handler. */
+ * with five the state machine no longer auto-inlines this handler. */
 #define KARTITEM_ASSERT(cond) ((void)0)
 
 int ItemHandler_Star(KartDriver *kart, void *input)
@@ -373,6 +372,7 @@ int ItemHandler_Star(KartDriver *kart, void *input)
     KARTITEM_ASSERT(input != 0);
     KARTITEM_ASSERT(kart->starTime >= 0.0f);
     KARTITEM_ASSERT(kart->itemResult >= 0);
+    KARTITEM_ASSERT(kart->starLocked <= 1);
     if (kart->starLocked == 1) {
         return;
     }
@@ -668,7 +668,7 @@ int RenderObj_CleanupItem(KartDriver *kart, void *arg)
     }
     if (kart->animFrame >= 9.0f) {
         if (kart->iseActive == 1) {
-            if (kart->itemKind == 6 && HomingMarker_IsLockedOn(kart->driver_29C) && kart->effectState != 0 &&
+            if (kart->itemKind == 6 && kart->homingMarker->IsLockedOn() && kart->effectState != 0 &&
                 ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
                 ISESlot_TickIfActiveNotBattle6(kart->seSlots[kart->currentISESlot],
                                                ItemEffectMgr_GetPickedSlot(kart->effectState)->kart, kart);
@@ -823,7 +823,7 @@ int KartItem_IsAtStartSlot(KartDriver *kart) {
     if (kart->raceSlot != g_kartStartSlot) {
         return 0;
     }
-    EffectHandle_Draw(kart->driver_29C);
+    EffectHandle_Draw(kart->homingMarker);
     return 1;
 }
 
@@ -832,7 +832,7 @@ int KartItem_IsAtStartSlot(KartDriver *kart) {
 
 /* The kart item side is the KartDriver itself. */
 void KartItem_TriggerStateAction(KartDriver *item) {
-    HomingMarker_Update(item->driver_29C);
+    item->homingMarker->Update();
 }
 
 #include "game/types/KartDriver.h"
@@ -878,15 +878,15 @@ static inline void CancelCurrentItem(KartDriver *kart) {
             ItemEffectState_Init(kart->effectState, -1);
         }
         kart->showAccessory = 0;
-        HomingMarker_SetTarget(kart->driver_29C, 0);
-        HomingMarker_Stop(kart->driver_29C);
+        kart->homingMarker->SetTarget(0);
+        kart->homingMarker->Stop();
         if (kart->fAllDisp != 0) {
             kart->fAllDisp->active = 0;
         }
         if (kart->mslDisp != 0) {
             kart->mslDisp->active = 0;
         }
-        HomingMarker_Stop(kart->driver_29C);
+        kart->homingMarker->Stop();
     }
     SetAnimState(kart, -1, 0, 1, 1.0f, 1.0f, 0.1f, (-1.0f));
     kart->hitDir = 0;
@@ -1348,15 +1348,15 @@ if (kart->effectState != 0) {
 ItemEffectState_Init(kart->effectState, -1);
 }
 kart->showAccessory = 0;
-HomingMarker_SetTarget(kart->driver_29C, 0);
-HomingMarker_Stop(kart->driver_29C);
+kart->homingMarker->SetTarget(0);
+kart->homingMarker->Stop();
 if (kart->fAllDisp != 0) {
 kart->fAllDisp->active = 0;
 }
 if (kart->mslDisp != 0) {
 kart->mslDisp->active = 0;
 }
-HomingMarker_Stop(kart->driver_29C);
+kart->homingMarker->Stop();
 }
 for (slot = 0; slot < 10; slot++) {
 if (!ISESlot_IsActive(kart->seSlots[slot])) {
@@ -1498,15 +1498,15 @@ if (kart->effectState != 0) {
 ItemEffectState_Init(kart->effectState, -1);
 }
 kart->showAccessory = 0;
-HomingMarker_SetTarget(kart->driver_29C, 0);
-HomingMarker_Stop(kart->driver_29C);
+kart->homingMarker->SetTarget(0);
+kart->homingMarker->Stop();
 if (kart->fAllDisp != 0) {
 kart->fAllDisp->active = 0;
 }
 if (kart->mslDisp != 0) {
 kart->mslDisp->active = 0;
 }
-HomingMarker_Stop(kart->driver_29C);
+kart->homingMarker->Stop();
 kart->currentState = 0x2B;
 kart->animFrame = 0.0f;
 kart->dt = 1.0f;
@@ -1536,15 +1536,15 @@ if (kart->effectState != 0) {
 ItemEffectState_Init(kart->effectState, -1);
 }
 kart->showAccessory = 0;
-HomingMarker_SetTarget(kart->driver_29C, 0);
-HomingMarker_Stop(kart->driver_29C);
+kart->homingMarker->SetTarget(0);
+kart->homingMarker->Stop();
 if (kart->fAllDisp != 0) {
 kart->fAllDisp->active = 0;
 }
 if (kart->mslDisp != 0) {
 kart->mslDisp->active = 0;
 }
-HomingMarker_Stop(kart->driver_29C);
+kart->homingMarker->Stop();
 kart->currentState = 0x2A;
 kart->animLoop = 0;
 kart->animFrame = 0.0f;
@@ -2510,16 +2510,16 @@ else if (obj->currentItemId == 0x6E) itemType = 6;
 if (obj->effectState) ItemEffectMgr_TickPickLowestTimer(obj->effectState);
 if (obj->currentItemId >= 0 && itemType == 6 && obj->effectState) {
 if (!ItemEffectMgr_GetPickedSlot(obj->effectState)) {
-HomingMarker_SetTarget(obj->driver_29C, 0);
-HomingMarker_Start(obj->driver_29C);
+obj->homingMarker->SetTarget(0);
+obj->homingMarker->Start();
 } else if (((int *)ItemEffectMgr_GetPickedSlot(obj->effectState))[3] <= 1) {
 int id = ((int *)ItemEffectMgr_GetPickedSlot(obj->effectState))[0];
 if ((unsigned int)id == 0xFFFFFFFFU) {
-HomingMarker_SetTarget(obj->driver_29C, 0);
-HomingMarker_Stop(obj->driver_29C);
+obj->homingMarker->SetTarget(0);
+obj->homingMarker->Stop();
 } else {
-HomingMarker_SetTarget(obj->driver_29C, (void *)id);
-HomingMarker_Start(obj->driver_29C);
+obj->homingMarker->SetTarget((void *)id);
+obj->homingMarker->Start();
 }
 }
 }
@@ -2781,7 +2781,7 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,float
     self->driver=new clNormal3D((const char *)character->file,0);
     self->animation=new clNormal3D((const char *)character->anim,0);
     self->other=new clNormal3D((const char *)character->other,0);
-    self->driver_29C=new Accessory(self);
+    self->homingMarker=new HomingMarker(self);
     self->a22C=a8; self->rank=slot; self->raceSlot=slot; self->lapSegment=0;
     if (!self->model || !self->driver || !self->animation || !self->other) return 0;
     if (mode==2 || mode==3) { self->lodMid=0; self->lodFar=0; }
@@ -2955,7 +2955,7 @@ extern "C" KartDriver *KartDriver_Dtor(KartDriver *self, short flags)
         Object_DtorWithGXSync(self->driver, 1);
         Object_DtorWithGXSync(self->animation, 1);
         Object_DtorWithGXSync(self->other, 1);
-        __dt__12HomingMarkerFv(self->driver_29C, 1);
+        delete self->homingMarker;
         ItemEffectBus_Dtor(self->itemBus, 1);
         Object_DtorWithGXSync(self->shadow, 1);
         KartTireFX_Dtor(self->tireFX, 1);
@@ -3002,7 +3002,7 @@ void KartDriver::Init()
     driver = 0;
     animation = 0;
     other = 0;
-    driver_29C = 0;
+    homingMarker = 0;
     wheel[0] = 0;
     wheel[1] = 0;
     wheel[2] = 0;

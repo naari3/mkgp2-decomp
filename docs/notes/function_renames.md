@@ -157,6 +157,20 @@ if it spells them):
 mkgp2-pc: port/patches/src/game/VSMode_FrameUpdate.c.patch calls
 KartItem_SetCarObjectField1c8Float; it is KartItem_SetYaw now.
 
+## Free functions that became member functions (12-23)
+
+A call `Class_Verb(obj, args)` is `obj->Verb(args)` now; the symbol is the
+mangled name. One line per function: old name, then the new symbol.
+
+```
+HomingMarker_Update	Update__12HomingMarkerFv
+HomingMarker_SetTarget	SetTarget__12HomingMarkerFPv
+HomingMarker_IsLockedOn	IsLockedOn__12HomingMarkerFv
+HomingMarker_Stop	Stop__12HomingMarkerFv
+HomingMarker_Start	Start__12HomingMarkerFv
+HomingMarker_ctor	__ct__12HomingMarkerFP10KartDriver
+```
+
 ## Kept as they are (12-23)
 
 Offset- or number-style names left alone, and why:

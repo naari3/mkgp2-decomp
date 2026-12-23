@@ -468,19 +468,7 @@ inline SharedRef::~SharedRef() {
 
 
 
-struct HomingMarker {
-    SharedRef *ref;
-    KartDriver *driver;
-    void *kart;
-    Vec3f target;
-    Vec3f cur;
-    float phase;
-    unsigned int wobble;
-    float blend;
-
-    HomingMarker(KartDriver *driver);
-    ~HomingMarker();
-};
+#include "game/types/HomingMarker.h"
 
 extern "C" {
 extern const Vec2f kWobbleAmplitude[];
@@ -546,75 +534,77 @@ void EffectHandle_Draw(EffectHandle *self) {
     HomingTargetRef_Draw(self->ref);
 }
 
-void HomingMarker_Update(HomingMarker *self) {
+}
+
+void HomingMarker::Update() {
     void *scene;
     int state;
     float depth;
 
     scene = GetCourseScene3D();
-    if (scene && self->kart) {
-        float *m = KartDriver_GetKartRootMtx(self->kart);
+    if (scene && this->kart) {
+        float *m = KartDriver_GetKartRootMtx(this->kart);
 
-        self->target.x = m[3];
-        self->target.y = m[7];
-        self->target.z = m[11];
-        self->target.x = 5.0f * m[1] + self->target.x;
-        self->target.y = 5.0f * m[5] + self->target.y;
-        self->target.z = 5.0f * m[9] + self->target.z;
-        CObj_ProjectPoint(scene, &self->target.x, &self->target.y, &self->target.z, &depth,
-                          self->target.x, self->target.y, self->target.z);
+        this->target.x = m[3];
+        this->target.y = m[7];
+        this->target.z = m[11];
+        this->target.x = 5.0f * m[1] + this->target.x;
+        this->target.y = 5.0f * m[5] + this->target.y;
+        this->target.z = 5.0f * m[9] + this->target.z;
+        CObj_ProjectPoint(scene, &this->target.x, &this->target.y, &this->target.z, &depth,
+                          this->target.x, this->target.y, this->target.z);
     }
-    state = self->ref->id;
+    state = this->ref->id;
     switch (state) {
     case 0:
-        self->cur.x = 320.0f;
-        self->cur.y = 220.0f;
-        self->cur.z = 0.0f;
+        this->cur.x = 320.0f;
+        this->cur.y = 220.0f;
+        this->cur.z = 0.0f;
         break;
     case 1:
-        if (self->kart) {
-            self->blend += 0.033333335f;
-            if (self->blend > 1.0f) {
-                self->blend = 1.0f;
-                self->ref->SetActive(1);
+        if (this->kart) {
+            this->blend += 0.033333335f;
+            if (this->blend > 1.0f) {
+                this->blend = 1.0f;
+                this->ref->SetActive(1);
             }
-            self->cur.x += self->blend * (self->target.x - self->cur.x);
-            self->cur.y += self->blend * (self->target.y - self->cur.y);
-            self->cur.z += self->blend * (self->target.z - self->cur.z);
+            this->cur.x += this->blend * (this->target.x - this->cur.x);
+            this->cur.y += this->blend * (this->target.y - this->cur.y);
+            this->cur.z += this->blend * (this->target.z - this->cur.z);
         } else {
-            if (self->blend < 1.0f) {
-                self->blend += 0.016666668f;
-                if (self->blend > 1.0f) {
-                    self->blend = 1.0f;
+            if (this->blend < 1.0f) {
+                this->blend += 0.016666668f;
+                if (this->blend > 1.0f) {
+                    this->blend = 1.0f;
                 }
-                self->cur.x += (320.0f - self->cur.x) * self->blend;
-                self->cur.y += (220.0f - self->cur.y) * self->blend;
-                self->cur.z += -self->cur.z * self->blend;
+                this->cur.x += (320.0f - this->cur.x) * this->blend;
+                this->cur.y += (220.0f - this->cur.y) * this->blend;
+                this->cur.z += -this->cur.z * this->blend;
             } else {
-                self->cur.x = 320.0f;
-                self->cur.y = 220.0f;
-                self->cur.z = 0.0f;
+                this->cur.x = 320.0f;
+                this->cur.y = 220.0f;
+                this->cur.z = 0.0f;
             }
-            if ((self->phase += 1.0f) >= 60.0f) {
-                self->phase = 0.0f;
-                if (++self->wobble >= 3) {
-                    self->wobble = 0;
+            if ((this->phase += 1.0f) >= 60.0f) {
+                this->phase = 0.0f;
+                if (++this->wobble >= 3) {
+                    this->wobble = 0;
                 }
             }
-            self->cur.x = kWobbleAmplitude[self->wobble].x * LUT_Sin12Bit(6.0f * self->phase) + self->cur.x;
-            self->cur.y = kWobbleAmplitude[self->wobble].y * LUT_Sin12Bit(6.0f * self->phase) + self->cur.y;
+            this->cur.x = kWobbleAmplitude[this->wobble].x * LUT_Sin12Bit(6.0f * this->phase) + this->cur.x;
+            this->cur.y = kWobbleAmplitude[this->wobble].y * LUT_Sin12Bit(6.0f * this->phase) + this->cur.y;
         }
         break;
     case 2:
     case 3:
-        self->cur.x = self->target.x;
-        self->cur.y = self->target.y;
-        self->cur.z = self->target.z;
+        this->cur.x = this->target.x;
+        this->cur.y = this->target.y;
+        this->cur.z = this->target.z;
         break;
     }
-    self->ref->SetPos(self->cur.x, self->cur.y, self->cur.z);
-    HomingTargetRef_Update(self->ref);
-    if (self->driver->localPlayer) {
+    this->ref->SetPos(this->cur.x, this->cur.y, this->cur.z);
+    HomingTargetRef_Update(this->ref);
+    if (this->driver->localPlayer) {
         if (state == 3) {
             if (!SoundMgr_IsActive(0x6B)) {
                 SoundMgr_PlaySE(0x6B);
@@ -625,39 +615,38 @@ void HomingMarker_Update(HomingMarker *self) {
     }
 }
 
-void HomingMarker_SetTarget(HomingMarker *self, void *kart) {
-    if (self->kart != kart) {
-        self->kart = kart;
-        self->phase = 0.0f;
-        self->blend = 0.0f;
-        self->ref->SetActive(0);
+void HomingMarker::SetTarget(void *kart) {
+    if (this->kart != kart) {
+        this->kart = kart;
+        this->phase = 0.0f;
+        this->blend = 0.0f;
+        this->ref->SetActive(0);
     }
 }
 
-int HomingMarker_IsLockedOn(HomingMarker *self) {
-    return self->ref->id == 3;
+unsigned char HomingMarker::IsLockedOn() {
+    return this->ref->id == 3;
 }
 
-void HomingMarker_Stop(HomingMarker *self) {
-    if (self->ref->id != -1) {
-        self->ref->id = -1;
+void HomingMarker::Stop() {
+    if (this->ref->id != -1) {
+        this->ref->id = -1;
     }
-    if (self->driver->localPlayer) {
+    if (this->driver->localPlayer) {
         SoundMgr_Stop(0x6B);
     }
 }
 
-int HomingMarker_Start(HomingMarker *self) {
-    if (self->ref->id == -1) {
-        self->phase = 0.0f;
-        self->blend = 0.0f;
-        self->ref->SetActive(0);
-        self->ref->Arm();
+int HomingMarker::Start() {
+    if (this->ref->id == -1) {
+        this->phase = 0.0f;
+        this->blend = 0.0f;
+        this->ref->SetActive(0);
+        this->ref->Arm();
     }
     return 1;
 }
 
-}
 
 HomingMarker::~HomingMarker() {
     delete ref;
