@@ -8046,6 +8046,12 @@ To retry one: `rmlocal`-style removal of the declaration, a clean build
   names follow the attribute). Used on CardCreate_Page. DrawNamCamImage.c
   was left as is: the mkgp2-pc patch rewrites those GX lines and two hunks
   stop applying. Compare the patch's dry run before taking a file.
+  A unit without GXEnum.h needs `#include <dolphin/gx/GXEnum.h>` and, if
+  it is not an MslObject, `-i include/libc` in configure.py (dolphin/types.h
+  pulls libc/stdio.h, which wants <stdarg.h>). The include renumbers @N:
+  take the at_label_remap snapshot before adding it (DbgMenu 165 keys,
+  KartItemRender 38). Done: KartItemRender, DbgMenu, SpriteHandle,
+  TransitionEffect, clCGameMR.
 
 ## Static inline copies of an extern function are not needed (sysdolphin, 12-23)
 
