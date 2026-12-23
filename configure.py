@@ -1125,7 +1125,7 @@ config.libs = [
             # Data-only unit: the kart parameter sets GetKartParamBlock hands out.
             Object(Matching, "game/KartParamSets.c", extra_cflags=["-sdata 0", "-sdata2 0"]),
             Object(Matching, "game/kartmove/DebugOverlay_KartPhysics.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-str reuse,readonly"]),
-            Object(Matching, "game/bbox/BBox.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-inline noauto", "-use_lmw_stmw on"]),
+            Object(Matching, "game/bbox/BBox.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-inline noauto", "-use_lmw_stmw on"]),
             Object(Matching, "game/miyazakiconsole/miyazakiconsole.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-Cpp_exceptions on", "-inline deferred"]),
             Object(Matching, "game/miyazakiconsole/DbgMenu.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-Cpp_exceptions on", "-inline deferred"]),
             # g4-end

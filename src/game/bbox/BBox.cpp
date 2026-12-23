@@ -1,7 +1,6 @@
 /* Built with -inline noauto (configure.py): nothing here is auto-inlined in
  * the target, the small helpers are called. */
 
-#pragma cplusplus on
 /* 0x80189808: add the octant `oct` child box of an octree node, unless it
  * already exists. */
 
@@ -52,14 +51,12 @@ void BBox_EnsureChild(BBox *box, int oct) {
     }
 }
 }
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
 
-int g_bboxNodeCount;
+extern "C" {
+/* Written in the reverse of their .sbss order: C++ places them backwards. */
 int g_bboxEntryCount;
+int g_bboxNodeCount;
 extern void MemoryManager_TimedFree(void *p);
-BBox *__dt__4BBoxFv(BBox *n, short flag);
 
 void BBox_FreeEntries(BBox *o) {
     ShadowEntry *l = o->head;
@@ -152,11 +149,11 @@ static inline void ClearEntries(BBox *box) {
 static inline void DeleteInner(BBox *box) {
     if (box) {
         if (box->next) {
-            __dt__4BBoxFv(box->next, 1);
+            delete box->next;
             box->next = 0;
         }
         if (box->child) {
-            __dt__4BBoxFv(box->child, 1);
+            delete box->child;
             box->child = 0;
         }
         BBox_FreeEntries(box);
@@ -230,11 +227,11 @@ static inline void Base_Dtor(BBox *n) {
 static inline void Inner_Delete(BBox *c) {
     if (c != 0) {
         if (c->next != 0) {
-            __dt__4BBoxFv(c->next, 1);
+            delete c->next;
             c->next = 0;
         }
         if (c->child != 0) {
-            __dt__4BBoxFv(c->child, 1);
+            delete c->child;
             c->child = 0;
         }
         BBox_FreeEntries(c);
@@ -243,65 +240,65 @@ static inline void Inner_Delete(BBox *c) {
     }
 }
 
-BBox *__dt__4BBoxFv(BBox *n, short flag) {
-    ShadowEntry *l;
-    ShadowEntry *next;
-    if (n != 0) {
-        if (n->next != 0) {
-            Inner_Delete(n->next);
-            n->next = 0;
-        }
-        if (n->child != 0) {
-            Inner_Delete(n->child);
-            n->child = 0;
-        }
-        l = n->head;
-        while (l != 0) {
-            next = l->next;
-            if (l != 0) {
-                g_bboxEntryCount--;
-                MemoryManager_TimedFree(l);
-            }
-            l = next;
-        }
-        n->head = 0;
-        Base_Dtor(n);
-        if (flag > 0) MemoryManager_TimedFree(n);
-    }
-    return n;
 }
+
+/* The destructor frees the octants below, then the node's own entries. */
+BBox::~BBox() {
+    ShadowEntry *l;
+    ShadowEntry *n2;
+    if (next != 0) {
+        Inner_Delete(next);
+        next = 0;
+    }
+    if (child != 0) {
+        Inner_Delete(child);
+        child = 0;
+    }
+    l = head;
+    while (l != 0) {
+        n2 = l->next;
+        if (l != 0) {
+            g_bboxEntryCount--;
+            MemoryManager_TimedFree(l);
+        }
+        l = n2;
+    }
+    head = 0;
+    Base_Dtor(this);
+}
+
+extern "C" {
 
 extern void BBox_SetBounds(BBox *box, Vec3 *min, Vec3 *max);
-
-BBox *__ct__4BBoxFP4Vec3P4Vec3P4BBoxi(BBox *box, Vec3 *min, Vec3 *max, int a, int b) {
-    g_bboxNodeCount++;
-    box->min.x = 0.0f;
-    box->min.y = 0.0f;
-    box->min.z = 0.0f;
-    box->max.x = 0.0f;
-    box->max.y = 0.0f;
-    box->max.z = 0.0f;
-    box->oct = b;
-    box->parent = a;
-    box->next = 0;
-    box->child = 0;
-    box->head = 0;
-    BBox_SetBounds(box, min, max);
-    return box;
 }
 
-BBox *__ct__4BBoxFv(BBox *box) {
+BBox::BBox(Vec3 *min_, Vec3 *max_, BBox *parent_, int oct_) {
     g_bboxNodeCount++;
-    box->min.x = 0.0f;
-    box->min.y = 0.0f;
-    box->min.z = 0.0f;
-    box->max.x = 0.0f;
-    box->max.y = 0.0f;
-    box->max.z = 0.0f;
-    box->oct = 0;
-    box->parent = 0;
-    box->next = 0;
-    box->child = 0;
-    box->head = 0;
-    return box;
+    min.x = 0.0f;
+    min.y = 0.0f;
+    min.z = 0.0f;
+    max.x = 0.0f;
+    max.y = 0.0f;
+    max.z = 0.0f;
+    oct = oct_;
+    parent = parent_;
+    next = 0;
+    child = 0;
+    head = 0;
+    BBox_SetBounds(this, min_, max_);
+}
+
+BBox::BBox() {
+    g_bboxNodeCount++;
+    min.x = 0.0f;
+    min.y = 0.0f;
+    min.z = 0.0f;
+    max.x = 0.0f;
+    max.y = 0.0f;
+    max.z = 0.0f;
+    oct = 0;
+    parent = 0;
+    next = 0;
+    child = 0;
+    head = 0;
 }

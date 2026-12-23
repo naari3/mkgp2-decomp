@@ -11354,7 +11354,8 @@
     "@714": "@etb_8000D2F0",
     "@715": "@eti_80024CA4"
   },
-  "src/game/bbox/BBox.c": {
+  "src/game/bbox/BBox.cpp": {
+    "__dl__FPv": "MemoryManager_TimedFree",
     "__nw__FUl": "Alloc",
     "@27": "@etb_80011DBC",
     "@28": "@eti_80026DEC",
