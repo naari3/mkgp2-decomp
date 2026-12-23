@@ -652,7 +652,7 @@ void ParticleBurst_Update(DrawEffect *self);
 
 void RisingTextSprite_Update(ItemObject *self);
 
-void SpawnRisingTextAndBurst(void *effect);
+void SpawnRisingTextAndBurst(DrawEffect *effect);
 
 void DebrisArray_DrawForward(DebrisArray *self);
 
@@ -696,9 +696,9 @@ void DebrisArray_DrawForward(DebrisArray *self) {
 }
 
 /* ---- SpawnRisingTextAndBurst.c ---- */
-void SpawnRisingTextAndBurst(void *effect)
+void SpawnRisingTextAndBurst(DrawEffect *effect)
 {
-    Vec3_Copy((void *)((char *)ItemObject_AllocFromPool((void *)RisingTextSprite_Update) + 0xA0), (void *)((char *)effect + 0x8C));
+    Vec3_Copy(&((ItemObject *)ItemObject_AllocFromPool((void *)RisingTextSprite_Update))->position, &effect->pos);
     DrawEffect_SpawnDirect(ParticleBurst_Update);
     DrawEffect_Free(effect);
 }
