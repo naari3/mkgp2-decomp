@@ -2829,7 +2829,7 @@ game/clsound/ClSound.c:
 	.sbss       start:0x806D16B0 end:0x806D16D0
 	.sdata2     start:0x806D94F0 end:0x806D9538
 
-game/clstream/ClStream.c:
+game/clstream/ClStream.cpp:
 	extab       start:0x80012314 end:0x80012354
 	extabindex  start:0x80027218 end:0x80027278
 	.text       start:0x80194184 end:0x801954F4

@@ -69,6 +69,7 @@ src/game/ShadowTree.c	src/game/ShadowTree.cpp
 src/game/nokonoko/NokoNoko.c	src/game/nokonoko/NokoNoko.cpp
 src/game/BananaField.c	src/game/BananaField.cpp
 src/game/mapeffect/WeatherSystem.c	src/game/mapeffect/WeatherSystem.cpp
+src/game/clstream/ClStream.c	src/game/clstream/ClStream.cpp
 src/game/auto_ONKARTHIT_block.c	src/game/car.cpp
 include/game/auto_ONKARTHIT_block.h	include/game/car.h
 ```

@@ -11665,7 +11665,10 @@
     "@98": "@etb_800092E8",
     "@99": "@eti_80021DE8"
   },
-  "src/game/clstream/ClStream.c": {
+  "src/game/clstream/ClStream.cpp": {
+    "@149": "lbl_8037D178",
+    "@150": "lbl_8037D190",
+    "@151": "lbl_8037D1A8",
     "@188": "lbl_8037D1CC",
     "@475": "lbl_8037D1FC",
     "@157": "@etb_80012314",
