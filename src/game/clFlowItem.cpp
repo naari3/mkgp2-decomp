@@ -153,7 +153,7 @@ inline ItemGridState::~ItemGridState() {
     }
     for (i = 0; i < 7; i++) {
         if (this->groups[i]) {
-            SpriteAnimHandle_Destroy(this->groups[i], 1);
+            delete this->groups[i];
             this->groups[i] = 0;
         }
     }
@@ -881,7 +881,7 @@ ItemSelectState::~ItemSelectState() {
     g_roundItemChoices[2]=PlayerData_ResolveUnlockedIdByIndex(&g_playerData,slots[2].item);
     if(iconArray) {delete iconArray;iconArray=0;}
     if(auxBuffer) {delete auxBuffer;auxBuffer=0;}
-    for(int i=0;i<9;i++) if(groups[i]) {SpriteAnimHandle_Destroy(groups[i],1);groups[i]=0;}
+    for(int i=0;i<9;i++) if(groups[i]) {delete groups[i];groups[i]=0;}
     for(int i=0;i<66;i++) {
         SpriteHandle_Destroy(itemSprites[i]);
         int character=characterId();
@@ -928,7 +928,7 @@ extern "C" void ItemSelect_Update(ItemSelectState *self) {
         }
         if (self->resultCode >= 15) {
             if (self->groups[0]) {
-                SpriteAnimHandle_Destroy(self->groups[0], 1);
+                delete self->groups[0];
                 self->groups[0] = 0;
             }
             SpriteHandle_SetActiveFlag(self->sprites[0], 1);

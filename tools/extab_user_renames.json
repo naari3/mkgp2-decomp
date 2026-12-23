@@ -1639,6 +1639,7 @@
     "max_size__Q23std30vector<b,Q23std12allocator<b>>CFv": "Bitset_MaxSize"
   },
   "src/game/clFlowItem.cpp": {
+    "__dt__16SpriteAnimHandleFv": "SpriteAnimHandle_Destroy",
     "@878": "@etb_8001C704",
     "@879": "@eti_8002AC14",
     "@1030": "@etb_8001C720",
