@@ -21,34 +21,34 @@ SpriteAnimEntry g_itemAnimRanges[11] = {
     { 0, 0.0f, 20.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041A57C[2] = {
+SpriteAnimEntry g_itemAnimRanges_it_w_02_rabbit_jump[2] = {
     { 0, 1.0f, 60.0f },
     { 0, 71.0f, 110.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041A594[3] = {
+SpriteAnimEntry g_itemAnimRanges_it_w_09_pump[3] = {
     { 1, 0.0f, 0.0f },
     { 1, 0.0f, 15.0f },
     { 0, 91.0f, 150.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041A5B8[2] = {
+SpriteAnimEntry g_itemAnimRanges_it_o_02_biyo_punch[2] = {
     { 1, 0.0f, 0.0f },
     { 0, 0.0f, 39.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041A5D0[2] = {
+SpriteAnimEntry g_itemAnimRanges_it_s_04_fairy[2] = {
     { 0, 1.0f, 60.0f },
     { 1, 121.0f, 260.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041A5E8[3] = {
+SpriteAnimEntry g_itemAnimRanges_it_e_04_uso_alarm[3] = {
     { 0, 1.0f, 60.0f },
     { 1, 80.0f, 120.0f },
     { 0, 140.0f, 200.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041A60C[6] = {
+SpriteAnimEntry g_itemAnimRanges_it_c_00_teresa[6] = {
     { 1, 81.0f, 140.0f },
     { 0, 141.0f, 170.0f },
     { 1, 171.0f, 200.0f },
@@ -57,12 +57,12 @@ SpriteAnimEntry g_itemDescriptorTable_data_8041A60C[6] = {
     { 0, 1.0f, 40.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041A654[2] = {
+SpriteAnimEntry g_itemAnimRanges_it_c_05_klaxon[2] = {
     { 1, 0.0f, 0.0f },
     { 1, 0.0f, 14.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041A66C[6] = {
+SpriteAnimEntry g_itemAnimRanges_it_c_04_harisenbon_A[6] = {
     { 0, 0.0f, 69.0f },
     { 1, 71.0f, 80.0f },
     { 1, 81.0f, 140.0f },
@@ -71,7 +71,7 @@ SpriteAnimEntry g_itemDescriptorTable_data_8041A66C[6] = {
     { 1, 297.0f, 297.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041A6B4[6] = {
+SpriteAnimEntry g_itemAnimRanges_it_d_00_time_bomb_s[6] = {
     { 0, 1.0f, 60.0f },
     { 1, 61.0f, 120.0f },
     { 0, 121.0f, 260.0f },
@@ -80,7 +80,7 @@ SpriteAnimEntry g_itemDescriptorTable_data_8041A6B4[6] = {
     { 0, 330.0f, 359.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041A6FC[6] = {
+SpriteAnimEntry g_itemAnimRanges_it_d_01_time_bomb_l[6] = {
     { 0, 1.0f, 60.0f },
     { 1, 61.0f, 120.0f },
     { 0, 121.0f, 290.0f },
@@ -89,7 +89,7 @@ SpriteAnimEntry g_itemDescriptorTable_data_8041A6FC[6] = {
     { 0, 360.0f, 419.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041A744[10] = {
+SpriteAnimEntry g_itemAnimRanges_time_bomb[10] = {
     { 1, 0.0f, 4.0f },
     { 1, 5.0f, 9.0f },
     { 1, 10.0f, 14.0f },
@@ -102,7 +102,7 @@ SpriteAnimEntry g_itemDescriptorTable_data_8041A744[10] = {
     { 1, 45.0f, 49.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041A7BC[6] = {
+SpriteAnimEntry g_itemAnimRanges_it_d_02_handle_virus[6] = {
     { 0, 1.0f, 60.0f },
     { 1, 61.0f, 140.0f },
     { 0, 1.0f, 60.0f },
@@ -111,7 +111,7 @@ SpriteAnimEntry g_itemDescriptorTable_data_8041A7BC[6] = {
     { 0, 211.0f, 239.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041A804[6] = {
+SpriteAnimEntry g_itemAnimRanges_it_d_03_memai_virus[6] = {
     { 0, 1.0f, 90.0f },
     { 1, 91.0f, 170.0f },
     { 0, 1.0f, 90.0f },
@@ -120,7 +120,7 @@ SpriteAnimEntry g_itemDescriptorTable_data_8041A804[6] = {
     { 0, 241.0f, 299.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041A84C[7] = {
+SpriteAnimEntry g_itemAnimRanges_banana[7] = {
     { 1, 0.0f, 30.0f },
     { 0, 31.0f, 69.0f },
     { 1, 70.0f, 90.0f },
@@ -130,32 +130,32 @@ SpriteAnimEntry g_itemDescriptorTable_data_8041A84C[7] = {
     { 1, 123.0f, 123.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041A8A0[3] = {
+SpriteAnimEntry g_itemAnimRanges_it_n_05_dosn[3] = {
     { 0, 0.0f, 4.0f },
     { 1, 4.0f, 12.0f },
     { 1, 12.0f, 17.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041A8C4[3] = {
+SpriteAnimEntry g_itemAnimRanges_it_j_02_onchi_speaker[3] = {
     { 0, 1.0f, 60.0f },
     { 0, 91.0f, 150.0f },
     { 0, 191.0f, 308.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041A8E8[4] = {
+SpriteAnimEntry g_itemAnimRanges_it_c_06_gabyou[4] = {
     { 1, 0.0f, 0.0f },
     { 0, 1.0f, 80.0f },
     { 0, 81.0f, 160.0f },
     { 0, 161.0f, 240.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041A918[3] = {
+SpriteAnimEntry g_itemAnimRanges_it_o_05_bom_hei[3] = {
     { 0, 1.0f, 120.0f },
     { 1, 241.0f, 270.0f },
     { 0, 330.0f, 389.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041A93C[7] = {
+SpriteAnimEntry g_itemAnimRanges_it_l_05_wanwan[7] = {
     { 0, 0.0f, 40.0f },
     { 1, 81.0f, 90.0f },
     { 0, 131.0f, 168.0f },
@@ -165,14 +165,14 @@ SpriteAnimEntry g_itemDescriptorTable_data_8041A93C[7] = {
     { 0, 331.0f, 370.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041A990[4] = {
+SpriteAnimEntry g_itemAnimRanges_it_e_01_magic_hand[4] = {
     { 0, 1.0f, 60.0f },
     { 1, 60.0f, 80.0f },
     { 0, 81.0f, 140.0f },
     { 1, 160.0f, 189.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041A9C0[7] = {
+SpriteAnimEntry g_itemAnimRanges_it_j_00_rakugaki_pen[7] = {
     { 0, 1.0f, 60.0f },
     { 1, 135.0f, 200.0f },
     { 0, 231.0f, 260.0f },
@@ -182,14 +182,14 @@ SpriteAnimEntry g_itemDescriptorTable_data_8041A9C0[7] = {
     { 1, 481.0f, 520.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041AA14[4] = {
+SpriteAnimEntry g_itemAnimRanges_it_m_03_peach_pakun[4] = {
     { 0, 1.0f, 60.0f },
     { 0, 321.0f, 440.0f },
     { 1, 561.0f, 650.0f },
     { 1, 131.0f, 190.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041AA44[5] = {
+SpriteAnimEntry g_itemAnimRanges_it_e_05_jump_seal[5] = {
     { 0, 1.0f, 60.0f },
     { 1, 121.0f, 140.0f },
     { 0, 201.0f, 260.0f },
@@ -197,7 +197,7 @@ SpriteAnimEntry g_itemDescriptorTable_data_8041AA44[5] = {
     { 1, 680.0f, 718.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041AA80[5] = {
+SpriteAnimEntry g_itemAnimRanges_it_c_12_cans[5] = {
     { 0, 370.0f, 429.0f },
     { 1, 1.0f, 60.0f },
     { 0, 1.0f, 60.0f },
@@ -205,27 +205,27 @@ SpriteAnimEntry g_itemDescriptorTable_data_8041AA80[5] = {
     { 1, 1.0f, 60.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041AABC[4] = {
+SpriteAnimEntry g_itemAnimRanges_it_c_03_old_handle[4] = {
     { 0, 1.0f, 400.0f },
     { 1, 401.0f, 460.0f },
     { 0, 461.0f, 498.0f },
     { 1, 0.0f, 0.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041AAEC[4] = {
+SpriteAnimEntry g_itemAnimRanges_it_c_02_dekachibi_tire[4] = {
     { 0, 1.0f, 140.0f },
     { 1, 141.0f, 200.0f },
     { 0, 201.0f, 240.0f },
     { 1, 0.0f, 0.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041AB1C[3] = {
+SpriteAnimEntry g_itemAnimRanges_it_c_01_kaku_tire[3] = {
     { 0, 1.0f, 240.0f },
     { 1, 241.0f, 300.0f },
     { 0, 301.0f, 340.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041AB40[5] = {
+SpriteAnimEntry g_itemAnimRanges_it_j_01_waraibukuro[5] = {
     { 0, 431.0f, 509.0f },
     { 0, 680.0f, 770.0f },
     { 0, 1.0f, 40.0f },
@@ -233,31 +233,31 @@ SpriteAnimEntry g_itemDescriptorTable_data_8041AB40[5] = {
     { 0, 830.0f, 919.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041AB7C[2] = {
+SpriteAnimEntry g_itemAnimRanges_it_c_11_kansyakudama[2] = {
     { 1, 0.0f, 0.0f },
     { 0, 1.0f, 79.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041AB94[4] = {
+SpriteAnimEntry g_itemAnimRanges_thunder_snow_rain_missile[4] = {
     { 0, 1.0f, 60.0f },
     { 1, 121.0f, 150.0f },
     { 0, 211.0f, 270.0f },
     { 1, 331.0f, 360.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041ABC4[3] = {
+SpriteAnimEntry g_itemAnimRanges_it_s_01_pooka[3] = {
     { 0, 1.0f, 60.0f },
     { 1, 140.0f, 170.0f },
     { 0, 201.0f, 229.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041ABE8[3] = {
+SpriteAnimEntry g_itemAnimRanges_it_m_01_princess_bird[3] = {
     { 1, 0.0f, 30.0f },
     { 0, 60.0f, 90.0f },
     { 0, 0.0f, 30.0f }
 };
 
-SpriteAnimEntry g_itemDescriptorTable_data_8041AC0C[2] = {
+SpriteAnimEntry g_itemAnimRanges_item_set_pa[2] = {
     { 0, 1.0f, 80.0f },
     { 0, 80.0f, 158.0f }
 };
@@ -274,7 +274,7 @@ ItemModelRow g_itemDescriptorTable[203] = {
     { "it_c_08_thunder_stick.dat", g_itemAnimRanges, 13.0f, 1, { 0, 0, 0 }, "dengeki_stick_hit_joint" },
     { "it_p_02_harisen.dat", g_itemAnimRanges, 4.0f, 1, { 0, 0, 0 }, "item_center_joint" },
     { "it_m_02_furaipan.dat", g_itemAnimRanges, 13.0f, 1, { 0, 0, 0 }, "item_center_joint" },
-    { "it_o_02_biyo_punch.dat", g_itemDescriptorTable_data_8041A5B8, 13.0f, 1, { 0, 0, 0 }, "item_punch_null_joint" },
+    { "it_o_02_biyo_punch.dat", g_itemAnimRanges_it_o_02_biyo_punch, 13.0f, 1, { 0, 0, 0 }, "item_punch_null_joint" },
     { "it_m_00_cake.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_o_04_garlic_ball.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_s_00_power_esa.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
@@ -302,32 +302,32 @@ ItemModelRow g_itemDescriptorTable[203] = {
     { "it_l_00_star.dat", g_itemAnimRanges, 2.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_l_04_special_coin_l.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_l_04_special_coin_m.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
-    { "it_s_04_fairy.dat", g_itemDescriptorTable_data_8041A5D0, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
+    { "it_s_04_fairy.dat", g_itemAnimRanges_it_s_04_fairy, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_t_00_monster_shield.dat", g_itemAnimRanges, 2.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
-    { "it_e_04_uso_alarm.dat", g_itemDescriptorTable_data_8041A5E8, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
+    { "it_e_04_uso_alarm.dat", g_itemAnimRanges_it_e_04_uso_alarm, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_r_05_conga.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
-    { "it_c_00_teresa.dat", g_itemDescriptorTable_data_8041A60C, 5.5f, 1, { 0, 0, 0 }, "teresa_4_center_joint" },
-    { "it_c_05_klaxon.dat", g_itemDescriptorTable_data_8041A654, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
-    { "it_c_04_harisenbon_A.dat", g_itemDescriptorTable_data_8041A66C, 5.0f, 1, { 0, 0, 0 }, "item_null_joint_joint" },
+    { "it_c_00_teresa.dat", g_itemAnimRanges_it_c_00_teresa, 5.5f, 1, { 0, 0, 0 }, "teresa_4_center_joint" },
+    { "it_c_05_klaxon.dat", g_itemAnimRanges_it_c_05_klaxon, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
+    { "it_c_04_harisenbon_A.dat", g_itemAnimRanges_it_c_04_harisenbon_A, 5.0f, 1, { 0, 0, 0 }, "item_null_joint_joint" },
     { "it_c_04_harisenbon_B.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_c_04_harisenbon_C.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
-    { "it_d_00_time_bomb_s.dat", g_itemDescriptorTable_data_8041A6B4, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
-    { "it_d_00_time_bomb_s_time.dat", g_itemDescriptorTable_data_8041A744, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
-    { "it_d_01_time_bomb_l.dat", g_itemDescriptorTable_data_8041A6FC, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
-    { "it_d_01_time_bomb_l_B.dat", g_itemDescriptorTable_data_8041A744, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
-    { "it_d_02_handle_virus.dat", g_itemDescriptorTable_data_8041A7BC, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
+    { "it_d_00_time_bomb_s.dat", g_itemAnimRanges_it_d_00_time_bomb_s, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
+    { "it_d_00_time_bomb_s_time.dat", g_itemAnimRanges_time_bomb, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
+    { "it_d_01_time_bomb_l.dat", g_itemAnimRanges_it_d_01_time_bomb_l, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
+    { "it_d_01_time_bomb_l_B.dat", g_itemAnimRanges_time_bomb, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
+    { "it_d_02_handle_virus.dat", g_itemAnimRanges_it_d_02_handle_virus, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_d_02_handle_virus_handole.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
-    { "it_d_03_memai_virus.dat", g_itemDescriptorTable_data_8041A804, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
-    { "it_a_01_banana.dat", g_itemDescriptorTable_data_8041A84C, 3.0f, 1, { 0, 0, 0 }, "it_a_01_banana_banana_atari_joint" },
-    { "it_a_06_banana_gold.dat", g_itemDescriptorTable_data_8041A84C, 3.0f, 1, { 0, 0, 0 }, "it_a_01_banana_banana_atari_joint" },
-    { "it_r_03_jumbo_banana.dat", g_itemDescriptorTable_data_8041A84C, 3.0f, 1, { 0, 0, 0 }, "it_r_03_jbanana_jbanana_center_joint" },
-    { "it_a_04_doku_banana_hou.dat", g_itemDescriptorTable_data_8041A84C, 3.0f, 1, { 0, 0, 0 }, "it_a_01_banana_banana_atari_joint" },
+    { "it_d_03_memai_virus.dat", g_itemAnimRanges_it_d_03_memai_virus, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
+    { "it_a_01_banana.dat", g_itemAnimRanges_banana, 3.0f, 1, { 0, 0, 0 }, "it_a_01_banana_banana_atari_joint" },
+    { "it_a_06_banana_gold.dat", g_itemAnimRanges_banana, 3.0f, 1, { 0, 0, 0 }, "it_a_01_banana_banana_atari_joint" },
+    { "it_r_03_jumbo_banana.dat", g_itemAnimRanges_banana, 3.0f, 1, { 0, 0, 0 }, "it_r_03_jbanana_jbanana_center_joint" },
+    { "it_a_04_doku_banana_hou.dat", g_itemAnimRanges_banana, 3.0f, 1, { 0, 0, 0 }, "it_a_01_banana_banana_atari_joint" },
     { "it_r_01_taru.dat", g_itemAnimRanges, 2.0f, 1, { 0, 0, 0 }, "taru_EX2_taru_center_joint" },
     { "it_p_01_goro_egg.dat", g_itemAnimRanges, 3.0f, 1, { 0, 0, 0 }, "item_center_joint" },
     { "it_b_03_tarai.dat", g_itemAnimRanges, 1.5f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_b_05_gold_tarai.dat", g_itemAnimRanges, 1.5f, 0, { 0, 0, 0 }, lbl_806D5850 },
-    { "it_n_05_dosn.dat", g_itemDescriptorTable_data_8041A8A0, 4.0f, 1, { 0, 0, 0 }, "item_dosn_center_joint" },
-    { "it_j_02_onchi_speaker.dat", g_itemDescriptorTable_data_8041A8C4, 3.0f, 1, { 0, 0, 0 }, "item_center_joint" },
+    { "it_n_05_dosn.dat", g_itemAnimRanges_it_n_05_dosn, 4.0f, 1, { 0, 0, 0 }, "item_dosn_center_joint" },
+    { "it_j_02_onchi_speaker.dat", g_itemAnimRanges_it_j_02_onchi_speaker, 3.0f, 1, { 0, 0, 0 }, "item_center_joint" },
     { "it_a_00_green_shell.dat", g_itemAnimRanges, 4.0f, 1, { 0, 0, 0 }, "koura_green_center_joint" },
     { "it_a_03_black_shell.dat", g_itemAnimRanges, 4.0f, 1, { 0, 0, 0 }, "koura_black_center_joint" },
     { "it_a_05_gold_shell.dat", g_itemAnimRanges, 4.0f, 1, { 0, 0, 0 }, "koura_gold_center_joint" },
@@ -336,32 +336,32 @@ ItemModelRow g_itemDescriptorTable[203] = {
     { "it_m_05_heart.dat", g_itemAnimRanges, 4.0f, 1, { 0, 0, 0 }, "heart_k_center_joint" },
     { "it_l_03_l_block.dat", g_itemAnimRanges, 3.0f, 1, { 0, 0, 0 }, "item2_l_center_joint" },
     { "it_l_03_m_block.dat", g_itemAnimRanges, 3.0f, 1, { 0, 0, 0 }, "item_m_center_joint" },
-    { "it_c_06_gabyou.dat", g_itemDescriptorTable_data_8041A8E8, 2.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
+    { "it_c_06_gabyou.dat", g_itemAnimRanges_it_c_06_gabyou, 2.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_q_01_poison_kinoko.dat", g_itemAnimRanges, 2.5f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_q_05_magic_kinoko.dat", g_itemAnimRanges, 2.5f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_c_07_neba_oil.dat", g_itemAnimRanges, 7.2f, 0, { 0, 0, 0 }, lbl_806D5850 },
-    { "it_o_05_bom_hei.dat", g_itemDescriptorTable_data_8041A918, 2.7f, 1, { 0, 0, 0 }, "item_bom_center_joint" },
-    { "it_l_05_wanwan.dat", g_itemDescriptorTable_data_8041A93C, 17.0f, 1, { 0, 0, 0 }, "item_center_joint" },
+    { "it_o_05_bom_hei.dat", g_itemAnimRanges_it_o_05_bom_hei, 2.7f, 1, { 0, 0, 0 }, "item_bom_center_joint" },
+    { "it_l_05_wanwan.dat", g_itemAnimRanges_it_l_05_wanwan, 17.0f, 1, { 0, 0, 0 }, "item_center_joint" },
     { "tornado_item.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "tornado.dat", g_itemAnimRanges, 25.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_b_02_pie.dat", g_itemAnimRanges, 3.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_b_01_high_beam.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
-    { "it_e_01_magic_hand.dat", g_itemDescriptorTable_data_8041A990, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
-    { "it_j_00_rakugaki_pen.dat", g_itemDescriptorTable_data_8041A9C0, 5.0f, 1, { 0, 0, 0 }, "item_center_joint" },
-    { "it_m_03_peach_pakun.dat", g_itemDescriptorTable_data_8041AA14, 1.5f, 1, { 0, 0, 0 }, "item_center_hati_joint" },
-    { "it_m_03_peach_pakun.dat", g_itemDescriptorTable_data_8041AA14, 5.0f, 1, { 0, 0, 0 }, "item_atama_ko_joint" },
+    { "it_e_01_magic_hand.dat", g_itemAnimRanges_it_e_01_magic_hand, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
+    { "it_j_00_rakugaki_pen.dat", g_itemAnimRanges_it_j_00_rakugaki_pen, 5.0f, 1, { 0, 0, 0 }, "item_center_joint" },
+    { "it_m_03_peach_pakun.dat", g_itemAnimRanges_it_m_03_peach_pakun, 1.5f, 1, { 0, 0, 0 }, "item_center_hati_joint" },
+    { "it_m_03_peach_pakun.dat", g_itemAnimRanges_it_m_03_peach_pakun, 5.0f, 1, { 0, 0, 0 }, "item_atama_ko_joint" },
     { "it_q_03_kinoko_powder.dat", g_itemAnimRanges, 3.0f, 1, { 0, 0, 0 }, "kona_motion_syuusei_gost_center_joint" },
-    { "it_e_05_jump_seal.dat", g_itemDescriptorTable_data_8041AA44, 2.0f, 1, { 0, 0, 0 }, "item_tekkyuu_center2_joint" },
-    { "it_c_12_cans.dat", g_itemDescriptorTable_data_8041AA80, 2.5f, 0, { 0, 0, 0 }, lbl_806D5850 },
-    { "it_c_03_old_handle.dat", g_itemDescriptorTable_data_8041AABC, 2.0f, 1, { 0, 0, 0 }, "handle_motion_4_motion_joint" },
-    { "it_c_02_dekachibi_tire.dat", g_itemDescriptorTable_data_8041AAEC, 2.0f, 1, { 0, 0, 0 }, "taiya_5_center_joint" },
-    { "it_c_01_kaku_tire.dat", g_itemDescriptorTable_data_8041AB1C, 2.0f, 1, { 0, 0, 0 }, "kaku_taiya_motion_motion_joint" },
-    { "it_j_01_waraibukuro.dat", g_itemDescriptorTable_data_8041AB40, 5.0f, 1, { 0, 0, 0 }, "item_center_joint" },
+    { "it_e_05_jump_seal.dat", g_itemAnimRanges_it_e_05_jump_seal, 2.0f, 1, { 0, 0, 0 }, "item_tekkyuu_center2_joint" },
+    { "it_c_12_cans.dat", g_itemAnimRanges_it_c_12_cans, 2.5f, 0, { 0, 0, 0 }, lbl_806D5850 },
+    { "it_c_03_old_handle.dat", g_itemAnimRanges_it_c_03_old_handle, 2.0f, 1, { 0, 0, 0 }, "handle_motion_4_motion_joint" },
+    { "it_c_02_dekachibi_tire.dat", g_itemAnimRanges_it_c_02_dekachibi_tire, 2.0f, 1, { 0, 0, 0 }, "taiya_5_center_joint" },
+    { "it_c_01_kaku_tire.dat", g_itemAnimRanges_it_c_01_kaku_tire, 2.0f, 1, { 0, 0, 0 }, "kaku_taiya_motion_motion_joint" },
+    { "it_j_01_waraibukuro.dat", g_itemAnimRanges_it_j_01_waraibukuro, 5.0f, 1, { 0, 0, 0 }, "item_center_joint" },
     { "fireball_mario.dat", g_itemAnimRanges, 4.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "fireball_luigi.dat", g_itemAnimRanges, 4.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_s_03_rarry_x.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "smoke_poly.dat", g_itemAnimRanges, 4.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
-    { "it_c_11_kansyakudama.dat", g_itemDescriptorTable_data_8041AB7C, 1.2f, 0, { 0, 0, 0 }, lbl_806D5850 },
+    { "it_c_11_kansyakudama.dat", g_itemAnimRanges_it_c_11_kansyakudama, 1.2f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_c_11_kansyaku_aka.dat", g_itemAnimRanges, 1.2f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_c_11_kansyaku_ki.dat", g_itemAnimRanges, 1.2f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_c_11_kansyaku_ao.dat", g_itemAnimRanges, 1.2f, 0, { 0, 0, 0 }, lbl_806D5850 },
@@ -371,14 +371,14 @@ ItemModelRow g_itemDescriptorTable[203] = {
     { "it_t_01_petit_monster.dat", g_itemAnimRanges, 1.8f, 1, { 0, 0, 0 }, "item_center_joint" },
     { "it_s_05_boss_gyaraga.dat", g_itemAnimRanges, 2.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_n_03_killer.dat", g_itemAnimRanges, 3.5f, 1, { 0, 0, 0 }, "item_center_joint" },
-    { "it_c_09_thunder_missile.dat", g_itemDescriptorTable_data_8041AB94, 2.0f, 1, { 0, 0, 0 }, "item_raiun_center1_joint" },
-    { "it_c_10_snow_missile.dat", g_itemDescriptorTable_data_8041AB94, 2.0f, 1, { 0, 0, 0 }, "item_yukigumo_center1_joint" },
-    { "it_e_03_rain_missile.dat", g_itemDescriptorTable_data_8041AB94, 2.0f, 1, { 0, 0, 0 }, "item_amagumo_center1_joint" },
+    { "it_c_09_thunder_missile.dat", g_itemAnimRanges_thunder_snow_rain_missile, 2.0f, 1, { 0, 0, 0 }, "item_raiun_center1_joint" },
+    { "it_c_10_snow_missile.dat", g_itemAnimRanges_thunder_snow_rain_missile, 2.0f, 1, { 0, 0, 0 }, "item_yukigumo_center1_joint" },
+    { "it_e_03_rain_missile.dat", g_itemAnimRanges_thunder_snow_rain_missile, 2.0f, 1, { 0, 0, 0 }, "item_amagumo_center1_joint" },
     { "it_e_00_item_seal.dat", g_itemAnimRanges, 8.0f, 1, { 0, 0, 0 }, "item_fuuin1_center_joint" },
     { "it_o_01_hanakuso_bom.dat", g_itemAnimRanges, 1.5f, 0, { 0, 0, 0 }, lbl_806D5850 },
-    { "it_s_01_pooka.dat", g_itemDescriptorTable_data_8041ABC4, 3.0f, 1, { 0, 0, 0 }, "item_center_joint" },
+    { "it_s_01_pooka.dat", g_itemAnimRanges_it_s_01_pooka, 3.0f, 1, { 0, 0, 0 }, "item_center_joint" },
     { "it_p_03_mystery_egg.dat", g_itemAnimRanges, 3.0f, 1, { 0, 0, 0 }, "item_center_joint" },
-    { "it_m_01_princess_bird.dat", g_itemDescriptorTable_data_8041ABE8, 3.0f, 1, { 0, 0, 0 }, "item_center_joint" },
+    { "it_m_01_princess_bird.dat", g_itemAnimRanges_it_m_01_princess_bird, 3.0f, 1, { 0, 0, 0 }, "item_center_joint" },
     { "it_t_03_surprise_ball.dat", g_itemAnimRanges, 2.5f, 1, { 0, 0, 0 }, "item_center_joint" },
     { "yoshi_bero.dat", g_itemAnimRanges, 13.0f, 1, { 0, 0, 0 }, "yoshi_bero_item_bero_top_joint" },
     { "it_f_08_triple_kinoko.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
@@ -405,7 +405,7 @@ ItemModelRow g_itemDescriptorTable[203] = {
     { "it_w_00_mask_02.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_w_00_mask_03.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_w_01_ojama.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
-    { "it_w_02_rabbit_jump.dat", g_itemDescriptorTable_data_8041A57C, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
+    { "it_w_02_rabbit_jump.dat", g_itemAnimRanges_it_w_02_rabbit_jump, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_w_03_nezumi.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_w_04_bikkuri.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_w_04_effect.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
@@ -414,12 +414,12 @@ ItemModelRow g_itemDescriptorTable[203] = {
     { "it_w_07_magnet.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_k_03_triple_banana.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_k_03_triple_banana_model.dat", g_itemAnimRanges, 3.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
-    { "it_w_09_pump.dat", g_itemDescriptorTable_data_8041A594, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
+    { "it_w_09_pump.dat", g_itemAnimRanges_it_w_09_pump, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_w_09_pump_dodai.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "it_w_09_pump_ball.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "AT_demo_cut10.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "no_model", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
-    { "item_set_pa.dat", g_itemDescriptorTable_data_8041AC0C, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
+    { "item_set_pa.dat", g_itemAnimRanges_item_set_pa, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "obj_kino00.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "obj_kino01.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },
     { "obj_kino02.dat", g_itemAnimRanges, 1.0f, 0, { 0, 0, 0 }, lbl_806D5850 },

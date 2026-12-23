@@ -13,7 +13,8 @@ extern const float lbl_806D4E80;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 #define TACH_IDX g_tachUnit
-#define TACH_ZERO (*(const float *)&lbl_806D4E68)
+extern const float lbl_806D4E68;
+#define TACH_ZERO lbl_806D4E68
 
 C_REGION_END
 #pragma cplusplus on

@@ -223,7 +223,7 @@ int CardReward_GetItem(void);
 
 extern int g_currentSceneState;
 extern void *g_rankLog;
-extern Deletable *g_screenEffect;
+#include "game/types/clScreenEffect.h"
 extern Deletable *g_itemBoxManager;
 Vec g_raceCamEye;
 Vec g_raceCamInterest;

@@ -5311,6 +5311,34 @@ UNIT 'INLCHK'` shows which expansion the limit of 512 then refuses.
   count stops as soon as it passes the limit, so the figure only says "more
   than 512". Do not spend time shaving a few nodes off such a function.
 
+## Automatic inlining: which units depend on it (12-23)
+
+`python3 -I tools/inline_auto_sweep.py` compiles every game unit with the
+opposite `-inline auto` / `noauto` setting and compares. Result on 12-23:
+
+- 466 of 589 units built with automatic inlining are identical without it.
+- 123 need it. In 27 of them the target expands a function into a caller and
+  also keeps its out-of-line copy (BootDispatcher: Frame_Begin and four more;
+  WeatherSystem: six SoundMgr functions; DListUtil; clRom's constructor).
+  That is what automatic inlining leaves behind, and these units are spread
+  over the whole address range, so the game was built with it. Do not make
+  noauto the default.
+- 24 units need `-inline noauto`: the target calls a small function that
+  automatic inlining would expand (StrPcbDevice: Clamp_Int, Saturate_Int;
+  cLNormal3DWrap: six ModelHandle functions; csSceneCoinMilage: ItemWnd_*).
+  The callee lies after its caller about as often as before it, so
+  "defined later, no deferred inlining" does not explain them as a group.
+  Each is an open question; the 30-statement rule and CInline_CanInline's
+  exclusions (see above) are the first things to check per function.
+- Ten units carried a noauto setting they did not need; it was removed
+  (ReverseChallenge, clCSSceneCardBrowse, resultscene_nm1, clCSScenePlayDemo,
+  clFlow, clFlowEntry, clFlowCard, clMnCardT01, clFlowEntryBT,
+  clCSSceneAccoladeTA).
+- The dont_inline pragmas in clPCGrass (Float_Abs), clInputJAMMA
+  (ClearBuffers) and clFlowCourseBanner.h (CourseBanner_Update, 26
+  statements) can each be traded for a unit-wide noauto with the same object.
+  That only moves the setting, so they were left as they are.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -6019,3 +6047,56 @@ copies with guessed names. Method that kept every step byte-identical:
   switch the file's `Vec3` to `Vec` (ItemObject and DrawEffect use Vec).
 - Signedness is visible: ItemObject::hitSource is plain `char` because the
   item code compares it without `extsb`.
+
+## Declarations and unnamed data, lane 1 (12-23)
+
+- Owner headers: `tools/owner_header.py` (functions) and `tools/data_header.py`
+  (`extern` data) write a unit's header from its users' own declarations and
+  move the users onto it one unit at a time (`use HEADER FILE`; `--loose` lets
+  pointer parameters differ, `--any` drops every local copy and lets the build
+  decide). The include goes where the first local copy was, so a declaration
+  that sat after some code still comes before its users. Skip classes whose
+  functions are emitted right behind their first user: those were inline in
+  a header (ChoicePanel; see "Why a header function is generated behind its
+  user" above).
+- g_drawManager is `clDrawManager *` (include/game/types/clDrawManager.h).
+  The header's inline Insert holds a string literal, so units that include it
+  renumber their `@N`: run `tools/at_label_remap.py snapshot` before and
+  `apply --write` after (clCGameDK, clCGameKP).
+- g_raceCamera holds the clShadow every game mode creates and passes to
+  SetActiveCamera, but declaring it `struct clShadow *` in clGame.h changes
+  the register choice in clCGameMR (r23 -> r26 around AddBallToCamera): it
+  stays `void *` there, with the clShadow views in TaModeInitPrivate.h,
+  RaceScene_RenderPass.cpp and clGameBattle.cpp.
+- g_screenEffect is `clScreenEffect *` (include/game/types/clScreenEffect.h,
+  the class and its Transition*Init members cut from TransitionEffect.cpp).
+  Its "warp.dat" literal renumbers `@N` in every includer (remapped). Not
+  moved: TaMode_FrameUpdate (namespace view), the lane 3 Scene_* private
+  headers, and ReverseChallenge while another thread held its claim.
+- g_itemBoxManager stays a view (`void *`, VObj, Deletable...):
+  clItemBoxManager has two `std::list` members, and the users are built
+  without the MSL include path (`<list>` cannot be opened), so the class
+  cannot go into a header they include.
+- Unnamed data that code uses by name (restoration.py, 3,464 on 12-23): most
+  are `.sdata2` floats (about 1,000 outside autodata; literals once their pool
+  is written out) and `.rodata` strings kept named for pool order. Of the
+  rest, tables named after the files they point at: g_itemAnimRanges_<model>
+  (ItemModelTables.c) and g_zoneObjects_<first model> (CourseEnvironment).
+  The small `.bss`/`.sdata` ones left are mostly only ever reset, which says
+  nothing about what they hold.
+
+## car.cpp (auto_ONKARTHIT_block.c) and the shared kart headers
+
+- The C part reads KartMovement, KartDriver, ItemEffectBus and CarObject
+  through their headers, included at the top under `#pragma cplusplus on`
+  (`reset` after). In C mode KartDriver.h's `struct clHitReaction` clashes
+  with the class the C++ part defines, and KartMovement.h repeats
+  KartAudioChannel. Include `game/types/Vec3.h` before the block, in C mode:
+  if Vec3 is first seen as a C++ struct the output changes (the rodata
+  `Vec3` copy in KartItem_PerFrameStep loads differently).
+- KartMovement.cpp: write fixed matrix entries as `orientation[3][0]`, not
+  `((float *)orientation)[12]`. The cast form compiles to the same bytes but
+  reorders the anonymous symbols, so the postprocess names the wrong
+  .sdata2 entries.
+- The old views named 0x58 `mtx`/`transform` and 0x98 `mtx98`/`mtx`; 0x58
+  is `orientation`, 0x98 is `previous` (one view called 0x98 `mtx`).

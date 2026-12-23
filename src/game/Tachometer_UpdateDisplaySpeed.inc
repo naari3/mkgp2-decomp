@@ -7,10 +7,6 @@ extern unsigned int g_tachometer_coinCount;
 extern unsigned int g_tachometer_displaySpeed;
 extern unsigned char g_tachometer_isInitialized;
 extern float g_tachometer_maxDisplaySpeed;
-extern unsigned int lbl_806D4E60;
-extern unsigned int lbl_806D4E64;
-extern unsigned int lbl_806D4E68;
-extern unsigned int lbl_806D4E70;
 
 /* --- function index (1 fns, .text 0x800AB220..0x800AB324) ---
  * [  0] 0x800AB220 size:0x104   global Tachometer_UpdateDisplaySpeed

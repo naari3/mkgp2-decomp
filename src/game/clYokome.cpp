@@ -68,11 +68,6 @@ static const JobEntry g_yokomeJobs[14] = {
     { 13, "Old sprite sample." }
 };
 
-extern "C" {
-extern const char lbl_806DABC8[2];
-extern const char lbl_806DABCC[8];
-}
-
 #define OS_BUS_CLOCK (*(unsigned int *)0x800000F8)
 #define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
 #define OSTicksToMicroseconds(ticks) (((ticks) * 8) / (OS_TIMER_CLOCK / 125000))
@@ -118,7 +113,6 @@ static inline clSceneInterface *CreateJob(int type) {
         return 0;
     }
 }
-
 
 extern "C" clJobRunner *clYokome_Create(void) {
     return new clYokome;
@@ -167,9 +161,9 @@ void clYokome::Draw() {
     drawStart = OSGetTick();
     if (task == 0) {
         OverlayText(1, 3, 5, "Select ID Number %d", sel);
-        OverlayText(1, 3, sel + 7, lbl_806DABC8);
+        OverlayText(1, 3, sel + 7, ">");
         for (i = 0, e = g_yokomeJobs; i < 14; i++, e++) {
-            sprintf(buf, lbl_806DABCC, i, e->name);
+            sprintf(buf, "%2d. %s", i, e->name);
             OverlayText(1, 5, i + 7, buf);
         }
     } else if (!task->done) {

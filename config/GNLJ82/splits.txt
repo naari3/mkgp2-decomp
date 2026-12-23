@@ -3599,9 +3599,6 @@ game/clObjCollChecker.cpp:
 	.rodata     start:0x803C2808 end:0x803C2820
 	.sdata2     start:0x806DABA8 end:0x806DABC8
 
-game/autodata/sdata2_806DABC8.c:
-	.sdata2     start:0x806DABC8 end:0x806DABF8
-
 game/CardReward.cpp:
 	extab       start:0x8001938C end:0x800193B4
 	extabindex  start:0x80029A8C end:0x80029AC8
@@ -3617,6 +3614,7 @@ game/clYokome.cpp:
 	.rodata     start:0x803C2840 end:0x803C2DE8
 	.data       start:0x804EC7E8 end:0x804EC808
 	.sdata      start:0x806D02E8 end:0x806D02F8
+	.sdata2     start:0x806DABC8 end:0x806DABD8
 
 game/clFloatCntScheduler.cpp:
 	extab       start:0x800193FC end:0x80019460
@@ -3625,6 +3623,7 @@ game/clFloatCntScheduler.cpp:
 	.rodata     start:0x803C2DE8 end:0x803C2E4C
 	.data       start:0x804EC808 end:0x804EC828
 	.sdata      start:0x806D02F8 end:0x806D0308
+	.sdata2     start:0x806DABD8 end:0x806DABF8
 
 game/ItemDisplay.cpp:
 	extab       start:0x80019460 end:0x800194B8
