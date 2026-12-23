@@ -249,8 +249,7 @@ static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int k
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 #include "game/ItemAlias.h"
 extern int ItemCollision_Check(ItemObject *self);
-extern void ItemHitRegistry_AddEntry(ItemObject *self);
-extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int id, int flag);
+#include "game/ItemHitRegistry.h"
 extern void ItemObject_DecrementCategoryBudget(void *self);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern KartDriver *ItemTracker_GetTargetKart(ItemObject *self);

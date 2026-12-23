@@ -131,8 +131,7 @@ extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float 
 extern float Mtx44_GetYawOfPosZ_Padded(void *mtx);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void ItemHitRegistry_AddEntry(ItemObject *self);
-extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int id, int flag);
+#include "game/ItemHitRegistry.h"
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern void Vec3_Copy(void *dst, void *src);

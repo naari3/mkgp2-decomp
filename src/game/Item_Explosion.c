@@ -9,8 +9,7 @@
 
 extern unsigned char * DrawEffect_SpawnDirect(void *);
 extern void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(void);
-extern void ItemHitRegistry_AddEntry(ItemObject *self);
-extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int id, int flag);
+#include "game/ItemHitRegistry.h"
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
