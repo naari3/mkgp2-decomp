@@ -34,7 +34,7 @@ int g_coinAlternatingSe[2] = { 7, 8 };
 
 extern void KartMovement_SetReverse(void *, int);
 #include "game/KartAudioChannel.h"
-extern int WrapInRange(int, int, int);
+#include "game/WrapInRange.h"
 extern void DebugOverlay_KartPhysics(void *physics);
 
 #pragma exceptions on
