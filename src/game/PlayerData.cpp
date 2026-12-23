@@ -970,38 +970,38 @@ extern char __RTTI__10clFlowKart[];
 extern char clFlowProcess_RTTI_806CFED8[];
 extern char __RTTI__12clFlowFigure[];
 extern char __RTTI__12clAdjustment[];
-extern char lbl_806DA0C0[];
-extern char lbl_806DA0C8[];
-extern char lbl_806DA0D0[];
-extern char lbl_806DA0D8[];
-extern char lbl_806DA0E0[];
-extern char lbl_806DA0E8[];
-extern char lbl_806DA0F0[];
-extern char lbl_806DA0F8[];
-extern char lbl_806DA100[];
-extern char lbl_806DA108[];
+extern char g_cardTagVersion[];
+extern char g_cardTagCountry[];
+extern char g_cardTagRemain[];
+extern char g_cardTagUpdate[];
+extern char g_cardTagName[];
+extern char g_cardTagTitle[];
+extern char g_cardTagVolume[];
+extern char g_cardTagWins[];
+extern char g_cardTagLose[];
+extern char g_cardTagMissGp[];
 #include "game/types/BitpackEntry.h"
 BitpackEntry g_cardVersionBitFields[3] = {
     { "APP-CODE", 8, 3, 0 },
     { "CHECKSUM", 8, 1, 0 },
-    { lbl_806DA0C0, 3, 1, 0 },
+    { g_cardTagVersion, 3, 1, 0 },
 };
 BitpackEntry g_cardFieldLayout[73] = {
     { "APP-CODE", 8, 3, 0 },
     { "CHECKSUM", 8, 1, 0 },
-    { lbl_806DA0C0, 3, 1, 0 },
-    { lbl_806DA0C8, 1, 1, 0 },
+    { g_cardTagVersion, 3, 1, 0 },
+    { g_cardTagCountry, 1, 1, 0 },
     { "CAMERA-TAG", 1, 1, 0 },
-    { lbl_806DA0D0, 6, 1, 0 },
-    { lbl_806DA0D8, 1, 1, 0 },
-    { lbl_806DA0E0, 8, 5, 0 },
+    { g_cardTagRemain, 6, 1, 0 },
+    { g_cardTagUpdate, 1, 1, 0 },
+    { g_cardTagName, 8, 5, 0 },
     { "LAST_CHARA_TAG", 4, 1, 0 },
     { "LAST_KART_TAG", 1, 1, 0 },
-    { lbl_806DA0E8, 10, 1, 0 },
+    { g_cardTagTitle, 10, 1, 0 },
     { "TITLE-PARAM", 3, 1, 0 },
-    { lbl_806DA0F0, 3, 1, 0 },
-    { lbl_806DA0F8, 10, 1, 0 },
-    { lbl_806DA100, 10, 1, 0 },
+    { g_cardTagVolume, 3, 1, 0 },
+    { g_cardTagWins, 10, 1, 0 },
+    { g_cardTagLose, 10, 1, 0 },
     { "GET-ITEM-LIST", 1, 105, 0 },
     { "LAST-GET-ITEM", 7, 1, 0 },
     { "COIN_MILAGE_TAG", 17, 1, 0 },
@@ -1046,7 +1046,7 @@ BitpackEntry g_cardFieldLayout[73] = {
     { "WIN-GHOST-RB", 1, 4, 0 },
     { "WIN-GHOST-YI", 1, 4, 0 },
     { "WIN-GHOST-DN", 1, 4, 0 },
-    { lbl_806DA108, 1, 1, 0 },
+    { g_cardTagMissGp, 1, 1, 0 },
     { "PLAYCOUNT-TAG", 6, 1, 0 },
     { "TA-RECORD-TA", 19, 1, 0 },
     { "TA-RECORD-STG", 3, 1, 0 },

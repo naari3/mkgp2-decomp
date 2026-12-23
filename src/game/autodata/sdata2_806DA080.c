@@ -71,20 +71,16 @@ const lbl_806DA0B0_Pool lbl_806DA0B0 = {
 const lbl_806DA0B8_Pool lbl_806DA0B8 = {
     "ｒｅｄ"
 };
-const char lbl_806DA0C0[] = "VERSION";
-const char lbl_806DA0C8[] = "COUNTRY";
-const char lbl_806DA0D0[] = "REMAIN";
-const char lbl_806DA0D8[] = "UPDATE";
-const char lbl_806DA0E0[] = "NAME";
-const char lbl_806DA0E8[] = "TITLE";
-const char lbl_806DA0F0[] = "VOLUME";
-const char lbl_806DA0F8[] = "WINS";
-const char lbl_806DA100[] = "LOSE";
-const char lbl_806DA108[] = "MISS-GP";
-const signed char lbl_806DA110[] = "MKA";
-const char lbl_806DA114[3] = {
-    37, 99, 0
-};
-const char lbl_806DA118[2] = {
-    10, 0
-};
+const char g_cardTagVersion[] = "VERSION";
+const char g_cardTagCountry[] = "COUNTRY";
+const char g_cardTagRemain[] = "REMAIN";
+const char g_cardTagUpdate[] = "UPDATE";
+const char g_cardTagName[] = "NAME";
+const char g_cardTagTitle[] = "TITLE";
+const char g_cardTagVolume[] = "VOLUME";
+const char g_cardTagWins[] = "WINS";
+const char g_cardTagLose[] = "LOSE";
+const char g_cardTagMissGp[] = "MISS-GP";
+const signed char g_cardAppCode[] = "MKA";
+const char g_cardAppCodeCharFormat[3] = "%c";
+const char g_cardAppCodeEnd[2] = "\n";
