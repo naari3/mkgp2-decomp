@@ -628,7 +628,7 @@ int KartItem_TickTrailingFx(KartDriver *kart)
 #include "game/types/KartHelper.h"
 
 
-int RenderObj_CleanupItem(KartDriver *kart, void *arg)
+int RenderObj_CleanupItem(KartDriver *kart, int cleanupMode)
 {
     if (kart->currentISESlot == -1) {
         return 0;
@@ -640,7 +640,7 @@ int RenderObj_CleanupItem(KartDriver *kart, void *arg)
                 kart->seSlots[kart->currentISESlot]->TickIfActiveNotBattle6(ItemEffectMgr_GetPickedSlot(kart->effectState)->kart, kart);
                 RaceVoice_SetHomingTarget(kart->raceSlot, ItemEffectMgr_GetPickedSlot(kart->effectState)->kart->raceSlot);
             }
-            kart->seSlots[kart->currentISESlot]->StartCleanup((int)arg);
+            kart->seSlots[kart->currentISESlot]->StartCleanup(cleanupMode);
         }
         kart->iseActive = 0;
         ClearCurrentItem(kart);
@@ -2436,41 +2436,41 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
         }
     }
     if (obj->throwBack == 1)
-        RenderObj_CleanupItem((KartDriver *)obj, (void *)6);
+        RenderObj_CleanupItem(obj, 6);
     else if (obj->currentItemId == ITEM_KLAXON)
-        ItemHandler_Star((KartDriver *)obj, (void *)arg);
+        ItemHandler_Star(obj, (void *)arg);
     else if (obj->currentState == 0x2D && obj->currentItemId == ITEM_BIYOYON_PUNCH)
-        ItemHandler_Shell((KartDriver *)obj);
+        ItemHandler_Shell(obj);
     else if (obj->currentState == 0x2E && obj->currentItemId == ITEM_NINNIKU)
-        RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
+        RenderObj_CleanupItem(obj, 5);
     else if (obj->currentState == 0x2F && obj->currentItemId == ITEM_ONARA)
-        RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
+        RenderObj_CleanupItem(obj, 5);
     else if (obj->currentState == 0x2D && obj->currentItemId == ITEM_PRINCESS_DRINK)
-        RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
+        RenderObj_CleanupItem(obj, 5);
     else if (obj->currentState == 0x2D && obj->currentItemId == ITEM_NIKU)
-        RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
+        RenderObj_CleanupItem(obj, 5);
     else if (obj->currentState == 0x2F && obj->currentItemId == ITEM_HONOO_NO_MOTO)
-        KartItem_TickTrailingFx((KartDriver *)obj);
+        KartItem_TickTrailingFx(obj);
     else if (obj->currentState == 0x2D && obj->currentItemId == ITEM_TARU)
-        RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
+        RenderObj_CleanupItem(obj, 5);
     else if (obj->currentState == 0x2F && obj->currentItemId == ITEM_OISII_BANANA)
-        RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
+        RenderObj_CleanupItem(obj, 5);
     else if (obj->currentState == 0x30 && obj->currentItemId == ITEM_CONGA)
-        KartItem_TickStunStateMachine((KartDriver *)obj);
+        KartItem_TickStunStateMachine(obj);
     else if (obj->currentState == 0x2D && obj->currentItemId == ITEM_MONSTER_ESA)
-        RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
+        RenderObj_CleanupItem(obj, 5);
     else if (obj->currentState == 0x2D && obj->currentItemId == ITEM_BERO)
-        KartItem_TickEffectStage_a((KartDriver *)obj);
+        KartItem_TickEffectStage_a(obj);
     else if (obj->currentState == 0x17)
-        RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
+        RenderObj_CleanupItem(obj, 5);
     else if (obj->currentState == 0x1C)
-        RenderObj_CleanupItem((KartDriver *)obj, (void *)6);
+        RenderObj_CleanupItem(obj, 6);
     else if (obj->currentState == 0x26)
-        RenderObj_CleanupItem((KartDriver *)obj, (void *)3);
+        RenderObj_CleanupItem(obj, 3);
     else if (obj->currentState == 0x1D)
-        RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
+        RenderObj_CleanupItem(obj, 5);
     else if (obj->currentState == 0x28)
-        KartItem_TickEffectStage_b((KartDriver *)obj);
+        KartItem_TickEffectStage_b(obj);
     for (int i = 0; i < 10; ++i) {
         if (obj->seSlots[i]->IsActive() == 1) obj->seSlots[i]->FrameUpdate();
     }
@@ -2513,7 +2513,7 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
         clNormal3D_Exec(obj->ponytail);
         Object_DriveAnimMatrix(obj->ponytail);
     }
-    AnimState_UpdateEquipped((KartDriver *)obj);
+    AnimState_UpdateEquipped(obj);
     if (obj->wallHitTimer != 0) --obj->wallHitTimer;
     if (obj->fAllDisp) ((clFAllDisp *)obj->fAllDisp)->Draw();
     if (obj->mslDisp) {
