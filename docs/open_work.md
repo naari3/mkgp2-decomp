@@ -50,11 +50,14 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
 - **Files the PC port patches** (naari3/mkgp2-pc `port/patches/`): a change
   there breaks the next upstream sync of the port unless it is needed. Look
   for the file in the port's patches first.
-- **Marks naari3 decided to keep** (12-23): the uncalled stand-in functions
-  that only place strings (`include/game/types/StrippedHeaderFunction.h`,
-  csSceneCoinMilage, CardCreate_Page, LavaSplash, clMnYesNoWindow,
-  clMiyazaki, clCSSceneAccoladeTA). Do not reopen them.
-  `bitpack_init` is being unmarked by the fable thread (naari3 agreed).
+- **Marks we recommend keeping; naari3 has not decided yet**: the uncalled
+  stand-in functions that only place strings
+  (`include/game/types/StrippedHeaderFunction.h`, csSceneCoinMilage,
+  CardCreate_Page), LavaSplash, clMnYesNoWindow, clMiyazaki and
+  clCSSceneAccoladeTA. The evidence is in `docs/notes/open_work_history.md`
+  ("Fakematch marks waiting for a decision"). If a natural form matches, the
+  mark may go. naari3 answered only for `bitpack_init`: unmark it (the fable
+  thread is doing that).
 - **Units parked with an unsolved order puzzle**: clCSSceneAttract
   (text order), KartMovement (extab order, three near misses in
   `docs/thread_tips.md`, "KartMovement without the size knob"),
@@ -108,7 +111,7 @@ By kind, as the restoration page sorts them (approximate):
 | Register allocation | 26 | One function at a time; the permuter rarely helps here. |
 | Permuter output | 17 | Natural forms already tried for each: `docs/thread_tips.md`, "Permuter marks: natural forms tried". Try structure (a real class, an inline, a loop) before statement order. |
 | Function or data order | 16 | The reordered and extab-ordered units above. |
-| Uncalled function that only places strings | 10 | Kept by naari3's decision; do not reopen. |
+| Uncalled function that only places strings | 10 | We recommend keeping them (the strings show dropped code); naari3 has not decided. A natural form that matches may replace one. |
 
 Files with the most marks: auto_ONKARTHIT_block.c 17 (parked), clEnemyRunInterface 6,
 clEnemyThink 5, KartMovement 5 (parked), NamCamFlow 4, clFlowCourse 4, acsocket.c 4.
