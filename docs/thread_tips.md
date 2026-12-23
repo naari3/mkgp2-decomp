@@ -3772,6 +3772,11 @@ the HEAD compile), not only the function you are looking at.
   which rejects non-constant initializers), placed where the copy happens (a
   nested `{ }` block after an early return), and add the unit's `.sbss2` split.
   Done: DListUtil (4 DebugDraw fns), SceneFog_SetColor.
+- PcbConn.cpp lbl_806DCF10/14 (12-23, lane 3, not done): TCPConn_Readable and
+  _Writable copy one 8-byte zero object (two 4-byte symbols, no owner in
+  splits) into their select() timeout. `RecvTimeout timeout = { 0, 0 };` in
+  both inlines gives two templates (@50, @181, 16 bytes), so the original
+  shares one object; left as the two externs.
 - clCSSceneAttract DrawColoredQuad: the same rewrite makes `-inline deferred`
   inline the function into seven Draw methods (.text +0xFB8). Left as the
   extern-template copy; a `#pragma dont_inline` would be an invented pragma.
