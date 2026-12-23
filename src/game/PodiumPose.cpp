@@ -30,7 +30,6 @@ typedef float (*MtxPtr)[4];
 #include "game/types/LObjList.h"
 
 extern "C" {
-extern const char lbl_80360BB4[0x9];
 const char *g_ceremonyJointNames[6] = {
     "ceremony_take2_1_joint",
     "ceremony_take2_2_joint",
@@ -53,21 +52,6 @@ const char *g_podiumSetModelFiles[13] = {
     "monster_set.dat",
     "waluigi_set.dat",
     "mametch_set.dat",
-};
-const char *g_podiumCharacterNames[13] = {
-    "mario",
-    "luigi",
-    "wario",
-    "peach",
-    "koopa",
-    "kinopio",
-    "donkey",
-    "yoshi",
-    "pacman",
-    lbl_80360BB4,
-    "monster",
-    "waluigi",
-    "mametch",
 };
 clNormal3D *g_podiumPropA;
 clNormal3D *g_podiumPropB;
@@ -220,7 +204,23 @@ static const char *const sPoseJointFmt[12] = {
     "chara_3st_l_hand_joint", "chara_3st_r_hand_joint", "chara_other_l_hand_joint", "chara_other_r_hand_joint",
 };
 extern "C" {
-extern const char lbl_80360BB4[0x9] = "mspacman";
+/* Defined after the pose joint formats: its one long name, "mspacman",
+ * follows their strings in .rodata (the short names go to .sdata2). */
+const char *g_podiumCharacterNames[13] = {
+    "mario",
+    "luigi",
+    "wario",
+    "peach",
+    "koopa",
+    "kinopio",
+    "donkey",
+    "yoshi",
+    "pacman",
+    "mspacman",
+    "monster",
+    "waluigi",
+    "mametch",
+};
 extern const Vec3 g_podiumCamEyeAt[6] = {
     {0.0f, 20.0f, 36.5f},
     {0.0f, 13.0f, -28.0f},
