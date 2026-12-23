@@ -355,7 +355,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
     ItemObject_TickTimer(&sub->timers[3]);
 }
 
-extern unsigned char *ItemObject_AllocFromPool(void (*fn)(void));
+extern ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 extern char lbl_80331628[];
 
 void Item_Tick_KannsyakuDama(ItemObject *self)
@@ -364,7 +364,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self)
     Vec pos;
     Vec rot;
     int i;
-    unsigned char *o;
+    ItemObject *o;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -397,12 +397,12 @@ void Item_Tick_KannsyakuDama(ItemObject *self)
                 for (i = 0; i < 5; i++) {
                     o = ItemObject_AllocFromPool((void (*)())Item_KannsyakuDama_PieceTick);
                     if (o) {
-                        *(int *)(o + 0x10) = (signed char)i;
-                        o[0x1DC] = w->aliased;
-                        *(int *)(o + 0x1E0) = w->aliasKind;
-                        *(int *)(o + 0x180) = (int)w->owner;
-                        *(int *)(o + 0x184) = (int)w->driver;
-                        Vec3_Copy((Vec *)(o + 0x190), &w->dir);
+                        o->variant = (signed char)i;
+                        *(unsigned char *)&o->common.aliased = w->aliased; /* stored as a plain byte: the target reloads after it */
+                        o->common.aliasKind = w->aliasKind;
+                        o->common.owner = w->owner;
+                        o->common.driver = w->driver;
+                        Vec3_Copy(&o->common.dir, &w->dir);
                     }
                 }
             }

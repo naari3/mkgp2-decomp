@@ -203,7 +203,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
-extern unsigned char *ItemObject_AllocFromPool(void (*fn)(void));
+extern ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Lerp(dst, &a, &b, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
 extern Vec g_rarryXHeldOffset;
@@ -224,7 +224,7 @@ void Item_Tick_RarryX(ItemObject *self)
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     Vec j10;
     Vec j11;
-    unsigned char *o;
+    ItemObject *o;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -276,15 +276,15 @@ void Item_Tick_RarryX(ItemObject *self)
                 if (w->timers[0] == 0) {
                     o = ItemObject_AllocFromPool((void (*)())Item_Tick_RarryXSmoke);
                     if (o) {
-                        o[0x1DC] = w->aliased;
-                        *(int *)(o + 0x1E0) = w->aliasKind;
+                        *(unsigned char *)&o->common.aliased = w->aliased; /* stored as a plain byte: the target reloads after it */
+                        o->common.aliasKind = w->aliasKind;
                         Mtx44_GetTranslation_RowMajor(&j10, KartDriver_GetJointByIdx(w->driver, 10));
                         Mtx44_GetTranslation_RowMajor(&j11, KartDriver_GetJointByIdx(w->driver, 11));
-                        Vec3_Lerp(o + 0xA0, j10, j11, 0.5f);
-                        *(float *)(o + 0xA4) += 4.0f;
-                        *(float *)(o + 0xB0) = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(w->driver));
-                        *(int *)(o + 0x180) = (int)w->owner;
-                        *(int *)(o + 0x184) = (int)w->driver;
+                        Vec3_Lerp(&o->position, j10, j11, 0.5f);
+                        o->position.y += 4.0f;
+                        o->rotation.y = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(w->driver));
+                        o->common.owner = w->owner;
+                        o->common.driver = w->driver;
                     }
                     w->u00.directHit++;
                     if (w->u00.directHit >= 3) {
