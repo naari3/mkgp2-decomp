@@ -36,7 +36,6 @@ void UiSE_SelectChange();
 void clMnSetting_Destroy();
 struct clMnSetting *clMnSetting_GetInstance();
 void UiSE_CountdownTick(int);
-void PlayerData_ResetForFlow();
 void YesNo_SetPromptActive(int);
 unsigned char Sci2Card_GetReceiptTestFlag();
 void YesNo_Open(int, int);
