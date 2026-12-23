@@ -17,20 +17,7 @@ extern "C" {
 extern const unsigned int lbl_803DB630[40] = {TEXT_WORD('c', 'l', 'F', 'l'), TEXT_WORD('o', 'a', 't', 'C'), TEXT_WORD('o', 'u', 'n', 't'), TEXT_WORD('e', 'r', 0, 0), TEXT_WORD('c', 'l', 'C', 'o'), TEXT_WORD('u', 'n', 't', 'e'), TEXT_WORD('r', 'I', 'n', 't'), TEXT_WORD('e', 'r', 'f', 'a'), TEXT_WORD('c', 'e', 0, 0), TEXT_WORD('c', 'l', 'I', 'n'), TEXT_WORD('t', 'C', 'o', 'u'), TEXT_WORD('n', 't', 'e', 'r'), 0x00000000, TEXT_WORD('c', 'l', 'C', 'T'), TEXT_WORD('a', 's', 'k', 'I'), TEXT_WORD('n', 't', 'e', 'r'), TEXT_WORD('f', 'a', 'c', 'e'), 0x00000000, TEXT_WORD('c', 'l', 'Y', 'T'), TEXT_WORD('a', 's', 'k', 'I'), TEXT_WORD('n', 't', 'e', 'r'), TEXT_WORD('f', 'a', 'c', 'e'), 0x00000000, TEXT_WORD('c', 'l', 'F', 'a'), TEXT_WORD('c', 'e', 'N', 'R'), TEXT_WORD('i', 'g', 'h', 't'), TEXT_WORD('E', 'y', 'e', 0), TEXT_WORD('c', 'l', 'F', 'a'), TEXT_WORD('c', 'e', 'N', 'a'), TEXT_WORD('m', 'i', 'd', 'a'), TEXT_WORD('I', 'T', 'a', 's'), TEXT_WORD('k', 0, 0, 0), TEXT_WORD('c', 'l', 'F', 'a'), TEXT_WORD('c', 'e', 'N', 'L'), TEXT_WORD('e', 'f', 't', 'E'), TEXT_WORD('y', 'e', 0, 0), TEXT_WORD('c', 'l', 'F', 'a'), TEXT_WORD('c', 'e', 'N', 'T'), TEXT_WORD('e', 'a', 'r', 's'), 0x00000000};
 #pragma force_active reset
 
-class clFAllDisp {
-public:
-    virtual ~clFAllDisp();
-    virtual void _pure() = 0;
-    unsigned char visible;
-    float x, y;
-    VHolder<clIntCounter> fade;
-    VHolder<clFloatCounter> slide;
-    VHolder<clFloatCounter> scale;
-
-    clFAllDisp();
-    void Update();
-    void Draw();
-};
+#include "game/types/clFAllDisp.h"
 
 /* Called once per frame from the kart driver; empty. */
 void clFAllDisp::Update() {}

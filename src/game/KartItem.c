@@ -18,8 +18,10 @@ struct KartDriver;
 typedef struct KartDriver Driver; /* EffectBus.h names it Driver */
 struct Accessory { unsigned char opaque[48]; Accessory(KartDriver*); };
 struct EffectState { unsigned char opaque[40]; EffectState(KartDriver*); };
+/* clFAllDisp (game/types/clFAllDisp.h) is abstract there (a pure slot keeps
+ * its table in place), so it cannot be new-ed here: HUD28 stands in. */
 struct HUD28 { unsigned char pad00[8]; float x,y; unsigned char pad10[12]; HUD28(); };
-struct HUD16 { unsigned char pad00[8]; float x,y; HUD16(); };
+#include "game/types/clMslDisp.h"
 struct HUD12 { unsigned char opaque[12]; HUD12(); };
 struct HUD36 { unsigned char opaque[36]; HUD36(); };
 #include "game/types/clNormal3D.h"
@@ -2908,10 +2910,10 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,float
     }
     if (self->localPlayer==1) {
         self->fAllDisp=(struct KartHelper *)new HUD28();
-        self->mslDisp=(struct KartHelper *)new HUD16();
+        self->mslDisp=(struct KartHelper *)new clMslDisp();
         HUD28 *h28=(HUD28 *)self->fAllDisp;
         if (h28) { h28->x=390.0f; h28->y=350.0f; }
-        HUD16 *h16=(HUD16 *)self->mslDisp;
+        clMslDisp *h16=(clMslDisp *)self->mslDisp;
         if (h16) { h16->x=310.0f; h16->y=180.0f; }
     } else { self->fAllDisp=0; self->mslDisp=0; }
     self->tireFX=new TireFX(characterId,mode,self->wheel[0],self->wheel[1],self->wheel[2],self->wheel[3]);
