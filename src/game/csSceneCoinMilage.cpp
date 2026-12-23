@@ -131,7 +131,6 @@ void ObjGroup_SetAlpha(clCSOrgKartModel *m, float a);
 void ObjGroup_SetColor(clCSOrgKartModel *m, float r, float g, float b, float a);
 void ObjGroup_SetRotation(clCSOrgKartModel *m, float x, float y, float z);
 void ObjGroup_SetScale(clCSOrgKartModel *m, float x, float y, float z);
-void clCSOrgKartModel_SetViewOffset(clCSOrgKartModel *m, float x, float y);
 int ItemUnlockGrid_FindRow(int id);
 #include "game/ItemTables.h"
 #include "game/clGame.h"
@@ -1920,7 +1919,7 @@ void ItemWnd::Setup(int n, MilageItem *e) {
                 item = 0;
             }
             item = new clCSOrgKartModel(k, 2, 0, 1);
-            clCSOrgKartModel_SetViewOffset(item, kItemPoses[k].x, kItemPoses[k].y);
+            item->SetViewOffset(kItemPoses[k].x, kItemPoses[k].y);
             ObjGroup_SetRotation(item, 0.017453292f * kItemPoses[k].rot[0], 0.017453292f * kItemPoses[k].rot[1],
                         0.017453292f * kItemPoses[k].rot[2]);
             ObjGroup_SetScale(item, kItemPoses[k].scale, kItemPoses[k].scale, kItemPoses[k].scale);

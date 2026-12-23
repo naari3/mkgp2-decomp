@@ -234,6 +234,7 @@ ResCtrl_IsOnScreen	IsOnScreen__7ResCtrlFv
 clAreaData_Append	Append__10clAreaDataFP10clAreaData
 JumpGauge_Update	Update__9JumpGaugeFP11clCarObject
 LandingGrid_Update	Update__11LandingGridFv
+clCSOrgKartModel_SetViewOffset	SetViewOffset__16clCSOrgKartModelFff
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
