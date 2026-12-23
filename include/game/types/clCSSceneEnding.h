@@ -83,7 +83,7 @@ struct clAccoladeTask : clCSSceneEnding::clTaskInterface {
     unsigned char drawPending; /* set by Update, cleared by Draw */
     ConfettiField *confetti;
     clCSPartsPlatform *platform; /* the podium */
-    void *sprite;           /* the accolade sprite */
+    struct Sprite *sprite;  /* the accolade sprite */
     ResCtrl dim;            /* black quad that darkens the podium */
     ResCtrl fade;           /* black quad of the fades */
 };
