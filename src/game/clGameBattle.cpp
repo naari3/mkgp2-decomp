@@ -222,7 +222,7 @@ void SetCourseScene3D(clCamera*);
 void HUD_SetTotalLaps(RaceHud*, int);
 void CourseBgm_Load();
 #include "game/PreloadEffectResources.h"
-void PreloadItemResources(int);
+#include "game/PreloadItemResources.h"
 int Item_GetResourceId(int);
 #include "game/SpriteHandle.h"
 void* GetEnemyParam();

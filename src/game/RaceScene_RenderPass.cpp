@@ -209,7 +209,7 @@ unsigned char *GetKartSlotKartVariant(int slot);
 void SetCourseScene3D(clCamera *scene);
 void CourseBgm_Load(void);
 #include "game/PreloadEffectResources.h"
-void PreloadItemResources(int item);
+#include "game/PreloadItemResources.h"
 #include "game/clEnemyParam.h"
 int *AI_GetItemList(void *param, int mode, int cup, int round, int index);
 void PlayStats_OnRaceSceneInit_Stub(void);
