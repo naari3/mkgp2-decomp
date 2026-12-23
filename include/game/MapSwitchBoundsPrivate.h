@@ -20,8 +20,8 @@ inline SwitchNode::SwitchNode(HSD_JObj *a,HSD_JObj *b) {
         lowDetail=a;highDetail=b;
         Vec3 lo={0.0f,0.0f,0.0f};
         Vec3 hi={0.0f,0.0f,0.0f};
-        HSD_JObjClearFlags(lowDetail,0x10);
-        HSD_JObjClearFlags(highDetail,0x10);
+        HSD_JObjClearFlags(lowDetail,JOBJ_HIDDEN);
+        HSD_JObjClearFlags(highDetail,JOBJ_HIDDEN);
         if (!JObjTree_GetBounds(b,&lo,&hi)) return;
         center.x=0.5f*(hi.x+lo.x);
         center.y=0.5f*(hi.y+lo.y);

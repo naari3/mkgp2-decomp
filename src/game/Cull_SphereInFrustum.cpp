@@ -329,7 +329,7 @@ extern "C" void Occluder_CollectFromJObj(HSD_JObj *root)
                     }
                 }
             }
-            if (!(HSD_JObjGetFlags(jobj) & 0x1000) && (next = JObjChild(jobj))) {
+            if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && (next = JObjChild(jobj))) {
                 depth++;
                 goto advance;
             }

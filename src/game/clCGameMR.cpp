@@ -259,7 +259,7 @@ static inline int HSD_JObjMtxIsDirty(HSD_JObj *jobj)
         __assert("jobj.h", 0x25d, "jobj");
     }
     result = 0;
-    if (!(jobj->flags & 0x00800000) && (jobj->flags & 0x40)) {
+    if (!(jobj->flags & JOBJ_USER_DEFINED_MTX) && (jobj->flags & JOBJ_MTX_DIRTY)) {
         result = 1;
     }
     return result;
@@ -290,7 +290,7 @@ static inline void HSD_JObjSetTranslate(HSD_JObj *jobj, Vec3 *t)
     jobj->translate.x = t->x;
     jobj->translate.y = t->y;
     jobj->translate.z = t->z;
-    if (!(jobj->flags & 0x02000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         HSD_JObjSetMtxDirty(jobj);
     }
 }
@@ -315,7 +315,7 @@ static inline void HSD_JObjSetRotation(HSD_JObj *jobj, Quat *q)
     jobj->rotate.y = q->y;
     jobj->rotate.z = q->z;
     jobj->rotate.w = q->w;
-    if (!(jobj->flags & 0x02000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         HSD_JObjSetMtxDirty(jobj);
     }
 }
@@ -338,7 +338,7 @@ static inline void HSD_JObjSetScale(HSD_JObj *jobj, Vec3 *s)
     jobj->scale.x = s->x;
     jobj->scale.y = s->y;
     jobj->scale.z = s->z;
-    if (!(jobj->flags & 0x02000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         HSD_JObjSetMtxDirty(jobj);
     }
 }

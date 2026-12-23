@@ -47,23 +47,23 @@ static inline void Dirty(HSD_JObj *j) {
 static inline void SetX(HSD_JObj *j, float v) {
     if (!j) __assert("jobj.h", 0x3b8, "jobj");
     Transform(j)->translation[0] = v;
-    if (!(j->flags & 0x2000000)) Dirty(j);
+    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) Dirty(j);
 }
 static inline void SetY(HSD_JObj *j, float v) {
     if (!j) __assert("jobj.h", 0x3c6, "jobj");
     Transform(j)->translation[1] = v;
-    if (!(j->flags & 0x2000000)) Dirty(j);
+    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) Dirty(j);
 }
 static inline void SetZ(HSD_JObj *j, float v) {
     if (!j) __assert("jobj.h", 0x3d4, "jobj");
     Transform(j)->translation[2] = v;
-    if (!(j->flags & 0x2000000)) Dirty(j);
+    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) Dirty(j);
 }
 static inline void RotateY(HSD_JObj *j, float v) {
     if (!j) __assert("jobj.h", 0x2b8, "jobj");
-    if (j->flags & 0x20000) __assert("jobj.h", 0x2b9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
+    if (j->flags & JOBJ_USE_QUATERNION) __assert("jobj.h", 0x2b9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     Transform(j)->rotation[1] = v;
-    if (!(j->flags & 0x2000000)) Dirty(j);
+    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) Dirty(j);
 }
 
 
@@ -72,7 +72,7 @@ static inline void SetScale(HSD_JObj *j, Vec3 *scale) {
     Transform(j)->scale[0] = scale->x;
     Transform(j)->scale[1] = scale->y;
     Transform(j)->scale[2] = scale->z;
-    if (!(j->flags & 0x2000000)) Dirty(j);
+    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) Dirty(j);
 }
 
 /* Add the animated vertical displacement to the kart-relative height. */

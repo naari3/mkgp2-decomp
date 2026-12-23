@@ -3678,18 +3678,18 @@ static inline float StepTrack(const TrackKey *keys, TrackState *state) {
 static inline void SetTranslation(HSD_JObj *j, float v, int component, int line) {
     if (!j) __assert(lbl_806DBDE4, line, lbl_806DBDEC);
     Transform(j)->translation[component] = v;
-    if (!(j->flags & 0x02000000)) DirtyMatrix(j);
+    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) DirtyMatrix(j);
 }
 static inline void SetRotation(HSD_JObj *j, float v, int component, int line) {
     if (!j) __assert(lbl_806DBDE4, line, lbl_806DBDEC);
-    if (j->flags & 0x20000) __assert(lbl_806DBDE4, line + 1, "!(jobj->flags & JOBJ_USE_QUATERNION)");
+    if (j->flags & JOBJ_USE_QUATERNION) __assert(lbl_806DBDE4, line + 1, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     Transform(j)->rotation[component] = v;
-    if (!(j->flags & 0x02000000)) DirtyMatrix(j);
+    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) DirtyMatrix(j);
 }
 static inline void SetScale(HSD_JObj *j, float v, int component, int line) {
     if (!j) __assert(lbl_806DBDE4, line, lbl_806DBDEC);
     Transform(j)->scale[component] = v;
-    if (!(j->flags & 0x02000000)) DirtyMatrix(j);
+    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) DirtyMatrix(j);
 }
 
 void clMapAnim::Update() {
@@ -3736,10 +3736,10 @@ void clMapAnim::Update() {
 
 void clMapAnim::Draw() {
     if (!this->children.empty()) {
-        HSD_JObjClearFlagsAll(this->joint, 0x10);
+        HSD_JObjClearFlagsAll(this->joint, JOBJ_HIDDEN);
         for (std::vector<MatrixChild *>::iterator it = this->children.begin(); it != this->children.end(); ++it)
             HSD_JObjDispAll((*it)->joint, 0, 7, 0);
-        HSD_JObjSetFlagsAll(this->joint, 0x10);
+        HSD_JObjSetFlagsAll(this->joint, JOBJ_HIDDEN);
     }
 }
 

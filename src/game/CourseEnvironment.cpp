@@ -7,7 +7,7 @@ static inline unsigned char ChainNeedsEval(HSD_JObj *j) {
     unsigned char result;
     if (!j) __assert("jobj.h", 0x25d, "jobj");
     result = 0;
-    if (!(j->flags & 0x800000) && (j->flags & 0x40)) result = 1;
+    if (!(j->flags & JOBJ_USER_DEFINED_MTX) && (j->flags & JOBJ_MTX_DIRTY)) result = 1;
     return result;
 }
 /* ASSUMED: a function the linker dropped. The file's pool starts with 0.0f
@@ -472,7 +472,7 @@ void CourseEnvironment_RenderObjects(CourseEnvironmentView *self) {
         if (self->renderers[i]) Caster_Cull(self->renderers[i]);
     }
     if (self->objectManager) DistanceSwitchList_Update(self->objectManager);
-    if (self->joint48) HSD_JObjSetFlags(self->joint48, 0x10);
+    if (self->joint48) HSD_JObjSetFlags(self->joint48, JOBJ_HIDDEN);
     if (self->models[0]) {
         if (self->joint28 && self->joint2C) {
             Object_RenderJObjEx(self->models[0], self->joint28, 7);
@@ -485,7 +485,7 @@ void CourseEnvironment_RenderObjects(CourseEnvironmentView *self) {
     }
     if (self->joint48) {
         SceneFog_Disable();
-        HSD_JObjClearFlags(self->joint48, 0x10);
+        HSD_JObjClearFlags(self->joint48, JOBJ_HIDDEN);
         Object_RenderJObjEx(self->models[0], self->joint48, 7);
         SceneFog_Apply();
     }
