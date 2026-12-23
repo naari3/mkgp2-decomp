@@ -355,6 +355,8 @@ DemoRace_Tick	Tick__8DemoRaceFv
 ChallengeResultHud_Update	Update__9HudResSetFv
 ChallengeResultHud_AnimResult	AnimResult__9HudResSetFv
 ChallengeResultHud_AnimExtra	AnimExtra__9HudResSetFv
+clFlowEntry_Poll	Poll__11clFlowEntryFv
+clFlowTitle_PollEntry	PollEntry__11clFlowTitleFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -375,6 +377,7 @@ AI_GrantItem	GrantItem__12clEnemyThinkFiUc
 AI_Collide	Collide__12clEnemyThinkFP10KartDriver
 DemoRace_Init	__ct__8DemoRaceFPvi
 DemoRace_Destroy	__dt__8DemoRaceFv
+clFlowCourse_Update	Update__12clFlowCourseFv
 AI_ApplyIncomingItem	ApplyIncomingItem__12clEnemyThinkFP10ItemObjecti
 AI_KartInit	__ct__12clEnemyThinkFiiii
 clFlowItemSelect_CommitSlotAnim	CommitSlotAnim__14clFlowRouletteFii

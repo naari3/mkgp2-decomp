@@ -26,7 +26,6 @@ float PcbSyncTable_GetMyValue(); void FlowTimer_Set(float);
 
 void *GetInputManager(); clInputInterface *InputMgr_GetPlayer(void *, int);
 
-int clFlowEntry_Poll(clFlowEntry *);
 void SetSyncTarget(int); unsigned char PCBComm_ConfirmHostLobby(); void SetTimerModeEnabled(int);
 extern InputState *g_pInputState;
 #include "game/types/BackupData.h"
@@ -137,7 +136,7 @@ int clFlowEntry::Update() {
                 this->cardDone = 0;
             }
         }
-        if (!this->done && this->next == -1) clFlowEntry_Poll(this);
+        if (!this->done && this->next == -1) this->Poll();
     } else {
         if (this->card) {
             if (this->card->state == 6) return this->next;
@@ -161,7 +160,7 @@ void clFlowEntry::Draw() {
     if (card) ChoicePanel_Draw(card);
 }
 
-/* ---- clFlowEntry_Poll (first in .text: -inline deferred emits in reverse order) ---- */
+/* ---- clFlowEntry::Poll (first in .text: -inline deferred emits in reverse order) ---- */
 #include "game/types/reg_args.h"
 #include "game/PCBCheck.h"
 typedef clInputInterface InputPlayer;
@@ -190,34 +189,34 @@ void SetLocalPcbRole(int role);
 
 /* Update calls this and does not inline it: the unit is built with
  * -inline deferred,noauto, so only functions marked inline are inlined. */
-extern "C" int clFlowEntry_Poll(clFlowEntry *self) {
+int clFlowEntry::Poll() {
     InputPlayer *pad;
     int peers;
 
-    if (self->next != -1) {
-        return self->next;
+    if (this->next != -1) {
+        return this->next;
     }
     pad = InputMgr_GetPlayer(GetInputManager(), 0);
     peers = CountPeersWithRole(1);
     if (PcbSync_CountJoinedPcbsAdvancedKarts() <= peers) {
-        self->done = 1;
+        this->done = 1;
     } else if (PcbSyncTable_GetMyValue() <= lbl_806D9960) {
-        self->done = 1;
-    } else if (self->cardMode && !self->cardDone) {
-        if (((CardReader *)self->card)->GetResult() == 1) {
-            ChoicePanel_Close(self->card);
-            self->cardDone = 1;
-        } else if (((CardReader *)self->card)->GetResult() == 0) {
-            ChoicePanel_Close(self->card);
-            self->cardDone = 1;
+        this->done = 1;
+    } else if (this->cardMode && !this->cardDone) {
+        if (((CardReader *)this->card)->GetResult() == 1) {
+            ChoicePanel_Close(this->card);
+            this->cardDone = 1;
+        } else if (((CardReader *)this->card)->GetResult() == 0) {
+            ChoicePanel_Close(this->card);
+            this->cardDone = 1;
             g_gameMode = 0;
             SetTimerModeEnabled(0);
             SetLocalPcbRole(0);
-            self->next = 9;
+            this->next = 9;
         }
     } else if (pad->GetPressed(0x2000) != 0) {
         SetRumbleMode(0, 1, 1);
         PCBComm_SetEntryPressed();
     }
-    return self->next;
+    return this->next;
 }

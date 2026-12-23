@@ -17,13 +17,13 @@ extern signed char g_playConfirmed;
 
 #include "game/types/clFlowTitle.h"
 
-extern "C" int clFlowTitle_PollEntry(clFlowTitle *self) {
+int clFlowTitle::PollEntry() {
     unsigned char ready;
     InputPlayer *player;
     unsigned char confirmed;
 
-    if (self->next != -1) {
-        return self->next;
+    if (this->next != -1) {
+        return this->next;
     }
     ready = 0;
     if (PcbSync_AnyJoinedPcbHasReadyFlagBit1() && PcbSyncTable_GetMyValue() > 1.5f) {
@@ -43,20 +43,20 @@ extern "C" int clFlowTitle_PollEntry(clFlowTitle *self) {
         if (player->IsHeld(0x400) || PcbSync_CountJoinedPcbsAdvancedKarts() == 1) {
             g_gameMode = 0;
             SetTimerModeEnabled(0);
-            self->next = 9;
+            this->next = 9;
         } else {
             SetSyncTarget(7);
             SetLocalPcbRole(1);
-            self->next = 7;
+            this->next = 7;
         }
-    } else if (self->timer == 0) {
+    } else if (this->timer == 0) {
         if (ready) {
-            self->next = 6;
+            this->next = 6;
         } else if (PcbSync_AnyPeerAtState5()) {
-            self->next = 0x30;
+            this->next = 0x30;
         }
     } else {
-        self->timer--;
+        this->timer--;
     }
-    return self->next;
+    return this->next;
 }
