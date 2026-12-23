@@ -194,8 +194,10 @@ static inline void StoreCardRaceResult(u8 *row, u8 *flags,
     u32 progress = 2;
     *(u32 *)row = *rank;
     flags[0] = *wins;
-    flag = *cleared; flags[4] = flag != 0;
-    flag = *visited; flags[8] = flag != 0;
+    flag = *cleared;
+    flags[4] = flag != 0;
+    flag = *visited;
+    flags[8] = flag != 0;
     if (*award == 0) progress = 0;
     *(u32 *)(row + 0x1C) = progress;
 }
@@ -208,8 +210,10 @@ static inline void StoreCardTotalResult(u8 *row,
     u32 progress = 2;
     *(u32 *)row = *rank;
     row[4] = *wins;
-    flag = *cleared; row[5] = flag != 0;
-    flag = *visited; row[6] = flag != 0;
+    flag = *cleared;
+    row[5] = flag != 0;
+    flag = *visited;
+    row[6] = flag != 0;
     if (*award == 0) progress = 0;
     *(u32 *)(row + 8) = progress;
 }
@@ -245,18 +249,30 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
         DebugPrintf("bad name string\n");
         return 0;
     }
-    bitpack_read_field_by_name(pack, "CHARA", &value, 0); dest->chara = value;
-    bitpack_read_field_by_name(pack, "TITLE", &value, 0); dest->title = value;
-    bitpack_read_field_by_name(pack, "TITLE-PARAM", &value, 0); dest->titleParam = value;
-    bitpack_read_field_by_name(pack, "TITLE-PARAM2", &value, 0); dest->titleParam |= (value << 3) & 8;
-    bitpack_read_field_by_name(pack, "VOLUME", &value, 0); dest->volume = value;
-    bitpack_read_field_by_name(pack, "LAST-GET-ITEM", &value, 0); dest->lastGetItem = value;
-    bitpack_read_field_by_name(pack, "URA", &value, 0); dest->ura = value;
-    bitpack_read_field_by_name(pack, "WINS", &value, 0); dest->wins = value;
-    bitpack_read_field_by_name(pack, "LOSE", &value, 0); dest->losses = value;
-    bitpack_read_field_by_name(pack, "REMAIN", &value, 0); dest->remain = value;
-    bitpack_read_field_by_name(pack, "UPDATE", &value, 0); dest->update = value != 0;
-    bitpack_read_field_by_name(pack, "CAMERA-TAG", &value, 0); dest->camera = value != 0;
+    bitpack_read_field_by_name(pack, "CHARA", &value, 0);
+    dest->chara = value;
+    bitpack_read_field_by_name(pack, "TITLE", &value, 0);
+    dest->title = value;
+    bitpack_read_field_by_name(pack, "TITLE-PARAM", &value, 0);
+    dest->titleParam = value;
+    bitpack_read_field_by_name(pack, "TITLE-PARAM2", &value, 0);
+    dest->titleParam |= (value << 3) & 8;
+    bitpack_read_field_by_name(pack, "VOLUME", &value, 0);
+    dest->volume = value;
+    bitpack_read_field_by_name(pack, "LAST-GET-ITEM", &value, 0);
+    dest->lastGetItem = value;
+    bitpack_read_field_by_name(pack, "URA", &value, 0);
+    dest->ura = value;
+    bitpack_read_field_by_name(pack, "WINS", &value, 0);
+    dest->wins = value;
+    bitpack_read_field_by_name(pack, "LOSE", &value, 0);
+    dest->losses = value;
+    bitpack_read_field_by_name(pack, "REMAIN", &value, 0);
+    dest->remain = value;
+    bitpack_read_field_by_name(pack, "UPDATE", &value, 0);
+    dest->update = value != 0;
+    bitpack_read_field_by_name(pack, "CAMERA-TAG", &value, 0);
+    dest->camera = value != 0;
     cupRow = (u8 *)dest;
     cupFields = kCupResultFields;
     for (cupGroup = 0; cupGroup < 6; cupRow += 4, cupGroup++, cupFields++) {
@@ -355,7 +371,8 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     unsigned int group;
     fields = kBattleTagFields;
     for (group = 0; group < 6; group++, fields += 2) {
-        selection = 0; selectedFlag = 0;
+        selection = 0;
+        selectedFlag = 0;
         bitpack_read_field_by_name(pack, fields[0], &selection, 0);
         bitpack_read_field_by_name(pack, fields[1], &selectedFlag, 0);
         dest->battleWin[group] = selection;
@@ -363,11 +380,14 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
     }
     }
     mileage = 0;
-    bitpack_read_field_by_name(pack, "PLAYCOUNT-TAG", &mileage, 0); dest->playCount = mileage;
-    bitpack_read_field_by_name(pack, "PLAY-SUNDAYCOUNT-TAG", &mileage, 0); dest->playSundayCount = mileage;
+    bitpack_read_field_by_name(pack, "PLAYCOUNT-TAG", &mileage, 0);
+    dest->playCount = mileage;
+    bitpack_read_field_by_name(pack, "PLAY-SUNDAYCOUNT-TAG", &mileage, 0);
+    dest->playSundayCount = mileage;
     dest->playTotal = dest->playSundayCount + dest->playCount;
     total = 0;
-    bitpack_read_field_by_name(pack, "ITEMPACK-LAST-TAG", &total, 0); dest->itemPackLast = total;
+    bitpack_read_field_by_name(pack, "ITEMPACK-LAST-TAG", &total, 0);
+    dest->itemPackLast = total;
     if (publish == 1) g_characterId = dest->chara;
     return 1;
 }

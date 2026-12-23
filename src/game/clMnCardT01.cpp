@@ -135,23 +135,28 @@ void clMnCardT01::Select() {
     creditOnly = IsCreditOnly();
     if (creditOnly && self->creditOnly != creditOnly && !self->creditOnlyShown && self->cursor > 0) {
         self->fader->Set(0, 15, 15);
-        self->creditOnlyShown = 1; self->state = 3; self->kind = 2;
+        self->creditOnlyShown = 1;
+        self->state = 3;
+        self->kind = 2;
     }
     if (input->held == 1) {
         if (self->cursor == 0) {
             if (creditOnly) {
                 if (CreditMgr_GetCreditCount(2) <= 0) goto purchase;
             } else {
-                CoinCounter_Show(self->counter); self->state = 5;
+                CoinCounter_Show(self->counter);
+                self->state = 5;
                 if (!creditOnly && !ready) {
                     if (self->retries < 1) {
-                        self->retries++; self->timer = g_cardMenuRetryTimeouts[1] + 1;
+                        self->retries++;
+                        self->timer = g_cardMenuRetryTimeouts[1] + 1;
                     }
                     ChoicePanel_Choose(self->detail, 0, 0);
                 }
             }
         } else {
-            self->state = 7; ChoicePanel_Close(self->detail);
+            self->state = 7;
+            ChoicePanel_Close(self->detail);
         }
     }
     if (self->timer > 0) self->timer--;
@@ -161,7 +166,9 @@ void clMnCardT01::Select() {
     if (self->timer <= 0) {
         if (self->cursor == 0) {
             self->fader->Set(0, 15, 15);
-            self->state = 4; self->kind = 7; ChoicePanel_Close(self->detail);
+            self->state = 4;
+            self->kind = 7;
+            ChoicePanel_Close(self->detail);
         } else { UiSE_Decide2(); self->state = 7; ChoicePanel_Close(self->detail); }
     }
     self->creditOnly = creditOnly;
@@ -169,8 +176,11 @@ void clMnCardT01::Select() {
 purchase:
     ItemDisplay_GetOrCreate()->Hide();
     clTimerDisp_SetTime(ItemMsg_Get(), lbl_806DA800);
-    self->prompt.p->FadeOut(); ChoicePanel_Close(self->detail); UiSE_Decide2();
-    self->state = 6; self->subState = 1;
+    self->prompt.p->FadeOut();
+    ChoicePanel_Close(self->detail);
+    UiSE_Decide2();
+    self->state = 6;
+    self->subState = 1;
     card_save_trigger(0);
     if (*(int *)self->window.get()) self->window->Close();
     if (g_playerData.HasExtraItem() == 1) clFlowKart_SetupTextLayout(self->window.get(), 1);
@@ -193,14 +203,17 @@ void clMnCardT01::Update() {
     InputState *input = SINGLETON_INSTANCE(g_pInputState);
     if (input->held == 1) self->lightTimer = 10;
     if (self->lightTimer > 0) {
-        self->lightTimer--; clButtonLamp *m = PcbLink_GetInstance(); m->mode[0] = 4;
+        self->lightTimer--;
+        clButtonLamp *m = PcbLink_GetInstance();
+        m->mode[0] = 4;
     } else { clButtonLamp *m = PcbLink_GetInstance(); m->mode[0] = 1; }
     switch (self->state) {
     case -1: break;
     case 0:
         self->detail = new ChoicePanel(0, 0, 4);
         self->detail->SetRect(lbl_806DA7F0, lbl_806DA7F4, lbl_806DA7F8, lbl_806DA7F4);
-        self->fader->Set(0, 30, 30); self->state = 1;
+        self->fader->Set(0, 30, 30);
+        self->state = 1;
         break;
     case 1: {
         clIntCounter *f = (clIntCounter *)self->fader.get();
@@ -250,7 +263,8 @@ void clMnCardT01::Update() {
         if (*((unsigned char *)self->counter + 8) == 1) self->state = 2;
         break;
     case 7:
-        self->prompt.p->FadeOut(); clTimerDisp_SetTime(ItemMsg_Get(), lbl_806DA800);
+        self->prompt.p->FadeOut();
+        clTimerDisp_SetTime(ItemMsg_Get(), lbl_806DA800);
         if (self->detail->state == 6) self->state = 8;
         break;
     case 8: self->finishState = 1; self->state = -1; break;

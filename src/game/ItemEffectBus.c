@@ -266,12 +266,14 @@ void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, unsigned int event)
     case 0x5C:
     case 0x5D:
     case 0x8D:
-        bits = lbl_806D34F8.bits; break;
+        bits = lbl_806D34F8.bits;
+        break;
     case 0x3C:
     case 0x71:
     case 0x72:
     case 0x73:
-        bits = lbl_806D34FC.bits; break;
+        bits = lbl_806D34FC.bits;
+        break;
     case 0xC:
     case 0xD:
     case 0xE:
@@ -299,13 +301,15 @@ void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, unsigned int event)
     case 0x28:
     case 0x8B:
     case 0x91:
-        bits = lbl_806D3500.bits; break;
+        bits = lbl_806D3500.bits;
+        break;
     case 0x1A:
     case 0x23:
         KartDriver_SetNoItems(bus->driver, 0);
         /* `|=` (bits is still 0 here), not `=`: the load goes through a temporary that
          * takes r0, so the zero above is `li r4` (regalloc_patterns 125). */
-        bits |= lbl_806D3500.bits; break;
+        bits |= lbl_806D3500.bits;
+        break;
     case 0x1:
     case 0x2:
     case 0x3:
@@ -342,7 +346,8 @@ void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, unsigned int event)
     case 0x11C:
     case 0x121:
         bus->slipYawRate = 0.0f;
-        bits = lbl_806D3504.bits; break;
+        bits = lbl_806D3504.bits;
+        break;
     case 0x59:
         ItemEffectBus_ClearMaskI(bus, 0x800000ULL);
         break;
@@ -443,76 +448,107 @@ void ItemEffectBus_ApplyItemEventSet(ItemEffectBus *bus, unsigned int event, int
     ItemEffectBus_Commit(bus, bus->mask & 0x8FFFFFFFFFFFFFFFULL);
     switch (event) {
     case 0x58:
-        add = 0x0000002000000000ULL; break;
+        add = 0x0000002000000000ULL;
+        break;
     case 0x88:
-        add = 0x0004000000000000ULL; break;
+        add = 0x0004000000000000ULL;
+        break;
     case 0x8F:
-        add = 0x0008000000000000ULL; break;
+        add = 0x0008000000000000ULL;
+        break;
     case 0x93:
-        add = 0x0010000000000000ULL; break;
+        add = 0x0010000000000000ULL;
+        break;
     case 0x94:
-        add = 0x0020000000000000ULL; break;
+        add = 0x0020000000000000ULL;
+        break;
     case 0x12:
     case 0x45:
     case 0x5F:
     case 0x60:
     case 0x70:
-        add = 0x0000000000080000ULL; break;
+        add = 0x0000000000080000ULL;
+        break;
     case 0x39:
     case 0x3A:
     case 0x8E:
-        add = 0x0200000000000000ULL; break;
+        add = 0x0200000000000000ULL;
+        break;
     case 0x75:
-        add = 0x0000001000000000ULL; break;
+        add = 0x0000001000000000ULL;
+        break;
     case 0x55:
-        add = 0x0000000800000000ULL; break;
+        add = 0x0000000800000000ULL;
+        break;
     case 0x85:
-        add = 0x0000000800000000ULL; break;
+        add = 0x0000000800000000ULL;
+        break;
     case 0x2B:
-        add = 0x0000000000000002ULL; break;
+        add = 0x0000000000000002ULL;
+        break;
     case 0x2D:
-        add = 0x0000000000000020ULL; break;
+        add = 0x0000000000000020ULL;
+        break;
     case 0x46:
-        add = 0x0000000000000020ULL; break;
+        add = 0x0000000000000020ULL;
+        break;
     case 0x8D:
-        add = 0x0000000000000020ULL; break;
+        add = 0x0000000000000020ULL;
+        break;
     case 0x5C:
-        add = 0x0000000000000008ULL; break;
+        add = 0x0000000000000008ULL;
+        break;
     case 0x5D:
-        add = 0x0000000000000010ULL; break;
+        add = 0x0000000000000010ULL;
+        break;
     case 0x50:
-        add = 0x0000000000000200ULL; break;
+        add = 0x0000000000000200ULL;
+        break;
     case 0x65:
-        add = 0x0000000000000800ULL; break;
+        add = 0x0000000000000800ULL;
+        break;
     case 0x40:
-        add = 0x0000000000000800ULL; break;
+        add = 0x0000000000000800ULL;
+        break;
     case 0x4A:
     case 0x4B:
-        add = 0x0000000000040000ULL; break;
+        add = 0x0000000000040000ULL;
+        break;
     case 0x71:
-        add = 0x0000000000200000ULL; break;
+        add = 0x0000000000200000ULL;
+        break;
     case 0x72:
-        add = 0x0000000000400000ULL; break;
+        add = 0x0000000000400000ULL;
+        break;
     case 0x73:
-        add = 0x0000000000100000ULL; break;
+        add = 0x0000000000100000ULL;
+        break;
     case 0x53:
-        add = 0x0000000008000000ULL; break;
+        add = 0x0000000008000000ULL;
+        break;
     case 0x68:
     case 0x79:
-        add = 0x0000004000000000ULL; break;
+        add = 0x0000004000000000ULL;
+        break;
     case 0x5A:
-        add = 0x0000000000000000ULL; break;
+        add = 0x0000000000000000ULL;
+        break;
     case 0x67:
-        add = 0x0000000200000000ULL; break;
+        add = 0x0000000200000000ULL;
+        break;
     case 0x6B:
-        add = 0x0000000400000000ULL; break;
+        add = 0x0000000400000000ULL;
+        break;
     case 0x59:
-        add = 0x0000000000800000ULL; break;
+        add = 0x0000000000800000ULL;
+        break;
     case 0x98:
-        add = 0x0000100000000000ULL; break;
+        add = 0x0000100000000000ULL;
+        break;
     case 0x8:
     case 0x11C:
-        add = 0x0100000000020000ULL; break;
+        add = 0x0100000000020000ULL;
+        break;
     case 0x1:
     case 0x2:
     case 0x3:
@@ -541,17 +577,23 @@ void ItemEffectBus_ApplyItemEventSet(ItemEffectBus *bus, unsigned int event, int
     case 0x8A:
     case 0x96:
     case 0x121:
-        add = 0x0100000000000000ULL; break;
+        add = 0x0100000000000000ULL;
+        break;
     case 0x9E:
-        add = 0x0000080000000000ULL; break;
+        add = 0x0000080000000000ULL;
+        break;
     case 0x74:
-        add = 0x0000000040000000ULL; break;
+        add = 0x0000000040000000ULL;
+        break;
     case 0x95:
-        add = 0x0002000000000000ULL; break;
+        add = 0x0002000000000000ULL;
+        break;
     case 0x2C:
-        add = 0x0000000000002000ULL; break;
+        add = 0x0000000000002000ULL;
+        break;
     case 0x3C:
-        add = 0x0000000002000000ULL; break;
+        add = 0x0000000002000000ULL;
+        break;
     }
     add |= bus->mask;
     ItemEffectBus_Commit(bus, add);
