@@ -450,6 +450,9 @@ PathFollower_GetPath	GetPath__12PathFollowerFv
 PathFollower_SetWaypointIndex	SetWaypointIndex__12PathFollowerFi
 PathFollower_AdvanceWaypoint	AdvanceWaypoint__12PathFollowerFv
 PathFollower_Update	Update__12PathFollowerFv
+PhysicsState_GetPath	GetPath__19clEnemyRunInterfaceFv
+PhysicsState_GetWaypointIndex	GetWaypointIndex__19clEnemyRunInterfaceCFv
+EnemyRun_PickRunChance	PickRunChance__19clEnemyRunInterfaceFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)

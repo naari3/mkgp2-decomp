@@ -151,7 +151,6 @@ extern "C" const int kEnemyItemVariants[3];
 extern "C" {
 extern int EnemyParam_RollRandRange(void *self);
 extern unsigned int EnemyRun_GetWaypointIndex(void *ctx);
-extern void EnemyRun_PickRunChance(void *phys);
 #include "game/KartItemRender.h"
 extern void KartDriver_RenderTimed(void *driver, int pass, int arg);
 extern void TornadoEffect_SubmitRender(void *item);
@@ -216,7 +215,6 @@ void TornadoEffect_SetMatrixRow0_5c(void *,float,float,float),TornadoEffect_SetM
 unsigned char ShadowAreaMgr_QueryPoint(void *,float,float,float);
 void TornadoEffect_TriggerShadowArea(void *),ItemEffectBus_TickTornadoCooldown(void *);
 unsigned char EnemyParam_IsDebugTextOn(void *);
-int PhysicsState_GetPath(void *),PhysicsState_GetWaypointIndex(void *);
 #include "game/Profiler.h"
 }
 extern "C" {
@@ -478,8 +476,8 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     if(EnemyParam_IsDebugTextOn(GetEnemyParam())) {
         int row=self->kartId+0x14;
         float s=self->run.p->GetSpeed()/1000.0f/10.0f;
-        int a=PhysicsState_GetPath(self->run.p);
-        int b=PhysicsState_GetWaypointIndex(self->run.p);
+        int a=self->run.p->GetPath();
+        int b=self->run.p->GetWaypointIndex();
         OverlayText(1,1,row,"GRID %d: speed %6.2f(km/h) line %d-%d",self->kartId,a,b,s);
     }
 }
@@ -502,7 +500,7 @@ void AI_Render(clEnemyThink *self, int arg) {
 void AI_PickRunChance(clEnemyThink *self) {
     clEnemyRunInterface *phys = self->run.p;
     if (phys != 0) {
-        EnemyRun_PickRunChance(phys);
+        phys->PickRunChance();
     }
 }
 

@@ -1658,24 +1658,22 @@ void PhysicsState_RenewLine(clEnemyRunInterface *self) {
 }
 
 /* 0x801EC9AC..0x801ECA14 (was fn_801EC9AC.c) */
-namespace unit_fn_801EC9AC {
 extern "C" {
 extern int EnemyRunChance_Pick(int);
 extern int EnemyRunChance_GetFrames(int);
 extern float EnemyRunChance_GetRate(int);
 extern float lbl_806DA44C;
-void EnemyRun_PickRunChance(clEnemyRunInterface *self) {
+void clEnemyRunInterface::PickRunChance() {
     float value;
-    int id = EnemyRunChance_Pick(self->kartId);
+    int id = EnemyRunChance_Pick(this->kartId);
     if (id != -1) {
-        self->runChanceFrames = EnemyRunChance_GetFrames(id);
+        this->runChanceFrames = EnemyRunChance_GetFrames(id);
         value = EnemyRunChance_GetRate(id);
-        self->runChanceRate = ((value / lbl_806DA44C) / lbl_806DA44C) / lbl_806DA44C;
+        this->runChanceRate = ((value / lbl_806DA44C) / lbl_806DA44C) / lbl_806DA44C;
     }
 }
 
 
-}
 }
 
 /* 0x801EC99C..0x801EC9AC (was PhysicsState.c) */
@@ -1791,11 +1789,10 @@ float clEnemyRunInterface::GetSpeed() { return this->speed; }
 }
 
 /* 0x801EC700..0x801EC734 (was fn_801EC700.c) */
-namespace unit_fn_801EC700 {
 extern "C" {
 
-int PhysicsState_GetPath(clEnemyRunInterface *self) {
-    PathFollower *follower = self->path.p;
+int clEnemyRunInterface::GetPath() {
+    PathFollower *follower = this->path.p;
     if (follower != 0) {
         return follower->GetPath();
     }
@@ -1804,20 +1801,14 @@ int PhysicsState_GetPath(clEnemyRunInterface *self) {
 
 
 }
-}
 
 /* 0x801EC6CC..0x801EC700 (was fn_801EC6CC.c) */
 namespace unit_fn_801EC6CC {
 extern "C" {
 
-typedef struct Holder_801EC6CC {
-    int pad_0_;
-    PathFollower *follower;
-} Holder_801EC6CC;
-
-int EnemyRun_GetWaypointIndex(const Holder_801EC6CC *self) {
-    if (self->follower != 0) {
-        return self->follower->GetWaypointIndex();
+int EnemyRun_GetWaypointIndex(const clEnemyRunInterface *self) {
+    if (self->path.p != 0) {
+        return self->path.p->GetWaypointIndex();
     }
     return -1;
 }
@@ -1827,23 +1818,16 @@ int EnemyRun_GetWaypointIndex(const Holder_801EC6CC *self) {
 }
 
 /* 0x801EC698..0x801EC6CC (was fn_801EC698.c) */
-namespace unit_fn_801EC698 {
 extern "C" {
 
-typedef struct Holder_801EC698 {
-    int pad_0_;
-    PathFollower *follower;
-} Holder_801EC698;
-
-int PhysicsState_GetWaypointIndex(const Holder_801EC698 *self) {
-    if (self->follower != 0) {
-        return self->follower->GetWaypointIndex();
+int clEnemyRunInterface::GetWaypointIndex() const {
+    if (this->path.p != 0) {
+        return this->path.p->GetWaypointIndex();
     }
     return -1;
 }
 
 
-}
 }
 
 
