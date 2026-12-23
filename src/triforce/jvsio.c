@@ -7,6 +7,7 @@
 #define tx g_jvsTx
 #endif
 #include <triforce/jvsio_private.h>
+#include "triforce/jvsio_access.h"
 #include <triforce/jvsio_packet_private.h>
 
 SHARED_BSS JvsCmd cmd;
@@ -957,4 +958,32 @@ void JvsCmd_Init(u32 v) {
         cmd.node[i].charOutType = 0;
         cmd.node[i].hasBackup = 0;
     }
+}
+
+u8* Jvs_GetNodeCountPtr(void) {
+    return &cmd.nodeCount;
+}
+
+u8* Jvs_GetBaseStatusPtr(void) {
+    return &tx.statusHi;
+}
+
+JvsRing* Jvs_GetRings(void) {
+    return tx.ring;
+}
+
+u8* Jvs_GetTxResultPtr(void) {
+    return &tx.result;
+}
+
+JvsNode* Jvs_GetNodes(void) {
+    return cmd.node;
+}
+
+void* Jvs_GetCmdState(void) {
+    return &cmd;
+}
+
+void* Jvs_GetTxState(void) {
+    return &tx;
 }

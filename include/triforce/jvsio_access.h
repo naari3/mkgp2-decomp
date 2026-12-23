@@ -1,7 +1,7 @@
 #ifndef TRIFORCE_JVSIO_ACCESS_H
 #define TRIFORCE_JVSIO_ACCESS_H
 
-/* Functions of src/triforce/jvsio_access.c that other units call, as it defines them. */
+/* The state accessors at the end of src/triforce/jvsio.c that other units call, as it defines them. */
 
 struct JvsRing;
 

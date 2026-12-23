@@ -1389,7 +1389,6 @@ config.libs = [
             Object(Matching, "triforce/jvsio.c"),
             Object(Matching, "triforce/dvdlow_data.c", extra_cflags=["-O4,p", "-inline noauto"]),
             Object(Matching, "triforce/dvdlow.c", extra_cflags=["-O4,p", "-inline noauto"]),
-            Object(Matching, "triforce/jvsio_access.c"),
             Object(Matching, "triforce/dikey.c", extra_cflags=["-O4,p", "-inline noauto"]),
             Object(Matching, "triforce/random.c", extra_cflags=["-O4,p", "-inline noauto"]),
             Object(Matching, "triforce/dvdcmd.c", extra_cflags=["-O4,p", "-inline noauto"]),
