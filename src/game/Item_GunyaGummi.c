@@ -445,7 +445,7 @@ extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float 
 extern void Item_InitLaunchFromKart(float speed, float b, ItemObject *self, void *pos);
 extern void Matrix4_Multiply(Mtx44 a, Mtx44 b, Mtx44 out);
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *joint);
-extern void Mtx_TransposeToMtx44(Mtx44 dst, void *src);
+#include "game/Mtx_TransposeToMtx44.h"
 
 void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
 {

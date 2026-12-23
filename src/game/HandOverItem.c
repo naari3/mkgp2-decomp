@@ -7,7 +7,7 @@
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, void *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 #include "game/KartItem.h"
-extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
+#include "game/Mtx_TransposeToMtx44.h"
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 extern void Mtx44_Inverse_GaussJordan(float dst[4][4], float src[4][4]);
 #ifdef __MWERKS__

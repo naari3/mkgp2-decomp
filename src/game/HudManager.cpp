@@ -70,7 +70,7 @@ HudPart *clRnkDisp_Create(int layer);
 HudPart *clRecDisp_Create(int mode, int layer);
 HudPart *clTimDisp_Create(int layer);
 HudPart *clCoinDisp_Create(int layer);
-HudPart *clTitleDisp2_Create(int layer);
+#include "game/TitleNameHudUpdate.h"
 HudPart *clCrsDisp_Create(int mode, int layer);
 HudPart *clFRnkDisp_Create(int layer);
 HudPart *clMrrDisp2_Create(int layer);
@@ -563,7 +563,6 @@ void EnemyFace_Preload(void);
 void clMrrDisp2_Load(void);
 void clStartNum_Load(void);
 void clStartGo_Load(void);
-void clTitleDisp2_Load(void);
 }
 
 struct HUDListBase {

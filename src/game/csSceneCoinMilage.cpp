@@ -104,7 +104,7 @@ void TexMgr_SetScale(void *t, float sx, float sy);
 void TexMgr_SetPos(void *t, float x, float y);
 void TexMgr_SetTexture(void *t, const char *s, ...);
 void TexMgr_Apply(void *t);
-const char *GetTextureByIdAndLang(int id, int lang);
+#include "game/GetTextureByIdAndLang.h"
 ItemDisplay *ItemDisplay_GetOrCreate(void);
 void ItemDisplay_Start(ItemDisplay *d, int id);
 void ItemDisplay_Stop(ItemDisplay *d);

@@ -32,7 +32,7 @@ extern void CObj_DebugVizPathFlush(void *);
 extern float (*CObj_GetProjMatrix_Cached(void *))[4];
 #include "game/CourseEnvironment.h"
 extern void DrawEffect_TickAndCull(void);
-extern void GXChannel_PushTransform(GXChannel *, float (*)[4]);
+#include "game/extlib.h"
 extern void *GetCourseScene3D(void);
 extern HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 extern void ItemObjectManager_Render(void);
@@ -46,7 +46,7 @@ extern void PSMTXConcat(float (*)[4], float (*)[4], float (*)[4]);
 extern void PSMTXRotRad(float (*)[4], char, float);
 extern void PSMTXScale(float (*)[4], float, float, float);
 #include "game/TransitionEffect.h"
-extern void TransparentDraw_SortAndDispatch(void);
+#include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
 extern void KartPreview_Draw(void *);
 extern void SceneFog_Apply(void);
@@ -68,7 +68,7 @@ extern void CObj_GetInterest(void *, void *);
 extern void CObj_ApplyViewport(void *, void *);
 extern void CObj_LoadIntoGX(void *, void *);
 extern void CObj_GetEyePosition(void *, void *);
-extern void ChallengeGoalCamera_Update(void *, void *, float (*)[4]);
+#include "game/ChallengeGoalCamera.h"
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
 int GetDisplayBufferIndex(void);
@@ -162,7 +162,7 @@ void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 void HUD_RegisterOverlay(void *hud, int id, int arg);
 void ItemObjectManager_Init(void);
 void KartAudioChannel_ResetSEsAndSetFlag(void *o, int flag);
-void PreloadEffectResources(int id);
+#include "game/PreloadEffectResources.h"
 void ProcessSystemTick(int arg);
 void SoundChannels_ClearAll(void);
 #include "game/clItemBoxManager.h"

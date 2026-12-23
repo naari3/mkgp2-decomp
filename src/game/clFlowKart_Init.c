@@ -69,7 +69,7 @@ void PSMTXIdentity(float*);
 void PSMTXConcat(const float*, const float*, float*);
 void PSMTXRotRad(float*, int, float);
 unsigned char RenderObj_ItemStateMachine_Timed(FKDriver*, int, float, float);
-const char* GetTextureByIdAndLang(unsigned int, int);
+#include "game/GetTextureByIdAndLang.h"
 void TexMgr_SetTexture(TextManager*, const char*, ...);
 void TexMgr_SetPos(TextManager*, float, float);
 #include "game/BootDispatcher.h"

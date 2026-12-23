@@ -74,7 +74,7 @@ void KartMovement_EquipItem(void *obj, int item);
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 void Scene3D_SetupProjection(void *scene, float a, float b);
 void HUD_RegisterOverlay(void *hud, int id, int arg);
-void PreloadEffectResources(int id);
+#include "game/PreloadEffectResources.h"
 void NokoNoko_Init(float speed);
 #include "game/SpriteHandle.h"
 void clNormal3D_SetFlags(void *o, unsigned int flags, int arg);
@@ -88,7 +88,7 @@ void DrawEffect_TickAndCull(void);
 void HSD_StateInvalidate(int mask);
 void NokoNoko_Render(void);
 void Object_RenderJObjIfWithinRange(void *o);
-void TransparentDraw_SortAndDispatch(void);
+#include "game/TransparentDraw.h"
 void clDrawMan_SetMaxClipZ(void *dm, float z);
 void clItemBoxManager_Draw(void *m);
 void HudManager_DrawMasked(void *hud, unsigned int mask);
@@ -97,7 +97,7 @@ extern VObj *g_screenEffect;
 extern VObj *g_drawManager;
 extern VObj *g_itemBoxManager;
 extern void Vec3c_Dtor();
-void ClRomTable_PurgeAll(void);
+#include "game/ClRomTable_PurgeAll.h"
 #include "game/MemoryManager_Alloc.h"
 void VfxSlotMgr_Shutdown(void);
 void __destroy_arr(void *block, void *dtor, unsigned long size, unsigned long count);
@@ -216,7 +216,7 @@ Vec3 g_nokoNokoCamEye, g_nokoNokoCamInterest;
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);
 float (*KartDriver_GetKartRootMtx(void *))[4];
-void ChallengeGoalCamera_Update(void *, void *, void *);
+#include "game/ChallengeGoalCamera.h"
 unsigned char KartMovement_CanReceiveItem(void *, int);
 void RenderObj_UseItem(void *, int, int);
 #include "game/LakituStart.h"

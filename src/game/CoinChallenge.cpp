@@ -61,7 +61,7 @@ extern int g_characterId, g_roundIndex, g_ccClass, g_pcbSlotMode, g_courseObject
 
 /* Draw */
 #include "game/clDrawManager.h"
-void TransparentDraw_SortAndDispatch();
+#include "game/TransparentDraw.h"
 void CObj_DebugVizPathFlush(void*);
 #include "game/auto_ONKARTHIT_block.h"
 void Object_RenderJObjIfWithinRange(void*);
@@ -81,7 +81,7 @@ void *GetInputManager();
 InputPlayer *InputMgr_GetPlayer(void *, int);
 unsigned char IsRaceStarted();
 unsigned char NokoNokoChallenge_HandleBrakeInput(void *, int);
-void ChallengeGoalCamera_Update(void *, void *, void *);
+#include "game/ChallengeGoalCamera.h"
 #include "game/LakituStart.h"
 void SpriteLayer_SetResource(void *, int);
 #include "game/SpriteGroupCreate.h"
@@ -116,7 +116,7 @@ void SetPlayerCarObject(void *car);
 void SpriteHandle_Destroy(SpriteHandle *h);
 #include "game/CoinSystem.h"
 void VfxSlotMgr_Shutdown(void);
-void ClRomTable_PurgeAll(void);
+#include "game/ClRomTable_PurgeAll.h"
 #include "game/SceneDrawList.h"
 void SpriteHandle_ResetAll(void);
 #include "game/clRom.h"

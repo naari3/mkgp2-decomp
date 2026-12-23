@@ -20,7 +20,7 @@ extern void ItemTracker_SetTrackPhase(ItemObject *item, int phase);
 #include "game/SoundMgr_SE.h"
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 #include "game/KartItem.h"
-extern void Mtx_TransposeToMtx44(float dst[4][4], float src[3][4]);
+#include "game/Mtx_TransposeToMtx44.h"
 extern void Mtx44_GetTranslation_RowMajor(Vec *out, float mtx[3][4]);
 extern float BuildOrientationFromYaw(float yaw);
 
@@ -513,7 +513,7 @@ extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec *);
 static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
 #define Mtx44_Translate Mtx44_Translate_ByValue
 #endif
-extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
+#include "game/DbgScene_CopyMatrix3x4Transpose.h"
 extern void SpriteSlot_TickAnim(void *slot);
 extern void JointByName_GetWorldPosition(void *out, void *slot, const char *name);
 #ifdef __MWERKS__

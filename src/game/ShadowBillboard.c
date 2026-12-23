@@ -219,7 +219,7 @@ void CObj_LinePath_Step(void *cobj, float (*m)[4], float a, float b, float c);
 void CObj_LoadIntoGX(void *cobj, Vec3f *pos);
 void CObj_SetWorldMatrix(void *cobj, float (*m)[4]);
 float FAbs_FloatAsDouble(float x);
-void Mtx4x4_TransposeTo4x3(const float *src, float (*dst)[4]);
+#include "game/Mtx4x4_TransposeTo4x3.h"
 unsigned int PSMTXInverse(float (*src)[4], float (*dst)[4]);
 void PSMTXMultVec(float (*m)[4], Vec3f *src, Vec3f *dst);
 void ShadowBillboard_LerpMtx4x4(struct ShadowBillboard *sb, const float *target, float t);

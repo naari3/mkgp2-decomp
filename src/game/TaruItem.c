@@ -55,7 +55,7 @@ extern void Mtx44_GetTranslation_RowMajor(void *, void *);
 extern void SoundMgr_PlaySE_Positional(int se, void *pos, int ch);
 extern void Item_PrepareHitRebound(ItemObject *, Vec *, Vec *, unsigned int *);
 extern void ItemHit_Dispatch(ItemObject *, int, int, void *);
-extern void ShellPile_Spawn(ItemObject *, TaruState *);
+#include "game/ShellPile.h"
 extern void Vec3_AddNormalizedXZ(ItemObject *, Vec *, Vec *);
 extern void Vec3_Add_DestFirst(Vec *, Vec *, Vec *);
 extern float BuildOrientationFromYaw(float);
@@ -438,7 +438,6 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
 
 extern void Item_PrepareHitRebound(ItemObject *, Vec *, Vec *, unsigned int *);
 extern void ItemHit_Dispatch(ItemObject *, int, int, void *);
-extern void ShellPile_Spawn(ItemObject *, TaruState *);
 extern void Vec3_AddNormalizedXZ(ItemObject *, Vec *, Vec *);
 extern void Vec3_Add_DestFirst(Vec *, Vec *, Vec *);
 extern float BuildOrientationFromYaw(float);

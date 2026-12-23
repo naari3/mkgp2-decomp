@@ -347,7 +347,7 @@ void ItemObjectManager_Init(void) {
 #include "game/types/ItemObjectManager.h"
 #include "game/ItemGroundProbe.h"
 
-extern void DbgScene_CopyMatrix3x4Transpose(float (*dst)[4], float (*src)[4]);
+#include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #ifdef __MWERKS__
 extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float a, float b);
 #else

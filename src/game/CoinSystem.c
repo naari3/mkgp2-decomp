@@ -31,7 +31,7 @@ int g_coinSparkYIdx;
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 HSD_JObj *Archive_GetRootJObj(void *model);
 HSD_JObj *Object_GetFirstChildJObj(void *model, int idx);
-void Mtx4x4_TransposeTo4x3(const void *src, void *dst);
+#include "game/Mtx4x4_TransposeTo4x3.h"
 void Object_SetColorAlphaOnly(void *model, float alpha, int idx);
 void PSVECAdd(const Vec *a, const Vec *b, Vec *ab);
 double cos(double);
@@ -47,7 +47,7 @@ void CoinRows_DrawTimed(void);
 
 #include "game/types/GXChannel.h"
 
-extern "C" int GXChannel_PushTransform(GXChannel *ch, float (*m)[4]);
+#include "game/extlib.h"
 
 static inline HSD_JObj *JObjNext(HSD_JObj *j)
 {

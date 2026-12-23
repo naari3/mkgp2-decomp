@@ -89,7 +89,7 @@ static inline void RCCameraRelease(clShadow *camera)
 
 extern "C" {
 #include "game/clDrawManager.h"
-void TransparentDraw_SortAndDispatch(void);
+#include "game/TransparentDraw.h"
 void CObj_DebugVizPathFlush(void *);
 void KartItem_RenderPipelinedWithEffects(void *, int);
 #include "game/LakituStart.h"
@@ -138,7 +138,7 @@ extern void CarObject_ApplyInput(RCCar *car, float steer, float accel, float bra
 extern float CarObject_CalcSpeedRatio(RCCar *car);
 extern void CarObject_FrameUpdate(RCCar *car, int arg);
 extern void CarObject_HandleObstacleHit(RCCar *car, ItemObject *info);
-extern void ChallengeGoalCamera_Update(void *goalCam, void *cam, void *mtx);
+#include "game/ChallengeGoalCamera.h"
 #include "game/CourseEnvironment.h"
 extern void *GetInputManager(void);
 extern void HUD_FrameUpdate(void *hud);
@@ -231,7 +231,7 @@ extern void CourseObjectManager_Init();
 extern void HUD_RegisterOverlay(void *hud, int id, int arg);
 extern int IsUraCourseFromSubMode(void);
 extern void ItemObjectManager_Init();
-extern void PreloadEffectResources(int id);
+#include "game/PreloadEffectResources.h"
 extern HSD_LObj *HSD_LObjLoadDesc(void *desc);
 extern void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 extern void Scene3D_SetupProjection(void *scene, float a, float b);

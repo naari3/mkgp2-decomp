@@ -20,7 +20,7 @@ void *operator new(size_t);
 void operator delete(void *) throw();
 
 extern "C" {
-void Mtx4x4_TransposeTo4x3(const void *, void *);
+#include "game/Mtx4x4_TransposeTo4x3.h"
 void *GetEnemyParam();
 extern int g_roundIndex, g_cupId;
 }

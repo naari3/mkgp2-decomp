@@ -181,7 +181,7 @@ unsigned char* SyncSlot_GetHostSend();
 #include "game/clRom.h"
 #include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
-void CourseData_GetOrCreate(int, int, int);
+#include "game/clLineManager.h"
 void* GetCourseDataPtr();
 HSD_LObj *HSD_LObjLoadDesc(void *);
 #include "game/BootDispatcher.h"
@@ -221,8 +221,8 @@ unsigned char ItemSelect_GetSlotItemId(ItemSelect*, int);
 void SetCourseScene3D(clCamera*);
 void HUD_SetTotalLaps(RaceHud*, int);
 void CourseBgm_Load();
-void PreloadEffectResources(int);
-void PreloadItemResources(int);
+#include "game/PreloadEffectResources.h"
+#include "game/PreloadItemResources.h"
 int Item_GetResourceId(int);
 #include "game/SpriteHandle.h"
 void* GetEnemyParam();
@@ -515,7 +515,7 @@ void HudManager_dtor(void *, int);
 
 void ItemObjectManager_Reset(void);
 void VfxSlotMgr_Shutdown(void);
-void ClRomTable_PurgeAll(void);
+#include "game/ClRomTable_PurgeAll.h"
 void Tachometer_Destroy();
 void HitMessageOverlay_Destroy();
 
@@ -671,7 +671,7 @@ void *GetInputManager(void);
 clInputInterface *InputMgr_GetPlayer(void *mgr, int index);
 int GetCoinMilage(PlayerData *playerData);
 void *GetPlayerCarObject(void);
-void CoinJumpFlasher_Toggle(void *car);
+#include "game/ISESlot.h"
 CommKartSlot *RingBuffer_GetKartSlot(int kart);
 void VIWaitForRetrace(void);
 #include "game/TCPConn.h"
@@ -695,7 +695,7 @@ signed char AIItemSlot_GetItemTarget(int slot);
 signed char AIItemSlot_GetItemUse(int slot);
 void *GetRaceContextPtr(void);
 void ItemObjectManager_PerFrameUpdate(void *ctx);
-void RankingMgr_UpdatePositions(void *ai);
+#include "game/ThinkBoxCreate.h"
 #include "game/clObjCollChecker.h"
 long long OSGetTime(void);
 float CalcSoundDirection(void *render, void *path, float *steer, int pathSlot);
@@ -740,7 +740,6 @@ void HudManager_SetBestLapTime(void *hud, float v);
 void HUD_SetRacePosition(void *hud, int pos);
 void HudManager_SetCoinCount(void *hud, int v);
 void HudManager_ShowFinalLap(void *hud);
-void CoinJumpFlasher_SetArmed(void *car, int armed);
 void ItemSelect_Reset(void *sel, int flag);
 int GetKartSlotCharId(int slot);
 void RaceResult_StoreLatest(int charId, int pos, float best, float total);

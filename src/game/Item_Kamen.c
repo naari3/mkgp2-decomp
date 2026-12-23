@@ -11,7 +11,7 @@
 #include "game/clGame.h"
 
 extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
+#include "game/Mtx_TransposeToMtx44.h"
 extern void Mtx44_Inverse_GaussJordan(float dst[4][4], float src[4][4]);
 #ifdef __MWERKS__
 extern void Mtx44_TransformVec3(void *out, float m[4][4], Vec v);

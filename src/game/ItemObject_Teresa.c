@@ -25,7 +25,7 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 extern void JointByName_GetWorldPosition(Vec *out, void *slot, const char *name);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void Effect_ExplosionPiece_Update(unsigned char *self);
-extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
+#include "game/Mtx_TransposeToMtx44.h"
 extern float KartFxParam_GetConst1p5(void *driver);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 

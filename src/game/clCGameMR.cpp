@@ -83,7 +83,7 @@ void Object_RenderJObjEx(void *o, void *node, int mask);
 #include "game/LakituStart.h"
 extern void SuikaBallObj_Render(void *o);
 #include "game/TransitionEffect.h"
-extern void TransparentDraw_SortAndDispatch(void);
+#include "game/TransparentDraw.h"
 extern void __assert(const char *file, int line, const char *cond);
 #include "game/clDrawManager.h"
 extern void HudManager_DrawMasked(void *hud, unsigned int flags);
@@ -93,7 +93,7 @@ extern Deletable *g_drawManager;
 extern const Vec3 g_suikaBallFenceEdges[4][2];
 extern void CObj_GetInterest(void *cobj, Vec3 *v);
 extern void CObj_GetEyePosition(void *cobj, Vec3 *v);
-extern void ChallengeGoalCamera_Update(void *cam, void *cobj, float (*mtx)[4]);
+#include "game/ChallengeGoalCamera.h"
 #include "game/Debug.h"
 extern void *GetInputManager(void);
 extern void HUD_FrameUpdate(void *hud);
@@ -161,7 +161,7 @@ void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 void Scene3D_SetupProjection(void *scene, float a, float b);
 void HUD_RegisterOverlay(void *hud, int id, int arg);
 int MiniGame_GetTimerValue(void);
-void PreloadEffectResources(int id);
+#include "game/PreloadEffectResources.h"
 float *MiniGame_GetCourseData(void);
 void clNormal3D_SetFlags(void *o, unsigned int flags, int arg);
 void *Archive_GetRootJObj(void *o);

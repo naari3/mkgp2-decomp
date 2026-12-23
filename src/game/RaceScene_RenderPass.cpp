@@ -182,7 +182,7 @@ void ProcessSystemTick(const char *msg);
 #include "game/TransitionEffect.h"
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
-void *CourseData_GetOrCreate(int cup, int longRound, int reverse);
+#include "game/clLineManager.h"
 void *GetCourseDataPtr(void);
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
 void *GetRaceContextPtr(void);
@@ -208,8 +208,8 @@ unsigned char *GetKartSlotKartVariant(int slot);
 #include "game/ItemSelect.h"
 void SetCourseScene3D(clCamera *scene);
 void CourseBgm_Load(void);
-void PreloadEffectResources(int set);
-void PreloadItemResources(int item);
+#include "game/PreloadEffectResources.h"
+#include "game/PreloadItemResources.h"
 #include "game/clEnemyParam.h"
 int *AI_GetItemList(void *param, int mode, int cup, int round, int index);
 void PlayStats_OnRaceSceneInit_Stub(void);
@@ -242,8 +242,8 @@ InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 unsigned char IsRaceStarted(void);
 float CalcSoundDirection(void *render, void *path, float *steer, int flag);
 int GetCoinMilage(PlayerData *playerData);
-void CoinJumpFlasher_Toggle(void *car);
-void RankingMgr_UpdatePositions(void *ai);
+#include "game/ISESlot.h"
+#include "game/ThinkBoxCreate.h"
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
 #include "game/clObjCollChecker.h"
 unsigned char LakituStart_UpdateCountdown(void *lakitu);
@@ -273,7 +273,6 @@ void HUD_SetRacePosition(void *hud, int pos);
 void HudManager_SetCoinCount(void *hud, int v);
 void TransitionEffect_Tick(void *fx);
 void HudManager_ShowFinalLap(void *hud);
-void CoinJumpFlasher_SetArmed(void *car, int armed);
 void RaceResult_StoreLatest(int charId, int pos, float best, float total);
 int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
 void SetRaceResultLatestPtr(REG_ARGS1(void *p));
@@ -289,7 +288,7 @@ void clItemBoxManager_Update(void *mgr);
 extern void *g_drawManager;
 
 #include "game/clDrawManager.h"
-void TransparentDraw_SortAndDispatch(void);
+#include "game/TransparentDraw.h"
 void CObj_DebugVizPathFlush(clCamera *scene);
 void IsTimerModeEnabled(void);
 void clCamera_DebugDraw(clCamera *scene);
@@ -298,7 +297,6 @@ void Jyugemu_ReverseFlag_Render(void *p);
 void CourseEnvironment_RenderObjects_Timed(void *p);
 void CourseEnvironment_RenderSubsystemPass2_Timed(void *p);
 void CourseEnvironment_RenderSubsystemPass4_Timed(void *p);
-void AISystem_RenderAll(void *p, int flag);
 void SoundDirection_DebugDraw(void);
 void DrawEffect_TickAndCull(void);
 void clItemBoxManager_Draw(void *mgr);
@@ -313,7 +311,7 @@ void ItemSelect_Dtor(void *p, int flag);
 void HitMessageOverlay_Destroy(void);
 void HudManager_dtor(void *p, int flag);
 void VfxSlotMgr_Shutdown(void);
-void ClRomTable_PurgeAll(void);
+#include "game/ClRomTable_PurgeAll.h"
 void CourseBgm_Free(void);
 #include "game/clRom.h"
 #include "game/MemoryManager_Alloc.h"

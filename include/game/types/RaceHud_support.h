@@ -1,6 +1,8 @@
 #ifndef GAME_TYPES_RACEHUD_SUPPORT_H
 #define GAME_TYPES_RACEHUD_SUPPORT_H
 
+#include "game/misc3d/Backup_Region.h"
+
 #include "game/miyazakishare/DListUtil.h"
 
 #include "game/Rumble.h"
@@ -65,7 +67,6 @@ extern void *g_rankLog;
 void StrPcb_ClearStatusBits(void *p, int bits);
 void SpritePairOwner_dtor(void *p, int flag);
 int TaRecord_GetLastInsertedRank(void);
-unsigned char Card_IsCardInReader(void);
 void SpritePairOwner_SetFrontHandlePos(struct SpritePairOwner *p, float x, float y);
 void SpritePairOwner_SetFrontPos(struct SpritePairOwner *p, float x, float y);
 void SpritePairOwner_Reset(struct SpritePairOwner *p);

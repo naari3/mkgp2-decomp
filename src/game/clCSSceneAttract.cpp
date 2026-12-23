@@ -10,14 +10,19 @@
  *
  * The pages are keyless (their virtuals are defined `inline`, except
  * clCSPartsTitle::Update), so their members are generated in their class
- * actions, last referenced first, as in the target; tools/text_order.json
- * puts clTaskInterface's members and three list helpers back after them.
+ * actions, last referenced first, as in the target, and inside a class in
+ * the order the class body declares them: Release, destructor, Update,
+ * IsDone, Draw (the table keeps the base's slot order). tools/text_order.json
+ * still puts clTaskInterface's members and three list helpers back after
+ * them; what is left to explain is in docs/thread_tips.md, "clCSSceneAttract
+ * order".
  * The member bodies still read the object through their old view structs
  * where that is what matches (a view variable, not a macro); clCSPartsSales,
  * clCSPartsExplain and clCSPartsSales2 had to use their real members.
  * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
  */
 #include "game/ConfettiField.h"
+#include "game/misc3d/Backup_Region.h"
 #include "game/HomingMarker.h"
 #include "game/clFlow.h"
 #include "game/miyazakishare/DListUtil.h"
@@ -112,8 +117,6 @@ void *SceneCache_AcquireModel(void *spr, int phase);
 void *SceneCache_AcquireACamera(void *spr, int phase);
 extern void ObjList_Init(struct List *l);
 extern void CacheList_Init(struct List *l);
-extern unsigned char Backup_IsCardRwAvailable(void);
-int Backup_GetRegion(void);
 char *AmSys_GetInfo(void);
 int isJapanese(void);
 extern unsigned int g_kartStartSlot;
@@ -752,11 +755,11 @@ void *clCSPartsExplain_Create(void);
 #include "game/types/NamCamCapture.h"
 
 struct clCSPartsNamcam : clCSSceneAttract::clTaskInterface {
-    virtual ~clCSPartsNamcam();
     virtual void Release();
+    virtual ~clCSPartsNamcam();
     virtual void Update();
-    virtual void Draw();
     virtual unsigned char IsDone();
+    virtual void Draw();
     int state;
     float t;
     float scroll;
@@ -869,8 +872,8 @@ static inline void *SprCache_Get(SprList *cache, unsigned int key) {
 
 class clCSPartsKart : public clItemBoxResponder {
 public:
-    virtual int Respond(float *x, float *y, float *z);
     virtual ~clCSPartsKart();
+    virtual int Respond(float *x, float *y, float *z);
     KartDrv *robj;
     TornadoFx *effect;
     float mtx[3][4];
@@ -928,11 +931,11 @@ public:
 
 class clCSPartsExplain : public clCSSceneAttract::clTaskInterface {
 public:
-    virtual ~clCSPartsExplain();
     virtual void Release();
+    virtual ~clCSPartsExplain();
     virtual void Update();
-    virtual void Draw();
     virtual unsigned char IsDone();
+    virtual void Draw();
     int state;
     float t;
     float alpha;
@@ -1031,11 +1034,11 @@ List *LayerList_dtor(List *self, short flag);
 
 class clCSPartsSales : public clCSSceneAttract::clTaskInterface {
 public:
-    virtual ~clCSPartsSales();
     virtual void Release();
+    virtual ~clCSPartsSales();
     virtual void Update();
-    virtual void Draw();
     virtual unsigned char IsDone();
+    virtual void Draw();
     int variant;
     int state;
     float t;
@@ -1074,11 +1077,11 @@ public:
 
 class clCSPartsNintendo : public clCSSceneAttract::clTaskInterface {
 public:
-    virtual ~clCSPartsNintendo();
     virtual void Release();
+    virtual ~clCSPartsNintendo();
     virtual void Update();
-    virtual void Draw();
     virtual unsigned char IsDone();
+    virtual void Draw();
     clCSPartsNintendo() {
         state = 0;
         t = 0.0f;
@@ -1105,11 +1108,11 @@ public:
 
 class clCSPartsNamco : public clCSSceneAttract::clTaskInterface {
 public:
-    virtual ~clCSPartsNamco();
     virtual void Release();
+    virtual ~clCSPartsNamco();
     virtual void Update();
-    virtual void Draw();
     virtual unsigned char IsDone();
+    virtual void Draw();
     clCSPartsNamco() {
         state = 0;
         t = 0.0f;
@@ -1132,11 +1135,11 @@ public:
 
 class clCSPartsRanking : public clCSSceneAttract::clTaskInterface {
 public:
-    virtual ~clCSPartsRanking();
     virtual void Release();
+    virtual ~clCSPartsRanking();
     virtual void Update();
-    virtual void Draw();
     virtual unsigned char IsDone();
+    virtual void Draw();
     clCSPartsRanking() {
         state = 0;
         t = 0.0f;
@@ -1154,11 +1157,11 @@ public:
 
 class clCSPartsTitle : public clCSSceneAttract::clTaskInterface {
 public:
-    virtual ~clCSPartsTitle();
     virtual void Release();
+    virtual ~clCSPartsTitle();
     virtual void Update();
-    virtual void Draw();
     virtual unsigned char IsDone();
+    virtual void Draw();
     clCSPartsTitle(int arg, unsigned char flag) {
         lang = Backup_GetRegion();
         state = 0;

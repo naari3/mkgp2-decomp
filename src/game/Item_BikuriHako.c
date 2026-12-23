@@ -167,7 +167,7 @@ extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float 
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float a, float b, ItemObject *self, int flag);
 extern void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub);
-extern void Mtx_TransposeToMtx44(Mtx44 dst, void *src);
+#include "game/Mtx_TransposeToMtx44.h"
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern unsigned char *DrawEffect_SpawnDirect(void *fn);
 extern void SpawnRisingTextAndBurst(void);

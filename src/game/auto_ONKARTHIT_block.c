@@ -34,7 +34,7 @@ int g_coinAlternatingSe[2] = { 7, 8 };
 
 extern void KartMovement_SetReverse(void *, int);
 #include "game/KartAudioChannel.h"
-extern int WrapInRange(int, int, int);
+#include "game/WrapInRange.h"
 extern void DebugOverlay_KartPhysics(void *physics);
 
 #pragma exceptions on
@@ -298,7 +298,7 @@ extern void KartReaction_Front(void *);
 extern void KartReaction_Side(void *);
 extern void MediaBoard_PollCompletion(void *snd, float v);
 extern void MediaBoard_SendAndCheck(void *);
-extern void Mtx4x4_TransposeTo4x3(void *, void *);
+#include "game/Mtx4x4_TransposeTo4x3.h"
 extern void PlayCamera_Dtor();
 extern void PlayCamera_Init();
 extern void RankLog_OnHit(void *, int);

@@ -297,7 +297,7 @@ void Timer_Decrement();
 unsigned char ServiceButton_Handler();
 void Profiler_ResetWriteIndex();
 void *GetInputManager();
-int WrapInRange(int, int, int);
+#include "game/WrapInRange.h"
 #include "game/StrPcbDevice.h"
 unsigned char BootConfigFlag_Get();
 const char *StrPcb_GetErrorCodeString(void *);

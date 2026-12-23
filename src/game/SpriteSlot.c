@@ -186,7 +186,7 @@ static inline void Mtx44_Translate_ByValue__KartDriver_BuildJoint12EulerTransfor
 #define Mtx44_Translate Mtx44_Translate_ByValue__KartDriver_BuildJoint12EulerTransform
 #endif
 extern void Matrix4_Multiply(float a[4][4], float b[4][4], float dst[4][4]);
-extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
+#include "game/DbgScene_CopyMatrix3x4Transpose.h"
 extern void PSMTXScale(float m[3][4], float x, float y, float z);
 extern void PSMTXConcat(float a[3][4], float b[3][4], float ab[3][4]);
 

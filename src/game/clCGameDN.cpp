@@ -89,7 +89,7 @@ void Scene3D_SetupProjection(void *scene, float a, float b);
 void HUD_RegisterOverlay(void *hud, int id, int arg);
 void SetCourseScene3D(void *scene);
 int MiniGame_GetTimerValue(void);
-void PreloadEffectResources(int id);
+#include "game/PreloadEffectResources.h"
 float *MiniGame_GetCourseData(void);
 void clCSModel_SetScreenScale(void *obj, float a, float b);
 void clCSModel_SetScale(void *obj, float x, float y, float z);
@@ -201,7 +201,7 @@ extern VObj *g_drawManager;
 void WeatherSystem_Dtor(VObj *w, int del);
 void SetPlayerCarObject(void *car);
 void VfxSlotMgr_Shutdown(void);
-void ClRomTable_PurgeAll(void);
+#include "game/ClRomTable_PurgeAll.h"
 void *GetRaceContextPtr(void);
 void SpriteHandle_ResetAll(void);
 }
@@ -886,7 +886,7 @@ extern "C" {
 extern VObj *g_drawManager;
 extern VObj *g_screenEffect;
 extern VObj *g_itemBoxManager;
-void TransparentDraw_SortAndDispatch(void);
+#include "game/TransparentDraw.h"
 void CObj_DebugVizPathFlush(clCamera *scene);
 #include "game/CourseEnvironment.h"
 void ItemSelectChildSprite_Draw(void *p);
@@ -981,7 +981,7 @@ unsigned char RenderObj_UseItem(void *ro, int a, int b);
 float KartMovement_GetVelocityMagnitude(void *ro);
 float *KartMovement_GetVelocityPtr(void *ro);
 float Vec3_Dot(const void *a, const Vec3 *b);
-void ChallengeGoalCamera_Update(void *cam, void *view, float *mtx);
+#include "game/ChallengeGoalCamera.h"
 unsigned char Terrain_GetGroundHeight(Vec3 *pos, float *height, int a, int b);
 void JumpDistanceMode_PredictLanding(clCGameDN *self);
 struct CoinStep { int threshold; int coins; };
