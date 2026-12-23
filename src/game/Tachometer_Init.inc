@@ -13,7 +13,6 @@ extern const float lbl_806D4E7C;
 extern const float lbl_806D4E80;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-#define TACH_IDX g_tachUnit
 extern const float lbl_806D4E68;
 #define TACH_ZERO lbl_806D4E68
 
@@ -34,7 +33,7 @@ extern "C" int Tachometer_Init(void)
         return 0;
     }
     g_tachometer_isInitialized = 1;
-    TACH_IDX = g_backupData.speedKmh;
+    g_tachUnit = g_backupData.speedKmh;
     g_tachometer_ccOffset = (g_ccClass == CCCLASS_50) ? 0 : 6;
     g_tachometer_coinTier = 0;
     g_tachometer_coinCount = 0;
@@ -45,24 +44,24 @@ extern "C" int Tachometer_Init(void)
     g_tachometer_slideX = TACH_ZERO;
     g_tachometer_maxSpeedRef = lbl_806D4E7C;
     Tachometer_UpdateDisplaySpeed(TACH_ZERO, lbl_806D4E80);
-    PreloadResource(g_tachGlyphRes[0][TACH_IDX]);
+    PreloadResource(g_tachGlyphRes[0][g_tachUnit]);
     needle = g_tachGlyphRes[2];
-    PreloadResource(needle[TACH_IDX]);
+    PreloadResource(needle[g_tachUnit]);
     digit = g_tachGlyphRes[28];
-    PreloadResource(digit[TACH_IDX]);
+    PreloadResource(digit[g_tachUnit]);
     {
         ResCtrl rc;
-        rc.resId = g_tachGlyphRes[0][TACH_IDX];
+        rc.resId = g_tachGlyphRes[0][g_tachUnit];
         g_tachSprites[1] = (unsigned int)SpriteHandle_CreateDefault(&rc, 4);
     }
     {
         ResCtrl rc;
-        rc.resId = needle[TACH_IDX];
+        rc.resId = needle[g_tachUnit];
         g_tachSprites[0] = (unsigned int)SpriteHandle_CreateDefault(&rc, 4);
     }
     {
         ResCtrl rc;
-        rc.resId = digit[TACH_IDX];
+        rc.resId = digit[g_tachUnit];
         for (i = 2; i < 5; i++) {
             g_tachSprites[i] = (unsigned int)SpriteHandle_CreateDefault(&rc, 4);
         }

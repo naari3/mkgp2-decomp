@@ -32,13 +32,12 @@ extern unsigned int g_tachSprites[];
  * [  0] 0x800AB324 size:0x398   global Tachometer_RenderDigits
  */
 
-#define TACH_UNIT g_tachUnit /* 1 = raw, else scaled */
 
 static inline int Tach_GlyphRes(int glyph) {
     if (glyph < 0 || glyph >= 38) {
         return 0;
     }
-    return g_tachGlyphRes[glyph][TACH_UNIT];
+    return g_tachGlyphRes[glyph][g_tachUnit];
 }
 
 #pragma exceptions on
@@ -57,7 +56,7 @@ int Tachometer_RenderDigits(void) {
     }
     if (g_gameMode != GAMEMODE_VS) {
         float v;
-        if (TACH_UNIT == 1) {
+        if (g_tachUnit == 1) {
             v = g_tachometer_displaySpeed * lbl_806D4E48;
         } else {
             float q = g_tachometer_displaySpeed / lbl_806D4E4C;
@@ -97,4 +96,3 @@ int Tachometer_RenderDigits(void) {
     return 1;
 }
 #pragma exceptions reset
-#undef TACH_UNIT
