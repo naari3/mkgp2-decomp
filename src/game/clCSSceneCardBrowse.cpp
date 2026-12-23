@@ -6,6 +6,7 @@
  */
 
 #include "game/Rumble.h"
+#include "game/MenuInput.h"
 #include "game/GameIds.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/clCSSceneCardBrowse.h"
@@ -50,7 +51,6 @@ void UiSE_Decide2(void);
 void UiSE_SelectChange(void);
 void clMnTimeSprTask_SetTimer(clMnTimeSprTask *obj, int t);
 void UiSE_CursorMove(void);
-extern struct InputState *g_pInputState;
 const char *GetTextureByIdAndLang(int id, int lang);
 extern int Item_GetIconSprite(int, int);
 extern int Item_GetTier(int);
@@ -109,13 +109,6 @@ static const int optionThresholds[17] = {
 };
 
 
-static inline InputState *input_state(void)
-{
-    if (g_pInputState == 0) {
-        return 0;
-    }
-    return g_pInputState;
-}
 
 static inline InputPlayer *player0(void)
 {
@@ -779,8 +772,8 @@ extern "C" void CardBrowse_DrawTimeAttackData(clCSSceneCardBrowse *self, int lay
 extern "C" void CardBrowse_UpdatePage(clCSSceneCardBrowse *self, int mode) {
     switch (mode) {
     case clCSSceneCardBrowse::PAGE_BASIC:
-        if (input_state()) {
-            int dir = input_state()->dir;
+        if (MenuInput_Get()) {
+            int dir = MenuInput_Get()->dir;
             if (dir == 1) {
                 if (self->volume < 4) {
                     UiSE_CursorMove();
@@ -814,8 +807,8 @@ extern "C" void CardBrowse_UpdatePage(clCSSceneCardBrowse *self, int mode) {
         if ((self->blink += 1.0f) >= 240.0f) self->blink = 0.0f;
         break;
     case clCSSceneCardBrowse::PAGE_ITEM:
-        if (input_state()) {
-            int dir = input_state()->dir;
+        if (MenuInput_Get()) {
+            int dir = MenuInput_Get()->dir;
             if (dir == 1) {
                 UiSE_CursorMove();
                 self->selItem++;
