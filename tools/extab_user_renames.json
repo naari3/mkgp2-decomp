@@ -11367,10 +11367,10 @@
     "@219": "@eti_80026E10",
     "@225": "@etb_80011DEC",
     "@226": "@eti_80026E1C",
-    "@276": "@etb_80011DF4",
-    "@277": "@eti_80026E28",
-    "@282": "@etb_80011DFC",
-    "@283": "@eti_80026E34"
+    "@274": "@etb_80011DF4",
+    "@275": "@eti_80026E28",
+    "@280": "@etb_80011DFC",
+    "@281": "@eti_80026E34"
   },
   "src/game/BananaField.c": {
     "__ct__11BananaFieldFi": "BananaPositionData_Init",
