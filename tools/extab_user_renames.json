@@ -1511,7 +1511,6 @@
     "__dt__21KartEffectFadeTransitFv": "KartEffectFadeTransit_Dtor",
     "__dt__10PlayCameraFv": "PlayCamera_Dtor",
     "__dt__13TornadoEffectFv": "VisualEffectHolder_Dtor",
-    "__dt__8InputCmdFv": "InputCmd_Dtor",
     "__dt__10KartDriverFv": "KartDriver_Dtor",
     "__dt__16KartAudioChannelFv": "AudioChannel_DtorWithSeStop",
     "__ct__Q23std34_RefCountedPtr<c,Q23std9_Array<c>>FPc": "SharedPtr_Init",
@@ -2123,7 +2122,6 @@
     "@1027": "@eti_80020B40"
   },
   "src/game/cmd.cpp": {
-    "__dt__8InputCmdFv": "InputCmd_Dtor",
     "__ct__18InputCmdSampleViewFv": "InputCmdSampleView_ctor",
     "__nwa__FUl": "AllocArray",
     "__dla__FPv": "MemoryManager_Free",

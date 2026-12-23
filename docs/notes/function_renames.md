@@ -599,6 +599,7 @@ KartItemSubObject_Dtor	__dt__12C7ItemOwnersFv
 KartItemSubObject_Ctor	__ct__12C7ItemOwnersFPv
 EffectSpeed_Init	__ct__14SpeedInitOwnerFPv
 EffectSpeed_Dtor	__dt__14SpeedInitOwnerFv
+InputCmd_Dtor	__dt__8InputCmdFv
 ```
 
 ## Kept as they are (12-23)

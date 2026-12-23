@@ -1136,7 +1136,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     VisualEffectHolder_Dtor(tornado, 1);
     AudioChannel_DtorWithSeStop(audio, 1);
     KartPreview_dtor(rival, 1);
-    InputCmd_Dtor(cmd, 1);
+    delete cmd;
     g_raceCamera = 0;
     if (m60 != 0) {
         delete m60;
