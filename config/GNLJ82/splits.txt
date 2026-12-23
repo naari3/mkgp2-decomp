@@ -3337,9 +3337,6 @@ game/DisplayBuffer.c:
 	.bss        start:0x806795B8 end:0x80679698
 	.sdata2     start:0x806DA6A8 end:0x806DA6B0
 
-game/autodata/sdata2_806DA6B0.c:
-	.sdata2     start:0x806DA6B0 end:0x806DA700
-
 game/clTPLLoad.cpp:
 	extab       start:0x800174F4 end:0x80017538
 	extabindex  start:0x80028ED4 end:0x80028F1C
@@ -3348,10 +3345,7 @@ game/clTPLLoad.cpp:
 	.data       start:0x804E54F0 end:0x804E5518
 	.bss        start:0x80679698 end:0x806796F0
 	.sdata      start:0x806D0090 end:0x806D00A0
-	.sdata2     start:0x806DA700 end:0x806DA708
-
-game/autodata/sdata2_806DA708.c:
-	.sdata2     start:0x806DA708 end:0x806DA710
+	.sdata2     start:0x806DA6B0 end:0x806DA710
 
 game/G2DLoad.cpp:
 	extab       start:0x80017538 end:0x80017688
