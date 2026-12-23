@@ -15,11 +15,6 @@
 extern "C" {
 
 
-
-
-
-
-
 #define PAIR(a, b) (p->unlockFlags[a] == 1 && p->unlockFlags[b] == 1)
 
 static inline int ExcludePairs(PlayerData *p, int n) {
@@ -40,8 +35,6 @@ static inline int ExcludePairs(PlayerData *p, int n) {
     }
     return n;
 }
-
-
 
 
 #pragma push
@@ -491,7 +484,6 @@ static inline void GrantMilageItem(int character) {
 
 #pragma push
 #include "game/types/PlayerData.h"
-extern int isJapanese(void);
 extern void *memset(void *, int, unsigned long);
 
 #pragma pop

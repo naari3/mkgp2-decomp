@@ -554,8 +554,6 @@ C_REGION_BEGIN
 /* Initialize the sprite slot and start the first model animation. */
 C_REGION_END
 
-void* operator new(size_t);
-void operator delete(void*);
 
 extern "C" {
 

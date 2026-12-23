@@ -274,7 +274,6 @@ extern "C" int PlayerData_ReadCardVersion(void *self, u8 *raw) {
 /* ---- PlayerData_LoadFromCard.cpp ---- */
 #pragma push
 extern "C" {
-void DebugPrintf(const char *, ...);
 void *memcpy(void *, const void *, unsigned long);
 int PlayerData_ReadCardVersion(void *, u8 *);
 int bitpack_get_used_bytes(void *);
@@ -344,8 +343,6 @@ typedef unsigned short u16;
 #include "game/types/Bitpack.h"
 
 extern "C" {
-extern void DebugPrintf(const char *, ...);
-extern void *memset(void *, int, unsigned long);
 extern void *memcpy(void *, const void *, unsigned long);
 extern int bitpack_get_used_bits(void *);
 extern int bitpack_get_used_bytes(void *);
@@ -507,7 +504,6 @@ void PlayerData::IncStreak() {
         this->streak = 31;
     }
 }
-
 
 
 int PlayerData::GetCupRank(int cc, int cup) {

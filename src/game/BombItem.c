@@ -340,7 +340,6 @@ void BombExplosion_UpdateShockwaveVfx(ItemObject *self, void *mtx)
 }
 
 extern void DrawEffect_NoopUpdate(unsigned char *self);
-extern void SpriteSlot_Container_Free(ItemObject *self);
 
 void BombExplosion_InitOrDestroy(ItemObject *self)
 {
@@ -398,7 +397,6 @@ typedef float Mtx34[3][4];
 extern void BombExplosion_InitOrDestroy(ItemObject *self);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void Mtx_Lerp(Mtx34 *dst, Mtx34 *a, Mtx34 *b, float t);
 
 void BombItem_Tick(ItemObject *self)

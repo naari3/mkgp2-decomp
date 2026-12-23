@@ -167,7 +167,6 @@ extern void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs);
 #include "game/types/clInputInterface.h"
 
 
-
 typedef struct BiribiriCoinRank {
     int time;
     int coins;
@@ -470,7 +469,6 @@ extern "C" {
 /* --- Lakitu archive (tail of the scene's .rodata) --- */
 
 
-
 /* === extracted from auto_BiribiriLand_Destroy_text === */
 /* Copy into the TU between forward decls and function bodies; */
 /* keep emit order = target section layout (do not sort). */
@@ -586,7 +584,6 @@ void CourseObjectManager_Init(void);
 #include "game/clGameMain.h"
 struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/clItemBoxManager.h"
-void Vec3_Normalize(Vec *src, Vec *dst);
 #include "game/PreloadEffectResources.h"
 extern const char *g_biribiriObjFiles[];
 }
@@ -637,7 +634,6 @@ struct BLObstacles {
         }
     }
 };
-
 
 
 clCGamePC::clCGamePC() {

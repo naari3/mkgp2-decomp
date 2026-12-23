@@ -684,7 +684,6 @@ void *GetRaceContextPtr(void);
 void ItemObjectManager_PerFrameUpdate(void *ctx);
 #include "game/ThinkBoxCreate.h"
 #include "game/clObjCollChecker.h"
-long long OSGetTime(void);
 float CalcSoundDirection(void *render, void *path, float *steer, int pathSlot);
 unsigned char IsRaceStarted(void);
 void ItemBox_ProcessPickup(void *sel, void *car, int a, unsigned int held, int local, float steer);

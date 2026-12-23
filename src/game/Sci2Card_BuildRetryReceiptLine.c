@@ -618,8 +618,6 @@ return line;
 }
 
 /* ==== game/Sci2Card_WriteTrackData.c (0x80095c5c) ==== */
-unsigned char Sci2Card_PrintReceipt_PollState(void);
-unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, unsigned char header, unsigned char retry);
 extern int g_cardReceiptMode;
 extern int g_cardReceiptLine;
 extern unsigned char g_cardCmdResult;

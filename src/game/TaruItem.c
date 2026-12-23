@@ -198,7 +198,6 @@ extern int SoundMgr_CountActiveSEInstances(int se);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
-extern void SoundMgr_PlaySE_Positional(int se, void *pos, int ch);
 /* the call sites that pass the position by value; the parameter is laid out like the argument copy */
 static inline void SoundMgr_PlaySE_Positional_ByValue(int se, Vec pos, int ch) { SoundMgr_PlaySE_Positional(se, &pos, ch); }
 #ifdef __MWERKS__
@@ -430,10 +429,6 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern void Item_PrepareHitRebound(ItemObject *, Vec *, Vec *, unsigned int *);
-extern void ItemHit_Dispatch(ItemObject *, int, int, void *);
-extern void Vec3_AddNormalizedXZ(ItemObject *, Vec *, Vec *);
-extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *);
 extern char g_taruJointName[], g_taruShardJointName[];
 void TaruItem_Dispatch_25(ItemObject *item)

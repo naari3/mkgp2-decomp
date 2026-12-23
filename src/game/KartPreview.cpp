@@ -344,13 +344,9 @@ extern void HSD_JObjClearFlags(HSD_JObj *jobj, int flags);
 extern void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 extern void Object_DtorWithGXSync(void *obj, int flag);
 
-extern void PreviewLight_Release(void);
-extern int PreviewLight_Acquire(void);
 
 }
 
-void *operator new(size_t size);
-void operator delete(void *p);
 
 #include "game/types/clCSKartModel.h"
 

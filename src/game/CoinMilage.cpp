@@ -266,7 +266,6 @@ extern int winBonus;
 extern float g_totalRaceTime;
 #include "game/RoundResult.h"
 
-int GetCoinMilage(void *playerData);
 
 static inline int TimeRank(float d) {
     if (d < 0.0f) {
@@ -373,8 +372,6 @@ int CalcEarnedCoins(void) {
 /* The coin ticket and milestone tables and their lookups. */
 /* --- owned .data 0x804EDB40..0x804EDB90 (tools/own_data.py) --- */
 #include "game/types/CoinTimeTable.h"
-
-
 
 
 #include "game/types/RankSlot.h"

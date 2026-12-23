@@ -347,7 +347,6 @@ void SetAnimState(void *obj, int state, int param, unsigned char loop,
 #include "game/types/KartDriver.h"
 #include "game/types/KartHelper.h"
 
-void ItemEffectState_Init(void *state, int id);
 
 unsigned char Input_IsItemButtonPressed(void *input);
 int RenderObj_UseItem(struct KartDriver *kart, unsigned char force, unsigned char throwBack);
@@ -393,7 +392,6 @@ int ItemHandler_Star(KartDriver *kart, void *input)
 #include "game/types/KartDriver.h"
 #include "game/types/KartHelper.h"
 
-void ItemEffectState_Init(void *state, int id);
 
 #include "game/types/ItemPick.h"
 
@@ -435,7 +433,6 @@ int KartItem_TickEffectStage_a(KartDriver *kart)
 #include "game/types/KartDriver.h"
 #include "game/types/KartHelper.h"
 
-void ItemEffectState_Init(void *state, int id);
 
 #include "game/types/ItemPick.h"
 
@@ -490,7 +487,6 @@ int ItemHandler_Shell(KartDriver *kart)
 #include "game/types/KartDriver.h"
 #include "game/types/KartHelper.h"
 
-void ItemEffectState_Init(void *state, int id);
 
 #include "game/types/Vec3f.h"
 
@@ -548,8 +544,6 @@ int KartItem_TickEffectStage_b(KartDriver *kart)
 #include "game/types/KartDriver.h"
 #include "game/types/KartHelper.h"
 
-void ItemEffectState_Init(void *state, int id);
-
 
 int KartItem_TickStunStateMachine(KartDriver *kart)
 {
@@ -580,7 +574,6 @@ int KartItem_TickStunStateMachine(KartDriver *kart)
 #include "game/types/KartDriver.h"
 #include "game/types/KartHelper.h"
 
-void ItemEffectState_Init(void *state, int id);
 
 #include "game/types/Vec3f.h"
 
@@ -633,8 +626,6 @@ int KartItem_TickTrailingFx(KartDriver *kart)
 
 #include "game/types/KartDriver.h"
 #include "game/types/KartHelper.h"
-
-void ItemEffectState_Init(void *state, int id);
 
 
 int RenderObj_CleanupItem(KartDriver *kart, void *arg)
@@ -832,7 +823,6 @@ unsigned int GetAnimState(KartDriver *km) {
  * Cancel the held item and queue the default animation, 0x8003F668..0x8003F77C.
  */
 
-void ItemEffectState_Init(void *state, int id);
 
 static inline void CancelCurrentItem(KartDriver *kart) {
     int slot = kart->currentISESlot;
@@ -1281,7 +1271,6 @@ extern float g_kartAnimHoldShellSpeed;
 extern float g_kartAnimHoldShellBlendIn;
 extern float g_kartAnimHoldShellBlendOut;
 extern float g_kartAnimHoldShellWeight;
-void ItemEffectState_Init(void *state, int id);
 static inline int GetItemKind(int id) {
 return ItemClass_LookupBounded(id)->category;
 }
@@ -1412,7 +1401,6 @@ kart->chargeIconPending = 0;
 return 1;
 }
 
-void ItemEffectState_Init(void *state, int id);
 
 int KartItem_CancelIfNotForced(KartDriver *kart) {
 int item;
@@ -1446,10 +1434,7 @@ extern float g_kartAnimKnockdownSpeed;
 extern float g_kartAnimKnockdownBlendIn;
 extern float g_kartAnimKnockdownBlendOut;
 extern float g_kartAnimKnockdownWeight;
-void ItemEffectState_Init(void *state, int id);
 CharacterEntry *GetCharacterDataEntry(int id);
-void JObj_Hide(void *character, void *joint, unsigned int flags);
-void JObj_Show(void *character, void *joint, unsigned int flags);
 
 void KartMovement_ResetOnTimeout(KartDriver *kart) {
 if (kart->iseActive == 1) {
@@ -1712,8 +1697,6 @@ out[3][2] = m[2][3];
 typedef struct HSD_AObj HSD_AObj;
 typedef struct HSD_DObj HSD_DObj;
 typedef struct HSD_RObj HSD_RObj;
-extern void __assert(const char *file, int line, const char *expr);
-extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 static inline unsigned char HSD_JObjMtxIsDirty_p8(HSD_JObj *jobj)
 {
 unsigned char result;
@@ -2107,7 +2090,6 @@ extern float PSVECSquareDistance(const Vec *a, const Vec *b);
 #include "game/Cull_SphereInFrustum.h"
 extern unsigned char IsRaceStarted(void);
 extern void Object_RenderJObjTree(void *obj, int flags);
-extern void Object_DriveAnimMatrix(void *obj);
 inline unsigned char KartDriver::IsHidden() {
 return (this->itemBus->mask & 0x8000000000ULL) == 0 ? 0 : 1;
 }
@@ -2567,7 +2549,6 @@ extern int g_cupId,g_roundIndex;
 extern const char *g_jointNameInfo,*g_jointNameHandNull,*g_jointNameHandGoo,*g_jointNameHandPa,*g_jointNameHead;
 int HeapStats_DumpForTag(const char *,int);
 KartModelFiles *GetKartModelNameEntry(int,int);
-CharacterEntry *GetCharacterDataEntry(int);
 void *GetRaceContextPtr(void);
 int RaceContextSlot_AllocDriver(void *,int,int,void*,KartDriver*,int);
 int RaceSlot_SetDriverPtr(int,KartDriver*);

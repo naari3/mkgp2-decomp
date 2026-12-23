@@ -663,14 +663,12 @@ typedef ResourceSlot ResEntry;
 #include "game/types/LList.h"
 
 
-
 #include "game/types/ResCtrl.h"
 
 #include "game/types/SpriteHandle.h"
 
 extern "C" {
 void GXSetCullMode(int);
-void GXSetProjectionv(const float *p);
 void GXSetScissor(unsigned int, unsigned int, unsigned int, unsigned int);
 void GXSetViewport(float, float, float, float, float, float);
 void HSD_StateInvalidate(int);
@@ -718,7 +716,6 @@ int g_spriteResRefCounts[600];
 SpriteHandle g_SpriteHandlePool[500];
 int g_spriteHandleTypeCounts[8];
 void SpriteHandle_DrawAllLayers(void);
-void SpriteHandle_Begin2D(unsigned char a);
 void SpriteHandle_RecomputeCull(int h);
 void SpriteLayer_SetResource(int h, int id);
 void SpriteHandle_DrawLayerMask(unsigned int mask);
