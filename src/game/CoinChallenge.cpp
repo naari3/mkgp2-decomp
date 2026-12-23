@@ -68,7 +68,7 @@ void CObj_DebugVizPathFlush(void*);
 void Object_RenderJObjIfWithinRange(void*);
 #include "game/CourseEnvironment.h"
 void CoinRows_DrawTimed();
-void clItemBoxManager_Draw(void*);
+#include "game/clItemBoxManager.h"
 void DrawEffect_TickAndCull();
 void clDrawMan_EndFrame_NoOp(void*);
 void clDrawMan_Buckets_Dispatch(void*);
@@ -134,7 +134,6 @@ void SoundChannels_ClearAll(); void ItemObjectManager_Init();
 void CourseObjectManager_Init(); void SetReverseRoundFlag(unsigned char);
 void* GetCourseDataPtr(); HSD_LObj* HSD_LObjLoadDesc(void*);
 void ProcessSystemTick(int);
-void* SoundDriver_GetOrCreate(void*);
 int GetStartPosition(int,float*,float*,float*); float GetCourseStartYaw();
 int GetDisplayBufferIndex();
 struct CICar;
