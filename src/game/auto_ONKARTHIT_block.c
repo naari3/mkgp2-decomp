@@ -1,25 +1,16 @@
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /* ---- was CarObject_Head.c (0x80049F3C) ---- */
-/* The C part sees CarObject, KartDriver and ItemEffectBus through these views: KartDriver.h names
- * `struct clHitReaction` (and the others `struct KartDriver`), which as C tags would clash with the classes the
- * C++ part below defines. */
-typedef struct CarKartView {
-    char pad_000[0x1F8];
-    /* 0x1F8 */ int chara;
-    char pad_1FC[0x304 - 0x1FC];
-    /* 0x304 */ struct CarItemBusView *itemBus;
-} CarKartView;
-typedef struct CarHeadView {
-    /* 0x000 */ char pad_000[0x24];
-    /* 0x024 */ void *soundCtrl;
-    /* 0x028 */ void *movement;  /* KartMovement (kart physics) */
-    /* 0x02C */ struct CarKartView *driver;
-    /* 0x030 */ char pad_030[0xFD - 0x30];
-    /* 0x0FD */ unsigned char coinSePending;  /* CoinEvent_PlayResultSE clears it */
-    /* 0x0FE */ char pad_0FE[0x109 - 0xFE];
-    /* 0x109 */ unsigned char resultSePlayed;  /* CoinEvent_PlayResultSE sets it */
-} CarHeadView;
+/* The headers go in as C++: KartDriver.h names `struct clHitReaction`, which as a C tag would clash with
+ * the class the C++ part below defines. Vec3 stays a C struct. */
+#include "game/types/Vec3.h"
+#pragma cplusplus on
+#include "game/KartMovement.h"
+#include "game/types/KartDriver.h"
+#include "game/ItemEffectBusPrivate.h"
+#include "game/types/CarObject.h"
+#pragma cplusplus reset
+#include "game/types/SpeedTable.h"
 
 void *g_screenEffect;
 unsigned int g_playerCarObject;
@@ -39,11 +30,11 @@ extern void DebugOverlay_KartPhysics(void *physics);
 
 #pragma exceptions on
 
-void CarObject_SetReverse(CarHeadView *self, int v) {
+void CarObject_SetReverse(CarObject *self, int v) {
     KartMovement_SetReverse(self->movement, v);
 }
 
-void CoinEvent_PlayResultSE(CarHeadView *self, int result) {
+void CoinEvent_PlayResultSE(CarObject *self, int result) {
     int se;
     if (self->driver->chara == 12) {
         if (result == 0) se = 0x13; else se = 4;
@@ -55,7 +46,7 @@ void CoinEvent_PlayResultSE(CarHeadView *self, int result) {
     self->coinSePending = 0;
 }
 
-void CoinEvent_PlayAlternatingSE(CarHeadView *self) {
+void CoinEvent_PlayAlternatingSE(CarObject *self) {
     if (g_coinSeAlternateInit == 0) {
         g_coinSeAlternate = 0;
         g_coinSeAlternateInit = 1;
@@ -64,22 +55,17 @@ void CoinEvent_PlayAlternatingSE(CarHeadView *self) {
     SoundObj_PlaySE(self->soundCtrl, g_coinAlternatingSe[g_coinSeAlternate]);
 }
 
-void CoinEvent_PlaySE_0x13(CarHeadView *self) {
+void CoinEvent_PlaySE_0x13(CarObject *self) {
     SoundObj_PlaySE(self->soundCtrl, 0x13);
 }
 
 void DebugOverlay_KartPhysicsForLocalPlayer(void) {
     if (g_playerCarObject != 0) {
-        DebugOverlay_KartPhysics(((CarHeadView *)g_playerCarObject)->movement);
+        DebugOverlay_KartPhysics(((CarObject *)g_playerCarObject)->movement);
     }
 }
 #pragma exceptions reset
 /* ---- was ItemUse_Gateway.c (0x8004A0A4): reads this unit's pool (0.1f) ---- */
-typedef struct CarItemBusView {
-    char pad_00[0x10];
-    /* 0x10 */ unsigned long long mask;
-} CarItemBusView;
-
 typedef struct ItemGuardHolder {
     unsigned char pad[4];
     void *guard;
@@ -89,7 +75,7 @@ typedef struct KartItemUser {
     unsigned char pad_00[0x10];
     int player;
     unsigned char pad_14[0x18];
-    CarKartView *movement;
+    KartDriver *movement;
     unsigned char pad_30[0x10];
     ItemGuardHolder *guards;
     unsigned char pad_44[0xC];
@@ -107,7 +93,7 @@ extern unsigned char RenderObj_UseItem(void *, unsigned char, unsigned char);
 #include "game/ItemAlias.h"
 extern void RankLog_OnPlayerVictory(void *, int, int);
 
-static inline unsigned char has_flag(CarItemBusView *flags, unsigned long long mask) {
+static inline unsigned char has_flag(ItemEffectBus *flags, unsigned long long mask) {
     unsigned char result;
 
     if ((flags->mask & mask) == 0) {
@@ -596,14 +582,6 @@ extern unsigned int __vt__11clCarObject[];
  * [105] 0x80052D40 size:0x7C    global __dt__25AIOwn<16KartAudioChannel>Fv
  * [106] 0x80052DBC size:0x164   global KartMovement_UpdateBoostVisualBlend
  */
-
-#include "game/types/Vec3.h"
-#pragma cplusplus on
-#include "game/KartMovement.h"
-#include "game/types/KartDriver.h"
-#include "game/ItemEffectBusPrivate.h"
-#pragma cplusplus reset
-#include "game/types/SpeedTable.h"
 
 /* --- struct views for promoted fns --- */
 typedef struct KartItemHitSEView {

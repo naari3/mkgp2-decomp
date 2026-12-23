@@ -6051,3 +6051,19 @@ copies with guessed names. Method that kept every step byte-identical:
   (ItemModelTables.c) and g_zoneObjects_<first model> (CourseEnvironment).
   The small `.bss`/`.sdata` ones left are mostly only ever reset, which says
   nothing about what they hold.
+
+## car.cpp (auto_ONKARTHIT_block.c) and the shared kart headers
+
+- The C part reads KartMovement, KartDriver, ItemEffectBus and CarObject
+  through their headers, included at the top under `#pragma cplusplus on`
+  (`reset` after). In C mode KartDriver.h's `struct clHitReaction` clashes
+  with the class the C++ part defines, and KartMovement.h repeats
+  KartAudioChannel. Include `game/types/Vec3.h` before the block, in C mode:
+  if Vec3 is first seen as a C++ struct the output changes (the rodata
+  `Vec3` copy in KartItem_PerFrameStep loads differently).
+- KartMovement.cpp: write fixed matrix entries as `orientation[3][0]`, not
+  `((float *)orientation)[12]`. The cast form compiles to the same bytes but
+  reorders the anonymous symbols, so the postprocess names the wrong
+  .sdata2 entries.
+- The old views named 0x58 `mtx`/`transform` and 0x98 `mtx98`/`mtx`; 0x58
+  is `orientation`, 0x98 is `previous` (one view called 0x98 `mtx`).
