@@ -3026,55 +3026,35 @@ ItemWorkCommon or the kind's own work. Folding method: docs/thread_tips.md, "Fol
 per-file item and effect views". Units owned elsewhere (auto_ONKARTHIT_block,
 clCSSceneAttract, DbgMenu, clFlow, the 0x80140000-0x801D0000 screens) wait.
 
-- `StarWork` (include/game/StarItemPrivate.h): FlightContext in GabyouItem.cpp, HeldContext in GabyouItemHeld.cpp, GabyouActiveContext in GabyouItemUpdate.cpp, GabyouTripleChildSub in GabyouTriple.c
-- `Bitpack` (include/game/types/Bitpack.h): PaletteSet in DbgMenu.cpp, ESRing in EffectSteering.c, CarObjectManager in auto_ONKARTHIT_block.c
-- `HitEffect` (include/game/types/HitEffect.h): KartVfx4BEffect in DrawEffectItemFx.c, UVScrollEffect in DrawEffectItemFx.c, OnchiEffect in ItemObject_OnchiSpeaker.c
-- `KartDriver` (include/game/types/KartDriver.h): AnimStateObj in KartItem.c, KartDriverBusView in auto_ONKARTHIT_block.c, KartDriverHitView in auto_ONKARTHIT_block.c
-- `BananaState` (include/game/BananaTripleDispatchPrivate.h): GabyouDispatchContext in GabyouItemHeld.cpp, GabyouUpdateContext in GabyouItemUpdate.cpp
-- `ItemObject` (include/game/types/ItemObject.h): RCHitInfo in ReverseChallenge.cpp, OnHitEvent in auto_ONKARTHIT_block.c
-- `TaruState` (include/game/TaruItemDispatch25Private.h): ImpactContext in GabyouItemHeld.cpp, OnchiActiveState in ItemObject_OnchiSpeaker.c
-- `VtxDesc` (include/game/types/VtxDesc.h): MorphAttr in objview/clRipple.cpp, VtxAttr in objview/clSea.cpp
-- `clCSAnim` (include/game/types/clCSAnim.h): ListValueNode in clCSSceneAttract.cpp, CSAnimHead in csAnim_Reset.c
-- `AICourseTuning` (include/game/AI_CalcLapSpeedBonus_pool.h): CourseTuning in clEnemyParam.cpp
-- `AINonRaceParameters` (include/game/AI_CalcLapSpeedBonus_pool.h): SpecialFaceNative in clPlaneHitManager.cpp
-- `AIPairRecord` (include/game/types/AIPairRecord.h): FramePairRecord in ThinkBoxCreate.cpp
-- `BackupWords` (include/game/BackupShadowCopy.h): SceneWords in DbgMenu.cpp
-- `BananaDriverState` (include/game/BananaTripleStuckPrivate.h): GabyouReturnContext in GabyouItem.cpp
-- `BuiltinImageDesc` (include/game/types/hsd_desc.h): HsdFog in SceneFog.c
-- `C8ParamSprite` (include/game/types/clFlowTaPlease.h): Ostrich in mapeffect/clDKOstrich.cpp
-- `CSAnimKey` (include/game/types/CSAnimKey.h): EffectKey in mapeffect/MapEffectFA.cpp
-- `CarObject` (include/game/types/CarObject.h): CarHeadView in auto_ONKARTHIT_block.c
-- `ClStream` (include/game/types/ClStream.h): StreamBuf in clstream/ClStream.c
-- `DrawEffect` (include/game/types/DrawEffect.h): GabyouSprite in Item.c
-- `Ember` (include/game/types/Ember.h): BubbleParticle in objview/clRBBubble.cpp
-- `EnrakuWork` (include/game/types/EnrakuWork.h): GabyouHitContext in GabyouItemHeld.cpp
-- `FadeTrack` (include/game/types/FadeTrack.h): OrthoCamObj in OrthoCam.c
-- `FirePuff` (include/game/types/FirePuff.h): KoopaFlame in clCGameKP.cpp
-- `FlowDispatcher` (include/game/types/FlowDispatcher.h): TextureBank801F in G2DLoad.cpp
-- `HSD_JObj` (include/game/types/HSD_JObj.h): CharaJoint in clFlowChara.cpp
-- `HSD_VtxDescList` (include/game/GXChannelPrivate.h): KPCourseData in clCGameKP.cpp
-- `InputState` (include/game/types/InputState.h): CourseInputImpl in clFlow.cpp
-- `ItemShowcase` (include/game/types/ItemShowcase.h): PCShake in ShadowBillboard.c
-- `ItemUseStats` (include/game/types/ItemUseStats.h): ItemStateBlock in auto_ONKARTHIT_block.c
-- `KartEffectFadeTransit` (include/game/types/KartEffectFadeTransit.h): SpeedBoost in KartEffectFadeTransit.c
-- `KartFxState` (include/game/types/KartFxState.h): KartTrailPayload in DrawEffectKartFx.c
-- `KartInfoPanel` (include/game/types/KartInfoPanel.h): ItemEffectLaneRun in auto_ONKARTHIT_block.c
-- `KartSpeedCurve` (include/game/types/KartParamSet.h): SpeedCurveTbl in kartmove/KartMovement.cpp
-- `KartTireFX` (include/game/types/KartTireFX.h): Debris in DebrisBurst.cpp
-- `MovementSettings` (include/game/kartmove/carobject_init_private.h): SpeedCurve in kartmove/KartMovement.cpp
-- `OnchiFlightState` (include/game/OnchiSpeakerFlightPrivate.h): GabyouFallContext in GabyouItem.cpp
-- `OnchiSpeakerTickState` (include/game/OnchiSpeakerTickPrivate.h): GabyouTickContext in GabyouItem.cpp
-- `PCCourseCamEntry` (include/game/types/PCCourseCamEntry.h): RIFollower in RivalRun.c
-- `PhysicsCollisionHit` (include/game/PhysicsCollisionPrivate.h): CamView in OrthoCam.c
-- `RivalAvoidanceCandidate` (include/game/RivalAvoidanceUnlockPrivate.h): ArrowLayout in clFlowCourse.cpp
-- `ShadowEntry` (include/game/types/BBox.h): WaterItem in objview/clWater.cpp
-- `SprMgr` (include/game/types/SprMgr.h): ShowAnimCommand in ItemShowcase.cpp
-- `SpriteSlot` (include/game/types/SpriteSlot.h): SpriteSlotInit in SpriteSlot.c
-- `TCPConn` (include/game/types/PcbLinkSlot.h): PcbConn in PcbConn.c
-- `TCPListenState` (include/game/TCPListenPoll.h): PcbListener in PcbListener.c
-- `TEXHeader` (include/game/types/TEXHeader.h): DisplayBufferState in DisplayBuffer.c
-- `TerrainStepper` (include/game/types/TerrainStepper.h): ActionShakeResetState in EffectSteering.c
-- `WarpAutoRun` (include/game/types/WarpAutoRun.h): DKBirdMarker in CourseMarker.cpp
+Folding pass on 12-23: 63 → 35. Folded (each byte-identical): PcbConn/PcbListener
+(derive from TCPConn/TCPListenState), clEnemyParam CourseTuning (AICourseTuning),
+HitEffect.h users (DrawEffect), DrawEffectItemFx and Onchi Speaker effects (DrawEffect),
+KartEffectFadeTransit (KartMovement), ThinkBoxCreate FramePairRecord (AIPairRecord),
+ReverseChallenge/BiribiriLand hit info (ItemObject), KartItem AnimStateObj (KartDriver),
+csAnim_Reset (clCSAnim), ClStream StreamBuf, DrawEffectKartFx trail payload (KartFxState),
+Item.c GabyouSprite (ItemObject), the twelve Gabyou/Onchi work-area contexts
+(ItemWorkCommon, which gained u00 flag names, children[2] at +0x5C and a DrawEffect
+view of +0x4C) and clRipple/clSea vertex attributes (VtxDesc).
+
+What the 35 left are:
+
+- Units owned elsewhere (13): auto_ONKARTHIT_block.c ×7 (CarObjectManager, KartDriverBusView,
+  KartDriverHitView, CarHeadView, OnHitEvent → ItemObject, ItemStateBlock, ItemEffectLaneRun),
+  DbgMenu.cpp ×2, clCGameKP.cpp ×2, clFlow.cpp, clCSSceneAttract.cpp (ListValueNode → clCSAnim).
+- 0x80140000-0x801D0000, third lane (9): clFlowChara CharaJoint (HSD_JObj), clFlowCourse,
+  CourseMarker, DebrisBurst, SceneFog, clDKOstrich, MapEffectFA, clRBBubble, clWater.
+- SpriteSlot.c SpriteSlotInit: SpriteSlot typing belongs to the third lane.
+- Kept, kartmove/KartMovement.cpp SpeedCurve / SpeedCurveTbl (MovementSettings /
+  KartSpeedCurve): the file's views are tied to KartMovement_Dtor matching (see
+  docs/thread_tips.md, the reverted KartMovement view unification); fold them together with that.
+- False positives, offsets only (10): ESRing (Bitpack) and ActionShakeResetState in
+  EffectSteering.c, SpecialFaceNative in clPlaneHitManager.cpp, TextureBank801F in G2DLoad.cpp,
+  ShowAnimCommand in ItemShowcase.cpp (a keyframe table), PCShake in ShadowBillboard.c,
+  DisplayBufferState in DisplayBuffer.c, OrthoCamObj and CamView in OrthoCam.c, RIFollower in
+  RivalRun.c.
+
+Not in the count: auto_ONKARTHIT_block.h still declares CarObject_HandleObstacleHit with
+`struct BiribiriHitInfo *`; the type is ItemObject (owned unit, left as is).
 
 ## Not remaining work
 
