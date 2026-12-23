@@ -10,7 +10,8 @@ extern "C" {
 #endif
 
 void CoinRows_DrawTimed(void);
-void CoinSystem_Init(int,int);
+struct CoinSpawn;
+int CoinSystem_Init(struct CoinSpawn *table, int mode);
 void CoinSystem_Shutdown(void);
 void CoinSystem_TimedUpdate(void);
 
