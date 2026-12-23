@@ -3,18 +3,8 @@
 
 /* Private ABI views for resultscene.cpp constructor-owned objects. */
 #include "game/types/Sprite.h"
-struct ResultPopupText {
-    float x, y, cursorX, scaleX, scaleY, angle;
-    int font;
-    int pad_1c;
-    unsigned int color;
-    unsigned short glyphs[256];
-    float z;
-    int mode;
-    float advance;
-    ResultPopupText();
-    ~ResultPopupText() {}
-};
+/* The popup labels are TextManager lines. */
+#include "game/types/TextManager.h"
 
 
 #include "game/types/InputState.h"

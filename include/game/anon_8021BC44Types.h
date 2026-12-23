@@ -51,6 +51,7 @@ template <class T> struct Own {
 /* 0x230-byte text manager (ctor __ct__11TextManagerFv, dtor TextManager_Dtor). */
 #define TEXTMANAGER_EXTERN_DTOR
 #include "game/types/TextManager.h"
+#include "game/TexMgr.h"
 
 /* Row of text sprites (ctor TextRow_ctor, dtor __dt__7TextRowFv). */
 struct TextRow {
@@ -238,12 +239,8 @@ void NameEntry_Draw(NameEntry *n);
 void NameEntry_Update(NameEntry *n);
 short Course_GetPreviewAnimId(int cup, int round, int idx);
 float Course_GetRecordCursorX(int cup, int lng);
-void TexMgr_ApplyAlign(void *text);
-void TexMgr_SetAlign(void *text, int mode);
 void TexMgr_SetTextureW(TextSprite *t, const unsigned short *s, ...);
-void TexMgr_SetTexture(void *tm, const char *fmt, ...);
 void TexMgr_Apply(TextSprite *t);
-void TexMgr_SetPos(void *t, float x, float y);
 ItemDisplay *ItemDisplay_GetOrCreate(void);
 void ItemDisplay_Start(ItemDisplay *d, int id);
 void ItemDisplay_Hide(ItemDisplay *d);
@@ -324,10 +321,10 @@ inline void ChoicePanel::SetRect(float x0, float y0, float x1, float y1) {
     by = y1;
     SetXY((Sprite *)*PtrVec_At(&sprites, 0), ax, ay);
     SetXY((Sprite *)*PtrVec_At(&sprites, 1), bx, by);
-    TexMgr_SetPos(*PtrVec_At(&labels, 0), ax + offs[0][0], ay + offs[0][1]);
-    TexMgr_SetPos(*PtrVec_At(&labels, 1), ax + offs[1][0], ay + offs[1][1]);
-    TexMgr_SetPos(*PtrVec_At(&labels, 2), bx + offs[2][0], by + offs[2][1]);
-    TexMgr_SetPos(*PtrVec_At(&labels, 3), bx + offs[3][0], by + offs[3][1]);
+    TexMgr_SetPos((TextManager *)*PtrVec_At(&labels, 0), ax + offs[0][0], ay + offs[0][1]);
+    TexMgr_SetPos((TextManager *)*PtrVec_At(&labels, 1), ax + offs[1][0], ay + offs[1][1]);
+    TexMgr_SetPos((TextManager *)*PtrVec_At(&labels, 2), bx + offs[2][0], by + offs[2][1]);
+    TexMgr_SetPos((TextManager *)*PtrVec_At(&labels, 3), bx + offs[3][0], by + offs[3][1]);
     SetXY(cursor, 0.5f * (bx - ax) + ax, 0.5f * (by - ay) + ay);
 }
 #endif
@@ -433,9 +430,9 @@ struct FadeText : FadeObj {
         tracks[3].Set(lbl_806DB09C, lbl_806DB09C, lbl_806DB07C);
         tracks[4].Set(x, x, lbl_806DB07C);
         text.font = 1;
-        TexMgr_SetAlign(&text, 1);
+        TexMgr_SetAlign(text.tm(), 1);
         TexMgr_SetTextureW(&text, s);
-        TexMgr_ApplyAlign(&text);
+        TexMgr_ApplyAlign(text.tm());
         r = 0xFF;
         g = 0xFF;
         b = 0xFF;
@@ -446,9 +443,9 @@ struct FadeText : FadeObj {
         tracks[3].Set(lbl_806DB09C, lbl_806DB09C, lbl_806DB07C);
         tracks[4].Set(x, x, lbl_806DB07C);
         text.font = 1;
-        TexMgr_SetAlign(&text, 1);
-        TexMgr_SetTexture(&text, s);
-        TexMgr_ApplyAlign(&text);
+        TexMgr_SetAlign(text.tm(), 1);
+        TexMgr_SetTexture(text.tm(), s);
+        TexMgr_ApplyAlign(text.tm());
         r = 0xFF;
         g = 0xFF;
         b = 0xFF;
@@ -458,7 +455,7 @@ struct FadeText : FadeObj {
     virtual void _keyT();
     void SetSpacing(float sp) {
         text.advance = sp;
-        TexMgr_ApplyAlign(&text);
+        TexMgr_ApplyAlign(text.tm());
     }
 };
 

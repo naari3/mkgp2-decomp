@@ -35,9 +35,9 @@ inline CoinContinue::CoinContinue()
     objs.push_back(o);
     TextSprite tmp;
     tmp.font = 1;
-    TexMgr_SetTexture(&tmp, (const char *)GetTextureByIdAndLang(0x75, -1));
+    TexMgr_SetTexture(tmp.tm(), (const char *)GetTextureByIdAndLang(0x75, -1));
     TexMgr_Apply(&tmp);
-    TexMgr_SetTexture(&tmp, (const char *)TaPassword_GetText());
+    TexMgr_SetTexture(tmp.tm(), (const char *)TaPassword_GetText());
     TexMgr_Apply(&tmp);
 }
 inline void CoinContinue::Select() {

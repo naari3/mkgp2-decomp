@@ -41,6 +41,8 @@ typedef std::unique_ptr<Sprite> OwnedSprite;
 
 #define TEXTMANAGER_STRINGNODE_DTOR
 #include "game/types/TextManager.h"
+#include "game/TexMgr.h"
+#include "game/TextRenderer.h"
 
 #include "game/types/clFlowCard.h"
 
@@ -51,9 +53,9 @@ struct CoinCounter;
 struct FlowPanel;
 struct ChoicePanel;
 
-struct ResultPopupText;
+struct TextManager;
 #define CHOICEPANEL_SPRITE_LIST std::vector<Sprite *>
-#define CHOICEPANEL_TEXT_LIST std::vector<ResultPopupText *>
+#define CHOICEPANEL_TEXT_LIST std::vector<TextManager *>
 #include "game/types/SpriteHolder.h"
 #define CHOICEPANEL_PART SpriteHolder
 #include "game/types/ChoicePanel.h"
@@ -102,14 +104,7 @@ extern PlayerData g_playerData;
 
 void DebugPrintf(const char *fmt, ...);
 void SpriteHandle_DrawAllLayersThunk2(void);
-void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *mgr, void *t, int layer);
-void TexMgr_ApplyAlign(void *t);
-void TexMgr_SetAlign(void *t, int mode);
 void TexMgr_SetTextureW(void *t, const char *s, ...);
-void TexMgr_SetScale(void *t, float sx, float sy);
-void TexMgr_SetPos(void *t, float x, float y);
-void TexMgr_SetTexture(void *t, const char *s, ...);
 const char *GetTextureByIdAndLang(int id, int lang);
 
 void ChoicePanel_Update(ChoicePanel *p, int dir, bool press);
