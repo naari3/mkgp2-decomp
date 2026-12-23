@@ -664,6 +664,7 @@ struct ItemEffectTable {
     int OnHit(const struct ItemEffectDesc *desc, int itemId, void *itemObj, int arg4);
     void TickLanes();
     void TickStatus();
+    int GenericHandler(int itemId, void *itemObj, int arg4);
     inline ItemEffectTable(clCarObject *o);
 };
 
@@ -900,7 +901,6 @@ extern "C" {
 #endif
 float KartItem_GetMaxSpeedWithBonus(clCarObject *self);
 unsigned char CarObject_GetDrift(clCarObject *self, float *outTime);
-int ItemEffect_GenericHandler(ItemEffectTable *self, int itemId, void *itemObj, int arg4);
 void ItemEffect_Dispatch(ItemEffectLane *lane, clCarObject *owner, unsigned char kind, void *effectState, void *mediaReq, const ItemEffectDesc *desc, int itemId, void *itemObj, int arg4, float intensity);
 int ItemEffectDesc_OnApply_BoostLandingSE(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary);
 int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary);
@@ -4053,33 +4053,26 @@ int ItemEffectTable::SelectAndDispatch(int itemId, void *itemObj, int arg4) { /*
         ((ItemMsgTarget *)o)->Dispatch(&msg, -1);
         return 1;
     }
-    return ItemEffect_GenericHandler(this, sel, itemObj, arg4);
+    return GenericHandler(sel, itemObj, arg4);
 }
 
-int ItemEffect_GenericHandler(ItemEffectTable *self, int itemId, void *itemObj, int arg4) { /* 0x800501B0 size:0x140 */
+int ItemEffectTable::GenericHandler(int itemId, void *itemObj, int arg4) { /* 0x800501B0 size:0x140 ItemEffect_GenericHandler */
     unsigned int n;
     ItemEffectDesc *desc;
 
-    if (ItemStateGuard_IsActive(self->owner->stateBlock->guard.get()) == 0 &&
-        self->run14 <= 0 && itemId == 0x17) {
-        self = (ItemEffectTable *)self->owner;
-        if (ItemStateGuard_IsActive(((clCarObject *)self)->stateBlock->guard.get()) != 1) {
-            SoundObj_PlaySE(((clCarObject *)self)->audio.get(), 5);
-            SoundObj_PlaySE_Direct(((clCarObject *)self)->audio.get(), 0x55);
-            SpeedBoost_Apply(((clCarObject *)self)->fade.get(), 5, lbl_806D26F0);
-            ((clCarObject *)self)->boosting = 1;
-            ((clCarObject *)self)->engineVolume = lbl_806D26F4;
-        }
+    if (ItemStateGuard_IsActive(owner->stateBlock->guard.get()) == 0 &&
+        run14 <= 0 && itemId == 0x17) {
+        owner->ApplyBoost(5, lbl_806D26F0);
         return 2;
     }
     desc = (ItemEffectDesc *)sItemEffectDescs;
     for (n = 0; n < 0x3a; n++) {
         if ((unsigned char)(desc->itemId == itemId) == 1) {
-            if (ItemStateGuard_IsActive(self->owner->stateBlock->guard.get()) == 1 ||
-                self->run14 > 0) {
+            if (ItemStateGuard_IsActive(owner->stateBlock->guard.get()) == 1 ||
+                run14 > 0) {
                 return 2;
             }
-            return (self)->OnHit(desc, itemId, itemObj, arg4);
+            return OnHit(desc, itemId, itemObj, arg4);
         }
         desc++;
     }

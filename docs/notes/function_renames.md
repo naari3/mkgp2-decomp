@@ -807,3 +807,7 @@ Offset- or number-style names left alone, and why:
 - car.cpp (12-23, lane 1): the C view CarObjectManager is gone;
   CarObjectManager_RunKartKartCollisionSweep is clCollPlayer::RunCollisionSweep
   (alias keeps the C name), clCollPlayer::f10 is `frame`.
+- car.cpp (12-23, lane 1): ItemEffect_GenericHandler is
+  ItemEffectTable::GenericHandler; its speed boost branch is a plain
+  `owner->ApplyBoost(5, ...)` call (inlined by CW), which replaces the old
+  reuse of `self` as the owner pointer.

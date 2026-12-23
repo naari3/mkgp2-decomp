@@ -1542,6 +1542,7 @@
     "SetPosition__11clCarObjectFPv": "CarObject_SetPosition",
     "SetMatrix__11clCarObjectCFPf": "CarObject_SetMatrix",
     "SetRotation__11clCarObjectCFPf": "CarObject_SetRotation",
+    "GenericHandler__15ItemEffectTableFiPvi": "ItemEffect_GenericHandler",
     "RunCollisionSweep__12clCollPlayerFv": "CarObjectManager_RunKartKartCollisionSweep",
     "UseItem__11clCarObjectFif": "ItemUse_Gateway",
     "TryStartByCategory__14ItemStateBlockFiPv": "ItemEffect_TryStartByCategory",
