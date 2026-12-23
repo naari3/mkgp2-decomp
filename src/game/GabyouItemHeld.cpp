@@ -34,7 +34,7 @@ struct GabyouHitEffect {
 extern "C" {
 GabyouHitItem *ItemObject_SpawnWithAlias(int, int);
 void * DrawEffect_SpawnDirect(void *);
-void Effect_ExplosionPiece_Update(GabyouHitEffect *);
+#include "game/DrawEffectHitFx.h"
 void Vec3_Copy(Vec3 *, const Vec3 *);
 void GetSpawnPosition(void *, float, float, float);
 void Vec2_RotateX(Vec3 *, const Vec3 *, float);

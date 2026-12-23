@@ -125,7 +125,6 @@ static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *se
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
 
-extern void Effect_Cluster16_Update(unsigned char *e);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float k, int *landed, float *gy);
 
 

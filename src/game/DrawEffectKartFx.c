@@ -193,7 +193,7 @@ static inline unsigned char KartState_IsDamaged(ItemEffectBus *bus)
 }
 
 
-extern void Effect_ExplosionPiece_Update(DrawEffect *effect);
+#include "game/DrawEffectHitFx.h"
 
 
 extern float KartCharacterParam_GetFxSizeFactor(void *driver);
