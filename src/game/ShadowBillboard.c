@@ -362,14 +362,14 @@ static inline void Vec3f_Zero(Vec3f *v) {
     *v = zero;
 }
 
-static const Vec3f lbl_802EE4E4 = {0.0f, 0.0f, 0.0f}; /* used by ShadowBillboard_Tick */
-static const Vec3f lbl_802EE4F0 = {0.0f, 0.0f, 0.0f};
+static const Vec3f sShadowZeroOffset = {0.0f, 0.0f, 0.0f}; /* ShadowBillboard_Tick */
+static const Vec3f sShakeZeroOffset = {0.0f, 0.0f, 0.0f};
 
 static inline Vec3f SBShake_GetOffset(SBShake *sh) {
     if (SBShake_IsActive(sh) == 1) {
         return sh->offset;
     }
-    return lbl_802EE4F0;
+    return sShakeZeroOffset;
 }
 
 #include "game/types/Mtx44S.h"
@@ -627,7 +627,7 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
                 Vec3f p;
                 float ground;
                 ground = 0.0f;
-                p = lbl_802EE4E4;
+                p = sShadowZeroOffset;
                 p.y = y + sb->groundBump;
                 p.z = hi - sb->groundBump;
                 PSMTXMultVec(out, &p, &p);

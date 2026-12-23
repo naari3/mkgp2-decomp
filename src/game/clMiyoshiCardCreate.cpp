@@ -20,10 +20,10 @@ static const char *sMiyChara[13] = {
     "MARIO", "LUIGI", "WARIO", "PEACH", "BOWSER", "TOAD", "DONKEY KONG", "YOSHI", "PAC-MAN", "Ms.PAC-MAN", "BLINKY", "WALUIGI", "MAMETCH"
 };
 const char *sMiyItemModeNames[2] = { "Take Standard", "Take All" };
-extern const char *const lbl_802EE138[18] = {
+extern const char *const g_miyCardCommandNames[18] = {
     "CMD RESET", "INIT", "EJECT", "ERASE", "GET CARD", "PRINT", "READ CARD ONLY", "READ CARD AND DATA", "WRITE DATA", "STATUS", "CANCEL", "SETTING", "CLEANING", "cp::Eject", "cp::Insert", "cp::Read", "cp::Write", "cp::Print"
 };
-extern const char *const lbl_802EE1E0[20] = {
+extern const char *const g_miyCardTestWords[20] = {
     "MARIO KART", "YAMANA", "YAMASITA", "YAMATO", "KIMURA", "YAMAZAKI", "MARIO", "PACMAN", "X68", "PANIC", "STOP", "1234567890", "ABCDEFGHIJ", "BLUE BACK", "ALPHA BLEND", "tron", "flying disc", "punch", "kick", "jump"
 };
 /* .data 0x803F9E18..0x803F9F2C is this file's too: Draw indexes the name

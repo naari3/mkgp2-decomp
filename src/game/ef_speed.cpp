@@ -10,7 +10,7 @@ void MemoryManager_TimedFree(void *p);
 extern "C" void MediaBoard_SendAndCheck(SpeedInitOwner *o);
 
 
-extern "C" const char lbl_802EE510[] = "ef_speed.cpp";
+extern "C" const char g_efSpeedSourceFile[] = "ef_speed.cpp";
 
 static inline unsigned char Ramp(SpeedInitOwner *o) {
     if (o->running == 0) {
@@ -141,8 +141,8 @@ void nsEffectSpeed::clActionMueScale::Reset() {
 
 SpeedInitOwner::SpeedInitOwner(clCarObject *p)
  : kart(p), startFrame(0), endFrame(0), step(0), running(0), mode(0), active(0),
-   scale(new(lbl_802EE510,0x95) SpeedInitScale(this)),
-   mue(new(lbl_802EE510,0x96) SpeedInitMue(this)) {
+   scale(new(g_efSpeedSourceFile,0x95) SpeedInitScale(this)),
+   mue(new(g_efSpeedSourceFile,0x96) SpeedInitMue(this)) {
     if (active) active->Reset();
     active=0;
     mode=0;
