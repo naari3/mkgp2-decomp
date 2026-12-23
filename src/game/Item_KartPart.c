@@ -95,7 +95,7 @@ static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec
 #define Mtx44_Translate Mtx44_Translate_ByValue
 #endif
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
-extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
+#include "game/Mtx_TransposeToMtx44.h"
 extern void Mtx44_Scale_PerAxis(float dst[4][4], float src[4][4], float x, float y, float z);
 extern void Matrix4_Multiply(float dst[4][4], float a[4][4], float b[4][4]);
 #ifdef __MWERKS__
