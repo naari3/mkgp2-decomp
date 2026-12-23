@@ -128,8 +128,7 @@ void *TaPassword_GetText(void) {
     return 0;
 }
 
-extern signed long long OSGetTime(void);
-#define OSTicksToMilliseconds(ticks) ((ticks) / ((*(unsigned long *)0x800000F8 / 4) / 1000))
+#include "game/os_time.h"
 #include "game/CardEncodePrivate.h"
 #include "libc/stdint.h"
 

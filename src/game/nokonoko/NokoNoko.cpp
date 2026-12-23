@@ -2,6 +2,7 @@
  * 0x80187D2C..0x801891C4. One TU: the pieces share one float pool.
  * NokoNoko_Init is C++ (new/delete with cleanup); its headers are read first
  * in C++ mode so the C part sees the same NokoNoko and clNormal3D tags. */
+#include "game/os_time.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clNormal3D.h"
@@ -594,7 +595,7 @@ void NokoNoko_Shutdown(void) {
     g_nokonokoModels[1] = 0;
     g_nokonokoModels[2] = 0;
     g_nokonokoModels[3] = 0;
-    t = OSGetTick() / (*(unsigned int *)0x800000F8 / 4);
+    t = OSTicksToSeconds(OSGetTick());
     g_nokonokoEnable = 0;
     g_nokonokoHitPos.x = 0.0f;
     g_nokonokoHitPos.y = 0.0f;
