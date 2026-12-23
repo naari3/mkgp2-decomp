@@ -234,7 +234,6 @@ extern void *GetInputManager(void);
 extern void GetKartParamBlock();
 extern int GetKartStartSlot(int);
 #include "game/cmd.h"
-extern void InputCmd_SetCooldown(void *, int);
 extern void InputMgr_GetPlayer(void *, int);
 extern void InterpolationStep(void *, float, float);
 extern unsigned char IsAudioMutedItem(void *soundCtrl, int channel);
@@ -2512,7 +2511,7 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244  CarObject_Update
         b = 1;
     }
     if (b == 1) {
-        InputCmd_SetCooldown(this->input.get(), 2);
+        this->input.get()->SetCooldown(2);
     }
     if (KartEffectFadeTransit_IsActive(this->fade.get()) == 0) {
         if (this->boosting == 1) {
@@ -2878,10 +2877,10 @@ static inline void CmuMainBody(clCarObject *self, void *arg) {
         CmuSlotTick(slot);
     }
     (self)->UpdateCoinBonus();
-    InputCmd_PushSample(self->input.p, 0, self->steerInput, self->accelInput, self->brakeInput);
-    InputCmd_TickAndDetectAndClear(self->input.p);
+    self->input.p->PushSample(0, self->steerInput, self->accelInput, self->brakeInput);
+    self->input.p->TickAndDetectAndClear();
     if (self->raceStarted == 1) {
-        if (InputCmd_GetDetectedFlag(self->input.p) == 1) {
+        if (self->input.p->GetDetectedFlag() == 1) {
             if ((self->driver->itemBus->mask & 0x0000000000800000ULL) == 0) {
                 SoundObj_PlaySE(self->audio.p, 1);
                 if (self->movement.p->TryJump(1.0f) != 0) {

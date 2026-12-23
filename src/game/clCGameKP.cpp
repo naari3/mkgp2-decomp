@@ -1505,8 +1505,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             brake = pad->GetBrake();
             accel = pad->GetAccelerator();
             steer2 = pad->GetSteering();
-            InputCmd_PushSample(cmd, 0, CoinQuantize(steer2), CoinQuantize(accel), CoinQuantize(brake));
-            InputCmd_TickAndDetectAndClear(cmd);
+            cmd->PushSample(0, CoinQuantize(steer2), CoinQuantize(accel), CoinQuantize(brake));
+            cmd->TickAndDetectAndClear();
             Shell_UpdateState(shellSet);
 
             struct ShellUpdate {
@@ -1593,7 +1593,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 break;
             }
 
-            if (!busy && InputCmd_GetDetectedFlag(cmd)) {
+            if (!busy && cmd->GetDetectedFlag()) {
                 jumpT = 0.0f;
                 TornadoEffect_SuppressTireEffect(tornado);
                 SoundObj_PlaySE_Direct(audio, 0x56);
