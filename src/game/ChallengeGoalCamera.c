@@ -31,7 +31,7 @@ extern void CObj_GetEyePosition(struct clCamera *anim, Vec *out);
 extern void CObj_GetInterest(struct clCamera *anim, Vec *out);
 extern void CObj_LoadIntoGX(void *cam, Vec *v);
 extern void CObj_ApplyViewport(void *cam, Vec *v);
-extern void SceneRender_SetViewportRect(void *rc, float a, float b, float c, float d, float e, float f);
+#include "game/shadow.h"
 extern void *g_raceCamera;
 
 void ChallengeGoalCamera_Update(ChallengeGoalCameraView *self, void *cam, float (*mtx)[4])

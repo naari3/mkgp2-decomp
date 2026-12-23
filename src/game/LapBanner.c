@@ -32,7 +32,7 @@ typedef FinalLapBanner LapBannerScene;
 
 extern void __assert(char *, int, char *);
 extern void HSD_JObjSetMtxDirtySub(HSD_JObj *);
-extern void clNormal3D_SetScale(void *, float, int, float, float, float);
+extern void clNormal3D_SetAnimLoop(void *, float, int, float, float, float);
 extern void Jyugemu_ReverseFlag_SetEnable(unsigned char);
 extern void Object_RenderJObjTree(void *, int);
 extern void *Archive_GetRootJObj(void *);
@@ -179,7 +179,7 @@ FinalLapBanner::FinalLapBanner(void *drv)
     if (obj == 0) {
         return;
     }
-    clNormal3D_SetScale(obj, 0.0f, 0, 1.0f, 0.0f, 150.0f);
+    clNormal3D_SetAnimLoop(obj, 0.0f, 0, 1.0f, 0.0f, 150.0f);
     Vec3 pos = { 0.8f, 0.8f, 0.8f };
     set_scale((HSD_JObj *)Archive_GetRootJObj(obj), &pos);
     driver = drv;
@@ -257,6 +257,6 @@ void LapBannerScene_TriggerBannerAnim(LapBannerScene *self) {
 
     self->active = 1;
     self->timer = zero;
-    clNormal3D_SetScale(self->obj, zero, 0, step, zero, limit);
+    clNormal3D_SetAnimLoop(self->obj, zero, 0, step, zero, limit);
     Jyugemu_ReverseFlag_SetEnable(0);
 }

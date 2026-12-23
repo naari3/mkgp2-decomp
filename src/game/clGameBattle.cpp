@@ -179,7 +179,7 @@ void ProcessSystemTick(const char*);
 unsigned char* SyncSlot_GetRecv();
 unsigned char* SyncSlot_GetHostSend();
 #include "game/clRom.h"
-void DMAChannelManager_Init();
+#include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
 void CourseData_GetOrCreate(int, int, int);
 void* GetCourseDataPtr();
@@ -189,7 +189,7 @@ void SoundChannels_ClearAll();
 void ItemObjectManager_Init();
 void CourseObjectManager_Init();
 void* GetRaceContextPtr();
-void RankingTable_Init(void*);
+#include "game/RaceContext.h"
 void* GetCourseBgmEntry();
 void SoundDriver_GetOrCreate(void*);
 #include "game/CoinSystem.h"
@@ -199,7 +199,7 @@ int GetStartPosition(int, float*, float*, float*);
 float GetCourseStartYaw();
 int GetKartSlotCharId(int);
 #include "game/auto_ONKARTHIT_block.h"
-void KartItem_SetShortArray34a(void*, unsigned short*);
+void KartItem_SetRaceTime(void*, unsigned short*);
 void KartItem_SetField358(void*, int);
 void SetPlayerCarObject(CarObject*);
 void* CourseData_GetDefaultPathKey_Safe();
@@ -307,7 +307,7 @@ void VSMode_Init(void* self_)
             float x, z;
             GetStartPosition(slot, &x, 0, &z);
             g_carObjects[i] = new CarObject(i, GetKartSlotCharId(slot), x, z, GetCourseStartYaw(), VS_cc(), peer->info.classes.bytes.kart, human, -1, 1, 0);
-            KartItem_SetShortArray34a(CarObject_GetRenderObj(g_carObjects[i]), peer->info.name);
+            KartItem_SetRaceTime(CarObject_GetRenderObj(g_carObjects[i]), peer->info.name);
             if (g_namCamFlag)
                 KartItem_SetField358(CarObject_GetRenderObj(g_carObjects[i]), cameraPeer);
             VoiceSystem_BindKartCarObject(slot, g_carObjects[i]);
@@ -516,7 +516,6 @@ void HudManager_dtor(void *, int);
 void ItemObjectManager_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
-void SceneDrawList_Reset(void);
 void Tachometer_Destroy();
 void HitMessageOverlay_Destroy();
 
@@ -680,8 +679,7 @@ void PCBComm_Process(int a, int b);
 unsigned char CommBroadcast_ScanForMySyncMatch(void);
 unsigned char *SyncSlot_GetHostSend(void);
 void LakituStart_SetCountdownHoldFrames(LakituStart *lakitu, int frames);
-unsigned char ItemShowcase_Update(void *overlay);
-void ItemShowcase_dtor(void *overlay, int flag);
+#include "game/ItemShowcase.h"
 void race_result_handler(void *stats, int pos, int running);
 void PathManager_RefreshFinishPositions(void *path);
 int CountPeersWithRole(int role);
@@ -698,7 +696,7 @@ signed char AIItemSlot_GetItemUse(int slot);
 void *GetRaceContextPtr(void);
 void ItemObjectManager_PerFrameUpdate(void *ctx);
 void RankingMgr_UpdatePositions(void *ai);
-void CollisionMgr_Update(void *coll);
+#include "game/clObjCollChecker.h"
 long long OSGetTime(void);
 float CalcSoundDirection(void *render, void *path, float *steer, int pathSlot);
 unsigned char IsRaceStarted(void);
@@ -712,9 +710,9 @@ int GetDisplayBufferIndex(void);
 void PathManager_UpdateAll(void *path);
 unsigned char LakituStart_UpdateCountdown(void *lakitu);
 void __dt__11LakituStartFv(void *lakitu, int flag);
-void Jyugemu_Flag_Tick(void *flag);
+#include "game/JyugemuFlag.h"
 void Jyugemu_ReverseFlag_Tick(void *flag);
-void LapBannerScene_UpdateAndDriveAnim(void *banner);
+#include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
 int Race_CompareKartProgress(void *path, int a, int b);
 void CObj_GetEyePosition(void *scene, VsVec *v);
@@ -749,9 +747,7 @@ void RaceResult_StoreLatest(int charId, int pos, float best, float total);
 int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
 void SetRaceResultLatestPtr(REG_ARGS1(void *p));
 void HudManager_ShowFinish(void *hud);
-void Object_SetByte10_Return1(void *scene, int v);
-void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
-void LapBannerScene_TriggerBannerAnim(void *banner);
+#include "game/CObjLineBuffer.h"
 void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
 }

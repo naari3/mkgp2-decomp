@@ -94,7 +94,7 @@ clCGameDemoYI::clCGameDemoYI() {
     scene = new clACamera(g_demoYIDatName, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new clNormal3D(g_demoYIDatName, 0);
-    clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     collision = new CollisionFile(GetCollisionFilename());
     Collision_SetGlobalData(collision->collision, 0);
@@ -158,7 +158,7 @@ int clCGameDemoYI::Update() {
             return 0xF;
         }
     }
-    Object_SetField8_AndDirty(normal, time);
+    Object_SetAnimFrame(normal, time);
     clNormal3D_Exec(normal);
     {
         clACamera *s = scene;

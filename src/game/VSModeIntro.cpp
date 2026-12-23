@@ -7,7 +7,7 @@
 extern "C" {
 #include "game/clGame.h"
 int WrapInRange(int v, int lo, int hi);
-void OverlayText(int a, int b, int line, const char *fmt, ...);
+#include "game/Profiler.h"
 }
 
 #include "game/types/InputPlayer.h"

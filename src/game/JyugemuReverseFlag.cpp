@@ -24,7 +24,7 @@ double sin(double);
 double atan2(double, double);
 void Object_RenderJObjTree(void *model, int mask);
 void Object_DtorWithGXSync(void *model, int del);
-void clNormal3D_SetScale(clNormal3D *n, float a, int mode, float b, float c, float d);
+void clNormal3D_SetAnimLoop(clNormal3D *n, float a, int mode, float b, float c, float d);
 }
 
 
@@ -91,7 +91,7 @@ JyugemuReverseFlag::JyugemuReverseFlag(void *driver_) {
     this->state = 0;
     this->model = new clNormal3D("jyugemu_reverse.dat", 0);
     if (this->model == 0) return;
-    clNormal3D_SetScale(this->model, 0.0f, 0, 1.0f, 0.0f, 100.0f);
+    clNormal3D_SetAnimLoop(this->model, 0.0f, 0, 1.0f, 0.0f, 100.0f);
     Vec3 scale = { 0.75f, 0.75f, 0.75f };
     SetScale(Archive_GetRootJObj(this->model), &scale);
     this->driver = driver_;

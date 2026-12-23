@@ -5,4 +5,19 @@
  * users' own declarations). */
 extern const float g_faceIconScaleX;
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+const char *ResourceTable_GetFilePathPtr(int id);
+void ResourceTable_GetSizeXY(int id, float *x, float *y);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_RESOURCETABLE_GETFLAGSBYTE_H */

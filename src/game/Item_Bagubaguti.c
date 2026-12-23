@@ -7,7 +7,7 @@
 #include "game/ItemTracker.h"
 #include "game/MathLib.h"
 
-extern void ItemHitRegistry_AddEntry(ItemObject *self);
+#include "game/ItemHitRegistry.h"
 extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int t, int a);
 extern double sin(double);
 extern double cos(double);

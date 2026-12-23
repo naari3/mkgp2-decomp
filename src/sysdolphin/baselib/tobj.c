@@ -207,7 +207,6 @@ extern void* tobj_uv_mtx;
 extern f32 tobj_reflection_offset_u;
 extern f32 tobj_reflection_offset_v;
 extern int tobj_reflection_offset_on;
-void fn_802D47F4(int);
 void TObjUpdateFunc(void* obj, enum_t type, HSD_ObjData* val)
 {
     HSD_TObj* tobj = obj;
@@ -396,7 +395,7 @@ int TObjLoad(HSD_TObj* tobj, HSD_TObjDesc* td)
     tobj->flags |= TEX_MTX_DIRTY;
     tobj->tlut_no = (u8) -1;
     tobj->tev = HSD_TObjTevLoadDesc(td->tev);
-    fn_802D47F4(2);
+    HSD_RequestInvalidate(2);
 
     return 0;
 }
@@ -508,7 +507,6 @@ extern void* tobj_uv_mtx;
 extern f32 tobj_reflection_offset_u;
 extern f32 tobj_reflection_offset_v;
 extern int tobj_reflection_offset_on;
-void fn_802D47F4(int);
 extern char lbl_806D0C94[7];
 extern char lbl_806D0CA4[5];
 
@@ -744,7 +742,6 @@ extern void* tobj_uv_mtx;
 extern f32 tobj_reflection_offset_u;
 extern f32 tobj_reflection_offset_v;
 extern int tobj_reflection_offset_on;
-void fn_802D47F4(int);
 extern char lbl_806D0C94[7];
 extern char lbl_806D0CAC[2];
 #undef __FILE__
@@ -1124,7 +1121,6 @@ extern void* tobj_uv_mtx;
 extern f32 tobj_reflection_offset_u;
 extern f32 tobj_reflection_offset_v;
 extern int tobj_reflection_offset_on;
-void fn_802D47F4(int);
 extern char lbl_806D0C94[7];
 extern char lbl_806D0CAC[2];
 extern char lbl_804FBA20[];
@@ -1378,7 +1374,6 @@ extern void* tobj_uv_mtx;
 extern f32 tobj_reflection_offset_u;
 extern f32 tobj_reflection_offset_v;
 extern int tobj_reflection_offset_on;
-void fn_802D47F4(int);
 extern char lbl_806D0C94[7];
 extern char lbl_806D0CAC[2];
 extern char lbl_806D0CB0[5];
@@ -1520,7 +1515,6 @@ extern void* tobj_uv_mtx;
 extern f32 tobj_reflection_offset_u;
 extern f32 tobj_reflection_offset_v;
 extern int tobj_reflection_offset_on;
-void fn_802D47F4(int);
 extern char lbl_806D0C94[7];
 extern char lbl_806D0CAC[2];
 extern char lbl_806D0CB0[5];

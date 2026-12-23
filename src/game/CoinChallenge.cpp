@@ -76,7 +76,7 @@ void HSD_StateInvalidate(int);
 
 /* Update */
 void *GetRaceContextPtr();
-void ItemObjectManager_PerFrameUpdate(void *);
+#include "game/RaceContext.h"
 void *GetInputManager();
 InputPlayer *InputMgr_GetPlayer(void *, int);
 unsigned char IsRaceStarted();
@@ -84,7 +84,7 @@ unsigned char NokoNokoChallenge_HandleBrakeInput(void *, int);
 void ChallengeGoalCamera_Update(void *, void *, void *);
 #include "game/LakituStart.h"
 void SpriteLayer_SetResource(void *, int);
-unsigned char IsCardValid();
+#include "game/SpriteGroupCreate.h"
 int CObj_GetEyePosition(void *, Vec3 *);
 int CObj_GetInterest(void *, Vec3 *);
 #ifdef __MWERKS__
@@ -106,7 +106,7 @@ void TransitionEffect_Tick(void *);
 int NokoNokoChallenge_CalcResultText(void *, int, int);
 void HudManager_ShowChallengeResult(void *, int, int, int);
 void NokoNokoChallenge_SaveResult(void *, int, unsigned int);
-int Object_SetByte10_Return1(void *, int);
+#include "game/CObjLineBuffer.h"
 unsigned char HudManager_ResultOverlayDone(void *);
 int NokoNokoChallenge_TransitionToResult(void *);
 
@@ -117,8 +117,7 @@ void SpriteHandle_Destroy(SpriteHandle *h);
 #include "game/CoinSystem.h"
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
-void RankingTable_Init(void *ctx);
-void SceneDrawList_Reset(void);
+#include "game/SceneDrawList.h"
 void SpriteHandle_ResetAll(void);
 #include "game/clRom.h"
 
@@ -460,12 +459,12 @@ void clCGameYI::Draw() {
             CourseEnvironment_RenderObjects_Timed(env);
             CoinRows_DrawTimed();
             clItemBoxManager_Draw(PresentOrNull(g_itemBoxManager));
-            Subsystem36c_DispatchPass2_Timed(env);
+            CourseEnvironment_RenderSubsystemPass2_Timed(env);
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
             clDrawMan_EndFrame_NoOp(PresentOrNull(g_drawManager));
             clDrawMan_Buckets_Dispatch(PresentOrNull(g_drawManager));
-            Subsystem36c_DispatchPass4_Timed(env);
+            CourseEnvironment_RenderSubsystemPass4_Timed(env);
             TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), 2);
             TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), 4);
             TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), 6);

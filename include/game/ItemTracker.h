@@ -10,9 +10,9 @@ struct ItemObject;
 extern "C" {
 #endif
 
-int ItemObject_GetByteAt0xEC(void *itemObj, int idx);
-void ItemObject_SetField168(struct ItemObject *obj, int v);
-void ItemObject_WriteVec3At0x190To(struct ItemObject *obj, Vec v);
+int ItemObject_GetWorkByte(void *itemObj, int idx);
+void ItemObject_SetHomingTarget(struct ItemObject *obj, int v);
+void ItemObject_SetDirection(struct ItemObject *obj, Vec v);
 void ItemTracker_AcquireLock(struct ItemObject *self);
 void *ItemTracker_GetTargetKart(struct ItemObject *self);
 void ItemTracker_ReleaseLock(struct ItemObject *self);

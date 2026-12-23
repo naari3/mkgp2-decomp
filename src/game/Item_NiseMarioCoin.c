@@ -18,8 +18,7 @@ C_REGION_END
 
 extern "C" {
 
-extern void ItemHitRegistry_AddEntry(ItemObject *self);
-extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, unsigned int id, int flag);
+#include "game/ItemHitRegistry.h"
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"

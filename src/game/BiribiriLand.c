@@ -25,7 +25,7 @@ void DrawEffect_TickAndCull(void);
 void KartItem_RenderPipelinedWithEffects(void *car, int arg);
 void Object_RenderJObjIfWithinRange(void *o);
 void Object_RenderJObjTree(void *o, int mask);
-void Object_SetJObjField40(void *o, float v);
+void Object_SetJObjPositionZ(void *o, float v);
 void Object_SetJObjPositionVec(void *o, Vec *v);
 void Object_SetJObjPositionX(void *o, float v);
 void Object_SetJObjPositionY(void *o, float v);
@@ -110,7 +110,7 @@ static inline void BiribiriDrawObstacles(BiribiriObstacles *obs)
         if (g_biribiriObstacles[i].glow) {
             Object_SetJObjPositionX(obs->model[5], obs->obstacles[i].a.x);
             Object_SetJObjPositionY(obs->model[5], obs->obstacles[i].a.y + g_biribiriGlowYOffset);
-            Object_SetJObjField40(obs->model[5], obs->obstacles[i].a.z);
+            Object_SetJObjPositionZ(obs->model[5], obs->obstacles[i].a.z);
             Object_SetJObjRotationY(obs->model[5], yaw);
             Object_RenderJObjTree(obs->model[5], 7);
         }
@@ -120,7 +120,7 @@ static inline void BiribiriDrawObstacles(BiribiriObstacles *obs)
         if (g_biribiriObstacles[i].glow) {
             Object_SetJObjPositionX(obs->model[5], obs->obstacles[i].b.x);
             Object_SetJObjPositionY(obs->model[5], obs->obstacles[i].b.y + g_biribiriGlowYOffset);
-            Object_SetJObjField40(obs->model[5], obs->obstacles[i].b.z);
+            Object_SetJObjPositionZ(obs->model[5], obs->obstacles[i].b.z);
             Object_SetJObjRotationY(obs->model[5], yaw);
             Object_RenderJObjTree(obs->model[5], 7);
         }
@@ -149,13 +149,13 @@ void clCGamePC::Draw()
         KartItem_RenderPipelinedWithEffects(self->car, 0);
         Object_RenderJObjIfWithinRange(self->lakitu);
         CourseEnvironment_RenderObjects_Timed(self->environment);
-        Subsystem36c_DispatchPass2_Timed(self->environment);
+        CourseEnvironment_RenderSubsystemPass2_Timed(self->environment);
         BiribiriDrawObstacles(self->obstacles);
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
         clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
         clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
-        Subsystem36c_DispatchPass4_Timed(self->environment);
+        CourseEnvironment_RenderSubsystemPass4_Timed(self->environment);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
         self->scene->Render();
@@ -196,7 +196,7 @@ void ChallengeGoalCamera_Update(void *cam, void *scene, void *mtx);
 void *GetInputManager(void);
 void HUD_FrameUpdate(void *hud);
 clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
-void ItemObjectManager_PerFrameUpdate(void *);
+#include "game/RaceContext.h"
 BiribiriMtx *KartDriver_GetKartRootMtx(void *obj);
 void KartItem_CancelActiveEffect(void *car);
 float KartItem_GetCurrentSpeedWithBonus(void *car);
@@ -212,7 +212,7 @@ BiribiriCoinRank **NokoNokoChallenge_GetCoinDivisor(void);
 unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, bool brake);
 void NokoNokoChallenge_SaveResult(void *self, int coins, unsigned char success);
 int NokoNokoChallenge_TransitionToResult(void *self);
-int Object_SetByte10_Return1(void *o, int v);
+#include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
 float Vec3_Dot(Vec *a, Vec *b);
 void Vec3_Subtract(Vec *a, Vec *b, Vec *out);
@@ -511,8 +511,7 @@ C_REGION_BEGIN
 extern void ClRomTable_PurgeAll();
 #include "game/MemoryManager_Alloc.h"
 extern void Object_DtorWithGXSync(void *, int);
-extern void RankingTable_Init(void *);
-extern void SceneDrawList_Reset();
+#include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
@@ -626,10 +625,9 @@ void *operator new(size_t size);
 void operator delete(void *p);
 
 extern "C" {
-void DMAChannelManager_Init(void);
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
-void *GetCourseDataPtr(void);
+#include "game/clGameMain.h"
 struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/clItemBoxManager.h"
 void CarObject_SetPosition(void *car, Vec *pos);
@@ -639,7 +637,7 @@ void Scene3D_SetupProjection(void *scene, float a, float b);
 void HUD_RegisterOverlay(void *hud, int id, int arg);
 void PreloadEffectResources(int id);
 void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
-void clNormal3D_SetScale(void *obj, float a, int arg, float b, float c, float d);
+void clNormal3D_SetAnimLoop(void *obj, float a, int arg, float b, float c, float d);
 extern const char *g_biribiriObjFiles[];
 extern char __vt__7clCGame[];
 }
@@ -666,7 +664,7 @@ struct BLObstacles {
                 Object_SetJObjScaleXYZ(model[i], 12.5f, 12.5f, 12.5f);
             }
         }
-        clNormal3D_SetScale(model[6], 0.0f, 0, 1.0f, 0.0f, 0.0f);
+        clNormal3D_SetAnimLoop(model[6], 0.0f, 0, 1.0f, 0.0f, 0.0f);
         for (j = 0; j < 9; j++) {
             Vec d;
             obstacles[j].a.x = g_biribiriObstacles[j].a.x;

@@ -126,7 +126,7 @@ void GetStartPosition(int slot, float *x, int flag, float *y);
 float GetCourseStartYaw(void);
 int GetKartSlotCharId(int slot);
 void *CarObject_GetRenderObj(CarObject *car);
-void KartItem_SetShortArray34a(void *renderObj, PlayerData *playerData);
+void KartItem_SetRaceTime(void *renderObj, PlayerData *playerData);
 void KartItem_SetField358(void *renderObj, int displayIdx);
 void SetPlayerCarObject(CarObject *car);
 float *CarObject_GetTransformMatrix(CarObject *car);

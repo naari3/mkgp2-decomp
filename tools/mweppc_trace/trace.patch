@@ -477,10 +477,16 @@ index 6f1b69c..7056647 100644
      object->type = type;
      CFunc_SetupLocalVarInfo(object);
 diff --git a/src/compiler/frontend/CInline.c b/src/compiler/frontend/CInline.c
-index 5d81f4b..782180c 100644
+index 5d81f4b..78ab465 100644
 --- a/src/compiler/frontend/CInline.c
 +++ b/src/compiler/frontend/CInline.c
-@@ -113,6 +113,24 @@ static Boolean recursive_inline;
+@@ -1,3 +1,5 @@
++#include <string.h>
++#include <stdlib.h>
+ #include "compiler/CInline.h"
+ #include "compiler/CABI.h"
+ #include "compiler/CClass.h"
+@@ -113,6 +115,24 @@ static Boolean recursive_inline;
  static Object* expanding_function;
  static Boolean cinline_funccallfound;
  
@@ -505,7 +511,7 @@ index 5d81f4b..782180c 100644
  static ENode* CInline_FoldConst(ENode* expr);
  static ENode* CInline_CopyNodes(ENode* node);
  static SInt32 CInline_EstimateSizeOfFunc(CI_FuncData* funcdata, SInt32 size, SInt32 level);
-@@ -1981,6 +1999,10 @@ static Boolean CInline_InlineFunctionCheck(ENode* expr) {
+@@ -1981,6 +2001,10 @@ static Boolean CInline_InlineFunctionCheck(ENode* expr) {
          if (copts.inline_bottom_up) {
              CI_FuncData* funcdata;
              if (!(funcdata = object->u.func.u.ifuncdata)) {
@@ -516,7 +522,7 @@ index 5d81f4b..782180c 100644
                  return FALSE;
              }
  
-@@ -1990,8 +2012,17 @@ static Boolean CInline_InlineFunctionCheck(ENode* expr) {
+@@ -1990,8 +2014,17 @@ static Boolean CInline_InlineFunctionCheck(ENode* expr) {
                  level = copts.inlinelevel - cinline_level - 1;
              }
  
@@ -536,7 +542,7 @@ index 5d81f4b..782180c 100644
              }
          } else if (cinline_level > 0 && copts.inlinelevel == 0) {
              CI_FuncData* funcdata;
-@@ -3273,6 +3304,12 @@ static void CInline_Expand(Statement* stmt) {
+@@ -3273,6 +3306,12 @@ static void CInline_Expand(Statement* stmt) {
              }
          }
  
@@ -549,6 +555,31 @@ index 5d81f4b..782180c 100644
          cinline_level = 0;
          while (1) {
              any_inline_expanded = FALSE;
+@@ -4378,6 +4417,24 @@ void CInline_GenFunc(Statement* stmt, Object* object, UInt8 oldStyleParameters)
+ 
+     isInline = isAutoInline = FALSE;
+     if (!(object->qual & Q_INLINE)) {
++        if (ci_trace() && copts.auto_inline && !copts.dontinline) {
++            Statement* s2;
++            long n = 0;
++            for (s2 = stmt->next; s2; s2 = s2->next) {
++                if (s2->type != ST_NOP && s2->type != ST_LABEL) {
++                    n++;
++                }
++            }
++            fprintf(ci_trace(), "AUTOINL %s statements=%ld can=%d %s\n", ci_name(object), n,
++                    (int)CInline_CanInline(object, stmt->next), n > 30 ? "no" : "yes");
++            if (getenv("MWCC_TRACE_STMT") && strstr(ci_name(object), getenv("MWCC_TRACE_STMT"))) {
++                fprintf(ci_trace(), "AUTOSTMT %s:", ci_name(object));
++                for (s2 = stmt->next; s2; s2 = s2->next) {
++                    fprintf(ci_trace(), " %d@%ld", (int)s2->type, (long)s2->sourceoffset);
++                }
++                fprintf(ci_trace(), "\n");
++            }
++        }
+         if (copts.auto_inline &&
+             !copts.dontinline &&
+             CInline_CanInline(object, stmt->next) &&
 diff --git a/src/compiler/frontend/CParser.c b/src/compiler/frontend/CParser.c
 index c1cacc5..9287c8c 100644
 --- a/src/compiler/frontend/CParser.c

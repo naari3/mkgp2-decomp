@@ -4142,6 +4142,21 @@ confirmed by a landed unit: none of the four passes the next check.
   CardBuy's constructor) has to come before 20.0f, and CardEntry's
   constructor reads 213, 426, 193, 346, 290, 0.5, 100, 126, `"'"`, 160, 152 in
   the target against 213, 290, 426, 0.5, 100, 126, `"'"`, 193, 160, 152 built.
+  SpritePair's constructor (expanded into clFlowCard's) holds 193/450 and
+  346/454, but the target pools them apart: 450 alone at 0x806D9A48, 454
+  inside NameEntry's constructor group, 193 and 346 inside CardEntry's
+  constructor group. No real function generates only 450 that early; left
+  as is (no helpers added just for the order).
+- clMnCardT01 and CardCreditFlow (12-23, after fable's ChoicePanel move;
+  CardCreditFlow with `--lo 0x806DBE08` for the six popup_tables.h strings)
+  fail the same way. Both constructors place the coin mark with the same
+  numbers: SetFrontPos(346, 454), SetFrontHandlePos(400, 450),
+  SetBackPos(193, 450), SetBackHandlePos(244, 450). Only the constructor
+  reads them in the target, yet the pool holds 244, 450, 400 at its very
+  front and 193, 346, 454 after Select's int-to-float double. That needs two
+  generated-and-dropped bodies with those calls; no shared header or other
+  unit has such a function (the other mark users, FlowCardCheck,
+  clCSSceneNextRaceBT, use other positions), so both stay in autodata.
 
 ## Class names left in a string pool: three real causes (12-22)
 
@@ -5045,11 +5060,56 @@ Two estimate and register facts from the same unit:
   `unsigned char`: `InputState::Decided()`. With it clFlowEntry and
   clFlowEntryBT pass a bool to ChoicePanel_Update as the real declaration
   wants, and clFlowCard's card state lost its cast mark.
+- `#pragma auto_inline off` in front of a task's own functions (Create
+  must call the constructor, not take it in) went away in
+  BattleContinueScene, ContinueScene and CardCreditFlow once the units
+  included the panel's inline header: the constructor calls
+  `new ChoicePanel(...)`, whose estimate (514) is counted into the
+  constructor's own, so the automatic inliner leaves it alone. A pragma of
+  that kind is a sign of a missing inline callee, not of a setting.
 - A value read through an inline getter that has its own local
   (`static inline int InputDir() { int d = GetInput()->dir; return d; }`)
   gets an early temporary, numbered above the caller's named locals, and so a
   different saved register than a named local of the caller. This replaced
   the MoveKeys helper of regalloc_patterns 98.
+
+## `#pragma auto_inline off` around one function: the 30 statement rule (12-23)
+
+From the compiler source (CInline.c, CInline_GenFunc / CInline_IsSmallFunction)
+and `python3 -I tools/inltrace.py UNIT AUTOINL`:
+
+- With automatic inlining an ordinary function becomes an inline candidate
+  when it has at most 30 statements and at most 1024 bytes of locals. The
+  count is taken before anything is expanded (see tools/inltrace.py for what
+  counts). A candidate is expanded into a caller under the usual estimate
+  rule (512), and its estimate is added to the estimate of whatever calls it.
+- So a small function that the target calls (and that we keep out of line
+  with a pragma) has one of two natural explanations: it, or a function it
+  calls, is over the estimate because of a real inline callee we do not
+  have; or the function it calls is itself a candidate (30 statements or
+  fewer) and big, which puts the caller over 512.
+- Solved this way on 12-23: the three continue and card tasks. Their
+  constructors call `new ChoicePanel(...)`, an inline function of 514.
+- clMnYesNoWindow_Create (`return new clMnYesNoWindow(...)`, estimate 22):
+  the constructor has 40 statements as written, so it is no candidate and
+  Create goes into YesNo_Open. With the constructor at 30 or fewer, Create is
+  estimated at 514 and stays a call, without the pragma (checked with a
+  helper; the constructor then differed). What matched and what did not:
+  an inline `SetPos(x, y)` in both branches and an inline `Place(x, kind)`
+  on the button keep the constructor equal (34 statements); writing the
+  cursor's `visible = choice == 0` without the local is 33 but 9 words off;
+  every form of the three `Add` calls without the `l = list.p` local (direct,
+  inline member, through an arrow operator) loads the list after the `new`
+  and is 12 bytes short. Four statements are still to find. (The earlier
+  finding that 28 empty statements in Create stop the inlining is the same
+  rule seen from the other side.)
+- Numbers for the other marks of this kind (pragma lifted for the measure):
+  RefillChoice_MoveCursor (clFlowItem) 23 statements, estimate 399;
+  NamCam_DrawPrompt (NamCamFlow) 25 statements, estimate 236;
+  clCSResultChallenge_TickHud 5 statements; clCSPartsSales_Create
+  (clCSSceneAttract) 5 statements, estimate 21, its constructor 97
+  statements. Each needs either more than 30 statements or inline callees
+  worth the difference to 512.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 

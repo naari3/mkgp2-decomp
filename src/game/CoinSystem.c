@@ -30,7 +30,7 @@ int g_coinSparkYIdx;
 
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 HSD_JObj *Archive_GetRootJObj(void *model);
-HSD_JObj *LinkedNode_GetField10_OrFallback(void *model, int idx);
+HSD_JObj *Object_GetFirstChildJObj(void *model, int idx);
 void Mtx4x4_TransposeTo4x3(const void *src, void *dst);
 void Object_SetColorAlphaOnly(void *model, float alpha, int idx);
 void PSVECAdd(const Vec *a, const Vec *b, Vec *ab);
@@ -174,8 +174,8 @@ extern "C" void CoinRows_Draw(void)
         }
     }
     {
-        GXChannel ch(LinkedNode_GetField10_OrFallback(g_itemCoinModel, 0),
-            HSD_JObjGetDObj(LinkedNode_GetField10_OrFallback(g_itemCoinModel, 0)), 0x40000000, 1);
+        GXChannel ch(Object_GetFirstChildJObj(g_itemCoinModel, 0),
+            HSD_JObjGetDObj(Object_GetFirstChildJObj(g_itemCoinModel, 0)), 0x40000000, 1);
         for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == 1) {
                 Object_SetColorAlphaOnly(g_itemCoinModel, o->scale, 0);
@@ -184,8 +184,8 @@ extern "C" void CoinRows_Draw(void)
         }
     }
     {
-        GXChannel ch(LinkedNode_GetField10_OrFallback(g_marioCoinModel, 0),
-            HSD_JObjGetDObj(LinkedNode_GetField10_OrFallback(g_marioCoinModel, 0)), 0x40000000, 1);
+        GXChannel ch(Object_GetFirstChildJObj(g_marioCoinModel, 0),
+            HSD_JObjGetDObj(Object_GetFirstChildJObj(g_marioCoinModel, 0)), 0x40000000, 1);
         for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == 2) {
                 Object_SetColorAlphaOnly(g_marioCoinModel, o->scale, 0);
@@ -194,8 +194,8 @@ extern "C" void CoinRows_Draw(void)
         }
     }
     {
-        HSD_JObj *jobj = JObjNext(LinkedNode_GetField10_OrFallback(g_marioCoinModel, 0));
-        GXChannel ch(jobj, HSD_JObjGetDObj(JObjNext(LinkedNode_GetField10_OrFallback(g_marioCoinModel, 0))), 0x40000000, 1);
+        HSD_JObj *jobj = JObjNext(Object_GetFirstChildJObj(g_marioCoinModel, 0));
+        GXChannel ch(jobj, HSD_JObjGetDObj(JObjNext(Object_GetFirstChildJObj(g_marioCoinModel, 0))), 0x40000000, 1);
         for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == 2) {
                 Object_SetColorAlphaOnly(g_marioCoinModel, o->scale, 0);
@@ -721,7 +721,7 @@ extern clNormal3D *g_itemCoinModel, *g_marioCoinModel, *g_coinSparkleModel;
 extern int g_coinRowCount, g_coinSparkDelay, g_coinSparkAngleIdx, g_coinSparkYIdx;
 extern void *g_rankLog;
 extern int g_coinsCollectedBySlot[4];
-unsigned char IsCardValid(void);
+#include "game/SpriteGroupCreate.h"
 CoinSpawn *GetCoinSpawnTable(void);
 unsigned char IsSpawnTableTerminator(const CoinSpawn *);
 #include "game/MemoryManager_Alloc.h"

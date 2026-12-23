@@ -2,7 +2,7 @@
 extern "C" {
 extern int g_cupId;
 void DebugPrintf(const char *, ...);
-void clNormal3D_SetScale(clNormal3D *, float, int, float, float, float);
+void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
 void *AllocArray(unsigned long);
 }
 /* This TU owns its rodata pool (0x803776C8..0x80377BC0); the ctor reaches
@@ -67,7 +67,7 @@ clPacnflower::clPacnflower() {
     }
     if (!resource || !pos || !rot || count == 0) return;
     model = new clNormal3D((const char *)resource,0);
-    clNormal3D_SetScale(model,0.0f,0,1.0f,0.0f,0.0f);
+    clNormal3D_SetAnimLoop(model,0.0f,0,1.0f,0.0f,0.0f);
     frames = (ObjViewFrame *)AllocArray(count * sizeof(ObjViewFrame));
     for (int i=0; i<count; i++) {
         frames[i].active = 0;
@@ -161,7 +161,7 @@ void clPacnflower::Update() {
 
 extern "C" {
 extern unsigned char Cull_SphereVisible(Vec *p, float radius);
-extern void Object_SetField8_AndDirty(void *model, float v);
+extern void Object_SetAnimFrame(void *model, float v);
 extern void clNormal3D_Exec(void *model);
 extern void Object_SetJObjPositionVec(void *model, Vec *p);
 extern void Object_SetJObjRotationY(void *model, float r);
@@ -181,7 +181,7 @@ void clPacnflower::Draw() {
         p.z = src->z;
         p.y = p.y + yoff;
         if (Cull_SphereVisible(&p, radius)) {
-            Object_SetField8_AndDirty(model, frames[i].time);
+            Object_SetAnimFrame(model, frames[i].time);
             clNormal3D_Exec(model);
             Object_SetJObjPositionVec(model, &pos[i]);
             Object_SetJObjRotationY(model, rot[i]);

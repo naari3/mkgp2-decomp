@@ -44,7 +44,7 @@ int DVDLoad_GetFileLength(char *path);
 void DVDLoad_ReadFileTimed(char *path, void *buf, int size, int offset, int flags);
 #include "game/MemoryManager_Alloc.h"
 #include "game/Debug.h"
-void OverlayText(int layer, int x, int y, const char *format, ...);
+#include "game/Profiler.h"
 void HSD_ArchiveFree(void *archive);
 void HSD_Free(void *block);
 void *HSD_ArchiveTakeData(void *archive);

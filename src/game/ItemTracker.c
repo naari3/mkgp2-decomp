@@ -1,10 +1,9 @@
-/* ---- ItemTracker.c ---- */
 /* Acquire, phase and release an item's slot in the race contact registry. */
 #include "game/types/ItemObject.h"
 #include "game/types/RaceContextSlot.h"
 
 #include "game/clGame.h"
-extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *slots, int index);
+#include "game/RaceContext.h"
 extern int RaceContextSlot_Free(RaceContextSlot *slots, int index);
 extern int RaceContextSlot_AllocItem(RaceContextSlot *slots, int id, ItemObject *item,
                                     int ownerIndex, KartDriver *ownerKart);
@@ -99,12 +98,11 @@ void ItemTracker_AcquireLock(ItemObject *self) {
     self->common.contactState = 1;
 }
 
-/* ---- ItemObject_GetByteAt0xEC.c ---- */
 #pragma push
 #include "game/ItemObjectAccess.h"
 #include "game/types/ItemObject.h"
 
-unsigned char ItemObject_GetByteAt0xEC(ItemObject *item, int index) {
+unsigned char ItemObject_GetWorkByte(ItemObject *item, int index) {
     if (item == 0) {
         return 0;
     }
@@ -115,7 +113,7 @@ unsigned char ItemObject_GetByteAt0xEC(ItemObject *item, int index) {
 }
 #pragma pop
 
-void ItemObject_SetByteAt0xEC(ItemObject *item, int index, unsigned char value) {
+void ItemObject_SetWorkByte(ItemObject *item, int index, unsigned char value) {
     if (item == 0) {
         return;
     }
@@ -125,13 +123,13 @@ void ItemObject_SetByteAt0xEC(ItemObject *item, int index, unsigned char value) 
     item->work[index] = value;
 }
 
-void ItemObject_SetField168(ItemObject *item, KartDriver *target) {
+void ItemObject_SetHomingTarget(ItemObject *item, KartDriver *target) {
     if (item != 0) {
         item->common.homing = target;
     }
 }
 
-void ItemObject_SetPair180(ItemObject *item, int ownerSlot, KartDriver *owner) {
+void ItemObject_SetOwner(ItemObject *item, int ownerSlot, KartDriver *owner) {
     if (item != 0) {
         item->common.ownerSlot = ownerSlot;
         item->common.driver = owner;
@@ -145,7 +143,6 @@ float *ItemObject_GetPositionPtr(ItemObject *item) {
     return 0;
 }
 
-/* ---- ItemObject_WriteVectors.c ---- */
 #include "game/ItemObjectAccess.h"
 #include "game/types/ItemObject.h"
 
@@ -158,20 +155,19 @@ void ItemObject_WritePositionTo(ItemObject *item, const Vec *position)
     }
 }
 
-void ItemObject_WriteVec3At0x190To(ItemObject *item, const Vec *direction)
+void ItemObject_SetDirection(ItemObject *item, const Vec *direction)
 {
     if (item != 0) {
         Vec3_Copy(&item->common.dir, direction);
     }
 }
 
-/* ---- ItemObject_SetByte18c.c ---- */
 #pragma push
 #include "game/ItemObjectAccess.h"
 #include "game/types/ItemObject.h"
 
 /* Item kinds interpret this launch state as armed or pending release. */
-void ItemObject_SetByte18c(ItemObject *item, int value)
+void ItemObject_SetLaunch(ItemObject *item, int value)
 {
     if (item == 0) {
         return;

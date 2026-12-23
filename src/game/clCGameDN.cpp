@@ -64,15 +64,15 @@ extern int g_pcbSlotMode;
 
 #include "game/clDrawManager.h"
 #include "game/clRom.h"
-void DMAChannelManager_Init(void);
+#include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
-void *GetCourseDataPtr(void);
+#include "game/clGameMain.h"
 struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 void ProcessSystemTick(int arg);
 void *GetRaceContextPtr(void);
-void RankingTable_Init(void *);
+#include "game/RaceContext.h"
 #include "game/clItemBoxManager.h"
 int GetKartStartSlot(int);
 void GetStartPosition(int idx, float *x, float *y, float *z);
@@ -203,8 +203,6 @@ void SetPlayerCarObject(void *car);
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
 void *GetRaceContextPtr(void);
-void RankingTable_Init(void *ctx);
-void SceneDrawList_Reset(void);
 void SpriteHandle_ResetAll(void);
 }
 
@@ -460,8 +458,8 @@ extern "C" {
 
 float *KartDriver_GetKartRootMtx(void *r);
 void *KartItem_GetCarObjectSoundCh(clCarObject *car);
-void KartDriver_TickAction_79244(KartDriver *r, float t);
-void Object_SetField14_IfValid(void *jobj, float v);
+void KartDriver_AddTireSpin(KartDriver *r, float t);
+void Object_SetAnimSpeed(void *jobj, float v);
 }
 
 
@@ -508,13 +506,13 @@ extern "C" void JumpGauge_Update(JumpGauge *g, clCarObject *car) {
                 CarObject_GetRenderObj(car)->speed = factor;
             }
             if (CarObject_GetRenderObj(car)->ponytail != 0) {
-                Object_SetField14_IfValid(CarObject_GetRenderObj(car)->ponytail, 1.0f);
+                Object_SetAnimSpeed(CarObject_GetRenderObj(car)->ponytail, 1.0f);
             }
             return;
         }
         if (++g->count >= g->div) {
             g->count = 0;
-            float h = TornadoEffect_GetField114(KartItem_GetCarObjectSoundCh(car));
+            float h = TornadoEffect_GetSpinAngle(KartItem_GetCarObjectSoundCh(car));
             memcpy(g->mtx, CarObject_GetTransformMatrix(car), 0x40);
             car->stepping = 1;
             CarObject_FrameUpdate(car, 0);
@@ -537,14 +535,14 @@ extern "C" void JumpGauge_Update(JumpGauge *g, clCarObject *car) {
             g->delta[12] = g->step * (x - pos.x);
             g->delta[13] = g->step * (y - pos.y);
             g->delta[14] = g->step * (z - pos.z);
-            g->spin = g->step * (TornadoEffect_GetField114(KartItem_GetCarObjectSoundCh(car)) - h);
+            g->spin = g->step * (TornadoEffect_GetSpinAngle(KartItem_GetCarObjectSoundCh(car)) - h);
             {
                 float lift = g->lift;
                 KartDriver *r = CarObject_GetRenderObj(car);
                 r->swayPhase += lift;
             }
             if (CarObject_GetRenderObj(car)->ponytail != 0) {
-                Object_SetField14_IfValid(CarObject_GetRenderObj(car)->ponytail, g->step);
+                Object_SetAnimSpeed(CarObject_GetRenderObj(car)->ponytail, g->step);
             }
         }
         float lift = g->lift;
@@ -557,13 +555,13 @@ extern "C" void JumpGauge_Update(JumpGauge *g, clCarObject *car) {
             g->mtx[i] += g->delta[i];
         }
         CarObject_SetMatrix(car, g->mtx);
-        KartDriver_TickAction_79244(CarObject_GetRenderObj(car), g->spin * g->count);
+        KartDriver_AddTireSpin(CarObject_GetRenderObj(car), g->spin * g->count);
     }
 }
 
 extern "C" {
 void *memcpy(void *dst, const void *src, unsigned long n);
-unsigned char IsCardValid(void);
+#include "game/SpriteGroupCreate.h"
 float Cosf_LUT_Wrap(float x);
 extern const float g_randTable64[64];
 }
@@ -648,7 +646,6 @@ extern WeatherSystem *g_weatherSystem;
 extern VObj *g_screenEffect;
 extern const float g_jumpDistanceHudPos[14];
 void *GetRaceContextPtr();
-void ItemObjectManager_PerFrameUpdate(void *);
 
 void ItemSelectChildSprite_Update(void *, unsigned char);
 void JumpDistanceMode_HandlePhysics(clCGameDN *);
@@ -683,7 +680,7 @@ void HudManager_ShowChallengeResult(void *, int, int, int);
 void KartMovement_ResetOnGoal(void *);
 void KartMovement_ResetOnTimeout(void *);
 void NokoNokoChallenge_SaveResult(void *, int, unsigned char);
-int Object_SetByte10_Return1(void *, int);
+#include "game/CObjLineBuffer.h"
 unsigned char HudManager_ResultOverlayDone(void *);
 int NokoNokoChallenge_TransitionToResult(void *);
 }
@@ -896,7 +893,6 @@ void ItemSelectChildSprite_Draw(void *p);
 void DrawEffect_TickAndCull(void);
 void HudManager_DrawMasked(void *p, unsigned int color);
 void HudManager_DrawAll(void *p);
-unsigned char IsCardValid(void);
 void HSD_StateInvalidate(int state);
 }
 
@@ -942,12 +938,12 @@ void clCGameDN::Draw() {
             CourseEnvironment_RenderObjects_Timed(env);
             ItemSelectChildSprite_Draw(itemSlot);
             clItemBoxManager_Draw(GetItemBoxMan());
-            Subsystem36c_DispatchPass2_Timed(env);
+            CourseEnvironment_RenderSubsystemPass2_Timed(env);
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
             clDrawMan_EndFrame_NoOp(GetDrawMan());
             clDrawMan_Buckets_Dispatch(GetDrawMan());
-            Subsystem36c_DispatchPass4_Timed(env);
+            CourseEnvironment_RenderSubsystemPass4_Timed(env);
             TransitionEffect_RenderPass(GetTransition(), 2);
             TransitionEffect_RenderPass(GetTransition(), 4);
             HudManager_DrawMasked(hud, g_hudPartMask14 | g_hudPartMask6);

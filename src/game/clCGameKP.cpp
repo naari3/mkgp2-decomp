@@ -81,13 +81,13 @@ extern unsigned char InputCmd_GetDetectedFlag(void *);
 #include "game/cmd.h"
 extern class clInputInterface *InputMgr_GetPlayer(void *, int);
 extern unsigned char Input_IsItemButtonPressed(unsigned int);
-extern unsigned char IsCardValid(void);
+#include "game/SpriteGroupCreate.h"
 extern unsigned char IsRaceStarted(void);
-extern void ItemObjectManager_PerFrameUpdate(void *);
+#include "game/RaceContext.h"
 extern void ItemObjectManager_Update(void);
 #include "game/LakituStart.h"
 #include "game/MiniGame.h"
-extern void Object_SetByte10_Return1(void *, int);
+#include "game/CObjLineBuffer.h"
 extern void PSMTXCopy(float (*)[4], float (*)[4]);
 extern void PSMTXTrans(float (*)[4], float, float, float);
 extern float PSVECSquareMag(Vec3 *);
@@ -126,7 +126,7 @@ extern unsigned int lbl_806D7194;
 
 extern void HSD_JObjClearFlagsAll(struct HSD_JObj *, int);
 extern void HSD_JObjSetFlagsAll(struct HSD_JObj *, int);
-extern void Object_SetField8_AndDirty(void *, float);
+extern void Object_SetAnimFrame(void *, float);
 extern float Saturate_Double(float, float, float);
 extern void clNormal3D_Exec(void *);
 extern int g_characterId;
@@ -144,8 +144,7 @@ extern unsigned char Contains__10ZoneVolumeFP4Vec3(void *, Vec3 *);
 extern void ClRomTable_PurgeAll(void);
 extern void ItemObjectManager_Reset(void);
 extern void MemoryManager_TimedFree(void *);
-extern void RankingTable_Init(void *);
-extern void SceneDrawList_Reset(void);
+#include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 extern void SetPlayerCarObject(void *);
 #include "game/clRom.h"
@@ -157,7 +156,6 @@ extern CoinVObj *g_itemBoxManager;
 #include "game/MemoryManager_Alloc.h"
 struct HSD_JObj *CourseEnvironment_ResolveJointInSlot0(void *env, const char *name);
 void CourseObjectManager_Init(void);
-void DMAChannelManager_Init(void);
 const char **GetKartModelNameEntry(int chara, int arg);
 void GetStartPosition(int idx, float *x, float *y, float *z);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
@@ -179,13 +177,13 @@ void clNormal3D_SetFlags(void *o, unsigned int flags, int arg);
 extern int g_pcbSlotMode;
 #include "game/clMenuInput.h"
 extern struct HSD_JObj *ResolveJointByName(void *, const char *);
-extern void clNormal3D_SetScale(void *, float, int, float, float, float);
+extern void clNormal3D_SetAnimLoop(void *, float, int, float, float, float);
 extern unsigned long OSGetTick(void);
 extern void Object_SetJObjPositionXYZ(void *, float, float, float);
 extern float g_koopaFireballAngleOther;
 extern float g_koopaFireballAngleKoopa;
 extern void PSMTXIdentity(float (*)[4]);
-extern void *LinkedNode_GetField10_OrFallback(void *, int);
+extern void *Object_GetFirstChildJObj(void *, int);
 extern void Object_RenderJObjEx(void *, void *, int);
 extern void Object_SetJObjPositionVec(void *, void *);
 extern void Object_SetJObjRotationY(void *, float);
@@ -1011,13 +1009,13 @@ inline BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC
         fireball->jobj = ResolveJointByName(anims[1], "_2challenge_koopa_flame_null_1_joint");
         fireball->angle = g_koopaFireballAngleOther;
     }
-    clNormal3D_SetScale(anims[0], 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(anims[0], 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetJObjPositionXYZ(anims[0], 0.0f, 15.0f, 40.0f);
-    clNormal3D_SetScale(anims[1], 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(anims[1], 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetJObjPositionXYZ(anims[1], 0.0f, 15.0f, 40.0f);
-    clNormal3D_SetScale(anims[2], 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(anims[2], 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetJObjPositionXYZ(anims[2], 0.0f, 15.0f, 40.0f);
-    clNormal3D_SetScale(anims[3], 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(anims[3], 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetJObjPositionXYZ(anims[3], 0.0f, 15.0f, 40.0f);
 }
 
@@ -1045,9 +1043,9 @@ inline DefeatDemo::DefeatDemo() { /* 0x801303E4 size:0x2A8 */
         hand = new clNormal3D("boss_koopa_end.dat", 0);
     }
     effect = new clNormal3D("koopadead.dat", 0);
-    clNormal3D_SetScale(body, 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    clNormal3D_SetScale(hand, 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    clNormal3D_SetScale(effect, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(body, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(hand, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(effect, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     scene = new clACamera("challenge_demo_KP_end.dat");
     scene->Start(0.0f, 1.0f);
     spinA = ResolveJointByName(body, "KP_callenge_zyougan01_joint");
@@ -1083,7 +1081,7 @@ clCGameKP::clCGameKP() {
     driver->visible_238 = 1;
     tornado = new TornadoEffect(1, driver, lbl_806D7150, lbl_806D7150, g_characterId, 1, lbl_806D7150);
     TireEffect_ResetSpin(tornado, lbl_806D7150, lbl_806D7140);
-    TornadoEffect_SetColorPairC8CC(tornado, 1, 1);
+    TornadoEffect_SetTerrainTypes(tornado, 1, 1);
     audio = new KartAudioChannel(g_characterId, 1, 1, 0, 0);
     KartAudioChannel_ResetSEsAndSetFlag(audio, 1);
     rival = new KPRival(g_characterId, kartMtx);
@@ -1401,7 +1399,7 @@ extern "C" inline void BossKoopa_UpdateAnim(BossKoopa *self) { /* 0x8012EC44 siz
         }
         break;
     }
-    Object_SetField8_AndDirty(self->anims[self->state], self->frame);
+    Object_SetAnimFrame(self->anims[self->state], self->frame);
     clNormal3D_Exec(self->anims[self->state]);
     if (self->state == 1 && self->frame >= 60.0f && self->frame <= 150.0f) {
         KoopaFireball_SetActive(self->fireball, 1);
@@ -1433,11 +1431,11 @@ extern "C" inline void DefeatDemo_Update(DefeatDemo *self) { /* 0x8012E69C size:
     }
     CoinScene3D_SetAnimFrame(self->scene, self->frame);
     CoinScene3D_UpdateAnim(self->scene);
-    Object_SetField8_AndDirty(self->body, self->frame);
+    Object_SetAnimFrame(self->body, self->frame);
     clNormal3D_Exec(self->body);
-    Object_SetField8_AndDirty(self->hand, self->frame);
+    Object_SetAnimFrame(self->hand, self->frame);
     clNormal3D_Exec(self->hand);
-    Object_SetField8_AndDirty(self->effect, self->frame);
+    Object_SetAnimFrame(self->effect, self->frame);
     clNormal3D_Exec(self->effect);
     JObjTree_TranslateTObjs((HSD_JObj *)self->spinA, 0.0f, 0.002f);
     JObjTree_TranslateTObjs((HSD_JObj *)self->spinB, 0.0f, -0.002f);
@@ -1622,7 +1620,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
 
             if (!busy && InputCmd_GetDetectedFlag(cmd)) {
                 jumpT = 0.0f;
-                TornadoEffect_SetFlagC0(tornado);
+                TornadoEffect_SuppressTireEffect(tornado);
                 SoundObj_PlaySE_Direct(audio, 0x56);
                 KartPreview_AnimJump(rival);
                 busy = 1;
@@ -1644,7 +1642,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     }
                     if (lane != laneTarget) {
                         CoinShell_UpdateAim(shellSet, s_laneTargets + laneTarget * 3);
-                        TornadoEffect_SetFlagC0(tornado);
+                        TornadoEffect_SuppressTireEffect(tornado);
                         SoundObj_PlaySE_Direct(audio, 0x56);
                         KartPreview_AnimJump(rival);
                     }
@@ -1658,7 +1656,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 pos.y += 10.0f * LUT_Sin12Bit(6.0f * jumpT);
             }
             if (30.0f == jumpT) {
-                TornadoEffect_ClearFlagC0AndSetC4(tornado, 0.5f);
+                TornadoEffect_ResumeTireEffect(tornado, 0.5f);
                 SoundObj_PlaySE_Direct(audio, 0x57);
             } else if (jumpT > 35.0f) {
                 jumpT = -1.0f;
@@ -1674,7 +1672,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 yaw = s_laneYaw[laneTarget];
             }
             if (15.0f == laneT) {
-                TornadoEffect_ClearFlagC0AndSetC4(tornado, 0.2f);
+                TornadoEffect_ResumeTireEffect(tornado, 0.2f);
                 SoundObj_PlaySE_Direct(audio, 0x57);
             } else if (laneT > 20.0f) {
                 lane = laneTarget;
@@ -1902,7 +1900,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             KartPreview_Draw(rival);
             Object_RenderJObjIfWithinRange(lakitu);
             CourseEnvironment_RenderObjects_Timed(env);
-            Subsystem36c_DispatchPass2_Timed(env);
+            CourseEnvironment_RenderSubsystemPass2_Timed(env);
             DemoVfx_Draw(demoVfx);
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
@@ -1929,7 +1927,7 @@ extern "C" void clCGameKP_DrawRace(clCGameKP *self) { /* 0x8012BF5C size:0x370 *
         Object_RenderJObjIfWithinRange(self->lakitu);
         CourseEnvironment_RenderObjects_Timed(self->env);
         DebrisBurst_Draw(self->debris);
-        Subsystem36c_DispatchPass2_Timed(self->env);
+        CourseEnvironment_RenderSubsystemPass2_Timed(self->env);
         self->particles->Draw();
         CoinShell_Draw(self->shellSet);
         ItemObjectManager_Render();
@@ -1938,7 +1936,7 @@ extern "C" void clCGameKP_DrawRace(clCGameKP *self) { /* 0x8012BF5C size:0x370 *
         DemoVfx_Draw(self->demoVfx);
         clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
         clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
-        Subsystem36c_DispatchPass4_Timed(self->env);
+        CourseEnvironment_RenderSubsystemPass4_Timed(self->env);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
         self->scene->Render();

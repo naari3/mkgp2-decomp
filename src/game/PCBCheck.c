@@ -1695,7 +1695,7 @@ int SyncSlot_ApplyCourseChoice(void) {
  */
 
 
-extern void OverlayText(int layer, int x, int y, const char *fmt, ...);
+#include "game/Profiler.h"
 extern const char *PcbListener_GetStateName(TCPListenState *listener);
 extern const char *PcbConn_GetStateName(TCPConn *conn);
 extern float DVDLoad_GetLastReadSec(void);

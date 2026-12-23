@@ -683,7 +683,7 @@ void clCGameRB::Draw() {
             KartItem_RenderPipelinedWithEffects(car, 0);
             Object_RenderJObjIfWithinRange(lakitu);
             CourseEnvironment_RenderObjects_Timed(environment);
-            Subsystem36c_DispatchPass2_Timed(environment);
+            CourseEnvironment_RenderSubsystemPass2_Timed(environment);
             KartItem_RenderPipelinedWithEffects(((RRRival *)rival)->car, 0);
             ItemObjectManager_Render();
             clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
@@ -691,7 +691,7 @@ void clCGameRB::Draw() {
             DrawEffect_TickAndCull();
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
-            Subsystem36c_DispatchPass4_Timed(environment);
+            CourseEnvironment_RenderSubsystemPass4_Timed(environment);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 6);
@@ -1523,7 +1523,7 @@ extern void ItemObjectManager_Reset();
 extern void PathParticipantArray_Dtor(void *, int);
 extern void Path_ResetCursorForKart(void *, int);
 extern void RankingTable_Init(void *);
-extern void SceneDrawList_Reset();
+#include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
@@ -1643,11 +1643,9 @@ C_REGION_BEGIN
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern void *CourseData_GetDefaultPathKey_Safe(void);
+#include "game/clGameMain.h"
 extern void CourseData_GetOrCreate(int a, int b, int c);
 extern void CourseObjectManager_Init();
-extern void DMAChannelManager_Init();
-extern void *GetCourseDataPtr(void);
 extern void HUD_RegisterOverlay(void *hud, int id, int arg);
 extern void ItemObjectManager_Init();
 extern void *MiniGame_GetCourseData(void);

@@ -22,8 +22,8 @@ extern "C" {
 extern void ClRomTable_PurgeAll();
 extern void ItemObjectManager_Reset();
 #include "game/MemoryManager_Alloc.h"
-extern void RankingTable_Init(void *);
-extern void SceneDrawList_Reset();
+#include "game/RaceContext.h"
+#include "game/SceneDrawList.h"
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
 extern void __dt__7clCGameFv(void *, int);
@@ -94,11 +94,11 @@ void CObj_DebugVizPathFlush(void *);
 void KartItem_RenderPipelinedWithEffects(void *, int);
 #include "game/LakituStart.h"
 void CourseEnvironment_RenderObjects_Timed(void *);
-void Subsystem36c_DispatchPass2_Timed(void *);
+void CourseEnvironment_RenderSubsystemPass2_Timed(void *);
 void ItemObjectManager_Render(void);
 void BananaField_Render(void *);
 void DrawEffect_TickAndCull(void);
-void Subsystem36c_DispatchPass4_Timed(void *);
+void CourseEnvironment_RenderSubsystemPass4_Timed(void *);
 #include "game/TransitionEffect.h"
 void HudManager_DrawMasked(void *, unsigned int);
 void HudManager_DrawAll(void *);
@@ -143,7 +143,6 @@ extern void ChallengeGoalCamera_Update(void *goalCam, void *cam, void *mtx);
 extern void *GetInputManager(void);
 extern void HUD_FrameUpdate(void *hud);
 extern clInputInterface *InputMgr_GetPlayer(void *mgr, int index);
-extern void ItemObjectManager_PerFrameUpdate(void *ctx);
 extern void ItemObjectManager_Update(void);
 extern float (*KartDriver_GetKartRootMtx(void *obj))[4];
 extern float KartItem_GetCurrentSpeedWithBonus(RCCar *car);
@@ -158,7 +157,7 @@ extern RCCoinTier **NokoNokoChallenge_GetCoinDivisor(void);
 extern unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, int holding);
 extern void NokoNokoChallenge_SaveResult(void *self, int coins, unsigned char won);
 extern int NokoNokoChallenge_TransitionToResult(void *self);
-extern int Object_SetByte10_Return1(void *obj, int value);
+#include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
 extern float Vec3_Dot(Vec3 *a, Vec3 *b);
 extern void Vec3_Subtract(void *a, void *b, void *out);
@@ -228,8 +227,7 @@ extern "C" {
 extern void CarObject_SetReverse(void *car, int arg);
 extern void CarObject_SetPosition(void *car, void *pos);
 extern void CourseObjectManager_Init();
-extern void DMAChannelManager_Init();
-extern void *GetCourseDataPtr(void);
+#include "game/clGameMain.h"
 extern void HUD_RegisterOverlay(void *hud, int id, int arg);
 extern int IsUraCourseFromSubMode(void);
 extern void ItemObjectManager_Init();
@@ -564,14 +562,14 @@ void clCGameWC::Draw()
             KartItem_RenderPipelinedWithEffects(car, 0);
             Object_RenderJObjIfWithinRange(lakitu);
             CourseEnvironment_RenderObjects_Timed(environment);
-            Subsystem36c_DispatchPass2_Timed(environment);
+            CourseEnvironment_RenderSubsystemPass2_Timed(environment);
             ItemObjectManager_Render();
             BananaField_Render(banana);
             HudManager_DrawMasked(hud, g_hudPartMask6);
             DrawEffect_TickAndCull();
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(*(void **)&g_drawManager));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(*(void **)&g_drawManager));
-            Subsystem36c_DispatchPass4_Timed(environment);
+            CourseEnvironment_RenderSubsystemPass4_Timed(environment);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(*(void **)&g_screenEffect), 2);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(*(void **)&g_screenEffect), 4);
             HudManager_DrawMasked(hud, g_hudPartMask14 | g_hudPartMask6);

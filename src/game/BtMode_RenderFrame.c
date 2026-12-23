@@ -48,9 +48,9 @@ void CObj_DebugVizPathFlush(SceneCamera *cam);
 #include "game/auto_ONKARTHIT_block.h"
 void clCamera_DebugDraw(SceneCamera *cam);
 #include "game/LakituStart.h"
-void Jyugemu_Flag_Render(void *p);
+#include "game/JyugemuFlag.h"
 void Jyugemu_ReverseFlag_Render(void *p);
-void LapBannerScene_RenderIfActive(void *p);
+#include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
 void SoundDirection_DebugDraw(void);
 void DrawEffect_TickAndCull(void);
@@ -116,7 +116,7 @@ extern "C" void BtMode_RenderFrame(BtScene *self)
             Jyugemu_ReverseFlag_Render(self->jyugemuReverse);
             LapBannerScene_RenderIfActive(self->lapBanner);
             CourseEnvironment_RenderObjects_Timed(self->environment);
-            Subsystem36c_DispatchPass2_Timed(self->environment);
+            CourseEnvironment_RenderSubsystemPass2_Timed(self->environment);
             SoundDirection_DebugDraw();
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
@@ -124,7 +124,7 @@ extern "C" void BtMode_RenderFrame(BtScene *self)
             clItemBoxManager_Draw(ItemBoxMgr());
             clDrawMan_EndFrame_NoOp(DrawMan());
             clDrawMan_Buckets_Dispatch(DrawMan());
-            Subsystem36c_DispatchPass4_Timed(self->environment);
+            CourseEnvironment_RenderSubsystemPass4_Timed(self->environment);
             TransitionEffect_RenderPass(Transition(), 5);
             HudManager_DrawMasked(self->hud, g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
             if (g_taSound != 0) {

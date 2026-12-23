@@ -10,6 +10,7 @@
  * is why the label strings follow "clCSPartsYNWindow" in `.rodata` and the
  * two functions are the last code of the unit (0x80162D90, 0x8016303C).
  */
+#include "game/clCSPartsYNWindow.h"
 #include "game/Rumble.h"
 #include "game/types/clSceneInterface.h"
 #include "game/CSParts.h"
@@ -27,15 +28,9 @@ extern InputState *g_pInputState;
 extern void *g_rankLog;
 extern unsigned char g_continueChosen;
 unsigned char CreditMgr_TryConfirmPlay(int);
-unsigned char clCSPartsYNWindow_TickTimer(void *);
-void clCSPartsYNWindow_SetCursor(void *, int);
-int clCSPartsYNWindow_GetCursor(void *);
-void clCSPartsYNWindow_StartSlotAnim(void *, int);
 void TitleStats_ResetRaceStagingState(void *);
 void RankLog_OnRoundComplete(void *);
 int isJapanese();
-void clCSPartsYNWindow_DrawSprite(void *, int, int, int, float, float, float, float, float, float, float, float);
-void clCSPartsYNWindow_DrawText(void *, int, const char *, float, float, float, float, float, float, float, float, ...);
 }
 
 static inline InputState *GetInputState() { return SINGLETON_INSTANCE(g_pInputState); }

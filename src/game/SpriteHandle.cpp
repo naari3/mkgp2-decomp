@@ -23,7 +23,7 @@ int g_tlutNameIds[16] = {
 
 extern unsigned char IsValidResourceId(int id);
 extern int ResourceTable_GetSlotIndex(int id);
-extern void ResourceTable_GetSizeXY(int id, float *x, float *y);
+#include "game/ResourceTable_GetFlagsByte.h"
 extern int ResourceTable_GetGroupKey(int id);
 extern void ResourceTable_GetOffsetXY(int id, float *x, float *y);
 extern int ResourceTable_GetChainNextId(int id);
@@ -146,7 +146,6 @@ extern void GXInitTexObjLOD(GXTexObj *obj, unsigned int minFilt, unsigned int ma
 
 extern void TEXReleasePalette(TEXPalette **palette);
 extern void TEXLoadPalette_Retry(TEXPalette **palette, const char *path);
-extern const char *ResourceTable_GetFilePathPtr(int id);
 extern TEXPalette *DisplayBuffer_GetByIndex(int index);
 #include "game/MemoryManager_Alloc.h"
 
@@ -682,7 +681,6 @@ unsigned char IsValidResourceId(int id);
 int ResourceTable_GetChainNextId(int id);
 int ResourceTable_GetGroupKey(int id);
 void ResourceTable_GetOffsetXY(int id, float *x, float *y);
-void ResourceTable_GetSizeXY(int id, float *x, float *y);
 int ResourceTable_GetSlotIndex(int id);
 TEXDescriptor *TEXGetPaletteEntry(void *pal, unsigned int idx);
 extern ResEntry g_spriteResSlots[600];

@@ -107,11 +107,11 @@ extern void Object_DtorWithGXSync(void *model, int flag);
 extern void Object_SetJObjScaleXYZ(void *model, float x, float y, float z);
 extern void Object_SetJObjPositionVec(void *model, Vec3 *pos);
 extern void JObj_SetRotationQuat(void *model, float x, float y, float z);
-extern void Object_SetField8_AndDirty(void *model, float frame);
-extern void Object_JObjUpdate_be4(void *model, int flags);
+extern void Object_SetAnimFrame(void *model, float frame);
+extern void Object_ClearJObjFlagsAll(void *model, int flags);
 extern void clNormal3D_Exec(void *model);
 extern void clNormal3D_SetFlags(void *model, unsigned int set, unsigned int clear);
-extern void clNormal3D_SetScale(void *model, float b, int a, float c, float d, float e);
+extern void clNormal3D_SetAnimLoop(void *model, float b, int a, float c, float d, float e);
 extern void LObjList_ApplyForCObj(SceneModel *list);
 extern void LObjList_Destroy(SceneModel *list, int flag);
 extern void CObj_DebugVizPathFlush(clCamera *cam);
@@ -356,7 +356,7 @@ PoseChar::PoseChar(int kind, int mode, const Vec3 *pos, Vec3 *rot, float *scale)
     s = *scale * sPoseScale[this->kind];
     model = new clNormal3D(g_podiumSetModelFiles[this->kind], 0);
     Object_SetJObjScaleXYZ(model, s, s, s);
-    clNormal3D_SetScale(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     sprintf(nameA, sPoseJointFmt[0], g_podiumCharacterNames[kind]);
     sprintf(nameB, sPoseJointFmt[2], g_podiumCharacterNames[kind]);
     sprintf(nameC, sPoseJointFmt[1], g_podiumCharacterNames[kind]);
@@ -471,9 +471,9 @@ clCSPartsPlatform::clCSPartsPlatform(unsigned char setCam) {
     chars[4] = 0;
     chars[5] = 0;
     stage = new clNormal3D("ceremony.dat", 0);
-    Object_JObjUpdate_be4(stage, 0x10);
+    Object_ClearJObjFlagsAll(stage, 0x10);
     clNormal3D_SetFlags(stage, 0x40000000, 0);
-    clNormal3D_SetScale(stage, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(stage, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     cam = new clCamera("ceremony.dat");
     lights = new SceneModel("ceremony.dat", 1);
     if (setCam == 1) {
@@ -579,7 +579,7 @@ void clCSPartsPlatform::Update() {
             }
             Object_SetJObjPositionVec(c->model, &c->pos);
             JObj_SetRotationQuat(c->model, c->rot.x, c->rot.y, c->rot.z);
-            Object_SetField8_AndDirty(c->model, c->frame);
+            Object_SetAnimFrame(c->model, c->frame);
             clNormal3D_Exec(c->model);
         }
     }

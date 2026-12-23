@@ -2245,7 +2245,7 @@ extern "C" {
 extern void *g_rankLog;
 
 extern RaceContextSlot *GetRaceContextPtr(void);
-extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *slots, int idx);
+#include "game/RaceContext.h"
 extern signed char ItemClass_GetFlagByte1(int idx);
 extern void RankLog_OnOpponentDefeated(void *log, int team, int flag);
 }

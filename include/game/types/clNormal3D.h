@@ -15,9 +15,9 @@ struct clNormal3D {
     unsigned char animated;       /* +0x03: an animation row is attached */
     int   jointCount;     /* +0x04 */
     float frame;          /* +0x08: animation frame, -1 = none */
-    float y;              /* +0x0c */
-    float z;              /* +0x10 */
-    float x;              /* +0x14 */
+    float loopFrame;      /* +0x0c: where the frame goes back to past endFrame */
+    float endFrame;       /* +0x10: 0 = no loop */
+    float speed;          /* +0x14: added to frame by Exec */
     void *mtx_18;         /* +0x18: when set, the getters use this matrix, not the root joint */
     int   pos_1c;         /* +0x1c */
     Quat *savedRotation;  /* +0x20: joint rotations kept across Exec */

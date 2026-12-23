@@ -31,7 +31,7 @@ void KartMovement_ResetOnTimeout(KartDriver *);
 void KartItem_OnFallOffOrDeath(void *);
 void CoinJumpFlasher_SetArmed(void *, int);
 void CoinEvent_PlayResultSE(void *, int);
-void KartItem_SetByte2b8(KartDriver *, int);
+void KartItem_SetGoalReached(KartDriver *, int);
 int IsTimerModeEnabled(void);
 unsigned char IsRaceStarted(void);
 void KartMovement_SetRemainingLaps(KartDriver *, int);

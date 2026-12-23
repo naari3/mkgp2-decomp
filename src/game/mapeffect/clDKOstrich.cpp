@@ -35,7 +35,7 @@ float *CObj_GetViewMatrix_Cached(void *);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
 void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
 void DebugPrintf(const char *fmt, ...);
-void clNormal3D_SetScale(clNormal3D *, float, int, float, float, float);
+void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
 HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 void MemoryManager_Free(void *);
 void *AllocArray(unsigned long);
@@ -100,7 +100,7 @@ static const OstrichDesc sDescs[2] = {
 clDKOstrich::clDKOstrich() {
     DebugPrintf(" CreateMapEffect : clDKOstrich\n");
     model = new clNormal3D(sModel, 0);
-    clNormal3D_SetScale(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     zone = new ZoneVolume((const ZoneSrc *)sZone, 1);
     birds = (Ostrich *)AllocArray(0x40);
     const OstrichDesc *desc = sDescs;

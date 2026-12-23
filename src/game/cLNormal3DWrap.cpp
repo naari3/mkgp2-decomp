@@ -32,10 +32,10 @@ void Object_SetJObjPositionVec(void *obj, float *v);
 void Object_SetJObjScaleVec(void *obj, float *v);
 void JObj_SetRotationQuat(void *obj, float x, float y, float z);
 void Object_SetColorRGBA(void *obj, int arg, float r, float g, float b, float a);
-void Object_JObjUpdate_be4(void *obj, int flags);
-void Object_JObjUpdate_870(void *obj, int flags);
+void Object_ClearJObjFlagsAll(void *obj, int flags);
+void Object_SetJObjFlagsAll(void *obj, int flags);
 void HSD_TObjSetUVMtx(float (*m)[4]);
-void clNormal3D_SetScale(void *obj, float a, int arg, float b, float c, float d);
+void clNormal3D_SetAnimLoop(void *obj, float a, int arg, float b, float c, float d);
 void Object_RenderJObjTree(void *obj, int mask);
 void Object_RenderJObjEx(void *obj, void *joint, int mask);
 }
@@ -197,12 +197,12 @@ extern "C" void cLNormal3DWrap_Slot_Render(cLNormal3DWrap_Slot *slot)
         JObj_SetRotationQuat(obj, slot->rot[0], slot->rot[1], slot->rot[2]);
     }
     Object_SetColorRGBA(obj, 0, slot->color[0], slot->color[1], slot->color[2], slot->color[3]);
-    Object_JObjUpdate_be4(obj, 0x800);
-    Object_JObjUpdate_870(obj, slot->renderFlags);
+    Object_ClearJObjFlagsAll(obj, 0x800);
+    Object_SetJObjFlagsAll(obj, slot->renderFlags);
     if (slot->uvMtxValid == 1) {
         HSD_TObjSetUVMtx(slot->uvMtx);
     }
-    clNormal3D_SetScale(obj, slot->animFrame, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(obj, slot->animFrame, 0, 1.0f, 0.0f, 0.0f);
     obj = ModelHandle_GetInstance(slot->model);
     if (slot->joint == 0) {
         Object_RenderJObjTree(obj, 7);

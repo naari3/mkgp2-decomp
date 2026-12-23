@@ -41,7 +41,7 @@ float MetricsTable_Get(int index) {
 #pragma cplusplus reset
 #endif
 
-extern void OverlayText(int, int x, int y, const char *fmt, ...);
+#include "game/Profiler.h"
 
 float Profiler_DrawBar(int x, int y, int index) {
     float ratio;

@@ -6,7 +6,7 @@ extern struct ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
 #include "game/types/RaceContextSlot.h"
 
 #include "game/clGame.h"
-extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *slots, int idx);
+#include "game/RaceContext.h"
 extern int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *target,
                                                Vec *out, float magnitude);
 
@@ -35,7 +35,7 @@ void ISESlot_Launch(ISESlot *self) {
             vec.z *= -1.0f;
         }
         tmp = vec;
-        ItemObject_WriteVec3At0x190To(self->item, &tmp);
+        ItemObject_SetDirection(self->item, &tmp);
     }
 }
 
@@ -88,7 +88,7 @@ void ItemSpawner_TimedRemapAndSpawn(ISESlot *slot) {
 
         slot->timer = 0.0f;
         slot->item = ItemObject_SpawnWithAlias(id, 0xFF);
-        ItemObject_SetPair180(slot->item, slot->kartIdx, slot->owner);
+        ItemObject_SetOwner(slot->item, slot->kartIdx, slot->owner);
         slot->subState++;
     }
 }
@@ -105,7 +105,7 @@ int ISESlot_TickIfActiveNotBattle6(ISESlot *slot, KartDriver *target, KartDriver
         return 0;
     }
     if (slot->item != 0) {
-        ItemObject_SetField168(slot->item, target);
+        ItemObject_SetHomingTarget(slot->item, target);
     }
     return 1;
 }
@@ -119,7 +119,7 @@ int ISESlot_StopEffect(ISESlot *self, int idx, unsigned char value) {
     }
     item = self->item;
     if (item != 0) {
-        ItemObject_SetByteAt0xEC(item, idx, value);
+        ItemObject_SetWorkByte(item, idx, value);
     }
     return 1;
 }
@@ -142,7 +142,7 @@ unsigned char ISESlot_IsActive(ISESlot *slot)
 
 /*
  * ISESlot_FrameUpdate @ 0x80049B70 (size 0x154)
- * ISESlot_SetByte18c  @ 0x80049CC4 (size 0x48)
+ * ISESlot_SetItemLaunch  @ 0x80049CC4 (size 0x48)
  *
  * Two adjacent single-fn reversed-extab groups merged into one TU
  * (extab 0x800068A0..0x800068B0, extabindex 0x8002015C..0x80020174,
@@ -155,7 +155,6 @@ unsigned char ISESlot_IsActive(ISESlot *slot)
 
 extern void ItemSpawner_TimedRemapAndSpawn(ISESlot *slot);
 extern struct ItemObject *ItemObject_SpawnWithAlias(int kind, int alias);
-extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *slots, int idx);
 extern int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *target,
                                                Vec *out, float magnitude);
 
@@ -175,10 +174,10 @@ int ISESlot_FrameUpdate(ISESlot *self) {
             self->timer = 0.0f;
             if (self->typeId == 0x12) {
                 if (self->item != 0) {
-                    ItemObject_SetByte18c(self->item, 2);
+                    ItemObject_SetLaunch(self->item, 2);
                 }
                 self->item = ItemObject_SpawnWithAlias(0x45, 0xFF);
-                ItemObject_SetPair180(self->item, self->kartIdx, self->owner);
+                ItemObject_SetOwner(self->item, self->kartIdx, self->owner);
             } else {
                 ISE_ScaleColumnDirectionByMagnitude(
                     RaceContextSlot_GetIfAlive(GetRaceContextPtr(), self->kartIdx),
@@ -189,8 +188,8 @@ int ISESlot_FrameUpdate(ISESlot *self) {
                     vec.z *= -1.0f;
                 }
                 tmp = vec;
-                ItemObject_WriteVec3At0x190To(self->item, &tmp);
-                ItemObject_SetByte18c(self->item, 1);
+                ItemObject_SetDirection(self->item, &tmp);
+                ItemObject_SetLaunch(self->item, 1);
                 self->item = 0;
                 self->active = 0;
                 self->subState += 1;
@@ -201,14 +200,14 @@ int ISESlot_FrameUpdate(ISESlot *self) {
     return 1;
 }
 
-int ISESlot_SetByte18c(ISESlot *self, char val) {
+int ISESlot_SetItemLaunch(ISESlot *self, char val) {
     struct ItemObject *item;
     if (self->active == 0) {
         return 0;
     }
     item = self->item;
     if (item != 0) {
-        ItemObject_SetByte18c(item, val);
+        ItemObject_SetLaunch(item, val);
     }
     return 1;
 }
@@ -220,7 +219,7 @@ int ISESlot_Deactivate(ISESlot *slot) {
         return 0;
     }
     if (slot->typeId != 0x51 && slot->item != 0) {
-        ItemObject_SetByte18c(slot->item, 2);
+        ItemObject_SetLaunch(slot->item, 2);
     }
     slot->item = 0;
     slot->active = 0;
@@ -287,7 +286,7 @@ void *ISESlot_Dtor(ISESlot *self, short freeFlag) {
     if (self != 0) {
         if (self->active != 0) {
             if (self->typeId != 0x51 && self->item != 0) {
-                ItemObject_SetByte18c(self->item, 2);
+                ItemObject_SetLaunch(self->item, 2);
             }
             self->item = 0;
             self->active = 0;

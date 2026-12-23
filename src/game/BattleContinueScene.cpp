@@ -86,7 +86,7 @@ void SpritePairOwner_Draw(SpritePairOwner *p);
 void SpritePairOwner_Tick(SpritePairOwner *p);
 void SpritePairOwner_FadeIn(SpritePairOwner *p);
 void SpritePairOwner_FadeOut(SpritePairOwner *p);
-void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
+#include "game/TimerDisp.h"
 void **PtrVec_At(void *list, int index);
 #include "game/clFloatCntScheduler.h"
 ItemDisplay *ItemDisplay_GetOrCreate(void);
@@ -344,7 +344,6 @@ confirmed_:
 }
 
 
-#pragma auto_inline off
 void clRsContinueTaskBT::Cancel() {
     ChoicePanel_Choose(detail, 0, 0);
     fader.p->Step();

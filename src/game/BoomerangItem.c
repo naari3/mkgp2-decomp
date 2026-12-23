@@ -10,7 +10,7 @@
  * swings back (10 deg/frame) until the tracker reports the return. */
 
 #include "game/clGame.h"
-extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *ctx, int idx);
+#include "game/RaceContext.h"
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *, signed char anim, float frame);
 extern float Mtx44_GetYawOfPosZ(float m[4][4]);
 extern float Vec3_HorizontalYawTo(const Vec *from, const Vec *to);
@@ -131,8 +131,7 @@ extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float 
 extern float Mtx44_GetYawOfPosZ_Padded(void *mtx);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void ItemHitRegistry_AddEntry(ItemObject *self);
-extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int id, int flag);
+#include "game/ItemHitRegistry.h"
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern void Vec3_Copy(void *dst, void *src);
@@ -148,10 +147,9 @@ static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *se
 #endif
 extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *out, void *groundY);
 #ifdef __MWERKS__
-extern void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, int kind);
+#include "game/DrawEffectCallbacks.h"
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void DrawEffect_ItemHitBurst_Spawn(Vec *, Vec *, int);
 static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
 #endif

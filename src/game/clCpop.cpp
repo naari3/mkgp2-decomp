@@ -94,7 +94,7 @@ static const float sPromptPos[6] = { 320.0f, 250.0f, 275.0f, 134.0f, 387.0f, 240
 
 extern "C" {
 #include "game/clGame.h"
-unsigned char IsCardValid(void);
+#include "game/SpriteGroupCreate.h"
 #include "game/SpriteHandle.h"
 }
 

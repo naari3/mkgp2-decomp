@@ -48,7 +48,7 @@ extern void Mtx44_TransformVec3(void *, Mtx44, Vec *);
 static inline void Mtx44_TransformVec3_ByValue(void *out, Mtx44 m, Vec v) { Mtx44_TransformVec3(out, m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #endif
-extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *sub, int idx);
+#include "game/RaceContext.h"
 extern void SpriteSlot_InitNonLoop(void *slot, unsigned char id);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable);
 #ifdef __MWERKS__

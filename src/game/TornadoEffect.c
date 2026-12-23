@@ -17,8 +17,8 @@ C_REGION_BEGIN
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
 
-void DrawEffect_SetBytePairD4D5(void *, signed char, signed char);
-void DrawEffect_SetByte10C(void *, int);
+void DrawEffect_SetTerrainTypes(void *, signed char, signed char);
+void DrawEffect_SetWarpTransit(void *, int);
 unsigned int Terrain_ApplyCup2FlagPatch(unsigned int);
 int Terrain_FlagsToTypeId(unsigned int);
 #ifdef __MWERKS__
@@ -62,29 +62,29 @@ void TornadoEffect_ApplyItemVisual_Primary(); /* TE_ReapplyCompact passes two ar
 #else
 void TornadoEffect_ApplyItemVisual_Primary(TornadoEffect *e, int item, int eq);
 #endif
-void TornadoEffect_TriggerField140(TornadoEffect *e);
+void TornadoEffect_TriggerShadowArea(TornadoEffect *e);
 void TornadoEffect_ApplyItemVisual_Compact(TornadoEffect *e, int item, int flag);
 void TornadoEffect_ApplyItemVisual_Secondary(TornadoEffect *e, int item, int flag);
-void TornadoEffect_SetField128AndMaybeClear134(TornadoEffect *e, int v, unsigned char reset);
+void TornadoEffect_SetSecondaryVisualState(TornadoEffect *e, int v, unsigned char reset);
 void TornadoEffect_ComposeRenderMatrix(const TornadoEffect *e, const TEMtx *src, TEMtx *out);
 void TornadoEffect_SetColorY(TornadoEffect *e, float y);
-float TornadoEffect_GetField114(TornadoEffect *e);
-void TornadoEffect_SetField114(TornadoEffect *e, float v);
+float TornadoEffect_GetSpinAngle(TornadoEffect *e);
+void TornadoEffect_SetSpinAngle(TornadoEffect *e, float v);
 void TornadoEffect_TriggerWheelScaleAnim(TornadoEffect *e, float v);
 void TornadoEffect_SetColorRGBLerp(TornadoEffect *e, float r, float g, float b, unsigned char now);
 void TornadoEffect_SpawnHitEffect(TornadoEffect *e, float x, float y, float z);
 void TornadoEffect_SetMatrixRow0_5c(TornadoEffect *e, float x, float y, float z);
-void TornadoEffect_SetFieldAc(TornadoEffect *e, float v);
-void TornadoEffect_SetMatrix1c(TornadoEffect *e, const float *m);
+void TornadoEffect_SetSteer(TornadoEffect *e, float v);
+void TornadoEffect_SetModelMatrix(TornadoEffect *e, const float *m);
 void TireEffect_ResetSpin(TornadoEffect *e, float a, float b);
-void TornadoEffect_SetScalePairB0BC(TornadoEffect *e, float a, float b);
-void TornadoEffect_SetFlagC0(TornadoEffect *e);
-void TornadoEffect_ClearFlagC0AndSetC4(TornadoEffect *e, float v);
-void TornadoEffect_SetField11c(TornadoEffect *e, float v);
-void TornadoEffect_SetFlagB4(TornadoEffect *e, unsigned char on);
-void TornadoEffect_SetColorPairC8CC(TornadoEffect *e, unsigned int a, unsigned int b);
+void TornadoEffect_SetTireStrengthAndRate(TornadoEffect *e, float a, float b);
+void TornadoEffect_SuppressTireEffect(TornadoEffect *e);
+void TornadoEffect_ResumeTireEffect(TornadoEffect *e, float v);
+void TornadoEffect_SetTargetLean(TornadoEffect *e, float v);
+void TornadoEffect_SetFullTireStrength(TornadoEffect *e, unsigned char on);
+void TornadoEffect_SetTerrainTypes(TornadoEffect *e, unsigned int a, unsigned int b);
 void KartBody_SetWarpTransitFlag(TornadoEffect *e, unsigned char on);
-void TornadoEffect_TriggerFlagD2WithTimer(TornadoEffect *e);
+void TornadoEffect_StartWarpTransit(TornadoEffect *e);
 void TornadoEffect_Tick(TornadoEffect *e);
 void TornadoEffect_SubmitRender(TornadoEffect *self);
 void TornadoEffect_RenderCallback(void *e);
@@ -94,9 +94,9 @@ extern void clDrawMan_AddSorted(void *mgr, void (*fn)(), void *obj,
                                 float x, float y, float z, float bias);
 extern unsigned int TornadoEffect_bss_806D10A8;
 extern void *g_drawManager;
-extern void DrawEffect_SetByte104(void *fx, int on);
-extern void DrawEffect_SetFloat108Avg(void *fx, float l, float r);
-extern void DrawEffect_SetFloat110(void *fx, float v);
+extern void DrawEffect_SetDrawSpecialEffect(void *fx, int on);
+extern void DrawEffect_SetAverageTireStrength(void *fx, float l, float r);
+extern void DrawEffect_SetPendingTireStrength(void *fx, float v);
 extern void KartDriver_SetUniformScale_4Wheels(void *kart, float s);
 extern void KartItem_BroadcastParamToCarAndISE(void *kart, int param);
 extern float Object_GetJObjRotationY(void *obj);
@@ -276,7 +276,7 @@ extern void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
 extern void *DrawEffect_SetU32CC(void *eff, int v); /* +0xCC: the owning driver */
 
 /* 0x80058DDC size:0xC */
-void TornadoEffect_TriggerField140(TornadoEffect *e) {
+void TornadoEffect_TriggerShadowArea(TornadoEffect *e) {
     e->shadowAreaFrames = 2;
 }
 
@@ -582,7 +582,7 @@ void TornadoEffect_ApplyItemVisual_Primary(TornadoEffect *e, int item, int eq)
 }
 
 /* 0x80058510 size:0x24 */
-void TornadoEffect_SetField128AndMaybeClear134(TornadoEffect *e, int v, unsigned char reset) {
+void TornadoEffect_SetSecondaryVisualState(TornadoEffect *e, int v, unsigned char reset) {
     if (v == 0) {
         return;
     }
@@ -705,13 +705,13 @@ void TornadoEffect_TriggerWheelScaleAnim(TornadoEffect *e, float v) {
 }
 
 /* 0x80057A08 size:0x10 */
-void TornadoEffect_SetField114(TornadoEffect *e, float v) {
+void TornadoEffect_SetSpinAngle(TornadoEffect *e, float v) {
     e->previousSpinAngle = e->spinAngle;
     e->spinAngle = v;
 }
 
 /* 0x80057A00 size:0x8 */
-float TornadoEffect_GetField114(TornadoEffect *e) {
+float TornadoEffect_GetSpinAngle(TornadoEffect *e) {
     return e->spinAngle;
 }
 
@@ -737,7 +737,7 @@ void TornadoEffect_SpawnHitEffect(TornadoEffect *e, float x, float y, float z) {
 /* 0x800578DC size:0x84: copies a 4x4 matrix to e+0x1C. The pointer-to-const
  * source gets its own alias set (GC/2.6), so each load runs one ahead of the
  * previous store. */
-void TornadoEffect_SetMatrix1c(TornadoEffect *e, const float *m) {
+void TornadoEffect_SetModelMatrix(TornadoEffect *e, const float *m) {
     e->modelMatrix[0] = m[0];
     e->modelMatrix[1] = m[1];
     e->modelMatrix[2] = m[2];
@@ -757,7 +757,7 @@ void TornadoEffect_SetMatrix1c(TornadoEffect *e, const float *m) {
 }
 
 /* 0x800578D4 size:0x8 */
-void TornadoEffect_SetFieldAc(TornadoEffect *e, float v) {
+void TornadoEffect_SetSteer(TornadoEffect *e, float v) {
     e->steer = v;
 }
 
@@ -776,19 +776,19 @@ void TireEffect_ResetSpin(TornadoEffect *e, float a, float b) {
 }
 
 /* 0x800577FC size:0x60 */
-void TornadoEffect_SetScalePairB0BC(TornadoEffect *e, float a, float b) {
+void TornadoEffect_SetTireStrengthAndRate(TornadoEffect *e, float a, float b) {
     e->initialTireStrength = Saturate_Double(a, 0.0f, 1.0f);
     e->tireRate = Saturate_Double(b, 0.0f, 1.0f);
 }
 
 /* 0x800577C8 size:0x34 */
-void TornadoEffect_SetFlagC0(TornadoEffect *e) {
+void TornadoEffect_SuppressTireEffect(TornadoEffect *e) {
     e->suppressTireEffect = 1;
-    DrawEffect_SetBytePairD4D5(e->effect, 0, 0);
+    DrawEffect_SetTerrainTypes(e->effect, 0, 0);
 }
 
 /* 0x800577B0 size:0x18 */
-void TornadoEffect_SetFlagB4(TornadoEffect *e, unsigned char on) {
+void TornadoEffect_SetFullTireStrength(TornadoEffect *e, unsigned char on) {
     e->fullTireStrength = on;
     if (!on) {
         e->targetLean = 0.0f;
@@ -796,12 +796,12 @@ void TornadoEffect_SetFlagB4(TornadoEffect *e, unsigned char on) {
 }
 
 /* 0x800577A8 size:0x8 */
-void TornadoEffect_SetField11c(TornadoEffect *e, float v) {
+void TornadoEffect_SetTargetLean(TornadoEffect *e, float v) {
     e->targetLean = v;
 }
 
 /* 0x8005778C size:0x1C */
-void TornadoEffect_ClearFlagC0AndSetC4(TornadoEffect *e, float v) {
+void TornadoEffect_ResumeTireEffect(TornadoEffect *e, float v) {
     if (e->suppressTireEffect == 1) {
         e->pendingTireStrength = v;
     }
@@ -809,7 +809,7 @@ void TornadoEffect_ClearFlagC0AndSetC4(TornadoEffect *e, float v) {
 }
 
 /* 0x80057738 size:0x54 */
-void TornadoEffect_SetColorPairC8CC(TornadoEffect *e, unsigned int a, unsigned int b) {
+void TornadoEffect_SetTerrainTypes(TornadoEffect *e, unsigned int a, unsigned int b) {
     e->leftTerrainType = Terrain_FlagsToTypeId(Terrain_ApplyCup2FlagPatch(a));
     e->rightTerrainType = Terrain_FlagsToTypeId(Terrain_ApplyCup2FlagPatch(b));
 }
@@ -823,8 +823,8 @@ void KartBody_SetWarpTransitFlag(TornadoEffect *e, unsigned char on) {
 }
 
 /* 0x800576D8 size:0x44 */
-void TornadoEffect_TriggerFlagD2WithTimer(TornadoEffect *e) {
-    DrawEffect_SetByte10C(e->effect, 0);
+void TornadoEffect_StartWarpTransit(TornadoEffect *e) {
+    DrawEffect_SetWarpTransit(e->effect, 0);
     e->warpTransit = 1;
     e->warpFrames = 15;
 }
@@ -948,32 +948,32 @@ void TornadoEffect_Tick(TornadoEffect *e)
         l = 0.0f;
         r = l;
     }
-    DrawEffect_SetFloat108Avg(e->effect, l, r);
+    DrawEffect_SetAverageTireStrength(e->effect, l, r);
 
     if (e->warpTransit == 1) {
-        DrawEffect_SetByte10C(e->effect, 1);
+        DrawEffect_SetWarpTransit(e->effect, 1);
         if (e->warpFrames > 0) {
             e->warpFrames--;
             if (e->warpFrames == 0) {
-                DrawEffect_SetByte10C(e->effect, 0);
+                DrawEffect_SetWarpTransit(e->effect, 0);
                 e->warpTransit = 0;
             }
         }
     } else {
-        DrawEffect_SetByte10C(e->effect, 0);
+        DrawEffect_SetWarpTransit(e->effect, 0);
         e->warpFrames = 0;
     }
 
     if (e->suppressTireEffect == 1) {
-        DrawEffect_SetBytePairD4D5(e->effect, 0, 0);
+        DrawEffect_SetTerrainTypes(e->effect, 0, 0);
     } else {
         if (e->tireEffectsEnabled == 1) {
-            DrawEffect_SetBytePairD4D5(e->effect, e->leftTerrainType, e->rightTerrainType);
+            DrawEffect_SetTerrainTypes(e->effect, e->leftTerrainType, e->rightTerrainType);
         } else {
-            DrawEffect_SetBytePairD4D5(e->effect, 0, 0);
+            DrawEffect_SetTerrainTypes(e->effect, 0, 0);
         }
         if (e->pendingTireStrength > 0.0f && e->tireEffectsEnabled == 1) {
-            DrawEffect_SetFloat110(e->effect, e->pendingTireStrength);
+            DrawEffect_SetPendingTireStrength(e->effect, e->pendingTireStrength);
         }
         e->pendingTireStrength = 0.0f;
     }
@@ -992,9 +992,9 @@ void TornadoEffect_Tick(TornadoEffect *e)
         st->timer48 = 0.017453292519943295 * e->lean;
     }
     if (e->drawSpecialEffect == 1) {
-        DrawEffect_SetByte104(e->effect, 1);
+        DrawEffect_SetDrawSpecialEffect(e->effect, 1);
     } else {
-        DrawEffect_SetByte104(e->effect, 0);
+        DrawEffect_SetDrawSpecialEffect(e->effect, 0);
     }
 
     if (e->scaleMode == 0) {

@@ -10,10 +10,10 @@ extern "C" {
 const char *g_challengeMapPLFile = "PL_challenge_map.dat";
 const char *g_challengeDemoPLPlayerJoint = "PL_challenge_player_set_joint";
 void TireEffect_ResetSpin(TornadoEffect *t, float a, float b);
-void TornadoEffect_SetColorPairC8CC(TornadoEffect *t, int a, int b);
+void TornadoEffect_SetTerrainTypes(TornadoEffect *t, int a, int b);
 void SetAnimSpin(DemoDriver *d);
-void TornadoEffect_SetFlagC0(TornadoEffect *t);
-void TornadoEffect_ClearFlagC0AndSetC4(TornadoEffect *t, float f);
+void TornadoEffect_SuppressTireEffect(TornadoEffect *t);
+void TornadoEffect_ResumeTireEffect(TornadoEffect *t, float f);
 void clNormal3D_SetFlags(clNormal3D *n, unsigned int flags, int b);
 }
 
@@ -58,16 +58,16 @@ clCGameDemoPC::clCGameDemoPC() {
     scene = new clACamera(g_challengeMapPLFile, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new clNormal3D(g_challengeMapPLFile, 0);
-    clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 1, 0.0f);
     TireEffect_ResetSpin(tornado, 0.0f, 1.0f);
-    TornadoEffect_SetColorPairC8CC(tornado, 1, 1);
+    TornadoEffect_SetTerrainTypes(tornado, 1, 1);
     joint = ResolveJointByName(normal, g_challengeDemoPLPlayerJoint);
     ProcessSystemTick(0);
     obj = new clNormal3D("PL_challenge_obj.dat", 0);
-    clNormal3D_SetScale(obj, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(obj, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     clNormal3D_SetFlags(obj, 0x40000000, 0);
     g_raceCamera = 0;
     g_lakituStartAnimDone = 0;
@@ -106,7 +106,7 @@ int clCGameDemoPC::Update() {
             return 0xF;
         }
     }
-    Object_SetField8_AndDirty(normal, time);
+    Object_SetAnimFrame(normal, time);
     clNormal3D_Exec(normal);
     {
         clACamera *s = scene;
@@ -117,7 +117,7 @@ int clCGameDemoPC::Update() {
         }
     }
     scene->Tick(-1.0f);
-    Object_SetField8_AndDirty(obj, time);
+    Object_SetAnimFrame(obj, time);
     clNormal3D_Exec(obj);
     Vec prev;
     prev.x = matrix[0][3];
@@ -151,10 +151,10 @@ int clCGameDemoPC::Update() {
     TornadoEffect_Tick(tornado, GetDisplayBufferIndex());
     if (150.0f == time) {
         SetAnimSpin(driver);
-        TornadoEffect_SetFlagC0(tornado);
+        TornadoEffect_SuppressTireEffect(tornado);
     }
     if (190.0f == time) {
-        TornadoEffect_ClearFlagC0AndSetC4(tornado, 1.0f);
+        TornadoEffect_ResumeTireEffect(tornado, 1.0f);
     }
     ItemEffectBus_TickTornadoCooldown(((KartDriver *)driver)->itemBus);
     Vec eye;

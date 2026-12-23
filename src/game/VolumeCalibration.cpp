@@ -19,7 +19,7 @@ struct JvsOperatorInput {
 #include "game/types/InputPlayer.h"
 
 extern "C" {
-void OverlayText(int layer, int flag, int row, const char *fmt, ...);
+#include "game/Profiler.h"
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 void JvsInput_SetSteeringCalibration(int value);

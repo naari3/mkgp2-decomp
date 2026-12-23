@@ -44,12 +44,12 @@ void CObj_DebugVizPathFlush(SceneCamera *cam);
 #include "game/clGame.h"
 void clCamera_DebugDraw(SceneCamera *cam);
 #include "game/LakituStart.h"
-void Jyugemu_Flag_Render(void *p);
+#include "game/JyugemuFlag.h"
 void Jyugemu_ReverseFlag_Render(void *p);
-void LapBannerScene_RenderIfActive(void *p);
+#include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
 void AISystem_RenderAll(void *p, int flag);
-void CollisionMgr_Render(void *p);
+#include "game/clObjCollChecker.h"
 void SoundDirection_DebugDraw(void);
 void DrawEffect_TickAndCull(void);
 #include "game/CoinSystem.h"
@@ -57,7 +57,7 @@ void DrawEffect_TickAndCull(void);
 #include "game/TransitionEffect.h"
 void HudManager_DrawMasked(void *hud, unsigned int layers);
 #include "game/ItemSelect.h"
-void ItemShowcase_Draw(void *p);
+#include "game/ItemShowcase.h"
 void HSD_StateInvalidate(int mask);
 }
 
@@ -107,7 +107,7 @@ extern "C" void RaceScene_RenderFrame(VsScene *self)
             Jyugemu_ReverseFlag_Render(self->jyugemuReverse);
             LapBannerScene_RenderIfActive(self->lapBanner);
             CourseEnvironment_RenderObjects_Timed(self->environment);
-            Subsystem36c_DispatchPass2_Timed(self->environment);
+            CourseEnvironment_RenderSubsystemPass2_Timed(self->environment);
             ItemObjectManager_Render();
             AISystem_RenderAll(self->hud2C, 1);
             CollisionMgr_Render(self->hud30);
@@ -130,7 +130,7 @@ extern "C" void RaceScene_RenderFrame(VsScene *self)
             clItemBoxManager_Draw(ItemBoxMgr());
             clDrawMan_EndFrame_NoOp(DrawMan());
             clDrawMan_Buckets_Dispatch(DrawMan());
-            Subsystem36c_DispatchPass4_Timed(self->environment);
+            CourseEnvironment_RenderSubsystemPass4_Timed(self->environment);
             TransitionEffect_RenderPass(Transition(), 5);
             TransitionEffect_RenderPass(Transition(), 3);
             if (IsRaceStarted() == 1) {

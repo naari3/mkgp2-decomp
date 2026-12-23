@@ -92,7 +92,7 @@ void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
 void Object_SetJObjPositionX(clNormal3D *, float);
 void Object_SetJObjPositionY(clNormal3D *, float);
-void Object_SetJObjField40(clNormal3D *, float);
+void Object_SetJObjPositionZ(clNormal3D *, float);
 void Object_SetJObjRotationX(clNormal3D *, float);
 void Object_SetJObjRotationY(clNormal3D *, float);
 void Object_SetJObjRotationZ(clNormal3D *, float);
@@ -121,7 +121,7 @@ static inline void ApplyTransform(clKPThunder *s, HSD_JObj *j) {
     Check(j, 0x3FD);
     Object_SetJObjPositionY(s->modelB, j->translate.y);
     Check(j, 0x409);
-    Object_SetJObjField40(s->modelB, j->translate.z);
+    Object_SetJObjPositionZ(s->modelB, j->translate.z);
     Check(j, 0x2EC);
     Object_SetJObjRotationX(s->modelB, j->rotate.x);
     Check(j, 0x2FA);
@@ -133,7 +133,7 @@ static inline void ApplyTransform(clKPThunder *s, HSD_JObj *j) {
     Check(j, 0x3FD);
     Object_SetJObjPositionY(s->modelA, j->translate.y);
     Check(j, 0x409);
-    Object_SetJObjField40(s->modelA, j->translate.z);
+    Object_SetJObjPositionZ(s->modelA, j->translate.z);
     Check(j, 0x2EC);
     Object_SetJObjRotationX(s->modelA, j->rotate.x);
     Check(j, 0x2FA);

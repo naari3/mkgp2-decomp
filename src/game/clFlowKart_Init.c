@@ -76,7 +76,7 @@ void TexMgr_SetPos(TextManager*, float, float);
 int GetCoinMilage(PlayerData *);
 void* GetInputManager();
 void InputMgr_GetPlayer(void*, int);
-unsigned char IsCardValid();
+#include "game/SpriteGroupCreate.h"
 
 
 void SpriteHandle_DrawAllLayersThunk2();

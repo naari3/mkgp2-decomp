@@ -48,7 +48,7 @@ struct FireFuncs {
 extern "C" {
 extern float g_randTable48[48];
 void __assert(const char *file, int line, const char *cond);
-HSD_JObj *LinkedNode_GetField10_OrFallback(clNormal3D *m, int idx);
+HSD_JObj *Object_GetFirstChildJObj(clNormal3D *m, int idx);
 void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 void Object_RenderJObjTree(clNormal3D *m, int mask);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *m);
@@ -59,7 +59,7 @@ void PSMTXMultVecSR(Mtx m, Vec3f *src, Vec3f *dst);
 float PSVECSquareMag(Vec3f *v);
 void Object_SetColorRGBA(clNormal3D *m, int idx, float r, float g, float b, float a);
 void Object_DriveAnimMatrix(clNormal3D *m);
-void clNormal3D_SetScale(clNormal3D *m, float x, int idx, float y, float z, float w);
+void clNormal3D_SetAnimLoop(clNormal3D *m, float x, int idx, float y, float z, float w);
 const float *KartDriver_GetKartRootMtx(KartDriver *k);
 void TaskBucket_SeekMapAnims(clMapAnimManager *a, int b, int frame);
 void MapAnim_LoadGroup(clMapAnimManager *a, const char *file, int b, clNormal3D *m, const char **names);
@@ -70,7 +70,7 @@ void JObj_Hide(clNormal3D *m, HSD_JObj *jobj, int flags);
 }
 
 static inline HSD_JObj *GetJObj(clNormal3D *m) {
-    HSD_JObj *jobj = LinkedNode_GetField10_OrFallback(m, 0);
+    HSD_JObj *jobj = Object_GetFirstChildJObj(m, 0);
     if (jobj == 0) {
         __assert("jobj.h", 0x3E4, "jobj");
     }
@@ -233,7 +233,7 @@ clDNBress::clDNBress(HSD_JObj *) {
         MapAnim_LoadGroup(anim, "DNA_dino_er.dat", 0, model, (const char **)kDinoEMotions);
     }
     if (model) {
-        clNormal3D_SetScale(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+        clNormal3D_SetAnimLoop(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     }
     if (model) {
         if (type == 0) {
@@ -572,7 +572,7 @@ void clDNBress::Update() {
         if (timer == 0) {
             timer = 0;
             x4c = 0;
-            clNormal3D_SetScale(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+            clNormal3D_SetAnimLoop(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
             TaskBucket_SeekMapAnims(anim, 0, 0);
         } else if (timer == lbl_806DB3E8[type]) {
             HSD_JObj *jobj = joint;

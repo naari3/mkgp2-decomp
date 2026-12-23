@@ -63,13 +63,12 @@ int RaceSlot_SetItemSlotByte(int, int, unsigned char);
 void SetKartVariant(int); void SetTableVariant(int);
 void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 int WrapInRange(int, int, int);
-int CupRoundTable_GetCourse(void *, int, int);
-int CupRoundTable_GetVariant(void *, int, int);
+#include "game/CupRoundTable.h"
 int CupRoundTable_GetRound(void *, int, int);
 signed char ItemClass_GetFlagByte0(int);
 void ItemSelectChildSprite_SetItem(ItemSelectChildSprite *, int, unsigned char);
 void ItemSelectChildSprite_Update(ItemSelectChildSprite *, int);
-void OverlayText(int, int, int, const char *, ...);
+#include "game/Profiler.h"
 const char *DebugOverlay_GetCupLabel(int);
 const char *DebugOverlay_GetLongRoundLabel(int);
 const char *DebugOverlay_GetDaytimeLabel(int);

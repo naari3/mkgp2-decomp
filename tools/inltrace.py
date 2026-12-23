@@ -19,6 +19,18 @@ CInline.c; names are link names):
         form: 0 = can never be expanded (returns or takes by value a class with
         a destructor, or is variadic), 3 = as a statement, 6 = as an expression.
   INLCHK caller <- callee no(body not seen)
+  AUTOINL function statements=<N> can=<form> yes|no
+        an ordinary (not inline) function at the end of its definition, in a
+        unit with automatic inlining (-inline auto, also deferred,auto; not
+        under #pragma auto_inline off): it becomes an inline candidate when it
+        has at most 30 statements (and at most 1024 bytes of locals). N counts
+        the statement list before any expansion: every expression statement,
+        if and goto, each member initializer, and three for a `new T(...)` of
+        a class with a constructor; labels do not count. A candidate is then
+        checked per call like any inline function (INLCHK), and its estimate
+        is added to that of every function that calls it.
+        MWCC_TRACE_STMT=<part of a name> also lists that function's statement
+        kinds with their source lines (AUTOSTMT).
 
 The same file also shows where things are generated (ObjGen_PPC_EABI.c,
 CInit.c, CParser.c), in order:

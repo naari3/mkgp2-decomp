@@ -348,7 +348,7 @@ clFaceEffect::clFaceEffect(KartDriver *k, int p) {
     PreloadResource(0xC31);
     PreloadResource(0xC6C);
     model = new clNormal3D("it_v_02_pencil.dat", 0);
-    Object_JObjUpdate_870(model, 0x200);
+    Object_SetJObjFlagsAll(model, 0x200);
     Object_SetJObjScaleXYZ(model, 0.05f, 0.05f, 0.05f);
     sprL = new Sprite(100, 0, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     sprR = new Sprite(100, 0, 0.0f, 0.0f, -1.0f, 1.0f, 0.0f, 1.0f);

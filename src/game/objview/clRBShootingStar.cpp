@@ -1,6 +1,6 @@
 #include "game/objview/part_render_private.h"
 extern "C" {
-void Object_SetField8_AndDirty(clNormal3D *, float);
+void Object_SetAnimFrame(clNormal3D *, float);
 void Object_SetAnimBinding(clNormal3D *, Mtx, int);
 void Object_DriveAnimMatrix(clNormal3D *);
 }
@@ -40,7 +40,7 @@ clRBShootingStar::clRBShootingStar(clNormal3D *root) {
     for (j = child(joint); j; j = next(j)) count++;
     if (count == 0) return;
     model = new clNormal3D(g_shootingStarModelName, 0);
-    clNormal3D_SetScale(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     billboard = new clNormal3D(g_starDustModelName, 1);
     matrices = (ShootingStar *)AllocArray(count * sizeof(ShootingStar));
     int i;
@@ -174,7 +174,7 @@ void clRBShootingStar::Draw() {
             pos.y = p->matrix[1][3];
             pos.z = p->matrix[2][3];
             if (Cull_SphereVisible(&pos, 50.0f)) {
-                Object_SetField8_AndDirty(o->model, p->age);
+                Object_SetAnimFrame(o->model, p->age);
                 Object_SetAnimBinding(o->model, p->matrix, 0);
                 clNormal3D_Exec(o->model);
                 Object_DriveAnimMatrix(o->model);
