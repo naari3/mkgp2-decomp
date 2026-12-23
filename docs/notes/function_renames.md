@@ -804,3 +804,6 @@ Offset- or number-style names left alone, and why:
   ::Projectile (ItemEffect_*; their hand extabindex entries name the
   mangled symbols through extern "C" declarations).
   And clCarObject::UseItem (ItemUse_Gateway; ItemSelect.cpp calls the C name).
+- car.cpp (12-23, lane 1): the C view CarObjectManager is gone;
+  CarObjectManager_RunKartKartCollisionSweep is clCollPlayer::RunCollisionSweep
+  (alias keeps the C name), clCollPlayer::f10 is `frame`.

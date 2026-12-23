@@ -780,11 +780,6 @@ typedef struct BitsetLengthErr {
     char *str;          /* 0x4 */
 } BitsetLengthErr;
 
-typedef struct CarObjectManager {
-    void *vtable;           /* 0x0 */
-    StlList list;           /* 0x4: count=carObject count, head/tail node ring */
-    int frame;              /* 0x10: sweep cadence counter, signed cmp vs g_carObjectCount */
-} CarObjectManager;
 
 
 struct StlListNode {
@@ -1109,7 +1104,6 @@ int ItemTable_FindExplosionItem(ItemCatEntry12 *tbl, int count, int itemId);
 int ItemTable_FindTrapItem(ItemCatEntry24 *tbl, int count, int itemId);
 int ItemTable_FindProjectileItem(ItemCatEntry20 *tbl, int count, int itemId);
 void CarObject_GetWallPoint(Vec3 *out, KartMovement *car);
-void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self);
 Bitset *Bitset_Dtor(Bitset *self, short flag);
 unsigned char Bitset_TestBit(Bitset *self, unsigned long idx);
 void Bitset_SetBit(Bitset *self, unsigned long idx, unsigned char val);
@@ -1155,6 +1149,7 @@ extern "C" void __dt__11ScopedTimerFv();
 extern "C" void Vec3c_Dtor();
 extern "C" void __dt__Q23std9exceptionFv();
 extern "C" void Collide__11clCarObjectFP10KartDriver(); /* clCarObject::Collide */
+extern "C" void RunCollisionSweep__12clCollPlayerFv(); /* clCollPlayer::RunCollisionSweep */
 extern "C" void TryStartByCategory__14ItemStateBlockFiPv(); /* ItemStateBlock::TryStartByCategory */
 extern "C" void Explosion__14ItemStateBlockFiPCv(); /* ItemStateBlock::Explosion */
 extern "C" void Trap__14ItemStateBlockFiPv(); /* ItemStateBlock::Trap */
@@ -1211,7 +1206,7 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
     (void *)&Projectile__14ItemStateBlockFiPv, 0x00000248, (void *)&extab_ItemEffect_Projectile
 };
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_CarObjectManager_RunKartKartCollisionSweep = {
-    (void *)&CarObjectManager_RunKartKartCollisionSweep, 0x0000036C, (void *)&extab_CarObjectManager_RunKartKartCollisionSweep
+    (void *)&RunCollisionSweep__12clCollPlayerFv, 0x0000036C, (void *)&extab_CarObjectManager_RunKartKartCollisionSweep
 };
 /* --- asm function bodies (.text order = fn address order) --- */
 C_REGION_END
@@ -1455,10 +1450,11 @@ public:
 /* The karts of a race, for the kart-kart collision sweep. */
 class clCollPlayer : public teSingleton<clCollPlayer> {
 public:
-    clCollPlayer() : f10(0) {}
+    clCollPlayer() : frame(0) {}
     virtual ~clCollPlayer();
-    CollPlayerList list;    /* 0x4 */
-    int f10;                /* 0x10 */
+    void RunCollisionSweep();
+    CollPlayerList list;    /* 0x4: the karts */
+    int frame;              /* 0x10: the sweep runs every g_carObjectCount frames */
 };
 #define SCOPEDTIMER_DIVISOR lbl_806D27C8
 #include "game/types/ScopedTimer.h"
@@ -3074,9 +3070,9 @@ static inline void CmuMainBody(clCarObject *self, void *arg) {
     (self)->Tick();
     InputMgr_GetPlayer(GetInputManager(), 0);
     {
-        struct CarObjectManager *m;
-        if (g_carObjectList == 0) { m = 0; } else { m = (struct CarObjectManager *)g_carObjectList; }
-        CarObjectManager_RunKartKartCollisionSweep(m);
+        clCollPlayer *m;
+        if (g_carObjectList == 0) { m = 0; } else { m = (clCollPlayer *)g_carObjectList; }
+        m->RunCollisionSweep();
     }
     ItemEffectBus_TickTornadoCooldown(bus);
 }
@@ -3316,7 +3312,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
         }
     }
     if ((int)g_gameMode != 1) {
-        (gCarList == 0 ? (clCollPlayer *)0 : gCarList)->f10 = 0;
+        (gCarList == 0 ? (clCollPlayer *)0 : gCarList)->frame = 0;
     }
     g_playerCarObject = (unsigned int)this;
 }
@@ -5012,7 +5008,7 @@ void CarObject_GetWallPoint(Vec3 *out, KartMovement *car) { /* 0x80051DD0 size:0
  * changes the 12-byte copies), the collide callback is a real virtual call, the index
  * of the outer loop reaches the bitset calls as int so no shared (unsigned long)i temp
  * is coalesced with it, and &bs is written at each use instead of a pointer local. */
-void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
+void clCollPlayer::RunCollisionSweep() { /* 0x80051DEC size:0x36C CarObjectManager_RunKartKartCollisionSweep */
     CollProbe objA;
     CollProbe objB;
     float mtxA[12];
@@ -5040,34 +5036,34 @@ void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
     Bitset *bp;
     unsigned long n;                /* count temp for Bitset_Init */
 
-    self->frame = self->frame + 1;
-    if (self->frame < g_carObjectCount) {
+    frame = frame + 1;
+    if (frame < g_carObjectCount) {
         return;
     }
-    self->frame = 0;
+    frame = 0;
     flagFalse = 0;
-    n = self->list.count;
+    n = list.l.count;
     bs.cap = 0;
     bs.size = 0;
     bs.data = 0;
     Bitset_Init(&bs, n, &flagFalse);
     bp = &bs;
-    for (k = 0; k < self->list.count; k++) {
+    for (k = 0; k < list.l.count; k++) {
         unsigned long uk = k;
         ref1.b = bp;
         ref1.i = uk;
         Bitset_SetBit(bp, uk, 0);
     }
     {
-    na = self->list.tail;
-    sent = (StlListNode *)&self->list.head;
+    na = list.l.tail;
+    sent = (StlListNode *)&list.l.head;
         i = 0;
     /* fakematch (volatile): the volatile index stores into ref2/ref4 below are
      * the BitsetRef dead stores. natural: bitset[i] through a proxy class. */
     while (na != sent) {
         ref2.b = &bs;
         *(volatile int *)&ref2.i = i;
-        nb = self->list.tail;
+        nb = list.l.tail;
         if (!((unsigned char (*)(Bitset *, int))Bitset_TestBit)(&bs, i)) {
             j = 0;
             __ct__15CollisionObjectFii(&objA, -1, 0);
