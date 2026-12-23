@@ -9,18 +9,8 @@ void operator delete(void *ptr);
 #include "game/types/clRom.h"
 #include "game/types/TerrainGrid.h"
 
-/* Observed link fields only; these are not complete SDK object layouts. */
-typedef struct JObjLinkView {
-    unsigned char pad00[8];
-    struct JObjLinkView* next;
-    unsigned char pad0C[4];
-    struct JObjLinkView* child;
-} JObjLinkView;
-
-typedef struct DObjLinkView {
-    unsigned char pad00[4];
-    struct DObjLinkView* next;
-} DObjLinkView;
+#include "game/types/HSD_JObj.h"
+#include "game/types/HSD_DObj.h"
 
 struct SpecialFace {
     float v[9];
@@ -50,7 +40,7 @@ void HSD_Free(void *block);
 void *HSD_ArchiveTakeData(void *archive);
 void SpecialFaceMesh_AddFace(SpecialFaceMesh *mesh, SpecialFace *face);
 
-JObjLinkView* JObj_GetNext(JObjLinkView* self)
+HSD_JObj *JObj_GetNext(HSD_JObj *self)
 {
     if (self == 0) {
         return 0;
@@ -58,7 +48,7 @@ JObjLinkView* JObj_GetNext(JObjLinkView* self)
     return self->next;
 }
 
-JObjLinkView* JObj_GetChild(JObjLinkView* self)
+HSD_JObj *JObj_GetChild(HSD_JObj *self)
 {
     if (self == 0) {
         return 0;
@@ -66,7 +56,7 @@ JObjLinkView* JObj_GetChild(JObjLinkView* self)
     return self->child;
 }
 
-DObjLinkView* DObj_GetNext(DObjLinkView* self)
+HSD_DObj *DObj_GetNext(HSD_DObj *self)
 {
     if (self != 0) {
         return self->next;

@@ -175,7 +175,6 @@ struct NkVec { float x, y, z; };
 /* empty out-of-line dtor is Vec3c_Dtor (renamed in extab_user_renames.json) */
 struct NkVelVec { float x, y, z; ~NkVelVec() {} };
 #include "game/types/clInputInterface.h"
-struct NkRender { char pad[0x290]; int x290; float x294; };
 #include "game/types/HSD_JObj.h"
 struct NkModel { char pad[0x18]; void *model; };
 struct NkSlot { char pad[0x18]; NkModel *obj; };
@@ -256,8 +255,8 @@ void KartMovement_ResetOnTimeout(void *);
 unsigned char HudManager_ResultOverlayDone(void *);
 }
 
-static inline NkRender *NkGetRender(clCGameDK *self) {
-    return (NkRender *)CarObject_GetRenderObj(self->car);
+static inline KartDriver *NkGetRender(clCGameDK *self) {
+    return (KartDriver *)CarObject_GetRenderObj(self->car);
 }
 
 /* HSD joint accessors keep their own assertions when inlined by callers. */
@@ -588,7 +587,7 @@ int clCGameDK::Update()
     }
     if (IsRaceStarted() == 1 && g_raceEnded != 1 && KartMovement_CanReceiveItem(CarObject_GetRenderObj(car), 1)) {
         RenderObj_UseItem(CarObject_GetRenderObj(car), 0, 0);
-        NkGetRender(this)->x290 = -1;
+        NkGetRender(this)->itemResult = -1;
     }
     Fog_UpdateFromCourseScene3D();
     LakituStart_UpdateCountdown(lakitu);
@@ -626,7 +625,7 @@ int clCGameDK::Update()
             NokoNoko_StopAllAlive();
             x36 = 1;
             x38 = 30;
-            NkGetRender(this)->x290 = 0;
+            NkGetRender(this)->itemResult = 0;
             g_raceEnded = 1;
         } else {
             mtx = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(car));
@@ -642,19 +641,19 @@ int clCGameDK::Update()
                 Vec3_Normalize(&pos, &pos);
                 float dot = Vec3_Dot(&target, &pos);
                 if (dot > 0.5f) {
-                    NkGetRender(this)->x294 = 0.0f;
+                    NkGetRender(this)->stageLength = 0.0f;
                 } else if (dot > -0.4f) {
                     pos.x = mtx[0][0];
                     pos.y = mtx[1][0];
                     pos.z = mtx[2][0];
                     Vec3_Normalize(&pos, &pos);
                     if (Vec3_Dot(&target, &pos) > 0.0f) {
-                        NkGetRender(this)->x294 = 1.0f;
+                        NkGetRender(this)->stageLength = 1.0f;
                     } else {
-                        NkGetRender(this)->x294 = 2.0f;
+                        NkGetRender(this)->stageLength = 2.0f;
                     }
                 } else {
-                    NkGetRender(this)->x294 = 0.0f;
+                    NkGetRender(this)->stageLength = 0.0f;
                 }
             }
         }
@@ -670,7 +669,7 @@ int clCGameDK::Update()
             if (g_raceTimeRemaining < 0.0f) {
                 g_raceTimeRemaining = 0.0f;
                 NokoNoko_StopAllAlive();
-                NkGetRender(this)->x290 = 0;
+                NkGetRender(this)->itemResult = 0;
                 g_raceEnded = 1;
             }
         }

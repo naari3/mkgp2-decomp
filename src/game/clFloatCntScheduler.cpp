@@ -17,13 +17,7 @@
 #include "game/types/clFloatCntScheduler.h"
 #include "game/types/TweenI.h"
 
-extern "C" const float lbl_806DABD8;
-extern "C" const float lbl_806DABE8;
-extern "C" const float lbl_806DABEC;
-
 /* ---- decimal digit helpers ---- */
-
-extern "C" const float lbl_806DABF0;
 
 extern "C" {
 const unsigned int kYokomeDigitLimits[7] = {
@@ -40,7 +34,7 @@ extern "C" unsigned int RecTime_GetDigit(int pos, float time) {
     int i;
 
     if ((pos | (6 - pos)) >= 0) {
-        v = lbl_806DABF0 * time;
+        v = 1000.0f * time;
         if (v >= kYokomeDigitLimits[0]) {
             if (pos & ~2) {
                 r = 9;
@@ -118,7 +112,7 @@ void Tween::Set(float f, float t, short d) {
     to = t;
     duration = d;
     frame = 0;
-    rate = (lbl_806DABD8 * (t - f)) / d;
+    rate = (8.0f * (t - f)) / d;
 }
 
 extern "C" float Tween_GetValue(const clFloatCounter *self) {
@@ -131,14 +125,14 @@ extern "C" float Tween_GetValue(const clFloatCounter *self) {
         value = self->y;
     } else {
         float step = self->z * t;
-        step = self->x + lbl_806DABEC * step;
+        step = self->x + 0.125f * step;
         value = step;
     }
     return value;
 }
 
 clFloatCntScheduler::clFloatCntScheduler(clFloatCntSchedule *h, bool l)
-    : clCntSchedulerInterface(l), head(h), cur(head), tween(new Tween(lbl_806DABE8)) {
+    : clCntSchedulerInterface(l), head(h), cur(head), tween(new Tween(0.0f)) {
     Load();
 }
 

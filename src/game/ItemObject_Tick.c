@@ -326,7 +326,7 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
         self->sprite.alpha -= 0.1f;
         if (self->sprite.alpha < 0.0f) {
             if (sub->fx != 0) {
-                *(signed char *)(sub->fx + 0xC9) = 1;
+                ((DrawEffect *)sub->fx)->finished = 1;
             }
             sub->fx = 0;
             self->sprite.animated = 0;
@@ -902,7 +902,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
             sub->launch = 0;
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
             if (sub->fx != 0) {
-                *(signed char *)(sub->fx + 0xC9) = 1;
+                ((DrawEffect *)sub->fx)->finished = 1;
             }
             sub->fx = 0;
             self->sprite.alpha = 1.0f;
@@ -917,7 +917,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
         case 2:
             sub->launch = 0;
             if (sub->fx != 0) {
-                *(signed char *)(sub->fx + 0xC9) = 1;
+                ((DrawEffect *)sub->fx)->finished = 1;
             }
             sub->fx = 0;
             self->state = 3;
@@ -1105,7 +1105,7 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
 
     if (w->release) {
         if (w->fx != 0) {
-            *(signed char *)(w->fx + 0xC9) = 1;
+            ((DrawEffect *)w->fx)->finished = 1;
         }
         w->fx = 0;
         ItemObject_DecrementCategoryBudget(self);
@@ -1187,6 +1187,7 @@ typedef struct {
 
 extern CameraView g_drawEffectCamera;
 #include "game/ItemAlias.h"
+#include "game/types/DrawEffect.h"
 extern void SpriteSlot_SetTranslateDxDy(void *slot, float dx, float dy);
 extern void CoinJumpFx_SpawnSlots(unsigned char *self);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
@@ -1301,7 +1302,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
         SpriteSlot_Container_Free(w->child);
         w->child = 0;
         if (w->fx != 0) {
-            *(signed char *)(w->fx + 0xC9) = 1;
+            ((DrawEffect *)w->fx)->finished = 1;
         }
         w->fx = 0;
         ItemObject_DecrementCategoryBudget(self);
@@ -1550,7 +1551,7 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
             break;
         }
         if (w->fx != 0) {
-            *(signed char *)(w->fx + 0xC9) = 1;
+            ((DrawEffect *)w->fx)->finished = 1;
         }
         w->fx = 0;
         ItemObject_DecrementCategoryBudget(self);
@@ -1770,7 +1771,7 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
     if (done) {
         if (self->kind == 8) {
             if (w->trail != 0) {
-                *(signed char *)(w->trail + 0xC9) = 1;
+                ((DrawEffect *)w->trail)->finished = 1;
             }
             w->trail = 0;
             if (w->seCh >= 0) {

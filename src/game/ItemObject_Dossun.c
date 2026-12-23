@@ -199,6 +199,7 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, flo
 #endif
 extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
+#include "game/types/DrawEffect.h"
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, int b);
 
 static inline void Dossun_Kick(ItemObject *self, DossunWork *w)
@@ -362,7 +363,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
                     if (w->hitKart != 0) {
                         e = (void *)DrawEffect_SpawnDirect(DrawEffect_Cb_ItemBoxBurstSpawner);
                         if (e != 0) {
-                            Vec3_Copy((void *)(e + 0x8C), &self->position);
+                            Vec3_Copy(&((DrawEffect *)e)->pos, &self->position);
                         }
                     }
                 }

@@ -5311,6 +5311,34 @@ UNIT 'INLCHK'` shows which expansion the limit of 512 then refuses.
   count stops as soon as it passes the limit, so the figure only says "more
   than 512". Do not spend time shaving a few nodes off such a function.
 
+## Automatic inlining: which units depend on it (12-23)
+
+`python3 -I tools/inline_auto_sweep.py` compiles every game unit with the
+opposite `-inline auto` / `noauto` setting and compares. Result on 12-23:
+
+- 466 of 589 units built with automatic inlining are identical without it.
+- 123 need it. In 27 of them the target expands a function into a caller and
+  also keeps its out-of-line copy (BootDispatcher: Frame_Begin and four more;
+  WeatherSystem: six SoundMgr functions; DListUtil; clRom's constructor).
+  That is what automatic inlining leaves behind, and these units are spread
+  over the whole address range, so the game was built with it. Do not make
+  noauto the default.
+- 24 units need `-inline noauto`: the target calls a small function that
+  automatic inlining would expand (StrPcbDevice: Clamp_Int, Saturate_Int;
+  cLNormal3DWrap: six ModelHandle functions; csSceneCoinMilage: ItemWnd_*).
+  The callee lies after its caller about as often as before it, so
+  "defined later, no deferred inlining" does not explain them as a group.
+  Each is an open question; the 30-statement rule and CInline_CanInline's
+  exclusions (see above) are the first things to check per function.
+- Ten units carried a noauto setting they did not need; it was removed
+  (ReverseChallenge, clCSSceneCardBrowse, resultscene_nm1, clCSScenePlayDemo,
+  clFlow, clFlowEntry, clFlowCard, clMnCardT01, clFlowEntryBT,
+  clCSSceneAccoladeTA).
+- The dont_inline pragmas in clPCGrass (Float_Abs), clInputJAMMA
+  (ClearBuffers) and clFlowCourseBanner.h (CourseBanner_Update, 26
+  statements) can each be traded for a unit-wide noauto with the same object.
+  That only moves the setting, so they were left as they are.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -6040,10 +6068,31 @@ copies with guessed names. Method that kept every step byte-identical:
   the register choice in clCGameMR (r23 -> r26 around AddBallToCamera): it
   stays `void *` there, with the clShadow views in TaModeInitPrivate.h,
   RaceScene_RenderPass.cpp and clGameBattle.cpp.
-- g_screenEffect is the teSingleton<clScreenEffect> of TransitionEffect.cpp;
-  its users see it as VObj/Deletable/void *. Giving them the class means
-  moving clScreenEffect and its TransitionOwner members into a header (not
-  done).
+- g_screenEffect is `clScreenEffect *` (include/game/types/clScreenEffect.h,
+  the class and its Transition*Init members cut from TransitionEffect.cpp).
+  Its "warp.dat" literal renumbers `@N` in every includer (remapped). Not
+  moved: TaMode_FrameUpdate (namespace view), the lane 3 Scene_* private
+  headers, and ReverseChallenge while another thread held its claim.
+- g_itemBoxManager stays a view (`void *`, VObj, Deletable...):
+  clItemBoxManager has two `std::list` members, and the users are built
+  without the MSL include path (`<list>` cannot be opened), so the class
+  cannot go into a header they include.
+- clCGameKP's float tail (0x806D7130..0x806D7278, behind its "clCGame"
+  name): with every label a literal (CoinInput.h's 0.7f compared twice, its
+  1.0f and 3.0f too) the pool is right except g_kpHeldButtonBit /
+  g_kpAccelButtonBit (1 and 2, read from memory by CGameCoin_ProcessInput).
+  The target has them after every function's literals and before
+  ProcessInput's 0.7; defined at the end of the file or as statics inside
+  ProcessInput they land at the front (parse time). Left in autodata.
+- BiribiriLand's tail (0x806D7320..0x806D7378): with literals only the
+  "clCGame" name is misplaced (after the destructor's literals; the target
+  has it first). `-inline deferred` with the five functions in reverse
+  source order (ctor, dtor, UpdateObstacles, Update, Draw) gives the exact
+  pool and the same .text order, but the constructor then keeps `new`'s
+  result in r0 instead of r26 (stmw r27 vs r26) and .rodata puts 0x20 zero
+  bytes behind the class names instead of in front. Not landed.
+  tools/own_pool.py now follows a unit's own renamed RTTI-name key
+  (`"@229": "lbl_806D7318"`) by its bytes, as it did for `extern:` keys.
 - Unnamed data that code uses by name (restoration.py, 3,464 on 12-23): most
   are `.sdata2` floats (about 1,000 outside autodata; literals once their pool
   is written out) and `.rodata` strings kept named for pool order. Of the
@@ -6067,3 +6116,10 @@ copies with guessed names. Method that kept every step byte-identical:
   .sdata2 entries.
 - The old views named 0x58 `mtx`/`transform` and 0x98 `mtx98`/`mtx`; 0x58
   is `orientation`, 0x98 is `previous` (one view called 0x98 `mtx`).
+- Views left on purpose (12-23): car.cpp `OnHitEvent` is a stack object
+  smaller than ItemObject (a bigger frame changes the code); `KartItemUser`
+  in ItemUse_Gateway sits before ItemStateBlock is defined; the
+  `(ItemEffectBus *)` cast in KartItem_ApplyImpactImpulseAndRumble changes
+  the code although the type already matches. Item.c `ItemObject_p14` reads
+  0xC8 unsigned (ItemObject::state is signed). DrawEffectKartFx `KartFxKart`
+  types 0x304 as KartState where KartDriver has itemBus.
