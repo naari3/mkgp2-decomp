@@ -468,15 +468,9 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     mat.setTranslation(self->position);
     mat.multiply<const float *&>(*SteerMgr_GetTransMatrix(self->steering.p),baseRow);
     KCMatrix scaled;
-#ifdef __MWERKS__
-    /* fakematch: the indexed first row retains a coalesced address copy in the fifth product.
-     * Natural: assign the scale to the first three diagonal entries. */
-    for (int i = 0; i < 1; ++i) {
-        scaled.m[2][2] = scaled.m[1][1] = scaled.m[i][i] = 1.2f;
+    for (int i = 0; i < 3; ++i) {
+        scaled.m[i][i] = 1.2f;
     }
-#else
-    scaled.m[2][2] = scaled.m[1][1] = scaled.m[0][0] = 1.2f;
-#endif
     scaled.multiply<const float *>(mat, scaled.m[0]);
     mat=scaled;
     KCVec rotation,bounds,center,velocity;
