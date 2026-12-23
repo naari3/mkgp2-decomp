@@ -3,7 +3,7 @@
 #include "game/TornadoEffect.h"
 
 extern void ShadowBillboard_BeginFadeCleanup(void *shadowBillboard);
-extern void ShadowBillboard_SetField0xA4(void *shadowBillboard, float value);
+#include "game/ShadowBillboard.h"
 
 /* Back to the idle state. */
 static inline void Clear(KartEffectFadeTransit *self)
