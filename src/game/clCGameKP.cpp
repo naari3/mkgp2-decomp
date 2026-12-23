@@ -36,8 +36,7 @@ extern void GXChannel_PushTransform(GXChannel *, float (*)[4]);
 extern void *GetCourseScene3D(void);
 extern HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 extern void ItemObjectManager_Render(void);
-extern void KartItem_DispatchEffectRenderByState(void *);
-extern void KartItem_FlushPendingRender_v2(void *);
+#include "game/KartItemRender.h"
 extern void Object_DriveAnimMatrix(void *);
 extern void Object_RenderJObjIfWithinRange(void *);
 extern void Object_RenderJObjTree(void *, int);
@@ -155,7 +154,6 @@ extern void SceneDrawList_Reset(void);
 extern void SetPlayerCarObject(void *);
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown(void);
-extern void VisualEffectHolder_Dtor(void *, int);
 extern void KartPreview_dtor(void *, int);
 extern void HudManager_dtor(void *, int);
 extern void *g_raceCamera;

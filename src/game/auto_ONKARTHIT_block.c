@@ -285,10 +285,7 @@ extern void KartItemAudio_StopSEByItemId(void *, int);
 extern void KartItemSubObject_Ctor();
 extern void KartItemSubObject_Dtor(void *self, short flag);
 extern int KartItem_CancelIfNotForced(void *driver);
-extern void KartItem_DispatchEffectRenderByState(void *);
-extern void KartItem_FlushPendingRender(void *);
-extern void KartItem_FlushPendingRender_v2(void *);
-extern void KartItem_FlushRenderIfReady(void *);
+#include "game/KartItemRender.h"
 extern void KartItem_SetVec3At338(void *, void *);
 extern unsigned char KartItem_Stub_Returns0(void *obj, float t);
 extern float KartMovement_CalcCurrentSpeed(void *mov, int flag);
