@@ -143,17 +143,11 @@ void order_dag(int num, u32* dep, u32* full_dep, HSD_TExpDag* list, int depth,
 #include "texp.h"
 #include "tobj.h"
 
-/* Original shared diagnostic/register-table pool, also referenced by MakeDag. */
-char lbl_804FDCF0[10] = "texpdag.c";
-char texpdag_root_assert[36] = "HSD_TExpGetType(root) == HSD_TE_TEV";
-char texpdag_max_assert[19] = "j<HSD_TEXP_MAX_NUM";
-static int c_in[4] = { GX_CC_C0, GX_CC_C1, GX_CC_C2, GX_CC_CPREV };
-static int a_in[4] = { GX_CC_A0, GX_CC_A1, GX_CC_A2, GX_CC_APREV };
-static int args[5] = { GX_CA_A0, GX_CA_A1, GX_CA_A2, GX_CA_APREV };
 
 #undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? (void) 0 : __assert(lbl_804FDCF0, line, #cond))
-#define HSD_ASSERT_S(line, cond, str) ((cond) ? (void) 0 : __assert(lbl_804FDCF0, line, str))
+#undef __FILE__
+#define __FILE__ "texpdag.c"
+#define HSD_ASSERT(line, cond) ((cond) ? (void) 0 : __assert(__FILE__, line, #cond))
 
 void CalcDistance(HSD_TExp** tevs, int* dist, HSD_TExp* tev, int num,
                   int depth)
@@ -195,13 +189,13 @@ int HSD_TExpMakeDag(HSD_TExp* root, HSD_TExpDag* list)
     int num;
     HSD_TExpDag* dag;
 
-    HSD_ASSERT_S(0xEE, HSD_TExpGetType(root) == HSD_TE_TEV, texpdag_root_assert);
+    HSD_ASSERT(0xEE, HSD_TExpGetType(root) == HSD_TE_TEV);
 
     n = 0;
     tevs[n++] = root;
     for (j = 0; j < n; j++) {
         HSD_TExp* tmp;
-        HSD_ASSERT_S(0xF6, j<HSD_TEXP_MAX_NUM, texpdag_max_assert);
+        HSD_ASSERT(0xF6, j<HSD_TEXP_MAX_NUM);
         tmp = tevs[j];
         for (i = 0; i < 4; i++) {
             if (tmp->tev.c_in[i].type == HSD_TE_TEV) {
@@ -311,7 +305,6 @@ int HSD_TExpMakeDag(HSD_TExp* root, HSD_TExpDag* list)
 
 
 #undef HSD_ASSERT
-#undef HSD_ASSERT_S
 
 static void make_dependancy_mtx(int num, HSD_TExpDag* list, u32* dep_mtx)
 {
@@ -360,6 +353,10 @@ void make_full_dependancy_mtx(int num, const u32* dep, u32* full)
 void HSD_TExpSchedule(int num, HSD_TExpDag* list, HSD_TExp** result,
                       HSD_TExpRes* resource)
 {
+    static int c_in[4] = { GX_CC_C0, GX_CC_C1, GX_CC_C2, GX_CC_CPREV };
+    static int a_in[4] = { GX_CC_A0, GX_CC_A1, GX_CC_A2, GX_CC_APREV };
+    static int args[5] = { GX_CA_A0, GX_CA_A1, GX_CA_A2, GX_CA_APREV };
+
 
     u32 dep_mtx[32];
     u32 full_dep_matrix[32];
