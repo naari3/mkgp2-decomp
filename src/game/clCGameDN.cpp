@@ -455,7 +455,7 @@ extern "C" {
 
 float *KartDriver_GetKartRootMtx(void *r);
 void *KartItem_GetCarObjectSoundCh(clCarObject *car);
-void KartDriver_AddTireSpin(KartDriver *r, float t);
+
 void Object_SetAnimSpeed(void *jobj, float v);
 }
 
@@ -552,7 +552,7 @@ void JumpGauge::Update(clCarObject *car) {
             this->mtx[i] += this->delta[i];
         }
         CarObject_SetMatrix(car, this->mtx);
-        KartDriver_AddTireSpin(CarObject_GetRenderObj(car), this->spin * this->count);
+        (CarObject_GetRenderObj(car))->AddTireSpin(this->spin * this->count);
     }
 }
 

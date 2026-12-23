@@ -217,109 +217,7 @@ static inline void MakeMtxPivot(Mtx out, Mtx pivot, float s, const Vec3 &p, cons
     PSMTXConcat(tr, out, out);
 }
 
-class clEFacePolyEffect {
-public:
-    virtual ~clEFacePolyEffect();
-
-    int timer;
-    int state;
-    int type;
-    int sub;
-    int i14;
-    float speed;
-    float f1C;
-    char pad20[4];
-    Vec3c pos;
-    Vec3c rot;
-    float scale;
-    Mtx mtxA;
-    Mtx mtxB;
-    Vec3c pos2;
-    float scale2;
-    Mtx mtxC;
-    int mode;
-    unsigned char done;
-    float alpha;
-    int anim;
-    Vec3c vF0;
-    KartDriver *owner;
-
-    clEFacePolyEffect(KartDriver *o) : timer(0), state(0), type(0), sub(0) {
-        speed = 0.0f;
-        scale = 1.0f;
-        scale2 = 1.0f;
-        mode = -1;
-        done = 0;
-        alpha = 1.0f;
-        anim = -1;
-        owner = o;
-        pos.x = pos.y = pos.z = 0.0f;
-        rot.x = rot.y = rot.z = 0.0f;
-        pos2.x = pos2.y = pos2.z = 0.0f;
-        vF0.x = vF0.y = vF0.z = 0.0f;
-        PSMTXIdentity(mtxA);
-        PSMTXIdentity(mtxB);
-        PSMTXIdentity(mtxC);
-    }
-
-    void Clear() {
-        sub = 0;
-        i14 = 0;
-        speed = 0.0f;
-        f1C = 0.0f;
-        timer = 0;
-        state = 0;
-        scale = 1.0f;
-        scale2 = 1.0f;
-        alpha = 1.0f;
-        mode = -1;
-        anim = -1;
-        type = 0;
-        done = 0;
-        pos.x = pos.y = pos.z = 0.0f;
-        rot.x = rot.y = rot.z = 0.0f;
-        pos2.x = pos2.y = pos2.z = 0.0f;
-        vF0.x = vF0.y = vF0.z = 0.0f;
-        PSMTXIdentity(mtxA);
-        PSMTXIdentity(mtxB);
-        PSMTXIdentity(mtxC);
-    }
-
-    void Shake() {
-        pos.x = 0.5f * (rand() % 10 - 5);
-        pos.z = 0.5f * (rand() % 10 - 5);
-    }
-
-    void UpdSpin();
-    void UpdDrop();
-    void UpdBounce();
-    void UpdSquash();
-    void UpdStar();
-    void UpdBanana();
-    void UpdWobble();
-    void UpdSlide();
-    void Update();
-    void Start(int item);
-};
-
-class clEFacePoly {
-public:
-    virtual ~clEFacePoly();
-
-    unsigned char hasPal;
-    int resId;
-    int resId2;
-    int i10;
-    Vec3c v14;
-    float f20;
-    int palIdx;
-    KartDriver *owner;
-    clEFacePolyEffect *effect;
-    clNormal3D *models[2];
-
-    clEFacePoly(KartDriver *o, int a, int b, int c);
-    void Update();
-};
+#include "game/types/clEFacePoly.h"
 
 static inline void ReleaseFacePalettes() {
     if (sLoaded) {
@@ -658,8 +556,8 @@ void clEFacePolyEffect::UpdDrop() {
         if (scale <= 1.0f && rot.x >= 0.0f) {
             scale = 1.0f;
             rot.x = 0.0f;
-            PSMTXIdentity(mtxA);
-            PSMTXIdentity(mtxB);
+            PSMTXIdentity(mtx[0]);
+            PSMTXIdentity(mtx[1]);
             Clear();
             return;
         }
@@ -670,8 +568,8 @@ void clEFacePolyEffect::UpdDrop() {
     Mtx pivot;
     PSMTXIdentity(pivot);
     PSMTXTrans(pivot, 0.0f, 38.0f, 0.0f);
-    MakeMtxPivot(mtxB, pivot, scale, pos, rot);
-    MakeMtxPivot(mtxA, pivot, scale, pos, rot);
+    MakeMtxPivot(mtx[1], pivot, scale, pos, rot);
+    MakeMtxPivot(mtx[0], pivot, scale, pos, rot);
     pos.y = y;
 }
 
@@ -720,8 +618,8 @@ void clEFacePolyEffect::UpdBounce() {
         }
         break;
     }
-    MakeMtx(mtxA, scale, pos, rot);
-    MakeMtx(mtxB, scale, pos, rot);
+    MakeMtx(mtx[0], scale, pos, rot);
+    MakeMtx(mtx[1], scale, pos, rot);
 }
 
 void clEFacePolyEffect::UpdSpin() {
@@ -744,8 +642,8 @@ void clEFacePolyEffect::UpdSpin() {
         }
         break;
     }
-    MakeMtx(mtxA, scale, pos, rot);
-    MakeMtx(mtxB, scale, pos, rot);
+    MakeMtx(mtx[0], scale, pos, rot);
+    MakeMtx(mtx[1], scale, pos, rot);
 }
 
 void clEFacePolyEffect::UpdSquash() {
@@ -816,8 +714,8 @@ void clEFacePolyEffect::UpdStar() {
         }
         break;
     }
-    MakeMtx(mtxA, scale, pos, rot);
-    MakeMtx(mtxB, scale, pos, rot);
+    MakeMtx(mtx[0], scale, pos, rot);
+    MakeMtx(mtx[1], scale, pos, rot);
 }
 
 void clEFacePolyEffect::UpdBanana() {
@@ -869,13 +767,13 @@ void clEFacePolyEffect::UpdBanana() {
         Vec3c p(pos);
         p.y = -(38.0f * (r.x / 65.0f) - p.y);
         r.x *= 0.9f;
-        MakeMtxVec(mtxB, scale, p, r);
+        MakeMtxVec(mtx[1], scale, p, r);
         r.x = 1.1f * -rot.x;
-        MakeMtxVec(mtxA, scale, p, r);
+        MakeMtxVec(mtx[0], scale, p, r);
         return;
     }
-    MakeMtxVec(mtxA, scale, pos, rot);
-    MakeMtxVec(mtxB, scale, pos, rot);
+    MakeMtxVec(mtx[0], scale, pos, rot);
+    MakeMtxVec(mtx[1], scale, pos, rot);
 }
 
 void clEFacePolyEffect::UpdWobble() {
@@ -906,15 +804,15 @@ void clEFacePolyEffect::UpdWobble() {
         if (scale <= 1.0f && rot.x >= 0.0f) {
             scale = 1.0f;
             rot.x = 0.0f;
-            PSMTXIdentity(mtxA);
-            PSMTXIdentity(mtxB);
+            PSMTXIdentity(mtx[0]);
+            PSMTXIdentity(mtx[1]);
             Clear();
             return;
         }
         break;
     }
-    MakeMtx(mtxB, scale, pos, rot);
-    MakeMtx(mtxA, scale, pos, rot);
+    MakeMtx(mtx[1], scale, pos, rot);
+    MakeMtx(mtx[0], scale, pos, rot);
 }
 
 /* Plain static helpers: generated where they are defined (in reverse,
@@ -1010,25 +908,25 @@ static void RiseStart(Vec3c &v) {
 
 clEFacePoly::clEFacePoly(KartDriver *o, int a, int b, int c) {
     hasPal = 0;
-    resId = a;
-    resId2 = b;
-    i10 = c;
-    f20 = 0.0f;
+    face = a;
+    left = b;
+    right = c;
+    scale = 0.0f;
     palIdx = 0;
-    owner = o;
+    kart = o;
     effect = 0;
     effect = new clEFacePolyEffect(o);
-    v14.x = v14.y = v14.z = 0.0f;
+    pos.x = pos.y = pos.z = 0.0f;
     models[0] = new clNormal3D("it_j_00_rakugaki_pen.dat", 0);
     models[1] = new clNormal3D("it_v_02_pencil.dat", 0);
     PreloadResource(0xC28);
     PreloadResource(0xC49);
     PreloadResource(0xC32);
-    PreloadResource(resId);
-    PreloadResource(resId2);
-    hasPal = FaceEffect_IsEmblemId__Fi(resId);
+    PreloadResource(face);
+    PreloadResource(left);
+    hasPal = FaceEffect_IsEmblemId__Fi(face);
     if (hasPal) {
-        palIdx = FaceEffect_EmblemIndex__Fi(resId);
+        palIdx = FaceEffect_EmblemIndex__Fi(face);
     }
 }
 
@@ -1068,7 +966,7 @@ clEFacePoly::~clEFacePoly() {
 }
 
 void clEFacePoly::Update() {
-    if (owner) {
+    if (kart) {
         effect->Update();
     }
 }
@@ -1077,25 +975,6 @@ void clEFacePoly::Update() {
  * emits the functions below first. ---- */
 typedef Vec3 FaceDrawVec;
 typedef Mtx FaceMtx;
-struct FaceVecView {
-    /* Preserve the vector as a whole when copying between component views. */
-    union { FaceDrawVec value; float components[3]; };
-    FaceVecView() {}
-    ~FaceVecView() {}
-};
-struct FaceDrawSub {
-    char pad00[0x40];
-    FaceMtx m[2];
-    char padA0[0x10];
-    FaceMtx animMtx;
-    int anim;
-    unsigned char finished;
-    char padE5[3];
-    float alpha;
-    int overlay;
-    FaceVecView offset;
-};
-#include "game/types/FaceDrawModel.h"
 union FaceDrawPipe { float f32; unsigned int u32; };
 #include "game/types/at_address.h"
 volatile FaceDrawPipe GXWGFifo AT_ADDRESS(0xCC008000);
@@ -1125,7 +1004,7 @@ void clNormal3D_Exec(void *); void Object_DriveAnimMatrix(void *);
 void Object_RenderJObjTree(void *,int);
 }
 
-static inline void BuildFaceQuads(FaceDrawModel *self, FaceDrawVec *vertexBase, const FaceDrawVec *alternateBase, FaceMtx *world) {
+static inline void BuildFaceQuads(clEFacePoly *self, FaceDrawVec *vertexBase, const FaceDrawVec *alternateBase, FaceMtx *world) {
     FaceMtx *matrix;
     const FaceDrawVec *standard;
     const FaceDrawVec *alternate;
@@ -1140,7 +1019,7 @@ static inline void BuildFaceQuads(FaceDrawModel *self, FaceDrawVec *vertexBase, 
         q=out; n=normal; a=alternate; s=standard;
         for (j=0;j<4;++j) {
             if (self->left<0) PSMTXMultVec(*matrix,n,q);
-            else if (self->variant==1) PSMTXMultVec(*matrix,a,q);
+            else if (self->hasPal==1) PSMTXMultVec(*matrix,a,q);
             else PSMTXMultVec(*matrix,s,q);
             ++q; ++n; ++a; ++s;
         }
@@ -1270,17 +1149,16 @@ static inline void DrawPlainQuads(FaceDrawVec *&draw, float *tex, FaceDrawVec *o
 static inline void DrawQuads(FaceDrawVec *&draw, float *tex, FaceDrawVec *offset, int &i) {
     for (i=0;i<2;++i) { DrawFaceQuad(draw,tex,offset,0xffffffff); tex+=8; draw+=4; }
 }
-static inline void BuildOverlayQuads(FaceDrawModel *self, FaceDrawVec *vertexBase, const FaceDrawVec *&alternateBase, FaceMtx scale, FaceMtx translation, FaceMtx temporary, FaceMtx copy) {
+static inline void BuildOverlayQuads(clEFacePoly *self, FaceDrawVec *vertexBase, const FaceDrawVec *&alternateBase, FaceMtx scale, FaceMtx translation, FaceMtx temporary, FaceMtx copy) {
     int j;
     int i;
     FaceDrawVec *dstRow=vertexBase;
     int matrixOffset;
     for (i=0, matrixOffset=0;i<2;++i) {
-        int rowOffset=matrixOffset+offsetof(FaceDrawSub,m);
-        PSMTXCopy(*(FaceMtx *)((unsigned long)self->sub+rowOffset),copy);
-        FaceVecView localOffset;
-        localOffset=self->sub->offset;
-        copy[0][3]+=localOffset.value.x; copy[1][3]+=localOffset.value.y; copy[2][3]+=localOffset.value.z;
+        int rowOffset=matrixOffset+offsetof(clEFacePolyEffect,mtx);
+        PSMTXCopy(*(FaceMtx *)((unsigned long)self->effect+rowOffset),copy);
+        Vec3c localOffset(self->effect->vF0);
+        copy[0][3]+=localOffset.x; copy[1][3]+=localOffset.y; copy[2][3]+=localOffset.z;
         PSMTXConcat(scale,copy,temporary);
         PSMTXConcat(translation,temporary,temporary);
         const FaceDrawVec *p;
@@ -1293,8 +1171,8 @@ static inline void BuildOverlayQuads(FaceDrawModel *self, FaceDrawVec *vertexBas
 static inline void DrawCachedQuads(FaceDrawVec *&vertexBase, float *&uvBase, FaceDrawVec *offset, unsigned int color) {
     for (int i=0;i<2;++i) { DrawFaceQuadCached(vertexBase,uvBase,offset,color); uvBase+=8; vertexBase+=4; }
 }
-extern "C" void Draw__12clEFaceModelFv(FaceDrawModel *self) {
-    self->Draw();
+void clEFacePoly::Draw() {
+    DrawPoly();
 }
 
 /* The quad writers reuse `f`, `u`, `v` for every vertex and the target keeps
@@ -1306,7 +1184,7 @@ extern "C" void Draw__12clEFaceModelFv(FaceDrawModel *self) {
 #pragma push
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-void FaceDrawModel::Draw() {
+void clEFacePoly::DrawPoly() {
     FaceDrawVec vertices[8];
     FaceMtx world[2], view, temporary, scale, translation, projection;
     float uv[16];
@@ -1315,10 +1193,10 @@ void FaceDrawModel::Draw() {
     FaceDrawVec offset, eye;
     if (!this->kart) return;
     if (this->scale <= 0.0f) {
-        if (this->sub->anim == 0) {
-            if (++this->timer >= 160) this->sub->finished=1;
-        } else if (this->sub->anim == 1) {
-            if (++this->timer >= 360) this->sub->finished=1;
+        if (this->effect->mode == 0) {
+            if (++this->timer >= 160) this->effect->done=1;
+        } else if (this->effect->mode == 1) {
+            if (++this->timer >= 360) this->effect->done=1;
         }
         return;
     }
@@ -1334,19 +1212,19 @@ void FaceDrawModel::Draw() {
     HSD_CObjGetViewingMtx(GetCourseScene3D()->cobj,view);
     GXLoadPosMtxImm(view,0);
     PSMTXScale(scale,this->scale*g_faceIconScaleX,this->scale*g_faceIconScaleY,this->scale);
-    PSMTXTrans(translation,this->x,this->y,this->z);
+    PSMTXTrans(translation,this->pos.x,this->pos.y,this->pos.z);
     PSMTXCopy(CObj_GetProjMatrix_Cached(GetCourseScene3D()),projection);
     projection[2][3]=0.0f; projection[1][3]=0.0f; projection[0][3]=0.0f;
     PSMTXConcat(projection,scale,scale);
-    PSMTXConcat(scale,this->sub->m[0],world[0]);
+    PSMTXConcat(scale,this->effect->mtx[0],world[0]);
     PSMTXConcat(translation,world[0],world[0]);
-    PSMTXConcat(scale,this->sub->m[1],world[1]);
+    PSMTXConcat(scale,this->effect->mtx[1],world[1]);
     PSMTXConcat(translation,world[1],world[1]);
     offset.z=0.0f; offset.y=0.0f; offset.x=0.0f;
     clCamera *scene=GetCourseScene3D();
     if (scene) {
         CObj_GetEyePosition(scene,&eye);
-        offset.x=eye.x-this->x; offset.z=eye.z-this->z;
+        offset.x=eye.x-this->pos.x; offset.z=eye.z-this->pos.z;
         Vec3_Normalize(&offset,&offset);
         offset.x*=0.1f; offset.z*=0.1f;
     }
@@ -1390,31 +1268,31 @@ void FaceDrawModel::Draw() {
         offset.x+=offset.x; offset.z+=offset.z;
         DrawFaceQuad(vertexBase,uvBase,&offset,0xffffffff);
     }
-    int kind=this->sub->overlay;
+    int kind=this->effect->anim;
     if (kind!=-1) {
         BuildOverlayQuads(this,vertexBase,alternateBase,scale,translation,temporary,copy);
         Resource_LoadTexUV(sFaceSprites[kind],rect,0);
         offset.x+=offset.x; offset.z+=offset.z;
         FillFaceUVExpanded(uvBase,rect);
         unsigned int color=0xffffff00;
-        color=(color&~0xff)|((int)(255.0f*this->sub->alpha)&0xff);
+        color=(color&~0xff)|((int)(255.0f*this->effect->alpha)&0xff);
         DrawCachedQuads(vertexBase,uvBase,&offset,color);
     }
     HSD_StateInvalidate(0x7e); GXSetCullMode(2);
-    kind=this->sub->anim;
+    kind=this->effect->mode;
     if (kind!=-1) {
         float frame=++this->timer;
         if (kind==0) frame+=360.0f;
-        PSMTXConcat(projection,this->sub->animMtx,temporary);
+        PSMTXConcat(projection,this->effect->mtxC,temporary);
         PSMTXConcat(translation,temporary,temporary);
         Object_SetAnimBinding(this->models[kind],temporary,0);
         Object_SetAnimFrame(this->models[kind],frame);
         if (kind==0) {
             clNormal3D_Exec(this->models[kind]);
-            if (this->timer>=160) this->sub->finished=1;
+            if (this->timer>=160) this->effect->done=1;
         } else if (kind==1) {
             clNormal3D_Exec(this->models[kind]);
-            if (this->timer>=360) this->sub->finished=1;
+            if (this->timer>=360) this->effect->done=1;
         }
         Object_DriveAnimMatrix(this->models[kind]);
         Object_RenderJObjTree(this->models[kind],7);
@@ -1432,14 +1310,14 @@ static void ReportLoadErrors(int line) {
     OSReport("Can't Load File!! - EnmyFaceEffect.cpp,&d\n", line);
 }
 
-/* clEFaceModel::Trigger (0x8022BF2C): start the item reaction on the face
+/* clEFacePoly::Trigger (0x8022BF2C): start the item reaction on the face
  * polygon and reset both models. Last in the source, first in the text. */
 extern "C" void clNormal3D_SetAnimLoop(void *model, float a, int b, float c, float d, float e);
 
-extern "C" void Trigger__12clEFaceModelFi(FaceDrawModel *self, int arg) {
-    ((clEFacePolyEffect *)self->sub)->Start(arg);
+void clEFacePoly::Trigger(int item) {
+    effect->Start(item);
     for (int i = 0; i < 2; i++) {
-        clNormal3D_SetAnimLoop(self->models[i], 0.0f, 0, 1.0f, 0.0f, 0.0f);
+        clNormal3D_SetAnimLoop(models[i], 0.0f, 0, 1.0f, 0.0f, 0.0f);
     }
-    self->timer = 0;
+    timer = 0;
 }

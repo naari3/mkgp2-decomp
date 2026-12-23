@@ -33,8 +33,6 @@ struct Vec3c {
 
 #include "game/types/TireSprite.h"
 
-#include "game/types/FaceSprite.h"
-
 #include "game/EnemyFaceClasses.h"
 
 extern "C" {

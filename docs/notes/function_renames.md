@@ -371,6 +371,11 @@ PlayerData_GetCupRank	GetCupRank__10PlayerDataFii
 PlayerData_IncStreak	IncStreak__10PlayerDataFv
 PlayerData_IsCupCleared150	IsCupCleared150__10PlayerDataFii
 PlayerData_FromLegacyCard	FromLegacyCard__10PlayerDataFP14LegacyCardData
+KartDriver_AddTirePitch	AddTirePitch__10KartDriverFf
+KartDriver_AddTireSpin	AddTireSpin__10KartDriverFf
+KartDriver_Render	Render__10KartDriverFi
+KartDriver_SetEulerY_4Joints_LastMirrored	SetEulerY_4Joints_LastMirrored__10KartDriverFf
+KartDriver_TriggerSlotC3Action	TriggerSlotC3Action__10KartDriverFf
 RainScreen_Draw	Draw__10RainScreenFv
 RainScreen_Update	Update__10RainScreenFP13CameraFrustumPA4_f
 clModelMgr_Draw	Draw__10clModelMgrFv
@@ -982,6 +987,22 @@ Offset- or number-style names left alone, and why:
   (`Vec3 CarObject_GetWallPoint(KartMovement *)`, same symbol; under MWCC the
   hidden result pointer is the old first argument). The file-local PfsVec
   struct is gone; its users take Vec3c (include/game/types/Vec3c.h).
+
+## Rival face sprites (12-23, fable thread)
+
+- EName3D.cpp / clEnemyFace.cpp: the stand-in classes FaceIcon and FaceRing
+  are gone; clEnemyFace uses the real clEName3D and clENo3D from the new
+  include/game/types/clEName3D.h. Reset__8FaceIconFv -> Update__9clEName3DFv,
+  Reset__8FaceRingFv -> Update__7clENo3DFv; the callers' Place/Update are
+  the real SetPos/Draw.
+- EnmyFaceEffect.cpp / clEnemyFace.cpp: the views clEFaceModel, FaceModelSub,
+  FaceDrawModel and FaceDrawSub are gone; the one class is clEFacePoly (with
+  clEFacePolyEffect) in the new include/game/types/clEFacePoly.h.
+  Trigger__12clEFaceModelFi -> Trigger__11clEFacePolyFi,
+  Draw__12clEFaceModelFv -> Draw__11clEFacePolyFv, Draw__13FaceDrawModelFv ->
+  DrawPoly__11clEFacePolyFv. Fields: resId/resId2/i10 -> face/left/right,
+  v14 -> pos, f20 -> scale, owner -> kart, mtxA/mtxB -> mtx[2], and the
+  effect's pad20 -> faceScale.
 
 ## Result screen data (12-23, lane 3)
 
