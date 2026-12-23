@@ -13,8 +13,8 @@ extern void SoundMgr_SetPos(unsigned int id, Vec3 *pos);
 extern void SoundMgr_SetPitch();
 extern unsigned char SoundMgr_IsActive();
 extern unsigned int Terrain_ApplyCup2FlagPatch(int flags);
-extern int ItemAlias_DestToSource(unsigned int itemDestId, void *aliasOut);
-extern void MemoryManager_TimedFree(void *);
+#include "game/ItemAlias.h"
+#include "game/MemoryManager_Alloc.h"
 extern void WeatherSystem_SetDuckLoopCA();
 extern void WeatherSystem_SetDuckLoopA8();
 

@@ -249,7 +249,7 @@ int ISESlot_Deactivate(ISESlot *slot) {
  * (Init prologue uses stmw r27/lmw r27).
  */
 
-extern void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 
 void *ISESlot_Dtor(ISESlot *self, short freeFlag);
 typedef struct CoinJumpFlasher_Partial CoinJumpFlasher_Partial;

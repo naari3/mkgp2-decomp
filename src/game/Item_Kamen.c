@@ -27,7 +27,7 @@ extern void Vec2_RotateX(void *dst, void *src, float a);
 extern void Vec3_Copy(void *dst, void *src);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *target);
 extern unsigned char * DrawEffect_SpawnDirect(void *);
-extern void Effect_ExplosionPiece_Update(void);
+#include "game/DrawEffectHitFx.h"
 extern float Rand_RangeFloat(float lo, float hi);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
@@ -236,7 +236,7 @@ extern void Vec3_Add_DestFirst(void *, void *, void *);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
 extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, float *normal, int se, int flag);
 extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, void *);
-extern int ItemAlias_HitRemapLookup(int itemId);
+#include "game/ItemAlias.h"
 extern float BuildOrientationFromYaw(float yaw);
 extern double sin(double);
 

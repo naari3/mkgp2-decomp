@@ -15,7 +15,7 @@ extern void Item_DecayVelocityScalar(void *, float k);
 extern int ItemCollision_Check(void *self);
 extern int Item_AdvanceFallingDrop(void *self, float f, void *a, float *out);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern short ItemAlias_HitRemapLookup(int id);
+#include "game/ItemAlias.h"
 extern void ItemHit_Dispatch(ItemObject *self, int kind, void *pos, void *kart);
 extern ItemObject *ItemObject_AllocFromPool(void *update);
 extern void Mtx_TransposeToMtx44(Mtx44 out, void *src);

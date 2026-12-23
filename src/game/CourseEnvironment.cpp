@@ -394,7 +394,7 @@ extern "C" void *g_courseZoneObjectLists[243] = {
 
 extern "C" {
 void *ResolveJointByName(void *, const char *);
-void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 extern int g_cupId, g_gameMode, g_longRoundFlag, g_reverseRoundFlag;
 extern int g_courseObjectLap;
 void Caster_Cull(void *);
@@ -431,7 +431,7 @@ void clNormal3D_SetScale(void *, float, int, float, float, float);
 int strcmp(const char *, const char *);
 void MapAnim_LoadCupGroup(void *, const char *, int, void *);
 void clNormal3D_SetFlags(void *, unsigned int, HSD_JObj *);
-void Collision_SetGlobalData(void *, int);
+#include "game/Terrain.h"
 void clPlaneHitManager_Create(void *, int);
 void Collision_RegisterSpecialFaces();
 void *clMapEffect_CreateForCup(void *, void *);

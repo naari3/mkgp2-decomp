@@ -21,8 +21,7 @@
 #include "game/types/KartDriver.h"
 
 extern "C" {
-extern void MemoryManager_TimedFree(void *p);
-extern void *Alloc(unsigned long size);
+#include "game/MemoryManager_Alloc.h"
 }
 
 #include "game/types/clFloatCounter.h"
@@ -62,8 +61,7 @@ extern unsigned char FaceEffect_GetSlotRes(int *outVoice, int *outLine, int *out
 #include "game/types/tween_set_order.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
-void Tween_Set(clFloatCounter *t, int frames, float from, float to);
-float Tween_GetValue(clFloatCounter *t);
+#include "game/clFloatCntScheduler.h"
 }
 
 extern "C" int HitMessageOverlay_Init(void)

@@ -39,7 +39,7 @@ extern void OverlayText(int, int, int, const char *, ...);
 extern InputObject **GetInputManager(void);
 extern InputObject *InputMgr_GetPlayer(InputObject **mgr, unsigned int playerIdx);
 extern void *__dt__11clJobRunnerFv(void *self, short flag);
-extern void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 
 
 } // extern "C"

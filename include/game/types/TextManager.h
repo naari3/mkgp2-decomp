@@ -19,6 +19,8 @@
  * The empty destructor is inline; units that use it emit a weak copy
  * (TextManager_Dtor). A unit that did not emit one defines
  * TEXTMANAGER_EXTERN_DTOR to see an out-of-line declaration instead.
+ * With TEXTMANAGER_STRINGNODE_DTOR the inline definition is in
+ * game/flowcard/string_node.hpp (clFlowCard: see there).
  * C units (TexMgr_Init.c) see the members only.
  */
 #ifdef __cplusplus
@@ -46,7 +48,7 @@ struct TextManager {
 #else
     TextManager() { TexMgr_Init(this); }
 #endif
-#ifdef TEXTMANAGER_EXTERN_DTOR
+#if defined(TEXTMANAGER_EXTERN_DTOR) || defined(TEXTMANAGER_STRINGNODE_DTOR)
     ~TextManager();
 #else
     ~TextManager() {}

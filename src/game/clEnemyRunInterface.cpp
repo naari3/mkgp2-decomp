@@ -56,7 +56,7 @@ char *PathFollower_GetWaypointAhead(void *, int);
 }
 
 extern "C" {
-extern void *GetEnemyParam(void);
+#include "game/clEnemyParam.h"
 extern KartTuningEntry *GetKartTuningEntry(void *param, int cup, int round, int kart);
 }
 

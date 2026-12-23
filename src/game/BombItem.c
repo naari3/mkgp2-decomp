@@ -14,7 +14,7 @@
 extern unsigned int Effect_KartWaveGlow_Update[];
 const Vec g_bombBlastOffset = { 0.0f, 10.0f, -10.0f };
 
-extern void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch);
+#include "game/SoundMgr_SE.h"
 extern ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
 #ifdef __MWERKS__
 extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec in);
@@ -431,7 +431,6 @@ extern ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void Mtx44_Scale_Uniform(float s, Mtx44 *dst, Mtx44 *src);
 extern void Mtx_Lerp(Mtx34 *dst, Mtx34 *a, Mtx34 *b, float t);
-extern void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch);
 
 void BombItem_Tick(ItemObject *self)
 {

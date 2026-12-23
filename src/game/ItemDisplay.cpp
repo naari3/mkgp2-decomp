@@ -12,8 +12,7 @@
 
 extern "C" {
 ItemDisplay *g_pItemDisplay;
-void MemoryManager_TimedFree(void *p);
-void *Alloc(int size);
+#include "game/MemoryManager_Alloc.h"
 }
 
 static inline void Sprite_SetPos(Sprite *sprite, float x, float y) {

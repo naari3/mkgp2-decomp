@@ -3,7 +3,7 @@
 extern "C" {
 void SpritePairOwner_FadeIn(SpritePairOwner *);
 void SpritePairOwner_FadeOut(SpritePairOwner *);
-void SpritePairOwner_Tick(SpritePairOwner *);
+#include "game/SpritePairOwner.h"
 void ChoicePanel_Update(ChoicePanel *, int, int);
 static inline void CounterDraw(CoinCounter *c, const char *base) {
     char buf[0x80];

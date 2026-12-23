@@ -62,10 +62,10 @@ extern int g_reverseRoundFlag;
 extern struct WeatherSystem *g_weatherSystem;
 extern int g_pcbSlotMode;
 
-void DrawManager_GetOrCreate(void);
-void SetResourceLoadingFlag(unsigned char on);
+#include "game/clDrawManager.h"
+#include "game/clRom.h"
 void DMAChannelManager_Init(void);
-void TransitionEffect_GetOrCreate(void);
+#include "game/TransitionEffect.h"
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);
@@ -73,7 +73,7 @@ struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 void ProcessSystemTick(int arg);
 void *GetRaceContextPtr(void);
 void RankingTable_Init(void *);
-void SoundDriver_GetOrCreate(int arg);
+#include "game/clItemBoxManager.h"
 int GetKartStartSlot(int);
 void GetStartPosition(int idx, float *x, float *y, float *z);
 #include "game/auto_ONKARTHIT_block.h"
@@ -206,8 +206,6 @@ void *GetRaceContextPtr(void);
 void RankingTable_Init(void *ctx);
 void SceneDrawList_Reset(void);
 void SpriteHandle_ResetAll(void);
-void SetResourceLoadingFlag(unsigned char on);
-void clRom_PurgeAll(void);
 }
 
 
@@ -678,8 +676,7 @@ void HudManager_SetSpeed(void *, float);
 void HudManager_SetSpeedPercent(void *, float);
 void HudManager_SetKartSpeed(void *, float);
 void HUD_FrameUpdate(void *);
-void TransitionEffect_Tick(void *);
-void SetCoinCount(int);
+#include "game/CoinMilage.h"
 int MiniGame_GetTargetDistance();
 int NokoNokoChallenge_CalcResultText(void *, int, int);
 void HudManager_ShowChallengeResult(void *, int, int, int);
@@ -893,20 +890,12 @@ extern "C" {
 extern VObj *g_drawManager;
 extern VObj *g_screenEffect;
 extern VObj *g_itemBoxManager;
-void clDrawMan_Buckets_Reset(VObj *dm);
-void clDrawMan_SetMaxClipZ(VObj *dm, float z);
-void clDrawMan_EndFrame_NoOp(VObj *dm);
-void clDrawMan_Buckets_Dispatch(VObj *dm);
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(clCamera *scene);
 void Object_RenderJObjIfWithinRange(void *obj);
-void CourseEnvironment_RenderObjects_Timed(void *env);
-void Subsystem36c_DispatchPass2_Timed(void *env);
-void Subsystem36c_DispatchPass4_Timed(void *env);
+#include "game/CourseEnvironment.h"
 void ItemSelectChildSprite_Draw(void *p);
-void clItemBoxManager_Draw(VObj *m);
 void DrawEffect_TickAndCull(void);
-void TransitionEffect_RenderPass(VObj *t, int pass);
 void HudManager_DrawMasked(void *p, unsigned int color);
 void HudManager_DrawAll(void *p);
 unsigned char IsCardValid(void);

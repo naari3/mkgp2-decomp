@@ -577,7 +577,7 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
 extern float FAbs_FloatAsDouble(float x);
 extern float Mtx44_GetYawOfPosZ(float m[4][4]);
 extern float AngleStepTowards_Shortest(float current, float target, float step);
-extern void Effect_KartOrbitSpark_Update(unsigned char *self);
+#include "game/DrawEffectHitFx.h"
 
 void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub)
 {
@@ -784,7 +784,7 @@ static inline void Effect_TwoChildPlace_AndForward_E4_ByValue(unsigned char *e, 
 extern void Effect_BuildYawPitchScaleMtx_48(unsigned char *e, Vec pos, float scale, float alpha);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Effect_BuildYawPitchScaleMtx_48(unsigned char *, Vec *, float, float);
+#include "game/DrawEffectCoinFx.h"
 static inline void Effect_BuildYawPitchScaleMtx_48_ByValue(unsigned char *e, Vec pos, float scale, float alpha) { Effect_BuildYawPitchScaleMtx_48(e, &pos, scale, alpha); }
 #define Effect_BuildYawPitchScaleMtx_48 Effect_BuildYawPitchScaleMtx_48_ByValue
 #endif
@@ -1186,7 +1186,7 @@ typedef struct {
 } PulseTable;
 
 extern CameraView g_drawEffectCamera;
-extern void ItemObject_NullTick(ItemObject *self);
+#include "game/ItemAlias.h"
 extern void SpriteSlot_SetTranslateDxDy(void *slot, float dx, float dy);
 extern void CoinJumpFx_SpawnSlots(unsigned char *self);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
@@ -1637,7 +1637,6 @@ extern const char lbl_8032E618[];
 extern void SpriteSlot_SetJointScaleByName(void *slot, const char *name, float x, float y, float z);
 extern void DrawEffect_Cb_KartShadow_TwoSlot(unsigned char *self);
 extern int ItemCollision_Check(ItemObject *self);
-extern short ItemAlias_HitRemapLookup(unsigned int itemId);
 extern void ItemHit_Dispatch(ItemObject *self, int a, Vec *pos, int b);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif

@@ -6,7 +6,7 @@
 /* Item roulette child sprite (0x8023DCEC..0x8023EF38). */
 
 extern "C" {
-int TweenI_GetValue(clCounterInterface *);
+#include "game/clFloatCntScheduler.h"
 void ItemSelectChildSprite_ApplyLayout(ItemSelectChildSprite *, int);
 #include "game/ItemTables.h"
 void ReleaseResource(int);

@@ -307,7 +307,7 @@ extern BackupData g_backupData;
 /* StrPcb-side helpers (renamed in Ghidra; not yet promoted in symbols.txt) */
 
 /* Heap / child-object helpers */
-extern void *Alloc(int size);
+#include "game/MemoryManager_Alloc.h"
 extern void __dt__21ItemSelectChildSpriteFv(void *child, int flag);   /* child-obj free */
 extern void __ct__21ItemSelectChildSpriteFi(void *child, int mode);   /* child-obj init  */
 extern void MemoryManager_TimedFree(void *self);            /* MemoryManager_TimedFree */

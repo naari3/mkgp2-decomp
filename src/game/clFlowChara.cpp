@@ -2,6 +2,7 @@
  * .text 0x801C3470..0x801C53A0, .data 0x8049AA58..0x8049ACB0, .rodata 0x8039AA40..0x8039B1F4.
  * The original source was one C++ TU; functions use CSE'd pool bases into the
  * .data/.rodata of this TU, so they have to live together. */
+#include "game/clFlow.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/singleton.h"
@@ -87,10 +88,6 @@ float g_tierCursorPosTable[13][2] = {
 /* FrameSet_SetSprite (0x801C37E8): (re)create one frame sprite of clFlowChara. */
 #include "game/types/Sprite.h"
 
-extern "C" {
-
-
-}
 
 /* ------------------------------------------------------------------ */
 /* clFlowChara_HandleConfirm (0x801C393C): character select confirm; picks the next flow state. */
@@ -103,8 +100,6 @@ extern PlayerData g_playerData;
 extern void *GetInputManager(void);
 extern void InputMgr_GetPlayer(void *mgr, int idx);
 extern void SetKartVariant(int v);
-extern void PlayCourseNameVoice(int chara);
-extern void FlowTimer_Set(float b);
 }
 
 /* ------------------------------------------------------------------ */
@@ -117,8 +112,6 @@ extern void PreloadResource(int);
 extern int GetCoinMilage(void *playerData);
 extern unsigned char IsCardValid(void);
 extern void TexMgr_Apply(void *self);
-extern void InitBGM(void);
-extern void SetupBgSprites(int);
 }
 
 #include "game/types/InputState.h"
@@ -170,8 +163,6 @@ extern "C" {
 extern signed char g_flowHintFade, g_flowHintVariant;
 void* FileLoader_Open(const char*);
 const char** GetKartModelNameEntry(int, int);
-int FlowCaption_Open(int, unsigned char, short);
-int FlowGuide_Open(int);
 void PSMTXScale(CharaMatrix*, float, float, float);
 void PSMTXRotRad(CharaMatrix*, int, float);
 void PSMTXTrans(CharaMatrix*, float, float, float);
@@ -179,12 +170,7 @@ void PSMTXIdentity(CharaMatrix*);
 void PSMTXConcat(CharaMatrix*, CharaMatrix*, CharaMatrix*);
 
 
-int FlowCaption_SetValue(short);
-void PlaySelectChangeSE();
 
-int FlowGuide_Close();
-int FlowCaption_Decide(short);
-int FlowCaption_Close(short);
 int clNormal3D_Exec(clNormal3D*);
 float Object_GetField8(clNormal3D*);
 int Object_DriveAnimMatrix(clNormal3D*);

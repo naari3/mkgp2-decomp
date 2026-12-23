@@ -12,7 +12,7 @@ extern void ItemHitRegistry_AddEntry(void *self);
 extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int t, int a);
 extern void Item_DecayVelocityScalar(void *, float k);
 extern int ItemCollision_Check(void *self);
-extern short ItemAlias_HitRemapLookup(int itemId);
+#include "game/ItemAlias.h"
 extern int Item_CheckWallCollision(void *self, void *out, void *out2);
 extern int Item_AdvanceFallingDrop(void *self, float f, void *a, float *out);
 extern void ItemObject_DecrementCategoryBudget(void *);

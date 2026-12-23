@@ -124,7 +124,7 @@ extern void Item_InitLaunchFromKart(float a, float b, ItemObject *self, void *po
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
 extern void Item_AccelClampVelocity(ItemObject *self, float speedCap, float range);
 extern int ItemCollision_Check(ItemObject *self);
-extern short ItemAlias_HitRemapLookup(int id);
+#include "game/ItemAlias.h"
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif

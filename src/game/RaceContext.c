@@ -38,7 +38,7 @@ RaceContextSlot* RaceContextSlot_GetIfAlive(RaceContextSlot* slots, int index)
 typedef float Mtx[3][4];
 
 #include "game/clGame.h"
-extern signed char ItemClass_GetFlagByte1(int itemId);
+#include "game/ItemAlias.h"
 extern int ItemObject_TryAcquireTarget(RaceContextSlot *self, float range, float halfAngle,
                                        int selfIndex, int otherIndex, RaceContextSlot *other);
 extern void PSMTXIdentity(Mtx *m);
@@ -295,7 +295,7 @@ void *RaceContextSlot_Dtor(void*, short);
 void RaceContextSlot_Init(void*);
 void __destroy_arr(void*, void (*)(void*, short), unsigned long, unsigned long);
 void __construct_array(void*, void (*)(void*), void (*)(void*, short), unsigned long, unsigned long);
-void MemoryManager_TimedFree(void*);
+#include "game/MemoryManager_Alloc.h"
 
 RaceContextSlot* RaceContextArray_Dtor(RaceContextSlot* self, short freeFlag)
 {
@@ -420,7 +420,6 @@ int ItemObject_TryAcquireTarget(RaceContextSlot *self, float maxDist, float half
 
 /* ---- RaceContextSlot_Dtor.c ---- */
 #pragma push
-extern void MemoryManager_TimedFree(void *);
 
 void *RaceContextSlot_Dtor(void *self, short flag)
 {

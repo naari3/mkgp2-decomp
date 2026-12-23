@@ -33,7 +33,7 @@ extern "C" {
 float g_itemViewerColorR = 0.0f;
 float g_itemViewerColorG = 0.0f;
 float g_itemViewerColorB = 0.0f;
-ShowXform *Item_GetDisplayXform(int item);
+#include "game/CourseTables.h"
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
 void DebugPrintf(const char *fmt, ...);

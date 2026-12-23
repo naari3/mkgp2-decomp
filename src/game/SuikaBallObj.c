@@ -164,7 +164,7 @@ collision_done:
 #pragma pop
 
 extern void Object_DtorWithGXSync(void *obj, int flag);
-extern void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 
 void *SuikaBallObj_Dtor(void **self, short flag)
 {

@@ -350,16 +350,14 @@ typedef struct HSDObj {
 } HSDObj;
 
 
-void clRom_Release(void *archive);
-void *FileLoader_Open(const char *name);
-void *Archive_GetCurrent(void *archive);
+#include "game/clRom.h"
 void *HSD_ArchiveGetPublicAddress(void *archive, const char *name);
 HSDObj *HSD_CObjLoadDesc(void *desc);
 float HSD_CObjGetNear(HSDObj *cobj);
 float HSD_CObjGetFar(HSDObj *cobj);
 void Frustum_Build(void *proj, float fov, float aspect, float near, float far);
 void DebugPrintf(const char *fmt, ...);
-void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 
 static inline int ref_DEC(void *o)
 {

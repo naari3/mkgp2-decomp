@@ -32,7 +32,7 @@ extern void CardRegister_Session_Tick(void);
 extern void RankLog_UpdatePerFrame(void *);
 extern void *g_rankLog;
 extern int g_objCollChecker;
-extern void Backup_PublishShadowCopy_Inline(void);
+#include "game/Backup.h"
 extern void ZoneTable_Destroy(void);
 extern void HSD_FObjForceLinearInterp(int);
 extern PlayerData g_playerData;
@@ -43,7 +43,7 @@ extern void *ChallengeDemo_Create(void);
 extern void RankLog_InitStartRace(GMPlayerRecord *rec);
 extern void PlayerData_RefreshDerivedStats(GMPlayerRecord *rec);
 extern void card_force_backup_now(void);
-extern void *DrawManager_GetOrCreate(void);
+#include "game/clDrawManager.h"
 extern void PlayStats_AccumulateCcClassPlay(void);
 extern void PlayStats_AccumulatePlayTime(int);
 extern void ZoneTable_Create(void);

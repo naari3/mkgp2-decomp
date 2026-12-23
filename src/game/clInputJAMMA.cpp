@@ -13,7 +13,7 @@
 extern "C" {
 void DebugPrintf(const char *fmt, ...);
 void *memset(void *dest, int value, unsigned long size);
-void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 int AmJvs_GetBaseStatus(void);
 int AmJvs_GetNodeCount(void);
 int AmJvs_GetSwitchInfo(int node, unsigned char *players, unsigned char *width);

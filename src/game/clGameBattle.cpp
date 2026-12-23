@@ -178,9 +178,9 @@ extern PathManager* g_raceRankingPathObject;
 void ProcessSystemTick(const char*);
 unsigned char* SyncSlot_GetRecv();
 unsigned char* SyncSlot_GetHostSend();
-void SetResourceLoadingFlag(int);
+#include "game/clRom.h"
 void DMAChannelManager_Init();
-void TransitionEffect_GetOrCreate();
+#include "game/TransitionEffect.h"
 void CourseData_GetOrCreate(int, int, int);
 void* GetCourseDataPtr();
 HSD_LObj *HSD_LObjLoadDesc(void *);
@@ -228,7 +228,7 @@ int Item_GetResourceId(int);
 #include "game/SpriteHandle.h"
 void* GetEnemyParam();
 void clEnemyParam_FillItemListIds(void*, int, int, int);
-int* AI_GetItemList(void*, int, int, int, int);
+#include "game/clEnemyParam.h"
 long long OSGetTime(void);
 
 #pragma use_lmw_stmw on
@@ -518,7 +518,6 @@ void ItemObjectManager_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
 void SceneDrawList_Reset(void);
-void clRom_PurgeAll(void);
 void Tachometer_Destroy();
 void HitMessageOverlay_Destroy();
 
@@ -718,7 +717,7 @@ void __dt__11LakituStartFv(void *lakitu, int flag);
 void Jyugemu_Flag_Tick(void *flag);
 void Jyugemu_ReverseFlag_Tick(void *flag);
 void LapBannerScene_UpdateAndDriveAnim(void *banner);
-void CourseEnvironment_UpdateAndCullZones_Timed(void *env);
+#include "game/CourseEnvironment.h"
 int Race_CompareKartProgress(void *path, int a, int b);
 void CObj_GetEyePosition(void *scene, VsVec *v);
 void CObj_GetInterest(void *scene, VsVec *v);
@@ -744,7 +743,6 @@ void HudManager_SetLapScale(void *hud, float v);
 void HudManager_SetBestLapTime(void *hud, float v);
 void HUD_SetRacePosition(void *hud, int pos);
 void HudManager_SetCoinCount(void *hud, int v);
-void TransitionEffect_Tick(void *fx);
 void HudManager_ShowFinalLap(void *hud);
 void CoinJumpFlasher_SetArmed(void *car, int armed);
 void ItemSelect_Reset(void *sel, int flag);

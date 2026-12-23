@@ -21,7 +21,7 @@ clSceneInterface *clCSSceneNextRaceGP_Create();
 void PlayerData_RefreshAllCupsComplete(void *);
 void HSD_StateInvalidate(unsigned int);
 void FlashFx_FadeOut(ContinueSettings *);
-void clMnTaskManager_Kill(FlowSceneList *, int);
+#include "game/clMnPopup.h"
 }
 inline clRsContinue::clRsContinue()
     : child(0), route(5), list(new clMnTaskManager), fader(new clIntCounter)

@@ -14,7 +14,7 @@ extern void Item_HomingScanAndSteer(ItemObject *self, float *heading, int flag);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
-extern int ItemAlias_HitRemapLookup(int itemId);
+#include "game/ItemAlias.h"
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern char * DrawEffect_SpawnDirect(void *);
 extern void TwinSpriteOverlay_Update(void);
@@ -34,8 +34,8 @@ extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, flo
 extern void Vec3_Copy(void *dst, void *src);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 
-extern void Effect_DustScatter_Update(void);
-extern void Effect_HitFlash_Update(void);
+#include "game/DrawEffectCoinFx.h"
+#include "game/DrawEffectHitFx.h"
 extern void EffectVfx82_FieldItemDropPuff_Tick(void);
 extern float Rand_RangeFloat(float lo, float hi);
 extern void Vec2_RotateX(void *dst, void *src, float a);
@@ -338,10 +338,7 @@ void Item_Tick_PumpShot(ItemObject *self)
 
 extern void AnimState_SetGlobalScale(void *anim, float s);
 extern void AnimState_SetEnabledTimers(void *anim, float t);
-extern void AnimState_Step(void *anim);
-extern float AnimState_GetTotalScaleX(void *anim);
-extern float AnimState_GetTotalScaleY(void *anim);
-extern float AnimState_GetTotalScaleZ(void *anim);
+#include "game/AnimState.h"
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, void *);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 #ifdef __MWERKS__
@@ -678,9 +675,7 @@ AnimEntry g_pumpAnimB[7] = {
     { 10, { 0, 0, 0 }, &g_pumpAnimBCh10Values },
     { 13, { 0, 0, 0 }, 0 }
 };
-extern void ItemObject_NullTick(ItemObject *self);
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
-extern void *AnimStatePool_Alloc(void *pool);
 extern void AnimStatePool_Free(void *p);
 extern void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub);
 extern void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub);

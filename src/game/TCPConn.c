@@ -16,8 +16,7 @@ int g_globalTimer;
 
 extern int acGetLastError(unsigned int socket);
 extern void *memset(void *dst, int c, unsigned int n);
-extern void MemoryManager_Free(void *p);
-extern void *AllocArray(int size);
+#include "game/MemoryManager_Alloc.h"
 
 #pragma exceptions on
 int TCPConn_LogError(int result, unsigned int socket, const char *context) {

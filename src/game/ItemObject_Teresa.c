@@ -239,7 +239,7 @@ extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outGroundY, int m
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_HomingScanAndSteer(ItemObject *self, float *yaw, int mode);
 extern int ItemCollision_Check(ItemObject *self);
-extern short ItemAlias_HitRemapLookup(unsigned int itemId);
+#include "game/ItemAlias.h"
 extern void ItemHit_Dispatch(ItemObject *self, int a, Vec *pos, int b);
 extern void Item_ComputeYawRelativeApproach(Vec *vel, void *kart, Vec *pos, Vec *prevVel);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *outNormal, int mode);

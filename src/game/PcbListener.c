@@ -166,7 +166,7 @@ C_REGION_END
 #pragma cplusplus on
 extern "C" {
 extern BackupData g_backupData;
-int Backup_PublishShadowCopy_Inline(void);
+#include "game/Backup.h"
 }
 
 struct PcbListener {

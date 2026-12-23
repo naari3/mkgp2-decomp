@@ -41,7 +41,7 @@ extern void *g_drawManager;
 extern void *g_itemBoxManager;
 extern void *g_screenEffect;
 
-void clDrawMan_Buckets_Reset(void *mgr);
+#include "game/clDrawManager.h"
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(SceneCamera *cam);
 #include "game/clGame.h"
@@ -51,16 +51,12 @@ void Object_RenderJObjIfWithinRange(void *obj);
 void Jyugemu_Flag_Render(void *p);
 void Jyugemu_ReverseFlag_Render(void *p);
 void LapBannerScene_RenderIfActive(void *p);
-void CourseEnvironment_RenderObjects_Timed(void *p);
-void Subsystem36c_DispatchPass2_Timed(void *p);
-void Subsystem36c_DispatchPass4_Timed(void *p);
+#include "game/CourseEnvironment.h"
 void SoundDirection_DebugDraw(void);
 void DrawEffect_TickAndCull(void);
 void CoinRows_DrawTimed(void);
-void clItemBoxManager_Draw(void *mgr);
-void clDrawMan_EndFrame_NoOp(void *mgr);
-void clDrawMan_Buckets_Dispatch(void *mgr);
-void TransitionEffect_RenderPass(void *fx, int pass);
+#include "game/clItemBoxManager.h"
+#include "game/TransitionEffect.h"
 void HudManager_DrawMasked(void *hud, unsigned int layers);
 void ItemSelectChildSprite_Draw(void *p);
 void HudManager_DrawAll(void *hud);

@@ -9,7 +9,7 @@
 C_REGION_BEGIN
 
 extern void DebugPrintf(const char *fmt, ...);
-extern void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 extern double cos(double);
 extern double sin(double);
 

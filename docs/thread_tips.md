@@ -1676,6 +1676,17 @@ shaped for the wrong compiler, so they keep their version:
   too: leave padding unnamed. So KartMovement.h can take the constructor's
   real member classes (carobject_init_private.h) once CarTrivial derives
   from Vec3.
+  Tried 12-24 and reverted: it does not work for the whole object. The
+  target `~KartMovement` (KartMovement_Dtor, 0x64) destroys only the CarElem
+  array at 0x258. With MovementVector/MovementState members and out-of-line
+  destructors it grows to 0x130; with inline empty destructors the call to
+  `__dt__10CarTrivialFv` at 0x1AC stays and the weak destructors are emitted
+  twice (main.dol 0x40 larger). So in the original class only the CarElem
+  array has a destructor; pos, heading, movementOffset and the rest were
+  plain Vec3/struct members, and the constructor's MovementVector,
+  MovementState and CarTrivial destructors belong to other objects. Keep
+  KartMovement.h's plain members and the separate MovementInit view in
+  KartMovement.cpp until those owners are found.
 - PlayerData_AllCupsCleared3rd: 1.2.5n strength-reduced pointer increments.
 The large diffs in the others are whole dtors/templates moving (inline and
 emission order), not tried further.
@@ -4936,6 +4947,62 @@ Answer to "What does not explain ..." above, read from the compiler source
     functions they call (468, 482), i.e. right at 512. The numbers to hit
     are now visible with the tool.
 
+## Where a function lands in a `-sym on` unit, and when tables and template instances come (clFlowCard, 12-23)
+
+Read from the compiler source (build/mweppc: ObjGen_PPC_EABI.c, CParser.c,
+CInit.c) and checked on game/clFlowCard.cpp, which now has no extab order, no
+data order and no size knob. `python3 -I tools/inltrace.py UNIT 'SRCFN|CLASSACT|DATA'`
+prints all of it for a unit.
+
+- Text section: under `-sym on` a function goes to the `.text` of the file its
+  definition is in. A member the compiler writes itself (implicit destructor,
+  template instance) belongs to the file being read when it is first needed,
+  so an implicit `vector` destructor sits with the header of the class that
+  holds the vector. Sections come in the order of their first generated
+  function, and a weak function dropped at link still opens its file's
+  section. A function that stands alone between two headers' code therefore
+  names a file of its own (flowcard/string_node.hpp).
+- The static initializer takes the file of the function generated just before
+  it, not the main file. In clFlowCard that is `<vector>`, so the real
+  initializers of the key tables are plain C++ initializers
+  (`KeyTable g_kanaMarkTables[4] = { ... }`) and the hand-written init
+  function with its `.ctors` line is gone.
+- Class tables are queued on a stack: at parse for a class whose key function
+  is defined out of line, at first reference for a class whose virtuals are
+  all inline. Those on top after parsing come out before the functions; the
+  rest come out after every ordinary and inline function, last queued first.
+  An inline virtual is generated with its table. Template instances follow
+  the tables, MSL ones last, then the static initializer.
+- So a virtual destructor found behind all the unit's functions, with its
+  class's table behind another class's, is an inline destructor of a class
+  with no out-of-line virtual, not a function to place with an order file.
+  clStringNode and clSpriteNode are such classes: clFlowCard is only the first
+  unit that builds one and keeps the weak copies.
+- A function found right behind the tables that takes a pointer and a count is
+  probably a template instance (`ShowLabels<KeyLabel>` in clFlowCard).
+- Strings: a literal is pooled when the function using it is parsed, so the
+  pool order is definition order of the users, headers included. Stand-in
+  named arrays that only fixed that order went away once the classes were in
+  their headers in the right order.
+- After such a change every `@N` key of the unit in
+  tools/extab_user_renames.json is stale and tools/fix_at_keys.py refuses the
+  unit. Rebuild the non-extab keys by place (same section and offset in the
+  compiled object and in build/GNLJ82/obj), then run extab_renumber. A stale
+  `extern:` key for a .bss object leaves a second copy in .bss and shifts
+  everything behind it (clFlowCard: 7954 differing bytes from one key).
+
+Two estimate and register facts from the same unit:
+
+- An inline function whose estimate is a little under 512 and that the target
+  does not expand: look for a call the original made through one more inline
+  (`rc.SetColor(PackColor(255, 255, 255, al))` in NameEntry::DrawKeys, 498 to
+  514).
+- A value read through an inline getter that has its own local
+  (`static inline int InputDir() { int d = GetInput()->dir; return d; }`)
+  gets an early temporary, numbered above the caller's named locals, and so a
+  different saved register than a named local of the caller. This replaced
+  the MoveKeys helper of regalloc_patterns 98.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -5621,3 +5688,26 @@ main this way (fixed by 9498af9a3).
   on` (precedent: per-unit `-str reuse,readonly` in configure.py). Still
   open: 1.0 (DrawError's Show z) must come before 640/480/320/240; a local,
   `-inline deferred` and plain literals all give source order.
+
+## Folding per-file item and effect views into ItemObject / DrawEffect (lane 2, 12-23)
+
+Many item units declared their own partial ItemObject (FlightItem,
+GabyouTickView, TaruItem, the old objview `Item`/`State`) and DrawEffect
+copies with guessed names. Method that kept every step byte-identical:
+
+- Map each view member to the real member by offset and size (sprite slot
+  bytes 0x14..0x77 are `sprite.*`; a `char[0x14]` at 0x14 is `&sprite`; the
+  vector at 0x30 is the slot's colour `sprite.r..b`, not a scale; members
+  at 0xEC and up are `work` / `common.*`).
+- Rename the view's members to unique temporary names, compile with
+  `-maxerrors 2000` (take the command from `ninja -t commands`), and rewrite
+  only the member at each reported column ("is not a struct/union/class
+  member" in C, "undefined identifier" in C++). Names that exist in both
+  structs (`step`, `scale`) would otherwise compile silently at the wrong
+  offset. MWCC prints long lines shifted left, so find the printed text in
+  the source line before applying the column; a macro body has to be fixed
+  by hand, and in C++ an earlier error can make a local look undefined.
+- Then turn the temporary names into member paths, drop the view, and
+  switch the file's `Vec3` to `Vec` (ItemObject and DrawEffect use Vec).
+- Signedness is visible: ItemObject::hitSource is plain `char` because the
+  item code compares it without `extsb`.

@@ -45,7 +45,7 @@ extern double atan2(double, double);
 extern void clNormal3D_Exec(void *);
 extern void Object_DriveAnimMatrix(void *);
 extern void Object_DtorWithGXSync(void *, int);
-extern void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 
 /* The functions stand in reverse address order: the file is built with
  * -inline deferred, which emits them last to first (target: TriggerBannerAnim,

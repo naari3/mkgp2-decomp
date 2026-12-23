@@ -43,7 +43,7 @@ extern void GetSpawnPosition(float *, float, float, float);
 static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *out) { GetSpawnPosition(out, x, y, z); }
 #define GetSpawnPosition GetSpawnPosition_Reordered
 #endif
-extern int ItemAlias_HitRemapLookup(int itemId);
+#include "game/ItemAlias.h"
 extern int ItemCollision_Check(ItemObject *self);
 extern void Item_ComputeYawRelativeApproach(float *vel, void *target, float *pos, float *outVel);
 extern void Item_InitLaunchFromKart(float k1, float k2, void *self, float *vel);

@@ -10,7 +10,7 @@
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"
 
-extern int ItemAlias_HitRemapLookup(int itemId);
+#include "game/ItemAlias.h"
 
 
 

@@ -104,7 +104,7 @@ extern unsigned char KartMovement_CanReceiveItem(void *, int);
 struct ItemSecondaryLane;
 extern int CarObject_HandleItemEffect(struct ItemSecondaryLane *, int);
 extern unsigned char RenderObj_UseItem(void *, unsigned char, unsigned char);
-extern int ItemClass_GetFlagByte1(int id);
+#include "game/ItemAlias.h"
 extern void RankLog_OnPlayerVictory(void *, int, int);
 
 static inline unsigned char has_flag(CarItemBusView *flags, unsigned long long mask) {
@@ -198,10 +198,10 @@ extern unsigned char lbl_806D27DC[8];
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern void *Alloc(unsigned long);
+#include "game/MemoryManager_Alloc.h"
 extern void AudioChannel_DtorWithSeStop();
 extern float *CObj_GetViewMatrix_Cached(void *scene);
-extern void CameraEffect_Apply(void *cam, float v, int kind);
+#include "game/TransitionEffect.h"
 extern void Camera_RotateByYaw(void *cam, float yaw);
 extern void KartMovement_Dtor();
 extern void CoinSystem_RemoveCoins(void *, int);
@@ -226,7 +226,6 @@ extern void EffectSteering_InitForVibrate_Sub(void *, float, float);
 extern void EffectSteering_InitForViscosity(void *, float, float, float, float, float, float);
 extern void EffectSteering_InitForViscosity_Uniform(void *, float, float, float);
 extern void EffectSteering_InputViscosity_SetFieldC(void *steer, float v);
-extern void *AllocArray(unsigned long);
 extern unsigned char Field4NotMinusOne(void *ctx);
 extern void Free_IfOwnedShort();
 extern void *GetCourseScene3D(void);
@@ -243,7 +242,6 @@ extern void InputMgr_GetPlayer(void *, int);
 extern void InterpolationStep(void *, float, float);
 extern unsigned char IsAudioMutedItem(void *soundCtrl, int channel);
 extern unsigned char IsRaceStarted(void);
-extern int ItemClass_GetFlagByte1(int id);
 #include "game/ItemEffectBus.h"
 extern void ItemEffectBus_ClearByTable8(void *, int);
 extern void ItemEffectBus_RegisterBonkPosition(void *, float, float, float);
@@ -255,7 +253,7 @@ extern void ItemEffect_TornadoLift(void *guard, float *mtx);
 extern int ItemObject_GetByteAt0xEC(void *itemObj, int idx);
 extern unsigned char ItemSelect_GiveItemOrQueueDrop(void *itemSelect, void *driver, int count, int flag);
 extern unsigned char ItemSelect_OnDropAllCancel(void *itemSelect, void *driver);
-extern int ItemSelect_StartRouletteSpin(void *, void *, int, int);
+#include "game/ItemSelect.h"
 extern unsigned char ItemStateGuard_IsActive(void *guard);
 extern unsigned char ItemStateGuard_PruneIfDeadAndReport(void *guard);
 extern void ItemStateSlotC_TryArm(void *, void *, void *, void *);
@@ -286,10 +284,7 @@ extern void KartItemAudio_StopSEByItemId(void *, int);
 extern void KartItemSubObject_Ctor();
 extern void KartItemSubObject_Dtor(void *self, short flag);
 extern int KartItem_CancelIfNotForced(void *driver);
-extern void KartItem_DispatchEffectRenderByState(void *);
-extern void KartItem_FlushPendingRender(void *);
-extern void KartItem_FlushPendingRender_v2(void *);
-extern void KartItem_FlushRenderIfReady(void *);
+#include "game/KartItemRender.h"
 extern void KartItem_SetVec3At338(void *, void *);
 extern unsigned char KartItem_Stub_Returns0(void *obj, float t);
 extern float KartMovement_CalcCurrentSpeed(void *mov, int flag);
@@ -305,8 +300,6 @@ extern void KartReaction_Front(void *);
 extern void KartReaction_Side(void *);
 extern void MediaBoard_PollCompletion(void *snd, float v);
 extern void MediaBoard_SendAndCheck(void *);
-extern void MemoryManager_AllocTagged();
-extern void MemoryManager_TimedFree(void *p);
 extern void Mtx4x4_TransposeTo4x3(void *, void *);
 extern void PlayCamera_Dtor();
 extern void PlayCamera_Init();

@@ -15,9 +15,7 @@ void operator delete(void *p) throw();
 
 extern "C" {
 void FlowPanel_Draw(FlowPanel *self);
-void FlowPanel_Update(FlowPanel *self, int pressed);
-void FlowPanel_Destroy(FlowPanel *self, short flag);
-void clFlowKart_SetupTextLayout(FlowPanel *self, int layout);
+#include "game/FlowPanel.h"
 #include "game/clGame.h"
 extern InputState *g_pInputState;
 extern unsigned char g_continueAsBattleGuest;

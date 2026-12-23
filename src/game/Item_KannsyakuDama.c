@@ -15,7 +15,7 @@ extern void ItemHitRegistry_AddEntry(ItemObject *self);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
-extern short ItemAlias_HitRemapLookup(int id);
+#include "game/ItemAlias.h"
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
 extern void ItemHit_Dispatch(ItemObject *self, int a, int b, int c);
 extern void Item_ComputeBiasedTargetPos(void *dst, Vec *pos, void *target);

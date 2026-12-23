@@ -60,20 +60,15 @@ extern void *g_raceCamera;
 extern int g_characterId, g_roundIndex, g_ccClass, g_pcbSlotMode, g_courseObjectLap;
 
 /* Draw */
-void clDrawMan_Buckets_Reset(void*);
-void clDrawMan_SetMaxClipZ(void*, float);
+#include "game/clDrawManager.h"
 void TransparentDraw_SortAndDispatch();
 void CObj_DebugVizPathFlush(void*);
 #include "game/auto_ONKARTHIT_block.h"
 void Object_RenderJObjIfWithinRange(void*);
-void CourseEnvironment_RenderObjects_Timed(void*);
+#include "game/CourseEnvironment.h"
 void CoinRows_DrawTimed();
-void clItemBoxManager_Draw(void*);
-void Subsystem36c_DispatchPass2_Timed(void*);
+#include "game/clItemBoxManager.h"
 void DrawEffect_TickAndCull();
-void clDrawMan_EndFrame_NoOp(void*);
-void clDrawMan_Buckets_Dispatch(void*);
-void Subsystem36c_DispatchPass4_Timed(void*);
 void TransitionEffect_RenderPass(void*, int);
 void HudManager_DrawMasked(void*, unsigned int);
 void SpriteHandle_DrawSingleLayer(int);
@@ -89,7 +84,6 @@ unsigned char IsRaceStarted();
 unsigned char NokoNokoChallenge_HandleBrakeInput(void *, int);
 void ChallengeGoalCamera_Update(void *, void *, void *);
 void LakituStart_UpdateCountdown(void *);
-void CourseEnvironment_UpdateAndCullZones_Timed(void *);
 void CoinSystem_TimedUpdate();
 void SpriteLayer_SetResource(void *, int);
 unsigned char IsCardValid();
@@ -110,7 +104,7 @@ void HUD_FrameUpdate(void *);
 void SpriteHandle_SetPos(void *, float, float);
 void SpriteHandle_RecomputeCull(void *);
 void TransitionEffect_Tick(void *);
-void SetCoinCount(int);
+#include "game/CoinMilage.h"
 int NokoNokoChallenge_CalcResultText(void *, int, int);
 void HudManager_ShowChallengeResult(void *, int, int, int);
 void NokoNokoChallenge_SaveResult(void *, int, unsigned int);
@@ -128,17 +122,14 @@ void ClRomTable_PurgeAll(void);
 void RankingTable_Init(void *ctx);
 void SceneDrawList_Reset(void);
 void SpriteHandle_ResetAll(void);
-void SetResourceLoadingFlag(unsigned char on);
-void clRom_PurgeAll(void);
+#include "game/clRom.h"
 
 /* constructor */
-void* DrawManager_GetOrCreate();
 void DMAChannelManager_Init(); void* TransitionEffect_GetOrCreate();
 void SoundChannels_ClearAll(); void ItemObjectManager_Init();
 void CourseObjectManager_Init(); void SetReverseRoundFlag(unsigned char);
 void* GetCourseDataPtr(); HSD_LObj* HSD_LObjLoadDesc(void*);
 void ProcessSystemTick(int);
-void* SoundDriver_GetOrCreate(void*);
 int GetStartPosition(int,float*,float*,float*); float GetCourseStartYaw();
 int GetDisplayBufferIndex();
 struct CICar;

@@ -13,7 +13,7 @@ C_REGION_BEGIN
 #include "game/singleton.h"
 
 void CObj_DebugVizPathFlush(void *scene);
-void CourseEnvironment_RenderObjects_Timed(void *env);
+#include "game/CourseEnvironment.h"
 void DrawEffect_TickAndCull(void);
 #include "game/ItemObjectManager.h"
 void KartItem_RenderPipelinedWithEffects(void *car, int arg);
@@ -24,13 +24,9 @@ void Object_SetJObjPositionVec(void *o, Vec *v);
 void Object_SetJObjPositionX(void *o, float v);
 void Object_SetJObjPositionY(void *o, float v);
 void Object_SetJObjRotationY(void *o, float r);
-void Subsystem36c_DispatchPass2_Timed(void *env);
-void Subsystem36c_DispatchPass4_Timed(void *env);
-void TransitionEffect_RenderPass(void *te, int pass);
+#include "game/TransitionEffect.h"
 void TransparentDraw_SortAndDispatch(void);
-void clDrawMan_Buckets_Dispatch(void *dm);
-void clDrawMan_Buckets_Reset(void *dm);
-void clDrawMan_EndFrame_NoOp(void *dm);
+#include "game/clDrawManager.h"
 void HudManager_DrawMasked(void *hud, unsigned int mask);
 void HudManager_DrawAll(void *hud);
 void HSD_StateInvalidate(int mask);
@@ -198,7 +194,6 @@ void CarObject_FrameUpdate(void *car, int arg);
 void *CarObject_GetRenderObj(void *car);
 void CarObject_HandleObstacleHit(void *car, BiribiriHitInfo *info);
 void ChallengeGoalCamera_Update(void *cam, void *scene, void *mtx);
-void CourseEnvironment_UpdateAndCullZones_Timed(void *env);
 void *GetInputManager(void);
 void HUD_FrameUpdate(void *hud);
 clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
@@ -219,8 +214,7 @@ unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, bool brake);
 void NokoNokoChallenge_SaveResult(void *self, int coins, unsigned char success);
 int NokoNokoChallenge_TransitionToResult(void *self);
 int Object_SetByte10_Return1(void *o, int v);
-void SetCoinCount(int coins);
-void TransitionEffect_Tick(void *te);
+#include "game/CoinMilage.h"
 float Vec3_Dot(Vec *a, Vec *b);
 void Vec3_Subtract(Vec *a, Vec *b, Vec *out);
 void Vec3_Normalize(Vec *src, Vec *dst);
@@ -516,14 +510,13 @@ C_REGION_BEGIN
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 extern void ClRomTable_PurgeAll();
-extern void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 extern void Object_DtorWithGXSync(void *, int);
 extern void RankingTable_Init(void *);
 extern void SceneDrawList_Reset();
 #include "game/BootDispatcher.h"
-extern void SetResourceLoadingFlag(int);
+#include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
-extern void clRom_PurgeAll();
 extern void __dt__7clCGameFv(void *, int);
 extern void WeatherSystem_Dtor(void *, int);
 extern void HudManager_dtor(void *, int);
@@ -634,14 +627,12 @@ void *operator new(size_t size);
 void operator delete(void *p);
 
 extern "C" {
-void DrawManager_GetOrCreate(void);
 void DMAChannelManager_Init(void);
-void TransitionEffect_GetOrCreate(void);
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);
 struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
-void SoundDriver_GetOrCreate(int arg);
+#include "game/clItemBoxManager.h"
 void CarObject_SetPosition(void *car, Vec *pos);
 void Vec3_Normalize(Vec *src, Vec *dst);
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);

@@ -551,7 +551,7 @@ HudManager::~HudManager() {
 /* Constructor-only observed lifetime views; no complete HUD class claimed.
  * Nontrivial owner and new expression generate the original cleanup actions. */
 extern "C" {
-void DoublyLinkedList_Init(void *list);
+#include "game/clItemBoxManager.h"
 void *memset(void *destination, int value, unsigned long size);
 void clCSResultChallenge_Load(void);
 void clCSResultGP_Load(void);

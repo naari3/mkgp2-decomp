@@ -1,0 +1,21 @@
+#ifndef GAME_UISEHELPERS_H
+#define GAME_UISEHELPERS_H
+
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void UiSE_CountdownTick(int t);
+void UiSE_CursorMove(void);
+void UiSE_Decide2(void);
+void UiSE_SelectChange(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* GAME_UISEHELPERS_H */

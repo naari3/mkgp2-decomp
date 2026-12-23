@@ -630,7 +630,7 @@ int PathManager_RegisterCarObject(PathManager *self, float *px, float *py, float
 }
 
 #pragma push
-extern void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 extern void PathCursor_Free(void *self, short flag);
 
 #include "game/types/PathParticipant.h"

@@ -55,7 +55,7 @@ extern void Item_SpawnGroundExplosionAndFX(ItemObject *self);
 extern void Item_RenderFlyingFromKart(ItemObject *self, void *gabyou, int flag, float k1, float k2, float k3);
 extern void Item_InitLaunchFromKart(float k1, float k2, void *self, float *vel);
 extern int ItemCollision_Check(ItemObject *self);
-extern int ItemAlias_HitRemapLookup(int itemId);
+#include "game/ItemAlias.h"
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_HomingScanAndSteer(ItemObject *self, float *heading, int flag);
 extern void Item_ComputeYawRelativeApproach(float *vel, void *target, float *pos, float *outVel);

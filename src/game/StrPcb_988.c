@@ -12,7 +12,7 @@
  * is required for this singleton dtk extab group.
  */
 
-extern void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 
 #pragma exceptions on
 void *TerrainStepper_Dtor(void *this, short flag) {

@@ -965,7 +965,8 @@ Mtx44_GetTranslation_RowMajor(&item->position, item->sprite.matrix);
 }
 
 /* ==== game/GabyouItem.c (0x800dabbc) ==== */
-#include "game/objview/item_state_private.h"
+#include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 typedef struct GabyouHandItem {
 unsigned char pad0[0x2c]; float growth;
 unsigned char pad30[0x18]; float matrix[3][4];
@@ -1236,7 +1237,7 @@ extern void Vec2_RotateY(Vec*, const Vec*, float);
 extern void Vec2_RotateX(Vec*, const Vec*, float);
 extern void Vec3_Subtract_DestFirst(Vec*, const Vec*, const Vec*);
 extern float Rand_RangeFloat(float, float);
-extern void Effect_ExplosionPiece_Update(void);
+#include "game/DrawEffectHitFx.h"
 extern void Effect_KartJoint12_3Stage_Update(void);
 extern void SoundMgr_PlaySE_Positional(unsigned int sound, const Vec *position,
 int mode);

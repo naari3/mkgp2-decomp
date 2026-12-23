@@ -385,7 +385,7 @@ int GXChannel_Bind(GXChannel *self)
 
 /* ==== was dtor_8007D9C4.c ==== */
 /* GXChannel's destructor: unbinds the channel if it is still bound. */
-extern void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 
 GXChannel *GXChannel_Dtor(GXChannel *self, short flags) {
     if (self != 0) {

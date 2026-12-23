@@ -27,7 +27,7 @@ extern unsigned char * DrawEffect_SpawnDirect(void *);
 extern void Effect_TwoChild_Res8F_Update(unsigned char *self);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
-extern short ItemAlias_HitRemapLookup(int id);
+#include "game/ItemAlias.h"
 extern void ItemHit_Dispatch(void *self, int kind, void *pos, void *kart);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *normal, Vec *pos);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *landed, float *groundY);

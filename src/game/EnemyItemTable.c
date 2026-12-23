@@ -175,7 +175,7 @@ int EnemyItemTable_GetDuration(void *self, int idx) { return g_enemyItemTable[id
 
 /* ---- EnemyItemTable_Release.c ---- */
 #pragma push
-extern void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 void *g_enemyItemTableInstance;
 
 void EnemyItemTable_Release(void) {
@@ -188,7 +188,6 @@ void EnemyItemTable_Release(void) {
 
 /* ---- EnemyItemTable_Get.c ---- */
 #pragma push
-extern void *Alloc(int size);
 
 void *EnemyItemTable_Get(void) {
     if (g_enemyItemTableInstance == 0) {

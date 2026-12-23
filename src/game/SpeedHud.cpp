@@ -15,11 +15,7 @@ extern "C" {
 #include "game/clGame.h"
 #include "game/SpriteHandle.h"
 #include "game/types/tween_set_order.h"
-void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
-void TweenI_Set(clCounterInterface *fader, int a, int b, int c);
-float Tween_GetValue(clCounterInterface *fader);
-int TweenI_GetValue(clCounterInterface *fader);
-int Fraction_GetDigit(int value, int digit);
+#include "game/clFloatCntScheduler.h"
 }
 
 /* Gauge origin per side (left, right) and the digit positions behind it. */

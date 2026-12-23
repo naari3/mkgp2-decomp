@@ -207,8 +207,8 @@ void ShadowBillboard_SetVec3At0x70(ShadowBillboard *sb, const Vec3f *v)
 extern void *g_screenEffect; /* camera effect singleton */
 
 void CObj_GetEyePosition(void *scene, Vec3f *out);
-void CameraEffect_Apply(void *effect, float value, int kind);
-void MemoryManager_TimedFree(void *p);
+#include "game/TransitionEffect.h"
+#include "game/MemoryManager_Alloc.h"
 
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
@@ -219,12 +219,10 @@ void CObj_LinePath_Step(void *cobj, float (*m)[4], float a, float b, float c);
 void CObj_LoadIntoGX(void *cobj, Vec3f *pos);
 void CObj_SetWorldMatrix(void *cobj, float (*m)[4]);
 float FAbs_FloatAsDouble(float x);
-void *MemoryManager_AllocTagged(unsigned int size, const char *file, int line);
 void Mtx4x4_TransposeTo4x3(const float *src, float (*dst)[4]);
 unsigned int PSMTXInverse(float (*src)[4], float (*dst)[4]);
 void PSMTXMultVec(float (*m)[4], Vec3f *src, Vec3f *dst);
 void ShadowBillboard_LerpMtx4x4(struct ShadowBillboard *sb, const float *target, float t);
-void ShadowBillboard_SetEffectParams(void *fx, int kind, float a, float b, float c, float d);
 unsigned char Terrain_GetGroundHeightWithPenetration(Vec3f *pos, float *out, void *a, void *b, float range);
 void Vec3_Copy(Vec3f *dst, const Vec3f *src);
 void Vec3_Lerp(Vec3f *out, const Vec3f *a, const Vec3f *b, float t);

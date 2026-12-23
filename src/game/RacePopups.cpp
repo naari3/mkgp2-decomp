@@ -8,8 +8,7 @@
 
 extern "C" {
 #include "game/SpriteHandle.h"
-void TweenI_Set(clCounterInterface *fader, int a, int b, int c);
-int TweenI_GetValue(clCounterInterface *fader);
+#include "game/clFloatCntScheduler.h"
 }
 
 #include "game/types/clYTaskInterface.h"

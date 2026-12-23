@@ -17,7 +17,7 @@ extern float Vec3_HorizontalYawTo(const Vec *from, const Vec *to);
 extern float Vec3_HorizontalDistance(const Vec *a, const Vec *b);
 extern float AngleStepTowards_Shortest(float cur, float target, float step);
 extern void ItemTracker_SetTrackPhase(ItemObject *item, int phase);
-extern void SoundMgr_PlaySE_Positional(unsigned int se, Vec pos, int ch);
+#include "game/SoundMgr_SE.h"
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 #include "game/KartItem.h"
 extern void Mtx_TransposeToMtx44(float dst[4][4], float src[3][4]);
@@ -498,7 +498,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
-extern void ItemObject_NullTick(ItemObject *self);
+#include "game/ItemAlias.h"
 extern void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);

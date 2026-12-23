@@ -38,7 +38,7 @@ extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec *in);
 
 extern double sin(double x);
 
-extern void Effect_ExplosionPiece_Update(DrawEffect *effect);
+#include "game/DrawEffectHitFx.h"
 
 
 extern int Rand_RangeInt(int lo, int hi);

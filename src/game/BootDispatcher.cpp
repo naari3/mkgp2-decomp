@@ -11,9 +11,7 @@
 #include "game/types/GXTexObj.h"
 
 extern "C" {
-void *Alloc(unsigned long);
-void MemoryManager_TimedFree(void *);
-void MemoryManager_Free(void *);
+#include "game/MemoryManager_Alloc.h"
 void *memset(void *, int, unsigned long);
 void DebugPrintf(const char *, ...);
 void OverlayText(int, int, int, const char *, ...);
@@ -52,7 +50,6 @@ void ClStream_SetBus0Volume(unsigned char);
 void ClStream_SetBus1Volume(unsigned char);
 void Sci2Card_Singleton_GetOrCreate(int);
 void HSD_VISetBlack(int);
-void *AllocArray(unsigned int);
 #include "game/TextRenderer_Draw.h"
 void StrPcb_BeginEffect(void *, int);
 void StrPcb_DrainInputBuffer(void *);

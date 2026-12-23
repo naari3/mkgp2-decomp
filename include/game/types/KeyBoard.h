@@ -2,8 +2,8 @@
 #define GAME_TYPES_KEYBOARD_H
 
 /* The name entry keyboard (clFlowCard.cpp has its members and tables;
- * clCSSceneAccoladeTA.cpp sees it inside NameEntry). clFlowCard defines
- * KEYBOARD_DTOR_EXTERN: it emits the two destructors out of line. */
+ * clCSSceneAccoladeTA.cpp sees it inside NameEntry). A unit that must not
+ * emit the two destructors defines KEYBOARD_DTOR_EXTERN. */
 #include <vector>
 #include "game/types/KeyGroup.h"
 
