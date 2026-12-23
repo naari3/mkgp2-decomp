@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/types/DrawEffect.h"
 #include "game/ItemTimer.h"
 #include "game/GameIds.h"
 #include "game/types/ItemWorkCommon.h"
@@ -214,7 +215,7 @@ void ShellPilePiece_Tick(ItemObject *self)
  * from the item's center. Not used in game mode 2. */
 
 extern void ShellPilePiece_Tick(ItemObject *self);
-extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
+extern DrawEffect *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void Effect_ExplosionPiece_Update(unsigned char *self);
 
 void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner)
@@ -226,7 +227,7 @@ void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner)
     Vec local;
     ShellPileConfig *cfg;
     ItemObject *e;
-    unsigned char *fx;
+    DrawEffect *fx;
     int i;
 
     if (item == 0) {
@@ -297,16 +298,16 @@ void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner)
     for (i = 0; i < 0; i++) {
         fx = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
         if (fx != 0) {
-            Vec3_Copy((Vec *)(fx + 0x8C), &item->position);
-            GetSpawnPosition((Vec *)(fx + 0xA4), 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
-            Vec2_RotateX((Vec *)(fx + 0xA4), (Vec *)(fx + 0xA4), 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-            Vec2_RotateY((Vec *)(fx + 0xA4), (Vec *)(fx + 0xA4), 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-            fx[0x190] = 0;
-            fx[0x191] = 3;
-            fx[0x192] = 0;
-            *(void **)(fx + 0x11C) = owner->target;
-            GetSpawnPosition((Vec *)(fx + 0x120), 1.0f, 1.0f, 1.0f);
-            fx[0x193] = 0;
+            Vec3_Copy(&fx->pos, &item->position);
+            GetSpawnPosition(&fx->vel, 0.0f, 0.0f, Rand_RangeFloat(0.7f, 1.3f));
+            Vec2_RotateX(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            Vec2_RotateY(&fx->vel, &fx->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            fx->flags[0] = 0;
+            fx->flags[1] = 3;
+            fx->flags[2] = 0;
+            fx->driver = owner->target;
+            GetSpawnPosition(&fx->offset, 1.0f, 1.0f, 1.0f);
+            fx->flags[3] = 0;
         }
     }
 }
