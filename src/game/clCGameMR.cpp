@@ -80,7 +80,7 @@ extern unsigned char IsCardValid(void);
 extern void ItemObjectManager_Render(void);
 #include "game/auto_ONKARTHIT_block.h"
 void Object_RenderJObjEx(void *o, void *node, int mask);
-extern void Object_RenderJObjIfWithinRange(void *o);
+#include "game/LakituStart.h"
 extern void SuikaBallObj_Render(void *o);
 #include "game/TransitionEffect.h"
 extern void TransparentDraw_SortAndDispatch(void);
@@ -105,7 +105,6 @@ extern void KartMovement_ResetOnGoal(void *drv);
 extern void KartMovement_ResetOnTimeout(void *drv);
 extern void KartReaction_Rear(void *drv);
 #include "game/LUT_Trig.h"
-extern void LakituStart_UpdateCountdown(void *lakitu);
 extern int NokoNokoChallenge_CalcResultText(void *self, int goal, int flag);
 extern unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, unsigned char brake);
 extern void NokoNokoChallenge_SaveResult(void *self, int coins, unsigned char goal);
