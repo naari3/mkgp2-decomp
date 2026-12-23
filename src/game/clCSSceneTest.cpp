@@ -53,12 +53,8 @@ char *Item_GetLocalizedVariantText(int, int);
 }
 struct clCSModel;
 extern "C" {
-void clCSModel_SetScreenScale(clCSModel *, float, float);
 void clCSModel_SetScreenPos(clCSModel *, float, float);
-void clCSModel_SetPos(clCSModel *, float, float, float);
-void clCSModel_SetRotation(clCSModel *, float, float, float);
 void clCSModel_SetScale(clCSModel *, float, float, float);
-void clCSModel_SetAlpha(clCSModel *, float);
 void PreviewModel_Queue(clCSModel *, int);
 }
 
@@ -336,12 +332,12 @@ public:
         if (p->v[5] >= 360.0f) p->v[5] -= 360.0f;
         if (!model) {
             model = new clCSModel(ItemRes_LookupByKey_Thunk(item), 1);
-            clCSModel_SetScreenScale(model, 0.0f, 1.0f);
+            model->SetScreenScale(0.0f, 1.0f);
         }
         if (model) {
             clCSModel_SetScreenPos(model, 114.0f, 358.0f);
-            clCSModel_SetPos(model, 0.02f * p->v[0], 0.02f * p->v[1], 0.02f * p->v[2]);
-            clCSModel_SetRotation(model, 0.017453292f * p->v[3], 0.017453292f * p->v[4], 0.017453292f * p->v[5]);
+            model->SetPos(0.02f * p->v[0], 0.02f * p->v[1], 0.02f * p->v[2]);
+            model->SetRotation(0.017453292f * p->v[3], 0.017453292f * p->v[4], 0.017453292f * p->v[5]);
             float scale = 0.02f * p->v[6];
             clCSModel_SetScale(model, scale, scale, scale);
             Draw2D_TextF1(layer, 70.0f, 24.0f * (cursor + 1) + 50.0f, ">");
@@ -375,7 +371,7 @@ public:
             Draw2D_TextF0RGBA(layer, 416.0f, 362.0f, 1.0f, 1.0f, 1.0f, 1.0f, Item_GetLocalizedVariantText(item, 0));
             Draw2D_TextF0RGBA(layer, 416.0f, 382.0f, 1.0f, 1.0f, 1.0f, 1.0f, Item_GetLocalizedVariantText(item, 1));
             Draw2D_TextF0RGBA(layer, 416.0f, 402.0f, 1.0f, 1.0f, 1.0f, 1.0f, Item_GetLocalizedVariantText(item, 2));
-            clCSModel_SetAlpha(model, 1.0f);
+            model->SetAlpha(1.0f);
             PreviewModel_Queue(model, 0);
         }
     }

@@ -118,7 +118,7 @@ int ItemShowcase::Update() {
         Draw2D_SpriteScaledAlpha(0, 320.0f, 166.0f, 0.9f, 0.9f, glow, 0xBFF, 0);
     }
     if (model != 0) {
-        clCSModel_SetAlpha(model, alpha);
+        model->SetAlpha(alpha);
         PreviewModel_Queue(model, 7);
     }
     if (shellA != 0) {
@@ -238,16 +238,16 @@ ItemShowcase::ItemShowcase(int t) {
     } else {
         ShowXform *xf = Item_GetDisplayXform(id);
         model = new clCSModel(ItemRes_LookupByKey_Thunk(itemId), 1);
-        clCSModel_SetScreenScale(model, 0.0f, 1.0f);
+        model->SetScreenScale(0.0f, 1.0f);
         clCSModel_SetScreenPos(model, 320.0f, 150.0f);
-        clCSModel_SetPos(model, 0.028f * xf->pos[0], 0.028f * xf->pos[1], 0.028f * xf->pos[2]);
-        clCSModel_SetRotation(model, 0.017453292f * xf->rot[0], 0.017453292f * xf->rot[1], 0.017453292f * xf->rot[2]);
+        model->SetPos(0.028f * xf->pos[0], 0.028f * xf->pos[1], 0.028f * xf->pos[2]);
+        model->SetRotation(0.017453292f * xf->rot[0], 0.017453292f * xf->rot[1], 0.017453292f * xf->rot[2]);
         float s = 0.028f * xf->scale;
         clCSModel_SetScale(model, s, s, s);
         if (itemId == 0x81) {
             clCSModel_SetColor(model, 1.3f, 1.3f, 1.3f, alpha);
         } else {
-            clCSModel_SetAlpha(model, alpha);
+            model->SetAlpha(alpha);
         }
     }
     PreloadResource(0xBFF);

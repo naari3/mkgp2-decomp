@@ -638,8 +638,8 @@ void clGetCoinLine::Draw() {
         SpriteHandle_DrawSingleLayer(1);
         if (model != 0) {
             clCSModel_SetScreenPos(model, x - 285.0f, 23.0f + y);
-            clCSModel_SetPos(model, 0.0f, 0.0f, (-2.0f));
-            clCSModel_SetRotation(model, 0.0f, 0.017453292f * rot, 0.0f);
+            model->SetPos(0.0f, 0.0f, (-2.0f));
+            model->SetRotation(0.0f, 0.017453292f * rot, 0.0f);
             clCSModel_SetScale(model, 0.015f, 0.015f, 0.015f);
             model->Draw();
         }
@@ -795,10 +795,10 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     if (perfectCoins > 0) {
         hasPerfect = 1;
     }
-    clCSModel_SetRotation(model, 0.017453292f * kOrigin[0], 0.017453292f * kOrigin[1], 0.017453292f * kOrigin[2]);
+    model->SetRotation(0.017453292f * kOrigin[0], 0.017453292f * kOrigin[1], 0.017453292f * kOrigin[2]);
     clCSModel_SetScale(model, 0.005f, 0.005f, 0.005f);
-    clCSModel_SetAlpha(model, 1.0f);
-    clCSModel_SetScreenScale(model, 0.0f, 1.0f);
+    model->SetAlpha(1.0f);
+    model->SetScreenScale(0.0f, 1.0f);
     FadeObj *fill = new FilterNode;
     fill->tracks[0].Set(1.0f, 0.0f, 0.033333335f);
     nodes.push_back(fill);
@@ -1063,7 +1063,7 @@ void ItemWnd::ShowItem() {
     }
     }
     if (kart != 0) {
-        clCSModel_SetAlpha(kart, f);
+        kart->SetAlpha(f);
         PreviewModel_Queue(kart, 5);
     }
 }
@@ -1516,9 +1516,9 @@ void clCSSceneCoinMilage::Draw() {
     }
     if (state == 1) {
         for (int i = 0; i < numCoins; i++) {
-            clCSModel_SetPos(model, 0.0f, 0.0f, coins[i].z);
+            model->SetPos(0.0f, 0.0f, coins[i].z);
             clCSModel_SetScreenPos(model, coins[i].x, coins[i].y);
-            clCSModel_SetRotation(model, 0.0f, 0.017453292f * coins[i].rot, 0.0f);
+            model->SetRotation(0.0f, 0.017453292f * coins[i].rot, 0.0f);
             model->Draw();
         }
     }
@@ -1571,8 +1571,8 @@ void clCSSceneCoinMilage::StateCoins() {
         sub = 0;
         wait = 0;
         state = 2;
-        clCSModel_SetPos(model, 0.0f, 0.0f, 0.0f);
-        clCSModel_SetRotation(model, 0.0f, 0.0f, 0.0f);
+        model->SetPos(0.0f, 0.0f, 0.0f);
+        model->SetRotation(0.0f, 0.0f, 0.0f);
     }
 }
 void clGetCoinLine::Layout(float y) {
@@ -1896,10 +1896,10 @@ void ItemWnd::Setup(int n, MilageItem *e) {
                 kart = 0;
             }
             kart = new clCSModel((void *)ItemRes_LookupByKey_Thunk(itemId), 1);
-            clCSModel_SetScreenScale(kart, 0.0f, 1.0f);
+            kart->SetScreenScale(0.0f, 1.0f);
             clCSModel_SetScreenPos(kart, 200.0f, 262.0f);
-            clCSModel_SetPos(kart, 0.02f * pose->pos[0], 0.02f * pose->pos[1], 0.02f * pose->pos[2]);
-            clCSModel_SetRotation(kart, 0.017453292f * pose->rot[0], 0.017453292f * pose->rot[1], 0.017453292f * pose->rot[2]);
+            kart->SetPos(0.02f * pose->pos[0], 0.02f * pose->pos[1], 0.02f * pose->pos[2]);
+            kart->SetRotation(0.017453292f * pose->rot[0], 0.017453292f * pose->rot[1], 0.017453292f * pose->rot[2]);
             float s = 0.02f * pose->scale;
             clCSModel_SetScale(kart, s, s, s);
             TextSprite tmp;

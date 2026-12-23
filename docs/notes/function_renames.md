@@ -292,6 +292,11 @@ RoundResult_UpdateShowResult	UpdateShowResult__11RoundResultFv
 ItemObject_CheckKartCollision	CheckKartCollision__10ItemObjectFP10ItemObject
 ItemObject_CheckPairCollision	CheckPairCollision__10ItemObjectFP10ItemObject
 SuikaBallObj_Render	Render__12SuikaBallObjFv
+clCSModel_SetScreenScale	SetScreenScale__9clCSModelFff
+clCSModel_Exec	Exec__9clCSModelFv
+clCSModel_SetPos	SetPos__9clCSModelFfff
+clCSModel_SetRotation	SetRotation__9clCSModelFfff
+clCSModel_SetAlpha	SetAlpha__9clCSModelFf
 ```
 
 ## Symbols of member functions that had free-function names (12-23)

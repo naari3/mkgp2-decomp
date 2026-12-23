@@ -7,6 +7,7 @@
 #include "game/types/size_t.h"
 #include "game/ItemModelTables.h"
 #include "game/types/clNormal3D.h"
+#include "game/types/clCSModel.h"
 #include "game/types/clInputInterface.h"
 typedef clInputInterface InputPlayer;
 
@@ -138,7 +139,6 @@ extern void *AllocArray(unsigned long size);
 extern void ResCtrl_Clear(ResCtrl *r);
 extern int SpriteHandle_CreateDefault(ResCtrl *r, int type);
 extern void SpriteHandle_DrawOnce(ResCtrl *r, int type);
-extern void __ct__10clNormal3DFPCcUc(void *p, char *name, int a);
 extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void SetTimerModeEnabled(int on);
 extern void SetReverseRoundFlag(int on);
@@ -148,14 +148,9 @@ extern void PreviewModel_InitLists(void);
 extern void PreviewModel_FreeLists(void);
 extern ScaleVec *Item_GetDisplayXform(int item);
 extern void *ItemRes_LookupByKey_Thunk(int item);
-extern void __ct__9clCSModelFPvUc(void *p, void *res, int a);
-extern void clCSModel_SetScreenScale(DbgModel *p, float a, float b);
-extern void clCSModel_SetScreenPos(DbgModel *p, float a, float b);
-extern void clCSModel_SetPos(DbgModel *p, float x, float y, float z);
-extern void clCSModel_SetRotation(DbgModel *p, float x, float y, float z);
-extern void clCSModel_SetScale(DbgModel *p, float x, float y, float z);
-extern void clCSModel_SetAlpha(DbgModel *p, float t);
-extern void PreviewModel_Queue(DbgModel *p, int a);
+extern void clCSModel_SetScreenPos(clCSModel *p, float a, float b);
+extern void clCSModel_SetScale(clCSModel *p, float x, float y, float z);
+extern void PreviewModel_Queue(clCSModel *p, int a);
 extern void PreviewModel_RenderLayer(int a);
 extern int Item_GetIconSprite(int item, int a);
 extern void ItemShowcase_dtor(void *p, int flag);
@@ -375,11 +370,6 @@ class MenuInputManager {
     char opaque[0x37C];
 public:
     MenuInputManager();
-};
-class MenuItemModel {
-    char opaque[0x20];
-public:
-    MenuItemModel(void *, int);
 };
 
 class clHidaka_test00 : public clHidaka_base {
@@ -625,7 +615,7 @@ public:
     virtual void Draw();
     virtual ~clHidaka_test12();
     int item;
-    DbgModel *model;
+    clCSModel *model;
     int flags;
 public:
     clHidaka_test12() {
@@ -635,15 +625,13 @@ public:
         p->item = CardReward_GetItem();
         if (p->flags & 1) {
             ScaleVec *v;
-            void *m;
             PreviewModel_InitLists();
             v = Item_GetDisplayXform(p->item);
-            m = new MenuItemModel(ItemRes_LookupByKey_Thunk(p->item), 1);
-            p->model = (DbgModel *)m;
-            clCSModel_SetScreenScale(p->model, 0.0f, 1.0f);
+            p->model = new clCSModel(ItemRes_LookupByKey_Thunk(p->item), 1);
+            p->model->SetScreenScale(0.0f, 1.0f);
             clCSModel_SetScreenPos(p->model, 114.0f, 358.0f);
-            clCSModel_SetPos(p->model, 0.02f * v->a[0], 0.02f * v->a[1], 0.02f * v->a[2]);
-            clCSModel_SetRotation(p->model, 0.017453292f * v->b[0], 0.017453292f * v->b[1], 0.017453292f * v->b[2]);
+            p->model->SetPos(0.02f * v->a[0], 0.02f * v->a[1], 0.02f * v->a[2]);
+            p->model->SetRotation(0.017453292f * v->b[0], 0.017453292f * v->b[1], 0.017453292f * v->b[2]);
             {
                 float s = 0.02f * v->c;
                 clCSModel_SetScale(p->model, s, s, s);
@@ -1837,7 +1825,7 @@ unsigned char clHidaka_test12::Update()
     }
     if (self->flags & 1) {
         Draw2D_SpriteAlpha(0, 113.0f, 374.0f, 1.0f, 0x14E2, 0);
-        clCSModel_SetAlpha(self->model, 1.0f);
+        self->model->SetAlpha(1.0f);
         PreviewModel_Queue(self->model, 7);
     }
     if (self->flags & 2) {
