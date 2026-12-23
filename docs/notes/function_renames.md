@@ -748,3 +748,10 @@ Offset- or number-style names left alone, and why:
   curItemId, activeId, activeFlag). Symbol __dt__20AIOwn<11CarSubOwned>Fv ->
   __dt__23AIOwn<14ItemStateBlock>Fv. AIOwn (include/game/AIOwn.h) has
   operator-> and operator* now.
+- car.cpp (12-23, lane 1): CarState50 -> ItemSecondaryLane and CarBlend4c ->
+  ItemEffectTable (one type each, owner clCarObject*; ItemEffectTable's
+  +0x4/+0x8 are `steering` (EffectSteering) and `speed` (SpeedInitOwner),
+  formerly effectState/mediaReq). Symbols __dt__19AIOwn<10CarState50>Fv ->
+  __dt__26AIOwn<17ItemSecondaryLane>Fv, __dt__19AIOwn<10CarBlend4c>Fv ->
+  __dt__24AIOwn<15ItemEffectTable>Fv. Twelve calls still cast the owner to
+  the C view CarObject (free functions that take CarObject*).

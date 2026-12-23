@@ -25,8 +25,8 @@ struct KartEffectFadeTransit;
 struct ItemStateBlock;
 struct EffectSteering;
 struct SpeedInitOwner;
-struct CarBlend4c;
-struct CarState50;
+struct ItemEffectTable;
+struct ItemSecondaryLane;
 struct WarpAutoRun;
 struct CollisionObject;
 struct ItemObject;
@@ -50,8 +50,8 @@ public:
     AIOwn<ItemStateBlock> stateBlock;             /* 0x40 */
     AIOwn<EffectSteering> steering;            /* 0x44 */
     AIOwn<SpeedInitOwner> speed;            /* 0x48: ef_speed.cpp */
-    AIOwn<CarBlend4c> effectTable;            /* 0x4c */
-    AIOwn<CarState50> secondary;            /* 0x50 */
+    AIOwn<ItemEffectTable> effectTable;            /* 0x4c */
+    AIOwn<ItemSecondaryLane> secondary;            /* 0x50 */
     AIOwn<WarpAutoRun> autoRun;             /* 0x54 */
     CollisionObject *probe58;                  /* 0x58 */
     CollisionObject *probe5c;                  /* 0x5c */
