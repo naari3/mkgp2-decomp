@@ -25,7 +25,7 @@ void card_backup(void);
 void *Sci2Card_Singleton_Get(void);
 unsigned char Sci2Card_SendCmdCleaning(void *card);
 int rand(void);
-void PlayerData_GrantSpecialItems(PlayerData *pd, unsigned char a, unsigned char b, unsigned char c, int d);
+
 
 static inline void CaptureSnapshot(void)
 {
@@ -84,7 +84,7 @@ unsigned char card_save_trigger(unsigned char mode)
         if (a == 1 || b == 1 || c == 1) {
             SoundMgr_PlaySE(0xab);
         }
-        PlayerData_GrantSpecialItems(&g_playerData, a, b, c, 0);
+        g_playerData.GrantSpecialItems(a, b, c, 0);
         CaptureSnapshot();
     }
     g_receiptErrorSource = 3;

@@ -51,6 +51,9 @@ struct Menu {
     }
     ~Menu();
     void Clear();
+    unsigned int ReadInput();
+    void Draw(int x, int y, unsigned char dim);
+    void DeleteChildren();
 };
 
 /* The member functions below are ordinary (non-inline) definitions in

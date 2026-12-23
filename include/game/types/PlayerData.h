@@ -52,6 +52,19 @@ struct PlayerData {
 #ifdef __cplusplus
     void MarkCourseCompleted();
     void MarkCourseVisited();
+    void Construct(int character, int count, int b, int c,
+                   unsigned char freePlay, unsigned char allRare, unsigned char special,
+                   int value, int coins, unsigned char allItems);
+    void RefreshAllCupsComplete();
+    void RecordRoundClear(int cup, int round, unsigned char update);
+    void SetMissGp();
+    void GrantSpecialItems(unsigned char a, unsigned char b, unsigned char c, int d);
+    void IncPlayCount();
+    void SetVariant(int v);
+    void IncStreak();
+    int GetCupRank(int cc, int cup);
+    unsigned char IsCupCleared150(int cup, int flag);
+    unsigned char FromLegacyCard(struct LegacyCardData *card);
 #endif
 };
 

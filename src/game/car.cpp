@@ -12,6 +12,7 @@ C_REGION_BEGIN
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/CarObject.h"
+#include "game/types/WarpAutoRun.h"
 #include "game/types/TornadoEffect.h"
 #include "game/types/clCarObject.h"
 #ifdef __MWERKS__
@@ -106,7 +107,6 @@ struct ItemStateBlock {
 };
 
 extern void *g_rankLog;
-extern unsigned char WarpAutoRun_HasZone(void *);
 extern unsigned char ItemStateGuard_IsActive(void *);
 extern unsigned char KartMovement_CanReceiveItem(void *, int);
 struct ItemSecondaryLane;
@@ -140,7 +140,7 @@ int clCarObject::UseItem(int item, float distance) { /* ItemUse_Gateway */
     unsigned char close;
     void *log;
 
-    if (WarpAutoRun_HasZone(this->autoRun.get()) == 1) {
+    if (this->autoRun.get()->HasZone() == 1) {
         return 0;
     }
     if (has_flag(this->driver->itemBus, 0x40000000) == 1) {
@@ -211,7 +211,6 @@ extern float *CObj_GetViewMatrix_Cached(void *scene);
 extern void Camera_RotateByYaw(void *cam, float yaw);
 extern void CoinSystem_RemoveCoins(void *, int);
 extern float CollisionTest_CalcPenetration(void *checker, void *a, void *b);
-extern int DashZone_ProcessAutoRun(void *ctx, float x, float y, float z, float yaw);
 #include "game/Debug.h"
 extern void EffectSpeed_ApplySpeedScale(void *req, float a, float b);
 extern float EffectSpeed_TickAndGet(void *obj);
@@ -228,7 +227,6 @@ extern void EffectSteering_InitForVibrate_Sub(void *, float, float);
 extern void EffectSteering_InitForViscosity(void *, float, float, float, float, float, float);
 extern void EffectSteering_InitForViscosity_Uniform(void *, float, float, float);
 extern void EffectSteering_SetInputViscosityTarget(void *steer, float v);
-extern unsigned char WarpAutoRun_HasZone(void *ctx);
 extern void *GetCourseScene3D(void);
 extern void *GetInputManager(void);
 extern void GetKartParamBlock();
@@ -352,11 +350,8 @@ extern void TornadoEffect_Tick(void *obj, int score);
 extern void TornadoEffect_TriggerShadowArea(void *obj);
 extern void TornadoEffect_StartWarpTransit(void *);
 extern void TornadoEffect_TriggerWheelScaleAnim(void *fx, float scale);
-extern int WarpAutoRun_GetParam(void *ctx, float *vx, float *vy, float *vz, float *yaw);
-extern void WarpAutoRun_OnEnter(void *ctx, float x, float y, float z, float yaw, float vx, float vy, float vz);
 extern void *WarpDashMgr_GetInstance(unsigned char id);
 extern void WarpZone_CalcExitPosition(void *mgr, int zone, float *ox, float *oy, float *oz, float *yaw, float x, float y, float z);
-extern unsigned char WarpZone_CheckEntry(void *ctx, float x, float y, float z);
 extern int WarpZone_FindContaining(void *mgr, float x, float y, float z);
 extern void __unexpected();
 extern void __dt__15CollisionObjectFv(void *, int);
@@ -557,7 +552,7 @@ short CarObject_HandleItemEffect_data_803F75D0[14] = {
  * [ 90] 0x80052684 size:0xA8    global StlList_InsertBefore
  * [ 91] 0x8005272C size:0x18    global StlList_InitEmpty
  * [ 92] 0x80052744 size:0x48    global __dt__27teSingleton<12clCollPlayer>Fv (weak teSingleton<clCollPlayer>::~teSingleton)
- * [ 93] 0x8005278C size:0x7C    global __dt__20AIOwn<11WarpAutoRun>Fv
+ * [ 93] 0x8005278C size:0x7C    global __dt__22AIOwn<13clWarpAutoRun>Fv
  * [ 94] 0x80052808 size:0x54    global __dt__26AIOwn<17ItemSecondaryLane>Fv
  * [ 95] 0x8005285C size:0x54    global __dt__24AIOwn<15ItemEffectTable>Fv
  * [ 96] 0x800528B0 size:0x7C    global __dt__23AIOwn<14SpeedInitOwner>Fv
@@ -1275,7 +1270,6 @@ C_REGION_END
 class clCarObject;
 class clHitReaction;
 #include "game/types/Vec3c.h"
-#include "game/types/WarpAutoRun.h"
 /* ef_speed.cpp (game/types/nsEffectSpeed.h, which this unit cannot include:
  * its inline operator new would replace the tagged allocator calls). */
 struct SpeedInitOwner {
@@ -1375,7 +1369,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     unsigned char b;
 
     blocked = 0;
-    if (WarpAutoRun_HasZone(this->autoRun.p) == 1) {
+    if (this->autoRun.p->HasZone() == 1) {
         blocked = 1;
     } else if (ItemStateGuard_IsActive(this->stateBlock.p->guard.p) == 1) {
         blocked = 1;
@@ -1552,7 +1546,7 @@ int clCarObject::HandleObstacleHit(ObstacleHitEvent *evt) { /* 0x8004AE28 size:0
     ObstacleHitEvent copy;
     int id;
 
-    if (WarpAutoRun_HasZone(this->autoRun.p) == 1) {
+    if (this->autoRun.p->HasZone() == 1) {
         return 0;
     }
     if (ItemStateGuard_IsActive(this->stateBlock.p->guard.p) == 1) {
@@ -2558,8 +2552,8 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C  CarObject_ProcessWar
     int zone;
     int dash;
 
-    if (WarpZone_CheckEntry(this->autoRun.get(), mv->orientation[3][0], mv->orientation[3][1], mv->orientation[3][2]) == 1) {
-        WarpAutoRun_OnEnter(this->autoRun.get(), mv->orientation[3][0], mv->orientation[3][1], mv->orientation[3][2],
+    if (this->autoRun.get()->CheckEntry(mv->orientation[3][0], mv->orientation[3][1], mv->orientation[3][2]) == 1) {
+        this->autoRun.get()->OnEnter(mv->orientation[3][0], mv->orientation[3][1], mv->orientation[3][2],
                             this->movement->yaw, this->movement->velocity.x, this->movement->velocity.y,
                             this->movement->velocity.z);
         if (this->isPlayer == 1) {
@@ -2575,7 +2569,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C  CarObject_ProcessWar
     } else {
         this->inWarpZone = 0;
     }
-    dash = DashZone_ProcessAutoRun(this->autoRun.get(), mv->orientation[3][0], mv->orientation[3][1], mv->orientation[3][2],
+    dash = this->autoRun.get()->ProcessAutoRun(mv->orientation[3][0], mv->orientation[3][1], mv->orientation[3][2],
                                    this->movement->yaw);
     if (dash == 1) {
         float vx, vy, vz, yaw;
@@ -2589,7 +2583,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C  CarObject_ProcessWar
         m->movementOffset.x = 0.0f;
         m->movementOffset.y = 0.0f;
         m->movementOffset.z = 0.0f;
-        WarpAutoRun_GetParam(this->autoRun.get(), &vx, &vy, &vz, &yaw);
+        this->autoRun.get()->getParam(&vx, &vy, &vz, &yaw);
         Vec3c vel(vx, vy, vz);
         CarObject_SetWarpVelocity(this->movement.get(), vel);
         this->movement->yaw = yaw;
@@ -3033,7 +3027,7 @@ void clCarObject::ApplyInput(float in1, float in2, float in3, unsigned char acti
  * by the compiler after the body; `delete` of the CollisionObject probes calls
  * their destructor directly, since MWCC destructors test `this` themselves.
  * The owned classes' deleting destructors are renamed in
- * tools/extab_user_renames.json (__dt__11WarpAutoRunFv, ...). */
+ * tools/extab_user_renames.json (__dt__13clWarpAutoRunFv, ...). */
 #define gCarList (*(clCollPlayer **)&g_carObjectList)
 clCarObject::~clCarObject()
 {
@@ -3088,7 +3082,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
       speed(new ((const char *)lbl_806D27DC, 0x189) SpeedInitOwner(this)),
       effectTable(new ((const char *)lbl_806D27DC, 0x18a) ItemEffectTable(this)),
       secondary(new ((const char *)lbl_806D27DC, 0x18c) ItemSecondaryLane(this, isPlayer)),
-      autoRun(new ((const char *)lbl_806D27DC, 0x18b) WarpAutoRun(autoRunMode(pathId))),
+      autoRun(new ((const char *)lbl_806D27DC, 0x18b) clWarpAutoRun(autoRunMode(pathId))),
       probe58(new ((const char *)lbl_806D27DC, 0x18d) CollisionObject(-1, 0)),
       probe5c(new ((const char *)lbl_806D27DC, 0x18e) CollisionObject(-1, 0)),
       steerInput(lbl_806D26EC), accelInput(lbl_806D26EC), brakeInput(lbl_806D26EC), raceStarted(0), progressSnap(lbl_806D26EC),

@@ -286,7 +286,7 @@ int bitpack_get_used_bits(void *);
 u8 card_unpack(PlayerData *, void *, u8);
 void CardData_InitDefaults(LegacyCardData *, int);
 u8 card_unpack_legacy_dispatch(LegacyCardData *, const void *, u8);
-u8 PlayerData_FromLegacyCard(PlayerData *, LegacyCardData *);
+
 void MemoryManager_TimedFree(void *);
 void SetCardVolumeFlagByte(u8);
 extern u8 g_cardFieldLayout[];
@@ -318,7 +318,7 @@ extern "C" u8 PlayerData_LoadFromCard(PlayerData *self, const void *raw, u8 publ
             CardData_InitDefaults(&legacy, 1);
             result = card_unpack_legacy_dispatch(&legacy, raw, 0);
             if (result == 0) DebugPrintf(messages + 0x19E0);
-            if (result == 1) result = PlayerData_FromLegacyCard(self, &legacy);
+            if (result == 1) result = self->FromLegacyCard(&legacy);
             if (result == 0) DebugPrintf(messages + 0x19FC);
             DebugPrintf(messages + 0x1A14);
         } else { DebugPrintf(messages + 0x1A20); return 0; }
@@ -512,15 +512,15 @@ int PlayerData_GetStreak(PlayerData *p) {
 }
 #pragma pop
 
-void PlayerData_IncStreak(PlayerData *p) {
-    if (++p->streak > 31) {
-        p->streak = 31;
+void PlayerData::IncStreak() {
+    if (++this->streak > 31) {
+        this->streak = 31;
     }
 }
 
 
 
-int PlayerData_GetCupRank(PlayerData *p, int cc, int cup) {
+int PlayerData::GetCupRank(int cc, int cup) {
     if (cc < 0 || cc > 2) {
         return 0;
     }
@@ -532,11 +532,11 @@ int PlayerData_GetCupRank(PlayerData *p, int cc, int cup) {
     } else {
         cup -= 1;
     }
-    return p->cupRank[cc][cup];
+    return this->cupRank[cc][cup];
 }
 
 
-int PlayerData_IsCupCleared150(PlayerData *p, int cup, int flag) {
+unsigned char PlayerData::IsCupCleared150(int cup, int flag) {
     int round = 7;
     int need;
     if (flag == 0) {
@@ -554,7 +554,7 @@ int PlayerData_IsCupCleared150(PlayerData *p, int cup, int flag) {
     if (round >= 4) {
         need++;
     }
-    if (p->cupRank[2][cup] >= need) {
+    if (this->cupRank[2][cup] >= need) {
         return 1;
     }
     return 0;

@@ -360,11 +360,25 @@ clFlowTitle_PollEntry	PollEntry__11clFlowTitleFv
 AI_SystemDtor	__dt__8AISystemFv
 PlayerProgress_MarkCourseCompleted	MarkCourseCompleted__10PlayerDataFv
 PlayerProgress_MarkCourseVisited	MarkCourseVisited__10PlayerDataFv
+PlayerData_Construct	Construct__10PlayerDataFiiiiUcUcUciiUc
+PlayerData_GrantSpecialItems	GrantSpecialItems__10PlayerDataFUcUcUci
+PlayerData_IncPlayCount	IncPlayCount__10PlayerDataFv
+PlayerData_RecordRoundClear	RecordRoundClear__10PlayerDataFiiUc
+PlayerData_RefreshAllCupsComplete	RefreshAllCupsComplete__10PlayerDataFv
+PlayerData_SetMissGp	SetMissGp__10PlayerDataFv
+PlayerData_SetVariant	SetVariant__10PlayerDataFi
+PlayerData_GetCupRank	GetCupRank__10PlayerDataFii
+PlayerData_IncStreak	IncStreak__10PlayerDataFv
+PlayerData_IsCupCleared150	IsCupCleared150__10PlayerDataFii
+PlayerData_FromLegacyCard	FromLegacyCard__10PlayerDataFP14LegacyCardData
 RainScreen_Draw	Draw__10RainScreenFv
 RainScreen_Update	Update__10RainScreenFP13CameraFrustumPA4_f
 clModelMgr_Draw	Draw__10clModelMgrFv
 clModelMgr_Update	Update__10clModelMgrFv
 clModelMgr_Delete	__dt__10clModelMgrFv
+DbgMenu_ReadInput	ReadInput__4MenuFv
+DbgMenu_Draw	Draw__4MenuFiiUc
+DbgMenu_DeleteChildren	DeleteChildren__4MenuFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -386,6 +400,9 @@ AI_Collide	Collide__12clEnemyThinkFP10KartDriver
 DemoRace_Init	__ct__8DemoRaceFPvi
 DemoRace_Destroy	__dt__8DemoRaceFv
 clFlowCourse_Update	Update__12clFlowCourseFv
+ConfettiField_Draw	Draw__13ConfettiFieldFv
+ConfettiField_Update	Update__13ConfettiFieldFv
+ConfettiField_dtor	__dt__13ConfettiFieldFv
 AI_ApplyIncomingItem	ApplyIncomingItem__12clEnemyThinkFP10ItemObjecti
 AI_KartInit	__ct__12clEnemyThinkFiiii
 clFlowItemSelect_CommitSlotAnim	CommitSlotAnim__14clFlowRouletteFii
@@ -978,3 +995,21 @@ Offset- or number-style names left alone, and why:
   CarObject_GetRenderObj as returning `struct KartDriver *` (was void *).
   BiribiriLand.cpp, ReverseChallenge.cpp and ef_speed.cpp include car.h
   instead of their own copies.
+- 12-23, lane 1: SteerMgr (clEnemyHitPosture.cpp) has its class in
+  include/game/types/SteerMgr.h (with Mtx44f) and its SteerMgr_* functions
+  are members: SteerMgr_Update -> Update__8SteerMgrFv, and likewise
+  GetRotMatrix, GetTransMatrix, GetState, IsBlocking (CFv), IsDone (CFv),
+  GetScale, GetPush, ForcePosture (Fi), ApplyItemHit (FiPc), SetHold (Fi),
+  ClearItem. The AISteering stand-in in EnemyKartParts.h is gone
+  (clEnemyThink.cpp and ThinkBoxCreate.cpp hold an AIOwn<SteerMgr>;
+  `__dt__19AIOwn<10AISteering>Fv` is `__dt__16AIOwn<8SteerMgr>Fv`). The
+  postures' IsBlocking/IsDone return unsigned char.
+- 12-23, lane 1: WarpAutoRun is clWarpAutoRun (the unit's message "error
+  clWarpAutoRun::getParam"), in include/game/types/WarpAutoRun.h. Members:
+  WarpAutoRun_GetParam -> getParam__13clWarpAutoRunFPfPfPfPf,
+  WarpAutoRun_OnEnter -> OnEnter__13clWarpAutoRunFfffffff,
+  WarpAutoRun_HasZone -> HasZone__13clWarpAutoRunFv (returns unsigned char),
+  DashZone_ProcessAutoRun -> ProcessAutoRun__13clWarpAutoRunFffff,
+  WarpZone_CheckEntry -> CheckEntry__13clWarpAutoRunFfff; ctor/dtor
+  __ct__13clWarpAutoRunFb / __dt__13clWarpAutoRunFv, and
+  __dt__22AIOwn<13clWarpAutoRun>Fv in car.cpp.

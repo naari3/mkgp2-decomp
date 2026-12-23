@@ -690,7 +690,7 @@ int clGameTimeAttack::Update()
                         PlayStats_IncTaBestRecord();
                     }
                 }
-            } else if (tafu::g_ccClass == 1 && rank < 3) PlayerData_IncStreak(&tafu::g_playerData);
+            } else if (tafu::g_ccClass == 1 && rank < 3) (&tafu::g_playerData)->IncStreak();
             void *stats = TitleStats();
             if (stats) {
                 RankLog_SetRaceResult(stats, tafu::GetDisplayBufferIndex(), tafu::g_finalRacePosition, (int)tafu::g_raceTimeRemaining);

@@ -5,7 +5,6 @@
  * countdowns and their text holders).
  */
 
-#include "game/ConfettiField.h"
 #include "game/GameIds.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/VObj.h"
@@ -326,7 +325,7 @@ clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int md, int 
 }
 
 clCSResultChallenge::~clCSResultChallenge() {
-    ConfettiField_dtor(confetti, 1);
+    delete confetti;
     counter->Finish();
     CardName_ReleaseTexture();
     ReleaseResource(0x16D8);
@@ -382,7 +381,7 @@ void clCSResultChallenge::Update() {
         }
     }
     if (this->active == 1) {
-        ConfettiField_Update(this->confetti);
+        this->confetti->Update();
     }
     this->t += 1.0f;
 }
@@ -399,7 +398,7 @@ void clCSResultChallenge::Draw() {
         this->counter->Draw();
     }
     if (IsCardValid() == 1 && this->active == 1) {
-        ConfettiField_Draw(this->confetti);
+        this->confetti->Draw();
     }
     HudResSet_Draw(this->step.p);
     clCSModel_SetScreenPos((this->coinModel.p), this->cx, this->cy);

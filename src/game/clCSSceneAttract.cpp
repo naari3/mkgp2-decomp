@@ -22,7 +22,6 @@
  * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
  */
 #include "game/clstream/ClStream.h"
-#include "game/ConfettiField.h"
 #include "game/misc3d/Backup_Region.h"
 #include "game/HomingMarker.h"
 #include "game/clFlow.h"
@@ -2113,7 +2112,7 @@ inline void clCSPartsSales::Draw() {
         this->cam->Render();
     }
     if (this->confettiOn) {
-        ConfettiField_Draw(this->confetti);
+        this->confetti->Draw();
     }
     SpriteHandle_DrawSingleLayer(0);
     this->list->FlushAll();
@@ -2308,7 +2307,7 @@ inline void clCSPartsSales::Update() {
         this->confettiOn = 0;
     }
     if (this->confettiOn) {
-        ConfettiField_Update(this->confetti);
+        this->confetti->Update();
     }
     if (this->t >= 1710.0f) {
         if (this->pair == 0) {
@@ -2447,7 +2446,7 @@ inline clCSPartsSales::~clCSPartsSales() {
         delete this->flare;
     }
     if (this->confetti != 0) {
-        ConfettiField_dtor(this->confetti, 1);
+        delete this->confetti;
     }
     if (this->pair != 0) {
         delete this->pair;

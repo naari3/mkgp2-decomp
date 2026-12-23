@@ -4,8 +4,7 @@
 /*
  * The confetti that falls over the attract demo, the accolade screen, the
  * challenge result and the ending: 72 spinning quads, game/ConfettiField.cpp.
- * 0x24 bytes. The scenes `new` one and drive it through the C names of its
- * methods (ConfettiField_Update, ConfettiField_Draw, ConfettiField_dtor).
+ * 0x24 bytes. The scenes `new` one and call its Update and Draw.
  *
  * game/ConfettiField.cpp defines CONFETTIFIELD_RAND (and declares the two
  * random tables) for the inline table readers.

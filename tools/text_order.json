@@ -202,7 +202,7 @@
     "StlList_InsertBefore",
     "StlList_InitEmpty",
     "__dt__27teSingleton<12clCollPlayer>Fv",
-    "__dt__20AIOwn<11WarpAutoRun>Fv",
+    "__dt__22AIOwn<13clWarpAutoRun>Fv",
     "__dt__26AIOwn<17ItemSecondaryLane>Fv",
     "__dt__24AIOwn<15ItemEffectTable>Fv",
     "__dt__23AIOwn<14SpeedInitOwner>Fv",

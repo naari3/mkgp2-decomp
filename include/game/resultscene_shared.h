@@ -1,7 +1,7 @@
 #ifndef GAME_RESULTSCENE_SHARED_H
 #define GAME_RESULTSCENE_SHARED_H
 
-#include "game/ConfettiField.h"
+#include "game/types/ConfettiField.h"
 #include "game/misc3d/Backup_Region.h"
 
 #include "game/sprite/Sprite.h"

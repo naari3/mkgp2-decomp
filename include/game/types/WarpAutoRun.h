@@ -4,11 +4,17 @@
 #include "game/types/Vec3f.h"
 
 /* The drive after a warp (WarpDashMgr.cpp); one per kart, owned by
- * clCarObject (car.cpp). */
-typedef struct WarpAutoRun {
+ * clCarObject (car.cpp). The name is from the unit's own error message,
+ * "error clWarpAutoRun::getParam". */
+typedef struct clWarpAutoRun {
 #ifdef __cplusplus
-    WarpAutoRun(bool);
-    ~WarpAutoRun();
+    clWarpAutoRun(bool);
+    ~clWarpAutoRun();
+    int ProcessAutoRun(float x, float y, float z, float yaw);
+    int getParam(float *vx, float *vy, float *vz, float *yaw);
+    void OnEnter(float x, float y, float z, float yaw, float vx, float vy, float vz);
+    unsigned char CheckEntry(float x, float y, float z);
+    unsigned char HasZone();
 #endif
     int state;           /* 0x00 */
     int zone;            /* 0x04 */
@@ -17,6 +23,6 @@ typedef struct WarpAutoRun {
     float yawTarget;     /* 0x10 */
     Vec3f vel;           /* 0x14 */
     unsigned char mgrId; /* 0x20 */
-} WarpAutoRun;
+} clWarpAutoRun;
 
 #endif

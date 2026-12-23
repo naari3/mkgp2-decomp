@@ -18,7 +18,7 @@ clSceneInterface *clCSSceneChangeSingle_Create();
 clSceneInterface *clRsCard_Create();
 clSceneInterface *clCSSceneNextRaceGP_Create();
 #include "game/clGame.h"
-void PlayerData_RefreshAllCupsComplete(void *);
+
 void HSD_StateInvalidate(unsigned int);
 #include "game/clMnPopup.h"
 }
@@ -41,7 +41,7 @@ inline clRsContinueBT::clRsContinueBT() {
 }
 inline clRsContinueTA::clRsContinueTA() { fader.p->Set(255, 0, 15); route = ROUTE_CONTINUE; Start(route); }
 inline clRsContinueGP::clRsContinueGP() {
-    PlayerData_RefreshAllCupsComplete(&g_playerData);
+    g_playerData.RefreshAllCupsComplete();
     if (g_continueAfterGpClear && g_continueChosen)
         route = ROUTE_NEXT_RACE;
     else
