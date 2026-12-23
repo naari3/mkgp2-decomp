@@ -1567,16 +1567,9 @@ typedef unsigned char u8;
 typedef int s32;
 #include "game/types/Quat.h"
 #include "game/types/Vec3.h"
-typedef struct HSD_JObj HSD_JObj;
 #include "game/types/HSD_JObj.h"
-struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-typedef KartDriver KartDriver;
-/* The C view of KartDriver (game/types/KartDriver.h). Its clNormal3D, HomingMarker,
- * EffectState, ItemUseStats and KartTireFX pointers are void * here: those are C++
- * types the later C++ part defines, and a tag first declared in C mode cannot
- * be defined there. */
 extern float g_kartAnimFireballHitSpeed;
 extern float g_kartAnimFireballHitBlendIn;
 extern float g_kartAnimFireballHitBlendOut;
