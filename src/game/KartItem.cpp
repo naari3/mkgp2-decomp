@@ -2703,7 +2703,7 @@ static inline clNormal3D *LoadNormal(const char **resource) { return new clNorma
 static inline void BlendRoots(KartDriver *self, HSD_JObj *to) {
     ObjectTree_BlendOrCopy_Timed(self->driver, Archive_GetRootJObj(self->animation), to, 0.0f, 0);
 }
-int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int a8,int mode) {
+int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int a22C,int mode) {
     VoiceSystem_BindKartDriver(slot,id,characterId,this);
     int special=-1;
     if (g_cupId==CUP_RB_CHALLENGE && id==6) { characterId=CHARA_MARIO; special=(g_roundIndex>=4) ? 1 : 0; }
@@ -2722,7 +2722,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     this->animation=new clNormal3D((const char *)character->anim,0);
     this->other=new clNormal3D((const char *)character->other,0);
     this->homingMarker=new HomingMarker(this);
-    this->a22C=a8; this->rank=slot; this->raceSlot=slot; this->lapSegment=0;
+    this->a22C=a22C; this->rank=slot; this->raceSlot=slot; this->lapSegment=0;
     if (!this->model || !this->driver || !this->animation || !this->other) return 0;
     if (mode==2 || mode==3) { this->lodMid=0; this->lodFar=0; }
     else { this->lodMid=new clNormal3D((const char *)model->mid,0); this->lodFar=new clNormal3D((const char *)model->low,0); }
@@ -3030,10 +3030,10 @@ void KartDriver::Init()
 
 /* The two constructors (KartDriver_New_Full, KartDriver_New_Empty). The
  * full one then builds the models and parts in KartDriver::InitFull. */
-KartDriver::KartDriver(int disp, int chara, void *start, int a, int b, int c)
+KartDriver::KartDriver(int disp, int chara, void *start, int slot, int a22C, int mode)
 {
     Init();
-    InitFull(disp, chara, (float (*)[4])start, a, b, c);
+    InitFull(disp, chara, (float (*)[4])start, slot, a22C, mode);
 }
 
 KartDriver::KartDriver()
