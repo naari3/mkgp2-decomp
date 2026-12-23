@@ -21,7 +21,7 @@ extern clTimerDisp *g_flowCardFader;
 void CoinCounter_Update(CoinCounter*);
 void clFlowKart_SetupTextLayout(FlowPanel*,int);
 void UiSE_Decide2(); void clMnSetting_Destroy(); void UiSE_SelectChange(); void UiSE_CountdownTick(int);
-void PlayerData_ResetForFlow(); void PlayerData_Reset(PlayerData *,int);
+void PlayerData_ResetForFlow();
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
 void CreditHud_SetActiveSlot(int); void CoinCounter_Draw(CoinCounter*); void CoinCounter_Show(CoinCounter*); void SpritePairOwner_dtor(SpritePairOwner*,int);
 void MemoryManager_TimedFree(void*);

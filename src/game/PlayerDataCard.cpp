@@ -2,7 +2,7 @@
  * The player card record, 0x801D43C4..0x801D5C88: card_unpack, the card
  * version check and PlayerData_LoadFromCard, card_pack, and the cup rank
  * and streak accessors. They print from one message pool (PlayerData_GrantItem_rodata_8039C718,
- * defined in PlayerData_GrantItem.c), so this file and the PlayerData
+ * defined in PlayerData::GrantItem.c), so this file and the PlayerData
  * units after it are probably one file in the original;
  * PlayerData_AllCupsCleared3rd (GC/1.2.5n) sits between them.
  */
@@ -24,7 +24,6 @@ extern void DebugPrintf(const char *, ...);
 extern void *memset(void *, int, unsigned long);
 extern void bitpack_read_field_by_name(void *, const char *, unsigned int *, int);
 extern int isJapanese(void);
-extern void PlayerData_Reset(void *, u8);
 extern u16 CardChar_ToGlyphCode(u8);
 extern u8 NameCheck_CardName(const u16 *);
 extern void TitleDecode(void *, u8 *, u8 *, u8 *, u16, u8);
@@ -103,7 +102,7 @@ extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
     if (country != isJapanese()) {
         return 0;
     }
-    PlayerData_Reset(self, 0);
+    self->Reset(0);
     memset(self, 0, 12);
     for (int i = 0; i < 5; i++) {
         bitpack_read_field_by_name(pack, lbl_806DA0E0, &ch, i);

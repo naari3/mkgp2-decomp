@@ -18,7 +18,6 @@ extern "C" {
 extern int g_roundIndex;
 extern RewardItemList g_rewardItemLists[2];
 unsigned char PlayerData_HasItem(PlayerData *pd, int item, int mode);
-void PlayerData_Reset(PlayerData *pd, int a);
 unsigned char PlayerData_LoadFromCard(PlayerData *pd, void *src, int a);
 unsigned char IsCardValid(void);
 int Rand15(void);

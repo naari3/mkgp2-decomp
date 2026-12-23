@@ -96,16 +96,16 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub)
         for (i = 0; i < 3; i++) {
             e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
             if (e) {
-                Vec3_Copy(e + 0x8C, &self->position);
+                Vec3_Copy((Vec *)(e + 0x8C), &self->position);
                 r = 0.6f * Rand_RangeFloat(0.7f, 1.3f);
-                GetSpawnPosition(e + 0xA4, 0.0f, 0.0f, r);
-                Vec2_RotateX(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat((-60.0f), 0.0f));
-                Vec2_RotateY(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
+                GetSpawnPosition((Vec *)(e + 0xA4), 0.0f, 0.0f, r);
+                Vec2_RotateX((Vec *)(e + 0xA4), (Vec *)(e + 0xA4), 0.017453289f * Rand_RangeFloat((-60.0f), 0.0f));
+                Vec2_RotateY((Vec *)(e + 0xA4), (Vec *)(e + 0xA4), 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
                 e[0x190] = 1;
                 e[0x191] = 3;
                 *(void **)(e + 0x11C) = sub->target;
                 e[0x192] = 0;
-                GetSpawnPosition(e + 0x120, 0.5f, 1.0f, 1.0f);
+                GetSpawnPosition((Vec *)(e + 0x120), 0.5f, 1.0f, 1.0f);
                 e[0x193] = 1;
             }
             pos = self->position;
@@ -185,7 +185,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
         localPos = self->position;
         Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self),
                                         (float *)&localPos, (float *)&localVel);
-        self->rotation.y = Vec3_ToYaw(&self->velocity.x);
+        self->rotation.y = Vec3_ToYaw(&self->velocity);
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;
         break;
@@ -200,7 +200,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         if ((int)self->hitSource == 1) {
-            GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
+            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 4;
@@ -214,7 +214,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
     if (Item_CheckWallCollision(self, (float *)&wallResult, 0) != 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
-        GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 7;
@@ -259,15 +259,15 @@ static inline void Item_Explode(ItemObject *self)
     for (i = 0; i < 3; i++) {
         e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
         if (e != 0) {
-            Vec3_Copy(e + 0x8C, &self->position);
-            GetSpawnPosition(e + 0xA4, 0.0f, 0.0f,
+            Vec3_Copy((Vec *)(e + 0x8C), &self->position);
+            GetSpawnPosition((Vec *)(e + 0xA4), 0.0f, 0.0f,
                              0.6f * Rand_RangeFloat(0.7f, 1.3f));
-            Vec2_RotateX(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
-            Vec2_RotateY(e + 0xA4, e + 0xA4, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            Vec2_RotateX((Vec *)(e + 0xA4), (Vec *)(e + 0xA4), 0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
+            Vec2_RotateY((Vec *)(e + 0xA4), (Vec *)(e + 0xA4), 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
             e[0x190] = 1;
             e[0x191] = 3;
             e[0x192] = 0;
-            GetSpawnPosition(e + 0x120, 0.5f, 1.0f, 1.0f);
+            GetSpawnPosition((Vec *)(e + 0x120), 0.5f, 1.0f, 1.0f);
             e[0x193] = 1;
         }
     }

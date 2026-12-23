@@ -261,7 +261,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
                     *(int *)(w->fx + 0x10) = 3;
                     break;
                 }
-                GetSpawnPosition(w->fx + 0x30, 1.0f, 1.0f, 1.0f);
+                GetSpawnPosition((Vec *)(w->fx + 0x30), 1.0f, 1.0f, 1.0f);
             }
             SoundMgr_PlaySE_Positional(0xA9, self->position, 0);
             self->subStep++;
@@ -566,7 +566,7 @@ void Item_Tick_FireBall(ItemObject *self)
         DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, mA);
     }
     if (w->fx != 0) {
-        Vec3_Copy(w->fx + 0x8C, &self->position);
+        Vec3_Copy((Vec *)(w->fx + 0x8C), &self->position);
         *(float *)(w->fx + 0xB0) = self->scale;
         *(float *)(w->fx + 0x2C) = self->sprite.alpha;
         w->fx[0x28] = self->sprite.animated;

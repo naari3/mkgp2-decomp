@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern void *g_carObjects[];
+extern class clCarObject *g_carObjects[];
 extern struct ItemSelect *g_itemSelects[];
 extern int g_raceResultCode;
 extern int g_sceneTransitionTimer;

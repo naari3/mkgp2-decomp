@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
@@ -13,29 +14,12 @@
 
 typedef float Mtx44[4][4];
 
-extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern unsigned char *DrawEffect_SpawnDirect(void *fn);
 extern void Effect_SeC2_PositionalUpdate(void);
-extern void Vec3_Copy(void *dst, void *src);
-extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
-extern void Vec3_Lerp(void *dst, Vec *a, Vec *b, float t);
-extern float AngleStepTowards_Shortest(float cur, float target, float step);
-extern float Vec3_HorizontalYawTo(void *from, void *to);
 extern float KartFxParam_GetConst1p5(void *kart);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
-extern float BuildOrientationFromYaw(float yaw);
-extern void Vec2_RotateY(void *dst, void *src, float a);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern void Matrix4_Identity(Mtx44 m);
-extern void Matrix4_PreMultiplyRotX(float a, Mtx44 dst, Mtx44 src);
-extern void Matrix4_PreMultiplyRotY(float a, Mtx44 dst, Mtx44 src);
-extern void Matrix4_PreMultiplyRotZ(float a, Mtx44 dst, Mtx44 src);
-extern void Matrix4_PreMultiplyTranslation(float x, float y, float z, Mtx44 dst, Mtx44 src);
-extern void Mtx44_Scale_Uniform(float s, Mtx44 dst, Mtx44 src);
-extern void Mtx44_Translate(Mtx44 dst, Mtx44 src, Vec *v);
 extern void Effect_BindRes5Aor5B_AnimSpeed(void *e, Mtx44 m, float speed);
-extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 
 extern CameraView g_drawEffectCamera;
 
@@ -245,8 +229,6 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
 }
 
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outY, int a);
-extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
-extern float BuildOrientationFromYaw(float a);
 
 void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -335,7 +317,6 @@ extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void
 
 extern void Item_RenderHandheldByCharacter(ItemObject *self, Vec *a, Vec *b, int n, float k);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
-extern float Vec3_ToYaw(void *v);
 extern const Vec g_bossGaragaHeldOffset;
 extern const Vec g_bossGaragaHeldRotation;
 

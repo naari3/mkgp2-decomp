@@ -5,7 +5,6 @@
 #include "game/types/Vec3.h"
 #include "game/types/HSD_ClassInfo.h"
 
-struct Vec3;
 struct HSD_DObj;
 struct HSD_AObj;
 struct HSD_RObj;
@@ -75,7 +74,7 @@ struct HSD_JObj {
     /* 0x02C */ Vec3 scale;
     /* 0x038 */ Vec3 translate;
     /* 0x044 */ float mtx[3][4];
-    /* 0x074 */ struct Vec3 *scl;
+    /* 0x074 */ struct Vec *scl;
     /* 0x078 */ void *envelopemtx;
     /* 0x07C */ struct HSD_AObj *aobj;
     /* 0x080 */ struct HSD_RObj *robj;

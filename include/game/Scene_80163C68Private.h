@@ -7,7 +7,7 @@
 #undef DebugDraw_ScreenFill
 
 extern "C" {
-extern void *g_carObjects[4];
+extern class clCarObject *g_carObjects[4];
 extern struct ItemSelect *g_itemSelects[4];
 extern void *g_itemBoxManager;
 extern void *g_screenEffect;
@@ -21,10 +21,9 @@ void LapBannerScene_RenderIfActive(void *);
 void AISystem_RenderAll(void *, int);
 void CollisionMgr_Render(void *);
 void SoundDirection_DebugDraw();
-void *GetKartSlotKartVariant(int);
-void KartItem_TriggerStateAction(void *);
-void KartItem_IsAtStartSlot(void *);
-void KartItem_RenderPipelinedWithEffects(void *, int);
+struct KartDriver *GetKartSlotKartVariant(int);
+void KartItem_TriggerStateAction(struct KartDriver *);
+int KartItem_IsAtStartSlot(struct KartDriver *);
 void CoinRows_DrawTimed();
 void clItemBoxManager_Draw(void *);
 void TransitionEffect_RenderPass(void *, int);

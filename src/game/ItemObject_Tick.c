@@ -1,5 +1,6 @@
 /* ---- ItemObject_Tick.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
@@ -110,8 +111,6 @@ static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *self, Vec 
 extern void *memcpy(void *dst, const void *src, unsigned long n);
 extern void Item_PropagateHitToDriversInRadius(void *item, void *driver);
 extern float KartCharacterParam_GetKinopioBoostBonus(void *driver);
-extern void Matrix4_PreMultiplyRotY(float angle, float dst[4][4], float src[4][4]);
-extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 
 void ItemObject_TickHornBlastShockwave(ItemObject *self)
 {
@@ -256,9 +255,7 @@ extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f)
 extern void SpriteSlot_SetScale(void *slot, float s);
 extern void Item_PropagateHitToAllDrivers(ItemObject *self, void *driver);
 extern void Effect_TwoChild_Res35_36_Init(unsigned char *self);
-extern void Vec3_Lerp(void *, Vec *a, Vec *b, float t);
 static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Lerp(dst, &a, &b, t); }
-extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec *in);
 /* by-value call sites; the parameter is laid out like the argument copy */
 static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3(out, m, &v); }
 extern void SpriteSlot_SetPositionFromVec(void *slot, Vec *pos);
@@ -392,7 +389,6 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
 extern float KartFxParam_GetConst1p5(void *driver);
-extern float Vec3_HorizontalYawTo(Vec *a, Vec *b);
 
 void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
 {
@@ -482,12 +478,8 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
  * the three child bananas, and it retires itself after a full turn. The
  * offset radius and height blend toward kart-scaled targets as it turns. */
 
-extern float Vec3_ToYaw(const Vec *v);
 extern unsigned char * ItemObject_AllocFromPool(void *);
 extern float KartFxParam_GetConst1p5(void *kart);
-extern float Vec3_HorizontalMagnitude(const Vec *v);
-extern void Vec3_ScaleXZ(Vec *out, const Vec *in, float s);
-extern float Mtx44_GetYawOfPosZ_Padded(void *mtx);
 
 void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork *w)
 {
@@ -569,9 +561,6 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
  * that dips lower on the last turn. It spawns an orbit spark at the start,
  * then fades out. */
 
-extern float FAbs_FloatAsDouble(float x);
-extern float Mtx44_GetYawOfPosZ(float m[4][4]);
-extern float AngleStepTowards_Shortest(float current, float target, float step);
 #include "game/DrawEffectHitFx.h"
 
 void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub)
@@ -762,7 +751,6 @@ extern void Effect_SparkSprayCompound_Init(unsigned char *self);
 extern void Effect_BindRes25_Init(unsigned char *self);
 #endif
 extern double sin(double x);
-extern void Mtx44_Inverse_GaussJordan(float dst[4][4], float src[4][4]);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
 extern void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *sub);
@@ -1188,7 +1176,6 @@ extern CameraView g_drawEffectCamera;
 extern void SpriteSlot_SetTranslateDxDy(void *slot, float dx, float dy);
 extern void CoinJumpFx_SpawnSlots(unsigned char *self);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
-extern void Mtx44_Scale_PerAxis(float dst[4][4], float src[4][4], float x, float y, float z);
 extern void JointByName_GetWorldPosition(Vec *out, void *slot, const char *name);
 #ifdef __MWERKS__
 extern void CoinJumpFx_UpdateParticleGrid(unsigned char *e, Vec pos, float scale, float alpha);
@@ -1197,15 +1184,8 @@ extern void CoinJumpFx_UpdateParticleGrid(unsigned char *e, Vec pos, float scale
 static inline void CoinJumpFx_UpdateParticleGrid_ByValue(unsigned char *e, Vec pos, float scale, float alpha) { CoinJumpFx_UpdateParticleGrid(e, &pos, scale, alpha); }
 #define CoinJumpFx_UpdateParticleGrid CoinJumpFx_UpdateParticleGrid_ByValue
 #endif
-extern void Mtx_Copy(void *dst, const void *src);
-#ifdef __MWERKS__
-extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec *);
 static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
 #define Mtx44_Translate Mtx44_Translate_ByValue
-#endif
 
 void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
 {

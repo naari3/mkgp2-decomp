@@ -99,8 +99,8 @@ static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w)
         if (o != 0) {
             o[0x1DC] = w->shellColor;
             *(int *)(o + 0x1E0) = w->shellTimer;
-            Vec3_Copy(o + 0xA0, &self->position);
-            Vec3_Copy(o + 0xB8, &self->velocity);
+            Vec3_Copy((Vec *)(o + 0xA0), &self->position);
+            Vec3_Copy((Vec *)(o + 0xB8), &self->velocity);
             *(void **)(o + 0x180) = w->owner;
             *(void **)(o + 0x184) = w->driver;
         }
@@ -156,7 +156,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
             w->eff = DrawEffect_SpawnDirect(Effect_SmokeCloud_Update);
             if (w->eff != 0) {
-                Vec3_Copy(w->eff + 0x8C, &self->position);
+                Vec3_Copy((Vec *)(w->eff + 0x8C), &self->position);
             }
             self->sprite.animated = 1;
             self->sprite.alpha = 0.0f;
@@ -373,8 +373,8 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
                 if (o != 0) {
                     o[0x1DC] = w->shellColor;
                     *(int *)(o + 0x1E0) = w->shellTimer;
-                    Vec3_Copy(o + 0xA0, &self->position);
-                    Vec3_Copy(o + 0xB8, &self->velocity);
+                    Vec3_Copy((Vec *)(o + 0xA0), &self->position);
+                    Vec3_Copy((Vec *)(o + 0xB8), &self->velocity);
                     *(void **)(o + 0x180) = w->owner;
                     *(void **)(o + 0x184) = w->driver;
                 }

@@ -27,9 +27,7 @@ unsigned char Math_Segment2DIntersect(float, float, float, float, float, float, 
 int KartMovement_CalcFinishPosition(KartDriver *, int);
 void KartMovement_ResetOnGoal(KartDriver *);
 void KartMovement_ResetOnTimeout(KartDriver *);
-void KartItem_OnFallOffOrDeath(void *);
 void CoinJumpFlasher_SetArmed(void *, int);
-void CoinEvent_PlayResultSE(void *, int);
 void KartItem_SetGoalReached(KartDriver *, int);
 int IsTimerModeEnabled(void);
 unsigned char IsRaceStarted(void);

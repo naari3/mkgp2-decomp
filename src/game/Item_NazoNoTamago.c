@@ -292,7 +292,7 @@ static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub)
             e = ItemObject_SpawnWithAlias(0x2B, 0xFF);
             if (e != 0) {
                 *(int *)(e + 0x10) = 1;
-                Vec3_Copy(e + 0xA0, &self->position);
+                Vec3_Copy((Vec *)(e + 0xA0), &self->position);
                 *(void **)(e + 0x180) = sub->owner;
                 *(void **)(e + 0x184) = sub->driver;
                 *(void **)(e + 0x188) = sub->target;
@@ -303,7 +303,7 @@ static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub)
             if (e != 0) {
                 e[0x1DC] = sub->aliased;
                 *(int *)(e + 0x1E0) = sub->aliasKind;
-                Vec3_Copy(e + 0xA0, &self->position);
+                Vec3_Copy((Vec *)(e + 0xA0), &self->position);
                 *(void **)(e + 0x180) = sub->owner;
                 *(void **)(e + 0x184) = sub->driver;
             }

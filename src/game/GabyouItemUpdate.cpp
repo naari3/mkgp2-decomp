@@ -1,4 +1,6 @@
 #include "game/voice/RaceVoice.h"
+#include "game/DbgScene_CopyMatrix3x4Transpose.h"
+#include "game/MathLib.h"
 #include "game/speed_curves.h"
 #include "game/types/ItemObject.h"
 #include "game/types/Vec.h"
@@ -31,9 +33,7 @@ extern void Item_ComputeYawRelativeApproach(Vec *, void *, Vec *, Vec *);
 static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *a0, void *a1, Vec a2, Vec a3) { Item_ComputeYawRelativeApproach(a0, a1, &a2, &a3); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 #endif
-float Vec3_ToYaw(const Vec *);
 void ItemHit_Dispatch(ItemObject *, void *, int, int);
-void Vec3_Add_DestFirst(Vec *, const Vec *, const Vec *);
 int Item_CheckWallCollision(ItemObject *, Vec *, Vec *);
 #ifdef __MWERKS__
 void Item_BounceOffWall(float, float, ItemObject *, Vec, unsigned int, signed char);
@@ -53,7 +53,6 @@ static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec a0, Vec a1, signed 
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
 #endif
 void SoundMgr_PlaySE_Positional(unsigned int, Vec, int);
-void GetSpawnPosition(Vec *, float, float, float);
 #ifdef __MWERKS__
 float Item_ProbeForwardGroundPitch(Vec, float, float, float);
 #else
@@ -70,16 +69,13 @@ extern float Item_ProbeLateralGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec a0, float a1, float a2, float a3) { return Item_ProbeLateralGroundPitch(&a0, a1, a2, a3); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
-float AngleStepTowards_Shortest(float, float, float);
 void ItemObject_DecrementCategoryBudget(void *);
 void SpriteSlot_Container_Free(void *);
 
 }
 /* Observed Gabyou item fields; no unobserved layout is asserted. */
 extern "C" {
-void GetSpawnPosition(Vec *, float, float, float);
 int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
-float BuildOrientationFromYaw(float);
 static inline void Retire(ItemObject *item)
 {
     item->sprite.animated = 0;
@@ -313,22 +309,12 @@ void SpriteSlot_InitNonLoop(void *, int);
 void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *, int);
 void SpriteSlot_SetJointVisibilityByName(void *, const char *, int, int);
 void ShellPile_Spawn(ItemObject *, ItemWorkCommon *);
-void GetSpawnPosition(Vec *, float, float, float);
 int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
-float BuildOrientationFromYaw(float);
-void Vec3_Add_DestFirst(Vec *, const Vec *, const Vec *);
-void Matrix4_Identity(float *);
-void Mtx44_Scale_Uniform(float, float *, const float *);
-void Matrix4_PreMultiplyRotZ(float, float *, const float *);
-void Matrix4_PreMultiplyRotX(float, float *, const float *);
-void Matrix4_PreMultiplyRotY(float, float *, const float *);
-void Mtx44_Translate(float *, const float *, const Vec *);
-void DbgScene_CopyMatrix3x4Transpose(float *, const float *);
 
 void GabyouItem_Update(ItemObject *item)
 {
     ItemWorkCommon *context = (ItemWorkCommon *)item->work;
-    float matrix[16];
+    float matrix[4][4];
     switch (item->state) {
     case 0:
         context->active = 1;

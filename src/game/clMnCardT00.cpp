@@ -44,7 +44,6 @@ clMnSetting *clMnSetting_GetInstance(void);
 void PlayerData_ResetForFlow(void);
 void MsgPopup_Open(int id);
 void card_eject_init(void);
-void PlayerData_Reset(PlayerData *data, int arg);
 unsigned char card_eject_state_machine(void);
 unsigned char YesNo_GetPromptActive(void);
 int MenuInput_GetDir(InputPlayer *input);
@@ -196,7 +195,7 @@ void clMnCardT00::PrintCard() {
         this->fader.p->Step();
         if (input->IsPressed(lbl_806DA860) || this->fader.p->Done()) {
             card_eject_init();
-            PlayerData_Reset(&g_playerData, 1);
+            g_playerData.Reset(1);
             MsgPopup_Open(1);
             this->subState = 3;
         }

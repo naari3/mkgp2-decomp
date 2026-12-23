@@ -14,6 +14,7 @@
  * The seven floats at 0x806D1930 are this TU's globals; their dynamic
  * initialisation is the TU's __sinit (0x801F0C80). */
 #include "game/ItemEffectBusPrivate.h"
+#include "game/types/clCarObject.h"
 #include "game/types/KartTuningEntry.h"
 #include "game/types/KartDriver.h"
 #include "game/PhysicsCollisionPrivate.h"
@@ -1469,7 +1470,7 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
         for (int slot = 0; slot < 4; ++slot) {
             PhysicsCollisionCar *car = GetPlayerCarBySlot(slot);
             if (car) {
-                float *matrix = CarObject_GetTransformMatrix(car);
+                float *matrix = ((clCarObject *)car)->GetTransformMatrix();
                 float rotationMatrix[12];
                 float rotation[4];
                 Mtx4x4_TransposeTo4x3(matrix, rotationMatrix);
@@ -1489,7 +1490,7 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
                     PhysicsPlainVec otherPosition;
                     PhysicsPlainVec delta;
                     otherPosition.set(matrix[12], matrix[13], matrix[14]);
-                    self->collidedKart = CarObject_GetRenderObj(car);
+                    self->collidedKart = ((clCarObject *)car)->GetDriver();
                     centerX = matrix[12];
                     centerZ = matrix[14];
                     Vec3_Subtract(&previous, &otherPosition, &delta);

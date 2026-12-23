@@ -4,7 +4,7 @@
  * One original TU, 0x80052FB0..0x80056150, merged from 20 units
  * (docs/notes/rtti_classes.md, "nsCarBodyDamage").
  *
- * GC/2.0, code generated as it is read: the definitions are in address
+ * GC/2.6 (the game's compiler), code generated as it is read: the definitions are in address
  * order. The compiler emits the base lists, the six vtables, the RTTI
  * records and names in the target's order: each derived class is queued
  * at its destructor (the key function), the base, whose destructor is
@@ -69,7 +69,7 @@ struct C7ItemOwners {
     ~C7ItemOwners();
 
     bool IsLanded() {
-        if (CarObject_IsAirborne(kart) == 1 || kart->IsJumping() == 1) {
+        if (kart->IsAirborne() == 1 || kart->IsJumping() == 1) {
             return true;
         }
         return false;
@@ -172,7 +172,7 @@ public:
 inline void nsCarBodyDamage::clDamageAction::SetKartPos(float x, float y, float z) {
     Vec3c p;
     p.Set(x, y, z);
-    CarObject_SetPosition(owner->kart, &p);
+    owner->kart->SetPosition(&p);
 }
 
 /* 0x80055640 */
@@ -212,7 +212,7 @@ inline void nsCarBodyDamage::clTornadoDamage::Work() {
     if (axis.y < 0.0f) {
         axis.y = 0.0f;
     }
-    CarObject_SetMatrix(owner->kart, &mtx);
+    owner->kart->SetMatrix(mtx.v);
 }
 
 inline void nsCarBodyDamage::clFlyDamage::Snap() {
@@ -258,7 +258,7 @@ inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
     Mtx44RotateY(&mtx, &mtx, 0.20943952f);
     Mtx44SetTranslation(&mtx, start.v[12], start.v[13], start.v[14]);
     timer--;
-    CarObject_SetMatrix(owner->kart, &mtx);
+    owner->kart->SetMatrix(mtx.v);
 }
 
 /* Declarations for the functions below (some are called before their
@@ -270,17 +270,17 @@ extern double cos(double);
 }
 
 namespace unit_ExplosionTumble_Init {
-extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage* __restrict self, Vec3c* __restrict position, Vec3c* __restrict velocity, FxMatrix* __restrict pose);
+extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage*self, const Vec3c*position, const Vec3c*velocity, const FxMatrix*pose);
 }
 namespace unit_ItemEffectImpact_TryArmInit {
-extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage* __restrict self, Vec3c* __restrict velocity, FxMatrix* __restrict pose, int timer);
+extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, const Vec3c*velocity, const FxMatrix*pose, int timer);
 }
 
 /* 0x80052FB0..0x80053168 (was ItemEffect_BossGrab.cpp) */
 namespace unit_ItemEffect_BossGrab {
 /* Boss grab item effect: copies the pose into the grab state. */
 
-extern "C" int ItemEffect_BossGrab(C7ItemOwners *__restrict owners, const FxMatrix *__restrict pose,
+extern "C" int ItemEffect_BossGrab(C7ItemOwners *owners, const FxMatrix *pose,
                                    int flags, int duration)
 {
     if (owners->active != 0) return 0;
@@ -299,7 +299,7 @@ extern "C" int ItemEffect_BossGrab(C7ItemOwners *__restrict owners, const FxMatr
     spin->pos.x=x; spin->pos.y=y; spin->pos.z=z;
     ((unsigned char *)spin->owner->kart)[0xD4] = 0;
     spin->armed = flags;
-    ItemEffectBus_OrMask(CarObject_GetRenderObj(spin->owner->kart)->itemBus, 0x20000000000ULL);
+    ItemEffectBus_OrMask(spin->owner->kart->GetDriver()->itemBus, 0x20000000000ULL);
     return 1;
 }
 
@@ -345,7 +345,7 @@ void nsCarBodyDamage::clTractorBeamDamage::Init()
     timer = 0;
     owner->kart->SetMaxFallSpeed(35.0f);
     ((unsigned char *)owner->kart)[0xD4] = 1;
-    ItemEffectBus_ClearMask(CarObject_GetRenderObj(owner->kart)->itemBus, 0x20000000000ULL);
+    ItemEffectBus_ClearMask(owner->kart->GetDriver()->itemBus, 0x20000000000ULL);
     armed = 0;
 }
 
@@ -492,7 +492,7 @@ static inline void CrossCopy(const Vec3 *a, const Vec3 *b, Vec3 *out) {
     out->y = ty;
     out->z = tz;
 }
-extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage* __restrict self, Vec3c* __restrict position, Vec3c* __restrict velocity, FxMatrix* __restrict pose) {
+extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage*self, const Vec3c*position, const Vec3c*velocity, const FxMatrix*pose) {
     self->Init();
     self->vel=*position;
     for(int i=0;i<16;i++) self->start.v[i]=pose->v[i];
@@ -663,7 +663,7 @@ void nsCarBodyDamage::clTornadoDamage::Init()
 namespace unit_ItemEffectDamp_TryArm {
 /* Built with GC/2.6 (constant load scheduling). */
 
-extern "C" int ItemEffectDamp_TryArm(C7ItemOwners *owners, const Vec3c *__restrict velocity,
+extern "C" int ItemEffectDamp_TryArm(C7ItemOwners *owners, const Vec3c *velocity,
                                     int timer, float value, float step)
 {
     if (owners->active != 0) return 0;
@@ -804,7 +804,7 @@ static inline void ArmHalfAngleMatrix(FxMatrix* m, ImpactArmQuat* q) {
     m->m[1][2]=2.0f*(yz+wx);
     m->m[2][2]=1.0f-2.0f*(xx+yy);
 }
-extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage* __restrict self, Vec3c* __restrict velocity, FxMatrix* __restrict pose, int timer) {
+extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, const Vec3c*velocity, const FxMatrix*pose, int timer) {
     self->Init();
     self->vel=*velocity;
     for(int i=0;i<16;i++) self->start.v[i]=pose->v[i];
@@ -933,7 +933,7 @@ bool nsCarBodyDamage::clSlipDamage::Tick() {
     }
     timer--;
     value += step;
-    KartItem_SetYaw(owner->kart, value);
+    owner->kart->SetYaw(value);
     owner->kart->SetVelocity(&vel);
     return true;
 }
@@ -951,12 +951,12 @@ bool nsCarBodyDamage::clFlyDamage::Tick() {
         Mtx44SetTranslation(&mtx, start.v[12], start.v[13], start.v[14]);
         vel.y += -1.0f;
         timer--;
-        CarObject_SetMatrix(owner->kart, &mtx);
+        owner->kart->SetMatrix(mtx.v);
     }
     if (vel.y < 0.0f) {
         bool landed = owner->IsLanded();
         if (!landed) {
-            KartItem_TryArmBoostOnLanding(owner->kart, 0);
+            owner->kart->TryHop(0);
         }
         return landed;
     }

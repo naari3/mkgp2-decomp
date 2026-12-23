@@ -12,6 +12,7 @@
  */
 
 #include "game/voice/RaceVoice.h"
+#include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
@@ -22,34 +23,22 @@
 #include "game/clGame.h"
 
 /* --- extern decls: callees --- */
-extern float AngleStepTowards_Shortest(float cur, float target, float step);
-extern float BuildOrientationFromYaw(float yaw);
-extern float FAbs_FloatAsDouble(float x);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float gravity, int *landed, float *groundY);
 extern void Item_BounceOffWall(float k1, float k2, void *self, float *normal, int se, int flag);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
 extern void Item_DecayVelocityScalar(ItemObject *item, float scalar);
 extern float Item_ProbeLateralGroundPitch(float *pos, float yaw, float a, float b);
-extern void Vec2_RotateY(float *dst, float *src, float yaw);
-extern float Vec3_ToYaw(float *v);
 extern void DrawEffect_ItemHitOriented_Spawn(float *pos, float *vel, int mode);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float k1, float k2, float k3, void *self, int flag);
-#ifdef __MWERKS__
-extern void GetSpawnPosition(float x, float y, float z, float *out);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void GetSpawnPosition(float *, float, float, float);
-static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *out) { GetSpawnPosition(out, x, y, z); }
+static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *out) { GetSpawnPosition((Vec *)out, x, y, z); }
 #define GetSpawnPosition GetSpawnPosition_Reordered
-#endif
 #include "game/ItemAlias.h"
 extern int ItemCollision_Check(ItemObject *self);
 extern void Item_ComputeYawRelativeApproach(float *vel, void *target, float *pos, float *outVel);
 extern void Item_InitLaunchFromKart(float k1, float k2, void *self, float *vel);
 #include "game/KartItem.h"
-extern void Mtx44_GetTranslation_RowMajor(float *out, float *mtx);
 extern int SoundMgr_CountActiveSEInstances(int se);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
@@ -63,7 +52,6 @@ extern int Item_AdvanceTetherToJoint13(float anchor, float k2, float k3, void *s
 extern void Item_PrepareHitRebound(ItemObject *self, float *pos, float *vel, int *timer);
 extern void ShellPile_Spawn(void *self, void *sub);
 extern void Vec3_AddNormalizedXZ(void *self, float *a, float *b);
-extern void Vec3_Add_DestFirst(float *dst, float *a, float *b);
 
 /* --- extern decls: sdata2 float tuning bank --- */
 
@@ -99,7 +87,7 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec kartPos;
     Vec hitVel;
-    Mtx44_GetTranslation_RowMajor((float *)&kartPos, KartDriver_GetKartRootMtx(sub->target));
+    Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->target));
     switch (self->step) {
     case 0:
         Item_PrepareHitRebound(self, &sub->vel.x, &sub->anchor.x, (int *)(&sub->timers[0]));
@@ -119,7 +107,7 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub)
     } else {
         hitVel = sub->anchor;
         Vec3_AddNormalizedXZ(self, &sub->vel.x, (float *)&hitVel);
-        Vec3_Add_DestFirst(&self->position.x, (float *)&kartPos, &sub->vel.x);
+        Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
         Item_DecayVelocityScalar(self, 3.0f);
         self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);
     }
@@ -163,7 +151,7 @@ void EggItem_OnGroundDriftTick_3B3C(ItemObject *self, ItemWorkCommon *sub)
     Item_AccelClampVelocity(self, speedCap, range);
     self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);
     self->rotation.y =
-        AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity.x), 0.17453289f);
+        AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
     Item_DecayVelocityScalar(self, 3.0f);
     if (Item_CheckWallCollision(self, (float *)&wallResult, 0) != 0) {
         wallVec = wallResult;
@@ -177,10 +165,10 @@ void EggItem_OnGroundDriftTick_3B3C(ItemObject *self, ItemWorkCommon *sub)
                                              self->position.y - groundY);
         if (0.26179934f < FAbs_FloatAsDouble(pitch)) {
             if (0.0f < pitch) {
-                Vec2_RotateY(&self->velocity.x, &self->velocity.x,
+                Vec2_RotateY(&self->velocity, &self->velocity,
                              0.1f * -(pitch - 0.26179934f));
             } else {
-                Vec2_RotateY(&self->velocity.x, &self->velocity.x,
+                Vec2_RotateY(&self->velocity, &self->velocity,
                              0.1f * -(0.26179934f + pitch));
             }
         }
@@ -251,7 +239,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
                 self->step = 0;
                 return;
             }
-            Mtx44_GetTranslation_RowMajor(&sub->anchor.x,
+            Mtx44_GetTranslation_RowMajor(&sub->anchor,
                                           KartDriver_GetJointByIdx(sub->driver, 0xc));
             break;
         }
@@ -280,7 +268,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
         RaceVoice_OnItemMove(&self->position.x);
         self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);
         self->rotation.y =
-            AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity.x), 0.17453289f);
+            AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
         Item_DecayVelocityScalar(self, 3.0f);
         collision = ItemCollision_Check(self);
         switch (collision) {
@@ -311,7 +299,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             localPos = self->position;
             Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self),
                                             (float *)&localPos, (float *)&localVel);
-            self->rotation.y = Vec3_ToYaw(&self->velocity.x);
+            self->rotation.y = Vec3_ToYaw(&self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             sub->timers[2] = 5;
             break;
@@ -376,10 +364,10 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
                                                      self->position.y - groundY);
                 if (0.26179934f < FAbs_FloatAsDouble(pitch)) {
                     if (0.0f < pitch) {
-                        Vec2_RotateY(&self->velocity.x, &self->velocity.x,
+                        Vec2_RotateY(&self->velocity, &self->velocity,
                                      0.1f * -(pitch - 0.26179934f));
                     } else {
-                        Vec2_RotateY(&self->velocity.x, &self->velocity.x,
+                        Vec2_RotateY(&self->velocity, &self->velocity,
                                      0.1f * -(0.26179934f + pitch));
                     }
                 }
@@ -470,7 +458,7 @@ void EggItem_Dispatch_3B3C(ItemObject *self)
         SpriteSlot_Container_Free(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position.x, &self->position.x, &self->velocity.x);
+    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     rot = self->rotation;
     pos = self->position;
     SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);

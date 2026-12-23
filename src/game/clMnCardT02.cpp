@@ -25,7 +25,6 @@ void YesNo_Finish();
 int CardRW_GetSubState();
 void card_eject_init();
 unsigned char card_eject_state_machine();
-void PlayerData_Reset(void *, int);
 unsigned char YesNo_GetPromptActive();
 int MenuInput_GetDir(clInputInterface *);
 void YesNo_SetChoice(int);
@@ -145,7 +144,7 @@ void clMnCardT02::Eject() {
             if (g_cardT02PopupAlt == 1) MsgPopup_Open(20);
             else MsgPopup_Open(1);
             card_eject_init();
-            PlayerData_Reset(&g_playerData, 1);
+            g_playerData.Reset(1);
         }
         break;
     case 1:

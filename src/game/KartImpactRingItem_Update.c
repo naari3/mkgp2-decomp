@@ -2,22 +2,15 @@
  * the kart's joint 16. It grows over 20 frames, drives a bound ring effect
  * and pushes hits to drivers within its radius until its timer expires. */
 #include "game/types/ItemObject.h"
+#include "game/MathLib.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/DrawEffectAccess.h"
 #include "game/Item.h"
 #include "game/ItemObjectManager.h"
 
 extern void DrawEffect_Cb_KartVfx4B_StubInit(unsigned char *e);
-extern void Matrix4_Copy(void *dst, void *src);
-#ifdef __MWERKS__
-extern void Mtx44_TransformVec3(Vec *out, void *m, Vec v);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Mtx44_TransformVec3(Vec *, void *, Vec *);
-static inline void Mtx44_TransformVec3_ByValue(Vec *out, void *m, Vec v) { Mtx44_TransformVec3(out, m, &v); }
+static inline void Mtx44_TransformVec3_ByValue(Vec *out, void *m, Vec v) { Mtx44_TransformVec3(out, (float (*)[4])m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
-#endif
-extern void Mtx44_GetTranslation_ColMajor(Vec *out, void *m);
 extern void DrawEffect_KartImpactRing_SpawnFromVfx(void *e, float m[3][4]);
 
 void KartImpactRingItem_Update(ItemObject *self)

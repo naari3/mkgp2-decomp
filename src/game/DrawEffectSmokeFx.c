@@ -1,4 +1,5 @@
 #include "game/DrawEffectAccess.h"
+#include "game/MathLib.h"
 #include "game/types/CameraView.h"
 #include "game/types/SmokeVec.h"
 #include "game/types/RingVec.h"
@@ -18,11 +19,8 @@
 
 extern CameraView g_drawEffectCamera;
 
-extern int Rand_RangeIntMax(int max);
 
-extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec *in);
 
-extern void Vec3_ScaleXZ(Vec *out, Vec *in, float s);
 
 extern double sin(double x);
 
@@ -30,7 +28,6 @@ extern void DrawEffect_KartWheel_TripleChildSpawn(DrawEffect *self);
 
 extern void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *child, Vec *pos, float scale, float alpha);
 
-int Rand_RangeIntMax(int max);
 
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { VfxSlot_SetPositionFromVec(slot, &pos); }
 
@@ -39,25 +36,15 @@ static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) {
 extern void DrawEffect_NoopUpdate(DrawEffect *self);
 
 
-extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 
-extern float FAbs_FloatAsDouble(float x);
 
 
 double sin(double);
 
-extern void Matrix4_PreMultiplyRotX(float angle, float dst[4][4], float src[4][4]);
 
-extern void Matrix4_PreMultiplyRotZ(float angle, float dst[4][4], float src[4][4]);
 
-#ifdef __MWERKS__
-extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec v);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec *);
 static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
 #define Mtx44_Translate Mtx44_Translate_ByValue
-#endif
 
 #ifdef __MWERKS__
 #else
@@ -91,10 +78,6 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec a0, float a1, float
 
 
 
-#ifdef __MWERKS__
-extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t);
-#else
-#endif
 
 
 #ifdef __MWERKS__
@@ -102,14 +85,11 @@ extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float a, float b);
 #else
 #endif
 
-extern void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);
-
-extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
 
 
 
 
-int Rand_RangeIntMax(int);
+
 
 
 extern double cos(double x);
@@ -187,7 +167,6 @@ static inline void UpdateChild(DrawEffect *self, DrawEffectLinks *group, Vec *de
 }
 
 
-float FAbs_FloatAsDouble(float);
 
 extern double sin(double);
 
@@ -195,7 +174,6 @@ extern double sin(double);
 
 
 
-extern void Mtx44_Scale_Uniform(float scale, float dst[4][4], float src[4][4]);
 
 extern double sin(double angle);
 

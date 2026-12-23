@@ -132,7 +132,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
         localPos = self->position;
         Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self),
                                         &localPos, &localVel);
-        self->rotation.y = Vec3_ToYaw(&self->velocity.x);
+        self->rotation.y = Vec3_ToYaw(&self->velocity);
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[0] = 5;
         break;
@@ -149,7 +149,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
     if ((int)self->hitState == 2) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
-        GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 4;
@@ -158,7 +158,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
     if (Item_CheckWallCollision(self, 0, 0) != 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
-        GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
+        GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 7;
@@ -227,7 +227,7 @@ void Item_Tick_Killer2Shot(ItemObject *self)
                 }
                 o = ItemObject_SpawnWithAlias(0x64, 0xFF);
                 if (o) {
-                    Vec3_Copy(o + 0xA0, &self->position);
+                    Vec3_Copy((Vec *)(o + 0xA0), &self->position);
                     *(int *)(o + 0x180) = (int)sub->owner;
                     *(int *)(o + 0x184) = (int)sub->driver;
                 }
@@ -247,7 +247,7 @@ void Item_Tick_Killer2Shot(ItemObject *self)
         case 4:
             o = ItemObject_SpawnWithAlias(0x64, 0xFF);
             if (o) {
-                Vec3_Copy(o + 0xA0, &self->position);
+                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
                 *(int *)(o + 0x180) = (int)sub->owner;
                 *(int *)(o + 0x184) = (int)sub->driver;
             }
@@ -258,7 +258,7 @@ void Item_Tick_Killer2Shot(ItemObject *self)
         case 7:
             o = ItemObject_SpawnWithAlias(0x64, 0xFF);
             if (o) {
-                Vec3_Copy(o + 0xA0, &self->position);
+                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
                 *(int *)(o + 0x180) = (int)sub->owner;
                 *(int *)(o + 0x184) = (int)sub->driver;
             }

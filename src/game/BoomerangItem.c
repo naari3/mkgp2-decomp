@@ -1,4 +1,5 @@
 #include "game/types/BoomerangWork.h"
+#include "game/MathLib.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
 #include "game/types/RaceContextSlot.h"
@@ -13,17 +14,10 @@
 #include "game/clGame.h"
 #include "game/RaceContext.h"
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *, signed char anim, float frame);
-extern float Mtx44_GetYawOfPosZ(float m[4][4]);
-extern float Vec3_HorizontalYawTo(const Vec *from, const Vec *to);
-extern float Vec3_HorizontalDistance(const Vec *a, const Vec *b);
-extern float AngleStepTowards_Shortest(float cur, float target, float step);
 extern void ItemTracker_SetTrackPhase(ItemObject *item, int phase);
 #include "game/SoundMgr_SE.h"
-extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 #include "game/KartItem.h"
 #include "game/Mtx_TransposeToMtx44.h"
-extern void Mtx44_GetTranslation_RowMajor(Vec *out, float mtx[3][4]);
-extern float BuildOrientationFromYaw(float yaw);
 
 void Boomerang_ReturnAndAcquireTargetTick(ItemObject *item, BoomerangWork *work)
 {
@@ -129,14 +123,11 @@ const PaceKey Boomerang_LaunchAndTickStateMachine_rodata_80330794 = {
     { 1.0f, 0.8f, 1.2f, 1.0f }
 };
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
-extern float Mtx44_GetYawOfPosZ_Padded(void *mtx);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 #include "game/ItemHitRegistry.h"
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern void Vec3_Copy(void *dst, void *src);
-extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 #ifdef __MWERKS__
 extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec n, int se, int flag);
@@ -154,7 +145,6 @@ extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *out, void *gr
 static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
 #endif
-extern void GetSpawnPosition(void *out, float x, float y, float z);
 extern void Boomerang_ReturnAndAcquireTargetTick(ItemObject *self, BoomerangWork *w);
 #ifdef __MWERKS__
 extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float a, float b);
@@ -501,19 +491,8 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern void Matrix4_Identity(float m[4][4]);
-extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
-extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
-extern void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
-extern void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);
-#ifdef __MWERKS__
-extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec *);
 static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
 #define Mtx44_Translate Mtx44_Translate_ByValue
-#endif
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 extern void SpriteSlot_TickAnim(void *slot);
 extern void JointByName_GetWorldPosition(void *out, void *slot, const char *name);

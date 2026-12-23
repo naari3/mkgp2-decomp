@@ -26,9 +26,7 @@ extern "C" {
 int Path_GetTotalCount(RivalPath *);
 RivalWaypoint *Path_GetWaypointPtr(RivalPath *, int);
 int Waypoint_FindNearest(RivalPath *, int, float, float, float, float);
-void *GetPlayerCarObject();
-float *CarObject_GetTransformMatrix(void *);
-KartDriver *CarObject_GetRenderObj(void *);
+struct clCarObject *GetPlayerCarObject(void);
 float *KartDriver_GetKartRootMtx(KartDriver *);
 extern int g_countdownPhase, g_gameMode, g_roundIndex, g_cupId;
 #include "game/types/tween_set_order.h"

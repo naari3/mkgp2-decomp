@@ -117,7 +117,7 @@ void clCSPartsConquer::Draw() {
     trophy->Draw();
     for (i = 0; i < 5; i++) {
         if (anims[i]) {
-            SpriteAnim_Draw(*(void **)anims[i]);
+            SpriteAnim_Draw(anims[i]->spr);
         }
     }
     TextRenderer_Draw(TextRenderer_GetInstance(), &tm, 4);
@@ -145,8 +145,8 @@ void clCSPartsConquer::Update() {
         trophy->SetScale(s, s, s);
         u = t / 22.0f;
         tm.color = ((int)(255.0f * u) & 0xFF) | 0xE0E02000;
-        ((SpriteRef *)anims[3])->spr->alpha = u;
-        ((SpriteRef *)anims[4])->spr->alpha = u;
+        anims[3]->spr->alpha = u;
+        anims[4]->spr->alpha = u;
         if (22.0f == t) {
             state = 1;
             t = 0.0f;
@@ -160,7 +160,7 @@ void clCSPartsConquer::Update() {
         }
         break;
     case 2:
-        SpriteAnim_Sample(*(void **)anims[1], s_cupParam[slot][frameOff], &pos);
+        SpriteAnim_Sample(anims[1]->spr, s_cupParam[slot][frameOff], &pos);
         r = t / 30.0f;
         sc = (1.0f - r) * s_cupScale[slot];
         trophy->SetScreenPos(Lerp(320.0f, pos.x, r), Lerp(300.0f, pos.y, r));
@@ -174,7 +174,7 @@ void clCSPartsConquer::Update() {
         }
         break;
     case 3:
-        if (!SpriteAnim_IsPlaying(*(void **)anims[2])) {
+        if (!SpriteAnim_IsPlaying(anims[2]->spr)) {
             SpriteAnimParamBlock_SetAnimParamCached(anims[1], s_cupParam[slot][frameOff], s_cupParam[slot][frameOn]);
             t = 0.0f;
             state = 4;
@@ -184,10 +184,10 @@ void clCSPartsConquer::Update() {
     case 4:
         if (t > 70.0f) {
             u = 1.0f - (t - 70.0f) / 10.0f;
-            ((SpriteRef *)anims[1])->spr->alpha = u;
-            ((SpriteRef *)anims[0])->spr->alpha = u;
-            ((SpriteRef *)anims[4])->spr->alpha = u;
-            ((SpriteRef *)anims[3])->spr->alpha = u;
+            anims[1]->spr->alpha = u;
+            anims[0]->spr->alpha = u;
+            anims[4]->spr->alpha = u;
+            anims[3]->spr->alpha = u;
             tm.color = ((int)(255.0f * u) & 0xFF) | 0xE0E02000;
         }
         if (t >= 80.0f) {
@@ -211,7 +211,7 @@ void clCSPartsConquer::Update() {
     t += 1.0f;
     for (int k = 0; k < 5; k++) {
         if (anims[k]) {
-            Sprite_AdvanceAnim(*(void **)anims[k], 0.0165f);
+            Sprite_AdvanceAnim(anims[k]->spr, 0.0165f);
         }
     }
 }
@@ -296,11 +296,11 @@ clCSPartsConquer::clCSPartsConquer() {
     SpriteGroup_CreateOrInit(&anims[3], (const char *)&sResultSceneTopFxId, 1, 320.0f, 85.0f);
     SpriteGroup_CreateOrInit(&anims[4], (const char *)&sResultSceneBottomFxId, 1, 320.0f, 384.0f);
     SpriteAnimParamBlock_SetAnimParamCached(anims[0], 0x1529, s_cupAnim[slot]);
-    ((SpriteRef *)anims[3])->spr->alpha = 0.0f;
-    ((SpriteRef *)anims[4])->spr->alpha = 0.0f;
+    anims[3]->spr->alpha = 0.0f;
+    anims[4]->spr->alpha = 0.0f;
     {
         SpritePos pos;
-        SpriteAnim_Sample(*(void **)anims[1], s_cupParam[slot][frameOff], &pos);
+        SpriteAnim_Sample(anims[1]->spr, s_cupParam[slot][frameOff], &pos);
     }
     for (i = 0; i < 8; i++) {
         if (cleared[i] == 1) {

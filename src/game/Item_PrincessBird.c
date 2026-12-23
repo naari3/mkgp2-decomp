@@ -108,7 +108,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub)
             for (i = 0; i < 6; i++) {
                 e = DrawEffect_SpawnDirect(EffectVfx88_DustHelix_Tick);
                 if (e) {
-                    Vec3_Copy(e + 0x8C, &self->position);
+                    Vec3_Copy((Vec *)(e + 0x8C), &self->position);
                     *(void **)(e + 0x11C) = sub->target;
                 }
             }

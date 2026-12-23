@@ -1,3 +1,4 @@
+#include "game/MathLib.h"
 extern int Item_AdvanceFallingDrop(void *, float, void *, void *);
 extern int Item_AdvanceTetherToJoint13(float, float, float, void *, void *);
 extern int SoundMgr_CountActiveSEInstances(int se);
@@ -10,7 +11,6 @@ extern void SpriteSlot_SetPositionFromVec();
 extern void SpriteSlot_SetRotationQuatFromVec();
 extern void SpriteSlot_SetScaleXYZ(void *slot, float x, float y, float z);
 extern void SpriteSlot_SetTranslateDxDy(void *slot, float dx, float dy);
-extern void Vec3_Scale(float k, void *dst, void *src);
 extern double sin(double);
 
 extern void ItemObject_NullTick(void);
@@ -97,7 +97,7 @@ void Tornado_FlightTick(ItemObject *self)
         return;
     }
 
-    Vec3_Add_DestFirst(&self->position.x, &self->position.x, &self->velocity.x);
+    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     if (sub->common.rollSeCh < 0) {
         sub->common.rollSeCh = SoundMgr_CountActiveSEInstances(0x82);
         if (sub->common.rollSeCh >= 0) {
@@ -119,7 +119,7 @@ void Tornado_FlightTick(ItemObject *self)
         if (sub->children[j] == 0) {
             continue;
         }
-        Vec3_Copy(&sub->children[j]->position.x, &self->position.x);
+        Vec3_Copy(&sub->children[j]->position, &self->position);
         v = sub->children[j]->position;
         SpriteSlot_SetPositionFromVec(&sub->children[j]->sprite, &v);
         phase = sub->phase;
@@ -129,7 +129,7 @@ void Tornado_FlightTick(ItemObject *self)
                 phase -= 1.0f;
             }
         }
-        Vec3_Copy(&sub->children[j]->rotation.x, &self->rotation.x);
+        Vec3_Copy(&sub->children[j]->rotation, &self->rotation);
         switch (j) {
         case 0:
             sub->children[j]->rotation.y = BuildOrientationFromYaw(-12.566368f * phase + sub->children[j]->rotation.y);

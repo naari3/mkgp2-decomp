@@ -3,7 +3,7 @@
 
 #include "game/types/DebrisParticle.h"
 
-struct Vec3;
+struct Vec;
 struct Vec3c;
 struct DebrisVec;
 
@@ -20,7 +20,7 @@ struct DebrisBurst {
             particles[i].age = 0.0f;
         }
     }
-    void Burst(const Vec3 *pos, float dx, float dy, float dz);
+    void Burst(const struct Vec *pos, float dx, float dy, float dz);
     void Start(const Vec3c &pos, const DebrisVec &direction);
 #endif
 };

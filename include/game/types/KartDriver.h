@@ -155,14 +155,21 @@ struct KartDriver {
     ~KartDriver(); /* link name KartDriver_Dtor */
     int GetSlot() const { return slot; }
     float GetSpeed() const { return speed; }  /* clCGameDN jump gauge */
-#endif
-#ifdef __cplusplus
     int AddTirePitch(float value);
     int AddTireSpin(float value);
     unsigned char IsHidden();
     int Render(int mode);
     int SetEulerY_4Joints_LastMirrored(float y);
     int TriggerSlotC3Action(float value);
+#endif
+#ifdef __cplusplus
+    int SetWheel0TranslateY(float y);
+    int SetWheel1TranslateY(float y);
+    int SetWheel2TranslateY(float y);
+    int SetWheel3TranslateY(float y);
+    int SetTireYaw(float value);
+    int SetTirePitchAndPropeller(float pitch);
+    int InitFull(int id,int characterId,float (*matrix)[4],int slot,int a8,int mode);
 #endif
 };
 

@@ -102,12 +102,8 @@ extern void Effect_SpinBurst_Update(unsigned char *self);
 extern void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w);
 extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
-#ifdef __MWERKS__
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Lerp(dst, &a, &b, t); }
 #define Vec3_Lerp Vec3_Lerp_ByValue
-#endif
 #ifdef __MWERKS__
 extern void Vec3_AddNormalizedXZ(ItemObject *self, void *a, Vec b);
 #else
@@ -158,7 +154,7 @@ static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int c
             e = DrawEffect_SpawnDirect(Effect_SpinBurst_Update);
             if (e != 0) {
                 *(int *)(e + 0x10) = self->kind;
-                Vec3_Copy(e + 0x8C, &self->position);
+                Vec3_Copy((Vec *)(e + 0x8C), &self->position);
                 GetSpawnPosition(&v, 0.0f, 0.0f, Rand_RangeFloatMax(7.0f));
                 Vec2_RotateX(&v, &v, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
                 Vec2_RotateY(&v, &v, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
@@ -176,7 +172,7 @@ static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int c
             if (copyTimer) {
                 *(int *)(e + 0x1E0) = w->shellTimer;
             }
-            Vec3_Copy(e + 0xA0, &self->position);
+            Vec3_Copy((Vec *)(e + 0xA0), &self->position);
             *(void **)(e + 0x180) = w->owner;
             *(void **)(e + 0x184) = w->driver;
         }
@@ -387,13 +383,13 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
                 }
                 switch (self->kind) {
                 case ITEM_MIDORI_KOURA:
-                    GetSpawnPosition(w->eff + 0x30, 0.0f, 1.0f, 0.0f);
+                    GetSpawnPosition((Vec *)(w->eff + 0x30), 0.0f, 1.0f, 0.0f);
                     break;
                 case ITEM_BLACK_KOURA:
-                    GetSpawnPosition(w->eff + 0x30, 0.2f, 0.0f, 1.0f);
+                    GetSpawnPosition((Vec *)(w->eff + 0x30), 0.2f, 0.0f, 1.0f);
                     break;
                 case ITEM_GOLD_KOURA:
-                    GetSpawnPosition(w->eff + 0x30, 1.0f, 1.0f, 0.0f);
+                    GetSpawnPosition((Vec *)(w->eff + 0x30), 1.0f, 1.0f, 0.0f);
                     break;
                 }
             }
@@ -597,7 +593,7 @@ void ItemObject_Tick_Kind3dTo3f_GreenShell(ItemObject *self)
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     if (w->eff != 0) {
-        Vec3_Copy(w->eff + 0x8C, &self->position);
+        Vec3_Copy((Vec *)(w->eff + 0x8C), &self->position);
         *(float *)(w->eff + 0xB0) = 0.7f * self->scale;
         *(float *)(w->eff + 0x2C) = self->sprite.alpha;
         w->eff[0x28] = self->sprite.animated;

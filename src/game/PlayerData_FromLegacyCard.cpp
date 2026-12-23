@@ -7,7 +7,6 @@ extern "C" {
 int Items_ResolveOwnedAlias(LegacyCardData *, int);
 unsigned char Items_PlayerOwnsAnyAlias(LegacyCardData *, int, unsigned char);
 int ItemAlias_DestToSource(int, unsigned char *);
-void PlayerData_GrantItem(PlayerData *, int, int);
 extern RankLog *g_rankLog;
 unsigned char get_title_result(RankLog *, int *, int *, int *);
 }
@@ -26,7 +25,7 @@ unsigned char PlayerData::FromLegacyCard(LegacyCardData *card) {
     for (int i = 0; i < 60; i++) {
         int item = Items_ResolveOwnedAlias(card, i);
         if (Items_PlayerOwnsAnyAlias(card, item, 1) == 1) {
-            PlayerData_GrantItem(this, ItemAlias_DestToSource(item, 0), 0);
+            GrantItem(ItemAlias_DestToSource(item, 0), 0);
         }
     }
     int course;

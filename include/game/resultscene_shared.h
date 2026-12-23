@@ -514,7 +514,14 @@ static inline void RSDetail_Layout(ChoicePanel *d) {
     {
         void *label = RSDetail_GetLabel(d, 0);
         /* fakematch (hand): the first text slot returns its handle in a temporary.
-         * Preserve the four coordinate reads before either addition. */
+         * Preserve the four coordinate reads before either addition.
+         * natural: `s->detail->SetRect(...)`, the panel's own inline
+         * (ChoicePanelInline.h), in place of RSDetail_SetPos. Tried 12-23:
+         * the float code is then the target's without any volatile, but in
+         * clCSPartsGetTitle::Update the input pointer and the `new
+         * clTimerDisp` temporary swap r29 / r30 (9 words); declaration
+         * orders, a loop-local index, direct `in->held` reads and a
+         * wrapper inline did not move them. */
         float x = (const volatile float &)d->ax;
         float dx = (const volatile float &)d->offs[0][0];
         float y = (const volatile float &)d->ay;

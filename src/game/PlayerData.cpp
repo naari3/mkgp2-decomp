@@ -14,7 +14,6 @@
 
 extern "C" {
 
-void PlayerData_GrantItem(PlayerData *p, int id, unsigned char select);
 
 
 
@@ -491,7 +490,7 @@ static inline void GrantMilageItem(int character) {
     int item;
     CardReward_PickForCategory(character);
     item = CardReward_GetPicked();
-    PlayerData_GrantItem(&g_playerData, item, 1);
+    g_playerData.GrantItem(item, 1);
     DebugPrintf("GetMilageItem: %d - game/card2.cpp %d\n", item, 0x22B);
 }
 
@@ -515,79 +514,79 @@ extern unsigned char g_allCupsComplete[3];
  * `mr r3, base` to the last block; register allocation coalesces and deletes it,
  * which makes MWCC schedule that block again after allocation and gives the
  * target's epilogue order (lwz r31 / lwz r0 / lwz r30). regalloc_patterns 96. */
-unsigned char *PlayerData_Reset(PlayerData *self, unsigned char updateVolume) {
+unsigned char *PlayerData::Reset(unsigned char updateVolume) {
     int i;
     unsigned char *p;
     int j;
-    for (i = 0; i < 6; i++) self->name[i] = 0;
-    for (i = 0; i < 0x79; i++) self->unlockFlags[i] = 0;
-    for (j = 0; j < 0x69; j++) self->extraFlags[j] = 0;
-    self->selected[0] = -1;
-    self->selected[1] = -1;
-    self->selected[2] = -1;
-    self->country = isJapanese();
-    self->playsLeft = 50;
-    self->update = 0;
-    self->volume = 2;
-    memset(self, 0, 12);
-    self->camera = 1;
-    self->live = 1;
-    self->variant = 0;
-    self->kartVariant = 0;
-    self->coinMilage = 0;
-    self->lastClearCupClass = 0;
-    self->lastClearCupUra = 0;
-    self->cardState = 2;
-    self->streak = 0;
-    self->unlockFlags[0] = 1;
-    self->unlockFlags[1] = 1;
-    self->unlockFlags[2] = 1;
-    self->unlockFlags[3] = 1;
-    self->unlockFlags[4] = 1;
-    self->unlockFlags[5] = 1;
-    self->unlockFlags[6] = 1;
-    self->unlockFlags[7] = 1;
-    self->unlockFlags[8] = 1;
-    self->unlockFlags[9] = 1;
-    self->unlockFlags[10] = 1;
-    self->unlockFlags[11] = 1;
-    self->unlockFlags[12] = 1;
-    self->unlockFlags[13] = 1;
-    self->lastGetItem = 127;
-    self->title = 0;
-    self->titleParam = 255;
-    self->titleName = 0;
-    self->volumeFlag = 0;
-    if (updateVolume == 1) SetCardVolumeFlagByte(self->volumeFlag);
-    self->cupRank[0][0] = 0;
-    self->cupRank[0][1] = 0;
-    self->cupRank[0][2] = 0;
-    self->cupRank[0][3] = 0;
-    self->cupRank[0][4] = 0;
-    self->cupRank[0][5] = 0;
-    self->cupRank[0][6] = 0;
-    self->cupRank[0][7] = 0;
-    self->cupRank[1][0] = 0;
-    self->cupRank[1][1] = 0;
-    self->cupRank[1][2] = 0;
-    self->cupRank[1][3] = 0;
-    self->cupRank[1][4] = 0;
-    self->cupRank[1][5] = 0;
-    self->cupRank[1][6] = 0;
-    self->cupRank[1][7] = 0;
-    self->cupRank[2][0] = 0;
-    self->cupRank[2][1] = 0;
-    self->cupRank[2][2] = 0;
-    self->cupRank[2][3] = 0;
-    self->cupRank[2][4] = 0;
-    self->cupRank[2][5] = 0;
-    self->cupRank[2][6] = 0;
-    self->cupRank[2][7] = 0;
+    for (i = 0; i < 6; i++) this->name[i] = 0;
+    for (i = 0; i < 0x79; i++) this->unlockFlags[i] = 0;
+    for (j = 0; j < 0x69; j++) this->extraFlags[j] = 0;
+    this->selected[0] = -1;
+    this->selected[1] = -1;
+    this->selected[2] = -1;
+    this->country = isJapanese();
+    this->playsLeft = 50;
+    this->update = 0;
+    this->volume = 2;
+    memset(this, 0, 12);
+    this->camera = 1;
+    this->live = 1;
+    this->variant = 0;
+    this->kartVariant = 0;
+    this->coinMilage = 0;
+    this->lastClearCupClass = 0;
+    this->lastClearCupUra = 0;
+    this->cardState = 2;
+    this->streak = 0;
+    this->unlockFlags[0] = 1;
+    this->unlockFlags[1] = 1;
+    this->unlockFlags[2] = 1;
+    this->unlockFlags[3] = 1;
+    this->unlockFlags[4] = 1;
+    this->unlockFlags[5] = 1;
+    this->unlockFlags[6] = 1;
+    this->unlockFlags[7] = 1;
+    this->unlockFlags[8] = 1;
+    this->unlockFlags[9] = 1;
+    this->unlockFlags[10] = 1;
+    this->unlockFlags[11] = 1;
+    this->unlockFlags[12] = 1;
+    this->unlockFlags[13] = 1;
+    this->lastGetItem = 127;
+    this->title = 0;
+    this->titleParam = 255;
+    this->titleName = 0;
+    this->volumeFlag = 0;
+    if (updateVolume == 1) SetCardVolumeFlagByte(this->volumeFlag);
+    this->cupRank[0][0] = 0;
+    this->cupRank[0][1] = 0;
+    this->cupRank[0][2] = 0;
+    this->cupRank[0][3] = 0;
+    this->cupRank[0][4] = 0;
+    this->cupRank[0][5] = 0;
+    this->cupRank[0][6] = 0;
+    this->cupRank[0][7] = 0;
+    this->cupRank[1][0] = 0;
+    this->cupRank[1][1] = 0;
+    this->cupRank[1][2] = 0;
+    this->cupRank[1][3] = 0;
+    this->cupRank[1][4] = 0;
+    this->cupRank[1][5] = 0;
+    this->cupRank[1][6] = 0;
+    this->cupRank[1][7] = 0;
+    this->cupRank[2][0] = 0;
+    this->cupRank[2][1] = 0;
+    this->cupRank[2][2] = 0;
+    this->cupRank[2][3] = 0;
+    this->cupRank[2][4] = 0;
+    this->cupRank[2][5] = 0;
+    this->cupRank[2][6] = 0;
+    this->cupRank[2][7] = 0;
     for (p = g_allCupsComplete, i = 0; i < 3; i++) p[i] = 0;
-    self->playCount = 0;
-    self->allItems = 0;
-    self->special = 0;
-    self->legacyCard = 0;
+    this->playCount = 0;
+    this->allItems = 0;
+    this->special = 0;
+    this->legacyCard = 0;
     return p;
 }
 #pragma pop
@@ -623,7 +622,7 @@ void PlayerData::Construct(int character, int count, int b, int c,
                             g_roundIndex = r;
                             CardReward_RollRandomItem();
                             CardReward_Pick(cup, round);
-                            PlayerData_GrantItem(this, CardReward_GetItem(), 1);
+                            GrantItem(CardReward_GetItem(), 1);
                         }
                         this->cupRank[cc][cup - 1] = mode == 0 ? 5 : 10;
                     }
@@ -820,13 +819,13 @@ void PlayerData_RecordCupClear(PlayerData *self, int cup, int mode, unsigned cha
 #pragma use_lmw_stmw on
 void PlayerData::GrantSpecialItems(unsigned char a, unsigned char b, unsigned char c, int d) {
     if (a == 1) {
-        PlayerData_GrantItem(this, 0x3A, 1);
+        GrantItem(0x3A, 1);
     }
     if (b == 1) {
-        PlayerData_GrantItem(this, 0x3F, 1);
+        GrantItem(0x3F, 1);
     }
     if (c == 1) {
-        PlayerData_GrantItem(this, 0x33, 1);
+        GrantItem(0x33, 1);
     }
     if (a == 1 || b == 1 || c == 1) {
         SoundMgr_Play(1);
@@ -863,52 +862,52 @@ int PlayerData_ResolveUnlockedIdByIndex(unsigned char *self, int idx) {
     return id;
 }
 
-void PlayerData_GrantItem(PlayerData *p, int id, unsigned char select) {
-    int before = CountUnlocked(p);
+void PlayerData::GrantItem(int id, unsigned char select) {
+    int before = CountUnlocked(this);
     int flagIdx;
     int i;
     for (i = 0; i < 120; i++) {
         const UnlockGrant *grant = &kItemUnlockGrants[i];
         if (id == grant->id) {
             flagIdx = grant->flagIdx;
-            if (flagIdx >= 0) p->unlockFlags[flagIdx] = 1;
+            if (flagIdx >= 0) this->unlockFlags[flagIdx] = 1;
             flagIdx = grant->extraIdx;
-            if (flagIdx >= 0) p->extraFlags[flagIdx] = 1;
+            if (flagIdx >= 0) this->extraFlags[flagIdx] = 1;
         }
     }
     if (select == 1) {
         int after;
         for (i = 0; i < 0x79; i++) {
-            if (id == Resolve(p, i)) { p->lastGetItem = i; break; }
+            if (id == Resolve(this, i)) { this->lastGetItem = i; break; }
         }
-        after = CountUnlocked(p);
-        if (before != after && after == ExcludePairsFlags(p, 0x79)) {
-            p->allItems = 1;
+        after = CountUnlocked(this);
+        if (before != after && after == ExcludePairsFlags(this, 0x79)) {
+            this->allItems = 1;
             PlayStats_OnAllItemsUnlocked_Stub();
         }
     }
 }
 
-int PlayerData_HasExtraItem(PlayerData *p) {
-    if (p->extraFlags[0] == 1 || p->extraFlags[1] == 1 || p->extraFlags[2] == 1) {
+unsigned char PlayerData::HasExtraItem() {
+    if (this->extraFlags[0] == 1 || this->extraFlags[1] == 1 || this->extraFlags[2] == 1) {
         return 1;
     }
     return 0;
 }
 
-int PlayerData_CountItems(PlayerData *p) {
+int PlayerData::CountItems() {
     int n = 0;
     int i;
     for (i = 0; i < 0x79; i++) {
-        if (p->unlockFlags[i] == 1) {
+        if (this->unlockFlags[i] == 1) {
             n++;
         }
     }
-    return ExcludePairs(p, n);
+    return ExcludePairs(this, n);
 }
 
-int PlayerData_GetItemTotal(PlayerData *p) {
-    return ExcludePairs(p, 0x79);
+int PlayerData::GetItemTotal() {
+    return ExcludePairs(this, 0x79);
 }
 
 void PlayerData::IncPlayCount() {

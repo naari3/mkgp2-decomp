@@ -1,4 +1,5 @@
 #include "game/DrawEffectAccess.h"
+#include "game/MathLib.h"
 #include "game/types/CameraView.h"
 #include "game/VfxSlot.h"
 
@@ -9,19 +10,14 @@ extern void DrawEffect_NoopUpdate(DrawEffect *self);
 
 
 
-extern int Rand_RangeIntMax(int max);
 
-extern int Rand_RangeInt(int lo, int hi);
 
 extern double cos(double x);
 
-extern float FAbs_FloatAsDouble(float x);
 
 
 
-int Rand_RangeIntMax(int max);
 
-int Rand_RangeInt(int lo, int hi);
 
 void DrawEffect_Cb_KartSparkleSpray_Tick(DrawEffect *self);
 void DrawEffect_Cb_KartSparkleSpray_Spawner(DrawEffect *self);

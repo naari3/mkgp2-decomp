@@ -6074,14 +6074,16 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   When a function reloads a field every time round a loop, or stores
   between loads, under a `const T *` parameter: drop the const before
   anything else.
-- Two units still need another compiler (unmarked settings fakematches):
-  - CarBodyDamage.cpp (GC/2.0): its six `__restrict` are the same kind of
-    device. Without them and under GC/2.6 ItemEffect_BossGrab matches;
-    ExplosionTumble_Init (1768 bytes for 1736) and
-    ItemEffectImpact_TryArmInit (1676 for 1644) do not: the target copies
-    the pose matrix twice with the loads running one ahead of the stores
-    and reuses the loaded values for the second copy, which the per-element
-    loops here do not give.
+- CarBodyDamage.cpp (was GC/2.0) is the mirror image: its six
+  `__restrict` stood in for const. ExplosionTumble_Init and
+  ItemEffectImpact_TryArmInit copy the pose matrix twice and keep
+  pose[8..15] in registers for the second copy, which GC/2.6 does when
+  the pose is `const FxMatrix *`; the registers of those eight values
+  (f10..f2, not f13..f6) only come out when the vector parameters are
+  const too. ItemEffect_BossGrab needs neither. What counts is the
+  constness of the function's own parameter: a helper inline that takes
+  `const T *` changes nothing when the caller's pointer is not const.
+- One unit still needs another compiler (unmarked settings fakematch):
   - PlayerData_AllCupsCleared3rd.c (GC/1.2.5n): the target's unrolled loop
     steps the pointer (`lbz 443(r3); addi r3,r3,1` eight times), GC/2.6
     folds the offsets (200 bytes for 224). Tried: `*r++`, `r++` in the
@@ -7640,17 +7642,6 @@ a block that ends where its range ends.
 
 ## Free functions left as they are, and why (lane 2, 12-23)
 
-- clCarObject's other C-named members (CarObject_GetRenderObj, _SetPosition,
-  _SetMatrix, _ApplyInput, KartItem_GetCurrentSpeedWithBonus and so on, lane 1
-  12-23): every caller must switch at once, and the callers hold the kart as
-  `void *` or as the C view CarObject (g_carObjects is `void *` in
-  clGameMain.cpp, CarObject * in clGameBattle, RaceScene_RenderPass and
-  TaModeInit, clCarObject * in TaMode_FrameUpdate). The PlayerCar helpers
-  (RCPlayerCar and the like) derive from the view on purpose (see
-  types/clCarObject.h). Typing g_carObjects as clCarObject * means
-  `new clCarObject` in the four scenes and clCarObject * parameters in
-  VoiceSystem_BindKartCarObject (RaceVoice), SetPlayerCarObject and the C
-  declarations: one coordinated pass, not started.
 - NamCamTexture_ctor/Restore: defined in a C region of clTPLLoad.cpp; the
   callers pass SavedGXState-shaped views (G2DGXState, TransitionEffect's
   rest + 3, NamCamFlow's display bytes, a local in clCSSceneAttract).
@@ -7676,6 +7667,11 @@ a block that ends where its range ends.
   keeps a RivalPath stand-in.
 - PlayerData_GetStreak: the body returns int (extsb in the callee) while
   RankLog's call expects signed char (extsb in the caller).
+- PlayerData_HasReachedRound: the same split. The body returns int (no
+  clrlwi in the callee) while every caller tests an unsigned char.
+- PlayerData_LoadFromCard: Sci2Card_BuildRetryReceiptLine.c calls it on
+  g_playerData_p23, its CardReadPlayer copy view of g_playerData.
+- PlayerData_RecordCupClear: its one caller sits in MiniGame.c's C region.
 - KartDriver_GetJObjRootIfReady: the enemy AI calls it on `void *` drivers.
 - clCSSceneAttract: `delete drivers[i]` is 4 bytes shorter than the
   KartDriver_Dtor call, so the calls stay.

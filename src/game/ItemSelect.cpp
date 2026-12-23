@@ -153,7 +153,7 @@ void ItemSelect_DrawUIHelperIfActive(ItemSelect *self)
  * The two switches intentionally retain the per-item presentation mapping. */
 
 static inline unsigned char IsBusy(ItemSelect *self, clCarObject *car) {
-    if (KartMovement_GetCurrentItemId(CarObject_GetRenderObj(car)) != -1) return 1;
+    if (KartMovement_GetCurrentItemId(car->GetDriver()) != -1) return 1;
     if (self->timer != 0) return 1;
     return 0;
 }
@@ -189,7 +189,7 @@ static inline unsigned char UseItem(ItemSelect *self, clCarObject *car, int slot
 }
 
 void ItemBox_ProcessPickup(ItemSelect *self, clCarObject *car, int unused, void *input, int frame, float value) {
-    void *kart = CarObject_GetRenderObj(car);
+    void *kart = car->GetDriver();
     if (self->queuedItem >= 0 && !IsBusy(self, car)) {
         GiveItem(self, car, self->queuedItem);
         self->queuedItem = -1;

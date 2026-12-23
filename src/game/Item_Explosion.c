@@ -37,7 +37,7 @@ void Item_Tick_BikuuriBallBurst(ItemObject *self)
         ItemTracker_SetTrackPhase(self, 1);
         e = DrawEffect_SpawnDirect(Effect_DustBurst4_Update);
         if (e) {
-            Vec3_Copy(e + 0x8C, &self->position);
+            Vec3_Copy((Vec *)(e + 0x8C), &self->position);
         }
         se = self->position;
         SoundMgr_PlaySE_Positional(0xC4, &se, 0);
@@ -103,7 +103,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
         EFFECT = DrawEffect_SpawnDirect(DrawEffect_Cb_KartItemTrail_SpawnerSwarm);
         if (EFFECT) {
             *(int *)(EFFECT + 0x10) = self->kind;
-            Vec3_Copy(EFFECT + 0x8C, &self->position);
+            Vec3_Copy((Vec *)(EFFECT + 0x8C), &self->position);
         }
         w->timers[0] = 900;
         ItemHitRegistry_AddEntry(self);
@@ -207,7 +207,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
             case 0:
             case 4:
             case 5:
-                Vec3_Copy(EFFECT + 0xA4, &self->velocity);
+                Vec3_Copy((Vec *)(EFFECT + 0xA4), &self->velocity);
                 *(void **)(EFFECT + 0x11C) = w->target;
                 EFFECT[0xC9] = 1;
                 EFFECT = 0;
@@ -242,7 +242,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     if (EFFECT) {
-        Vec3_Copy(EFFECT + 0x8C, &self->position);
+        Vec3_Copy((Vec *)(EFFECT + 0x8C), &self->position);
     }
     ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
     ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
@@ -275,7 +275,7 @@ void Item_Tick_Explosion(ItemObject *self)
         }
         w->fx = DrawEffect_SpawnDirect(Effect_Explosion_Compound_Update);
         if (w->fx) {
-            Vec3_Copy(w->fx + 0x8C, &self->position);
+            Vec3_Copy((Vec *)(w->fx + 0x8C), &self->position);
             if (self->kind == 0x63) {
                 *(float *)(w->fx + 0xB0) = 1.0f;
             } else {

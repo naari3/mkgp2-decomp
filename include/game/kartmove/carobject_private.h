@@ -29,7 +29,7 @@ struct GroundHeight {
  *   reverseSteer  KartMovement_SetReverse writes it together with `reverse`;
  *                 PhysicsStep flips the turn sign with it
  *   steerTurn     the quantized steering input PhysicsStep stores each step
- *   speedScale    KartMovement_SetSpeedScale writes it
+ *   speedScale    SetSpeedScale__11clCarObjectFf writes it
  *   boostSpeed, boostAccel, boostGrip
  *                 added to the target speed, the acceleration factor and the
  *                 grip limit in PhysicsStep

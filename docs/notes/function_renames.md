@@ -427,6 +427,13 @@ KartMovement_TryJump	TryJump__12KartMovementFf
 KartMovement_SyncPrevMatrices	SyncPrevMatrices__12KartMovementFv
 CourseRows_SetState	SetRowState__12clFlowCourseFii
 CourseRows_Advance	AdvanceRow__12clFlowCourseFi
+ItemTrio_SetAlpha	SetAlpha__12TripleHolderFf
+ItemTrio_Queue	Queue__12TripleHolderFv
+ItemTrio_Update	Update__12TripleHolderFv
+PumpPair_SetAlpha	SetAlpha__10PairHolderFf
+PumpPair_Queue	Queue__10PairHolderFv
+PumpPair_Update	Update__10PairHolderFv
+RaceVoice_SetEntryItemSlot	RaceVoice_SetHomingTarget
 clMrrDisp2_CalcCenter	CalcCenter__10clMrrDisp2FiPC13RivalPosition
 clMrrDisp2_UpdateFaces	UpdateFaces__10clMrrDisp2Fv
 clItemBoxManager_Draw_Inner	Draw_Inner__16clItemBoxManagerFv
@@ -499,6 +506,18 @@ DriveBehavior_GetSpeedFactor	GetSpeedFactor__13DriveBehaviorFv
 DriveBehavior_ShouldSpin	ShouldSpin__13DriveBehaviorFv
 DriveBehavior_QueueItemReaction	QueueItemReaction__13DriveBehaviorFi
 DriveBehavior_HandleWpType	HandleWpType__13DriveBehaviorFi
+KartDriver_SetWheel0TranslateY	SetWheel0TranslateY__10KartDriverFf
+KartDriver_SetWheel1TranslateY	SetWheel1TranslateY__10KartDriverFf
+KartDriver_SetWheel2TranslateY	SetWheel2TranslateY__10KartDriverFf
+KartDriver_SetWheel3TranslateY	SetWheel3TranslateY__10KartDriverFf
+KartDriver_SetTireYaw	SetTireYaw__10KartDriverFf
+KartDriver_SetTirePitchAndPropeller	SetTirePitchAndPropeller__10KartDriverFf
+KartDriver_InitFull	InitFull__10KartDriverFiiPA4_fiii
+PlayerData_Reset	Reset__10PlayerDataFUc
+PlayerData_GrantItem	GrantItem__10PlayerDataFiUc
+PlayerData_HasExtraItem	HasExtraItem__10PlayerDataFv
+PlayerData_CountItems	CountItems__10PlayerDataFv
+PlayerData_GetItemTotal	GetItemTotal__10PlayerDataFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -1505,3 +1524,73 @@ Offset- or number-style names left alone, and why:
   __dt__5AIAuxFv -> __dt__13DriveBehaviorFv;
   __dt__13AIOwn<5AIAux>Fv -> __dt__22AIOwn<13DriveBehavior>Fv. The two json
   renames that tied AIAux to DriveBehavior are gone.
+- 12-23, lane 1: the kart is clCarObject * everywhere. g_carObjects
+  (clGameMain.cpp and every declaration), g_taGhostCar, GetPlayerCarObject /
+  SetPlayerCarObject (clGame.c, `struct clCarObject *`), GetPlayerCarBySlot,
+  VoiceSystem_BindKartCarObject, RaceEntry::item (RaceVoice) and the car
+  fields of clCGamePC/DK/MR/WC are typed clCarObject *; the four scenes
+  that made the kart through the CarObject view use `new clCarObject` (the
+  constructor stays CarObject_Init through their rename keys, now keyed
+  __ct__11clCarObjectFiifffiiUciUcUc). The remaining 23 C-named members are
+  called as members and their symbols use the mangled names:
+  KartItem_GetCurrentSpeedWithBonus -> GetCurrentSpeed__11clCarObjectCFv,
+  CarObject_GetTransformMatrix -> GetTransformMatrix__11clCarObjectFv,
+  CarObject_GetRenderObj -> GetDriver__11clCarObjectFv,
+  CarObject_IsInWarpZone -> IsInWarpZone__11clCarObjectFv,
+  CarObject_IsAirborne -> IsAirborne__11clCarObjectFv,
+  KartItem_GetBoostLevel -> GetBoostLevel__11clCarObjectCFv (returns int),
+  CarObject_CalcSpeedRatio -> GetSpeedRatio__11clCarObjectFv,
+  KartMovement_SetSpeedScale -> SetSpeedScale__11clCarObjectFf,
+  KartItem_TryArmBoostOnLanding -> TryHop__11clCarObjectFUc,
+  KartItem_SetYaw -> SetYaw__11clCarObjectFf,
+  CarObject_SetPosition -> SetPosition__11clCarObjectFPv,
+  CarObject_SetMatrix -> SetMatrix__11clCarObjectCFPf,
+  CoinEvent_PlayResultSE -> PlayCoinResultSE__11clCarObjectFi,
+  CarObject_SetReverse -> SetReverse__11clCarObjectFi,
+  CarObject_ApplyDriftBoost -> ApplyBoost__11clCarObjectFif,
+  CarObject_ApplyInput_AI -> ApplyInputAI__11clCarObjectFUcffff,
+  CarObject_ApplyInput -> ApplyInput__11clCarObjectFfffUc,
+  KartItem_CancelActiveEffect -> CancelEffects__11clCarObjectFv,
+  KartItem_GetCarVelocityVec3 -> GetVelocity__11clCarObjectFP4Vec3 (now FP3Vec, see below),
+  CarObject_HandleObstacleHit -> HandleObstacleHit__11clCarObjectFP16ObstacleHitEvent,
+  KartItem_OnFallOffOrDeath -> OnFallOff__11clCarObjectFv,
+  KartItem_RenderPipelinedWithEffects -> Render__11clCarObjectFi (the callers
+  pass an int the function ignores),
+  KartItem_UpdateShadowBillboardAndViewport -> UpdateCamera__11clCarObjectFPvi
+  (scene, mode). Also __ct__11PathManagerFPvP9CarObjectPvPfPfPf ->
+  __ct__11PathManagerFPvP11clCarObjectPvPfPfPf. Left with C names: the
+  constructor (CarObject_Init, see above), CarObject_FrameUpdate and the five
+  steering-wheel members (KartItem_SetStrPcb*, KartItem_ResetStrPcbToIdle,
+  called from EffectSteering.c, a C unit). Files with a mkgp2-pc port patch
+  touched: CoinChallenge.cpp, KartItem.cpp, RivalRun.cpp,
+  TaMode_FrameUpdate.cpp, ThinkBoxCreate.cpp, clCSScenePlayDemo.cpp, clGame.c,
+  clGameBattle.cpp.
+
+- 2026-12-23 (lane 1): Vec3 is now a typedef of struct Vec (include/game/types/Vec3.h), so the game has one 3-float vector type. Every mangled name with a Vec3 parameter changed its `4Vec3` to `3Vec`:
+  GetVelocity__11clCarObjectFP4Vec3,
+  SetVelocity__11clCarObjectFP4Vec3,
+  Contains__10ZoneVolumeFP4Vec3,
+  Contains__10clAreaDataFP4Vec3,
+  Contains__15clAreaDataExactFP4Vec3,
+  Contains__16clAreaDataSimpleFP4Vec3,
+  Init__8OccluderFP4Vec3P4Vec3P4Vec3P4Vec3,
+  __ct__8PoseCharFiiPC4Vec3PC4Vec3Pf,
+  TriggerNear__12CastleDebrisFP4Vec3f,
+  SetPosition__12EffectHandleFP4Vec3,
+  Insert__4BBoxFP10FlagObjectP10FlagObjectP4Vec3f,
+  SetBounds__4BBoxFP4Vec3P4Vec3,
+  __ct__4BBoxFP4Vec3P4Vec3P4BBoxi,
+  FindContaining__9ZoneTableFP4Vec3,
+  CheckCollision__11BananaFieldFPA4_fP4Vec3,
+  SetPosition__12KartMovementFP4Vec3Uc.
+  (DebugDraw_Quad/Line/Point keep their C names; only their extab_user_renames keys changed.) Port-patched files touched: TaMode_FrameUpdate.cpp (g_taCamEye/g_taCamInterest are plain Vec, no longer tafu::Vec), car.cpp (comments only).
+- 12-23, lane 2: PlayerData_{Reset, GrantItem, HasExtraItem, CountItems,
+  GetItemTotal} -> PlayerData members (`Reset__10PlayerDataFUc`,
+  `GrantItem__10PlayerDataFiUc`, `HasExtraItem__10PlayerDataFv` (returns
+  unsigned char, as both callers expected), `CountItems__10PlayerDataFv`,
+  `GetItemTotal__10PlayerDataFv`). clGame.c, which has a mkgp2-pc port patch,
+  calls `g_playerData.Reset(1)`; clFlowCard declares g_playerDataBackup as
+  PlayerData instead of char[]. RecordCupClear stays free (its caller sits in
+  MiniGame.c's C region), and so do GetStreak and IsCurrentCupStageCleared.
+
+- 2026-12-23 (lane 1): include/game/MathLib.h now declares the MathLib.c functions with the definition's types (Vec * / const Vec * for vectors, float m[4][4] for matrices, GetSpawnPosition(Vec *out, ...), Vec3_Lerp by pointer, with MATHLIB_VEC3_LERP_BY_VALUE selecting the by-value form under MWCC for a unit whose calls pass the vectors by value, used by Item_Kumo.c). About 70 units dropped their own declarations for it; by-value calls of Mtx44_TransformVec3 / Mtx44_Translate / Vec3_Lerp go through the *_ByValue inline wrappers on every compiler. No symbol names changed. Parameter types changed: KartDriver_GetJoint13_WorldPos(Vec *out, ...), AI_CheckTargetInRange(int, const Vec *, const Vec *, float). Port-patched files touched: DrawEffectCoinFx.c, GabyouItem.cpp, GabyouItemHeld.cpp, Item.c, Item_HigeMissile.c, MukadeItem.c.

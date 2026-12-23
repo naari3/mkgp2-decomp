@@ -11,6 +11,7 @@
 #include "game/types/PathEntry.h"
 
 struct CarObject;
+struct clCarObject;
 typedef struct PathManager PathManager;
 struct PathManager {
     /* 0x000 */ PathCursor cursor;
@@ -19,7 +20,7 @@ struct PathManager {
     /* 0x4D4 */ unsigned char active[8];
     /* 0x4DC */ unsigned char pad_4DC[0x4E8 - 0x4DC];
 #ifdef __cplusplus
-    PathManager(void *pathKey, CarObject *car, void *driver, float *x, float *y, float *z);
+    PathManager(void *pathKey, clCarObject *car, void *driver, float *x, float *y, float *z);
     ~PathManager();
     int RegisterCarObject(float *x, float *y, float *z, void *car, void *driver, int slot);
 

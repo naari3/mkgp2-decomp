@@ -14,6 +14,7 @@
  */
 
 #include "game/voice/RaceVoice.h"
+#include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
@@ -25,22 +26,9 @@
 /* --- extern decls: callees referenced from C bodies --- */
 extern signed char ItemObject_GetGroundTypeAt(float *pos, float *outGroundY, int flag);
 #include "game/KartItem.h"
-extern void Mtx44_GetTranslation_RowMajor(float *out, float *mtx);
-extern void Vec3_Add_DestFirst(float *dst, float *a, float *b);
-extern void Vec3_Subtract_DestFirst(float *dst, float *a, float *b);
 extern void Vec3_AddNormalizedXZ(void *self, float *a, float *b);
-extern float Vec3_HorizontalMagnitude(float *v);
-extern void Vec3_ScaleXZ(float *dst, float *src, float k);
-extern float Vec3_ToYaw(float *v);
-#ifdef __MWERKS__
-extern void GetSpawnPosition(float x, float y, float z, float *out);
-#else
-/* The definition orders its int and float parameters differently; see docs/notes/port_abi.md. */
-extern void GetSpawnPosition(float *, float, float, float);
-static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *out) { GetSpawnPosition(out, x, y, z); }
+static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *out) { GetSpawnPosition((Vec *)out, x, y, z); }
 #define GetSpawnPosition GetSpawnPosition_Reordered
-#endif
-extern float BuildOrientationFromYaw(float yaw);
 extern void Item_DecayVelocityScalar(ItemObject *item, float scalar);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void SpriteSlot_Container_Free(void *self);
@@ -91,8 +79,8 @@ static void ShellItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     case 0:
         GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
         self->sprite.castShadow = 0;
-        Vec3_Subtract_DestFirst(&sub->anchor.x, &self->position.x,
-                                (float *)(&self->hitBy->position));
+        Vec3_Subtract_DestFirst(&sub->anchor, &self->position,
+                                &self->hitBy->position);
         sub->timers[0] = 0x1e;
         self->step = (unsigned char)self->step + 1;
         break;
@@ -138,7 +126,7 @@ void ShellItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
     Vec hitVel;
     Vec sePos;
 
-    Mtx44_GetTranslation_RowMajor((float *)&kartPos, KartDriver_GetKartRootMtx(sub->target));
+    Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->target));
     switch (self->step) {
     case 0:
         Item_PrepareHitRebound(self, &sub->vel.x, &sub->anchor.x, (int *)(&sub->timers[0]));
@@ -170,7 +158,7 @@ void ShellItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
             break;
         }
         ShellItem_Fall(&sub->anchor.y, -0.1f);
-        Vec3_Add_DestFirst(&sub->vel.x, &sub->vel.x, &sub->anchor.x);
+        Vec3_Add_DestFirst(&sub->vel, &sub->vel, &sub->anchor);
         if (sub->timers[0] == 0) {
             self->sprite.alpha = self->sprite.alpha - 0.05f;
             if (self->sprite.alpha < 0.0f) {
@@ -182,7 +170,7 @@ void ShellItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
         }
         break;
     }
-    Vec3_Add_DestFirst(&self->position.x, (float *)&kartPos, &sub->vel.x);
+    Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
     self->rotation.x = BuildOrientationFromYaw(0.052359864f + self->rotation.x);
     Item_DecayVelocityScalar(self, 2.0f);
     if (FinalLapCoinJump_CheckActiveForObject(sub->target) != 0) {
@@ -316,7 +304,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 self->step = 0;
                 return;
             }
-            Mtx44_GetTranslation_RowMajor(&sub->anchor.x,
+            Mtx44_GetTranslation_RowMajor(&sub->anchor,
                                           KartDriver_GetJointByIdx(sub->driver, 0xc));
             break;
         }
@@ -355,20 +343,20 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             break;
         case 0x49:
             Item_HomingScanAndSteer(self, &self->rotation.y, 1);
-            speedCap = 1.0f / Vec3_HorizontalMagnitude(&self->velocity.x);
+            speedCap = 1.0f / Vec3_HorizontalMagnitude(&self->velocity);
             scaleF = speedCap * ((g_ccClass == CCCLASS_50) ? 30.0f : 40.0f);
             if (sub->homing != 0) {
-                Mtx44_GetTranslation_RowMajor((float *)&kartPos,
+                Mtx44_GetTranslation_RowMajor(&kartPos,
                                               KartDriver_GetKartRootMtx(sub->homing));
                 relPos = sZeroVec;
                 relPos.x = kartPos.x - self->position.x;
                 relPos.z = kartPos.z - self->position.z;
-                dist = Vec3_HorizontalMagnitude((float *)&relPos);
+                dist = Vec3_HorizontalMagnitude(&relPos);
                 if (dist < ((g_ccClass == CCCLASS_50) ? 30.0f : 40.0f)) {
                     scaleF = speedCap * dist;
                 }
             }
-            Vec3_ScaleXZ(&self->velocity.x, &self->velocity.x, scaleF);
+            Vec3_ScaleXZ(&self->velocity, &self->velocity, scaleF);
             break;
         }
         Item_DecayVelocityScalar(self, 2.0f);
@@ -401,7 +389,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             localPos = self->position;
             Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self),
                                             (float *)&localPos, (float *)&localVel);
-            self->rotation.y = Vec3_ToYaw(&self->velocity.x);
+            self->rotation.y = Vec3_ToYaw(&self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             sub->timers[1] = 5;
             break;
@@ -425,7 +413,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             if ((int)self->hitSource == 1) {
-                Vec3_Add_DestFirst(&self->velocity.x, &self->velocity.x, &self->hitImpulse.x);
+                Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
                 self->velocity.y = 2.0f;
                 self->velocity.x *= 0.2f;
                 self->velocity.z *= 0.2f;
@@ -446,7 +434,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             self->hitState = 0;
             wallVec = wallResult;
             Item_BounceOffWall(0.2f, 2.0f, self, (float *)&wallVec, 0xcb, 2);
-            self->rotation.y = Vec3_ToYaw(&self->velocity.x);
+            self->rotation.y = Vec3_ToYaw(&self->velocity);
             self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 7;
@@ -532,7 +520,7 @@ void ShellItem_Update(ItemObject *self)
         SpriteSlot_Container_Free(self);
         return;
     }
-    Vec3_Add_DestFirst(&self->position.x, &self->position.x, &self->velocity.x);
+    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     rot = self->rotation;
     pos = self->position;
     SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);

@@ -1,5 +1,6 @@
 /* The DrawEffect pool: spawning, freeing and the per-frame tick. */
 #include "game/types/ScopedTimer.h"
+#include "game/MathLib.h"
 #include "game/types/clNormal3DNodeManager.h"
 #include "game/types/Matrix.h"
 
@@ -43,9 +44,7 @@ void *g_drawEffectTypeCallbacks[18] = {
 void VfxSlot_Release(VfxSlot *slot);
 void VfxSlot_TickAnim(VfxSlot *slot, int visible);
 #include "game/Mtx_TransposeToMtx44.h"
-void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 void Mtx44_GetYawPitchOfPosZ(float m[4][4], float *pitch, float *yaw);
-void Vec3_Copy(Vec *dst, const Vec *src);
 signed char Cull_SphereVisibleEx(Vec *sphere, float *viewPos, float radius);
 
 /* Callback of an effect that only holds a model for its owner. */
@@ -177,7 +176,6 @@ struct MgrVec {
 struct EulerAngles { float x,y,z; };
 struct Camera { Matrix view,inverse; MgrVec position,target; };
 extern "C" {
-void Vec3_Subtract_DestFirst(MgrVec*,const MgrVec*,const MgrVec*);
 void Vec3_ToYawPitch(const MgrVec*,float*,float*);
 #ifdef __MWERKS__
 void Mtx44_FromEulerXYZTrans(Matrix*,MgrVec,EulerAngles);
@@ -187,18 +185,17 @@ extern void Mtx44_FromEulerXYZTrans(Matrix*,MgrVec*,EulerAngles*);
 static inline void Mtx44_FromEulerXYZTrans_ByValue(Matrix*m,MgrVec v,EulerAngles e) { Mtx44_FromEulerXYZTrans(m,&v,&e); }
 #define Mtx44_FromEulerXYZTrans Mtx44_FromEulerXYZTrans_ByValue
 #endif
-void Mtx44_Inverse_GaussJordan(Matrix*,const Matrix*);
 extern Camera g_drawEffectCamera;
 DrawEffect g_drawEffectSlots[0x200];
 }
 static inline void BuildCamera(MgrVec origin,const MgrVec& target) {
     EulerAngles rotation;
     MgrVec direction;
-    Vec3_Subtract_DestFirst(&direction,&target,&origin);
+    Vec3_Subtract_DestFirst((Vec *)&direction,(const Vec *)&target,(const Vec *)&origin);
     Vec3_ToYawPitch(&direction,&rotation.x,&rotation.y);
     rotation.z=0.0f;
     Mtx44_FromEulerXYZTrans(&g_drawEffectCamera.view,origin,rotation);
-    Mtx44_Inverse_GaussJordan(&g_drawEffectCamera.inverse,&g_drawEffectCamera.view);
+    Mtx44_Inverse_GaussJordan((float (*)[4])g_drawEffectCamera.inverse.v,(float (*)[4])g_drawEffectCamera.view.v);
     Vec3_Copy((Vec *)&g_drawEffectCamera.position,(const Vec *)&origin);
     Vec3_Copy((Vec *)&g_drawEffectCamera.target,(const Vec *)&target);
 }

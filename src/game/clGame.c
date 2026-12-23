@@ -3776,7 +3776,7 @@ int g_longRoundFlag; /* 806D1268 */
 int g_courseVariantIdx; /* 806D126C */
 int g_reverseRoundFlag; /* 806D1270 */
 void *g_courseScene3D; /* 806D1274 */
-void *g_playerCarObj; /* 806D1278 */
+struct clCarObject *g_playerCarObj; /* 806D1278 */
 int g_timerModeEnabled; /* 806D127C */
 void *g_raceResultLatest; /* 806D1280 */
 int g_countdownPhase; /* 806D1284 */
@@ -3876,7 +3876,6 @@ extern "C" {
 void ItemTable_PopulateAliasedSlots(void);
 int CreditMgr_GetCreditCount(int);
 void *TitleTracker_GetOrCreateSingleton(void);
-void PlayerData_Reset(void *, int);
 void *memset(void *, int, unsigned long);
 extern int g_ccClass, g_consecutiveWinsTier;
 extern int g_currentSceneState, g_gameMode, g_humanPlayerCount, g_kartVariant;
@@ -3953,7 +3952,7 @@ clGame::clGame() {
     g_consecutiveWinsTier = 0;
     g_syncCupId = -1;
     memset(&g_playerData, 0, 0x1DC);
-    PlayerData_Reset(&g_playerData, 1);
+    g_playerData.Reset(1);
     TaPassword_Clear();
     TitleTracker_GetOrCreateSingleton();
     noCredit = CreditMgr_GetCreditCount(0) <= 0;
@@ -4040,7 +4039,6 @@ extern int g_reverseRoundFlag;
 extern int g_ccClass;
 
 extern void *memset(void *, int, unsigned long);
-extern void PlayerData_Reset(void *playerData, int enabled);
 
 static inline void ResetRankSlot(RankSlot *slot, float zero, int enabled)
 {
@@ -4073,7 +4071,7 @@ static inline void ResetCourseRanks(RankSlot *rank, float zero, int enabled)
 void RaceFlow_ResetState_FullColdInit(void)
 {
     memset(&g_playerData, 0, 0x1DC);
-    PlayerData_Reset(&g_playerData, 1);
+    g_playerData.Reset(1);
     ResetCourseRanks(g_rankSlots, 0.0f, 1);
     TaPassword_Clear();
 
@@ -4101,12 +4099,11 @@ void RaceFlow_ResetState_FullColdInit(void)
 
 
 /* ==== PlayerData_ResetForFlow.c ==== */
-extern void PlayerData_Reset(void *playerData, int flag);
 
 void PlayerData_ResetForFlow(void)
 {
     memset(&g_playerData, 0, 0x1DC);
-    PlayerData_Reset(&g_playerData, 1);
+    g_playerData.Reset(1);
 }
 
 
@@ -4120,11 +4117,10 @@ unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int index)
 
 
 /* ==== PlayerData_ApplyItemUnlockById.c ==== */
-extern void PlayerData_GrantItem(void *playerData, int id, int value);
 
 void PlayerData_ApplyItemUnlockById(int id)
 {
-    PlayerData_GrantItem(&g_playerData, id, 1);
+    g_playerData.GrantItem(id, 1);
 }
 
 
@@ -5442,7 +5438,7 @@ int clGame_data_8040E204[147] = {
 extern int g_timerModeEnabled;
 extern int g_gameMode;
 extern void *g_courseScene3D;
-extern void *g_playerCarObj;
+extern struct clCarObject *g_playerCarObj;
 
 
 
@@ -5884,12 +5880,12 @@ void SetCourseScene3D(void *p)
     g_courseScene3D = p;
 }
 
-void *GetPlayerCarObject(void)
+struct clCarObject *GetPlayerCarObject(void)
 {
     return g_playerCarObj;
 }
 
-void SetPlayerCarObject(void *p)
+void SetPlayerCarObject(struct clCarObject *p)
 {
     g_playerCarObj = p;
 }

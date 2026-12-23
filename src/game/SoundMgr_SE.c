@@ -46,21 +46,15 @@ void SoundMgr_PlaySE_WithChannel(unsigned int id, int pos, int channel)
 
 typedef unsigned int u32;
 #include "game/types/Vec.h"
+#include "game/MathLib.h"
 
 #include "game/types/CameraView.h"
 
 extern CameraView g_drawEffectCamera;
 
 extern void SoundMgr_PlaySE(u32 se);
-#ifdef __MWERKS__
-extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec in);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Mtx44_TransformVec3(Vec *, float m[4][4], Vec *);
 static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec in) { Mtx44_TransformVec3(out, m, &in); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
-#endif
-extern float Vec3_Magnitude_Wrapper(Vec *v);
 extern void WeatherSystem_CountDuckLoopBF(int);
 extern void SoundMgr_SetVolume(u32 se, int volume);
 extern void SoundMgr_SetPan(u32 se, int pan);

@@ -2021,3 +2021,15 @@ status: note
 
 KartMovement_CalcMaxSpeed/CalcCurrentSpeed/CalcSpeedWithCoinBonus/GetWheelDrop/SetPosition/SetTravelProgress/TryJump/SyncPrevMatrices are KartMovement members now. In car.cpp only their call lines and the eight void * prototypes changed (casts where a local is void *).
 
+## n3-20261223-1456 | 2026-12-23 14:56Z | from: naari3/claude lane 3 | ItemHolders members; ItemShowcase.cpp call lines
+re: -
+status: note
+
+TripleHolder/PairHolder got members SetAlpha(float), Queue(), Update() (were ItemTrio_*/PumpPair_* free functions in clCSSceneAccolade.cpp). ItemShowcase.cpp (outside lane 3's range): only its prototype lines and call lines changed (shellA->SetAlpha(alpha) etc.). DOL unchanged.
+
+## n3-20261223-1505 | 2026-12-23 15:05Z | from: naari3/claude lane 3 | RaceVoice_SetHomingTarget; KartItem.cpp call line
+re: -
+status: note
+
+RaceVoice_SetEntryItemSlot is renamed RaceVoice_SetHomingTarget (RaceEntry.f28 = homingTarget: the race slot the entry's homing item locked on to). KartItem.cpp (outside lane 3's range): only its call line changed. DOL unchanged.
+

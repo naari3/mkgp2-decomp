@@ -1,6 +1,6 @@
 #include "game/voice/RaceVoice.h"
+#include "game/MathLib.h"
 #include "game/GameIds.h"
-extern float AngleStepTowards_Shortest(float, float, float);
 extern void DrawEffect_ItemHitBurst_Spawn();
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float, float, float, void *, int);
 extern short ItemAlias_HitRemapLookup();
@@ -24,12 +24,6 @@ extern void SoundMgr_PlaySE_Positional();
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *, int, float);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed();
 extern void SpriteSlot_SetScale(void *, float);
-extern void Vec2_RotateY(void *, void *, float);
-extern float Vec3_HorizontalYawTo();
-extern void Vec3_Lerp(void *, void *, void *, float);
-extern float Vec3_Magnitude_Wrapper();
-extern float Vec3_ToPitch();
-extern float Vec3_ToYaw();
 
 #include "game/clGame.h"
 
@@ -108,7 +102,7 @@ void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
                 self->step = 0;
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&work->anchor.x, KartDriver_GetJointByIdx(work->driver, 12));
+                Mtx44_GetTranslation_RowMajor(&work->anchor, KartDriver_GetJointByIdx(work->driver, 12));
                 break;
             }
             break;
@@ -174,7 +168,7 @@ void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
                     }
                     GetSpawnPosition(p, 0.0f, 0.0f, 100.0f);
                     Vec2_RotateY(p, p, ang);
-                    Vec3_Add_DestFirst(&p->x, &p->x, &self->position.x);
+                    Vec3_Add_DestFirst(p, p, &self->position);
                     rayTo = *p;
                     rayFrom = self->position;
                     if (ItemObject_RaycastWallStub(&rayFrom, &rayTo, &hitPos, &hitNormal) != 0) {
@@ -188,7 +182,7 @@ void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
                 work->u14.angle = Vec3_HorizontalYawTo(&self->position, &mid);
                 GetSpawnPosition(&ahead, 0.0f, 0.0f, 100.0f);
                 Vec2_RotateY(&ahead, &ahead, work->u14.angle);
-                Vec3_Add_DestFirst(&ahead.x, &ahead.x, &self->position.x);
+                Vec3_Add_DestFirst(&ahead, &ahead, &self->position);
                 rayTo2 = ahead;
                 rayFrom2 = self->position;
                 if (ItemObject_RaycastWallStub(&rayFrom2, &rayTo2, &hit2, &hit2) != 0) {
@@ -200,7 +194,7 @@ void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
                         }
                         GetSpawnPosition(&side, 0.0f, 0.0f, 100.0f);
                         Vec2_RotateY(&side, &side, ang);
-                        Vec3_Add_DestFirst(&side.x, &side.x, &self->position.x);
+                        Vec3_Add_DestFirst(&side, &side, &self->position);
                         rayTo3 = side;
                         rayFrom3 = self->position;
                         if (ItemObject_RaycastWallStub(&rayFrom3, &rayTo3, &hit2, &hit2) != 0) {
@@ -273,7 +267,7 @@ void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
             self->hitState = 0;
             sePos2 = self->position;
             SoundMgr_PlaySE_Positional(0xcb, &sePos2, 0);
-            Vec3_Add_DestFirst(&self->velocity.x, &self->velocity.x, &self->hitImpulse.x);
+            Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
             self->velocity.y = 2.0f;
             {
                 float damp = 0.2f;

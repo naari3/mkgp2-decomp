@@ -1,22 +1,19 @@
 #include "game/DrawEffectAccess.h"
+#include "game/MathLib.h"
 #include "game/types/CameraView.h"
 #include "game/VfxSlot.h"
 #include "game/ItemObjectManager.h"
 
 extern CameraView g_drawEffectCamera;
 
-extern void Mtx44_Inverse_GaussJordan(float dst[4][4], float src[4][4]);
 
-extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec *in);
 
-extern float Vec3_DistanceSqrt(const Vec *a, const Vec *b);
 
 
 
 extern double atan2(double, double);
 
 
-extern void Matrix4_PreMultiplyRotY(float angle, float dst[4][4], float src[4][4]);
 
 
 extern void DrawEffect_NoopUpdate(DrawEffect *self);
@@ -24,10 +21,8 @@ extern void DrawEffect_NoopUpdate(DrawEffect *self);
 
 
 
-extern int Rand_RangeIntMax(int max);
 
 
-extern int Rand_RangeInt(int lo, int hi);
 
 /* The definitions take the position by address (see the wrappers below). */
 #include "game/Item.h"
@@ -41,12 +36,9 @@ static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *out
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
 
-extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
-
-extern void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);
 
 
-int Rand_RangeIntMax(int max);
+
 
 double atan2(double, double);
 
@@ -56,11 +48,8 @@ static inline void VfxSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { Vfx
 
 extern unsigned char lbl_806CF310[6], lbl_806CF318[6];
 
-int Rand_RangeInt(int lo, int hi);
 
-extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 
-extern float Mtx44_GetZAxisScale(float m[4][4]);
 
 
 
@@ -72,13 +61,9 @@ extern void SoundMgr_PlaySE_WithChannel(int sound, Vec position, int channel);
 
 void SoundMgr_StopSE_OrSpecial(int id, int handle);
 
-extern float Vec3_HorizontalYawTo(const Vec *from, const Vec *to);
 
-extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 
-extern void Matrix4_PreMultiplyRotX(float angle, float dst[4][4], float src[4][4]);
 
-extern void Mtx44_Translate(float dst[4][4], float src[4][4], const Vec *t);
 /* The definitions take these structs by address: an MWCC by-value argument
  * is the address of a copy, which the wrappers make explicit. */
 static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
@@ -88,7 +73,6 @@ static inline void Effect_SparkSpray_PlaceChildren_ByValue(DrawEffect *effect, V
 
 extern void Effect_SparkSprayCompound_Update(DrawEffect *effect);
 
-extern void Matrix4_PreMultiplyRotZ(float angle, float dst[4][4], float src[4][4]);
 
 
 void Effect_DustScatter_Update(DrawEffect *effect);

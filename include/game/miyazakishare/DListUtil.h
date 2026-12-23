@@ -17,7 +17,6 @@ extern "C" {
 #endif
 
 struct HSD_JObj;
-struct Vec3;
 struct HSD_MObj;
 struct HSD_TObj;
 
@@ -28,8 +27,8 @@ float LookupSin(float a);
 float LookupCos(float a);
 
 /* Curves. */
-void Curve_SinArcPoint(const struct Vec3 *a, const struct Vec3 *b, const struct Vec3 *c, struct Vec3 *out, float t);
-void Curve_QuadBezier(struct Vec3 *p0, struct Vec3 *p1, struct Vec3 *p2, struct Vec3 *out, float t);
+void Curve_SinArcPoint(const struct Vec *a, const struct Vec *b, const struct Vec *c, struct Vec *out, float t);
+void Curve_QuadBezier(struct Vec *p0, struct Vec *p1, struct Vec *p2, struct Vec *out, float t);
 
 /* JObj trees. */
 void JObjTranslateDObjs(struct HSD_JObj *jobj, float x, float y);

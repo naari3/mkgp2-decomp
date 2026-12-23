@@ -83,6 +83,8 @@ include/game/auto_ONKARTHIT_block.h	include/game/car.h
 
 ## Edits to files that have a mkgp2-pc patch (not moves)
 
+- clCSScenePlayDemo.cpp (12-23, lane 3): the two raw KartDriver offsets (0x238, 0x2D0) became effectsEnabled and localPlayer through typed locals; outside the patch hunks.
+- KartItem.cpp (12-23, lane 3): the call RaceVoice_SetEntryItemSlot became RaceVoice_SetHomingTarget (outside the patch hunks).
 - Sci2Card_BuildRetryReceiptLine.c and clGame.c (12-23, lane 3, for lane 2's PlayerData members): compiled with `-lang=c++` now (names kept: their static initializers are __sinit_*_c). clGame.c's source is unchanged; Sci2Card got an extern "C" block and `extern const` titles.
 - KartMovement members (12-23, lane 3): car.cpp calls movement->CalcMaxSpeed/CalcCurrentSpeed/CalcSpeedWithCoinBonus/GetWheelDrop/SetPosition/SetTravelProgress/TryJump/SyncPrevMatrices; its eight `extern ... KartMovement_*(void *...)` prototypes went.
 - KartMovement.cpp and clFlow.cpp (12-23, lane 3): `#pragma cplusplus off` / `reset` became `extern "C" {` / `}`; KartMovement.cpp also lost seven duplicate `extern const float lbl_806D96D0/D4/DC` and `g_suspParams` declarations inside those blocks (clang: different language linkage). The two port patches may need their context refreshed.

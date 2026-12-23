@@ -1,4 +1,6 @@
 #include "game/types/ItemObject.h"
+#include "game/Mtx_TransposeToMtx44.h"
+#include "game/MathLib.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/KartItem.h"
@@ -10,26 +12,16 @@ extern void Effect_KartOrbitSpark_Update(void);
 #include "game/DrawEffectHitFx.h"
 #endif
 extern unsigned char *DrawEffect_SpawnDirect(void (*fn)(void));
-extern void Vec3_Copy(void *dst, void *src);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern void Mtx_TransposeToMtx44(float *dst, void *src);
-#ifdef __MWERKS__
-extern void Mtx44_TransformVec3(void *out, float *m, Vec v);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Mtx44_TransformVec3(void *, float *, Vec *);
-static inline void Mtx44_TransformVec3_ByValue(void *out, float *m, Vec v) { Mtx44_TransformVec3(out, m, &v); }
+static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec *)out, m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
-#endif
-extern float Mtx44_GetYawOfPosZ(float *m);
-extern float BuildOrientationFromYaw(float a);
 extern float g_superStarRiseAccel;
 extern float g_superStarFadeHeight;
 extern float g_superStarVelDecay;
 
 void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
 {
-    float m[16];
+    float m[4][4];
     Vec v;
     unsigned char *e;
 
@@ -64,7 +56,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
     if (sub->timers[0] == 0) {
         e = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
         if (e) {
-            Vec3_Copy(e + 0x8C, &self->position);
+            Vec3_Copy((Vec *)(e + 0x8C), &self->position);
             *(void **)(e + 0x11C) = sub->driver;
         }
         sub->timers[0] = 5;
@@ -105,7 +97,6 @@ extern void Item_RenderHandheldByCharacter(ItemObject *, Vec *, Vec *, int, floa
 static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *self, Vec pos, Vec rot, int flag, float scale) { Item_RenderHandheldByCharacter(self, &pos, &rot, flag, scale); }
 #define Item_RenderHandheldByCharacter Item_RenderHandheldByCharacter_ByValue
 #endif
-extern void Mtx44_Inverse_GaussJordan(float *dst, float *src);
 extern void SpriteSlot_InitNonLoop(void *slot, unsigned char id);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 #ifdef __MWERKS__
@@ -116,7 +107,6 @@ extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
-extern void Vec3_Add_DestFirst(Vec *dst, void *a, void *b);
 extern void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
 extern unsigned int g_superStarSpriteClass;
 extern float g_superStarHandScale;
@@ -134,7 +124,7 @@ static inline void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets 
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
         self->sprite.alpha = 1.0f;
         if (sub->driver) {
-            float m[16];
+            float m[4][4];
             Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->driver));
             Mtx44_Inverse_GaussJordan(m, m);
             Mtx44_TransformVec3(&sub->anchor, m, self->position);

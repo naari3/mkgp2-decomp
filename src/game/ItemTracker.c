@@ -1,5 +1,6 @@
 /* Acquire, phase and release an item's slot in the race contact registry. */
 #include "game/types/ItemObject.h"
+#include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/RaceContextSlot.h"
 
@@ -147,7 +148,6 @@ float *ItemObject_GetPositionPtr(ItemObject *item) {
 #include "game/ItemObjectAccess.h"
 #include "game/types/ItemObject.h"
 
-extern void Vec3_Copy(Vec *dst, const Vec *src);
 
 void ItemObject_WritePositionTo(ItemObject *item, const Vec *position)
 {
