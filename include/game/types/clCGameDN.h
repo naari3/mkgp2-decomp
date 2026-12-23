@@ -58,6 +58,7 @@ struct JumpGauge {
     ~JumpGauge();
     void Set(int n);
     JumpGauge();
+    void Update(clCarObject *car);
 };
 
 struct GridSlot { int age; float x,y; int pad; };
@@ -78,6 +79,7 @@ struct LandingGrid {
     GridCell cells[15];
     GridCell cells2[15];
     LandingGrid(const char *m0, const char *m1, const Vec3 *pos, const float *xs, const float *ys);
+    void Update();
 };
 
 struct clCGameDN : clCGame {

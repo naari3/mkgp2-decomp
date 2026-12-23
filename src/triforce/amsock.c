@@ -618,7 +618,7 @@ u8 NetSock_AcceptRequest(s32 mask, u32 s, u32 addr, u32 addrlen) {
 }
 
 s32 NetSys_GetNetSerial(char* out) {
-    u8 id = NetRequest0(0x80000000, 0x301);
+    u8 id = NetRequest0(NET_FIND_REVERSE, 0x301);
     NetPacket* p;
 
     if (id == 0) {
@@ -670,7 +670,7 @@ s32 NetSys_GetMediaSerial(char* out) {
 }
 
 s32 NetSys_GetNetVersion(u16* a, u16* b) {
-    u8 id = NetRequest0(0x80000000, 0x101);
+    u8 id = NetRequest0(NET_FIND_REVERSE, 0x101);
     NetPacket* p;
 
     if (id == 0) {

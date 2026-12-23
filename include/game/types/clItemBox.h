@@ -55,6 +55,8 @@ struct clItemBox {
     int Debris();
     int Idle();
 #endif
+    bool IsPickedUp();
+    void ResetTimer();
 };
 
 #endif /* GAME_TYPES_CLITEMBOX_H */

@@ -218,6 +218,23 @@ SpritePairOwner_SetFrontPos	SetFrontPos__15SpritePairOwnerFff
 SpritePairOwner_Draw	Draw__15SpritePairOwnerFv
 SpritePairOwner_FadeOut	FadeOut__15SpritePairOwnerFv
 SpritePairOwner_FadeIn	FadeIn__15SpritePairOwnerFv
+ModelHandle_SetInstance	SetInstance__11ModelHandleFP10clNormal3D
+ModelHandle_DecRefcountToZero	DecRefcountToZero__11ModelHandleFv
+ModelHandle_IncRefcount	IncRefcount__11ModelHandleFv
+ModelHandle_GetInstance	GetInstance__11ModelHandleFv
+ModelHandle_GetArchive	GetArchive__11ModelHandleFv
+SpriteHandle_Draw	Draw__12SpriteHandleFv
+SpriteHandle_UpdateClipFlags	UpdateClipFlags__12SpriteHandleFv
+clItemBox_IsPickedUp	IsPickedUp__9clItemBoxFv
+clItemBox_ResetTimer	ResetTimer__9clItemBoxFv
+Occluder_Init	Init__8OccluderFPC4Vec3PC4Vec3PC4Vec3PC4Vec3
+FaceDrawModel_Draw	Draw__13FaceDrawModelFv
+ItemAliasSprite_SetItem	SetItem__15ItemAliasSpriteFi
+ResCtrl_IsOnScreen	IsOnScreen__7ResCtrlFv
+clAreaData_Append	Append__10clAreaDataFP10clAreaData
+JumpGauge_Update	Update__9JumpGaugeFP11clCarObject
+LandingGrid_Update	Update__11LandingGridFv
+clCSOrgKartModel_SetViewOffset	SetViewOffset__16clCSOrgKartModelFff
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -557,6 +574,20 @@ clRsCard_Destroy	Destroy__8clRsCardFv
 LObjList_Destroy	__dt__8LObjListFv
 SceneModel_Init	__ct__8LObjListFPCcUc
 CObj_DebugVizPathFlush	DebugFlush__8clCameraFv
+KartItem_PlayHitSE_DifferentVictim	PlayHitSE__11clCarObjectFP10KartDriveri
+CarObject_OnItemHit	ApplyIncomingItem__11clCarObjectFP10ItemObjecti
+KartItem_Dtor	__dt__11clCarObjectFv
+CarObjectManager_Dtor	__dt__12clCollPlayerFv
+clCarObject_dtor	@12@__dt__11clCarObjectFv
+KartItem_PlayHitSE_DifferentVictim_AdjThunk	@12@PlayHitSE__11clCarObjectFP10KartDriveri
+KartItem_ApplyEffectToVictim_AdjThunk	@12@ApplyIncomingItem__11clCarObjectFP10ItemObjecti
+KartItem_TryDropCoinsAndPlaySE	GrantItem__11clCarObjectFiUc (now a member, car.cpp)
+KartItem_TryCancelIfDropAllowed	CancelItem__11clCarObjectFv (now a member, car.cpp)
+KartItem_TryDropCoinsAndPlaySE_AdjThunk	@12@GrantItem__11clCarObjectFiUc
+clCarObject_CancelItem	@12@CancelItem__11clCarObjectFv
+KartItem_ApplyImpactReflectAndDampVelocity	Respond__11clCarObjectFPfPfPf (now a member, car.cpp)
+KartItem_OnKartHit	Collide__11clCarObjectFP10KartDriver (now a member, car.cpp)
+clCarObject_Collide	@12@Collide__11clCarObjectFP10KartDriver
 ```
 
 ## Kept as they are (12-23)
@@ -642,3 +673,17 @@ Offset- or number-style names left alone, and why:
   HSD_JObj_803B94C4 / HSD_JObj_803B94D0 -> zero_vec / unit_scale (symbols.txt
   `zero_vec$3074`); robj.c HSD_RObj_80406E74 -> col_scale_tracks (the three
   track ids fed with the matrix column lengths). These were Melee addresses.
+- NetResetState (include/triforce/net_reset_state.h, 12-23 lane 1): the block
+  at g_amNet + 0x24 that Net_GetResetState returns. NetState's param, pad28,
+  cb[4] and pad3C became `NetResetState rs` (status, memBase, cb[4], kind,
+  error, word20..28); amsrv.c's `u32* base` indexing and acLib's partial
+  `ResetState` struct use it (ResetState is gone). Net_GetResetState now
+  returns NetResetState*.
+- car.cpp (12-23, lane 1): the kart's speed effect is SpeedInitOwner (ef_speed.cpp)
+  in clCarObject.h and CarObject.h too, not EffectSpeed; symbol
+  __dt__20AIOwn<11EffectSpeed>Fv -> __dt__23AIOwn<14SpeedInitOwner>Fv.
+- car.cpp: its CarSubObject view is C7ItemOwners (CarBodyDamage.cpp), constructor (void *kart); symbol
+  __dt__21AIOwn<12CarSubObject>Fv -> __dt__21AIOwn<12C7ItemOwners>Fv where it appears.
+- include/game/types/ClStr.h: ClStr is now a typedef of std::_RefCountedPtr<char, std::_Array<char> >
+  (MSL); car.cpp calls its constructor as __ct__Q23std34_RefCountedPtr<c,Q23std9_Array<c>>FPc
+  (bound to SharedPtr_Init until STLContainer.cpp carries that name).

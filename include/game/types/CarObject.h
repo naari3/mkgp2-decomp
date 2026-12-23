@@ -16,7 +16,7 @@ struct InputCmd;
 struct PlayCamera;
 struct KartEffectFadeTransit;
 struct EffectSteering;
-struct EffectSpeed;
+struct SpeedInitOwner;
 struct WarpAutoRun;
 struct CollisionObject;
 struct ItemStateBlock;
@@ -41,7 +41,7 @@ struct CarObject {
     /* 0x03C */ struct KartEffectFadeTransit *fade;
     /* 0x040 */ struct ItemStateBlock *stateBlock;
     /* 0x044 */ struct EffectSteering *steering;
-    /* 0x048 */ struct EffectSpeed *speed;
+    /* 0x048 */ struct SpeedInitOwner *speed;
     /* 0x04C */ struct ItemEffectTable *effectTable;
     /* 0x050 */ struct ItemSecondaryLane *secondary;
     /* 0x054 */ struct WarpAutoRun *autoRun;

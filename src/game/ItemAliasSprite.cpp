@@ -89,13 +89,13 @@ static inline int ResolveItem(int item, signed char *alias) {
     }
     return g_itemDescriptors[index].spriteId;
 }
-extern "C" void ItemAliasSprite_SetItem(ItemAliasSprite *self,int item) {
-    self->item=item;
-    if (!((item>0 && item<0x115) || (item>0x115 && item<0x137))) self->item=0;
+void ItemAliasSprite::SetItem(int item) {
+    this->item=item;
+    if (!((item>0 && item<0x115) || (item>0x115 && item<0x137))) this->item=0;
     if (item>0x115 && item<0x137) {
-        self->resource=sAliasSpriteIds[item-0x115];
-        self->alias=0;
-    } else self->resource=ResolveItem(self->item,&self->alias);
+        this->resource=sAliasSpriteIds[item-0x115];
+        this->alias=0;
+    } else this->resource=ResolveItem(this->item,&this->alias);
 }
 ItemAliasSprite::~ItemAliasSprite() {
     for(int i=0;i<2;++i) SpriteHandle_Destroy(handles[i]);

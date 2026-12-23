@@ -302,14 +302,12 @@ double sin(double);
 void clItemBoxResponder_DrawDebrisParticle(DebrisParticle *p);
 }
 
-extern "C" bool clItemBox_IsPickedUp(clItemBox *self)
-{
-    return self->state == 3;
+bool clItemBox::IsPickedUp() {
+    return this->state == 3;
 }
 
-extern "C" void clItemBox_ResetTimer(clItemBox *self)
-{
-    self->timer = 0.0f;
+void clItemBox::ResetTimer() {
+    this->timer = 0.0f;
 }
 
 int clItemBox::PopOut()

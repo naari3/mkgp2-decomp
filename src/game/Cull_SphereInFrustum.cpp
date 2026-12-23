@@ -18,6 +18,7 @@ struct Occluder {
     float radius;
 
     inline Occluder(const Vec3f *a, const Vec3f *b, const Vec3f *c, const Vec3f *d);
+    Occluder * Init(const Vec3f *a, const Vec3f *b, const Vec3f *c, const Vec3f *d);
 };
 #include "game/types/HSD_DObj.h"
 #include "game/types/HSD_PObj.h"
@@ -50,7 +51,6 @@ unsigned char Occluder_ProjectToView(OccluderShape *s);
 void Occluder_FreeAll(void);
 void Occluder_CollectFromJObj(HSD_JObj *jobj);
 void Frustum_Build(float *frustum, float fovy, float aspect, float zfar, float znear);
-Occluder *Occluder_Init(Occluder *o, const Vec3f *a, const Vec3f *b, const Vec3f *c, const Vec3f *d);
 
 }
 
@@ -270,7 +270,7 @@ void operator delete(void *p);
 
 inline Occluder::Occluder(const Vec3f *a, const Vec3f *b, const Vec3f *c, const Vec3f *d)
 {
-    Occluder_Init(this, a, b, c, d);
+    this->Init(a, b, c, d);
 }
 
 static inline HSD_PObj *DObjPObj(HSD_DObj *d)
@@ -423,21 +423,20 @@ static inline void OccVecSet(Vec3f *dst, const Vec3f *src)
 
 /* Occluder from four corner points: stores the quad and a bounding sphere
  * (center of the AABB, radius to its max corner). */
-extern "C" Occluder *Occluder_Init(Occluder *o, const Vec3f *a, const Vec3f *b, const Vec3f *c, const Vec3f *d)
-{
+Occluder * Occluder::Init(const Vec3f *a, const Vec3f *b, const Vec3f *c, const Vec3f *d) {
     OccVec mx;
     OccVec mn;
 
-    o->next = 0;
-    o->activeNext = 0;
-    o->center.x = 0.0f;
-    o->center.y = 0.0f;
-    o->center.z = 0.0f;
-    o->radius = 0.0f;
-    OccVecSet(&o->shape.pts[0], a);
-    OccVecSet(&o->shape.pts[1], b);
-    OccVecSet(&o->shape.pts[2], c);
-    OccVecSet(&o->shape.pts[3], d);
+    this->next = 0;
+    this->activeNext = 0;
+    this->center.x = 0.0f;
+    this->center.y = 0.0f;
+    this->center.z = 0.0f;
+    this->radius = 0.0f;
+    OccVecSet(&this->shape.pts[0], a);
+    OccVecSet(&this->shape.pts[1], b);
+    OccVecSet(&this->shape.pts[2], c);
+    OccVecSet(&this->shape.pts[3], d);
     mx = *(const OccVec *)a;
     mn = mx;
     OccVecMax(&mx, b);
@@ -446,10 +445,10 @@ extern "C" Occluder *Occluder_Init(Occluder *o, const Vec3f *a, const Vec3f *b, 
     OccVecMin(&mn, c);
     OccVecMax(&mx, d);
     OccVecMin(&mn, d);
-    o->center.x = 0.5f * (mx.v[0] + mn.v[0]);
-    o->center.y = 0.5f * (mx.v[1] + mn.v[1]);
-    o->center.z = 0.5f * (mx.v[2] + mn.v[2]);
-    Vec3_Subtract((Vec3f *)&mx, &o->center, (Vec3f *)&mx);
-    o->radius = Vec3_Magnitude((Vec3f *)&mx);
-    return o;
+    this->center.x = 0.5f * (mx.v[0] + mn.v[0]);
+    this->center.y = 0.5f * (mx.v[1] + mn.v[1]);
+    this->center.z = 0.5f * (mx.v[2] + mn.v[2]);
+    Vec3_Subtract((Vec3f *)&mx, &this->center, (Vec3f *)&mx);
+    this->radius = Vec3_Magnitude((Vec3f *)&mx);
+    return this;
 }

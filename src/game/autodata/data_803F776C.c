@@ -6,7 +6,7 @@
 #include "game/autodata.h"
 
 #include "game/types/hsd_desc.h"
-extern void CarObjectManager_Dtor();
+extern void __dt__12clCollPlayerFv();
 extern void ExplosionTumble_Update();
 extern void ItemEffectDamp_Dtor();
 extern void ItemEffectDamp_Init();

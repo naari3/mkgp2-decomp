@@ -55,10 +55,10 @@ s32 AmSrv_InitLinkB(u32* cfg) {
 s32 AmSrv_SetStateWords9And10(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
-    u32* base = Net_GetResetState();
+    NetResetState* rs = Net_GetResetState();
 
-    base[9] = BSWAP32(req->result);
-    base[10] = BSWAP32(req->arg[0]);
+    rs->word24 = BSWAP32(req->result);
+    rs->word28 = BSWAP32(req->arg[0]);
     REPLY(rsp, req);
     NetChan_Reply(ch);
     return 1;
@@ -79,11 +79,11 @@ static inline void StoreSwappedWord(u32* dest, u32 value) {
 s32 AmSrv_WriteMemBlock(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
-    u32* base = Net_GetResetState();
+    NetResetState* rs = Net_GetResetState();
     u32* p;
     int i;
 
-    StoreSwappedWord(p = PacketWordAddress(req, base[1]), req->arg[0]);
+    StoreSwappedWord(p = PacketWordAddress(req, rs->memBase), req->arg[0]);
     for (i = 1; i < 6; ++i) {
         p[i] = BSWAP32(req->arg[i]);
     }
@@ -106,8 +106,8 @@ s32 AmSrv_WriteMemBlock(u8 ch) {
 s32 AmSrv_ReadMemBlock(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
-    u32* base = Net_GetResetState();
-    u32 addr = base[1] + BSWAP32(req->result);
+    NetResetState* rs = Net_GetResetState();
+    u32 addr = rs->memBase + BSWAP32(req->result);
     u32* p = (u32*)(addr & ~3);
 
     rsp->result = BSWAP32(p[0]);
@@ -132,12 +132,12 @@ s32 AmSrv_ReadMemBlock(u8 ch) {
 s32 AmSrv_ReadStateWord(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
-    u32* base = Net_GetResetState();
+    NetResetState* rs = Net_GetResetState();
 
     u32 idx = BSWAP32(req->result);
 
-    rsp->result = BSWAP32(base[0]);
-    rsp->arg[0] = BSWAP32(base[idx + 2]);
+    rsp->result = BSWAP32(rs->status);
+    rsp->arg[0] = BSWAP32(((u32*)rs->cb)[idx]);
     REPLY(rsp, req);
     NetChan_Reply(ch);
     return 1;
@@ -146,9 +146,9 @@ s32 AmSrv_ReadStateWord(u8 ch) {
 s32 AmSrv_SetStateWord7(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
-    u32* base = Net_GetResetState();
+    NetResetState* rs = Net_GetResetState();
 
-    base[7] = BSWAP32(req->result);
+    rs->error = BSWAP32(req->result);
     REPLY(rsp, req);
     NetChan_Reply(ch);
     return 1;
@@ -157,14 +157,14 @@ s32 AmSrv_SetStateWord7(u8 ch) {
 s32 AmSrv_WriteMem32(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
-    u32* base = Net_GetResetState();
-    u32 addr = base[1] + BSWAP32(req->result);
+    NetResetState* rs = Net_GetResetState();
+    u32 addr = rs->memBase + BSWAP32(req->result);
 
     if (addr & 3) {
         rsp->result = 0;
     } else {
         *(u32*)addr = BSWAP32(req->arg[0]);
-        rsp->result = BSWAP32(base[0]);
+        rsp->result = BSWAP32(rs->status);
     }
     REPLY(rsp, req);
     NetChan_Reply(ch);
@@ -174,14 +174,14 @@ s32 AmSrv_WriteMem32(u8 ch) {
 s32 AmSrv_ReadMem32(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
-    u32* base = Net_GetResetState();
-    u32 addr = base[1] + BSWAP32(req->result);
+    NetResetState* rs = Net_GetResetState();
+    u32 addr = rs->memBase + BSWAP32(req->result);
 
     if (addr & 3) {
         rsp->result = 0;
         rsp->arg[0] = 0;
     } else {
-        rsp->result = BSWAP32(base[0]);
+        rsp->result = BSWAP32(rs->status);
         rsp->arg[0] = BSWAP32(*(u32*)addr);
     }
     REPLY(rsp, req);
@@ -192,10 +192,10 @@ s32 AmSrv_ReadMem32(u8 ch) {
 s32 AmSrv_SetMemBase(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
-    u32* base = Net_GetResetState();
+    NetResetState* rs = Net_GetResetState();
 
-    base[1] = BSWAP32(req->result);
-    rsp->result = BSWAP32(base[0]);
+    rs->memBase = BSWAP32(req->result);
+    rsp->result = BSWAP32(rs->status);
     REPLY(rsp, req);
     NetChan_Reply(ch);
     return 1;
@@ -204,18 +204,18 @@ s32 AmSrv_SetMemBase(u8 ch) {
 s32 AmSrv_SetStateFlags_Cmd3(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
-    u32* base = Net_GetResetState();
+    NetResetState* rs = Net_GetResetState();
 
-    *(u16*)((u8*)base + 0x18) = BSWAP16(req->flags);
+    rs->kind = BSWAP16(req->flags);
     return 1;
 }
 
 s32 AmSrv_SetStateFlags_Cmd2(u8 ch) {
     NetPacket* req = NetChan_RxPacketByIndex(ch);
     NetPacket* rsp = NetChan_TxPacketByIndex(ch);
-    u32* base = Net_GetResetState();
+    NetResetState* rs = Net_GetResetState();
 
-    *(u16*)((u8*)base + 0x18) = BSWAP16(req->flags);
+    rs->kind = BSWAP16(req->flags);
     return 1;
 }
 
