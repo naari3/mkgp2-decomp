@@ -438,9 +438,7 @@ config.libs = [
         "cflags": cflags_base,
         "progress_category": "game",
         "objects": [
-            Object(Matching, "init/__check_pad3.c"),
             Object(Matching, "init/__start.c", extra_cflags=["-i src/Runtime.PPCEABI.H/include"]),
-            Object(Matching, "init/debug_bba.c"),
             Object(Matching, "init/__ppc_eabi_init.c"),
         ],
     },
@@ -450,8 +448,6 @@ config.libs = [
         "cflags": cflags_base,
         "progress_category": "sdk",
         "objects": [
-            Object(Matching, "init/__init_hardware.c"),
-            Object(Matching, "init/__flush_cache.c"),
             Object(Matching, "init/memset_returning_dst.c"),
             Object(Matching, "init/memcpy_bytewise.c"),
             Object(Matching, "init/__exception.s"),
