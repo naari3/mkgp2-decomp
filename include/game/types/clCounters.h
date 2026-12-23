@@ -16,11 +16,16 @@ extern "C" void MemoryManager_TimedFree(void *p);
  *   CLCOUNTERS_INLINE_BASE_DTOR               ~clCounterInterface() inline;
  *   CLINTCOUNTER_DTOR_KEY                     ~clIntCounter() is the key
  *       function instead of _key2 (game/clEzMenu.cpp defines it).
- * The base class is types/clCounterInterface.h. game/NamCamCounters.h and
- * types/clFloatCounter.h are still separate variants with inline
- * destructors: their units build with -sym on, which files each weak
- * destructor's .text under the header that defines it.
+ *   CLCOUNTERS_INLINE_DTORS                   all three destructors inline,
+ *       no _key2 (game/NamCamCounters.h).
+ * The base class is types/clCounterInterface.h. types/clFloatCounter.h is
+ * still a separate float counter with inline destructors (members named
+ * t / value / speed) for HitMessageOverlay.cpp, whose -sym on build files
+ * each weak destructor's .text under the header that defines it.
  */
+#ifdef CLCOUNTERS_INLINE_DTORS
+#define CLCOUNTERS_INLINE_BASE_DTOR
+#endif
 #include "game/types/clCounterInterface.h"
 
 /* Fade helper variant with three floats (vtable __vt__14clFloatCounter). */
@@ -34,7 +39,11 @@ struct clFloatCounter : clCounterInterface {
 #else
     clFloatCounter() : x(0.0f), y(0.0f), z(0.0f) {}
 #endif
+#ifdef CLCOUNTERS_INLINE_DTORS
+    virtual ~clFloatCounter() {}
+#else
     virtual void _key2();
+#endif
     float Value();                       /* Tween_GetValue */
     void Set(float from, float to, short dur); /* Tween_Set */
 };
@@ -48,7 +57,9 @@ struct clIntCounter : clCounterInterface {
 #else
     clIntCounter() : x(0), y(0), z(0) {}
 #endif
-#ifdef CLINTCOUNTER_DTOR_KEY
+#if defined(CLCOUNTERS_INLINE_DTORS)
+    virtual ~clIntCounter() {}
+#elif defined(CLINTCOUNTER_DTOR_KEY)
     virtual ~clIntCounter();
     static void operator delete(void *p) { MemoryManager_TimedFree(p); }
 #else
