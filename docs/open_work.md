@@ -198,6 +198,10 @@ KartPreview. Left there, with the reason:
   clMnYesNoWindow's g_yesNoHideButtonText (0x806D14A0).
 - Shared singletons (g_drawManager, g_raceCamera, g_lakituStartAnimDone):
   several users, owner not decided.
+- DbgMenu .bss 0x80638068..0x80638300 (g_dbgParticleUsed, the akabei and
+  joutyuu PaletteSets): only DbgMenu uses it, but the two PaletteSets are
+  0x50 apart while the code reads only 0x14 bytes of the struct (pal,
+  count, rgb, ci, color), so the rest of the type is unknown (12-23).
 Done for text 0x801D0000 and up (lane 2, 12-18): clMnSetting, clMnLabel,
 clMnPopup, clMnYesNoWindow, ItemDisplay, CardSession, CoinMilage (.sbss and
 .bss), CreditHud, clButtonLamp, EnemyItemTable, EnemyItemTableAux,
