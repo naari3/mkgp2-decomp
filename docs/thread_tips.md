@@ -8584,3 +8584,57 @@ both values from the table gives 16 words of difference (lane 3); any
 inline wrapper (x and y, the table pointer, the pair as a reference,
 parameters in either order) gives 10: X is loaded first, the table pointer
 takes r3 and the text pointer r4.
+
+## Register-allocation marks: forms tried (lane 2, 12-23)
+
+Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
+`build/GNLJ82/src/<unit>.o`; diffing against the .s mixes hex and decimal.
+
+- EffectSteering.c clActionDelay::Step (volatile out): `float out[1]`, a
+  struct holding the float, assignment apart from the declaration, the plain
+  form, and ESRing as a template `ESRingT<float>`: all keep `out` in f1 and
+  drop the stack frame (13 lines off).
+- ItemAliasSprite.cpp Draw (one-element range): `self = this` before or
+  after `DrawPrimarySprite(self)`, the helper returning `self`, and taking
+  `self` by reference all give 92 lines off.
+- NamCamFlow.cpp NamCam_TickCountdown: `UiSE_TimeVoice(--self->timer)`
+  (also `-= 1`, `= self->timer - 1`, through `int *`) is 5 lines off: the
+  target stores the decrement from r0 and reloads it into r3. The split
+  form `--self->timer; UiSE_TimeVoice(self->timer);` has that reload but
+  puts self in r26 instead of r31; moving `number` / `input` / `id`
+  declarations or making `finish` an int only brings it to 66..92 off.
+- PowItem.c: `sub->child = j = 0;` is an error in C (int to pointer);
+  `(ItemObject *)(j = 0)` matches without the `(long)` but is the same
+  trick. `j = 0;` beside `sub->child = 0;` (either order) loads the zero
+  into r0 again (15 lines off).
+- clDNStartDino.cpp SetEmberPosition: the velocity is reloaded in every
+  natural form; only the FPR choice differs (26 lines off). Scaling a copy
+  of g_emberScale, `sx *= vel.x`, or no locals at all do not help.
+- clEnemyRunInterface.cpp apply_push: copying self->push with set_vector,
+  member by member, or as a whole struct lets MWCC drop the stores that
+  set_vector overwrites (12 lines short).
+- RaceVoice.cpp `_p14` (RaceVoice_FindEntryByPlayer): calling the
+  definition directly inlines it into RaceVoice_TickMidRaceCall (1638
+  lines against 1431). `#pragma push` / `auto_inline off` / `pop` around
+  the definition matches byte for byte; 1 to 8 compiled-out `((void)0);`
+  in it do not stop the inlining in this C++ unit. Since the function lies
+  in front of its caller and is a call in the target, check the unit
+  boundary first (see "Lead for the `auto_inline off` pragmas" above); the
+  `_p47` and `_p50` marks are the same case.
+- ThinkBoxCreate.cpp Pair (scaleOffset): indexing both `Read_U32[kart]`
+  and `EnemyParam_GetKartSpeedScales()[kart]` already shares one `slwi`,
+  but the offset takes r24 instead of r26 (6 lines off), also with the
+  start-phase locals scoped inside the `if`. Passing `imin * scale` straight
+  to PairSetSpeed reorders the products (20 off).
+- amnet.c / amnet_priv.h trace slot: `g_amNetTrace + (n & 7)`,
+  `[n % 8]`, `(n & 7) + g_amNetTrace`, and byte-pointer sums with either
+  operand first all leave `add` with the operands swapped.
+- car.cpp PerFrameStep mode snapshots: an inline that writes terrainL/R
+  through two out pointers (`&modeA`, `&modeB`) drops the stack slots and
+  the frame shrinks by 16 (246 off).
+- CardSave_Tick_CaptureAndStart.cpp: the plain struct copy
+  `g_backupData.player = g_playerData;` (directly or through `bk`) is
+  still far off with the real PlayerData type (186 lines shorter).
+- car.cpp PerFrameStep v_vb: `PfsVecSet(&v_nb, v_vb.x, v_vb.y, v_vb.z)`
+  and `v_nb = v_vb;` are 14 lines off; member stores, or locals read x,y,z
+  or z,y,x, are 12 off: only x and z of the copy swap f4 and f6.
