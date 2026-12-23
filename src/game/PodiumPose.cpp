@@ -29,7 +29,6 @@ typedef float (*MtxPtr)[4];
 #include "game/types/LObjList.h"
 
 extern "C" {
-extern const char lbl_80360BB4[0x9];
 const char *g_ceremonyJointNames[6] = {
     "ceremony_take2_1_joint",
     "ceremony_take2_2_joint",
@@ -63,7 +62,7 @@ const char *g_podiumCharacterNames[13] = {
     "donkey",
     "yoshi",
     "pacman",
-    lbl_80360BB4,
+    "mspacman",
     "monster",
     "waluigi",
     "mametch",
@@ -223,7 +222,6 @@ static const char *const sPoseJointFmt[12] = {
     "chara_3st_l_hand_joint", "chara_3st_r_hand_joint", "chara_other_l_hand_joint", "chara_other_r_hand_joint",
 };
 extern "C" {
-extern const char lbl_80360BB4[0x9] = "mspacman";
 extern const Vec3 g_podiumCamEyeAt[6] = {
     {0.0f, 20.0f, 36.5f},
     {0.0f, 13.0f, -28.0f},
