@@ -17,6 +17,7 @@ typedef struct NetTrace {
 } NetTrace;
 
 #include "triforce/net_packet.h"
+#include "triforce/net_reset_state.h"
 
 typedef struct NetChan {
     /* 0x00 */ NetPacket rx;
@@ -39,10 +40,7 @@ typedef s32 (*NetSendHook)(u8 ch);
 typedef struct NetState {
     /* 0x00 */ u32 numDev;
     /* 0x04 */ NetDev dev[2];
-    /* 0x24 */ u32 param;
-    /* 0x28 */ u32 pad28;
-    /* 0x2C */ void* cb[4];
-    /* 0x3C */ u8 pad3C[0x14];
+    /* 0x24 */ NetResetState rs;
     /* 0x50 */ u32 base[2];
     /* 0x58 */ u32 cfgA[10];
     /* 0x80 */ u32 cfgB[6];

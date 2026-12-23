@@ -642,3 +642,9 @@ Offset- or number-style names left alone, and why:
   HSD_JObj_803B94C4 / HSD_JObj_803B94D0 -> zero_vec / unit_scale (symbols.txt
   `zero_vec$3074`); robj.c HSD_RObj_80406E74 -> col_scale_tracks (the three
   track ids fed with the matrix column lengths). These were Melee addresses.
+- NetResetState (include/triforce/net_reset_state.h, 12-23 lane 1): the block
+  at g_amNet + 0x24 that Net_GetResetState returns. NetState's param, pad28,
+  cb[4] and pad3C became `NetResetState rs` (status, memBase, cb[4], kind,
+  error, word20..28); amsrv.c's `u32* base` indexing and acLib's partial
+  `ResetState` struct use it (ResetState is gone). Net_GetResetState now
+  returns NetResetState*.

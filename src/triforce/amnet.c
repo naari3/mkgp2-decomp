@@ -444,15 +444,15 @@ u32 Net_GetTimeout(void) {
     return g_amNet.timeout;
 }
 
-u32* Net_GetResetState(void) {
-    return &g_amNet.param;
+NetResetState* Net_GetResetState(void) {
+    return &g_amNet.rs;
 }
 
 s32 Net_SetCallback(u32 idx, void* cb) {
     if (idx > 3) {
         return 1;
     }
-    g_amNet.cb[idx] = cb;
+    g_amNet.rs.cb[idx] = cb;
     return 0;
 }
 
@@ -894,7 +894,7 @@ s32 Net_Init(u32 param) {
     u16 v;
 
     memset(&g_amNet, 0, sizeof(NetState));
-    g_amNet.param = param;
+    g_amNet.rs.status = param;
     g_amNet.timeout = 0x01000000;
     OSInitSemaphore(&g_amNet.sem, 1);
     memset(g_amNetChans, 0, sizeof(g_amNetChans));
