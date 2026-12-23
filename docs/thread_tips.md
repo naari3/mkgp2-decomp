@@ -6228,6 +6228,28 @@ order 0x8007C5DC, C5E0, C644, CABC, CC54. When a hand-written container
 helper has the size of an MSL member (0x478, 0x198, 0xD0 for `at`), try the
 real header first.
 
+clObjCollChecker.cpp (0x80207E3C, tried 12-23, not landed): with
+`std::vector<CollisionObject *> lists[2]` every function matches, the
+vector's destructor (0x64) follows the class destructor as in the target and
+`erase` (0xCC, `__vector_pod<unsigned long>::erase`) closes the unit. One
+thing is off: the out-of-line `vector()` that `__construct_array` needs
+(0x14) is emitted right after the class constructor, and the target has it
+after CollisionObject's constructor, just before `erase`. `-inline noauto`,
+`smart`, `on` and `deferred` do not move it; a list class derived from the
+vector with its own constructor defined last puts it there but makes the
+destructor 0x68. msl_cw25 defines `vector() {}` in the class; a header that
+defined it out of class would explain the target (it would be instantiated
+with `erase` at the end). The class header is included by seven other units,
+which would all have to become MSL units.
+
+clCGameDemoDN.cpp took the real vector with no other change (two renamed
+destructors). clCpop.cpp (TextRow's `PtrVec<TextManager *>`) also matches
+function for function with `std::vector`, but as an MSL unit it emits 0x10
+more bytes of .sdata and 0x10C more of .sdata2 than the target and
+tools/fix_at_keys.py cannot follow its `@N` labels (they move by 400 and
+459); it was left on types/PtrVec.h, which TextRow.h and
+anon_8021BC44Types.h (clCSSceneAccoladeTA.cpp) still use.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -7771,6 +7793,19 @@ with `--write`, moves a key to the unit's unnamed @M at that address. On 12-23
 it moved about 300 keys over 50 units; repeat build + check until nothing is
 fixable, then run extab_renumber on the changed units. Do not move a key
 whose name is already at its address: a .sdata2 literal can change size.
+
+Merged units keep each piece's own prototypes: CardCreate_Page declared
+DrawText 33 times. `python3 -I tools/repeat_decls.py FILE...` drops a later
+file-scope prototype that repeats an earlier one (same return and parameter
+types; names, `void`, `extern "C"` ignored; #if blocks left alone). On 12-23
+it took about 300 lines out of 35 units below 0x80140000 with the dol
+unchanged. Build, check the sha and run host_check after it.
+`python3 -I tools/reindent_flat.py FILE` clang-formats only the function and
+struct bodies that were pasted flush left (ColumnLimit 0, includes not
+sorted, the file's own function brace style); run it until it prints
+"none". It changes no code, but a file with a PC port patch then fails that
+patch's hunks, so leave patched files alone (CardCreate_Page, KartItem and
+Sci2Card_BuildRetryReceiptLine were done on 12-23).
 
 ## Free functions left as they are, and why (lane 2, 12-23)
 

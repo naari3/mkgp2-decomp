@@ -149,7 +149,7 @@ struct KartDriver {
     /* 0x380 */ struct KartHelper *rubStar;  /* clRubStar */
 #ifdef __cplusplus
     /* KartDriver_New_Full; start is the start matrix. */
-    KartDriver(int disp, int chara, void *start, int a, int b, int c);
+    KartDriver(int disp, int chara, void *start, int slot, int a22C, int mode);
     KartDriver(); /* KartDriver_New_Empty */
     void Init();  /* DisplayStruct_Init: clears the members */
     ~KartDriver(); /* link name KartDriver_Dtor */
@@ -170,7 +170,7 @@ struct KartDriver {
     int SetWheel3TranslateY(float y);
     int SetTireYaw(float value);
     int SetTirePitchAndPropeller(float pitch);
-    int InitFull(int id,int characterId,float (*matrix)[4],int slot,int a8,int mode);
+    int InitFull(int id,int characterId,float (*matrix)[4],int slot,int a22C,int mode);
 #endif
 };
 

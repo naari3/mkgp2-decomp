@@ -1,5 +1,6 @@
 /* Triforce AM baseboard access over EXI. */
 #include <dolphin.h>
+#include "triforce/amexi.h"
 #include <dolphin/exi.h>
 
 static OSSemaphore Sem;

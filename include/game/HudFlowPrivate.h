@@ -3,6 +3,7 @@
 #include "game/ItemDisplay.h"
 
 #include "game/clsound/ClSound.h"
+#include "game/GameIds.h"
 struct HudDeleteView { virtual ~HudDeleteView(); };
 #include "game/types/clSceneInterface.h"
 struct HudRoot {
@@ -25,5 +26,15 @@ clSceneInterface *clCSSceneAccolade_Create(); clSceneInterface *clCSSceneGetTitl
 void SetTableVariant(int); unsigned char has_title_changed();
 void MemoryManager_TimedFree(void *);
 }
+/* The result screens' music: the system-select stream, started at its
+ * configured volume, unless it is already playing. */
+static inline void ResultBgm_Play() {
+    ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
+    clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
+}
+static inline void ResultBgm_Ensure() {
+    if (!clStream_IsPlaying(BGM_SYS_SLT)) ResultBgm_Play();
+}
+
 #endif
 

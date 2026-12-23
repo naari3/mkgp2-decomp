@@ -604,6 +604,9 @@ static inline void PrintRendererStatistics(const char *format, CourseEnvironment
 int CourseEnvironment::Load(int course) {
     const char *strings = "test_course_ph_pos_a_joint";
     ZoneObject *o;
+    /* The zone and object tables (CourseEnvironment_tables.inc) are read
+     * through this one pool base: naming each table makes the compiler
+     * load every address separately (tried 12-23, Load then differs). */
     char *tables = (char *)g_courseZoneObjectLists;
     CourseEnvironment *slotOwner;
     const char **names;
@@ -620,7 +623,7 @@ int CourseEnvironment::Load(int course) {
     if (g_cupId == CUP_PC) this->objects = GetCourseObjectTable();
     else if (g_cupId == CUP_RB) this->objects = GetCourseObjectTable();
     else if (g_gameMode != GAMEMODE_VS) this->objects = GetCourseObjectTable();
-    else this->objects = (CourseObject *)(tables + 0x1790);
+    else this->objects = (CourseObject *)(tables + 0x1790); /* g_courseObjects_vs */
     if (this->objects) {
         for (int i = 0; this->objects[i].filename; ++i) {
             ProcessSystemTick(0);
@@ -636,26 +639,26 @@ int CourseEnvironment::Load(int course) {
     if (g_cupId == CUP_YI || g_cupId == CUP_DN || g_cupId == CUP_YI_CHALLENGE) {
         if (g_cupId == CUP_DN) {
             if (!g_longRoundFlag) {
-                if (!g_reverseRoundFlag) this->zones = (CourseZone *)(tables + 0x1330);
-                else this->zones = (CourseZone *)(tables + 0x13D0);
+                if (!g_reverseRoundFlag) this->zones = (CourseZone *)(tables + 0x1330); /* g_courseZones_DN_short */
+                else this->zones = (CourseZone *)(tables + 0x13D0); /* g_courseZones_DN_short_reverse */
             } else if (g_gameMode != GAMEMODE_VS) {
-                if (!g_reverseRoundFlag) this->zones = (CourseZone *)(tables + 0x1470);
-                else this->zones = (CourseZone *)(tables + 0x1538);
+                if (!g_reverseRoundFlag) this->zones = (CourseZone *)(tables + 0x1470); /* g_courseZones_DN_long */
+                else this->zones = (CourseZone *)(tables + 0x1538); /* g_courseZones_DN_long_reverse */
             } else {
-                if (!g_reverseRoundFlag) this->zones = (CourseZone *)(tables + 0x1600);
-                else this->zones = (CourseZone *)(tables + 0x16C8);
+                if (!g_reverseRoundFlag) this->zones = (CourseZone *)(tables + 0x1600); /* g_courseZones_DN_long_vs */
+                else this->zones = (CourseZone *)(tables + 0x16C8); /* g_courseZones_DN_long_vs_reverse */
             }
         }
         if (g_cupId == CUP_YI) {
             if (!g_longRoundFlag) {
-                if (!g_reverseRoundFlag) this->zones = (CourseZone *)(tables + 0x738);
-                else this->zones = (CourseZone *)(tables + 0x8A0);
+                if (!g_reverseRoundFlag) this->zones = (CourseZone *)(tables + 0x738); /* g_courseZones_YI_short */
+                else this->zones = (CourseZone *)(tables + 0x8A0); /* g_courseZones_YI_short_reverse */
             } else {
-                if (!g_reverseRoundFlag) this->zones = (CourseZone *)(tables + 0xA08);
-                else this->zones = (CourseZone *)(tables + 0xC38);
+                if (!g_reverseRoundFlag) this->zones = (CourseZone *)(tables + 0xA08); /* g_courseZones_YI_long */
+                else this->zones = (CourseZone *)(tables + 0xC38); /* g_courseZones_YI_long_reverse */
             }
         }
-        if (g_cupId == CUP_YI_CHALLENGE) this->zones = (CourseZone *)(tables + 0x738);
+        if (g_cupId == CUP_YI_CHALLENGE) this->zones = (CourseZone *)(tables + 0x738); /* g_courseZones_YI_short */
         used = 0;
         nextSlot = this;
         CourseZone *zone;

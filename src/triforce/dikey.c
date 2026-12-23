@@ -1,12 +1,12 @@
 /* Triforce DI command key exchange. */
 #include <dolphin.h>
+#include "triforce/dikey.h"
+#include "triforce/random.h"
 #include <dolphin/hw_regs.h>
 
 #include "triforce/dvdlow_private.h"
 
 extern BOOL __OSInIPL;
-extern u32 AmRand_Range(u32 min, u32 max);
-extern BOOL AmRand_Chance(u32 num, u32 den);
 
 static u32 KeyReady = TRUE;
 static BOOL KeyDone0;

@@ -1,4 +1,5 @@
 #include "game/types/WeatherSystem.h"
+#include "game/GameIds.h"
 #include "game/Scene3D.h"
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
@@ -1729,7 +1730,7 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
     car = 0;
     path = p;
     GetStartPosition(startSlot, &pos.x, &pos.y, &pos.z);
-    if ((int)g_ccClass == 2) {
+    if ((int)g_ccClass == CCCLASS_150) {
         car = new clCarObject(6, 0, pos.x, pos.z, GetCourseStartYaw(), RIGetCC(), 0, 0, 5, 0, 0);
     } else {
         car = new clCarObject(6, 0, pos.x, pos.z, GetCourseStartYaw(), RIGetCC(), 0, 0, -1, 0, 0);

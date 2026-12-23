@@ -190,7 +190,6 @@ void ShadowBillboard_SetFixedPosition(ShadowBillboard *sb, const Vec3f *v)
 
 extern struct clScreenEffect *g_screenEffect; /* camera effect singleton */
 
-void CObj_GetEyePosition(void *scene, Vec3f *out);
 #include "game/TransitionEffect.h"
 #include "game/MemoryManager_Alloc.h"
 
@@ -198,7 +197,6 @@ void CObj_GetEyePosition(void *scene, Vec3f *out);
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 void CObj_ApplyViewport(void *cobj, Vec3f *pos);
-float *CObj_GetViewMatrix_Cached(void *scene);
 void CObj_LinePath_Step(void *cobj, float (*m)[4], float a, float b, float c);
 void CObj_LoadIntoGX(void *cobj, Vec3f *pos);
 void CObj_SetWorldMatrix(void *cobj, float (*m)[4]);
@@ -309,7 +307,6 @@ struct LineCam;
 void ShadowBillboard_Tick(struct ShadowBillboard *sb, struct LineCam *lineCam, void *worldObj);
 void ShadowBillboard_StepSimple(struct ShadowBillboard *sb, void *lineCam, void *worldObj);
 void Camera_RotateByYaw(PlayCamera *cam, float yaw);
-void Mtx34_Orthonormalize(float (*m)[4]);
 #include "game/types/Mtx34Orthonormalize.h"
 
 /* --- function bodies --- */

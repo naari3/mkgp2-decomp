@@ -1,4 +1,5 @@
 #include "game/CardRewardPickersPrivate.h"
+#include "game/GameIds.h"
 
 /* Card reward pickers and their tables (0x80209330..0x80209FA4), one file:
  * the five former units share the helpers below and the .data tables. */
@@ -264,7 +265,7 @@ void CardReward_RollRandomItem(void) {
     const int *tbl;
     int n;
     int round = g_roundIndex;
-    if (g_ccClass == 2) {
+    if (g_ccClass == CCCLASS_150) {
         if (round >= 4) {
             tbl = g_cardRewardLateRoundItems;
             n = 14;

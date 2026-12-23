@@ -142,9 +142,9 @@ void clCSAnim::update(float x, float y, float alpha) {
              * (docs/regalloc_patterns.md, csAnim section): the colour start values are
              * named locals declared before the position results, and each float -> int
              * conversion is a statement of its own, in r, g, b, a order, before the stores. */
-            float s10;
-            float s14;
-            float s18;
+            float scaleX;
+            float scaleY;
+            float rot;
             float r0;
             float g0;
             float b0;
@@ -161,9 +161,9 @@ void clCSAnim::update(float x, float y, float alpha) {
             g0 = k->g;
             b0 = k->b;
             a0 = k->a;
-            s10 = k->scaleX + t * (k2->scaleX - k->scaleX);
-            s14 = k->scaleY + t * (k2->scaleY - k->scaleY);
-            s18 = k->rotation + t * (k2->rotation - k->rotation);
+            scaleX = k->scaleX + t * (k2->scaleX - k->scaleX);
+            scaleY = k->scaleY + t * (k2->scaleY - k->scaleY);
+            rot = k->rotation + t * (k2->rotation - k->rotation);
             ir = (int)(255.0f * (r0 + t * (k2->r - r0)));
             ig = (int)(255.0f * (g0 + t * (k2->g - g0)));
             ib = (int)(255.0f * (b0 + t * (k2->b - b0)));
@@ -172,9 +172,9 @@ void clCSAnim::update(float x, float y, float alpha) {
             this->res.x = qx + x;
             this->res.y = qy + y;
             this->res.z = 1.0f;
-            this->res.scaleX = s10;
-            this->res.scaleY = s14;
-            this->res.rotation = s18;
+            this->res.scaleX = scaleX;
+            this->res.scaleY = scaleY;
+            this->res.rotation = rot;
             c = ((unsigned char)ir << 24) | ((unsigned char)ig << 16) | ((unsigned char)ib << 8) | (unsigned char)ia;
         }
         this->res.SetColor(c);

@@ -69,34 +69,34 @@ void SuikaBallObj_UpdatePhysics(SuikaBallPhysics *ball, Mtx kart, Vec *kart_velo
    work.x=delta.x*radius; work.y=delta.y*radius; work.z=delta.z*radius;
    {
     float forward_dot = Vec3_Dot(&work,&forward);
-    if (!forward_dot) goto collision_done;
-    side=Vec3_Dot(&work,&right);
-    if (side<0.0f) side_abs=-side; else side_abs=side;
-    speed=Vec3_Magnitude(kart_velocity);
-    if (side_abs<=ball->radius*ball->inner) {
-     ball->velocity.x+=2.0f*(kart[0][2]*speed);
-     ball->velocity.y+=2.0f*(kart[1][2]*speed)+1.0f;
-     ball->velocity.z+=2.0f*(kart[2][2]*speed);
-     ball->spin=0.0f;
-    } else if (side_abs<=ball->radius*(ball->inner+ball->outer)) {
-     float ratio=(side_abs-ball->radius*ball->inner)/(ball->radius*ball->outer);
-     if(side<0.0f) ratio*=-1.0f;
-     PSMTXRotRad(kick_rotation,'Y',0.017453292f*(45.0f*ratio));
-     PSMTXConcat(kart,kick_rotation,kick_rotation);
-     ball->velocity.x+=1.5f*(kick_rotation[0][2]*speed);
-     ball->velocity.y+=1.5f*(kick_rotation[1][2]*speed)+1.0f;
-     ball->velocity.z+=1.5f*(kick_rotation[2][2]*speed);
-     ball->spin=0.0f;
-    } else {
-     ball->spin=speed;
-     if(side>0.0f) ball->spin_axis.y=1.0f; else ball->spin_axis.y=-1.0f;
-     ball->spin_axis.x=0.0f; ball->spin_axis.z=0.0f;
-     ball->velocity.x=0.0f; ball->velocity.z=0.0f;
+    if (forward_dot) {
+     side=Vec3_Dot(&work,&right);
+     if (side<0.0f) side_abs=-side; else side_abs=side;
+     speed=Vec3_Magnitude(kart_velocity);
+     if (side_abs<=ball->radius*ball->inner) {
+      ball->velocity.x+=2.0f*(kart[0][2]*speed);
+      ball->velocity.y+=2.0f*(kart[1][2]*speed)+1.0f;
+      ball->velocity.z+=2.0f*(kart[2][2]*speed);
+      ball->spin=0.0f;
+     } else if (side_abs<=ball->radius*(ball->inner+ball->outer)) {
+      float ratio=(side_abs-ball->radius*ball->inner)/(ball->radius*ball->outer);
+      if(side<0.0f) ratio*=-1.0f;
+      PSMTXRotRad(kick_rotation,'Y',0.017453292f*(45.0f*ratio));
+      PSMTXConcat(kart,kick_rotation,kick_rotation);
+      ball->velocity.x+=1.5f*(kick_rotation[0][2]*speed);
+      ball->velocity.y+=1.5f*(kick_rotation[1][2]*speed)+1.0f;
+      ball->velocity.z+=1.5f*(kick_rotation[2][2]*speed);
+      ball->spin=0.0f;
+     } else {
+      ball->spin=speed;
+      if(side>0.0f) ball->spin_axis.y=1.0f; else ball->spin_axis.y=-1.0f;
+      ball->spin_axis.x=0.0f; ball->spin_axis.z=0.0f;
+      ball->velocity.x=0.0f; ball->velocity.z=0.0f;
+     }
     }
    }
   }
  }
-collision_done:
  {
   float speed=Vec3_Magnitude(&ball->velocity);
   if(speed>10.0f) {

@@ -1351,6 +1351,17 @@ PtrVec_InsertFill (0x8007C644) and PtrVec_Reserve (0x8007CABC) keep their
 names; they are `std::__vector_pod<unsigned long>::insert` and `reserve`,
 and this unit holds the linked copies.
 
+## clCGameDemoDN keeps its lists in std::vector (12-23, fable thread)
+
+include/game/types/clCGameDemoDN.h includes `<vector>`; `objs` and `models`
+are `std::vector<clMapEffectParts *>` and `std::vector<clNormal3D *>`.
+clCGameDemoDN.cpp and ChallengeDemo_Create.cpp are MSL units.
+
+| old | new |
+| --- | --- |
+| `__dt__21PtrVec<P10clNormal3D>Fv` (0x8020FFB0) | `__dt__Q23std54vector<P10clNormal3D,Q23std24allocator<P10clNormal3D>>Fv` |
+| `__dt__17PtrVec<P7DemoObj>Fv` (0x80210014) | `__dt__Q23std66vector<P16clMapEffectParts,Q23std30allocator<P16clMapEffectParts>>Fv` |
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
@@ -1682,3 +1693,10 @@ and this unit holds the linked copies.
 - 2026-12-23 lane 1: g_drawManager and g_screenEffect are `struct clDrawManager *` / `struct clScreenEffect *` (their classes, include/game/types/clDrawManager.h and clScreenEffect.h) in the C units and BtMode_RenderFrame.cpp that declared them `void *`; TornadoEffect.c defines g_drawManager with that type. No symbol names changed. Port-patched file touched: DrawEffectKartFx.c (two declaration lines).
 - 2026-12-23 lane 2: `Sci2Card_AllocAndOpenSci2` -> `Sci2Card::AllocAndOpenSci2()` (symbol `AllocAndOpenSci2__8Sci2CardFv`, declared in include/game/types/Sci2Card.h); `KeyLabel_MakeResCtrl` (clFlowCard.cpp, an `extern "C" inline`) -> `KeyLabel::MakeResCtrl() const` (weak symbol `MakeResCtrl__8KeyLabelCFv`). Neither file is port-patched.
 - 2026-12-23 lane 2: `KartDriver_DetachModel` (a static inline in KartItem.cpp, no symbol) -> inline `KartDriver::DetachModel()`, declared in include/game/types/KartDriver.h.
+
+- 2026-12-23 lane 1: CourseEnvironment_tables.inc: the two mixed data objects `lbl_803F63F0` (0x898) and `lbl_803F6FE8` (0x4AC) are split into typed arrays (new symbols): g_zoneObjects_YIA_balloon_to_booB_c, g_courseZones_YI_short / _short_reverse / _long / _long_reverse, g_zoneObjects_DNA_waluigi_tv_to_airship_as, g_zoneObjects_DNA_waluigi_tv_to_dino_d_ef, g_zoneObjects_DNA_waluigi_tv_to_spotlight_a, g_courseZones_DN_short / _short_reverse / _long / _long_reverse / _long_vs / _long_vs_reverse, g_courseObjects_vs (types CourseZoneRow / CourseObjectRow in the same file). CourseEnvironment::Load still reads them through the pool base (named addresses change its code); comments name each offset.
+
+- 2026-12-23 lane 1: new include/triforce/acsocket.h declares the media board socket API (acSocket ... acReadResponse, AcSock_*) once. NamCam.c, PcbConn.cpp, PcbListener.cpp and include/game/TCPListenPoll.h use it instead of their own declarations; buffer arguments are board offsets (`unsigned int`), so the callers cast their `ioBuffer` / buffer pointers. No symbol names changed.
+
+- 2026-12-23 lane 1: triforce (AM library) units get public headers written from their definitions: include/triforce/amnet.h, amcoin.h, amjvs.h, jvsio.h, amuart.h, amsock.h, ambackup.h, jvsio_access.h, random.h, amexi.h, dikey.h. Each owner includes its header; amsys.c, amsock.c, amjvs.c, amuart.c, dikey.c, dvdlow.c, jvsboot.c drop their own copies where the types agree. Callers whose declarations differ (game Backup.cpp, CreditMgr.c, StrPcbDevice.cpp, clInputJAMMA.cpp, BootDispatcher.cpp; amuart's u8 JvsRing_GetByte) keep theirs. No symbol names changed. Port-patched files touched: amnet.c (one include line), amsys.c (declaration lines and one `(struct NetBlob *)` cast).
+- 2026-12-23 lane 2: tools/enum_apply.py for g_gameMode, g_ccClass, g_cupId and g_characterId in 11 units at 0x80000000..0x80140000 and the card units (CardReward, GabyouItem, GabyouItemHeld, KartItem, MukadeItem, RankLog, ResultFx, RivalRun, Sci2Card_BuildRetryReceiptLine, clGame, clGameBattle): literal ids become GameIds.h names. No symbol names changed. Port-patched files touched: GabyouItemHeld.cpp, MukadeItem.c, clGame.c, clGameBattle.cpp (comparisons and the GameIds.h include only; the patches' dry runs fail the same hunks as before).

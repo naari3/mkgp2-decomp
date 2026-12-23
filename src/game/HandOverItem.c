@@ -73,10 +73,10 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
     float y;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         self->step++;
         self->subStep = 0;
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
         case 0:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
@@ -104,7 +104,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
                 sub->launch = 0;
                 self->sprite.animated = 0;
                 self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                self->step = ITEM_STEP_SETUP;
                 break;
             }
             break;
@@ -150,7 +150,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
                 self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                self->step = ITEM_STEP_SETUP;
                 return;
             }
             break;
@@ -255,7 +255,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
                 self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                self->step = ITEM_STEP_SETUP;
                 return;
             }
             break;
@@ -292,7 +292,7 @@ void HandOverItem_Tick(ItemObject *self)
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x53);
         self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
     case ITEM_STATE_ACTIVE:
         HandOverItem_HandToHandTick(self, sub);
         break;

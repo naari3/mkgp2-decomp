@@ -347,7 +347,6 @@ extern int g_spriteHandleTypeCounts[];
 #include "game/types/SpriteNode.h"
 
 #include "game/types/size_t.h"
-#include "game/types/SpriteNode.h"
 void *operator new(size_t size);
 void *operator new[](size_t size);
 void operator delete(void *p) throw();
@@ -664,17 +663,11 @@ typedef ResourceSlot ResEntry;
 #include "game/types/LList.h"
 
 
-
 #include "game/types/ResCtrl.h"
 
 #include "game/types/SpriteHandle.h"
 
 extern "C" {
-void GXSetCullMode(int);
-void GXSetProjectionv(const float *p);
-void GXSetScissor(unsigned int, unsigned int, unsigned int, unsigned int);
-void GXSetViewport(float, float, float, float, float, float);
-void HSD_StateInvalidate(int);
 void SpriteHandle_DrawLayer(int type);
 extern SavedGXState g_spriteSavedGXState;
 void C_MTXLookAt(float (*)[4], const Vec3 *, const Vec3 *, const Vec3 *);
@@ -688,12 +681,6 @@ void GXSetCurrentMtx(unsigned int);
 void GXSetProjection(float (*)[4], int);
 extern unsigned int g_spriteCachedTexSlots[];
 extern SpriteHandle g_SpriteHandlePool[];
-unsigned char IsValidResourceId(int id);
-int ResourceTable_GetChainNextId(int id);
-int ResourceTable_GetGroupKey(int id);
-void ResourceTable_GetOffsetXY(int id, float *x, float *y);
-int ResourceTable_GetSlotIndex(int id);
-TEXDescriptor *TEXGetPaletteEntry(void *pal, unsigned int idx);
 extern ResEntry g_spriteResSlots[600];
 extern float g_spriteProfileTimes[];
 extern int g_spriteResRefCounts[600];
@@ -719,7 +706,6 @@ int g_spriteResRefCounts[600];
 SpriteHandle g_SpriteHandlePool[500];
 int g_spriteHandleTypeCounts[8];
 void SpriteHandle_DrawAllLayers(void);
-void SpriteHandle_Begin2D(unsigned char a);
 void SpriteHandle_RecomputeCull(int h);
 void SpriteLayer_SetResource(int h, int id);
 void SpriteHandle_DrawLayerMask(unsigned int mask);

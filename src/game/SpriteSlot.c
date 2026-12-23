@@ -305,7 +305,6 @@ void SpriteSlot_SetTransform(SpriteSlot *slot, const Vec3 *position,
 
 /* ---- SpriteSlot_SetScaleXYZ.c ---- */
 
-extern void Object_SetJObjScaleXYZ(void *object, float x, float y, float z);
 
 void SpriteSlot_SetScaleUniform(SpriteSlot *slot, float scale)
 {
@@ -323,7 +322,6 @@ void SpriteSlot_SetScaleXYZ(SpriteSlot *slot, float x, float y, float z)
 
 /* ---- SpriteSlot_SetRotationQuatFromVec.c ---- */
 
-extern void JObj_SetRotationQuat(void *object, float x, float y, float z);
 
 static inline void SpriteSlot_SetRotationQuatFromVec_Apply__SpriteSlot_SetRotationQuatFromVec(void *object, float x, float y, float z)
 {
@@ -348,7 +346,6 @@ void SpriteSlot_SetRotationQuat(SpriteSlot *slot, float x, float y, float z)
 
 /* ---- SpriteSlot_SetPositionFromVec.c ---- */
 
-extern void Object_SetJObjPositionXYZ(void *object, float x, float y, float z);
 
 static inline void SpriteSlot_SetPositionFromVec_Apply__SpriteSlot_SetPositionFromVec(void *object, float x, float y, float z)
 {
@@ -554,8 +551,6 @@ C_REGION_BEGIN
 /* Initialize the sprite slot and start the first model animation. */
 C_REGION_END
 
-void* operator new(size_t);
-void operator delete(void*);
 
 extern "C" {
 

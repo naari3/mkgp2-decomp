@@ -50,21 +50,21 @@ static void EggItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 {
     int code;
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
         self->sprite.castShadow = 0;
         sub->u14.f = 0.0f;
         sub->u18.f = self->scale;
         self->step = (unsigned char)self->step + 1;
         /* fallthrough */
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     code = Item_AdvanceTetherToJoint13(sub->u18.f, 0.087266445f, 0.087266445f, self, &sub->u14.f);
     if (code != 0) {
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
     }
 }
 
@@ -74,11 +74,11 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub)
     Vec hitVel;
     Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->target));
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
         self->step = (unsigned char)self->step + 1;
         /* fallthrough */
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (sub->timers[0] == 0) {
@@ -88,7 +88,7 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub)
         ShellPile_Spawn(self, sub);
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
     } else {
         hitVel = sub->anchor;
         Vec3_AddNormalizedXZ(self, &sub->vel, &hitVel);
@@ -110,7 +110,7 @@ void EggItem_OnGroundDriftTick_3B3C(ItemObject *self, ItemWorkCommon *sub)
     float pitch;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         if ((int)(unsigned char)self->mode != 5) {
             sub->timers[0] = 10;
         } else {
@@ -118,7 +118,7 @@ void EggItem_OnGroundDriftTick_3B3C(ItemObject *self, ItemWorkCommon *sub)
         }
         self->step = (unsigned char)self->step + 1;
         break;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (sub->timers[0] == 0) {
@@ -126,7 +126,7 @@ void EggItem_OnGroundDriftTick_3B3C(ItemObject *self, ItemWorkCommon *sub)
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             return;
         }
     }
@@ -189,11 +189,11 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
     float thr;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         self->step = (unsigned char)self->step + 1;
         self->subStep = 0;
         /* fallthrough */
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
         case 0:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
@@ -221,7 +221,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
                 sub->launch = 0;
                 self->sprite.animated = 0;
                 self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                self->step = ITEM_STEP_SETUP;
                 return;
             }
             Mtx44_GetTranslation_RowMajor(&sub->anchor,
@@ -275,7 +275,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
                 sub->u00.directHit = 0;
             }
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 0;
             return;
         case 3:
@@ -295,7 +295,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             self->hitState = 0;
             EggItem_StopRollSE(sub);
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 3;
             return;
         case 5:
@@ -311,7 +311,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
             EggItem_StopRollSE(sub);
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 4;
             return;
         }
@@ -328,7 +328,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
                 GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
                 EggItem_StopRollSE(sub);
                 self->state = ITEM_STATE_REACT;
-                self->step = 0;
+                self->step = ITEM_STEP_SETUP;
                 self->mode = 7;
                 return;
             }
@@ -374,7 +374,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             self->hitState = 0;
             EggItem_StopRollSE(sub);
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 9;
             return;
         }
@@ -385,7 +385,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
         self->hitState = 0;
         EggItem_StopRollSE(sub);
         self->state = ITEM_STATE_REACT;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         self->mode = 5;
         return;
     }
@@ -405,7 +405,7 @@ void EggItem_Dispatch_3B3C(ItemObject *self)
         self->hitPriority = 4;
         self->hitState = 0;
         self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
         EggItem_Tick_HeldAndHoming_3B3C(self, sub);
@@ -422,13 +422,13 @@ void EggItem_Dispatch_3B3C(ItemObject *self)
             ShellPile_Spawn(self, sub);
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             break;
         case 7:
             ShellPile_Spawn(self, sub);
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             break;
         case 9:
             EggItem_OnGroundDriftTick_3B3C(self, sub);

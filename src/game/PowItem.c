@@ -155,7 +155,7 @@ static void PowItem_OrbitBack(ItemObject *self, PowWork *sub)
     if (code != 0) {
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
     }
 }
 
@@ -178,7 +178,7 @@ static void PowItem_TetherToKart(ItemObject *self, PowWork *sub)
     if (code != 0) {
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
     }
 }
 
@@ -216,7 +216,7 @@ void PowItem_TickHitResolve(ItemObject *self, PowWork *sub)
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             return;
         }
     }
@@ -303,11 +303,11 @@ void PowItem_TickActive(ItemObject *self, PowWork *sub)
     Vec posI;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         self->step++;
         self->subStep = 0;
         /* fall through */
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
         case 0:
             sub->matrixEnabled = 0;
@@ -335,7 +335,7 @@ void PowItem_TickActive(ItemObject *self, PowWork *sub)
                 sub->command = 0;
                 self->sprite.animated = 0;
                 self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                self->step = ITEM_STEP_SETUP;
                 break;
             }
             break;
@@ -402,7 +402,7 @@ void PowItem_TickActive(ItemObject *self, PowWork *sub)
             PowItem_SpawnHitFlash(&posC, owner);
             PowItem_DropChildren(sub);
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 0;
             return;
         case 4:
@@ -412,7 +412,7 @@ void PowItem_TickActive(ItemObject *self, PowWork *sub)
             self->hitState = 0;
             PowItem_DropChildren(sub);
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 3;
             return;
         case 5:
@@ -491,7 +491,7 @@ void PowItem_TickActive(ItemObject *self, PowWork *sub)
                     }
                 }
                 self->state = ITEM_STATE_REACT;
-                self->step = 0;
+                self->step = ITEM_STEP_SETUP;
                 self->mode = 4;
                 return;
             }
@@ -512,7 +512,7 @@ void PowItem_TickActive(ItemObject *self, PowWork *sub)
                 }
             }
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 6;
             return;
         }
@@ -595,7 +595,7 @@ void PowItem_TickActive(ItemObject *self, PowWork *sub)
             self->hitState = 0;
             PowItem_DropChildren(sub);
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 9;
             return;
         }
@@ -641,7 +641,7 @@ void PowItem_Update(ItemObject *self)
         self->hitPriority = 3;
         self->hitState = 0;
         self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         /* fallthrough */
     case ITEM_STATE_ACTIVE:
         PowItem_TickActive(self, sub);

@@ -1,13 +1,7 @@
 /* Triforce JVS I/O bring-up run once after the HSD/zlib libraries. */
 #include <dolphin.h>
+#include "triforce/jvsio.h"
 
-void JvsTx_Begin(void);
-void JvsReq_Begin(u8 node);
-BOOL JvsReq_MainBoardId(u8* str);
-BOOL JvsReq_Raw(u8 len, u8* data, u8 rlen);
-BOOL JvsReq_End(void);
-BOOL JvsTx_Finish(void);
-void JvsTx_Send(void);
 
 void Jvs_SendMainBoardId(void) {
     JvsTx_Begin();

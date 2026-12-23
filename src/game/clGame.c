@@ -8,6 +8,7 @@
  * the data definitions come first, in address order. The C parts are
  * compiled as C (C_REGION, `#pragma cplusplus`). */
 #include "game/types/text_word.h"
+#include "game/GameIds.h"
 #include "game/CreditMgr.h"
 #include "game/types/c_region.h"
 C_REGION_BEGIN
@@ -3910,7 +3911,7 @@ clGame::clGame() {
     g_timerModeEnabled = 1;
     SetDefaultCourseParams();
 
-    g_ccClass = 0;
+    g_ccClass = CCCLASS_50;
     slot = 0;
 
     /* fakematch (permuter): CW stores the first driver through the pool anchor.
@@ -3941,7 +3942,7 @@ clGame::clGame() {
     g_lakituStartAnimDone = 0;
     g_autoAccelerate = 0;
     g_itemChoiceMode = 1;
-    g_gameMode = 0;
+    g_gameMode = GAMEMODE_GP;
     g_isCommHost = 0;
     g_currentSceneState = 2;
     g_isPcbHost = 0;
@@ -4038,7 +4039,6 @@ extern int g_consecutiveWinsTier;
 extern int g_reverseRoundFlag;
 extern int g_ccClass;
 
-extern void *memset(void *, int, unsigned long);
 
 static inline void ResetRankSlot(RankSlot *slot, float zero, int enabled)
 {
@@ -4088,7 +4088,7 @@ void RaceFlow_ResetState_FullColdInit(void)
     g_playConfirmed = 0;
     SetDefaultCourseParams();
 
-    g_ccClass = 0;
+    g_ccClass = CCCLASS_50;
     g_nonFirstFinishFlag = 0;
     g_finalLapCoinJumpEnabled = 0;
     g_allCupsComplete[0] = 0;
@@ -4146,7 +4146,7 @@ static inline void SetDefaultCourseParams(void)
 {
     int i;
 
-    g_cupId = 1;
+    g_cupId = CUP_MR;
     g_longRoundFlag = 0;
     g_courseVariantIdx = 0;
     g_reverseRoundFlag = 0;
@@ -5380,14 +5380,13 @@ static const NameCharacterSets sCharacterSets[10] = {
 };
 
 
-
 /* ==== RaceData_8009BEF4.c ==== */
 #define g_raceSlotCounters ((int *)g_raceSlotCounters)
 /* --- owned .data 0x8040E1C4..0x8040E450 (tools/own_data.py) --- */
 extern const char SetCourseParams_rodata_80320604[12];
 /* --- owned .sdata 0x806CF100..0x806CF130 --- */
 char *g_debugLongRoundLabels[2] = { "SHORT", "LONG" };
-int g_cupId = 1;
+int g_cupId = CUP_MR;
 int SetCourseParams_data_806CF10C = -1;
 int g_itemChoiceMode = 1;
 int g_currentSceneState = 2;
@@ -5432,7 +5431,6 @@ int clGame_data_8040E204[147] = {
 #include "game/types/RankEntry.h"
 
 
-
 #include "game/types/CharacterData.h"
 
 extern int g_timerModeEnabled;
@@ -5441,32 +5439,8 @@ extern void *g_courseScene3D;
 extern struct clCarObject *g_playerCarObj;
 
 
-
 extern char *g_debugLongRoundLabels[2];
 extern char *g_debugCupLabels[17];
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 static inline Vec3f *GetStartPositionPtr(int i)
@@ -5482,22 +5456,6 @@ static inline Vec3f *GetStartPositionPtr(int i)
     }
     return &g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].startPos[i];
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 void SetReverseRoundFlag(int v)
@@ -5812,7 +5770,7 @@ void *GetCourseBgmEntry(void)
 void *GetCoinSpawnTable(void)
 {
     int cup = g_cupId - 1;
-    int cc = g_ccClass == 2;
+    int cc = g_ccClass == CCCLASS_150;
     int lr = g_longRoundFlag;
     int rev = g_reverseRoundFlag;
 
@@ -5828,7 +5786,7 @@ void *GetCoinSpawnTable(void)
     if (cc < 0) {
         return 0;
     }
-    if (g_gameMode == 1) {
+    if (g_gameMode == GAMEMODE_TA) {
         return g_courseCoinTables[cup][lr][rev][cc];
     }
     return g_courseCoinTables[cup][lr][rev][0];
@@ -5895,7 +5853,7 @@ RaceContextSlot *GetRaceContextPtr(void)
     return g_raceContexts.slots;
 }
 
-int RaceResult_InsertSortedRank(int a, int b, float score, float time)
+int RaceResult_InsertSortedRank(int charId, int pos, float score, float time)
 {
     RankEntry *e;
     int off;
@@ -5921,14 +5879,14 @@ int RaceResult_InsertSortedRank(int a, int b, float score, float time)
             e[j].time = e[j - 1].time;
         }
     }
-    e[i].a = a;
+    e[i].a = charId;
     {
         unsigned char *u = (unsigned char *)g_raceResultRankEntries;
         RankEntry *t;
 
         u += off;
         t = (RankEntry *)u + i;
-        t->b = b;
+        t->b = pos;
         t->score = score;
         t->time = time;
     }
@@ -5943,10 +5901,10 @@ RankEntry *RaceResult_GetRankEntry(int i)
     return &g_raceResultRankEntries[g_longRoundFlag][i];
 }
 
-void RaceResult_StoreLatest(int a, int b, float score, float time)
+void RaceResult_StoreLatest(int charId, int pos, float score, float time)
 {
-    g_latestRaceResult.entry.a = a;
-    g_latestRaceResult.entry.b = b;
+    g_latestRaceResult.entry.a = charId;
+    g_latestRaceResult.entry.b = pos;
     g_latestRaceResult.entry.score = score;
     g_latestRaceResult.entry.time = time;
 }
@@ -6014,15 +5972,14 @@ int VSMode_SeedRandomItemSequence(int slot, int exclude, int count)
 }
 
 
-
 typedef struct RankSlotName {
     unsigned short v[5];
 } RankSlotName;
 
 
 int RankSlot_AppendOrUpdate(unsigned char kart, int slotIndex, int character, RankSlotName *name,
-                            unsigned char b18, unsigned char b19, int icon, unsigned char b28,
-                            float f20, float f24, int index)
+                            unsigned char flag18, unsigned char flag19, int icon, unsigned char enabled,
+                            float value20, float value24, int index)
 {
     int slot = g_rankSlotCount;
     RankSlot *p;
@@ -6038,12 +5995,12 @@ int RankSlot_AppendOrUpdate(unsigned char kart, int slotIndex, int character, Ra
     p->active = kart;
     p->slot = slotIndex;
     p->character = character;
-    p->flag18 = b18;
-    p->flag19 = b19;
+    p->flag18 = flag18;
+    p->flag19 = flag19;
     p->icon = icon;
-    p->value20 = f20;
-    p->value24 = f24;
-    p->enabled = b28;
+    p->value20 = value20;
+    p->value24 = value24;
+    p->enabled = enabled;
     if (name == 0) {
         p->name[0] = 0;
     } else {
@@ -6063,14 +6020,6 @@ int RankSlot_AppendOrUpdate(unsigned char kart, int slotIndex, int character, Ra
 
 extern int g_raceFrameCounterLo2digits;
 extern int g_kartVariant;
-
-
-
-
-
-
-
-
 
 
 RankSlot *RankSlot_GetByIndex(int i)
@@ -6133,7 +6082,7 @@ void SetCardVolumeFlagByte(unsigned char v)
 
 int BattleRoulette_TickAndGetCounter(void)
 {
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         g_raceFrameCounterLo2digits++;
     }
     return g_raceFrameCounterLo2digits;
@@ -6151,7 +6100,6 @@ int Input_IsItemButtonPressed(int buttons)
 }
 
 
-
 /* ==== RaceScene_GetPerspFovyForCup ==== */
 float RaceScene_GetPerspFovyForCup(void)
 {
@@ -6165,15 +6113,15 @@ float RaceScene_GetPerspFovyForCup(void)
         return 0.0f;
     }
     switch (g_cupId) {
-    case 2:
+    case CUP_DK:
         return g_cupFarPlanes2[g_longRoundFlag][g_courseVariantIdx];
-    case 3:
+    case CUP_WC:
         return g_cupFarPlanes3[g_longRoundFlag][g_courseVariantIdx];
-    case 4:
+    case CUP_PC:
         return g_cupFarPlanes4[g_longRoundFlag][g_courseVariantIdx];
-    case 5:
+    case CUP_KP:
         return g_cupFarPlanes5[g_longRoundFlag][g_courseVariantIdx];
-    case 6:
+    case CUP_RB:
         return g_cupFarPlanes6[g_longRoundFlag][g_courseVariantIdx];
     }
     return 65535.0f;
@@ -6213,7 +6161,6 @@ extern NameCode *wcscpy(NameCode *, const NameCode *);
 #include "game/Debug.h"
 extern unsigned int wcslen(const unsigned short *);
 extern unsigned char NameCheck_ScanBannedWords(unsigned short *);
-
 
 
 extern int strcmp(const void *, const void *);

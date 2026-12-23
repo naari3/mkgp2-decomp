@@ -224,9 +224,7 @@ typedef unsigned char u8;
 #include "game/types/PlayerData.h"
 #include "game/types/LegacyCardData.h"
 extern "C" {
-void bitpack_read_field_by_name(void *, const char *, unsigned int *, int);
 void bitpack_write_field(void *, unsigned int, const char *, int);
-void DebugPrintf(const char *, ...);
 extern const char PlayerData_GrantItem_rodata_8039C718[];
 extern u8 g_cardVersionBitFields[];
 extern signed char lbl_806DA110[4];
@@ -274,7 +272,6 @@ extern "C" int PlayerData_ReadCardVersion(void *self, u8 *raw) {
 /* ---- PlayerData_LoadFromCard.cpp ---- */
 #pragma push
 extern "C" {
-void DebugPrintf(const char *, ...);
 void *memcpy(void *, const void *, unsigned long);
 int PlayerData_ReadCardVersion(void *, u8 *);
 int bitpack_get_used_bytes(void *);
@@ -344,12 +341,6 @@ typedef unsigned short u16;
 #include "game/types/Bitpack.h"
 
 extern "C" {
-extern void DebugPrintf(const char *, ...);
-extern void *memset(void *, int, unsigned long);
-extern void *memcpy(void *, const void *, unsigned long);
-extern int bitpack_get_used_bits(void *);
-extern int bitpack_get_used_bytes(void *);
-extern void bitpack_write_field(void *, unsigned int, const char *, int);
 extern unsigned short wchar_to_card_char(const unsigned short *);
 extern void calc_title_params(void *, u16 *, u8 *, u8, u8, u8);
 extern const char PlayerData_GrantItem_rodata_8039C718[];
@@ -507,7 +498,6 @@ void PlayerData::IncStreak() {
         this->streak = 31;
     }
 }
-
 
 
 int PlayerData::GetCupRank(int cc, int cup) {

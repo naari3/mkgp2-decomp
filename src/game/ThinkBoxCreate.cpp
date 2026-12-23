@@ -1305,7 +1305,7 @@ p = Read_U32;
 for (i = 0; i < 8; ++i, ++p) {
 void *other = *p;
 if (other && ctrl != other) {
-if (KartController_GetRenderObj(other)->chara == 6) {
+if (KartController_GetRenderObj(other)->chara == CHARA_DK) {
 if (drank < KartController_GetRenderObj(ctrl)->rank) usePrimary = 0;
 }
 }
