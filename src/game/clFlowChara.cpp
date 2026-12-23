@@ -182,7 +182,7 @@ extern "C" {
 
 
 void SpriteHandle_DrawAllLayersThunk2();
-void LObjList_ApplyForCObj(void*); void CObj_DebugVizPathFlush(void*);
+void LObjList_ApplyForCObj(void*); 
 void Object_RenderJObjTree(void*,int);
 void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,TextManager*,int); void SpriteHandle_DrawOnce(void*,int);
 }
@@ -671,7 +671,7 @@ void clFlowChara::Draw() {
         if(stats[1]) SpriteAnim_Draw(stats[1]);
         if(stats[2]) SpriteAnim_Draw(stats[2]);
         if(owner && owner->Ready()) {
-            LObjList_ApplyForCObj(lightList); CObj_DebugVizPathFlush(owner);
+            LObjList_ApplyForCObj(lightList); owner->DebugFlush();
             if(alternateNormals[selection]) Object_RenderJObjTree(alternateNormals[selection],7);
             if(models[selection]) models[selection]->Draw();
             if(normals[selection]) Object_RenderJObjTree(normals[selection],7);

@@ -92,7 +92,6 @@ static inline void RCCameraRelease(clShadow *camera)
 extern "C" {
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
-void CObj_DebugVizPathFlush(void *);
 void KartItem_RenderPipelinedWithEffects(void *, int);
 #include "game/LakituStart.h"
 void ItemObjectManager_Render(void);
@@ -555,7 +554,7 @@ void clCGameWC::Draw()
         if (scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
             TransparentDraw_SortAndDispatch();
-            CObj_DebugVizPathFlush(scene);
+            scene->DebugFlush();
             SceneFog_Apply();
             KartItem_RenderPipelinedWithEffects(car, 0);
             Object_RenderJObjIfWithinRange(lakitu);

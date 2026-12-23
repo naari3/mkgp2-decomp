@@ -556,6 +556,7 @@ clRsCard_Update	Update__8clRsCardFv
 clRsCard_Destroy	Destroy__8clRsCardFv
 LObjList_Destroy	__dt__8LObjListFv
 SceneModel_Init	__ct__8LObjListFPCcUc
+CObj_DebugVizPathFlush	DebugFlush__8clCameraFv
 ```
 
 ## Kept as they are (12-23)

@@ -12,7 +12,6 @@ extern "C" {
 void SpriteHandle_ResetAll();
 void GXDrawDone();
 void Object_DtorWithGXSync(void *, int);
-void CObj_DebugVizPathFlush(clCamera *);
 void Object_RenderJObjTree(void *, int);
 void SpriteHandle_DrawAllLayersThunk2();
 void HSD_StateInvalidate(int);
@@ -186,7 +185,7 @@ void clCSSceneCourceAdj::Update() {
 void clCSSceneCourceAdj::Draw() {
     if (g_adjViewerScene != 0 && g_adjViewerModel != 0) {
         if (g_adjViewerScene->Ready() == 1) {
-            CObj_DebugVizPathFlush(g_adjViewerScene);
+            g_adjViewerScene->DebugFlush();
             Object_RenderJObjTree(g_adjViewerModel, 7);
             g_adjViewerScene->Render();
         }

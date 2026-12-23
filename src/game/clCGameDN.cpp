@@ -884,7 +884,6 @@ struct ItemBoxManager;
 extern "C" {
 extern VObj *g_itemBoxManager;
 #include "game/TransparentDraw.h"
-void CObj_DebugVizPathFlush(clCamera *scene);
 #include "game/CourseEnvironment.h"
 void ItemSelectChildSprite_Draw(void *p);
 void DrawEffect_TickAndCull(void);
@@ -927,7 +926,7 @@ void clCGameDN::Draw() {
             clDrawMan_Buckets_Reset(GetDrawMan());
             clDrawMan_SetMaxClipZ(GetDrawMan(), 2000.0f);
             TransparentDraw_SortAndDispatch();
-            CObj_DebugVizPathFlush(scene);
+            scene->DebugFlush();
             SceneFog_Apply();
             KartItem_RenderPipelinedWithEffects(car, 0);
             Object_RenderJObjIfWithinRange(lakitu);

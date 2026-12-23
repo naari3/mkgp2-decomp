@@ -83,7 +83,6 @@ void *Archive_GetRootJObj(void *o);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 void Object_SetJObjScaleXYZ(void *o, float x, float y, float z);
 
-void CObj_DebugVizPathFlush(void *scene);
 #include "game/CourseEnvironment.h"
 void DrawEffect_TickAndCull(void);
 void HSD_StateInvalidate(int mask);
@@ -721,7 +720,7 @@ void clCGameDK::Draw()
         clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
         clDrawMan_SetMaxClipZ(SINGLETON_INSTANCE(g_drawManager), 2000.0f);
         TransparentDraw_SortAndDispatch();
-        CObj_DebugVizPathFlush(scene);
+        scene->DebugFlush();
         SceneFog_Apply();
         KartItem_RenderPipelinedWithEffects(car, 0);
         Object_RenderJObjIfWithinRange(lakitu);

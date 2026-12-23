@@ -82,7 +82,7 @@ void InputMgr_GetPlayer(void*, int);
 
 void SpriteHandle_DrawAllLayersThunk2();
 void SetCourseScene3D(void*); void LObjList_ApplyForCObj(void*);
-void CObj_DebugVizPathFlush(void*); void KartDriver_RenderTimed(void*,int,int);
+void KartDriver_RenderTimed(void*,int,int);
 
 void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,void*,int); void SpriteHandle_DrawOnce(void*,int);
 
@@ -350,7 +350,7 @@ void clFlowKart::Draw() {
         SetCourseScene3D(scene);
         if (scene->Ready()) {
             LObjList_ApplyForCObj(model);
-            CObj_DebugVizPathFlush(scene);
+            scene->DebugFlush();
             if (drivers[selection] != 0) {
                 KartDriver_RenderTimed(drivers[selection], 0, 1);
             }

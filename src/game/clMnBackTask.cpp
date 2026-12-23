@@ -217,7 +217,7 @@ void clMnBackTask::Draw() {
     HSD_StateInvalidate(-1);
     if (self->scene.p->Ready()) {
         LObjList_ApplyForCObj(self->lobj.p);
-        CObj_DebugVizPathFlush(self->scene.p);
+        self->scene.p->DebugFlush();
         Object_RenderJObjTree(self->model0.p, 7);
         Object_RenderJObjTree(self->model1.p, 7);
         self->scene.p->Render();

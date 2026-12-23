@@ -28,7 +28,6 @@ extern void *g_screenEffect;
 
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
-void CObj_DebugVizPathFlush(clCamera *cam);
 #include "game/clGame.h"
 #include "game/auto_ONKARTHIT_block.h"
 void clCamera_DebugDraw(clCamera *cam);
@@ -79,7 +78,7 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
         if (self->scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(DrawMan());
             TransparentDraw_SortAndDispatch();
-            CObj_DebugVizPathFlush(self->scene);
+            self->scene->DebugFlush();
             SceneFog_Apply();
             if (g_cupId == 0) {
                 IsTimerModeEnabled();
