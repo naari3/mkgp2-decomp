@@ -6603,61 +6603,61 @@ literals. Writing them as literals (26 labels, values from the image:
   include/game/anon_8021BC44Types.h (the AccoladeTA side, which waits for
   the user).
 
-## SpriteHandle.cpp: C++ throughout; its lists are two global std::list arrays (12-23, open)
+## SpriteHandle.cpp: C++ throughout; its lists are two global std::list arrays (12-23)
 
-- Landed: the unit no longer has `-lang=c` with `#pragma cplusplus on`
-  regions. The former C parts are `extern "C" { }` blocks and the whole
-  file compiles as C++ to the same bytes. It was the last `-lang=c` unit.
-- Open (trial: /mnt/project-files/sh_lists2.patch): the
-  hand-written `__sinit_SpriteHandle_cpp` (SpriteHandle_sinit.inc), the
-  LList / LListImp stand-ins and nine helper functions are what these give:
+- The unit has no `-lang=c` and no `#pragma cplusplus on` regions any more;
+  the former C parts are `extern "C" { }` blocks. It was the last
+  `-lang=c` unit.
+- The hand-written static initializer (SpriteHandle_sinit.inc), the LList /
+  LListImp stand-ins and nine helper functions were what these give:
 
-      struct SpriteListHolder { std::list<void *> lists[16]; };
+      struct SpriteListHolder { std::list<void *> lists[16]; ~SpriteListHolder() {} };
       std::list<int> g_spriteLists[8];      /* element types not known */
       SpriteListHolder g_spriteListHolder;
       ResourceSlot g_spriteResSlots[600];   /* ResourceSlot_Clear is its constructor */
 
-  LListImpArray16_Destroy is ~SpriteListHolder (0x60), LListArray8_Destroy
-  the `__arraydtor` of the first array (0x38), LListImp_Init / LList_Init the
-  two list constructors (0x30), LListImp_Reset
-  `__list_deleter<int>::__list_deleter()` (0x18), LListImp_Erase
-  `__list_deleter<const void *>::erase(iterator)` (0x78; clMnPopup and
-  clCTaskManager call this copy, so some function of this unit that the
-  linker dropped erases from a pointer list), and the generated
-  static initializer is 0xB0 like the hand-written one. With the unit as an
-  MslObject every other function keeps its size.
+  LListImpArray16_Destroy is ~SpriteListHolder, LListArray8_Destroy the
+  `__arraydtor` of the first array, LListImp_Init / LList_Init the two list
+  constructors, LListImp_Delete / LList_Delete the two list destructors,
+  LListImp_Reset `__list_deleter<int>::__list_deleter()`, LListImp_Erase
+  `__list_deleter<const void *>::erase(iterator)`.
 - The element type of the 8 lists is not a pointer: LList_Init calls its own
-  deleter constructor (LListImp_Reset, kept here), while LListImp_Init calls
-  DoublyLinkedList_Init, the `__list_deleter<const void *>` constructor that
-  an earlier unit already has.
-- The destructors are 0xB4 (base destructors and the range erase expanded
-  in place) only when the range erase is already instantiated before the
-  end of the file; otherwise they are 120 bytes and call it. A template
-  member is instantiated after the first top-level function that uses it,
-  and that first user calls it out of line. So the unit had functions the
-  linker dropped: one that erases one element of a pointer list (its
-  out-of-line `erase(iterator)` is LListImp_Erase, kept because clMnPopup
-  and clCTaskManager call the same weak copy) and one or more that clear
-  lists of both kinds (their out-of-line range erase went away with them,
-  or is the earlier unit's DoublyLinkedList_EraseRange). With two assumed
-  functions of that kind behind ResCtrl_Init every size matches; the
-  unreferenced `~__list_imp` / `~__list_deleter` copies are stripped by the
-  linker.
-- Not solved: placement. Image: ~SpriteListHolder and ~list<void *> in the
-  main file's .text behind ResCtrl_Init; in `<list>`'s .text erase,
-  list<void *>(), the array destructor, ~list<int>, list<int>(), the
-  deleter constructor and the static initializer LAST. Built: the static
-  initializer and the two destructors come right behind erase in
-  `<list>`'s .text. The image's extab order is the built one (erase, the
-  initializer, ~SpriteListHolder, ~list<void *>, list<void *>(), ...), so
-  only the file each function is filed under differs. Under `-sym on` a
-  function goes to the section of `cparser_fileoffset`'s file: a deferred
-  function sets it to its own definition, a function generated at once
-  uses the parser's position, and the static initializer and implicit
-  functions use whatever was set last (CInline.c, the three
-  CPrep_SetSourceFile calls). The assumed functions therefore have to be
-  of a kind and in an order that leaves the main file current when the
-  two destructors are generated. Trial: /mnt/project-files/sh_lists2.patch.
+  deleter constructor (kept in this unit), LListImp_Init calls
+  DoublyLinkedList_Init, the `__list_deleter<const void *>` constructor an
+  earlier unit already has.
+- Four functions at the end of the file are assumed (the linker dropped the
+  real users of the lists). What main.dol shows of them, and how to read the
+  same signs elsewhere:
+  1. List destructors of 0xB4 with the range erase expanded in place: a
+     template member is instantiated only at the end of the file, but once
+     some function has used it, it is an inline candidate for the implicit
+     destructors generated after it. Without a user of `clear()` the
+     destructors are 120 bytes and call the range erase.
+  2. An out-of-line `erase(iterator)` on a pointer list (LListImp_Erase;
+     clMnPopup and clCTaskManager call this copy): a function erased one
+     element.
+  3. The static initializer is the LAST function of the unit, behind
+     `<list>`'s functions, although its extab entry comes before theirs.
+     Under `-sym on` it is filed under the file of the last function
+     generated before it. That was a template function of another header:
+     `push_back` instantiates `insert`, whose `Metrowerks::alloc_ptr`
+     destructor (another MSL header) is generated last. It has to be an
+     insert into the non-pointer list; with only a pointer-list insert the
+     initializer stays in `<list>`'s section. The insert copies and the
+     alloc_ptr destructors are stripped with the dropped functions.
+  4. ~SpriteListHolder and ~list<void *> are in the main file's section
+     although they are generated after the initializer: the holder's
+     destructor is written in the class (`~SpriteListHolder() {}`), so it
+     carries the main file's position, and the implicit ~list<void *> that
+     follows inherits it. An implicit ~SpriteListHolder is filed where the
+     initializer is.
+- General rule behind 3 and 4 (CInline.c, ObjGen_PPC_EABI.c): a function's
+  .text section under `-sym on` is the file current when it is assembled. A
+  written function switches to its own file; an implicit function and the
+  static initializer switch to nothing and take what is current.
+- A small file is enough to study such a layout: a scratch .cpp with the
+  globals and the candidate functions, compiled with the unit's flags, then
+  `readelf -s` sorted by section and address against the image's order.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
