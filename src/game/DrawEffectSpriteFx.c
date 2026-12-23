@@ -304,7 +304,7 @@ static inline void Mtx44_Translate_ByValue__CarrotItemEffect_Render(float dst[4]
 extern void Object_BindMatrixSource(void *obj, float m[3][4], int flag);
 extern void Object_DriveAnimMatrix(void *obj);
 extern void Object_RenderJObjTree(void *obj, int flags);
-extern unsigned char FaceEffect_IsEmblemId__Fi(int id);
+#include "game/FaceEffect.h"
 extern unsigned char Resource_LoadTexUV(int id, float uv[2][2], int flags);
 /* The callee takes the struct by value here: block-scope prototype. */
 #ifdef __MWERKS__
@@ -395,7 +395,6 @@ typedef struct Carrots {
     int se;                /* 0x48 */
 } Carrots;
 extern PlayerData g_playerData;
-extern int FaceEffect_GetNameRes(int character, int set, int alt);
 #include "game/SoundMgr_SE.h"
 /* The callee takes the struct by value here: block-scope prototype. */
 #ifdef __MWERKS__
