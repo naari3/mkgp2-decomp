@@ -352,7 +352,10 @@ used to force an order.
   functions now (they really return void; the other prototypes match their
   unsigned char definitions since 12-23 evening). MiniGame.c's
   g_nokoNokoCoinTables mixes step tables with plain int arrays (YI), so its
-  casts stay.
+  casts stay (g_miniGameCourseData lost the casts on its plain float
+  arrays; DK, KP and RB are other types). clGame.c's g_courseCoinTables is
+  `CoinSpawn *` and Sci2Card_ReceiptTables' g_printGlyphs `unsigned char *`
+  since 12-23 evening.
   FlowDispatcher.cpp still prints its debug messages as `text + 0x42c` off
   sSpeedCurves (the .rodata base) and kFlowDebugText: as literals they would
   have to come out in kFlowDebugText's order ("application\n" first, which no
