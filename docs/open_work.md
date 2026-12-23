@@ -85,6 +85,14 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   (target: axis 0x1c, colY 0x28, up 0x34, so axis is built last yet has
   the lowest slot); nesting the declarations swaps the slots instead.
   Doing it also means generating CmuQuat's destructor as Quat_Dtor.
+  Text order (lane 1, 12-23): compiled as is, 92 of 113 listed functions
+  are already in target order; what moves is the 14 AIOwn destructors and
+  teSingleton's (target: after StlList_InitEmpty, ours: right after
+  CarObject_Init, the first function that needs them), Quat_Dtor,
+  KartMovement_UpdateBoostVisualBlend, Bitset_MaxSize and the `@12@` thunks.
+  AIOwn has std::auto_ptr's members and throw() specs, but compiling
+  car.cpp with `std::auto_ptr` in its place leaves the destructors where
+  they were; `-inline deferred` reverses the whole unit.
   ThinkBoxCreate keeps its own CarObject_GetRenderObj declaration: it
   includes include/game/car.h only further down, and the line is context
   in its port patch),
