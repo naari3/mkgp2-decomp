@@ -5679,6 +5679,15 @@ RainScreen_Dtor, ZProbe_Register, DisplayContext_Init / _Dtor,
 NamCamTexture_ctor, TexMgr_Init. The .c units need
 the C++ conversion first.
 
+- 12-23, clCSScenePlayDemo.cpp: DemoRace_Init / DemoRace_Destroy are now
+  `DemoRace::DemoRace(void *, int)` and `~DemoRace()`. The scene destructor
+  keeps its own test (`if (loader) delete loader;`, 136 bytes; without it
+  128). The view header no longer needs its `DeleteView` namespace. The
+  numbered data keys of the unit (`@N` for the jump table and strings) are
+  not moved by extab_renumber.py and fix_at_keys.py skipped the unit: find
+  the new numbers with `objdump -t` on the raw object (section and offset
+  against the target object) and edit the four keys by hand.
+
 ## A hand copy of a function inside its caller: count the statements (12-23)
 
 - extlib.cpp: GXChannel's constructor carried a 60-line `BindInline` copy of
