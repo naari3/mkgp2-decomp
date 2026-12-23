@@ -252,7 +252,7 @@ void HudManager_SetSpeed(void *, float);
 void HudManager_SetSpeedPercent(void *, float);
 void HudManager_SetKartSpeed(void *, float);
 void HUD_FrameUpdate(void *);
-void SetCoinCount(int);
+#include "game/CoinMilage.h"
 void HudManager_ShowChallengeResult(void *, int, int, int);
 void KartMovement_ResetOnGoal(void *);
 void KartMovement_ResetOnTimeout(void *);

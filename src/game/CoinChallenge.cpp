@@ -104,7 +104,7 @@ void HUD_FrameUpdate(void *);
 void SpriteHandle_SetPos(void *, float, float);
 void SpriteHandle_RecomputeCull(void *);
 void TransitionEffect_Tick(void *);
-void SetCoinCount(int);
+#include "game/CoinMilage.h"
 int NokoNokoChallenge_CalcResultText(void *, int, int);
 void HudManager_ShowChallengeResult(void *, int, int, int);
 void NokoNokoChallenge_SaveResult(void *, int, unsigned int);
