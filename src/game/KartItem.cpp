@@ -2727,7 +2727,6 @@ extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float 
 }
 
 #define overrideTbl ((const char *(*)[4])mario_b_handle_dat)
-#define specialEntries s_specialCharacterEntries
 static inline clNormal3D *LoadNormal(const char **resource) { return new clNormal3D((const char *)*resource,0); }
 static inline void BlendRoots(KartDriver *self, HSD_JObj *to) {
     ObjectTree_BlendOrCopy_Timed(self->driver, Archive_GetRootJObj(self->animation), to, 0.0f, 0);
@@ -2740,7 +2739,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     KartModelFiles *model; CharacterEntry *character;
     if (special>=0) {
         model=GetKartModelNameEntry(characterId,1);
-        character=&specialEntries[special];
+        character=&s_specialCharacterEntries[special];
     } else {
         model=GetKartModelNameEntry(characterId,mode);
         character=GetCharacterDataEntry(characterId);

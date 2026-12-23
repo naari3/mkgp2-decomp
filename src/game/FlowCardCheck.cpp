@@ -98,7 +98,7 @@ static const kPageTables_Pool kPageTables = {
     }
 };
 static const int kCards[5][12] = {{0x00000006, 0x00000002, 0x00000001, 0x00000000, 0x00000007, 0x00000003, 0x0000000B, 0x00000008, 0x0000000A, 0x00000009, 0x0000000D, 0x0000000C}, {0x00000004, 0x00000005, 0x0000002A, 0x0000000F, 0x0000001E, 0x0000000E, 0x00000016, 0x00000017, 0x0000002C, 0x0000001B, 0x0000002B, 0x0000003B}, {0x00000026, 0x00000028, 0x00000027, 0x0000003A, 0x00000025, 0x00000010, 0x00000029, 0x0000002D, 0x00000013, 0x00000019, 0x0000001D, 0x00000014}, {0x00000018, 0x0000001F, 0x00000023, 0x00000022, 0x00000021, 0x00000012, 0x0000001C, 0x00000020, 0x00000015, 0x00000024, 0x0000001A, 0x00000011}, {0x0000002E, 0x00000036, 0x00000030, 0x00000032, 0x00000035, 0x00000039, 0x00000037, 0x00000038, 0x00000031, 0x00000034, 0x0000002F, 0x00000033}};
-static const Vec2 kDateTabA[6] = {{320.0f, 250.0f}, {320.0f, 250.0f}, {339.0f, 286.0f}, {452.0f, 285.0f}, {339.0f, 378.0f}, {452.0f, 378.0f}};
+static const Vec2 kDateGrpPos[6] = {{320.0f, 250.0f}, {320.0f, 250.0f}, {339.0f, 286.0f}, {452.0f, 285.0f}, {339.0f, 378.0f}, {452.0f, 378.0f}};
 static const Vec2 kDateTextPos[12] = {{398.0f, 100.0f}, {34.0f, 100.0f}, {82.0f, 178.0f}, {82.0f, 274.0f}, {82.0f, 369.0f}, {294.0f, 178.0f}, {455.0f, 104.0f}, {78.0f, 146.0f}, {78.0f, 242.0f}, {78.0f, 337.0f}, {290.0f, 146.0f}, {448.0f, 335.0f}};
 static const Vec2 kItemGrpPos[7] = {{320.0f, 250.0f}, {320.0f, 250.0f}, {34.0f, 164.0f}, {600.0f, 164.0f}, {86.0f, 154.0f}, {86.0f, 154.0f}, {86.0f, 154.0f}};
 static const Vec2 kItemTextPos[8] = {{398.0f, 100.0f}, {33.0f, 99.0f}, {455.0f, 104.0f}, {203.0f, 103.0f}, {125.0f, 328.0f}, {325.0f, 332.0f}, {325.0f, 354.0f}, {325.0f, 376.0f}};
@@ -106,7 +106,7 @@ static const float kItemX[12] = {86.0f, 128.0f, 170.0f, 212.0f, 254.0f, 296.0f, 
 static const float kItemY[5] = {154.0f, 185.0f, 216.0f, 247.0f, 278.0f};
 static const Vec2 kCharaGrpPos[11] = {{320.0f, 250.0f}, {320.0f, 250.0f}, {173.0f, 146.0f}, {471.0f, 146.0f}, {173.0f, 208.0f}, {471.0f, 208.0f}, {173.0f, 271.0f}, {471.0f, 271.0f}, {-640.0f, -480.0f}, {-640.0f, -480.0f}, {-640.0f, -480.0f}};
 static const Vec2 kCharaTextPos[8] = {{398.0f, 100.0f}, {33.0f, 99.0f}, {455.0f, 104.0f}, {296.0f, 103.0f}, {125.0f, 328.0f}, {325.0f, 332.0f}, {325.0f, 354.0f}, {325.0f, 376.0f}};
-static const int kCharaTabA[2][6][2] = {{{0x00001D23, 0x00001D24}, {0x00001D27, 0x00001ECD}, {0x00001D2F, 0x00001ECD}, {0x00001D2C, 0x00001ECD}, {0x00001D2D, 0x00001ECD}, {0x00001D26, 0x00001ECD}}, {{0x00001D2E, 0x00001ECD}, {0x00001D28, 0x00001ECD}, {0x00001D25, 0x00001D2B}, {0x00001D29, 0x00001ECD}, {0x00001D2A, 0x00001ECD}, {0x00001ECD, 0x00001ECD}}};
+static const int kCharaFrames[2][6][2] = {{{0x00001D23, 0x00001D24}, {0x00001D27, 0x00001ECD}, {0x00001D2F, 0x00001ECD}, {0x00001D2C, 0x00001ECD}, {0x00001D2D, 0x00001ECD}, {0x00001D26, 0x00001ECD}}, {{0x00001D2E, 0x00001ECD}, {0x00001D28, 0x00001ECD}, {0x00001D25, 0x00001D2B}, {0x00001D29, 0x00001ECD}, {0x00001D2A, 0x00001ECD}, {0x00001ECD, 0x00001ECD}}};
 static const int kCharaGroups[2][6] = {{0x00000000, 0x00000003, 0x00000004, 0x00000005, 0x00000002, 0x0000000B}, {0x00000006, 0x00000007, 0x00000008, 0x0000000A, 0x0000000C, 0xFFFFFFFF}};
 static const float kCharaY[3] = {146.0f, 208.0f, 271.0f};
 static const int kCharaParams[5] = {0x000013B9, 0x000013BA, 0x000013BB, 0x000013BC, 0x000013BD};
@@ -119,8 +119,6 @@ static const int kGPCupIds[8] = {7, 1, 8, 2, 3, 4, 5, 6};
 static const Vec2 kBattleGrpPos[3] = {{320.0f, 250.0f}, {320.0f, 250.0f}, {-640.0f, -240.0f}};
 static const Vec2 kBattleTextPos[7] = {{398.0f, 100.0f}, {33.0f, 99.0f}, {54.0f, 380.0f}, {213.0f, 380.0f}, {366.0f, 380.0f}, {512.0f, 380.0f}, {455.0f, 104.0f}};
 
-#define kDateGrpPos kDateTabA
-#define kCharaFrames kCharaTabA
 
 static inline int CardRes(PlayerData *pd, int i) {
     return Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(pd, kCards[i / 12][i % 12]), 0);
