@@ -1794,10 +1794,21 @@
     "extabindex_MukadeItem_Dispatch_3839": "@eti_80023E1C"
   },
   "src/game/clFlowRound.c": {
+    "#preserve_comment": "1",
     "__ct__13clFlowProcessFv": "InitializeFrameSelection",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
-    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim"
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
+    "@576": "@etb_8001457C",
+    "@577": "@eti_80027E30",
+    "@667": "@etb_800145E4",
+    "@668": "@eti_80027E3C",
+    "@959": "@etb_800145EC",
+    "@960": "@eti_80027E48",
+    "@983": "@etb_80014604",
+    "@984": "@eti_80027E54",
+    "@1075": "@etb_8001460C",
+    "@1076": "@eti_80027E60"
   },
   "src/game/ItemObjectManager.c": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",

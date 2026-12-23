@@ -5464,6 +5464,46 @@ differing instructions in the one function that changes:
   PodiumPose fails on padding inside the pool, clEnemyRunInterface on a
   shared header alias.
 
+## Reading the source structure from the float pool: clFlowRound (12-23)
+
+clFlowRound.c lost its fakematch mark (`opt_common_subs off`), both
+`defer_codegen` pragmas and 170 lines, and owns its pool
+(0x806D9D08..0x806D9DB0). How the pool was read, as a recipe:
+
+- When a literal gets its slot (compiler source, backend/TOC.c
+  `createfloatconstant`): all literals of a function in statement order when
+  the function is compiled, inline bodies where they are expanded; the
+  int-to-float conversion double only afterwards, while instructions are
+  selected, so it follows every literal of the first function that converts.
+  A loop-invariant literal is hoisted before that (a helper holding a loop
+  pooled `15` in front of the loop's own `0.0165`; the per-item helper does
+  not). `x = K; if (c) x = -x;` makes no `-K` literal and, with literals,
+  gives the target's second `lfs K; fneg` with no pragma; a named extern
+  constant is CSE'd instead, which is what the pragma was hiding.
+- With `-inline deferred` and no pragma the unit is compiled strictly last
+  definition first. .text order RoundTiles_SetState, Draw, Update, dtor, ctor
+  is simply the file written ctor, dtor, Update, Draw, RoundTiles_SetState.
+- Literals in front of the first function of .text, or between two
+  functions, belong to ordinary (not `inline`) helpers defined at that place:
+  they are compiled there, expanded by automatic inlining, and the linker
+  drops their copies. Each group of the target pool named one helper:
+  pi/180 = PlaceArrows (last in the file), 320 388 = the constructor's title
+  block, 0.0165 640 12 15 1 + conversion = the per-tile tick, 1/60 -1 between
+  SetState and Draw = the decide block. The register differences that the
+  old hand-written forms worked around (f30/f31 of the hoisted `-15`, r24/r26
+  of the round index) disappeared with the helpers.
+- A helper must fit automatic inlining to be expanded: at most 30 statements
+  (the decide block needed the input reset as the inline the destructor uses
+  too) and an estimate of at most 512 (the tile tick needed
+  `RoundSlot *slot` instead of `self->slots[j]` at every use: 516 against
+  455). `python3 -I tools/inltrace.py game/clFlowRound 'AUTOINL|INLCHK'`.
+- `x * 0.125f` that will not schedule as a literal was `x / 8.0f`.
+- Working order that was fast: `tools/pool_literals.py FILE LO HI` first
+  (the unit does not link, but its object shows the pool: objdump -s -j
+  .sdata2), restructure until the object's .sdata2 equals the target bytes
+  and the functions compare equal, commit, then
+  `OWN_POOL_PADOK=1 tools/own_pool.py` for splits and autodata.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -5495,7 +5535,8 @@ built.
   The dir-before-panel load order stays wrong without `opt_propagation off`
   in six forms (inline wrapper, assignment in the argument, pointer local,
   `operator->()`, inline readers for held and dir).
-- clFlowRound RoundTiles_SetState: solved in principle, see the message to
+- clFlowRound RoundTiles_SetState (done 12-23, see "Reading the source
+  structure from the float pool"): solved in principle, see the message to
   lane 2: with literals, `offset = <literal>; if (...) offset = -offset;`
   gives the target's `lfs f0,C; fneg f31,f0` without `opt_common_subs off`.
   The named-extern form can not do it (the load is CSE'd), so the mark goes
