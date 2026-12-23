@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/Item.h"
@@ -12,13 +13,6 @@
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
-
-static inline void ItemObject_TickTimer(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
 
 void Item_Tick_Bero(ItemObject *self)
 {

@@ -1,6 +1,7 @@
 #include "game/voice/RaceVoice.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/types/ItemBendParam.h"
@@ -282,13 +283,6 @@ extern void Effect_KartAttach_Res59_Update(void);
 extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern unsigned char g_kannsyakuDamaSpriteAnims[4];
-
-static inline void ItemObject_TickTimer(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
 
 void Item_KannsyakuDama_PieceTick(ItemObject *self)
 {

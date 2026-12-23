@@ -1,6 +1,7 @@
 #include "game/voice/RaceVoice.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/StickyItemWork.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/Vec.h"
@@ -619,13 +620,6 @@ static inline void VfxLaugh_Tick_ByValue(void *e, Vec pos, unsigned char visible
 #define VfxLaugh_Tick VfxLaugh_Tick_ByValue
 #endif
 
-static inline void Timer_Tick(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
-
 void Item_Tick_WaraiBukuro(ItemObject *self)
 {
     StickyItemWork *w = (StickyItemWork *)self->work;
@@ -713,9 +707,9 @@ void Item_Tick_WaraiBukuro(ItemObject *self)
         }
         VfxLaugh_Tick(w->fx, jp, vis, self->scale, self->sprite.alpha);
     }
-    Timer_Tick(&w->timers[0]);
-    Timer_Tick(&w->timers[1]);
-    Timer_Tick(&w->timers[2]);
-    Timer_Tick(&w->timers[3]);
+    ItemObject_TickTimer(&w->timers[0]);
+    ItemObject_TickTimer(&w->timers[1]);
+    ItemObject_TickTimer(&w->timers[2]);
+    ItemObject_TickTimer(&w->timers[3]);
 }
 

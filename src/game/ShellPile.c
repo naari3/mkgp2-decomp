@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/GameIds.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/ShellPileConfig.h"
@@ -109,13 +110,6 @@ static ShellPileConfig sPile44 = { 72, "item_m_center_joint", "item_m_block_join
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 
-static inline void Timer_Tick(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
-
 void ShellPilePiece_Tick(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
@@ -208,10 +202,10 @@ void ShellPilePiece_Tick(ItemObject *self)
     t3 = self->position;
     Mtx44_Translate(m, m, &t3);
     DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
-    Timer_Tick(&w->timers[0]);
-    Timer_Tick(&w->timers[1]);
-    Timer_Tick(&w->timers[2]);
-    Timer_Tick(&w->timers[3]);
+    ItemObject_TickTimer(&w->timers[0]);
+    ItemObject_TickTimer(&w->timers[1]);
+    ItemObject_TickTimer(&w->timers[2]);
+    ItemObject_TickTimer(&w->timers[3]);
 }
 
 /* ShellPile_Spawn (0x800DF974): breaks a shell-type item (by its kind)

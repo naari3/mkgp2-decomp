@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/Vec.h"
@@ -29,13 +30,6 @@ extern void Mtx44_TransformVec3(void *, float m[4][4], Vec *);
 static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3(out, m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #endif
-
-static inline void ItemObject_TickTimer(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
 
 static inline void ApplyTransform(ItemObject *self)
 {

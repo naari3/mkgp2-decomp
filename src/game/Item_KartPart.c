@@ -1,6 +1,7 @@
 #include "game/voice/RaceVoice.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/ThrownItemWork.h"
 #include "game/types/Vec.h"
 #include "game/speed_curves.h"
@@ -453,13 +454,6 @@ KartPartScaleKeys g_kartPartScaleKeys[3] = {
     { { 0.0f, 10.0f, 19.0f, 27.0f, 35.0f, 41.0f, 70.0f, 85.0f, 96.0f, 103.0f, 110.0f, 140.0f }, { 1.0f, 2.6036f, 1.381f, 1.8801f, 1.6317f, 1.7006f, 1.7006f, 0.5498f, 1.1018f, 0.8584f, 1.0002f, 1.0f } }
 };
 
-static inline void Timer_Tick(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
-
 void Item_Tick_KartPart(ItemObject *self)
 {
     ThrownItemWork *w = (ThrownItemWork *)self->work;
@@ -603,9 +597,9 @@ void Item_Tick_KartPart(ItemObject *self)
         }
     }
     DrawEffect_ApplyScaleAndIntensity(w->fx2, jp, self->scale, self->sprite.alpha);
-    Timer_Tick(&w->timers[0]);
-    Timer_Tick(&w->timers[1]);
-    Timer_Tick(&w->timers[2]);
-    Timer_Tick(&w->timers[3]);
+    ItemObject_TickTimer(&w->timers[0]);
+    ItemObject_TickTimer(&w->timers[1]);
+    ItemObject_TickTimer(&w->timers[2]);
+    ItemObject_TickTimer(&w->timers[3]);
 }
 

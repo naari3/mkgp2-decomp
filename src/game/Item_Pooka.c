@@ -1,6 +1,7 @@
 #include "game/voice/RaceVoice.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/speed_curves.h"
@@ -328,13 +329,6 @@ extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 extern void SpriteSlot_SetJointScaleByName(void *slot, const char *name, float x, float y, float z);
-
-static inline void ItemObject_TickTimer(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
 
 void Item_Tick_Pooka(ItemObject *self)
 {

@@ -2,6 +2,7 @@
 #include "game/GameIds.h"
 #include "game/DrawEffectAccess.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/ChainShellWork.h"
 #include "game/types/Vec.h"
 #include "game/types/ChainScaleKey.h"
@@ -471,13 +472,6 @@ extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, flo
 extern void JointByName_GetMatrix4x4Transposed(float dst[4][4], void *slot, const char *name);
 extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 
-static inline void Timer_Tick(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
-
 static inline void ChainShell_FallAndFade(ItemObject *self, ChainShellWork *sub)
 {
     Vec ground;
@@ -636,9 +630,9 @@ void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
             }
         }
     }
-    Timer_Tick(&sub->timers[0]);
-    Timer_Tick(&sub->timers[1]);
-    Timer_Tick(&sub->timers[2]);
-    Timer_Tick(&sub->timers[3]);
+    ItemObject_TickTimer(&sub->timers[0]);
+    ItemObject_TickTimer(&sub->timers[1]);
+    ItemObject_TickTimer(&sub->timers[2]);
+    ItemObject_TickTimer(&sub->timers[3]);
 }
 

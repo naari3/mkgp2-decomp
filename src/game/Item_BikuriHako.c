@@ -1,5 +1,6 @@
 #include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/BobItemWork.h"
 #include "game/types/Vec.h"
 #include "game/MathLib.h"
@@ -177,13 +178,6 @@ extern void DebrisArray_Update(void);
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 
-
-static inline void ItemObject_TickTimer(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
 
 void Item_Tick_BikuriHako(ItemObject *self)
 {

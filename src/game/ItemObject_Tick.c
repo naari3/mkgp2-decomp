@@ -2,6 +2,7 @@
 #include "game/voice/RaceVoice.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/HornWork.h"
 #include "game/types/Vec.h"
 #include "game/types/FloatTriple.h"
@@ -111,13 +112,6 @@ extern void Item_PropagateHitToDriversInRadius(void *item, void *driver);
 extern float KartCharacterParam_GetKinopioBoostBonus(void *driver);
 extern void Matrix4_PreMultiplyRotY(float angle, float dst[4][4], float src[4][4]);
 extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
-
-static inline void Timer_Tick(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
 
 void ItemObject_TickHornBlastShockwave(ItemObject *self)
 {
@@ -245,10 +239,10 @@ void ItemObject_TickHornBlastShockwave(ItemObject *self)
     } else {
         self->sprite.animated = 1;
     }
-    Timer_Tick((unsigned int *)(&w->timers[0]));
-    Timer_Tick((unsigned int *)(&w->timers[1]));
-    Timer_Tick((unsigned int *)(&w->timers[2]));
-    Timer_Tick((unsigned int *)(&w->timers[3]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[2]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
 }
 
 /* ItemObject_Tick_Kind29_LightAttachment (0x800E03E4): light (lightning)
@@ -477,10 +471,10 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
         self->sprite.animated = 1;
     }
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
-    Timer_Tick((unsigned int *)(&w->timers[0]));
-    Timer_Tick((unsigned int *)(&w->timers[1]));
-    Timer_Tick((unsigned int *)(&w->timers[2]));
-    Timer_Tick((unsigned int *)(&w->timers[3]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[2]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
 }
 
 /* ItemObject_Tick_Kind28_BananaTrioSpawner (0x800E0B10): the triple-banana
@@ -1008,10 +1002,10 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
             break;
         }
     }
-    Timer_Tick(&sub->timers[0]);
-    Timer_Tick(&sub->timers[1]);
-    Timer_Tick(&sub->timers[2]);
-    Timer_Tick(&sub->timers[3]);
+    ItemObject_TickTimer(&sub->timers[0]);
+    ItemObject_TickTimer(&sub->timers[1]);
+    ItemObject_TickTimer(&sub->timers[2]);
+    ItemObject_TickTimer(&sub->timers[3]);
 }
 
 /* ItemObject_Tick_Dispatch1eTo23 (0x800E1E70): handheld item kinds
@@ -1413,10 +1407,10 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
         self->sprite.alpha *= 0.2f * sinf(w->phase) + 0.6f;
         break;
     }
-    Timer_Tick((unsigned int *)(&w->timers[0]));
-    Timer_Tick((unsigned int *)(&w->timers[1]));
-    Timer_Tick((unsigned int *)(&w->timers[2]));
-    Timer_Tick((unsigned int *)(&w->timers[3]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[2]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
 }
 
 /* ItemObject_Tick_DispatchcTo15 (0x800E2CF0): handheld item kinds
@@ -1623,10 +1617,10 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
         }
         break;
     }
-    Timer_Tick((unsigned int *)(&w->timers[0]));
-    Timer_Tick((unsigned int *)(&w->timers[1]));
-    Timer_Tick((unsigned int *)(&w->timers[2]));
-    Timer_Tick((unsigned int *)(&w->timers[3]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[2]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
 }
 
 /* ItemObject_Tick_DispatchShellGroup (0x800E33C4): shell-type items held
@@ -1839,10 +1833,10 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
         }
         Shell_TrailSE(self);
     }
-    Timer_Tick((unsigned int *)(&w->timers[0]));
-    Timer_Tick((unsigned int *)(&w->timers[1]));
-    Timer_Tick((unsigned int *)(&w->timers[2]));
-    Timer_Tick((unsigned int *)(&w->timers[3]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[2]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
 }
 
 /* ---- ItemObject_Tick_AwaitInitThenFree.c ---- */

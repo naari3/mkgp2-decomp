@@ -1,6 +1,7 @@
 #include "game/voice/RaceVoice.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/types/Mtx44.h"
@@ -297,13 +298,6 @@ extern void Mtx44_Scale_PerAxis(Mtx44 *dst, Mtx44 *src, float x, float y, float 
 extern void Matrix4_PreMultiplyRotY(float a, Mtx44 *dst, Mtx44 *src);
 extern void Mtx44_Translate(Mtx44 *dst, Mtx44 *src, Vec *v);
 extern void DbgScene_CopyMatrix3x4Transpose(Mtx34 *dst, Mtx44 *src);
-
-static inline void ItemObject_TickTimer(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
 
 void Item_Tick_HigeMissile(ItemObject *self)
 {

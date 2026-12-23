@@ -4,6 +4,7 @@
 #include "game/voice/RaceVoice.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/KartItem.h"
@@ -20,13 +21,6 @@ extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 extern void Item_SpawnGroundExplosionAndFX(ItemObject *self);
 extern void Effect_Res76_MatrixSource_Init(void);
 extern int ItemCollision_Check(ItemObject *self);
-
-static inline void ItemObject_TickTimer(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
 
 extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
 

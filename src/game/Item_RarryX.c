@@ -1,6 +1,7 @@
 /* ---- Item_RarryX.c ---- */
 #include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/Item.h"
@@ -23,13 +24,6 @@ extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
-
-static inline void Timer_Tick(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
 
 static inline void Item80107040_Smoke(ItemObject *self)
 {
@@ -200,10 +194,10 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
-    Timer_Tick((unsigned int *)(&w->timers[0]));
-    Timer_Tick((unsigned int *)(&w->timers[1]));
-    Timer_Tick((unsigned int *)(&w->timers[2]));
-    Timer_Tick((unsigned int *)(&w->timers[3]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[2]));
+    ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
 }
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
@@ -217,13 +211,6 @@ static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Le
 #endif
 extern Vec g_rarryXHeldOffset;
 extern Vec g_rarryXHeldRotation;
-
-static inline void ItemObject_TickTimer(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
 
 static inline void RenderHeld(ItemObject *self)
 {

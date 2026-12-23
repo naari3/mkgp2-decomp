@@ -1,6 +1,7 @@
 #include "game/voice/RaceVoice.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/GreenShellWork.h"
 #include "game/types/Vec.h"
 #include "game/KartItem.h"
@@ -141,13 +142,6 @@ static inline void GreenShell_Spin(ItemObject *self, GreenShellWork *w)
     w->phase = BuildOrientationFromYaw(0.5235987f + w->phase);
     self->rotation.x = 0.785398f * sinf(w->phase);
     Item_DecayVelocityScalar(self, 1.75f);
-}
-
-static inline void Timer_Tick(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
 }
 
 static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTimer)
@@ -615,9 +609,9 @@ void ItemObject_Tick_Kind3dTo3f_GreenShell(ItemObject *self)
         }
     }
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
-    Timer_Tick(&w->timers[0]);
-    Timer_Tick(&w->timers[1]);
-    Timer_Tick(&w->timers[2]);
-    Timer_Tick(&w->timers[3]);
+    ItemObject_TickTimer(&w->timers[0]);
+    ItemObject_TickTimer(&w->timers[1]);
+    ItemObject_TickTimer(&w->timers[2]);
+    ItemObject_TickTimer(&w->timers[3]);
 }
 
