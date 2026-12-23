@@ -81,7 +81,7 @@ void *GetInputManager();
 InputPlayer *InputMgr_GetPlayer(void *, int);
 unsigned char IsRaceStarted();
 unsigned char NokoNokoChallenge_HandleBrakeInput(void *, int);
-void ChallengeGoalCamera_Update(void *, void *, void *);
+#include "game/ChallengeGoalCamera.h"
 #include "game/LakituStart.h"
 void SpriteLayer_SetResource(void *, int);
 #include "game/SpriteGroupCreate.h"

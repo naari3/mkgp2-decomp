@@ -981,7 +981,7 @@ unsigned char RenderObj_UseItem(void *ro, int a, int b);
 float KartMovement_GetVelocityMagnitude(void *ro);
 float *KartMovement_GetVelocityPtr(void *ro);
 float Vec3_Dot(const void *a, const Vec3 *b);
-void ChallengeGoalCamera_Update(void *cam, void *view, float *mtx);
+#include "game/ChallengeGoalCamera.h"
 unsigned char Terrain_GetGroundHeight(Vec3 *pos, float *height, int a, int b);
 void JumpDistanceMode_PredictLanding(clCGameDN *self);
 struct CoinStep { int threshold; int coins; };

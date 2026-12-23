@@ -68,7 +68,7 @@ extern void CObj_GetInterest(void *, void *);
 extern void CObj_ApplyViewport(void *, void *);
 extern void CObj_LoadIntoGX(void *, void *);
 extern void CObj_GetEyePosition(void *, void *);
-extern void ChallengeGoalCamera_Update(void *, void *, float (*)[4]);
+#include "game/ChallengeGoalCamera.h"
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
 int GetDisplayBufferIndex(void);

@@ -717,7 +717,7 @@ C_REGION_BEGIN
 /* refine if the real prototype matters for header consumers. */
 extern void CObj_GetInterest(void *, void *);
 extern void CObj_GetEyePosition(void *, void *);
-extern void ChallengeGoalCamera_Update(void *, void *, void *);
+#include "game/ChallengeGoalCamera.h"
 extern void *GetInputManager(void);
 extern void HUD_FrameUpdate(void *);
 extern void *InputMgr_GetPlayer(void *mgr, int idx);

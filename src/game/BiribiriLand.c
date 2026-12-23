@@ -192,7 +192,7 @@ float CarObject_CalcSpeedRatio(void *car);
 void CarObject_FrameUpdate(void *car, int arg);
 void *CarObject_GetRenderObj(void *car);
 void CarObject_HandleObstacleHit(void *car, ItemObject *info);
-void ChallengeGoalCamera_Update(void *cam, void *scene, void *mtx);
+#include "game/ChallengeGoalCamera.h"
 void *GetInputManager(void);
 void HUD_FrameUpdate(void *hud);
 clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
