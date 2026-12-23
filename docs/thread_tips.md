@@ -4110,6 +4110,39 @@ means one file:
   those.
 
 
+## own_pool.py and the ChoicePanel inline header (lane 2, 12-23)
+
+Units that include game/ChoicePanelInline.h (clFlowCard, clFlowEntry,
+clFlowEntryBT, BattleContinueScene; later ContinueScene, clMnCardT01,
+CardCreditFlow) compile weak copies of ChoicePanel_PlaceTexts,
+ChoicePanel_RefreshLayout and ChoicePanel_Update. The kept copies are the
+ChoicePanel unit's (0x80160A90..), so the link drops these, and with them
+their literals (12.0f, 0.8f, the 0x43300000_80000000 int-to-float double):
+the target pools do not hold them. own_pool.py now leaves out a literal that
+only such weak copies read (function weak in the compiled object, absent from
+the target object), and shifts the literal addresses after it. Not yet
+confirmed by a landed unit: none of the four passes the next check.
+- With that, all four fail on "order of literals". The compiled pool follows
+  the generation order, which for these `-inline deferred` units is the reverse
+  of the definition order, each function adding its literals in code order.
+  clFlowEntry target 0x806D9960: 0.0, 1.0, 1/60, 6.0, 320, 240, 1.5, 3.0, -1.0.
+  Built today: 0.0, 1.0, 6.0, 1/60, 1.5, 3.0, -1.0, 320, 240, which matches
+  Poll, Draw, Update, dtor, ctor. The target needs a function reading 1/60
+  before Draw's 6.0, and the ctor's 320/240 between Draw and Update, while the
+  text order of the target is still Draw, Update, dtor, ctor. Inline
+  helpers in the class header (the clFlowCard approach) are the likely
+  answer. Not found yet.
+- clFlowCard (target 0x806D99EC..0x806D9AF0, 60 objects): the eight keyboard
+  pointers open the pool. Defining them in the unit
+  (`const unsigned short *const g_flowCardKeysHiraganaPtr = (const unsigned
+  short *)g_flowCardKeysHiragana;`) and the three caption arrays as function
+  statics of CardEntry's constructor puts them in the right places. What is
+  left: 450.0f (0x806D9A48) has to come before NameEntry::Draw's 128.0f (the
+  build has it inside NameEntry's constructor), `""` (0x806D9AB4, read by
+  CardBuy's constructor) has to come before 20.0f, and CardEntry's
+  constructor reads 213, 426, 193, 346, 290, 0.5, 100, 126, `"'"`, 160, 152 in
+  the target against 213, 290, 426, 0.5, 100, 126, `"'"`, 193, 160, 152 built.
+
 ## Class names left in a string pool: three real causes (12-22)
 
 The "uncalled diagnostic member that prints class names" marks hide an
