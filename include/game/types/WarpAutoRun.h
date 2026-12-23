@@ -3,7 +3,7 @@
 
 #include "game/types/Vec3f.h"
 
-/* The drive after a warp (WarpDashMgr.c); one per kart, owned by
+/* The drive after a warp (WarpDashMgr.cpp); one per kart, owned by
  * clCarObject (car.cpp). */
 typedef struct WarpAutoRun {
 #ifdef __cplusplus

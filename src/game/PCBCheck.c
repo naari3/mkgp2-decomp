@@ -1830,7 +1830,7 @@ struct TCPConnObject {
     TCPConn conn;
     TCPConnObject();
 };
-/* The listener is allocated with its C++ constructor (PcbListener.c). */
+/* The listener is allocated with its C++ constructor (PcbListener.cpp). */
 struct LifecycleListener {
     TCPListenState state;
     LifecycleListener();

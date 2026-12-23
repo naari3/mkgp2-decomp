@@ -1,6 +1,6 @@
 /*
  * clCSAnim (csAnim.cpp): out-of-line Reset, 0x8013BA78.
- * See csAnim.c; the same body is inlined into the callers there.
+ * See csAnim.cpp; the same body is inlined into the callers there.
  */
 
 #include "game/types/clCSAnim.h"

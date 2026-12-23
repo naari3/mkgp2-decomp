@@ -2,7 +2,7 @@
 #define GAME_TYPES_ITEMSELECT_H
 
 /* A kart's item roulette (0x88 bytes;
- * ItemSelect.c has its members, the race scenes create it). Slot 3 is also the direct-give staging
+ * ItemSelect.cpp has its members, the race scenes create it). Slot 3 is also the direct-give staging
  * slot: the given item goes to slots[3].itemId and slots[4].uses is set. */
 typedef struct ItemSlot { int uses; int itemId; } ItemSlot;
 typedef struct ItemSelect {

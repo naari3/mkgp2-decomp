@@ -1,6 +1,6 @@
 #ifndef GAME_TCPLISTENPOLL_H
 #define GAME_TCPLISTENPOLL_H
-/* The cabinet link's listening socket as the C functions of PcbListener.c
+/* The cabinet link's listening socket as the C functions of PcbListener.cpp
  * see it; the C++ part there spells the same layout as class PcbListener. */
 typedef struct TCPListenState {
     /* 0x00 */ int socket;

@@ -6695,3 +6695,83 @@ AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
 - acsocket AcceptAddressOffset: REMOVED. Real type struct AcAcceptRequest { u32 length; u8 address[0x40]; } and (u32)((AcAcceptRequest*)(base + off))->address matches. acsocket_staging: &req->address[n] and (bufOff+n)->address drop the zero-displacement addi (25/43 off).
 - acsocket acInetAddr/acConnect/acBind opt_lifetimes off: without it only one register differs (4 words); 'off += k->bufAddr' / 'off + k->bufAddr' get to 2 words (add operand order), separate address local / base passed into the stage helper / no local all worse. acModifyMyIPaddr without the pragma 30 off.
 - ClSound SoundMgr_Play: calling the existing SoundQueue_Release instead of StopExistingVoice is 230 words off (register roles r30/r31 swapped through the bubble loop); also giving SoundQueue_Push its own cursor 247 off.
+
+## C units that hold C++ become .cpp (lane 2, 12-23)
+
+79 of the 322 non-autodata `.c` files in src/game show C++ traces (mangled
+names written by hand, `#pragma cplusplus on` regions, vtables, constructor
+and destructor shapes). Done in this round:
+
+- Hand-written mangled names or stand-in classes removed: ZoneList (ZoneVolume
+  members), bbox/BBox (octree node ctor/dtor, `delete`), ClRomTable_PurgeAll
+  (`delete found->rom`), RenderTargetSingleton (RenderTargetHolder ctor),
+  KartPreview, ItemSelect (`new`/`delete ItemSelectChildSprite`, the 0x44-byte
+  stand-in class and its rename go), BiribiriLand and RivalRun (the unused
+  clCGame dtor/vtable externs go; the dtors delete g_drawManager,
+  g_screenEffect and g_itemBoxManager through clDrawManager, clScreenEffect
+  and VObj).
+- FaceIcon_Reset.c joined EName3D.cpp: the empty `FaceIcon::Reset` sits right
+  after `__sinit_EnmyFaceEffect_cpp` (a static initializer is the last function
+  of its unit), and EName3D.cpp already held `FaceRing::Reset`, written as
+  `clENo3D::Reset` plus a rename. Defined last under `-inline deferred` it
+  lands first, at 0x802300C8.
+- Mechanical `.cpp` with tools/c_to_cpp.py: CObjLineBuffer, InputMgr, Metrics,
+  clMiyoshiCardCreate, TransparentDraw, PcbListener, CardPrinterChecker_Draw,
+  CardSave_Tick_CaptureAndStart, card_save_trigger, RaceContext, WarpDashMgr,
+  ChallengeGoalCamera, csAnim, csAnim_Reset, ResultFx, FlowPanel, LampTester,
+  OrthoCam, PcbConn, Backup. Every move is listed in docs/notes/unit_moves.md.
+
+What breaks when a C part is compiled as C++, and the fix that kept the form:
+
+- .sbss/.bss order: a C unit emits its zero data in reverse definition order,
+  a C++ unit in definition order. Write the definitions reversed (OrthoCam,
+  Backup, BBox, RenderTargetSingleton).
+- `void *` does not convert implicitly: cast at the call (PcbConn) or give the
+  declaration the real type.
+- `L"..."` is `const wchar_t *`: Backup's `wchar` is `wchar_t` now.
+- Stale `@N` keys: run `at_label_remap.py apply --write` on the `.cpp` with
+  the snapshot copied from the `.c` name; a build can match with stale keys
+  and break at the next edit, so check that apply reports 0 keys.
+- A `delete` through a stand-in class can only become the real class if the
+  real class has its destructor in the same vtable slot. BiribiriLand's car
+  stays `BiribiriCarVirtual` (dtor in slot 2); clCarObject has more virtuals
+  before its dtor.
+
+Left as C, with the reason:
+
+- TornadoEffect: calls `TornadoEffect_ApplyItemVisual_Primary` through an
+  unprototyped declaration with two arguments where the definition takes
+  three; C++ cannot call it that way without adding `li r5,0`. This is
+  evidence that the original was C.
+- AnimState: as C++ the static inline `AnimState_InitEntries` is no longer
+  inlined into `AnimState_Init` (0x2FC body); the C inliner takes it.
+- Scene3D: as C++ the unit emits `clCamera::PrintTypeName` (0x2C) itself and
+  `CObj_ProjectPoint` is 4 bytes shorter.
+- PCBCheck: nested `#pragma push`/`pop` with `cplusplus` and `exceptions`
+  switches; the converter does not untangle it yet.
+- Terrain (Terrain_WallEdgeTest differs) and Sci2Card_BuildRetryReceiptLine
+  (compile errors) not looked at closely.
+- Not tried: units other lanes edited in the last 90 minutes (StrPcbDevice,
+  CreditMgr, LapBanner, BtMode_RenderFrame, DrawEffectSpriteFx,
+  ItemObjectManager, BananaTriple, Item_NezumiBakudan, Item_NiseMarioCoin,
+  SuikaBallObj, KartPreviewObj, CoinSystem, ItemAliasSprite, KartItem),
+  Item.c and clGame.c (mkgp2-pc patches), PodiumPose (owned), SpriteSlot and
+  0x80140000..0x801D0000 (lane 3). In that range zprobe/ZProbe.c is a C++
+  class: `__dt__6ZProbeFv` is written as a C function, `ZProbe_Register`
+  leaves r3 alone like a constructor, and LensFlare.cpp's `FlareState`
+  (renamed to both) has the same layout with `next` hidden in `pad78`.
+
+### PlayerData_AllCupsCleared3rd stays its own GC/1.2.5n unit
+
+The target unrolls the 8-step loop and keeps a pointer increment per step:
+`lbz r0,442(r3)`, then six times `lbz r0,443(r3); addi r3,r3,1`, then
+`lbz r0,443(r3)`. The natural loop (`p->cupRank[cc][i] < 4`, as C or C++)
+gives exactly that on GC/1.0 through 1.2.5n and folds the increments into
+offsets 442..449 on every compiler from 1.3 on (1.3, 1.3.2, 2.0, 2.5, 2.6,
+2.7, 3.0a*). On GC/2.6 no form gives it: a pointer cursor (`*r++`, `r[i]`)
+leaves one `addi`, `int i` in the loop header and `<= 3` change nothing, and
+neither do `-opt nopeephole/nostrength/noloop`, `#pragma peephole off`, `-O3`
+or `-O4,s`. So the difference is the compiler generation, not inlining or
+types: the function was built by an older compiler, as a unit of its own, and
+PlayerDataCard.cpp + PlayerData_AllCupsCleared3rd.c + PlayerData.cpp are not
+joined.

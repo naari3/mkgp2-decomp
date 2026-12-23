@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CLCSPARTSCHALLENGE_H
 #define GAME_TYPES_CLCSPARTSCHALLENGE_H
 
-/* clCSPartsChallenge (game/ResultFx.c): the cup trophy part of the result
+/* clCSPartsChallenge (game/ResultFx.cpp): the cup trophy part of the result
  * screens, with the cup title and caption. 0x44 bytes. */
 #include "game/types/clCSPartsInerface.h"
 

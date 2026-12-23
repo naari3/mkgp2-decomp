@@ -7,7 +7,7 @@
  *
  * RESCTRL_EXTERN_DTOR: only declare the destructor. A -sym on unit then
  * defines it where its copy must be placed: inline in the unit's own file
- * (csSceneCoinMilage.cpp, ResultFx.c), or out of line in
+ * (csSceneCoinMilage.cpp, ResultFx.cpp), or out of line in
  * game/ResCtrlDtor.h (CreditMgr.c). */
 typedef struct ResCtrl ResCtrl;
 struct ResCtrl {
