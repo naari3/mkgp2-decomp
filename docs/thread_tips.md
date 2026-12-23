@@ -6223,8 +6223,12 @@ copies with guessed names. Method that kept every step byte-identical:
   and "+0x3C onKartCollide" were ApplyIncomingItem and Collide called through
   clCarObject; KartItem_OnKartHit and the collision sweep now do that. The
   stack `OnHitEvent` it passes is an ItemObject-shaped event (kind at 0x08,
-  position at 0xA0). Still a view: `KartItemObj`, the destructor written in
-  C with its own owner wrappers (for the extab).
+  position at 0xA0). The destructor is the real ~clCarObject (12-23 04:40Z,
+  extab included): the AIOwn members and the bases are left to the compiler,
+  and `delete probe58` calls CollisionObject's destructor with no null test
+  because MWCC destructors test `this` themselves. The old note that a
+  template holder deferred it past CarObject_Init no longer holds now that
+  the constructor is C++ too. Removing the holder structs renumbers `@N`.
 
 ## Partial views: what is left and why (lane 2, 12-23 04:10Z)
 
