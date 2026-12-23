@@ -19,7 +19,7 @@ const int lbl_806DA85C = 1200;
 const int lbl_806DA860[2] = {
     8448, 0
 };
-/* The prompt positions MnPromptPair.cpp and ResultFx.c read. MnPromptPair's
+/* The prompt positions MnPromptPair.cpp and ResultFx.cpp read. MnPromptPair's
  * .text sits far before clCardErrCheck.cpp, so its link order cannot reach
  * this block: they are globals of whichever unit after clCardErrCheck
  * defined this block, not MnPromptPair's literals. */

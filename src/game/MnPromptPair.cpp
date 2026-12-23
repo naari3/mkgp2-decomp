@@ -8,7 +8,7 @@
 
 extern "C" {
 
-/* Where the menus put the handle and pedal prompts (ResultFx.c too); the
+/* Where the menus put the handle and pedal prompts (ResultFx.cpp too); the
  * shared .sdata2 block at 0x806DA848 holds them. */
 extern const float g_handlePromptX, g_handlePromptY;
 extern const float g_pedalPromptX, g_pedalPromptY;

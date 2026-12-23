@@ -4,9 +4,8 @@
  * class PcbConn below still spells the same layout with its own names. */
 
 /* Declared in C++ mode so that class PcbConn below can derive from TCPConn. */
-#pragma cplusplus on
 #include "game/types/PcbLinkSlot.h"
-#pragma cplusplus reset
+extern "C" {
 
 /* ---- PcbConn_GetStateName.c ---- */
 #include "game/TCPConn.h"
@@ -578,7 +577,7 @@ void TCPConn_Init(TCPConn* self, int channel, int socket, int mode)
         self->state = 6;
         acSetTimeOuts(socket, 80000, 80000, 80000);
     }
-    self->buffer = TCPConn_AllocTxBuffer(&self->bufferSize);
+    self->buffer = (unsigned char *)TCPConn_AllocTxBuffer(&self->bufferSize);
     self->socket = socket;
     self->retry = 0;
     self->channel = channel;
@@ -606,7 +605,7 @@ void TCPConn_Init(TCPConn* self, int channel, int socket, int mode)
 
 /* ---- PcbConn_Close.cpp ---- */
 #pragma push
-#pragma cplusplus on
+} /* extern "C" */
 /* TCP connection destructor, 0x80087760..0x80087880. */
 
 extern "C" {
@@ -668,6 +667,7 @@ PcbConn::~PcbConn()
     Close();
 }
 #pragma pop
+extern "C" {
 
 /* ---- PcbConn_MarkDisabled.c ---- */
 #pragma push
@@ -677,3 +677,4 @@ void PcbConn_MarkDisabled(TCPConn *conn) {
     conn->state = 11;
 }
 #pragma pop
+} /* extern "C" */

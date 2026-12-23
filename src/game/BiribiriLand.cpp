@@ -1,11 +1,12 @@
 /* clNormal3D is a class (constructed further down); declare it in C++ mode
  * before the item headers name it. */
-#pragma cplusplus on
 #include "game/types/clNormal3D.h"
-#pragma cplusplus reset
-#include "game/types/c_region.h"
+#include "game/types/VObj.h"
+#include "game/types/clDrawManager.h"
+#include "game/types/clScreenEffect.h"
+extern VObj *g_itemBoxManager;
+extern "C" {
 #include "game/HudPartMask.h"
-C_REGION_BEGIN
 #include "game/types/size_t.h"
 #include "game/BiribiriLand_private.h"
 
@@ -38,8 +39,6 @@ void HudManager_DrawAll(void *hud);
 void HSD_StateInvalidate(int mask);
 
 float g_biribiriGlowYOffset = -20.0f;
-extern void *g_screenEffect;
-extern void *g_drawManager;
 extern const float lbl_806D7320;
 
 typedef struct BiribiriObstacleDesc {
@@ -73,8 +72,7 @@ extern const BiribiriObstacleDesc g_biribiriObstacles[9] = {
     {{6000.0f, 0.0f, -8724.0f}, {6000.0f, 0.0f, -8950.0f}, -1.5707964f, 0, 1},
 };
 
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 #include "game/SceneFog.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/miyazakishare/DListUtil.h"
@@ -92,7 +90,6 @@ C_REGION_END
 
 /* The Biribiri land (electric gates) mini-game. */
 #include "game/types/clCGamePC.h"
-C_REGION_BEGIN
 
 static inline void BiribiriDrawObstacles(BiribiriObstacles *obs)
 {
@@ -132,7 +129,6 @@ static inline void BiribiriDrawObstacles(BiribiriObstacles *obs)
     }
 }
 
-C_REGION_END
 #pragma exceptions on
 void clCGamePC::Draw()
 {
@@ -165,14 +161,12 @@ void clCGamePC::Draw()
     TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
     HSD_StateInvalidate(0x7f);
 }
-#pragma cplusplus reset
-C_REGION_BEGIN
+extern "C" {
 
 
 /* === BiribiriLand_Update === */
 extern void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs);
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 #include "game/types/clInputInterface.h"
 
 
@@ -410,8 +404,7 @@ int clCGamePC::Update()
     }
     return -2;
 }
-#pragma cplusplus reset
-C_REGION_BEGIN
+extern "C" {
 
 
 /* === BiribiriLand_UpdateObstacles === */
@@ -487,15 +480,13 @@ void BiribiriLand_UpdateObstacles(BiribiriObstacles *obs)
 }
 
 
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 /* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): never called. dynamic_cast builds the type
  * records while it is parsed, so the class names land here in .rodata, in
  * front of the Lakitu archive name, as in the target
  * (docs/notes/rtti_classes.md, clCGameDK precedent). */
 static inline clCGamePC *clCGamePC_CheckType(clJobRunner *p) { return dynamic_cast<clCGamePC *>(p); }
-#pragma cplusplus reset
-C_REGION_BEGIN
+extern "C" {
 
 /* --- Lakitu archive (tail of the scene's .rodata) --- */
 
@@ -515,13 +506,11 @@ extern void Object_DtorWithGXSync(void *, int);
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
-extern void __dt__7clCGameFv(void *, int);
 extern void WeatherSystem_Dtor(void *, int);
 extern void HudManager_dtor(void *, int);
 
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned int g_weatherSystem;
-extern unsigned int g_itemBoxManager;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 
@@ -531,18 +520,15 @@ extern unsigned int g_itemBoxManager;
 
 /* --- forward decls --- */
 
-C_REGION_END
-#pragma cplusplus on
-struct BiribiriVirtual {
-    virtual ~BiribiriVirtual();
-};
+} /* extern "C" */
+void operator delete(void *);
+
+/* ref_DEC follows the canonical HSD object.h inline. */
+/* The car is deleted through its second virtual slot. */
 struct BiribiriCarVirtual {
     virtual void key();
     virtual ~BiribiriCarVirtual();
 };
-void operator delete(void *);
-
-/* ref_DEC follows the canonical HSD object.h inline. */
 static inline int BiribiriRefDec(BiribiriLight *obj)
 {
     unsigned char unreferenced;
@@ -605,22 +591,20 @@ clCGamePC::~clCGamePC()
         VfxSlotMgr_Shutdown();
         ClRomTable_PurgeAll();
         RankingTable_Init(GetRaceContextPtr());
-        delete (BiribiriVirtual *)g_itemBoxManager;
+        delete g_itemBoxManager;
         g_itemBoxManager = 0;
         SceneDrawList_Reset();
-        delete (BiribiriVirtual *)g_screenEffect;
+        delete g_screenEffect;
         g_screenEffect = 0;
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
-        delete (BiribiriVirtual *)g_drawManager;
+        delete g_drawManager;
         g_drawManager = 0;
     }
 }
-C_REGION_BEGIN
 
 
 /* === clCGamePC::clCGamePC: C++ ctor (same template as clCGameWC::clCGameWC / clCGameRB::clCGameRB) === */
-C_REGION_END
 void *operator new(size_t size);
 void operator delete(void *p);
 
@@ -639,7 +623,6 @@ void HUD_RegisterOverlay(void *hud, int id, int arg);
 void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
 void clNormal3D_SetAnimLoop(void *obj, float a, int arg, float b, float c, float d);
 extern const char *g_biribiriObjFiles[];
-extern char __vt__7clCGame[];
 }
 
 #include "game/types/CarObject.h"

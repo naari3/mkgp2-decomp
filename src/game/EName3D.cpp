@@ -1,10 +1,12 @@
 /*
- * 0x802300CC..0x80230644: clEName3D, the driver name plate shown with a
+ * 0x802300C8..0x80230644: clEName3D, the driver name plate shown with a
  * rival's face icon, and clENo3D, the player-number badge next to it.
  * Owns .rodata 0x803DAE88..0x803DAF98, the name table plus both vtables in
  * .data 0x804EE1C8..0x804EE248 and .sdata2 0x806DB680..0x806DB6DC: the short
  * names (-rostr), the badge offsets, the float pool and the "clENo3D" RTTI
  * name. Built with -inline deferred, so clENo3D comes first in the source.
+ * The empty Reset methods of the two face sprites, FaceRing (between the
+ * two classes) and FaceIcon (0x802300C8, defined last), are here too.
  */
 
 #include "game/types/size_t.h"
@@ -41,6 +43,8 @@ static const char *kNamesE[13] = {
 static const float kOffsetX[4] = {7.0f, 0.0f, 14.0f, 0.0f};
 
 #include "game/types/Vec3c.h"
+#include "game/types/FaceSprite.h"
+#include "game/EnemyFaceClasses.h"
 
 class clEName3D {
 public:
@@ -90,7 +94,6 @@ public:
     clENo3D(KartDriver *k, int p);
     void Draw();
     void SetPos(const float *pos);
-    void Reset();
 };
 
 clENo3D::clENo3D(KartDriver *k, int p) {
@@ -151,7 +154,7 @@ void clENo3D::Draw() {
     }
 }
 
-void clENo3D::Reset() {}
+void FaceRing::Reset() {}
 
 /* clEName3D (0x802300CC..0x80230400). */
 clEName3D::clEName3D(KartDriver *k, int p) {
@@ -224,3 +227,6 @@ void clEName3D::Draw() {
         TextRenderer_Draw(list, tex, prio);
     }
 }
+
+/* FaceIcon::Reset (0x802300C8); the last definition comes first. */
+void FaceIcon::Reset() {}

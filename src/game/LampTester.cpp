@@ -1,4 +1,5 @@
 /* ---- LampTester_Draw.c ---- */
+extern "C" {
 extern void SpriteHandle_DrawAllLayersThunk2(void);
 
 void LampTester_Draw(void) {
@@ -7,7 +8,7 @@ void LampTester_Draw(void) {
 
 /* ---- LampTester_Update.cpp ---- */
 #pragma push
-#pragma cplusplus on
+} /* extern "C" */
 #include "game/types/ResCtrl.h"
 
 extern "C" {
@@ -26,6 +27,7 @@ extern "C" void LampTester_Update(char *self) {
     SpriteHandle_DrawOnce(&rc, 0);
 }
 #pragma pop
+extern "C" {
 
 /* ---- LampTester_Select.c ---- */
 #pragma push
@@ -41,3 +43,4 @@ void LampTester_Select(LampTester *self, int value) {
     self->selection = value;
 }
 #pragma pop
+} /* extern "C" */

@@ -1,4 +1,3 @@
-#pragma cplusplus on
 #include "game/ProfilerMetrics.h"
 
 /* Slot names, in slot order, for the on-screen list. */
@@ -38,7 +37,7 @@ float MetricsTable_Get(int index) {
 }
 }
 #ifdef __MWERKS__
-#pragma cplusplus reset
+extern "C" {
 #endif
 
 #include "game/Profiler.h"
@@ -67,7 +66,7 @@ void Profiler_RecordFrame(int slot, float value) {
 }
 
 #pragma push
-#pragma cplusplus on
+} /* extern "C" */
 
 #include "game/types/MetricSlot.h"
 

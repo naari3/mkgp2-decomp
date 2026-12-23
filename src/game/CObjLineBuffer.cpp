@@ -1,8 +1,7 @@
 /* Both setters at the end work on a clCamera, a C++ class: declare it
  * before the C part names it. */
-#pragma cplusplus on
 #include "game/types/clCamera.h"
-#pragma cplusplus reset
+extern "C" {
 
 /* One more display mode that counts as enabled, besides 1, 2 and 4. Nothing
  * in the linked program sets it. */
@@ -32,3 +31,4 @@ void *CObj_GetLineBufferPtr(struct clCamera *self)
 {
     return self->projection;
 }
+} /* extern "C" */

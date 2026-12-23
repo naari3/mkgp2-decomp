@@ -5589,6 +5589,22 @@ clFlowRound.c lost its fakematch mark (`opt_common_subs off`), both
     Init) is a deferred C++ file written Init first, with the two pieces as
     ordinary functions between UpdateDisplaySpeed and SetCoinCount. Restoring
     that is a rewrite of the unit, not a reordering.
+  - clFlowGpPlease.cpp: without the FADETRACK_ZERO/ONE aliases of
+    include/game/FlowGpPleaseNodes.h the only disagreement is `255` pooled
+    in front of `640 480` (clFilterNode::Draw). Computing the colour first
+    changes the code (29 to 46 words), and clSpriteNode::Draw, whose only
+    new literal is 255, is not emitted in that unit. Left as it was.
+- **A dropped function that nothing calls** (clCSPartsTARanking.cpp, owns
+  0x806D7AE0..0x806D7B50). The pool ends `9 16 394 255`, but both
+  constructors load 394 (the cursor sprite in the initializer list) before
+  the column code that uses 9 and 16. So 9 and 16 were pooled by a function
+  compiled in front of the constructors. As a helper the constructors call
+  (static or member, whole body or only the loop, eight loop spellings) the
+  pool is right and the loop counter and offset swap r3/r4 (6 words); with
+  the code left in the constructors and an uncalled member holding the same
+  lines (`AdjustColumns`, marked ASSUMED) everything matches. Check this
+  form when a helper explains the pool but costs a register swap. Also
+  there: the cursor fade in Update was `/ 8.0f`, not `* 0.125f`.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
@@ -6672,3 +6688,118 @@ names but live in lane 3's range.
   *_OrbitBack statics (separate functions in the DOL, constants differ).
 - Not done for scope: the clMenuInput accessor (GetInput / input_state,
   about 25 copies) is mostly in lane 3's range or pc-patched files.
+
+## Permuter marks: natural forms tried (lane 1, 12-23)
+
+One pass over the permuter fakematch marks, starting from the plainly written
+form each time (not from the permuter output). Word counts are from a
+function diff against the target. One mark came off (acsocket
+AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
+(lane 2), CardCreate_Page, RivalRun, clMnPopup, KartMovement (excluded).
+
+- clNameDisp clNoDisp::Update: natural x-then-Value (nd1) is off by one lwz r30 scheduled after addi; pointer/local/reorder forms worse.
+- DrawEffectKartFx EffectItemChainIndicator_Tick: loop written in the caller with Chain_BuildMatrix + Chain_UpdateEnds(e, ec, &ec[1]) is one swap off (mr r31,r28 before addi r30); RebuildHead-in-loop, local e, hoisted right all much worse.
+- FlowKartPosition_private.h FKTextPosition: plain FKPosition by value 56 words off (x computed first); y-then-x assignment 64 off (stores interleave differently); constructor (x,y) 160 off.
+- TireSprite DrawTireVertices: s->vx[i]/vy[i]/vz[i] forms (tu/tv temps, pointer p[0]/p[4]/p[8], indexed table) 52-60 words off; the base-register sharing does not come back.
+- csSceneCoinMilage clGetCoinLine::Layout: SetDigitScale member inline makes the 12-19 branch match; the 23-30 branch stays 18 words off (FPR numbering) in the natural f = 1 - t/7 form, and with FlashAlpha/FlashStep(f, 0.2f) helpers it gets worse.
+- PodiumPose PoseChar ctor: field copies 28 off (target loads both vectors before storing), struct copies 32 off; the stores come after the prop setup's calls, so an initializer list cannot be it.
+- TaPassword ShufflePacked: every natural row pointer (g_taPasswordSwaps[s], *(t + s), via a rows pointer, int pointer + 2 stepping, indexed loop) is the same 18 words: register choice only (table in r6 instead of r3).
+- clCSSceneAccolade ItemTrio_Init: h->parts[i] (with or without a local model pointer, &parts[i] cursor, for-increment of the table pointers) 44-48 words off.
+- clRipple MorphNode ctor: the natural indexed loop (rp1) differs only by r30/r31 swapped between the handles[] cursor and the this cursor (44 words); reordering the arrays, a local h, a per-side inline helper all worse.
+- clGame ctor CPU slots: one loop over g_raceKartSlots (unrolled by CW) puts every slot on the anchor register; the target uses a second base (r6) for slots 1-6, 72 words off.
+- acsocket acModifyMyIPaddr (and the other acsocket/staging marks using AcSocket_GetStagingBuffer): target has 'addi r29,r5,0' (a zero-displacement add, offsetof(address)=0) before 'add bufAddr'; plain bufAddr+bufOff forms drop the addi and reschedule (65-93 words off).
+- acsocket AcceptAddressOffset: REMOVED. Real type struct AcAcceptRequest { u32 length; u8 address[0x40]; } and (u32)((AcAcceptRequest*)(base + off))->address matches. acsocket_staging: &req->address[n] and (bufOff+n)->address drop the zero-displacement addi (25/43 off).
+- acsocket acInetAddr/acConnect/acBind opt_lifetimes off: without it only one register differs (4 words); 'off += k->bufAddr' / 'off + k->bufAddr' get to 2 words (add operand order), separate address local / base passed into the stage helper / no local all worse. acModifyMyIPaddr without the pragma 30 off.
+- ClSound SoundMgr_Play: calling the existing SoundQueue_Release instead of StopExistingVoice is 230 words off (register roles r30/r31 swapped through the bubble loop); also giving SoundQueue_Push its own cursor 247 off.
+
+### Second pass: structure first (lane 1, 12-23)
+
+- FKTextPosition (FlowPanel_SetPos): the stack frame is 224 bytes against 160 for plain FKPosition: texts 0 and 1 each keep two 8-byte temporaries (the return value at 88/92 and the by-value argument at 176/180), copied as words, Y first. A plain copy constructor (y then x) lets CW elide both copies. So the original text-position type had a copy that CW could not elide; not found which.
+- TireSprite DrawTireVertices: the single base register comes from a real 2-D layout, float vertex[3][4] (axis, corner) in place of vx/vy/vz, with kEnemyFaceUVs[4][2] indexed by the loop counter. With tv computed before tu (both locals), only one FPR pair is swapped (24 words, from 60). TireTexCoords(u,v) four-store helper, TireVertex helper, operand orders: worse.
+- clCSSceneAccolade ItemTrio_Init: it has no callers in the source and returns h, so it is most likely the TripleHolder(int arg, float x, float y, float s) constructor (no this-null check, same length). As a constructor with h->parts[i] and the three table cursors the code is the same apart from register numbers: the parts cursor gets r31 where the target has r28 (the target allocates scale, pos, rot, then parts). A user cursor clCSModel **part = parts gets r28 but loses the +4 displacement (20 words). Renaming it needs a symbols.txt change, so it stays.
+- csSceneCoinMilage clGetCoinLine::Layout 23-30 branch: REMOVED. f = (flashTimer - 23) / 7.0f, then 300 * (1 - f) and 0.2f * (1 - f) + 0.8f matches (the fade-out written from its progress, like the 12-19 fade-in).
+- PodiumPose PoseChar ctor: natural form found (lane 3 asked before landing). The prop refcount pair is static inline PodiumProps_Acquire/Release (the destructor releases after the model, so the pair is a helper of its own); fields assigned plainly; rot is const Vec3 * (loads of rot are scheduled before the pos stores). 20 @N keys renumber.
+- ClSound SoundMgr_Play: writing the stop loop in place in SoundMgr_Play with the function's own queue variable is also 247 off; the target's bubble loop gives the found slot's cursor the register that SoundQueue_Release gives to q, so the caller-owned cursor stays the only form found.
+- Accolade: a per-part inline InitPart(parts[i], ...) gives the same register order as the indexed form (48).
+- clGame ctor CPU slots: slot 0 written out with the constant index (RACE_SLOTS[0], no slot = 0) and the loop over 1..6 is 4 words off: slot 0's charId/unused08/kartVariant go through r25 where the target uses the loop's r6. The 24 orders of slot 0's stores all give the same code.
+- FKTextPosition with only a user destructor: 228 off (copies elided differently, frame 215 words long).
+
+## C units that hold C++ become .cpp (lane 2, 12-23)
+
+79 of the 322 non-autodata `.c` files in src/game show C++ traces (mangled
+names written by hand, `#pragma cplusplus on` regions, vtables, constructor
+and destructor shapes). Done in this round:
+
+- Hand-written mangled names or stand-in classes removed: ZoneList (ZoneVolume
+  members), bbox/BBox (octree node ctor/dtor, `delete`), ClRomTable_PurgeAll
+  (`delete found->rom`), RenderTargetSingleton (RenderTargetHolder ctor),
+  KartPreview, ItemSelect (`new`/`delete ItemSelectChildSprite`, the 0x44-byte
+  stand-in class and its rename go), BiribiriLand and RivalRun (the unused
+  clCGame dtor/vtable externs go; the dtors delete g_drawManager,
+  g_screenEffect and g_itemBoxManager through clDrawManager, clScreenEffect
+  and VObj).
+- FaceIcon_Reset.c joined EName3D.cpp: the empty `FaceIcon::Reset` sits right
+  after `__sinit_EnmyFaceEffect_cpp` (a static initializer is the last function
+  of its unit), and EName3D.cpp already held `FaceRing::Reset`, written as
+  `clENo3D::Reset` plus a rename. Defined last under `-inline deferred` it
+  lands first, at 0x802300C8.
+- Mechanical `.cpp` with tools/c_to_cpp.py: CObjLineBuffer, InputMgr, Metrics,
+  clMiyoshiCardCreate, TransparentDraw, PcbListener, CardPrinterChecker_Draw,
+  CardSave_Tick_CaptureAndStart, card_save_trigger, RaceContext, WarpDashMgr,
+  ChallengeGoalCamera, csAnim, csAnim_Reset, ResultFx, FlowPanel, LampTester,
+  OrthoCam, PcbConn, Backup. Every move is listed in docs/notes/unit_moves.md.
+
+What breaks when a C part is compiled as C++, and the fix that kept the form:
+
+- .sbss/.bss order: a C unit emits its zero data in reverse definition order,
+  a C++ unit in definition order. Write the definitions reversed (OrthoCam,
+  Backup, BBox, RenderTargetSingleton).
+- `void *` does not convert implicitly: cast at the call (PcbConn) or give the
+  declaration the real type.
+- `L"..."` is `const wchar_t *`: Backup's `wchar` is `wchar_t` now.
+- Stale `@N` keys: run `at_label_remap.py apply --write` on the `.cpp` with
+  the snapshot copied from the `.c` name; a build can match with stale keys
+  and break at the next edit, so check that apply reports 0 keys.
+- A `delete` through a stand-in class can only become the real class if the
+  real class has its destructor in the same vtable slot. BiribiriLand's car
+  stays `BiribiriCarVirtual` (dtor in slot 2); clCarObject has more virtuals
+  before its dtor.
+
+Left as C, with the reason:
+
+- TornadoEffect: calls `TornadoEffect_ApplyItemVisual_Primary` through an
+  unprototyped declaration with two arguments where the definition takes
+  three; C++ cannot call it that way without adding `li r5,0`. This is
+  evidence that the original was C.
+- AnimState: as C++ the static inline `AnimState_InitEntries` is no longer
+  inlined into `AnimState_Init` (0x2FC body); the C inliner takes it.
+- Scene3D: as C++ the unit emits `clCamera::PrintTypeName` (0x2C) itself and
+  `CObj_ProjectPoint` is 4 bytes shorter.
+- PCBCheck: nested `#pragma push`/`pop` with `cplusplus` and `exceptions`
+  switches; the converter does not untangle it yet.
+- Terrain (Terrain_WallEdgeTest differs) and Sci2Card_BuildRetryReceiptLine
+  (compile errors) not looked at closely.
+- Not tried: units other lanes edited in the last 90 minutes (StrPcbDevice,
+  CreditMgr, LapBanner, BtMode_RenderFrame, DrawEffectSpriteFx,
+  ItemObjectManager, BananaTriple, Item_NezumiBakudan, Item_NiseMarioCoin,
+  SuikaBallObj, KartPreviewObj, CoinSystem, ItemAliasSprite, KartItem),
+  Item.c and clGame.c (mkgp2-pc patches), PodiumPose (owned), SpriteSlot and
+  0x80140000..0x801D0000 (lane 3). In that range zprobe/ZProbe.c is a C++
+  class: `__dt__6ZProbeFv` is written as a C function, `ZProbe_Register`
+  leaves r3 alone like a constructor, and LensFlare.cpp's `FlareState`
+  (renamed to both) has the same layout with `next` hidden in `pad78`.
+
+### PlayerData_AllCupsCleared3rd stays its own GC/1.2.5n unit
+
+The target unrolls the 8-step loop and keeps a pointer increment per step:
+`lbz r0,442(r3)`, then six times `lbz r0,443(r3); addi r3,r3,1`, then
+`lbz r0,443(r3)`. The natural loop (`p->cupRank[cc][i] < 4`, as C or C++)
+gives exactly that on GC/1.0 through 1.2.5n and folds the increments into
+offsets 442..449 on every compiler from 1.3 on (1.3, 1.3.2, 2.0, 2.5, 2.6,
+2.7, 3.0a*). On GC/2.6 no form gives it: a pointer cursor (`*r++`, `r[i]`)
+leaves one `addi`, `int i` in the loop header and `<= 3` change nothing, and
+neither do `-opt nopeephole/nostrength/noloop`, `#pragma peephole off`, `-O3`
+or `-O4,s`. So the difference is the compiler generation, not inlining or
+types: the function was built by an older compiler, as a unit of its own, and
+PlayerDataCard.cpp + PlayerData_AllCupsCleared3rd.c + PlayerData.cpp are not
+joined.

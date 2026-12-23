@@ -1,5 +1,3 @@
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /*
  * TransparentDraw @ 0x80065990..0x8006609C (.text)
  *
@@ -16,6 +14,7 @@ C_REGION_BEGIN
  *   0x80065FD8 TransparentDraw_RemoveByOwner    (0xC4)
  */
 
+extern "C" {
 #include "game/types/Vec3.h"
 
 #include "game/types/TDrawEntry.h"
@@ -141,8 +140,7 @@ int TransparentDraw_InitEntry(TDrawEntry *self, TDrawDesc *desc) {
  * mangled names are bridged in tools/extab_user_renames.json:
  * __dt__15TDrawEntryOwnerFv -> TransparentDraw_DestroyEntry.
  */
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 
 static inline int TDraw_RefDec(TDrawObj *obj) {
     unsigned char unreferenced;
@@ -178,8 +176,7 @@ TDrawEntryOwner::~TDrawEntryOwner() {
     }
 }
 
-#pragma cplusplus reset
-C_REGION_BEGIN
+extern "C" {
 
 void TransparentDraw_ResetEntry(TDrawEntry *self) {
     self->handle = 0;
@@ -318,5 +315,4 @@ int TransparentDraw_RemoveByOwner(int owner) {
     }
     return 1;
 }
-
-C_REGION_END
+} /* extern "C" */

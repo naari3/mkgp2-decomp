@@ -47,7 +47,7 @@ extern unsigned int __vt__9clCGameWC[];
  */
 
 }
-/* --- native C++ island (deleting-destructor shape, see RivalRun.c) --- */
+/* --- native C++ island (deleting-destructor shape, see RivalRun.cpp) --- */
 struct RCVirtual {
     virtual ~RCVirtual();
 };

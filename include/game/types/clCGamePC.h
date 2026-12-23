@@ -5,7 +5,7 @@
 #include "game/types/Vec3f.h"
 struct BLGoalLine; struct BiribiriObstacles; struct ChallengeGoalCamera; struct HSD_LObj; struct LakituStart; struct clShadow; struct clCamera; struct CourseEnvironment;
 
-/* The PC (biribiri obstacle) challenge (src/game/BiribiriLand.c). */
+/* The PC (biribiri obstacle) challenge (src/game/BiribiriLand.cpp). */
 class clCGamePC : public clCGame {
 public:
     virtual int Update();

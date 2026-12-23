@@ -1,5 +1,6 @@
 /* ---- RaceContextSlotGet.c ---- */
 /* Observed slot view; the complete runtime class is not yet established. */
+extern "C" {
 #include "game/types/RaceContextSlot.h"
 
 static inline unsigned char Slot_IsAlive(RaceContextSlot* slot)
@@ -284,7 +285,7 @@ void RankingTable_Init(RaceContextSlot* slots)
     }
 }
 
-#pragma cplusplus on
+} /* extern "C" */
 
 /* ---- RaceContextArray.cpp ---- */
 /* Observed 0xBC-byte slot view; unknown fields remain padding. */
@@ -338,7 +339,7 @@ extern "C" RaceContextSlot* RaceContextArray_Init(RaceContextSlot* self)
     return self;
 }
 
-#pragma cplusplus reset
+extern "C" {
 
 /* ---- ISE_ScaleColumnDirectionByMagnitude.c ---- */
 #include "game/types/RaceContextSlot.h"
@@ -429,3 +430,4 @@ void *RaceContextSlot_Dtor(void *self, short flag)
     return self;
 }
 #pragma pop
+} /* extern "C" */

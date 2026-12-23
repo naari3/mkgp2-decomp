@@ -2,7 +2,7 @@
  * Kart animation tuning and the per-character joint names: data without
  * code. KartItem.c and KartPreviewObj.c (and Items.cpp through KartDriver.h)
  * read it; none of them can define it, because it lies in link order between
- * CardPrinterChecker_Draw.c and CardSaveData_Parser.c:
+ * CardPrinterChecker_Draw.cpp and CardSaveData_Parser.c:
  *   .rodata 0x80313648..0x80315378  the 258 joint names
  *   .data   0x803FE918..0x803FED28  20 tables of 13 names, one per character
  *   .sdata  0x806CF018..0x806CF0D0  the steering step and 11 animation

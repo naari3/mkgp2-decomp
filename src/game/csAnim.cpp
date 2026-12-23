@@ -1,12 +1,10 @@
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /*
  * clCSAnim (csAnim.cpp): keyframed sprite animation node list.
  * .text 0x8013AB74..0x8013BA90
  *
  * CSAnim_Reset (Reset) is inlined into its callers here; the weak
  * out-of-line copy CW emits is superseded by the strong definition in
- * csAnim_Reset.c, which sits at the address following this TU.
+ * csAnim_Reset.cpp, which sits at the address following this TU.
  *
  * clCSAnim_dtor is the clCSAnim destructor: deleting `next` inlines the dtor
  * recursively up to the inline depth limit, and only the innermost level
@@ -15,13 +13,12 @@ C_REGION_BEGIN
  * clCSAnim_update (clCSAnim::update) is C++ with exceptions on.
  */
 
+extern "C" {
 #include "game/types/CSAnimKey.h"
 
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 #include "game/types/clCSAnim.h"
-#pragma cplusplus off
-C_REGION_BEGIN
+extern "C" {
 typedef struct clCSAnim clCSAnim;
 
 /* .sdata2 0x806D7480..0x806D74A0 (owned): this flag word, the literals of
@@ -52,8 +49,7 @@ void CSAnim_DrawTrack(clCSAnim *n, void *arg, int id) {
     }
 }
 
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 /* clCSAnim::update. C++ with exceptions on: the function has an extab entry. */
 static inline unsigned int CSAnim_Pack2(float r, float g, float b, float a) {
     return ((unsigned char)(int)(255.0f * r) << 24) | ((unsigned char)(int)(255.0f * g) << 16) |
@@ -193,8 +189,7 @@ extern "C" void clCSAnim_update(clCSAnim *n, float x, float y, float alpha) {
         n->res.colors[3] = c;
     }
 }
-#pragma cplusplus off
-C_REGION_BEGIN
+extern "C" {
 
 const int kCSAnimFlagPlaying = 1;
 
@@ -225,8 +220,7 @@ void CSAnim_Append(clCSAnim *n, clCSAnim *add) {
     n->next = add;
 }
 
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 void operator delete(void *p);
 
 clCSAnim::~clCSAnim() {
@@ -234,8 +228,7 @@ clCSAnim::~clCSAnim() {
         delete next;
     }
 }
-#pragma cplusplus off
-C_REGION_BEGIN
+extern "C" {
 
 clCSAnim *clCSAnim_ctor(clCSAnim *n, int res, int res20, int mode, CSAnimKey *keys, int id) {
     n->id = id;
@@ -266,4 +259,4 @@ clCSAnim *clCSAnim_ctor(clCSAnim *n, int res, int res20, int mode, CSAnimKey *ke
     }
     return n;
 }
-C_REGION_END
+} /* extern "C" */

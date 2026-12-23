@@ -1,6 +1,5 @@
-#include "game/types/c_region.h"
+extern "C" {
 #include "game/types/PlayerData.h"
-C_REGION_BEGIN
 #include "game/types/size_t.h"
 #include "game/DebugTextPrivate.h"
 
@@ -38,8 +37,7 @@ struct MiyoshiCardCmd sMiyCardCmds[4] = {
     { Sci2Card_WriteTrackData_StartFlow, Sci2Card_WriteTrackData_PollState, "write" },
 };
 /* Only observed lifetime/layout: 4B mode, 44B state, 216B display context. */
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 void *operator new(size_t);
 void operator delete(void *);
 struct MiyoshiState;

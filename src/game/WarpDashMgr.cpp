@@ -5,9 +5,8 @@
  * from are contiguous. -sym on puts the out-of-line copies of the inline
  * destructors (defined in the headers) after the file's own functions.
  */
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 
+extern "C" {
 #include "game/Debug.h"
 #include "game/MemoryManager_Alloc.h"
 extern double cos(double);
@@ -29,8 +28,7 @@ typedef struct WarpNode {
 
 #include "game/types/WarpAutoRun.h"
 
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 #include "game/types/WarpZone.h"
 #include "game/types/WarpZoneVectorStorage.h"
 
@@ -242,8 +240,7 @@ static inline void WarpZone_GetOBBSpeed(WarpDashMgr *mgr, int zone, float *speed
 }
 
 }
-#pragma cplusplus off
-C_REGION_BEGIN
+extern "C" {
 static inline float WarpAutoRun_sinf(float x) {
     return sin(x);
 }
@@ -267,8 +264,7 @@ void WarpAutoRun_OnEnter(WarpAutoRun *self, float f1, float f2, float f3, float 
 unsigned char WarpZone_CheckEntry(WarpAutoRun *self, float x, float y, float z);
 int WarpAutoRun_HasZone(WarpAutoRun *self);
 
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 struct WarpVec {
     float x, y, z;
     WarpVec(float ax, float ay, float az) { x = ax; y = ay; z = az; }
@@ -369,20 +365,17 @@ extern "C" void WarpDashMgr_Cleanup(void) {
         g_warpDashMgrs[i] = 0;
     }
 }
-C_REGION_BEGIN
 
 WarpDashMgr *WarpDashMgr_GetInstance(unsigned char id) {
     return g_warpDashMgrs[id != 0];
 }
 
-C_REGION_END
 extern "C" WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char course, unsigned char reverse, unsigned char id) {
     if (g_warpDashMgrs[id != 0] == 0) {
         g_warpDashMgrs[id != 0] = new WarpDashMgr(cup, course, reverse, id);
     }
     return g_warpDashMgrs[id != 0];
 }
-C_REGION_BEGIN
 
 void *Free_IfOwnedShort(void *p, short flag) {
     if (p != 0 && flag > 0) {
@@ -501,7 +494,6 @@ void WarpAutoRun_OnEnter(WarpAutoRun *self, float f1, float f2, float f3, float 
     self->state = 1;
 }
 
-C_REGION_END
 /* The manager must be a local of an inline function that is loaded straight
  * from the table (not through WarpDashMgr_GetInstance or an inline parameter)
  * and declared before `i`: that numbers it between the loop counter and the
@@ -537,13 +529,11 @@ done:
 extern "C" unsigned char WarpZone_CheckEntry(WarpAutoRun *self, float x, float y, float z) {
     return WarpAutoRun_FindZone(self, x, y, z);
 }
-C_REGION_BEGIN
 
 int WarpAutoRun_HasZone(WarpAutoRun *self) {
     return self->zone != -1;
 }
 
-C_REGION_END
 static inline void WarpZone_SetVec(WarpPlainVector *v, float x, float y, float z) {
     v->x = x;
     v->y = y;

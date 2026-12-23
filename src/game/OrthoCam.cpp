@@ -1,6 +1,5 @@
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /* --- owned .data 0x8048E4E8..0x8048E548 (tools/own_data.py) --- */
+extern "C" {
 #include "game/types/size_t.h"
 #include "game/types/hsd_desc.h"
 BuiltinWObjDesc g_orthoCamEyeDesc = { 0, { 0.0f, 0.0f, 1.0f }, 0 };   /* eye */
@@ -37,8 +36,9 @@ typedef struct CamHolder {
     HsdRefObj *obj;
 } CamHolder;
 
-CamView *g_orthoCamView;
+/* C++ lays .sbss out in reverse definition order. */
 unsigned int g_orthoCamRefCount;
+CamView *g_orthoCamView;
 
 extern float HSD_CObjGetNear(void *cobj);
 extern double atan(double);
@@ -150,8 +150,7 @@ void OrthoCam_Release(void) {
     }
 }
 
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 
 void *operator new(size_t size);
 void operator delete(void *p);

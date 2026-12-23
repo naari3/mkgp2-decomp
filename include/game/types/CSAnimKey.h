@@ -2,7 +2,7 @@
 #define GAME_TYPES_CSANIMKEY_H
 
 /*
- * One key of a clCSModel animation track (game/csAnim.c), 0x2C bytes. The
+ * One key of a clCSModel animation track (game/csAnim.cpp), 0x2C bytes. The
  * result-screen parts keep their tracks as const tables of these.
  *   CSANIM_LABEL  a goto target named by count
  *   CSANIM_WAIT   stay hidden for count frames

@@ -1,10 +1,9 @@
 /* clACamera and ChallengeGoalCamera are C++ classes: declare them before
  * the C part names them. */
-#pragma cplusplus on
 #define CLACAMERA_EXTERN_DTOR
 #include "game/types/clACamera.h"
 #include "game/types/ChallengeGoalCamera.h"
-#pragma cplusplus reset
+extern "C" {
 
 /* ChallengeGoalCamera_Update (0x80124AE8): advances the challenge goal
  * camera animation and loads its projection into GX. */
@@ -70,7 +69,7 @@ void ChallengeGoalCamera_Update(struct ChallengeGoalCamera *self, void *cam, flo
     }
 }
 
-#pragma cplusplus on
+} /* extern "C" */
 
 /* ChallengeGoalCamera::~ChallengeGoalCamera (0x80124C84): deletes the goal
  * camera's clACamera. */
