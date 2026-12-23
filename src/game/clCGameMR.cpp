@@ -162,7 +162,7 @@ void ItemObjectManager_Init(void);
 void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
-void SoundDriver_GetOrCreate(int arg);
+#include "game/clItemBoxManager.h"
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 void Scene3D_SetupProjection(void *scene, float a, float b);
 void HUD_RegisterOverlay(void *hud, int id, int arg);

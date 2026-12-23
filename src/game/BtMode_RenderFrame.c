@@ -55,7 +55,7 @@ void LapBannerScene_RenderIfActive(void *p);
 void SoundDirection_DebugDraw(void);
 void DrawEffect_TickAndCull(void);
 void CoinRows_DrawTimed(void);
-void clItemBoxManager_Draw(void *mgr);
+#include "game/clItemBoxManager.h"
 void clDrawMan_EndFrame_NoOp(void *mgr);
 void clDrawMan_Buckets_Dispatch(void *mgr);
 void TransitionEffect_RenderPass(void *fx, int pass);

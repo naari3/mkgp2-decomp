@@ -637,7 +637,7 @@ void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);
 struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
-void SoundDriver_GetOrCreate(int arg);
+#include "game/clItemBoxManager.h"
 void CarObject_SetPosition(void *car, Vec *pos);
 void Vec3_Normalize(Vec *src, Vec *dst);
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);

@@ -177,7 +177,7 @@ void KartAudioChannel_ResetSEsAndSetFlag(void *o, int flag);
 void PreloadEffectResources(int id);
 void ProcessSystemTick(int arg);
 void SoundChannels_ClearAll(void);
-void SoundDriver_GetOrCreate(int arg);
+#include "game/clItemBoxManager.h"
 void StrPcb_ForceRun_Neutral(void *pcb);
 struct CoinStrPcb {
     unsigned char pad0[0x48];

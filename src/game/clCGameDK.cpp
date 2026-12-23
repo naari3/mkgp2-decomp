@@ -69,7 +69,7 @@ void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
 void RankingTable_Init(void *ctx);
-void SoundDriver_GetOrCreate(int arg);
+#include "game/clItemBoxManager.h"
 #include "game/auto_ONKARTHIT_block.h"
 void KartMovement_EquipItem(void *obj, int item);
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);
