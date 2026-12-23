@@ -2590,7 +2590,7 @@
     "@928": "@etb_80005D74",
     "@929": "@eti_8001F9D0"
   },
-  "src/game/csAnim.c": {
+  "src/game/csAnim.cpp": {
     "extab_fn_8013AE20": "@etb_8000D330",
     "extabindex_fn_8013AE20": "@eti_80024CBC",
     "extab_fn_8013B87C": "@etb_8000D350",

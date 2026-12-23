@@ -2091,7 +2091,7 @@ game/CoinSystem.c:
 	.sbss       start:0x806D1528 end:0x806D1548
 	.sdata2     start:0x806D73E8 end:0x806D7480
 
-game/csAnim.c:
+game/csAnim.cpp:
 	extab       start:0x8000D328 end:0x8000D360
 	extabindex  start:0x80024CB0 end:0x80024D04
 	.text       start:0x8013AB74 end:0x8013BA78
