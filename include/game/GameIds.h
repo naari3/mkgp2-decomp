@@ -63,6 +63,31 @@ enum CharacterId {
     CHARA_MAMETCH = 12
 };
 
+/* Steps of the kart2 flow (clFlow): the value a step's Update returns picks
+ * the next step, and clFlow::Update creates the class named here for it.
+ * 25 also creates a clFlowCourse and has no name of its own yet. */
+enum FlowStep {
+    FLOW_TITLE = 2,
+    FLOW_FIGURE = 6,
+    FLOW_ENTRY = 7,
+    FLOW_CARD = 9,
+    FLOW_CLASS = 11,
+    FLOW_CHARA = 13,
+    FLOW_KART = 15,
+    FLOW_NAMCAM = 19,
+    FLOW_CUP = 21,
+    FLOW_COURSE = 23,
+    FLOW_ROUND = 27,
+    FLOW_ITEM = 33,
+    FLOW_ROULETTE = 34,
+    FLOW_GP_PLEASE = 37,
+    FLOW_TA_PLEASE = 38,
+    FLOW_BT_PLEASE = 39,
+    FLOW_FINISHED = 42,
+    FLOW_FIGURE_BT = 48,
+    FLOW_ENTRY_BT = 49
+};
+
 /* Item ids (ItemObject::kind), named after the debug names in
  * g_itemClassTable (ItemClassTable.c). Ids whose name there is "***" or
  * missing have no constant. */
