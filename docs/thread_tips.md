@@ -3039,6 +3039,16 @@ sits in front of the first function's own constants is a dropped function.
   r3,r3,1`, then `lbz 443(r3)`. GC/2.6 (also C++ with -inline deferred)
   unrolls the plain loop to `lbz 442..449(r3)` (32 of 56 lines off). A 2.6
   form of that loop would let the three units merge.
+  Tried again 12-23 (lane 2, harness under the unit's flags): only GC/1.2.5n
+  gives the `lbz 443(r3); addi r3,r3,1` steps; 1.3 through 2.7 all give
+  the folded 50-line form. Under 2.6: a signed char or short index keeps
+  the pointer step but never unrolls (opt_unroll_loops, opt_unroll_count,
+  ppc_unroll_factor_limit/instructions_limit change nothing); int loops in
+  every shape (do/while, counting down, `*r++`, `p` stepped by one byte,
+  `cupRank[0][0]` off a row base, inline Cleared/Rank/Row helpers, goto,
+  break then test) fold to constant offsets; optimization_level 1/2 and
+  optimize_for_size give a rolled loop. PlayerData.cpp built whole under
+  1.2.5n is far off (1843 lines differ), so card2.cpp is not a 1.2.5n file.
   The .sdata2 pool 0x806DA080..0x806DA120 says the same: PlayerData's
   table names (VERSION, COUNTRY, ... MISS-GP) come first and
   PlayerDataCard's code literals ("MKA", "%c", "\n") after them, which is
