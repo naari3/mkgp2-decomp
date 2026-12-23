@@ -3,7 +3,7 @@
 
 typedef struct RivalAvoidanceState {
     char reserved0[4];
-    void *follower;
+    struct PathFollower *follower;
     char reserved8[8];
     int kartId;
     int pathId;
