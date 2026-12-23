@@ -45,6 +45,15 @@ public:
     virtual void Render();
     virtual bool IsReady();
     virtual void DrawExtra();
+    void DrawText(int idx, const char *fmt, float x, float y, float sx, float sy,
+                  float c0, float c1, float c2, float c3, ...);
+    void DrawSprite(int idx, int a, int b, float x, float y, float sx, float sy,
+                    float c0, float c1, float c2, float c3);
+    int GetCursor();
+    int SetCursor(int idx);
+    void StartSlotAnim(int idx);
+    unsigned char TickTimer(); /* the caller tests the low byte */
+    void SetTimer(int v);
 };
 
 #endif /* GAME_TYPES_CLCSPARTSYNWINDOW_H */

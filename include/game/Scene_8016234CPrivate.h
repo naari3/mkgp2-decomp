@@ -1,7 +1,6 @@
 #ifndef GAME_SCENE_8016234C_PRIVATE_H
 #define GAME_SCENE_8016234C_PRIVATE_H
 
-#include "game/clCSPartsYNWindow.h"
 
 #include "game/Rumble.h"
 
