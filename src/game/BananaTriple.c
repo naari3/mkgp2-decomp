@@ -166,7 +166,8 @@ void BananaTriple_StuckOnDriverTick_32to36(ItemObject *item, BananaDriverState *
 }
 
 /* ---- BananaTriple_OnImpactTick.c ---- */
-#include "game/objview/item_state_private.h"
+#include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 
 #ifdef __MWERKS__
 extern signed char ItemObject_GetGroundTypeAt(Vec, float *, int);
@@ -177,14 +178,14 @@ static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec a0, float *a1, 
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
 
-void BananaTriple_OnImpactTick_32to36(ItemObject *item, State *state)
+void BananaTriple_OnImpactTick_32to36(ItemObject *item, ItemWorkCommon *state)
 {
     float height;
     switch (item->step) {
     case 0:
-        ItemObject_GetGroundTypeAt(item->position, &state->height, 0);
-        if ((int)(unsigned char)item->mode != 5) state->timer = 10;
-        else state->timer = 0;
+        ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY, 0);
+        if ((int)(unsigned char)item->mode != 5) state->timers[0] = 10;
+        else state->timers[0] = 0;
         if ((int)(unsigned char)item->mode == 4) {
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 6, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 1.0f);
@@ -194,7 +195,7 @@ void BananaTriple_OnImpactTick_32to36(ItemObject *item, State *state)
     case 1:
         break;
     }
-    if (state->timer == 0) {
+    if (state->timers[0] == 0) {
         item->sprite.alpha -= 0.05f;
         if (item->sprite.alpha < 0.0f) {
             item->sprite.animated = 0;
@@ -207,8 +208,8 @@ void BananaTriple_OnImpactTick_32to36(ItemObject *item, State *state)
     else Item_DecayVelocityScalar(item, 8.0f);
     if ((int)(unsigned char)item->mode != 5) {
         if (ItemObject_GetGroundTypeAt(item->position, &height, 0)) {
-            item->position.y += height - state->height;
-            state->height = height;
+            item->position.y += height - state->u14.groundY;
+            state->u14.groundY = height;
         }
         item->velocity.y += (-0.1f);
         if ((int)(unsigned char)item->mode == 4)
@@ -667,10 +668,10 @@ void BananaTriple_Dispatch_32to36(ItemObject *item)
         switch (item->mode) {
         case 0: BananaTriple_StuckOnDriverTick_32to36(item, (BananaDriverState *)state); break;
         case 3: BananaTriple_TetherToKart(item, state); break;
-        case 4: BananaTriple_OnImpactTick_32to36(item, (State *)state); break;
+        case 4: BananaTriple_OnImpactTick_32to36(item, (ItemWorkCommon *)state); break;
         case 6: BananaTriple_OrbitBack(item, state); break;
-        case 9: BananaTriple_OnImpactTick_32to36(item, (State *)state); break;
-        case 5: BananaTriple_OnImpactTick_32to36(item, (State *)state); break;
+        case 9: BananaTriple_OnImpactTick_32to36(item, (ItemWorkCommon *)state); break;
+        case 5: BananaTriple_OnImpactTick_32to36(item, (ItemWorkCommon *)state); break;
         }
         break;
     case 3:

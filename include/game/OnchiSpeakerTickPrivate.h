@@ -1,6 +1,7 @@
 #ifndef ONCHI_SPEAKER_TICK_PRIVATE_H
 #define ONCHI_SPEAKER_TICK_PRIVATE_H
-#include "game/objview/item_state_private.h"
+#include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 typedef struct OnchiSpeakerTickState {
     unsigned char pad0[4];
     unsigned int timer, timer8, timerc, timer10;

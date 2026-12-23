@@ -7,7 +7,8 @@
  */
 
 #include "game/voice/RaceVoice.h"
-#include "game/objview/item_state_private.h"
+#include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/HitEffect.h"
 #include "game/types/SpriteSlot.h"
 #include "game/SpriteSlot.h"

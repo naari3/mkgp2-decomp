@@ -1,6 +1,6 @@
 #ifndef GAME_STARITEMPRIVATE_H
 #define GAME_STARITEMPRIVATE_H
-/* Star item payload at item + 0xEC. Vec is supplied by item_state_private.h. */
+/* Star item payload at item + 0xEC. Vec comes from ItemObject.h. */
 typedef struct StarWork {
     unsigned int unused, timer, timer2, timer3, timer4;
     float height, lift, gravity;

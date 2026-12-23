@@ -1,5 +1,6 @@
 #include "game/voice/RaceVoice.h"
-#include "game/objview/item_state_private.h"
+#include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/OnchiSpeakerFlightPrivate.h"
 #include "game/OnchiSpeakerTickPrivate.h"
 
@@ -342,22 +343,22 @@ static inline void Item_BounceOffWall_ByValue(float a4, float a5, ItemObject *a0
 #endif
 extern int Item_AdvanceProjectileSimple(float, float, ItemObject *, float *);
 
-static inline void SetLaunchGround(ItemObject *item, State *state)
+static inline void SetLaunchGround(ItemObject *item, ItemWorkCommon *state)
 {
-    ItemObject_GetGroundTypeAt(item->position, &state->height, 0);
+    ItemObject_GetGroundTypeAt(item->position, &state->u14.groundY, 0);
 }
 
-static inline void DeflectSpeaker(ItemObject *item, State *state)
+static inline void DeflectSpeaker(ItemObject *item, ItemWorkCommon *state)
 {
     Vec vel, pos;
-    RaceVoice_OnItemResult3(state->owner, ItemTracker_GetTargetKart(item));
+    RaceVoice_OnItemResult3(state->driver, ItemTracker_GetTargetKart(item));
     state->counter = 0;
     vel = item->velocity;
     pos = item->position;
     Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), &pos, &vel);
     item->rotation.y = Vec3_ToYaw(&item->velocity);
     ItemTracker_SetTrackPhase(item, 0);
-    state->x8 = 5;
+    state->timers[1] = 5;
 }
 
 static inline void PlayImpactSound(ItemObject *item)
@@ -370,7 +371,7 @@ static inline void BounceSpeaker(ItemObject *item, Vec *wall)
     Item_BounceOffWall(0.2f, 2.0f, item, *wall, 203, 2);
 }
 
-void OnchiSpeaker_State1_Held(ItemObject *item, State *state)
+void OnchiSpeaker_State1_Held(ItemObject *item, ItemWorkCommon *state)
 {
     Vec wall;
     switch (item->step) {
@@ -388,25 +389,25 @@ void OnchiSpeaker_State1_Held(ItemObject *item, State *state)
             item->subStep++;
         case 1:
             GabyouItem_BuildLocalTransformFromHandJoint(3.0f, 2.8797926902770996f, 1.2f, item, 1);
-            if (FinalLapCoinJump_CheckActiveForObject(state->owner)) item->sprite.animated = 0;
+            if (FinalLapCoinJump_CheckActiveForObject(state->driver)) item->sprite.animated = 0;
             else item->sprite.animated = 1;
-            switch (state->action) {
+            switch (state->launch) {
             case 1:
                 item->sprite.animated = 1;
-                state->action = 0;
+                state->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 0);
-                Item_InitLaunchFromKart(5.0f, 0.0f, item, &state->delta);
+                Item_InitLaunchFromKart(5.0f, 0.0f, item, &state->anchor);
                 item->step++;
                 item->subStep = 0;
                 break;
             case 2:
-                state->action = 0;
+                state->launch = 0;
                 item->sprite.animated = 0;
                 item->state = 3;
                 item->step = 0;
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&state->delta, KartDriver_GetJointByIdx(state->owner, 12));
+                Mtx44_GetTranslation_RowMajor(&state->anchor, KartDriver_GetJointByIdx(state->driver, 12));
                 break;
             }
             break;
@@ -422,9 +423,9 @@ void OnchiSpeaker_State1_Held(ItemObject *item, State *state)
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 1, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 1.0f);
             SetLaunchGround(item, state);
-            state->height = item->position.y - state->height;
-            state->timer = 300;
-            state->x8 = 0;
+            state->u14.groundY = item->position.y - state->u14.groundY;
+            state->timers[0] = 300;
+            state->timers[1] = 0;
             item->subStep++;
             break;
         case 1:
@@ -436,7 +437,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, State *state)
         switch (ItemCollision_Check(item)) {
         case 1: {
             short hit = ItemAlias_HitRemapLookup(item->kind);
-            RaceVoice_OnItemHitKart(state->owner, ItemTracker_GetTargetKart(item), hit, 0);
+            RaceVoice_OnItemHitKart(state->driver, ItemTracker_GetTargetKart(item), hit, 0);
             state->target = ItemTracker_GetTargetKart(item);
             ItemHit_Dispatch(item, 0, 0, 0);
             ItemTracker_ReleaseLock(item);
@@ -447,7 +448,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, State *state)
             return;
         }
         case 2:
-            RaceVoice_OnItemBlocked(state->owner, ItemTracker_GetTargetKart(item));
+            RaceVoice_OnItemBlocked(state->driver, ItemTracker_GetTargetKart(item));
             state->target = ItemTracker_GetTargetKart(item);
             ItemTracker_ReleaseLock(item);
             item->hitState = 0;
@@ -462,7 +463,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, State *state)
             DeflectSpeaker(item, state);
             break;
         case 4:
-            RaceVoice_OnItemResult4(state->owner, ItemTracker_GetTargetKart(item));
+            RaceVoice_OnItemResult4(state->driver, ItemTracker_GetTargetKart(item));
             state->target = ItemTracker_GetTargetKart(item);
             ItemTracker_ReleaseLock(item);
             item->hitState = 0;
@@ -474,7 +475,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, State *state)
             ItemTracker_SetTrackPhase(item, 1);
             break;
         }
-        if (state->x8 == 0) ItemTracker_SetTrackPhase(item, 1);
+        if (state->timers[1] == 0) ItemTracker_SetTrackPhase(item, 1);
         if (item->hitState == 2) {
             ItemTracker_ReleaseLock(item);
             item->hitState = 0;
@@ -503,7 +504,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, State *state)
             item->mode = 7;
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &state->height)) {
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &state->u14.groundY)) {
             ItemTracker_ReleaseLock(item);
             item->hitState = 0;
             item->state = 2;
@@ -511,7 +512,7 @@ void OnchiSpeaker_State1_Held(ItemObject *item, State *state)
             item->mode = 9;
             return;
         }
-        if (state->timer == 0) {
+        if (state->timers[0] == 0) {
             ItemTracker_ReleaseLock(item);
             item->hitState = 0;
             item->state = 2;

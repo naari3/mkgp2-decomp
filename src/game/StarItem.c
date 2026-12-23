@@ -1,5 +1,6 @@
 #include "game/voice/RaceVoice.h"
-#include "game/objview/item_state_private.h"
+#include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/StarItemPrivate.h"
 #include "game/speed_curves.h"
 

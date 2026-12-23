@@ -1,7 +1,8 @@
 #ifndef BANANA_TRIPLE_STUCK_PRIVATE_H
 #define BANANA_TRIPLE_STUCK_PRIVATE_H
-#include "game/objview/item_state_private.h"
-/* State payload used by the attached-driver movement callback. */
+#include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
+/* Work area used by the attached-driver movement callback. */
 typedef struct BananaDriverState {
     unsigned char count, rebound, dispatchHit, pad3;
     unsigned int timer;

@@ -1,7 +1,8 @@
 #ifndef GAME_BANANATRIPLEDISPATCH_PRIVATE_H
 #define GAME_BANANATRIPLEDISPATCH_PRIVATE_H
 
-#include "game/objview/item_state_private.h"
+#include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 typedef struct BananaState {
     unsigned char matrixEnabled, pad1[2], variant;
     unsigned int timer, timer8, timerC, timer10;

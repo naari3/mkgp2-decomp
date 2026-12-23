@@ -1,5 +1,6 @@
 #include "game/voice/RaceVoice.h"
-#include "game/objview/item_state_private.h"
+#include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 #include "game/types/HitEffect.h"
 
 /* Per-character lift of the block above the kart (by identity index). */
@@ -52,15 +53,15 @@ static inline char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *height, vo
  * object and are dropped by the linker; they are why the float pool starts
  * with 2, 7, 1, 0.1, 0 (Drop), 0.2618 (Orbit) and 0.785, -0.1 (Fade) ahead
  * of HitKart's 11. The split into these three functions is ASSUMED. */
-static void Drop(ItemObject *self, State *state) {
+static void Drop(ItemObject *self, ItemWorkCommon *state) {
     switch (self->step) {
     case 0:
-        ItemObject_GetGroundTypeAt(self->position, &state->height, 0);
-        state->height = self->position.y - state->height;
+        ItemObject_GetGroundTypeAt(self->position, &state->u14.groundY, 0);
+        state->u14.groundY = self->position.y - state->u14.groundY;
         self->step++;
     case 1:
         Item_DecayVelocityScalar(self, 2.0f);
-        Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->height);
+        Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->u14.groundY);
         {
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
@@ -73,36 +74,36 @@ static void Drop(ItemObject *self, State *state) {
     }
 }
 
-static void Orbit(ItemObject *self, State *state) {
+static void Orbit(ItemObject *self, ItemWorkCommon *state) {
     switch (self->step) {
     case 0:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
-        Vec3_Subtract_DestFirst(&state->delta, &self->position, &self->hitBy->position);
-        state->timer = 30;
+        Vec3_Subtract_DestFirst(&state->anchor, &self->position, &self->hitBy->position);
+        state->timers[0] = 30;
         self->step++;
         break;
     case 1:
         break;
     }
     Item_DecayVelocityScalar(self, 2.0f);
-    if (Item_OrbitAnchorKart(self, &state->delta, state->timer, 0.26179934f, 0.26179934f)) {
+    if (Item_OrbitAnchorKart(self, &state->anchor, state->timers[0], 0.26179934f, 0.26179934f)) {
         self->sprite.animated = 0;
         self->state = 3;
         self->step = 0;
     }
 }
 
-static void Fade(ItemObject *self, State *state) {
+static void Fade(ItemObject *self, ItemWorkCommon *state) {
     switch (self->step) {
     case 0:
         self->rotation.z = 0.785398f;
-        state->timer = 10;
+        state->timers[0] = 10;
         self->step++;
     case 1:
         self->velocity.y += (-0.1f);
         Item_DecayVelocityScalar(self, 2.0f);
-        if (state->timer == 0) {
+        if (state->timers[0] == 0) {
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
@@ -113,7 +114,7 @@ static void Fade(ItemObject *self, State *state) {
         break;
     }
 }
-void Item_MameBlock_HitKart(ItemObject *self, State *state) {
+void Item_MameBlock_HitKart(ItemObject *self, ItemWorkCommon *state) {
     Vec root;
     Vec joint;
     int result;
@@ -122,7 +123,7 @@ void Item_MameBlock_HitKart(ItemObject *self, State *state) {
     switch (self->step) {
     case 0:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        state->count = 3;
+        state->u00.count = 3;
         self->step++;
         self->subStep = 0;
     case 1:
@@ -130,42 +131,42 @@ void Item_MameBlock_HitKart(ItemObject *self, State *state) {
         case 2:
             break;
         case 0:
-            state->height = 0.0f;
-            state->lift = 11.0f;
-            state->timer = 20;
-            state->gravity = 0.0f;
+            state->u14.groundY = 0.0f;
+            state->u18.lift = 11.0f;
+            state->timers[0] = 20;
+            state->u1C.gravity = 0.0f;
             self->subStep++;
         case 1:
-            if (state->timer == 0) self->subStep++;
+            if (state->timers[0] == 0) self->subStep++;
             break;
         }
         {
             float step, limit, value;
-            value = state->height;
+            value = state->u14.groundY;
             step = 0.2f;
             limit = 1.0f;
-            state->height = value + step;
-            if (limit < state->height) state->height = limit;
+            state->u14.groundY = value + step;
+            if (limit < state->u14.groundY) state->u14.groundY = limit;
         }
-        if (state->timer == 0) state->gravity += -0.1f;
+        if (state->timers[0] == 0) state->u1C.gravity += -0.1f;
         {
             float zero, gravity, lift;
-            lift = state->lift;
-            gravity = state->gravity;
+            lift = state->u18.lift;
+            gravity = state->u1C.gravity;
             zero = 0.0f;
-            state->lift = lift + gravity;
-            if (state->lift <= zero) state->lift = zero;
+            state->u18.lift = lift + gravity;
+            if (state->u18.lift <= zero) state->u18.lift = zero;
         }
         Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(state->target, 15));
-        joint.y += self->scale + (state->lift + kMameBlockCharacterLift[KartCharacterParam_GetIdentityIndex(state->target)]);
-        Vec3_Lerp(&self->position, joint, self->position, state->height);
-        if (state->lift <= 0.0f) {
+        joint.y += self->scale + (state->u18.lift + kMameBlockCharacterLift[KartCharacterParam_GetIdentityIndex(state->target)]);
+        Vec3_Lerp(&self->position, joint, self->position, state->u14.groundY);
+        if (state->u18.lift <= 0.0f) {
             result = KartItem_QueryEffectStateFromIse(state->target);
             KartItem_ApplyEffectToTarget(self, state->target, result);
             switch (result) {
             case 1:
                 result = ItemAlias_HitRemapLookup(self->kind);
-                RaceVoice_OnItemHitKart(state->owner, ItemTracker_GetTargetKart(self), result, 0);
+                RaceVoice_OnItemHitKart(state->driver, ItemTracker_GetTargetKart(self), result, 0);
                 ItemHit_Dispatch(self, 0, &self->position, state->target);
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 effect = DrawEffect_SpawnDirect(Effect_KartJoint15_Res7B_Update);
@@ -176,27 +177,27 @@ void Item_MameBlock_HitKart(ItemObject *self, State *state) {
                 }
                 break;
             case 2:
-                RaceVoice_OnItemBlocked(state->owner, ItemTracker_GetTargetKart(self));
+                RaceVoice_OnItemBlocked(state->driver, ItemTracker_GetTargetKart(self));
             case 3:
-                if (result == 3) RaceVoice_OnItemResult3(state->owner, ItemTracker_GetTargetKart(self));
+                if (result == 3) RaceVoice_OnItemResult3(state->driver, ItemTracker_GetTargetKart(self));
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 break;
             case 5:
                 self->step = 2;
                 self->subStep = 0;
-                state->count = 1;
-                state->height = state->gravity;
-                Vec3_Subtract_DestFirst(&state->delta, &self->position, &root);
+                state->u00.count = 1;
+                state->u14.groundY = state->u1C.gravity;
+                Vec3_Subtract_DestFirst(&state->anchor, &self->position, &root);
                 return;
             }
-            if (state->count != 0) state->count--;
-            if (state->count != 0) {
+            if (state->u00.count != 0) state->u00.count--;
+            if (state->u00.count != 0) {
                 self->subStep = 0;
             } else {
                 self->step = 2;
                 self->subStep = 0;
-                state->count = 0;
-                Vec3_Subtract_DestFirst(&state->delta, &self->position, &root);
+                state->u00.count = 0;
+                Vec3_Subtract_DestFirst(&state->anchor, &self->position, &root);
                 return;
             }
         }
@@ -204,14 +205,14 @@ void Item_MameBlock_HitKart(ItemObject *self, State *state) {
     case 2:
         switch (self->subStep) {
         case 0:
-            if (state->count == 0) state->height = 2.0f;
-            state->timer = 10;
+            if (state->u00.count == 0) state->u14.groundY = 2.0f;
+            state->timers[0] = 10;
             self->subStep++;
             break;
         case 1:
             break;
         }
-        if (state->timer == 0) {
+        if (state->timers[0] == 0) {
             self->sprite.alpha -= 0.05f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
@@ -220,9 +221,9 @@ void Item_MameBlock_HitKart(ItemObject *self, State *state) {
                 return;
             }
         }
-        state->height += -0.1f;
-        state->delta.y += state->height;
-        Vec3_Add_DestFirst(&self->position, &root, &state->delta);
+        state->u14.groundY += -0.1f;
+        state->anchor.y += state->u14.groundY;
+        Vec3_Add_DestFirst(&self->position, &root, &state->anchor);
         break;
     }
     Item_DecayVelocityScalar(self, 5.0f);
@@ -255,7 +256,7 @@ static inline void Item_BounceOffWall_ByValue(float a4, float a5, ItemObject *a0
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
 
-void Item_MameBlock_Seek(ItemObject *self, State *state) {
+void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     Vec wall;
     float maxv;
     float accel;
@@ -263,10 +264,10 @@ void Item_MameBlock_Seek(ItemObject *self, State *state) {
     case 0:
         self->hitState = 1;
         self->sprite.castShadow = 1;
-        ItemObject_GetGroundTypeAt(self->position, &state->height, 0);
-        state->height = self->position.y - state->height;
-        state->timer = 300;
-        state->x8 = 0;
+        ItemObject_GetGroundTypeAt(self->position, &state->u14.groundY, 0);
+        state->u14.groundY = self->position.y - state->u14.groundY;
+        state->timers[0] = 300;
+        state->timers[1] = 0;
         self->subStep++;
         break;
     case 1:
@@ -276,7 +277,7 @@ void Item_MameBlock_Seek(ItemObject *self, State *state) {
     accel = g_ccClass == 0 ? 17.0f : 22.0f;
     Item_AccelClampVelocity(self, accel, maxv);
     Item_DecayVelocityScalar(self, 2.0f);
-    state->target = FindNearestDriverWithinConeAndRadius(self->position, state->owner, 0, Vec3_ToYaw(&self->velocity), 0.785398f, 30.0f);
+    state->target = FindNearestDriverWithinConeAndRadius(self->position, state->driver, 0, Vec3_ToYaw(&self->velocity), 0.785398f, 30.0f);
     if (state->target != 0) {
         self->hitState = 0;
         ItemTracker_ReleaseLock(self);
@@ -314,7 +315,7 @@ void Item_MameBlock_Seek(ItemObject *self, State *state) {
         self->mode = 7;
         return;
     }
-    if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->height)) {
+    if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &state->u14.groundY)) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         self->sprite.animated = 0;
@@ -322,7 +323,7 @@ void Item_MameBlock_Seek(ItemObject *self, State *state) {
         self->step = 0;
         return;
     }
-    if (state->timer == 0) {
+    if (state->timers[0] == 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         self->state = 2;
@@ -336,8 +337,8 @@ extern void SpriteSlot_InitNonLoop(void *, int);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *, int);
 extern void Item_RenderHandheldByCharacter(ItemObject *, const Vec *, const Vec *, int, float);
 extern void Item_InitLaunchFromKart(float, float, ItemObject *, Vec *);
-extern void Item_MameBlock_Seek(ItemObject *, State *);
-extern void Item_MameBlock_HitKart(ItemObject *, State *);
+extern void Item_MameBlock_Seek(ItemObject *, ItemWorkCommon *);
+extern void Item_MameBlock_HitKart(ItemObject *, ItemWorkCommon *);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *);
 extern void SpriteSlot_Container_Free(ItemObject *);
 extern void SpriteSlot_SetTransform(void *, const Vec *, const Vec *, float);
@@ -347,7 +348,7 @@ void Item_Tick_MameBlock(ItemObject *self) {
     Vec transformRot;
     Vec heldRot;
     Vec heldPos;
-    State *state = (State *)((unsigned char *)self + 0xEC);
+    ItemWorkCommon *state = &self->common;
     switch (self->state) {
     case 0:
         SpriteSlot_InitNonLoop(&self->sprite, 0x85);
@@ -372,26 +373,26 @@ void Item_Tick_MameBlock(ItemObject *self) {
             heldRot = g_mameBlockHeldRot;
             heldPos = g_mameBlockHeldPos;
             Item_RenderHandheldByCharacter(self, &heldPos, &heldRot, 1, g_mameBlockHeldScale);
-            if (FinalLapCoinJump_CheckActiveForObject(state->owner)) self->sprite.animated = 0;
+            if (FinalLapCoinJump_CheckActiveForObject(state->driver)) self->sprite.animated = 0;
             else self->sprite.animated = 1;
-            switch (state->action) {
+            switch (state->launch) {
             case 1:
                 self->sprite.animated = 1;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
                 self->sprite.alpha = 1.0f;
-                state->action = 0;
-                Item_InitLaunchFromKart(5.0f, 0.0f, self, &state->delta);
+                state->launch = 0;
+                Item_InitLaunchFromKart(5.0f, 0.0f, self, &state->anchor);
                 self->step++;
                 self->subStep = 0;
                 break;
             case 2:
-                state->action = 0;
+                state->launch = 0;
                 self->sprite.animated = 0;
                 self->state = 3;
                 self->step = 0;
                 break;
             default:
-                Mtx44_GetTranslation_RowMajor(&state->delta, KartDriver_GetJointByIdx(state->owner, 12));
+                Mtx44_GetTranslation_RowMajor(&state->anchor, KartDriver_GetJointByIdx(state->driver, 12));
                 break;
             }
             break;
@@ -431,9 +432,9 @@ void Item_Tick_MameBlock(ItemObject *self) {
     transformRot = self->rotation;
     transformPos = self->position;
     SpriteSlot_SetTransform(&self->sprite, &transformPos, &transformRot, self->scale);
-    if (state->timer != 0) state->timer--;
-    if (state->x8 != 0) state->x8--;
-    if (state->xc != 0) state->xc--;
-    if (state->x10 != 0) state->x10--;
+    if (state->timers[0] != 0) state->timers[0]--;
+    if (state->timers[1] != 0) state->timers[1]--;
+    if (state->timers[2] != 0) state->timers[2]--;
+    if (state->timers[3] != 0) state->timers[3]--;
 }
 

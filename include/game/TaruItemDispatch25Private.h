@@ -1,7 +1,8 @@
 #ifndef GAME_TARU_ITEM_DISPATCH_25_PRIVATE_H
 #define GAME_TARU_ITEM_DISPATCH_25_PRIVATE_H
 
-#include "game/objview/item_state_private.h"
+#include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 
 typedef struct TaruState {
     unsigned char render, hit;

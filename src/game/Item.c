@@ -965,7 +965,8 @@ Mtx44_GetTranslation_RowMajor(&item->position, item->sprite.matrix);
 }
 
 /* ==== game/GabyouItem.c (0x800dabbc) ==== */
-#include "game/objview/item_state_private.h"
+#include "game/types/ItemObject.h"
+#include "game/types/ItemWorkCommon.h"
 typedef struct GabyouHandItem {
 unsigned char pad0[0x2c]; float growth;
 unsigned char pad30[0x18]; float matrix[3][4];
