@@ -3,6 +3,7 @@
  * The unconverted test00 scene keeps its existing external table. */
 
 #include "game/sprite/Sprite.h"
+#include "game/InputButtons.h"
 #include "game/ItemTables.h"
 #include "game/clGame.h"
 #include "game/Debug.h"
@@ -929,11 +930,11 @@ unsigned char clHidaka_test00::Update()
         return 1;
     }
     prev = g_dbgSprMng2TestResId;
-    if (pad->IsPressed(0x20) || (pad->IsHeld(0x20) && pad->IsHeld(1))) {
+    if (pad->IsPressed(INPUT_STEER_PLUS) || (pad->IsHeld(INPUT_STEER_PLUS) && pad->IsHeld(1))) {
         if (++g_dbgSprMng2TestResId >= 0x2B00) {
             g_dbgSprMng2TestResId = 0;
         }
-    } else if (pad->IsPressed(0x10) || (pad->IsHeld(0x10) && pad->IsHeld(1))) {
+    } else if (pad->IsPressed(INPUT_STEER_MINUS) || (pad->IsHeld(INPUT_STEER_MINUS) && pad->IsHeld(1))) {
         if (--g_dbgSprMng2TestResId <= -1) {
             g_dbgSprMng2TestResId = 0x2AFF;
         }
@@ -1102,35 +1103,35 @@ extern "C" void DbgScene03_TplTest_PollInput(clHidaka_test02 *self)
         vp = 1.25f * (pos - 0.2f);
     }
     if (useZ) {
-        if (pad->IsPressed(0x10) == 1) {
+        if (pad->IsPressed(INPUT_STEER_MINUS) == 1) {
             self->b13 = 1;
         }
-        if (pad->IsPressed(0x20) == 1) {
+        if (pad->IsPressed(INPUT_STEER_PLUS) == 1) {
             self->b14 = 1;
         }
         self->zoomP = vn;
         self->zoomN = vp;
     } else if (useY) {
-        if (pad->IsPressed(0x10) == 1) {
+        if (pad->IsPressed(INPUT_STEER_MINUS) == 1) {
             self->b11 = 1;
         }
-        if (pad->IsPressed(0x20) == 1) {
+        if (pad->IsPressed(INPUT_STEER_PLUS) == 1) {
             self->b12 = 1;
         }
         self->pitchP = vn;
         self->pitchN = vp;
     } else {
-        if (pad->IsPressed(0x10) == 1) {
+        if (pad->IsPressed(INPUT_STEER_MINUS) == 1) {
             self->inc = 1;
         }
-        if (pad->IsPressed(0x20) == 1) {
+        if (pad->IsPressed(INPUT_STEER_PLUS) == 1) {
             self->dec = 1;
         }
         self->yawP = vn;
         self->yawN = vp;
     }
     if (pad->IsPressed(0x2000) == 1) {
-        if (pad->IsHeld(0x100) == 1 && pad->IsHeld(0x200) == 1) {
+        if (pad->IsHeld(INPUT_ACCEL) == 1 && pad->IsHeld(INPUT_BRAKE) == 1) {
             self->save = 1;
         } else {
             self->next = 1;
