@@ -13,7 +13,7 @@ void Sci2Card_GetResponseStatus(void *, unsigned char *, unsigned char *, unsign
 unsigned char Sci2Card_IsIdleOrExhausted(void *card);
 unsigned char Sci2Card_IsRetryExhausted(void *card);
 unsigned char Sci2Card_IsStatus1OneTwoThree(void *card);
-unsigned char Sci2Card_IsStatus1Zero(int *self);
+unsigned char Sci2Card_IsStatus1Zero(void *card);
 unsigned char Sci2Card_IsStatus2A(void *);
 unsigned char Sci2Card_IsStatus2Five(void *card);
 unsigned char Sci2Card_IsStatus2One(void *card);
