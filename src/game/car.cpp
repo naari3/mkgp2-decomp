@@ -1076,7 +1076,6 @@ extern "C" void Vec3c_Dtor();
 extern "C" void __dt__Q23std9exceptionFv();
 extern "C" void Collide__11clCarObjectFP10KartDriver(); /* clCarObject::Collide */
 extern "C" void TryStartByCategory__14ItemStateBlockFiPv(); /* ItemStateBlock::TryStartByCategory */
-extern "C" void Trap__14ItemStateBlockFiPv(); /* ItemStateBlock::Trap */
 extern "C" void ApplyImpact__11clCarObjectFifff(); /* clCarObject::ApplyImpact */
 extern "C" void Tick__11clCarObjectFv(); /* clCarObject::Tick */
 extern "C" void PerFrameStep__11clCarObjectFPv(); /* clCarObject::PerFrameStep */
@@ -1086,7 +1085,6 @@ extern "C" void MainUpdate__11clCarObjectFPv(); /* clCarObject::MainUpdate */
 #pragma section R ".extab_user"
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_OnKartHit = { 0x380A0000, 0x000001E0, 0x00030010, 0x00000000, 0x82000008, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; void *f7; unsigned int f8; void *f9; } extab_ItemEffect_TryStartByCategory = { 0x280A0000, 0x000001FC, 0x00000018, 0x000002B8, 0x00000020, 0x00000000, 0x82000014, (void *)&Vec3c_Dtor, 0x82000008, (void *)&Vec3c_Dtor };
-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_ItemEffect_Trap = { 0x10CA0000, 0x000001E0, 0x00000010, 0x00000000, 0x82000014, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_ApplyImpactImpulseAndRumble = { 0x108A0000, 0x00000148, 0x00180010, 0x00000000, 0x8200002C, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_Tick = { 0x110A0000, 0x000003C4, 0x00000010, 0x00000000, 0x82000014, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; void *f7; unsigned int f8; void *f9; } extab_KartItem_PerFrameStep = { 0x184A0000, 0x00000320, 0x00A30018, 0x00000878, 0x00A20020, 0x00000000, 0x82000048, (void *)&Vec3c_Dtor, 0x8200003C, (void *)&Vec3c_Dtor };
@@ -1115,9 +1113,6 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 };
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffect_TryStartByCategory = {
     (void *)&TryStartByCategory__14ItemStateBlockFiPv, 0x00000344, (void *)&extab_ItemEffect_TryStartByCategory
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffect_Trap = {
-    (void *)&Trap__14ItemStateBlockFiPv, 0x0000023C, (void *)&extab_ItemEffect_Trap
 };
 /* --- asm function bodies (.text order = fn address order) --- */
 C_REGION_END
@@ -4708,10 +4703,6 @@ void ItemStateBlock::Explosion(int idx, const void *arg) { /* 0x80051648 size:0x
  * (literal 1/60, multiplier through Proj_scale, id/flag pair copied as a struct). */
 static inline void Proj_scale(float *v, float k) { v[0] = v[0] * k; v[1] = v[1] * k; v[2] = v[2] * k; }
 void ItemStateBlock::Trap(int idx, void *arg) { /* 0x80051834 size:0x23C  ItemEffect_Trap */
-/* MWCC generates a function when it reaches the start of the next one, with
- * the pragmas in force there: this one, inside Trap, still lets Explosion
- * get its exception table from the compiler (Trap's is still written by hand). */
-#pragma exceptions off
     float scale = lbl_806D26FC;
     int i;
     if (arg != 0) {
@@ -4744,23 +4735,23 @@ void ItemStateBlock::Trap(int idx, void *arg) { /* 0x80051834 size:0x23C  ItemEf
     }
     {
         KartMovement *mv = this->owner->movement.get();
-        float v[3];
+        Vec3c v;
         float w[3];
         float *vel = &mv->velocity.x;
         { float vx, vy, vz;
           vz = vel[2]; vx = vel[0]; vy = vel[1];
           w[0] = vx; w[1] = vy; w[2] = vz; }
-        { float *q = w; v[0] = q[0]; v[1] = q[1]; v[2] = q[2]; }
+        { float *q = w; v.x = q[0]; v.y = q[1]; v.z = q[2]; }
         {
-            float *p = v;
-            Proj_scale(v, 1.0f / 60.0f);
+            float *p = &v.x;
+            Proj_scale(&v.x, 1.0f / 60.0f);
         }
         {
-            float *p = v;
-            Proj_scale(v, sTrapItems[idx].scaleA);
+            float *p = &v.x;
+            Proj_scale(&v.x, sTrapItems[idx].scaleA);
         }
         /* the declared sixth float (k) is not set up by this caller: f3 holds a leftover product */
-        ((void (*)(void *, float *, int, float, float))ItemEffectDamp_TryArm)(this->guard.get(), v, sTrapItems[idx].mode, mv->yaw, scale);
+        ((void (*)(void *, float *, int, float, float))ItemEffectDamp_TryArm)(this->guard.get(), &v.x, sTrapItems[idx].mode, mv->yaw, scale);
     }
     {
         this->owner->driver->itemBus->slipYawRate = scale;
@@ -4769,7 +4760,6 @@ void ItemStateBlock::Trap(int idx, void *arg) { /* 0x80051834 size:0x23C  ItemEf
 }
 
 void ItemStateBlock::Projectile(int idx, void *arg) { /* 0x80051A70 size:0x248  ItemEffect_Projectile */
-#pragma exceptions reset
     const ItemObject *obj = (const ItemObject *)arg;
     float mag2;
     float mag;
