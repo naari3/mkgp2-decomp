@@ -1,3 +1,4 @@
+extern "C" {
 #include "game/StrPcb.h"
 #include "game/types/BackupData.h"
 typedef struct StrPcbChanStatus {
@@ -77,7 +78,7 @@ extern BackupData g_backupData;
 extern void Jvs_SendMainBoardId(void);
 /* The class part: constructor, destructor and accessors, written as C++. */
 
-#pragma cplusplus on
+} /* extern "C" */
 #include "game/StrPcbLifetimePrivate.h"
 /* The rx/tx/control buffers are owned here (.bss 0x80598100..0x80598530):
  * StrPcb_Init addresses them all from one base register, which MWCC only
@@ -134,7 +135,7 @@ inline StrPcb::~StrPcb()
     AmUart_Close0();
 }
 #pragma pop
-#pragma cplusplus reset
+extern "C" {
 /* Defined in game/Clamp.h, included at the end of the file. */
 int Clamp_Int(int v, int lo, int hi);
 int Saturate_Int(int v, int lo, int hi);
@@ -741,7 +742,7 @@ void StrPcb_DrainInputBuffer(void)
     g_strPcbLastOutputTick.m_start = OSGetTick();
 }
 
-#pragma cplusplus on
+} /* extern "C" */
 extern "C" StrPcb *StrPcb_GetInstance(void);
 
 extern "C" void StrPcb_EnsureInstance(void);
@@ -848,6 +849,7 @@ extern "C" void StrPcb_EnsureInstance(void)
 }
 #pragma pop
 
-#pragma cplusplus reset
+extern "C" {
 
 #include "game/Clamp.h"
+} /* extern "C" */

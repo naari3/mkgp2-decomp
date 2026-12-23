@@ -136,7 +136,7 @@ game/StrPcb.c:
 	extabindex  start:0x8001F8F8 end:0x8001F904
 	.text       start:0x80036E40 end:0x80036E7C
 
-game/StrPcbDevice.c:
+game/StrPcbDevice.cpp:
 	extab       start:0x80005CB0 end:0x80005D7C
 	extabindex  start:0x8001F904 end:0x8001F9DC
 	.text       start:0x80036E7C end:0x80038824
