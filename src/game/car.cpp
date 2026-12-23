@@ -37,10 +37,10 @@ void *g_screenEffect;
 /* The two coin pickup sounds, played in turn. */
 int g_coinAlternatingSe[2] = { 7, 8 };
 
-extern void KartMovement_SetReverse(void *, int);
+extern void KartMovement_SetReverse(KartMovement *, int);
 #include "game/KartAudioChannel.h"
 #include "game/WrapInRange.h"
-extern void DebugOverlay_KartPhysics(void *physics);
+extern void DebugOverlay_KartPhysics(KartMovement *physics);
 
 #pragma exceptions on
 
@@ -112,9 +112,9 @@ struct ItemStateBlock {
 
 extern void *g_rankLog;
 extern unsigned char ItemStateGuard_IsActive(void *);
-extern unsigned char KartMovement_CanReceiveItem(void *, int);
+extern unsigned char KartMovement_CanReceiveItem(KartDriver *, int);
 struct ItemSecondaryLane;
-extern unsigned char RenderObj_UseItem(void *, unsigned char, unsigned char);
+extern unsigned char RenderObj_UseItem(KartDriver *, unsigned char, unsigned char);
 #include "game/ItemAlias.h"
 extern void RankLog_OnPlayerVictory(void *, int, int);
 
@@ -213,13 +213,13 @@ extern unsigned char lbl_806D27DC[8];
 extern float *CObj_GetViewMatrix_Cached(void *scene);
 #include "game/TransitionEffect.h"
 extern void Camera_RotateByYaw(void *cam, float yaw);
-extern void CoinSystem_RemoveCoins(void *, int);
-extern float CollisionTest_CalcPenetration(void *checker, void *a, void *b);
+extern void CoinSystem_RemoveCoins(KartDriver *, int);
+extern float CollisionTest_CalcPenetration(void *checker, CollisionObject *a, CollisionObject *b);
 #include "game/Debug.h"
 extern void EffectSpeed_ApplySpeedScale(void *req, float a, float b);
-extern float EffectSpeed_TickAndGet(void *obj);
-extern void EffectSpeed_TickTimer(void *);
-extern unsigned char EffectState_HasContent(void *effectState);
+extern float EffectSpeed_TickAndGet(EffectSteering *obj);
+extern void EffectSpeed_TickTimer(SpeedInitOwner *);
+extern unsigned char EffectState_HasContent(EffectSteering *effectState);
 extern void EffectState_ReleaseAndClear(void *);
 extern void EffectSteering_InitForDelay(void *, int, float);
 extern void EffectSteering_InitForLock(void *, float, float);
@@ -230,7 +230,7 @@ extern void EffectSteering_InitForVibrate(void *steer, float a, float b, float c
 extern void EffectSteering_InitForVibrate_Sub(void *, float, float);
 extern void EffectSteering_InitForViscosity(void *, float, float, float, float, float, float);
 extern void EffectSteering_InitForViscosity_Uniform(void *, float, float, float);
-extern void EffectSteering_SetInputViscosityTarget(void *steer, float v);
+extern void EffectSteering_SetInputViscosityTarget(EffectSteering *steer, float v);
 extern void *GetCourseScene3D(void);
 extern void *GetInputManager(void);
 extern void GetKartParamBlock();
@@ -241,47 +241,47 @@ extern void InterpolationStep(void *, float, float);
 extern unsigned char IsAudioMutedItem(void *soundCtrl, int channel);
 extern unsigned char IsRaceStarted(void);
 #include "game/ItemEffectBus.h"
-extern void ItemEffectBus_ClearByTable8(void *, int);
-extern void ItemEffectBus_RegisterBonkPosition(void *, float, float, float);
+extern void ItemEffectBus_ClearByTable8(ItemEffectBus *, int);
+extern void ItemEffectBus_RegisterBonkPosition(ItemEffectBus *, float, float, float);
 extern void ItemEffectBus_SnapshotAndClearSpawnFlags(struct ItemEffectBus *);
 extern void ItemEffectDamp_TryArm(void *guard, float *vec, int mode, float accel, float scale, float k);
-extern void ItemEffectImpact_TryArm(void *guard, float *vec, float *mtx, int mode);
-extern void ItemEffect_BossGrab(void *guard, float *mtx, void *arg, int param);
-extern void ItemEffect_TornadoLift(void *guard, float *mtx);
+extern void ItemEffectImpact_TryArm(C7ItemOwners *guard, float *vec, float *mtx, int mode);
+extern void ItemEffect_BossGrab(C7ItemOwners *guard, float *mtx, void *arg, int param);
+extern void ItemEffect_TornadoLift(C7ItemOwners *guard, float *mtx);
 extern int ItemObject_GetWorkByte(void *itemObj, int idx);
 #include "game/ItemSelect.h"
 extern unsigned char ItemStateGuard_IsActive(void *guard);
 extern unsigned char ItemStateGuard_PruneIfDeadAndReport(void *guard);
 extern void ItemStateSlotC_TryArm(void *, void *, void *, void *);
 extern void KartAudioChannel_PlayColorMatchSE(void *snd, int a, int b, float spd);
-extern void KartAudioChannel_PlayJumpSE(void *snd, int mode);
-extern void KartAudioChannel_SetMode(void *, int);
-extern void KartAudioChannel_StopSE8a(void *snd, int a);
-extern void *KartDriver_GetKartRootMtx(void *driver);
+extern void KartAudioChannel_PlayJumpSE(KartAudioChannel *snd, int mode);
+extern void KartAudioChannel_SetMode(KartAudioChannel *, int);
+extern void KartAudioChannel_StopSE8a(KartAudioChannel *snd, int a);
+extern void *KartDriver_GetKartRootMtx(KartDriver *driver);
 extern void KartDriver_RenderTimed(void *, int, int);
-extern unsigned int KartEffectFadeTransit_GetLevel(void *);
-extern unsigned char KartEffectFadeTransit_IsActive(void *obj);
-extern void KartEffectFadeTransit_Tick(void *);
-extern void KartItemAudio_PlayHitConfirmSE(void *, int);
-extern void KartItemAudio_PlayThrowConfirmSE(void *, int);
-extern void KartItemAudio_StopSEByItemId(void *, int);
-extern int KartItem_CancelIfNotForced(void *driver);
+extern unsigned int KartEffectFadeTransit_GetLevel(KartEffectFadeTransit *);
+extern unsigned char KartEffectFadeTransit_IsActive(KartEffectFadeTransit *obj);
+extern void KartEffectFadeTransit_Tick(KartEffectFadeTransit *);
+extern void KartItemAudio_PlayHitConfirmSE(KartAudioChannel *, int);
+extern void KartItemAudio_PlayThrowConfirmSE(KartAudioChannel *, int);
+extern void KartItemAudio_StopSEByItemId(KartAudioChannel *, int);
+extern int KartItem_CancelIfNotForced(KartDriver *driver);
 #include "game/KartItemRender.h"
 extern void KartItem_SetVelocity(void *, void *);
 extern unsigned char KartItem_Stub_Returns0(void *obj, float t);
-extern int KartMovement_GetCurrentItemId(void *driver);
+extern int KartMovement_GetCurrentItemId(KartDriver *driver);
 extern void KartMovement_PhysicsStep(void *, float, float, float, int);
 extern void KartMovement_RotateByYaw(void *mv, float yaw);
 extern void KartReaction_Front(KartDriver *);
 extern void KartReaction_Side(KartDriver *);
-extern void MediaBoard_PollCompletion(void *snd, float v);
+extern void MediaBoard_PollCompletion(KartAudioChannel *snd, float v);
 extern void MediaBoard_SendAndCheck(void *);
 #include "game/Mtx4x4_TransposeTo4x3.h"
 extern void RankLog_OnHit(void *, int);
 extern void RankLog_OnMatchEnd(void *, int, void *, void *);
 extern void RankLog_OnPlayerDefeated(void *, int);
 extern void RenderObj_ItemStateMachine_Timed(void *, void *, float, float);
-extern void RenderObj_ToggleLapSegment(void *obj, int seg);
+extern void RenderObj_ToggleLapSegment(KartDriver *obj, int seg);
 #include "game/StrPcbDevice.h"
 extern void SetAnimSpin(KartDriver *);
 extern unsigned char ShadowAreaMgr_QueryPoint(void *mgr, float x, float y, float z);
@@ -293,8 +293,8 @@ extern void ShadowBillboard_SetFixedPosition(void *bb, void *vec);
 extern void ShadowBillboard_StepSimple(void *, void *, int);
 extern void ShadowBillboard_Tick(void *, void *, int);
 extern void ShadowBillboard_TriggerSpinFlash(void *);
-extern void SoundCtrl_SetVolume(void *snd, float v);
-extern void SpeedBoost_Apply(void *obj, int id, float v);
+extern void SoundCtrl_SetVolume(KartAudioChannel *snd, float v);
+extern void SpeedBoost_Apply(KartEffectFadeTransit *obj, int id, float v);
 extern void StrPcb_SetForceLevel(void *pcb, int v);
 extern void StrPcb_SetDamperLevel(void *pcb, int v);
 extern void StrPcb_SetVibrationLevel(void *pcb, int v);
@@ -317,13 +317,13 @@ extern void TornadoEffect_SetColorRGBLerp(void *fx, float r, float g, float b, u
 #define TornadoEffect_SetColorRGBLerp(fx, mode, r, g, b) TornadoEffect_SetColorRGBLerp(fx, r, g, b, mode)
 #endif
 extern void TornadoEffect_SetColorY(void *, float); /* StopCarObjectSE forwards its own float argument (f1 is left alone) */
-extern void TornadoEffect_SetSpinAngle(void *, float);
-extern void TornadoEffect_SetTargetLean(void *, float);
-extern void TornadoEffect_SetSecondaryVisualState(void *, int, int);
-extern void TornadoEffect_SetSteer(void *obj, float v);
-extern void TornadoEffect_SetModelMatrix(void *obj, float *m);
-extern void TornadoEffect_SetMatrixRow0_5c(void *obj, float x, float y, float z);
-extern void TornadoEffect_TriggerShadowArea(void *obj);
+extern void TornadoEffect_SetSpinAngle(TornadoEffect *, float);
+extern void TornadoEffect_SetTargetLean(TornadoEffect *, float);
+extern void TornadoEffect_SetSecondaryVisualState(TornadoEffect *, int, int);
+extern void TornadoEffect_SetSteer(TornadoEffect *obj, float v);
+extern void TornadoEffect_SetModelMatrix(TornadoEffect *obj, float *m);
+extern void TornadoEffect_SetMatrixRow0_5c(TornadoEffect *obj, float x, float y, float z);
+extern void TornadoEffect_TriggerShadowArea(TornadoEffect *obj);
 extern void TornadoEffect_StartWarpTransit(TornadoEffect *);
 extern void TornadoEffect_TriggerWheelScaleAnim(void *fx, float scale);
 extern void *WarpDashMgr_GetInstance(unsigned char id);
@@ -333,7 +333,7 @@ extern void __unexpected();
 extern void __dt__15CollisionObjectFv(void *, int);
 /* ForwardToCarMovement_8019a6a4 forwards its own second argument to KartMovement::SetRotation (r4 is left alone) */
 extern void KartMovement_PitchUpAndLift(void *, float, float, float);
-extern void CollisionObject_SetBox(void *obj, void *center, void *half, float f1, float f2, float f3);
+extern void CollisionObject_SetBox(CollisionObject *obj, const Vec *center, const Vec *half, float f1, float f2, float f3);
 extern void __ct__15CollisionObjectFii(void *, int, int);
 extern char *strcpy(char *, const char *);
 extern double cos(double x);
