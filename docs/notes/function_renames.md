@@ -667,3 +667,6 @@ Offset- or number-style names left alone, and why:
   __dt__20AIOwn<11EffectSpeed>Fv -> __dt__23AIOwn<14SpeedInitOwner>Fv.
 - car.cpp: its CarSubObject view is C7ItemOwners (CarBodyDamage.cpp), constructor (void *kart); symbol
   __dt__21AIOwn<12CarSubObject>Fv -> __dt__21AIOwn<12C7ItemOwners>Fv where it appears.
+- include/game/types/ClStr.h: ClStr is now a typedef of std::_RefCountedPtr<char, std::_Array<char> >
+  (MSL); car.cpp calls its constructor as __ct__Q23std34_RefCountedPtr<c,Q23std9_Array<c>>FPc
+  (bound to SharedPtr_Init until STLContainer.cpp carries that name).
