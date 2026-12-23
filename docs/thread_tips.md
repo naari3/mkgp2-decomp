@@ -7572,6 +7572,16 @@ a block that ends where its range ends.
   would make every caller (about 18 units, none built with cflags_msl_cpp)
   need the MSL C++ headers. Draw_Inner and Update_Inner, called only inside
   the unit, are members.
+- clEnemyRunInterface (12-23): the five partial views of the class
+  (SmoothingState, GroundedMovementState, PhysicsGroundState,
+  CollisionForceState, RivalAvoidanceState) are gone; the KartPhysics_* and
+  AI_CalcRivalAvoidance functions take the class. Still free:
+  PhysicsState_RenewLine (its namespace defines the rodata block that
+  PhysicsCollisionPrivate.h declares as char[]), GetOrientMatrixPtr and
+  GetPositionPtr (clEnemyThink reads them as its KCMatrix / AIPosition
+  views), Wall/KartCollisionCheck (in namespaces with their own helpers),
+  EnemyRun_GetWaypointIndex (a second copy of GetWaypointIndex).
+  ThinkBoxCreate's AIKart is still a copy of clEnemyThink.
 - clMrrDisp2_SetPath: HudManager passes a PathManager * where clMrrDisp2
   keeps a RivalPath stand-in.
 - PlayerData_GetStreak: the body returns int (extsb in the callee) while
