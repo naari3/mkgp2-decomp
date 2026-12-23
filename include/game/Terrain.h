@@ -11,7 +11,7 @@ extern "C" {
 #endif
 
 void Collision_SetGlobalData(void *, int);
-unsigned char Terrain_GetGroundHeight(float *pos, float *height, int, int);
+unsigned char Terrain_GetGroundHeight(float *pos, float *outHeight, float *outNormal, unsigned int *outAttr);
 unsigned char Terrain_GetGroundHeightWithPenetration(struct Vec3f *pos, float *out, void *a, void *b, float range);
 unsigned char Terrain_RaycastWall(float *from, float *to, float *outPos, float *outNormal);
 
