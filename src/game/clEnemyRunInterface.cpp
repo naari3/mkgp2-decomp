@@ -34,6 +34,39 @@
 #include "game/types/clEnemyRunInterface.h"
 #include "game/clGame.h"
 
+/* The TU's .rodata (0x803BD920..0x803BDED4), in the order the compiler
+ * emits it: these four tables (no code reads the first two, and only the
+ * first 9.6 of the third), then the zero initialisers of the local vectors in
+ * function order, then the format strings. The functions that touch three
+ * or more of them address them off one section base. */
+extern "C" {
+const float clEnemyRunInterface_rodata_803BD920[3] = {1.0f, 0.7f, 0.9f};
+const float clEnemyRunInterface_rodata_803BD92C[18][7][2] = {
+    {{0.0f, 0.0f}, {500.0f, 66.66667f}, {1000.0f, 66.66667f}, {2000.0f, 66.66667f}, {3000.0f, 66.66667f}, {4000.0f, 66.66667f}, {5000.0f, 66.66667f}},
+    {{0.0f, 0.0f}, {500.0f, 66.66667f}, {1000.0f, 66.66667f}, {2000.0f, 66.66667f}, {3000.0f, 66.66667f}, {4000.0f, 66.66667f}, {5000.0f, 66.66667f}},
+    {{0.0f, 0.0f}, {500.0f, 66.66667f}, {1000.0f, 66.66667f}, {2000.0f, 66.66667f}, {3000.0f, 66.66667f}, {4000.0f, 66.66667f}, {5000.0f, 66.66667f}},
+    {{0.0f, 0.0f}, {500.0f, 66.66667f}, {1000.0f, 66.66667f}, {2000.0f, 66.66667f}, {3000.0f, 66.66667f}, {4000.0f, 66.66667f}, {5000.0f, 66.66667f}},
+    {{0.0f, 0.0f}, {500.0f, 66.66667f}, {1000.0f, 66.66667f}, {2000.0f, 66.66667f}, {3000.0f, 66.66667f}, {4000.0f, 66.66667f}, {5000.0f, 66.66667f}},
+    {{0.0f, 0.0f}, {500.0f, 66.66667f}, {1000.0f, 66.66667f}, {2000.0f, 66.66667f}, {3000.0f, 66.66667f}, {4000.0f, 66.66667f}, {5000.0f, 66.66667f}},
+    {{0.0f, 0.0f}, {500.0f, 66.66667f}, {1000.0f, 66.66667f}, {2000.0f, 66.66667f}, {3000.0f, 66.66667f}, {4000.0f, 66.66667f}, {5000.0f, 66.66667f}},
+    {{0.0f, 0.0f}, {500.0f, 66.66667f}, {1000.0f, 66.66667f}, {2000.0f, 66.66667f}, {3000.0f, 66.66667f}, {4000.0f, 66.66667f}, {5000.0f, 66.66667f}},
+    {{0.0f, 0.0f}, {500.0f, 66.66667f}, {1000.0f, 66.66667f}, {2000.0f, 66.66667f}, {3000.0f, 66.66667f}, {4000.0f, 66.66667f}, {5000.0f, 66.66667f}},
+    {{0.0f, 0.0f}, {500.0f, 66.66667f}, {1000.0f, 66.66667f}, {2000.0f, 66.66667f}, {3000.0f, 66.66667f}, {4000.0f, 66.66667f}, {5000.0f, 66.66667f}},
+    {{0.0f, 0.0f}, {500.0f, 66.66667f}, {1000.0f, 66.66667f}, {2000.0f, 66.66667f}, {3000.0f, 66.66667f}, {4000.0f, 66.66667f}, {5000.0f, 66.66667f}},
+    {{0.0f, 0.0f}, {500.0f, 66.66667f}, {1000.0f, 66.66667f}, {2000.0f, 66.66667f}, {3000.0f, 66.66667f}, {4000.0f, 66.66667f}, {5000.0f, 66.66667f}},
+    {{0.0f, 0.0f}, {500.0f, 83.333336f}, {1000.0f, 83.333336f}, {2000.0f, 83.333336f}, {3000.0f, 83.333336f}, {4000.0f, 83.333336f}, {5000.0f, 83.333336f}},
+    {{0.0f, 0.0f}, {500.0f, 83.333336f}, {1000.0f, 83.333336f}, {2000.0f, 83.333336f}, {3000.0f, 83.333336f}, {4000.0f, 83.333336f}, {5000.0f, 83.333336f}},
+    {{0.0f, 0.0f}, {500.0f, 83.333336f}, {1000.0f, 83.333336f}, {2000.0f, 83.333336f}, {3000.0f, 83.333336f}, {4000.0f, 83.333336f}, {5000.0f, 83.333336f}},
+    {{0.0f, 0.0f}, {500.0f, 83.333336f}, {1000.0f, 83.333336f}, {2000.0f, 83.333336f}, {3000.0f, 83.333336f}, {4000.0f, 83.333336f}, {5000.0f, 83.333336f}},
+    {{0.0f, 0.0f}, {500.0f, 83.333336f}, {1000.0f, 83.333336f}, {2000.0f, 83.333336f}, {3000.0f, 83.333336f}, {4000.0f, 83.333336f}, {5000.0f, 83.333336f}},
+    {{0.0f, 0.0f}, {500.0f, 83.333336f}, {1000.0f, 83.333336f}, {2000.0f, 83.333336f}, {3000.0f, 83.333336f}, {4000.0f, 83.333336f}, {5000.0f, 83.333336f}},
+};
+const float clEnemyRunInterface_rodata_803BDD1C[3] = {9.6f, 9.6f, 12.0f};
+const PhysicsPlainVec g_enemyRunGroundCorners[4] = {
+    {7.2000003f, 0.0f, 9.6f}, {-7.2000003f, 0.0f, 9.6f}, {7.2000003f, 0.0f, -9.6f}, {-7.2000003f, 0.0f, -9.6f},
+};
+}
+
 /* The collision header exposes the shared zero 0x806DA42C as mutable. The
  * movement and spin-out code read it through a const declaration (one load
  * reused for several stores). */
@@ -77,7 +110,6 @@ float g_enemyType2SteerGain = lbl_806DA548;
 /* 0x801F0BD4 */
 
 
-extern "C" PhysicsPlainVec EnemyRun_BaseInit_rodata_803BDD58;
 
 /* 0x801F0644 */
 clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,TornadoEffect *tornado,int kart,int pathIndex,int character) {
@@ -114,7 +146,7 @@ clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,TornadoEffect *tornad
     if(character<0 || character>=10) characterId=0;
     else characterId=character;
     GetStartPosition(kartId,&position.x,&position.y,&position.z);
-    PhysicsPlainVec ground=EnemyRun_BaseInit_rodata_803BDD58;
+    PhysicsPlainVec ground = {0.0f, 0.0f, 0.0f};
     ground.x=position.x;
     ground.y=position.y;
     ground.z=position.z;
@@ -395,11 +427,6 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
      * gives them distinct registers across the optional rival adjustment. */
     float heading, distance;
     float oldTurn, savedStep;
-    /* fakematch: reads its vector initialisers at offsets into the TU's
-     * hand-ordered .rodata block instead of naming the objects there.
-     * natural: aggregate-initialised local vectors, their constants placed by the compiler
-     * (docs/matching_rules.md section 5, "Pooled base registers"). */
-    const char *constants=clEnemyRunInterface_rodata_803BD920;
     if (self->cooldown>0) --self->cooldown;
     if (!self->active) return;
 
@@ -467,12 +494,12 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
                 GroundedWaypoint *path=CourseData_GetPath(course,follower->GetPath());
                 int count=CourseData_ResolveByKey(courseData(),path);
                 int index=self->path.p->GetWaypointIndex()%count;
-                PhysicsPlainVec start=*(const PhysicsPlainVec *)(constants+0x444);
+                PhysicsPlainVec start = {0.0f, 0.0f, 0.0f};
                 groundedSetWaypoint(start, path, index);
                 index=(index+1)%count;
-                PhysicsPlainVec end=*(const PhysicsPlainVec *)(constants+0x450);
+                PhysicsPlainVec end = {0.0f, 0.0f, 0.0f};
                 end.set(path[index].x,path[index].y,path[index].z);
-                PhysicsPlainVec direction=*(const PhysicsPlainVec *)(constants+0x45c);
+                PhysicsPlainVec direction = {0.0f, 0.0f, 0.0f};
                 direction.set(end.x-start.x,end.y-start.y,end.z-start.z);
                 float startZ = start.z;
                 float directionZ = direction.z;
@@ -481,14 +508,14 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
                     if (candidate && i!=self->path.p->GetPath()) {
                         int n=CourseData_ResolveByKey(courseData(),candidate);
                         int j=self->path.p->GetWaypointIndex()%n;
-                        PhysicsPlainVec point=*(const PhysicsPlainVec *)(constants+0x468);
+                        PhysicsPlainVec point = {0.0f, 0.0f, 0.0f};
                         /* Target reads +0x10 for this z, across the record boundary. */
                         GroundedWaypoint *record=candidate+j;
                         point.x=record->x;
                         point.y=record->y;
                         point.z=record[1].metadata;
                         float distance=Vec3_DistanceSqrt(&other,&point);
-                        PhysicsPlainVec delta=*(const PhysicsPlainVec *)(constants+0x474);
+                        PhysicsPlainVec delta = {0.0f, 0.0f, 0.0f};
                         delta.set(point.x-start.x,point.y-start.y,point.z-startZ);
                         if (direction.x*delta.z-directionZ*delta.x>0.0f) {
                             if (left<0) { left=i; leftDistance=distance; }
@@ -550,7 +577,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     self->pathBlend+=0.008333334f;
     if (fullBlend<self->pathBlend) self->pathBlend=fullBlend;
 
-    PhysicsPlainVec current=*(const PhysicsPlainVec *)(constants+0x480);
+    PhysicsPlainVec current = {0.0f, 0.0f, 0.0f};
     int currentPath=self->currentPath;
     if (currentPath==-1) {
         PathFollower *follower=self->path.p;
@@ -566,14 +593,14 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
             p=CourseData_GetPath(courseData(),previousPath);
             count=CourseData_ResolveByKey(courseData(),p);
             index=self->path.p->GetWaypointIndex()%count;
-            PhysicsPlainVec previous=*(const PhysicsPlainVec *)(constants+0x48c);
+            PhysicsPlainVec previous = {0.0f, 0.0f, 0.0f};
             previous.x=p[index].x;
             previous.y=p[index].y;
             previous.z=p[index].z;
             Vec3_Lerp(&current,current,previous,self->pathBlend);
         }
     }
-    PhysicsPlainVec next=*(const PhysicsPlainVec *)(constants+0x498);
+    PhysicsPlainVec next = {0.0f, 0.0f, 0.0f};
     currentPath=self->currentPath;
     if (currentPath==-1) {
         PathFollower *follower=self->path.p;
@@ -589,7 +616,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
             p=CourseData_GetPath(courseData(),previousPath);
             count=CourseData_ResolveByKey(courseData(),p);
             index=self->path.p->GetWaypointIndex()%count;
-            PhysicsPlainVec previous=*(const PhysicsPlainVec *)(constants+0x4a4);
+            PhysicsPlainVec previous = {0.0f, 0.0f, 0.0f};
             previous.x=p[index].x;
             previous.y=p[index].y;
             previous.z=p[index].z;
@@ -618,7 +645,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     if (pathId==5 && offset.x<0.0f) offset.x=0.0f;
     Vec2_RotateY(&offset,&offset,pathYaw);
     Vec3_Add_DestFirst(&current,&current,&offset);
-    PhysicsPlainVec toward=*(const PhysicsPlainVec *)(constants+0x4b0);
+    PhysicsPlainVec toward = {0.0f, 0.0f, 0.0f};
     toward.set(current.x-self->position.x,current.y-self->position.y,current.z-self->position.z);
     float forward=toward.z;
     heading=(float)atan2(toward.x,forward)-self->yaw;
@@ -636,13 +663,13 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     } else {
         PathFollower *follower=self->path.p;
         GroundedWaypoint *p=(GroundedWaypoint *)follower->GetWaypointAhead(follower->GetWaypointIndex()-1);
-        PhysicsPlainVec previous=*(const PhysicsPlainVec *)(constants+0x4bc);
+        PhysicsPlainVec previous = {0.0f, 0.0f, 0.0f};
         previous.x=p->x;
         previous.y=p->y;
         previous.z=p->z;
         follower=self->path.p;
         p=(GroundedWaypoint *)follower->GetWaypointAhead(follower->GetWaypointIndex());
-        PhysicsPlainVec point=*(const PhysicsPlainVec *)(constants+0x4c8);
+        PhysicsPlainVec point = {0.0f, 0.0f, 0.0f};
         point.x=p->x;
         point.y=p->y;
         point.z=p->z;
@@ -777,11 +804,6 @@ struct RivalProbeOffset {
         : x(distance * cosine), z(distance * sine) {}
 };
 extern "C" float AI_CalcRivalAvoidance(clEnemyRunInterface *self) {
-    /* fakematch: reads its vector initialisers at offsets into the TU's
-     * hand-ordered .rodata block instead of naming the objects there.
-     * natural: aggregate-initialised local vectors, their constants placed by the compiler
-     * (docs/matching_rules.md section 5, "Pooled base registers"). */
-    const char *constants=clEnemyRunInterface_rodata_803BD920;
     PathEntry *entry=PathManager_GetEntrySubStruct(g_pathSystem,self->pathId);
     if(!entry || entry->node<0) return 0.0f;
     self->avoiding=0;
@@ -823,16 +845,16 @@ extern "C" float AI_CalcRivalAvoidance(clEnemyRunInterface *self) {
     PhysicsCollisionVec hit;
     PhysicsCollisionVec normal;
     if(Terrain_RaycastWall(rayStart,&endpoint,&hit,&normal)) {
-        PhysicsPlainVec from=*(PhysicsPlainVec *)(constants+0x4d4);
-        PhysicsPlainVec to=*(PhysicsPlainVec *)(constants+0x4e0);
+        PhysicsPlainVec from = {0.0f, 0.0f, 0.0f};
+        PhysicsPlainVec to = {0.0f, 0.0f, 0.0f};
         from.set(candidate.position.x,candidate.position.y,candidate.position.z);
         to.set(hit.x,hit.y,hit.z);
         distance=PSVECSquareDistance(&from,&to);
     }
     endpoint.set(candidate.position.x-offset.x,candidate.position.y,candidate.position.z-offset.z);
     if(Terrain_RaycastWall(rayStart,&endpoint,&hit,&normal)) {
-        PhysicsPlainVec from=*(PhysicsPlainVec *)(constants+0x4ec);
-        PhysicsPlainVec to=*(PhysicsPlainVec *)(constants+0x4f8);
+        PhysicsPlainVec from = {0.0f, 0.0f, 0.0f};
+        PhysicsPlainVec to = {0.0f, 0.0f, 0.0f};
         from.set(candidate.position.x,candidate.position.y,candidate.position.z);
         to.set(hit.x,hit.y,hit.z);
         distance=PSVECSquareDistance(&from,&to);
@@ -1190,14 +1212,14 @@ extern "C" void KartPhysics_AlignToGround(clEnemyRunInterface *self, Vec3 *posit
     float fallbackPenetration = lbl_806DA428 * self->scale;
     for (int corner = 0; corner < 4; ++corner) {
         float height = 0.0f;
-        PhysicsCollisionVec *src = &clEnemyRunInterface_rodata_803BDD28[corner];
+        const PhysicsPlainVec *src = &g_enemyRunGroundCorners[corner];
         float y = src->y;
         Vec3c scaled(src->x, y, src->z);
         ScaleGroundCorner(scaled, self->scale);
         self->corners[corner].x = original.m[3][0] + (original.m[0][0] * scaled.x + scaled.y * original.m[1][0] + scaled.z * original.m[2][0]);
         self->corners[corner].y = original.m[3][1] + (original.m[0][1] * scaled.x + scaled.y * original.m[1][1] + scaled.z * original.m[2][1]);
         self->corners[corner].z = original.m[3][2] + (scaled.x * original.m[0][2] + scaled.y * original.m[1][2] + scaled.z * original.m[2][2]);
-        Vec3 query = clEnemyRunInterface_rodata_803BDE24;
+        Vec3 query = {0.0f, 0.0f, 0.0f};
         query.x = self->corners[corner].x;
         query.y = self->corners[corner].y;
         query.z = self->corners[corner].z;
@@ -1360,7 +1382,7 @@ extern "C" void PhysicsState_WallCollisionCheck(clEnemyRunInterface *self)
     unsigned char applied = 0;
     for (int corner = 0; corner < 4; ++corner) {
         PhysicsCollisionVec scaled;
-        const PhysicsCollisionVec &offset = clEnemyRunInterface_rodata_803BDD28[corner];
+        const PhysicsPlainVec &offset = g_enemyRunGroundCorners[corner];
         SetScaledWallVector(scaled, offset.x, offset.y, offset.z, self->scale);
         PhysicsCollisionVec correction;
         PhysicsCollisionVec normal;
@@ -1450,11 +1472,6 @@ static inline unsigned char HasCollisionFlag(unsigned long long flags, unsigned 
 extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
 {
     self->collidedKart = 0;
-    /* fakematch: reads its vector initialisers and a float at offsets into the TU's
-     * hand-ordered .rodata block instead of naming the objects there.
-     * natural: aggregate-initialised local vectors, their constants placed by the compiler and a named float
-     * (docs/matching_rules.md section 5, "Pooled base registers"). */
-    char *strings = clEnemyRunInterface_rodata_803BD920;
     unsigned char hit = 0;
     PhysicsCollisionHit *collision = (PhysicsCollisionHit *)self->collidedObject;
     PhysicsCollisionVec direction;
@@ -1479,9 +1496,9 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
                 float rotation[4];
                 Mtx4x4_TransposeTo4x3(matrix, rotationMatrix);
                 HSD_MtxGetRotation(rotationMatrix, rotation);
-                PhysicsPlainVec angles = *(PhysicsPlainVec *)(strings + 0x510);
+                PhysicsPlainVec angles = {0.0f, 0.0f, 0.0f};
                 angles.set(lbl_806DA470 * rotation[0], lbl_806DA470 * rotation[1], lbl_806DA470 * rotation[2]);
-                PhysicsPlainVec position = *(PhysicsPlainVec *)(strings + 0x51C);
+                PhysicsPlainVec position = {0.0f, 0.0f, 0.0f};
                 position.x = matrix[12];
                 position.y = matrix[13];
                 position.z = matrix[14];
@@ -1500,7 +1517,7 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
                     Vec3_Subtract(&previous, &otherPosition, &delta);
                     Vec3_Normalize(&delta, &delta);
                     direction.set(delta.x, delta.y, delta.z);
-                    penetration = *(float *)(strings + 0x3FC) * self->scale + *(float *)(strings + 0x3FC) - Vec3_Distance(&otherPosition, &previous);
+                    penetration = clEnemyRunInterface_rodata_803BDD1C[0] * self->scale + clEnemyRunInterface_rodata_803BDD1C[0] - Vec3_Distance(&otherPosition, &previous);
                     car->OnKartHit(KartController_GetRenderObj(Read_U32[self->kartId]));
                     break;
                 }
@@ -1583,66 +1600,9 @@ float clEnemyRunInterface::CalcSteering(float) {
 namespace unit_fn_801ECA14 {
 extern "C" {
 /* PhysicsState_RenewLine: renew the enemy-run path line from the current position and
- * dump it. The original TU owned the .rodata block 0x803BD920..0x803BDED4
- * (float tables, class names and these format strings); the format strings
- * are addressed off its pooled section base, so the block is defined here
- * in target order. */
+ * dump it. Its format strings close the TU's .rodata, after the tables at the
+ * top of the file and the local vector initialisers. */
 extern const float lbl_806DA468;
-
-/* element type read off the values (all floats), not from code */
-const float clEnemyRunInterface_rodata_803BD920[258] = {
-    1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
-    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
-    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
-    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
-    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
-    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
-    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
-    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
-    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
-    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
-    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
-    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
-    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
-    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
-    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
-    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
-    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
-    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
-    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f,
-    83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f,
-    83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f,
-    83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f,
-    0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f,
-    83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f,
-    83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f,
-    83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f,
-    83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f,
-    83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f,
-    83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 9.6f,
-    9.6f, 12.0f
-};
-const unsigned int clEnemyRunInterface_rodata_803BDD28[12] = {
-    0x40E66667, 0x00000000, 0x4119999A, 0xC0E66667, 0x00000000, 0x4119999A,
-    0x40E66667, 0x00000000, 0xC119999A, 0xC0E66667, 0x00000000, 0xC119999A,
-};
-/* element type read off the values (all small integers), not from code */
-const int EnemyRun_BaseInit_rodata_803BDD58[51] = {
-    0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0
-};
-const unsigned int clEnemyRunInterface_rodata_803BDE24[9] = {
-    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000,
-};
 
 void PhysicsState_RenewLine(clEnemyRunInterface *self) {
     PathFollower *path = self->path.p;

@@ -722,9 +722,9 @@ extern "C" int CoinSystem_Init(CoinSpawn *table, int mode)
     g_coinChallengeBonusPending[0] = 0;
     g_coinsCollectedBySlot[0] = 0; g_coinsCollectedBySlot[1] = 0;
     g_coinsCollectedBySlot[2] = 0; g_coinsCollectedBySlot[3] = 0;
-    g_itemCoinModel = new clNormal3D((char *)"item_coin.dat", 1);
-    g_marioCoinModel = new clNormal3D((char *)"mario_coin.dat", 1);
-    g_coinSparkleModel = new clNormal3D((char *)"k_kira13.dat", 1);
+    g_itemCoinModel = new clNormal3D("item_coin.dat", 1);
+    g_marioCoinModel = new clNormal3D("mario_coin.dat", 1);
+    g_coinSparkleModel = new clNormal3D("k_kira13.dat", 1);
     if (!g_itemCoinModel || !g_marioCoinModel || !g_coinSparkleModel) goto fail;
     g_itemCoinModel->SetFlags(0x40000000, 0);
     g_marioCoinModel->SetFlags(0x40000000, 0);

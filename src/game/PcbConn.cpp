@@ -116,7 +116,6 @@ int TCPConn_PollRecv(TCPConn *self)
 #pragma pop
 
 /* ---- TCPConnPoll.c: steps ---- */
-extern int TCPConn_LogError(int result, int socket, const char* message);
 
 
 /* The three steps of TCPConn_Poll, in the order of their error strings in
@@ -210,8 +209,6 @@ static unsigned char TCPConn_PollOpen(TCPConn* self)
 /* Wait for and consume a pending TCP acknowledgement, 0x80086CCC..0x80086D6C. */
 
 
-extern int TCPConn_LogError(int result, int socket, const char *message);
-
 int PcbConn_TryReceiveAck(TCPConn *conn)
 {
     int tries;
@@ -241,10 +238,6 @@ int PcbConn_TryReceiveAck(TCPConn *conn)
 #pragma use_lmw_stmw on
 /* Only fields observed by the send path are modeled. */
 
-extern unsigned int lbl_806DCF10;
-extern unsigned int lbl_806DCF14;
-extern int TCPConn_LogError(int result, int socket, const char *operation);
-extern void *memset(void *destination, int fill, unsigned long length);
 
 static inline unsigned int TCPConn_SendMask(unsigned int bit)
 {
@@ -383,7 +376,6 @@ unsigned short TCPConn_PeekRxMessage(TCPConn *conn, unsigned short *out_msgType,
 #pragma pop
 
 /* ---- TCPConnEnqueue.c ---- */
-extern void* memcpy(void* destination, const void* source, unsigned long length);
 
 /* Only fields observed by the enqueue routine. */
 
@@ -499,11 +491,9 @@ unsigned char TCPConn_Poll(TCPConn* self, unsigned char tick)
 }
 
 /* ---- TCPConnCloseInit.c ---- */
-extern void* memset(void* destination, int value, unsigned long size);
 
 /* Observed TCP connection fields, not a complete runtime class declaration. */
 
-extern int TCPConn_LogError(int result, int socket, const char* message);
 extern int TCPConn_FreeTxBuffer(void* buffer);
 extern void* TCPConn_AllocTxBuffer(int* size);
 extern void *TCPConn_GetChannelDest(int channel, int mode);
@@ -591,10 +581,6 @@ void TCPConn_Init(TCPConn* self, int channel, int socket, int mode)
 } /* extern "C" */
 /* TCP connection destructor, 0x80087760..0x80087880. */
 
-extern "C" {
-int TCPConn_LogError(int result, int socket, const char *message);
-int TCPConn_FreeTxBuffer(void *buffer);
-}
 
 /* The C functions above see the same object as TCPConn. */
 class PcbConn : public TCPConn {

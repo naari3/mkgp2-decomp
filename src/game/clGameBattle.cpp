@@ -500,7 +500,6 @@ extern "C" {
 extern WeatherSystem *g_weatherSystem;
 extern int g_currentSceneState, g_battleLoadDone;
 extern PathManager *g_vsPathManager;
-extern HSD_LObj *g_vsShadowLight;
 
 void ItemShowcase_dtor(void *, int);
 
@@ -585,7 +584,6 @@ clGameBattle::~clGameBattle() {
 /* ==== VSMode_FrameUpdate ==== */
 
 /* sdata symbols referenced from asm */
-extern unsigned char g_vsRandSeed[4];
 extern unsigned char g_vsIdleAutoSteer[4];
 /*
  * clGameBattle::Update (0x8009E0D4, vtable slot 3). VS mode per-frame
@@ -608,7 +606,6 @@ extern unsigned char g_vsIdleAutoSteer[4];
 extern "C" {
 extern int g_currentSceneState;
 extern unsigned char g_isCommHost;
-extern unsigned int *HSD_RandSeedPtr;
 extern int g_tamagoPickCursor;
 extern int g_vsSharedSeed;
 extern int g_vsNoInputFrames;

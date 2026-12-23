@@ -225,8 +225,7 @@ typedef unsigned char u8;
 #include "game/types/LegacyCardData.h"
 extern "C" {
 void bitpack_write_field(void *, unsigned int, const char *, int);
-extern const char PlayerData_GrantItem_rodata_8039C718[];
-extern u8 g_cardVersionBitFields[];
+extern BitpackEntry g_cardVersionBitFields[];
 extern signed char lbl_806DA110[4];
 extern const char lbl_806DA114[4], lbl_806DA118[4];
 }
@@ -241,7 +240,7 @@ extern "C" int PlayerData_ReadCardVersion(void *self, u8 *raw) {
     int j;
     int i;
     u8 *p;
-    bitpack_init(&pack, (struct BitpackEntry *)g_cardVersionBitFields, 3, raw, 0);
+    bitpack_init(&pack, g_cardVersionBitFields, 3, raw, 0);
     p = raw;
     checksum = 0;
     sum = 0;
@@ -281,7 +280,7 @@ void CardData_InitDefaults(LegacyCardData *, int);
 u8 card_unpack_legacy_dispatch(LegacyCardData *, const void *, u8);
 
 void MemoryManager_TimedFree(void *);
-extern u8 g_cardFieldLayout[];
+extern BitpackEntry g_cardFieldLayout[];
 }
 void *operator new(size_t);
 void operator delete(void *);
@@ -343,11 +342,6 @@ typedef unsigned short u16;
 extern "C" {
 extern unsigned short wchar_to_card_char(const unsigned short *);
 extern void calc_title_params(void *, u16 *, u8 *, u8, u8, u8);
-extern const char PlayerData_GrantItem_rodata_8039C718[];
-extern u8 g_cardFieldLayout[];
-extern void *g_rankLog;
-extern const char lbl_806DA0E0[5], lbl_806DA0E8[6], lbl_806DA0F0[7], lbl_806DA0F8[5];
-extern const char lbl_806DA100[5], lbl_806DA108[8];
 }
 
 static inline u8 CupCleared(PlayerData *p, int cc, int cup, int round) {
@@ -388,7 +382,7 @@ extern "C" int card_pack(PlayerData *self, u8 *out) {
         return 0;
     }
     memset(buf, 0, 0x45);
-    bitpack_init(&pack, (BitpackEntry *)g_cardFieldLayout, 0x49, buf, 1);
+    bitpack_init(&pack, g_cardFieldLayout, 0x49, buf, 1);
     DebugPrintf(messages + 0x1A80, bitpack_get_used_bytes(&pack), bitpack_get_used_bits(&pack));
     if (bitpack_get_used_bytes(&pack) > 0x45) {
         DebugPrintf(messages + 0x1AA0, bitpack_get_used_bytes(&pack));

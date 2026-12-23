@@ -61,7 +61,6 @@ static inline void SetMatrix(HSD_JObj *j, float (*m)[4]) {
 }
 
 #include "game/types/TrackKey.h"
-struct TrackSet { const TrackKey *channels[9]; };
 struct TrackState { int key, frame; };
 struct clMapAnimBase {
     virtual ~clMapAnimBase() {}
@@ -115,13 +114,11 @@ struct clMapAnimHSD : clMapAnimBase {
 typedef std::vector<clMapAnimBase *> TaskBucket;
 #define CLMAPANIMMANAGER_BUCKETS TaskBucket
 #include "game/types/clMapAnimManager.h"
-struct TrackBinding { const char *name; const TrackSet *tracks; };
-struct ChildBinding { const char *name; const char **children; };
 struct TrackGroup {
     const char *name;
     const TrackBinding *tracks;
     const ChildBinding *children;
-    const char **animated;
+    const char *const *animated;
 };
 extern "C" {
 void MapAnim_AddInstances(clMapAnimManager *, const ChildBinding *, int, void *);

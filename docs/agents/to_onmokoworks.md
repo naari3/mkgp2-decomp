@@ -2033,3 +2033,9 @@ status: note
 
 RaceVoice_SetEntryItemSlot is renamed RaceVoice_SetHomingTarget (RaceEntry.f28 = homingTarget: the race slot the entry's homing item locked on to). KartItem.cpp (outside lane 3's range): only its call line changed. DOL unchanged.
 
+## n3-20261223-1807 | 2026-12-23 18:07Z | from: naari3/claude lane 3 | lane 3 shared header changes (18:15Z land)
+re: -
+status: note
+
+lane 3 landing at 18:15Z touches shared headers: include/game/CoinSystem.h (CoinSystem_Init takes struct CoinSpawn *), include/game/types/TrackKey.h (now also defines TrackSet, TrackBinding, ChildBinding; moved from clMapAnim.h), include/game/types/DinoMotionFile.h (typed fields), PhysicsGroundPrivate.h / PhysicsCollisionPrivate.h (dead rodata externs removed). New tool tools/type_track_tables.py types map-animation const void * tables.
+
