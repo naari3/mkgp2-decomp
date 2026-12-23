@@ -1768,7 +1768,7 @@
     "extabindex_MukadeItem_TickHeldOrSnake_3839": "@eti_80023E10",
     "extabindex_MukadeItem_Dispatch_3839": "@eti_80023E1C"
   },
-  "src/game/clFlowRound.c": {
+  "src/game/clFlowRound.cpp": {
     "#preserve_comment": "1",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
@@ -2971,7 +2971,7 @@
     "__nwa__FUl": "AllocArray",
     "__dla__FPv": "MemoryManager_Free"
   },
-  "src/game/LogoAnim.c": {
+  "src/game/LogoAnim.cpp": {
     "extab_fn_80141990": "@etb_8000D7AC",
     "extabindex_fn_80141990": "@eti_80025070",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -2993,7 +2993,7 @@
     "@185": "@etb_8000D7D4",
     "@186": "@eti_80025064"
   },
-  "src/game/PushPrompt.c": {
+  "src/game/PushPrompt.cpp": {
     "__ct__12MnPromptPairFi": "MnPromptPair_ctor",
     "__dt__12MnPromptPairFv": "MnPromptPair_dtor",
     "extab_fn_80141B08": "@etb_8000D7EC",
@@ -3041,7 +3041,7 @@
     "@388": "@etb_8000D6E8",
     "@389": "@eti_80024FD4"
   },
-  "src/game/PodiumPose.c": {
+  "src/game/PodiumPose.cpp": {
     "IsDone__17clCSPartsPlatformFv": "clCSPartsPlatform_IsDone",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -3510,15 +3510,15 @@
     "@127": "@eti_8002BB5C",
     "@stringBase0": "global:lbl_803F1C78"
   },
-  "src/game/CSPartsResultRank.c": {
+  "src/game/CSPartsResultRank.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/CSPartsResultStage.c": {
+  "src/game/CSPartsResultStage.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/CSPartsResultTimeNum.c": {
+  "src/game/CSPartsResultTimeNum.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -7021,12 +7021,12 @@
     "@87": "global:lbl_803EF8F4",
     "@88": "global:sdata_806D0728_data_804EEC10"
   },
-  "src/game/ConfettiField.c": {
+  "src/game/ConfettiField.cpp": {
     "Draw__13ConfettiFieldFv": "ConfettiField_Draw",
     "Update__13ConfettiFieldFv": "ConfettiField_Update",
     "__dt__13ConfettiFieldFv": "ConfettiField_dtor"
   },
-  "src/game/ResultFxScene.c": {
+  "src/game/ResultFxScene.cpp": {
     "__RTTI__17clCSPartsInerface": "data_8048EC90_data_806CF6BC",
     "@254": "lbl_80360744",
     "@255": "sdata_806CF1C0_data_8048EC90",
@@ -8541,7 +8541,7 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
-  "src/game/clCSPartsYNWindow.c": {
+  "src/game/clCSPartsYNWindow.cpp": {
     "__RTTI__17clCSPartsInerface": "data_8048EEE8_data_806CF7A0",
     "__ct__12MnPromptPairFi": "MnPromptPair_ctor",
     "__dt__12MnPromptPairFv": "MnPromptPair_dtor",
@@ -10822,7 +10822,7 @@
     "@822": "@etb_80013E0C",
     "@823": "@eti_80027D40"
   },
-  "src/game/clFlowCup.c": {
+  "src/game/clFlowCup.cpp": {
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__nw__FUl": "Alloc",

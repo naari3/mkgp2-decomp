@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CLCSPARTSRESULTSTAGE_H
 #define GAME_TYPES_CLCSPARTSRESULTSTAGE_H
 
-/* clCSPartsResultStage (game/CSPartsResultStage.c): the stage banner of the
+/* clCSPartsResultStage (game/CSPartsResultStage.cpp): the stage banner of the
  * result screen (cup and round for the current game mode). */
 #include "game/CSParts.h"
 

@@ -8,7 +8,7 @@
  *
  * clYTaskInterface and clCTaskInterface have an inline destructor and pure
  * slots; their tables (__vt__16clYTaskInterface, __vt__16clCTaskInterface)
- * and inline destructors were emitted weak by game/LogoAnim.c, the first
+ * and inline destructors were emitted weak by game/LogoAnim.cpp, the first
  * user in link order. A unit placed earlier in the link would emit the weak
  * copies itself and win, so by default the slots are declared non-pure
  * here: Finish() then is the key function (defined nowhere) and the unit

@@ -2163,14 +2163,14 @@ game/ResultFx.cpp:
 	.sdata      start:0x806CF688 end:0x806CF6A4
 	.sdata2     start:0x806D77A8 end:0x806D7868
 
-game/ConfettiField.c:
+game/ConfettiField.cpp:
 	extab       start:0x8000D714 end:0x8000D734
 	extabindex  start:0x80024FE0 end:0x80025010
 	.text       start:0x8014017C end:0x8014095C
 	.rodata     start:0x80360520 end:0x80360538
 	.sdata2     start:0x806D7868 end:0x806D78A0
 
-game/ResultFxScene.c:
+game/ResultFxScene.cpp:
 	extab       start:0x8000D734 end:0x8000D7AC
 	extabindex  start:0x80025010 end:0x8002504C
 	.text       start:0x8014095C end:0x80141450
@@ -2179,7 +2179,7 @@ game/ResultFxScene.c:
 	.sdata      start:0x806CF6A8 end:0x806CF6CC
 	.sdata2     start:0x806D78A0 end:0x806D7900
 
-game/LogoAnim.c:
+game/LogoAnim.cpp:
 	extab       start:0x8000D7AC end:0x8000D7DC
 	extabindex  start:0x8002504C end:0x80025094
 	.text       start:0x80141450 end:0x80141A6C
@@ -2188,7 +2188,7 @@ game/LogoAnim.c:
 	.sdata      start:0x806CF6D0 end:0x806CF6E8
 	.sdata2     start:0x806D7900 end:0x806D7998
 
-game/PushPrompt.c:
+game/PushPrompt.cpp:
 	extab       start:0x8000D7DC end:0x8000D838
 	extabindex  start:0x80025094 end:0x800250E8
 	.text       start:0x80141A6C end:0x8014219C
@@ -2200,7 +2200,7 @@ game/PushPrompt.c:
 game/autodata/sdata2_806D7A18.c:
 	.sdata2     start:0x806D7A18 end:0x806D7AC8
 
-game/PodiumPose.c:
+game/PodiumPose.cpp:
 	extab       start:0x8000D838 end:0x8000D92C
 	extabindex  start:0x800250E8 end:0x80025148
 	.text       start:0x8014219C end:0x8014388C
@@ -2209,7 +2209,7 @@ game/PodiumPose.c:
 	.sdata      start:0x806CF6F8 end:0x806CF708
 	.sbss       start:0x806D1568 end:0x806D1580
 
-game/CSPartsResultRank.c:
+game/CSPartsResultRank.cpp:
 	extab       start:0x8000D92C end:0x8000DB00
 	extabindex  start:0x80025148 end:0x800251A8
 	.text       start:0x8014388C end:0x80143F8C
@@ -2218,7 +2218,7 @@ game/CSPartsResultRank.c:
 	.sdata      start:0x806CF708 end:0x806CF720
 	.sdata2     start:0x806D7AC8 end:0x806D7AD0
 
-game/CSPartsResultStage.c:
+game/CSPartsResultStage.cpp:
 	extab       start:0x8000DB00 end:0x8000DB84
 	extabindex  start:0x800251A8 end:0x800251C0
 	.text       start:0x80143F8C end:0x80144258
@@ -2227,7 +2227,7 @@ game/CSPartsResultStage.c:
 	.sdata      start:0x806CF720 end:0x806CF738
 	.sdata2     start:0x806D7AD0 end:0x806D7AD8
 
-game/CSPartsResultTimeNum.c:
+game/CSPartsResultTimeNum.cpp:
 	extab       start:0x8000DB84 end:0x8000DBE4
 	extabindex  start:0x800251C0 end:0x800251D8
 	.text       start:0x80144258 end:0x80144430
@@ -2254,7 +2254,7 @@ game/clCSPartsWindowArrow.cpp:
 	.sdata      start:0x806CF788 end:0x806CF7A0
 	.sdata2     start:0x806D7B50 end:0x806D7B58
 
-game/clCSPartsYNWindow.c:
+game/clCSPartsYNWindow.cpp:
 	extab       start:0x8000DF14 end:0x8000DFAC
 	extabindex  start:0x800252B0 end:0x80025328
 	.text       start:0x8014640C end:0x801477BC
@@ -3022,7 +3022,7 @@ game/clFlowNamcam.cpp:
 	.sdata      start:0x806CFDD0 end:0x806CFDE0
 	.sdata2     start:0x806D9BF0 end:0x806D9C68
 
-game/clFlowCup.c:
+game/clFlowCup.cpp:
 	extab       start:0x80014204 end:0x8001457C
 	extabindex  start:0x80027DDC end:0x80027E30
 	.text       start:0x801C64DC end:0x801C9288
@@ -3031,7 +3031,7 @@ game/clFlowCup.c:
 	.sdata      start:0x806CFDE0 end:0x806CFDF0
 	.sdata2     start:0x806D9C68 end:0x806D9D08
 
-game/clFlowRound.c:
+game/clFlowRound.cpp:
 	extab       start:0x8001457C end:0x80014720
 	extabindex  start:0x80027E30 end:0x80027E6C
 	.text       start:0x801C9288 end:0x801CB620

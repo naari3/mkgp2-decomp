@@ -5,7 +5,6 @@ C_REGION_BEGIN
  * spawned from the 48/64-entry random tables, spun and dropped each frame.
  */
 C_REGION_END
-#pragma cplusplus on
 
 typedef float Mtx[3][4];
 #include "game/types/Vec3f.h"

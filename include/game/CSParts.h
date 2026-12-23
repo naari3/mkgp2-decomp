@@ -26,7 +26,7 @@ extern void CSAnim_Append(clCSAnim *head, clCSAnim *next);
 #include "game/types/clCSPartsInerface.h"
 
 /*
- * CSPartsResultRank.c (CSPARTS_MEMBERS) has every member in the class body:
+ * CSPartsResultRank.cpp (CSPARTS_MEMBERS) has every member in the class body:
  * its exception table has the four forwarders first and the dtor after the
  * badge constructor, as inline members give under -inline deferred, and
  * -sym on puts them in this header's .text after the unit's own. Users

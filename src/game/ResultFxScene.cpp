@@ -13,7 +13,6 @@ C_REGION_BEGIN
  * tables are not referenced by any code that survives in this unit.
  */
 C_REGION_END
-#pragma cplusplus on
 #include "game/clsound/ClSound.h"
 
 typedef float Mtx[3][4];

@@ -1,11 +1,11 @@
 #ifndef GAME_CLCSPARTSYNWINDOW_H
 #define GAME_CLCSPARTSYNWINDOW_H
 
-/* game/clCSPartsYNWindow.c: the yes/no window of the next-race screens.
+/* game/clCSPartsYNWindow.cpp: the yes/no window of the next-race screens.
  * The class is game/types/clCSPartsYNWindow.h; callers pass the window as
  * void *. clCSPartsYNWindow_TickTimer is declared the way its caller
  * reads it, testing only the low byte; the definition returns int, so
- * clCSPartsYNWindow.c does not include this header. */
+ * clCSPartsYNWindow.cpp does not include this header. */
 
 #ifdef __cplusplus
 extern "C" {

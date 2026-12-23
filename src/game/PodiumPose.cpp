@@ -13,7 +13,6 @@ C_REGION_BEGIN
  */
 #include "game/types/size_t.h"
 C_REGION_END
-#pragma cplusplus on
 #include "game/miyazakishare/DListUtil.h"
 
 typedef float Mtx[3][4];

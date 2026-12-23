@@ -1,4 +1,4 @@
-/* ---- clFlowCup.c ---- */
+/* ---- clFlowCup.cpp ---- */
 #pragma push
 
 /* Figure screen: the first label of each cup (+8 for the second page). */
@@ -39,9 +39,7 @@ struct CupName {
 };
 #pragma pop
 
-#ifdef __cplusplus
 extern "C" {
-#endif
 extern CupName g_cupNames[];
 extern int g_roundIndex;
 void ReleaseResource(int);
@@ -258,9 +256,7 @@ static inline int GetRound(clFlowCup *self) {
 /* === clFlowCup_Init (C++ ctor) === */
 /* === .data 0x8049AD58..0x8049AE70 (owned by this TU) === */
 
-#ifdef __cplusplus
 }
-#endif
 
 static inline void SetXY(Sprite *s, float x, float y) {
     s->x = x;

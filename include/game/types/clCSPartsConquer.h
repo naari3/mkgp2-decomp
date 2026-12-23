@@ -4,7 +4,7 @@
 /*
  * clCSPartsConquer (RTTI): the cup-conquer panel of the accolade screen, the
  * row of cup slots that light up as the cups are won, with the cup name
- * underneath. 0x284 bytes. Code in game/ResultFxScene.c; the accolade
+ * underneath. 0x284 bytes. Code in game/ResultFxScene.cpp; the accolade
  * scene (game/clCSSceneAccolade.cpp) owns one as its title panel.
  */
 #include "game/types/clCSPartsInerface.h"

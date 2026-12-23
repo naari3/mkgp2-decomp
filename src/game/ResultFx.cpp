@@ -67,7 +67,7 @@ extern BackupData g_backupData;
 extern const float g_pedalPromptX, g_pedalPromptY;
 }
 
-/* Sprite group ids of the trophy and its two halves (ResultFxScene.c reads
+/* Sprite group ids of the trophy and its two halves (ResultFxScene.cpp reads
  * them too). */
 extern "C" {
 int sResultFxGroup0Id = 126;
