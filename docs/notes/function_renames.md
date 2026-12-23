@@ -169,6 +169,14 @@ HomingMarker_IsLockedOn	IsLockedOn__12HomingMarkerFv
 HomingMarker_Stop	Stop__12HomingMarkerFv
 HomingMarker_Start	Start__12HomingMarkerFv
 HomingMarker_ctor	__ct__12HomingMarkerFP10KartDriver
+ISESlot_TickIfActiveNotBattle6	TickIfActiveNotBattle6__7ISESlotFP10KartDriverP10KartDriver
+ISESlot_StopEffect	StopEffect__7ISESlotFiUc
+ISESlot_StartCleanup	StartCleanup__7ISESlotFi
+ISESlot_IsActive	IsActive__7ISESlotFv
+ISESlot_FrameUpdate	FrameUpdate__7ISESlotFv
+ISESlot_SetItemLaunch	SetItemLaunch__7ISESlotFc
+ISESlot_Deactivate	Deactivate__7ISESlotFv
+ISESlot_Init	Init__7ISESlotFP10KartDriveriii
 ```
 
 ## Kept as they are (12-23)

@@ -20,6 +20,14 @@ struct ISESlot {
 #ifdef __cplusplus
     ISESlot();
     ~ISESlot();
+    int TickIfActiveNotBattle6(KartDriver *target, KartDriver *kart);
+    int StopEffect(int idx, unsigned char value);
+    int StartCleanup(int mode);
+    unsigned char IsActive();
+    int FrameUpdate();
+    int SetItemLaunch(char val);
+    int Deactivate();
+    int Init(struct KartDriver *owner, int mode, int ownerSlot, int type);
 #endif
 };
 

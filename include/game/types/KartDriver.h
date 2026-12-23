@@ -2,6 +2,7 @@
 #define GAME_TYPES_KARTDRIVER_H
 
 struct HomingMarker;
+struct ISESlot;
 struct ItemUseStats;
 struct EffectState;
 struct HSD_JObj;
@@ -118,7 +119,7 @@ struct KartDriver {
     /* 0x2D0 */ unsigned char localPlayer;  /* 1: the kart this cabinet drives (raceSlot == g_kartStartSlot); was forceDraw. Coin.h: human, WeatherSystem: player */
     /* 0x2D4 */ float turnTransition;  /* 1 at Init; turnTransition/turnBank: RenderObj_ItemStateMachine */
     /* 0x2D8 */ int turnBank;    /* 5 at Init */
-    /* 0x2DC */ void *seSlots[10];  /* item effect (ISE) slots */
+    /* 0x2DC */ struct ISESlot *seSlots[10];  /* item effect (ISE) slots */
     /* 0x304 */ struct ItemEffectBus *itemBus;  /* also: effects, state, status */
     /* 0x308 */ struct clHitReaction *hitReaction;  /* the owner's hit interface */
     /* 0x30C */ struct TireFX *tireFX;
