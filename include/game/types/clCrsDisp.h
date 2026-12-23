@@ -69,9 +69,9 @@ struct clCrsDisp : clCDispInterface {
     float y;
     float scale;
     unsigned char others[8];
-    VHolder<clIntCounter> blink;
-    VHolder<clFloatCounter> slide;
-    VHolder<clFloatCounter> zoom;
+    std::auto_ptr<clIntCounter> blink;
+    std::auto_ptr<clFloatCounter> slide;
+    std::auto_ptr<clFloatCounter> zoom;
     float slideX;
     clCrsDisp(int unused, int layer_);
     virtual ~clCrsDisp();

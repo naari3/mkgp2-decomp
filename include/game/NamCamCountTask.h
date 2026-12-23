@@ -5,7 +5,7 @@
 /* The countdown digit task ("3", "2", "1"). */
 class clEzNamCamCount : public clMnTaskInterface {
 public:
-    VHolder<clIntCounter> fade;
+    std::auto_ptr<clIntCounter> fade;
     NamCamScaleHolder scale;
     int timer;
     float x, y;
@@ -16,7 +16,7 @@ public:
         x(lbl_806DA59C), y(lbl_806DA59C), resource(res), layer(7) {
         if (res < 0 || res > 5) resource = 0;
         PreloadResource(resource + 0x68C);
-        fade.p->Set(0, 255, 15);
+        fade->Set(0, 255, 15);
         scale.p->Set(lbl_806DA5C4, lbl_806DA5C8, 15);
     }
     virtual ~clEzNamCamCount();

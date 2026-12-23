@@ -1689,11 +1689,8 @@ def _inject_jvs_metrics_ctor_bridge() -> None:
 # and relocations stay native.
 DATA_ALIGN4_TUS = [
     "game/autodata/data_803F776C",
-    "game/clFlow",
-    "game/ItemSelect",
     "game/PreloadEffectResources",
     "sysdolphin/baselib/mobj",
-    "game/ContinueSceneTick",
     "game/ItemUseStats",
     "game/KartItemRender",
 ]
@@ -1747,6 +1744,9 @@ DATA_ALIGN4_WEAK_TUS = [
     "game/Item_KannsyakuDama",
     "game/Item_GunyaGummi",
     "game/ItemObject_Tick",
+    "game/clFlow",
+    "game/ItemSelect",
+    "game/ContinueSceneTick",
 ]
 
 

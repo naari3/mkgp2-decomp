@@ -15,7 +15,7 @@
  * section of their own, so the interface destructors (their header) follow
  * this file's functions and VHolder's follow those.
  *
- * The weak ~VHolder<clFloatCntScheduler> / ~VHolder<clFloatCntSchedule>
+ * The weak ~std::auto_ptr<clFloatCntScheduler> / ~std::auto_ptr<clFloatCntSchedule>
  * need a user in this unit that the linker later dead-stripped (nothing
  * outside references it, so it is not in the DOL). ScheduleOwner below is
  * the smallest such user; it is a reconstruction, not recovered code.
@@ -30,12 +30,12 @@ clFloatCntScheduler::~clFloatCntScheduler() {
 }
 
 struct ScheduleOwner {
-    VHolder<clFloatCntSchedule> key;
-    VHolder<clFloatCntScheduler> seq;
+    std::auto_ptr<clFloatCntSchedule> key;
+    std::auto_ptr<clFloatCntScheduler> seq;
     ScheduleOwner(int dur, float from, float to, bool loop);
 };
 
 ScheduleOwner::ScheduleOwner(int dur, float from, float to, bool loop) {
-    key.Reset(new clFloatCntSchedule(dur, from, to));
-    seq.Reset(new clFloatCntScheduler(key.p, loop));
+    key.reset(new clFloatCntSchedule(dur, from, to));
+    seq.reset(new clFloatCntScheduler(key.get(), loop));
 }

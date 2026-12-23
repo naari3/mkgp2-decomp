@@ -3,7 +3,7 @@
 
 #include "game/types/clYTaskInterface.h"
 
-/* Scene list owned by clMnCardT0Interface+0x10 (dtor __dt__24VHolder<13FlowSceneList>Fv). */
+/* Scene list owned by clMnCardT0Interface+0x10 (dtor __dt__Q23std25auto_ptr<13FlowSceneList>Fv). */
 struct ListNode {
     ListNode *prev;
     ListNode *next;

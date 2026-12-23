@@ -20,7 +20,7 @@ public:
 
     float from;
     float to;
-    VHolder<clFloatCntSchedule> next;
+    std::auto_ptr<clFloatCntSchedule> next;
 };
 
 #endif /* GAME_TYPES_CLFLOATCNTSCHEDULE_H */

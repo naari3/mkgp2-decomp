@@ -145,7 +145,7 @@ void clEzNamCamCount::Update() {
     rc.Show(self->x, self->y, lbl_806DA590);
     /* fakematch (intrinsic): __rlwimi keeps the alpha insert in one rlwimi.
      * natural: rc.SetColor(0xFFFFFF00 | (unsigned char)self->fade.p->Value()); */
-    rc.SetColor(__rlwimi(0xFFFFFF00, self->fade.p->Value(), 0, 24, 31));
+    rc.SetColor(__rlwimi(0xFFFFFF00, self->fade->Value(), 0, 24, 31));
     rc.SetScale(self->scale.p->Value());
     SpriteHandle_DrawOnce(&rc, self->layer);
     if (self->timer == 15)
@@ -154,8 +154,8 @@ void clEzNamCamCount::Update() {
         self->scale.p->Set(lbl_806DA590, lbl_806DA5D8, 5);
     else if (self->timer == 45)
         self->scale.p->Set(lbl_806DA5D8, lbl_806DA5DC, 15);
-    if (self->timer == 45) self->fade.p->Set(255, 0, 15);
-    self->fade.p->Step();
+    if (self->timer == 45) self->fade->Set(255, 0, 15);
+    self->fade->Step();
     self->scale.p->Step();
     self->timer++;
     if (self->timer > 60) self->finishState = 1;
@@ -513,5 +513,5 @@ clNamcamMenuInterface::clNamcamMenuInterface(int whichPlayer) : capture(new NamC
     if (!GetVBlankFlag()) timer = lbl_806DA850;
     else if (VBlankValue_Get() == 1) timer = lbl_806DA850;
     else timer = lbl_806DA84C;
-    fade.p->Set(255, 0, 22);
+    fade->Set(255, 0, 22);
 }

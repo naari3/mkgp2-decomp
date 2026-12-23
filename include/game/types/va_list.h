@@ -4,7 +4,7 @@
 /* va_list for the variadic printf-style helpers: the MWCC PowerPC layout
  * under CodeWarrior (no MSL headers in the build), the host's <stdarg.h>
  * elsewhere. */
-#ifdef __MWERKS__
+#if defined(__MWERKS__) && !defined(_MSL_VA_LIST_TYPE)
 typedef struct __va_list_struct {
     char gpr;
     char fpr;

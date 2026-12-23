@@ -7,7 +7,9 @@
  * constructor is defined in game/clTimeupDisp.cpp, the one unit that
  * builds it (clTimeupDisp::Create). */
 #include "game/types/clYTaskInterface.h"
-#include "game/types/VHolder.h"
+extern "C++" { /* includers may wrap this header in extern "C" */
+#include <memory>
+}
 
 class clCTaskManager;
 
@@ -23,7 +25,7 @@ public:
     static void Preload();
 
     int layer;
-    VHolder<clCTaskManager> list;
+    std::auto_ptr<clCTaskManager> list;
 };
 
 #endif /* GAME_TYPES_CLTIMEUPDISP_H */

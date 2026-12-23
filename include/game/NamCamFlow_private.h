@@ -107,7 +107,7 @@ class clNamcamMenuInterface : public clSceneInterface {
 public:
     NamCamSessionHolder capture;
     int player;
-    VHolder<clIntCounter> fade;
+    std::auto_ptr<clIntCounter> fade;
     int color;
     int timer;
     unsigned char camera;

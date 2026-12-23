@@ -2,7 +2,9 @@
 #define GAME_TYPES_CLCOINDISP_H
 
 /* clCoinDisp: the coin counter of the race HUD (game/clCoinDisp.cpp). */
-#include "game/types/VHolder.h"
+extern "C++" { /* includers may wrap this header in extern "C" */
+#include <memory>
+}
 #include "game/types/clCDispInterface.h"
 class clFloatCounter;
 class clCoinDisp : public clCDispInterface {
@@ -11,8 +13,8 @@ public:
     int sprites[6];
     int state;
     int value;
-    VHolder<clFloatCounter> slide;
-    VHolder<clFloatCounter> zoom;
+    std::auto_ptr<clFloatCounter> slide;
+    std::auto_ptr<clFloatCounter> zoom;
     clCoinDisp(int layer_);
     virtual ~clCoinDisp();
     virtual void Update();

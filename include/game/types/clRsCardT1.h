@@ -10,9 +10,9 @@ struct clRsCardT1 : clMnTaskInterface {
     virtual ~clRsCardT1();
     virtual void Update();
     virtual void Draw();
-    VHolder<FlowSceneList> list;
-    VHolder<clIntCounter> fader;
-    VHolder<FlowPanel> kart;
+    std::auto_ptr<FlowSceneList> list;
+    std::auto_ptr<clIntCounter> fader;
+    std::auto_ptr<FlowPanel> kart;
     int phase, error;
     clRsCardT1();
     void DrawError();

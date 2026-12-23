@@ -10,7 +10,7 @@ public:
     int sprites[4];
     int state, mode;
     float offset, scale;
-    VHolder<clFloatCounter> slide;
+    std::auto_ptr<clFloatCounter> slide;
     int lastLap;
     DigitList list;
     DigitOwner main, others[5];

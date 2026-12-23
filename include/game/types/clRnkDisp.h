@@ -2,7 +2,9 @@
 #define GAME_TYPES_CLRNKDISP_H
 
 /* clRnkDisp: the race position of the race HUD (game/clRnkDisp.cpp). */
-#include "game/types/VHolder.h"
+extern "C++" { /* includers may wrap this header in extern "C" */
+#include <memory>
+}
 #include "game/types/clCDispInterface.h"
 class clFloatCounter;
 class clIntCounter;
@@ -16,8 +18,8 @@ struct clRnkDisp : clCDispInterface {
     int state, position;
     float offset;
     int countdown;
-    VHolder<clFloatCounter> fade, scale, rotation;
-    VHolder<clIntCounter> alpha;
+    std::auto_ptr<clFloatCounter> fade, scale, rotation;
+    std::auto_ptr<clIntCounter> alpha;
     clRnkDisp(int);
     void SetPosition(int);
 };

@@ -12,8 +12,7 @@ struct RaceFloatList {
 };
 extern "C" void *Alloc(unsigned long);
 extern "C" void MemoryManager_TimedFree(void *);
-inline void *operator new(size_t, void *p) { return p; }
-inline void operator delete(void *, void *) {}
+#include <new>
 struct RaceFloatNodeGuard {
     RaceFloatNode **allocator;
     RaceFloatNode *node;

@@ -163,7 +163,7 @@ void HudManager::DrawMasked(unsigned int mask) {
     }
     SpriteHandle_DrawLayerMask(flags);
     if (mask & 0x10000) {
-        clMnTaskInterface *t = FlowSceneList_Find(list.p, 0x10);
+        clMnTaskInterface *t = FlowSceneList_Find(list.get(), 0x10);
         if (t && t->CanDraw()) {
             t->Draw();
             switch (style) {
@@ -192,7 +192,7 @@ void HudManager::DrawAll() {
             parts[i]->Draw();
         }
     }
-    list.p->Draw();
+    list->Draw();
     SpriteHandle_DrawAllLayersThunk2();
 }
 
@@ -230,10 +230,10 @@ void HudManager::FrameUpdate()
     if (this->phase == g_countdownPhase) {
         int id = this->phase + 50;
         if (g_countdownPhase == 0) {
-            list = this->list.p;
+            list = this->list.get();
             TaskList_Add(list, clStartGo_Create(4, id), 0);
         } else {
-            list = this->list.p;
+            list = this->list.get();
             TaskList_Add(list, clStartNum_Create(this->phase, 4, id), 0);
         }
         this->phase--;
@@ -243,7 +243,7 @@ void HudManager::FrameUpdate()
         next = this->warnSecond + 1;
         if (this->timeLeft <= next && next > 1.0f) {
             if (!g_raceEnded) {
-                list = this->list.p;
+                list = this->list.get();
                 TaskList_Add(list, clRaceCountNum_Create(this->warnSecond, 4, this->warnSecond + 60), 0);
                 this->warnSecond--;
             }
@@ -254,7 +254,7 @@ void HudManager::FrameUpdate()
         }
     }
 
-    this->list.p->Update();
+    this->list->Update();
 }
 
 /* ---- was src/game/HudManagerHide.cpp ---- */
@@ -339,19 +339,19 @@ void clRaceCountNum_Unload(void);
 }
 
 void HudManager::ShowTimeUp() {
-    if (!FlowSceneList_Contains(this->list.p, 0x13)) {
-        FlowSceneList *list = this->list.p;
+    if (!FlowSceneList_Contains(this->list.get(), 0x13)) {
+        FlowSceneList *list = this->list.get();
         TaskList_Add(list, clTimeupDisp::Create(4, 0x13), 0);
     }
 }
 
 bool HudManager::ResultOverlayDone() const {
-    return !FlowSceneList_Contains(this->list.p, 0x10);
+    return !FlowSceneList_Contains(this->list.get(), 0x10);
 }
 
 void HudManager::ShowChallengeResult(unsigned char active, int unused, int mode) {
-    if (!FlowSceneList_Contains(this->list.p, 0x10)) {
-        FlowSceneList *list = this->list.p;
+    if (!FlowSceneList_Contains(this->list.get(), 0x10)) {
+        FlowSceneList *list = this->list.get();
         TaskList_Add(list, new clCSResultChallenge(5, active, mode, 0x10), 0);
         this->style = 2;
         this->HideAll();
@@ -359,7 +359,7 @@ void HudManager::ShowChallengeResult(unsigned char active, int unused, int mode)
 }
 
 void HudManager::ShowFinish() {
-    if (!FlowSceneList_Contains(this->list.p, 0x10)) {
+    if (!FlowSceneList_Contains(this->list.get(), 0x10)) {
         if (g_gameMode != GAMEMODE_VS) {
             clStartNum_Unload();
             clStartGo_Unload();
@@ -367,11 +367,11 @@ void HudManager::ShowFinish() {
             clTimeupDisp::Unload();
         }
         if (g_gameMode == GAMEMODE_TA) {
-            FlowSceneList *list = this->list.p;
+            FlowSceneList *list = this->list.get();
             TaskList_Add(list, new clCSResultTA(5, 0x10), 0);
             this->style = 1;
         } else {
-            FlowSceneList *list = this->list.p;
+            FlowSceneList *list = this->list.get();
             TaskList_Add(list, new clCSResultGP(5, 0x10), 0);
             this->style = 0;
         }
@@ -385,7 +385,7 @@ void HudManager::ShowFinish() {
 
 extern "C" {
 void HudManager::ShowFinalLap() {
-    FlowSceneList_Contains(this->list.p, 0xF);
+    FlowSceneList_Contains(this->list.get(), 0xF);
 }
 }
 
@@ -507,8 +507,8 @@ void HudManager::SetSpeed(float v) {
 }
 
 HudManager::~HudManager() {
-    if (list.p->entries.count > 0) {
-        TaskListBase_KillAll(list.p);
+    if (list->entries.count > 0) {
+        TaskListBase_KillAll(list.get());
     }
     for (int i = 22; i >= 0; i--) {
         if (parts[i]) {

@@ -13,8 +13,8 @@ struct clRsContinue : clSceneInterface {
     };
     clSceneInterface *child;
     int route;
-    VHolder<FlowSceneList> list;
-    VHolder<clIntCounter> fader;
+    std::auto_ptr<FlowSceneList> list;
+    std::auto_ptr<clIntCounter> fader;
     clRsContinue();
     virtual ~clRsContinue();
     virtual void Destroy() = 0;

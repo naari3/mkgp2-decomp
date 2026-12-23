@@ -1,7 +1,9 @@
 #ifndef GAME_TYPES_CLRUBSTAR_H
 #define GAME_TYPES_CLRUBSTAR_H
 
-#include "game/types/VHolder.h"
+extern "C++" { /* includers may wrap this header in extern "C" */
+#include <memory>
+}
 
 struct clFloatCounter;
 struct SpriteBox;
@@ -15,7 +17,7 @@ struct clRubStar {
     unsigned char active;
     unsigned char hold;
     unsigned char hidden;
-    VHolder<clFloatCounter> fader;
+    std::auto_ptr<clFloatCounter> fader;
     SpriteBox *sprites[2];
     TextManager *text;
     KartDriver *kart;

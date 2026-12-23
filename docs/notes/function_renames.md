@@ -1362,6 +1362,33 @@ clCGameDemoDN.cpp and ChallengeDemo_Create.cpp are MSL units.
 | `__dt__21PtrVec<P10clNormal3D>Fv` (0x8020FFB0) | `__dt__Q23std54vector<P10clNormal3D,Q23std24allocator<P10clNormal3D>>Fv` |
 | `__dt__17PtrVec<P7DemoObj>Fv` (0x80210014) | `__dt__Q23std66vector<P16clMapEffectParts,Q23std30allocator<P16clMapEffectParts>>Fv` |
 
+## Holder destructors: VHolder is std::auto_ptr (12-23, fable thread)
+
+The stand-in `VHolder<T>` (include/game/types/VHolder.h) became the real
+`std::auto_ptr<T>` of `<memory>`; its member `p` is reached with `get()` /
+`operator->`, `Reset` is `reset`. Thirteen destructors changed their mangled
+name (addresses unchanged):
+
+| old | new |
+|---|---|
+| `__dt__19VHolder<9clRubBack>Fv` | `__dt__Q23std20auto_ptr<9clRubBack>Fv` |
+| `__dt__19VHolder<9clRubMark>Fv` | `__dt__Q23std20auto_ptr<9clRubMark>Fv` |
+| `__dt__23VHolder<12CourseBanner>Fv` | `__dt__Q23std24auto_ptr<12CourseBanner>Fv` |
+| `__dt__23VHolder<12EnemyRunPath>Fv` | `__dt__Q23std24auto_ptr<12EnemyRunPath>Fv` |
+| `__dt__23VHolder<12clIntCounter>Fv` | `__dt__Q23std24auto_ptr<12clIntCounter>Fv` |
+| `__dt__24VHolder<13FlowSceneList>Fv` | `__dt__Q23std25auto_ptr<13FlowSceneList>Fv` |
+| `__dt__25VHolder<14clCTaskManager>Fv` | `__dt__Q23std26auto_ptr<14clCTaskManager>Fv` |
+| `__dt__25VHolder<14clFloatCounter>Fv` | `__dt__Q23std26auto_ptr<14clFloatCounter>Fv` |
+| `__dt__25VHolder<14clMnHandleFont>Fv` | `__dt__Q23std26auto_ptr<14clMnHandleFont>Fv` |
+| `__dt__28VHolder<17clMnPedalFontLeft>Fv` | `__dt__Q23std29auto_ptr<17clMnPedalFontLeft>Fv` |
+| `__dt__29VHolder<18clFloatCntSchedule>Fv` | `__dt__Q23std30auto_ptr<18clFloatCntSchedule>Fv` |
+| `__dt__29VHolder<18clMnPedalFontRight>Fv` | `__dt__Q23std30auto_ptr<18clMnPedalFontRight>Fv` |
+| `__dt__30VHolder<19clFloatCntScheduler>Fv` | `__dt__Q23std31auto_ptr<19clFloatCntScheduler>Fv` |
+
+`__dt__18VHolder<8LObjList>Fv` and `__dt__18VHolder<8clCamera>Fv` keep their
+names (the two holders that stay VHolder). 89 more units build with the MSL
+include path (`MslObject` in configure.py).
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX

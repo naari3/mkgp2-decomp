@@ -131,7 +131,7 @@ void clRubStar::OnItem(int id, KartDriver *k) {
                         timer = 0x9A;
                     }
                     hold = 1;
-                    Tween_Set(fader.p, 10, 0.0f, 0.0f);
+                    Tween_Set(fader.get(), 10, 0.0f, 0.0f);
                     DebugPrintf("Super Star Stop\n");
                 }
                 return;
@@ -161,8 +161,8 @@ static void StarRestart(clRubStar *self) {
 void clRubStar::Update() {
     unsigned char vis = 1;
     Refresh();
-    fader.p->Step();
-    if (Tween_GetValue(fader.p) <= 0.0f && fader.p->Done()) {
+    fader->Step();
+    if (Tween_GetValue(fader.get()) <= 0.0f && fader->Done()) {
         active = 0;
         hidden = 1;
     }
@@ -173,7 +173,7 @@ void clRubStar::Update() {
         timer--;
     }
     {
-        int alpha = 255.0f * Tween_GetValue(fader.p);
+        int alpha = 255.0f * Tween_GetValue(fader.get());
         int i;
         for (i = 0; i < 2; i++) {
             sprites[i]->SetAlpha(alpha);
@@ -204,7 +204,7 @@ void clRubStar::Refresh() {
             hold = 0;
             hidden = 1;
             kart = 0;
-            f = fader.p;
+            f = fader.get();
             Tween_Set(f, 10, Tween_GetValue(f), 0.0f);
             DebugPrintf("Super Star End\n");
         }
@@ -247,7 +247,7 @@ void clRubStar::Refresh() {
         } else {
             TexMgr_SetTexture(text, tex);
         }
-        Tween_Set(fader.p, 10, 0.0f, 1.0f);
+        Tween_Set(fader.get(), 10, 0.0f, 1.0f);
         DebugPrintf("Super Star Start!!\n");
     }
 }

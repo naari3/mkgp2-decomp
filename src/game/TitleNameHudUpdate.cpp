@@ -12,10 +12,10 @@ static const float sCharWidth[2] = {16.0f, 9.96f};
 static inline void UpdateSprites(clTitleDisp2 *hud) {
     if (hud->title >= 0) {
         float off, x, y, s;
-        off = Tween_GetValue(hud->slide.p);
+        off = Tween_GetValue(hud->slide.get());
         y = sTitlePos.y;
         x = sTitlePos.x - off;
-        s = Tween_GetValue(hud->scale.p);
+        s = Tween_GetValue(hud->scale.get());
         SpriteHandle_SetScale(hud->sprites[0], s, s);
         SpriteHandle_SetPos(hud->sprites[0], x, y);
         SpriteHandle_SetActiveFlag(hud->sprites[0], 1);
@@ -36,7 +36,7 @@ clTitleDisp2::clTitleDisp2(int layer_)
     : layer(layer_), count(0), state(-1), title(-1), titleParam(0), titleName(-1),
       slide(new clFloatCounter(0.0f)), scale(new clFloatCounter(0.0f)) {
     int i;
-    Tween_Set(scale.p, 1, 1.0f, 1.0f);
+    Tween_Set(scale.get(), 1, 1.0f, 1.0f);
     title = g_playerData.title;
     titleParam = g_playerData.titleParam;
     titleName = g_playerData.titleName;
@@ -45,7 +45,7 @@ clTitleDisp2::clTitleDisp2(int layer_)
         return;
     }
     strncpy(name, get_title_name_global(GetRankLog()), 0x200);
-    Tween_Set(slide.p, 7, 320.0f, 0.0f);
+    Tween_Set(slide.get(), 7, 320.0f, 0.0f);
     for (i = 0; i < 24; i++) {
         sprites[i] = 0;
     }
@@ -133,20 +133,20 @@ void clTitleDisp2::Update() {
         }
         return;
     case 0:
-        slide.p->Step();
-        if (slide.p->Done()) {
+        slide->Step();
+        if (slide->Done()) {
             state = 1;
         }
         break;
     case 1:
         if (g_countdownPhase <= 2) {
-            Tween_Set(scale.p, 4, 1.0f, 1.2f);
+            Tween_Set(scale.get(), 4, 1.0f, 1.2f);
             state = 2;
         }
         break;
     case 2:
-        if (scale.p->Done()) {
-            if (1.0f == Tween_GetValue(scale.p)) {
+        if (scale->Done()) {
+            if (1.0f == Tween_GetValue(scale.get())) {
                 state = 3;
             }
         }
@@ -154,8 +154,8 @@ void clTitleDisp2::Update() {
     case 3:
         break;
     case 4:
-        slide.p->Step();
-        if (slide.p->Done()) {
+        slide->Step();
+        if (slide->Done()) {
             state = 5;
             return;
         }
@@ -170,20 +170,20 @@ void clTitleDisp2::Update() {
         if (id <= 0) {
             id = 0;
             state = 4;
-            Tween_Set(slide.p, 7, 0.0f, 320.0f);
+            Tween_Set(slide.get(), 7, 0.0f, 320.0f);
         }
     }
     UpdateSprites(this);
     for (int j = 0; j < count; j++) {
         SpriteHandle_RecomputeCull(sprites[j]);
     }
-    scale.p->Step();
-    if (scale.p->Done()) {
-        float v = Tween_GetValue(scale.p);
+    scale->Step();
+    if (scale->Done()) {
+        float v = Tween_GetValue(scale.get());
         if (1.2f == v) {
-            Tween_Set(scale.p, 4, 1.2f, 1.0f);
+            Tween_Set(scale.get(), 4, 1.2f, 1.0f);
         } else if (1.0f == v) {
-            Tween_Set(scale.p, 1, 1.0f, 1.0f);
+            Tween_Set(scale.get(), 1, 1.0f, 1.0f);
         }
     }
 }

@@ -6250,6 +6250,60 @@ tools/fix_at_keys.py cannot follow its `@N` labels (they move by 400 and
 459); it was left on types/PtrVec.h, which TextRow.h and
 anon_8021BC44Types.h (clCSSceneAccoladeTA.cpp) still use.
 
+## VHolder is std::auto_ptr (12-23)
+
+`VHolder<T>` was a stand-in for `std::auto_ptr<T>`: the destructor is the
+same 0x90 bytes, and every unit matches with the real `<memory>`. What the
+change needed, for the next stand-in that turns out to be an MSL class:
+
+- Every unit that sees the header becomes an `MslObject` with
+  `*cflags_msl_cpp` (104 units here). The MSL directories come first on the
+  include path, so `<stdarg.h>`, `<stddef.h>` and `<math.h>` now resolve to
+  MSL's. A unit that includes `"libc/stdarg.h"`, `"libc/stddef.h"` or
+  `game/types/va_list.h` *before* the first MSL header fails (`__va_list`
+  redeclared, `offsetof` redefined): include `<stdarg.h>` / `<stddef.h>`
+  there instead. The libc headers and va_list.h step aside when MSL came
+  first. A header's own placement `operator new` clashes with `<new>`:
+  include `<new>`.
+- A source file may include such a header inside `extern "C" { }`, so the
+  headers wrap the include: `extern "C++" {` / `#include <memory>` / `}`.
+- Every MSL unit carries two weak constants of `<cmath>`'s inline `sqrtf` at
+  the start of .sdata2 (`_half$localstatic3$sqrtf__3stdFf`, `_three...`).
+  The linker drops them, but only when the object still has its `.comment`
+  section: a unit in `DATA_ALIGN4_TUS` (configure.py) loses it and the link
+  fails with "multiply-defined ... sqrtf". Move such a unit to
+  `DATA_ALIGN4_WEAK_TUS` (done for clFlow, ItemSelect, ContinueSceneTick).
+- The new header renumbers every `@N` of the unit. `python3 -I
+  tools/fix_at_keys.py --place HEAD src/...` compiles the HEAD version and
+  today's and moves each key to the object at the same section, offset and
+  size; it placed 112 of 118 units in one go. For the rest:
+  `extab_renumber.py --write`, `fix_at_keys.py`, then
+  `data_key_check.py --write` and a build, until nothing is fixable. Until
+  the keys are right the image can be the wrong size (a data object renamed
+  to an `@etb_` name is ordered into extab), which looks like a code
+  difference and is not.
+- A weak destructor that keeps the old name in one unit needs a key there
+  (`"__dt__24VHolder<13FlowSceneList>Fv": "__dt__Q23std25auto_ptr<...>Fv"`),
+  or the image grows by one copy.
+- Rewrite only the lines the compiler rejects. Other holders (AIOwn, Own,
+  the unit-local ones) also have a member `p`, and AIOwn has `get()` too, so
+  a blind `.p` to `.get()` compiles there and can change code: in a function
+  under `#pragma exceptions off` (clCarObject::Tick), an inline `get()` that
+  was parsed with exceptions on gives the function an 8-byte extab entry.
+
+Left as VHolder, with what was tried:
+
+- `VHolder<clCamera>` and `VHolder<LObjList>` (clMnPedalTasks.h): explicit
+  specialisations whose destructors clMnBackTask_holders.inc writes out of
+  line to place them after ~clMnHandleFont. Not tried with auto_ptr yet.
+- `clCSResultChallenge::step`: with auto_ptr, Draw swaps r28/r29 in the
+  spark loop. Tried `HudResSet_Draw(step.get())`, `(&*step)`, a local
+  pointer first, and the helper as a member `step->Draw()`.
+- `clMnSystem01Battle::list`: with auto_ptr the constructor keeps the list
+  in r28 instead of r30 around `AddInitialTask`. Tried the call written out
+  (`MnTaskManager_Add(list.get(), ...)`) and a helper taking the auto_ptr by
+  reference. clMnSystem01Single's constructor matches with the same line.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,

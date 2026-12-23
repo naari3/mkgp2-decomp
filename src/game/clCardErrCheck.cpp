@@ -52,7 +52,7 @@ extern "C" bool FlowSceneHost_HasEjectTask(FlowController *self) {
 }
 
 clCardErrCheck::~clCardErrCheck() {
-    MnTaskManager_KillAll(list.p);
+    MnTaskManager_KillAll(list.get());
 }
 
 clCardErrCheck::clCardErrCheck() : list(new clMnTaskManager) {

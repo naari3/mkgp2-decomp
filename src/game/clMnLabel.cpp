@@ -17,14 +17,14 @@ int g_labelLayer;
 
 /* Character-class selector (vtable __vt__9clMnLabel). */
 struct clMnLabel : clMnTaskInterface {
-    VHolder<FlowSceneList> list;
+    std::auto_ptr<FlowSceneList> list;
     int cur;
     int prev;
     int layer;
-    VHolder<clFloatCounter> fade;
-    VHolder<clFloatCounter> slideOut;
-    VHolder<clFloatCounter> slideIn;
-    VHolder<clFloatCounter> scale;
+    std::auto_ptr<clFloatCounter> fade;
+    std::auto_ptr<clFloatCounter> slideOut;
+    std::auto_ptr<clFloatCounter> slideIn;
+    std::auto_ptr<clFloatCounter> scale;
     clFloatCounter *bg;
     clMnLabel(int cur_, int layer_, int id);
     ~clMnLabel();
@@ -54,7 +54,7 @@ static inline void SetScaleXY(ResCtrl &c, float sx, float sy) {
 
 void clMnLabel::Draw() {
     clMnLabel *self = this;
-    self->list.p->Draw();
+    self->list->Draw();
 }
 
 void clMnLabel::Update() {
@@ -66,8 +66,8 @@ void clMnLabel::Update() {
     }
     if (self->prev != self->cur) {
         int res = kMnLabelResIds[self->prev];
-        float px = 284.0f + Tween_GetValue(self->slideOut.p);
-        float s = Tween_GetValue(self->scale.p);
+        float px = 284.0f + Tween_GetValue(self->slideOut.get());
+        float s = Tween_GetValue(self->scale.get());
         ResCtrl_Clear(&ctrl);
         ctrl.resId = res;
         ctrl.Show(px, 60.0f, 1.0f);
@@ -81,7 +81,7 @@ void clMnLabel::Update() {
         res = kMnLabelResIds[self->cur];
         ResCtrl_Clear(&ctrl);
         ctrl.resId = res;
-        ctrl.Show(284.0f + Tween_GetValue(self->slideIn.p), 60.0f, 1.0f);
+        ctrl.Show(284.0f + Tween_GetValue(self->slideIn.get()), 60.0f, 1.0f);
         ctrl.SetColor(col);
         SpriteHandle_DrawOnce(&ctrl, self->layer);
     } else {
@@ -92,37 +92,37 @@ void clMnLabel::Update() {
         ctrl.SetColor(col);
         SpriteHandle_DrawOnce(&ctrl, self->layer);
     }
-    self->slideOut.p->Step();
-    self->slideIn.p->Step();
-    self->scale.p->Step();
-    if (self->slideOut.p->Done()) {
-        float v = Tween_GetValue(self->slideOut.p);
+    self->slideOut->Step();
+    self->slideIn->Step();
+    self->scale->Step();
+    if (self->slideOut->Done()) {
+        float v = Tween_GetValue(self->slideOut.get());
         if (50.0f == v) {
-            Tween_Set(self->slideOut.p, 6, 50.0f, (-117.0f));
-            Tween_Set(self->scale.p, 6, 0.94f, 1.0f);
+            Tween_Set(self->slideOut.get(), 6, 50.0f, (-117.0f));
+            Tween_Set(self->scale.get(), 6, 0.94f, 1.0f);
         } else if ((-117.0f) == v) {
-            Tween_Set(self->slideOut.p, 4, (-117.0f), (-309.0f));
-            HoldOne(self->scale.p);
+            Tween_Set(self->slideOut.get(), 4, (-117.0f), (-309.0f));
+            HoldOne(self->scale.get());
         } else if ((-309.0f) == v) {
-            Tween_Set(self->slideOut.p, 3, (-309.0f), (-640.0f));
+            Tween_Set(self->slideOut.get(), 3, (-309.0f), (-640.0f));
         } else if ((-640.0f) == v) {
-            Tween_Set(self->slideOut.p, 0xA, (-640.0f), (-641.0f));
+            Tween_Set(self->slideOut.get(), 0xA, (-640.0f), (-641.0f));
         } else if ((-641.0f) == v) {
-            HoldZero(self->slideOut.p);
+            HoldZero(self->slideOut.get());
         }
     }
-    if (self->slideIn.p->Done()) {
-        float v = Tween_GetValue(self->slideIn.p);
+    if (self->slideIn->Done()) {
+        float v = Tween_GetValue(self->slideIn.get());
         if (640.0f == v) {
-            Tween_Set(self->slideIn.p, 0xF, 640.0f, (-20.0f));
+            Tween_Set(self->slideIn.get(), 0xF, 640.0f, (-20.0f));
         } else if ((-20.0f) == v) {
-            Tween_Set(self->slideIn.p, 5, (-2.0f), 0.1f);
+            Tween_Set(self->slideIn.get(), 5, (-2.0f), 0.1f);
         } else if (0.1f == v) {
-            HoldZero(self->slideIn.p);
+            HoldZero(self->slideIn.get());
             self->prev = self->cur;
         }
     }
-    self->list.p->Update();
+    self->list->Update();
 }
 
 /* Dim the background over a second; plain static, generated before the
@@ -139,7 +139,7 @@ clMnLabel::~clMnLabel() {
     if (g_ccClass != CCCLASS_50) {
         ReleaseResource(0x8C5);
     }
-    MnTaskManager_KillAll(list.p);
+    MnTaskManager_KillAll(list.get());
     delete[] bg;
 }
 
@@ -153,10 +153,10 @@ clMnLabel::clMnLabel(int cur_, int layer_, int id)
     bg = new clFloatCounter[2];
     Tween_Set(bg, 0x1E0, 320.0f, (-320.0f));
     Tween_Set(bg + 1, 0x1E0, 960.0f, 320.0f);
-    DimBackground(fade.p);
-    HoldZero(slideOut.p);
-    HoldZero(slideIn.p);
-    HoldOne(scale.p);
+    DimBackground(fade.get());
+    HoldZero(slideOut.get());
+    HoldZero(slideIn.get());
+    HoldOne(scale.get());
 }
 
 extern "C" void clMnLabelManager_Draw(void) {
@@ -186,9 +186,9 @@ extern "C" int clMnLabel_Select(int sel) {
         c->prev = old;
         c->cur = next;
         if (c->prev != c->cur) {
-            Tween_Set(c->slideOut.p, 7, 0.0f, 50.0f);
-            Tween_Set(c->slideIn.p, 0xA, 640.0f, 640.0f);
-            Tween_Set(c->scale.p, 7, 1.0f, 0.94f);
+            Tween_Set(c->slideOut.get(), 7, 0.0f, 50.0f);
+            Tween_Set(c->slideIn.get(), 0xA, 640.0f, 640.0f);
+            Tween_Set(c->scale.get(), 7, 1.0f, 0.94f);
         }
         return 1;
     }

@@ -8,7 +8,7 @@ struct FlowSceneHost {
     virtual ~FlowSceneHost();
     virtual void HostUpdate()=0;
     virtual void HostDraw()=0;
-    VHolder<FlowSceneList> list;
+    std::auto_ptr<FlowSceneList> list;
     FlowSceneHost();
 };
 struct RaceHudScene : clSceneInterface, FlowSceneHost {

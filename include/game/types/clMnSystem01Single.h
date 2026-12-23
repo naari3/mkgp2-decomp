@@ -69,8 +69,8 @@ static inline void SetCup(int cup) {
 }
 
 struct clMnSystem01Single : clSceneInterface {
-    VHolder<FlowSceneList> list;
-    VHolder<clIntCounter> fade;
+    std::auto_ptr<FlowSceneList> list;
+    std::auto_ptr<clIntCounter> fade;
     clSceneInterface *task;
     int state;
     int pad_18;
@@ -103,8 +103,8 @@ struct clMnSystem01Single : clSceneInterface {
                 task = clCSSceneCardBrowse_Create();
                 break;
             case 7:
-                if (fade.p->Value() == 0xFF) {
-                    fade.p->Set(0, 0, 1);
+                if (fade->Value() == 0xFF) {
+                    fade->Set(0, 0, 1);
                     task = clEzNamCam2_Create(chara, 0);
                 }
                 break;

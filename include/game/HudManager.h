@@ -11,7 +11,7 @@
 #include "game/types/HudPart.h"
 
 struct HudManager {
-    VHolder<FlowSceneList> list;
+    std::auto_ptr<FlowSceneList> list;
     int phase;
     int warnSecond;
     struct PathManager *path; /* HUD_Init's argument; the course and mirror

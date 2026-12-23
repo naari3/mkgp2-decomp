@@ -83,7 +83,9 @@ extern void Object_DtorWithGXSync(void *, int);
 
 #include "game/types/teSingleton.h"
 #include "game/types/clNormal3D.h"
-#include "game/types/VHolder.h"
+extern "C++" { /* includers may wrap this header in extern "C" */
+#include <memory>
+}
 class clShadowManager;
 
 /* clShadowManager: up to 0x40 convex shadow volumes of the course. */

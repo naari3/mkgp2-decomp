@@ -18,10 +18,10 @@ clRnkDisp::clRnkDisp(int layer_)
       fade(new clFloatCounter(0.0f)), scale(new clFloatCounter(0.0f)),
       rotation(new clFloatCounter(0.0f)), alpha(new clIntCounter) {
     PreloadResource(0xB23);
-    fade.p->Set((-220.0f), 0.0f, 7);
-    scale.p->Set(1.0f, 1.0f, 1);
-    rotation.p->Set(0.0f, 0.0f, 1);
-    alpha.p->Set(0, 0, 1);
+    fade->Set((-220.0f), 0.0f, 7);
+    scale->Set(1.0f, 1.0f, 1);
+    rotation->Set(0.0f, 0.0f, 1);
+    alpha->Set(0, 0, 1);
     ResCtrl res;
     res.resId = 0xB23;
     sprites[0] = SpriteHandle_CreateDefault(&res, layer);
@@ -47,7 +47,7 @@ void clRnkDisp::SetPosition(int newPosition) {
         p = 0;
     }
     if (position != p) {
-        Tween_Set(scale.p, 4, 1.0f, 1.2f);
+        Tween_Set(scale.get(), 4, 1.0f, 1.2f);
     }
     position = p;
 }
@@ -55,31 +55,31 @@ void clRnkDisp::Update() {
     switch(state) {
     case -1: if(g_countdownPhase<4) state=0; return;
     case 0:
-        offset=Tween_GetValue(fade.p);
-        fade.p->Step();
-        if(fade.p->Done()) { offset=0.0f; state=1; }
+        offset=Tween_GetValue(fade.get());
+        fade->Step();
+        if(fade->Done()) { offset=0.0f; state=1; }
         break;
     case 1:
-        if(g_countdownPhase<=2) { Tween_Set(scale.p,4,1.0f,1.2f); state=2; }
+        if(g_countdownPhase<=2) { Tween_Set(scale.get(),4,1.0f,1.2f); state=2; }
         break;
     case 2:
-        if(scale.p->Done() && 1.0f==Tween_GetValue(scale.p)) state=3;
+        if(scale->Done() && 1.0f==Tween_GetValue(scale.get())) state=3;
         break;
     case 7:
-        if(--countdown==0) { state=3; alpha.p->Set(0,255,2); }
+        if(--countdown==0) { state=3; alpha->Set(0,255,2); }
         break;
     case 4:
-        if(scale.p->Done()) {
+        if(scale->Done()) {
             state=5;
-            Tween_Set(scale.p,15,1.5f,0.95f);
-            Tween_Set(rotation.p,1,0.0f,0.0f);
+            Tween_Set(scale.get(),15,1.5f,0.95f);
+            Tween_Set(rotation.get(),1,0.0f,0.0f);
         }
         break;
     case 5:
-        if(scale.p->Done()) { state=6; Tween_Set(fade.p,5,0.95f,0.1f); }
+        if(scale->Done()) { state=6; Tween_Set(fade.get(),5,0.95f,0.1f); }
         break;
     case 6:
-        if(scale.p->Done()) {
+        if(scale->Done()) {
             state=8;
             ReleaseResource(0xB23);
             for(int i=0;i<2;i++) { SpriteHandle_SetActiveFlag(sprites[i],0); SpriteHandle_RecomputeCull(sprites[i]); }
@@ -94,20 +94,20 @@ void clRnkDisp::Update() {
         id--;
         if(id<=0) {
             id=0; state=4;
-            Tween_Set(scale.p,15,1.0f,1.5f);
-            Tween_Set(rotation.p,15,0.0f,6.2744584f);
+            Tween_Set(scale.get(),15,1.0f,1.5f);
+            Tween_Set(rotation.get(),15,0.0f,6.2744584f);
         }
     }
     int resource;
     int active=0;
     resource=position+0xB23;
     if(resource) {
-        SpriteHandle_SetCornerAlpha(sprites[1],(unsigned char)alpha.p->Value());
+        SpriteHandle_SetCornerAlpha(sprites[1],(unsigned char)alpha->Value());
         float x=sRankPos[0]-offset;
         float y=sRankPos[1];
         active=1;
-        float rotationValue=Tween_GetValue(rotation.p);
-        float scaleValue=Tween_GetValue(scale.p);
+        float rotationValue=Tween_GetValue(rotation.get());
+        float scaleValue=Tween_GetValue(scale.get());
         for(int i=0;i<2;i++) {
             SpriteLayer_SetResource(sprites[i],resource);
             SpriteHandle_SetPos(sprites[i],x,y);
@@ -116,17 +116,17 @@ void clRnkDisp::Update() {
         }
     }
     for(int i=0;i<2;i++) { SpriteHandle_SetActiveFlag(sprites[i],active); SpriteHandle_RecomputeCull(sprites[i]); }
-    scale.p->Step(); rotation.p->Step();
-    if(scale.p->Done()) {
-        float value=Tween_GetValue(scale.p);
-        if(1.2f==value) Tween_Set(scale.p,4,1.2f,1.0f);
-        else if(1.0f==value) Tween_Set(scale.p,1,1.0f,1.0f);
+    scale->Step(); rotation->Step();
+    if(scale->Done()) {
+        float value=Tween_GetValue(scale.get());
+        if(1.2f==value) Tween_Set(scale.get(),4,1.2f,1.0f);
+        else if(1.0f==value) Tween_Set(scale.get(),1,1.0f,1.0f);
     }
-    alpha.p->Step();
-    if(alpha.p->Done()) {
-        unsigned char value=(unsigned char)alpha.p->Value();
-        if(value==255) alpha.p->Set(255,0,2);
-        else if(value==0) alpha.p->Set(0,0,1);
+    alpha->Step();
+    if(alpha->Done()) {
+        unsigned char value=(unsigned char)alpha->Value();
+        if(value==255) alpha->Set(255,0,2);
+        else if(value==0) alpha->Set(0,0,1);
     }
 }
 

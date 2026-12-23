@@ -28,30 +28,30 @@ void clFAllDisp::Draw() {
     }
     if (visible) {
         ResCtrl r;
-        float s = scale.p->Value();
+        float s = scale->Value();
         r.resId = 0xC6F;
         float px = x;
         float dy = -19.2f;
-        r.Show(px, (y + dy) + slide.p->Value(), 1.0f);
+        r.Show(px, (y + dy) + slide->Value(), 1.0f);
         r.SetScale(s);
         SpriteHandle_DrawOnce(&r, 3);
         r.mode = 3;
-        r.SetColor(fade.p->Value() | 0xFFFFFF00);
+        r.SetColor(fade->Value() | 0xFFFFFF00);
         SpriteHandle_DrawOnce(&r, 3);
     }
-    fade.p->Step();
-    slide.p->Step();
-    scale.p->Step();
-    if (slide.p->Done()) {
-        if (32.0f == slide.p->Value()) {
-            fade.p->Set(0xFF, 0, 15);
-            slide.p->Set(32.0f, 0.0f, 15);
-            scale.p->Set(1.08f, 0.6f, 15);
+    fade->Step();
+    slide->Step();
+    scale->Step();
+    if (slide->Done()) {
+        if (32.0f == slide->Value()) {
+            fade->Set(0xFF, 0, 15);
+            slide->Set(32.0f, 0.0f, 15);
+            scale->Set(1.08f, 0.6f, 15);
             return;
         }
-        fade.p->Set(0, 0xFF, 15);
-        slide.p->Set(0.0f, 32.0f, 15);
-        scale.p->Set(0.6f, 1.08f, 15);
+        fade->Set(0, 0xFF, 15);
+        slide->Set(0.0f, 32.0f, 15);
+        scale->Set(0.6f, 1.08f, 15);
     }
 }
 
@@ -61,7 +61,7 @@ clFAllDisp::~clFAllDisp() {
 
 clFAllDisp::clFAllDisp() : visible(0), x(0.0f), y(0.0f), fade(new clIntCounter), slide(new clFloatCounter(0.0f)), scale(new clFloatCounter(0.0f)) {
     PreloadResource(0xC6F);
-    fade.p->Set(0, 0xFF, 15);
-    slide.p->Set(0.0f, 32.0f, 15);
-    scale.p->Set(0.6f, 1.08f, 15);
+    fade->Set(0, 0xFF, 15);
+    slide->Set(0.0f, 32.0f, 15);
+    scale->Set(0.6f, 1.08f, 15);
 }

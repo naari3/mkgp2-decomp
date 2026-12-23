@@ -27,8 +27,8 @@ struct DigitPanel {
     int sprites[10];
     int state;
     unsigned char variant;
-    VHolder<clFloatCounter> slide;
-    VHolder<clIntCounter> reveal;
+    std::auto_ptr<clFloatCounter> slide;
+    std::auto_ptr<clIntCounter> reveal;
     clFloatCounter *tweens;
     float offset, scale, number;
     DigitPosition position;
@@ -76,7 +76,7 @@ struct DigitHud : DigitHudBase {
     int sprites[4];
     int state, mode;
     float offset,scale;
-    VHolder<clFloatCounter> slide;
+    std::auto_ptr<clFloatCounter> slide;
     int pad30;
     DigitList list;
     DigitOwner main, others[5];
