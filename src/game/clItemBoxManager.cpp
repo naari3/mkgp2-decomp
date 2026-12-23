@@ -15,8 +15,6 @@
 struct clItemBoxResponder;
 
 extern "C" {
-bool clItemBox_IsPickedUp(clItemBox *box);
-void clItemBox_ResetTimer(clItemBox *box);
 float *clItemBoxResponder_GetBoundPosVec3(clItemBoxResponder *responder);
 unsigned char clItemBoxResponder_IsCmdSlotFree(clItemBoxResponder *responder);
 void clItemBoxResponder_CmdGetWorldPos(clItemBoxResponder *responder, float *x, float *y, float *z);
@@ -92,8 +90,8 @@ extern "C" void clItemBoxManager_Update_Inner(clItemBoxManager *self)
             d.y -= box->position.y;
             d.z -= box->position.z;
             if (d.x * d.x + d.y * d.y + d.z * d.z < 225.0f) {
-                if (clItemBox_IsPickedUp(box) == 1) {
-                    clItemBox_ResetTimer(box);
+                if (box->IsPickedUp() == 1) {
+                    box->ResetTimer();
                 } else if (clItemBoxResponder_IsCmdSlotFree(responder) == 1) {
                     float x, y, z;
                     clItemBoxResponder_CmdGetWorldPos(responder, &x, &y, &z);
