@@ -3,7 +3,7 @@
 
 #include "game/types/clFlowProcess.h"
 
-struct SceneChild;
+struct clJobRunner;
 
 class clFlowTitle : public clFlowProcess {
 public:
@@ -15,7 +15,7 @@ public:
     int timer;
     int next;
     char pad_C[4];
-    SceneChild *child;
+    clJobRunner *child;  /* the attract scene (clAttract) */
 };
 
 #endif

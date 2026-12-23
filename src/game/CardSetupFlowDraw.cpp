@@ -261,7 +261,7 @@ void clRsCard::Update() {
 
 extern "C" {
 void CardEntry_Update(SetupReceipt *);
-void CardEntry_dtor(SetupReceipt *, int);
+void __dt__9CardEntryFv(SetupReceipt *, int);
 int Sci2Card_GetUnpackStatusCode();
 unsigned char Sci2Card_GetReceiptTestFlag();
 }
@@ -283,7 +283,7 @@ void clRsCard::Receipt() {
                 this->state = 6;
             }
         } else this->state = 13;
-        CardEntry_dtor(this->receipt, 1);
+        __dt__9CardEntryFv(this->receipt, 1);
         this->receipt = 0;
     }
 }

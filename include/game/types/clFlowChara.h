@@ -51,6 +51,7 @@ public:
     int HandleConfirm();
     void SetFrameSprite(int slot, int anim, int index, float scale);
     void SetupCharacterDisplay(int character);
+    int GetFrameIdxFromVisualIdx(int visualIdx);
 };
 
 #endif

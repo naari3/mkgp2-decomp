@@ -659,7 +659,7 @@ inline void CoinShell::Aim(const float *target) {
     this->aim.x = target[0];
     this->aim.y = target[1];
     this->aim.z = target[2];
-    PosCache_SetPosition(this->effect, &this->aim);
+    this->effect->SetPosition(&this->aim);
 }
 
 inline void CoinShell::UpdateAim(const float *target) {
@@ -669,7 +669,7 @@ inline void CoinShell::UpdateAim(const float *target) {
 inline void CoinShell::Arm(const float *target) {
     if (this->state == 2) {
         Aim(target);
-        MarkerHandle_Arm(this->effect);
+        this->effect->Arm();
         this->state = 3;
         this->t = 0.0f;
         this->alpha = 0.0f;
@@ -721,7 +721,7 @@ inline void CoinShell::LaunchFromJoint() {
 
 inline void CoinShell::Launch() {
     if (IsReady()) {
-        MarkerHandle_Reset(this->effect);
+        this->effect->Reset();
         this->state = 4;
         this->t = 0.0f;
         this->alpha = 1.0f;
@@ -1205,7 +1205,7 @@ extern "C" inline void Shell_UpdateState(CoinShell *self) { /* 0x8012F45C size:0
         }
         break;
     }
-    HomingTarget_Update(self->effect);
+    self->effect->Update();
 }
 
 inline void KoopaFireball::Update() { /* 0x8012F07C size:0x3E0 */
@@ -1680,7 +1680,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 if (ss->state == 3) {
                     ss->state = 6;
                     ss->t = 0.0f;
-                    MarkerHandle_Reset(ss->effect);
+                    ss->effect->Reset();
                 }
                 rival->AnimDropShell();
             }

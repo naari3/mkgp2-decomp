@@ -44,10 +44,10 @@ static inline void AimItem(ISESlot *self) {
     ItemObject_SetDirection(self->item, vec);
 }
 
-extern "C" void ISESlot_Launch(ISESlot *self) {
-    self->timer = 0.0f;
-    if (self->typeId != 0x12) {
-        AimItem(self);
+void ISESlot::Launch() {
+    this->timer = 0.0f;
+    if (this->typeId != 0x12) {
+        AimItem(this);
     }
 }
 
@@ -264,7 +264,7 @@ int ISESlot::Init(struct KartDriver *owner, int mode, int ownerSlot, int type) {
     return 1;
 }
 
-/* The destructor (ISESlot_Dtor): the slot lets go of its item as
+/* The destructor (__dt__7ISESlotFv): the slot lets go of its item as
  * ISESlot::Deactivate does; the deleting form frees it. */
 ISESlot::~ISESlot() {
     if (active != 0) {

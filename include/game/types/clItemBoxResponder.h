@@ -3,7 +3,7 @@
 
 /* Base of everything the item-box manager can hit. The constructor binds
  * the owner's position and registers with g_itemBoxManager; the manager
- * reads the position (clItemBoxResponder_GetBoundPosVec3), throttles its
+ * reads the position (clItemBoxResponder::GetBoundPosVec3), throttles its
  * queries with cmdTimer and asks Respond for the hit point. */
 class clItemBoxResponder {
 public:
@@ -13,6 +13,10 @@ public:
 
     float *boundPos; /* 0x04 */
     int cmdTimer;    /* 0x08: frames until the next query */
+
+    float *GetBoundPosVec3();
+    bool IsCmdSlotFree();
+    void CmdSlotCountdown();
 };
 
 #endif /* GAME_TYPES_CLITEMBOXRESPONDER_H */

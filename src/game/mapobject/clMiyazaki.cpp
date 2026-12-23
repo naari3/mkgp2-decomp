@@ -419,7 +419,7 @@ extern "C++" int clMiyazaki_MenuCallback(unsigned int msg,void *,int cursor,int,
 }
 
 namespace view7 {
-extern "C++" int MiyazakiConsole_VoicePlayerMenu(int, void *, int, int, unsigned int);
+extern "C++" int MiyazakiConsole_VoicePlayerMenu__5view7FiPviiUi(int, void *, int, int, unsigned int);
 extern "C++" {
 extern "C" unsigned int g_miyazakiFxHandle;
 extern "C" unsigned char g_miyazakiSoundVolume;
@@ -622,7 +622,7 @@ extern "C++" void MiyazakiConsole_OpenVoicePlayer(unsigned int kind) {
     case 12: sprintf(title, "Voice player : MAMETCH"); break;
     }
     Menu *menu = DbgMenu_Push(title);
-    DbgMenu_SetCallback(menu, (void *)MiyazakiConsole_VoicePlayerMenu);
+    DbgMenu_SetCallback(menu, (void *)MiyazakiConsole_VoicePlayerMenu__5view7FiPviiUi);
     for (unsigned int i=0; i<21; i++) DbgMenu_AddItem(menu, g_miyazakiVoiceMenuItems[i]);
     if (g_miyazakiVoiceCharacter==4) DbgMenu_AddItem(menu, "LAUGHING");
     g_miyazakiSoundVolume = (ClSound_GetDefaultVolume(consoleData_57C[g_miyazakiVoiceCharacter]) >> 1) & 0x7f;
@@ -630,7 +630,7 @@ extern "C++" void MiyazakiConsole_OpenVoicePlayer(unsigned int kind) {
     g_miyazakiSoundParamLine = 0;
 }
 
-extern "C++" int MiyazakiConsole_VoicePlayerMenu(int msg, void *, int arg, int, unsigned int sub) {
+extern "C++" int MiyazakiConsole_VoicePlayerMenu__5view7FiPviiUi(int msg, void *, int arg, int, unsigned int sub) {
     switch (msg) {
     case 0:
         switch (sub) {

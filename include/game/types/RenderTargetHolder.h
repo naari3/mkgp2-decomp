@@ -8,6 +8,7 @@ typedef struct RenderTargetHolder {
     void *rt;
 #ifdef __cplusplus
     RenderTargetHolder();
+    void Free();
 #endif
 } RenderTargetHolder;
 

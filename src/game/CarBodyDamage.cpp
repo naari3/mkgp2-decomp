@@ -23,6 +23,7 @@
  * -sym on: the four weak C7Owner destructors are the .text of
  * game/C7ItemOwnersPrivate.h, so they land behind the Tick functions. */
 #include "game/types/CarObject.h"
+#include "game/types/clCarObject.h"
 #include "game/types/KartDriver.h"
 #include "game/C7ItemOwnersPrivate.h"
 #include "game/MathInline.h"
@@ -31,11 +32,6 @@
 extern "C" {
 #include "game/StrPcbDevice.h"
 #include "game/car.h"
-unsigned char KartItem_IsJumping(void *kart);
-void KartItem_SetMaxFallSpeed(void *kart, float v);
-void KartItem_SetCarVelocityVec3(void *kart, void *v);
-void KartItem_StopCarObjectSE(void *kart, float v);
-void CarObject_SetRotation(void *kart, void *mtx);
 unsigned char SpecialFaceMesh_RaycastThunk(void *mesh, Vec3f *from, Vec3f *to, Vec3f *hit, Vec3f *normal);
 extern void *g_specialFaceMesh;
 double cos(double);
@@ -49,7 +45,6 @@ typedef Matrix44 FxMatrix;
 #include "game/types/Vec3c.h"
 
 extern "C" {
-unsigned char KartItem_IsJumping(void *kart);
 }
 
 namespace nsCarBodyDamage {
@@ -63,18 +58,18 @@ class clTractorBeamDamage;
 
 /* The car body's damage actions: one of each, owned through C7Owner. */
 struct C7ItemOwners {
-    void *kart;
+    clCarObject *kart;
     C7Owner<nsCarBodyDamage::clDamage> impact;
     C7Owner<nsCarBodyDamage::clTornadoDamage> quake;
     C7Owner<nsCarBodyDamage::clFlyDamage> jump;
     C7Owner<nsCarBodyDamage::clSlipDamage> damp;
     C7Owner<nsCarBodyDamage::clTractorBeamDamage> spin;
     nsCarBodyDamage::clDamageAction *active; /* the running action, 0 when none */
-    C7ItemOwners(void *);
+    C7ItemOwners(clCarObject *);
     ~C7ItemOwners();
 
     bool IsLanded() {
-        if (CarObject_IsAirborne(kart) == 1 || KartItem_IsJumping(kart) == 1) {
+        if (CarObject_IsAirborne(kart) == 1 || kart->IsJumping() == 1) {
             return true;
         }
         return false;
@@ -240,7 +235,7 @@ inline void nsCarBodyDamage::clFlyDamage::Snap() {
 inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
     t = Saturate_Double(0.05f + t, 0.0f, 1.0f);
     if (timer <= 0) {
-        KartItem_SetMaxFallSpeed(owner->kart, 14.0f);
+        owner->kart->SetMaxFallSpeed(14.0f);
         ((CarObject *)owner->kart)->physicsOn = 1;
         return;
     }
@@ -269,7 +264,6 @@ inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
 /* Declarations for the functions below (some are called before their
  * definitions). */
 extern "C" {
-extern void KartItem_SetMaxFallSpeed(void *car, float value);
 extern double sin(double);
 extern double cos(double);
 #include "game/ItemEffectBus.h"
@@ -349,7 +343,7 @@ void nsCarBodyDamage::clTractorBeamDamage::Init()
     KeyframeMtx_Identity(&start, zero, one);
     KeyframeMtx_Identity(&mtx, zero, one);
     timer = 0;
-    KartItem_SetMaxFallSpeed(owner->kart, 35.0f);
+    owner->kart->SetMaxFallSpeed(35.0f);
     ((unsigned char *)owner->kart)[0xD4] = 1;
     ItemEffectBus_ClearMask(CarObject_GetRenderObj(owner->kart)->itemBus, 0x20000000000ULL);
     armed = 0;
@@ -571,7 +565,7 @@ void nsCarBodyDamage::clFlyDamage::Init()
     spin.y = zero;
     spin.z = zero;
     timer = 0x22;
-    KartItem_SetMaxFallSpeed(owner->kart, 35.0f);
+    owner->kart->SetMaxFallSpeed(35.0f);
 }
 
 /* 0x80053AE0..0x80053C70 (was ItemEffect_TornadoLift.cpp) */
@@ -622,7 +616,6 @@ extern "C" int ItemEffect_TornadoLift(C7ItemOwners *owners, const FxMatrix *pose
 
 /* 0x80053C70..0x80053D80 (was ItemEffectQuake_Init.c) */
 extern "C" {
-extern void KartItem_SetMaxFallSpeed(void *car, float value);
 }
 namespace unit_ItemEffectQuake_Init {
 extern "C" {
@@ -662,7 +655,7 @@ void nsCarBodyDamage::clTornadoDamage::Init()
     QuakeMtx_Identity(&start, zero, one);
     QuakeMtx_Identity(&mtx, zero, one);
     timer = 0;
-    KartItem_SetMaxFallSpeed(owner->kart, 35.0f);
+    owner->kart->SetMaxFallSpeed(35.0f);
     ((unsigned char *)owner->kart)[0xD4] = 1;
 }
 
@@ -914,7 +907,7 @@ nsCarBodyDamage::clSlipDamage::~clSlipDamage() {}
 nsCarBodyDamage::clTractorBeamDamage::~clTractorBeamDamage() {}
 
 /* 0x800549A4 */
-C7ItemOwners::C7ItemOwners(void *car)
+C7ItemOwners::C7ItemOwners(clCarObject *car)
     : kart(car),
       impact(new nsCarBodyDamage::clDamage(this)),
       quake(new nsCarBodyDamage::clTornadoDamage(this)),
@@ -941,14 +934,14 @@ bool nsCarBodyDamage::clSlipDamage::Tick() {
     timer--;
     value += step;
     KartItem_SetYaw(owner->kart, value);
-    KartItem_SetCarVelocityVec3(owner->kart, &vel);
+    owner->kart->SetVelocity(&vel);
     return true;
 }
 
 /* 0x80055148 */
 bool nsCarBodyDamage::clFlyDamage::Tick() {
     if (timer <= 0) {
-        KartItem_SetMaxFallSpeed(owner->kart, 25.0f);
+        owner->kart->SetMaxFallSpeed(25.0f);
     } else {
         start.v[12] += vel.x;
         start.v[13] += vel.y;
@@ -976,12 +969,12 @@ bool nsCarBodyDamage::clTornadoDamage::Tick() {
         Work();
     }
     if (timer <= 0 && count++ > 3) {
-        KartItem_SetMaxFallSpeed(owner->kart, 14.0f);
+        owner->kart->SetMaxFallSpeed(14.0f);
         ((CarObject *)owner->kart)->physicsOn = 1;
         if (count > 6) {
             bool landed = owner->IsLanded();
             if (!landed) {
-                KartItem_StopCarObjectSE(owner->kart, 0.1f);
+                owner->kart->SetTireColorY(0.1f);
             }
             return landed;
         }
@@ -1008,8 +1001,8 @@ bool nsCarBodyDamage::clDamage::Tick() {
     start.v[14] += vel.z;
     Mtx44Concat(&mtx, &mtx, &rot);
     Mtx44SetTranslation(&mtx, start.v[12], start.v[13], start.v[14]);
-    CarObject_SetRotation(owner->kart, &mtx);
-    KartItem_SetCarVelocityVec3(owner->kart, &vel);
+    owner->kart->SetRotation(mtx.v);
+    owner->kart->SetVelocity(&vel);
     return true;
 }
 

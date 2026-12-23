@@ -238,7 +238,7 @@ extern "C" int ItemEffectMgr_TickPickLowestTimer(RearTargetPicker *self)
 }
 
 /* 0x8007B74C: the constructor. */
-extern "C" void ItemEffectState_DefaultInit(RearTargetPicker *self, KartDriver *kart)
+extern "C" void __ct__11EffectStateFP10KartDriver(RearTargetPicker *self, KartDriver *kart)
 {
     self->kart = kart;
     self->type = -1;

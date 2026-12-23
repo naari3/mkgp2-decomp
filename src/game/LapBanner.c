@@ -37,7 +37,7 @@ typedef FinalLapBanner LapBannerScene;
 extern void __assert(char *, int, char *);
 extern void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 extern void clNormal3D_SetAnimLoop(void *, float, int, float, float, float);
-extern void Jyugemu_ReverseFlag_SetEnable(unsigned char);
+extern void SetEnable__18JyugemuReverseFlagFUc(unsigned char);
 extern void Object_RenderJObjTree(void *, int);
 extern void *Archive_GetRootJObj(void *);
 #include "game/clGame.h"
@@ -74,7 +74,7 @@ static inline void advance_timer(LapBannerScene *self) {
     self->timer += 1.0f;
     if (self->timer >= 150.0f) {
         self->active = 0;
-        Jyugemu_ReverseFlag_SetEnable(1);
+        SetEnable__18JyugemuReverseFlagFUc(1);
     }
 }
 
@@ -245,6 +245,6 @@ void LapBannerScene_TriggerBannerAnim(LapBannerScene *self) {
     self->active = 1;
     self->timer = zero;
     clNormal3D_SetAnimLoop(self->obj, zero, 0, step, zero, limit);
-    Jyugemu_ReverseFlag_SetEnable(0);
+    SetEnable__18JyugemuReverseFlagFUc(0);
 }
 C_REGION_END

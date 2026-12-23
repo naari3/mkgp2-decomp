@@ -195,11 +195,10 @@ extern void Object_SetJObjPositionXYZ(void *object, float x, float y, float z);
 extern void Object_SetJObjRotationY(void *object, float y);
 }
 
-static inline void clItemBox_DrawModel(clItemBox *self)
-{
-    Object_SetColorAlphaOnly(g_itemBoxModel, self->scale, 0);
-    Object_SetJObjPositionXYZ(g_itemBoxModel, self->position.x, 8.0f + self->position.y, self->position.z);
-    Object_SetJObjRotationY(g_itemBoxModel, 0.017453292519943295 * (360.0f * self->rotation));
+inline void clItemBox::DrawModel() {
+    Object_SetColorAlphaOnly(g_itemBoxModel, this->scale, 0);
+    Object_SetJObjPositionXYZ(g_itemBoxModel, this->position.x, 8.0f + this->position.y, this->position.z);
+    Object_SetJObjRotationY(g_itemBoxModel, 0.017453292519943295 * (360.0f * this->rotation));
     if (g_itemBoxBoundChannel == 0) {
         g_itemBoxChannelA->PushTransform(g_itemBoxModel->GetJObjLocalMatrix());
     } else {
@@ -224,7 +223,7 @@ void clItemBox::Draw()
     if (!Cull_SphereVisibleEx(&position, &view, 15.0f) || view.z < -2000.0f) {
         return;
     }
-    clItemBox_DrawModel(this);
+    DrawModel();
 }
 
 /* clItemBox_TransitionToDebris (0x8005EA94): the item box was hit.  Switch to
@@ -237,16 +236,15 @@ extern float HSD_Randf(void);
 #include "game/StrPcbDevice.h"
 }
 
-static inline void DebrisBurst_Burst(DebrisBurst *debris, const Vec3f *pos, float dx, float dy, float dz)
-{
+inline void DebrisBurst::Burst(const Vec3 *pos, float dx, float dy, float dz) {
     unsigned int i;
     float rx;
     float ry;
     float rz;
 
-    debris->active = 1;
+    this->active = 1;
     for (i = 0; i < 15; i++) {
-        BoxParticle &particle = debris->particles[i];
+        BoxParticle &particle = this->particles[i];
         particle.x = pos->x;
         particle.y = pos->y;
         particle.z = pos->z;
@@ -274,7 +272,7 @@ void clItemBox::TransitionToDebris(float hx, float hy, float hz)
     state = 2;
     step = g_itemBoxStepTable[state];
     timer = 0.0f;
-    DebrisBurst_Burst(debris, &position, hx, hy, hz);
+    debris->Burst(&position, hx, hy, hz);
 }
 
 extern "C" {
@@ -365,19 +363,18 @@ float HSD_Randf(void);
 }
 
 #include "game/types/Vec3c.h"
-static inline void DebrisBurst_Start(DebrisBurst *b, const Vec3c &pos, const DebrisVec &direction)
-{
+inline void DebrisBurst::Start(const Vec3c &pos, const DebrisVec &direction) {
     unsigned int i;
     float bz, by, bx, x, y, dz, dy, dx;
     dz = direction.z;
     dy = direction.y;
     dx = direction.x;
-    b->active = 1;
+    this->active = 1;
     bz = 1.5f * dz;
     by = 1.5f * dy;
     bx = 1.5f * dx;
     for (i = 0; i < 15; ++i) {
-        BoxParticle &p = b->particles[i];
+        BoxParticle &p = this->particles[i];
         p.x = pos.x;
         p.y = pos.y;
         p.z = pos.z;
@@ -401,7 +398,7 @@ DebrisResponder::DebrisResponder(DebrisVec position, DebrisVec direction)
 {
     debris = new DebrisBurst;
     Vec3c pos(position.x, position.y, position.z);
-    DebrisBurst_Start(debris, pos, direction);
+    debris->Start(pos, direction);
 }
 
 extern "C" unsigned char clItemBoxResponder_TickDebris(DebrisResponder *self)

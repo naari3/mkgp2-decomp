@@ -141,7 +141,7 @@ static inline void SwingAirShipPathState(AirShipPathState *p, float swing, float
     HSD_JObj *joint = p->joint[1];
     if (joint) {
         HSD_JObjSetRotationX(joint, swing);
-        HSD_JObjSetRotationY((HSD_JObj *)p->joint[1], turn);
+        HSD_JObjSetRotationY(p->joint[1], turn);
     }
 }
 void clMRAirShip::Draw() {
@@ -175,8 +175,8 @@ void clMRAirShip::Draw() {
             joint = p->joint[0];
             if (joint) {
                 HSD_JObjSetTranslate(joint, &p->position);
-                HSD_JObjSetRotationY((HSD_JObj *)p->joint[0], p->yaw);
-                HSD_JObjDispAll((HSD_JObj *)p->joint[0], 0, 1, 0);
+                HSD_JObjSetRotationY(p->joint[0], p->yaw);
+                HSD_JObjDispAll(p->joint[0], 0, 1, 0);
             }
         }
     }
@@ -186,8 +186,8 @@ void clMRAirShip::Draw() {
             joint = renderPath->joint[0];
             if (joint) {
                 HSD_JObjSetTranslate(joint, &renderPath->position);
-                HSD_JObjSetRotationY((HSD_JObj *)renderPath->joint[0], renderPath->yaw);
-                HSD_JObjDispAll((HSD_JObj *)renderPath->joint[0], 0, 6, 0);
+                HSD_JObjSetRotationY(renderPath->joint[0], renderPath->yaw);
+                HSD_JObjDispAll(renderPath->joint[0], 0, 6, 0);
             }
         }
     }

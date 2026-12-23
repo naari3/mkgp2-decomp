@@ -24,8 +24,16 @@ typedef struct BBox {
     int cursor;
 #ifdef __cplusplus
     BBox();     /* the root of a shadow set (Caster) */
-    BBox(Vec3 *min, Vec3 *max, BBox *parent, int oct); /* an octant child (BBox_EnsureChild) */
+    BBox(Vec3 *min, Vec3 *max, BBox *parent, int oct); /* an octant child (EnsureChild) */
     ~BBox();
+    void EnsureChild(int oct);
+    void FreeEntries();
+    void Insert(FlagObject *jobj, FlagObject *dobj, Vec3 *pos, float radius);
+    void Clear();
+    void SetBounds(Vec3 *min, Vec3 *max);
+    void Visible();  /* game/nokonoko/BBox_HideAll.cpp */
+    void Hide();
+    void HideList();
 #endif
 } BBox;
 #endif

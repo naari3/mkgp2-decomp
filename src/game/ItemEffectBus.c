@@ -78,14 +78,14 @@ void *ItemEffectBus_Dtor(void *bus, short deleting)
 /* --- extern decls: sda21-referenced data --- */
 
 /* --- function index (1 fns, .text 0x800912C0..0x80091300) ---
- * [  0] 0x800912C0 size:0x40    global ItemEffectBus_Init
+ * [  0] 0x800912C0 size:0x40    global __ct__9EffectBusFP10KartDriver
  */
 
 /* --- forward decls --- */
-void ItemEffectBus_Init(ItemEffectBus *bus, void *driver);
+void __ct__9EffectBusFP10KartDriver(ItemEffectBus *bus, void *driver);
 
 /* Native body; exception tables are compiler emitted. */
-void ItemEffectBus_Init(ItemEffectBus *bus, void *driver)
+void __ct__9EffectBusFP10KartDriver(ItemEffectBus *bus, void *driver)
 {
     bus->driver = driver;
     bus->bonkPending = 0;

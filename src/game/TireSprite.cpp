@@ -87,7 +87,7 @@ void TireSprite_Release() {
 
 
 
-void TireSprite_Draw(TireSprite *s);
+void TireSprite_Draw__FP10TireSprite(TireSprite *s);
 
 static inline void *TireDrawManager() {
     void *p = g_drawManager;
@@ -98,7 +98,7 @@ static inline void *TireDrawManager() {
 void TireSprite_Queue(TireSprite *s) {
     if (s && s->visible && !(s->alpha <= 0.0f)) {
         void *man = TireDrawManager();
-        clDrawMan_AddSorted_DepthRange(man, TireSprite_Draw, s, s->px, s->py - 1.0f, s->pz, 0.0f);
+        clDrawMan_AddSorted_DepthRange(man, TireSprite_Draw__FP10TireSprite, s, s->px, s->py - 1.0f, s->pz, 0.0f);
     }
 }
 
@@ -172,7 +172,7 @@ static inline void DrawTireVertices(TireSprite *s, unsigned int color, float u, 
     }
 }
 
-void TireSprite_Draw(TireSprite *s) {
+void TireSprite_Draw__FP10TireSprite(TireSprite *s) {
     Mtx m;
 
     if (g_tireSpriteTextures[0] == 0) {

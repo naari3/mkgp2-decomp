@@ -24,7 +24,6 @@ void CommBroadcast_SetKartLap(int, signed char);
 int CommBroadcast_GetKartRankNibble(int);
 void CommBroadcast_SetKartRankNibble(int, int);
 unsigned char Math_Segment2DIntersect(float, float, float, float, float, float, float, float, float *, float *);
-void CoinEvent_PlaySE_0x13(void *);
 int KartMovement_CalcFinishPosition(KartDriver *, int);
 void KartMovement_ResetOnGoal(KartDriver *);
 void KartMovement_ResetOnTimeout(KartDriver *);
@@ -35,5 +34,4 @@ void KartItem_SetGoalReached(KartDriver *, int);
 int IsTimerModeEnabled(void);
 unsigned char IsRaceStarted(void);
 void KartMovement_SetRemainingLaps(KartDriver *, int);
-void CoinEvent_PlayAlternatingSE(void *);
 #endif

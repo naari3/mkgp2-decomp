@@ -32,10 +32,10 @@ struct InputObj {
     InputDevice *device;
 };
 
-extern "C" void JvsInput_TickPoll(InputObj *);
+extern "C" void Tick__12clInputJAMMAFv(InputObj *);
 
 extern "C" void InputObj_TickAndDispatch(InputObj *input) {
-    JvsInput_TickPoll(input);
+    Tick__12clInputJAMMAFv(input);
     input->device->Dispatch();
 }
 #pragma pop

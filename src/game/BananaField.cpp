@@ -5,7 +5,7 @@
 #include "game/types/BananaField.h"
 extern "C" {
 
-/* BananaField_Render (0x80196AA0): draws idle bananas, then the bouncing/fading hit ones. */
+/* BananaField::Render (0x80196AA0): draws idle bananas, then the bouncing/fading hit ones. */
 
 extern void Object_SetJObjRotationX(void *obj, float v);
 extern void Object_SetJObjRotationZ(void *obj, float v);
@@ -13,62 +13,63 @@ extern void Object_SetColorAlphaOnly(void *obj, float a, int idx);
 extern void Object_SetJObjPositionXYZ(void *obj, float x, float y, float z);
 extern void Object_RenderJObjTree(void *obj, int flags);
 
-void BananaField_Render(BananaField *self) {
+void BananaField::Render() {
     Banana *b;
     float yofs;
 
-    if (self->model == 0 || self->items == 0 || self->count == 0) {
+    if (this->model == 0 || this->items == 0 || this->count == 0) {
         return;
     }
-    Object_SetJObjRotationX(self->model, 0.0f);
-    Object_SetJObjRotationZ(self->model, 0.0f);
-    Object_SetColorAlphaOnly(self->model, 1.0f, 0);
-    b = self->items;
+    Object_SetJObjRotationX(this->model, 0.0f);
+    Object_SetJObjRotationZ(this->model, 0.0f);
+    Object_SetColorAlphaOnly(this->model, 1.0f, 0);
+    b = this->items;
     yofs = (-5.0f);
-    for (; b < self->items + self->count; b++) {
+    for (; b < this->items + this->count; b++) {
         if (b->state == 0) {
-            Object_SetJObjPositionXYZ(self->model, b->x, yofs + b->y, b->z);
-            Object_RenderJObjTree(self->model, 7);
+            Object_SetJObjPositionXYZ(this->model, b->x, yofs + b->y, b->z);
+            Object_RenderJObjTree(this->model, 7);
         }
     }
-    for (b = self->items; b < self->items + self->count; b++) {
+    for (b = this->items; b < this->items + this->count; b++) {
         if (b->state == 1) {
-            Object_SetJObjPositionXYZ(self->model, b->x, 10.0f * LUT_Sin12Bit(4.5f * b->timer) + b->y, b->z);
-            Object_SetJObjRotationX(self->model, 0.017453292f * (5.0f * b->timer) * LookupCos(b->angle));
-            Object_SetJObjRotationZ(self->model, 0.017453292f * (5.0f * b->timer) * LookupSin(b->angle));
-            Object_SetColorAlphaOnly(self->model, 1.0f - 0.05f * b->timer, 0);
-            Object_RenderJObjTree(self->model, 7);
+            Object_SetJObjPositionXYZ(this->model, b->x, 10.0f * LUT_Sin12Bit(4.5f * b->timer) + b->y, b->z);
+            Object_SetJObjRotationX(this->model, 0.017453292f * (5.0f * b->timer) * LookupCos(b->angle));
+            Object_SetJObjRotationZ(this->model, 0.017453292f * (5.0f * b->timer) * LookupSin(b->angle));
+            Object_SetColorAlphaOnly(this->model, 1.0f - 0.05f * b->timer, 0);
+            Object_RenderJObjTree(this->model, 7);
         }
     }
 }
 
-/* BananaField_CheckCollision (0x80196C5C): tests each idle banana against the kart
+/* BananaField::CheckCollision (0x80196C5C): tests each idle banana against the kart
  * and starts its hit animation. */
 
 #include "game/types/Vec.h"
+#include "game/types/Vec3.h"
 
 extern int g_characterId;
 extern bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius);
 extern double atan2(double, double);
 
-void BananaField_CheckCollision(BananaField *self, char *kart) {
+void BananaField::CheckCollision(float (*kart)[4], Vec3 *delta) {
     Banana *b;
     Vec pos;
 
-    if (self->model == 0 || self->items == 0 || self->count == 0) {
+    if (this->model == 0 || this->items == 0 || this->count == 0) {
         return;
     }
-    self->hit = 0;
-    for (b = self->items; b < self->items + self->count; b++) {
+    this->hit = 0;
+    for (b = this->items; b < this->items + this->count; b++) {
         if (b->state == 0) {
             pos.x = b->x;
             pos.y = 5.0f + b->y;
             pos.z = b->z;
-            if (BananaField_TestHitBox(g_characterId, (float (*)[4])kart, &pos, 5.0f)) {
-                self->hit = 1;
+            if (BananaField_TestHitBox(g_characterId, kart, &pos, 5.0f)) {
+                this->hit = 1;
                 b->state = 1;
                 b->timer = 0.0f;
-                b->angle = atan2(*(float *)(kart + 0xC) - b->x, *(float *)(kart + 0x2C) - b->z);
+                b->angle = atan2(kart[0][3] - b->x, kart[2][3] - b->z);
             }
         } else if (b->state == 1) {
             b->timer += 1.0f;

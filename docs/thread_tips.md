@@ -6032,6 +6032,49 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   struct/union/enum/class definition"). Those define VEC3C_PLAIN before the
   include and get the plain three-float form.
 
+## Unit settings the dropped weak copies give away (12-23)
+
+- tools/weak_audit.py compares the template instances and inline
+  destructors a unit emits but the linker dropped. They cost nothing in
+  main.dol, so a wrong unit setting shows there and nowhere else:
+  - clFlowEntry.cpp and clFlowGpPlease.cpp had no `-use_lmw_stmw on`; their
+    copies of `std::__vector_pod<Ul>::init` and of the list node insert
+    called `_savegpr_27` where the linked copies use `stmw`. No target
+    game object calls `_savegpr_*`, so the flag is on for the whole game.
+    Both units have it now (their own functions save too few registers to
+    tell).
+  - CardCreditFlow.cpp, NamCamFlow.cpp, clTimeupDisp.cpp and
+    GameMode_TitleSelect.cpp were built with `mw_version="GC/1.3.2"`, a
+    leftover of the time their functions were matched one by one. Their
+    copies of `__vector_pod::init` / the list erase differed from the
+    linked ones (1.3.2 reloads `*value` in the fill loop, 2.6 hoists it).
+    All four match with the game's compiler GC/2.6; the override is gone.
+- Eight game units still carry their own compiler version, and each needs
+  it for one or two functions (tried with GC/2.6 on 12-23; everything else
+  in them matches). These are unmarked settings fakematches, the game was
+  built with one compiler:
+  - CarBodyDamage.cpp (GC/2.0): ExplosionTumble_Init, same size, 151 words
+    differ; ItemEffectImpact_TryArmInit 1628 bytes for 1644.
+  - MathLib.c (GC/2.0): Matrix4_Multiply 644 bytes for 324 (2.6 does not
+    unroll it the same way).
+  - Scene3D.c (GC/1.3.2): CObj_LinePath_Step 1144 for 1152.
+  - Cull_SphereInFrustum.cpp (GC/1.3): Cull_SphereVisibleEx 704 for 728,
+    Occluder::Init 656 for 660.
+  - PlayerData_AllCupsCleared3rd.c (GC/1.2.5n): its one function, 200 for
+    224.
+  - mapobject/mapobject.cpp (GC/1.3.2): clModelGroup constructor, same
+    size, 16 words differ.
+  - miyazakishare/DListUtil.c (GC/1.3.2): Curve_QuadBezier, same size, 27
+    words differ.
+  - objview/clWater.cpp (GC/1.3.2): WaterGroup constructor, same size, 88
+    words differ.
+  To retry one: drop `mw_version=...` from its configure.py line,
+  reconfigure, compare the unit function by function.
+- Not a finding: local functions that a built object has and the target
+  object lacks (198 in game units). The target objects are cut from the
+  linked DOL, where the linker had already removed every unreferenced
+  function, so their absence says nothing about the original source.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -7560,6 +7603,17 @@ a block that ends where its range ends.
 
 ## Free functions left as they are, and why (lane 2, 12-23)
 
+- clCarObject's other C-named members (CarObject_GetRenderObj, _SetPosition,
+  _SetMatrix, _ApplyInput, KartItem_GetCurrentSpeedWithBonus and so on, lane 1
+  12-23): every caller must switch at once, and the callers hold the kart as
+  `void *` or as the C view CarObject (g_carObjects is `void *` in
+  clGameMain.cpp, CarObject * in clGameBattle, RaceScene_RenderPass and
+  TaModeInit, clCarObject * in TaMode_FrameUpdate). The PlayerCar helpers
+  (RCPlayerCar and the like) derive from the view on purpose (see
+  types/clCarObject.h). Typing g_carObjects as clCarObject * means
+  `new clCarObject` in the four scenes and clCarObject * parameters in
+  VoiceSystem_BindKartCarObject (RaceVoice), SetPlayerCarObject and the C
+  declarations: one coordinated pass, not started.
 - NamCamTexture_ctor/Restore: defined in a C region of clTPLLoad.cpp; the
   callers pass SavedGXState-shaped views (G2DGXState, TransitionEffect's
   rest + 3, NamCamFlow's display bytes, a local in clCSSceneAttract).
@@ -7595,4 +7649,6 @@ a block that ends where its range ends.
 - Done: WeatherSystem, ClStream, RaceVoice (its trailing zero data block reversed), ShadowTree, NokoNoko, BananaField, HomingTarget_Draw, SceneFog, TaPassword, DebugOverlay_KartPhysics, Backup_Region, BBox_HideAll. Steps: `git mv`, `tools/c_to_cpp.py`, rename the unit in configure.py / splits.txt / the json key, rerun configure (it decides from the json whether a unit gets the extab rename step), then `tools/extab_renumber.py`.
 - What C allowed and C++ does not: `void *` from OSAllocFromHeap assigned to a typed pointer (cast it); a char array exactly filled by a string literal (`char a[32] = "..32 chars.."`, write it as a char list); file-scope `const` data is internal in C++ (`extern const` keeps it global); zero data is emitted in definition order in C++ and in reverse in C (swap the definitions).
 - ClSound stays C: as C++ eight functions with an early `return 1;` before an inline slot search (ClSound_Stop, _FadeOut, ...) set up the stack frame before the test instead of after it.
-- Stay C: Item_MameBlock and DListUtil. They pass a `Vec` by value (or copy one), and C++ copies the trivially copyable struct with `lwz`/`stw` where the original has `lfs`/`stfs` (Item_Tick_MameBlock's FindNearestDriverWithinConeAndRadius call).
+- `#pragma cplusplus off` regions in .cpp units: KartMovement.cpp (8) and clFlow.cpp (6) compile to the same bytes as C++ inside `extern "C" { }`. clRBBubble.cpp's one region does not (clRBBubble::Update changes), so it stays.
+- Stay C: Item_MameBlock and DListUtil.
+- Turning `X_Foo(T *self)` into `T::Foo()` by deleting `self->`: watch for locals that shadow a member (SharedRef::Update has `float t = Clamp(self->t / 10.0f)` blocks; those reads must stay `this->t`). They pass a `Vec` by value (or copy one), and C++ copies the trivially copyable struct with `lwz`/`stw` where the original has `lfs`/`stfs` (Item_Tick_MameBlock's FindNearestDriverWithinConeAndRadius call).

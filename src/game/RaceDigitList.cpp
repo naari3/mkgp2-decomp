@@ -70,7 +70,7 @@ extern "C" RaceDigitIterator RaceDigitList_Insert(RaceDigitList *self,
 #pragma push
 #include "game/RaceDigitListPrivate.h"
 
-extern "C" void DigitListBase_ctor(RaceDigitList *self) {
+extern "C" void __ct__13DigitListBaseFv(RaceDigitList *self) {
     self->count = 0;
     RaceDigitNode *end = (RaceDigitNode *)&self->last;
     end->next = end;
@@ -82,7 +82,7 @@ extern "C" void DigitListBase_ctor(RaceDigitList *self) {
 #pragma use_lmw_stmw on
 #include "game/RaceFloatListPrivate.h"
 
-extern "C" void DigitListMid_Init(RaceFloatList *self, unsigned int count, const float *value) {
+extern "C" void Init__12DigitListMidFiPCi(RaceFloatList *self, unsigned int count, const float *value) {
     while (count) {
         {
             RaceFloatNode *end=self->End();

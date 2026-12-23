@@ -151,6 +151,16 @@ cannot be made natural. On 12-23 the unmarked ones were: 3 one-step loops, 6
 `do {} while (0)`, 4 `+ 0`, 1 `(void)`, 6 intrinsics and 57 volatiles, most of
 which are the natural MSL `sqrtf` idiom or hardware registers.
 
+## Units that need another compiler version (12-23)
+
+Eight game units match only with a compiler other than the game's GC/2.6,
+for one or two functions each: CarBodyDamage.cpp, MathLib.c, Scene3D.c,
+Cull_SphereInFrustum.cpp, PlayerData_AllCupsCleared3rd.c,
+mapobject/mapobject.cpp, miyazakishare/DListUtil.c, objview/clWater.cpp.
+Functions and sizes: docs/thread_tips.md "Unit settings the dropped weak
+copies give away". They carry no fakematch mark; a natural form under
+GC/2.6 is open work.
+
 ## Zero data still linked from auto objects (2026-12-18, count 12-23)
 
 Not on the restoration page yet: .bss / .sbss that no source defines. The
