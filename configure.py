@@ -1413,7 +1413,6 @@ config.libs = [
             Object(Matching, "triforce/amsrv.c", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "triforce/acsocket.c", extra_cflags=["-rostr", "-use_lmw_stmw on"]),
             Object(Matching, "triforce/amuart.c", extra_cflags=["-use_lmw_stmw on"]),
-            Object(Matching, "triforce/amuart_state.c", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "triforce/amsys.c", extra_cflags=["-rostr", "-use_lmw_stmw on"]),
             Object(Matching, "triforce/jvsboot.c", extra_cflags=["-str reuse,readonly"]),
         ],

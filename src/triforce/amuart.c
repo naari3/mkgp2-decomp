@@ -324,3 +324,7 @@ s32 AmUart_Init(void) {
     OSInitSemaphore(&g_amUart.sem, 1);
     return 0;
 }
+
+/* Defined after their last use: CW emits such definitions in reverse order. */
+UartState g_amUart;
+u8 g_amUartRxBuffer[0x80];
