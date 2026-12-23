@@ -80,12 +80,19 @@ struct SpriteTex801F : DrawDesc801F {
     SpriteTex801F();
     SpriteTex801F &operator=(const SpriteTex801F &o);
 };
-struct TextureEntry801F { GXTexObj texObj; GXTlutObj tlutObj; char pad2C[4]; unsigned short width, height; char tail[0x10]; };
-struct TextureBank801F { void *p0, *palette, *p8; unsigned int count; TextureEntry801F *textures; };
-struct TextureOwner801F { TextureBank801F *bank; };
+#include "game/types/clTPLLoad.h"
+
+/* Owns one clTPLLoad: TPLHolder_ctor (0x801F7D50) loads it by name,
+ * TPLHolder_dtor (0x801F7CD8) deletes it. The sprite functions draw from
+ * its textures. */
+struct TPLHolder {
+    clTPLLoad *p;
+    TPLHolder(const char *name);
+    ~TPLHolder();
+};
 struct TextureRect801F { float x, y, width, height; };
-struct PaletteEntry801F { void *texture; void *tlut; };
-extern "C" PaletteEntry801F *TEXGetPaletteEntry(void *, unsigned int);
+#include "game/types/TEXDescriptor.h"
+extern "C" TEXDescriptor *TEXGetPaletteEntry(void *, unsigned int);
 
 /* ---- GX vertex descriptor and attribute format tables (0x803BEDC0) ---- */
 /* Vertex descriptions and attribute formats: position and colour, position
@@ -175,7 +182,7 @@ struct G2DGXState {
 };
 G2DGXState g_g2dSavedGXState;
 
-struct CachedDraw801F { int mode; TextureEntry801F *texture; };
+struct CachedDraw801F { int mode; TPLTexture *texture; };
 extern "C" {
 unsigned char g_g2dDrawMode;
 CachedDraw801F g_g2dCachedDraw;
@@ -487,16 +494,6 @@ SpriteTex801F &SpriteTex801F::operator=(const SpriteTex801F &o) {
 void *operator new(size_t);
 void operator delete(void *);
 
-#include "game/types/clTPLLoad.h"
-
-/* Owns one clTPLLoad: TPLHolder_ctor (0x801F7D50) loads it by name,
- * TPLHolder_dtor (0x801F7CD8) deletes it. */
-struct TPLHolder {
-    clTPLLoad *p;
-    TPLHolder(const char *name);
-    ~TPLHolder();
-};
-
 TPLHolder::TPLHolder(const char *name) {
     p = new clTPLLoad(name);
 }
@@ -537,10 +534,10 @@ void GX_BeginDraw(void) {
     HSD_StateInvalidate(0xFFFFFFFF);
 }
 
-void G2DSprite_Draw(TextureOwner801F *owner, SpriteTex801F *s);
+void G2DSprite_Draw(TPLHolder *owner, SpriteTex801F *s);
 
 /* 0x801F7B74 */
-void G2DSprite_DrawAtZ(TextureOwner801F *owner, SpriteTex801F *self, float z) {
+void G2DSprite_DrawAtZ(TPLHolder *owner, SpriteTex801F *self, float z) {
     self->z = z;
     G2DSprite_Draw(owner, self);
 }
@@ -554,14 +551,14 @@ static inline void SetMixFormatS56(clSprite *node) {
     if (node->depth) { const GXVtxAttrFmtList *table = mixDepthS56; GXSetVtxAttrFmtv(0, &table[offset]); }
     else { const GXVtxAttrFmtList *table = mixFlatS56; GXSetVtxAttrFmtv(0, &table[offset]); }
 }
-static inline TextureEntry801F *GetTextureEntriesS56(const TextureBank801F *bank) { return bank->textures; }
-static inline void LoadTextureS56(TextureOwner801F *owner, SpriteTex801F *s) {
-    TextureBank801F *bank = owner->bank;
-    TextureEntry801F *entries = GetTextureEntriesS56(bank);
+static inline TPLTexture *GetTextureEntriesS56(const clTPLLoad *bank) { return bank->data; }
+static inline void LoadTextureS56(TPLHolder *owner, SpriteTex801F *s) {
+    clTPLLoad *bank = owner->p;
+    TPLTexture *entries = GetTextureEntriesS56(bank);
     if (g_g2dCachedDraw.texture != &entries[s->texIndex]) {
         g_g2dCachedDraw.texture = &entries[s->texIndex];
-        PaletteEntry801F *entry = TEXGetPaletteEntry(bank->palette, s->texIndex);
-        if (!entry->tlut) GXLoadTexObj(&entries[s->texIndex].texObj, 7);
+        TEXDescriptor *entry = TEXGetPaletteEntry(bank->palette, s->texIndex);
+        if (!entry->clut) GXLoadTexObj(&entries[s->texIndex].texObj, 7);
         else { GXLoadTlut(&entries[s->texIndex].tlutObj, 0); GXLoadTexObj(&entries[s->texIndex].texObj, 7); }
     }
 }
@@ -569,7 +566,7 @@ static inline void LoadTextureS56(TextureOwner801F *owner, SpriteTex801F *s) {
 /* G2DSprite_Draw: draws one sprite description with the node for its blend
  * mode (4 coloured, 3 textured, else mixed). ~clLightSpr (0x801F7A74),
  * ~clTile (0x801F7AD0) and ~clSprInterface (0x801F7B2C) follow it. */
-extern "C" void G2DSprite_Draw(TextureOwner801F *owner, SpriteTex801F *s) {
+extern "C" void G2DSprite_Draw(TPLHolder *owner, SpriteTex801F *s) {
     unsigned char changed = 0;
     if (g_g2dCachedDraw.mode != s->drawMode) { g_g2dCachedDraw.mode = s->drawMode; changed = 1; }
     GXSetBlendMode(s->blend, s->src, s->dst, s->logic);
@@ -619,8 +616,8 @@ static inline void LoadSpriteMatrix801F(SpriteTex801F *s) {
 }
 
 /* 0x801F7344: selects texture 0 and resets the description. */
-static inline void SelectSpriteTextureU43(TextureOwner801F *owner, SpriteTex801F *s) {
-    unsigned int count = owner->bank->count;
+static inline void SelectSpriteTextureU43(TPLHolder *owner, SpriteTex801F *s) {
+    unsigned int count = owner->p->count;
     unsigned int index = 0;
     /* The bounds check is a byte-sized bool tested with a record-form
      * extrwi., the same as G2DSprite_SelectTexture's (index >= count) test. */
@@ -628,7 +625,7 @@ static inline void SelectSpriteTextureU43(TextureOwner801F *owner, SpriteTex801F
     unsigned int last = count - 1;
     while (index >= count) index = last;
     s->texIndex = index;
-    TextureEntry801F *entries = owner->bank->textures;
+    TPLTexture *entries = owner->p->data;
     s->texWidth = entries[s->texIndex].width;
     s->texHeight = entries[s->texIndex].height;
     float h = s->texHeight;
@@ -647,7 +644,7 @@ static inline void SelectSpriteTextureU43(TextureOwner801F *owner, SpriteTex801F
     LoadSpriteMatrix801F(s);
 }
 
-extern "C" void G2DSprite_Init(TextureOwner801F *owner, SpriteTex801F *s) {
+extern "C" void G2DSprite_Init(TPLHolder *owner, SpriteTex801F *s) {
     SelectSpriteTextureU43(owner, s);
     s->drawMode = 0;
     s->x = 320.0f;
@@ -668,13 +665,13 @@ extern "C" void G2DSprite_Init(TextureOwner801F *owner, SpriteTex801F *s) {
 }
 
 /* 0x801F7198: selects texture `index` of the owner's bank. */
-static inline void SelectTexture(TextureOwner801F *owner, SpriteTex801F *s, unsigned int index) {
-    unsigned int count = owner->bank->count;
+static inline void SelectTexture(TPLHolder *owner, SpriteTex801F *s, unsigned int index) {
+    unsigned int count = owner->p->count;
     if ((unsigned char)(index >= count) > 0) __assert("G2DLoad.cpp", 0x476, "!(grp >= texmax)");
     unsigned int last = count - 1;
     while (index >= count) index = last;
     s->texIndex = index;
-    TextureEntry801F *entries = owner->bank->textures;
+    TPLTexture *entries = owner->p->data;
     s->texWidth = entries[s->texIndex].width;
     s->texHeight = entries[s->texIndex].height;
     float h = s->texHeight;
@@ -692,7 +689,7 @@ static inline void SelectTexture(TextureOwner801F *owner, SpriteTex801F *s, unsi
     s->v0 = invH * ((origin.y + h) - 0.5f);
     LoadSpriteMatrix801F(s);
 }
-extern "C" void G2DSprite_SelectTexture(TextureOwner801F *owner, SpriteTex801F *s, unsigned int index) {
+extern "C" void G2DSprite_SelectTexture(TPLHolder *owner, SpriteTex801F *s, unsigned int index) {
     SelectTexture(owner, s, index);
 }
 
