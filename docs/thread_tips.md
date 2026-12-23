@@ -6083,6 +6083,16 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   const too. ItemEffect_BossGrab needs neither. What counts is the
   constness of the function's own parameter: a helper inline that takes
   `const T *` changes nothing when the caller's pointer is not const.
+- The other `__restrict` in game code were the same device and are const
+  parameters now: `clPlaneHitManager(const FaceSourceGroup *, int)`
+  (symbol `__ct__17clPlaneHitManagerFPC15FaceSourceGroupi`) and
+  `SpriteGroup_CreateOrInit(.., const int *resource, ..)` with
+  `SpriteAnimHandle(const int *source)` (the id is read before the
+  `sprite = 0` store). STLContainer.cpp's `STLNode *__restrict node` in
+  DisposeBranch also matches as `const STLNode *` plus a cast at the
+  free; left as it is, the four hand-unrolled levels there are a stand-in
+  for the library's recursive tree erase anyway. car.cpp's one is lane
+  1's.
 - One unit still needs another compiler (unmarked settings fakematch):
   - PlayerData_AllCupsCleared3rd.c (GC/1.2.5n): the target's unrolled loop
     steps the pointer (`lbz 443(r3); addi r3,r3,1` eight times), GC/2.6

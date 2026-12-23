@@ -1305,6 +1305,13 @@ Offset- or number-style names left alone, and why:
   (types/clModelGroup.h), CObj_LinePath_Step's matrix, MathLib's Matrix4
   parameters.
 
+- Later the same day: `__ct__17clPlaneHitManagerFP15FaceSourceGroupi` ->
+  `__ct__17clPlaneHitManagerFPC15FaceSourceGroupi`; CarBodyDamage's
+  ExplosionTumble_Init / ItemEffectImpact_TryArmInit take const vectors
+  and a const pose; SpriteAnimHandle's pointer constructor and
+  SpriteGroup_CreateOrInit take `const int *`. `__restrict` is gone from
+  these units (a host compiler no longer has to define it away).
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX

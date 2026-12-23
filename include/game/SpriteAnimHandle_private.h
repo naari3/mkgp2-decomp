@@ -27,7 +27,7 @@ struct SpriteAnimHandle {
             if (src[i] == -1) break;
         }
     }
-    SpriteAnimHandle(int *source) : sprite(0) {
+    SpriteAnimHandle(const int *source) : sprite(0) {
         int resource = *source;
         sprite = new Sprite(resource, 1, 0);
         short *src = ((HandleSpriteView *)sprite)->res->params;
