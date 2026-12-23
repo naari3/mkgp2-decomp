@@ -3,15 +3,11 @@
  * See csAnim.c; the same body is inlined into the callers there.
  */
 
-typedef struct CSAnimHead {
-    int id;
-    void *next;
-    int flags;
-    int frame;
-    int index;
-} CSAnimHead;
+#pragma cplusplus on
+#include "game/types/clCSAnim.h"
+#pragma cplusplus reset
 
-void CSAnim_Reset(CSAnimHead *n) {
+void CSAnim_Reset(struct clCSAnim *n) {
     n->flags = 2;
     n->frame = 0;
     n->index = 0;
