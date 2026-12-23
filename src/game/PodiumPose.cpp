@@ -29,18 +29,6 @@ typedef float (*MtxPtr)[4];
 #include "game/types/LObjList.h"
 
 extern "C" {
-extern const char lbl_806D7A18[];
-extern const char lbl_806D7A20[];
-extern const char lbl_806D7A28[];
-extern const char lbl_806D7A30[];
-extern const char lbl_806D7A38[];
-extern const char lbl_806D7A40[];
-extern const char lbl_806D7A48[];
-extern const char lbl_806D7A50[];
-extern const char lbl_806D7A58[];
-extern const char lbl_806D7A60[];
-extern const char lbl_806D7A68[];
-extern const char lbl_806D7A70[];
 extern const char lbl_80360BB4[0x9];
 const char *g_ceremonyJointNames[6] = {
     "ceremony_take2_1_joint",
@@ -66,19 +54,19 @@ const char *g_podiumSetModelFiles[13] = {
     "mametch_set.dat",
 };
 const char *g_podiumCharacterNames[13] = {
-    lbl_806D7A18,
-    lbl_806D7A20,
-    lbl_806D7A28,
-    lbl_806D7A30,
-    lbl_806D7A38,
-    lbl_806D7A40,
-    lbl_806D7A48,
-    lbl_806D7A50,
-    lbl_806D7A58,
+    "mario",
+    "luigi",
+    "wario",
+    "peach",
+    "koopa",
+    "kinopio",
+    "donkey",
+    "yoshi",
+    "pacman",
     lbl_80360BB4,
-    lbl_806D7A60,
-    lbl_806D7A68,
-    lbl_806D7A70,
+    "monster",
+    "waluigi",
+    "mametch",
 };
 clNormal3D *g_podiumPropA;
 clNormal3D *g_podiumPropB;
