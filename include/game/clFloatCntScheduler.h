@@ -10,8 +10,6 @@ extern "C" {
 #endif
 
 int Fraction_GetDigit(int value, int digit);
-int TweenI_GetValue(clCounterInterface *fader);
-void TweenI_Set(clCounterInterface *fader, int a, int b, int c);
 float Tween_GetValue(clCounterInterface *fader);
 void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
 

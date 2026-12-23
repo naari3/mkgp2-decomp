@@ -35,7 +35,7 @@ public:
     int z;
     clIntCounter() : x(0), y(0), z(0) {}
     virtual ~clIntCounter() {}
-    int Value();                         /* TweenI_GetValue */
-    void Set(int from, int to, short dur); /* TweenI_Set */
+    int Value();
+    void Set(int from, int to, short dur);
 };
 #endif

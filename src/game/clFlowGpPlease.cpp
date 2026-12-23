@@ -38,12 +38,12 @@ int Round_GetLabelAnimId(int);
 short Cup_GetPanelSpriteId(int);
 void CardReward_RollRandomItem();
 void CardReward_Pick(int, int);
-void KartInfoPanel_SetPos(void *, float, float);
+
 void ItemInfoPanel_SetItem(void *, int, int);
-void KartInfoPanel_SetLayerAndSprite(void *, int);
-void KartInfoPanel_SetLayer(void *, int);
-void KartInfoPanel_SetAlpha(void *, float);
-void KartInfoPanel_Draw(void *);
+
+
+
+
 int VSMode_SeedRandomItemSequence(int, int, int);
 void SetTimerModeEnabled(int);
 int GetDisplayBufferIndex();
@@ -58,8 +58,8 @@ void RaceSlot_SetItemSlotByte(int, int, unsigned char);
 #include "game/clFlow.h"
 
 inline void nsFlowGpPlease::clItemInfoNode::Draw() {
-    KartInfoPanel_SetAlpha(holder.p, tracks[0].value);
-    KartInfoPanel_Draw(holder.p);
+    holder.p->SetAlpha(tracks[0].value);
+    holder.p->Draw();
 }
 
 typedef std::list<nsMenuUtil::clMenuNode *> GpNodeList;
@@ -100,8 +100,8 @@ clFlowGpPlease::clFlowGpPlease() {
     for (int i = 0; i < 3; i++) {
         panel = new nsFlowGpPlease::clItemInfoNode(g_roundItemChoices[i], 118 + i * 202);
         FadeNodeIn(panel);
-        KartInfoPanel_SetLayerAndSprite(((nsFlowGpPlease::clItemInfoNode *)panel)->holder.p, 5);
-        KartInfoPanel_SetLayer(((nsFlowGpPlease::clItemInfoNode *)panel)->holder.p, 6);
+        (((nsFlowGpPlease::clItemInfoNode *)panel)->holder.p)->SetLayerAndSprite(5);
+        (((nsFlowGpPlease::clItemInfoNode *)panel)->holder.p)->SetLayer(6);
         list.push_back(panel);
     }
     sprite = new Sprite(0x195, 1, 0);

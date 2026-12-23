@@ -12,9 +12,10 @@ void *AllocArray(unsigned long);
 extern "C" {
 #include "game/speed_curves.h"
 }
-extern "C" const char kPacnflowerModelFile[0x13] = "MRA_pacnflower.dat";
+/* The two model files the ctor picks from by cup (.sdata). */
+extern "C" void *g_pacnflowerModelName = (void *)"MRA_pacnflower.dat";
 extern "C" const Vec sPacnflowerPos[2] = {{1864.099f, -209.3f, -4210.87f}, {1405.807f, -209.3f, -3928.47f}};
-extern "C" const char kPacnModelFile[0xD] = "DKA_pacn.dat";
+extern "C" void *g_pacnModelName = (void *)"DKA_pacn.dat";
 extern "C" const float sPacnflowerRot[2] = {0.0f, 3.1415927f};
 extern "C" const Vec sPacnPos[5] = {
     {41.6475f, 125.9721f, -2110.49f},
@@ -24,9 +25,6 @@ extern "C" const Vec sPacnPos[5] = {
     {205.2887f, 1.6334f, -1755.09f},
 };
 extern "C" const float sPacnRot[5] = {0.6200003f, 0.069999926f, -0.6099996f, 2.8231854f, -2.219989f};
-/* The two model files the ctor picks from by cup (.sdata). */
-extern "C" void *g_pacnflowerModelName = (void *)kPacnflowerModelFile;
-extern "C" void *g_pacnModelName = (void *)kPacnModelFile;
 
 
 extern "C" {

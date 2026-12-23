@@ -246,12 +246,12 @@ int clCSModel::Exec() {
 void clCSModel::Draw() {
     clCSModel *p = this;
     if (p->model && OrthoCam_GetView() && PreviewLight_Get()) {
-        CamView_ShiftFrustum(OrthoCam_GetView(), p->x, p->y);
-        if (CamView_Begin(OrthoCam_GetView())) {
+        OrthoCam_GetView()->ShiftFrustum(p->x, p->y);
+        if (OrthoCam_GetView()->Begin()) {
             PreviewLight_Apply(PreviewLight_Get());
-            CamView_SetupLights(OrthoCam_GetView());
+            OrthoCam_GetView()->SetupLights();
             Object_RenderJObjTree(p->model, 7);
-            CamView_End(OrthoCam_GetView());
+            OrthoCam_GetView()->End();
             PreviewLight_Deactivate(PreviewLight_Get());
         }
     }
@@ -754,12 +754,12 @@ void clCSKartModel::Draw() {
     if (PreviewLight_Get() == 0) {
         return;
     }
-    CamView_ShiftFrustum(OrthoCam_GetView(), p->view_x, p->view_y);
-    if (!CamView_Begin(OrthoCam_GetView())) {
+    OrthoCam_GetView()->ShiftFrustum(p->view_x, p->view_y);
+    if (!OrthoCam_GetView()->Begin()) {
         return;
     }
     PreviewLight_Apply(PreviewLight_Get());
-    CamView_SetupLights(OrthoCam_GetView());
+    OrthoCam_GetView()->SetupLights();
     Object_RenderJObjTree(p->kart, 7);
     Object_RenderJObjTree(p->tires, 7);
     Object_RenderJObjTree(p->driver, 7);
@@ -768,7 +768,7 @@ void clCSKartModel::Draw() {
         Object_DriveAnimMatrix(p->ponytail);
         Object_RenderJObjTree(p->ponytail, 7);
     }
-    CamView_End(OrthoCam_GetView());
+    OrthoCam_GetView()->End();
     PreviewLight_Deactivate(PreviewLight_Get());
 }
 

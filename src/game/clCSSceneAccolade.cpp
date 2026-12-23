@@ -354,19 +354,22 @@ inline ObjPair::ObjPair() {
 }
 
 /* ---- 0x8014CE74..0x8014D540: result-screen 3D part holders (was
- * game/CSPartsHolders.c, merged so PumpPair_Init reaches sPumpPair* /
+ * game/CSPartsHolders.c, merged so the pair constructor (linked as
+ * PumpPair_Init; the trio's as ItemTrio_Init) reaches sPumpPair* /
  * "it_w_09_pump.dat" through the section anchor, docs/regalloc_patterns.md §13). */
 
 
 struct PairHolder {
     int arg;
     clCSModel *parts[2];
+    PairHolder(int arg, float x, float y, float s);
     ~PairHolder();
 };
 
 struct TripleHolder {
     int arg;
     clCSModel *parts[3];
+    TripleHolder(int arg, float x, float y, float s);
     ~TripleHolder();
 };
 
@@ -386,10 +389,6 @@ struct RunnerOwner {
     Runner *runner;
 };
 
-extern "C" {
-TripleHolder *ItemTrio_Init(TripleHolder *h, int arg, float x, float y, float s);
-
-}
 
 
 /* Three-model holder ctor body: one preview model per slot, placed from
@@ -454,15 +453,15 @@ extern "C" void ModelView_Draw(RunnerOwner *o) {
     o->runner->Draw();
     HSD_StateInvalidate(-1);
 }
-extern "C" TripleHolder *ItemTrio_Init(TripleHolder *h, int arg, float x, float y, float s) {
+TripleHolder::TripleHolder(int arg, float x, float y, float s) {
     const float *scale = sPumpTrioScale;
     const GtVec *pos = sPumpTrioPos;
     const GtVec *rot = sPumpTrioRot;
-    TripleHolder *c = h;
+    TripleHolder *c = this;
     float k;
     int i;
 
-    h->arg = arg;
+    this->arg = arg;
     k = 0.017453292f;
     for (i = 0; i < 3; i++) {
         c->parts[0] = new clCSModel((void *)ItemRes_LookupByKey_Thunk(0x32), 1);
@@ -477,7 +476,6 @@ extern "C" TripleHolder *ItemTrio_Init(TripleHolder *h, int arg, float x, float 
         rot++;
         c = (TripleHolder *)&c->parts[0];
     }
-    return h;
 }
 TripleHolder::~TripleHolder() {
     int i;
@@ -502,20 +500,19 @@ extern "C" void ItemTrio_SetAlpha(TripleHolder *h, float a) {
         clCSModel_SetColor(h->parts[i], 2.0f, 2.0f, 2.0f, a);
     }
 }
-extern "C" ObjPair *PumpPair_Init(ObjPair *h, int arg, float x, float y, float s) {
+PairHolder::PairHolder(int arg, float x, float y, float s) {
     int i;
-    h->layer = arg;
-    h->objs[0] = new clCSModel((void *)"it_w_09_pump.dat", 1);
-    h->objs[1] = new clCSModel((void *)"it_w_09_pump_dodai.dat", 1);
+    this->arg = arg;
+    parts[0] = new clCSModel((void *)"it_w_09_pump.dat", 1);
+    parts[1] = new clCSModel((void *)"it_w_09_pump_dodai.dat", 1);
     for (i = 0; i < 2; i++) {
         const GtVec &p = sPumpPairPos[i];
-        h->objs[i]->SetScreenScale(0.0f, 1.0f);
-        clCSModel_SetScreenPos(h->objs[i], x, y);
-        GtSetPos(h->objs[i], p, s);
-        clCSModel_SetScale(h->objs[i], s, s, s);
-        h->objs[i]->SetRotation(0.017453292f * sPumpPairRot.x, 0.017453292f * sPumpPairRot.y, 0.017453292f * sPumpPairRot.z);
+        parts[i]->SetScreenScale(0.0f, 1.0f);
+        clCSModel_SetScreenPos(parts[i], x, y);
+        GtSetPos(parts[i], p, s);
+        clCSModel_SetScale(parts[i], s, s, s);
+        parts[i]->SetRotation(0.017453292f * sPumpPairRot.x, 0.017453292f * sPumpPairRot.y, 0.017453292f * sPumpPairRot.z);
     }
-    return h;
 }
 PairHolder::~PairHolder() {
     int i;

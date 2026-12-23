@@ -6,7 +6,6 @@
 #include "game/types/clButtonLamp.h"
 #include "game/types/PlayerData.h"
 #include "game/types/Sprite.h"
-extern "C" void TweenI_Set(void *, int, int, int);
 
 #include "game/singleton.h"
 extern "C" {
@@ -140,7 +139,7 @@ void clMnCardT01::Select() {
     self->coins = coins;
     creditOnly = IsCreditOnly();
     if (creditOnly && self->creditOnly != creditOnly && !self->creditOnlyShown && self->cursor > 0) {
-        TweenI_Set(self->fader.p, 0, 15, 15);
+        self->fader.p->Set(0, 15, 15);
         self->creditOnlyShown = 1; self->state = 3; self->kind = 2;
     }
     if (input->held == 1) {
@@ -166,7 +165,7 @@ void clMnCardT01::Select() {
     if (old != self->cursor) UiSE_SelectChange();
     if (self->timer <= 0) {
         if (self->cursor == 0) {
-            TweenI_Set(self->fader.p, 0, 15, 15);
+            self->fader.p->Set(0, 15, 15);
             self->state = 4; self->kind = 7; ChoicePanel_Close(self->detail);
         } else { UiSE_Decide2(); self->state = 7; ChoicePanel_Close(self->detail); }
     }
@@ -206,7 +205,7 @@ void clMnCardT01::Update() {
     case 0:
         self->detail = new ChoicePanel(0, 0, 4);
         self->detail->SetRect(lbl_806DA7F0, lbl_806DA7F4, lbl_806DA7F8, lbl_806DA7F4);
-        TweenI_Set(self->fader.p, 0, 30, 30); self->state = 1;
+        self->fader.p->Set(0, 30, 30); self->state = 1;
         break;
     case 1: {
         clIntCounter *f = (clIntCounter *)self->fader.p;
@@ -235,7 +234,7 @@ void clMnCardT01::Update() {
                 switch (CardErr_CheckSaveAlt(Sci2Card_GetPrintErrorCode())) {
                 case 0:
                     self->subState = 2;
-                    TweenI_Set(self->fader.p, 0, lbl_806DA848, (short)lbl_806DA848);
+                    self->fader.p->Set(0, lbl_806DA848, (short)lbl_806DA848);
                     CreditMgr_TryConfirmPlay(2);
                     break;
                 case 6: case 7: self->window.p->Close(); self->state = -1; break;

@@ -110,7 +110,7 @@ struct clMnHandleFont {
           scale(new clFloatCounter(lbl_806DA880)), fade(new clIntCounter) {
         PreloadResource(0x8A2);
         Tween_Set(scale.p, 0xA, lbl_806DA894, lbl_806DA898);
-        TweenI_Set(fade.p, 0xCC, 0xCC, 0xA);
+        fade.p->Set(0xCC, 0xCC, 0xA);
     }
     void SetPos(float px, float py) {
         x = px;
@@ -233,7 +233,7 @@ void clMnHandleFont::Draw() {
     clMnHandleFont *self = this;
     ResCtrl ctrl;
     float s = self->mul * Tween_GetValue(self->scale.p);
-    int col = TweenI_GetValue(self->fade.p) | ~0xFF;
+    int col = self->fade.p->Value() | ~0xFF;
     ResCtrl_Clear(&ctrl);
     ctrl.resId = 0x8A2;
     {
@@ -253,23 +253,23 @@ void clMnHandleFont::Draw() {
     switch (self->counter) {
     case 0:
         Tween_Set(self->scale.p, 0xA, lbl_806DA894, lbl_806DA898);
-        TweenI_Set(self->fade.p, 0xCC, 0xCC, 0xA);
+        self->fade.p->Set(0xCC, 0xCC, 0xA);
         break;
     case 10:
         Tween_Set(self->scale.p, 0x10, lbl_806DA898, lbl_806DA87C);
-        TweenI_Set(self->fade.p, 0xCC, 0xFF, 0x10);
+        self->fade.p->Set(0xCC, 0xFF, 0x10);
         break;
     case 26:
         Tween_Set(self->scale.p, 0xE, lbl_806DA87C, lbl_806DA898);
-        TweenI_Set(self->fade.p, 0xFF, 0xCC, 0xE);
+        self->fade.p->Set(0xFF, 0xCC, 0xE);
         break;
     case 40:
         Tween_Set(self->scale.p, 0xA, lbl_806DA898, lbl_806DA894);
-        TweenI_Set(self->fade.p, 0xCC, 0xCC, 0xA);
+        self->fade.p->Set(0xCC, 0xCC, 0xA);
         break;
     case 50:
         Tween_Set(self->scale.p, 0xA, lbl_806DA894, lbl_806DA894);
-        TweenI_Set(self->fade.p, 0xCC, 0xCC, 0xA);
+        self->fade.p->Set(0xCC, 0xCC, 0xA);
         break;
     }
 }
@@ -359,7 +359,7 @@ void clMnPedalFontRight::Draw() {
     float s = self->mul * Tween_GetValue(self->scale.p);
     float offX;
     float offY;
-    int col = TweenI_GetValue(self->fade.p) | ~0xFF;
+    int col = self->fade.p->Value() | ~0xFF;
     offY = lbl_806DA89C * s;
     offX = lbl_806DA880;
     int res = 0x88D;
@@ -400,52 +400,52 @@ void clMnPedalFontRight::Draw() {
     switch (self->counter) {
     case 0x0:
         Tween_Set(self->scale.p, 0xA, lbl_806DA894, lbl_806DA898);
-        TweenI_Set(self->fade.p, 0xCC, 0xCC, 0xA);
+        self->fade.p->Set(0xCC, 0xCC, 0xA);
         break;
     case 0xA:
         Tween_Set(self->scale.p, 0x10, lbl_806DA898, lbl_806DA87C);
-        TweenI_Set(self->fade.p, 0xCC, 0xFF, 0x10);
+        self->fade.p->Set(0xCC, 0xFF, 0x10);
         break;
     case 0x1A:
         Tween_Set(self->scale.p, 0xE, lbl_806DA87C, lbl_806DA898);
-        TweenI_Set(self->fade.p, 0xFF, 0xCC, 0xE);
+        self->fade.p->Set(0xFF, 0xCC, 0xE);
         break;
     case 0x28:
         Tween_Set(self->scale.p, 0xA, lbl_806DA898, lbl_806DA894);
-        TweenI_Set(self->fade.p, 0xCC, 0xCC, 0xA);
+        self->fade.p->Set(0xCC, 0xCC, 0xA);
         break;
     case 0x32:
         Tween_Set(self->scale.p, 0xA, lbl_806DA894, lbl_806DA894);
-        TweenI_Set(self->fade.p, 0xCC, 0xCC, 0xA);
+        self->fade.p->Set(0xCC, 0xCC, 0xA);
         break;
     case 0x3C:
         if (repeat) {
             Tween_Set(self->scale.p, 0xA, lbl_806DA894, lbl_806DA898);
-            TweenI_Set(self->fade.p, 0xCC, 0xCC, 0xA);
+            self->fade.p->Set(0xCC, 0xCC, 0xA);
         }
         break;
     case 0x46:
         if (repeat) {
             Tween_Set(self->scale.p, 0x10, lbl_806DA898, lbl_806DA87C);
-            TweenI_Set(self->fade.p, 0xCC, 0xFF, 0x10);
+            self->fade.p->Set(0xCC, 0xFF, 0x10);
         }
         break;
     case 0x56:
         if (repeat) {
             Tween_Set(self->scale.p, 0xE, lbl_806DA87C, lbl_806DA898);
-            TweenI_Set(self->fade.p, 0xFF, 0xCC, 0xE);
+            self->fade.p->Set(0xFF, 0xCC, 0xE);
         }
         break;
     case 0x64:
         if (repeat) {
             Tween_Set(self->scale.p, 0xA, lbl_806DA898, lbl_806DA894);
-            TweenI_Set(self->fade.p, 0xCC, 0xCC, 0xA);
+            self->fade.p->Set(0xCC, 0xCC, 0xA);
         }
         break;
     case 0x6E:
         if (repeat) {
             Tween_Set(self->scale.p, 0xA, lbl_806DA894, lbl_806DA894);
-            TweenI_Set(self->fade.p, 0xCC, 0xCC, 0xA);
+            self->fade.p->Set(0xCC, 0xCC, 0xA);
         }
         break;
     }
@@ -466,7 +466,7 @@ void clMnPedalFontLeft::Draw() {
     float s = self->mul * Tween_GetValue(self->scale.p);
     float offX;
     float offY;
-    int col = TweenI_GetValue(self->fade.p) | ~0xFF;
+    int col = self->fade.p->Value() | ~0xFF;
     offY = lbl_806DA89C * s;
     offX = lbl_806DA880;
     int res = 0x88C;
@@ -505,23 +505,23 @@ void clMnPedalFontLeft::Draw() {
     switch (self->counter) {
     case 0x3C:
         Tween_Set(self->scale.p, 0xA, lbl_806DA894, lbl_806DA898);
-        TweenI_Set(self->fade.p, 0xCC, 0xCC, 0xA);
+        self->fade.p->Set(0xCC, 0xCC, 0xA);
         break;
     case 0x46:
         Tween_Set(self->scale.p, 0x10, lbl_806DA898, lbl_806DA87C);
-        TweenI_Set(self->fade.p, 0xCC, 0xFF, 0x10);
+        self->fade.p->Set(0xCC, 0xFF, 0x10);
         break;
     case 0x56:
         Tween_Set(self->scale.p, 0xE, lbl_806DA87C, lbl_806DA898);
-        TweenI_Set(self->fade.p, 0xFF, 0xCC, 0xE);
+        self->fade.p->Set(0xFF, 0xCC, 0xE);
         break;
     case 0x64:
         Tween_Set(self->scale.p, 0xA, lbl_806DA898, lbl_806DA894);
-        TweenI_Set(self->fade.p, 0xCC, 0xCC, 0xA);
+        self->fade.p->Set(0xCC, 0xCC, 0xA);
         break;
     case 0x6E:
         Tween_Set(self->scale.p, 0x46, lbl_806DA894, lbl_806DA894);
-        TweenI_Set(self->fade.p, 0xCC, 0xCC, 0x46);
+        self->fade.p->Set(0xCC, 0xCC, 0x46);
         break;
     }
 }
@@ -549,7 +549,7 @@ clMnPedalSprTask::clMnPedalSprTask(int type_, int layer_, int id)
     PreloadResource(0x88E);
     PreloadResource(0x890);
     Tween_Set(scale.p, 0xA, lbl_806DA880, lbl_806DA878);
-    TweenI_Set(fade.p, 0, 0, 1);
+    fade.p->Set(0, 0, 1);
 }
 
 
@@ -635,14 +635,14 @@ void clMnPedalSprTask::Update() {
         switch (count) {
         case 0x12:
             self->resId = 0x88B;
-            TweenI_Set(self->fade.p, 0, 0xFF, 0xC);
+            self->fade.p->Set(0, 0xFF, 0xC);
             break;
         case 0x4E:
             self->resId = 0x88A;
-            TweenI_Set(self->fade.p, 0, 0xFF, 0xC);
+            self->fade.p->Set(0, 0xFF, 0xC);
             break;
         }
-        col = TweenI_GetValue(self->fade.p) | ~0xFF;
+        col = self->fade.p->Value() | ~0xFF;
         ResCtrl_Clear(&ctrl);
         ctrl.resId = self->resId;
         ctrl.Show(self->x, self->y, lbl_806DA878);
@@ -656,8 +656,8 @@ void clMnPedalSprTask::Update() {
         self->partA.p->Draw();
         self->partB.p->Draw();
         self->fade.p->Step();
-        if (self->fade.p->Done() && TweenI_GetValue(self->fade.p) == 0xFF) {
-            TweenI_Set(self->fade.p, 0xFF, 0, 0xE);
+        if (self->fade.p->Done() && self->fade.p->Value() == 0xFF) {
+            self->fade.p->Set(0xFF, 0, 0xE);
         }
         self->scale.p->Step();
         if (self->scale.p->Done()) {
@@ -701,7 +701,7 @@ void clMnTimeNumSpr::Update() {
     clMnTimeNumSpr *self = this;
     ResCtrl ctrl;
     float s = Tween_GetValue(self->scale.p);
-    int col = (TweenI_GetValue(self->fade.p) & 0xFF) | ~0xFF;
+    int col = (self->fade.p->Value() & 0xFF) | ~0xFF;
     int d;
     d = Fraction_GetDigit(self->seconds, 1);
     ResCtrl_Clear(&ctrl);
@@ -756,7 +756,7 @@ void clMnTimeLightsSpr::Update() {
     clMnTimeLightsSpr *self = this;
     ResCtrl c[2];
     float s = Tween_GetValue(self->scale.p);
-    int col = TweenI_GetValue(self->fade.p) | ~0xFF;
+    int col = self->fade.p->Value() | ~0xFF;
     c[0].resId = kCountdownLightResIds[self->index];
     c[1].resId = kCountdownLightResIds[self->index];
     c[1].mode = 3;
@@ -775,7 +775,7 @@ void clMnTimeLightsSpr::Update() {
             c[0].SetScale(lbl_806DA878);
             c[1].SetScale(lbl_806DA878);
             c[1].SetColor(0xFFFFFF00);
-            TweenI_Set(self->fade.p, 0xFF, 0, 0x30);
+            self->fade.p->Set(0xFF, 0, 0x30);
             self->active = 2;
         }
         SpriteHandle_DrawOnce(&c[0], self->layer);
@@ -793,7 +793,7 @@ void clMnTimeLightsSpr::Update() {
     case 3:
         self->active = 0;
         Tween_Set(self->scale.p, 1, lbl_806DA878, lbl_806DA878);
-        TweenI_Set(self->fade.p, 0, 0, 1);
+        self->fade.p->Set(0, 0, 1);
         break;
     }
 }
@@ -865,7 +865,7 @@ void clMnTimeSprTask::Update() {
                 clMnTimeLightsSpr *dot = CastCountdownDot(t);
                 dot->active = 1;
                 Tween_Set(dot->scale.p, 8, lbl_806DA87C, lbl_806DA878);
-                TweenI_Set(dot->fade.p, 0xFF, 0, 8);
+                dot->fade.p->Set(0xFF, 0, 8);
             }
         }
         if (frac == 0) {

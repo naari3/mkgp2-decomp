@@ -17,7 +17,7 @@ static int s_jumpMode = JUMP_INPUT_ACCEL_ADD_BRAKE;
 
 #include "game/WrapInRange.h"
 #include "game/Debug.h"
-int InputCmd_DetectGesturePattern(InputCmd *self);
+
 
 static void InputCmd_ClearSamples(InputCmd *self) {
     int i;
@@ -127,16 +127,15 @@ static int ScanAccelAndBrake(InputCmd *self)
     return 0;
 }
 
-int InputCmd_DetectGesturePattern(InputCmd *self)
-{
+int InputCmd::DetectGesturePattern() {
     int result;
-    switch (self->config) {
-    case JUMP_INPUT_ACCEL_AND_BRAKE: result = ScanAccelAndBrake(self); break;
-    case JUMP_INPUT_ACCEL_ADD_BRAKE: result = ScanAccelAddBrake(self); break;
-    case JUMP_INPUT_DOUBLE_ACCEL: result = ScanDoubleAccel(self); break;
+    switch (this->config) {
+    case JUMP_INPUT_ACCEL_AND_BRAKE: result = ScanAccelAndBrake(this); break;
+    case JUMP_INPUT_ACCEL_ADD_BRAKE: result = ScanAccelAddBrake(this); break;
+    case JUMP_INPUT_DOUBLE_ACCEL: result = ScanDoubleAccel(this); break;
     default:
         DebugPrintf("%s %d error type not found\n", "cmd.cpp", 0x8E);
-        result = ScanAccelAndBrake(self);
+        result = ScanAccelAndBrake(this);
         break;
     }
     return result;
@@ -148,7 +147,7 @@ void InputCmd_TickAndDetectAndClear(InputCmd *self) {
         self->cooldown--;
         InputCmd_ClearSamples(self);
     } else {
-        self->detected = InputCmd_DetectGesturePattern(self);
+        self->detected = self->DetectGesturePattern();
         if (self->detected == 1) {
             InputCmd_ClearSamples(self);
         }

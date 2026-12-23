@@ -50,9 +50,7 @@ void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 void PreloadResource(int id);
 #include "game/types/tween_set_order.h"
 void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
-void TweenI_Set(clCounterInterface *fader, int a, int b, int c);
 float Tween_GetValue(clCounterInterface *fader);
-int TweenI_GetValue(clCounterInterface *fader);
 extern const float kCountdownLightOffsets[15][2];
 extern const float kCountdownDigitOffsets[2][2];
 void ResCtrl_Clear(ResCtrl *ctrl);
@@ -84,7 +82,7 @@ struct clMnPedalFontRight {
         PreloadResource(0x88E);
         PreloadResource(0x88F);
         Tween_Set(scale.p, 0xA, lbl_806DA894, lbl_806DA898);
-        TweenI_Set(fade.p, 0xCC, 0xCC, 0xA);
+        fade.p->Set(0xCC, 0xCC, 0xA);
     }
     void SetPos(float px, float py) {
         x = px;
@@ -117,7 +115,7 @@ struct clMnPedalFontLeft {
         PreloadResource(0x890);
         PreloadResource(0x8A7);
         Tween_Set(scale.p, 0x46, lbl_806DA894, lbl_806DA894);
-        TweenI_Set(fade.p, 0xCC, 0xCC, 0x46);
+        fade.p->Set(0xCC, 0xCC, 0x46);
     }
     void SetPos(float px, float py) {
         x = px;

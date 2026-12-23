@@ -645,7 +645,7 @@ extern void PSMTXTrans(float m[3][4], float x, float y, float z);
 extern void CObj_LoadIntoGX(clCamera *cam, ResultVec *v);
 extern void CObj_ApplyViewport(clCamera *cam, ResultVec *v);
 extern void ProcessSystemTick(int);
-extern const short lbl_806D8664[4];
+extern const short g_resultFrameAnimBase[4];
 }
 
 struct ResultDriver { char d[0x384]; ResultDriver(int a, int id, float *mtx, int b, int c, int d); };
@@ -889,7 +889,7 @@ static inline void Fade_Next(ResultFade *f) {
     if (f->step >= 13) {
         f->a.resId = 0x1ecd;
     } else {
-        f->a.resId = f->step++ + lbl_806D8664[f->half];
+        f->a.resId = f->step++ + g_resultFrameAnimBase[f->half];
     }
 }
 

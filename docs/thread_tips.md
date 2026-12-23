@@ -5726,6 +5726,12 @@ the C++ conversion first.
   (SpriteAnimHandle, three of four sites: `bgSpr[i]` in the scene destructor
   needs the call form, `delete` there is 4 bytes shorter).
 
+- 12-23, clCSSceneAccolade.cpp: ItemTrio_Init and PumpPair_Init are the
+  constructors of TripleHolder and PairHolder (ItemShowcase.cpp sees the same
+  classes as ShowShellA / ShowShellB; the two views are not merged yet). The
+  trio keeps its moving `c` cursor: with `parts[i]` and indexed tables the
+  body is 21 to 42 words off (four forms).
+
 ## A hand copy of a function inside its caller: count the statements (12-23)
 
 - extlib.cpp: GXChannel's constructor carried a 60-line `BindInline` copy of
@@ -6037,6 +6043,19 @@ Lane 1 sweeps (12-22):
   files with `--kinds` minus push,pop.
 - HudFlow's extab_order entry (Destroy generated first, placed last) is not fixed by
   making Destroy an inline virtual: that also moves it to the start of .text.
+
+## Literals renumber the named @N keys too (lane 3, 12-23)
+
+- A new string literal renumbers the unit's later `@N` objects. Besides the
+  extab keys (tools/extab_renumber.py --write), tools/extab_user_renames.json
+  can hold `"@N": "lbl_X"` and `"@N": "active:NAME"` keys for named objects.
+  extab_renumber leaves those alone: a stale `active:` key stops the build
+  ("active: symbols not found"), a stale plain key silently names the wrong
+  object. Compile the unit by hand and match the keys to the objects by
+  section offset (`objdump -t`). MapEffectFA's @1..@5 had already drifted
+  before 12-23.
+- When checking a change, delete build/GNLJ82/main.dol before ninja: a failed
+  build leaves the old one, and its SHA still prints as a match.
 
 ## Lane 3 naming pass, 12-22: symbols.txt blobs and the DListUtil literals
 
@@ -7331,3 +7350,28 @@ What it took:
   local or `this` the compiler drops the `mr r5,r29` copy of the target.
 - The list<T*> destructors and Metrowerks::alloc_ptr's destructor are weak
   copies that mwld drops; list them in tools/extab_order.json too.
+
+## Hand-written extab back to the compiler (car.cpp, 12-23)
+
+A function with a hand-written entry (`.extab_user`) can get its table
+from the compiler again: give its locals their real class (`Vec3c`, with
+its empty destructor), declare each one where the target's table says its
+cleanup range starts, and compile it with exceptions on. Then name the
+compiler's `@N` entry and index with the old `@etb_`/`@eti_` names
+(`tools/at_label_remap.py apply --write` first, then replace the
+`extab_X`/`extabindex_X` keys).
+
+The catch: exceptions must be on both where the function starts and where
+the next function definition starts (an inline one counts), since MWCC
+generates a function only when it reaches the next one. A `#pragma
+exceptions off` right after the closing brace already takes the table
+away. What counts for the function itself is the state inside its body: a
+`#pragma exceptions reset` as the first line of CarObject_FrameUpdate's
+body gives that function its table while the previous function (still in
+the off region) is generated without one, and without referencing the
+destructors of its locals (a reset before the definition made MWCC emit
+CmuQuat's weak destructor with an extab entry of its own).
+In car.cpp the whole ItemStateBlock group (TryStartByCategory,
+Explosion, Trap, Projectile) now runs with exceptions on; each local that
+the target's table destroys is a Vec3c declared where its range starts, in
+a block that ends where its range ends.

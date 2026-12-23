@@ -25,7 +25,7 @@ struct clMnTimeLightsSpr : clMnTaskInterface {
         }
         PreloadResource(kCountdownLightResIds[index]);
         Tween_Set(scale.p, 1, lbl_806DA878, lbl_806DA878);
-        TweenI_Set(fade.p, 0, 0, 1);
+        fade.p->Set(0, 0, 1);
     }
     ~clMnTimeLightsSpr();
     virtual void Finish();
@@ -57,7 +57,7 @@ struct clMnTimeNumSpr : clMnTaskInterface {
             PreloadResource(*res);
         }
         Tween_Set(scale.p, 0x1E, lbl_806DA878, lbl_806DA87C);
-        TweenI_Set(fade.p, 0xFF, 0, 0x3C);
+        fade.p->Set(0xFF, 0, 0x3C);
     }
     ~clMnTimeNumSpr();
     virtual void Finish();

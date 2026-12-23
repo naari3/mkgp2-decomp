@@ -197,7 +197,7 @@ void clEzMenu::TickFinish() {
 #pragma opt_strength_reduction off
 void clEzMenu::TickLevelFadeOut() {
     clEzMenu *self = this;
-    unsigned int v = TweenI_GetValue(self->fade.p);
+    unsigned int v = self->fade.p->Value();
     unsigned int c = MenuRGBA(v, v, v, 255);
     for (int i = 26; i < 32; ++i) SpriteParams_SetColor(&self->sprites[i], c);
     for (int i = 32; i < 35; ++i) SpriteParams_SetColor(&self->sprites[i], c);
@@ -230,13 +230,13 @@ void clEzMenu::TickLevel() {
     ScrollState_SetPos(&self->sprites[33], &menuLevelGauge[self->level], 1.0f);
     SpriteTex_SetRect(&self->sprites[34], &menuLevelIcon[self->level], 0, 0);
     if (input->IsPressed(2) == 1) {
-        TweenI_Set(self->fade.p, 0, 255, 22);
+        self->fade.p->Set(0, 255, 22);
         SetColorRange(self, 6, 12, 0xFFFFFF00);
         SetColorRange(self, 19, 26, 0xFFFFFF00);
         self->state = 10;
     }
     if (input->IsPressed(INPUT_ACCEL) == 1) {
-        TweenI_Set(self->fade.p, 255, 0, 22);
+        self->fade.p->Set(255, 0, 22);
         self->state = 12;
     }
 }
@@ -256,7 +256,7 @@ void clEzMenu::TickLevelToOption() {
     int offset;
     int i;
     unsigned char v;
-    v = TweenI_GetValue(self->fade.p);
+    v = self->fade.p->Value();
     c = 0xFFFFFF00 | v;
     i = 6;
     offset = 0x378;
@@ -296,7 +296,7 @@ void clEzMenu::TickOptionToLevel() {
     int offset;
     int i;
     unsigned char v;
-    v = TweenI_GetValue(self->fade.p);
+    v = self->fade.p->Value();
     c = 0xFFFFFF00 | (unsigned char)(255 - v);
     i = 6;
     offset = 0x378;
@@ -342,12 +342,12 @@ void clEzMenu::TickOption() {
     else if (input->IsPressed(INPUT_STEER_PLUS) == 1) self->option = 1;
     SetOption(self);
     if (input->IsPressed(2) == 1) {
-        TweenI_Set(self->fade.p, 0, 255, 22);
+        self->fade.p->Set(0, 255, 22);
         SetColorRange(self, 12, 19, 0xFFFFFF00);
         self->state = 7;
     }
     if (input->IsPressed(INPUT_ACCEL) == 1) {
-        TweenI_Set(self->fade.p, 0, 255, 22);
+        self->fade.p->Set(0, 255, 22);
         SetColorRange(self, 26, 32, 0xFFFFFF00);
         SetColorRange(self, 32, 35, 0xFFFFFF00);
         self->state = 9;
@@ -363,7 +363,7 @@ void clEzMenu::DrawSelectAndOption() {
 
 void clEzMenu::TickOptionToSelect() {
     clEzMenu *self = this;
-    unsigned char v = TweenI_GetValue(self->fade.p);
+    unsigned char v = self->fade.p->Value();
     unsigned int c = WithAlpha(0xFFFFFF00, v);
     SetColorRange(self, 12, 19, c);
     SetAlphaRange(self, 19, 26, (unsigned char)(255 - v));
@@ -376,7 +376,7 @@ void clEzMenu::TickOptionToSelect() {
 
 void clEzMenu::TickSelectToOption() {
     clEzMenu *self = this;
-    unsigned char v = TweenI_GetValue(self->fade.p);
+    unsigned char v = self->fade.p->Value();
     unsigned int c = WithAlpha(0xFFFFFF00, (unsigned char)(255 - v));
     SetColorRange(self, 12, 19, c);
     SetAlphaRange(self, 19, 26, v);
@@ -400,12 +400,12 @@ void clEzMenu::TickSelect() {
     else if (input->IsPressed(INPUT_STEER_PLUS) == 1) self->selection = 1;
     ScrollState_SetPosHalfVel(&self->sprites[18], &menuSelectRects[self->selection], 1.0f);
     if (input->IsPressed(2) == 1) {
-        TweenI_Set(self->fade.p, 255, 0, 22);
+        self->fade.p->Set(255, 0, 22);
         SetColorRange(self, 0, 6, 0xFFFFFF00);
         self->state = 3;
     }
     if (input->IsPressed(INPUT_ACCEL) == 1) {
-        TweenI_Set(self->fade.p, 0, 255, 22);
+        self->fade.p->Set(0, 255, 22);
         SetColorRange(self, 19, 26, 0xFFFFFF00);
         SetOption(self);
         self->state = 6;
@@ -417,7 +417,7 @@ void clEzMenu::TickSelectFadeIn() {
     unsigned int c;
     int offset;
     int i;
-    unsigned int v = TweenI_GetValue(self->fade.p);
+    unsigned int v = self->fade.p->Value();
     c = (v << 24) | ((v & 255) << 16) | ((v & 255) << 8) | 255;
     i = 6;
     offset = 0x378;
@@ -443,7 +443,7 @@ void clEzMenu::DrawTitleAndSelect() {
 
 void clEzMenu::TickSelectToTitle() {
     clEzMenu *self = this;
-    unsigned char v = TweenI_GetValue(self->fade.p);
+    unsigned char v = self->fade.p->Value();
     unsigned int c = WithAlpha(0xFFFFFF00, (unsigned char)(255 - v));
     SetColorRange(self, 0, 6, c);
     SetAlphaRange(self, 12, 19, v);
@@ -457,7 +457,7 @@ void clEzMenu::TickSelectToTitle() {
 
 void clEzMenu::TickTitleToSelect() {
     clEzMenu *self = this;
-    unsigned char v = TweenI_GetValue(self->fade.p);
+    unsigned char v = self->fade.p->Value();
     unsigned int c = WithAlpha(0xFFFFFF00, v);
     SetColorRange(self, 0, 6, c);
     SetAlphaRange(self, 12, 19, (unsigned char)(255 - v));
@@ -489,7 +489,7 @@ void clEzMenu::DrawTitle() {
 void clEzMenu::TickTitleWait() {
     clEzMenu *self = this;
     if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400)) {
-        TweenI_Set(self->fade.p, 255, 0, 22);
+        self->fade.p->Set(255, 0, 22);
         ScrollState_SetPosHalfVel(&self->sprites[18], &menuSelectRects[self->selection], 1.0f);
         self->state = 2;
     }
@@ -500,7 +500,7 @@ void clEzMenu::TickTitleFadeIn() {
     unsigned int c;
     int offset;
     int i;
-    unsigned int v = TweenI_GetValue(self->fade.p);
+    unsigned int v = self->fade.p->Value();
     c = (v << 24) | ((v & 255) << 16) | ((v & 255) << 8) | 255;
     i = 0;
     offset = 0x0;

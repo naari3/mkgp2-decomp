@@ -266,7 +266,7 @@ static inline void CloseButton(clMnYesNoInterface *b) {
             Tween_Set(b->appear.p, 5, 1.0f, 0.8f);
             Tween_Set(b->offX.p, 0xA, 0.0f, 0.0f);
             Tween_Set(b->offY.p, 0xA, 0.0f, 0.0f);
-            TweenI_Set(b->alphaF.p, 0xFF, 0xFF, 0xA);
+            b->alphaF.p->Set(0xFF, 0xFF, 0xA);
         } else {
             Tween_Set(b->appear.p, 0xA, 1.0f, 0.0f);
         }
@@ -449,7 +449,7 @@ clMnYesNoInterface::clMnYesNoInterface(int kind_, bool flag, int layer_, int id)
     Tween_Set(appear.p, 0xF, 0.0f, 1.1f);
     Tween_Set(offX.p, 1, 0.0f, 0.0f);
     Tween_Set(offY.p, 1, 0.0f, 0.0f);
-    TweenI_Set(alphaF.p, 0xFF, 0xFF, 1);
+    alphaF.p->Set(0xFF, 0xFF, 1);
     if (selected) {
         Tween_Set(pulse.p, 1, 1.0f, 1.0f);
     } else {
@@ -472,7 +472,7 @@ void clMnYesNoInterface::Animate() {
     scale = 0.8f * a;
     scaleX = scale * Tween_GetValue(zoomX.p);
     scaleY = scale * Tween_GetValue(zoomY.p);
-    alpha = TweenI_GetValue(alphaF.p);
+    alpha = alphaF.p->Value();
     fade.p->Step();
     pulse.p->Step();
     if (pulse.p->Done()) {
@@ -542,7 +542,7 @@ void clMnYesNoInterface::Animate() {
                 Tween_Set(appear.p, 0xF, 0.75f, 2.5f);
                 Tween_Set(offX.p, 0xF, 0.0f, 320.0f - x);
                 Tween_Set(offY.p, 0xF, 0.0f, 262.0f - y);
-                TweenI_Set(alphaF.p, 0xFF, 0, 0xF);
+                alphaF.p->Set(0xFF, 0, 0xF);
                 return;
             }
             state = 3;
@@ -575,7 +575,7 @@ void clMnSelYes::DrawLabel() {
     if (promptActive && state <= 1) {
         ResCtrl_Clear(&c);
         c.resId = 0x730;
-        c.SetColor((col & ~0xFF) | TweenI_GetValue(fader70.p));
+        c.SetColor((col & ~0xFF) | fader70.p->Value());
         float sy = scaleY * Tween_GetValue(fader78.p);
         float sx = scaleX * Tween_GetValue(fader74.p);
         c.SetScaleXY(sx, sy);
@@ -718,18 +718,18 @@ void clMnSelYes::Update() {
                 return;
             }
             if (2.4f == v) {
-                TweenI_Set(fader70.p, 0xFF, 0, 0xF);
+                fader70.p->Set(0xFF, 0, 0xF);
                 Tween_Set(fader74.p, 5, 2.4f, 2.35f);
                 Tween_Set(fader78.p, 5, 2.35f, 2.4f);
                 return;
             }
             if (2.35f == v) {
-                TweenI_Set(fader70.p, 0xFF, 0, 0xF);
+                fader70.p->Set(0xFF, 0, 0xF);
                 Tween_Set(fader74.p, 0xA, 2.35f, 2.47f);
                 Tween_Set(fader78.p, 0xA, 2.4f, 2.47f);
                 return;
             }
-            TweenI_Set(fader70.p, 0, 0xFF, 0x14);
+            fader70.p->Set(0, 0xFF, 0x14);
             Tween_Set(fader74.p, 0xF, 2.5f, 2.65f);
             Tween_Set(fader78.p, 0xF, 2.5f, 2.6f);
         }
@@ -845,7 +845,7 @@ void clMnCdAllow::Finish() {
 }
 
 void clMnCdAllow::Update() {
-    int t = TweenI_GetValue(timer.p);
+    int t = timer.p->Value();
     if (t % 15 == 0) {
         int id = (t / 15) * 2;
         FlowSceneList *l;
@@ -925,11 +925,11 @@ clMnYesNoWindow::clMnYesNoWindow(int kind_, unsigned char defYes, int layer_, in
  * out-of-line copy is dropped at link. */
 static void SetButtonPrompt(clMnSelYes *l, unsigned char v) {
     if (v) {
-        TweenI_Set(l->fader70.p, 0, 0xFF, 0x14);
+        l->fader70.p->Set(0, 0xFF, 0x14);
         Tween_Set(l->fader74.p, 0xF, 2.5f, 2.65f);
         Tween_Set(l->fader78.p, 0xF, 2.5f, 2.6f);
     } else {
-        TweenI_Set(l->fader70.p, 0, 0, 1);
+        l->fader70.p->Set(0, 0, 1);
         Tween_Set(l->fader74.p, 1, 0.5f, 0.5f);
         Tween_Set(l->fader78.p, 1, 0.5f, 0.5f);
     }

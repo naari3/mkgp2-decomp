@@ -37,8 +37,6 @@ void clMnLabelManager_Load(int arg);
 int clMnLabel_Add(int cur);
 clMnTaskInterface *clMnBackTask_Create(int arg);
 void clMnTaskManager_Kill(FlowSceneList *list, int id);
-int TweenI_GetValue(clIntCounter *t);
-void TweenI_Set(clIntCounter *t, int from, int to, short dur);
 clMnSetting *clMnSetting_GetInstance(void);
 clSceneInterface *clMnCard_Create(void);
 clSceneInterface *clEzNamCam2_Create(int chara, int arg);
@@ -105,8 +103,8 @@ struct clMnSystem01Single : clSceneInterface {
                 task = clCSSceneCardBrowse_Create();
                 break;
             case 7:
-                if (TweenI_GetValue(fade.p) == 0xFF) {
-                    TweenI_Set(fade.p, 0, 0, 1);
+                if (fade.p->Value() == 0xFF) {
+                    fade.p->Set(0, 0, 1);
                     task = clEzNamCam2_Create(chara, 0);
                 }
                 break;

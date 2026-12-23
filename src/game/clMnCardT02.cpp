@@ -7,7 +7,6 @@ extern const int lbl_806DA860;
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);
 void MsgPopup_Close();
-void TweenI_Set(clIntCounter *, int, int, int);
 int MsgPopup_GetCurrent();
 }
 extern "C" {
@@ -86,7 +85,7 @@ void clMnCardT02::Select() {
     this->coins = coins;
     unsigned char unavailable = CardCreditUnavailable(this);
     if (unavailable && this->creditUnavailable != unavailable && !this->unavailableShown && this->cursor > 0) {
-        TweenI_Set(this->fader.p, 0, 15, 15);
+        this->fader.p->Set(0, 15, 15);
         this->unavailableShown = 1;
         this->state = 6;
         this->kind = 5;
@@ -122,7 +121,7 @@ void clMnCardT02::Select() {
         clMnSetting_Destroy();
         clMnSetting_GetInstance();
         if (this->cursor == 0) {
-            TweenI_Set(this->fader.p, 0, 15, 15);
+            this->fader.p->Set(0, 15, 15);
             this->state = 7;
             this->kind = 8;
             this->subState = 0;
@@ -142,7 +141,7 @@ void clMnCardT02::Eject() {
     case 0:
         if (MsgPopup_GetCurrent() == -1) {
             this->subState = 1;
-            TweenI_Set(this->fader.p, 0, g_cardFadeLength, (short)g_cardFadeLength);
+            this->fader.p->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
             if (g_cardT02PopupAlt == 1) MsgPopup_Open(20);
             else MsgPopup_Open(1);
             card_eject_init();
@@ -153,7 +152,7 @@ void clMnCardT02::Eject() {
         if (card_eject_state_machine()) {
             switch (CardErr_CheckEject(Sci2Card_GetPrintErrorCode())) {
             case 0:
-                TweenI_Set(this->fader.p, 0, g_cardFadeLength, (short)g_cardFadeLength);
+                this->fader.p->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
                 this->subState = 2;
                 break;
             case 6: case 7:
@@ -198,7 +197,7 @@ void clMnCardT02::Save() {
             switch (CardErr_CheckSave(Sci2Card_GetPrintErrorCode())) {
             case 0:
                 this->subState = 6;
-                TweenI_Set(this->fader.p, 0, g_cardFadeLength, (short)g_cardFadeLength);
+                this->fader.p->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
                 break;
             case 6: case 7:
                 MsgPopup_Finish();
@@ -268,7 +267,7 @@ void clMnCardT02::Update() {
             }
         }
         CreditMgr_SetActiveSlot(this->slot);
-        TweenI_Set(this->fader.p, 0, g_cardFadeLength, (short)g_cardFadeLength);
+        this->fader.p->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
         this->state = 1;
         break;
     case 1:
@@ -278,7 +277,7 @@ void clMnCardT02::Update() {
         if (this->fader.p->frame >= this->fader.p->duration || input->IsPressed(lbl_806DA860)) {
             if (Sci2Card_GetReceiptTestFlag()) {
                 MsgPopup_Open(10);
-                TweenI_Set(this->fader.p, 0, g_cardFadeLength, (short)g_cardFadeLength);
+                this->fader.p->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
                 this->waitTimer = 180;
                 this->state = 2;
             } else {
@@ -311,7 +310,7 @@ void clMnCardT02::Update() {
                 if (this->slot == 3) YesNo_Open(2, 1);
                 else YesNo_Open(11, 1);
             }
-            TweenI_Set(this->fader.p, 0, 30, 30);
+            this->fader.p->Set(0, 30, 30);
             this->state = 4;
         }
         break;

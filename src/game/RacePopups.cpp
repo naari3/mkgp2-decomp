@@ -21,7 +21,7 @@ clStartGo::clStartGo(int layer_, int id_)
     : clCTaskInterface(id_), layer(layer_), state(0), scale(new clIntCounter), fade1(new clIntCounter),
       fade2(new clIntCounter) {
     PreloadResource(0x13A6);
-    TweenI_Set(scale.p, 0x1900, 0x6400, 10);
+    scale.p->Set(0x1900, 0x6400, 10);
     {
         ResCtrl rc;
         rc.resId = 0x13A6;
@@ -57,14 +57,14 @@ void clStartGo::Update() {
     int i;
     switch (state) {
     case 0: {
-        float s = (float)TweenI_GetValue(scale.p);
+        float s = (float)scale.p->Value();
         s *= 3.90625e-05f;
         SpriteHandle_SetScale(sprites[0], s, s);
         SpriteHandle_SetActiveFlag(sprites[0], 1);
         SpriteHandle_SetActiveFlag(sprites[1], 0);
         scale.p->Step();
         if (scale.p->Done()) {
-            TweenI_Set(scale.p, 0x7F, 0, 5);
+            scale.p->Set(0x7F, 0, 5);
             state = 1;
         }
         break;
@@ -72,27 +72,27 @@ void clStartGo::Update() {
     case 1:
         SpriteHandle_SetActiveFlag(sprites[0], 1);
         SpriteHandle_SetActiveFlag(sprites[1], 1);
-        SpriteHandle_SetCornerAlpha(sprites[1], TweenI_GetValue(scale.p));
+        SpriteHandle_SetCornerAlpha(sprites[1], scale.p->Value());
         scale.p->Step();
         if (scale.p->Done()) {
-            TweenI_Set(scale.p, 0x6400, 0xC800, 0xF);
-            TweenI_Set(fade1.p, 0, 0, 1);
-            TweenI_Set(fade2.p, 0xFF, 0, 0xF);
+            scale.p->Set(0x6400, 0xC800, 0xF);
+            fade1.p->Set(0, 0, 1);
+            fade2.p->Set(0xFF, 0, 0xF);
             state = 2;
         }
         break;
     case 2: {
-        float s = (float)TweenI_GetValue(scale.p);
+        float s = (float)scale.p->Value();
         s *= 3.90625e-05f;
-        SpriteHandle_SetCornerAlpha(sprites[0], TweenI_GetValue(fade2.p));
+        SpriteHandle_SetCornerAlpha(sprites[0], fade2.p->Value());
         SpriteHandle_SetScale(sprites[0], s, s);
         SpriteHandle_SetActiveFlag(sprites[0], 1);
         SpriteHandle_SetActiveFlag(sprites[1], 0);
         scale.p->Step();
         fade2.p->Step();
         if (fade2.p->Done()) {
-            TweenI_Set(scale.p, 0, 0, 1);
-            TweenI_Set(fade2.p, 0, 0, 1);
+            scale.p->Set(0, 0, 1);
+            fade2.p->Set(0, 0, 1);
             state = 3;
             for (i = 0; i < 2; i++) {
                 SpriteHandle_SetActiveFlag(sprites[i], 0);
@@ -136,7 +136,7 @@ void clStartNum::Update() {
     int i;
     switch (state) {
     case 0: {
-        float d = (float)TweenI_GetValue(fade.p);
+        float d = (float)fade.p->Value();
         SpriteHandle_SetCornerAlpha(sprites[0], 0x7F);
         SpriteHandle_SetCornerAlpha(sprites[1], 0x7F);
         SpriteHandle_SetPos(sprites[0], cx - d, cy);
@@ -145,7 +145,7 @@ void clStartNum::Update() {
         SpriteHandle_SetActiveFlag(sprites[1], 1);
         fade.p->Step();
         if (fade.p->Done()) {
-            TweenI_Set(fade.p, 0x7F, 0, 5);
+            fade.p->Set(0x7F, 0, 5);
             state = 1;
         }
         break;
@@ -159,18 +159,18 @@ void clStartNum::Update() {
         SpriteHandle_SetActiveFlag(sprites[2], 1);
         state = 2;
     case 2:
-        SpriteHandle_SetCornerAlpha(sprites[2], TweenI_GetValue(fade.p));
+        SpriteHandle_SetCornerAlpha(sprites[2], fade.p->Value());
         fade.p->Step();
         if (fade.p->Done()) {
-            TweenI_Set(fade.p, 0xFF, 0, 0x2D);
-            TweenI_Set(scale.p, 0x100, 0x200, 0x2D);
+            fade.p->Set(0xFF, 0, 0x2D);
+            scale.p->Set(0x100, 0x200, 0x2D);
             state = 3;
         }
         break;
     case 3: {
-        float s = (float)TweenI_GetValue(scale.p);
+        float s = (float)scale.p->Value();
         s *= 0.00390625f;
-        SpriteHandle_SetCornerAlpha(sprites[0], TweenI_GetValue(fade.p));
+        SpriteHandle_SetCornerAlpha(sprites[0], fade.p->Value());
         SpriteHandle_SetScale(sprites[0], s, s);
         SpriteHandle_SetActiveFlag(sprites[2], 0);
         fade.p->Step();
