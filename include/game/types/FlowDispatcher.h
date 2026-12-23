@@ -6,7 +6,7 @@
  * time, with the sequence menu as the fallback scene.
  *
  *   FlowDispatcher_Create   game/FlowDispatcher_ScopedTimer.c (ctor inline there)
- *   FlowDispatcher_Dtor     game/FlowDispatcher_Dtor.cpp
+ *   ~FlowDispatcher         linked as FlowDispatcher_Dtor
  *   Flow_TransitionTo, DebugOverlay_Dispatch, MainGameLoop
  */
 #include "game/types/FlowEntry.h"
@@ -25,6 +25,7 @@ struct FlowDispatcher {
     int frames;             /* 0x30 */
     int cleanupTag;         /* 0x34 */
     inline FlowDispatcher(FlowEntry *table, int start);
+    ~FlowDispatcher();
 };
 
 #endif /* GAME_TYPES_FLOWDISPATCHER_H */
