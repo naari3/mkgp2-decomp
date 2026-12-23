@@ -75,10 +75,10 @@ static BOOL DBGEXIImm(void* buffer, s32 bytecounter, u32 write) {
     return TRUE;
 }
 
-static BOOL DBGWriteMailbox(u32 p1) {
+static BOOL DBGWriteMailbox(u32 mail) {
     u32 cmd = 0xc0000000;
     u32 v;
-    u32 base = p1;
+    u32 base = mail;
     BOOL total = FALSE;
 
     DBGEXISelect(4);
@@ -91,7 +91,7 @@ static BOOL DBGWriteMailbox(u32 p1) {
 }
 
 #pragma dont_inline on
-static BOOL DBGReadMailbox(u32* p1) {
+static BOOL DBGReadMailbox(u32* mail) {
     BOOL total = FALSE;
     u32 v;
 
@@ -101,7 +101,7 @@ static BOOL DBGReadMailbox(u32* p1) {
     total |= IS_FALSE(DBGEXIImm(&v, 2, 1));
     total |= IS_FALSE(DBGEXISync());
 
-    total |= IS_FALSE(DBGEXIImm(p1, 4, 0));
+    total |= IS_FALSE(DBGEXIImm(mail, 4, 0));
     total |= IS_FALSE(DBGEXISync());
 
     total |= IS_FALSE(DBGEXIDeselect());
@@ -110,7 +110,7 @@ static BOOL DBGReadMailbox(u32* p1) {
 }
 #pragma dont_inline reset
 
-static BOOL DBGRead(u32 count, u32* buffer, s32 param3) {
+static BOOL DBGRead(u32 count, u32* buffer, s32 size) {
     BOOL total = FALSE;
     u32* buf_p = (u32*)buffer;
     u32 v1;
@@ -122,15 +122,15 @@ static BOOL DBGRead(u32 count, u32* buffer, s32 param3) {
     total |= IS_FALSE(DBGEXIImm(&v1, sizeof(v1), 1));
     total |= IS_FALSE(DBGEXISync());
 
-    while (param3) {
+    while (size) {
         total |= IS_FALSE(DBGEXIImm(&v, sizeof(v), 0));
         total |= IS_FALSE(DBGEXISync());
 
         *buf_p++ = v;
 
-        param3 -= 4;
-        if (param3 < 0) {
-            param3 = 0;
+        size -= 4;
+        if (size < 0) {
+            size = 0;
         }
     }
 
@@ -138,7 +138,7 @@ static BOOL DBGRead(u32 count, u32* buffer, s32 param3) {
     return IS_FALSE(total);
 }
 
-static BOOL DBGWrite(u32 count, void* buffer, s32 param3) {
+static BOOL DBGWrite(u32 count, void* buffer, s32 size) {
     BOOL total = FALSE;
     u32* buf_p = (u32*)buffer;
     u32 v1;
@@ -150,15 +150,15 @@ static BOOL DBGWrite(u32 count, void* buffer, s32 param3) {
     total |= IS_FALSE(DBGEXIImm(&v1, sizeof(v1), 1));
     total |= IS_FALSE(DBGEXISync());
 
-    while (param3 != 0) {
+    while (size != 0) {
         v = *buf_p++;
 
         total |= IS_FALSE(DBGEXIImm(&v, sizeof(v), 1));
         total |= IS_FALSE(DBGEXISync());
 
-        param3 -= 4;
-        if (param3 < 0) {
-            param3 = 0;
+        size -= 4;
+        if (size < 0) {
+            size = 0;
         }
     }
 
@@ -166,7 +166,7 @@ static BOOL DBGWrite(u32 count, void* buffer, s32 param3) {
     return IS_FALSE(total);
 }
 
-inline static BOOL _DBGReadStatus(u32* p1) {
+inline static BOOL _DBGReadStatus(u32* status) {
     BOOL total = FALSE;
     u32 v;
 
@@ -176,7 +176,7 @@ inline static BOOL _DBGReadStatus(u32* p1) {
     total |= IS_FALSE(DBGEXIImm(&v, 2, 1));
     total |= IS_FALSE(DBGEXISync());
 
-    total |= IS_FALSE(DBGEXIImm(p1, 4, 0));
+    total |= IS_FALSE(DBGEXIImm(status, 4, 0));
     total |= IS_FALSE(DBGEXISync());
 
     total |= IS_FALSE(DBGEXIDeselect());
@@ -184,8 +184,8 @@ inline static BOOL _DBGReadStatus(u32* p1) {
     return IS_FALSE(total);
 }
 #pragma dont_inline on
-static BOOL DBGReadStatus(u32* p1) {
-    return _DBGReadStatus(p1);
+static BOOL DBGReadStatus(u32* status) {
+    return _DBGReadStatus(status);
 }
 #pragma dont_inline reset
 
