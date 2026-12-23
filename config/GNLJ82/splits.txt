@@ -686,7 +686,7 @@ game/PCBCheck.c:
 	.sbss       start:0x806D1188 end:0x806D11D0
 	.sdata2     start:0x806D3148 end:0x806D31A8
 
-game/PcbConn.c:
+game/PcbConn.cpp:
 	extab       start:0x80008E3C end:0x80008E94
 	extabindex  start:0x80021920 end:0x800219A4
 	.text       start:0x80086A0C end:0x80087894

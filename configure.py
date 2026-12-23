@@ -809,7 +809,7 @@ config.libs = [
             Object(Matching, "game/BananaField.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-rostr"]),
             Object(Matching, "game/DVDLoad.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/TransitionEffect.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-i include/libc", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on"]),
-            Object(Matching, "game/PcbConn.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-rostr"]),
+            Object(Matching, "game/PcbConn.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-rostr"]),
             Object(Matching, "game/PcbListener.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-rostr"]),
             Object(Matching, "game/TCPConn.c", extab_padding=b"", extra_cflags=["-rostr"]),
             Object(Matching, "game/main.c"),

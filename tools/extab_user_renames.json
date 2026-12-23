@@ -538,7 +538,7 @@
     "@26": "@etb_8000A858",
     "@27": "@eti_80022DF0"
   },
-  "src/game/PcbConn.c": {
+  "src/game/PcbConn.cpp": {
     "@342": "jumptable_803FE3D0",
     "@5": "@etb_80008E3C",
     "@6": "@eti_80021920",
