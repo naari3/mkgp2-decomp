@@ -116,8 +116,7 @@ void FlowPanel_Update(FlowPanel *w, bool held);
 void CoinCounter_Update(CoinCounter *v);
 void CoinCounter_Draw(CoinCounter *v);
 void CoinCounter_Show(CoinCounter *v);
-void clTimerDisp_Draw(clTimerDisp *f);
-void clTimerDisp_SetTime(clTimerDisp *f, float b);
+#include "game/TimerDisp.h"
 void *ItemDisplay_GetOrCreate(void);
 void ItemDisplay_Hide(void *d);
 void ItemDisplay_Draw(void *d);
@@ -126,7 +125,7 @@ void ItemDisplay_Start(void *d, int id);
 
 void PlayerData_Reset(void *p, int a);
 unsigned char PlayerData_HasItem(void *pd, int id, int a);
-void PlayerData_ResetForFlow(void);
+#include "game/clGame.h"
 void PlayStats_IncCardRewrite(void);
 
 unsigned char card_eject_state_machine(void);
@@ -444,9 +443,8 @@ extern const float lbl_806D9A48;
 extern const float lbl_806D9A98;
 extern const float lbl_806D9AD0;
 void SpriteHandle_ResetAll(void);
-void clRom_PurgeAll(void);
+#include "game/clRom.h"
 void CardRegister_KickoffArm(void);
-void SetSyncTarget(int t);
 unsigned char IsCardValid(void);
 }
 
@@ -911,7 +909,6 @@ unsigned short *CopyCardWide(unsigned short *dst, const unsigned short *src, siz
 #undef CARD_SYMBOL_TEXT
 #undef CARD_SYMBOL_TEXT_
 #endif
-unsigned char NameCheck_CardName(const unsigned short *name);
 void UiSE_NameRejected(void);
 }
 
