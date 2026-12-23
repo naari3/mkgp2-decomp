@@ -1071,7 +1071,6 @@ C_REGION_BEGIN
 extern "C" void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovement *mv, float *outA, float *outB, int *counter);
 
 /* --- extern decls: extab symbolic refs (dtors / typeids) --- */
-extern "C" void __dt__11ScopedTimerFv();
 extern "C" void Vec3c_Dtor();
 extern "C" void __dt__Q23std9exceptionFv();
 extern "C" void ApplyImpact__11clCarObjectFifff(); /* clCarObject::ApplyImpact */
@@ -1083,7 +1082,6 @@ extern "C" void MainUpdate__11clCarObjectFPv(); /* clCarObject::MainUpdate */
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_ApplyImpactImpulseAndRumble = { 0x108A0000, 0x00000148, 0x00180010, 0x00000000, 0x8200002C, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_Tick = { 0x110A0000, 0x000003C4, 0x00000010, 0x00000000, 0x82000014, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; unsigned int f6; void *f7; unsigned int f8; void *f9; unsigned int f10; void *f11; } extab_CarObject_MainUpdate = { 0x314A0000, 0x00000504, 0x00D50010, 0x00000000, 0x0200000C, (void *)&Quat_Dtor, 0x0200001C, (void *)&Vec3c_Dtor, 0x02000028, (void *)&Vec3c_Dtor, 0x82000034, (void *)&Vec3c_Dtor };
-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_CarObject_FrameUpdate = { 0x104A0000, 0x00000040, 0x00170010, 0x00000000, 0x82000008, (void *)&__dt__11ScopedTimerFv };
 
 /* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
 #pragma section R ".extabindex_user"
@@ -1095,9 +1093,6 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 };
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_CarObject_MainUpdate = {
     (void *)&MainUpdate__11clCarObjectFPv, 0x00000AC8, (void *)&extab_CarObject_MainUpdate
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_CarObject_FrameUpdate = {
-    (void *)&CarObject_FrameUpdate, 0x00000114, (void *)&extab_CarObject_FrameUpdate
 };
 /* --- asm function bodies (.text order = fn address order) --- */
 C_REGION_END
@@ -2940,25 +2935,13 @@ void clCarObject::MainUpdate(void *arg) { /* 0x8004D404 size:0xAC8  CarObject_Ma
     CmuMainBody(this, arg);
 }
 #pragma pop
-#pragma cplusplus off
 C_REGION_BEGIN
 
-/* inline-expanded ScopedTimer (id 0x28): ctor stores id + OSGetTick at
- * sp+0xc/0x8; dtor converts elapsed ticks to microseconds and reports ms.
- * The us->float conversion must stay nested in the Profiler_RecordFrame
- * argument (no unsigned temp): a `unsigned int us` temp flips the scheduler
- * to lwz-before-subi (docs/notes/cw132-scopedtimer-phase2d-research.md). */
 void CarObject_FrameUpdate(CarObject *self, void *arg) { /* 0x8004DECC size:0x114 */
-    /* fakematch (volatile): a volatile id keeps the timer record's store.
-     * natural: a ScopedTimer object (ctor stores tick and id, dtor reports). */
-    struct {
-        unsigned int start;        /* sp+0x8 */
-        volatile unsigned int id;  /* sp+0xc */
-    } tm;
+#pragma exceptions reset
+    ScopedTimer timer(0x28);
     void *t;
 
-    tm.id = 0x28;
-    tm.start = OSGetTick();
     ((struct clCarObject *)self)->MainUpdate(arg);
     t = g_rankLog;
     if (t != g_rankLog) {
@@ -2976,15 +2959,8 @@ void CarObject_FrameUpdate(CarObject *self, void *arg) { /* 0x8004DECC size:0x11
         Tachometer_UpdateDisplaySpeed(KartMovement_CalcCurrentSpeed(mov, 1), maxSpd);
         Tachometer_SetCoinCount(self->coinCount);
     }
-    Profiler_RecordFrame(
-        tm.id,
-        (float)(((OSGetTick() - tm.start) * 8) /
-                ((*(unsigned int *)0x800000F8 / 4) / 125000)) /
-            lbl_806D27C8);
 }
 C_REGION_END
-#pragma cplusplus on
-#pragma exceptions reset
 
 void clCarObject::ApplyInputAI(unsigned char active, float in1, float in2, float in3, float in4) { /* 0x8004DFE0 size:0x174  CarObject_ApplyInput_AI */
     this->shownSteering = in1;

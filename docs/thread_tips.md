@@ -7365,7 +7365,13 @@ The catch: exceptions must be on both where the function starts and where
 the next function definition starts (an inline one counts), since MWCC
 generates a function only when it reaches the next one. A `#pragma
 exceptions off` right after the closing brace already takes the table
-away. In car.cpp the whole ItemStateBlock group (TryStartByCategory,
+away. What counts for the function itself is the state inside its body: a
+`#pragma exceptions reset` as the first line of CarObject_FrameUpdate's
+body gives that function its table while the previous function (still in
+the off region) is generated without one, and without referencing the
+destructors of its locals (a reset before the definition made MWCC emit
+CmuQuat's weak destructor with an extab entry of its own).
+In car.cpp the whole ItemStateBlock group (TryStartByCategory,
 Explosion, Trap, Projectile) now runs with exceptions on; each local that
 the target's table destroys is a Vec3c declared where its range starts, in
 a block that ends where its range ends.
