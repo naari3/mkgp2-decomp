@@ -144,6 +144,8 @@ if it spells them):
   accel1c8 -> yaw, state2bc -> jumping, airborne2bd -> airborne, flag2be ->
   landed, steer2d4 -> maxFallSpeed (also JumpSimKart), flag2dc ->
   yawThresholdExceeded, vec304 -> wallPoint.
+- CarObject / clCarObject +0xD4: stepping, physModeD4, fd4 -> physicsOn
+  (CarObject_FrameUpdate runs the physics step only while it is set).
 
 mkgp2-pc: port/patches/src/game/VSMode_FrameUpdate.c.patch calls
 KartItem_SetCarObjectField1c8Float; it is KartItem_SetYaw now.

@@ -13,7 +13,9 @@ struct CarObject {
     /* 0x02C */ struct KartDriver *driver;  /* CarObject_GetRenderObj */
     /* 0x030 */ char pad_030[0x4];
     /* 0x034 */ void *kartBody;
-    /* 0x038 */ char pad_038[0xFD - 0x38];
+    /* 0x038 */ char pad_038[0xD4 - 0x38];
+    /* 0x0D4 */ unsigned char physicsOn;  /* CarObject_FrameUpdate runs the physics step only while set (1 after construction) */
+    /* 0x0D5 */ char pad_0D5[0xFD - 0xD5];
     /* 0x0FD */ unsigned char coinSePending;  /* CoinEvent_PlayResultSE clears it */
     /* 0x0FE */ char pad_0FE[0x104 - 0xFE];
     /* 0x104 */ void *itemSelect;  /* the kart's ItemSelect (VS mode links them after creation) */

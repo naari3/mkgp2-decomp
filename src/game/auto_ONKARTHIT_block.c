@@ -1999,7 +1999,7 @@ public:
     int fc0, fc4, coinCountC8;          /* 0xc0 */
     float fcc;                          /* 0xcc */
     int fd0;                            /* 0xd0 */
-    unsigned char fd4, fd5;             /* 0xd4 */
+    unsigned char physicsOn, fd5;             /* 0xd4 */
     int fd8;                            /* 0xd8 */
     unsigned char fdc;                  /* 0xdc */
     int fe0;                            /* 0xe0 */
@@ -2934,7 +2934,7 @@ typedef struct PfsKartView {
     char pad_0xc4[0x4];
     int coinCountC8;            /* 0xc8 */
     char pad_0xcc[0x8];
-    unsigned char physModeD4;   /* 0xd4 */
+    unsigned char physicsOn;   /* 0xd4 */
     char pad_0xd5[0xf];
     float decayE4;              /* 0xe4 */
     float depthE8;              /* 0xe8 */
@@ -3007,7 +3007,7 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
          * of a struct whose other half is passed to a function, every store
          * is a worst-case one and the copy needs fifteen hand-ordered
          * temporaries. */
-        mode = self->physModeD4;
+        mode = self->physicsOn;
         float *mp = mtxPrev;
         int ci;
         for (ci = 0; ci < 16; ci++) {
@@ -4106,7 +4106,7 @@ clCarObject::clCarObject(int slot, int character, float x, float y, float z, int
       probe5c(new ((const char *)lbl_806D27DC, 0x18e) CollisionObject(-1, 0)),
       f9c(lbl_806D26EC), fa0(lbl_806D26EC), fa4(lbl_806D26EC), fa8(0), fac(lbl_806D26EC),
       fb0(0), fb1(0), fb4(lbl_806D26EC), fb8(lbl_806D26EC), fbc(lbl_806D26FC),
-      fc0(0x3c), fc4(0), coinCountC8(0), fcc(lbl_806D26EC), fd0(0), fd4(1), fd5(0), fd8(0), fdc(0),
+      fc0(0x3c), fc4(0), coinCountC8(0), fcc(lbl_806D26EC), fd0(0), physicsOn(1), fd5(0), fd8(0), fdc(0),
       fe0(0), fe4(lbl_806D26FC), fe8(lbl_806D26EC), fec(0), ff0(-1), ff4(0), ff8(0),
       ffc(0), ffd(1), ffe(1), fff(0), f100(0),
       autoRun108(autoRunMode(pathId)), f109(0),

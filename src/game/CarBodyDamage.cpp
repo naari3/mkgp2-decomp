@@ -22,6 +22,7 @@
  *
  * -sym on: the four weak C7Owner destructors are the .text of
  * game/C7ItemOwnersPrivate.h, so they land behind the Tick functions. */
+#include "game/types/CarObject.h"
 #include "game/types/KartDriver.h"
 #include "game/C7ItemOwnersPrivate.h"
 #include "game/MathInline.h"
@@ -303,7 +304,7 @@ inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
     t = Saturate_Double(0.05f + t, 0.0f, 1.0f);
     if (timer <= 0) {
         KartItem_SetMaxFallSpeed(owner->kart, 14.0f);
-        *((unsigned char *)owner->kart + 0xD4) = 1;
+        ((CarObject *)owner->kart)->physicsOn = 1;
         return;
     }
     start.v[12] = pos.x;
@@ -1036,7 +1037,7 @@ bool nsCarBodyDamage::clTornadoDamage::Tick() {
     }
     if (timer <= 0 && count++ > 3) {
         KartItem_SetMaxFallSpeed(owner->kart, 14.0f);
-        *((unsigned char *)owner->kart + 0xD4) = 1;
+        ((CarObject *)owner->kart)->physicsOn = 1;
         if (count > 6) {
             bool landed = owner->IsLanded();
             if (!landed) {

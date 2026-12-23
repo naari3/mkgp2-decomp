@@ -495,7 +495,7 @@ extern "C" void JumpGauge_Update(JumpGauge *g, clCarObject *car) {
             g->start = 0;
             g->running = 0;
             g->landed = 0;
-            car->stepping = 1;
+            car->physicsOn = 1;
             { KartDriver *r = CarObject_GetRenderObj(car); r->animStep = 1.0f; }
             { KartDriver *r = CarObject_GetRenderObj(car); r->dt = 1.0f; }
             {
@@ -513,9 +513,9 @@ extern "C" void JumpGauge_Update(JumpGauge *g, clCarObject *car) {
             g->count = 0;
             float h = TornadoEffect_GetSpinAngle(KartItem_GetCarObjectSoundCh(car));
             memcpy(g->mtx, CarObject_GetTransformMatrix(car), 0x40);
-            car->stepping = 1;
+            car->physicsOn = 1;
             CarObject_FrameUpdate(car, 0);
-            car->stepping = 0;
+            car->physicsOn = 0;
             if (!CarObject_IsAirborne(car)) {
                 if (SoundMgr_IsActive(0x42) == 1) {
                     SoundMgr_FadeOut(0x42, 1);
