@@ -627,6 +627,9 @@ CGameCoin_InitDefeatDemo	__ct__10DefeatDemoFv
 CoinParticle_Update	Update__13clCGameKPCoinFv
 CoinParticle_Draw	Draw__13clCGameKPCoinFv
 RefillChoice_ctor	__ct__12RefillChoiceFv
+LampTester_Select	Select__12clAdjustmentFi
+LampTester_Update	Update__12clAdjustmentFv
+LampTester_Draw	Draw__12clAdjustmentFv
 ```
 
 ## Kept as they are (12-23)

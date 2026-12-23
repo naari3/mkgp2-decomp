@@ -67,7 +67,7 @@ typedef struct TestPage {
     unsigned char pad26D[0x3];
     void *text; /* 0x270 */
     struct BackupData *data; /* 0x274: &g_backupData (clTestMode's constructor) */
-    void *lampTester; /* 0x278 */
+    class clAdjustment *lampTester; /* 0x278 */
     CardRWStepFn tick; /* 0x27C */
     struct CardCreateState *createState; /* 0x280 */
     int error; /* 0x284 */
