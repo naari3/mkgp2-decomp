@@ -84,21 +84,6 @@ Vec g_itemStatusScales[11] = {
     { 0.9f, 0.9f, 0.9f }
 };
 
-typedef struct DrawEffectParamView {
-    unsigned char pad000[0xCC];
-    int target;                 /* 0x0CC */
-    unsigned char pad0d0[4];
-    unsigned char leftTerrainType;    /* 0x0D4 */
-    unsigned char rightTerrainType;   /* 0x0D5 */
-    unsigned char pad0d6[0x104 - 0xD6];
-    unsigned char drawSpecialEffect;  /* 0x104 */
-    unsigned char pad105[3];
-    float averageTireStrength;        /* 0x108 */
-    unsigned char warpTransit;        /* 0x10C */
-    unsigned char pad10d[3];
-    float pendingTireStrength;        /* 0x110 */
-} DrawEffectParamView;
-
 #define RELEASE(m, v)                                  \
     do {                                               \
         if (fx->m != 0) {                              \
@@ -971,12 +956,12 @@ extern void Mtx44_GetTranslation_ColMajor(Vec *dst, float src[4][4]);
 
 extern double sin(double angle);
 
-void DrawEffect_SetPendingTireStrength(DrawEffectParamView *self, float value);
-void DrawEffect_SetWarpTransit(DrawEffectParamView *self, unsigned char value);
-void DrawEffect_SetDrawSpecialEffect(DrawEffectParamView *self, unsigned char value);
-void DrawEffect_SetTerrainTypes(DrawEffectParamView *self, unsigned char left, unsigned char right);
-void DrawEffect_SetAverageTireStrength(DrawEffectParamView *self, float a, float b);
-DrawEffectParamView *DrawEffect_SetU32CC(DrawEffectParamView *self, int value);
+void DrawEffect_SetPendingTireStrength(DrawEffect *self, float value);
+void DrawEffect_SetWarpTransit(DrawEffect *self, unsigned char value);
+void DrawEffect_SetDrawSpecialEffect(DrawEffect *self, unsigned char value);
+void DrawEffect_SetTerrainTypes(DrawEffect *self, unsigned char left, unsigned char right);
+void DrawEffect_SetAverageTireStrength(DrawEffect *self, float a, float b);
+DrawEffect *DrawEffect_SetU32CC(DrawEffect *self, int value);
 void DrawEffect_ReleaseCallbackResources(DrawEffect *self);
 void FinalLapCoinJump_Tick(DrawEffect *self);
 void DrawEffect_Cb_KartVfx_Bind6_YawZ(DrawEffect *self);
@@ -5472,48 +5457,48 @@ void DrawEffect_ReleaseCallbackResources(DrawEffect *self)
     DrawEffect_Free(self);
 }
 
-DrawEffectParamView *DrawEffect_SetU32CC(DrawEffectParamView *self, int value)
+DrawEffect *DrawEffect_SetU32CC(DrawEffect *self, int value)
 {
     if (self != 0) {
-        self->target = value;
+        self->target = (unsigned char *)value;
     }
     return self;
 }
 
-void DrawEffect_SetAverageTireStrength(DrawEffectParamView *self, float a, float b)
+void DrawEffect_SetAverageTireStrength(DrawEffect *self, float a, float b)
 {
     if (self != 0) {
         a += b;
-        self->averageTireStrength = a / 2.0f;
+        ((KartFxState *)&self->target)->charge = a / 2.0f;
     }
 }
 
-void DrawEffect_SetTerrainTypes(DrawEffectParamView *self, unsigned char left, unsigned char right)
+void DrawEffect_SetTerrainTypes(DrawEffect *self, unsigned char left, unsigned char right)
 {
     if (self != 0) {
-        self->leftTerrainType = left;
-        self->rightTerrainType = right;
+        ((KartFxState *)&self->target)->state[0] = left;
+        ((KartFxState *)&self->target)->state[1] = right;
     }
 }
 
-void DrawEffect_SetDrawSpecialEffect(DrawEffectParamView *self, unsigned char value)
+void DrawEffect_SetDrawSpecialEffect(DrawEffect *self, unsigned char value)
 {
     if (self != 0) {
-        self->drawSpecialEffect = value;
+        ((KartFxState *)&self->target)->auxAccel = value;
     }
 }
 
-void DrawEffect_SetWarpTransit(DrawEffectParamView *self, unsigned char value)
+void DrawEffect_SetWarpTransit(DrawEffect *self, unsigned char value)
 {
     if (self != 0) {
-        self->warpTransit = value;
+        ((KartFxState *)&self->target)->active = value;
     }
 }
 
-void DrawEffect_SetPendingTireStrength(DrawEffectParamView *self, float value)
+void DrawEffect_SetPendingTireStrength(DrawEffect *self, float value)
 {
     if (self != 0) {
-        self->pendingTireStrength = value;
+        ((KartFxState *)&self->target)->strength = value;
     }
 }
 

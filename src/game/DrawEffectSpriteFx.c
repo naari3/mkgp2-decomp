@@ -106,10 +106,6 @@ const unsigned char g_particleBurstColors[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 
 /* ---- VfxSpritePopup.c ---- */
 
 #pragma cplusplus on
-struct Popup {
-    char pad00[0xb4]; signed char state; char padB5[0x9b];
-    float alpha; char pad154[0x1c]; void *sprite; char pad174[12]; unsigned int timer;
-};
 extern "C" void ResCtrl_Clear(ResCtrl *);
 extern "C" void *SpriteHandle_CreateDefault(ResCtrl *,int);
 extern "C" void SpriteHandle_Destroy(void *);
@@ -572,11 +568,11 @@ static inline void *GetDrawManager() {
 void *operator new(size_t);
 void operator delete(void *);
 
-extern "C" void VfxSpritePopup_TickType0(Popup *p);
+extern "C" void VfxSpritePopup_TickType0(DrawEffect *p);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void VfxSpritePopup_TickType1(Popup *p);
+extern "C" void VfxSpritePopup_TickType1(DrawEffect *p);
 
 extern "C" void VfxBannerSequence_Tick(DrawEffect *self);
 #pragma cplusplus reset
@@ -2213,7 +2209,7 @@ extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
     }
 }
 
-extern "C" void VfxSpritePopup_TickType1(Popup *p) {
+extern "C" void VfxSpritePopup_TickType1(DrawEffect *p) {
  switch(p->state) {
  case 0: {
     ResCtrl r;
@@ -2222,25 +2218,25 @@ extern "C" void VfxSpritePopup_TickType1(Popup *p) {
     r.x=320.0f; r.y=240.0f; r.z=1.0f;
     r.width=640.0f; r.height=480.0f;
     r.colors[0]=0; r.colors[1]=0; r.colors[2]=0; r.colors[3]=0;
-    p->sprite=SpriteHandle_CreateDefault(&r,0);
-    p->alpha=0.0f; p->timer=22; ++p->state;
+    p->handle[0].ptr=SpriteHandle_CreateDefault(&r,0);
+    p->param[0]=0.0f; p->timers[0]=22; ++p->state;
     break;
  }
  case 1: break;
  }
- if(p->timer) --p->timer;
- if(p->timer==0) { SpriteHandle_Destroy(p->sprite); DrawEffect_Free(p); }
+ if(p->timers[0]) --p->timers[0];
+ if(p->timers[0]==0) { SpriteHandle_Destroy(p->handle[0].ptr); DrawEffect_Free(p); }
  else {
     float step, limit, alpha;
-    alpha=p->alpha; step=0.05f; limit=1.0f;
-    p->alpha=alpha+step;
-    if(limit<p->alpha) p->alpha=limit;
-    SpriteHandle_SetCornerAlpha(p->sprite,(unsigned char)(int)(255.0f*p->alpha));
-    SpriteHandle_RecomputeCull(p->sprite);
+    alpha=p->param[0]; step=0.05f; limit=1.0f;
+    p->param[0]=alpha+step;
+    if(limit<p->param[0]) p->param[0]=limit;
+    SpriteHandle_SetCornerAlpha(p->handle[0].ptr,(unsigned char)(int)(255.0f*p->param[0]));
+    SpriteHandle_RecomputeCull(p->handle[0].ptr);
  }
 }
 
-extern "C" void VfxSpritePopup_TickType0(Popup *p) {
+extern "C" void VfxSpritePopup_TickType0(DrawEffect *p) {
  switch(p->state) {
  case 0: {
     ResCtrl r;
@@ -2249,20 +2245,20 @@ extern "C" void VfxSpritePopup_TickType0(Popup *p) {
     r.x=320.0f; r.y=240.0f; r.z=1.0f;
     r.width=640.0f; r.height=480.0f;
     r.colors[0]=0; r.colors[1]=0; r.colors[2]=0; r.colors[3]=0;
-    p->sprite=SpriteHandle_CreateDefault(&r,0);
-    p->alpha=0.0f; p->timer=22; ++p->state;
+    p->handle[0].ptr=SpriteHandle_CreateDefault(&r,0);
+    p->param[0]=0.0f; p->timers[0]=22; ++p->state;
     break;
  }
  case 1: break;
  }
- if(p->timer) --p->timer;
- if(p->timer==0) { SpriteHandle_Destroy(p->sprite); DrawEffect_Free(p); }
+ if(p->timers[0]) --p->timers[0];
+ if(p->timers[0]==0) { SpriteHandle_Destroy(p->handle[0].ptr); DrawEffect_Free(p); }
  else {
     float step, limit, alpha;
-    alpha=p->alpha; step=0.05f; limit=1.0f;
-    p->alpha=alpha+step;
-    if(limit<p->alpha) p->alpha=limit;
-    SpriteHandle_SetCornerAlpha(p->sprite,(unsigned char)(int)(255.0f*p->alpha));
-    SpriteHandle_RecomputeCull(p->sprite);
+    alpha=p->param[0]; step=0.05f; limit=1.0f;
+    p->param[0]=alpha+step;
+    if(limit<p->param[0]) p->param[0]=limit;
+    SpriteHandle_SetCornerAlpha(p->handle[0].ptr,(unsigned char)(int)(255.0f*p->param[0]));
+    SpriteHandle_RecomputeCull(p->handle[0].ptr);
  }
 }
