@@ -5,7 +5,6 @@
 #include "game/types/CameraView.h"
 #include "game/DrawEffectWheelPairState.h"
 #include "game/types/PhaseTable.h"
-#include "game/types/KartState.h"
 #include "game/types/ChargePlacement.h"
 #include "game/types/RayColors.h"
 #include "game/types/FlameCurve.h"
@@ -242,7 +241,6 @@ int Rand_RangeIntMax(int max);
 
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { VfxSlot_SetPositionFromVec(slot, &pos); }
 
-typedef struct KartFxKart { unsigned char pad00[0x238]; int enabled; unsigned char pad23C[0xC8]; KartState *state; } KartFxKart;
 
 extern void *g_screenEffect;
 
@@ -252,9 +250,9 @@ extern void Vec3_Lerp(Vec *, Vec, Vec, float);
 
 static inline void *PresentOrNull(void *p) { if (!p) p = 0; return p; }
 
-static inline unsigned char SparkFlag(KartState *s) {
+static inline unsigned char SparkFlag(ItemEffectBus *s) {
     unsigned char b;
-    if ((s->flags & 0x800ULL) == 0) b = 0; else b = 1;
+    if ((s->mask & 0x800ULL) == 0) b = 0; else b = 1;
     return b;
 }
 
@@ -350,9 +348,9 @@ extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 
 extern void Matrix4_PreMultiplyRotY(float angle, float dst[4][4], float src[4][4]);
 
-static inline unsigned char DriftFlag(KartState *state) {
+static inline unsigned char DriftFlag(ItemEffectBus *state) {
     unsigned char result;
-    if ((state->flags & 0x20000ULL) == 0) result = 0;
+    if ((state->mask & 0x20000ULL) == 0) result = 0;
     else result = 1;
     return result;
 }
@@ -2973,12 +2971,12 @@ void KartFx_BurnoutChargeTick(DrawEffect *e) {
     int character;
     float factor;
     float scale;
-    KartState *motion=((KartFxKart *)e->driver)->state;
-    if (e->variant==0 && (motion->flags & 0x40ULL)!=0) charging=1;
-    if (e->variant==0 && (motion->flags & 0x400ULL)!=0) charging=0;
-    if (e->variant!=0 && (motion->flags & 0x400ULL)!=0) charging=1;
+    ItemEffectBus *motion=e->driver->itemBus;
+    if (e->variant==0 && (motion->mask & 0x40ULL)!=0) charging=1;
+    if (e->variant==0 && (motion->mask & 0x400ULL)!=0) charging=0;
+    if (e->variant!=0 && (motion->mask & 0x400ULL)!=0) charging=1;
     released=0;
-    if ((motion->flags & 0x8000000000000000ULL)!=0) released=1;
+    if ((motion->mask & 0x8000000000000000ULL)!=0) released=1;
     switch(e->state) {
     case 0:
         if (e->variant==0) VfxSlot_BindResourceEx(&e->slot,0x2F,0);
@@ -3321,7 +3319,7 @@ void KartFx_DriftSparkParticleTick(DrawEffect *effect) {
     screen.z = 20.0f;
     Mtx44_TransformVec3_ByValue(&screen, g_drawEffectCamera.world, screen);
     VfxSlot_SetPositionFromVec_ByValue(&effect->slot, screen);
-    if (((KartFxKart *)effect->driver)->enabled == 0) effect->slot.visible = 0;
+    if (effect->driver->effectsEnabled == 0) effect->slot.visible = 0;
     else effect->slot.visible = 1;
     if (effect->timers[0]) --effect->timers[0];
     if (effect->timers[1]) --effect->timers[1];
@@ -3531,7 +3529,7 @@ void KartFx_HornBlastTick(DrawEffect *effect) {
 }
 
 void KartFx_DriftPuffTick(DrawEffect *effect) {
-    KartState *kartState = ((KartFxKart *)effect->driver)->state;
+    ItemEffectBus *kartState = effect->driver->itemBus;
     float transform[4][4], base[4][4];
     switch (effect->state) {
     case 0:
@@ -3553,10 +3551,10 @@ void KartFx_DriftPuffTick(DrawEffect *effect) {
             effect->timers[0] = Rand_RangeInt(10, 30);
         }
         if ((int)effect->slot.animDone == 2) {
-            if (DriftFlag(kartState) == 0 && (kartState->flags & 0x4000000000000000ULL) == 0) effect->flags[0] = 0;
+            if (DriftFlag(kartState) == 0 && (kartState->mask & 0x4000000000000000ULL) == 0) effect->flags[0] = 0;
         }
     } else {
-        if (DriftFlag(kartState) != 0 || (kartState->flags & 0x4000000000000000ULL) != 0) effect->flags[0] = 1;
+        if (DriftFlag(kartState) != 0 || (kartState->mask & 0x4000000000000000ULL) != 0) effect->flags[0] = 1;
     }
     if (effect->flags[0]) {
         if (FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible = 0;
@@ -3818,7 +3816,7 @@ void KartFx_Slot5C_TripleStreakTick(DrawEffect *effect) {
         DrawEffect_Free(effect);
         return;
     }
-    if ((((KartFxKart *)payload->driver)->state->flags & 0x0200000000000000ULL) != 0)
+    if ((payload->driver->itemBus->mask & 0x0200000000000000ULL) != 0)
         payload->timers[0] = 120;
     if (payload->timers[0]) effect->slot.alpha = 1.0f;
     else {
@@ -3892,7 +3890,7 @@ void KartFx_Slot50_RingExplodeTick(DrawEffect *effect) {
     }
     if (Decay(&effect->param[0], 0.2f)) {
         effect->slot.visible = 0;
-        if (((KartFxKart *)effect->driver)->enabled == 0) {
+        if (effect->driver->effectsEnabled == 0) {
             float yaw;
             yaw = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(effect->driver));
             { int i; for (i = 0; i < 4; ++i) {
@@ -4060,7 +4058,7 @@ void KartFx_JumpDustSmokeTick(DrawEffect *effect) {
         VfxSlot_SetPositionFromVec_ByValue(&effect->slot, transformed);
     }
     VfxSlot_SetScaleUniform(effect->scale, &effect->slot);
-    if (((KartFxKart *)effect->driver)->enabled == 0) effect->slot.visible = 0;
+    if (effect->driver->effectsEnabled == 0) effect->slot.visible = 0;
     else effect->slot.visible = 1;
 }
 
@@ -4092,7 +4090,7 @@ void KartFx_JumpRingGlowTick(DrawEffect *effect) {
         if (maximum < effect->scale) effect->scale = maximum;
     }
     VfxSlot_SetScaleUniform(3.0f * effect->scale, &effect->slot);
-    if (((KartFxKart *)effect->driver)->enabled == 0) effect->slot.visible = 0;
+    if (effect->driver->effectsEnabled == 0) effect->slot.visible = 0;
     else effect->slot.visible = 1;
 }
 
@@ -4177,8 +4175,8 @@ void KartFx_DustStreamerPieceTick(DrawEffect *effect)
             break;
         }
         {
-            KartState *state = ((KartFxKart *)effect->driver)->state;
-            if (effect->timers[1] == 0 && (state->flags & 0x10000ULL) != 0) {
+            ItemEffectBus *state = effect->driver->itemBus;
+            if (effect->timers[1] == 0 && (state->mask & 0x10000ULL) != 0) {
                 effect->state = 2;
                 effect->step = 0;
             }
@@ -4209,7 +4207,7 @@ void KartFx_DustStreamerPieceTick(DrawEffect *effect)
     if (effect->variant == 0)
         VfxSlot_SetScaleVec3(&effect->slot, scale, scale * effect->param[1], scale);
     else VfxSlot_SetScaleUniform(scale, &effect->slot);
-    if (((KartFxKart *)effect->driver)->enabled == 0) effect->slot.visible = 0;
+    if (effect->driver->effectsEnabled == 0) effect->slot.visible = 0;
     else effect->slot.visible = 1;
     if (effect->timers[0] != 0) --effect->timers[0];
     if (effect->timers[1] != 0) --effect->timers[1];
@@ -4218,18 +4216,18 @@ void KartFx_DustStreamerPieceTick(DrawEffect *effect)
 }
 
 void KartFx_Slot60_DriftSparkTick(DrawEffect *e) {
-    KartState *s = ((KartFxKart *)e->driver)->state;
+    ItemEffectBus *s = e->driver->itemBus;
     int red = 0;
     int green;
     int blue;
     int interrupt;
     if (SparkFlag(s)) red = 1;
     green = 0;
-    if ((s->flags & 0x200000000ULL) != 0) green = 1;
+    if ((s->mask & 0x200000000ULL) != 0) green = 1;
     blue = 0;
-    if ((s->flags & 0x4000000000ULL) != 0) blue = 1;
+    if ((s->mask & 0x4000000000ULL) != 0) blue = 1;
     interrupt = 0;
-    if ((s->flags & 0x10000ULL) != 0) interrupt = 1;
+    if ((s->mask & 0x10000ULL) != 0) interrupt = 1;
     if (e->finished) { ResetShadow(e); DrawEffect_Free(e); return; }
     switch (e->state) {
     case 0:
@@ -4303,7 +4301,7 @@ void KartFx_Slot60_DriftSparkTick(DrawEffect *e) {
             Vec3_Lerp(&e->slot.color, c, e->slot.color, e->param[3]);
         }
         e->slot.alpha = e->param[0];
-        if (((KartFxKart *)e->driver)->enabled == 0) ResetShadow(e);
+        if (e->driver->effectsEnabled == 0) ResetShadow(e);
         else {
             ShadowBillboard_SetEffectParams(PresentOrNull(g_screenEffect), 5, e->slot.color.x, e->slot.color.y, e->slot.color.z, e->slot.alpha);
             e->flags[1] = 1;
