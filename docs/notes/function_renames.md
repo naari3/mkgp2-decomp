@@ -286,6 +286,8 @@ DebrisBurst_Update	Update__12CastleDebrisFv
 DebrisBurst_TriggerNear	TriggerNear__12CastleDebrisFP4Vec3f
 DebrisBurst_CountActive	CountActive__12CastleDebrisFv
 DebrisBurst_AllActive	AllActive__12CastleDebrisFv
+ItemObjectManager_RenderImpl	RenderImpl__17ItemObjectManagerFv
+ItemObjectManager_TickActiveItems	TickActiveItems__17ItemObjectManagerFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)

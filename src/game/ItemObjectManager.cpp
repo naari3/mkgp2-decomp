@@ -277,12 +277,10 @@ static inline void DestroySlots(ItemObject *first)
 }
 
 extern "C" {
-void ItemObjectManager_RenderImpl(ItemObjectManager *manager);
-void ItemObjectManager_TickActiveItems(ItemObjectManager *manager);
 void ItemObjectManager_Render(void)
 {
     ScopedTimer timer(0x1D);
-    ItemObjectManager_RenderImpl(&g_itemObjectManager);
+    g_itemObjectManager.RenderImpl();
 }
 void ItemObjectManager_Reset(void)
 {
@@ -296,7 +294,7 @@ void ItemObjectManager_Reset(void)
 void ItemObjectManager_Update(void)
 {
     ScopedTimer timer(0x1C);
-    ItemObjectManager_TickActiveItems(&g_itemObjectManager);
+    g_itemObjectManager.TickActiveItems();
 }
 }
 
@@ -412,9 +410,9 @@ static inline void DrawShadow(ItemObjectManager *mgr, ItemObject *slot, float sc
     Object_RenderJObjTree(mgr->shadowObj, 7);
 }
 
-void ItemObjectManager_RenderImpl(ItemObjectManager *mgr)
+void ItemObjectManager::RenderImpl()
 {
-    ItemObject *slot = mgr->slots;
+    ItemObject *slot = this->slots;
     int i;
     float fwd;
     float lat;
@@ -442,7 +440,7 @@ void ItemObjectManager_RenderImpl(ItemObjectManager *mgr)
                 SpriteSlot_RegisterDraw(&slot->sprite);
             }
         }
-        if (mgr->shadowObj != 0 && slot->visible && slot->sprite.animated && slot->sprite.castShadow) {
+        if (this->shadowObj != 0 && slot->visible && slot->sprite.animated && slot->sprite.castShadow) {
             y = slot->center.y;
             if (ItemGround_RenderType(slot->center, &slot->center.y)) {
                 scale = 0.5f * slot->radius * ((200.0f - (y - slot->center.y)) / 200.0f);
@@ -451,7 +449,7 @@ void ItemObjectManager_RenderImpl(ItemObjectManager *mgr)
                     if (0.0f < alpha) {
                         fwd = ProbeForward(slot);
                         lat = ProbeLateral(slot);
-                        DrawShadow(mgr, slot, scale, alpha, fwd, lat);
+                        DrawShadow(this, slot, scale, alpha, fwd, lat);
                     }
                 }
             }
@@ -476,7 +474,7 @@ extern void SpriteSlot_TickAnim(SpriteSlot *sprite);
 extern void Vec3_Copy(Vec *dst, const Vec *src);
 
 #pragma use_lmw_stmw on
-void ItemObjectManager_TickActiveItems(ItemObjectManager *m)
+void ItemObjectManager::TickActiveItems()
 {
     ItemObject *a;
     ItemObject *b;
@@ -484,7 +482,7 @@ void ItemObjectManager_TickActiveItems(ItemObjectManager *m)
     int j;
 
     for (i = 0; i < 256; i++) {
-        a = &m->slots[i];
+        a = &this->slots[i];
         if (a->inUse) {
             if (a->tick) {
                 a->tick(a);
@@ -499,7 +497,7 @@ void ItemObjectManager_TickActiveItems(ItemObjectManager *m)
     }
 
     for (i = 0; i < 256; i++) {
-        a = &m->slots[i];
+        a = &this->slots[i];
         if (a->inUse) {
             const ItemModelRow *desc = &g_itemDescriptorTable[a->sprite.cls];
             if (desc->hasJoint) {
@@ -517,12 +515,12 @@ void ItemObjectManager_TickActiveItems(ItemObjectManager *m)
     }
 
     for (i = 0; i < 255; i++) {
-        a = &m->slots[i];
+        a = &this->slots[i];
         if (!a->inUse || !a->hitPriority || !a->hitState) {
             continue;
         }
         for (j = i + 1; j < 256; j++) {
-            b = &m->slots[j];
+            b = &this->slots[j];
             if (!b->inUse || !b->hitPriority || !b->hitState) {
                 continue;
             }
@@ -551,7 +549,7 @@ void ItemObjectManager_TickActiveItems(ItemObjectManager *m)
         }
     }
 
-    m->frame++;
+    this->frame++;
     ItemHitRegistry_PruneStale();
 }
 
