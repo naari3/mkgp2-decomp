@@ -5855,6 +5855,40 @@ the same unit). Each same-unit hit was tried as a call to the real function.
 - Use: when a helper is not inlined and inltrace shows `est` just above
   512 with the same number as one of its callees, the callee is the cause.
 
+## Classes that exist twice: json keys whose value is a mangled name (12-23)
+
+- In tools/extab_user_renames.json a key such as
+  `"__dt__8ShowAnimFv": "__dt__8clCSAnimFv"` says that a user unit declares
+  a stand-in class (ShowAnim, a padded struct with the right size) for a
+  class that has a real definition elsewhere (clCSAnim). 107 such
+  constructor/destructor keys on 12-23; about 39 of them name a stand-in
+  that still exists in the source (the others are template instances, or
+  keys left behind after the stand-in went away).
+- List them: for every `"__ct__..."`/`"__dt__..."` key whose value also
+  starts with `__ct__`/`__dt__`, take the class name from both (the digits
+  give its length) and `grep -rlw` the key's class in src and include.
+- Fix for one: include the real class's header in the user, replace the
+  stand-in's name, delete the stand-in header and the keys, `trynat`, clean
+  build. Done: ShowShellA/ShowShellB (TripleHolder/PairHolder), ShowAnim
+  (clCSAnim) in ItemShowcase.cpp.
+- Open on 12-23 (unit: stand-in -> real): clEnemyRunInterface EnemyRunPath
+  -> PathFollower; clEnemyThink AISteering -> SteerMgr, AIAux ->
+  DriveBehavior, AIRun1/2 -> clEnemyRunType1/2; KartMovement CarElem ->
+  SpecialFaceVec, MovementState -> CarTrivial; clFlowTaPlease
+  C8PromptHolder, ContinueScene / BattleContinueScene / clMnCardT01
+  CoinPromptHolder -> FlowChildOwner; StrPcbDevice /
+  Sci2Card_BuildRetryReceiptLine Stopwatch, CardTaskManager_RenderOverlay
+  CardFrameTimer -> BootWait; HudManager HUDInitView -> HudManager;
+  clCSSceneAttract KartDrv -> KartDriver, SprRes -> TPLHolder, RaceCamera
+  -> clShadow, DemoCam -> HomingMarker; clFlowBtPlease RankingSpriteSlot,
+  KartInfoPanel SpritePtr -> SpriteHolder; clEnemyFace Vec3c ->
+  SpecialFaceVec, FaceIcon -> clEName3D, FaceRing -> clENo3D, clEFaceModel
+  -> clEFacePoly; DbgMenu MenuJointView -> clCSSceneAttract; clMenuInput /
+  BootDispatcher ServiceMenu -> clTestMode; NamCamFlow NamCamText ->
+  TextManager; ThinkBoxCreate AIKart -> clEnemyThink; WarpDashMgr
+  WarpCorner -> SpecialFaceVec; KartItem HUD28 -> clFAllDisp; PCBCheck
+  LifecycleListener -> PcbListener; HomingMarker EffectObj -> TPLHolder.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
