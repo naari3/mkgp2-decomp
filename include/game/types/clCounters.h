@@ -30,7 +30,6 @@ struct clCounterInterface {
     bool Done() { return frame >= duration; }
 };
 
-extern "C" const float lbl_806DA880;
 
 /* Fade helper variant with three floats (vtable __vt__14clFloatCounter). */
 struct clFloatCounter : clCounterInterface {
@@ -41,7 +40,7 @@ struct clFloatCounter : clCounterInterface {
 #ifdef GAME_FLOWFADERF_DEFAULT_CTOR_OUT_OF_LINE
     clFloatCounter();
 #else
-    clFloatCounter() : x(lbl_806DA880), y(lbl_806DA880), z(lbl_806DA880) {}
+    clFloatCounter() : x(0.0f), y(0.0f), z(0.0f) {}
 #endif
     virtual void _key2();
     float Value();                       /* Tween_GetValue */

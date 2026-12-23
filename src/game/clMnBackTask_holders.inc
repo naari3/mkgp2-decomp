@@ -4,7 +4,7 @@
  * holder destructors are std::auto_ptr's, generated after the
  * constructor whose cleanup names them. The out-of-line clFloatCounter()
  * defined first comes out after them, last in the unit. */
-clFloatCounter::clFloatCounter() : x(lbl_806DA880), y(lbl_806DA880), z(lbl_806DA880) {}
+clFloatCounter::clFloatCounter() : x(0.0f), y(0.0f), z(0.0f) {}
 
 VHolder<clCamera>::~VHolder() throw() {
     delete p;
