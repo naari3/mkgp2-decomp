@@ -6229,11 +6229,9 @@ copies with guessed names. Method that kept every step byte-identical:
 ## Partial views: what is left and why (lane 2, 12-23 04:10Z)
 
 A "partial view" here is a struct in src/game with a `pad`/`unk` array
-member. 164 on 12-23 03:45Z, 131 after this round. Classes:
+member. 164 on 12-23 03:45Z, 127 after this round. Classes:
 
-- Real type already in a header: 37 -> 8. Left: the four kartmove views
-  (KartJumpView, KartFrame, Car, KartPhys = KartMovement; wait for lane 1's
-  declaration pass on those two files), PodiumPose's SceneModel (= LObjList)
+- Real type already in a header: 37 -> 4. Left: PodiumPose's SceneModel (= LObjList)
   and clCSSceneAttract's CourseCamAnim (= clACamera; that file only takes
   mechanical renames), car.cpp's KartItemObj (the C body of ~clCarObject;
   needs a real destructor), KartItem.c's KartDriverJoints (KartDriver from
