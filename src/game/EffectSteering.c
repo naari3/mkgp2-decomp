@@ -320,14 +320,6 @@ typedef struct EffectSteeringResetState {
     float output;
 } EffectSteeringResetState;
 
-typedef struct EffectActionResetState {
-    void *vtable;
-    EffectSteeringResetState *owner;
-    unsigned char pad8[8];
-    int pad_10;
-    int pad_14;
-    int pad_18;
-} EffectActionResetState;
 
 struct EffectInputDelay {
     /* As with Scale/Shake, reset is the second virtual slot (+0x0C). */
@@ -446,15 +438,6 @@ extern "C" int EffectSteering_InitForShake(EffectSteeringScale *self, float dura
     return 1;
 }
 
-/* Exact asm_fn bridges for the contiguous partial-matching range. */
-typedef struct ActionShakeResetState {
-    void *vtable;
-    EffectSteeringResetState *owner;
-    float amp;
-    int period;
-    unsigned char pad10[0x14];
-    float accum;
-} ActionShakeResetState;
 
 
 
@@ -498,13 +481,6 @@ extern "C" int EffectSteering_InitForSplit(EffectSteeringScale *self, int value,
     return 1;
 }
 
-typedef struct ActionSplitResetState {
-    void *vtable;
-    EffectSteeringResetState *owner;
-    unsigned char pad8[4];
-    int pad_C;
-    int pad_10;
-} ActionSplitResetState;
 
 
 
