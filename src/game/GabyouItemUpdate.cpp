@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemTracker.h"
 #include "game/SpriteSlot.h"
@@ -201,7 +202,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
         default:
             break;
         }
-        if (item->kind == 0x43)
+        if (item->kind == ITEM_BLOCK_L)
             JointByName_GetWorldPosition(&jointPosition, &item->sprite, "item2_l_center_joint");
         else
             JointByName_GetWorldPosition(&jointPosition, &item->sprite, "item_m_center_joint");
@@ -312,13 +313,13 @@ void GabyouItem_Update(ItemObject *item)
     switch (item->state) {
     case 0:
         context->active = 1;
-        if (item->kind == 0x43)
+        if (item->kind == ITEM_BLOCK_L)
             SpriteSlot_InitNonLoop(&item->sprite, 0x47);
         else
             SpriteSlot_InitNonLoop(&item->sprite, 0x48);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
         context->u00.matrixEnabled = 1;
-        if (item->kind == 0x43) {
+        if (item->kind == ITEM_BLOCK_L) {
             SpriteSlot_SetJointVisibilityByName(&item->sprite, "item2_l_block_joint", 0x10, 0);
             SpriteSlot_SetJointVisibilityByName(&item->sprite, "item2_hahen_joint", 0x10, 1);
         } else {

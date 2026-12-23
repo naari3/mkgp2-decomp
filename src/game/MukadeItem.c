@@ -68,7 +68,7 @@ void MukadeItem_Tick_HeldAndHoming_3839(ItemObject *item, ItemWorkCommon *state)
     switch (item->step) {
     case 0:
         GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-        if (item->kind == 0x39) state->u00.count = 1;
+        if (item->kind == ITEM_TARAI) state->u00.count = 1;
         else state->u00.count = 3;
         item->step++;
         item->subStep = 0;
@@ -396,7 +396,7 @@ void MukadeItem_Dispatch_3839(ItemObject *item)
     ItemWorkCommon *state = &item->common;
     switch (item->state) {
     case 0:
-        if (item->kind == 0x39) SpriteSlot_InitNonLoop(&item->sprite, 0x3d);
+        if (item->kind == ITEM_TARAI) SpriteSlot_InitNonLoop(&item->sprite, 0x3d);
         else SpriteSlot_InitNonLoop(&item->sprite, 0x3e);
         item->hitPriority = 3;
         item->hitState = 0;
