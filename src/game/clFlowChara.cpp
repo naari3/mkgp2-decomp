@@ -136,7 +136,8 @@ float g_tierCursorPosTable[13][2] = {
 /* HandleConfirm (0x801C393C): character select confirm; picks the next flow state. */
 
 extern "C" {
-extern char *g_pInputState;
+struct InputState;
+extern struct InputState *g_pInputState;
 extern int g_characterId;
 extern int g_gameMode;
 extern PlayerData g_playerData;
@@ -160,7 +161,7 @@ extern void TexMgr_Apply(void *self);
 #include "game/types/InputState.h"
 
 static inline InputState *GetInput(void) {
-    return SINGLETON_INSTANCE((InputState *)g_pInputState);
+    return SINGLETON_INSTANCE(g_pInputState);
 }
 
 #include "game/types/clFlowProcess.h"
@@ -383,13 +384,13 @@ clFlowChara::~clFlowChara() {
     int i;
 
     if ((g_pInputState == 0 ? 0 : g_pInputState) != 0) {
-        char *in;
+        InputState *in;
         if ((in = g_pInputState) == 0) {
             in = 0;
         }
-        *(unsigned char *)(in + 0x4) = 0;
-        *(int *)(in + 0x18) = 0;
-        *(int *)(in + 0x1C) = 0;
+        in->enabled = 0;
+        in->held = 0;
+        in->edge = 0;
     }
     FlowTimer_Set(-1.0f);
     DestroyRumbleController();
@@ -681,7 +682,7 @@ void clFlowChara::Draw() {
 }
 
 int clFlowChara::HandleConfirm() {
-    char *input;
+    InputState *input;
     PlayerData *pd;
     unsigned char flag;
 
@@ -693,7 +694,7 @@ int clFlowChara::HandleConfirm() {
     if ((input = g_pInputState) == 0) {
         input = 0;
     }
-    if (*(int *)(input + 0x18) == 1 || this->timeLeft < 0.0f) {
+    if (input->held == 1 || this->timeLeft < 0.0f) {
         SetRumbleMode(0, 1, 1);
         pd = &g_playerData;
         g_characterId = GetFrameIdxFromVisualIdx(this->selection);

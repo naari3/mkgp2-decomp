@@ -185,7 +185,7 @@ void DemoRace::Draw() {
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
             for (int i = 0; i < 8; i++) {
-                void *kart = GetKartSlotKartVariant(i);
+                KartDriver *kart = GetKartSlotKartVariant(i);
                 if (kart) {
                     KartItem_TriggerStateAction(kart);
                     KartItem_IsAtStartSlot(kart);
@@ -431,8 +431,8 @@ DemoRace::DemoRace(void *desc, int record) {
         g_carObjects[0] = new clCarObject(0, GetKartSlotCharId(slot), x, z, GetCourseStartYaw(), 0, 0, 1, -1, 0, 0);
     else
         g_carObjects[0] = new clCarObject(0, GetKartSlotCharId(slot), x, z, GetCourseStartYaw(), 0, 0, 0, -1, 0, 1);
-    char *render = (char *)g_carObjects[0]->GetDriver();
-    *(int *)(render + 0x238) = 1;
+    KartDriver *render = g_carObjects[0]->GetDriver();
+    render->effectsEnabled = 1;
     KartItem_SetPlayerName(g_carObjects[0]->GetDriver(), &g_playerData);
     g_playerRenderObj = g_carObjects[0]->GetDriver();
     SetPlayerCarObject(g_carObjects[0]);
@@ -464,12 +464,12 @@ DemoRace::DemoRace(void *desc, int record) {
     g_itemSelects[1] = 0;
     g_itemSelects[2] = 0;
     g_itemSelects[3] = 0;
-    char *variant = (char *)GetKartSlotKartVariant(slot);
-    variant[0x2d0] = 1;
+    KartDriver *variant = GetKartSlotKartVariant(slot);
+    variant->localPlayer = 1;
     ItemSelect *select = new ItemSelect(slot, 0);
     g_itemSelects[0] = select;
     (g_carObjects[0])->itemSelect = select;
-    ((KartDriver *)g_carObjects[0]->GetDriver())->itemSelect = g_itemSelects[0];
+    g_carObjects[0]->GetDriver()->itemSelect = g_itemSelects[0];
     if (g_itemChoiceMode == 1) {
         g_itemSelects[0]->AddSlotItem(g_roundItemChoices[0], 1);
         g_itemSelects[0]->AddSlotItem(g_roundItemChoices[1], 1);
