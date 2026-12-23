@@ -1054,16 +1054,10 @@ Mtx44_GetTranslation_RowMajor(&item->position, item->matrix);
 
 
 /* ==== game/ItemObject_DecrementCategoryBudget.c (0x800dae88) ==== */
-typedef struct ItemObject_p12 {
-unsigned char pad_00[8];
-int category;
-unsigned char pad_0C[0x178];
-KartDriver *owner;
-} ItemObject_p12;
 extern void ItemCategoryBudget_Decrement(void *budget, int category);
-void ItemObject_DecrementCategoryBudget(ItemObject_p12 *item) {
+void ItemObject_DecrementCategoryBudget(ItemObject *item) {
 if (item != 0) {
-ItemCategoryBudget_Decrement(item->owner->itemStats, item->category);
+ItemCategoryBudget_Decrement(item->common.driver->itemStats, item->kind);
 }
 }
 
