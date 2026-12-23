@@ -359,7 +359,7 @@ void Item_Tick_HigeMissile(ItemObject *self)
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     rot = self->rotation;
     pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
+    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
     if (sub->fx != 0) {
         Matrix4_Identity(m.m);
         Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 0.5f, m.m, m.m);

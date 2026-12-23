@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/SpriteSlot.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
@@ -69,11 +70,8 @@ void Item_SpawnHitBurstParticles(ItemObject *item, StarWork *work, signed char k
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 #include "game/Item.h"
-extern void JointByName_GetMatrix4x4Transposed();
 #include "game/KartItem.h"
 #include "game/Mtx_TransposeToMtx44.h"
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *, int, float);
-extern void SpriteSlot_SetScale(void *, float);
 
 /* --- extern decls: sda21-referenced data --- */
 
@@ -91,8 +89,6 @@ static const Vec sZeroEndpoint = { 0.0f, 0.0f, 0.0f };
 
 /* --- forward decls --- */
 #include "game/ItemObjectManager.h"
-extern void SpriteSlot_InitNonLoop(void *, int);
-extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
 
 static inline float StarItem_Blend(float a, float b, float t)
 {
@@ -389,12 +385,10 @@ extern void ItemTracker_SetTrackPhase();
 #else /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
 #endif
-extern void JointByName_GetWorldPosition();
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional();
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed();
 
 /* --- extern decls: sda21-referenced data --- */
 

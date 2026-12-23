@@ -1610,3 +1610,5 @@ Offset- or number-style names left alone, and why:
   GetInputManager as returning `struct InputManager *`.
 
 - 2026-12-23 (lane 1): include/game/KartItem.h: KartDriver_GetKartRootMtx returns float *, KartItem_CancelIfNotForced returns int, KartMovement_EquipItem returns unsigned char, KartItem_SetPlayerName takes unsigned short * (the callers' types). About 10 more units use the header. No symbol names changed. Port-patched files touched: RivalRun.cpp, ThinkBoxCreate.cpp, Item.c (its local KartDriver_GetKartRootMtx returns float *).
+
+- 2026-12-23 lane 1: `SpriteSlot_SetTransform` in include/game/SpriteSlot.h now takes `const struct Vec *` (the definition's types); 26 units drop their own declaration and pass `&pos` instead of `(float *)&pos`. Units whose by-value form changes codegen keep their own declaration. Port-patched files touched: src/game/Item_HigeMissile.c, src/game/MukadeItem.c (declaration line and call casts only).

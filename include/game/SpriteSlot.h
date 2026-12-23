@@ -21,7 +21,7 @@ void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, in
 void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 void SpriteSlot_SetPositionFromVec(void *slot, struct Vec *pos);
 void SpriteSlot_SetScale(void *slot, float s);
-void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
+void SpriteSlot_SetTransform(void *slot, const struct Vec *pos, const struct Vec *rot, float scale);
 void SpriteSlot_SetTranslateDxDy(void *slot, float dx, float dy);
 void SpriteSlot_TickAnim(void *slot);
 
