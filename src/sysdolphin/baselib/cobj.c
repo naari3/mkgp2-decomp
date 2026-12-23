@@ -10,14 +10,6 @@ inline double fabs(double f)
 }
 #include "cobj_private.h"
 
-/* This file has its own static copy of functions the header declares extern.
- * Metrowerks accepts that; for other compilers the copy gets a name of its own. */
-#ifndef __MWERKS__
-#define makeProjectionMtx makeProjectionMtx__cobj
-#define HSD_CObjSetScissor HSD_CObjSetScissor__cobj
-#define HSD_CObjSetViewport HSD_CObjSetViewport__cobj
-#endif
-
 int ref_width = 640;
 int ref_height = 480;
 
@@ -293,7 +285,7 @@ bool setupBottomHalfCamera(HSD_CObj* cobj)
     return true;
 }
 
-static inline GXProjectionType makeProjectionMtx(HSD_CObj* cobj, Mtx44 mtx)
+GXProjectionType makeProjectionMtx(HSD_CObj* cobj, Mtx44 mtx)
 {
     GXProjectionType projection_type;
     switch (cobj->projection_type) {
@@ -322,7 +314,7 @@ static inline GXProjectionType makeProjectionMtx(HSD_CObj* cobj, Mtx44 mtx)
     return projection_type;
 }
 
-static inline bool setupOffscreenCamera(HSD_CObj* cobj)
+static bool setupOffscreenCamera(HSD_CObj* cobj)
 {
     Mtx44 mtx;
 
@@ -336,7 +328,7 @@ static inline bool setupOffscreenCamera(HSD_CObj* cobj)
     return true;
 }
 
-static inline bool setupNormalCamera(HSD_CObj* cobj)
+static bool setupNormalCamera(HSD_CObj* cobj)
 {
     GXProjectionType projection_type;
     Mtx44 p;
@@ -826,7 +818,7 @@ void HSD_CObjSetFar(HSD_CObj* cobj, float far)
     }
 }
 
-static inline void HSD_CObjSetScissor(HSD_CObj* cobj, Scissor* scissor)
+void HSD_CObjSetScissor(HSD_CObj* cobj, Scissor* scissor)
 {
     if (cobj == NULL) {
         return;
@@ -846,7 +838,7 @@ void HSD_CObjSetScissorx4(HSD_CObj* cobj, u16 left, u16 right, u16 top,
     cobj->scissor.bottom = bottom;
 }
 
-static inline void HSD_CObjSetViewport(HSD_CObj* cobj, HSD_RectS16* viewport)
+void HSD_CObjSetViewport(HSD_CObj* cobj, HSD_RectS16* viewport)
 {
     if (cobj == NULL) {
         return;
