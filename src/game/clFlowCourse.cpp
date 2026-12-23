@@ -1,5 +1,6 @@
 #ifdef __MWERKS__
 #include "game/clFlow.h"
+#include "game/GameIds.h"
 #include "game/types/CourseSelectEntry.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
@@ -403,7 +404,7 @@ clFlowCourse::clFlowCourse() {
     PreloadResource(0x1DEC); PreloadResource(0x1863);
     PreloadResource(0x18BA); PreloadResource(0x1EC5);
     PreloadResource(0x1EC9); PreloadResource(0x1B12); PreloadResource(0x1B14);
-    if (g_gameMode == 1) SetSyncTarget(0x17); else SetSyncTarget(0x19);
+    if (g_gameMode == GAMEMODE_TA) SetSyncTarget(0x17); else SetSyncTarget(0x19);
     for (int i = 0; i < 18; i++) { slots[i].sprite = 0; slots[i].state = 0; }
     decided = 0; selection = 0; reverse = 0; nextFlow = -1;
     state = 0; advance = 0; timer = 0; scrollX = (CourseZero);
@@ -440,7 +441,7 @@ clFlowCourse::clFlowCourse() {
     prevArrowShown = 0; nextArrowShown = 0;
     for (int i = 0; i < 4; i++) icons[i] = new CourseIcon(i);
     banner = new CourseBanner;
-    if (g_ccClass == 0 && g_gameMode == 2) firstHalfOnly = 1;
+    if (g_ccClass == CCCLASS_50 && g_gameMode == GAMEMODE_VS) firstHalfOnly = 1;
     InputState *raw = g_pInputState;
     if (SINGLETON_INSTANCE(raw)) {
         /* The repeated singleton getter keeps its result in the loaded pointer. */
@@ -464,7 +465,7 @@ clFlowCourse::~clFlowCourse() {
         input->edge = 0;
     }
     FlowTimer_Set((CourseNegativeOne));
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         g_syncCupId = selected;
         g_cupId = FlowCourseCup(selected / 2);
         SetReverseRoundFlag(reverse);
@@ -630,7 +631,7 @@ extern "C" int clFlowCourse_Update(clFlowCourse *self) {
                 SetCourseParams(params->cup, params->longRound, params->variant, self->reverse);
                 int zero = 0;
                 g_roundIndex = self->selection % 2 + (self->reverse ? 4 : zero);
-                if (g_gameMode == 1) self->nextFlow = 0x26; else self->decided = 1;
+                if (g_gameMode == GAMEMODE_TA) self->nextFlow = 0x26; else self->decided = 1;
                 self->timeLeft = (CourseNegativeOne);
                 PlayDecideSE(); g_flowHintFade = -1;
                 self->prevArrowShown = 0; self->nextArrowShown = 0;
@@ -645,7 +646,7 @@ extern "C" int clFlowCourse_Update(clFlowCourse *self) {
             CourseRows_SetState(self, self->selection, 3);
             delete self->pageHintA; delete self->pageHintB;
             self->pageHintA = 0; self->pageHintB = 0; self->timer = 0;
-            if (g_gameMode == 2) {
+            if (g_gameMode == GAMEMODE_VS) {
                 CourseBanner *banner = self->banner;
                 if (banner->state == 3) { banner->state = 0; banner->timer = 0; }
                 self->advance = 1;
@@ -813,7 +814,7 @@ extern "C" int clFlowCourse_Update(clFlowCourse *self) {
     if (self->centerSelected == 1 && self->slots[self->selected].sprite) {
         SetSpritePosition(self->slots[self->selected].sprite, (3.2e+02f), (218.0f));
     }
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         float pageX;
         UpdateRemoteIcons(self, pageX);
         if (self->banner) CourseBanner_Update(self->banner);
@@ -870,7 +871,7 @@ void clFlowCourse::Draw() {
     if (nextArrow != 0 && nextArrowShown) {
         SpriteAnim_Draw(nextArrow);
     }
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         for (j = 0; j < 4; j++) {
             SpriteHandle_DrawOnce(icons[j], icons[j]->layer);
         }

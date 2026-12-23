@@ -6,6 +6,7 @@
  */
 
 #include "game/ConfettiField.h"
+#include "game/GameIds.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/VObj.h"
 #include "game/types/PlayerData.h"
@@ -357,7 +358,7 @@ void clCSResultChallenge::Update() {
         if (this->counter->finishState >= 2) {
             this->t = 0.0f;
             this->state = 1;
-            if (g_cupId == 13 && this->active == 1) {
+            if (g_cupId == CUP_KP_CHALLENGE && this->active == 1) {
                 this->state = 3;
             }
             if (!IsCardValid()) {

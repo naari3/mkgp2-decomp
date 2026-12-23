@@ -4,6 +4,7 @@
  * GC/2.6, non-deferred: static positions precede the RTTI names.
  */
 #include "game/types/RaceHud_support.h"
+#include "game/GameIds.h"
 #include "game/types/clResultTask.h"
 #include "game/CSParts.h"
 #include "game/types/clCSKartModel.h"
@@ -201,7 +202,7 @@ clCSResultGP::clCSResultGP(int ly, int id) : clCTaskInterface(id) {
 }
 
 extern "C" void clCSResultGP_Load(void) {
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         int i;
         for (i = 0; i < 8; i++) {
             KartDriver *k = GetKartSlotKartVariant(i);

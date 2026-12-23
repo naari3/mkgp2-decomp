@@ -1,4 +1,5 @@
 #include "game/ConfettiField.h"
+#include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
@@ -608,7 +609,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     sync = 0;
     if (slot->enabled) {
         switch (g_gameMode) {
-        case 0:
+        case GAMEMODE_GP:
             if (playerActive) {
                 if (cup >= 1 && cup <= 8 && round >= 0 && round <= 7) {
                     item = CardReward_GetItem();
@@ -638,7 +639,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
                 SetTableVariant(1);
             }
             break;
-        case 2:
+        case GAMEMODE_VS:
             if (kart >= 0 && kart <= 3) {
                 item = SyncSlot_GetRecv()->item;
                 if (item <= 0 || item >= 0x115) {
@@ -1146,7 +1147,7 @@ void clCSSceneAccolade::Draw()
             }
             portrait = 0x2B00;
             voice = 0x1ECD;
-            if (g_gameMode == 0) {
+            if (g_gameMode == GAMEMODE_GP) {
                 ok = FaceEffect_GetRes(&portrait, &voice, &extra, slot->slot, slot->character, 0);
             } else {
                 ok = FaceEffect_GetSlotRes(&portrait, &voice, &extra, slot->slot, slot->character);

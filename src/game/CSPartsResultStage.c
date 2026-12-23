@@ -1,4 +1,5 @@
 #include "game/types/c_region.h"
+#include "game/GameIds.h"
 #include "game/types/CSAnimKey.h"
 C_REGION_BEGIN
 /*
@@ -78,7 +79,7 @@ static const int kStageCourseSprites[17][2] = {
 #include "game/types/clCSPartsResultStage.h"
 
 clCSPartsResultStage::clCSPartsResultStage() {
-    if (g_gameMode == 0) {
+    if (g_gameMode == GAMEMODE_GP) {
         mode = 0;
     } else {
         mode = 1;
@@ -89,7 +90,7 @@ clCSPartsResultStage::clCSPartsResultStage() {
     Add(new clCSAnim(kStageCupSprites[cup][mode], 0, 0, kStageCupAnimKeys, 0));
     PreloadResource(kStageCourseSprites[cup][longRound]);
     Add(new clCSAnim(kStageCourseSprites[cup][longRound], 0, 0, kStageCourseAnimKeys, 0));
-    if (g_roundIndex >= 4 && g_gameMode == 0) {
+    if (g_roundIndex >= 4 && g_gameMode == GAMEMODE_GP) {
         PreloadResource(0x15F4);
         Add(new clCSAnim(0x15F4, 0, 0, kStageFinalRoundAnimKeys, 0));
     }

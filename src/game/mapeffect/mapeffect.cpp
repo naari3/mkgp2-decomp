@@ -16,6 +16,7 @@
 
 
 #include "game/SceneFog.h"
+#include "game/GameIds.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/HSD_JObj.h"
@@ -442,11 +443,11 @@ inline clMapEffectDN::clMapEffectDN(clNormal3D *root, int arg) {
         parts->Add(0, 0, new clMoveTex(root, sMoveTexDN));
         parts->Add(2, 2, new clDNFlash(ResolveJointByName(root, "DN_stadium_DNA_all_joint")));
         parts->Add(4, 2, new clDNStartDino(ResolveJointByName(root, "DN_stadium_DNA_all_joint")));
-        if (g_gameMode != 2) {
+        if (g_gameMode != GAMEMODE_VS) {
             parts->Add(0x10, 0x24, new clDNLensflare());
             parts->Add(0x20, 2, new clDNStartCamera(ResolveJointByName(root, "DN_stadium_DNA_all_joint")));
         }
-        if (g_longRoundFlag == 1 && g_cupId != 0x10) {
+        if (g_longRoundFlag == 1 && g_cupId != CUP_DN_CHALLENGE) {
             parts->Add(1, 2, new clDNBress(ResolveJointByName(root, "DN_stadium_DNA_all_joint")));
             parts->Add(0x10, 2, new clWater());
             parts->Add(0, 0, new clReverbCtrl(sReverbDNLong, 1));
@@ -867,7 +868,7 @@ inline void clMapEffectWC::Update() {
     if (parts) {
         parts->Update();
     }
-    if (g_gameMode == 1) {
+    if (g_gameMode == GAMEMODE_TA) {
         if (!done) {
             done = SoundMgr_PlaySE(0x2F);
         }
@@ -1309,35 +1310,35 @@ extern "C" clMapEffect *clMapEffect_CreateForCup(clNormal3D *root, int arg) {
         return 0;
     }
     switch (g_cupId) {
-    case 1:
+    case CUP_MR:
         return new clMapEffectMR(root, arg);
-    case 2:
+    case CUP_DK:
         return new clMapEffectDK(root, arg);
-    case 3:
+    case CUP_WC:
         return new clMapEffectWC(root, arg);
-    case 4:
+    case CUP_PC:
         return new clMapEffectPC(root, arg);
-    case 5:
+    case CUP_KP:
         return new clMapEffectKP(root, arg);
-    case 6:
+    case CUP_RB:
         return new clMapEffectRB(root, arg);
-    case 7:
+    case CUP_YI:
         return new clMapEffectYI(root, arg);
-    case 8:
+    case CUP_DN:
         return new clMapEffectDN(root, arg);
-    case 10:
+    case CUP_DK_CHALLENGE:
         return new clMapEffectDKC();
-    case 11:
+    case CUP_WC_CHALLENGE:
         return new clMapEffectWCC(root, arg);
-    case 12:
+    case CUP_PC_CHALLENGE:
         return new clMapEffectPCC();
-    case 13:
+    case CUP_KP_CHALLENGE:
         return new clMapEffectKPC();
-    case 14:
+    case CUP_RB_CHALLENGE:
         return new clMapEffectRB(root, arg);
-    case 15:
+    case CUP_YI_CHALLENGE:
         return new clMapEffectYI(root, arg);
-    case 16:
+    case CUP_DN_CHALLENGE:
         return new clMapEffectDN(root, arg);
     }
     return 0;

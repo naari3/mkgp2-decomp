@@ -3,6 +3,7 @@
  * The original source was one C++ TU; functions use CSE'd pool bases into the
  * .data/.rodata of this TU, so they have to live together. */
 #include "game/clFlow.h"
+#include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/singleton.h"
@@ -667,7 +668,7 @@ extern "C" int clFlowChara_HandleConfirm(clFlowChara *self) {
         } else {
             SetKartVariant(0);
             flag = 0;
-            if (g_gameMode != 2) {
+            if (g_gameMode != GAMEMODE_VS) {
                 if (pd->volumeFlag == 0) {
                     flag = 1;
                 }
@@ -678,7 +679,7 @@ extern "C" int clFlowChara_HandleConfirm(clFlowChara *self) {
                 flag = 1;
             }
             if (!flag) {
-                if (g_gameMode == 0) {
+                if (g_gameMode == GAMEMODE_GP) {
                     self->result = 0x15;
                 } else {
                     self->result = 0x17;

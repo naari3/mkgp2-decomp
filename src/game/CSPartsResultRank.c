@@ -1,4 +1,5 @@
 #include "game/types/c_region.h"
+#include "game/GameIds.h"
 #include "game/types/CSAnimKey.h"
 C_REGION_BEGIN
 /*
@@ -142,11 +143,11 @@ extern "C" void clCSPartsResultRank_Preload(void) {
 
     PreloadResource(0x1E91);
     PreloadResource(0x1E90);
-    n = (g_gameMode == 2) ? 3 : 5;
+    n = (g_gameMode == GAMEMODE_VS) ? 3 : 5;
     for (i = 0; i < n; i++) {
         PreloadResource(sRankSpriteIds[i]);
     }
-    if (g_gameMode != 2) {
+    if (g_gameMode != GAMEMODE_VS) {
         PreloadResource(0x96A);
     }
     PreloadResource(Cup_GetModelResource(cup, mode));
@@ -156,7 +157,7 @@ clCSPartsResultRank::clCSPartsResultRank() {
     int i;
 
     cup = g_cupId;
-    if (g_gameMode == 0) {
+    if (g_gameMode == GAMEMODE_GP) {
         mode = 0;
     } else {
         mode = 1;
@@ -181,7 +182,7 @@ clCSPartsResultRank::clCSPartsResultRank() {
         Add(new clCSAnim(0x1E90, 0, 0, sPanelKeys, 0));
         Add(new clCSAnim(0x1E90, 3, 0, sPanelKeysB, 0));
         Add(new clCSAnim(0x1E90, 0, 1, sPanelKeysC, 0));
-        if (g_gameMode != 2) {
+        if (g_gameMode != GAMEMODE_VS) {
             PreloadResource(0x96A);
             Add(new clCSAnim(0x96A, 0, 1, sEffectKeys1, 0));
             Add(new clCSAnim(0x96A, 0, 1, sEffectKeys2, 0));

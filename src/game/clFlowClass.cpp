@@ -1,5 +1,6 @@
 /* clFlowClass: deferred original unit, definitions follow reverse text order. */
 #include "game/clFlow.h"
+#include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/types/size_t.h"
@@ -47,7 +48,7 @@ clFlowClass::clFlowClass() {
     PreloadResource(0x1AE0);
     PreloadResource(0x166F);
     sprites[0] = new Sprite(0xE, 1, 0);
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         SetPos(sprites[0], 148.0f, 230.0f);
     } else {
         SetPos(sprites[0], 148.0f, 204.0f);
@@ -71,7 +72,7 @@ clFlowClass::clFlowClass() {
     startX = 0.0f;
     startY = 0.0f;
     fading = 0;
-    if (g_gameMode != 2) {
+    if (g_gameMode != GAMEMODE_VS) {
         extra = new Sprite(0x47, 1, 0);
         count = 4;
     } else {
@@ -91,7 +92,7 @@ clFlowClass::clFlowClass() {
     SetupBgSprites(1);
     FlowTimer_Set((-1.0f));
     InitRumbleController(1);
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         FlowGuide_Open(0x1ADE);
     } else {
         FlowGuide_Open(0x1ADF);
@@ -133,7 +134,7 @@ clFlowClass::~clFlowClass() {
         Sprite_Destroy(self->sprites[0], 1);
         Sprite_Destroy(self->indicator, 1);
         SpriteSystem_ReleaseResources();
-        if (g_gameMode == 2) {
+        if (g_gameMode == GAMEMODE_VS) {
             g_ccClass = (SyncSlot_GetRecv()[1] >> 1) & 3;
         }
 }
@@ -147,15 +148,15 @@ int clFlowClass::Update() {
     case 0: {
         if (!self->sprites[1] && self->elapsed > 3.0f) {
             self->sprites[1] = new Sprite(4,1,0);
-            if (g_gameMode == 2) self->sprites[1]->SetPos(320.0f,230.0f);
+            if (g_gameMode == GAMEMODE_VS) self->sprites[1]->SetPos(320.0f,230.0f);
             else self->sprites[1]->SetPos(320.0f,204.0f);
         }
         if (!self->sprites[2] && self->elapsed > 5.0f) {
             self->sprites[2] = new Sprite(9,1,0);
-            if (g_gameMode == 2) self->sprites[2]->SetPos(491.0f,230.0f);
+            if (g_gameMode == GAMEMODE_VS) self->sprites[2]->SetPos(491.0f,230.0f);
             else self->sprites[2]->SetPos(491.0f,204.0f);
         }
-        if (g_gameMode != 2 && !self->indicatorStarted && self->elapsed > 10.0f) {
+        if (g_gameMode != GAMEMODE_VS && !self->indicatorStarted && self->elapsed > 10.0f) {
             self->indicatorStarted=1;
             self->indicator = new Sprite(0x14, 1, 314.0f, 360.0f);
         }
@@ -175,20 +176,20 @@ int clFlowClass::Update() {
             FlowTimer_Set(self->timeLeft);
             self->left = new Sprite(0x9C, 1, 233.0f, 240.0f);
             self->right = new Sprite(0x9C, 1, 405.0f, 240.0f);
-            SetRumbleOutput(0,1); if (g_gameMode != 2) SetRumbleOutput(1,1);
+            SetRumbleOutput(0,1); if (g_gameMode != GAMEMODE_VS) SetRumbleOutput(1,1);
             self->advance=1;
         }
         break;
     }
     case 1: {
         clInputInterface *player = InputMgr_GetPlayer(GetInputManager(),0);
-        if (g_gameMode != 2) {
+        if (g_gameMode != GAMEMODE_VS) {
             if (player->GetHeld(0x400)) {
                 SetRumbleMode(1,1,1);
                 if (!self->mode) {
                     self->sprites[1]->SetPos(208.0f,204.0f);
                     self->sprites[2]->SetPos(431.0f,204.0f);
-                    g_gameMode=1; FlowGuide_SetText(0x1AE0); FlowModeBanner_SetAnim(0); self->mode=1;
+                    g_gameMode=GAMEMODE_TA; FlowGuide_SetText(0x1AE0); FlowModeBanner_SetAnim(0); self->mode=1;
                     if (self->selection==0) {
                         Sprite_SetupAnim(self->sprites[0],0x14D,1,0); SpriteAnim_SetFlag(self->sprites[0],1);
                         Sprite_SetupAnim(self->sprites[1],2,1,0); SpriteAnim_SetFlag(self->sprites[1],1);
@@ -199,7 +200,7 @@ int clFlowClass::Update() {
                 self->sprites[0]->SetPos(148.0f,204.0f);
                 self->sprites[1]->SetPos(320.0f,204.0f);
                 self->sprites[2]->SetPos(491.0f,204.0f);
-                g_gameMode=0; FlowGuide_SetText(0x1ADF); FlowModeBanner_SetAnim(0); self->mode=0;
+                g_gameMode=GAMEMODE_GP; FlowGuide_SetText(0x1ADF); FlowModeBanner_SetAnim(0); self->mode=0;
             }
         }
         if (input()) {
@@ -394,10 +395,10 @@ int clFlowClass_TickConfirm(clFlowClass *self) {
             input->held = 0;
             input->edge = 0;
         }
-        if (self->selection == 0) g_ccClass = 0;
-        if (self->selection == 1) g_ccClass = 1;
-        if (self->selection == 2) g_ccClass = 2;
-        if (g_gameMode != 2) {
+        if (self->selection == 0) g_ccClass = CCCLASS_50;
+        if (self->selection == 1) g_ccClass = CCCLASS_100;
+        if (self->selection == 2) g_ccClass = CCCLASS_150;
+        if (g_gameMode != GAMEMODE_VS) {
             g_gameMode = self->mode != 0;
             self->result = 13;
             self->count = 3;
