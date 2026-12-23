@@ -7588,6 +7588,11 @@ BgmId (lane 3): the BGM stream ids, named after kBgmDspFilenameTable's
 files, applied to the ClSound_PlayBgmStream / clStream_* callers and
 WeatherSystem's per-cup lists (not in the mkgp2-pc patched files).
 Voice ids (RaceVoice file table) have names but are not applied yet.
+Range checks (lane 2, 12-23): `CUP_COUNT` (17), `CHARA_COUNT` (13) and
+`CCCLASS_COUNT` (3) end their enums for checks written `x >= 17` and the
+like; keep the comparison as written (`>= CUP_COUNT`, not `> CUP_DN_CHALLENGE`),
+so only the spelling changes (`> 16` was not tried). The 15-row
+character tables in clGame.c have no name (13 characters plus two rows).
 
 ## Flags and state numbers (lane 1, 12-23)
 
