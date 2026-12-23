@@ -12,7 +12,6 @@
  * The float pool (.sdata2 0x806DA1A8..) is not owned yet: in the target it
  * starts with " ", "" and then the constructor's four constants, ahead of
  * SetPos's, which this order does not give (docs/thread_tips.md). */
-#pragma cplusplus on
 #include "game/sprite/Sprite.h"
 #include "game/types/FlowPanel.h"
 #include "game/types/TextManager.h"

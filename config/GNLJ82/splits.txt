@@ -3156,7 +3156,7 @@ game/CourseUiTables.c:
 	.text       start:0x801D8D3C end:0x801D8DF8
 	.rodata     start:0x8039EA10 end:0x8039ECC8
 
-game/FlowPanel.c:
+game/FlowPanel.cpp:
 	extab       start:0x800154D0 end:0x80015588
 	extabindex  start:0x8002819C end:0x80028208
 	.text       start:0x801D8DF8 end:0x801DA1C4

@@ -11683,7 +11683,7 @@
     "@824": "@etb_80011E88",
     "@825": "@eti_80026EC4"
   },
-  "src/game/FlowPanel.c": {
+  "src/game/FlowPanel.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
