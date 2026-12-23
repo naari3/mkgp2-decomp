@@ -74,7 +74,7 @@ extern void Vec3_Copy(void *dst, void *src);
 extern float Rand_RangeFloat(float lo, float hi);
 extern void Vec2_RotateX(void *dst, void *src, float a);
 extern void Vec2_RotateY(void *dst, void *src, float a);
-extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
+#include "game/SoundMgr_SE.h"
 extern void Vec3_Scale(float s, void *dst, void *src);
 extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);

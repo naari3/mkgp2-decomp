@@ -26,7 +26,7 @@ extern float Vec3_ToYaw(void *v);
 extern float FAbs_FloatAsDouble(float x);
 extern float Vec3_HorizontalMagnitude(void *v);
 extern void Vec3_ScaleXZ(void *dst, void *src, float s);
-extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
+#include "game/SoundMgr_SE.h"
 extern double sin(double);
 extern double cos(double);
 extern float Vec3_HorizontalYawTo(void *a, void *b);

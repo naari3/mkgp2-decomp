@@ -160,7 +160,7 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w)
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
-extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
+#include "game/SoundMgr_SE.h"
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 #ifdef __MWERKS__
 extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec n, int se, int flag);

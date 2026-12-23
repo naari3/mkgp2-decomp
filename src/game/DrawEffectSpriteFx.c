@@ -396,16 +396,13 @@ typedef struct Carrots {
 } Carrots;
 extern PlayerData g_playerData;
 extern int FaceEffect_GetNameRes(int character, int set, int alt);
-extern int SoundMgr_CountActiveSEInstances(int se);
-extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
-extern void SoundMgr_PlaySE_WithChannel(int, Vec *, int);
+#include "game/SoundMgr_SE.h"
 /* The callee takes the struct by value here: block-scope prototype. */
 #ifdef __MWERKS__
 #define SoundMgr_PlaySE_WithChannel_ByValue__KartPair3ArmUpdate(arg0_, arg1_, arg2_) { extern void SoundMgr_PlaySE_WithChannel(int se, Vec pos, int ch); SoundMgr_PlaySE_WithChannel(arg0_, arg1_, arg2_); }
 #else
 static inline void SoundMgr_PlaySE_WithChannel_ByValue__KartPair3ArmUpdate(int se, Vec pos, int ch) { SoundMgr_PlaySE_WithChannel(se, &pos, ch); }
 #endif
-extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
 extern float Rand_RangeFloatMax(float max);
 extern double sin(double);
 extern double cos(double);

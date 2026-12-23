@@ -13,7 +13,7 @@
 
 
 
-extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
+#include "game/SoundMgr_SE.h"
 
 
 extern CameraView g_drawEffectCamera;
