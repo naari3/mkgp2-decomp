@@ -1,4 +1,5 @@
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/KartItem.h"
 #include "game/clNormal3D.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
@@ -56,7 +57,6 @@ void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXMultVecSR(Mtx m, Vec3f *src, Vec3f *dst);
 float PSVECSquareMag(Vec3f *v);
-const float *KartDriver_GetKartRootMtx(KartDriver *k);
 void TaskBucket_SeekMapAnims(clMapAnimManager *a, int b, int frame);
 void MapAnim_LoadGroup(clMapAnimManager *a, const char *file, int b, clNormal3D *m, const char **names);
 #include "game/LUT_Trig.h"

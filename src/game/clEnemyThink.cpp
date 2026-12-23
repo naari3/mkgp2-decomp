@@ -12,6 +12,7 @@
  * matched with; they keep their C names, which the rest of the game calls.
  */
 #include "game/types/size_t.h"
+#include "game/KartItem.h"
 #include "game/GameIds.h"
 #include "game/types/KartTuningEntry.h"
 #include "game/types/Vec3c.h"
@@ -103,12 +104,10 @@ static inline void ResetEffects(clEnemyThink *self, int category) {
 extern "C" {
 extern unsigned char IsIdle__15clEnemyItemDeguFv(int);
 #include "game/KartAudioChannel.h"
-extern int KartItem_CancelIfNotForced(void *item);
 
 }
 #include "game/ItemEffectBusPrivate.h"
 extern "C" {
-extern float *KartDriver_GetKartRootMtx(void *);
 }
 static inline unsigned char HasFlag(unsigned long long flags, unsigned long long mask) {
     if ((flags & mask) == 0) return 0;
@@ -152,7 +151,6 @@ extern "C" {
 extern int EnemyParam_RollRandRange(void *self);
 extern unsigned int EnemyRun_GetWaypointIndex(void *ctx);
 #include "game/KartItemRender.h"
-extern void KartDriver_RenderTimed(void *driver, int pass, int arg);
 extern void TornadoEffect_SubmitRender(void *item);
 
 }
@@ -202,10 +200,8 @@ void PhysicsState_RenewLine(void *);
 void RenderObj_ToggleLapSegment(void *,int),KartPhysics_UpdateSmoothing(clEnemyRunInterface *);
 KCMatrix *PhysicsState_GetOrientMatrixPtr(void *);
 AIPosition *PhysicsState_GetPositionPtr(void *);
-void *KartDriver_GetJObjRootIfReady(void *);
 void PSMTXMultVec(const void *,const void *,void *),PSVECAdd(const void *,const void *,void *),PSVECScale(const void *,void *,float);
 void CollisionObject_SetPosAndBounds(void *, const void *, const void *, float, float, float);
-void RenderObj_ItemStateMachine_Timed(void *,int,float,float);
 void TornadoEffect_SetTireStrengthAndRate(void *,float,float),TornadoEffect_SetTerrainTypes(void *,int,int);
 unsigned char Terrain_GetGroundHeightWithPenetration(const void *,float *,void *,int *,float);
 void TornadoEffect_SetMatrixRow0_5c(void *,float,float,float),TornadoEffect_SetModelMatrix(void *,const void *),TornadoEffect_Tick(void *,int);
@@ -220,7 +216,6 @@ extern PathManager *g_pathSystem;
 #include "game/types/PathManager.h"
 void GetStartPosition(int, float *, float *, float *);
 #include "game/Debug.h"
-void KartItem_SetParticipantIndex(KartDriver *, int);
 #include "game/clEnemyParam.h"
 int IsTimerModeEnabled();
 }

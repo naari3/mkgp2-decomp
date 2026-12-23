@@ -1608,3 +1608,5 @@ Offset- or number-style names left alone, and why:
   through vtable slot 10 is clInputInterface::Read); InputManager moved to
   include/game/types/InputManager.h, and TestMenuPage.h declares
   GetInputManager as returning `struct InputManager *`.
+
+- 2026-12-23 (lane 1): include/game/KartItem.h: KartDriver_GetKartRootMtx returns float *, KartItem_CancelIfNotForced returns int, KartMovement_EquipItem returns unsigned char, KartItem_SetPlayerName takes unsigned short * (the callers' types). About 10 more units use the header. No symbol names changed. Port-patched files touched: RivalRun.cpp, ThinkBoxCreate.cpp, Item.c (its local KartDriver_GetKartRootMtx returns float *).

@@ -1,4 +1,5 @@
 #include "game/types/WeatherSystem.h"
+#include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 #include "game/types/clCarObject.h"
 #include "game/types/VObj.h"
@@ -725,9 +726,6 @@ extern void CObj_GetEyePosition(void *, void *);
 extern void *GetInputManager(void);
 extern void *InputMgr_GetPlayer(void *mgr, int idx);
 extern void ItemObjectManager_PerFrameUpdate(void *);
-extern float *KartDriver_GetKartRootMtx(void *render);
-extern void KartMovement_ResetOnGoal(void *);
-extern void KartMovement_ResetOnTimeout(void *);
 #include "game/LakituStart.h"
 extern int NokoNokoChallenge_CalcResultText(void *self, int success, int arg);
 extern int *NokoNokoChallenge_GetCoinDivisor(void);
@@ -1185,12 +1183,8 @@ extern "C++" void RRPathFollower::Update(const RRVec3 *pos) {
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern void KartItem_CancelAndQueueDefault(void *render);
-extern void KartItem_CancelIfNotForced(void *render);
-extern unsigned char KartMovement_EquipItem(void *render, int item);
 extern unsigned long OSGetTick(void);
 extern char *RaceContextSlot_GetIfAlive(void *ctx, int slot);
-extern unsigned char RenderObj_UseItem(void *render, int a, int b);
 extern unsigned char Terrain_RaycastWall(RRVec3 *from, RRVec3 *to, RRVec3 *hit, RRVec3 *nrm);
 
 /* --- extern decls: sda21-referenced data --- */

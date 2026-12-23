@@ -1,5 +1,6 @@
 /* ---- BananaTriple_StuckOnDriverTick.c ---- */
 #include "game/types/c_region.h"
+#include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
 C_REGION_BEGIN
@@ -47,7 +48,6 @@ const Vec g_enrakuHeldRotation[1] = {
     { 0.0f, 0.0f, -1.570796f }
 };
 const char g_enrakuEffectJointName[] = "enmaku_effect_joint";
-extern void *KartDriver_GetKartRootMtx(void *);
 extern void Item_PrepareHitRebound(ItemObject *, Vec *, Vec *, unsigned int *);
 #ifdef __MWERKS__
 extern void Vec3_AddNormalizedXZ(ItemObject *, Vec *, Vec);
