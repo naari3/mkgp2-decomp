@@ -1,3 +1,4 @@
+#include "game/MathLib.h"
 /* The three funnel sprites orbit the hand joint until the item is launched. */
 extern void DbgScene_CopyMatrix3x4Transpose();
 
@@ -5,10 +6,6 @@ extern void GabyouItem_BuildLocalTransformFromHandJoint(float, float, float, voi
 extern void ItemObject_DecrementCategoryBudget();
 extern void Item_InitLaunchFromKart(float, float, void *, void *);
 
-extern void Matrix4_Identity();
-extern void Matrix4_Multiply();
-extern void Matrix4_PreMultiplyRotY(float, void *, void *);
-extern void Mtx44_GetTranslation_ColMajor();
 extern void Mtx_TransposeToMtx44();
 extern void SpriteSlot_InitNonLoop();
 extern void SpriteSlot_SetJointVisibilityByName();
@@ -19,8 +16,8 @@ extern void SpriteSlot_TickAnim();
 #pragma use_lmw_stmw on
 void TornadoItem_HoldTick(ItemObject *self)
 {
-    float handMtx[16];
-    float m[16];
+    float handMtx[4][4];
+    float m[4][4];
     TornadoFlightWork *sub = TORNADO_WORK(self);
     int i;
     ItemObject *shot;
@@ -73,8 +70,8 @@ void TornadoItem_HoldTick(ItemObject *self)
             if (shot != 0) {
                 shot->common.aliased = sub->common.aliased;
                 shot->common.aliasKind = sub->common.aliasKind;
-                Mtx44_GetTranslation_RowMajor(&shot->position.x, KartDriver_GetJointByIdx(sub->common.driver, 12));
-                Vec3_Copy(&shot->common.dir.x, &sub->common.dir.x);
+                Mtx44_GetTranslation_RowMajor(&shot->position, KartDriver_GetJointByIdx(sub->common.driver, 12));
+                Vec3_Copy(&shot->common.dir, &sub->common.dir);
                 shot->common.owner = sub->common.owner;
                 shot->common.driver = sub->common.driver;
                 Item_InitLaunchFromKart(1.0f, 0.0f, shot, &sub->common.anchor);
@@ -89,7 +86,7 @@ void TornadoItem_HoldTick(ItemObject *self)
         return;
     }
 
-    Mtx44_GetTranslation_RowMajor(&sub->common.anchor.x, KartDriver_GetJointByIdx(sub->common.driver, 12));
+    Mtx44_GetTranslation_RowMajor(&sub->common.anchor, KartDriver_GetJointByIdx(sub->common.driver, 12));
     GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 0.0f, 1.2f, self, 1);
     Mtx_TransposeToMtx44(handMtx, self->sprite.matrix);
     i = 0;

@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/MathLib.h"
 #include "game/types/ItemObject.h"
 #include "game/types/DossunWork.h"
 #include "game/types/Vec.h"
@@ -19,10 +20,7 @@
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
-extern float Vec3_ToYaw(const Vec *v);
-extern float FAbs_FloatAsDouble(float x);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern float AngleStepTowards_Shortest(float cur, float target, float step);
 
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 
@@ -180,7 +178,6 @@ static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int k
 #endif
 extern void DrawEffect_Cb_ItemBoxBurstSpawner(unsigned char *self);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern float AngleStepForward_OrSnap(float current, float target, float step);
 #ifdef __MWERKS__
 extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float a, float b);
 #else
@@ -482,11 +479,6 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
 extern void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w);
 extern void Dossun_State2_Drop(ItemObject *self, DossunWork *w);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
-extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
-extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
-extern void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
-extern void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);
-extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec *t);
 
 void ItemObject_Tick_Kind3b_Dossun(ItemObject *self)
 {

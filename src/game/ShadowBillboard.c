@@ -1,4 +1,5 @@
 #include "game/types/c_region.h"
+#include "game/MathLib.h"
 C_REGION_BEGIN
 /*
  * playcamera.cpp of the original (the name in its own strings):
@@ -201,14 +202,11 @@ float *CObj_GetViewMatrix_Cached(void *scene);
 void CObj_LinePath_Step(void *cobj, float (*m)[4], float a, float b, float c);
 void CObj_LoadIntoGX(void *cobj, Vec3f *pos);
 void CObj_SetWorldMatrix(void *cobj, float (*m)[4]);
-float FAbs_FloatAsDouble(float x);
 #include "game/Mtx4x4_TransposeTo4x3.h"
 unsigned int PSMTXInverse(float (*src)[4], float (*dst)[4]);
 void PSMTXMultVec(float (*m)[4], Vec3f *src, Vec3f *dst);
 void ShadowBillboard_LerpMtx4x4(struct ShadowBillboard *sb, const float *target, float t);
 unsigned char Terrain_GetGroundHeightWithPenetration(Vec3f *pos, float *out, void *a, void *b, float range);
-void Vec3_Copy(Vec3f *dst, const Vec3f *src);
-void Vec3_Lerp(Vec3f *out, const Vec3f *a, const Vec3f *b, float t);
 void __assert(const char *file, int line, const char *expr);
 double cos(double x);
 double sin(double x);

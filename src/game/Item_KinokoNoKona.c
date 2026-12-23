@@ -75,8 +75,8 @@ static void Item80100828_SpawnAndFade(ItemObject *self, ItemWorkCommon *w)
         if (p != 0) {
             p[0x1DC] = w->aliased;
             *(unsigned int *)(p + 0x1E0) = (unsigned int)w->aliasKind;
-            Vec3_Copy(p + 0xA0, &self->position);
-            Vec3_Copy(p + 0xB8, &self->velocity);
+            Vec3_Copy((Vec *)(p + 0xA0), &self->position);
+            Vec3_Copy((Vec *)(p + 0xB8), &self->velocity);
             *(unsigned int *)(p + 0x180) = (unsigned int)w->owner;
             *(unsigned int *)(p + 0x184) = (unsigned int)w->driver;
         }

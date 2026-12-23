@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/MathLib.h"
 #include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -18,18 +19,9 @@ extern int SoundMgr_CountActiveSEInstances(int se);
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
 extern void SoundMgr_PlaySE_WithChannel(int se, Vec *pos, int ch);
 extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
-extern float BuildOrientationFromYaw(float yaw);
-extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern void Vec2_RotateY(void *dst, void *src, float a);
 #include "game/Mtx_TransposeToMtx44.h"
-#ifdef __MWERKS__
-extern void Mtx44_TransformVec3(void *out, float m[4][4], Vec v);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Mtx44_TransformVec3(void *, float m[4][4], Vec *);
-static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3(out, m, &v); }
+static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec *)out, m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
-#endif
 
 static inline void ApplyTransform(ItemObject *self)
 {

@@ -1,4 +1,6 @@
 #include "game/voice/RaceVoice.h"
+#include "game/Mtx_TransposeToMtx44.h"
+#include "game/MathLib.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
@@ -9,20 +11,8 @@
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"
 
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
-extern void Mtx_TransposeToMtx44(float *dst, void *src);
-extern void Mtx44_Inverse_GaussJordan(float *dst, float *src);
-#ifdef __MWERKS__
-extern void Mtx44_TransformVec3(void *out, float *m, Vec v);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Mtx44_TransformVec3(void *, float *, Vec *);
-static inline void Mtx44_TransformVec3_ByValue(void *out, float *m, Vec v) { Mtx44_TransformVec3(out, m, &v); }
+static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec *)out, m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
-#endif
-extern float Vec3_HorizontalMagnitude(void *v);
-extern void Vec3_ScaleXZ(void *dst, void *src, float s);
-extern void GetSpawnPosition(void *out, float x, float y, float z);
 
 
 static void Hanakuso_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
@@ -66,9 +56,9 @@ static void Hanakuso_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 
 void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
 {
-    float m1[16];
-    float inv[16];
-    float m[16];
+    float m1[4][4];
+    float inv[4][4];
+    float m[4][4];
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -110,7 +100,6 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 1.0f);
 }
 
-extern void Mtx44_GetTranslation_RowMajor(void *out, void *mtx);
 #include "game/ItemAlias.h"
 
 void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
@@ -216,7 +205,7 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             if ((int)self->hitSource == 1) {
-                GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
+                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 4;
@@ -228,7 +217,7 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0) != 0) {
-            GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
+            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             self->state = ITEM_STATE_REACT;
@@ -238,7 +227,7 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
         }
         if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0)) {
             if (landed) {
-                GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
+                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 ItemTracker_ReleaseLock(self);
                 self->hitState = 0;
                 self->state = ITEM_STATE_REACT;
@@ -258,7 +247,6 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
 
 extern void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub);
-extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 
 void Item_Tick_HanakusoBakudan(ItemObject *self)
 {

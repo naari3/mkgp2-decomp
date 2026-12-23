@@ -1,4 +1,5 @@
 #include "game/DrawEffectAccess.h"
+#include "game/MathLib.h"
 #include "game/types/CameraView.h"
 #include "game/types/PeriodTable.h"
 
@@ -25,31 +26,23 @@ extern float KartFxParam_GetConst1p5(void *kart);
 extern float KartFxParam_GetConst1p5(void *driver);
 
 
-extern float Mtx44_GetYawOfPosZ_Padded(void *mtx);
 
 extern CameraView g_drawEffectCamera;
 
-extern int Rand_RangeIntMax(int max);
 
 
-extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 
-extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec *in);
 
 extern double sin(double x);
 
 #include "game/DrawEffectHitFx.h"
 
 
-extern int Rand_RangeInt(int lo, int hi);
 
-extern void Mtx44_Inverse_GaussJordan(float dst[4][4], float src[4][4]);
 
-int Rand_RangeIntMax(int max);
 
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { VfxSlot_SetPositionFromVec(slot, &pos); }
 
-int Rand_RangeInt(int lo, int hi);
 
 static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3(out, m, &v); }
 
@@ -58,11 +51,8 @@ extern void DrawEffect_NoopUpdate(DrawEffect *self);
 double atan2(double, double);
 
 
-extern void Mtx44_Inverse_GaussJordan(float out[4][4], float m[4][4]);
 
-extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 
-extern void Matrix4_PreMultiplyRotY(float angle, float dst[4][4], float src[4][4]);
 
 extern void SoundMgr_PlaySE_Positional(int id, Vec pos, int a);
 
@@ -73,25 +63,13 @@ void SoundMgr_StopSE_OrSpecial(int id, int handle);
 
 double sin(double);
 
-extern float Mtx44_GetPitchOfPosZ_Padded(const void *);
 
-extern void Matrix4_PreMultiplyRotX(float angle, float dst[4][4], float src[4][4]);
 
-extern void Matrix4_PreMultiplyRotZ(float angle, float dst[4][4], float src[4][4]);
 
-#ifdef __MWERKS__
-extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec v);
-#endif
 
-#ifdef __MWERKS__
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec *);
 static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
 #define Mtx44_Translate Mtx44_Translate_ByValue
-#endif
 
-extern void Mtx44_GetTranslation_ColMajor(Vec *, float m[4][4]);
 
 #include "game/ItemObjectManager.h"
 #ifdef __MWERKS__
@@ -119,9 +97,7 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec a0, float a1, float
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
 
-extern float Vec3_ToPitch(const Vec *v);
 
-extern float Vec3_ToYaw(const Vec *v);
 
 
 
@@ -134,34 +110,24 @@ extern float Vec3_ToYaw(const Vec *v);
 
 
 
-#ifdef __MWERKS__
-extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t);
-#else
-#endif
 
 
-extern float Vec3_DistanceSqrt(const Vec *a, const void *b);
 
 #ifdef __MWERKS__
 extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float a, float b);
 #else
 #endif
 
-extern void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);
-
-extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
-
-extern void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
 
 
 
 
-int Rand_RangeIntMax(int);
+
+
 
 extern double atan2(double, double);
 
 
-int Rand_RangeInt(int, int);
 
 
 #ifdef __MWERKS__
@@ -194,7 +160,6 @@ static inline void VfxSlot_SetRotationXYZFromVec_ByValue(void *slot, Vec rot) { 
  * 0x59) that keeps its offset from the kart until its animation ends;
  * variant 1 appears four frames late. ---- */
 
-float Rand_RangeFloatMax(float max);
 
 extern double sin(double);
 
@@ -247,9 +212,7 @@ static inline void updateChild(float *row, DrawEffectLinks *group, DrawEffect *e
  * update of a child sprite: restart its animation when scale and fade it. ---- */
 
 
-extern void Mtx44_Scale_Uniform(float scale, float dst[4][4], float src[4][4]);
 
-extern void Mtx44_GetTranslation_ColMajor(Vec *dst, float src[4][4]);
 
 extern double sin(double angle);
 
@@ -260,7 +223,6 @@ typedef struct { const char *name[4]; } JointTable;
 extern void KartDriver_GetJoint13_WorldPos(Vec *out, void *driver);
 
 
-extern void Mtx_Copy(void *dst, const void *src);
 
 static inline int Flash_AnimDone(DrawEffect *self)
 {

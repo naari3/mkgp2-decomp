@@ -2,6 +2,7 @@
 #define GAME_BANANATRIPLEDISPATCH_PRIVATE_H
 
 #include "game/types/ItemObject.h"
+#include "game/MathLib.h"
 #include "game/types/ItemWorkCommon.h"
 typedef struct BananaState {
     unsigned char matrixEnabled, pad1[2], variant;
@@ -28,14 +29,8 @@ extern void Mtx44_Scale_Uniform(float, float [4][4], float [4][4]);
 extern void Matrix4_PreMultiplyRotX(float, float [4][4], float [4][4]);
 extern void Matrix4_PreMultiplyRotY(float, float [4][4], float [4][4]);
 extern void Matrix4_PreMultiplyRotZ(float, float [4][4], float [4][4]);
-#ifdef __MWERKS__
-extern void Mtx44_Translate(float [4][4], float [4][4], Vec);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Mtx44_Translate(float a0[4][4], float a1[4][4], Vec *);
 static inline void Mtx44_Translate_ByValue(float a0[4][4], float a1[4][4], Vec a2) { Mtx44_Translate(a0, a1, &a2); }
 #define Mtx44_Translate Mtx44_Translate_ByValue
-#endif
 extern void DbgScene_CopyMatrix3x4Transpose(void *, float [4][4]);
 extern void SpriteSlot_TickAnim(void *);
 extern void JointByName_GetWorldPosition(Vec *, void *, char *);

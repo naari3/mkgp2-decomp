@@ -1592,3 +1592,5 @@ Offset- or number-style names left alone, and why:
   calls `g_playerData.Reset(1)`; clFlowCard declares g_playerDataBackup as
   PlayerData instead of char[]. RecordCupClear stays free (its caller sits in
   MiniGame.c's C region), and so do GetStreak and IsCurrentCupStageCleared.
+
+- 2026-12-23 (lane 1): include/game/MathLib.h now declares the MathLib.c functions with the definition's types (Vec * / const Vec * for vectors, float m[4][4] for matrices, GetSpawnPosition(Vec *out, ...), Vec3_Lerp by pointer, with MATHLIB_VEC3_LERP_BY_VALUE selecting the by-value form under MWCC for a unit whose calls pass the vectors by value, used by Item_Kumo.c). About 70 units dropped their own declarations for it; by-value calls of Mtx44_TransformVec3 / Mtx44_Translate / Vec3_Lerp go through the *_ByValue inline wrappers on every compiler. No symbol names changed. Parameter types changed: KartDriver_GetJoint13_WorldPos(Vec *out, ...), AI_CheckTargetInRange(int, const Vec *, const Vec *, float). Port-patched files touched: DrawEffectCoinFx.c, GabyouItem.cpp, GabyouItemHeld.cpp, Item.c, Item_HigeMissile.c, MukadeItem.c.

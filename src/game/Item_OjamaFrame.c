@@ -1,4 +1,7 @@
 #include "game/voice/RaceVoice.h"
+#include "game/Mtx_TransposeToMtx44.h"
+#include "game/DbgScene_CopyMatrix3x4Transpose.h"
+#include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
@@ -12,19 +15,10 @@
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
 
-extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern float BuildOrientationFromYaw(float a);
 extern double cos(double);
 extern double sin(double);
-extern void Mtx_TransposeToMtx44(float *dst, void *src);
-#ifdef __MWERKS__
-extern void Mtx44_TransformVec3(void *out, float *m, Vec v);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Mtx44_TransformVec3(void *, float *, Vec *);
-static inline void Mtx44_TransformVec3_ByValue(void *out, float *m, Vec v) { Mtx44_TransformVec3(out, m, &v); }
+static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec *)out, m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
-#endif
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 
 /* ASSUMED: a compiled-out assertion (the condition cannot be recovered); it
@@ -35,7 +29,6 @@ extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern signed char ItemObject_GetGroundTypeAt(void *, float *outGroundY, int flag);
 extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, void *);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 
 static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -104,7 +97,7 @@ static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub)
 
 void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
 {
-    float m[16];
+    float m[4][4];
     Vec v;
     float t;
 
@@ -157,12 +150,10 @@ extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern void *ItemObject_AllocFromPool(void (*fn)(void));
 #include "game/DrawEffectSpriteFx.h"
 extern void Item_ComputeYawRelativeApproach(float *vel, void *target, float *pos, float *outVel);
-extern float Vec3_ToYaw(float *v);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, float *pos, int flag);
-extern void Vec3_Add_DestFirst(void *, void *, void *);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
 extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, float *normal, int se, int flag);
 extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, void *);
@@ -241,7 +232,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
         localPos = self->position;
         Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self),
                                         (float *)&localPos, (float *)&localVel);
-        self->rotation.y = Vec3_ToYaw(&self->velocity.x);
+        self->rotation.y = Vec3_ToYaw(&self->velocity);
         sePos3 = self->position;
         SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos3, 0);
         ItemTracker_SetTrackPhase(self, 0);
@@ -258,7 +249,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         if ((int)self->hitSource == 1) {
-            Vec3_Add_DestFirst(&self->velocity.x, &self->velocity.x, &self->hitImpulse.x);
+            Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
             self->velocity.x *= 0.2f;
             self->velocity.z *= 0.2f;
             self->velocity.y = 2.0f;
@@ -309,24 +300,11 @@ extern unsigned char *DrawEffect_SpawnDirect(void (*cb)(void *));
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
 extern void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
-extern float Vec3_PitchTo(void *a, void *b);
-extern float Vec3_HorizontalYawTo(void *from, void *to);
-extern void Matrix4_Identity(Mtx44 *m);
-extern void Mtx44_Scale_Uniform(float s, Mtx44 *dst, Mtx44 *src);
-extern void Matrix4_PreMultiplyRotZ(float a, Mtx44 *dst, Mtx44 *src);
-extern void Matrix4_PreMultiplyRotX(float a, Mtx44 *dst, Mtx44 *src);
-extern void Matrix4_PreMultiplyRotY(float a, Mtx44 *dst, Mtx44 *src);
-extern void Mtx44_Translate(Mtx44 *dst, Mtx44 *src, Vec *v);
-extern void DbgScene_CopyMatrix3x4Transpose(void *dst, Mtx44 *src);
-extern void Vec3_Copy(void *dst, void *src);
-extern void Mtx_Copy(void *dst, void *src);
 
 extern CameraView g_drawEffectCamera;
 
@@ -428,16 +406,16 @@ void Item_Tick_OjamaFrame(ItemObject *self)
     cam = &g_drawEffectCamera.eye;
     pitch = Vec3_PitchTo(&self->position, cam);
     yaw = Vec3_HorizontalYawTo(&self->position, cam);
-    Matrix4_Identity(&m);
-    Mtx44_Scale_Uniform(self->scale, &m, &m);
-    Matrix4_PreMultiplyRotZ(self->rotation.z, &m, &m);
-    Matrix4_PreMultiplyRotX(pitch, &m, &m);
-    Matrix4_PreMultiplyRotY(yaw, &m, &m);
+    Matrix4_Identity(m.m);
+    Mtx44_Scale_Uniform(self->scale, m.m, m.m);
+    Matrix4_PreMultiplyRotZ(self->rotation.z, m.m, m.m);
+    Matrix4_PreMultiplyRotX(pitch, m.m, m.m);
+    Matrix4_PreMultiplyRotY(yaw, m.m, m.m);
     tp = self->position;
-    Mtx44_Translate(&m, &m, &tp);
-    DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, &m);
+    Mtx44_Translate(m.m, m.m, &tp);
+    DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m.m);
     if (sub->fx != 0) {
-        Vec3_Copy(sub->fx + 0x8C, &self->position);
+        Vec3_Copy((Vec *)(sub->fx + 0x8C), &self->position);
         Mtx_Copy(sub->fx + 0x48, self->sprite.matrix);
         if (self->sprite.animated != 0) {
             *(float *)(sub->fx + 0x2C) = self->sprite.alpha;

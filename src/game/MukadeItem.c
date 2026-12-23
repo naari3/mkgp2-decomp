@@ -1,13 +1,11 @@
 #include "game/voice/RaceVoice.h"
+#include "game/MathLib.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/clGame.h"
 
-extern float AngleStepTowards_Shortest(float, float, float);
-extern float BuildOrientationFromYaw(float);
 extern void *DrawEffect_SpawnDirect();
 extern unsigned char FinalLapCoinJump_CheckActiveForObject();
-extern void GetSpawnPosition(Vec *, float, float, float);
 #include "game/ItemAlias.h"
 extern void ItemHit_Dispatch();
 extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
@@ -17,15 +15,10 @@ extern int KartCharacterParam_GetIdentityIndex();
 extern float KartFxParam_GetConst1p5();
 extern void KartItem_ApplyEffectToTarget();
 extern int KartItem_QueryEffectStateFromIse();
-extern void Mtx44_GetTranslation_RowMajor();
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional();
-extern void Vec3_Add_DestFirst();
-extern void Vec3_Copy();
-extern void Vec3_Lerp(void *, void *, void *, float);
-extern void Vec3_Subtract_DestFirst();
 extern double sin(double);
 extern unsigned int Effect_KartJoint15_Res7B_Update[];
 extern const float g_mukadeHeadHeights[];
@@ -47,7 +40,6 @@ extern void Item_RenderCharacterScaledFromJoint12(void *item, const void *offset
 extern float KartCharacterParam_GetVfxBindHeightOffset();
 extern void KartDriver_TransformWorldToLocalY0();
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed();
-extern float Vec3_ToYaw();
 extern const Vec g_mukadeBindOffset;
 extern const Vec g_mukadeBindRotation;
 extern void ItemObject_DecrementCategoryBudget();
@@ -148,7 +140,7 @@ void MukadeItem_Tick_HeldAndHoming_3839(ItemObject *item, ItemWorkCommon *state)
                 {
                     char *fx = DrawEffect_SpawnDirect(Effect_KartJoint15_Res7B_Update);
                     if (fx != 0) {
-                        Vec3_Copy(fx + 0x8c, &item->position);
+                        Vec3_Copy((Vec *)(fx + 0x8c), &item->position);
                         *(float *)(fx + 0xb0) = item->scale;
                         *(void **)(fx + 0x11c) = state->target;
                     }

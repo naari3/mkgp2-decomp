@@ -1,3 +1,4 @@
+#define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/voice/RaceVoice.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"

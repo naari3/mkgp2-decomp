@@ -313,7 +313,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
             SoundMgr_PlaySE_Positional(0x94, &se0, 0);
             e = DrawEffect_SpawnDirect(Effect_KartAttach_Res59_Update);
             if (e) {
-                Vec3_Copy(e + 0x8C, &self->position);
+                Vec3_Copy((Vec *)(e + 0x8C), &self->position);
                 *(int *)(e + 0x11C) = (int)sub->target;
                 if (self->mode == 0) {
                     *(int *)(e + 0x10) = 1;
@@ -331,7 +331,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
             SoundMgr_PlaySE_Positional(0x94, &se4, 0);
             e = DrawEffect_SpawnDirect(Effect_KartAttach_Res59_Update);
             if (e) {
-                Vec3_Copy(e + 0x8C, &self->position);
+                Vec3_Copy((Vec *)(e + 0x8C), &self->position);
                 *(int *)(e + 0x11C) = (int)sub->target;
                 if (self->mode == 0) {
                     *(int *)(e + 0x10) = 1;
@@ -419,7 +419,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self)
                         *(int *)(o + 0x1E0) = w->aliasKind;
                         *(int *)(o + 0x180) = (int)w->owner;
                         *(int *)(o + 0x184) = (int)w->driver;
-                        Vec3_Copy(o + 0x190, &w->dir);
+                        Vec3_Copy((Vec *)(o + 0x190), &w->dir);
                     }
                 }
             }

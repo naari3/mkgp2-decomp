@@ -1,4 +1,6 @@
 #include "game/types/c_region.h"
+#include "game/Mtx_TransposeToMtx44.h"
+#include "game/MathLib.h"
 #pragma cplusplus on
 #include "game/voice/RaceVoice.h"
 #include "game/types/clHitReaction.h"
@@ -25,25 +27,9 @@ extern void VfxSlot_BindResource(void *slot, int res);
 extern void VfxSlot_SetMatrixSourceEnabled(void *slot, int enabled);
 extern void VfxSlot_SetRotationXYZFromVec(void *slot, const Vec *rot);
 extern void VfxSlot_SetRotationXYZ(void *slot, float x, float y, float z);
-extern float BuildOrientationFromYaw(float yaw);
-extern void Mtx_TransposeToMtx44(void *, const void *);
-extern void Matrix4_Identity(float m[4][4]);
-extern void Matrix4_PreMultiplyTranslation(float x, float y, float z, float dst[4][4], float src[4][4]);
-extern void Matrix4_Multiply(float a[4][4], float b[4][4], float out[4][4]);
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 extern unsigned char FinalLapCoinJump_CheckActiveForObject_p28(void *driver);
 extern void *KartDriver_GetKartRootMtx(void *driver);
-extern void Mtx44_GetTranslation_RowMajor(const void *, const void *);
-extern void Vec3_Copy(Vec *dst, const Vec *src);
-extern void Vec3_Add_DestFirst(Vec *dst, const Vec *a, const Vec *b);
-extern void Vec3_Subtract_DestFirst(Vec *dst, const Vec *a, const Vec *b);
-extern float Vec3_Magnitude_Wrapper(const Vec *v);
-extern void Vec3_Scale(float scale, Vec *dst, const Vec *src);
-extern float Rand_RangeFloat(float lo, float hi);
-extern void Vec2_RotateX(Vec *out, const Vec *in, float angle);
-extern void Vec2_RotateY(Vec *out, const Vec *in, float angle);
-extern void Vec2_RotateZ(Vec *out, const Vec *in, float angle);
-extern void GetSpawnPosition(Vec *out, float x, float y, float z);
 extern void *KartDriver_GetJointByIdx(void *driver, int idx);
 static inline void DrawEffect_TickTimer(unsigned int *t)
 {
@@ -51,8 +37,6 @@ if (*t != 0) {
 (*t)--;
 }
 }
-extern float Vec3_HorizontalMagnitude(const Vec *v);
-extern void Vec3_ScaleXZ(Vec *dst, const Vec *src, float s);
 void Item_ComputeBiasedTargetPos(Vec *out, const Vec *target, KartDriver *driver)
 {
 Vec kartPos;
@@ -119,12 +103,10 @@ Vec3_Add_DestFirst(pos, pos, &step);
 
 /* ==== game/Item.c (0x800d8ff0) ==== */
 typedef unsigned char u8;
-extern void Vec3_Subtract_DestFirst(Vec *out, const Vec *a, const Vec *b);
 extern u8 g_finalLapCoinJumpEnabled;
 extern int ItemAlias_HitRemapLookup(int alias);
 extern int ItemAlias_DestToSource(int alias, int zero);
 extern u8 ItemAliasTable_LookupSlotIndex(u8 source);
-extern float BuildOrientationFromYaw(float angle);
 void Item_PrepareHitRebound(ItemObject *item, Vec *rebound, Vec *oldPosition,
 int *state)
 {
@@ -233,8 +215,6 @@ return 0;
 #pragma cplusplus off
 C_REGION_BEGIN
 extern unsigned char FinalLapCoinJump_CheckActiveForObject_p2(void *driver);
-extern float FAbs_FloatAsDouble(float x);
-extern void Vec3_ScaleXZ(Vec *out, const Vec *in, float s);
 int Item_OrbitAnchorKart(ItemObject *self, Vec *off, void *keep, float dYaw, float dPitch)
 {
 ItemObject *anchor;
@@ -305,7 +285,6 @@ extern void *WarpDashMgr_GetInstance(unsigned char side);
 extern int WarpZone_FindContaining(void *manager, float x, float y, float z);
 extern int WarpZone_FindContainingOBB(void *manager, float x, float y, float z);
 extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int mode);
-extern float Vec3_ToPitch(const Vec *v);
 int Item_AdvanceProjectileGravity(ItemObject *item, float *height,
 float targetHeight, float heightStep,
 float gravity)
@@ -454,7 +433,6 @@ extern void DrawEffect_TrailDot_Spawn(const Vec *position, const Vec *velocity,
 signed char effect, const Vec *normal);
 extern void Vec3_OrthoProjectThenScaleByLen(Vec *out, const Vec *velocity,
 const Vec *normal);
-extern float Vec3_ToYaw(const Vec *v);
 extern unsigned char ItemObject_RaycastWallStub(Vec *from, Vec *to,
 Vec *hitPosition, Vec *normal);
 void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect)
@@ -543,13 +521,10 @@ item->scale = (0.9f) * item->scale + (0.1f) * scalar;
 
 /* ==== game/ItemHoming.c (0x800d9d74) ==== */
 #include "game/types/Float3.h"
-extern float Vec3_HorizontalYawTo(const Vec *from, const Vec *to);
-extern void Vec2_RotateY(Vec *out, const Vec *in, float yaw);
 extern unsigned char ItemObject_RaycastWallStub(Vec *from, Vec *to,
 Vec *hit, Vec *normal);
 #include "game/clGame.h"
 extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *context, int index);
-extern float Vec3_HorizontalDistance(const Vec *a, const Vec *b);
 extern Float3 g_homingProbeDistances[];
 extern Float3 g_homingTurnFactors[];
 static inline float ItemHoming_GetTargetYaw(const Vec *origin, void *driver)
@@ -706,8 +681,6 @@ GetSpawnPosition(&item->velocity, (0.0f), (0.0f),
 }
 
 /* ==== game/ItemLaunch.c (0x800da1e4) ==== */
-extern void Mtx44_Inverse_GaussJordan(void *, const void *);
-extern void Mtx44_TransformVec3(Vec *out, const void *matrix, const Vec *in);
 static inline void BendLaunchVelocity(Vec *velocity, Vec position,
 float yaw, float length, float bend)
 {
@@ -737,7 +710,7 @@ Vec2_RotateX(velocity, velocity, bend);
 Vec2_RotateY(velocity, velocity, heightA);
 }
 static inline void ClampLaunchPosition(ItemObject *self, void *kart, Vec position,
-float *matrix, float *inverse)
+float matrix[4][4], float inverse[4][4])
 {
 Vec localPosition;
 Vec transformCopy1;
@@ -753,8 +726,8 @@ Mtx44_TransformVec3(&self->position, matrix, &transformCopy2);
 }
 void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin)
 {
-float inverse[16];
-float matrix[16];
+float inverse[4][4];
+float matrix[4][4];
 Vec jointRelative;
 if (self != 0) {
 self->sprite.alpha = (1.0f);
@@ -785,9 +758,6 @@ typedef float Matrix3x4[3][4];
 extern void GabyouItem_BuildOrUpdateAttachTransform_p8(Matrix4 out,
 void *attachment,
 void *driver);
-extern void Matrix4_Identity(Matrix4 out);
-extern void Mtx44_Scale_Uniform(float scale, Matrix4 out, const Matrix4 in);
-extern void Matrix4_PreMultiplyRotY(float yaw, Matrix4 out, const Matrix4 in);
 void Item_RenderFlyingFromKart(ItemObject *item, void *attachment,
 int mode, float height, float yaw, float scale)
 {
@@ -875,12 +845,6 @@ Item_RenderCharacterScaledFromJoint12(item, *offset, *euler, mode, scale);
 #endif
 
 /* ==== game/ItemHandheldRender.c (0x800da890) ==== */
-extern void Mtx44_GetTranslation_ColMajor(Vec *, const Matrix4);
-extern void Matrix4_Copy(Matrix4 out, const Matrix4 in);
-extern void Mtx44_Translate(float out[4][4], float in[4][4], const Vec *offset);
-extern void Matrix4_Identity(Matrix4);
-extern void Matrix4_PreMultiplyRotX(float, Matrix4 out, const Matrix4 in);
-extern void Matrix4_PreMultiplyRotZ(float, Matrix4 out, const Matrix4 in);
 void Item_RenderHandheldByCharacter(ItemObject *item,
 const Vec *offset, const Vec *rotation,
 int mode, float baseScale)
@@ -967,7 +931,6 @@ Mtx44_GetTranslation_RowMajor(&item->position, item->sprite.matrix);
 /* ==== game/GabyouItem.c (0x800dabbc) ==== */
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
-extern void Matrix4_Identity(float [4][4]);
 static inline void GabyouItem_Grow(ItemObject *item, float rate)
 {
 float maximum = 1.0f;
@@ -1055,13 +1018,12 @@ ItemCategoryBudget_Decrement(item->common.driver->itemStats, item->kind);
 }
 
 /* ==== game/ItemHitPropagation.c (0x800daebc) ==== */
-typedef struct HitMtx44 { float m[16]; } HitMtx44;
+typedef struct HitMtx44 { float m[4][4]; } HitMtx44;
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/HitItem.h"
 extern void ItemHit_Dispatch(ItemObject *item, signed char mode,
 Vec *position, KartDriver *driver);
 #include "game/ItemEffectBus.h"
-extern float Vec3_DistanceSqrt(const Vec *a, const Vec *b);
 extern const Vec g_hitPropagateZero;
 static inline unsigned char HitEffect_HasProtected(const ItemEffectBus *effects)
 {
@@ -1150,10 +1112,10 @@ driver = slot->ownerKart;
 if (excluded != 0 && excluded == driver) {
 continue;
 }
-Mtx_TransposeToMtx44(&matrix, KartDriver_GetKartRootMtx(driver));
+Mtx_TransposeToMtx44(matrix.m, KartDriver_GetKartRootMtx(driver));
 position = g_hitPropagateZero;
 origin = position;
-Mtx44_TransformVec3(&position, &matrix, &origin);
+Mtx44_TransformVec3(&position, matrix.m, &origin);
 if (Vec3_DistanceSqrt(&item->position, &position) < radius) {
 classification = HitDriver_Classify((const KartDriver *)driver);
 switch (classification) {
@@ -1202,12 +1164,6 @@ item->common.launch = 1;
 }
 
 /* ==== game/ItemGroundExplosion.c (0x800db3c0) ==== */
-extern float Vec3_ToYaw(const Vec*);
-extern void GetSpawnPosition(Vec*, float, float, float);
-extern void Vec2_RotateY(Vec*, const Vec*, float);
-extern void Vec2_RotateX(Vec*, const Vec*, float);
-extern void Vec3_Subtract_DestFirst(Vec*, const Vec*, const Vec*);
-extern float Rand_RangeFloat(float, float);
 #include "game/DrawEffectHitFx.h"
 extern void Effect_KartJoint12_3Stage_Update(void);
 extern void SoundMgr_PlaySE_Positional(unsigned int sound, const Vec *position,
@@ -1315,7 +1271,6 @@ Vec3_Copy(out, &approach);
 
 /* ==== game/ItemTrackedHomingState.c (0x800db864) ==== */
 static inline float ItemTrackedHoming_GetGain(ItemObject *item) { return item->common.gain; }
-extern void Vec3_ScaleXZ(Vec *out, const Vec *in, float scale);
 int Item_AdvanceTrackedHomingState(ItemObject *item, Vec *velocity,
 float step)
 {
@@ -1459,7 +1414,6 @@ struct KartHelper;
 struct clNormal3D;
 struct TireFX;
 extern unsigned char GabyouItem_BuildOrUpdateAttachTransform_rodata_8032D9C8[];
-extern float Mtx44_GetYawOfPosZ_Padded(void *mtx);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(void *slot, float scale);
 extern void SpriteSlot_TickAnim(void *slot);
@@ -1707,7 +1661,7 @@ return 0;
 }
 
 /* ==== game/KartDriver_GetJoint13_WorldPos.c (0x800dc690) ==== */
-void KartDriver_GetJoint13_WorldPos(float *out, void *driver)
+void KartDriver_GetJoint13_WorldPos(Vec *out, void *driver)
 {
 Mtx44_GetTranslation_RowMajor(out, KartDriver_GetJointByIdx(driver, 0xd));
 }
@@ -1858,12 +1812,6 @@ extern void *memcpy(void *dst, const void *src, size_t n);
 extern void HitMessageOverlay_Show(void *owner, void *kart, int flag);
 extern void KartSlot_RecordItemHit(void *kart, int kind, unsigned char cls);
 extern int JointByName_GetWorldPosition(Vec *out, void *slot, const char *name);
-extern void Vec3_Subtract_DestFirst(Vec *dst, const Vec *a, const Vec *b);
-extern void Vec3_Add_DestFirst(Vec *dst, const Vec *a, const Vec *b);
-extern float Vec3_Magnitude_Wrapper(const Vec *v);
-extern float Vec3_HorizontalMagnitude(const Vec *v);
-extern void Vec3_Scale(float s, Vec *dst, const Vec *src);
-extern void Vec3_ScaleXZ(Vec *dst, const Vec *src, float s);
 extern DrawEffect *DrawEffect_SpawnByType(unsigned char type);
 }
 

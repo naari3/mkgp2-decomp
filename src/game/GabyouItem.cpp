@@ -5,38 +5,21 @@
  * the scale expression so it remains a temporary across the magnitude call.
  */
 #include "game/voice/RaceVoice.h"
+#include "game/MathLib.h"
+#include "game/Mtx_TransposeToMtx44.h"
 #include "game/types/DrawEffect.h"
 #include "game/types/ItemObject.h"
 #include "game/types/Vec.h"
 #include "game/KartItem.h"
 #include "game/clGame.h"
-struct GabyouReturnMatrix { float m[16]; };
+struct GabyouReturnMatrix { float m[4][4]; };
 struct GabyouReturnTable { float value[11]; };
 extern "C" {
-void Mtx_TransposeToMtx44(GabyouReturnMatrix *, const void *);
-void Mtx44_GetTranslation_ColMajor(Vec *, const GabyouReturnMatrix *);
-float Vec3_ToYaw(const Vec *);
-float Vec3_HorizontalYawTo(const Vec *, const Vec *);
-double FAbs_FloatAsDouble(float);
-void Vec3_Subtract_DestFirst(Vec *, const Vec *, const Vec *);
-void Mtx44_Inverse_GaussJordan(GabyouReturnMatrix *, const GabyouReturnMatrix *);
-#ifdef __MWERKS__
-void Mtx44_TransformVec3(Vec *, const GabyouReturnMatrix *, Vec);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Mtx44_TransformVec3(Vec *, const GabyouReturnMatrix *, Vec *);
-static inline void Mtx44_TransformVec3_ByValue(Vec *a0, const GabyouReturnMatrix *a1, Vec a2) { Mtx44_TransformVec3(a0, a1, &a2); }
+static inline void Mtx44_TransformVec3_ByValue(Vec *a0, float a1[4][4], Vec a2) { Mtx44_TransformVec3(a0, a1, &a2); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
-#endif
-float Vec3_Magnitude_Wrapper(const Vec *);
-void Vec3_Scale(float, Vec *, const Vec *);
-void GetSpawnPosition(Vec *, float, float, float);
 int KartCharacterParam_GetIdentityIndex(void *);
 float KartFxParam_GetConst1p5(void *);
 void Item_DecayVelocityScalar(void *, float);
-float AngleStepTowards_Shortest(float, float, float);
-float Vec3_PitchTo(const Vec *, const Vec *);
-float BuildOrientationFromYaw(float);
 unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
 extern const GabyouReturnTable g_gabyouReturnRadius = { { 3.5f, 4.0f, 2.5f, 3.0f, 3.5f, 3.0f, 3.0f, 3.0f, 4.0f, 4.0f, 2.0f } };
 
@@ -88,13 +71,6 @@ void ItemTracker_ReleaseLock(ItemObject *);
 void SoundMgr_PlaySE_Positional(int,Vec,int);
 void Effect_HitFlash_Update(void *);
 DrawEffect *DrawEffect_SpawnDirect(void (*)(void *));
-void Vec3_Copy(Vec *,const Vec *);
-float Rand_RangeFloat(float,float);
-void GetSpawnPosition(Vec *,float,float,float);
-void Vec2_RotateX(Vec *,const Vec *,float);
-void Vec2_RotateY(Vec *,const Vec *,float);
-void Mtx44_GetTranslation_RowMajor(Vec *,void *);
-float Vec3_DistanceSqrt(const Vec *,const Vec *);
 #ifdef __MWERKS__
 void Item_ComputeYawRelativeApproach(Vec *,void *,Vec,Vec);
 #else
@@ -103,16 +79,10 @@ extern void Item_ComputeYawRelativeApproach(Vec *, void *, Vec *, Vec *);
 static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *a0, void *a1, Vec a2, Vec a3) { Item_ComputeYawRelativeApproach(a0, a1, &a2, &a3); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 #endif
-float Vec3_ToYaw(const Vec *);
-void Vec3_Add_DestFirst(Vec *,const Vec *,const Vec *);
 int Item_CheckWallCollision(ItemObject *,Vec *,void *);
-float BuildOrientationFromYaw(float);
 int Item_AdvanceProjectileSimple(float, float, ItemObject *, float *);
-float Vec3_ToPitch(const Vec *);
-float AngleStepTowards_Shortest(float,float,float);
 double sin(double);
 int Item_AdvanceFallingDrop(ItemObject *, float, int *, float *);
-float Vec3_Magnitude_Wrapper(const Vec *);
 #ifdef __MWERKS__
 void DrawEffect_ItemHitOriented_Spawn(Vec,Vec,int);
 #else
@@ -129,8 +99,6 @@ extern float Item_ProbeForwardGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeForwardGroundPitch_ByValue(Vec a0, float a1, float a2, float a3) { return Item_ProbeForwardGroundPitch(&a0, a1, a2, a3); }
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
 #endif
-float AngleStepForward_OrSnap(float,float,float);
-void Vec3_Scale(float, Vec *, const Vec *);
 }
 
 static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCommon *context, int kind, float angle)
@@ -159,13 +127,9 @@ static void InitializeParticle(DrawEffect *effect, ItemObject *item, ItemWorkCom
 /* Tick state dispatch. Local views contain only the observed object fields. */
 extern "C" {
 void SpriteSlot_InitNonLoop(void *, int);
-void GetSpawnPosition(Vec *, float, float, float);
-void Vec3_Subtract_DestFirst(Vec *, const Vec *, const Vec *);
-void Vec3_Add_DestFirst(Vec *, const Vec *, const Vec *);
 int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
 int Item_OrbitAnchorKart(ItemObject *, Vec *, unsigned int, float, float);
 void Item_DecayVelocityScalar(void *, float);
-float AngleStepTowards_Shortest(float, float, float);
 void ItemObject_DecrementCategoryBudget(ItemObject *);
 #ifdef __MWERKS__
 void SpriteSlot_SetTransform(void *, Vec, Vec, float);
@@ -250,8 +214,8 @@ void GabyouItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
     GabyouReturnTable radius;
     Vec hand;
     float yaw;
-    Mtx_TransposeToMtx44(&world, KartDriver_GetJointByIdx(context->target, 15));
-    Mtx44_GetTranslation_ColMajor(&hand, &world);
+    Mtx_TransposeToMtx44(world.m, KartDriver_GetJointByIdx(context->target, 15));
+    Mtx44_GetTranslation_ColMajor(&hand, world.m);
     switch (item->step) {
     case 0: {
         yaw = Vec3_ToYaw(&item->velocity);
@@ -261,8 +225,8 @@ void GabyouItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
                 break;
             Vec3_Subtract_DestFirst(&item->position, &item->position, &item->velocity);
         }
-        Mtx44_Inverse_GaussJordan(&inverse, &world);
-        Mtx44_TransformVec3(&context->anchor, &inverse, item->position);
+        Mtx44_Inverse_GaussJordan(inverse.m, world.m);
+        Mtx44_TransformVec3(&context->anchor, inverse.m, item->position);
         if (context->anchor.y < 0.0f)
             context->anchor.y = 0.0f;
         float reciprocal = 1.0f / Vec3_Magnitude_Wrapper(&context->anchor);
@@ -288,7 +252,7 @@ void GabyouItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
         }
     }
     Item_DecayVelocityScalar(item, KartFxParam_GetConst1p5(context->target));
-    Mtx44_TransformVec3(&item->position, &world, context->anchor);
+    Mtx44_TransformVec3(&item->position, world.m, context->anchor);
     item->rotation.y = AngleStepTowards_Shortest(item->rotation.y,
         Vec3_HorizontalYawTo(&item->position, &hand), 0.17453289f);
     item->rotation.x = AngleStepTowards_Shortest(item->rotation.x,
@@ -304,12 +268,6 @@ extern "C" {
 signed char ItemObject_GetGroundTypeAt(Vec, float *, int);
 #else
 #endif
-void Mtx44_GetTranslation_RowMajor(Vec *, void *);
-void Vec3_Subtract_DestFirst(Vec *, const Vec *, const Vec *);
-void Vec3_Copy(Vec *, const Vec *);
-void GetSpawnPosition(Vec *, float, float, float);
-void Vec3_Add_DestFirst(Vec *, const Vec *, const Vec *);
-float BuildOrientationFromYaw(float);
 void Item_DecayVelocityScalar(void *, float);
 unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
 

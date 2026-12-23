@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/DrawEffectAccess.h"
 #include "game/types/ItemObject.h"
@@ -139,7 +140,6 @@ void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *w)
  * smoke ring). Hits steal or knock the target per the ItemCollision result,
  * walls bounce it, and a planted shell ends when its hit entry expires. */
 
-extern float Vec3_ToYaw(const Vec *v);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
 extern void SpriteSlot_SetScale(void *slot, float s);
@@ -470,7 +470,6 @@ extern void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWor
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void JointByName_GetMatrix4x4Transposed(float dst[4][4], void *slot, const char *name);
-extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 
 static inline void ChainShell_FallAndFade(ItemObject *self, ChainShellWork *sub)
 {

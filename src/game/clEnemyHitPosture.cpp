@@ -19,14 +19,13 @@
  * gives the target's .text order with no reorder tool.
  */
 #include <deque>
+#include "game/MathLib.h"
 
 #include "game/types/Vec3f.h"
 
 extern "C" {
 
-void Vec3_Copy(Vec3f *dst, const Vec3f *src);
 void Vec3_Normalize_SafeXZY(Vec3f *dst, const Vec3f *src);
-void Vec3_Scale(float s, Vec3f *dst, const Vec3f *src);
 
 void *EnemyItemTable_Get(void);
 void EnemyItemTable_Release(void);

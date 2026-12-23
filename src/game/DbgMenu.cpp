@@ -3,6 +3,7 @@
  * The unconverted test00 scene keeps its existing external table. */
 
 #include "game/sprite/Sprite.h"
+#include "game/MathLib.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/size_t.h"
 #include "game/ItemModelTables.h"
@@ -229,7 +230,6 @@ extern void Object_RenderJObjTree(void *o, int a);
 extern void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int a);
 extern void AnimState_Reset(void *anim, void *src);
 extern unsigned char AnimState_Step(void *anim);
-extern float Rand_RangeFloat(float lo, float hi);
 extern void SpriteHandle_Destroy(int h);
 extern void DbgScene_PreloadResourceTree(ResNode *tree);
 extern unsigned char g_dbgParticleResTree[];
@@ -307,24 +307,12 @@ extern void Object_SetJObjPositionVec(void *o, Vec3 *v);
 extern KartModelFiles *GetKartModelNameEntry(int charId, int variant);
 extern void GetStartPosition(int a, float *x, float *y, float *z);
 extern float GetCourseStartYaw(void);
-extern void GetSpawnPosition(Vec3 *out, float x, float y, float z);
-extern void Vec2_RotateX(Vec3 *dst, Vec3 *src, float a);
-extern void Vec2_RotateY(Vec3 *dst, Vec3 *src, float a);
-extern void Vec3_Add_DestFirst(Vec3 *dst, Vec3 *a, Vec3 *b);
-extern void Vec3_Subtract_DestFirst(Vec3 *dst, Vec3 *a, Vec3 *b);
-extern void Vec3_Copy(Vec3 *dst, Vec3 *src);
-extern void Vec3_Lerp(Vec3 *dst, Vec3 *a, Vec3 *b, float t);
-extern float Vec3_HorizontalYawTo(Vec3 *a, Vec3 *b);
-extern float Vec3_PitchTo(Vec3 *a, Vec3 *b);
-extern float Vec3_DistanceSqrt(Vec3 *a, Vec3 *b);
-extern float BuildOrientationFromYaw(float a);
 extern void *GetCourseBgmEntry(void);
 extern void SoundDriver_GetOrCreate(void *table);
 extern void DebugPrintf(char *fmt, ...);
 extern void CObj_LoadIntoGX(clCamera *s, Vec3 *v);
 extern void CObj_ApplyViewport(clCamera *s, Vec3 *v);
 extern void SetCourseScene3D(clCamera *s);
-extern float FAbs_FloatAsDouble(float x);
 extern void DbgScene03_TplTest_PollInput(clHidaka_test02 *s);
 extern void DbgScene03_TplTest_SelectStage(clHidaka_test02 *s);
 extern void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *s);

@@ -1,23 +1,21 @@
 #include "game/DrawEffectAccess.h"
+#include "game/MathLib.h"
 
 typedef struct { const char *joints[3]; } StarJoints;
 
 
 
-extern int Rand_RangeIntMax(int max);
 
 
 extern double sin(double x);
 
 extern void Effect_ExplosionPiece_Update(DrawEffect *effect);
 
-int Rand_RangeIntMax(int max);
 
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { VfxSlot_SetPositionFromVec(slot, &pos); }
 
 extern void DrawEffect_NoopUpdate(DrawEffect *self);
 
-extern float FAbs_FloatAsDouble(float x);
 
 double sin(double);
 
@@ -27,7 +25,6 @@ double sin(double);
 
 
 
-int Rand_RangeIntMax(int);
 
 
 /* The item a flash tracks. */
@@ -41,7 +38,6 @@ int Rand_RangeIntMax(int);
 /* Target-observed field view; live Ghidra types were unavailable. */
 
 
-float FAbs_FloatAsDouble(float);
 
 extern void Effect_StarBurst_Update(DrawEffect *self);
 
