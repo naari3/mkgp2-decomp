@@ -94,7 +94,7 @@ static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub)
 static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
-    case 0: {
+    case ITEM_STEP_SETUP: {
         int i;
         unsigned char *e;
         for (i = 0; i < 5; i++) {
@@ -111,7 +111,7 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
         sub->timers[0] = 30;
         self->step++;
     }
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 3.0f);
@@ -158,7 +158,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
     char *e;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         speedCap = (g_ccClass == CCCLASS_50) ? 12.0f : 17.0f;
         bendPos = self->position;
         Item_BendVelocityByGroundProbe(&self->velocity, (float *)&bendPos, self->rotation.y, speedCap, 0.0f);
@@ -172,7 +172,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
         sub->timers[0] = 300;
         sub->timers[1] = 0;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_HomingScanAndSteer(self, &self->rotation.y, 0);

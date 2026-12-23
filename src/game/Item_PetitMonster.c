@@ -25,13 +25,13 @@ extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, flo
 static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
         sub->timers[1] = 30;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 5.0f);
@@ -45,13 +45,13 @@ static void PetitMonster_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 static void PetitMonster_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         sub->u14.f = 0.0f;
         sub->u18.tetherScale = self->scale;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.0f, 0.34906578f, self, &sub->u14.f)) {
@@ -86,13 +86,13 @@ void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             sub->anchor.y = 2.0f;
             sub->anchor.x *= 0.2f;
             sub->anchor.z *= 0.2f;
             sub->timers[1] = 10;
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         sub->anchor.y += (-0.1f);
@@ -189,7 +189,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
             self->hitState = 1;
@@ -200,7 +200,7 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             sub->timers[1] = 300;
             sub->timers[2] = 0;
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
@@ -326,7 +326,7 @@ static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub)
     float gy;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         g1 = self->position;
         ItemObject_GetGroundTypeAt(&g1, &sub->u14.f, 0);
         if (self->mode != 5) {
@@ -338,7 +338,7 @@ static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub)
             self->velocity.y = 0.0f;
         }
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (sub->timers[1] == 0) {

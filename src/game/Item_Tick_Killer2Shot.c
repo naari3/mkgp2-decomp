@@ -33,13 +33,13 @@ extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *se
 static void Item_Killer2Shot_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         sub->u14.tether = 0.0f;
         sub->u18.tetherScale = self->scale;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.tether)) {
@@ -52,10 +52,10 @@ static void Item_Killer2Shot_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 static void Item_Killer2Shot_Fade(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         sub->timers[0] = 10;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (sub->timers[0] == 0) {
@@ -78,7 +78,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
     int collision;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
         self->hitState = 0;
@@ -97,7 +97,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
         sub->timers[1] = 3;
         sub->fx = DrawEffect_SpawnDirect(Effect_Res76_MatrixSource_Init);
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     self->rotation.x = Vec3_ToPitch(&self->velocity);
@@ -220,11 +220,11 @@ void Item_Tick_Killer2Shot(ItemObject *self)
         switch (self->mode) {
         case 0:
             switch (self->step) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
                 Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
                 self->step++;
-            case 1:
+            case ITEM_STEP_RUN:
                 break;
             }
             if (sub->timers[0] == 0) {

@@ -174,6 +174,9 @@ struct NkVec { float x, y, z; };
 struct NkVelVec { float x, y, z; ~NkVelVec() {} };
 #include "game/types/clInputInterface.h"
 #include "game/types/HSD_JObj.h"
+/* ISESlot (item at 0x18) and its ItemObject (sprite.object at 0x18). The
+ * real headers are not included: ItemObject.h brings KartDriver.h, whose
+ * Vec3c makes this unit emit a weak Vec3c_Dtor the binary does not have. */
 struct NkModel { char pad[0x18]; void *model; };
 struct NkSlot { char pad[0x18]; NkModel *obj; };
 struct IconSet {

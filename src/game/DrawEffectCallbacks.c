@@ -658,7 +658,7 @@ void DrawEffect_KartDustRing_Update(DrawEffect *self)
 void DrawEffect_KartSpark_Update(DrawEffect *self)
 {
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         if (self->target == 0) {
             DrawEffect_Free(self);
             return;
@@ -691,7 +691,7 @@ void DrawEffect_KartSpark_Update(DrawEffect *self)
         self->offset.z = Rand_RangeFloat((-10.0f), 10.0f);
         self->timers[0] = Rand_RangeInt(10, 40);
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
 

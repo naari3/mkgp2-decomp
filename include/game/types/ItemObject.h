@@ -60,4 +60,12 @@ struct ItemObject {
     };
 };
 
+/* The first two values of an item's step and subStep: most item ticks open
+ * with `switch (step)` where the first case sets the item up and advances
+ * (falling through), and the second only waits for the code after it. */
+enum ItemStepPhase {
+    ITEM_STEP_SETUP = 0,
+    ITEM_STEP_RUN = 1
+};
+
 #endif /* GAME_TYPES_ITEMOBJECT_H */

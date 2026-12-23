@@ -7,11 +7,6 @@
 
 #include "game/types/BurstEffect.h"
 typedef Vec BurstVec3;
-typedef struct BurstItem {
-    unsigned char pad00[0x9C];
-    void *driver;
-    BurstVec3 position;
-} BurstItem;
 
 extern BurstEffect *DrawEffect_SpawnDirect(void (*update)(BurstEffect *));
 extern void Effect_DustScatter_Update(BurstEffect *);
@@ -28,7 +23,9 @@ extern float Rand_RangeFloat(float, float);
  * used to get from `#pragma auto_inline off`. */
 #define STARITEM_ASSERT(cond) ((void)0)
 
-void Item_SpawnHitBurstParticles(BurstItem *item, BurstItem *other, signed char kind, float yaw) {
+/* Dust or a hit flash where the star is; the effects belong to the kart the
+ * star holds, and the flash follows whatever hit the star. */
+void Item_SpawnHitBurstParticles(ItemObject *item, StarWork *work, signed char kind, float yaw) {
     BurstEffect *effect;
     int count = 1;
     int signedKind;
@@ -63,8 +60,8 @@ void Item_SpawnHitBurstParticles(BurstItem *item, BurstItem *other, signed char 
                 break;
             }
             Vec3_Copy(&effect->velocity, &velocity);
-            effect->owner = other->driver;
-            if (kind == 2) effect->trackedDriver = item->driver;
+            effect->owner = work->target;
+            if (kind == 2) effect->trackedDriver = item->hitBy;
         }
     }
 }
@@ -289,7 +286,7 @@ void StarItem_BoundToVictimTick(ItemObject *item, StarWork *work)
         item->rotation.y = BuildOrientationFromYaw(StarItem_Add(0.0f, 3.141592f + Mtx44_GetYawOfPosZ(orientation)));
         Item_DecayVelocityScalar(item, 0.8f * KartFxParam_GetConst1p5(work->target));
         if (item->subStep == 3 && work->timer2 == 0) {
-            Item_SpawnHitBurstParticles((void *)item, (void *)work, 3, 0.0f);
+            Item_SpawnHitBurstParticles(item, work, 3, 0.0f);
             work->timer2 = 10;
         }
         if (work->timer3 == 0 && (((KartDriver *)work->target)->itemBus->mask & 0x10000ULL)) {
@@ -586,13 +583,13 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, StarWork *work)
                 item->velocity.y = 2.0f;
                 item->velocity.x *= 0.2f;
                 item->velocity.z *= 0.2f;
-                Item_SpawnHitBurstParticles((void *)item, (void *)work, 0, 0.0f);
+                Item_SpawnHitBurstParticles(item, work, 0, 0.0f);
                 burstPos = item->position;
                 SoundMgr_PlaySE_Positional(0x84, &burstPos, 0);
                 item->state = 2; item->step = 0; item->mode = 4;
                 return;
             }
-            Item_SpawnHitBurstParticles((void *)item, (void *)work, 2, 0.0f);
+            Item_SpawnHitBurstParticles(item, work, 2, 0.0f);
             item->state = 2; item->step = 0; item->mode = 6;
             return;
         }
@@ -607,7 +604,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, StarWork *work)
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 0.0f);
             work->height = Vec3_ToYaw(&wallNormal);
-            Item_SpawnHitBurstParticles((void *)item, (void *)work, 1, work->height);
+            Item_SpawnHitBurstParticles(item, work, 1, work->height);
             effect = (void *)DrawEffect_SpawnDirect((void *)EffectVfx82_FieldItemDropPuff_Tick);
             if (effect != 0) {
                 Vec3_Copy((Vec *)(effect + 0x8C), &item->position);

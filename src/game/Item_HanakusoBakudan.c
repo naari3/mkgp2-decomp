@@ -27,13 +27,13 @@ extern void GetSpawnPosition(void *out, float x, float y, float z);
 static void Hanakuso_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 1.0f);
@@ -47,13 +47,13 @@ static void Hanakuso_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 static void Hanakuso_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         sub->u14.tether = 0.0f;
         sub->u18.tetherScale = self->scale;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.0f, 0.0f, self, &sub->u14.tether)) {
@@ -70,7 +70,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
     float m[16];
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         sub->timers[0] = 10;
         if (sub->target) {
             Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
@@ -81,7 +81,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         }
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (sub->timers[0] == 0) {
@@ -152,7 +152,7 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
             self->hitState = 1;
@@ -162,7 +162,7 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
             self->scale = 1.0f;
             sub->timers[0] = 0;
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         self->velocity.y += -0.05f;

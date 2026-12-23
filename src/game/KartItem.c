@@ -2260,7 +2260,6 @@ KartDriver_Render_p26(driver, mode, context);
 }
 
 #include "game/types/Vec3f.h"
-struct RenderOverlay { char pad[4]; unsigned char active; char pad5[3]; float x, y; };
 extern "C"{
 void C_MTXTrans(Mtx, float, float, float);
 void C_MTXConcat(const Mtx, const Mtx, Mtx);
@@ -2611,7 +2610,7 @@ Vec3_Normalize(&camera, &camera);
 float dot = Vec3_Dot((Vec3 *)&camera, (Vec3 *)&forward);
 if (dot > 0.25f) dot = 0.25f;
 if (dot < (-0.25f)) dot = (-0.25f);
-RenderOverlay *overlay = (RenderOverlay *)obj->mslDisp;
+clMslDisp *overlay = (clMslDisp *)obj->mslDisp;
 overlay->x = (float)((int)(560.0f * dot) + 310);
 overlay->y = (float)((int)(120.0f * (float)__fabs(dot)) + 180);
 }

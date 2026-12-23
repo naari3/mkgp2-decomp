@@ -27,7 +27,7 @@ extern void SpriteSlot_SetScale(void *slot, float s);
 static void ChainShell_OrbitBack(ItemObject *self, ChainShellWork *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
@@ -35,7 +35,7 @@ static void ChainShell_OrbitBack(ItemObject *self, ChainShellWork *sub)
         Vec3_Subtract_DestFirst(&sub->u34.anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 1.0f);
@@ -49,7 +49,7 @@ static void ChainShell_OrbitBack(ItemObject *self, ChainShellWork *sub)
 static void ChainShell_TetherToKart(ItemObject *self, ChainShellWork *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
@@ -57,7 +57,7 @@ static void ChainShell_TetherToKart(ItemObject *self, ChainShellWork *sub)
         sub->groundY = 0.0f;
         sub->u18.tetherScale = self->scale;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->groundY) != 0) {
@@ -97,7 +97,7 @@ void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *w)
     }
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             if (w->phase) {
                 ItemHit_Dispatch(self, 0, &self->position, w->target);
             }
@@ -106,7 +106,7 @@ void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *w)
             w->u34.vel.z *= 0.02f;
             w->timers[0] = 10;
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         if (w->timers[0] == 0) {
@@ -485,7 +485,7 @@ static inline void ChainShell_FallAndFade(ItemObject *self, ChainShellWork *sub)
     float groundY;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         ground = self->position;
         ItemObject_GetGroundTypeAt(&ground, &sub->groundY, 0);
         if (self->mode != 5) {
@@ -494,7 +494,7 @@ static inline void ChainShell_FallAndFade(ItemObject *self, ChainShellWork *sub)
             sub->timers[0] = 0;
         }
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (sub->timers[0] == 0) {

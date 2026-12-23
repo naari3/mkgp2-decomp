@@ -50,13 +50,13 @@ static void Item_TickGroundFade(ItemObject *self, ItemWorkCommon *sub)
 static void Item_TibikkoGusuri_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 2.0f);
@@ -77,11 +77,11 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub)
     unsigned char *e;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
         Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     dir = sub->anchor;
@@ -137,7 +137,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
     int collision;
 
     switch (self->subStep) {
-    case 0:
+    case ITEM_STEP_SETUP:
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
         self->hitState = 1;
@@ -148,7 +148,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
         sub->timers[0] = 300;
         sub->timers[1] = 0;
         self->subStep++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_HomingScanAndSteer(self, &self->rotation.y, 0);

@@ -52,7 +52,7 @@ static inline unsigned char DemoJObjMtxIsDirty(HSD_JObj *jobj) {
         __assert("jobj.h", 0x25D, "jobj");
     }
     result = 0;
-    if (!(jobj->flags & 0x800000) && (jobj->flags & 0x40)) {
+    if (!(jobj->flags & JOBJ_USER_DEFINED_MTX) && (jobj->flags & JOBJ_MTX_DIRTY)) {
         result = 1;
     }
     return result;
@@ -85,11 +85,11 @@ static inline void DemoJObjSetRotationY(HSD_JObj *jobj, float y) {
     if (!jobj) {
         __assert("jobj.h", 0x2B8, "jobj");
     }
-    if (jobj->flags & 0x20000) {
+    if (jobj->flags & JOBJ_USE_QUATERNION) {
         __assert("jobj.h", 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     }
     jobj->rotate.y = y;
-    if (!(jobj->flags & 0x2000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         DemoJObjSetMtxDirty(jobj);
     }
 }
@@ -99,7 +99,7 @@ static inline void DemoJObjSetScaleX(HSD_JObj *jobj, float x) {
         __assert("jobj.h", 0x325, "jobj");
     }
     jobj->scale.x = x;
-    if (!(jobj->flags & 0x2000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         DemoJObjSetMtxDirty(jobj);
     }
 }
@@ -109,7 +109,7 @@ static inline void DemoJObjSetScaleY(HSD_JObj *jobj, float y) {
         __assert("jobj.h", 0x333, "jobj");
     }
     jobj->scale.y = y;
-    if (!(jobj->flags & 0x2000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         DemoJObjSetMtxDirty(jobj);
     }
 }
@@ -119,7 +119,7 @@ static inline void DemoJObjSetScaleZ(HSD_JObj *jobj, float z) {
         __assert("jobj.h", 0x341, "jobj");
     }
     jobj->scale.z = z;
-    if (!(jobj->flags & 0x2000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         DemoJObjSetMtxDirty(jobj);
     }
 }
@@ -131,7 +131,7 @@ static inline void DemoJObjSetTranslate(HSD_JObj *jobj, const Vec *t) {
     jobj->translate.x = t->x;
     jobj->translate.y = t->y;
     jobj->translate.z = t->z;
-    if (!(jobj->flags & 0x2000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         DemoJObjSetMtxDirty(jobj);
     }
 }
@@ -258,9 +258,9 @@ int clCGameDemoKP::Update() {
     clNormal3D_Exec(effect);
     if (effectJoints[0]) {
         if (time < 85.0f || time > 100.0f) {
-            HSD_JObjSetFlagsAll(effectJoints[0], 0x10);
+            HSD_JObjSetFlagsAll(effectJoints[0], JOBJ_HIDDEN);
         } else {
-            HSD_JObjClearFlagsAll(effectJoints[0], 0x10);
+            HSD_JObjClearFlagsAll(effectJoints[0], JOBJ_HIDDEN);
             float k = Saturate_Double((time - 85.0f) / 15.0f, 0.0f, 1.0f);
             DemoJObjSetScaleX(effectJoints[0], 1.2f * k + 1.0f);
             DemoJObjSetScaleY(effectJoints[0], 0.5f * k + 1.0f);
@@ -270,9 +270,9 @@ int clCGameDemoKP::Update() {
     }
     if (effectJoints[1]) {
         if (time < 90.0f || time > 105.0f) {
-            HSD_JObjSetFlagsAll(effectJoints[1], 0x10);
+            HSD_JObjSetFlagsAll(effectJoints[1], JOBJ_HIDDEN);
         } else {
-            HSD_JObjClearFlagsAll(effectJoints[1], 0x10);
+            HSD_JObjClearFlagsAll(effectJoints[1], JOBJ_HIDDEN);
             float k = Saturate_Double((time - 90.0f) / 15.0f, 0.0f, 1.0f);
             DemoJObjSetScaleX(effectJoints[1], 1.2f * k + 1.0f);
             DemoJObjSetScaleY(effectJoints[1], 0.5f * k + 1.0f);
@@ -282,7 +282,7 @@ int clCGameDemoKP::Update() {
     }
     if (effectJoints[2] && joint) {
         if (time > 80.0f) {
-            HSD_JObjSetFlagsAll(effectJoints[2], 0x10);
+            HSD_JObjSetFlagsAll(effectJoints[2], JOBJ_HIDDEN);
         } else {
             float (*m)[4] = DemoJObjGetMtxPtr(joint);
             Vec pos;

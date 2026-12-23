@@ -78,14 +78,14 @@ static void TaruItem_Shatter(ItemObject *item, TaruState *state)
 static void TaruItem_TetherToKart(ItemObject *item, TaruState *state)
 {
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition((Vec *)&item->velocity, 0.0f, 0.0f, 0.0f);
         item->sprite.castShadow = 0;
         state->height = 0.0f;
         state->lift = item->scale;
         item->step++;
         break;
-    case 1: break;
+    case ITEM_STEP_RUN: break;
     }
     if (Item_AdvanceTetherToJoint13(state->lift, 0.087266445f, 0.087266445f, item, &state->height)) {
         item->sprite.animated = 0;
@@ -101,11 +101,11 @@ static void TaruItem_ReboundHit(ItemObject *item, TaruState *state)
     Vec velocity;
     Mtx44_GetTranslation_RowMajor(&base, KartDriver_GetKartRootMtx(state->driver));
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_PrepareHitRebound(item, &state->offset, &state->velocity, &state->timer);
         item->step++;
         break;
-    case 1: break;
+    case ITEM_STEP_RUN: break;
     }
     if (state->timer == 0) {
         if (state->hit) ItemHit_Dispatch(item, 0, 0, state->driver);
@@ -131,14 +131,14 @@ void TaruItem_OnGroundDriftTick_25(ItemObject *self, TaruTimers *timers)
     float groundY;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         if (self->mode != 5) {
             timers->linger = 10;
         } else {
             timers->linger = 0;
         }
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
 

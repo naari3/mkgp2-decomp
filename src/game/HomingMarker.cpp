@@ -415,25 +415,6 @@ extern "C" void HomingTargetRef_Update(SharedRef *self) {
  */
 
 
-struct PosCache {
-    char pad00[0x4];
-    Vec3f pos;
-    char pad10[0xC];
-    float dirty;
-};
-
-struct MarkerHandleState {
-    int id;
-    float t;
-    unsigned char active;
-};
-
-struct MarkerHandle {
-    MarkerHandleState *state;
-    char pad04[0x18];
-    float rate;
-};
-
 
 
 inline void SharedRef::SetActive(unsigned char on) {
@@ -511,30 +492,31 @@ void CObj_ProjectPoint(void *, float *, float *, float *, float *, float, float,
 
 extern "C" {
 
-void PosCache_SetPosition(PosCache *self, Vec3f *pos) {
-    if (self->pos.x != pos->x || self->pos.y != pos->y || self->pos.z != pos->z) {
-        self->pos.x = pos->x;
-        self->pos.y = pos->y;
-        self->pos.z = pos->z;
-        self->dirty = 0.0f;
+/* Move the effect's anchor; the blend toward it starts again. */
+void PosCache_SetPosition(EffectHandle *self, Vec3f *pos) {
+    if (self->anchor.x != pos->x || self->anchor.y != pos->y || self->anchor.z != pos->z) {
+        self->anchor.x = pos->x;
+        self->anchor.y = pos->y;
+        self->anchor.z = pos->z;
+        self->blend = 0.0f;
     }
 }
 
-void MarkerHandle_Reset(MarkerHandle *self) {
-    if (self->state->id != -1) {
-        self->state->id = -1;
+void MarkerHandle_Reset(EffectHandle *self) {
+    if (self->ref->id != -1) {
+        self->ref->id = -1;
     }
 }
 
-int MarkerHandle_Arm(MarkerHandle *self) {
-    MarkerHandleState *st = self->state;
+int MarkerHandle_Arm(EffectHandle *self) {
+    SharedRef *st = self->ref;
 
     if (st->id == -1) {
         st->id = 0;
         st->t = 0.0f;
         st->active = 0;
     }
-    self->rate = 1.0f;
+    self->blend = 1.0f;
     return 1;
 }
 

@@ -99,7 +99,7 @@ extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int tim
 static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 1.0f);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
@@ -107,10 +107,10 @@ static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w)
         Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
         w->timers[0] = 30;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
-    if (self->kind == 0x59) {
+    if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
         Item_DecayVelocityScalar(self, 2.0f);
     } else {
         Item_DecayVelocityScalar(self, 1.5f);
@@ -125,13 +125,13 @@ static void Item_SealMissile_OrbitBack(ItemObject *self, SealMissileWork *w)
 static void Item_SealMissile_TetherToKart(ItemObject *self, SealMissileWork *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         w->u14.tether = 0.0f;
         w->u18.tetherScale = self->scale;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(w->u18.tetherScale, 0.087266445f, 0.087266445f, self, &w->u14.tether)) {
@@ -169,12 +169,12 @@ void Item_SealMissile_ClampOn(ItemObject *self, SealMissileWork *w)
         self->subStep++;
     case 1:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 1.0f);
             w->u14.pitchVel = 0.0f;
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         Vec3_Lerp(&self->position, target, self->position, w->u14.pitchVel);
@@ -408,12 +408,12 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
         self->subStep++;
     case 1:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 1.0f);
             w->u14.pitchVel = 0.0f;
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         Vec3_Lerp(&self->position, target, self->position, w->u14.pitchVel);
@@ -579,7 +579,7 @@ void Item_SealMissile_ClampOn59(ItemObject *self, SealMissileWork *w)
 void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &w->u14.groundY, 0);
         if (self->mode != 5) {
             w->timers[0] = 10;
@@ -601,7 +601,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w)
             SpriteSlot_SetScale(&self->sprite, 1.0f);
         }
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
 
@@ -644,7 +644,7 @@ void Item_SealMissile_BounceSettle(ItemObject *self, SealMissileWork *w)
         self->rotation.x = BuildOrientationFromYaw(0.052359864f + self->rotation.x);
         break;
     }
-    if (self->kind == 0x59) {
+    if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
         Item_DecayVelocityScalar(self, 2.0f);
     } else {
         Item_DecayVelocityScalar(self, 1.5f);
@@ -698,7 +698,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
             self->sprite.alpha = 0.0f;
             self->subStep++;
         case 1:
-            if (self->kind == 0x59) {
+            if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
                 Item_RenderCharacterScaledFromJoint12(self, sRenderOffset59, sRenderRotation59, 1, 2.0f);
             } else {
                 Item_RenderCharacterScaledFromJoint12(self, sRenderOffset, sRenderRotation, 1, 1.4f);
@@ -759,7 +759,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
         }
         Item_HomingScanAndSteer(self, &self->rotation.y, 0);
         self->rotation.x = Vec3_ToPitch(&self->velocity);
-        if (self->kind == 0x59) {
+        if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
             Item_DecayVelocityScalar(self, 2.0f);
         } else {
             Item_DecayVelocityScalar(self, 1.5f);
@@ -840,7 +840,7 @@ void Item_SealMissile_Flight(ItemObject *self, SealMissileWork *w)
         if (Item_CheckWallCollision(self, &n, 0)) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            if (self->kind == 0x59) {
+            if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
                 Item_BounceOffWall(0.2f, 2.0f, self, n, 0xAA, 2);
             } else {
                 Item_BounceOffWall(0.2f, 2.0f, self, n, 0x95, 2);
@@ -900,7 +900,7 @@ void Item_Tick_SealMissile(ItemObject *self)
 
     switch (self->state) {
     case 0:
-        if (self->kind == 0x59) {
+        if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
             SpriteSlot_InitNonLoop(&self->sprite, 0x58);
         } else {
             SpriteSlot_InitNonLoop(&self->sprite, 0x59);
@@ -915,7 +915,7 @@ void Item_Tick_SealMissile(ItemObject *self)
     case 2:
         switch (self->mode) {
         case 0:
-            if (self->kind == 0x59) {
+            if (self->kind == ITEM_JUMP_FUUIN_MISILE) {
                 Item_SealMissile_ClampOn59(self, w);
             } else {
                 Item_SealMissile_ClampOn(self, w);

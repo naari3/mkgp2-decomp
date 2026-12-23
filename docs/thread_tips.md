@@ -5419,6 +5419,51 @@ opposite `-inline auto` / `noauto` setting and compares. Result on 12-23:
   of the target), and in target order TickHud is defined before Update and
   gets expanded.
 
+## Register-allocation marks retried against the types of 12-23
+
+79 marks in src and include on 12-23 (28 hand, 24 permuter, 8 register
+allocation / regalloc, 5 pragma, 4 scheduling, 10 single kinds; 11 of them in
+auto_ONKARTHIT_block.c, 9 in src/triforce). The stated `natural:` form of
+each of these was compiled against today's headers; none matches. Lines are
+differing instructions in the one function that changes:
+
+| mark | natural form tried | off by |
+| --- | --- | --- |
+| NamCamFlow NamCam_TickCountdown | `UiSE_TimeVoice(self->timer)` | 45 |
+| ItemAliasSprite::Draw | `DrawPrimarySprite(this)` | 46 |
+| clCSSceneCourceAdj Update | `&g_adjCourseModels[g_adjCourse]` | same size, registers |
+| TaPassword_Build | `swap = g_taPasswordSwaps[schedule]` | 5 |
+| clGetCoinLine::Layout | `f` and `v` as two statements | 8 |
+| PhysicsState_KartCollisionCheck | `if (HasCollisionFlag(...)) return 1;` | 24 bytes shorter |
+| PhysicsState_WallCollisionCheck | set, then `*= scale` per component | same size, FPRs |
+| MorphNode constructor (clRipple) | `cur = n;` | same size |
+| clNoDisp::Update | `g_nameDispPlatePos[index].x` | 2 |
+| clMrrDisp2_CalcCenter | `x *= scale` in the constructor body | 7 |
+| FlowPanel_Open / SetPos | `icon->Show(p.x, p.y, 1.0f)` / `icon->y = p.y` | 4 / 23 |
+| Hinoko::Spawn (clDNStartDino) | `ember->vel` read directly, four shapes | 16 to 156 |
+
+- clNoDisp::Update, further: an `(unsigned)index` cast alone and the slide
+  value in a local are the same 2 (the `scale.p` load comes one instruction
+  early); `y` declared first 9; a `const HudPosition &` 182.
+- FlowPanel_Open: the odd site is the fourth icon (x in f0, y in f1; the
+  three FKShowIcon sites have them the other way). A named FKPosition local
+  66, a reference 36, FKShowIconAt 4, the sums written out 199.
+- Do not test a float-literal idea by mixing a literal into a unit that still
+  names its constants: the literal becomes a second pool entry and the load
+  count changes (clDNStartDino: +4 bytes). Convert the unit first.
+- tools/own_pool.py refuses every marked unit that still qualifies, and the
+  reason is information: clFlowRound, clDNStartDino and ThinkBoxCreate fail
+  with "order of literals". The pool order of the target is the order in
+  which the original created its literals, so for these units our source
+  order or inline structure is not the original's. clFlowRound's target pool
+  starts with Update's and the constructor's constants, RoundTiles_SetState's
+  come later, although SetState is first in .text; our source has it first
+  (with `defer_codegen off` behind it). With `offset = K; if (...) offset =
+  -offset;` and no pragma the pool has the right length (the `-K` form adds
+  8 bytes) but a `-15` literal appears that the target does not have.
+  PodiumPose fails on padding inside the pool, clEnemyRunInterface on a
+  shared header alias.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -6264,6 +6309,51 @@ Findings that may help later:
   the flag that frees the await-then-free placeholder and the homing match.
 - RivalRun: RRRivalAI is the C view of RIRival; both share RIRivalInfo
   (0x04 is the drift boost; > 0 marks a fast rival).
+### Second round (lane 2, 12-23 05:00Z): 115 -> 83
+
+header 3 -> 2, noheader 30 -> 21, cursor 5, unknown 47 -> 25, notview 30.
+
+- ThinkBoxCreate: one clEnemyThinkBox family (GrandPrix 0x30, the others
+  0x14) plus AISystem (game/types/AISystem.h; AI_SystemInit is its
+  constructor). EffectSteering: the owner is EffectSteering, the class
+  clCarObject names; its actions are AIOwn members newed in their
+  initializers, the delay one last, which is why that holder needs no
+  constructor cleanup (ESOwn.h is gone). car.cpp: ~clCarObject is real.
+- Identified this round: ExprObj = KartDriver (bazooka joints 0x140..),
+  CoinStatus = CoinSlot[4] (triforce/coin_config.h), ObjectView =
+  clNormal3D (0x18/0x1C bound matrices, 0x3C the bound joint), the G2D
+  texture views = TPLHolder / clTPLLoad / TPLTexture / TEXDescriptor,
+  PathPoint = RivalWaypoint, EffectActor and CarrotEffect = ItemObject
+  with Carrots work, OverlayRegistry = HudManager (0x0C is the
+  PathManager; HUDInitView in the same file is its constructor's view of
+  the same class, not folded yet), RenderOverlay = clMslDisp, BurstItem =
+  the star ItemObject and its StarWork, Spinner = G2DLoad's sprite
+  description (its 0x08/0x0C are sin and -cos of the angle, not an anchor),
+  PosCache and MarkerHandle (HomingMarker.cpp) = EffectHandle,
+  BrakeHoldState = clCGame (0x04 is the idle-input hold time), SpecialFace
+  (clRom.cpp) = SpecialFaceSource (0x30 is the corner count, 3),
+  ISESlotOwner (BtMode_RenderFrame) = ISESlot; the ghost's held item is
+  hidden through item->sprite.animated.
+- clCGameDK's NkSlot/NkModel are ISESlot and ItemObject too, but including
+  ItemObject.h there pulls KartDriver.h and a weak Vec3c_Dtor the binary
+  lacks (the dol grows), so they stay with a note.
+- clCamera's 0x48-byte projection block (0x3034, CObj_GetLineBufferPtr)
+  has three views still: LineBuffer (clCGameDemoYI), ProjParams (LensFlare)
+  and Cam (RainScreen). A struct for it in clCamera.h would fold all three.
+- Known but left as views: CoinJumpFlasher_Partial (ISESlot.c) is
+  clCarObject (0x20 isPlayer, 0x38 camera, 0xFF renderGateFF) and
+  VisualEffectHolder (KartItemRender.c) is TornadoEffect, but both units
+  build with -lang=c and those classes are C++ only.
+- Not a type: ItemModelPool. ItemModelSet.cpp reaches its own string
+  literals as offsets from ModelBank.cpp's .rodata symbol (+0x708 ...),
+  which hints that ModelBank.cpp and ItemModelSet.cpp were one unit.
+- No more to learn from the code: SceneCleanupNode (two sentinels, only
+  next/prev ever written), Debris (an own allocation; 0x14..0x1F unread),
+  ItemKindDef (only `kind` read).
+- Others' files, left alone: FigureUnlocks (clFlowCup, lane 3's range),
+  CoinStrPcb (clCGameKP), Pair (clCSPartsTARanking), JointByNameView
+  (SpriteSlot, lane 3), Node (clMiyazaki), SceneTpl (DbgMenu).
+
 ## Function-body readability, lane 1 (12-23)
 
 `python3 tools/decomp_style.py [--unused]` counts decompiler leftovers in
@@ -6321,3 +6411,24 @@ clFlowTitle.cpp, clGame.c, clGameBattle.cpp, clLineManager.cpp,
 clsound/ClSound.c, clstream/ClStream.c, main.c, mapobject/*, objview/*,
 clCSSceneAttract.cpp (Draw2D_*), sprite/Sprite.cpp, voice/RaceVoice.c, and
 src/triforce acsocket.c, amnet.c, amsys.c.
+
+## Named ids: include/game/GameIds.h (lane 1, 12-23)
+
+One shared header for the ids the game keeps in plain ints: GameMode
+(g_gameMode), CcClass (g_ccClass), CupId (g_cupId), CharacterId, FlowStep
+(kart2 flow steps) and ItemId (ItemObject::kind). Variables stay `int`;
+only the values are named, so the code does not change. Each enum's
+comment gives its source string or table.
+
+`python3 tools/enum_apply.py VAR_REGEX PREFIX FILE...` replaces literals
+compared with, assigned to or switched on VAR by the PREFIX constants and
+adds the include. Check its diff for range checks (`x < 0` should stay 0).
+
+Not applied (left as numbers): files patched by mkgp2-pc (see the list in
+"Function-body readability" above), lane 3's 0x8014-0x801D range, and
+units other threads hold. Remaining literal compares/assignments at the
+first pass: g_gameMode 113, g_ccClass 31, g_cupId 23, g_characterId 13.
+Kept as numbers for lack of a name source: cup 0 (collision file "grd"),
+g_roundIndex 0-7, SE ids (no name table in the DOL), item ids named "***".
+BGM (ClSound stream file table) and voice ids (RaceVoice file table) have
+names but live in lane 3's range.

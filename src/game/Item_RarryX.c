@@ -78,7 +78,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
         ItemHitRegistry_AddEntry(self);
     case 1:
         switch (self->step) {
-        case 0:
+        case ITEM_STEP_SETUP:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
             self->hitState = 1;
@@ -87,7 +87,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
             self->sprite.castShadow = 1;
             SoundMgr_PlaySE_Positional(0xC1, self->position, 0);
             self->step++;
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         Item_DecayVelocityScalar(self, 2.0f);
@@ -153,13 +153,13 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
             break;
         case 3:
             switch (self->step) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 self->sprite.castShadow = 0;
                 w->u14.tether = 0.0f;
                 w->u18.tetherScale = self->scale;
                 self->step++;
-            case 1:
+            case ITEM_STEP_RUN:
                 break;
             }
             if (Item_AdvanceTetherToJoint13(w->u18.tetherScale, 0.0f, 0.0f, self, &w->u14.tether)) {
@@ -173,13 +173,13 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
             break;
         case 6:
             switch (self->step) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 self->sprite.castShadow = 0;
                 Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
                 w->timers[0] = 30;
                 self->step++;
-            case 1:
+            case ITEM_STEP_RUN:
                 break;
             }
             Item_DecayVelocityScalar(self, 2.0f);

@@ -178,7 +178,7 @@ extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, int b);
 static void Boomerang_FadeOut(ItemObject *self, BoomerangWork *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         if (self->mode != 5) {
             w->timers[0] = 10;
         } else {
@@ -189,7 +189,7 @@ static void Boomerang_FadeOut(ItemObject *self, BoomerangWork *w)
         }
         w->pace = 1.0f;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (w->timers[0] == 0) {
@@ -578,7 +578,7 @@ void BoomerangItem_Tick(ItemObject *self)
             break;
         case 3:
             switch (self->step) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 self->sprite.castShadow = 0;
                 w->tether = 0.0f;
@@ -588,7 +588,7 @@ void BoomerangItem_Tick(ItemObject *self)
                 }
                 w->pace = 1.0f;
                 self->step++;
-            case 1:
+            case ITEM_STEP_RUN:
                 break;
             }
             if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.0f, 0.0f, self, &w->tether)) {

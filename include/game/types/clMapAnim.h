@@ -54,7 +54,7 @@ static inline void SetMatrix(HSD_JObj *j, float (*m)[4]) {
     if (!j) __assert(lbl_806DBDE4, 0x495, lbl_806DBDEC);
     if (!m) __assert(lbl_806DBDE4, 0x496, lbl_806DBDF4);
     PSMTXCopy(m, Transform(j)->matrix);
-    j->flags |= 0x03800000;
+    j->flags |= (JOBJ_USER_DEFINED_MTX | JOBJ_MTX_INDEPEND_PARNT | JOBJ_MTX_INDEPEND_SRT);
     DirtyMatrix(j);
 }
 
@@ -73,7 +73,7 @@ struct MatrixChild {
     float matrix[3][4];
     MatrixChild(HSD_JObj *parent, HSD_JObj *source) : joint(0) {
         joint = HSD_JObjAlloc();
-        HSD_JObjSetFlags(joint, 0x1000);
+        HSD_JObjSetFlags(joint, JOBJ_INSTANCE);
         joint->child = parent;
         PSMTXCopy(Matrix(source), matrix);
         SetMatrix(joint, matrix);

@@ -26,7 +26,7 @@ extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, flo
 static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 1.0f);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
@@ -34,7 +34,7 @@ static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 2.0f);
@@ -48,7 +48,7 @@ static void Item_PrincessBird_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 static void Item_PrincessBird_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 1.0f);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
@@ -56,7 +56,7 @@ static void Item_PrincessBird_TetherToKart(ItemObject *self, ItemWorkCommon *sub
         sub->u14.tether = 0.0f;
         sub->u18.tetherScale = self->scale;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.26179934f, 0.26179934f, self, &sub->u14.tether)) {
@@ -103,7 +103,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             for (i = 0; i < 6; i++) {
                 e = DrawEffect_SpawnDirect(EffectVfx88_DustHelix_Tick);
                 if (e) {
@@ -115,7 +115,7 @@ void Item_PrincessBird_HitRebound(ItemObject *self, ItemWorkCommon *sub)
             SoundMgr_PlaySE_Positional(0xAE, &pos, 0);
             sub->timers[0] = 60;
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         if (sub->timers[0] == 0) {

@@ -1,5 +1,6 @@
 /* ---- HandOverItem_HandToHandTick.c ---- */
 #include "game/types/ItemObject.h"
+#include "game/GameIds.h"
 #include "game/types/HandOverWork.h"
 #include "game/types/Vec.h"
 
@@ -126,7 +127,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
             sub->blend = 0.0f;
             for (i = 0; i < 0x100; i++) {
                 it = &g_itemObjectManager[i];
-                if (it->inUse && it->released == 0 && it != self && it->kind == 0x54) {
+                if (it->inUse && it->released == 0 && it != self && it->kind == ITEM_MAGIC_HAND) {
                     HandOverWork *isub = (HandOverWork *)it->work;
                     if (sub->driver == isub->driver && it->state == 1 && it->step == 2 && it->subStep == 1) {
                         isub->timers[0] = 0;

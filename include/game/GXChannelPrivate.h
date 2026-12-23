@@ -72,8 +72,7 @@ typedef struct HSD_MObj {
 
 #include "game/types/HSD_CObj.h"
 
-#define JOBJ_LIGHTING (1 << 7)
-#define JOBJ_SPECULAR (1 << 16)
+/* JOBJ_* flags: game/types/HSD_JObj.h */
 
 typedef struct GXChannel {
     HSD_JObj *jobj; /* 0x00 */

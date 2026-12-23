@@ -65,7 +65,7 @@ void TaskList_Add(FlowSceneList *list, void *task, int mode);
 /* ---- was src/game/HudManager.cpp ---- */
 
 extern "C" {
-HudPart *EnemyFace_Create(int mode, int layer);
+HudPart *EnemyFace_Create(PathManager *path, int layer);
 HudPart *clLapDisp_Create(int mode, int layer);
 HudPart *clRnkDisp_Create(int layer);
 HudPart *clRecDisp_Create(int mode, int layer);
@@ -87,10 +87,10 @@ HudPart *HudManager::CreatePart(int idx, unsigned char force) {
     switch (idx) {
     case 0:
         if (force) {
-            return EnemyFace_Create(mode, 0);
+            return EnemyFace_Create(path, 0);
         }
         if (gm == 2) {
-            return EnemyFace_Create(mode, 0);
+            return EnemyFace_Create(path, 0);
         }
         return 0;
     case 6:
@@ -297,38 +297,35 @@ void HudManager::HideAll() {
 
 /* ---- was src/game/HUD_RegisterOverlay.c ---- */
 extern "C" {
-/* Overlay slots are created lazily, then attached to the active display. */
-typedef struct OverlayRegistry {
-    char pad[0xc];
-    void *display;
-    void *overlays[13];
-} OverlayRegistry;
+/* HUD parts are created lazily; the course and mirror displays then get the
+ * path. */
 
-extern void *HudManager_CreatePart(OverlayRegistry *, int, int);
+/* HudManager::CreatePart under its C name, as this C-era function calls it. */
+extern HudPart *HudManager_CreatePart(HudManager *, int, int);
 extern void clCrsDisp_SetPath(void *, void *);
 extern void clMrrDisp2_SetPath(void *, void *);
 
-void HUD_RegisterOverlay(OverlayRegistry *self, int kind, int flag)
+void HUD_RegisterOverlay(HudManager *self, int kind, int flag)
 {
-    void *display;
-    if (!self->overlays[kind]) {
-        self->overlays[kind] = HudManager_CreatePart(self, kind, flag);
+    PathManager *display;
+    if (!self->parts[kind]) {
+        self->parts[kind] = HudManager_CreatePart(self, kind, flag);
     }
-    if (!self->overlays[kind]) {
+    if (!self->parts[kind]) {
         return;
     }
-    display = self->display;
+    display = self->path;
     if (!display) {
         return;
     }
     switch (kind) {
     case 10:
-        clCrsDisp_SetPath(AsCrsDisp(self->overlays[kind]), display);
+        clCrsDisp_SetPath(AsCrsDisp(self->parts[kind]), display);
         break;
     case 11:
         break;
     case 12:
-        clMrrDisp2_SetPath(AsMrrDisp2(self->overlays[kind]), display);
+        clMrrDisp2_SetPath(AsMrrDisp2(self->parts[kind]), display);
         break;
     }
 }

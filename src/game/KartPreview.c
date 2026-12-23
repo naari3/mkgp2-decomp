@@ -380,7 +380,7 @@ static inline unsigned char HSD_JObjMtxIsDirty(HSD_JObj *jobj)
         __assert("jobj.h", 0x25D, "jobj");
     }
     result = 0;
-    if (!(jobj->flags & 0x00800000) && (jobj->flags & 0x40)) {
+    if (!(jobj->flags & JOBJ_USER_DEFINED_MTX) && (jobj->flags & JOBJ_MTX_DIRTY)) {
         result = 1;
     }
     return result;
@@ -501,7 +501,7 @@ static inline unsigned char KP_MtxIsDirty(HSD_JObj *j) {
         __assert("jobj.h", 0x25d, "jobj");
     }
     ret = 0;
-    if (!(j->flags & 0x800000) && (j->flags & 0x40)) {
+    if (!(j->flags & JOBJ_USER_DEFINED_MTX) && (j->flags & JOBJ_MTX_DIRTY)) {
         ret = 1;
     }
     return ret;
@@ -520,7 +520,7 @@ static inline void KP_SetTranslate(HSD_JObj *j, float x, float y, float z) {
     j->translate.x = x;
     j->translate.y = y;
     j->translate.z = z;
-    if (!(j->flags & 0x2000000)) {
+    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) {
         KP_SetMtxDirty(j);
     }
 }
@@ -577,8 +577,8 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         handPaJoint = ResolveJointByName(driver, buf);
         sprintf(buf, sKPFmtHandFin, g_kartPreviewCharaNames[chara]);
         handFinJoint = ResolveJointByName(driver, buf);
-        HSD_JObjSetFlags(handPaJoint, 0x10);
-        HSD_JObjSetFlags(handFinJoint, 0x10);
+        HSD_JObjSetFlags(handPaJoint, JOBJ_HIDDEN);
+        HSD_JObjSetFlags(handFinJoint, JOBJ_HIDDEN);
         tires = new clNormal3D(sKPTireModel, flag);
         tireSetFL = ResolveJointByName(tires, sKPKartJoint0);
         tireSetFR = ResolveJointByName(tires, sKPKartJoint1);
@@ -712,13 +712,13 @@ extern "C" void clCSKartModel_PlayWinAnim(clCSKartModel *p) {
     p->frame = 0.0f;
     p->end_frame = GetCharacterDataEntry(p->chara)->winAnimEnd;
     if (p->chara == CHARA_PEACH) {
-        HSD_JObjClearFlags(p->handPaJoint, 0x10);
-        HSD_JObjSetFlags(p->handGooJoint, 0x10);
-        HSD_JObjSetFlags(p->handFinJoint, 0x10);
+        HSD_JObjClearFlags(p->handPaJoint, JOBJ_HIDDEN);
+        HSD_JObjSetFlags(p->handGooJoint, JOBJ_HIDDEN);
+        HSD_JObjSetFlags(p->handFinJoint, JOBJ_HIDDEN);
     } else {
-        HSD_JObjClearFlags(p->handGooJoint, 0x10);
-        HSD_JObjSetFlags(p->handPaJoint, 0x10);
-        HSD_JObjSetFlags(p->handFinJoint, 0x10);
+        HSD_JObjClearFlags(p->handGooJoint, JOBJ_HIDDEN);
+        HSD_JObjSetFlags(p->handPaJoint, JOBJ_HIDDEN);
+        HSD_JObjSetFlags(p->handFinJoint, JOBJ_HIDDEN);
     }
 }
 
@@ -726,9 +726,9 @@ extern "C" void clCSKartModel_PlayPlacedAnim(clCSKartModel *p) {
     p->anim_state = 3;
     p->frame = 0.0f;
     p->end_frame = GetCharacterDataEntry(p->chara)->placedAnimEnd;
-    HSD_JObjClearFlags(p->handGooJoint, 0x10);
-    HSD_JObjSetFlags(p->handPaJoint, 0x10);
-    HSD_JObjSetFlags(p->handFinJoint, 0x10);
+    HSD_JObjClearFlags(p->handGooJoint, JOBJ_HIDDEN);
+    HSD_JObjSetFlags(p->handPaJoint, JOBJ_HIDDEN);
+    HSD_JObjSetFlags(p->handFinJoint, JOBJ_HIDDEN);
 }
 
 extern "C" void clCSKartModel_Animate(clCSKartModel *p) {

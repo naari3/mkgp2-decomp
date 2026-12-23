@@ -323,7 +323,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             self->sprite.animated = 1;
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
@@ -336,18 +336,18 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             sub->timers[1] = 0;
             self->subStep = 1;
             /* fallthrough */
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
         switch (self->kind) {
-        case 0x47:
+        case ITEM_DOKU_KINOKO:
             range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
             speedCap = (g_ccClass == CCCLASS_50) ? 17.0f : 22.0f;
             Item_AccelClampVelocity(self, speedCap, range);
             RaceVoice_OnItemMove(&self->position.x);
             break;
-        case 0x48:
+        case ITEM_GENKAKU_KINOKO:
             Item_HomingScanAndSteer(self, &self->rotation.y, 1);
             range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
             speedCap = (g_ccClass == CCCLASS_50) ? 12.0f : 17.0f;
@@ -482,10 +482,10 @@ void ShellItem_Update(ItemObject *self)
     switch (self->state) {
     case 0:
         switch (self->kind) {
-        case 0x47:
+        case ITEM_DOKU_KINOKO:
             SpriteSlot_InitNonLoop(&self->sprite, 0x4a);
             break;
-        case 0x48:
+        case ITEM_GENKAKU_KINOKO:
             SpriteSlot_InitNonLoop(&self->sprite, 0x4b);
             break;
         case 0x49:

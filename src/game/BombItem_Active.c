@@ -85,14 +85,14 @@ extern void SpriteSlot_TickAnim(void *);
 static void BombItem_OrbitBack(ItemObject *item, ItemWorkCommon *work)
 {
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
         item->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&work->anchor, &item->position, &item->hitBy->position);
         work->timers[0] = 30;
         item->step++;
         /* fall through */
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(item, 2.0f);
@@ -106,14 +106,14 @@ static void BombItem_OrbitBack(ItemObject *item, ItemWorkCommon *work)
 static void BombItem_TetherToKart(ItemObject *item, ItemWorkCommon *work)
 {
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
         item->sprite.castShadow = 0;
         work->u14.tether = 0.0f;
         work->u18.tetherScale = item->scale;
         item->step++;
         /* fall through */
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(work->u18.tetherScale, 0.08726644515991211f, 0.08726644515991211f, item, &work->u14.tether)) {
@@ -126,12 +126,12 @@ static void BombItem_TetherToKart(ItemObject *item, ItemWorkCommon *work)
 static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work)
 {
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         if (item->mode != 5) work->timers[0] = 10;
         else work->timers[0] = 0;
         item->step++;
         /* fall through */
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (work->timers[0] == 0) {

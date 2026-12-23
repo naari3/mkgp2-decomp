@@ -1,5 +1,6 @@
 /* Reverse-run minigame: real clCGameWC and compiler-emitted RTTI. */
 #include "game/types/ItemObject.h"
+#include "game/GameIds.h"
 #include "game/SceneFog.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/clsound/ClSound.h"
@@ -476,7 +477,7 @@ int clCGameWC::Update()
             info.position.x = cur.x;
             info.position.y = cur.y;
             info.position.z = cur.z;
-            info.kind = 0x32;
+            info.kind = ITEM_BANANA;
             CarObject_HandleObstacleHit(((CarObject *)car), &info);
         }
     }

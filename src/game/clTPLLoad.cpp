@@ -13,18 +13,12 @@
 void *operator new[](size_t);
 void operator delete(void *);
 void operator delete[](void *);
-struct TextureHeader { unsigned short height,width; };
-struct PaletteEntryView { TextureHeader *texture; void *clut; };
-struct PaletteTextureView {
-    char texture[0x20];
-    char clut[0xC];
-    unsigned short x,y,width,height;
-    float u0,v0,u1,v1;
-};
+#include "game/types/TEXHeader.h"
+#include "game/types/TEXDescriptor.h"
 extern "C" {
 void TEXReleasePalette(void **palette);
 #include "game/MemoryManager_Alloc.h"
-PaletteEntryView *TEXGetPaletteEntry(PaletteView *,int);
+TEXDescriptor *TEXGetPaletteEntry(PaletteView *,int);
 void TEXBindPaletteEntry_CI(PaletteView *,void *,void *,int,int);
 void TEXBindPaletteEntry_RGB(PaletteView *,void *,int);
 extern const float lbl_806DA6C4,lbl_806DA708;
@@ -43,16 +37,16 @@ clTPLLoad::clTPLLoad(const char *name) : clTPLexp(name) {
     int i;
     PaletteView *pal=palette;
     int num=count;
-    PaletteTextureView *out;
-    data=(PaletteTextureView *)AllocArray(num*sizeof(PaletteTextureView));
+    TPLTexture *out;
+    data=(TPLTexture *)AllocArray(num*sizeof(TPLTexture));
     out=data;
     for(i=0;i<num;i++,out++) {
-        PaletteEntryView *entry=TEXGetPaletteEntry(pal,i);
-        if(entry->clut) TEXBindPaletteEntry_CI(pal,out,out->clut,0,i);
-        else TEXBindPaletteEntry_RGB(pal,out,i);
+        TEXDescriptor *entry=TEXGetPaletteEntry(pal,i);
+        if(entry->clut) TEXBindPaletteEntry_CI(pal,&out->texObj,&out->tlutObj,0,i);
+        else TEXBindPaletteEntry_RGB(pal,&out->texObj,i);
         out->x=0; out->y=0;
-        out->width=entry->texture->width;
-        out->height=entry->texture->height;
+        out->width=entry->tex->width;
+        out->height=entry->tex->height;
         float invH;
         float invW=lbl_806DA6C4/(float)out->width;
         invH=lbl_806DA6C4/(float)out->height;

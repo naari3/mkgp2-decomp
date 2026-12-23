@@ -75,7 +75,7 @@ static inline void advance_timer(LapBannerScene *self) {
 }
 
 static inline void set_mtx_dirty(HSD_JObj *jobj) {
-    if (!(jobj->flags & 0x02000000) && jobj != 0) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT) && jobj != 0) {
         if (jobj == 0) {
             __assert("jobj.h", 0x25D, "jobj");
         }
@@ -119,7 +119,7 @@ static inline void set_rotation_y(void *obj, float v) {
     if (jobj == 0) {
         __assert("jobj.h", 0x2B8, "jobj");
     }
-    if (jobj->flags & 0x00020000) {
+    if (jobj->flags & JOBJ_USE_QUATERNION) {
         __assert("jobj.h", 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     }
     jobj->rotate.y = v;
@@ -164,7 +164,7 @@ static inline void set_scale(HSD_JObj *jobj, Vec3 *v)
     jobj->scale.x = v->x;
     jobj->scale.y = v->y;
     jobj->scale.z = v->z;
-    if (!(jobj->flags & 0x02000000)) dirty_matrix(jobj);
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) dirty_matrix(jobj);
 }
 
 FinalLapBanner::FinalLapBanner(void *drv)

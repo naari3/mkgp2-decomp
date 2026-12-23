@@ -54,24 +54,24 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub)
     DrawEffect *e;
 
     switch (self->kind) {
-    case 0x71:
+    case ITEM_RAI_UN:
         JointByName_GetWorldPosition(&pos, &self->sprite, "item_raiun_center1_joint");
         break;
-    case 0x72:
+    case ITEM_YUKI_GUMO:
         JointByName_GetWorldPosition(&pos, &self->sprite, "item_yukigumo_center1_joint");
         break;
-    case 0x73:
+    case ITEM_AMA_GUMO:
         JointByName_GetWorldPosition(&pos, &self->sprite, "item_amagumo_center1_joint");
         break;
     }
     switch (self->kind) {
-    case 0x71:
+    case ITEM_RAI_UN:
         GetSpawnPosition(&vel, 0.6000000238418579f, 0.6000000238418579f, 0.699999988079071f);
         break;
-    case 0x72:
+    case ITEM_YUKI_GUMO:
         GetSpawnPosition(&vel, 1.0f, 1.2000000476837158f, 1.5f);
         break;
-    case 0x73:
+    case ITEM_AMA_GUMO:
         GetSpawnPosition(&vel, 0.699999988079071f, 0.800000011920929f, 1.0f);
         break;
     }
@@ -160,7 +160,7 @@ extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, flo
 static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 1.0f);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
@@ -168,7 +168,7 @@ static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub)
         Vec3_Subtract_DestFirst(&sub->offset, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 3.0f);
@@ -182,7 +182,7 @@ static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub)
 static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 1.0f);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
@@ -190,7 +190,7 @@ static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub)
         sub->u14.grow = 0.0f;
         sub->tetherScale = self->scale;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(sub->tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.grow)) {
@@ -234,18 +234,18 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
         if (1.0f < sub->u14.grow) {
             sub->u14.grow = 1.0f;
             switch (self->kind) {
-            case 0x71:
+            case ITEM_RAI_UN:
                 sub->fx = DrawEffect_SpawnDirect(Effect_Res5F_Init);
                 sub->seLoop = 1;
                 break;
-            case 0x72:
+            case ITEM_YUKI_GUMO:
                 sub->fx = DrawEffect_SpawnDirect(Effect_Res7Eor62_Variant_Init);
                 if (sub->fx != 0) {
                     sub->fx->flags[0] = 1;
                     sub->fx->variant = 1;
                 }
                 break;
-            case 0x73:
+            case ITEM_AMA_GUMO:
                 sub->fx = DrawEffect_SpawnDirect(Effect_Res7Eor62_Variant_Init);
                 if (sub->fx != 0) {
                     sub->fx->flags[0] = 1;
@@ -257,7 +257,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
         }
         break;
     case 2:
-        if (self->kind == 0x71 && sub->timers[1] == 0) {
+        if (self->kind == ITEM_RAI_UN && sub->timers[1] == 0) {
             if (sub->target->itemBus != 0) {
                 ItemEffectBus_OrMask(sub->target->itemBus, 0x4000000000000000ULL);
             }
@@ -268,17 +268,17 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
             sub->timers[1] = 60;
         }
         if (sub->timers[0] == 0) {
-            if ((self->kind == 0x73 || self->kind == 0x72) && sub->fx != 0) {
+            if ((self->kind == ITEM_AMA_GUMO || self->kind == ITEM_YUKI_GUMO) && sub->fx != 0) {
                 sub->fx->flags[0] = 0;
             }
-            if (self->kind == 0x71) {
+            if (self->kind == ITEM_RAI_UN) {
                 if (sub->seCh >= 0) {
                     SoundMgr_StopSE_OrSpecial(0x92, sub->seCh);
                     sub->seCh = -1;
                 }
                 sub->seLoop = 0;
             }
-            if (self->kind == 0x73) {
+            if (self->kind == ITEM_AMA_GUMO) {
                 if (sub->seCh >= 0) {
                     SoundMgr_StopSE_OrSpecial(0x9B, sub->seCh);
                     sub->seCh = -1;
@@ -312,13 +312,13 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
             Item_Kumo_Burst(self, sub);
             DrawEffect_Free(sub->fx);
             sub->fx = 0;
-            if (self->kind == 0x71) {
+            if (self->kind == ITEM_RAI_UN) {
                 if (sub->seLoop != 0) {
                     SoundMgr_StopSE_OrSpecial(0x92, 0);
                 }
                 sub->seLoop = 0;
             }
-            if (self->kind == 0x73) {
+            if (self->kind == ITEM_AMA_GUMO) {
                 if (sub->seLoop != 0) {
                     SoundMgr_StopSE_OrSpecial(0x9B, 0);
                 }
@@ -330,17 +330,17 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
             return;
         }
         switch (self->kind) {
-        case 0x71:
+        case ITEM_RAI_UN:
             if (!ItemBus_Has(bus, 0x200000ULL)) {
                 sub->timers[0] = 0;
             }
             break;
-        case 0x72:
+        case ITEM_YUKI_GUMO:
             if (!ItemBus_Has(bus, 0x400000ULL)) {
                 sub->timers[0] = 0;
             }
             break;
-        case 0x73:
+        case ITEM_AMA_GUMO:
             if (!ItemBus_Has(bus, 0x100000ULL)) {
                 sub->timers[0] = 0;
             }
@@ -399,24 +399,24 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
     scaleB.x *= 0.85f;
 
     switch (self->kind) {
-    case 0x71:
+    case ITEM_RAI_UN:
         SpriteSlot_SetJointScaleByName(&self->sprite, "item_model_joint", scaleA, scaleA, scaleA);
         SpriteSlot_SetJointScaleByName(&self->sprite, "item_raiun_joint", scaleB.x, scaleB.y, scaleB.z);
         SpriteSlot_SetJointScaleByName(&self->sprite, "item_me_chn6_joint", scaleC, scaleC, 1.0f);
         break;
-    case 0x72:
+    case ITEM_YUKI_GUMO:
         SpriteSlot_SetJointScaleByName(&self->sprite, "item_model_joint", scaleA, scaleA, scaleA);
         SpriteSlot_SetJointScaleByName(&self->sprite, "item_yukigumo_joint", scaleB.x, scaleB.y, scaleB.z);
         SpriteSlot_SetJointScaleByName(&self->sprite, "item_me_chn6_joint", scaleC, scaleC, 1.0f);
         break;
-    case 0x73:
+    case ITEM_AMA_GUMO:
         SpriteSlot_SetJointScaleByName(&self->sprite, "item_model_joint", scaleA, scaleA, scaleA);
         SpriteSlot_SetJointScaleByName(&self->sprite, "item_amagumo_joint", scaleB.x, scaleB.y, scaleB.z);
         SpriteSlot_SetJointScaleByName(&self->sprite, "item_me_chn6_joint", scaleC, scaleC, 1.0f);
         break;
     }
 
-    if (self->kind == 0x71) {
+    if (self->kind == ITEM_RAI_UN) {
         if (sub->seCh < 0) {
             if (sub->seLoop != 0) {
                 sub->seCh = SoundMgr_CountActiveSEInstances(0x92);
@@ -428,7 +428,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
             SoundMgr_PlaySE_WithChannel(0x92, self->position, sub->seCh);
         }
     }
-    if (self->kind == 0x73) {
+    if (self->kind == ITEM_AMA_GUMO) {
         if (sub->seCh < 0) {
             if (sub->seLoop != 0) {
                 sub->seCh = SoundMgr_CountActiveSEInstances(0x9B);
@@ -464,7 +464,7 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub)
     float gy;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         g1 = self->position;
         ItemObject_GetGroundTypeAt(&g1, &sub->u14.grow, 0);
         if (self->mode != 5) {
@@ -476,7 +476,7 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub)
             self->velocity.y = 0.0f;
         }
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (sub->timers[0] == 0) {
@@ -707,13 +707,13 @@ void Item_Tick_Kumo(ItemObject *self)
     switch (self->state) {
     case 0:
         switch (self->kind) {
-        case 0x71:
+        case ITEM_RAI_UN:
             SpriteSlot_InitNonLoop(&self->sprite, 0x6C);
             break;
-        case 0x72:
+        case ITEM_YUKI_GUMO:
             SpriteSlot_InitNonLoop(&self->sprite, 0x6D);
             break;
-        case 0x73:
+        case ITEM_AMA_GUMO:
             SpriteSlot_InitNonLoop(&self->sprite, 0x6E);
             break;
         }
@@ -774,7 +774,7 @@ void Item_Tick_Kumo(ItemObject *self)
     SpriteSlot_TickAnim(&self->sprite);
     if (sub->fx) {
         switch (self->kind) {
-        case 0x71:
+        case ITEM_RAI_UN:
             JointByName_GetWorldPosition(&jp, &self->sprite, "item_raiun_center1_joint");
             jp.y -= 2.0f;
             if (self->sprite.animated != 0) {
@@ -785,7 +785,7 @@ void Item_Tick_Kumo(ItemObject *self)
                 VfxEffect_UpdateChildPosScaleAlpha_Helper(sub->fx, &c2, self->scale, 0.0f);
             }
             break;
-        case 0x72:
+        case ITEM_YUKI_GUMO:
             JointByName_GetWorldPosition(&jp, &self->sprite, "item_yukigumo_center1_joint");
             jp.y -= 6.0f;
             if (self->sprite.animated != 0) {
@@ -798,7 +798,7 @@ void Item_Tick_Kumo(ItemObject *self)
                                                      0.0f);
             }
             break;
-        case 0x73:
+        case ITEM_AMA_GUMO:
             JointByName_GetWorldPosition(&jp, &self->sprite, "item_amagumo_center1_joint");
             jp.y -= 5.0f;
             if (self->sprite.animated != 0) {

@@ -54,11 +54,11 @@ static inline unsigned char NeedsEval(HSD_JObj *j) {
     unsigned char result;
     if (!j) __assert("jobj.h", 0x25d, "jobj");
     result = 0;
-    if (!(j->flags & 0x800000) && (j->flags & 0x40)) result = 1;
+    if (!(j->flags & JOBJ_USER_DEFINED_MTX) && (j->flags & JOBJ_MTX_DIRTY)) result = 1;
     return result;
 }
 static inline void Dirty(HSD_JObj *j) {
-    if (!(j->flags & 0x2000000) && j && !NeedsEval(j)) HSD_JObjSetMtxDirtySub(j);
+    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT) && j && !NeedsEval(j)) HSD_JObjSetMtxDirtySub(j);
 }
 static inline void SetX(HSD_JObj *j, float v) {
     if (!j) __assert("jobj.h", 0x3b8, "jobj");
@@ -74,7 +74,7 @@ static inline void SetZ(HSD_JObj *j, float v) {
 }
 static inline void SetYaw(HSD_JObj *j, float v) {
     if (!j) __assert("jobj.h", 0x2b8, "jobj");
-    if (j->flags & 0x20000) __assert("jobj.h", 0x2b9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
+    if (j->flags & JOBJ_USE_QUATERNION) __assert("jobj.h", 0x2b9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     j->rotate.y = v; Dirty(j);
 }
 static inline void HideCountdown(LakituStart *self) {

@@ -12,11 +12,7 @@ void operator delete(void *ptr);
 #include "game/types/HSD_JObj.h"
 #include "game/types/HSD_DObj.h"
 
-struct SpecialFace {
-    float v[9];
-    unsigned char pad24[0xC];
-    int type; /* 0x30 */
-};
+#include "game/types/SpecialFaceSource.h"
 
 struct SpecialFaceMesh;
 
@@ -38,7 +34,7 @@ void DVDLoad_ReadFileTimed(char *path, void *buf, int size, int offset, int flag
 void HSD_ArchiveFree(void *archive);
 void HSD_Free(void *block);
 void *HSD_ArchiveTakeData(void *archive);
-void SpecialFaceMesh_AddFace(SpecialFaceMesh *mesh, SpecialFace *face);
+void SpecialFaceMesh_AddFace(SpecialFaceMesh *mesh, SpecialFaceSource *face);
 
 HSD_JObj *JObj_GetNext(HSD_JObj *self)
 {
@@ -232,17 +228,17 @@ extern "C" int Collision_RegisterSpecialFaces(void)
         int n = cd->cells[i].triCount;
         while (n-- > 0) {
             if (f->attr & 0x80000000) {
-                SpecialFace face;
-                face.v[0] = f->verts[0].x;
-                face.v[1] = f->verts[0].y;
-                face.v[2] = f->verts[0].z;
-                face.v[3] = f->verts[1].x;
-                face.v[4] = f->verts[1].y;
-                face.v[5] = f->verts[1].z;
-                face.v[6] = f->verts[2].x;
-                face.v[7] = f->verts[2].y;
-                face.v[8] = f->verts[2].z;
-                face.type = 3;
+                SpecialFaceSource face;
+                face.vertices[0].x = f->verts[0].x;
+                face.vertices[0].y = f->verts[0].y;
+                face.vertices[0].z = f->verts[0].z;
+                face.vertices[1].x = f->verts[1].x;
+                face.vertices[1].y = f->verts[1].y;
+                face.vertices[1].z = f->verts[1].z;
+                face.vertices[2].x = f->verts[2].x;
+                face.vertices[2].y = f->verts[2].y;
+                face.vertices[2].z = f->verts[2].z;
+                face.count = 3;
                 SpecialFaceMesh_AddFace(mesh, &face);
                 count++;
             }

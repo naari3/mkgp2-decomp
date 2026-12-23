@@ -13,6 +13,42 @@ struct HSD_RObj;
  * the ones some TU accesses; the size is the largest any view declared. */
 typedef struct HSD_JObj HSD_JObj;
 
+/* HSD_JObj::flags, with the sysdolphin library's names. Bits 9-11 hold the
+ * billboard type and bits 21-22 the joint type; the masks name each field. */
+#define JOBJ_SKELETON           (1 << 0)
+#define JOBJ_SKELETON_ROOT      (1 << 1)
+#define JOBJ_ENVELOPE_MODEL     (1 << 2)
+#define JOBJ_CLASSICAL_SCALING  (1 << 3)
+#define JOBJ_HIDDEN             (1 << 4)
+#define JOBJ_PTCL               (1 << 5)
+#define JOBJ_MTX_DIRTY          (1 << 6)
+#define JOBJ_LIGHTING           (1 << 7)
+#define JOBJ_TEXGEN             (1 << 8)
+#define JOBJ_BILLBOARD          (1 << 9)
+#define JOBJ_VBILLBOARD         (2 << 9)
+#define JOBJ_HBILLBOARD         (3 << 9)
+#define JOBJ_RBILLBOARD         (4 << 9)
+#define JOBJ_BILLBOARD_MASK     (7 << 9)
+#define JOBJ_INSTANCE           (1 << 12)
+#define JOBJ_PBILLBOARD         (1 << 13)
+#define JOBJ_SPLINE             (1 << 14)
+#define JOBJ_FLIP_IK            (1 << 15)
+#define JOBJ_SPECULAR           (1 << 16)
+#define JOBJ_USE_QUATERNION     (1 << 17)
+#define JOBJ_OPA                (1 << 18)
+#define JOBJ_XLU                (1 << 19)
+#define JOBJ_TEXEDGE            (1 << 20)
+#define JOBJ_JOINT1             (1 << 21)
+#define JOBJ_JOINT2             (2 << 21)
+#define JOBJ_EFFECTOR           (3 << 21)
+#define JOBJ_JOINT_MASK         (3 << 21)
+#define JOBJ_USER_DEFINED_MTX   (1 << 23)
+#define JOBJ_MTX_INDEPEND_PARNT (1 << 24)
+#define JOBJ_MTX_INDEPEND_SRT   (1 << 25)
+#define JOBJ_ROOT_OPA           (1 << 28)
+#define JOBJ_ROOT_XLU           (1 << 29)
+#define JOBJ_ROOT_TEXEDGE       (1 << 30)
+
 /* The class record every joint points at (HSD_JObjInfo); +0x50 is the
  * callback HSD_AObjInterpretAnim runs for each animated joint. */
 typedef struct HSD_JObjInfo {

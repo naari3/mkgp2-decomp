@@ -85,13 +85,13 @@ extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject
 static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         w->tether = 0.0f;
         w->tetherScale = self->scale;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->tether)) {
@@ -108,14 +108,14 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w)
     float gy;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         if (self->mode != 5) {
             w->timers[0] = 10;
         } else {
             w->timers[0] = 0;
         }
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (w->timers[0] == 0) {
@@ -196,7 +196,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
             self->hitState = 1;
@@ -207,7 +207,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
             w->bounces = 8;
             w->seCh = -1;
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         self->velocity.y += -0.2f;

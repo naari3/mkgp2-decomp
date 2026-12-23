@@ -51,14 +51,14 @@ static inline void Item_CheckOpenAnim(ItemObject *self)
 static void Item_Pooka_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
         sub->u18.f = self->scale / sub->u14.f;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
@@ -74,13 +74,13 @@ static void Item_Pooka_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 static void Item_Pooka_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         sub->u18.f = 0.0f;
         sub->u1C.scaleRatio = self->scale;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(sub->u1C.scaleRatio, 0.087266445f, 0.087266445f, self, &sub->u18.f)) {
@@ -97,7 +97,7 @@ static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub, Vec *
     float gy;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         *g1 = self->position;
         ItemObject_GetGroundTypeAt(g1, &sub->u18.f, 0);
         if (self->mode != 5) {
@@ -110,7 +110,7 @@ static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub, Vec *
         }
         sub->u1C.scaleRatio = self->scale / sub->u14.f;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (sub->timers[0] == 0) {
@@ -364,11 +364,11 @@ void Item_Tick_Pooka(ItemObject *self)
         switch (self->mode) {
         case 0:
             switch (self->step) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
                 sub->u18.f = self->scale / sub->u14.f;
                 self->step++;
-            case 1:
+            case ITEM_STEP_RUN:
                 break;
             }
             if (sub->timers[0] == 0) {

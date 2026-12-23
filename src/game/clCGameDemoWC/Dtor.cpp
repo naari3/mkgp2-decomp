@@ -56,7 +56,7 @@ static inline int JointMatrixIsDirty(HSD_JObj *joint)
     unsigned char dirty;
     if (!joint) __assert("jobj.h", 0x25d, "jobj");
     dirty = 0;
-    if (!(joint->flags & 0x800000) && (joint->flags & 0x40)) dirty = 1;
+    if (!(joint->flags & JOBJ_USER_DEFINED_MTX) && (joint->flags & JOBJ_MTX_DIRTY)) dirty = 1;
     return dirty;
 }
 static inline void JointSetupMatrix(HSD_JObj *joint)
