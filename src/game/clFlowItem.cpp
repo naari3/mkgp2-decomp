@@ -15,6 +15,7 @@
    sized array gets a worst-case alias (optimizer/Alias.c make_alias), so
    ItemSelect_Update and the ItemSelectState ctor only match with the data owned
    here. */
+#include "game/types/clTimerDisp.h"
 #include "game/ItemDisplay.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
@@ -397,7 +398,6 @@ extern void TextRenderer_Draw(void *ctx, void *item, int mode);
 
 
 extern void clTimerDisp_Draw(clTimerDisp *wnd);
-extern void clTimerDisp_dtor(clTimerDisp *wnd, int flag);
 extern void SpriteHandle_ResetAll(void);
 extern void SetSyncTarget(int id);
 }
@@ -407,7 +407,7 @@ extern void SetSyncTarget(int id);
 
 static inline void ItemMsg_Destroy(void) {
     if (g_flowCardFader != 0) {
-        clTimerDisp_dtor(g_flowCardFader, 1);
+        delete g_flowCardFader;
         g_flowCardFader = 0;
     }
 }

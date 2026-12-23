@@ -1353,8 +1353,10 @@ Offset- or number-style names left alone, and why:
   rHandNull joint as HSD_JObj *).
 - 12-23, lane 1: destructors called by C names now `delete`: CreditHud_dtor ->
   __dt__9CreditHudFv, CoinCounter_dtor -> __dt__11CoinCounterFv,
-  ItemSelect_Dtor -> __dt__10ItemSelectFv. Tried and left (a `delete` comes out
-  4 bytes short where the class is incomplete or a stand-in at the call, so
-  the callers first need the real class in view): clTimerDisp_dtor,
-  SpritePairOwner_dtor, SpriteAnimHandle_Destroy, VisualEffectHolder_Dtor,
-  TPLHolder_dtor, CollisionMgr_dtor, PathParticipantArray_Dtor.
+  ItemSelect_Dtor -> __dt__10ItemSelectFv, CollisionMgr_dtor ->
+  __dt__16clObjCollCheckerFv and PathParticipantArray_Dtor -> __dt__11PathManagerFv
+  (RivalRun includes the class headers before the deletes), clTimerDisp_dtor ->
+  __dt__11clTimerDispFv. Tried and left (a `delete` comes out 4 bytes short
+  where the class is incomplete or a stand-in at the call, so the callers
+  first need the real class in view): SpritePairOwner_dtor,
+  SpriteAnimHandle_Destroy, VisualEffectHolder_Dtor, TPLHolder_dtor.

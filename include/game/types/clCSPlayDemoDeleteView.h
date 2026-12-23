@@ -9,7 +9,6 @@ extern struct ItemSelect *g_itemSelects[4];
 extern DeleteObject162 *g_courseData[2];
 void DebugPrintf(const char *, ...);
 void MemoryManager_Free(void *);
-void CollisionMgr_dtor(void *, int);
 void SceneFlow_SetPlayDemoActive(unsigned char);
 void *GetRaceContextPtr();
 void RankingTable_Init(void *);

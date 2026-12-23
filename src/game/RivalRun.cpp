@@ -1489,16 +1489,16 @@ extern "C++" float RRPathFollower::CalcDistance(RRVec3 *from, RRVec3 *to) {
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 extern void ClRomTable_PurgeAll();
+#include "game/types/PathManager.h"
+#include "game/types/clObjCollChecker.h"
 extern void ItemObjectManager_Reset();
 #include "game/MemoryManager_Alloc.h"
-extern void PathParticipantArray_Dtor(void *, int);
 extern void Path_ResetCursorForKart(void *, int);
 extern void RankingTable_Init(void *);
 #include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
-extern void CollisionMgr_dtor(void *, int);
 
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned int g_courseData;
@@ -1568,7 +1568,7 @@ clCGameRB::~clCGameRB()
         }
         SetActiveCamera(0, 0);
         g_objCollChecker = 0;
-        CollisionMgr_dtor(collision, 1);
+        delete collision;
         delete scene;
         delete lakitu;
         delete goalCamera;
@@ -1581,7 +1581,7 @@ clCGameRB::~clCGameRB()
             RRLightUnref(lights);
         delete environment;
         delete hud;
-        PathParticipantArray_Dtor(participants, 1);
+        delete participants;
         ItemObjectManager_Reset();
         VfxSlotMgr_Shutdown();
         ClRomTable_PurgeAll();
