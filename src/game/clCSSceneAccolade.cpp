@@ -79,7 +79,7 @@ struct GtItemPose *Item_GetDisplayXform(int id);
 void PreviewModel_InitLists(void);
 struct clSceneInterface;
 clSceneInterface *clCSSceneGetTitle_Create(void);
-int PlayerData_GetCupRank(void *pd, int cc, int cup);
+
 void PlayerData_AllCupsCleared3rd(PlayerData *pd, int cc);
 unsigned char PlayerData_HasItem(PlayerData *pd, int item, int flag);
 void SetTableVariant(int mode);
@@ -605,7 +605,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
                     g_continueAfterGpClear = 1;
                 }
                 done = 0;
-                n = PlayerData_GetCupRank(&g_playerData, cc, cup);
+                n = g_playerData.GetCupRank(cc, cup);
                 if (n >= (round >= 4 ? 9 : 4)) {
                     done = 1;
                 }

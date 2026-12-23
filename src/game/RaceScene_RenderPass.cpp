@@ -269,8 +269,8 @@ void HUD_SetRacePosition(void *hud, int pos);
 void RaceResult_StoreLatest(int charId, int pos, float best, float total);
 int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
 void SetRaceResultLatestPtr(REG_ARGS1(void *p));
-void PlayerData_RecordRoundClear(PlayerData *playerData, int cup, int round, int win);
-void PlayerData_SetMissGp(PlayerData *playerData);
+
+
 #include "game/CObjLineBuffer.h"
 void PlayStats_OnRace1stPlace_Stub(void);
 void HUD_FrameUpdate(void *hud);
@@ -869,10 +869,10 @@ int clGameSingle::Update()
                                                            g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
             SetRaceResultLatestPtr(REG_ARGS1((void *)g_raceResultCode)); /* r3 still holds the rank just stored */
             if (g_finalRacePosition == 0) {
-                PlayerData_RecordRoundClear(&g_playerData, g_cupId - 1, g_roundIndex, 1);
+                g_playerData.RecordRoundClear(g_cupId - 1, g_roundIndex, 1);
             } else {
-                PlayerData_RecordRoundClear(&g_playerData, g_cupId - 1, g_roundIndex, 0);
-                PlayerData_SetMissGp(&g_playerData);
+                g_playerData.RecordRoundClear(g_cupId - 1, g_roundIndex, 0);
+                g_playerData.SetMissGp();
             }
             this->hud->ShowFinish();
             CObj_SetMode(this->scene, 1);

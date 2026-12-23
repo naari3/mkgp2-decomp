@@ -1262,8 +1262,7 @@ extern PlayerData g_playerData;
 void *Alloc(unsigned long size);
 void MemoryManager_TimedFree(void *p);
 int WrapInRange(int v, int lo, int hi);
-void PlayerData_Construct(void *, int, int, int, int, unsigned char, unsigned char, unsigned char,
-int, int, unsigned char);
+
 void card_save_trigger(int);
 unsigned char CardSave_Tick(void);
 void card_rw_kick_state_machine(void);
@@ -4761,7 +4760,7 @@ coins = 0;
 } else {
 coins = st->coins * 100 - 1;
 }
-PlayerData_Construct(&g_playerData, st->character, st->cc[0], st->cc[1], st->cc[2],
+g_playerData.Construct(st->character, st->cc[0], st->cc[1], st->cc[2],
 st->flag[0], st->flag[1], st->flag[2], s_cardCreateWins[st->rank],
 coins, st->extra);
 card_save_trigger(0);

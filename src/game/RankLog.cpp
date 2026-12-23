@@ -91,7 +91,7 @@ extern int g_maxCoins;
 
 extern PlayerData g_playerData;
 PlayerData g_playerDataAtRaceStart;
-extern void PlayerData_IncPlayCount(PlayerData *p);
+
 extern RankEntry *RaceResult_GetRankEntry(int i);
 #include "game/Debug.h"
 void DetermineTitle(unsigned char arg);
@@ -325,7 +325,7 @@ unsigned char TitleCheck_AlwaysFalse(void);
 TitleCheckFn g_bonusCupTitleChecks[1] = { TitleCheck_AlwaysFalse };
 TitleCheckFn g_otherModeTitleChecks[1] = { TitleCheck_AlwaysFalse };
 extern unsigned char PlayerData_HasReachedRound(PlayerData *p, int a, int b, int c);
-extern unsigned char PlayerData_IsCupCleared150(PlayerData *p, int a, int b);
+
 int DetermineNameId(int score, int chara);
 unsigned char TitleCheck_NewClearedRecord_Race(void);
 unsigned char TaTitle_CheckAllCoursesRecorded(void);
@@ -436,7 +436,7 @@ static inline int CurrentNameScore(void)
 
         for (cup = 1; cup < 9; cup++) {
             for (variant = 0; variant < 2; variant++) {
-                if (PlayerData_IsCupCleared150(&g_playerData, cup, variant) == 1) {
+                if (g_playerData.IsCupCleared150(cup, variant) == 1) {
                     score += 4;
                 }
             }
@@ -903,7 +903,7 @@ void TitleStats_CaptureRoundContext(void *self, int v, float f)
 
 void PlayerData_RefreshDerivedStats(void)
 {
-    PlayerData_IncPlayCount(&g_playerData);
+    g_playerData.IncPlayCount();
 }
 
 void RankLog_OnRoundComplete(void)

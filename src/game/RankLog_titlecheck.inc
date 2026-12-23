@@ -12,10 +12,10 @@ int DetermineNameId(int score, int chara)
     unsigned char normal;
 
     for (j = 1; j < 9; j++) {
-        if (PlayerData_IsCupCleared150(&g_playerData, j, 0) == 1) {
+        if (g_playerData.IsCupCleared150(j, 0) == 1) {
             na++;
         }
-        if (PlayerData_IsCupCleared150(&g_playerData, j, 1) == 1) {
+        if (g_playerData.IsCupCleared150(j, 1) == 1) {
             nb++;
         }
     }
@@ -638,10 +638,10 @@ unsigned char TitleCheck_NewClearedRecord_Race(void)
         cur = 0;
         prev = 0;
         for (j = 1; j < 9; j++) {
-            if (PlayerData_IsCupCleared150(pd, j, mode) == 1) {
+            if (pd->IsCupCleared150(j, mode) == 1) {
                 cur++;
             }
-            if (PlayerData_IsCupCleared150(&g_playerDataAtRaceStart, j, mode) == 1) {
+            if (g_playerDataAtRaceStart.IsCupCleared150(j, mode) == 1) {
                 prev++;
             }
         }
@@ -693,10 +693,10 @@ unsigned char TitleCheck_NewClearedRecord_Race(void)
     for (j = 0; j < 8; j++) {
         cur = 0;
         prev = 0;
-        if (PlayerData_IsCupCleared150(pd, courses[j], 0) == 1) {
+        if (pd->IsCupCleared150(courses[j], 0) == 1) {
             cur = 1;
         }
-        if (PlayerData_IsCupCleared150(&g_playerDataAtRaceStart, courses[j], 0) == 1) {
+        if (g_playerDataAtRaceStart.IsCupCleared150(courses[j], 0) == 1) {
             prev = 1;
         }
         if (cur != prev && cur >= 1) {
@@ -707,10 +707,10 @@ unsigned char TitleCheck_NewClearedRecord_Race(void)
     for (j = 0; j < 8; j++) {
         cur = 0;
         prev = 0;
-        if (PlayerData_IsCupCleared150(pd, courses[j], 1) == 1) {
+        if (pd->IsCupCleared150(courses[j], 1) == 1) {
             cur = 1;
         }
-        if (PlayerData_IsCupCleared150(&g_playerDataAtRaceStart, courses[j], 1) == 1) {
+        if (g_playerDataAtRaceStart.IsCupCleared150(courses[j], 1) == 1) {
             prev = 1;
         }
         if (cur != prev && cur >= 1) {

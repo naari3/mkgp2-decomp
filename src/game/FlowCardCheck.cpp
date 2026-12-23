@@ -859,7 +859,7 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
     int i;
     for (i = 0; i < 8; i++) {
         if (kGPCupIds[i] != 6 || g_allCupsComplete[this->cc] != 0) {
-            int rank = PlayerData_GetCupRank(pd, this->cc, kGPCupIds[i]) - sub;
+            int rank = pd->GetCupRank(this->cc, kGPCupIds[i]) - sub;
             if (rank < -1) {
                 rank = -1;
             }

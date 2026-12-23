@@ -62,7 +62,7 @@ const char *GetTextureByIdAndLang(int id, int lang);
 int isJapanese(void);
 extern unsigned char g_allCupsComplete[4];
 unsigned char PlayerData_AllCupsCleared3rd(PlayerData *pd, int cc);
-int PlayerData_GetCupRank(PlayerData *pd, int cc, int cup);
+
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void SpriteHandle_Destroy(int h);
