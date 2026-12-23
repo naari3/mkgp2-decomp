@@ -1212,7 +1212,7 @@ extern "C++" int MapDebug_OnFileMenu(int event, int unused, unsigned int item, i
                         const char *name = HSD_ArchiveGetPublicName(archive, i - 1);
                         if (name == 0) break;
                         if (strcmp(name, "scene_data") != 0)
-                            HSD_JObjClearFlagsAll(ResolveJointByName(g_miyazakiViewerModel, name), 0x10);
+                            HSD_JObjClearFlagsAll(ResolveJointByName(g_miyazakiViewerModel, name), JOBJ_HIDDEN);
                     }
                 } else {
                     for (int i = 1; ; i++) {
@@ -1220,8 +1220,8 @@ extern "C++" int MapDebug_OnFileMenu(int event, int unused, unsigned int item, i
                         if (name == 0) break;
                         if (strcmp(name, "scene_data") != 0) {
                             if ((unsigned int)i == selection)
-                                HSD_JObjClearFlagsAll(ResolveJointByName(g_miyazakiViewerModel, name), 0x10);
-                            else HSD_JObjSetFlagsAll(ResolveJointByName(g_miyazakiViewerModel, name), 0x10);
+                                HSD_JObjClearFlagsAll(ResolveJointByName(g_miyazakiViewerModel, name), JOBJ_HIDDEN);
+                            else HSD_JObjSetFlagsAll(ResolveJointByName(g_miyazakiViewerModel, name), JOBJ_HIDDEN);
                         }
                     }
                 }

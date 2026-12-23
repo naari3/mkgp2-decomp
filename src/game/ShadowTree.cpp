@@ -61,7 +61,7 @@ struct Proxy {
         if (this->jobj) {
             orig = this->jobj->child;
             origFlags = this->jobj->flags;
-            HSD_JObjClearFlags(this->jobj, 0x1000);
+            HSD_JObjClearFlags(this->jobj, JOBJ_INSTANCE);
             if (this->jobj->flags & 0x40000) {
                 this->jobj->flags |= 0x10000000;
                 this->jobj->flags &= ~0x40000;

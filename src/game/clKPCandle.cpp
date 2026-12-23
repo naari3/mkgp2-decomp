@@ -40,8 +40,8 @@ clKPCandle::clKPCandle(HSD_JObj *src) {
     if (model == 0) {
         return;
     }
-    HSD_JObjClearFlagsAll(Archive_GetRootJObj(model), 0xE00);
-    HSD_JObjSetFlagsAll(Archive_GetRootJObj(model), 0x400);
+    HSD_JObjClearFlagsAll(Archive_GetRootJObj(model), JOBJ_BILLBOARD_MASK);
+    HSD_JObjSetFlagsAll(Archive_GetRootJObj(model), JOBJ_VBILLBOARD);
     clNormal3D_SetAnimLoop(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetJObjScaleXYZ(model, 1.5f, 1.5f, 1.5f);
     chain = src == 0 ? 0 : src->child;
