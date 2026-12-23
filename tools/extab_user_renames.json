@@ -839,7 +839,7 @@
     "extabindex_TransparentDraw_SortAndDispatch": "@eti_80020F9C",
     "__dt__15TDrawEntryOwnerFv": "TransparentDraw_DestroyEntry"
   },
-  "src/game/clMiyoshiCardCreate.c": {
+  "src/game/clMiyoshiCardCreate.cpp": {
     "__ct__14MiyoshiDisplayFv": "DisplayContext_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
