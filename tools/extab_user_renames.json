@@ -6,8 +6,6 @@
     "__dt__15RaceContextSlotFv": "RaceContextSlot_Dtor"
   },
   "src/game/MnPromptPair.cpp": {
-    "__ct__12MnPromptPairFi": "MnPromptPair_ctor",
-    "__dt__12MnPromptPairFv": "MnPromptPair_dtor",
     "@55": "@etb_8000FF60",
     "@56": "@eti_80025E38",
     "@65": "@etb_8000FF68",
@@ -3047,8 +3045,6 @@
     "@186": "@eti_80025064"
   },
   "src/game/PushPrompt.cpp": {
-    "__ct__12MnPromptPairFi": "MnPromptPair_ctor",
-    "__dt__12MnPromptPairFv": "MnPromptPair_dtor",
     "extab_fn_80141B08": "@etb_8000D7EC",
     "extabindex_fn_80141B08": "@eti_800250AC",
     "__RTTI__17clCSPartsInerface": "data_8048EC90_data_806CF6E8",
@@ -8590,8 +8586,6 @@
   },
   "src/game/clCSPartsYNWindow.cpp": {
     "__RTTI__17clCSPartsInerface": "data_8048EEE8_data_806CF7A0",
-    "__ct__12MnPromptPairFi": "MnPromptPair_ctor",
-    "__dt__12MnPromptPairFv": "MnPromptPair_dtor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "YnSelectSound": "UiSE_SelectChange",

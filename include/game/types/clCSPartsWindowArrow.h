@@ -9,6 +9,8 @@
 struct clCSPartsWindowArrow : clCSParts {
     clCSPartsWindowArrow();
     virtual ~clCSPartsWindowArrow();
+    void PlayTrack0();
+    void PlayTrack1();
 };
 
 #endif /* GAME_TYPES_CLCSPARTSWINDOWARROW_H */
