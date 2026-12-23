@@ -46,25 +46,7 @@ extern const float ShadowBillboard_LerpMtx4x4_rodata_802EE4CC[3] = {0.075f, 0.07
 #include "game/clGame.h"
 
 #pragma cplusplus on
-struct PCSpin {
-    unsigned char on;
-    float b0;
-    float b4;
-    PCSpin() : on(0), b0(0.0f), b4(0.0f) {}
-    ~PCSpin();
-};
-
-struct PCShake {
-    int timer;
-    int unusedBC;
-    Vec3f offset;
-    PCShake() : timer(0), unusedBC(0) {
-        offset.x = 0.0f;
-        offset.y = 0.0f;
-        offset.z = 0.0f;
-    }
-    ~PCShake();
-};
+#include "game/types/clPlayCamera.h"
 
 #pragma exceptions on
 PCShake::~PCShake() {}
@@ -952,69 +934,28 @@ static inline void Mtx44_Identity(float *m) {
     m[0] = m[5] = m[10] = m[15] = 1.0f;
 }
 
-struct PCVec3 {
-    float x, y, z;
-    PCVec3() {}
-    ~PCVec3();
-};
+inline void clPlayCamera::RotateByYaw(float yaw) {
+    Mtx44S rot;
+    Mtx44S *dst = (Mtx44S *)view.m;
+    float c;
+    float s;
+    int i;
 
-#include "game/types/PCMtxBuf.h"
-
-
-struct clPlayCamera {
-    unsigned char active;
-    void *owner;
-    int viewIndex;
-    int multiView;
-    void *scene;
-    void *src;
-    unsigned char coinJumpEnabled;
-    unsigned char snapNext;
-    float mtx[16];
-    PCMtxBuf view;
-    float fade;
-    float fadeStep;
-    int fadeMode;
-    int holdMode;
-    PCVec3 fixedPosition;
-    PCVec3 camPos;
-    PCVec3 axis;
-    float unused94;
-    float targetSaturation;
-    float saturation;
-    float introFade;
-    float heightOffset;
-    float groundBump;
-    PCSpin spin;
-    PCShake shake;
-    int courseCam;
-    float courseCamWeight;
-
-    clPlayCamera(void *owner, int viewIndex, void *scene, void *src, unsigned char active,
-                 unsigned char isPlayer, unsigned char coinJumpEnabled, float yaw);
-    void RotateByYaw(float yaw) {
-        Mtx44S rot;
-        Mtx44S *dst = (Mtx44S *)view.m;
-        float c;
-        float s;
-        int i;
-
-        for (i = 0; i < 16; i++) {
-            rot.v[i] = 0.0f;
-        }
-        rot.v[0] = rot.v[5] = rot.v[10] = rot.v[15] = 1.0f;
-        c = cosf(0.017453292519943295 * yaw);
-        s = sinf(0.017453292519943295 * yaw);
-        rot.v[0] = c;
-        rot.v[8] = s;
-        rot.v[10] = c;
-        rot.v[2] = -s;
-        Mtx44S_Mul(&rot, &rot, dst);
-        *dst = rot;
+    for (i = 0; i < 16; i++) {
+        rot.v[i] = 0.0f;
     }
-};
+    rot.v[0] = rot.v[5] = rot.v[10] = rot.v[15] = 1.0f;
+    c = cosf(0.017453292519943295 * yaw);
+    s = sinf(0.017453292519943295 * yaw);
+    rot.v[0] = c;
+    rot.v[8] = s;
+    rot.v[10] = c;
+    rot.v[2] = -s;
+    Mtx44S_Mul(&rot, &rot, dst);
+    *dst = rot;
+}
 
-clPlayCamera::clPlayCamera(void *owner_, int viewIndex_, void *scene_, void *src_, unsigned char active_,
+clPlayCamera::clPlayCamera(int owner_, int viewIndex_, int scene_, KartMovement *src_, unsigned char active_,
                            unsigned char isPlayer, unsigned char coinJumpEnabled_, float yaw)
     : active(active_), owner(owner_), viewIndex(viewIndex_), multiView(viewIndex_ > 1), scene(scene_),
       src(src_), coinJumpEnabled(coinJumpEnabled_), snapNext(1),
