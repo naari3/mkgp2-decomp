@@ -10,6 +10,7 @@
  */
 
 #include "game/types/text_word.h"
+#include "game/clGame.h"
 #include "game/CoinMilestone.h"
 #include "game/FadeLogo.h"
 #include "game/types/CoinTimeTable.h"
@@ -274,7 +275,6 @@ extern float g_totalRaceTime;
 #include "game/RoundResult.h"
 
 int GetCoinMilage(void *playerData);
-RankSlot *RankSlot_GetByIndex(int i);
 
 static inline int TimeRank(float d) {
     if (d < 0.0f) {

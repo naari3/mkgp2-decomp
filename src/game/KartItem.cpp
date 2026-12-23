@@ -9,6 +9,7 @@
 /* The kart driver's C++ member objects (KartDriver::InitFull constructs
  * them) are declared first, so the C parts below find the tags defined. */
 #include "game/HomingMarker.h"
+#include "game/ItemObjectManager.h"
 #include "game/types/clCarObject.h"
 #include "game/types/ISESlot.h"
 #include "game/mapeffect/WeatherSystem.h"
@@ -185,7 +186,6 @@ extern void PSMTXRotRad(Mtx m, char axis, float rad);
 extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 extern void Object_BindMatrixSource(void *obj, Mtx m, int flag);
 extern void Object_DriveAnimMatrix(void *obj);
-extern void *ItemObject_SpawnWithAlias(int id, int alias);
 #ifdef __MWERKS__
 extern void ItemObject_WritePositionTo(void *obj, Vec3 v);
 #else
