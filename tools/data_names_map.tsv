@@ -8164,3 +8164,7 @@ lbl_806D3558	kItemConfirmMask_Magnet
 lbl_806D3560	kItemConfirmMask_Unibo
 lbl_806D3568	kItemConfirmMask_Pump
 lbl_806D3570	kTornadoCooldownClearMask
+lbl_80331628	g_kansakuPurpleJointName
+lbl_80331648	g_itemEye1JointName
+lbl_80331658	g_itemEye2JointName
+lbl_80331680	g_itemCenterJointName

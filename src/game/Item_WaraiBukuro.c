@@ -31,12 +31,12 @@ static const char sChain6Joint[16] = "item_chn6_joint";
 static const char sEffectJoint[28] = "item_warai_effect_joint";
 const Vec g_rarryXHeldOffset = { 0.0f, 1.0f, 0.0f };
 const Vec g_rarryXHeldRotation = { 0.26179934f, 2.530727f, 0.0f };
-const char lbl_80331628[] = "kansaku_motion_80f_purple_joint";
-const char lbl_80331648[] = "item_eye1_joint";
-const char lbl_80331658[] = "item_eye2_joint";
+const char g_kansakuPurpleJointName[] = "kansaku_motion_80f_purple_joint";
+const char g_itemEye1JointName[] = "item_eye1_joint";
+const char g_itemEye2JointName[] = "item_eye2_joint";
 const Vec g_bossGaragaHeldOffset = { 0.0f, 2.0f, 0.0f };
 const Vec g_bossGaragaHeldRotation = { 0.785398f, 2.356194f, 0.0f };
-const char lbl_80331680[] = "item_center_joint";
+const char g_itemCenterJointName[] = "item_center_joint";
 
 /* Scale keyframes of the two laugh-bag animations (.data, ahead of the
  * jump tables of the functions below). */

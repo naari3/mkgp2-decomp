@@ -291,8 +291,8 @@ void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 extern void Item_PetitMonster_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_PetitMonster_HitRebound(ItemObject *self, ItemWorkCommon *sub);
 
-extern const char lbl_80331648[];
-extern const char lbl_80331658[];
+extern const char g_itemEye1JointName[];
+extern const char g_itemEye2JointName[];
 
 static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -389,11 +389,11 @@ void Item_Tick_PetitMonster(ItemObject *self)
     if (sub->timers[0] == 0) {
         sub->u00.directHit ^= 1;
         if (sub->u00.directHit) {
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, lbl_80331648, 0x10, 0);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, lbl_80331658, 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_itemEye1JointName, 0x10, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_itemEye2JointName, 0x10, 1);
         } else {
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, lbl_80331648, 0x10, 1);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, lbl_80331658, 0x10, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_itemEye1JointName, 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_itemEye2JointName, 0x10, 0);
         }
         sub->timers[0] = 30;
     }

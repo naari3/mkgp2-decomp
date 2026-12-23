@@ -356,7 +356,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
 }
 
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
-extern char lbl_80331628[];
+extern char g_kansakuPurpleJointName[];
 
 void Item_Tick_KannsyakuDama(ItemObject *self)
 {
@@ -370,7 +370,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self)
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x62);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, lbl_80331628, 0x10, 1);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, g_kansakuPurpleJointName, 0x10, 1);
         self->sprite.animated = 1;
         self->sprite.alpha = 0.0f;
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
