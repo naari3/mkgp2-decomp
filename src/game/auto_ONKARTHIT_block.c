@@ -271,7 +271,6 @@ extern void KartReaction_Side(void *);
 extern void MediaBoard_PollCompletion(void *snd, float v);
 extern void MediaBoard_SendAndCheck(void *);
 #include "game/Mtx4x4_TransposeTo4x3.h"
-extern void PlayCamera_Dtor();
 extern void RankLog_OnHit(void *, int);
 extern void RankLog_OnMatchEnd(void *, int, void *, void *);
 extern void RankLog_OnPlayerDefeated(void *, int);
@@ -547,7 +546,7 @@ short CarObject_HandleItemEffect_data_803F75D0[14] = {
  * [ 97] 0x8005292C size:0x7C    global __dt__23AIOwn<14EffectSteering>Fv
  * [ 98] 0x800529A8 size:0xB0    global __dt__20AIOwn<11CarSubOwned>Fv
  * [ 99] 0x80052A58 size:0x7C    global __dt__30AIOwn<21KartEffectFadeTransit>Fv
- * [100] 0x80052AD4 size:0x7C    global __dt__19AIOwn<10PlayCamera>Fv
+ * [100] 0x80052AD4 size:0x7C    global __dt__21AIOwn<12clPlayCamera>Fv
  * [101] 0x80052B50 size:0x7C    global __dt__22AIOwn<13TornadoEffect>Fv
  * [102] 0x80052BCC size:0x7C    global __dt__16AIOwn<8InputCmd>Fv
  * [103] 0x80052C48 size:0x7C    global __dt__19AIOwn<10KartDriver>Fv
@@ -1174,20 +1173,15 @@ struct StlInsIter {
 };
 
 extern "C" StlInsIter StlList_InsertBefore(StlList *l, StlInsIter &pos, const StlInsValue &value);
-#pragma cplusplus off
 C_REGION_BEGIN
-void StlList_InitEmpty(StlList *l);
-C_REGION_END
-#pragma cplusplus on
-#pragma cplusplus off
-C_REGION_BEGIN
-void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovement *mv, float *outA, float *outB, int *counter);
+extern "C" void StlList_InitEmpty(StlList *l);
+extern "C" void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovement *mv, float *outA, float *outB, int *counter);
 
 /* --- extern decls: extab symbolic refs (dtors / typeids) --- */
-extern void __dt__11ScopedTimerFv();
-extern void Vec3c_Dtor();
-extern void __dt__Q23std9exceptionFv();
-extern void Collide__11clCarObjectFP10KartDriver(); /* clCarObject::Collide */
+extern "C" void __dt__11ScopedTimerFv();
+extern "C" void Vec3c_Dtor();
+extern "C" void __dt__Q23std9exceptionFv();
+extern "C" void Collide__11clCarObjectFP10KartDriver(); /* clCarObject::Collide */
 
 /* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
 #pragma section R ".extab_user"
@@ -1435,7 +1429,7 @@ struct EffectSteering {
     ~EffectSteering();
 };
 #include "game/types/KartEffectFadeTransit.h"
-#include "game/types/PlayCamera.h"
+#include "game/types/clPlayCamera.h"
 #include "game/InputCmd.h"
 #include "game/KartMovement.h"
 void *operator new(size_t);
@@ -1445,8 +1439,8 @@ void *operator new(size_t, const char *, int);
 /* The camera argument of the fade ctor is read through a local, which
  * loads it before the plain .p arguments, as in the target
  * (regalloc_patterns 91). */
-inline PlayCamera *CameraArg(const AIOwn<PlayCamera> &h) {
-    PlayCamera *r = h.p;
+inline clPlayCamera *CameraArg(const AIOwn<clPlayCamera> &h) {
+    clPlayCamera *r = h.p;
     return r;
 }
 /* The car body's damage actions (CarBodyDamage.cpp, defined there). */
@@ -1740,7 +1734,6 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     }
 }
 #undef self
-#pragma cplusplus off
 C_REGION_BEGIN
 
 int CarObject_HandleObstacleHit(CarObject *self, ObstacleHitEvent *evt) { /* 0x8004AE28 size:0x2F0 */
@@ -1857,7 +1850,6 @@ void KartItem_PlaySE_0x09(CarObject *self) { /* 0x8004B118 size:0x28 */
  * flag r6): it comes from a getter inside a wrapper inline. Passing
  * self->secondary directly swaps the two registers (regalloc_patterns 56). */
 C_REGION_END
-#pragma cplusplus on
 /* Respond (the item box hit) reflects unless the lane runs one of four items. */
 static inline unsigned char KartItem_IsReflectLane(const CarState50 *sec) {
     const unsigned int *t = KartItem_ApplyImpactReflectAndDampVelocity_rodata_802ED9E4;
@@ -1923,11 +1915,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
     RaceVoice_SilenceEntry(GetKartStartSlot(kartSlot));
     return 1;
 }
-#pragma cplusplus off
-C_REGION_BEGIN
 
-C_REGION_END
-#pragma cplusplus on
 unsigned char clCarObject::GrantItem(int count, unsigned char force) { /* 0x8004B394 size:0x9C */
     if (count <= 0) {
         return 0;
@@ -1955,7 +1943,6 @@ int clCarObject::CancelItem() { /* 0x8004B430 size:0x6C */
     }
     return ret;
 }
-#pragma cplusplus off
 C_REGION_BEGIN
 
 /* 0.5 / 3.0 are literals on purpose: with the extern doubles the sum is coloured before
@@ -3323,7 +3310,7 @@ C_REGION_BEGIN
  * Mangled names are bridged in tools/extab_user_renames.json. */
 C_REGION_END
 #define gCarList (*(clCollPlayer **)&g_carObjectList)
-clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18, int a1c, unsigned char player, int pathId, int camArg, unsigned char flag)
+clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18, int a1c, unsigned char player, int pathId, unsigned char camArg, unsigned char flag)
     : clItemBoxResponder(&position.x), clHitReaction(),
       kartSlot(slot), character(chara), ccClass(a18), kartType(a1c), isPlayer(player), keepWheelState(flag),
       audio(new ((const char *)lbl_806D27DC, 0x180) KartAudioChannel(character, player, player,
@@ -3334,7 +3321,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
             ((int (*)(int))GetKartStartSlot)(kartSlot), 0, a1c)),
       input(new ((const char *)lbl_806D27DC, 0x183) InputCmd(0x3c)),
       tornado(new ((const char *)lbl_806D27DC, 0x184) TornadoEffect(1, driver.get(), x, 0.0f, character, isPlayer, y)),
-      camera(new ((const char *)lbl_806D27DC, 0x185) PlayCamera(character, a1c,
+      camera(new ((const char *)lbl_806D27DC, 0x185) clPlayCamera(character, a1c,
             ((int (*)(int))GetKartStartSlot)(kartSlot), movement.get(), player, camArg, 0, z)),
       fade(new ((const char *)lbl_806D27DC, 0x186) KartEffectFadeTransit(movement.p, tornado.p, CameraArg(camera), player)),
       stateBlock(new ((const char *)lbl_806D27DC, 0x187) CarSubOwned(this)),

@@ -600,6 +600,8 @@ KartItemSubObject_Ctor	__ct__12C7ItemOwnersFPv
 EffectSpeed_Init	__ct__14SpeedInitOwnerFPv
 EffectSpeed_Dtor	__dt__14SpeedInitOwnerFv
 InputCmd_Dtor	__dt__8InputCmdFv
+PlayCamera_Init	__ct__12clPlayCameraFiiiP12KartMovementUcUcUcf
+PlayCamera_Dtor	__dt__12clPlayCameraFv
 ```
 
 ## Kept as they are (12-23)
@@ -699,3 +701,14 @@ Offset- or number-style names left alone, and why:
 - include/game/types/ClStr.h: ClStr is now a typedef of std::_RefCountedPtr<char, std::_Array<char> >
   (MSL); car.cpp calls its constructor as __ct__Q23std34_RefCountedPtr<c,Q23std9_Array<c>>FPc
   (bound to SharedPtr_Init until STLContainer.cpp carries that name).
+- car.cpp (12-23, lane 1): the camera is clPlayCamera (types/clPlayCamera.h):
+  AIOwn<clPlayCamera>, symbol __dt__19AIOwn<10PlayCamera>Fv ->
+  __dt__21AIOwn<12clPlayCamera>Fv; KartEffectFadeTransit's constructor takes a
+  clPlayCamera*. clCarObject's constructor takes camArg as unsigned char (the
+  camera constructor's isPlayer; the target passes it unmasked), so its
+  symbol alias is __ct__11clCarObjectFiifffiiUciUcUc (CarObject_Init).
+  Most of car.cpp's former C blocks (HandleObstacleHit .. KartItem_Tick, the
+  hand extab tables) are compiled as C++ now; the prototype block, the
+  CarObject_FrameUpdate/ApplyInput block (C++ emits CmuQuat's weak dtor with
+  an extab entry), the ItemEffect_* block (one function schedules
+  differently) and the tail stay C.

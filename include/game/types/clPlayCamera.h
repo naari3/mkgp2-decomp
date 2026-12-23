@@ -68,6 +68,7 @@ struct clPlayCamera {
 
     clPlayCamera(int owner, int viewIndex, int scene, struct KartMovement *src, unsigned char active,
                  unsigned char isPlayer, unsigned char coinJumpEnabled, float yaw);
+    ~clPlayCamera(); /* PlayCamera_Dtor in ShadowBillboard.c, still a C function */
     void RotateByYaw(float yaw);
 };
 
