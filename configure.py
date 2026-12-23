@@ -912,7 +912,7 @@ config.libs = [
             Object(Matching, "game/clCSPartsPedal.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred", "-sym on"]),
             Object(Matching, "game/RenderTargetSingleton.cpp", extab_padding=b"\x00\x00"),
             Object(Matching, "game/CourseTables.c", extab_padding=b"\x00\x00", extra_cflags=["-rostr"]),
-            Object(Matching, "game/OrthoCam.c", extab_padding=b"\x00\x00"),
+            Object(Matching, "game/OrthoCam.cpp", extab_padding=b"\x00\x00"),
             Object(Matching, "game/ZoneList.cpp", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-RTTI on", "-rostr"]),
             Object(Matching, "game/ZoneList_Attract.cpp", extab_padding=b"", extra_cflags=["-use_lmw_stmw on", "-RTTI on", "-rostr"]),
             Object(Matching, "game/LogoAnim.c", extab_padding=b"\x00\x00", extra_cflags=["-RTTI on", "-rostr", "-inline deferred", "-sym on"]),

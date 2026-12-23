@@ -2101,7 +2101,7 @@ game/csAnim.cpp:
 game/csAnim_Reset.cpp:
 	.text       start:0x8013BA78 end:0x8013BA90
 
-game/OrthoCam.c:
+game/OrthoCam.cpp:
 	extab       start:0x8000D360 end:0x8000D3A8
 	extabindex  start:0x80024D04 end:0x80024D58
 	.text       start:0x8013BA90 end:0x8013BE98
