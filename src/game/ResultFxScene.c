@@ -1,4 +1,5 @@
 #include "game/types/c_region.h"
+#include "game/GameIds.h"
 #include "game/types/PlayerData.h"
 C_REGION_BEGIN
 /*
@@ -52,7 +53,7 @@ extern PlayerData g_playerData;
 
 static const int s_unk_80360538[3] = {0, 0, 0};
 static const float s_cupScale[8] = {0.03f, 0.03f, 0.026f, 0.03f, 0.03f, 0.03f, 0.03f, 0.03f};
-static const int s_cupOrder[8] = {7, 1, 8, 2, 3, 4, 5, 6};
+static const int s_cupOrder[8] = {CUP_YI, CUP_MR, CUP_DN, CUP_DK, CUP_WC, CUP_PC, CUP_KP, CUP_RB};
 static const int s_unk_80360584[16] = {0};
 static const char *s_trophyFiles[8][2] = {
     {"trpy_YI_A.dat", "trpy_YI_B.dat"},
