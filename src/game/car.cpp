@@ -1186,19 +1186,9 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
             for (j = 0; j < 16; j++) {
                 pB[j] = t2[j];
             }
-            /* fakematch (hand): y is summed before x and z, each sum in its own
-             * local. natural: one vector expression, (root + trans) * 0.5f. */
-            {
-                float mb12 = pB[12];
-                float mb13 = pB[13];
-                float mb14 = pB[14];
-                float sy = rm[1][3] + mb13;
-                float sx = rm[0][3] + mb12;
-                float sz = rm[2][3] + mb14;
-                my = 0.5f * sy;
-                mx = 0.5f * sx;
-                mz = 0.5f * sz;
-            }
+            mx = 0.5f * (rm[0][3] + pB[12]);
+            my = 0.5f * (rm[1][3] + pB[13]);
+            mz = 0.5f * (rm[2][3] + pB[14]);
             ev.posX = mx;
             ev.posY = my;
             ev.posZ = mz;
