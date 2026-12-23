@@ -19,33 +19,33 @@ Vec3 g_bboxOctantDirs[8] = {
     { 1.0f, 1.0f, 1.0f }
 };
 
-void BBox_EnsureChild(BBox *box, int oct) {
+void BBox::EnsureChild(int oct) {
     BBox *c;
     BBox *nb;
     Vec3 lo;
     Vec3 hi;
     float hx, hy, hz;
     float cx, cy, cz;
-    for (c = box->child; c != 0; c = c->next) {
+    for (c = this->child; c != 0; c = c->next) {
         if ((c->oct & 0xf) == oct) return;
     }
-    hx = 0.25f * (box->max.x - box->min.x);
-    hy = 0.25f * (box->max.y - box->min.y);
-    hz = 0.25f * (box->max.z - box->min.z);
-    cx = hx * g_bboxOctantDirs[oct].x + box->center.x;
-    cy = hy * g_bboxOctantDirs[oct].y + box->center.y;
-    cz = hz * g_bboxOctantDirs[oct].z + box->center.z;
+    hx = 0.25f * (this->max.x - this->min.x);
+    hy = 0.25f * (this->max.y - this->min.y);
+    hz = 0.25f * (this->max.z - this->min.z);
+    cx = hx * g_bboxOctantDirs[oct].x + this->center.x;
+    cy = hy * g_bboxOctantDirs[oct].y + this->center.y;
+    cz = hz * g_bboxOctantDirs[oct].z + this->center.z;
     lo.x = cx - hx;
     lo.y = cy - hy;
     lo.z = cz - hz;
     hi.x = cx + hx;
     hi.y = cy + hy;
     hi.z = cz + hz;
-    nb = new BBox(&lo, &hi, box, oct);
-    if (box->child == 0) {
-        box->child = nb;
+    nb = new BBox(&lo, &hi, this, oct);
+    if (this->child == 0) {
+        this->child = nb;
     } else {
-        for (c = box->child; c->next != 0; c = c->next) {
+        for (c = this->child; c->next != 0; c = c->next) {
         }
         c->next = nb;
     }
@@ -58,8 +58,8 @@ int g_bboxEntryCount;
 int g_bboxNodeCount;
 extern void MemoryManager_TimedFree(void *p);
 
-void BBox_FreeEntries(BBox *o) {
-    ShadowEntry *l = o->head;
+void BBox::FreeEntries() {
+    ShadowEntry *l = this->head;
     while (l != 0) {
         ShadowEntry *next = l->next;
         if (l != 0) {
@@ -68,13 +68,12 @@ void BBox_FreeEntries(BBox *o) {
         }
         l = next;
     }
-    o->head = 0;
+    this->head = 0;
 }
 
 /* Octree shadow entries: reconstructed from the target and adjacent box methods. */
 extern Vec3 g_bboxOctantDirs[8];
 extern void *Alloc(unsigned int);
-extern void BBox_EnsureChild(BBox *, int);
 static inline ShadowEntry *NewEntry(FlagObject *jobj, FlagObject *dobj, Vec3 *pos, float radius) {
     ShadowEntry *l = (ShadowEntry *)Alloc(sizeof(ShadowEntry));
     if (l) {
@@ -104,21 +103,21 @@ static inline int FindOctant(BBox *box, Vec3 *pos, float radius) {
     }
     return -1;
 }
-void BBox_Insert(BBox *box, FlagObject *jobj, FlagObject *dobj, Vec3 *pos, float radius) {
-    int oct = FindOctant(box, pos, radius);
+void BBox::Insert(FlagObject *jobj, FlagObject *dobj, Vec3 *pos, float radius) {
+    int oct = FindOctant(this, pos, radius);
     if (oct >= 0) {
         BBox *c;
-        BBox_EnsureChild(box, oct);
-        for (c = box->child; c; c = c->next) {
+        EnsureChild(oct);
+        for (c = this->child; c; c = c->next) {
             if ((c->oct & 0xf) == oct) {
-                BBox_Insert(c, jobj, dobj, pos, radius);
+                c->Insert(jobj, dobj, pos, radius);
                 return;
             }
         }
     }
-    if (!box->head) box->head = NewEntry(jobj, dobj, pos, radius);
+    if (!this->head) this->head = NewEntry(jobj, dobj, pos, radius);
     else {
-        ShadowEntry *l = box->head;
+        ShadowEntry *l = this->head;
         while (l->next) l = l->next;
         l->next = NewEntry(jobj, dobj, pos, radius);
     }
@@ -156,7 +155,7 @@ static inline void DeleteInner(BBox *box) {
             delete box->child;
             box->child = 0;
         }
-        BBox_FreeEntries(box);
+        box->FreeEntries();
         ClearBounds(box);
         g_bboxNodeCount--;
         MemoryManager_TimedFree(box);
@@ -178,39 +177,38 @@ static inline void DeleteOuter(BBox *box) {
         MemoryManager_TimedFree(box);
     }
 }
-void BBox_Clear(BBox *box) {
-    if (box->next) {
-        DeleteOuter(box->next);
-        box->next = 0;
+void BBox::Clear() {
+    if (this->next) {
+        DeleteOuter(this->next);
+        this->next = 0;
     }
-    if (box->child) {
-        DeleteOuter(box->child);
-        box->child = 0;
+    if (this->child) {
+        DeleteOuter(this->child);
+        this->child = 0;
     }
-    ClearEntries(box);
-    ClearBounds(box);
+    ClearEntries(this);
+    ClearBounds(this);
 }
 
 #include "game/types/Vec3.h"
 
-extern void BBox_Clear(BBox *box);
 extern void Vec3_Subtract(Vec3 *a, Vec3 *b, Vec3 *out);
 extern float Vec3_Magnitude(Vec3 *v);
 
-void BBox_SetBounds(BBox *box, Vec3 *min, Vec3 *max) {
+void BBox::SetBounds(Vec3 *min, Vec3 *max) {
     Vec3 d;
-    BBox_Clear(box);
-    box->min.x = min->x;
-    box->min.y = min->y;
-    box->min.z = min->z;
-    box->max.x = max->x;
-    box->max.y = max->y;
-    box->max.z = max->z;
-    box->center.x = 0.5f * (box->max.x + box->min.x);
-    box->center.y = 0.5f * (box->max.y + box->min.y);
-    box->center.z = 0.5f * (box->max.z + box->min.z);
-    Vec3_Subtract(&box->max, &box->center, &d);
-    box->radius = Vec3_Magnitude(&d);
+    Clear();
+    this->min.x = min->x;
+    this->min.y = min->y;
+    this->min.z = min->z;
+    this->max.x = max->x;
+    this->max.y = max->y;
+    this->max.z = max->z;
+    this->center.x = 0.5f * (this->max.x + this->min.x);
+    this->center.y = 0.5f * (this->max.y + this->min.y);
+    this->center.z = 0.5f * (this->max.z + this->min.z);
+    Vec3_Subtract(&this->max, &this->center, &d);
+    this->radius = Vec3_Magnitude(&d);
 }
 
 static inline void Base_Dtor(BBox *n) {
@@ -234,7 +232,7 @@ static inline void Inner_Delete(BBox *c) {
             delete c->child;
             c->child = 0;
         }
-        BBox_FreeEntries(c);
+        c->FreeEntries();
         Base_Dtor(c);
         MemoryManager_TimedFree(c);
     }
@@ -269,7 +267,6 @@ BBox::~BBox() {
 
 extern "C" {
 
-extern void BBox_SetBounds(BBox *box, Vec3 *min, Vec3 *max);
 }
 
 BBox::BBox(Vec3 *min_, Vec3 *max_, BBox *parent_, int oct_) {
@@ -285,7 +282,7 @@ BBox::BBox(Vec3 *min_, Vec3 *max_, BBox *parent_, int oct_) {
     next = 0;
     child = 0;
     head = 0;
-    BBox_SetBounds(this, min_, max_);
+    SetBounds(min_, max_);
 }
 
 BBox::BBox() {
