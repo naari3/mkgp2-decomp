@@ -182,7 +182,7 @@ extern "C" void DemoRace_Draw(DemoRace *s) {
         if (s->scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(GetDrawMan());
             TransparentDraw_SortAndDispatch();
-            CObj_DebugVizPathFlush(s->scene);
+            s->scene->DebugFlush();
             SceneFog_Apply();
             clCamera_DebugDraw(s->scene);
             Object_RenderJObjIfWithinRange(s->lakitu);

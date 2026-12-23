@@ -110,7 +110,6 @@ extern void clNormal3D_Exec(void *model);
 extern void clNormal3D_SetFlags(void *model, unsigned int set, unsigned int clear);
 extern void clNormal3D_SetAnimLoop(void *model, float b, int a, float c, float d, float e);
 extern void LObjList_ApplyForCObj(LObjList *list);
-extern void CObj_DebugVizPathFlush(clCamera *cam);
 extern void CObj_GetEyePosition(clCamera *cam, Vec3 *v);
 extern void CObj_GetInterest(clCamera *cam, Vec3 *v);
 extern void CObj_LoadIntoGX(clCamera *cam, Vec3 *v);
@@ -636,7 +635,7 @@ void clCSPartsPlatform::Render() {
 
     if (cam->Ready()) {
         LObjList_ApplyForCObj(lights);
-        CObj_DebugVizPathFlush(cam);
+        cam->DebugFlush();
         root = Archive_GetRootJObj(stage);
         front = !root ? 0 : root->child;
         back = !front ? 0 : front->next;

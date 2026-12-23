@@ -286,7 +286,6 @@ void clItemBoxManager_Update(void *mgr);
 
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
-void CObj_DebugVizPathFlush(clCamera *scene);
 void IsTimerModeEnabled(void);
 void clCamera_DebugDraw(clCamera *scene);
 void Object_RenderJObjIfWithinRange(void *obj);
@@ -944,7 +943,7 @@ void clGameSingle::Draw()
     if (this->scene->Ready() == 1) {
         clDrawMan_Buckets_Reset(DrawMan());
         TransparentDraw_SortAndDispatch();
-        CObj_DebugVizPathFlush(this->scene);
+        this->scene->DebugFlush();
         SceneFog_Apply();
         if (g_cupId == 0) {
             IsTimerModeEnabled();

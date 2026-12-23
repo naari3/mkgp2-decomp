@@ -11,12 +11,12 @@ Mtx HSD_identityMtx = { { 1.0f, 0, 0, 0 },
                         { 0, 1.0f, 0, 0 },
                         { 0, 0, 1.0f, 0 } };
 
-void HSD_MulColor(GXColor* arg0, GXColor* arg1, GXColor* dest)
+void HSD_MulColor(GXColor* c0, GXColor* c1, GXColor* dest)
 {
-    dest->r = (arg0->r * arg1->r) / 255U;
-    dest->g = (arg0->g * arg1->g) / 255U;
-    dest->b = (arg0->b * arg1->b) / 255U;
-    dest->a = (arg0->a * arg1->a) / 255U;
+    dest->r = (c0->r * c1->r) / 255U;
+    dest->g = (c0->g * c1->g) / 255U;
+    dest->b = (c0->b * c1->b) / 255U;
+    dest->a = (c0->a * c1->a) / 255U;
 }
 
 u32 HSD_GetNbBits(u32 c)
@@ -32,9 +32,9 @@ u32 HSD_GetNbBits(u32 c)
     return ret;
 }
 
-s32 HSD_Index2PosNrmMtx(u32 arg0)
+s32 HSD_Index2PosNrmMtx(u32 index)
 {
-    switch (arg0) {
+    switch (index) {
     case 0:
         return 0;
     case 1:

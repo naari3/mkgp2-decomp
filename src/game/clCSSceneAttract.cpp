@@ -200,7 +200,6 @@ void SetCourseScene3D(void *s);
 void VfxSlotMgr_Shutdown(void);
 void PreviewModel_FreeLists(void);
 extern struct VObj *g_drawManager;
-void CObj_DebugVizPathFlush(void *c);
 void CourseEnvironment_RenderObjects_Timed(void *env);
 void DrawEffect_TickAndCull(void);
 void HSD_LObjDeleteCurrentAll(int a);
@@ -1756,7 +1755,7 @@ inline void clCSPartsExplain::Draw() {
     if (this->cam->Ready()) {
         int j;
         LObjList_ApplyForCObj(this->lobjs);
-        CObj_DebugVizPathFlush(this->cam);
+        this->cam->DebugFlush();
         clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
         Object_RenderJObjTree(this->stage, 7);
         for (j = 0; j < 2; j++) {
@@ -2101,7 +2100,7 @@ inline void clCSPartsSales::Draw() {
     if (this->active && this->cam->Ready()) {
         int j;
         LObjList_ApplyForCObj(this->lobjs);
-        CObj_DebugVizPathFlush(this->cam);
+        this->cam->DebugFlush();
         clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
         Object_RenderJObjTree(this->stage, 7);
         for (j = 0; j < 6; j++) {
@@ -3310,7 +3309,7 @@ void clCSPartsSales2::Draw() {
             if (g_salesPages[this->mode].transparent) {
                 TransparentDraw_SortAndDispatch();
             }
-            CObj_DebugVizPathFlush(this->objs[this->mode]);
+            ((clACamera *)this->objs[this->mode])->DebugFlush();
             if (this->env != 0 && g_salesPages[this->mode].env) {
                 CourseEnvironment_RenderObjects_Timed(this->env);
                 CourseEnvironment_RenderSubsystemPass2_Timed(this->env);

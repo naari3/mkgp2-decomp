@@ -946,7 +946,7 @@ int AssignColorReg(HSD_TETev* tev, int idx, HSD_TExpRes* res)
     return -1;
 }
 
-GXTevAlphaArg TExpAssignReg_data_804FDBC4[4] = { GX_CA_A0, GX_CA_A1, GX_CA_A2, GX_CA_APREV };
+GXTevAlphaArg alpha_reg_args[4] = { GX_CA_A0, GX_CA_A1, GX_CA_A2, GX_CA_APREV };
 
 int AssignColorKonst(HSD_TETev* tev, int idx, HSD_TExpRes* res)
 {
@@ -1108,7 +1108,7 @@ extern char texp_data_804FDC64[];
 extern int AssignColorReg(HSD_TETev*, int, HSD_TExpRes*);
 extern int AssignColorKonst(HSD_TETev*, int, HSD_TExpRes*);
 extern int AssignAlphaKonst(HSD_TETev*, int, HSD_TExpRes*);
-extern GXTevAlphaArg TExpAssignReg_data_804FDBC4[4];
+extern GXTevAlphaArg alpha_reg_args[4];
 
 static inline int AssignAlphaReg(HSD_TETev* tev, int idx, HSD_TExpRes* res)
 {
@@ -1122,7 +1122,7 @@ static inline int AssignAlphaReg(HSD_TETev* tev, int idx, HSD_TExpRes* res)
             return -1;
         }
         tev->a_in[idx].type = HSD_TE_IMM;
-        tev->a_in[idx].arg = TExpAssignReg_data_804FDBC4[cnst->reg - 4];
+        tev->a_in[idx].arg = alpha_reg_args[cnst->reg - 4];
         return 0;
     } else {
         for (j = 4; j < 8; ++j) {
@@ -1131,7 +1131,7 @@ static inline int AssignAlphaReg(HSD_TETev* tev, int idx, HSD_TExpRes* res)
                 cnst->reg = j;
                 cnst->idx = 3;
                 tev->a_in[idx].type = HSD_TE_IMM;
-                tev->a_in[idx].arg = TExpAssignReg_data_804FDBC4[j - 4];
+                tev->a_in[idx].arg = alpha_reg_args[j - 4];
                 return 0;
             }
         }

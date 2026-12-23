@@ -655,7 +655,6 @@ extern const char g_lakituStartFile[] = "jyugemu_start.dat";
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern void CObj_DebugVizPathFlush(void *);
 #include "game/CourseEnvironment.h"
 extern void DrawEffect_TickAndCull();
 extern void ItemObjectManager_Render();
@@ -683,7 +682,7 @@ void clCGameRB::Draw() {
         if (scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
             TransparentDraw_SortAndDispatch();
-            CObj_DebugVizPathFlush(scene);
+            scene->DebugFlush();
             SceneFog_Apply();
             KartItem_RenderPipelinedWithEffects(car, 0);
             Object_RenderJObjIfWithinRange(lakitu);

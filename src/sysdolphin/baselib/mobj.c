@@ -561,14 +561,14 @@ void HSD_MObjSetTevStageCallback(void (*cb)(int))
     tev_stage_callback = cb;
 }
 
-void MObjSetupTev(HSD_MObj* mobj, HSD_TObj* tobj, u32 arg2)
+void MObjSetupTev(HSD_MObj* mobj, HSD_TObj* tobj, u32 rendermode)
 {
     HSD_ASSERT(839, mobj->tevdesc);
     if (tev_stage_callback != NULL) {
         HSD_StateAssignTev();
     }
     HSD_TExpSetupTev(mobj->tevdesc, mobj->texp);
-    HSD_TObjSetupVolatileTev(tobj, arg2);
+    HSD_TObjSetupVolatileTev(tobj, rendermode);
     if (tev_stage_callback != NULL) {
         tev_stage_callback(HSD_StateGetNumTevStages() - 1);
     }

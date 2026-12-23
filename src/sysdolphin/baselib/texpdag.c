@@ -13,7 +13,7 @@ static inline s32 TETev_GetCRef(HSD_TETev* tev)
     return tev->c_ref;
 }
 
-int assign_reg(int num, UNUSED u32* arg1, HSD_TExpDag* list, const int* order)
+int assign_reg(int num, UNUSED u32* dep, HSD_TExpDag* list, const int* order)
 {
     u8 color_refs[4] = { 0 };
     u8 alpha_refs[4] = { 0 };

@@ -209,9 +209,7 @@ HSD_DObj* HSD_DObjLoadDesc(HSD_DObjDesc* desc)
         dobj = HSD_DObjAlloc();
     } else {
         dobj = HSD_DOBJ(hsdNew(info));
-        if (dobj == NULL) {
-            __assert(__FILE__, 385, "dobj");
-        }
+        HSD_ASSERT(385, dobj);
     }
     HSD_DOBJ_METHOD(dobj)->load(dobj, desc);
 
@@ -257,9 +255,7 @@ void HSD_DObjSetDefaultClass(HSD_ClassInfo* info)
 HSD_DObj* HSD_DObjAlloc(void)
 {
     HSD_DObj* dobj = hsdNew(default_class ? default_class : &hsdDObj.parent);
-    if (dobj == NULL) {
-        __assert(__FILE__, 532, "dobj");
-    }
+    HSD_ASSERT(532, dobj);
     return dobj;
 }
 

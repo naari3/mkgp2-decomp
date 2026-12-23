@@ -160,7 +160,7 @@ void clCGameDemoDN::Draw() {
     if (scene->Ready() == 1) {
         clDrawMan_Buckets_Reset(GetDrawMan());
         TransparentDraw_SortAndDispatch();
-        CObj_DebugVizPathFlush(scene);
+        scene->DebugFlush();
         SceneFog_Apply();
         Object_RenderJObjTree(normal, 7);
         for (clNormal3D **m = models.begin(); m != models.end(); m++) {

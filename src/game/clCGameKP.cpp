@@ -32,7 +32,6 @@ struct CoinVObj {
 
 extern "C" {
 extern HSD_JObj *Archive_GetRootJObj(void *);
-extern void CObj_DebugVizPathFlush(void *);
 extern float (*CObj_GetProjMatrix_Cached(void *))[4];
 #include "game/CourseEnvironment.h"
 extern void DrawEffect_TickAndCull(void);
@@ -1863,7 +1862,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
         if (defeatDemo->scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
             TransparentDraw_SortAndDispatch();
-            CObj_DebugVizPathFlush(defeatDemo->scene);
+            defeatDemo->scene->DebugFlush();
             SceneFog_Apply();
             demo = defeatDemo;
             Object_RenderJObjTree(demo->body, 7);
@@ -1881,7 +1880,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
         if (scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
             TransparentDraw_SortAndDispatch();
-            CObj_DebugVizPathFlush(scene);
+            scene->DebugFlush();
             SceneFog_Apply();
             ((KartPreview *)rival)->Draw();
             Object_RenderJObjIfWithinRange(lakitu);
@@ -1905,7 +1904,7 @@ extern "C" void clCGameKP_DrawRace(clCGameKP *self) { /* 0x8012BF5C size:0x370 *
     if (self->scene->Ready() == 1) {
         clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
         TransparentDraw_SortAndDispatch();
-        CObj_DebugVizPathFlush(self->scene);
+        self->scene->DebugFlush();
         SceneFog_Apply();
         KartItem_DispatchEffectRenderByState(self->tornado);
         ((KartPreview *)self->rival)->Draw();
@@ -1940,7 +1939,7 @@ extern "C" void clCGameKP_DrawDefeat(clCGameKP *self) {
     if (self->defeatDemo->scene->Ready() == 1) {
         clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
         TransparentDraw_SortAndDispatch();
-        CObj_DebugVizPathFlush(self->defeatDemo->scene);
+        self->defeatDemo->scene->DebugFlush();
         SceneFog_Apply();
         DemoVfx_Draw(self->demoVfx);
         self->particles->Draw();
