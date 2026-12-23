@@ -89,7 +89,7 @@ static inline void RCCameraRelease(clShadow *camera)
 
 extern "C" {
 #include "game/clDrawManager.h"
-void TransparentDraw_SortAndDispatch(void);
+#include "game/TransparentDraw.h"
 void CObj_DebugVizPathFlush(void *);
 void KartItem_RenderPipelinedWithEffects(void *, int);
 #include "game/LakituStart.h"

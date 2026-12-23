@@ -83,7 +83,7 @@ void Object_RenderJObjEx(void *o, void *node, int mask);
 #include "game/LakituStart.h"
 extern void SuikaBallObj_Render(void *o);
 #include "game/TransitionEffect.h"
-extern void TransparentDraw_SortAndDispatch(void);
+#include "game/TransparentDraw.h"
 extern void __assert(const char *file, int line, const char *cond);
 #include "game/clDrawManager.h"
 extern void HudManager_DrawMasked(void *hud, unsigned int flags);

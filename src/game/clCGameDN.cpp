@@ -886,7 +886,7 @@ extern "C" {
 extern VObj *g_drawManager;
 extern VObj *g_screenEffect;
 extern VObj *g_itemBoxManager;
-void TransparentDraw_SortAndDispatch(void);
+#include "game/TransparentDraw.h"
 void CObj_DebugVizPathFlush(clCamera *scene);
 #include "game/CourseEnvironment.h"
 void ItemSelectChildSprite_Draw(void *p);

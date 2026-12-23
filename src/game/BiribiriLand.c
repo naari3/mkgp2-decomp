@@ -31,7 +31,7 @@ void Object_SetJObjPositionX(void *o, float v);
 void Object_SetJObjPositionY(void *o, float v);
 void Object_SetJObjRotationY(void *o, float r);
 #include "game/TransitionEffect.h"
-void TransparentDraw_SortAndDispatch(void);
+#include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
 void HudManager_DrawMasked(void *hud, unsigned int mask);
 void HudManager_DrawAll(void *hud);

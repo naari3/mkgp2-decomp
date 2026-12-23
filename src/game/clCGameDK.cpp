@@ -88,7 +88,7 @@ void DrawEffect_TickAndCull(void);
 void HSD_StateInvalidate(int mask);
 void NokoNoko_Render(void);
 void Object_RenderJObjIfWithinRange(void *o);
-void TransparentDraw_SortAndDispatch(void);
+#include "game/TransparentDraw.h"
 void clDrawMan_SetMaxClipZ(void *dm, float z);
 void clItemBoxManager_Draw(void *m);
 void HudManager_DrawMasked(void *hud, unsigned int mask);

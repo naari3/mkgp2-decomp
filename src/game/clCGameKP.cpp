@@ -46,7 +46,7 @@ extern void PSMTXConcat(float (*)[4], float (*)[4], float (*)[4]);
 extern void PSMTXRotRad(float (*)[4], char, float);
 extern void PSMTXScale(float (*)[4], float, float, float);
 #include "game/TransitionEffect.h"
-extern void TransparentDraw_SortAndDispatch(void);
+#include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
 extern void KartPreview_Draw(void *);
 extern void SceneFog_Apply(void);
