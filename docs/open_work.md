@@ -92,7 +92,14 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   KartMovement_UpdateBoostVisualBlend, Bitset_MaxSize and the `@12@` thunks.
   AIOwn has std::auto_ptr's members and throw() specs, but compiling
   car.cpp with `std::auto_ptr` in its place leaves the destructors where
-  they were; `-inline deferred` reverses the whole unit.
+  they were; `-inline deferred` reverses the whole unit. Defining
+  `~AIOwn` outside the class template moves the AIOwn destructors to the
+  end of the unit (LIS 95 of 113), but still before the `@12@` thunks;
+  the target has the thunks right after Bitset_MaxSize and the template
+  members (Quat_Dtor, the std::list members, teSingleton, AIOwn) after
+  them, then KartMovement_UpdateBoostVisualBlend. `-sym on`, GC/2.5, 2.7
+  and 3.0a3, and `#pragma def_inline_tfuncs off` / `no_tfuncinline on`
+  change nothing useful (lane 1, 12-23 20:10Z).
   ThinkBoxCreate keeps its own CarObject_GetRenderObj declaration: it
   includes include/game/car.h only further down, and the line is context
   in its port patch),
