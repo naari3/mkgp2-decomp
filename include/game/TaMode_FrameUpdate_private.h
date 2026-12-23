@@ -99,7 +99,6 @@ void WeatherSystem_OnLap(void);
 void TitleTracker_ResetPerRound(void *stats, int display, int lap);
 void clItemBoxManager_Update(void *mgr);
 void CoinSystem_TimedUpdate(void);
-void WeatherSystem_Update(void *weather);
 }
 
 static inline void *TitleStats(void)

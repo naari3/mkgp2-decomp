@@ -194,7 +194,6 @@ extern void *g_raceCamera;
 extern VObj *g_itemBoxManager;
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
-void WeatherSystem_Dtor(VObj *w, int del);
 void SetPlayerCarObject(void *car);
 void VfxSlotMgr_Shutdown(void);
 #include "game/ClRomTable_PurgeAll.h"
@@ -853,7 +852,7 @@ int clCGameDN::Update() {
         }
     }
     if (g_weatherSystem) {
-        WeatherSystem_Update(g_weatherSystem);
+        g_weatherSystem->Update();
     }
     return -2;
 }

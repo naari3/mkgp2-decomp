@@ -1,3 +1,4 @@
+#include "game/types/WeatherSystem.h"
 #include "game/types/VObj.h"
 #include "game/HudManager.h"
 #include "game/types/clDrawManager.h"
@@ -863,7 +864,7 @@ int clCGameRB::Update()
     }
     clItemBoxManager_Update(SINGLETON_INSTANCE(g_itemBoxManager));
     if (g_weatherSystem) {
-        WeatherSystem_Update((WeatherSystem *)((void *)g_weatherSystem));
+        ((WeatherSystem *)g_weatherSystem)->Update();
     }
     return -2;
 }
@@ -1497,7 +1498,6 @@ extern void RankingTable_Init(void *);
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
-extern void WeatherSystem_Dtor(void *, int);
 extern void CollisionMgr_dtor(void *, int);
 
 /* --- extern decls: sda21-referenced data --- */
@@ -1563,7 +1563,7 @@ clCGameRB::~clCGameRB()
 {
     {
         if (g_weatherSystem) {
-            WeatherSystem_Dtor((void *)g_weatherSystem, 1);
+            delete (WeatherSystem *)g_weatherSystem;
             g_weatherSystem = 0;
         }
         SetActiveCamera(0, 0);

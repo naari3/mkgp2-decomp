@@ -1848,7 +1848,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         VfxSlotMgr_Update(&eye2, &at2);
     }
     if (g_weatherSystem != 0) {
-        WeatherSystem_Update(g_weatherSystem);
+        g_weatherSystem->Update();
     }
     RumbleUpdate();
     return -2;

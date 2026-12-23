@@ -2,11 +2,10 @@
 #define GAME_MAPEFFECT_WEATHERSYSTEM_H
 
 /* The race BGM / ambience controller and its sound-effect wrappers
- * (src/game/mapeffect/WeatherSystem.c). The SoundMgr_* functions forward
+ * (src/game/mapeffect/WeatherSystem.cpp). The SoundMgr_* functions forward
  * to ClSound unless g_weatherSystem is missing or muted. Only the
  * functions other files call are declared here; the object itself is in
- * game/types/WeatherSystem.h, and its constructor and destructor are
- * WeatherSystem_Init and WeatherSystem_Dtor.
+ * game/types/WeatherSystem.h.
  *
  * SoundMgr_IsActive is declared as its callers read it (the low byte);
  * WeatherSystem.c defines it returning int and so does not include this
@@ -31,8 +30,6 @@ void WeatherSystem_SetReverseWarning(unsigned char on);
 void WeatherSystem_SetDuckLoopA8(unsigned char on);
 void WeatherSystem_SetDuckLoopCA(unsigned char on);
 void WeatherSystem_CountDuckLoopBF(unsigned char on);
-void WeatherSystem_Command(struct WeatherSystem *c, unsigned int cmd, int arg);
-void WeatherSystem_Update(struct WeatherSystem *w);
 
 /* Sound effects. */
 int SoundMgr_PlaySE(int sound_id);

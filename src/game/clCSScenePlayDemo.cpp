@@ -1,4 +1,5 @@
 #define CLSCENEINTERFACE_WEAK_TABLE
+#include "game/types/WeatherSystem.h"
 #include "game/Scene_80164614Private.h"
 #include "game/types/LakituStart.h"
 #include "game/types/KartDriver.h"
@@ -317,7 +318,7 @@ unsigned char DemoRace::Tick() {
     }
     clItemBoxManager_Update(BoxManager());
     CoinSystem_TimedUpdate();
-    if (g_weatherSystem) WeatherSystem_Update((WeatherSystem *)g_weatherSystem);
+    if (g_weatherSystem) ((WeatherSystem *)g_weatherSystem)->Update();
     if (this->time > 0.0f) this->time -= 1.0f;
     float duration = g_attractFadeFrames;
     float threshold = 2700.0f - duration;

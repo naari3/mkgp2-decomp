@@ -723,7 +723,7 @@ int clGameTimeAttack::Update()
     }
     hud->FrameUpdate();
     clItemBoxManager_Update(ItemBoxMgr());
-    if (tafu::g_weatherSystem) WeatherSystem_Update(tafu::g_weatherSystem);
+    if (tafu::g_weatherSystem) ((WeatherSystem *)tafu::g_weatherSystem)->Update();
     if (!g_ezTopUseMenuSystem && pad->IsPressed(0x400) == 1) return 2;
     return -2;
 }

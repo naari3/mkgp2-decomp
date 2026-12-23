@@ -906,7 +906,7 @@ int clGameSingle::Update()
     clItemBoxManager_Update(ItemBoxMgr());
     CoinSystem_TimedUpdate();
     if (g_weatherSystem != 0) {
-        WeatherSystem_Update(g_weatherSystem);
+        g_weatherSystem->Update();
     }
     if (!g_ezTopUseMenuSystem && pad->IsPressed(0x400) == 1) {
         return 2;

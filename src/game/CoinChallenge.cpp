@@ -433,7 +433,7 @@ int clCGameYI::Update() {
             ++resultFrames;
         }
     }
-    if (g_weatherSystem) WeatherSystem_Update(g_weatherSystem);
+    if (g_weatherSystem) g_weatherSystem->Update();
     return -2;
 }
 

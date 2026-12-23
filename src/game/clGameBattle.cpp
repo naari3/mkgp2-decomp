@@ -506,7 +506,6 @@ extern int g_currentSceneState, g_battleLoadDone;
 extern PathManager *g_vsPathManager;
 extern HSD_LObj *g_vsShadowLight;
 
-void WeatherSystem_Dtor(void *, int);
 void ItemShowcase_dtor(void *, int);
 
 void ItemObjectManager_Reset(void);
@@ -1264,7 +1263,7 @@ int clGameBattle::Update()
     clItemBoxManager_Update(SINGLETON_INSTANCE(g_itemBoxManager));
     CoinSystem_TimedUpdate();
     if (g_weatherSystem != 0) {
-        WeatherSystem_Update(g_weatherSystem);
+        g_weatherSystem->Update();
     }
     if (g_isCommHost) {
         /* host: publish each kart's next roulette value */

@@ -800,7 +800,7 @@ int clCGameMR::Update()
         self->state++;
     }
     if (g_weatherSystem != 0) {
-        WeatherSystem_Update(g_weatherSystem);
+        g_weatherSystem->Update();
     }
     return -2;
 }

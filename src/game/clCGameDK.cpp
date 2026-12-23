@@ -98,7 +98,6 @@ void VfxSlotMgr_Shutdown(void);
 void __destroy_arr(void *block, void *dtor, unsigned long size, unsigned long count);
 void __dt__7ResCtrlFv(void);
 extern void *__vt__9clCGameDK[];
-extern void WeatherSystem_Init();
 extern void __construct_array();
 extern unsigned int ResCtrl_Init[];
 extern void *__vt__15clCGameCoinBase[];
@@ -695,7 +694,7 @@ int clCGameDK::Update()
         }
     }
     if (g_weatherSystem != 0) {
-        WeatherSystem_Update(g_weatherSystem);
+        g_weatherSystem->Update();
     }
     return -2;
 }

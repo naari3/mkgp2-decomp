@@ -2451,7 +2451,7 @@ game/SceneFog.c:
 	.sbss       start:0x806D15B8 end:0x806D15C0
 	.sbss2      start:0x806DCF40 end:0x806DCF48
 
-game/mapeffect/WeatherSystem.c:
+game/mapeffect/WeatherSystem.cpp:
 	extab       start:0x8001038C end:0x8001045C
 	extabindex  start:0x800260E4 end:0x8002621C
 	.text       start:0x8016B32C end:0x8016C850
