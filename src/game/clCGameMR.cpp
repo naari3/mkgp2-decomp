@@ -118,6 +118,7 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 eye, Vec3 at) { VfxSlotMgr_Upd
 #endif
 extern double atan2(double y, double x);
 #include "game/clGame.h"
+#include "game/types/KartModelFiles.h"
 extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 extern unsigned int lbl_806D72E0;
@@ -490,7 +491,7 @@ clCGameMR::clCGameMR() {
     }
     SetPlayerCarObject(car);
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
+    scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
     goalCamera = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     Scene3D_GetCameraPos(scene, &camA, &camB);

@@ -746,6 +746,7 @@ extern void clItemBoxManager_Update(void *);
 
 /* --- extern decls: sda21-referenced data --- */
 #include "game/clGame.h"
+#include "game/types/KartModelFiles.h"
 extern unsigned int g_raceTimeRemaining;
 extern unsigned int g_weatherSystem;
 
@@ -1690,7 +1691,7 @@ clCGameRB::clCGameRB() {
     rival = new RIRival(participants, 1, course);
     rival->render = car->GetDriver();
     lakitu = new LakituStart(g_lakituStartFile, 0, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(*GetKartModelNameEntry((int)g_characterId, -1));
+    scene = new clCamera(GetKartModelNameEntry((int)g_characterId, -1)->full);
     goalCamera = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     Scene3D_GetCameraPos(scene, &camA, &camB);

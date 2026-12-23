@@ -6,6 +6,7 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
+struct KartModelFiles;
 struct CharacterDataEntry;
 struct KartDriver;
 struct RaceContextSlot;
@@ -22,7 +23,7 @@ void *GetCourseScene3D(void);
 float GetCourseStartYaw(void);
 int GetDisplayBufferIndex(void);
 void *GetDisplayContext(int);
-const char **GetKartModelNameEntry(int chara, int arg);
+struct KartModelFiles *GetKartModelNameEntry(int chara, int variant);
 int GetKartSlotCharId(int slot);
 struct KartDriver *GetKartSlotKartVariant(int slot);
 int GetKartStartSlot(int);

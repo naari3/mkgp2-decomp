@@ -34,6 +34,7 @@ extern void __dt__7clCGameFv(void *, int);
 
 /* --- extern decls: sda21-referenced data --- */
 #include "game/clGame.h"
+#include "game/types/KartModelFiles.h"
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
@@ -309,7 +310,7 @@ clCGameWC::clCGameWC() {
     }
     SetPlayerCarObject(car);
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
+    scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
     goalCam = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     Scene3D_GetCameraPos(scene, &camA, &camB);

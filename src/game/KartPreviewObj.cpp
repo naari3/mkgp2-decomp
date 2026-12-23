@@ -2,6 +2,7 @@
  * attachment bound to a joint of the driver. */
 extern "C" {
 #include "game/types/HSD_JObj.h"
+#include "game/clGame.h"
 #include "game/GameIds.h"
 /* The model classes are C++; declare them before the C parts use them. */
 } /* extern "C" */
@@ -50,7 +51,6 @@ void KartPreview::Draw() {
 
 extern "C" {
 void *Archive_GetRootJObj(void *obj);
-CharacterDataEntry *GetCharacterDataEntry(int id);
 void JObj_Hide(void *obj, void *part, int flag);
 void JObj_Show(void *obj, void *part, int flag);
 void ObjectTree_BlendOrCopy_Timed(void *obj, void *a, void *b, float t, void *c);
@@ -330,8 +330,6 @@ extern char *mario_cart_tire_fr_joint[];
 extern char *mario_cart_tire_rl_joint[];
 extern char *mario_cart_tire_rr_joint[];
 void __assert(const char *file, int line, const char *cond);
-KartModelFiles *GetKartModelNameEntry(int id, int variant);
-CharacterDataEntry *GetCharacterDataEntry(int id);
 HSD_JObj *ResolveJointByName(clNormal3D *obj, const char *name);
 void clNormal3D_SetAnimLoop(clNormal3D *obj, float t, int anim, float a, float b, float c);
 }
@@ -568,7 +566,6 @@ int KartPreview::AnimFireballHit() {
 
 /* KartPreview::StartPose: starts the kart preview's character pose animation. */
 
-extern CharacterDataEntry *GetCharacterDataEntry(int id);
 void KartPreview::StartPose() {
     this->animNext = 0x2B;
     this->frame = 0.0f;

@@ -59,6 +59,7 @@ struct CarObject; struct LakituStart; struct CourseEnvironment; struct clCamera;
 extern "C" {
 
 #include "game/clGame.h"
+#include "game/types/KartModelFiles.h"
 extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 
@@ -434,7 +435,7 @@ clCGameDK::clCGameDK() {
     SetPlayerCarObject(car);
     KartMovement_EquipItem(car->GetDriver(), 6);
     lakitu = new LakituStart("jyugemu_start.dat", 0, 5.0f, 0.0f, 0.0f);
-    scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
+    scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
     goalCam = new ChallengeGoalCamera;
     water = new clWater;
     ProcessSystemTick(0);

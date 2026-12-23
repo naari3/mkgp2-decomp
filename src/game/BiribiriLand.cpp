@@ -206,6 +206,7 @@ void *memset(void *p, int c, unsigned long n);
 
 extern unsigned int g_weatherSystem;
 #include "game/clGame.h"
+#include "game/types/KartModelFiles.h"
 extern float g_raceTimeRemaining;
 extern const float lbl_806D7324;
 extern const float lbl_806D7328;
@@ -686,7 +687,7 @@ clCGamePC::clCGamePC() {
     }
     SetPlayerCarObject(car);
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
+    scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
     goalCamera = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     Scene3D_GetCameraPos(scene, &camA, &camB);
