@@ -37,6 +37,7 @@ struct clAreaData {
         }
     }
     virtual unsigned char Contains(Vec3 *pos);
+    void Append(clAreaData *add);
 };
 
 struct clAreaDataSimple : clAreaData {
@@ -84,7 +85,6 @@ unsigned char clAreaData::Contains(Vec3 *pos) {
     return 0;
 }
 
-extern "C" void clAreaData_Append(clAreaData *z, clAreaData *add);
 
 extern "C" void ZoneList_Build(ZoneVolume *l, const ZoneSrc *src, int count) {
     int i;
@@ -98,16 +98,16 @@ extern "C" void ZoneList_Build(ZoneVolume *l, const ZoneSrc *src, int count) {
         if (l->head == 0) {
             l->head = z;
         } else {
-            clAreaData_Append(l->head, z);
+            l->head->Append(z);
         }
     }
 }
 
-extern "C" void clAreaData_Append(clAreaData *z, clAreaData *add) {
-    if (z->next) {
-        clAreaData_Append(z->next, add);
+void clAreaData::Append(clAreaData *add) {
+    if (this->next) {
+        this->next->Append(add);
     } else {
-        z->next = add;
+        this->next = add;
     }
 }
 

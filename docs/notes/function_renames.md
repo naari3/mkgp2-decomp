@@ -231,6 +231,7 @@ Occluder_Init	Init__8OccluderFPC4Vec3PC4Vec3PC4Vec3PC4Vec3
 FaceDrawModel_Draw	Draw__13FaceDrawModelFv
 ItemAliasSprite_SetItem	SetItem__15ItemAliasSpriteFi
 ResCtrl_IsOnScreen	IsOnScreen__7ResCtrlFv
+clAreaData_Append	Append__10clAreaDataFP10clAreaData
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
