@@ -60,8 +60,7 @@ extern void *g_raceCamera;
 extern int g_characterId, g_roundIndex, g_ccClass, g_pcbSlotMode, g_courseObjectLap;
 
 /* Draw */
-void clDrawMan_Buckets_Reset(void*);
-void clDrawMan_SetMaxClipZ(void*, float);
+#include "game/clDrawManager.h"
 void TransparentDraw_SortAndDispatch();
 void CObj_DebugVizPathFlush(void*);
 #include "game/auto_ONKARTHIT_block.h"
@@ -70,8 +69,6 @@ void Object_RenderJObjIfWithinRange(void*);
 void CoinRows_DrawTimed();
 #include "game/clItemBoxManager.h"
 void DrawEffect_TickAndCull();
-void clDrawMan_EndFrame_NoOp(void*);
-void clDrawMan_Buckets_Dispatch(void*);
 void TransitionEffect_RenderPass(void*, int);
 void HudManager_DrawMasked(void*, unsigned int);
 void SpriteHandle_DrawSingleLayer(int);
@@ -128,7 +125,6 @@ void SpriteHandle_ResetAll(void);
 #include "game/clRom.h"
 
 /* constructor */
-void* DrawManager_GetOrCreate();
 void DMAChannelManager_Init(); void* TransitionEffect_GetOrCreate();
 void SoundChannels_ClearAll(); void ItemObjectManager_Init();
 void CourseObjectManager_Init(); void SetReverseRoundFlag(unsigned char);

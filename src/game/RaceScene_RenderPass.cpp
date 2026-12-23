@@ -294,7 +294,7 @@ void CoinSystem_TimedUpdate(void);
 
 extern void *g_drawManager;
 
-void clDrawMan_Buckets_Reset(void *mgr);
+#include "game/clDrawManager.h"
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(clCamera *scene);
 void IsTimerModeEnabled(void);
@@ -312,8 +312,6 @@ void SoundDirection_DebugDraw(void);
 void DrawEffect_TickAndCull(void);
 void CoinRows_DrawTimed(void);
 void clItemBoxManager_Draw(void *mgr);
-void clDrawMan_EndFrame_NoOp(void *mgr);
-void clDrawMan_Buckets_Dispatch(void *mgr);
 void TransitionEffect_RenderPass(void *fx, int pass);
 void HudManager_DrawMasked(void *hud, unsigned int layers);
 void ItemShowcase_Draw(void *p);

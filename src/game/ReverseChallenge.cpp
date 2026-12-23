@@ -87,7 +87,7 @@ static inline void RCCameraRelease(clShadow *camera)
 /* --- extern decls --- */
 
 extern "C" {
-void clDrawMan_Buckets_Reset(void *);
+#include "game/clDrawManager.h"
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(void *);
 void KartItem_RenderPipelinedWithEffects(void *, int);
@@ -97,8 +97,6 @@ void Subsystem36c_DispatchPass2_Timed(void *);
 void ItemObjectManager_Render(void);
 void BananaField_Render(void *);
 void DrawEffect_TickAndCull(void);
-void clDrawMan_EndFrame_NoOp(void *);
-void clDrawMan_Buckets_Dispatch(void *);
 void Subsystem36c_DispatchPass4_Timed(void *);
 #include "game/TransitionEffect.h"
 void HudManager_DrawMasked(void *, unsigned int);
@@ -238,7 +236,6 @@ extern void CarObject_SetReverse(void *car, int arg);
 extern void CarObject_SetPosition(void *car, void *pos);
 extern void CourseObjectManager_Init();
 extern void DMAChannelManager_Init();
-extern void DrawManager_GetOrCreate();
 extern void *GetCourseDataPtr(void);
 extern void HUD_RegisterOverlay(void *hud, int id, int arg);
 extern int IsUraCourseFromSubMode(void);

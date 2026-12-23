@@ -62,7 +62,7 @@ extern int g_reverseRoundFlag;
 extern struct WeatherSystem *g_weatherSystem;
 extern int g_pcbSlotMode;
 
-void DrawManager_GetOrCreate(void);
+#include "game/clDrawManager.h"
 #include "game/clRom.h"
 void DMAChannelManager_Init(void);
 #include "game/TransitionEffect.h"
@@ -890,10 +890,6 @@ extern "C" {
 extern VObj *g_drawManager;
 extern VObj *g_screenEffect;
 extern VObj *g_itemBoxManager;
-void clDrawMan_Buckets_Reset(VObj *dm);
-void clDrawMan_SetMaxClipZ(VObj *dm, float z);
-void clDrawMan_EndFrame_NoOp(VObj *dm);
-void clDrawMan_Buckets_Dispatch(VObj *dm);
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(clCamera *scene);
 void Object_RenderJObjIfWithinRange(void *obj);

@@ -48,9 +48,7 @@ extern void PSMTXRotRad(float (*)[4], char, float);
 extern void PSMTXScale(float (*)[4], float, float, float);
 #include "game/TransitionEffect.h"
 extern void TransparentDraw_SortAndDispatch(void);
-extern void clDrawMan_Buckets_Dispatch(CoinVObj *);
-extern void clDrawMan_Buckets_Reset(CoinVObj *);
-extern void clDrawMan_EndFrame_NoOp(CoinVObj *);
+#include "game/clDrawManager.h"
 extern void KartPreview_Draw(void *);
 extern void SceneFog_Apply(void);
 extern void DebrisBurst_Draw(void *);
@@ -166,7 +164,6 @@ extern CoinVObj *g_itemBoxManager;
 struct HSD_JObj *CourseEnvironment_ResolveJointInSlot0(void *env, const char *name);
 void CourseObjectManager_Init(void);
 void DMAChannelManager_Init(void);
-void DrawManager_GetOrCreate(void);
 const char **GetKartModelNameEntry(int chara, int arg);
 void GetStartPosition(int idx, float *x, float *y, float *z);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
