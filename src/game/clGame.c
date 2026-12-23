@@ -26,20 +26,20 @@ extern int g_cupId;
 extern int g_longRoundFlag;
 extern int g_courseVariantIdx;
 
-extern void *Block2[];
-extern void *mario_handle_dat[];
-extern void *luigi_handle_dat[];
-extern void *wario_handle_dat[];
-extern void *peach_handle_dat[];
-extern void *koopa_handle_dat[];
-extern void *kinopio_handle_dat[];
-extern void *donkey_handle_dat[];
-extern void *yoshi_handle_dat[];
-extern void *pacman_handle_dat[];
-extern void *mspacman_handle_dat[];
-extern void *monster_handle_dat[];
-extern void *waluigi_handle_dat[];
-extern void *mametch_handle_dat[];
+extern char *Block2[];
+extern char *mario_handle_dat[];
+extern char *luigi_handle_dat[];
+extern char *wario_handle_dat[];
+extern char *peach_handle_dat[];
+extern char *koopa_handle_dat[];
+extern char *kinopio_handle_dat[];
+extern char *donkey_handle_dat[];
+extern char *yoshi_handle_dat[];
+extern char *pacman_handle_dat[];
+extern char *mspacman_handle_dat[];
+extern char *monster_handle_dat[];
+extern char *waluigi_handle_dat[];
+extern char *mametch_handle_dat[];
 extern void *g_mrHighwayShortItemBoxes[];
 extern void *g_mrHighwayLongItemBoxes[];
 extern void *g_dkJungleShortItemBoxes[];
@@ -196,20 +196,20 @@ extern void *g_testCourseFinishLine[];
 extern void *g_testCourseStartPos[];
 extern void *g_testCourseRevFinishLine[];
 extern void *g_testCourseRevStartPos[];
-extern void *g_testCourseJointNames[];
-extern void *g_mrHighwayJointNames[];
-extern void *g_dkJungleJointNames[];
-extern void *g_wcDcityJointNames[];
-extern void *g_pcLandJointNames[];
-extern void *g_kpCastleJointNames[];
-extern void *g_rbRoadJointNames[];
-extern void *g_yiLandJointNames[];
-extern void *g_dnStadiumJointNames[];
-extern void *g_dkJungleChallengeJointNames[];
-extern void *g_pcLandChallengeJointNames[];
+extern char *g_testCourseJointNames[];
+extern char *g_mrHighwayJointNames[];
+extern char *g_dkJungleJointNames[];
+extern char *g_wcDcityJointNames[];
+extern char *g_pcLandJointNames[];
+extern char *g_kpCastleJointNames[];
+extern char *g_rbRoadJointNames[];
+extern char *g_yiLandJointNames[];
+extern char *g_dnStadiumJointNames[];
+extern char *g_dkJungleChallengeJointNames[];
+extern char *g_pcLandChallengeJointNames[];
 extern void *g_kpCastleChallengeJointNames[];
 
-void *g_kartModelFileNames[3][13][3] = {
+char *g_kartModelFileNames[3][13][3] = {
     "cart_mario.dat", "cart_mario_mid.dat", "cart_mario_low.dat", "cart_luigi.dat",
     "cart_luigi_mid.dat", "cart_luigi_low.dat", "cart_wario.dat", "cart_wario_mid.dat",
     "cart_wario_low.dat", "cart_peach.dat", "cart_peach_mid.dat", "cart_peach_low.dat",
@@ -241,37 +241,37 @@ void *g_kartModelFileNames[3][13][3] = {
     "sp_cart_waluigi_mid.dat", "sp_cart_waluigi_low.dat", "sp_cart_mametch.dat", "sp_cart_mametch_mid.dat",
     "sp_cart_mametch_low.dat",
 };
-void *mario_handle_dat[49] = {
-    "mario_handle.dat", "mario_item_handle.dat", "mario_item_handle.dat", (void *)0x00000000,
-    (void *)0x00000000, "mario_tamb_cen.dat", "mario_item_pa_tamb.dat", "mario_item_goo_tamb.dat",
-    (void *)0x00000000, (void *)0x00000000, "mario_tamb_l.dat", "mario_item_pa_tamb_l.dat",
-    "mario_item_goo_tamb_l.dat", (void *)0x00000000, (void *)0x00000000, "mario_tamb_r.dat",
-    "mario_item_pa_tamb_r.dat", "mario_item_goo_tamb_r.dat", (void *)0x00000000, (void *)0x00000000,
+char *mario_handle_dat[49] = {
+    "mario_handle.dat", "mario_item_handle.dat", "mario_item_handle.dat", 0,
+    0, "mario_tamb_cen.dat", "mario_item_pa_tamb.dat", "mario_item_goo_tamb.dat",
+    0, 0, "mario_tamb_l.dat", "mario_item_pa_tamb_l.dat",
+    "mario_item_goo_tamb_l.dat", 0, 0, "mario_tamb_r.dat",
+    "mario_item_pa_tamb_r.dat", "mario_item_goo_tamb_r.dat", 0, 0,
     "mario_damage.dat", "mario_hit_l.dat", "mario_hit_r.dat", "mario_item_attack.dat",
-    "mario_jump.dat", "mario_item_jump.dat", (void *)0x00000000, (void *)0x00000000,
+    "mario_jump.dat", "mario_item_jump.dat", 0, 0,
     "mario_item_b_attack.dat", "mario_turbo_lv1.dat", "mario_item_turbo_lv1.dat", "mario_brake.dat",
-    "mario_item_brake.dat", "mario_surprise.dat", "mario_item_surprise.dat", (void *)0x00000000,
-    (void *)0x00000000, "mario_joy.dat", "mario_absorption.dat", "mario_bazooka.dat",
+    "mario_item_brake.dat", "mario_surprise.dat", "mario_item_surprise.dat", 0,
+    0, "mario_joy.dat", "mario_absorption.dat", "mario_bazooka.dat",
     "mario_hammer.dat", "mario_take.dat", "mario_win.dat", "mario_loses.dat",
-    "mario_hit_thunder.dat", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000,
+    "mario_hit_thunder.dat", 0, 0, 0,
+    0,
 };
-void *luigi_handle_dat[49] = {
-    "luigi_handle.dat", "luigi_item_handle.dat", "luigi_item_handle.dat", (void *)0x00000000,
-    (void *)0x00000000, "luigi_tamb_cen.dat", "luigi_item_pa_tamb.dat", "luigi_item_goo_tamb.dat",
-    (void *)0x00000000, (void *)0x00000000, "luigi_tamb_l.dat", "luigi_item_pa_tamb_l.dat",
-    "luigi_item_goo_tamb_l.dat", (void *)0x00000000, (void *)0x00000000, "luigi_tamb_r.dat",
-    "luigi_item_pa_tamb_r.dat", "luigi_item_goo_tamb_r.dat", (void *)0x00000000, (void *)0x00000000,
+char *luigi_handle_dat[49] = {
+    "luigi_handle.dat", "luigi_item_handle.dat", "luigi_item_handle.dat", 0,
+    0, "luigi_tamb_cen.dat", "luigi_item_pa_tamb.dat", "luigi_item_goo_tamb.dat",
+    0, 0, "luigi_tamb_l.dat", "luigi_item_pa_tamb_l.dat",
+    "luigi_item_goo_tamb_l.dat", 0, 0, "luigi_tamb_r.dat",
+    "luigi_item_pa_tamb_r.dat", "luigi_item_goo_tamb_r.dat", 0, 0,
     "luigi_damage.dat", "luigi_hit_l.dat", "luigi_hit_r.dat", "luigi_item_attack.dat",
-    "luigi_jump.dat", "luigi_item_jump.dat", (void *)0x00000000, (void *)0x00000000,
+    "luigi_jump.dat", "luigi_item_jump.dat", 0, 0,
     "luigi_item_b_attack.dat", "luigi_turbo_lv1.dat", "luigi_item_turbo_lv1.dat", "luigi_brake.dat",
-    "luigi_item_brake.dat", "luigi_surprise.dat", "luigi_item_surprise.dat", (void *)0x00000000,
-    (void *)0x00000000, "luigi_joy.dat", "luigi_absorption.dat", "luigi_bazooka.dat",
+    "luigi_item_brake.dat", "luigi_surprise.dat", "luigi_item_surprise.dat", 0,
+    0, "luigi_joy.dat", "luigi_absorption.dat", "luigi_bazooka.dat",
     "luigi_hammer.dat", "luigi_take.dat", "luigi_win.dat", "luigi_loses.dat",
-    "luigi_hit_thunder.dat", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000,
+    "luigi_hit_thunder.dat", 0, 0, 0,
+    0,
 };
-void *wario_handle_dat[49] = {
+char *wario_handle_dat[49] = {
     "wario_handle.dat", "wario_item_handle.dat", "wario_item_handle.dat", "wario_fart_handle.dat",
     "wario_pick_handle.dat", "wario_tamb_cen.dat", "wario_item_pa_tamb.dat", "wario_item_goo_tamb.dat",
     "wario_fart_tamb_cen.dat", "wario_pick_tamb_cen.dat", "wario_tamb_l.dat", "wario_item_pa_tamb_l.dat",
@@ -284,164 +284,165 @@ void *wario_handle_dat[49] = {
     "wario_pick_surprise.dat", "wario_joy.dat", "wario_absorption.dat", "wario_bazooka.dat",
     "wario_hammer.dat", "wario_take.dat", "wario_win.dat", "wario_loses.dat",
     "wario_hit_thunder.dat", "wario_biyoyonpunch.dat", "wario_item_eat.dat", "wario_fart_attack.dat",
-    (void *)0x00000000,
+    0,
 };
-void *peach_handle_dat[49] = {
-    "peach_handle.dat", "peach_item_handle.dat", "peach_item_handle.dat", (void *)0x00000000,
-    (void *)0x00000000, "peach_tamb_cen.dat", "peach_item_pa_tamb.dat", "peach_item_goo_tamb.dat",
-    (void *)0x00000000, (void *)0x00000000, "peach_tamb_l.dat", "peach_item_pa_tamb_l.dat",
-    "peach_item_goo_tamb_l.dat", (void *)0x00000000, (void *)0x00000000, "peach_tamb_r.dat",
-    "peach_item_pa_tamb_r.dat", "peach_item_goo_tamb_r.dat", (void *)0x00000000, (void *)0x00000000,
+char *peach_handle_dat[49] = {
+    "peach_handle.dat", "peach_item_handle.dat", "peach_item_handle.dat", 0,
+    0, "peach_tamb_cen.dat", "peach_item_pa_tamb.dat", "peach_item_goo_tamb.dat",
+    0, 0, "peach_tamb_l.dat", "peach_item_pa_tamb_l.dat",
+    "peach_item_goo_tamb_l.dat", 0, 0, "peach_tamb_r.dat",
+    "peach_item_pa_tamb_r.dat", "peach_item_goo_tamb_r.dat", 0, 0,
     "peach_damage.dat", "peach_hit_l.dat", "peach_hit_r.dat", "peach_item_attack.dat",
-    "peach_jump.dat", "peach_item_jump.dat", (void *)0x00000000, (void *)0x00000000,
+    "peach_jump.dat", "peach_item_jump.dat", 0, 0,
     "peach_item_b_attack.dat", "peach_turbo_lv1.dat", "peach_item_turbo_lv1.dat", "peach_brake.dat",
-    "peach_item_brake.dat", "peach_surprise.dat", "peach_item_surprise.dat", (void *)0x00000000,
-    (void *)0x00000000, "peach_joy.dat", "peach_absorption.dat", "peach_bazooka.dat",
+    "peach_item_brake.dat", "peach_surprise.dat", "peach_item_surprise.dat", 0,
+    0, "peach_joy.dat", "peach_absorption.dat", "peach_bazooka.dat",
     "peach_hammer.dat", "peach_take.dat", "peach_win.dat", "peach_loses.dat",
-    "peach_hit_thunder.dat", "peach_item_drink.dat", (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000,
+    "peach_hit_thunder.dat", "peach_item_drink.dat", 0, 0,
+    0,
 };
-void *koopa_handle_dat[49] = {
-    "koopa_handle.dat", "koopa_item_handle.dat", "koopa_item_handle.dat", (void *)0x00000000,
-    (void *)0x00000000, "koopa_tamb_cen.dat", "koopa_item_pa_tamb.dat", "koopa_item_goo_tamb.dat",
-    (void *)0x00000000, (void *)0x00000000, "koopa_tamb_l.dat", "koopa_item_pa_tamb_l.dat",
-    "koopa_item_goo_tamb_l.dat", (void *)0x00000000, (void *)0x00000000, "koopa_tamb_r.dat",
-    "koopa_item_pa_tamb_r.dat", "koopa_item_goo_tamb_r.dat", (void *)0x00000000, (void *)0x00000000,
+char *koopa_handle_dat[49] = {
+    "koopa_handle.dat", "koopa_item_handle.dat", "koopa_item_handle.dat", 0,
+    0, "koopa_tamb_cen.dat", "koopa_item_pa_tamb.dat", "koopa_item_goo_tamb.dat",
+    0, 0, "koopa_tamb_l.dat", "koopa_item_pa_tamb_l.dat",
+    "koopa_item_goo_tamb_l.dat", 0, 0, "koopa_tamb_r.dat",
+    "koopa_item_pa_tamb_r.dat", "koopa_item_goo_tamb_r.dat", 0, 0,
     "koopa_damage.dat", "koopa_hit_l.dat", "koopa_hit_r.dat", "koopa_item_attack.dat",
-    "koopa_jump.dat", "koopa_item_jump.dat", (void *)0x00000000, (void *)0x00000000,
+    "koopa_jump.dat", "koopa_item_jump.dat", 0, 0,
     "koopa_item_b_attack.dat", "koopa_turbo_lv1.dat", "koopa_item_turbo_lv1.dat", "koopa_brake.dat",
-    "koopa_item_brake.dat", "koopa_surprise.dat", "koopa_item_surprise.dat", (void *)0x00000000,
-    (void *)0x00000000, "koopa_joy.dat", "koopa_absorption.dat", "koopa_bazooka.dat",
+    "koopa_item_brake.dat", "koopa_surprise.dat", "koopa_item_surprise.dat", 0,
+    0, "koopa_joy.dat", "koopa_absorption.dat", "koopa_bazooka.dat",
     "koopa_hammer.dat", "koopa_take.dat", "koopa_win.dat", "koopa_loses.dat",
     "koopa_hit_thunder.dat", "koopa_item_eat.dat", "koopa_b_bazooka.dat", "koopa_fire_attack.dat",
-    (void *)0x00000000,
+    0,
 };
-void *kinopio_handle_dat[49] = {
-    "kinopio_handle.dat", "kinopio_item_handle.dat", "kinopio_item_handle.dat", (void *)0x00000000,
-    (void *)0x00000000, "kinopio_tamb_cen.dat", "kinopio_item_pa_tamb.dat", "kinopio_item_goo_tamb.dat",
-    (void *)0x00000000, (void *)0x00000000, "kinopio_tamb_l.dat", "kinopio_item_pa_tamb_l.dat",
-    "kinopio_item_goo_tamb_l.dat", (void *)0x00000000, (void *)0x00000000, "kinopio_tamb_r.dat",
-    "kinopio_item_pa_tamb_r.dat", "kinopio_item_goo_tamb_r.dat", (void *)0x00000000, (void *)0x00000000,
+char *kinopio_handle_dat[49] = {
+    "kinopio_handle.dat", "kinopio_item_handle.dat", "kinopio_item_handle.dat", 0,
+    0, "kinopio_tamb_cen.dat", "kinopio_item_pa_tamb.dat", "kinopio_item_goo_tamb.dat",
+    0, 0, "kinopio_tamb_l.dat", "kinopio_item_pa_tamb_l.dat",
+    "kinopio_item_goo_tamb_l.dat", 0, 0, "kinopio_tamb_r.dat",
+    "kinopio_item_pa_tamb_r.dat", "kinopio_item_goo_tamb_r.dat", 0, 0,
     "kinopio_damage.dat", "kinopio_hit_l.dat", "kinopio_hit_r.dat", "kinopio_item_attack.dat",
-    "kinopio_jump.dat", "kinopio_item_jump.dat", (void *)0x00000000, (void *)0x00000000,
+    "kinopio_jump.dat", "kinopio_item_jump.dat", 0, 0,
     "kinopio_item_b_attack.dat", "kinopio_turbo_lv1.dat", "kinopio_item_turbo_lv1.dat", "kinopio_brake.dat",
-    "kinopio_item_brake.dat", "kinopio_surprise.dat", "kinopio_item_surprise.dat", (void *)0x00000000,
-    (void *)0x00000000, "kinopio_joy.dat", "kinopio_absorption.dat", "kinopio_bazooka.dat",
+    "kinopio_item_brake.dat", "kinopio_surprise.dat", "kinopio_item_surprise.dat", 0,
+    0, "kinopio_joy.dat", "kinopio_absorption.dat", "kinopio_bazooka.dat",
     "kinopio_hammer.dat", "kinopio_take.dat", "kinopio_win.dat", "kinopio_loses.dat",
-    "kinopio_hit_thunder.dat", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000,
+    "kinopio_hit_thunder.dat", 0, 0, 0,
+    0,
 };
-void *donkey_handle_dat[49] = {
+char *donkey_handle_dat[49] = {
     "donkey_handle.dat", "donkey_item_handle.dat", "donkey_item_handle.dat", "donkey_banana_handle.dat",
-    (void *)0x00000000, "donkey_tamb_cen.dat", "donkey_item_pa_tamb.dat", "donkey_item_goo_tamb.dat",
-    "donkey_banana_tamb_cen.dat", (void *)0x00000000, "donkey_tamb_l.dat", "donkey_item_pa_tamb_l.dat",
-    "donkey_item_goo_tamb_l.dat", "donkey_banana_tamb_l.dat", (void *)0x00000000, "donkey_tamb_r.dat",
-    "donkey_item_pa_tamb_r.dat", "donkey_item_goo_tamb_r.dat", "donkey_banana_tamb_r.dat", (void *)0x00000000,
+    0, "donkey_tamb_cen.dat", "donkey_item_pa_tamb.dat", "donkey_item_goo_tamb.dat",
+    "donkey_banana_tamb_cen.dat", 0, "donkey_tamb_l.dat", "donkey_item_pa_tamb_l.dat",
+    "donkey_item_goo_tamb_l.dat", "donkey_banana_tamb_l.dat", 0, "donkey_tamb_r.dat",
+    "donkey_item_pa_tamb_r.dat", "donkey_item_goo_tamb_r.dat", "donkey_banana_tamb_r.dat", 0,
     "donkey_damage.dat", "donkey_hit_l.dat", "donkey_hit_r.dat", "donkey_item_attack.dat",
-    "donkey_jump.dat", "donkey_item_jump.dat", "donkey_banana_jump.dat", (void *)0x00000000,
+    "donkey_jump.dat", "donkey_item_jump.dat", "donkey_banana_jump.dat", 0,
     "donkey_item_b_attack.dat", "donkey_turbo_lv1.dat", "donkey_item_turbo_lv1.dat", "donkey_brake.dat",
     "donkey_item_brake.dat", "donkey_surprise.dat", "donkey_item_surprise.dat", "donkey_banana_surprise.dat",
-    (void *)0x00000000, "donkey_joy.dat", "donkey_absorption.dat", "donkey_bazooka.dat",
+    0, "donkey_joy.dat", "donkey_absorption.dat", "donkey_bazooka.dat",
     "donkey_hammer.dat", "donkey_take.dat", "donkey_win.dat", "donkey_loses.dat",
     "donkey_hit_thunder.dat", "donkey_slack_attack.dat", "donkey_slack_b_attack.dat", "donkey_item_eat.dat",
     "donkey_conga.dat",
 };
-void *yoshi_handle_dat[49] = {
+char *yoshi_handle_dat[49] = {
     "yoshi_handle.dat", "yoshi_item_handle.dat", "yoshi_item_handle.dat", "yoshi_bero_handle.dat",
-    (void *)0x00000000, "yoshi_tamb_cen.dat", "yoshi_item_pa_tamb.dat", "yoshi_item_goo_tamb.dat",
-    "yoshi_bero_tamb_cen.dat", (void *)0x00000000, "yoshi_tamb_l.dat", "yoshi_item_pa_tamb_l.dat",
-    "yoshi_item_goo_tamb_l.dat", "yoshi_bero_tamb_l.dat", (void *)0x00000000, "yoshi_tamb_r.dat",
-    "yoshi_item_pa_tamb_r.dat", "yoshi_item_goo_tamb_r.dat", "yoshi_bero_tamb_r.dat", (void *)0x00000000,
+    0, "yoshi_tamb_cen.dat", "yoshi_item_pa_tamb.dat", "yoshi_item_goo_tamb.dat",
+    "yoshi_bero_tamb_cen.dat", 0, "yoshi_tamb_l.dat", "yoshi_item_pa_tamb_l.dat",
+    "yoshi_item_goo_tamb_l.dat", "yoshi_bero_tamb_l.dat", 0, "yoshi_tamb_r.dat",
+    "yoshi_item_pa_tamb_r.dat", "yoshi_item_goo_tamb_r.dat", "yoshi_bero_tamb_r.dat", 0,
     "yoshi_damage.dat", "yoshi_hit_l.dat", "yoshi_hit_r.dat", "yoshi_item_attack.dat",
-    "yoshi_jump.dat", "yoshi_item_jump.dat", "yoshi_bero_jump.dat", (void *)0x00000000,
+    "yoshi_jump.dat", "yoshi_item_jump.dat", "yoshi_bero_jump.dat", 0,
     "yoshi_item_b_attack.dat", "yoshi_turbo_lv1.dat", "yoshi_item_turbo_lv1.dat", "yoshi_brake.dat",
     "yoshi_item_brake.dat", "yoshi_surprise.dat", "yoshi_item_surprise.dat", "yoshi_bero_surprise.dat",
-    (void *)0x00000000, "yoshi_joy.dat", "yoshi_absorption.dat", "yoshi_bazooka.dat",
+    0, "yoshi_joy.dat", "yoshi_absorption.dat", "yoshi_bazooka.dat",
     "yoshi_hammer.dat", "yoshi_take.dat", "yoshi_win.dat", "yoshi_loses.dat",
-    "yoshi_hit_thunder.dat", "yoshi_bero_attack.dat", (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000,
+    "yoshi_hit_thunder.dat", "yoshi_bero_attack.dat", 0, 0,
+    0,
 };
-void *pacman_handle_dat[49] = {
-    "pacman_handle.dat", "pacman_item_handle.dat", "pacman_item_handle.dat", (void *)0x00000000,
-    (void *)0x00000000, "pacman_tamb_cen.dat", "pacman_item_pa_tamb.dat", "pacman_item_goo_tamb.dat",
-    (void *)0x00000000, (void *)0x00000000, "pacman_tamb_l.dat", "pacman_item_pa_tamb_l.dat",
-    "pacman_item_goo_tamb_l.dat", (void *)0x00000000, (void *)0x00000000, "pacman_tamb_r.dat",
-    "pacman_item_pa_tamb_r.dat", "pacman_item_goo_tamb_r.dat", (void *)0x00000000, (void *)0x00000000,
+char *pacman_handle_dat[49] = {
+    "pacman_handle.dat", "pacman_item_handle.dat", "pacman_item_handle.dat", 0,
+    0, "pacman_tamb_cen.dat", "pacman_item_pa_tamb.dat", "pacman_item_goo_tamb.dat",
+    0, 0, "pacman_tamb_l.dat", "pacman_item_pa_tamb_l.dat",
+    "pacman_item_goo_tamb_l.dat", 0, 0, "pacman_tamb_r.dat",
+    "pacman_item_pa_tamb_r.dat", "pacman_item_goo_tamb_r.dat", 0, 0,
     "pacman_damage.dat", "pacman_hit_l.dat", "pacman_hit_r.dat", "pacman_item_attack.dat",
-    "pacman_jump.dat", "pacman_item_jump.dat", (void *)0x00000000, (void *)0x00000000,
+    "pacman_jump.dat", "pacman_item_jump.dat", 0, 0,
     "pacman_item_b_attack.dat", "pacman_turbo_lv1.dat", "pacman_item_turbo_lv1.dat", "pacman_brake.dat",
-    "pacman_item_brake.dat", "pacman_surprise.dat", "pacman_item_surprise.dat", (void *)0x00000000,
-    (void *)0x00000000, "pacman_joy.dat", "pacman_absorption.dat", "pacman_bazooka.dat",
+    "pacman_item_brake.dat", "pacman_surprise.dat", "pacman_item_surprise.dat", 0,
+    0, "pacman_joy.dat", "pacman_absorption.dat", "pacman_bazooka.dat",
     "pacman_hammer.dat", "pacman_take.dat", "pacman_win.dat", "pacman_loses.dat",
-    "pacman_hit_thunder.dat", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000,
+    "pacman_hit_thunder.dat", 0, 0, 0,
+    0,
 };
-void *mspacman_handle_dat[49] = {
-    "mspacman_handle.dat", "mspacman_item_handle.dat", "mspacman_item_handle.dat", (void *)0x00000000,
-    (void *)0x00000000, "mspacman_tamb_cen.dat", "mspacman_item_pa_tamb.dat", "mspacman_item_goo_tamb.dat",
-    (void *)0x00000000, (void *)0x00000000, "mspacman_tamb_l.dat", "mspacman_item_pa_tamb_l.dat",
-    "mspacman_item_goo_tamb_l.dat", (void *)0x00000000, (void *)0x00000000, "mspacman_tamb_r.dat",
-    "mspacman_item_pa_tamb_r.dat", "mspacman_item_goo_tamb_r.dat", (void *)0x00000000, (void *)0x00000000,
+char *mspacman_handle_dat[49] = {
+    "mspacman_handle.dat", "mspacman_item_handle.dat", "mspacman_item_handle.dat", 0,
+    0, "mspacman_tamb_cen.dat", "mspacman_item_pa_tamb.dat", "mspacman_item_goo_tamb.dat",
+    0, 0, "mspacman_tamb_l.dat", "mspacman_item_pa_tamb_l.dat",
+    "mspacman_item_goo_tamb_l.dat", 0, 0, "mspacman_tamb_r.dat",
+    "mspacman_item_pa_tamb_r.dat", "mspacman_item_goo_tamb_r.dat", 0, 0,
     "mspacman_damage.dat", "mspacman_hit_l.dat", "mspacman_hit_r.dat", "mspacman_item_attack.dat",
-    "mspacman_jump.dat", "mspacman_item_jump.dat", (void *)0x00000000, (void *)0x00000000,
+    "mspacman_jump.dat", "mspacman_item_jump.dat", 0, 0,
     "mspacman_item_b_attack.dat", "mspacman_turbo_lv1.dat", "mspacman_item_turbo_lv1.dat", "mspacman_brake.dat",
-    "mspacman_item_brake.dat", "mspacman_surprise.dat", "mspacman_item_surprise.dat", (void *)0x00000000,
-    (void *)0x00000000, "mspacman_joy.dat", "mspacman_absorption.dat", "mspacman_bazooka.dat",
+    "mspacman_item_brake.dat", "mspacman_surprise.dat", "mspacman_item_surprise.dat", 0,
+    0, "mspacman_joy.dat", "mspacman_absorption.dat", "mspacman_bazooka.dat",
     "mspacman_hammer.dat", "mspacman_take.dat", "mspacman_win.dat", "mspacman_loses.dat",
-    "mspacman_hit_thunder.dat", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000,
+    "mspacman_hit_thunder.dat", 0, 0, 0,
+    0,
 };
-void *monster_handle_dat[49] = {
-    "monster_handle.dat", "monster_item_handle.dat", "monster_item_handle.dat", (void *)0x00000000,
-    (void *)0x00000000, "monster_tamb_cen.dat", "monster_item_pa_tamb.dat", "monster_item_goo_tamb.dat",
-    (void *)0x00000000, (void *)0x00000000, "monster_tamb_l.dat", "monster_item_pa_tamb_l.dat",
-    "monster_item_goo_tamb_l.dat", (void *)0x00000000, (void *)0x00000000, "monster_tamb_r.dat",
-    "monster_item_pa_tamb_r.dat", "monster_item_goo_tamb_r.dat", (void *)0x00000000, (void *)0x00000000,
+char *monster_handle_dat[49] = {
+    "monster_handle.dat", "monster_item_handle.dat", "monster_item_handle.dat", 0,
+    0, "monster_tamb_cen.dat", "monster_item_pa_tamb.dat", "monster_item_goo_tamb.dat",
+    0, 0, "monster_tamb_l.dat", "monster_item_pa_tamb_l.dat",
+    "monster_item_goo_tamb_l.dat", 0, 0, "monster_tamb_r.dat",
+    "monster_item_pa_tamb_r.dat", "monster_item_goo_tamb_r.dat", 0, 0,
     "monster_damage.dat", "monster_hit_l.dat", "monster_hit_r.dat", "monster_item_attack.dat",
-    "monster_jump.dat", "monster_item_jump.dat", (void *)0x00000000, (void *)0x00000000,
+    "monster_jump.dat", "monster_item_jump.dat", 0, 0,
     "monster_item_b_attack.dat", "monster_turbo_lv1.dat", "monster_item_turbo_lv1.dat", "monster_brake.dat",
-    "monster_item_brake.dat", "monster_surprise.dat", "monster_item_surprise.dat", (void *)0x00000000,
-    (void *)0x00000000, "monster_joy.dat", "monster_absorption.dat", "monster_bazooka.dat",
+    "monster_item_brake.dat", "monster_surprise.dat", "monster_item_surprise.dat", 0,
+    0, "monster_joy.dat", "monster_absorption.dat", "monster_bazooka.dat",
     "monster_hammer.dat", "monster_take.dat", "monster_win.dat", "monster_loses.dat",
-    "monster_hit_thunder.dat", "monster_item_eat.dat", (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000,
+    "monster_hit_thunder.dat", "monster_item_eat.dat", 0, 0,
+    0,
 };
-void *waluigi_handle_dat[49] = {
-    "waluigi_handle.dat", "waluigi_item_handle.dat", "waluigi_item_handle.dat", (void *)0x00000000,
-    (void *)0x00000000, "waluigi_tamb_cen.dat", "waluigi_item_pa_tamb.dat", "waluigi_item_goo_tamb.dat",
-    (void *)0x00000000, (void *)0x00000000, "waluigi_tamb_l.dat", "waluigi_item_pa_tamb_l.dat",
-    "waluigi_item_goo_tamb_l.dat", (void *)0x00000000, (void *)0x00000000, "waluigi_tamb_r.dat",
-    "waluigi_item_pa_tamb_r.dat", "waluigi_item_goo_tamb_r.dat", (void *)0x00000000, (void *)0x00000000,
+char *waluigi_handle_dat[49] = {
+    "waluigi_handle.dat", "waluigi_item_handle.dat", "waluigi_item_handle.dat", 0,
+    0, "waluigi_tamb_cen.dat", "waluigi_item_pa_tamb.dat", "waluigi_item_goo_tamb.dat",
+    0, 0, "waluigi_tamb_l.dat", "waluigi_item_pa_tamb_l.dat",
+    "waluigi_item_goo_tamb_l.dat", 0, 0, "waluigi_tamb_r.dat",
+    "waluigi_item_pa_tamb_r.dat", "waluigi_item_goo_tamb_r.dat", 0, 0,
     "waluigi_damage.dat", "waluigi_hit_l.dat", "waluigi_hit_r.dat", "waluigi_item_attack.dat",
-    "waluigi_jump.dat", "waluigi_item_jump.dat", (void *)0x00000000, (void *)0x00000000,
+    "waluigi_jump.dat", "waluigi_item_jump.dat", 0, 0,
     "waluigi_item_b_attack.dat", "waluigi_turbo_lv1.dat", "waluigi_item_turbo_lv1.dat", "waluigi_brake.dat",
-    "waluigi_item_brake.dat", "waluigi_surprise.dat", "waluigi_item_surprise.dat", (void *)0x00000000,
-    (void *)0x00000000, "waluigi_joy.dat", "waluigi_absorption.dat", "waluigi_bazooka.dat",
+    "waluigi_item_brake.dat", "waluigi_surprise.dat", "waluigi_item_surprise.dat", 0,
+    0, "waluigi_joy.dat", "waluigi_absorption.dat", "waluigi_bazooka.dat",
     "waluigi_hammer.dat", "waluigi_take.dat", "waluigi_win.dat", "waluigi_loses.dat",
-    "waluigi_hit_thunder.dat", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000,
+    "waluigi_hit_thunder.dat", 0, 0, 0,
+    0,
 };
-void *mametch_handle_dat[49] = {
-    "mametch_handle.dat", "mametch_item_handle.dat", "mametch_item_handle.dat", (void *)0x00000000,
-    (void *)0x00000000, "mametch_tamb_cen.dat", "mametch_item_pa_tamb.dat", "mametch_item_goo_tamb.dat",
-    (void *)0x00000000, (void *)0x00000000, "mametch_tamb_l.dat", "mametch_item_pa_tamb_l.dat",
-    "mametch_item_goo_tamb_l.dat", (void *)0x00000000, (void *)0x00000000, "mametch_tamb_r.dat",
-    "mametch_item_pa_tamb_r.dat", "mametch_item_goo_tamb_r.dat", (void *)0x00000000, (void *)0x00000000,
+char *mametch_handle_dat[49] = {
+    "mametch_handle.dat", "mametch_item_handle.dat", "mametch_item_handle.dat", 0,
+    0, "mametch_tamb_cen.dat", "mametch_item_pa_tamb.dat", "mametch_item_goo_tamb.dat",
+    0, 0, "mametch_tamb_l.dat", "mametch_item_pa_tamb_l.dat",
+    "mametch_item_goo_tamb_l.dat", 0, 0, "mametch_tamb_r.dat",
+    "mametch_item_pa_tamb_r.dat", "mametch_item_goo_tamb_r.dat", 0, 0,
     "mametch_damage.dat", "mametch_hit_l.dat", "mametch_hit_r.dat", "mametch_item_attack.dat",
-    "mametch_jump.dat", "mametch_item_jump.dat", (void *)0x00000000, (void *)0x00000000,
+    "mametch_jump.dat", "mametch_item_jump.dat", 0, 0,
     "mametch_item_b_attack.dat", "mametch_turbo_lv1.dat", "mametch_item_turbo_lv1.dat", "mametch_brake.dat",
-    "mametch_item_brake.dat", "mametch_surprise.dat", "mametch_item_surprise.dat", (void *)0x00000000,
-    (void *)0x00000000, "mametch_joy.dat", "mametch_absorption.dat", "mametch_bazooka.dat",
+    "mametch_item_brake.dat", "mametch_surprise.dat", "mametch_item_surprise.dat", 0,
+    0, "mametch_joy.dat", "mametch_absorption.dat", "mametch_bazooka.dat",
     "mametch_hammer.dat", "mametch_take.dat", "mametch_win.dat", "mametch_loses.dat",
-    "mametch_hit_thunder.dat", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000,
+    "mametch_hit_thunder.dat", 0, 0, 0,
+    0,
 };
 /* The layout readers know as CharacterData (include/game/types/CharacterData.h). */
 typedef struct CharacterDataRow {
-    void *name;
-    void *driver_model;
-    void *bone_model;
-    void *p0C[4];
+    char *name;
+    char *driver_model;
+    char *bone_model;
+    char *p0C[3];
+    char **handleFiles;
     float winAnimEnd;
     unsigned char flag20;
     unsigned char pad21[3];
@@ -3087,10 +3088,10 @@ void *g_pcLandChallengeStartPos[3] = {
     (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
 };
 void *g_pcLandChallengeObjects[14] = {
-    (void *)0x00000000, (void *)0xBF800000, (void *)0xBF800000, (void *)0x00000000,
-    (void *)0x00000000, "PCA_challenge.dat", "PC_land_PCA_challenge_joint", (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000,
+    0, (void *)0xBF800000, (void *)0xBF800000, 0,
+    0, (void *)"PCA_challenge.dat", (void *)"PC_land_PCA_challenge_joint", 0,
+    0, 0, 0, 0,
+    0, 0,
 };
 void *g_kpCastleChallengeFinishLine[6] = {
     (void *)0xC341B5CC, (void *)0x00000000, (void *)0x43EF8C0F, (void *)0x430BDD3E,
@@ -3114,22 +3115,22 @@ void *g_dnStadiumChallengeRevStartPos[3] = {
     (void *)0x44160000, (void *)0x00000000, (void *)0xC5D48000,
 };
 void *g_dnStadiumChallengeObjects[63] = {
-    (void *)0x00000000, (void *)0xBF800000, (void *)0xBF800000, (void *)0x00000000,
-    (void *)0x00000000, "DNA_waluigi_tv.dat", "DN_stadium_DNA_all_joint", (void *)0x00000000,
-    (void *)0xBF800000, (void *)0xBF800000, (void *)0x00000000, (void *)0x00000000,
-    "DNA_audience_all.dat", "DN_stadium_DNA_all_joint", (void *)0x00000000, (void *)0xBF800000,
-    (void *)0xBF800000, (void *)0x00000000, (void *)0x00000000, "DNA_dino_f.dat",
-    "DN_stadium_DNA_all_joint", (void *)0x00000000, (void *)0xBF800000, (void *)0xBF800000,
-    (void *)0x00000000, (void *)0x00000000, "DNA_dino_as.dat", "DN_stadium_DNA_all_joint",
-    (void *)0x00000000, (void *)0xBF800000, (void *)0xBF800000, (void *)0x00000000,
-    (void *)0x00000000, "DNA_dino_a_walk.dat", "DN_stadium_DNA_all_joint", (void *)0x00000000,
-    (void *)0xBF800000, (void *)0xBF800000, (void *)0x00000000, (void *)0x00000000,
-    "DNA_spotlight_a.dat", "DN_stadium_DNA_all_joint", (void *)0x00000000, (void *)0xBF800000,
-    (void *)0xBF800000, (void *)0x00000000, (void *)0x00000000, "DNA_dino_b.dat",
-    "DN_stadium_DNA_all_joint", (void *)0x00000000, (void *)0xBF800000, (void *)0xBF800000,
-    (void *)0x00000000, (void *)0x00000000, "DNA_airship_as.dat", "DN_stadium_DNA_all_joint",
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
+    0, (void *)0xBF800000, (void *)0xBF800000, 0,
+    0, (void *)"DNA_waluigi_tv.dat", (void *)"DN_stadium_DNA_all_joint", 0,
+    (void *)0xBF800000, (void *)0xBF800000, 0, 0,
+    (void *)"DNA_audience_all.dat", (void *)"DN_stadium_DNA_all_joint", 0, (void *)0xBF800000,
+    (void *)0xBF800000, 0, 0, (void *)"DNA_dino_f.dat",
+    (void *)"DN_stadium_DNA_all_joint", 0, (void *)0xBF800000, (void *)0xBF800000,
+    0, 0, (void *)"DNA_dino_as.dat", (void *)"DN_stadium_DNA_all_joint",
+    0, (void *)0xBF800000, (void *)0xBF800000, 0,
+    0, (void *)"DNA_dino_a_walk.dat", (void *)"DN_stadium_DNA_all_joint", 0,
+    (void *)0xBF800000, (void *)0xBF800000, 0, 0,
+    (void *)"DNA_spotlight_a.dat", (void *)"DN_stadium_DNA_all_joint", 0, (void *)0xBF800000,
+    (void *)0xBF800000, 0, 0, (void *)"DNA_dino_b.dat",
+    (void *)"DN_stadium_DNA_all_joint", 0, (void *)0xBF800000, (void *)0xBF800000,
+    0, 0, (void *)"DNA_airship_as.dat", (void *)"DN_stadium_DNA_all_joint",
+    0, 0, 0, 0,
+    0, 0, 0,
 };
 void *g_courseCoinTables[8][2][2][2] = {
     g_mrHighwayShortCoins, g_mrHighwayShortCoinsClass2, g_mrHighwayShortRevCoins, g_mrHighwayShortRevCoinsClass2,
@@ -3149,7 +3150,7 @@ void *g_courseCoinTables[8][2][2][2] = {
     g_dnStadiumShortCoins, g_dnStadiumShortCoinsClass2, g_dnStadiumShortRevCoins, g_dnStadiumShortRevCoinsClass2,
     g_dnStadiumLongCoins, g_dnStadiumLongCoinsClass2, g_dnStadiumLongRevCoins, g_dnStadiumLongRevCoinsClass2,
 };
-void *g_debugCupLabels[17] = {
+char *g_debugCupLabels[17] = {
     "TEST", "MR highway", "DK jungle", "WC dcity",
     "PC land", "KP castle", "RB road", "YI land",
     "DN stadium", "MR highway Challenge", "DK jungle Challenge", "WC dcity Challenge",
@@ -3180,113 +3181,113 @@ void *g_testCourseRevStartPos[24] = {
     (void *)0x00000000, (void *)0x44A3C000, (void *)0x41F00000, (void *)0x00000000,
     (void *)0x44AA0000, (void *)0xC1F00000, (void *)0x00000000, (void *)0x44B04000,
 };
-void *g_testCourseJointNames[18] = {
+char *g_testCourseJointNames[18] = {
     "MR_highway_share_road_joint", "MR_highway_short_road_joint", "MR_highway_long_road_joint", "MR_highway_short_branch_joint",
     "MR_highway_long_branch_joint", "MR_highway_short_occlusion_joint", "MR_highway_long_occlusion_joint", "MR_highway_short_branch_joint",
     "MR_highway_long_branch_joint", "MR_highway_opac_joint", "MR_highway_alpha_joint", "MR_highway_short_alpha_joint",
-    "MR_highway_long_alpha_joint", (void *)0x00000000, "MR_highway_short_normal_joint", "MR_highway_long_normal_joint",
+    "MR_highway_long_alpha_joint", 0, "MR_highway_short_normal_joint", "MR_highway_long_normal_joint",
     "MR_highway_short_reverse_joint", "MR_highway_long_reverse_joint",
 };
-void *g_mrHighwayJointNames[18] = {
+char *g_mrHighwayJointNames[18] = {
     "MR_highway_share_road_joint", "MR_highway_short_road_joint", "MR_highway_long_road_joint", "MR_highway_short_branch_joint",
     "MR_highway_long_branch_joint", "MR_highway_short_occlusion_joint", "MR_highway_long_occlusion_joint", "MR_highway_short_branch_joint",
     "MR_highway_long_branch_joint", "MR_highway_opac_joint", "MR_highway_alpha_joint", "MR_highway_short_alpha_joint",
-    "MR_highway_long_alpha_joint", (void *)0x00000000, "MR_highway_short_normal_joint", "MR_highway_long_normal_joint",
+    "MR_highway_long_alpha_joint", 0, "MR_highway_short_normal_joint", "MR_highway_long_normal_joint",
     "MR_highway_short_reverse_joint", "MR_highway_long_reverse_joint",
 };
-void *g_dkJungleJointNames[18] = {
+char *g_dkJungleJointNames[18] = {
     "DK_jungle_share_road_joint", "DK_jungle_short_road_joint", "DK_jungle_long_road_joint", "DK_jungle_short_branch_joint",
     "DK_jungle_long_branch_joint", "DK_jungle_short_occlusion_joint", "DK_jungle_long_occlusion_joint", "DK_jungle_short_branch_joint",
     "DK_jungle_long_branch_joint", "DK_jungle_opac_joint", "DK_jungle_alpha_joint", "DK_jungle_short_alpha_joint",
-    "DK_jungle_long_alpha_joint", (void *)0x00000000, "DK_jungle_short_normal_joint", "DK_jungle_long_normal_joint",
+    "DK_jungle_long_alpha_joint", 0, "DK_jungle_short_normal_joint", "DK_jungle_long_normal_joint",
     "DK_jungle_short_reverse_joint", "DK_jungle_long_reverse_joint",
 };
-void *g_wcDcityJointNames[18] = {
+char *g_wcDcityJointNames[18] = {
     "WC_dcity_share_road_joint", "WC_dcity_short_road_joint", "WC_dcity_long_road_joint", "WC_dcity_short_branch_joint",
     "WC_dcity_long_branch_joint", "WC_dcity_short_occlusion_joint", "WC_dcity_long_occlusion_joint", "WC_dcity_short_branch_joint",
     "WC_dcity_long_branch_joint", "WC_dcity_opac_joint", "WC_dcity_alpha_joint", "WC_dcity_short_alpha_joint",
-    "WC_dcity_long_alpha_joint", (void *)0x00000000, "WC_dcity_short_normal_joint", "WC_dcity_long_normal_joint",
+    "WC_dcity_long_alpha_joint", 0, "WC_dcity_short_normal_joint", "WC_dcity_long_normal_joint",
     "WC_dcity_short_reverse_joint", "WC_dcity_long_reverse_joint",
 };
-void *g_pcLandJointNames[18] = {
+char *g_pcLandJointNames[18] = {
     "PC_land_share_road_joint", "PC_land_short_road_joint", "PC_land_long_road_joint", "PC_land_short_branch_joint",
     "PC_land_long_branch_joint", "PC_land_short_occlusion_joint", "PC_land_long_occlusion_joint", "PC_land_short_branch_joint",
     "PC_land_long_branch_joint", "PC_land_opac_joint", "PC_land_alpha_joint", "PC_land_short_alpha_joint",
-    "PC_land_long_alpha_joint", (void *)0x00000000, "PC_land_short_normal_joint", "PC_land_long_normal_joint",
+    "PC_land_long_alpha_joint", 0, "PC_land_short_normal_joint", "PC_land_long_normal_joint",
     "PC_land_short_reverse_joint", "PC_land_long_reverse_joint",
 };
-void *g_kpCastleJointNames[18] = {
+char *g_kpCastleJointNames[18] = {
     "KP_castle_share_road_joint", "KP_castle_short_road_joint", "KP_castle_long_road_joint", "KP_castle_short_branch_joint",
     "KP_castle_long_branch_joint", "KP_castle_short_occlusion_joint", "KP_castle_long_occlusion_joint", "KP_castle_short_branch_joint",
     "KP_castle_long_branch_joint", "KP_castle_opac_joint", "KP_castle_alpha_joint", "KP_castle_short_alpha_joint",
     "KP_castle_long_alpha_joint", "KP_castle_nofog_joint", "KP_castle_short_normal_joint", "KP_castle_long_normal_joint",
     "KP_castle_short_reverse_joint", "KP_castle_long_reverse_joint",
 };
-void *g_rbRoadJointNames[18] = {
+char *g_rbRoadJointNames[18] = {
     "RB_road_share_road_joint", "RB_road_short_road_joint", "RB_road_long_road_joint", "RB_road_short_branch_joint",
     "RB_road_long_branch_joint", "RB_road_short_occlusion_joint", "RB_road_long_occlusion_joint", "RB_road_short_branch_joint",
     "RB_road_long_branch_joint", "RB_road_opac_joint", "RB_road_alpha_joint", "RB_road_short_alpha_joint",
-    "RB_road_long_alpha_joint", (void *)0x00000000, "RB_road_short_normal_joint", "RB_road_long_normal_joint",
+    "RB_road_long_alpha_joint", 0, "RB_road_short_normal_joint", "RB_road_long_normal_joint",
     "RB_road_short_reverse_joint", "RB_road_long_reverse_joint",
 };
-void *g_yiLandJointNames[18] = {
+char *g_yiLandJointNames[18] = {
     "YI_land_share_road_joint", "YI_land_short_road_joint", "YI_land_long_road_joint", "YI_land_short_branch_joint",
     "YI_land_long_branch_joint", "YI_land_short_occlusion_joint", "YI_land_long_occlusion_joint", "YI_land_short_branch_joint",
     "YI_land_long_branch_joint", "YI_land_opac_joint", "YI_land_alpha_joint", "YI_land_short_alpha_joint",
-    "YI_land_long_alpha_joint", (void *)0x00000000, "YI_land_short_normal_joint", "YI_land_long_normal_joint",
+    "YI_land_long_alpha_joint", 0, "YI_land_short_normal_joint", "YI_land_long_normal_joint",
     "YI_land_short_reverse_joint", "YI_land_long_reverse_joint",
 };
-void *g_dnStadiumJointNames[18] = {
+char *g_dnStadiumJointNames[18] = {
     "DN_stadium_share_road_joint", "DN_stadium_short_road_joint", "DN_stadium_long_road_joint", "DN_stadium_short_branch_joint",
     "DN_stadium_long_branch_joint", "DN_stadium_short_occlusion_joint", "DN_stadium_long_occlusion_joint", "DN_stadium_short_branch_joint",
     "DN_stadium_long_branch_joint", "DN_stadium_opac_joint", "DN_stadium_alpha_joint", "DN_stadium_short_alpha_joint",
-    "DN_stadium_long_alpha_joint", (void *)0x00000000, "DN_stadium_short_normal_joint", "DN_stadium_long_normal_joint",
+    "DN_stadium_long_alpha_joint", 0, "DN_stadium_short_normal_joint", "DN_stadium_long_normal_joint",
     "DN_stadium_short_reverse_joint", "DN_stadium_long_reverse_joint",
 };
-void *Block2[18] = {
+char *Block2[18] = {
     "MR_highway_share_road_joint", "MR_highway_short_road_joint", "MR_highway_long_road_joint", "MR_highway_short_branch_joint",
     "MR_highway_long_branch_joint", "MR_highway_short_occlusion_joint", "MR_highway_long_occlusion_joint", "MR_highway_short_branch_joint",
     "MR_highway_long_branch_joint", "MR_highway_opac_joint", "MR_highway_alpha_joint", "MR_highway_short_alpha_joint",
-    "MR_highway_long_alpha_joint", (void *)0x00000000, "MR_highway_short_normal_joint", "MR_highway_long_normal_joint",
+    "MR_highway_long_alpha_joint", 0, "MR_highway_short_normal_joint", "MR_highway_long_normal_joint",
     "MR_highway_short_reverse_joint", "MR_highway_long_reverse_joint",
 };
-void *g_dkJungleChallengeJointNames[18] = {
+char *g_dkJungleChallengeJointNames[18] = {
     "DK_jungle_share_road_joint", "DK_jungle_short_road_joint", "DK_jungle_long_road_joint", "DK_jungle_short_branch_joint",
     "DK_jungle_long_branch_joint", "DK_jungle_short_occlusion_joint", "DK_jungle_long_occlusion_joint", "DK_jungle_short_branch_joint",
     "DK_jungle_long_branch_joint", "DK_jungle_opac_joint", "DK_jungle_alpha_joint", "DK_jungle_short_alpha_joint",
-    "DK_jungle_long_alpha_joint", (void *)0x00000000, "DK_jungle_short_normal_joint", "DK_jungle_long_normal_joint",
+    "DK_jungle_long_alpha_joint", 0, "DK_jungle_short_normal_joint", "DK_jungle_long_normal_joint",
     "DK_jungle_short_reverse_joint", "DK_jungle_long_reverse_joint",
 };
-void *g_pcLandChallengeJointNames[18] = {
+char *g_pcLandChallengeJointNames[18] = {
     "PC_land_share_road_joint", "PC_land_short_road_joint", "PC_land_long_road_joint", "PC_land_short_branch_joint",
     "PC_land_long_branch_joint", "PC_land_short_occlusion_joint", "PC_land_long_occlusion_joint", "PC_land_short_branch_joint",
     "PC_land_long_branch_joint", "PC_land_opac_joint", "PC_land_alpha_joint", "PC_land_short_alpha_joint",
-    "PC_land_long_alpha_joint", (void *)0x00000000, "PC_land_short_normal_joint", "PC_land_long_normal_joint",
+    "PC_land_long_alpha_joint", 0, "PC_land_short_normal_joint", "PC_land_long_normal_joint",
     "PC_land_short_reverse_joint", "PC_land_long_reverse_joint",
 };
 void *g_kpCastleChallengeJointNames[88] = {
-    "KP_castle_share_road_joint", "KP_castle_short_road_joint", "KP_castle_long_road_joint", "KP_castle_short_branch_joint",
-    "KP_castle_long_branch_joint", "KP_castle_short_occlusion_joint", "KP_castle_long_occlusion_joint", "KP_castle_short_branch_joint",
-    "KP_castle_long_branch_joint", "KP_castle_opac_joint", "KP_castle_alpha_joint", "KP_castle_short_alpha_joint",
-    "KP_castle_long_alpha_joint", "KP_castle_nofog_joint", "KP_castle_short_normal_joint", "KP_castle_long_normal_joint",
-    "KP_castle_short_reverse_joint", "KP_castle_long_reverse_joint", (void *)0x00000000, (void *)0xBF800000,
-    (void *)0xBF800000, (void *)0x00000000, (void *)0x00000000, "poihana_b.dat",
-    "test_course_poihana_b_joint", (void *)0x00000000, (void *)0xBF800000, (void *)0xBF800000,
-    (void *)0x00000000, (void *)0x00000000, "poihana_r.dat", "test_course_poihana_r_joint",
-    (void *)0x00000000, (void *)0x42C80000, (void *)0xC4160000, (void *)0x00000000,
-    (void *)0x00000000, "p_flower.dat", "test_course_p_flower_joint", (void *)0x00000000,
-    (void *)0x42C80000, (void *)0xC3C80000, (void *)0x00000000, (void *)0x00000000,
-    "kinopio_byebye.dat", "test_course_kinopio_byebye_joint", (void *)0x00000000, (void *)0x42C80000,
-    (void *)0xC3C80000, (void *)0x00000000, (void *)0x00000000, "kinopio_jump.dat",
-    "test_course_kinopio_jump_joint", (void *)0x00000000, (void *)0x42C80000, (void *)0xC3C80000,
-    (void *)0x00000000, (void *)0x00000000, "kinopio_sit.dat", "test_course_kinopio_sit_joint",
-    (void *)0x00000000, (void *)0xBF800000, (void *)0xBF800000, (void *)0x00000000,
-    (void *)0x00000000, "test_course_f_ship.dat", "test_course_f_ship_joint", (void *)0x00000000,
-    (void *)0x43480000, (void *)0xC4960000, (void *)0x00000000, (void *)0x00000000,
-    "test_course_start_gate.dat", "test_course_start_gate_joint", (void *)0x01000000, (void *)0x42C80000,
-    (void *)0xC4960000, (void *)0x00000000, (void *)0x00000000, "test_course_coconut.dat",
-    "test_course_coconut_joint", (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
-    (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
+    (void *)"KP_castle_share_road_joint", (void *)"KP_castle_short_road_joint", (void *)"KP_castle_long_road_joint", (void *)"KP_castle_short_branch_joint",
+    (void *)"KP_castle_long_branch_joint", (void *)"KP_castle_short_occlusion_joint", (void *)"KP_castle_long_occlusion_joint", (void *)"KP_castle_short_branch_joint",
+    (void *)"KP_castle_long_branch_joint", (void *)"KP_castle_opac_joint", (void *)"KP_castle_alpha_joint", (void *)"KP_castle_short_alpha_joint",
+    (void *)"KP_castle_long_alpha_joint", (void *)"KP_castle_nofog_joint", (void *)"KP_castle_short_normal_joint", (void *)"KP_castle_long_normal_joint",
+    (void *)"KP_castle_short_reverse_joint", (void *)"KP_castle_long_reverse_joint", 0, (void *)0xBF800000,
+    (void *)0xBF800000, 0, 0, (void *)"poihana_b.dat",
+    (void *)"test_course_poihana_b_joint", 0, (void *)0xBF800000, (void *)0xBF800000,
+    0, 0, (void *)"poihana_r.dat", (void *)"test_course_poihana_r_joint",
+    0, (void *)0x42C80000, (void *)0xC4160000, 0,
+    0, (void *)"p_flower.dat", (void *)"test_course_p_flower_joint", 0,
+    (void *)0x42C80000, (void *)0xC3C80000, 0, 0,
+    (void *)"kinopio_byebye.dat", (void *)"test_course_kinopio_byebye_joint", 0, (void *)0x42C80000,
+    (void *)0xC3C80000, 0, 0, (void *)"kinopio_jump.dat",
+    (void *)"test_course_kinopio_jump_joint", 0, (void *)0x42C80000, (void *)0xC3C80000,
+    0, 0, (void *)"kinopio_sit.dat", (void *)"test_course_kinopio_sit_joint",
+    0, (void *)0xBF800000, (void *)0xBF800000, 0,
+    0, (void *)"test_course_f_ship.dat", (void *)"test_course_f_ship_joint", 0,
+    (void *)0x43480000, (void *)0xC4960000, 0, 0,
+    (void *)"test_course_start_gate.dat", (void *)"test_course_start_gate_joint", (void *)0x01000000, (void *)0x42C80000,
+    (void *)0xC4960000, 0, 0, (void *)"test_course_coconut.dat",
+    (void *)"test_course_coconut_joint", 0, 0, 0,
+    0, 0, 0, 0,
 };
 #include "game/types/CourseData.h"
 
@@ -5393,7 +5394,7 @@ static const NameCharacterSets sCharacterSets[10] = {
 /* --- owned .data 0x8040E1C4..0x8040E450 (tools/own_data.py) --- */
 extern const char SetCourseParams_rodata_80320604[12];
 /* --- owned .sdata 0x806CF100..0x806CF130 --- */
-void *g_debugLongRoundLabels[2] = { "SHORT", "LONG" };
+char *g_debugLongRoundLabels[2] = { "SHORT", "LONG" };
 int g_cupId = 1;
 int SetCourseParams_data_806CF10C = -1;
 int g_itemChoiceMode = 1;
@@ -5449,8 +5450,8 @@ extern void *g_playerCarObj;
 
 
 
-extern void *g_debugLongRoundLabels[2];
-extern void *g_debugCupLabels[17];
+extern char *g_debugLongRoundLabels[2];
+extern char *g_debugCupLabels[17];
 
 
 

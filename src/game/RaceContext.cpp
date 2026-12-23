@@ -318,24 +318,12 @@ void RaceContextSlot_Init(void*);
 void __construct_array(void*, void (*)(void*), void (*)(void*, short), unsigned long, unsigned long);
 }
 
-/* Whole-array reset like RankingTable_Init; the by-reference clear keeps the
- * -1/0 constants inside the 8x-unrolled loop. */
-static inline void ClearSlot(RaceContextSlot& s)
-{
-    s.type = -1; s.id = -1; s.phase = 0; s.modeTimer = 0; s.driver = 0;
-    s.driverIndex = 0; s.word88 = 0; s.word8C = 0; s.target = -1; s.index94 = -1;
-}
-static inline void InitializeSlots(RaceContextSlot* self)
-{
-    for (int index = 0; index < 128; index++) {
-        ClearSlot(self[index]);
-    }
-}
-
+/* The constructor resets every slot with RankingTable_Init, which the
+ * compiler inlines. */
 extern "C" RaceContextSlot* RaceContextArray_Init(RaceContextSlot* self)
 {
     __construct_array(self, RaceContextSlot_Init, (void (*)(void*, short))RaceContextSlot_Dtor, sizeof(RaceContextSlot), 128);
-    InitializeSlots(self);
+    RankingTable_Init(self);
     return self;
 }
 

@@ -30,7 +30,6 @@ extern const int kCSAnimFlagPlaying;
 
 extern void SpriteHandle_DrawOnce(void *res, void *arg);
 #include "game/Debug.h"
-extern void ResCtrl_Init(void *res);
 
 void clCSAnim_update(clCSAnim *n, float x, float y, float alpha);
 
@@ -222,35 +221,31 @@ clCSAnim::~clCSAnim() {
         delete next;
     }
 }
-extern "C" {
 
-clCSAnim *clCSAnim_ctor(clCSAnim *n, int res, int res20, int mode, CSAnimKey *keys, int id) {
-    n->id = id;
-    n->keys = 0;
-    ResCtrl_Init(&n->res);
-    CSAnim_Reset(n);
-    n->next = 0;
-    if (keys == 0) {
-        return n;
+clCSAnim::clCSAnim(int resId, int res20, int mode, const void *keys_, int id_)
+    : id(id_), keys(0) {
+    CSAnim_Reset(this);
+    next = 0;
+    if (keys_ == 0) {
+        return;
     }
-    n->keys = keys;
-    n->res.resId = res;
-    n->res.mode = res20;
+    keys = (CSAnimKey *)keys_;
+    res.resId = resId;
+    res.mode = res20;
     if (res20 <= -1 || res20 >= 5) {
-        n->res.mode = 0;
+        res.mode = 0;
     }
     switch (mode) {
     case 1:
-        n->res.blendMode = 1;
-        n->res.blendSrc = 4;
-        n->res.blendDst = 1;
+        res.blendMode = 1;
+        res.blendSrc = 4;
+        res.blendDst = 1;
         break;
     default:
-        n->res.blendMode = 1;
-        n->res.blendSrc = 4;
-        n->res.blendDst = 5;
+        res.blendMode = 1;
+        res.blendSrc = 4;
+        res.blendDst = 5;
         break;
     }
-    return n;
 }
-} /* extern "C" */
+
