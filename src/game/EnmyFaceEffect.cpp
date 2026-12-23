@@ -1293,9 +1293,8 @@ static inline void BuildOverlayQuads(FaceDrawModel *self, FaceDrawVec *vertexBas
 static inline void DrawCachedQuads(FaceDrawVec *&vertexBase, float *&uvBase, FaceDrawVec *offset, unsigned int color) {
     for (int i=0;i<2;++i) { DrawFaceQuadCached(vertexBase,uvBase,offset,color); uvBase+=8; vertexBase+=4; }
 }
-extern "C" void FaceDrawModel_Draw(FaceDrawModel *self);
 extern "C" void Draw__12clEFaceModelFv(FaceDrawModel *self) {
-    FaceDrawModel_Draw(self);
+    self->Draw();
 }
 
 /* The quad writers reuse `f`, `u`, `v` for every vertex and the target keeps
@@ -1307,19 +1306,19 @@ extern "C" void Draw__12clEFaceModelFv(FaceDrawModel *self) {
 #pragma push
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-extern "C" void FaceDrawModel_Draw(FaceDrawModel *self) {
+void FaceDrawModel::Draw() {
     FaceDrawVec vertices[8];
     FaceMtx world[2], view, temporary, scale, translation, projection;
     float uv[16];
     FaceMtx copy;
     float rect[4];
     FaceDrawVec offset, eye;
-    if (!self->kart) return;
-    if (self->scale <= 0.0f) {
-        if (self->sub->anim == 0) {
-            if (++self->timer >= 160) self->sub->finished=1;
-        } else if (self->sub->anim == 1) {
-            if (++self->timer >= 360) self->sub->finished=1;
+    if (!this->kart) return;
+    if (this->scale <= 0.0f) {
+        if (this->sub->anim == 0) {
+            if (++this->timer >= 160) this->sub->finished=1;
+        } else if (this->sub->anim == 1) {
+            if (++this->timer >= 360) this->sub->finished=1;
         }
         return;
     }
@@ -1334,47 +1333,47 @@ extern "C" void FaceDrawModel_Draw(FaceDrawModel *self) {
     GXSetCurrentMtx(0);
     HSD_CObjGetViewingMtx(GetCourseScene3D()->cobj,view);
     GXLoadPosMtxImm(view,0);
-    PSMTXScale(scale,self->scale*g_faceIconScaleX,self->scale*g_faceIconScaleY,self->scale);
-    PSMTXTrans(translation,self->x,self->y,self->z);
+    PSMTXScale(scale,this->scale*g_faceIconScaleX,this->scale*g_faceIconScaleY,this->scale);
+    PSMTXTrans(translation,this->x,this->y,this->z);
     PSMTXCopy(CObj_GetProjMatrix_Cached(GetCourseScene3D()),projection);
     projection[2][3]=0.0f; projection[1][3]=0.0f; projection[0][3]=0.0f;
     PSMTXConcat(projection,scale,scale);
-    PSMTXConcat(scale,self->sub->m[0],world[0]);
+    PSMTXConcat(scale,this->sub->m[0],world[0]);
     PSMTXConcat(translation,world[0],world[0]);
-    PSMTXConcat(scale,self->sub->m[1],world[1]);
+    PSMTXConcat(scale,this->sub->m[1],world[1]);
     PSMTXConcat(translation,world[1],world[1]);
     offset.z=0.0f; offset.y=0.0f; offset.x=0.0f;
     clCamera *scene=GetCourseScene3D();
     if (scene) {
         CObj_GetEyePosition(scene,&eye);
-        offset.x=eye.x-self->x; offset.z=eye.z-self->z;
+        offset.x=eye.x-this->x; offset.z=eye.z-this->z;
         Vec3_Normalize(&offset,&offset);
         offset.x*=0.1f; offset.z*=0.1f;
     }
-    if (self->left>0) {
+    if (this->left>0) {
         FaceDrawVec *draw=vertices;
         int i, j;
         TransformQuads(draw,sQuadNormal,world,i,j);
-        if (!Resource_LoadTexUV(self->left,rect,0)) {
+        if (!Resource_LoadTexUV(this->left,rect,0)) {
             DebugPrintf("clSprManager::SetTexture Error!! - imamura/EnmyFaceEffect.cpp, %d",0x5e2);
             HSD_StateInvalidate(0x7e); return;
         }
         FillFaceUV(uv,rect);
         DrawPlainQuads(draw,uv,&offset,i);
     }
-    if (self->right>0) {
+    if (this->right>0) {
         FaceDrawVec *draw=vertices;
         int i, j;
         TransformQuads(draw,sQuadRight,world,i,j);
-        Resource_LoadTexUV(self->right,rect,0);
+        Resource_LoadTexUV(this->right,rect,0);
         FillFaceUV(uv,rect);
         DrawQuads(draw,uv,&offset,i);
     }
     FaceDrawVec *vertexBase=vertices;
     float *uvBase;
     const FaceDrawVec *alternateBase=sQuadWide;
-    BuildFaceQuads(self,vertexBase,alternateBase,world);
-    Resource_LoadTexUV(self->face,rect,0);
+    BuildFaceQuads(this,vertexBase,alternateBase,world);
+    Resource_LoadTexUV(this->face,rect,0);
     uvBase=uv;
     FillDisplacedFaceUV(uvBase,rect,&offset);
     {
@@ -1382,7 +1381,7 @@ extern "C" void FaceDrawModel_Draw(FaceDrawModel *self) {
         float *tex=uvBase;
         for (int i=0;i<2;++i) { DrawFaceQuad(draw,tex,&offset,0xffffffff); tex+=8; draw+=4; }
     }
-    if (self->kart->rank==0) {
+    if (this->kart->rank==0) {
         FaceDrawVec *q=vertexBase;
         const FaceDrawVec *p=sQuadTop;
         for (int i=0;i<4;++i) { PSMTXMultVec(world[0],p,q); ++q; ++p; }
@@ -1391,34 +1390,34 @@ extern "C" void FaceDrawModel_Draw(FaceDrawModel *self) {
         offset.x+=offset.x; offset.z+=offset.z;
         DrawFaceQuad(vertexBase,uvBase,&offset,0xffffffff);
     }
-    int kind=self->sub->overlay;
+    int kind=this->sub->overlay;
     if (kind!=-1) {
-        BuildOverlayQuads(self,vertexBase,alternateBase,scale,translation,temporary,copy);
+        BuildOverlayQuads(this,vertexBase,alternateBase,scale,translation,temporary,copy);
         Resource_LoadTexUV(sFaceSprites[kind],rect,0);
         offset.x+=offset.x; offset.z+=offset.z;
         FillFaceUVExpanded(uvBase,rect);
         unsigned int color=0xffffff00;
-        color=(color&~0xff)|((int)(255.0f*self->sub->alpha)&0xff);
+        color=(color&~0xff)|((int)(255.0f*this->sub->alpha)&0xff);
         DrawCachedQuads(vertexBase,uvBase,&offset,color);
     }
     HSD_StateInvalidate(0x7e); GXSetCullMode(2);
-    kind=self->sub->anim;
+    kind=this->sub->anim;
     if (kind!=-1) {
-        float frame=++self->timer;
+        float frame=++this->timer;
         if (kind==0) frame+=360.0f;
-        PSMTXConcat(projection,self->sub->animMtx,temporary);
+        PSMTXConcat(projection,this->sub->animMtx,temporary);
         PSMTXConcat(translation,temporary,temporary);
-        Object_SetAnimBinding(self->models[kind],temporary,0);
-        Object_SetAnimFrame(self->models[kind],frame);
+        Object_SetAnimBinding(this->models[kind],temporary,0);
+        Object_SetAnimFrame(this->models[kind],frame);
         if (kind==0) {
-            clNormal3D_Exec(self->models[kind]);
-            if (self->timer>=160) self->sub->finished=1;
+            clNormal3D_Exec(this->models[kind]);
+            if (this->timer>=160) this->sub->finished=1;
         } else if (kind==1) {
-            clNormal3D_Exec(self->models[kind]);
-            if (self->timer>=360) self->sub->finished=1;
+            clNormal3D_Exec(this->models[kind]);
+            if (this->timer>=360) this->sub->finished=1;
         }
-        Object_DriveAnimMatrix(self->models[kind]);
-        Object_RenderJObjTree(self->models[kind],7);
+        Object_DriveAnimMatrix(this->models[kind]);
+        Object_RenderJObjTree(this->models[kind],7);
     }
 }
 #pragma pop

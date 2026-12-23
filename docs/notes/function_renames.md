@@ -228,6 +228,7 @@ SpriteHandle_UpdateClipFlags	UpdateClipFlags__12SpriteHandleFv
 clItemBox_IsPickedUp	IsPickedUp__9clItemBoxFv
 clItemBox_ResetTimer	ResetTimer__9clItemBoxFv
 Occluder_Init	Init__8OccluderFPC4Vec3PC4Vec3PC4Vec3PC4Vec3
+FaceDrawModel_Draw	Draw__13FaceDrawModelFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
