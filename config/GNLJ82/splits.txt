@@ -5569,11 +5569,5 @@ zlib/inffast.c:
 	.text       start:0x802E82E8 end:0x802E88D0
 	.data       start:0x804FDFF8 end:0x804FE048
 
-init/memset.c:
-	.init       start:0x8000540C end:0x8000543C
-
-init/__fill_mem.c:
-	.init       start:0x8000543C end:0x800054F4
-
-init/memcpy.c:
-	.init       start:0x800054F4 end:0x80005544
+init/__mem.c:
+	.init       start:0x8000540C end:0x80005544

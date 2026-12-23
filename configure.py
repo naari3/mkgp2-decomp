@@ -449,9 +449,7 @@ config.libs = [
         "progress_category": "sdk",
         "objects": [
             Object(Matching, "init/__exception.s"),
-            Object(Matching, "init/memset.c"),
-            Object(Matching, "init/__fill_mem.c"),
-            Object(Matching, "init/memcpy.c"),
+            Object(Matching, "init/__mem.c"),
         ],
     },
     {
