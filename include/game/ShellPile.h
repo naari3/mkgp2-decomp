@@ -5,13 +5,13 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 struct ItemObject;
-struct TaruState;
+struct ItemWorkCommon;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void ShellPile_Spawn(struct ItemObject *, struct TaruState *);
+void ShellPile_Spawn(struct ItemObject *, struct ItemWorkCommon *);
 
 #ifdef __cplusplus
 }
