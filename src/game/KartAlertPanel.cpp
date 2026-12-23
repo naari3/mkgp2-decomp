@@ -1,4 +1,5 @@
 #include "game/types/bitfields.h"
+#include "game/TextRenderer_Draw.h"
 /*
  * Kart alert panel @ 0x802506F8..0x80250F34 (vtable __vt__9clRubStar).
  *
@@ -36,9 +37,6 @@ void SpriteLayer_SetResource(int sprite, int id);
 void ResCtrl_Clear(ResCtrl *ctrl);
 #include "game/types/tween_set_order.h"
 #include "game/clFloatCntScheduler.h"
-void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *a, TextManager *tm, int layer);
-void TexMgr_SetTextureW(TextManager *tm, const unsigned short *text, ...);
 #include "game/Debug.h"
 }
 
