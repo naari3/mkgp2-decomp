@@ -57,7 +57,7 @@ extern float g_koopaFlameOuterScale;
 extern float g_koopaFlameOuterAlpha;
 extern float g_koopaFlameInnerScale;
 extern float g_koopaFlameInnerAlpha;
-extern CoinVObj *g_screenEffect;
+#include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
 extern const float lbl_806D7140;
 extern const float lbl_806D7150;
@@ -1794,7 +1794,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     HudManager_SetSpeed(hud, g_raceTimeRemaining);
     HUD_FrameUpdate(hud);
     {
-        CoinVObj *transition = g_screenEffect;
+        clScreenEffect *transition = g_screenEffect;
         TransitionEffect_Tick(SINGLETON_INSTANCE(transition));
     }
 

@@ -36,7 +36,7 @@ extern int g_totalLaps;
 extern int g_currentLap;
 #include "game/types/clDrawManager.h"
 extern void *g_itemBoxManager;
-extern void *g_screenEffect;
+#include "game/types/clScreenEffect.h"
 
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
