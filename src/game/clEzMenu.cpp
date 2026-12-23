@@ -31,7 +31,7 @@ static float menuGeometryA[66] = {
     55.0f, 386.0f, 0.0f, 438.0f,
     232.0f, 40.0f,
 };
-static EzMenuRect menuSelectRects[2] = {
+static G2DRect menuSelectRects[2] = {
     {55.0f, 386.0f, 0.0f, 0.0f},
     {355.0f, 386.0f, 0.0f, 0.0f},
 };
@@ -50,16 +50,16 @@ static float menuOptionArt[50] = {
     -64.0f, 75.0f, 568.0f, 90.0f,
     64.0f, 75.0f,
 };
-static EzMenuRect menuOptionTabA[2] = {
+static G2DRect menuOptionTabA[2] = {
     {0.0f, 377.0f, 351.0f, 50.0f},
     {0.0f, 427.0f, 351.0f, 50.0f},
 };
-static EzMenuRect menuOptionTabB[3] = {
+static G2DRect menuOptionTabB[3] = {
     {0.0f, 327.0f, 420.0f, 37.0f},
     {0.0f, 291.0f, 420.0f, 37.0f},
     {320.0f, 271.0f, 0.0f, 0.0f},
 };
-static EzMenuRect menuLevelGauge[7] = {
+static G2DRect menuLevelGauge[7] = {
     {159.0f, 157.0f, 0.0f, 0.0f},
     {223.0f, 125.0f, 0.0f, 0.0f},
     {288.0f, 110.0f, 0.0f, 0.0f},
@@ -68,7 +68,7 @@ static EzMenuRect menuLevelGauge[7] = {
     {483.0f, 157.0f, 0.0f, 0.0f},
     {320.0f, 392.0f, 0.0f, 0.0f},
 };
-static EzMenuRect menuLevelLabel[7] = {
+static G2DRect menuLevelLabel[7] = {
     {368.0f, 258.0f, 264.0f, 176.0f},
     {0.0f, 0.0f, 296.0f, 236.0f},
     {592.0f, 0.0f, 298.0f, 236.0f},
@@ -77,7 +77,7 @@ static EzMenuRect menuLevelLabel[7] = {
     {0.0f, 258.0f, 368.0f, 262.0f},
     {932.0f, 0.0f, 64.0f, 75.0f},
 };
-static EzMenuRect menuLevelIcon[6] = {
+static G2DRect menuLevelIcon[6] = {
     {0.0f, 0.0f, 256.0f, 41.0f},
     {0.0f, 41.0f, 256.0f, 44.0f},
     {0.0f, 85.0f, 256.0f, 41.0f},
@@ -137,12 +137,12 @@ static inline unsigned int WithAlpha(unsigned int color, unsigned char alpha) {
 /* Loops in a static inline: only an inlined loop gets the target's
  * `mr rOff, rI` strength-reduction init (see DrawTitle). */
 static inline void SetColorRange(clEzMenu *self, int from, int to, unsigned int c) {
-    for (int i = from; i < to; i++) SpriteParams_SetColor(&self->sprites[i], c);
+    for (int i = from; i < to; i++) self->sprites[i].SetColor(c);
 }
 static inline void SetAlphaRange(clEzMenu *self, int from, int to, unsigned char alpha) {
     int i;
     unsigned int c = 0xFFFFFF00 | alpha;
-    for (i = from; i < to; ++i) SpriteParams_SetColor(&self->sprites[i], c);
+    for (i = from; i < to; ++i) self->sprites[i].SetColor(c);
 }
 
 static inline void SetAlpha2(clEzMenu *self, int from, int to, int nextFrom, int nextTo, unsigned char alpha) {
@@ -151,15 +151,15 @@ static inline void SetAlpha2(clEzMenu *self, int from, int to, int nextFrom, int
     int i;
     c = 0xFFFFFF00 | alpha;
     i = from;
-    offset = from * sizeof(EffectSlot);
-    for (; i < to; ++i, offset += sizeof(EffectSlot)) SpriteParams_SetColor((EffectSlot *)((char *)self->sprites + offset), c);
+    offset = from * sizeof(G2DSprite);
+    for (; i < to; ++i, offset += sizeof(G2DSprite)) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(c);
     i = nextFrom;
-    offset = nextFrom * sizeof(EffectSlot);
-    for (; i < nextTo; ++i, offset += sizeof(EffectSlot)) SpriteParams_SetColor((EffectSlot *)((char *)self->sprites + offset), c);
+    offset = nextFrom * sizeof(G2DSprite);
+    for (; i < nextTo; ++i, offset += sizeof(G2DSprite)) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(c);
 }
 
 static inline void DrawRange(clEzMenu *self, int from, int to, float z) {
-    for (int i = from; i < to; i++) G2DSprite_DrawAtZ(self->context, &self->sprites[i], z);
+    for (int i = from; i < to; i++) self->context->DrawAtZ(&self->sprites[i], z);
 }
 static inline void SetColor2(clEzMenu *self, int a, int b, int x, int y, unsigned int c) {
     SetColorRange(self, a, b, c);
@@ -169,17 +169,17 @@ static inline void SetColor2(clEzMenu *self, int a, int b, int x, int y, unsigne
 // Shared option artwork; inlined by both input handlers.
 static inline void SetOption(clEzMenu *self) {
     if (self->option == 0) {
-        SpriteParams_SetScale(&self->sprites[20], 1.0f, 1.0f);
-        SpriteParams_SetScale(&self->sprites[21], 0.6f, 0.6f);
-        SpriteTex_SetRect(&self->sprites[23], &menuOptionTabA[0], 0, 0);
-        SpriteTex_SetRect(&self->sprites[24], &menuOptionTabB[0], 0, 0);
-        TextureSprite_SetRect(&self->sprites[25], (EzMenuRect *)menuOptionArt + 9, 1, 0);
+        self->sprites[20].SetScale(1.0f, 1.0f);
+        self->sprites[21].SetScale(0.6f, 0.6f);
+        self->sprites[23].SetRect(&menuOptionTabA[0], 0, 0);
+        self->sprites[24].SetRect(&menuOptionTabB[0], 0, 0);
+        self->sprites[25].SetRect((G2DRectEntry *)&menuOptionArt[36], 1, 0);
     } else {
-        SpriteParams_SetScale(&self->sprites[20], 0.6f, 0.6f);
-        SpriteParams_SetScale(&self->sprites[21], 1.0f, 1.0f);
-        SpriteTex_SetRect(&self->sprites[23], &menuOptionTabA[1], 0, 0);
-        SpriteTex_SetRect(&self->sprites[24], &menuOptionTabB[1], 0, 0);
-        TextureSprite_SetRect(&self->sprites[25], (EzMenuRect *)menuOptionArt + 9, 0, 0);
+        self->sprites[20].SetScale(0.6f, 0.6f);
+        self->sprites[21].SetScale(1.0f, 1.0f);
+        self->sprites[23].SetRect(&menuOptionTabA[1], 0, 0);
+        self->sprites[24].SetRect(&menuOptionTabB[1], 0, 0);
+        self->sprites[25].SetRect((G2DRectEntry *)&menuOptionArt[36], 0, 0);
     }
 }
 
@@ -199,12 +199,12 @@ void clEzMenu::TickLevelFadeOut() {
     clEzMenu *self = this;
     unsigned int v = self->fade.p->Value();
     unsigned int c = MenuRGBA(v, v, v, 255);
-    for (int i = 26; i < 32; ++i) SpriteParams_SetColor(&self->sprites[i], c);
-    for (int i = 32; i < 35; ++i) SpriteParams_SetColor(&self->sprites[i], c);
+    for (int i = 26; i < 32; ++i) self->sprites[i].SetColor(c);
+    for (int i = 32; i < 35; ++i) self->sprites[i].SetColor(c);
     self->fade.p->Step();
     if (self->fade.p->Done()) {
-        for (int i = 26; i < 32; ++i) SpriteParams_SetColor(&self->sprites[i], 255);
-        for (int i = 32; i < 35; ++i) SpriteParams_SetColor(&self->sprites[i], 255);
+        for (int i = 26; i < 32; ++i) self->sprites[i].SetColor(255);
+        for (int i = 32; i < 35; ++i) self->sprites[i].SetColor(255);
         self->state = 13;
     }
 }
@@ -226,9 +226,9 @@ void clEzMenu::TickLevel() {
     else if (v > 0.0f && v <= 0.3333f) self->level = 3;
     else if (v > 0.3333f && v <= 0.6666f) self->level = 4;
     else if (v > 0.6666f && v <= 1.0f) self->level = 5;
-    SpriteTex_SetRect(&self->sprites[32], &menuLevelLabel[self->level], 0, 0);
-    ScrollState_SetPos(&self->sprites[33], &menuLevelGauge[self->level], 1.0f);
-    SpriteTex_SetRect(&self->sprites[34], &menuLevelIcon[self->level], 0, 0);
+    self->sprites[32].SetRect(&menuLevelLabel[self->level], 0, 0);
+    self->sprites[33].SetPos((Vec2f *)&menuLevelGauge[self->level], 1.0f);
+    self->sprites[34].SetRect(&menuLevelIcon[self->level], 0, 0);
     if (input->IsPressed(2) == 1) {
         self->fade.p->Set(0, 255, 22);
         SetColorRange(self, 6, 12, 0xFFFFFF00);
@@ -260,31 +260,31 @@ void clEzMenu::TickLevelToOption() {
     c = 0xFFFFFF00 | v;
     i = 6;
     offset = 0x378;
-    for (; i < 12; ++i, offset += 0x94) SpriteParams_SetColor((EffectSlot *)((char *)self->sprites + offset), c);
+    for (; i < 12; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(c);
     i = 19;
     offset = 0xafc;
-    for (; i < 26; ++i, offset += 0x94) SpriteParams_SetColor((EffectSlot *)((char *)self->sprites + offset), c);
+    for (; i < 26; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(c);
     c2 = 0xFFFFFF00 | (unsigned char)(255 - v);
     i = 26;
     offset = 0xf08;
-    for (; i < 32; ++i, offset += 0x94) SpriteParams_SetColor((EffectSlot *)((char *)self->sprites + offset), c2);
+    for (; i < 32; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(c2);
     i = 32;
     offset = 0x1280;
-    for (; i < 35; ++i, offset += 0x94) SpriteParams_SetColor((EffectSlot *)((char *)self->sprites + offset), c2);
+    for (; i < 35; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(c2);
     self->fade.p->Step();
     if (self->fade.p->Done()) {
         i = 6;
         offset = 0x378;
-        for (; i < 12; ++i, offset += 0x94) SpriteParams_SetColor((EffectSlot *)((char *)self->sprites + offset), 0xFFFFFFFF);
+        for (; i < 12; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(0xFFFFFFFF);
         i = 19;
         offset = 0xafc;
-        for (; i < 26; ++i, offset += 0x94) SpriteParams_SetColor((EffectSlot *)((char *)self->sprites + offset), 0xFFFFFFFF);
+        for (; i < 26; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(0xFFFFFFFF);
         i = 26;
         offset = 0xf08;
-        for (; i < 32; ++i, offset += 0x94) SpriteParams_SetColor((EffectSlot *)((char *)self->sprites + offset), 0xFFFFFF00);
+        for (; i < 32; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(0xFFFFFF00);
         i = 32;
         offset = 0x1280;
-        for (; i < 35; ++i, offset += 0x94) SpriteParams_SetColor((EffectSlot *)((char *)self->sprites + offset), 0xFFFFFF00);
+        for (; i < 35; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(0xFFFFFF00);
         self->state = 8;
     }
 }
@@ -300,31 +300,31 @@ void clEzMenu::TickOptionToLevel() {
     c = 0xFFFFFF00 | (unsigned char)(255 - v);
     i = 6;
     offset = 0x378;
-    for (; i < 12; ++i, offset += 0x94) SpriteParams_SetColor((EffectSlot *)((char *)self->sprites + offset), c);
+    for (; i < 12; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(c);
     i = 19;
     offset = 0xafc;
-    for (; i < 26; ++i, offset += 0x94) SpriteParams_SetColor((EffectSlot *)((char *)self->sprites + offset), c);
+    for (; i < 26; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(c);
     c2 = 0xFFFFFF00 | v;
     i = 26;
     offset = 0xf08;
-    for (; i < 32; ++i, offset += 0x94) SpriteParams_SetColor((EffectSlot *)((char *)self->sprites + offset), c2);
+    for (; i < 32; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(c2);
     i = 32;
     offset = 0x1280;
-    for (; i < 35; ++i, offset += 0x94) SpriteParams_SetColor((EffectSlot *)((char *)self->sprites + offset), c2);
+    for (; i < 35; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(c2);
     self->fade.p->Step();
     if (self->fade.p->Done()) {
         i = 6;
         offset = 0x378;
-        for (; i < 12; ++i, offset += 0x94) SpriteParams_SetColor((EffectSlot *)((char *)self->sprites + offset), 0xFFFFFF00);
+        for (; i < 12; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(0xFFFFFF00);
         i = 19;
         offset = 0xafc;
-        for (; i < 26; ++i, offset += 0x94) SpriteParams_SetColor((EffectSlot *)((char *)self->sprites + offset), 0xFFFFFF00);
+        for (; i < 26; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(0xFFFFFF00);
         i = 26;
         offset = 0xf08;
-        for (; i < 32; ++i, offset += 0x94) SpriteParams_SetColor((EffectSlot *)((char *)self->sprites + offset), 0xFFFFFFFF);
+        for (; i < 32; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(0xFFFFFFFF);
         i = 32;
         offset = 0x1280;
-        for (; i < 35; ++i, offset += 0x94) SpriteParams_SetColor((EffectSlot *)((char *)self->sprites + offset), 0xFFFFFFFF);
+        for (; i < 35; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(0xFFFFFFFF);
         self->state = 11;
     }
 }
@@ -398,7 +398,7 @@ void clEzMenu::TickSelect() {
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
     if (input->IsPressed(INPUT_STEER_MINUS) == 1) self->selection = 0;
     else if (input->IsPressed(INPUT_STEER_PLUS) == 1) self->selection = 1;
-    ScrollState_SetPosHalfVel(&self->sprites[18], &menuSelectRects[self->selection], 1.0f);
+    self->sprites[18].SetCenter((Vec2f *)&menuSelectRects[self->selection], 1.0f);
     if (input->IsPressed(2) == 1) {
         self->fade.p->Set(255, 0, 22);
         SetColorRange(self, 0, 6, 0xFFFFFF00);
@@ -421,12 +421,12 @@ void clEzMenu::TickSelectFadeIn() {
     c = (v << 24) | ((v & 255) << 16) | ((v & 255) << 8) | 255;
     i = 6;
     offset = 0x378;
-    for (; i < 19; ++i, offset += 0x94) SpriteParams_SetColor((EffectSlot *)((char *)self->sprites + offset), c);
+    for (; i < 19; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(c);
     self->fade.p->Step();
     if (self->fade.p->Done()) {
         i = 6;
         offset = 0x378;
-        for (; i < 19; ++i, offset += 0x94) SpriteParams_SetColor((EffectSlot *)((char *)self->sprites + offset), 0xFFFFFFFF);
+        for (; i < 19; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(0xFFFFFFFF);
         StrPcb_RunAndWaitIdle(StrPcb_GetInstance());
         StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
         self->state = 5;
@@ -473,12 +473,12 @@ void clEzMenu::TickTitleToSelect() {
 }
 
 static inline void DrawSprites6(clEzMenu *self) {
-    for (int i = 0; i < 6; i++) G2DSprite_DrawAtZ(self->context, &self->sprites[i], (-1.0f));
+    for (int i = 0; i < 6; i++) self->context->DrawAtZ(&self->sprites[i], (-1.0f));
 }
 /* The loop sits in an inline helper: only an inlined loop gets the target's
  * `mr rOff, rI` strength-reduction init (see docs/archive/per_fn_matching_strategy.md). */
 static inline void DrawFirstSprites(clEzMenu *self) {
-    for (int i = 0; i < 6; i++) G2DSprite_DrawAtZ(self->context, &self->sprites[i], (-1.0f));
+    for (int i = 0; i < 6; i++) self->context->DrawAtZ(&self->sprites[i], (-1.0f));
 }
 
 void clEzMenu::DrawTitle() {
@@ -490,7 +490,7 @@ void clEzMenu::TickTitleWait() {
     clEzMenu *self = this;
     if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400)) {
         self->fade.p->Set(255, 0, 22);
-        ScrollState_SetPosHalfVel(&self->sprites[18], &menuSelectRects[self->selection], 1.0f);
+        self->sprites[18].SetCenter((Vec2f *)&menuSelectRects[self->selection], 1.0f);
         self->state = 2;
     }
 }
@@ -504,7 +504,7 @@ void clEzMenu::TickTitleFadeIn() {
     c = (v << 24) | ((v & 255) << 16) | ((v & 255) << 8) | 255;
     i = 0;
     offset = 0x0;
-    for (; i < 6; ++i, offset += 0x94) SpriteParams_SetColor((EffectSlot *)((char *)self->sprites + offset), c);
+    for (; i < 6; ++i, offset += 0x94) ((G2DSprite *)((char *)self->sprites + offset))->SetColor(c);
     self->fade.p->Step();
     if (self->fade.p->Done()) {
         SetColorRange(self, 0, 6, 0xFFFFFFFF);

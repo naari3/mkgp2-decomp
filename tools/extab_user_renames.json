@@ -4196,7 +4196,8 @@
     "@1439": "@eti_80024734"
   },
   "src/game/clCSSceneAttract.cpp": {
-    "__ct__4LBufFRC4LBuf": "__as__13SpriteTex801FFRC13SpriteTex801F",
+    "G2DNodeDesc_ctor": "__ct__9G2DSpriteFv",
+    "__ct__4LBufFRC4LBuf": "__as__9G2DSpriteFRC9G2DSprite",
     "__dt__6LGuardFv": "LGuard_dtor",
     "__ct__9TornadoFxFiPvffiif": "TornadoEffect_Ctor",
     "__nw__FUl": "Alloc",
@@ -6871,7 +6872,6 @@
   "src/game/G2DLoad.cpp": {
     "__dt__10G2DGXStateFv": "__dt__39TransitionRenderState<14clScreenEffect>Fv",
     "__dt__9TPLHolderFv": "TPLHolder_dtor",
-    "__ct__13SpriteTex801FFv": "G2DNodeDesc_ctor",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clMrrDisp2.cpp": {
@@ -8633,7 +8633,7 @@
     "liveA": "global:clEzMenu_data_804E5050",
     "liveB": "global:clEzMenu_data_804E51A0",
     "menuSelectRects": "global:clEzMenu_data_804E4D30",
-    "__dt__10EffectSlotFv": "EffectSlot_dtor",
+    "__dt__9G2DSpriteFv": "EffectSlot_dtor",
     "__vt__10FlowFaderI": "__vt__12clIntCounter",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dla__FPv": "MemoryManager_TimedFree",
@@ -11138,8 +11138,7 @@
   },
   "src/game/HomingMarker.cpp": {
     "__dt__9TPLHolderFv": "TPLHolder_dtor",
-    "__dt__10EffectSlotFv": "EffectSlot_dtor",
-    "__ct__10EffectSlotFv": "G2DNodeDesc_ctor",
+    "__dt__9G2DSpriteFv": "EffectSlot_dtor",
     "@93": "@etb_80010954",
     "@94": "@eti_800264A4",
     "@110": "@etb_8001095C",

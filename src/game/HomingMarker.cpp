@@ -32,20 +32,16 @@ extern "C" const Vec2f kWobbleAmplitude[3] = {
 };
 
 #include "game/types/TPLHolder.h"
-#include "game/types/EffectSlot.h"
 
 
 extern "C" {
 extern const SlotDesc kMarkerSlots[4];
 extern const char *g_homingMarkerTextures[2];
-void G2DSprite_Init(TPLHolder *, EffectSlot *);
-void G2DSprite_SelectTexture(TPLHolder *, EffectSlot *, int);
-void SpriteTex_SetRect(EffectSlot *, const SlotDesc *, int, int);
 }
 
 struct SharedEffect {
     TPLHolder *objs[2];
-    EffectSlot slots[4];
+    G2DSprite slots[4];
 
     SharedEffect() {
         int i;
@@ -57,9 +53,9 @@ struct SharedEffect {
             int obj = kMarkerSlots[i].obj;
 
             if (objs[obj]) {
-                G2DSprite_Init(objs[obj], &slots[i]);
-                G2DSprite_SelectTexture(objs[obj], &slots[i], 0);
-                SpriteTex_SetRect(&slots[i], &kMarkerSlots[i], 0, 0);
+                objs[obj]->InitSprite(&slots[i]);
+                objs[obj]->SelectTexture(&slots[i], 0);
+                slots[i].SetRect((G2DRect *)&kMarkerSlots[i].rect, 0, 0);
             }
         }
     }
@@ -96,31 +92,25 @@ int g_homingSharedEffectRefs;
 void GX_EndDraw(int);
 void GX_BeginDraw(void);
 float ClampFloat(float, float, float);
-void ScrollState_SetXY(EffectSlot *, float, float, float);
-void SpriteParams_SetScale(EffectSlot *, float, float);
-void Spinner_SetAngle(EffectSlot *, float);
-void SpriteParams_SetRGBA(EffectSlot *, int, int, int, int);
-void SpriteParams_SetPos(EffectSlot *, int, int);
-void G2DSprite_DrawAtZ(TPLHolder *, EffectSlot *, float);
 }
 
-static inline void DrawLayerAt(SharedEffect *fx, RefSub *sub, int k, EffectSlot *slot, float x, float y, int mode,
+static inline void DrawLayerAt(SharedEffect *fx, RefSub *sub, int k, G2DSprite *slot, float x, float y, int mode,
                              int blend) {
     if (sub->on) {
         float rot = sub->rot;
         int o = kMarkerSlots[k].obj;
 
         if (fx->objs[o]) {
-            ScrollState_SetXY(slot, x, y, 1.0f);
-            SpriteParams_SetScale(slot, sub->sx / kMarkerSlots[k].params[2], sub->sy / kMarkerSlots[k].params[3]);
-            Spinner_SetAngle(slot, rot);
-            SpriteParams_SetRGBA(slot, (int)ClampFloat(255.0f * sub->color[0], 0.0f, 255.0f),
+            slot->SetPos(x, y, 1.0f);
+            slot->SetScale(sub->sx / kMarkerSlots[k].rect.width, sub->sy / kMarkerSlots[k].rect.height);
+            slot->SetAngle(rot);
+            slot->SetRGBA((int)ClampFloat(255.0f * sub->color[0], 0.0f, 255.0f),
                         (int)ClampFloat(255.0f * sub->color[1], 0.0f, 255.0f),
                         (int)ClampFloat(255.0f * sub->color[2], 0.0f, 255.0f),
                         (int)ClampFloat(255.0f * sub->color[3], 0.0f, 255.0f));
-            slot->mode = mode;
-            SpriteParams_SetPos(slot, 4, blend);
-            G2DSprite_DrawAtZ(fx->objs[o], slot, -1.0f);
+            slot->drawMode = mode;
+            slot->SetBlend(4, blend);
+            fx->objs[o]->DrawAtZ(slot, -1.0f);
         }
     }
 }
@@ -132,18 +122,18 @@ static inline void DrawLayer(SharedEffect *fx, RefSub *sub, int k, int si, float
         int o = kMarkerSlots[k].obj;
 
         if (fx->objs[o]) {
-            EffectSlot *slot = &fx->slots[si];
+            G2DSprite *slot = &fx->slots[si];
 
-            ScrollState_SetXY(slot, x, y, 1.0f);
-            SpriteParams_SetScale(slot, sub->sx / kMarkerSlots[k].params[2], sub->sy / kMarkerSlots[k].params[3]);
-            Spinner_SetAngle(slot, rot);
-            SpriteParams_SetRGBA(slot, (int)ClampFloat(255.0f * sub->color[0], 0.0f, 255.0f),
+            slot->SetPos(x, y, 1.0f);
+            slot->SetScale(sub->sx / kMarkerSlots[k].rect.width, sub->sy / kMarkerSlots[k].rect.height);
+            slot->SetAngle(rot);
+            slot->SetRGBA((int)ClampFloat(255.0f * sub->color[0], 0.0f, 255.0f),
                         (int)ClampFloat(255.0f * sub->color[1], 0.0f, 255.0f),
                         (int)ClampFloat(255.0f * sub->color[2], 0.0f, 255.0f),
                         (int)ClampFloat(255.0f * sub->color[3], 0.0f, 255.0f));
-            fx->slots[si].mode = mode;
-            SpriteParams_SetPos(slot, 4, blend);
-            G2DSprite_DrawAtZ(fx->objs[o], slot, -1.0f);
+            fx->slots[si].drawMode = mode;
+            slot->SetBlend(4, blend);
+            fx->objs[o]->DrawAtZ(slot, -1.0f);
         }
     }
 }

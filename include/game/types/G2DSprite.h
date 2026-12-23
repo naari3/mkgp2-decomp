@@ -1,0 +1,59 @@
+#ifndef GAME_TYPES_G2DSPRITE_H
+#define GAME_TYPES_G2DSPRITE_H
+
+#include "game/types/Vec2f.h"
+
+/* A 2D sprite description, drawn from a TPLHolder's textures by
+ * G2DLoad.cpp's draw nodes (0x94 bytes). HomingMarker's markers, clEzMenu's
+ * menu sprites and the attract sprites hold one each. The member functions
+ * are G2DLoad.cpp's, 0x801F6C2C..0x801F7198; the constructor is at
+ * 0x801F7E98; the destructor does nothing (its one copy is linked
+ * as EffectSlot_dtor, 0x80122120). C++ only. */
+
+/* A rectangle in texture pixels. */
+struct G2DRect {
+    float x, y, width, height;
+};
+
+/* The same with two leading words (clEzMenu's option art table). */
+struct G2DRectEntry {
+    float reserved[2];
+    float x, y, width, height;
+};
+
+struct G2DDrawDesc {
+    float x, y;
+    float rotSin, rotCos; /* sin(angle) and -cos(angle), set with the angle */
+    float z;
+    int texIndex;
+    unsigned short texWidth, texHeight;
+    float u0, v1, u1, v0;
+    int drawMode;
+    float width, height, angle, scaleX, scaleY;
+    unsigned int colors[4];
+};
+
+struct G2DSprite : G2DDrawDesc {
+    int blend, src, dst, logic;
+    float matrix[3][4];
+
+    G2DSprite();
+    ~G2DSprite();
+    G2DSprite &operator=(const G2DSprite &o);
+
+    /* Position, wrapped into the screen extent. Taking the positions by
+     * non-const pointer matters: under 2.5+ a pointer-to-const parameter
+     * gets its own alias set and its loads are hoisted above the stores. */
+    void SetPos(float x, float y, float z);
+    void SetPos(Vec2f *pos, float z);
+    void SetCenter(Vec2f *topLeft, float z);
+    void SetAngle(float angle);
+    void SetScale(float sx, float sy);
+    void SetRGBA(int r, int g, int b, int a);
+    void SetColor(unsigned int color);
+    void SetBlend(int src, int dst);
+    void SetRect(G2DRect *rect, unsigned char flipX, unsigned char flipY);
+    void SetRect(G2DRectEntry *rect, unsigned char flipX, unsigned char flipY);
+};
+
+#endif /* GAME_TYPES_G2DSPRITE_H */

@@ -1099,3 +1099,24 @@ Offset- or number-style names left alone, and why:
   SetAnimSpeed__10clNormal3DFf, Object_SetAnimFrame ->
   SetAnimFrame__10clNormal3DFf. Object_SetJObjPositionVec stays free for now:
   its callers pass Vec, Vec3 and Vec3f, three separate structs.
+- 12-23, lane 1: one sprite type, G2DSprite (include/game/types/G2DSprite.h),
+  for G2DLoad's SpriteTex801F/DrawDesc801F, HomingMarker's and clEzMenu's
+  EffectSlot and ScrollState (headers EffectSlot.h and ScrollState.h are
+  gone; ScrollState's speed/velX/velY were z/width/height). Rectangles:
+  G2DRect (was TextureRect801F, EzMenuRect; SlotDesc is { G2DRect rect; int
+  obj; }) and G2DRectEntry (was TextureRectB801F). Members:
+  ScrollState_SetXY -> SetPos__9G2DSpriteFfff, ScrollState_SetPos ->
+  SetPos__9G2DSpriteFP5Vec2ff, ScrollState_SetPosHalfVel ->
+  SetCenter__9G2DSpriteFP5Vec2ff, Spinner_SetAngle -> SetAngle__9G2DSpriteFf,
+  SpriteParams_SetScale -> SetScale__9G2DSpriteFff, SpriteParams_SetRGBA ->
+  SetRGBA__9G2DSpriteFiiii (int parameters: the callers pass unmasked ints),
+  SpriteParams_SetColor -> SetColor__9G2DSpriteFUi, SpriteParams_SetPos ->
+  SetBlend__9G2DSpriteFii, SpriteTex_SetRect -> SetRect__9G2DSpriteFP7G2DRectUcUc,
+  TextureSprite_SetRect -> SetRect__9G2DSpriteFP12G2DRectEntryUcUc,
+  G2DNodeDesc_ctor -> __ct__9G2DSpriteFv, __as__13SpriteTex801FFRC13SpriteTex801F
+  -> __as__9G2DSpriteFRC9G2DSprite (EffectSlot_dtor keeps its name). TPLHolder
+  members: G2DSprite_Init -> InitSprite__9TPLHolderFP9G2DSprite,
+  G2DSprite_SelectTexture -> SelectTexture__9TPLHolderFP9G2DSpriteUi,
+  G2DSprite_Draw -> Draw__9TPLHolderFP9G2DSprite, G2DSprite_DrawAtZ ->
+  DrawAtZ__9TPLHolderFP9G2DSpritef. clCSSceneAttract's SprDraw view (0x98)
+  is left as it is and cast at the calls.
