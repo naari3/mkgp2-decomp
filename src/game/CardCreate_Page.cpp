@@ -1,3 +1,4 @@
+#include "game/clstream/ClStream.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/bitfields.h"
 /* 13 TUs merged by tools/merge_tus.py, .text 0x800668fc..0x8006b32c; CardRW_ErrorDisplay
@@ -1884,8 +1885,6 @@ void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, 
 extern "C"{
 
 void Backup_PublishShadowCopy_Inline(void);
-void ClStream_SetBus0Volume(unsigned char v);
-void ClStream_SetBus1Volume(unsigned char v);
 }
 extern "C"int SpeakerTest_Page(TestPage *self, int phase, int arg);
 
@@ -1906,13 +1905,8 @@ extern "C"int LampTest_Page(TestPage *self, int phase, int arg);
 
 
 /* ==== game/CameraTest_Page.cpp (0x8007044c) ==== */
-/* The camera test's adjustment record: horizontal -12..12 (drawn negated)
- * and vertical -16..16. */
-struct CameraAdjust {
-unsigned char pad_0[0x48];
-int adjustX;
-int adjustY;
-};
+/* The camera test edits BackupData::namCamOffsetY ("V POSITION", -12..12,
+ * drawn negated) and namCamOffsetX ("H POSITION", -16..16). */
 extern "C"{
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
@@ -2034,13 +2028,6 @@ void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
 void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
-struct HandleCalib {
-    unsigned char pad_0[0x34];
-    int steer;
-    int pos;
-    int brake;
-    int accel;
-};
 extern "C" {
 extern unsigned short g_jvsOperatorBits[16];
 
@@ -2919,17 +2906,17 @@ steer = g_jvsOperatorBits[4];
 accel = g_jvsOperatorBits[5];
 brake = g_jvsOperatorBits[6];
 if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x800)) {
-((HandleCalib *)self->data)->steer = steer;
+self->data->steerCalib = steer;
 self->steer = steer;
-((HandleCalib *)self->data)->accel = accel;
+self->data->accelCalib = accel;
 self->accel = accel;
-((HandleCalib *)self->data)->brake = brake;
+self->data->brakeCalib = brake;
 self->brake = brake;
 JvsInput_SetSteeringCalibration(self->steer);
 JvsInput_SetAccelCalibration(self->accel);
 JvsInput_SetBrakeCalibration(self->brake);
-((HandleCalib *)self->data)->pos = StrPcb_GetReceivedPosData(StrPcb_GetInstance());
-StrPcb_SetPositionTarget(StrPcb_GetInstance(), ((HandleCalib *)self->data)->pos);
+self->data->posCalib = StrPcb_GetReceivedPosData(StrPcb_GetInstance());
+StrPcb_SetPositionTarget(StrPcb_GetInstance(), self->data->posCalib);
 Backup_PublishShadowCopy_Inline();
 self->next = 0xC;
 SwitchTest_Page(self, 0, -1);
@@ -2977,9 +2964,9 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
     int brake;
     int ac;
     if (phase == 0) {
-        self->steer = ((HandleCalib *)self->data)->steer;
-        self->accel = ((HandleCalib *)self->data)->accel;
-        self->brake = ((HandleCalib *)self->data)->brake;
+        self->steer = self->data->steerCalib;
+        self->accel = self->data->accelCalib;
+        self->brake = self->data->brakeCalib;
         self->lastCoin = coin;
         self->coins = 0;
         self->flash = 0;
@@ -3269,22 +3256,22 @@ self->timer = -1;
 if (pl->IsPressed(0x800)) {
 if (self->cursor == 0) {
 if (self->timer == 0) {
-if (--((CameraAdjust *)self->data)->adjustX < -12) {
-((CameraAdjust *)self->data)->adjustX = -12;
+if (--self->data->namCamOffsetY < -12) {
+self->data->namCamOffsetY = -12;
 }
 } else {
-if (++((CameraAdjust *)self->data)->adjustX > 12) {
-((CameraAdjust *)self->data)->adjustX = 12;
+if (++self->data->namCamOffsetY > 12) {
+self->data->namCamOffsetY = 12;
 }
 }
 } else {
 if (self->timer == 0) {
-if (--((CameraAdjust *)self->data)->adjustY < -16) {
-((CameraAdjust *)self->data)->adjustY = -16;
+if (--self->data->namCamOffsetX < -16) {
+self->data->namCamOffsetX = -16;
 }
 } else {
-if (++((CameraAdjust *)self->data)->adjustY > 16) {
-((CameraAdjust *)self->data)->adjustY = 16;
+if (++self->data->namCamOffsetX > 16) {
+self->data->namCamOffsetX = 16;
 }
 }
 }
@@ -3304,10 +3291,10 @@ TestPage_DrawItems(self, g_cameraTestItems, -1);
 DrawText(self->text, 0x118, 0x108, 7, 1.0f, "%s", modes[self->sub]);
 colX = 2;
 colY = 2;
-if (((CameraAdjust *)self->data)->adjustX != 12) {
+if (self->data->namCamOffsetY != 12) {
 colX = 4;
 }
-if (((CameraAdjust *)self->data)->adjustY != -16) {
+if (self->data->namCamOffsetX != -16) {
 colY = 4;
 }
 if (self->timer == -1) {
@@ -3317,14 +3304,14 @@ DrawText(self->text, 0x2A, 0x150, 7, 1.0f, "V POSITION");
 DrawText(self->text, 0x2A, 0x150, 7, 1.0f, "V POSITION");
 }
 DrawText(self->text, 0x2A, 0x150, 7, 1.0f, "                UP    DOWN    [    ]");
-DrawText(self->text, 0x2A, 0x150, colX, 1.0f, "                               % 04d", -((CameraAdjust *)self->data)->adjustX );
+DrawText(self->text, 0x2A, 0x150, colX, 1.0f, "                               % 04d", -self->data->namCamOffsetY );
 if (self->cursor != 1) {
 DrawText(self->text, 0x2A, 0x168, 7, 1.0f, "H POSITION");
 } else if (self->blink <= 0x1E) {
 DrawText(self->text, 0x2A, 0x168, 7, 1.0f, "H POSITION");
 }
 DrawText(self->text, 0x2A, 0x168, 7, 1.0f, "                LEFT  RIGHT   [    ]");
-DrawText(self->text, 0x2A, 0x168, colY, 1.0f, "                               % 04d", ((CameraAdjust *)self->data)->adjustY );
+DrawText(self->text, 0x2A, 0x168, colY, 1.0f, "                               % 04d", self->data->namCamOffsetX );
 if (self->cursor != 2) {
 DrawText(self->text, 0x2A, 0x180, 7, 1.0f, "EXIT");
 } else if (self->blink <= 0x1E) {
@@ -3346,7 +3333,7 @@ DrawText(self->text, 0x2A, 0x150, 7, 1.0f, "                      DOWN");
 DrawText(self->text, 0x2A, 0x150, 7, 1.0f, "                      DOWN");
 }
 }
-DrawText(self->text, 0x2A, 0x150, colX, 1.0f, "                               % 04d", -((CameraAdjust *)self->data)->adjustX );
+DrawText(self->text, 0x2A, 0x150, colX, 1.0f, "                               % 04d", -self->data->namCamOffsetY );
 DrawText(self->text, 0x2A, 0x168, 7, 1.0f, "H POSITION                    [    ]");
 if (self->cursor != 1) {
 DrawText(self->text, 0x2A, 0x168, 7, 1.0f, "                LEFT  RIGHT");
@@ -3362,12 +3349,12 @@ DrawText(self->text, 0x2A, 0x168, 7, 1.0f, "                      RIGHT");
 DrawText(self->text, 0x2A, 0x168, 7, 1.0f, "                      RIGHT");
 }
 }
-DrawText(self->text, 0x2A, 0x168, colY, 1.0f, "                               % 04d", ((CameraAdjust *)self->data)->adjustY );
+DrawText(self->text, 0x2A, 0x168, colY, 1.0f, "                               % 04d", self->data->namCamOffsetX );
 DrawText(self->text, 0x2A, 0x180, 7, 1.0f, "EXIT");
 }
 if (g_cameraTestImage != 0) {
 FlashFadeOverlay_Draw_p26(g_cameraTestImage, 98.0f, 2.0f, 542.0f, 286.0f,
-(float)((CameraAdjust *)self->data)->adjustY , (float)((CameraAdjust *)self->data)->adjustX );
+(float)self->data->namCamOffsetX , (float)self->data->namCamOffsetY );
 SprSlot_ClearAll();
 Sprite_AdvanceAnim((Sprite *)g_testModeSprite, 0.0165f);
 SpriteAnim_Draw((Sprite *)g_testModeSprite);

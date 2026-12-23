@@ -601,7 +601,7 @@ static void GabyouTriple_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position,
-                                (const Vec *)((char *)self->hitBy + 0xA0));
+                                &self->hitBy->position);
         sub->timers[0] = 0x1E;
         self->step = self->step + 1;
         break;

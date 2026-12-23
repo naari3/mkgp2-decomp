@@ -5323,13 +5323,25 @@ opposite `-inline auto` / `noauto` setting and compares. Result on 12-23:
   That is what automatic inlining leaves behind, and these units are spread
   over the whole address range, so the game was built with it. Do not make
   noauto the default.
-- 24 units need `-inline noauto`: the target calls a small function that
+- 24 units needed `-inline noauto` (22 after the two solved below): the target calls a small function that
   automatic inlining would expand (StrPcbDevice: Clamp_Int, Saturate_Int;
   cLNormal3DWrap: six ModelHandle functions; csSceneCoinMilage: ItemWnd_*).
   The callee lies after its caller about as often as before it, so
   "defined later, no deferred inlining" does not explain them as a group.
   Each is an open question; the 30-statement rule and CInline_CanInline's
   exclusions (see above) are the first things to check per function.
+- Solved with the 30-statement rule, noauto removed: NamCam.c
+  (Asset_LoadAndDecompressByType had exactly 30; a `default: break;` in its
+  switch is the 31st) and clMrrDisp2.cpp (clMrrItemEffect::Draw had 30;
+  ResCtrl::Show written out gives 33). Same idea did not work for
+  clCSSceneCourceAdj_LoadViewer (30): splitting its `||` test changes the
+  code and a trailing `return;` does not count. Others near the limit:
+  BBox_EnsureChild 30, Caster_InsertDObjs 29, DateTitle_GetMonthSeasonIndex
+  29; their units also keep much smaller functions out of line, so the rule
+  alone does not free them.
+- Plain automatic inlining without `deferred` gives identical functions in
+  clFlowRoulette, clMnPopup and clCTaskManager, but the functions then come
+  out in source order (the reverse of the target), so main.dol differs.
 - Ten units carried a noauto setting they did not need; it was removed
   (ReverseChallenge, clCSSceneCardBrowse, resultscene_nm1, clCSScenePlayDemo,
   clFlow, clFlowEntry, clFlowCard, clMnCardT01, clFlowEntryBT,
@@ -6077,6 +6089,26 @@ copies with guessed names. Method that kept every step byte-identical:
   clItemBoxManager has two `std::list` members, and the users are built
   without the MSL include path (`<list>` cannot be opened), so the class
   cannot go into a header they include.
+- clCGameKP's float tail (0x806D7130..0x806D7278, behind its "clCGame"
+  name): with every label a literal (CoinInput.h's 0.7f compared twice, its
+  1.0f and 3.0f too) the pool is right except g_kpHeldButtonBit /
+  g_kpAccelButtonBit (1 and 2, read from memory by CGameCoin_ProcessInput).
+  The target has them after every function's literals and before
+  ProcessInput's 0.7; defined at the end of the file or as statics inside
+  ProcessInput they land at the front (parse time). Left in autodata.
+- BiribiriLand's tail (0x806D7320..0x806D7378): with literals only the
+  "clCGame" name is misplaced (after the destructor's literals; the target
+  has it first). `-inline deferred` with the five functions in reverse
+  source order (ctor, dtor, UpdateObstacles, Update, Draw) gives the exact
+  pool and the same .text order, but the constructor then keeps `new`'s
+  result in r0 instead of r26 (stmw r27 vs r26) and .rodata puts 0x20 zero
+  bytes behind the class names instead of in front. Not landed.
+  tools/own_pool.py now follows a unit's own renamed RTTI-name key
+  (`"@229": "lbl_806D7318"`) by its bytes, as it did for `extern:` keys.
+- clFlowItem.cpp keeps `extern long g_characterId;`: as `int` (clGame.h)
+  ItemSelect_FillRemainingSlots allocates other registers (r30/r29 for
+  r26) and reaches its layout table through the section symbol. Tachometer
+  and the tornado fragments read g_ccClass through clGame.h.
 - Unnamed data that code uses by name (restoration.py, 3,464 on 12-23): most
   are `.sdata2` floats (about 1,000 outside autodata; literals once their pool
   is written out) and `.rodata` strings kept named for pool order. Of the
@@ -6100,3 +6132,10 @@ copies with guessed names. Method that kept every step byte-identical:
   .sdata2 entries.
 - The old views named 0x58 `mtx`/`transform` and 0x98 `mtx98`/`mtx`; 0x58
   is `orientation`, 0x98 is `previous` (one view called 0x98 `mtx`).
+- Views left on purpose (12-23): car.cpp `OnHitEvent` is a stack object
+  smaller than ItemObject (a bigger frame changes the code); `KartItemUser`
+  in ItemUse_Gateway sits before ItemStateBlock is defined; the
+  `(ItemEffectBus *)` cast in KartItem_ApplyImpactImpulseAndRumble changes
+  the code although the type already matches. Item.c `ItemObject_p14` reads
+  0xC8 unsigned (ItemObject::state is signed). DrawEffectKartFx `KartFxKart`
+  types 0x304 as KartState where KartDriver has itemBus.

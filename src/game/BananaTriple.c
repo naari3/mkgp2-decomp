@@ -634,7 +634,7 @@ void BananaTriple_Dispatch_32to36(ItemObject *item)
 {
     float matrix[4][4];
     Vec position;
-    BananaState *state = (BananaState *)((char *)item + 0xec);
+    BananaState *state = (BananaState *)item->work;
     switch (item->state) {
     case 0:
         state->active = 1;
@@ -689,7 +689,7 @@ void BananaTriple_Dispatch_32to36(ItemObject *item)
         Matrix4_PreMultiplyRotX(item->rotation.x, matrix, matrix);
         Matrix4_PreMultiplyRotY(item->rotation.y, matrix, matrix);
         Mtx44_Translate(matrix, matrix, item->position);
-        DbgScene_CopyMatrix3x4Transpose((char *)item + 0x48, matrix);
+        DbgScene_CopyMatrix3x4Transpose(item->sprite.matrix, matrix);
     }
     SpriteSlot_TickAnim(&item->sprite);
     if (item->kind == 0x33) {

@@ -30,7 +30,7 @@ extern float Vec3_Magnitude_Wrapper();
 extern float Vec3_ToPitch();
 extern float Vec3_ToYaw();
 
-extern unsigned int g_ccClass;
+#include "game/clGame.h"
 
 #pragma exceptions on
 void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
@@ -145,8 +145,8 @@ void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
             break;
         }
         Fall(self);
-        Item_AccelClampVelocity(self, (int)g_ccClass == 0 ? 12.0f : 17.0f,
-                                (int)g_ccClass == 0 ? 1.0f : 2.0f);
+        Item_AccelClampVelocity(self, g_ccClass == 0 ? 12.0f : 17.0f,
+                                g_ccClass == 0 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&self->position);
         self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, work->u14.angle, 0.087266445f);
         self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, Vec3_ToPitch(&self->velocity), 0.087266445f);

@@ -522,7 +522,7 @@ static inline void SpriteSlot_SetTransform_ByValue(void *a0, Vec a1, Vec a2, flo
 extern void SpriteSlot_TickAnim(void *);
 void ItemObject_Tick_Kind3c_OnchiSpeaker(ItemObject *item)
 {
-    OnchiSpeakerTickState *state = (OnchiSpeakerTickState *)((char *)item + 0xec);
+    OnchiSpeakerTickState *state = (OnchiSpeakerTickState *)item->work;
     switch (item->state) {
     case 0:
         SpriteSlot_InitNonLoop(&item->sprite, 0x40);

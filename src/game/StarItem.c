@@ -651,7 +651,7 @@ void StarItem_Tick(ItemObject *item);
 
 void StarItem_Tick(ItemObject *item)
 {
-    StarWork *work = (StarWork *)((unsigned char *)item + 0xEC);
+    StarWork *work = (StarWork *)item->work;
 
     switch (item->state) {
     case 0:

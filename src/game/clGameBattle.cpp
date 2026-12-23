@@ -49,7 +49,7 @@ void RaceSlot_ResetAll();
 void SetSyncTarget(int);
 extern unsigned char g_finalLapCoinJumpEnabled;
 extern int g_gameMode;
-extern unsigned int g_spawnedKartCount;
+extern int g_spawnedKartCount;
 /* This file's link state, .sdata 0x806CF140..0x806CF150. */
 int g_vsMyPcb = -1;
 int g_vsMasterPcb = -1;
@@ -150,8 +150,8 @@ extern "C" {
 
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern CarObject* g_carObjects[];
-extern ItemSelect* g_itemSelects[];
+extern CarObject* g_carObjects[4];
+extern ItemSelect* g_itemSelects[4];
 extern int g_carPathIds[];
 extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag, g_localPcbRole, g_ccClass;
 extern int g_itemChoiceMode, g_battleLoadDone;
