@@ -592,7 +592,10 @@ extern "C" void RefillChoice_Update(RefillChoice *self) {
     }
 }
 
-#pragma auto_inline off
+/* The occupied test is written out here (ChoiceAdvanceRow uses the
+ * ChoiceOccupied helper): with it the function has 31 statements, one more
+ * than automatic inlining takes, so its callers call it as the target does
+ * (docs/thread_tips.md, the 30 statement rule). */
 extern "C" void RefillChoice_MoveCursor(RefillChoice *self, int step) {
     if (step) {
         PlayerData *player = &g_playerData;
@@ -603,7 +606,13 @@ extern "C" void RefillChoice_MoveCursor(RefillChoice *self, int step) {
             if (self->column > 10) { self->column = 0; ++self->row; }
             if (self->row < 0) self->row = 5;
             if (self->row > 5) self->row = 0;
-            occupied = ChoiceOccupied(self);
+            occupied = 0;
+            for (int i = 0; i < 2; i++) {
+                if (self->slots[i][0] == self->column && self->slots[i][1] == self->row) {
+                    occupied = 1;
+                    break;
+                }
+            }
         } while (occupied == 1);
         self->done = player->unlockFlags[ChoiceItem(self)];
         int resource = (short)Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(player,
@@ -614,7 +623,6 @@ extern "C" void RefillChoice_MoveCursor(RefillChoice *self, int step) {
         self->resource = resource;
     }
 }
-#pragma auto_inline reset
 
 ItemGridState::ItemGridState() {
     int row;
