@@ -5,7 +5,7 @@ struct AliasRow { int source; int ownedIndex; int result; };
 extern "C" {
 extern int g_cardSlotItems[60];
 extern AliasRow g_ownedItemAliasRows[104];
-extern int *g_variantItemTables[6];
+extern const int *g_variantItemTables[6];
 extern PlayerData g_playerData;
 #include "game/ItemAlias.h"
 }
