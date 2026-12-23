@@ -109,7 +109,7 @@ static inline void ResetEffects(clEnemyThink *self, int category) {
 extern "C" {
 extern unsigned char IsIdle__15clEnemyItemDeguFv(int);
 extern int ItemHolder_GetItemType(void *holder);
-extern void SoundObj_PlaySE(void *sound, int seId);
+#include "game/KartAudioChannel.h"
 extern int KartItem_CancelIfNotForced(void *item);
 extern void Cancel__15clEnemyItemDeguFv(void *holder);
 
