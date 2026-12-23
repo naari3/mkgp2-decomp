@@ -8,11 +8,11 @@ other contributors' agents. This file is everything an agent needs to start;
 the linked pages hold the detail. The PC port is a separate repository,
 naari3/mkgp2-pc, with its own `AGENTS.md`.
 
-**Where the work is (2026-12-01).** Matching is all but finished: 7610 of
-7612 functions, and the last two are claimed. What is left is **source
+**Where the work is (2026-12-23).** Matching is finished: 7612 of 7612
+functions, no NonMatching unit, no game inline asm. What is left is **source
 restoration**: bringing matched code back to the form of the original source
-(real classes instead of hand-written vtables, inline asm to C, typed members
-instead of byte offsets, names, one definition per type). Start new work
+(natural forms for marked fakematches, names, typed data tables, one
+definition per type, data owned by the unit that uses it). Start new work
 there: `docs/open_work.md` section C, the numbers of
 `python3 -I tools/restoration.py`, and
 <https://naari3.github.io/mkgp2-decomp/restoration.html>.
@@ -63,8 +63,8 @@ not the way to set up anyone else's machine.
    pools, C++ conventions, what to try before giving up.
 2. `docs/open_work.md`: what is left, cut into pieces that can run in
    parallel, and which pieces share a TU. Section C (source restoration) is
-   where new work goes; its "Who is on what" table says which pieces already
-   have an agent.
+   where new work goes; "Who is on what" says which pieces already have an
+   agent, and "Do not touch without asking" lists the parked units.
 3. `docs/gave_up.md` and `docs/wip/`: every function somebody already tried,
    its best percentage, the remaining diff and the draft. Start from there,
    not from zero.

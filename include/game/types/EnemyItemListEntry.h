@@ -5,7 +5,7 @@
 
 typedef struct EnemyItemListEntry {
     KartCond cond;
-    int itemIds[8];
+    int listIds[8];  /* indices into g_aiItemLists, -1 unused; one is picked at random */
 } EnemyItemListEntry;
 
 #endif /* GAME_TYPES_ENEMYITEMLISTENTRY_H */

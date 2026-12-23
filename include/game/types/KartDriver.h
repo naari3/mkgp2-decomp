@@ -1,7 +1,8 @@
 #ifndef GAME_TYPES_KARTDRIVER_H
 #define GAME_TYPES_KARTDRIVER_H
 
-struct Accessory;
+struct HomingMarker;
+struct ISESlot;
 struct ItemUseStats;
 struct EffectState;
 struct HSD_JObj;
@@ -9,7 +10,7 @@ struct clHitReaction;
 struct ItemEffectBus;
 struct KartHelper;
 struct clNormal3D;
-struct TireFX;
+struct KartTireFX;
 
 /* Merged from 53 per-TU views by tools/struct_merge.py: members are
  * the ones some TU accesses; the size is the largest any view declared. */
@@ -97,7 +98,7 @@ struct KartDriver {
     /* 0x290 */ int itemResult;  /* 1 = an item it fired hit a kart; the demo resets it to -1; the item effect stages and ItemHandler_Star also count it down */
     /* 0x294 */ float stageLength;  /* item effect stage length (KartItem_TickEffectStage_b) */
     /* 0x298 */ unsigned char stageArmed;
-    /* 0x29C */ struct Accessory *driver_29C;  /* also: accessory, driver */
+    /* 0x29C */ struct HomingMarker *homingMarker;  /* lock-on marker over the homing target */
     /* 0x2A0 */ float stageTimer;  /* item effect stage timer, advanced by dt */
     /* 0x2A4 */ int hitDir;
     /* 0x2A8 */ signed char face;  /* Mametchi head: 0 happy, 1 normal, 2 sad */
@@ -118,10 +119,10 @@ struct KartDriver {
     /* 0x2D0 */ unsigned char localPlayer;  /* 1: the kart this cabinet drives (raceSlot == g_kartStartSlot); was forceDraw. Coin.h: human, WeatherSystem: player */
     /* 0x2D4 */ float turnTransition;  /* 1 at Init; turnTransition/turnBank: RenderObj_ItemStateMachine */
     /* 0x2D8 */ int turnBank;    /* 5 at Init */
-    /* 0x2DC */ void *seSlots[10];  /* item effect (ISE) slots */
+    /* 0x2DC */ struct ISESlot *seSlots[10];  /* item effect (ISE) slots */
     /* 0x304 */ struct ItemEffectBus *itemBus;  /* also: effects, state, status */
     /* 0x308 */ struct clHitReaction *hitReaction;  /* the owner's hit interface */
-    /* 0x30C */ struct TireFX *tireFX;
+    /* 0x30C */ struct KartTireFX *tireFX;
     /* 0x310 */ float starTime;  /* ItemHandler_Star */
     /* 0x314 */ unsigned char starLocked;
     /* 0x318 */ float bouncePhase;

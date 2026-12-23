@@ -51,6 +51,16 @@ struct KartPreview {
     /* 0x15C */ struct HSD_JObj *handPa;
     /* 0x160 */ struct HSD_JObj *handFin;
     /* 0x164 */ struct HSD_JObj *rHandNull;
+    void Draw();
+    int Update(float target);
+    int AnimDropShell();
+    unsigned char AnimThrowShell();
+    unsigned char AnimHoldShell();
+    int AnimShellHit();
+    int AnimJump();
+    int AnimFireballHit();
+    void StartPose();
+    void Clear();
 };
 
 typedef char KartPreview_size_check[sizeof(KartPreview) == 0x168 ? 1 : -1];

@@ -20,7 +20,7 @@ extern int g_gameMode;
 
 /* ASSUMED: the file's constants (.sdata2 0x806D26C8..0x806D26DC) are 0.0,
  * 8.0, -1.0, 1.0, 10.0. The first three are the ones of the launch step of
- * ISESlot_FrameUpdate, in its order, and they come in front of the two of
+ * ISESlot::FrameUpdate, in its order, and they come in front of the two of
  * ItemSpawner_TimedRemapAndSpawn, the first function of the text and of the
  * exception table. So a function with the launch step was generated here
  * and left no code: nobody calls it and the linker drops it. In the original
@@ -86,7 +86,7 @@ static inline int remap_item(int id) {
 }
 
 /* The unit is built with -inline noauto (configure.py): only functions
- * declared inline (remap_item) are expanded, so ISESlot_FrameUpdate keeps
+ * declared inline (remap_item) are expanded, so ISESlot::FrameUpdate keeps
  * its call to this one. */
 extern "C" void ItemSpawner_TimedRemapAndSpawn(ISESlot *slot) {
     int itemId;
@@ -107,27 +107,27 @@ extern "C" void ItemSpawner_TimedRemapAndSpawn(ISESlot *slot) {
 }
 
 
-extern "C" int ISESlot_TickIfActiveNotBattle6(ISESlot *slot, KartDriver *target, KartDriver *kart) {
-    if (!slot->active) {
+int ISESlot::TickIfActiveNotBattle6(KartDriver *target, KartDriver *kart) {
+    if (!this->active) {
         return 0;
     }
     if (kart != 0 && kart->slot == 6 && g_gameMode == GAMEMODE_VS) {
         return 0;
     }
-    if (slot->item != 0) {
-        ItemObject_SetHomingTarget(slot->item, target);
+    if (this->item != 0) {
+        ItemObject_SetHomingTarget(this->item, target);
     }
     return 1;
 }
 
 /* Forward an equipment-slot command to the bound item's work bytes. */
 
-extern "C" int ISESlot_StopEffect(ISESlot *self, int idx, unsigned char value) {
+int ISESlot::StopEffect(int idx, unsigned char value) {
     struct ItemObject *item;
-    if (self->active == 0) {
+    if (this->active == 0) {
         return 0;
     }
-    item = self->item;
+    item = this->item;
     if (item != 0) {
         ItemObject_SetWorkByte(item, idx, value);
     }
@@ -135,24 +135,22 @@ extern "C" int ISESlot_StopEffect(ISESlot *self, int idx, unsigned char value) {
 }
 
 
-extern "C" int ISESlot_StartCleanup(ISESlot *slot, int mode)
-{
-    if (slot->active == 0) {
+int ISESlot::StartCleanup(int mode) {
+    if (this->active == 0) {
         return 0;
     }
-    slot->pending = 1;
-    slot->state = mode;
+    this->pending = 1;
+    this->state = mode;
     return 1;
 }
 
-extern "C" unsigned char ISESlot_IsActive(ISESlot *slot)
-{
-    return slot->active;
+unsigned char ISESlot::IsActive() {
+    return this->active;
 }
 
 /*
- * ISESlot_FrameUpdate @ 0x80049B70 (size 0x154)
- * ISESlot_SetItemLaunch  @ 0x80049CC4 (size 0x48)
+ * ISESlot::FrameUpdate @ 0x80049B70 (size 0x154)
+ * ISESlot::SetItemLaunch  @ 0x80049CC4 (size 0x48)
  *
  * Two adjacent single-fn reversed-extab groups merged into one TU
  * (extab 0x800068A0..0x800068B0, extabindex 0x8002015C..0x80020174,
@@ -161,29 +159,29 @@ extern "C" unsigned char ISESlot_IsActive(ISESlot *slot)
  */
 
 
-extern "C" int ISESlot_FrameUpdate(ISESlot *self) {
-    if (self->active == 0) {
+int ISESlot::FrameUpdate() {
+    if (this->active == 0) {
         return 0;
     }
-    switch (self->subState) {
+    switch (this->subState) {
     case 0:
-        ItemSpawner_TimedRemapAndSpawn(self);
+        ItemSpawner_TimedRemapAndSpawn(this);
         break;
     case 1:
-        if (self->pending != 0) {
-            self->timer = 0.0f;
-            if (self->typeId == 0x12) {
-                if (self->item != 0) {
-                    ItemObject_SetLaunch(self->item, 2);
+        if (this->pending != 0) {
+            this->timer = 0.0f;
+            if (this->typeId == 0x12) {
+                if (this->item != 0) {
+                    ItemObject_SetLaunch(this->item, 2);
                 }
-                self->item = ItemObject_SpawnWithAlias(0x45, 0xFF);
-                ItemObject_SetOwner(self->item, self->kartIdx, self->owner);
+                this->item = ItemObject_SpawnWithAlias(0x45, 0xFF);
+                ItemObject_SetOwner(this->item, this->kartIdx, this->owner);
             } else {
-                AimItem(self);
-                ItemObject_SetLaunch(self->item, 1);
-                self->item = 0;
-                self->active = 0;
-                self->subState += 1;
+                AimItem(this);
+                ItemObject_SetLaunch(this->item, 1);
+                this->item = 0;
+                this->active = 0;
+                this->subState += 1;
             }
         }
         break;
@@ -191,12 +189,12 @@ extern "C" int ISESlot_FrameUpdate(ISESlot *self) {
     return 1;
 }
 
-extern "C" int ISESlot_SetItemLaunch(ISESlot *self, char val) {
+int ISESlot::SetItemLaunch(char val) {
     struct ItemObject *item;
-    if (self->active == 0) {
+    if (this->active == 0) {
         return 0;
     }
-    item = self->item;
+    item = this->item;
     if (item != 0) {
         ItemObject_SetLaunch(item, val);
     }
@@ -205,29 +203,29 @@ extern "C" int ISESlot_SetItemLaunch(ISESlot *self, char val) {
 
 /* An active slot releases its item unless kind 0x51 manages its own lifetime. */
 
-extern "C" int ISESlot_Deactivate(ISESlot *slot) {
-    if (slot->active == 0) {
+int ISESlot::Deactivate() {
+    if (this->active == 0) {
         return 0;
     }
-    if (slot->typeId != 0x51 && slot->item != 0) {
-        ItemObject_SetLaunch(slot->item, 2);
+    if (this->typeId != 0x51 && this->item != 0) {
+        ItemObject_SetLaunch(this->item, 2);
     }
-    slot->item = 0;
-    slot->active = 0;
+    this->item = 0;
+    this->active = 0;
     return 1;
 }
 
 /*
  * ISESlot lifecycle trio @ 0x80049D78..0x80049EDC.
  *
- *   ISESlot_Init      @ 0x80049D78 (size 0xC8) -- arm a slot. Refuses if
+ *   ISESlot::Init      @ 0x80049D78 (size 0xC8) -- arm a slot. Refuses if
  *       already armed. For mode 6 the slot resolves a secondary race
  *       context slot via the +0x90 link index of the slot indexed by
  *       the owner; a negative link index aborts the init. On success fills
  *       the parameter fields, resets state to 5 and raises the armed
  *       flag.
  *   ISESlot_Dtor      @ 0x80049E40 (size 0x84) -- deleting-dtor shaped
- *       teardown: same disarm sequence as ISESlot_Deactivate (notify
+ *       teardown: same disarm sequence as ISESlot::Deactivate (notify
  *       the bound ItemObject with byte 2 unless type 0x51), then
  *       optionally MemoryManager_TimedFree(self) when the short flag
  *       is > 0. Returns self in r3.
@@ -240,35 +238,35 @@ extern "C" int ISESlot_Deactivate(ISESlot *slot) {
  */
 
 /* Literal zero is externalized to 0.0f by postprocess_sdata2. */
-extern "C" int ISESlot_Init(ISESlot *self, struct KartDriver *owner, int mode, int ownerSlot, int type) {
-    if (self->active == 1) {
+int ISESlot::Init(struct KartDriver *owner, int mode, int ownerSlot, int type) {
+    if (this->active == 1) {
         return 0;
     }
-    self->item = 0;
-    self->active = 0;
+    this->item = 0;
+    this->active = 0;
     if (mode == 6) {
         RaceContextSlot *slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), ownerSlot);
         int index = slot->target;
         if (index < 0) {
             return 0;
         }
-        self->target = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), index);
+        this->target = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), index);
     } else {
-        self->target = 0;
+        this->target = 0;
     }
-    self->owner = owner;
-    self->kartIdx = ownerSlot;
-    self->typeId = type;
-    self->timer = 0.0f;
-    self->pending = 0;
-    self->state = 5;
-    self->active = 1;
-    self->subState = 0;
+    this->owner = owner;
+    this->kartIdx = ownerSlot;
+    this->typeId = type;
+    this->timer = 0.0f;
+    this->pending = 0;
+    this->state = 5;
+    this->active = 1;
+    this->subState = 0;
     return 1;
 }
 
 /* The destructor (ISESlot_Dtor): the slot lets go of its item as
- * ISESlot_Deactivate does; the deleting form frees it. */
+ * ISESlot::Deactivate does; the deleting form frees it. */
 ISESlot::~ISESlot() {
     if (active != 0) {
         if (typeId != 0x51 && item != 0) {

@@ -1868,13 +1868,13 @@ inline void clCSPartsExplain::Update() {
     t = this->t;
     if (t >= 300.0f && t < 600.0f) {
         if (300.0f == t) {
-            HomingMarker_SetTarget(this->marker, this->objs[1]->robj);
-            HomingMarker_Start(this->marker);
+            ((HomingMarker *)this->marker)->SetTarget(this->objs[1]->robj);
+            ((HomingMarker *)this->marker)->Start();
         }
         if (550.0f == this->t) {
-            HomingMarker_Stop(this->marker);
+            ((HomingMarker *)this->marker)->Stop();
         }
-        HomingMarker_Update(this->marker);
+        ((HomingMarker *)this->marker)->Update();
     }
 
     t = this->t;

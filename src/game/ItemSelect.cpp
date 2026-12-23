@@ -9,13 +9,23 @@ extern "C" {
 
 #include "game/types/KartDriver.h"
 
-/* The item a multi-item box gives for 1, 2 or 3 pieces: 13 rows of three. */
-int g_multiItemByCount[39] = {
-    61, 280, 281, 50, 286, 287, 23, 278,
-    279, 80, 284, 285, 57, 282, 283, 64,
-    288, 289, 43, 290, 291, 70, 292, 293,
-    93, 294, 295, 45, 296, 297, 85, 298,
-    299, 79, 300, 301, 62, 302, 303
+/* The item a multi-item box gives for 1, 2 or 3 pieces, one row per
+ * ITEM_TRIPLE_* box in id order: [box - ITEM_TRIPLE_SHELL][count - 1]. The
+ * 2- and 3-piece ids lie past the item class table and have no names yet. */
+int g_multiItemByCount[13][3] = {
+    { ITEM_MIDORI_KOURA, 280, 281 },
+    { ITEM_BANANA, 286, 287 },
+    { ITEM_DASH_KINOKO, 278, 279 },
+    { ITEM_PIE, 284, 285 },
+    { ITEM_TARAI, 282, 283 },
+    { ITEM_ENRAKU, 288, 289 },
+    { ITEM_TERESA, 290, 291 },
+    { ITEM_GABYOU, 292, 293 },
+    { ITEM_KAKUKAKU_TIYA, 294, 295 },
+    { ITEM_HARISENBON, 296, 297 },
+    { ITEM_RAKUGAKI_PEN, 298, 299 },
+    { 79, 300, 301 },
+    { ITEM_BLACK_KOURA, 302, 303 }
 };
 
 extern int BattleRoulette_TickAndGetCounter(void);
@@ -241,19 +251,19 @@ void ItemBox_ProcessPickup(ItemSelect *self, void *car, int unused, void *input,
                 item = self->slots[self->slot].itemId;
                 count = self->state;
                 switch (item) {
-                case 0x7b: item = g_multiItemByCount[count + -1]; break;
-                case 0x7c: item = g_multiItemByCount[count + 2]; break;
-                case 0x7d: item = g_multiItemByCount[count + 5]; break;
-                case 0x7e: item = g_multiItemByCount[count + 8]; break;
-                case 0x7f: item = g_multiItemByCount[count + 11]; break;
-                case 0x80: item = g_multiItemByCount[count + 14]; break;
-                case 0x81: item = g_multiItemByCount[count + 17]; break;
-                case 0x82: item = g_multiItemByCount[count + 20]; break;
-                case 0x83: item = g_multiItemByCount[count + 23]; break;
-                case 0x84: item = g_multiItemByCount[count + 26]; break;
-                case 0x85: item = g_multiItemByCount[count + 29]; break;
-                case 0x86: item = g_multiItemByCount[count + 32]; break;
-                case 0x87: item = g_multiItemByCount[count + 35]; break;
+                case ITEM_TRIPLE_SHELL: item = g_multiItemByCount[0][count - 1]; break;
+                case ITEM_TRIPLE_BANANA: item = g_multiItemByCount[1][count - 1]; break;
+                case ITEM_TRIPLE_KINOKO: item = g_multiItemByCount[2][count - 1]; break;
+                case ITEM_TRIPLE_PIE: item = g_multiItemByCount[3][count - 1]; break;
+                case ITEM_TRIPLE_TARAI: item = g_multiItemByCount[4][count - 1]; break;
+                case ITEM_TRIPLE_ENMAKU: item = g_multiItemByCount[5][count - 1]; break;
+                case ITEM_TRIPLE_TERESA: item = g_multiItemByCount[6][count - 1]; break;
+                case ITEM_TRIPLE_GABYOU: item = g_multiItemByCount[7][count - 1]; break;
+                case ITEM_TRIPLE_KAKUKAKU_TIYA: item = g_multiItemByCount[8][count - 1]; break;
+                case ITEM_TRIPLE_HARISENBON: item = g_multiItemByCount[9][count - 1]; break;
+                case ITEM_TRIPLE_RAKUGAKI_PEN: item = g_multiItemByCount[10][count - 1]; break;
+                case ITEM_TRIPLE_TATUMAKI: item = g_multiItemByCount[11][count - 1]; break;
+                case ITEM_TRIPLE_KURO_KOURA: item = g_multiItemByCount[12][count - 1]; break;
                 }
                 ItemSelectChildSprite_SetItem(self->hud, item, 0);
             }
@@ -268,19 +278,19 @@ void ItemBox_ProcessPickup(ItemSelect *self, void *car, int unused, void *input,
             if (self->hud) {
                 int item = self->slots[slot].itemId;
                 switch (item) {
-                case 0x7b: item = g_multiItemByCount[2]; break;
-                case 0x7c: item = g_multiItemByCount[5]; break;
-                case 0x7d: item = g_multiItemByCount[8]; break;
-                case 0x7e: item = g_multiItemByCount[11]; break;
-                case 0x7f: item = g_multiItemByCount[14]; break;
-                case 0x80: item = g_multiItemByCount[17]; break;
-                case 0x81: item = g_multiItemByCount[20]; break;
-                case 0x82: item = g_multiItemByCount[23]; break;
-                case 0x83: item = g_multiItemByCount[26]; break;
-                case 0x84: item = g_multiItemByCount[29]; break;
-                case 0x85: item = g_multiItemByCount[32]; break;
-                case 0x86: item = g_multiItemByCount[35]; break;
-                case 0x87: item = g_multiItemByCount[38]; break;
+                case ITEM_TRIPLE_SHELL: item = g_multiItemByCount[0][2]; break;
+                case ITEM_TRIPLE_BANANA: item = g_multiItemByCount[1][2]; break;
+                case ITEM_TRIPLE_KINOKO: item = g_multiItemByCount[2][2]; break;
+                case ITEM_TRIPLE_PIE: item = g_multiItemByCount[3][2]; break;
+                case ITEM_TRIPLE_TARAI: item = g_multiItemByCount[4][2]; break;
+                case ITEM_TRIPLE_ENMAKU: item = g_multiItemByCount[5][2]; break;
+                case ITEM_TRIPLE_TERESA: item = g_multiItemByCount[6][2]; break;
+                case ITEM_TRIPLE_GABYOU: item = g_multiItemByCount[7][2]; break;
+                case ITEM_TRIPLE_KAKUKAKU_TIYA: item = g_multiItemByCount[8][2]; break;
+                case ITEM_TRIPLE_HARISENBON: item = g_multiItemByCount[9][2]; break;
+                case ITEM_TRIPLE_RAKUGAKI_PEN: item = g_multiItemByCount[10][2]; break;
+                case ITEM_TRIPLE_TATUMAKI: item = g_multiItemByCount[11][2]; break;
+                case ITEM_TRIPLE_KURO_KOURA: item = g_multiItemByCount[12][2]; break;
                 }
                 ItemSelectChildSprite_SetItem(self->hud, item, 0);
             }

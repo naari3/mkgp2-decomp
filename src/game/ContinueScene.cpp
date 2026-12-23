@@ -97,10 +97,10 @@ clRsContinueTask::clRsContinueTask(int id)
     CreditMgr_SetActiveSlot(1);
     counter = new CoinCounter(1);
     clTimerDisp_SetTime(ItemMsg_Get(), (float)timer / lbl_806DC024);
-    SpritePairOwner_SetFrontPos(prompt.p, lbl_806DC028, lbl_806DC02C);
-    SpritePairOwner_SetFrontHandlePos(prompt.p, lbl_806DC014, lbl_806DC010);
-    SpritePairOwner_SetBackPos(prompt.p, lbl_806DC030, lbl_806DC010);
-    SpritePairOwner_SetBackHandlePos(prompt.p, lbl_806DC00C, lbl_806DC010);
+    prompt.p->SetFrontPos(lbl_806DC028, lbl_806DC02C);
+    prompt.p->SetFrontHandlePos(lbl_806DC014, lbl_806DC010);
+    prompt.p->SetBackPos(lbl_806DC030, lbl_806DC010);
+    prompt.p->SetBackHandlePos(lbl_806DC00C, lbl_806DC010);
     SpritePairOwner_Reset(prompt.p);
 }
 

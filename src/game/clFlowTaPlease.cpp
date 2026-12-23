@@ -13,8 +13,6 @@ const char *Item_GetLocalizedName(int);
 const char *Item_GetLocalizedAsset(int,int);
 
 float TaRecord_GetTime_Current(int);
-void SpritePairOwner_SetFrontPos(SpritePairOwner *,float,float);
-void SpritePairOwner_SetFrontHandlePos(SpritePairOwner *,float,float);
 float Course_GetRecordCursorX(int,int);
 }
 inline C8Input *C8GetInput() { return SINGLETON_INSTANCE(g_pInputState); }
@@ -32,7 +30,6 @@ inline C8SpriteBox::C8SpriteBox() {
 #include "game/GpPleaseUpdate_private.h"
 #include "game/clFlow.h"
 extern "C" {
-void SpritePairOwner_Draw(void *);
 void *TextRenderer_GetInstance();
 void TextRenderer_Draw(void *, void *, int);
 void SpriteHandle_DrawOnce(ResCtrl *, int);
@@ -305,8 +302,8 @@ clFlowTaPlease::clFlowTaPlease() : prompt(new SpritePairOwner(0x74,-1,0x1872,-1,
     Sprite_SetAnimParam(sprite,0x1E1D,0x1E20);
     Sprite_SetAnimParam(sprite,0x17A4,0x17A6);
     SpriteAnim_Preload(sprite);
-    SpritePairOwner_SetFrontPos(prompt.p,256.0f,454.0f);
-    SpritePairOwner_SetFrontHandlePos(prompt.p,345.0f,450.0f);
+    prompt.p->SetFrontPos(256.0f,454.0f);
+    prompt.p->SetFrontHandlePos(345.0f,450.0f);
     if(g_reverseRoundFlag==1) {
         box.p->sprite->layer=5;
         float x=Course_GetRecordCursorX(g_cupId,g_longRoundFlag);
@@ -418,7 +415,7 @@ void clFlowTaPlease::Draw()
     int i;
 
     SpriteAnim_Draw(self->sprite);
-    SpritePairOwner_Draw(self->prompt.p);
+    self->prompt.p->Draw();
     if (self->box.p->enabled) {
         SpriteAnim_Draw((Sprite *)self->box.p->sprite);
     }

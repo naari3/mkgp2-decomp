@@ -5,7 +5,7 @@ extern "C" {
 }
 void clRsContinueTask::Draw() {
     list.p->Draw();
-    SpritePairOwner_Draw(prompt.p);
+    prompt.p->Draw();
     if (detail) ChoicePanel_Draw(detail);
     if (counter) FlowPanel_Draw(counter->window);
 }

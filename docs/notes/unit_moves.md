@@ -54,3 +54,10 @@ src/game/KartPreviewObj.c	src/game/KartPreviewObj.cpp
 src/game/StrPcbDevice.c	src/game/StrPcbDevice.cpp
 src/game/KartItem.c	src/game/KartItem.cpp
 ```
+
+## Edits to files that have a mkgp2-pc patch (not moves)
+
+- src/game/BootDispatcher.cpp (12-23, lane 1): `#pragma opt_propagation off`
+  is now the first line of the file, and the `push` / `opt_propagation off` /
+  `pop` lines and the fakematch comment around `BootDispatcher()` are gone. No
+  other line changed; a port hunk near either spot needs its context adjusted.

@@ -335,12 +335,12 @@ extern "C" void CardBrowse_DrawBasicData(clCSSceneCardBrowse *self, int layer, f
     Draw2D_TextF0Alpha(layer, 30.0f+x, tp.y=156.0f+y, alpha, texture);
     texture = Chara_GetName(self->character,-1);
     Draw2D_TextF1Alpha(layer, 34.0f+x, nameY=184.0f+y, alpha, texture);
-    clCSKartModel_SetViewOffset(self->driver,140.0f+x,370.0f+y);
-    clCSKartModel_SetRotationY(self->driver,-0.13962634f);
-    clCSKartModel_SetRotationX(self->driver,0.17453292f);
-    clCSKartModel_SetScale(self->driver,0.018f,0.018f,0.018f);
-    clCSKartModel_SetAlpha(self->driver,alpha);
-    clCSKartModel_Animate(self->driver);
+    self->driver->SetViewOffset(140.0f+x,370.0f+y);
+    self->driver->SetRotationY(-0.13962634f);
+    self->driver->SetRotationX(0.17453292f);
+    self->driver->SetScale(0.018f,0.018f,0.018f);
+    self->driver->SetAlpha(alpha);
+    self->driver->Animate();
     PreviewModel_Queue(self->driver,layer);
     texture=GetTextureByIdAndLang(0x44,-1);
     imageX=268.0f+x;

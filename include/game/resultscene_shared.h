@@ -282,7 +282,6 @@ clSceneInterface *clCSSceneGetTitle_Create(void) ;
 
 clSceneInterface *clCSSceneEnding_Create(int cup) ;
 
-extern void SpritePairOwner_Draw(void *p);
 extern void ChoicePanel_Draw(ChoicePanel *p);
 
 extern void ResCtrl_Clear(ResCtrl *r);
@@ -502,16 +501,11 @@ extern void *SpriteHandle_CreateDefault(ResCtrl *, int);
 extern void SpriteHandle_SetActiveFlag(void *, int);
 extern void SpriteHandle_SetPos(void *, float, float);
 extern void SpriteHandle_RecomputeCull(void *);
-extern void SpritePairOwner_SetFrontPos(SpritePairOwner *, float, float);
-extern void SpritePairOwner_SetFrontHandlePos(SpritePairOwner *, float, float);
-extern void SpritePairOwner_SetFrontHandleActive(SpritePairOwner *, int);
 }
 
 extern "C" {
 extern void SpriteAnimParamBlock_Reload(void *, int);
 extern void SpriteHandle_SetCornerAlpha(void *, int);
-extern void SpritePairOwner_SetBackPos(SpritePairOwner *, float, float);
-extern void SpritePairOwner_SetBackHandlePos(SpritePairOwner *, float, float);
 extern void SpritePairOwner_Tick(SpritePairOwner *);
 extern void FlashFx_Hide(void *);
 extern void *g_flashFx;

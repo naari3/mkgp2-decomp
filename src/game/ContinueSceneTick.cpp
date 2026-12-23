@@ -47,7 +47,7 @@ void clRsContinueTask::Update() {
             this->coins = coins;
             this->noCredit = IsNoCredit();
             this->state = 2;
-            SpritePairOwner_FadeIn(this->prompt.p);
+            this->prompt.p->FadeIn();
         }
         break;
     case 2: Select(); break;
@@ -58,7 +58,7 @@ void clRsContinueTask::Update() {
         break;
     case 7:
         ItemMsg_Get()->Reset();
-        SpritePairOwner_FadeOut(this->prompt.p);
+        this->prompt.p->FadeOut();
         ChoicePanel_Close(this->detail);
         this->state = 8;
         ItemDisplay_Hide(ItemDisplay_GetOrCreate());

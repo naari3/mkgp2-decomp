@@ -6886,3 +6886,24 @@ What the first pass did:
   moved RaceScene_RenderFrame), so always finish with the full DOL build.
 - Not loops after all (worse as a loop): PlayStats copies, PreloadItemResources
   opens, clFlowFigure/clFlowFigureBT, clFlowKart_Init destroys, clCGameDN.
+
+### The marked function pragmas and volatiles, second look (lane 1, 12-23)
+
+- Every per-function pragma was also tried over the whole file. Two still
+  match that way and are now file settings without a mark:
+  `opt_propagation off` in BootDispatcher.cpp and `optimization_level 3` in
+  clRecDisp.cpp. clEzMenu and RainScreen match in .text file-wide but the
+  DOL differs, so they stay per function.
+- The others are all `opt_*` switches (common_subs, propagation, lifetimes,
+  dead_assignments, strength_reduction, loop_invariants); none turns off
+  auto-inline, scheduling or peephole, so the 512/30 inline rule and asm
+  seams do not explain them. Moving the start of the pragma earlier, or its
+  end later, breaks the match at the first neighbouring function, so they
+  are not a hidden boundary between two original files (tools: ranges were
+  tried for CourseEnvironment, clCSSceneCardBrowse, clEnemyThink, clNormal3D,
+  clPlaneHitManager, clMrrDisp2, EnmyFaceEffect).
+- The marked volatiles in car.cpp (auto_ONKARTHIT_block.c), Terrain.c and
+  clActionDelay::Step are stack locals or plain reads of collision data, not
+  variables an interrupt or another thread reads, so they keep their marks.
+  clActionDelay: plain `float out`, `float out[1]`, a pointer copy and a
+  one-member struct all let the inlined Pop keep the value in a register.
