@@ -351,6 +351,10 @@ chain; `const Matrix44 *__restrict a` removes those edges.
 
 ## Tools
 
+- `python3 -I tools/inltrace.py UNIT [REGEX]`: the inliner's decisions for a unit
+  (limit per caller, estimate and verdict per call). Rules and reading:
+  docs/thread_tips.md, "Why a header function is generated behind its user and
+  not expanded".
 - `python3 tools/mwtrace.py UNIT FN [--only KINDS]`: compiles the unit with the
   native mweppc build patched with tools/mweppc_trace/trace.patch and prints
   every decision for FN: vreg numbering (VREG), each copy the coalescer saw
