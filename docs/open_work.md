@@ -68,7 +68,14 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   car.cpp (text, data and extab order; since 12-23 the unit is car.cpp
   again, C++ except CarObject_FrameUpdate and the tail, 62 of its 84
   functions members; an MslObject using the real std::vector<bool> and
-  std::list, see docs/notes/msl_cpp.md),
+  std::list, see docs/notes/msl_cpp.md. Six functions still carry a
+  hand-written extab entry (Collide, ApplyImpact, Tick, PerFrameStep,
+  MainUpdate, FrameUpdate); the ItemStateBlock group gets its tables from
+  the compiler since 12-23 (thread_tips "Hand-written extab back to the
+  compiler"). ApplyImpact's one Vec3c (sp+0x2c, the slot of `d`) is alive
+  only from the EffectState_HasContent return to StrPcb_StartPulse, so it
+  is a copy made inside that block; `Vec3c fwd(mtx[0..2])` there grows the
+  function by 12 bytes),
   clMnPopup (data order), DbgMenu, Sci2Card, CardCreate_Page and RivalRun
   (pool order fixed by their literals).
 
