@@ -12550,7 +12550,7 @@
     "@194": "@etb_80008818",
     "@195": "@eti_8002162C"
   },
-  "src/game/ClRomTable_PurgeAll.c": {
+  "src/game/ClRomTable_PurgeAll.cpp": {
     "@42": "@etb_80005F6C",
     "@43": "@eti_8001FC10"
   },

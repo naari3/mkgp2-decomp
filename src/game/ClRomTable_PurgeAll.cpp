@@ -1,5 +1,3 @@
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /*
  * ClRomTable_PurgeAll, 0x8003AC84..0x8003AD4C: force-destroys every rom in
  * the 40-entry ClRomTable (.bss 0x80598678) and returns how many slots were
@@ -7,14 +5,14 @@ C_REGION_BEGIN
  */
 
 #include "game/types/ClRomEntry.h"
+#include "game/types/clRom.h"
 
+extern "C" {
 ClRomEntry g_clRomTable[40];
 
-extern int strcmp(const char *a, const char *b);
-extern void __dt__5clRomFv(void *rom, int flag);
+int strcmp(const char *a, const char *b);
+}
 
-C_REGION_END
-#pragma cplusplus on
 #pragma exceptions on
 
 static inline void ClRomTable_PurgeEntries(int &count, int &i)
@@ -41,7 +39,7 @@ static inline void ClRomTable_PurgeEntries(int &count, int &i)
             found = 0;
 found_entry:
             if (found != 0) {
-                __dt__5clRomFv(found->rom, 1);
+                delete found->rom;
                 found->rom = 0;
                 found->path = 0;
             }

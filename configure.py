@@ -743,7 +743,7 @@ config.libs = [
             Object(Matching, "game/Sci2Card_Status.c"),
             Object(Matching, "game/callback.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr"]),
             Object(Matching, "game/shadow.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),
-            Object(Matching, "game/ClRomTable_PurgeAll.c", extra_cflags=["-use_lmw_stmw on"]),
+            Object(Matching, "game/ClRomTable_PurgeAll.cpp", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "game/CollisionFile_FixupPointers.c"),
             Object(Matching, "game/Terrain.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/StrPcb_988.c"),
