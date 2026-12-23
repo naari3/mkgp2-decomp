@@ -8996,12 +8996,7 @@
   },
   "src/game/clEnemyItemDegu.cpp": {
     "__dl__FPv": "MemoryManager_TimedFree",
-    "GetItemType__15clEnemyItemDeguFv": "ItemHolder_GetItemType",
-    "HasItem__15clEnemyItemDeguFv": "ItemHolder_HasItem",
-    "GetEffectCategory__15clEnemyItemDeguFv": "ItemHolder_GetEffectCategory",
-    "Tick__15clEnemyItemDeguFv": "ItemHolder_Update",
     "SetTarget__15clEnemyItemDeguFUi": "x10",
-    "SetItem__15clEnemyItemDeguFii": "ItemHolder_SetItem",
     "@122": "lbl_803BD800",
     "@124": "lbl_803BD810",
     "@123": "lbl_804E4B38",

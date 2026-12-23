@@ -506,6 +506,11 @@ RnkDisp_SetPosition	SetPosition__9clRnkDispFi
 LapDisp_SetTotalLaps	SetTotalLaps__9clLapDispFi
 LapDisp_SetCurrentLap	SetCurrentLap__9clLapDispFi
 HudManager_DrawAll	DrawAll__10HudManagerFv
+ItemHolder_GetEffectCategory	GetEffectCategory__15clEnemyItemDeguFv
+ItemHolder_GetItemType	GetItemType__15clEnemyItemDeguFv
+ItemHolder_HasItem	HasItem__15clEnemyItemDeguFv
+ItemHolder_SetItem	SetItem__15clEnemyItemDeguFii
+ItemHolder_Update	Tick__15clEnemyItemDeguFv
 ```
 
 ## Kept as they are (12-23)
