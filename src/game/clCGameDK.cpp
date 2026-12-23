@@ -216,7 +216,7 @@ Vec3 g_nokoNokoCamEye, g_nokoNokoCamInterest;
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);
 float (*KartDriver_GetKartRootMtx(void *))[4];
-void ChallengeGoalCamera_Update(void *, void *, void *);
+#include "game/ChallengeGoalCamera.h"
 unsigned char KartMovement_CanReceiveItem(void *, int);
 void RenderObj_UseItem(void *, int, int);
 #include "game/LakituStart.h"
