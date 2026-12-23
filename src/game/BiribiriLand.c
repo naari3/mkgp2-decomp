@@ -511,7 +511,7 @@ C_REGION_BEGIN
 extern void ClRomTable_PurgeAll();
 #include "game/MemoryManager_Alloc.h"
 extern void Object_DtorWithGXSync(void *, int);
-extern void SceneDrawList_Reset();
+#include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
@@ -625,7 +625,6 @@ void *operator new(size_t size);
 void operator delete(void *p);
 
 extern "C" {
-void DMAChannelManager_Init(void);
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
 #include "game/clGameMain.h"

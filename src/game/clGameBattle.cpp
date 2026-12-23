@@ -179,7 +179,7 @@ void ProcessSystemTick(const char*);
 unsigned char* SyncSlot_GetRecv();
 unsigned char* SyncSlot_GetHostSend();
 #include "game/clRom.h"
-void DMAChannelManager_Init();
+#include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
 void CourseData_GetOrCreate(int, int, int);
 void* GetCourseDataPtr();
@@ -516,7 +516,6 @@ void HudManager_dtor(void *, int);
 void ItemObjectManager_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
-void SceneDrawList_Reset(void);
 void Tachometer_Destroy();
 void HitMessageOverlay_Destroy();
 

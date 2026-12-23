@@ -23,7 +23,7 @@ extern void ClRomTable_PurgeAll();
 extern void ItemObjectManager_Reset();
 #include "game/MemoryManager_Alloc.h"
 #include "game/RaceContext.h"
-extern void SceneDrawList_Reset();
+#include "game/SceneDrawList.h"
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
 extern void __dt__7clCGameFv(void *, int);
@@ -227,7 +227,6 @@ extern "C" {
 extern void CarObject_SetReverse(void *car, int arg);
 extern void CarObject_SetPosition(void *car, void *pos);
 extern void CourseObjectManager_Init();
-extern void DMAChannelManager_Init();
 #include "game/clGameMain.h"
 extern void HUD_RegisterOverlay(void *hud, int id, int arg);
 extern int IsUraCourseFromSubMode(void);

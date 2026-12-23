@@ -143,7 +143,7 @@ extern void ItemObjectManager_Reset();
 void MemoryManager_Free(void *p);
 #include "game/MemoryManager_Alloc.h"
 void RankingTable_Init(void *ctx);
-extern void SceneDrawList_Reset();
+#include "game/SceneDrawList.h"
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
 void __dt__7clCGameFv(void *p, int flag);
@@ -151,7 +151,6 @@ void SuikaBallObj_Dtor(void *p, int flag);
 void HudManager_dtor(void *p, int flag);
 extern Deletable *g_itemBoxManager;
 extern char __vt__9clCGameMR[];
-void DMAChannelManager_Init(void);
 void SoundChannels_ClearAll(void);
 void ItemObjectManager_Init(void);
 void CourseObjectManager_Init(void);

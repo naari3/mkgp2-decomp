@@ -1523,7 +1523,7 @@ extern void ItemObjectManager_Reset();
 extern void PathParticipantArray_Dtor(void *, int);
 extern void Path_ResetCursorForKart(void *, int);
 extern void RankingTable_Init(void *);
-extern void SceneDrawList_Reset();
+#include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
@@ -1646,7 +1646,6 @@ C_REGION_BEGIN
 #include "game/clGameMain.h"
 extern void CourseData_GetOrCreate(int a, int b, int c);
 extern void CourseObjectManager_Init();
-extern void DMAChannelManager_Init();
 extern void HUD_RegisterOverlay(void *hud, int id, int arg);
 extern void ItemObjectManager_Init();
 extern void *MiniGame_GetCourseData(void);

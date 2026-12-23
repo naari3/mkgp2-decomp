@@ -144,7 +144,7 @@ extern unsigned char Contains__10ZoneVolumeFP4Vec3(void *, Vec3 *);
 extern void ClRomTable_PurgeAll(void);
 extern void ItemObjectManager_Reset(void);
 extern void MemoryManager_TimedFree(void *);
-extern void SceneDrawList_Reset(void);
+#include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 extern void SetPlayerCarObject(void *);
 #include "game/clRom.h"
@@ -156,7 +156,6 @@ extern CoinVObj *g_itemBoxManager;
 #include "game/MemoryManager_Alloc.h"
 struct HSD_JObj *CourseEnvironment_ResolveJointInSlot0(void *env, const char *name);
 void CourseObjectManager_Init(void);
-void DMAChannelManager_Init(void);
 const char **GetKartModelNameEntry(int chara, int arg);
 void GetStartPosition(int idx, float *x, float *y, float *z);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
