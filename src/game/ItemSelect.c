@@ -310,7 +310,6 @@ extern BackupData g_backupData;
 #include "game/MemoryManager_Alloc.h"
 extern void __dt__21ItemSelectChildSpriteFv(void *child, int flag);   /* child-obj free */
 extern void __ct__21ItemSelectChildSpriteFi(void *child, int mode);   /* child-obj init  */
-extern void MemoryManager_TimedFree(void *self);            /* MemoryManager_TimedFree */
 
 /* Init retains the ordinary three-argument C ABI. */
 void *ItemSelect_Init(void *self, void *vtable, int mode);

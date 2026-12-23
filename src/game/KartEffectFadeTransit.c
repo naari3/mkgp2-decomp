@@ -60,7 +60,6 @@ unsigned char KartItem_Stub_Returns0(void)
 extern void *g_screenEffect;
 extern void ShadowBillboard_BeginBoostScale(void *);
 #include "game/TransitionEffect.h"
-extern void ShadowBillboard_SetHeightOffset(void *, float);
 
 static inline void kart_set_level(KartMovement *kart, int level, float minTimer) {
     if (level >= 0 && level < kart->numSpeedCurves) {

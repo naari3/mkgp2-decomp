@@ -64,7 +64,6 @@ extern int g_characterId, g_roundIndex, g_ccClass, g_pcbSlotMode, g_courseObject
 #include "game/TransparentDraw.h"
 void CObj_DebugVizPathFlush(void*);
 #include "game/auto_ONKARTHIT_block.h"
-void Object_RenderJObjIfWithinRange(void*);
 #include "game/CourseEnvironment.h"
 #include "game/clItemBoxManager.h"
 void DrawEffect_TickAndCull();

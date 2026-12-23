@@ -8,7 +8,6 @@
 #include "game/MathLib.h"
 
 #include "game/ItemHitRegistry.h"
-extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int t, int a);
 extern double sin(double);
 extern double cos(double);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
