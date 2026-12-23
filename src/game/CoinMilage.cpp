@@ -103,6 +103,7 @@ static const CoinTimeTable kTimesRev = {{
 extern "C" const char * g_coinTicketTexts[10][2] = { kTicketChonmage, "Special", kTicketWanted, "Special", "アフロ", "Special", kTicketGeisha, "Special", kTicketKaizoku, "Special", "かぶと", "Special", kTicketKumachan, "Special", kTicketNekomimi, "Special", kTicketMagician, "Special", kTicketKyouryuu, "Special" };
 } /* extern "C" */
 
+#include "game/types/PlayerData.h"
 extern "C" {
 
 /* The bonuses of the last race; -1 = not awarded. */
@@ -122,7 +123,6 @@ extern int g_coinMilestoneRewards[57];
 int GetCoinMilage(void *playerData);
 void CardReward_PickForCategory(int character);
 int CardReward_GetPicked(void);
-void PlayerData_GrantItem(void *playerData, int id, int on);
 #include "game/Debug.h"
 
 void SetCoinCount(int n) {
@@ -188,7 +188,7 @@ static inline int FindMilestone(int mileage) {
     return -1;
 }
 
-void CheckCoinMilestones(void *playerData, int add) {
+void CheckCoinMilestones(PlayerData *playerData, int add) {
     int i;
     int count;
     int end;
@@ -217,7 +217,7 @@ void CheckCoinMilestones(void *playerData, int add) {
                     id = 0;
                     DebugPrintf("Get item error!! Milage coin is %d  - imamura/CoinMilage.cpp , %d\n", mileage, 323);
                 } else {
-                    PlayerData_GrantItem(playerData, id, 1);
+                    playerData->GrantItem(id, 1);
                 }
                 g_coinMilestoneRewards[count++] = id;
             }
@@ -230,7 +230,7 @@ void CheckCoinMilestones(void *playerData, int add) {
     g_coinMilestoneRewards[count] = -1;
 }
 
-void CheckEarnedCoinMilestones(void *playerData) {
+void CheckEarnedCoinMilestones(PlayerData *playerData) {
     CheckCoinMilestones(playerData, g_earnedCoins);
 }
 

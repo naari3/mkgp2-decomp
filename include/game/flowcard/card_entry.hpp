@@ -280,7 +280,7 @@ inline CardEntry::~CardEntry() {
     }
     if (!Sci2Card_IsCardInReader()) {
         PlayerData_ResetForFlow();
-        PlayerData_Reset(g_playerDataBackup, 1);
+        g_playerDataBackup.Reset(1);
     }
 }
 

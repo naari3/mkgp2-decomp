@@ -7665,6 +7665,11 @@ a block that ends where its range ends.
   keeps a RivalPath stand-in.
 - PlayerData_GetStreak: the body returns int (extsb in the callee) while
   RankLog's call expects signed char (extsb in the caller).
+- PlayerData_HasReachedRound: the same split. The body returns int (no
+  clrlwi in the callee) while every caller tests an unsigned char.
+- PlayerData_LoadFromCard: Sci2Card_BuildRetryReceiptLine.c calls it on
+  g_playerData_p23, its CardReadPlayer copy view of g_playerData.
+- PlayerData_RecordCupClear: its one caller sits in MiniGame.c's C region.
 - KartDriver_GetJObjRootIfReady: the enemy AI calls it on `void *` drivers.
 - clCSSceneAttract: `delete drivers[i]` is 4 bytes shorter than the
   KartDriver_Dtor call, so the calls stay.

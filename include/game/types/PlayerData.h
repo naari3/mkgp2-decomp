@@ -65,6 +65,11 @@ struct PlayerData {
     int GetCupRank(int cc, int cup);
     unsigned char IsCupCleared150(int cup, int flag);
     unsigned char FromLegacyCard(struct LegacyCardData *card);
+    unsigned char *Reset(unsigned char updateVolume);
+    void GrantItem(int id, unsigned char select);
+    unsigned char HasExtraItem();
+    int CountItems();
+    int GetItemTotal();
 #endif
 };
 

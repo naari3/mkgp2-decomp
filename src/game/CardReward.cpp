@@ -98,7 +98,7 @@ int CardSnapshot_ResolveCommonItems(void **cards) {
         snaps[i] = 0;
         if (cards[i]) {
             snaps[i] = new PlayerData;
-            PlayerData_Reset(snaps[i], 0);
+            snaps[i]->Reset(0);
             if (PlayerData_LoadFromCard(snaps[i], cards[i], 0) == 1) {
                 valid++;
             } else {

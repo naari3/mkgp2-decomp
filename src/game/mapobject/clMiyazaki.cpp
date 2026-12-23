@@ -238,7 +238,6 @@ void MapDebug_OnFileMenu();
 void MiyazakiConsole_OnCharacterMenu();
 void MiyazakiConsole_OpenVoicePlayer(unsigned int);
 void DMAChannelManager_Init();
-void PlayerData_Reset(void *,int);
 }
 /* Plain static helpers defined further down, each next to the handler it
  * installs: the deferred compile generates them there (their strings land
@@ -1469,7 +1468,7 @@ static void OpenCharacterConsole(unsigned int sub,Menu *&m) {
     DbgMenu_AddItem(m,"TAWait");
     DbgMenu_AddItem(m,"BattleWait");
     DbgMenu_AddItem(m,"PartsTest");
-    PlayerData_Reset(&g_playerData,1);
+    g_playerData.Reset(1);
 }
 }
 namespace view0 {
