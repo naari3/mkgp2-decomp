@@ -329,7 +329,8 @@ used to force an order.
   function, so its exact form is open), clMnCardT01's `goto purchase`
   (the block moved under its `if` with a `return` changes code),
   csAnim/Cull_SphereInFrustum (loop escapes, natural), DVDLoad (error
-  path). SuikaBallObj's goto went away (an `if` around the block).
+  path), ClRomTable_PurgeAll's `goto found_entry` (a find-by-path inline
+  returning the entry, over the local table or g_clRomTable, changes code). SuikaBallObj's goto went away (an `if` around the block).
 - **void * tables left in lane 2's range** (12-23, after typing clGame.c's
   spawn/finish/start tables, PlayerData's BitpackEntry layouts and the
   card checker texts): clGame.c's
