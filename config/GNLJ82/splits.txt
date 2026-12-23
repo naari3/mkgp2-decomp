@@ -5059,12 +5059,10 @@ triforce/ambackup.c:
 	.bss        start:0x806835E0 end:0x80690E20
 	.sdata2     start:0x806DC918 end:0x806DC920
 
-triforce/amcoin_state.c:
-	.bss        start:0x80690E20 end:0x806910B8
-	.sdata2     start:0x806DC920 end:0x806DC930
-
 triforce/amcoin.c:
 	.text       start:0x80288CC8 end:0x8028A598
+	.bss        start:0x80690E20 end:0x806910B8
+	.sdata2     start:0x806DC920 end:0x806DC930
 
 triforce/amjvs.c:
 	.text       start:0x8028A598 end:0x8028C158

@@ -3,6 +3,9 @@
 #include <stdio.h>
 #include <string.h>
 
+const char kAmCoinFmtCredit[6] = "%s%d ";
+const char kAmCoinFmtCoinsPerCredit[8] = "%s%d/%d";
+
 char* AmCoin_GetCreditString(u32 slot) {
     CoinState* st = &Coin;
     OSSemaphore* sem = &st->sem;
@@ -731,3 +734,6 @@ s32 AmCoin_ApplyConfigBytes(CoinConfig* dst, u8* src) {
     return 0;
 }
 
+CoinState Coin;
+CoinEvent Event;
+char StrBuf[0x10];
