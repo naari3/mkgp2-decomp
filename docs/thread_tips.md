@@ -6717,6 +6717,28 @@ literals. Writing them as literals (26 labels, values from the image:
   image's. The other list members are the same at both levels. A unit-wide
   pragma can be checked this way wherever the unit instantiates templates.
 
+## HudManager.cpp: the real clCTaskManager and constructor (12-23)
+
+- `HudManager::list` is `std::auto_ptr<clCTaskManager>` and the constructor
+  is written as one (`list(new clCTaskManager)`); the constructor-only view
+  (HUDInitView, HUDList, HUDListOwner) is gone.
+- FlowSceneList_Find and FlowSceneList_Contains, the two hand-written
+  functions at the end of the unit, are `clYTaskManager<clCTaskInterface>::Find`
+  and a second lookup that returns bool (named Contains here). They sit
+  behind the constructor because template members are generated at the end
+  of the file, and this unit is the first in link order that uses them; its
+  copies of Add and KillAll are dropped for clTimeupDisp.cpp's.
+- Template members come out in the reverse of their declaration order in
+  the class: Contains is declared before Find because Find has the lower
+  address.
+- Where a task is created in the call (`Add(new clCSResultGP(...), 0)`),
+  the image loads the manager before the allocation. `list->Add(new ...)`
+  loads it after; a local `clCTaskManager *tasks = list.get();` first gives
+  the image's order.
+- A header that includes a template header may itself be included inside
+  `extern "C" { }` by some unit: wrap the include in `extern "C++" { }`
+  (MWCC does not mind either way; the host compiler does).
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,

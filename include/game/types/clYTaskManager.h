@@ -30,6 +30,7 @@ public:
     virtual void Update() = 0;
     virtual void Draw() = 0;
     bool Add(T *task, int delay);
+    bool Contains(int id);
     T *Find(int id);
     void KillAll();
     int Count() { return tasks.size(); }
@@ -63,6 +64,15 @@ template <class T> T *clYTaskManager<T>::Find(int id) {
         }
     }
     return 0;
+}
+
+template <class T> bool clYTaskManager<T>::Contains(int id) {
+    for (typename std::list<T *>::iterator it = tasks.begin(); it != tasks.end(); ++it) {
+        if ((unsigned int)id == (*it)->id) {
+            return true;
+        }
+    }
+    return false;
 }
 
 template <class T> void clYTaskManager<T>::KillAll() {
