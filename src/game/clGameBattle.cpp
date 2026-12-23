@@ -228,7 +228,7 @@ int Item_GetResourceId(int);
 #include "game/SpriteHandle.h"
 void* GetEnemyParam();
 void clEnemyParam_FillItemListIds(void*, int, int, int);
-int* AI_GetItemList(void*, int, int, int, int);
+#include "game/clEnemyParam.h"
 long long OSGetTime(void);
 
 #pragma use_lmw_stmw on

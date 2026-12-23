@@ -257,7 +257,7 @@ extern void *g_pathSystem;
 void GetStartPosition(int, float *, float *, float *);
 void DebugPrintf(const char *, ...);
 void KartItem_SetField2ac(KartDriver *, int);
-KartTuningEntry *GetKartTuningEntry(void *, int, int, int);
+#include "game/clEnemyParam.h"
 int IsTimerModeEnabled();
 }
 extern "C" {
