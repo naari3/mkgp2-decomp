@@ -384,6 +384,12 @@ clModelMgr_Delete	__dt__10clModelMgrFv
 DbgMenu_ReadInput	ReadInput__4MenuFv
 DbgMenu_Draw	Draw__4MenuFiiUc
 DbgMenu_DeleteChildren	DeleteChildren__4MenuFv
+Caster_Cull	Cull__6CasterFv
+Caster_InsertDObjs	InsertDObjs__6CasterFv
+Caster_FreeProxies	FreeProxies__6CasterFv
+Caster_CollectProxies	CollectProxies__6CasterFv
+Caster_Clear	Clear__6CasterFv
+Caster_Setup	Setup__6CasterFP8HSD_JObjUc
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
