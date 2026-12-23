@@ -442,7 +442,6 @@ void PlayStats_AddTotalPlaySeconds(unsigned int seconds)
 #include "game/types/PlayStats.h"
 
 
-
 int DailyClock_GetCurrentSeconds(void *clock);
 #include "game/Backup.h"
 void PlayStats_AccumulateFinishByRank(void);
@@ -650,7 +649,6 @@ void PlayStats_ShutdownStub(void) {
 /* ---- PlayStats_LoadOrInitForBoot.c ---- */
 #include "game/types/BackupData.h"
 #include "game/PCBCheck.h"
-extern BackupData g_backupData;
 extern char g_operationClock[];
 extern unsigned char ServiceButtonExtra_Get(void);
 

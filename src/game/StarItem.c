@@ -266,7 +266,7 @@ void StarItem_BoundToVictimTick(ItemObject *item, StarWork *work)
         }
         if (work->timer3 == 0 && (((KartDriver *)work->target)->itemBus->mask & 0x10000ULL)) {
             if (work->target != 0) Mtx44_GetTranslation_RowMajor(&work->delta, KartDriver_GetKartRootMtx(work->target));
-            JointByName_GetMatrix4x4Transposed(spriteMtx, &item->sprite, (char *)"item_center_joint");
+            JointByName_GetMatrix4x4Transposed(spriteMtx, &item->sprite, "item_center_joint");
             Mtx44_GetTranslation_ColMajor(&item->position, spriteMtx);
             item->rotation.x = Mtx44_GetPitchOfPosZ(spriteMtx);
             item->rotation.y = Mtx44_GetYawOfPosZ(spriteMtx);
@@ -475,7 +475,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, StarWork *work)
             RaceVoice_OnItemMove(&item->position);
             break;
         }
-        JointByName_GetWorldPosition(&joint, &item->sprite, (char *)"item_center_joint");
+        JointByName_GetWorldPosition(&joint, &item->sprite, "item_center_joint");
         Item_HomingScanAndSteer(item, &item->rotation.y, 0);
         item->rotation.x = Vec3_ToPitch(&item->velocity);
         Item_DecayVelocityScalar(item, 1.0f);

@@ -483,7 +483,6 @@ extern "C" {
 extern void VfxSlotMgr_Shutdown();
 
 /* --- extern decls: sda21-referenced data --- */
-extern unsigned int g_weatherSystem;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 

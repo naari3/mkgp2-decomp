@@ -527,105 +527,105 @@ int Sci2Card_BuildScoreReceiptLine(int line) {
         {
             void *title = Receipt_TitleTracker();
             const char *text;
-            if (title == 0) text = "";
-else text = get_title_name_global(title);
-sprintf(row, sScoreReceiptFormats[line].format, text);
-}
-strcat(output, row);
-strcat(output, "\r");
-line++;
-case 6:
-memset(row, 0, sizeof(row));
-if (g_receiptHighlightLine == line) highlight = 1;
-sprintf(row, sScoreReceiptFormats[line].format, Sci2Card_BuildItemGetReceiptLine());
-strcat(output, row);
-strcat(output, "\r\r");
-line++;
-break;
-case 7:
-memset(row, 0, sizeof(row));
-{
-unsigned char mode;
-unsigned char ranks[8];
-const char *a;
-const char *b;
-const char *c;
-const char *d;
-int i;
-key7 = 0;
-mode = 0;
-for (i = 0; i < 8; i++) ranks[i] = 0;
-Sci2Card_PopulateRankRowByMode(&key7, ranks, &mode);
-a = Receipt_RankText(ranks[6], mode, 6);
-b = Receipt_RankText(ranks[0], mode, 0);
-c = Receipt_RankText(ranks[7], mode, 7);
-d = Receipt_RankText(ranks[1], mode, 1);
-sprintf(row, sScoreReceiptFormats[line].format, Sci2Card_GetReceiptStringEntry(key7 * 2 + 16), a, b, c, d);
-}
-if (g_receiptHighlightLine == line) highlight = 1;
-strcat(output, row);
-strcat(output, "\r");
-line++;
-break;
-case 8:
-memset(row, 0, sizeof(row));
-{
-unsigned char mode;
-unsigned char ranks[8];
-const char *a;
-const char *b;
-const char *c;
-const char *d;
-int i;
-key8 = 0;
-mode = 0;
-for (i = 0; i < 8; i++) ranks[i] = 0;
-Sci2Card_PopulateRankRowByMode(&key8, ranks, &mode);
-a = Receipt_RankText(ranks[2], mode, 2);
-b = Receipt_RankText(ranks[3], mode, 3);
-c = Receipt_RankText(ranks[4], mode, 4);
-d = Receipt_RankText(ranks[5], mode, 5);
-sprintf(row, sScoreReceiptFormats[line].format, Sci2Card_GetReceiptStringEntry(key8 * 2 + 17), a, b, c, d);
-}
-if (g_receiptHighlightLine == line) highlight = 1;
-strcat(output, row);
-strcat(output, "\r");
-line++;
-break;
-case 9:
-final = 1;
-if (g_cardSaveMode == 0) {
-PlayerData *player;
-char *record;
-memset(row, 0, sizeof(row));
-if (g_receiptHighlightLine == line) highlight = 1;
-player = &g_playerData;
-TaPassword_Clear();
-record = TaPassword_GetSavedText();
-if (record == 0) {
-TaPassword_Build(player, player->character, player->kart, player->ccClass,
-player->cup, player->longRound, player->reverse, GetCoinMilage(player),
-player->title, player->titleParam, player->titleName, 0, player->raceTime / 1000.0f);
-record = TaPassword_GetText();
-}
-if (record != 0) {
-sprintf(row, " %s", record);
-strcat(output, row);
-}
-line++;
-} else line++;
-break;
-default:
-return line;
-}
-Sci2Card_SendCmdRegister_p1(card, output, (unsigned char)(sScoreReceiptFormats[line - 1].line + 1), final, highlight);
-return line;
+            if (title == 0)
+                text = "";
+            else
+                text = get_title_name_global(title);
+            sprintf(row, sScoreReceiptFormats[line].format, text);
+        }
+        strcat(output, row);
+        strcat(output, "\r");
+        line++;
+    case 6:
+        memset(row, 0, sizeof(row));
+        if (g_receiptHighlightLine == line) highlight = 1;
+        sprintf(row, sScoreReceiptFormats[line].format, Sci2Card_BuildItemGetReceiptLine());
+        strcat(output, row);
+        strcat(output, "\r\r");
+        line++;
+        break;
+    case 7:
+        memset(row, 0, sizeof(row));
+        {
+            unsigned char mode;
+            unsigned char ranks[8];
+            const char *a;
+            const char *b;
+            const char *c;
+            const char *d;
+            int i;
+            key7 = 0;
+            mode = 0;
+            for (i = 0; i < 8; i++) ranks[i] = 0;
+            Sci2Card_PopulateRankRowByMode(&key7, ranks, &mode);
+            a = Receipt_RankText(ranks[6], mode, 6);
+            b = Receipt_RankText(ranks[0], mode, 0);
+            c = Receipt_RankText(ranks[7], mode, 7);
+            d = Receipt_RankText(ranks[1], mode, 1);
+            sprintf(row, sScoreReceiptFormats[line].format, Sci2Card_GetReceiptStringEntry(key7 * 2 + 16), a, b, c, d);
+        }
+        if (g_receiptHighlightLine == line) highlight = 1;
+        strcat(output, row);
+        strcat(output, "\r");
+        line++;
+        break;
+    case 8:
+        memset(row, 0, sizeof(row));
+        {
+            unsigned char mode;
+            unsigned char ranks[8];
+            const char *a;
+            const char *b;
+            const char *c;
+            const char *d;
+            int i;
+            key8 = 0;
+            mode = 0;
+            for (i = 0; i < 8; i++) ranks[i] = 0;
+            Sci2Card_PopulateRankRowByMode(&key8, ranks, &mode);
+            a = Receipt_RankText(ranks[2], mode, 2);
+            b = Receipt_RankText(ranks[3], mode, 3);
+            c = Receipt_RankText(ranks[4], mode, 4);
+            d = Receipt_RankText(ranks[5], mode, 5);
+            sprintf(row, sScoreReceiptFormats[line].format, Sci2Card_GetReceiptStringEntry(key8 * 2 + 17), a, b, c, d);
+        }
+        if (g_receiptHighlightLine == line) highlight = 1;
+        strcat(output, row);
+        strcat(output, "\r");
+        line++;
+        break;
+    case 9:
+        final = 1;
+        if (g_cardSaveMode == 0) {
+            PlayerData *player;
+            char *record;
+            memset(row, 0, sizeof(row));
+            if (g_receiptHighlightLine == line) highlight = 1;
+            player = &g_playerData;
+            TaPassword_Clear();
+            record = TaPassword_GetSavedText();
+            if (record == 0) {
+                TaPassword_Build(player, player->character, player->kart, player->ccClass,
+                    player->cup, player->longRound, player->reverse, GetCoinMilage(player),
+                    player->title, player->titleParam, player->titleName, 0, player->raceTime / 1000.0f);
+                record = TaPassword_GetText();
+            }
+            if (record != 0) {
+                sprintf(row, " %s", record);
+                strcat(output, row);
+            }
+            line++;
+        } else
+            line++;
+        break;
+    default:
+        return line;
+    }
+    Sci2Card_SendCmdRegister_p1(card, output, (unsigned char)(sScoreReceiptFormats[line - 1].line + 1), final, highlight);
+    return line;
 }
 
 /* ==== game/Sci2Card_WriteTrackData.c (0x80095c5c) ==== */
-extern int g_cardReceiptMode;
-extern int g_cardReceiptLine;
-extern unsigned char g_cardCmdResult;
 static inline void Sci2Card_SetFailCode_p2(void) {
     void *card = Sci2Card_Singleton_Get();
     unsigned char status1;

@@ -17,7 +17,7 @@
 /* One row of the course texture tables: an id and five texture names. */
 typedef struct CourseTexRow {
     int id;
-    void *tex[5];
+    char *lines[5];
 } CourseTexRow;
 
 
@@ -198,34 +198,34 @@ const char *g_langTexts[0xA0][2] = {
 /* text only: a string pool (strings back to back, the code points into it) */
 /* text only: a string pool (strings back to back, the code points into it) */
 const CourseTexRow g_courseTexRowsRegion0[8] = {
-    { 0x1, { (void *)"巨大スイカをゴールまで運ぼう！", (void *)"距離に応じてマリオコインをゲット！", 0, 0, 0 } },
-    { 0x1, { (void *)"ノコノコをハンマーで退治しよう！", (void *)"退治した数だけマリオコインをゲット！", 0, 0, 0 } },
-    { 0x1, { (void *)"バック走行でゴールをめざそう！", (void *)"タイムに応じてマリオコインをゲット！", 0, 0, 0 } },
-    { 0x1, { (void *)"ワナをジャンプでよけてゴールをめざせ！", (void *)"タイムに応じてマリオコインをゲット！", 0, 0, 0 } },
-    { 0x1, { (void *)"炎をジャンプでよけ、", (void *)"4本の柱をミサイルで壊そう！", 0, 0, 0 } },
-    { 0x2, { (void *)"ロボマリオより先にゴールしろ！", (void *)"ロボマリオに勝てばマリオコインゲット！", 0, 0, 0 } },
-    { 0x1, { (void *)"コインをたくさんあつめよう！", (void *)"コイン5枚でマリオコイン1枚ゲット！", 0, 0, 0 } },
-    { 0x1, { (void *)"ジャンプ台で勢いよくジャンプ！", (void *)"距離に応じてマリオコインをゲット！", 0, 0, 0 } }
+    { 0x1, { "巨大スイカをゴールまで運ぼう！", "距離に応じてマリオコインをゲット！", 0, 0, 0 } },
+    { 0x1, { "ノコノコをハンマーで退治しよう！", "退治した数だけマリオコインをゲット！", 0, 0, 0 } },
+    { 0x1, { "バック走行でゴールをめざそう！", "タイムに応じてマリオコインをゲット！", 0, 0, 0 } },
+    { 0x1, { "ワナをジャンプでよけてゴールをめざせ！", "タイムに応じてマリオコインをゲット！", 0, 0, 0 } },
+    { 0x1, { "炎をジャンプでよけ、", "4本の柱をミサイルで壊そう！", 0, 0, 0 } },
+    { 0x2, { "ロボマリオより先にゴールしろ！", "ロボマリオに勝てばマリオコインゲット！", 0, 0, 0 } },
+    { 0x1, { "コインをたくさんあつめよう！", "コイン5枚でマリオコイン1枚ゲット！", 0, 0, 0 } },
+    { 0x1, { "ジャンプ台で勢いよくジャンプ！", "距離に応じてマリオコインをゲット！", 0, 0, 0 } }
 };
 const CourseTexRow g_courseTexRowsCard[8] = {
-    { 0x3, { (void *)"Roll giant watermelon", (void *)"to the goal! Get Mario", (void *)"coin by the distance!", 0, 0 } },
-    { 0x3, { (void *)"Beat down KOOPAS using", (void *)"a hammer! Get Mario", (void *)"coin by Number of KO!", 0, 0 } },
-    { 0x2, { (void *)"Reach the Goal driving", (void *)"backward! Get Mario", (void *)"coin by time record.", 0, 0 } },
-    { 0x3, { (void *)"Jump over traps to", (void *)"goal! Get Mario", (void *)"coin by time record.", 0, 0 } },
-    { 0x3, { (void *)"Leap the flames", (void *)"and destroy the poles", (void *)"4 times with missiles.", 0, 0 } },
-    { 0x4, { (void *)"Reach the goal faster", (void *)"than Robo Mario! Win", (void *)"and get Mario coin!", 0, 0 } },
-    { 0x5, { (void *)"Collect coins!", (void *)"Get 1 Mario coin", (void *)"for 5 coins!", 0, 0 } },
-    { 0x6, { (void *)"Run up and jump!", (void *)"Get Mario coin", (void *)"by the distance!", 0, 0 } }
+    { 0x3, { "Roll giant watermelon", "to the goal! Get Mario", "coin by the distance!", 0, 0 } },
+    { 0x3, { "Beat down KOOPAS using", "a hammer! Get Mario", "coin by Number of KO!", 0, 0 } },
+    { 0x2, { "Reach the Goal driving", "backward! Get Mario", "coin by time record.", 0, 0 } },
+    { 0x3, { "Jump over traps to", "goal! Get Mario", "coin by time record.", 0, 0 } },
+    { 0x3, { "Leap the flames", "and destroy the poles", "4 times with missiles.", 0, 0 } },
+    { 0x4, { "Reach the goal faster", "than Robo Mario! Win", "and get Mario coin!", 0, 0 } },
+    { 0x5, { "Collect coins!", "Get 1 Mario coin", "for 5 coins!", 0, 0 } },
+    { 0x6, { "Run up and jump!", "Get Mario coin", "by the distance!", 0, 0 } }
 };
 const CourseTexRow g_courseTexRowsNoCard[8] = {
-    { 0x3, { (void *)"Roll the giant", (void *)"watermelon to goal", (void *)"within %d seconds!", 0, 0 } },
-    { 0x3, { (void *)"Beat down %d KOOPAS", (void *)"using a hammer within", (void *)"%d seconds.", 0, 0 } },
-    { 0x2, { (void *)"Reach the Goal", (void *)"driving backward ", (void *)"within %d seconds.", 0, 0 } },
-    { 0x3, { (void *)"Jump over MONSTERS", (void *)"within %d seconds.", (void *)g_emptyString, 0, 0 } },
-    { 0x3, { (void *)"Leap the flames", (void *)"and destroy the poles", (void *)"4 times with missiles.", 0, 0 } },
-    { 0x4, { (void *)"Reach the goal faster", (void *)"than Robo Mario! Watch", (void *)"for missile attacks.", 0, 0 } },
-    { 0x5, { (void *)"Collect %d coins", (void *)"within %d seconds.", (void *)g_emptyString, 0, 0 } },
-    { 0x6, { (void *)"Run up and jump", (void *)"%d meters!", (void *)g_emptyString, 0, 0 } }
+    { 0x3, { "Roll the giant", "watermelon to goal", "within %d seconds!", 0, 0 } },
+    { 0x3, { "Beat down %d KOOPAS", "using a hammer within", "%d seconds.", 0, 0 } },
+    { 0x2, { "Reach the Goal", "driving backward ", "within %d seconds.", 0, 0 } },
+    { 0x3, { "Jump over MONSTERS", "within %d seconds.", (char *)g_emptyString, 0, 0 } },
+    { 0x3, { "Leap the flames", "and destroy the poles", "4 times with missiles.", 0, 0 } },
+    { 0x4, { "Reach the goal faster", "than Robo Mario! Watch", "for missile attacks.", 0, 0 } },
+    { 0x5, { "Collect %d coins", "within %d seconds.", (char *)g_emptyString, 0, 0 } },
+    { 0x6, { "Run up and jump", "%d meters!", (char *)g_emptyString, 0, 0 } }
 };
 const int g_cupModelResources[8][2] = {
     { -1, -1 },
@@ -624,14 +624,14 @@ void *Course_GetTexture(int course, int kind, int lang)
     }
     if (!g_backupData.region) {
         row = g_courseTexRowsRegion0;
-        return row[idx].tex[kind];
+        return row[idx].lines[kind];
     }
     if (IsCardValid() == 1) {
         row = g_courseTexRowsCard;
-        return row[idx].tex[kind];
+        return row[idx].lines[kind];
     }
     row = g_courseTexRowsNoCard;
-    return row[idx].tex[kind];
+    return row[idx].lines[kind];
 }
 
 

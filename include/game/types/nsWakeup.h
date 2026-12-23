@@ -45,8 +45,8 @@ extern "C" {
 extern void *__vt__Q28nsWakeup11clInterface[], *__vt__Q28nsWakeup15clButtonChecker[];
 extern CardTextLine CardTaskChecks_data_803FE480[][2];
 extern CardTextLine CardTaskWaitInput_DrawByButtons_data_803FE5FC[][2];
-extern const void *const g_cameraCheckerTexts[64];
-extern const void *const g_printerCheckerTexts[26];
+extern const CardTextLine g_cameraCheckerTexts[8];
+extern const char *const g_printerCheckerTexts[26];
 extern BackupData g_backupData;
 extern const char kMsgChecking[];
 extern const char  lbl_80312DEC[], lbl_80312DFC[], lbl_80312E1C[], CardTaskPrintJob_StepNoCardPrinter_rodata_80312E40[];

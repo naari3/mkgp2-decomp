@@ -8,8 +8,6 @@ C_REGION_BEGIN
  */
 C_REGION_END
 #pragma cplusplus on
-extern "C" {
-}
 
 #include "game/types/TerrainTri.h"
 
@@ -188,8 +186,6 @@ C_REGION_BEGIN
  */
 C_REGION_END
 #pragma cplusplus on
-extern "C" {
-}
 
 extern "C" unsigned char Terrain_GetGroundHeight(float *pos, float *outHeight, float *outNormal, unsigned int *outAttr)
 {
@@ -254,8 +250,6 @@ C_REGION_BEGIN
  */
 C_REGION_END
 #pragma cplusplus on
-extern "C" {
-}
 
 #include "game/types/TerrainStepper.h"
 #include "game/types/Vec3.h"

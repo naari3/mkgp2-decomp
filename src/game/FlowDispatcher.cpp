@@ -120,7 +120,6 @@ int clRom_GetActiveCount();
 int cLNormal3DWrap_Mgr_GetPeakActiveCount();
 void MemoryHeap_GetStats(void *, int *, int *, int *);
 #include "game/OSAlloc_Game.h"
-extern const char *const lbl_806D2260;
 extern PlayerData g_playerData;
 void DebugOverlay_DumpPcbState();
 void DebugOverlay_KartPhysicsForLocalPlayer();

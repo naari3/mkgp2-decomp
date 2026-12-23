@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
 """repeat_decls.py FILE...: drop later file-scope prototypes of a function already
 declared earlier in the file with the same return and parameter types
-(names, `void` and `extern`/`extern "C"` ignored). Skips #if blocks and
+(names, `void` and `extern`/`extern "C"` ignored), and repeated identical
+`extern` data declarations. Skips #if blocks and
 lines inside braces other than extern "C" { }.
 
 For merged units, whose pieces each declared what they called (the
 header-based tools/dup_decls.py does not see these). MWCC takes the
 linkage of a redeclaration that clang refuses, so build, check the sha
 and run tools/host_check.py after it. Empty `extern "C" { }` blocks it
-leaves are removed."""
+leaves are removed.
+
+Not everything is free: in Terrain.c the second `extern const float
+lbl_806D2388;` (and its neighbours) cannot go, the code changes without
+it (12-23). Check the sha after every run."""
 import re,sys
 KW={'const','unsigned','signed','int','char','short','long','float','double','void','struct','volatile','bool'}
 def norm_param(p):
@@ -50,10 +55,12 @@ def run(p):
         elif re.match(r'#\s*endif', s):
             depth -= 1
         top = brace == 0 or (brace == 1 and in_c)
-        if (depth == 0 and top and l and not l[0].isspace() and l.endswith(');')
-                and '=' not in l
+        if (depth == 0 and top and l and not l[0].isspace()
+                and (l.endswith(');') or l.startswith('extern')) and '=' not in l
                 and not l.startswith(('return', '#', 'typedef', 'static', 'inline'))):
             r = sig(l)
+            if not r and re.match(r'^extern\s+(?:"C"\s+)?[^(){}=]*;\s*$', l):
+                r = ('data:' + re.sub(r'\s+', ' ', re.sub(r'^extern\s+(?:"C"\s+)?', '', l)).strip(), ())
             if r:
                 name, sg = r
                 if seen.get(name) == sg:
