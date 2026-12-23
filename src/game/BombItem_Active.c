@@ -53,7 +53,7 @@ static inline void Item_BounceOffWall_ByValue(float x, float y, ItemObject *self
 #endif
 extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *landed, int *hit);
 #ifdef __MWERKS__
-extern void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, int kind);
+#include "game/DrawEffectCallbacks.h"
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void DrawEffect_ItemHitBurst_Spawn(Vec *, Vec *, int);

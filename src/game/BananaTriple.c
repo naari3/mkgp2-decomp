@@ -240,7 +240,7 @@ extern "C" {
 extern float AngleStepTowards_Shortest(float cur, float target, float step);
 extern float BuildOrientationFromYaw(float yaw);
 #ifdef __MWERKS__
-extern void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, int kind);
+#include "game/DrawEffectCallbacks.h"
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void DrawEffect_ItemHitBurst_Spawn(Vec *, Vec *, int);

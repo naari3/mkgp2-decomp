@@ -173,7 +173,7 @@ static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *se
 extern void ItemHitRegistry_AddEntry(ItemObject *self);
 extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int id, int flag);
 #ifdef __MWERKS__
-extern void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, int kind);
+#include "game/DrawEffectCallbacks.h"
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void DrawEffect_ItemHitBurst_Spawn(Vec *, Vec *, int);
