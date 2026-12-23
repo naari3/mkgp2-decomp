@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/Item.h"
@@ -13,28 +14,21 @@
 #endif
 extern void SoundMgr_PlaySE_Positional(int id, Vec *pos, int a);
 
-static inline void ItemObject_TickTimer(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
-
 void Item_Tick_Bero(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     Vec pos;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x75);
         self->sprite.animated = 0;
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         w->u00.directHit = 0;
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 0);
-        self->state = 1;
-    case 1:
+        self->state = ITEM_STATE_ACTIVE;
+    case ITEM_STATE_ACTIVE:
         if (w->u00.directHit) {
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 1.0f);

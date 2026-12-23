@@ -1,6 +1,7 @@
 #include "game/voice/RaceVoice.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/types/ItemBendParam.h"
@@ -56,7 +57,7 @@ static void Item_KannsyakuDama_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.0f, 0.0f)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -75,7 +76,7 @@ static void Item_KannsyakuDama_TetherToKart(ItemObject *self, ItemWorkCommon *su
     }
     if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.0f, 0.0f, self, &sub->u14.tether)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -97,7 +98,7 @@ static void Item_KannsyakuDama_Fall(ItemObject *self, ItemWorkCommon *sub)
         self->sprite.alpha = self->sprite.alpha - 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -191,7 +192,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
         bias = self->position;
         Item_ComputeBiasedTargetPos(&self->position, &bias, sub->target);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 0;
         return;
@@ -200,7 +201,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
         sub->target = ItemTracker_GetTargetKart(self);
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 3;
         return;
@@ -217,12 +218,12 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
         self->hitState = 0;
         if ((signed char)self->hitSource == 1) {
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 4;
             return;
         }
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 6;
         return;
@@ -255,7 +256,7 @@ void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub)
         } else {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 9;
             return;
@@ -283,13 +284,6 @@ extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *se
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern unsigned char g_kannsyakuDamaSpriteAnims[4];
 
-static inline void ItemObject_TickTimer(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
-
 void Item_KannsyakuDama_PieceTick(ItemObject *self)
 {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
@@ -301,18 +295,18 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
     int cb;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         self->kind = ITEM_KANNSYAKU_DAMA;
         SpriteSlot_InitNonLoop(&self->sprite, g_kannsyakuDamaSpriteAnims[self->variant]);
         sub->active = 1;
         self->hitPriority = 2;
         self->hitState = 0;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         Item_KannsyakuDama_PieceFlight(self, sub);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (cb = (signed char)self->mode) {
         case 0:
             se0 = self->position;
@@ -326,7 +320,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
                 }
             }
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             break;
         case 3:
@@ -344,7 +338,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
                 }
             }
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             break;
         case 6:
@@ -358,7 +352,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         if (self->variant == 0) {
             ItemObject_DecrementCategoryBudget(self);
         }
@@ -390,7 +384,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self)
     unsigned char *o;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x62);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, lbl_80331628, 0x10, 1);
@@ -402,9 +396,9 @@ void Item_Tick_KannsyakuDama(ItemObject *self)
         if (w->child) {
             w->child->variant = 1;
         }
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         Item_RenderFlyingFromKart(self, w->child, 1, (-0.5f), 0.0f, 0.8f);
         if (w->child) {
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, w->child->sprite.frame);

@@ -6,7 +6,6 @@
 #include "game/types/Sprite.h"
 
 extern "C" {
-extern const float lbl_806D9D28, lbl_806D9D38, lbl_806D9D3C, lbl_806D9D40;
 extern int g_cupId;
 }
 

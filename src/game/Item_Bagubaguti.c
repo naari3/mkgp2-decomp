@@ -1,5 +1,6 @@
 #include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/SpriteSlot.h"
@@ -36,7 +37,7 @@ static void Item_Bagubaguti_Fade(ItemObject *self)
     self->sprite.alpha = self->sprite.alpha - 0.1f;
     if (self->sprite.alpha < 0.0f) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -161,13 +162,6 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub);
 
-static inline void ItemObject_TickTimer(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
-
 void Item_Tick_Bagubaguti(ItemObject *self)
 {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
@@ -175,15 +169,15 @@ void Item_Tick_Bagubaguti(ItemObject *self)
     Vec rot;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         sub->active = 1;
         SpriteSlot_InitNonLoop(&self->sprite, 0x87);
         self->hitPriority = 0;
         self->hitState = 0;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         self->subStep = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case 0:
             switch (self->subStep) {
@@ -212,7 +206,7 @@ void Item_Tick_Bagubaguti(ItemObject *self)
                 case 2:
                     sub->launch = 0;
                     self->sprite.animated = 0;
-                    self->state = 3;
+                    self->state = ITEM_STATE_DONE;
                     self->step = 0;
                     break;
                 }
@@ -224,7 +218,7 @@ void Item_Tick_Bagubaguti(ItemObject *self)
             break;
         }
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->step) {
         case 0:
             self->step++;
@@ -233,7 +227,7 @@ void Item_Tick_Bagubaguti(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);
         return;

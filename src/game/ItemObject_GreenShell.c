@@ -1,6 +1,7 @@
 #include "game/voice/RaceVoice.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/GreenShellWork.h"
 #include "game/types/Vec.h"
 #include "game/KartItem.h"
@@ -143,13 +144,6 @@ static inline void GreenShell_Spin(ItemObject *self, GreenShellWork *w)
     Item_DecayVelocityScalar(self, 1.75f);
 }
 
-static inline void Timer_Tick(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
-
 static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int copyTimer)
 {
     unsigned char *e;
@@ -189,7 +183,7 @@ static inline void GreenShell_Shatter(ItemObject *self, GreenShellWork *w, int c
         break;
     }
     self->sprite.animated = 0;
-    self->state = 3;
+    self->state = ITEM_STATE_DONE;
     self->step = 0;
 }
 
@@ -213,7 +207,7 @@ static void GreenShell_OrbitBack(ItemObject *self, GreenShellWork *w)
     Item_DecayVelocityScalar(self, 1.75f);
     if (Item_OrbitAnchorKart(self, &w->launchPos, w->timers[0], 0.26179934f, 0.26179934f)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -232,7 +226,7 @@ static void GreenShell_TetherToKart(ItemObject *self, GreenShellWork *w)
     }
     if (Item_AdvanceTetherToJoint13(w->spin, 0.087266445f, 0.087266445f, self, &w->groundY)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -284,7 +278,7 @@ static void GreenShell_FadeOnGround(ItemObject *self, GreenShellWork *w)
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -350,7 +344,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
                 SpriteSlot_Container_Free(w->gabyou);
                 w->gabyou = 0;
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 break;
             default:
@@ -435,7 +429,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
                 w->bounces = 0;
             }
             GreenShell_StopRollSE(w);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 0;
             return;
@@ -451,7 +445,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             GreenShell_StopRollSE(w);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 3;
             return;
@@ -471,13 +465,13 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
                 self->velocity.x *= 0.1f;
                 self->velocity.z *= 0.1f;
                 GreenShell_StopRollSE(w);
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 4;
                 return;
             }
             GreenShell_StopRollSE(w);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 6;
             return;
@@ -493,7 +487,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
                 self->hitState = 0;
                 Item_BounceOffWall(0.8f, 0.0f, self, n, 0, 0);
                 GreenShell_StopRollSE(w);
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 7;
                 return;
@@ -503,7 +497,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             GreenShell_StopRollSE(w);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 9;
             return;
@@ -512,7 +506,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             GreenShell_StopRollSE(w);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 5;
             return;
@@ -540,7 +534,7 @@ void ItemObject_Tick_Kind3dTo3f_GreenShell(ItemObject *self)
     GreenShellWork *w = (GreenShellWork *)(self->work);
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_MIDORI_KOURA:
             SpriteSlot_InitNonLoop(&self->sprite, 0x41);
@@ -557,12 +551,12 @@ void ItemObject_Tick_Kind3dTo3f_GreenShell(ItemObject *self)
         if (self->kind == ITEM_GOLD_KOURA) {
             w->spark = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
         }
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         GreenShell_State1_Held(self, w);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 0:
             GreenShell_Rebound(self, w);
@@ -587,7 +581,7 @@ void ItemObject_Tick_Kind3dTo3f_GreenShell(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         if (w->eff != 0) {
             w->eff[0xC9] = 1;
         }
@@ -615,9 +609,9 @@ void ItemObject_Tick_Kind3dTo3f_GreenShell(ItemObject *self)
         }
     }
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
-    Timer_Tick(&w->timers[0]);
-    Timer_Tick(&w->timers[1]);
-    Timer_Tick(&w->timers[2]);
-    Timer_Tick(&w->timers[3]);
+    ItemObject_TickTimer(&w->timers[0]);
+    ItemObject_TickTimer(&w->timers[1]);
+    ItemObject_TickTimer(&w->timers[2]);
+    ItemObject_TickTimer(&w->timers[3]);
 }
 

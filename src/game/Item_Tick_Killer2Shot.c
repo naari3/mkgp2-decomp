@@ -4,6 +4,7 @@
 #include "game/voice/RaceVoice.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/KartItem.h"
@@ -21,13 +22,6 @@ extern void Item_SpawnGroundExplosionAndFX(ItemObject *self);
 extern void Effect_Res76_MatrixSource_Init(void);
 extern int ItemCollision_Check(ItemObject *self);
 
-static inline void ItemObject_TickTimer(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
-
 extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
 
 static void Item_Killer2Shot_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
@@ -44,7 +38,7 @@ static void Item_Killer2Shot_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
     }
     if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.tether)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -62,7 +56,7 @@ static void Item_Killer2Shot_Fade(ItemObject *self, ItemWorkCommon *sub)
         self->sprite.alpha = self->sprite.alpha - 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
         }
     }
@@ -123,12 +117,12 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
             sub->u00.directHit = 0;
         }
         if (collision != 4) {
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 0;
             return;
         }
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 3;
         return;
@@ -156,7 +150,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 4;
         return;
@@ -165,7 +159,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 7;
         return;
@@ -173,7 +167,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 9;
     }
@@ -205,18 +199,18 @@ void Item_Tick_Killer2Shot(ItemObject *self)
     unsigned char *o;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         self->kind = 0x70;
         SpriteSlot_InitNonLoop(&self->sprite, 0x6B);
         self->sprite.flags = 4;
         self->hitPriority = 4;
         self->hitState = 0;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         Item_Killer2Shot_Fly(self, sub);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 0:
             switch (self->step) {
@@ -238,7 +232,7 @@ void Item_Tick_Killer2Shot(ItemObject *self)
                     *(int *)(o + 0x184) = (int)sub->driver;
                 }
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
             } else {
                 hitVel = sub->anchor;
@@ -258,7 +252,7 @@ void Item_Tick_Killer2Shot(ItemObject *self)
                 *(int *)(o + 0x184) = (int)sub->driver;
             }
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             break;
         case 7:
@@ -269,7 +263,7 @@ void Item_Tick_Killer2Shot(ItemObject *self)
                 *(int *)(o + 0x184) = (int)sub->driver;
             }
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             break;
         case 9:
@@ -277,7 +271,7 @@ void Item_Tick_Killer2Shot(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         DrawEffect_Free(sub->fx);
         sub->fx = 0;
         SpriteSlot_Container_Free(self);

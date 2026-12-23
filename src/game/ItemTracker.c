@@ -156,10 +156,10 @@ void ItemObject_WritePositionTo(ItemObject *item, const Vec *position)
     }
 }
 
-void ItemObject_SetDirection(ItemObject *item, const Vec *direction)
+void ItemObject_SetDirection(ItemObject *item, Vec direction)
 {
     if (item != 0) {
-        Vec3_Copy(&item->common.dir, direction);
+        Vec3_Copy(&item->common.dir, &direction);
     }
 }
 

@@ -13,17 +13,17 @@ void TornadoLaunch_Tick(ItemObject *self)
     ItemWorkCommon *work = &self->common;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x4e);
         self->hitPriority = 4;
         self->hitState = 0;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         /* fall through */
-    case 1:
+    case ITEM_STATE_ACTIVE:
         TornadoItem_TickActive(self, work);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 3:
             TornadoLaunch_Tether(self, work);
@@ -42,7 +42,7 @@ void TornadoLaunch_Tick(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);
         return;

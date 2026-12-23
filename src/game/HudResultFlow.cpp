@@ -11,9 +11,9 @@ clSceneInterface *clRsContinueTA_Create();
 }
 clResultType01::clResultType01() {
     CalcEarnedCoins();
-    if (g_raceEnded == 1) this->state=0;
-    else if (has_title_changed() == 1) this->state=1;
-    else this->state=2;
+    if (g_raceEnded == 1) this->state=RESULT_ACCOLADE;
+    else if (has_title_changed() == 1) this->state=RESULT_GET_TITLE;
+    else this->state=RESULT_COIN_MILAGE;
     Enter(this->state);
 }
 clResultType01::~clResultType01() {}
@@ -21,22 +21,22 @@ void clResultType01::Enter(unsigned int state) {
     if (!this->child) {
         RoundResult_UpdateShowResult(RoundResult_GetInstance());
         switch (state) {
-        case 0:
+        case RESULT_ACCOLADE:
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,ClSound_GetBgmVolume()); }
             this->child=clCSSceneAccoladeTA_Create(); break;
-        case 1:
+        case RESULT_GET_TITLE:
             FlashFx_Show(g_flashFx);
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,ClSound_GetBgmVolume()); }
             this->child=clCSSceneGetTitle_Create(); break;
-        case 2:
+        case RESULT_COIN_MILAGE:
             FlashFx_Show(g_flashFx);
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,ClSound_GetBgmVolume()); }
             this->child=clCSSceneCoinMilage_Create(); break;
-        case 4:
+        case RESULT_CONTINUE:
             FlashFx_Restart(g_flashFx);
             if (!clStream_IsPlaying(1)) { ClSound_PlayBgmStream(1,0); clStream_setVolume(1,ClSound_GetBgmVolume()); }
             this->child=clRsContinueTA_Create(); break;
-        case 6:
+        case RESULT_GAME_OVER:
             if (clStream_IsPlaying(1)) clStream_stop(1);
             RoundResult_Destroy(); this->child=new clGameOver; break;
         default: this->child=0; break;
@@ -46,15 +46,15 @@ void clResultType01::Enter(unsigned int state) {
 void clResultType01::Leave(unsigned int state) {
     if (this->child) {
         switch (state) {
-        case 0: this->state=2; break;
-        case 1: this->state=2; FlashFx_Hide(g_flashFx); break;
-        case 2: this->state=4; FlashFx_Hide(g_flashFx); break;
-        case 4:
-            if (!g_continueChosen) this->state=6; else this->state=-1;
+        case RESULT_ACCOLADE: this->state=RESULT_COIN_MILAGE; break;
+        case RESULT_GET_TITLE: this->state=RESULT_COIN_MILAGE; FlashFx_Hide(g_flashFx); break;
+        case RESULT_COIN_MILAGE: this->state=RESULT_CONTINUE; FlashFx_Hide(g_flashFx); break;
+        case RESULT_CONTINUE:
+            if (!g_continueChosen) this->state=RESULT_GAME_OVER; else this->state=RESULT_NONE;
             FlashFx_FadeOut(g_flashFx); break;
-        case 6: this->state=-1; break;
+        case RESULT_GAME_OVER: this->state=RESULT_NONE; break;
         }
-        if (this->state == -1 && clStream_IsPlaying(1)) clStream_stop(1);
+        if (this->state == RESULT_NONE && clStream_IsPlaying(1)) clStream_stop(1);
         if (this->child) { this->child->Destroy(); this->child=0; }
     }
 }

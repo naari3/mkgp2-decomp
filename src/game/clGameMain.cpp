@@ -1,3 +1,4 @@
+#include "game/objtable/ZoneTable.h"
 /* clGameMain: the race game mode job (clJobRunner) and the race scene globals
  * around it. One original translation unit (0x800A07B4..0x800A0BE8): the
  * five former units GameModeBase_FrameUpdate2.cpp, GameModeBase.cpp,
@@ -34,7 +35,6 @@ extern void RankLog_UpdatePerFrame(void *);
 extern void *g_rankLog;
 extern struct clObjCollChecker *g_objCollChecker;
 #include "game/Backup.h"
-extern void ZoneTable_Destroy(void);
 extern void HSD_FObjForceLinearInterp(int);
 extern PlayerData g_playerData;
 extern int g_tamagoPickCursor;
@@ -47,7 +47,6 @@ extern void card_force_backup_now(void);
 #include "game/clDrawManager.h"
 extern void PlayStats_AccumulateCcClassPlay(void);
 #include "game/PlayStats.h"
-extern void ZoneTable_Create(void);
 #include "game/PathCursor.h"
 extern void *CourseData_GetDefaultPathKey(void *);
 }

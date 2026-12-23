@@ -6,6 +6,12 @@
  * colour constants come out in source order (.sdata2 0x806D28A8..0x806D28C8). */
 /* --- owned .data 0x803F7798..0x803F984C (tools/own_data.py) --- */
 #include "game/types/hsd_desc.h"
+#include "game/types/GXColor.h"
+#include "game/MemoryManager_Alloc.h"
+#include "game/types/TornadoEffect.h"
+#include "game/types/clNormal3D.h"
+
+extern "C" {
 extern unsigned char g_kartItemFlashImage[];
 /* The flash material: a 128x128 CMPR image and its HSD descriptors. */
 BuiltinImageDesc g_kartItemFlashImageDesc = {
@@ -548,7 +554,7 @@ BuiltinMObjDesc g_kartItemFadeMObjDesc = {
  */
 
 /* The callbacks take nothing (Pre), the TEV stage (Post) or the stage and a
- * channel (Mode1_Post). */
+ * channel (Mode1_Post); the Post ones are cast to the common type. */
 typedef void (*KartItemRenderCb)();
 
 typedef struct KartItemRender {
@@ -569,14 +575,6 @@ extern void DVDLoad_AsyncStart(KartItemRenderCb post, KartItemRenderCb pre, int 
 extern void DVDLoad_AsyncStop(void);
 extern void HSD_MObjSetOverride(void *sound);
 
-#include "game/types/GXColor.h"
-
-typedef struct VisualEffectHolder {
-    unsigned char pad_00[0x10];
-    void *drawEffect;
-    unsigned char pad_14[0xA8 - 0x14];
-    void *object;
-} VisualEffectHolder;
 
 extern void GXSetTevOrder(int stage, int coord, int map, int color);
 extern void GXSetTevColor(int reg, GXColor color);
@@ -588,20 +586,19 @@ extern void HSD_MObjSetTevStageCallback(int arg);
 extern void DrawEffect_ReleaseCallbackResources(void *drawEffect);
 extern void HSD_MObjClearOverride(void);
 extern void Object_DtorWithGXSync(void *object, int flag);
-#include "game/MemoryManager_Alloc.h"
-
-VisualEffectHolder *VisualEffectHolder_Dtor(VisualEffectHolder *holder, short flag)
-{
-    if (holder != 0) {
-        DrawEffect_ReleaseCallbackResources(holder->drawEffect);
-        HSD_MObjClearOverride();
-        Object_DtorWithGXSync(holder->object, 1);
-        if (flag > 0) {
-            MemoryManager_TimedFree(holder);
-        }
-    }
-    return holder;
 }
+
+inline TEVec3::~TEVec3() {}
+
+/* The kart's visual controller is destroyed here (VisualEffectHolder_Dtor):
+ * the draw effect lets go of its callbacks and the tornado model goes. */
+TornadoEffect::~TornadoEffect() {
+    DrawEffect_ReleaseCallbackResources(effect);
+    HSD_MObjClearOverride();
+    delete model;
+}
+
+extern "C" {
 
 void KartItem_RenderCb_Mode1_Post(int stage, unsigned int channel)
 {
@@ -718,10 +715,8 @@ void KartItem_RenderCb_DefaultCycle_Pre(void)
 void KartItem_RenderCb_Mode7_Post(int stage) {
     static const GXColor color1 = { 0x00, 0x00, 0x00, 0x00 };
     static const GXColor color2 = { 0x64, 0x64, 0x64, 0x00 };
-    GXColor tmp;
-
     GXSetTevOrder(stage, 0xFF, 0x100, 6);
-    tmp = color2;
+    GXColor tmp = color2;
     GXSetTevColor(1, color1);
     GXSetTevColor(2, tmp);
     GXSetTevColorIn(stage, 0, 2, 4, 0xF);
@@ -738,35 +733,35 @@ void KartItem_DispatchEffectRenderByState(KartItemRender *item)
     if (item->state128 != 10) {
         if (item->cycle138 > 0) {
             if (item->cycle138 % 6 <= 3) {
-                DVDLoad_AsyncStart(KartItem_RenderCb_DefaultCycle_Post, KartItem_RenderCb_DefaultCycle_Pre,
+                DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_DefaultCycle_Post, (KartItemRenderCb)KartItem_RenderCb_DefaultCycle_Pre,
                                    item->arg04);
             }
         } else {
             switch (item->mode124) {
             case 1:
                 if (item->phase130 % 8 <= 4) {
-                    DVDLoad_AsyncStart(KartItem_RenderCb_Mode1_Post, KartItem_RenderCb_Mode1_Pre, item->arg04);
+                    DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode1_Post, (KartItemRenderCb)KartItem_RenderCb_Mode1_Pre, item->arg04);
                 }
                 break;
             case 2:
-                DVDLoad_AsyncStart(KartItem_RenderCb_Mode2or4_Post, KartItem_RenderCb_Mode2or4_Pre, item->arg04);
+                DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode2or4_Post, (KartItemRenderCb)KartItem_RenderCb_Mode2or4_Pre, item->arg04);
                 break;
             case 3:
-                DVDLoad_AsyncStart(KartItem_RenderCb_Mode3_Post, KartItem_RenderCb_Mode3_Pre, item->arg04);
+                DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode3_Post, (KartItemRenderCb)KartItem_RenderCb_Mode3_Pre, item->arg04);
                 break;
             case 4:
-                DVDLoad_AsyncStart(KartItem_RenderCb_Mode2or4_Post, KartItem_RenderCb_Mode2or4_Pre, item->arg04);
+                DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode2or4_Post, (KartItemRenderCb)KartItem_RenderCb_Mode2or4_Pre, item->arg04);
                 break;
             case 5:
-                DVDLoad_AsyncStart(KartItem_RenderCb_Mode5_Post, KartItem_RenderCb_Mode5_Pre, item->arg04);
+                DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode5_Post, (KartItemRenderCb)KartItem_RenderCb_Mode5_Pre, item->arg04);
                 break;
             case 6:
-                DVDLoad_AsyncStart(KartItem_RenderCb_Mode6_Post, KartItem_RenderCb_Mode6_Pre, item->arg04);
+                DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode6_Post, (KartItemRenderCb)KartItem_RenderCb_Mode6_Pre, item->arg04);
                 break;
             default:
                 if (item->pending140 > 0) {
                     item->mode124 = 7;
-                    DVDLoad_AsyncStart(KartItem_RenderCb_Mode7_Post, KartItem_RenderCb_Mode7_Pre, 0);
+                    DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode7_Post, (KartItemRenderCb)KartItem_RenderCb_Mode7_Pre, 0);
                 }
                 break;
             }
@@ -816,4 +811,6 @@ void KartItem_FlushPendingRender(KartItemRender *item)
             HSD_MObjSetOverride(0);
         }
     }
+}
+
 }

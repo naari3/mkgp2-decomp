@@ -325,7 +325,7 @@ game/NamCam.c:
 	.sbss       start:0x806D1070 end:0x806D1080
 	.sdata2     start:0x806D26B8 end:0x806D26C8
 
-game/ISESlot.c:
+game/ISESlot.cpp:
 	extab       start:0x80006888 end:0x800068D0
 	extabindex  start:0x80020138 end:0x800201A4
 	.text       start:0x80049940 end:0x80049F3C
@@ -366,7 +366,7 @@ game/KartEffectFadeTransit.c:
 	.text       start:0x80056150 end:0x80056388
 	.sdata2     start:0x806D2890 end:0x806D28A8
 
-game/KartItemRender.c:
+game/KartItemRender.cpp:
 	extab       start:0x80007564 end:0x800075FC
 	extabindex  start:0x80020708 end:0x800207EC
 	.text       start:0x80056388 end:0x80056CB0
@@ -3030,9 +3030,6 @@ game/clFlowCup.c:
 	.sdata      start:0x806CFDE0 end:0x806CFDF0
 	.sdata2     start:0x806D9C68 end:0x806D9D08
 
-game/autodata/sdata2_806D9D08.c:
-	.sdata2     start:0x806D9D08 end:0x806D9DB0
-
 game/clFlowRound.c:
 	extab       start:0x8001457C end:0x80014720
 	extabindex  start:0x80027E30 end:0x80027E6C
@@ -3040,6 +3037,7 @@ game/clFlowRound.c:
 	.rodata     start:0x8039B308 end:0x8039B3C8
 	.data       start:0x8049AE70 end:0x8049AFD0
 	.sdata      start:0x806CFDF0 end:0x806CFE08
+	.sdata2     start:0x806D9D08 end:0x806D9DB0
 
 game/clFlowRoulette.cpp:
 	extab       start:0x80014720 end:0x8001482C
@@ -3404,9 +3402,6 @@ game/TextRenderer_Draw.cpp:
 	.sbss       start:0x806D1978 end:0x806D1980
 	.sdata2     start:0x806DA738 end:0x806DA778
 
-game/autodata/sdata2_806DA778.c:
-	.sdata2     start:0x806DA778 end:0x806DA7D8
-
 game/TextDraw_ReleaseGlyphs.cpp:
 	extab       start:0x800176D0 end:0x800176E0
 	extabindex  start:0x800290C0 end:0x800290D8
@@ -3429,18 +3424,12 @@ game/CollisionFile.cpp:
 	.sbss       start:0x806D19A8 end:0x806D19B0
 
 game/ModelBank.cpp:
-	extab       start:0x800176F8 end:0x80017738
-	extabindex  start:0x800290FC end:0x80029114
-	.text       start:0x801F9AAC end:0x801F9CA8
-	.rodata     start:0x803BF440 end:0x803BFB30
-
-game/ItemModelSet.cpp:
-	extab       start:0x80017738 end:0x80017790
-	extabindex  start:0x80029114 end:0x8002912C
-	.text       start:0x801F9CA8 end:0x801F9F04
-	.rodata     start:0x803BFB30 end:0x803BFB90
+	extab       start:0x800176F8 end:0x80017790
+	extabindex  start:0x800290FC end:0x8002912C
+	.text       start:0x801F9AAC end:0x801F9F04
+	.rodata     start:0x803BF440 end:0x803BFB90
 	.data       start:0x804EB6B0 end:0x804EBD68
-	.sdata2     start:0x806DA7D8 end:0x806DA7E0
+	.sdata2     start:0x806DA778 end:0x806DA7E0
 
 game/autodata/sdata2_806DA7E0.c:
 	.sdata2     start:0x806DA7E0 end:0x806DA830
@@ -4056,16 +4045,11 @@ game/KartVariantBindings.cpp:
 	.data       start:0x804EE5D8 end:0x804EE618
 
 game/ItemAliasSprite.c:
-	extab       start:0x8001CB3C end:0x8001CB6C
-	extabindex  start:0x8002AE00 end:0x8002AE30
-	.text       start:0x8023D2B4 end:0x8023D6D4
+	extab       start:0x8001CB3C end:0x8001CBC4
+	extabindex  start:0x8002AE00 end:0x8002AEB4
+	.text       start:0x8023D2B4 end:0x8023DCEC
 	.rodata     start:0x803DC530 end:0x803E5878
 	.sdata2     start:0x806DB9F0 end:0x806DBDA8
-
-game/ItemTables.c:
-	extab       start:0x8001CB6C end:0x8001CBC4
-	extabindex  start:0x8002AE30 end:0x8002AEB4
-	.text       start:0x8023D6D4 end:0x8023DCEC
 
 game/ItemSelectChildSprite.cpp:
 	extab       start:0x8001CBC4 end:0x8001CD94

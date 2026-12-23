@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Replace literal ids compared with, assigned to or switched on a variable
-by enum names from include/game/GameIds.h.
+by enum names from include/game/GameIds.h (or from the header named by
+the ENUM_HDR environment variable, e.g. a struct's own header; then no
+include is added).
 
   python3 tools/enum_apply.py VAR_REGEX PREFIX FILE...
 
@@ -16,7 +18,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HDR = os.path.join(ROOT, 'include/game/GameIds.h')
+HDR = os.path.join(ROOT, os.environ.get('ENUM_HDR', 'include/game/GameIds.h'))
 NUM = r'(0x[0-9a-fA-F]+|\d+)'
 
 
@@ -105,6 +107,8 @@ def replace_top_cases(body, fn):
 
 
 def add_include(text):
+    if not os.environ.get('ENUM_HDR', 'include/game/GameIds.h').endswith('GameIds.h'):
+        return text  # the struct's own header is already included
     if 'game/GameIds.h' in text:
         return text
     m = re.search(r'^#include[^\n]*\n', text, re.M)

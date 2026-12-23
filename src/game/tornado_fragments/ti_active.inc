@@ -104,7 +104,7 @@ void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
             case 2:
                 work->launch = 0;
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 break;
             default:
@@ -257,7 +257,7 @@ void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
             work->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 3;
             return;
@@ -281,7 +281,7 @@ void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
                 self->velocity.z = self->velocity.z * damp;
             }
             self->rotation.y = BuildOrientationFromYaw(3.141592f + Vec3_ToYaw(&self->velocity));
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 4;
             return;
@@ -299,7 +299,7 @@ void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
             self->rotation.y = BuildOrientationFromYaw(3.141592f + Vec3_ToYaw(&self->velocity));
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 7;
             return;
@@ -322,7 +322,7 @@ void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
                 Item_BendVelocityByGroundProbe(&self->velocity, &bendPos2, Vec3_ToYaw(&self->velocity), Vec3_Magnitude_Wrapper(&self->velocity), (-0.5235987f));
                 ItemTracker_ReleaseLock(self);
                 self->hitState = 0;
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 5;
                 return;
@@ -330,7 +330,7 @@ void TornadoItem_TickActive(ItemObject *self, ItemWorkCommon *work)
         } else {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 9;
         }

@@ -1,6 +1,7 @@
 #include "game/voice/RaceVoice.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/ThrownItemWork.h"
 #include "game/types/Vec.h"
 #include "game/speed_curves.h"
@@ -151,7 +152,7 @@ static inline void Item8010376C_SpawnPieces(ItemObject *self, ThrownItemWork *w)
         }
     }
     SoundMgr_PlaySE_Positional(0x87, self->position, 0);
-    self->state = 3;
+    self->state = ITEM_STATE_DONE;
     self->step = 0;
 }
 
@@ -181,7 +182,7 @@ static void Item_KartPart_OrbitBack(ItemObject *self, ThrownItemWork *w)
     Item_DecayVelocityScalar(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -200,7 +201,7 @@ static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *w)
     }
     if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->u18.groundY)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -232,7 +233,7 @@ static void Item8010376C_Rebound(ItemObject *self, ThrownItemWork *w)
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -266,7 +267,7 @@ static void Item8010376C_GroundFade(ItemObject *self, ThrownItemWork *w)
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.alpha = 0.0f;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -320,7 +321,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             case 2:
                 w->launch = 0;
                 self->sprite.alpha = 0.0f;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 break;
             default:
@@ -376,7 +377,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             } else {
                 w->bounces = 0;
             }
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 0;
             return;
@@ -394,7 +395,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 3;
             return;
@@ -409,12 +410,12 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             if ((signed char)self->hitSource == 1) {
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 4;
                 return;
             }
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 6;
             return;
@@ -423,7 +424,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 7;
             return;
@@ -431,7 +432,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->u18.groundY) && self->subStep == 2) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 9;
             return;
@@ -439,7 +440,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
         if (w->timers[0] == 0 && self->subStep == 2) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 5;
         }
@@ -452,13 +453,6 @@ KartPartScaleKeys g_kartPartScaleKeys[3] = {
     { { 0.0f, 11.0f, 20.0f, 28.0f, 36.0f, 41.0f, 70.0f, 82.0f, 90.0f, 102.0f, 110.0f, 140.0f }, { 1.0f, 2.4396f, 1.381f, 1.7734f, 1.6317f, 1.6995f, 1.6995f, 0.5406f, 1.1039f, 0.8203f, 0.9998f, 1.0f } },
     { { 0.0f, 10.0f, 19.0f, 27.0f, 35.0f, 41.0f, 70.0f, 85.0f, 96.0f, 103.0f, 110.0f, 140.0f }, { 1.0f, 2.6036f, 1.381f, 1.8801f, 1.6317f, 1.7006f, 1.7006f, 0.5498f, 1.1018f, 0.8584f, 1.0002f, 1.0f } }
 };
-
-static inline void Timer_Tick(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
 
 void Item_Tick_KartPart(ItemObject *self)
 {
@@ -474,7 +468,7 @@ void Item_Tick_KartPart(ItemObject *self)
     int k;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_ONBORO_HANDLE:
             SpriteSlot_InitNonLoop(&self->sprite, 0x5A);
@@ -496,12 +490,12 @@ void Item_Tick_KartPart(ItemObject *self)
         if (w->fx != 0) {
             *(int *)(w->fx + 0x10) = self->kind;
         }
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         Item_KartPart_HeldThrown(self, w);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 0:
             Item8010376C_Rebound(self, w);
@@ -526,7 +520,7 @@ void Item_Tick_KartPart(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         if (w->fx != 0) {
             w->fx[0xC9] = 1;
         }
@@ -603,9 +597,9 @@ void Item_Tick_KartPart(ItemObject *self)
         }
     }
     DrawEffect_ApplyScaleAndIntensity(w->fx2, jp, self->scale, self->sprite.alpha);
-    Timer_Tick(&w->timers[0]);
-    Timer_Tick(&w->timers[1]);
-    Timer_Tick(&w->timers[2]);
-    Timer_Tick(&w->timers[3]);
+    ItemObject_TickTimer(&w->timers[0]);
+    ItemObject_TickTimer(&w->timers[1]);
+    ItemObject_TickTimer(&w->timers[2]);
+    ItemObject_TickTimer(&w->timers[3]);
 }
 

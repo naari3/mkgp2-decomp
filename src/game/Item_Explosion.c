@@ -1,5 +1,6 @@
 #include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 #include "game/Item.h"
@@ -21,13 +22,6 @@ extern void SpriteSlot_Container_Free(ItemObject *self);
 
 extern void Effect_DustBurst4_Update(unsigned char *self);
 
-static inline void ItemObject_TickTimer(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
-
 void Item_Tick_BikuuriBallBurst(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
@@ -36,7 +30,7 @@ void Item_Tick_BikuuriBallBurst(ItemObject *self)
     int hit;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         self->scale = 40.0f;
         w->timers[0] = 10;
         ItemTracker_AcquireLock(self);
@@ -47,9 +41,9 @@ void Item_Tick_BikuuriBallBurst(ItemObject *self)
         }
         se = self->position;
         SoundMgr_PlaySE_Positional(0xC4, &se, 0);
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         hit = ItemCollision_Check(self);
         switch (hit) {
         case 0:
@@ -95,7 +89,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
     int hit;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         self->sprite.cls = 0x9B;
         w->active = 1;
         self->sprite.animated = 1;
@@ -120,9 +114,9 @@ void Item_Tick_SwarmCloud(ItemObject *self)
         }
         se = self->position;
         SoundMgr_PlaySE_Positional(0xBC, &se, 0);
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         if (self->kind == 0x67 && w->driver) {
             w->u14.f += 0.02f;
             if (1.0f < w->u14.f) {
@@ -168,11 +162,11 @@ void Item_Tick_SwarmCloud(ItemObject *self)
             Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
             Vec3_Scale(0.2f, &self->velocity, &self->velocity);
             if (hit != 4) {
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 0;
             } else {
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 3;
             }
@@ -187,12 +181,12 @@ void Item_Tick_SwarmCloud(ItemObject *self)
             if ((signed char)self->hitSource == 1) {
                 Vec3_Add_DestFirst(&self->velocity, &self->velocity, &self->hitImpulse);
                 Vec3_Scale(0.2f, &self->velocity, &self->velocity);
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 4;
                 return;
             }
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 6;
             return;
@@ -206,7 +200,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
             return;
         }
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->step) {
         case 0:
             switch (self->mode) {
@@ -236,13 +230,13 @@ void Item_Tick_SwarmCloud(ItemObject *self)
             self->sprite.alpha = self->sprite.alpha - 0.1f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 return;
             }
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         SpriteSlot_Container_Free(self);
         return;
     }
@@ -267,7 +261,7 @@ void Item_Tick_Explosion(ItemObject *self)
     Vec pos;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         self->sprite.cls = 0x9B;
         if (self->kind == 0x63) {
             self->scale = 65.0f;
@@ -295,9 +289,9 @@ void Item_Tick_Explosion(ItemObject *self)
         }
         pos = self->position;
         SoundMgr_PlaySE_Positional(0x60, &pos, 0);
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         if (self->kind == 0x63 && w->timers[0] != 0) {
             Item_PropagateHitToDriversInRadius(self, 0);
         }

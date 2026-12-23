@@ -19,6 +19,7 @@ struct ISESlot {
     /* 0x020 */ struct RaceContextSlot *target;
 #ifdef __cplusplus
     ISESlot();
+    ~ISESlot();
 #endif
 };
 

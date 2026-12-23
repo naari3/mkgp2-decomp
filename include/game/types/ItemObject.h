@@ -60,6 +60,17 @@ struct ItemObject {
     };
 };
 
+/* ItemObject::state, as every item's tick dispatches it: 0 binds the sprite
+ * and moves to 1; 1 runs the item's own behaviour (held, thrown, placed);
+ * 2 runs the reaction that `mode` selects, set by the hit handlers; 3 is
+ * set with sprite.animated = 0 when the item is finished, and is not ticked. */
+enum ItemState {
+    ITEM_STATE_SPAWN = 0,
+    ITEM_STATE_ACTIVE = 1,
+    ITEM_STATE_REACT = 2,
+    ITEM_STATE_DONE = 3
+};
+
 /* The first two values of an item's step and subStep: most item ticks open
  * with `switch (step)` where the first case sets the item up and advances
  * (falling through), and the second only waits for the code after it. */

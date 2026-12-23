@@ -1794,10 +1794,21 @@
     "extabindex_MukadeItem_Dispatch_3839": "@eti_80023E1C"
   },
   "src/game/clFlowRound.c": {
+    "#preserve_comment": "1",
     "__ct__13clFlowProcessFv": "InitializeFrameSelection",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
-    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim"
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
+    "@576": "@etb_8001457C",
+    "@577": "@eti_80027E30",
+    "@667": "@etb_800145E4",
+    "@668": "@eti_80027E3C",
+    "@959": "@etb_800145EC",
+    "@960": "@eti_80027E48",
+    "@983": "@etb_80014604",
+    "@984": "@eti_80027E54",
+    "@1075": "@etb_8001460C",
+    "@1076": "@eti_80027E60"
   },
   "src/game/ItemObjectManager.c": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
@@ -11157,7 +11168,10 @@
     "@910": "@etb_80006840",
     "@911": "@eti_8002009C"
   },
-  "src/game/ISESlot.c": {
+  "src/game/ISESlot.cpp": {
+    "__ct__7ISESlotFv": "ISESlot_Construct",
+    "__dt__7ISESlotFv": "ISESlot_Dtor",
+    "__dl__FPv": "MemoryManager_TimedFree",
     "@91": "@etb_80006888",
     "@92": "@eti_80020138",
     "@106": "@etb_80006890",
@@ -11880,10 +11894,6 @@
     "select_803BFA98": "global:lbl_803BFA98",
     "select_803BFAAC": "global:lbl_803BFAAC"
   },
-  "src/game/ItemModelSet.cpp": {
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__nw__FUl": "Alloc"
-  },
   "src/game/ItemAliasSprite.c": {
     "__ct__7ResCtrlFv": "ResCtrl_Init"
   },
@@ -12335,7 +12345,10 @@
     "@520": "@etb_8000B59C",
     "@521": "@eti_80023D80"
   },
-  "src/game/KartItemRender.c": {
+  "src/game/KartItemRender.cpp": {
+    "__dt__13TornadoEffectFv": "VisualEffectHolder_Dtor",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "@149": "@etb_80007564",
     "@150": "@eti_80020708",
     "@154": "@etb_8000756C",
@@ -12346,34 +12359,34 @@
     "@188": "@eti_8002072C",
     "@190": "@etb_80007584",
     "@191": "@eti_80020738",
-    "@195": "@etb_8000758C",
-    "@196": "@eti_80020744",
-    "@198": "@etb_80007594",
-    "@199": "@eti_80020750",
-    "@202": "@etb_8000759C",
-    "@203": "@eti_8002075C",
-    "@205": "@etb_800075A4",
-    "@206": "@eti_80020768",
-    "@209": "@etb_800075AC",
-    "@210": "@eti_80020774",
-    "@212": "@etb_800075B4",
-    "@213": "@eti_80020780",
-    "@216": "@etb_800075BC",
-    "@217": "@eti_8002078C",
-    "@219": "@etb_800075C4",
-    "@220": "@eti_80020798",
-    "@223": "@etb_800075CC",
-    "@224": "@eti_800207A4",
-    "@226": "@etb_800075D4",
-    "@227": "@eti_800207B0",
-    "@230": "@etb_800075DC",
-    "@231": "@eti_800207BC",
-    "@233": "@etb_800075E4",
-    "@234": "@eti_800207C8",
-    "@252": "@etb_800075EC",
-    "@253": "@eti_800207D4",
-    "@257": "@etb_800075F4",
-    "@258": "@eti_800207E0"
+    "@196": "@etb_8000758C",
+    "@197": "@eti_80020744",
+    "@199": "@etb_80007594",
+    "@200": "@eti_80020750",
+    "@203": "@etb_8000759C",
+    "@204": "@eti_8002075C",
+    "@206": "@etb_800075A4",
+    "@207": "@eti_80020768",
+    "@210": "@etb_800075AC",
+    "@211": "@eti_80020774",
+    "@213": "@etb_800075B4",
+    "@214": "@eti_80020780",
+    "@217": "@etb_800075BC",
+    "@218": "@eti_8002078C",
+    "@220": "@etb_800075C4",
+    "@221": "@eti_80020798",
+    "@224": "@etb_800075CC",
+    "@225": "@eti_800207A4",
+    "@227": "@etb_800075D4",
+    "@228": "@eti_800207B0",
+    "@231": "@etb_800075DC",
+    "@232": "@eti_800207BC",
+    "@234": "@etb_800075E4",
+    "@235": "@eti_800207C8",
+    "@253": "@etb_800075EC",
+    "@254": "@eti_800207D4",
+    "@263": "@etb_800075F4",
+    "@264": "@eti_800207E0"
   },
   "src/game/OSAlloc_Game.c": {
     "@98": "@etb_800092E8",

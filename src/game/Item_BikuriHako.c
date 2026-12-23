@@ -1,5 +1,6 @@
 #include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/BobItemWork.h"
 #include "game/types/Vec.h"
 #include "game/MathLib.h"
@@ -25,7 +26,7 @@ static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *sub)
     self->sprite.alpha = self->sprite.alpha - 0.1f;
     if (self->sprite.alpha < 0.0f) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -45,7 +46,7 @@ static void Item_BikuriHako_OrbitBack(ItemObject *self, BobItemWork *sub)
     Item_DecayVelocityScalar(self, 1.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -94,7 +95,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 0;
         return;
@@ -103,7 +104,7 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 1;
         return;
@@ -124,12 +125,12 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
         self->hitState = 0;
         GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
         if ((int)self->hitSource == 1) {
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 4;
             return;
         }
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 6;
         return;
@@ -178,13 +179,6 @@ extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 
 
-static inline void ItemObject_TickTimer(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
-
 void Item_Tick_BikuriHako(ItemObject *self)
 {
     BobItemWork *sub = (BobItemWork *)self->work;
@@ -199,17 +193,17 @@ void Item_Tick_BikuriHako(ItemObject *self)
     unsigned char *e;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x90);
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
         SpriteSlot_SetScale(&self->sprite, -1.0f);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_hahen_null_joint", 0x10, 1);
         self->hitPriority = 2;
         self->hitState = 0;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         self->subStep = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case 0:
             switch (self->subStep) {
@@ -237,7 +231,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
                 case 2:
                     sub->launch = 0;
                     self->sprite.animated = 0;
-                    self->state = 3;
+                    self->state = ITEM_STATE_DONE;
                     self->step = 0;
                     break;
                 }
@@ -249,7 +243,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
             break;
         }
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 0:
             Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->target));
@@ -273,7 +267,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
                 se0 = self->position;
                 SoundMgr_PlaySE_Positional(0xCE, &se0, 0);
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 break;
             }
@@ -285,7 +279,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
             se1 = self->position;
             SoundMgr_PlaySE_Positional(0xBB, &se1, 0);
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             break;
         case 4:
@@ -295,7 +289,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
             se4 = self->position;
             SoundMgr_PlaySE_Positional(0xBB, &se4, 0);
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             break;
         case 6:
@@ -306,7 +300,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);
         return;

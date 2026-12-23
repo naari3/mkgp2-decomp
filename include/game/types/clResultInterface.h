@@ -22,7 +22,20 @@ struct clResultInterface : clSceneInterface, private clCardErrCheck {
     virtual void Draw();
     virtual void Enter(unsigned int) = 0;
     virtual void Leave(unsigned int) = 0;
-    int state;                /* -1 before the first scene, 7 on a card eject */
+    /* The result scene each state runs (Enter creates it, Leave picks the
+     * next); the three result flows share the numbering. */
+    enum State {
+        RESULT_NONE = -1,       /* before the first scene, and when done */
+        RESULT_ACCOLADE = 0,    /* clCSSceneAccolade / AccoladeTA */
+        RESULT_GET_TITLE = 1,   /* clCSSceneGetTitle */
+        RESULT_COIN_MILAGE = 2, /* clCSSceneCoinMilage */
+        RESULT_GET_RACE = 3,    /* clCSSceneGetRace */
+        RESULT_CONTINUE = 4,    /* clRsContinueGP / TA / BT */
+        RESULT_ENDING = 5,      /* clCSSceneEnding */
+        RESULT_GAME_OVER = 6,   /* clGameOver */
+        RESULT_CARD_EJECT = 7   /* set by Update on a card eject */
+    };
+    int state;
     clSceneInterface *child;  /* the running result scene */
 };
 

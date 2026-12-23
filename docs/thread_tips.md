@@ -5464,6 +5464,46 @@ differing instructions in the one function that changes:
   PodiumPose fails on padding inside the pool, clEnemyRunInterface on a
   shared header alias.
 
+## Reading the source structure from the float pool: clFlowRound (12-23)
+
+clFlowRound.c lost its fakematch mark (`opt_common_subs off`), both
+`defer_codegen` pragmas and 170 lines, and owns its pool
+(0x806D9D08..0x806D9DB0). How the pool was read, as a recipe:
+
+- When a literal gets its slot (compiler source, backend/TOC.c
+  `createfloatconstant`): all literals of a function in statement order when
+  the function is compiled, inline bodies where they are expanded; the
+  int-to-float conversion double only afterwards, while instructions are
+  selected, so it follows every literal of the first function that converts.
+  A loop-invariant literal is hoisted before that (a helper holding a loop
+  pooled `15` in front of the loop's own `0.0165`; the per-item helper does
+  not). `x = K; if (c) x = -x;` makes no `-K` literal and, with literals,
+  gives the target's second `lfs K; fneg` with no pragma; a named extern
+  constant is CSE'd instead, which is what the pragma was hiding.
+- With `-inline deferred` and no pragma the unit is compiled strictly last
+  definition first. .text order RoundTiles_SetState, Draw, Update, dtor, ctor
+  is simply the file written ctor, dtor, Update, Draw, RoundTiles_SetState.
+- Literals in front of the first function of .text, or between two
+  functions, belong to ordinary (not `inline`) helpers defined at that place:
+  they are compiled there, expanded by automatic inlining, and the linker
+  drops their copies. Each group of the target pool named one helper:
+  pi/180 = PlaceArrows (last in the file), 320 388 = the constructor's title
+  block, 0.0165 640 12 15 1 + conversion = the per-tile tick, 1/60 -1 between
+  SetState and Draw = the decide block. The register differences that the
+  old hand-written forms worked around (f30/f31 of the hoisted `-15`, r24/r26
+  of the round index) disappeared with the helpers.
+- A helper must fit automatic inlining to be expanded: at most 30 statements
+  (the decide block needed the input reset as the inline the destructor uses
+  too) and an estimate of at most 512 (the tile tick needed
+  `RoundSlot *slot` instead of `self->slots[j]` at every use: 516 against
+  455). `python3 -I tools/inltrace.py game/clFlowRound 'AUTOINL|INLCHK'`.
+- `x * 0.125f` that will not schedule as a literal was `x / 8.0f`.
+- Working order that was fast: `tools/pool_literals.py FILE LO HI` first
+  (the unit does not link, but its object shows the pool: objdump -s -j
+  .sdata2), restructure until the object's .sdata2 equals the target bytes
+  and the functions compare equal, commit, then
+  `OWN_POOL_PADOK=1 tools/own_pool.py` for splits and autodata.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -5495,7 +5535,8 @@ built.
   The dir-before-panel load order stays wrong without `opt_propagation off`
   in six forms (inline wrapper, assignment in the argument, pointer local,
   `operator->()`, inline readers for held and dir).
-- clFlowRound RoundTiles_SetState: solved in principle, see the message to
+- clFlowRound RoundTiles_SetState (done 12-23, see "Reading the source
+  structure from the float pool"): solved in principle, see the message to
   lane 2: with literals, `offset = <literal>; if (...) offset = -offset;`
   gives the target's `lfs f0,C; fneg f31,f0` without `opt_common_subs off`.
   The named-extern form can not do it (the load is CSE'd), so the mark goes
@@ -6354,6 +6395,46 @@ header 3 -> 2, noheader 30 -> 21, cursor 5, unknown 47 -> 25, notview 30.
   CoinStrPcb (clCGameKP), Pair (clCSPartsTARanking), JointByNameView
   (SpriteSlot, lane 3), Node (clMiyazaki), SceneTpl (DbgMenu).
 
+### ModelBank.cpp + ItemModelSet.cpp were one unit (lane 2, 12-23 05:10Z)
+
+Evidence: ItemModelSet's constructor reached its strings as
+ModelBank_rodata_803BF440 + 0x708.. (one base register for the unit's
+.rodata, so both had to be in one unit); .text, extab and extabindex are
+contiguous; the character names in .sdata2 (0x806DA778.., an autodata unit)
+sit right before ItemModelSet's .sdata2; ItemModelSet's strings are in
+.rodata, so it was built with -rostr like ModelBank. After
+`join_units.py` (which dropped both units' rename entries: restore
+ModelBank's by hand) the ItemModelPool view and the owned byte array became
+plain string literals, and the character names became literals too: the
+short ones land in .sdata2 by themselves and "MSPACMAN" (9 bytes) in .rodata.
+
+### Searching for units that are one file (lane 2, 12-23 05:10Z)
+
+Two mechanical scans over build/GNLJ82/src/**/*.o (scripts were throwaway):
+1. a base register formed with `addi rX, sym@l` and then used with a
+   displacement that leaves `sym` and lands in another unit's section;
+2. a relocation to an unnamed object (`lbl_`, `X_rodata_N`, `@N`) that splits.txt
+   places in a different real unit.
+Most hits are noise: autodata .sdata2 float pools shared by many units,
+vtables whose register is reused, loop end pointers. What was left:
+- joined: ModelBank + ItemModelSet (base + 0x708), ItemAliasSprite + ItemTables
+  (ItemTables' strings interleaved with ItemAliasSprite's .rodata objects).
+- strong but blocked: PlayerDataCard -> PlayerData_AllCupsCleared3rd ->
+  PlayerData.cpp. PlayerDataCard reads its messages as offsets from
+  PlayerData's .rodata, but AllCupsCleared3rd sits between them and only
+  matches with GC/1.2.5n (its 8-step loop is unrolled with `addi r3,r3,1`
+  per step; the default compiler folds the offsets), and PlayerData.cpp uses
+  `-inline deferred,noauto`.
+- weak, left alone: Item_WaraiBukuro .. Item_Tick_Killer2Shot (8 units): the
+  strings and tables of RarryX, KannsyakuDama, PetitMonster, BossGaraga and
+  Killer2Shot sit in WaraiBukuro's .rodata range, but in .text order with no
+  padding, so separate units fit too. clCSPartsPlayDemo reads two strings of
+  clCSScenePlayDemo (lane 3's range). Five units read clMenuInput_data_803FDF28
+  and two read clTimeupDisp_data_804ECAC0: shared globals, not one file.
+- The `sSpeedCurves` copies (63 of them, each at the start of a unit's
+  .rodata) are not a reliable unit boundary: units that never included the
+  header have none.
+
 ## Function-body readability, lane 1 (12-23)
 
 `python3 tools/decomp_style.py [--unused]` counts decompiler leftovers in
@@ -6432,3 +6513,22 @@ Kept as numbers for lack of a name source: cup 0 (collision file "grd"),
 g_roundIndex 0-7, SE ids (no name table in the DOL), item ids named "***".
 BGM (ClSound stream file table) and voice ids (RaceVoice file table) have
 names but live in lane 3's range.
+
+## Flags and state numbers (lane 1, 12-23)
+
+- `JOBJ_*` (all bits, sysdolphin names) live in game/types/HSD_JObj.h; the
+  game's own assert strings ("!(jobj->flags & JOBJ_USE_QUATERNION)") match.
+- ItemObject.h: `ITEM_STATE_SPAWN/ACTIVE/REACT/DONE` (state 0-3, the same in
+  every item tick) and `ITEM_STEP_SETUP/RUN` for the switches whose first
+  case sets up and falls into a case that only breaks. DrawEffect.h has
+  `DRAWEFFECT_STATE_SETUP/RUN` for the same idiom. Other step/subStep/mode
+  values differ per item and keep their numbers.
+- clResultInterface::State (result scene per state) and clRsContinue::Route
+  (scene per continue route) are class enums read off the scene each case
+  creates.
+- InputButtons.h names only the bits clInputJAMMA derives from the analog
+  inputs (steer past +-0.6, pedals past 0.7). The cabinet buttons (0x400,
+  0x800, 0x1000, ...) are cursor/decide in the test menus, but which JVS
+  button each is stays unproven, so they keep their numbers.
+- Applying: `ENUM_HDR=<struct header> python3 tools/enum_apply.py VAR PREFIX
+  FILES`; check each receiver's type (a file can have several `self` types).

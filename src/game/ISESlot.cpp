@@ -2,14 +2,21 @@
 #include "game/GameIds.h"
 #include "game/types/ISESlot.h"
 
-extern struct ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
-
 #include "game/types/RaceContextSlot.h"
-
 #include "game/clGame.h"
 #include "game/RaceContext.h"
-extern int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *target,
-                                               Vec *out, float magnitude);
+#include "game/types/KartDriver.h"
+#include "game/MemoryManager_Alloc.h"
+#include "game/types/clCarObject.h"
+#include "game/types/ShadowBillboard.h"
+
+extern "C" {
+struct ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
+int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *target,
+                                        Vec *out, float magnitude);
+void FinalLapCoinJump_SetEnable(ShadowBillboard *sb, int enabled);
+extern int g_gameMode;
+}
 
 /* ASSUMED: the file's constants (.sdata2 0x806D26C8..0x806D26DC) are 0.0,
  * 8.0, -1.0, 1.0, 10.0. The first three are the ones of the launch step of
@@ -20,23 +27,28 @@ extern int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContex
  * this was probably the same function FrameUpdate expands; under
  * -inline noauto no single definition is both expanded and generated here
  * (tried: inline, extern inline, __inline, a prototype in front, always_inline;
- * with auto-inlining on, FrameUpdate swallows TimedRemapAndSpawn too). */
-void ISESlot_Launch(ISESlot *self) {
-    Vec tmp;
+ * with auto-inlining on, FrameUpdate swallows TimedRemapAndSpawn too).
+ * Both use AimItem, which FrameUpdate's stack layout needs: the item gets
+ * its direction by value (a word copy of vec below vec's own slot). */
+/* The launch step: aim the item along the kart's heading (reversed for
+ * a backward throw, state 6). */
+static inline void AimItem(ISESlot *self) {
     Vec vec;
+    ISE_ScaleColumnDirectionByMagnitude(
+        RaceContextSlot_GetIfAlive(GetRaceContextPtr(), self->kartIdx),
+        self->target, &vec, 8.0f);
+    if (self->state == 6) {
+        vec.x *= -1.0f;
+        vec.y *= -1.0f;
+        vec.z *= -1.0f;
+    }
+    ItemObject_SetDirection(self->item, vec);
+}
 
+extern "C" void ISESlot_Launch(ISESlot *self) {
     self->timer = 0.0f;
     if (self->typeId != 0x12) {
-        ISE_ScaleColumnDirectionByMagnitude(
-            RaceContextSlot_GetIfAlive(GetRaceContextPtr(), self->kartIdx),
-            self->target, &vec, 8.0f);
-        if (self->state == 6) {
-            vec.x *= -1.0f;
-            vec.y *= -1.0f;
-            vec.z *= -1.0f;
-        }
-        tmp = vec;
-        ItemObject_SetDirection(self->item, &tmp);
+        AimItem(self);
     }
 }
 
@@ -76,7 +88,7 @@ static inline int remap_item(int id) {
 /* The unit is built with -inline noauto (configure.py): only functions
  * declared inline (remap_item) are expanded, so ISESlot_FrameUpdate keeps
  * its call to this one. */
-void ItemSpawner_TimedRemapAndSpawn(ISESlot *slot) {
+extern "C" void ItemSpawner_TimedRemapAndSpawn(ISESlot *slot) {
     int itemId;
 
     slot->timer += 1.0f;
@@ -94,11 +106,8 @@ void ItemSpawner_TimedRemapAndSpawn(ISESlot *slot) {
     }
 }
 
-#include "game/types/KartDriver.h"
 
-extern int g_gameMode;
-
-int ISESlot_TickIfActiveNotBattle6(ISESlot *slot, KartDriver *target, KartDriver *kart) {
+extern "C" int ISESlot_TickIfActiveNotBattle6(ISESlot *slot, KartDriver *target, KartDriver *kart) {
     if (!slot->active) {
         return 0;
     }
@@ -113,7 +122,7 @@ int ISESlot_TickIfActiveNotBattle6(ISESlot *slot, KartDriver *target, KartDriver
 
 /* Forward an equipment-slot command to the bound item's work bytes. */
 
-int ISESlot_StopEffect(ISESlot *self, int idx, unsigned char value) {
+extern "C" int ISESlot_StopEffect(ISESlot *self, int idx, unsigned char value) {
     struct ItemObject *item;
     if (self->active == 0) {
         return 0;
@@ -126,7 +135,7 @@ int ISESlot_StopEffect(ISESlot *self, int idx, unsigned char value) {
 }
 
 
-int ISESlot_StartCleanup(ISESlot *slot, int mode)
+extern "C" int ISESlot_StartCleanup(ISESlot *slot, int mode)
 {
     if (slot->active == 0) {
         return 0;
@@ -136,7 +145,7 @@ int ISESlot_StartCleanup(ISESlot *slot, int mode)
     return 1;
 }
 
-unsigned char ISESlot_IsActive(ISESlot *slot)
+extern "C" unsigned char ISESlot_IsActive(ISESlot *slot)
 {
     return slot->active;
 }
@@ -151,18 +160,8 @@ unsigned char ISESlot_IsActive(ISESlot *slot)
  * `-Cpp_exceptions on` so both extab/extabindex pairs are auto-emitted.
  */
 
-#include "game/types/RaceContextSlot.h"
 
-
-extern void ItemSpawner_TimedRemapAndSpawn(ISESlot *slot);
-extern struct ItemObject *ItemObject_SpawnWithAlias(int kind, int alias);
-extern int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *target,
-                                               Vec *out, float magnitude);
-
-int ISESlot_FrameUpdate(ISESlot *self) {
-    Vec tmp;
-    Vec vec;
-
+extern "C" int ISESlot_FrameUpdate(ISESlot *self) {
     if (self->active == 0) {
         return 0;
     }
@@ -180,16 +179,7 @@ int ISESlot_FrameUpdate(ISESlot *self) {
                 self->item = ItemObject_SpawnWithAlias(0x45, 0xFF);
                 ItemObject_SetOwner(self->item, self->kartIdx, self->owner);
             } else {
-                ISE_ScaleColumnDirectionByMagnitude(
-                    RaceContextSlot_GetIfAlive(GetRaceContextPtr(), self->kartIdx),
-                    self->target, &vec, 8.0f);
-                if (self->state == 6) {
-                    vec.x *= -1.0f;
-                    vec.y *= -1.0f;
-                    vec.z *= -1.0f;
-                }
-                tmp = vec;
-                ItemObject_SetDirection(self->item, &tmp);
+                AimItem(self);
                 ItemObject_SetLaunch(self->item, 1);
                 self->item = 0;
                 self->active = 0;
@@ -201,7 +191,7 @@ int ISESlot_FrameUpdate(ISESlot *self) {
     return 1;
 }
 
-int ISESlot_SetItemLaunch(ISESlot *self, char val) {
+extern "C" int ISESlot_SetItemLaunch(ISESlot *self, char val) {
     struct ItemObject *item;
     if (self->active == 0) {
         return 0;
@@ -215,7 +205,7 @@ int ISESlot_SetItemLaunch(ISESlot *self, char val) {
 
 /* An active slot releases its item unless kind 0x51 manages its own lifetime. */
 
-int ISESlot_Deactivate(ISESlot *slot) {
+extern "C" int ISESlot_Deactivate(ISESlot *slot) {
     if (slot->active == 0) {
         return 0;
     }
@@ -249,14 +239,8 @@ int ISESlot_Deactivate(ISESlot *slot) {
  * (Init prologue uses stmw r27/lmw r27).
  */
 
-#include "game/MemoryManager_Alloc.h"
-
-void *ISESlot_Dtor(ISESlot *self, short freeFlag);
-typedef struct CoinJumpFlasher_Partial CoinJumpFlasher_Partial;
-void CoinJumpFlasher_Toggle(CoinJumpFlasher_Partial *self);
-
 /* Literal zero is externalized to 0.0f by postprocess_sdata2. */
-int ISESlot_Init(ISESlot *self, struct KartDriver *owner, int mode, int ownerSlot, int type) {
+extern "C" int ISESlot_Init(ISESlot *self, struct KartDriver *owner, int mode, int ownerSlot, int type) {
     if (self->active == 1) {
         return 0;
     }
@@ -283,51 +267,40 @@ int ISESlot_Init(ISESlot *self, struct KartDriver *owner, int mode, int ownerSlo
     return 1;
 }
 
-void *ISESlot_Dtor(ISESlot *self, short freeFlag) {
-    if (self != 0) {
-        if (self->active != 0) {
-            if (self->typeId != 0x51 && self->item != 0) {
-                ItemObject_SetLaunch(self->item, 2);
-            }
-            self->item = 0;
-            self->active = 0;
+/* The destructor (ISESlot_Dtor): the slot lets go of its item as
+ * ISESlot_Deactivate does; the deleting form frees it. */
+ISESlot::~ISESlot() {
+    if (active != 0) {
+        if (typeId != 0x51 && item != 0) {
+            ItemObject_SetLaunch(item, 2);
         }
-        if (freeFlag > 0) {
-            MemoryManager_TimedFree(self);
-        }
+        item = 0;
+        active = 0;
     }
-    return self;
 }
 
-void ISESlot_Construct(ISESlot *self) {
-    self->owner = 0;
-    self->kartIdx = 0;
-    self->item = 0;
-    self->active = 0;
+/* The constructor (ISESlot_Construct), for KartItem's ten slots. */
+ISESlot::ISESlot() {
+    owner = 0;
+    kartIdx = 0;
+    item = 0;
+    active = 0;
 }
 
-struct CoinJumpFlasher_Partial {
-    unsigned char pad_0x00[0x20];
-    unsigned char armed;
-    unsigned char pad_0x21[0x17];
-    void *coinSystem;
-    unsigned char pad_0x3c[0xc3];
-    unsigned char togglePhase;
-};
-
-extern void FinalLapCoinJump_SetEnable(void *coinSystem, int enabled);
-
-void CoinJumpFlasher_Toggle(CoinJumpFlasher_Partial *self) {
-    if (self->armed != 0) {
-        if (self->togglePhase == 1) {
-            self->togglePhase = 0;
+/* The final-lap coin jump on the player's kart: the camera shows it every
+ * other call while it is armed. (camera.p, not camera.get(): a call to an
+ * inline member moves this function after CoinJumpFlasher_SetArmed.) */
+extern "C" void CoinJumpFlasher_Toggle(clCarObject *self) {
+    if (self->isPlayer != 0) {
+        if (self->renderGateFF == 1) {
+            self->renderGateFF = 0;
         } else {
-            self->togglePhase = 1;
+            self->renderGateFF = 1;
         }
-        FinalLapCoinJump_SetEnable(self->coinSystem, self->togglePhase);
+        FinalLapCoinJump_SetEnable((ShadowBillboard *)self->camera.p, self->renderGateFF);
     }
 }
 
-void CoinJumpFlasher_SetArmed(CoinJumpFlasher_Partial *self, unsigned char armed) {
-    self->armed = armed;
+extern "C" void CoinJumpFlasher_SetArmed(clCarObject *self, unsigned char armed) {
+    self->isPlayer = armed;
 }

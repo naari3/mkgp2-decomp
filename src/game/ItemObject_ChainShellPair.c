@@ -2,6 +2,7 @@
 #include "game/GameIds.h"
 #include "game/DrawEffectAccess.h"
 #include "game/types/ItemObject.h"
+#include "game/ItemTimer.h"
 #include "game/types/ChainShellWork.h"
 #include "game/types/Vec.h"
 #include "game/types/ChainScaleKey.h"
@@ -41,7 +42,7 @@ static void ChainShell_OrbitBack(ItemObject *self, ChainShellWork *sub)
     Item_DecayVelocityScalar(self, 1.0f);
     if (Item_OrbitAnchorKart(self, &sub->u34.anchor, sub->timers[0], 0.52359867f, 0.26179934f) != 0) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -62,7 +63,7 @@ static void ChainShell_TetherToKart(ItemObject *self, ChainShellWork *sub)
     }
     if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->groundY) != 0) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -113,7 +114,7 @@ void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *w)
             self->sprite.alpha -= 0.05f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 return;
             }
@@ -209,7 +210,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             case 2:
                 sub->launch = 0;
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 break;
             default:
@@ -335,7 +336,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             } else {
                 sub->phase = 0;
             }
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 0;
             return;
@@ -348,7 +349,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
                 ((DrawEffect *)sub->smoke)->finished = 1;
             }
             sub->smoke = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 3;
             return;
@@ -373,11 +374,11 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
                 self->velocity.y = 2.0f;
                 self->velocity.x *= 0.2f;
                 self->velocity.z *= 0.2f;
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 4;
             } else {
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 6;
             }
@@ -415,7 +416,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             if (res == 0 && sub->phase != 0) {
                 ItemTracker_ReleaseLock(self);
                 self->hitState = 0;
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 9;
                 return;
@@ -429,7 +430,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
                     ((DrawEffect *)sub->smoke)->finished = 1;
                 }
                 sub->smoke = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 self->mode = 5;
             }
@@ -471,13 +472,6 @@ extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, flo
 extern void JointByName_GetMatrix4x4Transposed(float dst[4][4], void *slot, const char *name);
 extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 
-static inline void Timer_Tick(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
-
 static inline void ChainShell_FallAndFade(ItemObject *self, ChainShellWork *sub)
 {
     Vec ground;
@@ -501,7 +495,7 @@ static inline void ChainShell_FallAndFade(ItemObject *self, ChainShellWork *sub)
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -537,7 +531,7 @@ void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
     int j;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x2D);
         self->sprite.flags = 4;
         for (i = 0; i < 2; i++) {
@@ -555,12 +549,12 @@ void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
         }
         self->hitPriority = 3;
         self->hitState = 0;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         ItemObject_ChainShell_GrabAndArc_Sub(self, sub);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 0:
             ItemObject_ChainShell_BoundOrbit_Sub(self, sub);
@@ -582,7 +576,7 @@ void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         for (i = 0; i < 2; i++) {
             SpriteSlot_Container_Free(sub->children[i]);
             sub->children[i] = 0;
@@ -636,9 +630,9 @@ void ItemObject_Tick_Kind2d_ChainShellPair(ItemObject *self)
             }
         }
     }
-    Timer_Tick(&sub->timers[0]);
-    Timer_Tick(&sub->timers[1]);
-    Timer_Tick(&sub->timers[2]);
-    Timer_Tick(&sub->timers[3]);
+    ItemObject_TickTimer(&sub->timers[0]);
+    ItemObject_TickTimer(&sub->timers[1]);
+    ItemObject_TickTimer(&sub->timers[2]);
+    ItemObject_TickTimer(&sub->timers[3]);
 }
 
