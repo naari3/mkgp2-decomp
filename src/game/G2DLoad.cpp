@@ -11,19 +11,19 @@
  * and "nsG2DLoad::clSprInterface" and then its inline destructor, which is
  * why 0x801F6BD0 comes first. clSprInterface (keyless) is queued by that
  * destructor and comes next; clLightSpr and clTile follow after all code.
- * The destructors of the three nodes that G2DSprite_Draw builds on the stack
+ * The destructors of the three nodes that TPLHolder::Draw builds on the stack
  * are generated right after it.
  *
- * The functions that are not virtual keep their old names and views of the
- * sprite description (SpriteTex801F and friends).
+ * The sprite description is G2DSprite (game/types/G2DSprite.h); its
+ * setters and the TPLHolder sprite functions are defined here.
  *
- * Compiler: GC/2.6. The rect/position helpers (TextureSprite_SetRect, SpriteTex_SetRect,
- * ScrollState_SetPosHalfVel, ScrollState_SetPos) take a NON-const pointer: under 2.5+ a
+ * Compiler: GC/2.6. The rect/position setters (G2DSprite::SetRect,
+ * G2DSprite::SetCenter, G2DSprite::SetPos) take a NON-const pointer: under 2.5+ a
  * pointer-to-const parameter gets its own alias set and its loads would be
  * hoisted above the stack stores before them. */
 #include "game/types/size_t.h"
 #include "game/types/Vec2f.h"
-#include "game/types/ScrollState.h"
+#include "game/types/G2DSprite.h"
 #include <dolphin/gx/GXStruct.h>
 
 extern "C" {
@@ -61,29 +61,9 @@ void GXSetZMode(int, int, int);
 void HSD_StateInvalidate(unsigned int);
 }
 
-/* ---- the sprite description the nodes draw ---- */
-struct DrawDesc801F {
-    float x, y;
-    float rotSin, rotCos; /* sin(angle) and -cos(angle), set with the angle */
-    float z;
-    int texIndex;
-    unsigned short texWidth, texHeight;
-    float u0, v1, u1, v0;
-    int drawMode;
-    float width, height, angle, scaleX, scaleY;
-    unsigned int colors[4];
-};
-struct SpriteTex801F : DrawDesc801F {
-    int blend, src, dst, logic;
-    float matrix[3][4];
-
-    SpriteTex801F();
-    SpriteTex801F &operator=(const SpriteTex801F &o);
-};
 #include "game/types/clTPLLoad.h"
 
 #include "game/types/TPLHolder.h"
-struct TextureRect801F { float x, y, width, height; };
 #include "game/types/TEXDescriptor.h"
 extern "C" TEXDescriptor *TEXGetPaletteEntry(void *, unsigned int);
 
@@ -125,18 +105,18 @@ namespace nsG2DLoad {
 
 class clSprInterface {
 public:
-    clSprInterface(SpriteTex801F *d, unsigned char z) { desc = d; depth = z; }
+    clSprInterface(G2DSprite *d, unsigned char z) { desc = d; depth = z; }
     virtual ~clSprInterface() {}
     virtual void Setup() = 0;
     virtual void Draw() = 0;
-    SpriteTex801F *desc;
+    G2DSprite *desc;
     unsigned char depth;
 };
 
 /* textured and coloured quad; mode = blend mode of the description */
 class clSprite : public clSprInterface {
 public:
-    clSprite(SpriteTex801F *d, unsigned char z) : clSprInterface(d, z) { mode = d->drawMode; }
+    clSprite(G2DSprite *d, unsigned char z) : clSprInterface(d, z) { mode = d->drawMode; }
     virtual ~clSprite() {}
     virtual void Setup();
     virtual void Draw();
@@ -146,7 +126,7 @@ public:
 /* textured quad */
 class clLightSpr : public clSprInterface {
 public:
-    clLightSpr(SpriteTex801F *d, unsigned char z) : clSprInterface(d, z) {}
+    clLightSpr(G2DSprite *d, unsigned char z) : clSprInterface(d, z) {}
     virtual ~clLightSpr() {}
     virtual void Setup();
     virtual void Draw();
@@ -155,7 +135,7 @@ public:
 /* coloured quad */
 class clTile : public clSprInterface {
 public:
-    clTile(SpriteTex801F *d, unsigned char z) : clSprInterface(d, z) {}
+    clTile(G2DSprite *d, unsigned char z) : clSprInterface(d, z) {}
     virtual ~clTile() {}
     virtual void Setup();
     virtual void Draw();
@@ -201,7 +181,7 @@ static inline void DrawColor801F(unsigned int color) {
 /* corners of a rotated, scaled quad */
 struct DrawQuad7F50 {
     float x0, y0, x1, y1, x2, y2, x3, y3;
-    DrawQuad7F50(DrawDesc801F *d) {
+    DrawQuad7F50(G2DDrawDesc *d) {
         float h, w, top, left, sinPart, wx, dx, right, bottom, cosPart, dy, centerX, centerY;
         double width = __fabs(d->width * d->scaleX);
         double height = __fabs(d->height * d->scaleY);
@@ -235,7 +215,7 @@ struct DrawQuad7F50 {
         y3 = sinPart + top;
     }
     /* clLightSpr::Draw form (the tag only selects the overload). */
-    DrawQuad7F50(DrawDesc801F *d, int) {
+    DrawQuad7F50(G2DDrawDesc *d, int) {
         float h, w, top, left, sinPart, wx, dx, right, bottom, cosPart, dy, centerX, centerY;
         double width = __fabs(d->width * d->scaleX);
         double height = __fabs(d->height * d->scaleY);
@@ -272,7 +252,7 @@ struct DrawQuad7F50 {
     ~DrawQuad7F50() {}
 };
 
-static inline void DrawPositionDepth7F50(float x, float y, const DrawDesc801F *description) {
+static inline void DrawPositionDepth7F50(float x, float y, const G2DDrawDesc *description) {
     float z = description->z;
     DrawPositionDepth801F(x, y, z);
 }
@@ -431,7 +411,7 @@ void clSprite::Draw() {
 
 /* Default sprite description (0x801F7E98): at the origin, unit size and
  * scale, full UV, white, blend 1 with GX factors 4/5 and logic op 15. */
-SpriteTex801F::SpriteTex801F() {
+G2DSprite::G2DSprite() {
     drawMode = 0;
     angle = 0.0f;
     scaleX = 1.0f;
@@ -459,7 +439,7 @@ SpriteTex801F::SpriteTex801F() {
 }
 
 /* Copy-assignment of a sprite description (0x801F7DAC). */
-SpriteTex801F &SpriteTex801F::operator=(const SpriteTex801F &o) {
+G2DSprite &G2DSprite::operator=(const G2DSprite &o) {
     drawMode = o.drawMode;
     angle = o.angle;
     scaleX = o.scaleX;
@@ -527,12 +507,11 @@ void GX_BeginDraw(void) {
     HSD_StateInvalidate(0xFFFFFFFF);
 }
 
-void G2DSprite_Draw(TPLHolder *owner, SpriteTex801F *s);
 
 /* 0x801F7B74 */
-void G2DSprite_DrawAtZ(TPLHolder *owner, SpriteTex801F *self, float z) {
+void TPLHolder::DrawAtZ(G2DSprite *self, float z) {
     self->z = z;
-    G2DSprite_Draw(owner, self);
+    Draw(self);
 }
 
 }
@@ -545,7 +524,7 @@ static inline void SetMixFormatS56(clSprite *node) {
     else { const GXVtxAttrFmtList *table = mixFlatS56; GXSetVtxAttrFmtv(0, &table[offset]); }
 }
 static inline TPLTexture *GetTextureEntriesS56(const clTPLLoad *bank) { return bank->data; }
-static inline void LoadTextureS56(TPLHolder *owner, SpriteTex801F *s) {
+static inline void LoadTextureS56(TPLHolder *owner, G2DSprite *s) {
     clTPLLoad *bank = owner->p;
     TPLTexture *entries = GetTextureEntriesS56(bank);
     if (g_g2dCachedDraw.texture != &entries[s->texIndex]) {
@@ -556,10 +535,10 @@ static inline void LoadTextureS56(TPLHolder *owner, SpriteTex801F *s) {
     }
 }
 
-/* G2DSprite_Draw: draws one sprite description with the node for its blend
+/* TPLHolder::Draw: draws one sprite description with the node for its blend
  * mode (4 coloured, 3 textured, else mixed). ~clLightSpr (0x801F7A74),
  * ~clTile (0x801F7AD0) and ~clSprInterface (0x801F7B2C) follow it. */
-extern "C" void G2DSprite_Draw(TPLHolder *owner, SpriteTex801F *s) {
+void TPLHolder::Draw(G2DSprite *s) {
     unsigned char changed = 0;
     if (g_g2dCachedDraw.mode != s->drawMode) { g_g2dCachedDraw.mode = s->drawMode; changed = 1; }
     GXSetBlendMode(s->blend, s->src, s->dst, s->logic);
@@ -573,7 +552,7 @@ extern "C" void G2DSprite_Draw(TPLHolder *owner, SpriteTex801F *s) {
         }
         node.Draw();
     } else {
-        LoadTextureS56(owner, s);
+        LoadTextureS56(this, s);
         if (g_g2dCachedDraw.mode == 3) {
             clLightSpr node(s, g_g2dDrawMode);
             if (changed) {
@@ -602,18 +581,18 @@ extern "C" void G2DSprite_Draw(TPLHolder *owner, SpriteTex801F *s) {
     }
 }
 
-static inline void LoadSpriteMatrix801F(SpriteTex801F *s) {
+static inline void LoadSpriteMatrix801F(G2DSprite *s) {
     PSMTXScale(s->matrix, s->u1 - s->u0, s->v0 - s->v1, 1.0f);
     PSMTXTransApply(s->matrix, s->matrix, s->u0, s->v1, 0.0f);
     GXLoadTexMtxImm(s->matrix, 30, 1);
 }
 
 /* 0x801F7344: selects texture 0 and resets the description. */
-static inline void SelectSpriteTextureU43(TPLHolder *owner, SpriteTex801F *s) {
+static inline void SelectSpriteTextureU43(TPLHolder *owner, G2DSprite *s) {
     unsigned int count = owner->p->count;
     unsigned int index = 0;
     /* The bounds check is a byte-sized bool tested with a record-form
-     * extrwi., the same as G2DSprite_SelectTexture's (index >= count) test. */
+     * extrwi., the same as TPLHolder::SelectTexture's (index >= count) test. */
     if ((count == 0) & 0xFF) __assert("G2DLoad.cpp", 0x476, "!(grp >= texmax)");
     unsigned int last = count - 1;
     while (index >= count) index = last;
@@ -637,8 +616,8 @@ static inline void SelectSpriteTextureU43(TPLHolder *owner, SpriteTex801F *s) {
     LoadSpriteMatrix801F(s);
 }
 
-extern "C" void G2DSprite_Init(TPLHolder *owner, SpriteTex801F *s) {
-    SelectSpriteTextureU43(owner, s);
+void TPLHolder::InitSprite(G2DSprite *s) {
+    SelectSpriteTextureU43(this, s);
     s->drawMode = 0;
     s->x = 320.0f;
     s->y = 240.0f;
@@ -658,7 +637,7 @@ extern "C" void G2DSprite_Init(TPLHolder *owner, SpriteTex801F *s) {
 }
 
 /* 0x801F7198: selects texture `index` of the owner's bank. */
-static inline void SelectTexture(TPLHolder *owner, SpriteTex801F *s, unsigned int index) {
+static inline void SelectSpriteTexture(TPLHolder *owner, G2DSprite *s, unsigned int index) {
     unsigned int count = owner->p->count;
     if ((unsigned char)(index >= count) > 0) __assert("G2DLoad.cpp", 0x476, "!(grp >= texmax)");
     unsigned int last = count - 1;
@@ -682,12 +661,12 @@ static inline void SelectTexture(TPLHolder *owner, SpriteTex801F *s, unsigned in
     s->v0 = invH * ((origin.y + h) - 0.5f);
     LoadSpriteMatrix801F(s);
 }
-extern "C" void G2DSprite_SelectTexture(TPLHolder *owner, SpriteTex801F *s, unsigned int index) {
-    SelectTexture(owner, s, index);
+void TPLHolder::SelectTexture(G2DSprite *s, unsigned int index) {
+    SelectSpriteTexture(this, s, index);
 }
 
 /* Scroll offsets, wrapped into the screen extent (0x801F6F7C..0x801F7198). */
-static inline void Wrap(ScrollState *s) {
+static inline void Wrap(G2DSprite *s) {
     float w;
     float h;
 
@@ -706,109 +685,107 @@ static inline void Wrap(ScrollState *s) {
 
 extern "C" {
 
-void ScrollState_SetXY(ScrollState *s, float x, float y, float speed) {
-    s->x = x;
-    s->y = y;
-    s->speed = speed;
-    Wrap(s);
+void G2DSprite::SetPos(float x, float y, float z) {
+    this->x = x;
+    this->y = y;
+    this->z = z;
+    Wrap(this);
 }
 
-void ScrollState_SetPos(ScrollState *s, Vec2f *pos, float speed) {
+void G2DSprite::SetPos(Vec2f *pos, float z) {
     float y = pos->y;
     float x = pos->x;
 
-    s->x = x;
-    s->y = y;
-    s->speed = speed;
-    Wrap(s);
+    this->x = x;
+    this->y = y;
+    this->z = z;
+    Wrap(this);
 }
 
-void ScrollState_SetPosHalfVel(ScrollState *s, Vec2f *base, float speed) {
+void G2DSprite::SetCenter(Vec2f *base, float z) {
     float x = base->x;
     float y = base->y;
 
-    s->x = x + 0.5f * s->velX;
-    s->y = y + 0.5f * s->velY;
-    s->speed = speed;
-    Wrap(s);
+    this->x = x + 0.5f * this->width;
+    this->y = y + 0.5f * this->height;
+    this->z = z;
+    Wrap(this);
 }
 
 
-void Spinner_SetAngle(SpriteTex801F *self, float angle)
+void G2DSprite::SetAngle(float angle)
 {
-    self->angle = angle;
-    while (self->angle > 6.283184f) {
-        self->angle -= 6.283184f;
+    this->angle = angle;
+    while (this->angle > 6.283184f) {
+        this->angle -= 6.283184f;
     }
-    while (self->angle < 0.0f) {
-        self->angle += 6.283184f;
+    while (this->angle < 0.0f) {
+        this->angle += 6.283184f;
     }
-    self->rotSin = sin(self->angle);
-    self->rotCos = -(float)cos(self->angle);
+    this->rotSin = sin(this->angle);
+    this->rotCos = -(float)cos(this->angle);
 }
 
 
-void SpriteParams_SetScale(SpriteTex801F *s, float sx, float sy) {
+void G2DSprite::SetScale(float sx, float sy) {
     double ax = __fabs(sx);
     double ay = __fabs(sy);
-    s->scaleX = ax;
-    s->scaleY = ay;
+    this->scaleX = ax;
+    this->scaleY = ay;
 }
 
-void SpriteParams_SetRGBA(SpriteTex801F *s, unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
-    unsigned int color = (r << 24) | (g << 16) | (b << 8) | a;
-    s->colors[0] = color;
-    s->colors[1] = color;
-    s->colors[2] = color;
-    s->colors[3] = color;
+void G2DSprite::SetRGBA(int r, int g, int b, int a) {
+    unsigned int color = ((unsigned char)r << 24) | ((unsigned char)g << 16) | ((unsigned char)b << 8) | (unsigned char)a;
+    this->colors[0] = color;
+    this->colors[1] = color;
+    this->colors[2] = color;
+    this->colors[3] = color;
 }
 
-void SpriteParams_SetColor(SpriteTex801F *s, unsigned int color) {
-    s->colors[0] = color;
-    s->colors[1] = color;
-    s->colors[2] = color;
-    s->colors[3] = color;
+void G2DSprite::SetColor(unsigned int color) {
+    this->colors[0] = color;
+    this->colors[1] = color;
+    this->colors[2] = color;
+    this->colors[3] = color;
 }
 
 /* Blend mode 1 with the given GX source and destination factors (4, 1 is
  * additive). */
-void SpriteParams_SetPos(SpriteTex801F *s, int src, int dst) {
-    s->blend = 1;
-    s->src = src;
-    s->dst = dst;
+void G2DSprite::SetBlend(int src, int dst) {
+    this->blend = 1;
+    this->src = src;
+    this->dst = dst;
 }
 
 /* Set a pixel-space texture rectangle, optionally reversing either axis (0x801F6D58). */
-void SpriteTex_SetRect(SpriteTex801F *s, TextureRect801F *rect, unsigned char flipX, unsigned char flipY) {
-    float invW = 1.0f / s->texWidth;
-    float invH = 1.0f / s->texHeight;
+void G2DSprite::SetRect(G2DRect *rect, unsigned char flipX, unsigned char flipY) {
+    float invW = 1.0f / this->texWidth;
+    float invH = 1.0f / this->texHeight;
     float x, y, h;
     h = rect->height;
     y = rect->y;
     x = rect->x;
     float w = rect->width;
-    s->width = w;
-    s->height = h;
+    this->width = w;
+    this->height = h;
     float left = (0.5f + x) * invW;
     float right = invW * ((x + w) - 0.5f);
     float top = (0.5f + y) * invH;
     float bottom = invH * ((y + h) - 0.5f);
-    if (flipX) { s->u0 = right; s->u1 = left; }
-    else { s->u0 = left; s->u1 = right; }
-    if (flipY) { s->v1 = bottom; s->v0 = top; }
-    else { s->v1 = top; s->v0 = bottom; }
-    LoadSpriteMatrix801F(s);
+    if (flipX) { this->u0 = right; this->u1 = left; }
+    else { this->u0 = left; this->u1 = right; }
+    if (flipY) { this->v1 = bottom; this->v0 = top; }
+    else { this->v1 = top; this->v0 = bottom; }
+    LoadSpriteMatrix801F(this);
 }
 
 }
 
-/* 0x801F6C2C: the same for a sprite whose rectangle has two leading words. */
-struct TextureRectB801F { float reserved[2]; float x, y, width, height; };
+/* 0x801F6C2C: the same for a rectangle with two leading words. */
 static inline float TextureScaleCoordinate(float coordinate, float inverseSize) {
     return coordinate * inverseSize;
 }
-extern "C" void TextureSprite_SetRect(SpriteTex801F *self, TextureRectB801F *rect,
-                            unsigned char flipX, unsigned char flipY) {
+void G2DSprite::SetRect(G2DRectEntry *rect, unsigned char flipX, unsigned char flipY) {
     float half;
     float invHeight;
     float one;
@@ -819,25 +796,25 @@ extern "C" void TextureSprite_SetRect(SpriteTex801F *self, TextureRectB801F *rec
     float width;
     one = 1.0f;
     half = 0.5f;
-    invWidth = one / self->texWidth;
-    invHeight = one / self->texHeight;
+    invWidth = one / this->texWidth;
+    invHeight = one / this->texHeight;
     height = rect->height;
     y = rect->y;
     x = rect->x;
     width = rect->width;
-    self->width = width;
-    self->height = height;
+    this->width = width;
+    this->height = height;
     float left = TextureScaleCoordinate(half + x, invWidth);
     float right = invWidth * ((x + width) - half);
     float top = TextureScaleCoordinate(half + y, invHeight);
     float bottom = invHeight * ((y + height) - half);
-    if (flipX) { self->u0 = right; self->u1 = left; }
-    else { self->u0 = left; self->u1 = right; }
-    if (flipY) { self->v1 = bottom; self->v0 = top; }
-    else { self->v1 = top; self->v0 = bottom; }
-    PSMTXScale(self->matrix, self->u1 - self->u0,
-               self->v0 - self->v1, 1.0f);
-    PSMTXTransApply(self->matrix, self->matrix,
-                    self->u0, self->v1, 0.0f);
-    GXLoadTexMtxImm(self->matrix, 30, 1);
+    if (flipX) { this->u0 = right; this->u1 = left; }
+    else { this->u0 = left; this->u1 = right; }
+    if (flipY) { this->v1 = bottom; this->v0 = top; }
+    else { this->v1 = top; this->v0 = bottom; }
+    PSMTXScale(this->matrix, this->u1 - this->u0,
+               this->v0 - this->v1, 1.0f);
+    PSMTXTransApply(this->matrix, this->matrix,
+                    this->u0, this->v1, 0.0f);
+    GXLoadTexMtxImm(this->matrix, 30, 1);
 }

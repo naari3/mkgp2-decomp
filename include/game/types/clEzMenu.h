@@ -4,10 +4,8 @@
 #include "game/FlowScene.h"
 #include "game/TestMenuPage.h"
 
-struct EzMenuRect { float x, y, w, h; };
-/* The 0x94-byte sprite draw record (SpriteParams_SetColor; trivial
- * destructor EffectSlot_dtor, as in HomingMarker.cpp). */
-#include "game/types/EffectSlot.h"
+#include "game/types/G2DSprite.h"
+#include "game/types/TPLHolder.h"
 #include "game/types/clSceneInterface.h"
 struct clEzMenu : clSceneInterface {
     virtual ~clEzMenu();
@@ -18,8 +16,8 @@ struct clEzMenu : clSceneInterface {
     virtual void Slot18() = 0;
     virtual void Slot1C() = 0;
     virtual void Slot20() = 0;
-    void *context;
-    EffectSlot *sprites;
+    TPLHolder *context;
+    G2DSprite *sprites;
     VHolder<clIntCounter> fade;
     int pad_14;
     int selection;
@@ -63,13 +61,6 @@ extern clEzMenuMethod clEzMenu_data_804E5050[], clEzMenu_data_804E51A0[];
 void DebugHook_EzMenuDone(clEzMenu *);
 void DebugHook_Flush();
 void DebugHook_SetPhase(int);
-void SpriteParams_SetColor(EffectSlot *, unsigned int);
-void G2DSprite_DrawAtZ(void *, EffectSlot *, float);
-void SpriteTex_SetRect(EffectSlot *, void *, int, int);
-void TextureSprite_SetRect(EffectSlot *, void *, int, int);
-void ScrollState_SetPos(EffectSlot *, void *, float);
-void ScrollState_SetPosHalfVel(EffectSlot *, void *, float);
-void SpriteParams_SetScale(EffectSlot *, float, float);
 void TPLHolder_dtor(void *, int);
 void *StrPcb_GetInstance();
 void StrPcb_RunAndWaitIdle(void *);

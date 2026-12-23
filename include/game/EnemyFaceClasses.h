@@ -1,8 +1,8 @@
 #ifndef GAME_ENEMYFACECLASSES_H
 #define GAME_ENEMYFACECLASSES_H
 /* The EnemyFace classes, shared by the EnemyFace units through
- * types/clEnemyFace.h; the includer defines Vec3c
- * (inline or out of line, per unit) and KartDriver first. */
+ * types/clEnemyFace.h; the includer defines Vec3c (types/Vec3c.h) and
+ * KartDriver first. */
 #include "game/types/clEName3D.h"
 
 #include "game/GameIds.h"
@@ -26,7 +26,7 @@ struct clEFace3D {
     int a, b, c;
     clEFacePoly *model;
 
-    clEFace3D(KartDriver *k, int p) : kart(k), scale(1.0f), param(p), c(-1) {
+    clEFace3D(KartDriver *k, int p) : kart(k), position(0.0f, 0.0f, 0.0f), scale(1.0f), param(p), c(-1) {
         slot = kart->GetSlot();
         c = -1;
         a = -1;

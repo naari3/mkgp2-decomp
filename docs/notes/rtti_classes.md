@@ -2125,10 +2125,10 @@ both RTTI records, the names, the five `this -= 12` thunks and the weak
 destructors) and `autodata/data_804E4BFC.c`, `sdata_806CFFE8.c`; the headers
 `types/clEnemyRunInterface.h`, `PathOwner.h`, `PathUserHolder.h`,
 `PathUser.h` went with them. Real classes: `clEnemyRunInterface` (the
-0x198-byte enemy-run state, `VHolder<EnemyRunPath>` at +4, virtual dtor,
+0x198-byte enemy-run state, `VHolder<PathFollower>` at +4, virtual dtor,
 virtual `CalcSteering`) and its two steering variants `clEnemyRunType1` /
 `clEnemyRunType2`. The compiler emits both base lists, all three vtables and
-RTTI records, the three names, and the weak `VHolder<EnemyRunPath>` dtor.
+RTTI records, the three names, and the weak `VHolder<PathFollower>` dtor.
 
 - **GC/2.6, `-use_lmw_stmw on -RTTI on -rostr -Cpp_exceptions on -inline
   deferred`**; every unit matched under that one flag set as C++ except

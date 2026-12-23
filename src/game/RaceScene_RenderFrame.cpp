@@ -26,7 +26,7 @@ extern void *g_itemBoxManager;
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
 #include "game/clGame.h"
-void clCamera_DebugDraw(clCamera *cam);
+#include "game/Scene3D.h"
 #include "game/LakituStart.h"
 #include "game/JyugemuFlag.h"
 void Jyugemu_ReverseFlag_Render(void *p);

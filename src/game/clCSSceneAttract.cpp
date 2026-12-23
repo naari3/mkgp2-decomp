@@ -85,6 +85,8 @@ struct ListPos {
 
 #include "game/types/ListHead.h"
 
+#include "game/types/G2DSprite.h"
+#include "game/types/TPLHolder.h"
 #include "game/types/VObj.h"
 
 extern "C" {
@@ -304,14 +306,6 @@ void TornadoEffect_ApplyItemVisual_Secondary(void *e, int item, int a);
 void TornadoEffect_ResumeTireEffect(void *e, float v);
 ListPos CacheList_Insert(List *l, const ListPos &pos, const struct ListValue &value);
 struct LPos LList_Insert(struct LList *l, const struct LPos &pos, const struct LValue &value);
-void SpriteTex_SetRect(void *d, void *name, int a, int b);
-void SpriteParams_SetPos(void *d, int a, int b);
-void SpriteParams_SetRGBA(void *d, int r, int g, int b, int a);
-void SpriteParams_SetScale(void *d, float sx, float sy);
-void Spinner_SetAngle(void *d, float rot);
-void ScrollState_SetXY(void *d, float x, float y, float z);
-void G2DSprite_SelectTexture(void *res, void *d, int a);
-void G2DSprite_Init(void *res, void *d);
 void G2DNodeDesc_ctor(void *d);
 void HSD_JObjClearFlagsAll(void *j, int flags);
 void HSD_JObjDispAll(void *j, int a, int b, int c);
@@ -428,7 +422,6 @@ struct SetSubList {
 
 extern "C" void GX_EndDraw(int a);
 extern "C" void GX_BeginDraw(void);
-extern "C" void G2DSprite_DrawAtZ(void *obj, void *data, float a);
 
 struct ObjListSet {
     char pad0[0x18];
@@ -440,7 +433,7 @@ struct ObjListSet {
             GX_EndDraw(0);
             e = sub[layer].end();
             for (n = sub[layer].begin(); n != e; n = n->next) {
-                G2DSprite_DrawAtZ(n->obj, n->data, -1.0f);
+                ((TPLHolder *)n->obj)->DrawAtZ((G2DSprite *)n->data, -1.0f);
             }
             GX_BeginDraw();
             sub[layer].clear();
@@ -2161,15 +2154,15 @@ void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int flags, flo
         return;
     }
     SprInst inst(res);
-    G2DSprite_Init(res, &inst.d);
-    G2DSprite_SelectTexture(inst.res, &inst.d, 0);
-    SpriteTex_SetRect(&inst.d, &e->x, 0, 0);
-    ScrollState_SetXY(&inst.d, x, y, 1.0f);
-    SpriteParams_SetScale(&inst.d, sx, sy);
-    Spinner_SetAngle(&inst.d, rot);
-    SpriteParams_SetRGBA(&inst.d, (int)(255.0f * r), (int)(255.0f * g), (int)(255.0f * b), (int)(255.0f * a));
+    ((TPLHolder *)res)->InitSprite((G2DSprite *)&inst.d);
+    ((TPLHolder *)inst.res)->SelectTexture((G2DSprite *)&inst.d, 0);
+    ((G2DSprite *)&inst.d)->SetRect((G2DRect *)&e->x, 0, 0);
+    ((G2DSprite *)&inst.d)->SetPos(x, y, 1.0f);
+    ((G2DSprite *)&inst.d)->SetScale(sx, sy);
+    ((G2DSprite *)&inst.d)->SetAngle(rot);
+    ((G2DSprite *)&inst.d)->SetRGBA((int)(255.0f * r), (int)(255.0f * g), (int)(255.0f * b), (int)(255.0f * a));
     if (flags & 1) {
-        SpriteParams_SetPos(&inst.d, 4, 1);
+        ((G2DSprite *)&inst.d)->SetBlend(4, 1);
     }
     if (flags & 2) {
         inst.d.f2C = 1;

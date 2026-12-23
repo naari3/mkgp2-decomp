@@ -31,7 +31,7 @@ extern void *g_screenEffect;
 #include "game/TransparentDraw.h"
 #include "game/clGame.h"
 #include "game/car.h"
-void clCamera_DebugDraw(clCamera *cam);
+#include "game/Scene3D.h"
 #include "game/LakituStart.h"
 #include "game/JyugemuFlag.h"
 void Jyugemu_ReverseFlag_Render(void *p);

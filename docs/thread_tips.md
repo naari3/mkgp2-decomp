@@ -5880,10 +5880,12 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   (clCSAnim) in ItemShowcase.cpp; TweenI (clIntCounter), SpriteAnimParamBlock
   (SpriteAnimHandle), BootCardManager (CardTaskManager), RankingDriver and
   RankingDriverSlot (KartDriver, AIOwn<KartDriver>), ResultDriver
-  (KartDriver), DemoDriver pointers (KartDriver) by lane 2.
-- Open on 12-23 (unit: stand-in -> real): clEnemyRunInterface EnemyRunPath
-  -> PathFollower; clEnemyThink AISteering -> SteerMgr, AIAux ->
-  DriveBehavior, AIRun1/2 -> clEnemyRunType1/2; KartMovement CarElem ->
+  (KartDriver), DemoDriver pointers (KartDriver), clEnemyRunInterface
+  EnemyRunPath (PathFollower, whose destructor was PathUser801DC29C),
+  clEnemyThink AIRun1/2 (clEnemyRunType1/2, now in
+  game/types/clEnemyRunInterface.h) by lane 2.
+- Open on 12-23 (unit: stand-in -> real): clEnemyThink AISteering ->
+  SteerMgr, AIAux -> DriveBehavior; KartMovement CarElem ->
   SpecialFaceVec, MovementState -> CarTrivial; clFlowTaPlease
   C8PromptHolder, ContinueScene / BattleContinueScene / clMnCardT01
   CoinPromptHolder -> FlowChildOwner; StrPcbDevice /
@@ -5927,6 +5929,51 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   clEnemyFace, FaceDrawModel / FaceDrawSub for the draw code) are one class
   now. When a draw function is written on a `...Model` / `...Sub` view with
   `self->`, look for the class with the same offsets in the same unit first.
+
+## Dropped weak copies that are not the linked function: tools/weak_audit.py (12-23)
+
+- A unit that sees an inline function or an implicit destructor emits a weak
+  copy; the linker keeps one definition and drops the rest. objdiff never
+  looks at a dropped copy (the target object has no such function) and
+  main.dol does not contain it, so a wrong one costs nothing in the numbers.
+  But it is the unit's own statement of what that function is.
+  `python3 -I tools/weak_audit.py` (after a build) compares every weak
+  function of every built game object with the function of that name in
+  main.elf, by size and then word by word with relocated fields masked.
+- What it found first: clEnemyFace's private `Vec3c() : x(0), y(0), z(0) {}`
+  was renamed in extab_user_renames.json onto the shared empty constructor
+  at 0x8007C5DC (`__ct__5Vec3cFv -> __ct__14SpecialFaceVecFv`). The source
+  said the `screen[8]` / `world[8]` arrays are zeroed; the game constructs
+  them with an empty function. The unit now uses types/Vec3c.h (empty
+  constructor) and clEFace3D zeroes its position in its initializer list,
+  which is what the 16 bytes in the constructor really were. A rename whose
+  value is another function's name deserves this check every time.
+- csSceneCoinMilage's copy of nsMenuUtil::clFilterNode::Draw packed its
+  colour through an int helper with `& 0xFF` (one `rlwinm` where the linked
+  function has `slwi`); it is the same expression as clFlowGpPlease's now.
+- Explained, left as they are: `__dt__12clIntCounterFv` and
+  TweenInterp_Dtor in 39 units (96 bytes against 92: types/clCounters.h
+  declares the base destructor out of line on purpose, see its comment, so
+  the copy calls it where the linked one stores the base table itself);
+  `__dt__11ScopedTimerFv` in MemoryManager_Alloc (the recursive inlining
+  described in that unit); `__dt__19OwnX<11ChoicePanel>Fv` in
+  clCSSceneAccoladeTA (the unit that waits for naari3).
+- Open (same size or a few bytes off, cause not looked for):
+  PtrVector_ConstructFill in CardCreditFlow (332 against 300) and
+  clFlowEntry (308); DoublyLinkedList_EraseRange in NamCamFlow and
+  clTimeupDisp (five instructions in another order);
+  DoublyLinkedList_PushBefore in clFlowGpPlease (176 against 168); the
+  std::list destructor in clFlowBtPlease (two stack slots swapped). A unit
+  built with other options can honestly give another copy, so check the
+  flags before the source.
+- The shared empty constructor at 0x8007C5DC is called by clPlaneHitManager
+  (SpecialFaceVec), WarpDashMgr (WarpCorner), KartMovement (CarElem) and
+  clEnemyFace (Vec3c): one vector class with an empty constructor and the
+  shared destructor Vec3c_Dtor. Writing it inline in clPlaneHitManager.cpp
+  moves it (it is emitted after SpecialFace_BuildPlaneAndEdges instead of
+  after clPlaneHitManager_Create, main.dol differs), so the out-of-line
+  definition there stays; the other three stand-ins are still to be folded
+  into types/Vec3c.h.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
@@ -7462,9 +7509,6 @@ a block that ends where its range ends.
 - Sci2Card_Tick: its only caller is BootDispatcher, and game/types/Sci2Card.h
   does not compile there (Sci2Port.h needs AmUart_* declarations);
   Sci2Card_Singleton_Get is `void *` in about ten units, two of them C.
-- PathFollower_*: clEnemyRunInterface holds an EnemyRunPath stand-in built
-  with `(int owner, int kart)` where PathFollower takes `(KartDriver *, int)`,
-  and its follower pointer is `void *`.
 - ItemSelect_*, ItemStateGuard_*: car.cpp (lane 1) calls them through views.
 - clItemBoxManager Draw/Update/RegisterResponder/UnregisterResponder: the
   class holds two std::list members, so moving it to clItemBoxManager.h

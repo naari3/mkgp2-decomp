@@ -160,7 +160,7 @@ AIOwn<KartDriver> driver;
 AIOwn<TornadoEffect> tornado;
 AIOwn<KartAudioChannel> audio;
 AIOwn<CollisionObject> extra;
-AIOwn<AIRun> run;
+AIOwn<clEnemyRunInterface> run;
 AIOwn<AIItem> item;
 AIOwn<SteerMgr> steering;
 AIOwn<AIAux> aux;

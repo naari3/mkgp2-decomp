@@ -2,17 +2,7 @@
 #define GAME_PHYSICS_COLLISION_PRIVATE_H
 
 /* Private views recovered from the PhysicsState collision disassembly. */
-struct PhysicsPlainVec {
-    float x, y, z;
-    void set(float a, float b, float c) { x = a; y = b; z = c; }
-};
-struct PhysicsCollisionVec {
-    float x, y, z;
-    PhysicsCollisionVec() {}
-    PhysicsCollisionVec(const PhysicsCollisionVec &v) : x(v.x), y(v.y), z(v.z) {}
-    ~PhysicsCollisionVec() {}
-    void set(float a, float b, float c) { x = a; y = b; z = c; }
-};
+#include "game/types/PhysicsVec.h"
 #include "game/types/CollisionObject.h"
 struct PhysicsCollisionCar {
     virtual void Slot08();
