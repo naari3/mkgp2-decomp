@@ -136,23 +136,10 @@ const float lbl_8030E618[264] = {
     83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f,
     83.333336f, 5000.0f, 83.333336f
 };
+/* The "WINS" figure the card debug page shows for each rank. */
 static int s_cardCreateWins[16] = {
-    (int)0x0,
-    (int)0x4,
-    (int)0x9,
-    (int)0xE,
-    (int)0x13,
-    (int)0x18,
-    (int)0x1D,
-    (int)0x22,
-    (int)0x27,
-    (int)0x2C,
-    (int)0x31,
-    (int)0x3B,
-    (int)0x45,
-    (int)0x4F,
-    (int)0x59,
-    (int)0x63,
+    0, 4, 9, 14, 19, 24, 29, 34,
+    39, 44, 49, 59, 69, 79, 89, 99,
 };
 
 
@@ -800,41 +787,23 @@ struct MenuItem g_backupInitItems[4] = {
     {3, 18, "        AND PRESS TEST BUTTON   "},
     {0, 0, 0},
 };
-struct RenewStep { CardRWStepFn tick; unsigned char checkError; unsigned char pad[3]; };
-struct ReprintStep { CardRWStepFn tick; unsigned char checkError; unsigned char pad[3]; };
-struct CardStep {
-    unsigned char (*fn)(void);
-    unsigned char checkError;
-};
-struct CardCheckStep {
-    unsigned char (*fn)(void);
-    unsigned char checkError;
-};
-struct PrintStep { CardRWStepFn tick; unsigned char checkError; unsigned char pad[3]; };
-struct DispenseStep { CardRWStepFn tick; unsigned char checkError; unsigned char pad[3]; };
-struct ReadWriteStep { CardRWStepFn tick; unsigned char checkError; unsigned char pad[3]; };
-struct CleaningStep {
+/* One state of a card reader test or flow: the function to run and whether
+ * a reader error ends the flow. Every step table below has this shape. */
+typedef struct CardFlowStep {
     CardRWStepFn tick;
     unsigned char checkError;
-    unsigned char pad[3];
+} CardFlowStep;
+CardFlowStep g_cardRwTopSteps[8] = {
+    { 0, 0 },
+    { CardSavedata_LoadShadow_TriggerUnused, 0 },
+    { CardSession_PollFsmStatus, 1 },
+    { (CardRWStepFn)PostRace_StartScoreEntryFlow, 0 },
+    { Sci2Card_PrintReceipt_PollState, 0 },
+    { card_eject_init, 0 },
+    { card_eject_state_machine, 0 },
+    { 0, 0 }
 };
-/* run function and "check the reader error" byte of each state */
-typedef struct CardRWTopStep {
-    CardRWStepFn run;
-    unsigned char checkError;
-    unsigned char pad[3];
-} CardRWTopStep;
-CardRWTopStep g_cardRwTopSteps[8] = {
-    { 0, 0, { 0, 0, 0 } },
-    { CardSavedata_LoadShadow_TriggerUnused, 0, { 0, 0, 0 } },
-    { CardSession_PollFsmStatus, 1, { 0, 0, 0 } },
-    { (CardRWStepFn)PostRace_StartScoreEntryFlow, 0, { 0, 0, 0 } },
-    { Sci2Card_PrintReceipt_PollState, 0, { 0, 0, 0 } },
-    { card_eject_init, 0, { 0, 0, 0 } },
-    { card_eject_state_machine, 0, { 0, 0, 0 } },
-    { 0, 0, { 0, 0, 0 } }
-};
-struct CleaningStep g_cleaningTestSteps[8] = {
+CardFlowStep g_cleaningTestSteps[8] = {
     { 0, 0 },
     { card_send_cleaning_cmd_init, 0 },
     { card_cleaning_state_machine, 1 },
@@ -844,7 +813,7 @@ struct CleaningStep g_cleaningTestSteps[8] = {
     { card_eject_state_machine, 1 },
     { 0, 0 }
 };
-struct ReadWriteStep g_readWriteTestSteps[10] = {
+CardFlowStep g_readWriteTestSteps[10] = {
     { 0, 0 },
     { Sci2Card_BeginCleaning, 0 },
     { Sci2Card_WaitResetComplete, 1 },
@@ -856,7 +825,7 @@ struct ReadWriteStep g_readWriteTestSteps[10] = {
     { card_eject_state_machine, 1 },
     { 0, 0 }
 };
-struct DispenseStep g_dispenseTestSteps[6] = {
+CardFlowStep g_dispenseTestSteps[6] = {
     { 0, 0 },
     { Sci2Card_BeginCleaning, 0 },
     { Sci2Card_WaitResetComplete, 1 },
@@ -864,7 +833,7 @@ struct DispenseStep g_dispenseTestSteps[6] = {
     { card_eject_state_machine, 1 },
     { 0, 0 }
 };
-struct PrintStep g_printTestSteps[8] = {
+CardFlowStep g_printTestSteps[8] = {
     { 0, 0 },
     { Sci2Card_BeginCleaning, 0 },
     { Sci2Card_WaitResetComplete, 1 },
@@ -874,7 +843,7 @@ struct PrintStep g_printTestSteps[8] = {
     { card_eject_state_machine, 1 },
     { 0, 0 }
 };
-struct CardCheckStep g_cardCheckSteps[8] = {
+CardFlowStep g_cardCheckSteps[8] = {
     { 0, 0 },
     { card_send_cleaning_cmd_init, 0 },
     { card_cleaning_state_machine, 0 },
@@ -884,7 +853,7 @@ struct CardCheckStep g_cardCheckSteps[8] = {
     { card_eject_state_machine, 0 },
     { 0, 0 }
 };
-struct CardStep g_cardTransferSteps[20] = {
+CardFlowStep g_cardTransferSteps[20] = {
     { 0, 0 },
     { card_send_cleaning_cmd_init, 0 },
     { card_cleaning_state_machine, 0 },
@@ -906,7 +875,7 @@ struct CardStep g_cardTransferSteps[20] = {
     { card_eject_state_machine, 0 },
     { 0, 0 }
 };
-struct ReprintStep g_dataRepairSteps[10] = {
+CardFlowStep g_dataRepairSteps[10] = {
     { 0, 0 },
     { card_send_cleaning_cmd_init, 0 },
     { card_cleaning_state_machine, 0 },
@@ -918,7 +887,7 @@ struct ReprintStep g_dataRepairSteps[10] = {
     { card_eject_state_machine, 0 },
     { 0, 0 }
 };
-struct ReprintStep g_reprintSteps[10] = {
+CardFlowStep g_reprintSteps[10] = {
     { 0, 0 },
     { card_send_cleaning_cmd_init, 0 },
     { card_cleaning_state_machine, 0 },
@@ -930,7 +899,7 @@ struct ReprintStep g_reprintSteps[10] = {
     { card_eject_state_machine, 0 },
     { 0, 0 }
 };
-struct RenewStep g_renewSteps[16] = {
+CardFlowStep g_renewSteps[16] = {
     { 0, 0 },
     { card_send_cleaning_cmd_init, 0 },
     { card_cleaning_state_machine, 0 },
@@ -1336,7 +1305,7 @@ static inline int CardDataTransfer_Begin(TestPage *self, int st)
     self->sub = 0x64;
     self->step = st;
     self->blink = 0;
-    self->tick = g_cardTransferSteps[self->step].fn;
+    self->tick = g_cardTransferSteps[self->step].tick;
     self->error = st;
     self->failed = 0;
     card = Sci2Card_Singleton_Get();
@@ -3216,14 +3185,14 @@ int CardRW_TestTopMenu_Page(TestPage *self, int phase, int arg)
                 self->state = -2;
             else {
                 self->state = 5;
-                self->tick = g_cardRwTopSteps[self->state].run;
+                self->tick = g_cardRwTopSteps[self->state].tick;
             }
             return 1;
         }
         if (self->state >= 1) {
             if (self->tick() == 1) {
                 ++self->state;
-                self->tick = g_cardRwTopSteps[self->state].run;
+                self->tick = g_cardRwTopSteps[self->state].tick;
                 if (self->tick == 0) self->state = -2;
             }
             return 1;
@@ -3635,7 +3604,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int arg)
                     self->sub = 0x64;
                     self->step = 1;
                     self->blink = 0;
-                    self->tick = g_cardCheckSteps[self->step].fn;
+                    self->tick = g_cardCheckSteps[self->step].tick;
                     self->error = 1;
                     g_playerData.Reset(1);
                     st = 1;
@@ -3673,7 +3642,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int arg)
                     self->step = 0;
                 }
                 self->step++;
-                self->tick = g_cardCheckSteps[self->step].fn;
+                self->tick = g_cardCheckSteps[self->step].tick;
             }
         } else {
             unsigned char done = 1;
@@ -3799,7 +3768,7 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int arg)
                     g_playerData.update = 0;
                 }
                 self->step++;
-                self->tick = g_cardTransferSteps[self->step].fn;
+                self->tick = g_cardTransferSteps[self->step].tick;
             }
             if (self->failed && CardDataTransfer_IsError(self)) {
                 self->blink = 0x1F;

@@ -250,83 +250,131 @@ void FlowCoinDisplay_Show(int);
 }
 
 inline Sprite::Sprite(int a, int b, float x, float y) {
-float scale = 1.0f;
-float zero = 0.0f;
-Sprite_CreateWithParams(this, a, b, x, y, scale, scale, zero, zero);
+    float scale = 1.0f;
+    float zero = 0.0f;
+    Sprite_CreateWithParams(this, a, b, x, y, scale, scale, zero, zero);
 }
 struct CourseInputImpl {
-void *vt; unsigned char enabled, flag5, flag6; int fields[8];
+    void *vt;
+    unsigned char enabled, flag5, flag6;
+    int fields[8];
 };
 extern "C"{ extern void *clMenuInput_data_803FDF28[], *clMenuInput_vtable_803FDF40[]; void *Alloc(unsigned long); }
 inline void CourseEnsureInput() {
-if (((g_pInputState) == 0 ? 0 : (g_pInputState)) == 0) {
-CourseInputImpl *p = (CourseInputImpl *)Alloc(0x28);
-if (p) {
-p->vt = clMenuInput_data_803FDF28;
-g_pInputState = (InputState *)p;
-p->vt = clMenuInput_vtable_803FDF40;
-p->enabled=0; p->flag5=1; p->flag6=1;
-p->fields[0]=0; p->fields[1]=0; p->fields[2]=0; p->fields[3]=0;
-p->fields[4]=0; p->fields[5]=0; p->fields[6]=0; p->fields[7]=0;
-}
-}
-StrPcb_ForceRun_Neutral(StrPcb_GetInstance());
-StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
+    if (((g_pInputState) == 0 ? 0 : (g_pInputState)) == 0) {
+        CourseInputImpl *p = (CourseInputImpl *)Alloc(0x28);
+        if (p) {
+            p->vt = clMenuInput_data_803FDF28;
+            g_pInputState = (InputState *)p;
+            p->vt = clMenuInput_vtable_803FDF40;
+            p->enabled = 0;
+            p->flag5 = 1;
+            p->flag6 = 1;
+            p->fields[0] = 0;
+            p->fields[1] = 0;
+            p->fields[2] = 0;
+            p->fields[3] = 0;
+            p->fields[4] = 0;
+            p->fields[5] = 0;
+            p->fields[6] = 0;
+            p->fields[7] = 0;
+        }
+    }
+    StrPcb_ForceRun_Neutral(StrPcb_GetInstance());
+    StrPcb_ResetCommands_Neutral(StrPcb_GetInstance(), 1);
 }
 clFlow::clFlow() {
-Frame_SetClearColor(0,0,0,0);
-delete (VObject *)g_pInputState;
-g_pInputState=0;
-PcbLink_Destroy(); SpriteHandle_ResetAll(); clRom_PurgeAll(); ProcessSystemTick(0);
-PcbSlot_ResetScratchAreas(); CommBroadcast_ClearTable(); SyncSlot_Reset();
-PreloadResource(0x186E); PreloadResource(0x186F); PreloadResource(0x1870); PreloadResource(0x1871);
-PreloadResource(0x1872); PreloadResource(0x1873); PreloadResource(0x1874); PreloadResource(0x1875);
-ProcessSystemTick(0);
-finished=0; g_flowActive=1; g_flowBgmStarted=0; g_flowBannerState=-1;
-g_flowBgSprite=0; g_flowBannerSprite=0; g_flowGuideSprite=0; g_flowGuideMsgId=0;
-g_flowGuideState=0; g_flowCaptionSprite=0; g_flowCaptionTimer=0;
-g_flowCaptionState=0; g_flowCaptionAlt=0; g_flowCoinSprite=0;
-g_screenFadeIn=0; g_screenFadeOut=0; g_screenFadeY=0.0f; g_screenFadeLevel=0;
-FlowTimer_Set((-1.0f));
-g_flowTimerDigitSprites[0]=new Sprite(0xA2,1,0);
-g_flowTimerDigitSprites[1]=new Sprite(0xA1,1,0);
-g_flowTimerDigitSprites[2]=new Sprite(0xA0,1,0);
-g_flowTimerDigitParams[0]=SpriteAnim_FindParam(g_flowTimerDigitSprites[0],0x1842);
-g_flowTimerDigitParams[1]=SpriteAnim_FindParam(g_flowTimerDigitSprites[0],0x1843);
-g_flowTimerDigitParams[2]=SpriteAnim_FindParam(g_flowTimerDigitSprites[1],0x1842);
-g_flowTimerDigitParams[4]=SpriteAnim_FindParam(g_flowTimerDigitSprites[2],0x184C);
-g_flowTimerRingSprites[0]=new Sprite(0xA6,1,0);
-g_flowTimerRingSprites[1]=new Sprite(0xA5,1,0);
-g_flowTimerRingSprites[2]=new Sprite(0xA4,1,0);
-g_flowTimerRingSprites[3]=new Sprite(0xA3,1,0);
-{int i;
-for (i = 0; i < 3; i++) g_flowTimerDigitSprites[i]->SetPos(584.0f, 64.0f);
-for (i = 0; i < 4; i++) g_flowTimerRingSprites[i]->SetPos(584.0f, 56.0f);
-}
-g_flowHintSpriteA=new Sprite(0x74,1,346.0f,454.0f);
-g_flowHintSpriteB=new Sprite(0x4A,1,192.0f,450.0f);
-g_flowHintAlpha=0.0f; g_flowHintFade=0; g_flowHintVariant=9;
-ProcessSystemTick(0);
-if (g_continueChosen) {
-if (g_continueAsBattleGuest) {
-CourseEnsureInput();
-if (CountPeersWithRole(-1)==1) { SetLocalPcbRole(0); g_gameMode=GAMEMODE_GP; SetTimerModeEnabled(0); }
-child=new clFlowClass;
-} else if (g_gameMode==GAMEMODE_VS) {
-CourseEnsureInput(); g_gameMode=GAMEMODE_GP;
-child=new clFlowClass;
-} else if (g_continueAfterGpClear) {
-CourseEnsureInput();
-if (PlayerData_IsCurrentCupStageCleared(&g_playerData)) child=new clFlowCup;
-else child=new clFlowRound;
-} else {
-CourseEnsureInput(); child=new clFlowChara;
-}
-} else child=new clFlowTitle;
-g_continueChosen=0; g_continueAsBattleGuest=0; g_continueAfterGpClear=0;
-FlowCoinDisplay_Show(0);
-PcbLink_GetInstance()->SetEnabled(1);
-PcbLink_GetInstance()->SetStatus(1);
+    Frame_SetClearColor(0, 0, 0, 0);
+    delete (VObject *)g_pInputState;
+    g_pInputState = 0;
+    PcbLink_Destroy();
+    SpriteHandle_ResetAll();
+    clRom_PurgeAll();
+    ProcessSystemTick(0);
+    PcbSlot_ResetScratchAreas();
+    CommBroadcast_ClearTable();
+    SyncSlot_Reset();
+    PreloadResource(0x186E);
+    PreloadResource(0x186F);
+    PreloadResource(0x1870);
+    PreloadResource(0x1871);
+    PreloadResource(0x1872);
+    PreloadResource(0x1873);
+    PreloadResource(0x1874);
+    PreloadResource(0x1875);
+    ProcessSystemTick(0);
+    finished = 0;
+    g_flowActive = 1;
+    g_flowBgmStarted = 0;
+    g_flowBannerState = -1;
+    g_flowBgSprite = 0;
+    g_flowBannerSprite = 0;
+    g_flowGuideSprite = 0;
+    g_flowGuideMsgId = 0;
+    g_flowGuideState = 0;
+    g_flowCaptionSprite = 0;
+    g_flowCaptionTimer = 0;
+    g_flowCaptionState = 0;
+    g_flowCaptionAlt = 0;
+    g_flowCoinSprite = 0;
+    g_screenFadeIn = 0;
+    g_screenFadeOut = 0;
+    g_screenFadeY = 0.0f;
+    g_screenFadeLevel = 0;
+    FlowTimer_Set((-1.0f));
+    g_flowTimerDigitSprites[0] = new Sprite(0xA2, 1, 0);
+    g_flowTimerDigitSprites[1] = new Sprite(0xA1, 1, 0);
+    g_flowTimerDigitSprites[2] = new Sprite(0xA0, 1, 0);
+    g_flowTimerDigitParams[0] = SpriteAnim_FindParam(g_flowTimerDigitSprites[0], 0x1842);
+    g_flowTimerDigitParams[1] = SpriteAnim_FindParam(g_flowTimerDigitSprites[0], 0x1843);
+    g_flowTimerDigitParams[2] = SpriteAnim_FindParam(g_flowTimerDigitSprites[1], 0x1842);
+    g_flowTimerDigitParams[4] = SpriteAnim_FindParam(g_flowTimerDigitSprites[2], 0x184C);
+    g_flowTimerRingSprites[0] = new Sprite(0xA6, 1, 0);
+    g_flowTimerRingSprites[1] = new Sprite(0xA5, 1, 0);
+    g_flowTimerRingSprites[2] = new Sprite(0xA4, 1, 0);
+    g_flowTimerRingSprites[3] = new Sprite(0xA3, 1, 0);
+    {
+        int i;
+        for (i = 0; i < 3; i++) g_flowTimerDigitSprites[i]->SetPos(584.0f, 64.0f);
+        for (i = 0; i < 4; i++) g_flowTimerRingSprites[i]->SetPos(584.0f, 56.0f);
+    }
+    g_flowHintSpriteA = new Sprite(0x74, 1, 346.0f, 454.0f);
+    g_flowHintSpriteB = new Sprite(0x4A, 1, 192.0f, 450.0f);
+    g_flowHintAlpha = 0.0f;
+    g_flowHintFade = 0;
+    g_flowHintVariant = 9;
+    ProcessSystemTick(0);
+    if (g_continueChosen) {
+        if (g_continueAsBattleGuest) {
+            CourseEnsureInput();
+            if (CountPeersWithRole(-1) == 1) {
+                SetLocalPcbRole(0);
+                g_gameMode = GAMEMODE_GP;
+                SetTimerModeEnabled(0);
+            }
+            child = new clFlowClass;
+        } else if (g_gameMode == GAMEMODE_VS) {
+            CourseEnsureInput();
+            g_gameMode = GAMEMODE_GP;
+            child = new clFlowClass;
+        } else if (g_continueAfterGpClear) {
+            CourseEnsureInput();
+            if (PlayerData_IsCurrentCupStageCleared(&g_playerData))
+                child = new clFlowCup;
+            else
+                child = new clFlowRound;
+        } else {
+            CourseEnsureInput();
+            child = new clFlowChara;
+        }
+    } else
+        child = new clFlowTitle;
+    g_continueChosen = 0;
+    g_continueAsBattleGuest = 0;
+    g_continueAfterGpClear = 0;
+    FlowCoinDisplay_Show(0);
+    PcbLink_GetInstance()->SetEnabled(1);
+    PcbLink_GetInstance()->SetStatus(1);
 }
 
 /* ==== game/fn_801B9740.cpp (0x801b9740) ==== */
@@ -351,51 +399,51 @@ void SpriteHandle_ResetAll(void);
 void clRom_PurgeAll(void);
 }
 clFlow::~clFlow() {
-ReleaseResource(0x186E);
-ReleaseResource(0x186F);
-ReleaseResource(0x1870);
-ReleaseResource(0x1871);
-ReleaseResource(0x1872);
-ReleaseResource(0x1873);
-ReleaseResource(0x1874);
-ReleaseResource(0x1875);
-if (g_flowBgmStarted) {
-if (clStream_IsPlaying(BGM_SYS_SLT)) {
-clStream_stop(BGM_SYS_SLT);
-}
-clStream_StopAll();
-g_flowBgmStarted = 0;
-}
-FlowCoinDisplay_Show(-1);
-delete g_flowCoinSprite;
-delete g_flowBgSprite;
-delete g_flowBannerSprite;
-delete g_flowGuideSprite;
-delete g_flowCaptionSprite;
-g_flowCoinSprite = 0;
-g_flowBannerState = -1;
-g_flowBgSprite = 0;
-g_flowBannerSprite = 0;
-g_flowGuideSprite = 0;
-g_flowCaptionSprite = 0;
-g_flowActive = 0;
-delete g_flowHintSpriteA;
-delete g_flowHintSpriteB;
-g_flowHintSpriteA = 0;
-g_flowHintSpriteB = 0;
-for (int i = 0; i < 3; i++) {
-delete g_flowTimerDigitSprites[i];
-g_flowTimerDigitSprites[i] = 0;
-}
-for (int j = 0; j < 4; j++) {
-delete g_flowTimerRingSprites[j];
-g_flowTimerRingSprites[j] = 0;
-}
-delete (VObject *)g_pInputState;
-g_pInputState = 0;
-PcbLink_Destroy();
-SpriteHandle_ResetAll();
-clRom_PurgeAll();
+    ReleaseResource(0x186E);
+    ReleaseResource(0x186F);
+    ReleaseResource(0x1870);
+    ReleaseResource(0x1871);
+    ReleaseResource(0x1872);
+    ReleaseResource(0x1873);
+    ReleaseResource(0x1874);
+    ReleaseResource(0x1875);
+    if (g_flowBgmStarted) {
+        if (clStream_IsPlaying(BGM_SYS_SLT)) {
+            clStream_stop(BGM_SYS_SLT);
+        }
+        clStream_StopAll();
+        g_flowBgmStarted = 0;
+    }
+    FlowCoinDisplay_Show(-1);
+    delete g_flowCoinSprite;
+    delete g_flowBgSprite;
+    delete g_flowBannerSprite;
+    delete g_flowGuideSprite;
+    delete g_flowCaptionSprite;
+    g_flowCoinSprite = 0;
+    g_flowBannerState = -1;
+    g_flowBgSprite = 0;
+    g_flowBannerSprite = 0;
+    g_flowGuideSprite = 0;
+    g_flowCaptionSprite = 0;
+    g_flowActive = 0;
+    delete g_flowHintSpriteA;
+    delete g_flowHintSpriteB;
+    g_flowHintSpriteA = 0;
+    g_flowHintSpriteB = 0;
+    for (int i = 0; i < 3; i++) {
+        delete g_flowTimerDigitSprites[i];
+        g_flowTimerDigitSprites[i] = 0;
+    }
+    for (int j = 0; j < 4; j++) {
+        delete g_flowTimerRingSprites[j];
+        g_flowTimerRingSprites[j] = 0;
+    }
+    delete (VObject *)g_pInputState;
+    g_pInputState = 0;
+    PcbLink_Destroy();
+    SpriteHandle_ResetAll();
+    clRom_PurgeAll();
 }
 C_REGION_BEGIN
 
@@ -432,207 +480,212 @@ extern short *g_flowCoinTensDigit, *g_flowCoinUnitsDigit, *g_flowCostTensDigit, 
 #pragma fp_contract off
 
 int clFlow::Update() {
-if (finished) return 4;
-if (GetInput()) CGameCoin_ProcessInput(GetInput());
-SprSlot_ClearAll();
-CardSession_Step();
-StatusOutput_Update(PcbLink_GetInstance());
-int next = -1;
-if (child) next = child->Update();
-if (next != -1) {
-GXDrawDone();
-delete child;
-child = 0;
-SpriteHandle_ResetAll();
-clRom_PurgeAll();
-switch (next) {
-case 2:
-child = new clFlowTitle;
-break;
-case 7:
-child = new clFlowEntry;
-break;
-case 6:
-child = new clFlowFigure;
-break;
-case 49:
-child = new clFlowEntryBT;
-break;
-case 48:
-child = new clFlowFigureBT;
-break;
-case 9:
-child = new clFlowCard;
-break;
-case 11:
-child = new clFlowClass;
-break;
-case 13:
-child = new clFlowChara;
-break;
-case 15:
-child = new clFlowKart;
-break;
-case 19:
-child = new clFlowNamcam;
-break;
-case 21:
-child = new clFlowCup;
-break;
-case 27:
-child = new clFlowRound;
-break;
-case 23:
-child = new clFlowCourse;
-break;
-case 25:
-child = new clFlowCourse;
-break;
-case 34:
-child = new clFlowRoulette;
-break;
-case 33:
-child = new clFlowItem;
-break;
-case 37:
-child = new clFlowGpPlease;
-break;
-case 38:
-child = new clFlowTaPlease;
-break;
-case 39:
-child = new clFlowBtPlease;
-break;
-case 42: finished = 1; break;
-case 0: case 1: default: break;
-}
-}
-if (g_flowBannerState != -1) {
-if (g_flowBgSprite) Sprite_AdvanceAnim(g_flowBgSprite, 0.0165f);
-if (g_flowBannerSprite) {
-if (g_flowBannerState == 0) {
-if (!Sprite_AdvanceAnim(g_flowBannerSprite, 0.0165f)) {
-Sprite_SetupAnim(g_flowBannerSprite, 0x4C, 1, 0);
-SpriteAnim_SetFlag(g_flowBannerSprite, 1);
-++g_flowBannerState;
-}
-} else if (g_flowBannerState == 1) Sprite_AdvanceAnim(g_flowBannerSprite, 0.0165f);
-}
-}
-if (g_flowGuideSprite) {
-unsigned char active = Sprite_AdvanceAnim(g_flowGuideSprite, 0.0165f);
-if (g_flowGuideState == 0 && !active) {
-Sprite_SetupAnim(g_flowGuideSprite, 0x1DD, 0, 0);
-Sprite_SetAnimParam(g_flowGuideSprite, 0x1AD4, (short)g_flowGuideMsgId);
-SpriteAnim_Preload(g_flowGuideSprite);
-Sprite *sprite = g_flowGuideSprite;
-sprite->x = (-26.0f);
-sprite->y = 45.0f;
-SpriteAnim_SetFlag(g_flowGuideSprite, 1);
-++g_flowGuideState;
-}
-if (g_flowGuideState == 2 && !active) {
-Sprite_Destroy(g_flowGuideSprite, 1);
-g_flowGuideSprite = 0;
-g_flowGuideState = 0;
-}
-}
-if (g_flowCaptionSprite) {
-unsigned char active = Sprite_AdvanceAnim(g_flowCaptionSprite, 0.0165f);
-if (g_flowCaptionState == 0 && !active) {
-if (g_flowCaptionKind == 13) {
-Sprite_SetupAnim(g_flowCaptionSprite, 0x167, 1, 0);
-Sprite_SetAnimParam(g_flowCaptionSprite, 0x1D3E, g_flowCaptionParam);
-}
-if (g_flowCaptionKind == 21) {
-if (g_flowCaptionAlt) Sprite_SetupAnim(g_flowCaptionSprite, 0x18E, 1, 0);
-else Sprite_SetupAnim(g_flowCaptionSprite, 0x184, 1, 0);
-}
-SpriteAnim_SetFlag(g_flowCaptionSprite, 1);
-++g_flowCaptionState;
-}
-if (g_flowCaptionState == 2) {
-++g_flowCaptionTimer;
-if (g_flowCaptionKind == 13 && !active) {
-Sprite_SetupAnim(g_flowCaptionSprite, 0x150, 1, 0);
-Sprite *sprite = g_flowCaptionSprite;
-sprite->x = 320.0f;
-sprite->y = 265.0f;
-SpriteAnim_SetFlag(g_flowCaptionSprite, 1);
-}
-if (g_flowCaptionKind == 21) {
-int frame = g_flowCaptionTimer;
-float scale;
-float y;
-y = 210.0f + 1.8f * (float)frame;
-scale = 0.01f * (float)frame;
-g_flowCaptionSprite->y = y;
-g_flowCaptionSprite->scaleY = 1.0f + scale;
-if (g_flowCaptionTimer >= 10) ++g_flowCaptionState;
-}
-if (g_flowCaptionKind == 27) {
-g_flowCaptionSprite->scaleY = 0.11f * (float)g_flowCaptionTimer;
-if (g_flowCaptionTimer >= 10) ++g_flowCaptionState;
-}
-}
-if (g_flowCaptionState == 4 && !active) {
-Sprite_Destroy(g_flowCaptionSprite, 1);
-g_flowCaptionSprite = 0;
-g_flowCaptionTimer = 0;
-g_flowCaptionState = 0;
-}
-}
-FlowTimer_UpdateDigits();
-if (g_flowCoinSprite) {
-int coins = CreditMgr_GetCoinCount(0, g_flowCoinPlayer);
-int cost = CreditMgr_GetCoinsPerCredit(g_flowCoinPlayer);
-int coinTens = coins / 10;
-int coinUnits = coins % 10;
-int costTens = cost / 10;
-int costUnits = cost % 10;
-if (cost != -1) {
-if (coinTens != 0) {
-*g_flowCoinTensDigit = 0x1D63 + coinTens;
-*g_flowCoinUnitsDigit = 0x1D63 + coinUnits;
-} else {
-*g_flowCoinTensDigit = -1;
-*g_flowCoinUnitsDigit = 0x1D63 + coinUnits;
-}
-if (costTens != 0) {
-*g_flowCostTensDigit = 0x1D63 + costTens;
-*g_flowCostUnitsDigit = 0x1D63 + costUnits;
-} else {
-*g_flowCostTensDigit = 0x1D63 + costUnits;
-*g_flowCostUnitsDigit = -1;
-}
-}
-}
-if (g_flowHintFade > 0) {
-g_flowHintAlpha += 0.125;
-if (g_flowHintAlpha >= 1.0f) {
-g_flowHintAlpha = 1.0f;
-g_flowHintFade = 0;
-}
-}
-if (g_flowHintFade < 0) {
-g_flowHintAlpha -= 0.08333333333333333;
-if (g_flowHintAlpha <= 0.0f) {
-g_flowHintAlpha = 0.0f;
-g_flowHintFade = 0;
-}
-}
-if (g_flowHintAlpha > 0.0f) {
-if (g_flowHintSpriteA) Sprite_AdvanceAnim(g_flowHintSpriteA, 0.0165f);
-if (g_flowHintSpriteB) Sprite_AdvanceAnim(g_flowHintSpriteB, 0.0165f);
-}
-if (g_screenFadeIn) {
-if (g_screenFadeLevel < 5) ++g_screenFadeLevel;
-}
-if (g_screenFadeOut) {
-if (g_screenFadeLevel > 0) --g_screenFadeLevel;
-if (g_screenFadeLevel == 0) g_screenFadeOut = 0;
-}
-return -2;
+    if (finished) return 4;
+    if (GetInput()) CGameCoin_ProcessInput(GetInput());
+    SprSlot_ClearAll();
+    CardSession_Step();
+    StatusOutput_Update(PcbLink_GetInstance());
+    int next = -1;
+    if (child) next = child->Update();
+    if (next != -1) {
+        GXDrawDone();
+        delete child;
+        child = 0;
+        SpriteHandle_ResetAll();
+        clRom_PurgeAll();
+        switch (next) {
+        case 2:
+            child = new clFlowTitle;
+            break;
+        case 7:
+            child = new clFlowEntry;
+            break;
+        case 6:
+            child = new clFlowFigure;
+            break;
+        case 49:
+            child = new clFlowEntryBT;
+            break;
+        case 48:
+            child = new clFlowFigureBT;
+            break;
+        case 9:
+            child = new clFlowCard;
+            break;
+        case 11:
+            child = new clFlowClass;
+            break;
+        case 13:
+            child = new clFlowChara;
+            break;
+        case 15:
+            child = new clFlowKart;
+            break;
+        case 19:
+            child = new clFlowNamcam;
+            break;
+        case 21:
+            child = new clFlowCup;
+            break;
+        case 27:
+            child = new clFlowRound;
+            break;
+        case 23:
+            child = new clFlowCourse;
+            break;
+        case 25:
+            child = new clFlowCourse;
+            break;
+        case 34:
+            child = new clFlowRoulette;
+            break;
+        case 33:
+            child = new clFlowItem;
+            break;
+        case 37:
+            child = new clFlowGpPlease;
+            break;
+        case 38:
+            child = new clFlowTaPlease;
+            break;
+        case 39:
+            child = new clFlowBtPlease;
+            break;
+        case 42: finished = 1; break;
+        case 0:
+        case 1:
+        default: break;
+        }
+    }
+    if (g_flowBannerState != -1) {
+        if (g_flowBgSprite) Sprite_AdvanceAnim(g_flowBgSprite, 0.0165f);
+        if (g_flowBannerSprite) {
+            if (g_flowBannerState == 0) {
+                if (!Sprite_AdvanceAnim(g_flowBannerSprite, 0.0165f)) {
+                    Sprite_SetupAnim(g_flowBannerSprite, 0x4C, 1, 0);
+                    SpriteAnim_SetFlag(g_flowBannerSprite, 1);
+                    ++g_flowBannerState;
+                }
+            } else if (g_flowBannerState == 1)
+                Sprite_AdvanceAnim(g_flowBannerSprite, 0.0165f);
+        }
+    }
+    if (g_flowGuideSprite) {
+        unsigned char active = Sprite_AdvanceAnim(g_flowGuideSprite, 0.0165f);
+        if (g_flowGuideState == 0 && !active) {
+            Sprite_SetupAnim(g_flowGuideSprite, 0x1DD, 0, 0);
+            Sprite_SetAnimParam(g_flowGuideSprite, 0x1AD4, (short)g_flowGuideMsgId);
+            SpriteAnim_Preload(g_flowGuideSprite);
+            Sprite *sprite = g_flowGuideSprite;
+            sprite->x = (-26.0f);
+            sprite->y = 45.0f;
+            SpriteAnim_SetFlag(g_flowGuideSprite, 1);
+            ++g_flowGuideState;
+        }
+        if (g_flowGuideState == 2 && !active) {
+            Sprite_Destroy(g_flowGuideSprite, 1);
+            g_flowGuideSprite = 0;
+            g_flowGuideState = 0;
+        }
+    }
+    if (g_flowCaptionSprite) {
+        unsigned char active = Sprite_AdvanceAnim(g_flowCaptionSprite, 0.0165f);
+        if (g_flowCaptionState == 0 && !active) {
+            if (g_flowCaptionKind == 13) {
+                Sprite_SetupAnim(g_flowCaptionSprite, 0x167, 1, 0);
+                Sprite_SetAnimParam(g_flowCaptionSprite, 0x1D3E, g_flowCaptionParam);
+            }
+            if (g_flowCaptionKind == 21) {
+                if (g_flowCaptionAlt)
+                    Sprite_SetupAnim(g_flowCaptionSprite, 0x18E, 1, 0);
+                else
+                    Sprite_SetupAnim(g_flowCaptionSprite, 0x184, 1, 0);
+            }
+            SpriteAnim_SetFlag(g_flowCaptionSprite, 1);
+            ++g_flowCaptionState;
+        }
+        if (g_flowCaptionState == 2) {
+            ++g_flowCaptionTimer;
+            if (g_flowCaptionKind == 13 && !active) {
+                Sprite_SetupAnim(g_flowCaptionSprite, 0x150, 1, 0);
+                Sprite *sprite = g_flowCaptionSprite;
+                sprite->x = 320.0f;
+                sprite->y = 265.0f;
+                SpriteAnim_SetFlag(g_flowCaptionSprite, 1);
+            }
+            if (g_flowCaptionKind == 21) {
+                int frame = g_flowCaptionTimer;
+                float scale;
+                float y;
+                y = 210.0f + 1.8f * (float)frame;
+                scale = 0.01f * (float)frame;
+                g_flowCaptionSprite->y = y;
+                g_flowCaptionSprite->scaleY = 1.0f + scale;
+                if (g_flowCaptionTimer >= 10) ++g_flowCaptionState;
+            }
+            if (g_flowCaptionKind == 27) {
+                g_flowCaptionSprite->scaleY = 0.11f * (float)g_flowCaptionTimer;
+                if (g_flowCaptionTimer >= 10) ++g_flowCaptionState;
+            }
+        }
+        if (g_flowCaptionState == 4 && !active) {
+            Sprite_Destroy(g_flowCaptionSprite, 1);
+            g_flowCaptionSprite = 0;
+            g_flowCaptionTimer = 0;
+            g_flowCaptionState = 0;
+        }
+    }
+    FlowTimer_UpdateDigits();
+    if (g_flowCoinSprite) {
+        int coins = CreditMgr_GetCoinCount(0, g_flowCoinPlayer);
+        int cost = CreditMgr_GetCoinsPerCredit(g_flowCoinPlayer);
+        int coinTens = coins / 10;
+        int coinUnits = coins % 10;
+        int costTens = cost / 10;
+        int costUnits = cost % 10;
+        if (cost != -1) {
+            if (coinTens != 0) {
+                *g_flowCoinTensDigit = 0x1D63 + coinTens;
+                *g_flowCoinUnitsDigit = 0x1D63 + coinUnits;
+            } else {
+                *g_flowCoinTensDigit = -1;
+                *g_flowCoinUnitsDigit = 0x1D63 + coinUnits;
+            }
+            if (costTens != 0) {
+                *g_flowCostTensDigit = 0x1D63 + costTens;
+                *g_flowCostUnitsDigit = 0x1D63 + costUnits;
+            } else {
+                *g_flowCostTensDigit = 0x1D63 + costUnits;
+                *g_flowCostUnitsDigit = -1;
+            }
+        }
+    }
+    if (g_flowHintFade > 0) {
+        g_flowHintAlpha += 0.125;
+        if (g_flowHintAlpha >= 1.0f) {
+            g_flowHintAlpha = 1.0f;
+            g_flowHintFade = 0;
+        }
+    }
+    if (g_flowHintFade < 0) {
+        g_flowHintAlpha -= 0.08333333333333333;
+        if (g_flowHintAlpha <= 0.0f) {
+            g_flowHintAlpha = 0.0f;
+            g_flowHintFade = 0;
+        }
+    }
+    if (g_flowHintAlpha > 0.0f) {
+        if (g_flowHintSpriteA) Sprite_AdvanceAnim(g_flowHintSpriteA, 0.0165f);
+        if (g_flowHintSpriteB) Sprite_AdvanceAnim(g_flowHintSpriteB, 0.0165f);
+    }
+    if (g_screenFadeIn) {
+        if (g_screenFadeLevel < 5) ++g_screenFadeLevel;
+    }
+    if (g_screenFadeOut) {
+        if (g_screenFadeLevel > 0) --g_screenFadeLevel;
+        if (g_screenFadeLevel == 0) g_screenFadeOut = 0;
+    }
+    return -2;
 }
 C_REGION_BEGIN
 
@@ -652,42 +705,52 @@ extern float g_screenFadeY, g_flowHintAlpha;
 void SpriteHandle_DrawAllLayersThunk1();
 }
 void clFlow::Draw() {
-if (g_flowBgSprite) SpriteAnim_Draw(g_flowBgSprite);
-if (g_flowBannerSprite) SpriteAnim_Draw(g_flowBannerSprite);
-if (g_flowGuideSprite) SpriteAnim_Draw(g_flowGuideSprite);
-if (g_flowCaptionSprite) SpriteAnim_Draw(g_flowCaptionSprite);
-if (child) child->Draw();
-if (g_screenFadeIn || g_screenFadeOut) {
-SprSlot_Create(2, 6, 0, 0, 0);
-SprSlot_SetScale(640.0f, 480.0f);
-SprSlot_SetPos(320.0f, 240.0f);
-SprSlot_SetColor(255.0f, 255.0f, 255.0f, (float)(255 - g_screenFadeLevel * 25));
-SprSlot_Commit();
-SprSlot_Create(0x1B12, 6, 0, 0, 0);
-SprSlot_SetPos(320.0f, 374.0f + g_screenFadeY);
-SprSlot_Commit();
-SprSlot_Create(0x1B13, 6, 0, 0, 0);
-SprSlot_SetPos(320.0f, 366.0f + g_screenFadeY);
-SprSlot_Commit();
-}
-if (g_flowTimerRingStyle != -1 && g_flowTimerRingSprites[g_flowTimerRingStyle]) SpriteAnim_Draw(g_flowTimerRingSprites[g_flowTimerRingStyle]);
-if (g_flowTimerDigitStyle != -1 && g_flowTimerDigitSprites[g_flowTimerDigitStyle]) SpriteAnim_Draw(g_flowTimerDigitSprites[g_flowTimerDigitStyle]);
-if (g_flowCoinSprite) SpriteAnim_Draw(g_flowCoinSprite);
-if (g_flowHintAlpha > 0.0f) {
-if (g_flowHintSpriteA) { g_flowHintSpriteA->alpha = g_flowHintAlpha; SpriteAnim_Draw(g_flowHintSpriteA); }
-if (g_flowHintSpriteB) { g_flowHintSpriteB->alpha = g_flowHintAlpha; SpriteAnim_Draw(g_flowHintSpriteB); }
-if (g_flowHintVariant == 0) SprSlot_Create(0x1875, 5, 0, 0, 0);
-else SprSlot_Create(0x1875, 5, 0, 0, 0);
-SprSlot_SetPos(244.0f, 450.0f);
-SprSlot_SetColor(1.0f, 1.0f, 1.0f, g_flowHintAlpha);
-SprSlot_Commit();
-if (g_flowHintVariant == 0) SprSlot_Create(0x1874, 5, 0, 0, 0);
-else SprSlot_Create(0x1874, 5, 0, 0, 0);
-SprSlot_SetPos(400.0f, 450.0f);
-SprSlot_SetColor(1.0f, 1.0f, 1.0f, g_flowHintAlpha);
-SprSlot_Commit();
-}
-SpriteHandle_DrawAllLayersThunk1();
+    if (g_flowBgSprite) SpriteAnim_Draw(g_flowBgSprite);
+    if (g_flowBannerSprite) SpriteAnim_Draw(g_flowBannerSprite);
+    if (g_flowGuideSprite) SpriteAnim_Draw(g_flowGuideSprite);
+    if (g_flowCaptionSprite) SpriteAnim_Draw(g_flowCaptionSprite);
+    if (child) child->Draw();
+    if (g_screenFadeIn || g_screenFadeOut) {
+        SprSlot_Create(2, 6, 0, 0, 0);
+        SprSlot_SetScale(640.0f, 480.0f);
+        SprSlot_SetPos(320.0f, 240.0f);
+        SprSlot_SetColor(255.0f, 255.0f, 255.0f, (float)(255 - g_screenFadeLevel * 25));
+        SprSlot_Commit();
+        SprSlot_Create(0x1B12, 6, 0, 0, 0);
+        SprSlot_SetPos(320.0f, 374.0f + g_screenFadeY);
+        SprSlot_Commit();
+        SprSlot_Create(0x1B13, 6, 0, 0, 0);
+        SprSlot_SetPos(320.0f, 366.0f + g_screenFadeY);
+        SprSlot_Commit();
+    }
+    if (g_flowTimerRingStyle != -1 && g_flowTimerRingSprites[g_flowTimerRingStyle]) SpriteAnim_Draw(g_flowTimerRingSprites[g_flowTimerRingStyle]);
+    if (g_flowTimerDigitStyle != -1 && g_flowTimerDigitSprites[g_flowTimerDigitStyle]) SpriteAnim_Draw(g_flowTimerDigitSprites[g_flowTimerDigitStyle]);
+    if (g_flowCoinSprite) SpriteAnim_Draw(g_flowCoinSprite);
+    if (g_flowHintAlpha > 0.0f) {
+        if (g_flowHintSpriteA) {
+            g_flowHintSpriteA->alpha = g_flowHintAlpha;
+            SpriteAnim_Draw(g_flowHintSpriteA);
+        }
+        if (g_flowHintSpriteB) {
+            g_flowHintSpriteB->alpha = g_flowHintAlpha;
+            SpriteAnim_Draw(g_flowHintSpriteB);
+        }
+        if (g_flowHintVariant == 0)
+            SprSlot_Create(0x1875, 5, 0, 0, 0);
+        else
+            SprSlot_Create(0x1875, 5, 0, 0, 0);
+        SprSlot_SetPos(244.0f, 450.0f);
+        SprSlot_SetColor(1.0f, 1.0f, 1.0f, g_flowHintAlpha);
+        SprSlot_Commit();
+        if (g_flowHintVariant == 0)
+            SprSlot_Create(0x1874, 5, 0, 0, 0);
+        else
+            SprSlot_Create(0x1874, 5, 0, 0, 0);
+        SprSlot_SetPos(400.0f, 450.0f);
+        SprSlot_SetColor(1.0f, 1.0f, 1.0f, g_flowHintAlpha);
+        SprSlot_Commit();
+    }
+    SpriteHandle_DrawAllLayersThunk1();
 }
 C_REGION_BEGIN
 
@@ -699,36 +762,36 @@ extern int g_flowBannerState;
 extern Sprite *g_flowBgSprite;
 extern Sprite *g_flowBannerSprite;
 }
-extern "C"int SetupBgSprites(unsigned char enable) {
-if (g_flowBannerState >= 0 && enable == 1) {
-return 0;
-}
-if (g_flowBannerState == -1 && enable == 0) {
-return 0;
-}
-if (enable) {
-g_flowBannerState = 0;
-switch (g_gameMode) {
-case GAMEMODE_TA:
-g_flowBgSprite = new Sprite(0x199, 1, 0);
-break;
-case GAMEMODE_VS:
-g_flowBgSprite = new Sprite(0x198, 1, 0);
-break;
-case GAMEMODE_GP:
-default:
-g_flowBgSprite = new Sprite(0x197, 1, 0);
-break;
-}
-g_flowBannerSprite = new Sprite(0x4B, 1, 0);
-} else {
-Sprite_Destroy(g_flowBgSprite, 1);
-Sprite_Destroy(g_flowBannerSprite, 1);
-g_flowBannerState = -1;
-g_flowBgSprite = 0;
-g_flowBannerSprite = 0;
-}
-return 1;
+extern "C" int SetupBgSprites(unsigned char enable) {
+    if (g_flowBannerState >= 0 && enable == 1) {
+        return 0;
+    }
+    if (g_flowBannerState == -1 && enable == 0) {
+        return 0;
+    }
+    if (enable) {
+        g_flowBannerState = 0;
+        switch (g_gameMode) {
+        case GAMEMODE_TA:
+            g_flowBgSprite = new Sprite(0x199, 1, 0);
+            break;
+        case GAMEMODE_VS:
+            g_flowBgSprite = new Sprite(0x198, 1, 0);
+            break;
+        case GAMEMODE_GP:
+        default:
+            g_flowBgSprite = new Sprite(0x197, 1, 0);
+            break;
+        }
+        g_flowBannerSprite = new Sprite(0x4B, 1, 0);
+    } else {
+        Sprite_Destroy(g_flowBgSprite, 1);
+        Sprite_Destroy(g_flowBannerSprite, 1);
+        g_flowBannerState = -1;
+        g_flowBgSprite = 0;
+        g_flowBannerSprite = 0;
+    }
+    return 1;
 }
 C_REGION_BEGIN
 
@@ -738,27 +801,27 @@ extern struct Sprite *g_flowBgSprite;
 extern struct Sprite *g_flowBannerSprite;
 extern int g_gameMode;
 int FlowModeBanner_SetAnim(unsigned char flag) {
-void *sprite = g_flowBannerSprite;
-if (sprite == 0) {
-return 0;
-}
-if (flag) {
-Sprite_SetupAnim((struct Sprite *)sprite, 0x1E2, 1, 0);
-} else {
-switch (g_gameMode) {
-case GAMEMODE_TA:
-Sprite_SetupAnim(g_flowBgSprite, 0x199, 1, 0);
-break;
-case GAMEMODE_VS:
-Sprite_SetupAnim(g_flowBgSprite, 0x198, 1, 0);
-break;
-case GAMEMODE_GP:
-default:
-Sprite_SetupAnim(g_flowBgSprite, 0x197, 1, 0);
-break;
-}
-}
-return 1;
+    void *sprite = g_flowBannerSprite;
+    if (sprite == 0) {
+        return 0;
+    }
+    if (flag) {
+        Sprite_SetupAnim((struct Sprite *)sprite, 0x1E2, 1, 0);
+    } else {
+        switch (g_gameMode) {
+        case GAMEMODE_TA:
+            Sprite_SetupAnim(g_flowBgSprite, 0x199, 1, 0);
+            break;
+        case GAMEMODE_VS:
+            Sprite_SetupAnim(g_flowBgSprite, 0x198, 1, 0);
+            break;
+        case GAMEMODE_GP:
+        default:
+            Sprite_SetupAnim(g_flowBgSprite, 0x197, 1, 0);
+            break;
+        }
+    }
+    return 1;
 }
 } /* extern "C" */
 
@@ -771,21 +834,21 @@ extern int g_flowGuideState;
 extern unsigned char g_flowActive;
 }
 static inline void SpriteObj_SetPos(Sprite *sprite, float x, float y) {
-sprite->x = x;
-sprite->y = y;
+    sprite->x = x;
+    sprite->y = y;
 }
-extern "C"int FlowGuide_Open(int value) {
-if (!g_flowActive) {
-return 0;
-}
-Sprite_Destroy(g_flowGuideSprite, 1);
-g_flowGuideMsgId = value;
-g_flowGuideSprite = new Sprite(0xC8, 0, 0);
-Sprite_SetAnimParam(g_flowGuideSprite, 0x1AD4, value);
-SpriteAnim_Preload(g_flowGuideSprite);
-SpriteObj_SetPos(g_flowGuideSprite, (-26.0f), 45.0f);
-g_flowGuideState = 0;
-return 1;
+extern "C" int FlowGuide_Open(int value) {
+    if (!g_flowActive) {
+        return 0;
+    }
+    Sprite_Destroy(g_flowGuideSprite, 1);
+    g_flowGuideMsgId = value;
+    g_flowGuideSprite = new Sprite(0xC8, 0, 0);
+    Sprite_SetAnimParam(g_flowGuideSprite, 0x1AD4, value);
+    SpriteAnim_Preload(g_flowGuideSprite);
+    SpriteObj_SetPos(g_flowGuideSprite, (-26.0f), 45.0f);
+    g_flowGuideState = 0;
+    return 1;
 }
 C_REGION_BEGIN
 
@@ -797,20 +860,20 @@ extern int g_flowGuideState;
 extern unsigned char g_flowActive;
 extern void *Alloc(unsigned long);
 int FlowGuide_SetText(int value) {
-struct Sprite *sprite = g_flowGuideSprite;
-if (sprite == 0) {
-return 0;
-}
-if (g_flowGuideState != 1) {
-return 0;
-}
-g_flowGuideMsgId = value;
-Sprite_SetupAnim(sprite, 0x1DD, 0, 0);
-Sprite_SetAnimParam(g_flowGuideSprite, 0x1AD4, (short)value);
-SpriteAnim_Preload(g_flowGuideSprite);
-SpriteObj_SetPos(g_flowGuideSprite, (-26.0f), 45.0f);
-SpriteAnim_SetFlag(g_flowGuideSprite, 1);
-return 1;
+    struct Sprite *sprite = g_flowGuideSprite;
+    if (sprite == 0) {
+        return 0;
+    }
+    if (g_flowGuideState != 1) {
+        return 0;
+    }
+    g_flowGuideMsgId = value;
+    Sprite_SetupAnim(sprite, 0x1DD, 0, 0);
+    Sprite_SetAnimParam(g_flowGuideSprite, 0x1AD4, (short)value);
+    SpriteAnim_Preload(g_flowGuideSprite);
+    SpriteObj_SetPos(g_flowGuideSprite, (-26.0f), 45.0f);
+    SpriteAnim_SetFlag(g_flowGuideSprite, 1);
+    return 1;
 }
 } /* extern "C" */
 
@@ -822,30 +885,30 @@ extern int g_flowGuideState;
 extern unsigned char g_flowActive;
 extern void *Alloc(unsigned long);
 int FlowGuide_Close(void) {
-struct Sprite *sprite = g_flowGuideSprite;
-if (sprite == 0) {
-return 0;
-}
-if (g_flowGuideState != 1) {
-return 0;
-}
-Sprite_SetupAnim(sprite, 0xC7, 0, 0);
-Sprite_SetAnimParam(g_flowGuideSprite, 0x1AD4, (short)g_flowGuideMsgId);
-SpriteAnim_Preload(g_flowGuideSprite);
-SpriteObj_SetPos(g_flowGuideSprite, (-26.0f), 45.0f);
-SpriteAnim_SetFlag(g_flowGuideSprite, 0);
-g_flowGuideState = 2;
-return 1;
+    struct Sprite *sprite = g_flowGuideSprite;
+    if (sprite == 0) {
+        return 0;
+    }
+    if (g_flowGuideState != 1) {
+        return 0;
+    }
+    Sprite_SetupAnim(sprite, 0xC7, 0, 0);
+    Sprite_SetAnimParam(g_flowGuideSprite, 0x1AD4, (short)g_flowGuideMsgId);
+    SpriteAnim_Preload(g_flowGuideSprite);
+    SpriteObj_SetPos(g_flowGuideSprite, (-26.0f), 45.0f);
+    SpriteAnim_SetFlag(g_flowGuideSprite, 0);
+    g_flowGuideState = 2;
+    return 1;
 }
 
 /* ==== game/FlowGuide_IsActive.c (0x801b87b0) ==== */
 extern struct Sprite *g_flowGuideSprite;
 extern int g_flowGuideState;
 int FlowGuide_IsActive(void) {
-if (g_flowGuideSprite != 0) {
-return 1;
-}
-return g_flowGuideState != 0;
+    if (g_flowGuideSprite != 0) {
+        return 1;
+    }
+    return g_flowGuideState != 0;
 }
 } /* extern "C" */
 
@@ -860,43 +923,42 @@ extern unsigned char g_flowCaptionAlt;
 extern short g_flowCaptionParam;
 int FlowCaption_Open(int kind, unsigned char alt, short param);
 }
-int FlowCaption_Open(int kind, unsigned char alt, short param)
-{
-if (g_flowCaptionSprite != 0) {
-return 0;
-}
-g_flowCaptionTimer = 0;
-g_flowCaptionKind = kind;
-g_flowCaptionAlt = alt;
-g_flowCaptionParam = param;
-if (kind == 0x1B) {
-if (alt) {
-g_flowCaptionSprite = new Sprite(0x18E, 1, 0);
-} else {
-g_flowCaptionSprite = new Sprite(0x184, 1, 0);
-}
-g_flowCaptionSprite->SetPos(320.0f, 210.0f);
-g_flowCaptionSprite->SetScaleY(0.0f);
-SpriteAnim_SetFlag(g_flowCaptionSprite, 1);
-g_flowCaptionState = 2;
-return 1;
-}
-if (kind == 0xD) {
-Sprite *s = new Sprite(0x1C, 1, 0);
-g_flowCaptionSprite = s;
-Sprite_SetAnimParam(s, 0x1D3E, param);
-g_flowCaptionSprite->SetPos(320.0f, 348.0f);
-}
-if (kind == 0x15) {
-if (alt) {
-g_flowCaptionSprite = new Sprite(0x18E, 1, 0);
-} else {
-g_flowCaptionSprite = new Sprite(0x184, 1, 0);
-}
-g_flowCaptionSprite->SetPos(320.0f, 191.0f);
-}
-g_flowCaptionState = 0;
-return 1;
+int FlowCaption_Open(int kind, unsigned char alt, short param) {
+    if (g_flowCaptionSprite != 0) {
+        return 0;
+    }
+    g_flowCaptionTimer = 0;
+    g_flowCaptionKind = kind;
+    g_flowCaptionAlt = alt;
+    g_flowCaptionParam = param;
+    if (kind == 0x1B) {
+        if (alt) {
+            g_flowCaptionSprite = new Sprite(0x18E, 1, 0);
+        } else {
+            g_flowCaptionSprite = new Sprite(0x184, 1, 0);
+        }
+        g_flowCaptionSprite->SetPos(320.0f, 210.0f);
+        g_flowCaptionSprite->SetScaleY(0.0f);
+        SpriteAnim_SetFlag(g_flowCaptionSprite, 1);
+        g_flowCaptionState = 2;
+        return 1;
+    }
+    if (kind == 0xD) {
+        Sprite *s = new Sprite(0x1C, 1, 0);
+        g_flowCaptionSprite = s;
+        Sprite_SetAnimParam(s, 0x1D3E, param);
+        g_flowCaptionSprite->SetPos(320.0f, 348.0f);
+    }
+    if (kind == 0x15) {
+        if (alt) {
+            g_flowCaptionSprite = new Sprite(0x18E, 1, 0);
+        } else {
+            g_flowCaptionSprite = new Sprite(0x184, 1, 0);
+        }
+        g_flowCaptionSprite->SetPos(320.0f, 191.0f);
+    }
+    g_flowCaptionState = 0;
+    return 1;
 }
 C_REGION_BEGIN
 
@@ -907,21 +969,21 @@ extern int g_flowCaptionTimer;
 extern int g_flowCaptionKind;
 extern signed char g_flowCaptionState;
 int FlowCaption_Decide(short value) {
-void *sprite = g_flowCaptionSprite;
-if (sprite == 0) {
-return 0;
-}
-if (g_flowCaptionState != 1) {
-return 0;
-}
-g_flowCaptionTimer = 0;
-g_flowCaptionState = 2;
-if (g_flowCaptionKind == 0xD) {
-Sprite_SetupAnim((struct Sprite *)sprite, 0x1A, 0, 0);
-Sprite_SetAnimParam(g_flowCaptionSprite, 0x1D3E, value);
-SpriteAnim_Preload(g_flowCaptionSprite);
-}
-return 1;
+    void *sprite = g_flowCaptionSprite;
+    if (sprite == 0) {
+        return 0;
+    }
+    if (g_flowCaptionState != 1) {
+        return 0;
+    }
+    g_flowCaptionTimer = 0;
+    g_flowCaptionState = 2;
+    if (g_flowCaptionKind == 0xD) {
+        Sprite_SetupAnim((struct Sprite *)sprite, 0x1A, 0, 0);
+        Sprite_SetAnimParam(g_flowCaptionSprite, 0x1D3E, value);
+        SpriteAnim_Preload(g_flowCaptionSprite);
+    }
+    return 1;
 }
 
 /* ==== game/FlowCaption_SetValue.c (0x801b84b4) ==== */
@@ -929,18 +991,18 @@ extern struct Sprite *g_flowCaptionSprite;
 extern signed char g_flowCaptionState;
 extern unsigned char g_flowCaptionAlt;
 int FlowCaption_SetValue(short value) {
-void *sprite = g_flowCaptionSprite;
-if (sprite == 0) {
-return 0;
-}
-if (g_flowCaptionState != 1) {
-return 0;
-}
-Sprite_SetupAnim((struct Sprite *)sprite, 0x167, 0, 0);
-Sprite_SetAnimParam(g_flowCaptionSprite, 0x1D3E, value);
-SpriteAnim_Preload(g_flowCaptionSprite);
-SpriteAnim_SetFlag(g_flowCaptionSprite, 1);
-return 1;
+    void *sprite = g_flowCaptionSprite;
+    if (sprite == 0) {
+        return 0;
+    }
+    if (g_flowCaptionState != 1) {
+        return 0;
+    }
+    Sprite_SetupAnim((struct Sprite *)sprite, 0x167, 0, 0);
+    Sprite_SetAnimParam(g_flowCaptionSprite, 0x1D3E, value);
+    SpriteAnim_Preload(g_flowCaptionSprite);
+    SpriteAnim_SetFlag(g_flowCaptionSprite, 1);
+    return 1;
 }
 
 /* ==== game/FlowCaption_Exit.c (0x801b8434) ==== */
@@ -948,20 +1010,20 @@ extern struct Sprite *g_flowCaptionSprite;
 extern signed char g_flowCaptionState;
 extern unsigned char g_flowCaptionAlt;
 int FlowCaption_Exit(void) {
-void *sprite = g_flowCaptionSprite;
-if (sprite == 0) {
-return 0;
-}
-if (g_flowCaptionState != 3) {
-return 0;
-}
-if (g_flowCaptionAlt) {
-Sprite_SetupAnim((struct Sprite *)sprite, 0x39, 1, 0);
-} else {
-Sprite_SetupAnim((struct Sprite *)sprite, 0x37, 1, 0);
-}
-g_flowCaptionState = 4;
-return 1;
+    void *sprite = g_flowCaptionSprite;
+    if (sprite == 0) {
+        return 0;
+    }
+    if (g_flowCaptionState != 3) {
+        return 0;
+    }
+    if (g_flowCaptionAlt) {
+        Sprite_SetupAnim((struct Sprite *)sprite, 0x39, 1, 0);
+    } else {
+        Sprite_SetupAnim((struct Sprite *)sprite, 0x37, 1, 0);
+    }
+    g_flowCaptionState = 4;
+    return 1;
 }
 
 /* ==== game/FlowCaption_Close.c (0x801b8398) ==== */
@@ -969,33 +1031,33 @@ extern struct Sprite *g_flowCaptionSprite;
 extern signed char g_flowCaptionState;
 extern unsigned char g_flowCaptionAlt;
 int FlowCaption_Close(short value) {
-void *sprite = g_flowCaptionSprite;
-if (sprite == 0) {
-return 0;
-}
-if (g_flowCaptionState <= 1) {
-Sprite_SetupAnim((struct Sprite *)sprite, 0x1B, 0, 0);
-Sprite_SetAnimParam(g_flowCaptionSprite, 0x1D3E, value);
-SpriteAnim_Preload(g_flowCaptionSprite);
-} else {
-Sprite_SetupAnim((struct Sprite *)sprite, 0x13, 1, 0);
-}
-g_flowCaptionState = 4;
-return 1;
+    void *sprite = g_flowCaptionSprite;
+    if (sprite == 0) {
+        return 0;
+    }
+    if (g_flowCaptionState <= 1) {
+        Sprite_SetupAnim((struct Sprite *)sprite, 0x1B, 0, 0);
+        Sprite_SetAnimParam(g_flowCaptionSprite, 0x1D3E, value);
+        SpriteAnim_Preload(g_flowCaptionSprite);
+    } else {
+        Sprite_SetupAnim((struct Sprite *)sprite, 0x13, 1, 0);
+    }
+    g_flowCaptionState = 4;
+    return 1;
 }
 
 /* ==== game/InitBGM.c (0x801b833c) ==== */
 extern unsigned char g_flowBgmStarted;
 
 int InitBGM(void) {
-if (g_flowBgmStarted != 0) {
-return 0;
-}
-clStream_StopAll();
-ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
-clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
-g_flowBgmStarted = 1;
-return 1;
+    if (g_flowBgmStarted != 0) {
+        return 0;
+    }
+    clStream_StopAll();
+    ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
+    clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
+    g_flowBgmStarted = 1;
+    return 1;
 }
 
 /* ==== game/FlowTimer_Set.c (0x801b8154) ==== */
@@ -1003,91 +1065,95 @@ extern signed char g_flowTimerBeepsLeft, g_flowTimerDigitStyle, g_flowTimerRingS
 extern float g_flowTimerShown, g_flowTimerValue;
 
 int FlowTimer_Set(float value) {
-unsigned char crossed;
-if (100.0f <= value) return 0;
-if (value < 0.0f || 7.0f < value) g_flowTimerBeepsLeft = 6;
-if (value < 0.0f) {
-g_flowTimerDigitStyle = -1;
-g_flowTimerRingStyle = -1;
-g_flowTimerSecond = -1;
-g_flowTimerShown = (-1.0f);
-g_flowTimerValue = (-1.0f);
-return 1;
-}
-crossed = 0;
-switch (g_flowTimerBeepsLeft) {
-case 6:
-if (6.0f >= value && value >= 5.9f) crossed = 1;
-break;
-case 5:
-if (5.0f >= value && value >= 4.9f) crossed = 1;
-break;
-case 4:
-if (4.0f >= value && value >= 3.9f) crossed = 1;
-break;
-case 3:
-if (3.0f >= value && value >= 2.9f) crossed = 1;
-break;
-case 2:
-if (2.0f >= value && value >= 1.9f) crossed = 1;
-break;
-case 1:
-if (1.0f >= value && value >= 0.9f) crossed = 1;
-break;
-}
-if (crossed) {
-SoundMgr_Play(3);
---g_flowTimerBeepsLeft;
-}
-g_flowTimerValue = value;
-return 1;
+    unsigned char crossed;
+    if (100.0f <= value) return 0;
+    if (value < 0.0f || 7.0f < value) g_flowTimerBeepsLeft = 6;
+    if (value < 0.0f) {
+        g_flowTimerDigitStyle = -1;
+        g_flowTimerRingStyle = -1;
+        g_flowTimerSecond = -1;
+        g_flowTimerShown = (-1.0f);
+        g_flowTimerValue = (-1.0f);
+        return 1;
+    }
+    crossed = 0;
+    switch (g_flowTimerBeepsLeft) {
+    case 6:
+        if (6.0f >= value && value >= 5.9f) crossed = 1;
+        break;
+    case 5:
+        if (5.0f >= value && value >= 4.9f) crossed = 1;
+        break;
+    case 4:
+        if (4.0f >= value && value >= 3.9f) crossed = 1;
+        break;
+    case 3:
+        if (3.0f >= value && value >= 2.9f) crossed = 1;
+        break;
+    case 2:
+        if (2.0f >= value && value >= 1.9f) crossed = 1;
+        break;
+    case 1:
+        if (1.0f >= value && value >= 0.9f) crossed = 1;
+        break;
+    }
+    if (crossed) {
+        SoundMgr_Play(3);
+        --g_flowTimerBeepsLeft;
+    }
+    g_flowTimerValue = value;
+    return 1;
 }
 
 /* ==== game/FlowTimer_UpdateDigits.c (0x801b7ef8) ==== */
 typedef struct CountdownSprites {
-void *digits[3];
-void *transitions[4];
-unsigned short *glyphs[5];
+    void *digits[3];
+    void *transitions[4];
+    unsigned short *glyphs[5];
 } CountdownSprites;
 extern signed char g_flowTimerDigitStyle, g_flowTimerRingStyle, g_flowTimerSecond;
 extern float g_flowTimerShown, g_flowTimerValue;
 extern double modf(double, double *);
 
 int FlowTimer_UpdateDigits(void) {
-double integral;
-double phase;
-int digit;
-if (g_flowTimerValue < 0.0f) return 0;
-if (g_flowTimerShown != g_flowTimerValue) {
-digit = (int)g_flowTimerValue;
-if ((float)digit >= 10.0f) {
-g_flowTimerDigitStyle = 0;
-*g_flowTimerDigitParams[1] = 0x1842 + digit / 10;
-*g_flowTimerDigitParams[0] = 0x1842 + digit % 10;
-} else if ((float)digit >= 6.0f) {
-g_flowTimerDigitStyle = 1;
-*g_flowTimerDigitParams[2] = 0x1842 + digit % 10;
-} else {
-g_flowTimerDigitStyle = 2;
-*g_flowTimerDigitParams[4] = 0x184C + digit % 10;
-}
-phase = modf(g_flowTimerValue, &integral);
-if ((signed char)integral != g_flowTimerSecond) {
-if ((signed char)integral >= 6) {
-if (g_flowTimerSecond < -1) g_flowTimerRingStyle = 0;
-else g_flowTimerRingStyle = 1;
-} else {
-if (g_flowTimerSecond >= 6) g_flowTimerRingStyle = 2;
-else g_flowTimerRingStyle = 3;
-}
-g_flowTimerSecond = (signed char)integral;
-}
-phase = 1.0 - phase;
-Sprite_SetAnimTime(g_flowTimerDigitSprites[g_flowTimerDigitStyle], (float)phase);
-Sprite_SetAnimTime(g_flowTimerRingSprites[g_flowTimerRingStyle], (float)phase);
-g_flowTimerShown = g_flowTimerValue;
-}
-return 1;
+    double integral;
+    double phase;
+    int digit;
+    if (g_flowTimerValue < 0.0f) return 0;
+    if (g_flowTimerShown != g_flowTimerValue) {
+        digit = (int)g_flowTimerValue;
+        if ((float)digit >= 10.0f) {
+            g_flowTimerDigitStyle = 0;
+            *g_flowTimerDigitParams[1] = 0x1842 + digit / 10;
+            *g_flowTimerDigitParams[0] = 0x1842 + digit % 10;
+        } else if ((float)digit >= 6.0f) {
+            g_flowTimerDigitStyle = 1;
+            *g_flowTimerDigitParams[2] = 0x1842 + digit % 10;
+        } else {
+            g_flowTimerDigitStyle = 2;
+            *g_flowTimerDigitParams[4] = 0x184C + digit % 10;
+        }
+        phase = modf(g_flowTimerValue, &integral);
+        if ((signed char)integral != g_flowTimerSecond) {
+            if ((signed char)integral >= 6) {
+                if (g_flowTimerSecond < -1)
+                    g_flowTimerRingStyle = 0;
+                else
+                    g_flowTimerRingStyle = 1;
+            } else {
+                if (g_flowTimerSecond >= 6)
+                    g_flowTimerRingStyle = 2;
+                else
+                    g_flowTimerRingStyle = 3;
+            }
+            g_flowTimerSecond = (signed char)integral;
+        }
+        phase = 1.0 - phase;
+        Sprite_SetAnimTime(g_flowTimerDigitSprites[g_flowTimerDigitStyle], (float)phase);
+        Sprite_SetAnimTime(g_flowTimerRingSprites[g_flowTimerRingStyle], (float)phase);
+        g_flowTimerShown = g_flowTimerValue;
+    }
+    return 1;
 }
 
 } /* extern "C" */

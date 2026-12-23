@@ -46,7 +46,7 @@ static inline void AimItem(ISESlot *self) {
 
 void ISESlot::Launch() {
     this->timer = 0.0f;
-    if (this->typeId != 0x12) {
+    if (this->typeId != ITEM_HONOO_NO_MOTO) {
         AimItem(this);
     }
 }
@@ -54,32 +54,32 @@ void ISESlot::Launch() {
 static inline int remap_item(int id) {
     int result = id;
 
-    if (id == 0x7B) {
-        result = 0x3D;
-    } else if (id == 0x7C) {
-        result = 0x32;
-    } else if (id == 0x7D) {
-        result = 0x17;
-    } else if (id == 0x7E) {
-        result = 0x50;
-    } else if (id == 0x7F) {
-        result = 0x39;
-    } else if (id == 0x80) {
-        result = 0x40;
-    } else if (id == 0x81) {
-        result = 0x2B;
-    } else if (id == 0x82) {
-        result = 0x46;
-    } else if (id == 0x83) {
-        result = 0x5D;
-    } else if (id == 0x84) {
-        result = 0x2D;
-    } else if (id == 0x85) {
-        result = 0x55;
-    } else if (id == 0x86) {
-        result = 0x4E;
-    } else if (id == 0x87) {
-        result = 0x3E;
+    if (id == ITEM_TRIPLE_SHELL) {
+        result = ITEM_MIDORI_KOURA;
+    } else if (id == ITEM_TRIPLE_BANANA) {
+        result = ITEM_BANANA;
+    } else if (id == ITEM_TRIPLE_KINOKO) {
+        result = ITEM_DASH_KINOKO;
+    } else if (id == ITEM_TRIPLE_PIE) {
+        result = ITEM_PIE;
+    } else if (id == ITEM_TRIPLE_TARAI) {
+        result = ITEM_TARAI;
+    } else if (id == ITEM_TRIPLE_ENMAKU) {
+        result = ITEM_ENRAKU;
+    } else if (id == ITEM_TRIPLE_TERESA) {
+        result = ITEM_TERESA;
+    } else if (id == ITEM_TRIPLE_GABYOU) {
+        result = ITEM_GABYOU;
+    } else if (id == ITEM_TRIPLE_KAKUKAKU_TIYA) {
+        result = ITEM_KAKUKAKU_TIYA;
+    } else if (id == ITEM_TRIPLE_HARISENBON) {
+        result = ITEM_HARISENBON;
+    } else if (id == ITEM_TRIPLE_RAKUGAKI_PEN) {
+        result = ITEM_RAKUGAKI_PEN;
+    } else if (id == ITEM_TRIPLE_TATUMAKI) {
+        result = ITEM_TATUMAKI;
+    } else if (id == ITEM_TRIPLE_KURO_KOURA) {
+        result = ITEM_BLACK_KOURA;
     }
     return result;
 }
@@ -169,7 +169,7 @@ int ISESlot::FrameUpdate() {
     case 1:
         if (this->pending != 0) {
             this->timer = 0.0f;
-            if (this->typeId == 0x12) {
+            if (this->typeId == ITEM_HONOO_NO_MOTO) {
                 if (this->item != 0) {
                     ItemObject_SetLaunch(this->item, 2);
                 }
@@ -206,7 +206,7 @@ int ISESlot::Deactivate() {
     if (this->active == 0) {
         return 0;
     }
-    if (this->typeId != 0x51 && this->item != 0) {
+    if (this->typeId != ITEM_ONARA && this->item != 0) {
         ItemObject_SetLaunch(this->item, 2);
     }
     this->item = 0;
@@ -268,7 +268,7 @@ int ISESlot::Init(struct KartDriver *owner, int mode, int ownerSlot, int type) {
  * ISESlot::Deactivate does; the deleting form frees it. */
 ISESlot::~ISESlot() {
     if (active != 0) {
-        if (typeId != 0x51 && item != 0) {
+        if (typeId != ITEM_ONARA && item != 0) {
             ItemObject_SetLaunch(item, 2);
         }
         item = 0;

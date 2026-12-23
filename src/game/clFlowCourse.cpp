@@ -313,7 +313,7 @@ inline CourseIcon::CourseIcon(int n) {
     ctrl.SetColor(0xFFFFFF00);
 }
 inline CourseBanner::CourseBanner() : state(3), timer(0) {
-    main.mode = 2;
+    main.mode = RESCTRL_TEV_COLOR;
     main.width = (640.0f);
     main.height = (4.8e+02f);
     main.Show((3.2e+02f), (2.4e+02f), (1.0f));

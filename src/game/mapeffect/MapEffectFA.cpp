@@ -71,7 +71,7 @@ const Vec3f g_magicEffectOrigin = {0.0f, 0.0f, 0.0f};
 static inline void InitModels() {
     for (int i = 0; i < 3; i++) {
         g_mapEffectFAModels[i] = new clNormal3D(g_magicEffectFiles[i], 0);
-        HSD_JObjSetFlagsAll(Archive_GetRootJObj(g_mapEffectFAModels[i]), 0x200);
+        HSD_JObjSetFlagsAll(Archive_GetRootJObj(g_mapEffectFAModels[i]), JOBJ_BILLBOARD);
         JObjTree_SetMObjBuffers(Archive_GetRootJObj(g_mapEffectFAModels[i]), g_mobjBufferMode1);
     }
 }

@@ -3,6 +3,7 @@
 struct HSD_JObj;
 struct HSD_MObj;
 #include "game/miyazakishare/DListUtil.h"
+#include "game/types/HSD_JObj.h"
 #include "game/types/Vec3.h"
 #include "game/types/HSD_TObj.h"
 #include "game/types/HSD_DObj.h"
@@ -127,7 +128,7 @@ RainScreen::RainScreen() {
     if (m != 0) {
         jobj = Archive_GetRootJObj(model);
         i = 0;
-        HSD_JObjSetFlags(jobj, 0x200);
+        HSD_JObjSetFlags(jobj, JOBJ_BILLBOARD);
         for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
             if (i < 1) {
                 HSD_TObj *tobj;

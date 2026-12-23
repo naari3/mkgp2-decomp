@@ -40,7 +40,8 @@ enum CupId {
     CUP_KP_CHALLENGE = 13,
     CUP_RB_CHALLENGE = 14,
     CUP_YI_CHALLENGE = 15,
-    CUP_DN_CHALLENGE = 16
+    CUP_DN_CHALLENGE = 16,
+    CUP_COUNT = 17
 };
 
 /* Character ids (g_characterId, KartDriver::chara, ...), in the order of the

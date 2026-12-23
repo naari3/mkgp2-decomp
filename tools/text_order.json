@@ -1,19 +1,4 @@
 {
-  "src/game/STLContainer.cpp": [
-    "ClStrPcb_Dtor",
-    "__dt__Q23std11logic_errorFv",
-    "STLContainer_GlobalInit_854",
-    "STLContainer_HeaderInit",
-    "STLContainer_Dtor",
-    "STLContainer_DisposeRecursive",
-    "STLContainer_GetAllocatorSlot",
-    "Stub_NoOp_38dd0",
-    "__dt__Q23std9exceptionFv",
-    "what__Q23std9exceptionCFv",
-    "what__Q23std11logic_errorCFv",
-    "__dt__Q23std34_RefCountedPtr<c,Q23std9_Array<c>>Fv",
-    "SharedPtr_Init"
-  ],
 "src/game/clCSSceneAttract.cpp": [
 "__ct__16clCSSceneAttractFiPv",
 "clCSPartsExplain_Create",

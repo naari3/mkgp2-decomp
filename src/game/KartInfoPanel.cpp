@@ -33,8 +33,8 @@ static inline void FKDrawText(KartInfoPanel *self,KartInfoLabel *part,unsigned c
     TextManager t;
     TexMgr_SetTexture(&t,s);
     TexMgr_SetPos(&t,x,y);
-    unsigned char a=(int)(lbl_806DA190*self->alpha);
-    t.advance=lbl_806DA194;
+    unsigned char a=(int)(255.0f*self->alpha);
+    t.advance=(-1.0f);
     t.color=FKColor(r,g,b,a);
     TextRenderer_Draw(TextRenderer_GetInstance(),&t,self->layer);
 }
@@ -45,8 +45,8 @@ static inline void FKDrawWhiteText(KartInfoPanel *self,KartInfoLabel *part) {
     TextManager t;
     TexMgr_SetTexture(&t,s);
     TexMgr_SetPos(&t,x,y);
-    int a=(int)(lbl_806DA190*self->alpha);
-    t.advance=lbl_806DA194;
+    int a=(int)(255.0f*self->alpha);
+    t.advance=(-1.0f);
     t.color = 0xFFFFFF00 | (a & 0xFF);
     TextRenderer_Draw(TextRenderer_GetInstance(),&t,self->layer);
 }
@@ -81,7 +81,6 @@ void KartInfoPanel::SetPos(float x, float y) {
 }
 
 extern "C" {
-
 
 void ItemInfoPanel_SetItem(KartInfoPanel *self, int item, unsigned char loadText)
 {
@@ -129,12 +128,17 @@ void KartInfoPanel::SetLayerAndSprite(int v) {
 
 /* Output of SpriteAnim_Sample; only the leading position is read here. */
 extern "C" {
-extern const float lbl_806DA198, lbl_806DA19C;
 wchar_t *wmemset(wchar_t *, wchar_t, unsigned long);
 }
 
 static unsigned char HasText(short v) { return v >= 0; }
 
+/* An ordinary function expanded into the constructor (the linker drops its
+ * copy): its 1.0f is pooled here, ahead of the constructor's 0.0f. */
+static void ResetAlpha(KartInfoPanel *self) {
+    self->sprite->SetAlpha(1.0f);
+    self->alpha = 1.0f;
+}
 
 KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(g_kartInfoPanelEntries[k].res, 1, 0))
 {
@@ -148,11 +152,10 @@ KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(g_kartInfoPanel
     params[2] = g_kartInfoPanelEntries[kind].v[2];
     layer = 7;
     sprite->SetLayer(layer);
-    x = lbl_806DA19C;
-    y = lbl_806DA19C;
+    x = 0.0f;
+    y = 0.0f;
     sprite->SetPos(x, y);
-    sprite->SetAlpha(lbl_806DA198);
-    alpha = lbl_806DA198;
+    ResetAlpha(this);
     t = SpriteAnim_GetTime(sprite.p);
     spr = sprite.p;
     Sprite_SetAnimTime(spr, SpriteAnim_GetLength(spr));

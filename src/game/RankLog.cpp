@@ -336,7 +336,7 @@ extern void OSTicksToCalendarTime(long long t, OSCalendarTime *td);
 #include "game/Backup.h"
 extern int wcscmp(const void *a, const void *b);
 
-void RankLog_InitStartRace(void *self);
+void RankLog_InitStartRace(clRankLog *self);
 int DateTitle_GetMonthSeasonIndex(void);
 
 static inline void SetTitle(int id, int param)
@@ -701,7 +701,7 @@ clRankLog *TitleTracker_GetOrCreateSingleton(void)
     return tracker();
 }
 
-int get_title_result(void *self, int *title, int *param, int *name)
+int get_title_result(clRankLog *self, int *title, int *param, int *name)
 {
     if (g_titleResultDetermined == 0) {
         DetermineTitle(1);
@@ -723,14 +723,14 @@ int get_title_result(void *self, int *title, int *param, int *name)
  * with -inline noauto, so auto_inline is switched on for this pair only: the
  * original keeps an out-of-line copy of get_title_name as well. */
 #pragma auto_inline on
-char *get_title_name(void *self, int title, unsigned char count, int unused, int name);
+char *get_title_name(clRankLog *self, int title, unsigned char count, int unused, int name);
 
-char *get_title_name_global(void *self)
+char *get_title_name_global(clRankLog *self)
 {
     return get_title_name(self, g_playerData.title, g_playerData.titleParam, 0, g_playerData.titleName);
 }
 
-char *get_title_name(void *self, int title, unsigned char count, int unused, int name)
+char *get_title_name(clRankLog *self, int title, unsigned char count, int unused, int name)
 {
     int off;
     const TitleEntry *tbl;
@@ -766,7 +766,7 @@ char *get_title_name(void *self, int title, unsigned char count, int unused, int
 }
 #pragma auto_inline reset
 
-void RankLog_InitStartRace(void *self)
+void RankLog_InitStartRace(clRankLog *self)
 {
     DebugPrintf("clRanklog::initStartRace\n");
     g_raceResult = -1;
@@ -810,7 +810,7 @@ void RankLog_InitStartRace(void *self)
     g_playerDataAtRaceStart = g_playerData;
 }
 
-void RankLog_Reset(void *self)
+void RankLog_Reset(clRankLog *self)
 {
     DebugPrintf("clRanklog::Reset\n");
     g_roundCount = 0;
@@ -828,7 +828,7 @@ void RankLog_Reset(void *self)
     RankLog_InitStartRace(self);
 }
 
-void TitleStats_ResetRaceStagingState(void *self)
+void TitleStats_ResetRaceStagingState(clRankLog *self)
 {
     g_titleResultDetermined = 0;
     g_stagingTitleId = 0;
@@ -868,7 +868,7 @@ void TitleStats_FinalizeRace_PlayCountThenTitle(void)
     DetermineTitle(0);
 }
 
-void race_result_handler(void *self, int result)
+void race_result_handler(clRankLog *self, int result)
 {
     PlayerData *pd = &g_playerData;
 
@@ -892,7 +892,7 @@ void Empty_NokoNokoHook(void)
 {
 }
 
-void TitleStats_CaptureRoundContext(void *self, int v, float f)
+void TitleStats_CaptureRoundContext(clRankLog *self, int v, float f)
 {
     g_titleRoundRank = v;
     g_titleRoundTime = f;
@@ -913,14 +913,14 @@ void RankLog_OnRoundComplete(void)
     g_roundCount++;
 }
 
-void TitleStats_IncTotalRaces(void *self, int slot)
+void TitleStats_IncTotalRaces(clRankLog *self, int slot)
 {
     if (IsLocalSlot(slot) == 1) {
         g_totalRaces++;
     }
 }
 
-void TitleStats_MarkAllCoursesClearedIfDistance(void *self, int slot, float dist)
+void TitleStats_MarkAllCoursesClearedIfDistance(clRankLog *self, int slot, float dist)
 {
     if (IsLocalSlot(slot) == 1) {
         if (dist >= 5.0f) {
@@ -929,21 +929,21 @@ void TitleStats_MarkAllCoursesClearedIfDistance(void *self, int slot, float dist
     }
 }
 
-void TitleStats_OnItemBoxHit(void *self, int slot)
+void TitleStats_OnItemBoxHit(clRankLog *self, int slot)
 {
     if (IsLocalSlot(slot) == 1) {
         g_itemboxHitPending = 1;
     }
 }
 
-void TitleStats_IncCurrentRaceScore(void *self, int slot)
+void TitleStats_IncCurrentRaceScore(clRankLog *self, int slot)
 {
     if (IsLocalSlot(slot) == 1) {
         g_currentRaceScore++;
     }
 }
 
-void RankLog_OnPlayerVictory(void *self, int slot, int kind)
+void RankLog_OnPlayerVictory(clRankLog *self, int slot, int kind)
 {
     if (IsLocalSlot(slot) == 1) {
         g_prevRaceScore++;
@@ -953,7 +953,7 @@ void RankLog_OnPlayerVictory(void *self, int slot, int kind)
     }
 }
 
-void RankLog_OnOpponentDefeated(void *self, int slot, int kind)
+void RankLog_OnOpponentDefeated(clRankLog *self, int slot, int kind)
 {
     if (IsLocalSlot(slot) == 1) {
         g_opponentDefeatCount++;
@@ -967,21 +967,21 @@ void RankLog_OnOpponentDefeated(void *self, int slot, int kind)
     }
 }
 
-void TitleStats_IncPerfectCount(void *self, int slot)
+void TitleStats_IncPerfectCount(clRankLog *self, int slot)
 {
     if (IsLocalSlot(slot) == 1) {
         g_perfectCount++;
     }
 }
 
-void RankLog_OnHit(void *self, int slot)
+void RankLog_OnHit(clRankLog *self, int slot)
 {
     if (IsLocalSlot(slot) == 1) {
         g_hitCount++;
     }
 }
 
-void RankLog_OnMatchEnd(void *self, int slot, const KartDriver *a, const KartDriver *b)
+void RankLog_OnMatchEnd(clRankLog *self, int slot, const KartDriver *a, const KartDriver *b)
 {
     if (IsLocalSlot(slot) == 1) {
         int ka;
@@ -995,14 +995,14 @@ void RankLog_OnMatchEnd(void *self, int slot, const KartDriver *a, const KartDri
     }
 }
 
-void RankLog_OnPlayerDefeated(void *self, int slot)
+void RankLog_OnPlayerDefeated(clRankLog *self, int slot)
 {
     if (IsLocalSlot(slot) == 1) {
         g_defeatCount++;
     }
 }
 
-void TitleStats_AccumDistanceCounter(void *self, int slot, unsigned char moving)
+void TitleStats_AccumDistanceCounter(clRankLog *self, int slot, unsigned char moving)
 {
     if (IsLocalSlot(slot) == 1) {
         if (moving) {
@@ -1015,7 +1015,7 @@ void TitleStats_AccumDistanceCounter(void *self, int slot, unsigned char moving)
     }
 }
 
-void RankLog_UpdateTechnicalFlag(void *self, int v)
+void RankLog_UpdateTechnicalFlag(clRankLog *self, int v)
 {
     g_technicalSection = v;
     if (v > 0) {
@@ -1023,7 +1023,7 @@ void RankLog_UpdateTechnicalFlag(void *self, int v)
     }
 }
 
-void TitleTracker_ResetPerRound(void *self, int slot, int newRound)
+void TitleTracker_ResetPerRound(clRankLog *self, int slot, int newRound)
 {
     if (IsLocalSlot(slot) == 1) {
         if (newRound == 1 && g_technicalSection > 0) {
@@ -1036,13 +1036,13 @@ void TitleTracker_ResetPerRound(void *self, int slot, int newRound)
     }
 }
 
-void RankLog_SetRaceResult(void *self, int slot, void *result, int score)
+void RankLog_SetRaceResult(clRankLog *self, int slot, int result, int score)
 {
     if (IsLocalSlot(slot) == 1) {
         if (g_technicalSection > 0 && g_technicalSection == g_rankLogPrevSection) {
             g_technicalTitleGrade = 1;
         }
-        g_raceResult = (int)result;
+        g_raceResult = result;
         g_totalScore = score;
     }
 }

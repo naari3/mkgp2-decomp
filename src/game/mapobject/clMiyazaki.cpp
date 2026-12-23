@@ -4,6 +4,7 @@
  * clMiyazaki owns its compiler-emitted vtable, base list and RTTI records.
  */
 #include "game/clsound/ClSound.h"
+#include "game/GameIds.h"
 #include "game/FlowScene.h"
 #include "game/types/PlayerData.h"
 #include "game/mapobject/mapobject17b_debug_private.h"
@@ -606,24 +607,24 @@ extern "C++" void MiyazakiConsole_OpenVoicePlayer(unsigned int kind) {
     char title[64];
     g_miyazakiVoiceCharacter = kind;
     switch(kind) {
-    case 0: sprintf(title, "Voice player : MARIO"); break;
-    case 1: sprintf(title, "Voice player : LUIGI"); break;
-    case 2: sprintf(title, "Voice player : WARIO"); break;
-    case 3: sprintf(title, "Voice player : PEACH"); break;
-    case 4: sprintf(title, "Voice player : KOOPA"); break;
-    case 5: sprintf(title, "Voice player : KINOPIO"); break;
-    case 6: sprintf(title, "Voice player : DONKEY"); break;
-    case 7: sprintf(title, "Voice player : YOSHI"); break;
-    case 8: sprintf(title, "Voice player : PACMAN"); break;
-    case 9: sprintf(title, "Voice player : MSPACMAN"); break;
-    case 10: sprintf(title, "Voice player : MONSTER"); break;
-    case 11: sprintf(title, "Voice player : WALUIGI"); break;
-    case 12: sprintf(title, "Voice player : MAMETCH"); break;
+    case CHARA_MARIO: sprintf(title, "Voice player : MARIO"); break;
+    case CHARA_LUIGI: sprintf(title, "Voice player : LUIGI"); break;
+    case CHARA_WARIO: sprintf(title, "Voice player : WARIO"); break;
+    case CHARA_PEACH: sprintf(title, "Voice player : PEACH"); break;
+    case CHARA_BOWSER: sprintf(title, "Voice player : KOOPA"); break;
+    case CHARA_TOAD: sprintf(title, "Voice player : KINOPIO"); break;
+    case CHARA_DK: sprintf(title, "Voice player : DONKEY"); break;
+    case CHARA_YOSHI: sprintf(title, "Voice player : YOSHI"); break;
+    case CHARA_PACMAN: sprintf(title, "Voice player : PACMAN"); break;
+    case CHARA_MSPACMAN: sprintf(title, "Voice player : MSPACMAN"); break;
+    case CHARA_BLINKY: sprintf(title, "Voice player : MONSTER"); break;
+    case CHARA_WALUIGI: sprintf(title, "Voice player : WALUIGI"); break;
+    case CHARA_MAMETCH: sprintf(title, "Voice player : MAMETCH"); break;
     }
     Menu *menu = DbgMenu_Push(title);
     DbgMenu_SetCallback(menu, (void *)MiyazakiConsole_VoicePlayerMenu__5view7FiPviiUi);
     for (unsigned int i=0; i<21; i++) DbgMenu_AddItem(menu, g_miyazakiVoiceMenuItems[i]);
-    if (g_miyazakiVoiceCharacter==4) DbgMenu_AddItem(menu, "LAUGHING");
+    if (g_miyazakiVoiceCharacter==CHARA_BOWSER) DbgMenu_AddItem(menu, "LAUGHING");
     g_miyazakiSoundVolume = (ClSound_GetDefaultVolume(consoleData_57C[g_miyazakiVoiceCharacter]) >> 1) & 0x7f;
     g_miyazakiSoundPitch = 0x2000;
     g_miyazakiSoundParamLine = 0;
@@ -1211,7 +1212,7 @@ extern "C++" int MapDebug_OnFileMenu(int event, int unused, unsigned int item, i
                         const char *name = HSD_ArchiveGetPublicName(archive, i - 1);
                         if (name == 0) break;
                         if (strcmp(name, "scene_data") != 0)
-                            HSD_JObjClearFlagsAll(ResolveJointByName(g_miyazakiViewerModel, name), 0x10);
+                            HSD_JObjClearFlagsAll(ResolveJointByName(g_miyazakiViewerModel, name), JOBJ_HIDDEN);
                     }
                 } else {
                     for (int i = 1; ; i++) {
@@ -1219,8 +1220,8 @@ extern "C++" int MapDebug_OnFileMenu(int event, int unused, unsigned int item, i
                         if (name == 0) break;
                         if (strcmp(name, "scene_data") != 0) {
                             if ((unsigned int)i == selection)
-                                HSD_JObjClearFlagsAll(ResolveJointByName(g_miyazakiViewerModel, name), 0x10);
-                            else HSD_JObjSetFlagsAll(ResolveJointByName(g_miyazakiViewerModel, name), 0x10);
+                                HSD_JObjClearFlagsAll(ResolveJointByName(g_miyazakiViewerModel, name), JOBJ_HIDDEN);
+                            else HSD_JObjSetFlagsAll(ResolveJointByName(g_miyazakiViewerModel, name), JOBJ_HIDDEN);
                         }
                     }
                 }

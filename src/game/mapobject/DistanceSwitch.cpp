@@ -21,15 +21,15 @@ void DistanceSwitchList_Update(SwitchList *self) {
                 CObj_GetEyePosition(GetCourseScene3D(), &pos);
                 Vec3_Subtract(&entry->center, &pos, &pos);
                 if (PSVECSquareMag(&pos) > entry->distanceSquared) {
-                    HSD_JObjClearFlags(entry->lowDetail, 0x10);
-                    HSD_JObjSetFlags(entry->highDetail, 0x10);
+                    HSD_JObjClearFlags(entry->lowDetail, JOBJ_HIDDEN);
+                    HSD_JObjSetFlags(entry->highDetail, JOBJ_HIDDEN);
                 } else {
-                    HSD_JObjSetFlags(entry->lowDetail, 0x10);
-                    HSD_JObjClearFlags(entry->highDetail, 0x10);
+                    HSD_JObjSetFlags(entry->lowDetail, JOBJ_HIDDEN);
+                    HSD_JObjClearFlags(entry->highDetail, JOBJ_HIDDEN);
                 }
             } else {
-                HSD_JObjSetFlags(entry->lowDetail, 0x10);
-                HSD_JObjSetFlags(entry->highDetail, 0x10);
+                HSD_JObjSetFlags(entry->lowDetail, JOBJ_HIDDEN);
+                HSD_JObjSetFlags(entry->highDetail, JOBJ_HIDDEN);
             }
         }
     }
@@ -67,10 +67,10 @@ SwitchList::SwitchList(void *root) {
                 AppendSwitchPair(this, ResolveJointByName(root,"MR_highway_seahouse_low_joint"),
                                  ResolveJointByName(root,"MR_highway_seahouse_hi_joint"));
             } else {
-                HSD_JObjClearFlags(ResolveJointByName(root,"MR_highway_jungle_low_joint"),0x10);
-                HSD_JObjSetFlags(ResolveJointByName(root,"MR_highway_jungle_hi_joint"),0x10);
-                HSD_JObjClearFlags(ResolveJointByName(root,"MR_highway_seahouse_low_joint"),0x10);
-                HSD_JObjSetFlags(ResolveJointByName(root,"MR_highway_seahouse_hi_joint"),0x10);
+                HSD_JObjClearFlags(ResolveJointByName(root,"MR_highway_jungle_low_joint"), JOBJ_HIDDEN);
+                HSD_JObjSetFlags(ResolveJointByName(root,"MR_highway_jungle_hi_joint"), JOBJ_HIDDEN);
+                HSD_JObjClearFlags(ResolveJointByName(root,"MR_highway_seahouse_low_joint"), JOBJ_HIDDEN);
+                HSD_JObjSetFlags(ResolveJointByName(root,"MR_highway_seahouse_hi_joint"), JOBJ_HIDDEN);
             }
             break;
         }

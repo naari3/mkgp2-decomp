@@ -16,15 +16,15 @@ struct clMnTimeLightsSpr : clMnTaskInterface {
         y = py;
     }
     clMnTimeLightsSpr(int idx, int layer_)
-        : clMnTaskInterface(idx), active(0), layer(layer_), x(lbl_806DA880), y(lbl_806DA880),
-          scale(new clFloatCounter(lbl_806DA880)), fade(new clIntCounter) {
+        : clMnTaskInterface(idx), active(0), layer(layer_), x(0.0f), y(0.0f),
+          scale(new clFloatCounter(0.0f)), fade(new clIntCounter) {
         if (idx < 0 || idx > 14) {
             index = 0;
         } else {
             index = idx;
         }
         PreloadResource(kCountdownLightResIds[index]);
-        Tween_Set(scale.get(), 1, lbl_806DA878, lbl_806DA878);
+        Tween_Set(scale.get(), 1, 1.0f, 1.0f);
         fade->Set(0, 0, 1);
     }
     ~clMnTimeLightsSpr();
@@ -46,8 +46,8 @@ struct clMnTimeNumSpr : clMnTaskInterface {
         y = py;
     }
     clMnTimeNumSpr(int id, int layer_, int secs)
-        : clMnTaskInterface(id), layer(layer_), x(lbl_806DA880), y(lbl_806DA880), seconds(secs),
-          scale(new clFloatCounter(lbl_806DA880)), fade(new clIntCounter) {
+        : clMnTaskInterface(id), layer(layer_), x(0.0f), y(0.0f), seconds(secs),
+          scale(new clFloatCounter(0.0f)), fade(new clIntCounter) {
         int i;
         const int *res;
         if (secs < 0 || secs > 99) {
@@ -56,7 +56,7 @@ struct clMnTimeNumSpr : clMnTaskInterface {
         for (i = 0, res = kCountdownDigitResIds; i < 10; i++, res++) {
             PreloadResource(*res);
         }
-        Tween_Set(scale.get(), 0x1E, lbl_806DA878, lbl_806DA87C);
+        Tween_Set(scale.get(), 0x1E, 1.0f, 1.2f);
         fade->Set(0xFF, 0, 0x3C);
     }
     ~clMnTimeNumSpr();

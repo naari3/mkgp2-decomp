@@ -135,7 +135,7 @@ void CastleDebris::Update() {
                     HSD_JObjSetTranslate(this->groups[g].items[i].jobj, &pos);
                     if (pos.y < -110.0f) {
                         this->splash->Spawn(pos.x, pos.y, pos.z, 2.5f);
-                        HSD_JObjSetFlags(this->groups[g].items[i].jobj, 0x10);
+                        HSD_JObjSetFlags(this->groups[g].items[i].jobj, JOBJ_HIDDEN);
                         this->groups[g].items[i].alive = 0;
                     }
                 }
@@ -158,9 +158,9 @@ int CastleDebris::TriggerNear(Vec3 *at, float radius) {
             Vec3_Subtract(at, &sDebrisSpawn[g].pos, &d);
             d.y = 0.0f;
             if (PSVECSquareMag(&d) < range) {
-                HSD_JObjSetFlagsAll(this->groups[g].root, 0x10);
+                HSD_JObjSetFlagsAll(this->groups[g].root, JOBJ_HIDDEN);
                 for (i = 0; i < sDebrisSpawn[g].count; i++) {
-                    HSD_JObjClearFlags(this->groups[g].items[i].jobj, 0x10);
+                    HSD_JObjClearFlags(this->groups[g].items[i].jobj, JOBJ_HIDDEN);
                     this->groups[g].items[i].alive = 1;
                     float angle = 360.0f * DebrisBurst_Rand(this);
                     float speed = 5.0f * DebrisBurst_Rand(this);
@@ -227,7 +227,7 @@ CastleDebris::CastleDebris() {
         for (i = 0; i < sDebrisSpawn[g].count; i++) {
             sprintf(name, sDebrisItemJoint, g + 1, i);
             groups[g].items[i].jobj = ResolveJointByName(model, name);
-            HSD_JObjSetFlags(groups[g].items[i].jobj, 0x10);
+            HSD_JObjSetFlags(groups[g].items[i].jobj, JOBJ_HIDDEN);
         }
     }
     splash = new clLavaSplash();

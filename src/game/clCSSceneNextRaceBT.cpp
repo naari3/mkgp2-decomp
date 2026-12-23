@@ -5,8 +5,8 @@
 /* The countdown length (read + 1 below): a dynamic const, so the file ends
  * with its static initializer. */
 extern "C" {
-extern const int lbl_806DA85C;
-extern const int g_nextRaceCountdownFrames = lbl_806DA85C;
+extern const int g_countdownFrames;
+extern const int g_nextRaceCountdownFrames = g_countdownFrames;
 }
 
 void clCSSceneNextRaceBT::Draw() {

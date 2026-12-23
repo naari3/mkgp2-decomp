@@ -8,6 +8,6 @@
  * clMnCardFadeLength.cpp; its own unit for the same reason (the initializer
  * follows the previous unit's header functions, see docs/open_work.md).
  */
-extern const int lbl_806DA848;
+extern const int g_mnFadeFrames;
 
-extern const int g_cardRenewFadeLength = lbl_806DA848;
+extern const int g_cardRenewFadeLength = g_mnFadeFrames;

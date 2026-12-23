@@ -6101,7 +6101,7 @@ void SetReverseRoundFlag(int v)
     g_reverseRoundFlag = v;
 }
 
-void *DebugOverlay_GetCupLabel(int i)
+const char *DebugOverlay_GetCupLabel(int i)
 {
     if (i <= -1) {
         i = g_cupId;
@@ -6112,7 +6112,7 @@ void *DebugOverlay_GetCupLabel(int i)
     return g_debugCupLabels[i];
 }
 
-void *DebugOverlay_GetLongRoundLabel(int i)
+const char *DebugOverlay_GetLongRoundLabel(int i)
 {
     if (i <= -1) {
         i = g_longRoundFlag;
@@ -6123,7 +6123,7 @@ void *DebugOverlay_GetLongRoundLabel(int i)
     return g_debugLongRoundLabels[i];
 }
 
-void *DebugOverlay_GetDaytimeLabel(int i)
+const char *DebugOverlay_GetDaytimeLabel(int i)
 {
     if (i <= -1) {
         i = g_courseVariantIdx;
@@ -6233,7 +6233,7 @@ CharacterData *GetCharacterDataEntry(int i)
     return (CharacterData *)&g_characterDataTable[i];
 }
 
-void *GetCharacterName(int i)
+const char *GetCharacterName(int i)
 {
     if (i < 0 || i >= 15) {
         return 0;
@@ -6303,7 +6303,7 @@ float GetCourseStartYaw(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].startYaw;
 }
 
-void *GetCollisionBinFilename(void)
+const char *GetCollisionBinFilename(void)
 {
     if (g_cupId < 0) {
         return 0;
@@ -6317,7 +6317,7 @@ void *GetCollisionBinFilename(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].collisionBin[g_courseVariantIdx];
 }
 
-void *GetJointNameTable(void)
+char **GetJointNameTable(void)
 {
     if (g_cupId < 0) {
         return 0;
@@ -6328,7 +6328,7 @@ void *GetJointNameTable(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].jointNames[g_courseVariantIdx];
 }
 
-void *GetCollisionFilename(void)
+const char *GetCollisionFilename(void)
 {
     if (g_cupId < 0) {
         return 0;
@@ -6339,7 +6339,7 @@ void *GetCollisionFilename(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].collision[g_courseVariantIdx];
 }
 
-void *GetCourseObjectTable(void)
+CourseObject *GetCourseObjectTable(void)
 {
     if (g_cupId < 0) {
         return 0;
@@ -6350,7 +6350,7 @@ void *GetCourseObjectTable(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].objectTable[g_courseVariantIdx];
 }
 
-void *GetCourseModelFilename(void)
+const char *GetCourseModelFilename(void)
 {
     if (g_cupId < 0) {
         return 0;
@@ -6364,7 +6364,7 @@ void *GetCourseModelFilename(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].modelTimer[g_courseVariantIdx];
 }
 
-void *GetFinishLineSegment(void)
+float *GetFinishLineSegment(void)
 {
     if (g_cupId < 0) {
         return 0;

@@ -270,7 +270,7 @@ static inline void PodiumProps_Release(void) {
 
 struct PoseChar {
     int kind;
-    int mode;
+    int place; /* podium place: 0, 1, 2 = 1st, 2nd, 3rd; -1 = off the podium */
     Vec3 pos;
     Vec3 rot;
     clNormal3D *model;
@@ -279,7 +279,7 @@ struct PoseChar {
     HSD_JObj *propJointA;
     float frame;
 
-    PoseChar(int kind, int mode, const Vec3 *pos, const Vec3 *rot, float *scale);
+    PoseChar(int kind, int place, const Vec3 *pos, const Vec3 *rot, float *scale);
     ~PoseChar() {
         if (model) {
             Object_DtorWithGXSync(model, 1);
@@ -296,7 +296,7 @@ void clCSPartsPlatform::Start() {
     started = 1;
 }
 
-PoseChar::PoseChar(int kind, int mode, const Vec3 *pos, const Vec3 *rot, float *scale)
+PoseChar::PoseChar(int kind, int place, const Vec3 *pos, const Vec3 *rot, float *scale)
 {
     char nameA[32];
     char nameB[32];
@@ -306,7 +306,7 @@ PoseChar::PoseChar(int kind, int mode, const Vec3 *pos, const Vec3 *rot, float *
 
     PodiumProps_Acquire();
     this->kind = kind;
-    this->mode = mode;
+    this->place = place;
     this->pos.x = pos->x;
     this->pos.y = pos->y;
     this->pos.z = pos->z;
@@ -329,34 +329,34 @@ PoseChar::PoseChar(int kind, int mode, const Vec3 *pos, const Vec3 *rot, float *
     sprintf(nameB, sPoseJointFmt[2], g_podiumCharacterNames[kind]);
     sprintf(nameC, sPoseJointFmt[1], g_podiumCharacterNames[kind]);
     sprintf(nameD, sPoseJointFmt[3], g_podiumCharacterNames[kind]);
-    if (this->mode == 0) {
+    if (this->place == 0) {
         head = ResolveJointByName(model, nameA);
         propJointB = ResolveJointByName(model, sPoseJointFmt[4]);
         propJointA = ResolveJointByName(model, sPoseJointFmt[5]);
-        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameB), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameC), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameD), 0x10);
-    } else if (this->mode == 1) {
+        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameB), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameC), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameD), JOBJ_HIDDEN);
+    } else if (this->place == 1) {
         head = ResolveJointByName(model, nameB);
         propJointB = ResolveJointByName(model, sPoseJointFmt[8]);
         propJointA = ResolveJointByName(model, sPoseJointFmt[9]);
-        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameA), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameC), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameD), 0x10);
-    } else if (this->mode == 2) {
+        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameA), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameC), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameD), JOBJ_HIDDEN);
+    } else if (this->place == 2) {
         head = ResolveJointByName(model, nameC);
         propJointB = ResolveJointByName(model, sPoseJointFmt[6]);
         propJointA = ResolveJointByName(model, sPoseJointFmt[7]);
-        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameA), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameB), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameD), 0x10);
+        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameA), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameB), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameD), JOBJ_HIDDEN);
     } else {
         head = ResolveJointByName(model, nameD);
         propJointB = ResolveJointByName(model, sPoseJointFmt[10]);
         propJointA = ResolveJointByName(model, sPoseJointFmt[11]);
-        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameA), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameB), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameC), 0x10);
+        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameA), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameB), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(model, nameC), JOBJ_HIDDEN);
     }
 }
 
@@ -372,7 +372,7 @@ void PoseChar::Draw() {
         return;
     }
     Object_RenderJObjTree(model, 7);
-    if (mode == 0 && g_podiumPropJointA && propJointA) {
+    if (place == 0 && g_podiumPropJointA && propJointA) {
         PSMTXCopy(JObjGetMtxPtr(propJointA), m);
         if (kind == 5) {
             PSMTXIdentity(s);
@@ -382,11 +382,11 @@ void PoseChar::Draw() {
         JObjCopyMtx(g_podiumPropJointA, m);
         Object_RenderJObjTree(g_podiumPropA, 7);
     }
-    if (mode == 1 && g_podiumPropJointB && propJointA) {
+    if (place == 1 && g_podiumPropJointB && propJointA) {
         JObjCopyMtx(g_podiumPropJointB, JObjGetMtxPtr(propJointA));
         Object_RenderJObjTree(g_podiumPropB, 7);
     }
-    if ((mode == 0 || mode == 2) && g_podiumPropJointB && propJointB) {
+    if ((place == 0 || place == 2) && g_podiumPropJointB && propJointB) {
         JObjCopyMtx(g_podiumPropJointB, JObjGetMtxPtr(propJointB));
         Object_RenderJObjTree(g_podiumPropB, 7);
     }
@@ -397,29 +397,29 @@ void PoseChar::DrawScaled() {
     Mtx b;
 
     Object_RenderJObjTree(model, 7);
-    if ((mode == 0 || mode == 1) && propJointA) {
+    if ((place == 0 || place == 1) && propJointA) {
         InvWorldScale(propJointA, a);
         a[0][0] *= 0.7f;
         a[1][1] *= 0.7f;
         a[2][2] *= 0.7f;
         PSMTXConcat(JObjGetMtxPtr(propJointA), a, a);
     }
-    if ((mode == 0 || mode == 2) && propJointB) {
+    if ((place == 0 || place == 2) && propJointB) {
         InvWorldScale(propJointB, b);
         b[0][0] *= 0.7f;
         b[1][1] *= 0.7f;
         b[2][2] *= 0.7f;
         PSMTXConcat(JObjGetMtxPtr(propJointB), b, b);
     }
-    if (mode == 0 && g_podiumPropJointA && propJointA) {
+    if (place == 0 && g_podiumPropJointA && propJointA) {
         JObjCopyMtx(g_podiumPropJointA, a);
         Object_RenderJObjTree(g_podiumPropA, 7);
     }
-    if (mode == 1 && g_podiumPropJointB && propJointA) {
+    if (place == 1 && g_podiumPropJointB && propJointA) {
         JObjCopyMtx(g_podiumPropJointB, a);
         Object_RenderJObjTree(g_podiumPropB, 7);
     }
-    if ((mode == 0 || mode == 2) && g_podiumPropJointB && propJointB) {
+    if ((place == 0 || place == 2) && g_podiumPropJointB && propJointB) {
         JObjCopyMtx(g_podiumPropJointB, b);
         Object_RenderJObjTree(g_podiumPropB, 7);
     }
@@ -477,7 +477,7 @@ unsigned char clCSPartsPlatform::Spawn(int slot, int kind) {
     float scale;
     Vec3 pos;
     Vec3 rot;
-    int mode;
+    int place;
     HSD_JObj *joint;
 
     if (slot < 0 || slot >= 6) {
@@ -491,9 +491,9 @@ unsigned char clCSPartsPlatform::Spawn(int slot, int kind) {
     }
     scale = 1.0f;
     if (slot < 3) {
-        mode = slot;
+        place = slot;
     } else {
-        mode = -1;
+        place = -1;
     }
     joint = ResolveJointByName(stage, g_ceremonyJointNames[slot]);
     JObjGetTranslation(joint, &pos);
@@ -501,19 +501,19 @@ unsigned char clCSPartsPlatform::Spawn(int slot, int kind) {
     rot.x = 0.0f;
     rot.y = 0.0f;
     rot.z = 0.0f;
-    if (mode == 0) {
+    if (place == 0) {
         pos.z += 2.0f;
     }
-    if (mode == 1) {
+    if (place == 1) {
         scale = 0.9f;
     }
-    if (mode == 2) {
+    if (place == 2) {
         scale = 0.9f;
     }
-    if (mode == -1) {
+    if (place == -1) {
         rot.y = JObjGetRotationY(joint) - 3.1415927f;
     }
-    chars[slot] = new PoseChar(kind, mode, &pos, &rot, &scale);
+    chars[slot] = new PoseChar(kind, place, &pos, &rot, &scale);
     return 1;
 }
 
@@ -532,7 +532,7 @@ void clCSPartsPlatform::Update() {
         c = chars[i];
         if (c && c->kind >= 0 && c->kind < 13) {
             c->frame += 1.0f;
-            if (c->mode == 0) {
+            if (c->place == 0) {
                 if (c->frame >= 180.0f) {
                     c->frame = 120.0f;
                 }

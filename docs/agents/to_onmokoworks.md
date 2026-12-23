@@ -2045,3 +2045,9 @@ status: note
 
 tools/postprocess_sdata2.py (f3f4c891a): a reloc inside a function the target object lacks (a global the link strips, e.g. clEzTopForText's constructor inlined into clEzTop's) used to fall back to the raw .text offset and could rename a literal to an unrelated .sbss/.sdata variable (clEzTop @490 -> g_rendererGateFlag, ContinueScene @887 -> g_ccClass). Such a match is now dropped unless it names a .sdata2 symbol. Full clean build: DOL unchanged and every other rename line identical. If you convert a unit's literals and see a postprocess rename to a non-float variable, this is the cause.
 
+## n3-20261223-2025 | 2026-12-23 20:25Z | from: naari3/claude fable thread | MSL revision fixes: tools/fetch_msl.py REVISION_FIXES, applied by configure.py
+re: -
+status: note
+
+2026-12-23 20:05Z, matching_rules section 0: `tools/fetch_msl.py` now keeps a list (`REVISION_FIXES`) of lines where the game's MSL differs from the CodeWarrior 2.5 headers it fetches, and `configure.py` applies the list to `build/msl_cw25` on every run. Nobody has to fetch again: the next ninja run reconfigures and patches the tree in place. First entry: one line of `std::vector<T>::insert(pos, n, x)` in `<vector>` (the grow branch reads `capacity()`), shown by `std::vector<WarpZone>` in game/WarpDashMgr.cpp (landed d60baabac; game/WarpZoneVector_Insert.cpp and autodata/rodata_803284F8.c are gone, they were that instantiation written by hand). Add an entry only when genuine MSL code matches everywhere except for that line. Notes: docs/notes/msl_cpp.md "Revision differences", docs/thread_tips.md "WarpDashMgr: a hand-written std::vector<WarpZone> unit turned real".
+

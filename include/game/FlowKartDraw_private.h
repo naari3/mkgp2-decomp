@@ -7,7 +7,6 @@ inline TextManager::~TextManager() {}
 #include "game/types/KartInfoPanel.h"
 extern "C" {
 extern const KartInfoEntry g_kartInfoPanelEntries[];
-extern const float lbl_806DA190,lbl_806DA194;
 void *TextRenderer_GetInstance();
 void TextRenderer_Draw(void *,TextManager *,int);
 }

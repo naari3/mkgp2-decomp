@@ -10,10 +10,18 @@
  * (csSceneCoinMilage.cpp, ResultFx.cpp), or out of line in
  * game/ResCtrlDtor.h (CreditMgr.c). */
 typedef struct ResCtrl ResCtrl;
+/* ResCtrl::mode, the sprite's TEV setup (SpriteHandle's tevMode). Macros,
+ * not an enum: an enum here adds debug records to every -sym on unit. */
+#define RESCTRL_TEV_MODULATE 0 /* texture times vertex colour */
+#define RESCTRL_TEV_REPLACE 1  /* texture only */
+#define RESCTRL_TEV_COLOR 2    /* vertex colour only: a plain quad (resource 0x1B8C), sized by width/height */
+#define RESCTRL_TEV_TINT 3     /* vertex colour + the texture colour, faded towards the texture alpha by vertex alpha */
+#define RESCTRL_TEV_ADD 4      /* vertex colour + texture colour */
+
 struct ResCtrl {
     int resId;
     int chainId;        /* resolved animation chain id, -1 until looked up */
-    int mode;           /* 2: plain quad (resource 0x1B8C), sized by width/height */
+    int mode;           /* RESCTRL_TEV_*: how the texture and the vertex colour combine */
     int textMode;
     unsigned char flag; /* 1: x, y is the centre; 0: the top-left corner */
     float x, y, z, width, height, rotation, scaleX, scaleY;

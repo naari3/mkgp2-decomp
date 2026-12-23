@@ -4,6 +4,7 @@
  * per-TU symbol bridges retain the names used by the other flow units.
  */
 #include "game/ChoicePanelClass.h"
+#include "game/GameIds.h"
 #include "game/ChoicePanel.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
@@ -145,8 +146,8 @@ int clFlowEntry::Update() {
     if (this->done) {
         SetSyncTarget(8);
         if (PCBComm_ConfirmHostLobby() == 1) {
-            if (g_localPcbRole) { g_gameMode = 2; SetTimerModeEnabled(1); }
-            else { g_gameMode = 0; SetTimerModeEnabled(0); }
+            if (g_localPcbRole) { g_gameMode = GAMEMODE_VS; SetTimerModeEnabled(1); }
+            else { g_gameMode = GAMEMODE_GP; SetTimerModeEnabled(0); }
             this->next = 9;
         }
         return this->next;
@@ -208,7 +209,7 @@ int clFlowEntry::Poll() {
         } else if (((CardReader *)this->card)->GetResult() == 0) {
             ChoicePanel_Close(this->card);
             this->cardDone = 1;
-            g_gameMode = 0;
+            g_gameMode = GAMEMODE_GP;
             SetTimerModeEnabled(0);
             SetLocalPcbRole(0);
             this->next = 9;
