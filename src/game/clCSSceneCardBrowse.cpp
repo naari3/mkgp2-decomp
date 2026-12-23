@@ -125,19 +125,19 @@ static inline InputPlayer *player0(void)
 static inline void DrawPage(clCSSceneCardBrowse *self, int page, int layer, float x, float y, float alpha)
 {
     switch (page) {
-    case 0:
+    case clCSSceneCardBrowse::PAGE_BASIC:
         CardBrowse_DrawBasicData(self, layer, x, y, alpha);
         break;
-    case 1:
+    case clCSSceneCardBrowse::PAGE_ITEM:
         CardBrowse_DrawItemData(self, layer, x, y, alpha);
         break;
-    case 2:
+    case clCSSceneCardBrowse::PAGE_GRANDPRIX:
         CardBrowse_DrawGrandPrixData(self, layer, x, y, alpha);
         break;
-    case 3:
+    case clCSSceneCardBrowse::PAGE_VERSUS:
         CardBrowse_DrawVersusData(self, layer, x, y, alpha);
         break;
-    case 4:
+    case clCSSceneCardBrowse::PAGE_TIMEATTACK:
         CardBrowse_DrawTimeAttackData(self, layer, x, y, alpha);
         break;
     }
@@ -215,7 +215,7 @@ void clCSSceneCardBrowse::Destroy() { delete this; }
 clCSSceneCardBrowse::clCSSceneCardBrowse() {
     int i; int itemId; int extra;
     SpriteHandle_ResetAll(); PreviewModel_InitLists();
-    active = 0; state = 0; timer = 0.0f; page = 0;
+    active = 0; state = STATE_FADE_IN; timer = 0.0f; page = PAGE_BASIC;
     driver = 0; player = &g_playerData; stickHeld = 0; toggleEnabled = 0; timeout = 0x708;
     timeSpr = clMnTimeSprTask_Create(0,0);
     clMnTimeSprTask_SetPos(timeSpr,586.0f,55.0f);
@@ -270,19 +270,19 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     for(i=0;i<6;++i) PreloadResource(i+0x76c);
     for(i=0;i<12;++i) PreloadResource(i+0x7e4);
     switch(page) {
-    case 0:
+    case PAGE_BASIC:
         blink = 0.0f; fade50 = 60.0f; fade54 = 25.0f;
         { i = volume; if(clStream_IsPlaying(BGM_SYS_SLT)) clStream_setVolume(BGM_SYS_SLT,WeatherSystem_PickVariant(i)); }
         break;
-    case 1:
+    case PAGE_ITEM:
         i=0; blink2=0.0f; selItem=i; count=i;
         for(;i<60;++i) {
             if(player->unlockFlags[i]) { ++count; if(selItem<0) selItem=i; }
         }
         if(clStream_IsPlaying(BGM_SYS_SLT)) clStream_setVolume(BGM_SYS_SLT,ClSound_GetBgmVolume());
         break;
-    case 3: scroll=-1; scrollTimer=0; break;
-    case 2: case 4: break;
+    case PAGE_VERSUS: scroll=-1; scrollTimer=0; break;
+    case PAGE_GRANDPRIX: case PAGE_TIMEATTACK: break;
     }
 }
 
@@ -778,7 +778,7 @@ extern "C" void CardBrowse_DrawTimeAttackData(clCSSceneCardBrowse *self, int lay
 
 extern "C" void CardBrowse_UpdatePage(clCSSceneCardBrowse *self, int mode) {
     switch (mode) {
-    case 0:
+    case clCSSceneCardBrowse::PAGE_BASIC:
         if (input_state()) {
             int dir = input_state()->dir;
             if (dir == 1) {
@@ -813,7 +813,7 @@ extern "C" void CardBrowse_UpdatePage(clCSSceneCardBrowse *self, int mode) {
         if (self->fade54 < 25.0f) self->fade54 += 1.0f;
         if ((self->blink += 1.0f) >= 240.0f) self->blink = 0.0f;
         break;
-    case 1:
+    case clCSSceneCardBrowse::PAGE_ITEM:
         if (input_state()) {
             int dir = input_state()->dir;
             if (dir == 1) {
@@ -830,9 +830,9 @@ extern "C" void CardBrowse_UpdatePage(clCSSceneCardBrowse *self, int mode) {
         }
         if ((self->blink2 += 1.0f) >= 45.0f) self->blink2 = 0.0f;
         break;
-    case 2:
+    case clCSSceneCardBrowse::PAGE_GRANDPRIX:
         break;
-    case 3:
+    case clCSSceneCardBrowse::PAGE_VERSUS:
         if (self->scroll < 0) {
             if (self->scrollTimer > 0) self->scrollTimer--;
             else { self->scroll = 0; self->scrollTimer = 0; }
@@ -841,7 +841,7 @@ extern "C" void CardBrowse_UpdatePage(clCSSceneCardBrowse *self, int mode) {
             else { self->scroll = -1; self->scrollTimer = 120; }
         }
         break;
-    case 4:
+    case clCSSceneCardBrowse::PAGE_TIMEATTACK:
         break;
     }
 }
@@ -869,22 +869,22 @@ void clCSSceneCardBrowse::Update()
         stickHeld = 0;
         toggleEnabled = 0;
     }
-    if (state == 1) {
+    if (state == STATE_BROWSE) {
         if (timeout == 0 || player0()->IsPressed(0x100) || player0()->IsPressed(0x2000)) {
             SetRumbleMode(0, 4, 10);
             UiSE_Decide2();
             SetSyncTarget(14);
-            state = 8;
+            state = STATE_LEAVE;
         } else if (player0()->IsPressed(0x400)) {
             UiSE_SelectChange();
             nextPage = page + 1;
-            if (nextPage >= 5) {
-                nextPage = 0;
+            if (nextPage >= PAGE_COUNT) {
+                nextPage = PAGE_BASIC;
             }
-            state = 2;
+            state = STATE_SLIDE;
             timer = 0.0f;
             switch (nextPage) {
-            case 0: {
+            case PAGE_BASIC: {
                 blink = 0.0f;
                 fade50 = 60.0f;
                 fade54 = 25.0f;
@@ -894,7 +894,7 @@ void clCSSceneCardBrowse::Update()
                 }
                 break;
             }
-            case 1:
+            case PAGE_ITEM:
                 blink2 = 0.0f;
                 int k;
                 count = selItem = k = 0;
@@ -910,13 +910,13 @@ void clCSSceneCardBrowse::Update()
                     clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
                 }
                 break;
-            case 2:
+            case PAGE_GRANDPRIX:
                 break;
-            case 3:
+            case PAGE_VERSUS:
                 scroll = -1;
                 scrollTimer = 0;
                 break;
-            case 4:
+            case PAGE_TIMEATTACK:
                 break;
             }
         }
@@ -931,21 +931,21 @@ void clCSSceneCardBrowse::Update()
     item->Update();
     extraItem->Update();
     switch (state) {
-    case 0:
+    case STATE_FADE_IN:
         timer += 1.0f;
         t = timer / 30.0f;
         DrawPage(this, page, 1, 0.0f, 0.0f, 1.0f);
         DrawScreenFill(2, 0.0f, 0.0f, 0.0f, 1.0f - t);
         if (timer >= 30.0f) {
-            state = 1;
+            state = STATE_BROWSE;
             timer = 0.0f;
         }
         break;
-    case 1:
+    case STATE_BROWSE:
         CardBrowse_UpdatePage(this, page);
         DrawPage(this, page, 1, 0.0f, 0.0f, 1.0f);
         break;
-    case 2:
+    case STATE_SLIDE:
         timer += 1.0f;
         t = timer / 15.0f;
         DrawPage(this, nextPage, 1, 0.0f, 0.0f, t);
@@ -953,16 +953,16 @@ void clCSSceneCardBrowse::Update()
         DrawPage(this, page, 2, (-640.0f) * t, 0.0f, 1.0f);
         if (timer >= 15.0f) {
             page = nextPage;
-            state = 1;
+            state = STATE_BROWSE;
             timer = 0.0f;
         }
         break;
-    case 8:
+    case STATE_LEAVE:
         DrawPage(this, page, 1, 0.0f, 0.0f, 1.0f);
-        state = 9;
+        state = STATE_FADE_OUT;
         timer = 0.0f;
         break;
-    case 9:
+    case STATE_FADE_OUT:
         timer += 1.0f;
         t = timer / 30.0f;
         DrawPage(this, page, 1, 0.0f, 0.0f, 1.0f);
