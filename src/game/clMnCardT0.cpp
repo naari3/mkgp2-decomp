@@ -29,7 +29,10 @@ struct clMnCardT0 : clMnTaskInterface {
     void Advance();
     void Close();
     clMnCardT0() : clMnTaskInterface(0), seq(new clMnTaskManager), fade(new clIntCounter), state(0), result(0) {
-        PreloadResource(0x1ECD); PreloadResource(0x72F); PreloadResource(0x734); PreloadResource(0x730);
+        PreloadResource(0x1ECD);
+        PreloadResource(0x72F);
+        PreloadResource(0x734);
+        PreloadResource(0x730);
         fade->Set(0, 0, 1);
     }
 };
@@ -53,7 +56,9 @@ void ReleaseResource(int);
 void clMnCardT0::Finish() { delete this; }
 clMnCardT0::~clMnCardT0() {
     MnTaskManager_KillAll(seq.get());
-    ReleaseResource(0x72F); ReleaseResource(0x734); ReleaseResource(0x730);
+    ReleaseResource(0x72F);
+    ReleaseResource(0x734);
+    ReleaseResource(0x730);
 }
 void clMnCardT0::Start() { clMnCardT0 *self = this;
 
@@ -104,7 +109,8 @@ inline void clMnCardT0::Close() {
     if (p) clMnPedalSprTask_Close(dynamic_cast<clMnPedalSprTask *>(p));
     p = MnTaskManager_Find(seq.get(), 10);
     if (p) clMnHandleTask_Close(dynamic_cast<clMnHandleTask *>(p));
-    MsgPopup_Close(); state = 9;
+    MsgPopup_Close();
+    state = 9;
 }
 
 void clMnCardT0::Advance() { clMnCardT0 *self = this;
@@ -153,7 +159,8 @@ void clMnCardT0::Update() { clMnCardT0 *self = this;
         else { clButtonLamp *m = PcbLink_GetInstance(); m->mode[0] = 1; }
         self->fade->Step();
         if (input->IsPressed(lbl_806DA860) || self->fade->frame >= self->fade->duration) {
-            MsgPopup_Close(); self->state = 8;
+            MsgPopup_Close();
+            self->state = 8;
         }
         break;
     case 2:
@@ -161,7 +168,8 @@ void clMnCardT0::Update() { clMnCardT0 *self = this;
         if (self->fade->frame >= self->fade->duration) {
             self->fade->Set(0, 0, 1);
             if (MnTaskManager_Find(self->seq.get(), 4)) {
-                self->state = 5; clMnLabel_Select(0x10);
+                self->state = 5;
+                clMnLabel_Select(0x10);
             } else { self->state = 3; clMnLabel_Select(0x12); }
         }
         break;
@@ -205,8 +213,11 @@ struct clMnCard : clSceneInterface {
     std::auto_ptr<FlowSceneList> seq;
     int step;
     clMnCard() : seq(new clMnTaskManager), step(0) {
-        SetSyncTarget(9); g_cardMenuStep = 0;
-        TextRenderer_GetInstance(); clMnYesNoManager_Load(6); clMnPopupManager_Load(7);
+        SetSyncTarget(9);
+        g_cardMenuStep = 0;
+        TextRenderer_GetInstance();
+        clMnYesNoManager_Load(6);
+        clMnPopupManager_Load(7);
         FlowSceneList *list = seq.get();
         MnTaskManager_Add(list, (clMnTaskInterface *)new clMnCardT0, 0);
         clMnTaskInterface *task = MnTaskManager_Find(seq.get(), 0);
@@ -219,7 +230,9 @@ struct clMnCard : clSceneInterface {
 
 clMnCard::~clMnCard() {
     MnTaskManager_KillAll(seq.get());
-    clMnPopupManager_Free(); clMnYesNoManager_Free(); CardName_ReleaseTexture();
+    clMnPopupManager_Free();
+    clMnYesNoManager_Free();
+    CardName_ReleaseTexture();
 }
 extern "C" clMnCard *clMnCard_Create() { return new clMnCard; }
 void clMnCard::Destroy() { delete this; }
@@ -231,12 +244,16 @@ void clMnCard::Update() {
         }
         if (seq->entries.count <= 0) done = 1;
         seq->Update();
-        clMnYesNoManager_Update(); clMnPopupManager_Update();
+        clMnYesNoManager_Update();
+        clMnPopupManager_Update();
     }
 }
 void clMnCard::Draw() {
     if (done == 0) {
         seq->Draw();
-        clMnYesNoManager_Draw(); clMnPopupManager_Draw(); SpriteHandle_DrawAllLayersThunk2(); HSD_StateInvalidate(-1);
+        clMnYesNoManager_Draw();
+        clMnPopupManager_Draw();
+        SpriteHandle_DrawAllLayersThunk2();
+        HSD_StateInvalidate(-1);
     }
 }

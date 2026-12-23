@@ -80,7 +80,9 @@ static void BananaTriple_OrbitBack(ItemObject *item, BananaState *state)
     if (item->kind != ITEM_JUMBO_BANANA) Item_DecayVelocityScalar(item, 2.5f);
     else Item_DecayVelocityScalar(item, 8.0f);
     if (Item_OrbitAnchorKart(item, &state->delta, state->timer, 0.26179934f, 0.26179934f)) {
-        item->sprite.animated = 0; item->state = ITEM_STATE_DONE; item->step = ITEM_STEP_SETUP;
+        item->sprite.animated = 0;
+        item->state = ITEM_STATE_DONE;
+        item->step = ITEM_STEP_SETUP;
     }
 }
 
@@ -97,7 +99,9 @@ static void BananaTriple_TetherToKart(ItemObject *item, BananaState *state)
     case ITEM_STEP_RUN: break;
     }
     if (Item_AdvanceTetherToJoint13(state->lift, 0.087266445f, 0.087266445f, item, &state->height)) {
-        item->sprite.animated = 0; item->state = ITEM_STATE_DONE; item->step = ITEM_STEP_SETUP;
+        item->sprite.animated = 0;
+        item->state = ITEM_STATE_DONE;
+        item->step = ITEM_STEP_SETUP;
     }
 }
 
@@ -634,12 +638,17 @@ void BananaTriple_Dispatch_32to36(ItemObject *item)
         SpriteSlot_SetJointVisibilityByName(&item->sprite, g_bananaTripleJointNames[state->variant][1], 16, 0);
         switch (item->kind) {
         case ITEM_BANANA: case ITEM_GOLD_BANANA: case 0x35:
-            item->hitPriority = 2; item->hitState = 0; break;
+            item->hitPriority = 2;
+            item->hitState = 0;
+            break;
         case ITEM_JUMBO_BANANA: case 0x36:
-            item->hitPriority = 3; item->hitState = 0; break;
+            item->hitPriority = 3;
+            item->hitState = 0;
+            break;
         }
         if (item->kind == ITEM_GOLD_BANANA) state->effect = (ItemObject *)DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
-        item->state = ITEM_STATE_ACTIVE; item->step = ITEM_STEP_SETUP;
+        item->state = ITEM_STATE_ACTIVE;
+        item->step = ITEM_STEP_SETUP;
     case ITEM_STATE_ACTIVE:
         BananaTriple_Tick_HeldAndHoming_32to36(item, (BananaWork *)state);
         break;

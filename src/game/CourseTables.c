@@ -635,7 +635,7 @@ void *Course_GetTexture(int course, int kind, int lang)
 }
 
 
-void *Course_GetName(int id, int kind, int lang) {
+const char *Course_GetName(int id, int kind, int lang) {
     if (id < 1 || id > 8) {
         return g_langTextFallback;
     }
@@ -645,35 +645,35 @@ void *Course_GetName(int id, int kind, int lang) {
     if (lang < 0) {
         lang = isJapanese();
     }
-    return (void *)g_langTexts[0x28 + id + kind * 8][lang];
+    return g_langTexts[0x28 + id + kind * 8][lang];
 }
 
-void *Cup_GetName(int id, int lang) {
+const char *Cup_GetName(int id, int lang) {
     if (id < 1 || id > 8) {
         return g_langTextFallback;
     }
     if (lang < 0) {
         lang = isJapanese();
     }
-    return (void *)g_langTexts[id + 0x18][lang];
+    return g_langTexts[id + 0x18][lang];
 }
 
-void *Round_GetName(int id, int lang) {
+const char *Round_GetName(int id, int lang) {
     if (id < 0 || id >= 8) {
         return g_langTextFallback;
     }
     if (lang < 0) {
         lang = isJapanese();
     }
-    return (void *)g_langTexts[id + 0x11][lang];
+    return g_langTexts[id + 0x11][lang];
 }
 
-void *Chara_GetName(int id, int lang) {
+const char *Chara_GetName(int id, int lang) {
     if (id < 0 || id >= 0xD) {
         return g_langTextFallback;
     }
     if (lang < 0) {
         lang = isJapanese();
     }
-    return (void *)g_langTexts[id + 4][lang];
+    return g_langTexts[id + 4][lang];
 }

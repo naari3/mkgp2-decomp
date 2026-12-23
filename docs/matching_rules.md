@@ -24,6 +24,14 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-23 20:05Z: `tools/fetch_msl.py` keeps a list (`REVISION_FIXES`) of
+  lines where the game's MSL differs from the CodeWarrior 2.5 copy it
+  fetches, and `configure.py` applies it to `build/msl_cw25` on every run,
+  so nobody has to fetch again. First entry: one line of
+  `std::vector<T>::insert(pos, n, x)` (`<vector>`), shown by
+  `std::vector<WarpZone>` in game/WarpDashMgr.cpp. Add an entry only when a
+  genuine MSL instantiation matches everywhere except for that line; see
+  docs/notes/msl_cpp.md "Revision differences".
 - 2026-12-04 09:07Z: the game lib blocks in `configure.py` default to `GC/2.6` (was
   `GC/1.3.2`). 616 of the 627 game units built with GC/1.3.2 give the same
   code under GC/2.6 and the dol is byte-identical; the 11 that do not carry

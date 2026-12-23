@@ -161,3 +161,24 @@ Any near miss around an error string from MSL, or with hand-written
 (iterator temps), fn_801BF644 / NameEntry_Update (`vector::at`), WarpZoneVector,
 the list code in clItemBoxManager.  Compile the real header with the element
 size of the target and compare (see the mangled-name mapping above).
+
+## Revision differences
+
+The fetched headers are CodeWarrior for GameCube 2.5's; the game was built
+with the GC 2.6 compiler and its MSL is a slightly later revision that is not
+available. Where real MSL code matches the image except for a line of the
+library itself, that line goes into `REVISION_FIXES` in `tools/fetch_msl.py`
+(file, anchor, old text, new text, and a comment naming the unit that shows
+it). The fetch applies the list, and so does every `configure.py` run, in
+place under `build/msl_cw25` (never committed).
+
+- `<vector>`, `__vector_imp<T, Allocator, false>::insert(iterator, size_type,
+  const value_type&)`: the grow branch computes the new capacity from
+  `capacity()`, not `base::cap()`. With `cap()` the compiler loads the
+  capacity a second time after the temporary `__vector_deleter` is set up;
+  the image keeps the value loaded for the `size_ + n <= capacity()` test
+  (insert at 0x800A9D84 is 0x700 bytes, 0x704 with the 2.5 text). Shown by
+  `std::vector<WarpZone>` in game/WarpDashMgr.cpp; reserve, clear, the
+  deleter's destructor, fill_n, both copy_backward functions and the vector
+  destructor of that unit match the 2.5 text as it is. The same line in the
+  range insert below it is left alone: nothing in the image shows it yet.

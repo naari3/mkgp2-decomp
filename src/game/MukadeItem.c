@@ -21,10 +21,8 @@ extern unsigned int Effect_KartJoint15_Res7B_Update[];
 extern const float g_mukadeHeadHeights[];
 extern signed char ItemObject_GetGroundTypeAt();
 #ifdef __MWERKS__
-extern void Item_RenderCharacterScaledFromJoint12(void *item, const void *offset, const void *euler, int mode, float scale);
 #else /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
-extern void Item_RenderCharacterScaledFromJoint12(void *item, const void *offset, const void *euler, int mode, float scale);
 #endif
 extern const Vec g_mukadeBindOffset;
 extern const Vec g_mukadeBindRotation;

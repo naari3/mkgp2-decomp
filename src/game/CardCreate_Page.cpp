@@ -1029,8 +1029,8 @@ static inline void TestPage_DrawItems(TestPage *self, MenuItem *it, int sel)
 #include <dolphin/os.h>
 extern "C"{
 
-extern int g_buildTime;
-extern int g_buildDate;
+extern const char *g_buildTime;
+extern const char *g_buildDate;
 void *BootStateStruct_Get(void);
 }
 

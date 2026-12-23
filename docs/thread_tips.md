@@ -6364,6 +6364,50 @@ Other holders checked the same day (each was a struct with `T *p` and
 - A header change needs `rm -rf build/GNLJ82/src` before judging: a stale
   object of another unit made this batch look 36,000 bytes off.
 
+## WarpDashMgr: a hand-written std::vector<WarpZone> unit turned real (12-23)
+
+`game/WarpZoneVector_Insert.cpp` (insert, reserve, clear, fill and copy
+helpers written by hand, with stand-ins for std::length_error) plus
+`autodata/rodata_803284F8.c` were not units of their own: they are what
+`std::vector<WarpZone>` instantiates in `game/WarpDashMgr.cpp`. The unit now
+uses `<vector>`, `reserve` and `push_back`, and both files are gone. What it
+took, in the order found:
+
+- An unreferenced weak function in the object (`~WarpVec`, the unused
+  `__vector_imp` destructor, the std exception destructors already present
+  in an earlier unit) is no difference: the linker drops it.
+- A helper that the target keeps out of line although it is declared
+  `inline` (here fill_n, copy_backward, `__copy_backward::copy_backward`)
+  can mean that the function it calls cannot be expanded. The image's
+  `WarpZone::operator=` is 0x20 bytes and calls itself; a recursive
+  function is never expanded, and its callers' estimates stay small enough
+  to remain calls. With `WarpZone &operator=(const WarpZone &rhs) { return
+  *this = rhs; }` all three helpers come out as in the target.
+- Which header a member is defined in can be read from the `-sym on` layout:
+  operator= follows `<algorithm>`'s functions while ~WarpZone precedes
+  `<vector>`'s, so the two are not defined in the same file.
+- `-rostr` literals are laid out in the order the functions are generated,
+  not in source order. A literal that sits "too early" in .rodata belongs to
+  a function generated earlier, possibly one the linker dropped afterwards
+  (here the dash speed getter, which only ProcessAutoRun uses and expands).
+- Generation order with templates: a function that is the first to use a
+  template member (or a not yet generated implicit function) is put on a
+  list (`CInline_GenFunc`, `CInline_CheckDependencies`) and generated when
+  the pending instantiations are done; the list is last-in first-out
+  (`CInline_GenerateDeferredFuncs`). Several consecutive functions that
+  each wait come out in REVERSE source order, while a function that waits
+  for nothing is generated at once and so overtakes them. Before reaching
+  for text_order, try the reverse of the target order for such a run.
+- The one thing left was 4 bytes in insert: a line of MSL itself. See
+  docs/notes/msl_cpp.md "Revision differences" and `REVISION_FIXES` in
+  tools/fetch_msl.py.
+- The unit needs `-RTTI on` (the RTTI names of std::exception,
+  logic_error and length_error are its last .rodata) and `-rostr`.
+
+Other hand-written copies of MSL instantiations probably hide the same way:
+look for a unit that follows its only user, throws length_error, and has
+functions named after a container operation.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -8040,6 +8084,9 @@ changes main.dol or does not compile:
 
 To retry one: `rmlocal`-style removal of the declaration, a clean build
 (`rm -rf build/GNLJ82/src`), and `python3 -I tools/host_check.py`.
+- Lines with several statements were split one per line in lane 2's card and
+  pre-0x80140000 units (12-23); codegen does not change. A script doing this
+  must skip block comments (a `;` in comment prose is not a statement end).
 - tools/gx_enum_apply.py (12-23, lane 2) writes GX enum names for literal
   or cast-literal arguments of GX calls (types from the prototypes in
   include/dolphin/gx, names from GXEnum.h; GXSetVtxAttrFmt's count and type
@@ -8075,3 +8122,13 @@ linker drops the out-of-line copy when nothing calls it (the unit keeps its
   stand: that put lobj's 50.0F before 1048576.0F and let lobj_constants.c go.
 - Not every copy goes: lobj's LObjGetActiveByIndex/ByID/GetNbActive differ
   from the real ones in register use, and stay with a comment.
+
+## A unit split only because one function needed another compiler (lane 1, 12-23)
+
+sysdolphin's state.c was four units (state, state_render, state_color,
+state_cache) because HSD_SetMaterialColor matched only under GC/2.7 while
+the rest had been matched under the library's GC/1.3.2. All four also
+match under GC/2.7, so state.c is one unit again, built with GC/2.7. Before
+keeping a split whose only reason is a per-object `mw_version`, build the
+neighbours with that version too. The same check did not help cobj's pool
+order, MWRTTI_bad_cast's string order, or the pragmas left in cobj and texp.

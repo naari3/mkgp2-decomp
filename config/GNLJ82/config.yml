@@ -36,7 +36,6 @@ force_active:
 - lbl_80491200  # src/game/autodata/data_80491200.c
 - kCardPackMessages  # src/game/CardSaveData_Parser.cpp (card pack messages)
 - lbl_8030E618  # src/game/CardCreate_Page.cpp
-- WarpZoneVector_rodata_80328518  # src/game/autodata/rodata_803284F8.c
 - lbl_803F1048  # src/game/autodata/rodata_803F1048.c
 - lbl_803F105C  # src/game/autodata/rodata_803F1048.c
 - lbl_80332650  # src/game/SpriteHandle.cpp (debug texts)

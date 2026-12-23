@@ -298,11 +298,17 @@ struct GoalSegment {
     Vec3 p0, p1, dir, normal;
     GoalSegment(GVec a, GVec b) { Set(a, b); }
     void Set(GVec a, GVec b) {
-        p0.x = a.x; p0.y = a.y; p0.z = a.z;
-        p1.x = b.x; p1.y = b.y; p1.z = b.z;
+        p0.x = a.x;
+        p0.y = a.y;
+        p0.z = a.z;
+        p1.x = b.x;
+        p1.y = b.y;
+        p1.z = b.z;
         Vec3_Subtract(&p1, &p0, &dir);
         Vec3_Normalize(&dir, &dir);
-        normal.x = -dir.z; normal.y = dir.y; normal.z = dir.x;
+        normal.x = -dir.z;
+        normal.y = dir.y;
+        normal.z = dir.x;
     }
 };
 struct GoalLineSet {
