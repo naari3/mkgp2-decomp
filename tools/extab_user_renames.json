@@ -2735,7 +2735,7 @@
     "@821": "lbl_80360440",
     "@822": "sdata_806CF1C0_data_8048EAF8"
   },
-  "src/game/ZoneList.c": {
+  "src/game/ZoneList.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@311": "global:lbl_803558B8",

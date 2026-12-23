@@ -1918,7 +1918,7 @@ game/MiniGame.c:
 	.sdata      start:0x806CF460 end:0x806CF470
 	.sdata2     start:0x806D6E18 end:0x806D6E50
 
-game/ZoneList.c:
+game/ZoneList.cpp:
 	extab       start:0x8000BD9C end:0x8000BE44
 	extabindex  start:0x800247AC end:0x8002483C
 	.text       start:0x8012347C end:0x80123F34
