@@ -16,7 +16,6 @@ extern unsigned char g_ezTopFirstCreate, g_ezTopUseMenuSystem, g_autoAccelerate;
 extern char __RTTI__16clEzTopInterface[8], clSceneInterface_RTTI_806D0054[8];
 extern PlayerData g_playerData;
 extern void *__vt__14clEzTopForText[], *__vt__16clEzTopInterface[], *__vt__16clSceneInterface[], *__vt__7clEzTop[];
-extern const float lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_806DA69C;
 void JobRunner_Destroy(); void CupRoundTable_Destroy();
 void CupRoundTable_GetInstance(); void JobRunner_GetInstance();
 void CreditHud_Draw(CreditHud *); void CreditHud_Update(CreditHud *);

@@ -46,8 +46,6 @@ extern unsigned char g_roundItemChoices[3];
 extern int g_itemChoiceMode;
 extern volatile int g_raceCounter;
 extern PlayerData g_playerData;
-extern const float lbl_806DA688, lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_806DA69C;
-extern const char lbl_806DA68C[3];
 void __dt__21ItemSelectChildSpriteFv(ItemSelectChildSprite *, int);
 void JobRunner_Destroy(); void CupRoundTable_Destroy();
 void DisplayBuffers_Reset(); int GetTableVariant();
@@ -70,26 +68,6 @@ const char *DebugOverlay_GetCupLabel(int);
 const char *DebugOverlay_GetLongRoundLabel(int);
 const char *DebugOverlay_GetDaytimeLabel(int);
 const char *GetCharacterName(int);
-extern const char lbl_806DA600[];
-extern const char lbl_806DA608[];
-extern const char lbl_806DA638[];
-extern const char lbl_806DA63C[];
-extern const char lbl_806DA610[];
-extern const char lbl_806DA618[];
-extern const char lbl_806DA620[];
-extern const char lbl_806DA628[];
-extern const char lbl_806DA630[];
-extern const char lbl_806DA640[];
-extern const char lbl_806DA648[];
-extern const char lbl_806DA650[];
-extern const char lbl_806DA654[];
-extern const char lbl_806DA658[];
-extern const char lbl_806DA660[];
-extern const char lbl_806DA668[];
-extern const char lbl_806DA670[];
-extern const char lbl_806DA678[];
-extern const char lbl_806DA67C[];
-extern const char lbl_806DA680[];
 }
 
 #include "game/clEzTopInterface.h"
@@ -237,9 +215,9 @@ clEzTopForText::clEzTopForText() {
     state2 = 0;
     CupRoundTable_GetInstance(); JobRunner_GetInstance(); state = 0;
     widgets[0] = new ItemSelectChildSprite(0); widgets[1] = new ItemSelectChildSprite(0); widgets[2] = new ItemSelectChildSprite(0);
-    SetWidgetPosition(widgets[0], lbl_806DA690, lbl_806DA694);
-    SetWidgetPosition(widgets[1], lbl_806DA698, lbl_806DA694);
-    SetWidgetPosition(widgets[2], lbl_806DA69C, lbl_806DA694);
+    SetWidgetPosition(widgets[0], 140.0f, 210.0f);
+    SetWidgetPosition(widgets[1], 240.0f, 210.0f);
+    SetWidgetPosition(widgets[2], 340.0f, 210.0f);
     jumpMode = InputCmd_GetGlobalConfig();
 }
 
@@ -248,24 +226,26 @@ void clEzTopForText::Destroy() {
 }
 
 extern "C" {
-extern const char lbl_803BEAE4[9] = "STRAIGHT";
-extern const char lbl_803BEAF0[9] = "ORIGINAL";
-extern const char lbl_803BEAFC[18] = "ORIGINAL ENHANCED";
-extern const char lbl_803BEB10[11] = "THROWFRONT";
-extern const char lbl_803BEB1C[10] = "THROWBACK";
-extern const char lbl_803BEB28[11] = "GRAND PRIX";
-extern const char lbl_803BEB34[12] = "TIME ATTACK";
-extern const char lbl_803BEB40[10] = "INTRUSION";
-extern const char lbl_803BEB4C[16] = "ACCEL And BRAKE";
-extern const char lbl_803BEB5C[16] = "ACCEL Add BRAKE";
-extern const char *const kEzJumpTypeNames[3] = {lbl_803BEB4C, lbl_803BEB5C, "DOUBLE ACCEL"};
-const char *kEzDirectionNames[2] = {lbl_803BEAE4, lbl_806DA600};
-const char *kEzTimeCountNames[2] = {lbl_806DA638, lbl_806DA63C};
-const char *kEzClassNames[3] = {lbl_806DA610, lbl_806DA618, lbl_806DA620};
-const char *kEzKartTypeNames[4] = {lbl_806DA628, lbl_806DA630, lbl_803BEAF0, lbl_803BEAFC};
-const char *kEzItemCategoryNames[12] = {lbl_806DA640, lbl_806DA648, lbl_806DA650, lbl_806DA654, lbl_806DA658, lbl_803BEB10, lbl_803BEB1C, lbl_806DA660, lbl_806DA660, lbl_806DA668, lbl_806DA670, lbl_806DA678};
-const char *kEzGameModeNames[4] = {lbl_803BEB28, lbl_803BEB34, lbl_806DA608, lbl_803BEB40};
-const char *kEzEnemyLevelNames[3] = {lbl_806DA67C, lbl_806DA628, lbl_806DA680};
+/* fakematch (data order): the .sdata2 run puts "BATTLE" right after "REVERSE",
+ * ahead of the class names, while the .rodata run puts "GRAND PRIX" after the
+ * item names, so no order of these tables places both with plain literals; the
+ * named kEzBattle takes the early slot. natural: "BATTLE" written in
+ * kEzGameModeNames, with the tables in their original order. */
+const char *kEzDirectionNames[2] = {"STRAIGHT", "REVERSE"};
+static const char kEzBattle[] = "BATTLE";
+const char *kEzClassNames[3] = {" 50cc", "100cc", "150cc"};
+const char *kEzKartTypeNames[4] = {"NORMAL", "GOLD", "ORIGINAL", "ORIGINAL ENHANCED"};
+const char *kEzTimeCountNames[2] = {"OFF", "ON"};
+const char *kEzItemCategoryNames[12] = {"ERROR", "SWING", "USE", "EAT", "TAKE", "THROWFRONT", "THROWBACK", "PUTBACK", "PUTBACK", "SETBACK", "BAZOOKA", "SP"};
+const char *kEzGameModeNames[4] = {"GRAND PRIX", "TIME ATTACK", kEzBattle, "INTRUSION"};
+extern const char *const kEzJumpTypeNames[3] = {"ACCEL And BRAKE", "ACCEL Add BRAKE", "DOUBLE ACCEL"};
+const char *kEzEnemyLevelNames[3] = {"LOW", "NORMAL", "HIGH"};
+/* Brake pedal travel that counts as a press on the debug menu.
+ * fakematch (data order): Draw is generated first, so a plain 0.5f in Update
+ * would follow Draw's ">>"; the target has 0.5 first. Defined after Update
+ * (below), the object is not folded into a literal and keeps its slot.
+ * natural: 0.5f written in Update. */
+extern const float kEzBrakeThreshold;
 
 }
 
@@ -364,7 +344,7 @@ void clEzTopForText::Update() {
         player = InputMgr_GetPlayer(GetInputManager(), 0);
         down = player->IsPressed(1);
         held = player->IsHeld(1);
-        backward = player->GetBrake() >= lbl_806DA688;
+        backward = player->GetBrake() >= kEzBrakeThreshold;
         if (down == 1) self->state2 = 0;
         if (held == 1) {
             if (self->state2 > 0) self->state2--;
@@ -391,7 +371,7 @@ void clEzTopForText::Update() {
         player = InputMgr_GetPlayer(GetInputManager(), 0);
         down = player->IsPressed(1);
         held = player->IsHeld(1);
-        backward = player->GetBrake() >= lbl_806DA688;
+        backward = player->GetBrake() >= kEzBrakeThreshold;
         if (down == 1) self->state2 = 0;
         if (held == 1) {
             if (self->state2 > 0) self->state2--;
@@ -418,7 +398,7 @@ void clEzTopForText::Update() {
         player = InputMgr_GetPlayer(GetInputManager(), 0);
         down = player->IsPressed(1);
         held = player->IsHeld(1);
-        backward = player->GetBrake() >= lbl_806DA688;
+        backward = player->GetBrake() >= kEzBrakeThreshold;
         if (down == 1) self->state2 = 0;
         if (held == 1) {
             if (self->state2 > 0) self->state2--;
@@ -459,9 +439,11 @@ void clEzTopForText::Update() {
     if (input->IsPressed(0x400) == 1) self->done = 1;
 }
 
+const float kEzBrakeThreshold = 0.5f;
+
 void clEzTopForText::Draw() {
     clEzTopForText *self = this;
-    OverlayText(2, 0, self->state, lbl_806DA68C);
+    OverlayText(2, 0, self->state, ">>");
     OverlayText(2, 3, 0, "stage       : %02d : %s", self->cup, DebugOverlay_GetCupLabel(self->cup));
     OverlayText(2, 3, 1, "stage type  : %02d : %s", self->longRound, DebugOverlay_GetLongRoundLabel(self->longRound));
     OverlayText(2, 3, 2, "direction   : %02d : %s", self->reverse, kEzDirectionNames[self->reverse]);

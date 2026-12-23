@@ -3341,7 +3341,7 @@ game/clEzMenu.cpp:
 	.sdata2     start:0x806DA550 end:0x806DA570
 
 game/autodata/sdata2_806DA570.c:
-	.sdata2     start:0x806DA570 end:0x806DA6A0
+	.sdata2     start:0x806DA570 end:0x806DA600
 
 game/NamCamFlow.cpp:
 	extab       start:0x80016FB4 end:0x800173D8
@@ -3358,7 +3358,7 @@ game/clEzTop.cpp:
 	.rodata     start:0x803BE6C0 end:0x803BED94
 	.data       start:0x804E53B0 end:0x804E54EC
 	.sdata      start:0x806D0050 end:0x806D008C
-	.sdata2     start:0x806DA6A0 end:0x806DA6A8
+	.sdata2     start:0x806DA600 end:0x806DA6A8
 
 game/DisplayBuffer.c:
 	extab       start:0x800174E4 end:0x800174F4
