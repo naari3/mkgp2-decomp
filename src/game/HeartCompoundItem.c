@@ -72,7 +72,7 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
         sub->timers[0] = 10;
         sub->timers[1] = 20;
         if (sub->fx != 0) {
-            ((DrawEffect *)sub->fx)->flags[0] = 1;
+            sub->fx->flags[0] = 1;
         }
         for (i = 0; i < 0x80; i++) {
             slot = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), i);
@@ -218,7 +218,7 @@ void HeartCompoundItem_Update(ItemObject *self) {
         break;
     case ITEM_STATE_DONE:
         if (sub->fx != 0) {
-            ((DrawEffect *)sub->fx)->finished = 2;
+            sub->fx->finished = 2;
         }
         sub->fx = 0;
         sub->driver->noItems = 0;
