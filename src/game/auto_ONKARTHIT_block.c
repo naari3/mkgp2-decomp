@@ -447,14 +447,14 @@ short CarObject_HandleItemEffect_data_803F75D0[14] = {
 };
 
 /* --- function index (107 fns, .text 0x8004A238..0x80052F20) ---
- * [  0] 0x8004A238 size:0x680   global KartItem_OnKartHit
- * [  1] 0x8004A8B8 size:0x60    global KartItem_PlayHitSE_DifferentVictim (clCarObject::PlayHitSE)
- * [  2] 0x8004A918 size:0x510   global CarObject_OnItemHit (clCarObject::ApplyIncomingItem, key function)
+ * [  0] 0x8004A238 size:0x680   global Collide__11clCarObjectFP10KartDriver (clCarObject::Collide)
+ * [  1] 0x8004A8B8 size:0x60    global PlayHitSE__11clCarObjectFP10KartDriveri
+ * [  2] 0x8004A918 size:0x510   global ApplyIncomingItem__11clCarObjectFP10ItemObjecti (key function)
  * [  3] 0x8004AE28 size:0x2F0   global CarObject_HandleObstacleHit
  * [  4] 0x8004B118 size:0x28    global KartItem_PlaySE_0x09
- * [  5] 0x8004B140 size:0x254   global KartItem_ApplyImpactReflectAndDampVelocity
- * [  6] 0x8004B394 size:0x9C    global KartItem_TryDropCoinsAndPlaySE
- * [  7] 0x8004B430 size:0x6C    global KartItem_TryCancelIfDropAllowed
+ * [  5] 0x8004B140 size:0x254   global Respond__11clCarObjectFPfPfPf
+ * [  6] 0x8004B394 size:0x9C    global GrantItem__11clCarObjectFiUc
+ * [  7] 0x8004B430 size:0x6C    global CancelItem__11clCarObjectFv
  * [  8] 0x8004B49C size:0x520   global KartItem_ApplyImpactImpulseAndRumble
  * [  9] 0x8004B9BC size:0xF0    global KartItem_RenderPipelinedWithEffects
  * [ 10] 0x8004BAAC size:0x874   global KartItem_Tick
@@ -465,7 +465,7 @@ short CarObject_HandleItemEffect_data_803F75D0[14] = {
  * [ 15] 0x8004DECC size:0x114   global CarObject_FrameUpdate
  * [ 16] 0x8004DFE0 size:0x174   global CarObject_ApplyInput_AI
  * [ 17] 0x8004E154 size:0x15C   global CarObject_ApplyInput
- * [ 18] 0x8004E2B0 size:0x368   global KartItem_Dtor
+ * [ 18] 0x8004E2B0 size:0x368   global __dt__11clCarObjectFv
  * [ 19] 0x8004E618 size:0x7BC   global CarObject_Init
  * [ 20] 0x8004EDD4 size:0x204   global KartItem_UpdateShadowBillboardAndViewport
  * [ 21] 0x8004EFD8 size:0x24    global KartItem_GetBoostLevel
@@ -522,7 +522,7 @@ short CarObject_HandleItemEffect_data_803F75D0[14] = {
  * [ 72] 0x80051D98 size:0x38    global ItemTable_FindProjectileItem
  * [ 73] 0x80051DD0 size:0x1C    global CarObject_GetWallPoint
  * [ 74] 0x80051DEC size:0x36C   global CarObjectManager_RunKartKartCollisionSweep
- * [ 75] 0x80052158 size:0xA8    global CarObjectManager_Dtor (clCollPlayer::~clCollPlayer)
+ * [ 75] 0x80052158 size:0xA8    global __dt__12clCollPlayerFv
  * [ 76] 0x80052200 size:0x5C    global Bitset_Dtor
  * [ 77] 0x8005225C size:0x2C    global Bitset_TestBit
  * [ 78] 0x80052288 size:0x48    global Bitset_SetBit
