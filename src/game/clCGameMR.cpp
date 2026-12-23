@@ -155,7 +155,7 @@ void DMAChannelManager_Init(void);
 void SoundChannels_ClearAll(void);
 void ItemObjectManager_Init(void);
 void CourseObjectManager_Init(void);
-void *GetCourseDataPtr(void);
+#include "game/clGameMain.h"
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/clItemBoxManager.h"
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);

@@ -1643,11 +1643,10 @@ C_REGION_BEGIN
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern void *CourseData_GetDefaultPathKey_Safe(void);
+#include "game/clGameMain.h"
 extern void CourseData_GetOrCreate(int a, int b, int c);
 extern void CourseObjectManager_Init();
 extern void DMAChannelManager_Init();
-extern void *GetCourseDataPtr(void);
 extern void HUD_RegisterOverlay(void *hud, int id, int arg);
 extern void ItemObjectManager_Init();
 extern void *MiniGame_GetCourseData(void);

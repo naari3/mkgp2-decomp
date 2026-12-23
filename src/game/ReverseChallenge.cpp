@@ -228,7 +228,7 @@ extern void CarObject_SetReverse(void *car, int arg);
 extern void CarObject_SetPosition(void *car, void *pos);
 extern void CourseObjectManager_Init();
 extern void DMAChannelManager_Init();
-extern void *GetCourseDataPtr(void);
+#include "game/clGameMain.h"
 extern void HUD_RegisterOverlay(void *hud, int id, int arg);
 extern int IsUraCourseFromSubMode(void);
 extern void ItemObjectManager_Init();

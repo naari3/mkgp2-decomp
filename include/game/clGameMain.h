@@ -8,4 +8,20 @@ extern void *g_itemSelects[];
 extern int g_raceResultCode;
 extern int g_sceneTransitionTimer;
 
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void *CourseData_GetDefaultPathKey_Safe(void);
+void *GetCourseDataPtr(void);
+void RaceScene_ClearPlayerSlotPointers(void);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_CLGAMEMAIN_H */
