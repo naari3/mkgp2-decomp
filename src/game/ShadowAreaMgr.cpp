@@ -56,17 +56,16 @@ static inline void CrossInto(Vec3f *o, const Vec3f &a, const Vec3f &b)
     o->Set(cx, cy, cz);
 }
 
-extern "C" int ShadowAreaEntry_ComputeEdgeNormals(ShadowAreaEntry *self, ShadowAreaSrc *src)
-{
+int ShadowAreaEntry::ComputeEdgeNormals(ShadowAreaSrc *src) {
     int i;
     ShadowAreaEdge *edge;
 
-    if (self->valid == 1) {
+    if (this->valid == 1) {
         return 0;
     }
     for (i = 0; i < 6; i++) {
         ShadowAreaSrc *s = &src[i];
-        edge = &self->edges[i];
+        edge = &this->edges[i];
         edge->point.Set(s->origin.x, s->origin.y, s->origin.z);
         Vec3f a(s->a.x - s->origin.x, s->a.y - s->origin.y,
                 s->a.z - s->origin.z);
@@ -77,8 +76,8 @@ extern "C" int ShadowAreaEntry_ComputeEdgeNormals(ShadowAreaEntry *self, ShadowA
         CrossInto(&b, a, b);
         edge->normal.Set(b.x, b.y, b.z);
     }
-    self->src = *(ShadowAreaMesh *)src;
-    self->valid = 1;
+    this->src = *(ShadowAreaMesh *)src;
+    this->valid = 1;
     return 1;
 }
 
@@ -148,7 +147,7 @@ extern "C" int ShadowAreaMgr_BuildFromArchive(ShadowAreaMgr *self, void *archive
             it = DObjGetPObj(node);
             while (it != 0) {
                 if (DList_GetPObjWorldQuads(root, it, buf) == 1) {
-                    ShadowAreaEntry_ComputeEdgeNormals(&self->entries[count], (ShadowAreaSrc *)buf);
+                    (&self->entries[count])->ComputeEdgeNormals((ShadowAreaSrc *)buf);
                     it = PObjNext(it);
                     count++;
                     if (count >= 0x40) {
