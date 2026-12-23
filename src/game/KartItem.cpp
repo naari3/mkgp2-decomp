@@ -21,6 +21,8 @@ struct EffectState { unsigned char opaque[40]; EffectState(KartDriver*); };
  * its table in place), so it cannot be new-ed here: HUD28 stands in. */
 struct HUD28 { unsigned char pad00[8]; float x,y; unsigned char pad10[12]; HUD28(); };
 #include "game/types/clMslDisp.h"
+#include "game/types/clFAllDisp.h"
+#include "game/types/clRubDisp.h"
 struct HUD12 { unsigned char opaque[12]; HUD12(); };
 struct HUD36 { unsigned char opaque[36]; HUD36(); };
 #include "game/types/clNormal3D.h"
@@ -685,7 +687,6 @@ int RenderObj_CleanupItem(KartDriver *kart, void *arg)
 extern void *GetPlayerCarObject(void *item);
 #include "game/auto_ONKARTHIT_block.h"
 extern void clRubStar_OnItem(void *target, int param, void *item);
-extern void Show__9clRubDispFi(void *ise, int param);
 
 /* 0x8003F2D8: pass a parameter to the player car's render object and ISE. */
 void KartItem_BroadcastParamToCarAndISE(KartDriver *item, int param)
@@ -701,7 +702,7 @@ void KartItem_BroadcastParamToCarAndISE(KartDriver *item, int param)
     }
     if (item->localPlayer && item->rubDisp != 0) {
         if (item->rubDispId == -1) {
-            Show__9clRubDispFi(item->rubDisp, param);
+            ((clRubDisp *)item->rubDisp)->Show(param);
         }
         item->rubDispId = param;
     }
@@ -2165,8 +2166,6 @@ extern float PSVECSquareDistance(const Vec *a, const Vec *b);
 extern unsigned char IsRaceStarted(void);
 extern void Object_RenderJObjTree(void *obj, int flags);
 extern void Object_DriveAnimMatrix(void *obj);
-extern void Update__10clFAllDispFv(void *obj);
-extern void Draw__9clMslDispFv(void *obj);
 static inline unsigned char KartDriver_IsHidden(KartDriver *self)
 {
 return (self->itemBus->mask & 0x8000000000ULL) == 0 ? 0 : 1;
@@ -2233,10 +2232,10 @@ if (self->ponytailJoint != 0 && self->ponytail != 0) {
 Object_RenderJObjTree(self->ponytail, 7);
 }
 if (self->fAllDisp != 0) {
-Update__10clFAllDispFv(self->fAllDisp);
+((clFAllDisp *)self->fAllDisp)->Update();
 }
 if (self->mslDisp != 0) {
-Draw__9clMslDispFv(self->mslDisp);
+((clMslDisp *)self->mslDisp)->Draw();
 }
 }
 return 1;
@@ -2282,11 +2281,8 @@ unsigned char ISESlot_IsActive(void *);
 void ISESlot_FrameUpdate(void *);
 float Object_GetAnimFrame(void *);
 void Object_StartAnim(void *, float, float, float);
-void Draw__10clFAllDispFv(void *);
 void *GetCourseScene3D(void);
 float (*CObj_GetViewMatrix_Cached(void *))[4];
-void Update__9clMslDispFv(void *);
-void Update__9clRubDispFv(void *);
 void clRubStar_Update(void *);
 extern unsigned char g_finalLapCoinJumpEnabled;
 #include "game/KartJointData.h"
@@ -2586,7 +2582,7 @@ Object_DriveAnimMatrix(obj->ponytail);
 }
 AnimState_UpdateEquipped((KartDriver *)obj);
 if (obj->wallHitTimer != 0) --obj->wallHitTimer;
-if (obj->fAllDisp) Draw__10clFAllDispFv(obj->fAllDisp);
+if (obj->fAllDisp) ((clFAllDisp *)obj->fAllDisp)->Draw();
 if (obj->mslDisp) {
 if (obj->mslDisp->active == 1) {
 float (*matrix)[4];
@@ -2610,9 +2606,9 @@ clMslDisp *overlay = (clMslDisp *)obj->mslDisp;
 overlay->x = (float)((int)(560.0f * dot) + 310);
 overlay->y = (float)((int)(120.0f * (float)__fabs(dot)) + 180);
 }
-Update__9clMslDispFv(obj->mslDisp);
+((clMslDisp *)obj->mslDisp)->Update();
 }
-if (obj->rubDispId != -1) Update__9clRubDispFv(obj->rubDisp);
+if (obj->rubDispId != -1) ((clRubDisp *)obj->rubDisp)->Update();
 if (obj->rubStar) clRubStar_Update(obj->rubStar);
 return 1;
 }
