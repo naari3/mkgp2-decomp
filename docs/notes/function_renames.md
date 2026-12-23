@@ -101,6 +101,7 @@ KartItem_GetBoostArmedAndTimer	CarObject_GetDrift
 DeadCounter_Set_ced48	OverlayText_SetColor
 Object_SetByte10_Return1	CObj_SetMode
 KartItem_FlushPendingRender_v2	KartItem_EndRenderOverride
+ItemClass_GetFlagByte1	ItemClass_GetCategory
 ```
 
 Members renamed along with them (struct fields, so they matter to a patch only

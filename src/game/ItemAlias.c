@@ -97,9 +97,9 @@ int ItemAliasTable_LookupSlotIndex(int id)
     return 0;
 }
 
-unsigned char ItemClass_GetFlagByte1(int id)
+unsigned char ItemClass_GetCategory(int id)
 {
-    return g_itemClassTable[id].flag1;
+    return g_itemClassTable[id].category;
 }
 
 unsigned char ItemClass_GetFlagByte0(int id)
@@ -168,6 +168,6 @@ void ItemTable_PopulateAliasedSlots(void)
     memcpy(&g_itemClassTable[0x112], &g_itemClassTable[0x62], sizeof(ItemClassRow));
     memcpy(&g_itemClassTable[0x113], &g_itemClassTable[0x68], sizeof(ItemClassRow));
     memcpy(&g_itemClassTable[0x114], &g_itemClassTable[0x63], sizeof(ItemClassRow));
-    g_itemClassTable[0x115].flag1 = -1;
+    g_itemClassTable[0x115].category = -1;
 }
 #pragma pop

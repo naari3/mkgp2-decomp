@@ -133,7 +133,7 @@ int GetCourseSectionType(int idx) {
     if (idx < 0 || 0x115 < idx) {
         return 0;
     }
-    return ItemClass_GetFlagByte1(idx);
+    return ItemClass_GetCategory(idx);
 }
 
 #include "game/types/PlayerData.h"

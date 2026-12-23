@@ -146,7 +146,7 @@ int ItemUse_Gateway(CarObject *kart, int item, float distance) {
     }
     log = rank_log();
     if (log != 0 && item < 0x115) {
-        RankLog_OnPlayerVictory(log, kart->kartSlot, (signed char)ItemClass_GetFlagByte1(item));
+        RankLog_OnPlayerVictory(log, kart->kartSlot, (signed char)ItemClass_GetCategory(item));
     }
     return 1;
 }
@@ -1634,7 +1634,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
                     stats = 0;
                 }
                 if (stats != 0 && id < 0x115) {
-                    TitleStats_IncPerfectCount(stats, self->kartSlot, (signed char)ItemClass_GetFlagByte1(id));
+                    TitleStats_IncPerfectCount(stats, self->kartSlot, (signed char)ItemClass_GetCategory(id));
                 }
             }
         }

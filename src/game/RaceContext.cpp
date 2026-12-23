@@ -136,7 +136,7 @@ void ItemObjectManager_PerFrameUpdate(RaceContextSlot *slots)
                     continue;
                 }
                 if (j == slot->ownerIndex) {
-                    if (slot->item != 0 && ItemClass_GetFlagByte1(slot->item->kind) == 1) {
+                    if (slot->item != 0 && ItemClass_GetCategory(slot->item->kind) == 1) {
                         continue;
                     }
                     slot->ownerLock--;

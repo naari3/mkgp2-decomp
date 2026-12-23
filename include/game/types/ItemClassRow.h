@@ -7,10 +7,7 @@ struct ItemObject;
 typedef struct ItemClassRow {
     void (*tick)(struct ItemObject *);
     unsigned char flag0;
-    union {
-        signed char category;  /* -1 for the final item class */
-        signed char flag1;
-    };
+    signed char category;  /* -1 for the final item class; read by the voice lines, rank log and homing */
     union {
         unsigned char b6;
         signed char canThrowBackward;
