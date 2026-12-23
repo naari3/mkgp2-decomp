@@ -550,26 +550,15 @@ BuiltinMObjDesc g_kartItemFadeMObjDesc = {
     0, 0x4000200D, 0, &g_kartItemFadeMaterial, 0, 0
 };
 /*
- * KartItem render-callback scheduling, 0x80056388..0x800566D4.
+ * KartItem render-callback scheduling, 0x80056388..0x800566D4: the kart's
+ * visual controller (TornadoEffect) picks the flash or fade material and
+ * the TEV callbacks from its visual states.
  */
 
 /* The callbacks take nothing (Pre), the TEV stage (Post) or the stage and a
  * channel (Mode1_Post); the Post ones are cast to the common type. */
 typedef void (*KartItemRenderCb)();
 
-typedef struct KartItemRender {
-    unsigned char pad_00[4];
-    int arg04;
-    unsigned char pad_08[0x124 - 0x8];
-    int mode124;
-    int state128;
-    unsigned char pad_12C[4];
-    int phase130;
-    unsigned char pad_134[4];
-    int cycle138;
-    unsigned char pad_13C[4];
-    int pending140;
-} KartItemRender;
 
 extern void DVDLoad_AsyncStart(KartItemRenderCb post, KartItemRenderCb pre, int arg);
 extern void DVDLoad_AsyncStop(void);
@@ -728,46 +717,46 @@ void KartItem_RenderCb_Mode7_Pre(void)
     HSD_MObjSetTevStageCallback(0);
 }
 
-void KartItem_DispatchEffectRenderByState(KartItemRender *item)
+void KartItem_DispatchEffectRenderByState(TornadoEffect *item)
 {
-    if (item->state128 != 10) {
-        if (item->cycle138 > 0) {
-            if (item->cycle138 % 6 <= 3) {
+    if (item->secondaryVisualState != 10) {
+        if (item->itemCooldown > 0) {
+            if (item->itemCooldown % 6 <= 3) {
                 DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_DefaultCycle_Post, (KartItemRenderCb)KartItem_RenderCb_DefaultCycle_Pre,
-                                   item->arg04);
+                                   item->characterId);
             }
         } else {
-            switch (item->mode124) {
+            switch (item->visualState) {
             case 1:
-                if (item->phase130 % 8 <= 4) {
-                    DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode1_Post, (KartItemRenderCb)KartItem_RenderCb_Mode1_Pre, item->arg04);
+                if (item->visualStateFrames % 8 <= 4) {
+                    DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode1_Post, (KartItemRenderCb)KartItem_RenderCb_Mode1_Pre, item->characterId);
                 }
                 break;
             case 2:
-                DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode2or4_Post, (KartItemRenderCb)KartItem_RenderCb_Mode2or4_Pre, item->arg04);
+                DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode2or4_Post, (KartItemRenderCb)KartItem_RenderCb_Mode2or4_Pre, item->characterId);
                 break;
             case 3:
-                DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode3_Post, (KartItemRenderCb)KartItem_RenderCb_Mode3_Pre, item->arg04);
+                DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode3_Post, (KartItemRenderCb)KartItem_RenderCb_Mode3_Pre, item->characterId);
                 break;
             case 4:
-                DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode2or4_Post, (KartItemRenderCb)KartItem_RenderCb_Mode2or4_Pre, item->arg04);
+                DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode2or4_Post, (KartItemRenderCb)KartItem_RenderCb_Mode2or4_Pre, item->characterId);
                 break;
             case 5:
-                DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode5_Post, (KartItemRenderCb)KartItem_RenderCb_Mode5_Pre, item->arg04);
+                DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode5_Post, (KartItemRenderCb)KartItem_RenderCb_Mode5_Pre, item->characterId);
                 break;
             case 6:
-                DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode6_Post, (KartItemRenderCb)KartItem_RenderCb_Mode6_Pre, item->arg04);
+                DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode6_Post, (KartItemRenderCb)KartItem_RenderCb_Mode6_Pre, item->characterId);
                 break;
             default:
-                if (item->pending140 > 0) {
-                    item->mode124 = 7;
+                if (item->shadowAreaFrames > 0) {
+                    item->visualState = 7;
                     DVDLoad_AsyncStart((KartItemRenderCb)KartItem_RenderCb_Mode7_Post, (KartItemRenderCb)KartItem_RenderCb_Mode7_Pre, 0);
                 }
                 break;
             }
         }
     }
-    switch (item->state128) {
+    switch (item->secondaryVisualState) {
     case 9:
         HSD_MObjSetOverride(&g_kartItemFlashMObjDesc);
         break;
@@ -775,39 +764,39 @@ void KartItem_DispatchEffectRenderByState(KartItemRender *item)
         HSD_MObjSetOverride(&g_kartItemFadeMObjDesc);
         break;
     default:
-        item->state128 = 0;
+        item->secondaryVisualState = 0;
         break;
     }
 }
 
-void KartItem_FlushPendingRender_v2(KartItemRender *item)
+void KartItem_FlushPendingRender_v2(TornadoEffect *item)
 {
-    if (item->state128 != 10 && (item->mode124 != 0 || item->cycle138 % 6 <= 3)) {
+    if (item->secondaryVisualState != 10 && (item->visualState != 0 || item->itemCooldown % 6 <= 3)) {
         DVDLoad_AsyncStop();
     }
-    if (item->state128 != 0) {
+    if (item->secondaryVisualState != 0) {
         HSD_MObjSetOverride(0);
     }
 }
 
-void KartItem_FlushRenderIfReady(KartItemRender *item)
+void KartItem_FlushRenderIfReady(TornadoEffect *item)
 {
-    int state = item->state128;
+    int state = item->secondaryVisualState;
 
-    if ((state == 10 || item->mode124 == 0) && state != 9) {
+    if ((state == 10 || item->visualState == 0) && state != 9) {
         KartItem_DispatchEffectRenderByState(item);
     }
 }
 
-void KartItem_FlushPendingRender(KartItemRender *item)
+void KartItem_FlushPendingRender(TornadoEffect *item)
 {
-    int state = item->state128;
+    int state = item->secondaryVisualState;
 
-    if ((state == 10 || item->mode124 == 0) && state != 9) {
-        if (state != 10 && (item->mode124 != 0 || item->cycle138 % 6 <= 3)) {
+    if ((state == 10 || item->visualState == 0) && state != 9) {
+        if (state != 10 && (item->visualState != 0 || item->itemCooldown % 6 <= 3)) {
             DVDLoad_AsyncStop();
         }
-        if (item->state128 != 0) {
+        if (item->secondaryVisualState != 0) {
             HSD_MObjSetOverride(0);
         }
     }
