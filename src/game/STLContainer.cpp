@@ -1,140 +1,32 @@
-#include "game/types/size_t.h"
-#include "game/STLContainerPrivate.h"
-
 /*
- * The MSL <stdexcept> classes this TU emits (vtables 803F56D0..803F5720,
- * records 806CED60..806CED78, names 802E9898..802E98DC). Every member is
- * inline, as in MSL: they are generated here because RefCountedStringUser
- * below constructs a length_error.
+ * 0x80038824..0x80038F84: a unit whose one global is a std::map.
+ *
+ * All that the image keeps of it is the static initializer, the pieces of
+ * MSL's tree it needs (constructor, destructor, the recursive node disposal
+ * and the allocator members those call), and the std exception classes: this
+ * is the first unit that emits std::length_error, logic_error and exception,
+ * so every later unit that throws one shares the copies here.
+ *
+ * Why the exception classes are here at all: tree::insert throws
+ * length_error ("tree::insert length error", <tree>). The order of the
+ * functions shows it. ~length_error and ~logic_error stand right in front of
+ * the static initializer and ahead of the tree's own members, which is where
+ * the compiler puts them when an insert into the map is instantiated; a
+ * function of this file that throws would put them, and the exception
+ * members after them, in front of everything. The inserting function itself
+ * is not in the image: nothing calls it, and the linker dropped it together
+ * with insert and the rebalancing code.
+ *
+ * Not known: the key and mapped types. Both are trivially destructible (the
+ * node disposal destroys nothing) and the comparator is an empty class; the
+ * kept code depends on nothing else. int stands in for both.
  */
-struct RefCountedCString {          /* MSL _RefCountedPtr<char, _Array_delete<char> > */
-    void *value;
-    unsigned int *count;
-    RefCountedCString(void *);
-    ~RefCountedCString();
-};
-struct MessageHolder {               /* member wrapper with an inline destructor */
-    RefCountedCString ptr;
-    MessageHolder(const char *s) : ptr((void *)s) {}
-    ~MessageHolder() {}
-};
-namespace std {
-class exception {
-public:
-    exception() {}
-    virtual ~exception() {}
-    virtual const char *what() const { return "exception"; }
-};
-class logic_error : public exception {
-public:
-    logic_error(const char *s) : str(s) {}
-    virtual const char *what() const { return (const char *)str.ptr.value; }
-private:
-    MessageHolder str;
-};
-class length_error : public logic_error {
-public:
-    length_error(const char *s) : logic_error(s) {}
-};
-}
+#include <map>
 
+std::map<int, int> g_stlMap;
 
-void *operator new(size_t);
-void operator delete(void *);
-extern "C" {
-#include "game/MemoryManager_Alloc.h"
-void Stub_NoOp_38f54(void *);
-void Stub_NoOp_38f58(void *);
-void Stub_NoOp_38f80(void *, void *);
-void Allocator_Deallocate(void *, void *, int);
-}
-
-/*
- * Assumed, not in the target: the original TU's first function built a
- * std::length_error (the dtors of length_error and logic_error come first in
- * .text, the class data in the order such a user gives). The linker
- * dead-stripped it; this stands in for it so the compiler emits the classes.
- */
-void RefCountedStringUser(const char *s)
+/* Assumed, not in the target (dropped by the linker): see above. */
+void STLContainer_Insert(int key, int value)
 {
-    std::length_error *p = new std::length_error(s);
-    delete p;
+    g_stlMap.insert(std::make_pair(key, value));
 }
-
-RefCountedCString::~RefCountedCString()
-{
-    if (count && --*count == 0) {
-        MemoryManager_Free(value);
-        operator delete(count);
-    }
-}
-RefCountedCString::RefCountedCString(void *p) : value(p), count(0)
-{
-    try {
-        if (value) count = new unsigned int(1);
-    } catch (...) {
-        MemoryManager_Free(value);
-        throw;
-    }
-}
-
-template <class T> inline STLTreeT<T>::STLTreeT()
-{
-    STLPolicy policy;
-    STLCompare compare;
-    init(&policy, &compare);
-}
-/* The unit's one global: an empty tree. Its constructor is inline, so the
- * static initializer builds the header and registers the destructor. */
-extern "C" { STLTree STLContainer_GlobalInit_854_bss_80598554; }
-
-
-template <class T> void STLTreeT<T>::init(const STLPolicy *p, const STLCompare *)
-{
-    STLTreeT<T> *tree = this;
-    tree->count = 0;
-    unsigned char tag = p->tag;
-    tree->root = 0;
-    tree->policy = tag;
-    tree->header = &tree->root;
-}
-
-template <class T> STLTreeT<T>::~STLTreeT()
-{
-    if (this) {
-        if (root) dispose(root);
-    }
-}
-
-template <class T> static inline void DisposeLeaf(STLTreeT<T> *tree, STLNode *node)
-{
-    if (node->left) tree->dispose(node->left);
-    if (node->right) tree->dispose(node->right);
-    Stub_NoOp_38f80(tree->self(), node->value);
-    Allocator_Deallocate(tree->alloc(), node, 1);
-}
-template <class T> static inline void DisposeMiddle(STLTreeT<T> *tree, STLNode *node)
-{
-    if (node->left) DisposeLeaf(tree, node->left);
-    if (node->right) DisposeLeaf(tree, node->right);
-    tree->self();
-    tree->alloc();
-    MemoryManager_TimedFree(node);
-}
-template <class T> static inline void DisposeBranch(STLTreeT<T> *tree, STLNode *__restrict node)
-{
-    if (node->left) DisposeMiddle(tree, node->left);
-    if (node->right) DisposeMiddle(tree, node->right);
-    Stub_NoOp_38f58(tree);
-    Stub_NoOp_38f54(&tree->root);
-    MemoryManager_TimedFree(node);
-}
-template <class T> void STLTreeT<T>::dispose(STLNode *node)
-{
-    STLTreeT<T> *tree = this;
-    if (node->left) DisposeBranch(tree, node->left);
-    if (node->right) DisposeBranch(tree, node->right);
-    MemoryManager_TimedFree(node);
-}
-template <class T> void *STLTreeT<T>::alloc() { return &root; }
-template <class T> void *STLTreeT<T>::self() { return this; }

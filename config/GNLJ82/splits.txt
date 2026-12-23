@@ -147,25 +147,14 @@ game/StrPcbDevice.cpp:
 	.sdata2     start:0x806D23D8 end:0x806D2420
 
 game/STLContainer.cpp:
-	extab       start:0x80005D7C end:0x80005DE0
-	extabindex  start:0x8001F9DC end:0x8001FA3C
-	.text       start:0x80038824 end:0x80038F54
+	extab       start:0x80005D7C end:0x80005DE8
+	extabindex  start:0x8001F9DC end:0x8001FA48
+	.text       start:0x80038824 end:0x80038F84
 	.ctors      start:0x802E88EC end:0x802E88F0
 	.rodata     start:0x802E9898 end:0x802E98DC
 	.data       start:0x803F56D0 end:0x803F5720
 	.bss        start:0x80598548 end:0x80598568
 	.sdata      start:0x806CED60 end:0x806CED78
-
-game/NoOpStubs_38f54.c:
-	.text       start:0x80038F54 end:0x80038F5C
-
-game/Allocator_Deallocate.cpp:
-	extab       start:0x80005DE0 end:0x80005DE8
-	extabindex  start:0x8001FA3C end:0x8001FA48
-	.text       start:0x80038F5C end:0x80038F80
-
-game/Stub_NoOp_38f80.c:
-	.text       start:0x80038F80 end:0x80038F84
 
 game/Mtx4x4_TransposeTo4x3.c:
 	extab       start:0x80005DE8 end:0x80005DF0

@@ -1432,6 +1432,23 @@ host build gets the same behaviour from its own `std::vector`.
 `WarpZone::operator=` is declared (it calls itself in the image and is never
 reached); host code must not assign WarpZone objects.
 
+## STLContainer is a std::map (12-23, fable thread)
+
+`src/game/NoOpStubs_38f54.c`, `src/game/Allocator_Deallocate.cpp`,
+`src/game/Stub_NoOp_38f80.c` and `include/game/STLContainerPrivate.h` are
+removed; `src/game/STLContainer.cpp` (0x80038824..0x80038F84) is now a global
+`std::map<int, int> g_stlMap` and one function that inserts into it (the
+function is not in the image). No function symbol changed its name: the
+image names (`STLContainer_*`, `Stub_NoOp_38dd0/38f54/38f58/38f80`,
+`Allocator_Deallocate`, `ClStrPcb_Dtor`, `SharedPtr_Init`) are kept and
+mapped from the MSL names in tools/extab_user_renames.json. One data symbol
+did: `STLContainer_GlobalInit_854_bss_80598554` is `g_stlMap`.
+
+For the port: the unit includes `<map>`, which port/compat/include does not
+have yet (tools/host_check.py reports "'map' file not found" until it does).
+Nothing in the game uses the map, so a minimal `std::map` with `insert` and
+`std::make_pair` is enough.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
