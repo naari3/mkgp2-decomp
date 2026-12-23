@@ -26,6 +26,20 @@ struct CourseIcon {
 struct CourseSlot { Sprite *sprite; int state; };  /* same layout as CourseRow */
 /* The course select flow scene (game/clFlowCourse.cpp). */
 struct clFlowCourse : clFlowProcess {
+    /* state. advance steps to the next number, so the order matters. Versus
+     * goes SELECT, VS_SYNC (wait for the other cabinets), VS_SHOW_PICK (the
+     * synced track moves to the centre), EXIT; the other modes go SELECT,
+     * DECIDED (state set directly), EXIT. */
+    enum State {
+        STATE_INTRO = 0,
+        STATE_SELECT = 1,
+        STATE_VS_SYNC = 2,
+        STATE_VS_SHOW_PICK = 3,
+        STATE_DECIDED = 4,
+        STATE_EXIT = 5,
+        STATE_SCROLL_NEXT = 98, /* to the second page */
+        STATE_SCROLL_PREV = 99
+    };
     unsigned char decided, advance, exiting, pad07;  /* decided: leave to the default next flow */
     int selection, state, timer;
     float scrollX, timeLeft;
