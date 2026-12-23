@@ -8,8 +8,7 @@
 extern "C" {
 extern const int kRaceCountNumResIds[6] = {2846, 2846, 2847, 2848, 2849, 2850};
 #include "game/clFloatCntScheduler.h"
-void Tachometer_SetDisplaySpeedRef(float v);
-void Tachometer_SetMaxSpeedRef(float v);
+#include "game/Tachometer.h"
 }
 
 struct clRaceCountNum : clCTaskInterface {

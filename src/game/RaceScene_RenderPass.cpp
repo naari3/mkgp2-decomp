@@ -214,7 +214,7 @@ void PreloadItemResources(int item);
 int *AI_GetItemList(void *param, int mode, int cup, int round, int index);
 void PlayStats_OnRaceSceneInit_Stub(void);
 void DebugPrintf(const char *fmt, ...);
-void Tachometer_Init(void);
+#include "game/Tachometer.h"
 void HitMessageOverlay_Init(void);
 void HUD_RegisterOverlay(RaceHud *hud, int id, int flag);
 void HudManager_SetScale(RaceHud *hud, float scale);
@@ -264,7 +264,6 @@ static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
 void HudManager_ShowTimeUp(void *hud);
-void Tachometer_RenderDigits(void);
 void HitMessageOverlay_FrameUpdate(void);
 void HUD_SetCurrentLap(void *hud, int lap);
 void HudManager_SetSpeed(void *hud, float time);
@@ -321,7 +320,6 @@ extern Deletable *g_courseData;
 void AI_SystemDtor(void *p, int flag);
 void CollisionMgr_dtor(void *p, int flag);
 void ItemSelect_Dtor(void *p, int flag);
-void Tachometer_Destroy(void);
 void HitMessageOverlay_Destroy(void);
 void HudManager_dtor(void *p, int flag);
 void VfxSlotMgr_Shutdown(void);

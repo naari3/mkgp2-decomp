@@ -3,8 +3,7 @@
 
 extern "C" {
 #include "game/clFloatCntScheduler.h"
-void Tachometer_SetDisplaySpeedRef(float v);
-void Tachometer_SetMaxSpeedRef(float v);
+#include "game/Tachometer.h"
 }
 
 /* ---- start countdown ---- */
