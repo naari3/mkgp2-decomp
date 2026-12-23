@@ -11303,7 +11303,7 @@
     "@510": "@etb_8000B754",
     "@511": "@eti_80024014"
   },
-  "src/game/ChallengeGoalCamera.c": {
+  "src/game/ChallengeGoalCamera.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@30": "@etb_8000BEB8",
