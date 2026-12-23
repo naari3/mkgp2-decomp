@@ -652,7 +652,7 @@ extern void ItemObjectManager_Render();
 #include "game/auto_ONKARTHIT_block.h"
 extern void Object_RenderJObjIfWithinRange(void *);
 extern void TransitionEffect_RenderPass(void *, int);
-extern void TransparentDraw_SortAndDispatch();
+#include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
 extern void clItemBoxManager_Draw(void *);
 extern void HudManager_DrawMasked(void *, unsigned int);

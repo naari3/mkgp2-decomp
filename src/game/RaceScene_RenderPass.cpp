@@ -288,7 +288,7 @@ void clItemBoxManager_Update(void *mgr);
 extern void *g_drawManager;
 
 #include "game/clDrawManager.h"
-void TransparentDraw_SortAndDispatch(void);
+#include "game/TransparentDraw.h"
 void CObj_DebugVizPathFlush(clCamera *scene);
 void IsTimerModeEnabled(void);
 void clCamera_DebugDraw(clCamera *scene);
