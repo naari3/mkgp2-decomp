@@ -5001,12 +5001,10 @@ dolphin/si/SIBios.c:
 	.sdata      start:0x806D0BF8 end:0x806D0C00
 	.sbss       start:0x806D1D90 end:0x806D1DA0
 
-game/autodata/sdata_806D0C00.c:
-	.sdata      start:0x806D0C00 end:0x806D0C04
-
 dolphin/si/SISamplingRate.c:
 	.text       start:0x80282404 end:0x8028250C
 	.data       start:0x804F5598 end:0x804F5630
+	.sdata      start:0x806D0C00 end:0x806D0C04
 	.sbss       start:0x806D1DA0 end:0x806D1DA8
 
 triforce/dvdlow_data.c:
