@@ -35,7 +35,7 @@ void PumpPair_Update(ShowShellB *s);
 void CSAnim_DrawTrack(ShowAnim *a, int layer, int frame);
 void clCSAnim_update(ShowAnim *a, float x, float y, float alpha);
 void CSAnim_ResetTrack(ShowAnim *a, int frame);
-void CSAnim_PlayTrack(ShowAnim *a, int frame);
+#include "game/csAnim.h"
 void CSAnim_Append(ShowAnim *a, ShowAnim *next);
 }
 
@@ -155,7 +155,6 @@ void PumpPair_Update(ShowShellB *s);
 void CSAnim_DrawTrack(ShowAnim *a, int layer, int frame);
 void clCSAnim_update(ShowAnim *a, float x, float y, float alpha);
 void CSAnim_ResetTrack(ShowAnim *a, int frame);
-void CSAnim_PlayTrack(ShowAnim *a, int frame);
 void CSAnim_Append(ShowAnim *a, ShowAnim *next);
 }
 
