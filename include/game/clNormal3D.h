@@ -5,7 +5,6 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 struct HSD_JObj;
-struct Vec3;
 struct Vec3f;
 
 #ifdef __cplusplus
@@ -23,7 +22,7 @@ void Object_BindMatrixSource(void *obj, float m[3][4], int flag);
 void Object_ClearAnimBinding(void *);
 void Object_DriveAnimMatrix(void *obj);
 void Object_DtorWithGXSync(void *, int);
-void Object_GetJObjPositionVec(void *, struct Vec3 *);
+void Object_GetJObjPositionVec(void *, struct Vec *);
 void Object_RenderJObjTree(void *, int);
 void Object_SetColorAlphaOnly(clNormal3D *, float, int);
 void Object_SetColorRGBA(void *obj, int, float r, float g, float b, float a);

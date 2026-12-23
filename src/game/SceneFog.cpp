@@ -12,9 +12,12 @@ typedef struct HsdFog {
     unsigned short ref_count;
     char pad06[2];
     int type;
-    char pad0C[4];
+    void *fogAdj;
     float start;
     float end;
+    struct RGBA8 {
+        unsigned char r, g, b, a;
+    } color;
 } HsdFog;
 
 HsdFog *g_sceneFog;
@@ -83,13 +86,11 @@ void SceneFog_Apply(void) {
     }
 }
 
-typedef struct RGBA8 {
-    unsigned char r, g, b, a;
-} RGBA8;
+typedef HsdFog::RGBA8 RGBA8;
 
 static inline void Holder_SetColor(HsdFog *o, RGBA8 c) {
     if (o) {
-        RGBA8 *dst = (RGBA8 *)((char *)o + 0x18);
+        RGBA8 *dst = &o->color;
         dst->r = c.r;
         dst->g = c.g;
         dst->b = c.b;

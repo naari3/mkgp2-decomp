@@ -5,6 +5,7 @@
  */
 
 #include "game/SceneFog.h"
+#include "game/types/clCarObject.h"
 #include "game/HudManager.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/mapeffect/WeatherSystem.h"
@@ -156,7 +157,7 @@ extern void *__vt__13clCGameMRCoin[];
 struct HSD_JObj *Object_GetFirstChildJObj(void *o, struct HSD_JObj *target);
 void Object_RenderJObjTree(void *o, int mask);
 void Object_SetColorAlphaOnly(void *o, float a, int idx);
-void Object_SetJObjPositionVec(void *o, struct Vec3 *v);
+void Object_SetJObjPositionVec(void *o, struct Vec *v);
 void Object_SetJObjRotationY(void *o, float r);
 void Object_SetJObjScaleXYZ(void *o, float x, float y, float z);
 unsigned char Terrain_GetGroundHeightWithPenetration(Vec3 *pos, float *height, void *a, void *b, float r);
@@ -496,10 +497,10 @@ clCGameMR::clCGameMR() {
     g_pcbSlotMode = 0;
     SoundDriver_GetOrCreate(0);
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
-    car = (Destroyable *)new PlayerCar(&pos.x, &pos.z, GetChara(), 0, 0);
-    CarObject_SetPosition(car, &pos);
+    car = (clCarObject *)new PlayerCar(&pos.x, &pos.z, GetChara(), 0, 0);
+    car->SetPosition(&pos);
     {
-        KartDriver *r = (KartDriver *)CarObject_GetRenderObj(car);
+        KartDriver *r = car->GetDriver();
         r->effectsEnabled = 1;
     }
     SetPlayerCarObject(car);
@@ -580,9 +581,7 @@ clCGameMR::~clCGameMR()
         delete self->lakitu;
         delete self->goalCamera;
         SetPlayerCarObject(0);
-        if (self->car != 0) {
-            self->car->Destroy(1);
-        }
+        delete self->car;
         g_raceCamera = 0;
         if (self->shadow != 0) {
             delete self->shadow;
@@ -672,25 +671,25 @@ int clCGameMR::Update()
         if (NokoNokoChallenge_HandleBrakeInput(self, braking) == 1) {
             accel = 1.0f;
         }
-        CarObject_ApplyInput(self->car, pad->GetSteering(), accel, brake, IsRaceStarted());
+        self->car->ApplyInput(pad->GetSteering(), accel, brake, IsRaceStarted());
         CarObject_FrameUpdate(self->car, 0);
-        KartItem_UpdateShadowBillboardAndViewport(self->car, self->scene, 0);
+        self->car->UpdateCamera(self->scene, 0);
     } else if (self->state < 0) {
-        CarObject_ApplyInput(self->car, 0.0f, 0.0f, 0.0f, 1);
-        KartMovement_SetSpeedScale(self->car, 0.5f);
+        self->car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
+        self->car->SetSpeedScale(0.5f);
         CarObject_FrameUpdate(self->car, 0);
-        KartItem_UpdateShadowBillboardAndViewport(self->car, self->scene, 0);
+        self->car->UpdateCamera(self->scene, 0);
     } else {
-        CarObject_ApplyInput(self->car, 0.0f, 0.0f, 0.0f, 1);
-        KartMovement_SetSpeedScale(self->car, 0.5f);
+        self->car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
+        self->car->SetSpeedScale(0.5f);
         CarObject_FrameUpdate(self->car, 0);
-        ChallengeGoalCamera_Update(self->goalCamera, self->scene, KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car)));
+        ChallengeGoalCamera_Update(self->goalCamera, self->scene, KartDriver_GetKartRootMtx(self->car->GetDriver()));
     }
     Fog_UpdateFromCourseScene3D();
     self->lakitu->UpdateCountdown();
     self->environment->UpdateAndCullZones_Timed();
 
-    mtx = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car));
+    mtx = KartDriver_GetKartRootMtx(self->car->GetDriver());
     pos.x = mtx[0][3];
     pos.y = mtx[1][3];
     pos.z = mtx[2][3];
@@ -700,7 +699,7 @@ int clCGameMR::Update()
     self->prevPos.z = pos.z;
     SuikaBallObj_UpdatePhysics(self->suikaBall, mtx, &delta, 12.0f);
     if (self->suikaBall->hit) {
-        KartReaction_Rear(CarObject_GetRenderObj(self->car));
+        KartReaction_Rear(self->car->GetDriver());
         SoundMgr_PlaySE(0x5d);
         self->speedScale = 0.3f;
     } else {
@@ -709,7 +708,7 @@ int clCGameMR::Update()
             self->speedScale = 1.0f;
         }
     }
-    KartMovement_SetSpeedScale(self->car, self->speedScale);
+    self->car->SetSpeedScale(self->speedScale);
     self->sea->Update();
     self->ripple->Update();
 
@@ -717,7 +716,7 @@ int clCGameMR::Update()
         float kx;
         float kz;
 
-        mtx = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car));
+        mtx = KartDriver_GetKartRootMtx(self->car->GetDriver());
         kx = mtx[0][3];
         kz = mtx[2][3];
         pos.x = self->suikaBall->pos.x;
@@ -765,12 +764,12 @@ int clCGameMR::Update()
         if (g_raceTimeRemaining < 0.0f) {
             g_raceTimeRemaining = 0.0f;
             self->finished = 1;
-            KartMovement_ResetOnTimeout(CarObject_GetRenderObj(self->car));
+            KartMovement_ResetOnTimeout(self->car->GetDriver());
         }
     }
     self->hud->SetSpeed(g_raceTimeRemaining);
-    self->hud->SetSpeedPercent(100.0f * CarObject_CalcSpeedRatio(self->car));
-    self->hud->SetKartSpeed(KartItem_GetCurrentSpeedWithBonus(self->car));
+    self->hud->SetSpeedPercent(100.0f * self->car->GetSpeedRatio());
+    self->hud->SetKartSpeed(self->car->GetCurrentSpeed());
     self->hud->FrameUpdate();
     TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
     if (self->finished != 0) {
@@ -778,7 +777,7 @@ int clCGameMR::Update()
             SetCoinCount(self->coins);
             ClSound_FadeOut(0xd5, 2);
             if (self->goalReached != 0) {
-                KartMovement_ResetOnGoal(CarObject_GetRenderObj(self->car));
+                KartMovement_ResetOnGoal(self->car->GetDriver());
                 self->hud->ShowChallengeResult(1, NokoNokoChallenge_CalcResultText(self, 1, 0), 0);
                 CObj_SetMode(self->scene, 1);
                 SoundMgr_Play(0xd6);
@@ -811,7 +810,7 @@ void clCGameMR::Draw()
         TransparentDraw_SortAndDispatch();
         self->scene->DebugFlush();
         SceneFog_Apply();
-        KartItem_RenderPipelinedWithEffects(self->car, 0);
+        self->car->Render(0);
         Object_RenderJObjIfWithinRange(self->lakitu);
         self->environment->RenderObjects_Timed();
         self->environment->RenderSubsystemPass2_Timed();

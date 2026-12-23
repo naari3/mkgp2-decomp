@@ -3,6 +3,7 @@
  * in reverse source order: KartChoiceOwner_UpdateChoice, the first in
  * .text, is the last function of the file. */
 #include "game/types/clFRnkDisp.h"
+#include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 #include "game/KartChoiceOwnerPrivate.h"
 
@@ -114,9 +115,9 @@ clFRnkDisp::clFRnkDisp(int layer_)
     scale.p->Set(1.0f, 1.0f, 1);
     if (ServiceEnable_Get() && !ServiceValue_Get() && Sci2Card_IsCardInReader())
         choice = 0;
-    void *car = GetPlayerCarObject();
+    clCarObject *car = GetPlayerCarObject();
     if (car) {
-        render = CarObject_GetRenderObj(car);
+        render = car->GetDriver();
         child = new clFaceRank(render, layer_);
         other = new clFaceEffect(render, layer_);
     }

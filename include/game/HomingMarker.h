@@ -6,7 +6,6 @@
  * from (EffectHandle, game/types/EffectHandle.h). */
 
 struct SharedRef;
-struct Vec3;
 
 #ifdef __cplusplus
 extern "C" {

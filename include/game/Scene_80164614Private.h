@@ -75,7 +75,6 @@ int GetKartStartSlot(int);
 void GetStartPosition(int, float *, int, float *);
 float GetCourseStartYaw();
 void KartItem_SetPlayerName(void *, PlayerData *);
-float *CarObject_GetTransformMatrix(void *);
 void SceneFlow_SetPlayDemoActive(unsigned char);
 void *CourseData_GetDefaultPathKey_Safe();
 const char **GetKartModelNameEntry(int, int);

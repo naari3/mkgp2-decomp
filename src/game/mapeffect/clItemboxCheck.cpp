@@ -2,10 +2,7 @@
  * course reduced to at most 20 distinct XZ points, and the singleton that
  * holds it. */
 
-extern "C" struct Vec { float x, y, z;
-    Vec &operator=(const Vec &v) { x=v.x; y=v.y; z=v.z; return *this; }
-    void Set(float a, float b, float c) { x=a; y=b; z=c; }
-};
+#include "game/types/Vec.h"
 #include "game/mapeffect/clItemboxCheck.h"
 
 extern "C" {

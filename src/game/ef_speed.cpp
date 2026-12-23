@@ -60,7 +60,7 @@ static inline bool Start(SpeedInitOwner *o, int mode, SpeedInitAction *const *ho
 
 /* 0x80065688 */
 bool nsEffectSpeed::clActionSpeedScale::Process() {
-    KartMovement_SetSpeedScale(owner->kart, value);
+    owner->kart->SetSpeedScale(value);
     return true;
 }
 
@@ -113,7 +113,7 @@ extern "C" void MediaBoard_SendAndCheck(SpeedInitOwner *o) {
     if (o->active) o->active->Reset();
     o->active = 0;
     o->mode = 0;
-    void *render = CarObject_GetRenderObj(o->kart);
+    void *render = o->kart->GetDriver();
     ItemEffectBus_ClearMask(((KartDriver *)render)->itemBus, 0ULL);
 }
 
@@ -124,7 +124,7 @@ nsEffectSpeed::clAction::~clAction() {}
 
 /* 0x8006524C */
 void nsEffectSpeed::clActionSpeedScale::Reset() {
-    KartMovement_SetSpeedScale(owner->kart, 1.0f);
+    owner->kart->SetSpeedScale(1.0f);
     value = 0.0f;
 }
 
@@ -146,7 +146,7 @@ SpeedInitOwner::SpeedInitOwner(clCarObject *p)
     if (active) active->Reset();
     active=0;
     mode=0;
-    void *render=CarObject_GetRenderObj(kart);
+    void *render=kart->GetDriver();
     ItemEffectBus_ClearMask(((KartDriver *)render)->itemBus, 0ULL);
 }
 

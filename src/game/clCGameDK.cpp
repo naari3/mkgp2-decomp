@@ -1,5 +1,6 @@
 
 #include "game/SceneFog.h"
+#include "game/types/clCarObject.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/clsound/ClSound.h"
@@ -101,7 +102,7 @@ extern void __dt__15clCGameCoinBaseFv();
 struct HSD_JObj *Object_GetFirstChildJObj(void *o, struct HSD_JObj *target);
 void Object_RenderJObjTree(void *o, int mask);
 void Object_SetColorAlphaOnly(void *o, float a, int idx);
-void Object_SetJObjPositionVec(void *o, struct Vec3 *v);
+void Object_SetJObjPositionVec(void *o, struct Vec *v);
 void Object_SetJObjRotationY(void *o, float r);
 unsigned char Terrain_GetGroundHeightWithPenetration(Vec3 *pos, float *out, int a, int b, float c);
 extern float g_randTable64[];
@@ -206,7 +207,6 @@ float (*KartDriver_GetKartRootMtx(void *))[4];
 unsigned char KartMovement_CanReceiveItem(void *, int);
 void RenderObj_UseItem(void *, int, int);
 #include "game/LakituStart.h"
-void KartItem_GetCarVelocityVec3(void *car, Vec3c *out);
 void Vec3_Normalize(void *in, void *out);
 #include "game/SpriteGroupCreate.h"
 #include "game/Debug.h"
@@ -233,7 +233,7 @@ void KartMovement_ResetOnTimeout(void *);
 }
 
 static inline KartDriver *NkGetRender(clCGameDK *self) {
-    return (KartDriver *)CarObject_GetRenderObj(self->car);
+    return self->car->GetDriver();
 }
 
 /* HSD joint accessors keep their own assertions when inlined by callers. */
@@ -373,7 +373,7 @@ static inline void NkFireShot(clCGameCoinBase *s, NkVec *pos, NkVec *dir) {
 
 static inline void NkCheckHit(clCGameDK *self, NkVec *pos, float radius, NkVec &hit, NkVec &dir, Vec3c &vel) {
     if (NokoNoko_CheckHitAndKill(pos, &hit, radius) == 1) {
-        KartItem_GetCarVelocityVec3(self->car, &vel);
+        self->car->GetVelocity(&vel);
         dir.x = hit.x - pos->x;
         dir.y = 0.0f;
         dir.z = hit.z - pos->z;
@@ -425,17 +425,17 @@ clCGameDK::clCGameDK() {
     g_pcbSlotMode = 0;
     SoundDriver_GetOrCreate(0);
     GetStartPosition(0, &x, 0, &z);
-    car = new PlayerCar(&x, &z, GetChara(), 0, 1);
+    car = (clCarObject *)new PlayerCar(&x, &z, GetChara(), 0, 1);
     {
-        KartDriver *r = CarObject_GetRenderObj(car);
+        KartDriver *r = car->GetDriver();
         r->effectsEnabled = 1;
     }
     {
-        KartDriver *r = CarObject_GetRenderObj(car);
+        KartDriver *r = car->GetDriver();
         r->localPlayer = 1;
     }
     SetPlayerCarObject(car);
-    KartMovement_EquipItem(CarObject_GetRenderObj(car), 6);
+    KartMovement_EquipItem(car->GetDriver(), 6);
     lakitu = new LakituStart("jyugemu_start.dat", 0, 5.0f, 0.0f, 0.0f);
     scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
     goalCam = new ChallengeGoalCamera;
@@ -547,21 +547,21 @@ int clCGameDK::Update()
         if (NokoNokoChallenge_HandleBrakeInput(this, holding) == 1) {
             accel = 1.0f;
         }
-        CarObject_ApplyInput(car, input->GetSteering(), accel, brake, IsRaceStarted());
+        car->ApplyInput(input->GetSteering(), accel, brake, IsRaceStarted());
         CarObject_FrameUpdate(car, 0);
-        KartItem_UpdateShadowBillboardAndViewport(car, scene, 0);
+        car->UpdateCamera(scene, 0);
     } else {
-        CarObject_ApplyInput(car, 0.0f, 0.0f, 0.0f, 1);
-        KartMovement_SetSpeedScale(car, 0.2f);
+        car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
+        car->SetSpeedScale(0.2f);
         CarObject_FrameUpdate(car, 0);
         if (x38 > 0) {
-            KartItem_UpdateShadowBillboardAndViewport(car, scene, 0);
+            car->UpdateCamera(scene, 0);
         } else {
-            ChallengeGoalCamera_Update(goalCam, scene, KartDriver_GetKartRootMtx(CarObject_GetRenderObj(car)));
+            ChallengeGoalCamera_Update(goalCam, scene, KartDriver_GetKartRootMtx(car->GetDriver()));
         }
     }
-    if (IsRaceStarted() == 1 && g_raceEnded != 1 && KartMovement_CanReceiveItem(CarObject_GetRenderObj(car), 1)) {
-        RenderObj_UseItem(CarObject_GetRenderObj(car), 0, 0);
+    if (IsRaceStarted() == 1 && g_raceEnded != 1 && KartMovement_CanReceiveItem(car->GetDriver(), 1)) {
+        RenderObj_UseItem(car->GetDriver(), 0, 0);
         NkGetRender(this)->itemResult = -1;
     }
     Fog_UpdateFromCourseScene3D();
@@ -569,7 +569,7 @@ int clCGameDK::Update()
     this->input->UpdateAndCullZones_Timed();
     water->Update();
 
-    mtx = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(car));
+    mtx = KartDriver_GetKartRootMtx(car->GetDriver());
     pos.x = mtx[0][3];
     pos.y = mtx[1][3];
     pos.z = mtx[2][3];
@@ -578,7 +578,7 @@ int clCGameDK::Update()
     NkCheckHit(this, &pos, 12.0f, hit, dir, vel);
 
     {
-        NkSlot *slot = KartItem_GetCurrentISESlot(CarObject_GetRenderObj(car));
+        NkSlot *slot = KartItem_GetCurrentISESlot(car->GetDriver());
         NkModel *obj = slot != 0 ? slot->obj : 0;
         if (obj != 0 && obj->model != 0) {
             HSD_JObj *joint = ResolveJointByName(obj->model, "item_center_joint");
@@ -603,7 +603,7 @@ int clCGameDK::Update()
             NkGetRender(this)->itemResult = 0;
             g_raceEnded = 1;
         } else {
-            mtx = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(car));
+            mtx = KartDriver_GetKartRootMtx(car->GetDriver());
             pos.x = mtx[0][3];
             pos.y = mtx[1][3];
             pos.z = mtx[2][3];
@@ -650,8 +650,8 @@ int clCGameDK::Update()
         }
     }
     hud->SetSpeed(g_raceTimeRemaining);
-    hud->SetSpeedPercent(100.0f * CarObject_CalcSpeedRatio(car));
-    hud->SetKartSpeed(KartItem_GetCurrentSpeedWithBonus(car));
+    hud->SetSpeedPercent(100.0f * car->GetSpeedRatio());
+    hud->SetKartSpeed(car->GetCurrentSpeed());
     hud->FrameUpdate();
     NkUpdateIcons(icons);
     TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
@@ -673,11 +673,11 @@ int clCGameDK::Update()
                 if (x36 != 0) {
                     hud->ShowChallengeResult(1, NokoNokoChallenge_CalcResultText(this, 1, 0), Clamp_Int(NokoNoko_CountDefeated(), 0, count));
                     icons->exiting = 1;
-                    KartMovement_ResetOnGoal(CarObject_GetRenderObj(car));
+                    KartMovement_ResetOnGoal(car->GetDriver());
                 } else {
                     hud->ShowChallengeResult(0, NokoNokoChallenge_CalcResultText(this, 0, 0), Clamp_Int(NokoNoko_CountDefeated(), 0, count));
                     icons->exiting = 1;
-                    KartMovement_ResetOnTimeout(CarObject_GetRenderObj(car));
+                    KartMovement_ResetOnTimeout(car->GetDriver());
                 }
                 NokoNokoChallenge_SaveResult(this, coins, x36);
                 CObj_SetMode(scene, 1);
@@ -705,7 +705,7 @@ void clCGameDK::Draw()
         TransparentDraw_SortAndDispatch();
         scene->DebugFlush();
         SceneFog_Apply();
-        KartItem_RenderPipelinedWithEffects(car, 0);
+        car->Render(0);
         Object_RenderJObjIfWithinRange(lakitu);
         input->RenderObjects_Timed();
         NokoNoko_Render();

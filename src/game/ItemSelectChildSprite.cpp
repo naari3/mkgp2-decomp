@@ -1,4 +1,5 @@
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 #include "game/ItemSelectChildSprite.h"
 #include "game/KartChoiceOwnerPrivate.h"
@@ -268,9 +269,9 @@ void ItemSelectChildSprite::Update(int active) {
     }
     ItemSelectChildOverlay *overlay;
     unsigned char enabled = 0;
-    void *car = GetPlayerCarObject();
+    clCarObject *car = GetPlayerCarObject();
     if (car) {
-        ItemEffectBus *status = CarObject_GetRenderObj(car)->itemBus;
+        ItemEffectBus *status = car->GetDriver()->itemBus;
         if (status && HasOverlayFlag(status) == 1) enabled = 1;
     }
     overlay = this->overlay;

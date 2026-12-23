@@ -467,20 +467,20 @@ TripleHolder::~TripleHolder() {
         delete parts[i];
     }
 }
-extern "C" void ItemTrio_Update(void) {
+void TripleHolder::Update() {
 }
-extern "C" void ItemTrio_Queue(TripleHolder *h) {
+void TripleHolder::Queue() {
     int i;
 
     for (i = 0; i < 3; i++) {
-        PreviewModel_Queue(h->parts[i], h->arg);
+        PreviewModel_Queue(parts[i], arg);
     }
 }
-extern "C" void ItemTrio_SetAlpha(TripleHolder *h, float a) {
+void TripleHolder::SetAlpha(float a) {
     int i;
 
     for (i = 0; i < 3; i++) {
-        h->parts[i]->SetColor(2.0f, 2.0f, 2.0f, a);
+        parts[i]->SetColor(2.0f, 2.0f, 2.0f, a);
     }
 }
 PairHolder::PairHolder(int arg, float x, float y, float s) {
@@ -504,20 +504,20 @@ PairHolder::~PairHolder() {
         delete parts[i];
     }
 }
-extern "C" void PumpPair_Update(void) {
+void PairHolder::Update() {
 }
-extern "C" void PumpPair_Queue(PairHolder *h) {
+void PairHolder::Queue() {
     int i;
 
     for (i = 0; i < 2; i++) {
-        PreviewModel_Queue(h->parts[i], h->arg);
+        PreviewModel_Queue(parts[i], arg);
     }
 }
-extern "C" void PumpPair_SetAlpha(PairHolder *h, float t) {
+void PairHolder::SetAlpha(float t) {
     int i;
 
     for (i = 0; i < 2; i++) {
-        h->parts[i]->SetAlpha(t);
+        parts[i]->SetAlpha(t);
     }
 }
 extern "C" clCSSceneAccolade *clCSSceneAccolade_Create(void) {

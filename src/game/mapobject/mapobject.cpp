@@ -1703,7 +1703,7 @@ clModelMgr::clModelMgr(void *arg) {
     if (e == 0) {
         return;
     }
-    const ModelEntry *p = e;
+    ModelEntry *p = (ModelEntry *)e;
     while (1) {
         if (p->desc == 0 && p->defs == 0) {
             break;
@@ -1731,7 +1731,7 @@ void clModelGroup::Append(clModelGroup *node) {
 
 extern "C" void clModel_ListAppend(clModel *, clModel *);
 
-clModelGroup::clModelGroup(const ModelEntry *entry) {
+clModelGroup::clModelGroup(ModelEntry *entry) {
     next = 0;
     models = 0;
     obj = 0;

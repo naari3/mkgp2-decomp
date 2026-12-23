@@ -15,7 +15,7 @@
 typedef float Matrix4[4][4];
 
 void Matrix4_Identity(Matrix4 matrix);
-void Matrix4_Multiply(Matrix4 out, const Matrix4 left, const Matrix4 right);
+void Matrix4_Multiply(Matrix4 out, Matrix4 left, Matrix4 right);
 void Matrix4_Copy(float *destination, float *source);
 void Mtx44_TransformVec3(Vec3f *out, float m[4][4], const Vec3f *v);
 
@@ -157,7 +157,7 @@ extern void PSMTXCopy(const Mtx src, Mtx dst);
 
 /* Measure the transformed +Z vector after removing the matrix translation. */
 
-/* The source matrix is not const: with a pointer to const GC/2.0 schedules the loads differently. */
+/* The source matrix is not const: GC/2.6 gives a pointer to const its own alias set and schedules the loads differently. */
 static inline void Mtx44_CopyInline(float out[4][4], float in[4][4])
 {
     out[0][0] = in[0][0];
@@ -428,7 +428,7 @@ void Matrix4_Identity(Matrix4 matrix)
 }
 
 /* Compute into a separate matrix so either input may alias the output. */
-void Matrix4_Multiply(Matrix4 out, const Matrix4 left, const Matrix4 right)
+void Matrix4_Multiply(Matrix4 out, Matrix4 left, Matrix4 right)
 {
     Matrix4 result;
     int row;
@@ -449,7 +449,7 @@ void Matrix4_Multiply(Matrix4 out, const Matrix4 left, const Matrix4 right)
     }
 }
 
-void Matrix4_PreMultiplyRotX(float angle, Matrix4 destination, const Matrix4 source)
+void Matrix4_PreMultiplyRotX(float angle, Matrix4 destination, Matrix4 source)
 {
     Matrix4 rotation;
     float sine, cosine;
@@ -464,7 +464,7 @@ void Matrix4_PreMultiplyRotX(float angle, Matrix4 destination, const Matrix4 sou
     Matrix4_Multiply(destination, source, rotation);
 }
 
-void Matrix4_PreMultiplyRotY(float angle, Matrix4 destination, const Matrix4 source)
+void Matrix4_PreMultiplyRotY(float angle, Matrix4 destination, Matrix4 source)
 {
     Matrix4 rotation;
     float sine, cosine;
@@ -479,7 +479,7 @@ void Matrix4_PreMultiplyRotY(float angle, Matrix4 destination, const Matrix4 sou
     Matrix4_Multiply(destination, source, rotation);
 }
 
-void Matrix4_PreMultiplyRotZ(float angle, Matrix4 destination, const Matrix4 source)
+void Matrix4_PreMultiplyRotZ(float angle, Matrix4 destination, Matrix4 source)
 {
     Matrix4 rotation;
     float sine;
@@ -495,7 +495,7 @@ void Matrix4_PreMultiplyRotZ(float angle, Matrix4 destination, const Matrix4 sou
     Matrix4_Multiply(destination, source, rotation);
 }
 
-void Matrix4_PreMultiplyTranslation(float x, float y, float z, Matrix4 destination, const Matrix4 source)
+void Matrix4_PreMultiplyTranslation(float x, float y, float z, Matrix4 destination, Matrix4 source)
 {
     Matrix4 translation;
 

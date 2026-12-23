@@ -25,12 +25,6 @@ struct ShowAnimSet {
 
 extern "C" {
 
-void ItemTrio_SetAlpha(TripleHolder *s, float alpha);
-void ItemTrio_Queue(TripleHolder *s);
-void ItemTrio_Update(TripleHolder *s);
-void PumpPair_SetAlpha(PairHolder *s, float alpha);
-void PumpPair_Queue(PairHolder *s);
-void PumpPair_Update(PairHolder *s);
 
 #include "game/csAnim.h"
 
@@ -71,11 +65,11 @@ void ItemShowcase::Draw() {
             PreviewModel_RenderLayer(7);
         }
         if (shellA != 0) {
-            ItemTrio_Queue(shellA);
+            shellA->Queue();
             PreviewModel_RenderLayer(7);
         }
         if (shellB != 0) {
-            PumpPair_Queue(shellB);
+            shellB->Queue();
             PreviewModel_RenderLayer(7);
         }
         PreviewModel_RenderAll();
@@ -119,12 +113,12 @@ int ItemShowcase::Update() {
         PreviewModel_Queue(model, 7);
     }
     if (shellA != 0) {
-        ItemTrio_SetAlpha(shellA, alpha);
-        ItemTrio_Update(shellA);
+        shellA->SetAlpha(alpha);
+        shellA->Update();
     }
     if (shellB != 0) {
-        PumpPair_SetAlpha(shellB, alpha);
-        PumpPair_Update(shellB);
+        shellB->SetAlpha(alpha);
+        shellB->Update();
     }
     if (anim != 0) {
         anim->update(0.0f, 0.0f, alpha);
@@ -142,12 +136,6 @@ void operator delete(void *p) throw();
 extern "C" {
 
 #include "game/CourseTables.h"
-void ItemTrio_SetAlpha(TripleHolder *s, float alpha);
-void ItemTrio_Queue(TripleHolder *s);
-void ItemTrio_Update(TripleHolder *s);
-void PumpPair_SetAlpha(PairHolder *s, float alpha);
-void PumpPair_Queue(PairHolder *s);
-void PumpPair_Update(PairHolder *s);
 
 }
 
@@ -225,10 +213,10 @@ ItemShowcase::ItemShowcase(int t) {
     int id = itemId;
     if (id == 0x9B) {
         shellA = new TripleHolder(7, 320.0f, 150.0f, 0.028f);
-        ItemTrio_SetAlpha(shellA, alpha);
+        shellA->SetAlpha(alpha);
     } else if (id == 0x9D) {
         shellB = new PairHolder(7, 320.0f, 150.0f, 0.028f);
-        PumpPair_SetAlpha(shellB, alpha);
+        shellB->SetAlpha(alpha);
     } else {
         ShowXform *xf = Item_GetDisplayXform(id);
         model = new clCSModel(ItemRes_LookupByKey_Thunk(itemId), 1);

@@ -1,5 +1,6 @@
 extern "C" {
 #include "game/HudPartMask.h"
+#include "game/types/clCarObject.h"
 #include "game/HudManager.h"
 /* BtMode_RenderFrame (0x800A28D4): battle-mode counterpart of
  * RaceScene_RenderFrame. Draws the scene while battle mode is active: the
@@ -20,7 +21,7 @@ extern "C" {
 
 extern "C" {
 extern unsigned char g_taFirstFrameDone;
-extern void *g_taGhostCar;
+extern class clCarObject *g_taGhostCar;
 extern struct ItemSelectChildSprite *g_taSound;
 extern void *g_drawManager;
 extern void *g_itemBoxManager;
@@ -81,16 +82,16 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
             if (g_cupId == 0) {
                 IsTimerModeEnabled();
             }
-            KartItem_RenderPipelinedWithEffects(g_carObjects[0], 0);
+            g_carObjects[0]->Render(0);
             if (g_taGhostCar != 0) {
                 if (!IsRaceStarted()) {
                     /* the ghost's held item stays hidden until the start */
-                    ItemObject *item = KartItem_GetCurrentISESlot(CarObject_GetRenderObj(g_taGhostCar))->item;
+                    ItemObject *item = KartItem_GetCurrentISESlot(g_taGhostCar->GetDriver())->item;
                     if (item != 0) {
                         item->sprite.animated = 0;
                     }
                 }
-                KartItem_RenderPipelinedWithEffects(g_taGhostCar, 0);
+                g_taGhostCar->Render(0);
             }
             clCamera_DebugDraw(self->scene);
             Object_RenderJObjIfWithinRange(self->lakitu);

@@ -103,7 +103,7 @@ int NokoNokoChallenge_TransitionToResult(void *);
 
 /* destructor */
 #include "game/BootDispatcher.h"
-void SetPlayerCarObject(void *car);
+void SetPlayerCarObject(struct clCarObject *car);
 void SpriteHandle_Destroy(SpriteHandle *h);
 #include "game/CoinSystem.h"
 void VfxSlotMgr_Shutdown(void);
@@ -243,8 +243,8 @@ clCGameYI::clCGameYI() {
     RankingTable_Init(GetRaceContextPtr()); g_pcbSlotMode=0; SoundDriver_GetOrCreate(0);
     float x,z; GetStartPosition(0,&x,0,&z);
     car=(clCarObject*)new CICar(&x,&z); car->coinSePending=0; car->coinBonusEnabled=0;
-    {KartDriver*r=CarObject_GetRenderObj(car); r->effectsEnabled=1;}
-    {KartDriver*r=CarObject_GetRenderObj(car); r->localPlayer=1;}
+    {KartDriver*r=car->GetDriver(); r->effectsEnabled=1;}
+    {KartDriver*r=car->GetDriver(); r->localPlayer=1;}
     SetPlayerCarObject(car);
     lakitu=new LakituStart("jyugemu_start.dat",0,0.0f,0.0f,0.0f);
     scene=new clCamera(*GetKartModelNameEntry(g_characterId,-1)); goalCam=new ChallengeGoalCamera; ProcessSystemTick(0);
@@ -360,23 +360,23 @@ int clCGameYI::Update() {
         int holding = 0;
         if (IsIdleInput(accelerator, brake) && IsRaceStarted()) holding = 1;
         if (NokoNokoChallenge_HandleBrakeInput(this, holding) == 1) accelerator = 1.0f;
-        CarObject_ApplyInput(car, input->GetSteering(), accelerator, brake, IsRaceStarted());
+        car->ApplyInput(input->GetSteering(), accelerator, brake, IsRaceStarted());
         CarObject_FrameUpdate(car, 0);
-        KartItem_UpdateShadowBillboardAndViewport(car, scene, 0);
+        car->UpdateCamera(scene, 0);
     } else {
-        CarObject_ApplyInput(car, 0.0f, 0.0f, 0.0f, 1);
-        KartMovement_SetSpeedScale(car, 0.2f);
+        car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
+        car->SetSpeedScale(0.2f);
         CarObject_FrameUpdate(car, 0);
-        if (endDelay > 0) KartItem_UpdateShadowBillboardAndViewport(car, scene, 0);
-        else ChallengeGoalCamera_Update(goalCam, scene, KartDriver_GetKartRootMtx(CarObject_GetRenderObj(car)));
+        if (endDelay > 0) car->UpdateCamera(scene, 0);
+        else ChallengeGoalCamera_Update(goalCam, scene, KartDriver_GetKartRootMtx(car->GetDriver()));
     }
     Fog_UpdateFromCourseScene3D();
     lakitu->UpdateCountdown();
     env->UpdateAndCullZones_Timed();
-    before = CarObject_GetRenderObj(car)->coins;
+    before = car->GetDriver()->coins;
     CoinSystem_TimedUpdate();
     if (g_raceEnded != 1) {
-        after = CarObject_GetRenderObj(car)->coins;
+        after = car->GetDriver()->coins;
         SetCoinIcons(icons, Clamp_Int(after, 0, targetCoins));
         if (after != before && IsCardValid() == 1) {
             if (divisor - 1 == after % divisor) g_coinChallengeBonusPending[0] = 1;
@@ -406,8 +406,8 @@ int clCGameYI::Update() {
         }
     }
     hud->SetSpeed(g_raceTimeRemaining);
-    hud->SetSpeedPercent(100.0f * CarObject_CalcSpeedRatio(car));
-    hud->SetKartSpeed(KartItem_GetCurrentSpeedWithBonus(car));
+    hud->SetSpeedPercent(100.0f * car->GetSpeedRatio());
+    hud->SetKartSpeed(car->GetCurrentSpeed());
     hud->FrameUpdate();
     UpdateCoinIcons(icons);
     TransitionEffect_Tick(getTransition());
@@ -417,13 +417,13 @@ int clCGameYI::Update() {
             if (resultFrames == 0) {
                 SetCoinCount(awards);
                 if (won != 0) {
-                    KartDriver *render = CarObject_GetRenderObj(car);
+                    KartDriver *render = car->GetDriver();
                     hud->ShowChallengeResult(1, NokoNokoChallenge_CalcResultText(this, 1, 0), render->coins);
-                    KartMovement_ResetOnGoal(CarObject_GetRenderObj(car));
+                    KartMovement_ResetOnGoal(car->GetDriver());
                 } else {
-                    KartDriver *render = CarObject_GetRenderObj(car);
+                    KartDriver *render = car->GetDriver();
                     hud->ShowChallengeResult(0, NokoNokoChallenge_CalcResultText(this, 0, 0), render->coins);
-                    KartMovement_ResetOnTimeout(CarObject_GetRenderObj(car));
+                    KartMovement_ResetOnTimeout(car->GetDriver());
                 }
                 NokoNokoChallenge_SaveResult(this, awards, won);
                 icons->exiting = 1;
@@ -445,7 +445,7 @@ void clCGameYI::Draw() {
             TransparentDraw_SortAndDispatch();
             scene->DebugFlush();
             SceneFog_Apply();
-            KartItem_RenderPipelinedWithEffects(car, 0);
+            car->Render(0);
             Object_RenderJObjIfWithinRange(lakitu);
             env->RenderObjects_Timed();
             CoinRows_DrawTimed();

@@ -50,8 +50,6 @@ extern float lbl_806DA49C, lbl_806DA4A0, lbl_806DA4A4;
 extern double lbl_806DA458, lbl_806DA460;
 void *KartController_GetRenderObj(void *);
 PhysicsCollisionCar *GetPlayerCarBySlot(int);
-float *CarObject_GetTransformMatrix(void *);
-struct KartDriver *CarObject_GetRenderObj(void *);
 void Mtx4x4_TransposeTo4x3(const void *, void *);
 void HSD_MtxGetRotation(const void *, void *);
 void CollisionObject_SetBox(CollisionObject *, PhysicsPlainVec *, PhysicsPlainVec *, float, float, float);

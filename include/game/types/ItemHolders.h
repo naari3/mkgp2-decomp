@@ -12,6 +12,9 @@ struct PairHolder {
     clCSModel *parts[2];
     PairHolder(int arg, float x, float y, float s);
     ~PairHolder();
+    void SetAlpha(float alpha);
+    void Queue();
+    void Update();
 };
 
 struct TripleHolder {
@@ -19,6 +22,9 @@ struct TripleHolder {
     clCSModel *parts[3];
     TripleHolder(int arg, float x, float y, float s);
     ~TripleHolder();
+    void SetAlpha(float alpha);
+    void Queue();
+    void Update();
 };
 
 #endif /* GAME_TYPES_ITEMHOLDERS_H */
