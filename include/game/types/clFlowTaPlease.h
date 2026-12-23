@@ -5,11 +5,6 @@
 #include "game/types/clFlowProcess.h"
 #include "game/singleton.h"
 #include "game/types/SpritePairOwner.h"
-struct C8PromptHolder {
-    SpritePairOwner *p;
-    C8PromptHolder(SpritePairOwner *q):p(q) {}
-    ~C8PromptHolder() throw() { delete p; }
-};
 /* types/Sprite.h's layout, built through its own two-argument inline ctor
  * (Sprite_CreateWithParams with fixed position, scale and angle). */
 struct C8ParamSprite {
@@ -22,11 +17,6 @@ struct C8SpriteBox {
     C8SpriteBox();
     ~C8SpriteBox() { delete sprite; }
 };
-struct C8BoxHolder {
-    C8SpriteBox *p;
-    C8BoxHolder(C8SpriteBox *q):p(q) {}
-    ~C8BoxHolder() throw() { delete p; }
-};
 typedef TextManager C8Text;
 typedef InputState C8Input;
 struct clFlowTaPlease : clFlowProcess {
@@ -36,8 +26,8 @@ struct clFlowTaPlease : clFlowProcess {
     C8Text *texts[3];
     short *params[4];
     unsigned char flag;
-    C8PromptHolder prompt;
-    C8BoxHolder box;
+    std::auto_ptr<SpritePairOwner> prompt;
+    std::auto_ptr<C8SpriteBox> box;
     virtual ~clFlowTaPlease();
     virtual int Update();
     virtual void Draw();

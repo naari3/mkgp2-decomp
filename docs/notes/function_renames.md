@@ -1389,6 +1389,18 @@ name (addresses unchanged):
 names (the two holders that stay VHolder). 89 more units build with the MSL
 include path (`MslObject` in configure.py).
 
+### Local holders that were std::auto_ptr too (12-23, fable thread)
+
+| old | new |
+|---|---|
+| `__dt__10DigitOwnerFv` | `__dt__Q23std22auto_ptr<10DigitPanel>Fv` |
+| `__dt__19FollowerCursorOwnerFv` | `__dt__Q23std26auto_ptr<14FollowerCursor>Fv` |
+| `__dt__15GpPayloadHolderFv` | `__dt__Q23std25auto_ptr<13KartInfoPanel>Fv` |
+
+DigitOwner stays as a typedef of `std::auto_ptr<DigitPanel>`; FollowerCursorOwner,
+GpPayloadHolder, C8PromptHolder and C8BoxHolder are gone (their members are
+`std::auto_ptr<T>`).
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX

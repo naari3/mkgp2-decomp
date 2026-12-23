@@ -6304,6 +6304,27 @@ Left as VHolder, with what was tried:
   (`MnTaskManager_Add(list.get(), ...)`) and a helper taking the auto_ptr by
   reference. clMnSystem01Single's constructor matches with the same line.
 
+Other holders checked the same day (each was a struct with `T *p` and
+`~X() throw() { delete p; }`):
+
+- std::auto_ptr and matching: DigitOwner, FollowerCursorOwner,
+  GpPayloadHolder, C8PromptHolder, C8BoxHolder.
+- NamCamFlow's three (NamCamSessionHolder, NamCamScaleHolder,
+  NamCamListHolder) compile to the same code as auto_ptr but the unit's
+  weak destructors change order. Target: ~SessionHolder, ~BufferOwner,
+  ~ImageOwner, ~ByteHolder, ~auto_ptr<clFloatCounter>,
+  ~auto_ptr<FlowSceneList>. With auto_ptr for Scale and List only, the two
+  auto_ptr destructors come first; with Session as auto_ptr too, all three
+  come first. So either the session holder is not auto_ptr, or BufferOwner,
+  ImageOwner and ByteHolder are templates of the same header as well. Left
+  as they are.
+- AIOwn (clCarObject, clEnemyThink) has auto_ptr's interface, but see the
+  clCarObject::Tick note above before converting it.
+- Not tried yet: C7Owner (CarBodyDamage, its destructors are placed by the
+  header's section), Own, OwnX, OwnPtr, PrintOwn, PrintKartHolder,
+  CoinWindowHolder, and the ones without `throw()` (ImageOwner,
+  TransitionOwner, DetailHolder).
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,

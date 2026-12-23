@@ -4,6 +4,9 @@
 /* A computer kart's position on the course paths (PathFollower.cpp):
  * which path it follows, the cursor on it and the waypoint it is heading
  * for. clEnemyRunInterface owns one. C++ only. */
+extern "C++" { /* includers may wrap this header in extern "C" */
+#include <memory>
+}
 #include "game/types/PathCursor.h"
 
 struct KartDriver;
@@ -12,22 +15,11 @@ struct FollowerCursor : PathCursor {
     FollowerCursor(void *);
     ~FollowerCursor();
 };
-struct FollowerCursorOwner {
-    FollowerCursor *p;
-    FollowerCursorOwner() : p(0) {}
-    ~FollowerCursorOwner() throw() { delete p; }
-    void Assign(FollowerCursor *value) throw() {
-        if (p != value) {
-            delete p;
-            p = value;
-        }
-    }
-};
 struct PathFollower {
     KartDriver *driver;
     int index;
     int path;
-    FollowerCursorOwner cursor;
+    std::auto_ptr<FollowerCursor> cursor;
     int cooldown;
     int selection;
     int mode;
