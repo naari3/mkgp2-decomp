@@ -34,24 +34,18 @@ struct HUD36 { unsigned char opaque[36]; HUD36(); };
 
 extern float *Object_GetJObjLocalMatrix(void *obj);
 
-typedef struct ForwardDotObj {
-    void *obj;
-    unsigned char pad_4[8];
-    void *jobj;
-} ForwardDotObj;
-
 /* 0x8003DCD4: true if the XZ angle between the object's forward axis and
  * from->to is wider than the (-0.4f) cosine threshold. */
-int JObj_IsForwardDotBelowThreshold(ForwardDotObj *o, Vec3 *from, Vec3 *to)
+int JObj_IsForwardDotBelowThreshold(KartDriver *o, Vec3 *from, Vec3 *to)
 {
     float *m;
     Vec3 fwd;
     Vec3 dir;
 
-    if (o->obj == 0 || o->jobj == 0) {
+    if (o->model == 0 || o->driver == 0) {
         m = 0;
     } else {
-        m = Object_GetJObjLocalMatrix(o->obj);
+        m = Object_GetJObjLocalMatrix(o->model);
     }
     fwd.x = m[2];
     fwd.y = 0.0f;
@@ -2160,15 +2154,10 @@ KartTireFX_SetVisibleAll4Wheels(self->tireFX, value);
 return 1;
 }
 
-typedef struct KartDriverJObjView {
-void *root;
-char pad4[8];
-void *ready;
-} KartDriverJObjView;
-void *KartDriver_GetJObjRootIfReady(KartDriverJObjView *self)
+void *KartDriver_GetJObjRootIfReady(KartDriver *self)
 {
-void *root = self->root;
-if (root == 0 || self->ready == 0) {
+void *root = self->model;
+if (root == 0 || self->driver == 0) {
 return 0;
 }
 return root;
