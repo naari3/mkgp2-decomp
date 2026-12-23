@@ -397,7 +397,6 @@ extern void TextRenderer_Draw(void *ctx, void *item, int mode);
 
 
 
-extern void clTimerDisp_Draw(clTimerDisp *wnd);
 extern void SpriteHandle_ResetAll(void);
 extern void SetSyncTarget(int id);
 }

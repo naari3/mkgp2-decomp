@@ -1699,8 +1699,6 @@ extern "C" {
  * toward the requested a/b by the kart's tuned accel rate. */
 extern int g_roundIndex;
 extern int g_cupId;
-extern void *GetEnemyParam(void);
-extern KartTuningEntry *GetKartTuningEntry(void *, int, int, int);
 extern float lbl_806DA448;
 
 static inline float AccelRate(KartTuningEntry *entry) {

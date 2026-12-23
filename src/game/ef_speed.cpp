@@ -7,7 +7,6 @@ extern "C" {
 void MemoryManager_TimedFree(void *p);
 }
 
-void operator delete(void *p);
 extern "C" void MediaBoard_SendAndCheck(SpeedInitOwner *o);
 
 
