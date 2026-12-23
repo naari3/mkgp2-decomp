@@ -3535,9 +3535,6 @@ game/clMnLabel.cpp:
 	.sbss       start:0x806D19E0 end:0x806D19E8
 	.sdata2     start:0x806DA8C8 end:0x806DA910
 
-game/autodata/sdata2_806DA910.c:
-	.sdata2     start:0x806DA910 end:0x806DAAC8
-
 game/clMnPopup.cpp:
 	extab       start:0x80018974 end:0x80018C04
 	extabindex  start:0x80029744 end:0x8002984C
@@ -3546,10 +3543,7 @@ game/clMnPopup.cpp:
 	.data       start:0x804EC370 end:0x804EC418
 	.sdata      start:0x806D0250 end:0x806D0288
 	.sbss       start:0x806D19E8 end:0x806D19F8
-	.sdata2     start:0x806DAAC8 end:0x806DAAD8
-
-game/autodata/sdata2_806DAAD8.c:
-	.sdata2     start:0x806DAAD8 end:0x806DAAF8
+	.sdata2     start:0x806DA910 end:0x806DAAF8
 
 game/clMnTaskInterface.cpp:
 	extab       start:0x80018C04 end:0x80018C0C

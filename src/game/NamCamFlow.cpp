@@ -198,15 +198,15 @@ clEzNamCam2::clEzNamCam2(int whichPlayer, int mode) : clNamcamMenuInterface(whic
     if (!isJapanese()) {
         float y = (const volatile float &)kNamCamEnglish[1];
         TexMgr_SetPos(text + 1, kNamCamEnglish[0], y);
-        TexMgr_SetTexture(text + 1, lbl_806DA94C[0]);
+        TexMgr_SetTexture(text + 1, g_namCamHintJp[0]);
         TexMgr_SetPos(text + 2, kNamCamEnglish[2], kNamCamEnglish[3]);
-        TexMgr_SetTexture(text + 2, lbl_806DA94C[1]);
+        TexMgr_SetTexture(text + 2, g_namCamHintJp[1]);
     } else {
         float y = (const volatile float &)kNamCamJapanese[1];
         TexMgr_SetPos(text + 1, kNamCamJapanese[0], y);
-        TexMgr_SetTexture(text + 1, lbl_806DA9EC[0]);
+        TexMgr_SetTexture(text + 1, g_namCamHintEn[0]);
         TexMgr_SetPos(text + 2, kNamCamJapanese[2], kNamCamJapanese[3]);
-        TexMgr_SetTexture(text + 2, lbl_806DA9EC[1]);
+        TexMgr_SetTexture(text + 2, g_namCamHintEn[1]);
     }
 }
 
