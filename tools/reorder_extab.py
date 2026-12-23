@@ -36,8 +36,11 @@ file (headers) go to that file's own .text section after the main one. A TU
 built with "-sym on" in its extra_cflags and the right source shape needs no
 declaration (clFloatCntSchedule; docs/thread_tips.md). The object form
 {"extab": [...],
-"extabindex": [...]} still declares the two separately. Objects without
-a declaration are never touched, regardless of section layout.
+"extabindex": [...]} still declares the two separately. An object without
+a declaration keeps its extab as compiled; only its extabindex is put in
+address order when the compiler left it otherwise (one extab/extabindex
+pair; see the comment at that step), because MWLD refuses an index that is
+not ascending.
 
 Called from tools/postprocess_extab_user.py after the rename/redefine step
 (before `dtk extab clean`). The TU is identified by matching the declared
@@ -155,11 +158,9 @@ def main() -> int:
     if len(sys.argv) != 2:
         sys.exit("usage: reorder_extab.py <object.o>")
     path = Path(sys.argv[1])
-    if not ORDER_JSON.is_file():
-        return 0
-    orders = json.loads(ORDER_JSON.read_text(encoding="utf-8"))
-    if not orders:
-        return 0
+    orders = {}
+    if ORDER_JSON.is_file():
+        orders = json.loads(ORDER_JSON.read_text(encoding="utf-8"))
 
     elf = Elf(path.read_bytes())
     etabs = [s for s in elf.secs if s["name"] == "extab" and s["type"] == 1]
@@ -272,7 +273,24 @@ def main() -> int:
         order, iorder = eo, io
         break
     if order is None:
-        return 0
+        # No declaration: keep the compiler's extab order, but put the index
+        # in address order when it is not. MWCC writes both in generation
+        # order; with -sym on a function from a header section (an inline
+        # destructor, say) is generated between main-file functions, the
+        # index is then not ascending, and MWLD stops with
+        # "internal linker error: File: 'ELF_gen.c' Line: 819" (MapAnim.cpp;
+        # docs/thread_tips.md). The target index is in address order in
+        # every unit, so this adds no information about the original.
+        if len(etabs) != 1 or len(eidxs) != 1:
+            return 0
+        iorder = sorted(entries, key=lambda e: e["at"])
+        if [id(e) for e in entries] == [id(e) for e in iorder]:
+            return 0
+        seen, order = set(), []
+        for e in sorted(entries, key=lambda e: (e["esec"], e["eoff"])):
+            if (e["esec"], e["eoff"]) not in seen:
+                seen.add((e["esec"], e["eoff"]))
+                order.append(e)
     decl_keys = [(e["esec"], e["eoff"]) for e in order]
     if ([id(e) for e in entries] == [id(e) for e in iorder]
             and decl_keys == sorted(uniq_keys)
@@ -380,7 +398,7 @@ def main() -> int:
             rs["data"] = b""
 
     path.write_bytes(elf.rewrite())
-    print(f"reorder_extab: applied declared order ({len(order)} entries, "
+    print(f"reorder_extab: applied order ({len(order)} entries, "
           f"{path.name})")
     return 0
 

@@ -4806,6 +4806,41 @@ hand-written one, and its extab_order entry is gone.
 - New unit in splits.txt: run `ninja` once before `cerr.py` /
   `extab_renumber.py` know it (build.ninja comes from the split config).
 
+## ELF_gen.c 819 is an unsorted extabindex; MapAnim.cpp on std::vector (12-22)
+
+- `internal linker error: File: 'ELF_gen.c' Line: 819` means the object's
+  extabindex is not in address order. It is not about dropped entries
+  (the older notes in docs/open_work.md guessed that). Test that settled
+  it: an extab_order entry that repeats the compiler's own extab order
+  links and matches, because tools/reorder_extab.py sorts the index of a
+  declared unit by address; moving any one entry or none makes no
+  difference.
+- MWCC writes extab and extabindex in generation order. With `-sym on` a
+  function of a header's .text section (an in-class virtual destructor,
+  for example) is generated between main-file functions, so its index
+  entry points to a later section than the entries after it. Units whose
+  header functions are all generated last never show the error.
+- tools/reorder_extab.py therefore sorts the index of every unit that has
+  no declaration and one extab/extabindex pair, and leaves the extab as
+  compiled. The target index is in address order everywhere, so nothing
+  about the original is declared by this. An order entry whose extab list
+  equals the compiler's order was only ever there for this and can go.
+- MapAnim.cpp: `std::vector<MatrixChild *>` for the child list and
+  `std::vector<clMapAnimBase *> buckets[32]` in clMapAnimManager, flags
+  `-inline deferred -RTTI on -sym on` plus the MSL include path. The
+  hand-written ChildVector gave a wrong cleanup action in
+  MapAnim_AddInstances; the real vector gives the target's. The manager's
+  constructor and destructor are the `__construct_array` users;
+  TaskBucket_Init is the vector's default constructor and
+  TaskBucket_Dtor its destructor.
+- A data-only "pool tail" unit behind a unit's .rodata that holds
+  "vector::insert length error" and the exception names is the end of that
+  unit's own string pool: the unit instantiates the MSL function, the
+  linker keeps another unit's copy of the code, but the strings cannot be
+  dropped from the pool. It is a sign that the unit uses a real MSL
+  container. src/game/autodata/rodata_803EF4B4.c behind CardCreditFlow.cpp
+  is the same thing (lane 2's unit, not tried).
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
