@@ -4447,18 +4447,18 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
     "clCGameCoinBase", "clCGameKPCoin", "clACamera", "clCamera" end the
     .rodata as in the target and both invented CheckType functions and the
     two name arrays go.
-  - Left (extab_order entry stays, marked in the source): the target
-    generates coins' Draw, DrawRace, Draw; this form gives DrawRace, coins'
-    Draw, Draw. Tried: DrawRace inline (Draw, coins' Draw, DrawRace), Draw
-    inline, Draw last, base-typed pointer. Something generated in front of
-    DrawRace would have to name the coins' Draw; a function the link drops
-    could do that but nothing shows what it was.
-  - tools/postprocess_sdata2.py and the `@N` hand keys depend on the number
-    of anonymous objects compiled before them: a class added to a shared
-    header renumbers every unit that compiles it (MR's keys moved by 50
-    when DK's class got its `CGAMECOIN_DK` guard). After touching
-    CGameCoin.hpp rebuild and compare, and remap by (section, size) with
-    `objdump -t build/own_pool/game__<unit>.o`.
+  - Solved 12-23 (the extab_order entry is gone): the target generates
+    coins' Draw, DrawRace, Draw where the plain form gives DrawRace, coins'
+    Draw, Draw. The text sections tell why. Under `-sym on` the sections
+    come in the order of their first generated function, and the image has
+    this file's text in front of the coin header's although a function of
+    the header is generated first. So a function of this file was generated
+    before the coins' Draw, named it, and is not in the image: one more
+    function read after DrawRace that the linker dropped. With such a
+    function at the end of the file (clCGameKP_DrawDefeat, marked ASSUMED
+    under the 12-02 dead-stripped rule; its body is not known) the order is
+    the target's. The check for other units: a header function that leads
+    the tables while its section does not lead the text.
 
 ## Inlining pragmas that are a unit setting; thunk and __sinit behind a header function (12-22)
 
@@ -5110,6 +5110,115 @@ and `python3 -I tools/inltrace.py UNIT AUTOINL`:
   (clCSSceneAttract) 5 statements, estimate 21, its constructor 97
   statements. Each needs either more than 30 statements or inline callees
   worth the difference to 512.
+
+## KartMovement without the size knob: three near misses (12-23)
+
+Trial kept in `docs/wip/kartmovement_header_trial/` (four headers for the
+vector, matrix, speed curve and curve functions, a patch that moves the
+bodies out of KartMovement.cpp and builds the unit with `-inline noauto
+-sym on` and no `inline_max_size`). It compiles and gives the target's
+function order, but three sizes are off, each by a few estimate points:
+
+- PhysicsStep: the limit falls to 128 by itself (total 5128 against 7000),
+  which keeps the seven header functions the target calls out of line (130
+  to 145 each). But `Car_Vec3CrossInPlace` is 107 and is expanded where the
+  target calls it, and our own helpers ProjectOntoGround (133) and ApplyLift
+  (130) stop being expanded. Writing the helpers into the body adds 263,
+  far from the 1900 a limit of 64 would need. So Cross has to be above 128
+  in the original (more inline calls inside, a temporary with a
+  constructor), and the helpers are part of the body or below 128.
+- ApplyYaw: `Turn` is 517 against 512 and is not expanded. Written into the
+  body it is expanded code of 1384 bytes against 1400 (the comment at Turn
+  already says it must be one inline). Five points less are needed: Turn's
+  callees are Multiply 225, IdentityUnrolled 127, QSet 35, four accessors
+  5 to 7 each.
+- Curves: Curve_EvalCatmullRom is 471, the lookups 491 and 513, so
+  UpdateSpeedCap swallows one lookup and that lookup the curve. The target
+  expands none: the curve functions must be above 512. Accessors on the key
+  type (`Key()`, `Value()`) give 514 and the right calls, but 64 words of
+  the curve function change; weight functions (`HeadW0(u, u2)`), a blend
+  function taking the values, `Sq`/`Cube` and a parameter helper each move
+  the estimate (496 to 519) and each changes the float register order.
+
+What to try next: the real `sqrtf` inline in Length and Normalize (they are
+written out with `__frsqrte` now), a cross product through a temporary
+vector, and a quaternion-to-matrix inline that leaves Turn smaller. A weak
+function in its own `.text` section cannot be read from `objdump -d` by
+its label: every such section starts at 0, and objdump prints the first
+symbol at that address, which is another function. Cut the bytes out by
+symbol and section index and disassemble them as a raw binary
+(`objdump -D -b binary -m powerpc -EB`).
+
+## clCSSceneAttract order: what is solved, what the compiler source says (12-23)
+
+State: the text_order and extab_order entries stay. Landed: the page classes
+declare their virtuals as Release, destructor, Update, IsDone, Draw, which is
+the order a class action generates them in (the exception table diff against
+the target went from 64 lines to 30). Steps of the trial that worked (not
+landed, they need the rest to be of use):
+
+- `-sym on` with clTaskInterface's bodies in its header: the five functions
+  leave the main text and sit behind it, as in the target.
+- SceneListA_dtor, SprListC_dtor, CardBrowseList_ctor in a file of their own
+  included in front of LayerList_dtor: right place in the tables and in the
+  text (a section behind clTaskInterface's).
+- Left: `~clTaskInterface` is generated right behind the two-argument
+  constructor here (its unwind table names it, through the expanded
+  clCSPartsNamcam constructor) and behind SceneListA_dtor in the target,
+  with Draw, IsDone, Update in front of it in its section; the Sales helpers
+  (ObjListSetFull_Destroy, SprScene::Draw, ~SprInst) must come out behind
+  the Sales members that name them; the ten list functions are template
+  instances and belong behind the class tables (real `std::list`).
+- Tried for the destructor: all five as plain functions in a file included
+  behind clCSPartsSales_Create (right tables and right order inside the
+  section, but the page destructors call it); the same under
+  `#pragma auto_inline on` (page destructors match, but the class becomes
+  keyed, its table is first in .data and six functions change); out-of-class
+  `inline` definitions in that file (not pushed at parse, same as in-class).
+
+Read from build/mweppc (CInline.c, CParser.c, CClass.c, CExpr2.c), and
+checked against the traces of this unit:
+
+- Functions to emit are a LIFO list (`cinline_exportlist`). At its definition
+  a function is pushed when it is not inline, when it is small enough for
+  automatic inlining (such a function is pushed AND can be expanded), or when
+  it is inline and already marked referenced. Otherwise an inline function is
+  only stored, and pushed later by the first generated function that
+  references it (code or unwind table: CException.c calls
+  CInline_ObjectAddrRef for every destructor in the actions).
+- "Referenced" at parse is set by an explicit non-virtual call in the source
+  (CExpr_GenericFuncCall) and by taking the address. The implicit base and
+  member destructor calls of a destructor do not set it (CABI_DestroyObject
+  builds the call node itself). So an inline function defined below a
+  qualified call of it (`Base::Update();` in an override) is pushed where its
+  definition stands, like a plain function.
+- A compiler-written member (implicit constructor, destructor) referenced by
+  a plain function is put on a second list when that function is parsed
+  (CInline_CheckDependencies walks the function's statements, its unwind
+  actions and the stored inline functions it calls) and is built at the next
+  cleanup, that is right behind that top-level declaration.
+- After each top-level declaration the compiler runs
+  CParser_GlobalCleanup(FALSE): pending member instantiations and implicit
+  members, no class actions, and the export list only when codegen is not
+  deferred. At the end of the file: one class action (the last one queued),
+  then every function until the list is empty, then the next class action,
+  and so on. That is why exactly one table precedes the functions.
+- A class action is queued at parse when the key function's definition is
+  read; for a key function defined `inline` out of class the class becomes a
+  keyless one at that moment (table weak, queued at its first reference).
+  A table's emission references its virtuals in the order the class body
+  declares them, and the references push the inline ones.
+- A file's record under `-sym on` is created by the first thing emitted for
+  it, data included (CPrep_SetSourceFile in CInit.c's declaredata), not only
+  by its first function. A header that defines data therefore gets its text
+  section early even if its functions are generated late.
+- Reading of the target's order with these rules (not built yet):
+  clCSPartsSales's constructor is an inline function (it follows
+  clCSPartsSales_Create in the tables, which is where a stored inline
+  function named by Create comes out, and it would explain the
+  `#pragma auto_inline off` in front of Create), and the three list
+  helpers are implicit members built behind the plain function that first
+  needs them.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 

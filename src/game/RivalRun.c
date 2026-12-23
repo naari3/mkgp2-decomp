@@ -652,7 +652,7 @@ extern void ItemObjectManager_Render();
 #include "game/auto_ONKARTHIT_block.h"
 extern void Object_RenderJObjIfWithinRange(void *);
 extern void TransitionEffect_RenderPass(void *, int);
-extern void TransparentDraw_SortAndDispatch();
+#include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
 extern void clItemBoxManager_Draw(void *);
 extern void HudManager_DrawMasked(void *, unsigned int);
@@ -717,7 +717,7 @@ C_REGION_BEGIN
 /* refine if the real prototype matters for header consumers. */
 extern void CObj_GetInterest(void *, void *);
 extern void CObj_GetEyePosition(void *, void *);
-extern void ChallengeGoalCamera_Update(void *, void *, void *);
+#include "game/ChallengeGoalCamera.h"
 extern void *GetInputManager(void);
 extern void HUD_FrameUpdate(void *);
 extern void *InputMgr_GetPlayer(void *mgr, int idx);
@@ -1235,7 +1235,7 @@ typedef struct RRRivalInfo {
 } RRRivalInfo;
 
 static inline int RR_Lap(void *r) {
-    return ((KartDriver *)r)->a24C;
+    return ((KartDriver *)r)->lapSegment;
 }
 
 #define RR_INFO(self) ((RRRivalInfo *)(self)->info)
@@ -1644,14 +1644,14 @@ C_REGION_BEGIN
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 #include "game/clGameMain.h"
-extern void CourseData_GetOrCreate(int a, int b, int c);
+#include "game/clLineManager.h"
 extern void CourseObjectManager_Init();
 extern void HUD_RegisterOverlay(void *hud, int id, int arg);
 extern void ItemObjectManager_Init();
 extern void *MiniGame_GetCourseData(void);
 extern int MiniGame_GetTimerValue(void);
-extern void PreloadEffectResources(int id);
-extern void PreloadItemResources(int id);
+#include "game/PreloadEffectResources.h"
+#include "game/PreloadItemResources.h"
 extern struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 extern void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 extern void Scene3D_SetupProjection(void *scene, float a, float b);

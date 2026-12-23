@@ -74,6 +74,14 @@ TornadoEffect_SetFlagC0	TornadoEffect_SuppressTireEffect
 TornadoEffect_SetScalePairB0BC	TornadoEffect_SetTireStrengthAndRate
 DrawEffect_SetBytePairD4D5	DrawEffect_SetTerrainTypes
 ItemObject_WriteVec3At0x190To	ItemObject_SetDirection
+KartItem_SetRaceTime	KartItem_SetPlayerName
+KartItem_SetField358	KartItem_SetRankIcon
+ShadowBillboard_SetField0xA4	ShadowBillboard_SetHeightOffset
+ShadowBillboard_SetVec3At0x70	ShadowBillboard_SetFixedPosition
+SceneRender_CmdA_8a9e8	clShadow_DeleteObject
+SceneRender_CmdB_8aa20	clShadow_AddObject
+ItemUseStats_GetItemIdIfFlag14	ItemUseStats_GetUsedItemId
+ItemUseStats_GetItemIdIfFlag15	ItemUseStats_GetEquippedItemId
 ```
 
 Members renamed along with them (struct fields, so they matter to a patch only
@@ -85,3 +93,64 @@ if it spells them):
   vibration), timer30/value34/value38 -> shakeLevel/shakeFrames/shakePeriod
   (alternating vibration), timer3C/value40 -> pulseLevel/pulseFrames.
 - clNormal3D: y/z/x at 0x0C/0x10/0x14 -> loopFrame/endFrame/speed.
+- StrPcbCmd: position10 -> position, position28 -> committedPosition,
+  dirty18 -> dirty, state20 -> linkState, status24/statusSent25/commError26/
+  positionAck27 -> status/statusSent/commError/positionAck, value48/value4C ->
+  gain/gainStep, value50/value54 -> neutralDone/neutralTimeout, stickyError5C
+  -> stickyError, state60 -> effectState, effectTimer64 -> effectTimer.
+- KartDriver: a178 -> equipTimer, flag205 -> throwBack, a24C -> lapSegment,
+  timer2A0 -> stageTimer, raceTime (0x34A, really the player name) ->
+  playerName, a358 -> rankIcon, scale37C -> animStep.
+- ShadowBillboard (the race camera): flag18 -> coinJumpEnabled, flag19 ->
+  snapNext (skip smoothing for one frame), mtx1C -> smoothedMtx, fade60/64 ->
+  fade/fadeStep, vec70 -> fixedPosition, heightA4 -> heightOffset, bumpA8 ->
+  groundBump, spinB0/B4 -> tiltStep/tilt, fxD0 -> effectLevel.
+- clCSKartModel (from the joint and file names it loads): obj8 -> tires
+  (cart_tire.dat), obj10 -> kartPose, anims14 -> anims, obj24/jobj28 ->
+  ponytail/ponytailJoint (pony.dat, Peach), jobj2C..38 -> tireSetFL/FR/RL/RR,
+  jobj3C/40/44 -> handGooJoint/handPaJoint/handFinJoint.
+- WeatherSystem: flag10/fade14 -> loopA8On/loopA8Fade, flag18/fade1c ->
+  loopCAOn/loopCAFade, fade24 -> loopBFFade (the looping SEs it fades and
+  ducks the BGM under).
+- clCGameMR: m1C -> goalCamera, m3C -> suikaBall.
+- clMapEffectKP (from its joint names and Update): x0c -> zoneFog, x10/x14 ->
+  fragJoint/fragPhase, x18 -> zoneSe, x1c/x20 -> skydome/skycloud, x24/x28 ->
+  skydomeYaw/skycloudYaw, x2c -> introSe.
+- YIState (clMapEffectYI's ambient sounds): a/x04 -> introSeOn/introSeVolume
+  (SE 0x3E), b/x20 -> shortSeOn/shortSeFrames (0x3B), c/x14 ->
+  loopSeOn/loopSeVolume (0x40), d/x1c/x24 -> timedSeOn/timedSeVolume/
+  timedSeFrames (0x3F).
+- KartAudioChannel: flag6 -> voicesOn.
+- ItemUseStats: flag14 -> used (set when the item is used), flag15 -> equipped.
+- CharacterData: anim1C/anim24 -> winAnimEnd/placedAnimEnd (end frames of animations 0x2A and 0x2B).
+
+## Kept as they are (12-23)
+
+Offset- or number-style names left alone, and why:
+
+- Defined in auto_ONKARTHIT_block.c, which another lane holds:
+  KartItem_SetStrPcbCmd2d/2e/2fFromFloat (they call StrPcb_SetForceLevel,
+  SetDamperLevel and SetVibrationLevel), KartItem_SetCarObjectField2d4Float,
+  KartItem_SetCarObjectField1c8Float (mkgp2-pc names it too),
+  CarObject_GetField304Vec3, ItemTable_FindEntryByIdStride12_v1/_v2/16/20/24,
+  KartItem_AdvanceAnim3c, KartItem_GetCarObjectState_2bc. Also
+  STLContainer_GlobalInit_854.
+- Named after data that lane 1 is naming: ServiceLatchAux96_Set,
+  ServiceLatchAux97_Set.
+- The member they touch has no known meaning yet: Object_SetByte10_Return1
+  (scene byte 0xA; set to 1 when a challenge ends, 0 for the demo camera),
+  KartItem_SetField358, ShadowBillboard_SetField0xA4 (height offset added to
+  the camera table), ShadowBillboard_SetVec3At0x70, ItemClass_GetFlagByte0
+  (pickable in the easy-mode roulette?), ItemClass_GetFlagByte1 (an item
+  category passed to the rank log), Sci2Card_IsStatusOk02,
+  PlayStats_IncRenewOrSlot4, AmSrv_SetStateWord7, AmSrv_SetStateWords9And10,
+  DeadCounter_Set_ced48, SceneRender_CmdA_8a9e8, SceneRender_CmdB_8aa20,
+  Stub_NoOp_38dd0/38f54/38f58/38f80, KartItem_TickEffectStage_a/_b,
+  KartItem_FlushPendingRender_v2, MukadeItem_*_3839 (mkgp2-pc names
+  MukadeItem_Tick_HeldAndHoming_3839).
+- The number is a real index, kind or menu id, not an address: KartFx_SlotNN,
+  EffectVfxNN, ItemObject_Tick_KindNN, Gabyou/TaruItem kind ranges,
+  DbgSceneNN, clMnSystem01, clResultTypeNN, clRsContinue00, TitleCheck_*,
+  CourseEnvironment_RenderSubsystemPass2/4 (the pass argument).
+- SDK, MusyX and Triforce library names kept as the libraries spell them
+  (DVDCmd65Sync, cbForCmd67Sync, sndFXCtrl14, TRKTargetAccessExtended1 ...).

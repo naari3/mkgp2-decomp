@@ -31,7 +31,7 @@ void Object_SetJObjPositionX(void *o, float v);
 void Object_SetJObjPositionY(void *o, float v);
 void Object_SetJObjRotationY(void *o, float r);
 #include "game/TransitionEffect.h"
-void TransparentDraw_SortAndDispatch(void);
+#include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
 void HudManager_DrawMasked(void *hud, unsigned int mask);
 void HudManager_DrawAll(void *hud);
@@ -192,7 +192,7 @@ float CarObject_CalcSpeedRatio(void *car);
 void CarObject_FrameUpdate(void *car, int arg);
 void *CarObject_GetRenderObj(void *car);
 void CarObject_HandleObstacleHit(void *car, ItemObject *info);
-void ChallengeGoalCamera_Update(void *cam, void *scene, void *mtx);
+#include "game/ChallengeGoalCamera.h"
 void *GetInputManager(void);
 void HUD_FrameUpdate(void *hud);
 clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
@@ -635,7 +635,7 @@ void Vec3_Normalize(Vec *src, Vec *dst);
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 void Scene3D_SetupProjection(void *scene, float a, float b);
 void HUD_RegisterOverlay(void *hud, int id, int arg);
-void PreloadEffectResources(int id);
+#include "game/PreloadEffectResources.h"
 void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
 void clNormal3D_SetAnimLoop(void *obj, float a, int arg, float b, float c, float d);
 extern const char *g_biribiriObjFiles[];

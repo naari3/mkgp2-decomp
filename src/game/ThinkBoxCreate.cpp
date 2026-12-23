@@ -513,8 +513,7 @@ void PSVECAdd(const Vec *a, const Vec *b, Vec *ab);
 void PSVECScale(const Vec *src, Vec *dst, float scale);
 float PSVECSquareDistance(const Vec *a, const Vec *b);
 void Vec3_Subtract(const Vec *a, const Vec *b, Vec *out);
-float Vec3_Magnitude(const Vec *v);
-float Vec3_Dot(const Vec *a, const Vec *b);
+#include "game/PathCursor.h"
 }
 struct AIFrameOwner : AISpeedOwner {
 char opaque10[8];

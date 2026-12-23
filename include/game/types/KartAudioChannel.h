@@ -10,7 +10,7 @@ struct KartAudioChannel {
     /* 0x000 */ int charId;  /* indexes the voice base table */
     /* 0x004 */ unsigned char muted;  /* the player's own kart: no positional copy */
     /* 0x005 */ unsigned char enabled;
-    /* 0x006 */ unsigned char flag6;  /* character voices on */
+    /* 0x006 */ unsigned char voicesOn;  /* character voices on */
     /* 0x007 */ unsigned char pad_007[0x1];
     /* 0x008 */ int channel;
     /* 0x00C */ struct SoundSource *source;  /* also: mtx */

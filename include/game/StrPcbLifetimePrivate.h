@@ -52,16 +52,16 @@ public:
     float intensityScale;
     int intensityMode;
     int positionTarget;
-    int position10;
+    int position;
     int positionOffset;
-    u8 dirty18;
+    u8 dirty;
     u8 pad_19[7];
-    int state20;
-    u8 status24;
-    u8 statusSent25;
-    u8 commError26;
-    u8 positionAck27;
-    int position28;
+    int linkState;
+    u8 status;
+    u8 statusSent;
+    u8 commError;
+    u8 positionAck;
+    int committedPosition;
     u8 pad_2C;
     u8 forceLevel;
     u8 damperLevel;
@@ -74,16 +74,16 @@ public:
     u8 pad_3D[3];
     int pulseFrames;
     int receivedPosData;
-    float value48;
-    float value4C;
-    int value50;
-    int value54;
+    float gain;
+    float gainStep;
+    int neutralDone;
+    int neutralTimeout;
     u8 errorCode[3];
     u8 pad_5B;
-    u8 stickyError5C;
+    u8 stickyError;
     u8 pad_5D[3];
-    int state60;
-    float effectTimer64;
+    int effectState;
+    float effectTimer;
     StrPcbBuffer buffer;
     u8 effectId;
 
@@ -105,16 +105,16 @@ static inline void StrPcb_ClearTransient(StrPcb *pcb)
 
 static inline void StrPcb_SetNeutralCommands(StrPcb *pcb)
 {
-    pcb->dirty18 = 1; pcb->forceLevel = 0x2D;
-    pcb->dirty18 = 1; pcb->damperLevel = 0x14;
-    pcb->dirty18 = 1; pcb->vibrationLevel = 0;
-    pcb->dirty18 = 1; pcb->positionOffset = 0;
+    pcb->dirty = 1; pcb->forceLevel = 0x2D;
+    pcb->dirty = 1; pcb->damperLevel = 0x14;
+    pcb->dirty = 1; pcb->vibrationLevel = 0;
+    pcb->dirty = 1; pcb->positionOffset = 0;
     StrPcb_ClearTransient(pcb);
 }
 
 static inline void StrPcb_ResetNeutralDefault(StrPcb *pcb)
 {
-    pcb->value4C = (-0.016666668f);
+    pcb->gainStep = (-0.016666668f);
     StrPcb_SetNeutralCommands(pcb);
 }
 
@@ -125,7 +125,7 @@ static inline u8 StrPcb_HasErrorInline(StrPcb *pcb)
             return 1;
         }
     }
-    return pcb->stickyError5C;
+    return pcb->stickyError;
 }
 
 #endif

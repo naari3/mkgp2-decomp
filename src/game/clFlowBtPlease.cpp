@@ -53,7 +53,7 @@ int FaceEffect_GetEmblemRes(int);
 void RenderObj_ItemStateMachine_Timed(RankingDriver *, int, float, float);
 void *TextRenderer_GetInstance();
 void TextRenderer_Draw(void *, void *, int);
-void LObjList_ApplyForCObj(void *);
+#include "game/LObjList.h"
 void KartDriver_RenderTimed(RankingDriver *, int, int);
 }
 #include "game/types/clCamera.h"

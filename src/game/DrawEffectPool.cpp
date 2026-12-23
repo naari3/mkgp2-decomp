@@ -42,7 +42,7 @@ void *g_drawEffectTypeCallbacks[18] = {
 };
 void VfxSlot_Release(VfxSlot *slot);
 void VfxSlot_TickAnim(VfxSlot *slot, int visible);
-void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
+#include "game/Mtx_TransposeToMtx44.h"
 void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 void Mtx44_GetYawPitchOfPosZ(float m[4][4], float *pitch, float *yaw);
 void Vec3_Copy(Vec *dst, const Vec *src);

@@ -55,7 +55,7 @@ struct KartDriver {
     /* 0x16C */ struct HSD_JObj *wingJoint;  /* Monster kart wing */
     /* 0x170 */ float baseRotZ;
     /* 0x174 */ unsigned char showAccessory;
-    /* 0x178 */ int a178;  /* the equip timer AnimState_UpdateEquipped counts down */
+    /* 0x178 */ int equipTimer;  /* the equip timer AnimState_UpdateEquipped counts down */
     /* 0x17C */ float (*matrixSource)[4];  /* also: matrix */
     /* 0x180 */ float matrix[3][4];  /* RenderObj_ItemStateMachine's world matrix copy */
     /* 0x1B0 */ int gapToNext;  /* progress behind the next human (VS) */
@@ -79,7 +79,7 @@ struct KartDriver {
     /* 0x1F8 */ int chara;  /* also: characterId, chr, kind */
     /* 0x1FC */ unsigned char pad_1FC[0x8];
     /* 0x204 */ unsigned char animLoop;  /* SetAnimState */
-    /* 0x205 */ unsigned char flag205;  /* cleared whenever the held item is dropped */
+    /* 0x205 */ unsigned char throwBack;  /* set when the item is thrown backwards; cleared whenever it is dropped */
     /* 0x206 */ unsigned char pad_206[0x12];
     /* 0x218 */ int contextSlot;
     /* 0x21C */ unsigned char pad_21C[0x10];
@@ -92,13 +92,13 @@ struct KartDriver {
     /* 0x240 */ int lap;
     /* 0x244 */ unsigned char rankFixed;  /* 1 once the finish rank is recorded (KartItem_GetOrAssignId) */
     /* 0x248 */ int raceSlot;  /* index into the race entry / AI item slot tables */
-    /* 0x24C */ int a24C;  /* RivalRun reads it as the rival's lap; clCrsDisp colours the map markers by it (team) */
+    /* 0x24C */ int lapSegment;  /* which of the two alternating paths (cup 7) the kart is on; RenderObj_ToggleLapSegment flips it, PathManager, RivalRun and clCrsDisp read it */
     /* 0x250 */ unsigned char pad_250[0x40];
     /* 0x290 */ int itemResult;  /* 1 = an item it fired hit a kart; the demo resets it to -1; the item effect stages and ItemHandler_Star also count it down */
     /* 0x294 */ float stageLength;  /* item effect stage length (KartItem_TickEffectStage_b) */
     /* 0x298 */ unsigned char stageArmed;
     /* 0x29C */ struct Accessory *driver_29C;  /* also: accessory, driver */
-    /* 0x2A0 */ float timer2A0;  /* item effect stage timer, advanced by dt */
+    /* 0x2A0 */ float stageTimer;  /* item effect stage timer, advanced by dt */
     /* 0x2A4 */ int hitDir;
     /* 0x2A8 */ signed char face;  /* Mametchi head: 0 happy, 1 normal, 2 sad */
     /* 0x2A9 */ signed char lastFace;  /* -1 at Init */
@@ -134,8 +134,8 @@ struct KartDriver {
     /* 0x338 */ float velocity[3];
     /* 0x344 */ struct ItemUseStats *itemStats;
     /* 0x348 */ unsigned char chargeIconPending;  /* KartFx_MasterTick pops the boost charge icon and clears it */
-    /* 0x34A */ unsigned short raceTime[6];  /* passed to RankSlot_AppendOrUpdate */
-    /* 0x358 */ int a358;  /* passed to RankSlot_AppendOrUpdate */
+    /* 0x34A */ unsigned short playerName[6];  /* from PlayerData or the peer's info; copied into the rank slot */
+    /* 0x358 */ int rankIcon;  /* RankSlot icon: the display buffer index or the camera peer */
     /* 0x35C */ struct KartHelper *fAllDisp;  /* clFAllDisp (localPlayer == 1 only) */
     /* 0x360 */ struct KartHelper *mslDisp;  /* clMslDisp (localPlayer == 1 only) */
     /* 0x364 */ void *itemSelect;  /* the kart's ItemSelect */
@@ -144,7 +144,7 @@ struct KartDriver {
     /* 0x370 */ int spinFrame;
     /* 0x374 */ int rubDispId;
     /* 0x378 */ struct KartHelper *rubDisp;  /* clRubDisp, drawn while rubDispId != -1 */
-    /* 0x37C */ float scale37C;  /* set with dt by the jump gauge, reset to 1 on landing */
+    /* 0x37C */ float animStep;  /* set with dt by the jump gauge, reset to 1 on landing */
     /* 0x380 */ struct KartHelper *rubStar;  /* clRubStar */
 #ifdef __cplusplus
     /* KartDriver_New_Full; start is the start matrix. */

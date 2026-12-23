@@ -2,6 +2,7 @@
 #define GAME_RESULTSCENE_SHARED_H
 
 #include "game/ConfettiField.h"
+#include "game/misc3d/Backup_Region.h"
 
 #include "game/sprite/Sprite.h"
 
@@ -487,7 +488,6 @@ extern const float lbl_806D8804, lbl_806D87FC, lbl_806D8800;
 }
 
 extern "C" {
-extern unsigned char Card_IsCardInReader(void);
 extern void PreloadResource(int id);
 extern const float lbl_806D8828, lbl_806D8858, lbl_806D885C;
 extern const float lbl_806D8860, lbl_806D8864, lbl_806D8868, lbl_806D886C, lbl_806D8870;
@@ -656,7 +656,6 @@ extern void PSMTXTrans(float m[3][4], float x, float y, float z);
 extern void CObj_LoadIntoGX(clCamera *cam, ResultVec *v);
 extern void CObj_ApplyViewport(clCamera *cam, ResultVec *v);
 extern void ProcessSystemTick(int);
-extern int Backup_GetRegion(void);
 extern void clCSModel_SetScreenScale(clCSModel *f, float a, float b);
 extern void clCSModel_SetPos(clCSModel *f, float x, float y, float z);
 extern const short lbl_806D8664[4];

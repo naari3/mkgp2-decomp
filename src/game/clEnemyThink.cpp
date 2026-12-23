@@ -20,7 +20,7 @@ void *operator new(size_t);
 void operator delete(void *) throw();
 
 extern "C" {
-void Mtx4x4_TransposeTo4x3(const void *, void *);
+#include "game/Mtx4x4_TransposeTo4x3.h"
 void *GetEnemyParam();
 extern int g_roundIndex, g_cupId;
 }
@@ -414,7 +414,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     PhysicsState_SetWarped(self->run.p,0);
     void *warp=WarpDashMgr_GetInstance(0);
     int zone=WarpZone_FindContaining(warp,self->position.x,self->position.y,self->position.z);
-    if ((zone!=-1 && g_cupId==7) || zone==self->driver.p->a24C) {
+    if ((zone!=-1 && g_cupId==7) || zone==self->driver.p->lapSegment) {
         AIPosition exit;
         float angle;
         WarpZone_CalcExitPosition(warp, zone, &exit.x, &exit.y, &exit.z, &angle, self->position.x, self->position.y, self->position.z);

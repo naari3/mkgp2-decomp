@@ -15,7 +15,7 @@ extern "C" {
  * operator menu). */
 static int s_jumpMode = JUMP_INPUT_ACCEL_ADD_BRAKE;
 
-extern int WrapInRange(int value, int low, int high);
+#include "game/WrapInRange.h"
 #include "game/Debug.h"
 int InputCmd_DetectGesturePattern(InputCmd *self);
 

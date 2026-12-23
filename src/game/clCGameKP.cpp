@@ -32,7 +32,7 @@ extern void CObj_DebugVizPathFlush(void *);
 extern float (*CObj_GetProjMatrix_Cached(void *))[4];
 #include "game/CourseEnvironment.h"
 extern void DrawEffect_TickAndCull(void);
-extern void GXChannel_PushTransform(GXChannel *, float (*)[4]);
+#include "game/extlib.h"
 extern void *GetCourseScene3D(void);
 extern HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 extern void ItemObjectManager_Render(void);
@@ -46,7 +46,7 @@ extern void PSMTXConcat(float (*)[4], float (*)[4], float (*)[4]);
 extern void PSMTXRotRad(float (*)[4], char, float);
 extern void PSMTXScale(float (*)[4], float, float, float);
 #include "game/TransitionEffect.h"
-extern void TransparentDraw_SortAndDispatch(void);
+#include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
 extern void KartPreview_Draw(void *);
 extern void SceneFog_Apply(void);
@@ -68,7 +68,7 @@ extern void CObj_GetInterest(void *, void *);
 extern void CObj_ApplyViewport(void *, void *);
 extern void CObj_LoadIntoGX(void *, void *);
 extern void CObj_GetEyePosition(void *, void *);
-extern void ChallengeGoalCamera_Update(void *, void *, float (*)[4]);
+#include "game/ChallengeGoalCamera.h"
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
 int GetDisplayBufferIndex(void);
@@ -162,7 +162,7 @@ void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 void HUD_RegisterOverlay(void *hud, int id, int arg);
 void ItemObjectManager_Init(void);
 void KartAudioChannel_ResetSEsAndSetFlag(void *o, int flag);
-void PreloadEffectResources(int id);
+#include "game/PreloadEffectResources.h"
 void ProcessSystemTick(int arg);
 void SoundChannels_ClearAll(void);
 #include "game/clItemBoxManager.h"
@@ -930,11 +930,9 @@ inline CoinShell::~CoinShell() {
  * and the input step (types/CoinInput.h) are inline functions of their
  * headers and get .text sections of their own behind this file's.
  *
- * Fakematch (tools/extab_order.json): one pair is not explained. The target
- * generates the coins' Draw in front of clCGameKP_DrawRace; here DrawRace is
- * the last function read and comes first, with the coins' Draw behind it
- * (docs/thread_tips.md, coin classes section). Everything else in the entry
- * only lists the natural order. */
+ * The coins' Draw comes in front of clCGameKP_DrawRace in the tables: see
+ * clCGameKP_DrawDefeat at the end of the file (ASSUMED, dropped by the
+ * linker). No order file is needed. */
 extern "C" void CGameCoin_InitFields(clCGameKP *self) { /* 0x80130A88 size:0xD4 */
     self->cmd = 0;
     self->driver = 0;
@@ -1940,5 +1938,26 @@ extern "C" void clCGameKP_DrawRace(clCGameKP *self) { /* 0x8012BF5C size:0x370 *
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
         self->scene->Render();
+    }
+}
+
+/* ASSUMED: not in the target. A function read after clCGameKP_DrawRace and
+ * dropped by the linker. The target generates the coins' Draw before
+ * DrawRace although DrawRace is the first function of this file's text, and
+ * this file's text section is opened before the coin header's: so a function
+ * of this file was generated first and named the coins' Draw, and it is not
+ * in the image. Only that much is known; the body is the defeat scene's draw
+ * as Draw() has it. */
+extern "C" void clCGameKP_DrawDefeat(clCGameKP *self) {
+    if (self->defeatDemo->scene->Ready() == 1) {
+        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
+        TransparentDraw_SortAndDispatch();
+        CObj_DebugVizPathFlush(self->defeatDemo->scene);
+        SceneFog_Apply();
+        DemoVfx_Draw(self->demoVfx);
+        self->particles->Draw();
+        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
+        self->defeatDemo->scene->Render();
     }
 }

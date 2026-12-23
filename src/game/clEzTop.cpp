@@ -62,7 +62,7 @@ int RaceSlot_InitSlot(int, int, int, int, int);
 int RaceSlot_SetItemSlotByte(int, int, unsigned char);
 void SetKartVariant(int); void SetTableVariant(int);
 void SpriteHandle_ResetAll(); void clRom_PurgeAll();
-int WrapInRange(int, int, int);
+#include "game/WrapInRange.h"
 #include "game/CupRoundTable.h"
 int CupRoundTable_GetRound(void *, int, int);
 signed char ItemClass_GetFlagByte0(int);

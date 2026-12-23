@@ -439,8 +439,8 @@ static inline void SpriteSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { 
 #endif
 extern void SpriteSlot_SetRotationQuat(void *slot, float x, float y, float z);
 extern void SpriteSlot_SetScaleUniform(void *slot, float s);
-extern void Mtx_TransposeToMtx44(float dst[4][4], const void *src);
-extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
+#include "game/Mtx_TransposeToMtx44.h"
+#include "game/DbgScene_CopyMatrix3x4Transpose.h"
 
 static inline void Timer_Tick(unsigned int *t)
 {

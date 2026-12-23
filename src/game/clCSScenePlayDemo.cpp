@@ -444,7 +444,7 @@ extern "C" DemoRace *DemoRace_Init(DemoRace *s, int index, int record) {
         g_carObjects[0] = new CarObject (0, GetKartSlotCharId(s->slot), x, z, GetCourseStartYaw(), 0, 0, 0, -1, 0, 1);
     char *render = (char *)CarObject_GetRenderObj(g_carObjects[0]);
     *(int *)(render + 0x238) = 1;
-    KartItem_SetRaceTime(CarObject_GetRenderObj(g_carObjects[0]), &g_playerData);
+    KartItem_SetPlayerName(CarObject_GetRenderObj(g_carObjects[0]), &g_playerData);
     g_playerRenderObj = CarObject_GetRenderObj(g_carObjects[0]);
     SetPlayerCarObject(g_carObjects[0]);
     ProcessSystemTick(0);

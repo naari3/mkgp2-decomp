@@ -8,7 +8,7 @@
 typedef float Mtx44[4][4];
 
 extern void GetSpawnPosition(void *, float x, float y, float z);
-extern void Mtx_TransposeToMtx44(Mtx44 dst, void *src);
+#include "game/Mtx_TransposeToMtx44.h"
 extern void Effect_BindRes25_Init(void);
 extern unsigned char *DrawEffect_SpawnDirect(void (*fn)(void));
 #ifdef __MWERKS__

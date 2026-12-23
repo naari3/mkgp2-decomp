@@ -39,7 +39,7 @@ extern void *g_itemBoxManager;
 extern void *g_screenEffect;
 
 #include "game/clDrawManager.h"
-void TransparentDraw_SortAndDispatch(void);
+#include "game/TransparentDraw.h"
 void CObj_DebugVizPathFlush(SceneCamera *cam);
 #include "game/clGame.h"
 void clCamera_DebugDraw(SceneCamera *cam);
@@ -48,7 +48,7 @@ void clCamera_DebugDraw(SceneCamera *cam);
 void Jyugemu_ReverseFlag_Render(void *p);
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
-void AISystem_RenderAll(void *p, int flag);
+#include "game/ThinkBoxCreate.h"
 #include "game/clObjCollChecker.h"
 void SoundDirection_DebugDraw(void);
 void DrawEffect_TickAndCull(void);

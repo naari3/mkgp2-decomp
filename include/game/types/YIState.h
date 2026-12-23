@@ -2,42 +2,42 @@
 #define GAME_TYPES_YISTATE_H
 
 struct YIState {
-    unsigned char a;
-    float x04;
-    unsigned char b;
+    unsigned char introSeOn;
+    float introSeVolume;
+    unsigned char shortSeOn;
     int x0c;
-    unsigned char c;
-    float x14;
-    unsigned char d;
-    float x1c;
-    int x20;
-    int x24;
+    unsigned char loopSeOn;
+    float loopSeVolume;
+    unsigned char timedSeOn;
+    float timedSeVolume;
+    int shortSeFrames;
+    int timedSeFrames;
     int x28;
     int x2c;
 
     YIState() {
-        x20 = 0;
-        x24 = 0;
+        shortSeFrames = 0;
+        timedSeFrames = 0;
         x2c = 0;
-        a = 0;
-        b = 0;
-        c = 0;
-        d = 0;
-        x14 = 0.0f;
-        x1c = 0.0f;
+        introSeOn = 0;
+        shortSeOn = 0;
+        loopSeOn = 0;
+        timedSeOn = 0;
+        loopSeVolume = 0.0f;
+        timedSeVolume = 0.0f;
     }
 
     ~YIState() {
-        if (a == 1) {
+        if (introSeOn == 1) {
             SoundMgr_Stop(0x3E);
         }
-        if (d == 1) {
+        if (timedSeOn == 1) {
             SoundMgr_Stop(0x3F);
         }
-        if (c == 1) {
+        if (loopSeOn == 1) {
             SoundMgr_Stop(0x40);
         }
-        if (b == 1) {
+        if (shortSeOn == 1) {
             SoundMgr_Stop(0x3B);
         }
     }
@@ -73,74 +73,74 @@ inline void YIState::Update() {
     Vec3f pos;
 
     if (!IsRaceStarted()) {
-        if (!a) {
+        if (!introSeOn) {
             SoundMgr_PlaySE(0x3E);
-            a = 1;
-            x04 = 1.0f;
+            introSeOn = 1;
+            introSeVolume = 1.0f;
         }
-    } else if (a == 1) {
-        x04 -= 0.003000000026077032f;
-        SoundMgr_SetVolumeScale(0x3E, x04);
-        if (x04 <= 0.0f) {
-            a = 0;
+    } else if (introSeOn == 1) {
+        introSeVolume -= 0.003000000026077032f;
+        SoundMgr_SetVolumeScale(0x3E, introSeVolume);
+        if (introSeVolume <= 0.0f) {
+            introSeOn = 0;
             SoundMgr_Stop(0x3E);
         }
     }
     CObj_GetEyePosition(GetCourseScene3D(), &pos);
     if (!g_longRoundFlag) {
         if (InQuad(kYIShortRoundSoundQuad, &pos) == 1) {
-            if (++x20 >= 0x78) {
-                x20 = 0;
+            if (++shortSeFrames >= 0x78) {
+                shortSeFrames = 0;
             }
-            if (x20 == 0x1A) {
+            if (shortSeFrames == 0x1A) {
                 SoundMgr_PlaySE(0x3B);
             }
         }
     } else {
         if (InQuad(kYILongLoopQuad, &pos) == 1) {
-            if (!c) {
+            if (!loopSeOn) {
                 SoundMgr_PlaySE(0x40);
-                c = 1;
-            } else if (x14 < 1.0f) {
-                x14 += 0.005f;
-                if (x14 >= 1.0f) {
-                    x14 = 1.0f;
+                loopSeOn = 1;
+            } else if (loopSeVolume < 1.0f) {
+                loopSeVolume += 0.005f;
+                if (loopSeVolume >= 1.0f) {
+                    loopSeVolume = 1.0f;
                 }
-                SoundMgr_SetVolumeScale(0x40, x14);
+                SoundMgr_SetVolumeScale(0x40, loopSeVolume);
             }
-        } else if (c == 1) {
-            x14 -= 0.003000000026077032f;
-            SoundMgr_SetVolumeScale(0x40, x14);
-            if (x14 <= 0.0f) {
-                c = 0;
+        } else if (loopSeOn == 1) {
+            loopSeVolume -= 0.003000000026077032f;
+            SoundMgr_SetVolumeScale(0x40, loopSeVolume);
+            if (loopSeVolume <= 0.0f) {
+                loopSeOn = 0;
                 SoundMgr_Stop(0x40);
             }
         }
         if (InQuad(kYILongTimerQuad, &pos) == 1) {
-            x24++;
-            if (x24 >= 0x168) {
+            timedSeFrames++;
+            if (timedSeFrames >= 0x168) {
                 SoundMgr_Stop(0x3F);
-                d = 0;
-                x24 = 0;
+                timedSeOn = 0;
+                timedSeFrames = 0;
             }
-            if (x24 > 0x96) {
-                if (!d) {
+            if (timedSeFrames > 0x96) {
+                if (!timedSeOn) {
                     SoundMgr_PlaySE(0x3F);
-                    d = 1;
-                    x1c = 1.0f;
-                } else if (x1c < 1.0f) {
-                    x1c += 0.005f;
-                    if (x1c >= 1.0f) {
-                        x1c = 1.0f;
+                    timedSeOn = 1;
+                    timedSeVolume = 1.0f;
+                } else if (timedSeVolume < 1.0f) {
+                    timedSeVolume += 0.005f;
+                    if (timedSeVolume >= 1.0f) {
+                        timedSeVolume = 1.0f;
                     }
-                    SoundMgr_SetVolumeScale(0x3F, x1c);
+                    SoundMgr_SetVolumeScale(0x3F, timedSeVolume);
                 }
             }
-        } else if (d == 1) {
-            x1c -= 0.003000000026077032f;
-            SoundMgr_SetVolumeScale(0x3F, x1c);
-            if (x1c <= 0.0f) {
-                d = 0;
+        } else if (timedSeOn == 1) {
+            timedSeVolume -= 0.003000000026077032f;
+            SoundMgr_SetVolumeScale(0x3F, timedSeVolume);
+            if (timedSeVolume <= 0.0f) {
+                timedSeOn = 0;
                 SoundMgr_Stop(0x3F);
             }
         }

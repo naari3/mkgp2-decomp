@@ -299,7 +299,7 @@ clItemBoxStep g_itemBoxStepTable[4] = {
 extern "C" {
 double cos(double);
 double sin(double);
-void Mtx4x4_TransposeTo4x3(const void *, void *);
+#include "game/Mtx4x4_TransposeTo4x3.h"
 void clItemBoxResponder_DrawDebrisParticle(DebrisParticle *p);
 }
 

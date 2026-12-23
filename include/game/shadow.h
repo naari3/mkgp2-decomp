@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-void SceneRender_CmdB_8aa20(void*,void*);
+void clShadow_AddObject(void*,void*);
 void SceneRender_SetViewportRect(void *rc, float a, float b, float c, float d, float e, float f);
 
 #ifdef __cplusplus

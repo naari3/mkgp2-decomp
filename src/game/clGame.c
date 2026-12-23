@@ -442,10 +442,10 @@ typedef struct CharacterDataRow {
     void *driver_model;
     void *kart_model;
     void *p0C[4];
-    float anim1C;
+    float winAnimEnd;
     unsigned char flag20;
     unsigned char pad21[3];
-    float anim24;
+    float placedAnimEnd;
     unsigned int x28;
 } CharacterDataRow;
 CharacterDataRow g_characterDataTable[15] = {
@@ -6021,14 +6021,14 @@ int VSMode_SeedRandomItemSequence(int slot, int exclude, int count)
 }
 
 
-/* ==== RankSlot_AppendOrUpdate.c ==== */
-typedef struct RankSlotTime {
+
+typedef struct RankSlotName {
     unsigned short v[5];
-} RankSlotTime;
+} RankSlotName;
 
 
-int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, RankSlotTime *time,
-                            unsigned char b18, unsigned char b19, int a1c, unsigned char b28,
+int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, RankSlotName *name,
+                            unsigned char b18, unsigned char b19, int icon, unsigned char b28,
                             float f20, float f24, int index)
 {
     int slot = g_rankSlotCount;
@@ -6047,18 +6047,18 @@ int RankSlot_AppendOrUpdate(unsigned char kart, int a1, int a2, RankSlotTime *ti
     p->character = a2;
     p->flag18 = b18;
     p->flag19 = b19;
-    p->icon = a1c;
+    p->icon = icon;
     p->value20 = f20;
     p->value24 = f24;
     p->enabled = b28;
-    if (time == 0) {
+    if (name == 0) {
         p->name[0] = 0;
     } else {
-        p->name[0] = time->v[0];
-        p->name[1] = time->v[1];
-        p->name[2] = time->v[2];
-        p->name[3] = time->v[3];
-        p->name[4] = time->v[4];
+        p->name[0] = name->v[0];
+        p->name[1] = name->v[1];
+        p->name[2] = name->v[2];
+        p->name[3] = name->v[3];
+        p->name[4] = name->v[4];
         p->name[5] = 0;
     }
     return slot;

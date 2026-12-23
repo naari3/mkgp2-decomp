@@ -6,7 +6,7 @@
 
 extern "C" {
 #include "game/clGame.h"
-int WrapInRange(int v, int lo, int hi);
+#include "game/WrapInRange.h"
 #include "game/Profiler.h"
 }
 
