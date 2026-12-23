@@ -1625,17 +1625,13 @@ void clGetCoinLine::Layout(float y) {
             digits[2].scaleX = 1.2f;
             digits[2].scaleY = 1.2f;
         } else if (flashTimer <= 30) {
-            /* fakematch (permuter): natural code is
-             *   float f = 1.0f - (flashTimer - 23) / 7.0f;
-             *   int v = (int)(300.0f * f);
-             * the assignment inside the cast gives the target's float regs. */
-            float f;
-            int v = (int)(300.0f * (f = 1.0f - (flashTimer - 23) / 7.0f));
+            float f = (flashTimer - 23) / 7.0f;
+            int v = (int)(300.0f * (1.0f - f));
             if (v > 0xFF) {
                 v = 0xFF;
             }
             a = v & 255;
-            float s = 0.2f * f + 0.8f;
+            float s = 0.2f * (1.0f - f) + 0.8f;
             digits[0].scaleX = s;
             digits[0].scaleY = s;
             digits[1].scaleX = s;
