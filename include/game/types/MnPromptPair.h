@@ -5,7 +5,8 @@
  * The pedal and steering-wheel prompts of a yes/no or message window, as
  * one 0xC-byte object of plain functions (game/MnPromptPair.cpp,
  * game/MnPromptPair.cpp). Users: clCSPartsYNWindow.c, PushPrompt.c.
- * The constructor is MnPromptPair_ctor (json-renamed).
+ * The constructor and destructor are linked as MnPromptPair_ctor and
+ * MnPromptPair_dtor (json-renamed).
  */
 struct clMnPedalSprTask;
 struct clMnHandleTask;
@@ -15,6 +16,7 @@ struct MnPromptPair {
     clMnPedalSprTask *pedal;
     clMnHandleTask *handle;
     MnPromptPair(int layer);
+    ~MnPromptPair();
 };
 
 extern "C" {
@@ -25,8 +27,6 @@ void MnPromptPair_ShowPedal(MnPromptPair *self);
 void MnPromptPair_ShowPedalAlt(MnPromptPair *self);
 void MnPromptPair_Draw(MnPromptPair *self);
 void MnPromptPair_Update(MnPromptPair *self);
-MnPromptPair *MnPromptPair_dtor(MnPromptPair *self, short flag);
-void MnPromptPair_ctor(MnPromptPair *self, int layer);
 }
 
 #endif /* GAME_TYPES_MNPROMPTPAIR_H */

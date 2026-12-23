@@ -8,7 +8,7 @@ const char *g_acLibVersion = "\nacLib Ver.0.76 Build:Feb  6 2007 22:36:18\n";
 }
 
 extern "C" int acLibUpdateMedia(void) {
-    ResetState *rs = Net_GetResetState();
+    NetResetState *rs = Net_GetResetState();
     int reset = 0;
     unsigned int error;
     switch (rs->kind) {

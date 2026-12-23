@@ -1,12 +1,8 @@
 #ifndef GAME_ACLIB_PRIVATE_H
 #define GAME_ACLIB_PRIVATE_H
 
-struct ResetState {
-    char pad00[0x18];
-    unsigned short kind;
-    char pad1A[2];
-    unsigned int error;
-};
+#include "triforce/net_reset_state.h"
+
 
 struct MediaConfig {
     int busy;
@@ -34,7 +30,7 @@ struct MediaRequestSlot {
 };
 
 extern "C" {
-ResetState *Net_GetResetState(void);
+NetResetState *Net_GetResetState(void);
 int sprintf(char *buf, const char *fmt, ...);
 void OSReport(const char *fmt, ...);
 void *memset(void *dst, int c, unsigned long n);

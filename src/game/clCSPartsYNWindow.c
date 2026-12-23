@@ -466,7 +466,7 @@ extern "C" void clCSPartsYNWindow_SetTimer(clCSPartsYNWindow *self, int v) {
 
 clCSPartsYNWindow::~clCSPartsYNWindow() {
     if (cd != 0) cd->Finish();
-    MnPromptPair_dtor(prompts, 1);
+    delete prompts;
     delete arrow;
 }
 clCSPartsYNWindow::clCSPartsYNWindow(int n) {

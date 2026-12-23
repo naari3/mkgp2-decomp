@@ -5646,7 +5646,11 @@ Writing the real member in the defining unit is a pure restoration:
 4. `extab_renumber.py --write`, `fix_at_keys.py`, reconfigure, clean build.
 
 Done: WarpDashMgr.cpp (WarpAutoRun), TransparentDraw.cpp (TDrawEntry),
-LObjList.cpp (LObjList). Found by matching rename values against plain
+LObjList.cpp (LObjList), Sprite.cpp (Sprite, 3 + 1), MnPromptPair.cpp (its
+two users now `delete` it), CollisionFile.cpp (destructor, with an inline
+`Free()` that the constructor's failure path shares). Users that call the
+old name directly (`X_Destroy(p, 1)`) can become `delete p` once the class
+declares the destructor and the user's json entry has the `__dt__` key. Found by matching rename values against plain
 definitions in another unit (43 hits); still open, by address:
 Object_DtorWithGXSync (clNormal3D.cpp), TerrainStepper_Dtor (StrPcb_988.c),
 Vec3c_Dtor (StrPcb.c), PathParticipantArray_Dtor (PathManager.cpp),
@@ -5660,10 +5664,9 @@ PcbConn_MarkDisabled (the class is a stand-in `TCPConnObject` in
 PCBCheck.c), LapBannerScene_Dtor, MemoryManager_TimedFreeIfActive and
 CardTaskPrintJob_InitStateVector (PrintState), ItemEffectBus_Init / _Dtor,
 RaceContextArray_Dtor (with RaceContextSlot's pair), clCSAnim_ctor,
-MnPromptPair_ctor, WeatherSystem_Init / _Dtor, DistanceSwitchList_Destroy,
-RainScreen_Dtor, ZProbe_Register, Sprite_Destroy / Sprite_CreateWithParams
-/ SpriteAnim_Create / Sprite_InitWithAnim, DisplayContext_Init / _Dtor,
-NamCamTexture_ctor, TexMgr_Init, CollisionFile_Destroy. The .c units need
+WeatherSystem_Init / _Dtor, DistanceSwitchList_Destroy,
+RainScreen_Dtor, ZProbe_Register, DisplayContext_Init / _Dtor,
+NamCamTexture_ctor, TexMgr_Init. The .c units need
 the C++ conversion first.
 
 ## A hand copy of a function inside its caller: count the statements (12-23)

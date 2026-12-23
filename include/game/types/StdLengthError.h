@@ -15,7 +15,7 @@ struct exception {
 namespace std {
 struct ErrorString {
     ClStr value;
-    ErrorString(const char *s) : value(AllocArray(strlen(s) + 1)) {
+    ErrorString(const char *s) : value((char *)AllocArray(strlen(s) + 1)) {
         strcpy(value.ptr, s);
     }
     ~ErrorString();

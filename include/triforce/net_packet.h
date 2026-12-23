@@ -12,4 +12,9 @@ typedef struct NetPacket {
     /* 0x08 */ u32 arg[6];
 } NetPacket;
 
+/* Device masks for Net_FindDevice and the request functions: bit 0 is
+ * always wanted, the sign bit searches from the last device (the network
+ * board) instead of the first. */
+#define NET_FIND_REVERSE 0x80000000
+
 #endif

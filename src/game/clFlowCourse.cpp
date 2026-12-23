@@ -226,9 +226,9 @@ static inline void SetWhiteAlpha(ResCtrl *ctrl, float a) {
 
 static inline int CourseCup(int i) {
     switch (i) {
-    case 0: return 7; case 1: return 1; case 2: return 8; case 3: return 2;
-    case 4: return 3; case 5: return 4; case 6: return 5; case 7: return 6;
-    default: return 1;
+    case 0: return CUP_YI; case 1: return CUP_MR; case 2: return CUP_DN; case 3: return CUP_DK;
+    case 4: return CUP_WC; case 5: return CUP_PC; case 6: return CUP_KP; case 7: return CUP_RB;
+    default: return CUP_MR;
     }
 }
 static inline void UpdatePreview(clFlowCourse *self, int selection) {
@@ -313,15 +313,15 @@ static inline void FlowSetSpritePosition(Sprite *sprite, float x, float y) {
 
 static inline int FlowCourseCup(int i) {
     switch (i) {
-    case 0: return 7;
-    case 1: return 1;
-    case 2: return 8;
-    case 3: return 2;
-    case 4: return 3;
-    case 5: return 4;
-    case 6: return 5;
-    case 7: return 6;
-    default: return 1;
+    case 0: return CUP_YI;
+    case 1: return CUP_MR;
+    case 2: return CUP_DN;
+    case 3: return CUP_DK;
+    case 4: return CUP_WC;
+    case 5: return CUP_PC;
+    case 6: return CUP_KP;
+    case 7: return CUP_RB;
+    default: return CUP_MR;
     }
 }
 
@@ -389,7 +389,7 @@ clFlowCourse::clFlowCourse() {
     if (g_gameMode == GAMEMODE_TA) SetSyncTarget(0x17); else SetSyncTarget(0x19);
     for (int i = 0; i < 18; i++) { slots[i].sprite = 0; slots[i].state = 0; }
     decided = 0; selection = 0; reverse = 0; nextFlow = -1;
-    state = 0; advance = 0; timer = 0; scrollX = (CourseZero);
+    state = STATE_INTRO; advance = 0; timer = 0; scrollX = (CourseZero);
     left = new Sprite(0x24, 1, 0);
     right = new Sprite(0x27, 1, 0);
     cupName = 0; exiting = 0; pageHintA = 0; pageHintB = 0;
@@ -528,7 +528,7 @@ extern "C" int clFlowCourse_Update(clFlowCourse *self) {
     if (self->advance) { self->state++; self->advance = 0; }
     self->timer++;
     switch (self->state) {
-    case 0:
+    case clFlowCourse::STATE_INTRO:
         if (self->timer == 1) CourseRows_SetState(self, 0, 1);
         if (self->timer == 6) CourseRows_SetState(self, 1, 1);
         if (self->timer == 10) CourseRows_SetState(self, 2, 1);
@@ -566,7 +566,7 @@ extern "C" int clFlowCourse_Update(clFlowCourse *self) {
             }
         }
         break;
-    case 1: {
+    case clFlowCourse::STATE_SELECT: {
         int previous = self->selection;
         if (CourseInput()) {
             InputState *in = CourseInput();
@@ -581,11 +581,11 @@ extern "C" int clFlowCourse_Update(clFlowCourse *self) {
             UpdatePreview(self, self->selection);
             UpdateArrows(self, courseArrows);
             if (previous == 7 && self->selection == 8) {
-                self->state = 98; self->timer = 0;
+                self->state = clFlowCourse::STATE_SCROLL_NEXT; self->timer = 0;
                 self->prevArrowShown = 0; self->nextArrowShown = 0;
             }
             if (previous == 8 && self->selection == 7) {
-                self->state = 99; self->timer = 0;
+                self->state = clFlowCourse::STATE_SCROLL_PREV; self->timer = 0;
                 self->prevArrowShown = 0; self->nextArrowShown = 0;
             }
             if (self->cupName) {
@@ -617,7 +617,7 @@ extern "C" int clFlowCourse_Update(clFlowCourse *self) {
                 SetCourseParams(params->cup, params->longRound, params->variant, self->reverse);
                 int zero = 0;
                 g_roundIndex = self->selection % 2 + (self->reverse ? 4 : zero);
-                if (g_gameMode == GAMEMODE_TA) self->nextFlow = 0x26; else self->decided = 1;
+                if (g_gameMode == GAMEMODE_TA) self->nextFlow = FLOW_TA_PLEASE; else self->decided = 1;
                 self->timeLeft = (CourseNegativeOne);
                 PlayDecideSE(); g_flowHintFade = -1;
                 self->prevArrowShown = 0; self->nextArrowShown = 0;
@@ -637,18 +637,18 @@ extern "C" int clFlowCourse_Update(clFlowCourse *self) {
                 if (banner->state == 3) { banner->state = 0; banner->timer = 0; }
                 self->advance = 1;
             } else {
-                self->state = 4;
+                self->state = clFlowCourse::STATE_DECIDED;
                 for (int i = 0; i < 18; i++)
                     if (i != self->selection) CourseRows_SetState(self, i, 7);
             }
         }
         break;
     }
-    case 2:
+    case clFlowCourse::STATE_VS_SYNC:
         SetSyncTarget(0x1A);
         if (IsSyncReached()) {
-            if (g_playerData.volumeFlag) self->nextFlow = 0x21;
-            else self->nextFlow = 0x22;
+            if (g_playerData.volumeFlag) self->nextFlow = FLOW_ITEM;
+            else self->nextFlow = FLOW_ROULETTE;
             CourseBanner *banner = self->banner;
             if (banner->state == 0 || banner->state == 1) {
                 banner->state = 2; banner->timer = 0;
@@ -665,7 +665,7 @@ extern "C" int clFlowCourse_Update(clFlowCourse *self) {
             self->timer = 0; self->advance = 1;
         }
         break;
-    case 3:
+    case clFlowCourse::STATE_VS_SHOW_PICK:
         if (self->timer < 5) break;
         if (self->timer == 5) {
             for (int i = 0; i < 18; i++) if (i != self->selected) CourseRows_SetState(self, i, 7);
@@ -694,10 +694,10 @@ extern "C" int clFlowCourse_Update(clFlowCourse *self) {
         if (self->timer == 120) {
             CourseRows_SetState(self, self->selected, 4);
             SetupExitSprites(self);
-            self->exiting = 1; self->timer = 0; self->state = 5;
+            self->exiting = 1; self->timer = 0; self->state = clFlowCourse::STATE_EXIT;
         }
         break;
-    case 4:
+    case clFlowCourse::STATE_DECIDED:
         if (self->timer <= 5 && self->leftFrame->alpha > (CourseZero)) {
             float a = (CourseOne) - (float)self->timer / (5.0f);
             self->leftFrame->alpha = a; self->rightFrame->alpha = a;
@@ -707,7 +707,7 @@ extern "C" int clFlowCourse_Update(clFlowCourse *self) {
             self->exiting = 1; self->advance = 1; self->timer = 0;
         }
         break;
-    case 5:
+    case clFlowCourse::STATE_EXIT:
         if (self->timer <= 5) {
             float a = (CourseOne) - (float)self->timer / (5.0f);
             self->map->alpha = a;
@@ -719,7 +719,7 @@ extern "C" int clFlowCourse_Update(clFlowCourse *self) {
             return self->nextFlow;
         }
         break;
-    case 98:
+    case clFlowCourse::STATE_SCROLL_NEXT:
         self->scrollX = -((32.0f) * (float)self->timer);
         {
             Sprite *sprite;
@@ -736,9 +736,9 @@ extern "C" int clFlowCourse_Update(clFlowCourse *self) {
         }
         if (self->leftFrame) self->leftFrame->x = (3.1e+02f) + self->scrollX;
         if (self->rightFrame) self->rightFrame->x = (9.6e+02f) + self->scrollX;
-        if (self->timer >= 20) { self->state = 1; UpdateArrows(self, courseArrows); }
+        if (self->timer >= 20) { self->state = clFlowCourse::STATE_SELECT; UpdateArrows(self, courseArrows); }
         break;
-    case 99:
+    case clFlowCourse::STATE_SCROLL_PREV:
         self->scrollX = (32.0f) * (float)self->timer + (-6.4e+02f);
         {
             Sprite *sprite;
@@ -755,7 +755,7 @@ extern "C" int clFlowCourse_Update(clFlowCourse *self) {
         }
         if (self->leftFrame) self->leftFrame->x = (3.1e+02f) + self->scrollX;
         if (self->rightFrame) self->rightFrame->x = (9.6e+02f) + self->scrollX;
-        if (self->timer >= 20) { self->state = 1; UpdateArrows(self, courseArrows); }
+        if (self->timer >= 20) { self->state = clFlowCourse::STATE_SELECT; UpdateArrows(self, courseArrows); }
         break;
     }
     if (self->left) {
@@ -1032,31 +1032,31 @@ void CourseSel_SetCourse(CourseSel *sel, int index) {
     ResCtrl_Clear(&sel->course);
     switch (cup) {
     case 0:
-        cupId = 7;
+        cupId = CUP_YI;
         break;
     case 1:
-        cupId = 1;
+        cupId = CUP_MR;
         break;
     case 2:
-        cupId = 8;
+        cupId = CUP_DN;
         break;
     case 3:
-        cupId = 2;
+        cupId = CUP_DK;
         break;
     case 4:
-        cupId = 3;
+        cupId = CUP_WC;
         break;
     case 5:
-        cupId = 4;
+        cupId = CUP_PC;
         break;
     case 6:
-        cupId = 5;
+        cupId = CUP_KP;
         break;
     case 7:
-        cupId = 6;
+        cupId = CUP_RB;
         break;
     default:
-        cupId = 1;
+        cupId = CUP_MR;
         break;
     }
     sel->course = GetCourseShortIdByCupAndMirror(cupId, index % 2);

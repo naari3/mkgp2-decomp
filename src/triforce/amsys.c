@@ -3,6 +3,8 @@
 #include <dolphin.h>
 #include <string.h>
 
+#include "triforce/net_packet.h"
+
 typedef struct AmCoinSlot {
     /* 0x0 */ u32 credits;
     /* 0x4 */ u32 bonus;
@@ -309,7 +311,7 @@ s32 AmSys_Update(void) {
         g_amSysNetChan = 0;
     case 6:
         if (g_amSysNetWaitTicks == 0) {
-            g_amSysNetChan = NetSys_RequestIp(0x80000000, 1);
+            g_amSysNetChan = NetSys_RequestIp(NET_FIND_REVERSE, 1);
             if (g_amSysNetChan == 0) {
                 s->state = 0;
                 break;
