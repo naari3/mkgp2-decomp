@@ -5,6 +5,7 @@
  * this unit's .rodata base, and the schemas' names share one string pool
  * (-rostr; the names of 8 bytes or less are this unit's .sdata2). The
  * decoders and the checksum keep C linkage. */
+#include "game/GameIds.h"
 #include "game/types/size_t.h"
 #include "game/types/PlayerData.h"
 #include "game/types/LegacyCardData.h"
