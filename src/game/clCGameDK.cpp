@@ -66,7 +66,7 @@ void DMAChannelManager_Init(void);
 #include "game/TransitionEffect.h"
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
-void *GetCourseDataPtr(void);
+#include "game/clGameMain.h"
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/clItemBoxManager.h"
 #include "game/auto_ONKARTHIT_block.h"

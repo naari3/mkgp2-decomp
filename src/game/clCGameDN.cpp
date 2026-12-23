@@ -68,7 +68,7 @@ void DMAChannelManager_Init(void);
 #include "game/TransitionEffect.h"
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
-void *GetCourseDataPtr(void);
+#include "game/clGameMain.h"
 struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 void ProcessSystemTick(int arg);
 void *GetRaceContextPtr(void);
