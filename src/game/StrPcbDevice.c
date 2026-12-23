@@ -73,7 +73,7 @@ const int g_strPcbEffectIds[4] = { 16, 80, 48, 112 };
 /* Output scale of the three intensity settings (weak, normal, strong). */
 const float g_strPcbIntensityScales[3] = { 0.0f, 0.5f, 1.0f };
 extern BackupData g_backupData;
-extern void AcLib_Update(void);
+#include "game/acLib.h"
 extern void Jvs_SendMainBoardId(void);
 /* The class part: constructor, destructor and accessors, written as C++. */
 
