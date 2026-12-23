@@ -30,7 +30,6 @@ struct HUD36 { unsigned char opaque[36]; HUD36(); };
 #include "game/types/KartDriver.h"
 #pragma cplusplus reset
 
-/* ---- JObj_IsForwardDotBelowThreshold.c ---- */
 #include "game/PathCursor.h"
 
 extern float *Object_GetJObjLocalMatrix(void *obj);
@@ -68,7 +67,6 @@ int JObj_IsForwardDotBelowThreshold(ForwardDotObj *o, Vec3 *from, Vec3 *to)
     return 0;
 }
 
-/* ---- JObj_SetExpressionByIndex.c ---- */
 /* JObj_SetExpressionByIndex @ 0x8003DDAC: show the face joint for the
  * requested expression and hide the other three. */
 
@@ -116,7 +114,6 @@ int JObj_SetExpressionByIndex(ExprObj *self, int index)
     return 1;
 }
 
-/* ---- AnimState_UpdateEquipped.c ---- */
 /* AnimState_UpdateEquipped @ 0x8003DF8C: pose the equipped item on the
  * kart (with its draw-in spin) and fire it when the equip timer hits 30. */
 
@@ -315,7 +312,6 @@ int AnimState_UpdateEquipped(KartDriver *kart)
     return 1;
 }
 
-/* ---- SetAnimState.c ---- */
 
 #include "game/types/KartDriver.h"
 
@@ -363,7 +359,6 @@ void SetAnimState(void *obj, int state, int param, unsigned char loop,
     }
 }
 
-/* ---- ItemHandler_Star.c ---- */
 /* ItemHandler_Star @ 0x8003E540: per-frame handler while the kart holds a
  * star; counts the star down and clears the held item when it runs out. */
 
@@ -405,7 +400,6 @@ int ItemHandler_Star(KartDriver *kart, void *input)
     return 1;
 }
 
-/* ---- KartItem_TickEffectStage_a.c ---- */
 /* KartItem_TickEffectStage_a @ 0x8003E694: runs the repeating stage timer
  * of the held item effect, clearing the item when its uses run out. */
 
@@ -452,7 +446,6 @@ int KartItem_TickEffectStage_a(KartDriver *kart)
     return 1;
 }
 
-/* ---- ItemHandler_Shell.c ---- */
 /* ItemHandler_Shell @ 0x8003E8BC: shell hit handler; waits out the initial
  * spin, then runs the stage timer like KartItem_TickEffectStage_a. */
 
@@ -509,7 +502,6 @@ int ItemHandler_Shell(KartDriver *kart)
     return 1;
 }
 
-/* ---- KartItem_TickEffectStage_b.c ---- */
 /* KartItem_TickEffectStage_b @ 0x8003EB20: runs the repeating stage timer
  * of the held item effect, playing the hit sound for item kinds 4/5
  * and clearing the item when its uses run out. */
@@ -572,7 +564,6 @@ int KartItem_TickEffectStage_b(KartDriver *kart)
     return 1;
 }
 
-/* ---- KartItem_TickStunStateMachine.c ---- */
 /* KartItem_TickStunStateMachine @ 0x8003ED8C: steps the stun of the held
  * item effect and clears the item once the stun has run its course. */
 
@@ -608,7 +599,6 @@ int KartItem_TickStunStateMachine(KartDriver *kart)
     return 1;
 }
 
-/* ---- KartItem_TickTrailingFx.c ---- */
 /* KartItem_TickTrailingFx @ 0x8003EF20: steps the held item effect and keeps
  * its trailing sound effect following the kart until the item is cleared. */
 
@@ -668,7 +658,6 @@ int KartItem_TickTrailingFx(KartDriver *kart)
     return 1;
 }
 
-/* ---- RenderObj_CleanupItem.c ---- */
 /* RenderObj_CleanupItem @ 0x8003F13C: once the held item effect has run
  * long enough, hand it to the ISE cleanup and clear the held item. */
 
@@ -702,7 +691,6 @@ int RenderObj_CleanupItem(KartDriver *kart, void *arg)
     return 1;
 }
 
-/* ---- KartItem_BroadcastParamToCarAndISE.c ---- */
 #include "game/types/KartDriver.h"
 
 extern void *GetPlayerCarObject(void *item);
@@ -730,7 +718,6 @@ void KartItem_BroadcastParamToCarAndISE(KartDriver *item, int param)
     }
 }
 
-/* ---- KartItem_Fields.c ---- */
 /*
  * Small KartItem / RenderObj field accessors, 0x8003F364..0x8003F418.
  */
@@ -781,7 +768,6 @@ void KartItem_SetParticipantIndex(KartDriver *obj, int value)
     obj->participantIndex = value;
 }
 
-/* ---- KartItem_RankSlot.c ---- */
 /*
  * Kart rank-slot registration, 0x8003F418..0x8003F518.
  */
@@ -811,7 +797,6 @@ int KartMovement_CalcFinishPosition(KartDriver *kart, unsigned char finished) {
     return kart->rank;
 }
 
-/* ---- KartMovement.c ---- */
 #include "game/types/KartDriver.h"
 
 /* The kart's movement side is the KartDriver itself. */
@@ -820,13 +805,11 @@ void KartMovement_SetRemainingLaps(KartDriver *km, int laps) {
     km->lap = (laps < 0) ? 0 : laps;
 }
 
-/* ---- KartMovement_GetVelocityMagnitude.c ---- */
 
 float KartMovement_GetVelocityMagnitude(KartDriver *km) {
     return Vec3_Magnitude((Vec3 *)km->velocity);
 }
 
-/* ---- KartItem_IsAtStartSlot.c ---- */
 /* Merged from 2 per-TU views by tools/struct_merge.py: members are
  * the ones some TU accesses; the size is the largest any view declared. */
 
@@ -854,7 +837,6 @@ int KartItem_IsAtStartSlot(KartDriver *kart) {
     return 1;
 }
 
-/* ---- KartItem_TriggerStateAction.c ---- */
 #include "game/types/KartDriver.h"
 
 
@@ -863,7 +845,6 @@ void KartItem_TriggerStateAction(KartDriver *item) {
     HomingMarker_Update(item->driver_29C);
 }
 
-/* ---- KartMovement_CanReceiveItem.c ---- */
 #include "game/types/KartDriver.h"
 
 /* The kart's movement side is the KartDriver itself. */
@@ -883,7 +864,6 @@ unsigned int GetAnimState(KartDriver *km) {
     return km->currentState;
 }
 
-/* ---- KartItem_CancelAndQueueDefault.c ---- */
 /*
  * Cancel the held item and queue the default animation, 0x8003F668..0x8003F77C.
  */

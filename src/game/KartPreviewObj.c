@@ -1,4 +1,3 @@
-/* ---- KartPreview_Draw.c ---- */
 /* KartPreview_Draw: draws the preview kart, its driver model and the optional
  * attachment bound to a joint of the driver. */
 #include "game/types/HSD_JObj.h"
@@ -57,7 +56,6 @@ void KartPreview_Draw(KartPreview *self)
     }
 }
 
-/* ---- KartPreviewObj.c ---- */
 #pragma cplusplus on
 #include "game/miyazakishare/DListUtil.h"
 /*
