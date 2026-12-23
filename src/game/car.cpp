@@ -1,4 +1,5 @@
 #include <vector>
+#include "game/GameIds.h"
 #include "game/TornadoEffect.h"
 #include <list>
 #include "game/types/c_region.h"
@@ -426,7 +427,9 @@ extern unsigned int __vt__Q23std11logic_error[];
 extern unsigned int __vt__Q23std9exception[];
 /* the unit's first .data object (0x803F75D0) */
 short CarObject_HandleItemEffect_data_803F75D0[14] = {
-    0x24, 0x26, 0x25, 0x0C, 0x14, 0x0D, 0x11, 0x18, 0x13, 0x27, 0x0F, 0x8B, 0x91, 0
+    ITEM_STAR, ITEM_SPECIAL_COIN_M, ITEM_SPECIAL_COIN_L, ITEM_CAKE, ITEM_NIKU,
+    ITEM_NINNIKU, ITEM_MELON, ITEM_GENKI_KINOKO, ITEM_OISII_BANANA, ITEM_FAIRY,
+    ITEM_MONSTER_ESA, ITEM_EIYO_DRINK, ITEM_MAME_DRINK, 0
 };
 
 /* --- function index (107 fns, .text 0x8004A238..0x80052F20) ---
@@ -1006,16 +1009,16 @@ static const ItemCatEntry12 sTornadoItems[1] = {
 static const ItemCatEntry16 sBossGrabItems[1] = {
     {107, 60, -1, -1},
 };
-/* element type read off the values (all small integers), not from code */
+/* The items CarObject::HandleItemEffect takes on (321 and 322 have no names yet). */
 static const int CarObject_HandleItemEffect_rodata_802ED94C[38] = {
-    23, 36, 21, 31, 30, 32, 22, 16,
-    14, 40, 38, 37, 12, 20, 13, 17,
-    24, 19, 33, 39, 15, 25, 321, 27,
-    26, 322, 28, 29, 35, 34, 82, 155,
-    139, 145, 153, 140, 157, 154
+    ITEM_DASH_KINOKO, ITEM_STAR, ITEM_PRINCESS_DRINK, ITEM_SHELL_BODY, ITEM_WARIO_CAR, ITEM_TAMAGO_BODY, ITEM_MIRACLE_KINOKO, ITEM_STAR_BANANA,
+    ITEM_POWER_ESA, ITEM_MONSTER_SHIELD, ITEM_SPECIAL_COIN_M, ITEM_SPECIAL_COIN_L, ITEM_CAKE, ITEM_NIKU, ITEM_NINNIKU, ITEM_MELON,
+    ITEM_GENKI_KINOKO, ITEM_OISII_BANANA, ITEM_REIKONKA, ITEM_FAIRY, ITEM_MONSTER_ESA, ITEM_KYODAIKA_KINOKO, 321, ITEM_NURUNURU_KINOKO,
+    ITEM_KYUUSYUU_KINOKO, 322, ITEM_TOUMEI_KINOKO, ITEM_HEAVY_KINOKO, ITEM_HANSYA_SHIELD, ITEM_SHIELD, ITEM_HIGH_BEAM, ITEM_BANANA_TRAIN,
+    ITEM_EIYO_DRINK, ITEM_MAME_DRINK, ITEM_SUPER_STAR, ITEM_UNIBO, ITEM_PUMP, ITEM_MAGNET
 };
-static const unsigned int KartItem_ApplyImpactReflectAndDampVelocity_rodata_802ED9E4[4] = {
-    0x0000009B, 0x0000008C, 0x0000009D, 0x0000009A,
+static const unsigned int sNoReflectItems[4] = {
+    ITEM_BANANA_TRAIN, ITEM_UNIBO, ITEM_PUMP, ITEM_MAGNET,
 };
 static const unsigned int KartItem_PerFrameStep_rodata_802ED9F4[3] = {
     0x00000000, 0x00000000, 0x00000000,
@@ -1616,7 +1619,7 @@ void clCarObject::PlaySE09() { /* 0x8004B118 size:0x28  PlaySE09__11clCarObjectF
 C_REGION_END
 /* Respond (the item box hit) reflects unless the lane runs one of four items. */
 static inline unsigned char KartItem_IsReflectLane(const ItemSecondaryLane *sec) {
-    const unsigned int *t = KartItem_ApplyImpactReflectAndDampVelocity_rodata_802ED9E4;
+    const unsigned int *t = sNoReflectItems;
     int i;
     for (i = 0; i < 4; i++) {
         if (sec->itemId == (int)t[i]) return 0;
