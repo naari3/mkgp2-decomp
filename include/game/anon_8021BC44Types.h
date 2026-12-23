@@ -212,7 +212,7 @@ extern char lbl_806DB138[8];
 extern TaEntry g_taRaceRecord;
 extern PlayerData g_playerData;
 extern clTimerDisp *g_flowCardFader;
-extern void *g_flashFx;
+#include "game/types/FlashFx.h"
 extern float g_totalRaceTime;
 extern int g_reverseRoundFlag;
 extern int g_longRoundFlag;
@@ -249,8 +249,6 @@ void TextRow_SetAlpha(TextRow *row, int alpha);
 void TextRow_Layout(TextRow *row);
 void TextRow_AddText(TextRow *row, const char *text, unsigned char r, unsigned char g, unsigned char b, float spacing);
 void TextRow_Draw(TextRow *row);
-void FlashFx_Hide(void *fx);
-void FlashFx_Show(void *fx);
 void clTimerDisp_SetTime(clTimerDisp *w, float t);
 void SpritePairOwner_Tick(SpritePairOwner *p);
 void SpritePairOwner_Reset(SpritePairOwner *p);

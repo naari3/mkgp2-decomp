@@ -18,8 +18,7 @@ struct HudEnterView {
 extern "C" {
 extern int g_cupId, g_roundIndex;
 extern unsigned char g_raceEnded, g_continueChosen;
-extern void *g_flashFx;
-void FlashFx_FadeOut(void *); void FlashFx_Show(void *); void FlashFx_Hide(void *); void FlashFx_Restart(void *);
+#include "game/types/FlashFx.h"
 void *ItemDisplay_GetOrCreate(); void ItemDisplay_Stop(void *);
 clSceneInterface *clCSSceneAccolade_Create(); clSceneInterface *clCSSceneGetTitle_Create(); clSceneInterface *clCSSceneCoinMilage_Create(); clSceneInterface *clCSSceneGetRace_Create(); clSceneInterface *clRsContinueGP_Create(); clSceneInterface *clCSSceneEnding_Create(int);
 void SetTableVariant(int); unsigned char has_title_changed();

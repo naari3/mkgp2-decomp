@@ -517,6 +517,12 @@ clCSPartsPlatform_Spawn	Spawn__17clCSPartsPlatformFii
 clMnCardInfo_CopyName	CopyName__12clMnCardInfoFPv
 clMnCardInfo_IncCardCheckCount	IncCardCheckCount__12clMnCardInfoFv
 clMnCardInfo_Reset	Reset__12clMnCardInfoFv
+FlashFx_Draw	Draw__7FlashFxFv
+FlashFx_FadeOut	FadeOut__7FlashFxFv
+FlashFx_Hide	Hide__7FlashFxFv
+FlashFx_Restart	Restart__7FlashFxFv
+FlashFx_Show	Show__7FlashFxFv
+FlashFx_Update	Update__7FlashFxFv
 ```
 
 ## Kept as they are (12-23)
