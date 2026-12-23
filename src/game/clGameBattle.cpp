@@ -221,7 +221,7 @@ unsigned char ItemSelect_GetSlotItemId(ItemSelect*, int);
 void SetCourseScene3D(clCamera*);
 void HUD_SetTotalLaps(RaceHud*, int);
 void CourseBgm_Load();
-void PreloadEffectResources(int);
+#include "game/PreloadEffectResources.h"
 void PreloadItemResources(int);
 int Item_GetResourceId(int);
 #include "game/SpriteHandle.h"

@@ -208,7 +208,7 @@ unsigned char *GetKartSlotKartVariant(int slot);
 #include "game/ItemSelect.h"
 void SetCourseScene3D(clCamera *scene);
 void CourseBgm_Load(void);
-void PreloadEffectResources(int set);
+#include "game/PreloadEffectResources.h"
 void PreloadItemResources(int item);
 #include "game/clEnemyParam.h"
 int *AI_GetItemList(void *param, int mode, int cup, int round, int index);
