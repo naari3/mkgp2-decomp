@@ -27,6 +27,7 @@
 #include "game/SmoothingPrivate.h"
 
 #include "game/EnemyRunInitPrivate.h"
+#include "game/types/clEnemyRunInterface.h"
 #include "game/clGame.h"
 
 /* The collision header exposes the shared zero 0x806DA42C as mutable. The
@@ -59,66 +60,6 @@ extern "C" {
 #include "game/clEnemyParam.h"
 }
 
-class clEnemyRunInterface {
-public:
-    clEnemyRunInterface(int owner, int driver, int kart, int pathIndex, int character);
-    virtual ~clEnemyRunInterface();
-    virtual float CalcSteering(float input);
-
-    VHolder<EnemyRunPath> path;
-    int ownerId,driverId,kartId,pathId,characterId;
-    char reserved1C[0x30];
-    PhysicsCollisionVec position,previous;
-    unsigned char active;
-    char reserved65[3];
-    float speed,minimumSpeed,targetMinimumSpeed,maximumSpeed,targetMaximumSpeed,yaw,roll,matrixYaw;
-    unsigned char enabled;
-    char reserved89[3];
-    float angularVelocity,yawBias,turnStep,slipStrength;
-    unsigned char avoidanceEnabled,avoiding;
-    char reserved9E[2];
-    int cooldown;
-    unsigned char grounded,spinning; /* spinning: set by PhysicsState_StartSpin */
-    char reservedA6[2];
-    PhysicsCollisionVec vectorA8,vectorB4;
-    int collisionTimer,itemHitMode,unusedC8;
-    PhysicsCollisionVec push,collision;
-    EnemyRunMatrix world;
-    void *collidedObject;        /* 0x124: set by PhysicsState_SetCollidedObject */
-    void *collidedKart;          /* 0x128: render object of the kart hit this frame */
-    PhysicsCollisionVec vector12C;
-    unsigned char wallHit;       /* 0x138 */
-    char reserved139[3];
-    float scale,lateralPosition,lateralWander;
-    int wanderTimer,avoidanceMode,avoidanceTimer;
-    float runChanceRate;
-    int runChanceFrames;
-    float avoidanceOffset;
-    int selectedPath,previousSelectedPath;
-    float unused168;
-    unsigned char airborne;
-    char reserved16D[3];
-    PhysicsPlainVec targetPosition,velocity;
-    unsigned char warped;
-    char reserved189[3];
-    int currentPath,previousPath;
-    float pathBlend;
-};
-
-class clEnemyRunType1 : public clEnemyRunInterface {
-public:
-    clEnemyRunType1(int owner, int driver, int kart, int pathIndex, int character);
-    virtual ~clEnemyRunType1() {}
-    virtual float CalcSteering(float input);
-};
-
-class clEnemyRunType2 : public clEnemyRunInterface {
-public:
-    clEnemyRunType2(int owner, int driver, int kart, int pathIndex, int character);
-    virtual ~clEnemyRunType2();
-    virtual float CalcSteering(float input);
-};
-
 extern "C" {
 extern const float lbl_806DA530, lbl_806DA534, lbl_806DA538, lbl_806DA53C, lbl_806DA540, lbl_806DA544, lbl_806DA548;
 float g_enemySpeedDeltaLimit = lbl_806DA530;
@@ -136,10 +77,10 @@ float g_enemyType2SteerGain = lbl_806DA548;
 extern "C" PhysicsPlainVec EnemyRun_BaseInit_rodata_803BDD58;
 
 /* 0x801F0644 */
-clEnemyRunInterface::clEnemyRunInterface(int owner,int driver,int kart,int pathIndex,int character) {
-    path.Reset(new EnemyRunPath(owner,kart));
-    ownerId=owner;
-    driverId=driver;
+clEnemyRunInterface::clEnemyRunInterface(KartDriver *owner,TornadoEffect *tornado,int kart,int pathIndex,int character) {
+    path.Reset(new PathFollower(owner,kart));
+    this->owner=owner;
+    this->tornado=tornado;
     kartId=kart;
     pathId=pathIndex;
     active=1;
@@ -224,8 +165,8 @@ clEnemyRunInterface::clEnemyRunInterface(int owner,int driver,int kart,int pathI
 
 /* 0x801F05A8 */
 clEnemyRunInterface::~clEnemyRunInterface() {
-    driverId = 0;
-    ownerId = 0;
+    tornado = 0;
+    owner = 0;
 }
 
 /* 0x801EFFA4..0x801F05A8 (was KartPhysics_UpdateSmoothing.cpp) */
@@ -1564,9 +1505,9 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
         }
     }
     if (!hit) return 0;
-    void *render = (void *)self->ownerId;
-    ItemEffectBus *effects = ((KartDriver *)render)->itemBus;
-    void *reaction = (void *)self->driverId;
+    KartDriver *render = self->owner;
+    ItemEffectBus *effects = render->itemBus;
+    TornadoEffect *reaction = self->tornado;
     unsigned long long flags = effects->mask;
     /* fakematch (branch layout): switching on the byte preserves the mask
      * result in r5 across the join in GC/1.3.2.
@@ -1607,7 +1548,7 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
 /* 0x801ECB04..0x801ECB88 (was fn_801ECB04.c) */
 namespace unit_fn_801ECB04 {
 extern "C" {
-extern void SetAnimSpin(int obj);
+extern void SetAnimSpin(KartDriver *obj);
 extern const float lbl_806DA46C;
 
 
@@ -1621,7 +1562,7 @@ void PhysicsState_StartSpin(clEnemyRunInterface *self) {
         }
         if (!busy) {
             self->spinning = 1;
-            SetAnimSpin(self->ownerId);
+            SetAnimSpin(self->owner);
             self->vectorA8.y = lbl_806DA46C;
             self->vectorB4.x = constView::lbl_806DA42C;
             self->vectorB4.y = constView::lbl_806DA42C;
@@ -1923,8 +1864,8 @@ int PhysicsState_GetWaypointIndex(const Holder_801EC698 *self) {
 
 
 /* 0x801EC65C */
-clEnemyRunType1::clEnemyRunType1(int owner, int driver, int kart, int pathIndex, int character)
-    : clEnemyRunInterface(owner, driver, kart, pathIndex, character) {}
+clEnemyRunType1::clEnemyRunType1(KartDriver *owner, TornadoEffect *tornado, int kart, int pathIndex, int character)
+    : clEnemyRunInterface(owner, tornado, kart, pathIndex, character) {}
 
 /* 0x801EC5A4 */
 float clEnemyRunType1::CalcSteering(float scale) {
@@ -1950,8 +1891,8 @@ float clEnemyRunType1::CalcSteering(float scale) {
 }
 
 /* 0x801EC568 */
-clEnemyRunType2::clEnemyRunType2(int owner, int driver, int kart, int pathIndex, int character)
-    : clEnemyRunInterface(owner, driver, kart, pathIndex, character) {}
+clEnemyRunType2::clEnemyRunType2(KartDriver *owner, TornadoEffect *tornado, int kart, int pathIndex, int character)
+    : clEnemyRunInterface(owner, tornado, kart, pathIndex, character) {}
 
 /* 0x801EC4B0 */
 float clEnemyRunType2::CalcSteering(float input) {

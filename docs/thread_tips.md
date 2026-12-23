@@ -5880,10 +5880,12 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   (clCSAnim) in ItemShowcase.cpp; TweenI (clIntCounter), SpriteAnimParamBlock
   (SpriteAnimHandle), BootCardManager (CardTaskManager), RankingDriver and
   RankingDriverSlot (KartDriver, AIOwn<KartDriver>), ResultDriver
-  (KartDriver), DemoDriver pointers (KartDriver) by lane 2.
-- Open on 12-23 (unit: stand-in -> real): clEnemyRunInterface EnemyRunPath
-  -> PathFollower; clEnemyThink AISteering -> SteerMgr, AIAux ->
-  DriveBehavior, AIRun1/2 -> clEnemyRunType1/2; KartMovement CarElem ->
+  (KartDriver), DemoDriver pointers (KartDriver), clEnemyRunInterface
+  EnemyRunPath (PathFollower, whose destructor was PathUser801DC29C),
+  clEnemyThink AIRun1/2 (clEnemyRunType1/2, now in
+  game/types/clEnemyRunInterface.h) by lane 2.
+- Open on 12-23 (unit: stand-in -> real): clEnemyThink AISteering ->
+  SteerMgr, AIAux -> DriveBehavior; KartMovement CarElem ->
   SpecialFaceVec, MovementState -> CarTrivial; clFlowTaPlease
   C8PromptHolder, ContinueScene / BattleContinueScene / clMnCardT01
   CoinPromptHolder -> FlowChildOwner; StrPcbDevice /
@@ -7507,9 +7509,6 @@ a block that ends where its range ends.
 - Sci2Card_Tick: its only caller is BootDispatcher, and game/types/Sci2Card.h
   does not compile there (Sci2Port.h needs AmUart_* declarations);
   Sci2Card_Singleton_Get is `void *` in about ten units, two of them C.
-- PathFollower_*: clEnemyRunInterface holds an EnemyRunPath stand-in built
-  with `(int owner, int kart)` where PathFollower takes `(KartDriver *, int)`,
-  and its follower pointer is `void *`.
 - ItemSelect_*, ItemStateGuard_*: car.cpp (lane 1) calls them through views.
 - clItemBoxManager Draw/Update/RegisterResponder/UnregisterResponder: the
   class holds two std::list members, so moving it to clItemBoxManager.h

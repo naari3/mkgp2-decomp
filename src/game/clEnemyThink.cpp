@@ -50,7 +50,7 @@ public:
     AIOwn<TornadoEffect> tornado;             /* 0x14 */
     AIOwn<KartAudioChannel> audio;                 /* 0x18 */
     AIOwn<CollisionObject> extra;                 /* 0x1C */
-    AIOwn<AIRun> run;                     /* 0x20 */
+    AIOwn<clEnemyRunInterface> run;                     /* 0x20 */
     AIOwn<clEnemyItemInterface> item;     /* 0x24 */
     AIOwn<SteerMgr> steering;           /* 0x28 */
     AIOwn<AIAux> aux;                     /* 0x2C */
@@ -315,9 +315,9 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int arg)
     int cup = g_cupId;
     KartTuningEntry *tuning = GetKartTuningEntry(GetEnemyParam(), cup, round, id);
     if (tuning->runType % 2 == 1)
-        run.reset(new AIRun2(driver.p, tornado.p, kartId, pathId, characterId));
+        run.reset(new clEnemyRunType2(driver.p, tornado.p, kartId, pathId, characterId));
     else
-        run.reset(new AIRun1(driver.p, tornado.p, kartId, pathId, characterId));
+        run.reset(new clEnemyRunType1(driver.p, tornado.p, kartId, pathId, characterId));
     if (IsTimerModeEnabled() == 1)
         item.reset(new clEnemyItemDegu(driver.p, tornado.p, kartId, characterId));
 }
