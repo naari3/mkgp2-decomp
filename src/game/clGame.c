@@ -3159,7 +3159,7 @@ CourseObject g_dnStadiumChallengeObjects[9] = {
     { 0, { 0 }, -1.0f, -1.0f, 0, 0, "DNA_airship_as.dat", "DN_stadium_DNA_all_joint" },
     { 0 },
 };
-void *g_courseCoinTables[8][2][2][2] = {
+CoinSpawn *g_courseCoinTables[8][2][2][2] = {
     g_mrHighwayShortCoins, g_mrHighwayShortCoinsClass2, g_mrHighwayShortRevCoins, g_mrHighwayShortRevCoinsClass2,
     g_mrHighwayLongCoins, g_mrHighwayLongCoinsClass2, g_mrHighwayLongRevCoins, g_mrHighwayLongRevCoinsClass2,
     g_dkJungleShortCoins, g_dkJungleShortCoinsClass2, g_dkJungleShortRevCoins, g_dkJungleShortRevCoinsClass2,
@@ -5827,7 +5827,7 @@ void *GetCourseBgmEntry(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].itemBoxes[g_courseVariantIdx];
 }
 
-void *GetCoinSpawnTable(void)
+CoinSpawn *GetCoinSpawnTable(void)
 {
     int cup = g_cupId - 1;
     int cc = g_ccClass == CCCLASS_150;
