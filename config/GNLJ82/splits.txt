@@ -1213,6 +1213,7 @@ game/DrawEffectPool.cpp:
 	.text       start:0x800AF4F8 end:0x800AFDB4
 	.data       start:0x80419FB8 end:0x8041A000
 	.bss        start:0x805DF468 end:0x80618C68
+	.sbss       start:0x806D14A8 end:0x806D14B0
 	.sdata2     start:0x806D4FD8 end:0x806D4FF8
 
 game/VfxSlot.c:

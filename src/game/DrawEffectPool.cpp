@@ -149,7 +149,7 @@ void DrawEffect_TickAndCull(void)
 /* Pool shutdown: release every slot, then the model manager. */
 extern "C" { void TireSprite_Release();
 void TireSprite_Load(void);
-extern clNormal3DNodeManager *g_normal3DWrapMgr; }
+clNormal3DNodeManager *g_normal3DWrapMgr; }
 extern "C" void VfxSlotMgr_Shutdown() {
     for(int i=0;i<512;++i) {
         DrawEffect *slot=&g_drawEffectSlots[i];
