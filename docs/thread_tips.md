@@ -6074,14 +6074,16 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   When a function reloads a field every time round a loop, or stores
   between loads, under a `const T *` parameter: drop the const before
   anything else.
-- Two units still need another compiler (unmarked settings fakematches):
-  - CarBodyDamage.cpp (GC/2.0): its six `__restrict` are the same kind of
-    device. Without them and under GC/2.6 ItemEffect_BossGrab matches;
-    ExplosionTumble_Init (1768 bytes for 1736) and
-    ItemEffectImpact_TryArmInit (1676 for 1644) do not: the target copies
-    the pose matrix twice with the loads running one ahead of the stores
-    and reuses the loaded values for the second copy, which the per-element
-    loops here do not give.
+- CarBodyDamage.cpp (was GC/2.0) is the mirror image: its six
+  `__restrict` stood in for const. ExplosionTumble_Init and
+  ItemEffectImpact_TryArmInit copy the pose matrix twice and keep
+  pose[8..15] in registers for the second copy, which GC/2.6 does when
+  the pose is `const FxMatrix *`; the registers of those eight values
+  (f10..f2, not f13..f6) only come out when the vector parameters are
+  const too. ItemEffect_BossGrab needs neither. What counts is the
+  constness of the function's own parameter: a helper inline that takes
+  `const T *` changes nothing when the caller's pointer is not const.
+- One unit still needs another compiler (unmarked settings fakematch):
   - PlayerData_AllCupsCleared3rd.c (GC/1.2.5n): the target's unrolled loop
     steps the pointer (`lbz 443(r3); addi r3,r3,1` eight times), GC/2.6
     folds the offsets (200 bytes for 224). Tried: `*r++`, `r++` in the

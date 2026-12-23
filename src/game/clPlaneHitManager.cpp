@@ -227,7 +227,16 @@ extern "C" unsigned char SpecialFaceMesh_Raycast(clPlaneHitManager *self,
     float endY, endX, startZ, startY, startX, endZ;
     float directionStartZ, directionStartY, directionStartX;
     /* fakematch: preserve MWCC's separate reads for the stored start and ray direction.
-     * natural: copy the endpoints and subtract the two input vectors. */
+     * natural: copy the endpoints and subtract the two input vectors.
+     * The target reads `to` once and every component of `from` twice,
+     * and it keeps the dead `delta = to` stores: under GC/2.6 that is a
+     * const `to`, a non-const `from` and stores made through a pointer
+     * in between. Tried 12-23, sizes for 396: plain member-wise code with
+     * any mix of const, 384 (one read of `from`); the subtraction in an
+     * inline writing through a pointer, with exactly one of the inputs
+     * const, 396 but in another order (37 words); the same with the
+     * difference computed first into a temporary, 400; a helper filling
+     * the whole segment through a pointer, 384. */
     const volatile Vec3f &sampledEnd = *to;
     const volatile Vec3f &sampledStart = *from;
     endZ = to->z;
