@@ -25,6 +25,11 @@ struct NokoNoko {
     NokoNoko(Vec *pos);
     void Update();
     ~NokoNoko() {}
+    void SetModel(int model);
+    void TurnBack();
+    void Draw();
+    void SpawnHitEffect();
+    unsigned char TryHit(Vec *pos, float r, Vec *out);
 #endif
 };
 
