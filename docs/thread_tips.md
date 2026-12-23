@@ -5688,6 +5688,15 @@ the C++ conversion first.
   the new numbers with `objdump -t` on the raw object (section and offset
   against the target object) and edit the four keys by hand.
 
+- 12-23, ItemSelect.cpp: the struct starts with the kart's start slot and
+  the ten slots are `{ itemId, uses }` pairs from 0x04 (the old view had the
+  pairs from 0x00 as `{ uses, itemId }`, so a slot's count was written
+  `slots[i + 1].uses`). With that layout ItemSelect_AddSlotItem and the
+  constructor are plain `for` loops over `self->slots[i]`; the cursor and
+  `arr` locals went away. Sign to look for elsewhere: a store to
+  `x[i + 1].field` next to `x[i].other`, or a constructor argument stored
+  through a cast into the first array element.
+
 ## A hand copy of a function inside its caller: count the statements (12-23)
 
 - extlib.cpp: GXChannel's constructor carried a 60-line `BindInline` copy of
