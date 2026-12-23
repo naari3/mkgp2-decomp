@@ -11,7 +11,7 @@ extern const int g_nextRaceCountdownFrames = lbl_806DA85C;
 
 void clCSSceneNextRaceBT::Draw() {
     waiter->Draw();
-    FlowPanel_Draw(panel);
+    panel->Draw();
     TextRenderer_Draw(TextRenderer_GetInstance(), text->tm(), 1);
     prompt->Draw();
     list->Draw();
@@ -76,7 +76,7 @@ void clCSSceneNextRaceBT::Update() {
             t0 = OSGetTime();
             time = 0.0f;
             state = 3;
-            FlowPanel_Close(panel);
+            panel->Close();
             if (g_localPcbRole != 0) {
                 g_continueAsBattleGuest = 1;
             } else {
@@ -104,7 +104,7 @@ void clCSSceneNextRaceBT::Update() {
                 state = 3;
                 time = 0.0f;
                 t0 = 0;
-                FlowPanel_Close(panel);
+                panel->Close();
             } else {
                 SetInput(1);
                 state = 1;
@@ -156,7 +156,7 @@ void clCSSceneNextRaceBT::Update() {
         }
         TexMgr_SetPos(text->tm(), scroll, 320.0f);
         waiter->Update();
-        FlowPanel_Update(panel, 0);
+        panel->Update(0);
         box->Cull();
         prompt->Tick();
         list->Update();
@@ -187,7 +187,7 @@ clCSSceneNextRaceBT::~clCSSceneNextRaceBT() {
         text = 0;
     }
     if (panel) {
-        FlowPanel_Destroy(panel, 1);
+        delete panel;
         panel = 0;
     }
     if (box) {
@@ -228,9 +228,9 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     waiter->SetLayer(1);
     panel = new FlowPanel;
     clFlowKart_SetupTextLayout(panel, 0xE);
-    FlowPanel_SetPos(panel, 320.0f, 180.0f);
+    panel->SetPos(320.0f, 180.0f);
     panel->autoClose = 0;
-    FlowPanel_SetLayer(panel, 1);
+    panel->SetLayer(1);
     ResCtrl rc;
     rc.resId = 0x157C;
     rc.Show(320.0f, 320.0f, 1.0f);

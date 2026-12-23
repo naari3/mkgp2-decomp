@@ -171,7 +171,7 @@ extern "C" inline void CardEntry_TickAccepted(CardEntry *self) {
 
 extern "C" inline void CardEntry_Finish(CardEntry *self) {
     ChoicePanel_Close(self->panel.p);
-    FlowPanel_Close(self->msg.p);
+    self->msg.p->Close();
     if (self->withItems == 0) {
         FlowGuide_Close();
     } else {
@@ -252,7 +252,7 @@ extern "C" inline void CardEntry_Update(CardEntry *self) {
     if (self->state != 1) {
         ChoicePanel_Update(self->panel.p, 0, 0);
     }
-    FlowPanel_Update(self->msg.p, GetInput()->held == 1);
+    self->msg.p->Update(GetInput()->held == 1);
     CoinCounter_Draw(self->credit.p);
     if (self->withItems == 0) {
         FlowTimer_Set(self->timeLeft);
@@ -288,7 +288,7 @@ extern "C" inline void CardEntry_Draw(CardEntry *self) {
         DRAW_CARD_ERROR(self->errTex, self->errCode, self->errCode != 0)
     } else {
         ChoicePanel_Draw(self->panel.p);
-        FlowPanel_Draw(self->msg.p);
+        self->msg.p->Draw();
         CoinCounter_Update(self->credit.p);
         for (std::vector<FadeObj *>::iterator it = self->nodes.begin(); it != self->nodes.end(); it++) {
             (*it)->Render();

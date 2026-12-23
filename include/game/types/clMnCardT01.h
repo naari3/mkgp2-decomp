@@ -37,7 +37,7 @@ void CoinCounter_dtor(CoinCounter *p, int flag);
 void CreditHud_SetActiveSlot(int mode);
 
 void SpritePairOwner_dtor(SpritePairOwner *p, int flag);
-void FlowPanel_Destroy(FlowPanel *p, int flag);
+
 void SpritePairOwner_Reset(SpritePairOwner *p);
 void SpritePairOwner_Tick(SpritePairOwner *p);
 }
@@ -45,7 +45,7 @@ void SpritePairOwner_Tick(SpritePairOwner *p);
 struct CoinWindowHolder {
     FlowPanel *p;
     CoinWindowHolder(FlowPanel *q) : p(q) {}
-    ~CoinWindowHolder() throw() { FlowPanel_Destroy(p, 1); }
+    ~CoinWindowHolder() throw() { delete p; }
 };
 
 #include "game/types/CoinPromptHolder.h"

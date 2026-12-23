@@ -10,10 +10,10 @@ struct FlowPanel;
 extern "C" {
 #endif
 
-void FlowPanel_Close(struct FlowPanel *);
-void FlowPanel_Destroy(struct FlowPanel *self, short flag);
-void FlowPanel_Draw(struct FlowPanel *);
-void FlowPanel_Update(struct FlowPanel *self, int pressed);
+
+
+
+
 void clFlowKart_SetupTextLayout(struct FlowPanel *self, int layout);
 
 #ifdef __cplusplus

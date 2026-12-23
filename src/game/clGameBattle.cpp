@@ -537,7 +537,7 @@ clGameBattle::~clGameBattle() {
         delete this->collision;
         ProcessSystemTick("coll free!");
         for (int i=0; i<4; ++i) {
-            if (g_itemSelects[i]) ItemSelect_Dtor(g_itemSelects[i], 1);
+            if (g_itemSelects[i]) delete g_itemSelects[i];
             g_itemSelects[i] = 0;
         }
         Tachometer_Destroy();

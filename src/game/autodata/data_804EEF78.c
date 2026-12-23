@@ -5,47 +5,8 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern void __dt__12clRsContinueFv();
-extern void Draw__8clRsCardFv();
-extern void Update__8clRsCardFv();
-extern void Destroy__8clRsCardFv();
-extern void __dt__8clRsCardFv();
-extern void Draw__10clRsCardT1Fv();
-extern void Update__10clRsCardT1Fv();
-extern void __dt__10clRsCardT1Fv();
-extern void Finish__10clRsCardT1Fv();
-extern void Finish__14clRsContinueBTFi();
-extern void Start__14clRsContinueBTFi();
-extern void Destroy__14clRsContinueBTFv();
-extern void __dt__14clRsContinueBTFv();
-extern void Finish__14clRsContinueTAFi();
-extern void Start__14clRsContinueTAFi();
-extern void Destroy__14clRsContinueTAFv();
-extern void __dt__14clRsContinueTAFv();
-extern void Finish__14clRsContinueGPFi();
-extern void Start__14clRsContinueGPFi();
-extern void Destroy__14clRsContinueGPFv();
-extern void __dt__14clRsContinueGPFv();
-extern void Draw__12clRsContinueFv();
-extern void Update__12clRsContinueFv();
-extern void Draw__14clRsContinue00Fv();
-extern void Update__14clRsContinue00Fv();
-extern void Destroy__14clRsContinue00Fv();
-extern void __dt__14clRsContinue00Fv();
-extern char __RTTI__16clYTaskInterface[];
-extern char __RTTI__17clMnTaskInterface[];
-extern char data_804EEE60_data_806D0930[];
-extern char __RTTI__8clRsCard[];
-extern char __RTTI__10clRsCardT1[];
-extern char clSceneInterface_RTTI_806D0948[];
-extern char __RTTI__12clRsContinue[];
-extern char __RTTI__14clRsContinueBT[];
-extern char __RTTI__14clRsContinueTA[];
-extern char __RTTI__14clRsContinueGP[];
 extern char lbl_806D0978[];
 extern char clRsContinue00_Update_data_806D0980[];
-extern char clSceneInterface_RTTI_806D0990[];
-extern char __RTTI__14clRsContinue00[];
 
 
 void *clRsContinue00_Update_data_804EEF78[3] = {

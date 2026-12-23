@@ -5,32 +5,9 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern char lbl_80312F28[];
-extern char lbl_80312F44[];
-extern char lbl_80312F6C[];
-extern char lbl_80312FAC[];
-extern char lbl_80312FC8[];
-extern char lbl_803208B4[];
-extern char lbl_80320D8C[];
-extern char lbl_803211C0[];
-extern char lbl_803211CC[];
-extern char lbl_803215EC[];
-extern char sdata_806CEFE0_rodata_803215FC[];
 extern char lbl_80321F9C[];
 extern char lbl_80321FB0[];
-extern char sdata_806CEFE0_data_803FE808[];
-extern char sdata_806CEFE0_data_803FE834[];
-extern char sdata_806CEFE0_data_803FE860[];
-extern char sdata_806CEFE0_data_803FE88C[];
-extern char sdata_806CEFE0_data_8040E4C4[];
-extern char sdata_806CEFE0_data_8040E7B0[];
-extern char sdata_806CEFE0_data_8040EA10[];
 extern char sdata_806CEFE0_data_8040F0A4[];
-extern char g_receiptRetryTitleJa[];
-extern char g_receiptRetryTitleEn[];
-extern char lbl_806D46BC[];
-extern char lbl_806D46C4[];
-extern char lbl_806D4748[];
 
 
 int g_taGhostItemUses = 3;

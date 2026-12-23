@@ -109,11 +109,11 @@ void TexMgr_SetTextureW(void *t, const char *s, ...);
 const char *GetTextureByIdAndLang(int id, int lang);
 
 void ChoicePanel_Update(ChoicePanel *p, int dir, bool press);
-void FlowPanel_SetLayer(FlowPanel *w, int a);
+
 void clFlowKart_SetupTextLayout(FlowPanel *w, int kind);
-void FlowPanel_Close(FlowPanel *w);
-void FlowPanel_Draw(FlowPanel *w);
-void FlowPanel_Update(FlowPanel *w, bool held);
+
+
+
 void CoinCounter_Update(CoinCounter *v);
 void CoinCounter_Draw(CoinCounter *v);
 void CoinCounter_Show(CoinCounter *v);
@@ -399,7 +399,7 @@ struct CardRead {
     void Eject(int text) {
         state = 5;
         if (msg->state == 0) {
-            FlowPanel_Close(msg.p);
+            msg.p->Close();
         }
         clFlowKart_SetupTextLayout(msg.p, text);
         card_eject_init();

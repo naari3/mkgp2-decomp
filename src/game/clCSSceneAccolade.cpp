@@ -40,14 +40,11 @@ extern int g_cupId;
 extern unsigned int TextManager_Dtor[];
 void *GetInputManager(void);
 class clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
-void clCSModel_SetAlpha(void *model, float a);
 void clCSModel_SetScale(void *m, float x, float y, float z);
 void clCSModel_SetScreenPos(void *m, float x, float y);
 void TextRenderer_Draw(void *ctx, void *tm, int layer);
 void *TextRenderer_GetInstance(void);
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
-void clCSModel_SetPos(void *m, float x, float y, float z);
-void clCSModel_SetScreenScale(void *m, float a, float b);
 void TexMgr_SetPos(void *tm, float x, float y);
 struct RankSlot *RankSlot_GetByIndex(int i);
 extern const float g_faceIconScaleX;
@@ -80,7 +77,6 @@ void PlayerData_ApplyItemUnlockById(int id);
 void ProcessSystemTick(int t);
 struct GtSync *SyncSlot_GetRecv(void);
 struct GtItemPose *Item_GetDisplayXform(int id);
-void clCSModel_SetRotation(void *m, float x, float y, float z);
 void PreviewModel_InitLists(void);
 struct clSceneInterface;
 clSceneInterface *clCSSceneGetTitle_Create(void);
@@ -144,7 +140,7 @@ struct ObjPair {
     void SetAlpha(float a) {
         int i;
         for (i = 0; i < 2; i++) {
-            clCSModel_SetAlpha(objs[i], a);
+            objs[i]->SetAlpha(a);
         }
     }
     void Apply() {
@@ -310,7 +306,7 @@ inline unsigned char IsCleared(int count, int round) {
 }
 
 inline void GtSetPos(clCSModel *o, const GtVec &p, float k) {
-    clCSModel_SetPos(o, p.x * k, p.y * k, p.z * k);
+    o->SetPos(p.x * k, p.y * k, p.z * k);
 }
 
 inline void GtSetScale(clCSModel *o, float s, float k) {
@@ -329,11 +325,11 @@ inline ObjTrio::ObjTrio() {
     rot = sPumpTrioRot;
     for (i = 0; i < 3; i++) {
         objs[i] = new clCSModel((void *)ItemRes_LookupByKey_Thunk(0x32), 1);
-        clCSModel_SetScreenScale(objs[i], 0.0f, 1.0f);
+        objs[i]->SetScreenScale(0.0f, 1.0f);
         clCSModel_SetScreenPos(objs[i], 114.0f, 358.0f);
         GtSetPos(objs[i], *pos, 0.02f);
         GtSetScale(objs[i], *scale, 0.02f);
-        clCSModel_SetRotation(objs[i], 0.017453292f * (*rot).x, 0.017453292f * (*rot).y, 0.017453292f * (*rot).z);
+        objs[i]->SetRotation(0.017453292f * (*rot).x, 0.017453292f * (*rot).y, 0.017453292f * (*rot).z);
         clCSModel_SetColor(objs[i], 2.0f, 2.0f, 2.0f, 0.0f);
         scale++;
         pos++;
@@ -349,11 +345,11 @@ inline ObjPair::ObjPair() {
     objs[1] = new clCSModel((void *)"it_w_09_pump_dodai.dat", 1);
     for (i = 0; i < 2; i++) {
         const GtVec &p = sPumpPairPos[i];
-        clCSModel_SetScreenScale(objs[i], 0.0f, 1.0f);
+        objs[i]->SetScreenScale(0.0f, 1.0f);
         clCSModel_SetScreenPos(objs[i], 114.0f, 358.0f);
         GtSetPos(objs[i], p, 0.02f);
         clCSModel_SetScale(objs[i], 0.02f, 0.02f, 0.02f);
-        clCSModel_SetRotation(objs[i], 0.017453292f * sPumpPairRot.x, 0.017453292f * sPumpPairRot.y, 0.017453292f * sPumpPairRot.z);
+        objs[i]->SetRotation(0.017453292f * sPumpPairRot.x, 0.017453292f * sPumpPairRot.y, 0.017453292f * sPumpPairRot.z);
     }
 }
 
@@ -470,11 +466,11 @@ extern "C" TripleHolder *ItemTrio_Init(TripleHolder *h, int arg, float x, float 
     k = 0.017453292f;
     for (i = 0; i < 3; i++) {
         c->parts[0] = new clCSModel((void *)ItemRes_LookupByKey_Thunk(0x32), 1);
-        clCSModel_SetScreenScale(c->parts[0], 0.0f, 1.0f);
+        c->parts[0]->SetScreenScale(0.0f, 1.0f);
         clCSModel_SetScreenPos(c->parts[0], x, y);
-        clCSModel_SetPos(c->parts[0], pos->x * s, pos->y * s, pos->z * s);
+        c->parts[0]->SetPos(pos->x * s, pos->y * s, pos->z * s);
         clCSModel_SetScale(c->parts[0], *scale * s, *scale * s, *scale * s);
-        clCSModel_SetRotation(c->parts[0], k * rot->x, k * rot->y, k * rot->z);
+        c->parts[0]->SetRotation(k * rot->x, k * rot->y, k * rot->z);
         clCSModel_SetColor(c->parts[0], 2.0f, 2.0f, 2.0f, 0.0f);
         scale++;
         pos++;
@@ -513,11 +509,11 @@ extern "C" ObjPair *PumpPair_Init(ObjPair *h, int arg, float x, float y, float s
     h->objs[1] = new clCSModel((void *)"it_w_09_pump_dodai.dat", 1);
     for (i = 0; i < 2; i++) {
         const GtVec &p = sPumpPairPos[i];
-        clCSModel_SetScreenScale(h->objs[i], 0.0f, 1.0f);
+        h->objs[i]->SetScreenScale(0.0f, 1.0f);
         clCSModel_SetScreenPos(h->objs[i], x, y);
         GtSetPos(h->objs[i], p, s);
         clCSModel_SetScale(h->objs[i], s, s, s);
-        clCSModel_SetRotation(h->objs[i], 0.017453292f * sPumpPairRot.x, 0.017453292f * sPumpPairRot.y, 0.017453292f * sPumpPairRot.z);
+        h->objs[i]->SetRotation(0.017453292f * sPumpPairRot.x, 0.017453292f * sPumpPairRot.y, 0.017453292f * sPumpPairRot.z);
     }
     return h;
 }
@@ -541,7 +537,7 @@ extern "C" void PumpPair_SetAlpha(PairHolder *h, float t) {
     int i;
 
     for (i = 0; i < 2; i++) {
-        clCSModel_SetAlpha(h->parts[i], t);
+        h->parts[i]->SetAlpha(t);
     }
 }
 extern "C" clCSSceneAccolade *clCSSceneAccolade_Create(void) {
@@ -680,10 +676,10 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
             pumpPair->SetAlpha(0.0f);
         } else {
             itemModel = new clCSModel((void *)ItemRes_LookupByKey_Thunk(item), 1);
-            clCSModel_SetScreenScale(itemModel, 0.0f, 1.0f);
+            itemModel->SetScreenScale(0.0f, 1.0f);
             clCSModel_SetScreenPos(itemModel, 114.0f, 358.0f);
-            clCSModel_SetPos(itemModel, 0.02f * pose->pos[0], 0.02f * pose->pos[1], 0.02f * pose->pos[2]);
-            clCSModel_SetRotation(itemModel, 0.017453292f * pose->rot[0], 0.017453292f * pose->rot[1], 0.017453292f * pose->rot[2]);
+            itemModel->SetPos(0.02f * pose->pos[0], 0.02f * pose->pos[1], 0.02f * pose->pos[2]);
+            itemModel->SetRotation(0.017453292f * pose->rot[0], 0.017453292f * pose->rot[1], 0.017453292f * pose->rot[2]);
             {
                 float s = 0.02f * pose->scale;
                 clCSModel_SetScale(itemModel, s, s, s);
@@ -802,7 +798,7 @@ void clCSSceneAccolade::DrawItem(float alpha) {
         self->pumpPair->SetAlpha(alpha);
         self->pumpPair->Apply();
     } else {
-        clCSModel_SetAlpha(self->itemModel, alpha);
+        self->itemModel->SetAlpha(alpha);
         PreviewModel_Queue(self->itemModel, 1);
     }
     self->itemFader->alpha = alpha;

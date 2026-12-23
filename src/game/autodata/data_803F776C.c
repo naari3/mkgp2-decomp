@@ -6,32 +6,6 @@
 #include "game/autodata.h"
 
 #include "game/types/hsd_desc.h"
-extern void __dt__12clCollPlayerFv();
-extern void ExplosionTumble_Update();
-extern void ItemEffectDamp_Dtor();
-extern void ItemEffectDamp_Init();
-extern void ItemEffectDamp_Tick();
-extern void ItemEffectImpact_Dtor();
-extern void ItemEffectImpact_Init();
-extern void ItemEffectImpact_Tick();
-extern void ItemEffectJump_Dtor();
-extern void ItemEffectJump_Init();
-extern void ItemEffectQuake_Dtor();
-extern void ItemEffectQuake_Init();
-extern void ItemEffectQuake_Tick();
-extern void ItemEffectSpin_Dtor();
-extern void ItemEffectSpin_Tick();
-extern void ItemState_InitKeyframeBufferAndArm();
-extern void __dt__Q215nsCarBodyDamage14clDamageActionFv();
-extern unsigned char g_kartItemFlashImage[];
-extern char lbl_806CEE10[];
-extern char __RTTI__12clCollPlayer[];
-extern char CarBodyDamage_data_806CEE20[];
-extern char data_803F7690_data_806CEE28[];
-extern char data_803F7690_data_806CEE30[];
-extern char data_803F7690_data_806CEE38[];
-extern char data_803F7690_data_806CEE40[];
-extern char data_803F7690_data_806CEE48[];
 
 
 /* 0x14 zero bytes behind clDamage's vtable (CarBodyDamage.cpp). */

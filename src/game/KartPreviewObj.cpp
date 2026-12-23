@@ -281,43 +281,36 @@ int KartPreview::Update(float target) {
 extern "C" {
 #endif
 
-/* KartPreview_dtor: deleting destructor of the kart preview (kart, tires,
- * driver and the part models). */
+/* The destructor (linked as KartPreview_dtor) deletes the kart, the tires,
+ * the driver and the part models. */
 
-extern void Object_DtorWithGXSync(void *obj, int del);
 #include "game/MemoryManager_Alloc.h"
 
-KartPreview *KartPreview_dtor(KartPreview *self, short flag)
+extern "C++" KartPreview::~KartPreview()
 {
     int i;
 
-    if (self != 0) {
-        if (self->kart != 0) {
-            Object_DtorWithGXSync(self->kart, 1);
-        }
-        if (self->tireFx != 0) {
-            delete self->tireFx;
-        }
-        if (self->body != 0) {
-            Object_DtorWithGXSync(self->body, 1);
-        }
-        if (self->hand != 0) {
-            Object_DtorWithGXSync(self->hand, 1);
-        }
-        if (self->effect != 0) {
-            Object_DtorWithGXSync(self->effect, 1);
-        }
-        for (i = 0; i < 49; i++) {
-            Object_DtorWithGXSync(self->parts[i], 1);
-        }
-        if (self->attach != 0) {
-            Object_DtorWithGXSync(self->attach, 1);
-        }
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
+    if (kart != 0) {
+        delete kart;
     }
-    return self;
+    if (tireFx != 0) {
+        delete tireFx;
+    }
+    if (body != 0) {
+        delete body;
+    }
+    if (hand != 0) {
+        delete hand;
+    }
+    if (effect != 0) {
+        delete effect;
+    }
+    for (i = 0; i < 49; i++) {
+        delete parts[i];
+    }
+    if (attach != 0) {
+        delete attach;
+    }
 }
 
 #ifdef __MWERKS__
@@ -367,60 +360,59 @@ static inline float JObjGetWorldY(HSD_JObj *jobj) {
     return jobj->mtx[1][3];
 }
 
-extern "C" KartPreview *KartPreview_ctor(KartPreview *s, int id, void *anim) {
-    KartModelFiles *kart;
+KartPreview::KartPreview(int id, void *anim) {
+    KartModelFiles *files;
     CharacterDataEntry *chara;
     int i;
 
-    s->Clear();
-    s->characterId = id;
-    if (s->characterId < 0 || s->characterId >= 13) {
-        return s;
+    Clear();
+    characterId = id;
+    if (characterId < 0 || characterId >= 13) {
+        return;
     }
-    kart = GetKartModelNameEntry(s->characterId, -1);
-    chara = GetCharacterDataEntry(s->characterId);
-    s->kart = new clNormal3D(kart->full, 0);
-    s->body = new clNormal3D(chara->body, 0);
-    s->hand = new clNormal3D(chara->hand, 0);
-    s->effect = new clNormal3D(chara->effect, 0);
-    Object_SetAnimBinding(s->kart, (float (*)[4])anim, 0);
-    Object_SetAnimBinding(s->body, (float (*)[4])anim, 0);
-    Object_DriveAnimAndSkin(s->body, 0.0f, 1.0f, 0);
+    files = GetKartModelNameEntry(characterId, -1);
+    chara = GetCharacterDataEntry(characterId);
+    kart = new clNormal3D(files->full, 0);
+    body = new clNormal3D(chara->body, 0);
+    hand = new clNormal3D(chara->hand, 0);
+    effect = new clNormal3D(chara->effect, 0);
+    Object_SetAnimBinding(kart, (float (*)[4])anim, 0);
+    Object_SetAnimBinding(body, (float (*)[4])anim, 0);
+    Object_DriveAnimAndSkin(body, 0.0f, 1.0f, 0);
     for (i = 0; i < 0x31; i++) {
         if (chara->parts[i] != 0) {
-            s->parts[i] = new clNormal3D(chara->parts[i], 0);
+            parts[i] = new clNormal3D(chara->parts[i], 0);
         } else {
-            s->parts[i] = 0;
+            parts[i] = 0;
         }
     }
-    Object_DriveAnimAndSkin(s->hand, 30.0f, 0.0f, s->parts[0]);
-    ObjectTree_BlendOrCopy_Timed(s->body, (HSD_JObj *)Archive_GetRootJObj(s->hand), (HSD_JObj *)Archive_GetRootJObj(s->body), 0.0f, 0);
-    s->tireFL = ResolveJointByName(s->kart, mario_cart_tire_fl_joint[s->characterId]);
-    s->tireFR = ResolveJointByName(s->kart, mario_cart_tire_fr_joint[s->characterId]);
-    s->tireRL = ResolveJointByName(s->kart, mario_cart_tire_rl_joint[s->characterId]);
-    s->tireRR = ResolveJointByName(s->kart, mario_cart_tire_rr_joint[s->characterId]);
-    s->engine = ResolveJointByName(s->kart, mario_cart_engine_joint[s->characterId]);
-    s->cartBody = ResolveJointByName(s->kart, mario_cart_body_joint[s->characterId]);
-    if (s->characterId != CHARA_MAMETCH) {
-        s->handGoo = ResolveJointByName(s->body, chara_mario_hand_goo_joint[s->characterId]);
-        s->handPa = ResolveJointByName(s->body, chara_mario_hand_pa_joint[s->characterId]);
-        s->handFin = ResolveJointByName(s->body, chara_mario_hand_fin_joint[s->characterId]);
+    Object_DriveAnimAndSkin(hand, 30.0f, 0.0f, parts[0]);
+    ObjectTree_BlendOrCopy_Timed(body, (HSD_JObj *)Archive_GetRootJObj(hand), (HSD_JObj *)Archive_GetRootJObj(body), 0.0f, 0);
+    tireFL = ResolveJointByName(kart, mario_cart_tire_fl_joint[characterId]);
+    tireFR = ResolveJointByName(kart, mario_cart_tire_fr_joint[characterId]);
+    tireRL = ResolveJointByName(kart, mario_cart_tire_rl_joint[characterId]);
+    tireRR = ResolveJointByName(kart, mario_cart_tire_rr_joint[characterId]);
+    engine = ResolveJointByName(kart, mario_cart_engine_joint[characterId]);
+    cartBody = ResolveJointByName(kart, mario_cart_body_joint[characterId]);
+    if (characterId != CHARA_MAMETCH) {
+        handGoo = ResolveJointByName(body, chara_mario_hand_goo_joint[characterId]);
+        handPa = ResolveJointByName(body, chara_mario_hand_pa_joint[characterId]);
+        handFin = ResolveJointByName(body, chara_mario_hand_fin_joint[characterId]);
     }
-    s->rHandNull = ResolveJointByName(s->body, chara_mario_r_hand_null_joint[s->characterId]);
-    s->tireFx = new KartTireFX(id, 0, s->tireFL, s->tireFR, s->tireRL, s->tireRR);
-    if (s->tireFx != 0) {
-        s->tireFx->SetVisibleAll4Wheels(0);
+    rHandNull = ResolveJointByName(body, chara_mario_r_hand_null_joint[characterId]);
+    tireFx = new KartTireFX(id, 0, tireFL, tireFR, tireRL, tireRR);
+    if (tireFx != 0) {
+        tireFx->SetVisibleAll4Wheels(0);
     }
-    if (s->characterId == CHARA_PEACH) {
-        s->attachJoint = ResolveJointByName(s->body, "chara_peach_pony_null_joint");
-        s->attach = new clNormal3D("pony.dat", 0);
-        clNormal3D_SetAnimLoop(s->attach, 0.0f, 0, 1.0f, 0.0f, 30.0f);
+    if (characterId == CHARA_PEACH) {
+        attachJoint = ResolveJointByName(body, "chara_peach_pony_null_joint");
+        attach = new clNormal3D("pony.dat", 0);
+        clNormal3D_SetAnimLoop(attach, 0.0f, 0, 1.0f, 0.0f, 30.0f);
     }
-    s->engineY = JObjGetWorldY(s->engine);
-    s->bodyY = JObjGetWorldY(s->cartBody);
-    s->bobAmp = 1.0f;
-    s->bobPhase = 0.0f;
-    return s;
+    engineY = JObjGetWorldY(engine);
+    bodyY = JObjGetWorldY(cartBody);
+    bobAmp = 1.0f;
+    bobPhase = 0.0f;
 }
 #ifdef __MWERKS__
 extern "C" {

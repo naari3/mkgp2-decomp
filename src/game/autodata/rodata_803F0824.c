@@ -6,19 +6,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern char lbl_806DBE08[];
-extern char lbl_806DBE0C[];
-extern char lbl_806DBE14[];
-extern char lbl_806DBE1C[];
-extern char lbl_806DBE24[];
-extern char lbl_806DBE2C[];
-extern char lbl_806DBFE0[];
-extern char lbl_806DBFE4[];
-extern char lbl_806DBFEC[];
-extern char lbl_806DBFF4[];
-extern char lbl_806DBFFC[];
-extern char lbl_806DC004[];
-
 /* layout as declared in src/game/HudFlow20Update.cpp */
 #include "game/types/HudPosition.h"
 

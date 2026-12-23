@@ -11,7 +11,6 @@ void DebugPrintf(const char *, ...);
 void MemoryManager_Free(void *);
 void AI_SystemDtor(void *, int);
 void CollisionMgr_dtor(void *, int);
-void ItemSelect_Dtor(void *, int);
 void SceneFlow_SetPlayDemoActive(unsigned char);
 void *GetRaceContextPtr();
 void RankingTable_Init(void *);

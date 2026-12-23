@@ -113,7 +113,7 @@ DemoRace::~DemoRace() {
     SetActiveCamera(0, 0);
     AI_SystemDtor(ai, 1);
     delete collision;
-    ItemSelect_Dtor(g_itemSelects[0], 1);
+    delete (ItemSelect *)g_itemSelects[0];
     SetCourseScene3D(0);
     delete scene;
     delete lakitu;

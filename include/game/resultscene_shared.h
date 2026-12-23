@@ -383,9 +383,7 @@ struct ResultFlakes {
 
 extern "C" {
 extern void clCSModel_SetScreenPos(clCSModel *p, float x, float y);
-extern void clCSModel_SetAlpha(clCSModel *p, float a);
 extern void clCSModel_SetScale(clCSModel *p, float x, float y, float z);
-extern void clCSModel_SetRotation(clCSModel *p, float x, float y, float z);
 extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void SetCourseScene3D(clCamera *s);
 extern void LObjList_ApplyForCObj(void *l);
@@ -401,14 +399,14 @@ static inline void ResultStar_Draw(ResultFlakes *p, ResultStar *e) {
                     float ssc = 0.035f * (t = 1.0f - (float)e->subs[j].n / 15.0f);
                     clCSModel *b = p->b;
                     clCSModel_SetScreenPos(b, e->subs[j].x, e->subs[j].y);
-                    clCSModel_SetAlpha(p->b, t);
+                    p->b->SetAlpha(t);
                     clCSModel_SetScale(p->b, ssc, ssc, ssc);
                     p->b->Draw();
                 }
             }
             sc = 0.05f * e->scale;
             clCSModel_SetScreenPos(p->a, e->x, e->y);
-            clCSModel_SetRotation(p->a, 0.017453292f * e->rx, 0.017453292f * e->ry, 0.017453292f * e->rz);
+            p->a->SetRotation(0.017453292f * e->rx, 0.017453292f * e->ry, 0.017453292f * e->rz);
             clCSModel_SetScale(p->a, sc, sc, sc);
             p->a->Draw();
         }
@@ -647,8 +645,6 @@ extern void PSMTXTrans(float m[3][4], float x, float y, float z);
 extern void CObj_LoadIntoGX(clCamera *cam, ResultVec *v);
 extern void CObj_ApplyViewport(clCamera *cam, ResultVec *v);
 extern void ProcessSystemTick(int);
-extern void clCSModel_SetScreenScale(clCSModel *f, float a, float b);
-extern void clCSModel_SetPos(clCSModel *f, float x, float y, float z);
 extern const short lbl_806D8664[4];
 }
 
@@ -792,7 +788,7 @@ static inline void Fade_Draw(ResultFade *f) {
 }
 
 static inline void Flake_SetPos(clCSModel *f, const ResultVec &v) {
-    clCSModel_SetPos(f, v.x, v.y, v.z);
+    f->SetPos(v.x, v.y, v.z);
 }
 
 inline ResultFlakes::ResultFlakes() {
@@ -802,11 +798,11 @@ inline ResultFlakes::ResultFlakes() {
     interval = 0x78;
     a = new clCSModel((void *)"it_l_00_star.dat", 1);
     b = new clCSModel((void *)"k_kira13.dat", 1);
-    clCSModel_SetScreenScale(a, 0.0f, 1.0f);
-    { const ResultVec *v = (const ResultVec *)kResultModelPosA; clCSModel_SetPos(a, kResultModelPosA[0], v->y, v->z); }
+    a->SetScreenScale(0.0f, 1.0f);
+    { const ResultVec *v = (const ResultVec *)kResultModelPosA; a->SetPos(kResultModelPosA[0], v->y, v->z); }
     clCSModel_SetScale(a, 0.05f, 0.05f, 0.05f);
-    clCSModel_SetScreenScale(b, 0.0f, 1.0f);
-    { const ResultVec *v = (const ResultVec *)kResultModelPosB; clCSModel_SetPos(b, kResultModelPosB[0], v->y, v->z); }
+    b->SetScreenScale(0.0f, 1.0f);
+    { const ResultVec *v = (const ResultVec *)kResultModelPosB; b->SetPos(kResultModelPosB[0], v->y, v->z); }
     clCSModel_SetScale(b, 0.035f, 0.035f, 0.035f);
     for (i = 0; i < 3; i++) ResultStar_Reset(&e[i]);
 }

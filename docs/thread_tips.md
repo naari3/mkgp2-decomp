@@ -5712,6 +5712,20 @@ the C++ conversion first.
   written against stand-in node types), KartPreview_ctor and
   clModelMgr_Delete (stand-in class names that differ from the key's class).
 
+- 12-23, by shape instead of by key: a plain function `T *f(T *self, short
+  flag)` that ends in `if (flag > 0) MemoryManager_TimedFree(self); return
+  self;` is a destructor even when no user has a `__dt__` key for it (the
+  users then call it by its C name). Done that way: FlowDispatcher
+  (FlowDispatcher.cpp), KartPreview (KartPreviewObj.cpp, both members; the
+  users' key names the class `KPRival`, which does not matter because the
+  link name is the old C name). Left: DestroyCardTaskManager, FlowPanel,
+  KartDriver_Dtor, AI_SystemDtor, the clCSSceneAttract lists (lane 2's
+  units), CourseEnvironment_Dtor (view type), LGuard_dtor, clModelMgr_Delete.
+- Users: `X_Dtor(p, 1)` became `delete p` in RaceScene_RenderPass.cpp,
+  clGameBattle.cpp, clCSScenePlayDemo.cpp (ItemSelect) and clFlowItem.cpp
+  (SpriteAnimHandle, three of four sites: `bgSpr[i]` in the scene destructor
+  needs the call form, `delete` there is 4 bytes shorter).
+
 ## A hand copy of a function inside its caller: count the statements (12-23)
 
 - extlib.cpp: GXChannel's constructor carried a 60-line `BindInline` copy of
@@ -7279,3 +7293,41 @@ KartItem_PerFrameStep), and in about ten functions the calls moved register
 allocation. Those functions read the member (`movement.p->x`); the others
 use `get()` / `->`. Check a conversion with the extabindex relocation list
 of the raw object and the per-function diff of main.dol.
+
+## Real MSL templates in a unit with C regions (car.cpp, 12-23)
+
+car.cpp became an MslObject and its Bitset_* helpers the weak members of
+the real `std::vector<bool>` (MSL's layout {capacity, size, data} and
+`reference {vec_, pos_}` are exactly the old view and its dead stores).
+What it took:
+
+- MWCC instantiates templates at the end of the unit, with the pragmas in
+  force there. A unit that ends in a C region (`#pragma cplusplus off`) or
+  with `#pragma exceptions off` fails ("name has not been declared",
+  "exception handling option is disabled"); end the file with
+  `#pragma cplusplus on` and `#pragma exceptions on`.
+- A function that needs template instantiation is generated at the end
+  too, so it can inline functions defined later in the file (Bitset_Init
+  inlined Bitset_MaxSize while it threw the real `std::length_error`
+  written by hand). With the real template members this solves itself.
+- The weak copies of `std::exception`/`logic_error`/`length_error` (vtables,
+  RTTI, base lists, destructors) that another unit owns in the target are
+  emitted here as well; mwld drops them, but tools/data_order.json and
+  tools/extab_order.json must list them, or the whole reorder is skipped.
+  The unit needs `"__nwa__FUl": "AllocArray"` (`_MSLstring` uses new[]).
+- Stand-ins for MSL types in game headers clash with the real headers
+  (placement new, std::length_error, std::_RefCountedPtr): remove them.
+- tools/at_label_remap.py now also matches data `@N` by their bytes and
+  relocations, and extab owners through the unit's rename entries, so a
+  function turned into a template member keeps its extab names.
+- The port's compat headers have <vector>, <list>, <deque>, <new>,
+  <memory> but no <stdexcept>: include <vector> only.
+- The list walk matched only with an iterator object; plain node pointers
+  gave four registers in another order whatever the declaration order.
+  With the real `std::list<clCarObject *>` the inner iterator has to be
+  declared inside the outer loop (`iterator nb = list.begin();`); assigning
+  begin() to an outer iterator goes through two stack copies.
+- `list.remove(me)` needed `clCarObject *const me = this;`: with a plain
+  local or `this` the compiler drops the `mr r5,r29` copy of the target.
+- The list<T*> destructors and Metrowerks::alloc_ptr's destructor are weak
+  copies that mwld drops; list them in tools/extab_order.json too.

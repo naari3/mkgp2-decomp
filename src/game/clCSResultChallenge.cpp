@@ -31,7 +31,6 @@ extern int g_cupId;
 void *GetInputManager(void);
 class clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
 #include "game/SpriteGroupCreate.h"
-void clCSModel_SetAlpha(void *model, float a);
 void clCSModel_SetRotationY(void *m, float a);
 void clCSModel_SetScale(void *m, float x, float y, float z);
 void clCSModel_SetScreenPos(void *m, float x, float y);
@@ -40,8 +39,6 @@ int rand(void);
 extern void CardName_ReleaseTexture();
 #include "game/StrPcbDevice.h"
 int GetCoinCount(void);
-void clCSModel_SetPos(void *m, float x, float y, float z);
-void clCSModel_SetScreenScale(void *m, float a, float b);
 extern "C" void DebugPrintf(const char *, ...);
 extern unsigned long strlen(const char *);
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
@@ -170,7 +167,7 @@ inline void Record_DrawSparks(clCSResultChallenge *self) {
         if (self->sparks[i].life >= 0) {
             float a = 1.0f - self->sparks[i].life / 10.0f;
             clCSModel_SetScreenPos((self->sparkModel.p), self->sparks[i].x, self->sparks[i].y);
-            clCSModel_SetAlpha((self->sparkModel.p), a);
+            ((self->sparkModel.p))->SetAlpha(a);
             float sc = 0.1f * a;
             clCSModel_SetScale((self->sparkModel.p), sc, sc, sc);
             self->sparkModel.p->Draw();
@@ -316,12 +313,12 @@ clCSResultChallenge::clCSResultChallenge(int ly, unsigned char act, int md, int 
     } else {
         counter = CreateCpopFail(layer);
     }
-    clCSModel_SetScreenScale(coinModel.p, 0.0f, 1.0f);
+    coinModel.p->SetScreenScale(0.0f, 1.0f);
     clCSModel_SetScale(coinModel.p, 0.1f, 0.1f, 0.1f);
-    clCSModel_SetPos(coinModel.p, sRecordModelPos[0], sRecordModelPos[1], sRecordModelPos[2]);
-    clCSModel_SetScreenScale(sparkModel.p, 0.0f, 1.0f);
+    coinModel.p->SetPos(sRecordModelPos[0], sRecordModelPos[1], sRecordModelPos[2]);
+    sparkModel.p->SetScreenScale(0.0f, 1.0f);
     clCSModel_SetScale(sparkModel.p, 0.1f, 0.1f, 0.1f);
-    clCSModel_SetPos(sparkModel.p, sRecordModelPos[0], sRecordModelPos[1], sRecordModelPos[2]);
+    sparkModel.p->SetPos(sRecordModelPos[0], sRecordModelPos[1], sRecordModelPos[2]);
     cx = 320.0f;
     cy = 700.0f;
     rot = 0.0f;

@@ -292,6 +292,18 @@ RoundResult_UpdateShowResult	UpdateShowResult__11RoundResultFv
 ItemObject_CheckKartCollision	CheckKartCollision__10ItemObjectFP10ItemObject
 ItemObject_CheckPairCollision	CheckPairCollision__10ItemObjectFP10ItemObject
 SuikaBallObj_Render	Render__12SuikaBallObjFv
+clCSModel_SetScreenScale	SetScreenScale__9clCSModelFff
+clCSModel_Exec	Exec__9clCSModelFv
+clCSModel_SetPos	SetPos__9clCSModelFfff
+clCSModel_SetRotation	SetRotation__9clCSModelFfff
+clCSModel_SetAlpha	SetAlpha__9clCSModelFf
+FlowPanel_Update	Update__9FlowPanelFb
+FlowPanel_Draw	Draw__9FlowPanelFv
+FlowPanel_Open	Open__9FlowPanelFPC14FlowPanelEntry
+FlowPanel_Close	Close__9FlowPanelFv
+FlowPanel_SetLayer	SetLayer__9FlowPanelFi
+FlowPanel_SetPos	SetPos__9FlowPanelFff
+FlowPanel_SetText	SetText__9FlowPanelFPCci
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -671,6 +683,7 @@ LampTester_Update	Update__12clAdjustmentFv
 LampTester_Draw	Draw__12clAdjustmentFv
 SuikaBallObj_Init	__ct__12SuikaBallObjFPCc
 SuikaBallObj_Dtor	__dt__12SuikaBallObjFv
+FlowPanel_Destroy	__dt__9FlowPanelFv
 ```
 
 ## Kept as they are (12-23)
@@ -770,6 +783,16 @@ Offset- or number-style names left alone, and why:
 - include/game/types/ClStr.h: ClStr is now a typedef of std::_RefCountedPtr<char, std::_Array<char> >
   (MSL); car.cpp calls its constructor as __ct__Q23std34_RefCountedPtr<c,Q23std9_Array<c>>FPc
   (bound to SharedPtr_Init until STLContainer.cpp carries that name).
+- car.cpp (12-23, lane 1): include/game/types/ClStr.h and StdLengthError.h are gone; car.cpp
+  uses MSL's <vector> (an MslObject now). Bitset_Dtor/TestBit/SetBit/Init/MaxSize are the weak
+  members of std::vector<bool> (__dt__, test_bit__, set__, init__, max_size__ of
+  Q23std30vector<b,Q23std12allocator<b>>), bound to the old names in
+  tools/extab_user_renames.json; the Bitset type is gone.
+- car.cpp (12-23, lane 1): clCollPlayer's list is std::list<clCarObject *>. StlList_RemoveByValueField,
+  StlList_EraseRange, StlList_InsertBefore and StlList_InitEmpty are the weak MSL members
+  __list_imp<const void *>::remove_if<binder2nd<equal_to<const void *> > >,
+  __list_deleter<const void *>::erase(iterator, iterator), ::insert(iterator, const T &) and its
+  constructor, bound to the old names; the StlList, StlListNode, CollPlayerList* types are gone.
 - car.cpp (12-23, lane 1): the camera is clPlayCamera (types/clPlayCamera.h):
   AIOwn<clPlayCamera>, symbol __dt__19AIOwn<10PlayCamera>Fv ->
   __dt__21AIOwn<12clPlayCamera>Fv; KartEffectFadeTransit's constructor takes a

@@ -4,7 +4,7 @@ typedef unsigned int u32;
 #include "game/types/RefillChoice.h"
 struct ItemSelectState {
     RefillChoice *iconArray;
-    void *groups[9];
+    struct SpriteAnimHandle *groups[9];
     u32 sprites[5];
     u32 itemSprites[66];
     TextManager *auxBuffer;
