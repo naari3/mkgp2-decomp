@@ -644,19 +644,14 @@ void NokoNokoChallenge_SaveResult(void *game, int coins, unsigned int won) {
     }
 }
 
-typedef struct BrakeHoldState {
-    char pad00[0x4];
-    float holdTime; /* 0x04 */
-} BrakeHoldState;
-
-unsigned char NokoNokoChallenge_HandleBrakeInput(BrakeHoldState *self, unsigned char brake) {
+unsigned char NokoNokoChallenge_HandleBrakeInput(struct clCGame *self, unsigned char brake) {
     if (!brake || g_ccClass == CCCLASS_150) {
-        self->holdTime = 0.0f;
+        self->brakeHoldTime = 0.0f;
         return 0;
     }
-    self->holdTime += 0.016666668f;
-    if (self->holdTime >= 4.0f) {
-        self->holdTime = 4.0f;
+    self->brakeHoldTime += 0.016666668f;
+    if (self->brakeHoldTime >= 4.0f) {
+        self->brakeHoldTime = 4.0f;
         return 1;
     }
     return 0;

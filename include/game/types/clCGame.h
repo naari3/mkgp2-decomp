@@ -5,11 +5,11 @@
 
 /* Base of the mini-games (clCGameDN, clCGameKP, clCGameRB, ...). Its
  * destructor is the key function and Update and Draw are empty; all three
- * are in MiniGame.c. The float at 0x4 is only ever cleared by the
- * constructor. */
+ * are in MiniGame.c. */
 struct clCGame : clJobRunner {
-    float x4;
-    clCGame() { x4 = 0.0f; }
+    float brakeHoldTime; /* NokoNokoChallenge_HandleBrakeInput: seconds of idle
+                          * input, up to 4, after which the kart accelerates */
+    clCGame() { brakeHoldTime = 0.0f; }
     virtual ~clCGame();
     virtual int Update();
     virtual void Draw();
