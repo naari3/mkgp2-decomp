@@ -102,7 +102,13 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(float *pos, floa
     float z;
     grid = Terrain_ReadGrid(pos, z);
     /* fakematch (volatile): reading offsetX through a volatile view gives the
-     * target's FPR numbering. natural: col = (x + grid->offsetX) / ... */
+     * target's FPR numbering. natural: col = (x + grid->offsetX) / ...
+     * Tried 12-23 with every volatile of this function and its two helpers
+     * removed: plain `x = pos[0]; *outHeight = lbl_806D2398; z = pos[2];`
+     * gives the target's load and store order and size (1176), with the
+     * sentinel in f0 and x in f1 where the target has f1 and f0 (41 lines
+     * follow from that). A const `pos`, a named local for the sentinel and
+     * the store written first change nothing. */
     const volatile TerrainGrid *gridForOffset = grid;
     float offsetX = gridForOffset->offsetX;
     col = (x + offsetX) / grid->cellWidth;
