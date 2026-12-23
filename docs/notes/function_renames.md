@@ -709,8 +709,8 @@ Offset- or number-style names left alone, and why:
   symbol alias is __ct__11clCarObjectFiifffiiUciUcUc (CarObject_Init).
   Most of car.cpp's former C blocks (HandleObstacleHit .. KartItem_Tick, the
   hand extab tables) are compiled as C++ now; the prototype block, the
-  CarObject_FrameUpdate/ApplyInput block (C++ emits CmuQuat's weak dtor with
-  an extab entry) and the tail stay C. The ItemEffect_* block followed
+  CarObject_FrameUpdate alone (compiled as C++ it makes CmuQuat's weak
+  dtor get an extab entry) and the tail stay C. The ItemEffect_* block followed
   later: ItemEffect_Trap/_Projectile copy their id/flag pair through the
   shared IdFlagPair (a function-local struct type is copied differently in
   C++).

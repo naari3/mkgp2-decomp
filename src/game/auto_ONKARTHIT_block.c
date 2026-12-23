@@ -3188,6 +3188,8 @@ void CarObject_FrameUpdate(CarObject *self, void *arg) { /* 0x8004DECC size:0x11
                 ((*(unsigned int *)0x800000F8 / 4) / 125000)) /
             lbl_806D27C8);
 }
+C_REGION_END
+#pragma cplusplus on
 #pragma exceptions reset
 
 void CarObject_ApplyInput_AI(CarObject *self, unsigned char active, float in1, float in2, float in3, float in4) { /* 0x8004DFE0 size:0x174 */
@@ -3262,8 +3264,6 @@ void CarObject_ApplyInput(CarObject *self, float in1, float in2, float in3, unsi
  * their destructor directly, since MWCC destructors test `this` themselves.
  * The owned classes' deleting destructors are renamed in
  * tools/extab_user_renames.json (__dt__11WarpAutoRunFv, ...). */
-C_REGION_END
-#pragma cplusplus on
 struct KartItemListEq {
 };
 struct KartItemListKey {
@@ -4117,8 +4117,6 @@ extern "C" int ItemEffect_SelectAndDispatch(ItemEffectTable *self, int itemId, v
     }
     return ItemEffect_GenericHandler(self, sel, itemObj, arg4);
 }
-//OFF
-C_REGION_BEGIN
 
 int ItemEffect_GenericHandler(ItemEffectTable *self, int itemId, void *itemObj, int arg4) { /* 0x800501B0 size:0x140 */
     unsigned int n;
@@ -5072,8 +5070,6 @@ void CarObject_GetWallPoint(Vec3 *out, KartMovement *car) { /* 0x80051DD0 size:0
  * changes the 12-byte copies), the collide callback is a real virtual call, the index
  * of the outer loop reaches the bitset calls as int so no shared (unsigned long)i temp
  * is coalesced with it, and &bs is written at each use instead of a pointer local. */
-C_REGION_END
-//ON
 void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
     CollProbe objA;
     CollProbe objB;
