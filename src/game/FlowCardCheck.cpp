@@ -221,12 +221,12 @@ static inline void PositionOffsetText(TextManager *text, const Vec2 &position, f
 clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashTimer(0), indicator(0) {
     int i;
     indicator = new SpritePairOwner(0x75, 0x4A, 0x1875, 0x1875, 6);
-    SpritePairOwner_SetFrontPos(indicator, 525.0f, 290.0f);
-    SpritePairOwner_SetBackPos(indicator, 525.0f, 378.0f);
-    SpritePairOwner_SetFrontHandlePos(indicator, 576.0f, 286.0f);
-    SpritePairOwner_SetBackHandlePos(indicator, 576.0f, 376.0f);
+    indicator->SetFrontPos(525.0f, 290.0f);
+    indicator->SetBackPos(525.0f, 378.0f);
+    indicator->SetFrontHandlePos(576.0f, 286.0f);
+    indicator->SetBackHandlePos(576.0f, 376.0f);
     SpritePairOwner_Reset(indicator);
-    SpritePairOwner_FadeIn(indicator);
+    indicator->FadeIn();
     grp[0] = 0; grp[1] = 0; grp[2] = 0;
     grp[3] = 0; grp[4] = 0; grp[5] = 0;
     PlayerData *pd = &g_playerData;
@@ -351,10 +351,10 @@ int clFlowCCDate::Update() {
             TexMgr_SetPos(text[0], g_cardCheckTitlePos.x + slide, g_cardCheckTitlePos.y);
             PositionOffsetText(text[11], kDateTextPos[11], 15.0f, slide);
         }
-        SpritePairOwner_SetFrontPos(indicator, 525.0f + slide, 290.0f);
-        SpritePairOwner_SetBackPos(indicator, 525.0f + slide, 378.0f);
-        SpritePairOwner_SetFrontHandlePos(indicator, 576.0f + slide, 286.0f);
-        SpritePairOwner_SetBackHandlePos(indicator, 576.0f + slide, 376.0f);
+        indicator->SetFrontPos(525.0f + slide, 290.0f);
+        indicator->SetBackPos(525.0f + slide, 378.0f);
+        indicator->SetFrontHandlePos(576.0f + slide, 286.0f);
+        indicator->SetBackHandlePos(576.0f + slide, 376.0f);
     }
     if (flashTimer > 105) {
         unsigned int color = (int)(255.0f - 255.0f * ((flashTimer - 105.0f) / 15.0f));
@@ -391,7 +391,7 @@ void clFlowCCDate::Draw() {
         TextRenderer_Draw(list, text[i], 4);
     }
     if (indicator != 0) {
-        SpritePairOwner_Draw(indicator);
+        indicator->Draw();
     }
 }
 
@@ -399,8 +399,8 @@ void clFlowCCDate::SlideIn() {}
 
 void clFlowCCDate::OnHidden() {
     if (indicator != 0) {
-        SpritePairOwner_SetFrontHandleActive(indicator, 0);
-        SpritePairOwner_SetBackHandleActive(indicator, 0);
+        indicator->SetFrontHandleActive(0);
+        indicator->SetBackHandleActive(0);
     }
 }
 
@@ -411,8 +411,8 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
     grp[0] = 0; grp[1] = 0; grp[2] = 0; grp[3] = 0;
     grp[4] = 0; grp[5] = 0; grp[6] = 0;
     indicator = new SpritePairOwner(-1, 0x4A, -1, 0x1875, 4);
-    SpritePairOwner_SetBackPos(indicator, 597.0f + slide, 344.0f);
-    SpritePairOwner_SetBackHandlePos(indicator, 597.0f + slide, 380.0f);
+    indicator->SetBackPos(597.0f + slide, 344.0f);
+    indicator->SetBackHandlePos(597.0f + slide, 380.0f);
     SpriteGroup_CreateOrInit(&grp[0], kItemGrp0, 0, kItemGrpPos[0].x, kItemGrpPos[0].y);
     SpriteGroup_CreateOrInit(&grp[1], kItemGrp1, 0, kItemGrpPos[1].x, kItemGrpPos[1].y);
     SpriteGroup_CreateOrInit(&grp[4], kItemGrp2, 1, kItemGrpPos[4].x, kItemGrpPos[4].y);
@@ -543,8 +543,8 @@ int clFlowCCItem::Update() {
             }
         }
         SpriteHandle_SetPos(handle, 320.0f + slide, 154.0f);
-        SpritePairOwner_SetBackPos(indicator, 597.0f + slide, 344.0f);
-        SpritePairOwner_SetBackHandlePos(indicator, 597.0f + slide, 380.0f);
+        indicator->SetBackPos(597.0f + slide, 344.0f);
+        indicator->SetBackHandlePos(597.0f + slide, 380.0f);
     }
     for (int i = 0; i < 7; i++) {
         if (grp[i] != 0) Sprite_AdvanceAnim(grp[i]->sprite, 0.0165f);
@@ -1227,10 +1227,10 @@ clFlowCardCheck::clFlowCardCheck()
         PreloadResource(CardRes(pd, i));
     }
     indicator = new SpritePairOwner(0x74, 0x14, 0x186F, 0x1871, 5);
-    SpritePairOwner_SetFrontPos(indicator, 383.0f, 450.0f);
-    SpritePairOwner_SetBackPos(indicator, 193.0f, 454.0f);
-    SpritePairOwner_SetFrontHandlePos(indicator, 451.0f, 450.0f);
-    SpritePairOwner_SetBackHandlePos(indicator, 265.0f, 450.0f);
+    indicator->SetFrontPos(383.0f, 450.0f);
+    indicator->SetBackPos(193.0f, 454.0f);
+    indicator->SetFrontHandlePos(451.0f, 450.0f);
+    indicator->SetBackHandlePos(265.0f, 450.0f);
     SpritePairOwner_Tick(indicator);
     InitRumbleController(1);
 }
@@ -1379,5 +1379,5 @@ void clFlowCardCheck::Draw() {
             p->Draw();
         }
     }
-    SpritePairOwner_Draw(indicator);
+    indicator->Draw();
 }

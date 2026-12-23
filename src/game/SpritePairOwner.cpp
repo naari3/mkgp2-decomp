@@ -1,28 +1,28 @@
 /* ---- SpritePairOwner.cpp ---- */
 #include "game/SpritePairOwner.h"
 extern "C" {
-void SpritePairOwner_SetBackHandleActive(SpritePairOwner *self, int on) {
-    if (self->handles[0] >= 0) SpriteHandle_SetActiveFlag(self->handles[0], on);
+void SpritePairOwner::SetBackHandleActive(int on) {
+    if (this->handles[0] >= 0) SpriteHandle_SetActiveFlag(this->handles[0], on);
 }
-void SpritePairOwner_SetFrontHandleActive(SpritePairOwner *self, int on) {
-    if (self->handles[1] >= 0) SpriteHandle_SetActiveFlag(self->handles[1], on);
+void SpritePairOwner::SetFrontHandleActive(int on) {
+    if (this->handles[1] >= 0) SpriteHandle_SetActiveFlag(this->handles[1], on);
 }
-void SpritePairOwner_SetBackHandlePos(SpritePairOwner *self, float x, float y) {
-    if (self->handles[0] >= 0) SpriteHandle_SetPos(self->handles[0], x, y);
+void SpritePairOwner::SetBackHandlePos(float x, float y) {
+    if (this->handles[0] >= 0) SpriteHandle_SetPos(this->handles[0], x, y);
 }
-void SpritePairOwner_SetFrontHandlePos(SpritePairOwner *self, float x, float y) {
-    if (self->handles[1] >= 0) SpriteHandle_SetPos(self->handles[1], x, y);
+void SpritePairOwner::SetFrontHandlePos(float x, float y) {
+    if (this->handles[1] >= 0) SpriteHandle_SetPos(this->handles[1], x, y);
 }
-void SpritePairOwner_SetBackPos(SpritePairOwner *self, float x, float y) {
-    Sprite *sprite=self->sprites[0];
+void SpritePairOwner::SetBackPos(float x, float y) {
+    Sprite *sprite=this->sprites[0];
     if (sprite) { sprite->x=x; sprite->y=y; }
 }
-void SpritePairOwner_SetFrontPos(SpritePairOwner *self, float x, float y) {
-    Sprite *sprite=self->sprites[1];
+void SpritePairOwner::SetFrontPos(float x, float y) {
+    Sprite *sprite=this->sprites[1];
     if (sprite) { sprite->x=x; sprite->y=y; }
 }
-void SpritePairOwner_Draw(SpritePairOwner *self) {
-    for (int i=0; i<2; ++i) if (self->sprites[i]) SpriteAnim_Draw(self->sprites[i]);
+void SpritePairOwner::Draw() {
+    for (int i=0; i<2; ++i) if (this->sprites[i]) SpriteAnim_Draw(this->sprites[i]);
 }
 }
 
@@ -54,13 +54,11 @@ void SpritePairOwner::Reset() {
 #include "game/types/SpritePairOwner.h"
 
 extern "C" {
-
-void SpritePairOwner_FadeOut(SpritePairOwner *self) {
-    self->speed = (-0.1f);
+void SpritePairOwner::FadeOut() {
+    this->speed = (-0.1f);
 }
-
-void SpritePairOwner_FadeIn(SpritePairOwner *self) {
-    self->speed = 0.1f;
+void SpritePairOwner::FadeIn() {
+    this->speed = 0.1f;
 }
 }
 

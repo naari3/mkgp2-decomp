@@ -107,8 +107,8 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     gauge->SetLayer(ly);
     box = new SpritePairOwner(0x74, -1, 0x1872, -1, 4);
     SpritePairOwner_Reset(box);
-    SpritePairOwner_SetFrontPos(box, 286.0f, 454.0f);
-    SpritePairOwner_SetFrontHandlePos(box, 345.0f, 450.0f);
+    box->SetFrontPos(286.0f, 454.0f);
+    box->SetFrontHandlePos(345.0f, 450.0f);
     f6C = 0;
     StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
     StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
@@ -140,10 +140,10 @@ void clCSResultTA::Update() {
         clCSResultTA_DrawRank(self, 1.0f);
         if (145.0f == self->timer) {
             StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
-            SpritePairOwner_FadeIn(self->box);
+            self->box->FadeIn();
         }
         if ((self->timer += 1.0f) >= 450.0f || (self->timer > 145.0f && (clCSResultTA_Pressed(0x100) || clCSResultTA_Pressed(0x2000)))) {
-            SpritePairOwner_FadeOut(self->box);
+            self->box->FadeOut();
             self->timer = 0.0f;
             self->finishState = 1;
             self->state = 5;
@@ -268,7 +268,7 @@ void clCSResultTA::Update() {
 }
 
 void clCSResultTA::Draw() {
-    SpritePairOwner_Draw(box);
+    box->Draw();
     if (text != 0) {
         if (text->CanDraw()) {
             text->Draw();

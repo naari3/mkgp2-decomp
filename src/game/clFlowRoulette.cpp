@@ -66,9 +66,6 @@ void *TextRenderer_GetInstance(void);
 void ItemDisplay_Draw(void *);
 int ItemUnlock_Get(int, int);
 int PlayerData_ResolveUnlockedIdByIndex(void *, int);
-void SpritePairOwner_SetFrontPos(SpritePairOwner *, float, float);
-void SpritePairOwner_SetFrontHandlePos(SpritePairOwner *, float, float);
-void SpritePairOwner_Draw(SpritePairOwner *);
 void SpritePairOwner_Tick(SpritePairOwner *);
 unsigned int OSGetTick();
 void Rand_SetSeedDebug(unsigned int);
@@ -225,8 +222,8 @@ clFlowRoulette::clFlowRoulette() : timeLeft((-1.0f))
         for (i = 0; i < 5; ++i)
             unlocked[i] = PlayerData_ResolveUnlockedIdByIndex(pd, ItemUnlock_Get(character, i + 1));
     }
-    SpritePairOwner_SetFrontPos(child.payload, 346.0f, 454.0f);
-    SpritePairOwner_SetFrontHandlePos(child.payload, 400.0f, 450.0f);
+    child.payload->SetFrontPos(346.0f, 454.0f);
+    child.payload->SetFrontHandlePos(400.0f, 450.0f);
     ResCtrl_Clear(&resource);
     resource.resId = 0x17A3;
     Rand_SetSeedDebug((unsigned char)OSGetTick());
@@ -401,7 +398,7 @@ void clFlowRoulette::Draw() {
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 4; j++) TextRenderer_Draw(ctx, this->textures[i][j], 5);
     }
-    SpritePairOwner_Draw(this->child.payload);
+    this->child.payload->Draw();
     ItemDisplay_Draw(ItemDisplay_GetOrCreate());
 }
 

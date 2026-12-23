@@ -242,12 +242,12 @@ clCSSceneNextRaceBT::clCSSceneNextRaceBT() {
     TexMgr_SetTexture((TextManager *)text, GetTextureByIdAndLang(0x74, -1));
     TexMgr_SetPos(text->tm(), scroll, 320.0f);
     prompt = new SpritePairOwner(0x73, 0x14, 0x1B1F, 0x1B1E, 1);
-    SpritePairOwner_SetFrontPos(prompt, 170.0f, 450.0f);
-    SpritePairOwner_SetFrontHandlePos(prompt, 254.0f, 452.0f);
-    SpritePairOwner_SetBackPos(prompt, 347.0f, 450.0f);
-    SpritePairOwner_SetBackHandlePos(prompt, 433.0f, 452.0f);
+    prompt->SetFrontPos(170.0f, 450.0f);
+    prompt->SetFrontHandlePos(254.0f, 452.0f);
+    prompt->SetBackPos(347.0f, 450.0f);
+    prompt->SetBackHandlePos(433.0f, 452.0f);
     SpritePairOwner_Reset(prompt);
-    SpritePairOwner_FadeIn(prompt);
+    prompt->FadeIn();
     TexMgr_SetAlign(text->tm(), 2);
     TexMgr_ApplyAlign(text->tm());
     scrollMin = -text->cursorX;
