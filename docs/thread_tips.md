@@ -5526,6 +5526,21 @@ clFlowRound.c lost its fakematch mark (`opt_common_subs off`), both
   The pool also holds "jobj.h" and "jobj" behind the floats (own_pool.py
   writes those).
 
+- ThinkBoxCreate.cpp, same reading (12-23), owns 0x806DA3E0..0x806DA428 now:
+  target `... 0 | 2.4 conv | 4.2 | 60 0.25 | ...` where our one inline
+  FollowBonus(mode) gave `60 0.25 4.2 2.4 conv`. Two ordinary functions
+  behind CalcTargetSpeed (FollowBonusFar, then FollowBonusNear) give the
+  target order; the `mode == 2 ? 2.4f : 4.2000003f` went away, and
+  4.2000003f is `2.4f * 1.75f` folded (4.2f has other bits).
+- A float register swap that appears only with literals (a literal in f30
+  where the target has f31, next to a variable): the literal was an inline
+  function's parameter. clEnemyThinkBoxVSsvr::Update: nine forms with the 0
+  as a local, hoisted or written in place stayed 4 words off; the record
+  loop as an inline `UpdateRecords(int &i, base, &position, 0.0f,
+  position.z)` (the shape FrameUpdatePairs already has on the Grand Prix
+  side) matches. With its own `int i` the same inline is 39 words off
+  (integer registers), so the counter is the caller's.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
