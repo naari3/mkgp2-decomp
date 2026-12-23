@@ -1,5 +1,6 @@
 extern "C" {
 #include "game/types/text_word.h"
+#include "game/GameIds.h"
 /* PlayerData is a C++ struct: its copies are member by member. */
 } /* extern "C" */
 #include "game/bitread/TaPassword.h"
@@ -1889,7 +1890,7 @@ int i;
 for (i = 0; i < 8; i++) {
 ranks[i] = 0;
 }
-if (g_gameMode != 0) {
+if (g_gameMode != GAMEMODE_GP) {
 int k = alt->lastClearCupClass;
 unsigned char m = alt->lastClearCupUra;
 int r;

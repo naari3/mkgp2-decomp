@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/types/DrawEffect.h"
 #include "game/SpriteSlot.h"
 #include "game/ItemObjectManager.h"
@@ -210,7 +211,7 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
     switch (item->step) {
     case 0:
         if (item->variant != 0) {
-            float speed = g_ccClass == 0 ? 17.0f : 22.0f;
+            float speed = g_ccClass == CCCLASS_50 ? 17.0f : 22.0f;
             Vec probe = item->position;
             Item_BendVelocityByGroundProbe(&item->velocity, &probe, item->rotation.y,
                 speed, 0.0f);
@@ -286,8 +287,8 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
             break;
         }
         Item_HomingScanAndSteer(item, 0, 0);
-        Item_AccelClampVelocity(item, g_ccClass == 0 ? 17.0f : 22.0f,
-            g_ccClass == 0 ? 1.0f : 2.0f);
+        Item_AccelClampVelocity(item, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
+            g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&item->position);
         item->rotation.y = BuildOrientationFromYaw(0.34906578f + item->rotation.y);
         state->u18.lift = BuildOrientationFromYaw(0.5235987f + state->u18.lift);

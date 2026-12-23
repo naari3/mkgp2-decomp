@@ -6,6 +6,7 @@
  *
  * -inline deferred: the functions are defined in reverse address order. */
 #include "game/mapeffect/clItemboxCheck.h"
+#include "game/GameIds.h"
 #include "game/KartItem.h"
 #include "game/types/clCarObject.h"
 #include "game/objtable/ZoneTable.h"
@@ -350,7 +351,7 @@ static inline unsigned char IsLocalSlot(int slot)
     if (slot < 0 && slot > 3) {
         return 0;
     }
-    if (g_gameMode != 2) {
+    if (g_gameMode != GAMEMODE_VS) {
         return 1;
     }
     if (slot == GetDisplayBufferIndex()) {
@@ -499,11 +500,11 @@ static inline int TargetScore(void)
     int t;
     int n;
 
-    if (g_gameMode == 0) {
+    if (g_gameMode == GAMEMODE_GP) {
         t = LookupTarget((TargetCup *)g_targetCups);
-    } else if (g_gameMode == 1) {
+    } else if (g_gameMode == GAMEMODE_TA) {
         t = LookupTarget((TargetCup *)sBattleTargets);
-    } else if (g_gameMode == 2) {
+    } else if (g_gameMode == GAMEMODE_VS) {
         t = LookupTarget((TargetCup *)sTimeAttackTargets);
     } else {
         t = 0;
@@ -649,8 +650,8 @@ void DetermineTitle(unsigned char mode)
         count = 1;
     } else {
         switch (g_gameMode) {
-        case 0:
-            if (g_cupId >= 9) {
+        case GAMEMODE_GP:
+            if (g_cupId >= CUP_MR_CHALLENGE) {
                 checks = g_bonusCupTitleChecks;
                 count = 1;
             } else {
@@ -659,12 +660,12 @@ void DetermineTitle(unsigned char mode)
                 pre = TitleCheck_NewClearedRecord_Race;
             }
             break;
-        case 1:
+        case GAMEMODE_TA:
             checks = RankLog_TaTitleChecks;
             count = 0x10;
             pre = TaTitle_CheckAllCoursesRecorded;
             break;
-        case 2:
+        case GAMEMODE_VS:
             checks = RankLog_BtTitleChecks;
             count = 0x28;
             break;

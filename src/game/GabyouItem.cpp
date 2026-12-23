@@ -5,6 +5,7 @@
  * the scale expression so it remains a temporary across the magnitude call.
  */
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
@@ -386,7 +387,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
             context->u14.groundY=item->position.y-context->u14.groundY;
             context->timers[0]=30; context->timers[1]=0; context->timers[2]=0; ++item->subStep;
         case 1:
-            Item_AccelClampVelocity(item,g_ccClass==0?6.0f:6.0f,g_ccClass==0?1.0f:2.0f);
+            Item_AccelClampVelocity(item,g_ccClass==CCCLASS_50?6.0f:6.0f,g_ccClass==CCCLASS_50?1.0f:2.0f);
             RaceVoice_OnItemMove(&item->position);
             Item_HomingScanAndSteer(item,&item->rotation.y,1);
             if(context->timers[0]==0) ++item->subStep;

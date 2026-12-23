@@ -8,6 +8,7 @@
  * the data definitions come first, in address order. The C parts are
  * compiled as C (C_REGION, `#pragma cplusplus`). */
 #include "game/types/text_word.h"
+#include "game/GameIds.h"
 #include "game/CreditMgr.h"
 #include "game/types/c_region.h"
 C_REGION_BEGIN
@@ -3910,7 +3911,7 @@ clGame::clGame() {
     g_timerModeEnabled = 1;
     SetDefaultCourseParams();
 
-    g_ccClass = 0;
+    g_ccClass = CCCLASS_50;
     slot = 0;
 
     /* fakematch (permuter): CW stores the first driver through the pool anchor.
@@ -3941,7 +3942,7 @@ clGame::clGame() {
     g_lakituStartAnimDone = 0;
     g_autoAccelerate = 0;
     g_itemChoiceMode = 1;
-    g_gameMode = 0;
+    g_gameMode = GAMEMODE_GP;
     g_isCommHost = 0;
     g_currentSceneState = 2;
     g_isPcbHost = 0;
@@ -4088,7 +4089,7 @@ void RaceFlow_ResetState_FullColdInit(void)
     g_playConfirmed = 0;
     SetDefaultCourseParams();
 
-    g_ccClass = 0;
+    g_ccClass = CCCLASS_50;
     g_nonFirstFinishFlag = 0;
     g_finalLapCoinJumpEnabled = 0;
     g_allCupsComplete[0] = 0;
@@ -4146,7 +4147,7 @@ static inline void SetDefaultCourseParams(void)
 {
     int i;
 
-    g_cupId = 1;
+    g_cupId = CUP_MR;
     g_longRoundFlag = 0;
     g_courseVariantIdx = 0;
     g_reverseRoundFlag = 0;
@@ -5387,7 +5388,7 @@ static const NameCharacterSets sCharacterSets[10] = {
 extern const char SetCourseParams_rodata_80320604[12];
 /* --- owned .sdata 0x806CF100..0x806CF130 --- */
 char *g_debugLongRoundLabels[2] = { "SHORT", "LONG" };
-int g_cupId = 1;
+int g_cupId = CUP_MR;
 int SetCourseParams_data_806CF10C = -1;
 int g_itemChoiceMode = 1;
 int g_currentSceneState = 2;
@@ -5812,7 +5813,7 @@ void *GetCourseBgmEntry(void)
 void *GetCoinSpawnTable(void)
 {
     int cup = g_cupId - 1;
-    int cc = g_ccClass == 2;
+    int cc = g_ccClass == CCCLASS_150;
     int lr = g_longRoundFlag;
     int rev = g_reverseRoundFlag;
 
@@ -5828,7 +5829,7 @@ void *GetCoinSpawnTable(void)
     if (cc < 0) {
         return 0;
     }
-    if (g_gameMode == 1) {
+    if (g_gameMode == GAMEMODE_TA) {
         return g_courseCoinTables[cup][lr][rev][cc];
     }
     return g_courseCoinTables[cup][lr][rev][0];
@@ -6133,7 +6134,7 @@ void SetCardVolumeFlagByte(unsigned char v)
 
 int BattleRoulette_TickAndGetCounter(void)
 {
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         g_raceFrameCounterLo2digits++;
     }
     return g_raceFrameCounterLo2digits;
@@ -6165,15 +6166,15 @@ float RaceScene_GetPerspFovyForCup(void)
         return 0.0f;
     }
     switch (g_cupId) {
-    case 2:
+    case CUP_DK:
         return g_cupFarPlanes2[g_longRoundFlag][g_courseVariantIdx];
-    case 3:
+    case CUP_WC:
         return g_cupFarPlanes3[g_longRoundFlag][g_courseVariantIdx];
-    case 4:
+    case CUP_PC:
         return g_cupFarPlanes4[g_longRoundFlag][g_courseVariantIdx];
-    case 5:
+    case CUP_KP:
         return g_cupFarPlanes5[g_longRoundFlag][g_courseVariantIdx];
-    case 6:
+    case CUP_RB:
         return g_cupFarPlanes6[g_longRoundFlag][g_courseVariantIdx];
     }
     return 65535.0f;

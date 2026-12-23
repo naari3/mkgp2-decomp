@@ -9,6 +9,7 @@
 /* The kart driver's C++ member objects (KartDriver::InitFull constructs
  * them) are declared first, so the C parts below find the tags defined. */
 #include "game/HomingMarker.h"
+#include "game/GameIds.h"
 #include "game/ItemObjectManager.h"
 #include "game/types/clCarObject.h"
 #include "game/types/ISESlot.h"
@@ -2699,7 +2700,7 @@ static inline void BlendRoots(KartDriver *self, HSD_JObj *to) {
 int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int a8,int mode) {
     VoiceSystem_BindKartDriver(slot,id,characterId,this);
     int special=-1;
-    if (g_cupId==14 && id==6) { characterId=0; special=(g_roundIndex>=4) ? 1 : 0; }
+    if (g_cupId==CUP_RB_CHALLENGE && id==6) { characterId=0; special=(g_roundIndex>=4) ? 1 : 0; }
     int heap=HeapStats_DumpForTag("driver",0);
     KartModelFiles *model; CharacterEntry *character;
     if (special>=0) {
@@ -2727,7 +2728,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     Object_BindMatrixSource(this->driver,matrix,0);
     this->driver->DriveAnimAndSkin(0.0f, 1.0f, 0);
     for (int i=0;i<49;++i) {
-        if (g_cupId!=11) {
+        if (g_cupId!=CUP_WC_CHALLENGE) {
             if (character->motion[i]) this->parts[i]=new clNormal3D((const char *)character->motion[i],0);
             else this->parts[i]=0;
         } else {

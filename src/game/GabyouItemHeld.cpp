@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemTracker.h"
 #include "game/Item.h"
@@ -364,8 +365,8 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
             break;
         case 1: break;
         }
-        Item_AccelClampVelocity(item, g_ccClass == 0 ? 17.0f : 22.0f,
-            g_ccClass == 0 ? 1.0f : 2.0f);
+        Item_AccelClampVelocity(item, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
+            g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&item->position);
         Item_HomingScanAndSteer(item, &item->rotation.y, 0);
         Item_DecayVelocityScalar(item, 1.0f);
