@@ -182,7 +182,7 @@ void ProcessSystemTick(const char *msg);
 #include "game/TransitionEffect.h"
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
-void *CourseData_GetOrCreate(int cup, int longRound, int reverse);
+#include "game/clLineManager.h"
 void *GetCourseDataPtr(void);
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
 void *GetRaceContextPtr(void);
