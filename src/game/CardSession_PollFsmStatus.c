@@ -1,4 +1,4 @@
-extern void *Sci2Card_Singleton_Get(void);
+extern struct Sci2Card *Sci2Card_Singleton_Get(void);
 #include "game/Sci2Card_Status.h"
 #include "game/Sci2CardRW.h"
 
@@ -7,7 +7,7 @@ extern int g_cardPrintErrorCode;
 /* Map the card's failure status to an error code (0 = not determined). */
 static inline void Sci2Card_SetFailCode(void)
 {
-    void *card = Sci2Card_Singleton_Get();
+    struct Sci2Card *card = Sci2Card_Singleton_Get();
     unsigned char status1;
     unsigned char status2;
     unsigned char status3;

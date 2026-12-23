@@ -3039,6 +3039,16 @@ sits in front of the first function's own constants is a dropped function.
   r3,r3,1`, then `lbz 443(r3)`. GC/2.6 (also C++ with -inline deferred)
   unrolls the plain loop to `lbz 442..449(r3)` (32 of 56 lines off). A 2.6
   form of that loop would let the three units merge.
+  Tried again 12-23 (lane 2, harness under the unit's flags): only GC/1.2.5n
+  gives the `lbz 443(r3); addi r3,r3,1` steps; 1.3 through 2.7 all give
+  the folded 50-line form. Under 2.6: a signed char or short index keeps
+  the pointer step but never unrolls (opt_unroll_loops, opt_unroll_count,
+  ppc_unroll_factor_limit/instructions_limit change nothing); int loops in
+  every shape (do/while, counting down, `*r++`, `p` stepped by one byte,
+  `cupRank[0][0]` off a row base, inline Cleared/Rank/Row helpers, goto,
+  break then test) fold to constant offsets; optimization_level 1/2 and
+  optimize_for_size give a rolled loop. PlayerData.cpp built whole under
+  1.2.5n is far off (1843 lines differ), so card2.cpp is not a 1.2.5n file.
   The .sdata2 pool 0x806DA080..0x806DA120 says the same: PlayerData's
   table names (VERSION, COUNTRY, ... MISS-GP) come first and
   PlayerDataCard's code literals ("MKA", "%c", "\n") after them, which is
@@ -5150,6 +5160,12 @@ and `python3 -I tools/inltrace.py UNIT AUTOINL`:
 
 ## KartMovement without the size knob: three near misses (12-23)
 
+Newer state (12-23 evening, lane 1): `docs/wip/kartmovement_header_trial/README.md`.
+Text and extab order now come out right with no declaration and only
+PhysicsStep is off (8 words, two float registers). The "five points"
+figures below were wrong: a refused check prints the count where it passed
+the limit, not the size (Turn is about 760).
+
 Trial kept in `docs/wip/kartmovement_header_trial/` (four headers for the
 vector, matrix, speed curve and curve functions, a patch that moves the
 bodies out of KartMovement.cpp and builds the unit with `-inline noauto
@@ -6701,6 +6717,28 @@ literals. Writing them as literals (26 labels, values from the image:
   image's. The other list members are the same at both levels. A unit-wide
   pragma can be checked this way wherever the unit instantiates templates.
 
+## HudManager.cpp: the real clCTaskManager and constructor (12-23)
+
+- `HudManager::list` is `std::auto_ptr<clCTaskManager>` and the constructor
+  is written as one (`list(new clCTaskManager)`); the constructor-only view
+  (HUDInitView, HUDList, HUDListOwner) is gone.
+- FlowSceneList_Find and FlowSceneList_Contains, the two hand-written
+  functions at the end of the unit, are `clYTaskManager<clCTaskInterface>::Find`
+  and a second lookup that returns bool (named Contains here). They sit
+  behind the constructor because template members are generated at the end
+  of the file, and this unit is the first in link order that uses them; its
+  copies of Add and KillAll are dropped for clTimeupDisp.cpp's.
+- Template members come out in the reverse of their declaration order in
+  the class: Contains is declared before Find because Find has the lower
+  address.
+- Where a task is created in the call (`Add(new clCSResultGP(...), 0)`),
+  the image loads the manager before the allocation. `list->Add(new ...)`
+  loads it after; a local `clCTaskManager *tasks = list.get();` first gives
+  the image's order.
+- A header that includes a template header may itself be included inside
+  `extern "C" { }` by some unit: wrap the include in `extern "C++" { }`
+  (MWCC does not mind either way; the host compiler does).
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -7897,6 +7935,15 @@ AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
 - KeyBoard.h KeyboardGroups on a plain `std::vector<KeyGroup>` (the real MSL
   vector, private base as now): .text grows by 0x20 (clFlowCard and
   clCSSceneAccoladeTA), so the __vector_imp base stays.
+- clCarObject::Collide impact midpoint: REMOVED once the owner test above
+  went through operator->: `mx = 0.5f * (rm[0][3] + pB[12]);` per component
+  (or `(...) * 0.5f`) matches; the y-first locals were compensating for the
+  volatile. clCarObject::ApplyImpact's unmarked `(ItemEffectBus *)` cast on
+  `this->driver.p->itemBus` is `this->driver->itemBus` too. Its marked d
+  reload is still open: `proj = -(pw · d)` 30 off, `mtx[8..10] · d` 60.
+- ThinkBoxCreate ~AISystem: indexed loops (`delete Read_U32[i]` 7..0,
+  `ResetRecordSlot(&g_aiPairRecords[i])`) are 158 off with the pragma and 76
+  without it.
 - clGame clGame ctor CPU slots: one loop over 0..6, or slot 0 written with
   `[slot]` everywhere: 140 off.
 

@@ -1,4 +1,4 @@
-extern void *Sci2Card_Singleton_Get(void);
+extern struct Sci2Card *Sci2Card_Singleton_Get(void);
 #include "game/Sci2Card_Status.h"
 extern void Backup_PublishShadowCopy_Inline();
 
@@ -13,7 +13,7 @@ extern BackupData g_backupData;
 /* Map the card's failure status to an error code (0 = not determined). */
 static inline void Sci2Card_SetFailCode(void)
 {
-    void *card = Sci2Card_Singleton_Get();
+    struct Sci2Card *card = Sci2Card_Singleton_Get();
     unsigned char status1;
     unsigned char status2;
     unsigned char status3;
@@ -54,7 +54,7 @@ static inline void Sci2Card_SetFailCode(void)
  * otherwise flag the error and record a failure code. */
 unsigned char Sci2Card_WaitResetComplete(void)
 {
-    void *card = Sci2Card_Singleton_Get();
+    struct Sci2Card *card = Sci2Card_Singleton_Get();
 
     if (!Sci2Card_IsIdleOrExhausted(card)) {
         return 0;

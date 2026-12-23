@@ -1,4 +1,4 @@
-extern void *Sci2Card_Singleton_Get(void);
+extern struct Sci2Card *Sci2Card_Singleton_Get(void);
 #include "game/Sci2Card_Status.h"
 
 extern int g_cardCmdRetriesLeft;

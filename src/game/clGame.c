@@ -4354,7 +4354,7 @@ void *g_raceResultLatest; /* 806D1280 */
 int g_countdownPhase; /* 806D1284 */
 unsigned char g_lakituStartAnimDone; /* 806D1288 */
 unsigned char g_raceEnded; /* 806D1289 */
-void *g_raceCamera; /* 806D128C */
+struct clShadow *g_raceCamera; /* 806D128C */
 unsigned char g_autoAccelerate; /* 806D1290 */
 int g_gameMode; /* 806D1294 */
 int g_roundIndex; /* 806D1298 */

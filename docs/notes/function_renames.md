@@ -1534,6 +1534,17 @@ Names kept in symbols.txt and given by tools/extab_user_renames.json:
 | `Init__12DigitListMidFiPCi` | `__list_imp<float>::init(size_type, const float &)` |
 | RaceDigits_BuildPositions | the unit's static initializer |
 
+## HudManager uses clCTaskManager (12-23, fable thread)
+
+`HudManager::list` is `std::auto_ptr<clCTaskManager>` (was
+`std::auto_ptr<FlowSceneList>`); include/game/HudManager.h includes
+types/clCTaskManager.h. `clYTaskManager<T>` has a new member
+`bool Contains(int id)`. In HudManager.cpp the calls are members now:
+TaskList_Add is `Add`, FlowSceneList_Contains `Contains`, FlowSceneList_Find
+`Find`, TaskListBase_KillAll `KillAll` (the symbols keep their names through
+tools/extab_user_renames.json). HUDInitView, HUDList, HUDListBase and
+HUDListOwner are removed.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
