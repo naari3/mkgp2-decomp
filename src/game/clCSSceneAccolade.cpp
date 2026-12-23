@@ -82,7 +82,6 @@ struct GtSync *SyncSlot_GetRecv(void);
 struct GtItemPose *Item_GetDisplayXform(int id);
 void clCSModel_SetRotation(void *m, float x, float y, float z);
 void PreviewModel_InitLists(void);
-void clCSPartsPlatform_Spawn(void *self, int idx, int kart);
 struct clSceneInterface;
 clSceneInterface *clCSSceneGetTitle_Create(void);
 int PlayerData_GetCupRank(void *pd, int cc, int cup);
@@ -571,7 +570,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     for (i = 0; i < 6; i++) {
         RankSlot *s = RankSlot_GetByIndex(i);
         if (s != 0) {
-            clCSPartsPlatform_Spawn(platform, i, s->character);
+            platform->Spawn(i, s->character);
         }
     }
     ProcessSystemTick(0);

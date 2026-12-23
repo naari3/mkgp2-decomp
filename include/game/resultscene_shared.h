@@ -507,8 +507,7 @@ extern "C" {
 extern void SpriteAnimParamBlock_Reload(void *, int);
 extern void SpriteHandle_SetCornerAlpha(void *, int);
 extern void SpritePairOwner_Tick(SpritePairOwner *);
-extern void FlashFx_Hide(void *);
-extern void *g_flashFx;
+#include "game/types/FlashFx.h"
 extern const float lbl_806D87F8, lbl_806D8808, lbl_806D8810, lbl_806D8814;
 extern const float lbl_806D8820, lbl_806D8824, lbl_806D882C;
 

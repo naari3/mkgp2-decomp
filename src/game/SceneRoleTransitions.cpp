@@ -2,9 +2,8 @@
 #include "game/types/PlayerData.h"
 #include "game/types/clRsContinue.h"
 #include "game/SpriteHandle.h"
-struct ContinueSettings { char pad[12]; float value; };
 extern "C" {
-extern ContinueSettings *g_flashFx;
+#include "game/types/FlashFx.h"
 extern unsigned char g_continueChosen, g_continueAsBattleGuest, g_continueAfterGpClear;
 extern PlayerData g_playerData;
 void card_force_backup_now();
@@ -20,7 +19,6 @@ clSceneInterface *clCSSceneNextRaceGP_Create();
 #include "game/clGame.h"
 void PlayerData_RefreshAllCupsComplete(void *);
 void HSD_StateInvalidate(unsigned int);
-void FlashFx_FadeOut(ContinueSettings *);
 #include "game/clMnPopup.h"
 }
 inline clRsContinue::clRsContinue()
@@ -30,7 +28,7 @@ inline clRsContinue::clRsContinue()
     PreloadResource(0x72F);
     PreloadResource(0x734);
     PreloadResource(0x730);
-    if ((0.0f == g_flashFx->value) == 1)
+    if ((0.0f == g_flashFx->alpha) == 1)
         fader.p->Set(255, 0, 15);
     card_force_backup_now();
     CardSession_AbortForService();
@@ -63,8 +61,8 @@ void clRsContinue::Update() {
     list.p->Update();
     if (!child) {
         if (route == ROUTE_FADE_OUT) {
-            FlashFx_FadeOut(g_flashFx);
-            if (0.0f == g_flashFx->value && fader.p->Value() == 255) {
+            g_flashFx->FadeOut();
+            if (0.0f == g_flashFx->alpha && fader.p->Value() == 255) {
                 clMnTaskManager_Kill(list.p, 0);
                 done = 1;
             }

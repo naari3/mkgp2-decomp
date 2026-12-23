@@ -21,11 +21,11 @@ void clResultType02::Enter(unsigned int state) {
             if (!clStream_IsPlaying(BGM_SYS_SLT)) { ClSound_PlayBgmStream(BGM_SYS_SLT,0); clStream_setVolume(BGM_SYS_SLT,ClSound_GetBgmVolume()); }
             this->child=clCSSceneAccolade_Create(); break;
         case RESULT_COIN_MILAGE:
-            FlashFx_Show(g_flashFx);
+            g_flashFx->Show();
             if (!clStream_IsPlaying(BGM_SYS_SLT)) { ClSound_PlayBgmStream(BGM_SYS_SLT,0); clStream_setVolume(BGM_SYS_SLT,ClSound_GetBgmVolume()); }
             this->child=clCSSceneCoinMilage_Create(); break;
         case RESULT_CONTINUE:
-            FlashFx_Show(g_flashFx);
+            g_flashFx->Show();
             if (!clStream_IsPlaying(BGM_SYS_SLT)) { ClSound_PlayBgmStream(BGM_SYS_SLT,0); clStream_setVolume(BGM_SYS_SLT,ClSound_GetBgmVolume()); }
             this->child=clRsContinueBT_Create(); break;
         case RESULT_GAME_OVER:
@@ -39,14 +39,14 @@ void clResultType02::Leave(unsigned int state) {
     if (this->child) {
         switch (state) {
         case RESULT_ACCOLADE: this->state=RESULT_COIN_MILAGE; break;
-        case RESULT_COIN_MILAGE: this->state=RESULT_CONTINUE; FlashFx_Hide(g_flashFx); break;
+        case RESULT_COIN_MILAGE: this->state=RESULT_CONTINUE; g_flashFx->Hide(); break;
         case RESULT_CONTINUE:
-            FlashFx_FadeOut(g_flashFx);
+            g_flashFx->FadeOut();
             if (g_continueChosen) {
                 if (clStream_IsPlaying(BGM_SYS_SLT)) clStream_stop(BGM_SYS_SLT);
                 this->state=RESULT_NONE;
             } else this->state=RESULT_GAME_OVER;
-            FlashFx_FadeOut(g_flashFx); break;
+            g_flashFx->FadeOut(); break;
         case RESULT_GAME_OVER:
             g_continueChosen=0; g_continueAsBattleGuest=0; g_continueAfterGpClear=0;
             this->state=RESULT_NONE; break;

@@ -12,6 +12,7 @@
    (__dt__14FlowChildOwnerFv) is emitted right after the constructor, which needs it for
    its exception cleanup. */
 #include "game/clFlow.h"
+#include "game/MenuInput.h"
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
@@ -38,7 +39,6 @@ extern "C" {
 extern int g_characterId;
 extern int g_gameMode;
 extern PlayerData g_playerData;
-extern InputState *g_pInputState;
 extern unsigned char g_roundItemChoices[4];
 void SetSyncTarget(int);
 void *ItemDisplay_GetOrCreate();
@@ -150,11 +150,6 @@ struct RandomState {
     }
 };
 
-static inline InputState *input_state()
-{
-    if (g_pInputState == 0) return 0;
-    return g_pInputState;
-}
 static inline void StopRoll(RandomState *roll) {
     UI_PlaySeToggle(0); roll->active = 1; roll->last = roll->selected;
 }
@@ -175,8 +170,8 @@ clFlowRoulette::clFlowRoulette() : timeLeft((-1.0f))
         textures[i][2]->advance = (-1.0f);
         textures[i][3]->advance = (-1.0f);
     }
-    if (input_state()) {
-        InputState* input = input_state();
+    if (MenuInput_Get()) {
+        InputState* input = MenuInput_Get();
         input->enabled = 1;
         input->held = 0;
         input->edge = 0;
@@ -283,8 +278,8 @@ clFlowRoulette::~clFlowRoulette()
             }
         }
     }
-    if (input_state()) {
-        InputState* input = input_state();
+    if (MenuInput_Get()) {
+        InputState* input = MenuInput_Get();
         input->enabled = 0;
         input->held = 0;
         input->edge = 0;
@@ -408,7 +403,7 @@ int clFlowRoulette::Decide() {
     clFlowRoulette *self = this;
     if(self->result!=-1) return self->result;
     if(self->intro<=15) return -1;
-    InputState *input=input_state();
+    InputState *input=MenuInput_Get();
     unsigned char automatic=0;
     if(self->timeLeft<=0.0f && self->stage<2) automatic=1;
     if(input->held==1 || automatic) {

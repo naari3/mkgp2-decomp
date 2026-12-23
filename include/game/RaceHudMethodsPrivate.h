@@ -8,9 +8,8 @@ struct HudMethodScene : clSceneInterface {
     void *host; int hostData; int position; clSceneInterface *child;
 };
 extern "C" {
-extern void *g_flashFx;
+#include "game/types/FlashFx.h"
 extern void *__vt__17clResultInterface[], *__vt__16clSceneInterface[];
-void FlashFx_Draw(void *); void FlashFx_Update(void *);
 void ItemDisplay_Draw(void *); void ItemDisplay_Update(void *);
 void clTimerDisp_Draw(clTimerDisp *);
 void clMnCardT0Interface_DrawOwner(void *); void FlowSceneHost_UpdateScenes(void *);

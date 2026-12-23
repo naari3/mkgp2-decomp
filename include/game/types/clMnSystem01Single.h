@@ -40,7 +40,6 @@ void clMnTaskManager_Kill(FlowSceneList *list, int id);
 int TweenI_GetValue(clIntCounter *t);
 void TweenI_Set(clIntCounter *t, int from, int to, short dur);
 clMnSetting *clMnSetting_GetInstance(void);
-void clMnCardInfo_CopyName(clMnSetting *mgr, PlayerData *pd);
 clSceneInterface *clMnCard_Create(void);
 clSceneInterface *clEzNamCam2_Create(int chara, int arg);
 clSceneInterface *clCSSceneCardBrowse_Create(void);
