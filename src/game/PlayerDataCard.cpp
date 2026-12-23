@@ -399,7 +399,7 @@ extern "C" int card_pack(PlayerData *self, u8 *out) {
     bitpack_write_field(&pack, self->update == 1 ? 1 : 0, lbl_806DA0D8, 0);
     chara = (u8)self->variant;
     chara = (signed char)chara;
-    if (chara >= 13) {
+    if (chara >= CHARA_COUNT) {
         chara = 0;
     }
     bitpack_write_field(&pack, chara, messages + 0x12B0, 0);

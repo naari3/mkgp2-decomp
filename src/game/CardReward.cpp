@@ -31,7 +31,7 @@ static inline int *MakeShuffledItems(int *table, int count) {
 }
 
 int CardReward_PickForCategory(int chara) {
-    if (chara < 0 || chara >= 13) {
+    if (chara < 0 || chara >= CHARA_COUNT) {
         return -1;
     }
     PlayerData *pd = &g_playerData;

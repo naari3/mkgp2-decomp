@@ -61,7 +61,8 @@ enum CharacterId {
     CHARA_MSPACMAN = 9,
     CHARA_BLINKY = 10,
     CHARA_WALUIGI = 11,
-    CHARA_MAMETCH = 12
+    CHARA_MAMETCH = 12,
+    CHARA_COUNT = 13
 };
 
 /* Steps of the kart2 flow (clFlow): the value a step's Update returns picks
