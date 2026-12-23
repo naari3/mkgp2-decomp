@@ -186,7 +186,6 @@ void KartItem_CancelActiveEffect(void *car);
 void KartMovement_ResetOnGoal(void *obj);
 void KartMovement_ResetOnTimeout(void *obj);
 void KartReaction_Rear(void *obj);
-void LakituStart_UpdateCountdown(void *lakitu);
 int MiniGame_GetTimerValue(void);
 int NokoNokoChallenge_CalcResultText(void *self, int success, int arg);
 BiribiriCoinRank **NokoNokoChallenge_GetCoinDivisor(void);
@@ -305,7 +304,7 @@ int clCGamePC::Update()
         ChallengeGoalCamera_Update(self->goalCamera, self->scene, KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car)));
     }
     Fog_UpdateFromCourseScene3D();
-    LakituStart_UpdateCountdown(self->lakitu);
+    self->lakitu->UpdateCountdown();
     self->environment->UpdateAndCullZones_Timed();
     BiribiriLand_UpdateObstacles(self->obstacles);
     if (self->finished == 0) {

@@ -478,6 +478,7 @@ clItemBoxResponder_GetBoundPosVec3	GetBoundPosVec3__18clItemBoxResponderFv
 clItemBoxResponder_IsCmdSlotFree	IsCmdSlotFree__18clItemBoxResponderFv
 BananaField_CheckCollision	CheckCollision__11BananaFieldFPA4_fP4Vec3
 BananaField_Render	Render__11BananaFieldFv
+LakituStart_UpdateCountdown	UpdateCountdown__11LakituStartFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -1248,6 +1249,13 @@ Offset- or number-style names left alone, and why:
   definition (VEC3C_CTOR_OUT_OF_LINE), every other unit has the inline
   empty constructor.
 
+## clFlowBtPlease uses std::list (12-23, fable thread)
+
+- RankingFlowList / RankingFlowNode / RankingFlowIter (hand-written) are
+  gone: include/game/types/clFlowBtPlease.h includes <list>, the class
+  member is `std::list<nsMenuUtil::clMenuNode *> list`. clFlow.cpp no
+  longer includes that header (size-only declaration there).
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
@@ -1449,3 +1457,8 @@ Offset- or number-style names left alone, and why:
   __ct__14SpeedInitOwnerFPv -> __ct__14SpeedInitOwnerFP11clCarObject.
 - 12-23, lane 1: ISESlot_Dtor -> __dt__7ISESlotFv (KartItem.cpp, which has a
   mkgp2-pc port patch, now uses `delete seSlots[i]`).
+- 12-23, lane 2: PathManager_RegisterCarObject ->
+  RegisterCarObject__11PathManagerFPfPfPfPvPvi (the json rename that kept the
+  old name is gone; clGameBattle.cpp and TaMode_FrameUpdate.cpp, which have a
+  mkgp2-pc port patch, call `path->RegisterCarObject(...)`; clEnemyThink's
+  path field and its g_pathSystem extern are `PathManager *`).

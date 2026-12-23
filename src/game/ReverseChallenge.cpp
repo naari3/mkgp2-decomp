@@ -438,7 +438,7 @@ int clCGameWC::Update()
                                    KartDriver_GetKartRootMtx(CarObject_GetRenderObj(((CarObject *)car))));
     }
     Fog_UpdateFromCourseScene3D();
-    LakituStart_UpdateCountdown(lakitu);
+    lakitu->UpdateCountdown();
     environment->UpdateAndCullZones_Timed();
     {
         float (*m)[4] = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(((CarObject *)car)));

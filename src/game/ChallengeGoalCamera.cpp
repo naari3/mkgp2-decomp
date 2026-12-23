@@ -13,8 +13,6 @@ extern "C" {
 extern void PSMTXCopy(const float src[3][4], float dst[3][4]);
 extern void PSMTXMultVec(const float m[3][4], const Vec *src, Vec *dst);
 extern void Vec3_Normalize(const Vec *src, Vec *dst);
-extern void HSD_CObjReqAnim(void *cobj, float frame);
-extern void HSD_CObjAnim(void *cobj);
 extern void CObj_GetEyePosition(struct clCamera *anim, Vec *out);
 extern void CObj_GetInterest(struct clCamera *anim, Vec *out);
 extern void CObj_LoadIntoGX(void *cam, Vec *v);

@@ -31,7 +31,9 @@ typedef int BOOL;
 
 #define ATTRIBUTE_ALIGN(num) __attribute__((aligned(num)))
 
+#ifndef INT_MAX /* <climits> of the MSL headers may come first */
 #define INT_MAX 2147483647
+#endif
 
 #ifndef NULL
 #define NULL ((void*)0)

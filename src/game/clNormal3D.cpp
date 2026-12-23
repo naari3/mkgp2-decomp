@@ -221,7 +221,6 @@ void Object_SetColorAlphaOnly(clNormal3D *obj, float a, void *model) {
 
 
 extern void __assert(char *, int, char *);
-extern void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 
 #include "game/JObjInline.h"
 void JObj_SetScale(void *object, HSD_JObj *jobj, float x, float y, float z) {
@@ -565,7 +564,6 @@ void clNormal3D::SetEnabled(unsigned char value)
 
 
 extern void HSD_MtxGetTranslate(void *, float *);
-extern void HSD_JObjSetupMatrixSub(HSD_JObj *);
 
 int Object_GetJObjPositionVec(clNormal3D *object, float *position) {
     HSD_JObj *jobj = object->root;
@@ -861,7 +859,6 @@ extern "C" {
 #include "game/MemoryManager_Alloc.h"
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
-void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 void EulerToQuat(Vec3 *, Quat *);
 void __assert(char *, int, char *);
 }
@@ -1322,7 +1319,6 @@ extern "C" {
 
 extern "C" {
 void __assert(char *file, int line, char *cond);
-void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 void HSD_JObjCheckDependAll(HSD_JObj *jobj);
 void HSD_JObjDispAll(HSD_JObj *jobj, void *mtx, int mode, int rendermode);
 void PSMTXCopy(float (*src)[4], float (*dst)[4]);

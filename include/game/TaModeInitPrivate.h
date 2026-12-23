@@ -177,7 +177,6 @@ void RaceSlot_ResetAll();
 void RaceSlot_InitSlot(int, int, int, int, int);
 unsigned char GetVBlankFlag();
 void *DVDFile_LoadSync(const char *);
-int PathManager_RegisterCarObject(PathManager *, float *, float *, float *, CarObject *, void *, int);
 void KartMovement_EquipItem(void *, int);
 void ItemEffectBus_OrMask(void *, unsigned long long);
 void *StrPcb_GetInstance();

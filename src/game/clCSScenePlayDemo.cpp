@@ -265,7 +265,7 @@ unsigned char DemoRace::Tick() {
     KartItem_UpdateShadowBillboardAndViewport(g_carObjects[0], this->scene, 0);
     Fog_UpdateFromCourseScene3D();
     PathManager_UpdateAll(this->paths);
-    LakituStart_UpdateCountdown(this->lakitu);
+    this->lakitu->UpdateCountdown();
     Jyugemu_Flag_Tick(this->flag);
     Jyugemu_ReverseFlag_Tick(this->reverseFlag);
     LapBannerScene_UpdateAndDriveAnim(this->banner);

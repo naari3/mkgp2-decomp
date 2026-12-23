@@ -28,7 +28,6 @@ void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXTrans(Mtx m, float x, float y, float z);
 void PSMTXRotRad(Mtx m, char axis, float rad);
 #include "game/LUT_Trig.h"
-int rand(void);
 void PreloadResource(int id);
 void ReleaseResource(int id);
 #include "game/texPalette.h"

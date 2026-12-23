@@ -81,7 +81,6 @@ void SpritePairOwner_dtor(SpritePairOwner *p, int flag);
 void SpritePairOwner_Reset(SpritePairOwner *p);
 void SpritePairOwner_Tick(SpritePairOwner *p);
 #include "game/TimerDisp.h"
-void **PtrVec_At(void *list, int index);
 #include "game/clFloatCntScheduler.h"
 
 

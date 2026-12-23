@@ -137,7 +137,6 @@ inline StrPcb::~StrPcb()
 #pragma pop
 extern "C" {
 /* Defined in game/Clamp.h, included at the end of the file. */
-int Clamp_Int(int v, int lo, int hi);
 int Saturate_Int(int v, int lo, int hi);
 float Saturate_Double(float v, float lo, float hi);
 

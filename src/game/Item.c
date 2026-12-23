@@ -547,7 +547,7 @@ extern float Vec3_HorizontalYawTo(const Vec *from, const Vec *to);
 extern void Vec2_RotateY(Vec *out, const Vec *in, float yaw);
 extern unsigned char ItemObject_RaycastWallStub(Vec *from, Vec *to,
 Vec *hit, Vec *normal);
-extern RaceContextSlot *GetRaceContextPtr(void);
+#include "game/clGame.h"
 extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *context, int index);
 extern float Vec3_HorizontalDistance(const Vec *a, const Vec *b);
 extern Float3 g_homingProbeDistances[];
@@ -2215,7 +2215,6 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
 extern "C" {
 extern void *g_rankLog;
 
-extern RaceContextSlot *GetRaceContextPtr(void);
 #include "game/RaceContext.h"
 extern signed char ItemClass_GetCategory(int idx);
 extern void RankLog_OnOpponentDefeated(void *log, int team, int flag);

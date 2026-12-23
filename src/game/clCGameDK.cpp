@@ -15,8 +15,6 @@
  */
 
 #include "game/types/Vec.h"
-void *operator new(size_t size);
-void operator delete(void *p);
 
 #include "game/types/Vec3.h"
 #define RESCTRL_EXTERN_DTOR
@@ -84,10 +82,7 @@ void Object_SetJObjScaleXYZ(void *o, float x, float y, float z);
 #include "game/CourseEnvironment.h"
 void DrawEffect_TickAndCull(void);
 void HSD_StateInvalidate(int mask);
-void Object_RenderJObjIfWithinRange(void *o);
 #include "game/TransparentDraw.h"
-void clDrawMan_SetMaxClipZ(void *dm, float z);
-void clItemBoxManager_Draw(void *m);
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
 extern VObj *g_itemBoxManager;
@@ -570,7 +565,7 @@ int clCGameDK::Update()
         NkGetRender(this)->itemResult = -1;
     }
     Fog_UpdateFromCourseScene3D();
-    LakituStart_UpdateCountdown(lakitu);
+    lakitu->UpdateCountdown();
     this->input->UpdateAndCullZones_Timed();
     water->Update();
 

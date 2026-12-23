@@ -6075,6 +6075,27 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   linked DOL, where the linker had already removed every unreferenced
   function, so their absence says nothing about the original source.
 
+## clFlowBtPlease: the hand-written list was std::list (12-23)
+
+- weak_audit showed `RankingFlowList::~RankingFlowList` (renamed onto the
+  std::list destructor) four words off the linked copy. The unit now
+  includes <list> and uses `std::list<nsMenuUtil::clMenuNode *>` like
+  clFlowGpPlease.cpp: `push_back` for every row (the "insert before end"
+  of the fade row was a push_back too), and the two loops are the same
+  `TickNodes(it, end)` / `DrawNodes(begin, end)` inline helpers taking the
+  iterators by value. Tried first and wrong: a helper returning the end
+  iterator (not inlined, Update 988 bytes for 1292), and loops written in
+  the member functions (registers of node / end / entry swapped in Draw).
+- clFlow.cpp keeps a size-only declaration of the class, as for
+  clFlowGpPlease (reason in the comment there: with <list> it would emit
+  the weak sqrtf statics first). Built as an MSL unit it also fails to
+  link (`multiply-defined: std::_half$localstatic3$sqrtf` against car.o):
+  clFlow.o has no .comment section after post-processing, and mwld takes
+  the weak flag from there.
+- Two shared headers had to tolerate the MSL prefix header coming first:
+  include/libc/stdarg.h defers to <cstdarg> when `_MSL_VA_LIST_TYPE` is
+  defined, dolphin/types.h defines INT_MAX only if it is not defined yet.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,

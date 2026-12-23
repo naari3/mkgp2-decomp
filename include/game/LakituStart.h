@@ -11,7 +11,6 @@ extern "C" {
 #endif
 
 void LakituStart_SetCountdownHoldFrames(struct LakituStart *lakitu, int frames);
-void LakituStart_UpdateCountdown(void *);
 void Object_RenderJObjIfWithinRange(void *obj);
 
 #ifdef __cplusplus

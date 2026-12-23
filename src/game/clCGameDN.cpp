@@ -781,7 +781,7 @@ int clCGameDN::Update() {
     HandlePhysics();
     Fog_UpdateFromCourseScene3D();
     UpdateIntroCamera(introCam);
-    LakituStart_UpdateCountdown(lakitu);
+    lakitu->UpdateCountdown();
     env->UpdateAndCullZones_Timed();
     if (g_raceEnded == 0) {
         UpdateGameplay();

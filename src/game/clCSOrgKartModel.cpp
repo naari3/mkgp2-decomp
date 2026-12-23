@@ -23,8 +23,6 @@ void operator delete(void *p) throw();
 
 extern "C" {
 void __assert(const char *file, int line, const char *expr);
-void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
-void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 void HSD_JObjSetFlags(HSD_JObj *jobj, unsigned int flags);
 void HSD_JObjSetFlagsAll(HSD_JObj *jobj, unsigned int flags);
 #include "game/OrthoCam.h"

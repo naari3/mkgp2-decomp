@@ -160,8 +160,9 @@ void __dt__11clJobRunnerFv(void *, int);
 #include "game/FlowScene.h"
 /* The flow scenes (each defined in its own unit), seen here only to be
  * created; the constructors are in those units. */
-/* The flow scenes this file creates. clFlowGpPlease is still a size-only
- * stand-in: it holds a std::list, and with <list> (MSL C++ headers) this
+/* The flow scenes this file creates. clFlowGpPlease and clFlowBtPlease
+ * are size-only stand-ins: each holds a std::list, and with <list> (MSL
+ * C++ headers) this
  * unit emits std::sqrtf's weak _half/_three statics. clFlow links before
  * every other unit that has them, so its copy would be the one kept, while
  * the target keeps them behind it (tried 12-22: .sdata2 16 bytes long). */
@@ -182,7 +183,7 @@ void __dt__11clJobRunnerFv(void *, int);
 #include "game/types/clFlowItem.h"
 struct clFlowGpPlease : clFlowProcess { char state[0x1c - 4]; clFlowGpPlease(); int Update(); void Draw(); };
 #include "game/types/clFlowTaPlease.h"
-#include "game/types/clFlowBtPlease.h"
+struct clFlowBtPlease : clFlowProcess { char state[0x3c - 4]; clFlowBtPlease(); int Update(); void Draw(); };
 
 extern "C"{
 extern "C" { extern Sprite *g_flowTimerDigitSprites[3]; extern Sprite *g_flowTimerRingSprites[4]; extern short *g_flowTimerDigitParams[5]; }

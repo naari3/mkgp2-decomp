@@ -35,7 +35,6 @@ void Jyugemu_ReverseFlag_SetState(void *, int);
 void CollisionMgr_Update(void *);
 void KartItem_UpdateShadowBillboardAndViewport(void *, clCamera *, int);
 void PathManager_UpdateAll(void *);
-void LakituStart_UpdateCountdown(void *);
 void Jyugemu_Flag_Tick(void *);
 void Jyugemu_ReverseFlag_Tick(void *);
 void LapBannerScene_UpdateAndDriveAnim(void *);
