@@ -309,7 +309,6 @@ static inline int CheckRemapBytes(unsigned char *self, const UnlockRemap *r, int
 
 
 #pragma push
-extern void SetCardVolumeFlagByte(unsigned char flag);
 
 #pragma pop
 
@@ -494,7 +493,6 @@ static inline void GrantMilageItem(int character) {
 #include "game/types/PlayerData.h"
 extern int isJapanese(void);
 extern void *memset(void *, int, unsigned long);
-extern void SetCardVolumeFlagByte(unsigned char);
 
 #pragma pop
 

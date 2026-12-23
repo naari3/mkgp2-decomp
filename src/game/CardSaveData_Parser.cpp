@@ -493,7 +493,6 @@ void *memcpy(void *, const void *, unsigned long);
 int bitpack_get_used_bytes(void *);
 int bitpack_get_used_bits(void *);
 void MemoryManager_TimedFree(void *);
-void SetCardVolumeFlagByte(u8);
 extern PlayerData g_playerData;
 }
 void *operator new(size_t);

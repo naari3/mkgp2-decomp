@@ -25,9 +25,7 @@ extern void *memset(void *, int, unsigned long);
 extern void bitpack_read_field_by_name(void *, const char *, unsigned int *, int);
 extern int isJapanese(void);
 extern u16 CardChar_ToGlyphCode(u8);
-extern u8 NameCheck_CardName(const u16 *);
 extern void TitleDecode(void *, u8 *, u8 *, u8 *, u16, u8);
-extern void SetKartVariant(int);
 extern const char PlayerData_GrantItem_rodata_8039C718[];
 extern void *g_rankLog;
 #include "game/clGame.h"
@@ -286,7 +284,6 @@ void CardData_InitDefaults(LegacyCardData *, int);
 u8 card_unpack_legacy_dispatch(LegacyCardData *, const void *, u8);
 
 void MemoryManager_TimedFree(void *);
-void SetCardVolumeFlagByte(u8);
 extern u8 g_cardFieldLayout[];
 }
 void *operator new(size_t);
