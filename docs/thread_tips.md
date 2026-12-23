@@ -7944,6 +7944,11 @@ AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
 - ThinkBoxCreate ~AISystem: indexed loops (`delete Read_U32[i]` 7..0,
   `ResetRecordSlot(&g_aiPairRecords[i])`) are 158 off with the pragma and 76
   without it.
+- clEnemyThink with every `.p->` written `->` builds the same; with that,
+  the plain left terrain query (924) and TransformRearPoint without its
+  one-pass loop (335) still change main.dol.
+- FKTextPosition copy constructors: `y = o.y; x = o.x;` or `x; y` 204/160 off
+  (Open/SetPos), `: FKPosition(other) {}` 48/48, a struct assignment 220/184.
 - clGame clGame ctor CPU slots: one loop over 0..6, or slot 0 written with
   `[slot]` everywhere: 140 off.
 
