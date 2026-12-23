@@ -545,7 +545,7 @@ short CarObject_HandleItemEffect_data_803F75D0[14] = {
  * [ 93] 0x8005278C size:0x7C    global __dt__20AIOwn<11WarpAutoRun>Fv
  * [ 94] 0x80052808 size:0x54    global __dt__19AIOwn<10CarState50>Fv
  * [ 95] 0x8005285C size:0x54    global __dt__19AIOwn<10CarBlend4c>Fv
- * [ 96] 0x800528B0 size:0x7C    global __dt__20AIOwn<11EffectSpeed>Fv
+ * [ 96] 0x800528B0 size:0x7C    global __dt__23AIOwn<14SpeedInitOwner>Fv
  * [ 97] 0x8005292C size:0x7C    global __dt__23AIOwn<14EffectSteering>Fv
  * [ 98] 0x800529A8 size:0xB0    global __dt__20AIOwn<11CarSubOwned>Fv
  * [ 99] 0x80052A58 size:0x7C    global __dt__30AIOwn<21KartEffectFadeTransit>Fv
@@ -1424,10 +1424,12 @@ class clCarObject;
 class clHitReaction;
 #include "game/types/Vec3c.h"
 #include "game/types/WarpAutoRun.h"
-struct EffectSpeed {
+/* ef_speed.cpp (game/types/nsEffectSpeed.h, which this unit cannot include:
+ * its inline operator new would replace the tagged allocator calls). */
+struct SpeedInitOwner {
     char opaque[0x28];
-    EffectSpeed(clCarObject *);
-    ~EffectSpeed();
+    SpeedInitOwner(void *kart);
+    ~SpeedInitOwner();
 };
 struct EffectSteering {
     char opaque[0x4c];
@@ -1465,7 +1467,7 @@ struct CarSubOwned {
 struct CarBlend4c {
     clCarObject *owner;
     EffectSteering *steering;
-    EffectSpeed *speed;
+    SpeedInitOwner *speed;
     unsigned char active;
     float f10;
     int f14;
@@ -1537,7 +1539,7 @@ inline unsigned char clCarObject::autoRunMode(int pathId) const {
  * colouring (last declared first: st r5, sp r6, act r7), the assignment order sets the load
  * order (regalloc_patterns 91). */
 inline CarBlend4c::CarBlend4c(clCarObject *o) {
-    unsigned char act; EffectSpeed *sp; EffectSteering *st;
+    unsigned char act; SpeedInitOwner *sp; EffectSteering *st;
     st = o->steering.p; sp = o->speed.p; act = o->isPlayer;
     owner = o; steering = st; speed = sp; active = act;
     f10 = lbl_806D26FC; f14 = 0; f1c = 0; f20 = lbl_806D26EC; f24 = lbl_806D26EC; f28 = -1; f2c = -1; f30 = 0; f34 = 0; f38 = 0;
@@ -3338,7 +3340,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
       fade(new ((const char *)lbl_806D27DC, 0x186) KartEffectFadeTransit(movement.p, tornado.p, CameraArg(camera), player)),
       stateBlock(new ((const char *)lbl_806D27DC, 0x187) CarSubOwned(this)),
       steering(new ((const char *)lbl_806D27DC, 0x188) EffectSteering(this, isPlayer)),
-      speed(new ((const char *)lbl_806D27DC, 0x189) EffectSpeed(this)),
+      speed(new ((const char *)lbl_806D27DC, 0x189) SpeedInitOwner(this)),
       effectTable(new ((const char *)lbl_806D27DC, 0x18a) CarBlend4c(this)),
       secondary(new ((const char *)lbl_806D27DC, 0x18c) CarState50(this, isPlayer)),
       autoRun(new ((const char *)lbl_806D27DC, 0x18b) WarpAutoRun(autoRunMode(pathId))),

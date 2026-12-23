@@ -205,7 +205,7 @@
     "__dt__20AIOwn<11WarpAutoRun>Fv",
     "__dt__19AIOwn<10CarState50>Fv",
     "__dt__19AIOwn<10CarBlend4c>Fv",
-    "__dt__20AIOwn<11EffectSpeed>Fv",
+    "__dt__23AIOwn<14SpeedInitOwner>Fv",
     "__dt__23AIOwn<14EffectSteering>Fv",
     "__dt__20AIOwn<11CarSubOwned>Fv",
     "__dt__30AIOwn<21KartEffectFadeTransit>Fv",

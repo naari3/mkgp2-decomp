@@ -662,3 +662,6 @@ Offset- or number-style names left alone, and why:
   error, word20..28); amsrv.c's `u32* base` indexing and acLib's partial
   `ResetState` struct use it (ResetState is gone). Net_GetResetState now
   returns NetResetState*.
+- car.cpp (12-23, lane 1): the kart's speed effect is SpeedInitOwner (ef_speed.cpp)
+  in clCarObject.h and CarObject.h too, not EffectSpeed; symbol
+  __dt__20AIOwn<11EffectSpeed>Fv -> __dt__23AIOwn<14SpeedInitOwner>Fv.

@@ -24,7 +24,7 @@ struct PlayCamera;
 struct KartEffectFadeTransit;
 struct CarSubOwned;
 struct EffectSteering;
-struct EffectSpeed;
+struct SpeedInitOwner;
 struct CarBlend4c;
 struct CarState50;
 struct WarpAutoRun;
@@ -48,7 +48,7 @@ public:
     AIOwn<KartEffectFadeTransit> fade;                /* 0x3c */
     AIOwn<CarSubOwned> stateBlock;             /* 0x40 */
     AIOwn<EffectSteering> steering;            /* 0x44 */
-    AIOwn<EffectSpeed> speed;               /* 0x48 */
+    AIOwn<SpeedInitOwner> speed;            /* 0x48: ef_speed.cpp */
     AIOwn<CarBlend4c> effectTable;            /* 0x4c */
     AIOwn<CarState50> secondary;            /* 0x50 */
     AIOwn<WarpAutoRun> autoRun;             /* 0x54 */
