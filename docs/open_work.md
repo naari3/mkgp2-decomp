@@ -374,7 +374,14 @@ What the 35 left are:
   DbgMenu.cpp ×2, clCGameKP.cpp ×2, clFlow.cpp, clCSSceneAttract.cpp (ListValueNode → clCSAnim).
 - 0x80140000-0x801D0000, third lane (9): clFlowChara CharaJoint (HSD_JObj), clFlowCourse,
   CourseMarker, DebrisBurst, SceneFog, clDKOstrich, MapEffectFA, clRBBubble, clWater.
+  Checked 12-23 (lane 3): the eight still listed are unrelated records that share offsets
+  (EffectKey is a five-word magic-stick key, not CSAnimKey; BubbleParticle is not Ember;
+  DKBirdMarker / JDCamera, Debris / KartTireFX, ArrowLayout / RivalAvoidanceCandidate,
+  WaterItem / ShadowEntry, Ostrich / clWarpAutoRun likewise), so nothing to fold.
 - SpriteSlot.c SpriteSlotInit: SpriteSlot typing belongs to the third lane.
+  Not a copy (12-23, lane 3): SpriteSlotInit keeps a scale at 0x18 and a position at 0x1C
+  where the merged SpriteSlot has alpha and r, g, b, and a completed flag at 0xA where it
+  has state; folding it needs the merged SpriteSlot split back by user first.
 - Kept, kartmove/KartMovement.cpp SpeedCurve / SpeedCurveTbl (MovementSettings /
   KartSpeedCurve): the file's views are tied to KartMovement_Dtor matching (see
   docs/thread_tips.md, the reverted KartMovement view unification); fold them together with that.
