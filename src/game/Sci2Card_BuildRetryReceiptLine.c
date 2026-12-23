@@ -13,11 +13,11 @@ extern "C" {
 /* ==== pool (tools/data2c.py) ==== */
 #include "game/speed_curves.h"
 static const char sScoreReceiptTitleFormat[12] = "  \x11%-11s\x14";
-static const char lbl_80317D50[] = "             %s %s";
-static const char lbl_80317D64[] = "                    %s";
-static const char lbl_80317D7C[] = "              %5d";
-static const char lbl_80317D90[] = "  %s %6s%s";
-static const char lbl_80317D9C[] = " %4s%2s%2s%2s%2s";
+static const char sScoreReceiptCaptionFormat[] = "             %s %s";
+static const char sScoreReceiptRetryFormat[] = "                    %s";
+static const char sScoreReceiptCountFormat[] = "              %5d";
+static const char sScoreReceiptWinsFormat[] = "  %s %6s%s";
+static const char sScoreReceiptRowFormat[] = " %4s%2s%2s%2s%2s";
 /* The score receipt layout: one format string and its printer line per row. */
 typedef struct ScoreReceiptFormat {
     const char *format;
@@ -26,14 +26,14 @@ typedef struct ScoreReceiptFormat {
 } ScoreReceiptFormat;
 static const ScoreReceiptFormat sScoreReceiptFormats[10] = {
     { sScoreReceiptTitleFormat, 0 },
-    { lbl_80317D50, 0 },
-    { lbl_80317D64, 0 },
-    { lbl_80317D7C, 0 },
-    { lbl_80317D90, 0 },
+    { sScoreReceiptCaptionFormat, 0 },
+    { sScoreReceiptRetryFormat, 0 },
+    { sScoreReceiptCountFormat, 0 },
+    { sScoreReceiptWinsFormat, 0 },
     { "  %s", 3 },
     { "  %s", 3 },
-    { lbl_80317D9C, 6 },
-    { lbl_80317D9C, 7 },
+    { sScoreReceiptRowFormat, 6 },
+    { sScoreReceiptRowFormat, 7 },
     { " %s", 9 }
 };
 /* The two titles of g_receiptRetryTitle (still in autodata .sdata). */
