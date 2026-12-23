@@ -342,7 +342,7 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
         dest->getItemList[unlockIndex] = unlock != 0;
     }
     }
-    rule = lbl_803160C0.rules;
+    rule = sCardUnlockTable.rules;
     for (i = 0; i < 203; i++, rule++) {
         if (rule->savedFlag >= 0 && dest->getItemList[rule->savedFlag] == 1 && rule->category >= 0)
             dest->items[rule->category] = 1;
