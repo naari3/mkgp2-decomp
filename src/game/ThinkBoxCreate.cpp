@@ -117,7 +117,6 @@ break;
 }
 inline clEnemyThinkBoxVSsvr::clEnemyThinkBoxVSsvr() { AIItemSlot_ResetAll(); }
 inline clEnemyThinkBoxVScli::clEnemyThinkBoxVScli() { AIItemSlot_ResetAll(); }
-struct ThinkBoxStorage { void *storage; };
 extern "C"clEnemyThinkBoxInterface *ThinkBox_Create() {
 if (g_gameMode == 0) return new clEnemyThinkBoxGrandPrix;
 if (g_isCommHost) {
@@ -183,7 +182,6 @@ int timer26, timer99, timer9A, timer8C, timer9B, timer9D;
 int itemTimer, hitTimer; /* count down each frame in the item-use logic */
 AIKart(int, int, int, int);
 };
-struct ThinkBoxBase;
 extern "C"{
 extern int g_gameMode, g_roundIndex, g_cupId, g_pseudoRandomCounter;
 extern void *g_pathSystem, *g_aiCollisionMgr;
@@ -200,18 +198,7 @@ void AI_SetAvoidance(AIKart *, int);
 void AI_PickRunChance(AIKart *);
 KartDriver *CarObjects_FindByEventType(int, int *);
 }
-struct AISystemBox {
-ThinkBoxBase *p;
-AISystemBox() : p(0) {}
-~AISystemBox() { MemoryManager_TimedFree(p); }
-void reset(ThinkBoxBase *q) {
-if (p != q) { MemoryManager_TimedFree(p); p = q; }
-}
-};
-struct AISystemInitOwner {
-AISystemBox box;
-AISystemInitOwner(void *, void *, int);
-};
+#include "game/types/AISystem.h"
 static inline void ResetRecord(AIPairRecord *p) {
 p->kartId = -1;
 p->driver = 0;
@@ -255,7 +242,7 @@ g_aiPairRecords[i].driver = CarObjects_FindByEventType(driver, &g_aiPairRecords[
 g_aiPairRecords[i].avoidState = 0;
 g_aiPairRecords[i].avoidTimer = -1;
 }
-AISystemInitOwner::AISystemInitOwner(void *path, void *coll, int flag) {
+AISystem::AISystem(PathManager *path, clObjCollChecker *coll, int flag) {
 g_pseudoRandomCounter = 0;
 g_pathSystem = path;
 for (int i = 0; i < 8; ++i) ResetRecord(&g_aiPairRecords[i]);
@@ -268,7 +255,7 @@ PathFollower_EnsureAuxAlloc();
 EnemyItemTable_GetAux();
 EnemyParam_GetAux();
 for (int i = 0; i < 8; ++i) InitializeSlot(i, flag);
-box.reset((ThinkBoxBase *)ThinkBox_Create());
+box.reset(ThinkBox_Create());
 } else {
 g_aiCollisionMgr = 0;
 if (box.p) { MemoryManager_TimedFree(box.p); box.p = 0; }
@@ -283,7 +270,6 @@ public:
     virtual void v8();
     virtual ~AIOwnedController();
 };
-struct AISystemOwner { void *storage; };
 extern "C" {
 void EnemyParam_ReleaseAux();
 void EnemyItemTable_ReleaseAux();
@@ -315,7 +301,7 @@ static inline void ResetRecordSlot(AIPairRecord *p)
     p->avoidTimer = -1;
 }
 
-extern "C" AISystemOwner *AI_SystemDtor(AISystemOwner *self, short deleting)
+extern "C" AISystem *AI_SystemDtor(AISystem *self, short deleting)
 {
     if (self) {
         int offset = 7 * sizeof(Read_U32[0]);
@@ -338,7 +324,7 @@ extern "C" AISystemOwner *AI_SystemDtor(AISystemOwner *self, short deleting)
         EnemyItemTable_Release();
         g_aiCollisionMgr = 0;
         g_pathSystem = 0;
-        if (self) MemoryManager_TimedFree(self->storage);
+        if (self) MemoryManager_TimedFree(self->box.p);
         if (deleting > 0) MemoryManager_TimedFree(self);
     }
     return self;
@@ -379,7 +365,6 @@ int difference = AI_GetLapDifference(ctrl);
 return AI_CalcLapSpeedBonus(kart, g_totalLaps - lap, difference, rank);
 }
 }
-struct RankingManager { clEnemyThinkBoxInterface *box; };
 extern "C"{
 void *GetPlayerCarBySlot(int);
 void AIItemSlot_UpdateAll();
@@ -415,26 +400,26 @@ static inline void Notify(void *ctrl) {
 void *coll = g_aiCollisionMgr;
 if (coll) CollisionMgr_Add(coll, AI_GetCollidedObject(ctrl), 0);
 }
-static inline void UpdateKart(RankingManager *self, int i) {
+static inline void UpdateKart(AISystem *self, int i) {
 void *ctrl = Read_U32[i];
 if (ctrl) {
-self->box->UpdateKart(i);
+self->box.p->UpdateKart(i);
 Notify(ctrl);
 }
 }
-static inline void UpdateAll(RankingManager *self) {
+static inline void UpdateAll(AISystem *self) {
 for (int i = 0; i < 8; ++i) UpdateKart(self, i);
 }
-static inline clEnemyThinkBoxInterface *GetThinkBox(RankingManager *self) {
-return self->box;
+static inline clEnemyThinkBoxInterface *GetThinkBox(AISystem *self) {
+return self->box.p;
 }
-void RankingMgr_UpdatePositions(RankingManager *self) {
+void RankingMgr_UpdatePositions(AISystem *self) {
 if (g_gameMode == 1) return;
 if (IsRaceStarted()) {
 clEnemyThinkBoxInterface *box = GetThinkBox(self);
 box->car = FindLast();
 box->partnerCar = FindFirst();
-self->box->Update();
+self->box.p->Update();
 AIItemSlot_UpdateAll();
 }
 UpdateAll(self);

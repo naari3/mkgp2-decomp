@@ -6605,7 +6605,7 @@
     "@1602": "@eti_80028A84",
     "@1604": "@etb_80016BD4",
     "@1605": "@eti_80028A9C",
-    "__ct__17AISystemInitOwnerFPvPvi": "AI_SystemInit",
+    "__ct__8AISystemFP11PathManagerP16clObjCollCheckeri": "AI_SystemInit",
     "__ct__6AIKartFiiii": "AI_KartInit",
     "CalcTargetSpeed__20clEnemyThinkBoxVScliFi": "AI_CalcVSTargetSpeed",
     "CalcTargetSpeed__20clEnemyThinkBoxVSsvrFi": "AI_CalcTargetSpeed_PairTracking",
