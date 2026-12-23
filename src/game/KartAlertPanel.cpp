@@ -86,22 +86,7 @@ static inline unsigned char TestFlag(KartDriver *k, unsigned long long mask) {
     return r;
 }
 
-struct clRubStar {
-    virtual ~clRubStar();
-    unsigned char active;
-    unsigned char hold;
-    unsigned char hidden;
-    VHolder<clFloatCounter> fader;
-    SpriteBox *sprites[2];
-    TextManager *text;
-    KartDriver *kart;
-    int timer;
-    int item;
-    clRubStar();
-    void OnItem(int id, KartDriver *k);
-    void Update();
-    void Refresh();
-};
+#include "game/types/clRubStar.h"
 
 clRubStar::clRubStar()
     : active(0), hold(0), hidden(1), fader(new clFloatCounter(0.0f)), text(0), kart(0),

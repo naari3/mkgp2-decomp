@@ -5,6 +5,7 @@
  */
 
 #include "game/SceneFog.h"
+#include "game/HudManager.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/clsound/ClSound.h"
@@ -87,7 +88,6 @@ extern void SuikaBallObj_Render(void *o);
 extern void __assert(const char *file, int line, const char *cond);
 #include "game/clDrawManager.h"
 extern void HudManager_DrawMasked(void *hud, unsigned int flags);
-extern void HudManager_DrawAll(void *hud);
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
 extern const Vec3 g_suikaBallFenceEdges[4][2];
@@ -169,7 +169,6 @@ void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 void clNormal3D_SetAnimLoop(void *obj, float a, int arg, float b, float c, float d);
 void *AllocArray(unsigned long size);
 void *ResolveJointByName(void *obj, const char *name);
-void clShadow_AddObject(void *shadow, void *jobj);
 void Vec3_Normalize(Vec3 *src, Vec3 *dst);
 extern void *__vt__15clCGameCoinBase[];
 extern void *__vt__13clCGameMRCoin[];
@@ -441,7 +440,7 @@ struct JointSet {
  */
 inline void clCGameMR::AddBallToCamera(void *cam) {
     if (cam != 0 && suikaBall->obj != 0) {
-        clShadow_AddObject(cam, Archive_GetRootJObj(suikaBall->obj));
+        ((clShadow *)cam)->AddObject(Archive_GetRootJObj(suikaBall->obj));
     }
 }
 
@@ -870,7 +869,7 @@ void clCGameMR::Draw()
         self->scene->Render();
     }
     HudManager_DrawMasked(self->hud, g_hudPartMask16);
-    HudManager_DrawAll(self->hud);
+    ((HudManager *)self->hud)->DrawAll();
     TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
     HSD_StateInvalidate(0x7f);
 }

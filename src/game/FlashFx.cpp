@@ -71,6 +71,10 @@ void FlashFx::Update() {
     }
 }
 
+extern "C" {
+FlashFx *g_flashFx;
+}
+
 extern "C" void FlashFx_Destroy(void) {
     if (g_flashFx != 0) {
         delete g_flashFx;

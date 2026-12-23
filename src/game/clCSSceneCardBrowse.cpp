@@ -6,6 +6,7 @@
  */
 
 #include "game/Rumble.h"
+#include "game/GameIds.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/clCSSceneCardBrowse.h"
 
@@ -271,14 +272,14 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     switch(page) {
     case 0:
         blink = 0.0f; fade50 = 60.0f; fade54 = 25.0f;
-        { i = volume; if(clStream_IsPlaying(1)) clStream_setVolume(1,WeatherSystem_PickVariant(i)); }
+        { i = volume; if(clStream_IsPlaying(BGM_SYS_SLT)) clStream_setVolume(BGM_SYS_SLT,WeatherSystem_PickVariant(i)); }
         break;
     case 1:
         i=0; blink2=0.0f; selItem=i; count=i;
         for(;i<60;++i) {
             if(player->unlockFlags[i]) { ++count; if(selItem<0) selItem=i; }
         }
-        if(clStream_IsPlaying(1)) clStream_setVolume(1,ClSound_GetBgmVolume());
+        if(clStream_IsPlaying(BGM_SYS_SLT)) clStream_setVolume(BGM_SYS_SLT,ClSound_GetBgmVolume());
         break;
     case 3: scroll=-1; scrollTimer=0; break;
     case 2: case 4: break;
@@ -288,8 +289,8 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
 clCSSceneCardBrowse::~clCSSceneCardBrowse() {
     SpriteHandle_ResetAll();
     PreviewModel_FreeLists();
-    if (clStream_IsPlaying(1)) {
-        clStream_setVolume(1, ClSound_GetBgmVolume());
+    if (clStream_IsPlaying(BGM_SYS_SLT)) {
+        clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
     }
     if (timeSpr) {
         timeSpr->Finish();
@@ -788,7 +789,7 @@ extern "C" void CardBrowse_UpdatePage(clCSSceneCardBrowse *self, int mode) {
                     self->fade50 = 0.0f;
                     self->fade54 = 0.0f;
                     unsigned char v = self->volume;
-                    if (clStream_IsPlaying(1)) clStream_setVolume(1, WeatherSystem_PickVariant(v));
+                    if (clStream_IsPlaying(BGM_SYS_SLT)) clStream_setVolume(BGM_SYS_SLT, WeatherSystem_PickVariant(v));
                 }
             } else if (dir == -1) {
                 if (self->volume != 0) {
@@ -798,7 +799,7 @@ extern "C" void CardBrowse_UpdatePage(clCSSceneCardBrowse *self, int mode) {
                     self->fade50 = 0.0f;
                     self->fade54 = 0.0f;
                     unsigned char v = self->volume;
-                    if (clStream_IsPlaying(1)) clStream_setVolume(1, WeatherSystem_PickVariant(v));
+                    if (clStream_IsPlaying(BGM_SYS_SLT)) clStream_setVolume(BGM_SYS_SLT, WeatherSystem_PickVariant(v));
                 }
             }
         }
@@ -888,8 +889,8 @@ void clCSSceneCardBrowse::Update()
                 fade50 = 60.0f;
                 fade54 = 25.0f;
                 unsigned char v = volume;
-                if (clStream_IsPlaying(1)) {
-                    clStream_setVolume(1, WeatherSystem_PickVariant(v));
+                if (clStream_IsPlaying(BGM_SYS_SLT)) {
+                    clStream_setVolume(BGM_SYS_SLT, WeatherSystem_PickVariant(v));
                 }
                 break;
             }
@@ -905,8 +906,8 @@ void clCSSceneCardBrowse::Update()
                         }
                     }
                 }
-                if (clStream_IsPlaying(1)) {
-                    clStream_setVolume(1, ClSound_GetBgmVolume());
+                if (clStream_IsPlaying(BGM_SYS_SLT)) {
+                    clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
                 }
                 break;
             case 2:

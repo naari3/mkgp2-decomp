@@ -1,5 +1,6 @@
 extern "C" {
 #include "game/HudPartMask.h"
+#include "game/HudManager.h"
 /* BtMode_RenderFrame (0x800A28D4): battle-mode counterpart of
  * RaceScene_RenderFrame. Draws the scene while battle mode is active: the
  * player kart (and the rival kart once the race starts), course objects,
@@ -43,7 +44,6 @@ void DrawEffect_TickAndCull(void);
 #include "game/TransitionEffect.h"
 void HudManager_DrawMasked(void *hud, unsigned int layers);
 void ItemSelectChildSprite_Draw(void *p);
-void HudManager_DrawAll(void *hud);
 void HSD_StateInvalidate(int mask);
 }
 
@@ -129,7 +129,7 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
             TransitionEffect_RenderPass(Transition(), 6);
             self->scene->Render();
         }
-        HudManager_DrawAll(self->hud);
+        ((HudManager *)self->hud)->DrawAll();
         HSD_StateInvalidate(0x7F);
     }
 }

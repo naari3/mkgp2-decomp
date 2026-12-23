@@ -12,6 +12,7 @@
  * (CoinIcons::CoinIcons, last in .text, 0x802151C8..0x80215508).
  */
 #include "game/SceneFog.h"
+#include "game/HudManager.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/size_t.h"
@@ -70,7 +71,6 @@ void DrawEffect_TickAndCull();
 void TransitionEffect_RenderPass(void*, int);
 void HudManager_DrawMasked(void*, unsigned int);
 void SpriteHandle_DrawSingleLayer(int);
-void HudManager_DrawAll(void*);
 void HSD_StateInvalidate(int);
 
 /* Update */
@@ -472,7 +472,7 @@ void clCGameYI::Draw() {
             scene->Render();
         }
         HudManager_DrawMasked(hud, g_hudPartMask16);
-        HudManager_DrawAll(hud);
+        ((HudManager *)hud)->DrawAll();
         TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), 1);
         HSD_StateInvalidate(0x7f);
     }

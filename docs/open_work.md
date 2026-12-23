@@ -87,11 +87,11 @@ SDK and library sources too (`tools/original_asm.json`); that is not work left.
 | --- | --- | --- |
 | Vtables the compiler emits from a class | 426 of 426, all with their original name | Done |
 | Type names with one definition | 1119 of 1127 (8 names) | NameEntry, clCounterInterface, clFlowGpPlease, clFlowCCInterface, EffectSteering and the MSL exception/logic_error/length_error copies. Each was tried and has its reason beside the definition (`docs/notes/restoration.md`, "Merging duplicate types"). Lane 2's partial views are the section below. |
-| Members still called `unk_` / `field_` | 33 | 22 are SDK/MSL/libc headers. Game ones: KartMovement.h (11), BootDispatcher_private.h (6), KartTuningEntry.h (4), CarObject / carobject_private (4), LauncherItemWork, KartPreview, KartDriver. Name them from the code that reads them; the ones only ever written have nothing to go by. |
+| Members still called `unk_` / `field_` | 27 (12-23 evening; 33 before) | BootState's three were AmInfo padding (now pad11/pad16/pad5C). The rest have no reader in game code: KartMovement.h (11, parked unit), KartTuningEntry 0x08/0x0C/0x34/0x54 (the three GetKartTuningEntry callers read only 0x2C, 0x30, 0x50 and the getters), CarObject unkEC/unk100 and KartDriver unk230 (set once in the ctor/Init), KartPreview unkD8 (cleared), LauncherItemWork unk_01C and MovementInit field23/24c/250 (written only). The 3 typedef lines in autodata.h are counted too. |
 | Accesses by byte offset | 2 | one at a time |
 | Initialised data defined by the unit that uses it | 99.3 % (2199413 of 2214186 bytes) | `tools/own_data.py`; `.sdata2` pools: `python3 -I tools/own_pool.py --list` (24 units, each fails for the reason it prints; sorted in `docs/thread_tips.md`, "own_pool.py leftovers") |
 | Data-only units | 65 | they go away as their users own their data |
-| Zero data (.bss / .sbss) no source defines | 36 ranges | section "Zero data" below |
+| Zero data (.bss / .sbss) no source defines | 33 ranges (36 before 12-23 evening) | section "Zero data" below; owned on 12-23: MameDrink, ModelBank (g_itemModelSet, g_modelBank), DrawEffectPool (all 0x200 slots, g_normal3DWrapMgr), WeatherSystem, clGameMain (g_objCollChecker), FlashFx |
 | Functions with a name | 7602 of 7611 | done: the 9 left are compiler `@N@` thunks |
 | Data symbols with a name | 8271 of 32823; 2692 unnamed ones a source still uses | most of the rest are pool literals and strings (`@N` in the original). Name by owning unit, from the use. |
 | Source units named by address | 1 of 540 | |
@@ -221,6 +221,15 @@ Left there, with the reason:
   of the unit's text, "---- DbgConsole.cpp ----" in the file) was probably
   a TU of its own with an 8-byte .sbss.
 - clFlowCard (.sbss 0x806D1860.., .bss 0x806792B8): deferred with the unit.
+
+Lane 1, 12-23 evening: g_drawEffectSlots is one 0x39800-byte array (0x200
+entries of 0x1CC) owned by DrawEffectPool.cpp; symbols.txt had cut it at
+0x80606060 and called the tail KartItem_FlushRender_bss_80606060.
+g_drawEffectCamera in front of it stays unowned: defined in DrawEffectPool
+with that file's Camera (MgrVec has a user constructor) it adds a static
+initializer the original does not have. g_itemBoxManager is the
+teSingleton<clItemBoxManager> instance (left with the template);
+DisplayContext.c does not use g_displayContext.
 
 ## Local structs that copy a shared type (lane 2, 12-23)
 

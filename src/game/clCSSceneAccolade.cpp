@@ -704,8 +704,8 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         itemFader->alpha = 0.0f;
         SpriteAnim_SetFlag(itemFader, 1);
     }
-    if (clStream_IsPlaying(1)) {
-        clStream_stop(1);
+    if (clStream_IsPlaying(BGM_SYS_SLT)) {
+        clStream_stop(BGM_SYS_SLT);
     }
     if (titleEarned == 1) {
         titlePanel = new clCSPartsConquer;
@@ -1103,9 +1103,9 @@ void clCSSceneAccolade::Update() {
         Sprite_AdvanceAnim(self->itemFader, 0.0165f);
     }
     if (self->state <= 10 && self->state >= 5 && self->titleChanged == 1 && self->titleEarned == 0 && self->cupCleared == 0 &&
-        !ClSound_IsActive(0x1F) && !clStream_IsPlaying(1)) {
-        ClSound_PlayBgmStream(1, 0);
-        clStream_setVolume(1, ClSound_GetBgmVolume());
+        !ClSound_IsActive(0x1F) && !clStream_IsPlaying(BGM_SYS_SLT)) {
+        ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
+        clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
     }
     RumbleUpdate();
     self->t += 1.0f;

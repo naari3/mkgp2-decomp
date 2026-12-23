@@ -1,5 +1,6 @@
 extern "C" {
 #include "game/misc3d/Draw2D.h"
+#include "game/GameIds.h"
 /* --- owned .rodata 0x80360498..0x803604F8 (tools/own_data.py) --- */
 extern const int g_resultCupModelRes[8][2] = { 2720, 2721, 2692, 2693, 2678, 2679, 2734, 2735, 2706, 2707, 2752, 2753, 2772, 2773, 2762, 2763 };
 extern const int g_resultCupSpriteRes[8] = { 5286, 5284, 5283, 5287, 5285, 5288, 5290, 5289 };
@@ -182,9 +183,9 @@ void clCSPartsChallenge::Update() {
             pressed = 1;
         }
     }
-    if (!ClSound_IsActive(0x1F) && !clStream_IsPlaying(3) && state <= 6) {
-        ClSound_PlayBgmStream(3, 0);
-        clStream_setVolume(3, ClSound_GetBgmVolume());
+    if (!ClSound_IsActive(0x1F) && !clStream_IsPlaying(BGM_CHA_SYS) && state <= 6) {
+        ClSound_PlayBgmStream(BGM_CHA_SYS, 0);
+        clStream_setVolume(BGM_CHA_SYS, ClSound_GetBgmVolume());
     }
     switch (state) {
     case 0:
@@ -260,7 +261,7 @@ void clCSPartsChallenge::Update() {
             handle->SetXY(g_pedalPromptX, g_pedalPromptY);
         }
         if ((t += 1.0f) > 600.0f || pressed) {
-            clStream_fade(3, 5);
+            clStream_fade(BGM_CHA_SYS, 5);
             if (handle) {
                 clMnPedalSprTask_Close(handle);
             }

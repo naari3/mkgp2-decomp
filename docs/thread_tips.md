@@ -5629,6 +5629,57 @@ clFlowRound.c lost its fakematch mark (`opt_common_subs off`), both
   order just moves the stores; `state, timer, zone` gives the target's
   loads but stores timer before zone).
 
+## Constructors and destructors still written as plain functions (12-23)
+
+Users of a class call `new T(...)` / `delete p` and reach the old C name
+through `tools/extab_user_renames.json` (`"__ct__...": "Old_Name"`), while
+the unit that defines the function still writes `T *Old_Name(T *self, short
+flag)` with the `if (self) { ...; if (flag > 0) free }` frame by hand.
+Writing the real member in the defining unit is a pure restoration:
+
+1. `extern "C++" T::~T() { body without the frame }` (or the constructor,
+   members without `self->`), inside the unit's `extern "C" {` if it has one.
+2. Add the same rename keys to the defining unit's own entry in the json.
+3. The unit must go through the rename step: its `Object(...)` in
+   configure.py needs an `extab_padding=` argument (`b""` if it had none),
+   otherwise the link fails with `undefined: 'Old_Name'`.
+4. `extab_renumber.py --write`, `fix_at_keys.py`, reconfigure, clean build.
+
+Done: WarpDashMgr.cpp (WarpAutoRun), TransparentDraw.cpp (TDrawEntry),
+LObjList.cpp (LObjList). Found by matching rename values against plain
+definitions in another unit (43 hits); still open, by address:
+Object_DtorWithGXSync (clNormal3D.cpp), TerrainStepper_Dtor (StrPcb_988.c),
+Vec3c_Dtor (StrPcb.c), PathParticipantArray_Dtor (PathManager.cpp),
+PathCursor_Free / _InitFromPath (PathCursor.c), CourseEnvironment_Ctor /
+_Dtor, Quat_Dtor (auto_ONKARTHIT_block.c), KartEffectFadeTransit_Init /
+_Dtor, AudioChannel_DtorWithSeStop / KartAudioChannel_Init, ItemSelect_Init
+(takes the vtable as a parameter now), PlayCamera_Dtor (ShadowBillboard.c),
+GXChannel_Init / _Dtor (extlib.cpp uses the C struct of GXChannelPrivate.h;
+needs the class of types/GXChannel.h),
+PcbConn_MarkDisabled (the class is a stand-in `TCPConnObject` in
+PCBCheck.c), LapBannerScene_Dtor, MemoryManager_TimedFreeIfActive and
+CardTaskPrintJob_InitStateVector (PrintState), ItemEffectBus_Init / _Dtor,
+RaceContextArray_Dtor (with RaceContextSlot's pair), clCSAnim_ctor,
+MnPromptPair_ctor, WeatherSystem_Init / _Dtor, DistanceSwitchList_Destroy,
+RainScreen_Dtor, ZProbe_Register, Sprite_Destroy / Sprite_CreateWithParams
+/ SpriteAnim_Create / Sprite_InitWithAnim, DisplayContext_Init / _Dtor,
+NamCamTexture_ctor, TexMgr_Init, CollisionFile_Destroy. The .c units need
+the C++ conversion first.
+
+## A hand copy of a function inside its caller: count the statements (12-23)
+
+- extlib.cpp: GXChannel's constructor carried a 60-line `BindInline` copy of
+  GXChannel_Bind and the destructor a copy of Unbind, because a plain call
+  to Bind stayed a call. `tools/inltrace.py game/extlib 'AUTOINL|INLCHK'`
+  showed why: `GXChannel_Bind statements=33 can=3 no` (the limit is 30).
+  The two loops in Bind are sysdolphin's `setupArrayDesc` and
+  `setupVtxDesc`; as `static` functions in front of Bind (either one is
+  enough) Bind drops under the limit, the compiler inlines it into the
+  constructor, and all six functions match with no copy.
+- So when a unit has `X_Inline` beside the real `X`, look for helpers that
+  the real `X` lost, before anything else. `explicit inline` on Bind also
+  matched the constructor but then Bind itself is not emitted.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -6663,8 +6714,10 @@ units other threads hold. Remaining literal compares/assignments at the
 first pass: g_gameMode 113, g_ccClass 31, g_cupId 23, g_characterId 13.
 Kept as numbers for lack of a name source: cup 0 (collision file "grd"),
 g_roundIndex 0-7, SE ids (no name table in the DOL), item ids named "***".
-BGM (ClSound stream file table) and voice ids (RaceVoice file table) have
-names but live in lane 3's range.
+BgmId (lane 3): the BGM stream ids, named after kBgmDspFilenameTable's
+files, applied to the ClSound_PlayBgmStream / clStream_* callers and
+WeatherSystem's per-cup lists (not in the mkgp2-pc patched files).
+Voice ids (RaceVoice file table) have names but are not applied yet.
 
 ## Flags and state numbers (lane 1, 12-23)
 

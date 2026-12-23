@@ -1,0 +1,30 @@
+#ifndef GAME_TYPES_CLRUBSTAR_H
+#define GAME_TYPES_CLRUBSTAR_H
+
+#include "game/types/VHolder.h"
+
+struct clFloatCounter;
+struct SpriteBox;
+struct TextManager;
+struct KartDriver;
+
+/* The star shown when the roulette hands the kart an item,
+ * KartDriver::rubStar (KartAlertPanel.cpp). */
+struct clRubStar {
+    virtual ~clRubStar();
+    unsigned char active;
+    unsigned char hold;
+    unsigned char hidden;
+    VHolder<clFloatCounter> fader;
+    SpriteBox *sprites[2];
+    TextManager *text;
+    KartDriver *kart;
+    int timer;
+    int item;
+    clRubStar();
+    void OnItem(int id, KartDriver *k);
+    void Update();
+    void Refresh();
+};
+
+#endif /* GAME_TYPES_CLRUBSTAR_H */

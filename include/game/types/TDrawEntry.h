@@ -64,7 +64,7 @@ typedef struct TDrawEntry {
     unsigned int c3_u4;   /* 0x68 */
     unsigned char pad_6C[0x18];
 #ifdef __cplusplus
-    TDrawEntry(); /* TransparentDraw_ResetEntry */
+    TDrawEntry(); /* TransparentDraw.cpp; linked as TransparentDraw_ResetEntry */
 #endif
 } TDrawEntry;
 

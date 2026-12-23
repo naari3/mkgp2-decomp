@@ -302,7 +302,6 @@ extern "C" {
 
 /* HudManager::CreatePart under its C name, as this C-era function calls it. */
 extern HudPart *HudManager_CreatePart(HudManager *, int, int);
-extern void clCrsDisp_SetPath(void *, void *);
 extern void clMrrDisp2_SetPath(void *, void *);
 
 void HUD_RegisterOverlay(HudManager *self, int kind, int flag)
@@ -320,7 +319,7 @@ void HUD_RegisterOverlay(HudManager *self, int kind, int flag)
     }
     switch (kind) {
     case 10:
-        clCrsDisp_SetPath(AsCrsDisp(self->parts[kind]), display);
+        AsCrsDisp(self->parts[kind])->SetPath(display);
         break;
     case 11:
         break;
@@ -419,13 +418,11 @@ extern "C" {
 /* HUD_SetRacePosition @ 0x80253E68: forward the race position to the
  * clRnkDisp in the rank slot. */
 
-extern void RnkDisp_SetPosition(void *disp, int newPosition);
-
 void HUD_SetRacePosition(RaceHudSlots *hud, int newPosition) {
-    void *disp;
+    clRnkDisp *disp;
     if (hud->rankDisp != 0) {
         disp = AsRnkDisp((void *)hud->rankDisp);
-        RnkDisp_SetPosition(disp, newPosition);
+        disp->SetPosition(newPosition);
     }
 }
 }
@@ -471,13 +468,11 @@ extern "C" {
 /* HUD_SetTotalLaps @ 0x80253F34: forward the lap count to the clLapDisp
  * in the lap slot. */
 
-extern void LapDisp_SetTotalLaps(void *disp, int totalLaps);
-
 void HUD_SetTotalLaps(RaceHudSlots *self, int totalLaps) {
-    void *disp;
+    clLapDisp *disp;
     if (self->lapDisp != 0) {
         disp = AsLapDisp((void *)self->lapDisp);
-        LapDisp_SetTotalLaps(disp, totalLaps);
+        disp->SetTotalLaps(totalLaps);
     }
 }
 }
@@ -487,15 +482,10 @@ extern "C" {
 /* HUD_SetCurrentLap @ 0x80253F84: cache the current lap and forward it to
  * the clLapDisp in the lap slot. */
 
-extern void LapDisp_SetCurrentLap(int lapDisp, int currentLap);
-
 void HUD_SetCurrentLap(RaceHudSlots *hud, int currentLap) {
-    unsigned int disp;
     hud->currentLap = currentLap;
-    disp = hud->lapDisp;
-    if (disp != 0) {
-        disp = (unsigned int)AsLapDisp((void *)disp);
-        LapDisp_SetCurrentLap((int)disp, currentLap);
+    if (hud->lapDisp != 0) {
+        AsLapDisp((void *)hud->lapDisp)->SetCurrentLap(currentLap);
     }
 }
 }

@@ -80,9 +80,6 @@ extern "C" unsigned char PathFollower_IsItemLocked(void *follower);
 extern "C" {
 #include "game/EnemyItemTable.h"
 extern int EnemyItemTable_GetEffectKind(void *, int);
-extern void ItemHolder_SetItem(void *, int, int);
-extern void ItemHolder_Update(void *);
-extern int ItemHolder_GetEffectCategory(void *);
 extern void TornadoEffect_ApplyItemVisual_Compact(void *, int, int);
 extern void TornadoEffect_ApplyItemVisual_Primary(void *, int);
 extern void PhysicsState_SetItemHitMode(void *, int);
@@ -107,10 +104,8 @@ static inline void ResetEffects(clEnemyThink *self, int category) {
 
 extern "C" {
 extern unsigned char IsIdle__15clEnemyItemDeguFv(int);
-extern int ItemHolder_GetItemType(void *holder);
 #include "game/KartAudioChannel.h"
 extern int KartItem_CancelIfNotForced(void *item);
-extern void Cancel__15clEnemyItemDeguFv(void *holder);
 
 }
 #include "game/ItemEffectBusPrivate.h"
@@ -168,7 +163,6 @@ extern unsigned int EnemyRun_GetWaypointIndex(void *ctx);
 extern float PhysicsState_GetMatrixYaw(void *phys);
 extern float PhysicsState_GetYawF(void *phys);
 extern float PhysicsState_GetYaw(void *ctx);
-extern unsigned int ItemHolder_HasItem(void *holder);
 extern int PhysicsState_GetCollidedObject(void *phys);
 extern void EnemyRun_PickRunChance(void *phys);
 #include "game/KartItemRender.h"
@@ -554,14 +548,14 @@ unsigned char AI_HasItemBoxHit(clEnemyThink *self) {
 }
 
 unsigned int AI_GetItemType(const clEnemyThink *self) {
-    void *holder = self->item.p;
-    return holder ? (unsigned int)ItemHolder_GetItemType(holder) : 0;
+    clEnemyItemDegu *holder = (clEnemyItemDegu *)self->item.p;
+    return holder ? (unsigned int)holder->GetItemType() : 0;
 }
 
 unsigned int AI_HasItem(clEnemyThink *self) {
-    void *holder = self->item.p;
+    clEnemyItemDegu *holder = (clEnemyItemDegu *)self->item.p;
     if (holder) {
-        return ItemHolder_HasItem(holder);
+        return holder->HasItem();
     }
     return 0;
 }
@@ -699,7 +693,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
         PhysicsState_SetItemHitMode(self->run.p, 1);
         return 1;
     case 2:
-        Cancel__15clEnemyItemDeguFv(self->item.p);
+        ((clEnemyItemDegu *)self->item.p)->Cancel();
         break;
     }
     SteerMgr_ApplyItemHit(self->steering.p, item, itemObj);
@@ -768,7 +762,7 @@ static inline void EffectTimer_Expire(clEnemyThink *self, void *bus, int &timer,
 
 int clEnemyThink::CancelItem() {
     int result = KartItem_CancelIfNotForced(driver.p);
-    Cancel__15clEnemyItemDeguFv(item.p);
+    ((clEnemyItemDegu *)item.p)->Cancel();
     return result;
 }
 
@@ -776,10 +770,10 @@ unsigned char clEnemyThink::GrantItem(int itemId, unsigned char force) {
     if (itemId <= 0) {
         return 0;
     }
-    if (force == 0 && ItemHolder_GetItemType(item.p) != 0) {
+    if (force == 0 && ((clEnemyItemDegu *)item.p)->GetItemType() != 0) {
         return 0;
     }
-    ItemHolder_SetItem(item.p, itemId, 0);
+    ((clEnemyItemDegu *)item.p)->SetItem(itemId, 0);
     SoundObj_PlaySE(audio.p, 9);
     if (timer1A > 0) {
         ItemEffectBus_ApplyItemEventClear(driver.p->itemBus, 0x1A);
@@ -807,7 +801,7 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
         --self->restoreTimer;
         if (self->restoreTimer <= 0) {
             self->restoreTimer = 0;
-            if (self->restoreItem != 0) ItemHolder_SetItem(self->item.p, self->restoreItem, 1);
+            if (self->restoreItem != 0) ((clEnemyItemDegu *)self->item.p)->SetItem(self->restoreItem, 1);
             self->restoreItem = 0;
         }
     }
@@ -816,10 +810,10 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
         --self->cooldown;
         ItemEffectBus_OrMask(bus, 0x80000000000000ULL);
     } else ItemEffectBus_ClearMask(bus, 0x80000000000000ULL);
-    ItemHolder_Update(self->item.p);
+    ((clEnemyItemDegu *)self->item.p)->Tick();
     bus = self->driver.p->itemBus;
     catalog = EnemyItemTable_Get();
-    category = ItemHolder_GetEffectCategory(self->item.p);
+    category = ((clEnemyItemDegu *)self->item.p)->GetEffectCategory();
     if (self->category != category) {
         switch (EnemyItemTable_GetEffectKind(EnemyItemTable_Get(), category)) {
         case 14:
