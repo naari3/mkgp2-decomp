@@ -631,8 +631,8 @@ int Object_GetJObjPositionVec(clNormal3D *object, float *position) {
     if (jobj == 0) {
         return 0;
     }
-    if (object->mtx_18 != 0) {
-        HSD_MtxGetTranslate(object->mtx_18, position);
+    if (object->mtx != 0) {
+        HSD_MtxGetTranslate(object->mtx, position);
     } else {
         if (jobj == 0) {
             __assert("jobj.h", 0x3E4, "jobj");
@@ -653,8 +653,8 @@ void *Object_GetJObjLocalMatrix(clNormal3D *object) {
     if (jobj == 0) {
         return 0;
     }
-    if (object->mtx_18 != 0) {
-        return object->mtx_18;
+    if (object->mtx != 0) {
+        return object->mtx;
     }
     if (jobj == 0) {
         __assert("jobj.h", 0x47C, "jobj");
@@ -1398,17 +1398,6 @@ void HSD_JObjDispAll(HSD_JObj *jobj, void *mtx, int mode, int rendermode);
 void PSMTXCopy(float (*src)[4], float (*dst)[4]);
 }
 
-struct ObjectView {
-    unsigned char pad00[3];
-    unsigned char noDepend; /* 0x03 */
-    unsigned char pad04[0x14];
-    float (*mtxA)[4]; /* 0x18 */
-    float (*mtxB)[4]; /* 0x1C */
-    unsigned char pad20[0xC];
-    HSD_JObj *root; /* 0x2C */
-    unsigned char pad30[0xC];
-    HSD_JObj *bound; /* 0x3C */
-};
 
 
 static inline unsigned char jobj_mtx_is_dirty(HSD_JObj *jobj)
@@ -1453,53 +1442,53 @@ static inline void jobj_copy_mtx(HSD_JObj *jobj, float (*mtx)[4])
     jobj_set_mtx_dirty(jobj);
 }
 
-extern "C" int Object_ClearAnimBinding(ObjectView *self)
+extern "C" int Object_ClearAnimBinding(clNormal3D *self)
 {
     HSD_JObj *jobj;
 
     if (self->root == 0) {
         return 0;
     }
-    self->mtxA = 0;
-    self->mtxB = 0;
-    jobj = self->bound;
+    self->mtx = 0;
+    self->animMtx = 0;
+    jobj = self->boundJoint;
     if (jobj != 0) {
         jobj_clear_flags(jobj, 0x03800000);
         jobj_set_mtx_dirty(jobj);
     }
-    self->bound = 0;
+    self->boundJoint = 0;
     return 1;
 }
 
-extern "C" int Object_SetAnimBinding(ObjectView *self, float (*mtx)[4], HSD_JObj *jobj)
+extern "C" int Object_SetAnimBinding(clNormal3D *self, float (*mtx)[4], HSD_JObj *jobj)
 {
     if (self->root == 0) {
         return 0;
     }
-    if (self->bound != 0) {
+    if (self->boundJoint != 0) {
         Object_ClearAnimBinding(self);
     }
-    self->mtxA = 0;
-    self->mtxB = mtx;
-    self->bound = jobj == 0 ? self->root : jobj;
+    self->mtx = 0;
+    self->animMtx = mtx;
+    self->boundJoint = jobj == 0 ? self->root : jobj;
     return 1;
 }
 
-extern "C" int Object_BindMatrixSource(ObjectView *self, float (*mtx)[4], HSD_JObj *jobj)
+extern "C" int Object_BindMatrixSource(clNormal3D *self, float (*mtx)[4], HSD_JObj *jobj)
 {
     if (self->root == 0) {
         return 0;
     }
-    if (self->bound != 0) {
+    if (self->boundJoint != 0) {
         Object_ClearAnimBinding(self);
     }
-    self->mtxA = mtx;
-    self->mtxB = 0;
-    self->bound = jobj == 0 ? self->root : jobj;
+    self->mtx = mtx;
+    self->animMtx = 0;
+    self->boundJoint = jobj == 0 ? self->root : jobj;
     return 1;
 }
 
-extern "C" int Object_RenderJObjEx(ObjectView *self, HSD_JObj *jobj, int mode)
+extern "C" int Object_RenderJObjEx(clNormal3D *self, HSD_JObj *jobj, int mode)
 {
     if (jobj == 0) {
         return 0;
@@ -1508,7 +1497,7 @@ extern "C" int Object_RenderJObjEx(ObjectView *self, HSD_JObj *jobj, int mode)
     return 1;
 }
 
-extern "C" int Object_RenderJObjTree(ObjectView *self, int mode)
+extern "C" int Object_RenderJObjTree(clNormal3D *self, int mode)
 {
     if (self->root == 0) {
         return 0;
@@ -1517,18 +1506,18 @@ extern "C" int Object_RenderJObjTree(ObjectView *self, int mode)
     return 1;
 }
 
-extern "C" int Object_DriveAnimMatrix(ObjectView *self)
+extern "C" int Object_DriveAnimMatrix(clNormal3D *self)
 {
     ScopedTimer timer(10);
 
     if (self->root == 0) {
         return 0;
     }
-    if (self->mtxA != 0) {
-        jobj_copy_mtx(self->bound, self->mtxA);
-    } else if (self->mtxB != 0) {
-        jobj_copy_mtx(self->bound, self->mtxB);
-    } else if (!self->noDepend) {
+    if (self->mtx != 0) {
+        jobj_copy_mtx(self->boundJoint, self->mtx);
+    } else if (self->animMtx != 0) {
+        jobj_copy_mtx(self->boundJoint, self->animMtx);
+    } else if (!self->animated) {
         HSD_JObjCheckDependAll(self->root);
     }
     return 1;
@@ -1634,8 +1623,8 @@ clNormal3D::clNormal3D(const char *filename, unsigned char useSkinModel) {
     root       = 0;
     frame      = defaultF;
     animated   = 0;
-    mtx_18     = 0;
-    pos_1c     = 0;
+    mtx        = 0;
+    animMtx    = 0;
     savedRotation = 0;
     flag_01    = 0;
     root       = 0;   /* intentional double-store */
@@ -1644,7 +1633,7 @@ clNormal3D::clNormal3D(const char *filename, unsigned char useSkinModel) {
     flag_39    = 0;
     table      = 0;
     count      = -1;
-    animIdx    = 0;
+    boundJoint = 0;
     enabled    = 1;
     colorR   = defaultF;
     colorG   = defaultF;
