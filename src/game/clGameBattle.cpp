@@ -192,7 +192,7 @@ void* GetRaceContextPtr();
 void RankingTable_Init(void*);
 void* GetCourseBgmEntry();
 void SoundDriver_GetOrCreate(void*);
-void CoinSystem_Init(int, int);
+#include "game/CoinSystem.h"
 void TitleTracker_OnRaceStart_Stub(void*);
 void DebugPrintf(const char*, ...);
 void RaceSlot_InitSlot(int, int, int, int, int);
@@ -756,7 +756,6 @@ void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
 void LapBannerScene_TriggerBannerAnim(void *banner);
 void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
-void CoinSystem_TimedUpdate(void);
 }
 
 static inline void *VsTitleStats(void)

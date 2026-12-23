@@ -288,7 +288,7 @@ void PlayStats_OnRace1stPlace_Stub(void);
 void LapBannerScene_TriggerBannerAnim(void *banner);
 void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
-void CoinSystem_TimedUpdate(void);
+#include "game/CoinSystem.h"
 
 extern void *g_drawManager;
 
@@ -308,7 +308,6 @@ void AISystem_RenderAll(void *p, int flag);
 void CollisionMgr_Render(void *p);
 void SoundDirection_DebugDraw(void);
 void DrawEffect_TickAndCull(void);
-void CoinRows_DrawTimed(void);
 void clItemBoxManager_Draw(void *mgr);
 void TransitionEffect_RenderPass(void *fx, int pass);
 void HudManager_DrawMasked(void *hud, unsigned int layers);
@@ -324,7 +323,6 @@ void HitMessageOverlay_Destroy(void);
 void HudManager_dtor(void *p, int flag);
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
-void CoinSystem_Shutdown(void);
 void CourseBgm_Free(void);
 void SceneDrawList_Reset(void);
 #include "game/clRom.h"

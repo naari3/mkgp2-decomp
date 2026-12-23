@@ -116,7 +116,7 @@ int NokoNokoChallenge_TransitionToResult(void *);
 #include "game/BootDispatcher.h"
 void SetPlayerCarObject(void *car);
 void SpriteHandle_Destroy(SpriteHandle *h);
-void CoinSystem_Shutdown(void);
+#include "game/CoinSystem.h"
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
 void RankingTable_Init(void *ctx);
@@ -139,7 +139,6 @@ int Scene3D_SetupProjection(clCamera*,float,float);
 void HUD_RegisterOverlay(HUD*,int,int); void SetCourseScene3D(clCamera*);
 int MiniGame_GetTimerValue(); void PreloadEffectResources(int);
 const float* MiniGame_GetCourseData(); int* NokoNokoChallenge_GetCoinDivisor();
-void CoinSystem_Init(int,int);
 void CourseObjects_Activate();
 }
 

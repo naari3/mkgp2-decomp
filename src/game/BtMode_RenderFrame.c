@@ -54,7 +54,7 @@ void LapBannerScene_RenderIfActive(void *p);
 #include "game/CourseEnvironment.h"
 void SoundDirection_DebugDraw(void);
 void DrawEffect_TickAndCull(void);
-void CoinRows_DrawTimed(void);
+#include "game/CoinSystem.h"
 #include "game/clItemBoxManager.h"
 #include "game/TransitionEffect.h"
 void HudManager_DrawMasked(void *hud, unsigned int layers);
