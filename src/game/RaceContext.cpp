@@ -322,8 +322,8 @@ void __construct_array(void*, void (*)(void*), void (*)(void*, short), unsigned 
  * -1/0 constants inside the 8x-unrolled loop. */
 static inline void ClearSlot(RaceContextSlot& s)
 {
-    s.type = -1; s.id = -1; s.word08 = 0; s.word0C = 0; s.driver = 0;
-    s.index84 = 0; s.word88 = 0; s.word8C = 0; s.index90 = -1; s.index94 = -1;
+    s.type = -1; s.id = -1; s.phase = 0; s.modeTimer = 0; s.driver = 0;
+    s.driverIndex = 0; s.word88 = 0; s.word8C = 0; s.target = -1; s.index94 = -1;
 }
 static inline void InitializeSlots(RaceContextSlot* self)
 {

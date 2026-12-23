@@ -190,3 +190,5 @@ Offset- or number-style names left alone, and why:
   (the ITEM BUTTON setting shows BLUE, RED or BLUE&RED); clButtonChecker:
   button2000/button400 -> bluePressed/redPressed.
 - clCGameMR: m60 -> coinBurst. ItemEffectBus: timer28 -> slipYawRate.
+- RaceContextSlot: the alias unions go; word08/word0C/index84/index90 ->
+  phase/modeTimer/driverIndex/target (word9C, indexAC, payloadB4, wordB8 dropped).
