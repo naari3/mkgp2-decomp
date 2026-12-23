@@ -140,7 +140,7 @@ extern float g_koopaFlameVelScale;
 extern float g_koopaFlameGrowMin;
 extern float g_koopaFlameGrowRange;
 int g_koopaFireballCooldown;
-extern unsigned char Contains__10ZoneVolumeFP4Vec3(void *, Vec3 *);
+#include "game/ZoneList.h"
 extern void ClRomTable_PurgeAll(void);
 extern void ItemObjectManager_Reset(void);
 extern void MemoryManager_TimedFree(void *);
