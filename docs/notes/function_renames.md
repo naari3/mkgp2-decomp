@@ -96,6 +96,8 @@ KartItem_SetStrPcbCmd2eFromFloat	KartItem_SetStrPcbDamperLevel
 KartItem_SetStrPcbCmd2fFromFloat	KartItem_SetStrPcbVibrationLevel
 KartItem_AdvanceAnim3c	KartItem_GetBoostLevel
 KartEffectFadeTransit_GetActiveValue	KartEffectFadeTransit_GetLevel
+KartItem_GetByte_f4	CarObject_IsInWarpZone
+KartItem_GetBoostArmedAndTimer	CarObject_GetDrift
 ```
 
 Members renamed along with them (struct fields, so they matter to a patch only
@@ -173,3 +175,14 @@ Offset- or number-style names left alone, and why:
   CourseEnvironment_RenderSubsystemPass2/4 (the pass argument).
 - SDK, MusyX and Triforce library names kept as the libraries spell them
   (DVDCmd65Sync, cbForCmd67Sync, sndFXCtrl14, TRKTargetAccessExtended1 ...).
+- CarObject (and its clCarObject copy): flag21 -> keepWheelState, spd0/1/2 ->
+  steerInput/accelInput/brakeInput, gateA8 -> raceStarted, boostArmedB0 ->
+  hopping, perfectGateB1 -> drifting, boostTimer -> driftTime, airTimerB8 ->
+  airTime, airCapBC -> airTimeLimit, timerC0/C4 -> wallHitCooldown/
+  kartHitCooldown, smoothBonusCC -> coinBonusSmoothed, aiTimerD0 ->
+  itemHitCooldown, flagD5 -> rocketStart, aiTimer -> startFrames,
+  driftFlagDC -> boosting, boostCounterE0 -> boostBlend, decayE4 ->
+  rumbleSign, inputE8 -> shownSteering, prevSyncF0 -> prevRank, inWarpF4 ->
+  inWarpZone, slowTimerF8 -> rumbleCooldown, fellOffFC -> fellOff,
+  coinBonusEnabledFE -> coinBonusEnabled, renderGateFF -> coinJumpEnabled,
+  driftTimer10C -> engineVolume.

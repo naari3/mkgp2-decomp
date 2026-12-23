@@ -38,7 +38,7 @@ public:
     int ccClass;                          /* 0x18 */
     int kartType;                          /* 0x1c */
     unsigned char isPlayer;           /* 0x20 */
-    unsigned char flag21;               /* 0x21 */
+    unsigned char keepWheelState;               /* 0x21 */
     AIOwn<KartAudioChannel> audio;               /* 0x24 */
     AIOwn<KartMovement> movement;            /* 0x28 */
     AIOwn<KartDriver> driver;              /* 0x2c */
@@ -56,30 +56,30 @@ public:
     CollisionObject *probe5c;                  /* 0x5c */
     float worldMatrix[12];                   /* 0x60 */
     Vec3c position;                     /* 0x90 */
-    float spd0, spd1, spd2;                /* 0x9c */
-    unsigned char gateA8;                  /* 0xa8 */
+    float steerInput, accelInput, brakeInput;                /* 0x9c */
+    unsigned char raceStarted;                  /* 0xa8 */
     float progressSnap;                          /* 0xac */
-    unsigned char boostArmedB0, perfectGateB1;             /* 0xb0 */
-    float boostTimer, airTimerB8, airCapBC;                /* 0xb4 */
-    int timerC0, timerC4, coinCount;          /* 0xc0 */
-    float smoothBonusCC;                          /* 0xcc */
-    int aiTimerD0;                            /* 0xd0 */
-    unsigned char physicsOn, flagD5;             /* 0xd4 */
-    int aiTimer;                            /* 0xd8 */
-    unsigned char driftFlagDC;                  /* 0xdc */
-    int boostCounterE0;                            /* 0xe0 */
-    float decayE4, inputE8;                     /* 0xe4 */
-    int unkEC, prevSyncF0;                       /* 0xec */
-    unsigned char inWarpF4;                  /* 0xf4 */
-    int slowTimerF8;                            /* 0xf8 */
-    unsigned char fellOffFC, coinSePending, coinBonusEnabledFE, renderGateFF;   /* 0xfc */
+    unsigned char hopping, drifting;             /* 0xb0 */
+    float driftTime, airTime, airTimeLimit;                /* 0xb4 */
+    int wallHitCooldown, kartHitCooldown, coinCount;          /* 0xc0 */
+    float coinBonusSmoothed;                          /* 0xcc */
+    int itemHitCooldown;                            /* 0xd0 */
+    unsigned char physicsOn, rocketStart;             /* 0xd4 */
+    int startFrames;                            /* 0xd8 */
+    unsigned char boosting;                  /* 0xdc */
+    int boostBlend;                            /* 0xe0 */
+    float rumbleSign, shownSteering;                     /* 0xe4 */
+    int unkEC, prevRank;                       /* 0xec */
+    unsigned char inWarpZone;                  /* 0xf4 */
+    int rumbleCooldown;                            /* 0xf8 */
+    unsigned char fellOff, coinSePending, coinBonusEnabled, coinJumpEnabled;   /* 0xfc */
     int unk100;                           /* 0x100 */
     int itemSelect;                           /* 0x104 */
     bool autoDrive;
     unsigned char resultSePlayed;     /* 0x108 */
-    float driftTimer10C, postFxU, postFxV;             /* 0x10c */
+    float engineVolume, postFxU, postFxV;             /* 0x10c */
     unsigned char autoRunMode(int pathId) const;  /* car.cpp */
-    clCarObject(int slot, int character, float x, float y, float z, int a18, int a1c, unsigned char isPlayer, int pathId, int camArg, unsigned char flag21);
+    clCarObject(int slot, int character, float x, float y, float z, int a18, int a1c, unsigned char isPlayer, int pathId, int camArg, unsigned char keepWheelState);
     /* ApplyIncomingItem is the key function (first declared, defined here
      * as a member, so the vtable, the RTTI and the `this -= 12` thunks are
      * generated in this unit). The declaration order also gives the order of
