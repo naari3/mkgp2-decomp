@@ -31,7 +31,6 @@ void Object_ClearAnimBinding(void *obj);
 void Object_SetJObjPositionVec(void *obj, float *v);
 void JObj_SetRotationQuat(void *obj, float x, float y, float z);
 void Object_SetColorRGBA(void *obj, int arg, float r, float g, float b, float a);
-void Object_SetJObjFlagsAll(void *obj, int flags);
 void HSD_TObjSetUVMtx(float (*m)[4]);
 void clNormal3D_SetAnimLoop(void *obj, float a, int arg, float b, float c, float d);
 void Object_RenderJObjTree(void *obj, int mask);
@@ -188,7 +187,7 @@ extern "C" void cLNormal3DWrap_Slot_Render(cLNormal3DWrap_Slot *slot)
     }
     Object_SetColorRGBA(obj, 0, slot->color[0], slot->color[1], slot->color[2], slot->color[3]);
     obj->ClearJObjFlagsAll(0x800);
-    Object_SetJObjFlagsAll(obj, slot->renderFlags);
+    obj->SetJObjFlagsAll(slot->renderFlags);
     if (slot->uvMtxValid == 1) {
         HSD_TObjSetUVMtx(slot->uvMtx);
     }

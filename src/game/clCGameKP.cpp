@@ -109,7 +109,6 @@ extern unsigned int lbl_806D7194;
 
 extern void HSD_JObjClearFlagsAll(struct HSD_JObj *, int);
 extern void HSD_JObjSetFlagsAll(struct HSD_JObj *, int);
-extern void Object_SetAnimFrame(void *, float);
 extern float Saturate_Double(float, float, float);
 extern void clNormal3D_Exec(void *);
 extern int g_characterId;
@@ -155,7 +154,6 @@ struct CoinStrPcb {
 };
 extern struct CoinStrPcb *StrPcb_GetInstance(void);
 extern void StrPcb_ResetCommands_Neutral(struct CoinStrPcb *, int);
-void clNormal3D_SetFlags(void *o, unsigned int flags, int arg);
 extern int g_pcbSlotMode;
 #include "game/clMenuInput.h"
 extern struct HSD_JObj *ResolveJointByName(void *, const char *);
@@ -884,7 +882,7 @@ inline CoinShell::CoinShell(int target, float spd) {
     aim.z = lbl_806D7150;
     effect = new EffectHandle;
     model = new clNormal3D("it_a_03_black_shell.dat", 1);
-    clNormal3D_SetFlags(model, 0x40000000, 0);
+    model->SetFlags(0x40000000, 0);
     joint = (HSD_JObj *)target;
     speed = spd;
     ground = new ZoneVolume(&s_shellPathData, 1);
@@ -1395,7 +1393,7 @@ inline void BossKoopa::UpdateAnim() { /* 0x8012EC44 size:0x438 */
         }
         break;
     }
-    Object_SetAnimFrame(this->anims[this->state], this->frame);
+    this->anims[this->state]->SetAnimFrame(this->frame);
     clNormal3D_Exec(this->anims[this->state]);
     if (this->state == 1 && this->frame >= 60.0f && this->frame <= 150.0f) {
         this->fireball->SetActive(1);
@@ -1427,11 +1425,11 @@ inline void DefeatDemo::Update() { /* 0x8012E69C size:0x5A8 */
     }
     CoinScene3D_SetAnimFrame(this->scene, this->frame);
     CoinScene3D_UpdateAnim(this->scene);
-    Object_SetAnimFrame(this->body, this->frame);
+    this->body->SetAnimFrame(this->frame);
     clNormal3D_Exec(this->body);
-    Object_SetAnimFrame(this->hand, this->frame);
+    this->hand->SetAnimFrame(this->frame);
     clNormal3D_Exec(this->hand);
-    Object_SetAnimFrame(this->effect, this->frame);
+    this->effect->SetAnimFrame(this->frame);
     clNormal3D_Exec(this->effect);
     JObjTree_TranslateTObjs((HSD_JObj *)this->spinA, 0.0f, 0.002f);
     JObjTree_TranslateTObjs((HSD_JObj *)this->spinB, 0.0f, -0.002f);

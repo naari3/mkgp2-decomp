@@ -182,7 +182,7 @@ int clCGameDemoKP::Update() {
     if (75.0f == time) {
         SoundMgr_Play(0xB5);
     }
-    Object_SetAnimFrame(normal, time);
+    normal->SetAnimFrame(time);
     clNormal3D_Exec(normal);
     {
         clACamera *s = scene;
@@ -193,9 +193,9 @@ int clCGameDemoKP::Update() {
         }
     }
     scene->Tick(-1.0f);
-    Object_SetAnimFrame(extra, time);
+    extra->SetAnimFrame(time);
     clNormal3D_Exec(extra);
-    Object_SetAnimFrame(effect, time);
+    effect->SetAnimFrame(time);
     clNormal3D_Exec(effect);
     if (effectJoints[0]) {
         if (time < 85.0f || time > 100.0f) {

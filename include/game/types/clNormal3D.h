@@ -46,6 +46,10 @@ struct clNormal3D {
     int Load(const char *path, int slot, unsigned char construct);
     void ReleaseAnimResource();
     void SetEnabled(unsigned char value);
+    void SetFlags(unsigned int flags, HSD_JObj *jobj);
+    void SetJObjFlagsAll(unsigned int flags);
+    int SetAnimSpeed(float speed);
+    int SetAnimFrame(float frame);
     void ClearJObjFlagsAll(unsigned int flags);
     void SetJObjPositionX(float x);
     void SetJObjPositionY(float y);

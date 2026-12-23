@@ -133,7 +133,6 @@ void JObjTree_TranslateAndMul(clNormal3D *self, float x, float y, HSD_JObj *jobj
     }
 }
 
-void clNormal3D_SetFlags(clNormal3D *self, unsigned int flags, HSD_JObj *jobj);
 
 /* Third level: the target calls the out-of-line accessors here. */
 static inline void SetFlags_L3(clNormal3D *self, unsigned int flags, HSD_JObj *jobj)
@@ -147,10 +146,10 @@ static inline void SetFlags_L3(clNormal3D *self, unsigned int flags, HSD_JObj *j
         dobj->mobj->rendermode |= flags;
     }
     if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && JObj_GetChild(jobj) != 0) {
-        clNormal3D_SetFlags(self, flags, JObj_GetChild(jobj));
+        self->SetFlags(flags, JObj_GetChild(jobj));
     }
     if (JObj_GetNext(jobj) != 0) {
-        clNormal3D_SetFlags(self, flags, JObj_GetNext(jobj));
+        self->SetFlags(flags, JObj_GetNext(jobj));
     }
 }
 
@@ -172,21 +171,21 @@ static inline void SetFlags_L2(clNormal3D *self, unsigned int flags, HSD_JObj *j
     }
 }
 
-void clNormal3D_SetFlags(clNormal3D *self, unsigned int flags, HSD_JObj *jobj)
+void clNormal3D::SetFlags(unsigned int flags, HSD_JObj *jobj)
 {
     DObjView *dobj;
 
     if (jobj == 0) {
-        jobj = self->root;
+        jobj = this->root;
     }
     for (dobj = HSD_JObjGetDObj(jobj); dobj != 0; dobj = dobj_next(dobj)) {
         dobj->mobj->rendermode |= flags;
     }
     if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && jobj_child(jobj) != 0) {
-        SetFlags_L2(self, flags, jobj_child(jobj));
+        SetFlags_L2(this, flags, jobj_child(jobj));
     }
     if (jobj_next(jobj) != 0) {
-        SetFlags_L2(self, flags, jobj_next(jobj));
+        SetFlags_L2(this, flags, jobj_next(jobj));
     }
 }
 
@@ -271,9 +270,9 @@ void clNormal3D::ClearJObjFlagsAll(unsigned int flags) {
     }
 }
 
-void Object_SetJObjFlagsAll(clNormal3D *object, unsigned int flags) {
-    if (object->root != 0) {
-        HSD_JObjSetFlagsAll(object->root, flags);
+void clNormal3D::SetJObjFlagsAll(unsigned int flags) {
+    if (this->root != 0) {
+        HSD_JObjSetFlagsAll(this->root, flags);
     }
 }
 
@@ -608,32 +607,32 @@ float (*clNormal3D::GetJObjLocalMatrix())[4] {
     return jobj->mtx;
 }
 
-int Object_SetAnimSpeed(clNormal3D *object, float speed) {
-    if (object->root == 0) {
+int clNormal3D::SetAnimSpeed(float speed) {
+    if (this->root == 0) {
         return 0;
     }
-    if (object->frame < 0.0f) {
+    if (this->frame < 0.0f) {
         return 0;
     }
     if (speed < 0.0f) {
         return 0;
     }
-    object->speed = speed;
+    this->speed = speed;
     return 1;
 }
 
-int Object_SetAnimFrame(clNormal3D *object, float frame) {
-    if (object->root == 0) {
+int clNormal3D::SetAnimFrame(float frame) {
+    if (this->root == 0) {
         return 0;
     }
-    if (object->frame < 0.0f) {
+    if (this->frame < 0.0f) {
         return 0;
     }
     if (frame < 0.0f) {
         return 0;
     }
-    object->changed = 1;
-    object->frame = frame;
+    this->changed = 1;
+    this->frame = frame;
     return 1;
 }
 
@@ -1475,7 +1474,7 @@ int clNormal3D::Load(const char* path, int slot, unsigned char construct)
     this->row = rows[slot];
     if (construct == 1) {
         clModelM_Construct(this->row, &this->model, &this->root);
-        clNormal3D_SetFlags(this, 0x40000000, 0);
+        this->SetFlags(0x40000000, 0);
     } else {
         this->root = HSD_JObjLoadJoint(this->row->descriptor);
     }

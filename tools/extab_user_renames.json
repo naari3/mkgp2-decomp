@@ -9019,7 +9019,7 @@
     "GXDrawDone__5view5Fv": "GXDrawDone",
     "SetCourseScene3D__5view5FP8clCamera": "SetCourseScene3D",
     "TransparentDraw_RemoveByOwner__5view5Fi": "TransparentDraw_RemoveByOwner",
-    "clNormal3D_SetFlags__5view5FP10clNormal3DUii": "clNormal3D_SetFlags",
+    "clNormal3D_SetFlags__5view5FP10clNormal3DUii": "SetFlags__10clNormal3DFUiP8HSD_JObj",
     "SceneDrawList_RegisterArchive__5view5FPvi": "SceneDrawList_RegisterArchive",
     "HSD_CObjSetEyePosition__5view5FP6HSDObjP4Vec3": "HSD_CObjSetEyePosition",
     "HSD_CObjSetInterest__5view5FP6HSDObjP4Vec3": "HSD_CObjSetInterest",

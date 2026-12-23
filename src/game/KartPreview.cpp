@@ -27,7 +27,6 @@ extern int PreviewLight_Apply(RenderTargetHolder *h);
 extern void PreviewLight_Deactivate(RenderTargetHolder *h);
 extern RenderTargetHolder *PreviewLight_Get(void);
 extern int clNormal3D_Exec(void *obj);
-extern void clNormal3D_SetFlags(void *obj, unsigned int set, unsigned int clear);
 extern int clNormal3D_SetAnimLoop(void *obj, float frame, void *anim, float a, float b, float c);
 }
 
@@ -213,7 +212,7 @@ extern "C++" clCSModel::clCSModel(void *resource, unsigned char flag) {
     b = 1.0f;
     model = new clNormal3D((const char *)resource, flag);
     if (flag) {
-        clNormal3D_SetFlags(model, 0x40000000, 0);
+        model->SetFlags(0x40000000, 0);
     }
 }
 
@@ -654,8 +653,8 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         clNormal3D_SetAnimLoop(bonePose, 30.0f, anims[0], 0.0f, 0.0f, 0.0f);
         ObjectTree_BlendOrCopy_Timed(driver, Archive_GetRootJObj(bonePose), Archive_GetRootJObj(driver), 0.0f, 0);
         if (flag) {
-            clNormal3D_SetFlags(kart, 0x40000000, 0);
-            clNormal3D_SetFlags(driver, 0x40000000, 0);
+            kart->SetFlags(0x40000000, 0);
+            driver->SetFlags(0x40000000, 0);
         }
     }
     return;

@@ -125,7 +125,6 @@ static inline void NokoNoko_TurnBack(NokoNoko *n) {
 
 extern struct clNormal3D *g_nokonokoModels[];
 extern unsigned char Cull_SphereVisible(Vec *pos, float r);
-extern void Object_SetAnimFrame(void *obj, float v);
 extern void clNormal3D_Exec(void *obj);
 extern void *Archive_GetRootJObj(void *obj);
 extern void ObjectTree_BlendOrCopy_Timed(void *obj, void *src, void *dst, float t, void *base);
@@ -145,10 +144,10 @@ static void NokoNoko_Draw(NokoNoko *n) {
     if (!Cull_SphereVisible(&n->pos, 15.0f)) {
         return;
     }
-    Object_SetAnimFrame(g_nokonokoModels[n->model], n->frame);
+    g_nokonokoModels[n->model]->SetAnimFrame(n->frame);
     clNormal3D_Exec(g_nokonokoModels[n->model]);
     if (n->model2 != -1) {
-        Object_SetAnimFrame(g_nokonokoModels[n->model2], n->frame2);
+        g_nokonokoModels[n->model2]->SetAnimFrame(n->frame2);
         clNormal3D_Exec(g_nokonokoModels[n->model2]);
         ObjectTree_BlendOrCopy_Timed(g_nokonokoModels[n->model], Archive_GetRootJObj(g_nokonokoModels[n->model2]), Archive_GetRootJObj(g_nokonokoModels[n->model]), n->blend, Archive_GetRootJObj(g_nokonokoModels[n->model]));
     }

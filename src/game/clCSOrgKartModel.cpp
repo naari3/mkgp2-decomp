@@ -44,7 +44,6 @@ void Object_SetJObjPositionXYZ(clNormal3D *obj, float x, float y, float z);
 void Object_DriveAnimMatrix(clNormal3D *n);
 void clNormal3D_Exec(clNormal3D *n);
 void clNormal3D_SetAnimLoop(clNormal3D *n, float t, void *anim, float a, float b, float c);
-void clNormal3D_SetFlags(clNormal3D *n, unsigned int flags, int a);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *n);
 void ObjectTree_BlendOrCopy_Timed(clNormal3D *n, HSD_JObj *src, HSD_JObj *dst, float t, int a);
 HSD_JObj *ResolveJointByName(clNormal3D *n, const char *name);
@@ -170,8 +169,8 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
         clNormal3D_SetAnimLoop(driverAnim, 30.0f, anims[0], 0.0f, 0.0f, 0.0f);
         ObjectTree_BlendOrCopy_Timed(driver, Archive_GetRootJObj(driverAnim), Archive_GetRootJObj(driver), 0.0f, 0);
         if (flag) {
-            clNormal3D_SetFlags(kart, 0x40000000, 0);
-            clNormal3D_SetFlags(driver, 0x40000000, 0);
+            kart->SetFlags(0x40000000, 0);
+            driver->SetFlags(0x40000000, 0);
         }
     }
 }

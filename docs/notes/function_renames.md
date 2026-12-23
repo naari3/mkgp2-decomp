@@ -1084,3 +1084,10 @@ Offset- or number-style names left alone, and why:
   Member types fixed on the way: clCSOrgKartModel::kartMtx is float (*)[4],
   BiribiriObstacles::model is clNormal3D *[7], clCSPartsSales::stage is
   clNormal3D *, the cLNormal3DWrap slot's joint is HSD_JObj *.
+- 12-23, lane 1: four more clNormal3D members (their .c callers are all in
+  `#pragma cplusplus on` parts): clNormal3D_SetFlags ->
+  SetFlags__10clNormal3DFUiP8HSD_JObj, Object_SetJObjFlagsAll ->
+  SetJObjFlagsAll__10clNormal3DFUi, Object_SetAnimSpeed ->
+  SetAnimSpeed__10clNormal3DFf, Object_SetAnimFrame ->
+  SetAnimFrame__10clNormal3DFf. Object_SetJObjPositionVec stays free for now:
+  its callers pass Vec, Vec3 and Vec3f, three separate structs.

@@ -33,7 +33,6 @@ typedef struct DKBirdMarker {
 
 extern "C" {
 extern unsigned char Cull_SphereVisible(Vec3f *, float);
-extern void Object_SetAnimFrame(clNormal3D *, float);
 extern void clNormal3D_Exec(clNormal3D *);
 extern void Object_SetJObjPositionVec(clNormal3D *, Vec3f *);
 extern void Object_SetJObjRotationY(clNormal3D *, float);
@@ -136,7 +135,7 @@ void clDKBirdB::Draw() {
 
     for (i = 0; i < 3; i++) {
         if (markers[i].state == 1 && Cull_SphereVisible(&markers[i].pos, 30.0f)) {
-            Object_SetAnimFrame(model, markers[i].frame);
+            model->SetAnimFrame(markers[i].frame);
             clNormal3D_Exec(model);
             Object_SetJObjPositionVec(model, &markers[i].pos);
             Object_SetJObjRotationY(model, markers[i].rotY);

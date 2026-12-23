@@ -156,7 +156,6 @@ void HUD_RegisterOverlay(void *hud, int id, int arg);
 int MiniGame_GetTimerValue(void);
 #include "game/PreloadEffectResources.h"
 float *MiniGame_GetCourseData(void);
-void clNormal3D_SetFlags(void *o, unsigned int flags, int arg);
 void *Archive_GetRootJObj(void *o);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 void clNormal3D_SetAnimLoop(void *obj, float a, int arg, float b, float c, float d);

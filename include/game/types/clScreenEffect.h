@@ -8,7 +8,6 @@
 
 extern "C" {
 void __ct__10clNormal3DFPCcUc(void *, const char *, int);
-void Object_SetJObjFlagsAll(void *, int);
 }
 
 struct TransitionFadeInit : TransitionFade {
@@ -46,7 +45,7 @@ struct TransitionRouletteInit {
     float elapsed;
     unsigned char active;
     TransitionRouletteInit() {
-        Object_SetJObjFlagsAll(holder.object, 0x200);
+        ((clNormal3D *)holder.object)->SetJObjFlagsAll(0x200);
         ((clNormal3D *)holder.object)->SetEnabled(1);
         remaining = 0.0f;
     }

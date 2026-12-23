@@ -230,7 +230,6 @@ void KartDriver_SetTirePitchAndPropeller(void *drv, float z);
 float Mtx44_GetPitchOfPosZ_Padded(void *m);
 void Mtx44_GetTranslation_RowMajor(void *out, void *m);
 float Mtx44_GetYawOfPosZ_Padded(void *m);
-void Object_SetAnimFrame(void *o, float v);
 void PSMTXCopy(const void *src, void *dst);
 unsigned char *PcbSyncTable_Ptr(void);
 void RenderObj_ItemStateMachine_Timed(void *o, int a, float b, float c);
@@ -1337,7 +1336,7 @@ public:
     HsdObj *lights;
     RaceCam *objs[21];
     void *lists[21];
-    void *models[21];
+    clNormal3D *models[21];
     KartDriver *drivers[11];
     TornadoFx *effects[11];
     float mtx[11][3][4];
@@ -1819,7 +1818,7 @@ inline void clCSPartsExplain::Update() {
         CamAnim_Tick((CourseCamAnim *)this->cam);
     }
     if (this->scene != 0) {
-        Object_SetAnimFrame(this->scene, this->phaseT);
+        ((clNormal3D *)this->scene)->SetAnimFrame(this->phaseT);
         clNormal3D_Exec(this->scene);
     }
     SetCourseScene3D(this->cam);
@@ -2213,7 +2212,7 @@ inline void clCSPartsSales::Update() {
         CamAnim_Tick((CourseCamAnim *)this->cam);
     }
     if (this->scene != 0) {
-        Object_SetAnimFrame(this->scene, this->keyT);
+        ((clNormal3D *)this->scene)->SetAnimFrame(this->keyT);
         clNormal3D_Exec(this->scene);
     }
     SetCourseScene3D(this->cam);
@@ -3068,7 +3067,7 @@ void clCSPartsSales2::Update() {
             CamAnim_Tick((CourseCamAnim *)this->objs[this->mode]);
         }
         if (this->models[this->mode] != 0) {
-            Object_SetAnimFrame(this->models[this->mode], (float)this->timer);
+            this->models[this->mode]->SetAnimFrame((float)this->timer);
             clNormal3D_Exec(this->models[this->mode]);
         }
         SetCourseScene3D(this->objs[this->mode]);

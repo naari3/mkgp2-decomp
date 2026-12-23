@@ -86,7 +86,6 @@ void *AllocArray(int size);
 void Object_SetJObjScaleXYZ(void *, float, float, float);
 void Object_SetJObjRotationY(void *, float);
 void clNormal3D_SetAnimLoop(void *, float, int, float, float, float);
-int Object_SetAnimFrame(void *, float);
 void clNormal3D_Exec(void *);
 unsigned char IsSpawnTableTerminator(void *);
 unsigned char Terrain_GetGroundHeight(float *pos, float *height, int, int);
@@ -196,7 +195,7 @@ BananaField::BananaField(int course) {
     Object_SetJObjScaleXYZ(model, 2.5f, 2.5f, 2.5f);
     Object_SetJObjRotationY(model, 3.141592f);
     clNormal3D_SetAnimLoop(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    Object_SetAnimFrame(model, 153.0f);
+    model->SetAnimFrame(153.0f);
     clNormal3D_Exec(model);
     spawn = g_bananaSpawnTables[course];
     count = 0;

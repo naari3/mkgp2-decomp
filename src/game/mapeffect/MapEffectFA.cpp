@@ -246,7 +246,6 @@ void Object_SetJObjPositionVec(clNormal3D *, Vec3f *);
 void Object_SetJObjRotationY(clNormal3D *, float);
 void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
 void Object_SetColorAlphaOnly(clNormal3D *, float, int);
-void Object_SetAnimFrame(clNormal3D *, float);
 void clNormal3D_Exec(clNormal3D *);
 void Object_RenderJObjTree(clNormal3D *, int);
 void HSD_JObjSetupMatrixSub(HSD_JObj *);
@@ -301,7 +300,7 @@ void MapEffectFA::Draw() {
     Object_SetJObjRotationY(g_mapEffectFASharedModel, this->yaw);
     Object_SetJObjScaleXYZ(g_mapEffectFASharedModel, this->radius, this->radius, this->radius);
     Object_SetColorAlphaOnly(g_mapEffectFASharedModel, this->alpha, 0);
-    Object_SetAnimFrame(g_mapEffectFASharedModel, this->phase);
+    g_mapEffectFASharedModel->SetAnimFrame(this->phase);
     clNormal3D_Exec(g_mapEffectFASharedModel);
     Object_RenderJObjTree(g_mapEffectFASharedModel, 7);
     float (*matrix)[4] = GetMatrix(g_mapEffectFASharedJoint);

@@ -23,7 +23,6 @@ typedef float Mtx[3][4];
 
 extern "C" {
 unsigned char Cull_SphereVisible(Vec3f *, float);
-void Object_SetAnimFrame(void *, float);
 void clNormal3D_Exec(void *);
 void Object_SetJObjPositionVec(void *, const Vec3f *);
 void Object_SetJObjRotationY(void *, float);
@@ -214,7 +213,7 @@ void clKPChara::Draw() {
         pos.z = d->position.z;
         pos.y = pos.y + sKinds[d->kind].height;
         if (Cull_SphereVisible(&pos, sKinds[d->kind].radius)) {
-            Object_SetAnimFrame(models[d->kind], node->frame);
+            models[d->kind]->SetAnimFrame(node->frame);
             clNormal3D_Exec(models[d->kind]);
             Object_SetJObjPositionVec(models[d->kind], &d->position);
             Object_SetJObjRotationY(models[d->kind], d->yaw);
