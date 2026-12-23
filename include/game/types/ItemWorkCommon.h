@@ -58,7 +58,10 @@ struct ItemWorkCommon {
     /* 0x030 */ int rollSeCh;  /* rolling SE channel, -1 = none */
     /* 0x034 */ Vec anchor;  /* launch point; offset from the kart it follows */
     /* 0x040 */ Vec vel;
-    /* 0x04C */ unsigned char *fx;  /* DrawEffect following the item */
+    /* 0x04C */ union {
+        unsigned char *fx;  /* DrawEffect following the item */
+        struct DrawEffect *effect;
+    };
     /* 0x050 */ unsigned char pad_050[0xC];
     /* 0x05C */ union {
         struct ItemObject *child;  /* second item object (bomb: its explosion) */

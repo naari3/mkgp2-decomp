@@ -12,11 +12,6 @@
  * target multiplies the speed then loads zero in f1/copies f1 to f2;
  * CW loads zero in f2 before the multiply/copies f2 to f1.
  * No inline ASM or manually emitted EH is used. */
-struct GabyouHitContext {
-    unsigned char pad00[0x94]; void *owner; KartDriver *driver;
-    KartDriver *target; unsigned char padA0[0x50]; signed char mode;
-    unsigned char padF1[3]; unsigned int modeData;
-};
 extern "C" {
 ItemObject *ItemObject_SpawnWithAlias(int, int);
 void * DrawEffect_SpawnDirect(void *);
@@ -33,23 +28,11 @@ void ItemHit_Dispatch(void *, void *, const Vec *, void *);
 
 extern "C" /* Local ABI views, recovered from the complete dispatch disassembly. */
 struct Matrix4 { float m[4][4]; };
-struct GabyouDispatchContext {
-    unsigned char impactReady;
-    unsigned char pad01[3];
-    unsigned int timer, timer8, timerC, timer10;
-    float tetherAngle, tetherStep;
-    unsigned char pad1C[0x18];
-    Vec anchorOffset;
-    unsigned char pad40[0xC];
-    ItemObject *effect;
-    unsigned char pad50[0xC];
-    ItemObject *children[2];
-};
 extern "C" {
 extern CameraView g_drawEffectCamera;
 void ItemObject_NullTick(ItemObject *);
 ItemObject *ItemObject_AllocFromPool(void (*)(ItemObject *));
-void Effect_TwoChild_Res3C_3D_Init(ItemObject *);
+void Effect_TwoChild_Res3C_3D_Init(DrawEffect *);
 void SpriteSlot_InitNonLoop(void *, int);
 void SpriteSlot_Container_Free(ItemObject *);
 #ifdef __MWERKS__
@@ -77,19 +60,19 @@ void Matrix4_PreMultiplyRotY(float, Matrix4 *, const Matrix4 *);
 void Matrix4_Multiply(Matrix4 *, const Matrix4 *, const Matrix4 *);
 void DbgScene_CopyMatrix3x4Transpose(float *, const Matrix4 *);
 #ifdef __MWERKS__
-void VfxEffect_UpdateTwoChildSpinAndSound_Helper(ItemObject *, Vec, float, float);
+void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *, Vec, float, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(ItemObject *, Vec *, float, float);
-static inline void VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue(ItemObject *a0, Vec a1, float a2, float a3) { VfxEffect_UpdateTwoChildSpinAndSound_Helper(a0, &a1, a2, a3); }
+extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *, Vec *, float, float);
+static inline void VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue(DrawEffect *a0, Vec a1, float a2, float a3) { VfxEffect_UpdateTwoChildSpinAndSound_Helper(a0, &a1, a2, a3); }
 #define VfxEffect_UpdateTwoChildSpinAndSound_Helper VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue
 #endif
 #ifdef __MWERKS__
-void Effect_TwoChildRotate_FromPhase150(ItemObject *, Vec, float, float);
+void Effect_TwoChildRotate_FromPhase150(DrawEffect *, Vec, float, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Effect_TwoChildRotate_FromPhase150(ItemObject *, Vec *, float, float);
-static inline void Effect_TwoChildRotate_FromPhase150_ByValue(ItemObject *a0, Vec a1, float a2, float a3) { Effect_TwoChildRotate_FromPhase150(a0, &a1, a2, a3); }
+extern void Effect_TwoChildRotate_FromPhase150(DrawEffect *, Vec *, float, float);
+static inline void Effect_TwoChildRotate_FromPhase150_ByValue(DrawEffect *a0, Vec a1, float a2, float a3) { Effect_TwoChildRotate_FromPhase150(a0, &a1, a2, a3); }
 #define Effect_TwoChildRotate_FromPhase150 Effect_TwoChildRotate_FromPhase150_ByValue
 #endif
 
@@ -101,20 +84,20 @@ static inline void Finish(ItemObject *item) {
 
 void Item_DecayVelocityScalar(void *, float);
 
-static void GabyouItem_OrbitBack(ItemObject *item, GabyouDispatchContext *context)
+static void GabyouItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->step) {
     case 0:
         GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
         item->sprite.castShadow = 0;
-        Vec3_Subtract_DestFirst(&context->anchorOffset, &item->position, &item->hitBy->position);
-        context->timer = 30;
+        Vec3_Subtract_DestFirst(&context->anchor, &item->position, &item->hitBy->position);
+        context->timers[0] = 30;
         ++item->step;
         break;
     case 1: break;
     }
     Item_DecayVelocityScalar(item, 1.0f);
-    if (Item_OrbitAnchorKart(item, &context->anchorOffset, context->timer, 0.26179934f, 0.26179934f)) {
+    if (Item_OrbitAnchorKart(item, &context->anchor, context->timers[0], 0.26179934f, 0.26179934f)) {
         Finish(item);
         return;
     }
@@ -126,23 +109,23 @@ static void GabyouItem_OrbitBack(ItemObject *item, GabyouDispatchContext *contex
     }
 }
 
-static void GabyouItem_TetherToKart(ItemObject *item, GabyouDispatchContext *context)
+static void GabyouItem_TetherToKart(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->step) {
     case 0:
         GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
         item->sprite.castShadow = 0;
-        context->tetherAngle = 0.0f;
-        context->tetherStep = item->scale;
+        context->u14.angle = 0.0f;
+        context->u18.f = item->scale;
         ++item->step;
         break;
     case 1: break;
     }
-    if (Item_AdvanceTetherToJoint13(context->tetherStep, 0.087266445f, 0.087266445f, item, &context->tetherAngle))
+    if (Item_AdvanceTetherToJoint13(context->u18.f, 0.087266445f, 0.087266445f, item, &context->u14.angle))
         Finish(item);
 }
 
-void GabyouItem_OnHitFlush_2Eto31(ItemObject *item, GabyouHitContext *context)
+void GabyouItem_OnHitFlush_2Eto31(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->kind) {
     case 0x2E: {
@@ -157,8 +140,8 @@ void GabyouItem_OnHitFlush_2Eto31(ItemObject *item, GabyouHitContext *context)
     case 0x2F: {
         ItemObject *spawn = ItemObject_SpawnWithAlias(0x63, 0xFF);
         if (spawn) {
-            spawn->common.aliased = context->mode;
-            spawn->common.aliasKind = context->modeData;
+            spawn->common.aliased = context->aliased;
+            spawn->common.aliasKind = context->aliasKind;
             Vec3_Copy(&spawn->position, &item->position);
             spawn->common.owner = context->owner;
             spawn->common.driver = context->driver;
@@ -166,7 +149,7 @@ void GabyouItem_OnHitFlush_2Eto31(ItemObject *item, GabyouHitContext *context)
         break;
     }
     case 0x30: case 0x31:
-        if (context->mode == 0) {
+        if (context->aliased == 0) {
             for (int i = 0; i < 3; ++i) {
                 DrawEffect *effect = (DrawEffect *)DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
                 if (effect) {
@@ -216,16 +199,6 @@ void GabyouItem_OnHitFlush_2Eto31(ItemObject *item, GabyouHitContext *context)
  * existing shared-pool postprocessor maps it to 0.0f.
  * The 1.0f scale literal (1.0f) fixes the counter store schedule.
  * Native text is 816 bytes; automatic extab/extabindex are exact. */
-struct ImpactContext {
-    unsigned char opaque00[4];
-    unsigned int counter, delay;
-    unsigned char opaque0c[8];
-    float groundY;
-    unsigned char opaque18[0x1c];
-    Vec relativePosition, velocity;
-    unsigned char opaque4c[0x50];
-    void *driver;
-};
 extern "C" {
 #ifdef __MWERKS__
 signed char ItemObject_GetGroundTypeAt(Vec, float *, int);
@@ -242,13 +215,13 @@ void Vec3_Add_DestFirst(Vec *, const Vec *, const Vec *);
 float BuildOrientationFromYaw(float);
 void Item_DecayVelocityScalar(void *, float);
 
-static inline void InitializeImpactScale(ItemObject *item, ImpactContext *context, float scale)
+static inline void InitializeImpactScale(ItemObject *item, ItemWorkCommon *context, float scale)
 {
-    context->counter = 0;
+    context->timers[0] = 0;
     GetSpawnPosition((Vec *)&item->sprite.r, scale, scale, scale);
 }
 
-void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ImpactContext *context)
+void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ItemWorkCommon *context)
 {
     Vec initialTranslation;
     Vec currentTranslation;
@@ -256,15 +229,15 @@ void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ImpactContext *context)
     float zero, decrement, lifetime;
     switch (item->step) {
     case 0:
-        ItemObject_GetGroundTypeAt(item->position, &context->groundY, 0);
-        if ((int)item->mode != 5) context->delay = 10;
-        else context->delay = 0;
+        ItemObject_GetGroundTypeAt(item->position, &context->u14.groundY, 0);
+        if ((int)item->mode != 5) context->timers[1] = 10;
+        else context->timers[1] = 0;
         if ((int)item->mode == 5) item->velocity.y = 0.0f;
-        if (context->driver) {
+        if (context->target) {
             GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
-            Mtx44_GetTranslation_RowMajor(&initialTranslation, KartDriver_GetKartRootMtx(context->driver));
-            Vec3_Subtract_DestFirst(&context->relativePosition, &item->position, &initialTranslation);
-            GetSpawnPosition(&context->velocity, 0.0f, 2.0f, 0.0f);
+            Mtx44_GetTranslation_RowMajor(&initialTranslation, KartDriver_GetKartRootMtx(context->target));
+            Vec3_Subtract_DestFirst(&context->anchor, &item->position, &initialTranslation);
+            GetSpawnPosition(&context->vel, 0.0f, 2.0f, 0.0f);
             SoundMgr_PlaySE_Positional(0xcb, item->position, 0);
         }
         InitializeImpactScale(item, context, 1.0f);
@@ -274,7 +247,7 @@ void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ImpactContext *context)
     default:
         break;
     }
-    if (context->delay == 0) {
+    if (context->timers[1] == 0) {
         lifetime = item->sprite.alpha;
         decrement = 0.05f;
         zero = 0.0f;
@@ -286,17 +259,17 @@ void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ImpactContext *context)
             return;
         }
     }
-    if (!context->driver) {
+    if (!context->target) {
         if ((int)item->mode != 5) item->velocity.y += (-0.1f);
         if (ItemObject_GetGroundTypeAt(item->position, &groundY, 0)) {
-            item->position.y += groundY - context->groundY;
-            context->groundY = groundY;
+            item->position.y += groundY - context->u14.groundY;
+            context->u14.groundY = groundY;
         }
     } else {
-        context->velocity.y += (-0.1f);
-        Vec3_Add_DestFirst(&context->relativePosition, &context->relativePosition, &context->velocity);
-        Mtx44_GetTranslation_RowMajor(&currentTranslation, KartDriver_GetKartRootMtx(context->driver));
-        Vec3_Add_DestFirst(&item->position, &currentTranslation, &context->relativePosition);
+        context->vel.y += (-0.1f);
+        Vec3_Add_DestFirst(&context->anchor, &context->anchor, &context->vel);
+        Mtx44_GetTranslation_RowMajor(&currentTranslation, KartDriver_GetKartRootMtx(context->target));
+        Vec3_Add_DestFirst(&item->position, &currentTranslation, &context->anchor);
     }
     item->rotation.x = BuildOrientationFromYaw((-0.052359864f) + item->rotation.x);
     switch ((signed char)item->mode) {
@@ -320,26 +293,6 @@ void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ImpactContext *context)
 #include "game/ItemEffectBusPrivate.h"
 #include "game/ItemEffectBus.h"
 #include "game/clGame.h"
-struct HeldEffect {
-    unsigned char pad00[0x190];
-    unsigned char held;
-};
-struct HeldContext {
-    unsigned char attached;
-    unsigned char pad01[3];
-    unsigned int timer, timer8, timerC;
-    unsigned char pad10[4];
-    float progress;
-    unsigned char pad18[0x1C];
-    Vec offset;
-    unsigned char pad40[0xC];
-    HeldEffect *effect;
-    unsigned char pad50[0x2C];
-    unsigned int homing;
-    unsigned char pad80[0x18];
-    KartDriver *owner, *target;
-    signed char command;
-};
 struct HeldRadii { Vec entry[11]; };
 extern "C" {
 void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *, int);
@@ -395,7 +348,7 @@ static inline void Recover(ItemObject *item, int kind)
     item->mode = kind;
 }
 
-void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, HeldContext *context)
+void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *context)
 {
     int collision;
     switch (item->step) {
@@ -410,8 +363,8 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, HeldContext *context
             SpriteSlot_SetScale(&item->sprite, 1.0f);
             item->sprite.animated = 1;
             item->sprite.alpha = 0.0f;
-            if (item->kind == 0x31 && context->effect) context->effect->held = 1;
-            context->timer = 0;
+            if (item->kind == 0x31 && context->effect) context->effect->flags[0] = 1;
+            context->timers[0] = 0;
             ++item->subStep;
         case 1:
             switch (item->kind) {
@@ -424,26 +377,26 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, HeldContext *context
             case 0x31:
                 GabyouItem_BuildLocalTransformFromHandJoint(0.0f, 2.8797927f, 0.6f, item, 1); break;
             }
-            if (FinalLapCoinJump_CheckActiveForObject(context->owner)) item->sprite.animated = 0;
+            if (FinalLapCoinJump_CheckActiveForObject(context->driver)) item->sprite.animated = 0;
             else item->sprite.animated = 1;
-            switch (context->command) {
+            switch (context->launch) {
             case 1:
                 item->sprite.animated = 1;
-                context->command = 0;
+                context->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 0);
                 item->sprite.alpha = 1.0f;
-                if (item->kind == 0x31 && context->effect) context->effect->held = 0;
-                Item_InitLaunchFromKart(5.0f, 0.0f, item, &context->offset);
+                if (item->kind == 0x31 && context->effect) context->effect->flags[0] = 0;
+                Item_InitLaunchFromKart(5.0f, 0.0f, item, &context->anchor);
                 ++item->step;
                 item->subStep = 0;
                 break;
             case 2:
-                context->command = 0;
+                context->launch = 0;
                 item->sprite.animated = 0;
                 item->state = 3;
                 return;
             }
-            Mtx44_GetTranslation_RowMajor(&context->offset, KartDriver_GetJointByIdx(context->owner, 12));
+            Mtx44_GetTranslation_RowMajor(&context->anchor, KartDriver_GetJointByIdx(context->driver, 12));
             break;
         }
         break;
@@ -456,11 +409,11 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, HeldContext *context
             item->sprite.castShadow = 1;
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 5, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 1.0f);
-            ItemObject_GetGroundTypeAt(item->position, &context->progress, 0);
-            context->progress = item->position.y - context->progress;
-            context->timer = 0;
-            context->timer8 = 300;
-            context->timerC = 0;
+            ItemObject_GetGroundTypeAt(item->position, &context->u14.t, 0);
+            context->u14.t = item->position.y - context->u14.t;
+            context->timers[0] = 0;
+            context->timers[1] = 300;
+            context->timers[2] = 0;
             ++item->subStep;
             break;
         case 1: break;
@@ -479,13 +432,13 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, HeldContext *context
         collision = ItemCollision_Check(item);
         switch (collision) {
         case 1: {
-            RaceVoice_OnItemHitKart(context->owner, ItemTracker_GetTargetKart(item),
+            RaceVoice_OnItemHitKart(context->driver, ItemTracker_GetTargetKart(item),
                 (short)ItemAlias_HitRemapLookup(item->kind), 0);
         }
         case 2:
-            if (collision == 2) RaceVoice_OnItemBlocked(context->owner, ItemTracker_GetTargetKart(item));
+            if (collision == 2) RaceVoice_OnItemBlocked(context->driver, ItemTracker_GetTargetKart(item));
         case 4:
-            if (collision == 4) RaceVoice_OnItemResult4(context->owner, ItemTracker_GetTargetKart(item));
+            if (collision == 4) RaceVoice_OnItemResult4(context->driver, ItemTracker_GetTargetKart(item));
             context->target = ItemTracker_GetTargetKart(item);
             ItemTracker_ReleaseLock(item);
             item->hitState = 0;
@@ -494,17 +447,17 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, HeldContext *context
             Recover(item, 3);
             return;
         case 3: {
-            RaceVoice_OnItemResult3(context->owner, ItemTracker_GetTargetKart(item));
+            RaceVoice_OnItemResult3(context->driver, ItemTracker_GetTargetKart(item));
             context->homing = 0;
             Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position, item->velocity);
             item->rotation.y = Vec3_ToYaw(&item->velocity);
             ItemTracker_SetTrackPhase(item, 0);
-            context->timerC = 5;
+            context->timers[2] = 5;
             break;
         }
         case 5: ItemTracker_SetTrackPhase(item, 1); break;
         }
-        if (context->timerC == 0) ItemTracker_SetTrackPhase(item, 1);
+        if (context->timers[2] == 0) ItemTracker_SetTrackPhase(item, 1);
         if ((int)item->hitState == 2) {
             ItemTracker_ReleaseLock(item);
             item->hitState = 0;
@@ -523,13 +476,13 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, HeldContext *context
             Recover(item, 7);
             return;
         }
-        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &context->progress)) {
+        if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &context->u14.t)) {
             ItemTracker_ReleaseLock(item);
             item->hitState = 0;
             Recover(item, 9);
             return;
         }
-        if (context->timer8 == 0) {
+        if (context->timers[1] == 0) {
             ItemTracker_ReleaseLock(item);
             item->hitState = 0;
             Recover(item, 5);
@@ -556,23 +509,23 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, HeldContext *context
             GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 1, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 1.0f);
-            context->progress = 0.0f;
-            context->attached = 0;
+            context->u14.t = 0.0f;
+            context->u00.attached = 0;
             Vec initialPosition;
             Mtx44_GetTranslation_RowMajor(&initialPosition, KartDriver_GetJointByIdx(context->target, 15));
             float radius = radii.entry[KartCharacterParam_GetIdentityIndex(context->target)].y;
-            float ownerScale = KartFxParam_GetConst1p5(context->owner);
+            float ownerScale = KartFxParam_GetConst1p5(context->driver);
             initialPosition.y = ownerScale * radius + initialPosition.y;
-            Vec3_Subtract_DestFirst(&context->offset, &item->position, &initialPosition);
+            Vec3_Subtract_DestFirst(&context->anchor, &item->position, &initialPosition);
             switch (item->kind) {
-            case 0x2E: context->timer = 900; break;
-            case 0x2F: context->timer = 900; break;
-            case 0x30: context->timer = 900; break;
-            case 0x31: context->timer = 900; break;
+            case 0x2E: context->timers[0] = 900; break;
+            case 0x2F: context->timers[0] = 900; break;
+            case 0x30: context->timers[0] = 900; break;
+            case 0x31: context->timers[0] = 900; break;
             }
-            context->timer8 = 10;
+            context->timers[1] = 10;
             if (item->kind == 0x2E || item->kind == 0x2F)
-                context->effect = (HeldEffect *)DrawEffect_SpawnDirect(Effect_TwoChild_Res8F_Update);
+                context->effect = (DrawEffect *)DrawEffect_SpawnDirect(Effect_TwoChild_Res8F_Update);
             SoundMgr_PlaySE_Positional(0x98, item->position, 0);
             ++item->subStep;
             item->mode = 0;
@@ -584,20 +537,20 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, HeldContext *context
             case 0x30: Item_DecayVelocityScalar(item, 0.5f * KartFxParam_GetConst1p5(context->target)); break;
             case 0x31: Item_DecayVelocityScalar(item, 0.5f * KartFxParam_GetConst1p5(context->target)); break;
             }
-            if ((int)item->sprite.anim == 1) context->progress += 0.016666668f;
-            else context->progress += 0.033333335f;
-            if (1.0f < context->progress) context->progress = 1.0f;
+            if ((int)item->sprite.anim == 1) context->u14.t += 0.016666668f;
+            else context->u14.t += 0.033333335f;
+            if (1.0f < context->u14.t) context->u14.t = 1.0f;
             Vec targetPosition;
             Mtx44_GetTranslation_RowMajor(&targetPosition, KartDriver_GetJointByIdx(context->target, 15));
             float radius = radii.entry[KartCharacterParam_GetIdentityIndex(context->target)].y;
-            float ownerScale = KartFxParam_GetConst1p5(context->owner);
+            float ownerScale = KartFxParam_GetConst1p5(context->driver);
             targetPosition.y = ownerScale * radius + targetPosition.y;
             Vec scaledOffset;
-            Vec3_Scale(1.0f - context->progress, &scaledOffset, &context->offset);
+            Vec3_Scale(1.0f - context->u14.t, &scaledOffset, &context->anchor);
             Vec3_Add_DestFirst(&item->position, &targetPosition, &scaledOffset);
             float targetValue;
             float progress;
-            if (0.9f < (progress = context->progress)) {
+            if (0.9f < (progress = context->u14.t)) {
                 switch (item->kind) {
                 case 0x2E: targetValue = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(context->target)); break;
                 case 0x2F: targetValue = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(context->target)); break;
@@ -612,23 +565,23 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, HeldContext *context
                 progress = progress * item->rotation.y + yaw;
                 item->rotation.y = BuildOrientationFromYaw(progress);
             }
-            if (1.0f == context->progress) {
+            if (1.0f == context->u14.t) {
                 if (FinalLapCoinJump_CheckActiveForObject(context->target)) item->sprite.animated = 0;
                 else item->sprite.animated = 1;
             } else item->sprite.animated = 1;
-            if (1.0f == context->progress) {
-                if (context->attached == 0) {
-                    context->attached = 1;
+            if (1.0f == context->u14.t) {
+                if (context->u00.attached == 0) {
+                    context->u00.attached = 1;
                     ItemObject_TargetFirstHomingMatch(item, context->target);
                 }
-                if (context->command != 0) {
-                    context->command = 0;
+                if (context->launch != 0) {
+                    context->launch = 0;
                     ItemEffectBus *bus = context->target->itemBus;
                     if (item->kind == 0x31) ItemEffectBus_ClearMask(bus, 0x1000000000000000ULL);
                     if (item->kind == 0x30) ItemEffectBus_ClearMask(bus, 0x2000000000000000ULL);
                     ItemEffectBus_ClearMask(bus, 0x0800000000000000ULL);
                     Recover(item, 0);
-                    context->attached = 1;
+                    context->u00.attached = 1;
                     return;
                 }
                 ItemEffectBus *bus = context->target->itemBus;
@@ -639,14 +592,14 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, HeldContext *context
                 KartDriver *effectTarget = context->target;
                 if (item->kind == 0x2E || item->kind == 0x2F) {
                     if (KartItem_QueryEffectStateFromIse(effectTarget) == 2)
-                        RaceVoice_SetSpeaker(context->target, context->timer, 1);
+                        RaceVoice_SetSpeaker(context->target, context->timers[0], 1);
                     else if (KartItem_QueryEffectStateFromIse(context->target) == 4)
-                        RaceVoice_SetSpeaker(context->target, context->timer, 1);
+                        RaceVoice_SetSpeaker(context->target, context->timers[0], 1);
                     else if (KartItem_QueryEffectStateFromIse(context->target) == 3)
-                        RaceVoice_SetSpeaker(context->target, context->timer, 1);
-                    else RaceVoice_SetSpeaker(context->target, context->timer, 0);
+                        RaceVoice_SetSpeaker(context->target, context->timers[0], 1);
+                    else RaceVoice_SetSpeaker(context->target, context->timers[0], 0);
                 }
-                if (context->timer == 0) {
+                if (context->timers[0] == 0) {
                     if (item->kind == 0x2E || item->kind == 0x2F) {
                         int state = KartItem_QueryEffectStateFromIse(context->target);
                         if (state == 1 || state == 2) ItemHit_Dispatch(item, 0, &item->position, context->target);
@@ -656,7 +609,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, HeldContext *context
                     if (item->kind == 0x30) ItemEffectBus_ClearMask(bus, 0x2000000000000000ULL);
                     ItemEffectBus_ClearMask(bus, 0x0800000000000000ULL);
                     Recover(item, 0);
-                    context->attached = 0;
+                    context->u00.attached = 0;
                     return;
                 }
                 KartDriver *nextTarget;
@@ -669,14 +622,14 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, HeldContext *context
                     if (item->kind == 0x30) ItemEffectBus_ClearMask(previousBus, 0x2000000000000000ULL);
                     ItemEffectBus_ClearMask(previousBus, 0x0800000000000000ULL);
                     context->target = nextTarget;
-                    context->progress = 0.0f;
-                    context->attached = 0;
+                    context->u14.t = 0.0f;
+                    context->u00.attached = 0;
                     Vec newPosition;
                     Mtx44_GetTranslation_RowMajor(&newPosition, KartDriver_GetJointByIdx(context->target, 15));
                     targetValue = radii.entry[KartCharacterParam_GetIdentityIndex(context->target)].y;
-                    float nextScale = KartFxParam_GetConst1p5(context->owner);
+                    float nextScale = KartFxParam_GetConst1p5(context->driver);
                     newPosition.y = nextScale * targetValue + newPosition.y;
-                    Vec3_Subtract_DestFirst(&context->offset, &item->position, &newPosition);
+                    Vec3_Subtract_DestFirst(&context->anchor, &item->position, &newPosition);
                     Mtx44_GetTranslation_RowMajor(&newPosition, KartDriver_GetKartRootMtx(context->target));
                     float difference = BuildOrientationFromYaw(Vec3_HorizontalYawTo(&item->position, &newPosition) - item->rotation.y);
                     if (0.0f < difference) {
@@ -693,9 +646,9 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, HeldContext *context
                     SpriteSlot_SetScale(&item->sprite, 1.0f);
                 }
             }
-            if ((item->kind == 0x2E || item->kind == 0x2F) && context->timer < 300) {
-                unsigned int interval = (context->timer / 60) * 3 + 3;
-                if (context->timer % interval < 2)
+            if ((item->kind == 0x2E || item->kind == 0x2F) && context->timers[0] < 300) {
+                unsigned int interval = (context->timers[0] / 60) * 3 + 3;
+                if (context->timers[0] % interval < 2)
                     GetSpawnPosition((Vec *)&item->sprite.r, 2.0f, 1.0f, 1.0f);
                 else GetSpawnPosition((Vec *)&item->sprite.r, 1.0f, 1.0f, 1.0f);
             }
@@ -714,7 +667,7 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
 {
     unsigned int ones, tens;
     int childIndex;
-    GabyouDispatchContext *context = (GabyouDispatchContext *)item->work;
+    ItemWorkCommon *context = (ItemWorkCommon *)item->work;
     Matrix4 jointMatrix, rotationMatrix;
     Vec effectPosition, cameraEffectPosition, cameraOffset;
     switch (item->state) {
@@ -747,7 +700,7 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
             }
             break;
         case 0x31:
-            context->effect = (ItemObject *)DrawEffect_SpawnDirect(Effect_TwoChild_Res3C_3D_Init);
+            context->effect = (DrawEffect *)DrawEffect_SpawnDirect(Effect_TwoChild_Res3C_3D_Init);
             if (context->effect) Effect_TwoChild_Res3C_3D_Init(context->effect);
             break;
         }
@@ -756,22 +709,22 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
         item->state = 1;
         item->step = 0;
     case 1:
-        GabyouItem_Tick_HeldAndHoming_2Eto31(item, (HeldContext *)context);
+        GabyouItem_Tick_HeldAndHoming_2Eto31(item, (ItemWorkCommon *)context);
         break;
     case 2:
         switch (item->mode) {
-        case 1: GabyouItem_OnHitFlush_2Eto31(item, (GabyouHitContext *)context); break;
+        case 1: GabyouItem_OnHitFlush_2Eto31(item, (ItemWorkCommon *)context); break;
         case 3: GabyouItem_TetherToKart(item, context); break;
-        case 4: GabyouItem_OnHitFlush_2Eto31(item, (GabyouHitContext *)context); break;
+        case 4: GabyouItem_OnHitFlush_2Eto31(item, (ItemWorkCommon *)context); break;
         case 6: GabyouItem_OrbitBack(item, context); break;
-        case 7: GabyouItem_OnHitFlush_2Eto31(item, (GabyouHitContext *)context); break;
-        case 9: GabyouItem_OnImpactTick_2Eto31(item, (ImpactContext *)context); break;
-        case 5: GabyouItem_OnImpactTick_2Eto31(item, (ImpactContext *)context); break;
+        case 7: GabyouItem_OnHitFlush_2Eto31(item, (ItemWorkCommon *)context); break;
+        case 9: GabyouItem_OnImpactTick_2Eto31(item, (ItemWorkCommon *)context); break;
+        case 5: GabyouItem_OnImpactTick_2Eto31(item, (ItemWorkCommon *)context); break;
         case 0:
-            if (!context->impactReady) GabyouItem_OnHitFlush_2Eto31(item, (GabyouHitContext *)context);
+            if (!context->u00.impactReady) GabyouItem_OnHitFlush_2Eto31(item, (ItemWorkCommon *)context);
             else if (item->kind == 0x2E || item->kind == 0x2F)
-                GabyouItem_OnImpactTick_2Eto31(item, (ImpactContext *)context);
-            else GabyouItem_OnHitFlush_2Eto31(item, (GabyouHitContext *)context);
+                GabyouItem_OnImpactTick_2Eto31(item, (ItemWorkCommon *)context);
+            else GabyouItem_OnHitFlush_2Eto31(item, (ItemWorkCommon *)context);
             break;
         case 2: break;
         case 8: break;
@@ -785,7 +738,7 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
             SpriteSlot_Container_Free(context->children[1]);
             context->children[0] = 0;
             context->children[1] = 0;
-            if (context->effect) context->effect->step = 1;
+            if (context->effect) context->effect->finished = 1;
             context->effect = 0;
             break;
         case 0x30:
@@ -793,7 +746,7 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
             context->children[0] = 0;
             break;
         case 0x31:
-            if (context->effect) context->effect->step = 1;
+            if (context->effect) context->effect->finished = 1;
             context->effect = 0;
             break;
         }
@@ -807,8 +760,8 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
     switch (item->kind) {
     case 0x2E:
     case 0x2F: {
-        unsigned int seconds = context->timer / 60;
-        if (context->timer != 0) ++seconds;
+        unsigned int seconds = context->timers[0] / 60;
+        if (context->timers[0] != 0) ++seconds;
         ones = seconds % 10;
         tens = seconds / 10;
         for (childIndex = 0; childIndex < 2; ++childIndex) {
@@ -871,10 +824,10 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
         }
         break;
     }
-    if (context->timer) --context->timer;
-    if (context->timer8) --context->timer8;
-    if (context->timerC) --context->timerC;
-    if (context->timer10) --context->timer10;
+    if (context->timers[0]) --context->timers[0];
+    if (context->timers[1]) --context->timers[1];
+    if (context->timers[2]) --context->timers[2];
+    if (context->timers[3]) --context->timers[3];
 }
 }
 
