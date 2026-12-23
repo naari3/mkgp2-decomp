@@ -614,16 +614,9 @@ int PathManager_RegisterCarObject(PathManager *self, float *px, float *py, float
     e->pathVariant = 0;
     e->item = obj;
     e->kart = (struct KartDriver *)kart;
-    e->lapTimes[0] = 0.0f;
-    e->lapTimes[1] = 0.0f;
-    e->lapTimes[2] = 0.0f;
-    e->lapTimes[3] = 0.0f;
-    e->lapTimes[4] = 0.0f;
-    e->lapTimes[5] = 0.0f;
-    e->lapTimes[6] = 0.0f;
-    e->lapTimes[7] = 0.0f;
-    e->lapTimes[8] = 0.0f;
-    e->lapTimes[9] = 0.0f;
+    for (int i = 0; i < 10; i++) {
+        e->lapTimes[i] = 0.0f;
+    }
     if (kart != 0) {
         KartItem_SetParticipantIndex(kart, slot);
     }

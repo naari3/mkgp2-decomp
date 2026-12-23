@@ -398,8 +398,6 @@ void EndingText_Draw(void *unused, float x, float y, int color, const char *text
 }
 }
 
-#pragma push
-#pragma opt_common_subs off
 void clStaffrollTask::Update() {
     int i;
     float a;
@@ -473,7 +471,6 @@ void clStaffrollTask::Update() {
     }
     if (!drawPending) drawPending = 1;
 }
-#pragma pop
 
 unsigned char clStaffrollTask::IsFinished() {
     if (timer > 3572.2917f || fade >= 30.0f) return 1;

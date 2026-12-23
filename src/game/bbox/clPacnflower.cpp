@@ -1,4 +1,5 @@
 #include "game/types/clPacnflower.h"
+#include "game/GameIds.h"
 extern "C" {
 extern int g_cupId;
 void DebugPrintf(const char *, ...);
@@ -46,7 +47,7 @@ clPacnflower::clPacnflower() {
     rot = 0;
     resource = 0;
     switch (g_cupId) {
-    case 1:
+    case CUP_MR:
         resource = g_pacnflowerModelName;
         pos = (Vec *)sPacnflowerPos;
         rot = (float *)sPacnflowerRot;
@@ -54,7 +55,7 @@ clPacnflower::clPacnflower() {
         radius = 90.0f;
         yoff = 45.0f;
         break;
-    case 2:
+    case CUP_DK:
         resource = g_pacnModelName;
         pos = (Vec *)sPacnPos;
         rot = (float *)sPacnRot;
@@ -62,7 +63,7 @@ clPacnflower::clPacnflower() {
         radius = 90.0f;
         yoff = 45.0f;
         break;
-    case 3: /* no sound props on this course */
+    case CUP_WC: /* no sound props on this course */
         break;
     }
     if (!resource || !pos || !rot || count == 0) return;

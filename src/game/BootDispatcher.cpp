@@ -479,6 +479,8 @@ static inline int BootOptionDisabled(unsigned char option) {
 C_REGION_END
 #pragma cplusplus reset
 
+/* fakematch (pragma): opt_propagation off only around this function; the target
+ * does not come out without it. natural: the same code without the pragma. */
 #pragma push
 #pragma opt_propagation off
 extern "C" void BootDispatcher(unsigned char *serviceMode)

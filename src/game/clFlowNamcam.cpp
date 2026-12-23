@@ -23,6 +23,7 @@
  *     the namcam pointer in r30 as in the target.
  */
 #include "game/sprite/Sprite.h"
+#include "game/GameIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
@@ -156,10 +157,10 @@ clFlowNamcam::clFlowNamcam() {
     if(GetInput()) { InputState* input=GetInput(); input->enabled=1; input->held=0; input->edge=0; }
     SetupBgSprites(0); g_confirmFlag=0;
     unsigned char allow=1;
-    if(g_gameMode != 2 && !g_playerData.camera) allow=0;
+    if(g_gameMode != GAMEMODE_VS && !g_playerData.camera) allow=0;
     if(!allow || !GetVBlankFlag() || VBlankValue_Get() == 1) {
-        if(g_gameMode == 0) next=0x15;
-        else if(g_gameMode == 1) next=0x17;
+        if(g_gameMode == GAMEMODE_GP) next=0x15;
+        else if(g_gameMode == GAMEMODE_TA) next=0x17;
         skip=1; prompt=0; ticks=0xd2;
     } else {
         skip=0;
@@ -444,9 +445,9 @@ static inline int ConfirmTick(clFlowNamcam *self) {
             g_confirmFlag = 1;
         }
         g_consecutiveWinsTier = self->selection;
-        if (g_gameMode == 0) {
+        if (g_gameMode == GAMEMODE_GP) {
             self->next = 0x15;
-        } else if (g_gameMode == 1) {
+        } else if (g_gameMode == GAMEMODE_TA) {
             self->next = 0x17;
         }
         self->ticks = 0x50;

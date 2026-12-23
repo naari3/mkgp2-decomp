@@ -144,6 +144,8 @@ void DigitPanel::Update() {
     }
 }
 
+/* fakematch (pragma): optimization_level 3 only around this function; the target
+ * does not come out without it. natural: the same code without the pragma. */
 #pragma push
 #pragma optimization_level 3
 clRecDisp::clRecDisp(int mode_, int layer_) : layer(layer_),state(-1),mode(mode_),

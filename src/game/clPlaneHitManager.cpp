@@ -363,6 +363,8 @@ clPlaneHitManager::clPlaneHitManager(FaceSourceGroup *__restrict src, int extra)
 
 /* opt_strength_reduction off: the target's byte offset into faces.data is
  * the frontend index temp, coloured above the hoisted dtor address. */
+/* fakematch (pragma): opt_strength_reduction off only around this function; the target
+ * does not come out without it. natural: the same code without the pragma. */
 #pragma opt_strength_reduction off
 clPlaneHitManager::~clPlaneHitManager() {
     for (unsigned int i = 0; i < faces.count; i++) {

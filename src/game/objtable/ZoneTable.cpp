@@ -1,5 +1,6 @@
 /* The table of extra zone volumes that some courses add (g_zoneTable). */
 #include "game/MathInline.h"
+#include "game/GameIds.h"
 
 #include "game/types/ZoneVolume.h"
 
@@ -129,14 +130,14 @@ ZoneTable::ZoneTable() {
     items = 0;
     count = 0;
     switch (g_cupId) {
-    case 2:
+    case CUP_DK:
         if (g_longRoundFlag == 1) {
             count = 1;
             items = (ZoneVolume **)AllocArray(4);
             items[0] = new ZoneVolume(sDKLongZones, 7);
         }
         break;
-    case 4:
+    case CUP_PC:
         if (g_longRoundFlag == 1) {
             count = 6;
             items = (ZoneVolume **)AllocArray(24);
@@ -148,7 +149,7 @@ ZoneTable::ZoneTable() {
             items[5] = new ZoneVolume(sPCLongZones6, 4);
         }
         break;
-    case 5:
+    case CUP_KP:
         if (g_longRoundFlag == 1) {
             count = 2;
             items = (ZoneVolume **)AllocArray(8);
@@ -156,7 +157,7 @@ ZoneTable::ZoneTable() {
             items[1] = new ZoneVolume(sKPLongZones2, 1);
         }
         break;
-    case 6:
+    case CUP_RB:
         count = 2;
         items = (ZoneVolume **)AllocArray(8);
         items[0] = new ZoneVolume(sRBZones1, 1);

@@ -177,7 +177,7 @@ void clMnSystem::OnTaskDone(int st) {
             if (GetInput() == 0) {
                 CreateInputState();
             }
-            if (clMnSetting_GetInstance()->flag194) {
+            if (clMnSetting_GetInstance()->standalone) {
                 role = 0;
                 SetLocalPcbRole(0);
                 {

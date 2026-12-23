@@ -87,16 +87,9 @@ clLensFlare::clLensFlare(const char *res, float x, float y, float z, float scale
 
     DebugPrintf(" CreateMapEffect : clLensFlare\n");
     model = 0;
-    dobjs[0] = 0;
-    dobjs[1] = 0;
-    dobjs[2] = 0;
-    dobjs[3] = 0;
-    dobjs[4] = 0;
-    dobjs[5] = 0;
-    dobjs[6] = 0;
-    dobjs[7] = 0;
-    dobjs[8] = 0;
-    dobjs[9] = 0;
+    for (int i = 0; i < 10; i++) {
+        dobjs[i] = 0;
+    }
     dobjCount = 0;
     alpha = 0xFF;
     pos.x = 0.0f;
@@ -137,16 +130,9 @@ clLensFlare::clLensFlare(const char *res, HSD_JObj *at, float scale, float sprea
 
     DebugPrintf(" CreateMapEffect : clLensFlare\n");
     model = 0;
-    dobjs[0] = 0;
-    dobjs[1] = 0;
-    dobjs[2] = 0;
-    dobjs[3] = 0;
-    dobjs[4] = 0;
-    dobjs[5] = 0;
-    dobjs[6] = 0;
-    dobjs[7] = 0;
-    dobjs[8] = 0;
-    dobjs[9] = 0;
+    for (int i = 0; i < 10; i++) {
+        dobjs[i] = 0;
+    }
     dobjCount = 0;
     alpha = 0xFF;
     pos.x = 0.0f;

@@ -6,6 +6,7 @@
  */
 
 #include "game/ConfettiField.h"
+#include "game/GameIds.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/VObj.h"
 #include "game/types/PlayerData.h"
@@ -256,12 +257,9 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
         skipCheck = 0;
         TexMgr_SetTexture(&texts[1], "");
         TexMgr_SetTexture(&texts[2], "");
-        res[5].resId = 0x1ECD;
-        res[6].resId = 0x1ECD;
-        res[7].resId = 0x1ECD;
-        res[8].resId = 0x1ECD;
-        res[9].resId = 0x1ECD;
-        res[10].resId = 0x1ECD;
+        for (int i = 5; i < 11; i++) {
+            res[i].resId = 0x1ECD;
+        }
         TexMgr_SetPos(&texts[0], 80.0f, 360.0f);
         res[1].Show(400.0f, 355.0f, 1.0f);
         res[3].Show(400.0f, 355.0f, 1.0f);
@@ -357,7 +355,7 @@ void clCSResultChallenge::Update() {
         if (this->counter->finishState >= 2) {
             this->t = 0.0f;
             this->state = 1;
-            if (g_cupId == 13 && this->active == 1) {
+            if (g_cupId == CUP_KP_CHALLENGE && this->active == 1) {
                 this->state = 3;
             }
             if (!IsCardValid()) {

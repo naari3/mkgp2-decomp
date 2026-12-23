@@ -12,6 +12,7 @@
    (__dt__14FlowChildOwnerFv) is emitted right after the constructor, which needs it for
    its exception cleanup. */
 #include "game/clFlow.h"
+#include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/types/size_t.h"
@@ -452,7 +453,7 @@ int clFlowRoulette::Decide() {
             SpriteHandle_SetCornerAlpha(self->sprite[0],0);
         } else if(self->countdown==0) {
             SetRumbleOutput(0,0);
-            if(g_gameMode==0) self->result=37;
+            if(g_gameMode==GAMEMODE_GP) self->result=37;
             else self->result=39;
         }
         if(self->countdown<=170 && self->countdown>=160) {

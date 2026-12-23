@@ -3234,7 +3234,7 @@ void KartFx_DriftSparkParticleTick(DrawEffect *effect) {
 void KartFx_DispatchGroupA(void *owner, KartFxState *payload, ItemEffectBus *motion, int enabled) {
     if (enabled) {
         /* Keep the double result named: this also preserves compare direction. */
-        float magnitude = FAbs_FloatAsDouble(motion->timer28);
+        float magnitude = FAbs_FloatAsDouble(motion->slipYawRate);
         if (magnitude && !payload->horn) {
             payload->horn = DrawEffect_SpawnDirect(KartFx_HornBlastTick);
             if (payload->horn) payload->horn->driver = payload->kart;
@@ -3389,7 +3389,7 @@ void KartFx_HornBlastTick(DrawEffect *effect) {
         DrawEffect_Free(effect);
         return;
     }
-    effect->param[0] = ((KartDriver *)effect->driver)->itemBus->timer28;
+    effect->param[0] = ((KartDriver *)effect->driver)->itemBus->slipYawRate;
     if (0.069813155f < FAbs_FloatAsDouble(effect->param[0])) {
         effect->slot.alpha += 0.2f;
         if (1.0f < effect->slot.alpha) effect->slot.alpha = 1.0f;
@@ -5477,7 +5477,7 @@ void KartFx_MasterTick(DrawEffect *self)
         if (fx->state[0] == 0 || fx->state[1] == 0) {
             fx->charge = 0.0f;
         }
-        if (bus->timer28) {
+        if (bus->slipYawRate) {
             fx->charge = 0.0f;
         }
         enabled = 1;

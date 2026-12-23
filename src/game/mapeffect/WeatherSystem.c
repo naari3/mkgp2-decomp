@@ -12,6 +12,7 @@
  * goal, SetReverseWarning from Lakitu's reverse-driving flag (SE 0x47).
  * Commands 6, 7 and 8 (item states and SE 0xBF) are not understood yet. */
 #include "game/types/WeatherSystem.h"
+#include "game/GameIds.h"
 
 typedef struct Vec16B { float x,y,z; } Vec16B;
 #include "game/types/KartDriver.h"
@@ -68,15 +69,15 @@ WeatherSystem *WeatherSystem_Init(WeatherSystem *w, unsigned char kind) {
     w->kind = kind;
     w->volume = WeatherSystem_PickVariant(-1);
     switch (g_cupId) {
-    case 1: w->bgm = kBgmIdList_Cup1; break;
-    case 2: w->bgm = kBgmIdList_Cup2; break;
-    case 3: w->bgm = kBgmIdList_Cup3; break;
-    case 4: w->bgm = kBgmIdList_Cup4; break;
-    case 5: w->bgm = kBgmIdList_Cup5; break;
-    case 6: w->bgm = kBgmIdList_Cup6; break;
-    case 7: w->bgm = kBgmIdList_Cup7; break;
-    case 8: w->bgm = kBgmIdList_Cup8; break;
-    case 9: case 10: case 11: case 12: case 13: case 14: case 15: case 16:
+    case CUP_MR: w->bgm = kBgmIdList_Cup1; break;
+    case CUP_DK: w->bgm = kBgmIdList_Cup2; break;
+    case CUP_WC: w->bgm = kBgmIdList_Cup3; break;
+    case CUP_PC: w->bgm = kBgmIdList_Cup4; break;
+    case CUP_KP: w->bgm = kBgmIdList_Cup5; break;
+    case CUP_RB: w->bgm = kBgmIdList_Cup6; break;
+    case CUP_YI: w->bgm = kBgmIdList_Cup7; break;
+    case CUP_DN: w->bgm = kBgmIdList_Cup8; break;
+    case CUP_MR_CHALLENGE: case CUP_DK_CHALLENGE: case CUP_WC_CHALLENGE: case CUP_PC_CHALLENGE: case CUP_KP_CHALLENGE: case CUP_RB_CHALLENGE: case CUP_YI_CHALLENGE: case CUP_DN_CHALLENGE:
         w->bgm = kBgmIdList_CupsExtra; break;
     }
     if (w->bgm == 0) w->bgm = kBgmIdList_DefaultFallback;

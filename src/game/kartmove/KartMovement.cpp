@@ -5,6 +5,7 @@
  * below find their types already defined. Built with -inline noauto: the
  * physics step calls the parts above instead of inlining them. */
 #include "game/kartmove/carobject_init_private.h"
+#include "game/GameIds.h"
 #include "game/kartmove/rotation_private.h"
 #include "game/kartmove/collision_private.h"
 #include "game/types/SuspParam.h"
@@ -1553,7 +1554,7 @@ static inline void MatrixMultiply(Matrix44 *dst, const Matrix44 *a, const Matrix
     }
 }
 
-static inline int IsSpecialMovementMode() { return g_gameMode == 2 ? 1 : 0; }
+static inline int IsSpecialMovementMode() { return g_gameMode == GAMEMODE_VS ? 1 : 0; }
 
 inline CarTrivial::CarTrivial() {}
 

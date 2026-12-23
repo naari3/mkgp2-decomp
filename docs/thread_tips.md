@@ -5606,6 +5606,29 @@ clFlowRound.c lost its fakematch mark (`opt_common_subs off`), both
   form when a helper explains the pool but costs a register swap. Also
   there: the cursor fade in Update was `/ 8.0f`, not `* 0.125f`.
 
+## WarpAutoRun constructor: the scheduling mark is not a unit setting (12-23)
+
+- `WarpAutoRun_Init` and `Free_IfOwnedShort` in WarpDashMgr.cpp were the
+  constructor `WarpAutoRun(bool)` and the destructor of the header's class
+  (car.cpp already called them through the renames); they are written so now.
+- The mark stays. Target `li r0,0; lfs f0; stw r0,0; li r0,-1; stw r0,4;
+  stfs f0,8`; the default model gives `li r5,0; li r0,-1; stw r5; lfs`.
+  As a free function `#pragma scheduling 601` gives the target, as the
+  constructor 601 gives `li r0,0; stw; li r0,-1; lfs` and 603 (also 602,
+  401, 403, 505, 555) gives the target; 604, 740, 750, 7400 give the
+  default and 801..860 a third form. So the model a function needs changes
+  with its form: retry the neighbouring models after restructuring.
+- 603 on the whole file breaks six other functions (GetOrCreate 6 words,
+  ProcessAutoRun 5, GetParam 72, CheckEntry 11, WarpZone's constructor 47
+  and destructor 3), so it is not the unit's `-proc`.
+- Tried without a pragma, all giving the default form: initializer list
+  (whole or partial), the zero as a local, as `register`, as an inline's
+  parameter (with and without the integer zero), a nested inline for the
+  first three stores, the vector set through an inline, a chained
+  assignment, and the 120 statement orders that start with `state` (each
+  order just moves the stores; `state, timer, zone` gives the target's
+  loads but stores timer before zone).
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -6723,6 +6746,14 @@ AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
 - Accolade: a per-part inline InitPart(parts[i], ...) gives the same register order as the indexed form (48).
 - clGame ctor CPU slots: slot 0 written out with the constant index (RACE_SLOTS[0], no slot = 0) and the loop over 1..6 is 4 words off: slot 0's charId/unused08/kartVariant go through r25 where the target uses the loop's r6. The 24 orders of slot 0's stores all give the same code.
 - FKTextPosition with only a user destructor: 228 off (copies elided differently, frame 215 words long).
+
+### Non-permuter marks above 0x801D0000, structure first (lane 1, 12-23)
+
+- clEnemyThink KartController_Update scale: REMOVED. for (i = 0; i < 3; ++i) scaled.m[i][i] = 1.2f; (CW unrolls it). The two baseRow OR marks with plain baseRow then differ by one mr's position each; TransformRearPoint without its one-step loop and the left/right terrain query (plain, wheel[2] array, loop) 100-240 off.
+- clEnemyRunInterface SetScaledWallVector: the corner offset site matches naturally (scaled.set(offset); then x/y/z *= self->scale), but the wall push site needs the two-set form (in place 18, copy ctor 18, single scaled set 38, set then set from push 30), so the helper and its mark stay.
+- ItemAliasSprite::Draw: a shared per-handle helper (by handle value 184 off, by index 178 off) is further from the target than the one-element range; the receiver's late creation is still the only lead.
+- Vec operator hypothesis (12-23): Vec3c_Dtor (0x80036E40, the empty inline destructor of a float triple) is referenced from the extab of KartMovement (55), clEnemyRunInterface (20), auto_ONKARTHIT (19), EnmyFaceEffect (16), CarBodyDamage (15), clPlaneHitManager (14), clEnemyFace (12), WarpDashMgr (8), clEnemyThink (5) and a few more; our builds already emit the same entries, so the destructor-bearing vector types are already modelled. A value-returning operator* on PhysicsCollisionVec (which has that destructor) at the wall push site adds temporaries and cleanup actions (440-484 off); the target's extab has none there, so that site never built a temporary of a destructor type. FlowPanel's extab has no destructor actions, so FKTextPosition is not a destructor type either.
+- apply_push: the copy source self->push is a PhysicsPlainVec while the parameter is a Vec, so the natural `push = self->push` needs push typed PhysicsPlainVec; with that, CW drops the copy's stores that set_vector overwrites (229 against 241 words, 96 off). The target keeps both sets of stores, as if the first copy went somewhere CW could not see as dead.
 
 ## C units that hold C++ become .cpp (lane 2, 12-23)
 

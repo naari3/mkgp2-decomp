@@ -59,14 +59,9 @@ clCrsDisp::clCrsDisp(int unused, int layer_)
     }
     Layout();
     slideX = (-220.0f);
-    order[0] = -1;
-    order[1] = -1;
-    order[2] = -1;
-    order[3] = -1;
-    order[4] = -1;
-    order[5] = -1;
-    order[6] = -1;
-    order[7] = -1;
+    for (int i = 0; i < 8; i++) {
+        order[i] = -1;
+    }
     blink.p->Set(0x7F, 0xFF, 30);
     {
     ResCtrl a;
@@ -94,16 +89,13 @@ clCrsDisp::clCrsDisp(int unused, int layer_)
         SpriteHandle_SetActiveFlag(sprites[i], 0);
         SpriteHandle_RecomputeCull(sprites[i]);
     }
-    others[0] = 0;
-    others[1] = 0;
-    others[2] = 0;
-    others[3] = 0;
-    others[4] = 0;
-    others[5] = 0;
-    others[6] = 0;
-    others[7] = 0;
+    for (int i = 0; i < 8; i++) {
+        others[i] = 0;
+    }
 }
 
+/* fakematch (pragma): opt_common_subs off only around this function; the target
+ * does not come out without it. natural: the same code without the pragma. */
 #pragma push
 #pragma opt_common_subs off
 clCrsDisp::~clCrsDisp() {

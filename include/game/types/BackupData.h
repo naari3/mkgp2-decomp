@@ -40,7 +40,7 @@ typedef struct BackupData {
     /* 0x02C */ unsigned char volume; /* 0..15, default 12 */
     /* 0x02D */ unsigned char effectsVolume; /* 0..15, default 8 */
     /* 0x02E */ unsigned char soundMode;
-    /* 0x02F */ unsigned char b2F;
+    /* 0x02F */ unsigned char seGain; /* default 0x55: x/128 gain on the category 0 and 1 sound effects (ClSound) */
     /* 0x030 */ unsigned char soundOption; /* default 0x3F; VoiceSystem_Init doubles it */
     /* 0x031 */ unsigned char streamVolume; /* low 7 bits, doubled */
     unsigned char pad032[2];
@@ -48,8 +48,8 @@ typedef struct BackupData {
     /* 0x038 */ int posCalib;
     /* 0x03C */ int brakeCalib;
     /* 0x040 */ int accelCalib;
-    /* 0x044 */ unsigned char itemButton2000; /* ITEM BUTTON */
-    /* 0x045 */ unsigned char itemButton400;
+    /* 0x044 */ unsigned char itemButtonBlue; /* ITEM BUTTON setting: BLUE, RED or BLUE&RED (status bit 4, JVS 0x2000) */
+    /* 0x045 */ unsigned char itemButtonRed;  /* status bit 8, JVS 0x400 */
     unsigned char pad046[2];
     /* 0x048 */ int namCamOffsetY; /* NamCam picture offsets, default 12 and -16 */
     /* 0x04C */ int namCamOffsetX;

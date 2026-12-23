@@ -47,7 +47,7 @@ static inline void FKDrawWhiteText(KartInfoPanel *self,KartInfoLabel *part) {
     TexMgr_SetPos(&t,x,y);
     int a=(int)(lbl_806DA190*self->alpha);
     t.advance=lbl_806DA194;
-    t.color=__rlwimi(0xFFFFFF00U,a,0,24,31);
+    t.color = 0xFFFFFF00 | (a & 0xFF);
     TextRenderer_Draw(TextRenderer_GetInstance(),&t,self->layer);
 }
 extern "C" void KartInfoPanel_Draw(KartInfoPanel *self) {

@@ -1,4 +1,5 @@
 #include "game/clFlow.h"
+#include "game/GameIds.h"
 /* The yes/no panel as the class it is, with its inline functions
  * (game/ChoicePanelInline.h). */
 #define CHOICEPANEL_INLINE
@@ -1021,7 +1022,7 @@ int clFlowCard::Update() {
             clRom_PurgeAll();
             if (ServiceValue_Get() == 1 || !ServiceEnable_Get()) {
                 state = 6;
-            } else if (g_gameMode == 2) {
+            } else if (g_gameMode == GAMEMODE_VS) {
                 state = 6;
             } else if (readOk == 1) {
                 entry = new CardEntry(0);

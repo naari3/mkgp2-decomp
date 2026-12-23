@@ -169,12 +169,9 @@ void MapEffectFA_Update(MapEffectFA *self) {
             self->state = 3;
             self->phase = 161.0f;
             self->alpha = 1.0f;
-            self->parts[0].frame = 0;
-            self->parts[1].frame = 0;
-            self->parts[2].frame = 0;
-            self->parts[3].frame = 0;
-            self->parts[4].frame = 0;
-            self->parts[5].frame = 0;
+            for (int i = 0; i < 6; i++) {
+                self->parts[i].frame = 0;
+            }
         }
         break;
     case 2:

@@ -207,7 +207,7 @@ struct EffectSteering {
     float force;                    /* 0x48 */
     EffectSteering(clCarObject *, unsigned char);
     ~EffectSteering();
-    float Speed() { return owner->spd0; }
+    float Speed() { return owner->steerInput; }
 };
 
 extern "C" {
@@ -248,7 +248,7 @@ extern "C" unsigned char EffectState_HasContent(EffectSteering *s)
 extern "C" float EffectSpeed_TickAndGet(EffectSteering *s)
 {
     if (s->inputMode == 0) {
-        return s->owner->spd0;
+        return s->owner->steerInput;
     }
     s->input->Step();
     if (!s->counter.Tick()) {
@@ -257,7 +257,7 @@ extern "C" float EffectSpeed_TickAndGet(EffectSteering *s)
         }
         s->input = 0;
         s->inputMode = 0;
-        return s->owner->spd0;
+        return s->owner->steerInput;
     }
     return s->speed;
 }
@@ -533,10 +533,13 @@ inline unsigned char clActionSplit::SetValue(int v)
         return grew;
     }
 void clActionDelay::Step() {
+    /* fakematch (volatile): a volatile out keeps the 0.0f store and the popped
+     * value on the stack; plain, the inlined Pop keeps out in a register.
+     * natural: float out = 0.0f; ring.Pop(&out); */
     volatile float out = 0.0f;
 
     ring.Pop((float *)&out);
-    ring.Push(owner->owner->spd0);
+    ring.Push(owner->owner->steerInput);
     owner->speed = out;
 }
 void clActionScale::Reset() {
@@ -556,7 +559,7 @@ void clActionInputViscosity::Step() {
     value = Saturate_Double(value + (target > value ? 0.01f : -0.01f),
                                   lo, hi);
     ESSetDamper(owner, value);
-    owner->speed = owner->owner->spd0;
+    owner->speed = owner->owner->steerInput;
     owner->force = 0.0f;
     ESSetForce(owner, out);
 }
@@ -568,14 +571,14 @@ void clActionShake::Step() {
     }
     accum += amp;
     KartItem_SetStrPcbIntensityFromSpeed(owner->owner, accum);
-    owner->speed = owner->owner->spd0;
+    owner->speed = owner->owner->steerInput;
     owner->force = accum;
     ESSetForce(owner, out);
 }
 void clActionSplit::Step() {
     float k = 1000.0f;
     EffectSteering *s = owner;
-    float speed = s->owner->spd0;
+    float speed = s->owner->steerInput;
     int t = k * speed;
 
     if (t != 0) {
@@ -621,7 +624,7 @@ void clActionViscosity::Step() {
         value = v;
     }
     ESSetDamper(owner, value);
-    owner->speed = owner->owner->spd0;
+    owner->speed = owner->owner->steerInput;
     owner->force = 0.0f;
     ESSetForce(owner, out);
 }
@@ -631,13 +634,13 @@ void clActionVibrate::Step() {
         counter.cur = counter.start;
         counter.active = 1;
     }
-    owner->speed = owner->owner->spd0;
+    owner->speed = owner->owner->steerInput;
     ESSetVibration(owner, amp);
     owner->force = amp;
     ESSetForce(owner, 0.0f);
 }
 void clActionLock::Step() {
-    owner->speed = owner->owner->spd0 - offset;
-    owner->force = owner->owner->spd0 - offset;
+    owner->speed = owner->owner->steerInput - offset;
+    owner->force = owner->owner->steerInput - offset;
     KartItem_SetStrPcbIntensityFromSpeed(owner->owner, -offset);
 }

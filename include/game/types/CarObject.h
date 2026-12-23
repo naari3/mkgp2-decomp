@@ -30,7 +30,7 @@ struct CarObject {
     /* 0x018 */ int ccClass;  /* 0..2 = 50/100/150cc */
     /* 0x01C */ int kartType;  /* 0 normal or gold, 1 original, 2 original enhanced (GetKartParamBlock) */
     /* 0x020 */ unsigned char isPlayer;  /* a human kart: drives the steering feedback (StrPcb) */
-    /* 0x021 */ unsigned char flag21;
+    /* 0x021 */ unsigned char keepWheelState;  /* constructor flag: leave the steering wheel feedback alone on create and destroy */
     /* 0x022 */ char pad_022[0x2];
     /* 0x024 */ struct KartAudioChannel *audio;
     /* 0x028 */ struct KartMovement *movement;  /* kart physics */
@@ -49,47 +49,47 @@ struct CarObject {
     /* 0x05C */ struct CollisionObject *probe5c;
     /* 0x060 */ float worldMatrix[12];  /* KartMovement::orientation transposed to 4x3 */
     /* 0x090 */ Vec3 position;  /* copied from the orientation's translation row */
-    /* 0x09C */ float spd0;  /* the three inputs passed to KartMovement_PhysicsStep */
-    /* 0x0A0 */ float spd1;
-    /* 0x0A4 */ float spd2;
-    /* 0x0A8 */ unsigned char gateA8;
+    /* 0x09C */ float steerInput;  /* CarObject_ApplyInput: steering, accelerator, brake, passed to KartMovement_PhysicsStep */
+    /* 0x0A0 */ float accelInput;
+    /* 0x0A4 */ float brakeInput;
+    /* 0x0A8 */ unsigned char raceStarted;  /* the start signal has gone; the rocket start is judged when it turns on */
     /* 0x0A9 */ char pad_0A9[0x3];
     /* 0x0AC */ float progressSnap;
-    /* 0x0B0 */ unsigned char boostArmedB0;
-    /* 0x0B1 */ unsigned char perfectGateB1;
+    /* 0x0B0 */ unsigned char hopping;  /* a hop (InputCmd jump) is in the air; landing with it set starts a drift */
+    /* 0x0B1 */ unsigned char drifting;  /* a drift is running; ends at a wall or when the kart lines up with its velocity */
     /* 0x0B2 */ char pad_0B2[0x2];
-    /* 0x0B4 */ float boostTimer;
-    /* 0x0B8 */ float airTimerB8;
-    /* 0x0BC */ float airCapBC;
-    /* 0x0C0 */ int timerC0;
-    /* 0x0C4 */ int timerC4;
+    /* 0x0B4 */ float driftTime;  /* seconds of the current drift (5 s or more counts in the title stats) */
+    /* 0x0B8 */ float airTime;  /* seconds airborne */
+    /* 0x0BC */ float airTimeLimit;  /* past it the fall speed cap rises from 35 to 80 */
+    /* 0x0C0 */ int wallHitCooldown;  /* frames until a wall hit plays its sound again */
+    /* 0x0C4 */ int kartHitCooldown;  /* frames until a kart bump counts again in the rank log */
     /* 0x0C8 */ int coinCount;
-    /* 0x0CC */ float smoothBonusCC;
-    /* 0x0D0 */ int aiTimerD0;
+    /* 0x0CC */ float coinBonusSmoothed;  /* the coin speed bonus, eased toward its target */
+    /* 0x0D0 */ int itemHitCooldown;  /* frames after an item hit in which no other item hits */
     /* 0x0D4 */ unsigned char physicsOn;  /* CarObject_FrameUpdate runs the physics step only while set (1 after construction) */
-    /* 0x0D5 */ unsigned char flagD5;
+    /* 0x0D5 */ unsigned char rocketStart;  /* accelerated in the window before the start: boost at the signal */
     /* 0x0D6 */ char pad_0D6[0x2];
-    /* 0x0D8 */ int aiTimer;
-    /* 0x0DC */ unsigned char driftFlagDC;
+    /* 0x0D8 */ int startFrames;  /* frames since the start lakitu dropped, before the signal */
+    /* 0x0DC */ unsigned char boosting;  /* a speed boost (CarObject_ApplyDriftBoost) runs */
     /* 0x0DD */ char pad_0DD[0x3];
-    /* 0x0E0 */ int boostCounterE0;
-    /* 0x0E4 */ float decayE4;
-    /* 0x0E8 */ float inputE8;
+    /* 0x0E0 */ int boostBlend;  /* KartMovement_UpdateBoostVisualBlend state (game mode 2) */
+    /* 0x0E4 */ float rumbleSign;  /* +-1: the wheel shake direction on rough ground, flipped each time */
+    /* 0x0E8 */ float shownSteering;  /* steering the driver model shows */
     /* 0x0EC */ int unkEC;
-    /* 0x0F0 */ int prevSyncF0;
-    /* 0x0F4 */ unsigned char inWarpF4;
+    /* 0x0F0 */ int prevRank;  /* rank last frame: dropping a place sets item bus bit 31 */
+    /* 0x0F4 */ unsigned char inWarpZone;
     /* 0x0F5 */ char pad_0F5[0x3];
-    /* 0x0F8 */ int slowTimerF8;
-    /* 0x0FC */ unsigned char fellOffFC;
+    /* 0x0F8 */ int rumbleCooldown;  /* frames until the next wheel shake */
+    /* 0x0FC */ unsigned char fellOff;  /* KartItem_OnFallOffOrDeath */
     /* 0x0FD */ unsigned char coinSePending;  /* CoinEvent_PlayResultSE clears it */
-    /* 0x0FE */ unsigned char coinBonusEnabledFE;
-    /* 0x0FF */ unsigned char renderGateFF;
+    /* 0x0FE */ unsigned char coinBonusEnabled;  /* the coin bonus is passed to the movement */
+    /* 0x0FF */ unsigned char coinJumpEnabled;  /* the final-lap coin jump flasher (CoinJumpFlasher_Toggle) */
     /* 0x100 */ int unk100;
     /* 0x104 */ void *itemSelect;  /* the kart's ItemSelect (VS mode links them after creation) */
     /* 0x108 */ unsigned char autoDrive;  /* the extra kart of the attract demo drives itself (no path, slot 4, game mode 1) */
     /* 0x109 */ unsigned char resultSePlayed;  /* CoinEvent_PlayResultSE sets it */
     /* 0x10A */ char pad_10A[0x2];
-    /* 0x10C */ float driftTimer10C;
+    /* 0x10C */ float engineVolume;  /* engine sound level; a boost raises it, it settles back to 0.78 */
     /* 0x110 */ float postFxU;
     /* 0x114 */ float postFxV;
 #ifdef __cplusplus

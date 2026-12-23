@@ -1,4 +1,5 @@
 #include "game/ConfettiField.h"
+#include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
@@ -608,7 +609,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
     sync = 0;
     if (slot->enabled) {
         switch (g_gameMode) {
-        case 0:
+        case GAMEMODE_GP:
             if (playerActive) {
                 if (cup >= 1 && cup <= 8 && round >= 0 && round <= 7) {
                     item = CardReward_GetItem();
@@ -638,7 +639,7 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
                 SetTableVariant(1);
             }
             break;
-        case 2:
+        case GAMEMODE_VS:
             if (kart >= 0 && kart <= 3) {
                 item = SyncSlot_GetRecv()->item;
                 if (item <= 0 || item >= 0x115) {
@@ -837,7 +838,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
             tm.color = ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | (a & 0xFF);
         } else {
             float ka = 255.0f * col[3];
-            tm.color = __rlwimi(-0x100, (unsigned char)(int)(ka * alpha), 0, 24, 31);
+            tm.color = 0xFFFFFF00 | (unsigned char)(int)(ka * alpha);
         }
         tm.font = 1;
         TexMgr_SetPos(&tm, 287.0f, 395.0f);
@@ -857,7 +858,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
         }
         tm.font = 1;
         TexMgr_SetPos(&tm, 44.0f, 325.0f);
-        tm.color = __rlwimi(-0x100, (unsigned char)(int)(255.0f * alpha), 0, 24, 31);
+        tm.color = 0xFFFFFF00 | (unsigned char)(int)(255.0f * alpha);
         TextRenderer_Draw(ctx, &tm, 0);
     } else {
         Draw2D_TextF1Alpha(0, 44.0f, 325.0f, alpha, GetTextureByIdAndLang(0x4E, -1), Chara_GetName(slot->character, -1));
@@ -1146,7 +1147,7 @@ void clCSSceneAccolade::Draw()
             }
             portrait = 0x2B00;
             voice = 0x1ECD;
-            if (g_gameMode == 0) {
+            if (g_gameMode == GAMEMODE_GP) {
                 ok = FaceEffect_GetRes(&portrait, &voice, &extra, slot->slot, slot->character, 0);
             } else {
                 ok = FaceEffect_GetSlotRes(&portrait, &voice, &extra, slot->slot, slot->character);

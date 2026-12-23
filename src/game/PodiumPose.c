@@ -128,7 +128,6 @@ extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 }
 
 
-extern "C" const volatile float lbl_806D7A88;
 
 static inline unsigned char JObjMtxIsDirty(HSD_JObj *jobj) {
     unsigned char result;

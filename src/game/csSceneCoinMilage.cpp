@@ -923,6 +923,8 @@ void ItemWnd::Open() {
     }
     }
 }
+/* fakematch (pragma): opt_propagation off opt_lifetimes off only around this function; the target
+ * does not come out without it. natural: the same code without the pragma. */
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 void ItemWnd::ShowItem() {
@@ -1822,11 +1824,9 @@ clGetCoinSum::clGetCoinSum() : value(0), spr(new Sprite(0x13F, 1, 0)) {
     text.font = 1;
     text.advance = (-4.0f);
     TexMgr_SetScale(&text, 0.8f, 0.8f);
-    glow[0].resId = 0x1ECD;
-    glow[1].resId = 0x1ECD;
-    glow[2].resId = 0x1ECD;
-    glow[3].resId = 0x1ECD;
-    glow[4].resId = 0x1ECD;
+    for (int i = 0; i < 5; i++) {
+        glow[i].resId = 0x1ECD;
+    }
 }
 void clCSSceneCoinMilage::StateSum() {
     bool pressed = GetInput()->held == 1;

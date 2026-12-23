@@ -256,8 +256,6 @@ int WarpZone_FindContaining(WarpDashMgr *mgr, float x, float y, float z);
 void WarpDashMgr_Cleanup(void);
 WarpDashMgr *WarpDashMgr_GetInstance(unsigned char id);
 WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char course, unsigned char reverse, unsigned char id);
-void *Free_IfOwnedShort(void *p, short flag);
-void WarpAutoRun_Init(WarpAutoRun *self, unsigned char mgrId);
 int DashZone_ProcessAutoRun(WarpAutoRun *self, float x, float y, float z, float yaw);
 int WarpAutoRun_GetParam(WarpAutoRun *self, float *vx, float *vy, float *vz, float *yaw);
 void WarpAutoRun_OnEnter(WarpAutoRun *self, float f1, float f2, float f3, float f4, float vx, float vy, float vz);
@@ -377,27 +375,26 @@ extern "C" WarpDashMgr *WarpDashMgr_GetOrCreate(int cup, unsigned char course, u
     return g_warpDashMgrs[id != 0];
 }
 
-void *Free_IfOwnedShort(void *p, short flag) {
-    if (p != 0 && flag > 0) {
-        MemoryManager_TimedFree(p);
-    }
-    return p;
-}
+extern "C++" WarpAutoRun::~WarpAutoRun() {}
 
-/* fakematch (scheduling 601): the target keeps the zero-float load between
- * the two r0 constants, which only the 601 scheduling model reproduces.
- * Natural code: the same body without the pragma. Retried 2026-12-04: the
- * natural body differs under GC/2.6, 1.3.2, 2.0, 2.5 and 2.7 alike. */
+/* fakematch (scheduling 603): the target keeps the zero-float load between
+ * the two r0 constants (`li r0,0; lfs; stw; li r0,-1`); the default model
+ * loads both integers first, in r5 and r0. Natural code: the same body
+ * without the pragma. Retried 2026-12-04: the natural body differs under
+ * GC/2.6, 1.3.2, 2.0, 2.5 and 2.7 alike. 2026-12-23: also with an
+ * initializer list, the zero as a local or an inline's parameter, and all
+ * 120 statement orders that start with `state`; the 603 model on the whole
+ * file breaks six other functions (docs/thread_tips.md). */
 #pragma push
-#pragma scheduling 601
-void WarpAutoRun_Init(WarpAutoRun *self, unsigned char mgrId) {
-    self->state = 0;
-    self->zone = -1;
-    self->timer = 0.0f;
-    self->mgrId = mgrId;
-    self->vel.x = 0.0f;
-    self->vel.y = 0.0f;
-    self->vel.z = 0.0f;
+#pragma scheduling 603
+extern "C++" WarpAutoRun::WarpAutoRun(bool id) {
+    state = 0;
+    zone = -1;
+    timer = 0.0f;
+    mgrId = id;
+    vel.x = 0.0f;
+    vel.y = 0.0f;
+    vel.z = 0.0f;
 }
 #pragma pop
 
