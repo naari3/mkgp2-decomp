@@ -8,6 +8,7 @@
  * through their part's view type.
  */
 #include "game/sprite/Sprite.h"
+#include "game/GameIds.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/c_region.h"
 #include "game/types/PlayerData.h"
@@ -100,21 +101,21 @@ CupCourseEntry *CupCourse_GetRoundEntry(int round) {
     if (round == -1) {
         round = g_roundIndex;
     }
-    if (g_cupId == 7) {
+    if (g_cupId == CUP_YI) {
         cup = 0;
-    } else if (g_cupId == 1) {
+    } else if (g_cupId == CUP_MR) {
         cup = 1;
-    } else if (g_cupId == 8) {
+    } else if (g_cupId == CUP_DN) {
         cup = 2;
-    } else if (g_cupId == 2) {
+    } else if (g_cupId == CUP_DK) {
         cup = 3;
-    } else if (g_cupId == 3) {
+    } else if (g_cupId == CUP_WC) {
         cup = 4;
-    } else if (g_cupId == 4) {
+    } else if (g_cupId == CUP_PC) {
         cup = 5;
-    } else if (g_cupId == 5) {
+    } else if (g_cupId == CUP_KP) {
         cup = 6;
-    } else if (g_cupId == 6) {
+    } else if (g_cupId == CUP_RB) {
         cup = 7;
     } else {
         cup = 0;
@@ -309,10 +310,10 @@ ProcessSystemTick(0);
 if (g_continueChosen) {
 if (g_continueAsBattleGuest) {
 CourseEnsureInput();
-if (CountPeersWithRole(-1)==1) { SetLocalPcbRole(0); g_gameMode=0; SetTimerModeEnabled(0); }
+if (CountPeersWithRole(-1)==1) { SetLocalPcbRole(0); g_gameMode=GAMEMODE_GP; SetTimerModeEnabled(0); }
 child=new clFlowClass;
-} else if (g_gameMode==2) {
-CourseEnsureInput(); g_gameMode=0;
+} else if (g_gameMode==GAMEMODE_VS) {
+CourseEnsureInput(); g_gameMode=GAMEMODE_GP;
 child=new clFlowClass;
 } else if (g_continueAfterGpClear) {
 CourseEnsureInput();
@@ -708,13 +709,13 @@ return 0;
 if (enable) {
 g_flowBannerState = 0;
 switch (g_gameMode) {
-case 1:
+case GAMEMODE_TA:
 g_flowBgSprite = new Sprite(0x199, 1, 0);
 break;
-case 2:
+case GAMEMODE_VS:
 g_flowBgSprite = new Sprite(0x198, 1, 0);
 break;
-case 0:
+case GAMEMODE_GP:
 default:
 g_flowBgSprite = new Sprite(0x197, 1, 0);
 break;
@@ -745,13 +746,13 @@ if (flag) {
 Sprite_SetupAnim((struct Sprite *)sprite, 0x1E2, 1, 0);
 } else {
 switch (g_gameMode) {
-case 1:
+case GAMEMODE_TA:
 Sprite_SetupAnim(g_flowBgSprite, 0x199, 1, 0);
 break;
-case 2:
+case GAMEMODE_VS:
 Sprite_SetupAnim(g_flowBgSprite, 0x198, 1, 0);
 break;
-case 0:
+case GAMEMODE_GP:
 default:
 Sprite_SetupAnim(g_flowBgSprite, 0x197, 1, 0);
 break;

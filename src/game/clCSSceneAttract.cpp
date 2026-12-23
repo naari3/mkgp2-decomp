@@ -22,6 +22,7 @@
  * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
  */
 #include "game/clstream/ClStream.h"
+#include "game/GameIds.h"
 #include "game/misc3d/Backup_Region.h"
 #include "game/HomingMarker.h"
 #include "game/clFlow.h"
@@ -2925,7 +2926,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     for (i = 0; i < 48; i++) {
         spriteOn[i] = 0;
     }
-    g_cupId = 8;
+    g_cupId = CUP_DN;
     g_longRoundFlag = 1;
     g_courseVariantIdx = 0;
     env = new CourseEnvironment;

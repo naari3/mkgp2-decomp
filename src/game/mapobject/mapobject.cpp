@@ -1,5 +1,6 @@
 #define CLMODELGROUP_DTOR
 #include "game/mapobject/mapobject.h"
+#include "game/GameIds.h"
 #include "game/types/ModelParam.h"
 #include "game/types/ZoneVisibility.h"
 #include "game/types/clModelMgr.h"
@@ -1509,7 +1510,7 @@ clModelMgr::clModelMgr(void *arg) {
     e = 0;
     scale = -50.0f;
     switch (g_cupId) {
-    case 1:
+    case CUP_MR:
         switch (g_courseVariantIdx) {
         case 0:
             if (g_longRoundFlag == 0) {
@@ -1534,14 +1535,14 @@ clModelMgr::clModelMgr(void *arg) {
             break;
         }
         break;
-    case 2:
+    case CUP_DK:
         if (g_longRoundFlag == 0) {
             e = sCup2Short;
         } else {
             e = sCup2Long;
         }
         break;
-    case 3:
+    case CUP_WC:
         switch (g_courseVariantIdx) {
         case 0:
             if (g_longRoundFlag == 0) {
@@ -1566,8 +1567,8 @@ clModelMgr::clModelMgr(void *arg) {
             break;
         }
         break;
-    case 4:
-        if (g_gameMode != 0) {
+    case CUP_PC:
+        if (g_gameMode != GAMEMODE_GP) {
             if (g_longRoundFlag == 0) {
                 e = sCup4ModeShort;
             } else if (g_reverseRoundFlag == 0) {
@@ -1616,7 +1617,7 @@ clModelMgr::clModelMgr(void *arg) {
             }
         }
         break;
-    case 5:
+    case CUP_KP:
         if (g_longRoundFlag == 0) {
             if (g_reverseRoundFlag == 0) {
                 e = sCup5Short;
@@ -1631,7 +1632,7 @@ clModelMgr::clModelMgr(void *arg) {
             }
         }
         break;
-    case 6:
+    case CUP_RB:
         switch (g_courseVariantIdx) {
         case 0:
             if (g_longRoundFlag == 0) {
@@ -1696,7 +1697,7 @@ clModelMgr::clModelMgr(void *arg) {
         }
         scale = -20.0f;
         break;
-    case 14:
+    case CUP_RB_CHALLENGE:
         e = sCup6Course2Short;
         break;
     }

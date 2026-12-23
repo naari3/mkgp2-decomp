@@ -11,6 +11,7 @@
  * and vtable.
  */
 #include "game/miyazakishare/DListUtil.h"
+#include "game/GameIds.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/UV.h"
@@ -161,7 +162,7 @@ clSea::clSea() {
     name = 0;
     joint = 0;
     switch (g_cupId) {
-    case 1:
+    case CUP_MR:
         switch (g_courseVariantIdx) {
         case 0:
             name = sDayModel;
@@ -177,7 +178,7 @@ clSea::clSea() {
             break;
         }
         break;
-    case 9:
+    case CUP_MR_CHALLENGE:
         name = sDayModel;
         joint = sDayJoint;
         break;

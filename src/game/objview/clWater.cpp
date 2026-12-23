@@ -14,6 +14,7 @@
  * emits the class names, RTTI, base list and vtable.
  */
 #include "game/miyazakishare/DListUtil.h"
+#include "game/GameIds.h"
 #include "game/types/clWater.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/Vec3.h"
@@ -202,13 +203,13 @@ clWater::clWater() {
     switch (g_cupId) {
     case 0:
         break;
-    case 1:
+    case CUP_MR:
         break;
-    case 3:
+    case CUP_WC:
         break;
-    case 4:
+    case CUP_PC:
         break;
-    case 2:
+    case CUP_DK:
         if (g_longRoundFlag == 0) {
             params = sPuddle;
             count = 1;
@@ -217,11 +218,11 @@ clWater::clWater() {
             count = 1;
         }
         break;
-    case 10:
+    case CUP_DK_CHALLENGE:
         params = sPuddle;
         count = 1;
         break;
-    case 8:
+    case CUP_DN:
         if (g_longRoundFlag == 1) {
             params = sDino;
             count = 1;

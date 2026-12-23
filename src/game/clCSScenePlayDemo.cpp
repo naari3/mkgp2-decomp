@@ -1,5 +1,6 @@
 #define CLSCENEINTERFACE_WEAK_TABLE
 #include "game/types/WeatherSystem.h"
+#include "game/GameIds.h"
 #include "game/types/clCarObject.h"
 #include "game/Scene_80164614Private.h"
 #include "game/types/LakituStart.h"
@@ -347,8 +348,8 @@ DemoRace::DemoRace(void *desc, int record) {
     *HSD_RandSeedPtr = 1;
     random = RandSeedDebug_SetEnable(0);
     SetTimerModeEnabled(1);
-    g_gameMode = 0;
-    g_ccClass = 0;
+    g_gameMode = GAMEMODE_GP;
+    g_ccClass = CCCLASS_50;
     g_cupId = demoEntries[index].cup;
     g_longRoundFlag = demoEntries[index].round;
     SetReverseRoundFlag(demoEntries[index].reverse);
@@ -418,7 +419,7 @@ DemoRace::DemoRace(void *desc, int record) {
     g_raceCamera = shadow;
     RankingTable_Init(GetRaceContextPtr());
     ProcessSystemTick(0);
-    if (g_cupId == 6 && g_roundIndex == 0) SoundDriver_GetOrCreate(0);
+    if (g_cupId == CUP_RB && g_roundIndex == 0) SoundDriver_GetOrCreate(0);
     else SoundDriver_GetOrCreate(GetCourseBgmEntry());
     ProcessSystemTick(0);
     CoinSystem_Init(0, 2);
@@ -495,14 +496,14 @@ DemoRace::DemoRace(void *desc, int record) {
     SetResourceLoadingFlag(1);
     g_raceFrameCounterLo2digits = 0;
     switch (g_cupId) {
-    case 1: PreloadEffectResources(1); break;
-    case 2: PreloadEffectResources(2); break;
-    case 3: PreloadEffectResources(3); break;
-    case 4: PreloadEffectResources(4); break;
-    case 5: PreloadEffectResources(5); break;
-    case 6: PreloadEffectResources(6); break;
-    case 7: PreloadEffectResources(7); break;
-    case 8: PreloadEffectResources(8); break;
+    case CUP_MR: PreloadEffectResources(1); break;
+    case CUP_DK: PreloadEffectResources(2); break;
+    case CUP_WC: PreloadEffectResources(3); break;
+    case CUP_PC: PreloadEffectResources(4); break;
+    case CUP_KP: PreloadEffectResources(5); break;
+    case CUP_RB: PreloadEffectResources(6); break;
+    case CUP_YI: PreloadEffectResources(7); break;
+    case CUP_DN: PreloadEffectResources(8); break;
     }
     ProcessSystemTick(0);
     PreloadEffectResources(9);
