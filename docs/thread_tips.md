@@ -7650,6 +7650,14 @@ stale or RISKY after at_label_remap plus a put-back of dropped keys, and
 applied the dry-run mapping to the json by text (no json.dump). Units
 without a json section print STALE too; that is their normal state.
 
+The data keys (`@N -> lbl_/jumptable_/string names`) go stale the same way
+and the sha does not catch them either. `python3 -I tools/data_key_check.py`
+looks each name up in main.elf (address from its suffix or symbols.txt) and,
+with `--write`, moves a key to the unit's unnamed @M at that address. On 12-23
+it moved about 300 keys over 50 units; repeat build + check until nothing is
+fixable, then run extab_renumber on the changed units. Do not move a key
+whose name is already at its address: a .sdata2 literal can change size.
+
 ## Free functions left as they are, and why (lane 2, 12-23)
 
 - NamCamTexture_ctor/Restore: defined in a C region of clTPLLoad.cpp; the
