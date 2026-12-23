@@ -3,8 +3,8 @@
 
 struct LObjScene;
 
-/* A scene archive with its lights (0x28 bytes): SceneModel_Init is the
- * constructor (path, chain the lights), LObjList_Destroy the destructor. */
+/* A scene archive with its lights (0x28 bytes); the constructor takes the
+ * path and whether to chain the lights. */
 typedef struct LObjList LObjList;
 struct LObjList {
     /* 0x000 */ void *archive;

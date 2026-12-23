@@ -1944,7 +1944,6 @@
   },
   "src/game/clFlowKart_Init.c": {
     "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__ct__8LObjListFPCcUc": "SceneModel_Init",
     "__ct__8FKDriverFiiPfiii": "KartDriver_New_Full",
     "__ct__11TextManagerFv": "TexMgr_Init",
     "__nw__FUl": "Alloc",
@@ -2722,8 +2721,6 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__vt__13FlowSceneList": "FlowSceneList_vtable_804E533C",
     "__dt__14clFloatCounterFv": "TweenInterp_Dtor",
-    "__dt__8LObjListFv": "LObjList_Destroy",
-    "__ct__8LObjListFPCcUc": "SceneModel_Init",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__dt__21VHolder<10clNormal3D>Fv": "__dt__44TransitionModelOwnerT<19TransitionModelInit>Fv",
     "__RTTI__16clMnPedalSprTask": "global:data_804EC190_data_806D0208",
@@ -3039,7 +3036,6 @@
     "@389": "@eti_80024FD4"
   },
   "src/game/PodiumPose.c": {
-    "__ct__10SceneModelFPCci": "SceneModel_Init",
     "IsDone__17clCSPartsPlatformFv": "clCSPartsPlatform_IsDone",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -4171,7 +4167,6 @@
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__ct__6SprResFPc": "__ct__9TPLHolderFPCc",
-    "__ct__8LObjListFPCcUc": "SceneModel_Init",
     "insert__14SceneCacheListFRC14SceneCacheIterRC15SceneCacheEntry": "ObjList_Insert",
     "__ct__10RaceCameraFffiiPv": "__ct__8clShadowFffiiP8HSD_LObj",
     "__ct__16RaceInputManagerFv": "CourseEnvironment_Ctor",
@@ -5298,8 +5293,6 @@
     "__RTTI__Q210nsMenuUtil10clMenuNode": "global:clFlowBtPlease_data_806CFE88",
     "__ct__15RankingFlowListFv": "DoublyLinkedList_Init",
     "__dt__15RankingFlowListFv": "__dt__Q23std80list<PQ210nsMenuUtil10clMenuNode,Q23std38allocator<PQ210nsMenuUtil10clMenuNode>>Fv",
-    "__ct__8LObjListFPCcUc": "SceneModel_Init",
-    "__dt__8LObjListFv": "LObjList_Destroy",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
     "__ct__13RankingDriverFiiPA4_fiii": "KartDriver_New_Full",
@@ -7353,7 +7346,6 @@
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__ct__11TextManagerFv": "TexMgr_Init",
     "__dt__11TextManagerFv": "TextManager_Dtor",
-    "__ct__8LObjListFPCcUc": "SceneModel_Init",
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
     "@495": "clFlowChara",
     "@497": "lbl_8039B1C8",
@@ -11175,7 +11167,6 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
-    "__ct__8LObjListFPCcUc": "SceneModel_Init",
     "__ct__12ResultDriverFiiPfiii": "KartDriver_New_Full",
     "__RTTI__16clSceneInterface": "global:data_8048FE08_data_806CF8D8",
     "__RTTI__15clCSSceneEnding": "global:__RTTI__15clCSSceneEnding",
@@ -11458,8 +11449,6 @@
     "@55": "@eti_80020E94"
   },
   "src/game/LObjList.cpp": {
-    "__ct__8LObjListFPCcUc": "SceneModel_Init",
-    "__dt__8LObjListFv": "LObjList_Destroy",
     "@16": "@etb_80008360",
     "@17": "@eti_800212C0",
     "@38": "@etb_80008368",
