@@ -485,12 +485,12 @@ extern "C" KeyTable g_kanaMarkTables[4];
 /* 0x154: card name entry keyboard (main flow +0x14). */
 /* .rodata 0x80399870..0x8039A300: the tables this TU defines, in address order. */
 extern "C" {
-extern char lbl_806D9988[];
-extern char lbl_806D998C[];
-extern char lbl_806D9994[];
-extern char lbl_806D999C[];
-extern char lbl_806D99A4[];
-extern char lbl_806D99AC[];
+extern char g_cardCaptionBlank[];
+extern char g_cardCaptionPrice[];
+extern char g_cardCaptionMake[];
+extern char g_cardCaptionYes[];
+extern char g_cardCaptionNo[];
+extern char g_cardCaptionPlease[];
 }
 
 /* 8-aligned in the original: probably the first object of a TU */
@@ -517,56 +517,56 @@ struct CardFlowCaption {
     const char *line2;
 };
 extern "C" const CardFlowCaption g_cardFlowCaptionsJa[24] = {
-    { 0, 0x1CFB, lbl_806D9988, lbl_806D9988 },
-    { 0, 0x1D05, lbl_806D9988, lbl_806D9988 },
+    { 0, 0x1CFB, g_cardCaptionBlank, g_cardCaptionBlank },
+    { 0, 0x1D05, g_cardCaptionBlank, g_cardCaptionBlank },
     { 2, 0x1CFD, "カードを", "入れてください" },
-    { 1, 0x1D05, "持っていない", lbl_806D9988 },
+    { 1, 0x1D05, "持っていない", g_cardCaptionBlank },
     { 2, 0x1CFE, "コインを%d枚", "入れてください" },
-    { 1, 0x1D05, "作らない", lbl_806D9988 },
-    { 2, 0x1CFE, lbl_806D998C, "入れてください" },
-    { 1, 0x1D05, "作らない", lbl_806D9988 },
-    { 1, 0x1CFB, lbl_806D9994, lbl_806D9988 },
-    { 1, 0x1D05, "作らない", lbl_806D9988 },
-    { 1, 0x1D03, "更新する", lbl_806D9988 },
-    { 1, 0x1D05, "更新しない", lbl_806D9988 },
-    { 1, 0x1D03, "書きかえる", lbl_806D9988 },
-    { 1, 0x1D05, "書きかえない", lbl_806D9988 },
-    { 2, 0x1D02, "コンティニュー", lbl_806D999C },
-    { 2, 0x1D05, "コンティニュー", lbl_806D99A4 },
-    { 1, 0x1D02, "対戦する", lbl_806D9988 },
-    { 1, 0x1D05, "対戦しない", lbl_806D9988 },
-    { 0, 0x1D01, lbl_806D9988, lbl_806D9988 },
-    { 0, 0x1D07, lbl_806D9988, lbl_806D9988 },
-    { 1, 0x1D03, "書きかえる", lbl_806D9988 },
-    { 1, 0x1D05, "書きかえない", lbl_806D9988 },
-    { 1, 0x1CFF, "記録する", lbl_806D9988 },
-    { 1, 0x1D05, "記録しない", lbl_806D9988 },
+    { 1, 0x1D05, "作らない", g_cardCaptionBlank },
+    { 2, 0x1CFE, g_cardCaptionPrice, "入れてください" },
+    { 1, 0x1D05, "作らない", g_cardCaptionBlank },
+    { 1, 0x1CFB, g_cardCaptionMake, g_cardCaptionBlank },
+    { 1, 0x1D05, "作らない", g_cardCaptionBlank },
+    { 1, 0x1D03, "更新する", g_cardCaptionBlank },
+    { 1, 0x1D05, "更新しない", g_cardCaptionBlank },
+    { 1, 0x1D03, "書きかえる", g_cardCaptionBlank },
+    { 1, 0x1D05, "書きかえない", g_cardCaptionBlank },
+    { 2, 0x1D02, "コンティニュー", g_cardCaptionYes },
+    { 2, 0x1D05, "コンティニュー", g_cardCaptionNo },
+    { 1, 0x1D02, "対戦する", g_cardCaptionBlank },
+    { 1, 0x1D05, "対戦しない", g_cardCaptionBlank },
+    { 0, 0x1D01, g_cardCaptionBlank, g_cardCaptionBlank },
+    { 0, 0x1D07, g_cardCaptionBlank, g_cardCaptionBlank },
+    { 1, 0x1D03, "書きかえる", g_cardCaptionBlank },
+    { 1, 0x1D05, "書きかえない", g_cardCaptionBlank },
+    { 1, 0x1CFF, "記録する", g_cardCaptionBlank },
+    { 1, 0x1D05, "記録しない", g_cardCaptionBlank },
 };
 extern "C" const CardFlowCaption g_cardFlowCaptionsEn[24] = {
-    { 0, 0x1CFB, lbl_806D9988, lbl_806D9988 },
-    { 0, 0x1D05, lbl_806D9988, lbl_806D9988 },
-    { 2, 0x1CFD, lbl_806D99AC, "insert card" },
-    { 0, 0x1D05, lbl_806D9988, lbl_806D9988 },
+    { 0, 0x1CFB, g_cardCaptionBlank, g_cardCaptionBlank },
+    { 0, 0x1D05, g_cardCaptionBlank, g_cardCaptionBlank },
+    { 2, 0x1CFD, g_cardCaptionPlease, "insert card" },
+    { 0, 0x1D05, g_cardCaptionBlank, g_cardCaptionBlank },
     { 2, 0x1CFE, "Please insert", "%d coin(s)" },
-    { 0, 0x1D05, lbl_806D9988, lbl_806D9988 },
+    { 0, 0x1D05, g_cardCaptionBlank, g_cardCaptionBlank },
     { 2, 0x1CFE, "Please insert", "%d coin(s)" },
-    { 0, 0x1D05, lbl_806D9988, lbl_806D9988 },
-    { 0, 0x1CFB, lbl_806D9988, lbl_806D9988 },
-    { 0, 0x1D05, lbl_806D9988, lbl_806D9988 },
-    { 0, 0x1D03, lbl_806D9988, lbl_806D9988 },
-    { 0, 0x1D05, lbl_806D9988, lbl_806D9988 },
-    { 0, 0x1D03, lbl_806D9988, lbl_806D9988 },
-    { 0, 0x1D05, lbl_806D9988, lbl_806D9988 },
-    { 0, 0x1D02, lbl_806D9988, lbl_806D9988 },
-    { 0, 0x1D05, lbl_806D9988, lbl_806D9988 },
-    { 0, 0x1D02, lbl_806D9988, lbl_806D9988 },
-    { 0, 0x1D05, lbl_806D9988, lbl_806D9988 },
-    { 0, 0x1D01, lbl_806D9988, lbl_806D9988 },
-    { 0, 0x1D07, lbl_806D9988, lbl_806D9988 },
-    { 0, 0x1D03, lbl_806D9988, lbl_806D9988 },
-    { 0, 0x1D05, lbl_806D9988, lbl_806D9988 },
-    { 0, 0x1CFF, lbl_806D9988, lbl_806D9988 },
-    { 0, 0x1D05, lbl_806D9988, lbl_806D9988 },
+    { 0, 0x1D05, g_cardCaptionBlank, g_cardCaptionBlank },
+    { 0, 0x1CFB, g_cardCaptionBlank, g_cardCaptionBlank },
+    { 0, 0x1D05, g_cardCaptionBlank, g_cardCaptionBlank },
+    { 0, 0x1D03, g_cardCaptionBlank, g_cardCaptionBlank },
+    { 0, 0x1D05, g_cardCaptionBlank, g_cardCaptionBlank },
+    { 0, 0x1D03, g_cardCaptionBlank, g_cardCaptionBlank },
+    { 0, 0x1D05, g_cardCaptionBlank, g_cardCaptionBlank },
+    { 0, 0x1D02, g_cardCaptionBlank, g_cardCaptionBlank },
+    { 0, 0x1D05, g_cardCaptionBlank, g_cardCaptionBlank },
+    { 0, 0x1D02, g_cardCaptionBlank, g_cardCaptionBlank },
+    { 0, 0x1D05, g_cardCaptionBlank, g_cardCaptionBlank },
+    { 0, 0x1D01, g_cardCaptionBlank, g_cardCaptionBlank },
+    { 0, 0x1D07, g_cardCaptionBlank, g_cardCaptionBlank },
+    { 0, 0x1D03, g_cardCaptionBlank, g_cardCaptionBlank },
+    { 0, 0x1D05, g_cardCaptionBlank, g_cardCaptionBlank },
+    { 0, 0x1CFF, g_cardCaptionBlank, g_cardCaptionBlank },
+    { 0, 0x1D05, g_cardCaptionBlank, g_cardCaptionBlank },
 };
 /* The default card names, per character: katakana for this build, then the
  * full-width Latin ones isJapanese() picks elsewhere. */

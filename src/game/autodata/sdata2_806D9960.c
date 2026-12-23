@@ -68,18 +68,18 @@ const float lbl_806D997C = 3.0f;
 const float lbl_806D9980[2] = {
     -1.0f, 0.0f
 };
-const char lbl_806D9988[] = " ";
+const char g_cardCaptionBlank[] = " ";
 /* text only: a string pool (strings back to back, the code points into it) */
-const char lbl_806D998C[8] =
+const char g_cardCaptionPrice[8] =
     "%d00円";
 /* Shift-JIS text */
-const char lbl_806D9994[8] = "作る";
+const char g_cardCaptionMake[8] = "作る";
 /* Shift-JIS text */
-const char lbl_806D999C[8] = "する";
-const lbl_806D99A4_Pool lbl_806D99A4 = {
+const char g_cardCaptionYes[8] = "する";
+const lbl_806D99A4_Pool g_cardCaptionNo = {
     "しない"
 };
-const char lbl_806D99AC[] = "Please";
+const char g_cardCaptionPlease[] = "Please";
 const lbl_806D99B4_Pool lbl_806D99B4 = {
     "マリオ"
 };
