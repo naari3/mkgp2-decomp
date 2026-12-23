@@ -126,7 +126,7 @@ static inline unsigned char HSD_JObjMtxIsDirty(HSD_JObj *jobj)
         __assert("jobj.h", 0x25D, "jobj");
     }
     result = 0;
-    if (!(jobj->flags & 0x00800000) && (jobj->flags & 0x40)) {
+    if (!(jobj->flags & JOBJ_USER_DEFINED_MTX) && (jobj->flags & JOBJ_MTX_DIRTY)) {
         result = 1;
     }
     return result;
@@ -1621,8 +1621,6 @@ int KartReaction_Rear(KartDriver *self) {
 }
 
 struct HSD_JObj;
-struct ItemEffectBus;
-struct KartHelper;
 typedef float Mtx[3][4];
 extern float (*KartDriver_GetJointByIdx_p6(KartDriver *self, int idx))[4];
 static inline float (*KartDriver_GetRootMtx(KartDriver *self))[4] {
@@ -1671,7 +1669,7 @@ static inline unsigned char HSD_JObjMtxIsDirty_p8(HSD_JObj *jobj) {
         __assert("jobj.h", 0x25D, "jobj");
     }
     result = 0;
-    if (!(jobj->flags & 0x00800000) && (jobj->flags & 0x40)) {
+    if (!(jobj->flags & JOBJ_USER_DEFINED_MTX) && (jobj->flags & JOBJ_MTX_DIRTY)) {
         result = 1;
     }
     return result;
@@ -1735,9 +1733,6 @@ float (*KartDriver_GetJointByIdx_p8(KartDriver *driver, int idx))[4] {
     return 0;
 }
 
-struct HSD_JObj;
-struct ItemEffectBus;
-struct KartHelper;
 void *KartDriver_GetKartRootMtx(KartDriver *self) {
     if (self->model == 0 || self->driver == 0) {
         return 0;
@@ -1745,9 +1740,6 @@ void *KartDriver_GetKartRootMtx(KartDriver *self) {
     return self->model->GetJObjLocalMatrix();
 }
 
-struct HSD_JObj;
-struct ItemEffectBus;
-struct KartHelper;
 extern void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 static inline int HSD_JObjMtxIsDirty_i(HSD_JObj *jobj) {
     unsigned char result;
@@ -1755,7 +1747,7 @@ static inline int HSD_JObjMtxIsDirty_i(HSD_JObj *jobj) {
         __assert("jobj.h", 0x25d, "jobj");
     }
     result = 0;
-    if (!(jobj->flags & 0x00800000) && (jobj->flags & 0x40)) {
+    if (!(jobj->flags & JOBJ_USER_DEFINED_MTX) && (jobj->flags & JOBJ_MTX_DIRTY)) {
         result = 1;
     }
     return result;
@@ -1765,7 +1757,7 @@ static inline void HSD_JObjSetTranslateY(HSD_JObj *jobj, float y) {
         __assert("jobj.h", 0x3c6, "jobj");
     }
     jobj->translate.y = y;
-    if (!(jobj->flags & 0x02000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         if (jobj != 0 && !HSD_JObjMtxIsDirty_i(jobj)) {
             HSD_JObjSetMtxDirtySub(jobj);
         }
@@ -1783,9 +1775,6 @@ int KartDriver::SetWheel3TranslateY(float y) {
     return 1;
 }
 
-struct HSD_JObj;
-struct ItemEffectBus;
-struct KartHelper;
 int KartDriver::SetWheel2TranslateY(float y) {
     HSD_JObj *jobj;
     if (this->model == 0 || this->driver == 0) {
@@ -1798,9 +1787,6 @@ int KartDriver::SetWheel2TranslateY(float y) {
     return 1;
 }
 
-struct HSD_JObj;
-struct ItemEffectBus;
-struct KartHelper;
 int KartDriver::SetWheel1TranslateY(float y) {
     HSD_JObj *jobj;
     if (this->model == 0 || this->driver == 0) {
@@ -1813,9 +1799,6 @@ int KartDriver::SetWheel1TranslateY(float y) {
     return 1;
 }
 
-struct HSD_JObj;
-struct ItemEffectBus;
-struct KartHelper;
 int KartDriver::SetWheel0TranslateY(float y) {
     HSD_JObj *jobj;
     if (this->model == 0 || this->driver == 0) {
@@ -1828,18 +1811,15 @@ int KartDriver::SetWheel0TranslateY(float y) {
     return 1;
 }
 
-struct HSD_JObj;
-struct ItemEffectBus;
-struct KartHelper;
 static inline void HSD_JObjSetRotationY(HSD_JObj *jobj, float y) {
     if (!jobj) {
         __assert("jobj.h", 0x2b8, "jobj");
     }
-    if (jobj->flags & 0x20000) {
+    if (jobj->flags & JOBJ_USE_QUATERNION) {
         __assert("jobj.h", 0x2b9, KartDriver_InitFull_rodata_802EADBC);
     }
     jobj->rotate.y = y;
-    if (!(jobj->flags & 0x02000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         if (jobj != 0 && !HSD_JObjMtxIsDirty(jobj)) {
             HSD_JObjSetMtxDirtySub(jobj);
         }
@@ -1865,9 +1845,6 @@ int KartDriver::SetEulerY_4Joints_LastMirrored(float y) {
     return 1;
 }
 
-struct HSD_JObj;
-struct ItemEffectBus;
-struct KartHelper;
 static inline void HSD_JObjSetScaleUniform(HSD_JObj *jobj, float s) {
     if (!jobj) {
         __assert("jobj.h", 0x316, "jobj");
@@ -1875,7 +1852,7 @@ static inline void HSD_JObjSetScaleUniform(HSD_JObj *jobj, float s) {
     jobj->scale.x = s;
     jobj->scale.y = s;
     jobj->scale.z = s;
-    if (!(jobj->flags & 0x02000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         if (jobj != 0 && !HSD_JObjMtxIsDirty(jobj)) {
             HSD_JObjSetMtxDirtySub(jobj);
         }
@@ -1900,9 +1877,6 @@ int KartDriver_SetUniformScale_4Wheels(KartDriver *self, float s) {
     return 1;
 }
 
-struct HSD_JObj;
-struct ItemEffectBus;
-struct KartHelper;
 int KartDriver::TriggerSlotC3Action(float value) {
     if (this->model == 0 || this->driver == 0) {
         return 0;
@@ -1913,9 +1887,6 @@ int KartDriver::TriggerSlotC3Action(float value) {
     return 1;
 }
 
-struct HSD_JObj;
-struct ItemEffectBus;
-struct KartHelper;
 int KartDriver::AddTirePitch(float value) {
     if (this->model == 0 || this->driver == 0) {
         return 0;
@@ -1926,9 +1897,6 @@ int KartDriver::AddTirePitch(float value) {
     return 1;
 }
 
-struct HSD_JObj;
-struct ItemEffectBus;
-struct KartHelper;
 int KartDriver::AddTireSpin(float value) {
     if (this->model == 0 || this->driver == 0) {
         return 0;
@@ -1939,9 +1907,6 @@ int KartDriver::AddTireSpin(float value) {
     return 1;
 }
 
-struct HSD_JObj;
-struct ItemEffectBus;
-struct KartHelper;
 int KartDriver::SetTireYaw(float value) {
     if (this->model == 0 || this->driver == 0) {
         return 0;
@@ -1952,18 +1917,15 @@ int KartDriver::SetTireYaw(float value) {
     return 1;
 }
 
-struct HSD_JObj;
-struct ItemEffectBus;
-struct KartHelper;
 static inline void HSD_JObjSetRotationZ(HSD_JObj *jobj, float z) {
     if (!jobj) {
         __assert("jobj.h", 0x2cc, "jobj");
     }
-    if (jobj->flags & 0x20000) {
+    if (jobj->flags & JOBJ_USE_QUATERNION) {
         __assert("jobj.h", 0x2cd, KartDriver_InitFull_rodata_802EADBC);
     }
     jobj->rotate.z = z;
-    if (!(jobj->flags & 0x02000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         if (jobj != 0 && !HSD_JObjMtxIsDirty(jobj)) {
             HSD_JObjSetMtxDirtySub(jobj);
         }
@@ -1984,9 +1946,6 @@ int KartDriver::SetTirePitchAndPropeller(float pitch) {
     return 1;
 }
 
-struct HSD_JObj;
-struct ItemEffectBus;
-struct KartHelper;
 int KartDriver_SetRightTireStage(KartDriver *self, int value) {
     if (self->model == 0 || self->driver == 0) {
         return 0;
@@ -1997,9 +1956,6 @@ int KartDriver_SetRightTireStage(KartDriver *self, int value) {
     return 1;
 }
 
-struct HSD_JObj;
-struct ItemEffectBus;
-struct KartHelper;
 int KartDriver_SetLeftTireStage(KartDriver *self, int value) {
     if (self->model == 0 || self->driver == 0) {
         return 0;
@@ -2010,9 +1966,6 @@ int KartDriver_SetLeftTireStage(KartDriver *self, int value) {
     return 1;
 }
 
-struct HSD_JObj;
-struct ItemEffectBus;
-struct KartHelper;
 int KartDriver_SetTiresVisible(KartDriver *self, int value) {
     if (self->model == 0 || self->driver == 0) {
         return 0;
@@ -2033,9 +1986,6 @@ void *KartDriver_GetJObjRootIfReady(KartDriver *self) {
 
 #include "game/types/Vec.h"
 #include "game/ItemEffectBusPrivate.h"
-struct HSD_JObj;
-struct ItemEffectBus;
-struct KartHelper;
 extern void *GetCourseScene3D(void);
 extern void CObj_GetEyePosition(void *scene, Vec *out);
 extern void Object_GetJObjPositionVec(void *obj, Vec *out);
@@ -2164,7 +2114,7 @@ static inline float (*JointMatrix_p27(HSD_JObj *joint))[4] {
 static inline void SetJointY(HSD_JObj *joint, float value) {
     if (!joint) __assert("jobj.h", 0x3C6, "jobj");
     joint->translate.y = value;
-    if (!(joint->flags & 0x02000000) && joint && !MatrixDirty(joint))
+    if (!(joint->flags & JOBJ_MTX_INDEPEND_SRT) && joint && !MatrixDirty(joint))
         HSD_JObjSetMtxDirtySub(joint);
 }
 extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steering, float spin) {
@@ -2482,9 +2432,9 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
         steering = (float)bounce;
         HSD_JObj *joint = obj->barJoint;
         if (!joint) __assert("jobj.h", 0x2A4, "jobj");
-        if (joint->flags & 0x20000) __assert("jobj.h", 0x2A5, KartDriver_InitFull_rodata_802EADBC);
+        if (joint->flags & JOBJ_USE_QUATERNION) __assert("jobj.h", 0x2A5, KartDriver_InitFull_rodata_802EADBC);
         joint->rotate.x = (float)(0.017453292519943295 * steering);
-        if (!(joint->flags & 0x02000000) && joint && !MatrixDirty(joint)) HSD_JObjSetMtxDirtySub(joint);
+        if (!(joint->flags & JOBJ_MTX_INDEPEND_SRT) && joint && !MatrixDirty(joint)) HSD_JObjSetMtxDirtySub(joint);
     }
     if (obj->propellerJoint) obj->baseRotZ += 0.1f;
     if (obj->ponytailJoint && obj->ponytail) {
