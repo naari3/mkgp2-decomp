@@ -6473,3 +6473,22 @@ Kept as numbers for lack of a name source: cup 0 (collision file "grd"),
 g_roundIndex 0-7, SE ids (no name table in the DOL), item ids named "***".
 BGM (ClSound stream file table) and voice ids (RaceVoice file table) have
 names but live in lane 3's range.
+
+## Flags and state numbers (lane 1, 12-23)
+
+- `JOBJ_*` (all bits, sysdolphin names) live in game/types/HSD_JObj.h; the
+  game's own assert strings ("!(jobj->flags & JOBJ_USE_QUATERNION)") match.
+- ItemObject.h: `ITEM_STATE_SPAWN/ACTIVE/REACT/DONE` (state 0-3, the same in
+  every item tick) and `ITEM_STEP_SETUP/RUN` for the switches whose first
+  case sets up and falls into a case that only breaks. DrawEffect.h has
+  `DRAWEFFECT_STATE_SETUP/RUN` for the same idiom. Other step/subStep/mode
+  values differ per item and keep their numbers.
+- clResultInterface::State (result scene per state) and clRsContinue::Route
+  (scene per continue route) are class enums read off the scene each case
+  creates.
+- InputButtons.h names only the bits clInputJAMMA derives from the analog
+  inputs (steer past +-0.6, pedals past 0.7). The cabinet buttons (0x400,
+  0x800, 0x1000, ...) are cursor/decide in the test menus, but which JVS
+  button each is stays unproven, so they keep their numbers.
+- Applying: `ENUM_HDR=<struct header> python3 tools/enum_apply.py VAR PREFIX
+  FILES`; check each receiver's type (a file can have several `self` types).
