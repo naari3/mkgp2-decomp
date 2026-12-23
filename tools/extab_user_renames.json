@@ -10746,7 +10746,7 @@
     "@1179": "@etb_80007DA0",
     "@1180": "@eti_80020D20"
   },
-  "src/game/KartItem.c": {
+  "src/game/KartItem.cpp": {
     "#preserve_comment": "1",
     "__ct__6TireFXFiiPvPvPvPv": "KartTireFX_Ctor",
     "__ct__9AccessoryFP10KartDriver": "HomingMarker_ctor",

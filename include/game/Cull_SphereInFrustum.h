@@ -5,7 +5,7 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 struct Vec;
-struct Vec3f;
+#include "game/types/Vec3f.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -13,7 +13,7 @@ extern "C" {
 
 void Cull_BeginFrame(const float *, const void *);
 unsigned char Cull_SphereInFrustum(struct Vec *pos, float radius);
-unsigned char Cull_SphereVisible(struct Vec3f *, float);
+unsigned char Cull_SphereVisible(Vec3f *, float);
 unsigned char Cull_SphereVisibleEx(const struct Vec *p, struct Vec *out, float r);
 
 #ifdef __cplusplus

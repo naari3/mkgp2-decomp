@@ -279,7 +279,7 @@ game/LakituStart.cpp:
 	.sdata      start:0x806CEDB8 end:0x806CEDD8
 	.sdata2     start:0x806D2510 end:0x806D2540
 
-game/KartItem.c:
+game/KartItem.cpp:
 	extab       start:0x800060F0 end:0x80006698
 	extabindex  start:0x8001FD00 end:0x8001FFB8
 	.text       start:0x8003DCD4 end:0x80045EB8

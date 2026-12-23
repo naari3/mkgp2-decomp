@@ -8,7 +8,6 @@
  * not enough). */
 /* The kart driver's C++ member objects (KartDriver_InitFull constructs
  * them) are declared first, so the C parts below find the tags defined. */
-#pragma cplusplus on
 #include "game/HomingMarker.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/miyazakishare/DListUtil.h"
@@ -30,7 +29,7 @@ struct HUD36 { unsigned char opaque[36]; HUD36(); };
 #include "game/types/ItemUseStats.h"
 #include "game/types/KartHelper.h"
 #include "game/types/KartDriver.h"
-#pragma cplusplus reset
+extern "C" {
 
 #include "game/PathCursor.h"
 
@@ -902,8 +901,6 @@ int KartItem_CancelAndQueueDefault(KartDriver *kart) {
 }
 
 /* ---- KartDriver_InitFull (0x8003F77C) ---- */
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /* 31 TUs merged by tools/merge_tus.py, .text 0x8003f77c..0x80045950.
  * Each section is the preprocessed original TU with its names suffixed _pN
  * (tools/extab_user_renames.json maps the symbols back). */
@@ -1002,37 +999,37 @@ static char *mario_b_handle_dat[13][4] = {
     "mametch_b_tamb_r.dat"
 };
 static void *robo_mario_handle_dat[49] = {
-    "robo_mario_handle.dat",
-    "robo_mario_item_handle.dat",
-    "robo_mario_item_handle.dat",
+    (void *)"robo_mario_handle.dat",
+    (void *)"robo_mario_item_handle.dat",
+    (void *)"robo_mario_item_handle.dat",
     0,
     0,
-    "robo_mario_tamb_cen.dat",
-    "robo_mario_item_pa_tamb.dat",
-    "robo_mario_item_goo_tamb.dat",
+    (void *)"robo_mario_tamb_cen.dat",
+    (void *)"robo_mario_item_pa_tamb.dat",
+    (void *)"robo_mario_item_goo_tamb.dat",
     0,
     0,
-    "robo_mario_tamb_l.dat",
-    "robo_mario_item_pa_tamb_l.dat",
-    "robo_mario_item_goo_tamb_l.dat",
+    (void *)"robo_mario_tamb_l.dat",
+    (void *)"robo_mario_item_pa_tamb_l.dat",
+    (void *)"robo_mario_item_goo_tamb_l.dat",
     0,
     0,
-    "robo_mario_tamb_r.dat",
-    "robo_mario_item_pa_tamb_r.dat",
-    "robo_mario_item_goo_tamb_r.dat",
+    (void *)"robo_mario_tamb_r.dat",
+    (void *)"robo_mario_item_pa_tamb_r.dat",
+    (void *)"robo_mario_item_goo_tamb_r.dat",
     0,
     0,
     0,
     0,
     0,
-    "robo_mario_item_attack.dat",
-    "robo_mario_jump.dat",
-    "robo_mario_item_jump.dat",
+    (void *)"robo_mario_item_attack.dat",
+    (void *)"robo_mario_jump.dat",
+    (void *)"robo_mario_item_jump.dat",
     0,
     0,
-    "robo_mario_item_b_attack.dat",
-    "robo_mario_turbo_lv1.dat",
-    "robo_mario_item_turbo_lv1.dat",
+    (void *)"robo_mario_item_b_attack.dat",
+    (void *)"robo_mario_turbo_lv1.dat",
+    (void *)"robo_mario_item_turbo_lv1.dat",
     0,
     0,
     0,
@@ -1054,9 +1051,9 @@ static void *robo_mario_handle_dat[49] = {
 };
 static void *s_specialCharacterEntries[22] = {
     0,
-    "robo_mario_hyouji_b.dat",
-    "robo_mario_bone_a.dat",
-    "robo_mario_bone_b.dat",
+    (void *)"robo_mario_hyouji_b.dat",
+    (void *)"robo_mario_bone_a.dat",
+    (void *)"robo_mario_bone_b.dat",
     0,
     0,
     (void *)&robo_mario_handle_dat,
@@ -1065,9 +1062,9 @@ static void *s_specialCharacterEntries[22] = {
     0,
     0,
     0,
-    "robo_mario_hyouji_w.dat",
-    "robo_mario_bone_a.dat",
-    "robo_mario_bone_b.dat",
+    (void *)"robo_mario_hyouji_w.dat",
+    (void *)"robo_mario_bone_a.dat",
+    (void *)"robo_mario_bone_b.dat",
     0,
     0,
     (void *)&robo_mario_handle_dat,
@@ -2245,8 +2242,7 @@ Draw__9clMslDispFv(self->mslDisp);
 return 1;
 }
 
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 
 extern "C"{
 int KartDriver_Render_p26(void *driver, int mode, int context);
@@ -2920,15 +2916,12 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,float
 }
 
 /* ---- KartDriver_Dtor (0x80045950) ---- */
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /*
  * KartDriver destructor (0x80045950, 0x200). Releases the kart's scene
  * objects, effect slots and polymorphic helpers, unbinds the race slot and
  * frees the driver when called as a deleting destructor (flags > 0).
  * Compiled as C++ (the helpers are deleted through their virtual dtor).
  */
-C_REGION_END
 
 #include "game/types/KartHelper.h"
 
