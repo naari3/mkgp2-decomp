@@ -533,13 +533,8 @@ static inline int CharacterIndex(KartDriver *kart) {
 }
 
 /* ---- EffectVfx10_KartTrail_Tick (0x800BD900) ---- */
-/* KartFx_MasterTick passes the owner's payload to the Group E dispatcher. */
-typedef struct KartTrailPayload {
-    unsigned char pad00[0x18];
-    Vec offset;
-    unsigned char pad24[0x18];
-    float charge;
-} KartTrailPayload;
+/* KartFx_MasterTick passes the owner's payload to the Group E dispatcher;
+ * the master effect keeps its KartFxState from +0xCC (target) on. */
 
 static inline int KartTrail_GetCharacter(KartDriver *driver)
 {
@@ -2778,9 +2773,9 @@ void EffectVfx10_KartTrail_Tick(DrawEffect *self)
     float t[4][4];
     Vec slide;
     Vec off;
-    KartTrailPayload *payload;
+    KartFxState *payload;
 
-    payload = (KartTrailPayload *)&self->children[0]->target;
+    payload = (KartFxState *)&self->children[0]->target;
 
     Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(self->driver));
 
@@ -2832,7 +2827,7 @@ void EffectVfx10_KartTrail_Tick(DrawEffect *self)
     }
 
     if (self->slot.visible) {
-        Vec2_RotateY(&slide, &payload->offset, -Mtx44_GetYawOfPosZ(root));
+        Vec2_RotateY(&slide, &payload->travel, -Mtx44_GetYawOfPosZ(root));
         if (slide.x < 0.0f) {
             self->param[1] += 0.05f;
             if (1.0f < self->param[1]) {
