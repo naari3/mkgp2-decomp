@@ -1077,7 +1077,6 @@ extern "C" void __dt__Q23std9exceptionFv();
 extern "C" void Collide__11clCarObjectFP10KartDriver(); /* clCarObject::Collide */
 extern "C" void TryStartByCategory__14ItemStateBlockFiPv(); /* ItemStateBlock::TryStartByCategory */
 extern "C" void Trap__14ItemStateBlockFiPv(); /* ItemStateBlock::Trap */
-extern "C" void Projectile__14ItemStateBlockFiPv(); /* ItemStateBlock::Projectile */
 extern "C" void ApplyImpact__11clCarObjectFifff(); /* clCarObject::ApplyImpact */
 extern "C" void Tick__11clCarObjectFv(); /* clCarObject::Tick */
 extern "C" void PerFrameStep__11clCarObjectFPv(); /* clCarObject::PerFrameStep */
@@ -1088,7 +1087,6 @@ extern "C" void MainUpdate__11clCarObjectFPv(); /* clCarObject::MainUpdate */
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_OnKartHit = { 0x380A0000, 0x000001E0, 0x00030010, 0x00000000, 0x82000008, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; void *f7; unsigned int f8; void *f9; } extab_ItemEffect_TryStartByCategory = { 0x280A0000, 0x000001FC, 0x00000018, 0x000002B8, 0x00000020, 0x00000000, 0x82000014, (void *)&Vec3c_Dtor, 0x82000008, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_ItemEffect_Trap = { 0x10CA0000, 0x000001E0, 0x00000010, 0x00000000, 0x82000014, (void *)&Vec3c_Dtor };
-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; unsigned int f6; void *f7; } extab_ItemEffect_Projectile = { 0x100A0000, 0x00000214, 0x00000010, 0x00000000, 0x0200001C, (void *)&Vec3c_Dtor, 0x82000028, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_ApplyImpactImpulseAndRumble = { 0x108A0000, 0x00000148, 0x00180010, 0x00000000, 0x8200002C, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_Tick = { 0x110A0000, 0x000003C4, 0x00000010, 0x00000000, 0x82000014, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; void *f7; unsigned int f8; void *f9; } extab_KartItem_PerFrameStep = { 0x184A0000, 0x00000320, 0x00A30018, 0x00000878, 0x00A20020, 0x00000000, 0x82000048, (void *)&Vec3c_Dtor, 0x8200003C, (void *)&Vec3c_Dtor };
@@ -1120,9 +1118,6 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 };
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffect_Trap = {
     (void *)&Trap__14ItemStateBlockFiPv, 0x0000023C, (void *)&extab_ItemEffect_Trap
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffect_Projectile = {
-    (void *)&Projectile__14ItemStateBlockFiPv, 0x00000248, (void *)&extab_ItemEffect_Projectile
 };
 /* --- asm function bodies (.text order = fn address order) --- */
 C_REGION_END
@@ -4774,12 +4769,11 @@ void ItemStateBlock::Trap(int idx, void *arg) { /* 0x80051834 size:0x23C  ItemEf
 }
 
 void ItemStateBlock::Projectile(int idx, void *arg) { /* 0x80051A70 size:0x248  ItemEffect_Projectile */
+#pragma exceptions reset
     const ItemObject *obj = (const ItemObject *)arg;
     float mag2;
     float mag;
-    struct { float x, y, z, pad; } d;
-    float w2[3];
-    float w[3];
+    Vec3c d;
     float vx;
     float vy;
     KartMovement *mv;
@@ -4805,19 +4799,21 @@ void ItemStateBlock::Projectile(int idx, void *arg) { /* 0x80051A70 size:0x248  
         }
     }
     mv = this->owner->movement.get();
-    {
-        float *vel = &mv->velocity.x;
-        float *p;
-        /* fakematch (hand): the natural code is C++ `Vec3 v = mv->velocity; float len = v.length();`
-         * (two Vec3 objects with destructors, see extab). The TU builds as C, so the copies are
-         * spelled out; the three loads reuse s/vy/vx and the sum reuses vz so that the sum is
-         * coloured after the y and z values (target f7), and 1/60 is a literal, not the extern,
-         * so its load is a backend temp coloured before the products. */
-        s = vel[0]; vy = vel[1]; vx = vel[2]; w[0] = s; w[1] = vy; w[2] = vx;
-        { float *q = w; w2[0] = q[0]; w2[1] = q[1]; w2[2] = q[2]; }
-        p = w2;
-        vz = p[2] * p[2] + (p[0] * p[0] + p[1] * p[1]); mag2 = ItemEffect_sqrtf(vz);
-    }
+    /* fakematch (hand): natural would be `Vec3c v(mv->velocity); float len =
+     * v.length();`. d and w2 are the two Vec3c the target's exception table
+     * destroys (sp+0x28, sp+0x1c); w, the plain copy of the velocity in between,
+     * has no destructor. The three loads reuse s/vy/vx and the sum reuses vz so
+     * that the sum is coloured after the y and z values (target f7), and 1/60 is
+     * a literal, not the extern, so its load is a backend temp coloured before
+     * the products. */
+    float *vel = &mv->velocity.x;
+    s = vel[0]; vy = vel[1]; vx = vel[2];
+    Vec3c w2;
+    float w[3];
+    w[0] = s; w[1] = vy; w[2] = vx;
+    { float *q = w; w2.x = q[0]; w2.y = q[1]; w2.z = q[2]; }
+    float *p = &w2.x;
+    vz = p[2] * p[2] + (p[0] * p[0] + p[1] * p[1]); mag2 = ItemEffect_sqrtf(vz);
     d.x = d.x * mag2;
     d.y = d.y * mag2;
     d.z = d.z * mag2;
@@ -4830,6 +4826,7 @@ void ItemStateBlock::Projectile(int idx, void *arg) { /* 0x80051A70 size:0x248  
 }
 
 int ItemTable_FindBossGrabItem(ItemCatEntry16 *tbl, int count, int itemId) { /* 0x80051CB8 size:0x38 */
+#pragma exceptions off
     int i;
     for (i = 0; i < count; i++) {
         if (tbl->id == itemId) {
