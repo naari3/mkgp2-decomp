@@ -388,11 +388,6 @@ struct RunnerOwner {
     Runner *runner;
 };
 
-struct ResultScene {
-    char pad[0x50];
-    ResultScene();
-};
-
 extern "C" {
 TripleHolder *ItemTrio_Init(TripleHolder *h, int arg, float x, float y, float s);
 
