@@ -314,14 +314,10 @@ C_REGION_BEGIN
  * type affects the inlined IR and the deleting destructor register allocation. */
 /* Scene3D: camera scene loaded from an archive, 0x80030AF0..0x80030D24.
  * The view layout matches CObjDebugRender.c. */
-typedef struct HSDClassInfo {
-    unsigned char pad[0x30];
-    void (*release)(void *obj);
-    void (*destroy)(void *obj);
-} HSDClassInfo;
+#include "game/types/HSD_ClassInfo.h"
 
 typedef struct HSDObj {
-    HSDClassInfo *info;
+    HSD_ClassInfo *info;
     unsigned short ref_count;
 } HSDObj;
 
