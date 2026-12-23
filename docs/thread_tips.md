@@ -6325,8 +6325,13 @@ Other holders checked the same day (each was a struct with `T *p` and
   as they are.
 - AIOwn (clCarObject, clEnemyThink) has auto_ptr's interface, but see the
   clCarObject::Tick note above before converting it.
-- Not tried yet: C7Owner (CarBodyDamage, its destructors are placed by the
-  header's section), clFlowCard's Own and OwnX, OwnPtr, PrintOwn (no
+- C7Owner (CarBodyDamage.cpp, `-sym on`): with auto_ptr the four destructors
+  land where the target has them and everything matches except one swap:
+  `clSlipDamage::Init` (0x80053E68) is emitted before ItemEffectDamp_TryArm
+  (0x80053D80), which is defined just before it and calls it after
+  `owners->damp.get()`. The other four TryArm functions use `get()` too and
+  stay in place. Left as it is.
+- Not tried yet: clFlowCard's Own and OwnX, OwnPtr, PrintOwn (no
   constructor, so not auto_ptr as written), and the ones without `throw()`
   (ImageOwner, TransitionOwner, DetailHolder).
 - A header change needs `rm -rf build/GNLJ82/src` before judging: a stale
