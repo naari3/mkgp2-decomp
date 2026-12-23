@@ -6704,6 +6704,9 @@ AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
 - csSceneCoinMilage clGetCoinLine::Layout 23-30 branch: REMOVED. f = (flashTimer - 23) / 7.0f, then 300 * (1 - f) and 0.2f * (1 - f) + 0.8f matches (the fade-out written from its progress, like the 12-19 fade-in).
 - PodiumPose PoseChar ctor: natural form found (lane 3 asked before landing). The prop refcount pair is static inline PodiumProps_Acquire/Release (the destructor releases after the model, so the pair is a helper of its own); fields assigned plainly; rot is const Vec3 * (loads of rot are scheduled before the pos stores). 20 @N keys renumber.
 - ClSound SoundMgr_Play: writing the stop loop in place in SoundMgr_Play with the function's own queue variable is also 247 off; the target's bubble loop gives the found slot's cursor the register that SoundQueue_Release gives to q, so the caller-owned cursor stays the only form found.
+- Accolade: a per-part inline InitPart(parts[i], ...) gives the same register order as the indexed form (48).
+- clGame ctor CPU slots: slot 0 written out with the constant index (RACE_SLOTS[0], no slot = 0) and the loop over 1..6 is 4 words off: slot 0's charId/unused08/kartVariant go through r25 where the target uses the loop's r6. The 24 orders of slot 0's stores all give the same code.
+- FKTextPosition with only a user destructor: 228 off (copies elided differently, frame 215 words long).
 
 ## C units that hold C++ become .cpp (lane 2, 12-23)
 
