@@ -46,6 +46,7 @@ extern const float ShadowBillboard_LerpMtx4x4_rodata_802EE4CC[3] = {0.075f, 0.07
 #include "game/clGame.h"
 
 #pragma cplusplus on
+#define VEC3C_PLAIN /* Vec3 is a C struct here; it cannot be the base class of types/Vec3c.h */
 #include "game/types/clPlayCamera.h"
 
 #pragma exceptions on

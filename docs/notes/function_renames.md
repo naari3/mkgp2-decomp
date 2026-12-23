@@ -1074,6 +1074,17 @@ Offset- or number-style names left alone, and why:
   include/game/types/TPLHolder.h (was defined in G2DLoad.cpp).
   include/game/types/ServiceMenu.h and EffectObj.h are gone.
 
+## One vector class (12-23, fable thread)
+
+- include/game/types/Vec3c.h is now `struct Vec3c : Vec3` (constructors from
+  three floats, from a Vec3 and from a Vec3c, `Set`, empty destructor). The
+  stand-ins ENo3DPos, BoxVec3, SpawnVec, ItemBoxVec, KartPos, NkVelVec,
+  FxVec, TEVec3, PCVec3, C7Vec, WarpCorner are gone (all Vec3c);
+  C7VecData and WarpPlainVector are Vec3. types/WarpCorner.h and
+  types/WarpPlainVector.h are deleted. car.cpp and ShadowBillboard.c define
+  VEC3C_PLAIN (plain three-float form) because Vec3 is a C struct there.
+  A PC build can use one definition for all of them.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX

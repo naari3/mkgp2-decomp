@@ -164,7 +164,7 @@ static const IconPos s_iconPos[8] = {
  * counter icons and the nearest-shell arrow. */
 struct NkVec { float x, y, z; };
 /* empty out-of-line dtor is Vec3c_Dtor (renamed in extab_user_renames.json) */
-struct NkVelVec { float x, y, z; ~NkVelVec() {} };
+#include "game/types/Vec3c.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/HSD_JObj.h"
 /* ISESlot (item at 0x18) and its ItemObject (sprite.object at 0x18). The
@@ -212,7 +212,7 @@ float (*KartDriver_GetKartRootMtx(void *))[4];
 unsigned char KartMovement_CanReceiveItem(void *, int);
 void RenderObj_UseItem(void *, int, int);
 #include "game/LakituStart.h"
-void KartItem_GetCarVelocityVec3(void *car, NkVelVec *out);
+void KartItem_GetCarVelocityVec3(void *car, Vec3c *out);
 void Vec3_Normalize(void *in, void *out);
 #include "game/SpriteGroupCreate.h"
 #include "game/Debug.h"
@@ -377,7 +377,7 @@ static inline void NkFireShot(clCGameCoinBase *s, NkVec *pos, NkVec *dir) {
     }
 }
 
-static inline void NkCheckHit(clCGameDK *self, NkVec *pos, float radius, NkVec &hit, NkVec &dir, NkVelVec &vel) {
+static inline void NkCheckHit(clCGameDK *self, NkVec *pos, float radius, NkVec &hit, NkVec &dir, Vec3c &vel) {
     if (NokoNoko_CheckHitAndKill(pos, &hit, radius) == 1) {
         KartItem_GetCarVelocityVec3(self->car, &vel);
         dir.x = hit.x - pos->x;
@@ -579,7 +579,7 @@ int clCGameDK::Update()
     pos.x = mtx[0][3];
     pos.y = mtx[1][3];
     pos.z = mtx[2][3];
-    NkVelVec vel;
+    Vec3c vel;
     NkVec target;
     NkCheckHit(this, &pos, 12.0f, hit, dir, vel);
 

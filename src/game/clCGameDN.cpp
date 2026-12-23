@@ -442,13 +442,7 @@ clCGameDN::~clCGameDN() {
 
 
 
-/* Kart root position (dtor Vec3c_Dtor). */
-struct KartPos {
-    float x, y, z;
-    KartPos() {}
-    void Set(float px, float py, float pz) { x = px; y = py; z = pz; }
-    ~KartPos() {}
-};
+#include "game/types/Vec3c.h"
 
 extern "C" {
 
@@ -469,7 +463,7 @@ static inline void AddLift(clCarObject *car, float lift) {
 
 void JumpGauge::Update(clCarObject *car) {
     if ((this->running || this->start) && car != 0) {
-        KartPos pos;
+        Vec3c pos;
         float *m = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(car));
         pos.Set(m[3], m[7], m[11]);
         if (this->start == 1) {

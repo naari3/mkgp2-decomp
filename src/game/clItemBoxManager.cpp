@@ -45,11 +45,7 @@ public:
 };
 
 
-struct BoxVec3 {
-    float x, y, z;
-    BoxVec3(float a, float b, float c) : x(a), y(b), z(c) {}
-    ~BoxVec3() {}
-};
+#include "game/types/Vec3c.h"
 
 static inline clItemBoxManager *clItemBoxManager_Get(void)
 {
@@ -85,7 +81,7 @@ void clItemBoxManager::Update_Inner() {
         for (std::list<clItemBoxResponder *>::iterator rt = this->responders.begin(); rt != this->responders.end(); ++rt) {
             clItemBoxResponder *responder = *rt;
             float *p = clItemBoxResponder_GetBoundPosVec3(responder);
-            BoxVec3 d(p[0], p[1], p[2]);
+            Vec3c d(p[0], p[1], p[2]);
             d.x -= box->position.x;
             d.y -= box->position.y;
             d.z -= box->position.z;

@@ -577,7 +577,6 @@ extern void HSD_MObjClearOverride(void);
 extern void Object_DtorWithGXSync(void *object, int flag);
 }
 
-inline TEVec3::~TEVec3() {}
 
 /* The kart's visual controller is destroyed here (VisualEffectHolder_Dtor):
  * the draw effect lets go of its callbacks and the tornado model goes. */

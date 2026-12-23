@@ -5972,8 +5972,52 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   shared destructor Vec3c_Dtor. Writing it inline in clPlaneHitManager.cpp
   moves it (it is emitted after SpecialFace_BuildPlaneAndEdges instead of
   after clPlaneHitManager_Create, main.dol differs), so the out-of-line
-  definition there stays; the other three stand-ins are still to be folded
-  into types/Vec3c.h.
+  definition there stays (see "One Vec3c" above for the folding).
+
+## One Vec3c: the game's vector class and its many stand-ins (12-23)
+
+- About 22 class names had their destructor renamed onto Vec3c_Dtor
+  (0x80036E40) in tools/extab_user_renames.json: every unit had its own
+  copy of the same class. The shared one is include/game/types/Vec3c.h:
+  `struct Vec3c : Vec3` with an empty constructor, a three-float
+  constructor that assigns in its body, `Vec3c(const Vec3 &)` and a copy
+  constructor that both copy the base (`: Vec3(v)`, three words), `Set` and
+  an empty destructor.
+- Why this form and not a member-by-member copy: EnmyFaceEffect's static
+  `Vec3c sPosA = Vec3c(0.0f, 0.0f, 0.0f)` builds a temporary with three float
+  stores and copies it into the global by words (172 bytes); with a
+  float-by-float copy constructor the stores are forwarded and the
+  temporary disappears (148). WarpZone's `edge[4]` and the block copies of
+  EnmyFaceEffect's UpdBanana say the same. Where the target copies floats,
+  the source copies components: clEnemyThink::ApplyIncomingItem
+  `Vec3c direction(velocity.x, velocity.y, velocity.z)`, and
+  ItemEffectImpact_TryArmInit assigns `v.x = self->vel.x` and so on (the
+  three-float constructor loads in another order there, 8 words).
+  The other form (component copy between Vec3c, block copy from a Vec3)
+  also fits everything except that static initializer, which then needs a
+  `(const Vec3 &)` cast; both were built and compared.
+- Folded so far: ENo3DPos, EnmyFaceEffect's local Vec3c (its RotationMatrix
+  method was a local invention and is a helper function now), BoxVec3,
+  SpawnVec, ItemBoxVec, KartPos, NkVelVec, FxVec, TEVec3, PCVec3, C7Vec /
+  C7VecData, WarpCorner / WarpPlainVector. Left: SpecialFaceVec
+  (clPlaneHitManager.cpp defines the empty constructor out of line at
+  0x8007C5DC; inline it moves), CollisionVec, InitVec, MovementVector,
+  CarElem, GroundHeight and `Vec` in kartmove, PhysicsCollisionVec,
+  AIPosition / AIFramePosition (ThinkBoxCreate, clEnemyThink).
+- Recipe per stand-in: replace the definition by the include and the name
+  by Vec3c; `"__dt__<n><Name>Fv": "Vec3c_Dtor"` becomes `"__dt__5Vec3cFv"`
+  in the unit's entry (a declared-only constructor: `"__ct__5Vec3cFv":
+  "__ct__14SpecialFaceVecFv"`); then, for EVERY unit that includes the
+  changed header, `tools/extab_renumber.py <unit> --write` and
+  `tools/fix_at_keys.py <unit>`. The inline destructor changes the
+  compiler's numbering of the unit's `@N` literals and tables, the old keys
+  then name the wrong objects and main.dol grows in .sdata2: that, not the
+  destructor, is why TornadoEffect.c said the header "does not build to the
+  target" with the destructor inline.
+- A unit that took Vec3.h inside a C region (car.cpp, ShadowBillboard.c) has
+  Vec3 as a C struct, and MWCC refuses it as a base class ("illegal
+  struct/union/enum/class definition"). Those define VEC3C_PLAIN before the
+  include and get the plain three-float form.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 

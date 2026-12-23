@@ -5,17 +5,13 @@
  * The kart's visual controller (0x154 bytes): wheel and tire effects, the
  * tornado model and its draw effect. Constructed by TornadoEffect_Ctor
  * (0x80056EC0), destroyed by VisualEffectHolder_Dtor (0x80056C4C).
- * C++ only (TEVec3 has a destructor).
+ * C++ only (Vec3c has a destructor).
  */
 
 struct KartDriver;
 struct clNormal3D;
 
-struct TEVec3 {
-    float x, y, z;
-    TEVec3() {}
-    ~TEVec3();
-};
+#include "game/types/Vec3c.h"
 
 struct TornadoEffect {
     unsigned char mode;
@@ -26,7 +22,7 @@ struct TornadoEffect {
     void *x14;
     float wheelHeight;
     float modelMatrix[16];
-    TEVec3 matrixRow;
+    Vec3c matrixRow;
     float localMatrix[16];
     clNormal3D *model;        /* 0xA8: tornado.dat */
     float steer;
@@ -41,8 +37,8 @@ struct TornadoEffect {
     unsigned char flagD0, flagD1, warpTransit;
     int scaleMode;
     char padD8[8];
-    TEVec3 targetScale;
-    TEVec3 scale;
+    Vec3c targetScale;
+    Vec3c scale;
     unsigned char flagF8;
     float valueFC;
     int renderFrames;

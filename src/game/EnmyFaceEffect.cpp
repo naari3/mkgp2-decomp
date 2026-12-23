@@ -39,14 +39,7 @@ int EnemyItemTable_GetPosture(int ctx, int item);
 
 #include "game/types/Vec3.h"
 
-struct Vec3c : Vec3 {
-    Vec3c() {}
-    Vec3c(float a, float b, float c) { x = a; y = b; z = c; }
-    Vec3c(const Vec3 &v) : Vec3(v) {}
-    Vec3c(const Vec3c &v) : Vec3(v) {}
-    ~Vec3c() {}
-    void RotationMatrix(Mtx rot);
-};
+#include "game/types/Vec3c.h"
 
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -162,10 +155,11 @@ static inline void RotMtx(Mtx rot, float rx, float ry, float rz) {
     rot[0][1] = cz;
 }
 
-inline void Vec3c::RotationMatrix(Mtx rot) {
-    float rz = z;
-    float ry = y;
-    float rx = x;
+/* The rotation part of a face matrix from three angles. */
+static inline void RotMtxVec(Vec3c &v, Mtx rot) {
+    float rz = v.z;
+    float ry = v.y;
+    float rx = v.x;
     float sx = Sinf_LUT_Wrap(rx);
     float cx = Cosf_LUT_Wrap(rx);
     float sy = Sinf_LUT_Wrap(ry);
@@ -201,7 +195,7 @@ static inline void MakeMtxVec(Mtx out, float s, const Vec3c &p, Vec3c &r) {
     PSMTXIdentity(rot);
     PSMTXScale(sc, s, s, s);
     PSMTXTrans(tr, p.x, p.y, p.z);
-    r.RotationMatrix(rot);
+    RotMtxVec(r, rot);
     PSMTXConcat(rot, sc, out);
     PSMTXConcat(tr, out, out);
 }

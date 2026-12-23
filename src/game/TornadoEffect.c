@@ -40,11 +40,6 @@ C_REGION_END
 #include "game/types/TornadoEffect.h"
 #include "game/Item.h"
 #include "game/StrPcbDevice.h"
-/* The empty destructor shared by the game's vector classes (the linked copy
- * is Vec3c_Dtor). It belongs into TEVec3 itself; the other files that
- * read the header (clCGameKP.cpp, car.cpp, EnemyKartParts.h,
- * DemoKartScene.h) do not build to the target with it there yet. */
-inline TEVec3::~TEVec3() {}
 typedef struct TornadoEffect TornadoEffect;
 
 #pragma cplusplus off
@@ -1078,7 +1073,7 @@ C_REGION_END
 
 extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, KartDriver *arg, float x, float y, float z);
 
-/* TornadoEffect_Ctor @ 0x80056EC0 (size 0x5C). The three TEVec3 members have
+/* TornadoEffect_Ctor @ 0x80056EC0 (size 0x5C). The three Vec3c members have
  * an empty destructor (the shared Vec3c_Dtor), which gives the exception
  * table its destroy-member actions. */
 TornadoEffect::TornadoEffect(unsigned char a, KartDriver *b, float x, float y, int c, unsigned char d, float z)
