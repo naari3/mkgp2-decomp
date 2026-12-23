@@ -3242,8 +3242,6 @@
     "@581": "lbl_803F0AC8"
   },
   "src/game/KartAlertPanel.cpp": {
-    "OnItem__9clRubStarFiP10KartDriver": "clRubStar_OnItem",
-    "Update__9clRubStarFv": "clRubStar_Update",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "@31": "lbl_806DC0A8",
     "@32": "data_804EF0C8_rodata_803F0EE0",
@@ -10247,8 +10245,6 @@
     "__ct__11EffectStateFP10KartDriver": "ItemEffectState_DefaultInit",
     "__ct__9EffectBusFP10KartDriver": "ItemEffectBus_Init",
     "__ct__5HUD28Fv": "__ct__10clFAllDispFv",
-    "__ct__5HUD12Fv": "__ct__9clRubDispFv",
-    "__ct__5HUD36Fv": "__ct__9clRubStarFv",
     "KartDriver_GetJointByIdx_p6": "KartDriver_GetJointByIdx",
     "KartDriver_GetJointByIdx_p7": "KartDriver_GetJointByIdx",
     "KartDriver_GetJointByIdx_p8": "KartDriver_GetJointByIdx",

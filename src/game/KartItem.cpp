@@ -23,8 +23,7 @@ struct HUD28 { unsigned char pad00[8]; float x,y; unsigned char pad10[12]; HUD28
 #include "game/types/clMslDisp.h"
 #include "game/types/clFAllDisp.h"
 #include "game/types/clRubDisp.h"
-struct HUD12 { unsigned char opaque[12]; HUD12(); };
-struct HUD36 { unsigned char opaque[36]; HUD36(); };
+#include "game/types/clRubStar.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/EffectBus.h"
 #include "game/types/KartTireFX.h"
@@ -664,7 +663,6 @@ int RenderObj_CleanupItem(KartDriver *kart, void *arg)
 
 extern void *GetPlayerCarObject(void *item);
 #include "game/auto_ONKARTHIT_block.h"
-extern void clRubStar_OnItem(void *target, int param, void *item);
 
 /* 0x8003F2D8: pass a parameter to the player car's render object and ISE. */
 void KartItem_BroadcastParamToCarAndISE(KartDriver *item, int param)
@@ -675,7 +673,7 @@ void KartItem_BroadcastParamToCarAndISE(KartDriver *item, int param)
     if (car != 0) {
         target = CarObject_GetRenderObj(car)->rubStar;
         if (target != 0) {
-            clRubStar_OnItem(target, param, item);
+            ((clRubStar *)target)->OnItem(param, item);
         }
     }
     if (item->localPlayer && item->rubDisp != 0) {
@@ -2243,7 +2241,6 @@ float Object_GetAnimFrame(void *);
 void Object_StartAnim(void *, float, float, float);
 void *GetCourseScene3D(void);
 float (*CObj_GetViewMatrix_Cached(void *))[4];
-void clRubStar_Update(void *);
 extern unsigned char g_finalLapCoinJumpEnabled;
 #include "game/KartJointData.h"
 }
@@ -2569,7 +2566,7 @@ overlay->y = (float)((int)(120.0f * (float)__fabs(dot)) + 180);
 ((clMslDisp *)obj->mslDisp)->Update();
 }
 if (obj->rubDispId != -1) ((clRubDisp *)obj->rubDisp)->Update();
-if (obj->rubStar) clRubStar_Update(obj->rubStar);
+if (obj->rubStar) ((clRubStar *)obj->rubStar)->Update();
 return 1;
 }
 
@@ -2865,7 +2862,7 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,float
     if (self->tireFX) self->tireFX->SetVisibleAll4Wheels(0);
     self->effectState=new EffectState(self);
     self->itemStats=new ItemUseStats(self);
-    if (self->localPlayer!=0) { self->rubDisp=(struct KartHelper *)new HUD12(); self->rubStar=(struct KartHelper *)new HUD36(); }
+    if (self->localPlayer!=0) { self->rubDisp=(struct KartHelper *)new clRubDisp(); self->rubStar=(struct KartHelper *)new clRubStar(); }
     else { self->rubDisp=0; self->rubStar=0; }
     self->rubDispId=-1;
     return 1;

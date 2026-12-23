@@ -497,6 +497,8 @@ clItemBox_TransitionToDebris	TransitionToDebris__9clItemBoxFfff
 clMapAnimManager_Ctor	__ct__16clMapAnimManagerFv
 clPathNode_Append	Append__10clPathNodeFP10clPathNode
 __sinit_StrPcbDevice_c	__sinit_StrPcbDevice_cpp
+clRubStar_OnItem	OnItem__9clRubStarFiP10KartDriver
+clRubStar_Update	Update__9clRubStarFv
 ```
 
 ## Kept as they are (12-23)
