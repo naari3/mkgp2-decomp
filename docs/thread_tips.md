@@ -6309,9 +6309,9 @@ Findings that may help later:
   the flag that frees the await-then-free placeholder and the homing match.
 - RivalRun: RRRivalAI is the C view of RIRival; both share RIRivalInfo
   (0x04 is the drift boost; > 0 marks a fast rival).
-### Second round (lane 2, 12-23 05:00Z): 115 -> 91
+### Second round (lane 2, 12-23 05:00Z): 115 -> 90
 
-header 3 -> 2, noheader 30 -> 21, cursor 5, unknown 47 -> 33, notview 30.
+header 3 -> 2, noheader 30 -> 21, cursor 5, unknown 47 -> 32, notview 30.
 
 - ThinkBoxCreate: one clEnemyThinkBox family (GrandPrix 0x30, the others
   0x14) plus AISystem (game/types/AISystem.h; AI_SystemInit is its
@@ -6327,7 +6327,8 @@ header 3 -> 2, noheader 30 -> 21, cursor 5, unknown 47 -> 33, notview 30.
   with Carrots work, OverlayRegistry = HudManager (0x0C is the
   PathManager; HUDInitView in the same file is its constructor's view of
   the same class, not folded yet), RenderOverlay = clMslDisp, BurstItem =
-  the star ItemObject and its StarWork.
+  the star ItemObject and its StarWork, Spinner = G2DLoad's sprite
+  description (its 0x08/0x0C are sin and -cos of the angle, not an anchor).
 - Known but left as views: CoinJumpFlasher_Partial (ISESlot.c) is
   clCarObject (0x20 isPlayer, 0x38 camera, 0xFF renderGateFF) and
   VisualEffectHolder (KartItemRender.c) is TornadoEffect, but both units

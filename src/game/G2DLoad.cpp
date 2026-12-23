@@ -65,7 +65,9 @@ void HSD_StateInvalidate(unsigned int);
 
 /* ---- the sprite description the nodes draw ---- */
 struct DrawDesc801F {
-    float x, y, anchorX, anchorY, z;
+    float x, y;
+    float rotSin, rotCos; /* sin(angle) and -cos(angle), set with the angle */
+    float z;
     int texIndex;
     unsigned short texWidth, texHeight;
     float u0, v1, u1, v0;
@@ -219,8 +221,8 @@ struct DrawQuad7F50 {
             sinPart = dx;
             cosPart = -0.5f;
         } else {
-            float sine = 0.5f * d->anchorX;
-            cosPart = 0.5f * d->anchorY;
+            float sine = 0.5f * d->rotSin;
+            cosPart = 0.5f * d->rotCos;
             sinPart = w * sine;
             dx = h * sine;
         }
@@ -254,8 +256,8 @@ struct DrawQuad7F50 {
             sinPart = dx;
             cosPart = -0.5f;
         } else {
-            float sine = 0.5f * d->anchorX;
-            cosPart = 0.5f * d->anchorY;
+            float sine = 0.5f * d->rotSin;
+            cosPart = 0.5f * d->rotCos;
             sinPart = w * sine;
             dx = h * sine;
         }
@@ -449,8 +451,8 @@ SpriteTex801F::SpriteTex801F() {
     logic = 15;
     height = 1.0f;
     width = 1.0f;
-    anchorY = 0.0f;
-    anchorX = 0.0f;
+    rotCos = 0.0f;
+    rotSin = 0.0f;
     y = 0.0f;
     x = 0.0f;
     z = 0.0f;
@@ -473,7 +475,7 @@ SpriteTex801F &SpriteTex801F::operator=(const SpriteTex801F &o) {
     scaleY = o.scaleY;
     width = o.width;
     height = o.height;
-    memcpy(&x, &o.x, 4 * sizeof(float)); /* x, y, anchorX, anchorY */
+    memcpy(&x, &o.x, 4 * sizeof(float)); /* x, y, rotSin, rotCos */
     z = o.z;
     texIndex = o.texIndex;
     texWidth = o.texWidth;
@@ -657,8 +659,8 @@ extern "C" void G2DSprite_Init(TPLHolder *owner, SpriteTex801F *s) {
     s->angle = 0.0f;
     while (s->angle > 6.283184f) s->angle -= 6.283184f;
     while (s->angle < 0.0f) s->angle += 6.283184f;
-    s->anchorX = (float)sin(s->angle);
-    s->anchorY = -(float)cos(s->angle);
+    s->rotSin = (float)sin(s->angle);
+    s->rotCos = -(float)cos(s->angle);
     s->scaleX = 1.0f;
     s->scaleY = 1.0f;
     s->colors[0] = -1; s->colors[1] = -1; s->colors[2] = -1; s->colors[3] = -1;
@@ -740,15 +742,8 @@ void ScrollState_SetPosHalfVel(ScrollState *s, Vec2f *base, float speed) {
     Wrap(s);
 }
 
-typedef struct Spinner {
-    char pad00[0x8];
-    float sinA;
-    float cosA;
-    char pad10[0x38 - 0x10];
-    float angle;
-} Spinner;
 
-void Spinner_SetAngle(Spinner *self, float angle)
+void Spinner_SetAngle(SpriteTex801F *self, float angle)
 {
     self->angle = angle;
     while (self->angle > 6.283184f) {
@@ -757,8 +752,8 @@ void Spinner_SetAngle(Spinner *self, float angle)
     while (self->angle < 0.0f) {
         self->angle += 6.283184f;
     }
-    self->sinA = sin(self->angle);
-    self->cosA = -(float)cos(self->angle);
+    self->rotSin = sin(self->angle);
+    self->rotCos = -(float)cos(self->angle);
 }
 
 
