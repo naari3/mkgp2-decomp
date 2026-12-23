@@ -275,14 +275,9 @@ extern int KartItem_CancelIfNotForced(void *driver);
 #include "game/KartItemRender.h"
 extern void KartItem_SetVelocity(void *, void *);
 extern unsigned char KartItem_Stub_Returns0(void *obj, float t);
-extern float KartMovement_CalcCurrentSpeed(void *mov, int flag);
-extern float KartMovement_CalcMaxSpeed(void *mov, int flag);
-extern float KartMovement_CalcSpeedWithCoinBonus(void *mv, int flag);
 extern int KartMovement_GetCurrentItemId(void *driver);
 extern void KartMovement_PhysicsStep(void *, float, float, float, int);
 extern void KartMovement_RotateByYaw(void *mv, float yaw);
-extern void KartMovement_SetPosition(void *mv, void *pos, int flag);
-extern void KartMovement_SetTravelProgress(void *mov, float v);
 extern void KartReaction_Front(void *);
 extern void KartReaction_Side(void *);
 extern void MediaBoard_PollCompletion(void *snd, float v);
@@ -355,10 +350,7 @@ extern int WarpZone_FindContaining(void *mgr, float x, float y, float z);
 extern void __unexpected();
 extern void __dt__15CollisionObjectFv(void *, int);
 /* ForwardToCarMovement_8019a6a4 forwards its own second argument to KartMovement::SetRotation (r4 is left alone) */
-extern float KartMovement_GetWheelDrop(void *movement, int wheel);
-extern unsigned char KartMovement_TryJump(void *mv, float f);
 extern void KartMovement_PitchUpAndLift(void *, float, float, float);
-extern void KartMovement_SyncPrevMatrices(void *);
 extern void CollisionObject_SetBox(void *obj, void *center, void *half, float f1, float f2, float f3);
 extern void __ct__15CollisionObjectFii(void *, int, int);
 extern char *strcpy(char *, const char *);
@@ -2054,7 +2046,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
             {
                 void *snd = this->audio.p;
                 KartAudioChannel_PlayColorMatchSE(snd, s.col2c4, s.col2c8,
-                                                  KartMovement_CalcSpeedWithCoinBonus(this->movement.p, 0));
+                                                  this->movement.p->CalcSpeedWithCoinBonus(0));
             }
             if (this->movement.p->landed == 1) {
                 TornadoEffect_ResumeTireEffect(this->tornado.p, 2.3f * this->airTime);
@@ -2118,7 +2110,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
                         best = 55.555557f;
                     }
                 }
-                vol = Saturate_Double(drift * (KartMovement_CalcSpeedWithCoinBonus(this->movement.p, 0) / (3.6f * best)),
+                vol = Saturate_Double(drift * (this->movement.p->CalcSpeedWithCoinBonus(0) / (3.6f * best)),
                                       0.0f, drift);
             } else {
                 float rr2 = mv5->progress / mv5->speedTable[mv5->speedClass].maxProgress - 0.1f;
@@ -2220,7 +2212,7 @@ void clCarObject::PerFrameStep(void *arg) { /* 0x8004C320 size:0xC44  KartItem_P
         if (mode == 1) {
             KartMovement_PhysicsStep(mv, this->steerInput, this->accelInput, this->brakeInput, this->raceStarted);
         } else {
-            KartMovement_SyncPrevMatrices(mv);
+            mv->SyncPrevMatrices();
         }
     }
     fwdSpeed = mtxPrev[4] * this->movement.p->orientation[1][0] + mtxPrev[5] * this->movement.p->orientation[1][1] + mtxPrev[6] * this->movement.p->orientation[1][2];
@@ -2229,7 +2221,7 @@ void clCarObject::PerFrameStep(void *arg) { /* 0x8004C320 size:0xC44  KartItem_P
     }
     *pmA = this->movement.p->terrainL;
     *pmB = this->movement.p->terrainR;
-    if (KartMovement_CalcSpeedWithCoinBonus(this->movement.p, 0) > 0.0f) {
+    if (this->movement.p->CalcSpeedWithCoinBonus(0) > 0.0f) {
         if (fwdSpeed < 0.999f || *pmA == 4 || *pmB == 4) {
             if (this->rumbleCooldown <= 0) {
                 this->rumbleSign *= -1.0f;
@@ -2450,13 +2442,13 @@ void clCarObject::PerFrameStep(void *arg) { /* 0x8004C320 size:0xC44  KartItem_P
     TornadoEffect_ComposeRenderMatrix(this->tornado.p, this->movement.p->previous[0], mtxC);
     Mtx4x4_TransposeTo4x3(mtxC, this->worldMatrix);
     drv = this->driver.p;
-    KartDriver_SetWheel0TranslateY(drv, -KartMovement_GetWheelDrop(this->movement.p, 0));
+    KartDriver_SetWheel0TranslateY(drv, -this->movement.p->GetWheelDrop(0));
     drv = this->driver.p;
-    KartDriver_SetWheel1TranslateY(drv, -KartMovement_GetWheelDrop(this->movement.p, 1));
+    KartDriver_SetWheel1TranslateY(drv, -this->movement.p->GetWheelDrop(1));
     drv = this->driver.p;
-    KartDriver_SetWheel2TranslateY(drv, -KartMovement_GetWheelDrop(this->movement.p, 2));
+    KartDriver_SetWheel2TranslateY(drv, -this->movement.p->GetWheelDrop(2));
     drv = this->driver.p;
-    KartDriver_SetWheel3TranslateY(drv, -KartMovement_GetWheelDrop(this->movement.p, 3));
+    KartDriver_SetWheel3TranslateY(drv, -this->movement.p->GetWheelDrop(3));
     drv = this->driver.p;
     KartDriver_SetTirePitchAndPropeller(drv, TornadoEffect_GetSpinAngle(this->tornado.p));
     drv = this->driver.p;
@@ -2598,7 +2590,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C  CarObject_ProcessWar
         Vec3c pos;
         float yaw;
         WarpZone_CalcExitPosition(mgr, zone, &pos.x, &pos.y, &pos.z, &yaw, mv->orientation[3][0], mv->orientation[3][1], mv->orientation[3][2]);
-        KartMovement_SetPosition(this->movement.get(), &pos, 1);
+        this->movement.get()->SetPosition((Vec3 *)&pos, 1);
         KartMovement_RotateByYaw(this->movement.get(), yaw);
         Camera_RotateByYaw(this->camera.get(), yaw);
         RenderObj_ToggleLapSegment(this->driver.get(), -1);
@@ -2898,7 +2890,7 @@ static inline void CmuMainBody(clCarObject *self, void *arg) {
         if (InputCmd_GetDetectedFlag(self->input.p) == 1) {
             if ((self->driver->itemBus->mask & 0x0000000000800000ULL) == 0) {
                 SoundObj_PlaySE(self->audio.p, 1);
-                if (KartMovement_TryJump(self->movement.p, 1.0f) != 0) {
+                if (self->movement.p->TryJump(1.0f) != 0) {
                     void *t = SINGLETON_INSTANCE(g_rankLog); /* title stats singleton */
                     if (t != 0) {
                         TitleStats_IncTotalRaces(t, self->kartSlot);
@@ -2947,8 +2939,8 @@ void CarObject_FrameUpdate(CarObject *self, void *arg) { /* 0x8004DECC size:0x11
         void *mov;
         float maxSpd;
         mov = self->movement;
-        maxSpd = KartMovement_CalcMaxSpeed(mov, 1);
-        Tachometer_UpdateDisplaySpeed(KartMovement_CalcCurrentSpeed(mov, 1), maxSpd);
+        maxSpd = ((KartMovement *)mov)->CalcMaxSpeed(1);
+        Tachometer_UpdateDisplaySpeed(((KartMovement *)mov)->CalcCurrentSpeed(1), maxSpd);
         Tachometer_SetCoinCount(self->coinCount);
     }
 }
@@ -2974,12 +2966,12 @@ void clCarObject::ApplyInputAI(unsigned char active, float in1, float in2, float
         }
         if (this->raceStarted == 0 && active == 1) {
             if (this->rocketStart == 1) {
-                KartMovement_SetTravelProgress(this->movement.get(), lbl_806D27D8);
+                this->movement.get()->SetTravelProgress(lbl_806D27D8);
                 SpeedBoost_Apply(this->fade.get(), 4, lbl_806D26FC);
                 SoundObj_PlaySE(this->audio.get(), 6);
                 SoundObj_PlaySE_Direct(this->audio.get(), 0x54);
             } else {
-                KartMovement_SetTravelProgress(this->movement.get(), lbl_806D26EC);
+                this->movement.get()->SetTravelProgress(lbl_806D26EC);
             }
             TireEffect_ResetSpin(this->tornado.get(), lbl_806D26EC, lbl_806D26EC);
         }
@@ -3008,12 +3000,12 @@ void clCarObject::ApplyInput(float in1, float in2, float in3, unsigned char acti
         }
         if (this->raceStarted == 0 && active == 1) {
             if (this->rocketStart == 1) {
-                KartMovement_SetTravelProgress(this->movement.get(), lbl_806D27D8);
+                this->movement.get()->SetTravelProgress(lbl_806D27D8);
                 SpeedBoost_Apply(this->fade.get(), 4, lbl_806D26FC);
                 SoundObj_PlaySE(this->audio.get(), 6);
                 SoundObj_PlaySE_Direct(this->audio.get(), 0x54);
             } else {
-                KartMovement_SetTravelProgress(this->movement.get(), lbl_806D26EC);
+                this->movement.get()->SetTravelProgress(lbl_806D26EC);
             }
             TireEffect_ResetSpin(this->tornado.get(), lbl_806D26EC, lbl_806D26EC);
         }
@@ -3122,8 +3114,8 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
         }
         if (isPlayer == 1) {
             void *mv = movement.p;
-            float max = KartMovement_CalcMaxSpeed(mv, 1);
-            Tachometer_UpdateDisplaySpeed(KartMovement_CalcCurrentSpeed(mv, 1), max);
+            float max = ((KartMovement *)mv)->CalcMaxSpeed(1);
+            Tachometer_UpdateDisplaySpeed(((KartMovement *)mv)->CalcCurrentSpeed(1), max);
             Tachometer_SetCoinCount(coinCount);
         }
     }
@@ -3174,7 +3166,7 @@ void clCarObject::UpdateCamera(int arg2, int arg3) { /* 0x8004EDD4 size:0x204  K
     } else {
         mv = this->movement.get();
         keySpeed = KartItem_CalcKeySpeedFromTable(mv);
-        ratio = Saturate_Double(KartMovement_CalcSpeedWithCoinBonus(mv, 0) / (lbl_806D2770 * keySpeed), lbl_806D26EC, lbl_806D26FC);
+        ratio = Saturate_Double(mv->CalcSpeedWithCoinBonus(0) / (lbl_806D2770 * keySpeed), lbl_806D26EC, lbl_806D26FC);
         bus = this->driver->itemBus;
         sel = 0.0f;
         if ((bus->mask & 0x0000200000000000ULL) == 0) {
@@ -3248,7 +3240,7 @@ float KartItem_GetMaxSpeedWithBonus(clCarObject *self) { /* 0x8004F040 size:0xB8
 /* The kart's accessors are members; their symbols keep the C view names
  * (tools/extab_user_renames.json), which other units call. */
 float clCarObject::GetCurrentSpeed() const { /* 0x8004F0F8 size:0x28 KartItem_GetCurrentSpeedWithBonus */
-    return KartMovement_CalcSpeedWithCoinBonus(movement.get(), 0);
+    return movement.get()->CalcSpeedWithCoinBonus(0);
 }
 
 float *clCarObject::GetTransformMatrix() { /* 0x8004F120 size:0xC CarObject_GetTransformMatrix */
@@ -3408,7 +3400,7 @@ void clCarObject::SetTireColorY(float y) { /* 0x8004F560 size:0x24 SetTireColorY
 
 unsigned char clCarObject::TryHop(unsigned char spin) { /* 0x8004F584 size:0xA4 KartItem_TryArmBoostOnLanding */
     void *tracker;
-    if (!KartMovement_TryJump(movement.get(), lbl_806D26FC)) {
+    if (!movement.get()->TryJump(lbl_806D26FC)) {
         return 0;
     }
     if ((tracker = g_rankLog) == 0) {
@@ -3435,7 +3427,7 @@ void clCarObject::SetYaw(float v) { /* 0x8004F634 size:0xC KartItem_SetYaw */
 }
 
 void clCarObject::SetPosition(void *pos) { /* 0x8004F640 size:0x28 CarObject_SetPosition */
-    KartMovement_SetPosition(movement.get(), pos, 0);
+    movement.get()->SetPosition((Vec3 *)pos, 0);
 }
 
 void clCarObject::SetMatrix(float *mtx) const { /* 0x8004F668 size:0x24 CarObject_SetMatrix */
@@ -4280,7 +4272,7 @@ void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__15ItemE
 static inline unsigned char KartItem_PlayLandingBoostSE(clCarObject *owner) {
     void *stats;
 
-    if (!KartMovement_TryJump(owner->movement.get(), 1.0f)) {
+    if (!owner->movement.get()->TryJump(1.0f)) {
         return 0;
     }
     stats = SINGLETON_INSTANCE(g_rankLog);
@@ -4360,7 +4352,7 @@ void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410  TickStatus__15Ite
 
 int ItemEffectDesc_OnApply_BoostLandingSE(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051100 size:0x84 */
     if (isPrimary == 1) {
-        if (KartMovement_TryJump(owner->movement.get(), lbl_806D26FC) != 0) {
+        if (owner->movement.get()->TryJump(lbl_806D26FC) != 0) {
             void *stats;
 
             if ((stats = g_rankLog) == 0) {

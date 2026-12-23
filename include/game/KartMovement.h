@@ -136,6 +136,14 @@ typedef struct KartMovement {
     ~KartMovement();
 #endif
 #ifdef __cplusplus
+    float CalcMaxSpeed(int);  /* the callers pass 1 */
+    float CalcCurrentSpeed(int) const;
+    float CalcSpeedWithCoinBonus(unsigned char bonus) const;
+    void SetPosition(Vec3 *pos, unsigned char flag);
+    float GetWheelDrop(int i);
+    void SetTravelProgress(float p);
+    unsigned char TryJump(float f);
+    void SyncPrevMatrices();
     void SetMatrix(float *m);
     void SetRotation(float *m);
     void OrientFromCorners();
