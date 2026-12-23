@@ -6260,3 +6260,60 @@ Findings that may help later:
   the flag that frees the await-then-free placeholder and the homing match.
 - RivalRun: RRRivalAI is the C view of RIRival; both share RIRivalInfo
   (0x04 is the drift boost; > 0 marks a fast rival).
+## Function-body readability, lane 1 (12-23)
+
+`python3 tools/decomp_style.py [--unused]` counts decompiler leftovers in
+src/game and include/game: placeholder parameter/local names, gotos, raw
+`(char *)p + N` offsets, and (with `--unused`) locals MWCC reports with
+`-w unusedvar`. It skips `#ifndef __MWERKS__` host code. Start 12-23:
+names 97, goto 153, offsets 42, unused 40; after the first pass: 88 / 84 /
+42 / 14.
+
+- A goto chain that restarts a frame counter (`if (step > 0) { if (end >=
+  start) goto reset; goto skip; } else if (end > start) goto skip;`) is an
+  inlined method with early returns: `if (step > 0) { if (end < start)
+  return; } else if (end > start) return; ...reset...`. A bool-returning
+  helper or a `?:` condition does not match (MWCC materialises the bool).
+  Used for ESCounter::Restart (EffectSteering) and ef_speed's RestartTimer.
+- A lookup inlined into several getters with `goto check_entry` becomes a
+  static inline returning the entry (ResourceTable_Find).
+- A `goto done` out of a top-tested loop can be `break` (PathManager), but
+  a `return` inside an inline function adds a jump to a shared exit.
+- Kept on purpose: `goto fail` error paths (DVDLoad, clRipple, clSea,
+  CoinSystem, ClSound, ClStream); clButtonLamp's on/off mask gotos (if/else
+  becomes two tests); WarpDashMgr's `goto done` (moving `zone = -1` before
+  the loop changes code); Item.c's `null_item` (returns `(int)item`).
+- Most raw offsets are strided cursors or `jobj + 0x44` with matching notes;
+  left alone.
+- Many "placeholder" hits are colour channels (r/g/b/a) and ratios; names
+  were only given where a caller or a field says what the value is.
+
+`tools/reindent.py FILE` fixes code left in column 0 without moving lines
+(so __LINE__ and the object stay the same); `--all` also re-indents lines
+that have some indentation, but it disagrees with several existing case
+styles, so check its diff. It handles `extern "C" {`, `#if/#else` braces,
+labels and initializers; it refuses a file when a top-level declaration
+would be indented. Whitespace-only commits go into `.git-blame-ignore-revs`.
+
+Only 10 files still have unindented bodies, and none were re-indented,
+because each one is patched by mkgp2-pc (port/patches/src/game/*.patch;
+re-indenting breaks the next upstream merge) or held by another lane:
+RaceVoice.c (patched, lane 3 range), CardCreate_Page.cpp and
+Sci2Card_BuildRetryReceiptLine.c / Sci2Card_ReceiptTables.c (card units,
+noauto work), Item.c, KartItem.c, ThinkBoxCreate.cpp, clFlow.cpp
+(patched), clCSSceneNextRace.cpp (lane 3), objview/clRipple.cpp (1 line).
+
+Files that mkgp2-pc patches (as of 12-23), to leave out of whitespace
+sweeps; the patch names are older unit names, mapped to today's files:
+BootDispatcher.cpp, CoinChallenge.cpp, CollisionFile*, CalcSoundDirection.c
+(CourseBgm_Load), DVDLoad.c, Debug.c, Scene3D.c (DebugTextOutput),
+DrawNamCamImage.c, EnemyItemTable.c, FlowDispatcher.cpp (Flow_TransitionTo,
+MainGameLoop), GabyouItem*, Backup.c (GameBoot_Init), Item.c, KartItem.c
+(ItemHandler_Star), KartFx*, MukadeItem.c, clCGameDK.cpp
+(NokoNoko_CheckHitAndKill), PCBCheck*, SpriteHandle*, texPalette.cpp,
+TaMode_FrameUpdate.cpp, EName3D.cpp (TexMgr_SetTextureW), ThinkBoxCreate.cpp,
+clCSScenePlayDemo.cpp, clFlow.cpp, clFlowEntry.cpp, clFlowItem.cpp,
+clFlowTitle.cpp, clGame.c, clGameBattle.cpp, clLineManager.cpp,
+clsound/ClSound.c, clstream/ClStream.c, main.c, mapobject/*, objview/*,
+clCSSceneAttract.cpp (Draw2D_*), sprite/Sprite.cpp, voice/RaceVoice.c, and
+src/triforce acsocket.c, amnet.c, amsys.c.
