@@ -1,6 +1,6 @@
 /*
  * Kart animation tuning and the per-character joint names: data without
- * code. KartItem.c and KartPreviewObj.c (and Items.cpp through KartDriver.h)
+ * code. KartItem.cpp and KartPreviewObj.cpp (and Items.cpp through KartDriver.h)
  * read it; none of them can define it, because it lies in link order between
  * CardPrinterChecker_Draw.cpp and CardSaveData_Parser.c:
  *   .rodata 0x80313648..0x80315378  the 258 joint names

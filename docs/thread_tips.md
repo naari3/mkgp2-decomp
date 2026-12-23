@@ -6810,7 +6810,16 @@ Left as C, with the reason:
   switches; the converter does not untangle it yet.
 - Terrain (Terrain_WallEdgeTest differs) and Sci2Card_BuildRetryReceiptLine
   (compile errors) not looked at closely.
-- Not tried: units other lanes edited in the last 90 minutes (StrPcbDevice,
+- Second pass (06:40Z): ItemObjectManager, SuikaBallObj, BtMode_RenderFrame,
+  ItemAliasSprite, KartPreviewObj, StrPcbDevice and KartItem became .cpp.
+  KartItem needed `(void *)` on the literals of its raw CharacterEntry
+  tables and Cull_SphereInFrustum.h's `struct Vec3f` tag replaced by the
+  typedef; its Update/Draw/Show calls of clFAllDisp, clMslDisp and clRubDisp
+  are member calls now (clRubDisp got a header). CreditMgr, BananaTriple,
+  Item_NezumiBakudan, Item_NiseMarioCoin and LapBanner differ or do not
+  compile as C++. No conversion added a permuter or fakematch mark; the two
+  in FlowPanel were in the .c already.
+- First pass, not tried: units other lanes edited in the last 90 minutes (StrPcbDevice,
   CreditMgr, LapBanner, BtMode_RenderFrame, DrawEffectSpriteFx,
   ItemObjectManager, BananaTriple, Item_NezumiBakudan, Item_NiseMarioCoin,
   SuikaBallObj, KartPreviewObj, CoinSystem, ItemAliasSprite, KartItem),

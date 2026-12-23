@@ -2,7 +2,7 @@
 #define GAME_CLAMP_H
 
 /* Saturate_Double, Saturate_Int, Clamp_Int (0x80038778..0x800387D8): defined
- * in a header in the original. StrPcbDevice.c is built with -sym on, so they
+ * in a header in the original. StrPcbDevice.cpp is built with -sym on, so they
  * go to this header's .text after that file's functions; the whole game
  * calls these copies. No exception table entries. The file includes this
  * header after its own functions, so automatic inlining has not seen them
