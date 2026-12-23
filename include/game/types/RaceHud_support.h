@@ -47,7 +47,7 @@ struct RankSlot *RankSlot_GetByIndex(int i);
 int FaceEffect_GetNameRes(int a, int b, int c);
 extern const float g_faceIconScaleX;
 extern const float g_faceIconScaleY;
-extern const float clCSResultChallenge_rodata_80362858[6];
+extern const float g_resultGPSlotX[6];
 struct KartDriver *GetKartSlotKartVariant(int slot);
 void clCSPartsGoal_Load(void);
 void clCSPartsResultRank_Preload(void);

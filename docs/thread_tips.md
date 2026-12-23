@@ -6044,6 +6044,19 @@ Lane 1 sweeps (12-22):
 - HudFlow's extab_order entry (Destroy generated first, placed last) is not fixed by
   making Destroy an inline virtual: that also moves it to the start of .text.
 
+## Literals renumber the named @N keys too (lane 3, 12-23)
+
+- A new string literal renumbers the unit's later `@N` objects. Besides the
+  extab keys (tools/extab_renumber.py --write), tools/extab_user_renames.json
+  can hold `"@N": "lbl_X"` and `"@N": "active:NAME"` keys for named objects.
+  extab_renumber leaves those alone: a stale `active:` key stops the build
+  ("active: symbols not found"), a stale plain key silently names the wrong
+  object. Compile the unit by hand and match the keys to the objects by
+  section offset (`objdump -t`). MapEffectFA's @1..@5 had already drifted
+  before 12-23.
+- When checking a change, delete build/GNLJ82/main.dol before ninja: a failed
+  build leaves the old one, and its SHA still prints as a match.
+
 ## Lane 3 naming pass, 12-22: symbols.txt blobs and the DListUtil literals
 
 - Many lane-3 units already name their tables in the source, but symbols.txt

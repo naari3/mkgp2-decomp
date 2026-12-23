@@ -907,3 +907,10 @@ Offset- or number-style names left alone, and why:
   (`Vec3 CarObject_GetWallPoint(KartMovement *)`, same symbol; under MWCC the
   hidden result pointer is the old first argument). The file-local PfsVec
   struct is gone; its users take Vec3c (include/game/types/Vec3c.h).
+
+## Result screen data (12-23, lane 3)
+
+- clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
+  (where each of the six result models stops after sliding in from x 718).
+- resultscene.cpp: lbl_806D8664 -> g_resultFrameAnimBase (first resource id
+  of the 13-frame animation, per half; preloaded and stepped through).
