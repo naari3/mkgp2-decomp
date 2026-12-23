@@ -4997,6 +4997,13 @@ Two estimate and register facts from the same unit:
   does not expand: look for a call the original made through one more inline
   (`rc.SetColor(PackColor(255, 255, 255, al))` in NameEntry::DrawKeys, 498 to
   514).
+- The estimate of an inline function depends on what the including unit
+  sees of its callees. `~ChoicePanel` is 502 (expanded) where TextManager's
+  destructor is only declared (TEXTMANAGER_EXTERN_DTOR, as game/FlowScene.h
+  sets it) and 513 (a call) where it is the inline `{}`. A unit whose target
+  calls ChoicePanel_dtor therefore saw the inline destructor: include
+  game/types/TextManager.h before game/FlowScene.h (clCSSceneNextRaceBT).
+  clCSSceneAccoladeTA is the opposite case (expanded in the holder).
 - A value read through an inline getter that has its own local
   (`static inline int InputDir() { int d = GetInput()->dir; return d; }`)
   gets an early temporary, numbered above the caller's named locals, and so a

@@ -13,6 +13,7 @@
  */
 
 #include "game/FlowScene.h"
+#include "game/TextRenderer.h"
 
 typedef long long OSTime;
 extern "C" OSTime OSGetTime(void);
@@ -61,8 +62,6 @@ void FlowPanel_Close(FlowPanel *p);
 void FlowPanel_SetPos(FlowPanel *p, float x, float y);
 void FlowPanel_SetLayer(FlowPanel *p, int v);
 void clFlowKart_SetupTextLayout(FlowPanel *p, int layout);
-void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *a, TextManager *tm, int mode);
 const char *GetTextureByIdAndLang(unsigned int id, int lang);
 void SpritePairOwner_SetFrontPos(SpritePairOwner *p, float a, float b);
 void SpritePairOwner_SetFrontHandlePos(SpritePairOwner *p, float a, float b);

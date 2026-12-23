@@ -16,6 +16,8 @@
  * game/resultscene_shared.h (which declares the same things). */
 #include "game/sprite/Sprite.h"
 #include "game/resultscene_private.h"
+#include "game/TexMgr.h"
+#include "game/TextRenderer.h"
 #include "game/types/PopupInfo.h"
 #include "game/types/InputState.h"
 #include "game/types/ResCtrl.h"
@@ -41,14 +43,6 @@ extern void UiSE_SelectChange(void);
 extern int Clamp_Int(int v, int lo, int hi);
 extern int CreditMgr_GetCreditCount(int slot);
 extern int CreditMgr_GetCoinsPerCredit(int slot);
-extern void TexMgr_SetTexture(void *tm, const char *fmt, ...);
-extern void TexMgr_SetPos(void *t, float x, float y);
-extern void TexMgr_SetScale(void *t, float sx, float sy);
-extern void TexMgr_SetAngle(void *t, float angle);
-extern void TexMgr_SetAlign(void *text, int mode);
-extern void TexMgr_ApplyAlign(void *text);
-extern void *TextRenderer_GetInstance(void);
-extern void TextRenderer_Draw(void *a, void *b, int c);
 extern void ResCtrl_Clear(ResCtrl *r);
 extern void SpriteHandle_DrawOnce_r(ResCtrl *r, int n);
 void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm);
@@ -78,11 +72,11 @@ static inline void PopupSprite_SetScale(Sprite *s, float k) {
     s->scaleX = k;
     s->scaleY = k;
 }
-static inline void PopupText_SetCol(ResultPopupText *t, unsigned int c) {
+static inline void PopupText_SetCol(TextManager *t, unsigned int c) {
     t->color = c;
 }
 #define POPUP_SPR(o, i) ((Sprite *)*PtrVec_At(&(o)->sprites, (i)))
-#define POPUP_TXT(o, i) ((ResultPopupText *)*PtrVec_At(&(o)->labels, (i)))
+#define POPUP_TXT(o, i) ((TextManager *)*PtrVec_At(&(o)->labels, (i)))
 static inline InputState *PopupInput_Get() {
     return SINGLETON_INSTANCE(g_pInputState);
 }
@@ -102,7 +96,7 @@ static inline int Popup_CountIdle(ChoicePanel *o) {
 
 inline ChoicePanel::~ChoicePanel() {
     for (std::vector<Sprite *>::iterator it = sprites.begin(); it != sprites.end(); ++it) Sprite_Destroy(*it, 1);
-    for (std::vector<ResultPopupText *>::iterator jt = labels.begin(); jt != labels.end(); ++jt) {
+    for (std::vector<TextManager *>::iterator jt = labels.begin(); jt != labels.end(); ++jt) {
         delete *jt;
     }
 }
@@ -141,11 +135,11 @@ inline ChoicePanel::ChoicePanel(int initialMode, int enabled, int index)
     Sprite_SetAnimParam(sprites.at(0), 0x23e7, 0x1ecd);
     Sprite_SetAnimParam(sprites.at(1), 0x23e7, 0x1ecd);
     for (it = (void **)labels.begin(); it != (void **)labels.end(); ++it) {
-        *it = new ResultPopupText;
-        TexMgr_SetTexture(*it, lbl_806D884C);
-        ((ResultPopupText *)*it)->font = 1;
-        TexMgr_SetAlign(*it, 1);
-        ((ResultPopupText *)*it)->advance = lbl_806D8854;
+        *it = new TextManager;
+        TexMgr_SetTexture((TextManager *)*it, lbl_806D884C);
+        ((TextManager *)*it)->font = 1;
+        TexMgr_SetAlign((TextManager *)*it, 1);
+        ((TextManager *)*it)->advance = lbl_806D8854;
     }
     {
         PopupInfo *info = PopupInfo_Get(idxA);
@@ -163,7 +157,7 @@ inline ChoicePanel::ChoicePanel(int initialMode, int enabled, int index)
         PopupInfo *info = PopupInfo_Get(idxB);
         TexMgr_SetTexture(labels.at(3), info->textD);
     }
-    for (it = (void **)labels.begin(); it != (void **)labels.end(); ++it) TexMgr_ApplyAlign(*it);
+    for (it = (void **)labels.begin(); it != (void **)labels.end(); ++it) TexMgr_ApplyAlign((TextManager *)*it);
     ChoicePanel_UpdateCredits(this);
     PopupSprite_SetPos((Sprite *)frame.s, lbl_806D87D4, lbl_806D8850);
     PopupSprite_SetPos((Sprite *)cursor.s, lbl_806D87D4, lbl_806D8850);
@@ -293,12 +287,12 @@ extern "C" inline void ChoicePanel_UpdateCredits(ChoicePanel *o) {
             if (!isJapanese()) {
                 PopupInfo *info = PopupInfo_Get(o->idxA);
                 void **text = (void **)&o->labels.at(0);
-                TexMgr_SetTexture(*text, info->textA, CreditMgr_GetCreditCount(o->creditMgr));
+                TexMgr_SetTexture((TextManager *)*text, info->textA, CreditMgr_GetCreditCount(o->creditMgr));
                 TexMgr_ApplyAlign(o->labels.at(0));
             } else {
                 PopupInfo *info = PopupInfo_Get(o->idxA);
                 void **text = (void **)&o->labels.at(1);
-                TexMgr_SetTexture(*text, info->textB, CreditMgr_GetCreditCount(o->creditMgr));
+                TexMgr_SetTexture((TextManager *)*text, info->textB, CreditMgr_GetCreditCount(o->creditMgr));
                 TexMgr_ApplyAlign(o->labels.at(1));
             }
         } else if (unavailable == 1) {
@@ -489,7 +483,7 @@ extern "C" inline void ChoicePanel_Draw(ChoicePanel *o) {
     mgr = TextRenderer_GetInstance();
     {
         void **jt;
-        for (jt = (void **)o->labels.begin(); jt != (void **)o->labels.end(); ++jt) TextRenderer_Draw(mgr, *jt, 5);
+        for (jt = (void **)o->labels.begin(); jt != (void **)o->labels.end(); ++jt) TextRenderer_Draw(mgr, (TextManager *)*jt, 5);
     }
     SpriteAnim_Draw((Sprite *)o->cursor.s);
 }
