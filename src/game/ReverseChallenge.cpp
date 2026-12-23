@@ -162,7 +162,6 @@ Vec3 g_reverseChallengeCamEye;
 Vec3 g_reverseChallengeCamInterest;
 
 #define RCF(x) (*(const float *)&(x))
-#define RC_ENDED (*(unsigned char *)&g_raceEnded)
 
 static inline unsigned char RC_InsideStartQuad(Vec3 *p, float *n)
 {
@@ -320,9 +319,9 @@ clCGameWC::clCGameWC() {
     hud->RegisterOverlay(0x11, 0);
     hud->RegisterOverlay(0x12, 0);
     hud->RegisterOverlay(0xE, 0);
-    *(unsigned char *)&g_lakituStartAnimDone = 0;
+    g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
-    *(unsigned char *)&g_raceEnded = 0;
+    g_raceEnded = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     PreloadEffectResources(1);
     PreloadEffectResources(9);
@@ -376,7 +375,7 @@ int clCGameWC::Update()
     }
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     input = InputMgr_GetPlayer(GetInputManager(), 0);
-    if (RC_ENDED != 1) {
+    if (g_raceEnded != 1) {
         if (g_autoAccelerate == 0) {
             a = input->GetAccelerator();
         } else {
@@ -506,8 +505,8 @@ int clCGameWC::Update()
                 CObj_SetMode(scene, 1);
             }
             NokoNokoChallenge_SaveResult(this, coins, x42);
-            RC_ENDED = 1;
-            *(unsigned char *)&g_lakituStartAnimDone = 0;
+            g_raceEnded = 1;
+            g_lakituStartAnimDone = 0;
         } else if (hud->ResultOverlayDone()) {
             return NokoNokoChallenge_TransitionToResult(this);
         }

@@ -780,10 +780,10 @@ int clCGameRB::Update()
     {
     unsigned char flag;
     clInputInterface *input = (clInputInterface *)InputMgr_GetPlayer(GetInputManager(), 0);
-    if (*(unsigned char *)&g_raceEnded != 1) {
+    if (g_raceEnded != 1) {
         float accelerator;
         float brake;
-        if (*(unsigned char *)&g_autoAccelerate == 0) {
+        if (g_autoAccelerate == 0) {
             accelerator = input->GetAccelerator();
         } else {
             accelerator = 0.8f;
@@ -850,8 +850,8 @@ int clCGameRB::Update()
                 WeatherSystem_OnFinish(0);
             }
             NokoNokoChallenge_SaveResult(this, won ? 15 : 0, won);
-            *(unsigned char *)&g_raceEnded = 1;
-            *(unsigned char *)&g_lakituStartAnimDone = 0;
+            g_raceEnded = 1;
+            g_lakituStartAnimDone = 0;
         } else if (hud->ResultOverlayDone()) {
             return NokoNokoChallenge_TransitionToResult(this);
         }
@@ -1317,7 +1317,7 @@ extern "C++" void RIRival::Tactics() {
         this->laneCooldown = 120;
     }
 
-    if (*(unsigned char *)&g_raceEnded) {
+    if (g_raceEnded) {
         return;
     }
     if (this->itemCooldown > 0) {
@@ -1697,9 +1697,9 @@ clCGameRB::clCGameRB() {
     hud->RegisterOverlay(0x11, 0);
     hud->RegisterOverlay(0x12, 0);
     hud->RegisterOverlay(0xE, 0);
-    *(unsigned char *)&g_lakituStartAnimDone = 0;
+    g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
-    *(unsigned char *)&g_raceEnded = 0;
+    g_raceEnded = 0;
     g_raceTimeRemaining = MiniGame_GetTimerValue();
     g_totalLaps = 1;
     PreloadEffectResources(9);
