@@ -171,7 +171,12 @@ void clCSSceneCourceAdj::Update() {
         Object_SetJObjPositionZ(g_adjViewerModel, g_adjModelZ);
         /* fakematch (hand): natural code is `entry = &g_adjCourseModels[g_adjCourse]`.
            The target keeps the scaled index in the entry register and adds the
-           table base to it, so the offset has to be a named value first. */
+           table base to it, so the offset has to be a named value first.
+           Tried 12-23, all with the same two registers swapped (index in r0,
+           base in r4; 4 words): the pointer as above, a reference, the table
+           through a local `models`, the index through a local, direct
+           `g_adjCourseModels[g_adjCourse].x` three times, `entry = table;
+           entry += index;` and `index + table`. */
         int off = g_adjCourse * 36;
         off += (int)g_adjCourseModels;
         const CourseAdjModelEntry *entry = (const CourseAdjModelEntry *)off;
