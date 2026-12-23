@@ -87,7 +87,7 @@ extern float Vec3_ToYaw(float *v);
 
 /* --- extern decls: large-data refs (@ha/@l pairs, asm_fn body only) --- */
 extern void EffectVfx4E_TextSplash_Tick(void);
-extern void Effect_HitFlash_Update(void);
+#include "game/DrawEffectHitFx.h"
 
 /* The hit, launch and orbit phases reuse the same countdown and ground height. */
 typedef struct PowWork {

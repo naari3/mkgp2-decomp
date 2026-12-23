@@ -1236,7 +1236,7 @@ extern void Vec2_RotateY(Vec*, const Vec*, float);
 extern void Vec2_RotateX(Vec*, const Vec*, float);
 extern void Vec3_Subtract_DestFirst(Vec*, const Vec*, const Vec*);
 extern float Rand_RangeFloat(float, float);
-extern void Effect_ExplosionPiece_Update(void);
+#include "game/DrawEffectHitFx.h"
 extern void Effect_KartJoint12_3Stage_Update(void);
 extern void SoundMgr_PlaySE_Positional(unsigned int sound, const Vec *position,
 int mode);

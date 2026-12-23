@@ -114,7 +114,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
 extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
-extern void Effect_ExplosionPiece_Update(void);
+#include "game/DrawEffectHitFx.h"
 extern unsigned char *DrawEffect_SpawnDirect(void (*fn)(void));
 extern void Vec3_Copy(void *dst, void *src);
 extern float Rand_RangeFloat(float lo, float hi);

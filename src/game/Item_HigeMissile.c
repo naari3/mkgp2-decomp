@@ -14,7 +14,7 @@ extern int ItemAlias_HitRemapLookup(int itemId);
 extern float Vec3_ToYaw(float *v);
 extern void GetSpawnPosition(void *, float x, float y, float z);
 extern void * DrawEffect_SpawnDirect(void *);
-extern void Effect_ExplosionPiece_Update(void);
+#include "game/DrawEffectHitFx.h"
 extern void Effect_Res76_MatrixSource_Init(void);
 
 extern float Rand_RangeFloat(float lo, float hi);
@@ -214,7 +214,6 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
 }
 
 extern void SpriteSlot_Container_Free(void *);
-extern void Effect_ExplosionPiece_Update(void);
 extern void Vec3_Copy(void *dst, void *src);
 extern float Rand_RangeFloat(float lo, float hi);
 extern void Vec2_RotateX(void *dst, void *src, float a);

@@ -35,7 +35,7 @@ extern void Vec3_Copy(void *dst, void *src);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 
 #include "game/DrawEffectCoinFx.h"
-extern void Effect_HitFlash_Update(void);
+#include "game/DrawEffectHitFx.h"
 extern void EffectVfx82_FieldItemDropPuff_Tick(void);
 extern float Rand_RangeFloat(float lo, float hi);
 extern void Vec2_RotateX(void *dst, void *src, float a);

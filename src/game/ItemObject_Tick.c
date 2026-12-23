@@ -577,7 +577,7 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
 extern float FAbs_FloatAsDouble(float x);
 extern float Mtx44_GetYawOfPosZ(float m[4][4]);
 extern float AngleStepTowards_Shortest(float current, float target, float step);
-extern void Effect_KartOrbitSpark_Update(unsigned char *self);
+#include "game/DrawEffectHitFx.h"
 
 void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub)
 {

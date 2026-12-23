@@ -37,7 +37,7 @@ typedef struct HitFlashEffect {
     unsigned char flag190;       /* 0x190 */
 } HitFlashEffect;
 
-extern void Effect_HitFlash_Update(void);
+#include "game/DrawEffectHitFx.h"
 extern HitFlashEffect * DrawEffect_SpawnDirect(void *);
 
 void Item_FireBall_SpawnHitFlash(HitFlashSrc *src, HitFlashTarget *target, signed char type, float yaw)
