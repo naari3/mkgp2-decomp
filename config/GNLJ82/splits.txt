@@ -2123,7 +2123,7 @@ game/GetTextureByIdAndLang.c:
 	extabindex  start:0x80024D94 end:0x80024DA0
 	.text       start:0x8013C2D4 end:0x8013C334
 
-game/RenderTargetSingleton.c:
+game/RenderTargetSingleton.cpp:
 	extab       start:0x8000D3D8 end:0x8000D400
 	extabindex  start:0x80024DA0 end:0x80024DC4
 	.text       start:0x8013C334 end:0x8013C4A4
