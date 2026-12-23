@@ -6295,7 +6295,13 @@ Left as VHolder, with what was tried:
 
 - `VHolder<clCamera>` and `VHolder<LObjList>` (clMnPedalTasks.h): explicit
   specialisations whose destructors clMnBackTask_holders.inc writes out of
-  line to place them after ~clMnHandleFont. Not tried with auto_ptr yet.
+  line. Tried as plain std::auto_ptr members: every function matches and
+  the two destructors land at their addresses (0x8020203C, 0x802020B8) by
+  themselves, so the .text side needs no device. Only the unit's extab
+  order differs: the target has the two destructors' entries first, before
+  clMnBackTask::Draw's; as template instances their entries come last,
+  after the constructor's. What makes them be generated that early is the
+  open question.
 - `clCSResultChallenge::step`: with auto_ptr, Draw swaps r28/r29 in the
   spark loop. Tried `HudResSet_Draw(step.get())`, `(&*step)`, a local
   pointer first, and the helper as a member `step->Draw()`.
