@@ -1171,15 +1171,11 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
         if (this->resultSePlayed == 1) {
             return 1;
         }
-        /* fakematch (hand): the volatile read in the second owner test makes
-         * the owner's bus pointer and flags load twice, as in the target (the
-         * first test can be plain); the victim's flags load once (vf).
-         * natural: unknown, four plain tests share both loads. */
         drv2 = this->driver.p;
         b28 = Flags_Test(drv2->itemBus->mask, 0x20000000ULL);
         vf = victim->itemBus->mask;
         b27 = Flags_Test(vf, 0x20000000ULL);
-        b26 = Flags_Test((*(ItemEffectBus * volatile *)&drv2->itemBus)->mask, 0x10000000ULL);
+        b26 = Flags_Test(this->driver->itemBus->mask, 0x10000000ULL);
         b25 = Flags_Test(vf, 0x10000000ULL);
         memset(&ev, 0, 0x1ec);
         {
