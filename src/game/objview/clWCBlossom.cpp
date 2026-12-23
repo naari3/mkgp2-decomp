@@ -1,10 +1,13 @@
 /* clWCBlossom: deferred generation, definitions in reverse address order.
  * The compiler emits the vtable, base list, RTTI records and class names. */
 #include "game/miyazakishare/DListUtil.h"
-#include "game/ObjViewParticles_private.h"
+#include "game/mapobject/mapobject.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clWCBlossom.h"
 extern "C" {
+extern struct BlossomEmitter kBlossomEmitters[7];
+extern float g_randTable64[64];
+extern float g_randTable48[49];
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);
 }
@@ -12,9 +15,9 @@ void MemoryManager_Free(void *);
 #define kEmitters kBlossomEmitters
 #endif
 #ifdef __MWERKS__
-static const ParticleEmitter kEmitters[7] = {
-#else /* ObjViewParticles_private.h declares it without const */
-ParticleEmitter kEmitters[7] = {
+static const BlossomEmitter kEmitters[7] = {
+#else /* declared above without const */
+BlossomEmitter kEmitters[7] = {
 #endif
     {{222.0f, 130.0f, -1600.0f}, {100.0f, 70.0f, -1700.0f}},
     {{222.0f, 130.0f, -1300.0f}, {100.0f, 70.0f, -1300.0f}},
@@ -49,8 +52,8 @@ clWCBlossom::clWCBlossom() {
     default: model = new clNormal3D("ef_cherryblossom.dat", 1); break;
     }
     clNormal3D_SetFlags(model, 0x40000000, 0);
-    directions = (ParticleDirection *)AllocArray(0x70);
-    particles = (ObjParticle *)AllocArray(0x13B0);
+    directions = (BlossomWind *)AllocArray(0x70);
+    particles = (BlossomPetal *)AllocArray(0x13B0);
     for (i = 0; i < 7; i++) {
         Vec3_Subtract(&kEmitters[i].end, &kEmitters[i].start, &directions[i].direction);
         Vec3_Normalize(&directions[i].direction, &directions[i].direction);
@@ -77,8 +80,8 @@ void PSMTXMultVec(const Mtx, const Vec3f *, Vec3f *);
 float Saturate_Double(float, float, float);
 }
 
-static inline ObjParticle *FindFreeParticle(clWCBlossom *self) {
-    for (ObjParticle *p = self->particles; p < self->particles + 70; p++) {
+static inline BlossomPetal *FindFreeParticle(clWCBlossom *self) {
+    for (BlossomPetal *p = self->particles; p < self->particles + 70; p++) {
         if (-1.0f == p->age) return p;
     }
     return 0;
@@ -120,7 +123,7 @@ void clWCBlossom::Update() {
         float distance = PSVECSquareMag(&delta);
         float facing = Vec3_Dot(&delta, &self->directions[i].direction);
         if (distance < 9000000.0f && facing >= 0.0f) {
-            ObjParticle *p = FindFreeParticle(self);
+            BlossomPetal *p = FindFreeParticle(self);
             if (p != 0) {
                 p->age = 0.0f;
                 p->position.x = PositionRandom(self, 50.0f, -25.0f) + kBlossomEmitters[i].start.x;
@@ -147,7 +150,7 @@ void clWCBlossom::Update() {
             self->directions[i].cooldown = (int)(3.0f * g_randTable64[self->cooldownRandom++] + 7.0f);
         }
     }
-    for (ObjParticle *p = self->particles; p < self->particles + 70; p++) {
+    for (BlossomPetal *p = self->particles; p < self->particles + 70; p++) {
         if (-1.0f != p->age) {
             PSVECAdd(&p->position, &p->velocity, &p->position);
             PSVECAdd(&p->rotation, &p->spin, &p->rotation);
@@ -169,17 +172,6 @@ typedef struct HSD_DObj HSD_DObj;
 
 #include "game/types/GXChannel.h"
 
-struct BlossomPetal {
-    float active;
-    Vec3f pos;
-    float rx;
-    float ry;
-    float rz;
-    float x1c;
-    float alpha;
-    unsigned char pad24[0x48 - 0x24];
-};
-
 extern "C" {
 extern HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 extern unsigned char Cull_SphereVisible(Vec3f *pos, float radius);
@@ -195,18 +187,18 @@ void clWCBlossom::Draw() {
     Mtx tmp;
     Mtx m;
 
-    for (e = (BlossomPetal *)o->particles; e < (BlossomPetal *)o->particles + 70; e++) {
-        if (-1.0f != e->active && Cull_SphereVisible(&e->pos, 6.0f)) {
+    for (e = o->particles; e < o->particles + 70; e++) {
+        if (-1.0f != e->age && Cull_SphereVisible(&e->position, 6.0f)) {
             PSMTXScale(m, 0.6f, 0.6f, 0.6f);
-            PSMTXRotRad(tmp, 'Z', e->rz);
+            PSMTXRotRad(tmp, 'Z', e->rotation.z);
             PSMTXConcat(m, tmp, m);
-            PSMTXRotRad(tmp, 'X', e->rx);
+            PSMTXRotRad(tmp, 'X', e->rotation.x);
             PSMTXConcat(m, tmp, m);
-            PSMTXRotRad(tmp, 'Y', e->ry);
+            PSMTXRotRad(tmp, 'Y', e->rotation.y);
             PSMTXConcat(m, tmp, m);
-            m[0][3] = e->pos.x;
-            m[1][3] = e->pos.y;
-            m[2][3] = e->pos.z;
+            m[0][3] = e->position.x;
+            m[1][3] = e->position.y;
+            m[2][3] = e->position.z;
             Object_SetColorAlphaOnly(o->model, e->alpha, 0);
             GXChannel_PushTransform(&ch, m);
         }
