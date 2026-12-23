@@ -6472,6 +6472,33 @@ vtables whose register is reused, loop end pointers. What was left:
   .rodata) are not a reliable unit boundary: units that never included the
   header have none.
 
+### C units that match as C++ (lane 2, 12-23 05:30Z)
+
+ISESlot.c, KartItemRender.c and ObjGroup.c (joined into clCSOrgKartModel.cpp)
+build as C++ now, so they use the real classes (ISESlot's constructor and
+destructor, clCarObject, TornadoEffect, clCSOrgKartModel). What changed in
+the code when a C unit became C++:
+- A struct assignment copies member by member in C++ (`tmp = color` of a
+  GXColor became four byte copies, a Vec three float copies), where C
+  copies words. An initialization (`GXColor tmp = color;`) or passing the
+  struct by value (ItemObject_SetDirection takes its Vec by value, as
+  ItemTracker.h said) gives the word copy back.
+- ISESlot_FrameUpdate's stack order (vec below its by-value copy) came out
+  only with the aim step in an inline helper (AimItem).
+- A call to an inline member (`camera.get()`) moved CoinJumpFlasher_Toggle
+  after the next function; `camera.p` keeps the order.
+- In C++ `void (*)()` takes no arguments, so callbacks of other shapes
+  need a cast.
+- The C names of constructors and destructors come back through
+  tools/extab_user_renames.json (`__dt__13TornadoEffectFv` ->
+  VisualEffectHolder_Dtor, `__dl__FPv` -> MemoryManager_TimedFree). The
+  renames only run for units with `extab_padding` in configure.py; without
+  it the link fails on the mangled names.
+- at_label_remap's snapshot is per path: copy
+  build/at_label_snapshots/src__game__X.c.json to X.cpp.json before `apply`.
+- auto_ONKARTHIT_block.c sees ItemObject as 0xEC bytes (its frame shrank by
+  0x100 with an ItemObject local), so the 0x1EC-byte hit event views stay.
+
 ## Function-body readability, lane 1 (12-23)
 
 `python3 tools/decomp_style.py [--unused]` counts decompiler leftovers in
