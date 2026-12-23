@@ -48,8 +48,9 @@ typedef struct lbl_806DA0B8_Pool {
 } lbl_806DA0B8_Pool;
 
 
-const unsigned char lbl_806DA260 = 0x4;
-const unsigned char lbl_806DA261 = 0x8;
+/* The StrPcb status bits of the two button lamps (StatusOutput_Update, clButtonLamp.cpp). */
+const unsigned char g_lamp0StatusBit = 0x4;
+const unsigned char g_lamp1StatusBit = 0x8;
 const double lbl_806DA268 = 4503599627370496.0;
 const double lbl_806DA270 = 4503601774854144.0;
 const float lbl_806DA278 = 0.0f;

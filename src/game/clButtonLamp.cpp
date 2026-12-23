@@ -13,7 +13,7 @@ extern "C" {
 #include "game/types/clButtonLamp.h"
 #include "game/StrPcbDevice.h"
 
-extern "C" const unsigned char lbl_806DA260, lbl_806DA261;
+extern "C" const unsigned char g_lamp0StatusBit, g_lamp1StatusBit;
 extern "C" void StatusOutput_Update(clButtonLamp *self) {
     unsigned int on, off;
     int frame;
@@ -38,16 +38,16 @@ extern "C" void StatusOutput_Update(clButtonLamp *self) {
         on = 0; off = 0;
         /* Select exactly one mask for each output before applying both masks. */
         if (!self->out[0]) goto output0_off;
-        on |= lbl_806DA260;
+        on |= g_lamp0StatusBit;
         goto output0_done;
     output0_off:
-        off |= lbl_806DA260;
+        off |= g_lamp0StatusBit;
     output0_done:;
         if (!self->out[1]) goto output1_off;
-        on |= lbl_806DA261;
+        on |= g_lamp1StatusBit;
         goto output1_done;
     output1_off:
-        off |= lbl_806DA261;
+        off |= g_lamp1StatusBit;
     output1_done:;
         if (StrPcb_GetInstance()) {
             if ((unsigned char)on) StrPcb_SetStatusBits(StrPcb_GetInstance(), on, self->status);
