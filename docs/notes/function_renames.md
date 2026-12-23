@@ -1351,6 +1351,17 @@ PtrVec_InsertFill (0x8007C644) and PtrVec_Reserve (0x8007CABC) keep their
 names; they are `std::__vector_pod<unsigned long>::insert` and `reserve`,
 and this unit holds the linked copies.
 
+## clCGameDemoDN keeps its lists in std::vector (12-23, fable thread)
+
+include/game/types/clCGameDemoDN.h includes `<vector>`; `objs` and `models`
+are `std::vector<clMapEffectParts *>` and `std::vector<clNormal3D *>`.
+clCGameDemoDN.cpp and ChallengeDemo_Create.cpp are MSL units.
+
+| old | new |
+| --- | --- |
+| `__dt__21PtrVec<P10clNormal3D>Fv` (0x8020FFB0) | `__dt__Q23std54vector<P10clNormal3D,Q23std24allocator<P10clNormal3D>>Fv` |
+| `__dt__17PtrVec<P7DemoObj>Fv` (0x80210014) | `__dt__Q23std66vector<P16clMapEffectParts,Q23std30allocator<P16clMapEffectParts>>Fv` |
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
