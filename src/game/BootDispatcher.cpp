@@ -41,9 +41,7 @@ void RaceContext_EnsureSingleton();
 void Sci2Card_FlagReceiptTestEnable();
 void InputMgr_Init();
 void StrPcb_EnsureInstance();
-void JvsInput_SetSteeringCalibration(int);
-void JvsInput_SetAccelCalibration(int);
-void JvsInput_SetBrakeCalibration(int);
+#include "game/clInputJAMMA.h"
 void *StrPcb_GetInstance();
 void StrPcb_SetIntensityMode(void *, int);
 void ClStream_SetBus0Volume(unsigned char);
