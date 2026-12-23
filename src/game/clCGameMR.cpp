@@ -252,97 +252,6 @@ extern "C" const Vec3 g_suikaBallFenceEdges[4][2] = {
 
 #include <dolphin/gx/GXVert.h>
 
-static inline int HSD_JObjMtxIsDirty(HSD_JObj *jobj)
-{
-    unsigned char result;
-    if (!jobj) {
-        __assert("jobj.h", 0x25d, "jobj");
-    }
-    result = 0;
-    if (!(jobj->flags & JOBJ_USER_DEFINED_MTX) && (jobj->flags & JOBJ_MTX_DIRTY)) {
-        result = 1;
-    }
-    return result;
-}
-
-static inline void HSD_JObjSetMtxDirty(HSD_JObj *jobj)
-{
-    if (jobj != 0 && !HSD_JObjMtxIsDirty(jobj)) {
-        HSD_JObjSetMtxDirtySub(jobj);
-    }
-}
-
-static inline void HSD_JObjGetTranslation(HSD_JObj *jobj, Vec3 *t)
-{
-    if (!jobj) {
-        __assert("jobj.h", 0x3e4, "jobj");
-    }
-    t->x = jobj->translate.x;
-    t->y = jobj->translate.y;
-    t->z = jobj->translate.z;
-}
-
-static inline void HSD_JObjSetTranslate(HSD_JObj *jobj, Vec3 *t)
-{
-    if (!jobj) {
-        __assert("jobj.h", 0x3a9, "jobj");
-    }
-    jobj->translate.x = t->x;
-    jobj->translate.y = t->y;
-    jobj->translate.z = t->z;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        HSD_JObjSetMtxDirty(jobj);
-    }
-}
-
-static inline void HSD_JObjGetRotation(HSD_JObj *jobj, Quat *q)
-{
-    if (!jobj) {
-        __assert("jobj.h", 0x2dd, "jobj");
-    }
-    q->x = jobj->rotate.x;
-    q->y = jobj->rotate.y;
-    q->z = jobj->rotate.z;
-    q->w = jobj->rotate.w;
-}
-
-static inline void HSD_JObjSetRotation(HSD_JObj *jobj, Quat *q)
-{
-    if (!jobj) {
-        __assert("jobj.h", 0x290, "jobj");
-    }
-    jobj->rotate.x = q->x;
-    jobj->rotate.y = q->y;
-    jobj->rotate.z = q->z;
-    jobj->rotate.w = q->w;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        HSD_JObjSetMtxDirty(jobj);
-    }
-}
-
-static inline void HSD_JObjGetScale(HSD_JObj *jobj, Vec3 *s)
-{
-    if (!jobj) {
-        __assert("jobj.h", 0x351, "jobj");
-    }
-    s->x = jobj->scale.x;
-    s->y = jobj->scale.y;
-    s->z = jobj->scale.z;
-}
-
-static inline void HSD_JObjSetScale(HSD_JObj *jobj, Vec3 *s)
-{
-    if (!jobj) {
-        __assert("jobj.h", 0x316, "jobj");
-    }
-    jobj->scale.x = s->x;
-    jobj->scale.y = s->y;
-    jobj->scale.z = s->z;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        HSD_JObjSetMtxDirty(jobj);
-    }
-}
-
 static inline void DrawCardWalls(void)
 {
     void *cobj;
@@ -522,6 +431,7 @@ struct JointSet {
 #include "game/types/clSea.h"
 #include "game/types/clRipple.h"
 #include "game/BootDispatcher.h"
+#include "game/JObjInline.h"
 
 /*
  * clCGameMR::clCGameMR: the mode's constructor. The goal-line constructor takes
