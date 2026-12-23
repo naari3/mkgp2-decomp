@@ -2192,7 +2192,7 @@ return 1;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-extern void KartTireFX_SetVisibleAll4Wheels(void *tireFX, int value);
+#include "game/KartTireFX.h"
 int KartDriver_TickAction_78d00(KartDriver *self, int value)
 {
 if (self->model == 0 || self->driver == 0) {
@@ -2232,7 +2232,6 @@ extern float PSVECSquareDistance(const Vec *a, const Vec *b);
 #include "game/Cull_SphereInFrustum.h"
 extern unsigned char IsRaceStarted(void);
 extern void Object_RenderJObjTree(void *obj, int flags);
-extern void KartTireFX_ApplyAndRender(void *fx);
 extern void Object_DriveAnimMatrix(void *obj);
 extern void Update__10clFAllDispFv(void *obj);
 extern void Draw__9clMslDispFv(void *obj);
@@ -3009,7 +3008,6 @@ C_REGION_END
 extern "C" {
 HSD_JObj *Archive_GetRootJObj(void *obj);
 void ISESlot_Dtor(void *slot, int flags);
-void KartTireFX_Dtor(void *fx, int flags);
 #include "game/MemoryManager_Alloc.h"
 void Object_DtorWithGXSync(void *obj, int flags);
 void SceneRender_CmdA_8a9e8(void *camera, void *jobj);
