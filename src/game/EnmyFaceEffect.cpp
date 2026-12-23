@@ -32,7 +32,7 @@ float Cosf_LUT_Wrap(float deg);
 int rand(void);
 void PreloadResource(int id);
 void ReleaseResource(int id);
-void TEXReleasePalette(void *pal);
+#include "game/texPalette.h"
 #include "game/MemoryManager_Alloc.h"
 int EnemyItemTable_Get(void);
 int EnemyItemTable_GetPosture(int ctx, int item);
