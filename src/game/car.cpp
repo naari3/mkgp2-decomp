@@ -8,6 +8,7 @@ C_REGION_BEGIN
  * the class the C++ part below defines. Vec3 stays a C struct. */
 #include "game/types/Vec3.h"
 #pragma cplusplus on
+#define VEC3C_PLAIN /* a C struct cannot be the base class of types/Vec3c.h */
 #include "game/KartMovement.h"
 #include "game/types/ItemSelect.h"
 #include "game/types/KartDriver.h"
@@ -304,7 +305,6 @@ extern void ShadowBillboard_StepSimple(void *, int, int);
 extern void ShadowBillboard_Tick(void *, int, int);
 extern void ShadowBillboard_TriggerSpinFlash(void *);
 extern void SoundCtrl_SetVolume(void *snd, float v);
-extern void SoundObj_PlaySE(void *snd, int id);
 extern void SpeedBoost_Apply(void *obj, int id, float v);
 extern void StrPcb_SetForceLevel(void *pcb, int v);
 extern void StrPcb_SetDamperLevel(void *pcb, int v);

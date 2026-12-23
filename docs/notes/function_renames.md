@@ -390,6 +390,8 @@ Caster_FreeProxies	FreeProxies__6CasterFv
 Caster_CollectProxies	CollectProxies__6CasterFv
 Caster_Clear	Clear__6CasterFv
 Caster_Setup	Setup__6CasterFP8HSD_JObjUc
+NokoNoko_Update	Update__8NokoNokoFv
+NokoNoko_InitEntity	__ct__8NokoNokoFP3Vec
 clMrrDisp2_CalcCenter	CalcCenter__10clMrrDisp2FiPC13RivalPosition
 clMrrDisp2_UpdateFaces	UpdateFaces__10clMrrDisp2Fv
 clItemBoxManager_Draw_Inner	Draw_Inner__16clItemBoxManagerFv
@@ -400,6 +402,46 @@ ItemSelect_StartRouletteSpin	StartRouletteSpin__10ItemSelectFP10KartDriverii
 ItemSelect_GetSlotItemId	GetSlotItemId__10ItemSelectFi
 ItemSelect_AddSlotItem	AddSlotItem__10ItemSelectFii
 ItemSelect_Reset	Reset__10ItemSelectFUc
+__ct__19clEnemyRunInterfaceFiiiii	__ct__19clEnemyRunInterfaceFP10KartDriverP13TornadoEffectiii
+__ct__15clEnemyRunType1Fiiiii	__ct__15clEnemyRunType1FP10KartDriverP13TornadoEffectiii
+__ct__15clEnemyRunType2Fiiiii	__ct__15clEnemyRunType2FP10KartDriverP13TornadoEffectiii
+__dt__16PathUser801DC29CFv	__dt__12PathFollowerFv
+PhysicsState_StartSpin	StartSpin__19clEnemyRunInterfaceFv
+PhysicsState_SetAccel	SetAccel__19clEnemyRunInterfaceFUc
+PhysicsState_SetBrake	SetBrake__19clEnemyRunInterfaceFUc
+PhysicsState_AccelInterpolate	AccelInterpolate__19clEnemyRunInterfaceFff
+PhysicsState_SetSpeedImmediate	SetSpeedImmediate__19clEnemyRunInterfaceFff
+PhysicsState_SetYawBias	SetYawBias__19clEnemyRunInterfaceFf
+PhysicsState_SetTurnStep	SetTurnStep__19clEnemyRunInterfaceFf
+PhysicsState_SetGrounded	SetGrounded__19clEnemyRunInterfaceFUc
+PhysicsState_SetPosition	SetPosition__19clEnemyRunInterfaceFPf
+PhysicsState_AddYaw	AddYaw__19clEnemyRunInterfaceFf
+PhysicsState_SetYaw	SetYaw__19clEnemyRunInterfaceFf
+PhysicsState_SetMatrixYaw	SetMatrixYaw__19clEnemyRunInterfaceFf
+PhysicsState_SetCollidedObject	SetCollidedObject__19clEnemyRunInterfaceFPv
+PhysicsState_SetAvoidance	SetAvoidance__19clEnemyRunInterfaceFUc
+PhysicsState_SetItemHitMode	SetItemHitMode__19clEnemyRunInterfaceFUc
+PhysicsState_SetScale	SetScale__19clEnemyRunInterfaceFf
+PhysicsState_AddPush	AddPush__19clEnemyRunInterfaceFPCf
+PhysicsState_SetWarped	SetWarped__19clEnemyRunInterfaceFUc
+PhysicsState_IsColliding	IsColliding__19clEnemyRunInterfaceFv
+PhysicsState_GetCollidedObject	GetCollidedObject__19clEnemyRunInterfaceFv
+PhysicsState_GetCollisionKartIdx	GetCollisionKartIdx__19clEnemyRunInterfaceFv
+PhysicsState_GetHeading	GetHeading__19clEnemyRunInterfaceFv
+PhysicsState_GetYaw	GetYaw__19clEnemyRunInterfaceFv
+PhysicsState_GetYawF	GetYawF__19clEnemyRunInterfaceFv
+PhysicsState_GetMatrixYaw	GetMatrixYaw__19clEnemyRunInterfaceFv
+PhysicsState_GetAngularVelocity	GetAngularVelocity__19clEnemyRunInterfaceFv
+PhysicsState_GetSpeed	GetSpeed__19clEnemyRunInterfaceFv
+PathFollower_RequestPath	RequestPath__12PathFollowerFi
+PathFollower_FindNearestWaypoint	FindNearestWaypoint__12PathFollowerFffff
+PathFollower_GetWaypointAhead	GetWaypointAhead__12PathFollowerFi
+PathFollower_GetCursor	GetCursor__12PathFollowerFv
+PathFollower_GetWaypointIndex	GetWaypointIndex__12PathFollowerCFv
+PathFollower_GetPath	GetPath__12PathFollowerFv
+PathFollower_SetWaypointIndex	SetWaypointIndex__12PathFollowerFi
+PathFollower_AdvanceWaypoint	AdvanceWaypoint__12PathFollowerFv
+PathFollower_Update	Update__12PathFollowerFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -1032,6 +1074,17 @@ Offset- or number-style names left alone, and why:
   include/game/types/TPLHolder.h (was defined in G2DLoad.cpp).
   include/game/types/ServiceMenu.h and EffectObj.h are gone.
 
+## One vector class (12-23, fable thread)
+
+- include/game/types/Vec3c.h is now `struct Vec3c : Vec3` (constructors from
+  three floats, from a Vec3 and from a Vec3c, `Set`, empty destructor). The
+  stand-ins ENo3DPos, BoxVec3, SpawnVec, ItemBoxVec, KartPos, NkVelVec,
+  FxVec, TEVec3, PCVec3, C7Vec, WarpCorner are gone (all Vec3c);
+  C7VecData and WarpPlainVector are Vec3. types/WarpCorner.h and
+  types/WarpPlainVector.h are deleted. car.cpp and ShadowBillboard.c define
+  VEC3C_PLAIN (plain three-float form) because Vec3 is a C struct there.
+  A PC build can use one definition for all of them.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
@@ -1120,3 +1173,16 @@ Offset- or number-style names left alone, and why:
   G2DSprite_Draw -> Draw__9TPLHolderFP9G2DSprite, G2DSprite_DrawAtZ ->
   DrawAtZ__9TPLHolderFP9G2DSpritef. clCSSceneAttract's SprDraw view (0x98)
   is left as it is and cast at the calls.
+- 12-23, lane 1: HudManager callers use the members instead of C names
+  (13 caller files, including the port-patched CoinChallenge.cpp and
+  clGameBattle.cpp: only call and declaration lines changed). HudManager_CreatePart
+  -> CreatePart__10HudManagerFiUc, HudManager_DrawMasked ->
+  DrawMasked__10HudManagerFUi, HudManager_SetLapScale ->
+  SetLapScale__10HudManagerFf, HudManager_SetSpeed -> SetSpeed__10HudManagerFf,
+  the empty hooks HudManager_SetScale / _SetSpeedPercent / _SetKartSpeed ->
+  SetScale / SetSpeedPercent / SetKartSpeed__10HudManagerFf, HUD_FrameUpdate ->
+  FrameUpdate__10HudManagerFv, HUD_RegisterOverlay ->
+  RegisterOverlay__10HudManagerFiUc, HUD_SetRacePosition / HUD_SetTotalLaps /
+  HUD_SetCurrentLap -> SetRacePosition / SetTotalLaps / SetCurrentLap__10HudManagerFi
+  (the RaceHudSlots view is gone: lapDisp/rankDisp are parts[3]/parts[4],
+  currentLap is lap).

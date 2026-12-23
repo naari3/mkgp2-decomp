@@ -20,7 +20,6 @@ extern "C" {
 
 extern "C" {
 extern unsigned char g_taFirstFrameDone;
-extern int g_cupId;
 extern void *g_taGhostCar;
 extern struct ItemSelectChildSprite *g_taSound;
 extern void *g_drawManager;
@@ -31,7 +30,7 @@ extern void *g_screenEffect;
 #include "game/TransparentDraw.h"
 #include "game/clGame.h"
 #include "game/car.h"
-void clCamera_DebugDraw(clCamera *cam);
+#include "game/Scene3D.h"
 #include "game/LakituStart.h"
 #include "game/JyugemuFlag.h"
 void Jyugemu_ReverseFlag_Render(void *p);
@@ -42,7 +41,6 @@ void DrawEffect_TickAndCull(void);
 #include "game/CoinSystem.h"
 #include "game/clItemBoxManager.h"
 #include "game/TransitionEffect.h"
-void HudManager_DrawMasked(void *hud, unsigned int layers);
 void HSD_StateInvalidate(int mask);
 }
 
@@ -110,11 +108,11 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
             clDrawMan_Buckets_Dispatch(DrawMan());
             CourseEnvironment_RenderSubsystemPass4_Timed(self->environment);
             TransitionEffect_RenderPass(Transition(), 5);
-            HudManager_DrawMasked(self->hud, g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
+            self->hud->DrawMasked(g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
             if (g_taSound != 0) {
                 g_taSound->Draw();
             }
-            HudManager_DrawMasked(self->hud, g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
+            self->hud->DrawMasked(g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
                                        g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15 | g_hudPartMask16);
             for (i = 0; i < 8; i++) {
                 void *kart = GetKartSlotKartVariant(i);

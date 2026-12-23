@@ -23,8 +23,6 @@
 #include "game/types/Vec3f.h"
 
 extern "C" {
-double sin(double);
-double cos(double);
 
 void Vec3_Copy(Vec3f *dst, const Vec3f *src);
 void Vec3_Normalize_SafeXZY(Vec3f *dst, const Vec3f *src);

@@ -13,24 +13,12 @@
 #include "game/types/KartAudioChannel.h"
 #include "game/types/CollisionObject.h"
 #include "game/types/SteerMgr.h"
+#include "game/types/clEnemyRunInterface.h"
 
 struct AIPosition {
     float x, y, z;
     AIPosition() {}
     ~AIPosition() {}
-};
-struct AIRun {
-    virtual ~AIRun();
-};
-/* EnemyRunType2_Init. */
-struct AIRun2 : AIRun {
-    char opaque[0x194];
-    AIRun2(KartDriver *, TornadoEffect *, int, int, int);
-};
-/* EnemyRunType1_Init. */
-struct AIRun1 : AIRun {
-    char opaque[0x194];
-    AIRun1(KartDriver *, TornadoEffect *, int, int, int);
 };
 /* DriveBehavior_ctor / DriveBehavior_dtor. */
 struct AIAux {

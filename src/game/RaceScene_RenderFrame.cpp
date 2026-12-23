@@ -6,17 +6,16 @@
 #include "game/types/clCamera.h"
 #include "game/types/clGameBattle.h"
 #include "game/HudPartMask.h"
+#include "game/HudManager.h"
 #include "game/car.h"
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 #include "game/clGameMain.h"
 
 extern "C" {
-extern int g_currentSceneState;
 extern int g_vsSeedDelay;
 extern unsigned char g_vsFirstFrameDone;
 extern int g_vsMyPcb;
-extern int g_cupId;
 extern int g_totalLaps;
 extern int g_currentLap;
 #include "game/types/clDrawManager.h"
@@ -26,7 +25,7 @@ extern void *g_itemBoxManager;
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
 #include "game/clGame.h"
-void clCamera_DebugDraw(clCamera *cam);
+#include "game/Scene3D.h"
 #include "game/LakituStart.h"
 #include "game/JyugemuFlag.h"
 void Jyugemu_ReverseFlag_Render(void *p);
@@ -39,7 +38,6 @@ void DrawEffect_TickAndCull(void);
 #include "game/CoinSystem.h"
 #include "game/clItemBoxManager.h"
 #include "game/TransitionEffect.h"
-void HudManager_DrawMasked(void *hud, unsigned int layers);
 #include "game/ItemSelect.h"
 #include "game/ItemShowcase.h"
 void HSD_StateInvalidate(int mask);
@@ -118,21 +116,21 @@ extern "C" void RaceScene_RenderFrame(clGameBattle *self)
             TransitionEffect_RenderPass(Transition(), 5);
             TransitionEffect_RenderPass(Transition(), 3);
             if (IsRaceStarted() == 1) {
-                HudManager_DrawMasked(self->hud, g_hudPartMask0);
+                self->hud->DrawMasked(g_hudPartMask0);
             }
-            HudManager_DrawMasked(self->hud, g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
+            self->hud->DrawMasked(g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
             if (g_currentLap < g_totalLaps + 1) {
                 ItemSelect_DrawUIHelperIfActive(g_itemSelects[g_vsMyPcb]);
             }
-            HudManager_DrawMasked(self->hud, g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
+            self->hud->DrawMasked(g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
                                        g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15);
-            HudManager_DrawMasked(self->hud, g_hudPartMask12);
+            self->hud->DrawMasked(g_hudPartMask12);
             TransitionEffect_RenderPass(Transition(), 2);
             TransitionEffect_RenderPass(Transition(), 4);
             TransitionEffect_RenderPass(Transition(), 6);
             self->scene->Render();
         }
-        HudManager_DrawMasked(self->hud, g_hudPartMask16);
+        self->hud->DrawMasked(g_hudPartMask16);
         TransitionEffect_RenderPass(Transition(), 1);
         if (self->finalObject != 0) {
             ItemShowcase_Draw(self->finalObject);

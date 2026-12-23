@@ -11,7 +11,7 @@ struct GroundedController {
 struct GroundedMovementState {
     virtual void Slot08();
     virtual float SteeringCorrection(float);
-    void *follower;                         // 004
+    struct PathFollower *follower;          // 004
     GroundedController *controller;         // 008
     char reserved0C[4];
     int kartId;                             // 010

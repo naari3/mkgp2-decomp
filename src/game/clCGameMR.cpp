@@ -84,7 +84,6 @@ extern void ItemObjectManager_Render(void);
 #include "game/TransparentDraw.h"
 extern void __assert(const char *file, int line, const char *cond);
 #include "game/clDrawManager.h"
-extern void HudManager_DrawMasked(void *hud, unsigned int flags);
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
 extern const Vec3 g_suikaBallFenceEdges[4][2];
@@ -93,7 +92,6 @@ extern void CObj_GetEyePosition(void *cobj, Vec3 *v);
 #include "game/ChallengeGoalCamera.h"
 #include "game/Debug.h"
 extern void *GetInputManager(void);
-extern void HUD_FrameUpdate(void *hud);
 extern InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 #include "game/RaceContext.h"
 extern void ItemObjectManager_Update(void);
@@ -122,9 +120,6 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 eye, Vec3 at) { VfxSlotMgr_Upd
 #endif
 extern double atan2(double y, double x);
 extern void clNormal3D_Exec(void *o);
-extern void HudManager_SetSpeedPercent(void *hud, float v);
-extern void HudManager_SetKartSpeed(void *hud, float v);
-extern void HudManager_SetSpeed(void *hud, float t);
 #include "game/clGame.h"
 extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
@@ -152,7 +147,6 @@ HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/clItemBoxManager.h"
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 void Scene3D_SetupProjection(void *scene, float a, float b);
-void HUD_RegisterOverlay(void *hud, int id, int arg);
 int MiniGame_GetTimerValue(void);
 #include "game/PreloadEffectResources.h"
 float *MiniGame_GetCourseData(void);
@@ -522,10 +516,10 @@ clCGameMR::clCGameMR() {
     camA += 10.0f;
     Scene3D_SetupProjection(scene, camA, camB);
     hud = new HudManager(0);
-    HUD_RegisterOverlay(hud, 6, 0);
-    HUD_RegisterOverlay(hud, 0x11, 0);
-    HUD_RegisterOverlay(hud, 0x12, 0);
-    HUD_RegisterOverlay(hud, 0xE, 0);
+    hud->RegisterOverlay(6, 0);
+    hud->RegisterOverlay(0x11, 0);
+    hud->RegisterOverlay(0x12, 0);
+    hud->RegisterOverlay(0xE, 0);
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     g_raceEnded = 0;
@@ -779,10 +773,10 @@ int clCGameMR::Update()
             KartMovement_ResetOnTimeout(CarObject_GetRenderObj(self->car));
         }
     }
-    HudManager_SetSpeed(self->hud, g_raceTimeRemaining);
-    HudManager_SetSpeedPercent(self->hud, 100.0f * CarObject_CalcSpeedRatio(self->car));
-    HudManager_SetKartSpeed(self->hud, KartItem_GetCurrentSpeedWithBonus(self->car));
-    HUD_FrameUpdate(self->hud);
+    self->hud->SetSpeed(g_raceTimeRemaining);
+    self->hud->SetSpeedPercent(100.0f * CarObject_CalcSpeedRatio(self->car));
+    self->hud->SetKartSpeed(KartItem_GetCurrentSpeedWithBonus(self->car));
+    self->hud->FrameUpdate();
     TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
     if (self->finished != 0) {
         if (self->state == 0) {
@@ -846,7 +840,7 @@ void clCGameMR::Draw()
                 }
             }
         }
-        HudManager_DrawMasked(self->hud, g_hudPartMask6);
+        self->hud->DrawMasked(g_hudPartMask6);
         DrawEffect_TickAndCull();
         if (IsCardValid()) {
             DrawCardWalls();
@@ -857,10 +851,10 @@ void clCGameMR::Draw()
         CourseEnvironment_RenderSubsystemPass4_Timed(self->environment);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
-        HudManager_DrawMasked(self->hud, g_hudPartMask14 | g_hudPartMask6);
+        self->hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
         self->scene->Render();
     }
-    HudManager_DrawMasked(self->hud, g_hudPartMask16);
+    self->hud->DrawMasked(g_hudPartMask16);
     ((HudManager *)self->hud)->DrawAll();
     TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
     HSD_StateInvalidate(0x7f);

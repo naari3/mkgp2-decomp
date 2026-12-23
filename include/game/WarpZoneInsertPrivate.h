@@ -14,8 +14,8 @@ inline void *operator new(size_t, void *p) { return p; }
 inline void operator delete(void *, void *) {}
 
 /* Four corners have nontrivial lifetime; the two remaining vectors are plain. */
-#include "game/types/WarpPlainVector.h"
-#include "game/types/WarpCorner.h"
+#include "game/types/Vec3.h"
+#include "game/types/Vec3c.h"
 #include "game/types/WarpZone.h"
 
 #include "game/types/WarpErrorString.h"

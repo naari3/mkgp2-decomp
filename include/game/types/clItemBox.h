@@ -20,23 +20,15 @@ typedef struct clItemBoxStep {
 #endif
 
 #ifdef __cplusplus
-struct ItemBoxVec : Vec3f {
-    ItemBoxVec(float x, float y, float z)
-    {
-        this->x = x;
-        this->y = y;
-        this->z = z;
-    }
-    ~ItemBoxVec() {}
-};
+#include "game/types/Vec3c.h"
 #else
-typedef Vec3f ItemBoxVec;
+typedef Vec3f Vec3c;
 #endif
 
 struct clItemBox {
     float baseHeight;
     DebrisBurst *debris;
-    ItemBoxVec position;
+    Vec3c position;
     float rotation;
     clItemBoxStep step;
     int state;

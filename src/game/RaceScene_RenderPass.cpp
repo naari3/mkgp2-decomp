@@ -214,9 +214,6 @@ void PlayStats_OnRaceSceneInit_Stub(void);
 #include "game/Debug.h"
 #include "game/Tachometer.h"
 void HitMessageOverlay_Init(void);
-void HUD_RegisterOverlay(HudManager *hud, int id, int flag);
-void HudManager_SetScale(HudManager *hud, float scale);
-void HUD_SetTotalLaps(HudManager *hud, int laps);
 long long OSGetTime(void);
 int TEXPalette_GetTotalLoadedSize(void);
 int CardReward_GetItem(void);
@@ -260,12 +257,6 @@ static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
 void HitMessageOverlay_FrameUpdate(void);
-void HUD_SetCurrentLap(void *hud, int lap);
-void HudManager_SetSpeed(void *hud, float time);
-void HudManager_SetSpeedPercent(void *hud, float v);
-void HudManager_SetKartSpeed(void *hud, float v);
-void HudManager_SetLapScale(void *hud, float v);
-void HUD_SetRacePosition(void *hud, int pos);
 void RaceResult_StoreLatest(int charId, int pos, float best, float total);
 int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
 void SetRaceResultLatestPtr(REG_ARGS1(void *p));
@@ -273,7 +264,6 @@ void SetRaceResultLatestPtr(REG_ARGS1(void *p));
 
 #include "game/CObjLineBuffer.h"
 void PlayStats_OnRace1stPlace_Stub(void);
-void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
 #include "game/CoinSystem.h"
 
@@ -288,7 +278,6 @@ void Jyugemu_ReverseFlag_Render(void *p);
 void SoundDirection_DebugDraw(void);
 void DrawEffect_TickAndCull(void);
 void clItemBoxManager_Draw(void *mgr);
-void HudManager_DrawMasked(void *hud, unsigned int layers);
 void HSD_StateInvalidate(int mask);
 
 extern Deletable *g_courseData;
@@ -575,26 +564,26 @@ clGameSingle::clGameSingle()
     HitMessageOverlay_Init();
     hud = new HudManager(g_pathManager);
     g_raceHud = hud;
-    HUD_RegisterOverlay(hud, 6, 0);
-    HUD_RegisterOverlay(hud, 3, 0);
-    HUD_RegisterOverlay(hud, 5, 0);
-    HUD_RegisterOverlay(hud, 1, 0);
-    HUD_RegisterOverlay(hud, 2, 0);
-    HUD_RegisterOverlay(hud, 0xA, 0);
-    HUD_RegisterOverlay(hud, 0xC, 0);
-    HUD_RegisterOverlay(hud, 0xB, 0);
-    HUD_RegisterOverlay(hud, 7, 0);
-    HUD_RegisterOverlay(hud, 0, 0);
-    HUD_RegisterOverlay(hud, 0xF, 0);
-    HUD_RegisterOverlay(hud, 0x10, 0);
-    HUD_RegisterOverlay(hud, 0xE, 0);
-    HUD_RegisterOverlay(hud, 4, 0);
-    HUD_RegisterOverlay(hud, 0xD, 0);
-    HudManager_SetScale(hud, 100.0f);
-    HUD_RegisterOverlay(hud, 8, 0);
-    HUD_RegisterOverlay(hud, 9, 0);
-    HUD_SetTotalLaps(hud, g_totalLaps);
-    HUD_RegisterOverlay(hud, 0x15, 0);
+    hud->RegisterOverlay(6, 0);
+    hud->RegisterOverlay(3, 0);
+    hud->RegisterOverlay(5, 0);
+    hud->RegisterOverlay(1, 0);
+    hud->RegisterOverlay(2, 0);
+    hud->RegisterOverlay(0xA, 0);
+    hud->RegisterOverlay(0xC, 0);
+    hud->RegisterOverlay(0xB, 0);
+    hud->RegisterOverlay(7, 0);
+    hud->RegisterOverlay(0, 0);
+    hud->RegisterOverlay(0xF, 0);
+    hud->RegisterOverlay(0x10, 0);
+    hud->RegisterOverlay(0xE, 0);
+    hud->RegisterOverlay(4, 0);
+    hud->RegisterOverlay(0xD, 0);
+    hud->SetScale(100.0f);
+    hud->RegisterOverlay(8, 0);
+    hud->RegisterOverlay(9, 0);
+    hud->SetTotalLaps(g_totalLaps);
+    hud->RegisterOverlay(0x15, 0);
     ProcessSystemTick("OK sprite cdisp()");
     DebugPrintf("---RACE ----------------------------------------\n");
     g_fullThrottleHoldFlag = 0;
@@ -837,13 +826,13 @@ int clGameSingle::Update()
 
     Tachometer_RenderDigits();
     HitMessageOverlay_FrameUpdate();
-    HUD_SetCurrentLap(this->hud, g_currentLap);
-    HudManager_SetSpeed(this->hud, g_raceTimeRemaining);
-    HudManager_SetSpeedPercent(this->hud, 100.0f * CarObject_CalcSpeedRatio(g_carObjects[0]));
-    HudManager_SetKartSpeed(this->hud, KartItem_GetCurrentSpeedWithBonus(g_carObjects[0]));
-    HudManager_SetLapScale(this->hud, g_currentLapTime);
+    this->hud->SetCurrentLap(g_currentLap);
+    this->hud->SetSpeed(g_raceTimeRemaining);
+    this->hud->SetSpeedPercent(100.0f * CarObject_CalcSpeedRatio(g_carObjects[0]));
+    this->hud->SetKartSpeed(KartItem_GetCurrentSpeedWithBonus(g_carObjects[0]));
+    this->hud->SetLapScale(g_currentLapTime);
     this->hud->SetBestLapTime(g_bestLapTime);
-    HUD_SetRacePosition(this->hud, g_finalRacePosition);
+    this->hud->SetRacePosition(g_finalRacePosition);
     this->hud->SetCoinCount(((KartDriver *)CarObject_GetRenderObj(g_carObjects[0]))->coins);
     TransitionEffect_Tick(Transition());
     if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) {
@@ -913,7 +902,7 @@ int clGameSingle::Update()
         }
     }
 
-    HUD_FrameUpdate(this->hud);
+    this->hud->FrameUpdate();
     clItemBoxManager_Update(ItemBoxMgr());
     CoinSystem_TimedUpdate();
     if (g_weatherSystem != 0) {
@@ -970,21 +959,21 @@ void clGameSingle::Draw()
         TransitionEffect_RenderPass(Transition(), 5);
         TransitionEffect_RenderPass(Transition(), 3);
         if (IsRaceStarted() == 1) {
-            HudManager_DrawMasked(this->hud, g_hudPartMask0);
+            this->hud->DrawMasked(g_hudPartMask0);
         }
-        HudManager_DrawMasked(this->hud, g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
+        this->hud->DrawMasked(g_hudPartMask6 | g_hudPartMask4 | g_hudPartMask5 | g_hudPartMask3 | g_hudPartMask8 | g_hudPartMask9);
         if (g_currentLap < g_totalLaps + 1) {
             ItemSelect_DrawUIHelperIfActive(g_itemSelects[0]);
         }
-        HudManager_DrawMasked(this->hud, g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
+        this->hud->DrawMasked(g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
                                    g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15);
-        HudManager_DrawMasked(this->hud, g_hudPartMask12);
+        this->hud->DrawMasked(g_hudPartMask12);
         TransitionEffect_RenderPass(Transition(), 2);
         TransitionEffect_RenderPass(Transition(), 4);
         TransitionEffect_RenderPass(Transition(), 6);
         this->scene->Render();
     }
-    HudManager_DrawMasked(this->hud, g_hudPartMask16);
+    this->hud->DrawMasked(g_hudPartMask16);
     TransitionEffect_RenderPass(Transition(), 1);
     if (this->overlay != 0) {
         ItemShowcase_Draw(this->overlay);

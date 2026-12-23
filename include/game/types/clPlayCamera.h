@@ -31,11 +31,7 @@ struct PCShake {
     ~PCShake();
 };
 
-struct PCVec3 {
-    float x, y, z;
-    PCVec3() {}
-    ~PCVec3();
-};
+#include "game/types/Vec3c.h"
 
 struct clPlayCamera {
     unsigned char active;
@@ -52,9 +48,9 @@ struct clPlayCamera {
     float fadeStep;
     int fadeMode;
     int holdMode;
-    PCVec3 fixedPosition;
-    PCVec3 camPos;
-    PCVec3 axis;
+    Vec3c fixedPosition;
+    Vec3c camPos;
+    Vec3c axis;
     float unused94;
     float targetSaturation;
     float saturation;

@@ -160,7 +160,7 @@ AIOwn<KartDriver> driver;
 AIOwn<TornadoEffect> tornado;
 AIOwn<KartAudioChannel> audio;
 AIOwn<CollisionObject> extra;
-AIOwn<AIRun> run;
+AIOwn<clEnemyRunInterface> run;
 AIOwn<AIItem> item;
 AIOwn<SteerMgr> steering;
 AIOwn<AIAux> aux;
@@ -193,7 +193,7 @@ void EnemyParam_GetAux();
 int AI_GetPathId(AIKart *);
 KartDriver *KartController_GetRenderObj(void *);
 #include "game/clEnemyParam.h"
-void AI_SetAvoidance(AIKart *, int);
+void AI_SetAvoidance(AIKart *, unsigned char);
 void AI_PickRunChance(AIKart *);
 KartDriver *CarObjects_FindByEventType(int, int *);
 }
