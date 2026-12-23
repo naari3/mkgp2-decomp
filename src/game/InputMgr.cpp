@@ -1,4 +1,5 @@
 /* ---- InputMgr_GetPlayer.c ---- */
+extern "C" {
 struct InputObject;
 
 struct InputObject *InputMgr_GetPlayer(struct InputObject **mgr, unsigned int playerIdx) {
@@ -11,6 +12,7 @@ struct InputObject *InputMgr_GetPlayer(struct InputObject **mgr, unsigned int pl
 /* ---- InputObj_TickAndDispatch.cpp ---- */
 #pragma push
 #pragma exceptions on
+} /* extern "C" */
 class InputDevice {
 public:
     virtual void v0();

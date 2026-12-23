@@ -11877,7 +11877,7 @@
   "src/game/ItemAliasSprite.c": {
     "__ct__7ResCtrlFv": "ResCtrl_Init"
   },
-  "src/game/InputMgr.c": {
+  "src/game/InputMgr.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@11": "@etb_80005DF0",
