@@ -8,6 +8,7 @@ C_REGION_BEGIN
  * the class the C++ part below defines. Vec3 stays a C struct. */
 #include "game/types/Vec3.h"
 #pragma cplusplus on
+#define VEC3C_PLAIN /* a C struct cannot be the base class of types/Vec3c.h */
 #include "game/KartMovement.h"
 #include "game/types/ItemSelect.h"
 #include "game/types/KartDriver.h"

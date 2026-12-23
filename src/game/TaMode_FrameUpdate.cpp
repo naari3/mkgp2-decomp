@@ -9,6 +9,7 @@
 #include "game/TaModeInitPrivate.h"
 #include "game/types/LakituStart.h"
 #include "game/types/KartDriver.h"
+#include "game/HudManager.h"
 
 static inline int CcClass_Get() { return g_ccClass; }
 static inline int KartVariant_Get() { return g_kartVariant; }
@@ -349,23 +350,23 @@ clGameTimeAttack::clGameTimeAttack() {
     Tachometer_Init();
     hud = new HudManager(g_taPathManager);
     g_raceHud = hud;
-    HUD_RegisterOverlay(hud, 6, 0);
-    HUD_RegisterOverlay(hud, 3, 0);
-    HUD_RegisterOverlay(hud, 5, 0);
-    HUD_RegisterOverlay(hud, 1, 0);
-    HUD_RegisterOverlay(hud, 2, 0);
-    HUD_RegisterOverlay(hud, 10, 0);
-    HUD_RegisterOverlay(hud, 11, 0);
-    HUD_RegisterOverlay(hud, 7, 0);
-    HUD_RegisterOverlay(hud, 15, 0);
-    HUD_RegisterOverlay(hud, 16, 0);
-    HUD_RegisterOverlay(hud, 14, 0);
-    if (IsTimerModeEnabled() == 1) HUD_RegisterOverlay(hud, 4, 0);
-    HUD_RegisterOverlay(hud, 13, 0);
-    HudManager_SetScale(hud, 100.0f);
-    HUD_RegisterOverlay(hud, 8, 0);
-    HUD_RegisterOverlay(hud, 9, 0);
-    HUD_RegisterOverlay(hud, 21, 0);
+    hud->RegisterOverlay(6, 0);
+    hud->RegisterOverlay(3, 0);
+    hud->RegisterOverlay(5, 0);
+    hud->RegisterOverlay(1, 0);
+    hud->RegisterOverlay(2, 0);
+    hud->RegisterOverlay(10, 0);
+    hud->RegisterOverlay(11, 0);
+    hud->RegisterOverlay(7, 0);
+    hud->RegisterOverlay(15, 0);
+    hud->RegisterOverlay(16, 0);
+    hud->RegisterOverlay(14, 0);
+    if (IsTimerModeEnabled() == 1) hud->RegisterOverlay(4, 0);
+    hud->RegisterOverlay(13, 0);
+    hud->SetScale(100.0f);
+    hud->RegisterOverlay(8, 0);
+    hud->RegisterOverlay(9, 0);
+    hud->RegisterOverlay(21, 0);
     ProcessSystemTick("OK sprite cdisp()");
     g_sceneTransitionTimer = -1;
     g_lakituStartAnimDone = 0;
@@ -384,7 +385,7 @@ clGameTimeAttack::clGameTimeAttack() {
     g_lapChangePending = 0;
     ApplyTimeAttackRaceParams();
     g_taFinishTime = 10000.0f;
-    HUD_SetTotalLaps(hud, g_totalLaps);
+    hud->SetTotalLaps(g_totalLaps);
     ProcessSystemTick("OK TIME setting!");
     CourseBgm_Load();
     if (!g_weatherSystem) g_weatherSystem = new WeatherSystem(1);
@@ -656,13 +657,13 @@ int clGameTimeAttack::Update()
         }
     }
     Tachometer_RenderDigits();
-    HUD_SetCurrentLap(hud, tafu::g_currentLap);
-    HudManager_SetSpeed(hud, tafu::g_raceTimeRemaining);
-    HudManager_SetSpeedPercent(hud, 100.0f * CarObject_CalcSpeedRatio(tafu::g_carObjects[0]));
-    HudManager_SetKartSpeed(hud, KartItem_GetCurrentSpeedWithBonus(tafu::g_carObjects[0]));
-    HudManager_SetLapScale(hud, tafu::g_currentLapTime);
+    hud->SetCurrentLap(tafu::g_currentLap);
+    hud->SetSpeed(tafu::g_raceTimeRemaining);
+    hud->SetSpeedPercent(100.0f * CarObject_CalcSpeedRatio(tafu::g_carObjects[0]));
+    hud->SetKartSpeed(KartItem_GetCurrentSpeedWithBonus(tafu::g_carObjects[0]));
+    hud->SetLapScale(tafu::g_currentLapTime);
     hud->SetBestLapTime(tafu::g_bestLapTime);
-    HUD_SetRacePosition(hud, tafu::g_finalRacePosition);
+    hud->SetRacePosition(tafu::g_finalRacePosition);
     hud->SetCoinCount(CarObject_GetRenderObj(tafu::g_carObjects[0])->coins);
     TransitionEffect_Tick(Transition());
     if (!tafu::g_finalLapBannerShown && tafu::g_currentLap >= tafu::g_totalLaps) {
@@ -720,7 +721,7 @@ int clGameTimeAttack::Update()
             return 13;
         }
     }
-    HUD_FrameUpdate(hud);
+    hud->FrameUpdate();
     clItemBoxManager_Update(ItemBoxMgr());
     if (tafu::g_weatherSystem) WeatherSystem_Update(tafu::g_weatherSystem);
     if (!g_ezTopUseMenuSystem && pad->IsPressed(0x400) == 1) return 2;

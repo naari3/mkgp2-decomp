@@ -2,23 +2,26 @@
 #define GAME_MAPEFFECT_CLITEMBOXCHECK_H
 
 /* game/mapeffect/clItemboxCheck.cpp: the item box positions of a course,
- * built from its spawn table. The callers see the object as void *, and
- * clItemboxCheck_Get's result as a pointer to its point count (the first
- * member), so the defining file keeps its own typed declarations. */
+ * reduced to at most 20 distinct XZ points, built from its spawn table, and
+ * the singleton that holds it. */
 
-#include "game/types/Vec.h"
+#include "game/ItemBoxSpawn.h"
 
-#ifdef __cplusplus
+struct Vec;
+
+struct clItemboxCheck {
+    int count;
+    Vec *pts;
+
+    clItemboxCheck(const ItemBoxSpawnEntry *spawn);
+    ~clItemboxCheck();
+    int FindWithinRadiusXZ(Vec *pos);
+};
+
 extern "C" {
-#endif
-
-int clItemboxCheck_FindWithinRadiusXZ(void *zones, Vec *pos);
-int *clItemboxCheck_Get(void);
+clItemboxCheck *clItemboxCheck_Get(void);
 void clItemboxCheck_Destroy(void);
-void clItemboxCheck_Create(void *table);
-
-#ifdef __cplusplus
+void clItemboxCheck_Create(const void *table); /* the item box table, ItemBoxSpawnEntry rows */
 }
-#endif
 
 #endif /* GAME_MAPEFFECT_CLITEMBOXCHECK_H */

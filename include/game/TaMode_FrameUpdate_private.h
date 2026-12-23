@@ -85,14 +85,8 @@ static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&
 #endif
 void WeatherSystem_OnFinish(int flag);
 void Tachometer_RenderDigits(void);
-void HUD_SetCurrentLap(void *hud, int lap);
-void HudManager_SetSpeed(void *hud, float time);
 float CarObject_CalcSpeedRatio(void *car);
-void HudManager_SetSpeedPercent(void *hud, float v);
 float KartItem_GetCurrentSpeedWithBonus(void *car);
-void HudManager_SetKartSpeed(void *hud, float v);
-void HudManager_SetLapScale(void *hud, float v);
-void HUD_SetRacePosition(void *hud, int pos);
 void TransitionEffect_Tick(void *fx);
 void KartItem_OnFallOffOrDeath(void *car);
 void CoinJumpFlasher_SetArmed(void *car, int armed);
@@ -104,7 +98,6 @@ void WeatherSystem_OnFinalLap(void);
 void LapBannerScene_TriggerBannerAnim(void *banner);
 void WeatherSystem_OnLap(void);
 void TitleTracker_ResetPerRound(void *stats, int display, int lap);
-void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
 void CoinSystem_TimedUpdate(void);
 void WeatherSystem_Update(void *weather);

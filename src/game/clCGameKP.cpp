@@ -60,7 +60,6 @@ extern float g_koopaFlameInnerAlpha;
 extern const float lbl_806D7140;
 extern const float lbl_806D7150;
 extern void HSD_StateInvalidate(int);
-extern void HudManager_DrawMasked(void *, unsigned int);
 extern void CObj_GetInterest(void *, void *);
 extern void CObj_ApplyViewport(void *, void *);
 extern void CObj_LoadIntoGX(void *, void *);
@@ -73,7 +72,6 @@ extern void *GetInputManager(void);
 extern void *GetRaceContextPtr(void);
 extern void HSD_JObjSetMtxDirtySub(struct HSD_JObj *);
 extern void HSD_JObjSetupMatrixSub(struct HSD_JObj *);
-extern void HUD_FrameUpdate(void *);
 extern unsigned char InputCmd_GetDetectedFlag(void *);
 #include "game/cmd.h"
 extern class clInputInterface *InputMgr_GetPlayer(void *, int);
@@ -99,7 +97,6 @@ extern void Vec3_Normalize(Vec3 *, Vec3 *);
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 extern void __assert(const char *, int, const char *);
-extern void HudManager_SetSpeed(void *, float);
 extern unsigned char g_lakituStartAnimDone;
 extern struct InputState *g_pInputState;
 extern unsigned char g_raceEnded;
@@ -140,7 +137,6 @@ void CourseObjectManager_Init(void);
 const char **GetKartModelNameEntry(int chara, int arg);
 void GetStartPosition(int idx, float *x, float *y, float *z);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
-void HUD_RegisterOverlay(void *hud, int id, int arg);
 void ItemObjectManager_Init(void);
 void KartAudioChannel_ResetSEsAndSetFlag(void *o, int flag);
 #include "game/PreloadEffectResources.h"
@@ -1084,10 +1080,10 @@ clCGameKP::clCGameKP() {
     goalCam = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     hud = new HudManager(0);
-    HUD_RegisterOverlay(hud, 6, 0);
-    HUD_RegisterOverlay(hud, 0x11, 0);
-    HUD_RegisterOverlay(hud, 0x12, 0);
-    HUD_RegisterOverlay(hud, 0xE, 0);
+    hud->RegisterOverlay(6, 0);
+    hud->RegisterOverlay(0x11, 0);
+    hud->RegisterOverlay(0x12, 0);
+    hud->RegisterOverlay(0xE, 0);
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
     g_raceEnded = 0;
@@ -1787,8 +1783,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             }
         }
     }
-    HudManager_SetSpeed(hud, g_raceTimeRemaining);
-    HUD_FrameUpdate(hud);
+    hud->SetSpeed(g_raceTimeRemaining);
+    hud->FrameUpdate();
     {
         clScreenEffect *transition = g_screenEffect;
         TransitionEffect_Tick(SINGLETON_INSTANCE(transition));
@@ -1903,7 +1899,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             scene->Render();
         }
     }
-    HudManager_DrawMasked(hud, g_hudPartMask16);
+    hud->DrawMasked(g_hudPartMask16);
     ((HudManager *)hud)->DrawAll();
     TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
     HSD_StateInvalidate(0x7F);

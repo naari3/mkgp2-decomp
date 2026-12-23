@@ -55,7 +55,6 @@ extern void PreviewModel_RenderLayer(int i);
 extern unsigned char FaceEffect_GetSlotRes(int *a, int *b, int *c, int slot, int chara);
 extern unsigned char FaceEffect_GetRes(int *a, int *b, int *c, int slot, int chara, int special);
 extern unsigned char FaceEffect_IsEmblemId__Fi(int id);
-unsigned char clCSPartsPlatform_IsDone(void *p);
 int Item_GetIconSprite(int item, int a);
 int Item_GetTier(int item);
 float *ItemClass_GetColor(int a);
@@ -886,7 +885,7 @@ void clCSSceneAccolade::Update() {
     case 2:
         self->resultStage->Update();
         self->resultStage->Draw();
-        if (clCSPartsPlatform_IsDone(self->platform) == 1) {
+        if (self->platform->IsDone() == 1) {
             self->state = 3;
             self->t = 0.0f;
         }

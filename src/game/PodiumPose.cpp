@@ -627,7 +627,7 @@ void clCSPartsPlatform::Render() {
     }
 }
 
-int clCSPartsPlatform::IsDone() {
-    return (state == 5) ? 1 : 0;
+bool clCSPartsPlatform::IsDone() {
+    return state == 5;
 }
 

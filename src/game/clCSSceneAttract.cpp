@@ -1759,7 +1759,7 @@ inline void clCSPartsExplain::Draw() {
             CoinRows_DrawTimed();
         }
         if (this->t >= 300.0f && this->t < 600.0f) {
-            EffectHandle_Draw(this->marker);
+            ((HomingMarker *)this->marker)->Draw();
         }
         this->cam->Render();
     }

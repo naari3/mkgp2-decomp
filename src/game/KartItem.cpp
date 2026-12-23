@@ -795,7 +795,7 @@ int KartItem_IsAtStartSlot(KartDriver *kart) {
     if (kart->raceSlot != g_kartStartSlot) {
         return 0;
     }
-    EffectHandle_Draw(kart->homingMarker);
+    kart->homingMarker->Draw();
     return 1;
 }
 

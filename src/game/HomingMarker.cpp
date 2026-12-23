@@ -518,12 +518,8 @@ EffectHandle::EffectHandle() {
     blend = 0.0f;
 }
 
-extern "C" {
-
-void EffectHandle_Draw(EffectHandle *self) {
-    HomingTargetRef_Draw(self->ref);
-}
-
+void HomingMarker::Draw() {
+    HomingTargetRef_Draw(ref);
 }
 
 void HomingMarker::Update() {

@@ -24,17 +24,11 @@ public:
     void SetPos(const float *pos);
 };
 
-/* Badge position; its empty inline dtor is the shared Vec3c_Dtor. */
-struct ENo3DPos {
-    float x, y, z;
-    ~ENo3DPos() {}
-};
-
 class clENo3D {
 public:
     virtual ~clENo3D();
     KartDriver *kart;
-    ENo3DPos pos;
+    Vec3c pos;
     float scale;
     int prio;
     unsigned char enabled;

@@ -46,17 +46,7 @@ double sin(double);
 /* A 4x4 matrix, read as rows (m) or as one array (v). */
 typedef Matrix44 FxMatrix;
 
-/* C7Vec (C7ItemCtorPrivate.h): its empty out-of-line dtor is Vec3c_Dtor. */
-struct FxVec {
-    float x, y, z;
-    FxVec() {}
-    ~FxVec() {}
-    void Set(float vx, float vy, float vz) {
-        x = vx;
-        y = vy;
-        z = vz;
-    }
-};
+#include "game/types/Vec3c.h"
 
 extern "C" {
 unsigned char KartItem_IsJumping(void *kart);
@@ -111,7 +101,7 @@ public:
     virtual void Init();
     virtual bool Tick();
     void Work();
-    C7Vec pos;
+    Vec3c pos;
     int count;
     float t;
     FxMatrix start; /* the grab pose; Work lifts its translation */
@@ -127,7 +117,7 @@ public:
     virtual ~clSlipDamage();
     virtual void Init();
     virtual bool Tick();
-    C7Vec vel;
+    Vec3c vel;
     float value;
     float step;
     int timer;
@@ -141,11 +131,11 @@ public:
     virtual void Init();
     virtual bool Tick();
     void Snap();
-    C7Vec vel;
+    Vec3c vel;
     FxMatrix start; /* the launch pose; its translation is the position */
     FxMatrix mtx;
     FxMatrix rot;
-    C7Vec spin;
+    Vec3c spin;
     int timer;
 };
 
@@ -157,9 +147,9 @@ public:
     virtual void Init();
     virtual bool Tick();
     void Work();
-    C7Vec base;
+    Vec3c base;
     int count;
-    C7Vec axis;
+    Vec3c axis;
     FxMatrix start; /* the lift pose; Work moves its translation */
     FxMatrix mtx;
     int timer;
@@ -172,12 +162,12 @@ public:
     virtual ~clDamage();
     virtual void Init();
     virtual bool Tick();
-    C7Vec vel;
+    Vec3c vel;
     FxMatrix start; /* the hit pose; its translation is the position */
     FxMatrix mtx;
     FxMatrix rot;
     int timer;
-    C7Vec axis; /* the tumble axis */
+    Vec3c axis; /* the tumble axis */
     float angle;
     int count;
 };
@@ -185,7 +175,7 @@ public:
 }
 
 inline void nsCarBodyDamage::clDamageAction::SetKartPos(float x, float y, float z) {
-    FxVec p;
+    Vec3c p;
     p.Set(x, y, z);
     CarObject_SetPosition(owner->kart, &p);
 }
@@ -286,10 +276,10 @@ extern double cos(double);
 }
 
 namespace unit_ExplosionTumble_Init {
-extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage* __restrict self, C7Vec* __restrict position, C7Vec* __restrict velocity, FxMatrix* __restrict pose);
+extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage* __restrict self, Vec3c* __restrict position, Vec3c* __restrict velocity, FxMatrix* __restrict pose);
 }
 namespace unit_ItemEffectImpact_TryArmInit {
-extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage* __restrict self, C7Vec* __restrict velocity, FxMatrix* __restrict pose, int timer);
+extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage* __restrict self, Vec3c* __restrict velocity, FxMatrix* __restrict pose, int timer);
 }
 
 /* 0x80052FB0..0x80053168 (was ItemEffect_BossGrab.cpp) */
@@ -370,7 +360,7 @@ namespace unit_ItemStateSlotC_TryArm {
 extern "C" {
 
 /* 0x80053290: arm the fly action with the explosion tumble if none is running. */
-int ItemStateSlotC_TryArm(C7ItemOwners *owners, C7Vec *position, C7Vec *velocity, FxMatrix *pose)
+int ItemStateSlotC_TryArm(C7ItemOwners *owners, Vec3c *position, Vec3c *velocity, FxMatrix *pose)
 {
     if (owners->active != 0) {
         return 0;
@@ -402,7 +392,7 @@ static inline float PositiveRoot(float squared) {
 static inline void Root(float &squared) {
     if (squared > 0.0f) squared = PositiveRoot(squared);
 }
-static inline void Normalize(C7Vec* v) {
+static inline void Normalize(Vec3c* v) {
     float length=v->z*v->z+(v->x*v->x+v->y*v->y);
     Root(length);
     if(length<=0.0f) { v->z=0.0f; v->y=0.0f; v->x=0.0f; }
@@ -415,7 +405,7 @@ static inline float LengthSquared(float x, float y, float z) {
     float zz=z*z;
     return zz+(xx+yy);
 }
-static inline void NormalizeCopy(C7Vec* v, const C7Vec* src) {
+static inline void NormalizeCopy(Vec3c* v, const Vec3c* src) {
     float z=src->z;
     float y=src->y;
     *v=*src;
@@ -428,7 +418,7 @@ static inline float RowRoot(float squared) {
     if (squared > 0.0f) return PositiveRoot(squared);
     return squared;
 }
-static inline void NormalizeRow(C7Vec *v, const float (&row)[4]) {
+static inline void NormalizeRow(Vec3c *v, const float (&row)[4]) {
     float z = row[2];
     float y = row[1];
     v->x = row[0];
@@ -446,14 +436,14 @@ static inline void NormalizeRow(C7Vec *v, const float (&row)[4]) {
         v->z *= inverse;
     }
 }
-static inline float Dot(const C7Vec* a, const C7Vec* b) {
+static inline float Dot(const Vec3c* a, const Vec3c* b) {
     float x=a->x*b->x, y=a->y*b->y, z=a->z*b->z;
     return z+(x+y);
 }
-static inline void Scale(C7Vec* a, float scale) {
+static inline void Scale(Vec3c* a, float scale) {
     a->x*=scale; a->y*=scale; a->z*=scale;
 }
-static inline void Subtract(C7Vec* a, const C7Vec* b) {
+static inline void Subtract(Vec3c* a, const Vec3c* b) {
     a->x-=b->x; a->y-=b->y; a->z-=b->z;
 }
 static inline float HalfCos() { float half=0.08975979f; return (float)cos(half); }
@@ -484,7 +474,7 @@ static inline void QuaternionMatrix(FxMatrix* m, const C7Quat* q) {
     m->m[1][2]=two*(yz+wx);
     m->m[2][2]=one-two*(xx+yy);
 }
-static inline void SetVector(C7Vec *out, float x, float y, float z) {
+static inline void SetVector(Vec3c *out, float x, float y, float z) {
     out->x = x;
     out->y = y;
     out->z = z;
@@ -493,7 +483,7 @@ static inline void SetVector(C7Vec *out, float x, float y, float z) {
  * after the results, so they are coloured first (x, y, z = f5, f6, f7) and
  * the results after them (docs/regalloc_patterns.md, "Cross product through
  * a base pointer"). */
-static inline void CrossCopy(const C7VecData *a, const C7VecData *b, C7VecData *out) {
+static inline void CrossCopy(const Vec3 *a, const Vec3 *b, Vec3 *out) {
     float tx, ty, tz;
     float z = b->z;
     float y = b->y;
@@ -508,22 +498,22 @@ static inline void CrossCopy(const C7VecData *a, const C7VecData *b, C7VecData *
     out->y = ty;
     out->z = tz;
 }
-extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage* __restrict self, C7Vec* __restrict position, C7Vec* __restrict velocity, FxMatrix* __restrict pose) {
+extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage* __restrict self, Vec3c* __restrict position, Vec3c* __restrict velocity, FxMatrix* __restrict pose) {
     self->Init();
     self->vel=*position;
     for(int i=0;i<16;i++) self->start.v[i]=pose->v[i];
     for(int i=0;i<16;i++) self->mtx.v[i]=pose->v[i];
     for(int i=0;i<4;i++) for(int j=0;j<4;j++) self->rot.m[i][j]=0.0f;
     self->rot.m[3][3]=1.0f; self->rot.m[2][2]=1.0f; self->rot.m[1][1]=1.0f; self->rot.m[0][0]=1.0f;
-    C7Vec v;
+    Vec3c v;
     NormalizeCopy(&v,velocity);
-    C7Vec up;
+    Vec3c up;
     NormalizeRow(&up, self->start.m[1]);
-    {const C7Vec* p=&v; float x=up.x*p->x, y=up.y*p->y, z=up.z*p->z; float dot=z+(x+y); Scale(&up,dot);}
+    {const Vec3c* p=&v; float x=up.x*p->x, y=up.y*p->y, z=up.z*p->z; float dot=z+(x+y); Scale(&up,dot);}
     Subtract(&v,&up);
     Normalize(&v);
-    C7Vec axis;
-    /* The helper takes C7Vec's base C7VecData: through C7Vec itself its
+    Vec3c axis;
+    /* The helper takes Vec3c's base Vec3: through Vec3c itself its
      * results are forwarded into the stores and the block is scheduled and
      * coloured differently. */
     CrossCopy(&up, &v, &axis);
@@ -680,7 +670,7 @@ void nsCarBodyDamage::clTornadoDamage::Init()
 namespace unit_ItemEffectDamp_TryArm {
 /* Built with GC/2.6 (constant load scheduling). */
 
-extern "C" int ItemEffectDamp_TryArm(C7ItemOwners *owners, const C7Vec *__restrict velocity,
+extern "C" int ItemEffectDamp_TryArm(C7ItemOwners *owners, const Vec3c *__restrict velocity,
                                     int timer, float value, float step)
 {
     if (owners->active != 0) return 0;
@@ -723,7 +713,7 @@ namespace unit_ItemEffectImpact_TryArm {
 extern "C" {
 
 /* 0x80053E8C: arm the impact action if none is running. */
-int ItemEffectImpact_TryArm(C7ItemOwners *owners, C7Vec *velocity, FxMatrix *pose, int timer)
+int ItemEffectImpact_TryArm(C7ItemOwners *owners, Vec3c *velocity, FxMatrix *pose, int timer)
 {
     if (owners->active != 0) {
         return 0;
@@ -747,7 +737,7 @@ static inline float ArmLengthSquared(float x, float y, float z) {
     float zz=z*z;
     return zz+(xx+yy);
 }
-static inline void ArmNormalizeCopy(C7Vec* v, const C7Vec* src) {
+static inline void ArmNormalizeCopy(Vec3c* v, const Vec3c* src) {
     float squared=ArmLengthSquared(src->x,src->y,src->z);
     *v=*src;
     float length=Root(squared);
@@ -767,7 +757,7 @@ static inline float ArmAxisRoot(float x) {
     }
     return x;
 }
-static inline void ArmAxisNormalize(C7Vec* v) {
+static inline void ArmAxisNormalize(Vec3c* v) {
     float length=ArmAxisRoot(v->z*v->z+(v->x*v->x+v->y*v->y));
     if(length<=0.0f) { v->z=0.0f; v->y=0.0f; v->x=0.0f; }
     else { float inv=1.0f/length; v->x*=inv; v->y*=inv; v->z*=inv; }
@@ -775,21 +765,21 @@ static inline void ArmAxisNormalize(C7Vec* v) {
 
 /* fakematch (register allocation): the copy of `src` and the cross product share one inline and
  * the copied components are locals declared z,y,x after the results. The vectors are seen through
- * C7Vec's base C7VecData (through C7Vec itself the results are forwarded into the stores).
- * natural: C7Vec axis = up; Cross(&axis, &v);  (a = b x a, as Car_Vec3CrossInPlace in carobject.cpp;
- * 99.72% also with the base-class C7Vec, x and z of the copy swap f5/f7).
+ * Vec3c's base Vec3 (through Vec3c itself the results are forwarded into the stores).
+ * natural: Vec3c axis = up; Cross(&axis, &v);  (a = b x a, as Car_Vec3CrossInPlace in carobject.cpp;
+ * 99.72% also with the base-class Vec3c, x and z of the copy swap f5/f7).
  * See docs/regalloc_patterns.md section 105. */
-static inline void ArmCrossCopy(C7VecData* out, const C7VecData* o, const C7VecData* src) {
+static inline void ArmCrossCopy(Vec3* out, const Vec3* o, const Vec3* src) {
     float tx, ty, tz;
     float z=src->z; float y=src->y; float x=src->x;
     out->x=x; out->y=y; out->z=z;
     tx=o->y*z-o->z*y; ty=o->z*x-o->x*z; tz=o->x*y-o->y*x;
     out->x=tx; out->y=ty; out->z=tz;
 }
-static inline void ArmSet(C7Vec* v,float x,float y,float z){v->x=x;v->y=y;v->z=z;}
+static inline void ArmSet(Vec3c* v,float x,float y,float z){v->x=x;v->y=y;v->z=z;}
 // The axis components are locals of this inline (declared z,x,y): they are coloured before the
 // matrix products and take f31/f30/f29 first.
-static inline void ArmAxisAngle(ImpactArmQuat* q, const C7Vec* axis) {
+static inline void ArmAxisAngle(ImpactArmQuat* q, const Vec3c* axis) {
     float az,ax,ay;
     az=axis->z; ay=axis->y; ax=axis->x;
     float half=0.1256637f;
@@ -821,7 +811,7 @@ static inline void ArmHalfAngleMatrix(FxMatrix* m, ImpactArmQuat* q) {
     m->m[1][2]=2.0f*(yz+wx);
     m->m[2][2]=1.0f-2.0f*(xx+yy);
 }
-extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage* __restrict self, C7Vec* __restrict velocity, FxMatrix* __restrict pose, int timer) {
+extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage* __restrict self, Vec3c* __restrict velocity, FxMatrix* __restrict pose, int timer) {
     self->Init();
     self->vel=*velocity;
     for(int i=0;i<16;i++) self->start.v[i]=pose->v[i];
@@ -829,16 +819,19 @@ extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage* __restric
     for(int i=0;i<4;i++) for(int j=0;j<4;j++) self->rot.m[i][j]=0.0f;
     self->rot.m[3][3]=1.0f; self->rot.m[2][2]=1.0f; self->rot.m[1][1]=1.0f; self->rot.m[0][0]=1.0f;
     self->timer=timer;
-    C7Vec up;
-    ArmNormalizeCopy(&up,(C7Vec*)&self->start.m[1][0]);
-    const C7Vec* p=&self->vel;
+    Vec3c up;
+    ArmNormalizeCopy(&up,(Vec3c*)&self->start.m[1][0]);
+    const Vec3c* p=&self->vel;
     float dx=up.x*p->x, dy=up.y*p->y, dz=up.z*p->z;
     float dot=dz+(dx+dy);
     up.x*=dot; up.y*=dot; up.z*=dot;
     self->vel.x-=up.x; self->vel.y-=up.y; self->vel.z-=up.z;
-    C7Vec v=self->vel;
+    Vec3c v;
+    v.x = self->vel.x;
+    v.y = self->vel.y;
+    v.z = self->vel.z;
     Normalize(&v);
-    C7Vec axis;
+    Vec3c axis;
     ArmCrossCopy(&axis,&v,&up);
     float length2=axis.z*axis.z+(axis.x*axis.x+axis.y*axis.y);
     if(length2>0.0f) { ArmAxisNormalize(&axis); self->axis=axis; }

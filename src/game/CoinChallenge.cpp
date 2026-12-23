@@ -68,7 +68,6 @@ extern int g_characterId, g_roundIndex, g_ccClass, g_pcbSlotMode, g_courseObject
 #include "game/clItemBoxManager.h"
 void DrawEffect_TickAndCull();
 void TransitionEffect_RenderPass(void*, int);
-void HudManager_DrawMasked(void*, unsigned int);
 void SpriteHandle_DrawSingleLayer(int);
 void HSD_StateInvalidate(int);
 
@@ -93,10 +92,6 @@ extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 static inline void VfxSlotMgr_Update_ByValue(Vec3 a0, Vec3 a1) { VfxSlotMgr_Update(&a0, &a1); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
-void HudManager_SetSpeed(void *, float);
-void HudManager_SetSpeedPercent(void *, float);
-void HudManager_SetKartSpeed(void *, float);
-void HUD_FrameUpdate(void *);
 void SpriteHandle_SetPos(void *, float, float);
 void SpriteHandle_RecomputeCull(void *);
 void TransitionEffect_Tick(void *);
@@ -129,7 +124,7 @@ struct CICar;
 const char** GetKartModelNameEntry(int,int);
 void Scene3D_GetCameraPos(clCamera*,float*,float*);
 int Scene3D_SetupProjection(clCamera*,float,float);
-void HUD_RegisterOverlay(HudManager*,int,int); void SetCourseScene3D(clCamera*);
+void SetCourseScene3D(clCamera*);
 int MiniGame_GetTimerValue(); void PreloadEffectResources(int);
 const float* MiniGame_GetCourseData(); int* NokoNokoChallenge_GetCoinDivisor();
 void CourseObjects_Activate();
@@ -257,8 +252,8 @@ clCGameYI::clCGameYI() {
     Scene3D_GetCameraPos(scene,&projectionX,&projectionZ);
     projectionX+=10.0f; Scene3D_SetupProjection(scene,projectionX,projectionZ);
     hud=new HudManager(0);
-    HUD_RegisterOverlay(hud,6,0); HUD_RegisterOverlay(hud,17,0);
-    HUD_RegisterOverlay(hud,18,0); HUD_RegisterOverlay(hud,14,0);
+    hud->RegisterOverlay(6, 0); hud->RegisterOverlay(17, 0);
+    hud->RegisterOverlay(18, 0); hud->RegisterOverlay(14, 0);
     g_lakituStartAnimDone=0; SetCourseScene3D(scene); g_raceEnded=0;
     g_courseObjectLap=1; active=0; won=0; endDelay=0; resultFrames=0;
     g_raceTimeRemaining=(float)MiniGame_GetTimerValue();
@@ -410,10 +405,10 @@ int clCGameYI::Update() {
             }
         }
     }
-    HudManager_SetSpeed(hud, g_raceTimeRemaining);
-    HudManager_SetSpeedPercent(hud, 100.0f * CarObject_CalcSpeedRatio(car));
-    HudManager_SetKartSpeed(hud, KartItem_GetCurrentSpeedWithBonus(car));
-    HUD_FrameUpdate(hud);
+    hud->SetSpeed(g_raceTimeRemaining);
+    hud->SetSpeedPercent(100.0f * CarObject_CalcSpeedRatio(car));
+    hud->SetKartSpeed(KartItem_GetCurrentSpeedWithBonus(car));
+    hud->FrameUpdate();
     UpdateCoinIcons(icons);
     TransitionEffect_Tick(getTransition());
     if (g_raceEnded == 1) {
@@ -464,11 +459,11 @@ void clCGameYI::Draw() {
             TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), 2);
             TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), 4);
             TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), 6);
-            HudManager_DrawMasked(hud, g_hudPartMask14 | g_hudPartMask6);
+            hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
             SpriteHandle_DrawSingleLayer(1);
             scene->Render();
         }
-        HudManager_DrawMasked(hud, g_hudPartMask16);
+        hud->DrawMasked(g_hudPartMask16);
         ((HudManager *)hud)->DrawAll();
         TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), 1);
         HSD_StateInvalidate(0x7f);

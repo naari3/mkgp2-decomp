@@ -213,13 +213,10 @@ void CObj_UpdatePerspParam(clCamera*, float);
 void CommBroadcast_SetKartRankNibble(int, int);
 void Tachometer_Init();
 void HitMessageOverlay_Init();
-void HUD_RegisterOverlay(HudManager*, int, int);
 int IsTimerModeEnabled();
-void HudManager_SetScale(HudManager*, float);
 
 
 void SetCourseScene3D(clCamera*);
-void HUD_SetTotalLaps(HudManager*, int);
 void CourseBgm_Load();
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
@@ -363,26 +360,26 @@ void VSMode_Init(void* self_)
     HitMessageOverlay_Init();
     self->hud = new HudManager(g_vsPathManager);
     g_raceHud = self->hud;
-    HUD_RegisterOverlay(self->hud, 6, 0);
-    HUD_RegisterOverlay(self->hud, 3, 0);
-    HUD_RegisterOverlay(self->hud, 5, 0);
-    HUD_RegisterOverlay(self->hud, 1, 0);
-    HUD_RegisterOverlay(self->hud, 2, 0);
-    HUD_RegisterOverlay(self->hud, 10, 0);
-    HUD_RegisterOverlay(self->hud, 12, 0);
-    HUD_RegisterOverlay(self->hud, 11, 0);
-    HUD_RegisterOverlay(self->hud, 7, 0);
-    HUD_RegisterOverlay(self->hud, 0, 0);
-    HUD_RegisterOverlay(self->hud, 15, 0);
-    HUD_RegisterOverlay(self->hud, 16, 0);
-    HUD_RegisterOverlay(self->hud, 14, 0);
-    if (IsTimerModeEnabled() == 1) HUD_RegisterOverlay(self->hud, 4, 0);
-    HUD_RegisterOverlay(self->hud, 13, 0);
-    HudManager_SetScale(self->hud, 100.0f);
-    HUD_RegisterOverlay(self->hud, 8, 0);
-    HUD_RegisterOverlay(self->hud, 9, 0);
-    HUD_RegisterOverlay(self->hud, 21, 0);
-    HUD_RegisterOverlay(self->hud, 22, 0);
+    self->hud->RegisterOverlay(6, 0);
+    self->hud->RegisterOverlay(3, 0);
+    self->hud->RegisterOverlay(5, 0);
+    self->hud->RegisterOverlay(1, 0);
+    self->hud->RegisterOverlay(2, 0);
+    self->hud->RegisterOverlay(10, 0);
+    self->hud->RegisterOverlay(12, 0);
+    self->hud->RegisterOverlay(11, 0);
+    self->hud->RegisterOverlay(7, 0);
+    self->hud->RegisterOverlay(0, 0);
+    self->hud->RegisterOverlay(15, 0);
+    self->hud->RegisterOverlay(16, 0);
+    self->hud->RegisterOverlay(14, 0);
+    if (IsTimerModeEnabled() == 1) self->hud->RegisterOverlay(4, 0);
+    self->hud->RegisterOverlay(13, 0);
+    self->hud->SetScale(100.0f);
+    self->hud->RegisterOverlay(8, 0);
+    self->hud->RegisterOverlay(9, 0);
+    self->hud->RegisterOverlay(21, 0);
+    self->hud->RegisterOverlay(22, 0);
     ProcessSystemTick("OK sprite cdisp()");
 
     for (int i = 0; i < 4; ++i) {
@@ -437,7 +434,7 @@ void VSMode_Init(void* self_)
     g_raceTimeRemaining = row[-1][g_ccClass][g_longRoundFlag].remaining;
     g_lapBonusTimeDelta = row[-1][g_ccClass][g_longRoundFlag].bonus;
     ProcessSystemTick("OK TIME setting!");
-    HUD_SetTotalLaps(self->hud, g_totalLaps);
+    self->hud->SetTotalLaps(g_totalLaps);
     CourseBgm_Load();
     if (!g_weatherSystem) g_weatherSystem = new WeatherSystem(1);
     SetResourceLoadingFlag(1);
@@ -725,19 +722,12 @@ static inline void VfxSlotMgr_Update_ByValue(VsVec a, VsVec b) { VfxSlotMgr_Upda
 CommRingEntry *RingBuffer_GetEntryHead(void);
 void Tachometer_RenderDigits(void);
 void HitMessageOverlay_FrameUpdate(void);
-void HUD_SetCurrentLap(void *hud, int lap);
-void HudManager_SetSpeed(void *hud, float time);
-void HudManager_SetSpeedPercent(void *hud, float v);
-void HudManager_SetKartSpeed(void *hud, float v);
-void HudManager_SetLapScale(void *hud, float v);
-void HUD_SetRacePosition(void *hud, int pos);
 
 int GetKartSlotCharId(int slot);
 void RaceResult_StoreLatest(int charId, int pos, float best, float total);
 int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
 void SetRaceResultLatestPtr(REG_ARGS1(void *p));
 #include "game/CObjLineBuffer.h"
-void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
 }
 
@@ -1209,13 +1199,13 @@ int clGameBattle::Update()
 
     Tachometer_RenderDigits();
     HitMessageOverlay_FrameUpdate();
-    HUD_SetCurrentLap(hud, g_currentLap);
-    HudManager_SetSpeed(hud, g_raceTimeRemaining);
-    HudManager_SetSpeedPercent(hud, 100.0f * CarObject_CalcSpeedRatio(GetPlayerCarObject()));
-    HudManager_SetKartSpeed(hud, KartItem_GetCurrentSpeedWithBonus(GetPlayerCarObject()));
-    HudManager_SetLapScale(hud, g_currentLapTime);
+    hud->SetCurrentLap(g_currentLap);
+    hud->SetSpeed(g_raceTimeRemaining);
+    hud->SetSpeedPercent(100.0f * CarObject_CalcSpeedRatio(GetPlayerCarObject()));
+    hud->SetKartSpeed(KartItem_GetCurrentSpeedWithBonus(GetPlayerCarObject()));
+    hud->SetLapScale(g_currentLapTime);
     hud->SetBestLapTime(g_bestLapTime);
-    HUD_SetRacePosition(hud, g_finalRacePosition);
+    hud->SetRacePosition(g_finalRacePosition);
     hud->SetCoinCount(g_playerRenderObj->coins);
     TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
     if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) {
@@ -1270,7 +1260,7 @@ int clGameBattle::Update()
         g_vsFramesSinceFinish++;
     }
 
-    HUD_FrameUpdate(hud);
+    hud->FrameUpdate();
     clItemBoxManager_Update(SINGLETON_INSTANCE(g_itemBoxManager));
     CoinSystem_TimedUpdate();
     if (g_weatherSystem != 0) {

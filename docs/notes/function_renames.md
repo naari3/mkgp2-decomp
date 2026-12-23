@@ -392,6 +392,10 @@ Caster_Clear	Clear__6CasterFv
 Caster_Setup	Setup__6CasterFP8HSD_JObjUc
 NokoNoko_Update	Update__8NokoNokoFv
 NokoNoko_InitEntity	__ct__8NokoNokoFP3Vec
+ZoneTable_FindContaining	FindContaining__9ZoneTableFP4Vec3
+clItemboxCheck_FindWithinRadiusXZ	FindWithinRadiusXZ__14clItemboxCheckFP3Vec
+EffectHandle_Draw	Draw__12HomingMarkerFv
+clCSPartsPlatform_IsDone	IsDone__17clCSPartsPlatformFv
 clMrrDisp2_CalcCenter	CalcCenter__10clMrrDisp2FiPC13RivalPosition
 clMrrDisp2_UpdateFaces	UpdateFaces__10clMrrDisp2Fv
 clItemBoxManager_Draw_Inner	Draw_Inner__16clItemBoxManagerFv
@@ -1074,6 +1078,17 @@ Offset- or number-style names left alone, and why:
   include/game/types/TPLHolder.h (was defined in G2DLoad.cpp).
   include/game/types/ServiceMenu.h and EffectObj.h are gone.
 
+## One vector class (12-23, fable thread)
+
+- include/game/types/Vec3c.h is now `struct Vec3c : Vec3` (constructors from
+  three floats, from a Vec3 and from a Vec3c, `Set`, empty destructor). The
+  stand-ins ENo3DPos, BoxVec3, SpawnVec, ItemBoxVec, KartPos, NkVelVec,
+  FxVec, TEVec3, PCVec3, C7Vec, WarpCorner are gone (all Vec3c);
+  C7VecData and WarpPlainVector are Vec3. types/WarpCorner.h and
+  types/WarpPlainVector.h are deleted. car.cpp and ShadowBillboard.c define
+  VEC3C_PLAIN (plain three-float form) because Vec3 is a C struct there.
+  A PC build can use one definition for all of them.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
@@ -1162,3 +1177,17 @@ Offset- or number-style names left alone, and why:
   G2DSprite_Draw -> Draw__9TPLHolderFP9G2DSprite, G2DSprite_DrawAtZ ->
   DrawAtZ__9TPLHolderFP9G2DSpritef. clCSSceneAttract's SprDraw view (0x98)
   is left as it is and cast at the calls.
+- 12-23, lane 1: HudManager callers use the members instead of C names
+  (13 caller files, including the port-patched CoinChallenge.cpp and
+  clGameBattle.cpp: only call and declaration lines changed). HudManager_CreatePart
+  -> CreatePart__10HudManagerFiUc, HudManager_DrawMasked ->
+  DrawMasked__10HudManagerFUi, HudManager_SetLapScale ->
+  SetLapScale__10HudManagerFf, HudManager_SetSpeed -> SetSpeed__10HudManagerFf,
+  the empty hooks HudManager_SetScale / _SetSpeedPercent / _SetKartSpeed ->
+  SetScale / SetSpeedPercent / SetKartSpeed__10HudManagerFf, HUD_FrameUpdate ->
+  FrameUpdate__10HudManagerFv, HUD_RegisterOverlay ->
+  RegisterOverlay__10HudManagerFiUc, HUD_SetRacePosition / HUD_SetTotalLaps /
+  HUD_SetCurrentLap -> SetRacePosition / SetTotalLaps / SetCurrentLap__10HudManagerFi
+  (the RaceHudSlots view is gone: lapDisp/rankDisp are parts[3]/parts[4],
+  currentLap is lap).
+  clTimeupDisp_Create -> Create__12clTimeupDispFii (static, beside Preload/Unload).

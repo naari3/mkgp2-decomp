@@ -364,12 +364,8 @@ extern "C" {
 float HSD_Randf(void);
 }
 
-struct SpawnVec {
-    float x, y, z;
-    SpawnVec(float a, float b, float c) : x(a), y(b), z(c) {}
-    ~SpawnVec() {}
-};
-static inline void DebrisBurst_Start(DebrisBurst *b, const SpawnVec &pos, const DebrisVec &direction)
+#include "game/types/Vec3c.h"
+static inline void DebrisBurst_Start(DebrisBurst *b, const Vec3c &pos, const DebrisVec &direction)
 {
     unsigned int i;
     float bz, by, bx, x, y, dz, dy, dx;
@@ -404,7 +400,7 @@ static inline void DebrisBurst_Start(DebrisBurst *b, const SpawnVec &pos, const 
 DebrisResponder::DebrisResponder(DebrisVec position, DebrisVec direction)
 {
     debris = new DebrisBurst;
-    SpawnVec pos(position.x, position.y, position.z);
+    Vec3c pos(position.x, position.y, position.z);
     DebrisBurst_Start(debris, pos, direction);
 }
 

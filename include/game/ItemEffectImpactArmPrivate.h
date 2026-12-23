@@ -18,12 +18,12 @@ static inline float Root(float x) {
     }
     return x;
 }
-static inline void Normalize(C7Vec* v) {
+static inline void Normalize(Vec3c* v) {
     float length=Root(v->z*v->z+(v->x*v->x+v->y*v->y));
     if(length<=0.0f) { v->z=0.0f; v->y=0.0f; v->x=0.0f; }
     else { float inv=1.0f/length; v->x*=inv; v->y*=inv; v->z*=inv; }
 }
-static inline void NormalizeCopy(C7Vec* v, const C7Vec* src) {
+static inline void NormalizeCopy(Vec3c* v, const Vec3c* src) {
     float x=src->z*src->z+(src->x*src->x+src->y*src->y);
     *v=*src;
     float length=Root(x);

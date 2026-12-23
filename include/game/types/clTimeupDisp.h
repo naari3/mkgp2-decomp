@@ -5,7 +5,7 @@
  * It runs its clTimeupTime in a clCTaskManager of its own; Preload and
  * Unload load and release the logo resource for the HUD. The inline
  * constructor is defined in game/clTimeupDisp.cpp, the one unit that
- * builds it (clTimeupDisp_Create). */
+ * builds it (clTimeupDisp::Create). */
 #include "game/types/clYTaskInterface.h"
 #include "game/types/VHolder.h"
 
@@ -18,6 +18,7 @@ public:
     virtual void Finish();
     virtual void Update();
     virtual void Draw();
+    static clTimeupDisp *Create(int layer, int id);
     static void Unload();
     static void Preload();
 
