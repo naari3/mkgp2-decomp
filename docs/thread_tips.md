@@ -6163,7 +6163,7 @@ copies with guessed names. Method that kept every step byte-identical:
   emit a vtable in their units. Units that include clCarObject.h renumber
   their `@N` (TaMode_FrameUpdate): snapshot/apply with at_label_remap.py.
 - clCarObject's table (__vt__11clCarObject): RTTI, 0, Respond (+0x08), the
-  destructor (+0x0C), then the clHitReaction table (+0x10..+0x2C, the
+  destructor (+0x0C), then the clHitReaction table (+0x10..+0x30, the
   `this -= 12` thunks), then the overriders the class appends: +0x34
   ApplyIncomingItem, +0x38 PlayHitSE, +0x3C Collide (KartItem_OnKartHit),
   +0x40 CancelItem, +0x44 GrantItem. So the old views' "+0x34 applyEffect"
