@@ -27,36 +27,36 @@ struct KartDriver {
     /* 0x024 */ struct clNormal3D *parts[49];  /* also: slots */
     /* 0x0E8 */ struct HSD_JObj *wheel[4];  /* also: tires */
     /* 0x0F8 */ void *ground[4];
-    /* 0x108 */ void *barJoint;  /* Mametchi kart bar joint (modes 2/3) */
-    /* 0x10C */ void *engine;
-    /* 0x110 */ void *body;
-    /* 0x114 */ void *mufflerL;
-    /* 0x118 */ void *mufflerR;
-    /* 0x11C */ void *handNull;
-    /* 0x120 */ void *teresa;
-    /* 0x124 */ void *info;
-    /* 0x128 */ void *head;
-    /* 0x12C */ void *fireJoint;  /* Bowser only: chara_koopa_fire_null_joint */
-    /* 0x130 */ void *handGoo;
-    /* 0x134 */ void *handPa;
-    /* 0x138 */ void *handFinJoint;  /* chara_mario_hand_fin_joint (none for the special karts) */
-    /* 0x13C */ void *bazookaItemJoint;  /* joints of the accessory model item_bazooka.dat */
-    /* 0x140 */ void *bazookaBananaJoint;
-    /* 0x144 */ void *bazookaPoisonBananaJoint;
-    /* 0x148 */ void *bazookaDashMushroomJoint;
-    /* 0x14C */ void *bazookaKillerJoint;
-    /* 0x150 */ void *ponytailJoint;  /* Peach only; nonzero also enables drawing ponytail */
-    /* 0x154 */ void *positionJoint;  /* mario_cart_position_joint (modes 2/3) */
-    /* 0x158 */ void *headHappyJoint;  /* Mametchi head variants, shown/hidden by face */
-    /* 0x15C */ void *headNormalJoint;
-    /* 0x160 */ void *headSadJoint;
+    /* 0x108 */ struct HSD_JObj *barJoint;  /* Mametchi kart bar joint (modes 2/3) */
+    /* 0x10C */ struct HSD_JObj *engine;
+    /* 0x110 */ struct HSD_JObj *body;
+    /* 0x114 */ struct HSD_JObj *mufflerL;
+    /* 0x118 */ struct HSD_JObj *mufflerR;
+    /* 0x11C */ struct HSD_JObj *handNull;
+    /* 0x120 */ struct HSD_JObj *teresa;
+    /* 0x124 */ struct HSD_JObj *info;
+    /* 0x128 */ struct HSD_JObj *head;
+    /* 0x12C */ struct HSD_JObj *fireJoint;  /* Bowser only: chara_koopa_fire_null_joint */
+    /* 0x130 */ struct HSD_JObj *handGoo;
+    /* 0x134 */ struct HSD_JObj *handPa;
+    /* 0x138 */ struct HSD_JObj *handFinJoint;  /* chara_mario_hand_fin_joint (none for the special karts) */
+    /* 0x13C */ struct HSD_JObj *bazookaItemJoint;  /* joints of the accessory model item_bazooka.dat */
+    /* 0x140 */ struct HSD_JObj *bazookaBananaJoint;
+    /* 0x144 */ struct HSD_JObj *bazookaPoisonBananaJoint;
+    /* 0x148 */ struct HSD_JObj *bazookaDashMushroomJoint;
+    /* 0x14C */ struct HSD_JObj *bazookaKillerJoint;
+    /* 0x150 */ struct HSD_JObj *ponytailJoint;  /* Peach only; nonzero also enables drawing ponytail */
+    /* 0x154 */ struct HSD_JObj *positionJoint;  /* mario_cart_position_joint (modes 2/3) */
+    /* 0x158 */ struct HSD_JObj *headHappyJoint;  /* Mametchi head variants, shown/hidden by face */
+    /* 0x15C */ struct HSD_JObj *headNormalJoint;
+    /* 0x160 */ struct HSD_JObj *headSadJoint;
     /* 0x164 */ struct HSD_JObj *suspensionJoint;  /* Waluigi kart suspension (modes 2/3) */
     /* 0x168 */ struct HSD_JObj *propellerJoint;  /* Monster kart; spun through baseRotZ */
     /* 0x16C */ struct HSD_JObj *wingJoint;  /* Monster kart wing */
     /* 0x170 */ float baseRotZ;
     /* 0x174 */ unsigned char showAccessory;
     /* 0x178 */ int a178;  /* the equip timer AnimState_UpdateEquipped counts down */
-    /* 0x17C */ void *matrixSource;  /* also: matrix */
+    /* 0x17C */ float (*matrixSource)[4];  /* also: matrix */
     /* 0x180 */ float matrix[3][4];  /* RenderObj_ItemStateMachine's world matrix copy */
     /* 0x1B0 */ int gapToNext;  /* progress behind the next human (VS) */
     /* 0x1B4 */ int gapToLeader;  /* progress behind the leading human (VS) */
@@ -73,8 +73,8 @@ struct KartDriver {
     /* 0x1E0 */ float animFrame;  /* GabyouItem takes it as the hand animation frame (60 per cycle); the item effect stages advance it by dt */
     /* 0x1E4 */ float frameEnd;  /* 60 at Init; animFrame + 2 when an item stage starts */
     /* 0x1E8 */ int visible;  /* -1 at Init */
-    /* 0x1EC */ long previousState;
-    /* 0x1F0 */ long currentState;
+    /* 0x1EC */ int previousState;
+    /* 0x1F0 */ int currentState;
     /* 0x1F4 */ int slot;  /* also: eventType, id */
     /* 0x1F8 */ int chara;  /* also: characterId, chr, kind */
     /* 0x1FC */ unsigned char pad_1FC[0x8];
@@ -99,7 +99,7 @@ struct KartDriver {
     /* 0x29C */ struct Accessory *driver_29C;  /* also: accessory, driver */
     /* 0x2A0 */ float timer2A0;  /* item effect stage timer, advanced by dt */
     /* 0x2A4 */ int hitDir;
-    /* 0x2A8 */ unsigned char face;  /* Mametchi head: 0 happy, 1 normal, 2 sad */
+    /* 0x2A8 */ signed char face;  /* Mametchi head: 0 happy, 1 normal, 2 sad */
     /* 0x2A9 */ signed char lastFace;  /* -1 at Init */
     /* 0x2AC */ int participantIndex;
     /* 0x2B0 */ unsigned char refusesItems;  /* 1: KartMovement_CanReceiveItem refuses every item */
