@@ -53,7 +53,7 @@ void Item_Tick_UniboAttached(ItemObject *self)
     float m[4][4];
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x84);
         self->sprite.castShadow = 1;
         ItemTracker_AcquireLock(self);
@@ -71,7 +71,7 @@ void Item_Tick_UniboAttached(ItemObject *self)
         w->timers[3] = 60;
         w->seCh = -1;
         self->state++;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         break;
     }
     if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
@@ -145,12 +145,12 @@ void Item_Tick_Unibo(ItemObject *self)
     unsigned char *o;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x84);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->sprite.alpha = 0.0f;
-        self->state = 1;
-    case 1:
+        self->state = ITEM_STATE_ACTIVE;
+    case ITEM_STATE_ACTIVE:
         break;
     }
     if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {

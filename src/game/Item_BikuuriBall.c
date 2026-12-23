@@ -29,7 +29,7 @@ static void Item_BikuuriBall_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 1.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -48,7 +48,7 @@ static void Item_BikuuriBall_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
     }
     if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.tether)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -89,7 +89,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
                 break;
             case 2:
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 break;
             }
@@ -133,12 +133,12 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             self->hitState = 0;
             if (collision != 4) {
                 GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 0;
                 return;
             }
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 3;
             return;
@@ -164,12 +164,12 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             self->hitState = 0;
             if ((int)self->hitSource == 1) {
                 GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 4;
                 return;
             }
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 6;
             return;
@@ -178,7 +178,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 7;
             return;
@@ -187,7 +187,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 8;
             return;
@@ -195,7 +195,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         if (sub->timers[0] == 0) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 5;
         }
@@ -220,18 +220,18 @@ void Item_Tick_BikuuriBall(ItemObject *self)
     unsigned char *o;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x74);
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 1.0f);
         self->hitPriority = 3;
         self->hitState = 0;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         Item_BikuuriBall_HeldThrown(self, sub);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 0:
             o = ItemObject_SpawnWithAlias(0x68, 0xFF);
@@ -243,7 +243,7 @@ void Item_Tick_BikuuriBall(ItemObject *self)
                 *(int *)(o + 0x184) = (int)sub->driver;
             }
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             break;
         case 3:
@@ -259,7 +259,7 @@ void Item_Tick_BikuuriBall(ItemObject *self)
                 *(int *)(o + 0x184) = (int)sub->driver;
             }
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             break;
         case 6:
@@ -275,7 +275,7 @@ void Item_Tick_BikuuriBall(ItemObject *self)
                 *(int *)(o + 0x184) = (int)sub->driver;
             }
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             break;
         case 8:
@@ -288,7 +288,7 @@ void Item_Tick_BikuuriBall(ItemObject *self)
                 *(int *)(o + 0x184) = (int)sub->driver;
             }
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             break;
         case 5:
@@ -301,12 +301,12 @@ void Item_Tick_BikuuriBall(ItemObject *self)
                 *(int *)(o + 0x184) = (int)sub->driver;
             }
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);
         return;

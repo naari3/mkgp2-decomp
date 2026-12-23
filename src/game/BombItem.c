@@ -36,7 +36,7 @@ void BombItem_DropAndSpawnExplosionTick(ItemObject *self)
     float m[4][4];
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         if (self->common.launch) {
             glow = DrawEffect_SpawnDirect(Effect_KartWaveGlow_Update);
             if (glow != 0) {
@@ -48,7 +48,7 @@ void BombItem_DropAndSpawnExplosionTick(ItemObject *self)
             self->state++;
         }
         break;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         if (self->common.timers[0] == 0) {
             blast = ItemObject_SpawnWithAlias(0x67, 0xFF);
             if (blast != 0) {
@@ -378,7 +378,7 @@ void BombExplosion_InitOrDestroy(ItemObject *self)
     int i;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         self->released = 0;
         self->kind = 0x53;
         self->sprite.cls = 0x9B;
@@ -399,8 +399,8 @@ void BombExplosion_InitOrDestroy(ItemObject *self)
                 work->fx[i][0x28] = 0;
             }
         }
-        self->state = 1;
-    case 1:
+        self->state = ITEM_STATE_ACTIVE;
+    case ITEM_STATE_ACTIVE:
         if (work->launch) {
             DrawEffect_Free(work->fx[0]);
             work->fx[0] = 0;
@@ -440,12 +440,12 @@ void BombItem_Tick(ItemObject *self)
     Mtx34 m34;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x52);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case 0:
             self->sprite.alpha = 0.0f;
@@ -468,7 +468,7 @@ void BombItem_Tick(ItemObject *self)
             case 2:
                 self->common.launch = 0;
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 break;
             }
@@ -514,7 +514,7 @@ void BombItem_Tick(ItemObject *self)
                 self->sprite.alpha -= 0.1f;
                 if (self->sprite.alpha < 0.0f) {
                     self->sprite.animated = 0;
-                    self->state = 3;
+                    self->state = ITEM_STATE_DONE;
                     self->step = 0;
                 }
                 break;
@@ -540,9 +540,9 @@ void BombItem_Tick(ItemObject *self)
             break;
         }
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);
         return;

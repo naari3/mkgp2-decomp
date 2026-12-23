@@ -59,7 +59,7 @@ static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *sub)
         self->sprite.alpha = self->sprite.alpha - 0.1f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
         }
         break;
@@ -88,7 +88,7 @@ static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub)
         GetSpawnPosition(e + 0x98, 0.0f, 3.141592f + self->rotation.y, 0.0f);
     }
     self->sprite.animated = 0;
-    self->state = 3;
+    self->state = ITEM_STATE_DONE;
 }
 
 static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
@@ -117,7 +117,7 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 3.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.5235987f, 0.26179934f)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -138,7 +138,7 @@ static void Item_PumpShot_DustBurst(ItemObject *self, ItemWorkCommon *sub)
         }
     }
     self->sprite.animated = 0;
-    self->state = 3;
+    self->state = ITEM_STATE_DONE;
 }
 
 void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
@@ -201,7 +201,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->hitState = 0;
         sePos = self->position;
         SoundMgr_PlaySE_Positional(0xd1, (float *)&sePos, 0);
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 0;
         return;
@@ -230,12 +230,12 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
             GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
             sePos4 = self->position;
             SoundMgr_PlaySE_Positional(0xd1, (float *)&sePos4, 0);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 4;
             return;
         }
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 6;
         return;
@@ -249,7 +249,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->rotation.y = Vec3_ToYaw((float *)&wallN);
         sePos7 = self->position;
         SoundMgr_PlaySE_Positional(0xd1, (float *)&sePos7, 0);
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 7;
         return;
@@ -258,7 +258,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         return;
     }
     if (sub->timers[0] != 0) {
@@ -266,7 +266,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
     }
     ItemTracker_ReleaseLock(self);
     self->hitState = 0;
-    self->state = 2;
+    self->state = ITEM_STATE_REACT;
     self->step = 0;
     self->mode = 5;
 }
@@ -292,17 +292,17 @@ void Item_Tick_PumpShot(ItemObject *self)
     Vec rot;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x99);
         self->hitPriority = 2;
         self->hitState = 0;
         self->scale = 3.0f;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         Item_PumpShot_Homing(self, sub);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 0:
             Item_PumpShot_DustBurst(self, sub);
@@ -321,7 +321,7 @@ void Item_Tick_PumpShot(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         SpriteSlot_Container_Free(self);
         return;
     }
@@ -493,7 +493,7 @@ void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub)
         self->sprite.alpha -= 0.1f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -612,7 +612,7 @@ void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub)
         case 2:
             sub->launch = 0;
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             break;
         }
@@ -686,7 +686,7 @@ void Item_Tick_Pump(ItemObject *self)
     LauncherItemWork *sub = (LauncherItemWork *)self->work;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, (unsigned char)g_pumpSpriteClass);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->sprite.flags = 4;
@@ -697,10 +697,10 @@ void Item_Tick_Pump(ItemObject *self)
         }
         sub->animA = AnimStatePool_Alloc(g_pumpAnimA);
         sub->animB = AnimStatePool_Alloc(g_pumpAnimB);
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         self->subStep = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case 0:
             Item_Pump_Held(self, sub);
@@ -710,9 +710,9 @@ void Item_Tick_Pump(ItemObject *self)
             break;
         }
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         if (sub->animA) {
             AnimStatePool_Free(sub->animA);
         }

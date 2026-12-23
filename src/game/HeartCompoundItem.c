@@ -141,7 +141,7 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
         self->sprite.alpha -= 0.1f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -201,7 +201,7 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
         case 2:
             sub->launch = 0;
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             break;
         }
@@ -214,14 +214,14 @@ void HeartCompoundItem_Update(ItemObject *self) {
     ItemWorkCommon *sub = &self->common;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, g_heartCompoundAnimId);
         self->sprite.flags = 4;
         sub->fx = (unsigned char *)DrawEffect_SpawnDirect(Effect_KartAuraCompound_Update);
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         self->subStep = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case 0:
             HeartCompoundItem_TickCarryPhase(self, sub);
@@ -231,9 +231,9 @@ void HeartCompoundItem_Update(ItemObject *self) {
             break;
         }
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         if (sub->fx != 0) {
             ((DrawEffect *)sub->fx)->finished = 2;
         }

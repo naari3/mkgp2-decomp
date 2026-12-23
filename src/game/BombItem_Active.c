@@ -98,7 +98,7 @@ static void BombItem_OrbitBack(ItemObject *item, ItemWorkCommon *work)
     Item_DecayVelocityScalar(item, 2.0f);
     if (Item_OrbitAnchorKart(item, &work->anchor, work->timers[0], 0.26179933547973633f, 0.26179933547973633f)) {
         item->sprite.animated = 0;
-        item->state = 3;
+        item->state = ITEM_STATE_DONE;
         item->step = 0;
     }
 }
@@ -118,7 +118,7 @@ static void BombItem_TetherToKart(ItemObject *item, ItemWorkCommon *work)
     }
     if (Item_AdvanceTetherToJoint13(work->u18.tetherScale, 0.08726644515991211f, 0.08726644515991211f, item, &work->u14.tether)) {
         item->sprite.animated = 0;
-        item->state = 3;
+        item->state = ITEM_STATE_DONE;
         item->step = 0;
     }
 }
@@ -138,7 +138,7 @@ static void BombItem_UpdateFade(ItemObject *item, ItemWorkCommon *work)
         item->sprite.alpha -= 0.05f;
         if (item->sprite.alpha < 0.0f) {
             item->sprite.animated = 0;
-            item->state = 3;
+            item->state = ITEM_STATE_DONE;
             item->step = 0;
             return;
         }
@@ -188,7 +188,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             case 2:
                 w->launch = 0;
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 break;
             }
@@ -241,7 +241,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             }
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 0;
             return;
@@ -250,7 +250,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 3;
             return;
@@ -265,12 +265,12 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             if ((signed char)self->hitSource == 1) {
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 4;
                 return;
             }
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 6;
             return;
@@ -292,7 +292,7 @@ void BombItem_TickActive(ItemObject *self, BombWork *w)
             } else {
                 ItemTracker_ReleaseLock(self);
                 self->hitState = 0;
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 9;
                 return;
@@ -321,19 +321,19 @@ void BombItem_Update(ItemObject *item)
     Vec rotation;
     Vec effectPosition;
     switch (item->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         work->active = 1;
         SpriteSlot_InitNonLoop(&item->sprite, 0x4D);
         item->sprite.flags = 4;
         item->hitPriority = 3;
         item->hitState = 0;
-        item->state = 1;
+        item->state = ITEM_STATE_ACTIVE;
         item->step = 0;
         /* fall through */
-    case 1:
+    case ITEM_STATE_ACTIVE:
         BombItem_TickActive(item, (BombWork *)work);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (item->mode) {
         case 0:
             spawn = ItemObject_SpawnWithAlias(0x63, 0xFF);
@@ -345,7 +345,7 @@ void BombItem_Update(ItemObject *item)
                 spawn->common.driver = work->driver;
             }
             item->sprite.animated = 0;
-            item->state = 3;
+            item->state = ITEM_STATE_DONE;
             item->step = 0;
             break;
         case 3:
@@ -361,7 +361,7 @@ void BombItem_Update(ItemObject *item)
                 spawn->common.driver = work->driver;
             }
             item->sprite.animated = 0;
-            item->state = 3;
+            item->state = ITEM_STATE_DONE;
             item->step = 0;
             break;
         case 6:
@@ -375,7 +375,7 @@ void BombItem_Update(ItemObject *item)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         if (work->fx) ((ItemObject *)work->fx)->step = 1;
         work->fx = 0;
         ItemObject_DecrementCategoryBudget(item);

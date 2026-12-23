@@ -51,7 +51,7 @@ static inline void Item80107040_Smoke(ItemObject *self)
         self->scale -= 0.4f;
         if (self->scale < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
         }
         break;
@@ -67,16 +67,16 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
     int hit;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         self->kind = 0x62;
         SpriteSlot_InitLoop(&self->sprite, 0x61);
         w->active = 1;
         self->hitPriority = 1;
         self->hitState = 0;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         ItemHitRegistry_AddEntry(self);
-    case 1:
+    case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case ITEM_STEP_SETUP:
             ItemTracker_AcquireLock(self);
@@ -110,7 +110,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 0;
             break;
@@ -119,7 +119,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 3;
             return;
@@ -131,11 +131,11 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             if ((signed char)self->hitSource == 1) {
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 4;
             } else {
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 6;
             }
@@ -146,7 +146,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
             SpriteSlot_Container_Free(self);
         }
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 0:
             Item80107040_Smoke(self);
@@ -164,7 +164,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
             }
             if (Item_AdvanceTetherToJoint13(w->u18.tetherScale, 0.0f, 0.0f, self, &w->u14.tether)) {
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
             }
             break;
@@ -185,7 +185,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
             Item_DecayVelocityScalar(self, 2.0f);
             if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.0f, 0.0f)) {
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
             }
             break;
@@ -194,7 +194,7 @@ void Item_Tick_RarryXSmoke(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         SpriteSlot_Container_Free(self);
         return;
     }
@@ -242,15 +242,15 @@ void Item_Tick_RarryX(ItemObject *self)
     unsigned char *o;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x60);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->sprite.animated = 1;
         self->sprite.alpha = 1.0f;
         self->scale = 0.0f;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case 0:
             {
@@ -276,7 +276,7 @@ void Item_Tick_RarryX(ItemObject *self)
             case 2:
                 w->launch = 0;
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 break;
             }
@@ -303,7 +303,7 @@ void Item_Tick_RarryX(ItemObject *self)
                     }
                     w->u00.directHit++;
                     if (w->u00.directHit >= 3) {
-                        self->state = 3;
+                        self->state = ITEM_STATE_DONE;
                         self->step = 0;
                     } else {
                         w->timers[0] = 30;
@@ -314,9 +314,9 @@ void Item_Tick_RarryX(ItemObject *self)
             break;
         }
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);
         return;

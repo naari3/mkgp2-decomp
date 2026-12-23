@@ -18,9 +18,9 @@ void Item_Tick_Triple(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         self->state++;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         w->u00.directHit = 0;
         w->child = 0;
         switch (self->kind) {
@@ -69,7 +69,7 @@ void Item_Tick_Triple(ItemObject *self)
             w->child->common.driver = w->driver;
         }
         self->state++;
-    case 2:
+    case ITEM_STATE_REACT:
         if (w->u00.directHit || w->launch == 1) {
             if (w->child) {
                 ItemObject_SetLaunch(w->child, 1);
@@ -78,7 +78,7 @@ void Item_Tick_Triple(ItemObject *self)
                 w->child = 0;
             }
             if (!w->launch) {
-                self->state = 1;
+                self->state = ITEM_STATE_ACTIVE;
                 break;
             }
         }

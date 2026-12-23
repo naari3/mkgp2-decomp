@@ -128,16 +128,16 @@ void ItemObject_TickHornBlastShockwave(ItemObject *self)
     Vec pos;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x2A);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->sprite.alpha = 0.0f;
         w->timers[0] = 0;
         w->sePlaying = 0;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         self->subStep = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case 0:
             switch (self->subStep) {
@@ -331,7 +331,7 @@ void ItemObject_Tick_Kind29_LightAttachment(ItemObject *self, HandheldItemWork *
             }
             sub->fx = 0;
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -410,7 +410,7 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
     const char *names = g_itemTickSpeedCurves;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x28);
         switch (self->variant) {
         case 0:
@@ -438,8 +438,8 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
             Vec2_RotateY(&w->offset, &w->offset, 4.1887894f);
         }
         w->timers[0] = 600;
-        self->state = 1;
-    case 1:
+        self->state = ITEM_STATE_ACTIVE;
+    case ITEM_STATE_ACTIVE:
         self->scale = 2.0f * KartFxParam_GetConst1p5(w->driver);
         Vec2_RotateY(&w->offset, &w->offset, 0.087266445f);
         if (w->driver != 0) {
@@ -531,7 +531,7 @@ void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork
     w->u14.angle -= 0.20943946f;
     if (w->u14.angle < 0.0f) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
         return;
     }
@@ -610,7 +610,7 @@ void ItemObject_Tick_Kind27_TimedDrop(ItemObject *self, HandheldItemWork *sub)
         self->sprite.alpha -= 0.1f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -681,7 +681,7 @@ static void SpinDrop_Tick(ItemObject *self, HandheldItemWork *sub)
         self->sprite.alpha -= 0.1f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -722,7 +722,7 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
         self->sprite.alpha -= 0.1f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -809,7 +809,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
     HandheldItemWork *sub = (HandheldItemWork *)self->work;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_STAR:
             self->variant = 0;
@@ -877,8 +877,8 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
             break;
         }
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-        self->state = 1;
-    case 1:
+        self->state = ITEM_STATE_ACTIVE;
+    case ITEM_STATE_ACTIVE:
         self->sprite.alpha += 0.1f;
         if (1.0f < self->sprite.alpha) {
             self->sprite.alpha = 1.0f;
@@ -912,7 +912,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
                 Mtx44_Inverse_GaussJordan(inv, inv);
                 Mtx44_TransformVec3_ByValue(&sub->offset, inv, self->position);
             }
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             break;
         case 2:
@@ -921,12 +921,12 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
                 ((DrawEffect *)sub->fx)->finished = 1;
             }
             sub->fx = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->kind) {
         case ITEM_STAR:
             ItemObject_Tick_Kind2426_FastDrop(self, sub);
@@ -948,7 +948,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);
         return;
@@ -1038,7 +1038,7 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
     Vec v;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_WARIO_CAR:
             self->variant = 0;
@@ -1099,8 +1099,8 @@ void ItemObject_Tick_Dispatch1eTo23(ItemObject *self)
             }
             break;
         }
-        self->state = 1;
-    case 1:
+        self->state = ITEM_STATE_ACTIVE;
+    case ITEM_STATE_ACTIVE:
         break;
     }
 
@@ -1231,7 +1231,7 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
     int j;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_MIRACLE_KINOKO:
             SpriteSlot_InitNonLoop(&self->sprite, 0x16);
@@ -1293,9 +1293,9 @@ void ItemObject_Tick_Dispatch16To1d(ItemObject *self)
             break;
         }
         w->timers[0] = 0;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         break;
     }
 
@@ -1450,7 +1450,7 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
     float k;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_CAKE:
             self->variant = 0;
@@ -1533,8 +1533,8 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
             w->fx = (void *)DrawEffect_SpawnDirect(Effect_BindRes25_Init);
             break;
         }
-        self->state = 1;
-    case 1:
+        self->state = ITEM_STATE_ACTIVE;
+    case ITEM_STATE_ACTIVE:
         break;
     }
 
@@ -1677,7 +1677,7 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
     int done = 0;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_HAMMER_L:
             self->variant = 0;
@@ -1733,8 +1733,8 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
             w->seCh = -1;
         }
         w->timers[0] = 0;
-        self->state = 1;
-    case 1:
+        self->state = ITEM_STATE_ACTIVE;
+    case ITEM_STATE_ACTIVE:
         break;
     }
 
@@ -1853,9 +1853,9 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
 void ItemObject_Tick_AwaitInitThenFree(ItemObject *self)
 {
     switch (self->state) {
-    case 0:
-        self->state = 1;
-    case 1:
+    case ITEM_STATE_SPAWN:
+        self->state = ITEM_STATE_ACTIVE;
+    case ITEM_STATE_ACTIVE:
         if (self->common.launch) {
             self->common.launch = 0;
             SpriteSlot_Container_Free(self);

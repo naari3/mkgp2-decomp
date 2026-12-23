@@ -81,7 +81,7 @@ static void BananaTriple_OrbitBack(ItemObject *item, BananaState *state)
     if (item->kind != ITEM_JUMBO_BANANA) Item_DecayVelocityScalar(item, 2.5f);
     else Item_DecayVelocityScalar(item, 8.0f);
     if (Item_OrbitAnchorKart(item, &state->delta, state->timer, 0.26179933547973633f, 0.26179933547973633f)) {
-        item->sprite.animated = 0; item->state = 3; item->step = 0;
+        item->sprite.animated = 0; item->state = ITEM_STATE_DONE; item->step = 0;
     }
 }
 
@@ -98,7 +98,7 @@ static void BananaTriple_TetherToKart(ItemObject *item, BananaState *state)
     case ITEM_STEP_RUN: break;
     }
     if (Item_AdvanceTetherToJoint13(state->lift, 0.08726644515991211f, 0.08726644515991211f, item, &state->height)) {
-        item->sprite.animated = 0; item->state = 3; item->step = 0;
+        item->sprite.animated = 0; item->state = ITEM_STATE_DONE; item->step = 0;
     }
 }
 
@@ -149,7 +149,7 @@ void BananaTriple_StuckOnDriverTick_32to36(ItemObject *item, BananaDriverState *
             item->sprite.alpha -= 0.05f;
             if (item->sprite.alpha < 0.0f) {
                 item->sprite.animated = 0;
-                item->state = 3;
+                item->state = ITEM_STATE_DONE;
                 item->step = 0;
                 return;
             }
@@ -200,7 +200,7 @@ void BananaTriple_OnImpactTick_32to36(ItemObject *item, ItemWorkCommon *state)
         item->sprite.alpha -= 0.05f;
         if (item->sprite.alpha < 0.0f) {
             item->sprite.animated = 0;
-            item->state = 3;
+            item->state = ITEM_STATE_DONE;
             item->step = 0;
             return;
         }
@@ -413,7 +413,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             case 2:
                 w->launch = 0;
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 break;
             }
@@ -513,7 +513,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             } else {
                 w->directHit = 0;
             }
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 0;
             return;
@@ -523,7 +523,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             BananaTriple_SetIdleAnim(self);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 3;
             return;
@@ -543,12 +543,12 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
                 self->velocity.y = 2.0f;
                 self->velocity.x *= 0.1f;
                 self->velocity.z *= 0.1f;
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 4;
                 return;
             }
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 6;
             return;
@@ -600,7 +600,7 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             BananaTriple_SetIdleAnim(self);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 9;
             return;
@@ -637,7 +637,7 @@ void BananaTriple_Dispatch_32to36(ItemObject *item)
     Vec position;
     BananaState *state = (BananaState *)item->work;
     switch (item->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         state->active = 1;
         switch (item->kind) {
         case ITEM_BANANA: state->variant = 0; break;
@@ -659,11 +659,11 @@ void BananaTriple_Dispatch_32to36(ItemObject *item)
             item->hitPriority = 3; item->hitState = 0; break;
         }
         if (item->kind == ITEM_GOLD_BANANA) state->effect = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
-        item->state = 1; item->step = 0;
-    case 1:
+        item->state = ITEM_STATE_ACTIVE; item->step = 0;
+    case ITEM_STATE_ACTIVE:
         BananaTriple_Tick_HeldAndHoming_32to36((ItemObject *)item, (BananaWork *)state);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (item->mode) {
         case 0: BananaTriple_StuckOnDriverTick_32to36(item, (BananaDriverState *)state); break;
         case 3: BananaTriple_TetherToKart(item, state); break;
@@ -673,7 +673,7 @@ void BananaTriple_Dispatch_32to36(ItemObject *item)
         case 5: BananaTriple_OnImpactTick_32to36(item, (ItemWorkCommon *)state); break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         if (item->kind == ITEM_GOLD_BANANA) {
             if (state->effect) state->effect->step = 1;
             state->effect = 0;

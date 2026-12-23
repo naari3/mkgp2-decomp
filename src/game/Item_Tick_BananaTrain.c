@@ -109,7 +109,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
                 }
             }
             ItemEffectBus_OrMask(sub->driver->itemBus, 0x0400000000000000ULL);
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             return;
         case 3:
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
@@ -153,7 +153,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
                 }
             }
             ItemEffectBus_OrMask(sub->driver->itemBus, 0x0400000000000000ULL);
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             return;
         }
 
@@ -222,7 +222,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
                 ITEM(sub, j)->sprite.animated = 0;
             }
         }
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
     }
 }
 
@@ -282,7 +282,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub)
             break;
         case 2:
             sub->launch = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             break;
         }
@@ -296,7 +296,7 @@ void Item_Tick_BananaTrain(ItemObject *self)
     int i;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x95);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
@@ -314,10 +314,10 @@ void Item_Tick_BananaTrain(ItemObject *self)
                 ITEM(sub, i)->hitState = 0;
             }
         }
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         self->subStep = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case 0:
             Item_BananaTrain_Held(self, sub);
@@ -327,9 +327,9 @@ void Item_Tick_BananaTrain(ItemObject *self)
             break;
         }
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         for (i = 0; i < 3; i++) {
             if (ITEM(sub, i) != 0) {
                 SpriteSlot_Container_Free(ITEM(sub, i));

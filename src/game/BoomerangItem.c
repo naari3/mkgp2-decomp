@@ -196,7 +196,7 @@ static void Boomerang_FadeOut(ItemObject *self, BoomerangWork *w)
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -275,7 +275,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
             case 2:
                 w->launch = 0;
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 break;
             }
@@ -314,7 +314,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
                 self->velocity.y = 1.0f;
                 self->velocity.x *= 0.1f;
                 self->velocity.z *= 0.1f;
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 4;
                 break;
@@ -335,7 +335,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
                 if (w->sub != 0) {
                     w->sub->hitState = 0;
                 }
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 9;
             }
@@ -408,7 +408,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
             if (w->sub != 0) {
                 w->sub->hitState = 0;
             }
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 3;
             return;
@@ -437,7 +437,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
                 self->hitState = 0;
                 ItemTracker_ReleaseLock(w->sub);
                 w->sub->hitState = 0;
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 3;
                 return;
@@ -465,7 +465,7 @@ void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w)
             self->velocity.y = 1.0f;
             self->velocity.x *= 0.1f;
             self->velocity.z *= 0.1f;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 4;
             return;
@@ -538,7 +538,7 @@ void BoomerangItem_Tick(ItemObject *self)
     float m[4][4];
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         w->spawned = 1;
         SpriteSlot_InitNonLoop(&self->sprite, 0x55);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_hati_joint", 0x10, 0);
@@ -563,12 +563,12 @@ void BoomerangItem_Tick(ItemObject *self)
             w->sub->hitState = 0;
         }
         w->pace = 1.0f;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         Boomerang_LaunchAndTickStateMachine(self, w);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 4:
             Boomerang_FadeOut(self, w);
@@ -593,7 +593,7 @@ void BoomerangItem_Tick(ItemObject *self)
             }
             if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.0f, 0.0f, self, &w->tether)) {
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
             }
             break;
@@ -602,7 +602,7 @@ void BoomerangItem_Tick(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         SpriteSlot_Container_Free(w->sub);
         w->sub = 0;
         ItemObject_DecrementCategoryBudget(self);

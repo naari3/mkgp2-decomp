@@ -26,7 +26,7 @@ void TornadoItem_HoldTick(ItemObject *self)
     ItemObject *shot;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         for (i = 0; i < 3; i++) {
             sub->children[i] = ItemObject_AllocFromPool(ItemObject_NullTick);
             if (sub->children[i] != 0) {
@@ -55,9 +55,9 @@ void TornadoItem_HoldTick(ItemObject *self)
             }
         }
         self->sprite.alpha = 0.0f;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         break;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         break;
     }
 

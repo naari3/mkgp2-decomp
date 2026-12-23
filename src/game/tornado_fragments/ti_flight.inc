@@ -32,7 +32,7 @@ void Tornado_FlightTick(ItemObject *self)
 
     sub = TORNADO_WORK(self);
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         self->kind = 0x4f;
         SpriteSlot_InitNonLoop(&self->sprite, 0x50);
         self->sprite.animated = 0;
@@ -58,13 +58,13 @@ void Tornado_FlightTick(ItemObject *self)
                 }
             }
         }
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         /* fall through */
-    case 1:
+    case ITEM_STATE_ACTIVE:
         Tornado_LockOnHomingTick(self, &sub->common);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 3:
             TornadoFlight_TetherToKart(self, sub);
@@ -83,7 +83,7 @@ void Tornado_FlightTick(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
 
         for (i = 0; i < 3; i++) {
             SpriteSlot_Container_Free(sub->children[i]);

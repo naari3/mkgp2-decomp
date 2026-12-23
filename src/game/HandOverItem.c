@@ -102,7 +102,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
             case 2:
                 sub->launch = 0;
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 break;
             }
@@ -129,7 +129,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
                 it = &g_itemObjectManager[i];
                 if (it->inUse && it->released == 0 && it != self && it->kind == ITEM_MAGIC_HAND) {
                     HandOverWork *isub = (HandOverWork *)it->work;
-                    if (sub->driver == isub->driver && it->state == 1 && it->step == 2 && it->subStep == 1) {
+                    if (sub->driver == isub->driver && it->state == ITEM_STATE_ACTIVE && it->step == 2 && it->subStep == 1) {
                         isub->timers[0] = 0;
                     }
                 }
@@ -148,7 +148,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 return;
             }
@@ -253,7 +253,7 @@ void HandOverItem_HandToHandTick(ItemObject *self, HandOverWork *sub)
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 return;
             }
@@ -295,15 +295,15 @@ void HandOverItem_Tick(ItemObject *self)
     Vec rot;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x53);
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         HandOverItem_HandToHandTick(self, sub);
         break;
-    case 2:
-    case 3:
+    case ITEM_STATE_REACT:
+    case ITEM_STATE_DONE:
         ItemObject_DecrementCategoryBudget(self);
         sub->driver->noItems = 0;
         SpriteSlot_Container_Free(self);

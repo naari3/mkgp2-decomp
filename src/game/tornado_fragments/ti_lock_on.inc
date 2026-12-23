@@ -85,7 +85,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
             work->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 3;
             return;
@@ -102,7 +102,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
         if ((signed char)self->hitState == 2) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 4;
             return;
@@ -111,7 +111,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 7;
             return;
@@ -136,7 +136,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 9;
             return;
@@ -144,7 +144,7 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
         if (work->timers[0] == 0) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 5;
         }

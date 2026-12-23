@@ -18,14 +18,14 @@ void Tornado_HomingChildTick(ItemObject *self)
     TornadoFlightWork *work = TORNADO_WORK(self);
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         Mtx44_GetTranslation_RowMajor(&kartPos.x, KartDriver_GetKartRootMtx(self->common.driver));
         Vec3_Subtract_DestFirst(&self->common.anchor.x, &kartPos.x, &work->children[0]->position.x);
         Vec3_Copy(&work->previousTargetPosition.x, &work->children[0]->position.x);
         work->finished = 0;
         self->state = self->state + 1;
         break;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         break;
     }
     ctrl = self->common.driver->itemBus;

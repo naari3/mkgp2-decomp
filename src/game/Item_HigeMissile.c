@@ -50,7 +50,7 @@ static void Item_Explode(ItemObject *self, ItemWorkCommon *sub)
     snd = self->position;
     SoundMgr_PlaySE_Positional(0x87, &snd, 0);
     self->sprite.animated = 0;
-    self->state = 3;
+    self->state = ITEM_STATE_DONE;
     self->step = 0;
 }
 
@@ -70,7 +70,7 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub, Vec *g1, Vec *g
     self->sprite.alpha = self->sprite.alpha - 0.1f;
     if (self->sprite.alpha < 0.0f) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
         return;
     }
@@ -97,7 +97,7 @@ static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -150,7 +150,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
         } else {
             sub->u00.directHit = 0;
         }
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 0;
         return;
@@ -177,12 +177,12 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->hitState = 0;
         if ((int)self->hitSource == 1) {
             GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 4;
             return;
         }
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 6;
         return;
@@ -191,7 +191,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 7;
         return;
@@ -199,7 +199,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 5;
         return;
@@ -209,7 +209,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
     }
     ItemTracker_ReleaseLock(self);
     self->hitState = 0;
-    self->state = 2;
+    self->state = ITEM_STATE_REACT;
     self->step = 0;
     self->mode = 5;
 }
@@ -270,7 +270,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub)
         SpriteSlot_Container_Free(sub->child);
         sub->child = 0;
         self->sprite.alpha = 0.0f;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
         break;
     default:
@@ -319,14 +319,14 @@ void Item_Tick_HigeMissile(ItemObject *self)
     Vec f5a;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x80);
         self->hitPriority = 3;
         self->hitState = 0;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         self->subStep = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case 0:
             Item_HigeMissile_Launch(self, sub);
@@ -336,7 +336,7 @@ void Item_Tick_HigeMissile(ItemObject *self)
             break;
         }
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 0:
             switch (self->step) {
@@ -372,7 +372,7 @@ void Item_Tick_HigeMissile(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         if (sub->fx != 0) {
             DrawEffect_Free(sub->fx);
         }

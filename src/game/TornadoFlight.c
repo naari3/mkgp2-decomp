@@ -59,7 +59,7 @@ static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub)
         break;
     case 2:
         if (sub->common.timers[0] == 0) {
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
         }
         break;
@@ -92,7 +92,7 @@ static void TornadoFlight_Shrink(ItemObject *self, TornadoFlightWork *sub)
         break;
     case 2:
         if (sub->common.timers[0] == 0) {
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
         }
         break;

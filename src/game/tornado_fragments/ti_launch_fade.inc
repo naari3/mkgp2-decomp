@@ -24,7 +24,7 @@ static void TornadoLaunch_Tether(ItemObject *self, ItemWorkCommon *work)
     }
     if (Item_AdvanceTetherToJoint13(work->u18.tetherScale, 0.087266445f, 0.087266445f, self, &work->u14.tether) != 0) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -75,7 +75,7 @@ static inline void TornadoLaunch_FadeOut(ItemObject *self, ItemWorkCommon *work)
         FadeAlpha(self);
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }

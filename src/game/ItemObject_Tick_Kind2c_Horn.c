@@ -80,15 +80,15 @@ void ItemObject_Tick_Kind2c_Horn(ItemObject *self)
     int n;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x2C);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 1.0f);
         self->sprite.alpha = 0.0f;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         break;
     }
 

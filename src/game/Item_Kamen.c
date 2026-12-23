@@ -88,7 +88,7 @@ static void Item_Kamen_GroundFade(ItemObject *self, ItemWorkCommon *sub)
         self->sprite.alpha = self->sprite.alpha - 0.1f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
         }
         break;
@@ -110,7 +110,7 @@ static void Item_Kamen_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -129,7 +129,7 @@ static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub)
             self->sprite.alpha = self->sprite.alpha - 0.1f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
             }
         }
@@ -207,7 +207,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
             }
             PlaySE(self);
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -282,7 +282,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
         sub->target = ItemTracker_GetTargetKart(self);
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 0;
         return;
@@ -295,7 +295,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->velocity.y = 2.0f;
         sePos2 = self->position;
         SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos2, 0);
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 1;
         return;
@@ -327,12 +327,12 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
             self->velocity.y = 2.0f;
             sePos4 = self->position;
             SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos4, 0);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 4;
             return;
         }
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 6;
         return;
@@ -344,7 +344,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
         Item_BounceOffWall(0.2f, 2.0f, self, (float *)&wallVec, 0, 0);
         sePos7 = self->position;
         SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos7, 0);
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 7;
         return;
@@ -354,7 +354,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
         return;
     }
@@ -365,7 +365,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
     }
     ItemTracker_ReleaseLock(self);
     self->hitState = 0;
-    self->state = 2;
+    self->state = ITEM_STATE_REACT;
     self->step = 0;
     self->mode = 5;
 }
@@ -410,7 +410,7 @@ void Item_Tick_Kamen(ItemObject *self)
     float yaw;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         if (g_gameMode == GAMEMODE_VS) {
             self->variant = 0;
         } else {
@@ -430,10 +430,10 @@ void Item_Tick_Kamen(ItemObject *self)
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->hitPriority = 3;
         self->hitState = 0;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         self->subStep = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case 0:
             switch (self->subStep) {
@@ -461,7 +461,7 @@ void Item_Tick_Kamen(ItemObject *self)
                 case 2:
                     sub->launch = 0;
                     self->sprite.animated = 0;
-                    self->state = 3;
+                    self->state = ITEM_STATE_DONE;
                     self->step = 0;
                     break;
                 default:
@@ -476,7 +476,7 @@ void Item_Tick_Kamen(ItemObject *self)
             break;
         }
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 0:
             Item_Kamen_StickToKart(self, sub);
@@ -498,7 +498,7 @@ void Item_Tick_Kamen(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);
         return;

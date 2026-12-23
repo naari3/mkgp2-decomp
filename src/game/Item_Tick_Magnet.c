@@ -27,14 +27,14 @@ void Item_Tick_Magnet(ItemObject *self)
     Vec *cam;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x94);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->sprite.animated = 1;
         self->sprite.alpha = 0.0f;
         w->fx = DrawEffect_SpawnDirect(TripleBladeRing_Update);
-        self->state = 1;
-    case 1:
+        self->state = ITEM_STATE_ACTIVE;
+    case ITEM_STATE_ACTIVE:
         GabyouItem_BuildLocalTransformFromHandJoint(1.0f, 0.0f, 1.0f, self, 1);
         cam = &g_drawEffectCamera.eye;
         self->rotation.x = Vec3_PitchTo(cam, &self->position);

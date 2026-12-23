@@ -42,7 +42,7 @@ static void Dossun_TetherToKart(ItemObject *self, DossunWork *w)
     }
     if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->groundY) != 0) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -111,7 +111,7 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w)
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 return;
             }
@@ -210,7 +210,7 @@ static inline void Dossun_Kick(ItemObject *self, DossunWork *w)
     self->velocity.y = 3.0f;
     self->velocity.x *= 0.1f;
     self->velocity.z *= 0.1f;
-    self->state = 2;
+    self->state = ITEM_STATE_REACT;
     self->step = 0;
     self->mode = 4;
 }
@@ -260,7 +260,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
             case 2:
                 w->launch = 0;
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 break;
             }
@@ -298,7 +298,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
             self->velocity.y = 3.0f;
             self->velocity.x *= 0.1f;
             self->velocity.z *= 0.1f;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 4;
             break;
@@ -323,7 +323,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
                 self->subStep = 0;
             } else {
                 self->hitState = 0;
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 9;
             }
@@ -375,7 +375,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
                 } else {
                     ItemTracker_ReleaseLock(self);
                     self->hitState = 0;
-                    self->state = 2;
+                    self->state = ITEM_STATE_REACT;
                     self->step = 0;
                     self->mode = 0;
                     return;
@@ -458,7 +458,7 @@ void Dossun_State1And2_HeldOrFly(ItemObject *self, DossunWork *w)
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 3;
             return;
@@ -493,19 +493,19 @@ void ItemObject_Tick_Kind3b_Dossun(ItemObject *self)
     DossunWork *w = (DossunWork *)(self->work);
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         w->active = 1;
         SpriteSlot_InitNonLoop(&self->sprite, 0x3F);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         w->buildMtx = 1;
         self->hitPriority = 4;
         self->hitState = 0;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         Dossun_State1And2_HeldOrFly(self, w);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 4:
             Dossun_State2_Drop(self, w);
@@ -524,7 +524,7 @@ void ItemObject_Tick_Kind3b_Dossun(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);
         return;
