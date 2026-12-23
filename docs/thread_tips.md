@@ -7773,6 +7773,14 @@ whose name is already at its address: a .sdata2 literal can change size.
   against its own RTTI objects, and including types/clMnTimeSprTask.h there
   moves its data (the class header's RTTI strings).
 - KartDriver_GetJObjRootIfReady: the enemy AI calls it on `void *` drivers.
+- KartDriver_SetTiresVisible/SetLeftTireStage/SetRightTireStage
+  (ItemEffectBus.c), SetUniformScale_4Wheels (TornadoEffect.c),
+  GetJointMatrix4x3 (SpriteSlot.c), clRom_Release (Scene3D.c): a caller is
+  a C unit.
+- CardBuy_RWError (clFlowCard.cpp): as an inline member of CardBuy the
+  unit's code changes; it stays a static inline.
+- PlayerData_IsCurrentCupStageCleared: the PC port's patches call it by
+  that name.
 - clCSSceneAttract: `delete drivers[i]` is 4 bytes shorter than the
   KartDriver_Dtor call, so the calls stay.
 - CollisionObject_SetBox/SetPosAndBounds: the callers pass three different
