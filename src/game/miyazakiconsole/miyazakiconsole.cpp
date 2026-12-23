@@ -13,10 +13,10 @@ unsigned int g_dbgConsoleRows = 30;
 char g_dbgConsolePrintBuf[0x100];
 char *g_dbgConsoleBuf;
 extern int vsprintf(char *buf, const char *fmt, va_list ap);
-extern void OSPanic(const char *file, int line, const char *msg, ...);
+#include "game/Debug.h"
 
 extern char *strncat(char *, const char *, unsigned long);
-extern void OverlayText(int, int, int, const char *, ...);
+#include "game/Profiler.h"
 extern void *memset(void *, int, unsigned long);
 extern void HSD_Free(void *);
 extern void *HSD_MemAlloc(unsigned long);

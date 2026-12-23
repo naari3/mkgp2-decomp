@@ -116,8 +116,7 @@ void FlowPanel_Update(FlowPanel *w, bool held);
 void CoinCounter_Update(CoinCounter *v);
 void CoinCounter_Draw(CoinCounter *v);
 void CoinCounter_Show(CoinCounter *v);
-void clTimerDisp_Draw(clTimerDisp *f);
-void clTimerDisp_SetTime(clTimerDisp *f, float b);
+#include "game/TimerDisp.h"
 void *ItemDisplay_GetOrCreate(void);
 void ItemDisplay_Hide(void *d);
 void ItemDisplay_Draw(void *d);
@@ -126,7 +125,7 @@ void ItemDisplay_Start(void *d, int id);
 
 void PlayerData_Reset(void *p, int a);
 unsigned char PlayerData_HasItem(void *pd, int id, int a);
-void PlayerData_ResetForFlow(void);
+#include "game/clGame.h"
 void PlayStats_IncCardRewrite(void);
 
 unsigned char card_eject_state_machine(void);
@@ -244,11 +243,6 @@ struct CardEntry {
 
 extern "C" {
 void CardEntry_Update(CardEntry *self);
-void CardEntry_TickEject(CardEntry *self);
-void CardEntry_Finish(CardEntry *self);
-void CardEntry_TickAccepted(CardEntry *self);
-void CardEntry_TickChoice(CardEntry *self);
-void CardEntry_TickPanelOpen(CardEntry *self);
 }
 
 extern "C" void CardEntry_Update(CardEntry *self);
@@ -290,7 +284,6 @@ extern "C" {
 extern const char lbl_806D9AB4[4];
 extern signed char g_flowHintFade;
 int CreditMgr_GetCoinCount(int a, int b);
-int CreditMgr_GetCreditCount(int slot);
 void CreditMgr_SetActiveSlot(int slot);
 void CreditMgr_TryConfirmPlay(int slot);
 void card_save_trigger(int a);
@@ -298,11 +291,6 @@ unsigned char CardSave_Tick(void);
 int CardRW_GetSubState(void);
 int card_rw_get_substate(void);
 unsigned char card_rw_state_machine(void);
-void CardBuy_TickEject(CardBuy *self);
-void CardBuy_Finish(CardBuy *self);
-void CardBuy_TickRewrite(CardBuy *self);
-void CardBuy_TickCreate(CardBuy *self);
-void CardBuy_TickChoice(CardBuy *self);
 }
 
 extern "C" void CardBuy_Update(CardBuy *self);
@@ -366,11 +354,6 @@ extern "C" {
 extern int g_gameMode;
 void *GetInputManager(void);
 void *InputMgr_GetPlayer(void *mgr, int idx);
-void CoinWait_Finish(CoinWait *self);
-void CoinWait_TickCardSave(CoinWait *self);
-void CoinWait_TickChoice(CoinWait *self);
-void CoinWait_TickPanelOpen(CoinWait *self);
-void CoinWait_ShowReceiptTest(CoinWait *self);
 }
 
 extern "C" void CoinWait_TickFinish(CoinWait *self);
@@ -435,14 +418,6 @@ void Sci2Card_ResetRetryAndStatus(void);
 void Sci2Card_BeginSpace(void);
 void *Sci2Card_Singleton_Get(void);
 unsigned char Sci2Card_IsStatus1OneTwoThree(void *c);
-void CardRead_TickRetryOut(CardRead *self);
-void CardRead_Finish(CardRead *self);
-void CardRead_TickEject(CardRead *self);
-unsigned char CardRead_ConsumeRetry(CardRead *self);
-void CardRead_TickCleanThenPing(CardRead *self);
-void CardRead_TickPing(CardRead *self);
-void CardRead_TickRead(CardRead *self);
-void CardRead_TickCleaning(CardRead *self);
 }
 
 extern "C" void CardRead_Update(CardRead *self);
@@ -468,9 +443,8 @@ extern const float lbl_806D9A48;
 extern const float lbl_806D9A98;
 extern const float lbl_806D9AD0;
 void SpriteHandle_ResetAll(void);
-void clRom_PurgeAll(void);
+#include "game/clRom.h"
 void CardRegister_KickoffArm(void);
-void SetSyncTarget(int t);
 unsigned char IsCardValid(void);
 }
 
@@ -872,7 +846,6 @@ static inline int ConvertKana(unsigned short prev, unsigned short ch, void *out)
 extern "C" {
 extern const float lbl_806D9A4C;
 int Glyph_GetAltResource(unsigned short ch);
-void ResCtrl_Clear(ResCtrl *rc);
 double sin(double x);
 }
 
@@ -936,7 +909,6 @@ unsigned short *CopyCardWide(unsigned short *dst, const unsigned short *src, siz
 #undef CARD_SYMBOL_TEXT
 #undef CARD_SYMBOL_TEXT_
 #endif
-unsigned char NameCheck_CardName(const unsigned short *name);
 void UiSE_NameRejected(void);
 }
 

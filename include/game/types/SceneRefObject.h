@@ -10,14 +10,10 @@ struct DeleteCar162 {
     virtual void Key();
     virtual ~DeleteCar162();
 };
+#include "game/types/HSD_ClassInfo.h"
 struct RefObject162;
-struct RefVtable162 {
-    void *slots[12];
-    void (*release)(RefObject162 *);
-    void (*destroy)(RefObject162 *);
-};
 struct RefObject162 {
-    RefVtable162 *vt;
+    HSD_ClassInfo *vt;
     unsigned short refs;
 };
 

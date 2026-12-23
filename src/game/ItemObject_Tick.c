@@ -1847,21 +1847,16 @@ void ItemObject_Tick_DispatchShellGroup(ItemObject *self)
 /* ---- ItemObject_Tick_AwaitInitThenFree.c ---- */
 #pragma push
 #pragma use_lmw_stmw off
-typedef struct AwaitInitItem {
-    unsigned char pad000[0xC8];
-    signed char state;           /* 0x0C8 */
-    unsigned char pad0c9[0x18C - 0xC9];
-    signed char pendingFree;     /* 0x18C */
-} AwaitInitItem;
+/* A placeholder item: it waits for the launch request, then frees itself. */
 
-void ItemObject_Tick_AwaitInitThenFree(AwaitInitItem *self)
+void ItemObject_Tick_AwaitInitThenFree(ItemObject *self)
 {
     switch (self->state) {
     case 0:
         self->state = 1;
     case 1:
-        if (self->pendingFree) {
-            self->pendingFree = 0;
+        if (self->common.launch) {
+            self->common.launch = 0;
             SpriteSlot_Container_Free(self);
         }
         break;

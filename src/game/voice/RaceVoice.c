@@ -1119,16 +1119,6 @@ g_bgmStateId = 0;
 
 /* ==== game/sprite/fn_801A4F38.c (0x801a4f38) ==== */
 
-typedef struct RaceVoiceTables {
-short f0[14];
-short normal[14];
-short raceStart[14];
-short f54[52];
-short special[52];
-short f124[52];
-unsigned char pad18C[0xF8C - 0x18C];
-float goalLines[8 * 2 * 2 * 4];
-} RaceVoiceTables;
 
 extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag;
 extern int g_taMinLapPlayerIndex;
@@ -1455,8 +1445,8 @@ short special[52];
 short f124[52];
 unsigned char pad18C[0xF8C - 0x18C];
 float goalLines[8 * 2 * 2 * 4];
-unsigned char pad118C[0x1534 - 0x118C];
-VoiceClip clips[1];
+VoiceItemMap maps[156];  /* 0x118C */
+VoiceClip clips[660];    /* 0x1534 */
 } RaceVoiceData;
 
 typedef struct RaceVoiceCourseLine {
@@ -3714,16 +3704,10 @@ return 1;
 /* ==== game/fn_801B1D5C.c (0x801b1d5c) ==== */
 
 extern unsigned char RaceVoice_EntryCrossedSegment_p34(float *line, RaceEntry *entry);
-typedef struct VoiceItemData {
-short f0[14], normal[14], raceStart[14], f54[52], special[52];
-unsigned char unknown124[0x118C-0x124];
-VoiceItemMap maps[156];
-VoiceClip clips[660];
-} VoiceItemData;
 extern unsigned char g_voiceSystemInitDone, g_goalFanfareTriggered, g_bgmStateId;
 extern signed char g_itemCallTauntPlayed, g_itemCallAttacker, g_itemCallTarget, g_itemCallAttackerPlayer, g_itemCallTargetPlayer;
 extern short g_itemCallItem;
-static inline short ItemVoice(VoiceItemData *data, int item, int response) {
+static inline short ItemVoice(RaceVoiceData *data, int item, int response) {
 VoiceItemMap *map = g_voiceItemMap;
 int i = 0;
 while (map->item != -1) {
@@ -3737,7 +3721,7 @@ i++;
 }
 return -1;
 }
-static inline VoiceItemMap *ItemMaps(VoiceItemData *data) {
+static inline VoiceItemMap *ItemMaps(RaceVoiceData *data) {
 return g_voiceItemMap;
 }
 static inline void AdvanceItemMap(VoiceItemMap **map, int i) {
@@ -4270,7 +4254,7 @@ i++;
 }
 return -1;
 }
-static inline float ItemVoiceLength801B(VoiceItemData *data, short voice) {
+static inline float ItemVoiceLength801B(RaceVoiceData *data, short voice) {
 return 2.0f + (g_voicePlayCountTable[0x1C5].length + g_voicePlayCountTable[voice].length);
 }
 static inline short ItemVoiceCharacterForEntry(RaceVoiceData *data, const RaceEntry *entry) {
@@ -4301,7 +4285,7 @@ best = distance;
 }
 }
 int RaceVoice_OnItemUse(int kart, int item) {
-VoiceItemData *data = (VoiceItemData *)&(*(RaceVoiceData *)&g_charGoalVoices);
+RaceVoiceData *data = &(*(RaceVoiceData *)&g_charGoalVoices);
 RaceEntry *active;
 VoiceItemMap *maps;
 int nearest;

@@ -4,14 +4,10 @@
  */
 #include "game/SceneFog.h"
 
-typedef struct HsdFogClass {
-    char pad[0x30];
-    void (*release)(void *);
-    void (*destroy)(void *);
-} HsdFogClass;
+#include "game/types/HSD_ClassInfo.h"
 
 typedef struct HsdFog {
-    HsdFogClass *methods;
+    HSD_ClassInfo *methods;
     unsigned short ref_count;
     char pad06[2];
     int type;
