@@ -1206,3 +1206,8 @@ Offset- or number-style names left alone, and why:
   __17CourseEnvironmentFv, CourseEnvironment_ResolveJointInSlot0 ->
   ResolveJointInSlot0__17CourseEnvironmentFPCc. Port-patched callers touched:
   clGameBattle.cpp, CoinChallenge.cpp, RivalRun.cpp (call lines only).
+- 12-23, lane 1: clCGameDN members: JumpDistanceMode_HandlePhysics /
+  _UpdateGameplay / _PredictLanding -> HandlePhysics / UpdateGameplay /
+  PredictLanding__9clCGameDNFv; the compiler-made JumpDistanceMode_CopyKartMovement
+  and JumpDistanceMode_InitTimerDisplay keep their mangled names
+  (__ct__12KartMovementFRC12KartMovement, __ct__12TimerDisplayFi).

@@ -117,6 +117,9 @@ struct clCGameDN : clCGame {
     clCGameDN();
     virtual void Draw();
     virtual ~clCGameDN();
+    void HandlePhysics();
+    void UpdateGameplay();
+    void PredictLanding();
 };
 
 #endif /* GAME_TYPES_CLCGAMEDN_H */

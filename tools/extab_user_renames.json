@@ -3707,8 +3707,6 @@
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__5Vec3cFv": "Vec3c_Dtor",
-    "__ct__12KartMovementFRC12KartMovement": "JumpDistanceMode_CopyKartMovement",
-    "__ct__12TimerDisplayFi": "JumpDistanceMode_InitTimerDisplay",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "@644": "@etb_80019ECC",
     "@645": "@eti_80029F30",
