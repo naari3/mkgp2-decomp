@@ -775,6 +775,11 @@ Offset- or number-style names left alone, and why:
   members of std::vector<bool> (__dt__, test_bit__, set__, init__, max_size__ of
   Q23std30vector<b,Q23std12allocator<b>>), bound to the old names in
   tools/extab_user_renames.json; the Bitset type is gone.
+- car.cpp (12-23, lane 1): clCollPlayer's list is std::list<clCarObject *>. StlList_RemoveByValueField,
+  StlList_EraseRange, StlList_InsertBefore and StlList_InitEmpty are the weak MSL members
+  __list_imp<const void *>::remove_if<binder2nd<equal_to<const void *> > >,
+  __list_deleter<const void *>::erase(iterator, iterator), ::insert(iterator, const T &) and its
+  constructor, bound to the old names; the StlList, StlListNode, CollPlayerList* types are gone.
 - car.cpp (12-23, lane 1): the camera is clPlayCamera (types/clPlayCamera.h):
   AIOwn<clPlayCamera>, symbol __dt__19AIOwn<10PlayCamera>Fv ->
   __dt__21AIOwn<12clPlayCamera>Fv; KartEffectFadeTransit's constructor takes a

@@ -7322,6 +7322,12 @@ What it took:
   function turned into a template member keeps its extab names.
 - The port's compat headers have <vector>, <list>, <deque>, <new>,
   <memory> but no <stdexcept>: include <vector> only.
-- The list walk matched only with an iterator object (node pointer inside
-  a small class, as std::list's iterator); plain node pointers gave four
-  registers in another order whatever the declaration order.
+- The list walk matched only with an iterator object; plain node pointers
+  gave four registers in another order whatever the declaration order.
+  With the real `std::list<clCarObject *>` the inner iterator has to be
+  declared inside the outer loop (`iterator nb = list.begin();`); assigning
+  begin() to an outer iterator goes through two stack copies.
+- `list.remove(me)` needed `clCarObject *const me = this;`: with a plain
+  local or `this` the compiler drops the `mr r5,r29` copy of the target.
+- The list<T*> destructors and Metrowerks::alloc_ptr's destructor are weak
+  copies that mwld drops; list them in tools/extab_order.json too.

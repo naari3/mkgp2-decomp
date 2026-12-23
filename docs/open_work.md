@@ -67,9 +67,8 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   `docs/thread_tips.md`, "KartMovement without the size knob"),
   car.cpp (text, data and extab order; since 12-23 the unit is car.cpp
   again, C++ except CarObject_FrameUpdate and the tail, 62 of its 84
-  functions members; an MslObject using the real std::vector<bool>.
-  Next there: clCollPlayer's list (StlList_*, CollPlayerList*) as the
-  real std::list; see docs/notes/msl_cpp.md),
+  functions members; an MslObject using the real std::vector<bool> and
+  std::list, see docs/notes/msl_cpp.md),
   clMnPopup (data order), DbgMenu, Sci2Card, CardCreate_Page and RivalRun
   (pool order fixed by their literals).
 

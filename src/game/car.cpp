@@ -1,4 +1,5 @@
 #include <vector>
+#include <list>
 #include "game/types/c_region.h"
 #pragma cplusplus off /* Vec3.h goes in as C (see below) */
 C_REGION_BEGIN
@@ -763,35 +764,12 @@ typedef struct ObstacleHitEvent {
 
 
 
-typedef struct StlListNode StlListNode;
-
-typedef struct StlList {
-    unsigned long count;    /* +0x0 */
-    StlListNode *head;      /* +0x4 */
-    StlListNode *tail;      /* +0x8 */
-} StlList;
 
 
 
 
-struct StlListNode {
-    StlListNode *prev;      /* 0x0 */
-    StlListNode *next;      /* 0x4 */
-    struct clCarObject *obj; /* 0x8 */
-};
 
-/* collision sweep scratch object inited by __ct__15CollisionObjectFii / destroyed by __dt__15CollisionObjectFv */
-typedef struct CollProbe {
-    double pad[11];         /* 0x58 bytes, 8-aligned */
-} CollProbe;
 
-/* KartItem+0xc embedded handle passed to StlList_RemoveByValueField;
- * +0x4 holds the listed obj pointer compared against node->obj
- * (consumed by the parked RemoveByValueField C, HANDOFF appendix A) */
-typedef struct StlListValRef {
-    char pad_0x0[0x4];
-    struct clCarObject *val; /* 0x4 */
-} StlListValRef;
 
 
 
@@ -1085,38 +1063,11 @@ int ItemTable_FindTrapItem(ItemCatEntry24 *tbl, int count, int itemId);
 int ItemTable_FindProjectileItem(ItemCatEntry20 *tbl, int count, int itemId);
 void CarObject_GetWallPoint(Vec3 *out, KartMovement *car);
 void *Quat_Dtor(void *self, short flag);
-void StlList_RemoveByValueField(StlList *l, StlListValRef key);
 #ifdef __MWERKS__
 }
 #endif
 C_REGION_END
-struct StlEraseIter {
-    StlListNode *node;
-    StlEraseIter(StlListNode *n) : node(n) {}
-    StlEraseIter(const StlEraseIter &o) : node(o.node) {}
-};
-extern "C" StlEraseIter StlList_EraseRange(StlList *l, StlEraseIter first, StlEraseIter last);
-/* list<T>::insert node/value/iterator types (0x80052684) */
-struct StlInsValue {
-    void *obj;
-    StlInsValue(const StlInsValue &v) : obj(v.obj) {}
-};
-
-struct StlInsNode {
-    StlInsNode *prev;
-    StlInsNode *next;
-    StlInsValue value;
-};
-
-struct StlInsIter {
-    StlInsNode *node;
-    StlInsIter(StlInsNode *p) : node(p) {}
-    StlInsIter(const StlInsIter &p) : node(p.node) {}
-};
-
-extern "C" StlInsIter StlList_InsertBefore(StlList *l, StlInsIter &pos, const StlInsValue &value);
 C_REGION_BEGIN
-extern "C" void StlList_InitEmpty(StlList *l);
 extern "C" void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovement *mv, float *outA, float *outB, int *counter);
 
 /* --- extern decls: extab symbolic refs (dtors / typeids) --- */
@@ -1396,21 +1347,6 @@ inline ItemSecondaryLane::ItemSecondaryLane(clCarObject *o, unsigned char act) :
  * WarpZone_Dtor.cpp; slot names as in clEnemyThink.cpp). */
 #include "game/types/clItemBoxResponder.h"
 #include "game/types/clHitReaction.h"
-/* std::list of the karts: three destructor levels, each re-guarding `this`. */
-struct CollPlayerListStorage {
-    StlList l;
-    CollPlayerListStorage() { StlList_InitEmpty(&l); }
-    ~CollPlayerListStorage() {
-        StlListNode *e = (StlListNode *)&l.head;
-        StlList_EraseRange(&l, StlEraseIter(e->next), StlEraseIter(e));
-    }
-};
-struct CollPlayerListBase : CollPlayerListStorage {
-    ~CollPlayerListBase() {}
-};
-struct CollPlayerList : CollPlayerListBase {
-    ~CollPlayerList() {}
-};
 /* One instance, registered by the constructor (g_carObjectList). */
 template <class T> class teSingleton {
 public:
@@ -1423,7 +1359,7 @@ public:
     clCollPlayer() : frame(0) {}
     virtual ~clCollPlayer();
     void RunCollisionSweep();
-    CollPlayerList list;    /* 0x4: the karts */
+    std::list<clCarObject *> list; /* 0x4: the karts */
     int frame;              /* 0x10: the sweep runs every g_carObjectCount frames */
 };
 #define SCOPEDTIMER_DIVISOR lbl_806D27C8
@@ -3164,14 +3100,6 @@ void clCarObject::ApplyInput(float in1, float in2, float in3, unsigned char acti
  * their destructor directly, since MWCC destructors test `this` themselves.
  * The owned classes' deleting destructors are renamed in
  * tools/extab_user_renames.json (__dt__11WarpAutoRunFv, ...). */
-struct KartItemListEq {
-};
-struct KartItemListKey {
-    KartItemListEq op;
-    void *val;
-    KartItemListKey(const KartItemListEq &o, void *v) : op(o), val(v) {}
-};
-typedef void (*KartItemRemoveFn)(void *, KartItemListKey);
 #define gCarList (*(clCollPlayer **)&g_carObjectList)
 clCarObject::~clCarObject()
 {
@@ -3183,11 +3111,8 @@ clCarObject::~clCarObject()
         StrPcb_SetVibrationLevel(StrPcb_GetInstance(), 0);
     }
     {
-        void *me = this;
-        char *l = (char *)&(gCarList == 0 ? (clCollPlayer *)0 : gCarList)->list;
-        KartItemListEq eq;
-        KartItemListKey key(eq, me);
-        ((KartItemRemoveFn)StlList_RemoveByValueField)(l, key);
+        clCarObject *const me = this;
+        (gCarList == 0 ? (clCollPlayer *)0 : gCarList)->list.remove(me);
     }
     {
         clCollPlayer *l = gCarList;
@@ -3260,8 +3185,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
     if ((int)g_gameMode != 1) {
         clCarObject *me = this;
         clCollPlayer *l = gCarList == 0 ? (clCollPlayer *)0 : gCarList;
-        StlInsIter end((StlInsNode *)&l->list.l.head);
-        StlList_InsertBefore(&l->list.l, end, *(StlInsValue *)&me);
+        l->list.push_back(me);
     }
     {
         ScopedTimer timer(0x28);
@@ -4963,18 +4887,10 @@ void CarObject_GetWallPoint(Vec3 *out, KartMovement *car) { /* 0x80051DD0 size:0
 }
 
 /* The bitset is std::vector<bool>; its weak members (init, test_bit, set,
- * max_size and the destructor) are generated here. */
+ * max_size and the destructor) are generated here. The inner iterator is
+ * declared in the loop: assigning list.begin() to an outer one copies the
+ * list<T*> iterator through the stack. */
 #pragma exceptions reset
-/* The list walk of RunCollisionSweep uses an iterator object, as the
- * original's std::list iterator did (a plain node pointer gives other
- * registers). TODO: clCollPlayer's list as the real std::list. */
-struct SweepIt {
-    StlListNode *n;
-    SweepIt(StlListNode *p) : n(p) {}
-    bool operator!=(const SweepIt &o) const { return n != o.n; }
-    SweepIt &operator++() { n = n->next; return *this; }
-    clCarObject *operator*() const { return n->obj; }
-};
 void clCollPlayer::RunCollisionSweep() { /* 0x80051DEC size:0x36C CarObjectManager_RunKartKartCollisionSweep */
     int i;
     int j;
@@ -4984,16 +4900,15 @@ void clCollPlayer::RunCollisionSweep() { /* 0x80051DEC size:0x36C CarObjectManag
         return;
     }
     frame = 0;
-    std::vector<bool> done(list.l.count, false);
-    for (int k = 0; k < list.l.count; k++) {
+    std::vector<bool> done(list.size(), false);
+    for (int k = 0; k < list.size(); k++) {
         done[k] = false;
     }
-    SweepIt na(list.l.tail);
-    SweepIt nb(list.l.tail);
-    SweepIt sent((StlListNode *)&list.l.head);
+    std::list<clCarObject *>::iterator na = list.begin();
+    std::list<clCarObject *>::iterator sent = list.end();
     i = 0;
     while (na != sent) {
-        nb = list.l.tail;
+        std::list<clCarObject *>::iterator nb = list.begin();
         if (!done[i]) {
             j = 0;
             CollisionObject objA(-1, 0);
@@ -5053,50 +4968,6 @@ clCollPlayer::~clCollPlayer() {} /* 0x80052158 CarObjectManager_Dtor */
  * (0x8005249C..0x800524CC) are generated by the compiler at the end of the
  * unit; tools/text_order.json moves them here (FAKEMATCH). */
 
-/* std::list<T> written as C++ with a by-value iterator class: erase(first,last)
- * inlined into remove(); begin is end()->next of the head/tail sentinel.
- * Defined ahead of Quat_Dtor on purpose: the erase() return temporary makes
- * CW emit this function one slot late, so this source position yields the
- * target .text order (Quat_Dtor, remove, StlList_EraseRange); here it also
- * gets no auto extab, so the manual entry above stays. */
-static inline StlEraseIter StlList_EraseInl(StlList *l, StlEraseIter first, StlEraseIter last) {
-    if (first.node == last.node) {
-        return last;
-    }
-    StlListNode *lastNode = last.node->prev;
-    first.node->prev->next = lastNode->next;
-    lastNode->next->prev = first.node->prev;
-    while (first.node != last.node) {
-        StlListNode *n = first.node;
-        first.node = n->next;
-        MemoryManager_TimedFree(n);
-        l->count -= 1;
-    }
-    return last;
-}
-/* std::list::remove(value): erase every run of nodes whose obj equals key.val.
- * The key is passed by value, as its caller in ~clCarObject passes it. */
-extern "C" void StlList_RemoveByValueField(StlList *l, StlListValRef key) { /* 0x80052508 size:0xCC */
-    StlEraseIter last((StlListNode *)&l->head);
-    StlEraseIter first(last.node->next);
-    while (first.node != last.node) {
-        if (first.node->obj == key.val) {
-            StlEraseIter next(first);
-            next.node = next.node->next;
-            while (next.node != last.node) {
-                if (next.node->obj != key.val) {
-                    break;
-                }
-                next.node = next.node->next;
-            }
-            first = StlList_EraseInl(l, first, next);
-            if (first.node == last.node) {
-                break;
-            }
-        }
-        first.node = first.node->next;
-    }
-}
 C_REGION_BEGIN
 void *Quat_Dtor(void *self, short flag) { /* 0x800524CC size:0x3C */
     if (self) {
@@ -5107,73 +4978,14 @@ void *Quat_Dtor(void *self, short flag) { /* 0x800524CC size:0x3C */
     return self;
 }
 
-
+/* clCollPlayer's std::list<clCarObject *> generates the weak members of
+ * std::__list_imp / __list_deleter<const void *> at the end of the unit:
+ * remove_if (StlList_RemoveByValueField), erase(first, last)
+ * (StlList_EraseRange), insert (StlList_InsertBefore) and the constructor
+ * (StlList_InitEmpty); tools/text_order.json places them here. */
 C_REGION_END
-/* std::list::erase(first, last): unlink the whole range, then free node by node.
- * The iterators are by-value class params (hidden pointers), which lets the
- * first->node load schedule into the prologue as in the target. */
-extern "C" StlEraseIter StlList_EraseRange(StlList *l, StlEraseIter first, StlEraseIter last) { /* 0x800525D4 size:0xB0 */
-    if (first.node == last.node) {
-        return last;
-    }
-    StlListNode *lastNode = last.node->prev;
-    first.node->prev->next = lastNode->next;
-    lastNode->next->prev = first.node->prev;
-    while (first.node != last.node) {
-        StlListNode *n = first.node;
-        first.node = n->next;
-        MemoryManager_TimedFree(n);
-        l->count -= 1;
-    }
-    return last;
-}
-C_REGION_BEGIN
-
-/* skipped (0 probes): -Cpp_exceptions on EH scaffolding class - FP prologue
- * `mr r31,r1`, back-chain epilogue, EH state store `stw r1,0x24(r31)` and dead
- * cleanup island `bl MemoryManager_TimedFree` after the `b` (frees the Alloc'd
- * node if the obj copy throws). Approach B cannot emit any of this; approach A
- * excluded by the 14.1 mix rule (manual-extab asm fns precede). Same class as
- * __dt__20AIOwn<11WarpAutoRun>Fv/800528B0 (exceptions-on-eh-scaffolding-unpromotable). */
-C_REGION_END
-
-struct StlInsNodeGuard {
-    StlInsNode **allocator;
-    StlInsNode *node;
-    StlInsNodeGuard(StlInsNode **a, StlInsNode *n) : allocator(a), node(n) {}
-    ~StlInsNodeGuard() { if (node) MemoryManager_TimedFree(node); }
-    StlInsNode *Release() {
-        StlInsNode *p = node;
-        node = 0;
-        return p;
-    }
-};
-
-static inline StlInsIter StlList_LinkNode(StlList *l, StlInsNode *at, StlInsNode *node) {
-    at->prev->next = node;
-    node->prev = at->prev;
-    at->prev = node;
-    node->next = at;
-    ++l->count;
-    return StlInsIter(node);
-}
-
-extern "C" StlInsIter StlList_InsertBefore(StlList *l, StlInsIter &pos, const StlInsValue &value) { /* 0x80052684 size:0xA8 */
-    StlInsNodeGuard guard((StlInsNode **)&l->head, (StlInsNode *)Alloc(sizeof(StlInsNode)));
-    new (&guard.node->value) StlInsValue(value);
-    return StlList_LinkNode(l, pos.node, guard.Release());
-}
 #pragma cplusplus off
 C_REGION_BEGIN
-
-#pragma exceptions off
-void StlList_InitEmpty(StlList *l) { /* 0x8005272C size:0x18 */
-    StlListNode *h = (StlListNode *)&l->head;
-    l->count = 0;
-    h->next = h;
-    h->prev = h;
-}
-#pragma exceptions reset
 
 /* 0x80052744: the weak teSingleton<clCollPlayer> destructor (__dt__27teSingleton<12clCollPlayer>Fv),
  * generated with clCollPlayer's tables and placed by tools/text_order.json. */
