@@ -95,7 +95,7 @@ void SpeedBoost_Apply(KartEffectFadeTransit *boost, int level, float duration) {
     }
 }
 
-unsigned int KartEffectFadeTransit_GetActiveValue(KartEffectFadeTransit *self)
+unsigned int KartEffectFadeTransit_GetLevel(KartEffectFadeTransit *self)
 {
     return self->level;
 }

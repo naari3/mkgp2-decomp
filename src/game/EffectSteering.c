@@ -198,9 +198,9 @@ struct ESDtor {
 extern "C" {
 void KartItem_ResetStrPcbToIdle(void *kart);
 void KartItem_SetStrPcbIntensityFromSpeed(void *kart, float value);
-void KartItem_SetStrPcbCmd2dFromFloat(void *kart, float value);
-void KartItem_SetStrPcbCmd2eFromFloat(void *kart, float value);
-void KartItem_SetStrPcbCmd2fFromFloat(void *kart, float value);
+void KartItem_SetStrPcbForceLevel(void *kart, float value);
+void KartItem_SetStrPcbDamperLevel(void *kart, float value);
+void KartItem_SetStrPcbVibrationLevel(void *kart, float value);
 float StrPcb_GetIntensityScale(void *pcb);
 int abs(int v);
 
@@ -269,17 +269,17 @@ extern "C" float EffectSpeed_TickAndGet(ESDtor *s)
 
 static inline void ESCmd2d(ESCtor *s, float v)
 {
-    KartItem_SetStrPcbCmd2dFromFloat(s->owner, v * StrPcb_GetIntensityScale(StrPcb_GetInstance()));
+    KartItem_SetStrPcbForceLevel(s->owner, v * StrPcb_GetIntensityScale(StrPcb_GetInstance()));
 }
 
 static inline void ESCmd2e(ESCtor *s, float v)
 {
-    KartItem_SetStrPcbCmd2eFromFloat(s->owner, v * StrPcb_GetIntensityScale(StrPcb_GetInstance()));
+    KartItem_SetStrPcbDamperLevel(s->owner, v * StrPcb_GetIntensityScale(StrPcb_GetInstance()));
 }
 
 static inline void ESCmd2f(ESCtor *s, float v)
 {
-    KartItem_SetStrPcbCmd2fFromFloat(s->owner, v * StrPcb_GetIntensityScale(StrPcb_GetInstance()));
+    KartItem_SetStrPcbVibrationLevel(s->owner, v * StrPcb_GetIntensityScale(StrPcb_GetInstance()));
 }
 
 
@@ -287,8 +287,8 @@ static inline void ESCmd2f(ESCtor *s, float v)
 #include "game/Debug.h"
 extern "C" void KartItem_ResetStrPcbToIdle(void *owner);
 extern "C" float StrPcb_GetIntensityScale(void *pcb);
-extern "C" void KartItem_SetStrPcbCmd2dFromFloat(void *kart, float value);
-extern "C" void KartItem_SetStrPcbCmd2eFromFloat(void *kart, float value);
+extern "C" void KartItem_SetStrPcbForceLevel(void *kart, float value);
+extern "C" void KartItem_SetStrPcbDamperLevel(void *kart, float value);
 
 /* --- extern decls: sda21-referenced data --- */
 
@@ -562,11 +562,11 @@ struct EffectInputSplit {
     int value;
 };
 static inline void SplitCmd2d(EffectSteeringResetState *owner, float value) {
-    KartItem_SetStrPcbCmd2dFromFloat(owner->owner,
+    KartItem_SetStrPcbForceLevel(owner->owner,
         value * StrPcb_GetIntensityScale(StrPcb_GetInstance()));
 }
 static inline void SplitCmd2e(EffectSteeringResetState *owner, float value) {
-    KartItem_SetStrPcbCmd2eFromFloat(owner->owner,
+    KartItem_SetStrPcbDamperLevel(owner->owner,
         value * StrPcb_GetIntensityScale(StrPcb_GetInstance()));
 }
 extern "C" int EffectSteering_InitForSplit(EffectSteeringScale *self, int value, float duration) {

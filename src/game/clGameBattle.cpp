@@ -1059,7 +1059,7 @@ int clGameBattle::Update()
             slot->yaw = ((VsCarObject *)g_carObjects[i])->move->yaw;
         } else {
             CarObject_SetPosition(g_carObjects[i], slot->pos);
-            KartItem_SetCarObjectField1c8Float(g_carObjects[i], slot->yaw);
+            KartItem_SetYaw(g_carObjects[i], slot->yaw);
         }
 
         if (i == g_vsMyPcb) {

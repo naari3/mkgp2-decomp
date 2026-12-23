@@ -13,7 +13,7 @@ typedef struct JumpSimKart {
     /* 0x245 */ unsigned char pad_245[0x78];
     /* 0x2BD */ unsigned char airborne;
     /* 0x2BE */ unsigned char pad_2BE[0x16];
-    /* 0x2D4 */ float steer2d4;
+    /* 0x2D4 */ float maxFallSpeed;
     /* 0x2D8 */ unsigned char pad_2D8[0x4C];
 } JumpSimKart;
 

@@ -283,7 +283,7 @@ void ItemBox_ProcessPickup(ItemSelect *self, void *car, int unused, void *input,
         }
     } else {
         self->result = -1;
-        if (KartItem_GetCarObjectState_2bc(car) != 1 && self->slot >= 0 && Input_IsItemButtonPressed(input)) {
+        if (KartItem_IsJumping(car) != 1 && self->slot >= 0 && Input_IsItemButtonPressed(input)) {
             if (UseItem(self, car, self->slot, value) == 1) {
                 self->state--;
                 if (self->state <= 0) {
