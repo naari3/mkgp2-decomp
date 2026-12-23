@@ -10871,9 +10871,6 @@
   "src/game/clFlowCup.c": {
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
-    "__dt__9clFlowCupFv": "clFlowCup_Dtor",
-    "Update__9clFlowCupFv": "clFlowCup_Update",
-    "Draw__9clFlowCupFv": "clFlowCup_Draw",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@557": "clFlowCup",

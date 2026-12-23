@@ -544,6 +544,9 @@ RivalRun_UpdatePathFollower	Update__14RRPathFollowerFPC6RRVec3
 RivalRun_RivalTactics	Tactics__7RIRivalFv
 RivalRun_CalcPathDistance	CalcDistance__14RRPathFollowerFP6RRVec3P6RRVec3
 RivalRun_PathFollowerInit	__ct__14RRPathFollowerFPC6RRVec3
+clFlowCup_Draw	Draw__9clFlowCupFv
+clFlowCup_Update	Update__9clFlowCupFv
+clFlowCup_Dtor	__dt__9clFlowCupFv
 ```
 
 ## Kept as they are (12-23)
