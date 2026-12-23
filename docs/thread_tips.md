@@ -6929,6 +6929,8 @@ What the first pass did:
   CourseUiTables, clFlowRound, clCSPartsTARanking, RaceScene_RenderPass.
 - Left, with the reason: RaceVoice, EnemyItemTable, clGame's
   g_courseParamTable and GabyouItemHeld's `kind == 0x31` (the PC port patches
-  those files); g_itemUnlockGrid holds card unlock indices, not item ids;
+  those files); g_itemUnlockGrid goes through
+  PlayerData_ResolveUnlockedIdByIndex, so it may hold unlock indices rather
+  than item ids (not settled; its rows mix unrelated items);
   RowLayout a/b/c and RoundResPair a/b are the resources of sprite parts
   0x19AC/0x19B0/0x19AE, whose names nothing in the game shows.
