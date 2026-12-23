@@ -55,3 +55,5 @@ if (has_dobj) {
 Source: Codex worker c16_u43_20261106 (gpt-6.1-sol/medium) + coordinator acceptance (independent main build, DOL SHA-1 OK, actual main.elf ranges). Native gain: 1 fn / 116 B.
 
 state_color HSD_SetMaterialColor @802C0FF8 is an exception to blanket GC/1.3.2 choice: unchanged native C is84.13793% with1.3.2 and100% text withGC/2.7. The distinguishing initial instruction order is lfs/lis/lwz before stack stwu. This identifies newer scheduling behavior;2.5/2.6 were not tested, so2.7 is a verified compatible choice, not uniquely identified historical version. Target sdata2 has4 trailing alignment zero bytes beyond12 meaningful constants; normal linker alignment reproduces them without source padding. Full source-linked DOL SHA-1 OK.
+
+2026-12-23 (lane 1): the whole of state.c (state.c, state_render.c, state_color.c, state_cache.c from earlier splits) also matches under GC/2.7, so state.c is one unit again, as in HSD, built with GC/2.7. The newer compiler is therefore a property of the whole state.c, not of HSD_SetMaterialColor alone.

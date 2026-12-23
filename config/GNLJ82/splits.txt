@@ -5297,22 +5297,12 @@ sysdolphin/baselib/tobj.c:
 	.sdata2     start:0x806DCB88 end:0x806DCBB8
 
 sysdolphin/baselib/state.c:
-	.text       start:0x802C0938 end:0x802C0B74
-	.data       start:0x804FBE30 end:0x804FBF50
+	.text       start:0x802C0938 end:0x802C1518
+	.data       start:0x804FBE30 end:0x804FBF90
 	.bss        start:0x806CCFB0 end:0x806CCFC8
 	.sdata      start:0x806D0CD0 end:0x806D0CD8
-
-sysdolphin/baselib/state_render.c:
-	.text       start:0x802C0B74 end:0x802C0FF8
-
-sysdolphin/baselib/state_color.c:
-	.text       start:0x802C0FF8 end:0x802C106C
-	.sdata2     start:0x806DCBB8 end:0x806DCBC8
-
-sysdolphin/baselib/state_cache.c:
-	.text       start:0x802C106C end:0x802C1518
-	.data       start:0x804FBF50 end:0x804FBF90
 	.sbss       start:0x806D20D0 end:0x806D2110
+	.sdata2     start:0x806DCBB8 end:0x806DCBC8
 
 sysdolphin/baselib/tev.c:
 	.text       start:0x802C1518 end:0x802C22D8
