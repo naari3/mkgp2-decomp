@@ -3184,9 +3184,7 @@ void clCarObject::UpdateCamera(int arg2, int arg3) { /* 0x8004EDD4 size:0x204  K
         keySpeed = KartItem_CalcKeySpeedFromTable(mv);
         ratio = Saturate_Double(KartMovement_CalcSpeedWithCoinBonus(mv, 0) / (lbl_806D2770 * keySpeed), lbl_806D26EC, lbl_806D26FC);
         bus = this->driver->itemBus;
-        /* fakematch (volatile): the volatile read defeats the CSE of the 0.0f load.
-         * natural: sel = 0.0f; */
-        sel = *(volatile const float *)&lbl_806D26EC;
+        sel = 0.0f;
         if ((bus->mask & 0x0000200000000000ULL) == 0) {
             b = 0;
         } else {
