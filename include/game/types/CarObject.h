@@ -1,11 +1,21 @@
 #ifndef GAME_TYPES_CAROBJECT_H
 #define GAME_TYPES_CAROBJECT_H
 
+#include "game/types/Vec3.h"
+
 /* A race kart: CarObject_Init (0x8004E618, auto_ONKARTHIT_block.c) is its
  * constructor. Names ending in an offset are not understood yet. */
 struct KartDriver;
 struct KartMovement;
 struct TornadoEffect;
+struct KartAudioChannel;
+struct InputCmd;
+struct PlayCamera;
+struct KartEffectFadeTransit;
+struct EffectSteering;
+struct EffectSpeed;
+struct WarpAutoRun;
+struct CollisionObject;
 struct ItemStateBlock;
 struct ItemEffectTable;
 struct ItemSecondaryLane;
@@ -13,28 +23,29 @@ typedef struct CarObject CarObject;
 struct CarObject {
     /* 0x000 */ char pad_000[0x10];
     /* 0x010 */ int kartSlot;  /* start slot; 4 is the extra kart */
-    /* 0x014 */ char pad_014[0x8];
-    /* 0x01C */ int effectStrength;
+    /* 0x014 */ int character;
+    /* 0x018 */ int ccClass;  /* 0..2 = 50/100/150cc */
+    /* 0x01C */ int kartType;  /* 0 normal or gold, 1 original, 2 original enhanced (GetKartParamBlock) */
     /* 0x020 */ unsigned char isPlayer;  /* a human kart: drives the steering feedback (StrPcb) */
-    /* 0x021 */ char pad_021[0x3];
-    /* 0x024 */ void *soundCtrl;
+    /* 0x021 */ unsigned char flag21;
+    /* 0x022 */ char pad_022[0x2];
+    /* 0x024 */ struct KartAudioChannel *audio;
     /* 0x028 */ struct KartMovement *movement;  /* kart physics */
     /* 0x02C */ struct KartDriver *driver;  /* CarObject_GetRenderObj */
-    /* 0x030 */ void *inputCmd;
-    /* 0x034 */ struct TornadoEffect *kartBody;  /* wheel, tire and tornado visuals */
-    /* 0x038 */ void *billboard;  /* ShadowBillboard */
-    /* 0x03C */ void *boostObj;  /* KartEffectFadeTransit */
+    /* 0x030 */ struct InputCmd *input;
+    /* 0x034 */ struct TornadoEffect *tornado;  /* wheel, tire and tornado visuals */
+    /* 0x038 */ struct PlayCamera *camera;  /* the ShadowBillboard_* functions take it */
+    /* 0x03C */ struct KartEffectFadeTransit *fade;
     /* 0x040 */ struct ItemStateBlock *stateBlock;
-    /* 0x044 */ void *effectState;
-    /* 0x048 */ void *effSpeedB;
+    /* 0x044 */ struct EffectSteering *steering;
+    /* 0x048 */ struct EffectSpeed *speed;
     /* 0x04C */ struct ItemEffectTable *effectTable;
     /* 0x050 */ struct ItemSecondaryLane *secondary;
-    /* 0x054 */ void *warpCtx;
-    /* 0x058 */ char pad_058[0x8];
-    /* 0x060 */ float renderMtx[12];  /* orientation transposed to 4x3 */
-    /* 0x090 */ float velSnapX;
-    /* 0x094 */ float velSnapY;
-    /* 0x098 */ float velSnapZ;
+    /* 0x054 */ struct WarpAutoRun *autoRun;
+    /* 0x058 */ struct CollisionObject *probe58;
+    /* 0x05C */ struct CollisionObject *probe5c;
+    /* 0x060 */ float worldMatrix[12];  /* KartMovement::orientation transposed to 4x3 */
+    /* 0x090 */ Vec3 position;  /* copied from the orientation's translation row */
     /* 0x09C */ float spd0;  /* the three inputs passed to KartMovement_PhysicsStep */
     /* 0x0A0 */ float spd1;
     /* 0x0A4 */ float spd2;
@@ -61,7 +72,7 @@ struct CarObject {
     /* 0x0E0 */ int boostCounterE0;
     /* 0x0E4 */ float decayE4;
     /* 0x0E8 */ float inputE8;
-    /* 0x0EC */ char pad_0EC[0x4];
+    /* 0x0EC */ int unkEC;
     /* 0x0F0 */ int prevSyncF0;
     /* 0x0F4 */ unsigned char inWarpF4;
     /* 0x0F5 */ char pad_0F5[0x3];
@@ -70,9 +81,9 @@ struct CarObject {
     /* 0x0FD */ unsigned char coinSePending;  /* CoinEvent_PlayResultSE clears it */
     /* 0x0FE */ unsigned char coinBonusEnabledFE;
     /* 0x0FF */ unsigned char renderGateFF;
-    /* 0x100 */ char pad_100[0x4];
+    /* 0x100 */ int unk100;
     /* 0x104 */ void *itemSelect;  /* the kart's ItemSelect (VS mode links them after creation) */
-    /* 0x108 */ unsigned char courseId108;
+    /* 0x108 */ unsigned char autoDrive;  /* the extra kart of the attract demo drives itself (no path, slot 4, game mode 1) */
     /* 0x109 */ unsigned char resultSePlayed;  /* CoinEvent_PlayResultSE sets it */
     /* 0x10A */ char pad_10A[0x2];
     /* 0x10C */ float driftTimer10C;
