@@ -4,7 +4,7 @@
 
 /* ---- LampTester_Draw.c ---- */
 extern "C" {
-extern void SpriteHandle_DrawAllLayersThunk2(void);
+#include "game/SpriteHandle.h"
 } /* extern "C" */
 
 void clAdjustment::Draw() {
@@ -16,7 +16,6 @@ void clAdjustment::Draw() {
 #include "game/types/ResCtrl.h"
 
 extern "C" {
-void SpriteHandle_DrawOnce(ResCtrl *rc, int arg);
 extern void *resourceIds[];
 }
 

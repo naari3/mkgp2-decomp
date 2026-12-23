@@ -28,7 +28,7 @@ const int kCSAnimFlagDone = 4;
 extern const int kCSAnimFlagPlaying;
 /* .rodata 0x8035C678..0x8035C6B8 (owned) */
 
-extern void SpriteHandle_DrawOnce(ResCtrl *res, int layer);
+#include "game/SpriteHandle.h"
 #include "game/Debug.h"
 
 inline void CSAnim_Reset(clCSAnim *n) {

@@ -75,7 +75,7 @@ void Item_SpawnHitBurstParticles(ItemObject *item, StarWork *work, signed char k
 /* refine if the real prototype matters for header consumers. */
 float FAbs_FloatAsDouble(float);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject();
-extern void Item_DecayVelocityScalar(ItemObject *, float);
+#include "game/Item.h"
 extern void JointByName_GetMatrix4x4Transposed();
 #include "game/KartItem.h"
 float KartFxParam_GetConst1p5();
@@ -109,10 +109,7 @@ static const Vec sZeroEndpoint = { 0.0f, 0.0f, 0.0f };
 
 /* --- forward decls --- */
 extern float AngleStepTowards_Shortest(float, float, float);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *);
-extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
-extern int Item_OrbitAnchorKart(ItemObject *, Vec *, unsigned int, float, float);
-extern void SpriteSlot_Container_Free(ItemObject *);
+#include "game/ItemObjectManager.h"
 extern void SpriteSlot_InitNonLoop(void *, int);
 extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
 
@@ -410,17 +407,12 @@ extern void ItemTracker_AcquireLock();
 void *ItemTracker_GetTargetKart();
 extern void ItemTracker_ReleaseLock();
 extern void ItemTracker_SetTrackPhase();
-extern void Item_AccelClampVelocity(void *, float, float);
-int Item_AdvanceProjectileSimple(float, float, void *, void *);
 int Item_CheckWallCollision();
 extern void Item_ComputeYawRelativeApproach();
 extern void Item_HomingScanAndSteer();
-extern void Item_InitLaunchFromKart(float, float, void *, void *);
 #ifdef __MWERKS__
-extern void Item_RenderCharacterScaledFromJoint12(void *item, const void *offset, const void *euler, int mode, float scale);
 #else /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
-extern void Item_RenderCharacterScaledFromJoint12(void *item, const void *offset, const void *euler, int mode, float scale);
 #endif
 extern void JointByName_GetWorldPosition();
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
