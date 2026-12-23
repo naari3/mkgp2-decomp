@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-void DeadCounter_Set_ced48(unsigned int v);
+void OverlayText_SetColor(unsigned int v);
 void OverlayText(int, int, int, const char *, ...);
 
 #ifdef __cplusplus

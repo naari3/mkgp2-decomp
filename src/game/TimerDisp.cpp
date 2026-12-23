@@ -120,10 +120,9 @@ clTimerDisp::clTimerDisp() {
     digitSpr[2] = new Sprite(0xA0, 1, 0);
     SpriteAnim_SetFlag(rings[1], 1);
     SpriteAnim_SetFlag(rings[3], 1);
-    rings[0]->SetPos(x, y);
-    rings[1]->SetPos(x, y);
-    rings[2]->SetPos(x, y);
-    rings[3]->SetPos(x, y);
+    for (int i = 0; i < 4; i++) {
+        rings[i]->SetPos(x, y);
+    }
     digitSpr[0]->SetPos(x, 8.0f + y);
     digits[0][0] = 0;
     digits[0][1] = 0;

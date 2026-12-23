@@ -137,10 +137,7 @@ static inline void HudTexts_SetColor(HudResSet *o, int c, int a) {
     }
 }
 static inline void HudRes_SetColor(ResCtrl *r, unsigned int c) {
-    r->colors[0] = c;
-    r->colors[1] = c;
-    r->colors[2] = c;
-    r->colors[3] = c;
+    r->SetColor(c);
 }
 
 static inline void HudTail_SetScale(HudResSet *o, float sx, float sy) {
@@ -545,10 +542,7 @@ extern "C" void ChallengeResultHud_Update(HudResSet *set) {
             for (int i = 0; i < 3; i++) {
                 o->texts[i].color = HudColor_SetAlpha((int)0xFFFFFF00, a);
             }
-            o->res[0].colors[0] = color;
-            o->res[0].colors[1] = color;
-            o->res[0].colors[2] = color;
-            o->res[0].colors[3] = color;
+            o->res[0].SetColor(color);
         } else if (o->timer >= 80) {
             o->state = 2;
             o->timer = 0;

@@ -210,7 +210,7 @@ void ItemObjectManager_Render(void);
 void KartDriver_RenderTimed(void *d, int pass, int a);
 void KartItem_DispatchEffectRenderByState(void *e);
 void KartItem_FlushPendingRender(void *e);
-void KartItem_FlushPendingRender_v2(void *e);
+void KartItem_EndRenderOverride(void *e);
 void KartItem_FlushRenderIfReady(void *e);
 void LObjList_ApplyForCObj(void *l);
 void Object_RenderJObjTree(void *j, int mask);
@@ -1767,7 +1767,7 @@ inline void clCSPartsExplain::Draw() {
                 HSD_JObjClearFlagsAll(this->jobjs[j], 0x10);
                 KartItem_DispatchEffectRenderByState(this->objs[j]->effect);
                 HSD_JObjDispAll(this->jobjs[j], 0, 7, 0);
-                KartItem_FlushPendingRender_v2(this->objs[j]->effect);
+                KartItem_EndRenderOverride(this->objs[j]->effect);
                 TornadoEffect_SubmitRender(this->objs[j]->effect);
                 HSD_JObjSetFlagsAll(this->jobjs[j], 0x10);
             }
@@ -2112,7 +2112,7 @@ inline void clCSPartsSales::Draw() {
                 HSD_JObjClearFlagsAll(this->jobjs[j], 0x10);
                 KartItem_DispatchEffectRenderByState(this->effects[j]);
                 HSD_JObjDispAll(this->jobjs[j], 0, 7, 0);
-                KartItem_FlushPendingRender_v2(this->effects[j]);
+                KartItem_EndRenderOverride(this->effects[j]);
                 TornadoEffect_SubmitRender(this->effects[j]);
                 HSD_JObjSetFlagsAll(this->jobjs[j], 0x10);
             }
@@ -3342,13 +3342,13 @@ void clCSPartsSales2::Draw() {
                     KartItem_FlushPendingRender(this->effects[i]);
                     KartItem_DispatchEffectRenderByState(this->effects[i]);
                     KartDriver_RenderTimed(this->drivers[i], 3, 1);
-                    KartItem_FlushPendingRender_v2(this->effects[i]);
+                    KartItem_EndRenderOverride(this->effects[i]);
                     if (wave == 1) {
                         HSD_TObjSetReflectionOffset(this->uv[i].u, this->uv[i].v);
                     }
                     KartItem_DispatchEffectRenderByState(this->effects[i]);
                     KartDriver_RenderTimed(this->drivers[i], 4, 1);
-                    KartItem_FlushPendingRender_v2(this->effects[i]);
+                    KartItem_EndRenderOverride(this->effects[i]);
                     if (wave == 1) {
                         HSD_TObjClearReflectionOffset();
                     }

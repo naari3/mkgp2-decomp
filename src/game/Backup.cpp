@@ -205,7 +205,7 @@ int Backup_LoadFromMemoryOrInit(void)
     g_backupData.d.namCamOffsetX = -0x10;
     g_backupData.d.freeCardBuy = 0;
     g_backupData.d.freeCardRenew = 0;
-    g_backupData.d.freeSlot4 = 0;
+    g_backupData.d.freeCardRewrite = 0;
     g_backupData.d.schedule[0].hour = 0;
     g_backupData.d.schedule[0].minute = 0;
     g_backupData.d.schedule[1].hour = 0;

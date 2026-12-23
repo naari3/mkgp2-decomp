@@ -72,14 +72,7 @@ struct clRubMark {
     void Show(int item);
 };
 
-struct clRubDisp {
-    virtual ~clRubDisp();
-    VHolder<clRubMark> icon;
-    VHolder<clRubBack> flash;
-    clRubDisp();
-    void Update();
-    void Show(int item);
-};
+#include "game/types/clRubDisp.h"
 
 clRubMark::clRubMark()
     : active(0), x(320.0f), y(118.0f), item(0), kind(-1), frame(0), loop(0),

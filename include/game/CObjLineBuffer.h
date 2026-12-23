@@ -11,7 +11,7 @@ extern "C" {
 #endif
 
 struct ProjParams *CObj_GetLineBufferPtr(void *);
-int Object_SetByte10_Return1(void *, int);
+int CObj_SetMode(void *, int);
 
 #ifdef __cplusplus
 }

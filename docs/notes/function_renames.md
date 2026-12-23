@@ -98,6 +98,11 @@ KartItem_AdvanceAnim3c	KartItem_GetBoostLevel
 KartEffectFadeTransit_GetActiveValue	KartEffectFadeTransit_GetLevel
 KartItem_GetByte_f4	CarObject_IsInWarpZone
 KartItem_GetBoostArmedAndTimer	CarObject_GetDrift
+DeadCounter_Set_ced48	OverlayText_SetColor
+Object_SetByte10_Return1	CObj_SetMode
+KartItem_FlushPendingRender_v2	KartItem_EndRenderOverride
+ItemClass_GetFlagByte1	ItemClass_GetCategory
+PlayStats_IncRenewOrSlot4	PlayStats_IncFreeCardService
 ```
 
 Members renamed along with them (struct fields, so they matter to a patch only
@@ -194,3 +199,5 @@ Offset- or number-style names left alone, and why:
   phase/modeTimer/driverIndex/target (word9C, indexAC, payloadB4, wordB8 dropped).
 - TripleBladeRing: phase0 -> masterPhase. BackupData: b2F -> seGain.
   clMnSetting: flag194 -> standalone.
+- BackupData: freeSlot4 -> freeCardRewrite (credit mode 4 is the card rewrite);
+  PlayStats: renewOrSlot4 -> freeCardServices.

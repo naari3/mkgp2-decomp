@@ -164,10 +164,7 @@ clFlowKart::clFlowKart() {
     resource.z = 1.0f;
     character = g_characterId;
     if (GetCoinMilage(&g_playerData) < g_kartEnhancedUnlockThreshold[character]) {
-        resource.colors[0] = -256;
-        resource.colors[1] = -256;
-        resource.colors[2] = -256;
-        resource.colors[3] = -256;
+        resource.SetColor(-256);
     }
     InitRumbleController(1);
 }

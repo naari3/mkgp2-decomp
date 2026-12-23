@@ -299,10 +299,7 @@ clFlowRound::clFlowRound() {
     self->cupPanel.x = 1212.0f;
     self->cupPanel.y = 187.0f;
     self->cupPanel.z = 1.0f;
-    self->cupPanel.colors[0] = -1;
-    self->cupPanel.colors[1] = -1;
-    self->cupPanel.colors[2] = -1;
-    self->cupPanel.colors[3] = -1;
+    self->cupPanel.SetColor(-1);
     if (RoundIsUnlocked(&g_playerData, self->mode == 1 ? 7 : 3) == 1) {
         self->sprEC = new Sprite(0x85, 1, 575.0f, 266.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     }

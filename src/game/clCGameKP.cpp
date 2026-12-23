@@ -1823,7 +1823,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 }
                 KartPreview_StartPose(rival);
                 HudManager_ShowChallengeResult(hud, 0, NokoNokoChallenge_CalcResultText(this, 0, 0), DebrisBurst_CountActive(debris));
-                Object_SetByte10_Return1(scene, 1);
+                CObj_SetMode(scene, 1);
                 WeatherSystem_OnFinish(0);
                 g_lakituStartAnimDone = 0;
             }
@@ -1917,7 +1917,7 @@ extern "C" void clCGameKP_DrawRace(clCGameKP *self) { /* 0x8012BF5C size:0x370 *
         SceneFog_Apply();
         KartItem_DispatchEffectRenderByState(self->tornado);
         KartPreview_Draw(self->rival);
-        KartItem_FlushPendingRender_v2(self->tornado);
+        KartItem_EndRenderOverride(self->tornado);
         Object_RenderJObjIfWithinRange(self->lakitu);
         CourseEnvironment_RenderObjects_Timed(self->env);
         DebrisBurst_Draw(self->debris);

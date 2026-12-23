@@ -129,10 +129,7 @@ extern "C" void clCSAnim_update(clCSAnim *n, float x, float y, float alpha) {
                 n->res.scaleX = u10;
                 n->res.scaleY = u14;
                 c = CSAnim_Pack2(k->r, k->g, k->b, 255.0f * k->a * alpha);
-                n->res.colors[0] = c;
-                n->res.colors[1] = c;
-                n->res.colors[2] = c;
-                n->res.colors[3] = c;
+                n->res.SetColor(c);
                 return;
             } else {
                 CSAnim_Reset(n);
@@ -183,10 +180,7 @@ extern "C" void clCSAnim_update(clCSAnim *n, float x, float y, float alpha) {
             n->res.rotation = s18;
             c = ((unsigned char)ir << 24) | ((unsigned char)ig << 16) | ((unsigned char)ib << 8) | (unsigned char)ia;
         }
-        n->res.colors[0] = c;
-        n->res.colors[1] = c;
-        n->res.colors[2] = c;
-        n->res.colors[3] = c;
+        n->res.SetColor(c);
     }
 }
 extern "C" {

@@ -5,7 +5,7 @@ struct clNormal3D;
 struct KartTireFX;
 struct HSD_JObj;
 
-/* The kart preview of the challenge and attract scenes (KartPreviewObj.c:
+/* The kart preview of the challenge and attract scenes (KartPreviewObj.cpp:
  * KartPreview_ctor, _Update, _Draw, the animation requests, _Clear and the
  * deleting destructor). The models come from GetKartModelNameEntry and
  * GetCharacterDataEntry. */

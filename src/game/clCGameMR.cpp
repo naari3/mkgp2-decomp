@@ -800,11 +800,11 @@ int clCGameMR::Update()
             if (self->goalReached != 0) {
                 KartMovement_ResetOnGoal(CarObject_GetRenderObj(self->car));
                 HudManager_ShowChallengeResult(self->hud, 1, NokoNokoChallenge_CalcResultText(self, 1, 0), 0);
-                Object_SetByte10_Return1(self->scene, 1);
+                CObj_SetMode(self->scene, 1);
                 SoundMgr_Play(0xd6);
             } else {
                 HudManager_ShowChallengeResult(self->hud, 0, NokoNokoChallenge_CalcResultText(self, 0, 0), 0);
-                Object_SetByte10_Return1(self->scene, 1);
+                CObj_SetMode(self->scene, 1);
             }
             NokoNokoChallenge_SaveResult(self, self->coins, self->goalReached);
             g_raceEnded = 1;

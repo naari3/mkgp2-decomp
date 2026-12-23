@@ -2094,10 +2094,7 @@ extern "C" void VfxBannerSequence_Tick(DrawEffect *self)
         overlay.z = 1.0f;
         overlay.width = 640.0f;
         overlay.height = 480.0f;
-        overlay.colors[0] = 0;
-        overlay.colors[1] = 0;
-        overlay.colors[2] = 0;
-        overlay.colors[3] = 0;
+        overlay.SetColor(0);
         self->handle[1].ptr = SpriteHandle_CreateDefault(&overlay, 0);
         SpriteHandle_SetActiveFlag(self->handle[1].ptr, 0);
         }

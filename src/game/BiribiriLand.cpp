@@ -386,10 +386,10 @@ int clCGamePC::Update()
             SetCoinCount(coins);
             if (self->success) {
                 HudManager_ShowChallengeResult(self->hud, 1, NokoNokoChallenge_CalcResultText(self, 1, 0), (int)g_raceTimeRemaining);
-                Object_SetByte10_Return1(self->scene, 1);
+                CObj_SetMode(self->scene, 1);
             } else {
                 HudManager_ShowChallengeResult(self->hud, 0, NokoNokoChallenge_CalcResultText(self, 0, 0), (int)g_raceTimeRemaining);
-                Object_SetByte10_Return1(self->scene, 1);
+                CObj_SetMode(self->scene, 1);
             }
             NokoNokoChallenge_SaveResult(self, coins, self->success);
             g_raceEnded = 1;

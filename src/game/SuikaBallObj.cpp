@@ -10,6 +10,7 @@
  * #pragma exceptions on / reset.
  */
 
+extern "C" {
 extern int Object_RenderJObjTree(void *jobj, int flag);
 
 #pragma exceptions on
@@ -180,7 +181,7 @@ void *SuikaBallObj_Dtor(void **self, short flag)
     return self;
 }
 
-#pragma cplusplus on
+} /* extern "C" */
 /* SuikaBallObj_Init (0x80124984): loads the suika ball model and sizes it
  * from its bounding box. The bounds are copied as words like the target. */
 #include "game/types/size_t.h"

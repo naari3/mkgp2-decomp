@@ -368,12 +368,12 @@ void PlayStats_OnRaceSceneInit_Stub(void)
     }
 }
 
-void PlayStats_IncRenewOrSlot4(void)
+void PlayStats_IncFreeCardService(void)
 {
     if (g_playStatsEnabled == 0) {
         return;
     }
-    PLAYSTATS_INC(renewOrSlot4);
+    PLAYSTATS_INC(freeCardServices);
 }
 
 void PlayStats_IncCardRewrite(void)

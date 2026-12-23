@@ -884,7 +884,7 @@ int clGameSingle::Update()
                 PlayerData_SetMissGp(&g_playerData);
             }
             HudManager_ShowFinish(this->hud);
-            Object_SetByte10_Return1(this->scene, 1);
+            CObj_SetMode(this->scene, 1);
             if (g_finalRacePosition == 0) {
                 Jyugemu_Flag_SetKartDriver(this->jyugemuFlag, CarObject_GetRenderObj(g_carObjects[0]));
                 WeatherSystem_OnFinish(1);

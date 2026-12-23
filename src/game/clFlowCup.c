@@ -372,10 +372,9 @@ clFlowCup::clFlowCup() {
     pairs[1].b = new Sprite(0x18B, 1, 225.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     pairs[2].b = new Sprite(0x18C, 1, 335.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     pairs[3].b = new Sprite(0x18D, 1, 440.0f, 392.0f, 1.0f, 1.0f, 0.0f, 0.0f);
-    roundState[0] = -1;
-    roundState[1] = -1;
-    roundState[2] = -1;
-    roundState[3] = -1;
+    for (i = 0; i < 4; i++) {
+        roundState[i] = -1;
+    }
     message = new Sprite(0x1DE, 1, 553.0f, 370.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     labelParam = SpriteAnim_FindParam(message, 0x175B);
     valueParam = SpriteAnim_FindParam(message, 0x1EA3);

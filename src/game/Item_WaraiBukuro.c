@@ -707,9 +707,8 @@ void Item_Tick_WaraiBukuro(ItemObject *self)
         }
         VfxLaugh_Tick(w->fx, jp, vis, self->scale, self->sprite.alpha);
     }
-    ItemObject_TickTimer(&w->timers[0]);
-    ItemObject_TickTimer(&w->timers[1]);
-    ItemObject_TickTimer(&w->timers[2]);
-    ItemObject_TickTimer(&w->timers[3]);
+    for (i = 0; i < 4; i++) {
+        ItemObject_TickTimer(&w->timers[i]);
+    }
 }
 

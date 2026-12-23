@@ -172,10 +172,10 @@ void clYokome::Draw() {
     drawEnd = OSGetTick();
     runUs = OSTicksToMicroseconds(updateEnd - updateStart);
     drawUs = OSTicksToMicroseconds(drawEnd - drawStart);
-    DeadCounter_Set_ced48(4);
+    OverlayText_SetColor(4);
     OverlayText(1, 5, 0x1C, "run proc  : %d(us)", runUs);
     OverlayText(1, 5, 0x1D, "draw proc : %d(us)", drawUs);
-    DeadCounter_Set_ced48(7);
+    OverlayText_SetColor(7);
 }
 
 extern "C" JobRunner *JobRunner_GetInstance(void) {

@@ -46,4 +46,18 @@ src/game/LampTester.c	src/game/LampTester.cpp
 src/game/OrthoCam.c	src/game/OrthoCam.cpp
 src/game/PcbConn.c	src/game/PcbConn.cpp
 src/game/Backup.c	src/game/Backup.cpp
+src/game/ItemObjectManager.c	src/game/ItemObjectManager.cpp
+src/game/SuikaBallObj.c	src/game/SuikaBallObj.cpp
+src/game/BtMode_RenderFrame.c	src/game/BtMode_RenderFrame.cpp
+src/game/ItemAliasSprite.c	src/game/ItemAliasSprite.cpp
+src/game/KartPreviewObj.c	src/game/KartPreviewObj.cpp
+src/game/StrPcbDevice.c	src/game/StrPcbDevice.cpp
+src/game/KartItem.c	src/game/KartItem.cpp
 ```
+
+## Edits to files that have a mkgp2-pc patch (not moves)
+
+- src/game/BootDispatcher.cpp (12-23, lane 1): `#pragma opt_propagation off`
+  is now the first line of the file, and the `push` / `opt_propagation off` /
+  `pop` lines and the fakematch comment around `BootDispatcher()` are gone. No
+  other line changed; a port hunk near either spot needs its context adjusted.

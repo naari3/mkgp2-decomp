@@ -435,9 +435,8 @@ void Item_Tick_KannsyakuDama(ItemObject *self)
     rot = self->rotation;
     pos = self->position;
     SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
-    ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[2]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
+    for (i = 0; i < 4; i++) {
+        ItemObject_TickTimer((unsigned int *)(&w->timers[i]));
+    }
 }
 

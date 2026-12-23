@@ -115,6 +115,7 @@ extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 
 void ItemObject_TickHornBlastShockwave(ItemObject *self)
 {
+    int i;
     HornWork *w = (HornWork *)self->work;
     ItemObject hit;
     float root[4][4];
@@ -239,10 +240,9 @@ void ItemObject_TickHornBlastShockwave(ItemObject *self)
     } else {
         self->sprite.animated = 1;
     }
-    ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[2]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
+    for (i = 0; i < 4; i++) {
+        ItemObject_TickTimer((unsigned int *)(&w->timers[i]));
+    }
 }
 
 /* ItemObject_Tick_Kind29_LightAttachment (0x800E03E4): light (lightning)
