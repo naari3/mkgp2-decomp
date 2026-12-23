@@ -181,7 +181,7 @@ inline void Record_DrawSparks(clCSResultChallenge *self) {
 
 /* ASSUMED function boundaries: the steps of Update. The float pool starts
  * with 90 and the int-to-float constant (Record_SpawnSpark), then 180, 0
- * (Record_WaitExit) and 160 (Record_WaitIntro), in front of the HUD
+ * (Record_WaitExit) and 160 (Record_WaitIntro), in front of the HudManager
  * functions' literals; the rise's 60 200 550 30 70 108 0.75 138 stand
  * between ChallengeResultHud_AnimExtra's and Draw's. -inline deferred
  * compiles the file from the bottom up, so these were ordinary functions at

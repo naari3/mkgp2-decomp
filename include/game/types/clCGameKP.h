@@ -3,7 +3,7 @@
 
 #include "game/types/clCGame.h"
 
-struct BossKoopa; struct ChallengeGoalCamera; struct HSD_LObj; struct HSD_JObj; struct CoinShell; struct CoinVObj; struct CourseEnvironment; struct CastleDebris; struct DefeatDemo; struct DemoVfx; struct HUD; struct InputCmd; struct KPCourseData; struct KPRival; struct KartAudioChannel; struct KartDriver; struct LakituStart; struct TornadoEffect; struct clCGameCoinBase; struct clCGameKPCoin; struct clCamera; struct clJobRunner;
+struct BossKoopa; struct ChallengeGoalCamera; struct HSD_LObj; struct HSD_JObj; struct CoinShell; struct CoinVObj; struct CourseEnvironment; struct CastleDebris; struct DefeatDemo; struct DemoVfx; struct HudManager; struct InputCmd; struct KPCourseData; struct KPRival; struct KartAudioChannel; struct KartDriver; struct LakituStart; struct TornadoEffect; struct clCGameCoinBase; struct clCGameKPCoin; struct clCamera; struct clJobRunner;
 
 /* The Koopa coin challenge (src/game/clCGameKP.cpp). The destructor is declared first, so it is the key function. */
 struct clCGameKP : clCGame {
@@ -23,7 +23,7 @@ struct clCGameKP : clCGame {
     ChallengeGoalCamera *goalCam; /* 0x5C */
     CoinVObj *m60;              /* 0x60 */
     HSD_LObj *lights;         /* 0x64 */
-    HUD *hud;                   /* 0x68 */
+    HudManager *hud;                   /* 0x68 */
     BossKoopa *koopa;           /* 0x6C */
     CastleDebris *debris;        /* 0x70 */
     DemoVfx *demoVfx;           /* 0x74 */

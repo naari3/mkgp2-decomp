@@ -215,7 +215,6 @@ void CollisionMgr_dtor(void *p, int flag);
 void ItemSelect_Dtor(void *p, int flag);
 void Tachometer_Destroy(void);
 void HitMessageOverlay_Destroy(void);
-void HudManager_dtor(void *p, int flag);
 void ItemObjectManager_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void *GetRaceContextPtr(void);
@@ -354,7 +353,7 @@ clGameTimeAttack::clGameTimeAttack() {
     cameraX += 10.0f;
     Scene3D_SetupProjection(scene, cameraX, cameraY);
     Tachometer_Init();
-    hud = new RaceHud(g_taPathManager);
+    hud = new HudManager(g_taPathManager);
     g_raceHud = hud;
     HUD_RegisterOverlay(hud, 6, 0);
     HUD_RegisterOverlay(hud, 3, 0);
@@ -443,7 +442,7 @@ clGameTimeAttack::~clGameTimeAttack()
     tadtor::g_taGhostFileData = 0;
     tadtor::ProcessSystemTick("OK ghost!");
     Tachometer_Destroy();
-    HudManager_dtor(hud, 1);
+    delete hud;
     delete scene;
     delete (LakituStart *)lakitu;
     delete jyugemuFlag;
@@ -658,7 +657,7 @@ int clGameTimeAttack::Update()
         tafu::g_raceTimeRemaining -= 0.016666668f;
         if (tafu::g_raceTimeRemaining <= 0.0f) {
             tafu::g_raceTimeRemaining = 0.0f;
-            HudManager_ShowTimeUp(hud);
+            hud->ShowTimeUp();
             tafu::g_sceneTransitionTimer = 180;
             WeatherSystem_OnFinish(0);
         }
@@ -669,13 +668,13 @@ int clGameTimeAttack::Update()
     HudManager_SetSpeedPercent(hud, 100.0f * CarObject_CalcSpeedRatio(tafu::g_carObjects[0]));
     HudManager_SetKartSpeed(hud, KartItem_GetCurrentSpeedWithBonus(tafu::g_carObjects[0]));
     HudManager_SetLapScale(hud, tafu::g_currentLapTime);
-    HudManager_SetBestLapTime(hud, tafu::g_bestLapTime);
+    hud->SetBestLapTime(tafu::g_bestLapTime);
     HUD_SetRacePosition(hud, tafu::g_finalRacePosition);
-    HudManager_SetCoinCount(hud, CarObject_GetRenderObj(tafu::g_carObjects[0])->coins);
+    hud->SetCoinCount(CarObject_GetRenderObj(tafu::g_carObjects[0])->coins);
     TransitionEffect_Tick(Transition());
     if (!tafu::g_finalLapBannerShown && tafu::g_currentLap >= tafu::g_totalLaps) {
         tafu::g_finalLapBannerShown = 1;
-        HudManager_ShowFinalLap(hud);
+        hud->ShowFinalLap();
     }
     if (0.0f != tafu::g_raceTimeRemaining && tafu::g_raceResultCode == -2) {
         if (tafu::g_currentLap >= tafu::g_totalLaps + 1) {
@@ -705,7 +704,7 @@ int clGameTimeAttack::Update()
                 TitleStats_CaptureRoundContext(stats, rank, tafu::g_totalRaceTime);
                 TitleStats_FinalizeRace_PlayCountThenTitle(stats);
             }
-            HudManager_ShowFinish(hud);
+            hud->ShowFinish();
             CObj_SetMode(scene, 1);
             WeatherSystem_OnFinish(1);
             tafu::g_raceEnded = 1;
@@ -723,7 +722,7 @@ int clGameTimeAttack::Update()
         }
     } else if (finishFrames != 0) {
         if (++finishFrames > 300) demoCamera = 1;
-        if (HudManager_ResultOverlayDone(hud)) {
+        if (hud->ResultOverlayDone()) {
             tafu::SetSyncTarget(0x2d);
             return 13;
         }

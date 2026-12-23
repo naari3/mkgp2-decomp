@@ -17,7 +17,7 @@ struct ChallengeGoalCamera;
 struct ItemSelectChildSprite;
 struct clShadow;
 struct HSD_LObj;
-struct HUD;
+struct HudManager;
 struct KartMovement;
 struct SpriteHandle;
 struct clCSModel;
@@ -91,7 +91,7 @@ struct clCGameDN : clCGame {
     struct ItemSelectChildSprite *itemSlot;
     clShadow *shadow;
     HSD_LObj *lights;
-    HUD *hud;
+    HudManager *hud;
     TimerDisplay *timer;
     GoalLine *lines[3];
     JumpGauge *gauge;

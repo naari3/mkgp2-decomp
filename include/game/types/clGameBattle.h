@@ -4,7 +4,7 @@
 struct LakituStart;
 #include "game/types/clGameWorld.h"
 struct JyugemuFlag; struct JyugemuReverseFlag; struct FinalLapBanner;
-struct CourseEnvironment; struct clCamera; struct clShadow; struct RaceHud;
+struct CourseEnvironment; struct clCamera; struct clShadow; struct HudManager;
 struct AISystem; struct clObjCollChecker; struct ItemShowcase;
 class clGameBattle : public clGameWorld {
 public:
@@ -22,7 +22,7 @@ public:
     clCamera *scene;                 /* 0x18 course scene */
     int shadowMode;                  /* 0x1C */
     clShadow *camera;                /* 0x20 */
-    RaceHud *hud;                    /* 0x24 */
+    HudManager *hud;                    /* 0x24 */
     void *unused28;                  /* 0x28 never read or written */
     AISystem *ai;                    /* 0x2C AI system / ranking */
     clObjCollChecker *collision;       /* 0x30 object collision checker */

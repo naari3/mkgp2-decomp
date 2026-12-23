@@ -93,7 +93,7 @@ void* operator new(size_t);
 #include "game/types/CourseEnvironment.h"
 #include "game/types/FinalLapBanner.h"
 #include "game/types/AISystem.h"
-#include "game/types/RaceHud.h"
+#include "game/HudManager.h"
 #include "game/types/ItemSelect.h"
 #include "game/types/WeatherSystem.h"
 #include "game/types/ItemShowcase.h"
@@ -170,7 +170,7 @@ extern HSD_LObj *g_vsShadowLight;
 extern KartDriver* g_playerRenderObj;
 extern clShadow* g_raceCamera;
 extern clObjCollChecker* g_objCollChecker;
-extern RaceHud* g_raceHud;
+extern HudManager* g_raceHud;
 extern WeatherSystem* g_weatherSystem;
 extern PathManager* g_vsPathManager;
 extern PathManager* g_raceRankingPathObject;
@@ -213,13 +213,13 @@ void CObj_UpdatePerspParam(clCamera*, float);
 void CommBroadcast_SetKartRankNibble(int, int);
 void Tachometer_Init();
 void HitMessageOverlay_Init();
-void HUD_RegisterOverlay(RaceHud*, int, int);
+void HUD_RegisterOverlay(HudManager*, int, int);
 int IsTimerModeEnabled();
-void HudManager_SetScale(RaceHud*, float);
+void HudManager_SetScale(HudManager*, float);
 void ItemSelect_AddSlotItem(ItemSelect*, int, int);
 unsigned char ItemSelect_GetSlotItemId(ItemSelect*, int);
 void SetCourseScene3D(clCamera*);
-void HUD_SetTotalLaps(RaceHud*, int);
+void HUD_SetTotalLaps(HudManager*, int);
 void CourseBgm_Load();
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
@@ -361,7 +361,7 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK Ranking!");
     Tachometer_Init();
     HitMessageOverlay_Init();
-    self->hud = new RaceHud(g_vsPathManager);
+    self->hud = new HudManager(g_vsPathManager);
     g_raceHud = self->hud;
     HUD_RegisterOverlay(self->hud, 6, 0);
     HUD_RegisterOverlay(self->hud, 3, 0);
@@ -511,7 +511,6 @@ extern HSD_LObj *g_vsShadowLight;
 
 void WeatherSystem_Dtor(void *, int);
 void ItemShowcase_dtor(void *, int);
-void HudManager_dtor(void *, int);
 
 void ItemObjectManager_Reset(void);
 void VfxSlotMgr_Shutdown(void);
@@ -544,7 +543,7 @@ clGameBattle::~clGameBattle() {
         Tachometer_Destroy();
         HitMessageOverlay_Destroy();
         ProcessSystemTick("citemsel tachometer hitface free!");
-        HudManager_dtor(this->hud, 1);
+        delete this->hud;
         delete this->scene;
         delete this->lakitu;
         delete this->flag;
@@ -724,7 +723,6 @@ static inline void VfxSlotMgr_Update_ByValue(VsVec a, VsVec b) { VfxSlotMgr_Upda
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
 CommRingEntry *RingBuffer_GetEntryHead(void);
-void HudManager_ShowTimeUp(void *hud);
 void Tachometer_RenderDigits(void);
 void HitMessageOverlay_FrameUpdate(void);
 void HUD_SetCurrentLap(void *hud, int lap);
@@ -732,16 +730,12 @@ void HudManager_SetSpeed(void *hud, float time);
 void HudManager_SetSpeedPercent(void *hud, float v);
 void HudManager_SetKartSpeed(void *hud, float v);
 void HudManager_SetLapScale(void *hud, float v);
-void HudManager_SetBestLapTime(void *hud, float v);
 void HUD_SetRacePosition(void *hud, int pos);
-void HudManager_SetCoinCount(void *hud, int v);
-void HudManager_ShowFinalLap(void *hud);
 void ItemSelect_Reset(void *sel, int flag);
 int GetKartSlotCharId(int slot);
 void RaceResult_StoreLatest(int charId, int pos, float best, float total);
 int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
 void SetRaceResultLatestPtr(REG_ARGS1(void *p));
-void HudManager_ShowFinish(void *hud);
 #include "game/CObjLineBuffer.h"
 void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
@@ -1201,7 +1195,7 @@ int clGameBattle::Update()
         g_raceTimeRemaining = t;
         if ((float)(double)t <= 0.0f) {
             if (g_playerRenderObj->goalReached == 0) {
-                HudManager_ShowTimeUp(hud);
+                hud->ShowTimeUp();
             }
             g_sceneTransitionTimer = 0xB4;
             g_raceTimeRemaining = 0.0f;
@@ -1220,13 +1214,13 @@ int clGameBattle::Update()
     HudManager_SetSpeedPercent(hud, 100.0f * CarObject_CalcSpeedRatio(GetPlayerCarObject()));
     HudManager_SetKartSpeed(hud, KartItem_GetCurrentSpeedWithBonus(GetPlayerCarObject()));
     HudManager_SetLapScale(hud, g_currentLapTime);
-    HudManager_SetBestLapTime(hud, g_bestLapTime);
+    hud->SetBestLapTime(g_bestLapTime);
     HUD_SetRacePosition(hud, g_finalRacePosition);
-    HudManager_SetCoinCount(hud, g_playerRenderObj->coins);
+    hud->SetCoinCount(g_playerRenderObj->coins);
     TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
     if (!g_finalLapBannerShown && g_currentLap >= g_totalLaps) {
         g_finalLapBannerShown = 1;
-        HudManager_ShowFinalLap(hud);
+        hud->ShowFinalLap();
     }
 
     if (0.0f != g_raceTimeRemaining && g_raceResultCode == -2) {
@@ -1244,7 +1238,7 @@ int clGameBattle::Update()
             g_raceResultCode = RaceResult_InsertSortedRank(GetKartSlotCharId(g_vsKartSlot), g_finalRacePosition,
                                                            g_bestLapTime, g_totalRaceTime);
             SetRaceResultLatestPtr(REG_ARGS1((void *)g_raceResultCode)); /* r3 still holds the rank just stored */
-            HudManager_ShowFinish(hud);
+            hud->ShowFinish();
             CObj_SetMode(scene, 1);
             if (g_finalRacePosition == 0) {
                 Jyugemu_Flag_SetKartDriver(flag, g_playerRenderObj);

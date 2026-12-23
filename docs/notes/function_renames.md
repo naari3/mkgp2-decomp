@@ -235,6 +235,13 @@ clAreaData_Append	Append__10clAreaDataFP10clAreaData
 JumpGauge_Update	Update__9JumpGaugeFP11clCarObject
 LandingGrid_Update	Update__11LandingGridFv
 clCSOrgKartModel_SetViewOffset	SetViewOffset__16clCSOrgKartModelFff
+HudManager_ShowTimeUp	ShowTimeUp__10HudManagerFv
+HudManager_ShowChallengeResult	ShowChallengeResult__10HudManagerFUcii
+HudManager_ShowFinish	ShowFinish__10HudManagerFv
+HudManager_ShowFinalLap	ShowFinalLap__10HudManagerFv
+HudManager_SetCoinCount	SetCoinCount__10HudManagerFi
+HudManager_SetBestLapTime	SetBestLapTime__10HudManagerFf
+HudManager_ResultOverlayDone	ResultOverlayDone__10HudManagerCFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -602,6 +609,8 @@ EffectSpeed_Dtor	__dt__14SpeedInitOwnerFv
 InputCmd_Dtor	__dt__8InputCmdFv
 PlayCamera_Init	__ct__12clPlayCameraFiiiP12KartMovementUcUcUcf
 PlayCamera_Dtor	__dt__12clPlayCameraFv
+__ct__11HUDInitViewFi	__ct__10HudManagerFP11PathManager
+HudManager_dtor	__dt__10HudManagerFv
 ```
 
 ## Kept as they are (12-23)

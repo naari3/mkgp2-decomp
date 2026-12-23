@@ -101,8 +101,6 @@ extern void Vec3_Normalize(Vec3 *, Vec3 *);
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 extern void __assert(const char *, int, const char *);
-extern unsigned char HudManager_ResultOverlayDone(void *);
-extern void HudManager_ShowChallengeResult(void *, int, int, int);
 extern void HudManager_SetSpeed(void *, float);
 extern unsigned char g_lakituStartAnimDone;
 extern struct InputState *g_pInputState;
@@ -137,7 +135,6 @@ extern void SetPlayerCarObject(void *);
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown(void);
 extern void KartPreview_dtor(void *, int);
-extern void HudManager_dtor(void *, int);
 extern void *g_raceCamera;
 extern CoinVObj *g_itemBoxManager;
 #include "game/MemoryManager_Alloc.h"
@@ -390,7 +387,7 @@ inline void ShotVec::Zero() { x = y = z = lbl_806D7150; }
 #include "game/types/clJobRunner.h"
 struct InputCmd; struct TornadoEffect; struct KPRival;
 struct LakituStart; struct CourseEnvironment; struct ChallengeGoalCamera;
-struct HUD; struct CastleDebris; struct DemoVfx; struct KPCourseData; struct clCGameKPCoin;
+struct HudManager; struct CastleDebris; struct DemoVfx; struct KPCourseData; struct clCGameKPCoin;
 struct KartAudioChannel;
 #include "game/types/KartDriver.h"
 #include "game/types/clCGame.h"
@@ -847,7 +844,7 @@ struct KPRival {
     int x164;
     KPRival(int chara, void *start);
 };
-#include "game/types/HUD.h"
+#include "game/HudManager.h"
 #include "game/types/WeatherSystem.h"
 #include "game/types/EffectHandle.h"
 #include "game/types/CastleDebris.h"
@@ -1074,7 +1071,7 @@ clCGameKP::clCGameKP() {
     scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
     goalCam = new ChallengeGoalCamera;
     ProcessSystemTick(0);
-    hud = new HUD(0);
+    hud = new HudManager(0);
     HUD_RegisterOverlay(hud, 6, 0);
     HUD_RegisterOverlay(hud, 0x11, 0);
     HUD_RegisterOverlay(hud, 0x12, 0);
@@ -1145,7 +1142,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
         ObjUnref(lights);
     }
     delete env;
-    HudManager_dtor(hud, 1);
+    delete hud;
     delete shellSet;
     delete koopa;
     delete debris;
@@ -1803,7 +1800,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 if (SoundMgr_IsActive(0x37) == 1) {
                     SoundMgr_Stop(0x37);
                 }
-                HudManager_ShowChallengeResult(hud, 1, NokoNokoChallenge_CalcResultText(this, 1, 0), DebrisBurst_CountActive(debris));
+                hud->ShowChallengeResult(1, NokoNokoChallenge_CalcResultText(this, 1, 0), DebrisBurst_CountActive(debris));
                 SetCourseScene3D(defeatDemo->scene);
                 g_raceEnded = 1;
                 g_lakituStartAnimDone = 0;
@@ -1813,7 +1810,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     SoundMgr_Stop(0x37);
                 }
                 ((KartPreview *)rival)->StartPose();
-                HudManager_ShowChallengeResult(hud, 0, NokoNokoChallenge_CalcResultText(this, 0, 0), DebrisBurst_CountActive(debris));
+                hud->ShowChallengeResult(0, NokoNokoChallenge_CalcResultText(this, 0, 0), DebrisBurst_CountActive(debris));
                 CObj_SetMode(scene, 1);
                 WeatherSystem_OnFinish(0);
                 g_lakituStartAnimDone = 0;
@@ -1832,7 +1829,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             CoinShot_Spawn(particles, 2, coinPos, -25.0f);
             CoinShot_Spawn(particles, 2, coinPos, -50.0f);
         }
-        if (HudManager_ResultOverlayDone(hud)) {
+        if (hud->ResultOverlayDone()) {
             return NokoNokoChallenge_TransitionToResult(this);
         }
     } else {
