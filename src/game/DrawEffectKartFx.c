@@ -938,7 +938,7 @@ void EffectVfx55_HornBlastTrio_Tick(DrawEffect *);
 
 extern void *g_drawManager;
 
-void cLNormal3DWrap_Slot_GetOrLoadJointTransform(void *slot, Vec *out);
+#include "game/cLNormal3DWrap.h"
 
 void EffectVfx_KartChild_SetRotQuatAndRender(VfxSlot *self);
 
@@ -961,9 +961,7 @@ static inline void RenderIfUnmasked(VfxSlot *self)
     }
 }
 
-void cLNormal3DWrap_Slot_SetRotationQuat(void *model, float x, float y, float z, float w);
 
-void cLNormal3DWrap_Slot_Render(void *model);
 
 #ifdef __MWERKS__
 #else
