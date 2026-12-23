@@ -4,7 +4,7 @@
 extern "C" {
 void *MemoryManager_AllocTagged(unsigned long, const char *, int);
 void ItemEffectBus_ClearMask(void *, unsigned long long);
-extern const char lbl_802EE510[];
+extern const char g_efSpeedSourceFile[];
 }
 inline void *operator new(size_t n, const char *file, int line) { return MemoryManager_AllocTagged(n,file,line); }
 struct SpeedInitOwner;

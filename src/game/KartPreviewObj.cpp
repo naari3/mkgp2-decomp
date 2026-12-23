@@ -355,7 +355,7 @@ KartPreview::KartPreview(int id, void *anim) {
 
     Clear();
     characterId = id;
-    if (characterId < 0 || characterId >= 13) {
+    if (characterId < 0 || characterId >= CHARA_COUNT) {
         return;
     }
     files = GetKartModelNameEntry(characterId, -1);

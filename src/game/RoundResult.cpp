@@ -9,10 +9,10 @@
 #include "game/types/size_t.h"
 extern "C" {
 unsigned char g_roundResultBuffer[0x24]; /* the one RoundResult */
-extern const char lbl_803F0A40[];
-extern const char lbl_803F0A58[];
-const char lbl_803F0A40[] = "clRsInfomation : _dt.\n";
-const char lbl_803F0A58[] = "clRsInfomation : _ct.\n";
+extern const char kRoundResultDtorLog[];
+extern const char kRoundResultCtorLog[];
+const char kRoundResultDtorLog[] = "clRsInfomation : _dt.\n";
+const char kRoundResultCtorLog[] = "clRsInfomation : _ct.\n";
 extern int g_finalRacePosition;
 #include "game/types/PlayerData.h"
 extern PlayerData g_playerData;

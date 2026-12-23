@@ -205,7 +205,6 @@ clEnemyRunInterface::~clEnemyRunInterface() {
 }
 
 /* 0x801EFFA4..0x801F05A8 (was KartPhysics_UpdateSmoothing.cpp) */
-namespace unit_KartPhysics_UpdateSmoothing {
 /* Native reconstruction. */
 
 extern "C" {
@@ -311,10 +310,8 @@ extern "C" void KartPhysics_UpdateSmoothing(clEnemyRunInterface *self) {
 }
 
 
-}
 
 /* 0x801EED14..0x801EFFA4 (was KartPhysics_GroundedMovement.cpp) */
-namespace unit_KartPhysics_GroundedMovement {
 /* Grounded AI movement, reconstructed from 0x801EED14..0x801EFFA4. */
 
 extern "C" {
@@ -746,10 +743,8 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
 #undef Vec3_Lerp
 #undef lbl_806DA42C
 
-}
 
 /* 0x801EE7F0..0x801EECD8 (was AI_CalcRivalAvoidance.cpp) */
-namespace unit_AI_CalcRivalAvoidance {
 extern "C" {
 extern struct PathManager *g_pathSystem;
 extern AIPairRecord g_aiPairRecords[8];
@@ -865,10 +860,8 @@ extern "C" float AI_CalcRivalAvoidance(clEnemyRunInterface *self) {
 
 
 
-}
 
 /* 0x801EE36C..0x801EE7F0 (was fn_801EE36C.cpp) */
-namespace unit_fn_801EE36C {
 /* KartPhysics_ApplyMovementForce matches. The transit block computes the scale before delta and
  * reads previous.x for the position through a float pointer: that keeps the
  * IR optimiser from CSE-ing previous.x into a frontend @temp (numbered before
@@ -966,10 +959,8 @@ extern "C" void KartPhysics_ApplyMovementForce(clEnemyRunInterface *self)
 }
 
 
-}
 
 /* 0x801EDFEC..0x801EE36C (was KartPhysics_ApplyCollisionForce.cpp) */
-namespace unit_KartPhysics_ApplyCollisionForce {
 
 static inline void set_vector(Vec &dest, float x, float y, float z) {
     dest.x = x;
@@ -1120,10 +1111,8 @@ extern "C" void KartPhysics_ApplyCollisionForce(clEnemyRunInterface *self) {
 
 
 
-}
 
 /* 0x801ED798..0x801EDFEC (was fn_801ED798.cpp) */
-namespace unit_fn_801ED798 {
 /* Native candidate: 99.90619% text. Matrix multiplication and clearance
  * handling match; corner scaling retains eight FP register differences.
  * This TU stays NonMatching. */
@@ -1276,10 +1265,8 @@ extern "C" void KartPhysics_AlignToGround(clEnemyRunInterface *self, Vec3 *posit
 }
 
 
-}
 
 /* 0x801ED0E8..0x801ED798 (was PhysicsState_WallCollisionCheck.cpp) */
-namespace unit_PhysicsState_WallCollisionCheck {
 
 static inline void SetScaledWallVector(PhysicsCollisionVec &out, float x, float y, float z, float scale) {
     /* fakematch (component copies): keep the original values live across the
@@ -1421,10 +1408,8 @@ extern "C" void PhysicsState_WallCollisionCheck(clEnemyRunInterface *self)
 }
 
 
-}
 
 /* 0x801ECB88..0x801ED0E8 (was PhysicsState_KartCollisionCheck.cpp) */
-namespace unit_PhysicsState_KartCollisionCheck {
 
 static inline void WrapHitRadians(float &yaw)
 {
@@ -1563,7 +1548,6 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
 }
 
 
-}
 
 /* 0x801ECB04..0x801ECB88 (was fn_801ECB04.c) */
 extern "C" {
@@ -1597,7 +1581,6 @@ float clEnemyRunInterface::CalcSteering(float) {
     return lbl_806DA42C;
 }
 /* 0x801ECA14..0x801ECAFC (was fn_801ECA14.c) */
-namespace unit_fn_801ECA14 {
 extern "C" {
 /* PhysicsState_RenewLine: renew the enemy-run path line from the current position and
  * dump it. Its format strings close the TU's .rodata, after the tables at the
@@ -1617,7 +1600,6 @@ void PhysicsState_RenewLine(clEnemyRunInterface *self) {
 }
 
 
-}
 }
 
 /* 0x801EC9AC..0x801ECA14 (was fn_801EC9AC.c) */
@@ -1764,7 +1746,6 @@ int clEnemyRunInterface::GetPath() {
 }
 
 /* 0x801EC6CC..0x801EC700 (was fn_801EC6CC.c) */
-namespace unit_fn_801EC6CC {
 extern "C" {
 
 int EnemyRun_GetWaypointIndex(const clEnemyRunInterface *self) {
@@ -1775,7 +1756,6 @@ int EnemyRun_GetWaypointIndex(const clEnemyRunInterface *self) {
 }
 
 
-}
 }
 
 /* 0x801EC698..0x801EC6CC (was fn_801EC698.c) */

@@ -220,7 +220,7 @@ clCSSceneCardBrowse::clCSSceneCardBrowse() {
     character = (signed char)player->variant;
     camera = player->camera;
     volume = player->volume;
-    if (character >= 13) character = 0;
+    if (character >= CHARA_COUNT) character = 0;
     if (character < 0) character = 0;
     driver = new clCSKartModel(character,1);
     extraItem = new clCSPartsHandle(1);

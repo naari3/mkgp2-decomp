@@ -136,7 +136,7 @@ extern "C" const TrackKey kTrk_YIA_d_waterfall_a_tz[5] = { { 0, 0, -1150.0f }, {
 extern "C" const TrackKey kTrk_YIA_d_waterfall_a_rx[5] = { { 0, 0, 0.0f }, { 70, 0, 0.0f }, { 140, 0, 40.0f }, { 150, 0, 0.0f }, { -1, 0, 0.0f } };
 extern "C" const TrackSet kTrk_YIA_d_waterfall_a = {{0, kTrk_YIA_d_waterfall_a_ty, kTrk_YIA_d_waterfall_a_tz, kTrk_YIA_d_waterfall_a_rx, 0, 0, 0, 0, 0}};
 extern "C" const TrackBinding kAnim_YIA_waterfall_Tracks[5] = {{"YIA_d_waterfall_a_joint", &kTrk_YIA_d_waterfall_a}, {"YIA_waterfall_b_joint", &kTrk_YIA_waterfall_b}, {"YIA_waterfall_c_joint", &kTrk_YIA_waterfall_c}, {"YIA_waterfall_d_joint", &kTrk_YIA_waterfall_c}, {0, &kTrk_None}};
-extern "C" const char lbl_803E863C[] = "YIA_c_waterfall_UV_joint";
+extern "C" const char kMapAnim_waterfallUvJoint[] = "YIA_c_waterfall_UV_joint";
 extern "C" const TrackKey kTrk_YIA_b_viking_kamome_a_rz[6] = { { 0, 0, -20.0f }, { 75, 0, 20.0f }, { 150, 0, -20.0f }, { 225, 0, 20.0f }, { 300, 0, -20.0f }, { -1, 0, 0.0f } };
 extern "C" const TrackSet kTrk_YIA_b_viking_kamome_a = {{0, 0, 0, 0, 0, kTrk_YIA_b_viking_kamome_a_rz, 0, 0, 0}};
 extern "C" const TrackKey kTrk_YIA_b_viking_kamome_b_rz[6] = { { 0, 0, 20.0f }, { 75, 0, -20.0f }, { 150, 0, 20.0f }, { 225, 0, -20.0f }, { 300, 0, 20.0f }, { -1, 0, 0.0f } };
@@ -194,7 +194,7 @@ extern "C" const char *const kChildren_YIA_ghost_chandelier[4] = {"YIA_ghost_cha
 extern "C" const ChildBinding kAnim_YIA_ghost_Children[3] = {{"YIA_ghost_candle_joint", kChildren_YIA_ghost_candle}, {"YIA_ghost_chandelier_joint", kChildren_YIA_ghost_chandelier}, {0, 0}};
 extern "C" const char *const kAnim_YIA_ghost_Animated[11] = {"YIA_a_ghost_UV_joint", "YIA_ghost_fire_f_joint", "YIA_ghost_fire_e_joint", "YIA_ghost_fire_d_joint", "YIA_ghost_fire_c_joint", "YIA_ghost_fire_b_joint", "YIA_ghost_fire_a_joint", "YIA_ghost_chandelier_a_joint", "YIA_ghost_a_a_joint", "YIA_ghost_a_b_joint", 0};
 /* eight bytes, so in .sdata2 */
-extern "C" const char *const kAnim_YIA_waterfall_Animated[2] = {lbl_803E863C, 0};
+extern "C" const char *const kAnim_YIA_waterfall_Animated[2] = {kMapAnim_waterfallUvJoint, 0};
 extern "C" const TrackKey kTrk_YIA_gondola_a_chara_rx[4] = { { 0, 0, 25.0f }, { 15, 0, -25.0f }, { 30, 0, 25.0f }, { -1, 0, 0.0f } };
 extern "C" const TrackSet kTrk_YIA_gondola_a_chara = {{0, 0, 0, kTrk_YIA_gondola_a_chara_rx, 0, 0, 0, 0, 0}};
 extern "C" const TrackKey kTrk_YIA_gondola_a_egg_ry[3] = { { 0, 0, 0.0f }, { 360, 0, 1440.0f }, { -1, 0, 0.0f } };

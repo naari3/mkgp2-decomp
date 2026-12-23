@@ -6,7 +6,6 @@
 #include "game/types/Vec.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
-#include "game/TaruItemDispatch25Private.h"
 #include "game/ItemTracker.h"
 #include "game/SpriteSlot.h"
 #include "game/clGame.h"
@@ -16,13 +15,6 @@
  * and hands over to state 3.  Otherwise it falls, accelerates (class-
  * dependent), spins, steers its yaw towards the velocity, bounces off walls
  * and, on landing, tilts with the ground and veers down steep slopes. */
-
-
-typedef struct TaruTimers {
-    unsigned int pad00;
-    unsigned int linger; /* 0x04 */
-} TaruTimers;
-
 
 extern void Item_AccelClampVelocity(void *, float accel, float maxv);
 extern void Item_DecayVelocityScalar(void *, float k);
@@ -56,7 +48,7 @@ extern void ItemHit_Dispatch(ItemObject *, int, int, void *);
 extern void Vec3_AddNormalizedXZ(ItemObject *, Vec *, Vec *);
 extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
 
-static void TaruItem_Shatter(ItemObject *item, TaruState *state)
+static void TaruItem_Shatter(ItemObject *item, ItemWorkCommon *state)
 {
     Vec sound;
     ShellPile_Spawn(item, state);
@@ -69,40 +61,40 @@ static void TaruItem_Shatter(ItemObject *item, TaruState *state)
 
 /* Plain static helpers of TaruItem_Dispatch_25, inlined there: defined here,
  * their constants open the unit's pool. */
-static void TaruItem_TetherToKart(ItemObject *item, TaruState *state)
+static void TaruItem_TetherToKart(ItemObject *item, ItemWorkCommon *state)
 {
     switch (item->step) {
     case ITEM_STEP_SETUP:
         GetSpawnPosition((Vec *)&item->velocity, 0.0f, 0.0f, 0.0f);
         item->sprite.castShadow = 0;
-        state->height = 0.0f;
-        state->lift = item->scale;
+        state->u14.tether = 0.0f;
+        state->u18.tetherScale = item->scale;
         item->step++;
         break;
     case ITEM_STEP_RUN: break;
     }
-    if (Item_AdvanceTetherToJoint13(state->lift, 0.087266445f, 0.087266445f, item, &state->height)) {
+    if (Item_AdvanceTetherToJoint13(state->u18.tetherScale, 0.087266445f, 0.087266445f, item, &state->u14.tether)) {
         item->sprite.animated = 0;
         item->state = ITEM_STATE_DONE;
         item->step = ITEM_STEP_SETUP;
     }
 }
 
-static void TaruItem_ReboundHit(ItemObject *item, TaruState *state)
+static void TaruItem_ReboundHit(ItemObject *item, ItemWorkCommon *state)
 {
     Vec sound;
     Vec base;
     Vec velocity;
-    Mtx44_GetTranslation_RowMajor(&base, KartDriver_GetKartRootMtx(state->driver));
+    Mtx44_GetTranslation_RowMajor(&base, KartDriver_GetKartRootMtx(state->target));
     switch (item->step) {
     case ITEM_STEP_SETUP:
-        Item_PrepareHitRebound(item, &state->offset, &state->velocity, &state->timer);
+        Item_PrepareHitRebound(item, &state->vel, &state->anchor, &state->timers[0]);
         item->step++;
         break;
     case ITEM_STEP_RUN: break;
     }
-    if (state->timer == 0) {
-        if (state->hit) ItemHit_Dispatch(item, 0, 0, state->driver);
+    if (state->timers[0] == 0) {
+        if (state->directHit) ItemHit_Dispatch(item, 0, 0, state->target);
         ShellPile_Spawn(item, state);
         sound = item->position;
         SoundMgr_PlaySE_Positional(0xbe, &sound, 0);
@@ -110,15 +102,15 @@ static void TaruItem_ReboundHit(ItemObject *item, TaruState *state)
         item->state = ITEM_STATE_DONE;
         item->step = ITEM_STEP_SETUP;
     } else {
-        velocity = state->velocity;
-        Vec3_AddNormalizedXZ(item, &state->offset, &velocity);
-        Vec3_Add_DestFirst(&item->position, &base, &state->offset);
+        velocity = state->anchor;
+        Vec3_AddNormalizedXZ(item, &state->vel, &velocity);
+        Vec3_Add_DestFirst(&item->position, &base, &state->vel);
         Item_DecayVelocityScalar(item, 5.0f);
         item->rotation.x = BuildOrientationFromYaw(0.26179934f + item->rotation.x);
     }
 }
 
-void TaruItem_OnGroundDriftTick_25(ItemObject *self, TaruTimers *timers)
+void TaruItem_OnGroundDriftTick_25(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec normal;
     int landed;
@@ -127,16 +119,16 @@ void TaruItem_OnGroundDriftTick_25(ItemObject *self, TaruTimers *timers)
     switch (self->step) {
     case ITEM_STEP_SETUP:
         if (self->mode != 5) {
-            timers->linger = 10;
+            sub->timers[0] = 10;
         } else {
-            timers->linger = 0;
+            sub->timers[0] = 0;
         }
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
 
-    if (timers->linger == 0) {
+    if (sub->timers[0] == 0) {
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
@@ -433,7 +425,7 @@ extern void ItemObject_DecrementCategoryBudget(ItemObject *);
 extern char g_taruJointName[], g_taruShardJointName[];
 void TaruItem_Dispatch_25(ItemObject *item)
 {
-    TaruState *state = (TaruState *)item->work;
+    ItemWorkCommon *state = (ItemWorkCommon *)item->work;
     float matrix[4][4];
     Vec translation;
     switch (item->state) {
@@ -442,13 +434,13 @@ void TaruItem_Dispatch_25(ItemObject *item)
         SpriteSlot_SetJointVisibilityByName(&item->sprite, g_taruJointName, 0x10, 0);
         SpriteSlot_SetJointVisibilityByName(&item->sprite, g_taruShardJointName, 0x10, 1);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
-        state->render = 1;
+        state->u00.matrixEnabled = 1;
         item->hitPriority = 4;
         item->hitState = 0;
         item->state = ITEM_STATE_ACTIVE;
         item->step = ITEM_STEP_SETUP;
     case ITEM_STATE_ACTIVE:
-        TaruItem_Tick_HeldAndHoming_25((void *)item, (void *)state);
+        TaruItem_Tick_HeldAndHoming_25(item, state);
         break;
     case ITEM_STATE_REACT:
         switch (item->mode) {
@@ -464,8 +456,8 @@ void TaruItem_Dispatch_25(ItemObject *item)
         case 7:
             TaruItem_Shatter(item, state);
             break;
-        case 9: TaruItem_OnGroundDriftTick_25((void *)item, (void *)state); break;
-        case 5: TaruItem_OnGroundDriftTick_25((void *)item, (void *)state); break;
+        case 9: TaruItem_OnGroundDriftTick_25(item, state); break;
+        case 5: TaruItem_OnGroundDriftTick_25(item, state); break;
         case 1: case 2: case 6: case 8: break;
         }
         break;
@@ -475,7 +467,7 @@ void TaruItem_Dispatch_25(ItemObject *item)
         return;
     }
     Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);
-    if (state->render) {
+    if (state->u00.matrixEnabled) {
         Matrix4_Identity(matrix);
         Mtx44_Scale_Uniform(item->scale, matrix, matrix);
         Matrix4_PreMultiplyRotX(item->rotation.x, matrix, matrix);
@@ -485,9 +477,9 @@ void TaruItem_Dispatch_25(ItemObject *item)
         Mtx44_Translate(matrix, matrix, &translation);
         DbgScene_CopyMatrix3x4Transpose(item->sprite.matrix, matrix);
     }
-    if (state->timer) state->timer--;
-    if (state->timer2) state->timer2--;
-    if (state->timer3) state->timer3--;
-    if (state->timer4) state->timer4--;
+    if (state->timers[0]) state->timers[0]--;
+    if (state->timers[1]) state->timers[1]--;
+    if (state->timers[2]) state->timers[2]--;
+    if (state->timers[3]) state->timers[3]--;
 }
 
