@@ -92,6 +92,8 @@ include/game/auto_ONKARTHIT_block.h	include/game/car.h
 - RaceVoice.c -> RaceVoice.cpp (12-23, lane 3): the three `return;` in RaceVoice_OnItemUse now carry the port patch's `#ifdef __MWERKS__` / `return (int)(g_bgmStateTime >> 32)` form in the decomp source, so RaceVoice.c.patch can be dropped; ClStream.c.patch must move to ClStream.cpp.
 - RaceVoice.cpp (12-23 evening, lane 3): the six expanded `do { ... VoiceQueue_Push ... } while (0);` alternatives in the item-call voice code are `PUSH_ONE_OF_3` / `PUSH_ONE_OF_2` macro calls (defined just above that function); no other line changed.
 - sprite/Sprite.cpp (12-23 evening, lane 3): `g_sprSlotState.rc.mode = 4` reads `RESCTRL_TEV_ADD` (macros added to include/game/types/ResCtrl.h); outside the patch hunks.
+- clFlowEntry.cpp (12-23 evening, lane 3): `g_gameMode = 2` / `= 0` read `GAMEMODE_VS` / `GAMEMODE_GP` (and the file includes game/GameIds.h); the line at 148/149 is context of the port patch's third hunk, which needs refreshing.
+- RaceVoice.cpp, ThinkBoxCreate.cpp, clFlow.cpp (12-23 evening, lane 3): reindented by tools/reindent_flat.py, formatting only, one commit each; their port patches need their context regenerated (`git diff -w` shows no change).
 - WeatherSystem members (12-23, lane 3): the frame call is `g_weatherSystem->Update()` (or `((WeatherSystem *)g_weatherSystem)->Update()` where the file sees another type) in CoinChallenge.cpp, RivalRun.cpp, TaMode_FrameUpdate.cpp, clCSScenePlayDemo.cpp and clGameBattle.cpp, and RivalRun/BiribiriLand `delete` it; their local WeatherSystem_Dtor / _Update prototypes went.
 - src/game/nokonoko/NokoNoko.cpp (was NokoNoko.c, 12-23, lane 3): the
   `#ifdef __MWERKS__` return of NokoNoko_CheckHitAndKill from the port's
