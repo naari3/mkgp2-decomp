@@ -329,21 +329,11 @@ extern "C" {
 #include "game/ItemGroundProbe.h"
 
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
-#ifdef __MWERKS__
-extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float a, float b);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/Item.h"
 static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float yaw, float a, float b) { return Item_ProbeForwardGroundPitch(&pos, yaw, a, b); }
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
-#endif
-#ifdef __MWERKS__
-extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float a, float b);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float a, float b) { return Item_ProbeLateralGroundPitch(&pos, yaw, a, b); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
-#endif
 static inline void Mtx44_Translate_ByValue(float (*dst)[4], float (*src)[4], Vec v) { Mtx44_Translate(dst, src, &v); }
 #define Mtx44_Translate Mtx44_Translate_ByValue
 extern void Object_BindMatrixSource(struct clNormal3D *obj, float (*m)[4], int flag);

@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/speed_curves.h"
 #include "game/types/DrawEffect.h"
@@ -18,8 +19,6 @@ ItemObject *ItemObject_SpawnWithAlias(int, int);
 void * DrawEffect_SpawnDirect(void *);
 #include "game/DrawEffectHitFx.h"
 void SoundMgr_PlaySE_Positional(int, Vec, int);
-int KartItem_QueryEffectStateFromIse(void *);
-void ItemHit_Dispatch(void *, void *, const Vec *, void *);
 #include "game/DrawEffectPool.h"
 
 extern "C" /* Local ABI views, recovered from the complete dispatch disassembly. */
@@ -40,9 +39,6 @@ static inline void SpriteSlot_SetTransform_ByValue(void *a0, Vec a1, Vec a2, flo
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
 void SpriteSlot_TickAnim(void *);
-int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
-int Item_OrbitAnchorKart(ItemObject *, Vec *, unsigned int, float, float);
-void ItemObject_DecrementCategoryBudget(ItemObject *);
 void JointByName_GetMatrix4x4Transposed(Matrix4 *, void *, const char *);
 void JointByName_GetLocalMatrix4x3(float *, void *, const char *);
 void JointByName_GetWorldPosition(Vec *, void *, const char *);
@@ -70,7 +66,6 @@ static inline void Finish(ItemObject *item) {
     item->step = 0;
 }
 
-void Item_DecayVelocityScalar(void *, float);
 
 static void GabyouItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
 {
@@ -197,7 +192,6 @@ static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec a0, float *a1, 
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
 #include "game/KartItem.h"
-void Item_DecayVelocityScalar(void *, float);
 
 static inline void InitializeImpactScale(ItemObject *item, ItemWorkCommon *context, float scale)
 {
@@ -282,9 +276,6 @@ extern "C" {
 void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *, int);
 void SpriteSlot_SetAnimFrameAndApplyScale(void *, signed char, float);
 void SpriteSlot_SetScale(SpriteSlot *, float);
-void GabyouItem_BuildLocalTransformFromHandJoint(float, float, float, ItemObject *, int);
-unsigned char FinalLapCoinJump_CheckActiveForObject(KartDriver *);
-void Item_InitLaunchFromKart(float, float, ItemObject *, const Vec *);
 void ItemTracker_AcquireLock(ItemObject *);
 void ItemTracker_SetTrackPhase(ItemObject *, int);
 void ItemTracker_ReleaseLock(ItemObject *);
@@ -293,22 +284,9 @@ KartDriver *ItemTracker_GetTargetKart(ItemObject *);
 signed char ItemObject_GetGroundTypeAt(Vec, float *, int);
 #else
 #endif
-void Item_AccelClampVelocity(ItemObject *, float, float);
-void Item_HomingScanAndSteer(ItemObject *, float *, int);
-int ItemCollision_Check(ItemObject *);
 int ItemAlias_HitRemapLookup(int);
-#ifdef __MWERKS__
-void Item_ComputeYawRelativeApproach(Vec *, KartDriver *, Vec, Vec);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_ComputeYawRelativeApproach(Vec *, KartDriver *, Vec *, Vec *);
 static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *a0, KartDriver *a1, Vec a2, Vec a3) { Item_ComputeYawRelativeApproach(a0, a1, &a2, &a3); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
-#endif
-int Item_CheckWallCollision(ItemObject *, void *, void *);
-int Item_AdvanceProjectileSimple(float, float, ItemObject *, float *);
-int KartCharacterParam_GetIdentityIndex(KartDriver *);
-float KartFxParam_GetConst1p5(KartDriver *);
 void Effect_TwoChild_Res8F_Update(void *);
 void ItemObject_TargetFirstHomingMatch(ItemObject *, KartDriver *);
 

@@ -53,22 +53,12 @@ static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec a0, float *a1, 
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
 
-#ifdef __MWERKS__
-extern float Item_ProbeForwardGroundPitch(Vec, float, float, float);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/Item.h"
 static inline float Item_ProbeForwardGroundPitch_ByValue(Vec a0, float a1, float a2, float a3) { return Item_ProbeForwardGroundPitch(&a0, a1, a2, a3); }
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
-#endif
 
-#ifdef __MWERKS__
-extern float Item_ProbeLateralGroundPitch(Vec, float, float, float);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec a0, float a1, float a2, float a3) { return Item_ProbeLateralGroundPitch(&a0, a1, a2, a3); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
-#endif
 
 
 
@@ -80,10 +70,6 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec a0, float a1, float
 
 
 
-#ifdef __MWERKS__
-extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float a, float b);
-#else
-#endif
 
 
 
@@ -107,15 +93,7 @@ static inline float ChildLineScale(float inverseLength, float offset,
 }
 
 
-#ifdef __MWERKS__
-extern float Item_ProbeForwardGroundPitch(Vec pos, float a, float b, float c);
-#else
-#endif
 
-#ifdef __MWERKS__
-extern float Item_ProbeLateralGroundPitch(Vec pos, float a, float b, float c);
-#else
-#endif
 
 typedef struct RingPair { float value[2]; } RingPair;
 

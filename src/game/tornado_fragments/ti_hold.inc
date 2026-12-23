@@ -1,10 +1,8 @@
 #include "game/MathLib.h"
+#include "game/Item.h"
 /* The three funnel sprites orbit the hand joint until the item is launched. */
 extern void DbgScene_CopyMatrix3x4Transpose();
 
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float, float, float, void *, int);
-extern void ItemObject_DecrementCategoryBudget();
-extern void Item_InitLaunchFromKart(float, float, void *, void *);
 
 extern void Mtx_TransposeToMtx44();
 extern void SpriteSlot_InitNonLoop();

@@ -189,8 +189,8 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             localVel = self->velocity;
             localPos = self->position;
-            Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self),
-                                            (float *)&localPos, (float *)&localVel);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
+                                            &localPos, &localVel);
             ItemTracker_SetTrackPhase(self, 0);
             sub->timers[0] = 5;
             break;

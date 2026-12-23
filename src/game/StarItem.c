@@ -385,8 +385,6 @@ extern void ItemTracker_AcquireLock();
 void *ItemTracker_GetTargetKart();
 extern void ItemTracker_ReleaseLock();
 extern void ItemTracker_SetTrackPhase();
-int Item_CheckWallCollision();
-extern void Item_ComputeYawRelativeApproach();
 #ifdef __MWERKS__
 #else /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress

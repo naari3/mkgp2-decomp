@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/Item.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
 #include "game/types/BobItemWork.h"
@@ -10,15 +11,9 @@
 #include "game/ItemTracker.h"
 
 #include "game/ItemHitRegistry.h"
-extern void Item_DecayVelocityScalar(void *, float k);
-extern int ItemCollision_Check(void *self);
 #include "game/ItemAlias.h"
-extern int Item_CheckWallCollision(void *self, void *out, void *out2);
-extern int Item_AdvanceFallingDrop(void *self, float f, void *a, float *out);
-extern void ItemObject_DecrementCategoryBudget(void *);
 extern double sin(double);
 
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 
 static void Item_BikuriHako_Fade(ItemObject *self, BobItemWork *sub)
 {
@@ -163,12 +158,8 @@ void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub)
 
 typedef float Mtx44[4][4];
 
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern void Item_InitLaunchFromKart(float a, float b, ItemObject *self, int flag);
 extern void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub);
 #include "game/Mtx_TransposeToMtx44.h"
-extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern unsigned char *DrawEffect_SpawnDirect(void *fn);
 extern void SpawnRisingTextAndBurst(void);
 extern void DebrisArray_Update(void);
@@ -176,7 +167,6 @@ extern void DebrisArray_Update(void);
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 
 
 void Item_Tick_BikuriHako(ItemObject *self)

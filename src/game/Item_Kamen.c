@@ -1,5 +1,6 @@
 /* ---- Item_Kamen.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/Item.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
@@ -17,15 +18,12 @@
 #include "game/Mtx_TransposeToMtx44.h"
 static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec *)out, m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
-extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *target);
 extern unsigned char * DrawEffect_SpawnDirect(void *);
 #include "game/DrawEffectHitFx.h"
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, void *, int flag);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 
 static inline float Item_sqrtf(float x)
 {
@@ -58,8 +56,6 @@ static inline void ApplyKartTransform(ItemObject *self, ItemWorkCommon *sub)
 }
 
 extern signed char ItemObject_GetGroundTypeAt(void *, float *outGroundY, int flag);
-extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, void *);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 
 static void Item_Kamen_GroundFade(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -212,18 +208,10 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
 }
 
 extern signed char ItemObject_GetGroundTypeAt(void *, float *outGroundY, int flag);
-extern void Item_HomingScanAndSteer(ItemObject *self, float *heading, int flag);
-extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern int ItemCollision_Check(ItemObject *self);
-extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 extern void *ItemObject_AllocFromPool(void (*fn)(void));
 #include "game/DrawEffectSpriteFx.h"
-extern void Item_ComputeYawRelativeApproach(float *vel, void *target, float *pos, float *outVel);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
-extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
-extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, float *normal, int se, int flag);
-extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, void *);
 #include "game/ItemAlias.h"
 extern double sin(double);
 
@@ -291,8 +279,8 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
         sub->homing = 0;
         localVel = self->velocity;
         localPos = self->position;
-        Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self),
-                                        (float *)&localPos, (float *)&localVel);
+        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
+                                        &localPos, &localVel);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;
@@ -324,11 +312,11 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->mode = 6;
         return;
     }
-    if (Item_CheckWallCollision(self, (float *)&wallResult, 0) != 0) {
+    if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         wallVec = wallResult;
-        Item_BounceOffWall(0.2f, 2.0f, self, (float *)&wallVec, 0, 0);
+        Item_BounceOffWall(0.2f, 2.0f, self, &wallVec, 0, 0);
         sePos7 = self->position;
         SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos7, 0);
         self->state = ITEM_STATE_REACT;
@@ -357,13 +345,8 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
     self->mode = 5;
 }
 
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
 extern CameraView g_drawEffectCamera;

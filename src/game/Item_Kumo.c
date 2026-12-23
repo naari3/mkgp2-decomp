@@ -1,5 +1,6 @@
 #define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/voice/RaceVoice.h"
+#include "game/Item.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
@@ -102,10 +103,7 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub)
 
 
 extern void DrawEffect_Free(void *effect);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 extern void ItemEffectBus_OrMask(void *bus, ItemEffectMask mask);
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern float KartFxParam_GetConst1p5(void *driver);
 extern int SoundMgr_CountActiveSEInstances(int se);
 #ifdef __MWERKS__
 extern void SoundMgr_PlaySE_WithChannel(int se, Vec pos, int ch);
@@ -156,8 +154,6 @@ static inline void ScalarCurve4_Eval(ScalarCurve4 *c, float x, float *out)
     }
 }
 
-extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 
 static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub)
 {
@@ -444,20 +440,9 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
     }
 }
 
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern void Item_InitLaunchFromKart(float a, float b, ItemObject *self, void *pos);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
-extern void Item_AccelClampVelocity(ItemObject *self, float speedCap, float range);
-extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
-extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
-extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
-extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec *n, int a, int b);
-extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);
 
-extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
-extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 
 static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub)
 {
@@ -679,9 +664,6 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
 
 extern void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub);
 extern void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub);
-extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(void *self);
 extern void VfxEffect_UpdateChildPosScaleAlpha_Helper(void *e, Vec *pos, float scale, float alpha);
 extern void VfxEffect_UpdateChildVisScale_Helper(void *e, Vec *pos, float scale, float alpha);

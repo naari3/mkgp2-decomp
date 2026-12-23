@@ -1,19 +1,13 @@
 #include "game/voice/RaceVoice.h"
+#include "game/Item.h"
 #include "game/GameIds.h"
 extern void DrawEffect_ItemHitFx_Spawn();
 extern void DrawEffect_ItemHitOriented_Spawn();
 extern short ItemAlias_HitRemapLookup();
-extern int ItemCollision_Check();
-extern void ItemHit_Dispatch();
 extern void ItemTracker_AcquireLock();
 extern KartDriver *ItemTracker_GetTargetKart(ItemObject *self);
 extern void ItemTracker_ReleaseLock();
 extern void ItemTracker_SetTrackPhase();
-extern void Item_AccelClampVelocity(void *, float, float);
-extern int Item_AdvanceFallingDrop(void *, float, void *, void *);
-extern int Item_CheckWallCollision();
-extern void Item_ComputeYawRelativeApproach();
-extern void Item_DecayVelocityScalar(void *, float);
 
 #include "game/clGame.h"
 

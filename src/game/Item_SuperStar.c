@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/Item.h"
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/MathLib.h"
 #include "game/types/ItemWorkCommon.h"
@@ -12,7 +13,6 @@ extern void Effect_KartOrbitSpark_Update(void);
 #include "game/DrawEffectHitFx.h"
 #endif
 extern unsigned char *DrawEffect_SpawnDirect(void (*fn)(void));
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec *)out, m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 extern float g_superStarRiseAccel;
@@ -88,15 +88,8 @@ extern void Effect_SparkSpray_PlaceChildren(unsigned char *effect, Vec pos, floa
 static inline void Effect_SparkSpray_PlaceChildren_ByValue(unsigned char *effect, Vec pos, float scale, float alpha) { Effect_SparkSpray_PlaceChildren(effect, &pos, scale, alpha); }
 #define Effect_SparkSpray_PlaceChildren Effect_SparkSpray_PlaceChildren_ByValue
 #endif
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-#ifdef __MWERKS__
-extern void Item_RenderHandheldByCharacter(ItemObject *self, Vec pos, Vec rot, int flag, float scale);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_RenderHandheldByCharacter(ItemObject *, Vec *, Vec *, int, float);
 static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *self, Vec pos, Vec rot, int flag, float scale) { Item_RenderHandheldByCharacter(self, &pos, &rot, flag, scale); }
 #define Item_RenderHandheldByCharacter Item_RenderHandheldByCharacter_ByValue
-#endif
 extern void SpriteSlot_InitNonLoop(void *slot, unsigned char id);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 #ifdef __MWERKS__

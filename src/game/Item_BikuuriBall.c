@@ -148,8 +148,8 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             sub->homing = 0;
             localVel = self->velocity;
             localPos = self->position;
-            Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self),
-                                            (float *)&localPos, (float *)&localVel);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
+                                            &localPos, &localVel);
             ItemTracker_SetTrackPhase(self, 0);
             sub->timers[1] = 5;
             break;

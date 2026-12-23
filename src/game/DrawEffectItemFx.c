@@ -1,4 +1,5 @@
 #include "game/DrawEffectAccess.h"
+#include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/types/CameraView.h"
 #include "game/types/PeriodTable.h"
@@ -18,12 +19,9 @@ static inline void SoundMgr_PlaySE_WithChannel_ByValue(int se, Vec pos, int ch) 
 #define SoundMgr_PlaySE_WithChannel SoundMgr_PlaySE_WithChannel_ByValue
 #endif
 
-extern void KartDriver_GetJoint13_WorldPos(Vec *out, void *kart);
-
-extern float KartFxParam_GetConst1p5(void *kart);
 
 
-extern float KartFxParam_GetConst1p5(void *driver);
+
 
 
 
@@ -79,23 +77,11 @@ static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec a0, float *a1, 
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
 
-#ifdef __MWERKS__
-extern float Item_ProbeForwardGroundPitch(Vec, float, float, float);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern float Item_ProbeForwardGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeForwardGroundPitch_ByValue(Vec a0, float a1, float a2, float a3) { return Item_ProbeForwardGroundPitch(&a0, a1, a2, a3); }
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
-#endif
 
-#ifdef __MWERKS__
-extern float Item_ProbeLateralGroundPitch(Vec, float, float, float);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern float Item_ProbeLateralGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec a0, float a1, float a2, float a3) { return Item_ProbeLateralGroundPitch(&a0, a1, a2, a3); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
-#endif
 
 
 
@@ -113,10 +99,6 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec a0, float a1, float
 
 
 
-#ifdef __MWERKS__
-extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float a, float b);
-#else
-#endif
 
 
 
@@ -130,29 +112,19 @@ extern double atan2(double, double);
 
 
 
-#ifdef __MWERKS__
-extern float Item_ProbeForwardGroundPitch(Vec pos, float a, float b, float c);
-#else
-#endif
 
-#ifdef __MWERKS__
-extern float Item_ProbeLateralGroundPitch(Vec pos, float a, float b, float c);
-#else
-#endif
 
 /* The item a flash tracks. */
 #include "game/types/HitItem.h"
 #include "game/VfxSlot.h"
 #include "game/ItemObjectManager.h"
 
-extern int Item_AdvanceTrackedHomingState(void *item, Vec *offset, float k);
 
 
 /* ---- Effect_KartJoint15_Res7B_Update (0x800C64A8): a column (resource
  * 0x7B) standing on the kart at the height of joint 15; it stretches
  * upwards and fades. ---- */
 
-extern float KartFxParam_GetConst1p5(void *);
 
 static inline void VfxSlot_SetRotationXYZFromVec_ByValue(void *slot, Vec rot) { VfxSlot_SetRotationXYZFromVec(slot, &rot); }
 
@@ -220,7 +192,6 @@ typedef struct { Vec v[4]; } DirTable;
 
 typedef struct { const char *name[4]; } JointTable;
 
-extern void KartDriver_GetJoint13_WorldPos(Vec *out, void *driver);
 
 
 
@@ -230,15 +201,7 @@ static inline int Flash_AnimDone(DrawEffect *self)
 }
 
 
-#ifdef __MWERKS__
-extern float Item_ProbeForwardGroundPitch(Vec pos, float a, float b, float c);
-#else
-#endif
 
-#ifdef __MWERKS__
-extern float Item_ProbeLateralGroundPitch(Vec pos, float a, float b, float c);
-#else
-#endif
 
 
 

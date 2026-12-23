@@ -33,7 +33,7 @@ void Tornado_HomingChildTick(ItemObject *self)
         work->finished = 1;
     }
     Vec3_Copy(&prev, &self->common.anchor);
-    if (Item_AdvanceTrackedHomingState(work->children[0], &self->common.anchor.x, 1.0f) != 0) {
+    if (Item_AdvanceTrackedHomingState(work->children[0], &self->common.anchor, 1.0f) != 0) {
         work->finished = 1;
     }
     Vec3_Subtract_DestFirst(&moved, &self->common.anchor, &prev);

@@ -12,6 +12,7 @@
  */
 
 #include "game/voice/RaceVoice.h"
+#include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
@@ -23,21 +24,10 @@
 #include "game/clGame.h"
 
 /* --- extern decls: callees --- */
-extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern int Item_AdvanceFallingDrop(ItemObject *self, float gravity, int *landed, float *groundY);
-extern void Item_BounceOffWall(float k1, float k2, void *self, float *normal, int se, int flag);
-extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
-extern void Item_DecayVelocityScalar(ItemObject *item, float scalar);
-extern float Item_ProbeLateralGroundPitch(float *pos, float yaw, float a, float b);
 extern void DrawEffect_ItemHitOriented_Spawn(float *pos, float *vel, int mode);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float k1, float k2, float k3, void *self, int flag);
 static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *out) { GetSpawnPosition((Vec *)out, x, y, z); }
 #define GetSpawnPosition GetSpawnPosition_Reordered
 #include "game/ItemAlias.h"
-extern int ItemCollision_Check(ItemObject *self);
-extern void Item_ComputeYawRelativeApproach(float *vel, void *target, float *pos, float *outVel);
-extern void Item_InitLaunchFromKart(float k1, float k2, void *self, float *vel);
 #include "game/KartItem.h"
 extern int SoundMgr_CountActiveSEInstances(int se);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
@@ -46,12 +36,7 @@ extern int SoundMgr_CountActiveSEInstances(int se);
 extern void SoundMgr_PlaySE_Positional(int se, float *pos, int ch);
 extern void SoundMgr_PlaySE_WithChannel(int se, float *pos, int ch);
 extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
-extern void ItemHit_Dispatch(ItemObject *self, int a, float *pos, void *target);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern int Item_AdvanceTetherToJoint13(float anchor, float k2, float k3, void *self, float *state);
-extern void Item_PrepareHitRebound(ItemObject *self, float *pos, float *vel, int *timer);
 extern void ShellPile_Spawn(void *self, void *sub);
-extern void Vec3_AddNormalizedXZ(void *self, float *a, float *b);
 
 /* --- extern decls: sdata2 float tuning bank --- */
 
@@ -90,7 +75,7 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub)
     Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(sub->target));
     switch (self->step) {
     case 0:
-        Item_PrepareHitRebound(self, &sub->vel.x, &sub->anchor.x, (int *)(&sub->timers[0]));
+        Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
         self->step = (unsigned char)self->step + 1;
         /* fallthrough */
     case 1:
@@ -98,7 +83,7 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub)
     }
     if (sub->timers[0] == 0) {
         if (sub->u00.directHit != 0) {
-            ItemHit_Dispatch(self, 0, &self->position.x, sub->target);
+            ItemHit_Dispatch(self, 0, &self->position, sub->target);
         }
         ShellPile_Spawn(self, sub);
         self->sprite.animated = 0;
@@ -106,7 +91,7 @@ static void EggItem_ReboundHit(ItemObject *self, ItemWorkCommon *sub)
         self->step = 0;
     } else {
         hitVel = sub->anchor;
-        Vec3_AddNormalizedXZ(self, &sub->vel.x, (float *)&hitVel);
+        Vec3_AddNormalizedXZ(self, &sub->vel, &hitVel);
         Vec3_Add_DestFirst(&self->position, &kartPos, &sub->vel);
         Item_DecayVelocityScalar(self, 3.0f);
         self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);
@@ -153,15 +138,15 @@ void EggItem_OnGroundDriftTick_3B3C(ItemObject *self, ItemWorkCommon *sub)
     self->rotation.y =
         AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
     Item_DecayVelocityScalar(self, 3.0f);
-    if (Item_CheckWallCollision(self, (float *)&wallResult, 0) != 0) {
+    if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
         wallVec = wallResult;
-        Item_BounceOffWall(0.5f, 0.0f, self, (float *)&wallVec, 0, 0);
+        Item_BounceOffWall(0.5f, 0.0f, self, &wallVec, 0, 0);
     }
     FAbs_FloatAsDouble(BuildOrientationFromYaw(self->rotation.x));
     if (Item_AdvanceFallingDrop(self, 3.0f, &landed, &groundY) != 0 && landed != 0) {
         self->velocity.y *= -0.1f;
         probePos = self->position;
-        pitch = Item_ProbeLateralGroundPitch((float *)&probePos, self->rotation.y, 5.0f,
+        pitch = Item_ProbeLateralGroundPitch(&probePos, self->rotation.y, 5.0f,
                                              self->position.y - groundY);
         if (0.26179934f < FAbs_FloatAsDouble(pitch)) {
             if (0.0f < pitch) {
@@ -228,7 +213,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
                 self->sprite.animated = 1;
                 sub->launch = 0;
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
-                Item_InitLaunchFromKart(5.0f, (-0.17453289f), self, &sub->anchor.x);
+                Item_InitLaunchFromKart(5.0f, (-0.17453289f), self, &sub->anchor);
                 self->step = (unsigned char)self->step + 1;
                 self->subStep = 0;
                 return;
@@ -297,8 +282,8 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             localVel = self->velocity;
             localPos = self->position;
-            Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self),
-                                            (float *)&localPos, (float *)&localVel);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
+                                            &localPos, &localVel);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             sub->timers[2] = 5;
@@ -330,13 +315,13 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
             self->mode = 4;
             return;
         }
-        if (Item_CheckWallCollision(self, (float *)&wallResult, 0) != 0) {
+        if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
             if (sub->u00.directHit != 0) {
                 sub->u00.directHit = sub->u00.directHit - 1;
             }
             if (sub->u00.directHit != 0) {
                 wallVec = wallResult;
-                Item_BounceOffWall(0.5f, 0.0f, self, (float *)&wallVec, 0xcb, 3);
+                Item_BounceOffWall(0.5f, 0.0f, self, &wallVec, 0xcb, 3);
             } else {
                 ItemTracker_ReleaseLock(self);
                 self->hitState = 0;
@@ -360,7 +345,7 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
                 }
                 self->velocity.y *= -0.1f;
                 probePos = self->position;
-                pitch = Item_ProbeLateralGroundPitch((float *)&probePos, self->rotation.y, 5.0f,
+                pitch = Item_ProbeLateralGroundPitch(&probePos, self->rotation.y, 5.0f,
                                                      self->position.y - groundY);
                 if (0.26179934f < FAbs_FloatAsDouble(pitch)) {
                     if (0.0f < pitch) {

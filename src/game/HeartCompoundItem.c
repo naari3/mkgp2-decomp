@@ -9,6 +9,7 @@
  */
 
 #include "game/types/DrawEffect.h"
+#include "game/Item.h"
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/MathLib.h"
 #include "game/types/ItemObject.h"
@@ -23,19 +24,10 @@ typedef float Mtx34[3][4];
 
 extern DrawEffect *DrawEffect_SpawnDirect(void *callback);
 extern void Effect_CompoundRing_PlaceChildren(unsigned char *ring, Mtx34 *m, float yaw, float scale, float alpha);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern double sin(double x);
 #include "game/clGame.h"
-extern void Item_DecayVelocityScalar(ItemObject *item, float k);
-#ifdef __MWERKS__
-extern void Item_RenderHandheldByCharacter(ItemObject *item, Vec ofs, Vec rot, int flag, float scale);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_RenderHandheldByCharacter(ItemObject *, Vec *, Vec *, int, float);
 static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *item, Vec ofs, Vec rot, int flag, float scale) { Item_RenderHandheldByCharacter(item, &ofs, &rot, flag, scale); }
 #define Item_RenderHandheldByCharacter Item_RenderHandheldByCharacter_ByValue
-#endif
-extern void KartDriver_CancelItem(void *kart);
 extern void JointByName_GetLocalMatrix4x3(Mtx34 *out, void *slot, const char *name);
 static inline void Mtx44_TransformVec3_ByValue(void *out, Mtx44 m, Vec v) { Mtx44_TransformVec3((Vec *)out, (float (*)[4])m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue

@@ -1,5 +1,6 @@
 /* ---- Item_GunyaGummi.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
@@ -13,10 +14,8 @@
 #include "game/clGame.h"
 
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outY, int a);
-extern void Item_DecayVelocityScalar(void *, float k);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, void *src);
 
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 
 static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *sub)
 {
@@ -107,16 +106,12 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
     DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
 }
 
-extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
-extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
 #include "game/DrawEffectHitFx.h"
 extern unsigned char *DrawEffect_SpawnDirect(void (*fn)(void));
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int id, void *, int a);
-extern void Vec3_AddNormalizedXZ(ItemObject *self, void *a, Vec *b);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 
 void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub)
 {
@@ -180,14 +175,10 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub)
 }
 
 extern double sin(double);
-extern int ItemCollision_Check(void *);
 /* the call sites that pass the position by value; the parameter is laid out like the argument copy */
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *y, int n) { return ItemObject_GetGroundTypeAt(&pos, y, n); }
-extern void Item_BounceOffWall(float k1, float k2, void *, void *n, int se, int flag);
 /* by-value call sites; the parameter is laid out like the argument copy */
 static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
-extern int Item_CheckWallCollision(void *, void *, int flag);
-extern void Item_ComputeYawRelativeApproach(void *, void *target, void *pos, void *v);
 /* by-value call sites; the parameter is laid out like the argument copy */
 static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
 
@@ -275,10 +266,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
     }
 }
 
-extern void Item_HomingScanAndSteer(void *self, float *heading, int flag);
-extern void Item_AccelClampVelocity(void *self, float accel, float maxv);
 #include "game/ItemAlias.h"
-extern int Item_AdvanceProjectileSimple(float k1, float k2, void *self, float *anchor);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
 
@@ -342,8 +330,8 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
         sub->approach = 0;
         localVel = self->velocity;
         localPos = self->position;
-        Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self),
-                                        (float *)&localPos, (float *)&localVel);
+        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
+                                        &localPos, &localVel);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;
@@ -375,11 +363,11 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
         self->mode = 6;
         return;
     }
-    if (Item_CheckWallCollision(self, (float *)&wallResult, 0) != 0) {
+    if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         wallVec = wallResult;
-        Item_BounceOffWall(0.05f, 2.0f, self, (float *)&wallVec, 0xcb, 2);
+        Item_BounceOffWall(0.05f, 2.0f, self, &wallVec, 0xcb, 2);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
         sePos2 = self->position;
         SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos2, 0);
@@ -428,9 +416,6 @@ AnimEntry g_gunyaGummiHeldAnim[7] = {
 typedef float Mtx44[4][4];
 
 #include "game/AnimState.h"
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
-extern void Item_InitLaunchFromKart(float speed, float b, ItemObject *self, void *pos);
 #include "game/Mtx_TransposeToMtx44.h"
 
 void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
@@ -501,8 +486,6 @@ extern void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *w);
 extern void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w);
 extern void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *w);
 extern void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *w);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(void *self);
 
 void Item_Tick_GunyaGummi(ItemObject *self)
