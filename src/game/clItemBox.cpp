@@ -195,11 +195,10 @@ extern void Object_SetJObjPositionXYZ(void *object, float x, float y, float z);
 extern void Object_SetJObjRotationY(void *object, float y);
 }
 
-static inline void clItemBox_DrawModel(clItemBox *self)
-{
-    Object_SetColorAlphaOnly(g_itemBoxModel, self->scale, 0);
-    Object_SetJObjPositionXYZ(g_itemBoxModel, self->position.x, 8.0f + self->position.y, self->position.z);
-    Object_SetJObjRotationY(g_itemBoxModel, 0.017453292519943295 * (360.0f * self->rotation));
+inline void clItemBox::DrawModel() {
+    Object_SetColorAlphaOnly(g_itemBoxModel, this->scale, 0);
+    Object_SetJObjPositionXYZ(g_itemBoxModel, this->position.x, 8.0f + this->position.y, this->position.z);
+    Object_SetJObjRotationY(g_itemBoxModel, 0.017453292519943295 * (360.0f * this->rotation));
     if (g_itemBoxBoundChannel == 0) {
         g_itemBoxChannelA->PushTransform(g_itemBoxModel->GetJObjLocalMatrix());
     } else {
@@ -224,7 +223,7 @@ void clItemBox::Draw()
     if (!Cull_SphereVisibleEx(&position, &view, 15.0f) || view.z < -2000.0f) {
         return;
     }
-    clItemBox_DrawModel(this);
+    DrawModel();
 }
 
 /* clItemBox_TransitionToDebris (0x8005EA94): the item box was hit.  Switch to

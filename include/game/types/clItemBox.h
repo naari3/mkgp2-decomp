@@ -49,6 +49,9 @@ struct clItemBox {
 #endif
     bool IsPickedUp();
     void ResetTimer();
+#ifdef __cplusplus
+    void DrawModel();
+#endif
 };
 
 #endif /* GAME_TYPES_CLITEMBOX_H */
