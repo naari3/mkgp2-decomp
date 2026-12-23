@@ -1,4 +1,5 @@
 #include "game/types/c_region.h"
+#include "game/GameIds.h"
 C_REGION_BEGIN
 /*
  * 0x8014219C..0x8014388C: podium pose effect. A camera fly-in over a stage
@@ -535,7 +536,7 @@ void clCSPartsPlatform::Update() {
                 if (c->frame >= 180.0f) {
                     c->frame = 120.0f;
                 }
-            } else if (c->kind == 11 || c->kind == 12) {
+            } else if (c->kind == CHARA_WALUIGI || c->kind == CHARA_MAMETCH) {
                 if (c->frame >= 60.0f) {
                     c->frame = 0.0f;
                 }
