@@ -47,7 +47,7 @@ void CoinRows_DrawTimed(void);
 
 #include "game/types/GXChannel.h"
 
-extern "C" int GXChannel_PushTransform(GXChannel *ch, float (*m)[4]);
+#include "game/extlib.h"
 
 static inline HSD_JObj *JObjNext(HSD_JObj *j)
 {
