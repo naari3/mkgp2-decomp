@@ -1467,6 +1467,18 @@ constructs and destroys this map; the object must be 0x10 bytes
 (count, header pointer, comparator byte, leftmost... see AssocTree's old
 layout: 4 words) so that clNormal3DNodeManager keeps its 0x24 bytes.
 
+## clObjCollChecker and TextRow use std::vector (12-23, fable thread)
+
+`include/game/types/clObjCollChecker.h` no longer defines PtrVecData,
+PtrVecBase and PtrVec; `clObjCollChecker::lists` is
+`std::vector<CollisionObject *> lists[2]`. `include/game/types/TextRow.h`
+has `std::vector<TextManager *> sprites` (was `PtrVec<TextManager *>`).
+Both headers include `<vector>`. No symbol changed: `__dt__6PtrVecFv`,
+`__ct__6PtrVecFv` and `erase__6PtrVecFPP15CollisionObject` keep their
+names in symbols.txt and are mapped from the std names in
+tools/extab_user_renames.json. clObjCollChecker.cpp and
+clCSScenePlayDemo.cpp are built with the MSL include path now.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX

@@ -6573,6 +6573,36 @@ literals. Writing them as literals (26 labels, values from the image:
   the pools of the eight other users in one landing, because the weak
   copies put the literals into every user's pool.
 
+## clObjCollChecker and TextRow: two more PtrVec stand-ins are std::vector (12-23)
+
+- `clObjCollChecker::lists` is `std::vector<CollisionObject *> lists[2]`
+  and `TextRow::sprites` (clCpop.cpp) is `std::vector<TextManager *>`; the
+  hand-written PtrVecData / PtrVecBase / PtrVec of clObjCollChecker.h, its
+  `PtrVec::PtrVec()` and `PtrVec::erase` (a hand copy of
+  `__vector_pod<unsigned long>::erase`) are gone. Every function kept its
+  size. `push_back` is the old `PtrVec_InsertFill(v, end(), 1, &x)`.
+- clObjCollChecker.cpp needs `-sym on`, and the reason is worth knowing:
+  std::vector has no destructor of its own, so `~vector` is implicit and an
+  implicit function joins the .text of the function generated before it
+  (here ~clObjCollChecker, in the middle of the file), while `vector() {}`
+  is written in `<vector>` and goes to that file's .text behind all of the
+  unit's functions, followed by erase. An image with the vector destructor
+  among the unit's functions and the vector constructor at the end is a
+  `-sym on` unit; without the flag the constructor follows its first user.
+- Units that include a header which starts to include `<vector>` get other
+  `@N` numbers: `python3 -I tools/fix_at_keys.py --place HEAD <src>` for
+  each (it compares with the committed build; run it BEFORE
+  extab_renumber touches the block, or restore the block from HEAD first),
+  then `extab_renumber.py --write`. Here: TaMode_FrameUpdate,
+  RaceScene_RenderPass, RivalRun, ThinkBoxCreate, clGameBattle,
+  clCSScenePlayDemo (now an MslObject).
+- Again: never run sed on configure.py with a pattern that does not name
+  the unit. One such line took `-inline deferred` away from clYokome and
+  clFloatCntScheduler and showed up as shifted pools two units further on.
+- Left: `include/game/types/PtrVec.h` is still used by
+  include/game/anon_8021BC44Types.h (the AccoladeTA side, which waits for
+  the user).
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
