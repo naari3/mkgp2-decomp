@@ -107,7 +107,7 @@ static const float kItemY[5] = {154.0f, 185.0f, 216.0f, 247.0f, 278.0f};
 static const Vec2 kCharaGrpPos[11] = {{320.0f, 250.0f}, {320.0f, 250.0f}, {173.0f, 146.0f}, {471.0f, 146.0f}, {173.0f, 208.0f}, {471.0f, 208.0f}, {173.0f, 271.0f}, {471.0f, 271.0f}, {-640.0f, -480.0f}, {-640.0f, -480.0f}, {-640.0f, -480.0f}};
 static const Vec2 kCharaTextPos[8] = {{398.0f, 100.0f}, {33.0f, 99.0f}, {455.0f, 104.0f}, {296.0f, 103.0f}, {125.0f, 328.0f}, {325.0f, 332.0f}, {325.0f, 354.0f}, {325.0f, 376.0f}};
 static const int kCharaFrames[2][6][2] = {{{0x00001D23, 0x00001D24}, {0x00001D27, 0x00001ECD}, {0x00001D2F, 0x00001ECD}, {0x00001D2C, 0x00001ECD}, {0x00001D2D, 0x00001ECD}, {0x00001D26, 0x00001ECD}}, {{0x00001D2E, 0x00001ECD}, {0x00001D28, 0x00001ECD}, {0x00001D25, 0x00001D2B}, {0x00001D29, 0x00001ECD}, {0x00001D2A, 0x00001ECD}, {0x00001ECD, 0x00001ECD}}};
-static const int kCharaGroups[2][6] = {{0x00000000, 0x00000003, 0x00000004, 0x00000005, 0x00000002, 0x0000000B}, {0x00000006, 0x00000007, 0x00000008, 0x0000000A, 0x0000000C, 0xFFFFFFFF}};
+static const int kCharaGroups[2][6] = { { 0, 3, 4, 5, 2, 11 }, { 6, 7, 8, 10, 12, -1 } };
 static const float kCharaY[3] = {146.0f, 208.0f, 271.0f};
 static const int kCharaParams[5] = {0x000013B9, 0x000013BA, 0x000013BB, 0x000013BC, 0x000013BD};
 static const Vec2 kGPGrpPos[9] = {{320.0f, 250.0f}, {176.0f, 160.0f}, {465.0f, 160.0f}, {176.0f, 228.0f}, {465.0f, 228.0f}, {176.0f, 296.0f}, {465.0f, 296.0f}, {176.0f, 364.0f}, {465.0f, 364.0f}};
@@ -695,7 +695,7 @@ clFlowCCCharaItem::~clFlowCCCharaItem() {
         for (int id = 0x1ECD; id <= 0x23CD; id += 2) ReleaseResource(id);
     }
     for (int i = 0; i < 6; i++) {
-        if ((int)kCharaGroups[which][i] == -1) {
+        if (kCharaGroups[which][i] == -1) {
             ReleaseResource((short)Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(pd, ItemUnlock_Get(0, 0)), 0));
         } else {
             for (int j = 0; j < 5; j++) {
