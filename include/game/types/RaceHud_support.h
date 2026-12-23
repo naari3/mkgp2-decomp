@@ -73,7 +73,6 @@ extern "C" void ChallengeResultHud_Update(struct HudResSet *set);
 #else
 void ChallengeResultHud_Update(struct HudResSet *o);
 #endif
-void clCSResultGP_DrawModels(class clCSResultGP *self);
 void clCSResultGP_Load(void);
 
 }

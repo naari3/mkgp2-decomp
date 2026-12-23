@@ -10,7 +10,7 @@
  * the end of the pool as in the target. */
 #define DEMO_SCENE_INLINE_DTOR
 #include "game/miyazakishare/DListUtil.h"
-#include "game/DemoVfx.h"
+#include "game/types/DemoVfx.h"
 #include "game/GameIds.h"
 #include "game/clsound/ClSound.h"
 #include "game/ChallengeDemoPrivate.h"
@@ -295,7 +295,7 @@ int clCGameDemoKP::Update() {
     CObj_GetInterest(scene, &target);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(eye, target);
-    DemoVfx_Update(vfx);
+    vfx->Update();
     if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x400)) {
         return 0xF;
     }
@@ -315,7 +315,7 @@ void clCGameDemoKP::Draw()
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
         Object_RenderJObjTree(effect, 7);
-        DemoVfx_Draw(vfx);
+        vfx->Draw();
         clDrawMan_EndFrame_NoOp(GetDrawMan());
         clDrawMan_Buckets_Dispatch(GetDrawMan());
         unsigned char alpha = 0;
