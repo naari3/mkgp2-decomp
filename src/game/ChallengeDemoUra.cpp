@@ -12,7 +12,7 @@ extern const char *g_roboMarioWFile;
 extern const char *g_challengeMapFile;
 extern const char *g_challengeDemoRLPlayerJoint;
 void TireEffect_ResetSpin(TornadoEffect *t, float a, float b);
-void TornadoEffect_SetColorPairC8CC(TornadoEffect *t, int a, int b);
+void TornadoEffect_SetTerrainTypes(TornadoEffect *t, int a, int b);
 }
 
 extern "C" {
@@ -65,12 +65,12 @@ clCGameDemoRB::clCGameDemoRB() {
     scene = new clACamera(g_challengeMapFile, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new clNormal3D(g_challengeMapFile, 0);
-    clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 1, 0.0f);
     TireEffect_ResetSpin(tornado, 0.0f, 1.0f);
-    TornadoEffect_SetColorPairC8CC(tornado, 1, 1);
+    TornadoEffect_SetTerrainTypes(tornado, 1, 1);
     joint = ResolveJointByName(normal, g_challengeDemoRLPlayerJoint);
     ProcessSystemTick(0);
     if (IsUraCourseFromSubMode() == 0) {
@@ -78,7 +78,7 @@ clCGameDemoRB::clCGameDemoRB() {
     } else {
         obj = new clNormal3D(g_roboMarioWFile, 0);
     }
-    clNormal3D_SetScale(obj, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(obj, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     g_raceCamera = 0;
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
@@ -116,7 +116,7 @@ int clCGameDemoRB::Update() {
             return 0xF;
         }
     }
-    Object_SetField8_AndDirty(normal, time);
+    Object_SetAnimFrame(normal, time);
     clNormal3D_Exec(normal);
     {
         clACamera *s = scene;
@@ -127,7 +127,7 @@ int clCGameDemoRB::Update() {
         }
     }
     scene->Tick(-1.0f);
-    Object_SetField8_AndDirty(obj, time);
+    Object_SetAnimFrame(obj, time);
     clNormal3D_Exec(obj);
     Vec prev;
     prev.x = matrix[0][3];

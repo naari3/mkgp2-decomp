@@ -4142,6 +4142,21 @@ confirmed by a landed unit: none of the four passes the next check.
   CardBuy's constructor) has to come before 20.0f, and CardEntry's
   constructor reads 213, 426, 193, 346, 290, 0.5, 100, 126, `"'"`, 160, 152 in
   the target against 213, 290, 426, 0.5, 100, 126, `"'"`, 193, 160, 152 built.
+  SpritePair's constructor (expanded into clFlowCard's) holds 193/450 and
+  346/454, but the target pools them apart: 450 alone at 0x806D9A48, 454
+  inside NameEntry's constructor group, 193 and 346 inside CardEntry's
+  constructor group. No real function generates only 450 that early; left
+  as is (no helpers added just for the order).
+- clMnCardT01 and CardCreditFlow (12-23, after fable's ChoicePanel move;
+  CardCreditFlow with `--lo 0x806DBE08` for the six popup_tables.h strings)
+  fail the same way. Both constructors place the coin mark with the same
+  numbers: SetFrontPos(346, 454), SetFrontHandlePos(400, 450),
+  SetBackPos(193, 450), SetBackHandlePos(244, 450). Only the constructor
+  reads them in the target, yet the pool holds 244, 450, 400 at its very
+  front and 193, 346, 454 after Select's int-to-float double. That needs two
+  generated-and-dropped bodies with those calls; no shared header or other
+  unit has such a function (the other mark users, FlowCardCheck,
+  clCSSceneNextRaceBT, use other positions), so both stay in autodata.
 
 ## Class names left in a string pool: three real causes (12-22)
 
@@ -4432,18 +4447,18 @@ deferred unit with `-sym on` whose coin class is an inline class in a header:
     "clCGameCoinBase", "clCGameKPCoin", "clACamera", "clCamera" end the
     .rodata as in the target and both invented CheckType functions and the
     two name arrays go.
-  - Left (extab_order entry stays, marked in the source): the target
-    generates coins' Draw, DrawRace, Draw; this form gives DrawRace, coins'
-    Draw, Draw. Tried: DrawRace inline (Draw, coins' Draw, DrawRace), Draw
-    inline, Draw last, base-typed pointer. Something generated in front of
-    DrawRace would have to name the coins' Draw; a function the link drops
-    could do that but nothing shows what it was.
-  - tools/postprocess_sdata2.py and the `@N` hand keys depend on the number
-    of anonymous objects compiled before them: a class added to a shared
-    header renumbers every unit that compiles it (MR's keys moved by 50
-    when DK's class got its `CGAMECOIN_DK` guard). After touching
-    CGameCoin.hpp rebuild and compare, and remap by (section, size) with
-    `objdump -t build/own_pool/game__<unit>.o`.
+  - Solved 12-23 (the extab_order entry is gone): the target generates
+    coins' Draw, DrawRace, Draw where the plain form gives DrawRace, coins'
+    Draw, Draw. The text sections tell why. Under `-sym on` the sections
+    come in the order of their first generated function, and the image has
+    this file's text in front of the coin header's although a function of
+    the header is generated first. So a function of this file was generated
+    before the coins' Draw, named it, and is not in the image: one more
+    function read after DrawRace that the linker dropped. With such a
+    function at the end of the file (clCGameKP_DrawDefeat, marked ASSUMED
+    under the 12-02 dead-stripped rule; its body is not known) the order is
+    the target's. The check for other units: a header function that leads
+    the tables while its section does not lead the text.
 
 ## Inlining pragmas that are a unit setting; thunk and __sinit behind a header function (12-22)
 
@@ -5095,6 +5110,44 @@ and `python3 -I tools/inltrace.py UNIT AUTOINL`:
   (clCSSceneAttract) 5 statements, estimate 21, its constructor 97
   statements. Each needs either more than 30 statements or inline callees
   worth the difference to 512.
+
+## KartMovement without the size knob: three near misses (12-23)
+
+Trial kept in `docs/wip/kartmovement_header_trial/` (four headers for the
+vector, matrix, speed curve and curve functions, a patch that moves the
+bodies out of KartMovement.cpp and builds the unit with `-inline noauto
+-sym on` and no `inline_max_size`). It compiles and gives the target's
+function order, but three sizes are off, each by a few estimate points:
+
+- PhysicsStep: the limit falls to 128 by itself (total 5128 against 7000),
+  which keeps the seven header functions the target calls out of line (130
+  to 145 each). But `Car_Vec3CrossInPlace` is 107 and is expanded where the
+  target calls it, and our own helpers ProjectOntoGround (133) and ApplyLift
+  (130) stop being expanded. Writing the helpers into the body adds 263,
+  far from the 1900 a limit of 64 would need. So Cross has to be above 128
+  in the original (more inline calls inside, a temporary with a
+  constructor), and the helpers are part of the body or below 128.
+- ApplyYaw: `Turn` is 517 against 512 and is not expanded. Written into the
+  body it is expanded code of 1384 bytes against 1400 (the comment at Turn
+  already says it must be one inline). Five points less are needed: Turn's
+  callees are Multiply 225, IdentityUnrolled 127, QSet 35, four accessors
+  5 to 7 each.
+- Curves: Curve_EvalCatmullRom is 471, the lookups 491 and 513, so
+  UpdateSpeedCap swallows one lookup and that lookup the curve. The target
+  expands none: the curve functions must be above 512. Accessors on the key
+  type (`Key()`, `Value()`) give 514 and the right calls, but 64 words of
+  the curve function change; weight functions (`HeadW0(u, u2)`), a blend
+  function taking the values, `Sq`/`Cube` and a parameter helper each move
+  the estimate (496 to 519) and each changes the float register order.
+
+What to try next: the real `sqrtf` inline in Length and Normalize (they are
+written out with `__frsqrte` now), a cross product through a temporary
+vector, and a quaternion-to-matrix inline that leaves Turn smaller. A weak
+function in its own `.text` section cannot be read from `objdump -d` by
+its label: every such section starts at 0, and objdump prints the first
+symbol at that address, which is another function. Cut the bytes out by
+symbol and section index and disassemble them as a raw binary
+(`objdump -D -b binary -m powerpc -EB`).
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 

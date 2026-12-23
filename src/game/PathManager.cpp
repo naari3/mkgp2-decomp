@@ -428,7 +428,7 @@ int PathManager_UpdateAll(UpdateManager *self)
                         CoinJumpFlasher_SetArmed(e->item,0);
                         CoinEvent_PlayResultSE(e->item,e->rank);
                     }
-                    KartItem_SetByte2b8(e->kart,1);
+                    KartItem_SetGoalReached(e->kart,1);
                 } else if (e->kart->slot >= 0 && e->kart->slot <= 3 && e->lap-1 == self->bonusLap) {
                     if (IsTimerModeEnabled() == 1) g_raceTimeRemaining += g_lapBonusTimeDelta;
                     self->bonusLap++;
@@ -563,7 +563,7 @@ void Path_ResetCursorForKart(PathManager *self, int kart)
  * (first free one when slot == -1) for a car and reset its progress.
  * The free-slot search is a plain loop; mwcc fully unrolls it. */
 
-void KartItem_SetField2ac(void *kart, int slot);
+void KartItem_SetParticipantIndex(void *kart, int slot);
 
 int PathManager_RegisterCarObject(PathManager *self, float *px, float *py, float *pz, void *obj,
                                   void *kart, int slot)
@@ -624,7 +624,7 @@ int PathManager_RegisterCarObject(PathManager *self, float *px, float *py, float
     e->lapTimes[8] = 0.0f;
     e->lapTimes[9] = 0.0f;
     if (kart != 0) {
-        KartItem_SetField2ac(kart, slot);
+        KartItem_SetParticipantIndex(kart, slot);
     }
     return slot;
 }

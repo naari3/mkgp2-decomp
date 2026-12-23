@@ -125,7 +125,7 @@ static inline void NokoNoko_TurnBack(NokoNoko *n) {
 
 extern struct clNormal3D *g_nokonokoModels[];
 extern unsigned char Cull_SphereVisible(Vec *pos, float r);
-extern void Object_SetField8_AndDirty(void *obj, float v);
+extern void Object_SetAnimFrame(void *obj, float v);
 extern void clNormal3D_Exec(void *obj);
 extern void *Archive_GetRootJObj(void *obj);
 extern void ObjectTree_BlendOrCopy_Timed(void *obj, void *src, void *dst, float t, void *base);
@@ -145,10 +145,10 @@ static void NokoNoko_Draw(NokoNoko *n) {
     if (!Cull_SphereVisible(&n->pos, 15.0f)) {
         return;
     }
-    Object_SetField8_AndDirty(g_nokonokoModels[n->model], n->frame);
+    Object_SetAnimFrame(g_nokonokoModels[n->model], n->frame);
     clNormal3D_Exec(g_nokonokoModels[n->model]);
     if (n->model2 != -1) {
-        Object_SetField8_AndDirty(g_nokonokoModels[n->model2], n->frame2);
+        Object_SetAnimFrame(g_nokonokoModels[n->model2], n->frame2);
         clNormal3D_Exec(g_nokonokoModels[n->model2]);
         ObjectTree_BlendOrCopy_Timed(g_nokonokoModels[n->model], Archive_GetRootJObj(g_nokonokoModels[n->model2]), Archive_GetRootJObj(g_nokonokoModels[n->model]), n->blend, Archive_GetRootJObj(g_nokonokoModels[n->model]));
     }
@@ -615,7 +615,7 @@ extern SpawnRow g_nokoNokoSpawnTable[];
 extern float g_nokoNokoSpeedScale, g_nokonokoHitRadius;
 unsigned int OSGetTick(void);
 unsigned char IsSpawnTableTerminator(const SpawnRow *);
-int clNormal3D_SetScale(clNormal3D *, float, unsigned int, float, float, float);
+int clNormal3D_SetAnimLoop(clNormal3D *, float, unsigned int, float, float, float);
 void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
 }
 static inline void DestroyNormals() {
@@ -648,16 +648,16 @@ extern "C" void NokoNoko_Init(float value) {
     g_nokonokoHitRadius = 0.0f;
     g_nokonokoRandIndex = seconds % 64;
     g_nokonokoModels[0] = new clNormal3D(g_nokoNokoAnimFiles[0], 0);
-    clNormal3D_SetScale(g_nokonokoModels[0], 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(g_nokonokoModels[0], 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetJObjScaleXYZ(g_nokonokoModels[0], 1.7f, 1.7f, 1.7f);
     g_nokonokoModels[1] = new clNormal3D(g_nokoNokoAnimFiles[1], 0);
-    clNormal3D_SetScale(g_nokonokoModels[1], 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(g_nokonokoModels[1], 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetJObjScaleXYZ(g_nokonokoModels[1], 1.7f, 1.7f, 1.7f);
     g_nokonokoModels[2] = new clNormal3D(g_nokoNokoAnimFiles[2], 0);
-    clNormal3D_SetScale(g_nokonokoModels[2], 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(g_nokonokoModels[2], 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetJObjScaleXYZ(g_nokonokoModels[2], 1.7f, 1.7f, 1.7f);
     g_nokonokoModels[3] = new clNormal3D(g_nokoNokoAnimFiles[3], 1);
-    clNormal3D_SetScale(g_nokonokoModels[3], 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(g_nokonokoModels[3], 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetJObjScaleXYZ(g_nokonokoModels[3], 1.7f, 1.7f, 1.7f);
     NokoNoko *tail = 0;
     for (SpawnRow *row = g_nokoNokoSpawnTable; !IsSpawnTableTerminator(row); ++row) {

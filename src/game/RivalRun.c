@@ -683,7 +683,7 @@ void clCGameRB::Draw() {
             KartItem_RenderPipelinedWithEffects(car, 0);
             Object_RenderJObjIfWithinRange(lakitu);
             CourseEnvironment_RenderObjects_Timed(environment);
-            Subsystem36c_DispatchPass2_Timed(environment);
+            CourseEnvironment_RenderSubsystemPass2_Timed(environment);
             KartItem_RenderPipelinedWithEffects(((RRRival *)rival)->car, 0);
             ItemObjectManager_Render();
             clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
@@ -691,7 +691,7 @@ void clCGameRB::Draw() {
             DrawEffect_TickAndCull();
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
-            Subsystem36c_DispatchPass4_Timed(environment);
+            CourseEnvironment_RenderSubsystemPass4_Timed(environment);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 6);

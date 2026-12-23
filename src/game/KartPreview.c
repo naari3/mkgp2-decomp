@@ -32,7 +32,7 @@ extern RenderTargetHolder *PreviewLight_Get(void);
 extern void __ct__10clNormal3DFPCcUc(void *self, const char *name, int flags);
 extern int clNormal3D_Exec(void *obj);
 extern void clNormal3D_SetFlags(void *obj, unsigned int set, unsigned int clear);
-extern int clNormal3D_SetScale(void *obj, float frame, void *anim, float a, float b, float c);
+extern int clNormal3D_SetAnimLoop(void *obj, float frame, void *anim, float a, float b, float c);
 }
 
 #include "game/types/clNormal3D.h"
@@ -233,7 +233,7 @@ extern "C" int clCSModel_SetScreenScale(clCSModel *p, float sx, float sy) {
     if (p->model == 0) {
         return 0;
     } else {
-        return clNormal3D_SetScale(p->model, sx, 0, sy, 0.0f, 0.0f);
+        return clNormal3D_SetAnimLoop(p->model, sx, 0, sy, 0.0f, 0.0f);
     }
 }
 
@@ -569,12 +569,12 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         kart = new clNormal3D((char *)km->full, flag);
         driver = new clNormal3D((const char *)cd->driver_model, flag);
         obj10 = new clNormal3D((const char *)cd->kart_model, 0);
-        clNormal3D_SetScale(driver, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+        clNormal3D_SetAnimLoop(driver, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         switch (chara) {
         case 3:
             jobj28 = ResolveJointByName(driver, sKPWingJoint);
             obj24 = new clNormal3D(sKPWingModel, flag);
-            clNormal3D_SetScale(obj24, 0.0f, 0, 1.0f, 0.0f, 30.0f);
+            clNormal3D_SetAnimLoop(obj24, 0.0f, 0, 1.0f, 0.0f, 30.0f);
             break;
         }
         sprintf(buf, sKPFmtHead, g_kartPreviewCharaNames[chara]);
@@ -672,7 +672,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         for (i = 0; i < 4; i++) {
             anims14[i] = new clNormal3D(((KPCharData *)cd)->anims[g_kartPreviewAnimIds[i]], 0);
         }
-        clNormal3D_SetScale(obj10, 30.0f, anims14[0], 0.0f, 0.0f, 0.0f);
+        clNormal3D_SetAnimLoop(obj10, 30.0f, anims14[0], 0.0f, 0.0f, 0.0f);
         ObjectTree_BlendOrCopy_Timed(driver, Archive_GetRootJObj(obj10), Archive_GetRootJObj(driver), 0.0f, 0);
         if (flag) {
             clNormal3D_SetFlags(kart, 0x40000000, 0);
@@ -748,7 +748,7 @@ extern "C" void clCSKartModel_Animate(clCSKartModel *p) {
         } else {
             anim = p->anims14[1];
         }
-        clNormal3D_SetScale(p->obj10, p->frame, anim, 0.0f, 0.0f, 0.0f);
+        clNormal3D_SetAnimLoop(p->obj10, p->frame, anim, 0.0f, 0.0f, 0.0f);
         ObjectTree_BlendOrCopy_Timed(p->driver, Archive_GetRootJObj(p->obj10), Archive_GetRootJObj(p->driver), 0.0f, 0);
         Object_DriveAnimMatrix(p->driver);
         if (p->obj24) {

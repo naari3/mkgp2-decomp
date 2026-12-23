@@ -24,14 +24,14 @@ static inline void FreeLeaf(void *tree, AssocNode *node)
     if (node->left) AssocTree_FreeAll(tree, node->left);
     if (node->right) AssocTree_FreeAll(tree, node->right);
     Allocator_DestroyEntry_Noop(Allocator_Identity_VoidVoid(tree), node->entry);
-    AssocTree_DeallocateNode(AssocTree_GetHeaderField4(tree), node, 1);
+    AssocTree_DeallocateNode(AssocTree_GetHeader(tree), node, 1);
 }
 static inline void FreeBranch(void *tree, AssocNode *node)
 {
     if (node->left) FreeLeaf(tree, node->left);
     if (node->right) FreeLeaf(tree, node->right);
     Allocator_Identity_VoidVoid(tree);
-    AssocTree_GetHeaderField4(tree);
+    AssocTree_GetHeader(tree);
     MemoryManager_TimedFree(node);
 }
 static inline void FreeSubtree(void *tree, AssocNode *const node)
@@ -50,7 +50,7 @@ void AssocTree_FreeAll(void *tree, AssocNode *node)
 }
 #pragma pop
 
-void *AssocTree_GetHeaderField4(void *tree)
+void *AssocTree_GetHeader(void *tree)
 {
     return &((AssocTree *)tree)->header;
 }

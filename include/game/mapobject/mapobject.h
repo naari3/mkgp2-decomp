@@ -18,7 +18,7 @@ typedef float Mtx[3][4];
 #include "game/types/clNormal3D.h"
 
 extern "C" {
-void clNormal3D_SetScale(clNormal3D *, float, int, float, float, float);
+void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *);
 HSD_JObj *ResolveJointByName(void *, const char *);
 void DebugPrintf(const char *fmt, ...);

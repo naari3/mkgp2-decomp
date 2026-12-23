@@ -138,7 +138,7 @@ static inline float Length(float value) {
 /* Matches with common-subexpression elimination off: the driver pointer is
  * kept in a local while its status pointer is re-read for the store. */
 extern "C" {
-unsigned char ItemObject_GetByteAt0xEC(void *, int);
+unsigned char ItemObject_GetWorkByte(void *, int);
 int EnemyItemTable_GetCooldown(void *, int);
 int EnemyItemTable_GetReaction(void *, int);
 void SteerMgr_ApplyItemHit(void *, int, void *);
@@ -221,8 +221,8 @@ float SteerMgr_GetScale(void *),DriveBehavior_GetSpeedFactor(void *),DriveBehavi
 int SteerMgr_GetState(void *),SteerMgr_GetPush(void *),PhysicsState_IsColliding(void *);
 void PhysicsState_SetAccel(void *,int),PhysicsState_SetBrake(void *,int);
 void PhysicsState_SetSpeedImmediate(void *,float,float),PhysicsState_AccelInterpolate(void *,float,float);
-void PhysicsState_SetField90(void *,float),PhysicsState_SetField94(void *,float);
-void PhysicsState_SetGrounded(void *,int),PhysicsState_SetFlag188(void *,int);
+void PhysicsState_SetYawBias(void *,float),PhysicsState_SetTurnStep(void *,float);
+void PhysicsState_SetGrounded(void *,int),PhysicsState_SetWarped(void *,int);
 void *WarpDashMgr_GetInstance(int);
 int WarpZone_FindContaining(void *,float,float,float);
 void WarpZone_CalcExitPosition(void *, int, float *, float *, float *, float *, float, float, float);
@@ -239,11 +239,11 @@ void CollisionObject_SetPosAndBounds(void *, const void *, const void *, float, 
 void PhysicsState_SetCollidedObject(void *,void *);
 float PhysicsState_GetSpeed(void *),PhysicsState_GetAngularVelocity(void *);
 void RenderObj_ItemStateMachine_Timed(void *,int,float,float);
-void TornadoEffect_SetScalePairB0BC(void *,float,float),TornadoEffect_SetColorPairC8CC(void *,int,int);
+void TornadoEffect_SetTireStrengthAndRate(void *,float,float),TornadoEffect_SetTerrainTypes(void *,int,int);
 unsigned char Terrain_GetGroundHeightWithPenetration(const void *,float *,void *,int *,float);
-void TornadoEffect_SetMatrixRow0_5c(void *,float,float,float),TornadoEffect_SetMatrix1c(void *,const void *),TornadoEffect_Tick(void *,int);
+void TornadoEffect_SetMatrixRow0_5c(void *,float,float,float),TornadoEffect_SetModelMatrix(void *,const void *),TornadoEffect_Tick(void *,int);
 unsigned char ShadowAreaMgr_QueryPoint(void *,float,float,float);
-void TornadoEffect_TriggerField140(void *),ItemEffectBus_TickTornadoCooldown(void *);
+void TornadoEffect_TriggerShadowArea(void *),ItemEffectBus_TickTornadoCooldown(void *);
 unsigned char EnemyParam_IsDebugTextOn(void *);
 int PhysicsState_GetPath(void *),PhysicsState_GetWaypointIndex(void *);
 #include "game/Profiler.h"
@@ -253,7 +253,7 @@ extern void *g_pathSystem;
 #include "game/PathManager.h"
 void GetStartPosition(int, float *, float *, float *);
 #include "game/Debug.h"
-void KartItem_SetField2ac(KartDriver *, int);
+void KartItem_SetParticipantIndex(KartDriver *, int);
 #include "game/clEnemyParam.h"
 int IsTimerModeEnabled();
 }
@@ -321,7 +321,7 @@ clEnemyThink::clEnemyThink(int chara, int id, int character, int arg)
         pathId = PathManager_RegisterCarObject(path, &position.x, &position.y, &position.z, 0, driver.p, -1);
         if (pathId == -1) DebugPrintf("clEnemyThink : entry error.\n");
     }
-    KartItem_SetField2ac(driver.p, pathId);
+    KartItem_SetParticipantIndex(driver.p, pathId);
     int round = g_roundIndex;
     int cup = g_cupId;
     KartTuningEntry *tuning = GetKartTuningEntry(GetEnemyParam(), cup, round, id);
@@ -405,13 +405,13 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     if(scale<1.0f) PhysicsState_SetSpeedImmediate(self->run.p,self->minSpeed*scale,self->maxSpeed*scale);
     else PhysicsState_AccelInterpolate(self->run.p,self->minSpeed*scale,self->maxSpeed*scale);
     void *physics=self->run.p;
-    PhysicsState_SetField90(physics,DriveBehavior_GetSpeedScale(self->aux.p));
+    PhysicsState_SetYawBias(physics,DriveBehavior_GetSpeedScale(self->aux.p));
     physics=self->run.p;
-    PhysicsState_SetField94(physics,DriveBehavior_GetAcceleration(self->aux.p));
+    PhysicsState_SetTurnStep(physics,DriveBehavior_GetAcceleration(self->aux.p));
     int grounded=0;
     if(SteerMgr_GetState(self->steering.p)==0 && !DriveBehavior_GetWpType9Flag(self->aux.p)) grounded=1;
     PhysicsState_SetGrounded(self->run.p,grounded);
-    PhysicsState_SetFlag188(self->run.p,0);
+    PhysicsState_SetWarped(self->run.p,0);
     void *warp=WarpDashMgr_GetInstance(0);
     int zone=WarpZone_FindContaining(warp,self->position.x,self->position.y,self->position.z);
     if ((zone!=-1 && g_cupId==7) || zone==self->driver.p->a24C) {
@@ -422,7 +422,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
         PhysicsState_AddYaw(self->run.p,angle);
         PhysicsState_RenewLine(self->run.p);
         RenderObj_ToggleLapSegment(self->driver.p,-1);
-        PhysicsState_SetFlag188(self->run.p,1);
+        PhysicsState_SetWarped(self->run.p,1);
     }
     KartPhysics_UpdateSmoothing(self->run.p);
     physics=self->run.p;
@@ -504,9 +504,9 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     offset.x=offsetData->x; offset.y=offsetData->y; offset.z=offsetData->z;
     TransformOffset(&mat,&offset);
     TornadoEffect_SetMatrixRow0_5c(tornado,offset.x,offset.y,offset.z);
-    TornadoEffect_SetMatrix1c(tornado,&mat);
+    TornadoEffect_SetModelMatrix(tornado,&mat);
     TornadoEffect_Tick(self->tornado.p,6);
-    if(ShadowAreaMgr_QueryPoint(g_shadowAreaMgr,mat.m[3][0],mat.m[3][1],mat.m[3][2])==1) TornadoEffect_TriggerField140(self->tornado.p);
+    if(ShadowAreaMgr_QueryPoint(g_shadowAreaMgr,mat.m[3][0],mat.m[3][1],mat.m[3][2])==1) TornadoEffect_TriggerShadowArea(self->tornado.p);
     AI_UpdateItemEffects(self);
     ItemEffectBus_TickTornadoCooldown(bus);
     if(EnemyParam_IsDebugTextOn(GetEnemyParam())) {
@@ -696,7 +696,7 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     }
     if (item == 0x77) {
         ItemVariants variants = *(const ItemVariants *)kEnemyItemVariants;
-        item = variants.items[ItemObject_GetByteAt0xEC(itemObj, 0)];
+        item = variants.items[ItemObject_GetWorkByte(itemObj, 0)];
     }
     self->cooldown = EnemyItemTable_GetCooldown(EnemyItemTable_Get(), item);
     switch (EnemyItemTable_GetReaction(EnemyItemTable_Get(), item)) {
@@ -1044,7 +1044,7 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
  * after Respond's, as in the target. */
 static void *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat, KCVec &left, KCVec &right, KCVec &normal, float &ground, int &color) {
     void *tornado=self->tornado.p;
-    TornadoEffect_SetScalePairB0BC(tornado,0.0f,1.0f);
+    TornadoEffect_SetTireStrengthAndRate(tornado,0.0f,1.0f);
     int c0,c1; // Inline locals permit the shared zero to coalesce.
     c0=0; c1=0;
     const KCVec *coords=sKartCorners;
@@ -1070,7 +1070,7 @@ static void *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat, KCVec 
     if (Terrain_GetGroundHeightWithPenetration(&left, &ground, &normal, &color, 10.0f)) c0 = color;
 #endif
     if(Terrain_GetGroundHeightWithPenetration(&right,&ground,&normal,&color,10.0f)) c1=color;
-    TornadoEffect_SetColorPairC8CC(tornado,c0,c1);
+    TornadoEffect_SetTerrainTypes(tornado,c0,c1);
     return tornado;
 }
 

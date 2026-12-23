@@ -257,7 +257,7 @@ void SoundCtrl_SetVolume(KartAudioChannel *self, float volume) {
 /* Change the channel's engine state; leaving state 0 or 1 stops that
  * state's looping SE. */
 
-void KartAudioChannel_Set24WithSeStop(KartAudioChannel *self, int state)
+void KartAudioChannel_SetMode(KartAudioChannel *self, int state)
 {
     if (self->mode != state) {
         switch (self->mode) {

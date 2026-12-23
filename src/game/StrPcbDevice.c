@@ -23,10 +23,10 @@ static inline void StrPcb_SetCommError(StrPcbCmd *pcb)
     pcb->stickyError5C = 1;
     pcb->state20 = 4;
 }
-static inline void StrPcb_SetCommand2F(StrPcbCmd *pcb, u8 value)
+static inline void StrPcb_SetVibrationLevelInline(StrPcbCmd *pcb, u8 value)
 {
     pcb->dirty18 = 1;
-    pcb->command2F = value;
+    pcb->vibrationLevel = value;
 }
 static inline void StrPcb_SendPacket(StrPcbCmd *pcb, u8 *data, int len)
 {
@@ -171,17 +171,17 @@ void StrPcb_ClearStatusBits(StrPcbCmd *pcb, u8 bits);
 
 void StrPcb_SetStatusBits(StrPcbCmd *pcb, u8 bits, u8 force);
 
-void StrPcb_SetTimer3c40(StrPcbCmd *pcb, float time, int mode);
+void StrPcb_StartPulse(StrPcbCmd *pcb, float time, int mode);
 
-void StrPcb_SetTimer3034_38(StrPcbCmd *pcb, int value34, int value38, float time);
+void StrPcb_StartShake(StrPcbCmd *pcb, int shakeFrames, int shakePeriod, float time);
 
-void StrPcb_SetCmdByte2f(StrPcbCmd *pcb, u8 value);
+void StrPcb_SetVibrationLevel(StrPcbCmd *pcb, u8 value);
 
-void StrPcb_SetCmdByte2e(StrPcbCmd *pcb, u8 value);
+void StrPcb_SetDamperLevel(StrPcbCmd *pcb, u8 value);
 
-void StrPcb_SetCmdByte2d(StrPcbCmd *pcb, u8 value);
+void StrPcb_SetForceLevel(StrPcbCmd *pcb, u8 value);
 
-void StrPcb_SetCounterField14(StrPcbCmd *pcb, int value);
+void StrPcb_SetPositionOffset(StrPcbCmd *pcb, int value);
 
 int StrPcb_GetReceivedPosData(StrPcbCmd *pcb);
 
@@ -242,7 +242,7 @@ StrPcb::StrPcb(int target) : buffer(new int)
     positionTarget = target;
     position10 = 0x1FF;
     position28 = 0x1FF;
-    counter14 = 0;
+    positionOffset = 0;
     receivedPosData = 0x1FF;
     memset(&g_strPcbOutputPacket[0], 0, 4);
     memset(&g_strPcbRxLog[0], 0, 4);
@@ -264,17 +264,17 @@ StrPcb::StrPcb(int target) : buffer(new int)
     g_strPcbOutputPacket[7] = 0;
     g_strPcbOutputPacket[9] = 0;
     StrPcb_SetPositionTargetInline(this, positionTarget);
-    dirty18 = 1; command2D = 0;
-    dirty18 = 1; command2E = 0;
-    dirty18 = 1; command2F = 0;
+    dirty18 = 1; forceLevel = 0;
+    dirty18 = 1; damperLevel = 0;
+    dirty18 = 1; vibrationLevel = 0;
     dirty18 = 0;
     status24 = 0;
     statusSent25 = 0;
     commError26 = 0;
     positionAck27 = 1;
     state20 = 1;
-    command2D = 0;
-    command2E = 0;
+    forceLevel = 0;
+    damperLevel = 0;
     value48 = 0.0f;
     value4C = 0.0f;
     StrPcb_ClearTransient(this);
@@ -355,37 +355,37 @@ int StrPcb_GetReceivedPosData(StrPcbCmd *pcb)
     return pcb->receivedPosData;
 }
 
-void StrPcb_SetCounterField14(StrPcbCmd *pcb, int value)
+void StrPcb_SetPositionOffset(StrPcbCmd *pcb, int value)
 {
     pcb->dirty18 = 1;
-    pcb->counter14 = value;
+    pcb->positionOffset = value;
 }
 
-void StrPcb_SetCmdByte2d(StrPcbCmd *pcb, u8 value)
+void StrPcb_SetForceLevel(StrPcbCmd *pcb, u8 value)
 {
     pcb->dirty18 = 1;
-    pcb->command2D = value;
+    pcb->forceLevel = value;
 }
 
-void StrPcb_SetCmdByte2e(StrPcbCmd *pcb, u8 value)
+void StrPcb_SetDamperLevel(StrPcbCmd *pcb, u8 value)
 {
     pcb->dirty18 = 1;
-    pcb->command2E = value;
+    pcb->damperLevel = value;
 }
 
-void StrPcb_SetCmdByte2f(StrPcbCmd *pcb, u8 value)
+void StrPcb_SetVibrationLevel(StrPcbCmd *pcb, u8 value)
 {
     pcb->dirty18 = 1;
-    pcb->command2F = value;
+    pcb->vibrationLevel = value;
 }
 
-void StrPcb_SetTimer3034_38(StrPcbCmd *pcb, int value34,
-                            int value38, float time)
+void StrPcb_StartShake(StrPcbCmd *pcb, int shakeFrames,
+                            int shakePeriod, float time)
 {
     float scale = 127.0f;
-    pcb->timer30 = scale * time;
-    pcb->value34 = value34;
-    pcb->value38 = value38;
+    pcb->shakeLevel = scale * time;
+    pcb->shakeFrames = shakeFrames;
+    pcb->shakePeriod = shakePeriod;
 }
 
 /*
@@ -394,11 +394,11 @@ void StrPcb_SetTimer3034_38(StrPcbCmd *pcb, int value34,
  * Absorbs the former single-function TUs StrPcb_SetTimer3c40.c,
  * StrPcb_SetTimer3034_38.c and StrPcb_BeginEffect.c.
  */
-void StrPcb_SetTimer3c40(StrPcbCmd *pcb, float time, int mode)
+void StrPcb_StartPulse(StrPcbCmd *pcb, float time, int mode)
 {
     float scale = 127.0f;
-    pcb->timer3C = scale * time;
-    pcb->value40 = mode;
+    pcb->pulseLevel = scale * time;
+    pcb->pulseFrames = mode;
 }
 
 void StrPcb_SetStatusBits(StrPcbCmd *pcb, u8 bits, u8 force)
@@ -505,10 +505,10 @@ void StrPcb_ResetCommands_Neutral(StrPcbCmd *pcb, u8 resetValues)
 
 void StrPcb_ResetCommands_Zero(StrPcbCmd *pcb, u8 resetValues)
 {
-    pcb->dirty18 = 1; pcb->command2D = 0;
-    pcb->dirty18 = 1; pcb->command2E = 0;
-    pcb->dirty18 = 1; pcb->command2F = 0;
-    pcb->dirty18 = 1; pcb->counter14 = 0;
+    pcb->dirty18 = 1; pcb->forceLevel = 0;
+    pcb->dirty18 = 1; pcb->damperLevel = 0;
+    pcb->dirty18 = 1; pcb->vibrationLevel = 0;
+    pcb->dirty18 = 1; pcb->positionOffset = 0;
     StrPcb_ClearTransient(pcb);
     if (resetValues == 1) {
         pcb->value48 = 1.0f;
@@ -598,7 +598,7 @@ void StrPcb_OutputTick(StrPcbCmd *pcb)
     }
     pcb->positionAck27 = 0;
     g_strPcbLastOutputTick.m_start = OSGetTick();
-    delta = Saturate_Int(pcb->positionTarget + pcb->counter14, 0, 0x3FF);
+    delta = Saturate_Int(pcb->positionTarget + pcb->positionOffset, 0, 0x3FF);
     delta = Saturate_Int(delta - pcb->position10, (-96.0f) * pcb->value48, 96.0f * pcb->value48);
     if (pcb->state20 == 1) {
         delta = 0;
@@ -606,21 +606,21 @@ void StrPcb_OutputTick(StrPcbCmd *pcb)
     pcb->position10 += delta;
     g_strPcbOutputPacket[2] = pcb->position10;
     g_strPcbOutputPacket[3] = (pcb->position10 >> 8) & 0x3F;
-    if (pcb->value34 > 0) {
-        pcb->value34--;
-        if (pcb->value34 % pcb->value38 == 0) {
-            pcb->timer30 = -pcb->timer30;
+    if (pcb->shakeFrames > 0) {
+        pcb->shakeFrames--;
+        if (pcb->shakeFrames % pcb->shakePeriod == 0) {
+            pcb->shakeLevel = -pcb->shakeLevel;
         }
-        StrPcb_SetCommand2F(pcb, pcb->timer30);
-        pcb->value40 = 0;
-        if (pcb->value34 <= 0) {
-            StrPcb_SetCommand2F(pcb, 0);
+        StrPcb_SetVibrationLevelInline(pcb, pcb->shakeLevel);
+        pcb->pulseFrames = 0;
+        if (pcb->shakeFrames <= 0) {
+            StrPcb_SetVibrationLevelInline(pcb, 0);
         }
-    } else if (pcb->value40 > 0) {
-        pcb->value40--;
-        StrPcb_SetCommand2F(pcb, pcb->timer3C);
-        if (pcb->value40 <= 0) {
-            StrPcb_SetCommand2F(pcb, 0);
+    } else if (pcb->pulseFrames > 0) {
+        pcb->pulseFrames--;
+        StrPcb_SetVibrationLevelInline(pcb, pcb->pulseLevel);
+        if (pcb->pulseFrames <= 0) {
+            StrPcb_SetVibrationLevelInline(pcb, 0);
         }
     }
     if (pcb->state20 == 0) {
@@ -634,13 +634,13 @@ void StrPcb_OutputTick(StrPcbCmd *pcb)
         pcb->status24 &= 0x7F;
     }
     pcb->value48 = Saturate_Double(pcb->value48, 0.0f, 1.0f);
-    g_strPcbOutputPacket[4] = pcb->intensityScale * (pcb->command2D * pcb->value48);
+    g_strPcbOutputPacket[4] = pcb->intensityScale * (pcb->forceLevel * pcb->value48);
     if (pcb->intensityScale <= 0.0f) {
         g_strPcbOutputPacket[6] = 0;
     } else {
-        g_strPcbOutputPacket[6] = pcb->command2E * pcb->value48;
+        g_strPcbOutputPacket[6] = pcb->damperLevel * pcb->value48;
     }
-    g_strPcbOutputPacket[8] = pcb->intensityScale * ((signed char)pcb->command2F * pcb->value48);
+    g_strPcbOutputPacket[8] = pcb->intensityScale * ((signed char)pcb->vibrationLevel * pcb->value48);
     StrPcb_StateTick(pcb);
     if (pcb->state20 != 4 && pcb->dirty18 != 0) {
         StrPcb_SendPacket(pcb, g_strPcbOutputPacket, 10);

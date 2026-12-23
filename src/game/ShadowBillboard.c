@@ -238,7 +238,7 @@ unsigned int g_pcCourseCamCount = 0x42;
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 
 /* --- function index (from 0x80061954; 14 fns in the unit) ---
- * [  0] 0x80061954 size:0x134   global ShadowBillboard_SetField0x6CAndComputeAxis
+ * [  0] 0x80061954 size:0x134   global ShadowBillboard_SetHoldMode
  * [  1] 0x80061A88 size:0x1E14  global ShadowBillboard_Tick
  * [  2] 0x8006389C size:0x5B4   global ShadowBillboard_StepSimple
  * [  3] 0x80063E50 size:0x8     global ShadowBillboard_SetTargetSaturation
@@ -340,7 +340,7 @@ static inline void Vec3f_Set(Vec3f *v, float x, float y, float z) {
 
 #pragma exceptions on
 
-void ShadowBillboard_SetField0x6CAndComputeAxis(ShadowBillboard *sb, int value) {
+void ShadowBillboard_SetHoldMode(ShadowBillboard *sb, int value) {
     Vec3f cam;
     float len;
     float inv;
@@ -468,7 +468,7 @@ static inline void Mtx44S_RotY(Mtx44S *dst, float deg) {
 }
 
 /* Four more functions that only leave their constants behind, between the
- * ones of ShadowBillboard_SetField0x6CAndComputeAxis and of
+ * ones of ShadowBillboard_SetHoldMode and of
  * ShadowBillboard_Tick (.sdata2 0x806D2BA0..0x806D2BB8: 180.0f, pi, 15.0f,
  * 90.0f). Mtx44S_RotY180 and SB_FadeAngle are used below.
  * ASSUMED: SB_YawFlipped and SB_Zoom. The constants 180.0f and 15.0f are

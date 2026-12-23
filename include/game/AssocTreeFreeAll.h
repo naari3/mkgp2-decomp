@@ -7,7 +7,7 @@ typedef struct AssocNode {
 } AssocNode;
 extern void *Allocator_Identity_VoidVoid(void *);
 extern void Allocator_DestroyEntry_Noop(void *, void *);
-extern void *AssocTree_GetHeaderField4(void *);
+extern void *AssocTree_GetHeader(void *);
 extern void AssocTree_DeallocateNode(void *, AssocNode *, int);
 extern void Allocator_DestroyValue_Noop(void *);
 extern void Allocator_DestroyKey_Noop(void *);

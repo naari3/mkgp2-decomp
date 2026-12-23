@@ -69,7 +69,7 @@ struct ItemWorkCommon {
     };
     /* 0x064 */ unsigned char pad_064[0x18];
     /* 0x07C */ union {
-        KartDriver *homing;  /* kart the item homes on, 0 = none (ItemObject_SetField168) */
+        KartDriver *homing;  /* kart the item homes on, 0 = none (ItemObject_SetHomingTarget) */
         unsigned int wallResponse;  /* Item_CheckWallCollision: how a wall hit is answered */
         int counter;  /* cleared when the Onchi Speaker is deflected */
     };

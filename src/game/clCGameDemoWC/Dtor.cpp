@@ -36,7 +36,7 @@ clCGameDemoWC::clCGameDemoWC()
     scene = new clACamera(g_challengeMapWCFile, (-1.0f), 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new clNormal3D(g_challengeMapWCFile, 0);
-    clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
@@ -81,7 +81,7 @@ int clCGameDemoWC::Update()
     else {
         if (270.0f <= (this->frame += 1.0f)) return 15;
     }
-    Object_SetField8_AndDirty(this->normal, this->frame);
+    Object_SetAnimFrame(this->normal, this->frame);
     clNormal3D_Exec(this->normal);
     SceneSetFrame(this->scene, this->frame);
     this->scene->Tick((-1.0f));

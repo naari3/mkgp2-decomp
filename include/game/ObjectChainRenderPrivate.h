@@ -13,5 +13,5 @@ extern void PSMTXMultVec(ChainMtx, ChainVec *, ChainVec *);
 extern void Object_BindMatrixSource(void *, ChainMtx, int);
 extern void Object_DriveAnimMatrix(void *);
 extern void Object_RenderJObjTree(void *, int);
-extern HSD_JObj *LinkedNode_GetField10_OrFallback(void *, HSD_JObj *);
+extern HSD_JObj *Object_GetFirstChildJObj(void *, HSD_JObj *);
 #endif

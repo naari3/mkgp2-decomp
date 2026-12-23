@@ -20,7 +20,7 @@ struct ObjectJObjView {
     /* 0x028 */ unsigned char pad_028[0x4];
     /* 0x02C */ struct HSD_JObj *jobj;  /* root joint */
     /* 0x030 */ unsigned char pad_030[0x18];
-    /* 0x048 */ unsigned char flag48;  /* Object_SetByte48 */
+    /* 0x048 */ unsigned char flag48;  /* Object_SetEnabled */
     /* 0x049 */ unsigned char pad_049[0x13];
 };
 

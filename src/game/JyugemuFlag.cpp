@@ -64,7 +64,7 @@ JyugemuFlag::JyugemuFlag(clCamera *scene_) {
     if (n == 0) {
         return;
     }
-    clNormal3D_SetScale(n, 0.0f, 0, Jyugemu_Flag_Ctor_data_806CEFB8,
+    clNormal3D_SetAnimLoop(n, 0.0f, 0, Jyugemu_Flag_Ctor_data_806CEFB8,
                         0.0f, Jyugemu_Flag_Ctor_data_806CEFBC);
     this->scene = scene_;
     this->driver = 0;

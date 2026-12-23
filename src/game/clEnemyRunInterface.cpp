@@ -1811,8 +1811,8 @@ void PhysicsState_SetSpeedImmediate(clEnemyRunInterface *self, float a, float b)
     self->maximumSpeed = b;
     self->targetMaximumSpeed = b;
 }
-void PhysicsState_SetField90(clEnemyRunInterface *self, float v) { self->yawBias = v; }
-void PhysicsState_SetField94(clEnemyRunInterface *self, float v) { self->turnStep = v; }
+void PhysicsState_SetYawBias(clEnemyRunInterface *self, float v) { self->yawBias = v; }
+void PhysicsState_SetTurnStep(clEnemyRunInterface *self, float v) { self->turnStep = v; }
 void PhysicsState_SetGrounded(clEnemyRunInterface *self, unsigned char v) { self->grounded = v; }
 void PhysicsState_SetPosition(clEnemyRunInterface *self, float *pos) {
     PhysicsCollisionVec *p = &self->position;
@@ -1842,7 +1842,7 @@ void PhysicsState_AddPush(clEnemyRunInterface *self, const float *v) {
     p->y = p->y + v[1];
     p->z = p->z + v[2];
 }
-void PhysicsState_SetFlag188(clEnemyRunInterface *self, unsigned char v) { self->warped = v; }
+void PhysicsState_SetWarped(clEnemyRunInterface *self, unsigned char v) { self->warped = v; }
 int PhysicsState_IsColliding(clEnemyRunInterface *self) {
     int result = 0;
     if (self->spinning != 0 || self->collisionTimer > 0) {

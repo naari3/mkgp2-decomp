@@ -190,7 +190,7 @@ extern "C" void DemoRace_Draw(DemoRace *s) {
             Jyugemu_ReverseFlag_Render(s->reverseFlag);
             LapBannerScene_RenderIfActive(s->banner);
             CourseEnvironment_RenderObjects_Timed(s->environment);
-            Subsystem36c_DispatchPass2_Timed(s->environment);
+            CourseEnvironment_RenderSubsystemPass2_Timed(s->environment);
             AISystem_RenderAll(s->ai, 1);
             CollisionMgr_Render(s->collision);
             SoundDirection_DebugDraw();
@@ -208,7 +208,7 @@ extern "C" void DemoRace_Draw(DemoRace *s) {
             clItemBoxManager_Draw(BoxManager());
             clDrawMan_EndFrame_NoOp(GetDrawMan());
             clDrawMan_Buckets_Dispatch(GetDrawMan());
-            Subsystem36c_DispatchPass4_Timed(s->environment);
+            CourseEnvironment_RenderSubsystemPass4_Timed(s->environment);
             TransitionEffect_RenderPass(Transition(), 5);
             TransitionEffect_RenderPass(Transition(), 3);
             if (g_currentLap < g_totalLaps + 1) ItemSelect_DrawUIHelperIfActive(g_itemSelects[0]);
@@ -444,7 +444,7 @@ extern "C" DemoRace *DemoRace_Init(DemoRace *s, int index, int record) {
         g_carObjects[0] = new CarObject (0, GetKartSlotCharId(s->slot), x, z, GetCourseStartYaw(), 0, 0, 0, -1, 0, 1);
     char *render = (char *)CarObject_GetRenderObj(g_carObjects[0]);
     *(int *)(render + 0x238) = 1;
-    KartItem_SetShortArray34a(CarObject_GetRenderObj(g_carObjects[0]), &g_playerData);
+    KartItem_SetRaceTime(CarObject_GetRenderObj(g_carObjects[0]), &g_playerData);
     g_playerRenderObj = CarObject_GetRenderObj(g_carObjects[0]);
     SetPlayerCarObject(g_carObjects[0]);
     ProcessSystemTick(0);

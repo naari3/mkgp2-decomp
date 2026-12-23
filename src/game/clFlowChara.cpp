@@ -23,7 +23,7 @@ static const int statAnims[5] = { 5812, 5811, 5810, 5809, 5808 };
 
 extern "C" {
 extern signed char g_charaStatTable[3][13][3];
-void clNormal3D_SetScale(void*, float, int, float, float, float);
+void clNormal3D_SetAnimLoop(void*, float, int, float, float, float);
 void *ResolveJointByName(void*, const char*);
 
 
@@ -172,7 +172,7 @@ void PSMTXConcat(CharaMatrix*, CharaMatrix*, CharaMatrix*);
 
 
 int clNormal3D_Exec(clNormal3D*);
-float Object_GetField8(clNormal3D*);
+float Object_GetAnimFrame(clNormal3D*);
 int Object_DriveAnimMatrix(clNormal3D*);
 int Object_SetAnimBinding(clNormal3D*, CharaMatrix*, CharaJoint*);
 void ObjGroup_SetScale(clCSOrgKartModel*, float, float, float);
@@ -517,7 +517,7 @@ int clFlowChara::Update()
         if (clFlowChara_HandleConfirm(self) != -1) {
             FrameSet_SetSprite(self, self->selection, 0x1F, -1, 1.0f);
             const float* range = displayScale;
-            clNormal3D_SetScale(self->normals[self->selection], range[2], 0, 1.0f, range[2], range[3]);
+            clNormal3D_SetAnimLoop(self->normals[self->selection], range[2], 0, 1.0f, range[2], range[3]);
             g_flowHintFade = -1;
             Sprite_Destroy(self->leftArrow, 1); Sprite_Destroy(self->rightArrow, 1);
             self->leftArrow = 0; self->rightArrow = 0; self->pending = 1;
@@ -591,10 +591,10 @@ int clFlowChara::Update()
         if (self->stats[2]) Sprite_AdvanceAnim(self->stats[2], 0.0165f);
         if (self->normals[self->selection]) {
             clNormal3D_Exec(self->normals[self->selection]);
-            if (self->state >= 3 && Object_GetField8(self->normals[self->selection]) >= (displayScale)[3]) {
+            if (self->state >= 3 && Object_GetAnimFrame(self->normals[self->selection]) >= (displayScale)[3]) {
                 self->complete = 1;
                 float end = (displayScale)[3] - 1.0f;
-                clNormal3D_SetScale(self->normals[self->selection], end, 0, 1.0f, end, end);
+                clNormal3D_SetAnimLoop(self->normals[self->selection], end, 0, 1.0f, end, end);
             }
             Object_DriveAnimMatrix(self->normals[self->selection]);
         }
@@ -775,11 +775,11 @@ extern "C" void CharaSelect_SetupCharacterDisplay(clFlowChara *self, int charact
     if (character <= -1 || character >= 13) self->cursor = 0;
     else self->cursor = character;
     const float *scale = displayScale;
-    clNormal3D_SetScale(self->normals[self->selection], scale[0], 0, 1.0f, scale[0], scale[1]);
+    clNormal3D_SetAnimLoop(self->normals[self->selection], scale[0], 0, 1.0f, scale[0], scale[1]);
     if (self->alternateNormals[self->selection]) {
         float fullAlpha = 1.0f;
         float initialTime = 0.0f;
-        clNormal3D_SetScale(self->alternateNormals[self->selection], fullAlpha, 0, fullAlpha, initialTime, initialTime);
+        clNormal3D_SetAnimLoop(self->alternateNormals[self->selection], fullAlpha, 0, fullAlpha, initialTime, initialTime);
     }
     self->joint = (CharaJoint *)ResolveJointByName(self->normals[self->selection], "demo_chara_kart_null_joint");
     Sprite_Destroy(self->stats[0], 1);

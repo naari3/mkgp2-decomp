@@ -166,14 +166,14 @@ float *MiniGame_GetCourseData(void);
 void clNormal3D_SetFlags(void *o, unsigned int flags, int arg);
 void *Archive_GetRootJObj(void *o);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
-void clNormal3D_SetScale(void *obj, float a, int arg, float b, float c, float d);
+void clNormal3D_SetAnimLoop(void *obj, float a, int arg, float b, float c, float d);
 void *AllocArray(unsigned long size);
 void *ResolveJointByName(void *obj, const char *name);
 void SceneRender_CmdB_8aa20(void *cam, void *jobj);
 void Vec3_Normalize(Vec3 *src, Vec3 *dst);
 extern void *__vt__15clCGameCoinBase[];
 extern void *__vt__13clCGameMRCoin[];
-struct HSD_JObj *LinkedNode_GetField10_OrFallback(void *o, struct HSD_JObj *target);
+struct HSD_JObj *Object_GetFirstChildJObj(void *o, struct HSD_JObj *target);
 void Object_RenderJObjTree(void *o, int mask);
 void Object_SetColorAlphaOnly(void *o, float a, int idx);
 void Object_SetJObjPositionVec(void *o, struct Vec3 *v);
@@ -655,9 +655,9 @@ clCGameMR::clCGameMR() {
     for (unsigned int i = 0; i < 3; i++) {
         JointSet *s = (JointSet *)&slots[i];
         s->a = new clNormal3D(s_jointSets[i].model, 0);
-        clNormal3D_SetScale(s->a, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+        clNormal3D_SetAnimLoop(s->a, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         s->b = new clNormal3D(s_jointSets[i].setModel, 0);
-        clNormal3D_SetScale(s->b, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+        clNormal3D_SetAnimLoop(s->b, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         s->count = s_jointSets[i].count;
         s->ja = (void **)AllocArray(s->count * 4);
         s->jb = (void **)AllocArray(s->count * 4);
@@ -924,7 +924,7 @@ void clCGameMR::Draw()
         KartItem_RenderPipelinedWithEffects(self->car, 0);
         Object_RenderJObjIfWithinRange(self->lakitu);
         CourseEnvironment_RenderObjects_Timed(self->environment);
-        Subsystem36c_DispatchPass2_Timed(self->environment);
+        CourseEnvironment_RenderSubsystemPass2_Timed(self->environment);
         ItemObjectManager_Render();
         SuikaBallObj_Render(self->m3C);
         self->sea->Draw();
@@ -953,7 +953,7 @@ void clCGameMR::Draw()
         self->m60->Draw();
         clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
         clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
-        Subsystem36c_DispatchPass4_Timed(self->environment);
+        CourseEnvironment_RenderSubsystemPass4_Timed(self->environment);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
         HudManager_DrawMasked(self->hud, g_hudPartMask14 | g_hudPartMask6);

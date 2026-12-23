@@ -21,7 +21,7 @@ void ObjectChain_Unused(float *out) {
  * compiler's own expansion of the function into itself, written out.
  * natural: the body once, the matrix through the jobj.h inline
  * (JObj_EvalIfDirtyAndGetMtxPtr as `inline`), and at the end
- *     HSD_JObj *next = LinkedNode_GetField10_OrFallback(obj, node);
+ *     HSD_JObj *next = Object_GetFirstChildJObj(obj, node);
  *     if (next) ObjectChain_RenderInZRange(cam, arg, next, obj, hi, lo);
  * That gives the same 265 instructions and the same inlining depth at every
  * level (assert + dirty test inline, then JObj_NeedsEval, JObj_EvalIfDirty,
@@ -51,7 +51,7 @@ void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, voi
             Object_DriveAnimMatrix(obj);
             Object_RenderJObjTree(obj, 7);
         }
-        node = LinkedNode_GetField10_OrFallback(obj, node);
+        node = Object_GetFirstChildJObj(obj, node);
         if (node) {
             {
                 ChainMtx *mtx;
@@ -73,7 +73,7 @@ void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, voi
                     Object_DriveAnimMatrix(obj);
                     Object_RenderJObjTree(obj, 7);
                 }
-                node = LinkedNode_GetField10_OrFallback(obj, node);
+                node = Object_GetFirstChildJObj(obj, node);
                 if (node) {
                     {
                         ChainMtx *mtx;
@@ -95,7 +95,7 @@ void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, voi
                             Object_DriveAnimMatrix(obj);
                             Object_RenderJObjTree(obj, 7);
                         }
-                        node = LinkedNode_GetField10_OrFallback(obj, node);
+                        node = Object_GetFirstChildJObj(obj, node);
                         if (node) {
                             {
                                 ChainMtx *mtx;
@@ -115,7 +115,7 @@ void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, voi
                                     Object_DriveAnimMatrix(obj);
                                     Object_RenderJObjTree(obj, 7);
                                 }
-                                node = LinkedNode_GetField10_OrFallback(obj, node);
+                                node = Object_GetFirstChildJObj(obj, node);
                                 if (node) {
                                     ObjectChain_RenderInZRange(cam, arg, node, obj, hi, lo);
                                 }
@@ -427,7 +427,7 @@ const char *GetCourseModelFilename();
 const char *GetCollisionBinFilename();
 CourseObject *GetCourseObjectTable();
 void *SceneDrawList_RegisterArchive(void *, int);
-void clNormal3D_SetScale(void *, float, int, float, float, float);
+void clNormal3D_SetAnimLoop(void *, float, int, float, float, float);
 int strcmp(const char *, const char *);
 void MapAnim_LoadCupGroup(void *, const char *, int, void *);
 void clNormal3D_SetFlags(void *, unsigned int, HSD_JObj *);
@@ -456,11 +456,11 @@ static inline int IsReverseRound() { return g_reverseRoundFlag != 0; }
 #include "game/JObjEvalInline.h"
 
 extern "C" {
-void Subsystem36c_DispatchPass4_Timed(CourseEnvironmentView *self) {
+void CourseEnvironment_RenderSubsystemPass4_Timed(CourseEnvironmentView *self) {
     ScopedTimer timer(0x21);
     if (self->subsystem) self->subsystem->Render(4);
 }
-void Subsystem36c_DispatchPass2_Timed(CourseEnvironmentView *self) {
+void CourseEnvironment_RenderSubsystemPass2_Timed(CourseEnvironmentView *self) {
     ScopedTimer timer(0x21);
     if (self->subsystem) self->subsystem->Render(2);
 }
@@ -492,7 +492,7 @@ void CourseEnvironment_RenderObjects(CourseEnvironmentView *self) {
         for (int j = 0; self->objects[j].filename; ++j) {
             CourseObject *o = &self->objects[j];
             if (o->model && o->joint) {
-                HSD_JObj *joint = LinkedNode_GetField10_OrFallback(o->model, o->joint);
+                HSD_JObj *joint = Object_GetFirstChildJObj(o->model, o->joint);
                 if (joint) {
                     o = &self->objects[j];
                     ObjectChain_RenderInZRange((ChainCamera *)self, (void *)o->mode, joint, o->model, o->nearZ, o->farZ);
@@ -504,7 +504,7 @@ void CourseEnvironment_RenderObjects(CourseEnvironmentView *self) {
         for (i = 0; i < 32; ++i) {
             CourseZoneSlot *s = &self->slots[i];
             if (s->references && s->model) {
-                HSD_JObj *joint = LinkedNode_GetField10_OrFallback(s->model, s->joint);
+                HSD_JObj *joint = Object_GetFirstChildJObj(s->model, s->joint);
                 if (joint) ObjectChain_RenderInZRange((ChainCamera *)self, 0, joint, s->model, -1.0f, -1.0f);
                 TaskBucket_DrawGroup(self->zoneManager, i);
             }
@@ -630,7 +630,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
             self->objects[i].model = new clNormal3D(self->objects[i].filename, 0);
             self->objects[i].joint = (HSD_JObj *)ResolveJointByName(self->models[0], self->objects[i].jointName);
             if (self->objects[i].model && g_gameMode != 2)
-                clNormal3D_SetScale(self->objects[i].model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+                clNormal3D_SetAnimLoop(self->objects[i].model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
     }
     ProcessSystemTick(0);
@@ -688,7 +688,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
                         slot->joint = (HSD_JObj *)ResolveJointByName(self->models[0], slot->jointName);
                         slot->references = 0;
                         if (slot->model)
-                            clNormal3D_SetScale(slot->model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+                            clNormal3D_SetAnimLoop(slot->model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
                     } else {
                         slot->filename = 0;
                         slot->jointName = o->jointName;

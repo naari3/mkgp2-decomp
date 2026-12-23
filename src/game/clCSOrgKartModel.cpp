@@ -43,7 +43,7 @@ void Object_RenderJObjTree(clNormal3D *n, int mask);
 void Object_SetAnimBinding(clNormal3D *n, void *anim, int a);
 void Object_DriveAnimMatrix(clNormal3D *n);
 void clNormal3D_Exec(clNormal3D *n);
-void clNormal3D_SetScale(clNormal3D *n, float t, void *anim, float a, float b, float c);
+void clNormal3D_SetAnimLoop(clNormal3D *n, float t, void *anim, float a, float b, float c);
 void clNormal3D_SetFlags(clNormal3D *n, unsigned int flags, int a);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *n);
 void ObjectTree_BlendOrCopy_Timed(clNormal3D *n, HSD_JObj *src, HSD_JObj *dst, float t, int a);
@@ -140,12 +140,12 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
     if (withDriver == 1) {
         driver = new clNormal3D(cd->driverFile, flag);
         driverAnim = new clNormal3D(cd->animFile, 0);
-        clNormal3D_SetScale(driver, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+        clNormal3D_SetAnimLoop(driver, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         switch (character) {
         case 3:
             ponyJoint = ResolveJointByName(driver, "chara_peach_pony_null_joint");
             pony = new clNormal3D("pony.dat", flag);
-            clNormal3D_SetScale(pony, 0.0f, 0, 1.0f, 0.0f, 30.0f);
+            clNormal3D_SetAnimLoop(pony, 0.0f, 0, 1.0f, 0.0f, 30.0f);
             break;
         }
         sprintf(buf, "chara_%s_hand_goo_joint", drivers[character]);
@@ -212,7 +212,7 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
         for (int i = 0; i < 4; id++, i++) {
             anims[i] = new clNormal3D(cd->anims[*id], 0);
         }
-        clNormal3D_SetScale(driverAnim, 30.0f, anims[0], 0.0f, 0.0f, 0.0f);
+        clNormal3D_SetAnimLoop(driverAnim, 30.0f, anims[0], 0.0f, 0.0f, 0.0f);
         ObjectTree_BlendOrCopy_Timed(driver, Archive_GetRootJObj(driverAnim), Archive_GetRootJObj(driver), 0.0f, 0);
         if (flag) {
             clNormal3D_SetFlags(kart, 0x40000000, 0);
@@ -261,7 +261,7 @@ void clCSOrgKartModel::Update() {
         } else {
             a = anims[1];
         }
-        clNormal3D_SetScale(driverAnim, animTime, a, 0.0f, 0.0f, 0.0f);
+        clNormal3D_SetAnimLoop(driverAnim, animTime, a, 0.0f, 0.0f, 0.0f);
         ObjectTree_BlendOrCopy_Timed(driver, Archive_GetRootJObj(driverAnim), Archive_GetRootJObj(driver), 0.0f, 0);
         Object_DriveAnimMatrix(driver);
         if (pony != 0) {

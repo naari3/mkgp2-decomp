@@ -842,7 +842,7 @@ extern "C++" void MiyazakiConsole_LoadCamera(const char *name) {
     if (g_miyazakiViewerCamera == 0 || g_miyazakiViewerModel == 0) {
         return;
     }
-    clNormal3D_SetScale(g_miyazakiViewerModel, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(g_miyazakiViewerModel, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     SetCourseScene3D(g_miyazakiViewerCamera);
     g_miyazakiViewerDrawId = SceneDrawList_RegisterArchive(g_miyazakiViewerModel->archive, 4);
     if (g_miyazakiViewerMode == 1) {

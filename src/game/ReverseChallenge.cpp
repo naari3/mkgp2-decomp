@@ -94,11 +94,11 @@ void CObj_DebugVizPathFlush(void *);
 void KartItem_RenderPipelinedWithEffects(void *, int);
 #include "game/LakituStart.h"
 void CourseEnvironment_RenderObjects_Timed(void *);
-void Subsystem36c_DispatchPass2_Timed(void *);
+void CourseEnvironment_RenderSubsystemPass2_Timed(void *);
 void ItemObjectManager_Render(void);
 void BananaField_Render(void *);
 void DrawEffect_TickAndCull(void);
-void Subsystem36c_DispatchPass4_Timed(void *);
+void CourseEnvironment_RenderSubsystemPass4_Timed(void *);
 #include "game/TransitionEffect.h"
 void HudManager_DrawMasked(void *, unsigned int);
 void HudManager_DrawAll(void *);
@@ -562,14 +562,14 @@ void clCGameWC::Draw()
             KartItem_RenderPipelinedWithEffects(car, 0);
             Object_RenderJObjIfWithinRange(lakitu);
             CourseEnvironment_RenderObjects_Timed(environment);
-            Subsystem36c_DispatchPass2_Timed(environment);
+            CourseEnvironment_RenderSubsystemPass2_Timed(environment);
             ItemObjectManager_Render();
             BananaField_Render(banana);
             HudManager_DrawMasked(hud, g_hudPartMask6);
             DrawEffect_TickAndCull();
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(*(void **)&g_drawManager));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(*(void **)&g_drawManager));
-            Subsystem36c_DispatchPass4_Timed(environment);
+            CourseEnvironment_RenderSubsystemPass4_Timed(environment);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(*(void **)&g_screenEffect), 2);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(*(void **)&g_screenEffect), 4);
             HudManager_DrawMasked(hud, g_hudPartMask14 | g_hudPartMask6);

@@ -74,7 +74,7 @@ void CoinSystem_Init(int, int);
 int GetKartStartSlot(int);
 void GetStartPosition(int, float *, int, float *);
 float GetCourseStartYaw();
-void KartItem_SetShortArray34a(void *, PlayerData *);
+void KartItem_SetRaceTime(void *, PlayerData *);
 float *CarObject_GetTransformMatrix(void *);
 void SceneFlow_SetPlayDemoActive(unsigned char);
 void *CourseData_GetDefaultPathKey_Safe();
