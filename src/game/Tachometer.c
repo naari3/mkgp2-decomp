@@ -9,7 +9,7 @@ C_REGION_BEGIN
  * speed the game sets (also the digit scale). */
 float g_tachometer_maxDisplaySpeed = 1.0f;
 float g_tachometer_maxSpeedRef = 1.0f;
-extern unsigned int g_tachometer_slideX;
+extern float g_tachometer_slideX;
 extern unsigned int g_tachometer_coinCount;
 extern unsigned int g_tachometer_coinTier;
 extern unsigned char g_tachometer_isInitialized;
@@ -34,7 +34,7 @@ int Tachometer_SetMaxSpeedRef(float value) { /* 0x800AB17C size:0x20 */
 
 int Tachometer_SetDisplaySpeedRef(float value) { /* 0x800AB19C size:0x20 */
     if (!g_tachometer_isInitialized) return 0;
-    *(float *)&g_tachometer_slideX = value;
+    g_tachometer_slideX = value;
     return 1;
 }
 
@@ -144,10 +144,10 @@ C_REGION_END
 
 /* Zero data, defined behind the last user: a C unit emits these last and
  * in reverse, so highest address first. */
-unsigned int g_tachometer_slideX;
-unsigned int g_tachometer_displaySpeed;
-unsigned int g_tachometer_offsetY;
-unsigned int g_tachometer_offsetX;
+float g_tachometer_slideX;
+float g_tachometer_displaySpeed;
+float g_tachometer_offsetY;
+float g_tachometer_offsetX;
 unsigned int g_tachometer_coinCount;
 unsigned int g_tachometer_coinTier;
 int g_tachometer_ccOffset;

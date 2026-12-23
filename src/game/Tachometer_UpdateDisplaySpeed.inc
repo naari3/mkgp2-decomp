@@ -4,7 +4,7 @@
 
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned int g_tachometer_coinCount;
-extern unsigned int g_tachometer_displaySpeed;
+extern float g_tachometer_displaySpeed;
 extern unsigned char g_tachometer_isInitialized;
 extern float g_tachometer_maxDisplaySpeed;
 
@@ -20,7 +20,6 @@ extern float g_tachometer_maxDisplaySpeed;
 
 /* --- asm function bodies (.text order = fn address order) --- */
 /* 0x800AB220 size:0x104 */
-#define TACH_F(x) (*(float *)&(x))
 static inline int Tachometer_CoinSteps(void) {
     return (int)g_tachometer_coinCount > 15 ? 15 : (int)g_tachometer_coinCount;
 }
@@ -40,13 +39,13 @@ int Tachometer_UpdateDisplaySpeed(float speed, float maxSpeed) {
         }
     }
     if (speed <= 0.0f) {
-        TACH_F(g_tachometer_displaySpeed) = 0.0f;
+        g_tachometer_displaySpeed = 0.0f;
     } else if (display <= 0.0f) {
-        TACH_F(g_tachometer_displaySpeed) = 0.0f;
+        g_tachometer_displaySpeed = 0.0f;
     } else if (display >= g_tachometer_maxDisplaySpeed) {
-        TACH_F(g_tachometer_displaySpeed) = g_tachometer_maxDisplaySpeed;
+        g_tachometer_displaySpeed = g_tachometer_maxDisplaySpeed;
     } else {
-        TACH_F(g_tachometer_displaySpeed) = display;
+        g_tachometer_displaySpeed = display;
     }
     return 1;
 }

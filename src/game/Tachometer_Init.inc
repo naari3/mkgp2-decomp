@@ -38,11 +38,11 @@ extern "C" int Tachometer_Init(void)
     g_tachometer_ccOffset = (g_ccClass == CCCLASS_50) ? 0 : 6;
     g_tachometer_coinTier = 0;
     g_tachometer_coinCount = 0;
-    *(float *)&g_tachometer_offsetX = TACH_ZERO;
-    *(float *)&g_tachometer_offsetY = TACH_ZERO;
+    g_tachometer_offsetX = TACH_ZERO;
+    g_tachometer_offsetY = TACH_ZERO;
     g_tachometer_maxDisplaySpeed = lbl_806D4E78;
-    *(float *)&g_tachometer_displaySpeed = TACH_ZERO;
-    *(float *)&g_tachometer_slideX = TACH_ZERO;
+    g_tachometer_displaySpeed = TACH_ZERO;
+    g_tachometer_slideX = TACH_ZERO;
     g_tachometer_maxSpeedRef = lbl_806D4E7C;
     Tachometer_UpdateDisplaySpeed(TACH_ZERO, lbl_806D4E80);
     PreloadResource(g_tachGlyphRes[0][TACH_IDX]);

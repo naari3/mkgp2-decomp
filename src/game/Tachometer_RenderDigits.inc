@@ -10,11 +10,11 @@ extern void SpriteHandle_SetPos(int h, float x, float y);
 
 /* --- extern decls: sda21-referenced data --- */
 extern float g_tachometer_maxSpeedRef;
-extern unsigned int g_tachometer_offsetX;
-extern unsigned int g_tachometer_offsetY;
-extern unsigned int g_tachometer_slideX;
+extern float g_tachometer_offsetX;
+extern float g_tachometer_offsetY;
+extern float g_tachometer_slideX;
 extern int g_gameMode;
-extern unsigned int g_tachometer_displaySpeed;
+extern float g_tachometer_displaySpeed;
 extern unsigned char g_tachometer_isInitialized;
 extern unsigned char g_tachUnit;
 extern const float lbl_806D4E48;
@@ -58,36 +58,36 @@ int Tachometer_RenderDigits(void) {
     if (g_gameMode != GAMEMODE_VS) {
         float v;
         if (TACH_UNIT == 1) {
-            v = TACH_F(g_tachometer_displaySpeed) * lbl_806D4E48;
+            v = g_tachometer_displaySpeed * lbl_806D4E48;
         } else {
-            float q = TACH_F(g_tachometer_displaySpeed) / lbl_806D4E4C;
+            float q = g_tachometer_displaySpeed / lbl_806D4E4C;
             v = q * lbl_806D4E48;
         }
         speed = v;
 
-        x1 = TACH_F(g_tachometer_offsetX) + s_tachPos[2].x - TACH_F(g_tachometer_slideX);
-        y1 = TACH_F(g_tachometer_offsetY) + s_tachPos[2].y;
+        x1 = g_tachometer_offsetX + s_tachPos[2].x - g_tachometer_slideX;
+        y1 = g_tachometer_offsetY + s_tachPos[2].y;
         SpriteLayer_SetResource(g_tachSprites[2], Tach_GlyphRes(s_tachGlyph[speed % 10]));
         SpriteHandle_SetPos(g_tachSprites[2], x1, y1);
         SpriteHandle_SetActiveFlag(g_tachSprites[2], 1);
 
-        x2 = TACH_F(g_tachometer_offsetX) + s_tachPos[1].x - TACH_F(g_tachometer_slideX);
-        y2 = TACH_F(g_tachometer_offsetY) + s_tachPos[1].y;
+        x2 = g_tachometer_offsetX + s_tachPos[1].x - g_tachometer_slideX;
+        y2 = g_tachometer_offsetY + s_tachPos[1].y;
         SpriteLayer_SetResource(g_tachSprites[3], Tach_GlyphRes(s_tachGlyph[speed / 10 % 10]));
         SpriteHandle_SetPos(g_tachSprites[3], x2, y2);
         SpriteHandle_SetActiveFlag(g_tachSprites[3], 1);
 
-        x3 = TACH_F(g_tachometer_offsetX) + s_tachPos[0].x - TACH_F(g_tachometer_slideX);
-        y3 = TACH_F(g_tachometer_offsetY) + s_tachPos[0].y;
+        x3 = g_tachometer_offsetX + s_tachPos[0].x - g_tachometer_slideX;
+        y3 = g_tachometer_offsetY + s_tachPos[0].y;
         SpriteLayer_SetResource(g_tachSprites[4], Tach_GlyphRes(s_tachGlyph[speed / 100 % 10]));
         SpriteHandle_SetPos(g_tachSprites[4], x3, y3);
         SpriteHandle_SetActiveFlag(g_tachSprites[4], 1);
 
-        SpriteHandle_SetPos(g_tachSprites[0], lbl_806D4E50 + TACH_F(g_tachometer_offsetX) - TACH_F(g_tachometer_slideX),
-                    lbl_806D4E54 + TACH_F(g_tachometer_offsetY));
+        SpriteHandle_SetPos(g_tachSprites[0], lbl_806D4E50 + g_tachometer_offsetX - g_tachometer_slideX,
+                    lbl_806D4E54 + g_tachometer_offsetY);
         SpriteHandle_SetActiveFlag(g_tachSprites[0], 1);
-        SpriteHandle_SetPos(g_tachSprites[1], lbl_806D4E58 + TACH_F(g_tachometer_offsetX) - TACH_F(g_tachometer_slideX),
-                    lbl_806D4E5C + TACH_F(g_tachometer_offsetY));
+        SpriteHandle_SetPos(g_tachSprites[1], lbl_806D4E58 + g_tachometer_offsetX - g_tachometer_slideX,
+                    lbl_806D4E5C + g_tachometer_offsetY);
         SpriteHandle_SetActiveFlag(g_tachSprites[1], 1);
         for (i = 0; i < 5; i++) {
             SpriteHandle_SetScale(g_tachSprites[i], g_tachometer_maxSpeedRef, g_tachometer_maxSpeedRef);
