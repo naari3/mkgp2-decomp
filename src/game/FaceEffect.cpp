@@ -36,7 +36,7 @@ extern "C" PlayerData g_playerData;
 
 #include "game/types/KartDriver.h"
 
-extern "C" int KartSlot_GetHitFaceVariant(KartDriver *kart);
+#include "game/KartVariantBindings.h"
 
 #include "game/types/Sprite.h"
 

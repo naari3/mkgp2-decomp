@@ -51,7 +51,7 @@ struct Vec3c : Vec3 {
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
 
-int KartSlot_GetHitFaceVariant(KartDriver *kart);
+#include "game/KartVariantBindings.h"
 #include "game/FaceEffect.h"
 int FaceEffect_EmblemIndex__Fi(int id);
 
