@@ -745,7 +745,7 @@ extern void clItemBoxManager_Update(void *);
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
 extern float g_raceTimeRemaining;
-extern unsigned int g_weatherSystem;
+extern WeatherSystem *g_weatherSystem;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -859,7 +859,7 @@ int clCGameRB::Update()
     }
     clItemBoxManager_Update(SINGLETON_INSTANCE(g_itemBoxManager));
     if (g_weatherSystem) {
-        ((WeatherSystem *)g_weatherSystem)->Update();
+        g_weatherSystem->Update();
     }
     return -2;
 }
@@ -1198,7 +1198,6 @@ static inline int RR_Lap(void *r) {
     return ((KartDriver *)r)->lapSegment;
 }
 
-#define RR_INFO(self) ((RIRivalInfo *)(self)->info)
 
 static inline void RivalRun_CopyVec(RRVec3 *dst, RRVec3 *src) {
     dst->x = src->x;
@@ -1243,7 +1242,7 @@ extern "C++" void RIRival::Tactics() {
         return;
     }
     if (this->fast) {
-        if (this->car->ApplyBoost(4, ((RIRivalInfo *)this->info)->driftBoost)) {
+        if (this->car->ApplyBoost(4, this->info->driftBoost)) {
             this->fast = 0;
         }
     }
@@ -1274,15 +1273,15 @@ extern "C++" void RIRival::Tactics() {
     dot = Vec3_Dot(&dir, &side);
 
     if (dist > 800.0f) {
-        this->accelScale = RR_INFO(this)->accelNear;
+        this->accelScale = this->info->accelNear;
     } else if (dist > 500.0f) {
-        this->accelScale = (dist - 500.0f) / 300.0f * (RR_INFO(this)->accelNear - RR_INFO(this)->accelMid) + RR_INFO(this)->accelMid;
+        this->accelScale = (dist - 500.0f) / 300.0f * (this->info->accelNear - this->info->accelMid) + this->info->accelMid;
     } else if (dist > -500.0f) {
-        this->accelScale = RR_INFO(this)->accelMid;
+        this->accelScale = this->info->accelMid;
     } else if (dist > -800.0f) {
-        this->accelScale = (800.0f + dist) / 300.0f * (RR_INFO(this)->accelMid - RR_INFO(this)->accelFar) + RR_INFO(this)->accelFar;
+        this->accelScale = (800.0f + dist) / 300.0f * (this->info->accelMid - this->info->accelFar) + this->info->accelFar;
     } else {
-        this->accelScale = RR_INFO(this)->accelFar;
+        this->accelScale = this->info->accelFar;
     }
 
     {
@@ -1329,19 +1328,19 @@ extern "C++" void RIRival::Tactics() {
             this->item = ITEM_BANANA;
         } else if (dist > 50.0f) {
             if (dist < 500.0f) {
-                r = (int)RR_MILLISECONDS() % (RR_INFO(this)->nearWeight[0] + RR_INFO(this)->nearWeight[1] + RR_INFO(this)->nearWeight[2]);
-                if (r < RR_INFO(this)->nearWeight[0]) {
+                r = (int)RR_MILLISECONDS() % (this->info->nearWeight[0] + this->info->nearWeight[1] + this->info->nearWeight[2]);
+                if (r < this->info->nearWeight[0]) {
                     this->item = ITEM_BLACK_KOURA;
-                } else if (r - RR_INFO(this)->nearWeight[0] < RR_INFO(this)->nearWeight[1]) {
+                } else if (r - this->info->nearWeight[0] < this->info->nearWeight[1]) {
                     this->item = ITEM_BANANA_HOU_2;
                 } else {
                     this->item = ITEM_MIDORI_KOURA;
                 }
             } else {
-                r = (int)RR_MILLISECONDS() % (RR_INFO(this)->farWeight[0] + RR_INFO(this)->farWeight[1] + RR_INFO(this)->farWeight[2]);
-                if (r < RR_INFO(this)->farWeight[0]) {
+                r = (int)RR_MILLISECONDS() % (this->info->farWeight[0] + this->info->farWeight[1] + this->info->farWeight[2]);
+                if (r < this->info->farWeight[0]) {
                     this->item = ITEM_BLACK_KOURA;
-                } else if (r - RR_INFO(this)->farWeight[0] < RR_INFO(this)->farWeight[1]) {
+                } else if (r - this->info->farWeight[0] < this->info->farWeight[1]) {
                     this->item = ITEM_BANANA_HOU_2;
                 } else {
                     this->item = ITEM_MIDORI_KOURA;
@@ -1354,7 +1353,7 @@ extern "C++" void RIRival::Tactics() {
                 *(int *)(slot + 0x90) = 0;
             }
             if (KartMovement_EquipItem(this->car->GetDriver(), this->item)) {
-                this->aimFrames = ((RIRivalInfo *)this->info)->aimFrames;
+                this->aimFrames = this->info->aimFrames;
             } else {
                 this->item = 0;
             }
@@ -1363,7 +1362,7 @@ extern "C++" void RIRival::Tactics() {
         KartItem_CancelIfNotForced(this->car->GetDriver());
         KartItem_CancelAndQueueDefault(this->car->GetDriver());
         this->item = 0;
-        this->itemCooldown = ((RIRivalInfo *)this->info)->itemCooldown + (int)(60.0f * RivalRun_RandF());
+        this->itemCooldown = this->info->itemCooldown + (int)(60.0f * RivalRun_RandF());
     } else if (this->aimFrames > 0) {
         this->aimFrames--;
         fwd.x = mtx[2];
@@ -1381,7 +1380,7 @@ extern "C++" void RIRival::Tactics() {
         }
     } else if (RenderObj_UseItem(this->car->GetDriver(), 0, 0)) {
         this->item = 0;
-        this->itemCooldown = ((RIRivalInfo *)this->info)->itemCooldown + (int)(60.0f * RivalRun_RandF());
+        this->itemCooldown = this->info->itemCooldown + (int)(60.0f * RivalRun_RandF());
     }
 }
 
@@ -1549,7 +1548,7 @@ clCGameRB::~clCGameRB()
 {
     {
         if (g_weatherSystem) {
-            delete (WeatherSystem *)g_weatherSystem;
+            delete g_weatherSystem;
             g_weatherSystem = 0;
         }
         SetActiveCamera(0, 0);
@@ -1708,8 +1707,8 @@ clCGameRB::clCGameRB() {
     PreloadItemResources(0x3D);
     PreloadItemResources(0x3E);
     PreloadItemResources(0x6C);
-    if (*(void **)&g_weatherSystem == 0) {
-        *(void **)&g_weatherSystem = new WeatherSystem(1);
+    if (g_weatherSystem == 0) {
+        g_weatherSystem = new WeatherSystem(1);
     }
     SetResourceLoadingFlag(1);
 }
