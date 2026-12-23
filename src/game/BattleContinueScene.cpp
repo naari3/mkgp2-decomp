@@ -91,8 +91,7 @@ void **PtrVec_At(void *list, int index);
 #include "game/clFloatCntScheduler.h"
 ItemDisplay *ItemDisplay_GetOrCreate(void);
 void ItemDisplay_Hide(ItemDisplay *d);
-void UiSE_CountdownTick(int t);
-void UiSE_Decide2(void);
+#include "game/UISeHelpers.h"
 void DebugPrintf(const char *fmt, ...);
 void CoinCounter_dtor(CoinCounter *p, int flag);
 void CoinCounter_Draw(CoinCounter *p);
