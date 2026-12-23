@@ -66,8 +66,9 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   (since 12-23 real std::lists and every function matches; one extab
   position left, ~clTaskInterface, and with `-sym on` the text is right
   except the order of clTaskInterface's five members; thread_tips
-  "clCSSceneAttract with real std::list"), KartMovement (extab order, three near misses in
-  `docs/thread_tips.md`, "KartMovement without the size knob"),
+  "clCSSceneAttract with real std::list"), KartMovement (extab order; a trial without the size knob has text and
+  extab order right and only PhysicsStep 8 words off,
+  `docs/wip/kartmovement_header_trial/README.md`),
   car.cpp (text, data and extab order; since 12-23 the unit is car.cpp
   again, C++ except CarObject_FrameUpdate and the tail, 62 of its 84
   functions members; an MslObject using the real std::vector<bool> and

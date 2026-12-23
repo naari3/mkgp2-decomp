@@ -5150,6 +5150,12 @@ and `python3 -I tools/inltrace.py UNIT AUTOINL`:
 
 ## KartMovement without the size knob: three near misses (12-23)
 
+Newer state (12-23 evening, lane 1): `docs/wip/kartmovement_header_trial/README.md`.
+Text and extab order now come out right with no declaration and only
+PhysicsStep is off (8 words, two float registers). The "five points"
+figures below were wrong: a refused check prints the count where it passed
+the limit, not the size (Turn is about 760).
+
 Trial kept in `docs/wip/kartmovement_header_trial/` (four headers for the
 vector, matrix, speed curve and curve functions, a patch that moves the
 bodies out of KartMovement.cpp and builds the unit with `-inline noauto
