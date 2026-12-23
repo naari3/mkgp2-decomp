@@ -560,7 +560,6 @@
   },
   "src/game/nokonoko/NokoNoko.cpp": {
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
-    "__ct__8NokoNokoFPC3Vec": "NokoNoko_InitEntity",
     "@144": "@etb_80011D1C",
     "@145": "@eti_80026D74",
     "@182": "@etb_80011D24",

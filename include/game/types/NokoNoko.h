@@ -22,7 +22,8 @@ struct NokoNoko {
     /* 0x038 */ float blend;
     /* 0x03C */ float frame2;
 #ifdef __cplusplus
-    NokoNoko(const Vec *); /* NokoNoko_InitEntity */
+    NokoNoko(Vec *pos);
+    void Update();
     ~NokoNoko() {}
 #endif
 };

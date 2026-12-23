@@ -304,7 +304,6 @@ extern void ShadowBillboard_StepSimple(void *, int, int);
 extern void ShadowBillboard_Tick(void *, int, int);
 extern void ShadowBillboard_TriggerSpinFlash(void *);
 extern void SoundCtrl_SetVolume(void *snd, float v);
-extern void SoundObj_PlaySE(void *snd, int id);
 extern void SpeedBoost_Apply(void *obj, int id, float v);
 extern void StrPcb_SetForceLevel(void *pcb, int v);
 extern void StrPcb_SetDamperLevel(void *pcb, int v);

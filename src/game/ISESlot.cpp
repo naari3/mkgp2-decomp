@@ -15,7 +15,6 @@ struct ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
 int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *target,
                                         Vec *out, float magnitude);
 void FinalLapCoinJump_SetEnable(ShadowBillboard *sb, int enabled);
-extern int g_gameMode;
 }
 
 /* ASSUMED: the file's constants (.sdata2 0x806D26C8..0x806D26DC) are 0.0,

@@ -20,7 +20,6 @@ extern "C" {
 
 extern "C" {
 extern unsigned char g_taFirstFrameDone;
-extern int g_cupId;
 extern void *g_taGhostCar;
 extern struct ItemSelectChildSprite *g_taSound;
 extern void *g_drawManager;
