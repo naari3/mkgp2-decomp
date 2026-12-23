@@ -317,11 +317,11 @@ extern "C++" void clCSPartsTARanking::Close() {
     self->state = 3;
     self->timer = 0.0f;
     PanelItem *e;
-    e = (PanelItem *)self->vec.at(0x17d);
+    e = self->vec.at(0x17d);
     e->tracks[0].SetAll(1.0f, 0.0f, 0.125f, 0.0f, 1.0f);
-    e = (PanelItem *)self->vec.at(0x17e);
+    e = self->vec.at(0x17e);
     e->tracks[0].SetAll(1.0f, 0.0f, 0.1f, 0.0f, 1.0f);
-    e = (PanelItem *)self->vec.at(0x17f);
+    e = self->vec.at(0x17f);
     e->tracks[0].SetAll(1.0f, 0.0f, 0.1f, 0.0f, 1.0f);
     Cursor *c = self->cursor.p;
     if (c->on && c->state != 1) {
@@ -340,7 +340,7 @@ extern "C++" void clCSPartsTARanking::Update() {
                 if ((int)self->timer == i * 2) {
                     int off = i * 0x26;
                     for (int k = 0; k < 0x26; k++) {
-                        ((PanelItem *)self->vec.at(off + k))->tracks[3].Set(self->xs[k] + kTaRankingSlideX[row][0], self->xs[k] + kTaRankingSlideX[row][1], 0.06666667f);
+                        (self->vec.at(off + k))->tracks[3].Set(self->xs[k] + kTaRankingSlideX[row][0], self->xs[k] + kTaRankingSlideX[row][1], 0.06666667f);
                     }
                     break;
                 }
@@ -364,7 +364,7 @@ extern "C++" void clCSPartsTARanking::Update() {
                 if ((int)self->timer == i * 2) {
                     int off = i * 0x26;
                     for (int k = 0; k < 0x26; k++) {
-                        ((PanelItem *)self->vec.at(off + k))->tracks[3].Set(self->xs[k] + kTaRankingSlideX[row][1], self->xs[k] + kTaRankingSlideX[row][2], 0.06666667f);
+                        (self->vec.at(off + k))->tracks[3].Set(self->xs[k] + kTaRankingSlideX[row][1], self->xs[k] + kTaRankingSlideX[row][2], 0.06666667f);
                     }
                     break;
                 }
