@@ -608,3 +608,10 @@ Offset- or number-style names left alone, and why:
   recvTimeout, connectTimeout (the PcbConn.cpp callers); AmSys_ExiAcquire /
   AmSys_ExiRelease a0, a1 -> chan, dev (exi_connect2's). NetLinkA (amsrv):
   unk18/unk1C -> alignTx/alignRx (set to 1 like AcState's), unk30 -> id.
+- sysdolphin (12-23, lane 1): mtx.c data mtx_bss_806CE740 / mtx_bss_806CE76C ->
+  vec_alloc_data / mtx_alloc_data (the source called them HSD_Mtx_804C2310 /
+  HSD_Mtx_804C233C; same pattern as aobj_alloc_data etc.); texpdag.c
+  texpdag_nm1_data_806D0F68 -> zero_arg (the {ZERO, HSD_TE_0} input that
+  SimplifySrc puts in place of a folded source). Parameter names in
+  state_cache.c (the GX names: enable, func, update, comp0, ref0, op, ...),
+  mtx.c, texpdag.c and spline.c, and m2c locals in aobj/fobj/jobj/spline.

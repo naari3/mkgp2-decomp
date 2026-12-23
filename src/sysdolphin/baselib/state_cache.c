@@ -78,79 +78,79 @@ void HSD_StateSetBlendMode(int type, int src_factor, int dst_factor, int op)
     }
 }
 
-void HSD_StateSetZMode(int arg0, int arg1, int arg2)
+void HSD_StateSetZMode(int enable, int func, int update)
 {
-    arg2 = arg2 ? GX_TRUE : GX_FALSE;
-    arg0 = arg0 ? GX_TRUE : GX_FALSE;
+    update = update ? GX_TRUE : GX_FALSE;
+    enable = enable ? GX_TRUE : GX_FALSE;
 
-    if (state_z_enable != (u32) arg0 || state_z_func != arg1 ||
-        state_z_update != (u32) arg2)
+    if (state_z_enable != (u32) enable || state_z_func != func ||
+        state_z_update != (u32) update)
     {
-        GXSetZMode(arg0, arg1, arg2);
-        state_z_enable = arg0;
-        state_z_func = arg1;
-        state_z_update = arg2;
+        GXSetZMode(enable, func, update);
+        state_z_enable = enable;
+        state_z_func = func;
+        state_z_update = update;
     }
 }
 
-void HSD_StateSetAlphaCompare(int arg0, u8 arg1, int arg2, int arg3, u8 arg4)
+void HSD_StateSetAlphaCompare(int comp0, u8 ref0, int op, int comp1, u8 ref1)
 {
-    if (state_alpha_comp0 != arg0 || state_alpha_ref0 != arg1 ||
-        state_alpha_op != arg2 || state_alpha_comp1 != arg3 ||
-        state_alpha_ref1 != arg4)
+    if (state_alpha_comp0 != comp0 || state_alpha_ref0 != ref0 ||
+        state_alpha_op != op || state_alpha_comp1 != comp1 ||
+        state_alpha_ref1 != ref1)
     {
-        GXSetAlphaCompare(arg0, arg1, arg2, arg3, arg4);
-        state_alpha_comp0 = arg0;
-        state_alpha_ref0 = arg1;
-        state_alpha_op = arg2;
-        state_alpha_comp1 = arg3;
-        state_alpha_ref1 = arg4;
+        GXSetAlphaCompare(comp0, ref0, op, comp1, ref1);
+        state_alpha_comp0 = comp0;
+        state_alpha_ref0 = ref0;
+        state_alpha_op = op;
+        state_alpha_comp1 = comp1;
+        state_alpha_ref1 = ref1;
     }
 }
 
-void HSD_StateSetColorUpdate(int arg0)
+void HSD_StateSetColorUpdate(int enable)
 {
-    arg0 = arg0 ? GX_TRUE : GX_FALSE;
-    if (state_color_update != (u32) arg0) {
-        GXSetColorUpdate(arg0);
-        state_color_update = arg0;
+    enable = enable ? GX_TRUE : GX_FALSE;
+    if (state_color_update != (u32) enable) {
+        GXSetColorUpdate(enable);
+        state_color_update = enable;
     }
 }
 
-void HSD_StateSetAlphaUpdate(int arg0)
+void HSD_StateSetAlphaUpdate(int enable)
 {
-    arg0 = arg0 ? GX_TRUE : GX_FALSE;
-    if (state_alpha_update != (u32) arg0) {
-        GXSetAlphaUpdate(arg0);
-        state_alpha_update = arg0;
+    enable = enable ? GX_TRUE : GX_FALSE;
+    if (state_alpha_update != (u32) enable) {
+        GXSetAlphaUpdate(enable);
+        state_alpha_update = enable;
     }
 }
 
-void HSD_StateSetDstAlpha(int arg0, u8 arg1)
+void HSD_StateSetDstAlpha(int enable, u8 alpha)
 {
-    arg0 = arg0 ? GX_TRUE : GX_FALSE;
-    if (state_enable_dst_alpha != (u32) arg0 || state_dst_alpha != arg1) {
-        GXSetDstAlpha(arg0, arg1);
-        state_enable_dst_alpha = arg0;
-        state_dst_alpha = arg1;
+    enable = enable ? GX_TRUE : GX_FALSE;
+    if (state_enable_dst_alpha != (u32) enable || state_dst_alpha != alpha) {
+        GXSetDstAlpha(enable, alpha);
+        state_enable_dst_alpha = enable;
+        state_dst_alpha = alpha;
     }
 }
 
-void HSD_StateSetZCompLoc(int arg0)
+void HSD_StateSetZCompLoc(int before_tex)
 {
-    arg0 = arg0 ? GX_TRUE : GX_FALSE;
-    if (state_before_tex != (u32) arg0) {
-        GXSetZCompLoc(arg0);
-        state_before_tex = (u8) arg0;
+    before_tex = before_tex ? GX_TRUE : GX_FALSE;
+    if (state_before_tex != (u32) before_tex) {
+        GXSetZCompLoc(before_tex);
+        state_before_tex = (u8) before_tex;
     }
 }
 
-void HSD_StateSetDither(int arg0)
+void HSD_StateSetDither(int dither)
 {
-    arg0 = arg0 ? GX_TRUE : GX_FALSE;
-    if (state_dither != (u32) arg0) {
-        GXSetDither(arg0);
-        state_dither = arg0;
+    dither = dither ? GX_TRUE : GX_FALSE;
+    if (state_dither != (u32) dither) {
+        GXSetDither(dither);
+        state_dither = dither;
     }
 }
 
