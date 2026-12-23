@@ -1773,18 +1773,18 @@ void clCarObject::ApplyImpact(int mode, float x, float y, float z) { /* 0x8004B4
         d[2] *= inv;
     }
     if (!(this->driver.p->itemBus->mask & 0x10000000ULL) || !(unsigned char)mode) {
-        float s = lbl_806D273C * len;
+        float s = 0.2f * len;
         d[0] *= s;
         d[1] *= s;
         d[2] *= s;
         KartItem_AddImpactClamped(this->movement.p, d);
         len = lbl_806D2740 - len;
         if (len < lbl_806D26EC) len = 1.0f;
-        len *= lbl_806D273C;
+        len *= 0.2f;
     } else if (ItemBus_TestFlags((ItemEffectBus *)this->driver.p->itemBus, 0x10000000ULL) == 1) { /* the cast changes the code even though itemBus already has this type */
         len = lbl_806D2740 - len;
         if (len < lbl_806D26EC) len = 1.0f;
-        len *= lbl_806D273C;
+        len *= 0.2f;
     }
     {
         float proj;
@@ -2461,7 +2461,7 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244  CarObject_Update
             StrPcb_SetVibrationLevel(StrPcb_GetInstance(), 0);
         }
     }
-    this->movement->wallDamping = lbl_806D2778;
+    this->movement->wallDamping = 0.7f;
     bonus = Saturate_Double(lbl_806D2784 * (float)this->coinCount, lbl_806D26EC, lbl_806D2788);
     if ((int)g_gameMode == 2) {
         KartMovement_UpdateBoostVisualBlend(this->driver.get(), this->movement.get(), &outA, &outB, &this->boostBlend);
@@ -3062,7 +3062,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
       boostBlend(0), rumbleSign(lbl_806D26FC), shownSteering(lbl_806D26EC), unkEC(0), prevRank(-1), inWarpZone(0), rumbleCooldown(0),
       fellOff(0), coinSePending(1), coinBonusEnabled(1), coinJumpEnabled(0), unk100(0),
       autoDrive(autoRunMode(pathId)), resultSePlayed(0),
-      engineVolume(lbl_806D275C), postFxU(lbl_806D26EC), postFxV(lbl_806D26EC)
+      engineVolume(0.78f), postFxU(lbl_806D26EC), postFxV(lbl_806D26EC)
 {
     if (isPlayer == 1 && keepWheelState == 0) {
         if (*(unsigned char *)&g_ezTopUseMenuSystem == 0) {
@@ -3147,7 +3147,7 @@ void clCarObject::UpdateCamera(void *arg2, int arg3) { /* 0x8004EDD4 size:0x204 
     } else {
         mv = this->movement.get();
         keySpeed = KartItem_CalcKeySpeedFromTable(mv);
-        ratio = Saturate_Double(mv->CalcSpeedWithCoinBonus(0) / (lbl_806D2770 * keySpeed), lbl_806D26EC, lbl_806D26FC);
+        ratio = Saturate_Double(mv->CalcSpeedWithCoinBonus(0) / (3.6f * keySpeed), lbl_806D26EC, lbl_806D26FC);
         bus = this->driver->itemBus;
         sel = 0.0f;
         if ((bus->mask & 0x0000200000000000ULL) == 0) {
@@ -3208,7 +3208,7 @@ static inline float KartItem_CalcMaxSpeedWithBonus_inl(clCarObject *self) {
             keySpeed = lbl_806D276C;
         }
     }
-    max = lbl_806D2770 * keySpeed;
+    max = 3.6f * keySpeed;
     max = max * (lbl_806D26FC + mv->coinBonus);
     return max;
 }
@@ -3269,7 +3269,7 @@ void clCarObject::ResetWheel() { /* 0x8004F174 size:0x58 KartItem_ResetStrPcbToI
 
 void clCarObject::SetWheelPosition(float speed) { /* 0x8004F1CC size:0x6C KartItem_SetStrPcbIntensityFromSpeed */
     if (isPlayer) {
-        float s = Saturate_Double(speed, lbl_806D26E4, lbl_806D26FC);
+        float s = Saturate_Double(speed, -1.0f, lbl_806D26FC);
         float scaled;
         void *pcb = StrPcb_GetInstance();
         scaled = lbl_806D27E4 * s;
@@ -3702,7 +3702,7 @@ int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Handle__17
         ok = HIE_CancelB(this->owner);
         break;
     case 0x19:
-        this->blend = lbl_806D2704;
+        this->blend = 8.0f;
         this->owner->movement.p->scale = lbl_806D2708;
         break;
     case 0x141:
@@ -3710,10 +3710,10 @@ int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Handle__17
         ok = (this->owner)->ApplyBoost(6, lbl_806D26F0);
         break;
     case 0x1B:
-        this->blend = lbl_806D2704;
+        this->blend = 8.0f;
         break;
     case 0x1A:
-        this->blend = lbl_806D2704;
+        this->blend = 8.0f;
         break;
     case 0x142:
         ok = (this->owner)->ApplyBoost(6, lbl_806D26F0);
@@ -3722,7 +3722,7 @@ int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Handle__17
         this->blend = *(float *)&lbl_806D270C;
         break;
     case 0x1C:
-        this->blend = lbl_806D2704;
+        this->blend = 8.0f;
         break;
     case 0x1D:
         this->blend = *(float *)&lbl_806D270C;
@@ -3879,7 +3879,7 @@ int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, void *itemObj
         lane->state10 = 0;
         lane->blend = lbl_806D26FC;
     }
-    this->intensity10 *= lbl_806D26E4;
+    this->intensity10 *= -1.0f;
     ItemEffect_Dispatch(lane, this->owner, this->laneKindC, this->steering, this->speed, desc, itemId, itemObj, arg4, this->intensity10);
     if (this->run14 < desc->priorityC) {
         this->run14 = desc->priorityC;
@@ -3926,7 +3926,7 @@ void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsigned cha
                     float sum = t0 + t1;
                     float t2 = pd[2] * pr[2];
                     if (t2 + sum < lbl_806D26EC) {
-                        lane->blend = lbl_806D26E4;
+                        lane->blend = -1.0f;
                     } else {
                         lane->blend = lbl_806D26FC;
                     }
@@ -3950,7 +3950,7 @@ void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsigned cha
         float sp;
 
         if (owner->isPlayer != 0) {
-            StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, lbl_806D26E4);
+            StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, -1.0f);
         }
         mov = owner->movement.p;
         mov->velocity.x = mov->velocity.x * lbl_806D2718;
@@ -4415,7 +4415,7 @@ static inline void TryStartBossGrab(ItemStateBlock *self, void *arg, int idx) {
         ShadowBillboard_SetFixedPosition(bb2, &vg);
     }
     if (self->owner->isPlayer != 0) {
-        StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, lbl_806D26E4);
+        StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, -1.0f);
     }
     {
         KartMovement *m4 = self->owner->movement.get();
@@ -4478,7 +4478,7 @@ int ItemStateBlock::TryStartByCategory(int itemId, void *arg) { /* 0x80051304 si
         this->curItemId = itemId;
         ItemEffect_TornadoLift(this->guard.get(), this->owner->movement->orientation[0]);
         if (this->owner->isPlayer != 0) {
-            StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, lbl_806D26E4);
+            StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, -1.0f);
         }
         {
             KartMovement *m = this->owner->movement.get();
@@ -4567,7 +4567,7 @@ void ItemStateBlock::Explosion(int idx, const void *arg) { /* 0x80051648 size:0x
     }
     ItemStateSlotC_TryArm(this->guard.get(), &a, &d, this->owner->movement->orientation[0]);
     if (this->owner->isPlayer != 0) {
-        StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, lbl_806D26E4);
+        StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, -1.0f);
     }
     {
         KartMovement *m = this->owner->movement.get();
@@ -4627,7 +4627,7 @@ void ItemStateBlock::Trap(int idx, void *arg) { /* 0x80051834 size:0x23C  Trap__
                 float t1 = pr[1] * pd[1];
                 float sum = t0 + t1;
                 float t2 = pr[2] * pd[2];
-                if (t2 + sum < lbl_806D26EC) scale = lbl_806D26E4;
+                if (t2 + sum < lbl_806D26EC) scale = -1.0f;
             }
         }
         scale *= sTrapItems[idx].scaleB;
@@ -4813,7 +4813,7 @@ void clCollPlayer::RunCollisionSweep() { /* 0x80051DEC size:0x36C RunCollisionSw
             centerA.x = mt[12];
             centerA.y = mt[13];
             centerA.z = mt[14];
-            CollisionObject_SetBox(&objA, &centerA, &halfA, lbl_806D2704, lbl_806D27B0, lbl_806D2714);
+            CollisionObject_SetBox(&objA, &centerA, &halfA, 8.0f, lbl_806D27B0, lbl_806D2714);
             while (nb != sent) {
                 if (i != j && !done[j]) {
                     CollisionObject objB(-1, 0);
@@ -4830,7 +4830,7 @@ void clCollPlayer::RunCollisionSweep() { /* 0x80051DEC size:0x36C RunCollisionSw
                     centerB.x = mt[12];
                     centerB.y = mt[13];
                     centerB.z = mt[14];
-                    CollisionObject_SetBox(&objB, &centerB, &halfB, lbl_806D2704, lbl_806D27B0, lbl_806D2714);
+                    CollisionObject_SetBox(&objB, &centerB, &halfB, 8.0f, lbl_806D27B0, lbl_806D2714);
                     if (g_objCollChecker && CollisionTest_CalcPenetration(g_objCollChecker, &objA, &objB) > lbl_806D26EC) {
                         (*na)->Collide((*nb)->driver.p);
                         (*nb)->Collide((*na)->driver.p);

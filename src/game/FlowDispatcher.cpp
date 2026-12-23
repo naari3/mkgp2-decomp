@@ -41,9 +41,9 @@ static const float sSpeedCurves[255] = {
     83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f,
     83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f
 };
-extern const char *const lbl_806D2260;
-const char *const lbl_806D2260 = "BUILD Feb  6 2007 : 08:25:20";
-extern "C" const char lbl_806D2264[] = "";
+extern const char *const g_buildStampLabel;
+const char *const g_buildStampLabel = "BUILD Feb  6 2007 : 08:25:20";
+extern "C" const char g_emptyLabel[] = "";
 extern const char kFlowDebugText[380] =
     "application\n\0\0\0\0"
     "return main menu\n\0\0\0"
@@ -103,11 +103,11 @@ extern "C" void Flow_TransitionTo(FlowDispatcher *self, int index)
             self->currentIndex = index;
         }
         DebugPrintf(text + 0x440);
-        int size = HeapStats_DumpForTag(lbl_806D2264, 0);
+        int size = HeapStats_DumpForTag(g_emptyLabel, 0);
         DebugPrintf(self->entries[self->currentIndex].name);
         self->current = self->entries[self->currentIndex].create();
         DebugPrintf(text + 0x45c);
-        HeapStats_DumpForTag(lbl_806D2264, size);
+        HeapStats_DumpForTag(g_emptyLabel, size);
     }
 }
 
@@ -245,7 +245,7 @@ extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
     case 11: DebugOverlay_DumpPcbState(); break;
     case 12: DebugOverlay_KartPhysicsForLocalPlayer(); break;
     case 13:
-        OverlayText(1, 2, 2, lbl_806D2260);
+        OverlayText(1, 2, 2, g_buildStampLabel);
         OverlayText(1, 2, 3, text + 0x540, g_playerData.playsLeft);
         break;
     }
@@ -399,7 +399,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
  * MainGameLoop); MainGameLoop's cleanup actions reference it, so its one
  * out-of-line copy (0x8002CCD8) is emitted after FlowDispatcher_Create. */
 #include "game/types/size_t.h"
-extern "C" const char lbl_806D2264[];
+extern "C" const char g_emptyLabel[];
 /* === extracted from auto_FlowDispatcher_Creat_text === */
 /* Copy into the TU between forward decls and function bodies; */
 /* keep emit order = target section layout (do not sort). */
@@ -425,7 +425,7 @@ inline FlowDispatcher::FlowDispatcher(FlowEntry *t, int s) {
     entries = t;
     currentIndex = s;
     DebugPrintf(kFlowDebugText);
-    HeapStats_DumpForTag(lbl_806D2264, 0);
+    HeapStats_DumpForTag(g_emptyLabel, 0);
     menu = (FlowObject *)new clMenu((MenuEntry *)entries);
     if (s == -4) {
         current = menu;
@@ -443,9 +443,9 @@ inline FlowDispatcher::FlowDispatcher(FlowEntry *t, int s) {
     average[2] = 0.0f;
     frames = 0;
     cleanupTag = 0;
-    HeapStats_DumpForTag(lbl_806D2264, 0);
+    HeapStats_DumpForTag(g_emptyLabel, 0);
     DebugPrintf(kFlowDebugText);
-    DebugLog_LvIdMsg(0, 0, lbl_806D2264);
+    DebugLog_LvIdMsg(0, 0, g_emptyLabel);
 }
 
 extern "C" { FlowDispatcher *g_flowDispatcher; }

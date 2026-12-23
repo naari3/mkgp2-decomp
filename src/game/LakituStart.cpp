@@ -54,7 +54,7 @@ static inline void Dirty(HSD_JObj *j) {
 }
 static inline void HideCountdown(LakituStart *self) {
     for (unsigned i = 0; i < 6; ++i)
-        JObj_Hide(self->model, ResolveJointByName(self->model, g_lakituCountdownJointNames[i]), 0x10);
+        JObj_Hide(self->model, ResolveJointByName(self->model, g_lakituCountdownJointNames[i]), JOBJ_HIDDEN);
 }
 struct SyncFlags { BITFIELDS2(unsigned char countdown:5, unsigned char flags:3) };
 unsigned char LakituStart::UpdateCountdown() {
@@ -110,7 +110,7 @@ unsigned char LakituStart::UpdateCountdown() {
             this->phase = 2;
             HideCountdown(this);
             g_countdownPhase = 3;
-            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[0]), 0x10);
+            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[0]), JOBJ_HIDDEN);
             SoundMgr_PlaySE(69);
         }
     }
@@ -119,8 +119,8 @@ unsigned char LakituStart::UpdateCountdown() {
             this->phase = 3;
             HideCountdown(this);
             g_countdownPhase = 2;
-            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[0]), 0x10);
-            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[1]), 0x10);
+            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[0]), JOBJ_HIDDEN);
+            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[1]), JOBJ_HIDDEN);
             SoundMgr_PlaySE(69);
         }
     }
@@ -129,9 +129,9 @@ unsigned char LakituStart::UpdateCountdown() {
             this->phase = 4;
             HideCountdown(this);
             g_countdownPhase = 1;
-            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[0]), 0x10);
-            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[1]), 0x10);
-            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[2]), 0x10);
+            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[0]), JOBJ_HIDDEN);
+            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[1]), JOBJ_HIDDEN);
+            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[2]), JOBJ_HIDDEN);
             SoundMgr_PlaySE(69);
         }
     }
@@ -140,9 +140,9 @@ unsigned char LakituStart::UpdateCountdown() {
             this->phase = 6;
             HideCountdown(this);
             g_countdownPhase = 0;
-            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[3]), 0x10);
-            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[4]), 0x10);
-            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[5]), 0x10);
+            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[3]), JOBJ_HIDDEN);
+            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[4]), JOBJ_HIDDEN);
+            JObj_Show(this->model, ResolveJointByName(this->model, g_lakituCountdownJointNames[5]), JOBJ_HIDDEN);
             SoundMgr_PlaySE(70);
         }
     }

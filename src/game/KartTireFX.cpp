@@ -353,200 +353,200 @@ unsigned char KartTireFX::ResolveJoints(int kind, int mode) {
 void KartTireFX::ShowGearStageJObjs() {
     if (this->leftStage == 0) {
         if (this->nomalTireFL) {
-            JObj_Show(this->model, this->nomalTireFL, 0x10);
+            JObj_Show(this->model, this->nomalTireFL, JOBJ_HIDDEN);
         }
         if (this->nomalTireRL) {
-            JObj_Show(this->model, this->nomalTireRL, 0x10);
+            JObj_Show(this->model, this->nomalTireRL, JOBJ_HIDDEN);
         }
     } else {
         if (this->nomalTireFL) {
-            JObj_Hide(this->model, this->nomalTireFL, 0x10);
+            JObj_Hide(this->model, this->nomalTireFL, JOBJ_HIDDEN);
         }
         if (this->nomalTireRL) {
-            JObj_Hide(this->model, this->nomalTireRL, 0x10);
+            JObj_Hide(this->model, this->nomalTireRL, JOBJ_HIDDEN);
         }
     }
     if (this->rightStage == 0) {
         if (this->nomalTireFR) {
-            JObj_Show(this->model, this->nomalTireFR, 0x10);
+            JObj_Show(this->model, this->nomalTireFR, JOBJ_HIDDEN);
         }
         if (this->nomalTireRR) {
-            JObj_Show(this->model, this->nomalTireRR, 0x10);
+            JObj_Show(this->model, this->nomalTireRR, JOBJ_HIDDEN);
         }
     } else {
         if (this->nomalTireRR) {
-            JObj_Hide(this->model, this->nomalTireRR, 0x10);
+            JObj_Hide(this->model, this->nomalTireRR, JOBJ_HIDDEN);
         }
         if (this->nomalTireFR) {
-            JObj_Hide(this->model, this->nomalTireFR, 0x10);
+            JObj_Hide(this->model, this->nomalTireFR, JOBJ_HIDDEN);
         }
     }
     if (this->leftStage == 1) {
         if (this->kakuTireFL) {
-            JObj_Show(this->model, this->kakuTireFL, 0x10);
+            JObj_Show(this->model, this->kakuTireFL, JOBJ_HIDDEN);
         }
         if (this->kakuTireRL) {
-            JObj_Show(this->model, this->kakuTireRL, 0x10);
+            JObj_Show(this->model, this->kakuTireRL, JOBJ_HIDDEN);
         }
     } else {
         if (this->kakuTireFL) {
-            JObj_Hide(this->model, this->kakuTireFL, 0x10);
+            JObj_Hide(this->model, this->kakuTireFL, JOBJ_HIDDEN);
         }
         if (this->kakuTireRL) {
-            JObj_Hide(this->model, this->kakuTireRL, 0x10);
+            JObj_Hide(this->model, this->kakuTireRL, JOBJ_HIDDEN);
         }
     }
     if (this->rightStage == 1) {
         if (this->kakuTireFR) {
-            JObj_Show(this->model, this->kakuTireFR, 0x10);
+            JObj_Show(this->model, this->kakuTireFR, JOBJ_HIDDEN);
         }
         if (this->kakuTireRR) {
-            JObj_Show(this->model, this->kakuTireRR, 0x10);
+            JObj_Show(this->model, this->kakuTireRR, JOBJ_HIDDEN);
         }
     } else {
         if (this->kakuTireFR) {
-            JObj_Hide(this->model, this->kakuTireFR, 0x10);
+            JObj_Hide(this->model, this->kakuTireFR, JOBJ_HIDDEN);
         }
         if (this->kakuTireRR) {
-            JObj_Hide(this->model, this->kakuTireRR, 0x10);
+            JObj_Hide(this->model, this->kakuTireRR, JOBJ_HIDDEN);
         }
     }
     if (this->leftStage == 4) {
         if (this->snowTireFL) {
-            JObj_Show(this->model, this->snowTireFL, 0x10);
+            JObj_Show(this->model, this->snowTireFL, JOBJ_HIDDEN);
         }
         if (this->snowTireRL) {
-            JObj_Show(this->model, this->snowTireRL, 0x10);
+            JObj_Show(this->model, this->snowTireRL, JOBJ_HIDDEN);
         }
     } else {
         if (this->snowTireFL) {
-            JObj_Hide(this->model, this->snowTireFL, 0x10);
+            JObj_Hide(this->model, this->snowTireFL, JOBJ_HIDDEN);
         }
         if (this->snowTireRL) {
-            JObj_Hide(this->model, this->snowTireRL, 0x10);
+            JObj_Hide(this->model, this->snowTireRL, JOBJ_HIDDEN);
         }
     }
     if (this->rightStage == 4) {
         if (this->snowTireFR) {
-            JObj_Show(this->model, this->snowTireFR, 0x10);
+            JObj_Show(this->model, this->snowTireFR, JOBJ_HIDDEN);
         }
         if (this->snowTireRR) {
-            JObj_Show(this->model, this->snowTireRR, 0x10);
+            JObj_Show(this->model, this->snowTireRR, JOBJ_HIDDEN);
         }
     } else {
         if (this->snowTireFR) {
-            JObj_Hide(this->model, this->snowTireFR, 0x10);
+            JObj_Hide(this->model, this->snowTireFR, JOBJ_HIDDEN);
         }
         if (this->snowTireRR) {
-            JObj_Hide(this->model, this->snowTireRR, 0x10);
+            JObj_Hide(this->model, this->snowTireRR, JOBJ_HIDDEN);
         }
     }
     if (this->leftStage == 2) {
         if (this->oilTireFL) {
-            JObj_Show(this->model, this->oilTireFL, 0x10);
+            JObj_Show(this->model, this->oilTireFL, JOBJ_HIDDEN);
         }
         if (this->oilTireRL) {
-            JObj_Show(this->model, this->oilTireRL, 0x10);
+            JObj_Show(this->model, this->oilTireRL, JOBJ_HIDDEN);
         }
         if (this->oilGridFL) {
-            JObj_Show(this->model, this->oilGridFL, 0x10);
+            JObj_Show(this->model, this->oilGridFL, JOBJ_HIDDEN);
         }
         if (this->oilGridRL) {
-            JObj_Show(this->model, this->oilGridRL, 0x10);
+            JObj_Show(this->model, this->oilGridRL, JOBJ_HIDDEN);
         }
     } else {
         if (this->oilTireFL) {
-            JObj_Hide(this->model, this->oilTireFL, 0x10);
+            JObj_Hide(this->model, this->oilTireFL, JOBJ_HIDDEN);
         }
         if (this->oilTireRL) {
-            JObj_Hide(this->model, this->oilTireRL, 0x10);
+            JObj_Hide(this->model, this->oilTireRL, JOBJ_HIDDEN);
         }
         if (this->oilGridFL) {
-            JObj_Hide(this->model, this->oilGridFL, 0x10);
+            JObj_Hide(this->model, this->oilGridFL, JOBJ_HIDDEN);
         }
         if (this->oilGridRL) {
-            JObj_Hide(this->model, this->oilGridRL, 0x10);
+            JObj_Hide(this->model, this->oilGridRL, JOBJ_HIDDEN);
         }
     }
     if (this->rightStage == 2) {
         if (this->oilTireFR) {
-            JObj_Show(this->model, this->oilTireFR, 0x10);
+            JObj_Show(this->model, this->oilTireFR, JOBJ_HIDDEN);
         }
         if (this->oilTireRR) {
-            JObj_Show(this->model, this->oilTireRR, 0x10);
+            JObj_Show(this->model, this->oilTireRR, JOBJ_HIDDEN);
         }
         if (this->oilGridFR) {
-            JObj_Show(this->model, this->oilGridFR, 0x10);
+            JObj_Show(this->model, this->oilGridFR, JOBJ_HIDDEN);
         }
         if (this->oilGridRR) {
-            JObj_Show(this->model, this->oilGridRR, 0x10);
+            JObj_Show(this->model, this->oilGridRR, JOBJ_HIDDEN);
         }
     } else {
         if (this->oilTireFR) {
-            JObj_Hide(this->model, this->oilTireFR, 0x10);
+            JObj_Hide(this->model, this->oilTireFR, JOBJ_HIDDEN);
         }
         if (this->oilTireRR) {
-            JObj_Hide(this->model, this->oilTireRR, 0x10);
+            JObj_Hide(this->model, this->oilTireRR, JOBJ_HIDDEN);
         }
         if (this->oilGridFR) {
-            JObj_Hide(this->model, this->oilGridFR, 0x10);
+            JObj_Hide(this->model, this->oilGridFR, JOBJ_HIDDEN);
         }
         if (this->oilGridRR) {
-            JObj_Hide(this->model, this->oilGridRR, 0x10);
+            JObj_Hide(this->model, this->oilGridRR, JOBJ_HIDDEN);
         }
     }
     if (this->leftStage == 3) {
         if (this->punkTireFL) {
-            JObj_Show(this->model, this->punkTireFL, 0x10);
+            JObj_Show(this->model, this->punkTireFL, JOBJ_HIDDEN);
         }
         if (this->punkTireRL) {
-            JObj_Show(this->model, this->punkTireRL, 0x10);
+            JObj_Show(this->model, this->punkTireRL, JOBJ_HIDDEN);
         }
         if (this->punkGridFL) {
-            JObj_Show(this->model, this->punkGridFL, 0x10);
+            JObj_Show(this->model, this->punkGridFL, JOBJ_HIDDEN);
         }
         if (this->punkGridRL) {
-            JObj_Show(this->model, this->punkGridRL, 0x10);
+            JObj_Show(this->model, this->punkGridRL, JOBJ_HIDDEN);
         }
     } else {
         if (this->punkTireFL) {
-            JObj_Hide(this->model, this->punkTireFL, 0x10);
+            JObj_Hide(this->model, this->punkTireFL, JOBJ_HIDDEN);
         }
         if (this->punkTireRL) {
-            JObj_Hide(this->model, this->punkTireRL, 0x10);
+            JObj_Hide(this->model, this->punkTireRL, JOBJ_HIDDEN);
         }
         if (this->punkGridFL) {
-            JObj_Hide(this->model, this->punkGridFL, 0x10);
+            JObj_Hide(this->model, this->punkGridFL, JOBJ_HIDDEN);
         }
         if (this->punkGridRL) {
-            JObj_Hide(this->model, this->punkGridRL, 0x10);
+            JObj_Hide(this->model, this->punkGridRL, JOBJ_HIDDEN);
         }
     }
     if (this->rightStage == 3) {
         if (this->punkGridFR) {
-            JObj_Show(this->model, this->punkGridFR, 0x10);
+            JObj_Show(this->model, this->punkGridFR, JOBJ_HIDDEN);
         }
         if (this->punkGridRR) {
-            JObj_Show(this->model, this->punkGridRR, 0x10);
+            JObj_Show(this->model, this->punkGridRR, JOBJ_HIDDEN);
         }
         if (this->punkTireFR) {
-            JObj_Show(this->model, this->punkTireFR, 0x10);
+            JObj_Show(this->model, this->punkTireFR, JOBJ_HIDDEN);
         }
         if (this->punkTireRR) {
-            JObj_Show(this->model, this->punkTireRR, 0x10);
+            JObj_Show(this->model, this->punkTireRR, JOBJ_HIDDEN);
         }
     } else {
         if (this->punkGridFR) {
-            JObj_Hide(this->model, this->punkGridFR, 0x10);
+            JObj_Hide(this->model, this->punkGridFR, JOBJ_HIDDEN);
         }
         if (this->punkGridRR) {
-            JObj_Hide(this->model, this->punkGridRR, 0x10);
+            JObj_Hide(this->model, this->punkGridRR, JOBJ_HIDDEN);
         }
         if (this->punkTireFR) {
-            JObj_Hide(this->model, this->punkTireFR, 0x10);
+            JObj_Hide(this->model, this->punkTireFR, JOBJ_HIDDEN);
         }
         if (this->punkTireRR) {
-            JObj_Hide(this->model, this->punkTireRR, 0x10);
+            JObj_Hide(this->model, this->punkTireRR, JOBJ_HIDDEN);
         }
     }
 }

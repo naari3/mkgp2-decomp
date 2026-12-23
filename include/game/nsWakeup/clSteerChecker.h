@@ -36,7 +36,7 @@ struct clSteerChecker : clInterface {
         case 1: self->step = PMF_OF_AS(CardStep, &clSteerChecker::StepCommCheck); self->result = 0; return 2;
         case 2: self->step = PMF_OF_AS(CardStep, &clSteerChecker::StepInputCheck); self->result = 2; return 3;
         default:
-            DebugPrintf(lbl_80312F14, status);
+            DebugPrintf(g_printerExecModeErrorMsg, status);
             self->step = PMF_OF_AS(CardStep, &clSteerChecker::StepInputCheck); self->result = 3; return 3;
         }
     }

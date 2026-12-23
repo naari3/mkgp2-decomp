@@ -295,9 +295,9 @@ void DrawEffect_Cb_KartWheelSmokeOrbital_Tick(DrawEffect *self)
     float inv2[4][4];
     float root[4][4];
     Vec joint;
-    Vec local;
-    Vec local2;
-    Vec local3;
+    Vec posIn;
+    Vec jointIn;
+    Vec offsetIn;
     Vec pos;
     float pitch;
     float yaw;
@@ -321,13 +321,13 @@ void DrawEffect_Cb_KartWheelSmokeOrbital_Tick(DrawEffect *self)
         }
         Mtx_TransposeToMtx44(inv, KartDriver_GetKartRootMtx(self->driver));
         Mtx44_Inverse_GaussJordan(inv, inv);
-        local = self->pos;
-        Mtx44_TransformVec3(&self->offset, inv, &local);
+        posIn = self->pos;
+        Mtx44_TransformVec3(&self->offset, inv, &posIn);
         Mtx44_GetTranslation_RowMajor(&joint, KartDriver_GetJointByIdx(self->driver, 0xF));
         Mtx_TransposeToMtx44(inv2, KartDriver_GetKartRootMtx(self->driver));
         Mtx44_Inverse_GaussJordan(inv2, inv2);
-        local2 = joint;
-        Mtx44_TransformVec3(&joint, inv2, &local2);
+        jointIn = joint;
+        Mtx44_TransformVec3(&joint, inv2, &jointIn);
         Vec3_Subtract_DestFirst(&self->vel, &joint, &self->offset);
         pitch = BuildOrientationFromYaw(Vec3_ToPitch(&self->vel) + 0.017453289f * Rand_RangeFloat(-15.0f, 15.0f));
         yaw = BuildOrientationFromYaw(Vec3_ToYaw(&self->vel) + 0.017453289f * Rand_RangeFloat(-15.0f, 15.0f));
@@ -347,8 +347,8 @@ void DrawEffect_Cb_KartWheelSmokeOrbital_Tick(DrawEffect *self)
     }
     Vec3_Add_DestFirst(&self->offset, &self->offset, &self->vel);
     Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(self->driver));
-    local3 = self->offset;
-    Mtx44_TransformVec3(&self->pos, root, &local3);
+    offsetIn = self->offset;
+    Mtx44_TransformVec3(&self->pos, root, &offsetIn);
     self->scale = self->param[0] * self->param[1];
     pos = self->pos;
     VfxSlot_SetPositionFromVec(&self->slot, &pos);

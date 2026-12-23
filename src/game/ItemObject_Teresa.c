@@ -19,7 +19,7 @@
  * flag 0x10000) it bursts into six pieces and vanishes; while the target
  * is not in the stolen state its lifetime is cut short. */
 
-extern const char lbl_8032E630[];
+extern const char g_teresaCenterJointName[];
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
 extern void SpriteSlot_SetScale(void *slot, float s);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
@@ -51,7 +51,7 @@ static void Teresa_Burst(ItemObject *self, TeresaWork *sub)
     DrawEffect *e;
     int i;
 
-    JointByName_GetWorldPosition(&jpos, &self->sprite, lbl_8032E630);
+    JointByName_GetWorldPosition(&jpos, &self->sprite, g_teresaCenterJointName);
     for (i = 0; i < 6; i++) {
         e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
         if (e != 0) {
@@ -178,7 +178,7 @@ void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
     if (sub->target != 0 && sub->timers[2] == 0) {
         ItemEffectBus *st = sub->target->itemBus;
         if (has_flag(st, 0x10000ULL)) {
-            JointByName_GetWorldPosition(&jpos, &self->sprite, lbl_8032E630);
+            JointByName_GetWorldPosition(&jpos, &self->sprite, g_teresaCenterJointName);
             for (i = 0; i < 6; i++) {
                 e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
                 if (e != 0) {

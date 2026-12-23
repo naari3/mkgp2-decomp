@@ -1759,7 +1759,7 @@ void Sci2Card_ResetRetryAndStatus(void) {
 extern const char *lbl_803FFDF0_p19[10];
 
 
-extern char lbl_805AC5A4_p19[64];
+extern char g_itemGetReceiptText[64];
 extern int ItemAlias_DestToSource(int, unsigned char *);
 
 
@@ -1807,7 +1807,7 @@ char *Sci2Card_BuildItemGetReceiptLine(void) {
         if (itemClass >= 0 && itemClass <= 1) ordinary = 1;
         if (Receipt_IsSpecialItem(player->lastGetItem) == 1) special = 1;
     }
-    memset(lbl_805AC5A4_p19, 0, 64);
+    memset(g_itemGetReceiptText, 0, 64);
     if (count / 100 == 0)
         hundreds = "";
     else
@@ -1822,42 +1822,42 @@ char *Sci2Card_BuildItemGetReceiptLine(void) {
         ones = lbl_803FFDF0_p19[count % 10];
     if (g_playerData.playsLeft >= 49 && extra == 1) {
         if (isJapanese() == 0) {
-            sprintf(lbl_805AC5A4_p19, sItemGetLinesJa[2], hundreds, tens, ones);
+            sprintf(g_itemGetReceiptText, sItemGetLinesJa[2], hundreds, tens, ones);
         } else {
-            sprintf(lbl_805AC5A4_p19, sItemGetLinesEn[2], hundreds, tens, ones);
+            sprintf(g_itemGetReceiptText, sItemGetLinesEn[2], hundreds, tens, ones);
         }
     } else if (g_playerData.playsLeft >= 49 && count == 14) {
         if (isJapanese() == 0) {
-            sprintf(lbl_805AC5A4_p19, sItemGetLinesJa[1], hundreds, tens, ones);
+            sprintf(g_itemGetReceiptText, sItemGetLinesJa[1], hundreds, tens, ones);
         } else {
-            sprintf(lbl_805AC5A4_p19, sItemGetLinesEn[1], hundreds, tens, ones);
+            sprintf(g_itemGetReceiptText, sItemGetLinesEn[1], hundreds, tens, ones);
         }
     } else if (ordinary == 1) {
         if (isJapanese() == 0) {
-            sprintf(lbl_805AC5A4_p19, sItemGetLinesJa[4], hundreds, tens, ones);
+            sprintf(g_itemGetReceiptText, sItemGetLinesJa[4], hundreds, tens, ones);
         } else {
-            sprintf(lbl_805AC5A4_p19, sItemGetLinesEn[4], hundreds, tens, ones);
+            sprintf(g_itemGetReceiptText, sItemGetLinesEn[4], hundreds, tens, ones);
         }
     } else if (special == 1) {
         if (isJapanese() == 0) {
-            sprintf(lbl_805AC5A4_p19, sItemGetLinesJa[7], hundreds, tens, ones);
+            sprintf(g_itemGetReceiptText, sItemGetLinesJa[7], hundreds, tens, ones);
         } else {
-            sprintf(lbl_805AC5A4_p19, sItemGetLinesEn[7], hundreds, tens, ones);
+            sprintf(g_itemGetReceiptText, sItemGetLinesEn[7], hundreds, tens, ones);
         }
     } else if (remaining <= 5) {
         if (isJapanese() == 0) {
-            sprintf(lbl_805AC5A4_p19, sItemGetLinesJa[5], hundreds, tens, ones, lbl_803FFDF0_p19[remaining]);
+            sprintf(g_itemGetReceiptText, sItemGetLinesJa[5], hundreds, tens, ones, lbl_803FFDF0_p19[remaining]);
         } else {
-            sprintf(lbl_805AC5A4_p19, sItemGetLinesEn[5], hundreds, tens, ones, lbl_803FFDF0_p19[remaining]);
+            sprintf(g_itemGetReceiptText, sItemGetLinesEn[5], hundreds, tens, ones, lbl_803FFDF0_p19[remaining]);
         }
     } else {
         if (isJapanese() == 0) {
-            sprintf(lbl_805AC5A4_p19, sItemGetLinesJa[0], hundreds, tens, ones);
+            sprintf(g_itemGetReceiptText, sItemGetLinesJa[0], hundreds, tens, ones);
         } else {
-            sprintf(lbl_805AC5A4_p19, sItemGetLinesEn[0], hundreds, tens, ones);
+            sprintf(g_itemGetReceiptText, sItemGetLinesEn[0], hundreds, tens, ones);
         }
     }
-    return lbl_805AC5A4_p19;
+    return g_itemGetReceiptText;
 }
 
 /* ==== game/Sci2Card_PopulateRankRowByMode.c (0x800997e4) ==== */
@@ -1909,7 +1909,7 @@ unsigned char g_cleaningForceReset;
 unsigned char g_cleaningBusy;
 int g_receiptHighlightLine;
 int g_printFontPage;
-char lbl_805AC5A4_p19[64];
+char g_itemGetReceiptText[64];
 Stopwatch g_cardFontTransferStartTick;
 /* 0x805AC5F0: 16 bytes of .bss that nothing in the image reads or writes
  * (the next unit's .bss is only 8-aligned, so it is not padding). */

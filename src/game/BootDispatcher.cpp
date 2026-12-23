@@ -9,6 +9,7 @@
 #include "game/clstream/ClStream.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/size_t.h"
+#include <dolphin/gx/GXEnum.h>
 #pragma inline_max_size(10000)
 #include "game/BootDispatcher_private.h"
 #include "game/TestMenuPage.h"
@@ -18,7 +19,6 @@
 
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
-void *memset(void *, int, unsigned long);
 #include "game/Debug.h"
 #include "game/Profiler.h"
 #include "game/types/CardTaskManager.h"
@@ -424,8 +424,8 @@ extern "C" void BackupBuffer_Unused(void) {
 
 /* Its 0.0f is the pool entry 0x806D22A0, inside this file's pool. */
 extern "C" GXTexObj *BackupBuffer_InitAsTexture(void) {
-    GXInitTexObj(&g_backupBufferTexObj, g_backupBufferTexture, 0x280, 0x1E0, 4, 0, 0, 0);
-    GXInitTexObjLOD(&g_backupBufferTexObj, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+    GXInitTexObj(&g_backupBufferTexObj, g_backupBufferTexture, 0x280, 0x1E0, GX_TF_RGB565, GX_CLAMP, GX_CLAMP, 0);
+    GXInitTexObjLOD(&g_backupBufferTexObj, GX_NEAR, GX_NEAR, 0.0f, 0.0f, 0.0f, 0, 0, GX_ANISO_1);
     return &g_backupBufferTexObj;
 }
 
@@ -455,7 +455,7 @@ extern "C" void Frame_PostDraw_BackupBuffer(void)
             return;
         }
         GXSetTexCopySrc(0,0,640,480);
-        GXSetTexCopyDst(640,480,4,0);
+        GXSetTexCopyDst(640,480,GX_TF_RGB565,0);
         GXCopyTex(g_backupBufferTexture,0);
     }
 }

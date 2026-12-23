@@ -572,8 +572,8 @@ void CourseEnvironment::UpdateAndCullZones() {
                 if (s->filename) {
                     if (s->model && !TaskBucket_UpdateGroup(this->zoneManager, i)) clNormal3D_Exec(s->model);
                 } else if (s->joint) {
-                    if (s->references == 100) JObj_Hide(this->models[0], s->joint, 0x10);
-                    else if (s->references < 100) JObj_Show(this->models[0], s->joint, 0x10);
+                    if (s->references == 100) JObj_Hide(this->models[0], s->joint, JOBJ_HIDDEN);
+                    else if (s->references < 100) JObj_Show(this->models[0], s->joint, JOBJ_HIDDEN);
                 }
             }
         }
@@ -695,7 +695,7 @@ int CourseEnvironment::Load(int course) {
                         slot->model = 0;
                         slot->joint = ResolveJointByName(this->models[0], slot->jointName);
                         slot->references = 0;
-                        if (slot->joint) JObj_Hide(this->models[0], slot->joint, 0x10);
+                        if (slot->joint) JObj_Hide(this->models[0], slot->joint, JOBJ_HIDDEN);
                     }
                     MapAnim_LoadCupGroup(this->zoneManager, slot->filename, used, slot->model);
                     o->slot = used;
@@ -733,45 +733,45 @@ int CourseEnvironment::Load(int course) {
         if (this->joint0) this->models[0]->SetFlags(0x4000000, this->joint0);
         if (!g_longRoundFlag) {
             if (this->joint4) this->models[0]->SetFlags(0x4000000, this->joint4);
-            if (this->joint18) JObj_Show(this->models[0], this->joint18, 0x10);
-            if (this->joint4) JObj_Show(this->models[0], this->joint4, 0x10);
-            if (this->joint30) JObj_Show(this->models[0], this->joint30, 0x10);
-            if (this->joint20) JObj_Show(this->secondaryModel, this->joint20, 0x10);
-            if (this->joint1C) JObj_Hide(this->models[0], this->joint1C, 0x10);
-            if (this->joint8) JObj_Hide(this->models[0], this->joint8, 0x10);
-            if (this->joint34) JObj_Hide(this->models[0], this->joint34, 0x10);
-            if (this->joint24) JObj_Hide(this->secondaryModel, this->joint24, 0x10);
+            if (this->joint18) JObj_Show(this->models[0], this->joint18, JOBJ_HIDDEN);
+            if (this->joint4) JObj_Show(this->models[0], this->joint4, JOBJ_HIDDEN);
+            if (this->joint30) JObj_Show(this->models[0], this->joint30, JOBJ_HIDDEN);
+            if (this->joint20) JObj_Show(this->secondaryModel, this->joint20, JOBJ_HIDDEN);
+            if (this->joint1C) JObj_Hide(this->models[0], this->joint1C, JOBJ_HIDDEN);
+            if (this->joint8) JObj_Hide(this->models[0], this->joint8, JOBJ_HIDDEN);
+            if (this->joint34) JObj_Hide(this->models[0], this->joint34, JOBJ_HIDDEN);
+            if (this->joint24) JObj_Hide(this->secondaryModel, this->joint24, JOBJ_HIDDEN);
             if (!g_reverseRoundFlag) {
-                if (this->joint38) JObj_Show(this->models[0], this->joint38, 0x10);
-                if (this->joint3C) JObj_Hide(this->models[0], this->joint3C, 0x10);
-                if (this->joint40) JObj_Hide(this->models[0], this->joint40, 0x10);
-                if (this->joint44) JObj_Hide(this->models[0], this->joint44, 0x10);
+                if (this->joint38) JObj_Show(this->models[0], this->joint38, JOBJ_HIDDEN);
+                if (this->joint3C) JObj_Hide(this->models[0], this->joint3C, JOBJ_HIDDEN);
+                if (this->joint40) JObj_Hide(this->models[0], this->joint40, JOBJ_HIDDEN);
+                if (this->joint44) JObj_Hide(this->models[0], this->joint44, JOBJ_HIDDEN);
             } else {
-                if (this->joint38) JObj_Hide(this->models[0], this->joint38, 0x10);
-                if (this->joint3C) JObj_Hide(this->models[0], this->joint3C, 0x10);
-                if (this->joint40) JObj_Show(this->models[0], this->joint40, 0x10);
-                if (this->joint44) JObj_Hide(this->models[0], this->joint44, 0x10);
+                if (this->joint38) JObj_Hide(this->models[0], this->joint38, JOBJ_HIDDEN);
+                if (this->joint3C) JObj_Hide(this->models[0], this->joint3C, JOBJ_HIDDEN);
+                if (this->joint40) JObj_Show(this->models[0], this->joint40, JOBJ_HIDDEN);
+                if (this->joint44) JObj_Hide(this->models[0], this->joint44, JOBJ_HIDDEN);
             }
         } else {
             if (this->joint8) this->models[0]->SetFlags(0x4000000, this->joint8);
-            if (this->joint1C) JObj_Show(this->models[0], this->joint1C, 0x10);
-            if (this->joint8) JObj_Show(this->models[0], this->joint8, 0x10);
-            if (this->joint34) JObj_Show(this->models[0], this->joint34, 0x10);
-            if (this->joint24) JObj_Show(this->secondaryModel, this->joint24, 0x10);
-            if (this->joint18) JObj_Hide(this->models[0], this->joint18, 0x10);
-            if (this->joint4) JObj_Hide(this->models[0], this->joint4, 0x10);
-            if (this->joint30) JObj_Hide(this->models[0], this->joint30, 0x10);
-            if (this->joint20) JObj_Show(this->secondaryModel, this->joint20, 0x10);
+            if (this->joint1C) JObj_Show(this->models[0], this->joint1C, JOBJ_HIDDEN);
+            if (this->joint8) JObj_Show(this->models[0], this->joint8, JOBJ_HIDDEN);
+            if (this->joint34) JObj_Show(this->models[0], this->joint34, JOBJ_HIDDEN);
+            if (this->joint24) JObj_Show(this->secondaryModel, this->joint24, JOBJ_HIDDEN);
+            if (this->joint18) JObj_Hide(this->models[0], this->joint18, JOBJ_HIDDEN);
+            if (this->joint4) JObj_Hide(this->models[0], this->joint4, JOBJ_HIDDEN);
+            if (this->joint30) JObj_Hide(this->models[0], this->joint30, JOBJ_HIDDEN);
+            if (this->joint20) JObj_Show(this->secondaryModel, this->joint20, JOBJ_HIDDEN);
             if (!g_reverseRoundFlag) {
-                if (this->joint38) JObj_Hide(this->models[0], this->joint38, 0x10);
-                if (this->joint3C) JObj_Show(this->models[0], this->joint3C, 0x10);
-                if (this->joint40) JObj_Hide(this->models[0], this->joint40, 0x10);
-                if (this->joint44) JObj_Hide(this->models[0], this->joint44, 0x10);
+                if (this->joint38) JObj_Hide(this->models[0], this->joint38, JOBJ_HIDDEN);
+                if (this->joint3C) JObj_Show(this->models[0], this->joint3C, JOBJ_HIDDEN);
+                if (this->joint40) JObj_Hide(this->models[0], this->joint40, JOBJ_HIDDEN);
+                if (this->joint44) JObj_Hide(this->models[0], this->joint44, JOBJ_HIDDEN);
             } else {
-                if (this->joint38) JObj_Hide(this->models[0], this->joint38, 0x10);
-                if (this->joint3C) JObj_Hide(this->models[0], this->joint3C, 0x10);
-                if (this->joint40) JObj_Hide(this->models[0], this->joint40, 0x10);
-                if (this->joint44) JObj_Show(this->models[0], this->joint44, 0x10);
+                if (this->joint38) JObj_Hide(this->models[0], this->joint38, JOBJ_HIDDEN);
+                if (this->joint3C) JObj_Hide(this->models[0], this->joint3C, JOBJ_HIDDEN);
+                if (this->joint40) JObj_Hide(this->models[0], this->joint40, JOBJ_HIDDEN);
+                if (this->joint44) JObj_Show(this->models[0], this->joint44, JOBJ_HIDDEN);
             }
         }
     }
@@ -791,8 +791,8 @@ int CourseEnvironment::Load(int course) {
     this->objectManager = new SwitchList(this->models[0]);
     if (this->models[0]) {
         if (!g_longRoundFlag) Occluder_CollectFromJObj(shortJoint); else Occluder_CollectFromJObj(longJoint);
-        JObj_Hide(this->models[0], shortJoint, 0x10);
-        JObj_Hide(this->models[0], longJoint, 0x10);
+        JObj_Hide(this->models[0], shortJoint, JOBJ_HIDDEN);
+        JObj_Hide(this->models[0], longJoint, JOBJ_HIDDEN);
     }
     ProcessSystemTick(0);
     OSGetTime();

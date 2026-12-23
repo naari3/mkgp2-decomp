@@ -1467,6 +1467,18 @@ constructs and destroys this map; the object must be 0x10 bytes
 (count, header pointer, comparator byte, leftmost... see AssocTree's old
 layout: 4 words) so that clNormal3DNodeManager keeps its 0x24 bytes.
 
+## clObjCollChecker and TextRow use std::vector (12-23, fable thread)
+
+`include/game/types/clObjCollChecker.h` no longer defines PtrVecData,
+PtrVecBase and PtrVec; `clObjCollChecker::lists` is
+`std::vector<CollisionObject *> lists[2]`. `include/game/types/TextRow.h`
+has `std::vector<TextManager *> sprites` (was `PtrVec<TextManager *>`).
+Both headers include `<vector>`. No symbol changed: `__dt__6PtrVecFv`,
+`__ct__6PtrVecFv` and `erase__6PtrVecFPP15CollisionObject` keep their
+names in symbols.txt and are mapped from the std names in
+tools/extab_user_renames.json. clObjCollChecker.cpp and
+clCSScenePlayDemo.cpp are built with the MSL include path now.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
@@ -1880,3 +1892,11 @@ layout: 4 words) so that clNormal3DNodeManager keeps its 0x24 bytes.
 - 2026-12-23 lane 2: Scene3D.c strings named: lbl_802E96D0 -> g_cobjErrorRule, lbl_802E96FC -> g_cobjNotPerspectiveMsg, lbl_802E9728 -> g_lineDumpHeader, lbl_802E9740 -> g_lineDumpPoint, lbl_802E9764 -> g_lineDumpEnd (the last three: the line-path dump strings, no code reads them).
 - 2026-12-23 lane 2: BootDispatcher.cpp strings named: lbl_802E950C -> sBackupBufferAlignError, lbl_802E9538 -> sBackupBufferSizeError (symbols.txt too).
 - 2026-12-23 lane 2: data named (symbols.txt too): lbl_806DCF00/lbl_806DCF08 -> g_namCamSendTimeout/g_namCamRecvTimeout (NamCam.c), lbl_802EE510 -> g_efSpeedSourceFile (ef_speed.cpp, nsEffectSpeed.h), lbl_802EE138 -> g_miyCardCommandNames, lbl_802EE1E0 -> g_miyCardTestWords (clMiyoshiCardCreate.cpp), lbl_802EE4E4/lbl_802EE4F0 -> sShadowZeroOffset/sShakeZeroOffset (ShadowBillboard.c).
+- 2026-12-23 lane 2: BootDispatcher.cpp includes dolphin/gx/GXEnum.h (configure.py: -i include/libc) for GX names; its local memset declaration is gone; its @N keys in tools/extab_user_renames.json moved by 26.
+- 2026-12-23 lane 2: Terrain.c and car.cpp read some .sdata2 pool constants as float literals (Terrain: 0.0f, 1.0f, 1e6f, -1e5f; car.cpp: -1.0f, 8.0f, 0.2f, 0.78f, 3.6f, 0.7f) where main.dol stays identical; the rest stay reads of the lbl_806D23xx/26xx objects, since a literal there changes the code. No symbol names changed. Their @N keys in tools/extab_user_renames.json moved (Terrain 4, car.cpp 2).
+- 2026-12-23 lane 2: FlowDispatcher.cpp data named: lbl_806D2260 -> g_buildStampLabel (the pointer to g_buildStamp), lbl_806D2264 -> g_emptyLabel (the "" tag; FlowDispatcher_private.h too; symbols.txt too).
+- 2026-12-23 lane 2: the 0x10 passed to JObj_Hide/JObj_Show is JOBJ_HIDDEN in KartItem.cpp, LakituStart.cpp, CourseEnvironment.cpp, clItemBox.cpp (now includes game/types/HSD_JObj.h) and KartTireFX.cpp. No symbol names changed.
+- 2026-12-23 lane 2: clFlowCard caption strings in .sdata2 named (autodata sdata2_806D9960.c and symbols.txt too): lbl_806D9988 -> g_cardCaptionBlank (" "), lbl_806D998C -> g_cardCaptionPrice ("%d00円"), lbl_806D9994 -> g_cardCaptionMake ("作る"), lbl_806D999C -> g_cardCaptionYes ("する"), lbl_806D99A4 -> g_cardCaptionNo ("しない"), lbl_806D99AC -> g_cardCaptionPlease ("Please"). Its float pool constants stay labels: each one as a literal changes main.dol.
+- 2026-12-23 lane 2: card field tag strings in .sdata2 named (autodata sdata2_806DA080.c, PlayerData.cpp, PlayerDataCard.cpp, symbols.txt): lbl_806DA0C0..108 -> g_cardTagVersion, g_cardTagCountry, g_cardTagRemain, g_cardTagUpdate, g_cardTagName, g_cardTagTitle, g_cardTagVolume, g_cardTagWins, g_cardTagLose, g_cardTagMissGp; lbl_806DA110 -> g_cardAppCode ("MKA"), lbl_806DA114 -> g_cardAppCodeCharFormat ("%c"), lbl_806DA118 -> g_cardAppCodeEnd ("\n", now written as strings).
+- 2026-12-23 lane 2: Sci2Card_BuildRetryReceiptLine.c: the ItemGet receipt line buffer lbl_805AC5A4_p19 (symbol Sci2Card_BuildItemGetReceiptLine_bss_805AC5A4) is g_itemGetReceiptText in source and symbols.txt; its tools/extab_user_renames.json entry is gone (line removed by hand). lbl_803FFDF0_p19 keeps its suffix: another part of the merged unit declares g_receiptDigitGlyphs with 26 entries.
+- 2026-12-23 lane 2: CardTaskManager_RenderOverlay.cpp strings named (nsWakeup.h, clCameraChecker.h, clCardPrinterChecker.h, clSteerChecker.h and symbols.txt too): lbl_80312DC4 -> sDeviceCheckTitle, lbl_80312DD4 -> sGameVersionCode, lbl_80312DEC -> g_cameraCheckTimeoutMsg, lbl_80312DFC -> g_cameraCheckRetryMsg, lbl_80312E1C -> g_printerFontTransferMsg, CardTaskPrintJob_StepNoCardPrinter_rodata_80312E40 -> g_printerJobMsgs, CardPrinterChecker_State_WaitStatus_rodata_80312E9C -> g_printerCheckerMsgs (both now written as strings), lbl_80312EF4 -> g_printerCleaningMsg, lbl_80312F04 -> g_printerCleaningErrorMsg, lbl_80312F14 -> g_printerExecModeErrorMsg.
