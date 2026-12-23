@@ -513,6 +513,7 @@ ItemHolder_SetItem	SetItem__15clEnemyItemDeguFii
 ItemHolder_Update	Tick__15clEnemyItemDeguFv
 JvsInput_ResetCalibration	Initialize__12clInputJAMMAFv
 InputMgr_TeardownStub	Finalize__12clInputJAMMAFv
+clCSPartsPlatform_Spawn	Spawn__17clCSPartsPlatformFii
 ```
 
 ## Kept as they are (12-23)

@@ -541,7 +541,6 @@ extern int g_ccClass;
 
 
 unsigned char IsCardValid(); unsigned char PlayerData_AllCupsCleared3rd(PlayerData *,int);
-void clCSPartsPlatform_Spawn(void *,int,int);
 void GXDrawDone();
 }
 inline ResultParamsSprite::ResultParamsSprite() {
@@ -560,7 +559,7 @@ inline clAccoladeTask::clAccoladeTask(int i) {
     sound=0x1f; soundStarted=0;
     confetti=new ConfettiField;
     platform=new clCSPartsPlatform(0);
-    clCSPartsPlatform_Spawn(platform,0,g_characterId);
+    platform->Spawn(0,g_characterId);
     sprite=new Sprite(EndingIntroSpriteIds[i],1,0);
     dim.mode=2; dim.SetSize(640.0f,480.0f);
     dim.Show(320.0f,240.0f,1.0f); dim.SetColor(0);
