@@ -242,7 +242,7 @@ InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 unsigned char IsRaceStarted(void);
 float CalcSoundDirection(void *render, void *path, float *steer, int flag);
 int GetCoinMilage(PlayerData *playerData);
-void CoinJumpFlasher_Toggle(void *car);
+#include "game/ISESlot.h"
 void RankingMgr_UpdatePositions(void *ai);
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
 #include "game/clObjCollChecker.h"
@@ -273,7 +273,6 @@ void HUD_SetRacePosition(void *hud, int pos);
 void HudManager_SetCoinCount(void *hud, int v);
 void TransitionEffect_Tick(void *fx);
 void HudManager_ShowFinalLap(void *hud);
-void CoinJumpFlasher_SetArmed(void *car, int armed);
 void RaceResult_StoreLatest(int charId, int pos, float best, float total);
 int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
 void SetRaceResultLatestPtr(REG_ARGS1(void *p));

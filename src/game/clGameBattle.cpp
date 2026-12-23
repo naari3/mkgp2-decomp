@@ -671,7 +671,7 @@ void *GetInputManager(void);
 clInputInterface *InputMgr_GetPlayer(void *mgr, int index);
 int GetCoinMilage(PlayerData *playerData);
 void *GetPlayerCarObject(void);
-void CoinJumpFlasher_Toggle(void *car);
+#include "game/ISESlot.h"
 CommKartSlot *RingBuffer_GetKartSlot(int kart);
 void VIWaitForRetrace(void);
 #include "game/TCPConn.h"
@@ -740,7 +740,6 @@ void HudManager_SetBestLapTime(void *hud, float v);
 void HUD_SetRacePosition(void *hud, int pos);
 void HudManager_SetCoinCount(void *hud, int v);
 void HudManager_ShowFinalLap(void *hud);
-void CoinJumpFlasher_SetArmed(void *car, int armed);
 void ItemSelect_Reset(void *sel, int flag);
 int GetKartSlotCharId(int slot);
 void RaceResult_StoreLatest(int charId, int pos, float best, float total);
