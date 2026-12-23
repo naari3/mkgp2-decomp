@@ -7772,6 +7772,13 @@ it moved about 300 keys over 50 units; repeat build + check until nothing is
 fixable, then run extab_renumber on the changed units. Do not move a key
 whose name is already at its address: a .sdata2 literal can change size.
 
+Merged units keep each piece's own prototypes: CardCreate_Page declared
+DrawText 33 times. `python3 -I tools/repeat_decls.py FILE...` drops a later
+file-scope prototype that repeats an earlier one (same return and parameter
+types; names, `void`, `extern "C"` ignored; #if blocks left alone). On 12-23
+it took about 300 lines out of 35 units below 0x80140000 with the dol
+unchanged. Build, check the sha and run host_check after it.
+
 ## Free functions left as they are, and why (lane 2, 12-23)
 
 - NamCamTexture_ctor/Restore: defined in a C region of clTPLLoad.cpp; the
