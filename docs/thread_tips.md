@@ -8647,7 +8647,14 @@ Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
   in it do not stop the inlining in this C++ unit. Since the function lies
   in front of its caller and is a call in the target, check the unit
   boundary first (see "Lead for the `auto_inline off` pragmas" above); the
-  `_p47` and `_p50` marks are the same case.
+  `_p47` and `_p50` marks are the same case. tools/inltrace.py with the
+  direct call: `AUTOINL RaceVoice_FindEntryByPlayer statements=8 yes`,
+  TickMidRaceCall `total=3274` (far under 7000, so its limit stays 512),
+  `INLCHK ... <- RaceVoice_FindEntryByPlayer est=54 yes`, and RankVoice
+  (30) and MidRaceParticipant (9) are expanded in the same caller, as in
+  the target. Neither caller size nor the estimate can refuse it, so in the
+  original the function was not an automatic candidate here: another unit,
+  `auto_inline off`, or more than 30 statements.
 - ThinkBoxCreate.cpp Pair (scaleOffset): indexing both `Read_U32[kart]`
   and `EnemyParam_GetKartSpeedScales()[kart]` already shares one `slwi`,
   but the offset takes r24 instead of r26 (6 lines off), also with the
@@ -8665,6 +8672,21 @@ Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
 - car.cpp PerFrameStep v_vb: `PfsVecSet(&v_nb, v_vb.x, v_vb.y, v_vb.z)`
   and `v_nb = v_vb;` are 14 lines off; member stores, or locals read x,y,z
   or z,y,x, are 12 off: only x and z of the copy swap f4 and f6.
+- clEnemyRunInterface.cpp groundedSetWaypoint: `const GroundedWaypoint
+  &point = path[index]; start.set(point.x, point.y, point.z);` (or through
+  `path + index`) is 18 lines off: r10 and r12 swap around the stride.
+  Taking `follower->GetWaypointIndex()` or `self->path->GetPath()` in the
+  caller makes it worse (95, 20). pragmasweep on that form (GC/2.6, single
+  pragmas, 150 declaration orders) finds nothing under 14.
+- NamCamFlow.cpp with the split form and plain declarations: pragmasweep
+  (GC/2.6, single pragmas, 120 declaration orders) gets 96 down to 76 only.
+- car.cpp ItemSecondaryLane::Handle, cancel routine: one inline with
+  HIE_CancelBodyA's declaration order behind one wrapper, called from all
+  three case groups, is now 100 lines off (the mark says 172; lane 3's
+  operator-> changes came in between). The bus reads through
+  `driver->itemBus` change nothing; the body called without the wrapper is
+  198; CancelEffects' own declaration order 130; 80 random orders no better
+  than 120. `this->owner->CancelEffects()` is not expanded (a call).
 
 ## car.cpp under -sym on (12-23 night, lane 1)
 
