@@ -784,7 +784,7 @@ static inline void Effect_TwoChildPlace_AndForward_E4_ByValue(unsigned char *e, 
 extern void Effect_BuildYawPitchScaleMtx_48(unsigned char *e, Vec pos, float scale, float alpha);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Effect_BuildYawPitchScaleMtx_48(unsigned char *, Vec *, float, float);
+#include "game/DrawEffectCoinFx.h"
 static inline void Effect_BuildYawPitchScaleMtx_48_ByValue(unsigned char *e, Vec pos, float scale, float alpha) { Effect_BuildYawPitchScaleMtx_48(e, &pos, scale, alpha); }
 #define Effect_BuildYawPitchScaleMtx_48 Effect_BuildYawPitchScaleMtx_48_ByValue
 #endif
