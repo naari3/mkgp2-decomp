@@ -18,15 +18,15 @@ void clResultType02::Enter(unsigned int state) {
         (RoundResult_GetInstance())->UpdateShowResult();
         switch (state) {
         case RESULT_ACCOLADE:
-            if (!clStream_IsPlaying(BGM_SYS_SLT)) { ClSound_PlayBgmStream(BGM_SYS_SLT,0); clStream_setVolume(BGM_SYS_SLT,ClSound_GetBgmVolume()); }
+            ResultBgm_Ensure();
             this->child=clCSSceneAccolade_Create(); break;
         case RESULT_COIN_MILAGE:
             g_flashFx->Show();
-            if (!clStream_IsPlaying(BGM_SYS_SLT)) { ClSound_PlayBgmStream(BGM_SYS_SLT,0); clStream_setVolume(BGM_SYS_SLT,ClSound_GetBgmVolume()); }
+            ResultBgm_Ensure();
             this->child=clCSSceneCoinMilage_Create(); break;
         case RESULT_CONTINUE:
             g_flashFx->Show();
-            if (!clStream_IsPlaying(BGM_SYS_SLT)) { ClSound_PlayBgmStream(BGM_SYS_SLT,0); clStream_setVolume(BGM_SYS_SLT,ClSound_GetBgmVolume()); }
+            ResultBgm_Ensure();
             this->child=clRsContinueBT_Create(); break;
         case RESULT_GAME_OVER:
             if (clStream_IsPlaying(BGM_SYS_SLT)) clStream_stop(BGM_SYS_SLT);
