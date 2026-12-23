@@ -146,7 +146,7 @@ int ItemUse_Gateway(CarObject *kart, int item, float distance) {
     }
     log = rank_log();
     if (log != 0 && item < 0x115) {
-        RankLog_OnPlayerVictory(log, kart->kartSlot, (signed char)ItemClass_GetFlagByte1(item));
+        RankLog_OnPlayerVictory(log, kart->kartSlot, (signed char)ItemClass_GetCategory(item));
     }
     return 1;
 }
@@ -808,7 +808,10 @@ typedef struct StlListValRef {
 } StlListValRef;
 
 /* vector<bool>::reference-style proxy temp; the original keeps the dead ctor
- * stores, volatile fields reproduce them without disturbing the call args */
+ * stores, volatile fields reproduce them without disturbing the call args.
+ * fakematch (volatile): the volatile members (and the volatile index stores in
+ * ObjCollChecker's pair loop) keep those dead stores.
+ * natural: a real bit-reference proxy class built by the bitset accessors. */
 typedef struct BitsetRef {
     Bitset * volatile b;        /* 0x0 */
     volatile unsigned long i;   /* 0x4 */
@@ -1631,7 +1634,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
                     stats = 0;
                 }
                 if (stats != 0 && id < 0x115) {
-                    TitleStats_IncPerfectCount(stats, self->kartSlot, (signed char)ItemClass_GetFlagByte1(id));
+                    TitleStats_IncPerfectCount(stats, self->kartSlot, (signed char)ItemClass_GetCategory(id));
                 }
             }
         }
@@ -2096,7 +2099,7 @@ void KartItem_RenderPipelinedWithEffects(CarObject *self) { /* 0x8004B9BC size:0
             HSD_TObjSetReflectionOffset(self->postFxU, self->postFxV);
         }
         KartDriver_RenderTimed(self->driver, 4, 1);
-        KartItem_FlushPendingRender_v2(self->tornado);
+        KartItem_EndRenderOverride(self->tornado);
         if (self->kartType > 1) {
             HSD_TObjClearReflectionOffset();
         }
@@ -3194,6 +3197,8 @@ C_REGION_BEGIN
  * argument (no unsigned temp): a `unsigned int us` temp flips the scheduler
  * to lwz-before-subi (docs/notes/cw132-scopedtimer-phase2d-research.md). */
 void CarObject_FrameUpdate(CarObject *self, void *arg) { /* 0x8004DECC size:0x114 */
+    /* fakematch (volatile): a volatile id keeps the timer record's store.
+     * natural: a ScopedTimer object (ctor stores tick and id, dtor reports). */
     struct {
         unsigned int start;        /* sp+0x8 */
         volatile unsigned int id;  /* sp+0xc */
@@ -3459,7 +3464,9 @@ void KartItem_UpdateShadowBillboardAndViewport(CarObject *self, int arg2, int ar
         keySpeed = KartItem_CalcKeySpeedFromTable(mv);
         ratio = Saturate_Double(KartMovement_CalcSpeedWithCoinBonus(mv, 0) / (lbl_806D2770 * keySpeed), lbl_806D26EC, lbl_806D26FC);
         bus = self->driver->itemBus;
-        sel = *(volatile const float *)&lbl_806D26EC; /* volatile cast defeats the 26EC load CSE */
+        /* fakematch (volatile): the volatile read defeats the CSE of the 0.0f load.
+         * natural: sel = 0.0f; */
+        sel = *(volatile const float *)&lbl_806D26EC;
         if ((bus->mask & 0x0000200000000000ULL) == 0) {
             b = 0;
         } else {
@@ -3666,8 +3673,9 @@ void KartMovement_SetSpeedScale(CarObject *self, float v) { /* 0x8004F500 size:0
     self->movement->speedScale = v;
 }
 
-/* Volatile z read pins the target z,y,x load order; volatile spill retains
- * the original dead stack stores. */
+/* fakematch (volatile): the volatile z read pins the target z,y,x load order;
+ * the volatile spill retains the original dead stack stores.
+ * natural: *out = mv->velocity through a local Vec3 copy. */
 void KartItem_GetCarVelocityVec3(CarObject *self, Vec3 *out) { /* 0x8004F50C size:0x34 */
     volatile Vec3 spill;
     KartMovement *mv = self->movement;
@@ -5156,6 +5164,8 @@ void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
     na = self->list.tail;
     sent = (StlListNode *)&self->list.head;
         i = 0;
+    /* fakematch (volatile): the volatile index stores into ref2/ref4 below are
+     * the BitsetRef dead stores. natural: bitset[i] through a proxy class. */
     while (na != sent) {
         ref2.b = &bs;
         *(volatile int *)&ref2.i = i;

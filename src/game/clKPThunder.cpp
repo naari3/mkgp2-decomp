@@ -17,15 +17,12 @@ clKPThunder::clKPThunder(HSD_JObj *at) {
     DebugPrintf(" CreateMapEffect : clKPThunder\n");
     modelA = 0;
     modelB = 0;
-    sparks[0].active = 0;
-    sparks[1].active = 0;
-    sparks[2].active = 0;
-    sparks[3].active = 0;
-    sparks[4].active = 0;
-    joints[0] = 0;
-    joints[1] = 0;
-    joints[2] = 0;
-    joints[3] = 0;
+    for (int i = 0; i < 5; i++) {
+        sparks[i].active = 0;
+    }
+    for (int i = 0; i < 4; i++) {
+        joints[i] = 0;
+    }
     cooldown = 0;
     randomIndex = 0;
     root = at;

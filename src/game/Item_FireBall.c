@@ -490,6 +490,7 @@ static inline void Item8010670C_Rebound(ItemObject *self, ThrownItemWork *w)
 
 void Item_Tick_FireBall(ItemObject *self)
 {
+    int i;
     ThrownItemWork *w = (ThrownItemWork *)self->work;
     float mA[4][4];
     float mB[4][4];
@@ -571,9 +572,8 @@ void Item_Tick_FireBall(ItemObject *self)
         w->fx[0x28] = self->sprite.animated;
         *(float *)(w->fx + 0x154) = self->sprite.frame / 15.0f;
     }
-    ItemObject_TickTimer(&w->timers[0]);
-    ItemObject_TickTimer(&w->timers[1]);
-    ItemObject_TickTimer(&w->timers[2]);
-    ItemObject_TickTimer(&w->timers[3]);
+    for (i = 0; i < 4; i++) {
+        ItemObject_TickTimer(&w->timers[i]);
+    }
 }
 

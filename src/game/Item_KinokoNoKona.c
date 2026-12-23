@@ -300,6 +300,7 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 
 void Item_Tick_KinokoNoKona(ItemObject *self)
 {
+    int i;
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
 
     switch (self->state) {
@@ -349,9 +350,8 @@ void Item_Tick_KinokoNoKona(ItemObject *self)
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
-    ItemObject_TickTimer(&w->timers[0]);
-    ItemObject_TickTimer(&w->timers[1]);
-    ItemObject_TickTimer(&w->timers[2]);
-    ItemObject_TickTimer(&w->timers[3]);
+    for (i = 0; i < 4; i++) {
+        ItemObject_TickTimer(&w->timers[i]);
+    }
 }
 

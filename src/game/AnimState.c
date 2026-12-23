@@ -440,37 +440,10 @@ extern "C" void AnimStatePool_FreeAll(void) {
 C_REGION_BEGIN
 
 void AnimStatePool_ZeroInit(void) {
-    g_animStatePool[0] = 0;
-    g_animStatePool[1] = 0;
-    g_animStatePool[2] = 0;
-    g_animStatePool[3] = 0;
-    g_animStatePool[4] = 0;
-    g_animStatePool[5] = 0;
-    g_animStatePool[6] = 0;
-    g_animStatePool[7] = 0;
-    g_animStatePool[8] = 0;
-    g_animStatePool[9] = 0;
-    g_animStatePool[10] = 0;
-    g_animStatePool[11] = 0;
-    g_animStatePool[12] = 0;
-    g_animStatePool[13] = 0;
-    g_animStatePool[14] = 0;
-    g_animStatePool[15] = 0;
-    g_animStatePool[16] = 0;
-    g_animStatePool[17] = 0;
-    g_animStatePool[18] = 0;
-    g_animStatePool[19] = 0;
-    g_animStatePool[20] = 0;
-    g_animStatePool[21] = 0;
-    g_animStatePool[22] = 0;
-    g_animStatePool[23] = 0;
-    g_animStatePool[24] = 0;
-    g_animStatePool[25] = 0;
-    g_animStatePool[26] = 0;
-    g_animStatePool[27] = 0;
-    g_animStatePool[28] = 0;
-    g_animStatePool[29] = 0;
-    g_animStatePool[30] = 0;
-    g_animStatePool[31] = 0;
+    int i;
+
+    for (i = 0; i < 32; i++) {
+        g_animStatePool[i] = 0;
+    }
 }
 C_REGION_END

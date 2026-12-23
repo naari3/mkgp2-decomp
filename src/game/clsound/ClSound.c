@@ -1525,7 +1525,7 @@ void clSound_setSystemVolume(unsigned char v) {
 }
 
 extern int sprintf(char *, const char *, ...);
-extern void DeadCounter_Set_ced48(int);
+extern void OverlayText_SetColor(int);
 extern void OverlayText(int, int, int, const char *, ...);
 static inline void DrawSoundEvents(void) {
     SoundEvent *event;
@@ -1540,22 +1540,22 @@ static inline void DrawSoundEvents(void) {
         sprintf(text, "ID:%03d(%d)", event->id & ~0x78000000, (event->id & 0x78000000) >> 27);
         switch (event->state) {
         case 1:
-            DeadCounter_Set_ced48(4);
+            OverlayText_SetColor(4);
             OverlayText(1, 1, row + 2, text);
             break;
         case 2:
-            DeadCounter_Set_ced48(7);
+            OverlayText_SetColor(7);
             OverlayText(1, 1, row + 2, text);
             break;
         default:
-            DeadCounter_Set_ced48(0);
+            OverlayText_SetColor(0);
             OverlayText(1, 1, row + 2, text);
             break;
         }
         row++;
         if (row >= 29) break;
     }
-    DeadCounter_Set_ced48(7);
+    OverlayText_SetColor(7);
 }
 
 void ClSound_DrawDebugEvents(void) {

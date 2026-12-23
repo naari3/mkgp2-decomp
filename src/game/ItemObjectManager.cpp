@@ -2,10 +2,9 @@
  * (0x800D78FC..0x800D8840): one TU, the pieces share one float pool.
  * clNormal3D is the C++ class; it is declared before the C part so the C
  * headers see the same tag. */
-#pragma cplusplus on
 #include "game/types/clNormal3D.h"
 #include "game/GameIds.h"
-#pragma cplusplus reset
+extern "C" {
 #pragma push
 #pragma use_lmw_stmw on
 /* ---- ItemObject_CheckKartCollision.c ---- */
@@ -256,11 +255,8 @@ ItemObject *ItemObject_AllocFromPool(void (*tick)(ItemObject *))
 #pragma pop
 
 /* ---- ItemObjectManager_Controls.c ---- */
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /* Item pool rendering, frame updates and explicit resource cleanup. */
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 #include "game/ItemObjectPool.h"
 #include "game/os_time.h"
 #include "game/types/clNormal3D.h"
@@ -305,13 +301,10 @@ void ItemObjectManager_Update(void)
 }
 
 /* ---- ItemObjectManager_Init.c ---- */
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /* Item-object slot pool initialization, 0x800D81E0 (168 bytes).
  * clNormal3D allocation cleanup is emitted by the C++ new expression.
  */
 #include "game/types/size_t.h"
-C_REGION_END
 #include "game/ItemModelTables.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/ItemObjectManager.h"
@@ -341,7 +334,7 @@ void ItemObjectManager_Init(void) {
 }
 }
 
-#pragma cplusplus reset
+extern "C" {
 
 /* ---- ItemObjectManager_RenderImpl.c ---- */
 /* Item object manager: draw every active item slot and its ground shadow. */
@@ -563,3 +556,4 @@ void ItemObjectManager_TickActiveItems(ItemObjectManager *m)
 }
 
 int g_itemPoolCursor;
+} /* extern "C" */

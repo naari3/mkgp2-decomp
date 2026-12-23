@@ -1302,6 +1302,8 @@ extern "C" void Draw__12clEFaceModelFv(FaceDrawModel *self) {
    one register per variable (v f0, u f1, f f2, x f3, z f4 = declaration order
    z, x, f, u, v), with the next u/v loaded right after the previous one is
    stored: live ranges are not split and the copies are not propagated. */
+/* fakematch (pragma): opt_lifetimes off opt_propagation off only around this function; the target
+ * does not come out without it. natural: the same code without the pragma. */
 #pragma push
 #pragma opt_lifetimes off
 #pragma opt_propagation off

@@ -4,7 +4,7 @@
 /* A kart's item-use counters (KartDriver::itemStats, 0x1C bytes; the
  * functions are in game/ItemUseStats.c): how many shells, bananas and items
  * of the other categories it holds, and the item it is about to use. The
- * kart creates it in KartItem.c. */
+ * kart creates it in KartItem.cpp. */
 struct KartDriver;
 
 typedef struct ItemUseStats {

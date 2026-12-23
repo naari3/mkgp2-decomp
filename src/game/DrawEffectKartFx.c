@@ -2226,6 +2226,7 @@ void EffectVfx134_KartHitBurst_Tick(DrawEffect *self)
 
 void EffectVfx13_14_84_85_BoostSpark_Tick(DrawEffect *self)
 {
+    int i;
     float root[4][4];
     Vec joint;
     Vec trans;
@@ -2348,10 +2349,9 @@ void EffectVfx13_14_84_85_BoostSpark_Tick(DrawEffect *self)
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
     VfxSlot_SetRotationZ(self->rot.z, &self->slot);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    for (i = 0; i < 4; i++) {
+        DrawEffect_TickTimer(&self->timers[i]);
+    }
     if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
         self->slot.visible = 0;
     } else {

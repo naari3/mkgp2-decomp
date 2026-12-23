@@ -2,6 +2,7 @@
 /* The item tables (descriptor, names, descriptions in both languages, the
  * unlock grid) open the unit's .rodata; their short strings and the
  * floats below make its .sdata2 (-rostr). */
+extern "C" {
 #include "game/types/ItemDescriptor.h"
 #include "src/game/ItemAliasSprite_tables.inc"
 
@@ -15,7 +16,7 @@ void ItemAliasSprite_Render(void) {
 /* ---- ItemAliasSpriteDraw.cpp ---- */
 #pragma push
 #pragma exceptions on
-#pragma cplusplus on
+} /* extern "C" */
 #include "game/ItemAliasSprite.h"
 static inline void DrawPrimarySprite(ItemAliasSprite *self) {
     SpriteLayer_SetResource(self->handles[0],self->resource);
@@ -69,11 +70,12 @@ void ItemAliasSprite::Draw() {
     SpriteHandle_RecomputeCull(self->handles[1]);
 }
 #pragma pop
+extern "C" {
 
 /* ---- ItemAliasSprite.cpp ---- */
 #pragma push
 #pragma exceptions on
-#pragma cplusplus on
+} /* extern "C" */
 #include "game/ItemAliasSprite.h"
 static inline int ResolveItem(int item, signed char *alias) {
     if (alias) *alias=0;
@@ -113,6 +115,7 @@ ItemAliasSprite::ItemAliasSprite(int style_,int layer_) {
     }
 }
 #pragma pop
+extern "C" {
 
 /* ---- ItemTables.c ---- */
 #pragma push
@@ -133,7 +136,7 @@ int GetCourseSectionType(int idx) {
     if (idx < 0 || 0x115 < idx) {
         return 0;
     }
-    return ItemClass_GetFlagByte1(idx);
+    return ItemClass_GetCategory(idx);
 }
 
 #include "game/types/PlayerData.h"
@@ -368,3 +371,4 @@ unsigned int Item_GetIconSprite(unsigned int itemDestId, unsigned char *outAlias
     return g_itemDescriptors[descriptorIndex].spriteId;
 }
 #pragma pop
+} /* extern "C" */

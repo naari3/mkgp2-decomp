@@ -1,13 +1,14 @@
 /* KartPreview_Draw: draws the preview kart, its driver model and the optional
  * attachment bound to a joint of the driver. */
+extern "C" {
 #include "game/types/HSD_JObj.h"
 #include "game/GameIds.h"
 /* The model classes are C++; declare them before the C parts use them. */
-#pragma cplusplus on
+} /* extern "C" */
 #include "game/types/clNormal3D.h"
 #include "game/types/KartTireFX.h"
 #include "game/types/KartPreview.h"
-#pragma cplusplus reset
+extern "C" {
 
 
 extern void __assert(const char *file, int line, const char *expr);
@@ -36,7 +37,7 @@ void KartPreview_Draw(KartPreview *self)
     }
 }
 
-#pragma cplusplus on
+} /* extern "C" */
 #include "game/miyazakishare/DListUtil.h"
 /*
  * 0x8012A71C..0x8012B394: challenge scene update.
@@ -280,7 +281,7 @@ extern "C" int KartPreview_Update(KartPreview *s, float target)
     return 1;
 }
 #ifdef __MWERKS__
-#pragma cplusplus reset
+extern "C" {
 #endif
 
 /* KartPreview_dtor: deleting destructor of the kart preview (kart, tires,
@@ -323,7 +324,7 @@ KartPreview *KartPreview_dtor(KartPreview *self, short flag)
     return self;
 }
 
-#pragma cplusplus on
+} /* extern "C" */
 /*
  * 0x8012B48C..0x8012B924: challenge scene init.
  */
@@ -426,7 +427,7 @@ extern "C" KartPreview *KartPreview_ctor(KartPreview *s, int id, void *anim) {
     return s;
 }
 #ifdef __MWERKS__
-#pragma cplusplus reset
+extern "C" {
 #endif
 
 /* 0x8012B924..0x8012BDA4: kart preview animation requests. Each one picks
@@ -654,3 +655,4 @@ void KartPreview_Clear(KartPreview *self)
     self->handFin = 0;
     self->rHandNull = 0;
 }
+} /* extern "C" */

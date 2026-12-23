@@ -517,7 +517,7 @@ void AI_Render(clEnemyThink *self, int arg) {
     if (self->path != 0) {
         KartItem_DispatchEffectRenderByState(self->tornado.p);
         KartDriver_RenderTimed(self->driver.p, 1, arg);
-        KartItem_FlushPendingRender_v2(self->tornado.p);
+        KartItem_EndRenderOverride(self->tornado.p);
         KartItem_FlushRenderIfReady(self->tornado.p);
         KartDriver_RenderTimed(self->driver.p, 2, arg);
         KartItem_FlushPendingRender(self->tornado.p);
@@ -709,6 +709,8 @@ unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
 }
 
 /* 0x801E66B4: pushed by another kart */
+/* fakematch (pragma): opt_common_subs off only around this function; the target
+ * does not come out without it. natural: the same code without the pragma. */
 #pragma opt_common_subs off
 unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
     KartDriver *other = otherKart;

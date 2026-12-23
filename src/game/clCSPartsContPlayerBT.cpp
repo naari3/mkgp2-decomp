@@ -75,10 +75,9 @@ void clCSPartsContPlayerBT::BeginClose() {
 }
 
 void clCSPartsContPlayerBT::SetLayer(int layer) {
-    icons[0]->anim->sprite->layer = layer;
-    icons[1]->anim->sprite->layer = layer;
-    icons[2]->anim->sprite->layer = layer;
-    icons[3]->anim->sprite->layer = layer;
+    for (int i = 0; i < 4; i++) {
+        icons[i]->anim->sprite->layer = layer;
+    }
 }
 
 void clCSPartsContPlayerBT::Draw() {
@@ -195,14 +194,12 @@ clCSPartsContPlayerBT::clCSPartsContPlayerBT() {
     frame = 0;
     timer = 0;
     closing = 0;
-    icons[0] = 0;
-    icons[1] = 0;
-    icons[2] = 0;
-    icons[3] = 0;
-    team[0] = 0;
-    team[1] = 0;
-    team[2] = 0;
-    team[3] = 0;
+    for (int i = 0; i < 4; i++) {
+        icons[i] = 0;
+    }
+    for (int i = 0; i < 4; i++) {
+        team[i] = 0;
+    }
     PreloadResource(0x157B);
     PreloadResource(0x1579);
     PreloadResource(0x157A);

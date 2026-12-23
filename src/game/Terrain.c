@@ -101,6 +101,8 @@ extern "C" unsigned char Terrain_GetGroundHeightWithPenetration(float *pos, floa
     x = Terrain_InitHeight(pos, outHeight);
     float z;
     grid = Terrain_ReadGrid(pos, z);
+    /* fakematch (volatile): reading offsetX through a volatile view gives the
+     * target's FPR numbering. natural: col = (x + grid->offsetX) / ... */
     const volatile TerrainGrid *gridForOffset = grid;
     float offsetX = gridForOffset->offsetX;
     col = (x + offsetX) / grid->cellWidth;

@@ -533,6 +533,9 @@ inline unsigned char clActionSplit::SetValue(int v)
         return grew;
     }
 void clActionDelay::Step() {
+    /* fakematch (volatile): a volatile out keeps the 0.0f store and the popped
+     * value on the stack; plain, the inlined Pop keeps out in a register.
+     * natural: float out = 0.0f; ring.Pop(&out); */
     volatile float out = 0.0f;
 
     ring.Pop((float *)&out);

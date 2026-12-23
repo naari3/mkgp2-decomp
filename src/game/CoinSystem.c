@@ -692,6 +692,7 @@ static inline void *CoinRankLog()
 static inline void CoinFill(CoinSpawn *table, int mode)
 {
         int i;
+        int k;
         int offset;
         CoinSpawn *cursor;
         cursor = table;
@@ -712,11 +713,9 @@ static inline void CoinFill(CoinSpawn *table, int mode)
                 &((Coin *)((unsigned char *)g_coinRows + offset))->pos.x, &height, 0, 0)) {
                 ((Coin *)((unsigned char *)g_coinRows + offset))->pos.y = height;
             }
-            ((Coin *)((unsigned char *)g_coinRows + offset))->sparks[0].life = (-1.0f);
-            ((Coin *)((unsigned char *)g_coinRows + offset))->sparks[1].life = (-1.0f);
-            ((Coin *)((unsigned char *)g_coinRows + offset))->sparks[2].life = (-1.0f);
-            ((Coin *)((unsigned char *)g_coinRows + offset))->sparks[3].life = (-1.0f);
-            ((Coin *)((unsigned char *)g_coinRows + offset))->sparks[4].life = (-1.0f);
+            for (k = 0; k < 5; k++) {
+                ((Coin *)((unsigned char *)g_coinRows + offset))->sparks[k].life = (-1.0f);
+            }
         }
 }
 extern "C" int CoinSystem_Init(CoinSpawn *table, int mode)

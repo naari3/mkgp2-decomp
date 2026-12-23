@@ -22,7 +22,7 @@ typedef struct PlayStats {
     /* 0x018 */ unsigned int cardPlays;     /* BOOKKEEPING 2/7 CARD PLAY COUNT */
     /* 0x01C */ unsigned int cardBuys;      /* buy-a-card credits; 7/7 CARD BUYING total */
     /* 0x020 */ unsigned int cardOuts;      /* CARD OUT COUNT: buy and renew credits */
-    /* 0x024 */ unsigned int renewOrSlot4;  /* renew and credit slot 4; no page shows it */
+    /* 0x024 */ unsigned int freeCardServices;  /* free card renews and rewrites; no page shows it */
     /* 0x028 */ unsigned int cardRewrites;  /* REWRITE CARD COUNT: slot 4 credits and clFlowCard's rewrite choice */
     /* 0x02C */ unsigned int gpByCc[3];     /* MODE RATIO, GRAND PRIX 50/100/150cc */
     /* 0x038 */ unsigned int vsByCc[3];     /* VERSUS 50/100/150cc (g_gameMode 2) */

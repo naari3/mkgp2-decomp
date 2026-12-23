@@ -20,20 +20,18 @@ extern "C" RefillChoice *RefillChoice_ctor(RefillChoice *self) {
     self->done = 1;
     self->resource = 0x13b9;
     self->count = 0;
-    self->groups[0] = 0;
-    self->groups[1] = 0;
-    self->groups[2] = 0;
-    self->groups[3] = 0;
+    for (int i = 0; i < 4; i++) {
+        self->groups[i] = 0;
+    }
     self->slots[0][0] = -1;
     self->slots[0][1] = -1;
     self->slots[1][0] = -1;
     self->slots[1][1] = -1;
     self->slots[2][0] = -1;
     self->slots[2][1] = -1;
-    self->text[0] = 0;
-    self->text[1] = 0;
-    self->text[2] = 0;
-    self->text[3] = 0;
+    for (int i = 0; i < 4; i++) {
+        self->text[i] = 0;
+    }
     TextManager text;
     PlayerData *player = &g_playerData;
     int row;

@@ -62,7 +62,7 @@ struct KartDriver {
     /* 0x1B4 */ int gapToLeader;  /* progress behind the leading human (VS) */
     /* 0x1B8 */ int wallHitTimer;
     /* 0x1BC */ int humanRank;  /* place among the human karts (VS) */
-    /* 0x1C0 */ float steering;  /* 0x1C0..0x1F0: the animation state of RenderObj_ItemStateMachine (KartItem.c) */
+    /* 0x1C0 */ float steering;  /* 0x1C0..0x1F0: the animation state of RenderObj_ItemStateMachine (KartItem.cpp) */
     /* 0x1C4 */ float smoothSteering;
     /* 0x1C8 */ float turnBlend;
     /* 0x1CC */ float dt;  /* added to the item timers each tick */

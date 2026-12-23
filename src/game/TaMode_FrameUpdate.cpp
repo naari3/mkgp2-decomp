@@ -622,7 +622,7 @@ int clGameTimeAttack::Update()
     }
     if (!tafu::g_taFirstFrameDone) tafu::g_taFirstFrameDone = 1;
     if (demoCamera) {
-        Object_SetByte10_Return1(scene, 0);
+        CObj_SetMode(scene, 0);
         TaBookend *book = TaMode_GetDemoCameraBookend();
         if (book) {
             Vec direction;
@@ -706,7 +706,7 @@ int clGameTimeAttack::Update()
                 TitleStats_FinalizeRace_PlayCountThenTitle(stats);
             }
             HudManager_ShowFinish(hud);
-            Object_SetByte10_Return1(scene, 1);
+            CObj_SetMode(scene, 1);
             WeatherSystem_OnFinish(1);
             tafu::g_raceEnded = 1;
             tafu::g_lakituStartAnimDone = 0;

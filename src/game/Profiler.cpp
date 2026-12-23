@@ -51,8 +51,10 @@ void OverlayText(int layer, int x, int y, const char *fmt, ...) {
     }
 }
 
-void DeadCounter_Set_ced48(unsigned int v) {
-    sDeadCounterA[0] = v;
+/* The colour of the next OverlayText line (the sound queue view sets 4, 7
+ * or 0); nothing reads it back in this build. */
+void OverlayText_SetColor(unsigned int color) {
+    sDeadCounterA[0] = color;
 }
 
 void Profiler_ResetWriteIndex(void) {

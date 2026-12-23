@@ -1,6 +1,6 @@
 /* clMslDisp: the missile lock-on marker (resource 0x1CB6) @ 0x80245700..
  * 0x80245834. Draw is empty; Update places and draws the sprite. KartDriver
- * calls Draw in its render pass (KartItem.c). */
+ * calls Draw in its render pass (KartItem.cpp). */
 #include "game/HudSprite2454Private.h"
 #include "game/types/clMslDisp.h"
 #include "game/SpriteHandle.h"

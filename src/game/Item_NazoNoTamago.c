@@ -319,6 +319,7 @@ static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub)
 
 void Item_Tick_NazoNoTamago(ItemObject *self)
 {
+    int i;
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
 
     switch (self->state) {
@@ -382,9 +383,8 @@ void Item_Tick_NazoNoTamago(ItemObject *self)
 
         SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
     }
-    ItemObject_TickTimer(&sub->timers[0]);
-    ItemObject_TickTimer(&sub->timers[1]);
-    ItemObject_TickTimer(&sub->timers[2]);
-    ItemObject_TickTimer(&sub->timers[3]);
+    for (i = 0; i < 4; i++) {
+        ItemObject_TickTimer(&sub->timers[i]);
+    }
 }
 

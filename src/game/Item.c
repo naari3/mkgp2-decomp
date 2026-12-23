@@ -2135,7 +2135,7 @@ static inline void SoundMgr_PlaySE_PositionalCopy(int id, Vec pos, int flags)
 
 extern "C" {
 void ItemHit_CommonKnockdown(void *owner, int slot);
-signed char ItemClass_GetFlagByte1(int kind);
+signed char ItemClass_GetCategory(int kind);
 void RankLog_OnOpponentDefeated(void *log, int team, int flag);
 extern void *g_rankLog;
 }
@@ -2188,7 +2188,7 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
         log = RankLog_Get();
         if (log != 0 && team >= 0 && team <= 3) {
             ownerTeam = item->common.driver->slot;
-            RankLog_OnOpponentDefeated(log, ownerTeam, ItemClass_GetFlagByte1(item->kind));
+            RankLog_OnOpponentDefeated(log, ownerTeam, ItemClass_GetCategory(item->kind));
         }
         break;
     }
@@ -2217,7 +2217,7 @@ extern void *g_rankLog;
 
 extern RaceContextSlot *GetRaceContextPtr(void);
 #include "game/RaceContext.h"
-extern signed char ItemClass_GetFlagByte1(int idx);
+extern signed char ItemClass_GetCategory(int idx);
 extern void RankLog_OnOpponentDefeated(void *log, int team, int flag);
 }
 
@@ -2332,7 +2332,7 @@ static inline void ItemCollision_LogDefeat(ItemObject *self, int team)
 
     if (log != 0 && team >= 0 && team <= 3) {
         int t = w->driver->slot;
-        RankLog_OnOpponentDefeated(log, t, ItemClass_GetFlagByte1(self->kind));
+        RankLog_OnOpponentDefeated(log, t, ItemClass_GetCategory(self->kind));
     }
 }
 

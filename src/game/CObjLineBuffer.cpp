@@ -21,7 +21,7 @@ unsigned char IsDisplayModeEnabled(int mode)
     return mode == g_enabledDisplayMode;
 }
 
-int Object_SetByte10_Return1(struct clCamera *self, unsigned char value)
+int CObj_SetMode(struct clCamera *self, unsigned char value)
 {
     self->mode = value;
     return 1;

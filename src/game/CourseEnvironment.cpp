@@ -597,6 +597,8 @@ static inline void PrintRendererStatistics(const char *format, CourseEnvironment
     DebugPrintf(format, count(self->renderers[0]), count(self->renderers[0]) * elementSize);
 }
 
+/* fakematch (pragma): opt_dead_assignments off only around this function; the target
+ * does not come out without it. natural: the same code without the pragma. */
 #pragma push
 #pragma opt_dead_assignments off
 int CourseScene_Load(CourseEnvironmentView *self, int course) {

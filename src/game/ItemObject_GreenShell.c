@@ -531,6 +531,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
 
 void ItemObject_Tick_Kind3dTo3f_GreenShell(ItemObject *self)
 {
+    int i;
     GreenShellWork *w = (GreenShellWork *)(self->work);
 
     switch (self->state) {
@@ -609,9 +610,8 @@ void ItemObject_Tick_Kind3dTo3f_GreenShell(ItemObject *self)
         }
     }
     SpriteSlot_SetTransform(&self->sprite, self->position, self->rotation, self->scale);
-    ItemObject_TickTimer(&w->timers[0]);
-    ItemObject_TickTimer(&w->timers[1]);
-    ItemObject_TickTimer(&w->timers[2]);
-    ItemObject_TickTimer(&w->timers[3]);
+    for (i = 0; i < 4; i++) {
+        ItemObject_TickTimer(&w->timers[i]);
+    }
 }
 

@@ -1,5 +1,6 @@
 /* ---- ZoneVisibilityUpdate.cpp ---- */
 #include "game/mapobject/mapobject.h"
+#include "game/GameIds.h"
 
 #include "game/types/ZoneVolume.h"
 #include "game/types/ZoneVisibility.h"
@@ -385,11 +386,11 @@ ZoneVisibility::ZoneVisibility(clNormal3D *root) {
         return;
     }
     switch (g_cupId) {
-    case 1:
+    case CUP_MR:
         return;
-    case 2:
+    case CUP_DK:
         return;
-    case 3:
+    case CUP_WC:
         if (!g_longRoundFlag) {
             if (!g_reverseRoundFlag) {
                 names = sCityNames;
@@ -408,7 +409,7 @@ ZoneVisibility::ZoneVisibility(clNormal3D *root) {
             }
         }
         break;
-    case 4:
+    case CUP_PC:
         if (g_longRoundFlag == 1) {
             if (!g_reverseRoundFlag) {
                 names = sPacNormalNames;
@@ -420,7 +421,7 @@ ZoneVisibility::ZoneVisibility(clNormal3D *root) {
             break;
         }
         return;
-    case 5:
+    case CUP_KP:
         names = sCastleNames;
         if (!g_longRoundFlag) {
             descs = sCastleZones;
@@ -428,7 +429,7 @@ ZoneVisibility::ZoneVisibility(clNormal3D *root) {
             descs = sCastleLongZones;
         }
         break;
-    case 6:
+    case CUP_RB:
         if (!g_longRoundFlag) {
             if (!g_reverseRoundFlag) {
                 names = sRoadNames;
@@ -447,17 +448,17 @@ ZoneVisibility::ZoneVisibility(clNormal3D *root) {
             }
         }
         break;
-    case 9:
+    case CUP_MR_CHALLENGE:
         return;
-    case 10:
+    case CUP_DK_CHALLENGE:
         return;
-    case 11:
+    case CUP_WC_CHALLENGE:
         return;
-    case 12:
+    case CUP_PC_CHALLENGE:
         return;
-    case 13:
+    case CUP_KP_CHALLENGE:
         return;
-    case 14:
+    case CUP_RB_CHALLENGE:
         names = sRoadNames;
         descs = sRoadZones;
         break;

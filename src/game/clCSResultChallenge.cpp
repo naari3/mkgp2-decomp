@@ -6,6 +6,7 @@
  */
 
 #include "game/ConfettiField.h"
+#include "game/GameIds.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/VObj.h"
 #include "game/types/PlayerData.h"
@@ -136,10 +137,7 @@ static inline void HudTexts_SetColor(HudResSet *o, int c, int a) {
     }
 }
 static inline void HudRes_SetColor(ResCtrl *r, unsigned int c) {
-    r->colors[0] = c;
-    r->colors[1] = c;
-    r->colors[2] = c;
-    r->colors[3] = c;
+    r->SetColor(c);
 }
 
 static inline void HudTail_SetScale(HudResSet *o, float sx, float sy) {
@@ -256,12 +254,9 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
         skipCheck = 0;
         TexMgr_SetTexture(&texts[1], "");
         TexMgr_SetTexture(&texts[2], "");
-        res[5].resId = 0x1ECD;
-        res[6].resId = 0x1ECD;
-        res[7].resId = 0x1ECD;
-        res[8].resId = 0x1ECD;
-        res[9].resId = 0x1ECD;
-        res[10].resId = 0x1ECD;
+        for (int i = 5; i < 11; i++) {
+            res[i].resId = 0x1ECD;
+        }
         TexMgr_SetPos(&texts[0], 80.0f, 360.0f);
         res[1].Show(400.0f, 355.0f, 1.0f);
         res[3].Show(400.0f, 355.0f, 1.0f);
@@ -357,7 +352,7 @@ void clCSResultChallenge::Update() {
         if (this->counter->finishState >= 2) {
             this->t = 0.0f;
             this->state = 1;
-            if (g_cupId == 13 && this->active == 1) {
+            if (g_cupId == CUP_KP_CHALLENGE && this->active == 1) {
                 this->state = 3;
             }
             if (!IsCardValid()) {
@@ -547,10 +542,7 @@ extern "C" void ChallengeResultHud_Update(HudResSet *set) {
             for (int i = 0; i < 3; i++) {
                 o->texts[i].color = HudColor_SetAlpha((int)0xFFFFFF00, a);
             }
-            o->res[0].colors[0] = color;
-            o->res[0].colors[1] = color;
-            o->res[0].colors[2] = color;
-            o->res[0].colors[3] = color;
+            o->res[0].SetColor(color);
         } else if (o->timer >= 80) {
             o->state = 2;
             o->timer = 0;

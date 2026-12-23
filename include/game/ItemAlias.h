@@ -12,7 +12,7 @@ extern "C" {
 
 int ItemAlias_DestToSource(int, unsigned char *);
 short ItemAlias_HitRemapLookup(int id);
-signed char ItemClass_GetFlagByte1(int idx);
+signed char ItemClass_GetCategory(int idx);
 void ItemObject_NullTick(struct ItemObject *self);
 
 #ifdef __cplusplus

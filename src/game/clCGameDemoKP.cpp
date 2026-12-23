@@ -90,21 +90,17 @@ clCGameDemoKP::clCGameDemoKP() {
     extra = 0;
     joint = 0;
     effect = 0;
-    effectJoints[0] = 0;
-    effectJoints[1] = 0;
-    effectJoints[2] = 0;
-    effectJoints[3] = 0;
-    effectJoints[4] = 0;
+    for (int i = 0; i < 5; i++) {
+        effectJoints[i] = 0;
+    }
     driver = 0;
     tornado = 0;
     anchor = 0;
     PSMTXIdentity(matrix);
     vfx = 0;
-    bones[0] = 0;
-    bones[1] = 0;
-    bones[2] = 0;
-    bones[3] = 0;
-    bones[4] = 0;
+    for (int i = 0; i < 5; i++) {
+        bones[i] = 0;
+    }
     boneFrame = 0.0f;
     boneSpeed = 0.0f;
     SetResourceLoadingFlag(0);

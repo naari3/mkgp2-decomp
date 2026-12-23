@@ -535,10 +535,9 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
     tires = 0;
     driver = 0;
     bonePose = 0;
-    anims[0] = 0;
-    anims[1] = 0;
-    anims[2] = 0;
-    anims[3] = 0;
+    for (int i = 0; i < 4; i++) {
+        anims[i] = 0;
+    }
     ponytail = 0;
     ponytailJoint = 0;
     if (chara < 0 || chara >= 13) {

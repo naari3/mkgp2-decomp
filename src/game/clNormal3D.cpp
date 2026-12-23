@@ -1007,6 +1007,8 @@ static inline void RestoreAnimationState(clNormal3D *self) {
 }
 
 /* The clear and restore loops reuse the same index. */
+/* fakematch (pragma): opt_lifetimes off only around this function; the target
+ * does not come out without it. natural: the same code without the pragma. */
 #pragma push
 #pragma opt_lifetimes off
 extern "C" int clNormal3D_Exec(clNormal3D *self)

@@ -11,7 +11,7 @@ extern "C" {
 
 void KartItem_DispatchEffectRenderByState(void *);
 void KartItem_FlushPendingRender(void *);
-void KartItem_FlushPendingRender_v2(void *);
+void KartItem_EndRenderOverride(void *);
 void KartItem_FlushRenderIfReady(void *);
 void VisualEffectHolder_Dtor(void *, int);
 

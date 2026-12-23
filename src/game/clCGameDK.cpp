@@ -699,7 +699,7 @@ int clCGameDK::Update()
                     KartMovement_ResetOnTimeout(CarObject_GetRenderObj(car));
                 }
                 NokoNokoChallenge_SaveResult(this, coins, x36);
-                Object_SetByte10_Return1(scene, 1);
+                CObj_SetMode(scene, 1);
                 g_lakituStartAnimDone = 0;
             } else if (HudManager_ResultOverlayDone(hud)) {
                 return NokoNokoChallenge_TransitionToResult(this);

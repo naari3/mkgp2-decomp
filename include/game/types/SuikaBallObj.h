@@ -7,7 +7,7 @@ struct clNormal3D;
 
 /* The watermelon ball of the Mario Raceway challenge (0x7C): its model,
  * matrix and position, the hit / goal flags and six physics parameters from
- * the course data. SuikaBallObj.c builds it (SuikaBallObj_Init = the
+ * the course data. SuikaBallObj.cpp builds it (SuikaBallObj_Init = the
  * constructor), clCGameMR.cpp drives it. */
 typedef struct SuikaBallObj SuikaBallObj;
 struct SuikaBallObj {

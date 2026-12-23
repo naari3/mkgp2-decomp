@@ -4192,7 +4192,7 @@ return 1;
 
 extern unsigned char RaceVoice_EntryCrossedSegment_p47(float *line, RaceEntry *entry);
 #include "game/ItemClassTable.h"
-extern unsigned char ItemClass_GetFlagByte1(int);
+extern unsigned char ItemClass_GetCategory(int);
 extern int RaceVoice_OnItem99Use(int);
 extern float RaceVoice_KartDistanceBehind_p47(void *, void *);
 extern float RaceVoice_KartDistanceAhead_p47(void *, void *);
@@ -4313,7 +4313,7 @@ if (g_gameMode == 2 && SyncSlot_GetHostSend() == 0) return 1;
 if (g_goalFanfareTriggered) return 1;
 if ((signed char)g_bgmStateId != 0) return 1;
 if (!RaceVoice_CanQueue(11)) return 1;
-if (kart == g_taMinLapPlayerIndex && (signed char)ItemClass_GetFlagByte1(item) == 7) {
+if (kart == g_taMinLapPlayerIndex && (signed char)ItemClass_GetCategory(item) == 7) {
 FindNearestVoiceKart801B(&nearest);
 if (nearest != -1) {
 maps = g_voiceItemMap;
@@ -4332,7 +4332,7 @@ return;
 }
 }
 }
-if (kart == g_taMinLapPlayerIndex && (signed char)ItemClass_GetFlagByte1(item) == 5 &&
+if (kart == g_taMinLapPlayerIndex && (signed char)ItemClass_GetCategory(item) == 5 &&
 item != 0x2E && item != 0x2F && item != 0x31 && item != 0x30) {
 for (i = 0; i < 8; i++) {
 if (g_raceEntryArray[i].id != -1 &&
