@@ -54,8 +54,8 @@ struct BroadcastSlot {
     unsigned char tail[5];
 };
 #include "game/types/PlayerData.h"
+#include "game/types/PcbListener.h"
 extern "C" {
-#include "game/TCPListenPoll.h"
 /* The unit's small zero data, 0x806D1188..0x806D11D0, in address order. */
 unsigned int g_pcbLastUpdateTick;      /* OSGetTick of the last PCBComm_Process update */
 signed char g_pcbSyncPhasePerPcb[4];
@@ -71,7 +71,7 @@ unsigned int g_pcbEntryPressed;
 unsigned int g_pcbCreditChanged;
 unsigned char g_pcbCommUnusedFlag;     /* only cleared, by PCBComm_Init */
 unsigned char *g_localDisplayContext;
-TCPListenState *g_pcbListener;
+PcbListener *g_pcbListener;
 void *g_bootPcbCheckDisplay;
 int g_bootPcbCheckFrames;              /* boot check countdown, 3600 frames */
 float g_pcbSyncPhaseTimers[2];         /* seconds left: [0] phase 1 (15 s), [1] phase 5 (20 s) */
@@ -1830,11 +1830,6 @@ struct TCPConnObject {
     TCPConn conn;
     TCPConnObject();
 };
-/* The listener is allocated with its C++ constructor (PcbListener.cpp). */
-struct LifecycleListener {
-    TCPListenState state;
-    LifecycleListener();
-};
 struct Sync {
     u8 scenes[4];
     u8 roles[4];
@@ -1860,7 +1855,6 @@ int PCBComm_ComputeSyncState(void);
 int PCBComm_SendToAllPeers(void);
 int PCBCheck_RecvLinkData(u8);
 TCPConn *PcbConn_Close(TCPConn *, short);
-TCPListenState *PcbListener_Dtor(TCPListenState *, short);
 void *memcpy(void *, const void *, unsigned long);
 }
 #include "game/types/ScopedTimer.h"
@@ -2032,7 +2026,7 @@ extern "C" int PcbComm_Shutdown(void)
         *outgoing = 0;
         *incoming = 0;
     }
-    PcbListener_Dtor(g_pcbListener, 1);
+    delete g_pcbListener;
     g_pcbListener = 0;
     g_pcbCommEnabled = 0;
     return 1;
@@ -2049,7 +2043,7 @@ extern "C" int PCBComm_Init(void)
     g_flowTitleActive = 0;
     g_confirmFlag = 0;
     g_myPcbId = myId;
-    g_pcbListener = (TCPListenState *)new LifecycleListener;
+    g_pcbListener = new PcbListener;
     g_localDisplayContext = 0;
     g_pcbEntryPressed = 0;
     g_pcbCreditChanged = 0;

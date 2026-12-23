@@ -31,27 +31,27 @@ extern "C" const Vec2f kWobbleAmplitude[3] = {
     {4.0f, 4.0f},
 };
 
-#include "game/types/EffectObj.h"
+#include "game/types/TPLHolder.h"
 #include "game/types/EffectSlot.h"
 
 
 extern "C" {
 extern const SlotDesc kMarkerSlots[4];
 extern const char *g_homingMarkerTextures[2];
-void G2DSprite_Init(EffectObj *, EffectSlot *);
-void G2DSprite_SelectTexture(EffectObj *, EffectSlot *, int);
+void G2DSprite_Init(TPLHolder *, EffectSlot *);
+void G2DSprite_SelectTexture(TPLHolder *, EffectSlot *, int);
 void SpriteTex_SetRect(EffectSlot *, const SlotDesc *, int, int);
 }
 
 struct SharedEffect {
-    EffectObj *objs[2];
+    TPLHolder *objs[2];
     EffectSlot slots[4];
 
     SharedEffect() {
         int i;
 
         for (i = 0; i < 2; i++) {
-            objs[i] = new EffectObj(g_homingMarkerTextures[i]);
+            objs[i] = new TPLHolder(g_homingMarkerTextures[i]);
         }
         for (i = 0; i < 4; i++) {
             int obj = kMarkerSlots[i].obj;
@@ -101,7 +101,7 @@ void SpriteParams_SetScale(EffectSlot *, float, float);
 void Spinner_SetAngle(EffectSlot *, float);
 void SpriteParams_SetRGBA(EffectSlot *, int, int, int, int);
 void SpriteParams_SetPos(EffectSlot *, int, int);
-void G2DSprite_DrawAtZ(EffectObj *, EffectSlot *, float);
+void G2DSprite_DrawAtZ(TPLHolder *, EffectSlot *, float);
 }
 
 static inline void DrawLayerAt(SharedEffect *fx, RefSub *sub, int k, EffectSlot *slot, float x, float y, int mode,

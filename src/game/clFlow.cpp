@@ -148,7 +148,6 @@ clSceneInterface *clMnSystem_Create();
 MenuModeBase *__dynamic_cast(clSceneInterface *, int, char *, char *, int);
 void CupRoundTable_GetInstance(); void JobRunner_GetInstance();
 void CreditHud_Draw(CreditHud *); void CreditHud_Update(CreditHud *);
-void CreditHud_dtor(CreditHud *, int);
 void SetTimerModeEnabled(int); void SetCourseParams(int,int,int,int);
 int VSMode_SeedRandomItemSequence(int,int,int);
 int GetDisplayBufferIndex();

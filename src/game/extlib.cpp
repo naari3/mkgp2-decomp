@@ -3,6 +3,8 @@
  * GXChannel_PushChannelColors): game-side copies of sysdolphin helpers
  * (HSD_TExpSetReg) and the GXChannel object, 0x8007D11C..0x8007DC08.
  */
+#include "game/types/GXChannel.h"
+
 extern "C" {
 
 /* Heap the texture palettes are loaded into (texPalette.cpp is its only
@@ -11,7 +13,7 @@ extern "C" {
 int g_texPaletteHeap = -1;
 
 /* ==== was GXChannel_PushTransform.c ==== */
-/* GXChannel_PushTransform @ 0x8007D11C: draw a bound GX channel with a
+/* GXChannel::PushTransform @ 0x8007D11C: draw a bound GX channel with a
  * new model matrix.
  *
  * Copies `mtx` into the channel's JObj, builds the position matrix against
@@ -57,7 +59,9 @@ static inline HSD_DObj *HSD_DObjGetNext(HSD_DObj *dobj)
     return dobj ? dobj->next : 0;
 }
 
-int GXChannel_PushTransform(GXChannel *self, Mtx mtx)
+}
+
+int GXChannel::PushTransform(Mtx mtx)
 {
     HSD_JObj *jobj;
     HSD_PObj *pobj;
@@ -66,13 +70,13 @@ int GXChannel_PushTransform(GXChannel *self, Mtx mtx)
     Mtx pmtx;
     Mtx n;
 
-    if (!self->bound) {
+    if (!this->bound) {
         return 0;
     }
 
-    PSMTXCopy(mtx, self->jobj->mtx);
-    HSD_JObjMakePositionMtx(self->jobj, self->view_mtx, pmtx);
-    jobj = self->jobj;
+    PSMTXCopy(mtx, this->jobj->mtx);
+    HSD_JObjMakePositionMtx(this->jobj, this->viewMtx, pmtx);
+    jobj = this->jobj;
     if (jobj->flags & JOBJ_SPECULAR) {
         HSD_LObjSetupSpecularInit(pmtx);
     }
@@ -103,9 +107,9 @@ int GXChannel_PushTransform(GXChannel *self, Mtx mtx)
         }
     }
 
-    GXChannel_PushChannelColors((struct TECnst *)self->dobj->mobj->colors);
+    GXChannel_PushChannelColors((struct TECnst *)this->dobj->mobj->colors);
 
-    for (dobj = self->dobj; dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
+    for (dobj = this->dobj; dobj != 0; dobj = HSD_DObjGetNext(dobj)) {
         for (pobj = dobj->pobj; pobj != 0; pobj = pobj->next) {
             GXCallDisplayList(pobj->display, pobj->n_display << 5);
         }
@@ -295,26 +299,29 @@ void GXChannel_PushChannelColors(TECnst *clist)
     }
 }
 
-extern void HSD_ClearVtxDesc(void);
+C_REGION_END
+#pragma cplusplus reset
+
+extern "C" void HSD_ClearVtxDesc(void);
 /* ==== was GXChannel_Unbind.c ==== */
 /* Unbind a GX channel: let the bound object restore its state, then clear
  * the current HSD MObj/DObj, vertex descriptors and render state. */
-int GXChannel_Unbind(GXChannel *self)
+int GXChannel::Unbind()
 {
-    if (self->bound == 1) {
-        HSD_MObj *mobj = self->dobj->mobj;
-        mobj->class_info->unset(mobj, self->arg);
+    if (this->bound == 1) {
+        HSD_MObj *mobj = this->dobj->mobj;
+        mobj->class_info->unset(mobj, this->renderMode);
         HSD_MObjSetCurrent(0);
         HSD_DObjSetCurrent(0);
         HSD_ClearVtxDesc();
         HSD_StateInvalidate(-1);
-        self->bound = 0;
+        this->bound = 0;
     }
     return 1;
 }
 
 /* ==== was GXChannel_Bind.c ==== */
-/* GXChannel_Bind @ 0x8007D834: make a GX channel current.
+/* GXChannel::Bind @ 0x8007D834: make a GX channel current.
  *
  * Selects the channel's HSD JObj/DObj/MObj, sets up the material, loads the
  * vertex arrays and descriptors of the DObj's first PObj (the HSD pobj.c
@@ -328,6 +335,7 @@ int GXChannel_Unbind(GXChannel *self)
  * has 30 statements or fewer, so the compiler inlines it into the
  * constructor by itself (with the loops written out it has 33 and the
  * constructor needed a hand copy). */
+#pragma exceptions off
 static void SetupArrayDesc(HSD_VtxDescList *list)
 {
     HSD_VtxDescList *desc;
@@ -364,22 +372,23 @@ static void SetupVtxDesc(HSD_PObj *pobj)
     }
 }
 
-int GXChannel_Bind(GXChannel *self)
+int GXChannel::Bind()
 {
-    if (self->bound == 1) {
+#pragma exceptions reset
+    if (this->bound == 1) {
         return 0;
     }
 
-    self->view_mtx = HSD_CObjGetCurrent()->view_mtx;
-    HSD_JObjSetCurrent(self->jobj);
-    HSD_DObjSetCurrent(self->dobj);
-    HSD_MObjSetCurrent(self->dobj->mobj);
-    HSD_MObjSetup(self->dobj->mobj, self->arg);
+    this->viewMtx = HSD_CObjGetCurrent()->view_mtx;
+    HSD_JObjSetCurrent(this->jobj);
+    HSD_DObjSetCurrent(this->dobj);
+    HSD_MObjSetCurrent(this->dobj->mobj);
+    HSD_MObjSetup(this->dobj->mobj, this->renderMode);
 
-    SetupArrayDesc(self->dobj->pobj->verts);
-    SetupVtxDesc(self->dobj->pobj);
+    SetupArrayDesc(this->dobj->pobj->verts);
+    SetupVtxDesc(this->dobj->pobj);
 
-    switch (self->dobj->pobj->flags & (POBJ_CULLFRONT | POBJ_CULLBACK)) {
+    switch (this->dobj->pobj->flags & (POBJ_CULLFRONT | POBJ_CULLBACK)) {
     case 0:
         HSD_StateSetCullMode(GX_CULL_NONE);
         break;
@@ -393,26 +402,21 @@ int GXChannel_Bind(GXChannel *self)
         break;
     }
 
-    self->bound = 1;
+    this->bound = 1;
     return 1;
 }
 
 /* ==== was dtor_8007D9C4.c ==== */
-/* GXChannel's destructor: unbinds the channel if it is still bound. */
-#include "game/MemoryManager_Alloc.h"
+/* GXChannel's destructor: unbinds the channel if it is still bound (the
+ * deleting form frees with operator delete = MemoryManager_TimedFree). */
 
-GXChannel *GXChannel_Dtor(GXChannel *self, short flags) {
-    if (self != 0) {
-        GXChannel_Unbind(self);
-        if (flags > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
+GXChannel::~GXChannel()
+{
+    Unbind();
 }
 
 /* ==== was GXChannel_Init.c ==== */
-/* GXChannel_Init @ 0x8007DA5C: constructor-style init of a GX channel.
+/* GXChannel::GXChannel @ 0x8007DA5C: the constructor.
  *
  * Stores the JObj, DObj and MObj setup argument, clears the bound state and,
  * when `bind` is 1, binds the channel right away (Bind is inlined by the
@@ -420,18 +424,14 @@ GXChannel *GXChannel_Dtor(GXChannel *self, short flags) {
  */
 #include "game/GXChannelPrivate.h"
 
-GXChannel *GXChannel_Init(GXChannel *self, HSD_JObj *jobj, HSD_DObj *dobj, void *arg, u8 bind)
+GXChannel::GXChannel(HSD_JObj *jobj, HSD_DObj *dobj, unsigned int renderMode, unsigned char bind)
 {
-    self->jobj = jobj;
-    self->dobj = dobj;
-    self->arg = arg;
-    self->bound = 0;
-    self->view_mtx = 0;
+    this->jobj = jobj;
+    this->dobj = dobj;
+    this->renderMode = renderMode;
+    this->bound = 0;
+    this->viewMtx = 0;
     if (bind == 1) {
-        GXChannel_Bind(self);
+        Bind();
     }
-    return self;
 }
-
-}
-C_REGION_END

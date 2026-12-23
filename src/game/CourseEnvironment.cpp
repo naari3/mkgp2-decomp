@@ -395,7 +395,6 @@ void *ResolveJointByName(void *, const char *);
 #include "game/MemoryManager_Alloc.h"
 extern int g_cupId, g_gameMode, g_longRoundFlag, g_reverseRoundFlag;
 extern int g_courseObjectLap;
-void Caster_Cull(void *);
 void DistanceSwitchList_Update(SwitchList *);
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
@@ -463,7 +462,7 @@ void CourseEnvironment_RenderSubsystemPass2_Timed(CourseEnvironmentView *self) {
 void CourseEnvironment_RenderObjects(CourseEnvironmentView *self) {
     int i;
     for (i = 0; i < 8; ++i) {
-        if (self->renderers[i]) Caster_Cull(self->renderers[i]);
+        if (self->renderers[i]) self->renderers[i]->Cull();
     }
     if (self->objectManager) DistanceSwitchList_Update(self->objectManager);
     if (self->joint48) HSD_JObjSetFlags(self->joint48, JOBJ_HIDDEN);

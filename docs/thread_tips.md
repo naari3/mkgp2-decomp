@@ -5893,11 +5893,11 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   -> clShadow, DemoCam -> HomingMarker; clFlowBtPlease RankingSpriteSlot,
   KartInfoPanel SpritePtr -> SpriteHolder; clEnemyFace Vec3c ->
   SpecialFaceVec (FaceIcon / FaceRing / clEFaceModel done:
-  include/game/types/clEName3D.h, clEFacePoly.h); DbgMenu MenuJointView -> clCSSceneAttract; clMenuInput /
-  BootDispatcher ServiceMenu -> clTestMode; NamCamFlow NamCamText ->
+  include/game/types/clEName3D.h, clEFacePoly.h); DbgMenu MenuJointView -> clCSSceneAttract; NamCamFlow NamCamText ->
   TextManager; ThinkBoxCreate AIKart -> clEnemyThink; WarpDashMgr
-  WarpCorner -> SpecialFaceVec; KartItem HUD28 -> clFAllDisp; PCBCheck
-  LifecycleListener -> PcbListener; HomingMarker EffectObj -> TPLHolder.
+  WarpCorner -> SpecialFaceVec; KartItem HUD28 -> clFAllDisp. (Done 12-23:
+  ServiceMenu -> clTestMode, LifecycleListener -> PcbListener, HomingMarker
+  EffectObj -> TPLHolder.)
 - Tried: HudManager.cpp's constructor is written on the stand-in
   HUDInitView. On the real class with `list(new FlowSceneList)` it is 264
   bytes against 276: the 12 bytes are the base class's vtable store. The
@@ -7453,3 +7453,26 @@ In car.cpp the whole ItemStateBlock group (TryStartByCategory,
 Explosion, Trap, Projectile) now runs with exceptions on; each local that
 the target's table destroys is a Vec3c declared where its range starts, in
 a block that ends where its range ends.
+
+## Free functions left as they are, and why (lane 2, 12-23)
+
+- NamCamTexture_ctor/Restore: defined in a C region of clTPLLoad.cpp; the
+  callers pass SavedGXState-shaped views (G2DGXState, TransitionEffect's
+  rest + 3, NamCamFlow's display bytes, a local in clCSSceneAttract).
+- Sci2Card_Tick: its only caller is BootDispatcher, and game/types/Sci2Card.h
+  does not compile there (Sci2Port.h needs AmUart_* declarations);
+  Sci2Card_Singleton_Get is `void *` in about ten units, two of them C.
+- PathFollower_*: clEnemyRunInterface holds an EnemyRunPath stand-in built
+  with `(int owner, int kart)` where PathFollower takes `(KartDriver *, int)`,
+  and its follower pointer is `void *`.
+- ItemSelect_*, ItemStateGuard_*: car.cpp (lane 1) calls them through views.
+- clItemBoxManager_*: the class is defined only in clItemBoxManager.cpp and
+  every caller passes `void *` from the g_itemBoxManager singleton; it needs
+  the class moved to clItemBoxManager.h first.
+- clMrrDisp2_SetPath: HudManager passes a PathManager * where clMrrDisp2
+  keeps a RivalPath stand-in.
+- PlayerData_GetStreak: the body returns int (extsb in the callee) while
+  RankLog's call expects signed char (extsb in the caller).
+- KartDriver_GetJObjRootIfReady: the enemy AI calls it on `void *` drivers.
+- clCSSceneAttract: `delete drivers[i]` is 4 bytes shorter than the
+  KartDriver_Dtor call, so the calls stay.

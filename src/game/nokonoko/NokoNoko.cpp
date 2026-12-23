@@ -1,17 +1,12 @@
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /* NokoNoko (the walking Koopa course objects): update, draw and init,
  * 0x80187D2C..0x801891C4. One TU: the pieces share one float pool.
  * NokoNoko_Init is C++ (new/delete with cleanup); its headers are read first
  * in C++ mode so the C part sees the same NokoNoko and clNormal3D tags. */
-C_REGION_END
-#pragma cplusplus on
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/NokoNoko.h"
-#pragma cplusplus reset
-C_REGION_BEGIN
+extern "C" {
 #include "game/types/Vec.h"
 #include "game/types/NokoKind.h"
 #include "game/types/NokoNoko.h"
@@ -94,12 +89,13 @@ float g_nokoNokoSpeedScale = 1.0f;
  * turn back on contact with another NokoNoko, the player or a wall, and keeps
  * it on the ground. */
 
-Vec g_nokonokoHitPos;
-struct clNormal3D *g_nokonokoModels[4];
-float g_nokonokoHitRadius;
-unsigned char g_nokonokoEnable;
-int g_nokonokoRandIndex;
+/* in reverse: the unit was C here, which emits zero data last-defined first */
 NokoNoko *g_nokonokoHead;
+int g_nokonokoRandIndex;
+unsigned char g_nokonokoEnable;
+float g_nokonokoHitRadius;
+struct clNormal3D *g_nokonokoModels[4];
+Vec g_nokonokoHitPos;
 
 extern void PSVECAdd(Vec *a, Vec *b, Vec *out);
 extern unsigned char Terrain_GetGroundHeight(Vec *pos, float *height, int a, int b);
@@ -492,7 +488,11 @@ int NokoNoko_CheckHitAndKill(Vec *pos, Vec *out, float radius) {
     float r;
 
     if (g_nokonokoEnable == 0 || pos == 0 || radius <= 0.0f) {
+#ifdef __MWERKS__
         return; /* sic: original returns whatever is in r3 */
+#else /* C++ needs a value: r3 still holds pos here (matching_rules 54) */
+        return (int)(unsigned long)pos;
+#endif
     }
     hit = 0;
     g_nokonokoHitPos.x = pos->x;
@@ -607,8 +607,7 @@ void NokoNoko_Shutdown(void) {
 }
 
 /* ---- NokoNoko_Init ---- */
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 /* Observed allocation sizes; external constructors own unobserved fields.
  * Automatic new-expression cleanup replaces the old manual exception tables. */
 #include "game/types/SpawnRow.h"

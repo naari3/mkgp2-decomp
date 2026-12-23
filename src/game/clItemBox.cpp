@@ -41,9 +41,6 @@ void *g_itemBoxJointA;
 clNormal3D *g_itemBoxDebrisModel;
 void *g_itemBoxDebrisJoint;
 
-void GXChannel_Bind(GXChannel *channel);
-void GXChannel_Unbind(GXChannel *channel);
-void GXChannel_Dtor(GXChannel *channel, int flag);
 void Object_DtorWithGXSync(void *object, int flag);
 void *ResolveJointByName(void *object, const char *name);
 void JObj_Hide(void *object, void *jobj, int flags);
@@ -60,13 +57,13 @@ static inline void clItemBoxManager_UnbindInline(void)
 {
     switch (g_itemBoxBoundChannel) {
     case 0:
-        GXChannel_Unbind(g_itemBoxChannelA);
+        g_itemBoxChannelA->Unbind();
         break;
     case 1:
-        GXChannel_Unbind(g_itemBoxChannelB);
+        g_itemBoxChannelB->Unbind();
         break;
     case 2:
-        GXChannel_Unbind(g_itemBoxDebrisChannel);
+        g_itemBoxDebrisChannel->Unbind();
         break;
     default:
         DebugPrintf("error id\n");
@@ -96,11 +93,11 @@ void clItemBoxManager_LoadAssets(void)
 
 void clItemBoxManager_TeardownAssets(void)
 {
-    GXChannel_Dtor(g_itemBoxChannelB, 1);
+    delete g_itemBoxChannelB;
     g_itemBoxChannelB = 0;
-    GXChannel_Dtor(g_itemBoxChannelA, 1);
+    delete g_itemBoxChannelA;
     g_itemBoxChannelA = 0;
-    GXChannel_Dtor(g_itemBoxDebrisChannel, 1);
+    delete g_itemBoxDebrisChannel;
     g_itemBoxDebrisChannel = 0;
     Object_DtorWithGXSync(g_itemBoxModel, 1);
     g_itemBoxModel = 0;
@@ -119,13 +116,13 @@ void clItemBoxManager_Bind(int index)
     }
     switch (index) {
     case 0:
-        GXChannel_Bind(g_itemBoxChannelA);
+        g_itemBoxChannelA->Bind();
         break;
     case 1:
-        GXChannel_Bind(g_itemBoxChannelB);
+        g_itemBoxChannelB->Bind();
         break;
     case 2:
-        GXChannel_Bind(g_itemBoxDebrisChannel);
+        g_itemBoxDebrisChannel->Bind();
         break;
     default:
         DebugPrintf("error id\n");
@@ -197,7 +194,6 @@ extern void Object_SetColorAlphaOnly(void *object, float alpha, int joint);
 extern void Object_SetJObjPositionXYZ(void *object, float x, float y, float z);
 extern void Object_SetJObjRotationY(void *object, float y);
 extern void *Object_GetJObjLocalMatrix(void *object);
-extern void GXChannel_PushTransform(GXChannel *ch, void *mtx);
 }
 
 static inline void clItemBox_DrawModel(clItemBox *self)
@@ -206,9 +202,9 @@ static inline void clItemBox_DrawModel(clItemBox *self)
     Object_SetJObjPositionXYZ(g_itemBoxModel, self->position.x, 8.0f + self->position.y, self->position.z);
     Object_SetJObjRotationY(g_itemBoxModel, 0.017453292519943295 * (360.0f * self->rotation));
     if (g_itemBoxBoundChannel == 0) {
-        GXChannel_PushTransform(g_itemBoxChannelA, Object_GetJObjLocalMatrix(g_itemBoxModel));
+        g_itemBoxChannelA->PushTransform((float (*)[4])Object_GetJObjLocalMatrix(g_itemBoxModel));
     } else {
-        GXChannel_PushTransform(g_itemBoxChannelB, Object_GetJObjLocalMatrix(g_itemBoxModel));
+        g_itemBoxChannelB->PushTransform((float (*)[4])Object_GetJObjLocalMatrix(g_itemBoxModel));
     }
 }
 
@@ -432,7 +428,7 @@ extern "C" void clItemBoxResponder_DrawDebrisParticle(DebrisParticle *particle)
     m.v[1] *= particle->scale; m.v[5] *= particle->scale; m.v[9] *= particle->scale;
     m.v[2] *= particle->scale; m.v[6] *= particle->scale; m.v[10] *= particle->scale;
     Mtx4x4_TransposeTo4x3(&m, transform);
-    GXChannel_PushTransform(g_itemBoxDebrisChannel, transform);
+    g_itemBoxDebrisChannel->PushTransform(transform);
 }
 
 extern "C" int clItemBoxResponder_DrawDebris(DebrisBurst *self)
@@ -454,7 +450,7 @@ extern "C" void clItemBoxResponder_Rebind(DebrisResponder *self)
         DebugPrintf("before bind is no unbind\n");
         clItemBoxManager_UnbindInline();
     }
-    GXChannel_Bind(g_itemBoxDebrisChannel);
+    g_itemBoxDebrisChannel->Bind();
     g_itemBoxBoundChannel = 2;
     clItemBoxResponder_DrawDebris(self->debris);
     clItemBoxManager_UnbindInline();

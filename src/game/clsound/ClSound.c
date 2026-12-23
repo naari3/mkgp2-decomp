@@ -544,12 +544,9 @@ const lbl_8037CEC4_Pool ClSound_SetPosXYZ_rodata_8037CEC4 = {
 
 /* The sound system's heap hooks (ASSUMED a file-scope constant: the target
  * places this initializer ahead of every float constant of the file). */
-void SoundHeap_Free(void *ptr);
-void *SoundHeap_Alloc(unsigned long size);
 static const SND_HOOKS s_soundHooks = { SoundHeap_Alloc, SoundHeap_Free };
 
 extern SoundEvent g_soundQueue[37];
-extern unsigned char ClampU8(unsigned char v, unsigned char lo, unsigned char hi);
 
 unsigned int g_aramBlockLengths[2];
 unsigned char g_soundReverbOn;

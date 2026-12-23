@@ -2,7 +2,7 @@
 #define SERVICE_BUTTON_PRIVATE_H
 #include "game/types/size_t.h"
 #include "game/types/clInputInterface.h"
-#include "game/types/ServiceMenu.h"
+#include "game/types/clTestMode.h"
 class ServiceOwned { public: virtual ~ServiceOwned(); };
 struct ServiceVI { unsigned char pad[0x48]; unsigned char r,g,b,a; };
 struct ServiceColor { unsigned char r,g,b,a; };

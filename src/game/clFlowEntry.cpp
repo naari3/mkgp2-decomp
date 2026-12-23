@@ -31,7 +31,6 @@ extern InputState *g_pInputState;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern const float lbl_806D9960, lbl_806D9964, lbl_806D9970, lbl_806D9974, lbl_806D9980;
-int CountPeersWithRole(int);
 unsigned char ServiceEnable_Get(); unsigned char ServiceValue_Get();
 void SetLocalPcbRole(int); int SetupBgSprites(unsigned char);
 void card_send_cleaning_cmd_init();

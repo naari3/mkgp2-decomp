@@ -32,7 +32,6 @@ extern GXRenderModeObj HSD_VIData;
 void __assert(char *, int, char *);
 void DebugPrintf(const char *, ...);
 void Object_DtorWithGXSync(void *, int);
-void MemoryManager_TimedFree(void *);
 void *Archive_GetRootJObj(void *);
 HSD_DObj *HSD_JObjGetDObj(void *);
 void MObj_SetRenderModeFlags(void *, unsigned int);

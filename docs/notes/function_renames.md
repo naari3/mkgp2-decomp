@@ -371,6 +371,11 @@ PlayerData_GetCupRank	GetCupRank__10PlayerDataFii
 PlayerData_IncStreak	IncStreak__10PlayerDataFv
 PlayerData_IsCupCleared150	IsCupCleared150__10PlayerDataFii
 PlayerData_FromLegacyCard	FromLegacyCard__10PlayerDataFP14LegacyCardData
+KartDriver_AddTirePitch	AddTirePitch__10KartDriverFf
+KartDriver_AddTireSpin	AddTireSpin__10KartDriverFf
+KartDriver_Render	Render__10KartDriverFi
+KartDriver_SetEulerY_4Joints_LastMirrored	SetEulerY_4Joints_LastMirrored__10KartDriverFf
+KartDriver_TriggerSlotC3Action	TriggerSlotC3Action__10KartDriverFf
 RainScreen_Draw	Draw__10RainScreenFv
 RainScreen_Update	Update__10RainScreenFP13CameraFrustumPA4_f
 clModelMgr_Draw	Draw__10clModelMgrFv
@@ -379,6 +384,14 @@ clModelMgr_Delete	__dt__10clModelMgrFv
 DbgMenu_ReadInput	ReadInput__4MenuFv
 DbgMenu_Draw	Draw__4MenuFiiUc
 DbgMenu_DeleteChildren	DeleteChildren__4MenuFv
+Caster_Cull	Cull__6CasterFv
+Caster_InsertDObjs	InsertDObjs__6CasterFv
+Caster_FreeProxies	FreeProxies__6CasterFv
+Caster_CollectProxies	CollectProxies__6CasterFv
+Caster_Clear	Clear__6CasterFv
+Caster_Setup	Setup__6CasterFP8HSD_JObjUc
+clMrrDisp2_CalcCenter	CalcCenter__10clMrrDisp2FiPC13RivalPosition
+clMrrDisp2_UpdateFaces	UpdateFaces__10clMrrDisp2Fv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -999,6 +1012,18 @@ Offset- or number-style names left alone, and why:
   v14 -> pos, f20 -> scale, owner -> kart, mtxA/mtxB -> mtx[2], and the
   effect's pad20 -> faceScale.
 
+## Stand-in classes replaced by the real ones (12-23, fable thread)
+
+- ServiceMenu (clMenuInput.cpp, BootDispatcher.cpp, ServiceButtonPrivate.h)
+  is clTestMode, now in include/game/types/clTestMode.h (was defined in
+  CardCreate_Page.cpp); its Tick() is the real `int Update()`.
+- LifecycleListener (PCBCheck.c) is PcbListener, now in
+  include/game/types/PcbListener.h; g_pcbListener is a `PcbListener *` and
+  PCBComm_Shutdown deletes it instead of calling PcbListener_Dtor.
+- EffectObj (HomingMarker.cpp) is TPLHolder, now in
+  include/game/types/TPLHolder.h (was defined in G2DLoad.cpp).
+  include/game/types/ServiceMenu.h and EffectObj.h are gone.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
@@ -1029,3 +1054,12 @@ Offset- or number-style names left alone, and why:
   WarpZone_CheckEntry -> CheckEntry__13clWarpAutoRunFfff; ctor/dtor
   __ct__13clWarpAutoRunFb / __dt__13clWarpAutoRunFv, and
   __dt__22AIOwn<13clWarpAutoRun>Fv in car.cpp.
+- 12-23, lane 1: GXChannel is one class (include/game/types/GXChannel.h);
+  the C struct copy in GXChannelPrivate.h and include/game/extlib.h are gone.
+  GXChannel_PushTransform -> PushTransform__9GXChannelFPA4_f,
+  GXChannel_Unbind -> Unbind__9GXChannelFv, GXChannel_Bind ->
+  Bind__9GXChannelFv, GXChannel_Dtor -> __dt__9GXChannelFv, GXChannel_Init ->
+  __ct__9GXChannelFP8HSD_JObjP8HSD_DObjUiUc (the third argument is the
+  HSD_MObjSetup render mode, the fourth an unsigned char "bind now").
+  GXChannel_PushChannelColors stays a C function. Callers in clItemBox.cpp,
+  objview/*, clCGameKP.cpp and CoinSystem.c call the members.

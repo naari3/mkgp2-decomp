@@ -385,6 +385,9 @@ struct SpriteList {
         head = 0;
         tail = 0;
     }
+    SpriteNode * Alloc();
+    void Clear();
+    void Release(SpriteNode *n);
 };
 extern "C" {
 unsigned char g_spriteCachedPosMode;
@@ -749,38 +752,38 @@ void __sinit_SpriteHandle_cpp(void);
 #include "game/types/ScopedTimer.h"
 
 
-inline void SpriteList_Release(SpriteList *l, SpriteNode *n) {
+inline void SpriteList::Release(SpriteNode *n) {
     if (n->prev != 0) {
         n->prev->next = n->next;
     }
     if (n->next != 0) {
         n->next->prev = n->prev;
     }
-    if (l->head == n) {
-        l->head = n->next;
+    if (this->head == n) {
+        this->head = n->next;
     }
-    if (l->tail == n) {
-        l->tail = n->prev;
+    if (this->tail == n) {
+        this->tail = n->prev;
     }
     n->prev = 0;
     n->next = 0;
-    if (l->freeTail != 0) {
-        l->freeTail->next = n;
+    if (this->freeTail != 0) {
+        this->freeTail->next = n;
     }
-    n->prev = l->freeTail;
-    if (l->freeHead == 0) {
-        l->freeHead = n;
+    n->prev = this->freeTail;
+    if (this->freeHead == 0) {
+        this->freeHead = n;
     }
-    l->freeTail = n;
-    l->count--;
+    this->freeTail = n;
+    this->count--;
 }
 
-inline void SpriteList_Clear(SpriteList *l) {
-    if (l->count != 0) {
-        SpriteNode *n = l->head;
+inline void SpriteList::Clear() {
+    if (this->count != 0) {
+        SpriteNode *n = this->head;
         while (n != 0) {
             SpriteNode *next = n->next;
-            SpriteList_Release(l, n);
+            Release(n);
             n = next;
         }
     }
@@ -1193,34 +1196,34 @@ extern "C" unsigned char SpriteHandle_DrawOnce(int a, int b) {
     return SpriteHandle_CreateEx((ResCtrl *)a, b, 0) != 0;
 }
 
-inline SpriteNode *SpriteList_Alloc(SpriteList *l) {
-    if (l->capacity <= l->count) {
+inline SpriteNode * SpriteList::Alloc() {
+    if (this->capacity <= this->count) {
         return 0;
     }
-    SpriteNode *n = l->freeHead;
+    SpriteNode *n = this->freeHead;
     if (n->prev != 0) {
         n->prev->next = n->next;
     }
     if (n->next != 0) {
         n->next->prev = n->prev;
     }
-    if (l->freeHead == n) {
-        l->freeHead = n->next;
+    if (this->freeHead == n) {
+        this->freeHead = n->next;
     }
-    if (l->freeTail == n) {
-        l->freeTail = n->prev;
+    if (this->freeTail == n) {
+        this->freeTail = n->prev;
     }
     n->prev = 0;
     n->next = 0;
-    if (l->tail != 0) {
-        l->tail->next = n;
+    if (this->tail != 0) {
+        this->tail->next = n;
     }
-    n->prev = l->tail;
-    if (l->head == 0) {
-        l->head = n;
+    n->prev = this->tail;
+    if (this->head == 0) {
+        this->head = n;
     }
-    l->tail = n;
-    l->count++;
+    this->tail = n;
+    this->count++;
     return n;
 }
 
@@ -1259,7 +1262,7 @@ extern "C" int SpriteHandle_CreateEx(ResCtrl *a, int b, unsigned char c) {
         }
         e = FindResEntry(resId);
     }
-    SpriteNode *node = SpriteList_Alloc(g_spriteList);
+    SpriteNode *node = g_spriteList->Alloc();
     int index = node->index;
     SpriteHandle *h = &g_SpriteHandlePool[index];
     h->active = 1;
@@ -1580,7 +1583,7 @@ extern "C" void SpriteHandlePool_GC(void) {
 extern "C" void SpriteHandle_ResetAll(void) {
     ScopedTimer timer(0xD);
     ResEntry_ReleaseAll();
-    SpriteList_Clear(g_spriteList);
+    g_spriteList->Clear();
 }
 
 #pragma use_lmw_stmw on
