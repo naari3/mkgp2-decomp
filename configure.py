@@ -507,7 +507,7 @@ config.libs = [
             Object(Matching, "sysdolphin/baselib/fog.c"),
             Object(Matching, "sysdolphin/baselib/archive.c"),
             Object(Matching, "sysdolphin/baselib/hash.c"),
-            Object(Matching, "sysdolphin/baselib/texp.c"),
+            Object(Matching, "sysdolphin/baselib/texp.c", extra_cflags=["-O3,p"]),
             Object(Matching, "sysdolphin/baselib/texpdag.c"),
             Object(Matching, "sysdolphin/baselib/debug.c"),
             Object(Matching, "sysdolphin/baselib/class.c"),

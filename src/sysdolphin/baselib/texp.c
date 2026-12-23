@@ -1,7 +1,4 @@
 #include "texp.h"
-/* A file setting: optimization level 3 for the whole unit (it was a pragma
- * around HSD_TExpSetReg; the other functions do not change, 12-23). */
-#pragma optimization_level 3
 
 #undef HSD_ASSERT
 #define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
