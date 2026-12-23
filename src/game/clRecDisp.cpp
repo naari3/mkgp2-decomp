@@ -4,6 +4,7 @@
  * initializer after it stay in their own units for now. Deferred inlining:
  * functions are defined in reverse address order. */
 #include "game/RaceDigitsMatchPrivate.h"
+#include "game/GameIds.h"
 #include "game/RaceDigitGapPrivate.h"
 #include "game/RaceDigitListPrivate.h"
 #include "game/types/clCDispInterface.h"
@@ -119,7 +120,7 @@ void DigitPanel::Update() {
     }
     DigitMap map= { { 0, 1, -1, 2, 3, -1, -1, 4, 5, 6 } };
     int style=0;
-    if(g_gameMode==1) {
+    if(g_gameMode==GAMEMODE_TA) {
         style=1;
         if(variant==1) style=2;
     }
@@ -148,7 +149,7 @@ void DigitPanel::Update() {
 clRecDisp::clRecDisp(int mode_, int layer_) : layer(layer_),state(-1),mode(mode_),
     offset(220.0f),scale(1.0f),slide(new clFloatCounter(0.0f)),lastLap(0),main(0) {
     PreloadResource(0xB53); PreloadResource(0xBD3);
-    if(g_gameMode==1) { PreloadResource(0xBE5); PreloadResource(0xBF1); }
+    if(g_gameMode==GAMEMODE_TA) { PreloadResource(0xBE5); PreloadResource(0xBF1); }
     {
     ResCtrl a;
     a.resId=0xBD3;
@@ -156,7 +157,7 @@ clRecDisp::clRecDisp(int mode_, int layer_) : layer(layer_),state(-1),mode(mode_
     }
     {
     ResCtrl b;
-    if(g_gameMode==1) { b.resId=0xBF1; sprites[3]=SpriteHandle_CreateDefault(&b,layer); }
+    if(g_gameMode==GAMEMODE_TA) { b.resId=0xBF1; sprites[3]=SpriteHandle_CreateDefault(&b,layer); }
     else { b.resId=0xBD3; sprites[3]=SpriteHandle_CreateDefault(&b,layer); }
     }
     {
@@ -166,7 +167,7 @@ clRecDisp::clRecDisp(int mode_, int layer_) : layer(layer_),state(-1),mode(mode_
     }
     {
     ResCtrl d;
-    d.resId=g_gameMode==1?0xBF0:0xB51;
+    d.resId=g_gameMode==GAMEMODE_TA?0xBF0:0xB51;
     sprites[1]=SpriteHandle_CreateDefault(&d,layer);
     }
     for(int i=0;i<4;i++) {
@@ -174,7 +175,7 @@ clRecDisp::clRecDisp(int mode_, int layer_) : layer(layer_),state(-1),mode(mode_
         SpriteHandle_RecomputeCull(sprites[i]);
     }
     int variant=0;
-    if(g_gameMode==1) variant++;
+    if(g_gameMode==GAMEMODE_TA) variant++;
     main.Reset(new DigitPanel(layer));
     SetDigitPanelPosition(main.p,g_recDigitPanelPositions[variant][0]);
     main.p->variant=1;
@@ -217,7 +218,7 @@ void clRecDisp::SetLapTime(int lap,float input) {
         if(lap<5 && !others[lap].p) {
             others[lap].Reset(new DigitPanel(layer));
             int variant=0;
-            if(g_gameMode==1) variant++;
+            if(g_gameMode==GAMEMODE_TA) variant++;
             CopyPosition(others[lap].p, g_recDigitPanelPositions[variant][lap+1]);
         }
     }
@@ -292,7 +293,7 @@ void clRecDisp::Update() {
         }
     }
     int variant=0;
-    if(g_gameMode==1) variant=1;
+    if(g_gameMode==GAMEMODE_TA) variant=1;
     if(state!=4) ShowHudSprites(*this,variant);
     for(cullIndex=0;cullIndex<4;cullIndex++) SpriteHandle_RecomputeCull(sprites[cullIndex]);
     RaceDigitIterator end=LapEnd(&list);

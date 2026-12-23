@@ -2,6 +2,7 @@
  * when fired (g_itemAliasTable {111, 112}). Item_Killer2Shot_Fly is its homing
  * flight step: lock on, fly at 30 (40 above class 0), report the hit. */
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
@@ -83,7 +84,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
         self->hitState = 0;
         self->sprite.castShadow = 1;
         Item_SpawnGroundExplosionAndFX(self);
-        speed = (g_ccClass == 0) ? 3e+01f : 4e+01f;
+        speed = (g_ccClass == CCCLASS_50) ? 3e+01f : 4e+01f;
         mag = 1.0f / Vec3_Magnitude_Wrapper(&self->velocity);
         Vec3_Scale(mag * speed, &self->velocity, &self->velocity);
         self->sprite.animated = 1;

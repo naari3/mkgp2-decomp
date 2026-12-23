@@ -1,4 +1,5 @@
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/GameIds.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/pmf.h"
 /*
@@ -305,7 +306,7 @@ void clDNBress::Breathe() {
         if (InRect(x, z, g_dnBressTriggerRect) == 1) {
             hidden = 0;
             if (!sePlaying) {
-                if (g_gameMode != 2) {
+                if (g_gameMode != GAMEMODE_VS) {
                     SoundMgr_PlaySE(0x44);
                 }
                 sePlaying = 1;
@@ -490,7 +491,7 @@ void clDNBress::Tick() {
             }
         }
     }
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         return;
     }
     for (int i = 0; i < 4; i++) {
@@ -580,7 +581,7 @@ void clDNBress::Update() {
             pos.x = jobj->mtx[0][3];
             pos.y = jobj->mtx[1][3];
             pos.z = jobj->mtx[2][3];
-            if (g_gameMode != 2) {
+            if (g_gameMode != GAMEMODE_VS) {
                 SoundMgr_PlaySE(0x3D);
                 SoundMgr_SetPos(0x3D, &pos);
                 SoundMgr_SetVolumeScale(0x3D, 0.9f);
@@ -649,7 +650,7 @@ void clDNBress::Draw() {
             ch.PushTransform(m);
         }
     }
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         return;
     }
     for (int i = 0; i < 4; i++) {

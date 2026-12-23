@@ -1,4 +1,5 @@
 #include "game/ItemObjectAccess.h"
+#include "game/GameIds.h"
 #include "game/types/ISESlot.h"
 
 extern struct ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
@@ -101,7 +102,7 @@ int ISESlot_TickIfActiveNotBattle6(ISESlot *slot, KartDriver *target, KartDriver
     if (!slot->active) {
         return 0;
     }
-    if (kart != 0 && kart->slot == 6 && g_gameMode == 2) {
+    if (kart != 0 && kart->slot == 6 && g_gameMode == GAMEMODE_VS) {
         return 0;
     }
     if (slot->item != 0) {

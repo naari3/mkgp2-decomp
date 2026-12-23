@@ -9,6 +9,7 @@
  * FadeTrack's constructor is the .text of its own header, hence last.
  */
 #include "game/sprite/Sprite.h"
+#include "game/GameIds.h"
 #include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
 #include <vector>
@@ -737,9 +738,9 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
         done = 1;
         return;
     }
-    if (g_cupId >= 9) {
+    if (g_cupId >= CUP_MR_CHALLENGE) {
         AddCoinsFromExtraStage();
-    } else if (g_gameMode != 1) {
+    } else if (g_gameMode != GAMEMODE_TA) {
         CalcEarnedCoins();
     }
     CheckEarnedCoinMilestones(&g_playerData);
@@ -778,10 +779,10 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     milage = GetCoinMilage(&g_playerData);
     perfectCoins = GetWinBonus();
     earned = GetBaseCoins();
-    if (g_gameMode == 1) {
+    if (g_gameMode == GAMEMODE_TA) {
         bonus1 = GetBattleBonus();
         bonus2 = GetExtraBattleBonus();
-    } else if (g_gameMode == 0) {
+    } else if (g_gameMode == GAMEMODE_GP) {
         bonus1 = GetPositionBonus();
         bonus2 = GetCoinCount();
     } else {
@@ -813,7 +814,7 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
     TexMgr_Apply(&tmp);
     TexMgr_SetTexture(&tmp, GetTextureByIdAndLang(0x72, -1));
     TexMgr_Apply(&tmp);
-    if (g_gameMode == 1) {
+    if (g_gameMode == GAMEMODE_TA) {
         TexMgr_SetTexture(&tmp, GetTextureByIdAndLang(0x71, -1));
         TexMgr_Apply(&tmp);
         TexMgr_SetTexture(&tmp, GetTextureByIdAndLang(0x70, -1));
@@ -1717,7 +1718,7 @@ void clCSSceneCoinMilage::StateLines() {
                 sub = hasBonus2 == 1 ? 3 : 4;
                 break;
             }
-            const char *tex = g_gameMode == 1 ? GetTextureByIdAndLang(0x70, -1) : GetTextureByIdAndLang(0x6E, -1);
+            const char *tex = g_gameMode == GAMEMODE_TA ? GetTextureByIdAndLang(0x70, -1) : GetTextureByIdAndLang(0x6E, -1);
             lines[1] = new clGetCoinLine(tex, bonus1, kLineY[1], model);
             lines[1]->rot = ((clGetCoinLine *)nodes.at(1))->rot;
             nodes.push_back((FadeObj *&)lines[1]);
@@ -1729,7 +1730,7 @@ void clCSSceneCoinMilage::StateLines() {
         break;
     case 3:
         if (timer == 1) {
-            const char *tex = g_gameMode == 1 ? GetTextureByIdAndLang(0x71, -1) : GetTextureByIdAndLang(0x6F, -1);
+            const char *tex = g_gameMode == GAMEMODE_TA ? GetTextureByIdAndLang(0x71, -1) : GetTextureByIdAndLang(0x6F, -1);
             lines[2] = new clGetCoinLine(tex, bonus2, kLineY[2], model);
             lines[2]->rot = ((clGetCoinLine *)nodes.at(1))->rot;
             nodes.push_back((FadeObj *&)lines[2]);
@@ -1772,13 +1773,13 @@ void clCSSceneCoinMilage::StateLines() {
             }
         }
         if (hasBonus1 == 1 && lines[1] == 0) {
-            const char *tex = g_gameMode == 1 ? GetTextureByIdAndLang(0x70, -1) : GetTextureByIdAndLang(0x6E, -1);
+            const char *tex = g_gameMode == GAMEMODE_TA ? GetTextureByIdAndLang(0x70, -1) : GetTextureByIdAndLang(0x6E, -1);
             lines[1] = new clGetCoinLine(tex, bonus1, kLineY[1], model);
             lines[1]->rot = lines[0]->rot;
             nodes.push_back((FadeObj *&)lines[1]);
         }
         if (hasBonus2 == 1 && lines[2] == 0) {
-            const char *tex = g_gameMode == 1 ? GetTextureByIdAndLang(0x71, -1) : GetTextureByIdAndLang(0x6F, -1);
+            const char *tex = g_gameMode == GAMEMODE_TA ? GetTextureByIdAndLang(0x71, -1) : GetTextureByIdAndLang(0x6F, -1);
             lines[2] = new clGetCoinLine(tex, bonus2, kLineY[2], model);
             lines[2]->rot = lines[0]->rot;
             nodes.push_back((FadeObj *&)lines[2]);
@@ -1955,7 +1956,7 @@ void clCSSceneCoinMilage::StateItems() {
             wait = 0;
             if (CoinMilestone_Get(CoinMilestone_FindIndex(milage)) == 0) {
                 int s = 7;
-                if (g_gameMode == 2) {
+                if (g_gameMode == GAMEMODE_VS) {
                     s = 6;
                 }
                 state = s;
@@ -2029,7 +2030,7 @@ void clCSSceneCoinMilage::StateNext() {
         int s = 7;
         timer = 0;
         wait = 0;
-        if (g_gameMode == 2) {
+        if (g_gameMode == GAMEMODE_VS) {
             s = 6;
         }
         state = s;

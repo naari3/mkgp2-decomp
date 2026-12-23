@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/types/CloudItemWork.h"
 #include "game/types/DrawEffect.h"
@@ -572,8 +573,8 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             }
             break;
         case 2:
-            range = (g_ccClass == 0) ? 1.0f : 2.0f;
-            speedCap = (g_ccClass == 0) ? 17.0f : 22.0f;
+            range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
+            speedCap = (g_ccClass == CCCLASS_50) ? 17.0f : 22.0f;
             Item_AccelClampVelocity(self, speedCap, range);
             RaceVoice_OnItemMove(&self->position);
             break;

@@ -1,5 +1,6 @@
 /* ---- Item_PumpShot.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
@@ -158,7 +159,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->step) {
     case 0:
-        speedCap = (g_ccClass == 0) ? 12.0f : 17.0f;
+        speedCap = (g_ccClass == CCCLASS_50) ? 12.0f : 17.0f;
         bendPos = self->position;
         Item_BendVelocityByGroundProbe(&self->velocity, (float *)&bendPos, self->rotation.y, speedCap, 0.0f);
         ItemTracker_AcquireLock(self);
@@ -175,8 +176,8 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
         break;
     }
     Item_HomingScanAndSteer(self, &self->rotation.y, 0);
-    range = (g_ccClass == 0) ? 1.0f : 2.0f;
-    speedCap = (g_ccClass == 0) ? 12.0f : 17.0f;
+    range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
+    speedCap = (g_ccClass == CCCLASS_50) ? 12.0f : 17.0f;
     Item_AccelClampVelocity(self, speedCap, range);
     Item_DecayVelocityScalar(self, 3.0f);
     collision = ItemCollision_Check(self);

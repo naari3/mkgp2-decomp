@@ -1,6 +1,7 @@
 /* KartPreview_Draw: draws the preview kart, its driver model and the optional
  * attachment bound to a joint of the driver. */
 #include "game/types/HSD_JObj.h"
+#include "game/GameIds.h"
 /* The model classes are C++; declare them before the C parts use them. */
 #pragma cplusplus on
 #include "game/types/clNormal3D.h"
@@ -472,7 +473,7 @@ extern "C" KartPreview *KartPreview_ctor(KartPreview *s, int id, void *anim) {
     s->tireRR = ResolveJointByName(s->kart, mario_cart_tire_rr_joint[s->characterId]);
     s->engine = ResolveJointByName(s->kart, mario_cart_engine_joint[s->characterId]);
     s->cartBody = ResolveJointByName(s->kart, mario_cart_body_joint[s->characterId]);
-    if (s->characterId != 12) {
+    if (s->characterId != CHARA_MAMETCH) {
         s->handGoo = ResolveJointByName(s->body, chara_mario_hand_goo_joint[s->characterId]);
         s->handPa = ResolveJointByName(s->body, chara_mario_hand_pa_joint[s->characterId]);
         s->handFin = ResolveJointByName(s->body, chara_mario_hand_fin_joint[s->characterId]);
@@ -482,7 +483,7 @@ extern "C" KartPreview *KartPreview_ctor(KartPreview *s, int id, void *anim) {
     if (s->tireFx != 0) {
         KartTireFX_SetVisibleAll4Wheels(s->tireFx, 0);
     }
-    if (s->characterId == 3) {
+    if (s->characterId == CHARA_PEACH) {
         s->attachJoint = ResolveJointByName(s->body, "chara_peach_pony_null_joint");
         s->attach = new clNormal3D("pony.dat", 0);
         clNormal3D_SetAnimLoop(s->attach, 0.0f, 0, 1.0f, 0.0f, 30.0f);

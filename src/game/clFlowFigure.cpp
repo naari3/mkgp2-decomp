@@ -1,6 +1,7 @@
 extern "C" { int g_figurePeerAnimIds[5] = {6936, 6937, 6938, 6939, 7874}; }
 /* Attract-mode flow constructor. */
 #include "game/clFlow.h"
+#include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/voice/RaceVoice.h"
 #include "game/Rumble.h"
@@ -187,7 +188,7 @@ int AttractJoin_Poll(void *figure) {
         if (confirmed) {
             SetRumbleMode(0, 1, 1);
             if (self->brightness <= 0.5f || player->GetHeld(0x400) != 0) {
-                g_gameMode = 0;
+                g_gameMode = GAMEMODE_GP;
                 SetTimerModeEnabled(0);
                 self->next = 9;
             } else {

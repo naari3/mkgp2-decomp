@@ -2,6 +2,7 @@
  * Deferred generation requires reverse method definitions. The item-selection
  * table precedes the compiler-emitted base list and vtable in .data. */
 #include "game/types/clEnemyItemInterface.h"
+#include "game/GameIds.h"
 #include "game/types/Vec3.h"
 #include "game/types/RaceSlot.h"
 #include "game/types/KartDriver.h"
@@ -71,7 +72,7 @@ void clEnemyItemDegu::Tick() {
 unsigned char clEnemyItemDegu::IsIdle() { return state==0; }
 
 void clEnemyItemDegu::SetItem(int item, int arg) {
-    if (g_gameMode == 2 && g_isCommHost == 0) {
+    if (g_gameMode == GAMEMODE_VS && g_isCommHost == 0) {
         RaceSlot *obj = RaceContextSlot_GetIfAlive(GetRaceContextPtr(), selfId);
         pendingItem = item;
         obj->targetId = 0;
@@ -128,7 +129,7 @@ void clEnemyItemDegu::Update()
     KartDriver *k;
     k = kart;
     link = k->raceSlot;
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         if (g_isCommHost == 1) {
             AIItemSlot_SetItemTarget(link, -1);
             if (CanUse() && GetAnimState(k) == 0 && targetId >= 0 && RenderObj_UseItem(k, 0, 0)) {

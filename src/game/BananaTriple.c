@@ -1,5 +1,6 @@
 /* ---- BananaTriple_StuckOnDriverTick.c ---- */
 #include "game/BananaTripleStuckPrivate.h"
+#include "game/GameIds.h"
 #include "game/speed_curves.h"
 #include "game/types/Vec.h"
 /* .rodata 0x8032EFF0..0x8032F544: after the shared speed table, the held
@@ -449,8 +450,8 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             break;
         case 1:
             Item_HomingScanAndSteer(self, &self->rotation.y, 0);
-            Item_AccelClampVelocity(self, g_ccClass == 0 ? 17.0f : 22.0f,
-                                    g_ccClass == 0 ? 1.0f : 2.0f);
+            Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
+                                    g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
             if (w->timers[0] == 0) {
                 self->subStep++;
             }

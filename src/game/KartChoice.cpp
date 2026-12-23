@@ -3,6 +3,7 @@
  * in reverse source order: KartChoiceOwner_UpdateChoice, the first in
  * .text, is the last function of the file. */
 #include "game/types/clFRnkDisp.h"
+#include "game/GameIds.h"
 #include "game/KartChoiceOwnerPrivate.h"
 
 extern "C" const float g_kartChoicePos[2][2] = {
@@ -18,7 +19,7 @@ clFaceRank::clFaceRank(KartDriver *render_, int layer_)
     : hidden(0), render(render_), layer(layer_), x(0.0f), y(0.0f),
       variant(render_->slot), texture(0xc24), alias(-1), scale(1.0f) {
     unsigned char special = 0;
-    if (g_gameMode == 2) special = 1;
+    if (g_gameMode == GAMEMODE_VS) special = 1;
     if (FaceEffect_GetRes(&alias, &resource, &texture, render_->slot, render_->chara, special) == 1) {
         if (!special) texture = 0xc24;
         value = FaceEffect_IsEmblemId__Fi(resource);
@@ -92,7 +93,7 @@ extern "C" void ChoiceChild_Draw(clFaceRank *self) {
     SpriteHandle_SetActiveFlag(self->sprites[1], 1);
     SpriteHandle_RecomputeCull(self->sprites[1]);
     active = 0;
-    if (g_gameMode != 1 && self->render->rank == 0) {
+    if (g_gameMode != GAMEMODE_TA && self->render->rank == 0) {
         SpriteHandle_SetPos(self->sprites[3], self->x, self->y - 57.7f);
         SpriteHandle_SetScale(self->sprites[3], self->scale, self->scale);
         active = 1;

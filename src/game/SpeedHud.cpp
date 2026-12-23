@@ -8,6 +8,7 @@
  */
 
 #include "game/FlowScene.h"
+#include "game/GameIds.h"
 
 #include "game/types/Vec2.h"
 
@@ -96,7 +97,7 @@ struct GaugeMark {
                 unsigned char c = 0x100 - ((TweenI_GetValue(fade.p) + 0x100) >> 1);
                 SpriteHandle_SetRGB(sprite, c, c, c);
             }
-            side = g_gameMode == 1 ? 1 : 0;
+            side = g_gameMode == GAMEMODE_TA ? 1 : 0;
             px = x + sGaugeDigitPos[side][6].x;
             s = Tween_GetValue(scale.p);
             SpriteHandle_SetPos(sprite, px, sGaugeDigitPos[side][6].y);
@@ -235,7 +236,7 @@ void clTimDisp::Update() {
             low = 1;
         }
         side = 0;
-        if (g_gameMode == 1) {
+        if (g_gameMode == GAMEMODE_TA) {
             side = 1;
         }
         if (side == 0) {

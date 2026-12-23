@@ -7,6 +7,7 @@
  */
 #define GAME_FLOWFADERI_CTOR_OUT_OF_LINE
 #include "game/CoinMilestone.h"
+#include "game/GameIds.h"
 #include "game/FadeLogo.h"
 #include "game/types/TextManager.h"
 #include "game/types/PtrVec.h"
@@ -153,7 +154,7 @@ void clCpopFail1::Finish() {
 
 void clCpopFail1::Update() {
     ResCtrl rc;
-    if (g_cupId == 14) {
+    if (g_cupId == CUP_RB_CHALLENGE) {
         rc.resId = 0x14B6;
     } else if (IsCardValid() == 1) {
         rc.resId = 0xB1B;
@@ -183,7 +184,7 @@ clCpopFail::~clCpopFail() {
 }
 
 extern "C" void clCpopFail_Preload(void) {
-    if (g_cupId == 14) {
+    if (g_cupId == CUP_RB_CHALLENGE) {
         PreloadResource(0x14B6);
     } else if (IsCardValid() == 1) {
         PreloadResource(0xB1B);

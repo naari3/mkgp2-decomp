@@ -1,6 +1,7 @@
 /* ---- PlayStats.c ---- */
 /* ---- PlayStats_Accumulate.c ---- */
 #include "game/types/PlayerData.h"
+#include "game/GameIds.h"
 /*
  * Operator play statistics accumulated per race, 0x8008CB3C..0x8008D87C.
  */
@@ -60,15 +61,15 @@ void PlayStats_AccumulatePlayTime(unsigned char catchUp) {
         if (g_playStatsEnabled != 0) {
             PLAYSTATS_INC(cardPlays);
         }
-        if (g_gameMode == 0) {
+        if (g_gameMode == GAMEMODE_GP) {
             if (g_playStatsEnabled != 0) {
                 PLAYSTATS_INC(gpCardPlays);
             }
-        } else if (g_gameMode == 2) {
+        } else if (g_gameMode == GAMEMODE_VS) {
             if (g_playStatsEnabled != 0) {
                 PLAYSTATS_INC(vsCardPlays);
             }
-        } else if (g_gameMode == 1) {
+        } else if (g_gameMode == GAMEMODE_TA) {
             if (g_playStatsEnabled != 0) {
                 PLAYSTATS_INC(taCardPlays);
             }
@@ -77,35 +78,35 @@ void PlayStats_AccumulatePlayTime(unsigned char catchUp) {
 }
 
 void PlayStats_AccumulateCcClassPlay(void) {
-    if (g_gameMode == 0) {
+    if (g_gameMode == GAMEMODE_GP) {
         if (g_playStatsEnabled == 0) {
             return;
         }
-        if (g_ccClass == 0) {
+        if (g_ccClass == CCCLASS_50) {
             PLAYSTATS_INC(gpByCc[0]);
-        } else if (g_ccClass == 1) {
+        } else if (g_ccClass == CCCLASS_100) {
             PLAYSTATS_INC(gpByCc[1]);
-        } else if (g_ccClass == 2) {
+        } else if (g_ccClass == CCCLASS_150) {
             PLAYSTATS_INC(gpByCc[2]);
         }
-    } else if (g_gameMode == 1) {
+    } else if (g_gameMode == GAMEMODE_TA) {
         if (g_playStatsEnabled == 0) {
             return;
         }
-        if (g_ccClass == 1) {
+        if (g_ccClass == CCCLASS_100) {
             PLAYSTATS_INC(ta100cc);
-        } else if (g_ccClass == 2) {
+        } else if (g_ccClass == CCCLASS_150) {
             PLAYSTATS_INC(ta150cc);
         }
-    } else if (g_gameMode == 2) {
+    } else if (g_gameMode == GAMEMODE_VS) {
         if (g_playStatsEnabled == 0) {
             return;
         }
-        if (g_ccClass == 0) {
+        if (g_ccClass == CCCLASS_50) {
             PLAYSTATS_INC(vsByCc[0]);
-        } else if (g_ccClass == 1) {
+        } else if (g_ccClass == CCCLASS_100) {
             PLAYSTATS_INC(vsByCc[1]);
-        } else if (g_ccClass == 2) {
+        } else if (g_ccClass == CCCLASS_150) {
             PLAYSTATS_INC(vsByCc[2]);
         }
     }
@@ -124,31 +125,31 @@ void PlayStats_AccumulateFinishByRank(void) {
     if (rank == 1) {
         PLAYSTATS_INC6(nonCardPlays);
     }
-    if (g_characterId == 0) {
+    if (g_characterId == CHARA_MARIO) {
         PLAYSTATS_INC6(charPlays[0][rank]);
-    } else if (g_characterId == 1) {
+    } else if (g_characterId == CHARA_LUIGI) {
         PLAYSTATS_INC6(charPlays[1][rank]);
-    } else if (g_characterId == 3) {
+    } else if (g_characterId == CHARA_PEACH) {
         PLAYSTATS_INC6(charPlays[2][rank]);
-    } else if (g_characterId == 4) {
+    } else if (g_characterId == CHARA_BOWSER) {
         PLAYSTATS_INC6(charPlays[3][rank]);
-    } else if (g_characterId == 5) {
+    } else if (g_characterId == CHARA_TOAD) {
         PLAYSTATS_INC6(charPlays[4][rank]);
-    } else if (g_characterId == 2) {
+    } else if (g_characterId == CHARA_WARIO) {
         PLAYSTATS_INC6(charPlays[5][rank]);
-    } else if (g_characterId == 6) {
+    } else if (g_characterId == CHARA_DK) {
         PLAYSTATS_INC6(charPlays[6][rank]);
-    } else if (g_characterId == 7) {
+    } else if (g_characterId == CHARA_YOSHI) {
         PLAYSTATS_INC6(charPlays[7][rank]);
-    } else if (g_characterId == 8) {
+    } else if (g_characterId == CHARA_PACMAN) {
         PLAYSTATS_INC6(charPlays[8][rank]);
-    } else if (g_characterId == 9) {
+    } else if (g_characterId == CHARA_MSPACMAN) {
         PLAYSTATS_INC6(charPlays[9][rank]);
-    } else if (g_characterId == 10) {
+    } else if (g_characterId == CHARA_BLINKY) {
         PLAYSTATS_INC6(charPlays[10][rank]);
-    } else if (g_characterId == 12) {
+    } else if (g_characterId == CHARA_MAMETCH) {
         PLAYSTATS_INC6(charPlays[11][rank]);
-    } else if (g_characterId == 11) {
+    } else if (g_characterId == CHARA_WALUIGI) {
         PLAYSTATS_INC6(charPlays[12][rank]);
     }
 }
@@ -160,21 +161,21 @@ void PlayStats_IncTaBestRecord(void) {
         return;
     }
     course = g_longRoundFlag + g_reverseRoundFlag * 2;
-    if (g_cupId == 1) {
+    if (g_cupId == CUP_MR) {
         PLAYSTATS_INC6(ta[0][course].best);
-    } else if (g_cupId == 2) {
+    } else if (g_cupId == CUP_DK) {
         PLAYSTATS_INC6(ta[1][course].best);
-    } else if (g_cupId == 3) {
+    } else if (g_cupId == CUP_WC) {
         PLAYSTATS_INC6(ta[2][course].best);
-    } else if (g_cupId == 4) {
+    } else if (g_cupId == CUP_PC) {
         PLAYSTATS_INC6(ta[3][course].best);
-    } else if (g_cupId == 5) {
+    } else if (g_cupId == CUP_KP) {
         PLAYSTATS_INC6(ta[4][course].best);
-    } else if (g_cupId == 6) {
+    } else if (g_cupId == CUP_RB) {
         PLAYSTATS_INC6(ta[5][course].best);
-    } else if (g_cupId == 7) {
+    } else if (g_cupId == CUP_YI) {
         PLAYSTATS_INC6(ta[6][course].best);
-    } else if (g_cupId == 8) {
+    } else if (g_cupId == CUP_DN) {
         PLAYSTATS_INC6(ta[7][course].best);
     }
 }
@@ -186,21 +187,21 @@ void PlayStats_IncTaPlay(void) {
         return;
     }
     course = g_longRoundFlag + g_reverseRoundFlag * 2;
-    if (g_cupId == 1) {
+    if (g_cupId == CUP_MR) {
         PLAYSTATS_INC6(ta[0][course].plays);
-    } else if (g_cupId == 2) {
+    } else if (g_cupId == CUP_DK) {
         PLAYSTATS_INC6(ta[1][course].plays);
-    } else if (g_cupId == 3) {
+    } else if (g_cupId == CUP_WC) {
         PLAYSTATS_INC6(ta[2][course].plays);
-    } else if (g_cupId == 4) {
+    } else if (g_cupId == CUP_PC) {
         PLAYSTATS_INC6(ta[3][course].plays);
-    } else if (g_cupId == 5) {
+    } else if (g_cupId == CUP_KP) {
         PLAYSTATS_INC6(ta[4][course].plays);
-    } else if (g_cupId == 6) {
+    } else if (g_cupId == CUP_RB) {
         PLAYSTATS_INC6(ta[5][course].plays);
-    } else if (g_cupId == 7) {
+    } else if (g_cupId == CUP_YI) {
         PLAYSTATS_INC6(ta[6][course].plays);
-    } else if (g_cupId == 8) {
+    } else if (g_cupId == CUP_DN) {
         PLAYSTATS_INC6(ta[7][course].plays);
     }
 }
@@ -212,21 +213,21 @@ void PlayStats_IncVsPlay(void) {
         return;
     }
     course = g_longRoundFlag + g_reverseRoundFlag * 2;
-    if (g_cupId == 1) {
+    if (g_cupId == CUP_MR) {
         PLAYSTATS_INC6(vsPlays[0][course]);
-    } else if (g_cupId == 2) {
+    } else if (g_cupId == CUP_DK) {
         PLAYSTATS_INC6(vsPlays[1][course]);
-    } else if (g_cupId == 3) {
+    } else if (g_cupId == CUP_WC) {
         PLAYSTATS_INC6(vsPlays[2][course]);
-    } else if (g_cupId == 4) {
+    } else if (g_cupId == CUP_PC) {
         PLAYSTATS_INC6(vsPlays[3][course]);
-    } else if (g_cupId == 5) {
+    } else if (g_cupId == CUP_KP) {
         PLAYSTATS_INC6(vsPlays[4][course]);
-    } else if (g_cupId == 6) {
+    } else if (g_cupId == CUP_RB) {
         PLAYSTATS_INC6(vsPlays[5][course]);
-    } else if (g_cupId == 7) {
+    } else if (g_cupId == CUP_YI) {
         PLAYSTATS_INC6(vsPlays[6][course]);
-    } else if (g_cupId == 8) {
+    } else if (g_cupId == CUP_DN) {
         PLAYSTATS_INC6(vsPlays[7][course]);
     }
 }
@@ -286,12 +287,12 @@ void PlayStats_IncAllCupsClearedFinalMilestone(void)
     if (g_playStatsEnabled == 0) {
         return;
     }
-    if (g_ccClass == 0) {
+    if (g_ccClass == CCCLASS_50) {
         if (g_allCupsFinalCounted0 == 0) {
             g_allCupsFinalCounted0 = 1;
             PLAYSTATS_INC(allCupsFinal[0]);
         }
-    } else if (g_ccClass == 1) {
+    } else if (g_ccClass == CCCLASS_100) {
         if (g_allCupsFinalCounted1 == 0) {
             g_allCupsFinalCounted1 = 1;
             PLAYSTATS_INC(allCupsFinal[1]);
@@ -309,12 +310,12 @@ void PlayStats_IncAllCupsCleared3rdMilestone(void)
     if (g_playStatsEnabled == 0) {
         return;
     }
-    if (g_ccClass == 0) {
+    if (g_ccClass == CCCLASS_50) {
         if (g_allCups3rdCounted0 == 0) {
             g_allCups3rdCounted0 = 1;
             PLAYSTATS_INC(allCups3rd[0]);
         }
-    } else if (g_ccClass == 1) {
+    } else if (g_ccClass == CCCLASS_100) {
         if (g_allCups3rdCounted1 == 0) {
             g_allCups3rdCounted1 = 1;
             PLAYSTATS_INC(allCups3rd[1]);
@@ -479,7 +480,7 @@ int PlayStats_TickActiveSessionSeconds(void)
     }
     delta = DailyClock_GetCurrentSeconds(g_playStatsClock) - g_playSessionStartSeconds;
     g_playStats.playSeconds += delta;
-    if (g_gameMode == 0) {
+    if (g_gameMode == GAMEMODE_GP) {
         g_playStats.grandPrixSeconds += delta;
     }
     OperationClock_Commit();
@@ -496,7 +497,7 @@ int PlayStats_EndPlaySession(void)
     PlayStats_AccumulateFinishByRank();
     delta = DailyClock_GetCurrentSeconds(g_playStatsClock) - g_playSessionStartSeconds;
     g_playStats.playSeconds += delta;
-    if (g_gameMode == 0) {
+    if (g_gameMode == GAMEMODE_GP) {
         g_playStats.grandPrixSeconds += delta;
     }
     OperationClock_Commit();

@@ -1,6 +1,7 @@
 #ifndef GAME_TYPES_CLRESULT_H
 #define GAME_TYPES_CLRESULT_H
 #include "game/types/clJobRunner.h"
+#include "game/GameIds.h"
 #include "game/MenuModeLane_private.h"
 #include "game/HudFlowPrivate.h"
 #include "game/types/clResultType00.h"
@@ -25,7 +26,7 @@ struct clResult : clJobRunner {
         SetKartVariantOnPlayer(&g_playerData,g_kartVariant);
         RoundResult_UpdateShowResult(RoundResult_GetInstance());
         g_continueChosen=0; g_continueAfterGpClear=0; g_continueAsBattleGuest=0;
-        if(g_gameMode==0) mode=0; else if(g_gameMode==1) mode=1; else mode=2;
+        if(g_gameMode==GAMEMODE_GP) mode=0; else if(g_gameMode==GAMEMODE_TA) mode=1; else mode=2;
         int selected=mode;
         if(!scene) switch(selected) {
         case 0: scene=new clResultType00; break;

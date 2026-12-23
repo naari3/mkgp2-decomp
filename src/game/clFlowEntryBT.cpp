@@ -4,6 +4,7 @@
  */
 
 #include "game/ChoicePanelClass.h"
+#include "game/GameIds.h"
 #include "game/ChoicePanel.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
@@ -67,10 +68,10 @@ int clFlowEntryBT::Step() {
         OSTime now = OSGetTime();
         if (OSTicksToMilliseconds(now - startTime) / lbl_806DACA8 >= lbl_806DACAC && PCBComm_ConfirmHostBattle()) {
             if (g_localPcbRole != 0) {
-                g_gameMode = 2;
+                g_gameMode = GAMEMODE_VS;
                 SetTimerModeEnabled(1);
             } else {
-                g_gameMode = 0;
+                g_gameMode = GAMEMODE_GP;
                 SetTimerModeEnabled(0);
             }
             state = 9;
@@ -162,7 +163,7 @@ int clFlowEntryBT::Update() {
                         } else if (dialog->Choice() == 0) {
                             ChoicePanel_Close(dialog);
                             finished = 1;
-                            g_gameMode = 0;
+                            g_gameMode = GAMEMODE_GP;
                             SetTimerModeEnabled(0);
                             SetLocalPcbRole(0);
                             state = 9;

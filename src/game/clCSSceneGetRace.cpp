@@ -2,6 +2,7 @@
  * One TU with RTTI, so it owns the vtable __vt__16clCSSceneGetRace, the base list
  * clCSSceneGetRace_data_804EDF08, the type_info objects and the class-name strings. */
 #include "game/anon_80224ECC_private.h"
+#include "game/GameIds.h"
 
 static SpriteResourceId sBannerSprite = { 0x68 };
 
@@ -86,7 +87,7 @@ clCSSceneGetRace::clCSSceneGetRace() {
     spr[0] = 0;
     obj = new SpritePairOwner(-1, -1, -1, -1, 5);
     bool show = false;
-    if (g_gameMode == 0 && RoundResult_GetInstance()->rankImproved == 1 && g_roundIndex != 3 && g_roundIndex != 7) {
+    if (g_gameMode == GAMEMODE_GP && RoundResult_GetInstance()->rankImproved == 1 && g_roundIndex != 3 && g_roundIndex != 7) {
         show = true;
     }
     if (RoundResult_GetInstance()->ending >= 0) {

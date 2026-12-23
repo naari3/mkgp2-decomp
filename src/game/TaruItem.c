@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/types/Vec.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
@@ -152,7 +153,7 @@ void TaruItem_OnGroundDriftTick_25(ItemObject *self, TaruTimers *timers)
     }
 
     self->velocity.y += -0.2f;
-    Item_AccelClampVelocity(self, g_ccClass == 0 ? 12.0f : 17.0f, g_ccClass == 0 ? 1.0f : 2.0f);
+    Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 12.0f : 17.0f, g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
     self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);
     self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
     Item_DecayVelocityScalar(self, 5.0f);
@@ -297,8 +298,8 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
             break;
         }
         self->velocity.y += -0.2f;
-        range = (g_ccClass == 0) ? 1.0f : 2.0f;
-        speedCap = (g_ccClass == 0) ? 12.0f : 17.0f;
+        range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
+        speedCap = (g_ccClass == CCCLASS_50) ? 12.0f : 17.0f;
         Item_AccelClampVelocity(self, speedCap, range);
         RaceVoice_OnItemMove(&self->position.x);
         self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);

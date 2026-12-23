@@ -1,4 +1,5 @@
 #include "game/types/PlayerData.h"
+#include "game/GameIds.h"
 #ifndef GAME_ITEMSELECTALLOWED_PRIVATE_H
 #define GAME_ITEMSELECTALLOWED_PRIVATE_H
 /* The original rodata block combines eight cups, four rounds, three slots,
@@ -12,8 +13,8 @@ extern void DebugPrintf(const char *, ...);
 
 static inline unsigned char IsSpecialItemRound(void) {
     if (g_roundIndex == 3 || g_roundIndex == 7) return 1;
-    if (g_cupId == 5) return 1;
-    if (g_cupId == 6 && (g_roundIndex == 0 || g_roundIndex == 4)) return 1;
+    if (g_cupId == CUP_KP) return 1;
+    if (g_cupId == CUP_RB && (g_roundIndex == 0 || g_roundIndex == 4)) return 1;
     return 0;
 }
 static inline int SelectRoundItem(const int (*table)[4][3], int cup, int round, int slot) {

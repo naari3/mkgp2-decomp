@@ -1,6 +1,7 @@
 /* ChallengeDemo_Create: creates the challenge demo scene for the current challenge
  * cup (cups 9..16). */
 #include "game/types/size_t.h"
+#include "game/GameIds.h"
 #include "game/types/clCGameDemo.h"
 
 void *operator new(size_t size);
@@ -25,21 +26,21 @@ extern "C" clCGameDemo *ChallengeDemo_Create(void)
 {
     PlayStats_OnMissionSceneInit_Stub();
     switch (g_cupId) {
-    case 9:
+    case CUP_MR_CHALLENGE:
         return new clCGameDemoMR;
-    case 10:
+    case CUP_DK_CHALLENGE:
         return new clCGameDemoDK;
-    case 11:
+    case CUP_WC_CHALLENGE:
         return new clCGameDemoWC;
-    case 12:
+    case CUP_PC_CHALLENGE:
         return new clCGameDemoPC;
-    case 13:
+    case CUP_KP_CHALLENGE:
         return new clCGameDemoKP;
-    case 14:
+    case CUP_RB_CHALLENGE:
         return new clCGameDemoRB;
-    case 15:
+    case CUP_YI_CHALLENGE:
         return new clCGameDemoYI;
-    case 16:
+    case CUP_DN_CHALLENGE:
         return new clCGameDemoDN;
     }
     return 0;

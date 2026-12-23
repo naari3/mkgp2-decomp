@@ -1,4 +1,5 @@
 #include "game/types/sjis_word.h"
+#include "game/GameIds.h"
 #include "game/types/clTitleDisp2.h"
 #include "game/GlyphTable.h"
 
@@ -63,7 +64,7 @@ clTitleDisp2::clTitleDisp2(int layer_)
     {
         ResCtrl rc;
         rc.resId = 0xBC7;
-        if (g_gameMode == 2) {
+        if (g_gameMode == GAMEMODE_VS) {
             int buf = GetDisplayBufferIndex();
             if (buf >= 0 && buf <= 3) {
                 rc.resId = buf + 0xBC7;

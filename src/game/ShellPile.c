@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/GameIds.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/ShellPileConfig.h"
 #include "game/types/Vec.h"
@@ -237,7 +238,7 @@ void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner)
     if (item == 0) {
         return;
     }
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         return;
     }
     switch (item->kind) {

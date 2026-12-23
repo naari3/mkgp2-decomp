@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/types/GreenShellWork.h"
 #include "game/types/Vec.h"
@@ -306,7 +307,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
     switch (self->step) {
     case 0:
         if (self->variant != 0) {
-            Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y, g_ccClass == 0 ? 17.0f : 22.0f, 0.0f);
+            Item_BendVelocityByGroundProbe(&self->velocity, self->position, self->rotation.y, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f, 0.0f);
             KartDriver_TransformWorldToLocalY0(&self->position, self->position, w->driver);
             self->scale = 1.75f;
             self->sprite.alpha = 1.0f;
@@ -407,7 +408,7 @@ void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w)
         case 1:
             break;
         }
-        Item_AccelClampVelocity(self, g_ccClass == 0 ? 17.0f : 22.0f, g_ccClass == 0 ? 1.0f : 2.0f);
+        Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f, g_ccClass == CCCLASS_50 ? 1.0f : 2.0f);
         RaceVoice_OnItemMove(&self->position);
         w->spin += 0.034906577f;
         if (1.0471973f < w->spin) {

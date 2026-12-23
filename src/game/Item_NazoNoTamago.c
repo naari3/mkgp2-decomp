@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
@@ -339,7 +340,7 @@ void Item_Tick_NazoNoTamago(ItemObject *self)
              * 2 = item): in battle the fixed sequence, in turn. */
             ItemPickTable tbl = { { 0, 2, 1, 2, 0, 1, 2, 0, 1 } };
 
-            if (g_gameMode == 2) {
+            if (g_gameMode == GAMEMODE_VS) {
                 sub->u00.directHit = tbl.b[g_tamagoPickCursor++ % 9];
             } else {
                 sub->u00.directHit = Rand_RangeIntMax(15) % 3;

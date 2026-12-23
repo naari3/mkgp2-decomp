@@ -1,4 +1,5 @@
 #include "game/types/size_t.h"
+#include "game/GameIds.h"
 #include "game/singleton.h"
 /*
  * 0x80226670..0x80226954: single-play join message scene (vtable
@@ -107,7 +108,7 @@ inline clCSSceneNextRaceGP::clCSSceneNextRaceGP() {
     panel = 0;
     panel = new FlowPanel;
     g_raceCounter++;
-    if (g_ccClass == 2) {
+    if (g_ccClass == CCCLASS_150) {
         g_cc150RaceCount++;
     }
     if (GetRankLog()) {

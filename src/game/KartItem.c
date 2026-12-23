@@ -63,48 +63,42 @@ int JObj_IsForwardDotBelowThreshold(KartDriver *o, Vec3 *from, Vec3 *to)
     return 0;
 }
 
-/* JObj_SetExpressionByIndex @ 0x8003DDAC: show the face joint for the
- * requested expression and hide the other three. */
-
 void JObj_Show(void *character, void *joint, unsigned int flags);
 void JObj_Hide(void *character, void *joint, unsigned int flags);
 
-typedef struct ExprObj {
-    unsigned char pad0[0x1C];
-    void *character;
-    unsigned char pad20[0x140 - 0x20];
-    void *face[4];
-} ExprObj;
 
-int JObj_SetExpressionByIndex(ExprObj *self, int index)
+/* JObj_SetExpressionByIndex @ 0x8003DDAC: show the bazooka accessory's
+ * joint for the shot (banana, poison banana, dash mushroom or killer) and
+ * hide the other three. */
+int JObj_SetExpressionByIndex(KartDriver *self, int index)
 {
-    if (self->character == 0) {
+    if (self->accessory == 0) {
         return 0;
     }
     switch (index) {
     case 0:
-        if (self->face[0]) JObj_Show(self->character, self->face[0], 0x10);
-        if (self->face[1]) JObj_Hide(self->character, self->face[1], 0x10);
-        if (self->face[2]) JObj_Hide(self->character, self->face[2], 0x10);
-        if (self->face[3]) JObj_Hide(self->character, self->face[3], 0x10);
+        if (self->bazookaBananaJoint) JObj_Show(self->accessory, self->bazookaBananaJoint, 0x10);
+        if (self->bazookaPoisonBananaJoint) JObj_Hide(self->accessory, self->bazookaPoisonBananaJoint, 0x10);
+        if (self->bazookaDashMushroomJoint) JObj_Hide(self->accessory, self->bazookaDashMushroomJoint, 0x10);
+        if (self->bazookaKillerJoint) JObj_Hide(self->accessory, self->bazookaKillerJoint, 0x10);
         break;
     case 1:
-        if (self->face[0]) JObj_Hide(self->character, self->face[0], 0x10);
-        if (self->face[1]) JObj_Show(self->character, self->face[1], 0x10);
-        if (self->face[2]) JObj_Hide(self->character, self->face[2], 0x10);
-        if (self->face[3]) JObj_Hide(self->character, self->face[3], 0x10);
+        if (self->bazookaBananaJoint) JObj_Hide(self->accessory, self->bazookaBananaJoint, 0x10);
+        if (self->bazookaPoisonBananaJoint) JObj_Show(self->accessory, self->bazookaPoisonBananaJoint, 0x10);
+        if (self->bazookaDashMushroomJoint) JObj_Hide(self->accessory, self->bazookaDashMushroomJoint, 0x10);
+        if (self->bazookaKillerJoint) JObj_Hide(self->accessory, self->bazookaKillerJoint, 0x10);
         break;
     case 2:
-        if (self->face[0]) JObj_Hide(self->character, self->face[0], 0x10);
-        if (self->face[1]) JObj_Hide(self->character, self->face[1], 0x10);
-        if (self->face[2]) JObj_Show(self->character, self->face[2], 0x10);
-        if (self->face[3]) JObj_Hide(self->character, self->face[3], 0x10);
+        if (self->bazookaBananaJoint) JObj_Hide(self->accessory, self->bazookaBananaJoint, 0x10);
+        if (self->bazookaPoisonBananaJoint) JObj_Hide(self->accessory, self->bazookaPoisonBananaJoint, 0x10);
+        if (self->bazookaDashMushroomJoint) JObj_Show(self->accessory, self->bazookaDashMushroomJoint, 0x10);
+        if (self->bazookaKillerJoint) JObj_Hide(self->accessory, self->bazookaKillerJoint, 0x10);
         break;
     default:
-        if (self->face[0]) JObj_Hide(self->character, self->face[0], 0x10);
-        if (self->face[1]) JObj_Hide(self->character, self->face[1], 0x10);
-        if (self->face[2]) JObj_Hide(self->character, self->face[2], 0x10);
-        if (self->face[3]) JObj_Show(self->character, self->face[3], 0x10);
+        if (self->bazookaBananaJoint) JObj_Hide(self->accessory, self->bazookaBananaJoint, 0x10);
+        if (self->bazookaPoisonBananaJoint) JObj_Hide(self->accessory, self->bazookaPoisonBananaJoint, 0x10);
+        if (self->bazookaDashMushroomJoint) JObj_Hide(self->accessory, self->bazookaDashMushroomJoint, 0x10);
+        if (self->bazookaKillerJoint) JObj_Show(self->accessory, self->bazookaKillerJoint, 0x10);
         break;
     }
     return 1;
@@ -1419,13 +1413,13 @@ kart->face = 0;
 }
 if (GetItemKind(kart->currentItemId) == 9) {
 if (kart->currentItemId == 0x6C) {
-JObj_SetExpressionByIndex((ExprObj *)kart, 0);
+JObj_SetExpressionByIndex(kart, 0);
 } else if (kart->currentItemId == 0x6D) {
-JObj_SetExpressionByIndex((ExprObj *)kart, 1);
+JObj_SetExpressionByIndex(kart, 1);
 } else if (kart->currentItemId == 0x6E) {
-JObj_SetExpressionByIndex((ExprObj *)kart, 2);
+JObj_SetExpressionByIndex(kart, 2);
 } else if (kart->currentItemId == 0x6F) {
-JObj_SetExpressionByIndex((ExprObj *)kart, 3);
+JObj_SetExpressionByIndex(kart, 3);
 }
 kart->showAccessory = 1;
 }

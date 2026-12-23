@@ -22,6 +22,7 @@ struct FaceRing : FaceSprite {
 };
 
 #include "game/types/FaceModelSub.h"
+#include "game/GameIds.h"
 
 struct clNormal3D;
 
@@ -62,7 +63,7 @@ struct clEFace3D {
         c = -1;
         a = -1;
         b = -1;
-        if (g_gameMode == 2 && !FaceEffect_GetSlotRes(&b, &a, &c, slot, k->chara)) {
+        if (g_gameMode == GAMEMODE_VS && !FaceEffect_GetSlotRes(&b, &a, &c, slot, k->chara)) {
             a = FaceEffect_GetNameRes(6, k->chara, 0);
         }
         model = new clEFaceModel(k, a, b, c);

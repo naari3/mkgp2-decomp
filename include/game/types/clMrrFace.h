@@ -1,6 +1,7 @@
 #ifndef GAME_CLMRRFACE_H
 #define GAME_CLMRRFACE_H
 #include "game/FlowScene.h"
+#include "game/GameIds.h"
 
 #include "game/types/clFaceEffect.h"
 #include "game/types/PathEntry.h"
@@ -52,11 +53,11 @@ inline clMrrFace::clMrrFace(KartDriver *render_, int layer_) :
     caution(0), unusedObject(0), item(0) {
     mark = new clFaceEffect(render_, layer_);
     variant = render_->slot;
-    if (g_gameMode == 0) {
+    if (g_gameMode == GAMEMODE_GP) {
         if (!FaceEffect_GetRes(&alias, &resource, &texture, variant, render_->chara, 0)) {
             resource = FaceEffect_GetNameRes(6, render_->chara, 0);
         }
-    } else if (g_gameMode == 2) {
+    } else if (g_gameMode == GAMEMODE_VS) {
         if (!FaceEffect_GetSlotRes(&alias, &resource, &texture, variant, render_->chara)) {
             resource = FaceEffect_GetNameRes(6, render_->chara, 0);
         }

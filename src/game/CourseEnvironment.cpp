@@ -2,6 +2,7 @@
 #pragma push
 #pragma use_lmw_stmw on
 #include "game/ObjectChainRenderPrivate.h"
+#include "game/GameIds.h"
 static inline unsigned char ChainNeedsEval(HSD_JObj *j) {
     unsigned char result;
     if (!j) __assert("jobj.h", 0x25d, "jobj");
@@ -537,7 +538,7 @@ void CourseEnvironment_UpdateAndCullZones(CourseEnvironmentView *self) {
     CObj_GetEyePosition(GetCourseScene3D(), self->projection);
     for (i = 0; i < 8; ++i) if (self->models[i]) Object_DriveAnimMatrix(self->models[i]);
     if (self->secondaryModel) Object_DriveAnimMatrix(self->secondaryModel);
-    if (g_gameMode != 2 && self->objects) {
+    if (g_gameMode != GAMEMODE_VS && self->objects) {
         for (int j = 0; self->objects[j].filename; ++j) {
             if (self->objects[j].model) clNormal3D_Exec(self->objects[j].model);
         }
@@ -620,28 +621,28 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
     ProcessSystemTick(0);
     self->archive = new clRom(GetCollisionBinFilename());
     self->archiveRegistration = SceneDrawList_RegisterArchive(self->archive, 4);
-    if (g_cupId == 4) self->objects = GetCourseObjectTable();
-    else if (g_cupId == 6) self->objects = GetCourseObjectTable();
-    else if (g_gameMode != 2) self->objects = GetCourseObjectTable();
+    if (g_cupId == CUP_PC) self->objects = GetCourseObjectTable();
+    else if (g_cupId == CUP_RB) self->objects = GetCourseObjectTable();
+    else if (g_gameMode != GAMEMODE_VS) self->objects = GetCourseObjectTable();
     else self->objects = (CourseObject *)(tables + 0x1790);
     if (self->objects) {
         for (int i = 0; self->objects[i].filename; ++i) {
             ProcessSystemTick(0);
             self->objects[i].model = new clNormal3D(self->objects[i].filename, 0);
             self->objects[i].joint = (HSD_JObj *)ResolveJointByName(self->models[0], self->objects[i].jointName);
-            if (self->objects[i].model && g_gameMode != 2)
+            if (self->objects[i].model && g_gameMode != GAMEMODE_VS)
                 clNormal3D_SetAnimLoop(self->objects[i].model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
     }
     ProcessSystemTick(0);
     self->zoneManager = new clMapAnimManager;
     ProcessSystemTick(0);
-    if (g_cupId == 7 || g_cupId == 8 || g_cupId == 15) {
-        if (g_cupId == 8) {
+    if (g_cupId == CUP_YI || g_cupId == CUP_DN || g_cupId == CUP_YI_CHALLENGE) {
+        if (g_cupId == CUP_DN) {
             if (!g_longRoundFlag) {
                 if (!g_reverseRoundFlag) self->zones = (CourseZone *)(tables + 0x1330);
                 else self->zones = (CourseZone *)(tables + 0x13D0);
-            } else if (g_gameMode != 2) {
+            } else if (g_gameMode != GAMEMODE_VS) {
                 if (!g_reverseRoundFlag) self->zones = (CourseZone *)(tables + 0x1470);
                 else self->zones = (CourseZone *)(tables + 0x1538);
             } else {
@@ -649,7 +650,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
                 else self->zones = (CourseZone *)(tables + 0x16C8);
             }
         }
-        if (g_cupId == 7) {
+        if (g_cupId == CUP_YI) {
             if (!g_longRoundFlag) {
                 if (!g_reverseRoundFlag) self->zones = (CourseZone *)(tables + 0x738);
                 else self->zones = (CourseZone *)(tables + 0x8A0);
@@ -658,7 +659,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
                 else self->zones = (CourseZone *)(tables + 0xC38);
             }
         }
-        if (g_cupId == 15) self->zones = (CourseZone *)(tables + 0x738);
+        if (g_cupId == CUP_YI_CHALLENGE) self->zones = (CourseZone *)(tables + 0x738);
         used = 0;
         nextSlot = self;
         CourseZone *zone;
@@ -806,7 +807,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
     PrintRendererStatistics(strings + 0x588, self, ShadowTree_GetJObjCount, 0x88);
     PrintRendererStatistics(strings + 0x5A4, self, ShadowTree_GetDObjCount, 0x18);
     WarpDashMgr_GetOrCreate(g_cupId, (unsigned char)!g_longRoundFlag, (unsigned char)IsReverseRound() > 0, 0);
-    if (g_gameMode == 1) WarpDashMgr_GetOrCreate(g_cupId, (unsigned char)!g_longRoundFlag, (unsigned char)IsReverseRound() > 0, 1);
+    if (g_gameMode == GAMEMODE_TA) WarpDashMgr_GetOrCreate(g_cupId, (unsigned char)!g_longRoundFlag, (unsigned char)IsReverseRound() > 0, 1);
     ProcessSystemTick(0);
     ShadowAreaMgr_GetOrCreate(CourseVariantTableLookup());
     return 1;

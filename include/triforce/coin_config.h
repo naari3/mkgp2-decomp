@@ -1,8 +1,9 @@
 #ifndef TRIFORCE_COIN_CONFIG_H
 #define TRIFORCE_COIN_CONFIG_H
 
-/* The coin settings AmCoin keeps and AmCoin_GetConfig copies out
- * (amcoin.c; CreditMgr.c reads it for the credit banner). */
+/* The coin settings AmCoin keeps and AmCoin_GetConfig copies out, and the
+ * per-player counts AmCoin_GetSlots copies out (amcoin.c; CreditMgr.c reads
+ * both for the credit banner). */
 typedef struct CoinConfig {
     /* 0x00 */ unsigned char creditMax;
     /* 0x01 */ unsigned char serviceMax;
@@ -18,5 +19,13 @@ typedef struct CoinConfig {
     /* 0x0C */ unsigned char startCost[8];
     /* 0x14 */ unsigned char pad[0xC];
 } CoinConfig;
+
+typedef struct CoinSlot {
+    /* 0x00 */ unsigned long credit;
+    /* 0x04 */ unsigned long coin;
+    /* 0x08 */ unsigned long perCredit;
+    /* 0x0C */ unsigned short bonus;
+    /* 0x0E */ unsigned short service;
+} CoinSlot;
 
 #endif

@@ -1,3 +1,4 @@
+#include "game/GameIds.h"
 /* Tachometer_RenderDigits @ 0x800AB324 (0x398 bytes). */
 extern void SpriteHandle_RecomputeCull(int h);
 extern void SpriteHandle_SetActiveFlag(int h, unsigned char on);
@@ -54,7 +55,7 @@ int Tachometer_RenderDigits(void) {
     if (!g_tachometer_isInitialized) {
         return 0;
     }
-    if (g_gameMode != 2) {
+    if (g_gameMode != GAMEMODE_VS) {
         float v;
         if (TACH_UNIT == 1) {
             v = TACH_F(g_tachometer_displaySpeed) * lbl_806D4E48;
