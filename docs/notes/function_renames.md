@@ -121,7 +121,7 @@ if it spells them):
   fade/fadeStep, vec70 -> fixedPosition, heightA4 -> heightOffset, bumpA8 ->
   groundBump, spinB0/B4 -> tiltStep/tilt, fxD0 -> effectLevel.
 - clCSKartModel (from the joint and file names it loads): obj8 -> tires
-  (cart_tire.dat), obj10 -> kartPose, anims14 -> anims, obj24/jobj28 ->
+  (cart_tire.dat), obj10 -> bonePose, anims14 -> anims, obj24/jobj28 ->
   ponytail/ponytailJoint (pony.dat, Peach), jobj2C..38 -> tireSetFL/FR/RL/RR,
   jobj3C/40/44 -> handGooJoint/handPaJoint/handFinJoint.
 - WeatherSystem: flag10/fade14 -> loopA8On/loopA8Fade, flag18/fade1c ->
@@ -138,6 +138,8 @@ if it spells them):
 - KartAudioChannel: flag6 -> voicesOn.
 - ItemUseStats: flag14 -> used (set when the item is used), flag15 -> equipped.
 - CharacterData: anim1C/anim24 -> winAnimEnd/placedAnimEnd (end frames of animations 0x2A and 0x2B).
+  kart_model -> bone_model (chara_bone_a.dat, the skeleton), and the
+  animation table at 0x18 is now named (anims).
 - auto_ONKARTHIT_block.c's KartMovement views take the KartMovement names:
   accel1c8 -> yaw, state2bc -> jumping, airborne2bd -> airborne, flag2be ->
   landed, steer2d4 -> maxFallSpeed (also JumpSimKart), flag2dc ->

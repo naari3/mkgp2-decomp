@@ -16,13 +16,7 @@
 
 #include "game/types/clNormal3D.h"
 
-struct CharData {
-    char pad00[0x4];
-    const char *driverFile;
-    const char *animFile;
-    char pad0C[0x18 - 0xC];
-    const char **anims;
-};
+#include "game/types/CharacterData.h"
 
 void *operator new(size_t size);
 void operator delete(void *p) throw();
@@ -49,7 +43,7 @@ HSD_JObj *Archive_GetRootJObj(clNormal3D *n);
 void ObjectTree_BlendOrCopy_Timed(clNormal3D *n, HSD_JObj *src, HSD_JObj *dst, float t, int a);
 HSD_JObj *ResolveJointByName(clNormal3D *n, const char *name);
 KartModelFiles *GetKartModelNameEntry(int character, int variant);
-CharData *GetCharacterDataEntry(int character);
+CharacterData *GetCharacterDataEntry(int character);
 int sprintf(char *buf, const char *fmt, ...);
 }
 
@@ -134,12 +128,12 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
         return;
     }
     KartModelFiles *ent = GetKartModelNameEntry(character, variant);
-    CharData *cd = GetCharacterDataEntry(character);
+    CharacterData *cd = GetCharacterDataEntry(character);
     kart = new clNormal3D(ent->full, flag);
     char buf[0x20];
     if (withDriver == 1) {
-        driver = new clNormal3D(cd->driverFile, flag);
-        driverAnim = new clNormal3D(cd->animFile, 0);
+        driver = new clNormal3D(cd->driver_model, flag);
+        driverAnim = new clNormal3D(cd->bone_model, 0);
         clNormal3D_SetAnimLoop(driver, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         switch (character) {
         case 3:

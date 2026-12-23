@@ -410,13 +410,6 @@ extern "C" {
 
 #include "game/types/KartModelFiles.h"
 
-typedef struct KPCharData {
-    int pad0;
-    char *driverModel;  /* 0x04 */
-    char *kartModel;    /* 0x08 */
-    unsigned char pad0C[0x18 - 0x0C];
-    char **anims;       /* 0x18 */
-} KPCharData;
 
 /* .rodata 0x803600E0: anim indices and the model/joint name strings */
 typedef struct KPStrings {
@@ -553,7 +546,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
     kart = 0;
     tires = 0;
     driver = 0;
-    kartPose = 0;
+    bonePose = 0;
     anims[0] = 0;
     anims[1] = 0;
     anims[2] = 0;
@@ -568,7 +561,7 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         cd = GetCharacterDataEntry(chara);
         kart = new clNormal3D((char *)km->full, flag);
         driver = new clNormal3D((const char *)cd->driver_model, flag);
-        kartPose = new clNormal3D((const char *)cd->kart_model, 0);
+        bonePose = new clNormal3D((const char *)cd->bone_model, 0);
         clNormal3D_SetAnimLoop(driver, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         switch (chara) {
         case 3:
@@ -670,10 +663,10 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden19), 0x10);
 
         for (i = 0; i < 4; i++) {
-            anims[i] = new clNormal3D(((KPCharData *)cd)->anims[g_kartPreviewAnimIds[i]], 0);
+            anims[i] = new clNormal3D(cd->anims[g_kartPreviewAnimIds[i]], 0);
         }
-        clNormal3D_SetAnimLoop(kartPose, 30.0f, anims[0], 0.0f, 0.0f, 0.0f);
-        ObjectTree_BlendOrCopy_Timed(driver, Archive_GetRootJObj(kartPose), Archive_GetRootJObj(driver), 0.0f, 0);
+        clNormal3D_SetAnimLoop(bonePose, 30.0f, anims[0], 0.0f, 0.0f, 0.0f);
+        ObjectTree_BlendOrCopy_Timed(driver, Archive_GetRootJObj(bonePose), Archive_GetRootJObj(driver), 0.0f, 0);
         if (flag) {
             clNormal3D_SetFlags(kart, 0x40000000, 0);
             clNormal3D_SetFlags(driver, 0x40000000, 0);
@@ -695,8 +688,8 @@ clCSKartModel::~clCSKartModel() {
         if (p->driver) {
             Object_DtorWithGXSync(p->driver, 1);
         }
-        if (p->kartPose) {
-            Object_DtorWithGXSync(p->kartPose, 1);
+        if (p->bonePose) {
+            Object_DtorWithGXSync(p->bonePose, 1);
         }
         for (i = 0; i < 4; i++) {
             if (p->anims[i]) {
@@ -748,8 +741,8 @@ extern "C" void clCSKartModel_Animate(clCSKartModel *p) {
         } else {
             anim = p->anims[1];
         }
-        clNormal3D_SetAnimLoop(p->kartPose, p->frame, anim, 0.0f, 0.0f, 0.0f);
-        ObjectTree_BlendOrCopy_Timed(p->driver, Archive_GetRootJObj(p->kartPose), Archive_GetRootJObj(p->driver), 0.0f, 0);
+        clNormal3D_SetAnimLoop(p->bonePose, p->frame, anim, 0.0f, 0.0f, 0.0f);
+        ObjectTree_BlendOrCopy_Timed(p->driver, Archive_GetRootJObj(p->bonePose), Archive_GetRootJObj(p->driver), 0.0f, 0);
         Object_DriveAnimMatrix(p->driver);
         if (p->ponytail) {
             clNormal3D_Exec(p->ponytail);
@@ -804,7 +797,7 @@ extern "C" void clCSKartModel_SetScale(clCSKartModel *p, float x, float y, float
     Object_SetJObjScaleXYZ(p->kart, x, y, z);
     Object_SetJObjScaleXYZ(p->tires, x, y, z);
     Object_SetJObjScaleXYZ(p->driver, x, y, z);
-    Object_SetJObjScaleXYZ(p->kartPose, x, y, z);
+    Object_SetJObjScaleXYZ(p->bonePose, x, y, z);
     if (p->ponytail) {
         Object_SetJObjScaleXYZ(p->ponytail, x, y, z);
     }
@@ -817,7 +810,7 @@ extern "C" void clCSKartModel_SetRotationX(clCSKartModel *p, float r) {
     Object_SetJObjRotationX(p->kart, r);
     Object_SetJObjRotationX(p->tires, r);
     Object_SetJObjRotationX(p->driver, r);
-    Object_SetJObjRotationX(p->kartPose, r);
+    Object_SetJObjRotationX(p->bonePose, r);
 }
 
 extern "C" void clCSKartModel_SetRotationY(clCSKartModel *p, float r) {
@@ -827,7 +820,7 @@ extern "C" void clCSKartModel_SetRotationY(clCSKartModel *p, float r) {
     Object_SetJObjRotationY(p->kart, r);
     Object_SetJObjRotationY(p->tires, r);
     Object_SetJObjRotationY(p->driver, r);
-    Object_SetJObjRotationY(p->kartPose, r);
+    Object_SetJObjRotationY(p->bonePose, r);
 }
 
 extern "C" void clCSKartModel_SetColor(clCSKartModel *p, float r, float g, float b, float a) {

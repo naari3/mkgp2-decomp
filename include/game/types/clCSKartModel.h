@@ -15,7 +15,7 @@ struct clCSKartModel : clCSModelInterface {
     clNormal3D *kart;
     clNormal3D *tires;
     clNormal3D *driver;
-    clNormal3D *kartPose;
+    clNormal3D *bonePose;
     clNormal3D *anims[4];
     clNormal3D *ponytail;
     HSD_JObj *ponytailJoint;
