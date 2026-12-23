@@ -8084,6 +8084,9 @@ changes main.dol or does not compile:
 
 To retry one: `rmlocal`-style removal of the declaration, a clean build
 (`rm -rf build/GNLJ82/src`), and `python3 -I tools/host_check.py`.
+- Lines with several statements were split one per line in lane 2's card and
+  pre-0x80140000 units (12-23); codegen does not change. A script doing this
+  must skip block comments (a `;` in comment prose is not a statement end).
 - tools/gx_enum_apply.py (12-23, lane 2) writes GX enum names for literal
   or cast-literal arguments of GX calls (types from the prototypes in
   include/dolphin/gx, names from GXEnum.h; GXSetVtxAttrFmt's count and type
