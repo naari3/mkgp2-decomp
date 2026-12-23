@@ -50,7 +50,12 @@ static const int sReceiptClassedItems[67] = {
     110, 111, 112, 113, 114, 115, 116, 117,
     118, 119, 120
 };
-static const unsigned int sReceiptSpecialItems[12] = { 0x0000002E, 0x00000030, 0x00000033, 0x0000002F, 0x00000031, 0x00000032, 0x00000034, 0x00000035, 0x00000036, 0x00000039, 0x00000037, 0x00000038 };
+/* Items the receipt lists apart (ItemId; 0x35 and 0x36 have no name). */
+static const unsigned int sReceiptSpecialItems[12] = {
+    ITEM_JIGEN_BAKUDAN_SMALL, ITEM_HANDLE_KIN, ITEM_GOLD_BANANA, ITEM_JIGEN_BAKUDAN_BIG,
+    ITEM_MEMAI_KIN, ITEM_BANANA, ITEM_JUMBO_BANANA, 0x35,
+    0x36, ITEM_TARAI, ITEM_TARU, ITEM_GOROGOR_TAMAGO
+};
 static const char sItemGetJa_Count[28] = "%s%s%s個                 ";
 static const char sItemGetJa_Basic[28] = "%s%s%s個 基本ｱｲﾃﾑｹﾞｯﾄ！  ";
 static const char sItemGetJa_Gold[28] = "%s%s%s個 ｺﾞｰﾙﾄﾞｱｲﾃﾑｹﾞｯﾄ！";
