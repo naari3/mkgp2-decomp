@@ -73,13 +73,21 @@ void DebugOverlay_KartPhysicsForLocalPlayer(void) {
 #pragma exceptions reset
 /* ---- was ItemUse_Gateway.c (0x8004A0A4): reads this unit's pool (0.1f) ---- */
 /* The kart's item state block (clCarObject +0x40). */
-typedef struct ItemStateBlock {
-    struct CarObject *owner;     /* 0x0 */
-    void *guard;                       /* 0x4 */
-    int curItemId;                     /* 0x8 */
-    int activeId;                      /* 0xc */
-    int activeFlag;                    /* 0x10 */
-} ItemStateBlock;
+/* The car body's damage actions (CarBodyDamage.cpp, defined there). */
+struct C7ItemOwners {
+    char opaque[0x1c];
+    C7ItemOwners(void *kart);
+    ~C7ItemOwners();
+};
+/* The kart's item state: the running item category effect (ItemEffect_*). */
+struct ItemStateBlock {
+    clCarObject *owner;
+    AIOwn<C7ItemOwners> guard;  /* 0x4 */
+    int curItemId;              /* 0x8 */
+    int activeId;               /* 0xc */
+    int activeFlag;             /* 0x10 */
+    inline ItemStateBlock(clCarObject *o);
+};
 
 extern void *g_rankLog;
 extern unsigned char WarpAutoRun_HasZone(void *);
@@ -123,7 +131,7 @@ int ItemUse_Gateway(CarObject *kart, int item, float distance) {
     if (has_flag(kart->driver->itemBus, 0x40000000) == 1) {
         return 0;
     }
-    if (ItemStateGuard_IsActive(kart->stateBlock->guard) == 1) {
+    if (ItemStateGuard_IsActive(kart->stateBlock->guard.get()) == 1) {
         return 0;
     }
     if (item == 0x7D) {
@@ -539,7 +547,7 @@ short CarObject_HandleItemEffect_data_803F75D0[14] = {
  * [ 95] 0x8005285C size:0x54    global __dt__19AIOwn<10CarBlend4c>Fv
  * [ 96] 0x800528B0 size:0x7C    global __dt__23AIOwn<14SpeedInitOwner>Fv
  * [ 97] 0x8005292C size:0x7C    global __dt__23AIOwn<14EffectSteering>Fv
- * [ 98] 0x800529A8 size:0xB0    global __dt__20AIOwn<11CarSubOwned>Fv
+ * [ 98] 0x800529A8 size:0xB0    global __dt__23AIOwn<14ItemStateBlock>Fv
  * [ 99] 0x80052A58 size:0x7C    global __dt__30AIOwn<21KartEffectFadeTransit>Fv
  * [100] 0x80052AD4 size:0x7C    global __dt__21AIOwn<12clPlayCamera>Fv
  * [101] 0x80052B50 size:0x7C    global __dt__22AIOwn<13TornadoEffect>Fv
@@ -1422,20 +1430,7 @@ inline clPlayCamera *CameraArg(const AIOwn<clPlayCamera> &h) {
     clPlayCamera *r = h.p;
     return r;
 }
-/* The car body's damage actions (CarBodyDamage.cpp, defined there). */
-struct C7ItemOwners {
-    char opaque[0x1c];
-    C7ItemOwners(void *kart);
-    ~C7ItemOwners();
-};
-struct CarSubOwned {
-    clCarObject *owner;
-    AIOwn<C7ItemOwners> sub;
-    int a8;
-    int ac;
-    int a10;
-    CarSubOwned(clCarObject *o) : owner(o), sub(new C7ItemOwners(o)), a8(-1), ac(-1), a10(0) {}
-};
+inline ItemStateBlock::ItemStateBlock(clCarObject *o) : owner(o), guard(new C7ItemOwners(o)), curItemId(-1), activeId(-1), activeFlag(0) {}
 struct CarBlend4c {
     clCarObject *owner;
     EffectSteering *steering;
@@ -1556,7 +1551,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     blocked = 0;
     if (WarpAutoRun_HasZone(self->autoRun) == 1) {
         blocked = 1;
-    } else if (ItemStateGuard_IsActive(self->stateBlock->guard) == 1) {
+    } else if (ItemStateGuard_IsActive(self->stateBlock->guard.get()) == 1) {
         blocked = 1;
     } else if ((unsigned char)(self->effectTable->run14 > 0) == 1) {
         blocked = 1;
@@ -1735,7 +1730,7 @@ int CarObject_HandleObstacleHit(CarObject *self, ObstacleHitEvent *evt) { /* 0x8
     if (WarpAutoRun_HasZone(self->autoRun) == 1) {
         return 0;
     }
-    if (ItemStateGuard_IsActive(self->stateBlock->guard) == 1) {
+    if (ItemStateGuard_IsActive(self->stateBlock->guard.get()) == 1) {
         return 0;
     }
     if ((unsigned char)(self->effectTable->run14 > 0) == 1) {
@@ -2236,7 +2231,7 @@ void KartItem_Tick(CarObject *self) { /* 0x8004BAAC size:0x874 */
         if (mv3->jumping == 0 && mv3->airborne == 0) {
             KartMovement *mv4;
 
-            if (ItemStateGuard_IsActive(self->stateBlock->guard) == 0) {
+            if (ItemStateGuard_IsActive(self->stateBlock->guard.get()) == 0) {
                 TornadoEffect_SetTerrainTypes(self->tornado, s.col2c4, s.col2c8);
             }
             {
@@ -2260,7 +2255,7 @@ void KartItem_Tick(CarObject *self) { /* 0x8004BAAC size:0x874 */
                 TornadoEffect_SetTireStrengthAndRate(self->tornado, 0.0f, 1.0f);
             }
         } else {
-            if (ItemStateGuard_IsActive(self->stateBlock->guard) == 1) {
+            if (ItemStateGuard_IsActive(self->stateBlock->guard.get()) == 1) {
                 TornadoEffect_SetTerrainTypes(self->tornado, 0, 0);
             }
             MediaBoard_PollCompletion(self->audio, 0.0f);
@@ -2967,7 +2962,7 @@ static inline void CmuMainBody(CarObject *self, void *arg) {
     self->steerInput = EffectSpeed_TickAndGet(self->steering);
     self->steerInput = Saturate_Double(self->steerInput, -1.0f, 1.0f);
     EffectSpeed_TickTimer(self->speed);
-    if (self->itemHitCooldown > 0 || ItemStateGuard_IsActive(self->stateBlock->guard) == 1) {
+    if (self->itemHitCooldown > 0 || ItemStateGuard_IsActive(self->stateBlock->guard.p) == 1) {
         if (self->itemHitCooldown > 0) {
             self->itemHitCooldown--;
         }
@@ -2987,12 +2982,12 @@ static inline void CmuMainBody(CarObject *self, void *arg) {
     guard = self->stateBlock;
     if (guard->curItemId < 0) {
         state = 0;
-    } else if (ItemStateGuard_PruneIfDeadAndReport(guard->guard) == 0) {
-        ShadowBillboard_SetHoldMode(guard->owner->camera, 0);
+    } else if (ItemStateGuard_PruneIfDeadAndReport(guard->guard.p) == 0) {
+        ShadowBillboard_SetHoldMode(guard->owner->camera.p, 0);
         {
             id = guard->curItemId;
             if (id >= 0) {
-                obj = guard->owner;
+                obj = (CarObject *)guard->owner;
                 TornadoEffect_ApplyItemVisual_Primary(obj->tornado, id);
                 KartItemAudio_StopSEByItemId(obj->audio, id);
                 ItemEffectBus_ApplyItemEventClear(obj->driver->itemBus, id);
@@ -3303,7 +3298,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
       camera(new ((const char *)lbl_806D27DC, 0x185) clPlayCamera(character, a1c,
             ((int (*)(int))GetKartStartSlot)(kartSlot), movement.get(), player, camArg, 0, z)),
       fade(new ((const char *)lbl_806D27DC, 0x186) KartEffectFadeTransit(movement.p, tornado.p, CameraArg(camera), player)),
-      stateBlock(new ((const char *)lbl_806D27DC, 0x187) CarSubOwned(this)),
+      stateBlock(new ((const char *)lbl_806D27DC, 0x187) ItemStateBlock(this)),
       steering(new ((const char *)lbl_806D27DC, 0x188) EffectSteering(this, isPlayer)),
       speed(new ((const char *)lbl_806D27DC, 0x189) SpeedInitOwner(this)),
       effectTable(new ((const char *)lbl_806D27DC, 0x18a) CarBlend4c(this)),
@@ -3398,7 +3393,7 @@ void KartItem_UpdateShadowBillboardAndViewport(CarObject *self, int arg2, int ar
     float sel;
     unsigned char b;
 
-    if (ItemStateGuard_IsActive(self->stateBlock->guard) == 1) {
+    if (ItemStateGuard_IsActive(self->stateBlock->guard.get()) == 1) {
         ShadowBillboard_StepSimple(self->camera, arg2, arg3);
     } else {
         mv = self->movement;
@@ -3599,7 +3594,7 @@ int KartItem_CancelActiveEffect(CarObject *self) { /* 0x8004F340 size:0x110 */
 }
 
 unsigned char CarObject_ApplyDriftBoost(CarObject *self, int id, float amount) { /* 0x8004F450 size:0xA4 */
-    if (ItemStateGuard_IsActive(self->stateBlock->guard) == 1) {
+    if (ItemStateGuard_IsActive(self->stateBlock->guard.get()) == 1) {
         return 0;
     }
     SoundObj_PlaySE(self->audio, 0x5);
@@ -3940,7 +3935,7 @@ int CarObject_HandleItemEffect(ItemSecondaryLane *self, int itemId) { /* 0x8004F
     if (!found) {
         return 0;
     }
-    if (ItemStateGuard_IsActive(self->owner->stateBlock->guard) == 1) {
+    if (ItemStateGuard_IsActive(self->owner->stateBlock->guard.get()) == 1) {
         return 1;
     }
     found2 = 0;
@@ -4105,10 +4100,10 @@ int ItemEffect_GenericHandler(ItemEffectTable *self, int itemId, void *itemObj, 
     unsigned int n;
     ItemEffectDesc *desc;
 
-    if (ItemStateGuard_IsActive(self->owner->stateBlock->guard) == 0 &&
+    if (ItemStateGuard_IsActive(self->owner->stateBlock->guard.get()) == 0 &&
         self->run14 <= 0 && itemId == 0x17) {
         self = (ItemEffectTable *)self->owner;
-        if (ItemStateGuard_IsActive(((CarObject *)self)->stateBlock->guard) != 1) {
+        if (ItemStateGuard_IsActive(((CarObject *)self)->stateBlock->guard.get()) != 1) {
             SoundObj_PlaySE(((CarObject *)self)->audio, 5);
             SoundObj_PlaySE_Direct(((CarObject *)self)->audio, 0x55);
             SpeedBoost_Apply(((CarObject *)self)->fade, 5, lbl_806D26F0);
@@ -4120,7 +4115,7 @@ int ItemEffect_GenericHandler(ItemEffectTable *self, int itemId, void *itemObj, 
     desc = (ItemEffectDesc *)sItemEffectDescs;
     for (n = 0; n < 0x3a; n++) {
         if ((unsigned char)(desc->itemId == itemId) == 1) {
-            if (ItemStateGuard_IsActive(self->owner->stateBlock->guard) == 1 ||
+            if (ItemStateGuard_IsActive(self->owner->stateBlock->guard.get()) == 1 ||
                 self->run14 > 0) {
                 return 2;
             }
@@ -4655,7 +4650,7 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, CarObject *
     if (isPrimary == 0) {
         return desc->itemId;
     }
-    if (ItemStateGuard_IsActive(owner->stateBlock->guard) != 1) {
+    if (ItemStateGuard_IsActive(owner->stateBlock->guard.get()) != 1) {
         SoundObj_PlaySE(owner->audio, 5);
         SoundObj_PlaySE_Direct(owner->audio, 0x55);
         SpeedBoost_Apply(owner->fade, 5, lbl_806D26F0);
@@ -4677,11 +4672,11 @@ int ItemEffect_TryStartByCategory_Wrap(ItemStateBlock *self, int itemId, void *a
 static inline void TryStartBossGrab(ItemStateBlock *self, void *arg, int idx) {
     void *bb2;
     Vec3 vg;
-    ItemEffect_BossGrab(self->guard, self->owner->movement->orientation[0], arg, sBossGrabItems[idx].valA);
-    bb2 = self->owner->camera;
+    ItemEffect_BossGrab(self->guard.get(), self->owner->movement->orientation[0], arg, sBossGrabItems[idx].valA);
+    bb2 = self->owner->camera.get();
     ShadowBillboard_SetHoldMode(bb2, 4);
     {
-        KartMovement *m3 = self->owner->movement;
+        KartMovement *m3 = self->owner->movement.get();
         float gz, gy, gx;
         gz = m3->orientation[3][2];
         gy = m3->orientation[3][1];
@@ -4695,7 +4690,7 @@ static inline void TryStartBossGrab(ItemStateBlock *self, void *arg, int idx) {
         StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, lbl_806D26E4);
     }
     {
-        KartMovement *m4 = self->owner->movement;
+        KartMovement *m4 = self->owner->movement.get();
         m4->velocity.x = lbl_806D26EC;
         m4->velocity.y = lbl_806D26EC;
         m4->velocity.z = lbl_806D26EC;
@@ -4754,12 +4749,12 @@ int ItemEffect_TryStartByCategory(ItemStateBlock *self, int itemId, void *arg) {
             return 2;
         }
         self->curItemId = itemId;
-        ItemEffect_TornadoLift(self->guard, self->owner->movement->orientation[0]);
+        ItemEffect_TornadoLift(self->guard.get(), self->owner->movement->orientation[0]);
         if (self->owner->isPlayer != 0) {
             StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, lbl_806D26E4);
         }
         {
-            KartMovement *m = self->owner->movement;
+            KartMovement *m = self->owner->movement.get();
             m->velocity.x = lbl_806D26EC;
             m->velocity.y = lbl_806D26EC;
             m->velocity.z = lbl_806D26EC;
@@ -4770,10 +4765,10 @@ int ItemEffect_TryStartByCategory(ItemStateBlock *self, int itemId, void *arg) {
             m->movementOffset.y = lbl_806D26EC;
             m->movementOffset.z = lbl_806D26EC;
         }
-        bb = self->owner->camera;
+        bb = self->owner->camera.get();
         ShadowBillboard_SetHoldMode(bb, 2);
         {
-            KartMovement *m2 = self->owner->movement;
+            KartMovement *m2 = self->owner->movement.get();
             float fx, fy, fz;
             fz = m2->orientation[3][2];
             fy = m2->orientation[3][1];
@@ -4841,12 +4836,12 @@ void ItemEffect_Explosion(ItemStateBlock *self, int idx, const void *arg) { /* 0
         d.y = d.y * inv;
         d.z = d.z * inv;
     }
-    ItemStateSlotC_TryArm(self->guard, &a, &d, self->owner->movement->orientation[0]);
+    ItemStateSlotC_TryArm(self->guard.get(), &a, &d, self->owner->movement->orientation[0]);
     if (self->owner->isPlayer != 0) {
         StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, lbl_806D26E4);
     }
     {
-        KartMovement *m = self->owner->movement;
+        KartMovement *m = self->owner->movement.get();
         m->velocity.x = lbl_806D26EC;
         m->velocity.y = lbl_806D26EC;
         m->velocity.z = lbl_806D26EC;
@@ -4857,10 +4852,10 @@ void ItemEffect_Explosion(ItemStateBlock *self, int idx, const void *arg) { /* 0
         m->movementOffset.y = lbl_806D26EC;
         m->movementOffset.z = lbl_806D26EC;
     }
-    bb = self->owner->camera;
+    bb = self->owner->camera.get();
     ShadowBillboard_SetHoldMode(bb, 3);
     {
-        KartMovement *m2 = self->owner->movement;
+        KartMovement *m2 = self->owner->movement.get();
         float fx, fy, fz;
         fz = m2->orientation[3][2];
         fy = m2->orientation[3][1];
@@ -4908,7 +4903,7 @@ void ItemEffect_Trap(ItemStateBlock *self, int idx, void *arg) { /* 0x80051834 s
         scale *= sTrapItems[idx].scaleB;
     }
     {
-        KartMovement *mv = self->owner->movement;
+        KartMovement *mv = self->owner->movement.get();
         float v[3];
         float w[3];
         float *vel = &mv->velocity.x;
@@ -4925,7 +4920,7 @@ void ItemEffect_Trap(ItemStateBlock *self, int idx, void *arg) { /* 0x80051834 s
             Proj_scale(v, sTrapItems[idx].scaleA);
         }
         /* the declared sixth float (k) is not set up by this caller: f3 holds a leftover product */
-        ((void (*)(void *, float *, int, float, float))ItemEffectDamp_TryArm)(self->guard, v, sTrapItems[idx].mode, mv->yaw, scale);
+        ((void (*)(void *, float *, int, float, float))ItemEffectDamp_TryArm)(self->guard.get(), v, sTrapItems[idx].mode, mv->yaw, scale);
     }
     {
         self->owner->driver->itemBus->slipYawRate = scale;
@@ -4964,7 +4959,7 @@ void ItemEffect_Projectile(ItemStateBlock *self, int idx, void *arg) { /* 0x8005
             dp[2] = dp[2] * inv;
         }
     }
-    mv = self->owner->movement;
+    mv = self->owner->movement.get();
     {
         float *vel = &mv->velocity.x;
         float *p;
@@ -4983,7 +4978,7 @@ void ItemEffect_Projectile(ItemStateBlock *self, int idx, void *arg) { /* 0x8005
     d.z = d.z * mag2;
     Proj_scale(&d.x, 1.0f / 60.0f);
     Proj_scale(&d.x, sProjectileItems[idx].scaleA);
-    ItemEffectImpact_TryArm(self->guard, &d.x, self->owner->movement->orientation[0], sProjectileItems[idx].mode8);
+    ItemEffectImpact_TryArm(self->guard.get(), &d.x, self->owner->movement->orientation[0], sProjectileItems[idx].mode8);
     {
         *(IdFlagPair *)&self->activeId = *(const IdFlagPair *)&sProjectileItems[idx].valC;
     }

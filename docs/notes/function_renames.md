@@ -743,3 +743,8 @@ Offset- or number-style names left alone, and why:
   what stays C is CarObject_FrameUpdate and the tail (docs/thread_tips.md,
   "Weak inline functions in a .c unit with C++ regions") and the Vec3.h
   include at the top.
+- car.cpp (12-23, lane 1): CarSubOwned and the C view ItemStateBlock are
+  one type, ItemStateBlock (owner clCarObject*, guard AIOwn<C7ItemOwners>,
+  curItemId, activeId, activeFlag). Symbol __dt__20AIOwn<11CarSubOwned>Fv ->
+  __dt__23AIOwn<14ItemStateBlock>Fv. AIOwn (include/game/AIOwn.h) has
+  operator-> and operator* now.

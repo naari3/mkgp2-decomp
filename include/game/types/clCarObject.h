@@ -22,7 +22,7 @@ struct InputCmd;
 struct TornadoEffect;
 struct clPlayCamera;
 struct KartEffectFadeTransit;
-struct CarSubOwned;
+struct ItemStateBlock;
 struct EffectSteering;
 struct SpeedInitOwner;
 struct CarBlend4c;
@@ -47,7 +47,7 @@ public:
     AIOwn<TornadoEffect> tornado;             /* 0x34 */
     AIOwn<clPlayCamera> camera;              /* 0x38 */
     AIOwn<KartEffectFadeTransit> fade;                /* 0x3c */
-    AIOwn<CarSubOwned> stateBlock;             /* 0x40 */
+    AIOwn<ItemStateBlock> stateBlock;             /* 0x40 */
     AIOwn<EffectSteering> steering;            /* 0x44 */
     AIOwn<SpeedInitOwner> speed;            /* 0x48: ef_speed.cpp */
     AIOwn<CarBlend4c> effectTable;            /* 0x4c */

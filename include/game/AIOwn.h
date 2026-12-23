@@ -10,6 +10,8 @@ template<class T> struct AIOwn {
     AIOwn() {}
     AIOwn(T *q) : p(q) {}
     T *get() const { return p; }
+    T *operator->() const { return p; }
+    T &operator*() const { return *p; }
     ~AIOwn() throw() { delete p; }
     void reset(T *q) throw() {
         if (p != q) { delete p; p = q; }

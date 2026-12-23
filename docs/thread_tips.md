@@ -7185,3 +7185,8 @@ command without the postprocess steps).
 A function-local `typedef struct { int a, b; } Pair;` copied with
 `*(Pair *)&x = *(const Pair *)&y;` schedules differently in C++ than in C;
 a file-scope struct type copies the same in both.
+
+Inline budget: CarObject_MainUpdate is one `always_inline` body
+(CmuMainBody) with nested inlines. Three extra `AIOwn::get()` calls in it
+were enough for CW to emit CmuMainBody and CmuRotateByAxis out of line;
+reading the member (`guard.p`) there keeps the body inlined.
