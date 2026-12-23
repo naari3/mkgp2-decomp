@@ -114,7 +114,7 @@
     "ApplyIncomingItem__11clCarObjectFP10ItemObjecti",
     "CarObject_HandleObstacleHit",
     "KartItem_PlaySE_0x09",
-    "KartItem_ApplyImpactReflectAndDampVelocity",
+    "Respond__11clCarObjectFPfPfPf",
     "GrantItem__11clCarObjectFiUc",
     "CancelItem__11clCarObjectFv",
     "KartItem_ApplyImpactImpulseAndRumble",

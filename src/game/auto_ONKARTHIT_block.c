@@ -895,7 +895,6 @@ static inline unsigned char ItemBus_TestFlags(ItemEffectBus *bus, unsigned long 
 unsigned char KartItem_OnKartHit(struct clCarObject *self, KartDriver *victim);
 int CarObject_HandleObstacleHit(CarObject *self, ObstacleHitEvent *evt);
 void KartItem_PlaySE_0x09(CarObject *self);
-int KartItem_ApplyImpactReflectAndDampVelocity(CarObject *self, float *ox, float *oy, float *oz);
 void KartItem_ApplyImpactImpulseAndRumble(CarObject *self, int mode, float x, float y, float z);
 void KartItem_RenderPipelinedWithEffects(CarObject *self);
 void KartItem_Tick(CarObject *self);
@@ -1508,9 +1507,9 @@ struct CarBlend4c {
 struct CarState50 {
     clCarObject *owner;
     unsigned char active;
-    int f8;
-    float fc;
-    CarState50(clCarObject *o, unsigned char act) : owner(o), active(act), f8(-1), fc(lbl_806D26EC) {}
+    int itemId;     /* the item effect running on this lane, -1 for none */
+    float blend;
+    CarState50(clCarObject *o, unsigned char act) : owner(o), active(act), itemId(-1), blend(lbl_806D26EC) {}
 };
 #include "game/types/CollisionObject.h"
 /* The two interfaces of a kart (keyed in dtor_80060024.cpp and
@@ -1873,10 +1872,10 @@ void KartItem_PlaySE_0x09(CarObject *self) { /* 0x8004B118 size:0x28 */
 /* The lane pointer has to be a later temp than the inlined result flag (lane r5,
  * flag r6): it comes from a getter inside a wrapper inline. Passing
  * self->secondary directly swaps the two registers (regalloc_patterns 56). */
-static inline ItemSecondaryLane *KartItem_GetSecondary(CarObject *self) {
-    return self->secondary;
-}
-static inline unsigned char KartItem_IsReflectLane(ItemSecondaryLane *sec) {
+C_REGION_END
+#pragma cplusplus on
+/* Respond (the item box hit) reflects unless the lane runs one of four items. */
+static inline unsigned char KartItem_IsReflectLane(const CarState50 *sec) {
     const unsigned int *t = KartItem_ApplyImpactReflectAndDampVelocity_rodata_802ED9E4;
     int i;
     for (i = 0; i < 4; i++) {
@@ -1884,24 +1883,21 @@ static inline unsigned char KartItem_IsReflectLane(ItemSecondaryLane *sec) {
     }
     return 1;
 }
-static inline unsigned char KartItem_IsReflectItem(CarObject *self) {
-    return KartItem_IsReflectLane(KartItem_GetSecondary(self));
-}
 
-int KartItem_ApplyImpactReflectAndDampVelocity(CarObject *self, float *ox, float *oy, float *oz) { /* 0x8004B140 size:0x254 */
+int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0x254 */
     KartMovement *mv;
     void *stats;
     float sq;
-    if (self->driver->goalReached == 1) {
+    if (driver.get()->goalReached == 1) {
         return 0;
     }
-    if ((unsigned char)KartItem_IsReflectItem(self) == 0) {
+    if ((unsigned char)KartItem_IsReflectLane(secondary.get()) == 0) {
         return 0;
     }
-    if (self->isPlayer != 0) {
-        SoundObj_PlaySE_Direct(self->audio, 0x4c);
+    if (isPlayer != 0) {
+        SoundObj_PlaySE_Direct(audio.get(), 0x4c);
     }
-    mv = self->movement;
+    mv = movement.get();
     sq = mv->velocity.x * mv->velocity.x + mv->velocity.y * mv->velocity.y + mv->velocity.z * mv->velocity.z;
     if (sq > lbl_806D26EC) {
         volatile float y;
@@ -1918,7 +1914,7 @@ int KartItem_ApplyImpactReflectAndDampVelocity(CarObject *self, float *ox, float
         *oy = k * (lbl_806D2730 * mv->velocity.y);
         *oz = k * (lbl_806D2730 * mv->velocity.z);
     } else {
-        KartMovement *rest = self->movement;
+        KartMovement *rest = movement.get();
         *ox = rest->previous[2][0];
         *oy = rest->previous[2][1];
         *oz = rest->previous[2][2];
@@ -1927,22 +1923,24 @@ int KartItem_ApplyImpactReflectAndDampVelocity(CarObject *self, float *ox, float
         stats = 0;
     }
     if (stats != 0) {
-        TitleStats_OnItemBoxHit(stats, self->kartSlot);
+        TitleStats_OnItemBoxHit(stats, kartSlot);
     }
-    if (KartMovement_GetCurrentItemId(self->driver) >= 0) {
+    if (KartMovement_GetCurrentItemId(driver.get()) >= 0) {
         return 1;
     }
-    if (self->itemSelect != 0 && ItemSelect_StartRouletteSpin(self->itemSelect, self->driver, 1, 0) >= 0) {
+    if (itemSelect != 0 && ItemSelect_StartRouletteSpin(itemSelect, driver.get(), 1, 0) >= 0) {
         if ((stats = g_rankLog) == 0) {
             stats = 0;
         }
         if (stats != 0) {
-            TitleStats_IncCurrentRaceScore(stats, self->kartSlot, 0);
+            TitleStats_IncCurrentRaceScore(stats, kartSlot, 0);
         }
     }
-    RaceVoice_SilenceEntry(GetKartStartSlot(self->kartSlot));
+    RaceVoice_SilenceEntry(GetKartStartSlot(kartSlot));
     return 1;
 }
+#pragma cplusplus off
+C_REGION_BEGIN
 
 C_REGION_END
 #pragma cplusplus on
@@ -2854,23 +2852,10 @@ extern "C" void CarObject_ProcessWarpAndDash(CarObject *self) { /* 0x8004D1A8 si
         RenderObj_ToggleLapSegment(self->driver, -1);
     }
 }
-#pragma cplusplus off
-C_REGION_BEGIN
-
-/* --- struct views for CarObject_MainUpdate --- */
-
-
-
-
-
-
-
 /* CarObject_MainUpdate: the function is C++ (the quaternion has a constructor
  * and an empty destructor, which is why its four zero stores and its stack
  * slot survive). What each helper below pins down is in
  * docs/regalloc_patterns.md sections 118, 124 and 129. */
-C_REGION_END
-#pragma cplusplus on
 struct CmuMtx { float f[16]; };
 struct CmuQuat {
     float x, y, z, w;
