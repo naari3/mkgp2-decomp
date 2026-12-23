@@ -1,6 +1,7 @@
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/Rumble.h"
+#include "game/DebrisBurst.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/text_word.h"
 #include "game/HudPartMask.h"
@@ -50,7 +51,6 @@ extern void PSMTXScale(float (*)[4], float, float, float);
 #include "game/clDrawManager.h"
 extern void KartPreview_Draw(void *);
 extern void SceneFog_Apply(void);
-extern void DebrisBurst_Draw(void *);
 extern void DemoVfx_Draw(void *);
 extern void HomingTarget_Draw(struct EffectHandle *);
 extern float g_koopaFlameOuterScale;
@@ -109,10 +109,6 @@ extern void KartPreview_AnimShellHit(void *);
 extern void KartPreview_AnimJump(void *);
 extern void KartPreview_AnimFireballHit(void *);
 extern void KartPreview_StartPose(void *);
-extern void DebrisBurst_Update(void *);
-extern int DebrisBurst_TriggerNear(void *, Vec3 *, float);
-extern int DebrisBurst_CountActive(void *);
-extern unsigned char DebrisBurst_AllActive(void *);
 extern void DemoVfx_Update(void *);
 extern unsigned char HudManager_ResultOverlayDone(void *);
 extern void HudManager_ShowChallengeResult(void *, int, int, int);
