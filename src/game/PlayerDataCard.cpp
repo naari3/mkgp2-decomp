@@ -11,6 +11,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 #include "game/types/PlayerData.h"
+#include "game/GameIds.h"
 
 typedef struct ItemUnlockEntry {
     int pad0;
@@ -59,8 +60,8 @@ static inline u8 RankReached(PlayerData *p, int cc, int cup, int round) {
 
 static inline u8 AllCupsCleared(PlayerData *p, int cc) {
     u8 ok = 1;
-    for (int cup = 1; cup < 9; cup++) {
-        if (cup == 6) {
+    for (int cup = CUP_MR; cup <= CUP_DN; cup++) {
+        if (cup == CUP_RB) {
             continue;
         }
         if (!RankReached(p, cc, cup, 3)) {
