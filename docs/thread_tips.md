@@ -8119,3 +8119,13 @@ linker drops the out-of-line copy when nothing calls it (the unit keeps its
   stand: that put lobj's 50.0F before 1048576.0F and let lobj_constants.c go.
 - Not every copy goes: lobj's LObjGetActiveByIndex/ByID/GetNbActive differ
   from the real ones in register use, and stay with a comment.
+
+## A unit split only because one function needed another compiler (lane 1, 12-23)
+
+sysdolphin's state.c was four units (state, state_render, state_color,
+state_cache) because HSD_SetMaterialColor matched only under GC/2.7 while
+the rest had been matched under the library's GC/1.3.2. All four also
+match under GC/2.7, so state.c is one unit again, built with GC/2.7. Before
+keeping a split whose only reason is a per-object `mw_version`, build the
+neighbours with that version too. The same check did not help cobj's pool
+order, MWRTTI_bad_cast's string order, or the pragmas left in cobj and texp.
