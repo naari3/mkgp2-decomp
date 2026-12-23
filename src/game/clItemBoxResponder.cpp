@@ -18,21 +18,18 @@ extern "C" void clItemBoxResponder_CmdGetWorldPos(clItemBoxResponder *self, floa
 }
 
 /* Command-slot helpers the item-box manager calls. */
-extern "C" bool clItemBoxResponder_IsCmdSlotFree(clItemBoxResponder *self)
-{
-    return self->cmdTimer <= 0;
+bool clItemBoxResponder::IsCmdSlotFree() {
+    return this->cmdTimer <= 0;
 }
 
-extern "C" void clItemBoxResponder_CmdSlotCountdown(clItemBoxResponder *self)
-{
-    if (self->cmdTimer > 0) {
-        self->cmdTimer--;
+void clItemBoxResponder::CmdSlotCountdown() {
+    if (this->cmdTimer > 0) {
+        this->cmdTimer--;
     }
 }
 
-extern "C" void *clItemBoxResponder_GetBoundPosVec3(clItemBoxResponder *self)
-{
-    return self->boundPos;
+float *clItemBoxResponder::GetBoundPosVec3() {
+    return this->boundPos;
 }
 
 clItemBoxResponder::~clItemBoxResponder() {
