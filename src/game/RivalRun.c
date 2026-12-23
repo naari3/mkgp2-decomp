@@ -1651,7 +1651,7 @@ extern void ItemObjectManager_Init();
 extern void *MiniGame_GetCourseData(void);
 extern int MiniGame_GetTimerValue(void);
 #include "game/PreloadEffectResources.h"
-extern void PreloadItemResources(int id);
+#include "game/PreloadItemResources.h"
 extern struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 extern void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 extern void Scene3D_SetupProjection(void *scene, float a, float b);
