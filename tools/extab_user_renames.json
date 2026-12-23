@@ -818,8 +818,6 @@
     "@992": "@eti_80021410",
     "@1002": "@etb_80008488",
     "@1003": "@eti_8002141C",
-    "__ct__10KartTireFXFiiP8HSD_JObjP8HSD_JObjP8HSD_JObjP8HSD_JObj": "KartTireFX_Ctor",
-    "__dt__10KartTireFXFv": "KartTireFX_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
@@ -10748,7 +10746,6 @@
   },
   "src/game/KartItem.cpp": {
     "#preserve_comment": "1",
-    "__ct__6TireFXFiiPvPvPvPv": "KartTireFX_Ctor",
     "__ct__11EffectStateFP10KartDriver": "ItemEffectState_DefaultInit",
     "__ct__9EffectBusFP10KartDriver": "ItemEffectBus_Init",
     "__ct__5HUD28Fv": "__ct__10clFAllDispFv",
@@ -11768,8 +11765,7 @@
     "@303": "@eti_80020018"
   },
   "src/game/KartPreviewObj.cpp": {
-    "#preserve_comment": "1",
-    "__ct__10KartTireFXFiiP8HSD_JObjP8HSD_JObjP8HSD_JObjP8HSD_JObj": "KartTireFX_Ctor"
+    "#preserve_comment": "1"
   },
   "src/game/DbgScene_InitAnimSlotArray.cpp": {
     "@2": "@etb_8000B0BC",

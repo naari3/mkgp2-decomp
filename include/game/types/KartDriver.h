@@ -10,7 +10,7 @@ struct clHitReaction;
 struct ItemEffectBus;
 struct KartHelper;
 struct clNormal3D;
-struct TireFX;
+struct KartTireFX;
 
 /* Merged from 53 per-TU views by tools/struct_merge.py: members are
  * the ones some TU accesses; the size is the largest any view declared. */
@@ -122,7 +122,7 @@ struct KartDriver {
     /* 0x2DC */ struct ISESlot *seSlots[10];  /* item effect (ISE) slots */
     /* 0x304 */ struct ItemEffectBus *itemBus;  /* also: effects, state, status */
     /* 0x308 */ struct clHitReaction *hitReaction;  /* the owner's hit interface */
-    /* 0x30C */ struct TireFX *tireFX;
+    /* 0x30C */ struct KartTireFX *tireFX;
     /* 0x310 */ float starTime;  /* ItemHandler_Star */
     /* 0x314 */ unsigned char starLocked;
     /* 0x318 */ float bouncePhase;

@@ -27,7 +27,7 @@ struct HUD12 { unsigned char opaque[12]; HUD12(); };
 struct HUD36 { unsigned char opaque[36]; HUD36(); };
 #include "game/types/clNormal3D.h"
 #include "game/types/EffectBus.h"
-#include "game/types/TireFX.h"
+#include "game/types/KartTireFX.h"
 #include "game/types/ItemUseStats.h"
 #include "game/types/KartHelper.h"
 #include "game/types/KartDriver.h"
@@ -1615,8 +1615,8 @@ struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
 typedef KartDriver KartDriver;
-/* The C view of KartDriver (game/types/KartDriver.h). Its clNormal3D, Accessory,
- * EffectState, ItemUseStats and TireFX pointers are void * here: those are C++
+/* The C view of KartDriver (game/types/KartDriver.h). Its clNormal3D, HomingMarker,
+ * EffectState, ItemUseStats and KartTireFX pointers are void * here: those are C++
  * types the later C++ part defines, and a tag first declared in C mode cannot
  * be defined there. */
 extern float g_kartAnimFireballHitSpeed;
@@ -1977,14 +1977,13 @@ return 1;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-extern void KartTireFX_AddYaw(void *tireFX, float value);
 int KartDriver_TriggerSlotC3Action(KartDriver *self, float value)
 {
 if (self->model == 0 || self->driver == 0) {
 return 0;
 }
 if (self->tireFX != 0) {
-KartTireFX_AddYaw(self->tireFX, value);
+self->tireFX->AddYaw(value);
 }
 return 1;
 }
@@ -1992,14 +1991,13 @@ return 1;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-extern void KartTireFX_AddPitch(void *tireFX, float value);
 int KartDriver_AddTirePitch(KartDriver *self, float value)
 {
 if (self->model == 0 || self->driver == 0) {
 return 0;
 }
 if (self->tireFX != 0) {
-KartTireFX_AddPitch(self->tireFX, value);
+self->tireFX->AddPitch(value);
 }
 return 1;
 }
@@ -2007,14 +2005,13 @@ return 1;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-extern void KartTireFX_AddSpinBoth(void *tireFX, float value);
 int KartDriver_AddTireSpin(KartDriver *self, float value)
 {
 if (self->model == 0 || self->driver == 0) {
 return 0;
 }
 if (self->tireFX != 0) {
-KartTireFX_AddSpinBoth(self->tireFX, value);
+self->tireFX->AddSpinBoth(value);
 }
 return 1;
 }
@@ -2022,14 +2019,13 @@ return 1;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-extern void KartTireFX_SetYaw(void *tireFX, float value);
 int KartDriver_SetTireYaw(KartDriver *self, float value)
 {
 if (self->model == 0 || self->driver == 0) {
 return 0;
 }
 if (self->tireFX != 0) {
-KartTireFX_SetYaw(self->tireFX, value);
+self->tireFX->SetYaw(value);
 }
 return 1;
 }
@@ -2038,7 +2034,6 @@ struct Vec3;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-extern void KartTireFX_SetPitch(void *fx, float pitch);
 static inline void HSD_JObjSetRotationZ(HSD_JObj *jobj, float z)
 {
 if (!jobj) {
@@ -2061,7 +2056,7 @@ if (self->model == 0 || self->driver == 0) {
 return 0;
 }
 if (self->tireFX != 0) {
-KartTireFX_SetPitch(self->tireFX, pitch);
+self->tireFX->SetPitch(pitch);
 }
 jobj = self->propellerJoint;
 if (jobj != 0) {
@@ -2073,14 +2068,13 @@ return 1;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-extern void KartTireFX_SetRightStage(void *tireFX, int value);
 int KartDriver_SetRightTireStage(KartDriver *self, int value)
 {
 if (self->model == 0 || self->driver == 0) {
 return 0;
 }
 if (self->tireFX != 0) {
-KartTireFX_SetRightStage(self->tireFX, value);
+self->tireFX->SetRightStage(value);
 }
 return 1;
 }
@@ -2088,14 +2082,13 @@ return 1;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-extern void KartTireFX_SetLeftStage(void *tireFX, int value);
 int KartDriver_SetLeftTireStage(KartDriver *self, int value)
 {
 if (self->model == 0 || self->driver == 0) {
 return 0;
 }
 if (self->tireFX != 0) {
-KartTireFX_SetLeftStage(self->tireFX, value);
+self->tireFX->SetLeftStage(value);
 }
 return 1;
 }
@@ -2103,14 +2096,13 @@ return 1;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-#include "game/KartTireFX.h"
 int KartDriver_SetTiresVisible(KartDriver *self, int value)
 {
 if (self->model == 0 || self->driver == 0) {
 return 0;
 }
 if (self->tireFX != 0) {
-KartTireFX_SetVisibleAll4Wheels(self->tireFX, value);
+self->tireFX->SetVisibleAll4Wheels(value);
 }
 return 1;
 }
@@ -2169,7 +2161,7 @@ if (!IsRaceStarted()) {
 if (mode == 0 || mode == 1 || mode == 4) {
 Object_RenderJObjTree(self->model, 7);
 if (self->tireFX != 0) {
-KartTireFX_ApplyAndRender(self->tireFX);
+self->tireFX->ApplyAndRender();
 }
 }
 } else if (self->lodFar != 0 && dist >= 78400.0f) {
@@ -2190,7 +2182,7 @@ Object_RenderJObjTree(self->model, 7);
 }
 if (mode == 0 || mode == 2) {
 if (self->tireFX != 0) {
-KartTireFX_ApplyAndRender(self->tireFX);
+self->tireFX->ApplyAndRender();
 }
 }
 }
@@ -2242,7 +2234,6 @@ void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 void __assert(const char *, int, const char *);
 void JObj_Hide(void *, void *, unsigned int);
 void JObj_Show(void *, void *, unsigned int);
-void KartTireFX_AddSpinBoth(void *, float);
 /* _p27/_p28 below: both are defined in this merged unit; called by their own
  * names the compiler would inline them, which the original separate TUs
  * could not. tools/extab_user_renames.json links them to the real symbols. */
@@ -2470,7 +2461,7 @@ swayY = obj->sway * LUT_Sin12Bit(obj->swayPhase);
 swayY = 0.08f * swayY;
 steering = swayY + obj->bodyRestY;
 SetJointY(obj->body, steering);
-if (obj->model && obj->driver && obj->tireFX) KartTireFX_AddSpinBoth(obj->tireFX, spin);
+if (obj->model && obj->driver && obj->tireFX) obj->tireFX->AddSpinBoth(spin);
 KartDriver_SetEulerY_4Joints_LastMirrored_p27(obj, 0.6f * obj->steering);
 signed char itemType = ItemClass_LookupBounded(obj->currentItemId)->equipEffect;
 if (obj->currentItemId == 0x6C) itemType = 6;
@@ -2716,8 +2707,8 @@ void *camera=g_raceCamera;
 clShadow_AddObject(camera,Archive_GetRootJObj(self->shadow));
 } else self->shadow=0;
 self->accessory=0; self->fAllDisp=0; self->mslDisp=0;
-self->tireFX=new TireFX(characterId,mode,self->wheel[0],self->wheel[1],self->wheel[2],self->wheel[3]);
-if (self->tireFX) KartTireFX_SetVisibleAll4Wheels(self->tireFX,0);
+self->tireFX=new KartTireFX(characterId,mode,self->wheel[0],self->wheel[1],self->wheel[2],self->wheel[3]);
+if (self->tireFX) self->tireFX->SetVisibleAll4Wheels(0);
 self->effectState=0;
 self->itemStats=new ItemUseStats(self);
 self->rubDisp=0; self->rubStar=0; self->rubDispId=-1;
@@ -2870,8 +2861,8 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,float
         clMslDisp *h16=(clMslDisp *)self->mslDisp;
         if (h16) { h16->x=310.0f; h16->y=180.0f; }
     } else { self->fAllDisp=0; self->mslDisp=0; }
-    self->tireFX=new TireFX(characterId,mode,self->wheel[0],self->wheel[1],self->wheel[2],self->wheel[3]);
-    if (self->tireFX) KartTireFX_SetVisibleAll4Wheels(self->tireFX,0);
+    self->tireFX=new KartTireFX(characterId,mode,self->wheel[0],self->wheel[1],self->wheel[2],self->wheel[3]);
+    if (self->tireFX) self->tireFX->SetVisibleAll4Wheels(0);
     self->effectState=new EffectState(self);
     self->itemStats=new ItemUseStats(self);
     if (self->localPlayer!=0) { self->rubDisp=(struct KartHelper *)new HUD12(); self->rubStar=(struct KartHelper *)new HUD36(); }
@@ -2927,7 +2918,7 @@ extern "C" KartDriver *KartDriver_Dtor(KartDriver *self, short flags)
         delete self->homingMarker;
         ItemEffectBus_Dtor(self->itemBus, 1);
         Object_DtorWithGXSync(self->shadow, 1);
-        KartTireFX_Dtor(self->tireFX, 1);
+        delete self->tireFX;
         MemoryManager_TimedFree(self->effectState);
         Object_DtorWithGXSync(self->ponytail, 1);
         MemoryManager_TimedFree(self->itemStats);

@@ -14,7 +14,6 @@ extern "C" {
 extern void __assert(const char *file, int line, const char *expr);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 extern void Object_RenderJObjTree(void *obj, int mask);
-extern void KartTireFX_ApplyAndRender(void *fx);
 extern void Object_SetAnimBinding(void *obj, float (*mtx)[4], int flag);
 extern void Object_DriveAnimMatrix(void *obj);
 
@@ -26,7 +25,7 @@ void KartPreview::Draw() {
         return;
     }
     Object_RenderJObjTree(this->kart, 7);
-    KartTireFX_ApplyAndRender(this->tireFx);
+    this->tireFx->ApplyAndRender();
     Object_RenderJObjTree(this->body, 7);
     if (this->attach != 0 && (j = this->attachJoint) != 0) {
         HSD_JObjSetupMatrix(j);
@@ -286,7 +285,6 @@ extern "C" {
  * driver and the part models). */
 
 extern void Object_DtorWithGXSync(void *obj, int del);
-extern void KartTireFX_Dtor(void *fx, int del);
 #include "game/MemoryManager_Alloc.h"
 
 KartPreview *KartPreview_dtor(KartPreview *self, short flag)
@@ -298,7 +296,7 @@ KartPreview *KartPreview_dtor(KartPreview *self, short flag)
             Object_DtorWithGXSync(self->kart, 1);
         }
         if (self->tireFx != 0) {
-            KartTireFX_Dtor(self->tireFx, 1);
+            delete self->tireFx;
         }
         if (self->body != 0) {
             Object_DtorWithGXSync(self->body, 1);
@@ -347,7 +345,6 @@ void __assert(const char *file, int line, const char *cond);
 KartModelFiles *GetKartModelNameEntry(int id, int variant);
 CharacterDataEntry *GetCharacterDataEntry(int id);
 HSD_JObj *ResolveJointByName(clNormal3D *obj, const char *name);
-void KartTireFX_SetVisibleAll4Wheels(KartTireFX *fx, int visible);
 void clNormal3D_SetAnimLoop(clNormal3D *obj, float t, int anim, float a, float b, float c);
 }
 
@@ -410,7 +407,7 @@ extern "C" KartPreview *KartPreview_ctor(KartPreview *s, int id, void *anim) {
     s->rHandNull = ResolveJointByName(s->body, chara_mario_r_hand_null_joint[s->characterId]);
     s->tireFx = new KartTireFX(id, 0, s->tireFL, s->tireFR, s->tireRL, s->tireRR);
     if (s->tireFx != 0) {
-        KartTireFX_SetVisibleAll4Wheels(s->tireFx, 0);
+        s->tireFx->SetVisibleAll4Wheels(0);
     }
     if (s->characterId == CHARA_PEACH) {
         s->attachJoint = ResolveJointByName(s->body, "chara_peach_pony_null_joint");
