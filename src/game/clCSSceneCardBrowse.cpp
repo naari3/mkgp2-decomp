@@ -702,7 +702,11 @@ void clCSSceneCardBrowse::DrawVersusData(int layer, float x, float y, float alph
 }
 
 /* fakematch (pragma): opt_loop_invariants off only around this function; the target
- * does not come out without it. natural: the same code without the pragma. */
+ * does not come out without it. natural: the same code without the pragma.
+ * Without it (12-23) every `by - 52.0f`, `15.0f + by` and the like is moved
+ * out of the loop into saved registers f20..f31 (1200 bytes for 1144); the
+ * target keeps only 60.0, 120.0 and the conversion constant there and
+ * computes the row offsets again for each column. */
 #pragma push
 #pragma opt_loop_invariants off
 void clCSSceneCardBrowse::DrawTimeAttackData(int layer, float x, float y, float alpha)

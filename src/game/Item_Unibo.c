@@ -128,7 +128,7 @@ void Item_Tick_Unibo(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     int i;
-    unsigned char *o;
+    ItemObject *o;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -149,9 +149,9 @@ void Item_Tick_Unibo(ItemObject *self)
             for (i = 0; i < 3; i++) {
                 o = ItemObject_SpawnWithAlias(0x8D, 0xFF);
                 if (o) {
-                    *(int *)(o + 0x10) = i;
-                    *(int *)(o + 0x180) = (int)w->owner;
-                    *(int *)(o + 0x184) = (int)w->driver;
+                    o->variant = i;
+                    o->common.owner = w->owner;
+                    o->common.driver = w->driver;
                 }
             }
         }

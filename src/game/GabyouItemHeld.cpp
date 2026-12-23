@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/SoundMgr_SE.h"
 #include "game/ItemTracker.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
@@ -19,7 +20,6 @@ extern "C" {
 ItemObject *ItemObject_SpawnWithAlias(int, int);
 void * DrawEffect_SpawnDirect(void *);
 #include "game/DrawEffectHitFx.h"
-void SoundMgr_PlaySE_Positional(int, Vec, int);
 #include "game/DrawEffectPool.h"
 
 extern "C" /* Local ABI views, recovered from the complete dispatch disassembly. */

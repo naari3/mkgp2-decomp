@@ -16,7 +16,7 @@ struct OrbitItemWork {
     /* 0x01C */ unsigned char pad_01C[0x18];
     /* 0x034 */ Vec anchor;  /* point it circles; offset from the kart it orbits */
     /* 0x040 */ unsigned char pad_040[0xC];
-    /* 0x04C */ unsigned char *fx;  /* DrawEffect following the item */
+    /* 0x04C */ struct DrawEffect *fx;  /* DrawEffect following the item */
     /* 0x050 */ unsigned char pad_050[0x40];
     /* 0x090 */ signed char active;
     /* 0x091 */ unsigned char pad_091[0x3];

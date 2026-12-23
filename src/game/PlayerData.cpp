@@ -309,7 +309,6 @@ static inline int CheckRemapBytes(unsigned char *self, const UnlockRemap *r, int
 
 
 #pragma push
-extern void SetCardVolumeFlagByte(unsigned char flag);
 
 #pragma pop
 
@@ -330,7 +329,7 @@ extern int g_pendingEnding;
 #include "game/PlayerDataProgressPrivate.h"
 extern int g_pendingEnding;
 extern PlayerData g_playerData;
-extern unsigned char g_allCupsComplete[3];
+#include "game/clGame.h"
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern void PlayStats_IncAllCupsCleared3rdMilestone(void);
@@ -373,7 +372,6 @@ static inline unsigned char AllCupsComplete(PlayerData *self, int cc) {
 #pragma pop
 
 #include "game/PlayerDataProgressPrivate.h"
-extern unsigned char g_allCupsComplete[3];
 /* Same test as RankReached above without the unsigned index of the class
  * row; the two readers were compiled from different spellings. */
 static inline unsigned char RankReachedSigned(PlayerData *p, int cc, int cup) {
@@ -472,7 +470,6 @@ extern char *strcpy(char *, const char *);
 extern int rand(void);
 extern const char *g_defaultPlayerNames[][2];
 extern PlayerData g_playerData;
-extern int g_roundIndex;
 #include "game/CardReward.h"
 extern int CoinMilestone_FindIndex(int);
 extern CoinMilestone *CoinMilestone_Get(int);
@@ -496,8 +493,6 @@ static inline void GrantMilageItem(int character) {
 #include "game/types/PlayerData.h"
 extern int isJapanese(void);
 extern void *memset(void *, int, unsigned long);
-extern void SetCardVolumeFlagByte(unsigned char);
-extern unsigned char g_allCupsComplete[3];
 
 #pragma pop
 

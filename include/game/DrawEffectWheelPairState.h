@@ -6,7 +6,7 @@ typedef struct WheelPairState {
     unsigned char pad00[0x10];
     struct DrawEffect *children[2]; /* 0x10 */
     unsigned char pad18[0x50 - 0x18];
-    unsigned char *driver;      /* 0x50 */
+    struct KartDriver *driver;  /* 0x50 */
     unsigned char pad54[0x84 - 0x54];
     float angle;               /* 0x84 */
     float speed;               /* 0x88 */

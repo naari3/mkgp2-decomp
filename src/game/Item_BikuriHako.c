@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/types/DrawEffect.h"
 #include "game/Item.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
@@ -160,7 +161,7 @@ typedef float Mtx44[4][4];
 
 extern void Item_BikuriHako_Fly(ItemObject *self, BobItemWork *sub);
 #include "game/Mtx_TransposeToMtx44.h"
-extern unsigned char *DrawEffect_SpawnDirect(void *fn);
+extern DrawEffect *DrawEffect_SpawnDirect(void *fn);
 extern void SpawnRisingTextAndBurst(void);
 extern void DebrisArray_Update(void);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
@@ -180,7 +181,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
     Vec p;
     Vec se1;
     Vec se4;
-    unsigned char *e;
+    DrawEffect *e;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -248,11 +249,11 @@ void Item_Tick_BikuriHako(ItemObject *self)
                 ItemHit_Dispatch(self, 0, &self->position, sub->target);
                 if (sub->target->effectsEnabled != 0) {
                     e = DrawEffect_SpawnDirect(SpawnRisingTextAndBurst);
-                    Vec3_Copy((Vec *)(e + 0x8C), &self->position);
+                    Vec3_Copy(&e->pos, &self->position);
                 } else {
                     e = DrawEffect_SpawnDirect(DebrisArray_Update);
-                    Vec3_Copy((Vec *)(e + 0x8C), &self->position);
-                    Vec3_Copy((Vec *)(e + 0xA4), &self->velocity);
+                    Vec3_Copy(&e->pos, &self->position);
+                    Vec3_Copy(&e->vel, &self->velocity);
                 }
                 se0 = self->position;
                 SoundMgr_PlaySE_Positional(0xCE, &se0, 0);
@@ -264,8 +265,8 @@ void Item_Tick_BikuriHako(ItemObject *self)
             break;
         case 1:
             e = DrawEffect_SpawnDirect(DebrisArray_Update);
-            Vec3_Copy((Vec *)(e + 0x8C), &self->position);
-            Vec3_Copy((Vec *)(e + 0xA4), &self->velocity);
+            Vec3_Copy(&e->pos, &self->position);
+            Vec3_Copy(&e->vel, &self->velocity);
             se1 = self->position;
             SoundMgr_PlaySE_Positional(0xBB, &se1, 0);
             self->sprite.animated = 0;
@@ -274,8 +275,8 @@ void Item_Tick_BikuriHako(ItemObject *self)
             break;
         case 4:
             e = DrawEffect_SpawnDirect(DebrisArray_Update);
-            Vec3_Copy((Vec *)(e + 0x8C), &self->position);
-            Vec3_Copy((Vec *)(e + 0xA4), &self->velocity);
+            Vec3_Copy(&e->pos, &self->position);
+            Vec3_Copy(&e->vel, &self->velocity);
             se4 = self->position;
             SoundMgr_PlaySE_Positional(0xBB, &se4, 0);
             self->sprite.animated = 0;

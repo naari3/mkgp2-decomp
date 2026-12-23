@@ -17,8 +17,8 @@ struct GreenShellWork {
     /* 0x030 */ int seCh;
     /* 0x034 */ Vec launchPos;
     /* 0x040 */ Vec rebound;
-    /* 0x04C */ unsigned char *eff;
-    /* 0x050 */ unsigned char *spark;
+    /* 0x04C */ struct DrawEffect *eff;
+    /* 0x050 */ struct DrawEffect *spark;
     /* 0x054 */ unsigned char pad_054[0x8];
     /* 0x05C */ void *gabyou;
     /* 0x060 */ unsigned char pad_060[0x34];

@@ -228,6 +228,11 @@ def apply(srcs: list[str], write: bool) -> int:
             print(f"{src}: no section in the rename json")
             continue
         start = text.index(key)
+        if text.startswith("}", start + len(key)):
+            # `"unit": {},` -- an empty section; searching on for "\n  }"
+            # would take the next unit's keys for this one's.
+            print(f"{src}: empty section in the rename json")
+            continue
         end = text.index("\n  }", start)
         sec = text[start:end]
         changed, missing, stale = 0, [], 0

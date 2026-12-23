@@ -3,6 +3,11 @@
  * The unconverted test00 scene keeps its existing external table. */
 
 #include "game/sprite/Sprite.h"
+#include "game/ItemTables.h"
+#include "game/clGame.h"
+#include "game/Debug.h"
+#include "game/MemoryManager_Alloc.h"
+#include "game/Scene3D.h"
 #include "game/SpriteHandle.h"
 #include "game/ItemObjectManager.h"
 #include "game/clNormal3D.h"
@@ -121,8 +126,6 @@ typedef struct ScaleVec {
 } ScaleVec;
 
 extern "C" {
-extern void *Alloc(unsigned long size);
-extern void MemoryManager_TimedFree(void *p);
 extern void *GetInputManager(void);
 extern InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
 extern void OverlayText(int layer, int flag, int row, char *fmt, ...);
@@ -135,18 +138,13 @@ extern void TEXLoadPalette_Retry(PaletteSet *set, char *name);
 extern PaletteEntry *TEXGetPaletteEntry(void *pal, int i);
 extern void TEXBindPaletteEntry_CI(void *pal, void *rgb, void *ci, int color, int i);
 extern void TEXBindPaletteEntry_RGB(void *pal, void *rgb, int i);
-extern void *AllocArray(unsigned long size);
-extern void SetTimerModeEnabled(int on);
-extern void SetReverseRoundFlag(int on);
 extern void CardReward_Pick(int a, int b);
 extern int CardReward_GetItem(void);
 extern void PreviewModel_InitLists(void);
 extern void PreviewModel_FreeLists(void);
 extern ScaleVec *Item_GetDisplayXform(int item);
-extern void *ItemRes_LookupByKey_Thunk(int item);
 extern void PreviewModel_Queue(clCSModel *p, int a);
 extern void PreviewModel_RenderLayer(int a);
-extern int Item_GetIconSprite(int item, int a);
 extern void ItemShowcase_dtor(void *p, int flag);
 extern void ItemShowcase_Draw(void *p);
 extern unsigned char ItemShowcase_Update(void *p);
@@ -289,15 +287,7 @@ extern void clDrawMan_EndFrame_NoOp(DbgModel *m);
 extern void clDrawMan_Buckets_Dispatch(DbgModel *m);
 extern void clItemBoxManager_Draw(DbgModel *m);
 extern void clItemBoxManager_Update(DbgModel *m);
-extern KartModelFiles *GetKartModelNameEntry(int charId, int variant);
-extern void GetStartPosition(int a, float *x, float *y, float *z);
-extern float GetCourseStartYaw(void);
-extern void *GetCourseBgmEntry(void);
 extern void SoundDriver_GetOrCreate(void *table);
-extern void DebugPrintf(char *fmt, ...);
-extern void CObj_LoadIntoGX(clCamera *s, Vec3 *v);
-extern void CObj_ApplyViewport(clCamera *s, Vec3 *v);
-extern void SetCourseScene3D(clCamera *s);
 extern void DbgScene03_TplTest_PollInput(clHidaka_test02 *s);
 extern void DbgScene03_TplTest_SelectStage(clHidaka_test02 *s);
 extern void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *s);

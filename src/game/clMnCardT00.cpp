@@ -34,7 +34,7 @@ int MsgPopup_GetCurrent(void);
 int CardErr_CheckRead(int code);
 int CardErr_CheckEject(int code);
 clMnSetting *clMnSetting_GetInstance(void);
-void PlayerData_ResetForFlow(void);
+#include "game/clGame.h"
 void MsgPopup_Open(int id);
 unsigned char YesNo_GetPromptActive(void);
 int MenuInput_GetDir(InputPlayer *input);

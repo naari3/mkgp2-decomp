@@ -1,5 +1,7 @@
 /* Reverse-run minigame: real clCGameWC and compiler-emitted RTTI. */
 #include "game/types/ItemObject.h"
+#include "game/ClRomTable_PurgeAll.h"
+#include "game/Scene3D.h"
 #include "game/ItemObjectManager.h"
 #include "game/types/clCarObject.h"
 #include "game/HudManager.h"
@@ -23,7 +25,6 @@ extern "C" {
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern void ClRomTable_PurgeAll();
 #include "game/MemoryManager_Alloc.h"
 #include "game/RaceContext.h"
 #include "game/SceneDrawList.h"
@@ -33,6 +34,7 @@ extern void __dt__7clCGameFv(void *, int);
 
 /* --- extern decls: sda21-referenced data --- */
 #include "game/clGame.h"
+#include "game/types/KartModelFiles.h"
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
@@ -123,10 +125,6 @@ extern "C" {
 typedef struct RCCoinTier { int limit; int coins; } RCCoinTier;
 
 
-extern void CObj_GetInterest(void *cam, void *out);
-extern void CObj_ApplyViewport(void *cam, void *in);
-extern void CObj_LoadIntoGX(void *cam, void *in);
-extern void CObj_GetEyePosition(void *cam, void *out);
 #include "game/ChallengeGoalCamera.h"
 #include "game/CourseEnvironment.h"
 extern void *GetInputManager(void);
@@ -208,8 +206,6 @@ extern void CourseObjectManager_Init();
 extern int IsUraCourseFromSubMode(void);
 #include "game/PreloadEffectResources.h"
 extern HSD_LObj *HSD_LObjLoadDesc(void *desc);
-extern void Scene3D_GetCameraPos(void *scene, float *a, float *b);
-extern void Scene3D_SetupProjection(void *scene, float a, float b);
 extern void SoundChannels_ClearAll();
 #include "game/clItemBoxManager.h"
 extern void Vec3_Normalize(void *src, void *dst);
@@ -314,7 +310,7 @@ clCGameWC::clCGameWC() {
     }
     SetPlayerCarObject(car);
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
+    scene = new clCamera(GetKartModelNameEntry(g_characterId, -1)->full);
     goalCam = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     Scene3D_GetCameraPos(scene, &camA, &camB);

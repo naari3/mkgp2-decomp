@@ -30,4 +30,17 @@ void card_send_read_cmd_init(void);
 }
 #endif
 
+/* Data of this unit that other units use (tools/data_header.py, from the
+ * users' own declarations). */
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern unsigned char g_cardCmdBusy;
+extern unsigned char g_cardReceiptRetry;
+extern unsigned int g_cardSaveStartTick;
+extern int g_printFontPage;
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_SCI2CARDRW_H */

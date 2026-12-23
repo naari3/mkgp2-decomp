@@ -20,7 +20,7 @@ struct HandheldItemWork {
     /* 0x01C */ unsigned char pad_01C[0x18];
     /* 0x034 */ Vec offset;  /* position in the kart's frame */
     /* 0x040 */ unsigned char pad_040[0xC];
-    /* 0x04C */ unsigned char *fx;  /* DrawEffect following the item */
+    /* 0x04C */ struct DrawEffect *fx;  /* DrawEffect following the item */
     /* 0x050 */ unsigned char pad_050[0x48];
     /* 0x098 */ KartDriver *driver;
     /* 0x09C */ unsigned char pad_09C[0x4];

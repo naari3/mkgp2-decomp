@@ -1,4 +1,5 @@
 #include "game/types/va_list.h"
+#include "game/Debug.h"
 
 extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
@@ -7,7 +8,6 @@ extern int vsprintf(char *, const char *, va_list);
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 
-void OSReport(const char *msg, ...);
 
 void OSPanic(const char *file, int line, const char *msg, ...) {
 }

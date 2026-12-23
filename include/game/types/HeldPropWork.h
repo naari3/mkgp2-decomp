@@ -18,7 +18,7 @@ struct HeldPropWork {
     } u14;
     /* 0x018 */ float phase;  /* kind 0x19: pulse frame, kind 0x1C: flicker angle */
     /* 0x01C */ unsigned char pad_01C[0x30];
-    /* 0x04C */ unsigned char *fx;  /* DrawEffect driven from a named joint */
+    /* 0x04C */ struct DrawEffect *fx;  /* DrawEffect driven from a named joint */
     /* 0x050 */ unsigned char pad_050[0xC];
     /* 0x05C */ struct ItemObject *child;  /* kind 0x1B: second sprite */
     /* 0x060 */ unsigned char pad_060[0x38];

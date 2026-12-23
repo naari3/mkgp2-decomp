@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/types/DrawEffect.h"
 #include "game/Item.h"
 #include "game/ItemTimer.h"
 #include "game/types/OrbitItemWork.h"
@@ -24,7 +25,7 @@ C_REGION_END
 extern "C" {
 
 #include "game/ItemHitRegistry.h"
-extern unsigned char * DrawEffect_SpawnDirect(void *);
+extern DrawEffect *DrawEffect_SpawnDirect(void *);
 extern void Effect_TwoChild_Res8F_Update(unsigned char *self);
 #include "game/ItemAlias.h"
 extern double sin(double);
@@ -167,7 +168,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         self->hitState = 0;
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         if (w->fx != 0) {
-            w->fx[0xC9] = 1;
+            w->fx->finished = 1;
         }
         w->fx = 0;
         ItemObject_DecrementCategoryBudget(self);
@@ -180,20 +181,21 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
 
 extern void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w);
 #ifdef __MWERKS__
-extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(void *e, Vec pos, float a, float b);
+extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *e, Vec pos, float a, float b);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(void *, Vec *, float, float);
-static inline void VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue(void *e, Vec pos, float a, float b) { VfxEffect_UpdateTwoChildSpinAndSound_Helper(e, &pos, a, b); }
+extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *, Vec *, float, float);
+static inline void VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue(DrawEffect *e, Vec pos, float a, float b) { VfxEffect_UpdateTwoChildSpinAndSound_Helper(e, &pos, a, b); }
 #define VfxEffect_UpdateTwoChildSpinAndSound_Helper VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue
 #endif
-extern void Effect_Burst_Res8F_Update(void *e);
+extern void Effect_Burst_Res8F_Update(DrawEffect *e);
 extern double sin(double);
 
 void Item_Tick_NezumiBakudan(ItemObject *self)
 {
     OrbitItemWork *sub = (OrbitItemWork *)self->work;
-    unsigned char *o;
+    ItemObject *o;
+    DrawEffect *fx;
     Vec wp;
     Vec pos;
     Vec rot;
@@ -254,9 +256,9 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
         case 0:
             o = ItemObject_SpawnWithAlias(0x64, 0xFF);
             if (o) {
-                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
-                *(int *)(o + 0x180) = (int)sub->owner;
-                *(int *)(o + 0x184) = (int)sub->driver;
+                Vec3_Copy(&o->position, &self->position);
+                o->common.owner = sub->owner;
+                o->common.driver = sub->driver;
             }
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
@@ -265,9 +267,9 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
         case 4:
             o = ItemObject_SpawnWithAlias(0x64, 0xFF);
             if (o) {
-                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
-                *(int *)(o + 0x180) = (int)sub->owner;
-                *(int *)(o + 0x184) = (int)sub->driver;
+                Vec3_Copy(&o->position, &self->position);
+                o->common.owner = sub->owner;
+                o->common.driver = sub->driver;
             }
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
@@ -279,9 +281,9 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
         case 5:
             o = ItemObject_SpawnWithAlias(0x64, 0xFF);
             if (o) {
-                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
-                *(int *)(o + 0x180) = (int)sub->owner;
-                *(int *)(o + 0x184) = (int)sub->driver;
+                Vec3_Copy(&o->position, &self->position);
+                o->common.owner = sub->owner;
+                o->common.driver = sub->driver;
             }
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
@@ -291,7 +293,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
         break;
     case ITEM_STATE_DONE:
         if (sub->fx) {
-            (sub->fx)[0xC9] = 1;
+            sub->fx->finished = 1;
         }
         sub->fx = 0;
         ItemObject_DecrementCategoryBudget(self);
@@ -306,9 +308,9 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
     if (sub->fx) {
         JointByName_GetWorldPosition(&wp, &self->sprite, "item_spark_joint");
         VfxEffect_UpdateTwoChildSpinAndSound_Helper(sub->fx, wp, self->scale, self->sprite.alpha);
-        o = DrawEffect_SpawnDirect((void *)Effect_Burst_Res8F_Update);
-        Vec3_Copy((Vec *)(o + 0x8C), &wp);
-        Effect_Burst_Res8F_Update(o);
+        fx = DrawEffect_SpawnDirect((void *)Effect_Burst_Res8F_Update);
+        Vec3_Copy(&fx->pos, &wp);
+        Effect_Burst_Res8F_Update(fx);
     }
     ItemObject_TickTimer(&sub->timers[0]);
     ItemObject_TickTimer(&sub->timers[1]);

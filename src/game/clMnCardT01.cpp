@@ -15,9 +15,7 @@ extern const int lbl_806DA848;
 unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int CardErr_CheckSaveAlt(int);
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
 int MsgPopup_GetCurrent();
-void clTimerDisp_SetTime(clTimerDisp *, float);
 void CoinCounter_Draw(void *);
-void SpritePairOwner_Tick(SpritePairOwner *);
 }
 #include "game/TextRenderer.h"
 #include "game/ChoicePanelInline.h"
@@ -41,9 +39,7 @@ extern const float lbl_806DA81C, lbl_806DA800;
 
 extern PlayerData g_playerData;
 int CreditMgr_GetCoinCount(int, int); int CreditMgr_GetPlayState(int);
-int CreditMgr_GetCreditCount(int);
 void CoinCounter_Show(void *);
-void clTimerDisp_SetTime(clTimerDisp *, float);
 void UiSE_CountdownTick(int); void UiSE_SelectChange(); void UiSE_Decide2();
 
 void card_save_trigger(int);

@@ -6,6 +6,7 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
+struct KartModelFiles;
 struct CharacterDataEntry;
 struct KartDriver;
 struct RaceContextSlot;
@@ -22,20 +23,20 @@ void *GetCourseScene3D(void);
 float GetCourseStartYaw(void);
 int GetDisplayBufferIndex(void);
 void *GetDisplayContext(int);
-const char **GetKartModelNameEntry(int chara, int arg);
+struct KartModelFiles *GetKartModelNameEntry(int chara, int variant);
 int GetKartSlotCharId(int slot);
 struct KartDriver *GetKartSlotKartVariant(int slot);
 int GetKartStartSlot(int);
 struct clCarObject *GetPlayerCarObject(void);
 struct RaceContextSlot *GetRaceContextPtr(void);
 void GetStartPosition(int idx, float *x, float *y, float *z);
-unsigned char Input_IsItemButtonPressed(void *input);
+unsigned char Input_IsItemButtonPressed(int buttons);
 unsigned char IsRaceStarted(void);
 int IsTimerModeEnabled(void);
 void ItemUse_ResetAllKartUseSlots(void);
-unsigned char NameCheck_CardName(unsigned short *);
+unsigned char NameCheck_CardName(const unsigned short *name);
 void PlayerData_ResetForFlow(void);
-void ProcessSystemTick(int arg);
+void ProcessSystemTick(const char *msg);
 void RaceFlow_ResetState_FullColdInit(void);
 int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
 void RaceResult_StoreLatest(int charId, int pos, float best, float total);

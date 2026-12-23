@@ -1,4 +1,5 @@
 #include "game/clFlow.h"
+#include "game/Scene3D.h"
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
@@ -62,8 +63,6 @@ extern InputState* g_pInputState;
 extern PlayerData g_playerData;
 extern signed char g_flowHintFade, g_flowHintVariant;
 unsigned char PreloadResource(int);
-int CObj_LoadIntoGX(clCamera*, const FKVec*);
-int CObj_ApplyViewport(clCamera*, const FKVec*);
 void PSMTXScale(float*, float, float, float);
 void PSMTXTrans(float*, float, float, float);
 void PSMTXIdentity(float*);

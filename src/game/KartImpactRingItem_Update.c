@@ -2,6 +2,7 @@
  * the kart's joint 16. It grows over 20 frames, drives a bound ring effect
  * and pushes hits to drivers within its radius until its timer expires. */
 #include "game/types/ItemObject.h"
+#include "game/types/DrawEffect.h"
 #include "game/MathLib.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/DrawEffectAccess.h"
@@ -11,7 +12,7 @@
 extern void DrawEffect_Cb_KartVfx4B_StubInit(unsigned char *e);
 static inline void Mtx44_TransformVec3_ByValue(Vec *out, void *m, Vec v) { Mtx44_TransformVec3(out, (float (*)[4])m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
-extern void DrawEffect_KartImpactRing_SpawnFromVfx(void *e, float m[3][4]);
+extern void DrawEffect_KartImpactRing_SpawnFromVfx(DrawEffect *e, float m[3][4]);
 
 void KartImpactRingItem_Update(ItemObject *self)
 {
@@ -21,9 +22,9 @@ void KartImpactRingItem_Update(ItemObject *self)
         self->sprite.cls = 0x9B;
         w->u14.f = 0.0f;
         w->timers[0] = 1800;
-        w->fx = (unsigned char *)DrawEffect_SpawnDirect(DrawEffect_Cb_KartVfx4B_StubInit);
+        w->fx = DrawEffect_SpawnDirect(DrawEffect_Cb_KartVfx4B_StubInit);
         if (w->fx != 0) {
-            *(void **)(w->fx + 0x11C) = w->driver;
+            w->fx->driver = w->driver;
         }
         self->state = ITEM_STATE_ACTIVE;
         self->step = 0;

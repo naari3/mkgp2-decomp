@@ -9,7 +9,7 @@
 #include "game/BootDispatcher.h"
 
 extern void *memset(void *dst, int c, unsigned long n);
-void SetCardVolumeFlagByte(unsigned char v);
+#include "game/clGame.h"
 
 
 void CardData_InitDefaults(LegacyCardData *data, unsigned char applyVolume)

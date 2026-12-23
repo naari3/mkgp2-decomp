@@ -1,4 +1,5 @@
 #include "game/types/c_region.h"
+#include "game/Scene3D.h"
 C_REGION_BEGIN
 /* clNormal3D and FinalLapBanner are C++ classes: declare them before the C part names them. */
 C_REGION_END
@@ -41,8 +42,6 @@ extern void SetEnable__18JyugemuReverseFlagFUc(unsigned char);
 extern void Object_RenderJObjTree(void *, int);
 extern void *Archive_GetRootJObj(void *);
 #include "game/clGame.h"
-extern void CObj_GetEyePosition(void *, Vec3 *);
-extern void CObj_GetInterest(void *, Vec3 *);
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 extern void Vec3_Normalize(Vec3 *, Vec3 *);
 extern double atan2(double, double);

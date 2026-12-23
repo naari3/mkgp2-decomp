@@ -6,6 +6,7 @@
  */
 
 #include "game/DemoKartScene.h"
+#include "game/Terrain.h"
 #include "game/types/clCGameDemo.h"
 /* The model file, the camera path joint and the coin joint prefix. */
 char *g_demoYIDatName = "challenge_demo_YI.dat";
@@ -31,7 +32,6 @@ void CoinSystem_TimedUpdate(void);
 void CoinSystem_Shutdown(void);
 void CoinRows_CollectAll(void);
 const char *GetCollisionFilename(void);
-void Collision_SetGlobalData(void *data, int arg);
 void CoinSystem_Init(DemoCoinSet *coins, int arg);
 }
 

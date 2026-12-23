@@ -8,6 +8,7 @@
  * the data definitions come first, in address order. The C parts are
  * compiled as C (C_REGION, `#pragma cplusplus`). */
 #include "game/types/text_word.h"
+#include "game/CreditMgr.h"
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /* .rodata 0x80318270: the speed table every includer of the shared header
@@ -3874,7 +3875,6 @@ C_REGION_END
 
 extern "C" {
 void ItemTable_PopulateAliasedSlots(void);
-int CreditMgr_GetCreditCount(int);
 void *TitleTracker_GetOrCreateSingleton(void);
 void *memset(void *, int, unsigned long);
 extern int g_ccClass, g_consecutiveWinsTier;

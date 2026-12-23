@@ -26,7 +26,7 @@ struct StickyItemWork {
     /* 0x024 */ unsigned char pad_024[0x10];
     /* 0x034 */ Vec offset;  /* position relative to the kart */
     /* 0x040 */ Vec vel;
-    /* 0x04C */ unsigned char *fx;  /* laugh effect */
+    /* 0x04C */ struct DrawEffect *fx;  /* laugh effect */
     /* 0x050 */ unsigned char pad_050[0x2C];
     /* 0x07C */ int approach;
     /* 0x080 */ unsigned char pad_080[0x18];

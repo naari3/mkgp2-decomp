@@ -4,8 +4,7 @@ extern void *Sci2Card_Singleton_Get(void);
 extern int g_cardPrintErrorCode;
 extern int g_cardUnpackStatus;
 extern unsigned char g_cardInReader;
-extern unsigned char g_cardCmdBusy;
-extern unsigned char g_cardReceiptRetry;
+#include "game/Sci2CardRW.h"
 
 /* Map the card's failure status to an error code (0 = not determined). */
 static inline void Sci2Card_SetFailCode(void)

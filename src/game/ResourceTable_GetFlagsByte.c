@@ -1,3 +1,4 @@
+#include "game/ResourceTable_GetFlagsByte.h"
 /* --- owned .rodata 0x80332678..0x80355078 (tools/own_data.py) --- */
 const char *const kResourcePathTable[4804] = {
     "adjust.tpl",
@@ -15887,11 +15888,9 @@ extern unsigned int gResTableCacheKey;
 unsigned char ResourceTable_GetFlagsByte(int id);
 void ResourceTable_GetScaleXY(int id, float *outX, float *outY);
 short ResourceTable_GetChainNextId(int id);
-void ResourceTable_GetSizeXY(int id, float *out_x, float *out_y);
 void ResourceTable_GetOffsetXY(int id, float *outX, float *outY);
 short ResourceTable_GetSlotIndex(int id);
 const char *ResourceTable_GetName(int id);
-const char *ResourceTable_GetFilePathPtr(int id);
 short ResourceTable_GetGroupKey(int id);
 int IsValidResourceId(int id);
 

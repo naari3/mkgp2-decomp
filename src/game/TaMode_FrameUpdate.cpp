@@ -152,7 +152,7 @@ namespace tadtor {
 extern "C" {
 extern char __vt__11clGameWorld[];
 #ifdef __MWERKS__
-extern void *g_weatherSystem;
+extern struct WeatherSystem *g_weatherSystem;
 #else /* this namespace sees g_weatherSystem with another type: a view of the same object */
 static void * &g_weatherSystem = *(void * *)&::g_weatherSystem;
 #endif
@@ -167,7 +167,7 @@ extern void *g_itemSelects[];
 static void * *const g_itemSelects = (void * *)::g_itemSelects;
 #endif
 #ifdef __MWERKS__
-extern void *g_taPathManager;
+extern struct PathManager *g_taPathManager;
 #else /* this namespace sees g_taPathManager with another type: a view of the same object */
 static void * &g_taPathManager = *(void * *)&::g_taPathManager;
 #endif
@@ -195,7 +195,7 @@ static Deletable * &g_screenEffect = *(Deletable * *)&tafu::g_screenEffect;
 #endif
 extern Deletable *g_courseData;
 #ifdef __MWERKS__
-extern void *g_raceCamera;
+extern class clShadow *g_raceCamera;
 #else /* this namespace sees g_raceCamera with another type: a view of the same object */
 static void * &g_raceCamera = *(void * *)&::g_raceCamera;
 #endif

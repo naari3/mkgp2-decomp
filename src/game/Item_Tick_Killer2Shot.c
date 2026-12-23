@@ -2,6 +2,7 @@
  * when fired (g_itemAliasTable {111, 112}). Item_Killer2Shot_Fly is its homing
  * flight step: lock on, fly at 30 (40 above class 0), report the hit. */
 #include "game/voice/RaceVoice.h"
+#include "game/types/DrawEffect.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
 #include "game/GameIds.h"
@@ -15,7 +16,7 @@
 #include "game/clGame.h"
 
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outY, int a);
-extern unsigned char *DrawEffect_SpawnDirect(void *fn);
+extern DrawEffect *DrawEffect_SpawnDirect(void *fn);
 #include "game/ItemAlias.h"
 extern void Effect_Res76_MatrixSource_Init(void);
 
@@ -171,11 +172,11 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub);
-extern void DrawEffect_Free(void *e);
+extern void DrawEffect_Free(DrawEffect *e);
 extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 extern void SpriteSlot_TickAnim(void *slot);
 extern void JointByName_GetLocalMatrix4x3(void *out, void *slot, const char *name);
-extern void VfxEffect_UpdateChildSpinMatrix_Helper(void *e, void *m);
+extern void VfxEffect_UpdateChildSpinMatrix_Helper(DrawEffect *e, void *m);
 extern char lbl_80331680[];
 
 void Item_Tick_Killer2Shot(ItemObject *self)
@@ -186,7 +187,7 @@ void Item_Tick_Killer2Shot(ItemObject *self)
     Vec rot;
     Vec hitVel;
     Vec kartPos;
-    unsigned char *o;
+    ItemObject *o;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -217,9 +218,9 @@ void Item_Tick_Killer2Shot(ItemObject *self)
                 }
                 o = ItemObject_SpawnWithAlias(0x64, 0xFF);
                 if (o) {
-                    Vec3_Copy((Vec *)(o + 0xA0), &self->position);
-                    *(int *)(o + 0x180) = (int)sub->owner;
-                    *(int *)(o + 0x184) = (int)sub->driver;
+                    Vec3_Copy(&o->position, &self->position);
+                    o->common.owner = sub->owner;
+                    o->common.driver = sub->driver;
                 }
                 self->sprite.animated = 0;
                 self->state = ITEM_STATE_DONE;
@@ -237,9 +238,9 @@ void Item_Tick_Killer2Shot(ItemObject *self)
         case 4:
             o = ItemObject_SpawnWithAlias(0x64, 0xFF);
             if (o) {
-                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
-                *(int *)(o + 0x180) = (int)sub->owner;
-                *(int *)(o + 0x184) = (int)sub->driver;
+                Vec3_Copy(&o->position, &self->position);
+                o->common.owner = sub->owner;
+                o->common.driver = sub->driver;
             }
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
@@ -248,9 +249,9 @@ void Item_Tick_Killer2Shot(ItemObject *self)
         case 7:
             o = ItemObject_SpawnWithAlias(0x64, 0xFF);
             if (o) {
-                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
-                *(int *)(o + 0x180) = (int)sub->owner;
-                *(int *)(o + 0x184) = (int)sub->driver;
+                Vec3_Copy(&o->position, &self->position);
+                o->common.owner = sub->owner;
+                o->common.driver = sub->driver;
             }
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;

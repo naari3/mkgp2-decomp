@@ -5,6 +5,7 @@
 
 /* Declared in C++ mode so that class PcbConn below can derive from TCPConn. */
 #include "game/types/PcbLinkSlot.h"
+#include "game/Backup.h"
 extern "C" {
 
 /* ---- PcbConn_GetStateName.c ---- */
@@ -523,7 +524,6 @@ extern int TCPConn_LogError(int result, int socket, const char* message);
 extern int TCPConn_FreeTxBuffer(void* buffer);
 extern void* TCPConn_AllocTxBuffer(int* size);
 extern void *TCPConn_GetChannelDest(int channel, int mode);
-extern unsigned int PcbIdToIp_GetCached(int channel);
 
 static inline void TCPConn_CloseSocket(TCPConn* self)
 {

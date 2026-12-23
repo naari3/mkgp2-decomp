@@ -83,6 +83,7 @@ include/game/auto_ONKARTHIT_block.h	include/game/car.h
 
 ## Edits to files that have a mkgp2-pc patch (not moves)
 
+- Item_HigeMissile.c (12-23, lane 3): its spawned effect `e` is a DrawEffect * (members instead of byte offsets) and the file includes game/types/DrawEffect.h after its first include; the patched lines 20-27 are unchanged.
 - clCSScenePlayDemo.cpp (12-23, lane 3): the two raw KartDriver offsets (0x238, 0x2D0) became effectsEnabled and localPlayer through typed locals; outside the patch hunks.
 - KartItem.cpp (12-23, lane 3): the call RaceVoice_SetEntryItemSlot became RaceVoice_SetHomingTarget (outside the patch hunks).
 - Sci2Card_BuildRetryReceiptLine.c and clGame.c (12-23, lane 3, for lane 2's PlayerData members): compiled with `-lang=c++` now (names kept: their static initializers are __sinit_*_c). clGame.c's source is unchanged; Sci2Card got an extern "C" block and `extern const` titles.

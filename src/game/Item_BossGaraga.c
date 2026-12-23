@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/types/DrawEffect.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
@@ -16,9 +17,9 @@
 
 typedef float Mtx44[4][4];
 
-extern unsigned char *DrawEffect_SpawnDirect(void *fn);
+extern DrawEffect *DrawEffect_SpawnDirect(void *fn);
 extern void Effect_SeC2_PositionalUpdate(void);
-extern void Effect_BindRes5Aor5B_AnimSpeed(void *e, Mtx44 m, float speed);
+extern void Effect_BindRes5Aor5B_AnimSpeed(DrawEffect *e, Mtx44 m, float speed);
 
 extern CameraView g_drawEffectCamera;
 
@@ -140,7 +141,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
                 self->sprite.alpha = self->sprite.alpha - 0.05f;
                 if (self->sprite.alpha < 0.0f) {
                     if (sub->fx) {
-                        (sub->fx)[0xC9] = 1;
+                        sub->fx->finished = 1;
                     }
                     sub->fx = 0;
                     self->sprite.animated = 0;
@@ -173,7 +174,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
             }
             if (fl->mask & 0x10000ULL) {
                 if (sub->fx) {
-                    (sub->fx)[0xC9] = 1;
+                    sub->fx->finished = 1;
                 }
                 sub->fx = 0;
                 Mtx44_GetTranslation_RowMajor(&t3, KartDriver_GetKartRootMtx(sub->target));

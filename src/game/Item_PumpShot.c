@@ -19,7 +19,7 @@ extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
-extern char * DrawEffect_SpawnDirect(void *);
+extern DrawEffect *DrawEffect_SpawnDirect(void *);
 extern void TwinSpriteOverlay_Update(void);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
@@ -63,23 +63,23 @@ static void Item_PumpShot_GroundFade(ItemObject *self, ItemWorkCommon *sub)
 static void Item_PumpShot_SideBurst(ItemObject *self, ItemWorkCommon *sub)
 {
     int i;
-    unsigned char *e;
+    DrawEffect *e;
     for (i = 0; i < 5; i++) {
-        e = (void *)DrawEffect_SpawnDirect(Effect_DustScatter_Update);
+        e = DrawEffect_SpawnDirect(Effect_DustScatter_Update);
         if (e) {
-            *(int *)(e + 0x10) = 2;
-            Vec3_Copy((Vec *)(e + 0x8C), &self->position);
-            GetSpawnPosition((Vec *)(e + 0xA4), 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
-            Vec2_RotateX((Vec *)(e + 0xA4), (Vec *)(e + 0xA4), 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
-            Vec2_RotateY((Vec *)(e + 0xA4), (Vec *)(e + 0xA4),
+            e->variant = 2;
+            Vec3_Copy(&e->pos, &self->position);
+            GetSpawnPosition(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
+            Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
+            Vec2_RotateY(&e->vel, &e->vel,
                          BuildOrientationFromYaw(0.017453289f * Rand_RangeFloat(90.0f, 270.0f) +
                                                  self->rotation.y));
         }
     }
-    e = (void *)DrawEffect_SpawnDirect(EffectVfx82_FieldItemDropPuff_Tick);
+    e = DrawEffect_SpawnDirect(EffectVfx82_FieldItemDropPuff_Tick);
     if (e) {
-        Vec3_Copy((Vec *)(e + 0x8C), &self->position);
-        GetSpawnPosition((Vec *)(e + 0x98), 0.0f, 3.141592f + self->rotation.y, 0.0f);
+        Vec3_Copy(&e->pos, &self->position);
+        GetSpawnPosition(&e->rot, 0.0f, 3.141592f + self->rotation.y, 0.0f);
     }
     self->sprite.animated = 0;
     self->state = ITEM_STATE_DONE;
@@ -90,13 +90,13 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
     switch (self->step) {
     case ITEM_STEP_SETUP: {
         int i;
-        unsigned char *e;
+        DrawEffect *e;
         for (i = 0; i < 5; i++) {
-            e = (void *)DrawEffect_SpawnDirect(Effect_HitFlash_Update);
+            e = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
             if (e) {
-                *(int *)(e + 0x10) = 2;
-                Vec3_Copy((Vec *)(e + 0x8C), &self->position);
-                *(int *)(e + 0xCC) = (int)self->hitBy;
+                e->variant = 2;
+                Vec3_Copy(&e->pos, &self->position);
+                e->target = (unsigned char *)self->hitBy;
             }
         }
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
@@ -119,16 +119,16 @@ static void Item_PumpShot_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 static void Item_PumpShot_DustBurst(ItemObject *self, ItemWorkCommon *sub)
 {
     int i;
-    unsigned char *e;
+    DrawEffect *e;
     for (i = 0; i < 5; i++) {
-        e = (void *)DrawEffect_SpawnDirect(Effect_DustScatter_Update);
+        e = DrawEffect_SpawnDirect(Effect_DustScatter_Update);
         if (e) {
-            *(int *)(e + 0x10) = 2;
-            Vec3_Copy((Vec *)(e + 0x8C), &self->position);
-            GetSpawnPosition((Vec *)(e + 0xA4), 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
-            Vec2_RotateX((Vec *)(e + 0xA4), (Vec *)(e + 0xA4), 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
-            Vec2_RotateY((Vec *)(e + 0xA4), (Vec *)(e + 0xA4), 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-            *(int *)(e + 0x11C) = (int)sub->target;
+            e->variant = 2;
+            Vec3_Copy(&e->pos, &self->position);
+            GetSpawnPosition(&e->vel, 0.0f, 0.0f, Rand_RangeFloat(0.8f, 1.2f));
+            Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-90.0f, -30.0f));
+            Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            e->driver = sub->target;
         }
     }
     self->sprite.animated = 0;
@@ -149,7 +149,7 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
     float range;
     float speedCap;
     int collision;
-    char *e;
+    DrawEffect *e;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -187,8 +187,8 @@ void Item_PumpShot_Homing(ItemObject *self, ItemWorkCommon *sub)
         if (collision == 1) {
             ItemHit_Dispatch(self, 0, 0, 0);
             if (sub->target->effectsEnabled != 0) {
-                e = (void *)DrawEffect_SpawnDirect(TwinSpriteOverlay_Update);
-                *(void **)(e + 0x11c) = sub->target;
+                e = DrawEffect_SpawnDirect(TwinSpriteOverlay_Update);
+                e->driver = sub->target;
             }
         }
         ItemTracker_ReleaseLock(self);

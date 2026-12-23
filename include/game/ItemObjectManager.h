@@ -17,7 +17,7 @@ void ItemObjectManager_Reset(void);
 void ItemObjectManager_Update(void);
 struct ItemObject *ItemObject_AllocFromPool(void (*fn)(struct ItemObject *));
 signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outGroundY, int mode);
-unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
+struct ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
 void SpriteSlot_Container_Free(struct ItemObject *self);
 
 #ifdef __cplusplus
