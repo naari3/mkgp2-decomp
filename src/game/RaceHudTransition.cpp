@@ -1,4 +1,5 @@
 /* Deferred generation: definitions are in reverse target-address order. */
+#include "game/ItemDisplay.h"
 #include "game/types/clResult.h"
 /* The input state (types/InputState.h) seen with its deleting destructor. */
 struct HudModeInput { virtual void Destroy(int); };
@@ -7,7 +8,7 @@ void SprSlot_ClearAll(); void SpriteHandle_DrawSingleLayer(int); void ResEntry_R
 extern struct clTimerDisp *g_flowCardFader;
 void CupRoundTable_Destroy(); void JobRunner_Destroy(); void PreviewModel_FreeLists();
 void clMnSetting_Destroy(); void clMnLabelManager_Free(); void clMnPopupManager_Free(); void clMnYesNoManager_Free();
-void ItemDisplay_Destroy(); void clTimerDisp_dtor(void *,int);
+void clTimerDisp_dtor(void *,int);
 void FlashFx_Destroy(); void PreviewLight_Release(); void CardName_ReleaseTexture(); void TaPassword_ClearSavedText();
 void PlayStats_TickActiveSessionSeconds();
 }

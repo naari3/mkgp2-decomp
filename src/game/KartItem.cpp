@@ -194,14 +194,7 @@ extern void ItemObject_WritePositionTo(void *, Vec3 *);
 static inline void ItemObject_WritePositionTo_ByValue(void *obj, Vec3 v) { ItemObject_WritePositionTo(obj, &v); }
 #define ItemObject_WritePositionTo ItemObject_WritePositionTo_ByValue
 #endif
-#ifdef __MWERKS__
-extern void ItemObject_SetDirection(void *obj, Vec3 v);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void ItemObject_SetDirection(void *, Vec3 *);
-static inline void ItemObject_WriteVec3At0x190To_ByValue(void *obj, Vec3 v) { ItemObject_SetDirection(obj, &v); }
-#define ItemObject_SetDirection ItemObject_WriteVec3At0x190To_ByValue
-#endif
+extern void ItemObject_SetDirection(void *obj, Vec3 v); /* by value, as ItemTracker.c defines it */
 extern void ItemObject_SetOwner(void *obj, int a, KartDriver *kart);
 extern void ItemObject_SetHomingTarget(void *obj, KartDriver *kart);
 #include "game/types/ItemPick.h"

@@ -29,22 +29,10 @@ extern int Rand_RangeIntMax(int max);
 
 extern int Rand_RangeInt(int lo, int hi);
 
-#ifdef __MWERKS__
-extern float Item_ProbeForwardGroundPitch(Vec pos, float a, float b, float c);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
+/* The definitions take the position by address (see the wrappers below). */
 #include "game/Item.h"
 static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float a, float b, float c) { return Item_ProbeForwardGroundPitch(&pos, a, b, c); }
-#define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
-#endif
-
-#ifdef __MWERKS__
-extern float Item_ProbeLateralGroundPitch(Vec pos, float a, float b, float c);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float a, float b, float c) { return Item_ProbeLateralGroundPitch(&pos, a, b, c); }
-#define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
-#endif
 
 #ifdef __MWERKS__
 #else
@@ -90,9 +78,13 @@ extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 
 extern void Matrix4_PreMultiplyRotX(float angle, float dst[4][4], float src[4][4]);
 
-extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec v);
+extern void Mtx44_Translate(float dst[4][4], float src[4][4], const Vec *t);
+/* The definitions take these structs by address: an MWCC by-value argument
+ * is the address of a copy, which the wrappers make explicit. */
+static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
 
-extern void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec position, float scale, float alpha);
+extern void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, const Vec *position, float scale, float alpha);
+static inline void Effect_SparkSpray_PlaceChildren_ByValue(DrawEffect *effect, Vec position, float scale, float alpha) { Effect_SparkSpray_PlaceChildren(effect, &position, scale, alpha); }
 
 extern void Effect_SparkSprayCompound_Update(DrawEffect *effect);
 
@@ -267,8 +259,8 @@ void Effect_KartTrailRes3A_Update(DrawEffect *effect) {
  }
  Mtx44_TransformVec3_ByValue(&effect->pos,root,effect->offset);
  if(ItemObject_GetGroundTypeAt(effect->pos,&effect->pos.y,0)) {
-  effect->rot.x=Item_ProbeForwardGroundPitch(effect->pos,0.0f,10.0f,0.0f);
-  effect->rot.z=Item_ProbeLateralGroundPitch(effect->pos,0.0f,10.0f,0.0f);
+  effect->rot.x=Item_ProbeForwardGroundPitch_ByValue(effect->pos,0.0f,10.0f,0.0f);
+  effect->rot.z=Item_ProbeLateralGroundPitch_ByValue(effect->pos,0.0f,10.0f,0.0f);
   effect->pos.y+=5.0f;
  }
  effect->param[0]+=0.1f;
@@ -278,7 +270,7 @@ void Effect_KartTrailRes3A_Update(DrawEffect *effect) {
  Mtx44_Scale_Uniform(effect->scale, matrix, matrix);
  Matrix4_PreMultiplyRotZ(effect->rot.z, matrix, matrix);
  Matrix4_PreMultiplyRotX(effect->rot.x, matrix, matrix);
- Mtx44_Translate(matrix,matrix,effect->pos);
+ Mtx44_Translate_ByValue(matrix,matrix,effect->pos);
  DbgScene_CopyMatrix3x4Transpose(effect->slot.mtx,matrix);
  if(FinalLapCoinJump_CheckActiveForObject(effect->driver)) effect->slot.visible=0;
  else effect->slot.visible=1;
@@ -438,7 +430,7 @@ void Effect_TwoChildPlace_AndForward_E4(DrawEffect *effect, const Vec *position,
                 group->children[i]->slot.visible = 1;
             }
         } }
-        Effect_SparkSpray_PlaceChildren(group->children[2], *position, scale, alpha);
+        Effect_SparkSpray_PlaceChildren_ByValue(group->children[2], *position, scale, alpha);
     }
 }
 
@@ -480,7 +472,7 @@ void Effect_BuildYawPitchScaleMtx_48(DrawEffect *effect, const Vec *position, fl
         Matrix4_PreMultiplyRotY(effect->param[0], matrix, matrix);
         Matrix4_PreMultiplyRotX(0.5235987f, matrix, matrix);
         Matrix4_PreMultiplyRotY(yaw, matrix, matrix);
-        Mtx44_Translate(matrix, matrix, effect->pos);
+        Mtx44_Translate_ByValue(matrix, matrix, effect->pos);
         DbgScene_CopyMatrix3x4Transpose(effect->slot.mtx, matrix);
     }
 }

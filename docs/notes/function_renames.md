@@ -304,6 +304,12 @@ FlowPanel_Close	Close__9FlowPanelFv
 FlowPanel_SetLayer	SetLayer__9FlowPanelFi
 FlowPanel_SetPos	SetPos__9FlowPanelFff
 FlowPanel_SetText	SetText__9FlowPanelFPCci
+ItemDisplay_Stop	Stop__11ItemDisplayFv
+ItemDisplay_Hide	Hide__11ItemDisplayFv
+ItemDisplay_Start	Start__11ItemDisplayFi
+ItemDisplay_Draw	Draw__11ItemDisplayFv
+ItemDisplay_Update	Update__11ItemDisplayFv
+NamCamImage_Draw	Draw__11NamCamImageFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -888,3 +894,12 @@ Offset- or number-style names left alone, and why:
   (its header include/game/auto_ONKARTHIT_block.h is include/game/car.h).
   The unit compiles as C++ by default now; `#pragma cplusplus off` keeps the
   Vec3.h include, CarObject_FrameUpdate and the tail in C.
+- 12-23, lane 1, host fixes for files with a port patch (no renames; the patches for these
+  spots can go at the next sync): RivalRun.cpp drops the second extern "C" declaration of the
+  g_rivalAi* floats and closes its last extern "C" block only under __MWERKS__ (as it opens);
+  kartmove/KartMovement.cpp drops the extern "C" redeclarations of g_suspParams,
+  lbl_806D96D0/96D4/973C; CardCreate_Page.cpp puts CardRwStatus_DrawUnlinked's declaration
+  inside the C region; DrawEffectCoinFx.c declares Item_Probe{Forward,Lateral}GroundPitch,
+  Mtx44_Translate and Effect_SparkSpray_PlaceChildren by address, as defined, and calls them
+  through *_ByValue inline wrappers on every compiler; KartItem.cpp declares
+  ItemObject_SetDirection by value on every compiler (the definition takes it by value).

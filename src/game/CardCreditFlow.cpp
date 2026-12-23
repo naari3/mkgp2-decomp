@@ -1,3 +1,4 @@
+#include "game/ItemDisplay.h"
 #include "game/CardCreditFlowPrivate.h"
 #include "game/ChoicePanelInline.h"
 #include "game/shared_param_table.h"
@@ -160,7 +161,7 @@ void clMnCardRenew::Update() {
             if((unsigned char)g_playerData.legacyCard==0) { this->slot=3; this->text->Close(); clFlowKart_SetupTextLayout(this->text,8); }
             else { this->slot=4; this->text->Close(); clFlowKart_SetupTextLayout(this->text,12); }
         }
-        ItemDisplay_Start(ItemDisplay_GetOrCreate(),0x1ad6); CreditMgr_SetActiveSlot(this->slot);
+        ItemDisplay_GetOrCreate()->Start(0x1ad6); CreditMgr_SetActiveSlot(this->slot);
         this->fader.p->Set(0,g_cardRenewFadeLength,(short)g_cardRenewFadeLength); this->state=1; break;
     case 1:
         if(this->text->state==0) {

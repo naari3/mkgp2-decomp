@@ -1516,9 +1516,8 @@ KartMovement::~KartMovement() {}
 extern "C" {
 extern int g_gameMode;
 #include "game/types/SuspParam.h"
-extern SuspParam g_suspParams[2];
-extern const float lbl_806D96D0, lbl_806D96D4;
-extern const float lbl_806D971C, lbl_806D97CC, lbl_806D97D0, lbl_806D973C, lbl_806D9728;
+/* g_suspParams, lbl_806D96D0/96D4 and lbl_806D973C are declared above. */
+extern const float lbl_806D971C, lbl_806D97CC, lbl_806D97D0, lbl_806D9728;
 extern const double lbl_806D96F0;
 }
 
