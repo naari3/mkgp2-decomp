@@ -236,7 +236,7 @@ inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
     t = Saturate_Double(0.05f + t, 0.0f, 1.0f);
     if (timer <= 0) {
         owner->kart->SetMaxFallSpeed(14.0f);
-        ((CarObject *)owner->kart)->physicsOn = 1;
+        owner->kart->physicsOn = 1;
         return;
     }
     start.v[12] = pos.x;
@@ -297,7 +297,7 @@ extern "C" int ItemEffect_BossGrab(C7ItemOwners *owners, const FxMatrix *pose,
     y=spin->start.v[13];
     x=spin->start.v[12];
     spin->pos.x=x; spin->pos.y=y; spin->pos.z=z;
-    ((unsigned char *)spin->owner->kart)[0xD4] = 0;
+    spin->owner->kart->physicsOn = 0;
     spin->armed = flags;
     ItemEffectBus_OrMask(spin->owner->kart->GetDriver()->itemBus, 0x20000000000ULL);
     return 1;
@@ -344,7 +344,7 @@ void nsCarBodyDamage::clTractorBeamDamage::Init()
     KeyframeMtx_Identity(&mtx, zero, one);
     timer = 0;
     owner->kart->SetMaxFallSpeed(35.0f);
-    ((unsigned char *)owner->kart)[0xD4] = 1;
+    owner->kart->physicsOn = 1;
     ItemEffectBus_ClearMask(owner->kart->GetDriver()->itemBus, 0x20000000000ULL);
     armed = 0;
 }
@@ -608,7 +608,7 @@ extern "C" int ItemEffect_TornadoLift(C7ItemOwners *owners, const FxMatrix *pose
     st->base.x = x;
     st->base.y = y;
     st->base.z = z;
-    ((unsigned char *)st->owner->kart)[0xD4] = 0;
+    st->owner->kart->physicsOn = 0;
     return 1;
 }
 
@@ -656,7 +656,7 @@ void nsCarBodyDamage::clTornadoDamage::Init()
     QuakeMtx_Identity(&mtx, zero, one);
     timer = 0;
     owner->kart->SetMaxFallSpeed(35.0f);
-    ((unsigned char *)owner->kart)[0xD4] = 1;
+    owner->kart->physicsOn = 1;
 }
 
 /* 0x80053D80..0x80053E68 (was ItemEffectDamp_TryArm.cpp) */
@@ -970,7 +970,7 @@ bool nsCarBodyDamage::clTornadoDamage::Tick() {
     }
     if (timer <= 0 && count++ > 3) {
         owner->kart->SetMaxFallSpeed(14.0f);
-        ((CarObject *)owner->kart)->physicsOn = 1;
+        owner->kart->physicsOn = 1;
         if (count > 6) {
             bool landed = owner->IsLanded();
             if (!landed) {

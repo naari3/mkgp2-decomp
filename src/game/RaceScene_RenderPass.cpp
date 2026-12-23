@@ -416,8 +416,8 @@ clGameSingle::clGameSingle()
     GetStartPosition(g_playerKartSlot, &startX, 0, &startY);
     g_carObjects[0] = new clCarObject(GetDisplayBufferIndex(), GetKartSlotCharId(g_playerKartSlot), startX, startY, GetCourseStartYaw(), CcClass_Get(), KartVariant_Get(), 1, -1, 1, 0);
     {
-        char *render = (char *)g_carObjects[0]->GetDriver();
-        *(int *)(render + 0x238) = 1;
+        KartDriver *render = g_carObjects[0]->GetDriver();
+        render->effectsEnabled = 1;
     }
     KartItem_SetPlayerName(g_carObjects[0]->GetDriver(), (unsigned short *)&g_playerData);
     VoiceSystem_BindKartCarObject(g_playerKartSlot, g_carObjects[0]);
