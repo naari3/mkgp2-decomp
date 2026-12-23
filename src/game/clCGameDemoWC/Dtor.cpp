@@ -6,9 +6,9 @@
 extern "C" {
 const char *g_challengeMapWCFile = "WC_challenge_map.dat";
 const char *g_challengeDemoWCPlayerJoint = "challenge_demo_player_set_joint";
-void KartItem_CancelAndQueueDefault(DemoDriver *);
-void SetAnimWallHitA(DemoDriver *);
-void SetAnimWallHitB(DemoDriver *);
+void KartItem_CancelAndQueueDefault(KartDriver *);
+void SetAnimWallHitA(KartDriver *);
+void SetAnimWallHitB(KartDriver *);
 }
 #include "game/types/clWCBlossom.h"
 #include "game/types/clCGameDemoWC.h"
@@ -86,7 +86,7 @@ int clCGameDemoWC::Update()
     Vec3_Subtract(&current, &previous, &delta);
     distance = (-1.0f) * Vec3_Magnitude(&delta);
     if (0.0f <= g_demoWCEventFrames[this->event] && g_demoWCEventFrames[this->event] <= this->frame) {
-        DemoDriver *driver = this->driver;
+        KartDriver *driver = this->driver;
         switch (g_demoWCEventActions[this->event]) {
         case 0: KartItem_CancelAndQueueDefault(driver); break;
         case 1: SetAnimWallHitB(driver); break;
@@ -148,7 +148,7 @@ clCGameDemoWC::~clCGameDemoWC()
     Object_DtorWithGXSync(normal, 1);
     delete blossom;
     delete tornado;
-    KartDriver_Dtor(driver, 1);
+    delete driver;
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();
     ClRomTable_PurgeAll();

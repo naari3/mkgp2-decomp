@@ -5723,9 +5723,10 @@ the C++ conversion first.
   call passes them without clrlwi), AISystem and KartDriver (lane 2;
   KartDriver_Dtor keeps its C name because clFlowKart_Init.c calls it, and
   each C++ unit that writes `delete` maps __dt__10KartDriverFv to it in the
-  rename json; only clCGameKP does so far: the demo scenes hold a
-  `DemoDriver *` (a derived helper), so `delete` there runs DemoDriver's
-  implicit destructor (__dt(p,0) + operator delete, 28 bytes longer), and in
+  rename json: clCGameKP and the demo scenes (their `driver` was typed as
+  the derived helper `DemoDriver *`, whose implicit destructor made
+  `delete` emit __dt(p,0) + operator delete, 28 bytes longer; it is
+  `KartDriver *` now and DemoDriver is only used for `new`). In
   clCSSceneAttract `delete drivers[i]` is 4 bytes shorter than the call, as
   in clFlowItem). Left: the clCSSceneAttract lists (lane 2's
   units), CourseEnvironment_Dtor (view type), LGuard_dtor, clModelMgr_Delete.

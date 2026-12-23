@@ -4,7 +4,7 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-struct DemoDriver;
+struct KartDriver;
 struct ISESlot;
 struct KartDriver;
 struct Vec;
@@ -39,8 +39,8 @@ void KartMovement_ResetOnGoal(void *);
 void KartMovement_ResetOnTimeout(void *);
 void KartReaction_Rear(void *obj);
 void RenderObj_ItemStateMachine_Timed(void *, void *, float, float);
-unsigned char RenderObj_UseItem(struct DemoDriver *driver, unsigned char a, unsigned char b);
-void SetAnimSpin(struct DemoDriver *d);
+unsigned char RenderObj_UseItem(struct KartDriver *driver, unsigned char a, unsigned char b);
+void SetAnimSpin(struct KartDriver *d);
 void SetAnimWallHitA(struct KartDriver *);
 void SetAnimWallHitB(struct KartDriver *);
 
