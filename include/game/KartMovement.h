@@ -135,6 +135,11 @@ typedef struct KartMovement {
     KartMovement(int, void *, struct KartAudioChannel *, float, float, float);
     ~KartMovement();
 #endif
+#ifdef __cplusplus
+    void SetMatrix(float *m);
+    void SetRotation(float *m);
+    void OrientFromCorners();
+#endif
 } KartMovement;
 
 typedef char KartMovementSizeCheck[(sizeof(KartMovement) == 0x324) ? 1 : -1];

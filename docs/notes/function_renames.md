@@ -455,6 +455,9 @@ PathFollower_Update	Update__12PathFollowerFv
 PhysicsState_GetPath	GetPath__19clEnemyRunInterfaceFv
 PhysicsState_GetWaypointIndex	GetWaypointIndex__19clEnemyRunInterfaceCFv
 EnemyRun_PickRunChance	PickRunChance__19clEnemyRunInterfaceFv
+KartMovement_SetMatrix	SetMatrix__12KartMovementFPf
+KartMovement_SetRotation	SetRotation__12KartMovementFPf
+KartMovement_OrientFromCorners	OrientFromCorners__12KartMovementFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)

@@ -354,8 +354,7 @@ extern void WarpZone_CalcExitPosition(void *mgr, int zone, float *ox, float *oy,
 extern int WarpZone_FindContaining(void *mgr, float x, float y, float z);
 extern void __unexpected();
 extern void __dt__15CollisionObjectFv(void *, int);
-extern void KartMovement_SetMatrix(void *, float *);
-extern void KartMovement_SetRotation(void *, float *); /* ForwardToCarMovement_8019a6a4 forwards its own second argument (r4 is left alone) */
+/* ForwardToCarMovement_8019a6a4 forwards its own second argument to KartMovement::SetRotation (r4 is left alone) */
 extern float KartMovement_GetWheelDrop(void *movement, int wheel);
 extern unsigned char KartMovement_TryJump(void *mv, float f);
 extern void KartMovement_PitchUpAndLift(void *, float, float, float);
@@ -2878,7 +2877,7 @@ static inline void CmuMainBody(clCarObject *self, void *arg) {
             PfsVecNormalize(&axis);
             CmuRotateByAxis(&a2, &b, t, row, &axis);
 
-            KartMovement_SetRotation(self->movement.p, a2.f);
+            self->movement.p->SetRotation(a2.f);
 
         }
         break;
@@ -3440,11 +3439,11 @@ void clCarObject::SetPosition(void *pos) { /* 0x8004F640 size:0x28 CarObject_Set
 }
 
 void clCarObject::SetMatrix(float *mtx) const { /* 0x8004F668 size:0x24 CarObject_SetMatrix */
-    KartMovement_SetMatrix(movement.get(), mtx);
+    movement.get()->SetMatrix(mtx);
 }
 
 void clCarObject::SetRotation(float *m) const { /* 0x8004F68C size:0x24 CarObject_SetRotation */
-    KartMovement_SetRotation(movement.get(), m);
+    movement.get()->SetRotation(m);
 }
 
 void clCarObject::OnFallOff() { /* 0x8004F6B0 size:0x1A8  KartItem_OnFallOffOrDeath */
