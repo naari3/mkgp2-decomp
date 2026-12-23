@@ -72,6 +72,7 @@ void PreviewModel_Queue(clCSModel *, int);
 #include "game/types/clCSPartsYNWindow.h"
 #include "game/types/clCSPartsMsgWindow.h"
 #include "game/types/clCSPartsTARanking.h"
+extern "C" void *AllocArray(unsigned long n);
 
 #include "game/types/clCSModel.h"
 #include "game/SpriteHandle.h"

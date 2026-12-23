@@ -6202,6 +6202,18 @@ between this file's and `<deque>`'s functions, as the stand-in header's
 did). Every unit that parses SteerMgr.h has to be an MSL unit;
 ThinkBoxCreate.cpp became one with no other change.
 
+The time attack ranking panel was the same case: MenuNodeVector.h's
+PtrVector, ScopedPtr and exception classes are `std::vector<T *>` (the
+`__vector_pod<unsigned long>` specialisation: `at` 0xD0 bytes, `insert` 0x478),
+`std::auto_ptr` and `<stdexcept>`. With the real headers
+clCSPartsTARanking.cpp emits the same four out-of-line functions after its
+own (~auto_ptr 0x98, ~vector 0x64, at, ~out_of_range 0x90); the other weak
+copies (insert, ~length_error, the string's reference count) are dropped at
+link time as in clCSSceneAccoladeTA.cpp, whose key list was the model for
+the renames. A unit that declared `memcpy` itself has to include
+`<string.h>` instead once it is an MSL unit (the port has no `<cstring>` or
+`<stdexcept>` shim, and `<vector>` brings the exception classes anyway).
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,

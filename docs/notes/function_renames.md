@@ -1323,6 +1323,18 @@ ThinkBoxCreate.cpp is an MSL unit now (it parses SteerMgr.h).
 | --- | --- |
 | `__dt__NNSteerPtr<T>Fv` (11 symbols, 0x801E3A90..0x801E40C0) | `__dt__Q23stdNNauto_ptr<T>Fv` |
 
+## MenuNodeVector.h is gone (12-23, fable thread)
+
+include/game/types/MenuNodeVector.h (stand-ins for std::vector, std::auto_ptr
+and std::out_of_range) is removed. clCSPartsTARanking.h includes `<vector>`,
+`<memory>`; its members are `std::vector<nsMenuUtil::clMenuNode *> vec`
+and `std::auto_ptr<Cursor> cursor`. clCSPartsTARanking.cpp and
+clCSSceneTest.cpp are MSL units; the first reads the cursor with `.get()` and
+walks the rows with `begin()`/`end()`, the second declares AllocArray itself.
+Symbol names in symbols.txt are unchanged (PtrVec_At, PtrVec_InsertFill,
+`__dt__18ScopedPtr<6Cursor>Fv`, `__dt__38PtrVector<...>Fv`); the unit's keys in
+tools/extab_user_renames.json map the MSL names to them.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
