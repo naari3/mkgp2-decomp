@@ -189,7 +189,7 @@ void SoundChannels_ClearAll();
 void ItemObjectManager_Init();
 void CourseObjectManager_Init();
 void* GetRaceContextPtr();
-void RankingTable_Init(void*);
+#include "game/RaceContext.h"
 void* GetCourseBgmEntry();
 void SoundDriver_GetOrCreate(void*);
 #include "game/CoinSystem.h"

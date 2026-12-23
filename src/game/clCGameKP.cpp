@@ -83,7 +83,7 @@ extern class clInputInterface *InputMgr_GetPlayer(void *, int);
 extern unsigned char Input_IsItemButtonPressed(unsigned int);
 extern unsigned char IsCardValid(void);
 extern unsigned char IsRaceStarted(void);
-extern void ItemObjectManager_PerFrameUpdate(void *);
+#include "game/RaceContext.h"
 extern void ItemObjectManager_Update(void);
 #include "game/LakituStart.h"
 #include "game/MiniGame.h"
@@ -144,7 +144,6 @@ extern unsigned char Contains__10ZoneVolumeFP4Vec3(void *, Vec3 *);
 extern void ClRomTable_PurgeAll(void);
 extern void ItemObjectManager_Reset(void);
 extern void MemoryManager_TimedFree(void *);
-extern void RankingTable_Init(void *);
 extern void SceneDrawList_Reset(void);
 #include "game/BootDispatcher.h"
 extern void SetPlayerCarObject(void *);

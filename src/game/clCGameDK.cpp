@@ -214,7 +214,7 @@ struct IconSet {
 
 extern "C" {
 Vec3 g_nokoNokoCamEye, g_nokoNokoCamInterest;
-void ItemObjectManager_PerFrameUpdate(void *);
+#include "game/RaceContext.h"
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);
 float (*KartDriver_GetKartRootMtx(void *))[4];

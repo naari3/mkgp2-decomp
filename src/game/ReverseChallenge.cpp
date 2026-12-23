@@ -22,7 +22,7 @@ extern "C" {
 extern void ClRomTable_PurgeAll();
 extern void ItemObjectManager_Reset();
 #include "game/MemoryManager_Alloc.h"
-extern void RankingTable_Init(void *);
+#include "game/RaceContext.h"
 extern void SceneDrawList_Reset();
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();

@@ -196,7 +196,7 @@ void ChallengeGoalCamera_Update(void *cam, void *scene, void *mtx);
 void *GetInputManager(void);
 void HUD_FrameUpdate(void *hud);
 clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
-void ItemObjectManager_PerFrameUpdate(void *);
+#include "game/RaceContext.h"
 BiribiriMtx *KartDriver_GetKartRootMtx(void *obj);
 void KartItem_CancelActiveEffect(void *car);
 float KartItem_GetCurrentSpeedWithBonus(void *car);
@@ -511,7 +511,6 @@ C_REGION_BEGIN
 extern void ClRomTable_PurgeAll();
 #include "game/MemoryManager_Alloc.h"
 extern void Object_DtorWithGXSync(void *, int);
-extern void RankingTable_Init(void *);
 extern void SceneDrawList_Reset();
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"

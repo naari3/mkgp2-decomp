@@ -98,7 +98,7 @@ extern void ChallengeGoalCamera_Update(void *cam, void *cobj, float (*mtx)[4]);
 extern void *GetInputManager(void);
 extern void HUD_FrameUpdate(void *hud);
 extern InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
-extern void ItemObjectManager_PerFrameUpdate(void *);
+#include "game/RaceContext.h"
 extern void ItemObjectManager_Update(void);
 extern float (*KartDriver_GetKartRootMtx(void *drv))[4];
 extern void KartMovement_ResetOnGoal(void *drv);

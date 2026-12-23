@@ -76,7 +76,7 @@ void HSD_StateInvalidate(int);
 
 /* Update */
 void *GetRaceContextPtr();
-void ItemObjectManager_PerFrameUpdate(void *);
+#include "game/RaceContext.h"
 void *GetInputManager();
 InputPlayer *InputMgr_GetPlayer(void *, int);
 unsigned char IsRaceStarted();

@@ -72,7 +72,7 @@ void *GetCourseDataPtr(void);
 struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 void ProcessSystemTick(int arg);
 void *GetRaceContextPtr(void);
-void RankingTable_Init(void *);
+#include "game/RaceContext.h"
 #include "game/clItemBoxManager.h"
 int GetKartStartSlot(int);
 void GetStartPosition(int idx, float *x, float *y, float *z);
@@ -648,7 +648,6 @@ extern WeatherSystem *g_weatherSystem;
 extern VObj *g_screenEffect;
 extern const float g_jumpDistanceHudPos[14];
 void *GetRaceContextPtr();
-void ItemObjectManager_PerFrameUpdate(void *);
 
 void ItemSelectChildSprite_Update(void *, unsigned char);
 void JumpDistanceMode_HandlePhysics(clCGameDN *);
