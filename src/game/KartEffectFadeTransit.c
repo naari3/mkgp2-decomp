@@ -31,12 +31,12 @@ void KartEffectFadeTransit_Tick(KartEffectFadeTransit *self)
         limit = 8.0f / 60.0f;
         self->elapsed += 1.0f / 60.0f;
         if (self->elapsed <= limit) {
-            ShadowBillboard_SetField0xA4(
+            ShadowBillboard_SetHeightOffset(
                 self->shadow,
                 -3.0f * ((limit - self->elapsed) / limit));
         }
         if (self->elapsed >= self->duration) {
-            ShadowBillboard_SetField0xA4(self->shadow, 0.0f);
+            ShadowBillboard_SetHeightOffset(self->shadow, 0.0f);
             Clear(self);
 
             owner = self->kart;
@@ -60,7 +60,7 @@ unsigned char KartItem_Stub_Returns0(void)
 extern void *g_screenEffect;
 extern void ShadowBillboard_BeginBoostScale(void *);
 #include "game/TransitionEffect.h"
-extern void ShadowBillboard_SetField0xA4(void *, float);
+extern void ShadowBillboard_SetHeightOffset(void *, float);
 
 static inline void kart_set_level(KartMovement *kart, int level, float minTimer) {
     if (level >= 0 && level < kart->numSpeedCurves) {
@@ -91,7 +91,7 @@ void SpeedBoost_Apply(KartEffectFadeTransit *boost, int level, float duration) {
         ShadowBillboard_BeginBoostScale(boost->shadow);
         if (boost->isPlayer == 1) {
             CameraEffect_Apply(camera_effect(), 0.25f, 4);
-            ShadowBillboard_SetField0xA4(boost->shadow, -3.0f);
+            ShadowBillboard_SetHeightOffset(boost->shadow, -3.0f);
         }
     }
 }
