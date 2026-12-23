@@ -183,7 +183,6 @@ void TexMgr_SetScale(void *t, float sx, float sy);
 void TexMgr_SetPos(void *t, float x, float y);
 extern void JObj_Hide();
 void clNormal3D_Exec(void *o);
-void CourseEnvironment_Dtor(void *p, int flag);
 void KartDriver_Dtor(void *p, int flag);
 void SetActiveCamera(void *cam, int a);
 void TireEffect_ResetSpin(void *e, float a, float b);
@@ -198,7 +197,6 @@ void SetCourseScene3D(void *s);
 void VfxSlotMgr_Shutdown(void);
 void PreviewModel_FreeLists(void);
 extern struct VObj *g_drawManager;
-void CourseEnvironment_RenderObjects_Timed(void *env);
 void DrawEffect_TickAndCull(void);
 void HSD_LObjDeleteCurrentAll(int a);
 void ItemObjectManager_Render(void);
@@ -209,7 +207,6 @@ void KartItem_EndRenderOverride(void *e);
 void KartItem_FlushRenderIfReady(void *e);
 void LObjList_ApplyForCObj(void *l);
 void Object_RenderJObjTree(void *j, int mask);
-void CourseEnvironment_RenderSubsystemPass2_Timed(void *env);
 void TornadoEffect_SubmitRender(void *e);
 void TransparentDraw_SortAndDispatch(void);
 void clDrawMan_Buckets_Dispatch(VObj *dm);
@@ -221,7 +218,6 @@ void HSD_TObjClearReflectionOffset(void);
 float BuildOrientationFromYaw(float yaw);
 void CObj_GetInterest(void *cam, void *out);
 void CObj_GetEyePosition(void *cam, void *out);
-void CourseEnvironment_UpdateAndCullZones_Timed(void *env);
 void *DrawEffect_SpawnByType(unsigned char type);
 void HSD_JObjSetupMatrixSub(void *jobj);
 void ItemEffectBus_SnapshotAndFullReset(void *bus);
@@ -252,8 +248,6 @@ extern void VfxSlotMgr_Update(struct VfxVec *, struct VfxVec *);
 #endif
 void __assert(char *file, int line, char *expr);
 float Vec3_DistanceSqrt(void *a, void *b);
-void clCSModel_SetScale(void *p, float x, float y, float z);
-void clCSModel_SetScreenPos(void *p, float x, float y);
 void PreviewModel_Queue(void *p, int layer);
 VoiceClip *VoiceClip_Get(int id);
 extern unsigned int g_pcbSyncReady;
@@ -349,14 +343,14 @@ struct VObjPair {
             int k;
             for (k = 0; k < 5; k++) {
                 if (on[k] && pos[k].x > 0.0f) {
-                    clCSModel_SetScreenPos(b, pos[k].x, pos[k].y);
-                    clCSModel_SetScale(b, scale[k].x, scale[k].y, scale[k].x);
+                    b->SetScreenPos(pos[k].x, pos[k].y);
+                    b->SetScale(scale[k].x, scale[k].y, scale[k].x);
                     b->Draw();
                 }
             }
             if (aOn) {
-                clCSModel_SetScreenPos(a, aPos.x, aPos.y);
-                clCSModel_SetScale(a, aScale.x, aScale.y, aScale.x);
+                a->SetScreenPos(aPos.x, aPos.y);
+                a->SetScale(aScale.x, aScale.y, aScale.x);
                 a->Draw();
             }
         }
@@ -1296,11 +1290,7 @@ static inline void CamAnim_Tick(CourseCamAnim *c) {
     }
 }
 
-class RaceInputManager {
-public:
-    char data[0x37C];
-    RaceInputManager();
-};
+#include "game/types/CourseEnvironment.h"
 
 class RaceCamera {
 public:
@@ -1324,7 +1314,7 @@ public:
     char pad12[2];
     int cardSlot;
     int scriptIdx;
-    void *env;
+    CourseEnvironment *env;
     VObj *camera;
     HsdObj *lights;
     RaceCam *objs[21];
@@ -1759,7 +1749,7 @@ inline void clCSPartsExplain::Draw() {
             CoinRows_DrawTimed();
         }
         if (this->t >= 300.0f && this->t < 600.0f) {
-            EffectHandle_Draw(this->marker);
+            ((HomingMarker *)this->marker)->Draw();
         }
         this->cam->Render();
     }
@@ -2940,7 +2930,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
     g_cupId = 8;
     g_longRoundFlag = 1;
     g_courseVariantIdx = 0;
-    env = new RaceInputManager;
+    env = new CourseEnvironment;
     lights = (HsdObj *)HSD_LObjLoadDesc(GetCourseDataPtr());
     camera = (VObj *)new RaceCamera (1000.0f, 0.1f, 0x200, 0x200, lights);
     SetActiveCamera(0, (int)camera);
@@ -3214,7 +3204,7 @@ void clCSPartsSales2::Update() {
         }
     }
     if (this->objs[this->mode] != 0 && this->env != 0) {
-        CourseEnvironment_UpdateAndCullZones_Timed(this->env);
+        this->env->UpdateAndCullZones_Timed();
     }
     {
         VfxVec eye = *(const VfxVec *)&kSales2CamEye;
@@ -3265,12 +3255,12 @@ void clCSPartsSales2::Update() {
             }
         }
         s *= 0.01f;
-        clCSModel_SetScreenPos(this->coin, x, y);
+        this->coin->SetScreenPos(x, y);
         this->coin->SetPos(0.0f, -0.16f, 0.0f);
         this->coin->SetRotation(0.0f, rot, 0.0f);
         {
             float k = 0.02f;
-            clCSModel_SetScale(this->coin, s * k, s * k, s * k);
+            this->coin->SetScale(s * k, s * k, s * k);
         }
         this->coin->SetAlpha(1.0f);
         this->coin->Exec();
@@ -3290,8 +3280,8 @@ void clCSPartsSales2::Draw() {
             }
             ((clACamera *)this->objs[this->mode])->DebugFlush();
             if (this->env != 0 && g_salesPages[this->mode].env) {
-                CourseEnvironment_RenderObjects_Timed(this->env);
-                CourseEnvironment_RenderSubsystemPass2_Timed(this->env);
+                this->env->RenderObjects_Timed();
+                this->env->RenderSubsystemPass2_Timed();
             }
             wave = 0;
             if (this->mode == 0x11) {
@@ -3408,7 +3398,7 @@ clCSPartsSales2::~clCSPartsSales2() {
         clStream_stop(this->cardSlot);
     }
     if (this->env != 0) {
-        CourseEnvironment_Dtor(this->env, 1);
+        delete this->env;
     }
     g_raceCamera = 0;
     SetActiveCamera(0, 0);
@@ -3494,7 +3484,7 @@ extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg) 
     }
     case 6:
         if (self->env != 0) {
-            CourseEnvironment_Dtor(self->env, 1);
+            delete self->env;
         }
         self->env = 0;
         g_raceCamera = 0;

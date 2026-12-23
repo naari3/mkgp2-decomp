@@ -28,7 +28,7 @@ struct clCSPartsPlatform : clCSPartsInerface {
     virtual void Start();
     virtual void Update();
     virtual void Render();
-    int IsDone();
+    bool IsDone();
     unsigned char Spawn(int slot, int kind);
 };
 

@@ -637,10 +637,10 @@ void clGetCoinLine::Draw() {
         SpriteAnim_Draw(spr.get());
         SpriteHandle_DrawSingleLayer(1);
         if (model != 0) {
-            clCSModel_SetScreenPos(model, x - 285.0f, 23.0f + y);
+            model->SetScreenPos(x - 285.0f, 23.0f + y);
             model->SetPos(0.0f, 0.0f, (-2.0f));
             model->SetRotation(0.0f, 0.017453292f * rot, 0.0f);
-            clCSModel_SetScale(model, 0.015f, 0.015f, 0.015f);
+            model->SetScale(0.015f, 0.015f, 0.015f);
             model->Draw();
         }
         Layout(y);
@@ -796,7 +796,7 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
         hasPerfect = 1;
     }
     model->SetRotation(0.017453292f * kOrigin[0], 0.017453292f * kOrigin[1], 0.017453292f * kOrigin[2]);
-    clCSModel_SetScale(model, 0.005f, 0.005f, 0.005f);
+    model->SetScale(0.005f, 0.005f, 0.005f);
     model->SetAlpha(1.0f);
     model->SetScreenScale(0.0f, 1.0f);
     FadeObj *fill = new FilterNode;
@@ -1517,7 +1517,7 @@ void clCSSceneCoinMilage::Draw() {
     if (state == 1) {
         for (int i = 0; i < numCoins; i++) {
             model->SetPos(0.0f, 0.0f, coins[i].z);
-            clCSModel_SetScreenPos(model, coins[i].x, coins[i].y);
+            model->SetScreenPos(coins[i].x, coins[i].y);
             model->SetRotation(0.0f, 0.017453292f * coins[i].rot, 0.0f);
             model->Draw();
         }
@@ -1897,11 +1897,11 @@ void ItemWnd::Setup(int n, MilageItem *e) {
             }
             kart = new clCSModel((void *)ItemRes_LookupByKey_Thunk(itemId), 1);
             kart->SetScreenScale(0.0f, 1.0f);
-            clCSModel_SetScreenPos(kart, 200.0f, 262.0f);
+            kart->SetScreenPos(200.0f, 262.0f);
             kart->SetPos(0.02f * pose->pos[0], 0.02f * pose->pos[1], 0.02f * pose->pos[2]);
             kart->SetRotation(0.017453292f * pose->rot[0], 0.017453292f * pose->rot[1], 0.017453292f * pose->rot[2]);
             float s = 0.02f * pose->scale;
-            clCSModel_SetScale(kart, s, s, s);
+            kart->SetScale(s, s, s);
             TextSprite tmp;
             tmp.font = 0;
             TexMgr_SetTexture(&tmp, Item_GetLocalizedName(itemId));

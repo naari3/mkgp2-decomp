@@ -98,7 +98,6 @@ void VfxSlotMgr_Shutdown(void);
 void __destroy_arr(void *block, void *dtor, unsigned long size, unsigned long count);
 void __dt__7ResCtrlFv(void);
 extern void *__vt__9clCGameDK[];
-extern void WeatherSystem_Init();
 extern void __construct_array();
 extern unsigned int ResCtrl_Init[];
 extern void *__vt__15clCGameCoinBase[];
@@ -572,7 +571,7 @@ int clCGameDK::Update()
     }
     Fog_UpdateFromCourseScene3D();
     LakituStart_UpdateCountdown(lakitu);
-    CourseEnvironment_UpdateAndCullZones_Timed(this->input);
+    this->input->UpdateAndCullZones_Timed();
     water->Update();
 
     mtx = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(car));
@@ -695,7 +694,7 @@ int clCGameDK::Update()
         }
     }
     if (g_weatherSystem != 0) {
-        WeatherSystem_Update(g_weatherSystem);
+        g_weatherSystem->Update();
     }
     return -2;
 }
@@ -713,17 +712,17 @@ void clCGameDK::Draw()
         SceneFog_Apply();
         KartItem_RenderPipelinedWithEffects(car, 0);
         Object_RenderJObjIfWithinRange(lakitu);
-        CourseEnvironment_RenderObjects_Timed(input);
+        input->RenderObjects_Timed();
         NokoNoko_Render();
         shots->Draw();
         clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
-        CourseEnvironment_RenderSubsystemPass2_Timed(input);
+        input->RenderSubsystemPass2_Timed();
         ItemObjectManager_Render();
         water->Draw();
         DrawEffect_TickAndCull();
         clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
         clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
-        CourseEnvironment_RenderSubsystemPass4_Timed(input);
+        input->RenderSubsystemPass4_Timed();
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
         hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);

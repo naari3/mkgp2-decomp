@@ -1,6 +1,7 @@
 /* Small card/backup queries, 0x80169DF0..0x80169E34: whether a card sits in
  * the reader, and two fields of the backup data (card reader/writer present,
  * region). */
+extern "C" {
 #include "game/types/BackupData.h"
 #include "game/misc3d/Backup_Region.h"
 
@@ -18,3 +19,4 @@ unsigned char Backup_IsCardRwAvailable(void) {
 int Backup_GetRegion(void) {
     return g_backupData.region;
 }
+} /* extern "C" */

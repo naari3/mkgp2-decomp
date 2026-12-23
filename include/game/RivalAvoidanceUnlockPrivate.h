@@ -2,7 +2,6 @@
 #define GAME_RIVAL_AVOIDANCE_UNLOCK_PRIVATE_H
 #include "game/PhysicsCollisionPrivate.h"
 #include "game/types/AIPairRecord.h"
-#include "game/types/RivalAvoidanceState.h"
 #include "game/types/PathEntry.h"
 #include "game/types/RivalWaypoint.h"
 extern "C" float lbl_806DA4D8, lbl_806DA4DC;

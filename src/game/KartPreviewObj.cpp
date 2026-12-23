@@ -277,7 +277,7 @@ int KartPreview::Update(float target) {
 extern "C" {
 #endif
 
-/* The destructor (linked as KartPreview_dtor) deletes the kart, the tires,
+/* The destructor deletes the kart, the tires,
  * the driver and the part models. */
 
 #include "game/MemoryManager_Alloc.h"

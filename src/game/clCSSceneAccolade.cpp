@@ -39,8 +39,6 @@ extern int g_cupId;
 extern unsigned int TextManager_Dtor[];
 void *GetInputManager(void);
 class clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
-void clCSModel_SetScale(void *m, float x, float y, float z);
-void clCSModel_SetScreenPos(void *m, float x, float y);
 void TextRenderer_Draw(void *ctx, void *tm, int layer);
 void *TextRenderer_GetInstance(void);
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
@@ -55,7 +53,6 @@ extern void PreviewModel_RenderLayer(int i);
 extern unsigned char FaceEffect_GetSlotRes(int *a, int *b, int *c, int slot, int chara);
 extern unsigned char FaceEffect_GetRes(int *a, int *b, int *c, int slot, int chara, int special);
 extern unsigned char FaceEffect_IsEmblemId__Fi(int id);
-unsigned char clCSPartsPlatform_IsDone(void *p);
 int Item_GetIconSprite(int item, int a);
 int Item_GetTier(int item);
 float *ItemClass_GetColor(int a);
@@ -64,7 +61,6 @@ void TexMgr_SetScale(void *tm, float x, float y);
 const char *Item_GetLocalizedName(int item);
 extern const char *g_accoladeWinnerText[4];
 int Item_GetOverlayIcon(int item);
-void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
 const char *Item_GetLocalizedVariantText(int item, int line);
 #include "game/clRom.h"
@@ -115,7 +111,7 @@ struct ObjTrio {
     void SetColor(float a) {
         int i;
         for (i = 0; i < 3; i++) {
-            clCSModel_SetColor(objs[i], 2.0f, 2.0f, 2.0f, a);
+            objs[i]->SetColor(2.0f, 2.0f, 2.0f, a);
         }
     }
     void Apply() {
@@ -310,7 +306,7 @@ inline void GtSetPos(clCSModel *o, const GtVec &p, float k) {
 
 inline void GtSetScale(clCSModel *o, float s, float k) {
     float v = s * k;
-    clCSModel_SetScale(o, v, v, v);
+    o->SetScale(v, v, v);
 }
 
 inline ObjTrio::ObjTrio() {
@@ -325,11 +321,11 @@ inline ObjTrio::ObjTrio() {
     for (i = 0; i < 3; i++) {
         objs[i] = new clCSModel((void *)ItemRes_LookupByKey_Thunk(0x32), 1);
         objs[i]->SetScreenScale(0.0f, 1.0f);
-        clCSModel_SetScreenPos(objs[i], 114.0f, 358.0f);
+        objs[i]->SetScreenPos(114.0f, 358.0f);
         GtSetPos(objs[i], *pos, 0.02f);
         GtSetScale(objs[i], *scale, 0.02f);
         objs[i]->SetRotation(0.017453292f * (*rot).x, 0.017453292f * (*rot).y, 0.017453292f * (*rot).z);
-        clCSModel_SetColor(objs[i], 2.0f, 2.0f, 2.0f, 0.0f);
+        objs[i]->SetColor(2.0f, 2.0f, 2.0f, 0.0f);
         scale++;
         pos++;
         rot++;
@@ -345,9 +341,9 @@ inline ObjPair::ObjPair() {
     for (i = 0; i < 2; i++) {
         const GtVec &p = sPumpPairPos[i];
         objs[i]->SetScreenScale(0.0f, 1.0f);
-        clCSModel_SetScreenPos(objs[i], 114.0f, 358.0f);
+        objs[i]->SetScreenPos(114.0f, 358.0f);
         GtSetPos(objs[i], p, 0.02f);
-        clCSModel_SetScale(objs[i], 0.02f, 0.02f, 0.02f);
+        objs[i]->SetScale(0.02f, 0.02f, 0.02f);
         objs[i]->SetRotation(0.017453292f * sPumpPairRot.x, 0.017453292f * sPumpPairRot.y, 0.017453292f * sPumpPairRot.z);
     }
 }
@@ -453,11 +449,11 @@ TripleHolder::TripleHolder(int arg, float x, float y, float s) {
     for (i = 0; i < 3; i++) {
         c->parts[0] = new clCSModel((void *)ItemRes_LookupByKey_Thunk(0x32), 1);
         c->parts[0]->SetScreenScale(0.0f, 1.0f);
-        clCSModel_SetScreenPos(c->parts[0], x, y);
+        c->parts[0]->SetScreenPos(x, y);
         c->parts[0]->SetPos(pos->x * s, pos->y * s, pos->z * s);
-        clCSModel_SetScale(c->parts[0], *scale * s, *scale * s, *scale * s);
+        c->parts[0]->SetScale(*scale * s, *scale * s, *scale * s);
         c->parts[0]->SetRotation(k * rot->x, k * rot->y, k * rot->z);
-        clCSModel_SetColor(c->parts[0], 2.0f, 2.0f, 2.0f, 0.0f);
+        c->parts[0]->SetColor(2.0f, 2.0f, 2.0f, 0.0f);
         scale++;
         pos++;
         rot++;
@@ -484,7 +480,7 @@ extern "C" void ItemTrio_SetAlpha(TripleHolder *h, float a) {
     int i;
 
     for (i = 0; i < 3; i++) {
-        clCSModel_SetColor(h->parts[i], 2.0f, 2.0f, 2.0f, a);
+        h->parts[i]->SetColor(2.0f, 2.0f, 2.0f, a);
     }
 }
 PairHolder::PairHolder(int arg, float x, float y, float s) {
@@ -495,9 +491,9 @@ PairHolder::PairHolder(int arg, float x, float y, float s) {
     for (i = 0; i < 2; i++) {
         const GtVec &p = sPumpPairPos[i];
         parts[i]->SetScreenScale(0.0f, 1.0f);
-        clCSModel_SetScreenPos(parts[i], x, y);
+        parts[i]->SetScreenPos(x, y);
         GtSetPos(parts[i], p, s);
-        clCSModel_SetScale(parts[i], s, s, s);
+        parts[i]->SetScale(s, s, s);
         parts[i]->SetRotation(0.017453292f * sPumpPairRot.x, 0.017453292f * sPumpPairRot.y, 0.017453292f * sPumpPairRot.z);
     }
 }
@@ -661,15 +657,15 @@ clCSSceneAccolade::clCSSceneAccolade() { /* 0x8014C53C size:0x938 */
         } else {
             itemModel = new clCSModel((void *)ItemRes_LookupByKey_Thunk(item), 1);
             itemModel->SetScreenScale(0.0f, 1.0f);
-            clCSModel_SetScreenPos(itemModel, 114.0f, 358.0f);
+            itemModel->SetScreenPos(114.0f, 358.0f);
             itemModel->SetPos(0.02f * pose->pos[0], 0.02f * pose->pos[1], 0.02f * pose->pos[2]);
             itemModel->SetRotation(0.017453292f * pose->rot[0], 0.017453292f * pose->rot[1], 0.017453292f * pose->rot[2]);
             {
                 float s = 0.02f * pose->scale;
-                clCSModel_SetScale(itemModel, s, s, s);
+                itemModel->SetScale(s, s, s);
             }
             if (item == 0x81) {
-                clCSModel_SetColor(itemModel, 1.3f, 1.3f, 1.3f, 0.0f);
+                itemModel->SetColor(1.3f, 1.3f, 1.3f, 0.0f);
             }
         }
     }
@@ -886,7 +882,7 @@ void clCSSceneAccolade::Update() {
     case 2:
         self->resultStage->Update();
         self->resultStage->Draw();
-        if (clCSPartsPlatform_IsDone(self->platform) == 1) {
+        if (self->platform->IsDone() == 1) {
             self->state = 3;
             self->t = 0.0f;
         }

@@ -256,9 +256,9 @@ void clCSModel::Draw() {
     }
 }
 
-extern "C" void clCSModel_SetScreenPos(clCSModel *p, float x, float y) {
-    p->x = x;
-    p->y = y;
+void clCSModel::SetScreenPos(float x, float y) {
+    this->x = x;
+    this->y = y;
 }
 
 void clCSModel::SetPos(float x, float y, float z) {
@@ -267,9 +267,9 @@ void clCSModel::SetPos(float x, float y, float z) {
     }
 }
 
-extern "C" void clCSModel_SetScale(clCSModel *p, float x, float y, float z) {
-    if (p->model) {
-        Object_SetJObjScaleXYZ(p->model, x, y, z);
+void clCSModel::SetScale(float x, float y, float z) {
+    if (this->model) {
+        Object_SetJObjScaleXYZ(this->model, x, y, z);
     }
 }
 
@@ -281,18 +281,18 @@ void clCSModel::SetRotation(float rx, float ry, float rz) {
     }
 }
 
-extern "C" void clCSModel_SetRotationY(clCSModel *p, float ry) {
-    if (p->model) {
-        Object_SetJObjRotationY(p->model, ry);
+void clCSModel::SetRotationY(float ry) {
+    if (this->model) {
+        Object_SetJObjRotationY(this->model, ry);
     }
 }
 
-extern "C" void clCSModel_SetColor(clCSModel *p, float r, float g, float b, float a) {
-    Object_SetColorRGBA(p->model, 0, r, g, b, a);
-    p->r = r;
-    p->g = g;
-    p->b = b;
-    p->a = a;
+void clCSModel::SetColor(float r, float g, float b, float a) {
+    Object_SetColorRGBA(this->model, 0, r, g, b, a);
+    this->r = r;
+    this->g = g;
+    this->b = b;
+    this->a = a;
 }
 
 void clCSModel::SetAlpha(float a) {

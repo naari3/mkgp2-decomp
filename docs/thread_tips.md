@@ -5999,11 +5999,24 @@ the same unit). Each same-unit hit was tried as a call to the real function.
 - Folded so far: ENo3DPos, EnmyFaceEffect's local Vec3c (its RotationMatrix
   method was a local invention and is a helper function now), BoxVec3,
   SpawnVec, ItemBoxVec, KartPos, NkVelVec, FxVec, TEVec3, PCVec3, C7Vec /
-  C7VecData, WarpCorner / WarpPlainVector. Left: SpecialFaceVec
-  (clPlaneHitManager.cpp defines the empty constructor out of line at
-  0x8007C5DC; inline it moves), CollisionVec, InitVec, MovementVector,
-  CarElem, GroundHeight and `Vec` in kartmove, PhysicsCollisionVec,
+  C7VecData, WarpCorner / WarpPlainVector; then CollisionVec, InitVec,
+  MovementVector, the local `Vec` and CarElem of kartmove, and
+  SpecialFaceVec. Left: GroundHeight (one float, not a vector),
+  PhysicsCollisionVec (types/PhysicsVec.h, another lane's fresh header),
   AIPosition / AIFramePosition (ThinkBoxCreate, clEnemyThink).
+- The empty constructor at 0x8007C5DC is `__ct__5Vec3cFv` in symbols.txt
+  now. clPlaneHitManager.cpp defines it out of line (`#define
+  VEC3C_CTOR_OUT_OF_LINE` before the include; written inline there it is
+  emitted after SpecialFace_BuildPlaneAndEdges). Every other unit keeps
+  the inline `Vec3c() {}`; where it is not inlined (array construction)
+  the unit's weak copy has the same name and the linker takes the strong
+  one, so the `"__ct__5Vec3cFv": "__ct__14SpecialFaceVecFv"` keys are gone.
+- tools/extab_order.json lists a unit's functions in extab order and the
+  list is matched by name: when several stand-ins whose destructors were
+  all renamed to one name (KartMovement.cpp had `Vec3c_Dtor` four times,
+  one per stand-in class) become one class, the entry must lose the
+  duplicates. Otherwise every function matches and only extab /
+  extabindex of that unit come out in another order (cmp 302 here).
 - Recipe per stand-in: replace the definition by the include and the name
   by Vec3c; `"__dt__<n><Name>Fv": "Vec3c_Dtor"` becomes `"__dt__5Vec3cFv"`
   in the unit's entry (a declared-only constructor: `"__ct__5Vec3cFv":
@@ -7566,3 +7579,9 @@ a block that ends where its range ends.
 - KartDriver_GetJObjRootIfReady: the enemy AI calls it on `void *` drivers.
 - clCSSceneAttract: `delete drivers[i]` is 4 bytes shorter than the
   KartDriver_Dtor call, so the calls stay.
+
+## C units built with -Cpp_exceptions on, moved to .cpp (lane 3, 12-23)
+
+- Done: WeatherSystem, ClStream, ShadowTree, NokoNoko, BananaField, HomingTarget_Draw, SceneFog, TaPassword, DebugOverlay_KartPhysics, Backup_Region, BBox_HideAll. Steps: `git mv`, `tools/c_to_cpp.py`, rename the unit in configure.py / splits.txt / the json key, rerun configure (it decides from the json whether a unit gets the extab rename step), then `tools/extab_renumber.py`.
+- What C allowed and C++ does not: `void *` from OSAllocFromHeap assigned to a typed pointer (cast it); a char array exactly filled by a string literal (`char a[32] = "..32 chars.."`, write it as a char list); file-scope `const` data is internal in C++ (`extern const` keeps it global); zero data is emitted in definition order in C++ and in reverse in C (swap the definitions).
+- Stay C: Item_MameBlock and DListUtil. They pass a `Vec` by value (or copy one), and C++ copies the trivially copyable struct with `lwz`/`stw` where the original has `lfs`/`stfs` (Item_Tick_MameBlock's FindNearestDriverWithinConeAndRadius call).

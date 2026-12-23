@@ -37,14 +37,10 @@ extern void TextRenderer_Draw(void *p, void *tm, int n);
 }
 
 extern "C" {
-extern void clCSModel_SetRotationY(void *h, float rot);
-extern void clCSModel_SetScale(void *h, float sx, float sy, float sz);
-extern void clCSModel_SetScreenPos(void *h, float x, float y);
 extern unsigned char SpriteAnim_IsPlaying(void *spr);
 extern void SpriteAnim_Sample(void *spr, short id, struct SpritePos *out);
 
 extern unsigned char PlayerData_AllCupsCleared3rd(void *data, int cc);
-extern void clCSModel_SetColor(void *h, float sx, float sy, float sz, float a);
 extern int g_ccClass;
 extern int g_roundIndex;
 extern PlayerData g_playerData;
@@ -146,7 +142,7 @@ void clCSPartsConquer::Update() {
         } else {
             s = (t - 18.0f) * (0.1f * s_cupScale[slot]) / 4.0f + s_cupScale[slot];
         }
-        clCSModel_SetScale(trophy, s, s, s);
+        trophy->SetScale(s, s, s);
         u = t / 22.0f;
         tm.color = ((int)(255.0f * u) & 0xFF) | 0xE0E02000;
         ((SpriteRef *)anims[3])->spr->alpha = u;
@@ -157,7 +153,7 @@ void clCSPartsConquer::Update() {
         }
         break;
     case 1:
-        clCSModel_SetRotationY(trophy, 0.017453292f * (3.0f * t));
+        trophy->SetRotationY(0.017453292f * (3.0f * t));
         if (t >= 360.0f) {
             state = 2;
             t = 0.0f;
@@ -167,8 +163,8 @@ void clCSPartsConquer::Update() {
         SpriteAnim_Sample(*(void **)anims[1], s_cupParam[slot][frameOff], &pos);
         r = t / 30.0f;
         sc = (1.0f - r) * s_cupScale[slot];
-        clCSModel_SetScreenPos(trophy, Lerp(320.0f, pos.x, r), Lerp(300.0f, pos.y, r));
-        clCSModel_SetScale(trophy, sc, sc, sc);
+        trophy->SetScreenPos(Lerp(320.0f, pos.x, r), Lerp(300.0f, pos.y, r));
+        trophy->SetScale(sc, sc, sc);
         if (t >= 30.0f) {
             state = 3;
             t = 0.0f;
@@ -287,9 +283,9 @@ clCSPartsConquer::clCSPartsConquer() {
         return;
     }
     trophy = new clCSModel((void *)s_trophyFiles[slot][special], 1);
-    clCSModel_SetScreenPos(trophy, 320.0f, 300.0f);
-    clCSModel_SetScale(trophy, 0.0f, 0.0f, 0.0f);
-    clCSModel_SetColor(trophy, 1.17f, 1.17f, 1.17f, 1.0f);
+    trophy->SetScreenPos(320.0f, 300.0f);
+    trophy->SetScale(0.0f, 0.0f, 0.0f);
+    trophy->SetColor(1.17f, 1.17f, 1.17f, 1.0f);
     state = 0;
     t = 0.0f;
     for (i = 0; i < 5; i++) {

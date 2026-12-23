@@ -1,21 +1,23 @@
 #ifndef GAME_OBJTABLE_ZONETABLE_H
 #define GAME_OBJTABLE_ZONETABLE_H
 
-/* game/objtable/ZoneTable.cpp: the course's zone volumes, built when a race
- * starts. The callers see the table as void *, so ZoneTable.cpp keeps its
- * typed definitions. */
+/* game/objtable/ZoneTable.cpp: the extra zone volumes some courses add,
+ * built when a race starts (g_zoneTable). */
 
-#ifdef __cplusplus
+#include "game/types/ZoneVolume.h"
+
+struct ZoneTable {
+    ZoneVolume **items;
+    int count;
+    ZoneTable();
+    ~ZoneTable();
+    int FindContaining(Vec3 *pos);
+};
+
 extern "C" {
-#endif
-
-int ZoneTable_FindContaining(void *zones, void *pos);
-void *ZoneTable_Get(void);
+ZoneTable *ZoneTable_Get(void);
 void ZoneTable_Destroy(void);
 void ZoneTable_Create(void);
-
-#ifdef __cplusplus
 }
-#endif
 
 #endif /* GAME_OBJTABLE_ZONETABLE_H */

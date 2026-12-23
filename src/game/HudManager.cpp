@@ -333,7 +333,6 @@ void HudManager::RegisterOverlay(int kind, unsigned char flag)
  */
 
 extern "C" {
-void *clTimeupDisp_Create(int layer, int id);
 void clStartNum_Unload(void);
 void clStartGo_Unload(void);
 void clRaceCountNum_Unload(void);
@@ -342,7 +341,7 @@ void clRaceCountNum_Unload(void);
 void HudManager::ShowTimeUp() {
     if (!FlowSceneList_Contains(this->list.p, 0x13)) {
         FlowSceneList *list = this->list.p;
-        TaskList_Add(list, clTimeupDisp_Create(4, 0x13), 0);
+        TaskList_Add(list, clTimeupDisp::Create(4, 0x13), 0);
     }
 }
 

@@ -506,7 +506,7 @@ static inline int TargetScore(void)
     } else {
         t = 0;
     }
-    n = clItemboxCheck_Get() != 0 ? *clItemboxCheck_Get() : 0;
+    n = clItemboxCheck_Get() != 0 ? clItemboxCheck_Get()->count : 0;
     return t * n;
 }
 
@@ -1106,7 +1106,8 @@ void RankLog_UpdatePerFrame(void)
     void *car;
     float speed;
     float maxSpeed;
-    void *zones;
+    ZoneTable *zones;
+    clItemboxCheck *boxes;
 
     car = GetPlayerCarObject();
     if (car == 0) {
@@ -1157,7 +1158,7 @@ void RankLog_UpdatePerFrame(void)
     }
     zones = ZoneTable_Get();
     if (zones != 0) {
-        int idx = ZoneTable_FindContaining(zones, &pos);
+        int idx = zones->FindContaining((Vec3 *)&pos);
         if (idx >= 0) {
             if (speed < 0.5f * maxSpeed) {
                 g_hazardZonesTouched |= 1 << idx;
@@ -1168,9 +1169,9 @@ void RankLog_UpdatePerFrame(void)
         }
         g_rankLogPrevZone = idx;
     }
-    zones = clItemboxCheck_Get();
-    if (zones != 0 && g_itemboxHitPending != 0) {
-        int idx = clItemboxCheck_FindWithinRadiusXZ(zones, &pos);
+    boxes = clItemboxCheck_Get();
+    if (boxes != 0 && g_itemboxHitPending != 0) {
+        int idx = boxes->FindWithinRadiusXZ(&pos);
         if (idx >= 0 && !(g_itemboxesHitMask & (1 << idx))) {
             g_itemboxesHitMask |= 1 << idx;
             g_itemboxesHitCount++;

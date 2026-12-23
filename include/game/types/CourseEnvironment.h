@@ -2,13 +2,66 @@
 #define GAME_TYPES_COURSEENVIRONMENT_H
 
 /* The loaded course: models, collision, zones, shadows and effects (0x37C
- * bytes; the layout is CourseEnvironmentView in CourseEnvironmentPrivate.h).
- * The constructor and destructor are CourseEnvironment_Ctor and
- * CourseEnvironment_Dtor (CourseEnvironment.cpp). */
-struct CourseEnvironment {
-    unsigned char data[0x37C];
+ * bytes, CourseEnvironment.cpp). The tables the fields point at
+ * (CourseObject, CourseZone, ZoneObject) are in CourseEnvironmentPrivate.h. */
+struct HSD_JObj;
+struct clNormal3D;
+struct CourseObject;
+struct CourseZone;
+struct CollisionFile;
+struct clRom;
+struct Caster;
+struct ZoneVisibility;
+struct clModelMgr;
+class CourseSubsystem;
+struct SwitchList;
+struct clMapAnimManager;
+
+/* A model that zones show and hide by reference count. */
+struct CourseZoneSlot {
+    int references;
+    const char *filename, *jointName;
+    clNormal3D *model;
+    HSD_JObj *joint;
+};
+
+class CourseEnvironment {
+public:
     CourseEnvironment();
     ~CourseEnvironment();
+    void ZeroInit();
+    int Load(int course);
+    void RenderSubsystemPass4_Timed();
+    void RenderSubsystemPass2_Timed();
+    void RenderObjects();
+    void RenderObjects_Timed();
+    void UpdateAndCullZones();
+    void UpdateAndCullZones_Timed();
+    HSD_JObj *ResolveJointInSlot0(const char *name);
+
+    HSD_JObj *joint0, *joint4, *joint8;
+    char reserved0C[0xC];
+    HSD_JObj *joint18, *joint1C, *joint20, *joint24;
+    HSD_JObj *joint28, *joint2C, *joint30, *joint34;
+    HSD_JObj *joint38, *joint3C, *joint40, *joint44, *joint48;
+    CourseObject *objects;
+    clNormal3D *models[8];
+    clNormal3D *secondaryModel;
+    float view[3][4];
+    float projection[3];
+    CollisionFile *collision;
+    void *archiveRegistration;
+    clRom *archive;
+    CourseZone *zones;
+    CourseZoneSlot slots[32];
+    Caster *renderers[8];
+    Caster *secondaryRenderer;
+    ZoneVisibility *zoneVisibility;
+    clModelMgr *effects;
+    CourseSubsystem *subsystem;
+    SwitchList *objectManager;
+    clMapAnimManager *zoneManager;
+    unsigned char unused378;
 };
 
 #endif /* GAME_TYPES_COURSEENVIRONMENT_H */

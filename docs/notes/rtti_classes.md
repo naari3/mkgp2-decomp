@@ -991,7 +991,7 @@ pieces of `data_803FE078.c` and `sdata_806CEF88.c`. One GC/2.6 unit with
 - Deferred `auto` inlines in both directions, so `PtrVec_Reserve`,
   `PtrVec_InsertFill` and the constructor got inlined into their callers;
   `#pragma dont_inline on` around their definitions keeps them out of line.
-- `fn_8007C5DC` is `SpecialFaceVec::SpecialFaceVec()`. As an inline member it
+- `fn_8007C5DC` is `Vec3c::Vec3c()` (the class was called SpecialFaceVec here until 12-23). As an inline member it
   comes out right after `SpecialFace_Init`, its first user; the target has it
   after `clPlaneHitManager_Create`, so it is an ordinary out-of-line definition there.
   The same holds for `~FaceRaySegment` (`__dt__14FaceRaySegmentFv`, was `dtor_8007C470`), which comes after

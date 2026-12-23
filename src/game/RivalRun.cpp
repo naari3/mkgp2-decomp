@@ -1,3 +1,4 @@
+#include "game/types/WeatherSystem.h"
 #include "game/types/VObj.h"
 #include "game/HudManager.h"
 #include "game/types/clDrawManager.h"
@@ -685,8 +686,8 @@ void clCGameRB::Draw() {
             SceneFog_Apply();
             KartItem_RenderPipelinedWithEffects(car, 0);
             Object_RenderJObjIfWithinRange(lakitu);
-            CourseEnvironment_RenderObjects_Timed(environment);
-            CourseEnvironment_RenderSubsystemPass2_Timed(environment);
+            environment->RenderObjects_Timed();
+            environment->RenderSubsystemPass2_Timed();
             KartItem_RenderPipelinedWithEffects(rival->car, 0);
             ItemObjectManager_Render();
             clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
@@ -694,7 +695,7 @@ void clCGameRB::Draw() {
             DrawEffect_TickAndCull();
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
-            CourseEnvironment_RenderSubsystemPass4_Timed(environment);
+            environment->RenderSubsystemPass4_Timed();
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 6);
@@ -814,7 +815,7 @@ int clCGameRB::Update()
     Fog_UpdateFromCourseScene3D();
     PathManager_UpdateAll(participants);
     LakituStart_UpdateCountdown(lakitu);
-    CourseEnvironment_UpdateAndCullZones_Timed(environment);
+    environment->UpdateAndCullZones_Timed();
     CObj_GetEyePosition(scene, g_rivalRunCamEye);
     CObj_GetInterest(scene, g_rivalRunCamInterest);
     ItemObjectManager_Update();
@@ -863,7 +864,7 @@ int clCGameRB::Update()
     }
     clItemBoxManager_Update(SINGLETON_INSTANCE(g_itemBoxManager));
     if (g_weatherSystem) {
-        WeatherSystem_Update((WeatherSystem *)((void *)g_weatherSystem));
+        ((WeatherSystem *)g_weatherSystem)->Update();
     }
     return -2;
 }
@@ -1497,7 +1498,6 @@ extern void RankingTable_Init(void *);
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
-extern void WeatherSystem_Dtor(void *, int);
 extern void CollisionMgr_dtor(void *, int);
 
 /* --- extern decls: sda21-referenced data --- */
@@ -1563,7 +1563,7 @@ clCGameRB::~clCGameRB()
 {
     {
         if (g_weatherSystem) {
-            WeatherSystem_Dtor((void *)g_weatherSystem, 1);
+            delete (WeatherSystem *)g_weatherSystem;
             g_weatherSystem = 0;
         }
         SetActiveCamera(0, 0);
@@ -1579,7 +1579,7 @@ clCGameRB::~clCGameRB()
         RRCameraRelease(shadow);
         if (lights)
             RRLightUnref(lights);
-        CourseEnvironment_Dtor(environment, 1);
+        delete environment;
         delete hud;
         PathParticipantArray_Dtor(participants, 1);
         ItemObjectManager_Reset();

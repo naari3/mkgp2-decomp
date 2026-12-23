@@ -642,7 +642,7 @@ int clGameTimeAttack::Update()
     Jyugemu_Flag_Tick(jyugemuFlag);
     Jyugemu_ReverseFlag_Tick(jyugemuReverse);
     LapBannerScene_UpdateAndDriveAnim(lapBanner);
-    CourseEnvironment_UpdateAndCullZones_Timed(environment);
+    environment->UpdateAndCullZones_Timed();
     CObj_GetEyePosition(scene, &g_taCamEye);
     CObj_GetInterest(scene, &g_taCamInterest);
     ItemObjectManager_Update();
@@ -723,7 +723,7 @@ int clGameTimeAttack::Update()
     }
     hud->FrameUpdate();
     clItemBoxManager_Update(ItemBoxMgr());
-    if (tafu::g_weatherSystem) WeatherSystem_Update(tafu::g_weatherSystem);
+    if (tafu::g_weatherSystem) ((WeatherSystem *)tafu::g_weatherSystem)->Update();
     if (!g_ezTopUseMenuSystem && pad->IsPressed(0x400) == 1) return 2;
     return -2;
 }

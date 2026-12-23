@@ -17,16 +17,17 @@
 #include "game/types/size_t.h"
 #include "game/MathInline.h"
 #include "game/types/SpecialFaceSource.h"
-struct SpecialFaceVec {
-    float x, y, z;
-    SpecialFaceVec();
-    ~SpecialFaceVec() {}
-};
+/* This unit holds the linked copy of Vec3c's empty constructor (0x8007C5DC,
+ * after clPlaneHitManager_Create). Written inline it is emitted after
+ * SpecialFace_BuildPlaneAndEdges instead, so it is defined out of line
+ * below. */
+#define VEC3C_CTOR_OUT_OF_LINE
+#include "game/types/Vec3c.h"
 struct SpecialFaceNative {
     SpecialFaceSource source;
-    SpecialFaceVec normal;
+    Vec3c normal;
     float distance;
-    SpecialFaceVec edges[4];
+    Vec3c edges[4];
     float minX, maxX, minZ, maxZ;
     SpecialFaceNative(const SpecialFaceSource *);
 };
@@ -54,7 +55,7 @@ public:
 };
 
 struct FaceRaySegment {
-    SpecialFaceVec endpoints[2];
+    Vec3c endpoints[2];
     Vec3f delta;
     FaceRaySegment() {}
     ~FaceRaySegment();
@@ -67,7 +68,7 @@ unsigned char SpecialFaceMesh_Raycast(clPlaneHitManager *, const Vec3f *,
                                     const Vec3f *, Vec3f *, Vec3f *);
 }
 
-SpecialFaceVec::SpecialFaceVec() {}
+Vec3c::Vec3c() {}
 
 extern "C" void clPlaneHitManager_Create(FaceSourceGroup *src, int extra) {
     clPlaneHitManager *mesh = SINGLETON_INSTANCE(teSingleton<clPlaneHitManager>::ms_instance);
@@ -87,7 +88,7 @@ extern "C" unsigned char SpecialFaceMesh_RaycastThunk(clPlaneHitManager *self,
 
 FaceRaySegment::~FaceRaySegment() {}
 
-static inline void NormalizeFaceVector(SpecialFaceVec &v) {
+static inline void NormalizeFaceVector(Vec3c &v) {
     float yy = v.y * v.y;
     float xx = v.x * v.x;
     float zz = v.z * v.z;
@@ -103,7 +104,7 @@ static inline void NormalizeFaceVector(SpecialFaceVec &v) {
     }
 }
 
-static inline void CrossRayEdge(SpecialFaceVec &cross, const SpecialFaceVec &edge,
+static inline void CrossRayEdge(Vec3c &cross, const Vec3c &edge,
                                 float dx, float dy, float dz) {
     float edgeZ = edge.z, edgeY = edge.y;
     cross.x = edge.x;
@@ -126,7 +127,7 @@ extern "C" unsigned char SpecialFace_RaycastSegment(SpecialFaceNative *self,
     float normalX = self->normal.x, normalY = self->normal.y, normalZ = self->normal.z;
     if (normalX * ray->delta.x + normalY * ray->delta.y + normalZ * ray->delta.z > 0.0f) return 0;
     float startY = ray->endpoints[0].y, startZ = ray->endpoints[0].z;
-    SpecialFaceVec a;
+    Vec3c a;
     a.x = ray->endpoints[0].x;
     a.y = startY;
     a.z = startZ;
@@ -134,7 +135,7 @@ extern "C" unsigned char SpecialFace_RaycastSegment(SpecialFaceNative *self,
     a.y -= self->source.vertices[0].y;
     a.z -= self->source.vertices[0].z;
     float endY = ray->endpoints[1].y, endZ = ray->endpoints[1].z;
-    SpecialFaceVec b;
+    Vec3c b;
     b.x = ray->endpoints[1].x;
     b.y = endY;
     b.z = endZ;
@@ -157,10 +158,10 @@ extern "C" unsigned char SpecialFace_RaycastSegment(SpecialFaceNative *self,
         dirY = ray->delta.y;
         originZ = ray->endpoints[0].z;
         originY = ray->endpoints[0].y;
-        const SpecialFaceVec *edge = (const SpecialFaceVec *)((const char *)vertex + sizeof(SpecialFaceSource) + sizeof(SpecialFaceVec) + sizeof(float));
-        SpecialFaceVec cross;
+        const Vec3c *edge = (const Vec3c *)((const char *)vertex + sizeof(SpecialFaceSource) + sizeof(Vec3c) + sizeof(float));
+        Vec3c cross;
         CrossRayEdge(cross, *edge, dirX, dirY, dirZ);
-        SpecialFaceVec relative;
+        Vec3c relative;
         relative.x = ray->endpoints[0].x;
         relative.y = originY;
         relative.z = originZ;
@@ -173,7 +174,7 @@ extern "C" unsigned char SpecialFace_RaycastSegment(SpecialFaceNative *self,
 
     float ny, nx, nz;
     float dy, dx, dz;
-    const SpecialFaceVec &planeNormal = self->normal;
+    const Vec3c &planeNormal = self->normal;
     const Vec3f &direction = ray->delta;
     nx = planeNormal.x;
     ny = planeNormal.y;
@@ -194,7 +195,7 @@ extern "C" unsigned char SpecialFace_RaycastSegment(SpecialFaceNative *self,
     float planeY = ny * origin.y;
     float planeZ = nz * origin.z;
     reciprocal *= -(planeZ + (planeX + planeY) - self->distance);
-    SpecialFaceVec offset;
+    Vec3c offset;
     offsetY = ray->delta.y;
     offsetX = ray->delta.x;
     offsetZ = ray->delta.z;
@@ -283,16 +284,16 @@ extern "C" unsigned char SpecialFaceMesh_Raycast(clPlaneHitManager *self,
     return 0;
 }
 
-static inline void SetVector(SpecialFaceVec *v, float x, float y, float z) {
+static inline void SetVector(Vec3c *v, float x, float y, float z) {
     v->x = x; v->y = y; v->z = z;
 }
-static inline void CrossVector(SpecialFaceVec *out, const SpecialFaceVec *a, const SpecialFaceVec *b) {
+static inline void CrossVector(Vec3c *out, const Vec3c *a, const Vec3c *b) {
     float x = a->y * b->z - a->z * b->y;
     float y = a->z * b->x - a->x * b->z;
     float z = a->x * b->y - a->y * b->x;
     out->x = x; out->y = y; out->z = z;
 }
-static inline void Normalize(SpecialFaceVec *v) {
+static inline void Normalize(Vec3c *v) {
     float yy = v->y * v->y;
     float xx = v->x * v->x;
     float zz = v->z * v->z;
@@ -305,7 +306,7 @@ static inline void Normalize(SpecialFaceVec *v) {
     }
 }
 extern "C" inline void SpecialFace_BuildPlaneAndEdges(SpecialFaceNative *self, const SpecialFaceSource *src) {
-    SpecialFaceVec a, b;
+    Vec3c a, b;
     SetVector(&a,
         src->vertices[1].x - src->vertices[0].x,
         src->vertices[1].y - src->vertices[0].y,

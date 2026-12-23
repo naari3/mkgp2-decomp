@@ -1,5 +1,6 @@
 /* clNormal3D is a class (constructed further down); declare it in C++ mode
  * before the item headers name it. */
+#include "game/types/WeatherSystem.h"
 #include "game/types/clNormal3D.h"
 #include "game/HudManager.h"
 #include "game/types/VObj.h"
@@ -139,14 +140,14 @@ void clCGamePC::Draw()
         SceneFog_Apply();
         KartItem_RenderPipelinedWithEffects(self->car, 0);
         Object_RenderJObjIfWithinRange(self->lakitu);
-        CourseEnvironment_RenderObjects_Timed(self->environment);
-        CourseEnvironment_RenderSubsystemPass2_Timed(self->environment);
+        self->environment->RenderObjects_Timed();
+        self->environment->RenderSubsystemPass2_Timed();
         BiribiriDrawObstacles(self->obstacles);
         ItemObjectManager_Render();
         DrawEffect_TickAndCull();
         clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
         clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
-        CourseEnvironment_RenderSubsystemPass4_Timed(self->environment);
+        self->environment->RenderSubsystemPass4_Timed();
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
         self->scene->Render();
@@ -305,7 +306,7 @@ int clCGamePC::Update()
     }
     Fog_UpdateFromCourseScene3D();
     LakituStart_UpdateCountdown(self->lakitu);
-    CourseEnvironment_UpdateAndCullZones_Timed(self->environment);
+    self->environment->UpdateAndCullZones_Timed();
     BiribiriLand_UpdateObstacles(self->obstacles);
     if (self->finished == 0) {
         Vec pos;
@@ -381,7 +382,7 @@ int clCGamePC::Update()
         self->resultTimer++;
     }
     if (g_weatherSystem) {
-        WeatherSystem_Update((WeatherSystem *)((void *)g_weatherSystem));
+        ((WeatherSystem *)g_weatherSystem)->Update();
     }
     return -2;
 }
@@ -486,7 +487,6 @@ extern void ClRomTable_PurgeAll();
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
-extern void WeatherSystem_Dtor(void *, int);
 
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned int g_weatherSystem;
@@ -547,7 +547,7 @@ clCGamePC::~clCGamePC()
     clCGamePC *self = this;
     {
         if (g_weatherSystem) {
-            WeatherSystem_Dtor((void *)g_weatherSystem, 1);
+            delete (WeatherSystem *)g_weatherSystem;
             g_weatherSystem = 0;
         }
         SetActiveCamera(0, 0);

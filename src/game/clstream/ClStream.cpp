@@ -1,3 +1,4 @@
+extern "C" {
 extern void *__OSCurrHeap;
 extern void OSFreeToHeap(void *heap, void *ptr);
 extern void *OSAllocFromHeap(void *heap, unsigned long size);
@@ -34,12 +35,12 @@ int ClStream_FillCallback(int unused0, unsigned int avail, int unused2, unsigned
 #include "game/clsound_s25_private.h"
 #include "game/types/StreamInfo.h"
 #include "game/types/ClStream.h"
-unsigned char *g_clStreamReadBuffer;
-unsigned int g_ClStream_LockDepth;
-int g_ClStream_SavedInterruptLevel;
-unsigned char g_clStreamAttractMode;
-unsigned char g_ClStream_Initialized;
 ClStream g_ClStreams[5];
+unsigned char g_ClStream_Initialized;
+unsigned char g_clStreamAttractMode;
+int g_ClStream_SavedInterruptLevel;
+unsigned int g_ClStream_LockDepth;
+unsigned char *g_clStreamReadBuffer;
 /* Stream volumes, 0x80 = full (.sdata). */
 unsigned char g_clStreamGameVolume = 0x80;
 unsigned char g_clStreamAttractVolume = 0x80;
@@ -50,7 +51,6 @@ extern int OSDisableInterrupts(void);
 extern int OSRestoreInterrupts(int);
 extern void *memcpy(void *, const void *, unsigned long);
 extern void DebugPrintf(const char *, ...);
-extern void ClStream_FillChunk(ClStream *);
 extern void sndStreamMixParameter(unsigned int, unsigned char, unsigned char, unsigned char, unsigned char);
 extern void sndStreamFrq(unsigned int, unsigned int);
 extern void sndStreamADPCMParameter(unsigned int, void *);
@@ -110,7 +110,7 @@ void ClStream_UpdateAll(void) {
                 s->state = 2;
                 break;
             case 2:
-                ClStream_FillChunk(s);
+                s->FillChunk();
                 if (((s->mask >> (s->head * 2)) & 3) == 1) {
                     s->mask |= 2 << (s->head * 2);
                     if (++s->head >= 4) s->head = 0;
@@ -135,7 +135,7 @@ void ClStream_UpdateAll(void) {
                 } else s->state = 4;
                 break;
             case 4:
-                ClStream_FillChunk(s);
+                s->FillChunk();
                 if (((s->mask >> (s->head * 2)) & 3) == 1) {
                     sndStreamARAMUpdate(s->handle, s->head * 0x5dd8, 0x5dd8, 0, 0);
                     s->mask |= 2 << (s->head * 2);
@@ -176,20 +176,20 @@ void ClStream_UpdateAll(void) {
 
 extern void *memset(void *, int, unsigned long);
 
-void ClStream_FillChunk(ClStream *s) {
+void ClStream::FillChunk() {
     unsigned int rem;
     unsigned int n;
     unsigned int aligned;
     unsigned int len;
     int r;
-    if (((s->mask >> (s->head * 2)) & 3) != 0) return;
-    rem = 0x35a0 - s->fill;
+    if (((this->mask >> (this->head * 2)) & 3) != 0) return;
+    rem = 0x35a0 - this->fill;
     n = rem;
-    if (s->pos + rem > s->size) n = s->size - s->pos;
+    if (this->pos + rem > this->size) n = this->size - this->pos;
     if (n != 0) {
-        aligned = s->pos & ~3;
-        len = (s->pos + n - aligned + 0x1f) & ~0x1f;
-        r = DVDReadPrio(&s->file, g_clStreamReadBuffer, len, aligned + 0x60, 2);
+        aligned = this->pos & ~3;
+        len = (this->pos + n - aligned + 0x1f) & ~0x1f;
+        r = DVDReadPrio(&this->file, g_clStreamReadBuffer, len, aligned + 0x60, 2);
         if (r < len) {
             if (r < 0) {
                 memset(g_clStreamReadBuffer, 0, len);
@@ -198,20 +198,20 @@ void ClStream_FillChunk(ClStream *s) {
             }
             DebugPrintf(" *** streaning error request:%d response:%d\n", len, r);
         }
-        memcpy((void *)((unsigned int)s->base + s->head * 0x35a0 + s->fill), g_clStreamReadBuffer + (s->pos - aligned), n);
-        s->pos += n;
-        s->fill += n;
-        if (s->fill >= 0x35a0) {
-            s->mask |= 1 << (s->head * 2);
-            s->fill = 0;
+        memcpy((void *)((unsigned int)this->base + this->head * 0x35a0 + this->fill), g_clStreamReadBuffer + (this->pos - aligned), n);
+        this->pos += n;
+        this->fill += n;
+        if (this->fill >= 0x35a0) {
+            this->mask |= 1 << (this->head * 2);
+            this->fill = 0;
         }
-    } else if (s->info->loop != 0) {
-        s->pos = s->info->loopStart >> 1;
+    } else if (this->info->loop != 0) {
+        this->pos = this->info->loopStart >> 1;
     } else {
-        memset(s->base + s->head * 0x35a0 + s->fill, 0, rem);
-        s->mask |= 1 << (s->head * 2);
-        s->fill = 0;
-        if ((s->flags & 0x1c0) != 0x100) s->flags += 0x40;
+        memset(this->base + this->head * 0x35a0 + this->fill, 0, rem);
+        this->mask |= 1 << (this->head * 2);
+        this->fill = 0;
+        if ((this->flags & 0x1c0) != 0x100) this->flags += 0x40;
     }
 }
 
@@ -505,12 +505,12 @@ void ClStream_Init(void) {
         g_ClStreams[i].handle = -1;
         g_ClStreams[i].base = 0;
     }
-    g_clStreamReadBuffer = OSAllocFromHeap(__OSCurrHeap, 0x35c0);
+    g_clStreamReadBuffer = (unsigned char *)OSAllocFromHeap(__OSCurrHeap, 0x35c0);
     if (g_clStreamReadBuffer == 0) goto fail;
     for (i = 0; i < 5; i++) {
-        g_ClStreams[i].info = OSAllocFromHeap(__OSCurrHeap, 0x60);
+        g_ClStreams[i].info = (StreamInfo *)OSAllocFromHeap(__OSCurrHeap, 0x60);
         if (g_ClStreams[i].info == 0) goto fail;
-        g_ClStreams[i].base = OSAllocFromHeap(__OSCurrHeap, 0xd680);
+        g_ClStreams[i].base = (unsigned char *)OSAllocFromHeap(__OSCurrHeap, 0xd680);
         if (g_ClStreams[i].base == 0) goto fail;
         g_ClStreams[i].handle = sndStreamAllocEx(0xff, g_ClStreams[i].base,
             0x17760, 0xbb80, 0x7f, 0x40, 0x40, 0, 0, 0, 0x30001,
@@ -538,3 +538,4 @@ fail:
     }
     g_ClStream_Initialized = 0;
 }
+} /* extern "C" */
