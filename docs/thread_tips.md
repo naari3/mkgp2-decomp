@@ -6229,14 +6229,14 @@ copies with guessed names. Method that kept every step byte-identical:
 ## Partial views: what is left and why (lane 2, 12-23 04:10Z)
 
 A "partial view" here is a struct in src/game with a `pad`/`unk` array
-member. 164 on 12-23 03:45Z, 127 after this round. Classes:
+member. 164 on 12-23 03:45Z, 124 after this round. Classes:
 
 - Real type already in a header: 37 -> 4. Left: PodiumPose's SceneModel (= LObjList)
   and clCSSceneAttract's CourseCamAnim (= clACamera; that file only takes
   mechanical renames), car.cpp's KartItemObj (the C body of ~clCarObject;
   needs a real destructor), KartItem.c's KartDriverJoints (KartDriver from
   0xE8 read as 18 joint pointers; KartDriver.h needs a union there).
-- Real type known, no header yet: 43 -> 39. Most are one file's own struct
+- Real type known, no header yet: 43 -> 36. Most are one file's own struct
   (PowWork, LampTester, ObjGroup, PCB comm blocks) or the clAction* family
   in EffectSteering.c; ThinkBoxCreate.cpp has several views of one AI class
   (AIFrameOwner, KartAI, GPOwner, AIItemOwner, AIItemState).
