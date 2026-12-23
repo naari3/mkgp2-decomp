@@ -20,13 +20,12 @@ C_REGION_END
 #include "game/types/RenderTargetHolder.h"
 /* Declarations both parts use, in the one form that fits both. */
 extern "C" {
-extern void CamView_ShiftFrustum(void *cam, float x, float y);
+#include "game/OrthoCam.h"
 extern void Object_RenderJObjTree(void *obj, int flags);
 extern void Object_SetColorRGBA(void *obj, int, float r, float g, float b, float a);
 extern void Object_SetJObjRotationX(void *obj, float r);
 extern void Object_SetJObjRotationY(void *obj, float r);
 extern void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
-extern int OrthoCam_Acquire(void);
 extern int PreviewLight_Apply(RenderTargetHolder *h);
 extern void PreviewLight_Deactivate(RenderTargetHolder *h);
 extern RenderTargetHolder *PreviewLight_Get(void);
@@ -43,11 +42,6 @@ extern void *Alloc(unsigned long size);
 extern void MemoryManager_TimedFree(void *p);
 extern void Object_SetJObjRotationZ(clNormal3D *obj, float r);
 extern void Object_SetJObjPositionXYZ(clNormal3D *obj, float x, float y, float z);
-extern void *OrthoCam_GetView(void);
-extern unsigned char CamView_Begin(void *cam);
-extern void CamView_SetupLights(void *cam);
-extern void CamView_End(void *cam);
-extern void OrthoCam_Release(void);
 extern int PreviewLight_Acquire(void);
 extern void PreviewLight_Release(void);
 }
@@ -355,11 +349,6 @@ extern void *HSD_LObjLoadDesc(void *desc);
 extern void *Alloc(unsigned long size);
 extern void MemoryManager_TimedFree(void *p);
 extern void Object_SetColorAlphaOnly(void *obj, float a, int);
-extern void *OrthoCam_GetView(void);
-extern unsigned char CamView_Begin(void *cam);
-extern void CamView_SetupLights(void *cam);
-extern void CamView_End(void *cam);
-extern void OrthoCam_Release(void);
 extern void __assert(char *file, int line, char *expr);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 extern void Object_SetAnimBinding(void *obj, void *anim, int);
