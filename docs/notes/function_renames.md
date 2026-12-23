@@ -786,3 +786,10 @@ Offset- or number-style names left alone, and why:
   Render (KartItem_RenderPipelinedWithEffects), UpdateCoinBonus
   (CarObject_UpdateCoinSpeedBonus), ProcessWarp (CarObject_ProcessWarpAndDash),
   HandleObstacleHit, GetVelocity (KartItem_GetCarVelocityVec3).
+- car.cpp (12-23, lane 1), fourth batch: SetReverse (CarObject_SetReverse),
+  PlayCoinResultSE (CoinEvent_PlayResultSE), PlayCoinSE
+  (CoinEvent_PlayAlternatingSE), PlayCoinMissSE (CoinEvent_PlaySE_0x13),
+  ApplyImpact (KartItem_ApplyImpactImpulseAndRumble), Tick (KartItem_Tick),
+  PerFrameStep (KartItem_PerFrameStep), MainUpdate (CarObject_MainUpdate).
+  The hand-written extabindex entries name the members through
+  `extern "C"` declarations of their mangled names, like Collide.
