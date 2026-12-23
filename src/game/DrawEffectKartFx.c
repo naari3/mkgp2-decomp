@@ -844,7 +844,7 @@ static inline void SetPosition(void *slot, Vec pos)
     VfxSlot_SetPositionFromVec(slot, &pos);
 }
 
-extern float LUT_Cosine(float angle);
+#include "game/LUT_Trig.h"
 
 extern double atan2(double, double);
 

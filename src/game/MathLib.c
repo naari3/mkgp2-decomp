@@ -179,8 +179,7 @@ static inline void Mtx44MulLocal(float out[4][4], float a[4][4], float b[4][4])
     out[3][0] = tmp[3][0]; out[3][1] = tmp[3][1]; out[3][2] = tmp[3][2]; out[3][3] = tmp[3][3];
 }
 
-extern float LUT_Sine(float angle);
-extern float LUT_Cosine(float angle);
+#include "game/LUT_Trig.h"
 
 static inline void C7_FillX(float rotation[4][4], float angle)
 {

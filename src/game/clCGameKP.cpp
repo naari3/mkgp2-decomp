@@ -69,7 +69,7 @@ extern void CObj_ApplyViewport(void *, void *);
 extern void CObj_LoadIntoGX(void *, void *);
 extern void CObj_GetEyePosition(void *, void *);
 extern void ChallengeGoalCamera_Update(void *, void *, float (*)[4]);
-extern float Cosf_LUT_Wrap(float);
+#include "game/LUT_Trig.h"
 extern void DebugPrintf(const char *, ...);
 int GetDisplayBufferIndex(void);
 extern void *GetInputManager(void);
@@ -95,7 +95,6 @@ extern float PSVECSquareMag(Vec3 *);
 #include "game/KartItem.h"
 #include "game/CoinMilage.h"
 extern void SetCourseScene3D(void *);
-extern float Sinf_LUT_Wrap(float);
 extern void SoundObj_PlaySE(void *, int);
 extern void SoundObj_PlaySE_Direct(void *, int);
 extern void SoundVolumePan_Update(void *);

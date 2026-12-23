@@ -104,8 +104,7 @@ extern float (*KartDriver_GetKartRootMtx(void *drv))[4];
 extern void KartMovement_ResetOnGoal(void *drv);
 extern void KartMovement_ResetOnTimeout(void *drv);
 extern void KartReaction_Rear(void *drv);
-extern float LUT_Cosine(float a);
-extern float LUT_Sine(float a);
+#include "game/LUT_Trig.h"
 extern void LakituStart_UpdateCountdown(void *lakitu);
 extern int NokoNokoChallenge_CalcResultText(void *self, int goal, int flag);
 extern unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, unsigned char brake);
