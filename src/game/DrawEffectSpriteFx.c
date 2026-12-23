@@ -368,17 +368,9 @@ static inline Vec3 Mtx44_TransformVec3_ByValue__CarrotItemEffect_AddDraw_Fn(cons
 #define Mtx44_TransformVec3_ByValue__CarrotItemEffect_AddDraw(dst, arg0_, arg1_) ((dst) = Mtx44_TransformVec3_ByValue__CarrotItemEffect_AddDraw_Fn(arg0_, arg1_))
 #endif
 /* ---- KartPair3ArmUpdate.c ---- */
-typedef struct CarrotPad {
-    unsigned char pad0[0x10];
-    unsigned long long buttons;
-} CarrotPad;
-typedef struct CarrotOwner {
-    unsigned char pad0[0x304];
-    CarrotPad *pad;
-} CarrotOwner;
 typedef struct Carrots {
     KartDriver *kart;      /* 0x00 */
-    CarrotOwner *owner;    /* 0x04 */
+    KartDriver *owner;     /* 0x04 */
     int voice;             /* 0x08 */
     int line;              /* 0x0C */
     int timer;             /* 0x10 */
@@ -1398,10 +1390,10 @@ void KartPair3ArmUpdate(ItemObject *self)
         }
     }
 
-    if (c->skipDelay == 0 && (c->owner->pad->buttons & 0x10000ULL)) {
+    if (c->skipDelay == 0 && (c->owner->itemBus->mask & 0x10000ULL)) {
         c->timer = 0;
     }
-    if (c->holdDelay == 0 && !(c->owner->pad->buttons & 0x0020000000000000ULL)) {
+    if (c->holdDelay == 0 && !(c->owner->itemBus->mask & 0x0020000000000000ULL)) {
         c->timer = 0;
     }
 
