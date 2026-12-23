@@ -1719,10 +1719,10 @@
     "@92": "@eti_80023E4C",
     "@132": "@etb_8000B62C",
     "@133": "@eti_80023E58",
-    "@219": "@etb_8000B634",
-    "@220": "@eti_80023E64",
-    "@271": "@etb_8000B63C",
-    "@272": "@eti_80023E70"
+    "@222": "@etb_8000B634",
+    "@223": "@eti_80023E64",
+    "@274": "@etb_8000B63C",
+    "@275": "@eti_80023E70"
   },
   "src/game/BananaTriple.c": {
     "extab_BananaTriple_StuckOnDriverTick_32to36": "@etb_8000B5A4",
@@ -1733,14 +1733,14 @@
     "extabindex_BananaTriple_Tick_HeldAndHoming_32to36": "@eti_80023DA4",
     "extab_BananaTriple_Dispatch_32to36": "@etb_8000B5BC",
     "extabindex_BananaTriple_Dispatch_32to36": "@eti_80023DB0",
-    "@67": "@etb_8000B5A4",
-    "@68": "@eti_80023D8C",
-    "@101": "@etb_8000B5AC",
-    "@102": "@eti_80023D98",
-    "@317": "@etb_8000B5B4",
-    "@318": "@eti_80023DA4",
-    "@394": "@etb_8000B5BC",
-    "@395": "@eti_80023DB0"
+    "@70": "@etb_8000B5A4",
+    "@71": "@eti_80023D8C",
+    "@104": "@etb_8000B5AC",
+    "@105": "@eti_80023D98",
+    "@320": "@etb_8000B5B4",
+    "@321": "@eti_80023DA4",
+    "@397": "@etb_8000B5BC",
+    "@398": "@eti_80023DB0"
   },
   "src/game/TornadoEffect.c": {
     "extab_TornadoEffect_RenderCallback": "@etb_80007648",
@@ -1859,10 +1859,10 @@
     "@311": "@eti_800239F0",
     "@331": "@etb_8000B334",
     "@332": "@eti_800239FC",
-    "@410": "@etb_8000B34C",
-    "@411": "@eti_80023A08",
-    "@495": "@etb_8000B354",
-    "@496": "@eti_80023A14"
+    "@421": "@etb_8000B34C",
+    "@422": "@eti_80023A08",
+    "@506": "@etb_8000B354",
+    "@507": "@eti_80023A14"
   },
   "src/game/BombItem.c": {
     "extab_BombItem_Tick": "@etb_8000B774",
@@ -10680,14 +10680,14 @@
     "@215": "@eti_80021A34"
   },
   "src/game/GabyouItem.cpp": {
-    "@153": "@etb_8000B73C",
-    "@154": "@eti_80023FF0",
-    "@205": "@etb_8000B744",
-    "@206": "@eti_80023FFC",
-    "@468": "@etb_8000B74C",
-    "@469": "@eti_80024008",
-    "@524": "@etb_8000B754",
-    "@525": "@eti_80024014"
+    "@156": "@etb_8000B73C",
+    "@157": "@eti_80023FF0",
+    "@208": "@etb_8000B744",
+    "@209": "@eti_80023FFC",
+    "@471": "@etb_8000B74C",
+    "@472": "@eti_80024008",
+    "@527": "@etb_8000B754",
+    "@528": "@eti_80024014"
   },
   "src/game/ChallengeGoalCamera.cpp": {
     "__nw__FUl": "Alloc",
@@ -11646,10 +11646,10 @@
     "@109": "@eti_80023D5C",
     "@163": "@etb_8000B58C",
     "@164": "@eti_80023D68",
-    "@380": "@etb_8000B594",
-    "@381": "@eti_80023D74",
-    "@551": "@etb_8000B59C",
-    "@552": "@eti_80023D80"
+    "@383": "@etb_8000B594",
+    "@384": "@eti_80023D74",
+    "@554": "@etb_8000B59C",
+    "@555": "@eti_80023D80"
   },
   "src/game/KartItemRender.cpp": {
     "__dt__13TornadoEffectFv": "VisualEffectHolder_Dtor",
