@@ -1,4 +1,5 @@
 #include "game/ItemEffectBusPrivate.h"
+#include "game/GameIds.h"
 #include "game/types/KartDriver.h"
 
 /* Item-effect state and driver action dispatch. Unconverted bodies retain the original assembly. */
@@ -122,20 +123,20 @@ const ItemEventBits lbl_806D34F8 = { 0x1 };
 const ItemEventBits lbl_806D34FC = { 0x80 };
 const ItemEventBits lbl_806D3500 = { 0x20 };
 const ItemEventBits lbl_806D3504 = { 0x10 };
-const ItemEffectMask lbl_806D3508 = 0x0ULL;
-const ItemEffectMask lbl_806D3510 = 0x40ULL;
-const ItemEffectMask lbl_806D3518 = 0x0ULL;
-const ItemEffectMask lbl_806D3520 = 0x1000ULL;
-const ItemEffectMask lbl_806D3528 = 0x1000000ULL;
-const ItemEffectMask lbl_806D3530 = 0x400ULL;
-const ItemEffectMask lbl_806D3538 = 0x4000000ULL;
-const ItemEffectMask lbl_806D3540 = 0x10000000ULL;
-const ItemEffectMask lbl_806D3548 = 0x200000000000ULL;
-const ItemEffectMask lbl_806D3550 = 0x800000000000ULL;
-const ItemEffectMask lbl_806D3558 = 0x400000000000ULL;
-const ItemEffectMask lbl_806D3560 = 0x1000000000000ULL;
-const ItemEffectMask lbl_806D3568 = 0x40000000000ULL;
-const ItemEffectMask lbl_806D3570 = 0x10000ULL;
+const ItemEffectMask kItemConfirmMask_KyuusyuuKinoko = 0x0ULL;
+const ItemEffectMask kItemConfirmMask_Shield = 0x40ULL;
+const ItemEffectMask kItemConfirmMask_NurunuruKinoko = 0x0ULL;
+const ItemEffectMask kItemConfirmMask_Klaxon = 0x1000ULL;
+const ItemEffectMask kItemConfirmMask_OnchiSpeaker = 0x1000000ULL;
+const ItemEffectMask kItemConfirmMask_HansyaShield = 0x400ULL;
+const ItemEffectMask kItemConfirmMask_HighBeam = 0x4000000ULL;
+const ItemEffectMask kItemConfirmMask_HeavyKinoko = 0x10000000ULL;
+const ItemEffectMask kItemConfirmMask_BananaTrain = 0x200000000000ULL;
+const ItemEffectMask kItemConfirmMask_SuperStar = 0x800000000000ULL;
+const ItemEffectMask kItemConfirmMask_Magnet = 0x400000000000ULL;
+const ItemEffectMask kItemConfirmMask_Unibo = 0x1000000000000ULL;
+const ItemEffectMask kItemConfirmMask_Pump = 0x40000000000ULL;
+const ItemEffectMask kTornadoCooldownClearMask = 0x10000ULL;
 
 /* === extracted from auto_ItemEffectBus_ClearB_text === */
 /* Copy into the TU between forward decls and function bodies; */
@@ -256,154 +257,154 @@ void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, unsigned int event)
 
     bus->slipYawRate = 0.0f;
     switch (event) {
-    case 0x2B:
-    case 0x2D:
-    case 0x46:
-    case 0x4A:
+    case ITEM_TERESA:
+    case ITEM_HARISENBON:
+    case ITEM_GABYOU:
+    case ITEM_NEBANEBA_OIL:
     case 0x4B:
-    case 0x50:
-    case 0x5B:
-    case 0x5C:
-    case 0x5D:
+    case ITEM_PIE:
+    case ITEM_ONBORO_HANDLE:
+    case ITEM_DEKATIBI_TIYA:
+    case ITEM_KAKUKAKU_TIYA:
     case 0x8D:
         bits = lbl_806D34F8.bits;
         break;
-    case 0x3C:
-    case 0x71:
-    case 0x72:
-    case 0x73:
+    case ITEM_ONCHI_SPEAKER:
+    case ITEM_RAI_UN:
+    case ITEM_YUKI_GUMO:
+    case ITEM_AMA_GUMO:
         bits = lbl_806D34FC.bits;
         break;
-    case 0xC:
-    case 0xD:
-    case 0xE:
-    case 0xF:
-    case 0x10:
-    case 0x11:
-    case 0x13:
-    case 0x14:
-    case 0x15:
-    case 0x16:
-    case 0x18:
-    case 0x19:
-    case 0x1B:
-    case 0x1C:
-    case 0x1D:
-    case 0x1E:
-    case 0x1F:
-    case 0x20:
-    case 0x21:
-    case 0x22:
-    case 0x24:
-    case 0x25:
-    case 0x26:
-    case 0x27:
-    case 0x28:
-    case 0x8B:
-    case 0x91:
+    case ITEM_CAKE:
+    case ITEM_NINNIKU:
+    case ITEM_POWER_ESA:
+    case ITEM_MONSTER_ESA:
+    case ITEM_STAR_BANANA:
+    case ITEM_MELON:
+    case ITEM_OISII_BANANA:
+    case ITEM_NIKU:
+    case ITEM_PRINCESS_DRINK:
+    case ITEM_MIRACLE_KINOKO:
+    case ITEM_GENKI_KINOKO:
+    case ITEM_KYODAIKA_KINOKO:
+    case ITEM_NURUNURU_KINOKO:
+    case ITEM_TOUMEI_KINOKO:
+    case ITEM_HEAVY_KINOKO:
+    case ITEM_WARIO_CAR:
+    case ITEM_SHELL_BODY:
+    case ITEM_TAMAGO_BODY:
+    case ITEM_REIKONKA:
+    case ITEM_SHIELD:
+    case ITEM_STAR:
+    case ITEM_SPECIAL_COIN_L:
+    case ITEM_SPECIAL_COIN_M:
+    case ITEM_FAIRY:
+    case ITEM_MONSTER_SHIELD:
+    case ITEM_EIYO_DRINK:
+    case ITEM_MAME_DRINK:
         bits = lbl_806D3500.bits;
         break;
-    case 0x1A:
-    case 0x23:
+    case ITEM_KYUUSYUU_KINOKO:
+    case ITEM_HANSYA_SHIELD:
         KartDriver_SetNoItems(bus->driver, 0);
         /* `|=` (bits is still 0 here), not `=`: the load goes through a temporary that
          * takes r0, so the zero above is `li r4` (regalloc_patterns 125). */
         bits |= lbl_806D3500.bits;
         break;
-    case 0x1:
-    case 0x2:
-    case 0x3:
-    case 0x4:
-    case 0x5:
-    case 0x6:
-    case 0x8:
-    case 0x9:
-    case 0xB:
-    case 0x12:
-    case 0x2E:
-    case 0x32:
-    case 0x33:
-    case 0x34:
+    case ITEM_HAMMER_L:
+    case ITEM_HAMMER_M:
+    case ITEM_KINOKO_HAMMER:
+    case ITEM_PIKOPIKO_HAMMER:
+    case ITEM_PIKOPIKO_HAMMER_W:
+    case ITEM_10T_HAMMER:
+    case ITEM_DENGEKI_STICK:
+    case ITEM_HARISEN:
+    case ITEM_BIYOYON_PUNCH:
+    case ITEM_HONOO_NO_MOTO:
+    case ITEM_JIGEN_BAKUDAN_SMALL:
+    case ITEM_BANANA:
+    case ITEM_GOLD_BANANA:
+    case ITEM_JUMBO_BANANA:
     case 0x35:
-    case 0x37:
-    case 0x38:
-    case 0x3D:
-    case 0x3E:
-    case 0x3F:
+    case ITEM_TARU:
+    case ITEM_GOROGOR_TAMAGO:
+    case ITEM_MIDORI_KOURA:
+    case ITEM_BLACK_KOURA:
+    case ITEM_GOLD_KOURA:
     case 0x45:
-    case 0x4D:
+    case ITEM_WANWAN:
     case 0x4F:
-    case 0x5F:
-    case 0x60:
-    case 0x61:
+    case ITEM_FIRE_BALL_M:
+    case ITEM_FIRE_BALL_L:
+    case ITEM_RARRY_X:
     case 0x63:
-    case 0x6A:
+    case ITEM_PETIT_MONSTER:
     case 0x70:
-    case 0x76:
-    case 0x89:
-    case 0x8A:
-    case 0x96:
+    case ITEM_POOKA:
+    case ITEM_SPANNER:
+    case ITEM_NISE_MARIO_COIN:
+    case ITEM_NEZUMI_BAKUDAN:
     case 0x11C:
     case 0x121:
         bus->slipYawRate = 0.0f;
         bits = lbl_806D3504.bits;
         break;
-    case 0x59:
+    case ITEM_JUMP_FUUIN_MISILE:
         ItemEffectBus_ClearMaskI(bus, 0x800000ULL);
         break;
-    case 0x5A:
+    case ITEM_AKIKAN:
         ItemEffectBus_ClearMaskI(bus, 0x0ULL);
         break;
-    case 0x74:
+    case ITEM_ITEM_FUUIN_MISILE:
         ItemEffectBus_ClearMaskI(bus, 0x40000000ULL);
         break;
-    case 0x75:
+    case ITEM_HANAKUSO_BAKUDAN:
         ItemEffectBus_ClearMaskI(bus, 0x1000000000ULL);
         break;
-    case 0x55:
+    case ITEM_RAKUGAKI_PEN:
         ItemEffectBus_ClearMaskI(bus, 0x800000000ULL);
         break;
-    case 0x85:
+    case ITEM_TRIPLE_RAKUGAKI_PEN:
         ItemEffectBus_ClearMaskI(bus, 0x800000000ULL);
         break;
-    case 0x58:
+    case ITEM_KINOKO_NO_KONA:
         ItemEffectBus_ClearMaskI(bus, 0x2000000000ULL);
         break;
-    case 0x98:
+    case ITEM_GUNYA_GUMMI:
         ItemEffectBus_ClearMaskI(bus, 0x100000000000ULL);
         break;
-    case 0x95:
+    case ITEM_USA_MIMI:
         ItemEffectBus_ClearMaskI(bus, 0x2000000000000ULL);
         break;
-    case 0x88:
+    case ITEM_HIGE_MISSILE:
         ItemEffectBus_ClearMaskI(bus, 0x4000000000000ULL);
         break;
-    case 0x8F:
+    case ITEM_DODEKA_ENPITU:
         ItemEffectBus_ClearMaskI(bus, 0x8000000000000ULL);
         break;
-    case 0x93:
+    case ITEM_KAMEN:
         ItemEffectBus_ClearMaskI(bus, 0x10000000000000ULL);
         break;
-    case 0x94:
+    case ITEM_OJAMA_FRAME:
         ItemEffectBus_ClearMaskI(bus, 0x20000000000000ULL);
         break;
     case 0x68:
-    case 0x79:
+    case ITEM_BIKUURI_BALL:
         ItemEffectBus_ClearMaskI(bus, 0x4000000000ULL);
         break;
-    case 0x99:
+    case ITEM_SUPER_STAR:
         ItemEffectBus_ClearMaskI(bus, 0x800000000000ULL);
         break;
-    case 0x9A:
+    case ITEM_MAGNET:
         ItemEffectBus_ClearMaskI(bus, 0x400000000000ULL);
         break;
-    case 0x8C:
+    case ITEM_UNIBO:
         ItemEffectBus_ClearMaskI(bus, 0x1000000000000ULL);
         break;
-    case 0x9B:
+    case ITEM_BANANA_TRAIN:
         ItemEffectBus_ClearMaskI(bus, 0x400200000000000ULL);
         break;
-    case 0x9D:
+    case ITEM_PUMP:
         ItemEffectBus_ClearMaskI(bus, 0x40000000000ULL);
         break;
     case 0x9E:
@@ -447,151 +448,151 @@ void ItemEffectBus_ApplyItemEventSet(ItemEffectBus *bus, unsigned int event, int
     bus->actionMode = mode;
     ItemEffectBus_Commit(bus, bus->mask & 0x8FFFFFFFFFFFFFFFULL);
     switch (event) {
-    case 0x58:
+    case ITEM_KINOKO_NO_KONA:
         add = 0x0000002000000000ULL;
         break;
-    case 0x88:
+    case ITEM_HIGE_MISSILE:
         add = 0x0004000000000000ULL;
         break;
-    case 0x8F:
+    case ITEM_DODEKA_ENPITU:
         add = 0x0008000000000000ULL;
         break;
-    case 0x93:
+    case ITEM_KAMEN:
         add = 0x0010000000000000ULL;
         break;
-    case 0x94:
+    case ITEM_OJAMA_FRAME:
         add = 0x0020000000000000ULL;
         break;
-    case 0x12:
+    case ITEM_HONOO_NO_MOTO:
     case 0x45:
-    case 0x5F:
-    case 0x60:
+    case ITEM_FIRE_BALL_M:
+    case ITEM_FIRE_BALL_L:
     case 0x70:
         add = 0x0000000000080000ULL;
         break;
-    case 0x39:
-    case 0x3A:
-    case 0x8E:
+    case ITEM_TARAI:
+    case ITEM_GOLD_TARAI:
+    case ITEM_MAME_BLOCK:
         add = 0x0200000000000000ULL;
         break;
-    case 0x75:
+    case ITEM_HANAKUSO_BAKUDAN:
         add = 0x0000001000000000ULL;
         break;
-    case 0x55:
+    case ITEM_RAKUGAKI_PEN:
         add = 0x0000000800000000ULL;
         break;
-    case 0x85:
+    case ITEM_TRIPLE_RAKUGAKI_PEN:
         add = 0x0000000800000000ULL;
         break;
-    case 0x2B:
+    case ITEM_TERESA:
         add = 0x0000000000000002ULL;
         break;
-    case 0x2D:
+    case ITEM_HARISENBON:
         add = 0x0000000000000020ULL;
         break;
-    case 0x46:
+    case ITEM_GABYOU:
         add = 0x0000000000000020ULL;
         break;
     case 0x8D:
         add = 0x0000000000000020ULL;
         break;
-    case 0x5C:
+    case ITEM_DEKATIBI_TIYA:
         add = 0x0000000000000008ULL;
         break;
-    case 0x5D:
+    case ITEM_KAKUKAKU_TIYA:
         add = 0x0000000000000010ULL;
         break;
-    case 0x50:
+    case ITEM_PIE:
         add = 0x0000000000000200ULL;
         break;
     case 0x65:
         add = 0x0000000000000800ULL;
         break;
-    case 0x40:
+    case ITEM_ENRAKU:
         add = 0x0000000000000800ULL;
         break;
-    case 0x4A:
+    case ITEM_NEBANEBA_OIL:
     case 0x4B:
         add = 0x0000000000040000ULL;
         break;
-    case 0x71:
+    case ITEM_RAI_UN:
         add = 0x0000000000200000ULL;
         break;
-    case 0x72:
+    case ITEM_YUKI_GUMO:
         add = 0x0000000000400000ULL;
         break;
-    case 0x73:
+    case ITEM_AMA_GUMO:
         add = 0x0000000000100000ULL;
         break;
     case 0x53:
         add = 0x0000000008000000ULL;
         break;
     case 0x68:
-    case 0x79:
+    case ITEM_BIKUURI_BALL:
         add = 0x0000004000000000ULL;
         break;
-    case 0x5A:
+    case ITEM_AKIKAN:
         add = 0x0000000000000000ULL;
         break;
     case 0x67:
         add = 0x0000000200000000ULL;
         break;
-    case 0x6B:
+    case ITEM_BOSS_GARAGA:
         add = 0x0000000400000000ULL;
         break;
-    case 0x59:
+    case ITEM_JUMP_FUUIN_MISILE:
         add = 0x0000000000800000ULL;
         break;
-    case 0x98:
+    case ITEM_GUNYA_GUMMI:
         add = 0x0000100000000000ULL;
         break;
-    case 0x8:
+    case ITEM_DENGEKI_STICK:
     case 0x11C:
         add = 0x0100000000020000ULL;
         break;
-    case 0x1:
-    case 0x2:
-    case 0x3:
-    case 0x4:
-    case 0x5:
-    case 0x6:
-    case 0x9:
-    case 0xB:
-    case 0x2E:
-    case 0x32:
-    case 0x33:
-    case 0x34:
+    case ITEM_HAMMER_L:
+    case ITEM_HAMMER_M:
+    case ITEM_KINOKO_HAMMER:
+    case ITEM_PIKOPIKO_HAMMER:
+    case ITEM_PIKOPIKO_HAMMER_W:
+    case ITEM_10T_HAMMER:
+    case ITEM_HARISEN:
+    case ITEM_BIYOYON_PUNCH:
+    case ITEM_JIGEN_BAKUDAN_SMALL:
+    case ITEM_BANANA:
+    case ITEM_GOLD_BANANA:
+    case ITEM_JUMBO_BANANA:
     case 0x35:
-    case 0x37:
-    case 0x38:
-    case 0x3D:
-    case 0x3E:
-    case 0x3F:
-    case 0x4D:
+    case ITEM_TARU:
+    case ITEM_GOROGOR_TAMAGO:
+    case ITEM_MIDORI_KOURA:
+    case ITEM_BLACK_KOURA:
+    case ITEM_GOLD_KOURA:
+    case ITEM_WANWAN:
     case 0x4F:
-    case 0x61:
+    case ITEM_RARRY_X:
     case 0x63:
-    case 0x6A:
-    case 0x76:
-    case 0x89:
-    case 0x8A:
-    case 0x96:
+    case ITEM_PETIT_MONSTER:
+    case ITEM_POOKA:
+    case ITEM_SPANNER:
+    case ITEM_NISE_MARIO_COIN:
+    case ITEM_NEZUMI_BAKUDAN:
     case 0x121:
         add = 0x0100000000000000ULL;
         break;
     case 0x9E:
         add = 0x0000080000000000ULL;
         break;
-    case 0x74:
+    case ITEM_ITEM_FUUIN_MISILE:
         add = 0x0000000040000000ULL;
         break;
-    case 0x95:
+    case ITEM_USA_MIMI:
         add = 0x0002000000000000ULL;
         break;
-    case 0x2C:
+    case ITEM_KLAXON:
         add = 0x0000000000002000ULL;
         break;
-    case 0x3C:
+    case ITEM_ONCHI_SPEAKER:
         add = 0x0000000002000000ULL;
         break;
     }
@@ -651,80 +652,80 @@ void ItemEffectBus_ApplyItemConfirm(ItemEffectBus *bus, int item)
 
     switch (item) {
     case 0x142:
-        mask |= lbl_806D3508;
+        mask |= kItemConfirmMask_KyuusyuuKinoko;
         break;
-    case 0x22:
-        mask |= lbl_806D3510;
+    case ITEM_SHIELD:
+        mask |= kItemConfirmMask_Shield;
         break;
-    case 0x1B:
-        mask |= lbl_806D3518;
+    case ITEM_NURUNURU_KINOKO:
+        mask |= kItemConfirmMask_NurunuruKinoko;
         break;
-    case 0x2C:
-        mask |= lbl_806D3520;
+    case ITEM_KLAXON:
+        mask |= kItemConfirmMask_Klaxon;
         break;
-    case 0x3C:
-        mask |= lbl_806D3528;
+    case ITEM_ONCHI_SPEAKER:
+        mask |= kItemConfirmMask_OnchiSpeaker;
         break;
-    case 0x23:
-        mask |= lbl_806D3530;
+    case ITEM_HANSYA_SHIELD:
+        mask |= kItemConfirmMask_HansyaShield;
         break;
-    case 0x52:
-        mask |= lbl_806D3538;
+    case ITEM_HIGH_BEAM:
+        mask |= kItemConfirmMask_HighBeam;
         break;
-    case 0x1D:
-        mask |= lbl_806D3540;
+    case ITEM_HEAVY_KINOKO:
+        mask |= kItemConfirmMask_HeavyKinoko;
         break;
-    case 0x1A:
-        mask |= lbl_806D3508;
+    case ITEM_KYUUSYUU_KINOKO:
+        mask |= kItemConfirmMask_KyuusyuuKinoko;
         break;
-    case 0x9B:
-        mask |= lbl_806D3548;
+    case ITEM_BANANA_TRAIN:
+        mask |= kItemConfirmMask_BananaTrain;
         break;
-    case 0x0E:
-    case 0x10:
-    case 0x15:
-    case 0x16:
-    case 0x1E:
-    case 0x1F:
-    case 0x20:
-    case 0x24:
-    case 0x28:
+    case ITEM_POWER_ESA:
+    case ITEM_STAR_BANANA:
+    case ITEM_PRINCESS_DRINK:
+    case ITEM_MIRACLE_KINOKO:
+    case ITEM_WARIO_CAR:
+    case ITEM_SHELL_BODY:
+    case ITEM_TAMAGO_BODY:
+    case ITEM_STAR:
+    case ITEM_MONSTER_SHIELD:
         mask |= 0x0000010020000040ULL;
         break;
-    case 0x21:
+    case ITEM_REIKONKA:
         mask = 0x0000008000000080ULL;
         break;
-    case 0x1C:
+    case ITEM_TOUMEI_KINOKO:
         mask = 0x0000008000000000ULL;
         break;
-    case 0x0C:
-    case 0x0D:
-    case 0x0F:
-    case 0x11:
-    case 0x13:
-    case 0x14:
-    case 0x18:
-    case 0x25:
-    case 0x26:
-    case 0x27:
-    case 0x8B:
-    case 0x91:
+    case ITEM_CAKE:
+    case ITEM_NINNIKU:
+    case ITEM_MONSTER_ESA:
+    case ITEM_MELON:
+    case ITEM_OISII_BANANA:
+    case ITEM_NIKU:
+    case ITEM_GENKI_KINOKO:
+    case ITEM_SPECIAL_COIN_L:
+    case ITEM_SPECIAL_COIN_M:
+    case ITEM_FAIRY:
+    case ITEM_EIYO_DRINK:
+    case ITEM_MAME_DRINK:
         mask |= 0x140ULL;
         break;
-    case 0x99:
-        mask |= lbl_806D3550;
+    case ITEM_SUPER_STAR:
+        mask |= kItemConfirmMask_SuperStar;
         break;
-    case 0x9A:
-        mask |= lbl_806D3558;
+    case ITEM_MAGNET:
+        mask |= kItemConfirmMask_Magnet;
         break;
-    case 0x8C:
-        mask |= lbl_806D3560;
+    case ITEM_UNIBO:
+        mask |= kItemConfirmMask_Unibo;
         break;
-    case 0x9D:
-        mask |= lbl_806D3568;
+    case ITEM_PUMP:
+        mask |= kItemConfirmMask_Pump;
         break;
-    case 0x17:
-    case 0x19:
+    case ITEM_DASH_KINOKO:
+    case ITEM_KYODAIKA_KINOKO:
     case 0x9C:
         break;
     }
@@ -796,7 +797,7 @@ void ItemEffectBus_TickTornadoCooldown(ItemEffectBus *bus)
     if (bus->tornadoCooldown > 0) {
         bus->tornadoCooldown--;
     } else {
-        clear |= lbl_806D3570;
+        clear |= kTornadoCooldownClearMask;
     }
     ItemEffectBus_Commit(bus, bus->mask & ~clear);
 }
