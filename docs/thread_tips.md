@@ -6093,6 +6093,10 @@ copies with guessed names. Method that kept every step byte-identical:
   bytes behind the class names instead of in front. Not landed.
   tools/own_pool.py now follows a unit's own renamed RTTI-name key
   (`"@229": "lbl_806D7318"`) by its bytes, as it did for `extern:` keys.
+- clFlowItem.cpp keeps `extern long g_characterId;`: as `int` (clGame.h)
+  ItemSelect_FillRemainingSlots allocates other registers (r30/r29 for
+  r26) and reaches its layout table through the section symbol. Tachometer
+  and the tornado fragments read g_ccClass through clGame.h.
 - Unnamed data that code uses by name (restoration.py, 3,464 on 12-23): most
   are `.sdata2` floats (about 1,000 outside autodata; literals once their pool
   is written out) and `.rodata` strings kept named for pool order. Of the

@@ -14,7 +14,7 @@ extern int Item_CheckWallCollision();
 extern void Item_ComputeYawRelativeApproach();
 extern void Item_DecayVelocityScalar(void *, float);
 
-extern unsigned int g_ccClass;
+#include "game/clGame.h"
 
 #pragma exceptions on
 void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
@@ -51,8 +51,8 @@ void Tornado_LockOnHomingTick(ItemObject *self, ItemWorkCommon *work)
             break;
         case 2:
             Item_DecayVelocityScalar(self, 1.0f);
-            Item_AccelClampVelocity(self, (int)g_ccClass == 0 ? 12.0f : 17.0f,
-                                    (int)g_ccClass == 0 ? 1.0f : 2.0f);
+            Item_AccelClampVelocity(self, g_ccClass == 0 ? 12.0f : 17.0f,
+                                    g_ccClass == 0 ? 1.0f : 2.0f);
             RaceVoice_OnItemMove(&self->position);
             break;
         }

@@ -1786,11 +1786,6 @@
     "@825": "jumptable_803F98F4"
   },
   "src/game/TornadoItem.c": {
-    "@107": "@etb_8000B70C",
-    "@108": "@eti_80023FA8",
-    "@223": "jumptable_804217D8",
-    "@224": "@etb_8000B714",
-    "@225": "@eti_80023FB4"
   },
   "src/game/TornadoFlight.c": {
     "@22": "@etb_8000B71C",
