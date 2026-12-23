@@ -1676,6 +1676,17 @@ shaped for the wrong compiler, so they keep their version:
   too: leave padding unnamed. So KartMovement.h can take the constructor's
   real member classes (carobject_init_private.h) once CarTrivial derives
   from Vec3.
+  Tried 12-24 and reverted: it does not work for the whole object. The
+  target `~KartMovement` (KartMovement_Dtor, 0x64) destroys only the CarElem
+  array at 0x258. With MovementVector/MovementState members and out-of-line
+  destructors it grows to 0x130; with inline empty destructors the call to
+  `__dt__10CarTrivialFv` at 0x1AC stays and the weak destructors are emitted
+  twice (main.dol 0x40 larger). So in the original class only the CarElem
+  array has a destructor; pos, heading, movementOffset and the rest were
+  plain Vec3/struct members, and the constructor's MovementVector,
+  MovementState and CarTrivial destructors belong to other objects. Keep
+  KartMovement.h's plain members and the separate MovementInit view in
+  KartMovement.cpp until those owners are found.
 - PlayerData_AllCupsCleared3rd: 1.2.5n strength-reduced pointer increments.
 The large diffs in the others are whole dtors/templates moving (inline and
 emission order), not tried further.
@@ -4891,19 +4902,35 @@ Answer to "What does not explain ..." above, read from the compiler source
 - Seen with it in resultscene_nm1: `ChoicePanel_Draw` est 514 against 512,
   so its callers keep the call; `ChoicePanel_Choose` (five statements) is
   not expanded because it calls `ChoicePanel_Update`.
-- Trial in clCSSceneAccoladeTA (not landed): the five CoinContinue members
-  as `inline` functions of an included file with `-sym on`. The
-  constructor and Update are then generated behind
-  clCSSceneAccoladeTA::Update as in the target, but Draw, Select and the
-  destructor are expanded, because the panel functions they call are plain
-  external functions there (one node each). With stand-in inline bodies
-  above the limit for `ChoicePanel_Draw` and `ChoicePanel_Choose`, Draw
-  and Select stay out of line and match. So the original included the
-  panel's inline functions (game/resultscene_gettitle_panel.h, kept by
-  resultscene_nm1) in every unit that uses the panel; the other units'
-  copies were dropped by the linker. RecordBanner's Update and constructor
-  sit in the unit's main .text between Update and DrawResult: a class
-  defined in the .cpp with its members in the class body.
+- clCSSceneAccoladeTA (landed, no extab_order entry): the five
+  CoinContinue members are inline functions of game/CoinContinueInline.h
+  with `-sym on`, and the unit includes the yes/no panel's real inline
+  functions, game/ChoicePanelInline.h (split out of
+  resultscene_gettitle_panel.h; `#define CHOICEPANEL_INLINE` plus the
+  vector list macros ahead of the includes). Each step was read off
+  `tools/inltrace.py`:
+  - With the panel functions as plain external functions (one node each)
+    Draw, Select and the destructor were expanded. With the real bodies
+    `ChoicePanel_Draw` and `ChoicePanel_Choose` are over 512, so their
+    callers are too.
+  - `~ChoicePanel` was 405 until `~SpriteHolder` (the four sprite slots)
+    was the inline `Sprite_Destroy(s, 1)` that resultscene_nm1 has: 513.
+    The panel holder's destructor is the inline `delete p`.
+  - RecordBanner's Update and constructor sit in the unit's main .text
+    between Update and DrawResult: Update is an inline function of the
+    .cpp (generated behind the scene's Update), the constructor an
+    ordinary one. Update was 479 with the sprite handles tested by hand,
+    509 with SpriteBox's inline members (SetActive, SetAlpha, Cull) and 514
+    with the sprite holder read through `get()`. Inline calls cost a few
+    nodes more than the same code written out, so the original's small
+    accessors matter near the limit.
+  - The panel functions' weak copies get the names of resultscene_nm1's
+    in tools/extab_user_renames.json (`__dt__11ChoicePanelFv`, the two
+    vector destructors, `init`, ...); otherwise the unit would keep and
+    call its own copies.
+  - Three prototypes of the unit (TexMgr_SetTexture, _SetAlign,
+    _ApplyAlign) now take `void *` like the panel's declarations, and
+    `ChoicePanel_Update` takes the panel pointer everywhere.
 - What this means for the open units:
   - clCSSceneAccoladeTA, clFlowCard (state classes, down to
     CoinWait_TickFinish) and the other panel users: the state classes are

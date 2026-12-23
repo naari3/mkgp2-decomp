@@ -272,7 +272,7 @@ void PathCursor_ResetToPath(PathCursor *self, Waypoint *points)
 
 /* ---- PathCursor_Free.c ---- */
 #pragma push
-extern void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 
 void *PathCursor_Free(void *p, short should_delete) {
     if ((p != 0) && (0 < should_delete)) {

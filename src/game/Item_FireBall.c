@@ -37,7 +37,7 @@ typedef struct HitFlashEffect {
     unsigned char flag190;       /* 0x190 */
 } HitFlashEffect;
 
-extern void Effect_HitFlash_Update(void);
+#include "game/DrawEffectHitFx.h"
 extern HitFlashEffect * DrawEffect_SpawnDirect(void *);
 
 void Item_FireBall_SpawnHitFlash(HitFlashSrc *src, HitFlashTarget *target, signed char type, float yaw)
@@ -125,7 +125,6 @@ static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *se
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
 
-extern void Effect_Cluster16_Update(unsigned char *e);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float k, int *landed, float *gy);
 
 

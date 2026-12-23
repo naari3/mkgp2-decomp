@@ -61,7 +61,7 @@ extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 
 void DrawManager_GetOrCreate(void);
-void SetResourceLoadingFlag(int on);
+#include "game/clRom.h"
 void DMAChannelManager_Init(void);
 void TransitionEffect_GetOrCreate(void);
 void SoundChannels_ClearAll(void);
@@ -69,7 +69,7 @@ void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
 void RankingTable_Init(void *ctx);
-void SoundDriver_GetOrCreate(int arg);
+#include "game/clItemBoxManager.h"
 #include "game/auto_ONKARTHIT_block.h"
 void KartMovement_EquipItem(void *obj, int item);
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);
@@ -84,13 +84,11 @@ void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 void Object_SetJObjScaleXYZ(void *o, float x, float y, float z);
 
 void CObj_DebugVizPathFlush(void *scene);
-void CourseEnvironment_RenderObjects_Timed(void *env);
+#include "game/CourseEnvironment.h"
 void DrawEffect_TickAndCull(void);
 void HSD_StateInvalidate(int mask);
 void NokoNoko_Render(void);
 void Object_RenderJObjIfWithinRange(void *o);
-void Subsystem36c_DispatchPass2_Timed(void *env);
-void Subsystem36c_DispatchPass4_Timed(void *env);
 void TransitionEffect_RenderPass(void *te, int pass);
 void TransparentDraw_SortAndDispatch(void);
 void clDrawMan_Buckets_Dispatch(void *dm);
@@ -105,18 +103,15 @@ extern VObj *g_drawManager;
 extern VObj *g_itemBoxManager;
 extern void Vec3c_Dtor();
 void ClRomTable_PurgeAll(void);
-void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 void SceneDrawList_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void __destroy_arr(void *block, void *dtor, unsigned long size, unsigned long count);
-void clRom_PurgeAll(void);
 void NokoNoko_Shutdown(void);
 void HudManager_dtor(void *hud, int del);
 void __dt__7ResCtrlFv(void);
 extern void *__vt__9clCGameDK[];
-extern void Alloc();
 extern void HUD_Init();
-extern void CourseEnvironment_Ctor();
 extern void WeatherSystem_Init();
 extern void __construct_array();
 extern void __ct__10clNormal3DFPCcUc();
@@ -232,7 +227,6 @@ void ChallengeGoalCamera_Update(void *, void *, void *);
 unsigned char KartMovement_CanReceiveItem(void *, int);
 void RenderObj_UseItem(void *, int, int);
 void LakituStart_UpdateCountdown(void *);
-void CourseEnvironment_UpdateAndCullZones_Timed(void *);
 unsigned char NokoNoko_CheckHitAndKill(NkVec *pos, NkVec *hit, float radius);
 void KartItem_GetCarVelocityVec3(void *car, NkVelVec *out);
 void Vec3_Normalize(void *in, void *out);

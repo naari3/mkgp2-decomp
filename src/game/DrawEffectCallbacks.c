@@ -60,7 +60,7 @@ extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
 
 extern void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);
 
-extern void Effect_ExplosionPiece_Update(unsigned char *e);
+#include "game/DrawEffectHitFx.h"
 
 
 static inline void TransformVelocity(Vec *v, float m[4][4])

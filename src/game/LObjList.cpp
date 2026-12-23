@@ -4,8 +4,8 @@ extern "C" {
 void HSD_LObjDeleteCurrentAll(void*);
 void HSD_LObjAddCurrent(void*);
 void HSD_LObjRemoveAll(void*);
-void clRom_Release(void*);
-void MemoryManager_TimedFree(void*);
+#include "game/clRom.h"
+#include "game/MemoryManager_Alloc.h"
 /* The head of the scene's light list (.sbss 0x806D1130). */
 void *g_sceneLights;
 
@@ -68,8 +68,6 @@ BuiltinLightDesc g_sceneDefaultLightDesc = {
     0, &g_sceneFillLightDesc, 0x0004, 0, { 0xFF, 0xFF, 0xFF, 0xFF }, 0, 0, 0
 };
 extern "C" {
-void* FileLoader_Open(const char*);
-void* Archive_GetCurrent(void*);
 void* HSD_ArchiveGetPublicAddress(void*, const char*);
 void* HSD_LObjLoadDesc(void*);
 

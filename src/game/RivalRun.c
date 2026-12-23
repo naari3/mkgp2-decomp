@@ -646,13 +646,11 @@ extern const char g_lakituStartFile[] = "jyugemu_start.dat";
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 extern void CObj_DebugVizPathFlush(void *);
-extern void CourseEnvironment_RenderObjects_Timed(void *);
+#include "game/CourseEnvironment.h"
 extern void DrawEffect_TickAndCull();
 extern void ItemObjectManager_Render();
 #include "game/auto_ONKARTHIT_block.h"
 extern void Object_RenderJObjIfWithinRange(void *);
-extern void Subsystem36c_DispatchPass2_Timed(void *);
-extern void Subsystem36c_DispatchPass4_Timed(void *);
 extern void TransitionEffect_RenderPass(void *, int);
 extern void TransparentDraw_SortAndDispatch();
 extern void clDrawMan_Buckets_Dispatch(void *);
@@ -722,7 +720,6 @@ C_REGION_BEGIN
 extern void CObj_GetInterest(void *, void *);
 extern void CObj_GetEyePosition(void *, void *);
 extern void ChallengeGoalCamera_Update(void *, void *, void *);
-extern void CourseEnvironment_UpdateAndCullZones_Timed(void *);
 extern void *GetInputManager(void);
 extern void HUD_FrameUpdate(void *);
 extern void *InputMgr_GetPlayer(void *mgr, int idx);
@@ -1523,17 +1520,15 @@ float RivalRun_CalcPathDistance(RRPathFollower *pf, RRVec3 *from, RRVec3 *to) {
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 extern void ClRomTable_PurgeAll();
-extern void CourseEnvironment_Dtor(void *, int);
 extern void ItemObjectManager_Reset();
-extern void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 extern void PathParticipantArray_Dtor(void *, int);
 extern void Path_ResetCursorForKart(void *, int);
 extern void RankingTable_Init(void *);
 extern void SceneDrawList_Reset();
 #include "game/BootDispatcher.h"
-extern void SetResourceLoadingFlag(int);
+#include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
-extern void clRom_PurgeAll();
 extern void WeatherSystem_Dtor(void *, int);
 extern void CollisionMgr_dtor(void *, int);
 extern void HudManager_dtor(void *, int);
@@ -1666,7 +1661,7 @@ extern struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 extern void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 extern void Scene3D_SetupProjection(void *scene, float a, float b);
 extern void SoundChannels_ClearAll();
-extern void SoundDriver_GetOrCreate(int arg);
+#include "game/clItemBoxManager.h"
 extern void TransitionEffect_GetOrCreate();
 
 /* --- extern decls: sda21-referenced data --- */

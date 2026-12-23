@@ -178,7 +178,7 @@ extern PathManager* g_raceRankingPathObject;
 void ProcessSystemTick(const char*);
 unsigned char* SyncSlot_GetRecv();
 unsigned char* SyncSlot_GetHostSend();
-void SetResourceLoadingFlag(int);
+#include "game/clRom.h"
 void DMAChannelManager_Init();
 void TransitionEffect_GetOrCreate();
 void CourseData_GetOrCreate(int, int, int);
@@ -518,7 +518,6 @@ void ItemObjectManager_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
 void SceneDrawList_Reset(void);
-void clRom_PurgeAll(void);
 void Tachometer_Destroy();
 void HitMessageOverlay_Destroy();
 
@@ -718,7 +717,7 @@ void __dt__11LakituStartFv(void *lakitu, int flag);
 void Jyugemu_Flag_Tick(void *flag);
 void Jyugemu_ReverseFlag_Tick(void *flag);
 void LapBannerScene_UpdateAndDriveAnim(void *banner);
-void CourseEnvironment_UpdateAndCullZones_Timed(void *env);
+#include "game/CourseEnvironment.h"
 int Race_CompareKartProgress(void *path, int a, int b);
 void CObj_GetEyePosition(void *scene, VsVec *v);
 void CObj_GetInterest(void *scene, VsVec *v);

@@ -114,7 +114,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
 extern void Mtx44_GetTranslation_RowMajor(void *dst, void *src);
 extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
 extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
-extern void Effect_ExplosionPiece_Update(void);
+#include "game/DrawEffectHitFx.h"
 extern unsigned char *DrawEffect_SpawnDirect(void (*fn)(void));
 extern void Vec3_Copy(void *dst, void *src);
 extern float Rand_RangeFloat(float lo, float hi);
@@ -439,13 +439,7 @@ AnimEntry g_gunyaGummiHeldAnim[7] = {
 
 typedef float Mtx44[4][4];
 
-extern void *AnimStatePool_Alloc(void *pool);
-extern void AnimStatePool_Free(void *anim);
-extern float AnimState_GetTotalScaleX(void *anim);
-extern float AnimState_GetTotalScaleY(void *anim);
-extern float AnimState_GetTotalScaleZ(void *anim);
-extern void AnimState_SetGlobalScale(void *anim, float scale);
-extern void AnimState_Step(void *anim);
+#include "game/AnimState.h"
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
 extern void Item_InitLaunchFromKart(float speed, float b, ItemObject *self, void *pos);

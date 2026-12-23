@@ -1,3 +1,4 @@
+#include "game/clFlow.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/types/PlayerData.h"
@@ -68,8 +69,6 @@ void PSMTXIdentity(float*);
 void PSMTXConcat(const float*, const float*, float*);
 void PSMTXRotRad(float*, int, float);
 unsigned char RenderObj_ItemStateMachine_Timed(FKDriver*, int, float, float);
-unsigned char FlowTimer_Set(float);
-unsigned char FlowGuide_Open(int);
 const char* GetTextureByIdAndLang(unsigned int, int);
 void TexMgr_SetTexture(TextManager*, const char*, ...);
 void TexMgr_SetPos(TextManager*, float, float);
@@ -77,7 +76,6 @@ void TexMgr_SetPos(TextManager*, float, float);
 int GetCoinMilage(PlayerData *);
 void* GetInputManager();
 void InputMgr_GetPlayer(void*, int);
-void PlayDecideSE();
 unsigned char IsCardValid();
 
 
@@ -87,7 +85,7 @@ void CObj_DebugVizPathFlush(void*); void KartDriver_RenderTimed(void*,int,int);
 
 void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,void*,int); void SpriteHandle_DrawOnce(void*,int);
 
-void PlaySelectChangeSE(); int FlowGuide_Close(); int FlowCaption_Close(short);
+
 void KartMovement_ResetOnGoal(void*); void* KartDriver_Dtor(void*,short);
 
 void LObjList_Destroy(void*,int); void MemoryManager_TimedFree(void*); void ReleaseResource(int);

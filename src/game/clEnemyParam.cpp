@@ -12,7 +12,7 @@ void operator delete(void *p);
 
 extern "C" {
 void DebugPrintf(const char *fmt, ...);
-void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 }
 
 struct AISingleton {

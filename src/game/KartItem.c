@@ -3035,7 +3035,7 @@ extern "C" {
 HSD_JObj *Archive_GetRootJObj(void *obj);
 void ISESlot_Dtor(void *slot, int flags);
 void KartTireFX_Dtor(void *fx, int flags);
-void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 void Object_DtorWithGXSync(void *obj, int flags);
 void SceneRender_CmdA_8a9e8(void *camera, void *jobj);
 void ItemEffectBus_Dtor(void *obj, int flags);

@@ -394,7 +394,7 @@ extern "C" void *g_courseZoneObjectLists[243] = {
 
 extern "C" {
 void *ResolveJointByName(void *, const char *);
-void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 extern int g_cupId, g_gameMode, g_longRoundFlag, g_reverseRoundFlag;
 extern int g_courseObjectLap;
 void Caster_Cull(void *);

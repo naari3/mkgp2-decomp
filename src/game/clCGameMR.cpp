@@ -5,6 +5,7 @@
  */
 
 #include "game/SceneFog.h"
+#include "game/miyazakishare/DListUtil.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/Vec3.h"
@@ -54,7 +55,7 @@ typedef clCGameMR SuikaBall;
 
 extern "C" {
 extern void CObj_DebugVizPathFlush(void *cobj);
-extern void CourseEnvironment_RenderObjects_Timed(void *env);
+#include "game/CourseEnvironment.h"
 extern void DrawEffect_TickAndCull(void);
 extern void GXBegin(int type, int fmt, unsigned short n);
 extern void GXClearVtxDesc(void);
@@ -80,8 +81,6 @@ extern void ItemObjectManager_Render(void);
 #include "game/auto_ONKARTHIT_block.h"
 void Object_RenderJObjEx(void *o, void *node, int mask);
 extern void Object_RenderJObjIfWithinRange(void *o);
-extern void Subsystem36c_DispatchPass2_Timed(void *env);
-extern void Subsystem36c_DispatchPass4_Timed(void *env);
 extern void SuikaBallObj_Render(void *o);
 extern void TransitionEffect_RenderPass(void *te, int pass);
 extern void TransparentDraw_SortAndDispatch(void);
@@ -97,7 +96,6 @@ extern const Vec3 g_suikaBallFenceEdges[4][2];
 extern void CObj_GetInterest(void *cobj, Vec3 *v);
 extern void CObj_GetEyePosition(void *cobj, Vec3 *v);
 extern void ChallengeGoalCamera_Update(void *cam, void *cobj, float (*mtx)[4]);
-extern void CourseEnvironment_UpdateAndCullZones_Timed(void *env);
 extern void DebugPrintf(const char *fmt, ...);
 extern void *GetInputManager(void);
 extern void HUD_FrameUpdate(void *hud);
@@ -147,12 +145,11 @@ Vec3 g_suikaCamInterest;
 extern void ClRomTable_PurgeAll();
 extern void ItemObjectManager_Reset();
 void MemoryManager_Free(void *p);
-void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 void RankingTable_Init(void *ctx);
 extern void SceneDrawList_Reset();
-void SetResourceLoadingFlag(int flag);
+#include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
-extern void clRom_PurgeAll();
 void __dt__7clCGameFv(void *p, int flag);
 void SuikaBallObj_Dtor(void *p, int flag);
 void HudManager_dtor(void *p, int flag);
@@ -166,7 +163,7 @@ void ItemObjectManager_Init(void);
 void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
-void SoundDriver_GetOrCreate(int arg);
+#include "game/clItemBoxManager.h"
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 void Scene3D_SetupProjection(void *scene, float a, float b);
 void HUD_RegisterOverlay(void *hud, int id, int arg);
@@ -189,9 +186,7 @@ void Object_SetColorAlphaOnly(void *o, float a, int idx);
 void Object_SetJObjPositionVec(void *o, struct Vec3 *v);
 void Object_SetJObjRotationY(void *o, float r);
 void Object_SetJObjScaleXYZ(void *o, float x, float y, float z);
-float LUT_Sin12Bit(float x);
 unsigned char Terrain_GetGroundHeightWithPenetration(Vec3 *pos, float *height, void *a, void *b, float r);
-float LUT_CosineDeg(float x);
 extern float g_randTable64[];
 extern float g_randTable48[];
 

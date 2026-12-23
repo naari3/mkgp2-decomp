@@ -16,7 +16,7 @@ void SetKartVariant(int);
 void CardSession_Reset();
 void SpriteHandle_ResetAll();
 void ResEntry_ReleaseAll();
-void clRom_PurgeAll();
+#include "game/clRom.h"
 #include "game/StrPcbDevice.h"
 void StrPcb_WaitForState1(void *);
 void SetSyncTarget(int);

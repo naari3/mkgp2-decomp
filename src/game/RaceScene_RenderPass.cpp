@@ -178,7 +178,6 @@ void SetSyncTarget(int target);
 void ItemUse_ResetAllKartUseSlots(void);
 void RaceScene_ClearPlayerSlotPointers(void);
 void ProcessSystemTick(const char *msg);
-void SetResourceLoadingFlag(int flag);
 void DMAChannelManager_Init(void);
 void TransitionEffect_GetOrCreate(void);
 void SoundChannels_ClearAll(void);
@@ -206,11 +205,10 @@ void Scene3D_SetupProjection(clCamera *scene, float x, float y);
 float RaceScene_GetPerspFovyForCup(void);
 void CObj_UpdatePerspParam(clCamera *scene, float fovy);
 unsigned char *GetKartSlotKartVariant(int slot);
-void ItemSelect_AddSlotItem(ItemSelect *sel, int item, int flag);
+#include "game/ItemSelect.h"
 void SetCourseScene3D(clCamera *scene);
 void CourseBgm_Load(void);
 void PreloadEffectResources(int set);
-int ItemSelect_GetSlotItemId(ItemSelect *sel, int slot);
 void PreloadItemResources(int item);
 void *GetEnemyParam(void);
 void clEnemyParam_FillItemListIds(void *param, int mode, int cup, int round);
@@ -239,26 +237,23 @@ extern unsigned char g_nonFirstFinishFlag;
 unsigned char ItemShowcase_Update(void *overlay);
 void ItemShowcase_dtor(void *overlay, int flag);
 int rand(void);
-void PathManager_RefreshFinishPositions(void *path);
+#include "game/PathManager.h"
 void TitleStats_FinalizeRace_WithRankSnapshot(void *stats);
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 void ItemObjectManager_PerFrameUpdate(void *ctx);
 unsigned char IsRaceStarted(void);
 float CalcSoundDirection(void *render, void *path, float *steer, int flag);
-void ItemBox_ProcessPickup(void *sel, void *car, int a, unsigned int held, int b, float steer);
 int GetCoinMilage(PlayerData *playerData);
 void CoinJumpFlasher_Toggle(void *car);
 void RankingMgr_UpdatePositions(void *ai);
-float *Path_LookupCheckpointOffset(void *path, int a, int b);
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
 void CollisionMgr_Update(void *coll);
-void PathManager_UpdateAll(void *path);
 unsigned char LakituStart_UpdateCountdown(void *lakitu);
 void Jyugemu_Flag_Tick(void *flag);
 void Jyugemu_ReverseFlag_Tick(void *flag);
 void LapBannerScene_UpdateAndDriveAnim(void *banner);
-void CourseEnvironment_UpdateAndCullZones_Timed(void *env);
+#include "game/CourseEnvironment.h"
 void CObj_GetEyePosition(void *scene, Vec *v);
 void CObj_GetInterest(void *scene, Vec *v);
 #ifdef __MWERKS__
@@ -283,7 +278,6 @@ void HudManager_SetCoinCount(void *hud, int v);
 void TransitionEffect_Tick(void *fx);
 void HudManager_ShowFinalLap(void *hud);
 void CoinJumpFlasher_SetArmed(void *car, int armed);
-void ItemSelect_Reset(void *sel, int flag);
 void RaceResult_StoreLatest(int charId, int pos, float best, float total);
 int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
 void SetRaceResultLatestPtr(REG_ARGS1(void *p));
@@ -322,7 +316,6 @@ void clDrawMan_EndFrame_NoOp(void *mgr);
 void clDrawMan_Buckets_Dispatch(void *mgr);
 void TransitionEffect_RenderPass(void *fx, int pass);
 void HudManager_DrawMasked(void *hud, unsigned int layers);
-void ItemSelect_DrawUIHelperIfActive(void *sel);
 void ItemShowcase_Draw(void *p);
 void HSD_StateInvalidate(int mask);
 
@@ -339,8 +332,8 @@ void ClRomTable_PurgeAll(void);
 void CoinSystem_Shutdown(void);
 void CourseBgm_Free(void);
 void SceneDrawList_Reset(void);
-void clRom_PurgeAll(void);
-void MemoryManager_TimedFree(void *p);
+#include "game/clRom.h"
+#include "game/MemoryManager_Alloc.h"
 }
 
 static inline void *DrawMan() { return SINGLETON_INSTANCE(g_drawManager); }

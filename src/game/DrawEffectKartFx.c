@@ -134,7 +134,7 @@ static inline void ReleaseTrailGroup(KartFxState *view)
     }
 }
 
-extern void CoinJumpFx_SpawnSlots(unsigned char *e);
+#include "game/DrawEffectCoinFx.h"
 
 extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
 
@@ -157,10 +157,8 @@ extern float KartFxParam_GetConst1p5(void *kart);
 
 
 #ifdef __MWERKS__
-extern void CoinJumpFx_UpdateParticleGrid(void *fx, Vec pos, float scale, float alpha);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void CoinJumpFx_UpdateParticleGrid(void *, Vec *, float, float);
 static inline void CoinJumpFx_UpdateParticleGrid_ByValue(void *fx, Vec pos, float scale, float alpha) { CoinJumpFx_UpdateParticleGrid(fx, &pos, scale, alpha); }
 #define CoinJumpFx_UpdateParticleGrid CoinJumpFx_UpdateParticleGrid_ByValue
 #endif
@@ -195,7 +193,7 @@ static inline unsigned char KartState_IsDamaged(ItemEffectBus *bus)
 }
 
 
-extern void Effect_ExplosionPiece_Update(DrawEffect *effect);
+#include "game/DrawEffectHitFx.h"
 
 
 extern float KartCharacterParam_GetFxSizeFactor(void *driver);
@@ -205,13 +203,10 @@ extern int Rand_RangeInt(int lo, int hi);
 
 extern void Mtx44_Scale_PerAxis(float dst[4][4], float src[4][4], float x, float y, float z);
 
-extern void Effect_TwoChild_Res3C_3D_Init(unsigned char *e);
 
 #ifdef __MWERKS__
-extern void Effect_TwoChildRotate_FromPhase150(void *fx, Vec pos, float size, float alpha);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Effect_TwoChildRotate_FromPhase150(void *, Vec *, float, float);
 static inline void Effect_TwoChildRotate_FromPhase150_ByValue(void *fx, Vec pos, float size, float alpha) { Effect_TwoChildRotate_FromPhase150(fx, &pos, size, alpha); }
 #define Effect_TwoChildRotate_FromPhase150 Effect_TwoChildRotate_FromPhase150_ByValue
 #endif

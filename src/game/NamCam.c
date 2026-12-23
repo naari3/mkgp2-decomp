@@ -104,7 +104,7 @@ extern const NamCamTimeout lbl_806DCF08;
 #include "game/types/NamCam.h"
 
 extern void DebugPrintf(const char *fmt, ...);
-extern void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 
 
 /* ---- NamCam_End.c ---- */
@@ -116,7 +116,6 @@ extern void MemoryManager_TimedFree(void *p);
 #include "game/types/NamCam.h"
 
 extern void DebugPrintf(const char *fmt, ...);
-extern void MemoryManager_TimedFree(void *p);
 
 
 /* ---- NamCam_Init.c ---- */
@@ -125,7 +124,6 @@ extern void MemoryManager_TimedFree(void *p);
 #include "game/types/NamCam.h"
 #include "game/BootDispatcher.h"
 
-extern void *Alloc(unsigned long size);
 extern char *PcbIdToIpString(int pcb);
 extern unsigned int acInetAddr(const char *str);
 extern void DebugPrintf(const char *fmt, ...);

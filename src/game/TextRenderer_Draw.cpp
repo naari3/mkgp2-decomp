@@ -977,7 +977,7 @@ void CardName_ReleaseTexture(void) {}
 
 /* ---- TextRenderer_GetInstance.c ---- */
 extern "C" {
-extern void *Alloc(int size);
+#include "game/MemoryManager_Alloc.h"
 void *g_textRenderer;
 
 void *TextRenderer_GetInstance(void) {

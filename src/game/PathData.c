@@ -12,8 +12,7 @@ int kDummyOnePointPath[8] = {
 };
 void *g_pathFollowerGlobalAlloc;
 extern void *CourseData_GetPath(void *courseData, int variant, int reverse);
-extern void *Alloc(int size);
-extern void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 
 /* AISystem_RenderAll calls this after AI_Render for each kart, with the
  * path follower global and 0. Empty in this build (a path debug draw). */

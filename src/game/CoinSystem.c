@@ -724,8 +724,7 @@ extern int g_coinsCollectedBySlot[4];
 unsigned char IsCardValid(void);
 CoinSpawn *GetCoinSpawnTable(void);
 unsigned char IsSpawnTableTerminator(const CoinSpawn *);
-void MemoryManager_Free(void *);
-void *AllocArray(unsigned long);
+#include "game/MemoryManager_Alloc.h"
 void clNormal3D_SetFlags(clNormal3D *, unsigned int, void *);
 void HSD_JObjSetFlags(void *, unsigned int);
 void RankLog_UpdateTechnicalFlag(void *, int);

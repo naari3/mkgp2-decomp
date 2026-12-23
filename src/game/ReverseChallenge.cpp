@@ -20,12 +20,11 @@ extern "C" {
 /* refine if the real prototype matters for header consumers. */
 extern void ClRomTable_PurgeAll();
 extern void ItemObjectManager_Reset();
-extern void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 extern void RankingTable_Init(void *);
 extern void SceneDrawList_Reset();
-extern void SetResourceLoadingFlag(int);
+#include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
-extern void clRom_PurgeAll();
 extern void __dt__7clCGameFv(void *, int);
 extern void HudManager_dtor(void *, int);
 
@@ -148,7 +147,7 @@ extern float CarObject_CalcSpeedRatio(RCCar *car);
 extern void CarObject_FrameUpdate(RCCar *car, int arg);
 extern void CarObject_HandleObstacleHit(RCCar *car, RCHitInfo *info);
 extern void ChallengeGoalCamera_Update(void *goalCam, void *cam, void *mtx);
-extern void CourseEnvironment_UpdateAndCullZones_Timed(void *env);
+#include "game/CourseEnvironment.h"
 extern void *GetInputManager(void);
 extern void HUD_FrameUpdate(void *hud);
 extern clInputInterface *InputMgr_GetPlayer(void *mgr, int index);
@@ -250,7 +249,7 @@ extern HSD_LObj *HSD_LObjLoadDesc(void *desc);
 extern void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 extern void Scene3D_SetupProjection(void *scene, float a, float b);
 extern void SoundChannels_ClearAll();
-extern void SoundDriver_GetOrCreate(int arg);
+#include "game/clItemBoxManager.h"
 extern void TransitionEffect_GetOrCreate();
 extern void Vec3_Normalize(void *src, void *dst);
 

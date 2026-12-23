@@ -70,71 +70,71 @@ extern void Mtx44_GetTranslation_RowMajor(void *, void *);
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, void *pos, int ch);
-extern void Item_PrepareHitRebound(Item *, Vec3 *, Vec3 *, unsigned int *);
-extern void ItemHit_Dispatch(Item *, int, int, void *);
-extern void ShellPile_Spawn(Item *, TaruState *);
-extern void Vec3_AddNormalizedXZ(Item *, Vec3 *, Vec3 *);
-extern void Vec3_Add_DestFirst(Vec3 *, Vec3 *, Vec3 *);
+extern void Item_PrepareHitRebound(ItemObject *, Vec *, Vec *, unsigned int *);
+extern void ItemHit_Dispatch(ItemObject *, int, int, void *);
+extern void ShellPile_Spawn(ItemObject *, TaruState *);
+extern void Vec3_AddNormalizedXZ(ItemObject *, Vec *, Vec *);
+extern void Vec3_Add_DestFirst(Vec *, Vec *, Vec *);
 extern float BuildOrientationFromYaw(float);
-extern int Item_AdvanceTetherToJoint13(float, float, float, Item *, float *);
+extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
 
-static void TaruItem_Shatter(Item *item, TaruState *state)
+static void TaruItem_Shatter(ItemObject *item, TaruState *state)
 {
-    Vec3 sound;
+    Vec sound;
     ShellPile_Spawn(item, state);
-    sound = item->pos;
+    sound = item->position;
     SoundMgr_PlaySE_Positional(0xbe, &sound, 0);
-    item->visible = 0;
-    item->phase = 3;
-    item->subphase = 0;
+    item->sprite.animated = 0;
+    item->state = 3;
+    item->step = 0;
 }
 
 /* Plain static helpers of TaruItem_Dispatch_25, inlined there: defined here,
  * their constants open the unit's pool. */
-static void TaruItem_TetherToKart(Item *item, TaruState *state)
+static void TaruItem_TetherToKart(ItemObject *item, TaruState *state)
 {
-    switch (item->subphase) {
+    switch (item->step) {
     case 0:
         GetSpawnPosition((Vec *)&item->velocity, 0.0f, 0.0f, 0.0f);
-        item->x3c = 0;
+        item->sprite.castShadow = 0;
         state->height = 0.0f;
-        state->lift = item->param;
-        item->subphase++;
+        state->lift = item->scale;
+        item->step++;
         break;
     case 1: break;
     }
     if (Item_AdvanceTetherToJoint13(state->lift, 0.087266445f, 0.087266445f, item, &state->height)) {
-        item->visible = 0;
-        item->phase = 3;
-        item->subphase = 0;
+        item->sprite.animated = 0;
+        item->state = 3;
+        item->step = 0;
     }
 }
 
-static void TaruItem_ReboundHit(Item *item, TaruState *state)
+static void TaruItem_ReboundHit(ItemObject *item, TaruState *state)
 {
-    Vec3 sound;
-    Vec3 base;
-    Vec3 velocity;
+    Vec sound;
+    Vec base;
+    Vec velocity;
     Mtx44_GetTranslation_RowMajor(&base, KartDriver_GetKartRootMtx(state->driver));
-    switch (item->subphase) {
+    switch (item->step) {
     case 0:
         Item_PrepareHitRebound(item, &state->offset, &state->velocity, &state->timer);
-        item->subphase++;
+        item->step++;
         break;
     case 1: break;
     }
     if (state->timer == 0) {
         if (state->hit) ItemHit_Dispatch(item, 0, 0, state->driver);
         ShellPile_Spawn(item, state);
-        sound = item->pos;
+        sound = item->position;
         SoundMgr_PlaySE_Positional(0xbe, &sound, 0);
-        item->visible = 0;
-        item->phase = 3;
-        item->subphase = 0;
+        item->sprite.animated = 0;
+        item->state = 3;
+        item->step = 0;
     } else {
         velocity = state->velocity;
         Vec3_AddNormalizedXZ(item, &state->offset, &velocity);
-        Vec3_Add_DestFirst(&item->pos, &base, &state->offset);
+        Vec3_Add_DestFirst(&item->position, &base, &state->offset);
         Item_DecayVelocityScalar(item, 5.0f);
         item->rotation.x = BuildOrientationFromYaw(0.26179934f + item->rotation.x);
     }
@@ -453,44 +453,44 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern void Item_PrepareHitRebound(Item *, Vec3 *, Vec3 *, unsigned int *);
-extern void ItemHit_Dispatch(Item *, int, int, void *);
-extern void ShellPile_Spawn(Item *, TaruState *);
-extern void Vec3_AddNormalizedXZ(Item *, Vec3 *, Vec3 *);
-extern void Vec3_Add_DestFirst(Vec3 *, Vec3 *, Vec3 *);
+extern void Item_PrepareHitRebound(ItemObject *, Vec *, Vec *, unsigned int *);
+extern void ItemHit_Dispatch(ItemObject *, int, int, void *);
+extern void ShellPile_Spawn(ItemObject *, TaruState *);
+extern void Vec3_AddNormalizedXZ(ItemObject *, Vec *, Vec *);
+extern void Vec3_Add_DestFirst(Vec *, Vec *, Vec *);
 extern float BuildOrientationFromYaw(float);
-extern int Item_AdvanceTetherToJoint13(float, float, float, Item *, float *);
-extern void ItemObject_DecrementCategoryBudget(Item *);
-extern void SpriteSlot_Container_Free(Item *);
+extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
+extern void ItemObject_DecrementCategoryBudget(ItemObject *);
+extern void SpriteSlot_Container_Free(ItemObject *);
 extern void Matrix4_Identity(float *);
 extern void Mtx44_Scale_Uniform(float, float *, float *);
 extern void Matrix4_PreMultiplyRotX(float, float *, float *);
 extern void Matrix4_PreMultiplyRotY(float, float *, float *);
 extern void Matrix4_PreMultiplyRotZ(float, float *, float *);
-extern void Mtx44_Translate(float *, float *, Vec3 *);
+extern void Mtx44_Translate(float *, float *, Vec *);
 extern void DbgScene_CopyMatrix3x4Transpose(void *, float *);
 extern char g_taruJointName[], g_taruShardJointName[];
-void TaruItem_Dispatch_25(Item *item)
+void TaruItem_Dispatch_25(ItemObject *item)
 {
     TaruState *state = (TaruState *)((char *)item + 0xec);
     float matrix[16];
-    Vec3 translation;
-    switch (item->phase) {
+    Vec translation;
+    switch (item->state) {
     case 0:
-        SpriteSlot_InitNonLoop(item->sprite, 0x3b);
-        SpriteSlot_SetJointVisibilityByName(item->sprite, g_taruJointName, 0x10, 0);
-        SpriteSlot_SetJointVisibilityByName(item->sprite, g_taruShardJointName, 0x10, 1);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(item->sprite, 1);
+        SpriteSlot_InitNonLoop(&item->sprite, 0x3b);
+        SpriteSlot_SetJointVisibilityByName(&item->sprite, g_taruJointName, 0x10, 0);
+        SpriteSlot_SetJointVisibilityByName(&item->sprite, g_taruShardJointName, 0x10, 1);
+        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
         state->render = 1;
-        item->flags8c = 4;
-        item->tracking = 0;
-        item->phase = 1;
-        item->subphase = 0;
+        item->hitPriority = 4;
+        item->hitState = 0;
+        item->state = 1;
+        item->step = 0;
     case 1:
         TaruItem_Tick_HeldAndHoming_25((void *)item, (void *)state);
         break;
     case 2:
-        switch (item->reason) {
+        switch (item->mode) {
         case 0:
             TaruItem_ReboundHit(item, state);
             break;
@@ -513,14 +513,14 @@ void TaruItem_Dispatch_25(Item *item)
         SpriteSlot_Container_Free(item);
         return;
     }
-    Vec3_Add_DestFirst(&item->pos, &item->pos, &item->velocity);
+    Vec3_Add_DestFirst(&item->position, &item->position, &item->velocity);
     if (state->render) {
         Matrix4_Identity(matrix);
-        Mtx44_Scale_Uniform(item->param, matrix, matrix);
+        Mtx44_Scale_Uniform(item->scale, matrix, matrix);
         Matrix4_PreMultiplyRotX(item->rotation.x, matrix, matrix);
         Matrix4_PreMultiplyRotZ(item->rotation.z, matrix, matrix);
         Matrix4_PreMultiplyRotY(item->rotation.y, matrix, matrix);
-        translation = item->pos;
+        translation = item->position;
         Mtx44_Translate(matrix, matrix, &translation);
         DbgScene_CopyMatrix3x4Transpose((char *)item + 0x48, matrix);
     }

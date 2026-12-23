@@ -63,7 +63,7 @@ extern struct WeatherSystem *g_weatherSystem;
 extern int g_pcbSlotMode;
 
 void DrawManager_GetOrCreate(void);
-void SetResourceLoadingFlag(unsigned char on);
+#include "game/clRom.h"
 void DMAChannelManager_Init(void);
 void TransitionEffect_GetOrCreate(void);
 void SoundChannels_ClearAll(void);
@@ -73,7 +73,7 @@ struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 void ProcessSystemTick(int arg);
 void *GetRaceContextPtr(void);
 void RankingTable_Init(void *);
-void SoundDriver_GetOrCreate(int arg);
+#include "game/clItemBoxManager.h"
 int GetKartStartSlot(int);
 void GetStartPosition(int idx, float *x, float *y, float *z);
 #include "game/auto_ONKARTHIT_block.h"
@@ -206,8 +206,6 @@ void *GetRaceContextPtr(void);
 void RankingTable_Init(void *ctx);
 void SceneDrawList_Reset(void);
 void SpriteHandle_ResetAll(void);
-void SetResourceLoadingFlag(unsigned char on);
-void clRom_PurgeAll(void);
 }
 
 
@@ -900,11 +898,8 @@ void clDrawMan_Buckets_Dispatch(VObj *dm);
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(clCamera *scene);
 void Object_RenderJObjIfWithinRange(void *obj);
-void CourseEnvironment_RenderObjects_Timed(void *env);
-void Subsystem36c_DispatchPass2_Timed(void *env);
-void Subsystem36c_DispatchPass4_Timed(void *env);
+#include "game/CourseEnvironment.h"
 void ItemSelectChildSprite_Draw(void *p);
-void clItemBoxManager_Draw(VObj *m);
 void DrawEffect_TickAndCull(void);
 void TransitionEffect_RenderPass(VObj *t, int pass);
 void HudManager_DrawMasked(void *p, unsigned int color);

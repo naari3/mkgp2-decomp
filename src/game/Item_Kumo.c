@@ -12,7 +12,7 @@
 #include "game/SpriteSlot.h"
 #include "game/clGame.h"
 
-extern void Effect_ExplosionPiece_Update(void);
+#include "game/DrawEffectHitFx.h"
 extern DrawEffect *DrawEffect_SpawnDirect(void *);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress

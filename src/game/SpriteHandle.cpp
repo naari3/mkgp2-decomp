@@ -148,8 +148,7 @@ extern void TEXReleasePalette(TEXPalette **palette);
 extern void TEXLoadPalette_Retry(TEXPalette **palette, const char *path);
 extern const char *ResourceTable_GetFilePathPtr(int id);
 extern TEXPalette *DisplayBuffer_GetByIndex(int index);
-extern void *AllocArray(unsigned int size);
-extern void MemoryManager_Free(void *p);
+#include "game/MemoryManager_Alloc.h"
 
 extern unsigned char g_spriteCachedPosMode;
 extern unsigned char g_spriteCachedTevMode;
@@ -688,9 +687,7 @@ int ResourceTable_GetSlotIndex(int id);
 TEXDescriptor *TEXGetPaletteEntry(void *pal, unsigned int idx);
 extern ResEntry g_spriteResSlots[600];
 extern float g_spriteProfileTimes[];
-void MemoryManager_Free(void *p);
 extern int g_spriteResRefCounts[600];
-extern void Alloc();
 void DisplayBuffers_Reset(void);
 float LUT_Cosine(float);
 float LUT_Sine(float);

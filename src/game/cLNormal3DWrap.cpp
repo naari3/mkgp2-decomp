@@ -16,7 +16,7 @@
 #include "game/types/size_t.h"
 
 extern "C" {
-void *AllocArray(unsigned int size);
+#include "game/MemoryManager_Alloc.h"
 void *memset(void *dst, int val, size_t n);
 void PSMTXIdentity(float m[3][4]);
 

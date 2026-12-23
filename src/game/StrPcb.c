@@ -10,7 +10,7 @@
  * (extabindex-carrying functions between 0x80036988 and 0x80036E40).
  */
 
-extern void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 
 #pragma exceptions on
 void *Vec3c_Dtor(void *this, short flag) {

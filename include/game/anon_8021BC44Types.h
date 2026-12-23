@@ -38,6 +38,8 @@ template <class T> struct Own {
     T *p;
     Own(T *q) : p(q) {}
     ~Own() throw() { delete p; }
+    T *get() const throw() { return p; }
+    T *operator->() const throw() { return p; }
 };
 
 #include "game/types/PtrVec.h"
@@ -103,7 +105,11 @@ struct SpriteBox;
 struct DetailHolder {
     ChoicePanel *p;
     DetailHolder(ChoicePanel *q) : p(q) {}
+#ifdef CHOICEPANEL_INLINE
+    ~DetailHolder() { delete p; }
+#else
     ~DetailHolder();
+#endif
 };
 
 
@@ -241,10 +247,10 @@ void NameEntry_Draw(NameEntry *n);
 void NameEntry_Update(NameEntry *n);
 short Course_GetPreviewAnimId(int cup, int round, int idx);
 float Course_GetRecordCursorX(int cup, int lng);
-void TexMgr_ApplyAlign(TextSprite *t);
-void TexMgr_SetAlign(TextSprite *t, int mode);
+void TexMgr_ApplyAlign(void *text);
+void TexMgr_SetAlign(void *text, int mode);
 void TexMgr_SetTextureW(TextSprite *t, const unsigned short *s, ...);
-void TexMgr_SetTexture(TextSprite *t, const char *s, ...);
+void TexMgr_SetTexture(void *tm, const char *fmt, ...);
 void TexMgr_Apply(TextSprite *t);
 void TexMgr_SetPos(void *t, float x, float y);
 ItemDisplay *ItemDisplay_GetOrCreate(void);
@@ -305,6 +311,21 @@ static inline void SetXY(Sprite *s, float x, float y) {
     s->y = y;
 }
 
+#ifdef CHOICEPANEL_INLINE
+inline void ChoicePanel::SetRect(float x0, float y0, float x1, float y1) {
+    ax = x0;
+    ay = y0;
+    bx = x1;
+    by = y1;
+    SetXY(sprites.at(0), ax, ay);
+    SetXY(sprites.at(1), bx, by);
+    TexMgr_SetPos(labels.at(0), ax + offs[0][0], ay + offs[0][1]);
+    TexMgr_SetPos(labels.at(1), ax + offs[1][0], ay + offs[1][1]);
+    TexMgr_SetPos(labels.at(2), bx + offs[2][0], by + offs[2][1]);
+    TexMgr_SetPos(labels.at(3), bx + offs[3][0], by + offs[3][1]);
+    SetXY((Sprite *)cursor.s, 0.5f * (bx - ax) + ax, 0.5f * (by - ay) + ay);
+}
+#else
 inline void ChoicePanel::SetRect(float x0, float y0, float x1, float y1) {
     ax = x0;
     ay = y0;
@@ -318,6 +339,7 @@ inline void ChoicePanel::SetRect(float x0, float y0, float x1, float y1) {
     TexMgr_SetPos(*PtrVec_At(&labels, 3), bx + offs[3][0], by + offs[3][1]);
     SetXY(cursor, 0.5f * (bx - ax) + ax, 0.5f * (by - ay) + ay);
 }
+#endif
 
 inline NameEntry::~NameEntry() {
     for (NameObj **it = objs.begin(); it != objs.end(); it++) {

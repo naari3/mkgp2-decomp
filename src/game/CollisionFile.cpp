@@ -53,7 +53,7 @@ static inline int CountCollisionTypes(const CollisionTypeEntry *types) {
 }
 
 extern "C" {
-extern void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 
 /* The destructor, first in .text. */
 CollisionFile *CollisionFile_Destroy(CollisionFile *self, short flag) {

@@ -37,7 +37,7 @@ Vec3f g_cullViewCenter;
 void PSMTXMultVec(const float (*m)[4], const Vec3f *src, Vec3f *dst);
 void PSVECCrossProduct(const Vec3f *a, const Vec3f *b, Vec3f *axb);
 void Vec3_Normalize(const Vec3f *src, Vec3f *dst);
-void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 
 DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 unsigned int HSD_JObjGetFlags(HSD_JObj *jobj);

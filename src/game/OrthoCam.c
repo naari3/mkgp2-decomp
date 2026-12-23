@@ -49,8 +49,7 @@ extern void *HSD_CObjLoadDesc(void *desc);
 extern void HSD_CObjEndCurrent(void);
 extern void HSD_LObjSetupInit(void *cobj);
 extern void HSD_CObjSetCurrent(void *cobj);
-extern void *Alloc(unsigned int size);
-extern void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 
 float CamView_GetFov(CamView *v) {
     if (v->cobj == 0) {

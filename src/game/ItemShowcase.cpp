@@ -145,7 +145,7 @@ void operator delete(void *p) throw();
 
 extern "C" {
 
-ShowXform *Item_GetDisplayXform(int item);
+#include "game/CourseTables.h"
 void ItemTrio_SetAlpha(ShowShellA *s, float alpha);
 void ItemTrio_Queue(ShowShellA *s);
 void ItemTrio_Update(ShowShellA *s);

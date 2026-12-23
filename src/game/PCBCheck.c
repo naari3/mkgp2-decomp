@@ -1150,7 +1150,7 @@ int BootNotice_CheckEnterCondition(void) {
  * constructor is DisplayContext_Init.
  */
 
-extern void *Alloc(int size);
+#include "game/MemoryManager_Alloc.h"
 extern void DisplayContext_Init(REG_ARGS1(void *self));
 
 extern unsigned int g_displayContext;   // .sbss size 0x8: allocated state buffer ptr
@@ -1848,7 +1848,7 @@ extern u8 g_isCommHost;
 extern int g_gameMode;
 long long OSGetTime(void);
 u8 TCPListen_Poll(TCPListenState *, u8);
-u32 PcbIdToIp_GetCached(int);
+#include "game/Backup.h"
 void TCPConn_Close(TCPConn *);
 void TCPConn_Init(TCPConn *, int, int, u32);
 int PcbListener_TakeAcceptedSocket(TCPListenState *);
