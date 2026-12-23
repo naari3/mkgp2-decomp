@@ -57,7 +57,7 @@ int RaceVoice_OnItemResult4(struct KartDriver *kart, struct KartDriver *target);
 int RaceVoice_SetSpeaker(struct KartDriver *kart, int priority, unsigned char flag);
 int RaceVoice_MarkAnnounced(struct KartDriver *kart);
 int RaceVoice_SetRivalPair(struct KartDriver *a, struct KartDriver *b);
-int RaceVoice_SetEntryItemSlot(int idx, int v);
+int RaceVoice_SetHomingTarget(int idx, int target);
 int RaceVoice_SilenceEntry(int kart);
 int RaceVoice_ResetOvertakeCountdown(int idx);
 int RaceVoice_TickOvertakeTimer(int kart);

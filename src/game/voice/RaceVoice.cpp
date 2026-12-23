@@ -866,7 +866,7 @@ typedef struct RaceEntry {
     int state; /* 0x0C */
     struct KartDriver *driver; /* 0x10 */
     unsigned char pad14[0x14];
-    int f28; /* 0x28 */
+    int homingTarget; /* 0x28: race slot of the kart this entry's homing item locked on to */
     unsigned char pad2C[0x4];
     unsigned char active; /* 0x30 */
     unsigned char participant; /* 0x31 */
@@ -2911,7 +2911,7 @@ g_lastRaceEventVoiceTime = now;
 return 1;
 }
 for (i = 0; i < 8; i++) {
-if (g_raceEntryArray[i].f28 == g_currentRaceEventPlayer) {
+if (g_raceEntryArray[i].homingTarget == g_currentRaceEventPlayer) {
 if (RaceEvent_QueueTime(g_voicePlayCountTable) < 3.0f) {
 if ((float)(OSTicksToMilliseconds(now - g_raceEventRepeatTime)) / 1000.0f >= 6.0f) {
 RaceEvent_Push((RaceEvent_Select((&g_raceEntryArray[g_currentRaceEventPlayer])->character, (&g_raceEntryArray[g_currentRaceEventPlayer])->id)), -1, 0, 1) ;
@@ -4133,17 +4133,17 @@ return 1;
 }
 
 /* ==== game/fn_801B3CE0.c (0x801b3ce0) ==== */
-int RaceVoice_SetEntryItemSlot(int idx, int v) {
+int RaceVoice_SetHomingTarget(int idx, int target) {
 if (!g_voiceSystemInitDone) {
 return 0;
 }
 if (idx < 0 || idx >= 8) {
 return 0;
 }
-if (v < 0 || v >= 8) {
+if (target < 0 || target >= 8) {
 return 0;
 }
-g_raceEntryArray[idx].f28 = v;
+g_raceEntryArray[idx].homingTarget = target;
 return 1;
 }
 
@@ -4790,7 +4790,7 @@ entry->present = 0;
 entry->kind = -1;
 entry->rank = 0;
 entry->state = 0;
-entry->f28 = 0;
+entry->homingTarget = 0;
 entry->driver = 0;
 entry->rival = 0;
 entry->announced = 0;
@@ -4942,7 +4942,7 @@ g_raceEventRepeatTime = now;
 g_voiceStreamTime = now;
 g_coinStreakLastTime = now;
 g_bgmStateTime = now;
-((unsigned char *)&g_raceCurrentSpeakerId)[8] = 0;
+g_raceCurrentSpeakerId.disabled = 0;
 g_voiceSystemInitDone = 1;
 g_voiceRaceStartLatched = 0;
 g_voiceBoostCallPlayed = 0;
@@ -4978,7 +4978,7 @@ entry->state = 0;
 entry->lapsLeft = 0;
 entry->item = 0;
 entry->kart = 0;
-entry->f28 = 0;
+entry->homingTarget = 0;
 entry->driver = 0;
 entry->rival = 0;
 entry->pending = -76;
