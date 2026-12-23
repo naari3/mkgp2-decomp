@@ -1,4 +1,3 @@
-/* ---- texpdag.c ---- */
 #include "texpdag.h"
 
 #include <placeholder.h>
@@ -133,7 +132,6 @@ void order_dag(int num, u32* dep, u32* full_dep, HSD_TExpDag* list, int depth,
     }
 }
 
-/* ---- texpdag_nm1.c ---- */
 #include "texpdag.h"
 
 #include <placeholder.h>
@@ -840,7 +838,6 @@ int SimplifyThis(HSD_TExp* texp)
     return result;
 }
 
-/* ---- texpdag_merge_nm.c ---- */
 #include "texpdag.h"
 
 static inline int HasColorConstant(HSD_TExp* exp)
@@ -1209,7 +1206,6 @@ done:
     return result;
 }
 
-/* ---- texpdag_range.c ---- */
 #include "texpdag.h"
 
 #include <placeholder.h>
@@ -1332,7 +1328,6 @@ alpha:
     tev->a_range = r > 0x100;
 }
 
-/* ---- texpdag_nm2.c ---- */
 #include "texpdag.h"
 
 #include <placeholder.h>
@@ -1366,7 +1361,6 @@ int HSD_TExpSimplify(HSD_TExp* texp_)
     return res;
 }
 
-/* ---- texpdag_tail.c ---- */
 #include "texpdag.h"
 
 #include <placeholder.h>

@@ -1,7 +1,6 @@
 #include "texp.h"
 #include "texp_inline.h"
 
-/* ---- texp.c ---- */
 #undef HSD_ASSERT
 #define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
 #undef HSD_ASSERTMSG
@@ -98,7 +97,6 @@ void HSD_TExpUnref(HSD_TExp* texp, u8 sel)
     }
 }
 
-/* ---- texp_inputs_nm.c ---- */
 #undef HSD_ASSERT
 #define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
 #undef HSD_ASSERTMSG
@@ -223,7 +221,6 @@ HSD_TExp* HSD_TExpFreeList(HSD_TExp* texp_list, HSD_TExpType type, s32 all)
     return texp_list;
 }
 
-/* ---- texp_alloc.c ---- */
 #undef HSD_ASSERT
 #define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
 #undef HSD_ASSERTMSG
@@ -344,7 +341,6 @@ void HSD_TExpAlphaOp(HSD_TExp* texp, GXTevOp op, GXTevBias bias,
     }
 }
 
-/* ---- texp_color_nm.c ---- */
 #undef HSD_ASSERT
 #define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
 #undef HSD_ASSERTMSG
@@ -561,7 +557,6 @@ void HSD_TExpColorInSub(HSD_TETev* tev, HSD_TEInput sel, HSD_TExp* exp,
     HSD_TExpUnref(prev.exp, prev.sel);
 }
 
-/* ---- texp_alpha_strings_nm.c ---- */
 #undef HSD_ASSERT
 #define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
 #undef HSD_ASSERTMSG
@@ -571,7 +566,6 @@ void HSD_TExpColorInSub(HSD_TETev* tev, HSD_TEInput sel, HSD_TExp* exp,
 #undef HSD_TExpGetType
 #undef HSD_TExpRef
 #undef HSD_TExpUnref
-/* ---- texp_color.c ---- */
 #undef HSD_ASSERT
 #define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
 #undef HSD_ASSERTMSG
@@ -616,7 +610,6 @@ void HSD_TExpColorIn(HSD_TExp* texp, HSD_TEInput sel_a, HSD_TExp* exp_a,
     HSD_TExpColorInSub(tev, sel_d, exp_d, 3);
 }
 
-/* ---- texp_alpha_nm.c ---- */
 #undef HSD_ASSERT
 #define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
 #undef HSD_ASSERTMSG
@@ -745,7 +738,6 @@ void HSD_TExpAlphaInSub(HSD_TETev* tev, HSD_TEInput sel, HSD_TExp* exp,
     HSD_TExpUnref(prev.exp, prev.sel);
 }
 
-/* ---- texp_alpha.c ---- */
 #undef HSD_ASSERT
 #define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
 #undef HSD_ASSERTMSG
@@ -803,7 +795,6 @@ void HSD_TExpOrder(HSD_TExp* texp, HSD_TObj* tex, GXChannelID chan)
     texp->tev.chan = chan;
 }
 
-/* ---- texp_assign.c ---- */
 #undef HSD_ASSERT
 #define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
 #undef HSD_ASSERTMSG
@@ -1002,7 +993,6 @@ int AssignAlphaKonst(HSD_TETev* tev, int idx, HSD_TExpRes* res)
     return -1;
 }
 
-/* ---- texp_nm.c ---- */
 #undef HSD_ASSERT
 #define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
 #undef HSD_ASSERTMSG
@@ -1161,7 +1151,6 @@ int TExpAssignReg(HSD_TExp* texp, HSD_TExpRes* res)
     return 0;
 }
 
-/* ---- texp_nm1.c ---- */
 #undef HSD_ASSERT
 #define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
 #undef HSD_ASSERTMSG
@@ -1458,7 +1447,6 @@ void HSD_TExpSetReg(HSD_TExp* texp)
 #pragma pop
 #undef clist
 
-/* ---- HSD_TExpSetupTev .. HSD_TExpFreeTevDesc (was texp_compile.c) ---- */
 #undef HSD_ASSERT
 #define HSD_ASSERT(line, cond) ((cond) ? ((void) 0) : __assert(__FILE__, line, #cond))
 #undef HSD_ASSERTMSG
