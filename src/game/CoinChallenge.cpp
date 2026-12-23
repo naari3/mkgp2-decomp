@@ -250,7 +250,7 @@ clCGameYI::clCGameYI() {
     SetActiveCamera(0,shadow); g_raceCamera=shadow; ProcessSystemTick(0);
     RankingTable_Init(GetRaceContextPtr()); g_pcbSlotMode=0; SoundDriver_GetOrCreate(0);
     float x,z; GetStartPosition(0,&x,0,&z);
-    car=(clCarObject*)new CICar(&x,&z); car->coinSePending=0; car->coinSeFE=0;
+    car=(clCarObject*)new CICar(&x,&z); car->coinSePending=0; car->coinBonusEnabledFE=0;
     {KartDriver*r=CarObject_GetRenderObj(car); r->effectsEnabled=1;}
     {KartDriver*r=CarObject_GetRenderObj(car); r->localPlayer=1;}
     SetPlayerCarObject(car);

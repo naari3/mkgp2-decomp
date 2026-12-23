@@ -1073,7 +1073,7 @@ extern "C" void JumpDistanceMode_HandlePhysics(clCGameDN *self) {
             self->speed = KartMovement_GetVelocityMagnitude(CarObject_GetRenderObj(self->car));
         }
         steer = 0.0f;
-        heading = ((KartMovement *)self->car->movement)->yaw;
+        heading = self->car->movement.p->yaw;
         heading = WrapAngle(heading);
         if (g_reverseRoundFlag == 0) {
             if (heading <= 175.0f) {

@@ -1631,71 +1631,10 @@ public:
 };
 #define SCOPEDTIMER_DIVISOR lbl_806D27C8
 #include "game/types/ScopedTimer.h"
-class clCarObject : public clItemBoxResponder, clHitReaction {
-public:
-    int kartSlot;                         /* 0x10 */
-    int character;                    /* 0x14 */
-    int ccClass;                          /* 0x18 */
-    int kartType;                          /* 0x1c */
-    unsigned char isPlayer;           /* 0x20 */
-    unsigned char flag21;               /* 0x21 */
-    AIOwn<KartAudioChannel> audio;               /* 0x24 */
-    AIOwn<KartMovement> movement;            /* 0x28 */
-    AIOwn<KartDriver> driver;              /* 0x2c */
-    AIOwn<InputCmd> input;               /* 0x30 */
-    AIOwn<TornadoEffect> tornado;             /* 0x34 */
-    AIOwn<PlayCamera> camera;              /* 0x38 */
-    AIOwn<KartEffectFadeTransit> fade;                /* 0x3c */
-    AIOwn<CarSubOwned> stateBlock;             /* 0x40 */
-    AIOwn<EffectSteering> steering;            /* 0x44 */
-    AIOwn<EffectSpeed> speed;               /* 0x48 */
-    AIOwn<CarBlend4c> effectTable;            /* 0x4c */
-    AIOwn<CarState50> secondary;            /* 0x50 */
-    AIOwn<WarpAutoRun> autoRun;             /* 0x54 */
-    CollisionObject *probe58;                  /* 0x58 */
-    CollisionObject *probe5c;                  /* 0x5c */
-    float worldMatrix[12];                   /* 0x60 */
-    Vec3c position;                     /* 0x90 */
-    float spd0, spd1, spd2;                /* 0x9c */
-    unsigned char gateA8;                  /* 0xa8 */
-    float progressSnap;                          /* 0xac */
-    unsigned char boostArmedB0, perfectGateB1;             /* 0xb0 */
-    float boostTimer, airTimerB8, airCapBC;                /* 0xb4 */
-    int timerC0, timerC4, coinCount;          /* 0xc0 */
-    float smoothBonusCC;                          /* 0xcc */
-    int aiTimerD0;                            /* 0xd0 */
-    unsigned char physicsOn, flagD5;             /* 0xd4 */
-    int aiTimer;                            /* 0xd8 */
-    unsigned char driftFlagDC;                  /* 0xdc */
-    int boostCounterE0;                            /* 0xe0 */
-    float decayE4, inputE8;                     /* 0xe4 */
-    int unkEC, prevSyncF0;                       /* 0xec */
-    unsigned char inWarpF4;                  /* 0xf4 */
-    int slowTimerF8;                            /* 0xf8 */
-    unsigned char fellOffFC, coinSePending, coinBonusEnabledFE, renderGateFF;   /* 0xfc */
-    int unk100;                           /* 0x100 */
-    int itemSelect;                           /* 0x104 */
-    bool autoDrive;
-    unsigned char resultSePlayed;     /* 0x108 */
-    float driftTimer10C, postFxU, postFxV;             /* 0x10c */
-    unsigned char autoRunMode(int pathId) const {
-        return pathId == -1 && kartSlot == 4 && (int)g_gameMode == 1;
-    }
-    clCarObject(int slot, int character, float x, float y, float z, int a18, int a1c, unsigned char isPlayer, int pathId, int camArg, unsigned char flag21);
-    /* ApplyIncomingItem is the key function (first declared, defined here
-     * as a member, so the vtable, the RTTI and the `this -= 12` thunks are
-     * generated in this unit). The declaration order also gives the order of
-     * the overriders appended to the primary table. PlayHitSE is a member
-     * too; the others are the C view functions below, renamed in
-     * tools/extab_user_renames.json. */
-    virtual unsigned char ApplyIncomingItem(ItemObject *item, int id);
-    virtual void PlayHitSE(KartDriver *victim, int channel);
-    virtual int Respond(float *x, float *y, float *z);
-    virtual ~clCarObject();
-    virtual unsigned char Collide(KartDriver *other);
-    virtual int CancelItem();
-    virtual unsigned char GrantItem(int count, unsigned char force);
-};
+#include "game/types/clCarObject.h"
+inline unsigned char clCarObject::autoRunMode(int pathId) const {
+    return pathId == -1 && kartSlot == 4 && (int)g_gameMode == 1;
+}
 /* The payload reads its three values from the owner. Declaration order (act, sp, st) sets the
  * colouring (last declared first: st r5, sp r6, act r7), the assignment order sets the load
  * order (regalloc_patterns 91). */
