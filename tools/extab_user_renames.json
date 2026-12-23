@@ -3904,14 +3904,14 @@
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "drivers": "g_orgKartCharaNames",
-    "@199": "@etb_8001AB68",
-    "@200": "@eti_8002A2A8",
-    "@215": "@etb_8001AB70",
-    "@216": "@eti_8002A2B4",
-    "@236": "@etb_8001AB78",
-    "@237": "@eti_8002A2C0",
-    "@374": "@etb_8001AB80",
-    "@375": "@eti_8002A2CC"
+    "@281": "@etb_8001AB68",
+    "@282": "@eti_8002A2A8",
+    "@297": "@etb_8001AB70",
+    "@298": "@eti_8002A2B4",
+    "@318": "@etb_8001AB78",
+    "@319": "@eti_8002A2C0",
+    "@456": "@etb_8001AB80",
+    "@457": "@eti_8002A2CC"
   },
   "src/game/clCSPartsContPlayerBT.cpp": {
     "__nw__FUl": "Alloc",
