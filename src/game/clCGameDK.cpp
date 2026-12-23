@@ -60,7 +60,7 @@ extern "C" {
 extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 
-void DrawManager_GetOrCreate(void);
+#include "game/clDrawManager.h"
 #include "game/clRom.h"
 void DMAChannelManager_Init(void);
 #include "game/TransitionEffect.h"
@@ -90,9 +90,6 @@ void HSD_StateInvalidate(int mask);
 void NokoNoko_Render(void);
 void Object_RenderJObjIfWithinRange(void *o);
 void TransparentDraw_SortAndDispatch(void);
-void clDrawMan_Buckets_Dispatch(void *dm);
-void clDrawMan_Buckets_Reset(void *dm);
-void clDrawMan_EndFrame_NoOp(void *dm);
 void clDrawMan_SetMaxClipZ(void *dm, float z);
 void clItemBoxManager_Draw(void *m);
 void HudManager_DrawMasked(void *hud, unsigned int mask);

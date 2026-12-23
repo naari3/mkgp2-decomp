@@ -85,9 +85,7 @@ extern void SuikaBallObj_Render(void *o);
 #include "game/TransitionEffect.h"
 extern void TransparentDraw_SortAndDispatch(void);
 extern void __assert(const char *file, int line, const char *cond);
-extern void clDrawMan_Buckets_Dispatch(void *dm);
-extern void clDrawMan_Buckets_Reset(void *dm);
-extern void clDrawMan_EndFrame_NoOp(void *dm);
+#include "game/clDrawManager.h"
 extern void HudManager_DrawMasked(void *hud, unsigned int flags);
 extern void HudManager_DrawAll(void *hud);
 extern Deletable *g_screenEffect;
@@ -155,7 +153,6 @@ void SuikaBallObj_Dtor(void *p, int flag);
 void HudManager_dtor(void *p, int flag);
 extern Deletable *g_itemBoxManager;
 extern char __vt__9clCGameMR[];
-void DrawManager_GetOrCreate(void);
 void DMAChannelManager_Init(void);
 void SoundChannels_ClearAll(void);
 void ItemObjectManager_Init(void);

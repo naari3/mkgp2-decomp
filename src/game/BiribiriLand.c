@@ -26,9 +26,7 @@ void Object_SetJObjPositionY(void *o, float v);
 void Object_SetJObjRotationY(void *o, float r);
 #include "game/TransitionEffect.h"
 void TransparentDraw_SortAndDispatch(void);
-void clDrawMan_Buckets_Dispatch(void *dm);
-void clDrawMan_Buckets_Reset(void *dm);
-void clDrawMan_EndFrame_NoOp(void *dm);
+#include "game/clDrawManager.h"
 void HudManager_DrawMasked(void *hud, unsigned int mask);
 void HudManager_DrawAll(void *hud);
 void HSD_StateInvalidate(int mask);
@@ -629,7 +627,6 @@ void *operator new(size_t size);
 void operator delete(void *p);
 
 extern "C" {
-void DrawManager_GetOrCreate(void);
 void DMAChannelManager_Init(void);
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
