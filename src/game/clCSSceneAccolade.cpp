@@ -359,19 +359,7 @@ inline ObjPair::ObjPair() {
  * "it_w_09_pump.dat" through the section anchor, docs/regalloc_patterns.md §13). */
 
 
-struct PairHolder {
-    int arg;
-    clCSModel *parts[2];
-    PairHolder(int arg, float x, float y, float s);
-    ~PairHolder();
-};
-
-struct TripleHolder {
-    int arg;
-    clCSModel *parts[3];
-    TripleHolder(int arg, float x, float y, float s);
-    ~TripleHolder();
-};
+#include "game/types/ItemHolders.h"
 
 /* A task in the clYTaskInterface layout (destructor, Finish, Update, Draw)
  * with one more slot that reports when it is done. */

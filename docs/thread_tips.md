@@ -5729,8 +5729,11 @@ the C++ conversion first.
   needs the call form, `delete` there is 4 bytes shorter).
 
 - 12-23, clCSSceneAccolade.cpp: ItemTrio_Init and PumpPair_Init are the
-  constructors of TripleHolder and PairHolder (ItemShowcase.cpp sees the same
-  classes as ShowShellA / ShowShellB; the two views are not merged yet). The
+  constructors of TripleHolder and PairHolder (include/game/types/
+  ItemHolders.h; ItemShowcase.cpp's stand-ins ShowShellA / ShowShellB are
+  gone, and with them the json keys that renamed one destructor to the
+  other's mangled name: a key whose value is itself a mangled name marks a
+  class that exists twice). The
   trio keeps its moving `c` cursor: with `parts[i]` and indexed tables the
   body is 21 to 42 words off (four forms).
 

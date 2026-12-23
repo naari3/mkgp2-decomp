@@ -3,8 +3,7 @@
 
 #include "game/types/clCSAnim.h"
 struct clCSModel;
-#include "game/types/ShowShellA.h"
-#include "game/types/ShowShellB.h"
+#include "game/types/ItemHolders.h"
 
 struct ItemShowcase {
     int timer;
@@ -14,8 +13,8 @@ struct ItemShowcase {
     float glow;
     float alpha;
     clCSAnim *anim;
-    ShowShellA *shellA;
-    ShowShellB *shellB;
+    TripleHolder *shellA;
+    PairHolder *shellB;
     ItemShowcase(int t);
     ~ItemShowcase();
     void Draw();

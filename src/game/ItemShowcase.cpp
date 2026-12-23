@@ -10,9 +10,8 @@ void operator delete(void *p) throw();
 
 #include "game/types/clCSModel.h"
 
-#include "game/types/ShowShellA.h"
+#include "game/types/ItemHolders.h"
 
-#include "game/types/ShowShellB.h"
 
 #include "game/types/clCSAnim.h"
 
@@ -26,12 +25,12 @@ struct ShowAnimSet {
 
 extern "C" {
 
-void ItemTrio_SetAlpha(ShowShellA *s, float alpha);
-void ItemTrio_Queue(ShowShellA *s);
-void ItemTrio_Update(ShowShellA *s);
-void PumpPair_SetAlpha(ShowShellB *s, float alpha);
-void PumpPair_Queue(ShowShellB *s);
-void PumpPair_Update(ShowShellB *s);
+void ItemTrio_SetAlpha(TripleHolder *s, float alpha);
+void ItemTrio_Queue(TripleHolder *s);
+void ItemTrio_Update(TripleHolder *s);
+void PumpPair_SetAlpha(PairHolder *s, float alpha);
+void PumpPair_Queue(PairHolder *s);
+void PumpPair_Update(PairHolder *s);
 
 #include "game/csAnim.h"
 
@@ -143,12 +142,12 @@ void operator delete(void *p) throw();
 extern "C" {
 
 #include "game/CourseTables.h"
-void ItemTrio_SetAlpha(ShowShellA *s, float alpha);
-void ItemTrio_Queue(ShowShellA *s);
-void ItemTrio_Update(ShowShellA *s);
-void PumpPair_SetAlpha(ShowShellB *s, float alpha);
-void PumpPair_Queue(ShowShellB *s);
-void PumpPair_Update(ShowShellB *s);
+void ItemTrio_SetAlpha(TripleHolder *s, float alpha);
+void ItemTrio_Queue(TripleHolder *s);
+void ItemTrio_Update(TripleHolder *s);
+void PumpPair_SetAlpha(PairHolder *s, float alpha);
+void PumpPair_Queue(PairHolder *s);
+void PumpPair_Update(PairHolder *s);
 
 }
 
@@ -225,10 +224,10 @@ ItemShowcase::ItemShowcase(int t) {
     PreviewModel_InitLists();
     int id = itemId;
     if (id == 0x9B) {
-        shellA = new ShowShellA(7, 320.0f, 150.0f, 0.028f);
+        shellA = new TripleHolder(7, 320.0f, 150.0f, 0.028f);
         ItemTrio_SetAlpha(shellA, alpha);
     } else if (id == 0x9D) {
-        shellB = new ShowShellB(7, 320.0f, 150.0f, 0.028f);
+        shellB = new PairHolder(7, 320.0f, 150.0f, 0.028f);
         PumpPair_SetAlpha(shellB, alpha);
     } else {
         ShowXform *xf = Item_GetDisplayXform(id);

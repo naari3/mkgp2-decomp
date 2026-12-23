@@ -1,0 +1,24 @@
+#ifndef GAME_TYPES_ITEMHOLDERS_H
+#define GAME_TYPES_ITEMHOLDERS_H
+
+/* The two multi-model items of the accolade and showcase screens: the three
+ * shells and the pump with its stand. clCSSceneAccolade.cpp has their
+ * members; the constructors are linked as ItemTrio_Init and PumpPair_Init
+ * (tools/extab_user_renames.json). */
+struct clCSModel;
+
+struct PairHolder {
+    int arg;
+    clCSModel *parts[2];
+    PairHolder(int arg, float x, float y, float s);
+    ~PairHolder();
+};
+
+struct TripleHolder {
+    int arg;
+    clCSModel *parts[3];
+    TripleHolder(int arg, float x, float y, float s);
+    ~TripleHolder();
+};
+
+#endif /* GAME_TYPES_ITEMHOLDERS_H */
