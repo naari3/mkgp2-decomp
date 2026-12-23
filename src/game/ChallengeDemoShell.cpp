@@ -18,27 +18,9 @@ void *DrawEffect_SpawnWithDescriptor(unsigned char type, const Vec *pos);
 }
 
 #include "game/types/clCGameDemoDK.h"
+#include "game/JObjInline.h"
 
 static const float sShellHitFrames[10] = {102.0f,120.0f,129.0f,151.0f,167.0f,170.0f,188.0f,210.0f,222.0f,228.0f};
-
-static inline void SetupJointMatrix(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x47C, "jobj");
-    }
-    if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x25D, "jobj");
-        }
-        unsigned int flags = jobj->flags;
-        unsigned char dirty = 0;
-        if (!(flags & 0x00800000) && (flags & 0x40)) {
-            dirty = 1;
-        }
-        if (dirty) {
-            HSD_JObjSetupMatrixSub(jobj);
-        }
-    }
-}
 
 clCGameDemoDK::clCGameDemoDK() {
     first = 1;
@@ -125,7 +107,7 @@ int clCGameDemoDK::Update() {
     float angle = 0.0f;
     PSMTXScale(matrix, 1.45f, 1.45f, 1.45f);
     HSD_JObj *j = joint;
-    SetupJointMatrix(j);
+    HSD_JObjSetupMatrix(j);
     PSMTXConcat(j->mtx, matrix, matrix);
     Vec cur;
     cur.x = matrix[0][3];
@@ -156,7 +138,7 @@ int clCGameDemoDK::Update() {
             sprintf(name, "challenge_demo_hit_%d_joint", i + 1);
             HSD_JObj *hj = ResolveJointByName(shells, name);
             if (hj != 0) {
-                SetupJointMatrix(hj);
+                HSD_JObjSetupMatrix(hj);
                 t.x = hj->mtx[0][3];
                 t.y = hj->mtx[1][3];
                 t.z = hj->mtx[2][3];

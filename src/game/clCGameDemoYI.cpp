@@ -19,6 +19,7 @@ struct LineBuffer {
 
 #include "game/types/CollisionFile.h"
 #include "game/types/clCGameDemoYI.h"
+#include "game/JObjInline.h"
 
 extern "C" {
 int sprintf(char *s, const char *format, ...);
@@ -54,25 +55,6 @@ static inline float HSD_JObjGetTranslationZ(HSD_JObj *jobj) {
         __assert("jobj.h", 0x409, "jobj");
     }
     return jobj->translate.z;
-}
-
-static inline void SetupJointMatrix(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x47C, "jobj");
-    }
-    if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x25D, "jobj");
-        }
-        unsigned int flags = jobj->flags;
-        unsigned char dirty = 0;
-        if (!(flags & 0x00800000) && (flags & 0x40)) {
-            dirty = 1;
-        }
-        if (dirty) {
-            HSD_JObjSetupMatrixSub(jobj);
-        }
-    }
 }
 
 clCGameDemoYI::clCGameDemoYI() {
@@ -175,7 +157,7 @@ int clCGameDemoYI::Update() {
     prev.z = matrix[2][3];
     PSMTXScale(matrix, 1.45f, 1.45f, 1.45f);
     HSD_JObj *j = joint;
-    SetupJointMatrix(j);
+    HSD_JObjSetupMatrix(j);
     PSMTXConcat(j->mtx, matrix, matrix);
     Vec cur;
     cur.x = matrix[0][3];

@@ -9,6 +9,7 @@
 #include "game/types/clDNFlash.h"
 #include "game/types/clDNLensflare.h"
 #include "game/types/clDNStartCamera.h"
+#include "game/JObjInline.h"
 
 extern "C" {
 /* The demo scene's model file and the joint the Waluigi TV hangs from. */
@@ -20,25 +21,6 @@ const char *g_demoDNStadiumModels[9] = {
     "DNA_dino_as.dat", "DNA_dino_a_walk.dat", "DNA_spotlight_a.dat",
     "DNA_dino_b.dat", "DNA_airship_as.dat", "DNA_startgate_challenge.dat",
 };
-}
-
-static inline void SetupJointMatrix(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x47C, "jobj");
-    }
-    if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x25D, "jobj");
-        }
-        unsigned int flags = jobj->flags;
-        unsigned char dirty = 0;
-        if (!(flags & 0x00800000) && (flags & 0x40)) {
-            dirty = 1;
-        }
-        if (dirty) {
-            HSD_JObjSetupMatrixSub(jobj);
-        }
-    }
 }
 
 clCGameDemoDN::clCGameDemoDN() {
@@ -135,7 +117,7 @@ int clCGameDemoDN::Update() {
     prev.z = matrix[2][3];
     PSMTXScale(matrix, 1.0f, 1.0f, 1.0f);
     HSD_JObj *j = joint;
-    SetupJointMatrix(j);
+    HSD_JObjSetupMatrix(j);
     PSMTXConcat(j->mtx, matrix, matrix);
     Vec cur;
     cur.x = matrix[0][3];

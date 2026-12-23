@@ -78,25 +78,6 @@ static inline HSD_JObj *GetJObj(clNormal3D *m) {
     return jobj;
 }
 
-static inline void SetupJointMatrix(HSD_JObj *jobj) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x47C, "jobj");
-    }
-    if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x25D, "jobj");
-        }
-        unsigned int flags = jobj->flags;
-        unsigned char dirty = 0;
-        if (!(flags & 0x00800000) && (flags & 0x40)) {
-            dirty = 1;
-        }
-        if (dirty) {
-            HSD_JObjSetupMatrixSub(jobj);
-        }
-    }
-}
-
 static inline bool InRect(float x, float z, const float *r) {
     if (x < r[0]) {
         return 0;
@@ -117,6 +98,7 @@ static inline bool InRect(float x, float z, const float *r) {
 #include "src/game/clDNBress_anim.inc"
 #include "game/auto_ONKARTHIT_block.h"
 #include "game/clGame.h"
+#include "game/JObjInline.h"
 /* After the animation tables: second in .sdata2, behind kYIA_waterfall_Names. */
 extern "C" const int lbl_806DB3E8[2] = {55, 10};
 
@@ -325,7 +307,7 @@ void clDNBress::Breathe() {
         dir.y = g_dnBressBreathDirY;
         dir.z = g_dnBressBreathDirZ;
         HSD_JObj *jobj = joint;
-        SetupJointMatrix(jobj);
+        HSD_JObjSetupMatrix(jobj);
         float(*m)[4] = jobj->mtx;
         PSMTXMultVecSR(m, &dir, &dir);
         pos.x = m[0][3];
@@ -577,7 +559,7 @@ void clDNBress::Update() {
             TaskBucket_SeekMapAnims(anim, 0, 0);
         } else if (timer == lbl_806DB3E8[type]) {
             HSD_JObj *jobj = joint;
-            SetupJointMatrix(jobj);
+            HSD_JObjSetupMatrix(jobj);
             pos.x = jobj->mtx[0][3];
             pos.y = jobj->mtx[1][3];
             pos.z = jobj->mtx[2][3];
