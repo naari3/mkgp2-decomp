@@ -6616,3 +6616,10 @@ names but live in lane 3's range.
   (ChallengeDemoObj/Shell/Tornado/Ura, as a template too), and MathLib's
   Mtx44_GetYawOfPosZ / GetPitchOfPosZ / GetPitchOfNegX_Lean, whose bodies
   equal the AngleOf_* inlines of the _Padded variants.
+- Also kept apart: CarBodyDamage's four identical *Mtx_Identity(m, zero,
+  one) copies (one per merged-unit namespace; one shared copy at file scope
+  changes the code), extlib's GXChannel_BindInline (calling
+  GXChannel_Bind itself is not auto-inlined), and the per-item
+  *_OrbitBack statics (separate functions in the DOL, constants differ).
+- Not done for scope: the clMenuInput accessor (GetInput / input_state,
+  about 25 copies) is mostly in lane 3's range or pc-patched files.
