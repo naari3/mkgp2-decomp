@@ -18,7 +18,6 @@
 #include "game/types/KartDriver.h"
 #include "game/PhysicsCollisionPrivate.h"
 #include "game/PhysicsGroundPrivate.h"
-#include "game/KartPhysicsCollisionForcePrivate.h"
 #include "game/types/Vec.h"
 #include "game/RivalAvoidanceUnlockPrivate.h"
 #include "libc/stddef.h"
@@ -47,8 +46,8 @@ static const float &lbl_806DA42C = ::lbl_806DA42C;
 extern "C" {
 void KartPhysics_GroundedMovement(GroundedMovementState *);
 void KartPhysics_ApplyMovementForce(PhysicsGroundState *);
-float AI_CalcRivalAvoidance(RivalAvoidanceState *);
-void KartPhysics_ApplyCollisionForce(CollisionForceState *);
+float AI_CalcRivalAvoidance(class clEnemyRunInterface *);
+void KartPhysics_ApplyCollisionForce(class clEnemyRunInterface *);
 void PhysicsState_WallCollisionCheck(class clEnemyRunInterface *);
 int PhysicsState_KartCollisionCheck(class clEnemyRunInterface *);
 void KartPhysics_AlignToGround(PhysicsGroundState *, Vec3 *, PhysicsGroundMatrix *, float);
@@ -239,7 +238,7 @@ extern "C" void KartPhysics_UpdateSmoothing(SmoothingState *self) {
         self->positionX+=speed*LUT_Cosine(self->yaw);
         self->positionZ+=speed*LUT_Sine(self->yaw);
     }
-    KartPhysics_ApplyCollisionForce((CollisionForceState *)self);
+    KartPhysics_ApplyCollisionForce((clEnemyRunInterface *)self);
     self->world.identity();
     PhysicsState_WallCollisionCheck((clEnemyRunInterface *)self);
     if((unsigned char)PhysicsState_KartCollisionCheck((clEnemyRunInterface *)self)==1) PhysicsState_WallCollisionCheck((clEnemyRunInterface *)self);
@@ -650,7 +649,7 @@ extern "C" void KartPhysics_GroundedMovement(GroundedMovementState *self) {
     float steering=heading;
     if (self->avoidanceEnabled) {
         AIPairRecord *pair=g_aiPairRecords+self->kartId;
-        if (pair->avoidState!=2) steering=heading+AI_CalcRivalAvoidance((RivalAvoidanceState *)self);
+        if (pair->avoidState!=2) steering=heading+AI_CalcRivalAvoidance((clEnemyRunInterface *)self);
     }
     if (self->steeringLock<=0) steering+=self->SteeringCorrection(steering);
     steering+=self->yawBias;
@@ -746,7 +745,7 @@ static inline float normalizeRivalAngle(float angle) {
     angle=reduceRivalAngle(angle,3.1415927f,6.2831855f);
     return raiseRivalAngle(angle,-3.1415927f,6.2831855f);
 }
-static inline unsigned char findRival(RivalAvoidanceState *self,RivalAvoidanceCandidate &candidate) {
+static inline unsigned char findRival(clEnemyRunInterface *self,RivalAvoidanceCandidate &candidate) {
     AIPairRecord *tracking=&g_aiPairRecords[self->kartId];
     if(tracking->nearestKart<0) return 0;
     {
@@ -772,7 +771,7 @@ struct RivalProbeOffset {
     RivalProbeOffset(float distance, float cosine, float sine)
         : x(distance * cosine), z(distance * sine) {}
 };
-extern "C" float AI_CalcRivalAvoidance(RivalAvoidanceState *self) {
+extern "C" float AI_CalcRivalAvoidance(clEnemyRunInterface *self) {
     const char *constants=clEnemyRunInterface_rodata_803BD920;
     PathEntry *entry=PathManager_GetEntrySubStruct(g_pathSystem,self->pathId);
     if(!entry || entry->node<0) return 0.0f;
@@ -791,7 +790,7 @@ extern "C" float AI_CalcRivalAvoidance(RivalAvoidanceState *self) {
     static float angleLo = -angleHi;
     if(candidate.angle>angleHi) return -amount;
     if(angleLo>candidate.angle) return amount;
-    void *path=self->follower->GetCursor();
+    void *path=self->path.p->GetCursor();
     /* fakematch: the ray origin is materialized after the path lookup.
      * natural: pass &candidate.position to both raycasts. */
     PhysicsPlainVec *rayStart = reinterpret_cast<PhysicsPlainVec *>(
@@ -954,7 +953,7 @@ extern float g_enemyImpactLimit;
 extern float g_enemyPushLimit;
 }
 
-static inline float vector_length(const PhysicsPlainVec &v) {
+static inline float vector_length(const PhysicsCollisionVec &v) {
     float value = (v.x * v.x + v.y * v.y) + v.z * v.z;
     volatile float result;
 
@@ -970,7 +969,7 @@ static inline float vector_length(const PhysicsPlainVec &v) {
     return value;
 }
 
-static inline void subtract_vector(PhysicsPlainVec &dest, const Vec &src) {
+static inline void subtract_vector(PhysicsCollisionVec &dest, const Vec &src) {
     dest.x -= src.x;
     dest.y -= src.y;
     dest.z -= src.z;
@@ -982,7 +981,7 @@ static inline void set_scaled(Vec &dest, float ax, float ay, float az, float fac
     dest.z = az * factor;
 }
 
-static inline void apply_push(CollisionForceState *self, Vec &push) {
+static inline void apply_push(clEnemyRunInterface *self, Vec &push) {
     float dx;
     float dy;
     float dz;
@@ -1000,7 +999,7 @@ static inline void apply_push(CollisionForceState *self, Vec &push) {
     snapshot->x = rawX;
     snapshot->z = rawZ;
 
-    if (self->airborne == 0) {
+    if (self->spinning == 0) {
         /* Original damping is one ULP below 0.6f. */
         scale = 0.59999996f;
         dx = rawX * scale;
@@ -1008,7 +1007,7 @@ static inline void apply_push(CollisionForceState *self, Vec &push) {
         dz = rawZ * scale;
         set_vector(push, dx, dy, dz);
 
-        timer = self->landingTimer;
+        timer = self->collisionTimer;
         if (timer > 0) {
             scale = (float)(20 - timer) / 20.0f;
             set_scaled(push, dx, dy, dz, scale);
@@ -1018,7 +1017,7 @@ static inline void apply_push(CollisionForceState *self, Vec &push) {
     subtract_vector(self->position, push);
 }
 
-extern "C" void KartPhysics_ApplyCollisionForce(CollisionForceState *self) {
+extern "C" void KartPhysics_ApplyCollisionForce(clEnemyRunInterface *self) {
     float gain;
     float turn;
     float dx;
@@ -1032,30 +1031,30 @@ extern "C" void KartPhysics_ApplyCollisionForce(CollisionForceState *self) {
     float angleDelta;
     float dz;
 
-    len = vector_length(self->impact);
+    len = vector_length(self->collision);
     limit = g_enemyImpactLimit;
     if (limit < len) {
         scale = limit / len;
-        self->impact.x *= scale;
-        self->impact.y *= scale;
-        self->impact.z *= scale;
+        self->collision.x *= scale;
+        self->collision.y *= scale;
+        self->collision.z *= scale;
     }
 
-    if (self->applyForce != 0) {
-        self->position.x -= self->impact.x;
-        self->position.y -= self->impact.y;
-        self->position.z -= self->impact.z;
+    if (self->active != 0) {
+        self->position.x -= self->collision.x;
+        self->position.y -= self->collision.y;
+        self->position.z -= self->collision.z;
     }
 
     scale = 0.92f;
-    self->impact.x *= scale;
-    self->impact.y *= scale;
-    self->impact.z *= scale;
+    self->collision.x *= scale;
+    self->collision.y *= scale;
+    self->collision.z *= scale;
 
     dx = self->position.x - self->previous.x;
     dy = self->position.y - self->previous.y;
     dz = self->position.z - self->previous.z;
-    double magnitude = __fabs(self->yaw - self->collisionYaw);
+    double magnitude = __fabs(self->yaw - self->matrixYaw);
     angleDelta = (float)magnitude;
     offset.set(dx, dy, dz);
 
@@ -1079,7 +1078,7 @@ extern "C" void KartPhysics_ApplyCollisionForce(CollisionForceState *self) {
         self->push.z *= scale;
     }
 
-    if (self->applyForce != 0) {
+    if (self->active != 0) {
         apply_push(self, push);
     }
 
