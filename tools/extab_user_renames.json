@@ -1607,7 +1607,6 @@
     "__ct__13WeatherSystemFUc": "WeatherSystem_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__10RIFollowerFP5RIVec": "RivalRun_PathFollowerInit",
     "@103": "@etb_8000D014",
     "@104": "@eti_80024BA8",
     "@176": "@etb_8000D01C",

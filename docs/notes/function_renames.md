@@ -539,6 +539,11 @@ ItemShowcase_ctor	__ct__12ItemShowcaseFi
 RainScreen_Dtor	__dt__10RainScreenFv
 DistanceSwitchList_Destroy	__dt__10SwitchListFv
 clCSAnim_ctor	__ct__8clCSAnimFiiiPCvi
+RivalRun_RivalAIUpdate	Update__7RIRivalFv
+RivalRun_UpdatePathFollower	Update__14RRPathFollowerFPC6RRVec3
+RivalRun_RivalTactics	Tactics__7RIRivalFv
+RivalRun_CalcPathDistance	CalcDistance__14RRPathFollowerFP6RRVec3P6RRVec3
+RivalRun_PathFollowerInit	__ct__14RRPathFollowerFPC6RRVec3
 ```
 
 ## Kept as they are (12-23)
