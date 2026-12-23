@@ -24,7 +24,7 @@ unsigned char IsDisplayModeEnabled(int mode)
 
 int Object_SetByte10_Return1(struct clCamera *self, unsigned char value)
 {
-    self->flagA = value;
+    self->mode = value;
     return 1;
 }
 

@@ -422,12 +422,12 @@ extern "C" const char lbl_802E9764[] = "\tLINE_END(%d),\n";
 clCamera::clCamera(const char *name) {
 
     archive = 0;
-    ready = 0;
-    flag8 = 0;
+    pointCount = 0;
+    recording = 0;
     flag9 = 0;
-    flagA = 0;
-    c = 0.0f;
-    d = 0.0f;
+    mode = 0;
+    angle = 0.0f;
+    radius = 0.0f;
     nearClip = 0.0f;
     farClip = 0.0f;
     archive = FileLoader_Open(name);
