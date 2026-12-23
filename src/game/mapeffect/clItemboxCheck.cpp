@@ -101,8 +101,8 @@ extern "C" void clItemboxCheck_Destroy(void) {
     }
 }
 
-extern "C" void clItemboxCheck_Create(const ItemBoxSpawnEntry *table) {
+extern "C" void clItemboxCheck_Create(const void *table) {
     if (g_itemboxCheck == 0) {
-        g_itemboxCheck = new clItemboxCheck(table);
+        g_itemboxCheck = new clItemboxCheck(static_cast<const ItemBoxSpawnEntry *>(table));
     }
 }

@@ -21,7 +21,7 @@ struct clItemboxCheck {
 extern "C" {
 clItemboxCheck *clItemboxCheck_Get(void);
 void clItemboxCheck_Destroy(void);
-void clItemboxCheck_Create(const ItemBoxSpawnEntry *table);
+void clItemboxCheck_Create(const void *table); /* the item box table, ItemBoxSpawnEntry rows */
 }
 
 #endif /* GAME_MAPEFFECT_CLITEMBOXCHECK_H */
