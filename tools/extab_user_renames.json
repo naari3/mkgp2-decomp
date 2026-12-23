@@ -8079,7 +8079,6 @@
     "Sci2Card_SendCmdRegister_p1": "Sci2Card_SendCmdRegister",
     "card_eject_p12": "card_eject",
     "lbl_803FFDF0_p19": "g_receiptDigitGlyphs",
-    "lbl_805AC5A4_p19": "Sci2Card_BuildItemGetReceiptLine_bss_805AC5A4",
     "lbl_806D3580_p1": "lbl_806D3580",
     "__dt__9StopwatchFv": "__dt__8BootWaitFv",
     "@195": "@etb_800094C8",
