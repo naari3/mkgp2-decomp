@@ -738,13 +738,13 @@ void clCGameDK::Draw()
         NokoNoko_Render();
         shots->Draw();
         clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
-        Subsystem36c_DispatchPass2_Timed(input);
+        CourseEnvironment_RenderSubsystemPass2_Timed(input);
         ItemObjectManager_Render();
         water->Draw();
         DrawEffect_TickAndCull();
         clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
         clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
-        Subsystem36c_DispatchPass4_Timed(input);
+        CourseEnvironment_RenderSubsystemPass4_Timed(input);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
         HudManager_DrawMasked(hud, g_hudPartMask14 | g_hudPartMask6);

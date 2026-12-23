@@ -13,8 +13,8 @@ void CourseEnvironment_Ctor(void *p);
 void CourseEnvironment_Dtor(void *p, int flag);
 void CourseEnvironment_RenderObjects_Timed(void *env);
 void CourseEnvironment_UpdateAndCullZones_Timed(void *env);
-void Subsystem36c_DispatchPass2_Timed(void *env);
-void Subsystem36c_DispatchPass4_Timed(void *env);
+void CourseEnvironment_RenderSubsystemPass2_Timed(void *env);
+void CourseEnvironment_RenderSubsystemPass4_Timed(void *env);
 
 #ifdef __cplusplus
 }

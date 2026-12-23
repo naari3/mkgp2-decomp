@@ -995,11 +995,11 @@ extern void Mtx44_GetTranslation_ColMajor(Vec *dst, float src[4][4]);
 
 extern double sin(double angle);
 
-void DrawEffect_SetFloat110(DrawEffectParamView *self, float value);
-void DrawEffect_SetByte10C(DrawEffectParamView *self, unsigned char value);
-void DrawEffect_SetByte104(DrawEffectParamView *self, unsigned char value);
+void DrawEffect_SetPendingTireStrength(DrawEffectParamView *self, float value);
+void DrawEffect_SetWarpTransit(DrawEffectParamView *self, unsigned char value);
+void DrawEffect_SetDrawSpecialEffect(DrawEffectParamView *self, unsigned char value);
 void DrawEffect_SetBytePairD4D5(DrawEffectParamView *self, unsigned char left, unsigned char right);
-void DrawEffect_SetFloat108Avg(DrawEffectParamView *self, float a, float b);
+void DrawEffect_SetAverageTireStrength(DrawEffectParamView *self, float a, float b);
 DrawEffectParamView *DrawEffect_SetU32CC(DrawEffectParamView *self, int value);
 void DrawEffect_ReleaseCallbackResources(DrawEffect *self);
 void FinalLapCoinJump_Tick(DrawEffect *self);
@@ -5504,7 +5504,7 @@ DrawEffectParamView *DrawEffect_SetU32CC(DrawEffectParamView *self, int value)
     return self;
 }
 
-void DrawEffect_SetFloat108Avg(DrawEffectParamView *self, float a, float b)
+void DrawEffect_SetAverageTireStrength(DrawEffectParamView *self, float a, float b)
 {
     if (self != 0) {
         a += b;
@@ -5520,21 +5520,21 @@ void DrawEffect_SetBytePairD4D5(DrawEffectParamView *self, unsigned char left, u
     }
 }
 
-void DrawEffect_SetByte104(DrawEffectParamView *self, unsigned char value)
+void DrawEffect_SetDrawSpecialEffect(DrawEffectParamView *self, unsigned char value)
 {
     if (self != 0) {
         self->drawSpecialEffect = value;
     }
 }
 
-void DrawEffect_SetByte10C(DrawEffectParamView *self, unsigned char value)
+void DrawEffect_SetWarpTransit(DrawEffectParamView *self, unsigned char value)
 {
     if (self != 0) {
         self->warpTransit = value;
     }
 }
 
-void DrawEffect_SetFloat110(DrawEffectParamView *self, float value)
+void DrawEffect_SetPendingTireStrength(DrawEffectParamView *self, float value)
 {
     if (self != 0) {
         self->pendingTireStrength = value;

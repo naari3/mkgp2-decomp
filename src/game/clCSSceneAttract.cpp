@@ -210,7 +210,7 @@ void KartItem_FlushPendingRender_v2(void *e);
 void KartItem_FlushRenderIfReady(void *e);
 void LObjList_ApplyForCObj(void *l);
 void Object_RenderJObjTree(void *j, int mask);
-void Subsystem36c_DispatchPass2_Timed(void *env);
+void CourseEnvironment_RenderSubsystemPass2_Timed(void *env);
 void TornadoEffect_SubmitRender(void *e);
 void TransparentDraw_SortAndDispatch(void);
 void clDrawMan_Buckets_Dispatch(VObj *dm);
@@ -232,7 +232,7 @@ void ItemEffectBus_SnapshotAndFullReset(void *bus);
 void ItemEffectBus_TickTornadoCooldown(void *bus);
 void ItemObjectManager_Update(void);
 void *KartDriver_GetJointByIdx(void *drv, int idx);
-void KartDriver_TickAction_79268_AndSetSlot5aEulerZ(void *drv, float z);
+void KartDriver_SetTirePitchAndPropeller(void *drv, float z);
 float Mtx44_GetPitchOfPosZ_Padded(void *m);
 void Mtx44_GetTranslation_RowMajor(void *out, void *m);
 float Mtx44_GetYawOfPosZ_Padded(void *m);
@@ -3223,7 +3223,7 @@ void clCSPartsSales2::Update() {
                     TornadoEffect_SetColorPairC8CC(this->effects[i], col, col);
                     TornadoEffect_Tick(this->effects[i], 0);
                     if (((KartDriver *)this->drivers[i])->chara == 10) {
-                        KartDriver_TickAction_79268_AndSetSlot5aEulerZ(this->drivers[i], -Mtx44_GetPitchOfPosZ_Padded(KartDriver_GetJointByIdx(this->drivers[i], 0)));
+                        KartDriver_SetTirePitchAndPropeller(this->drivers[i], -Mtx44_GetPitchOfPosZ_Padded(KartDriver_GetJointByIdx(this->drivers[i], 0)));
                     }
                     this->active[i] = 1;
                 } else {
@@ -3316,7 +3316,7 @@ void clCSPartsSales2::Draw() {
             CObj_DebugVizPathFlush(this->objs[this->mode]);
             if (this->env != 0 && g_salesPages[this->mode].env) {
                 CourseEnvironment_RenderObjects_Timed(this->env);
-                Subsystem36c_DispatchPass2_Timed(this->env);
+                CourseEnvironment_RenderSubsystemPass2_Timed(this->env);
             }
             wave = 0;
             if (this->mode == 0x11) {

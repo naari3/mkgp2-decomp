@@ -1900,7 +1900,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             KartPreview_Draw(rival);
             Object_RenderJObjIfWithinRange(lakitu);
             CourseEnvironment_RenderObjects_Timed(env);
-            Subsystem36c_DispatchPass2_Timed(env);
+            CourseEnvironment_RenderSubsystemPass2_Timed(env);
             DemoVfx_Draw(demoVfx);
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
@@ -1927,7 +1927,7 @@ extern "C" void clCGameKP_DrawRace(clCGameKP *self) { /* 0x8012BF5C size:0x370 *
         Object_RenderJObjIfWithinRange(self->lakitu);
         CourseEnvironment_RenderObjects_Timed(self->env);
         DebrisBurst_Draw(self->debris);
-        Subsystem36c_DispatchPass2_Timed(self->env);
+        CourseEnvironment_RenderSubsystemPass2_Timed(self->env);
         self->particles->Draw();
         CoinShell_Draw(self->shellSet);
         ItemObjectManager_Render();
@@ -1936,7 +1936,7 @@ extern "C" void clCGameKP_DrawRace(clCGameKP *self) { /* 0x8012BF5C size:0x370 *
         DemoVfx_Draw(self->demoVfx);
         clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
         clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
-        Subsystem36c_DispatchPass4_Timed(self->env);
+        CourseEnvironment_RenderSubsystemPass4_Timed(self->env);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
         self->scene->Render();

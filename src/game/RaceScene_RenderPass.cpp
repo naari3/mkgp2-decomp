@@ -296,8 +296,8 @@ void clCamera_DebugDraw(clCamera *scene);
 void Object_RenderJObjIfWithinRange(void *obj);
 void Jyugemu_ReverseFlag_Render(void *p);
 void CourseEnvironment_RenderObjects_Timed(void *p);
-void Subsystem36c_DispatchPass2_Timed(void *p);
-void Subsystem36c_DispatchPass4_Timed(void *p);
+void CourseEnvironment_RenderSubsystemPass2_Timed(void *p);
+void CourseEnvironment_RenderSubsystemPass4_Timed(void *p);
 void AISystem_RenderAll(void *p, int flag);
 void SoundDirection_DebugDraw(void);
 void DrawEffect_TickAndCull(void);
@@ -448,7 +448,7 @@ clGameSingle::clGameSingle()
         char *render = (char *)CarObject_GetRenderObj(g_carObjects[0]);
         *(int *)(render + 0x238) = 1;
     }
-    KartItem_SetShortArray34a(CarObject_GetRenderObj(g_carObjects[0]), (unsigned char *)&g_playerData);
+    KartItem_SetRaceTime(CarObject_GetRenderObj(g_carObjects[0]), (unsigned char *)&g_playerData);
     VoiceSystem_BindKartCarObject(g_playerKartSlot, g_carObjects[0]);
     if (g_namCamFlag) {
         KartItem_SetField358(CarObject_GetRenderObj(g_carObjects[0]), GetDisplayBufferIndex());
@@ -966,7 +966,7 @@ void clGameSingle::Draw()
         Jyugemu_ReverseFlag_Render(this->jyugemuReverse);
         LapBannerScene_RenderIfActive(this->lapBanner);
         CourseEnvironment_RenderObjects_Timed(this->environment);
-        Subsystem36c_DispatchPass2_Timed(this->environment);
+        CourseEnvironment_RenderSubsystemPass2_Timed(this->environment);
         AISystem_RenderAll(this->ai, 1);
         CollisionMgr_Render(this->coll);
         SoundDirection_DebugDraw();
@@ -984,7 +984,7 @@ void clGameSingle::Draw()
         clItemBoxManager_Draw(ItemBoxMgr());
         clDrawMan_EndFrame_NoOp(DrawMan());
         clDrawMan_Buckets_Dispatch(DrawMan());
-        Subsystem36c_DispatchPass4_Timed(this->environment);
+        CourseEnvironment_RenderSubsystemPass4_Timed(this->environment);
         TransitionEffect_RenderPass(Transition(), 5);
         TransitionEffect_RenderPass(Transition(), 3);
         if (IsRaceStarted() == 1) {

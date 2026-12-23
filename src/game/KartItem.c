@@ -217,8 +217,8 @@ extern void ItemObject_WriteVec3At0x190To(void *, Vec3 *);
 static inline void ItemObject_WriteVec3At0x190To_ByValue(void *obj, Vec3 v) { ItemObject_WriteVec3At0x190To(obj, &v); }
 #define ItemObject_WriteVec3At0x190To ItemObject_WriteVec3At0x190To_ByValue
 #endif
-extern void ItemObject_SetPair180(void *obj, int a, KartDriver *kart);
-extern void ItemObject_SetField168(void *obj, KartDriver *kart);
+extern void ItemObject_SetOwner(void *obj, int a, KartDriver *kart);
+extern void ItemObject_SetHomingTarget(void *obj, KartDriver *kart);
 #include "game/types/ItemPick.h"
 extern ItemPick *ItemEffectMgr_GetPickedSlot(void *state);
 
@@ -305,10 +305,10 @@ int AnimState_UpdateEquipped(KartDriver *kart)
             Vec3_Normalize(&dir, &dir);
             ItemObject_WritePositionTo(obj, pos);
             ItemObject_WriteVec3At0x190To(obj, dir);
-            ItemObject_SetPair180(obj, kart->contextSlot, kart);
+            ItemObject_SetOwner(obj, kart->contextSlot, kart);
             if (kart->itemKind == 6 && HomingMarker_IsLockedOn(kart->driver_29C) && kart->effectState != 0 &&
                 ItemEffectMgr_GetPickedSlot(kart->effectState) != 0) {
-                ItemObject_SetField168(obj, ItemEffectMgr_GetPickedSlot(kart->effectState)->kart);
+                ItemObject_SetHomingTarget(obj, ItemEffectMgr_GetPickedSlot(kart->effectState)->kart);
             }
         }
     }
@@ -583,7 +583,7 @@ void ISESlot_Deactivate(void *slot);
 int ISESlot_StopEffect(void *slot, int a, unsigned char b);
 void ItemEffectState_Init(void *state, int id);
 
-void ISESlot_SetByte18c(void *slot, int value);
+void ISESlot_SetItemLaunch(void *slot, int value);
 
 int KartItem_TickStunStateMachine(KartDriver *kart)
 {
@@ -601,7 +601,7 @@ int KartItem_TickStunStateMachine(KartDriver *kart)
         kart->itemResult--;
     }
     if (kart->effectPhase == 1 && kart->animFrame >= 200.0f) {
-        ISESlot_SetByte18c(kart->seSlots[kart->currentISESlot], 1);
+        ISESlot_SetItemLaunch(kart->seSlots[kart->currentISESlot], 1);
         kart->effectPhase = 2;
         ClearCurrentItem(kart);
     }
@@ -622,7 +622,7 @@ void ItemEffectState_Init(void *state, int id);
 #include "game/types/Vec3f.h"
 
 extern void ISESlot_StartCleanup(void *slot, int arg);
-void ISESlot_SetByte18c(void *slot, int value);
+void ISESlot_SetItemLaunch(void *slot, int value);
 float *Object_GetJObjLocalMatrix(void *object);
 
 int KartItem_TickTrailingFx(KartDriver *kart)
@@ -660,7 +660,7 @@ int KartItem_TickTrailingFx(KartDriver *kart)
         kart->itemResult--;
     }
     if (kart->effectPhase == 1 && kart->animFrame >= 85.0f) {
-        ISESlot_SetByte18c(kart->seSlots[kart->currentISESlot], 1);
+        ISESlot_SetItemLaunch(kart->seSlots[kart->currentISESlot], 1);
         kart->effectPhase = 2;
         ClearCurrentItem(kart);
         SoundMgr_Stop(se);
@@ -749,7 +749,7 @@ void KartItem_SetField358(KartDriver *obj, int value)
     obj->a358 = value;
 }
 
-void KartItem_SetShortArray34a(KartDriver *obj, unsigned short *src)
+void KartItem_SetRaceTime(KartDriver *obj, unsigned short *src)
 {
     if (src == 0) {
         obj->raceTime[0] = 0;
@@ -763,7 +763,7 @@ void KartItem_SetShortArray34a(KartDriver *obj, unsigned short *src)
     obj->raceTime[5] = 0;
 }
 
-void KartItem_SetByte2b8(KartDriver *obj, unsigned char value)
+void KartItem_SetGoalReached(KartDriver *obj, unsigned char value)
 {
     obj->goalReached = value;
 }
@@ -776,7 +776,7 @@ void *KartItem_GetCurrentISESlot(KartDriver *obj)
     return obj->seSlots[obj->currentISESlot];
 }
 
-void KartItem_SetField2ac(KartDriver *obj, int value)
+void KartItem_SetParticipantIndex(KartDriver *obj, int value)
 {
     obj->participantIndex = value;
 }
@@ -836,7 +836,7 @@ float *KartMovement_GetVelocityPtr(KartDriver *kart) {
     return kart->velocity;
 }
 
-int KartItem_SetVec3At338(KartDriver *kart, float *vec) {
+int KartItem_SetVelocity(KartDriver *kart, float *vec) {
     if (vec == 0) {
         return 0;
     }
@@ -1133,7 +1133,6 @@ static const char sPeachPonytailJoint[28] = "chara_peach_pony_null_joint";
  * section keeps its size */
 
 
-/* ==== game/RenderObj_UseItem.c (0x8003f77c) ==== */
 #include "game/ItemClassTable.h"
 extern float g_kartAnimUseItemSpeed;
 extern float g_kartAnimUseItemBlendIn;
@@ -1338,7 +1337,6 @@ RaceVoice_OnItemUse(kart->raceSlot, kart->currentItemId);
 return 1;
 }
 
-/* ==== game/KartMovement_EquipItem.c (0x8003ffd0) ==== */
 extern float g_kartAnimHoldShellSpeed;
 extern float g_kartAnimHoldShellBlendIn;
 extern float g_kartAnimHoldShellBlendOut;
@@ -1477,7 +1475,6 @@ kart->chargeIconPending = 0;
 return 1;
 }
 
-/* ==== game/KartItem_CancelIfNotForced.c (0x800404c4) ==== */
 void ISESlot_Deactivate(void *slot);
 void ItemEffectState_Init(void *state, int id);
 
@@ -1496,12 +1493,10 @@ CancelCurrentItem(kart);
 return item;
 }
 
-/* ==== game/KartMovement_GetCurrentItemId.c (0x80040600) ==== */
 int KartMovement_GetCurrentItemId(KartDriver *km) {
 return km->currentItemId;
 }
 
-/* ==== game/KartMovement_Reset.c (0x80040608) ==== */
 #include "game/types/CharacterEntry.h"
 extern float g_kartAnimJumpSpeed;
 extern float g_kartAnimJumpBlendIn;
@@ -1670,7 +1665,6 @@ SetAnimState(kart, 0x19, 0, 1, g_kartAnimJumpSpeed, g_kartAnimJumpBlendIn, g_kar
 return 1;
 }
 
-/* ==== game/KartReaction.c (0x80040c24) ==== */
 typedef unsigned char u8;
 typedef int s32;
 #include "game/types/Quat.h"
@@ -1736,7 +1730,6 @@ SetAnimState(self, 0x14, 0, 1, g_kartAnimFireballHitSpeed, g_kartAnimFireballHit
 return 1;
 }
 
-/* ==== game/KartDriver_GetJointPosition.c (0x80040d84) ==== */
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
@@ -1762,7 +1755,6 @@ out[1] = mtx[1][3];
 out[2] = mtx[2][3];
 }
 
-/* ==== game/KartDriver_GetJointMatrix4x3.c (0x80040dfc) ==== */
 extern float (*KartDriver_GetJointByIdx_p7(KartDriver *self, int idx))[4];
 extern void PSMTX44Identity(float m[4][4]);
 void KartDriver_GetJointMatrix4x3(KartDriver *self, int idx, float out[4][4])
@@ -1783,7 +1775,6 @@ out[3][1] = m[1][3];
 out[3][2] = m[2][3];
 }
 
-/* ==== game/KartDriver_GetJointByIdx.c (0x80040e9c) ==== */
 typedef struct HSD_AObj HSD_AObj;
 typedef struct HSD_DObj HSD_DObj;
 typedef struct HSD_RObj HSD_RObj;
@@ -1866,7 +1857,6 @@ return JointMatrix_p8(driver->joints[12]);
 return 0;
 }
 
-/* ==== game/KartDriver_GetKartRootMtx.c (0x80041748) ==== */
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
@@ -1878,7 +1868,6 @@ return 0;
 return Object_GetJObjLocalMatrix(self->model);
 }
 
-/* ==== game/KartDriver_SetJointPosY_Slot3d.c (0x8004178c) ==== */
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
@@ -1908,7 +1897,7 @@ HSD_JObjSetMtxDirtySub(jobj);
 }
 }
 }
-int KartDriver_SetJointPosY_Slot3d(KartDriver *self, float y)
+int KartDriver_SetWheel3TranslateY(KartDriver *self, float y)
 {
 HSD_JObj *jobj;
 if (self->model == 0 || self->driver == 0) {
@@ -1921,12 +1910,11 @@ HSD_JObjSetTranslateY(jobj, y);
 return 1;
 }
 
-/* ==== game/KartDriver_SetJointPosY_Slot3c.c (0x80041858) ==== */
 struct Vec3;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-int KartDriver_SetJointPosY_Slot3c(KartDriver *self, float y)
+int KartDriver_SetWheel2TranslateY(KartDriver *self, float y)
 {
 HSD_JObj *jobj;
 if (self->model == 0 || self->driver == 0) {
@@ -1939,12 +1927,11 @@ HSD_JObjSetTranslateY(jobj, y);
 return 1;
 }
 
-/* ==== game/KartDriver_SetJointPosY_Slot3b.c (0x80041924) ==== */
 struct Vec3;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-int KartDriver_SetJointPosY_Slot3b(KartDriver *self, float y)
+int KartDriver_SetWheel1TranslateY(KartDriver *self, float y)
 {
 HSD_JObj *jobj;
 if (self->model == 0 || self->driver == 0) {
@@ -1957,12 +1944,11 @@ HSD_JObjSetTranslateY(jobj, y);
 return 1;
 }
 
-/* ==== game/KartDriver_SetJointPosY_Slot3a.c (0x800419f0) ==== */
 struct Vec3;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-int KartDriver_SetJointPosY_Slot3a(KartDriver *self, float y)
+int KartDriver_SetWheel0TranslateY(KartDriver *self, float y)
 {
 HSD_JObj *jobj;
 if (self->model == 0 || self->driver == 0) {
@@ -1975,7 +1961,6 @@ HSD_JObjSetTranslateY(jobj, y);
 return 1;
 }
 
-/* ==== game/KartDriver_SetEulerY_4Joints_LastMirrored.c (0x80041abc) ==== */
 struct Vec3;
 struct HSD_JObj;
 struct ItemEffectBus;
@@ -2016,7 +2001,6 @@ HSD_JObjSetRotationY(self->wingJoint, -y);
 return 1;
 }
 
-/* ==== game/KartDriver_SetUniformScale_4Wheels.c (0x80041d80) ==== */
 struct Vec3;
 struct HSD_JObj;
 struct ItemEffectBus;
@@ -2055,7 +2039,6 @@ HSD_JObjSetScaleUniform(self->wheel[3], s);
 return 1;
 }
 
-/* ==== game/KartDriver_TriggerSlotC3Action.c (0x80041fe0) ==== */
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
@@ -2071,12 +2054,11 @@ KartTireFX_AddYaw(self->tireFX, value);
 return 1;
 }
 
-/* ==== game/KartDriver_TickAction_79234.c (0x80042030) ==== */
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
 extern void KartTireFX_AddPitch(void *tireFX, float value);
-int KartDriver_TickAction_79234(KartDriver *self, float value)
+int KartDriver_AddTirePitch(KartDriver *self, float value)
 {
 if (self->model == 0 || self->driver == 0) {
 return 0;
@@ -2087,12 +2069,11 @@ KartTireFX_AddPitch(self->tireFX, value);
 return 1;
 }
 
-/* ==== game/KartDriver_TickAction_79244.c (0x80042080) ==== */
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
 extern void KartTireFX_AddSpinBoth(void *tireFX, float value);
-int KartDriver_TickAction_79244(KartDriver *self, float value)
+int KartDriver_AddTireSpin(KartDriver *self, float value)
 {
 if (self->model == 0 || self->driver == 0) {
 return 0;
@@ -2103,12 +2084,11 @@ KartTireFX_AddSpinBoth(self->tireFX, value);
 return 1;
 }
 
-/* ==== game/KartDriver_TickAction_79260.c (0x800420d0) ==== */
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
 extern void KartTireFX_SetYaw(void *tireFX, float value);
-int KartDriver_TickAction_79260(KartDriver *self, float value)
+int KartDriver_SetTireYaw(KartDriver *self, float value)
 {
 if (self->model == 0 || self->driver == 0) {
 return 0;
@@ -2119,7 +2099,6 @@ KartTireFX_SetYaw(self->tireFX, value);
 return 1;
 }
 
-/* ==== game/KartDriver_TickAction_79268_AndSetSlot5aEulerZ.c (0x80042120) ==== */
 struct Vec3;
 struct HSD_JObj;
 struct ItemEffectBus;
@@ -2140,7 +2119,7 @@ HSD_JObjSetMtxDirtySub(jobj);
 }
 }
 }
-int KartDriver_TickAction_79268_AndSetSlot5aEulerZ(KartDriver *self, float pitch)
+int KartDriver_SetTirePitchAndPropeller(KartDriver *self, float pitch)
 {
 HSD_JObj *jobj;
 if (self->model == 0 || self->driver == 0) {
@@ -2156,44 +2135,41 @@ HSD_JObjSetRotationZ(jobj, self->baseRotZ + pitch);
 return 1;
 }
 
-/* ==== game/KartDriver_TickAction_78778.c (0x80042238) ==== */
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-extern void KartTireFX_SetRollPair_Joints88_90(void *tireFX, int value);
-int KartDriver_TickAction_78778(KartDriver *self, int value)
+extern void KartTireFX_SetRightStage(void *tireFX, int value);
+int KartDriver_SetRightTireStage(KartDriver *self, int value)
 {
 if (self->model == 0 || self->driver == 0) {
 return 0;
 }
 if (self->tireFX != 0) {
-KartTireFX_SetRollPair_Joints88_90(self->tireFX, value);
+KartTireFX_SetRightStage(self->tireFX, value);
 }
 return 1;
 }
 
-/* ==== game/KartDriver_TickAction_78a3c.c (0x80042288) ==== */
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-extern void KartTireFX_SetRollPair_Joints84_8c(void *tireFX, int value);
-int KartDriver_TickAction_78a3c(KartDriver *self, int value)
+extern void KartTireFX_SetLeftStage(void *tireFX, int value);
+int KartDriver_SetLeftTireStage(KartDriver *self, int value)
 {
 if (self->model == 0 || self->driver == 0) {
 return 0;
 }
 if (self->tireFX != 0) {
-KartTireFX_SetRollPair_Joints84_8c(self->tireFX, value);
+KartTireFX_SetLeftStage(self->tireFX, value);
 }
 return 1;
 }
 
-/* ==== game/KartDriver_TickAction_78d00.c (0x800422d8) ==== */
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
 #include "game/KartTireFX.h"
-int KartDriver_TickAction_78d00(KartDriver *self, int value)
+int KartDriver_SetTiresVisible(KartDriver *self, int value)
 {
 if (self->model == 0 || self->driver == 0) {
 return 0;
@@ -2204,7 +2180,6 @@ KartTireFX_SetVisibleAll4Wheels(self->tireFX, value);
 return 1;
 }
 
-/* ==== game/KartDriver_GetJObjRootIfReady.c (0x80042328) ==== */
 typedef struct KartDriverJObjView {
 void *root;
 char pad4[8];
@@ -2219,7 +2194,6 @@ return 0;
 return root;
 }
 
-/* ==== game/KartDriver_Render.c (0x80042350) ==== */
 #include "game/types/Vec.h"
 #include "game/ItemEffectBusPrivate.h"
 struct HSD_JObj;
@@ -2310,7 +2284,6 @@ Draw__9clMslDispFv(self->mslDisp);
 return 1;
 }
 
-/* ==== game/KartDriver_RenderTimed.c (0x80042610) ==== */
 C_REGION_END
 #pragma cplusplus on
 
@@ -2325,7 +2298,6 @@ ScopedTimer timer(23);
 KartDriver_Render_p26(driver, mode, context);
 }
 
-/* ==== game/RenderObj_ItemStateMachine.cpp (0x800426c8) ==== */
 #include "game/types/Vec3f.h"
 struct RenderOverlay { char pad[4]; unsigned char active; char pad5[3]; float x, y; };
 extern "C"{
@@ -2689,7 +2661,6 @@ if (obj->rubStar) clRubStar_Update(obj->rubStar);
 return 1;
 }
 
-/* ==== game/RenderObj_ItemStateMachine_Timed.c (0x80044498) ==== */
 
 extern "C"{
 int RenderObj_ItemStateMachine_p28(void *obj, int arg, float a, float b);
@@ -2701,7 +2672,6 @@ ScopedTimer timer(22);
 return RenderObj_ItemStateMachine_p28(obj, arg, a, b);
 }
 
-/* ==== game/KartDriver_Init.c (0x80044578) ==== */
 
 #include "game/types/KartDriver.h"
 #include "game/types/KartModelFiles.h"
@@ -2833,7 +2803,6 @@ self->rubDisp=0; self->rubStar=0; self->rubDispId=-1;
 return 1;
 }
 
-/* ==== game/KartDriver_InitFull.c (0x80044d50) ==== */
 #define shadowNear ((const char **)mario_shadow_dat)
 #define shadowFar ((const char **)mario_sp_shadow_dat)
 #define overrideTbl ((const char *(*)[4])mario_b_handle_dat)

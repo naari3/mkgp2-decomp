@@ -456,11 +456,11 @@ static inline int IsReverseRound() { return g_reverseRoundFlag != 0; }
 #include "game/JObjEvalInline.h"
 
 extern "C" {
-void Subsystem36c_DispatchPass4_Timed(CourseEnvironmentView *self) {
+void CourseEnvironment_RenderSubsystemPass4_Timed(CourseEnvironmentView *self) {
     ScopedTimer timer(0x21);
     if (self->subsystem) self->subsystem->Render(4);
 }
-void Subsystem36c_DispatchPass2_Timed(CourseEnvironmentView *self) {
+void CourseEnvironment_RenderSubsystemPass2_Timed(CourseEnvironmentView *self) {
     ScopedTimer timer(0x21);
     if (self->subsystem) self->subsystem->Render(2);
 }

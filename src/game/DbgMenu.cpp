@@ -311,7 +311,7 @@ extern void clDrawMan_Buckets_Reset(DbgModel *m);
 extern void clDrawMan_EndFrame_NoOp(DbgModel *m);
 extern void clDrawMan_Buckets_Dispatch(DbgModel *m);
 extern void CourseEnvironment_RenderObjects_Timed(void *e);
-extern void Subsystem36c_DispatchPass2_Timed(void *e);
+extern void CourseEnvironment_RenderSubsystemPass2_Timed(void *e);
 extern void clItemBoxManager_Draw(DbgModel *m);
 extern void clItemBoxManager_Update(DbgModel *m);
 extern void Object_SetJObjFlagsAll(void *o, int flags);
@@ -1463,7 +1463,7 @@ void clHidaka_test02::Draw()
         clDrawMan_Buckets_Reset(DrawMan());
         self->scene->DebugFlush();
         CourseEnvironment_RenderObjects_Timed(self->env);
-        Subsystem36c_DispatchPass2_Timed(self->env);
+        CourseEnvironment_RenderSubsystemPass2_Timed(self->env);
         clItemBoxManager_Draw(ItemBoxMan());
         Object_SetJObjFlagsAll(self->obj, 0x800);
         Object_SetJObjPositionVec(self->obj, &self->target);

@@ -265,7 +265,7 @@ int DashZone_ProcessAutoRun(WarpAutoRun *self, float x, float y, float z, float 
 int WarpAutoRun_GetParam(WarpAutoRun *self, float *vx, float *vy, float *vz, float *yaw);
 void WarpAutoRun_OnEnter(WarpAutoRun *self, float f1, float f2, float f3, float f4, float vx, float vy, float vz);
 unsigned char WarpZone_CheckEntry(WarpAutoRun *self, float x, float y, float z);
-int Field4NotMinusOne(WarpAutoRun *self);
+int WarpAutoRun_HasZone(WarpAutoRun *self);
 
 C_REGION_END
 #pragma cplusplus on
@@ -539,7 +539,7 @@ extern "C" unsigned char WarpZone_CheckEntry(WarpAutoRun *self, float x, float y
 }
 C_REGION_BEGIN
 
-int Field4NotMinusOne(WarpAutoRun *self) {
+int WarpAutoRun_HasZone(WarpAutoRun *self) {
     return self->zone != -1;
 }
 

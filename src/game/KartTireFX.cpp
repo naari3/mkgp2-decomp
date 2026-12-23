@@ -274,7 +274,7 @@ void KartTireFX_SetVisibleAll4Wheels(KartTireFX *self, int stage)
     }
 }
 
-void KartTireFX_SetRollPair_Joints84_8c(KartTireFX *self, int stage)
+void KartTireFX_SetLeftStage(KartTireFX *self, int stage)
 {
     self->leftStage = stage;
     if (self->leftStage == 0) {
@@ -295,7 +295,7 @@ void KartTireFX_SetRollPair_Joints84_8c(KartTireFX *self, int stage)
     }
 }
 
-void KartTireFX_SetRollPair_Joints88_90(KartTireFX *self, int stage)
+void KartTireFX_SetRightStage(KartTireFX *self, int stage)
 {
     self->rightStage = stage;
     if (self->rightStage == 0) {

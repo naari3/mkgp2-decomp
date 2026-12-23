@@ -104,7 +104,7 @@ void ItemTracker_AcquireLock(ItemObject *self) {
 #include "game/ItemObjectAccess.h"
 #include "game/types/ItemObject.h"
 
-unsigned char ItemObject_GetByteAt0xEC(ItemObject *item, int index) {
+unsigned char ItemObject_GetWorkByte(ItemObject *item, int index) {
     if (item == 0) {
         return 0;
     }
@@ -115,7 +115,7 @@ unsigned char ItemObject_GetByteAt0xEC(ItemObject *item, int index) {
 }
 #pragma pop
 
-void ItemObject_SetByteAt0xEC(ItemObject *item, int index, unsigned char value) {
+void ItemObject_SetWorkByte(ItemObject *item, int index, unsigned char value) {
     if (item == 0) {
         return;
     }
@@ -125,13 +125,13 @@ void ItemObject_SetByteAt0xEC(ItemObject *item, int index, unsigned char value) 
     item->work[index] = value;
 }
 
-void ItemObject_SetField168(ItemObject *item, KartDriver *target) {
+void ItemObject_SetHomingTarget(ItemObject *item, KartDriver *target) {
     if (item != 0) {
         item->common.homing = target;
     }
 }
 
-void ItemObject_SetPair180(ItemObject *item, int ownerSlot, KartDriver *owner) {
+void ItemObject_SetOwner(ItemObject *item, int ownerSlot, KartDriver *owner) {
     if (item != 0) {
         item->common.ownerSlot = ownerSlot;
         item->common.driver = owner;
@@ -171,7 +171,7 @@ void ItemObject_WriteVec3At0x190To(ItemObject *item, const Vec *direction)
 #include "game/types/ItemObject.h"
 
 /* Item kinds interpret this launch state as armed or pending release. */
-void ItemObject_SetByte18c(ItemObject *item, int value)
+void ItemObject_SetLaunch(ItemObject *item, int value)
 {
     if (item == 0) {
         return;

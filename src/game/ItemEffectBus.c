@@ -10,9 +10,9 @@
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern void KartDriver_TickAction_78778();
-extern void KartDriver_TickAction_78a3c();
-extern void KartDriver_TickAction_78d00();
+extern void KartDriver_SetRightTireStage();
+extern void KartDriver_SetLeftTireStage();
+extern void KartDriver_SetTiresVisible();
 
 /* --- function index (1 fns, .text 0x8009107C..0x80091284) ---
  * [  0] 0x8009107C size:0x208   global ItemEffectBus_Commit
@@ -36,25 +36,25 @@ void ItemEffectBus_Commit(ItemEffectBus *bus, ItemEffectMask mask)
     ITEMEFFECTBUS_ASSERT(bus->actionMode >= 0);
     if (mask & 0x40000ULL) {
         if (!(bus->mask & 0x40000ULL))
-            KartDriver_TickAction_78d00(bus->driver, 2);
+            KartDriver_SetTiresVisible(bus->driver, 2);
     } else if (mask & 0x20ULL) {
         if (!(bus->mask & 0x20ULL)) {
             if (bus->actionMode == 1)
-                KartDriver_TickAction_78a3c(bus->driver, 3);
+                KartDriver_SetLeftTireStage(bus->driver, 3);
             else
-                KartDriver_TickAction_78778(bus->driver, 3);
+                KartDriver_SetRightTireStage(bus->driver, 3);
         }
     } else if (mask & 0x8ULL) {
         if (!(bus->mask & 0x8ULL))
-            KartDriver_TickAction_78d00(bus->driver, 0);
+            KartDriver_SetTiresVisible(bus->driver, 0);
     } else if (mask & 0x10ULL) {
         if (!(bus->mask & 0x10ULL))
-            KartDriver_TickAction_78d00(bus->driver, 1);
+            KartDriver_SetTiresVisible(bus->driver, 1);
     } else if (mask & 0x400000ULL) {
         if (!(bus->mask & 0x400000ULL))
-            KartDriver_TickAction_78d00(bus->driver, 4);
+            KartDriver_SetTiresVisible(bus->driver, 4);
     } else if (bus->mask & 0x440038ULL) {
-        KartDriver_TickAction_78d00(bus->driver, 0);
+        KartDriver_SetTiresVisible(bus->driver, 0);
     }
     bus->mask = mask;
 }

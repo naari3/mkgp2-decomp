@@ -458,7 +458,7 @@ extern "C" {
 
 float *KartDriver_GetKartRootMtx(void *r);
 void *KartItem_GetCarObjectSoundCh(clCarObject *car);
-void KartDriver_TickAction_79244(KartDriver *r, float t);
+void KartDriver_AddTireSpin(KartDriver *r, float t);
 void Object_SetAnimSpeed(void *jobj, float v);
 }
 
@@ -512,7 +512,7 @@ extern "C" void JumpGauge_Update(JumpGauge *g, clCarObject *car) {
         }
         if (++g->count >= g->div) {
             g->count = 0;
-            float h = TornadoEffect_GetField114(KartItem_GetCarObjectSoundCh(car));
+            float h = TornadoEffect_GetSpinAngle(KartItem_GetCarObjectSoundCh(car));
             memcpy(g->mtx, CarObject_GetTransformMatrix(car), 0x40);
             car->stepping = 1;
             CarObject_FrameUpdate(car, 0);
@@ -535,7 +535,7 @@ extern "C" void JumpGauge_Update(JumpGauge *g, clCarObject *car) {
             g->delta[12] = g->step * (x - pos.x);
             g->delta[13] = g->step * (y - pos.y);
             g->delta[14] = g->step * (z - pos.z);
-            g->spin = g->step * (TornadoEffect_GetField114(KartItem_GetCarObjectSoundCh(car)) - h);
+            g->spin = g->step * (TornadoEffect_GetSpinAngle(KartItem_GetCarObjectSoundCh(car)) - h);
             {
                 float lift = g->lift;
                 KartDriver *r = CarObject_GetRenderObj(car);
@@ -555,7 +555,7 @@ extern "C" void JumpGauge_Update(JumpGauge *g, clCarObject *car) {
             g->mtx[i] += g->delta[i];
         }
         CarObject_SetMatrix(car, g->mtx);
-        KartDriver_TickAction_79244(CarObject_GetRenderObj(car), g->spin * g->count);
+        KartDriver_AddTireSpin(CarObject_GetRenderObj(car), g->spin * g->count);
     }
 }
 
@@ -938,12 +938,12 @@ void clCGameDN::Draw() {
             CourseEnvironment_RenderObjects_Timed(env);
             ItemSelectChildSprite_Draw(itemSlot);
             clItemBoxManager_Draw(GetItemBoxMan());
-            Subsystem36c_DispatchPass2_Timed(env);
+            CourseEnvironment_RenderSubsystemPass2_Timed(env);
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
             clDrawMan_EndFrame_NoOp(GetDrawMan());
             clDrawMan_Buckets_Dispatch(GetDrawMan());
-            Subsystem36c_DispatchPass4_Timed(env);
+            CourseEnvironment_RenderSubsystemPass4_Timed(env);
             TransitionEffect_RenderPass(GetTransition(), 2);
             TransitionEffect_RenderPass(GetTransition(), 4);
             HudManager_DrawMasked(hud, g_hudPartMask14 | g_hudPartMask6);

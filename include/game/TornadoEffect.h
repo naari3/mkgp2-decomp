@@ -16,7 +16,7 @@ void TornadoEffect_ApplyItemVisual_Compact(void *, int, int);
 void TornadoEffect_ApplyItemVisual_Primary(void *, int);
 void TornadoEffect_ApplyItemVisual_Secondary(void *fx, int itemId, int flag);
 void TornadoEffect_ClearFlagC0AndSetC4(struct TornadoEffect *t, float f);
-float TornadoEffect_GetField114(void *effect);
+float TornadoEffect_GetSpinAngle(void *effect);
 void TornadoEffect_SetColorPairC8CC(struct TornadoEffect *t, int a, int b);
 void TornadoEffect_SetFlagB4(void *, int);
 void TornadoEffect_SetFlagC0(struct TornadoEffect *t);

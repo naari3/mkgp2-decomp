@@ -11,7 +11,7 @@ typedef struct StrPcbCmd {
     int intensityMode;
     int positionTarget;
     int position10;
-    int counter14;
+    int positionOffset;
     u8 dirty18;
     u8 pad_19[7];
     int state20;
@@ -21,16 +21,16 @@ typedef struct StrPcbCmd {
     u8 positionAck27;
     int position28;
     u8 pad_2C;
-    u8 command2D;
-    u8 command2E;
-    u8 command2F;
-    u8 timer30;
+    u8 forceLevel;
+    u8 damperLevel;
+    u8 vibrationLevel;
+    u8 shakeLevel;
     u8 pad_31[3];
-    int value34;
-    int value38;
-    u8 timer3C;
+    int shakeFrames;
+    int shakePeriod;
+    u8 pulseLevel;
     u8 pad_3D[3];
-    int value40;
+    int pulseFrames;
     int receivedPosData;
     float value48;
     float value4C;
@@ -63,19 +63,19 @@ extern void Frame_UpdatePerFrameState(void);
 
 static inline void StrPcb_ClearTransient(StrPcbCmd *pcb)
 {
-    pcb->timer30 = 0;
-    pcb->value34 = 0;
-    pcb->value38 = 0;
-    pcb->timer3C = 0;
-    pcb->value40 = 0;
+    pcb->shakeLevel = 0;
+    pcb->shakeFrames = 0;
+    pcb->shakePeriod = 0;
+    pcb->pulseLevel = 0;
+    pcb->pulseFrames = 0;
 }
 
 static inline void StrPcb_SetNeutralCommands(StrPcbCmd *pcb)
 {
-    pcb->dirty18 = 1; pcb->command2D = 0x2D;
-    pcb->dirty18 = 1; pcb->command2E = 0x14;
-    pcb->dirty18 = 1; pcb->command2F = 0;
-    pcb->dirty18 = 1; pcb->counter14 = 0;
+    pcb->dirty18 = 1; pcb->forceLevel = 0x2D;
+    pcb->dirty18 = 1; pcb->damperLevel = 0x14;
+    pcb->dirty18 = 1; pcb->vibrationLevel = 0;
+    pcb->dirty18 = 1; pcb->positionOffset = 0;
     StrPcb_ClearTransient(pcb);
 }
 

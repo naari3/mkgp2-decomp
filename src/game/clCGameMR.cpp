@@ -924,7 +924,7 @@ void clCGameMR::Draw()
         KartItem_RenderPipelinedWithEffects(self->car, 0);
         Object_RenderJObjIfWithinRange(self->lakitu);
         CourseEnvironment_RenderObjects_Timed(self->environment);
-        Subsystem36c_DispatchPass2_Timed(self->environment);
+        CourseEnvironment_RenderSubsystemPass2_Timed(self->environment);
         ItemObjectManager_Render();
         SuikaBallObj_Render(self->m3C);
         self->sea->Draw();
@@ -953,7 +953,7 @@ void clCGameMR::Draw()
         self->m60->Draw();
         clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
         clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
-        Subsystem36c_DispatchPass4_Timed(self->environment);
+        CourseEnvironment_RenderSubsystemPass4_Timed(self->environment);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
         HudManager_DrawMasked(self->hud, g_hudPartMask14 | g_hudPartMask6);

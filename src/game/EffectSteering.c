@@ -631,7 +631,7 @@ void clActionSplit::Reset() { /* 0x8005BAB0 size:0x50 */
 
 
 
-extern "C" void EffectSteering_InputViscosity_SetFieldC(EffectSteeringScale *self, float value) {
+extern "C" void EffectSteering_SetInputViscosityTarget(EffectSteeringScale *self, float value) {
     ((clActionInputViscosity *)self->inputs[5])->target = value;
 }
 

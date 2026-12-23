@@ -459,12 +459,12 @@ void clCGameYI::Draw() {
             CourseEnvironment_RenderObjects_Timed(env);
             CoinRows_DrawTimed();
             clItemBoxManager_Draw(PresentOrNull(g_itemBoxManager));
-            Subsystem36c_DispatchPass2_Timed(env);
+            CourseEnvironment_RenderSubsystemPass2_Timed(env);
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
             clDrawMan_EndFrame_NoOp(PresentOrNull(g_drawManager));
             clDrawMan_Buckets_Dispatch(PresentOrNull(g_drawManager));
-            Subsystem36c_DispatchPass4_Timed(env);
+            CourseEnvironment_RenderSubsystemPass4_Timed(env);
             TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), 2);
             TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), 4);
             TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), 6);
