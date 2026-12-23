@@ -36,7 +36,6 @@ typedef clInputInterface InputPlayer;
 
 extern "C" {
 void HSD_StateInvalidate(int state);
-void SpriteHandle_DrawSingleLayer(int i);
 void PreviewModel_RenderLayer(int i);
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);

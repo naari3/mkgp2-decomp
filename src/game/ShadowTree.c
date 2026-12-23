@@ -116,14 +116,14 @@ void HSD_JObjUnref(HSD_JObj *);
 
 extern "C" {
 
-void Caster_Cull(Caster *self) {
-    BBox_Cull(&self->sub);
+void Caster::Cull() {
+    BBox_Cull(&this->sub);
 }
 
-void Caster_InsertDObjs(Caster *self) {
-    if (self->root) {
+void Caster::InsertDObjs() {
+    if (this->root) {
         HSD_DObj *dobj;
-        HSD_JObj *jobj = self->root;
+        HSD_JObj *jobj = this->root;
         int depth = 0;
         HSD_JObj *next;
 
@@ -135,7 +135,7 @@ void Caster_InsertDObjs(Caster *self) {
                         float r;
 
                         if (DObj_GetBoundingSphere(jobj, dobj, &pos, &r)) {
-                            BBox_Insert(&self->sub, jobj, dobj, &pos, r);
+                            BBox_Insert(&this->sub, jobj, dobj, &pos, r);
                         }
                     }
                 }
@@ -163,9 +163,9 @@ void Caster_InsertDObjs(Caster *self) {
     }
 }
 
-void Caster_FreeProxies(Caster *self) {
+void Caster::FreeProxies() {
     Proxy *prev = 0;
-    Proxy *p = self->proxies;
+    Proxy *p = this->proxies;
 
     while (p) {
         while (p->next) {
@@ -178,14 +178,14 @@ void Caster_FreeProxies(Caster *self) {
         }
         prev->next = 0;
         prev = 0;
-        p = self->proxies;
+        p = this->proxies;
     }
-    self->proxies = 0;
+    this->proxies = 0;
 }
 
-void Caster_CollectProxies(Caster *self) {
-    if (self->root) {
-        HSD_JObj *jobj = self->root;
+void Caster::CollectProxies() {
+    if (this->root) {
+        HSD_JObj *jobj = this->root;
         int depth = 0;
         HSD_JObj *next;
 
@@ -196,10 +196,10 @@ void Caster_CollectProxies(Caster *self) {
             if (!(HSD_JObjGetFlags(jobj) & 0x10)) {
                 if (HSD_JObjGetFlags(jobj) & 0x1000) {
                     Proxy *proxy = new Proxy(jobj);
-                    Proxy *p = self->proxies;
+                    Proxy *p = this->proxies;
 
                     if (!p) {
-                        self->proxies = proxy;
+                        this->proxies = proxy;
                     } else {
                         while (p->next) {
                             p = p->next;
@@ -228,30 +228,30 @@ void Caster_CollectProxies(Caster *self) {
     }
 }
 
-void Caster_Clear(Caster *self) {
-    BBox_Clear(&self->sub);
-    Caster_FreeProxies(self);
-    self->root = 0;
+void Caster::Clear() {
+    BBox_Clear(&this->sub);
+    this->FreeProxies();
+    this->root = 0;
 }
 
-int Caster_Setup(Caster *self, HSD_JObj *root, unsigned char proxy) {
-    Caster_Clear(self);
+int Caster::Setup(HSD_JObj *root, unsigned char proxy) {
+    this->Clear();
     if (!root) {
         return 0;
     }
-    self->root = root;
+    this->root = root;
     if (proxy) {
-        Caster_CollectProxies(self);
+        this->CollectProxies();
     }
     {
         Vec3f min = {0.0f, 0.0f, 0.0f};
         Vec3f max = {0.0f, 0.0f, 0.0f};
 
-        if (JObjTree_GetBounds(self->root, &min, &max)) {
-            BBox_SetBounds(&self->sub, &min, &max);
+        if (JObjTree_GetBounds(this->root, &min, &max)) {
+            BBox_SetBounds(&this->sub, &min, &max);
         }
     }
-    Caster_InsertDObjs(self);
+    this->InsertDObjs();
     return 1;
 }
 
@@ -259,13 +259,13 @@ int Caster_Setup(Caster *self, HSD_JObj *root, unsigned char proxy) {
 
 
 Caster::~Caster() {
-    Caster_Clear(this);
+    this->Clear();
 }
 
 Caster::Caster(HSD_JObj *root, unsigned char proxy) {
     this->root = 0;
     proxies = 0;
-    Caster_Setup(this, root, proxy);
+    this->Setup(root, proxy);
 }
 
 Proxy::~Proxy() {

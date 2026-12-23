@@ -25,9 +25,7 @@ extern void PreviewLight_Apply(void *rt);
 
 extern void PreviewLight_Deactivate(void *rt);
 
-extern void OrthoCam_Release(void);
 extern void PreviewLight_Release(void);
-extern int OrthoCam_Acquire(void);
 extern int PreviewLight_Acquire(void);
 
 extern void HSD_StateSetCullMode(int mode);

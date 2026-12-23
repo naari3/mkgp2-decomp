@@ -16,6 +16,12 @@ struct Caster {
 
     Caster(HSD_JObj *root, unsigned char proxy);
     ~Caster();
+    int Setup(HSD_JObj *root, unsigned char proxy);
+    void Clear();
+    void CollectProxies();
+    void FreeProxies();
+    void InsertDObjs();
+    void Cull();
 };
 
 #endif /* GAME_TYPES_SHADOWCASTER_H */

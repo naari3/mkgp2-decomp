@@ -45,12 +45,6 @@ extern "C" const Vec demoZero1 = {0.0f, 0.0f, 0.0f};
 extern "C" const Vec demoZero2 = {0.0f, 0.0f, 0.0f};
 extern "C" const char lbl_80369C5C[0x12] = "clCSPartsPlayDemo";
 extern "C" const char lbl_80369C70[0x22] = "clCSSceneAttract::clTaskInterface";
-extern "C" const char lbl_80369C94[0x38] = "//====================================================\n";
-extern "C" const char lbl_80369CCC[0x1a] = "  { %ff, %ff, %ff, %d },\n";
-static const char demoSizeFormat[0x18] = "PLAYDEMO    logsize:%d\n";
-static const char demoFileSizeFormat[0x1c] = "PLAYDEMO    logfilesize:%d\n";
-static const char demoReadFormat[0x19] = "PLAYDEMO    readsize:%d\n";
-static const char demoLakituName[0x12] = "jyugemu_start.dat";
 
 static inline void FillDemoItemList() {
     int mode, cup, round;
@@ -101,12 +95,12 @@ extern "C" clCSScenePlayDemo *clCSScenePlayDemo_Create(void *desc, void *arg) {
 
 DemoRace::~DemoRace() {
     if (recording == 1 && time <= 0.0f) {
-        DebugPrintf(lbl_80369C94);
+        DebugPrintf("//====================================================\n");
         for (int i = 0; i < 2700; i++) {
             DemoInput *p = &inputs[i];
-            DebugPrintf(lbl_80369CCC, p->steer, p->pedal, p->brake, p->buttons);
+            DebugPrintf("  { %ff, %ff, %ff, %d },\n", p->steer, p->pedal, p->brake, p->buttons);
         }
-        DebugPrintf(lbl_80369C94);
+        DebugPrintf("//====================================================\n");
     }
     MemoryManager_Free(inputs);
     ProcessSystemTick(0);
@@ -363,14 +357,14 @@ DemoRace::DemoRace(void *desc, int record) {
     g_roundItemChoices[2] = 0x32;
     recording = record;
     ProcessSystemTick(0);
-    DebugPrintf(demoSizeFormat, 43200);
+    DebugPrintf("PLAYDEMO    logsize:%d\n", 43200);
     inputs = (DemoInput *)AllocArray(43200);
     memset(inputs, 0, 43200);
     if (!recording) {
         DVDFile163 file;
         if (DVDOpen(demoEntries[index].file, &file)) {
             int size = file.length;
-            DebugPrintf(demoFileSizeFormat, size);
+            DebugPrintf("PLAYDEMO    logfilesize:%d\n", size);
             if (size > 0) {
                 size = (size + 31) & ~31;
                 void *buffer = OSAllocFromHeap(__OSCurrHeap, size);
@@ -379,7 +373,7 @@ DemoRace::DemoRace(void *desc, int record) {
                     DVDLoad_WaitIfSamePage(file.start);
                     int count = DVDReadPrio(&file, buffer, size, 0, 2);
                     DVDLoad_RecordOpStart(end);
-                    DebugPrintf(demoReadFormat, count);
+                    DebugPrintf("PLAYDEMO    readsize:%d\n", count);
                     if (count > 43200) count = 43200;
                     count -= (unsigned int)count % 16;
                     if (count > 0) memcpy(inputs, buffer, count);
@@ -451,7 +445,7 @@ DemoRace::DemoRace(void *desc, int record) {
     CObj_UpdatePerspParam(scene, RaceScene_GetPerspFovyForCup());
     SetCourseScene3D(scene);
     ProcessSystemTick(0);
-    lakitu = new LakituStart(demoLakituName, slot, 0.0f, 0.0f, 0.0f);
+    lakitu = new LakituStart("jyugemu_start.dat", slot, 0.0f, 0.0f, 0.0f);
     LakituStart_SetCountdownHoldFrames(lakitu, 320);
     flag = new JyugemuFlag(scene);
     reverseFlag = new JyugemuReverseFlag(CarObject_GetRenderObj(g_carObjects[0]));
