@@ -34,7 +34,7 @@ extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, flo
 extern void Vec3_Copy(void *dst, void *src);
 extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 
-extern void Effect_DustScatter_Update(void);
+#include "game/DrawEffectCoinFx.h"
 extern void Effect_HitFlash_Update(void);
 extern void EffectVfx82_FieldItemDropPuff_Tick(void);
 extern float Rand_RangeFloat(float lo, float hi);
