@@ -23,7 +23,7 @@ extern void ItemObjectManager_Reset();
 extern void MemoryManager_TimedFree(void *);
 extern void RankingTable_Init(void *);
 extern void SceneDrawList_Reset();
-extern void SetResourceLoadingFlag(int);
+#include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
 extern void clRom_PurgeAll();
 extern void __dt__7clCGameFv(void *, int);

@@ -339,7 +339,7 @@ void ClRomTable_PurgeAll(void);
 void CoinSystem_Shutdown(void);
 void CourseBgm_Free(void);
 void SceneDrawList_Reset(void);
-void clRom_PurgeAll(void);
+#include "game/clRom.h"
 void MemoryManager_TimedFree(void *p);
 }
 

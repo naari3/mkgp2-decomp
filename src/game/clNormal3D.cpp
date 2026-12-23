@@ -1371,7 +1371,7 @@ extern "C" int clNormal3D_SetScale(clNormal3D *self, float frame,
 /* ---- ResolveJointByName.c ---- */
 
 
-extern "C" void *Archive_GetCurrent(void *);
+#include "game/clRom.h"
 extern "C" void *HSD_ArchiveGetPublicAddress(void *archive, const char *name);
 extern "C" void *HSD_JObjFindByJoint(void *symbol, void *root, void *jobj);
 
@@ -1561,7 +1561,6 @@ extern "C" int Object_DriveAnimMatrix(ObjectView *self)
 extern "C" {
 /* Observed Normal3D loading fields and asset-row pointer layout only. */
 
-extern void* FileLoader_Open(const char*);
 extern void clModelM_Construct(AnimRow*, void**, HSD_JObj**);
 extern HSD_JObj* HSD_JObjLoadJoint(void*);
 extern int clNormal3D_FlattenJObjTree(HSD_JObj*, HSD_JObj**, int);
@@ -1618,7 +1617,6 @@ extern "C" {
 
 extern void GXDrawDone(void);
 extern void HSD_JObjUnref(void *);
-extern void clRom_Release(void *);
 extern void MemoryManager_Free(void *);
 extern void MemoryManager_TimedFree(void *);
 

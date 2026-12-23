@@ -24,7 +24,7 @@ extern void PSMTXMultVec(float (*mtx)[4], float *src, float *dst);
 extern double atan2(double, double);
 extern void MemoryManager_Free(void *p);
 extern char *GetCourseBgmFilePath(void);
-extern int *DVDFile_LoadSync(char *path);
+#include "game/clRom.h"
 
 /* ASSUMED to be this file's first function: a global render hook without
  * arguments, empty in this build, that the race scenes call each frame

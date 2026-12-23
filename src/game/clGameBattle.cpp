@@ -178,7 +178,7 @@ extern PathManager* g_raceRankingPathObject;
 void ProcessSystemTick(const char*);
 unsigned char* SyncSlot_GetRecv();
 unsigned char* SyncSlot_GetHostSend();
-void SetResourceLoadingFlag(int);
+#include "game/clRom.h"
 void DMAChannelManager_Init();
 void TransitionEffect_GetOrCreate();
 void CourseData_GetOrCreate(int, int, int);
@@ -518,7 +518,6 @@ void ItemObjectManager_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
 void SceneDrawList_Reset(void);
-void clRom_PurgeAll(void);
 void Tachometer_Destroy();
 void HitMessageOverlay_Destroy();
 
