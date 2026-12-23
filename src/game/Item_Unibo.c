@@ -29,7 +29,7 @@ static inline void ApplyTransform(ItemObject *self)
     Vec pos;
     rot = self->rotation;
     pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
+    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
 }
 
 void Item_Tick_UniboAttached(ItemObject *self)

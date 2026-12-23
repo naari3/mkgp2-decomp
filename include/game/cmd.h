@@ -9,9 +9,6 @@
 extern "C" {
 #endif
 
-unsigned char InputCmd_GetDetectedFlag(void *cmd);
-void InputCmd_PushSample(void *, int, float, float, float);
-void InputCmd_TickAndDetectAndClear(void *);
 
 #ifdef __cplusplus
 }

@@ -1,5 +1,8 @@
 /* ---- BananaTriple_StuckOnDriverTick.c ---- */
 #include "game/types/c_region.h"
+#include "game/ItemTracker.h"
+#include "game/KartItem.h"
+#include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
 C_REGION_BEGIN
 #include "game/BananaTripleStuckPrivate.h"
@@ -46,7 +49,6 @@ const Vec g_enrakuHeldRotation[1] = {
     { 0.0f, 0.0f, -1.570796f }
 };
 const char g_enrakuEffectJointName[] = "enmaku_effect_joint";
-extern void *KartDriver_GetKartRootMtx(void *);
 extern void Item_PrepareHitRebound(ItemObject *, Vec *, Vec *, unsigned int *);
 #ifdef __MWERKS__
 extern void Vec3_AddNormalizedXZ(ItemObject *, Vec *, Vec);
@@ -167,14 +169,8 @@ void BananaTriple_StuckOnDriverTick_32to36(ItemObject *item, BananaDriverState *
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 
-#ifdef __MWERKS__
-extern signed char ItemObject_GetGroundTypeAt(Vec, float *, int);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern signed char ItemObject_GetGroundTypeAt(Vec *, float *, int);
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec a0, float *a1, int a2) { return ItemObject_GetGroundTypeAt(&a0, a1, a2); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
-#endif
 
 void BananaTriple_OnImpactTick_32to36(ItemObject *item, ItemWorkCommon *state)
 {
@@ -246,10 +242,6 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemHitRegistry.h"
 extern void ItemObject_DecrementCategoryBudget(void *self);
-extern void ItemTracker_AcquireLock(ItemObject *self);
-extern KartDriver *ItemTracker_GetTargetKart(ItemObject *self);
-extern void ItemTracker_ReleaseLock(ItemObject *self);
-extern void ItemTracker_SetTrackPhase(ItemObject *self, int phase);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern int Item_AdvanceFallingDrop(ItemObject *self, float gravity, int *landed, float *groundY);
 extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *groundY);
@@ -306,7 +298,6 @@ extern void KartDriver_TransformWorldToLocalY0(void *, Vec *, void *);
 static inline void KartDriver_TransformWorldToLocalY0_ByValue(void *dst, Vec src, void *kart) { KartDriver_TransformWorldToLocalY0(dst, &src, kart); }
 #define KartDriver_TransformWorldToLocalY0 KartDriver_TransformWorldToLocalY0_ByValue
 #endif
-extern void SpriteSlot_Container_Free(void *self);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int visible);
 extern void SpriteSlot_SetScale(void *slot, float scale);

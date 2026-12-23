@@ -2,6 +2,8 @@
  * when fired (g_itemAliasTable {111, 112}). Item_Killer2Shot_Fly is its homing
  * flight step: lock on, fly at 30 (40 above class 0), report the hit. */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemObjectManager.h"
+#include "game/Item.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
@@ -13,16 +15,10 @@
 #include "game/clGame.h"
 
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outY, int a);
-extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
 extern unsigned char *DrawEffect_SpawnDirect(void *fn);
 #include "game/ItemAlias.h"
-extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);
-extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
-extern void Item_SpawnGroundExplosionAndFX(ItemObject *self);
 extern void Effect_Res76_MatrixSource_Init(void);
-extern int ItemCollision_Check(ItemObject *self);
 
-extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
 
 static void Item_Killer2Shot_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -130,7 +126,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
         localVel = self->velocity;
         localPos = self->position;
-        Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self),
+        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
                                         &localPos, &localVel);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
         ItemTracker_SetTrackPhase(self, 0);
@@ -175,13 +171,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub);
-extern void Item_PrepareHitRebound(ItemObject *self, void *pos, void *vel, void *timer);
-extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *target);
-extern unsigned char *ItemObject_SpawnWithAlias(int id, int alias);
-extern void Vec3_AddNormalizedXZ(void *self, void *a, void *b);
-extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
 extern void DrawEffect_Free(void *e);
-extern void SpriteSlot_Container_Free(ItemObject *self);
 extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
 extern void SpriteSlot_TickAnim(void *slot);
 extern void JointByName_GetLocalMatrix4x3(void *out, void *slot, const char *name);

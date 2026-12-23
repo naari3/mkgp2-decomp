@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/Item.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
@@ -11,27 +12,13 @@
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
 
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern void Item_InitLaunchFromKart(float a, float b, ItemObject *self, int flag);
 #include "game/ItemHitRegistry.h"
-extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
-extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
-extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
-extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec *n, int a, int b);
-extern int Item_AdvanceFallingDrop(ItemObject *self, float k, int *landed, int flag);
 extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, int kind);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 
 typedef struct ItemPickTable { unsigned char b[9]; } ItemPickTable;
 
 extern void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
-extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *kart);
-extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 
 extern int g_tamagoPickCursor;
 
@@ -381,7 +368,7 @@ void Item_Tick_NazoNoTamago(ItemObject *self)
         rot = self->rotation;
         pos = self->position;
 
-        SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
+        SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
     }
     for (i = 0; i < 4; i++) {
         ItemObject_TickTimer(&sub->timers[i]);

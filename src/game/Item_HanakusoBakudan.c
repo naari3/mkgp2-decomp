@@ -189,8 +189,8 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             localVel = self->velocity;
             localPos = self->position;
-            Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self),
-                                            (float *)&localPos, (float *)&localVel);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
+                                            &localPos, &localVel);
             ItemTracker_SetTrackPhase(self, 0);
             sub->timers[0] = 5;
             break;
@@ -297,7 +297,7 @@ void Item_Tick_HanakusoBakudan(ItemObject *self)
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     rot = self->rotation;
     pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
+    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
     ItemObject_TickTimer(&sub->timers[0]);
     ItemObject_TickTimer(&sub->timers[1]);
     ItemObject_TickTimer(&sub->timers[2]);

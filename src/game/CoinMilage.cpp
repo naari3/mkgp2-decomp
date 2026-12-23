@@ -10,6 +10,7 @@
  */
 
 #include "game/types/text_word.h"
+#include "game/clGame.h"
 #include "game/CoinMilestone.h"
 #include "game/FadeLogo.h"
 #include "game/types/CoinTimeTable.h"
@@ -121,8 +122,7 @@ extern int g_characterId;
 extern int g_coinMilestoneRewards[57];
 
 int GetCoinMilage(void *playerData);
-void CardReward_PickForCategory(int character);
-int CardReward_GetPicked(void);
+#include "game/CardReward.h"
 #include "game/Debug.h"
 
 void SetCoinCount(int n) {
@@ -274,7 +274,6 @@ extern float g_totalRaceTime;
 #include "game/RoundResult.h"
 
 int GetCoinMilage(void *playerData);
-RankSlot *RankSlot_GetByIndex(int i);
 
 static inline int TimeRank(float d) {
     if (d < 0.0f) {

@@ -1,6 +1,5 @@
 #include "game/MathLib.h"
-extern int Item_AdvanceFallingDrop(void *, float, void *, void *);
-extern int Item_AdvanceTetherToJoint13(float, float, float, void *, void *);
+#include "game/Item.h"
 extern int SoundMgr_CountActiveSEInstances(int se);
 extern void SoundMgr_PlaySE_Positional();
 extern void SoundMgr_PlaySE_WithChannel();

@@ -6083,6 +6083,16 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   const too. ItemEffect_BossGrab needs neither. What counts is the
   constness of the function's own parameter: a helper inline that takes
   `const T *` changes nothing when the caller's pointer is not const.
+- The other `__restrict` in game code were the same device and are const
+  parameters now: `clPlaneHitManager(const FaceSourceGroup *, int)`
+  (symbol `__ct__17clPlaneHitManagerFPC15FaceSourceGroupi`) and
+  `SpriteGroup_CreateOrInit(.., const int *resource, ..)` with
+  `SpriteAnimHandle(const int *source)` (the id is read before the
+  `sprite = 0` store). STLContainer.cpp's `STLNode *__restrict node` in
+  DisposeBranch also matches as `const STLNode *` plus a cast at the
+  free; left as it is, the four hand-unrolled levels there are a stand-in
+  for the library's recursive tree erase anyway. car.cpp's one is lane
+  1's.
 - One unit still needs another compiler (unmarked settings fakematch):
   - PlayerData_AllCupsCleared3rd.c (GC/1.2.5n): the target's unrolled loop
     steps the pointer (`lbz 443(r3); addi r3,r3,1` eight times), GC/2.6
@@ -6113,6 +6123,17 @@ the same unit). Each same-unit hit was tried as a call to the real function.
 - Two shared headers had to tolerate the MSL prefix header coming first:
   include/libc/stdarg.h defers to <cstdarg> when `_MSL_VA_LIST_TYPE` is
   defined, dolphin/types.h defines INT_MAX only if it is not defined yet.
+
+## A float advanced with `++` (12-23)
+
+- TripleBladeRing_SetWorldYaw (DrawEffectSpriteFx.c) had `#pragma
+  opt_common_subs off` and a pragma mark: with `self->masterPhase += 1.0f;`
+  the 1.0 and the 90.0 of the following wrap test come out in each
+  other's registers (f1 / f0, 7 words). `self->masterPhase++;` gives the
+  target's code without the pragma (`x = x + 1.0f` and `1.0f + x` are 8
+  words off, `x > 90.0f` for `90.0f < x` changes nothing). Mark removed.
+  Worth trying wherever a float counter is stepped by one and two float
+  constants swap registers.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
@@ -7640,6 +7661,24 @@ Explosion, Trap, Projectile) now runs with exceptions on; each local that
 the target's table destroys is a Vec3c declared where its range starts, in
 a block that ends where its range ends.
 
+## Check extab label names after a member-function pass (lane 2, 12-23)
+
+main.dol stays identical when the `@N -> @etb_/@eti_` keys of a unit go
+stale, so the sha check does not catch it. After editing a C++ unit, run
+`python3 -I tools/extab_renumber.py FILE` (dry run): anything but `ok` means
+the keys need the printed mapping. On 12-23 lane 2 found 28 of its units
+stale or RISKY after at_label_remap plus a put-back of dropped keys, and
+applied the dry-run mapping to the json by text (no json.dump). Units
+without a json section print STALE too; that is their normal state.
+
+The data keys (`@N -> lbl_/jumptable_/string names`) go stale the same way
+and the sha does not catch them either. `python3 -I tools/data_key_check.py`
+looks each name up in main.elf (address from its suffix or symbols.txt) and,
+with `--write`, moves a key to the unit's unnamed @M at that address. On 12-23
+it moved about 300 keys over 50 units; repeat build + check until nothing is
+fixable, then run extab_renumber on the changed units. Do not move a key
+whose name is already at its address: a .sdata2 literal can change size.
+
 ## Free functions left as they are, and why (lane 2, 12-23)
 
 - NamCamTexture_ctor/Restore: defined in a C region of clTPLLoad.cpp; the
@@ -7672,6 +7711,10 @@ a block that ends where its range ends.
 - PlayerData_LoadFromCard: Sci2Card_BuildRetryReceiptLine.c calls it on
   g_playerData_p23, its CardReadPlayer copy view of g_playerData.
 - PlayerData_RecordCupClear: its one caller sits in MiniGame.c's C region.
+- clMnTimeSprTask_SetTimer, clMnHandleTask_Close, clMnPedalSprTask_Close:
+  CardSetupFlowDraw.cpp calls them on hand-written __dynamic_cast results
+  against its own RTTI objects, and including types/clMnTimeSprTask.h there
+  moves its data (the class header's RTTI strings).
 - KartDriver_GetJObjRootIfReady: the enemy AI calls it on `void *` drivers.
 - clCSSceneAttract: `delete drivers[i]` is 4 bytes shorter than the
   KartDriver_Dtor call, so the calls stay.

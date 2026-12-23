@@ -305,7 +305,7 @@ void HandOverItem_Tick(ItemObject *self)
     }
     rot = self->rotation;
     pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
+    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
     ItemObject_TickTimer(&sub->timers[0]);
     ItemObject_TickTimer(&sub->timers[1]);
     ItemObject_TickTimer(&sub->timers[2]);

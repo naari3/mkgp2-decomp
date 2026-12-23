@@ -1,25 +1,11 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemTracker.h"
+#include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
 extern void DrawEffect_ItemHitBurst_Spawn();
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float, float, float, void *, int);
 extern short ItemAlias_HitRemapLookup();
-extern int ItemCollision_Check();
-extern void ItemHit_Dispatch();
 extern unsigned char ItemObject_RaycastWallStub();
-extern void ItemTracker_AcquireLock();
-extern KartDriver *ItemTracker_GetTargetKart(ItemObject *self);
-extern void ItemTracker_ReleaseLock();
-extern void ItemTracker_SetTrackPhase();
-extern void Item_AccelClampVelocity(void *, float, float);
-extern int Item_AdvanceFallingDrop(void *, float, void *, void *);
-extern void Item_BendVelocityByGroundProbe(void *, void *, float, float, float);
-extern void Item_BounceOffWall(float, float, void *, void *, int, int);
-extern int Item_CheckWallCollision();
-extern void Item_ComputeYawRelativeApproach();
-extern void Item_DecayVelocityScalar(void *, float);
-extern void Item_HomingScanAndSteer();
-extern void Item_InitLaunchFromKart(float, float, void *, void *);
 extern void SoundMgr_PlaySE_Positional();
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *, int, float);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed();

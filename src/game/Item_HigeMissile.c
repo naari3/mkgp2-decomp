@@ -155,8 +155,8 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
         sub->homing = 0;
         localVel = self->velocity;
         localPos = self->position;
-        Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self),
-                                        (float *)&localPos, (float *)&localVel);
+        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
+                                        &localPos, &localVel);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;
@@ -359,7 +359,7 @@ void Item_Tick_HigeMissile(ItemObject *self)
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     rot = self->rotation;
     pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
+    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
     if (sub->fx != 0) {
         Matrix4_Identity(m.m);
         Matrix4_PreMultiplyTranslation(0.0f, 0.0f, 0.5f, m.m, m.m);

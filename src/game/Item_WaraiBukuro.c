@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
@@ -20,8 +21,6 @@ static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) 
 #include "game/SoundMgr_SE.h"
 extern double sin(double);
 extern double cos(double);
-extern float KartFxParam_GetConst1p5(void *kart);
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 
 /* .rodata 0x803311D0..0x80331692, after the shared speed table. The tail is
  * the data of the item units that follow (Item_FireBall.c to
@@ -67,8 +66,6 @@ static inline float LerpF(float a, float b, float t)
     return t;
 }
 
-extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
 
 static void Item_WaraiBukuro_OrbitBack(ItemObject *self, StickyItemWork *w)
 {
@@ -310,12 +307,8 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
  * ground. It fades out after 10 frames (immediately for kind 5) and spins
  * by kind. */
 
-#ifdef __MWERKS__
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
-#endif
 
 void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
 {
@@ -386,31 +379,11 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
 }
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
-extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
-extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
-extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
-extern void ItemHit_Dispatch(void *self, int kind, void *pos, void *kart);
-#ifdef __MWERKS__
-extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec pos, Vec v);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_ComputeYawRelativeApproach(void *, void *, Vec *, Vec *);
 static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
-#endif
-extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
-#ifdef __MWERKS__
-extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec n, int se, int flag);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
 static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
-#endif
-extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *y);
 
 
 void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
@@ -583,9 +556,6 @@ extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w);
 extern void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w);
 extern void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w);
-extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale);
 #else

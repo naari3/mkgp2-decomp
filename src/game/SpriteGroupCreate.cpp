@@ -3,7 +3,7 @@
  * (group) once, the local card slot check and the VS bonus flag.
  */
 #include "game/SpriteAnimHandle_private.h"
-extern "C" void SpriteGroup_CreateOrInit(SpriteAnimHandle **out, int *__restrict resource, int mode, float x, float y) {
+extern "C" void SpriteGroup_CreateOrInit(SpriteAnimHandle **out, const int *resource, int mode, float x, float y) {
     if (*out == 0) {
         *out = new SpriteAnimHandle(resource);
         (*out)->sprite->SetPos(x, y);

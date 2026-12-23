@@ -155,7 +155,7 @@ void Tachometer_Init(void);
 void HitMessageOverlay_Init(void);
 long long OSGetTime(void);
 int TEXPalette_GetTotalLoadedSize(void);
-int CardReward_GetItem(void);
+#include "game/CardReward.h"
 }
 
 #include "game/ItemSelectChildSprite.h"

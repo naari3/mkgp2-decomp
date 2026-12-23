@@ -1,4 +1,6 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemObjectManager.h"
+#include "game/Item.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
@@ -23,13 +25,10 @@ extern void SpriteSlot_SetScale(void *slot, float s);
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *driver);
 extern void JointByName_GetWorldPosition(Vec *out, void *slot, const char *name);
 extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void Effect_ExplosionPiece_Update(unsigned char *self);
 #include "game/Mtx_TransposeToMtx44.h"
-extern float KartFxParam_GetConst1p5(void *driver);
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 
 static inline unsigned char has_flag(ItemEffectBus *st, unsigned long long mask)
 {
@@ -43,8 +42,6 @@ static inline unsigned char has_flag(ItemEffectBus *st, unsigned long long mask)
     return result;
 }
 
-extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 
 static void Teresa_Burst(ItemObject *self, TeresaWork *sub)
 {
@@ -235,17 +232,8 @@ void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
  * hits, landing and timeouts end it with their own end codes in mode. */
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
-extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outGroundY, int mode);
-extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern void Item_HomingScanAndSteer(ItemObject *self, float *yaw, int mode);
-extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
-extern void ItemHit_Dispatch(ItemObject *self, int a, Vec *pos, int b);
-extern void Item_ComputeYawRelativeApproach(Vec *vel, void *kart, Vec *pos, Vec *prevVel);
-extern int Item_CheckWallCollision(ItemObject *self, Vec *outNormal, int mode);
-extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, float *anchor);
 
 static void Teresa_Fade(ItemObject *self, TeresaWork *sub)
 {
@@ -463,14 +451,10 @@ extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
-extern void SpriteSlot_Container_Free(void *self);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void ItemObject_Teresa_GrabAndArc_Sub(ItemObject *self, TeresaWork *sub);
 extern void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
-extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 
 void ItemObject_Tick_Kind2b_Teresa(ItemObject *self)
 {

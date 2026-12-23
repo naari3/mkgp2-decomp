@@ -601,11 +601,9 @@ static inline void FrameBackup_Copy(void)
     g_backupShadowCopy.f.block31E0 = g_backupData.f.block31E0;
 }
 
-static inline void FrameBackup_CaptureCalibration(struct FrameBackup *backup,
-                                                 const unsigned short *bits)
-{
-    backup->word40 = bits[5];
-    backup->word3C = bits[6];
+inline void FrameBackup::CaptureCalibration(const unsigned short *bits) {
+    this->word40 = bits[5];
+    this->word3C = bits[6];
 }
 
 #pragma push
@@ -613,7 +611,7 @@ static inline void FrameBackup_CaptureCalibration(struct FrameBackup *backup,
 void FrameUpdate(void)
 {
     if (g_backupWriteDelay != 0 && --g_backupWriteDelay <= 0) {
-        FrameBackup_CaptureCalibration(&g_backupData.f, (const unsigned short *)g_jvsOperatorBits);
+        g_backupData.f.CaptureCalibration((const unsigned short *)g_jvsOperatorBits);
         if (g_backupAvailable != 0 && g_backupBusy == 0) {
             BackupWriteSlot1(0, &g_backupData);
             FrameBackup_Copy();

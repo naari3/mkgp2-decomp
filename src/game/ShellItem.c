@@ -523,7 +523,7 @@ void ShellItem_Update(ItemObject *self)
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     rot = self->rotation;
     pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
+    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
     if (sub->timers[0] != 0) {
         sub->timers[0] = sub->timers[0] - 1;
     }

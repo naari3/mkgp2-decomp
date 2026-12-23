@@ -11,9 +11,9 @@
  */
 
 #include "game/types/SuikaBallObj.h"
+#include "game/clNormal3D.h"
 
 extern "C" {
-extern int Object_RenderJObjTree(void *jobj, int flag);
 
 #pragma exceptions on
 int SuikaBallObj::Render() {
@@ -187,10 +187,8 @@ SuikaBallObj::~SuikaBallObj()
  * its bounding box. The bounds are copied as words like the target. */
 extern "C" {
 
-extern void *Archive_GetRootJObj(void *obj);
 extern unsigned char JObjTree_GetBounds(void *jobj, Vec3 *min, Vec3 *max);
 extern void PSMTXIdentity(float m[3][4]);
-extern void Object_BindMatrixSource(void *obj, float m[3][4], int flag);
 
 extern const Vec3 g_suikaBallZeroMin;
 extern const Vec3 g_suikaBallZeroMax;

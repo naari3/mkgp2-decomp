@@ -1,11 +1,9 @@
 #include "game/MathLib.h"
+#include "game/Item.h"
 /* The launch tick's tether and fade-out blocks. Plain static functions
  * defined ahead of TornadoItem_TickActive: they are generated (and their
  * constants pooled) first, then inlined into TornadoLaunch_Tick and dropped. */
-extern void ItemObject_DecrementCategoryBudget();
 extern signed char ItemObject_GetGroundTypeAt(void *, void *, int);
-extern int Item_AdvanceTetherToJoint13(float, float, float, void *, void *);
-extern void Item_DecayVelocityScalar(void *, float);
 
 #pragma exceptions on
 static void TornadoLaunch_Tether(ItemObject *self, ItemWorkCommon *work)

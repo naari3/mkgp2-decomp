@@ -1,20 +1,15 @@
 #include "game/voice/RaceVoice.h"
+#include "game/SpriteSlot.h"
+#include "game/ItemObjectManager.h"
+#include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/clGame.h"
 
 extern void *DrawEffect_SpawnDirect();
-extern unsigned char FinalLapCoinJump_CheckActiveForObject();
 #include "game/ItemAlias.h"
-extern void ItemHit_Dispatch();
-extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
-extern void Item_DecayVelocityScalar(void *, float);
-extern int KartCharacterParam_GetIdentityIndex();
 #include "game/KartItem.h"
-extern float KartFxParam_GetConst1p5();
-extern void KartItem_ApplyEffectToTarget();
-extern int KartItem_QueryEffectStateFromIse();
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
@@ -22,31 +17,15 @@ extern void SoundMgr_PlaySE_Positional();
 extern double sin(double);
 extern unsigned int Effect_KartJoint15_Res7B_Update[];
 extern const float g_mukadeHeadHeights[];
-extern void *FindNearestDriverWithinConeAndRadius(void *, void *, int, float, float, float);
 extern signed char ItemObject_GetGroundTypeAt();
-extern void Item_AccelClampVelocity(void *, float, float);
-extern int Item_AdvanceProjectileSimple(float, float, void *, void *);
-extern void Item_BendVelocityByGroundProbe(void *, void *, float, float, float);
-extern void Item_BounceOffWall(float, float, void *, void *, int, int);
-extern int Item_CheckWallCollision();
-extern void Item_HomingScanAndSteer();
-extern void Item_InitLaunchFromKart(float, float, void *, void *);
 #ifdef __MWERKS__
 extern void Item_RenderCharacterScaledFromJoint12(void *item, const void *offset, const void *euler, int mode, float scale);
 #else /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
 extern void Item_RenderCharacterScaledFromJoint12(void *item, const void *offset, const void *euler, int mode, float scale);
 #endif
-extern float KartCharacterParam_GetVfxBindHeightOffset();
-extern void KartDriver_TransformWorldToLocalY0();
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed();
 extern const Vec g_mukadeBindOffset;
 extern const Vec g_mukadeBindRotation;
-extern void ItemObject_DecrementCategoryBudget();
-extern int Item_OrbitAnchorKart(void *, void *, void *, float, float);
-extern void SpriteSlot_Container_Free();
-extern void SpriteSlot_InitNonLoop();
-extern void SpriteSlot_SetTransform(void *, void *, void *, float);
 
 /* Enter the retreat phase with the requested number of remaining tethers. */
 static inline void MukadeItem_BeginRetreat(ItemObject *item, ItemWorkCommon *state, unsigned char count)
@@ -70,7 +49,7 @@ static void MukadeItem_OrbitBack(ItemObject *item, ItemWorkCommon *state)
         break;
     }
     Item_DecayVelocityScalar(item, 3.0f);
-    if (Item_OrbitAnchorKart(item, &state->anchor, (void *)state->timers[0], 0.26179934f, 0.26179934f)) {
+    if (Item_OrbitAnchorKart(item, &state->anchor, state->timers[0], 0.26179934f, 0.26179934f)) {
         item->sprite.animated = 0;
         item->state = 3;
         item->step = 0;

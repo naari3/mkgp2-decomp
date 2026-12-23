@@ -1,4 +1,7 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemTracker.h"
+#include "game/ItemObjectManager.h"
+#include "game/Item.h"
 #include "game/GameIds.h"
 #include "game/types/DrawEffect.h"
 #include "game/types/ItemObject.h"
@@ -17,11 +20,8 @@
 extern float BuildOrientationFromYaw(float);
 extern void DrawEffect_Free(DrawEffect *);
 extern DrawEffect *DrawEffect_SpawnDirect(void *);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
 extern void GetSpawnPosition(Vec *, float, float, float);
-extern void Item_DecayVelocityScalar(ItemObject *, float);
 extern void JointByName_GetWorldPosition(Vec *, void *, const char *);
-extern float KartFxParam_GetConst1p5(void *);
 extern void Mtx44_GetTranslation_ColMajor(Vec *, float (*)[4]);
 extern void Mtx44_GetTranslation_RowMajor(Vec *, void *);
 #ifdef __MWERKS__
@@ -55,8 +55,6 @@ extern const Vec g_onchiSpeakerKartOffset;
 extern const char g_onchiSpeakerJointName[];
 
 #pragma exceptions on
-extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
-extern int Item_OrbitAnchorKart(ItemObject *, Vec *, unsigned int, float, float);
 
 static void OnchiSpeaker_OrbitBack(ItemObject *item, OnchiSpeakerTickState *state)
 {
@@ -222,14 +220,8 @@ void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
     }
 }
 
-#ifdef __MWERKS__
-extern signed char ItemObject_GetGroundTypeAt(Vec, float *, int);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern signed char ItemObject_GetGroundTypeAt(Vec *, float *, int);
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec a0, float *a1, int a2) { return ItemObject_GetGroundTypeAt(&a0, a1, a2); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
-#endif
 extern void Vec3_Copy(Vec *, Vec *);
 void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
 {
@@ -296,30 +288,11 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
 /* Held/launch/homing state for the Onchi Speaker item. */
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *, int);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float, float, float, ItemObject *, int);
-extern void Item_InitLaunchFromKart(float, float, ItemObject *, Vec *);
-extern void ItemTracker_AcquireLock(ItemObject *);
-extern void ItemTracker_SetTrackPhase(ItemObject *, int);
-extern void Item_HomingScanAndSteer(ItemObject *, float *, int);
-extern void Item_AccelClampVelocity(ItemObject *, float, float);
-extern int ItemCollision_Check(ItemObject *);
 extern int ItemAlias_HitRemapLookup(int);
-extern void *ItemTracker_GetTargetKart(ItemObject *);
-extern void ItemHit_Dispatch(ItemObject *, int, int, int);
-extern void ItemTracker_ReleaseLock(ItemObject *);
-extern void Item_ComputeYawRelativeApproach(Vec *, void *, Vec *, Vec *);
 extern float Vec3_ToYaw(Vec *);
 extern void SoundMgr_PlaySE_Positional(int, Vec, int);
-extern int Item_CheckWallCollision(ItemObject *, Vec *, int);
-#ifdef __MWERKS__
-extern void Item_BounceOffWall(float, float, ItemObject *, Vec, int, int);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
 static inline void Item_BounceOffWall_ByValue(float a4, float a5, ItemObject *a0, Vec a1, int a2, int a3) { Item_BounceOffWall(a4, a5, a0, &a1, a2, a3); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
-#endif
-extern int Item_AdvanceProjectileSimple(float, float, ItemObject *, float *);
 
 static inline void SetLaunchGround(ItemObject *item, ItemWorkCommon *state)
 {
@@ -509,8 +482,6 @@ extern void DrawEffect_KartImpactRing_AdvanceByVfxDelta(void *, Vec *, float, fl
 static inline void DrawEffect_KartImpactRing_AdvanceByVfxDelta_ByValue(void *a0, Vec a1, float a2, float a3) { DrawEffect_KartImpactRing_AdvanceByVfxDelta(a0, &a1, a2, a3); }
 #define DrawEffect_KartImpactRing_AdvanceByVfxDelta DrawEffect_KartImpactRing_AdvanceByVfxDelta_ByValue
 #endif
-extern void ItemObject_DecrementCategoryBudget(ItemObject *);
-extern void SpriteSlot_Container_Free(ItemObject *);
 extern void SpriteSlot_InitNonLoop(void *, int);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(void *, Vec, Vec, float);

@@ -10,6 +10,7 @@
  * (GrandPrix 0x30, the others 0x14).
  */
 #include "game/types/clCarObject.h"
+#include "game/KartItem.h"
 class clEnemyThinkBoxInterface {
 public:
     clEnemyThinkBoxInterface();
@@ -480,7 +481,6 @@ AIFramePosition(float a, float b, float c) { x=a; y=b; z=c; }
 ~AIFramePosition() {}
 };
 extern "C"{
-float *KartDriver_GetKartRootMtx(void *);
 int Waypoint_FindNearest(void *, int, float, float, float, float);
 int Path_GetTotalCount(void *);
 struct GPSpeedParams *GetKartTuningGPSpeedParams(void *, int, int, int);
@@ -984,7 +984,6 @@ KartDriver *KartController_GetRenderObj(void *);
 int AI_GetLapDifference(void *);
 unsigned char AI_CheckItemSuppression(int, int, int);
 unsigned char AI_HasItem(void *);
-void *KartDriver_GetJObjRootIfReady(void *);
 float AI_GetYaw(void *);
 int AI_GetItemType(void *);
 #ifdef __MWERKS__
@@ -1065,7 +1064,6 @@ AI_UseItem(ctrl, target);
 /* ==== game/fn_801E9E74.c (0x801e9e74) ==== */
 #pragma use_lmw_stmw on
 extern "C" {
-extern float *KartDriver_GetKartRootMtx(void *);
 extern const Vec3 kThinkBoxZero;
 /* With the zero vector defined here, Update matches only with this. */
 extern int Waypoint_FindNearest(void *, int, float, float, float, float);
@@ -1208,7 +1206,6 @@ float AI_GetYawF(void *);
 float AI_GetMatrixYaw(void *);
 unsigned char AI_IsItemIdle(void *);
 KartDriver *KartController_GetRenderObj(void *);
-unsigned char KartMovement_CanReceiveItem(void *, int);
 }
 static inline int ItemAt(const int *items, unsigned int index) {
 return items[index];
@@ -1337,7 +1334,6 @@ Pair(this, kart);
 extern "C"{
 extern unsigned char AI_HasItem(void *);
 extern unsigned char AI_CheckItemSuppression(int, int, int);
-extern void *KartDriver_GetJObjRootIfReady(void *);
 extern float AI_GetYaw(void *);
 extern int AI_GetItemType(void *);
 #ifdef __MWERKS__

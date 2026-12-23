@@ -217,7 +217,7 @@ void PlayStats_OnRaceSceneInit_Stub(void);
 void HitMessageOverlay_Init(void);
 long long OSGetTime(void);
 int TEXPalette_GetTotalLoadedSize(void);
-int CardReward_GetItem(void);
+#include "game/CardReward.h"
 
 extern int g_currentSceneState;
 extern void *g_rankLog;
@@ -419,7 +419,7 @@ clGameSingle::clGameSingle()
         char *render = (char *)g_carObjects[0]->GetDriver();
         *(int *)(render + 0x238) = 1;
     }
-    KartItem_SetPlayerName(g_carObjects[0]->GetDriver(), (unsigned char *)&g_playerData);
+    KartItem_SetPlayerName(g_carObjects[0]->GetDriver(), (unsigned short *)&g_playerData);
     VoiceSystem_BindKartCarObject(g_playerKartSlot, g_carObjects[0]);
     if (g_namCamFlag) {
         KartItem_SetRankIcon(g_carObjects[0]->GetDriver(), GetDisplayBufferIndex());

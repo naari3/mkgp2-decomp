@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/Item.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/MathLib.h"
@@ -23,15 +24,8 @@ C_REGION_END
 extern "C" {
 
 #include "game/ItemHitRegistry.h"
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
-extern void ItemHit_Dispatch(void *self, int kind, void *pos, void *kart);
-extern int Item_CheckWallCollision(ItemObject *self, Vec *normal, Vec *pos);
-extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *landed, float *groundY);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern double sin(double);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 
 }
 
@@ -201,10 +195,7 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
 #pragma cplusplus reset
 #endif
 
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern double sin(double);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
-extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, int a);
 
 void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub)
 {
@@ -263,9 +254,6 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub)
 
 extern void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub);
 extern void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *sub);
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 
 void Item_Tick_NiseMarioCoin(ItemObject *self)
 {
@@ -332,7 +320,7 @@ void Item_Tick_NiseMarioCoin(ItemObject *self)
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     rot = self->rotation;
     pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
+    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
     ItemObject_TickTimer(&sub->timers[0]);
     ItemObject_TickTimer(&sub->timers[1]);
     ItemObject_TickTimer(&sub->timers[2]);

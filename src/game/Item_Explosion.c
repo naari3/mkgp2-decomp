@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemObjectManager.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
@@ -16,9 +17,7 @@ extern void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(void);
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 extern double sin(double);
-extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, void *n);
 #include "game/ItemAlias.h"
-extern void SpriteSlot_Container_Free(ItemObject *self);
 
 extern void Effect_DustBurst4_Update(unsigned char *self);
 

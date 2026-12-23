@@ -195,7 +195,7 @@ void Item_BananaTrain_Thrown(ItemObject *self, GabyouTripleWork *sub)
             Vec rot;
             rot = ITEM(sub, i)->rotation;
             pos = ITEM(sub, i)->position;
-            SpriteSlot_SetTransform(&ITEM(sub, i)->sprite, (float *)&pos, (float *)&rot, ITEM(sub, i)->scale);
+            SpriteSlot_SetTransform(&ITEM(sub, i)->sprite, &pos, &rot, ITEM(sub, i)->scale);
         }
     }
 

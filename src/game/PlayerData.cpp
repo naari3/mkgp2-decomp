@@ -473,13 +473,9 @@ extern int rand(void);
 extern const char *g_defaultPlayerNames[][2];
 extern PlayerData g_playerData;
 extern int g_roundIndex;
-extern void CardReward_RollRandomItem(void);
-extern void CardReward_Pick(int, int);
-extern int CardReward_GetItem(void);
+#include "game/CardReward.h"
 extern int CoinMilestone_FindIndex(int);
 extern CoinMilestone *CoinMilestone_Get(int);
-extern int CardReward_PickForCategory(int);
-extern int CardReward_GetPicked(void);
 extern void DebugPrintf(const char *, ...);
 
 static inline int RollRareItem(void) {

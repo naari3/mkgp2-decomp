@@ -68,7 +68,7 @@ void Item_Tick_Triple(ItemObject *self)
             if (w->child) {
                 ItemObject_SetLaunch(w->child, 1);
                 ItemObject_SetDirection(w->child, w->dir);
-                ItemObject_SetHomingTarget(w->child, (int)w->homing);
+                ItemObject_SetHomingTarget(w->child, (struct KartDriver *)w->homing);
                 w->child = 0;
             }
             if (!w->launch) {

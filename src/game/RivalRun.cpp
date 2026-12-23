@@ -1,4 +1,6 @@
 #include "game/types/WeatherSystem.h"
+#include "game/KartItem.h"
+#include "game/ItemObjectManager.h"
 #include "game/types/clCarObject.h"
 #include "game/types/VObj.h"
 #include "game/HudManager.h"
@@ -659,7 +661,6 @@ extern const char g_lakituStartFile[] = "jyugemu_start.dat";
 /* refine if the real prototype matters for header consumers. */
 #include "game/CourseEnvironment.h"
 extern void DrawEffect_TickAndCull();
-extern void ItemObjectManager_Render();
 #include "game/car.h"
 extern void Object_RenderJObjIfWithinRange(void *);
 extern void TransitionEffect_RenderPass(void *, int);
@@ -725,10 +726,6 @@ extern void CObj_GetEyePosition(void *, void *);
 extern void *GetInputManager(void);
 extern void *InputMgr_GetPlayer(void *mgr, int idx);
 extern void ItemObjectManager_PerFrameUpdate(void *);
-extern void ItemObjectManager_Update();
-extern float *KartDriver_GetKartRootMtx(void *render);
-extern void KartMovement_ResetOnGoal(void *);
-extern void KartMovement_ResetOnTimeout(void *);
 #include "game/LakituStart.h"
 extern int NokoNokoChallenge_CalcResultText(void *self, int success, int arg);
 extern int *NokoNokoChallenge_GetCoinDivisor(void);
@@ -1186,12 +1183,8 @@ extern "C++" void RRPathFollower::Update(const RRVec3 *pos) {
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern void KartItem_CancelAndQueueDefault(void *render);
-extern void KartItem_CancelIfNotForced(void *render);
-extern unsigned char KartMovement_EquipItem(void *render, int item);
 extern unsigned long OSGetTick(void);
 extern char *RaceContextSlot_GetIfAlive(void *ctx, int slot);
-extern unsigned char RenderObj_UseItem(void *render, int a, int b);
 extern unsigned char Terrain_RaycastWall(RRVec3 *from, RRVec3 *to, RRVec3 *hit, RRVec3 *nrm);
 
 /* --- extern decls: sda21-referenced data --- */
@@ -1492,7 +1485,6 @@ extern "C++" float RRPathFollower::CalcDistance(RRVec3 *from, RRVec3 *to) {
 extern void ClRomTable_PurgeAll();
 #include "game/types/PathManager.h"
 #include "game/types/clObjCollChecker.h"
-extern void ItemObjectManager_Reset();
 #include "game/MemoryManager_Alloc.h"
 extern void Path_ResetCursorForKart(void *, int);
 extern void RankingTable_Init(void *);
@@ -1612,7 +1604,6 @@ extern "C" {
 #include "game/clGameMain.h"
 #include "game/clLineManager.h"
 extern void CourseObjectManager_Init();
-extern void ItemObjectManager_Init();
 extern void *MiniGame_GetCourseData(void);
 extern int MiniGame_GetTimerValue(void);
 #include "game/PreloadEffectResources.h"

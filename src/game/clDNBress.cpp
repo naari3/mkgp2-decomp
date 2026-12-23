@@ -1,4 +1,6 @@
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/KartItem.h"
+#include "game/clNormal3D.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 #include "game/miyazakishare/DListUtil.h"
@@ -50,24 +52,15 @@ struct FireFuncs {
 extern "C" {
 extern float g_randTable48[48];
 void __assert(const char *file, int line, const char *cond);
-HSD_JObj *Object_GetFirstChildJObj(clNormal3D *m, int idx);
-void Object_RenderJObjTree(clNormal3D *m, int mask);
-HSD_JObj *Archive_GetRootJObj(clNormal3D *m);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXMultVecSR(Mtx m, Vec3f *src, Vec3f *dst);
 float PSVECSquareMag(Vec3f *v);
-void Object_SetColorRGBA(clNormal3D *m, int idx, float r, float g, float b, float a);
-void Object_DriveAnimMatrix(clNormal3D *m);
-void clNormal3D_SetAnimLoop(clNormal3D *m, float x, int idx, float y, float z, float w);
-const float *KartDriver_GetKartRootMtx(KartDriver *k);
 void TaskBucket_SeekMapAnims(clMapAnimManager *a, int b, int frame);
 void MapAnim_LoadGroup(clMapAnimManager *a, const char *file, int b, clNormal3D *m, const char **names);
 #include "game/LUT_Trig.h"
 #include "game/Debug.h"
-HSD_JObj *ResolveJointByName(clNormal3D *m, const char *name);
-void JObj_Hide(clNormal3D *m, HSD_JObj *jobj, int flags);
 }
 
 static inline HSD_JObj *GetJObj(clNormal3D *m) {

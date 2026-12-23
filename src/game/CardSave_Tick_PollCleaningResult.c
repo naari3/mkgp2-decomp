@@ -1,7 +1,7 @@
 #include "game/Sci2CardReceipt.h"
 
 extern unsigned char Sci2Card_SendCmdCleaning(void *card);
-extern void Sci2Card_ResetRetryCount(void *card);
+#include "game/Sci2Card_Status.h"
 extern void Backup_PublishShadowCopy_Inline(void);
 extern int g_cardCmdSubStep;
 extern unsigned char g_cardInReader;

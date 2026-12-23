@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/Item.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
 #include "game/types/ItemWorkCommon.h"
@@ -11,7 +12,6 @@
 #include "game/ItemHitRegistry.h"
 extern double sin(double);
 extern double cos(double);
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int SoundMgr_CountActiveSEInstances(int se);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
@@ -19,13 +19,7 @@ extern int SoundMgr_CountActiveSEInstances(int se);
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
 extern void SoundMgr_PlaySE_WithChannel(int se, Vec *pos, int ch);
 extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
-extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
-extern void KartDriver_CancelItem(ItemObject *obj);
-extern void ItemHit_Dispatch(ItemObject *self, int a, void *pos, void *b);
-extern int Item_CheckWallCollision(ItemObject *self, void *out, void *out2);
-extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *out, int a);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 
 static void Item_Bagubaguti_Fade(ItemObject *self)
 {
@@ -157,9 +151,6 @@ void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
-extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void Item_Bagubaguti_Dropped(ItemObject *self, ItemWorkCommon *sub);
 
 void Item_Tick_Bagubaguti(ItemObject *self)
@@ -235,7 +226,7 @@ void Item_Tick_Bagubaguti(ItemObject *self)
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     rot = self->rotation;
     pos = self->position;
-    SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
+    SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
     ItemObject_TickTimer(&sub->timers[0]);
     ItemObject_TickTimer(&sub->timers[1]);
     ItemObject_TickTimer(&sub->timers[2]);

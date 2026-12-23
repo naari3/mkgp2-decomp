@@ -38,6 +38,11 @@ typedef struct InputCmd {
     int cooldown;
 #ifdef __cplusplus
     int DetectGesturePattern();
+    void ClearSamples();
+    void TickAndDetectAndClear();
+    void PushSample(int code, float x, float y, float z);
+    void SetCooldown(int cooldown);
+    unsigned char GetDetectedFlag();
 #endif
 } InputCmd;
 

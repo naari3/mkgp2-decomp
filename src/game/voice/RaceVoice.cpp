@@ -1180,7 +1180,7 @@ extern int g_goalFanfareVariant, g_goalFanfarePlayerIndex;
 extern int g_lastPlayerIndexCrossingCheckpoint, g_goalTriggerPlayerIndex;
 extern unsigned char g_goalFanfareSubState;
 extern OSTime g_goalFanfareStartTime;
-extern void *g_raceRankingPathObject;
+extern struct PathManager *g_raceRankingPathObject;
 extern int Race_CompareKartProgress(void *, int, int);
 static inline short Goal_SelectFirst(int character, int id) {
 short *normal = g_charGoalVoices;
@@ -5052,7 +5052,7 @@ float g_voiceSoundOptionLevel;
 OSTime g_coinStreakLastTime;
 OSTime g_voiceOpeningTime;
 OSTime g_goalFanfareStartTime;
-void *g_raceRankingPathObject;
+struct PathManager *g_raceRankingPathObject;
 signed char g_goalFanfarePhase;
 int g_goalFanfarePlayerIndex;
 int g_goalTriggerPlayerIndex;

@@ -1,4 +1,6 @@
 #include "game/types/EffectHandle.h"
+#include "game/clNormal3D.h"
+#include "game/ItemObjectManager.h"
 #include "game/types/clCarObject.h"
 #include "game/types/DemoVfx.h"
 #include "game/HudManager.h"
@@ -33,17 +35,12 @@ struct CoinVObj {
 #include "game/types/GXChannel.h"
 
 extern "C" {
-extern HSD_JObj *Archive_GetRootJObj(void *);
 extern float (*CObj_GetProjMatrix_Cached(void *))[4];
 #include "game/CourseEnvironment.h"
 extern void DrawEffect_TickAndCull(void);
 extern void *GetCourseScene3D(void);
 extern HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
-extern void ItemObjectManager_Render(void);
 #include "game/KartItemRender.h"
-extern void Object_DriveAnimMatrix(void *);
-extern void Object_RenderJObjTree(void *, int);
-extern void Object_SetColorAlphaOnly(void *, float, int);
 extern void PSMTXConcat(float (*)[4], float (*)[4], float (*)[4]);
 extern void PSMTXRotRad(float (*)[4], char, float);
 extern void PSMTXScale(float (*)[4], float, float, float);
@@ -78,7 +75,6 @@ extern unsigned char Input_IsItemButtonPressed(unsigned int);
 #include "game/SpriteGroupCreate.h"
 extern unsigned char IsRaceStarted(void);
 #include "game/RaceContext.h"
-extern void ItemObjectManager_Update(void);
 #include "game/LakituStart.h"
 #include "game/MiniGame.h"
 #include "game/CObjLineBuffer.h"
@@ -104,7 +100,6 @@ extern unsigned int lbl_806D7194;
 extern void HSD_JObjClearFlagsAll(struct HSD_JObj *, int);
 extern void HSD_JObjSetFlagsAll(struct HSD_JObj *, int);
 extern float Saturate_Double(float, float, float);
-extern void clNormal3D_Exec(void *);
 extern int g_characterId;
 extern float g_randTable64[];
 extern float g_randTable48[];
@@ -118,7 +113,6 @@ extern float g_koopaFlameGrowRange;
 int g_koopaFireballCooldown;
 #include "game/ZoneList.h"
 extern void ClRomTable_PurgeAll(void);
-extern void ItemObjectManager_Reset(void);
 #include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 extern void SetPlayerCarObject(struct clCarObject *car);
@@ -131,7 +125,6 @@ void CourseObjectManager_Init(void);
 const char **GetKartModelNameEntry(int chara, int arg);
 void GetStartPosition(int idx, float *x, float *y, float *z);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
-void ItemObjectManager_Init(void);
 void KartAudioChannel_ResetSEsAndSetFlag(void *o, int flag);
 #include "game/PreloadEffectResources.h"
 void ProcessSystemTick(int arg);
@@ -146,17 +139,10 @@ extern struct CoinStrPcb *StrPcb_GetInstance(void);
 extern void StrPcb_ResetCommands_Neutral(struct CoinStrPcb *, int);
 extern int g_pcbSlotMode;
 #include "game/clMenuInput.h"
-extern struct HSD_JObj *ResolveJointByName(void *, const char *);
-extern void clNormal3D_SetAnimLoop(void *, float, int, float, float, float);
 extern unsigned long OSGetTick(void);
-extern void Object_SetJObjPositionXYZ(void *, float, float, float);
 extern float g_koopaFireballAngleOther;
 extern float g_koopaFireballAngleKoopa;
 extern void PSMTXIdentity(float (*)[4]);
-extern HSD_JObj *Object_GetFirstChildJObj(void *, HSD_JObj *);
-extern void Object_SetJObjPositionVec(void *, void *);
-extern void Object_SetJObjRotationY(void *, float);
-extern void Object_SetJObjScaleXYZ(void *, float, float, float);
 extern void StrPcb_ResetCommands_Zero(struct CoinStrPcb *, int);
 extern int abs(int);
 extern const unsigned int g_kpHeldButtonBit;
@@ -1508,8 +1494,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             brake = pad->GetBrake();
             accel = pad->GetAccelerator();
             steer2 = pad->GetSteering();
-            InputCmd_PushSample(cmd, 0, CoinQuantize(steer2), CoinQuantize(accel), CoinQuantize(brake));
-            InputCmd_TickAndDetectAndClear(cmd);
+            cmd->PushSample(0, CoinQuantize(steer2), CoinQuantize(accel), CoinQuantize(brake));
+            cmd->TickAndDetectAndClear();
             Shell_UpdateState(shellSet);
 
             struct ShellUpdate {
@@ -1596,7 +1582,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 break;
             }
 
-            if (!busy && InputCmd_GetDetectedFlag(cmd)) {
+            if (!busy && cmd->GetDetectedFlag()) {
                 jumpT = 0.0f;
                 TornadoEffect_SuppressTireEffect(tornado);
                 SoundObj_PlaySE_Direct(audio, 0x56);

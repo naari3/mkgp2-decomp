@@ -1305,6 +1305,13 @@ Offset- or number-style names left alone, and why:
   (types/clModelGroup.h), CObj_LinePath_Step's matrix, MathLib's Matrix4
   parameters.
 
+- Later the same day: `__ct__17clPlaneHitManagerFP15FaceSourceGroupi` ->
+  `__ct__17clPlaneHitManagerFPC15FaceSourceGroupi`; CarBodyDamage's
+  ExplosionTumble_Init / ItemEffectImpact_TryArmInit take const vectors
+  and a const pose; SpriteAnimHandle's pointer constructor and
+  SpriteGroup_CreateOrInit take `const int *`. `__restrict` is gone from
+  these units (a host compiler no longer has to define it away).
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
@@ -1594,3 +1601,29 @@ Offset- or number-style names left alone, and why:
   MiniGame.c's C region), and so do GetStreak and IsCurrentCupStageCleared.
 
 - 2026-12-23 (lane 1): include/game/MathLib.h now declares the MathLib.c functions with the definition's types (Vec * / const Vec * for vectors, float m[4][4] for matrices, GetSpawnPosition(Vec *out, ...), Vec3_Lerp by pointer, with MATHLIB_VEC3_LERP_BY_VALUE selecting the by-value form under MWCC for a unit whose calls pass the vectors by value, used by Item_Kumo.c). About 70 units dropped their own declarations for it; by-value calls of Mtx44_TransformVec3 / Mtx44_Translate / Vec3_Lerp go through the *_ByValue inline wrappers on every compiler. No symbol names changed. Parameter types changed: KartDriver_GetJoint13_WorldPos(Vec *out, ...), AI_CheckTargetInRange(int, const Vec *, const Vec *, float). Port-patched files touched: DrawEffectCoinFx.c, GabyouItem.cpp, GabyouItemHeld.cpp, Item.c, Item_HigeMissile.c, MukadeItem.c.
+
+- 2026-12-23 (lane 1): include/game/Item.h takes the definition's pointer types for its vector parameters (Vec * / const Vec *; FindNearestDriverWithinConeAndRadius, Item_ComputeYawRelativeApproach, KartDriver_TransformWorldToLocalY0 and Item_Probe*GroundPitch by pointer, by-value callers through *_ByValue wrappers), Item_PrepareHitRebound(..., unsigned int *state), KartDriver_CancelItem returns int, ItemObject_AllocGabyou returns struct ItemObject *, KartItem_ApplyEffectToTarget(struct ItemObject *, void *, int). About 40 units dropped their own declarations for it; units where a wrapper moved a float load (BombItem, BoomerangItem, DrawEffectCallbacks/KartFx, GabyouItem*, HandOverItem, ItemObject_Dossun/GreenShell/KuppaShell/Tick, Item_PumpShot, Item_Tick_BananaTrain, BananaTriple, Enraku, SealMissile, Taru) keep theirs. No symbol names changed. Port-patched files touched: GabyouItemHeld.cpp, Item_HigeMissile.c, MukadeItem.c.
+- 12-23, lane 2: InputCmd_{TickAndDetectAndClear, PushSample, SetCooldown,
+  GetDetectedFlag} -> the InputCmd members (`TickAndDetectAndClear__8InputCmdFv`,
+  `PushSample__8InputCmdFifff`, `SetCooldown__8InputCmdFi`,
+  `GetDetectedFlag__8InputCmdFv`); the static InputCmd_ClearSamples is
+  InputCmd::ClearSamples.
+
+- 2026-12-23 (lane 1): clNormal3D.h and ItemObjectManager.h compile on their own now (struct clNormal3D forward declaration, Vec.h); Object_RenderJObjTree returns int (the definition), Object_Get/SetJObjPositionVec take void *pos. About 27 more units take clNormal3D.h / ItemObjectManager.h instead of their own declarations. No symbol names changed. Port-patched files touched: GabyouItem.cpp, MukadeItem.c, RivalRun.cpp, clGameBattle.cpp.
+- 12-23, lane 2: InputObj_TickAndDispatch -> TickAndDispatch__12InputManagerFv.
+  InputObj/InputDevice were views of InputManager and clInputJAMMA (the call
+  through vtable slot 10 is clInputInterface::Read); InputManager moved to
+  include/game/types/InputManager.h, and TestMenuPage.h declares
+  GetInputManager as returning `struct InputManager *`.
+
+- 2026-12-23 (lane 1): include/game/KartItem.h: KartDriver_GetKartRootMtx returns float *, KartItem_CancelIfNotForced returns int, KartMovement_EquipItem returns unsigned char, KartItem_SetPlayerName takes unsigned short * (the callers' types). About 10 more units use the header. No symbol names changed. Port-patched files touched: RivalRun.cpp, ThinkBoxCreate.cpp, Item.c (its local KartDriver_GetKartRootMtx returns float *).
+
+- 2026-12-23 lane 1: `SpriteSlot_SetTransform` in include/game/SpriteSlot.h now takes `const struct Vec *` (the definition's types); 26 units drop their own declaration and pass `&pos` instead of `(float *)&pos`. Units whose by-value form changes codegen keep their own declaration. Port-patched files touched: src/game/Item_HigeMissile.c, src/game/MukadeItem.c (declaration line and call casts only).
+
+- 2026-12-23 lane 1: BootDispatcher.cpp, DbgMenu.cpp and TextRenderer_Draw.cpp use include/game/SpriteHandle.h instead of their own declarations (TextRenderer_Draw passes the resource id as `(int)`). Units that hold sprite handles as pointers or another type (CoinChallenge, ItemBanner, Tachometer, the SpritePairOwner.h users, EnmyFaceEffect, DrawEffectSpriteFx) keep their own declarations. No symbol names changed. Port-patched files touched: BootDispatcher.cpp, TextRenderer_Draw.cpp (declaration lines only).
+
+- 2026-12-23 lane 1: car.cpp includes include/game/TornadoEffect.h instead of 13 hand-written TornadoEffect_* declarations. The ChallengeDemo* units and clEnemyThink keep their own (they pass `TornadoEffect *` or declare other TornadoEffect_* functions on the same line). No symbol names changed. Port-patched file touched: car.cpp (declaration lines only).
+
+- 2026-12-23 lane 1: include/game/ItemObjectManager.h declares `ItemObject_GetGroundTypeAt(Vec *pos, float *outGroundY, int mode)` for every compiler (the definition's form; the `#ifdef __MWERKS__` by-value prototype is gone). Units that pass the position by value define a `static inline ItemObject_GetGroundTypeAt_ByValue` wrapper and `#define` it, for every compiler; codegen is unchanged. 26 more units use the header instead of their own declarations. No symbol names changed. Port-patched files touched: DrawEffectCoinFx.c, DrawEffectKartFx.c, GabyouItem.cpp (declaration lines only).
+
+- 2026-12-23 lane 1: include/game/ItemTracker.h takes the definition's types (ItemObject_GetWorkByte returns unsigned char, ItemObject_SetHomingTarget takes `struct KartDriver *`, ItemTracker_GetTargetKart returns `struct KartDriver *`) and includes Vec.h. 11 more units use it (Item_Tick_Triple casts its homing target to `struct KartDriver *`). car.cpp, KartItem.cpp and BoomerangItem.c keep their own declarations (codegen or K&R-style use). No symbol names changed. Port-patched files touched: GabyouItem.cpp, GabyouItemHeld.cpp (declaration lines only).

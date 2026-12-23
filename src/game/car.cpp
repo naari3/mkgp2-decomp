@@ -1,4 +1,5 @@
 #include <vector>
+#include "game/TornadoEffect.h"
 #include <list>
 #include "game/types/c_region.h"
 #pragma cplusplus off /* Vec3.h goes in as C (see below) */
@@ -234,7 +235,6 @@ extern void *GetInputManager(void);
 extern void GetKartParamBlock();
 extern int GetKartStartSlot(int);
 #include "game/cmd.h"
-extern void InputCmd_SetCooldown(void *, int);
 extern void InputMgr_GetPlayer(void *, int);
 extern void InterpolationStep(void *, float, float);
 extern unsigned char IsAudioMutedItem(void *soundCtrl, int channel);
@@ -256,7 +256,6 @@ extern void KartAudioChannel_PlayColorMatchSE(void *snd, int a, int b, float spd
 extern void KartAudioChannel_PlayJumpSE(void *snd, int mode);
 extern void KartAudioChannel_SetMode(void *, int);
 extern void KartAudioChannel_StopSE8a(void *snd, int a);
-extern void KartBody_SetWarpTransitFlag(void *body, int flag);
 extern void *KartDriver_GetKartRootMtx(void *driver);
 extern void KartDriver_RenderTimed(void *, int, int);
 extern unsigned int KartEffectFadeTransit_GetLevel(void *);
@@ -303,20 +302,13 @@ extern void StrPcb_StartShake(void *pcb, int a, int b, float f);
 extern void StrPcb_StartPulse(void *pcb, float t, int mode);
 extern void Tachometer_SetCoinCount(int count);
 extern void Tachometer_UpdateDisplaySpeed(float current, float max);
-extern void TireEffect_ResetSpin(void *body, float a, float b);
 extern void TitleStats_IncCurrentRaceScore(void *, int, int);
 extern void TitleStats_IncPerfectCount(void *stats, int score, signed char flag);
 extern void TitleStats_IncTotalRaces(void *stats, int score);
 extern void TitleStats_MarkAllCoursesClearedIfDistance(void *, int, float dist);
 extern void TitleStats_OnItemBoxHit(void *, int);
 extern void TitleTracker_Empty_PreFinalizeHook(unsigned int tracker, int kartSlot);
-extern void TornadoEffect_ApplyItemVisual_Compact(void *, int, int);
-extern void TornadoEffect_ApplyItemVisual_Primary(void *, int);
-extern void TornadoEffect_ApplyItemVisual_Secondary(void *fx, int itemId, int flag);
-extern void TornadoEffect_ResumeTireEffect(void *obj, float v);
 extern void TornadoEffect_ComposeRenderMatrix(void *, void *, void *);
-extern float TornadoEffect_GetSpinAngle(void *effect);
-extern void TornadoEffect_SetTerrainTypes(void *obj, int a, int b);
 #ifdef __MWERKS__
 extern void TornadoEffect_SetColorRGBLerp(void *fx, int mode, float r, float g, float b);
 #else /* the definition's order (TornadoEffect.c) */
@@ -328,13 +320,8 @@ extern void TornadoEffect_SetSpinAngle(void *, float);
 extern void TornadoEffect_SetTargetLean(void *, float);
 extern void TornadoEffect_SetSecondaryVisualState(void *, int, int);
 extern void TornadoEffect_SetSteer(void *obj, float v);
-extern void TornadoEffect_SetFullTireStrength(void *, int);
-extern void TornadoEffect_SuppressTireEffect(void *obj);
 extern void TornadoEffect_SetModelMatrix(void *obj, float *m);
 extern void TornadoEffect_SetMatrixRow0_5c(void *obj, float x, float y, float z);
-extern void TornadoEffect_SetTireStrengthAndRate(void *obj, float a, float b);
-extern void TornadoEffect_SubmitRender(void *);
-extern void TornadoEffect_Tick(void *obj, int score);
 extern void TornadoEffect_TriggerShadowArea(void *obj);
 extern void TornadoEffect_StartWarpTransit(void *);
 extern void TornadoEffect_TriggerWheelScaleAnim(void *fx, float scale);
@@ -2512,7 +2499,7 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244  CarObject_Update
         b = 1;
     }
     if (b == 1) {
-        InputCmd_SetCooldown(this->input.get(), 2);
+        this->input.get()->SetCooldown(2);
     }
     if (KartEffectFadeTransit_IsActive(this->fade.get()) == 0) {
         if (this->boosting == 1) {
@@ -2878,10 +2865,10 @@ static inline void CmuMainBody(clCarObject *self, void *arg) {
         CmuSlotTick(slot);
     }
     (self)->UpdateCoinBonus();
-    InputCmd_PushSample(self->input.p, 0, self->steerInput, self->accelInput, self->brakeInput);
-    InputCmd_TickAndDetectAndClear(self->input.p);
+    self->input.p->PushSample(0, self->steerInput, self->accelInput, self->brakeInput);
+    self->input.p->TickAndDetectAndClear();
     if (self->raceStarted == 1) {
-        if (InputCmd_GetDetectedFlag(self->input.p) == 1) {
+        if (self->input.p->GetDetectedFlag() == 1) {
             if ((self->driver->itemBus->mask & 0x0000000000800000ULL) == 0) {
                 SoundObj_PlaySE(self->audio.p, 1);
                 if (self->movement.p->TryJump(1.0f) != 0) {

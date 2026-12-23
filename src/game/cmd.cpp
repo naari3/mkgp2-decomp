@@ -19,10 +19,10 @@ static int s_jumpMode = JUMP_INPUT_ACCEL_ADD_BRAKE;
 #include "game/Debug.h"
 
 
-static void InputCmd_ClearSamples(InputCmd *self) {
+void InputCmd::ClearSamples() {
     int i;
-    for (i = self->capacity; i-- > 0;) {
-        InputCmdSampleView *sample = &self->samples[i];
+    for (i = this->capacity; i-- > 0;) {
+        InputCmdSampleView *sample = &this->samples[i];
         sample->x = 0.0f;
         sample->y = 0.0f;
         sample->z = 0.0f;
@@ -141,29 +141,29 @@ int InputCmd::DetectGesturePattern() {
     return result;
 }
 
-void InputCmd_TickAndDetectAndClear(InputCmd *self) {
-    self->detected = 0;
-    if (self->cooldown > 0) {
-        self->cooldown--;
-        InputCmd_ClearSamples(self);
+void InputCmd::TickAndDetectAndClear() {
+    this->detected = 0;
+    if (this->cooldown > 0) {
+        this->cooldown--;
+        ClearSamples();
     } else {
-        self->detected = self->DetectGesturePattern();
-        if (self->detected == 1) {
-            InputCmd_ClearSamples(self);
+        this->detected = this->DetectGesturePattern();
+        if (this->detected == 1) {
+            ClearSamples();
         }
     }
 }
 
-void InputCmd_PushSample(InputCmd *self, int code, float x, float y, float z) {
-    InputCmdSampleView *sample = &self->samples[self->writeIndex];
+void InputCmd::PushSample(int code, float x, float y, float z) {
+    InputCmdSampleView *sample = &this->samples[this->writeIndex];
     sample->x = x;
     sample->y = y;
     sample->z = z;
     sample->code = code;
     sample->live = 1;
-    self->writeIndex = WrapInRange(self->writeIndex + 1, 0, self->capacity - 1);
-    if (self->writeIndex == self->readIndex) {
-        self->readIndex = WrapInRange(self->readIndex + 1, 0, self->capacity - 1);
+    this->writeIndex = WrapInRange(this->writeIndex + 1, 0, this->capacity - 1);
+    if (this->writeIndex == this->readIndex) {
+        this->readIndex = WrapInRange(this->readIndex + 1, 0, this->capacity - 1);
     }
 }
 }
@@ -191,14 +191,12 @@ InputCmd::InputCmd(int count)
 }
 
 extern "C" {
-void InputCmd_SetCooldown(InputCmd *self, int cooldown)
-{
-    self->cooldown = cooldown;
+void InputCmd::SetCooldown(int cooldown) {
+    this->cooldown = cooldown;
 }
 
-unsigned char InputCmd_GetDetectedFlag(InputCmd *self)
-{
-    return self->detected;
+unsigned char InputCmd::GetDetectedFlag() {
+    return this->detected;
 }
 
 int InputCmd_GetGlobalConfig(void)

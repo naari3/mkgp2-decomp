@@ -12,6 +12,7 @@
 #pragma inline_max_size(10000)
 #include "game/BootDispatcher_private.h"
 #include "game/TestMenuPage.h"
+#include "game/SpriteHandle.h"
 #include "game/types/clTestMode.h"
 #include "game/types/GXTexObj.h"
 
@@ -48,6 +49,7 @@ void Sci2Card_FlagReceiptTestEnable();
 void InputMgr_Init();
 void StrPcb_EnsureInstance();
 #include "game/clInputJAMMA.h"
+#include "game/types/InputManager.h"
 void *StrPcb_GetInstance();
 void StrPcb_SetIntensityMode(void *, int);
 void Sci2Card_Singleton_GetOrCreate(int);
@@ -60,7 +62,6 @@ void SpriteHandle_InitSystem();
 
 void HSD_StartRender(int);
 void HSD_EndRender();
-void SpriteHandlePool_GC();
 unsigned int GXGetTexBufferSize(int,int,int,int,int);
 void GXSetTexCopySrc(int,int,int,int);
 void GXSetTexCopyDst(int,int,int,int);
@@ -72,12 +73,11 @@ void HSD_VIDrawDoneXFBAll();
 void GXInvalidateTexAll();
 void *Sci2Card_Singleton_Get();
 void Sci2Card_Tick(void *);
-void InputObj_TickAndDispatch(void *);
 void StrPcb_OutputTick(void *);
 void FrameUpdate();
 void CreditMgr_PollInsertAndPlay(int);
 unsigned char ServiceButton_Handler();
-unsigned char Sci2Card_IsIdleOrExhausted(void *);
+#include "game/Sci2Card_Status.h"
 void AcLib_DisableCoinInput();
 void GXInitTexObj(GXTexObj *, void *, unsigned short, unsigned short, int, int, int, unsigned char);
 void GXInitTexObjLOD(GXTexObj *, int, int, float, float, float, unsigned char, unsigned char, int);
@@ -319,8 +319,8 @@ static inline void UpdatePerFrameState()
         if (active==1) Sci2Card_Tick(card);
     }
     RefreshBootState();
-    void *input=GetInputManager();
-    if (input) InputObj_TickAndDispatch(input);
+    InputManager *input=GetInputManager();
+    if (input) input->TickAndDispatch();
     void *pcb=StrPcb_GetInstance();
     if (pcb) StrPcb_OutputTick(pcb);
     ClSound_Update();

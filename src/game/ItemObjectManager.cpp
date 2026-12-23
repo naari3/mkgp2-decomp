@@ -3,6 +3,7 @@
  * clNormal3D is the C++ class; it is declared before the C part so the C
  * headers see the same tag. */
 #include "game/types/clNormal3D.h"
+#include "game/clNormal3D.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
 extern "C" {
@@ -329,27 +330,13 @@ extern "C" {
 #include "game/ItemGroundProbe.h"
 
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
-#ifdef __MWERKS__
-extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float a, float b);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/Item.h"
 static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float yaw, float a, float b) { return Item_ProbeForwardGroundPitch(&pos, yaw, a, b); }
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
-#endif
-#ifdef __MWERKS__
-extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float a, float b);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float a, float b) { return Item_ProbeLateralGroundPitch(&pos, yaw, a, b); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
-#endif
 static inline void Mtx44_Translate_ByValue(float (*dst)[4], float (*src)[4], Vec v) { Mtx44_Translate(dst, src, &v); }
 #define Mtx44_Translate Mtx44_Translate_ByValue
-extern void Object_BindMatrixSource(struct clNormal3D *obj, float (*m)[4], int flag);
-extern void Object_DriveAnimMatrix(struct clNormal3D *obj);
-extern void Object_RenderJObjTree(struct clNormal3D *obj, int mask);
-extern void Object_SetColorRGBA(struct clNormal3D *obj, int mode, float r, float g, float b, float a);
 extern void SpriteSlot_RegisterDraw(SpriteSlot *slot);
 #include "game/Cull_SphereInFrustum.h"
 

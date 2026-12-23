@@ -1,4 +1,5 @@
 #include "game/miyazakishare/DListUtil.h"
+#include "game/clNormal3D.h"
 #include "game/GameIds.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/types/TrackKey.h"
@@ -79,16 +80,9 @@ extern const char lbl_806DB574[7];
 extern const char lbl_806DB57C[5];
 void __assert(const char *file, int line, const char *cond);
 #include "game/Debug.h"
-HSD_JObj *Archive_GetRootJObj(clNormal3D *m);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
 void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
-void Object_SetColorAlphaOnly(clNormal3D *m, float alpha, int idx);
-void Object_RenderJObjTree(clNormal3D *m, int flags);
-void clNormal3D_SetAnimLoop(clNormal3D *m, float t, int anim, float a, float b, float c);
-void clNormal3D_Exec(clNormal3D *m);
-void Object_DriveAnimMatrix(clNormal3D *m);
-HSD_JObj *ResolveJointByName(clNormal3D *m, const char *name);
 void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXMultVecSR(Mtx m, Vec3f *src, Vec3f *dst);
 void CObj_GetEyePosition(void *cobj, Vec3f *pos);

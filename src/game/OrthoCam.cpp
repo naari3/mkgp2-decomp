@@ -26,6 +26,7 @@ BuiltinCObjDesc g_orthoCamDesc = {
 typedef struct CamHolder {
     int pad0;
     HsdRefObj *obj;
+    void Free();
 } CamHolder;
 
 /* C++ lays .sbss out in reverse definition order. */
@@ -124,19 +125,19 @@ static inline void HSDObj_Unref(HsdRefObj *o) {
     }
 }
 
-static inline void CamHolder_Free(CamHolder *h) {
-    if (h) {
-        if (h->obj) {
-            HSDObj_Unref(h->obj);
+inline void CamHolder::Free() {
+    if (this) {
+        if (this->obj) {
+            HSDObj_Unref(this->obj);
         }
-        MemoryManager_TimedFree(h);
+        MemoryManager_TimedFree(this);
     }
 }
 
 void OrthoCam_Release(void) {
     if (g_orthoCamRefCount != 0) {
         if (--g_orthoCamRefCount == 0) {
-            CamHolder_Free((CamHolder *)g_orthoCamView);
+            ((CamHolder *)g_orthoCamView)->Free();
             g_orthoCamView = 0;
         }
     }
