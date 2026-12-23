@@ -1061,7 +1061,7 @@ int ItemTable_FindTornadoItem(ItemCatEntry12 *tbl, int count, int itemId);
 int ItemTable_FindExplosionItem(ItemCatEntry12 *tbl, int count, int itemId);
 int ItemTable_FindTrapItem(ItemCatEntry24 *tbl, int count, int itemId);
 int ItemTable_FindProjectileItem(ItemCatEntry20 *tbl, int count, int itemId);
-void CarObject_GetWallPoint(Vec3 *out, KartMovement *car);
+Vec3 CarObject_GetWallPoint(KartMovement *car);
 void *Quat_Dtor(void *self, short flag);
 #ifdef __MWERKS__
 }
@@ -1071,21 +1071,17 @@ C_REGION_BEGIN
 extern "C" void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovement *mv, float *outA, float *outB, int *counter);
 
 /* --- extern decls: extab symbolic refs (dtors / typeids) --- */
-extern "C" void __dt__11ScopedTimerFv();
 extern "C" void Vec3c_Dtor();
 extern "C" void __dt__Q23std9exceptionFv();
 extern "C" void ApplyImpact__11clCarObjectFifff(); /* clCarObject::ApplyImpact */
 extern "C" void Tick__11clCarObjectFv(); /* clCarObject::Tick */
-extern "C" void PerFrameStep__11clCarObjectFPv(); /* clCarObject::PerFrameStep */
 extern "C" void MainUpdate__11clCarObjectFPv(); /* clCarObject::MainUpdate */
 
 /* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
 #pragma section R ".extab_user"
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_ApplyImpactImpulseAndRumble = { 0x108A0000, 0x00000148, 0x00180010, 0x00000000, 0x8200002C, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_Tick = { 0x110A0000, 0x000003C4, 0x00000010, 0x00000000, 0x82000014, (void *)&Vec3c_Dtor };
-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; void *f7; unsigned int f8; void *f9; } extab_KartItem_PerFrameStep = { 0x184A0000, 0x00000320, 0x00A30018, 0x00000878, 0x00A20020, 0x00000000, 0x82000048, (void *)&Vec3c_Dtor, 0x8200003C, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; unsigned int f6; void *f7; unsigned int f8; void *f9; unsigned int f10; void *f11; } extab_CarObject_MainUpdate = { 0x314A0000, 0x00000504, 0x00D50010, 0x00000000, 0x0200000C, (void *)&Quat_Dtor, 0x0200001C, (void *)&Vec3c_Dtor, 0x02000028, (void *)&Vec3c_Dtor, 0x82000034, (void *)&Vec3c_Dtor };
-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_CarObject_FrameUpdate = { 0x104A0000, 0x00000040, 0x00170010, 0x00000000, 0x82000008, (void *)&__dt__11ScopedTimerFv };
 
 /* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
 #pragma section R ".extabindex_user"
@@ -1095,14 +1091,8 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_Tick = {
     (void *)&Tick__11clCarObjectFv, 0x00000874, (void *)&extab_KartItem_Tick
 };
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_PerFrameStep = {
-    (void *)&PerFrameStep__11clCarObjectFPv, 0x00000C44, (void *)&extab_KartItem_PerFrameStep
-};
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_CarObject_MainUpdate = {
     (void *)&MainUpdate__11clCarObjectFPv, 0x00000AC8, (void *)&extab_CarObject_MainUpdate
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_CarObject_FrameUpdate = {
-    (void *)&CarObject_FrameUpdate, 0x00000114, (void *)&extab_CarObject_FrameUpdate
 };
 /* --- asm function bodies (.text order = fn address order) --- */
 C_REGION_END
@@ -2174,6 +2164,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
     TornadoEffect_Tick(this->tornado.p, this->kartSlot);
     SoundVolumePan_Update(this->audio.p);
 }
+#pragma exceptions reset
 #undef VF
 
 /* --- views for KartItem_PerFrameStep (0x8004C320) --- */
@@ -2181,18 +2172,9 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
 
 C_REGION_END
 #pragma cplusplus on
-/* The game's vector class: its empty destructor is Vec3c_Dtor (the two
- * extab entries of this function, v_pos and v_vb). The destructor is what
- * keeps the objects in memory; plain structs are turned into registers
- * (docs/regalloc_patterns.md section 115). */
-struct PfsVec {
-    float x, y, z;
-    PfsVec() {}
-    ~PfsVec() {}
-};
-static inline void PfsVecSet(PfsVec *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
-static inline void PfsVecCross(PfsVec *o, const PfsVec *a, const PfsVec *b) { float x = a->y * b->z - a->z * b->y; float y = a->z * b->x - a->x * b->z; float z = a->x * b->y - a->y * b->x; PfsVecSet(o, x, y, z); }
-static inline void PfsVecNormalize(PfsVec *v) {
+static inline void PfsVecSet(Vec3c *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
+static inline void PfsVecCross(Vec3c *o, const Vec3c *a, const Vec3c *b) { float x = a->y * b->z - a->z * b->y; float y = a->z * b->x - a->x * b->z; float z = a->x * b->y - a->y * b->x; PfsVecSet(o, x, y, z); }
+static inline void PfsVecNormalize(Vec3c *v) {
     float len = KartItem_sqrtf(v->z * v->z + (v->x * v->x + v->y * v->y));
     if (len <= 0.0f) {
         v->x = v->y = v->z = 0.0f;
@@ -2207,11 +2189,6 @@ void clCarObject::PerFrameStep(void *arg) { /* 0x8004C320 size:0xC44  KartItem_P
     float mtxPrev[16];          /* sp+0xa0 */
     float mtxC[16];             /* sp+0x60 */
     Vec3 v_scaled;
-    PfsVec v_pos;
-    PfsVec v_vb;
-    PfsVec v_na;
-    PfsVec v_nb;
-    Vec3 v304;                  /* sp+0x18 */
     /* fakematch (hand): the two mode snapshots are written and read through
      * pointer locals, which keeps them in stack slots across the call
      * (lwz r5 / lwz r0, stw 0x14 / stw 0x10; docs/regalloc_patterns.md
@@ -2289,8 +2266,9 @@ void clCarObject::PerFrameStep(void *arg) { /* 0x8004C320 size:0xC44  KartItem_P
     if (this->movement.p->hit == 1) {
         if (this->wallHitCooldown <= 0) {
             if ((this->driver.p->itemBus->mask & 0x30000000ULL) == 0) {
-                CarObject_GetWallPoint(&v304, this->movement.p);
-                *(Vec3 *)&v_pos = v304;
+                const Vec3 &w = CarObject_GetWallPoint(this->movement.p);
+                Vec3c v_pos;    /* sp+0x48 */
+                *(Vec3 *)&v_pos = w;
                 SoundObj_PlaySE(this->audio.p, 0x11);
                 SoundObj_PlaySE_Direct(this->audio.p, 0x59);
                 if (this->drifting != 0) {
@@ -2377,6 +2355,7 @@ void clCarObject::PerFrameStep(void *arg) { /* 0x8004C320 size:0xC44  KartItem_P
     }
     if (this->drifting == 1) {
         unsigned char flag;
+        Vec3c v_vb;             /* sp+0x3c */
         flag = 0;
         this->driftTime += 0.016666668f;
         {
@@ -2385,6 +2364,8 @@ void clCarObject::PerFrameStep(void *arg) { /* 0x8004C320 size:0xC44  KartItem_P
             if (mv2->response >= 0.2f) {
                 flag = 1;
             } else {
+                Vec3c v_na;     /* sp+0x30 */
+                Vec3c v_nb;     /* sp+0x24 */
                 PfsVecSet(&v_na, mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
                 v_na.y = 0.0f;
                 PfsVecNormalize(&v_na);
@@ -2495,7 +2476,6 @@ void clCarObject::PerFrameStep(void *arg) { /* 0x8004C320 size:0xC44  KartItem_P
     HSD_FObjForceLinearInterp(1);
     KartEffectFadeTransit_Tick(this->fade.p);
 }
-#pragma exceptions reset
 C_REGION_BEGIN
 
 void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244  CarObject_UpdateCoinSpeedBonus */
@@ -2677,7 +2657,7 @@ static inline void CmuSlotTick(ItemSecondaryLane *slot) {
  * (float)(double); the second web of `by` is a late temporary, which gives the
  * target's load order and registers.
  * natural: o = a x b written with three plain float locals. */
-static inline void CmuVecCross(PfsVec *o, const PfsVec *a, const PfsVec *b) {
+static inline void CmuVecCross(Vec3c *o, const Vec3c *a, const Vec3c *b) {
     float by = (float)(double)b->x;
     float bx = by;
     float bz = (float)(double)b->z;
@@ -2689,7 +2669,7 @@ static inline void CmuVecCross(PfsVec *o, const PfsVec *a, const PfsVec *b) {
 }
 static inline float CmuCosf(float x) { return (float)cos(x); }
 static inline float CmuSinf(float x) { return (float)sin(x); }
-static inline void CmuQuatAxisAngle(CmuQuat *q, const PfsVec *axis, float angle) {
+static inline void CmuQuatAxisAngle(CmuQuat *q, const Vec3c *axis, float angle) {
     float half = 0.5f * angle;
     float az = axis->z;
     float ay = axis->y;
@@ -2758,7 +2738,7 @@ static inline void CmuMtxMul(CmuMtx *a, const CmuMtx *b, float *t, const float *
     }
 }
 #pragma exceptions off
-static inline void CmuRotateByAxis(CmuMtx *a, CmuMtx *b, float *t, const float *row, const PfsVec *axis) {
+static inline void CmuRotateByAxis(CmuMtx *a, CmuMtx *b, float *t, const float *row, const Vec3c *axis) {
     CmuQuat q;
     CmuQuatAxisAngle(&q, axis, 0.08726646f);
     CmuMtxFromQuat(b, &q);
@@ -2895,9 +2875,9 @@ static inline void CmuMainBody(clCarObject *self, void *arg) {
         a2.f[14] = mv->previous[3][2];
         a2.f[15] = mv->previous[3][3];
         if (a2.f[5] < (float)cos(0.7853981852531433)) {
-            PfsVec axis;
-            PfsVec colY;
-            PfsVec up;
+            Vec3c axis;
+            Vec3c colY;
+            Vec3c up;
             PfsVecSet(&axis, 0.0f, 1.0f, 0.0f);
             PfsVecSet(&up, 0.0f, 1.0f, 0.0f);
             PfsVecSet(&colY, a2.f[4], a2.f[5], a2.f[6]);
@@ -2955,25 +2935,13 @@ void clCarObject::MainUpdate(void *arg) { /* 0x8004D404 size:0xAC8  CarObject_Ma
     CmuMainBody(this, arg);
 }
 #pragma pop
-#pragma cplusplus off
 C_REGION_BEGIN
 
-/* inline-expanded ScopedTimer (id 0x28): ctor stores id + OSGetTick at
- * sp+0xc/0x8; dtor converts elapsed ticks to microseconds and reports ms.
- * The us->float conversion must stay nested in the Profiler_RecordFrame
- * argument (no unsigned temp): a `unsigned int us` temp flips the scheduler
- * to lwz-before-subi (docs/notes/cw132-scopedtimer-phase2d-research.md). */
 void CarObject_FrameUpdate(CarObject *self, void *arg) { /* 0x8004DECC size:0x114 */
-    /* fakematch (volatile): a volatile id keeps the timer record's store.
-     * natural: a ScopedTimer object (ctor stores tick and id, dtor reports). */
-    struct {
-        unsigned int start;        /* sp+0x8 */
-        volatile unsigned int id;  /* sp+0xc */
-    } tm;
+#pragma exceptions reset
+    ScopedTimer timer(0x28);
     void *t;
 
-    tm.id = 0x28;
-    tm.start = OSGetTick();
     ((struct clCarObject *)self)->MainUpdate(arg);
     t = g_rankLog;
     if (t != g_rankLog) {
@@ -2991,15 +2959,8 @@ void CarObject_FrameUpdate(CarObject *self, void *arg) { /* 0x8004DECC size:0x11
         Tachometer_UpdateDisplaySpeed(KartMovement_CalcCurrentSpeed(mov, 1), maxSpd);
         Tachometer_SetCoinCount(self->coinCount);
     }
-    Profiler_RecordFrame(
-        tm.id,
-        (float)(((OSGetTick() - tm.start) * 8) /
-                ((*(unsigned int *)0x800000F8 / 4) / 125000)) /
-            lbl_806D27C8);
 }
 C_REGION_END
-#pragma cplusplus on
-#pragma exceptions reset
 
 void clCarObject::ApplyInputAI(unsigned char active, float in1, float in2, float in3, float in4) { /* 0x8004DFE0 size:0x174  CarObject_ApplyInput_AI */
     this->shownSteering = in1;
@@ -3223,9 +3184,7 @@ void clCarObject::UpdateCamera(int arg2, int arg3) { /* 0x8004EDD4 size:0x204  K
         keySpeed = KartItem_CalcKeySpeedFromTable(mv);
         ratio = Saturate_Double(KartMovement_CalcSpeedWithCoinBonus(mv, 0) / (lbl_806D2770 * keySpeed), lbl_806D26EC, lbl_806D26FC);
         bus = this->driver->itemBus;
-        /* fakematch (volatile): the volatile read defeats the CSE of the 0.0f load.
-         * natural: sel = 0.0f; */
-        sel = *(volatile const float *)&lbl_806D26EC;
+        sel = 0.0f;
         if ((bus->mask & 0x0000200000000000ULL) == 0) {
             b = 0;
         } else {
@@ -3436,25 +3395,12 @@ void clCarObject::SetSpeedScale(float v) { /* 0x8004F500 size:0xC KartMovement_S
     movement.get()->speedScale = v;
 }
 
-/* fakematch (volatile): the volatile z read pins the target z,y,x load order;
- * the volatile spill retains the original dead stack stores.
- * natural: *out = mv->velocity through a local Vec3 copy. */
 void clCarObject::GetVelocity(Vec3 *out) { /* 0x8004F50C size:0x34  KartItem_GetCarVelocityVec3 */
-    volatile Vec3 spill;
     KartMovement *mv = this->movement.get();
-    float x;
-    float y;
-    float z;
-
-    z = *(volatile float *)&mv->velocity.z;
-    y = mv->velocity.y;
-    x = mv->velocity.x;
-    spill.y = y;
-    out->x = x;
-    out->y = y;
-    spill.x = x;
-    spill.z = z;
-    out->z = z;
+    Vec3c v(mv->velocity.x, mv->velocity.y, mv->velocity.z);
+    out->x = v.x;
+    out->y = v.y;
+    out->z = v.z;
 }
 
 void clCarObject::SetVelocity(Vec3 *v) { /* 0x8004F540 size:0x20 KartItem_SetCarVelocityVec3 */
@@ -4859,8 +4805,8 @@ int ItemTable_FindProjectileItem(ItemCatEntry20 *tbl, int count, int itemId) { /
     return -1;
 }
 
-void CarObject_GetWallPoint(Vec3 *out, KartMovement *car) { /* 0x80051DD0 size:0x1C */
-    *out = car->wallPoint;
+Vec3 CarObject_GetWallPoint(KartMovement *car) { /* 0x80051DD0 size:0x1C */
+    return car->wallPoint;
 }
 
 /* The bitset is std::vector<bool>; its weak members (init, test_bit, set,

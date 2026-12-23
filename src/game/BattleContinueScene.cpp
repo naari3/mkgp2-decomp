@@ -189,7 +189,7 @@ clRsContinueTaskBT::clRsContinueTaskBT(int id)
     autoQuit = 1;
     detail = new ChoicePanel(0, 0, 8);
     detail->SetRect(lbl_806DC06C, lbl_806DC070, lbl_806DC074, lbl_806DC070);
-    TweenI_Set(fader.p, 0, 0x1E, 0x1E);
+    fader.p->Set(0, 0x1E, 0x1E);
     state = 1;
     CreditMgr_SetActiveSlot(1);
     waiter = new clCSPartsContPlayerBT;
@@ -268,7 +268,7 @@ void clRsContinueTaskBT::Select() {
     UiSE_CountdownTick((int)timeLeft);
     clTimerDisp_SetTime(ItemMsg_Get(), timeLeft);
     if (timeLeft > lbl_806DC05C && noCred && noCredit != noCred && !started && cursor > 0) {
-        TweenI_Set(fader.p, 0, 0xF, 0xF);
+        fader.p->Set(0, 0xF, 0xF);
         started = 1;
         state = 4;
     }

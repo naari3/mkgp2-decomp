@@ -4,17 +4,29 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
+typedef struct CamView {
+    unsigned char active;
+    void *cobj;
+    float a;
+    float b;
+    float c;
+    float d;
+#ifdef __cplusplus
+    float GetFov();
+    float GetAspect();
+    void ShiftFrustum(float x, float y);
+    void End();
+    void SetupLights();
+    unsigned char Begin();
+#endif
+} CamView;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-unsigned char CamView_Begin(void *cam);
-void CamView_End(void *cam);
-void CamView_SetupLights(void *cam);
-void CamView_ShiftFrustum(void *cam, float x, float y);
 int OrthoCam_Acquire(void);
-void *OrthoCam_GetView(void);
+CamView *OrthoCam_GetView(void);
 void OrthoCam_Release(void);
 
 #ifdef __cplusplus

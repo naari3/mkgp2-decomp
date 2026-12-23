@@ -57,6 +57,8 @@ unsigned int clCSSceneAccoladeTA_data_804EDD50[12] = {
 };
 }
 
+TaEntry g_taRaceRecord; /* the time attack run just finished */
+
 static inline int TA_isReverse() { return g_reverseRoundFlag == 1 ? 1 : 0; }
 /* The digit loop is an inline in the original: only then is the strength-
  * reduced offset counter initialised with `mr` from `i` (regalloc_patterns 94).

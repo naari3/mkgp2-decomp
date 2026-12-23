@@ -66,22 +66,22 @@ static inline void DrawOverlay(ItemSelectChildSprite *self, int active) {
     float scale = overlay->scale * Tween_GetValue(overlay->fade.p);
     SpriteHandle_SetPos(overlay->handles[0], overlay->x, overlay->y);
     SpriteHandle_SetScale(overlay->handles[0], scale, scale);
-    SpriteHandle_SetCornerAlpha(overlay->handles[0], (unsigned char)TweenI_GetValue(overlay->alpha.p));
+    SpriteHandle_SetCornerAlpha(overlay->handles[0], (unsigned char)overlay->alpha.p->Value());
     SpriteHandle_SetActiveFlag(overlay->handles[0], active);
     SpriteHandle_RecomputeCull(overlay->handles[0]);
     pulse = 0;
     if (1.0f == Tween_GetValue(overlay->fade.p)) pulse = active;
     SpriteHandle_SetPos(overlay->handles[1], overlay->x, overlay->y);
     SpriteHandle_SetScale(overlay->handles[1], scale, scale);
-    SpriteHandle_SetCornerAlpha(overlay->handles[1], (unsigned char)TweenI_GetValue(overlay->pulse.p));
+    SpriteHandle_SetCornerAlpha(overlay->handles[1], (unsigned char)overlay->pulse.p->Value());
     SpriteHandle_SetActiveFlag(overlay->handles[1], pulse);
     SpriteHandle_RecomputeCull(overlay->handles[1]);
     overlay->fade.p->Step();
     overlay->alpha.p->Step();
     overlay->pulse.p->Step();
     if (overlay->pulse.p->Done()) {
-        if (TweenI_GetValue(overlay->pulse.p) == 255) TweenI_Set(overlay->pulse.p, 255, 0, 5);
-        else TweenI_Set(overlay->pulse.p, 0, 255, 5);
+        if (overlay->pulse.p->Value() == 255) overlay->pulse.p->Set(255, 0, 5);
+        else overlay->pulse.p->Set(0, 255, 5);
     }
 }
 static inline void SetItemPos(ItemAliasSprite *item, float y, float x) {
@@ -137,7 +137,7 @@ static void Overlay_SetEnabled(ItemSelectChildOverlay *overlay, unsigned char en
     if (!overlay->active && enabled) {
         overlay->active = 1;
         Tween_Set(overlay->fade.p, 10, 2.0f, 1.0f);
-        TweenI_Set(overlay->alpha.p, 0, 255, 10);
+        overlay->alpha.p->Set(0, 255, 10);
     } else if (overlay->active && !enabled) {
         overlay->active = 0;
         Tween_Set(overlay->fade.p, 10, 1.0f, 0.0f);
@@ -164,7 +164,7 @@ void ItemSelectChildSprite::SetItem(int item, unsigned char changed) {
     } else {
         if (changed) {
             this->phase = 1;
-            TweenI_Set(this->timer.p, 0, 25, 25);
+            this->timer.p->Set(0, 25, 25);
         }
         ItemSelectChildEffect *effect = this->effect;
         if (effect->active != 1) {
@@ -242,7 +242,7 @@ void ItemSelectChildSprite::Update(int active) {
     default: return;
     }
     if (this->phase != 0) {
-        int value = TweenI_GetValue(this->timer.p);
+        int value = this->timer.p->Value();
         if (value <= 5) this->color = 0x7f7f7fff;
         else {
             if (value == 6 && this->mode) SoundMgr_PlaySE(0x4e);
@@ -253,7 +253,7 @@ void ItemSelectChildSprite::Update(int active) {
             ++this->phase;
             if (this->phase > 3) {
                 this->phase = 0;
-                TweenI_Set(this->timer.p, 0, 0, 1);
+                this->timer.p->Set(0, 0, 1);
             } else this->timer.p->frame = 0;
         }
     }
@@ -309,8 +309,8 @@ inline ItemSelectChildOverlay::ItemSelectChildOverlay()
       alpha(new clIntCounter), pulse(new clIntCounter) {
     PreloadResource(0x13b7);
     Tween_Set(fade.p, 1, 0.0f, 0.0f);
-    TweenI_Set(alpha.p, 0, 0, 1);
-    TweenI_Set(pulse.p, 0, 255, 5);
+    alpha.p->Set(0, 0, 1);
+    pulse.p->Set(0, 255, 5);
     ResCtrl rc;
     ResCtrl_Clear(&rc);
     rc.resId = 0x13b7;

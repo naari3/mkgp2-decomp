@@ -10,7 +10,6 @@
 
 /* TOP-END */
 
-
 #define CSPARTS_INLINE_DTOR
 #include "game/CSParts.h"
 
@@ -62,12 +61,11 @@ clCSPartsWindowArrow::~clCSPartsWindowArrow() {
 
 /* The arrow's animation nodes, played by clCSPartsYNWindow. Deferred
  * inlining emits these in reverse, so PlayTrack0 comes first here. */
-extern "C" void CSAnim_PlayTrack(clCSAnim *m, int n);
 
 void clCSPartsWindowArrow::PlayTrack0() {
-    CSAnim_PlayTrack(model, 0);
+    model->PlayTrack(0);
 }
 
 void clCSPartsWindowArrow::PlayTrack1() {
-    CSAnim_PlayTrack(model, 1);
+    model->PlayTrack(1);
 }

@@ -6,9 +6,9 @@
  * (clFlowGpPlease's clItemInfoNode): one sprite with a red title label and
  * three white description lines placed at the sprite's text nodes.
  *
- * All its methods are in game/KartInfoPanel.cpp: KartInfoPanel_Draw,
- * KartInfoPanel_SetAlpha / SetPos, ItemInfoPanel_SetItem (shows an item),
- * KartInfoPanel_SetLayer / SetLayerAndSprite and the constructor
+ * All its methods are in game/KartInfoPanel.cpp: KartInfoPanel::Draw,
+ * KartInfoPanel::SetAlpha / SetPos, ItemInfoPanel_SetItem (shows an item),
+ * KartInfoPanel::SetLayer / SetLayerAndSprite and the constructor
  * (KartInfoPanel_Construct).
  *
  * KARTINFOPANEL_SPRITE: the type of the sprite member, an owning pointer
@@ -58,6 +58,13 @@ typedef struct KartInfoPanel {
     float alpha;                  /* 0x15C */
 #ifdef __cplusplus
     KartInfoPanel(int kind);
+#endif
+#ifdef __cplusplus
+    void Draw();
+    void SetAlpha(float v);
+    void SetPos(float x, float y);
+    void SetLayer(int v);
+    void SetLayerAndSprite(int v);
 #endif
 } KartInfoPanel;
 

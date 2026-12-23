@@ -70,7 +70,7 @@ struct GaugeMark {
     void Start(int d) {
         active = 1;
         Tween_Set(scale.p, 0x1E, 2.5f, 1.0f);
-        TweenI_Set(fade.p, -0x100, 0x100, 0x1E);
+        fade.p->Set(-0x100, 0x100, 0x1E);
         if (d >= 0 && d <= 5) {
             SpriteLayer_SetResource(sprite, d + 0xB35);
         }
@@ -90,11 +90,11 @@ struct GaugeMark {
                 Tween_Set(scale.p, 1, 1.0f, 1.0f);
             }
             if (fade.p->Done()) {
-                TweenI_Set(fade.p, 0xFF, 0xFF, 1);
+                fade.p->Set(0xFF, 0xFF, 1);
             }
-            SpriteHandle_SetCornerAlpha(sprite, TweenI_GetValue(fade.p) < 0 ? 0 : (unsigned char)TweenI_GetValue(fade.p));
+            SpriteHandle_SetCornerAlpha(sprite, fade.p->Value() < 0 ? 0 : (unsigned char)fade.p->Value());
             {
-                unsigned char c = 0x100 - ((TweenI_GetValue(fade.p) + 0x100) >> 1);
+                unsigned char c = 0x100 - ((fade.p->Value() + 0x100) >> 1);
                 SpriteHandle_SetRGB(sprite, c, c, c);
             }
             side = g_gameMode == GAMEMODE_TA ? 1 : 0;

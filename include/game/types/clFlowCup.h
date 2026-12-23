@@ -1,13 +1,13 @@
 #ifndef GAME_TYPES_CLFLOWCUP_H
 #define GAME_TYPES_CLFLOWCUP_H
 
-/* The cup select flow (game/clFlowCup.cpp; FigureSlot_Tick.cpp animates its
+/* The cup select flow (game/clFlowCup.cpp; TickSlot animates its
  * cup icons, clFlowFigure_Unlocks.c refreshes the rounds). */
 #include "game/types/Sprite.h"
 #include "game/types/CupSide.h"
 #include "game/types/clFlowProcess.h"
 
-/* One cup icon: its animation state machine (FigureSlot_Tick). */
+/* One cup icon: its animation state machine (TickSlot). */
 struct CupSlot {
     int state;
     int phase;
@@ -41,7 +41,7 @@ public:
     CupSlot slots[9];
     Sprite *music;
     int musicState;
-    int unlockedRounds;   /* rounds open on this page (FigureUnlocks_Refresh) */
+    int unlockedRounds;   /* rounds open on this page (RefreshUnlocks) */
     int musicSel;
     unsigned char showPageBack; /* pageBack created (frame 40 of the intro) */
     int roundState[4];    /* per round: 1 open, 0 next to open, -1 locked; picks pairs[i].a/.b */
@@ -70,6 +70,9 @@ public:
     virtual ~clFlowCup();
     virtual int Update();
     virtual void Draw();
+    int SetTileState(int index, int state);
+    unsigned char TickSlot(int index);
+    void RefreshUnlocks(int round);
 };
 
 #endif /* GAME_TYPES_CLFLOWCUP_H */

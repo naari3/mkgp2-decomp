@@ -26,6 +26,9 @@ struct HudResSet : HudResState {
     TextManager texts[3];
     ResTrio tail;
     ~HudResSet() {}
+    void Update();
+    void AnimResult();
+    void AnimExtra();
 };
 
 #endif /* GAME_TYPES_HUDRESSET_H */

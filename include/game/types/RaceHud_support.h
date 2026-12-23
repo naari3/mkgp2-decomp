@@ -47,7 +47,7 @@ struct RankSlot *RankSlot_GetByIndex(int i);
 int FaceEffect_GetNameRes(int a, int b, int c);
 extern const float g_faceIconScaleX;
 extern const float g_faceIconScaleY;
-extern const float clCSResultChallenge_rodata_80362858[6];
+extern const float g_resultGPSlotX[6];
 struct KartDriver *GetKartSlotKartVariant(int slot);
 void clCSPartsGoal_Load(void);
 void clCSPartsResultRank_Preload(void);
@@ -67,11 +67,6 @@ void SpritePairOwner_Reset(struct SpritePairOwner *p);
 extern float g_totalRaceTime;
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
-#ifdef NON_MATCHING
-extern "C" void ChallengeResultHud_Update(struct HudResSet *set);
-#else
-void ChallengeResultHud_Update(struct HudResSet *o);
-#endif
 void clCSResultGP_Load(void);
 
 }

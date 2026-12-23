@@ -135,7 +135,7 @@ ResultMessageRecord g_resultMessageRecords[99] = {
 };
 #undef STAFF
 /* First sprite of the 13-frame ending picture set per cup half. */
-extern const short lbl_806D8664[4] = {7572, 7546, 7559, 0};
+extern const short g_resultFrameAnimBase[4] = {7572, 7546, 7559, 0};
 extern const int EndingIntroSpriteIds[6] = {
     0x79, 0x7D, 0x77, 0x7B, 0x78, 0x7C,
 };
@@ -514,7 +514,7 @@ clStaffrollTask::clStaffrollTask(int n) {
     fadeQuad.z = 1.0f;
     fadeQuad.SetColor(0);
     int i;
-    for (i = 0; i < 13; i++) PreloadResource(lbl_806D8664[half] + i);
+    for (i = 0; i < 13; i++) PreloadResource(g_resultFrameAnimBase[half] + i);
     for (i = 0x1da1; i <= 0x1de9; i++) PreloadResource(i);
     if (region == 2) {
         PreloadResource(0x358);

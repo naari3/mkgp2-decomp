@@ -122,13 +122,11 @@ extern const PopupAnim g_titlePopupAnims[4] __attribute__((aligned(8)));
 #include "game/types/clCSModel.h"
 
 
-
 extern "C" {
 extern void HSD_StateInvalidate(int state);
 }
 
 #include "game/types/clSceneInterface.h"
-
 
 extern "C" {
 extern int g_cupId;
@@ -175,7 +173,6 @@ struct ResultBuf2 : ResultBufMid {
 extern "C" {
 extern void SpriteHandle_ResetAll(void);
 }
-
 
 #include "game/types/SpriteHolder.h"
 
@@ -248,7 +245,7 @@ struct clCSPartsGetTitle : clCTaskInterface {
     int title, rank, character;
     void *sprite;
     TextManager *texts[2];
-    void *anims[3];
+    struct SpriteAnimHandle *anims[3];
     SpritePairOwner *prompt;
     ChoicePanel *detail;
     float alpha;
@@ -296,7 +293,6 @@ extern const float lbl_806D87E8;
 extern const float lbl_806D87EC;
 
 void ChoicePanel_Draw(ChoicePanel *o) ;
-
 
 extern PopupInfo *g_popupInfoByLang[2];
 extern const PopupAnim g_titlePopupAnims[];
@@ -477,7 +473,6 @@ static inline int Popup_CountIdle(ChoicePanel *o) {
 void ChoicePanel_Update(ChoicePanel *o, int step, bool confirm) ;
 }
 
-
 extern "C" {
 extern const float lbl_806D8818, lbl_806D881C, lbl_806D8850, lbl_806D8854;
 extern const float lbl_806D8804, lbl_806D87FC, lbl_806D8800;
@@ -492,7 +487,7 @@ extern int g_titleResultGroup0Id[1], g_titleResultGroup1Id[1], g_titleResultGrou
 extern int g_characterId;
 extern const char *get_title_name(void *, int, unsigned char, int, int);
 extern const char *get_title_name_global(void *);
-extern void SpriteGroup_CreateOrInit(void **, const int *, int, float, float);
+extern void SpriteGroup_CreateOrInit(struct SpriteAnimHandle **, const int *, int, float, float);
 extern void SpriteAnimParamBlock_SetAnimParamCached(void *, int, int);
 extern void *SpriteHandle_CreateDefault(ResCtrl *, int);
 extern void SpriteHandle_SetActiveFlag(void *, int);
@@ -501,7 +496,7 @@ extern void SpriteHandle_RecomputeCull(void *);
 }
 
 extern "C" {
-extern void SpriteAnimParamBlock_Reload(void *, int);
+
 extern void SpriteHandle_SetCornerAlpha(void *, int);
 extern void SpritePairOwner_Tick(SpritePairOwner *);
 #include "game/types/FlashFx.h"
@@ -645,7 +640,7 @@ extern void PSMTXTrans(float m[3][4], float x, float y, float z);
 extern void CObj_LoadIntoGX(clCamera *cam, ResultVec *v);
 extern void CObj_ApplyViewport(clCamera *cam, ResultVec *v);
 extern void ProcessSystemTick(int);
-extern const short lbl_806D8664[4];
+extern const short g_resultFrameAnimBase[4];
 }
 
 struct ResultDriver { char d[0x384]; ResultDriver(int a, int id, float *mtx, int b, int c, int d); };
@@ -889,7 +884,7 @@ static inline void Fade_Next(ResultFade *f) {
     if (f->step >= 13) {
         f->a.resId = 0x1ecd;
     } else {
-        f->a.resId = f->step++ + lbl_806D8664[f->half];
+        f->a.resId = f->step++ + g_resultFrameAnimBase[f->half];
     }
 }
 

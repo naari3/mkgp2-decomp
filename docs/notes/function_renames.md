@@ -310,6 +310,51 @@ ItemDisplay_Start	Start__11ItemDisplayFi
 ItemDisplay_Draw	Draw__11ItemDisplayFv
 ItemDisplay_Update	Update__11ItemDisplayFv
 NamCamImage_Draw	Draw__11NamCamImageFv
+InputCmd_DetectGesturePattern	DetectGesturePattern__8InputCmdFv
+KartInfoPanel_Draw	Draw__13KartInfoPanelFv
+KartInfoPanel_SetAlpha	SetAlpha__13KartInfoPanelFf
+KartInfoPanel_SetPos	SetPos__13KartInfoPanelFff
+KartInfoPanel_SetLayer	SetLayer__13KartInfoPanelFi
+KartInfoPanel_SetLayerAndSprite	SetLayerAndSprite__13KartInfoPanelFi
+CamView_GetFov	GetFov__7CamViewFv
+CamView_GetAspect	GetAspect__7CamViewFv
+CamView_ShiftFrustum	ShiftFrustum__7CamViewFff
+CamView_End	End__7CamViewFv
+CamView_SetupLights	SetupLights__7CamViewFv
+CamView_Begin	Begin__7CamViewFv
+TweenI_GetValue	Value__12clIntCounterFv
+TweenI_Set	Set__12clIntCounterFiis
+clCSPartsYNWindow_DrawText	DrawText__17clCSPartsYNWindowFiPCcffffffffe
+clCSPartsYNWindow_DrawSprite	DrawSprite__17clCSPartsYNWindowFiiiffffffff
+clCSPartsYNWindow_GetCursor	GetCursor__17clCSPartsYNWindowFv
+clCSPartsYNWindow_SetCursor	SetCursor__17clCSPartsYNWindowFi
+clCSPartsYNWindow_StartSlotAnim	StartSlotAnim__17clCSPartsYNWindowFi
+clCSPartsYNWindow_TickTimer	TickTimer__17clCSPartsYNWindowFv
+clCSPartsYNWindow_SetTimer	SetTimer__17clCSPartsYNWindowFi
+clFlowClass_TickConfirm	TickConfirm__11clFlowClassFv
+CharaSelect_SetupCharacterDisplay	SetupCharacterDisplay__11clFlowCharaFi
+FrameSet_SetSprite	SetFrameSprite__11clFlowCharaFiiif
+clFlowChara_HandleConfirm	HandleConfirm__11clFlowCharaFv
+FigureUnlocks_Refresh	RefreshUnlocks__9clFlowCupFi
+FigureSlot_Tick	TickSlot__9clFlowCupFi
+CupTile_StateChange	SetTileState__9clFlowCupFii
+RoundTiles_SetState	SetTileState__11clFlowRoundFii
+CSAnim_DrawTrack	DrawTrack__8clCSAnimFii
+clCSAnim_update	update__8clCSAnimFfff
+CSAnim_ResetTrack	ResetTrack__8clCSAnimFi
+CSAnim_PlayTrack	PlayTrack__8clCSAnimFi
+CSAnim_Append	Append__8clCSAnimFP8clCSAnim
+card_task_manager_create	__ct__15CardTaskManagerFUcUcUc
+CardTaskManager_Dtor	__dt__15CardTaskManagerFv
+CardTaskManager_Tick	Tick__15CardTaskManagerFv
+CardTaskManager_RenderOverlay	RenderOverlay__15CardTaskManagerFv
+SpriteAnimParamBlock_SetKey	SetKey__16SpriteAnimHandleFii
+SpriteAnimParamBlock_Reload	Reload__16SpriteAnimHandleFi
+DemoRace_Draw	Draw__8DemoRaceFv
+DemoRace_Tick	Tick__8DemoRaceFv
+ChallengeResultHud_Update	Update__9HudResSetFv
+ChallengeResultHud_AnimResult	AnimResult__9HudResSetFv
+ChallengeResultHud_AnimExtra	AnimExtra__9HudResSetFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -328,6 +373,8 @@ EnemyRunType1_CalcSteering	CalcSteering__15clEnemyRunType1Ff
 EnemyRun_BaseInit	__ct__19clEnemyRunInterfaceFiiiii
 AI_GrantItem	GrantItem__12clEnemyThinkFiUc
 AI_Collide	Collide__12clEnemyThinkFP10KartDriver
+DemoRace_Init	__ct__8DemoRaceFPvi
+DemoRace_Destroy	__dt__8DemoRaceFv
 AI_ApplyIncomingItem	ApplyIncomingItem__12clEnemyThinkFP10ItemObjecti
 AI_KartInit	__ct__12clEnemyThinkFiiii
 clFlowItemSelect_CommitSlotAnim	CommitSlotAnim__14clFlowRouletteFii
@@ -903,3 +950,14 @@ Offset- or number-style names left alone, and why:
   Mtx44_Translate and Effect_SparkSpray_PlaceChildren by address, as defined, and calls them
   through *_ByValue inline wrappers on every compiler; KartItem.cpp declares
   ItemObject_SetDirection by value on every compiler (the definition takes it by value).
+- 12-23, lane 1, car.cpp: CarObject_GetWallPoint returns its Vec3 by value
+  (`Vec3 CarObject_GetWallPoint(KartMovement *)`, same symbol; under MWCC the
+  hidden result pointer is the old first argument). The file-local PfsVec
+  struct is gone; its users take Vec3c (include/game/types/Vec3c.h).
+
+## Result screen data (12-23, lane 3)
+
+- clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
+  (where each of the six result models stops after sliding in from x 718).
+- resultscene.cpp: lbl_806D8664 -> g_resultFrameAnimBase (first resource id
+  of the 13-frame animation, per half; preloaded and stepped through).

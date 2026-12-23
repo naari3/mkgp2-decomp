@@ -36,6 +36,9 @@ typedef struct InputCmd {
     unsigned char detected;
     unsigned char pad29[3];
     int cooldown;
+#ifdef __cplusplus
+    int DetectGesturePattern();
+#endif
 } InputCmd;
 
 #endif

@@ -1,10 +1,9 @@
 #ifndef GAME_TYPES_ITEMSHOWCASE_H
 #define GAME_TYPES_ITEMSHOWCASE_H
 
-#include "game/types/ShowAnim.h"
+#include "game/types/clCSAnim.h"
 struct clCSModel;
-#include "game/types/ShowShellA.h"
-#include "game/types/ShowShellB.h"
+#include "game/types/ItemHolders.h"
 
 struct ItemShowcase {
     int timer;
@@ -13,9 +12,9 @@ struct ItemShowcase {
     bool loaded;
     float glow;
     float alpha;
-    ShowAnim *anim;
-    ShowShellA *shellA;
-    ShowShellB *shellB;
+    clCSAnim *anim;
+    TripleHolder *shellA;
+    PairHolder *shellB;
     ItemShowcase(int t);
     ~ItemShowcase();
     void Draw();

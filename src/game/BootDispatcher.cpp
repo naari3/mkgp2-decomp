@@ -20,6 +20,7 @@ extern "C" {
 void *memset(void *, int, unsigned long);
 #include "game/Debug.h"
 #include "game/Profiler.h"
+#include "game/types/CardTaskManager.h"
 void BootStateStruct_RefreshIfDue();
 unsigned int PPCMfhid0();
 void PPCMthid0(unsigned int);
@@ -55,9 +56,8 @@ void HSD_VISetBlack(int);
 void StrPcb_BeginEffect(void *, int);
 void StrPcb_DrainInputBuffer(void *);
 void SpriteHandle_InitSystem();
-int CardTaskManager_Tick(void *);
-void CardTaskManager_RenderOverlay(void *);
-void CardTaskManager_Dtor(void *, int);
+
+
 void HSD_StartRender(int);
 void HSD_EndRender();
 void SpriteHandlePool_GC();
@@ -121,7 +121,7 @@ float g_flashUpAngle;
 signed char g_flashUpAngleInit;
 unsigned char g_serviceButtonExtra;
 unsigned char g_bootStatsOverlay;
-void *g_cardTaskManager;
+CardTaskManager *g_cardTaskManager;
 unsigned char g_serviceEnable;
 unsigned char vblank_flag;
 unsigned char g_serviceLatchAux96;
@@ -349,7 +349,7 @@ static inline void Shutdown()
     GXDrawDone();
     PcbComm_Shutdown();
     FreeMediaBuffers();
-    CardTaskManager_Dtor(g_cardTaskManager,1);
+    delete g_cardTaskManager;
     g_cardTaskManager=0;
     Sci2Card_Shutdown();
     ClSound_Shutdown();
@@ -591,18 +591,18 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     } else g_bootDeviceCheck=1;
     SpriteHandle_InitSystem();
     if (g_bootDeviceCheck==1) {
-        int card=1, other=1;
+        unsigned char card=1, other=1;
         if (!g_serviceEnable || g_serviceValue==1) card=0;
         if (!vblank_flag || g_vblankValue==1) other=0;
-        g_cardTaskManager=new BootCardManager(g_backupData.steeringPower!=0,card,other);
-        int state=CardTaskManager_Tick(g_cardTaskManager);
+        g_cardTaskManager=new CardTaskManager(g_backupData.steeringPower!=0,card,other);
+        int state=g_cardTaskManager->Tick();
         while (state==2) {
             Frame_Begin();
-            CardTaskManager_RenderOverlay(g_cardTaskManager);
+            g_cardTaskManager->RenderOverlay();
             Frame_PostDraw_BackupBuffer();
             Frame_PostDrawOverlay();
             Frame_UpdatePerFrameState();
-            state=CardTaskManager_Tick(g_cardTaskManager);
+            state=g_cardTaskManager->Tick();
             if (ServiceButton_Handler()==1) {
                 DebugPrintf("wakeup:: jump to test mode\n");
                 state=3;
@@ -610,7 +610,7 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         }
         if (state==3) Game_Shutdown();
     }
-    CardTaskManager_Dtor(g_cardTaskManager,1);
+    delete g_cardTaskManager;
     g_cardTaskManager=0;
     SpriteHandle_ResetAll();
     DebugPrintf("dvd location adrs %08x\n",DVDGetFSTLocation());

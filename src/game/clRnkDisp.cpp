@@ -66,7 +66,7 @@ void clRnkDisp::Update() {
         if(scale.p->Done() && 1.0f==Tween_GetValue(scale.p)) state=3;
         break;
     case 7:
-        if(--countdown==0) { state=3; TweenI_Set(alpha.p,0,255,2); }
+        if(--countdown==0) { state=3; alpha.p->Set(0,255,2); }
         break;
     case 4:
         if(scale.p->Done()) {
@@ -102,7 +102,7 @@ void clRnkDisp::Update() {
     int active=0;
     resource=position+0xB23;
     if(resource) {
-        SpriteHandle_SetCornerAlpha(sprites[1],(unsigned char)TweenI_GetValue(alpha.p));
+        SpriteHandle_SetCornerAlpha(sprites[1],(unsigned char)alpha.p->Value());
         float x=sRankPos[0]-offset;
         float y=sRankPos[1];
         active=1;
@@ -124,9 +124,9 @@ void clRnkDisp::Update() {
     }
     alpha.p->Step();
     if(alpha.p->Done()) {
-        unsigned char value=(unsigned char)TweenI_GetValue(alpha.p);
-        if(value==255) TweenI_Set(alpha.p,255,0,2);
-        else if(value==0) TweenI_Set(alpha.p,0,0,1);
+        unsigned char value=(unsigned char)alpha.p->Value();
+        if(value==255) alpha.p->Set(255,0,2);
+        else if(value==0) alpha.p->Set(0,0,1);
     }
 }
 

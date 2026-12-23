@@ -18,19 +18,18 @@ const unsigned int kConfettiColors[6] = {
 };
 extern float g_randTable64[];
 extern float g_randTable48[];
-extern void *OrthoCam_GetView(void);
+#include "game/OrthoCam.h"
 extern void *PreviewLight_Get(void);
-extern unsigned char CamView_Begin(void *rt);
+
 extern void PreviewLight_Apply(void *rt);
-extern void CamView_SetupLights(void *rt);
+
 extern void PreviewLight_Deactivate(void *rt);
-extern void CamView_End(void *rt);
+
 extern void OrthoCam_Release(void);
 extern void PreviewLight_Release(void);
 extern int OrthoCam_Acquire(void);
 extern int PreviewLight_Acquire(void);
-extern float CamView_GetFov(void *rt);
-extern float CamView_GetAspect(void *rt);
+
 extern void HSD_StateSetCullMode(int mode);
 extern void HSD_StateInitDirect(int a, int b);
 extern void *HSD_CObjGetCurrent(void);
@@ -81,11 +80,11 @@ void ConfettiField::Draw() {
     if (PreviewLight_Get() == 0) {
         return;
     }
-    if (!CamView_Begin(OrthoCam_GetView())) {
+    if (!OrthoCam_GetView()->Begin()) {
         return;
     }
     PreviewLight_Apply(PreviewLight_Get());
-    CamView_SetupLights(OrthoCam_GetView());
+    OrthoCam_GetView()->SetupLights();
     HSD_StateSetCullMode(0);
     HSD_StateInitDirect(0, 0x40000002);
     HSD_CObjGetViewingMtx(HSD_CObjGetCurrent(), view);
@@ -107,7 +106,7 @@ void ConfettiField::Draw() {
         }
     }
     PreviewLight_Deactivate(PreviewLight_Get());
-    CamView_End(OrthoCam_GetView());
+    OrthoCam_GetView()->End();
 }
 
 void ConfettiField::Update() {
@@ -126,7 +125,7 @@ void ConfettiField::Update() {
     float range;
     float r;
     int i;
-    void *rt;
+    CamView *rt;
 
     if (OrthoCam_GetView() == 0) {
         return;
@@ -135,8 +134,8 @@ void ConfettiField::Update() {
         return;
     }
     rt = OrthoCam_GetView();
-    aspect = CamView_GetAspect(rt);
-    t = tan(0.5f * CamView_GetFov(rt));
+    aspect = rt->GetAspect();
+    t = tan(0.5f * rt->GetFov());
     if (timer != 0) {
         timer--;
     }

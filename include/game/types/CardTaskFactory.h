@@ -4,7 +4,7 @@
 namespace nsWakeup { struct clInterface; }
 
 /* g_cardTaskFactories entry: the task constructor and the name
- * CardTaskManager_RenderOverlay prints. */
+ * CardTaskManager::RenderOverlay prints. */
 typedef struct CardTaskFactory CardTaskFactory;
 struct CardTaskFactory {
     /* 0x000 */ nsWakeup::clInterface *(*create)(void);
