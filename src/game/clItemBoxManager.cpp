@@ -6,6 +6,7 @@
  * The constructor is not inline. The compiler inlines it into
  * clItemBoxManager_GetOrCreate and the linker drops the copy, but that
  * copy is what places the two list destructors behind ~clItemBoxManager. */
+#include "game/mapeffect/clItemboxCheck.h"
 #include <list>
 #include "game/ItemBoxSpawn.h"
 #include "game/types/size_t.h"
@@ -24,8 +25,6 @@ void clItemBoxManager_Bind(int index);
 void clItemBoxManager_UnbindCurrent(void);
 void clItemBoxManager_TeardownAssets(void);
 void clItemBoxManager_LoadAssets(void);
-void clItemboxCheck_Destroy(void);
-void clItemboxCheck_Create(void *table);
 }
 #include "game/types/ScopedTimer.h"
 
