@@ -6834,3 +6834,46 @@ or `-O4,s`. So the difference is the compiler generation, not inlining or
 types: the function was built by an older compiler, as a unit of its own, and
 PlayerDataCard.cpp + PlayerData_AllCupsCleared3rd.c + PlayerData.cpp are not
 joined.
+
+## Tricks without a mark, and hand-unrolled loops (lane 1, 12-23)
+
+`python3 tools/odd_scan.py src/game include/game` counts rarely-natural
+constructs (one-step loops, `do { } while (0)`, `(void)`, `x = x`, `+ 0`,
+`volatile`, `register`, pointer/integer round trips, per-function optimizer
+pragmas, PowerPC intrinsics) and splits them by whether a `fakematch`
+comment sits from 12 lines before to 4 lines after; `--list KIND` prints them.
+
+What the first pass did:
+- Per-function `#pragma opt_*` / `optimization_level`: 23 unmarked sites
+  outside other lanes' units were each built without their pragma. One was
+  not needed (resultscene clStaffrollTask::Update, removed); the other 19
+  now carry `fakematch (pragma)`. A pragma for a whole file
+  (CollisionFile.cpp, ItemSelectAllowed.c) is left as a plausible build
+  flag. Still unmarked on purpose: `on`/`reset` lines, `inline_max_size`,
+  `optimize_for_size`, other lanes' units and pc-patched files.
+- `volatile`: most unmarked hits are the MSL sqrtf idiom
+  (`volatile float y;` after `__frsqrte`), extern hardware/OS globals and
+  `*(volatile u32 *)0x800000F8` bus-clock reads; those are natural. The
+  tricks (car.cpp's bit-reference proxies, timer record, CSE-defeating read,
+  velocity spill; Terrain's offsetX view; clActionDelay::Step's out) now
+  carry marks.
+- `__rlwimi(0xFFFFFF00, a, 0, 24, 31)`: plain `0xFFFFFF00 | (a & 0xFF)`
+  matches in KartInfoPanel and clCSSceneAccolade; NamCamFlow still needs the
+  intrinsic (marked); FlowPanel (lane 2) and ChoicePanelInline.h (fable
+  thread) untouched.
+- One-step loops over a one-entry array (clCSSceneGetRace, clFlowRoulette)
+  and over one peer (PCBCheck) read as the original's constant-count loops;
+  left alone. RaceVoice's `do { } while (0)` lines are expanded macros in a
+  pc-patched file.
+- Hand-unrolled runs (a scanner for 3 or more consecutive lines
+  equal but for a counting index; 536 runs, mostly x/y/z or 4x4 maths kept
+  as written): runs of 4 or more were rewritten as loops one at a time and
+  built. 16 runs of 5-32 stores and 20 of 4 (item/effect timer ticks,
+  pointer clears) became loops; 16 four-store colour writes were the
+  inline ResCtrl::SetColor written out and now call it. clEnemyThink's scale
+  diagonal (`m[i][i] = 1.2f` for i < 3) removed a mark the same way.
+- Pitfall: comparing only `.text` disassembly misses extab changes; a loop
+  in clCGameKP's constructor matched the text but changed the extab (and
+  moved RaceScene_RenderFrame), so always finish with the full DOL build.
+- Not loops after all (worse as a loop): PlayStats copies, PreloadItemResources
+  opens, clFlowFigure/clFlowFigureBT, clFlowKart_Init destroys, clCGameDN.
