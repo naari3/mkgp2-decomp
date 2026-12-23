@@ -663,6 +663,8 @@ typedef struct CarObjInputAIView {
 #include "game/types/Vec3.h"
 #pragma cplusplus on
 #include "game/KartMovement.h"
+#include "game/types/KartDriver.h"
+#include "game/ItemEffectBusPrivate.h"
 #pragma cplusplus reset
 #include "game/types/SpeedTable.h"
 
@@ -697,10 +699,6 @@ typedef struct ItemStateBlock {
 } ItemStateBlock;
 
 /* driver-side state view consumed by ItemEffect_TryStartByCategory */
-typedef struct DriverStateView {
-    char pad_0x0[0x1f8];
-    int state1f8;                      /* 0x1f8 */
-} DriverStateView;
 
 /* item category tables inside the sSpeedCurves rodata blob
  * (+0x1b9c stride 0x14 x26, +0x1da4 stride 0x18 x11, +0x1eac stride 0xc x9,
@@ -781,25 +779,7 @@ typedef struct ItemEffectTable {
 } ItemEffectTable;
 
 /* item effect bus with the u64 flag word exposed (flags @ +0x10) */
-typedef struct ItemBusFlagsView {
-    char pad_0x0[0x10];
-    unsigned long long flags;          /* 0x10 */
-    char pad_0x18[0x10];
-    float timer28;                     /* 0x28 (ItemEffectBus.timer28) */
-} ItemBusFlagsView;
 
-typedef struct KartDriverBusView {
-    char pad_0x0[0x1b4];
-    int boostTicks1b4;                 /* 0x1b4 */
-    char pad_0x1b8[0x84];
-    int syncTarget23c;                 /* 0x23c */
-    char pad_0x240[0x78];
-    unsigned char deathState2b8;       /* 0x2b8 */
-    char pad_0x2b9[0x13];
-    int coins2cc;                      /* 0x2cc */
-    char pad_0x2d0[0x34];
-    ItemBusFlagsView *itemBus;         /* 0x304 */
-} KartDriverBusView;
 
 typedef struct ItemSecondaryLane ItemSecondaryLane;
 
@@ -811,7 +791,7 @@ typedef struct KartItemOpsView {
     char pad_0x21[0x3];
     void *soundCtrl;                   /* 0x24 */
     KartMovement *movement;   /* 0x28 */
-    KartDriverBusView *ownerDriver;    /* 0x2c */
+    KartDriver *ownerDriver;    /* 0x2c */
     void *input30;                     /* 0x30 */
     void *effectObj;                   /* 0x34 */
     void *billboard;                   /* 0x38 */
@@ -1038,10 +1018,6 @@ typedef struct ProjFxEntry {
 
 
 /* item bus view exposing the trap scale slot at +0x28 */
-typedef struct ItemBusTrapView {
-    char pad_0x0[0x28];
-    float trapScale28;  /* 0x28 */
-} ItemBusTrapView;
 
 /* --- views for KartItem_OnKartHit --- */
 
@@ -1065,25 +1041,10 @@ struct HitDispatcher {
     HitDispatcherVt *vt;    /* 0x0 */
 };
 
-struct KartDriverHitView;
+struct KartDriver;
 
 /* item bus view with the last-victim slot at +0x8 exposed */
-typedef struct OnHitBusView {
-    char pad_0x0[0x8];
-    struct KartDriverHitView *lastVictim;   /* 0x8 */
-    char pad_0xc[0x4];
-    unsigned long long flags;               /* 0x10 */
-} OnHitBusView;
 
-typedef struct KartDriverHitView {
-    char pad_0x0[0x1f4];
-    int state1f4;               /* 0x1f4 */
-    char pad_0x1f8[0xd4];
-    int coins2cc;               /* 0x2cc */
-    char pad_0x2d0[0x34];
-    OnHitBusView *itemBus;      /* 0x304 */
-    HitDispatcher *dispatcher;  /* 0x308 */
-} KartDriverHitView;
 
 typedef struct KartItemHit KartItemHit;
 typedef struct KartItemHitVt {
@@ -1097,7 +1058,7 @@ struct KartItemHit {
     char pad_0x14[0x10];
     void *soundCtrl;                    /* 0x24 */
     KartMovement *movement;    /* 0x28 */
-    KartDriverHitView *ownerDriver;     /* 0x2c */
+    KartDriver *ownerDriver;     /* 0x2c */
     char pad_0x30[0x94];
     int hitTimerC4;                     /* 0xc4 */
     int coinSnapC8;                     /* 0xc8 */
@@ -1118,7 +1079,7 @@ typedef struct KartItemTickView {
     char pad_0x21[0x3];
     void *soundCtrl;                /* 0x24 */
     KartMovement *movement; /* 0x28 */
-    KartDriverBusView *ownerDriver; /* 0x2c */
+    KartDriver *ownerDriver; /* 0x2c */
     char pad_0x30[0x4];
     void *effectObj;                /* 0x34 */
     char pad_0x38[0x4];
@@ -1199,12 +1160,12 @@ static inline unsigned char Flags_Test(unsigned long long flags, unsigned long l
     return result;
 }
 
-static inline unsigned char ItemBus_TestFlags(ItemBusFlagsView *bus, unsigned long long mask) {
-    return Flags_Test(bus->flags, mask);
+static inline unsigned char ItemBus_TestFlags(ItemEffectBus *bus, unsigned long long mask) {
+    return Flags_Test(bus->mask, mask);
 }
 
 /* --- forward decls --- */
-unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriverHitView *victim);
+unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriver *victim);
 int CarObject_HandleObstacleHit(KartItemOpsView *self, ObstacleHitEvent *evt);
 void KartItem_PlaySE_0x09(KartItemHitSEView *self);
 typedef struct KartItemOpsView KartItemOpsView;
@@ -1519,7 +1480,7 @@ C_REGION_END
 #pragma cplusplus on
 #pragma cplusplus off
 C_REGION_BEGIN
-void KartMovement_UpdateBoostVisualBlend(KartDriverBusView *drv, KartMovement *mv, float *outA, float *outB, int *counter);
+void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovement *mv, float *outA, float *outB, int *counter);
 
 /* --- extern decls: extab symbolic refs (dtors / typeids) --- */
 extern void __dt__11ScopedTimerFv();
@@ -1596,11 +1557,11 @@ struct OnHitSelfCpp {
     virtual void applyEffect(OnHitEvent *ev, int param);    /* vtable +0x34 */
 };
 static inline void OnHit_Sub3(float *o, float x, float y, float z, const float *q) { o[0] = x - q[12]; o[1] = y - q[13]; o[2] = z - q[14]; }
-static inline unsigned char OnHit_Test(OnHitBusView *bus, unsigned long long mask) {
-    return Flags_Test(bus->flags, mask);
+static inline unsigned char OnHit_Test(ItemEffectBus *bus, unsigned long long mask) {
+    return Flags_Test(bus->mask, mask);
 }
 #pragma exceptions off
-extern "C" unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriverHitView *victim) { /* 0x8004A238 size:0x680 */
+extern "C" unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriver *victim) { /* 0x8004A238 size:0x680 */
     /* The three float blocks are separate locals written through pointer
      * locals: a local whose address is only held by a pointer keeps its
      * stores (as plain arrays the unread copy slots disappear) and those
@@ -1613,7 +1574,7 @@ extern "C" unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriverHitView
     float *pB = mB;
     float *pd = d;
     OnHitEvent ev;              /* sp+0x94 */
-    OnHitBusView *bus;          /* r25 */
+    ItemEffectBus *bus;          /* r25 */
     unsigned char fresh;        /* r26 */
     KartRootMtxView *rm;        /* r29 */
     unsigned char b28;          /* r28 */
@@ -1621,8 +1582,8 @@ extern "C" unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriverHitView
     unsigned char b26;          /* r26 (reuse) */
     unsigned char b25;          /* r25 (reuse) */
     unsigned char ok;
-    KartDriverHitView *drv;
-    KartDriverHitView *drv2;
+    KartDriver *drv;
+    KartDriver *drv2;
     unsigned long long vf;
     float mx;
     float my;
@@ -1641,7 +1602,7 @@ extern "C" unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriverHitView
         }
         rm = (KartRootMtxView *)KartDriver_GetKartRootMtx(victim);
         drv = self->ownerDriver;
-        if ((drv->itemBus->flags & 0x30000000ULL) == 0) {
+        if ((drv->itemBus->mask & 0x30000000ULL) == 0) {
             float *t;
             int i;
 
@@ -1661,8 +1622,8 @@ extern "C" unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriverHitView
             }
         }
         fresh = 0;
-        if (bus->lastVictim == 0) {
-            if ((self->ownerDriver->itemBus->flags & 0x30000000ULL) == 0) {
+        if (bus->nextTarget == 0) {
+            if ((self->ownerDriver->itemBus->mask & 0x30000000ULL) == 0) {
                 SoundObj_PlaySE_Direct(self->soundCtrl, 0x58);
                 SoundObj_PlaySE(self->soundCtrl, 0x11);
                 RaceVoice_SetRivalPair((struct KartDriver *)self->ownerDriver, (struct KartDriver *)victim);
@@ -1681,20 +1642,20 @@ extern "C" unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriverHitView
             }
             self->hitTimerC4 = 0x3c;
         }
-        bus->lastVictim = victim;
+        bus->nextTarget = victim;
         if (fresh == 1) {
             if (self->coinPenaltyFD != 0) {
                 if (self->raceScore10 != 4) {
                     CoinSystem_RemoveCoins(self->ownerDriver, 1);
                 } else {
-                    KartDriverHitView *d2 = self->ownerDriver;
-                    int n = d2->coins2cc - 1;
+                    KartDriver *d2 = self->ownerDriver;
+                    int n = d2->coins - 1;
                     if (n < 0) {
                         n = 0;
                     }
-                    d2->coins2cc = n;
+                    d2->coins = n;
                 }
-                self->coinSnapC8 = self->ownerDriver->coins2cc;
+                self->coinSnapC8 = self->ownerDriver->coins;
             }
         }
         KartItem_ApplyImpactImpulseAndRumble((KartItemOpsView *)self, 1, rm->posX, rm->posY, rm->posZ);
@@ -1706,10 +1667,10 @@ extern "C" unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriverHitView
          * first test can be plain); the victim's flags load once (vf).
          * natural: unknown, four plain tests share both loads. */
         drv2 = self->ownerDriver;
-        b28 = Flags_Test(drv2->itemBus->flags, 0x20000000ULL);
-        vf = victim->itemBus->flags;
+        b28 = Flags_Test(drv2->itemBus->mask, 0x20000000ULL);
+        vf = victim->itemBus->mask;
         b27 = Flags_Test(vf, 0x20000000ULL);
-        b26 = Flags_Test((*(OnHitBusView * volatile *)&drv2->itemBus)->flags, 0x10000000ULL);
+        b26 = Flags_Test((*(ItemEffectBus * volatile *)&drv2->itemBus)->mask, 0x10000000ULL);
         b25 = Flags_Test(vf, 0x10000000ULL);
         memset(&ev, 0, 0x1ec);
         {
@@ -1738,23 +1699,23 @@ extern "C" unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriverHitView
             ev.posZ = mz;
         }
         if (b28 == 1 && b27 == 0) {
-            if (victim->state1f4 >= 0 && victim->state1f4 <= 3) {
+            if (victim->slot >= 0 && victim->slot <= 3) {
                 ev.kind = 2;
-                ((OnHitDispatcherCpp *)victim->dispatcher)->onHitEvent(&ev, 0x122);
+                ((OnHitDispatcherCpp *)victim->hitReaction)->onHitEvent(&ev, 0x122);
             } else {
                 ev.kind = 0x3d;
-                ((OnHitDispatcherCpp *)victim->dispatcher)->onHitEvent(&ev, -1);
+                ((OnHitDispatcherCpp *)victim->hitReaction)->onHitEvent(&ev, -1);
             }
         } else if (b28 == 0 && b27 == 1) {
             ev.kind = 2;
             ((OnHitSelfCpp *)self)->applyEffect(&ev, -1);
         } else if (b26 == 1 && b25 == 0) {
-            if (victim->state1f4 >= 0 && victim->state1f4 <= 3) {
+            if (victim->slot >= 0 && victim->slot <= 3) {
                 ev.kind = 2;
-                ((OnHitDispatcherCpp *)victim->dispatcher)->onHitEvent(&ev, 0x123);
+                ((OnHitDispatcherCpp *)victim->hitReaction)->onHitEvent(&ev, 0x123);
             } else {
                 ev.kind = 0x3d;
-                ((OnHitDispatcherCpp *)victim->dispatcher)->onHitEvent(&ev, -1);
+                ((OnHitDispatcherCpp *)victim->hitReaction)->onHitEvent(&ev, -1);
             }
         } else if (b26 == 0 && b25 == 1) {
             ev.kind = 2;
@@ -1971,7 +1932,7 @@ void clCarObject::PlayHitSE(KartDriver *victim, int channel) { /* 0x8004A8B8 siz
 #define self ((KartItemOpsView *)this)
 unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg) { /* 0x8004A918 size:0x510 CarObject_OnItemHit */
     int id;
-    ItemBusFlagsView *bus;
+    ItemEffectBus *bus;
     unsigned int i;
     KartItemOpsView *owner;
     void *effectState;
@@ -1985,7 +1946,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     int itemId;
     unsigned char blocked;
     ItemEffectTable *tbl2;
-    KartDriverBusView *drv;
+    KartDriver *drv;
     KartMovement *mv;
     float spd;
     float ref;
@@ -2018,7 +1979,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     if (!ItemEffectBus_ArmTornadoAndQuery(bus, id)) {
         if (self->perfectGateB1 == 1) {
             /* class-1 recipe: explicit ==0 compare, then=0 / else=1 arm order */
-            if ((bus->flags & 0x40ULL) == 0) {
+            if ((bus->mask & 0x40ULL) == 0) {
                 b = 0;
             } else {
                 b = 1;
@@ -2088,13 +2049,13 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
                 CoinSystem_RemoveCoins(self->ownerDriver, 1);
             } else {
                 drv = self->ownerDriver;
-                t = drv->coins2cc - 1;
+                t = drv->coins - 1;
                 if (t < 0) {
                     t = 0;
                 }
-                drv->coins2cc = t;
+                drv->coins = t;
             }
-            self->coinCountC8 = self->ownerDriver->coins2cc;
+            self->coinCountC8 = self->ownerDriver->coins;
         }
         self->aiTimerD0 = 0x2d;
         mv = self->movement;
@@ -2139,13 +2100,13 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
                 CoinSystem_RemoveCoins(self->ownerDriver, 1);
             } else {
                 drv = self->ownerDriver;
-                t = drv->coins2cc - 1;
+                t = drv->coins - 1;
                 if (t < 0) {
                     t = 0;
                 }
-                drv->coins2cc = t;
+                drv->coins = t;
             }
-            self->coinCountC8 = self->ownerDriver->coins2cc;
+            self->coinCountC8 = self->ownerDriver->coins;
         }
         return 1;
     default:
@@ -2161,13 +2122,13 @@ int CarObject_HandleObstacleHit(KartItemOpsView *self, ObstacleHitEvent *evt) { 
     KartItemOpsView *owner;
     void *effectState;
     void *mediaReq;
-    ItemBusFlagsView *bus;
+    ItemEffectBus *bus;
     ItemEffectTable *tbl;
     ItemSecondaryLane *sec;
     ItemLaneCursor *cursor;
     int itemId;
     ItemEffectTable *tbl2;
-    KartDriverBusView *drv;
+    KartDriver *drv;
     int t;
     int arg5;
     ObstacleHitEvent copy;
@@ -2248,13 +2209,13 @@ int CarObject_HandleObstacleHit(KartItemOpsView *self, ObstacleHitEvent *evt) { 
                 CoinSystem_RemoveCoins(self->ownerDriver, 1);
             } else {
                 drv = self->ownerDriver;
-                t = drv->coins2cc - 1;
+                t = drv->coins - 1;
                 if (t < 0) {
                     t = 0;
                 }
-                drv->coins2cc = t;
+                drv->coins = t;
             }
-            self->coinCountC8 = self->ownerDriver->coins2cc;
+            self->coinCountC8 = self->ownerDriver->coins;
         }
         return 1;
     default:
@@ -2288,7 +2249,7 @@ int KartItem_ApplyImpactReflectAndDampVelocity(KartItemOpsView *self, float *ox,
     KartMovement *mv;
     void *stats;
     float sq;
-    if (self->ownerDriver->deathState2b8 == 1) {
+    if (self->ownerDriver->goalReached == 1) {
         return 0;
     }
     if ((unsigned char)KartItem_IsReflectItem(self) == 0) {
@@ -2431,7 +2392,7 @@ void KartItem_ApplyImpactImpulseAndRumble(KartItemOpsView *self, int mode, float
         d[1] *= inv;
         d[2] *= inv;
     }
-    if (!(self->ownerDriver->itemBus->flags & 0x10000000ULL) || !(unsigned char)mode) {
+    if (!(self->ownerDriver->itemBus->mask & 0x10000000ULL) || !(unsigned char)mode) {
         float s = lbl_806D273C * len;
         d[0] *= s;
         d[1] *= s;
@@ -2440,7 +2401,7 @@ void KartItem_ApplyImpactImpulseAndRumble(KartItemOpsView *self, int mode, float
         len = lbl_806D2740 - len;
         if (len < lbl_806D26EC) len = 1.0f;
         len *= lbl_806D273C;
-    } else if (ItemBus_TestFlags((ItemBusFlagsView *)self->ownerDriver->itemBus, 0x10000000ULL) == 1) {
+    } else if (ItemBus_TestFlags((ItemEffectBus *)self->ownerDriver->itemBus, 0x10000000ULL) == 1) {
         len = lbl_806D2740 - len;
         if (len < lbl_806D26EC) len = 1.0f;
         len *= lbl_806D273C;
@@ -2772,7 +2733,7 @@ void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
         }
     }
     b = 0;
-    if ((self->ownerDriver->itemBus->flags & 0x30ULL) == 0) {
+    if ((self->ownerDriver->itemBus->mask & 0x30ULL) == 0) {
         b = 0;
     } else {
         b = 1;
@@ -2800,7 +2761,7 @@ typedef struct PfsKartView {
     char pad_0x21[0x3];
     void *soundCtrl;            /* 0x24 */
     KartMovement *movement;  /* 0x28 */
-    KartDriverBusView *ownerDriver; /* 0x2c */
+    KartDriver *ownerDriver; /* 0x2c */
     char pad_0x30[0x4];
     void *effectObj;            /* 0x34 */
     char pad_0x38[0x4];
@@ -2878,7 +2839,7 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
     unsigned int modeB;         /* sp+0x10: mov->mode2c8 snapshot */
     unsigned int *pmA = &modeA;
     unsigned int *pmB = &modeB;
-    KartDriverBusView *drv;
+    KartDriver *drv;
     ItemSecondaryLane *sl;
     void *t;
     float fwdSpeed;
@@ -2945,7 +2906,7 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
     }
     if (self->movement->hit == 1) {
         if (self->timerC0 <= 0) {
-            if ((self->ownerDriver->itemBus->flags & 0x30000000ULL) == 0) {
+            if ((self->ownerDriver->itemBus->mask & 0x30000000ULL) == 0) {
                 CarObject_GetWallPoint(&v304, (CarObjAux304View *)self->movement);
                 *(Vec3 *)&v_pos = v304;
                 SoundObj_PlaySE(self->soundCtrl, 0x11);
@@ -3001,13 +2962,13 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
                     if (self->raceScore10 != 4) {
                         CoinSystem_RemoveCoins(self->ownerDriver, 1);
                     } else {
-                        int n = self->ownerDriver->coins2cc - 1;
+                        int n = self->ownerDriver->coins - 1;
                         if (n < 0) {
                             n = 0;
                         }
-                        self->ownerDriver->coins2cc = n;
+                        self->ownerDriver->coins = n;
                     }
-                    self->coinCountC8 = self->ownerDriver->coins2cc;
+                    self->coinCountC8 = self->ownerDriver->coins;
                 }
                 RaceVoice_MarkAnnounced((KartDriver *)self->ownerDriver);
                 if ((t = g_rankLog) == 0) {
@@ -3020,7 +2981,7 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
             }
             {
                 unsigned char b;
-                if ((self->ownerDriver->itemBus->flags & 0x10000000ULL) == 0) {
+                if ((self->ownerDriver->itemBus->mask & 0x10000000ULL) == 0) {
                     b = 0;
                 } else {
                     b = 1;
@@ -3113,7 +3074,7 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
                 }
             }
         } else {
-            if ((self->ownerDriver->itemBus->flags & 0x40ULL) == 0) {
+            if ((self->ownerDriver->itemBus->mask & 0x40ULL) == 0) {
                 ItemEffectBus_OrMask(self->ownerDriver->itemBus, 0x40ULL);
                 SoundObj_PlaySE(self->soundCtrl, 2);
             }
@@ -3156,7 +3117,7 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
 C_REGION_BEGIN
 
 void CarObject_UpdateCoinSpeedBonus(KartItemOpsView *self) { /* 0x8004CF64 size:0x244 */
-    ItemBusFlagsView *bus;
+    ItemEffectBus *bus;
     float outA;
     float outB;
     float bonus;
@@ -3194,18 +3155,18 @@ void CarObject_UpdateCoinSpeedBonus(KartItemOpsView *self) { /* 0x8004CF64 size:
     if (self->coinBonusEnabledFE == 1) {
         self->movement->coinBonus = self->smoothBonusCC;
     }
-    if (self->prevSyncF0 != self->ownerDriver->syncTarget23c) {
-        if (self->prevSyncF0 < self->ownerDriver->syncTarget23c) {
+    if (self->prevSyncF0 != self->ownerDriver->rank) {
+        if (self->prevSyncF0 < self->ownerDriver->rank) {
             ItemEffectBus_OrMask(bus, 0x80000000ULL);
         } else {
             ItemEffectBus_ClearMask(bus, 0x80000000ULL);
         }
-        self->prevSyncF0 = self->ownerDriver->syncTarget23c;
+        self->prevSyncF0 = self->ownerDriver->rank;
     } else {
         ItemEffectBus_ClearMask(bus, 0x80000000ULL);
     }
     /* class-1 recipe: explicit ==0 compare, then=0 / else=1 arm order */
-    if ((bus->flags & 0x800000ULL) == 0) {
+    if ((bus->mask & 0x800000ULL) == 0) {
         b = 0;
     } else {
         b = 1;
@@ -3293,20 +3254,13 @@ extern "C" void CarObject_ProcessWarpAndDash(CarObjWarpView *self) { /* 0x8004D1
 C_REGION_BEGIN
 
 /* --- struct views for CarObject_MainUpdate --- */
-#include "game/types/ItemEffectBusView.h"
 
-typedef struct KartDriverAuxView {
-    char pad_0x0[0x2cc];
-    int coinCount;                   /* 0x2cc */
-    char pad_0x2d0[0x34];
-    ItemEffectBusView *bus;          /* 0x304 */
-} KartDriverAuxView;
 
 typedef struct KartItemObjView {
     char pad_0x0[0x24];
     void *soundCtrl;                 /* 0x24 */
     char pad_0x28[0x4];
-    KartDriverAuxView *driver;       /* 0x2c */
+    KartDriver *driver;       /* 0x2c */
     char pad_0x30[0x4];
     void *kartBody;                  /* 0x34 */
     void *billboard;                 /* 0x38 */
@@ -3349,7 +3303,7 @@ typedef struct CarObjMainView {
     char pad_0x21[0x3];
     void *soundCtrl;                 /* 0x24 */
     KartMovementMtxView *movement;   /* 0x28 */
-    KartDriverAuxView *renderObj;    /* 0x2c */
+    KartDriver *renderObj;    /* 0x2c */
     void *inputCmd;                  /* 0x30 */
     void *kartBody;                  /* 0x34 */
     char pad_0x38[0x8];
@@ -3394,7 +3348,7 @@ static inline void CmuSlotTick(CarObjSlotView *slot) {
         switch (id) {
         case 0x9b: {
             unsigned char hit;
-            if ((slot->obj->driver->bus->flags & 0x0400000000000000ULL) == 0) {
+            if ((slot->obj->driver->itemBus->mask & 0x0400000000000000ULL) == 0) {
                 hit = expired;
             } else {
                 hit = 1;
@@ -3409,7 +3363,7 @@ static inline void CmuSlotTick(CarObjSlotView *slot) {
             if (id >= 0) {
                 TornadoEffect_ApplyItemVisual_Primary(slot->obj->kartBody, id);
                 KartItemAudio_StopSEByItemId(slot->obj->soundCtrl, slot->itemId);
-                ItemEffectBus_ApplyItemEventClear(slot->obj->driver->bus, slot->itemId);
+                ItemEffectBus_ApplyItemEventClear(slot->obj->driver->itemBus, slot->itemId);
                 slot->itemId = -1;
                 slot->timer = 0.0f;
             }
@@ -3528,15 +3482,15 @@ static inline void CmuMainBody(CarObjMainView *self, void *arg) {
     int state;
     CarObjGuardView *guard;
     CarObjSlotView *slot;
-    ItemEffectBusView *bus;
+    ItemEffectBus *bus;
 
-    bus = self->renderObj->bus;
+    bus = self->renderObj->itemBus;
     ItemEffectBus_SnapshotAndFullReset(bus);
     CarObject_ProcessWarpAndDash((CarObjWarpView *)self);
-    if (self->coinCount < self->renderObj->coinCount) {
+    if (self->coinCount < self->renderObj->coins) {
         TornadoEffect_StartWarpTransit(self->kartBody);
     }
-    self->coinCount = self->renderObj->coinCount;
+    self->coinCount = self->renderObj->coins;
     self->spd0 = EffectSpeed_TickAndGet(self->effSpeedA);
     self->spd0 = Saturate_Double(self->spd0, -1.0f, 1.0f);
     EffectSpeed_TickTimer(self->effSpeedB);
@@ -3568,7 +3522,7 @@ static inline void CmuMainBody(CarObjMainView *self, void *arg) {
                 obj = guard->obj;
                 TornadoEffect_ApplyItemVisual_Primary(obj->kartBody, id);
                 KartItemAudio_StopSEByItemId(obj->soundCtrl, id);
-                ItemEffectBus_ApplyItemEventClear(obj->driver->bus, id);
+                ItemEffectBus_ApplyItemEventClear(obj->driver->itemBus, id);
                 guard->itemId = -1;
             }
         }
@@ -3604,7 +3558,7 @@ static inline void CmuMainBody(CarObjMainView *self, void *arg) {
             if (sl2->itemId >= 0) {
                 TornadoEffect_ApplyItemVisual_Primary(sl2->obj->kartBody, sl2->itemId);
                 KartItemAudio_StopSEByItemId(sl2->obj->soundCtrl, sl2->itemId);
-                ItemEffectBus_ApplyItemEventClear(sl2->obj->driver->bus, sl2->itemId);
+                ItemEffectBus_ApplyItemEventClear(sl2->obj->driver->itemBus, sl2->itemId);
                 sl2->itemId = -1;
                 sl2->timer = 0.0f;
             }
@@ -3667,7 +3621,7 @@ static inline void CmuMainBody(CarObjMainView *self, void *arg) {
     InputCmd_TickAndDetectAndClear(self->inputCmd);
     if (self->gateA8 == 1) {
         if (InputCmd_GetDetectedFlag(self->inputCmd) == 1) {
-            if ((self->renderObj->bus->flags & 0x0000000000800000ULL) == 0) {
+            if ((self->renderObj->itemBus->mask & 0x0000000000800000ULL) == 0) {
                 SoundObj_PlaySE(self->soundCtrl, 1);
                 if (KartMovement_TryJump(self->movement, 1.0f) != 0) {
                     void *t = SINGLETON_INSTANCE(g_rankLog); /* title stats singleton */
@@ -4072,7 +4026,7 @@ static inline float KartItem_CalcKeySpeedFromTable(KartMovement *mv) {
 
 void KartItem_UpdateShadowBillboardAndViewport(KartItemOpsView *self, int arg2, int arg3) { /* 0x8004EDD4 size:0x204 */
     KartMovement *mv;
-    ItemBusFlagsView *bus;
+    ItemEffectBus *bus;
     void *bb;
     float keySpeed;
     float ratio;
@@ -4087,7 +4041,7 @@ void KartItem_UpdateShadowBillboardAndViewport(KartItemOpsView *self, int arg2, 
         ratio = Saturate_Double(KartMovement_CalcSpeedWithCoinBonus(mv, 0) / (lbl_806D2770 * keySpeed), lbl_806D26EC, lbl_806D26FC);
         bus = self->ownerDriver->itemBus;
         sel = *(volatile const float *)&lbl_806D26EC; /* volatile cast defeats the 26EC load CSE */
-        if ((bus->flags & 0x0000200000000000ULL) == 0) {
+        if ((bus->mask & 0x0000200000000000ULL) == 0) {
             b = 0;
         } else {
             b = 1;
@@ -5219,7 +5173,7 @@ static inline unsigned char KartItem_PlayLandingBoostSE(KartItemOpsView *owner) 
 }
 
 void KartItem_TickStatusEffectsByFlag(ItemEffectTable *self) { /* 0x80050CF0 size:0x410 */
-    ItemBusFlagsView *bus;
+    ItemEffectBus *bus;
     void *fx;
     unsigned char hit;
     float s;
@@ -5228,7 +5182,7 @@ void KartItem_TickStatusEffectsByFlag(ItemEffectTable *self) { /* 0x80050CF0 siz
     bus = self->owner->ownerDriver->itemBus;
     fx = self->owner->effectObj;
     {
-        unsigned long long fl = bus->flags;
+        unsigned long long fl = bus->mask;
         if (Flags_Test(fl, 0x200000ULL) == 1 && Flags_Test(fl, 0x4000000000000000ULL) == 1) {
             if (ItemEffect_SelectAndDispatch_Wrap(self, 0x118, 0, -1) == 0) {
                 TornadoEffect_ApplyItemVisual_Secondary(fx, 0x118, 1);
@@ -5395,7 +5349,7 @@ int ItemEffect_TryStartByCategory(ItemStateBlock *self, int itemId, void *arg) {
             return 2;
         }
         if (itemId == 0x44 || itemId == 0x43) {
-            int st = ((DriverStateView *)self->owner->ownerDriver)->state1f8;
+            int st = ((KartDriver *)self->owner->ownerDriver)->chara;
             if (st == 0 || st == 1) {
                 return 2;
             }
@@ -6061,8 +6015,8 @@ void StlList_InitEmpty(StlList *l) { /* 0x8005272C size:0x18 */
  * with flag 1; the DELETE-self tail and the SPECIFICATION island
  * (__unexpected) are CW dtor codegen under #pragma exceptions on. */
 
-void KartMovement_UpdateBoostVisualBlend(KartDriverBusView *drv, KartMovement *mv, float *outA, float *outB, int *counter) { /* 0x80052DBC size:0x164 */
-    int ticks = drv->boostTicks1b4;
+void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovement *mv, float *outA, float *outB, int *counter) { /* 0x80052DBC size:0x164 */
+    int ticks = drv->gapToLeader;
     if (ticks <= 0) {
         g_boostBlendLevel = 0.0f;
         g_boostBlendScale = 0.0f;
