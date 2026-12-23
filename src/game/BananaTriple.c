@@ -1,5 +1,6 @@
 /* ---- BananaTriple_StuckOnDriverTick.c ---- */
 #include "game/types/c_region.h"
+#include "game/MathLib.h"
 C_REGION_BEGIN
 #include "game/BananaTripleStuckPrivate.h"
 #include "game/GameIds.h"
@@ -46,12 +47,7 @@ const Vec g_enrakuHeldRotation[1] = {
 };
 const char g_enrakuEffectJointName[] = "enmaku_effect_joint";
 extern void *KartDriver_GetKartRootMtx(void *);
-extern void Mtx44_GetTranslation_RowMajor(Vec *, void *);
 extern void Item_PrepareHitRebound(ItemObject *, Vec *, Vec *, unsigned int *);
-extern void Vec3_Copy(Vec *, Vec *);
-void GetSpawnPosition(void *, float, float, float);
-extern void Vec3_Subtract_DestFirst(Vec *, Vec *, Vec *);
-void Vec3_Add_DestFirst(void *, void *, void *);
 #ifdef __MWERKS__
 extern void Vec3_AddNormalizedXZ(ItemObject *, Vec *, Vec);
 #else
@@ -63,7 +59,6 @@ static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *a0, Vec *a1, Vec a2)
 extern void ItemHit_Dispatch(ItemObject *, int, Vec *, void *);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *, int, float);
 extern void SpriteSlot_SetScale(void *, float);
-extern float BuildOrientationFromYaw(float);
 void Item_DecayVelocityScalar(void *, float);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
 #include "game/BananaTripleDispatchPrivate.h"
@@ -239,8 +234,6 @@ extern "C" {
 #include "game/types/BananaWork.h"
 #include "game/types/Vec.h"
 
-extern float AngleStepTowards_Shortest(float cur, float target, float step);
-extern float BuildOrientationFromYaw(float yaw);
 #include "game/DrawEffectCallbacks.h"
 #ifdef __MWERKS__
 #else
@@ -317,8 +310,6 @@ extern void SpriteSlot_Container_Free(void *self);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int visible);
 extern void SpriteSlot_SetScale(void *slot, float scale);
-extern float Vec3_ToPitch(void *v);
-extern float Vec3_ToYaw(void *v);
 
 #include "game/clGame.h"
 /* The joints each variant shows and hides: the two banana bodies and the

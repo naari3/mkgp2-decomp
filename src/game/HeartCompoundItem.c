@@ -9,6 +9,9 @@
  */
 
 #include "game/types/DrawEffect.h"
+#include "game/Item.h"
+#include "game/Mtx_TransposeToMtx44.h"
+#include "game/MathLib.h"
 #include "game/types/ItemObject.h"
 #include "game/types/RaceContextSlot.h"
 #include "game/types/ItemWorkCommon.h"
@@ -19,35 +22,15 @@
 typedef float Mtx44[4][4];
 typedef float Mtx34[3][4];
 
-extern float BuildOrientationFromYaw(float yaw);
 extern DrawEffect *DrawEffect_SpawnDirect(void *callback);
 extern void Effect_CompoundRing_PlaceChildren(unsigned char *ring, Mtx34 *m, float yaw, float scale, float alpha);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 extern double sin(double x);
 #include "game/clGame.h"
-extern void Item_DecayVelocityScalar(ItemObject *item, float k);
-#ifdef __MWERKS__
-extern void Item_RenderHandheldByCharacter(ItemObject *item, Vec ofs, Vec rot, int flag, float scale);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_RenderHandheldByCharacter(ItemObject *, Vec *, Vec *, int, float);
 static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *item, Vec ofs, Vec rot, int flag, float scale) { Item_RenderHandheldByCharacter(item, &ofs, &rot, flag, scale); }
 #define Item_RenderHandheldByCharacter Item_RenderHandheldByCharacter_ByValue
-#endif
-extern void KartDriver_CancelItem(void *kart);
 extern void JointByName_GetLocalMatrix4x3(Mtx34 *out, void *slot, const char *name);
-extern void Mtx_TransposeToMtx44(Mtx44 *dst, void *src);
-extern float Mtx44_GetYawOfPosZ(Mtx44 *m);
-extern float Mtx44_GetYawOfPosZ_Padded(void *m);
-extern void Mtx44_Inverse_GaussJordan(Mtx44 *dst, Mtx44 *src);
-#ifdef __MWERKS__
-extern void Mtx44_TransformVec3(void *out, Mtx44 m, Vec v);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Mtx44_TransformVec3(void *, Mtx44, Vec *);
-static inline void Mtx44_TransformVec3_ByValue(void *out, Mtx44 m, Vec v) { Mtx44_TransformVec3(out, m, &v); }
+static inline void Mtx44_TransformVec3_ByValue(void *out, Mtx44 m, Vec v) { Mtx44_TransformVec3((Vec *)out, (float (*)[4])m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
-#endif
 #include "game/RaceContext.h"
 extern void SpriteSlot_InitNonLoop(void *slot, unsigned char id);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enable);
@@ -148,10 +131,10 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
     }
     Item_DecayVelocityScalar(self, 0.8f);
     if (sub->driver != 0) {
-        Mtx_TransposeToMtx44(&m, KartDriver_GetKartRootMtx(sub->driver));
+        Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->driver));
         Mtx44_TransformVec3(&self->position, m, sub->anchor);
         self->position.y += sub->u14.f;
-        self->rotation.y = BuildOrientationFromYaw(sub->u18.f + Mtx44_GetYawOfPosZ(&m));
+        self->rotation.y = BuildOrientationFromYaw(sub->u18.f + Mtx44_GetYawOfPosZ(m));
     }
 }
 
@@ -191,8 +174,8 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);
             self->sprite.alpha = 1.0f;
             if (sub->driver != 0) {
-                Mtx_TransposeToMtx44(&m, KartDriver_GetKartRootMtx(sub->driver));
-                Mtx44_Inverse_GaussJordan(&m, &m);
+                Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->driver));
+                Mtx44_Inverse_GaussJordan(m, m);
                 Mtx44_TransformVec3(&sub->anchor, m, self->position);
             }
             self->step++;

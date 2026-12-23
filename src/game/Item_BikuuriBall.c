@@ -133,7 +133,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             if (collision != 4) {
-                GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
+                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 0;
@@ -148,8 +148,8 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             sub->homing = 0;
             localVel = self->velocity;
             localPos = self->position;
-            Item_ComputeYawRelativeApproach(&self->velocity.x, ItemTracker_GetTargetKart(self),
-                                            (float *)&localPos, (float *)&localVel);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
+                                            &localPos, &localVel);
             ItemTracker_SetTrackPhase(self, 0);
             sub->timers[1] = 5;
             break;
@@ -164,7 +164,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             if ((int)self->hitSource == 1) {
-                GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
+                GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 4;
@@ -176,7 +176,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             return;
         }
         if (Item_CheckWallCollision(self, 0, 0) != 0) {
-            GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
+            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             self->state = ITEM_STATE_REACT;
@@ -185,7 +185,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             return;
         }
         if (Item_AdvanceFallingDrop(self, 0.0f, &landed, 0) && landed) {
-            GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
+            GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             self->state = ITEM_STATE_REACT;
@@ -233,7 +233,7 @@ void Item_Tick_BikuuriBall(ItemObject *self)
             if (o) {
                 o[0x1DC] = sub->aliased;
                 *(int *)(o + 0x1E0) = sub->aliasKind;
-                Vec3_Copy(o + 0xA0, &self->position);
+                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
                 *(int *)(o + 0x180) = (int)sub->owner;
                 *(int *)(o + 0x184) = (int)sub->driver;
             }
@@ -249,7 +249,7 @@ void Item_Tick_BikuuriBall(ItemObject *self)
             if (o) {
                 o[0x1DC] = sub->aliased;
                 *(int *)(o + 0x1E0) = sub->aliasKind;
-                Vec3_Copy(o + 0xA0, &self->position);
+                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
                 *(int *)(o + 0x180) = (int)sub->owner;
                 *(int *)(o + 0x184) = (int)sub->driver;
             }
@@ -265,7 +265,7 @@ void Item_Tick_BikuuriBall(ItemObject *self)
             if (o) {
                 o[0x1DC] = sub->aliased;
                 *(int *)(o + 0x1E0) = sub->aliasKind;
-                Vec3_Copy(o + 0xA0, &self->position);
+                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
                 *(int *)(o + 0x180) = (int)sub->owner;
                 *(int *)(o + 0x184) = (int)sub->driver;
             }
@@ -278,7 +278,7 @@ void Item_Tick_BikuuriBall(ItemObject *self)
             if (o) {
                 o[0x1DC] = sub->aliased;
                 *(int *)(o + 0x1E0) = sub->aliasKind;
-                Vec3_Copy(o + 0xA0, &self->position);
+                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
                 *(int *)(o + 0x180) = (int)sub->owner;
                 *(int *)(o + 0x184) = (int)sub->driver;
             }
@@ -291,7 +291,7 @@ void Item_Tick_BikuuriBall(ItemObject *self)
             if (o) {
                 o[0x1DC] = sub->aliased;
                 *(int *)(o + 0x1E0) = sub->aliasKind;
-                Vec3_Copy(o + 0xA0, &self->position);
+                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
                 *(int *)(o + 0x180) = (int)sub->owner;
                 *(int *)(o + 0x184) = (int)sub->driver;
             }

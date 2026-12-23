@@ -250,7 +250,7 @@ void VfxSlot_BindResource(VfxSlot *self, int resource)
     self->scale = 1.0f;
     self->visible = 1;
     self->alpha = 1.0f;
-    GetSpawnPosition(&self->color.x, 1.0f, 1.0f, 1.0f);
+    GetSpawnPosition(&self->color, 1.0f, 1.0f, 1.0f);
     if (self->slot != 0) {
         self->animDone = 0;
         self->animFrame = 0.0f;
@@ -283,7 +283,7 @@ void VfxSlot_BindResourceEx(VfxSlot *self, int resource, int lit)
     self->scale = 1.0f;
     self->visible = 1;
     self->alpha = 1.0f;
-    GetSpawnPosition(&self->color.x, 1.0f, 1.0f, 1.0f);
+    GetSpawnPosition(&self->color, 1.0f, 1.0f, 1.0f);
     if (self->slot != 0) {
         self->animDone = 0;
         self->animFrame = 0.0f;

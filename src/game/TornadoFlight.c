@@ -1,5 +1,7 @@
 /* Homing child, flight and held tornado states. */
 #include "src/game/tornado_fragments/ti_shared.h"
+#include "game/Item.h"
+#include "game/MathLib.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
@@ -35,10 +37,6 @@ static const char tornadoHeldJoint2[] = "tornado_item_trunado_item2_joint";
 static const char tornadoHeldJoint3[] = "tornado_item_tornado_item3_joint";
 
 #include "src/game/tornado_fragments/ti_homing_child.inc"
-extern int Item_AdvanceFallingDrop(void *, float, void *, void *);
-extern void Vec3_Scale(float k, void *dst, void *src);
-extern int Item_AdvanceTetherToJoint13(float, float, float, void *, void *);
-extern void GetSpawnPosition(void *out, float x, float y, float z);
 
 #pragma exceptions on
 static void TornadoFlight_TetherToKart(ItemObject *self, TornadoFlightWork *sub)

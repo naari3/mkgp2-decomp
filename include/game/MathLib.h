@@ -4,7 +4,7 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-struct Vec;
+#include "game/types/Vec.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -14,52 +14,57 @@ float AngleStepForward_OrSnap(float current, float target, float step);
 float AngleStepTowards_Shortest(float cur, float target, float step);
 float BuildOrientationFromYaw(float yaw);
 float FAbs_FloatAsDouble(float x);
-void GetSpawnPosition(void *out, float x, float y, float z);
+void GetSpawnPosition(Vec *out, float x, float y, float z);
 void Matrix4_Copy(float dst[4][4], float src[4][4]);
 void Matrix4_Identity(float m[4][4]);
-void Matrix4_Multiply(float a[4][4], float b[4][4], float out[4][4]);
+void Matrix4_Multiply(float out[4][4], float left[4][4], float right[4][4]);
 void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
 void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
 void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);
 void Matrix4_PreMultiplyTranslation(float x, float y, float z, float dst[4][4], float src[4][4]);
 float Mtx44_GetPitchOfPosZ(float m[4][4]);
 float Mtx44_GetPitchOfPosZ_Padded(const void *);
-void Mtx44_GetTranslation_ColMajor(struct Vec *out, float m[4][4]);
-void Mtx44_GetTranslation_RowMajor(void *dst, void *mtx);
+void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
+void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
 float Mtx44_GetYawOfPosZ(float m[4][4]);
 float Mtx44_GetYawOfPosZ_Padded(void *mtx);
 float Mtx44_GetZAxisScale(float m[4][4]);
 void Mtx44_Inverse_GaussJordan(float dst[4][4], float src[4][4]);
 void Mtx44_Scale_PerAxis(float dst[4][4], float src[4][4], float x, float y, float z);
 void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
-void Mtx44_TransformVec3(void *, float m[4][4], struct Vec *);
-void Mtx44_Translate(float dst[4][4], float src[4][4], struct Vec *);
+void Mtx44_TransformVec3(Vec *out, float m[4][4], const Vec *v);
+void Mtx44_Translate(float dst[4][4], float src[4][4], const Vec *t);
 void Mtx_Copy(void *dst, void *src);
 float Rand_RangeFloat(float lo, float hi);
 float Rand_RangeFloatMax(float max);
 int Rand_RangeInt(int lo, int hi);
 int Rand_RangeIntMax(int max);
-void Vec2_RotateX(void *dst, void *src, float a);
-void Vec2_RotateY(void *dst, void *src, float a);
-void Vec3_Add_DestFirst(void *dst, void *a, void *b);
-void Vec3_Copy(void *dst, void *src);
-float Vec3_DistanceSqrt(const struct Vec *a, const struct Vec *b);
-float Vec3_HorizontalDistance(const struct Vec *a, const struct Vec *b);
-float Vec3_HorizontalMagnitude(const struct Vec *v);
-float Vec3_HorizontalYawTo(const struct Vec *from, const struct Vec *to);
-#ifdef __MWERKS__
-void Vec3_Lerp(void *dst, Vec a, Vec b, float t);
+void Vec2_RotateX(Vec *out, const Vec *in, float angle);
+void Vec2_RotateY(Vec *out, const Vec *in, float angle);
+void Vec2_RotateZ(Vec *out, const Vec *in, float angle);
+void Vec3_Add_DestFirst(Vec *dst, const Vec *a, const Vec *b);
+void Vec3_Copy(Vec *dst, const Vec *src);
+float Vec3_DistanceSqrt(const Vec *a, const Vec *b);
+float Vec3_HorizontalDistance(const Vec *a, const Vec *b);
+float Vec3_HorizontalMagnitude(const Vec *v);
+float Vec3_HorizontalYawTo(const Vec *from, const Vec *to);
+#if defined(__MWERKS__) && defined(MATHLIB_VEC3_LERP_BY_VALUE)
+/* Units whose calls pass the two vectors by value (the compiler copies them
+ * and passes the copies' addresses) define MATHLIB_VEC3_LERP_BY_VALUE: an
+ * inline wrapper over the pointer form loads the float argument at another
+ * point. Other compilers use the pointer form through a wrapper; see
+ * docs/notes/port_abi.md. */
+void Vec3_Lerp(Vec *dst, Vec a, Vec b, float t);
 #else
-/* The definition takes the structs by address; see docs/notes/port_abi.md. */
-void Vec3_Lerp(float *dst, const float *a, const float *b, float t);
+void Vec3_Lerp(Vec *dst, const Vec *a, const Vec *b, float t);
 #endif
-float Vec3_Magnitude_Wrapper(const struct Vec *v);
-float Vec3_PitchTo(void *a, void *b);
-void Vec3_Scale(float scale, struct Vec *dst, const struct Vec *src);
-void Vec3_ScaleXZ(struct Vec *out, const struct Vec *in, float s);
-void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
-float Vec3_ToPitch(void *v);
-float Vec3_ToYaw(void *v);
+float Vec3_Magnitude_Wrapper(const Vec *v);
+float Vec3_PitchTo(const Vec *from, const Vec *to);
+void Vec3_Scale(float scale, Vec *dst, const Vec *src);
+void Vec3_ScaleXZ(Vec *out, const Vec *in, float s);
+void Vec3_Subtract_DestFirst(Vec *dst, const Vec *a, const Vec *b);
+float Vec3_ToPitch(const Vec *v);
+float Vec3_ToYaw(const Vec *v);
 
 #ifdef __cplusplus
 }

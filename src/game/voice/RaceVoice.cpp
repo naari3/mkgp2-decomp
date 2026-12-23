@@ -1448,7 +1448,7 @@ g_goalCloseCallTime = now;
 /* ==== game/sprite/fn_801A6538.c (0x801a6538) ==== */
 extern unsigned char VoiceQueue_Push(short id, short priority, unsigned char flag, unsigned char flush);
 typedef struct RaceVoiceData {
-short f0[14];
+short goal[14];  /* g_charGoalVoices */
 short normal[14];
 short raceStart[14];
 short f54[52];
@@ -4320,7 +4320,7 @@ FindNearestVoiceKart801B(&nearest);
 if (nearest != -1) {
 maps = g_voiceItemMap;
 if (ItemVoiceAttack801B(maps, item) != -1) {
-if (VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[g_taMinLapPlayerIndex])->character, (&g_raceEntryArray[g_taMinLapPlayerIndex])->id) , 7, 1, 1)) {
+if (VoiceQueue_Push(RaceVoice_Character(data, (&g_raceEntryArray[g_taMinLapPlayerIndex])->character, (&g_raceEntryArray[g_taMinLapPlayerIndex])->id) , 7, 1, 1)) {
 VoiceQueue_Push(ItemVoiceAttackRef801B(&maps, item), 7, 1, 1);
 VoiceQueue_Push(0x1D6, 7, 1, 1);
 g_bgmStateId = 7;
@@ -4344,7 +4344,7 @@ for (i = 0; i < 8; i++) {
 if (g_raceEntryArray[i].id != -1 &&
 RaceVoice_KartDistanceAhead_p47(ItemVoice_Kart(&g_raceEntryArray[g_taMinLapPlayerIndex]),
 ItemVoice_Kart(&g_raceEntryArray[i])) > 0.0f) {
-voice = ItemVoiceCharacterForEntry((RaceVoiceData *)data, active) ;
+voice = ItemVoiceCharacterForEntry(data, active) ;
 if (VoiceQueue_Push(voice, 11, 1, 1)) {
 variant = g_voiceTickCounter % 3;
 if (variant == 0) {
@@ -4374,7 +4374,7 @@ return (int)((unsigned long long)g_bgmStateTime >> 32);
 }
 if (kart == g_taMinLapPlayerIndex) {
 if (item == 0x24) {
-if (VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 11, 1, 1)) {
+if (VoiceQueue_Push(RaceVoice_Character(data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 11, 1, 1)) {
 variant = g_voiceTickCounter % 3;
 if (variant == 0) VoiceQueue_Push(0x201, 11, 1, 1);
 else if (variant == 1) VoiceQueue_Push(0x202, 11, 1, 1);
@@ -4382,7 +4382,7 @@ else VoiceQueue_Push(0x203, 11, 1, 1);
 g_bgmStateId = 0x6F;
 }
 } else if (g_raceEntryArray[kart].rank == 3) {
-if (VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 11, 1, 1)) {
+if (VoiceQueue_Push(RaceVoice_Character(data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 11, 1, 1)) {
 variant = g_voiceTickCounter % 3;
 if (variant == 0) {
 VoiceQueue_Push(ItemVoiceAttack801B(g_voiceItemMap, item), 11, 1, 1);
@@ -4392,17 +4392,17 @@ else VoiceQueue_Push(0x206, 11, 1, 1);
 g_bgmStateId = 0x6F;
 }
 } else if (item == 0x12) {
-if (VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 11, 1, 1)) {
+if (VoiceQueue_Push(RaceVoice_Character(data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 11, 1, 1)) {
 VoiceQueue_Push(0x208, 11, 1, 1);
 g_bgmStateId = 0x6F;
 }
 } else if (item == 0xB) {
-if (VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 11, 1, 1)) {
+if (VoiceQueue_Push(RaceVoice_Character(data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 11, 1, 1)) {
 VoiceQueue_Push(0x209, 11, 1, 1);
 g_bgmStateId = 0x6F;
 }
 } else if (item == 0x1D) {
-if (VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 11, 1, 1)) {
+if (VoiceQueue_Push(RaceVoice_Character(data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 11, 1, 1)) {
 VoiceQueue_Push(0x20A, 11, 1, 1);
 g_bgmStateId = 0x6F;
 }
@@ -4425,7 +4425,7 @@ return (int)((unsigned long long)g_bgmStateTime >> 32);
 }
 if (!RaceVoice_CanQueue(21)) return 1;
 if (g_raceEntryArray[kart].id == 6 && item == 0x24) {
-VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 21, 0, 1);
+VoiceQueue_Push(RaceVoice_Character(data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 21, 0, 1);
 variant = g_voiceTickCounter % 3;
 if (variant == 0) VoiceQueue_Push(0x201, 21, 0, 0);
 else if (variant == 1) VoiceQueue_Push(0x202, 21, 0, 0);
@@ -4433,7 +4433,7 @@ else VoiceQueue_Push(0x203, 21, 0, 0);
 return 1;
 }
 if (!RaceVoice_Queued(22) && g_raceEntryArray[kart].id == 6 && g_raceEntryArray[kart].rank == 3) {
-VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 22, 0, 1);
+VoiceQueue_Push(RaceVoice_Character(data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 22, 0, 1);
 variant = g_voiceTickCounter % 3;
 if (variant == 0) {
 VoiceQueue_Push(ItemVoiceAttack801B(g_voiceItemMap, item), 22, 0, 0);
@@ -4444,34 +4444,34 @@ return 1;
 }
 if (item == 0x7A && g_voiceTickCounter % 10 < 3) {
 VoiceQueue_Push(0x1CD, 23, 0, 1);
-VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 23, 0, 0);
+VoiceQueue_Push(RaceVoice_Character(data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 23, 0, 0);
 VoiceQueue_Push(0x207, 23, 0, 0);
 return 1;
 }
 if (g_raceEntryArray[kart].id == 6 && item == 0x12) {
-VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 24, 0, 1);
+VoiceQueue_Push(RaceVoice_Character(data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 24, 0, 1);
 VoiceQueue_Push(0x208, 24, 0, 0);
 return 1;
 }
 if (g_raceEntryArray[kart].id == 6 && item == 0xB) {
-VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 25, 0, 1);
+VoiceQueue_Push(RaceVoice_Character(data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 25, 0, 1);
 VoiceQueue_Push(0x209, 25, 0, 0);
 return 1;
 }
 if (g_raceEntryArray[kart].id == 6 && item == 0x1D) {
-VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 26, 0, 1);
+VoiceQueue_Push(RaceVoice_Character(data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 26, 0, 1);
 VoiceQueue_Push(0x20A, 26, 0, 0);
 return 1;
 }
 if (item == 0x19 && g_voiceTickCounter % 10 < 3) {
 VoiceQueue_Push(0x1CD, 27, 0, 1);
-VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 27, 0, 0);
+VoiceQueue_Push(RaceVoice_Character(data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 27, 0, 0);
 VoiceQueue_Push(0x20B, 27, 0, 0);
 return 1;
 }
 if (item == 0x1C && g_voiceTickCounter % 10 < 3) {
 VoiceQueue_Push(0x1CD, 28, 0, 1);
-VoiceQueue_Push(RaceVoice_Character((RaceVoiceData *)data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 28, 0, 0);
+VoiceQueue_Push(RaceVoice_Character(data, (&g_raceEntryArray[kart])->character, (&g_raceEntryArray[kart])->id) , 28, 0, 0);
 VoiceQueue_Push(0x20C, 28, 0, 0);
 return 1;
 }
@@ -4635,7 +4635,7 @@ return 0;
 }
 static inline short TickPeek(void) {
 if (g_voiceQueueTail >= g_voiceQueueHead) return -1;
-return ((VoiceQueueEntry *)g_voiceQueue)[g_voiceQueueTail].id;
+return g_voiceQueue[g_voiceQueueTail].id;
 }
 static inline void TickPop(void) {
 if (g_voiceQueueTail < g_voiceQueueHead) g_voiceQueueTail++;
@@ -4892,9 +4892,9 @@ int cup;
 int i;
 if (g_voiceSystemInitDone == 1) return 0;
 for (i = 0; i < 64; i++) {
-((VoiceQueueEntry *)g_voiceQueue)[i].id = 0;
-((VoiceQueueEntry *)g_voiceQueue)[i].priority = -1;
-((VoiceQueueEntry *)g_voiceQueue)[i].flag = 0;
+g_voiceQueue[i].id = 0;
+g_voiceQueue[i].priority = -1;
+g_voiceQueue[i].flag = 0;
 }
 g_voiceQueueHead = 0;
 g_voiceQueueTail = 0;

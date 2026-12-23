@@ -1,4 +1,8 @@
 #include "game/types/ItemObject.h"
+#include "game/Item.h"
+#include "game/DbgScene_CopyMatrix3x4Transpose.h"
+#include "game/Mtx_TransposeToMtx44.h"
+#include "game/MathLib.h"
 #include "game/ItemTimer.h"
 #include "game/types/BobItemWork.h"
 #include "game/types/c_region.h"
@@ -20,17 +24,8 @@ C_REGION_END
 extern "C" {
 
 #include "game/ItemHitRegistry.h"
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
-extern void ItemHit_Dispatch(void *self, int kind, void *pos, void *kart);
-extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern int Item_CheckWallCollision(ItemObject *self, Vec *normal, Vec *pos);
-extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *landed, float *groundY);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern double sin(double);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 
 }
 
@@ -200,20 +195,12 @@ extern "C" void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *w)
 #pragma cplusplus reset
 #endif
 
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 extern double sin(double);
-extern void Mtx_TransposeToMtx44(float *dst, void *src);
-extern void Matrix4_Identity(float *m);
-extern void Matrix4_PreMultiplyRotY(float a, float *m, float *src);
-extern void Matrix4_Multiply(float *a, float *b, float *dst);
-extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float *src);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
-extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, int a);
 
 void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub)
 {
-    float m1[16];
-    float m0[16];
+    float m1[4][4];
+    float m0[4][4];
 
     switch (self->subStep) {
     case 0:
@@ -267,13 +254,6 @@ void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub)
 
 extern void Item_NiseMarioCoin_Held(ItemObject *self, BobItemWork *sub);
 extern void Item_NiseMarioCoin_FloatSine(ItemObject *self, BobItemWork *sub);
-extern void Vec3_Copy(void *dst, void *src);
-extern void GetSpawnPosition(void *out, float x, float y, float z);
-extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-extern void Vec3_Add_DestFirst(void *dst, void *a, void *b);
 
 void Item_Tick_NiseMarioCoin(ItemObject *self)
 {
@@ -305,7 +285,7 @@ void Item_Tick_NiseMarioCoin(ItemObject *self)
         case 0:
             o = ItemObject_SpawnWithAlias(0x63, 0xFF);
             if (o) {
-                Vec3_Copy(o + 0xA0, &self->position);
+                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
                 *(int *)(o + 0x180) = (int)sub->owner;
                 *(int *)(o + 0x184) = (int)sub->driver;
             }
@@ -316,7 +296,7 @@ void Item_Tick_NiseMarioCoin(ItemObject *self)
         case 4:
             o = ItemObject_SpawnWithAlias(0x63, 0xFF);
             if (o) {
-                Vec3_Copy(o + 0xA0, &self->position);
+                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
                 *(int *)(o + 0x180) = (int)sub->owner;
                 *(int *)(o + 0x184) = (int)sub->driver;
             }

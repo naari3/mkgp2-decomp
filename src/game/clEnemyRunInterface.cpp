@@ -14,6 +14,7 @@
  * The seven floats at 0x806D1930 are this TU's globals; their dynamic
  * initialisation is the TU's __sinit (0x801F0C80). */
 #include "game/ItemEffectBusPrivate.h"
+#include "game/KartItem.h"
 #include "game/types/clCarObject.h"
 #include "game/types/KartTuningEntry.h"
 #include "game/types/KartDriver.h"
@@ -175,7 +176,6 @@ namespace unit_KartPhysics_UpdateSmoothing {
 extern "C" {
 extern float lbl_806DA448, lbl_806DA44C;
 extern int g_roundIndex, g_cupId;
-unsigned char IsRaceStarted();
 float LUT_Cosine(float);
 float LUT_Sine(float);
 void *GetEnemyParam();
@@ -293,13 +293,11 @@ extern float g_enemySpeedDeltaLimit, g_enemySlipMaxSpeed;
 float PseudoRandom_Next();
 float LateralOffset_GetMagnitude(int kart);
 int PseudoRandom_NextIndex();
-int RaceSlot_GetDriverId(int);
 int RivalAvoidance_CalcPattern(int kart, int rank, float distance);
 int RivalPattern_GetAvoidMode(int);
 int RivalPattern_GetAvoidTimer(int);
 float RivalPattern_GetMagnitude(int);
 void GetSpawnPosition(PhysicsPlainVec *, float,float,float);
-void *KartDriver_GetKartRootMtx(void *);
 void Mtx44_GetTranslation_RowMajor(PhysicsPlainVec *, const void *);
 void Vec3_Subtract_DestFirst(PhysicsPlainVec *, const PhysicsPlainVec *, const PhysicsPlainVec *);
 void Vec3_Add_DestFirst(PhysicsPlainVec *, const PhysicsPlainVec *, const PhysicsPlainVec *);
@@ -732,7 +730,6 @@ extern float g_enemyAvoidAngle,g_enemyAvoidSteer;
 PathEntry *PathManager_GetEntrySubStruct(void *, int);
 int Waypoint_FindNearest(void *, int, float,float,float,float);
 int Path_GetTotalCount(void *);
-float GetCourseStartYaw();
 float LUT_Cosine(float);
 float LUT_Sine(float);
 float PSVECSquareDistance(const void *,const void *);
@@ -1546,7 +1543,6 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
 
 /* 0x801ECB04..0x801ECB88 (was fn_801ECB04.c) */
 extern "C" {
-extern void SetAnimSpin(KartDriver *obj);
 extern const float lbl_806DA46C;
 
 

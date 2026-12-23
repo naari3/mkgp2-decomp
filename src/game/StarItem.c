@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
@@ -11,12 +12,6 @@ typedef Vec BurstVec3;
 extern BurstEffect *DrawEffect_SpawnDirect(void (*update)(BurstEffect *));
 extern void Effect_DustScatter_Update(BurstEffect *);
 extern void Effect_HitFlash_Update(BurstEffect *);
-extern void Vec3_Copy(void *, void *);
-extern void GetSpawnPosition(void *, float, float, float);
-extern void Vec2_RotateX(BurstVec3 *, const BurstVec3 *, float);
-extern void Vec2_RotateY(void *, void *, float);
-extern float BuildOrientationFromYaw(float);
-extern float Rand_RangeFloat(float, float);
 
 /* ASSUMED: a compiled-out assertion (the condition cannot be recovered); it
  * keeps the two tick functions from auto-inlining this one, which the unit
@@ -73,23 +68,12 @@ void Item_SpawnHitBurstParticles(ItemObject *item, StarWork *work, signed char k
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-float FAbs_FloatAsDouble(float);
 #include "game/Item.h"
 extern void JointByName_GetMatrix4x4Transposed();
 #include "game/KartItem.h"
-float Mtx44_GetPitchOfPosZ();
-extern void Mtx44_GetTranslation_ColMajor();
-extern void Mtx44_GetTranslation_RowMajor();
-float Mtx44_GetYawOfPosZ();
-extern void Mtx44_Inverse_GaussJordan();
-extern void Mtx44_TransformVec3();
 #include "game/Mtx_TransposeToMtx44.h"
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *, int, float);
 extern void SpriteSlot_SetScale(void *, float);
-extern void Vec3_Add_DestFirst(Vec *, const Vec *, const Vec *);
-extern void Vec3_Lerp(void *, void *, void *, float);
-extern void Vec3_Subtract_DestFirst(Vec *, const Vec *, const Vec *);
-float Vec3_ToYaw();
 
 /* --- extern decls: sda21-referenced data --- */
 
@@ -106,7 +90,6 @@ static const Vec sZeroEndpoint = { 0.0f, 0.0f, 0.0f };
  */
 
 /* --- forward decls --- */
-extern float AngleStepTowards_Shortest(float, float, float);
 #include "game/ItemObjectManager.h"
 extern void SpriteSlot_InitNonLoop(void *, int);
 extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
@@ -325,7 +308,6 @@ void StarItem_BoundToVictimTick(ItemObject *item, StarWork *work)
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 extern signed char ItemObject_GetGroundTypeAt();
-extern float Vec3_ToPitch();
 
 /* --- extern decls: sda21-referenced data --- */
 
@@ -403,8 +385,6 @@ extern void ItemTracker_AcquireLock();
 void *ItemTracker_GetTargetKart();
 extern void ItemTracker_ReleaseLock();
 extern void ItemTracker_SetTrackPhase();
-int Item_CheckWallCollision();
-extern void Item_ComputeYawRelativeApproach();
 #ifdef __MWERKS__
 #else /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
@@ -415,9 +395,6 @@ extern void JointByName_GetWorldPosition();
 #endif
 extern void SoundMgr_PlaySE_Positional();
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed();
-float Vec3_HorizontalMagnitude();
-extern void Vec3_Scale(float, void *, void *);
-float Vec3_ToYaw();
 
 /* --- extern decls: sda21-referenced data --- */
 

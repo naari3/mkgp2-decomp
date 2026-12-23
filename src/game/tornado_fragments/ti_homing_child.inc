@@ -19,9 +19,9 @@ void Tornado_HomingChildTick(ItemObject *self)
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
-        Mtx44_GetTranslation_RowMajor(&kartPos.x, KartDriver_GetKartRootMtx(self->common.driver));
-        Vec3_Subtract_DestFirst(&self->common.anchor.x, &kartPos.x, &work->children[0]->position.x);
-        Vec3_Copy(&work->previousTargetPosition.x, &work->children[0]->position.x);
+        Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(self->common.driver));
+        Vec3_Subtract_DestFirst(&self->common.anchor, &kartPos, &work->children[0]->position);
+        Vec3_Copy(&work->previousTargetPosition, &work->children[0]->position);
         work->finished = 0;
         self->state = self->state + 1;
         break;
@@ -32,15 +32,15 @@ void Tornado_HomingChildTick(ItemObject *self)
     if ((ctrl->mask & 0x0100000000000000ULL) == 0) {
         work->finished = 1;
     }
-    Vec3_Copy(&prev.x, &self->common.anchor.x);
-    if (Item_AdvanceTrackedHomingState(work->children[0], &self->common.anchor.x, 1.0f) != 0) {
+    Vec3_Copy(&prev, &self->common.anchor);
+    if (Item_AdvanceTrackedHomingState(work->children[0], &self->common.anchor, 1.0f) != 0) {
         work->finished = 1;
     }
-    Vec3_Subtract_DestFirst(&moved.x, &self->common.anchor.x, &prev.x);
-    Vec3_Subtract_DestFirst(&toTarget.x, &work->children[0]->position.x, &work->previousTargetPosition.x);
-    Vec3_Add_DestFirst(&sum.x, &moved.x, &toTarget.x);
+    Vec3_Subtract_DestFirst(&moved, &self->common.anchor, &prev);
+    Vec3_Subtract_DestFirst(&toTarget, &work->children[0]->position, &work->previousTargetPosition);
+    Vec3_Add_DestFirst(&sum, &moved, &toTarget);
     Tornado_SetBusPosition(ctrl->position, sum.x, sum.y, sum.z);
-    Vec3_Copy(&work->previousTargetPosition.x, &work->children[0]->position.x);
+    Vec3_Copy(&work->previousTargetPosition, &work->children[0]->position);
     if (work->finished != 0) {
         SpriteSlot_Container_Free(self);
     }

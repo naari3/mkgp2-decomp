@@ -1893,7 +1893,7 @@ void CourseInteractMover_Update(ItemObject *self)
     case 1:
         break;
     }
-    if (Item_OrbitAnchorKart(self, &w->anchor.x, w->timers[0], 0.26179934f, 0.26179934f)) {
+    if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
         SpriteSlot_Container_Free(self);
         return;
     }

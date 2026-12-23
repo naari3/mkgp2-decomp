@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/Item.h"
 #include "game/ItemTimer.h"
 #include "game/types/OrbitItemWork.h"
 #include "game/types/c_region.h"
@@ -25,16 +26,9 @@ extern "C" {
 #include "game/ItemHitRegistry.h"
 extern unsigned char * DrawEffect_SpawnDirect(void *);
 extern void Effect_TwoChild_Res8F_Update(unsigned char *self);
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
-extern void ItemHit_Dispatch(void *self, int kind, void *pos, void *kart);
-extern int Item_CheckWallCollision(ItemObject *self, Vec *normal, Vec *pos);
-extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *landed, float *groundY);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern double sin(double);
 extern double cos(double);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 
 }
 
@@ -184,9 +178,6 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
 #pragma cplusplus reset
 #endif
 
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
-extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWork *w);
 #ifdef __MWERKS__
 extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(void *e, Vec pos, float a, float b);
@@ -197,9 +188,6 @@ static inline void VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue(void *e, 
 #define VfxEffect_UpdateTwoChildSpinAndSound_Helper VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue
 #endif
 extern void Effect_Burst_Res8F_Update(void *e);
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern double sin(double);
 
 void Item_Tick_NezumiBakudan(ItemObject *self)
@@ -266,7 +254,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
         case 0:
             o = ItemObject_SpawnWithAlias(0x64, 0xFF);
             if (o) {
-                Vec3_Copy(o + 0xA0, &self->position);
+                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
                 *(int *)(o + 0x180) = (int)sub->owner;
                 *(int *)(o + 0x184) = (int)sub->driver;
             }
@@ -277,7 +265,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
         case 4:
             o = ItemObject_SpawnWithAlias(0x64, 0xFF);
             if (o) {
-                Vec3_Copy(o + 0xA0, &self->position);
+                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
                 *(int *)(o + 0x180) = (int)sub->owner;
                 *(int *)(o + 0x184) = (int)sub->driver;
             }
@@ -291,7 +279,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
         case 5:
             o = ItemObject_SpawnWithAlias(0x64, 0xFF);
             if (o) {
-                Vec3_Copy(o + 0xA0, &self->position);
+                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
                 *(int *)(o + 0x180) = (int)sub->owner;
                 *(int *)(o + 0x184) = (int)sub->driver;
             }
@@ -319,7 +307,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
         JointByName_GetWorldPosition(&wp, &self->sprite, "item_spark_joint");
         VfxEffect_UpdateTwoChildSpinAndSound_Helper(sub->fx, wp, self->scale, self->sprite.alpha);
         o = DrawEffect_SpawnDirect((void *)Effect_Burst_Res8F_Update);
-        Vec3_Copy(o + 0x8C, &wp);
+        Vec3_Copy((Vec *)(o + 0x8C), &wp);
         Effect_Burst_Res8F_Update(o);
     }
     ItemObject_TickTimer(&sub->timers[0]);

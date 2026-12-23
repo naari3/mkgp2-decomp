@@ -1,6 +1,7 @@
 #ifndef GAME_PATHFOLLOWERPRIVATE_H
 #define GAME_PATHFOLLOWERPRIVATE_H
 #include <game/PathCursor.h>
+#include "game/MathLib.h"
 
 #include "game/types/KartDriver.h"
 #include "game/types/PathFollower.h"
@@ -10,7 +11,6 @@ void *PathFollower_EnsureGlobalAlloc(void);
 void *PathData_GetByContext(void *, int);
 void PathCursor_ResetToPath(PathCursor *, void *);
 void *KartDriver_GetKartRootMtx(KartDriver *);
-void Mtx44_GetTranslation_RowMajor(Vec3 *, const void *);
 int Waypoint_FindNearest(PathCursor *, int, float, float, float, float);
 void PathCursor_SetIndex(PathCursor *, int);
 void Waypoint_Advance(PathCursor *);

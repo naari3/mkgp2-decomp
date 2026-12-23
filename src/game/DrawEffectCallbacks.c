@@ -1,26 +1,21 @@
 #include "game/DrawEffectAccess.h"
+#include "game/MathLib.h"
 #include "game/types/CameraView.h"
 #include "game/ItemObjectManager.h"
 
 extern CameraView g_drawEffectCamera;
 
-extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec *in);
 
 extern int Item_AdvanceTrackedHomingState(void *item, Vec *offset, float k);
 
-extern float Vec3_DistanceSqrt(const Vec *a, const Vec *b);
 
 
 
 
 
-extern int Rand_RangeIntMax(int max);
 
-extern float Vec3_ToYaw(const Vec *v);
 
-extern int Rand_RangeInt(int lo, int hi);
 
-extern float FAbs_FloatAsDouble(float x);
 
 /* The three tiers share the TU's data-section base register. */
 Vec g_groundTint1 = { 1.0f, 1.0f, 1.0f };
@@ -56,9 +51,7 @@ static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *out
 
 extern void DrawEffect_KartSpark_Update(DrawEffect *self);
 
-extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
 
-extern void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);
 
 #include "game/DrawEffectHitFx.h"
 
@@ -71,13 +64,9 @@ static inline void TransformVelocity(Vec *v, float m[4][4])
 
 extern void DrawEffect_HitFlash_Update(DrawEffect *effect);
 
-int Rand_RangeIntMax(int max);
 
-int Rand_RangeInt(int lo, int hi);
 
-extern void Matrix4_PreMultiplyRotX(float angle, float dst[4][4], float src[4][4]);
 
-extern void Matrix4_PreMultiplyRotZ(float angle, float dst[4][4], float src[4][4]);
 
 
 void DrawEffect_KartSpark_Update(DrawEffect *self);

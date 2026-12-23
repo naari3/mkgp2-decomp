@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/Item.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
@@ -10,23 +11,11 @@
 #include "game/ItemTracker.h"
 #include "game/MathLib.h"
 
-extern float KartFxParam_GetConst1p5(void *kart);
-extern void KartDriver_TransformWorldToLocalY0(void *dst, Vec *src, void *kart);
-extern void Item_BendVelocityByGroundProbe(void *vel, Vec *pos, float yaw, float speed, float pitch);
 #include "game/ItemHitRegistry.h"
-extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
-extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
-extern void ItemHit_Dispatch(ItemObject *self, int a, int b, int c);
 extern void Item_ComputeBiasedTargetPos(void *dst, Vec *pos, void *target);
-extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
-extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec *n, int a, int b);
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, Vec *n);
-extern float Item_ProbeForwardGroundPitch(Vec *pos, float yaw, float a, float b);
 extern void Vec3_OrthoProjectThenScaleByLen(void *dst, Vec *v, Vec *n);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(void *);
 
 ItemBendParam g_kannsyakuDamaPieceBends[7] = {
@@ -39,8 +28,6 @@ ItemBendParam g_kannsyakuDamaPieceBends[7] = {
     { -0.043633223f, -0.20943946f, 0.0f }
 };
 
-extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 
 static void Item_KannsyakuDama_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -280,8 +267,6 @@ extern void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 extern unsigned char *DrawEffect_SpawnDirect(void *fn);
 extern void Effect_KartAttach_Res59_Update(void);
-extern int Item_AdvanceTetherToJoint13(float b, float c, float d, ItemObject *self, void *a);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern unsigned char g_kannsyakuDamaSpriteAnims[4];
 
 void Item_KannsyakuDama_PieceTick(ItemObject *self)
@@ -313,7 +298,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
             SoundMgr_PlaySE_Positional(0x94, &se0, 0);
             e = DrawEffect_SpawnDirect(Effect_KartAttach_Res59_Update);
             if (e) {
-                Vec3_Copy(e + 0x8C, &self->position);
+                Vec3_Copy((Vec *)(e + 0x8C), &self->position);
                 *(int *)(e + 0x11C) = (int)sub->target;
                 if (self->mode == 0) {
                     *(int *)(e + 0x10) = 1;
@@ -331,7 +316,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
             SoundMgr_PlaySE_Positional(0x94, &se4, 0);
             e = DrawEffect_SpawnDirect(Effect_KartAttach_Res59_Update);
             if (e) {
-                Vec3_Copy(e + 0x8C, &self->position);
+                Vec3_Copy((Vec *)(e + 0x8C), &self->position);
                 *(int *)(e + 0x11C) = (int)sub->target;
                 if (self->mode == 0) {
                     *(int *)(e + 0x10) = 1;
@@ -369,9 +354,6 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
     ItemObject_TickTimer(&sub->timers[3]);
 }
 
-extern ItemObject *ItemObject_AllocGabyou(void);
-extern void Item_RenderFlyingFromKart(ItemObject *self, void *obj, int a, float x, float y, float z);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *obj);
 extern unsigned char *ItemObject_AllocFromPool(void (*fn)(void));
 extern char lbl_80331628[];
 
@@ -419,7 +401,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self)
                         *(int *)(o + 0x1E0) = w->aliasKind;
                         *(int *)(o + 0x180) = (int)w->owner;
                         *(int *)(o + 0x184) = (int)w->driver;
-                        Vec3_Copy(o + 0x190, &w->dir);
+                        Vec3_Copy((Vec *)(o + 0x190), &w->dir);
                     }
                 }
             }

@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/Item.h"
 #include "game/GameIds.h"
 #include "game/types/DrawEffect.h"
 #include "game/types/ItemObject.h"
@@ -65,9 +66,6 @@ void Item_FireBall_SpawnHitFlash(ItemObject *src, ThrownItemWork *work, signed c
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int enabled);
 extern void SpriteSlot_SetScale(void *slot, float scale);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
-extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 #ifdef __MWERKS__
 #include "game/ItemObjectManager.h"
 #else
@@ -75,34 +73,15 @@ extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *po
 static inline char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *y, void *n) { return ItemObject_GetGroundTypeAt(&pos, y, n); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
-extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
-#ifdef __MWERKS__
-extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec pos, Vec v);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_ComputeYawRelativeApproach(void *, void *, Vec *, Vec *);
 static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
-#endif
 #include "game/SoundMgr_SE.h"
-extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
-#ifdef __MWERKS__
-extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec n, int se, int flag);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
 static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
-#endif
-
-extern int Item_AdvanceFallingDrop(ItemObject *self, float k, int *landed, float *gy);
 
 
-extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
+
 
 static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w)
 {
@@ -261,7 +240,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
                     *(int *)(w->fx + 0x10) = 3;
                     break;
                 }
-                GetSpawnPosition(w->fx + 0x30, 1.0f, 1.0f, 1.0f);
+                GetSpawnPosition((Vec *)(w->fx + 0x30), 1.0f, 1.0f, 1.0f);
             }
             SoundMgr_PlaySE_Positional(0xA9, self->position, 0);
             self->subStep++;
@@ -417,19 +396,8 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
 extern void SpriteSlot_InitLoop(void *slot, int id);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w);
-extern void Item_PrepareHitRebound(ItemObject *self, void *a, void *b, void *c);
-extern void ItemHit_Dispatch(void *self, int kind, void *pos, void *kart);
-#ifdef __MWERKS__
-extern void Vec3_AddNormalizedXZ(ItemObject *self, void *a, Vec b);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Vec3_AddNormalizedXZ(ItemObject *, void *, Vec *);
 static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }
 #define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
-#endif
-extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int timer, float a, float b);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern double sin(double);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetPositionFromVec(void *slot, Vec pos);
@@ -566,7 +534,7 @@ void Item_Tick_FireBall(ItemObject *self)
         DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, mA);
     }
     if (w->fx != 0) {
-        Vec3_Copy(w->fx + 0x8C, &self->position);
+        Vec3_Copy((Vec *)(w->fx + 0x8C), &self->position);
         *(float *)(w->fx + 0xB0) = self->scale;
         *(float *)(w->fx + 0x2C) = self->sprite.alpha;
         w->fx[0x28] = self->sprite.animated;

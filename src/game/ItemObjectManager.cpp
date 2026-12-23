@@ -3,6 +3,7 @@
  * clNormal3D is the C++ class; it is declared before the C part so the C
  * headers see the same tag. */
 #include "game/types/clNormal3D.h"
+#include "game/MathLib.h"
 #include "game/GameIds.h"
 extern "C" {
 #pragma push
@@ -14,10 +15,7 @@ extern "C" {
  * 1..3 are knocked upward and remember the kart; kind 4 stops the kart. */
 #include "game/types/ItemObject.h"
 
-extern void Vec3_Copy(Vec *dst, const Vec *src);
-extern void GetSpawnPosition(Vec *out, float x, float y, float z);
 
-extern float Vec3_HorizontalDistance(const Vec *a, const Vec *b);
 void ItemObject::CheckKartCollision(ItemObject *item) {
     Vec kartPos;
     Vec itemPos;
@@ -86,12 +84,7 @@ void ItemObject::CheckKartCollision(ItemObject *item) {
  * along the centre line and flagged as hit. */
 #include "game/types/ItemObject.h"
 
-extern void Vec3_Subtract_DestFirst(Vec *dst, const Vec *a, const Vec *b);
-extern float Vec3_Magnitude_Wrapper(const Vec *v);
-extern void Vec3_Scale(float scale, Vec *dst, const Vec *src);
-extern void Vec3_Add_DestFirst(Vec *dst, const Vec *a, const Vec *b);
 
-extern float Vec3_DistanceSqrt(const Vec *a, const Vec *b);
 void ItemObject::CheckPairCollision(ItemObject *b) {
     ItemObject *obj[2];
     Vec d;
@@ -336,33 +329,13 @@ extern "C" {
 #include "game/ItemGroundProbe.h"
 
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
-#ifdef __MWERKS__
-extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float a, float b);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/Item.h"
 static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float yaw, float a, float b) { return Item_ProbeForwardGroundPitch(&pos, yaw, a, b); }
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
-#endif
-#ifdef __MWERKS__
-extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float a, float b);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float a, float b) { return Item_ProbeLateralGroundPitch(&pos, yaw, a, b); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
-#endif
-extern void Matrix4_Identity(float (*m)[4]);
-extern void Matrix4_PreMultiplyRotX(float a, float (*dst)[4], float (*src)[4]);
-extern void Matrix4_PreMultiplyRotZ(float a, float (*dst)[4], float (*src)[4]);
-extern void Mtx44_Scale_Uniform(float s, float (*dst)[4], float (*src)[4]);
-#ifdef __MWERKS__
-extern void Mtx44_Translate(float (*dst)[4], float (*src)[4], Vec v);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Mtx44_Translate(float (*dst)[4], float (*src)[4], Vec *);
 static inline void Mtx44_Translate_ByValue(float (*dst)[4], float (*src)[4], Vec v) { Mtx44_Translate(dst, src, &v); }
 #define Mtx44_Translate Mtx44_Translate_ByValue
-#endif
 extern void Object_BindMatrixSource(struct clNormal3D *obj, float (*m)[4], int flag);
 extern void Object_DriveAnimMatrix(struct clNormal3D *obj);
 extern void Object_RenderJObjTree(struct clNormal3D *obj, int mask);
@@ -465,7 +438,6 @@ void ItemObjectManager::RenderImpl()
 extern void ItemHitRegistry_PruneStale(void);
 extern int JointByName_GetWorldPosition(Vec *out, void *sprite, const char *joint);
 extern void SpriteSlot_TickAnim(SpriteSlot *sprite);
-extern void Vec3_Copy(Vec *dst, const Vec *src);
 
 #pragma use_lmw_stmw on
 void ItemObjectManager::TickActiveItems()

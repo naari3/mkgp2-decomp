@@ -5,6 +5,7 @@
  * per-race item-list and speed tuning tables.
  */
 #include "game/types/size_t.h"
+#include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/clEnemyParam.h"
 
@@ -187,12 +188,8 @@ int AI_RollItemUseProbability(int kart) {
 }
 
 extern ItemTargeting g_itemTargetingTable[];
-extern float Vec3_DistanceSqrt(void *from, void *to);
-extern float Vec3_HorizontalYawTo(void *from, void *to);
-extern float BuildOrientationFromYaw(float yaw);
-extern float FAbs_FloatAsDouble(float x);
 
-int AI_CheckTargetInRange(int item, void *from, void *to, float heading) {
+int AI_CheckTargetInRange(int item, const Vec *from, const Vec *to, float heading) {
     float diff;
 
     if (item < 0 || item > 0x115) {

@@ -1,4 +1,6 @@
 #include "game/voice/RaceVoice.h"
+#include "game/Item.h"
+#include "game/MathLib.h"
 #include "game/speed_curves.h"
 #include "game/types/DrawEffect.h"
 #include "game/types/ItemObject.h"
@@ -16,14 +18,7 @@ extern "C" {
 ItemObject *ItemObject_SpawnWithAlias(int, int);
 void * DrawEffect_SpawnDirect(void *);
 #include "game/DrawEffectHitFx.h"
-void Vec3_Copy(Vec *, const Vec *);
-void GetSpawnPosition(void *, float, float, float);
-void Vec2_RotateX(Vec *, const Vec *, float);
-void Vec2_RotateY(Vec *, const Vec *, float);
-float Rand_RangeFloat(float, float);
 void SoundMgr_PlaySE_Positional(int, Vec, int);
-int KartItem_QueryEffectStateFromIse(void *);
-void ItemHit_Dispatch(void *, void *, const Vec *, void *);
 #include "game/DrawEffectPool.h"
 
 extern "C" /* Local ABI views, recovered from the complete dispatch disassembly. */
@@ -44,20 +39,9 @@ static inline void SpriteSlot_SetTransform_ByValue(void *a0, Vec a1, Vec a2, flo
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
 void SpriteSlot_TickAnim(void *);
-void Vec3_Add_DestFirst(Vec *, const Vec *, const Vec *);
-void Vec3_Subtract_DestFirst(Vec *, const Vec *, const Vec *);
-void Vec3_Copy(Vec *, const Vec *);
-float Vec3_Magnitude_Wrapper(Vec *);
-void Vec3_Scale(float, Vec *, const Vec *);
-int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
-int Item_OrbitAnchorKart(ItemObject *, Vec *, unsigned int, float, float);
-void ItemObject_DecrementCategoryBudget(ItemObject *);
 void JointByName_GetMatrix4x4Transposed(Matrix4 *, void *, const char *);
 void JointByName_GetLocalMatrix4x3(float *, void *, const char *);
 void JointByName_GetWorldPosition(Vec *, void *, const char *);
-void Matrix4_Identity(Matrix4 *);
-void Matrix4_PreMultiplyRotY(float, Matrix4 *, const Matrix4 *);
-void Matrix4_Multiply(Matrix4 *, const Matrix4 *, const Matrix4 *);
 void DbgScene_CopyMatrix3x4Transpose(float *, const Matrix4 *);
 #ifdef __MWERKS__
 void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *, Vec, float, float);
@@ -82,7 +66,6 @@ static inline void Finish(ItemObject *item) {
     item->step = 0;
 }
 
-void Item_DecayVelocityScalar(void *, float);
 
 static void GabyouItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
 {
@@ -209,11 +192,6 @@ static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec a0, float *a1, 
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
 #include "game/KartItem.h"
-void Mtx44_GetTranslation_RowMajor(Vec *, const void *);
-void Vec3_Subtract_DestFirst(Vec *, const Vec *, const Vec *);
-void Vec3_Add_DestFirst(Vec *, const Vec *, const Vec *);
-float BuildOrientationFromYaw(float);
-void Item_DecayVelocityScalar(void *, float);
 
 static inline void InitializeImpactScale(ItemObject *item, ItemWorkCommon *context, float scale)
 {
@@ -298,11 +276,6 @@ extern "C" {
 void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *, int);
 void SpriteSlot_SetAnimFrameAndApplyScale(void *, signed char, float);
 void SpriteSlot_SetScale(SpriteSlot *, float);
-void GabyouItem_BuildLocalTransformFromHandJoint(float, float, float, ItemObject *, int);
-unsigned char FinalLapCoinJump_CheckActiveForObject(KartDriver *);
-void Item_InitLaunchFromKart(float, float, ItemObject *, const Vec *);
-void Mtx44_GetTranslation_RowMajor(Vec *, const void *);
-float Mtx44_GetYawOfPosZ_Padded(const void *);
 void ItemTracker_AcquireLock(ItemObject *);
 void ItemTracker_SetTrackPhase(ItemObject *, int);
 void ItemTracker_ReleaseLock(ItemObject *);
@@ -311,29 +284,9 @@ KartDriver *ItemTracker_GetTargetKart(ItemObject *);
 signed char ItemObject_GetGroundTypeAt(Vec, float *, int);
 #else
 #endif
-void Item_AccelClampVelocity(ItemObject *, float, float);
-void Item_HomingScanAndSteer(ItemObject *, float *, int);
-int ItemCollision_Check(ItemObject *);
 int ItemAlias_HitRemapLookup(int);
-#ifdef __MWERKS__
-void Item_ComputeYawRelativeApproach(Vec *, KartDriver *, Vec, Vec);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_ComputeYawRelativeApproach(Vec *, KartDriver *, Vec *, Vec *);
 static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *a0, KartDriver *a1, Vec a2, Vec a3) { Item_ComputeYawRelativeApproach(a0, a1, &a2, &a3); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
-#endif
-float Vec3_ToYaw(const Vec *);
-int Item_CheckWallCollision(ItemObject *, void *, void *);
-int Item_AdvanceProjectileSimple(float, float, ItemObject *, float *);
-int KartCharacterParam_GetIdentityIndex(KartDriver *);
-float KartFxParam_GetConst1p5(KartDriver *);
-void Vec3_Subtract_DestFirst(Vec *, const Vec *, const Vec *);
-void Vec3_Add_DestFirst(Vec *, const Vec *, const Vec *);
-void Vec3_Scale(float, Vec *, const Vec *);
-float Vec3_HorizontalYawTo(const Vec *, const Vec *);
-float BuildOrientationFromYaw(float);
-float AngleStepTowards_Shortest(float, float, float);
 void Effect_TwoChild_Res8F_Update(void *);
 void ItemObject_TargetFirstHomingMatch(ItemObject *, KartDriver *);
 
@@ -770,9 +723,9 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
                     if (i == 0) JointByName_GetMatrix4x4Transposed(&jointMatrix, &item->sprite, "item_right_time_joint");
                     else JointByName_GetMatrix4x4Transposed(&jointMatrix, &item->sprite, "item_left_time_joint");
                 }
-                Matrix4_Identity(&rotationMatrix);
-                Matrix4_PreMultiplyRotY(3.141592f, &rotationMatrix, &rotationMatrix);
-                Matrix4_Multiply(&jointMatrix, &rotationMatrix, &jointMatrix);
+                Matrix4_Identity(rotationMatrix.m);
+                Matrix4_PreMultiplyRotY(3.141592f, rotationMatrix.m, rotationMatrix.m);
+                Matrix4_Multiply(jointMatrix.m, rotationMatrix.m, jointMatrix.m);
                 DbgScene_CopyMatrix3x4Transpose(context->children[i]->sprite.matrix, &jointMatrix);
                 unsigned int digit = ones;
                 if (i != 0) digit = tens;

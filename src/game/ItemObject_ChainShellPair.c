@@ -1,4 +1,6 @@
 #include "game/voice/RaceVoice.h"
+#include "game/Item.h"
+#include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/DrawEffectAccess.h"
 #include "game/types/ItemObject.h"
@@ -15,13 +17,7 @@
  * up once and then fades out. The world position is always the kart
  * position plus the stored offset. */
 
-extern void Item_PrepareHitRebound(ItemObject *self, Vec *offset, Vec *vel, unsigned int *timer);
-extern void Vec3_AddNormalizedXZ(ItemObject *self, Vec *dst, Vec *dir);
-extern void ItemHit_Dispatch(ItemObject *self, int kind, Vec *pos, void *kart);
-extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 
-extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
 extern void SpriteSlot_SetScale(void *slot, float s);
 
@@ -139,29 +135,18 @@ void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *w)
  * smoke ring). Hits steal or knock the target per the ItemCollision result,
  * walls bounce it, and a planted shell ends when its hit entry expires. */
 
-extern float Vec3_ToYaw(const Vec *v);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
 extern void SpriteSlot_SetScale(void *slot, float s);
-extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
-extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *pos);
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outGroundY, int mode);
-extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern void Item_HomingScanAndSteer(ItemObject *self, float *yaw, int mode);
 #include "game/ItemHitRegistry.h"
 extern void Effect_SmokeRing3_Update(unsigned char *self);
-extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
 #include "game/types/DrawEffect.h"
-extern void Item_ComputeYawRelativeApproach(Vec *vel, void *kart, Vec *pos, Vec *prevVel);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
-extern int Item_CheckWallCollision(ItemObject *self, Vec *outNormal, int mode);
-extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec *normal, int se, int flag);
-extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, float *anchor);
-extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *out, int a);
 extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, int kind);
 
 void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
@@ -464,13 +449,9 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 #endif
 extern void SpriteSlot_TickAnim(void *slot);
 extern void SpriteSlot_Container_Free(void *self);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub);
 extern void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *sub);
-extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
-extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, float a, float b);
 extern void JointByName_GetMatrix4x4Transposed(float dst[4][4], void *slot, const char *name);
-extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 
 static inline void ChainShell_FallAndFade(ItemObject *self, ChainShellWork *sub)
 {

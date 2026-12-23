@@ -4,7 +4,7 @@
  * One original TU, 0x80052FB0..0x80056150, merged from 20 units
  * (docs/notes/rtti_classes.md, "nsCarBodyDamage").
  *
- * GC/2.0, code generated as it is read: the definitions are in address
+ * GC/2.6 (the game's compiler), code generated as it is read: the definitions are in address
  * order. The compiler emits the base lists, the six vtables, the RTTI
  * records and names in the target's order: each derived class is queued
  * at its destructor (the key function), the base, whose destructor is
@@ -270,17 +270,17 @@ extern double cos(double);
 }
 
 namespace unit_ExplosionTumble_Init {
-extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage* __restrict self, Vec3c* __restrict position, Vec3c* __restrict velocity, FxMatrix* __restrict pose);
+extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage*self, const Vec3c*position, const Vec3c*velocity, const FxMatrix*pose);
 }
 namespace unit_ItemEffectImpact_TryArmInit {
-extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage* __restrict self, Vec3c* __restrict velocity, FxMatrix* __restrict pose, int timer);
+extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, const Vec3c*velocity, const FxMatrix*pose, int timer);
 }
 
 /* 0x80052FB0..0x80053168 (was ItemEffect_BossGrab.cpp) */
 namespace unit_ItemEffect_BossGrab {
 /* Boss grab item effect: copies the pose into the grab state. */
 
-extern "C" int ItemEffect_BossGrab(C7ItemOwners *__restrict owners, const FxMatrix *__restrict pose,
+extern "C" int ItemEffect_BossGrab(C7ItemOwners *owners, const FxMatrix *pose,
                                    int flags, int duration)
 {
     if (owners->active != 0) return 0;
@@ -492,7 +492,7 @@ static inline void CrossCopy(const Vec3 *a, const Vec3 *b, Vec3 *out) {
     out->y = ty;
     out->z = tz;
 }
-extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage* __restrict self, Vec3c* __restrict position, Vec3c* __restrict velocity, FxMatrix* __restrict pose) {
+extern "C" void ExplosionTumble_Init(nsCarBodyDamage::clFlyDamage*self, const Vec3c*position, const Vec3c*velocity, const FxMatrix*pose) {
     self->Init();
     self->vel=*position;
     for(int i=0;i<16;i++) self->start.v[i]=pose->v[i];
@@ -663,7 +663,7 @@ void nsCarBodyDamage::clTornadoDamage::Init()
 namespace unit_ItemEffectDamp_TryArm {
 /* Built with GC/2.6 (constant load scheduling). */
 
-extern "C" int ItemEffectDamp_TryArm(C7ItemOwners *owners, const Vec3c *__restrict velocity,
+extern "C" int ItemEffectDamp_TryArm(C7ItemOwners *owners, const Vec3c *velocity,
                                     int timer, float value, float step)
 {
     if (owners->active != 0) return 0;
@@ -804,7 +804,7 @@ static inline void ArmHalfAngleMatrix(FxMatrix* m, ImpactArmQuat* q) {
     m->m[1][2]=2.0f*(yz+wx);
     m->m[2][2]=1.0f-2.0f*(xx+yy);
 }
-extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage* __restrict self, Vec3c* __restrict velocity, FxMatrix* __restrict pose, int timer) {
+extern "C" void ItemEffectImpact_TryArmInit(nsCarBodyDamage::clDamage*self, const Vec3c*velocity, const FxMatrix*pose, int timer) {
     self->Init();
     self->vel=*velocity;
     for(int i=0;i<16;i++) self->start.v[i]=pose->v[i];

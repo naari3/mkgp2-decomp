@@ -1,7 +1,5 @@
-extern void ItemObject_DecrementCategoryBudget();
+#include "game/Item.h"
 extern signed char ItemObject_GetGroundTypeAt(void *, void *, int);
-extern int Item_AdvanceTetherToJoint13(float, float, float, void *, void *);
-extern void Item_DecayVelocityScalar(void *, float);
 extern void SpriteSlot_InitNonLoop();
 extern void SpriteSlot_SetTransform(void *, void *, void *, float);
 
@@ -48,7 +46,7 @@ void TornadoLaunch_Tick(ItemObject *self)
         return;
     }
 
-    Vec3_Add_DestFirst(&self->position.x, &self->position.x, &self->velocity.x);
+    Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     rot = self->rotation;
     pos = self->position;
     SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
