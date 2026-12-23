@@ -4211,7 +4211,6 @@
   "src/game/clCSSceneAttract.cpp": {
     "__ct__4LBufFRC4LBuf": "__as__13SpriteTex801FFRC13SpriteTex801F",
     "__dt__6LGuardFv": "LGuard_dtor",
-    "__ct__7KartDrvFv": "__ct__10KartDriverFv",
     "__ct__9TornadoFxFiPvffiif": "TornadoEffect_Ctor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
