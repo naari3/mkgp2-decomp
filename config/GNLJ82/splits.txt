@@ -717,16 +717,11 @@ game/LapBanner.c:
 	.rodata     start:0x803123B0 end:0x80312810
 	.sdata2     start:0x806D3250 end:0x806D3278
 
-util/bitpack_read.c:
-	extab       start:0x80008F1C end:0x80008F24
-	extabindex  start:0x80021A40 end:0x80021A4C
-	.text       start:0x80088880 end:0x80088A5C
-	.sdata2     start:0x806D3278 end:0x806D3280
-
 util/bitpack.c:
-	extab       start:0x80008F24 end:0x80008F34
-	extabindex  start:0x80021A4C end:0x80021A64
-	.text       start:0x80088A5C end:0x80088C7C
+	extab       start:0x80008F1C end:0x80008F34
+	extabindex  start:0x80021A40 end:0x80021A64
+	.text       start:0x80088880 end:0x80088C7C
+	.sdata2     start:0x806D3278 end:0x806D3280
 
 game/cLNormal3DWrap.cpp:
 	extab       start:0x80008F34 end:0x80008FE4
