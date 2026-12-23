@@ -5726,6 +5726,12 @@ the C++ conversion first.
   (SpriteAnimHandle, three of four sites: `bgSpr[i]` in the scene destructor
   needs the call form, `delete` there is 4 bytes shorter).
 
+- 12-23, clCSSceneAccolade.cpp: ItemTrio_Init and PumpPair_Init are the
+  constructors of TripleHolder and PairHolder (ItemShowcase.cpp sees the same
+  classes as ShowShellA / ShowShellB; the two views are not merged yet). The
+  trio keeps its moving `c` cursor: with `parts[i]` and indexed tables the
+  body is 21 to 42 words off (four forms).
+
 ## A hand copy of a function inside its caller: count the statements (12-23)
 
 - extlib.cpp: GXChannel's constructor carried a 60-line `BindInline` copy of
