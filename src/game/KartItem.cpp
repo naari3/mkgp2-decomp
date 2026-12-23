@@ -1913,22 +1913,21 @@ HSD_JObjSetMtxDirtySub(jobj);
 }
 }
 
-int KartDriver_SetEulerY_4Joints_LastMirrored(KartDriver *self, float y)
-{
-if (self->model == 0 || self->driver == 0) {
+int KartDriver::SetEulerY_4Joints_LastMirrored(float y) {
+if (this->model == 0 || this->driver == 0) {
 return 0;
 }
-if (self->wheel[0] != 0) {
-HSD_JObjSetRotationY(self->wheel[0], y);
+if (this->wheel[0] != 0) {
+HSD_JObjSetRotationY(this->wheel[0], y);
 }
-if (self->wheel[1] != 0) {
-HSD_JObjSetRotationY(self->wheel[1], y);
+if (this->wheel[1] != 0) {
+HSD_JObjSetRotationY(this->wheel[1], y);
 }
-if (self->suspensionJoint != 0) {
-HSD_JObjSetRotationY(self->suspensionJoint, y);
+if (this->suspensionJoint != 0) {
+HSD_JObjSetRotationY(this->suspensionJoint, y);
 }
-if (self->wingJoint != 0) {
-HSD_JObjSetRotationY(self->wingJoint, -y);
+if (this->wingJoint != 0) {
+HSD_JObjSetRotationY(this->wingJoint, -y);
 }
 return 1;
 }
@@ -1974,13 +1973,12 @@ return 1;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-int KartDriver_TriggerSlotC3Action(KartDriver *self, float value)
-{
-if (self->model == 0 || self->driver == 0) {
+int KartDriver::TriggerSlotC3Action(float value) {
+if (this->model == 0 || this->driver == 0) {
 return 0;
 }
-if (self->tireFX != 0) {
-self->tireFX->AddYaw(value);
+if (this->tireFX != 0) {
+this->tireFX->AddYaw(value);
 }
 return 1;
 }
@@ -1988,13 +1986,12 @@ return 1;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-int KartDriver_AddTirePitch(KartDriver *self, float value)
-{
-if (self->model == 0 || self->driver == 0) {
+int KartDriver::AddTirePitch(float value) {
+if (this->model == 0 || this->driver == 0) {
 return 0;
 }
-if (self->tireFX != 0) {
-self->tireFX->AddPitch(value);
+if (this->tireFX != 0) {
+this->tireFX->AddPitch(value);
 }
 return 1;
 }
@@ -2002,13 +1999,12 @@ return 1;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-int KartDriver_AddTireSpin(KartDriver *self, float value)
-{
-if (self->model == 0 || self->driver == 0) {
+int KartDriver::AddTireSpin(float value) {
+if (this->model == 0 || this->driver == 0) {
 return 0;
 }
-if (self->tireFX != 0) {
-self->tireFX->AddSpinBoth(value);
+if (this->tireFX != 0) {
+this->tireFX->AddSpinBoth(value);
 }
 return 1;
 }
@@ -2126,27 +2122,25 @@ extern float PSVECSquareDistance(const Vec *a, const Vec *b);
 extern unsigned char IsRaceStarted(void);
 extern void Object_RenderJObjTree(void *obj, int flags);
 extern void Object_DriveAnimMatrix(void *obj);
-static inline unsigned char KartDriver_IsHidden(KartDriver *self)
-{
-return (self->itemBus->mask & 0x8000000000ULL) == 0 ? 0 : 1;
+inline unsigned char KartDriver::IsHidden() {
+return (this->itemBus->mask & 0x8000000000ULL) == 0 ? 0 : 1;
 }
 
-int KartDriver_Render(KartDriver *self, int mode)
-{
+int KartDriver::Render(int mode) {
 Vec pos;
 Vec camPos;
 float dist;
-if (self->localPlayer == 0 && KartDriver_IsHidden(self) == 1) {
+if (this->localPlayer == 0 && IsHidden() == 1) {
 return 1;
 }
-if (self->visible == 0) {
+if (this->visible == 0) {
 return 0;
 }
-if (self->model == 0 || self->driver == 0) {
+if (this->model == 0 || this->driver == 0) {
 return 0;
 }
 CObj_GetEyePosition(GetCourseScene3D(), &camPos);
-Object_GetJObjPositionVec(self->model, &pos);
+Object_GetJObjPositionVec(this->model, &pos);
 dist = PSVECSquareDistance(&pos, &camPos);
 if (dist >= 2560000.0f) {
 return 1;
@@ -2156,46 +2150,46 @@ return 1;
 }
 if (!IsRaceStarted()) {
 if (mode == 0 || mode == 1 || mode == 4) {
-Object_RenderJObjTree(self->model, 7);
-if (self->tireFX != 0) {
-self->tireFX->ApplyAndRender();
+Object_RenderJObjTree(this->model, 7);
+if (this->tireFX != 0) {
+this->tireFX->ApplyAndRender();
 }
 }
-} else if (self->lodFar != 0 && dist >= 78400.0f) {
+} else if (this->lodFar != 0 && dist >= 78400.0f) {
 if (mode == 0 || mode == 1 || mode == 4) {
-Object_BindMatrixSource(self->lodFar, self->matrixSource, 0);
-Object_DriveAnimMatrix(self->lodFar);
-Object_RenderJObjTree(self->lodFar, 7);
+Object_BindMatrixSource(this->lodFar, this->matrixSource, 0);
+Object_DriveAnimMatrix(this->lodFar);
+Object_RenderJObjTree(this->lodFar, 7);
 }
-} else if (self->lodMid != 0 && dist >= 40000.0f) {
+} else if (this->lodMid != 0 && dist >= 40000.0f) {
 if (mode == 0 || mode == 1 || mode == 4) {
-Object_BindMatrixSource(self->lodMid, self->matrixSource, 0);
-Object_DriveAnimMatrix(self->lodMid);
-Object_RenderJObjTree(self->lodMid, 7);
+Object_BindMatrixSource(this->lodMid, this->matrixSource, 0);
+Object_DriveAnimMatrix(this->lodMid);
+Object_RenderJObjTree(this->lodMid, 7);
 }
 } else {
 if (mode == 0 || mode == 1 || mode == 4) {
-Object_RenderJObjTree(self->model, 7);
+Object_RenderJObjTree(this->model, 7);
 }
 if (mode == 0 || mode == 2) {
-if (self->tireFX != 0) {
-self->tireFX->ApplyAndRender();
+if (this->tireFX != 0) {
+this->tireFX->ApplyAndRender();
 }
 }
 }
 if (mode == 0 || mode == 1 || mode == 3) {
-Object_RenderJObjTree(self->driver, 7);
-if (self->accessory != 0 && self->showAccessory != 0) {
-Object_RenderJObjTree(self->accessory, 7);
+Object_RenderJObjTree(this->driver, 7);
+if (this->accessory != 0 && this->showAccessory != 0) {
+Object_RenderJObjTree(this->accessory, 7);
 }
-if (self->ponytailJoint != 0 && self->ponytail != 0) {
-Object_RenderJObjTree(self->ponytail, 7);
+if (this->ponytailJoint != 0 && this->ponytail != 0) {
+Object_RenderJObjTree(this->ponytail, 7);
 }
-if (self->fAllDisp != 0) {
-((clFAllDisp *)self->fAllDisp)->Update();
+if (this->fAllDisp != 0) {
+((clFAllDisp *)this->fAllDisp)->Update();
 }
-if (self->mslDisp != 0) {
-((clMslDisp *)self->mslDisp)->Draw();
+if (this->mslDisp != 0) {
+((clMslDisp *)this->mslDisp)->Draw();
 }
 }
 return 1;

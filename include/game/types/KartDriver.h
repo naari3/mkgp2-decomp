@@ -156,6 +156,14 @@ struct KartDriver {
     int GetSlot() const { return slot; }
     float GetSpeed() const { return speed; }  /* clCGameDN jump gauge */
 #endif
+#ifdef __cplusplus
+    int AddTirePitch(float value);
+    int AddTireSpin(float value);
+    unsigned char IsHidden();
+    int Render(int mode);
+    int SetEulerY_4Joints_LastMirrored(float y);
+    int TriggerSlotC3Action(float value);
+#endif
 };
 
 #endif /* GAME_TYPES_KARTDRIVER_H */

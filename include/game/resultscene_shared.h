@@ -802,8 +802,8 @@ inline ResultFlakes::ResultFlakes() {
 }
 
 extern "C" {
-extern void KartDriver_TriggerSlotC3Action(KartDriver *d, float t);
-extern void KartDriver_AddTirePitch(KartDriver *d, float t);
+
+
 extern void RenderObj_ItemStateMachine_Timed(KartDriver *d, int n, float a, float b);
 extern float Saturate_Double(float v, float lo, float hi);
 
@@ -841,8 +841,8 @@ static inline void Slot_Place(ResultKartSlot *k) {
 }
 
 static inline void Slot_Tick(ResultKartSlot *k) {
-    KartDriver_TriggerSlotC3Action(k->driver, 0.15f);
-    KartDriver_AddTirePitch(k->driver, 0.15f);
+    k->driver->TriggerSlotC3Action(0.15f);
+    k->driver->AddTirePitch(0.15f);
     RenderObj_ItemStateMachine_Timed(k->driver, 0, 0.0f, 0.0f);
 }
 
