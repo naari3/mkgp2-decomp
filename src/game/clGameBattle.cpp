@@ -1245,7 +1245,7 @@ int clGameBattle::Update()
                                                            g_bestLapTime, g_totalRaceTime);
             SetRaceResultLatestPtr(REG_ARGS1((void *)g_raceResultCode)); /* r3 still holds the rank just stored */
             HudManager_ShowFinish(hud);
-            Object_SetByte10_Return1(scene, 1);
+            CObj_SetMode(scene, 1);
             if (g_finalRacePosition == 0) {
                 Jyugemu_Flag_SetKartDriver(flag, g_playerRenderObj);
                 WeatherSystem_OnFinish(1);

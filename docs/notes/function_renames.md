@@ -98,6 +98,9 @@ KartItem_AdvanceAnim3c	KartItem_GetBoostLevel
 KartEffectFadeTransit_GetActiveValue	KartEffectFadeTransit_GetLevel
 KartItem_GetByte_f4	CarObject_IsInWarpZone
 KartItem_GetBoostArmedAndTimer	CarObject_GetDrift
+DeadCounter_Set_ced48	OverlayText_SetColor
+Object_SetByte10_Return1	CObj_SetMode
+KartItem_FlushPendingRender_v2	KartItem_EndRenderOverride
 ```
 
 Members renamed along with them (struct fields, so they matter to a patch only

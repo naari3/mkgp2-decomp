@@ -530,10 +530,10 @@ int clCGameWC::Update()
             SetCoinCount(coins);
             if (x42) {
                 HudManager_ShowChallengeResult(hud, 1, NokoNokoChallenge_CalcResultText(this, 1, 0), (int)RC_TIME);
-                Object_SetByte10_Return1(scene, 1);
+                CObj_SetMode(scene, 1);
             } else {
                 HudManager_ShowChallengeResult(hud, 0, NokoNokoChallenge_CalcResultText(this, 0, 0), (int)RC_TIME);
-                Object_SetByte10_Return1(scene, 1);
+                CObj_SetMode(scene, 1);
             }
             NokoNokoChallenge_SaveResult(this, coins, x42);
             RC_ENDED = 1;

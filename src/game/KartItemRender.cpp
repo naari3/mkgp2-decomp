@@ -769,7 +769,7 @@ void KartItem_DispatchEffectRenderByState(TornadoEffect *item)
     }
 }
 
-void KartItem_FlushPendingRender_v2(TornadoEffect *item)
+void KartItem_EndRenderOverride(TornadoEffect *item)
 {
     if (item->secondaryVisualState != 10 && (item->visualState != 0 || item->itemCooldown % 6 <= 3)) {
         DVDLoad_AsyncStop();

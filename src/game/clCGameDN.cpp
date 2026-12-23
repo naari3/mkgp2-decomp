@@ -862,7 +862,7 @@ int clCGameDN::Update() {
                     t->slide = 0.0f;
                     t->exiting = 1;
                 }
-                Object_SetByte10_Return1(scene, 1);
+                CObj_SetMode(scene, 1);
                 g_lakituStartAnimDone = 0;
             } else if (HudManager_ResultOverlayDone(hud)) {
                 return NokoNokoChallenge_TransitionToResult(this);

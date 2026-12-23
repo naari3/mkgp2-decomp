@@ -48,7 +48,7 @@ int GetKartSlotCharId(int);
 void RaceResult_StoreLatest(int, int, float, float);
 int RaceResult_InsertSortedRank(int, int, float, float);
 void SetRaceResultLatestPtr(REG_ARGS1(void *p));
-void Object_SetByte10_Return1(clCamera *, int);
+void CObj_SetMode(clCamera *, int);
 void Jyugemu_Flag_SetKartDriver(void *, void *);
 void KartMovement_ResetOnGoal(void *);
 void KartMovement_ResetOnTimeout(void *);

@@ -102,7 +102,7 @@ void KartItem_OnFallOffOrDeath(void *car);
 void CoinJumpFlasher_SetArmed(void *car, int armed);
 int GetKartSlotCharId(int slot);
 void HudManager_ShowFinish(void *hud);
-void Object_SetByte10_Return1(void *scene, int v);
+void CObj_SetMode(void *scene, int v);
 void Jyugemu_Flag_SetKartDriver(void *flag, void *render);
 void RankLog_SetRaceResult(void *stats, int display, int pos, int time);
 void WeatherSystem_OnFinalLap(void);

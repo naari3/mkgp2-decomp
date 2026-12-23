@@ -517,7 +517,7 @@ void AI_Render(clEnemyThink *self, int arg) {
     if (self->path != 0) {
         KartItem_DispatchEffectRenderByState(self->tornado.p);
         KartDriver_RenderTimed(self->driver.p, 1, arg);
-        KartItem_FlushPendingRender_v2(self->tornado.p);
+        KartItem_EndRenderOverride(self->tornado.p);
         KartItem_FlushRenderIfReady(self->tornado.p);
         KartDriver_RenderTimed(self->driver.p, 2, arg);
         KartItem_FlushPendingRender(self->tornado.p);

@@ -2099,7 +2099,7 @@ void KartItem_RenderPipelinedWithEffects(CarObject *self) { /* 0x8004B9BC size:0
             HSD_TObjSetReflectionOffset(self->postFxU, self->postFxV);
         }
         KartDriver_RenderTimed(self->driver, 4, 1);
-        KartItem_FlushPendingRender_v2(self->tornado);
+        KartItem_EndRenderOverride(self->tornado);
         if (self->kartType > 1) {
             HSD_TObjClearReflectionOffset();
         }
