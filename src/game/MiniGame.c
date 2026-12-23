@@ -509,10 +509,10 @@ static inline int round_half(void) {
 
 static inline int CupIndex(void) {
     int cup = g_cupId;
-    if (cup >= 9) {
-        cup -= 9;
+    if (cup >= CUP_MR_CHALLENGE) {
+        cup -= CUP_MR_CHALLENGE;
     } else {
-        cup -= 1;
+        cup -= CUP_MR;
     }
     return cup;
 }
@@ -649,10 +649,10 @@ int NokoNokoChallenge_TransitionToResult(void) {
 
 /* Cup number -> index within its group (cups 9+ are the second group). */
 static inline int CupIndexOf(int cup) {
-    if (cup >= 9) {
-        cup -= 9;
+    if (cup >= CUP_MR_CHALLENGE) {
+        cup -= CUP_MR_CHALLENGE;
     } else {
-        cup -= 1;
+        cup -= CUP_MR;
     }
     return cup;
 }

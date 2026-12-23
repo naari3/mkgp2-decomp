@@ -374,8 +374,8 @@ static inline int CompletionStage(void) {
 static inline unsigned char RankReached(PlayerData *p, int cc, int cup) {
     int rank;
     if (cc < 0 || cc > 2) return 0;
-    if (cup < 1 || cup >= 17) return 0;
-    if (cup >= 9) cup -= 9; else cup -= 1;
+    if (cup < CUP_MR || cup >= CUP_COUNT) return 0;
+    if (cup >= CUP_MR_CHALLENGE) cup -= CUP_MR_CHALLENGE; else cup -= CUP_MR;
     rank = p->cupRank[(unsigned int)cc][cup];
     if (rank >= 4) return 1;
     return 0;
@@ -395,8 +395,8 @@ static inline unsigned char AllCupsComplete(PlayerData *self, int cc) {
  * row; the two readers were compiled from different spellings. */
 static inline unsigned char RankReachedSigned(PlayerData *p, int cc, int cup) {
     if (cc < 0 || cc > 2) return 0;
-    if (cup < 1 || cup >= 17) return 0;
-    if (cup >= 9) cup -= 9; else cup -= 1;
+    if (cup < CUP_MR || cup >= CUP_COUNT) return 0;
+    if (cup >= CUP_MR_CHALLENGE) cup -= CUP_MR_CHALLENGE; else cup -= CUP_MR;
     { int rank = p->cupRank[cc][cup];
     if (rank >= 4) return 1; }
     return 0;
@@ -807,7 +807,7 @@ void PlayerData_RecordCupClear(PlayerData *self, int cup, int mode, unsigned cha
         PlayerData old = *self;
         int normalized = cup;
         int cc = g_ccClass;
-        if (cup >= 9 && cup <= 16) normalized = cup - 8;
+        if (cup >= CUP_MR_CHALLENGE && cup <= CUP_DN_CHALLENGE) normalized = cup - 8;
         if (mode == 0) {
             if (CupRank(&old, cc, normalized) < 5) {
                 RoundResult *p = RoundResult_GetInstance(); p->rankImproved = 1;
