@@ -345,6 +345,13 @@ used to force an order.
   sSpeedCurves (the .rodata base) and kFlowDebugText: as literals they would
   have to come out in kFlowDebugText's order ("application\n" first, which no
   function before the inline constructor uses), not tried yet.
+- **Owner header prototypes that differ from their definitions** (12-23,
+  lane 2): `python3 -I tools/proto_mismatch.py` lists 130. Most are the
+  Vec / Vec3 / Vec3f / float * family or int vs unsigned char (the second
+  changes callers' code, so leave it); the ones with real type mix-ups are
+  few (Sci2Card_IsStatus1Zero `int *` vs `Sci2Card *`, ShellPile_Spawn
+  TaruState vs ItemWorkCommon, Tween_GetValue, TEXLoadPalette_Retry).
+  SpriteGroup_CreateOrInit's was fixed on 12-23.
 
 ## Local structs that copy a shared type (lane 2, 12-23)
 
