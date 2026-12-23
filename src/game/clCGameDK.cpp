@@ -223,7 +223,7 @@ void RenderObj_UseItem(void *, int, int);
 unsigned char NokoNoko_CheckHitAndKill(NkVec *pos, NkVec *hit, float radius);
 void KartItem_GetCarVelocityVec3(void *car, NkVelVec *out);
 void Vec3_Normalize(void *in, void *out);
-unsigned char IsCardValid();
+#include "game/SpriteGroupCreate.h"
 #include "game/Debug.h"
 NkSlot *KartItem_GetCurrentISESlot(void *);
 HSD_JObj *ResolveJointByName(void *model, const char *name);

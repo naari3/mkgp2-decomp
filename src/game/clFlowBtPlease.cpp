@@ -44,7 +44,7 @@ void CObj_ApplyViewport(void *, const float *);
 #include "game/CourseUiTables.h"
 const char *Course_GetName(int, int, int);
 void TexMgr_SetTextureW(void *, const char *, ...);
-unsigned char IsCardValid();
+#include "game/SpriteGroupCreate.h"
 unsigned char FaceEffect_IsSlotActive(int);
 #include "game/RankLog.h"
 int GetDisplayBufferIndex();

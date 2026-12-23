@@ -84,7 +84,7 @@ unsigned char NokoNokoChallenge_HandleBrakeInput(void *, int);
 void ChallengeGoalCamera_Update(void *, void *, void *);
 #include "game/LakituStart.h"
 void SpriteLayer_SetResource(void *, int);
-unsigned char IsCardValid();
+#include "game/SpriteGroupCreate.h"
 int CObj_GetEyePosition(void *, Vec3 *);
 int CObj_GetInterest(void *, Vec3 *);
 #ifdef __MWERKS__
