@@ -442,10 +442,10 @@ typedef struct CharacterDataRow {
     void *driver_model;
     void *kart_model;
     void *p0C[4];
-    float anim1C;
+    float winAnimEnd;
     unsigned char flag20;
     unsigned char pad21[3];
-    float anim24;
+    float placedAnimEnd;
     unsigned int x28;
 } CharacterDataRow;
 CharacterDataRow g_characterDataTable[15] = {

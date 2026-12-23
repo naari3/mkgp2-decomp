@@ -122,6 +122,7 @@ if it spells them):
   timedSeFrames (0x3F).
 - KartAudioChannel: flag6 -> voicesOn.
 - ItemUseStats: flag14 -> used (set when the item is used), flag15 -> equipped.
+- CharacterData: anim1C/anim24 -> winAnimEnd/placedAnimEnd (end frames of animations 0x2A and 0x2B).
 
 ## Kept as they are (12-23)
 

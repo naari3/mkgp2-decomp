@@ -716,7 +716,7 @@ clCSKartModel::~clCSKartModel() {
 extern "C" void clCSKartModel_PlayWinAnim(clCSKartModel *p) {
     p->anim_state = 2;
     p->frame = 0.0f;
-    p->end_frame = GetCharacterDataEntry(p->chara)->anim1C;
+    p->end_frame = GetCharacterDataEntry(p->chara)->winAnimEnd;
     if (p->chara == 3) {
         HSD_JObjClearFlags(p->handPaJoint, 0x10);
         HSD_JObjSetFlags(p->handGooJoint, 0x10);
@@ -731,7 +731,7 @@ extern "C" void clCSKartModel_PlayWinAnim(clCSKartModel *p) {
 extern "C" void clCSKartModel_PlayPlacedAnim(clCSKartModel *p) {
     p->anim_state = 3;
     p->frame = 0.0f;
-    p->end_frame = GetCharacterDataEntry(p->chara)->anim24;
+    p->end_frame = GetCharacterDataEntry(p->chara)->placedAnimEnd;
     HSD_JObjClearFlags(p->handGooJoint, 0x10);
     HSD_JObjSetFlags(p->handPaJoint, 0x10);
     HSD_JObjSetFlags(p->handFinJoint, 0x10);

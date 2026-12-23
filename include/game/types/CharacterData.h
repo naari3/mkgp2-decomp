@@ -9,9 +9,9 @@ struct CharacterData {
     /* 0x004 */ void *driver_model;
     /* 0x008 */ void *kart_model;
     /* 0x00C */ unsigned char pad_00C[0x10];
-    /* 0x01C */ float anim1C;
+    /* 0x01C */ float winAnimEnd;
     /* 0x020 */ unsigned char pad_020[0x4];
-    /* 0x024 */ float anim24;
+    /* 0x024 */ float placedAnimEnd;
     /* 0x028 */ unsigned char pad_028[0x4];
 };
 
