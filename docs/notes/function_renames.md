@@ -970,3 +970,9 @@ Offset- or number-style names left alone, and why:
   (where each of the six result models stops after sliding in from x 718).
 - resultscene.cpp: lbl_806D8664 -> g_resultFrameAnimBase (first resource id
   of the 13-frame animation, per half; preloaded and stepped through).
+- 12-23, lane 1: include/game/car.h declares CarObject_HandleObstacleHit with
+  `struct ItemObject *` (was BiribiriHitInfo *); nsEffectSpeed.h,
+  ItemBoxProcessPickupPrivate.h and PhysicsCollisionPrivate.h declare
+  CarObject_GetRenderObj as returning `struct KartDriver *` (was void *).
+  BiribiriLand.cpp, ReverseChallenge.cpp and ef_speed.cpp include car.h
+  instead of their own copies.

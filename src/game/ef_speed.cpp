@@ -3,7 +3,7 @@
 
 extern "C" {
 void KartMovement_SetMueScale(void *kart, float scale);
-void KartMovement_SetSpeedScale(void *kart, float scale);
+#include "game/car.h"
 void MemoryManager_TimedFree(void *p);
 }
 
