@@ -38,7 +38,7 @@ typedef float Mtx[3][4];
 
 
 DObjView *HSD_JObjGetDObj(HSD_JObj *jobj);
-extern unsigned int HSD_JObjGetFlags(void *);
+extern unsigned int HSD_JObjGetFlags(HSD_JObj *);
 TObjView *HSD_MObjGetTObj(MObjView *mobj);
 TObjView *HSD_TObjGetNext(TObjView *tobj);
 void PSMTXTrans(Mtx m, float x, float y, float z);
@@ -803,8 +803,8 @@ void HSD_JObjAddAnimAll(HSD_JObj *, void *, void *, void *);
 void HSD_JObjReqAnimByFlags(HSD_JObj *, unsigned int, float);
 void HSD_AObjInitEndCallBack(void);
 void HSD_AObjInvokeCallBacks(void);
-void HSD_AObjInterpretAnim(void *, HSD_JObj *, AnimCallback);
-void HSD_DObjAnimAll(void *);
+void HSD_AObjInterpretAnim(HSD_AObj *, HSD_JObj *, AnimCallback);
+void HSD_DObjAnimAll(HSD_DObj *);
 void HSD_JObjCheckDepend(HSD_JObj *);
 }
 static inline void *First(void **list) { if (list == 0) return 0; return list[0]; }
@@ -1182,8 +1182,8 @@ void HSD_JObjAddAnimAll(HSD_JObj *, void *, void *, void *);
 void HSD_JObjReqAnimByFlags(HSD_JObj *, unsigned int, float);
 void HSD_AObjInitEndCallBack(void);
 void HSD_AObjInvokeCallBacks(void);
-void HSD_AObjInterpretAnim(void *, HSD_JObj *, AnimCallback);
-void HSD_DObjAnimAll(void *);
+void HSD_AObjInterpretAnim(HSD_AObj *, HSD_JObj *, AnimCallback);
+void HSD_DObjAnimAll(HSD_DObj *);
 void HSD_JObjCheckDepend(HSD_JObj *);
 }
 static inline void RequestSelf(clNormal3D *self) {
@@ -1431,7 +1431,7 @@ extern "C" {
 
 extern void clModelM_Construct(AnimRow*, void**, HSD_JObj**);
 extern HSD_JObj* HSD_JObjLoadJoint(void*);
-extern int clNormal3D_FlattenJObjTree(HSD_JObj*, HSD_JObj**, int);
+extern int clNormal3D_FlattenJObjTree(HSD_JObj *, HSD_JObj**, int);
 #include "game/Debug.h"
 
 static inline void* FirstAnimation(void** list)

@@ -56,9 +56,9 @@ typedef struct SRViewingRect {
     float top, bottom, left, right;
     int bits;
 } SRViewingRect;
-void HSD_CObjSetInterest(void *cobj, SRVec3 *interest);
-void HSD_CObjGetEyePosition(void *cobj, SRVec3 *out);
-void HSD_CObjGetUpVector(void *cobj, SRVec3 *out);
+void HSD_CObjSetInterest(HSD_CObj *cobj, SRVec3 *interest);
+void HSD_CObjGetEyePosition(HSD_CObj *cobj, SRVec3 *out);
+void HSD_CObjGetUpVector(HSD_CObj *cobj, SRVec3 *out);
 void HSD_StartRender(int pass);
 void HSD_EndRender(void);
 void HSD_MtxGetTranslate(void *mtx, SRVec3 *out);
@@ -76,7 +76,7 @@ void HSD_ViewingRectAddSphere(SRViewingRect *rect, SRVec3 *position, float radiu
 
 
 extern "C" {
-void HSD_ShadowRemove(void *);
+void HSD_ShadowRemove(HSD_Shadow *);
 void HSD_ShadowDeleteObject(void *, void *);
 void HSD_ShadowAddObject(void *, void *);
 }
