@@ -1,4 +1,5 @@
 #include "game/SceneFog.h"
+#include "game/GameIds.h"
 #include "game/HudManager.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/miyazakishare/DListUtil.h"
@@ -331,9 +332,9 @@ clCGameDN::clCGameDN() {
         KartDriver *r = car->GetDriver();
         r->localPlayer = 1;
     }
-    KartMovement_EquipItem(car->GetDriver(), 0x17);
+    KartMovement_EquipItem(car->GetDriver(), ITEM_DASH_KINOKO);
     itemSlot = new ItemSelectChildSprite(0);
-    itemSlot->SetItem(0x17, 0);
+    itemSlot->SetItem(ITEM_DASH_KINOKO, 0);
     SetPlayerCarObject(car);
     g_playerRenderObj = car->GetDriver();
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
