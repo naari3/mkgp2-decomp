@@ -626,19 +626,15 @@ extern const float g_rivalRoute2b[684] = {
     -4175.017f, -199.0002f, 5246.8804f, -4247.6f, -199.0002f, 5245.916f, -4328.893f, -199.0002f,
     5244.836f, -4410.186f, -199.0002f, 5243.756f
 };
-extern const void *const g_rivalRoutes[12] = {
-    (void *)&g_rivalRoute0a,
-    (void *)0xCF,
-    (void *)&g_rivalRoute0b,
-    (void *)0x13F,
-    (void *)&g_rivalRoute1a,
-    (void *)0xBF,
-    (void *)&g_rivalRoute1b,
-    (void *)0xFF,
-    (void *)&g_rivalRoute2a,
-    (void *)0xB9,
-    (void *)&g_rivalRoute2b,
-    (void *)0xE4
+typedef struct RRPathRoute {
+    RRVec3 *pts;
+    int count;
+} RRPathRoute;
+/* Per lane: the two routes (points, point count) RRPathFollower follows. */
+extern const RRPathRoute g_rivalRoutes[3][2] = {
+    { { (RRVec3 *)g_rivalRoute0a, 207 }, { (RRVec3 *)g_rivalRoute0b, 319 } },
+    { { (RRVec3 *)g_rivalRoute1a, 191 }, { (RRVec3 *)g_rivalRoute1b, 255 } },
+    { { (RRVec3 *)g_rivalRoute2a, 185 }, { (RRVec3 *)g_rivalRoute2b, 228 } },
 };
 /* RIRival::Update tuning (.sdata, ahead of the RTTI records) */
 float g_rivalAiSteerGain = 5.0f;
@@ -1008,10 +1004,6 @@ extern float PSVECSquareMag(const RRVec3 *v);
  */
 
 /* --- forward decls --- */
-typedef struct RRPathRoute {
-    RRVec3 *pts;
-    int count;
-} RRPathRoute;
 /* --- asm function bodies (.text order = fn address order) --- */
 /*
  * RRPathFollower::Update 0x80135EFC size:0x24C
@@ -1022,7 +1014,7 @@ typedef struct RRPathRoute {
  * is what the locals of an inlined function are (regalloc_patterns).
  */
 static inline const RRPathRoute *RR_Routes(int lane) {
-    return ((RRPathRoute (*)[2])g_rivalRoutes)[lane];
+    return g_rivalRoutes[lane];
 }
 
 /* fakematch (trace, regalloc_patterns 78): RRPathFollower::CalcDistance needs the
