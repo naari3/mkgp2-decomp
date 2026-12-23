@@ -1,10 +1,9 @@
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/Scene3D.h"
 #include "game/types/bitfields.h"
 #include "game/LakituStartPrivate.h"
 extern "C" {
 void *GetCourseScene3D();
-void CObj_GetEyePosition(void *, Vec3f *);
-void CObj_GetInterest(void *, Vec3f *);
 void Vec3_Normalize(const Vec3f *, Vec3f *);
 
 #include "game/PCBCheck.h"

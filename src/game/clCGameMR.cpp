@@ -5,6 +5,7 @@
  */
 
 #include "game/SceneFog.h"
+#include "game/Scene3D.h"
 #include "game/ItemObjectManager.h"
 #include "game/clNormal3D.h"
 #include "game/types/clCarObject.h"
@@ -88,8 +89,6 @@ extern void __assert(const char *file, int line, const char *cond);
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
 extern const Vec3 g_suikaBallFenceEdges[4][2];
-extern void CObj_GetInterest(void *cobj, Vec3 *v);
-extern void CObj_GetEyePosition(void *cobj, Vec3 *v);
 #include "game/ChallengeGoalCamera.h"
 #include "game/Debug.h"
 extern void *GetInputManager(void);
@@ -139,8 +138,6 @@ void CourseObjectManager_Init(void);
 #include "game/clGameMain.h"
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/clItemBoxManager.h"
-void Scene3D_GetCameraPos(void *scene, float *a, float *b);
-void Scene3D_SetupProjection(void *scene, float a, float b);
 int MiniGame_GetTimerValue(void);
 #include "game/PreloadEffectResources.h"
 float *MiniGame_GetCourseData(void);

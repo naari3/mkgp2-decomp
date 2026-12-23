@@ -1,5 +1,6 @@
 /* Reverse-run minigame: real clCGameWC and compiler-emitted RTTI. */
 #include "game/types/ItemObject.h"
+#include "game/Scene3D.h"
 #include "game/ItemObjectManager.h"
 #include "game/types/clCarObject.h"
 #include "game/HudManager.h"
@@ -123,10 +124,6 @@ extern "C" {
 typedef struct RCCoinTier { int limit; int coins; } RCCoinTier;
 
 
-extern void CObj_GetInterest(void *cam, void *out);
-extern void CObj_ApplyViewport(void *cam, void *in);
-extern void CObj_LoadIntoGX(void *cam, void *in);
-extern void CObj_GetEyePosition(void *cam, void *out);
 #include "game/ChallengeGoalCamera.h"
 #include "game/CourseEnvironment.h"
 extern void *GetInputManager(void);
@@ -208,8 +205,6 @@ extern void CourseObjectManager_Init();
 extern int IsUraCourseFromSubMode(void);
 #include "game/PreloadEffectResources.h"
 extern HSD_LObj *HSD_LObjLoadDesc(void *desc);
-extern void Scene3D_GetCameraPos(void *scene, float *a, float *b);
-extern void Scene3D_SetupProjection(void *scene, float a, float b);
 extern void SoundChannels_ClearAll();
 #include "game/clItemBoxManager.h"
 extern void Vec3_Normalize(void *src, void *dst);

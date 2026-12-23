@@ -1,4 +1,5 @@
 #include "game/types/WeatherSystem.h"
+#include "game/Scene3D.h"
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 #include "game/types/clCarObject.h"
@@ -720,8 +721,6 @@ extern "C" {
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern void CObj_GetInterest(void *, void *);
-extern void CObj_GetEyePosition(void *, void *);
 #include "game/ChallengeGoalCamera.h"
 extern void *GetInputManager(void);
 extern void *InputMgr_GetPlayer(void *mgr, int idx);
@@ -1609,8 +1608,6 @@ extern int MiniGame_GetTimerValue(void);
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
 extern struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
-extern void Scene3D_GetCameraPos(void *scene, float *a, float *b);
-extern void Scene3D_SetupProjection(void *scene, float a, float b);
 extern void SoundChannels_ClearAll();
 #include "game/clItemBoxManager.h"
 extern void TransitionEffect_GetOrCreate();

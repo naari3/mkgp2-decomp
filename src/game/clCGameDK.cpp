@@ -1,5 +1,6 @@
 
 #include "game/SceneFog.h"
+#include "game/Scene3D.h"
 #include "game/types/clCarObject.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/miyazakishare/DListUtil.h"
@@ -72,8 +73,6 @@ HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/clItemBoxManager.h"
 #include "game/car.h"
 void KartMovement_EquipItem(void *obj, int item);
-void Scene3D_GetCameraPos(void *scene, float *a, float *b);
-void Scene3D_SetupProjection(void *scene, float a, float b);
 #include "game/PreloadEffectResources.h"
 #include "game/SpriteHandle.h"
 void *Archive_GetRootJObj(void *o);
@@ -216,8 +215,6 @@ void __assert(const char *file, int line, const char *expr);
 void HSD_JObjSetupMatrixSub(HSD_JObj *);
 void Vec3_Subtract(NkVec *a, NkVec *b, NkVec *out);
 float Vec3_Dot(NkVec *a, NkVec *b);
-int CObj_GetEyePosition(void *, Vec3 *);
-int CObj_GetInterest(void *, Vec3 *);
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(Vec3, Vec3);
 #else

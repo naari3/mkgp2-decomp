@@ -1,3 +1,4 @@
+#include "game/MemoryManager_Alloc.h"
 /* Send a magnetic-track write command (0x53) to the card reader: a
  * 0x48-byte "00"/"01"-prefixed track image. Returns 1 when the command was
  * queued. */
@@ -13,8 +14,6 @@ typedef struct CardRW {
     int retries;              /* 0x1C */
 } CardRW;
 
-extern unsigned char *AllocArray(unsigned long size);
-extern void MemoryManager_Free(void *p);
 extern void *memset(void *dst, int c, unsigned long n);
 extern void *memcpy(void *dst, const void *src, unsigned long n);
 extern unsigned char Sci2Card_BuildPacket(CardRW *self, int port, unsigned char *header, int a, int cmd,

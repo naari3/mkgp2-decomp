@@ -5,6 +5,7 @@
  * the scale expression so it remains a temporary across the magnitude call.
  */
 #include "game/voice/RaceVoice.h"
+#include "game/SoundMgr_SE.h"
 #include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
@@ -59,7 +60,6 @@ void Item_DecayVelocityScalar(void *, float);
 int ItemCollision_Check(ItemObject *);
 short ItemAlias_HitRemapLookup(int);
 void ItemHit_Dispatch(ItemObject *,int,int,int);
-void SoundMgr_PlaySE_Positional(int,Vec,int);
 void Effect_HitFlash_Update(void *);
 DrawEffect *DrawEffect_SpawnDirect(void (*)(void *));
 #ifdef __MWERKS__

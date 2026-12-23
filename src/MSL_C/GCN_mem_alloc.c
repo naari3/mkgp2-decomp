@@ -1,3 +1,4 @@
+#include "game/Debug.h"
 /**
  * GCN_mem_alloc.c
  * Description:
@@ -8,7 +9,6 @@ typedef int OSHeapHandle;
 extern volatile OSHeapHandle __OSCurrHeap;
 
 /* OSReport */
-void OSReport(const char* msg, ...);
 void* OSGetArenaLo(void);
 void* OSGetArenaHi(void);
 void OSSetArenaLo(void* newLo);

@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/SoundMgr_SE.h"
 #include "game/ItemTracker.h"
 #include "game/SpriteSlot.h"
 #include "game/ItemObjectManager.h"
@@ -50,7 +51,6 @@ extern void DrawEffect_ItemHitBurst_Spawn(Vec *, Vec *, signed char);
 static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec a0, Vec a1, signed char a2) { DrawEffect_ItemHitBurst_Spawn(&a0, &a1, a2); }
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
 #endif
-void SoundMgr_PlaySE_Positional(unsigned int, Vec, int);
 #ifdef __MWERKS__
 float Item_ProbeForwardGroundPitch(Vec, float, float, float);
 #else

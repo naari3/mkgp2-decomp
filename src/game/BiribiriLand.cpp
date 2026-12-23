@@ -1,6 +1,7 @@
 /* clNormal3D is a class (constructed further down); declare it in C++ mode
  * before the item headers name it. */
 #include "game/types/WeatherSystem.h"
+#include "game/Scene3D.h"
 #include "game/clNormal3D.h"
 #include "game/types/clCarObject.h"
 #include "game/types/clNormal3D.h"
@@ -174,8 +175,6 @@ typedef struct BiribiriCoinRank {
 typedef float BiribiriMtx[3][4];
 
 extern "C" {
-void CObj_GetInterest(void *scene, Vec *v);
-void CObj_GetEyePosition(void *scene, Vec *v);
 #include "game/ChallengeGoalCamera.h"
 void *GetInputManager(void);
 clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
@@ -587,8 +586,6 @@ void CourseObjectManager_Init(void);
 struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/clItemBoxManager.h"
 void Vec3_Normalize(Vec *src, Vec *dst);
-void Scene3D_GetCameraPos(void *scene, float *a, float *b);
-void Scene3D_SetupProjection(void *scene, float a, float b);
 #include "game/PreloadEffectResources.h"
 extern const char *g_biribiriObjFiles[];
 }

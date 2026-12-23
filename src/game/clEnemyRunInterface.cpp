@@ -14,6 +14,7 @@
  * The seven floats at 0x806D1930 are this TU's globals; their dynamic
  * initialisation is the TU's __sinit (0x801F0C80). */
 #include "game/ItemEffectBusPrivate.h"
+#include "game/Debug.h"
 #include "game/TornadoEffect.h"
 #include "game/KartItem.h"
 #include "game/types/clCarObject.h"
@@ -1581,7 +1582,6 @@ extern "C" {
  * are addressed off its pooled section base, so the block is defined here
  * in target order. */
 extern const float lbl_806DA468;
-extern void DebugPrintf(const char *, ...);
 
 /* element type read off the values (all floats), not from code */
 const float clEnemyRunInterface_rodata_803BD920[258] = {
