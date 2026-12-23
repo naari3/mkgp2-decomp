@@ -299,21 +299,21 @@ int PathManager_UpdateAll(UpdateManager *self)
         if (e->node < 0) continue;
         if (e->pathVariant != e->kart->lapSegment) {
             int variant = e->kart->lapSegment;
-            if (g_cupId == 4 && g_longRoundFlag == 1) {
+            if (g_cupId == CUP_PC && g_longRoundFlag == 1) {
                 if (g_reverseRoundFlag == 0) {
                     if (variant == 1) e->node = 0x2E; else e->node = 0x65;
                 } else {
                     if (variant == 1) e->node = 0xE; else e->node = 0x47;
                 }
             }
-            if (g_cupId == 14 || (g_cupId == 6 && g_longRoundFlag == 0)) {
+            if (g_cupId == CUP_RB_CHALLENGE || (g_cupId == CUP_RB && g_longRoundFlag == 0)) {
                 if (g_reverseRoundFlag == 0) {
                     if (variant == 1) e->node = 0x38; else e->node = 0xB7;
                 } else {
                     if (variant == 1) e->node = 0x47; else e->node = 0x141;
                 }
             }
-            if (g_cupId == 6 && g_longRoundFlag == 1) {
+            if (g_cupId == CUP_RB && g_longRoundFlag == 1) {
                 if (g_reverseRoundFlag == 0) {
                     if (variant == 1) e->node = 0x3B; else e->node = 0xA3;
                 } else {
@@ -322,7 +322,7 @@ int PathManager_UpdateAll(UpdateManager *self)
             }
             e->pathVariant = variant;
         }
-        if (g_cupId == 14 || (g_cupId == 6 && g_longRoundFlag == 0)) {
+        if (g_cupId == CUP_RB_CHALLENGE || (g_cupId == CUP_RB && g_longRoundFlag == 0)) {
             if (g_reverseRoundFlag == 0) {
                 if (RANGE(0x38,0x3E)) node = FIND(e->node,0,4);
                 else if (RANGE(0xB7,0xC1)) node = FIND(e->node,0,4);
@@ -332,7 +332,7 @@ int PathManager_UpdateAll(UpdateManager *self)
                 else if (RANGE(0x141,0x147)) node = FIND(e->node,0,4);
                 else NORMAL();
             }
-        } else if (g_cupId == 6 && g_longRoundFlag == 1) {
+        } else if (g_cupId == CUP_RB && g_longRoundFlag == 1) {
             if (g_reverseRoundFlag == 0) {
                 if (RANGE(0x3A,0x40)) node = FIND(e->node,0,4);
                 else if (RANGE(0xA2,0xA8)) node = FIND(e->node,0,4);
@@ -346,13 +346,13 @@ int PathManager_UpdateAll(UpdateManager *self)
                 if (node >= e->node) { if (node == 0x64) node++; }
                 else { if (node == 0x64) node--; }
             }
-        } else if (g_cupId == 5) {
+        } else if (g_cupId == CUP_KP) {
             if (g_longRoundFlag == 0) {
                 if (RANGE(0x1E,0x37)) node = FIND(e->node,0,5); else NORMAL();
             } else {
                 if (RANGE(0x1E,0x37)) node = FIND(e->node,0,5); else NORMAL();
             }
-        } else if (g_cupId == 4 && g_longRoundFlag == 1) {
+        } else if (g_cupId == CUP_PC && g_longRoundFlag == 1) {
             if (g_reverseRoundFlag == 0) {
                 if (RANGE(0x2E,0x34)) node = FIND(e->node,0,4);
                 else if (RANGE(0x65,0x6B)) node = FIND(e->node,0,4);
@@ -362,7 +362,7 @@ int PathManager_UpdateAll(UpdateManager *self)
                 else if (RANGE(0x47,0x4D)) node = FIND(e->node,0,4);
                 else NORMAL();
             }
-        } else if (g_cupId == 7) {
+        } else if (g_cupId == CUP_YI) {
             if (g_longRoundFlag == 0) {
                 if (g_reverseRoundFlag == 0) {
                     if (RANGE(0x5C,0x60)) node = FIND(0x60,-1,2); else NORMAL();

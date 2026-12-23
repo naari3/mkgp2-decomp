@@ -1,4 +1,5 @@
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/GameIds.h"
 #include "game/ItemSelectChildSprite.h"
 #include "game/KartChoiceOwnerPrivate.h"
 #include "game/clGame.h"
@@ -348,6 +349,6 @@ ItemSelectChildSprite::ItemSelectChildSprite(int mode_)
     SpriteHandle_RecomputeCull(handle);
     overlay = new ItemSelectChildOverlay;
     variant = g_gameMode;
-    if (g_cupId == 0x10) variant = 3;
+    if (g_cupId == CUP_DN_CHALLENGE) variant = 3;
 }
 

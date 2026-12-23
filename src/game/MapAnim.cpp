@@ -2,6 +2,7 @@
  * clMapAnim (key-frame joint tracks) and clMapAnimHSD, with the course track
  * tables. Was JointTracks.cpp + TaskBuckets.cpp. */
 #include "game/types/text_word.h"
+#include "game/GameIds.h"
 #include "game/types/clMapAnim.h"
 /* --- owned .rodata 0x803E5D38..0x803EEE30 (tools/own_data.py) --- */
 extern "C" char lbl_806DBDD8[];
@@ -3804,8 +3805,8 @@ extern "C" {
 int MapAnim_LoadCupGroup(clMapAnimManager *self, const char *name, int group, void *model) {
     const TrackGroup *groups;
     switch (g_cupId) {
-    case 7: case 15: groups = (const TrackGroup *)kMapAnimGroups_YIA; break;
-    case 8: case 16: groups = (const TrackGroup *)kMapAnimGroups_DNA; break;
+    case CUP_YI: case CUP_YI_CHALLENGE: groups = (const TrackGroup *)kMapAnimGroups_YIA; break;
+    case CUP_DN: case CUP_DN_CHALLENGE: groups = (const TrackGroup *)kMapAnimGroups_DNA; break;
     default: return 0;
     }
     if (!groups) return 0;

@@ -738,7 +738,7 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
         done = 1;
         return;
     }
-    if (g_cupId >= 9) {
+    if (g_cupId >= CUP_MR_CHALLENGE) {
         AddCoinsFromExtraStage();
     } else if (g_gameMode != GAMEMODE_TA) {
         CalcEarnedCoins();

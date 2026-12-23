@@ -433,7 +433,7 @@ static inline int BurnCharacter(KartDriver *kart) {
         if ((((unsigned int)PcbSlot_GetByIndex(kart->slot)[6] >> 1)&3U)<2U) return -1;
     } else {
         if (g_kartVariant < 2) return -1;
-        if (g_cupId >= 9) return -1;
+        if (g_cupId >= CUP_MR_CHALLENGE) return -1;
     }
     c=kart->chara;
     if (c<0 || c>=15) return -1;
@@ -508,7 +508,7 @@ static inline int CharacterIndex(KartDriver *kart) {
         if ((((unsigned int)PcbSlot_GetByIndex(kart->slot)[6] >> 1) & 3U) < 2U) return -1;
     } else {
         if (g_kartVariant < 2) return -1;
-        if (g_cupId >= 9) return -1;
+        if (g_cupId >= CUP_MR_CHALLENGE) return -1;
     }
     index = kart->chara;
     if (index < 0 || index >= 15) return -1;
@@ -539,7 +539,7 @@ static inline int KartTrail_GetCharacter(KartDriver *driver)
         if (g_kartVariant < 2) {
             return -1;
         }
-        if (g_cupId >= 9) {
+        if (g_cupId >= CUP_MR_CHALLENGE) {
             return -1;
         }
     }
@@ -576,7 +576,7 @@ static inline int DriftSpark_GetCharacter(KartDriver *driver)
         if (g_kartVariant < 2) {
             return -1;
         }
-        if (g_cupId >= 9) {
+        if (g_cupId >= CUP_MR_CHALLENGE) {
             return -1;
         }
     }
@@ -691,7 +691,7 @@ static inline int Chain_GetColorIndex(KartDriver *kart)
         }
     } else if (g_kartVariant < 2) {
         return -1;
-    } else if (g_cupId >= 9) {
+    } else if (g_cupId >= CUP_MR_CHALLENGE) {
         return -1;
     }
     v = kart->chara;
@@ -872,7 +872,7 @@ static inline int ItemStarAura_GetCharacter(KartDriver *driver)
         if (g_kartVariant < 2) {
             return -1;
         }
-        if (g_cupId >= 9) {
+        if (g_cupId >= CUP_MR_CHALLENGE) {
             return -1;
         }
     }
@@ -1446,7 +1446,7 @@ void KartFx_DispatchGroupD_RingBurst(void *owner, KartFxState *payload, void *mo
                 angle = BuildOrientationFromYaw(0.26179934f + angle);
             } }
         }
-        if (g_cupId != 8 && enabled) {
+        if (g_cupId != CUP_DN && enabled) {
             DrawEffect *effect = DrawEffect_SpawnDirect(EffectVfx86_BoostRingCenter_Tick);
             if (effect) effect->driver = payload->kart;
         }

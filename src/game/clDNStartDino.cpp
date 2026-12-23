@@ -1325,7 +1325,7 @@ clDNStartDino::clDNStartDino(HSD_JObj *at) {
     challenge = 0;
     DebugPrintf(" CreateMapEffect : clDNStartDino\n");
     anim = new clMapAnimManager;
-    if (g_cupId >= 9) {
+    if (g_cupId >= CUP_MR_CHALLENGE) {
         challenge = 1;
         gate = new clNormal3D("DNA_startgate_challenge.dat", 0);
         anim->Load("DNA_startgate_challenge.dat", 0, gate, kStartGateMotions);
@@ -1400,7 +1400,7 @@ void clDNStartDino::Update() {
     }
     hideFire = 1;
     hideGate = 1;
-    if (g_cupId >= 9) {
+    if (g_cupId >= CUP_MR_CHALLENGE) {
         CObj_GetEyePosition(GetCourseScene3D(), &eye9);
         float z = eye9.z;
         hideGate = 0;

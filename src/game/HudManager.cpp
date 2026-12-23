@@ -605,7 +605,7 @@ HUDInitView::HUDInitView(int value) : owner(new HUDList)
     unused74 = 0.0f;
     style = -1;
     memset(entries, 0, sizeof(entries));
-    if (g_cupId >= 9 && g_cupId <= 16) {
+    if (g_cupId >= CUP_MR_CHALLENGE && g_cupId <= CUP_DN_CHALLENGE) {
         clStartGo_Load();
         clCpopSuccess_Preload();
         clCpopFail_Preload();

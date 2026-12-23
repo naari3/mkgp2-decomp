@@ -621,8 +621,8 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
     ProcessSystemTick(0);
     self->archive = new clRom(GetCollisionBinFilename());
     self->archiveRegistration = SceneDrawList_RegisterArchive(self->archive, 4);
-    if (g_cupId == 4) self->objects = GetCourseObjectTable();
-    else if (g_cupId == 6) self->objects = GetCourseObjectTable();
+    if (g_cupId == CUP_PC) self->objects = GetCourseObjectTable();
+    else if (g_cupId == CUP_RB) self->objects = GetCourseObjectTable();
     else if (g_gameMode != GAMEMODE_VS) self->objects = GetCourseObjectTable();
     else self->objects = (CourseObject *)(tables + 0x1790);
     if (self->objects) {
@@ -637,8 +637,8 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
     ProcessSystemTick(0);
     self->zoneManager = new clMapAnimManager;
     ProcessSystemTick(0);
-    if (g_cupId == 7 || g_cupId == 8 || g_cupId == 15) {
-        if (g_cupId == 8) {
+    if (g_cupId == CUP_YI || g_cupId == CUP_DN || g_cupId == CUP_YI_CHALLENGE) {
+        if (g_cupId == CUP_DN) {
             if (!g_longRoundFlag) {
                 if (!g_reverseRoundFlag) self->zones = (CourseZone *)(tables + 0x1330);
                 else self->zones = (CourseZone *)(tables + 0x13D0);
@@ -650,7 +650,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
                 else self->zones = (CourseZone *)(tables + 0x16C8);
             }
         }
-        if (g_cupId == 7) {
+        if (g_cupId == CUP_YI) {
             if (!g_longRoundFlag) {
                 if (!g_reverseRoundFlag) self->zones = (CourseZone *)(tables + 0x738);
                 else self->zones = (CourseZone *)(tables + 0x8A0);
@@ -659,7 +659,7 @@ int CourseScene_Load(CourseEnvironmentView *self, int course) {
                 else self->zones = (CourseZone *)(tables + 0xC38);
             }
         }
-        if (g_cupId == 15) self->zones = (CourseZone *)(tables + 0x738);
+        if (g_cupId == CUP_YI_CHALLENGE) self->zones = (CourseZone *)(tables + 0x738);
         used = 0;
         nextSlot = self;
         CourseZone *zone;

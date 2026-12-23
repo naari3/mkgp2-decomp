@@ -160,14 +160,14 @@ extern "C" void *GameMode_DispatchSceneInit(void) {
     RoundResult_Destroy();
     RoundResult_GetInstance();
     switch (g_cupId) {
-    case 9:
-    case 10:
-    case 11:
-    case 12:
-    case 13:
-    case 14:
-    case 15:
-    case 16:
+    case CUP_MR_CHALLENGE:
+    case CUP_DK_CHALLENGE:
+    case CUP_WC_CHALLENGE:
+    case CUP_PC_CHALLENGE:
+    case CUP_KP_CHALLENGE:
+    case CUP_RB_CHALLENGE:
+    case CUP_YI_CHALLENGE:
+    case CUP_DN_CHALLENGE:
         return ChallengeDemo_Create();
     }
     rec = SINGLETON_INSTANCE((GMPlayerRecord *)g_rankLog);

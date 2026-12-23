@@ -6,7 +6,7 @@ by enum names from include/game/GameIds.h.
 
 VAR_REGEX matches the variable or field (e.g. 'g_gameMode'); PREFIX picks
 the constants from GameIds.h (e.g. GAMEMODE_).  Handled forms:
-`VAR == N`, `VAR != N`, `N == VAR`, `VAR = N;` and `case N:` inside
+`VAR == N`, `VAR != N`, `VAR < N` (and <=, >, >=), `N == VAR`, `VAR = N;` and `case N:` inside
 `switch (VAR)`.  Values with no constant are left as numbers.  A file
 that is changed gets `#include "game/GameIds.h"` after its first
 #include line (or at the top) unless it already has it.
@@ -42,7 +42,7 @@ def apply(text, var, names):
         n += 1
         return m.group(1) + m.group(2) + nm
 
-    text = re.sub(r'(\b(?:%s)\s*)(==\s*|!=\s*|=(?!=)\s*)%s\b(?!\.)' % (var, NUM), r_cmp, text)
+    text = re.sub(r'(\b(?:%s)\s*)(==\s*|!=\s*|<=\s*|>=\s*|<(?![<=])\s*|>(?![>=])\s*|=(?!=)\s*)%s\b(?!\.)' % (var, NUM), r_cmp, text)
 
     def r_rev(m):
         nonlocal n

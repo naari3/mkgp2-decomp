@@ -1,4 +1,5 @@
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/types/pcb_link.h"
 #include "game/types/bitfields.h"
@@ -189,7 +190,7 @@ static inline int NameResOf(int chara, int slot, unsigned char useSlot) {
         }
         return res;
     }
-    if (g_cupId == 14) {
+    if (g_cupId == CUP_RB_CHALLENGE) {
         if (g_roundIndex < 4) {
             chara = 13;
         } else {
@@ -230,7 +231,7 @@ int FaceEffect_GetNameRes(int slot, int chara, unsigned char useSlot) {
         }
         return res;
     }
-    if (g_cupId == 14) {
+    if (g_cupId == CUP_RB_CHALLENGE) {
         if (g_roundIndex < 4) {
             chara = 13;
         } else {

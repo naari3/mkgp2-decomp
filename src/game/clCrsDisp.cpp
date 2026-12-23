@@ -228,7 +228,7 @@ void clCrsDisp::UpdateMarkers() {
     int slot;
     me = GetDisplayBufferIndex();
     marker.localTeam = self->lapSegment;
-    if (g_cupId == 7) {
+    if (g_cupId == CUP_YI) {
         marker.cup7 = 1;
     } else {
         marker.cup7 = 0;
