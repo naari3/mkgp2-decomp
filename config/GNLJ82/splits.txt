@@ -717,16 +717,11 @@ game/LapBanner.c:
 	.rodata     start:0x803123B0 end:0x80312810
 	.sdata2     start:0x806D3250 end:0x806D3278
 
-util/bitpack_read.c:
-	extab       start:0x80008F1C end:0x80008F24
-	extabindex  start:0x80021A40 end:0x80021A4C
-	.text       start:0x80088880 end:0x80088A5C
-	.sdata2     start:0x806D3278 end:0x806D3280
-
 util/bitpack.c:
-	extab       start:0x80008F24 end:0x80008F34
-	extabindex  start:0x80021A4C end:0x80021A64
-	.text       start:0x80088A5C end:0x80088C7C
+	extab       start:0x80008F1C end:0x80008F34
+	extabindex  start:0x80021A40 end:0x80021A64
+	.text       start:0x80088880 end:0x80088C7C
+	.sdata2     start:0x806D3278 end:0x806D3280
 
 game/cLNormal3DWrap.cpp:
 	extab       start:0x80008F34 end:0x80008FE4
@@ -4473,7 +4468,11 @@ dolphin/os/OSTime.c:
 	.text       start:0x8025CC68 end:0x8025D08C
 	.data       start:0x804F36D8 end:0x804F3738
 
+init/__start.c:
+	.init       start:0x80003100 end:0x80003400
+
 init/__ppc_eabi_init.c:
+	.init       start:0x80003400 end:0x80003458
 	.text       start:0x8025D08C end:0x8025D120
 
 dolphin/mtx/mtx.c:
@@ -4656,6 +4655,7 @@ TRK_MINNOW_DOLPHIN/flush_cache.c:
 	.text       start:0x8026D98C end:0x8026D9C4
 
 TRK_MINNOW_DOLPHIN/mem_TRK.c:
+	.init       start:0x80003458 end:0x800034AC
 	.text       start:0x8026D9C4 end:0x8026DA7C
 
 TRK_MINNOW_DOLPHIN/targimpl.c:
@@ -4667,7 +4667,11 @@ TRK_MINNOW_DOLPHIN/targimpl.c:
 TRK_MINNOW_DOLPHIN/mpc_7xx_603e.c:
 	.text       start:0x8026F4BC end:0x8026F82C
 
+init/__exception.s:
+	.init       start:0x800034AC end:0x800053E0
+
 TRK_MINNOW_DOLPHIN/dolphin_trk.c:
+	.init       start:0x800053E0 end:0x8000540C
 	.text       start:0x8026F82C end:0x8026FB48
 	.data       start:0x804F4740 end:0x804F4780
 	.bss        start:0x8067D108 end:0x8067D110
@@ -5011,12 +5015,9 @@ triforce/dvdlow_data.c:
 	.sbss       start:0x806D1DA8 end:0x806D1DB0
 
 triforce/jvsio.c:
-	.text       start:0x8028250C end:0x80285778
+	.text       start:0x8028250C end:0x802857E0
 	.data       start:0x804F5630 end:0x804F56E4
 	.bss        start:0x8067E2A0 end:0x806834F0
-
-triforce/jvsio_access.c:
-	.text       start:0x80285778 end:0x802857E0
 
 triforce/dvdlow.c:
 	.text       start:0x802857E0 end:0x80286314
@@ -5296,22 +5297,12 @@ sysdolphin/baselib/tobj.c:
 	.sdata2     start:0x806DCB88 end:0x806DCBB8
 
 sysdolphin/baselib/state.c:
-	.text       start:0x802C0938 end:0x802C0B74
-	.data       start:0x804FBE30 end:0x804FBF50
+	.text       start:0x802C0938 end:0x802C1518
+	.data       start:0x804FBE30 end:0x804FBF90
 	.bss        start:0x806CCFB0 end:0x806CCFC8
 	.sdata      start:0x806D0CD0 end:0x806D0CD8
-
-sysdolphin/baselib/state_render.c:
-	.text       start:0x802C0B74 end:0x802C0FF8
-
-sysdolphin/baselib/state_color.c:
-	.text       start:0x802C0FF8 end:0x802C106C
-	.sdata2     start:0x806DCBB8 end:0x806DCBC8
-
-sysdolphin/baselib/state_cache.c:
-	.text       start:0x802C106C end:0x802C1518
-	.data       start:0x804FBF50 end:0x804FBF90
 	.sbss       start:0x806D20D0 end:0x806D2110
+	.sdata2     start:0x806DCBB8 end:0x806DCBC8
 
 sysdolphin/baselib/tev.c:
 	.text       start:0x802C1518 end:0x802C22D8
@@ -5568,38 +5559,5 @@ zlib/inffast.c:
 	.text       start:0x802E82E8 end:0x802E88D0
 	.data       start:0x804FDFF8 end:0x804FE048
 
-init/__check_pad3.c:
-	.init       start:0x80003100 end:0x80003140
-
-init/debug_bba.c:
-	.init       start:0x80003140 end:0x80003154
-
-init/__start.c:
-	.init       start:0x80003154 end:0x80003400
-
-init/__init_hardware.c:
-	.init       start:0x80003400 end:0x80003424
-
-init/__flush_cache.c:
-	.init       start:0x80003424 end:0x80003458
-
-init/memset_returning_dst.c:
-	.init       start:0x80003458 end:0x80003488
-
-init/memcpy_bytewise.c:
-	.init       start:0x80003488 end:0x800034AC
-
-init/__exception.s:
-	.init       start:0x800034AC end:0x800053E0
-
-init/OSResetSystem_NoArgs.c:
-	.init       start:0x800053E0 end:0x8000540C
-
-init/memset.c:
-	.init       start:0x8000540C end:0x8000543C
-
-init/__fill_mem.c:
-	.init       start:0x8000543C end:0x800054F4
-
-init/memcpy.c:
-	.init       start:0x800054F4 end:0x80005544
+init/__mem.c:
+	.init       start:0x8000540C end:0x80005544

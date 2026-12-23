@@ -53,8 +53,6 @@ extern Vec3 cobjload_default_up;
 #define DegToRad(a) ((a) * 0.01745329252F)
 #undef __FILE__
 #define __FILE__ "cobj.c"
-#undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? (void) 0 : __assert(__FILE__, line, #cond))
 void CObjUpdateFunc(void*, int, HSD_ObjData*);
 int CObjInit(HSD_Class*);
 int CObjLoad(HSD_CObj*, HSD_CObjDesc*);

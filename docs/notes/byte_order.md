@@ -121,7 +121,7 @@ wrapped these in a `LE_AS_WRITTEN` macro that dropped the swap off-target;
 that was wrong and was taken back out.)
 
 Things that look like swaps and are not: `(r << 24) | (g << 16) | (b << 8) | a`
-is colour packing, and `src/util/bitpack_read.c` builds values from single
+is colour packing, and `bitpack_read_field_by_name` in `src/util/bitpack.c` builds values from single
 bytes, so both give the same result on either host.
 
 ## Not files, same problem

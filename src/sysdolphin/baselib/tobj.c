@@ -21,8 +21,6 @@ Mtx pos_texgen_mtx;
 
 #undef __FILE__
 #define __FILE__ "tobj.c"
-#undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? (void) 0 : __assert(__FILE__, line, #cond))
 
 /* .sbss comes out in reverse order of definition. */
 HSD_TObj* tobj_head;
@@ -456,7 +454,6 @@ extern void* tobj_uv_mtx;
 extern f32 tobj_reflection_offset_u;
 extern f32 tobj_reflection_offset_v;
 extern int tobj_reflection_offset_on;
-
 
 extern GXTexCoordID pos_texgen_coord;
 extern Mtx pos_texgen_mtx;

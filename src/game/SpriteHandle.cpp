@@ -1,3 +1,4 @@
+#include <dolphin/gx/GXEnum.h>
 #include "game/types/c_region.h"
 #include "game/clItemBoxManager.h"
 C_REGION_BEGIN
@@ -72,7 +73,7 @@ int Resource_LoadTexUV(int id, float *uv, float *uv2)
     if (d->clut) {
         GXLoadTlut(&slot->tlutObjs[idx], g_tlutNameIds[(signed char)slot->tlutNames[idx]]);
     }
-    GXLoadTexObj(&slot->texObjs[idx], 0);
+    GXLoadTexObj(&slot->texObjs[idx], GX_TEXMAP0);
     ResourceTable_GetOffsetXY(id, &uv[0], &uv[1]);
     uv[0] += 0.5f;
     uv[0] += 0.5f;
@@ -100,7 +101,7 @@ int Resource_LoadTexUV(int id, float *uv, float *uv2)
         if (d->clut) {
             GXLoadTlut(&slot->tlutObjs[idx], g_tlutNameIds[(signed char)slot->tlutNames[idx]]);
         }
-        GXLoadTexObj(&slot->texObjs[idx], 1);
+        GXLoadTexObj(&slot->texObjs[idx], GX_TEXMAP1);
         if (uv2) {
             ResourceTable_GetOffsetXY(next, &uv2[0], &uv2[1]);
             uv2[0] += 0.5f;
@@ -196,7 +197,7 @@ static void TEXGetGXTexObjFromPalette(TEXPalette *pal, GXTexObj *to, unsigned in
     GXInitTexObj(to, tdp->tex->data, tdp->tex->width, tdp->tex->height, tdp->tex->format, tdp->tex->wrapS,
                  tdp->tex->wrapT, mipMap);
     GXInitTexObjLOD(to, tdp->tex->minFilter, tdp->tex->magFilter, tdp->tex->minLOD, tdp->tex->maxLOD,
-                    tdp->tex->lodBias, 0, tdp->tex->edgeLODEnable, 0);
+                    tdp->tex->lodBias, 0, tdp->tex->edgeLODEnable, GX_ANISO_1);
 }
 
 static void TEXGetGXTexObjFromPaletteCI(TEXPalette *pal, GXTexObj *to, GXTlutObj *tlo, unsigned int tlut,
@@ -213,7 +214,7 @@ static void TEXGetGXTexObjFromPaletteCI(TEXPalette *pal, GXTexObj *to, GXTlutObj
     GXInitTexObjCI(to, tdp->tex->data, tdp->tex->width, tdp->tex->height, tdp->tex->format, tdp->tex->wrapS,
                    tdp->tex->wrapT, mipMap, tlut);
     GXInitTexObjLOD(to, tdp->tex->minFilter, tdp->tex->magFilter, tdp->tex->minLOD, tdp->tex->maxLOD,
-                    tdp->tex->lodBias, 0, tdp->tex->edgeLODEnable, 0);
+                    tdp->tex->lodBias, 0, tdp->tex->edgeLODEnable, GX_ANISO_1);
 }
 
 /* ASSUMED: two compiled-out assertions. Nothing of them is left in the code,
@@ -479,10 +480,10 @@ extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
     g_spriteCachedUseTex2 = useTex2;
 
     if (modeChanged) {
-        GXSetChanCtrl(4, 1, 1, 1, 1, 2, 2);
-        GXSetAlphaCompare(7, 0, 0, 7, 0);
+        GXSetChanCtrl(GX_COLOR0A0, 1, GX_SRC_VTX, GX_SRC_VTX, 1, GX_DF_CLAMP, GX_AF_NONE);
+        GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
         GXSetZCompLoc(1);
-        GXSetZMode(1, 3, 1);
+        GXSetZMode(1, GX_LEQUAL, 1);
         GXSetScissor(g_spriteSavedGXState.scissor[0], g_spriteSavedGXState.scissor[1], g_spriteSavedGXState.scissor[2], g_spriteSavedGXState.scissor[3]);
         GXSetViewport(g_spriteSavedGXState.viewport[0], g_spriteSavedGXState.viewport[1], g_spriteSavedGXState.viewport[2],
             g_spriteSavedGXState.viewport[3], g_spriteSavedGXState.viewport[4], g_spriteSavedGXState.viewport[5]);
@@ -496,11 +497,11 @@ extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
     if (tevChanged) {
         if (useTex2) {
             GXSetNumTexGens(2);
-            GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
-            GXSetTexCoordGen2(1, 1, 5, 0x3C, 0, 0x7D);
+            GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
+            GXSetTexCoordGen2(GX_TEXCOORD1, GX_TG_MTX2x4, GX_TG_TEX1, GX_IDENTITY, 0, GX_PTIDENTITY);
         } else if (useTex) {
             GXSetNumTexGens(1);
-            GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
+            GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
         } else {
             GXSetNumTexGens(0);
         }
@@ -525,48 +526,48 @@ extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
             coord = 0;
             map = 0;
         }
-        GXSetTevOrder(0, coord, map, useColor ? 4 : 0xFF);
+        GXSetTevOrder(GX_TEVSTAGE0, coord, map, useColor ? 4 : 0xFF);
         if (useTex2) {
-            GXSetTevOrder(1, 1, 1, 0xFF);
+            GXSetTevOrder(GX_TEVSTAGE1, GX_TEXCOORD1, GX_TEXMAP1, GX_COLOR_NULL);
         }
         switch (h->tevMode) {
         case 1:
-            GXSetTevOp(0, 3);
+            GXSetTevOp(GX_TEVSTAGE0, GX_REPLACE);
             break;
         case 2:
-            GXSetTevOp(0, 4);
+            GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
             break;
         case 3:
-            GXSetTevColorIn(0, 8, 9, 0xB, 0xA);
-            GXSetTevColorOp(0, 0, 0, 0, 1, 0);
+            GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_TEXC, GX_CC_TEXA, GX_CC_RASA, GX_CC_RASC);
+            GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
             break;
         case 4:
-            GXSetTevColorIn(0, 8, 0xF, 0xF, 0xA);
-            GXSetTevColorOp(0, 0, 0, 0, 1, 0);
+            GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_TEXC, GX_CC_ZERO, GX_CC_ZERO, GX_CC_RASC);
+            GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
             break;
         default:
-            GXSetTevOp(0, 0);
+            GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
             break;
         }
         if (useTex2) {
-            GXSetTevColorIn(1, 0, 0xF, 0xF, 0xF);
-            GXSetTevColorOp(1, 0, 0, 0, 1, 0);
-            GXSetTevAlphaIn(1, 7, 4, 0, 7);
-            GXSetTevAlphaOp(1, 0, 0, 0, 1, 0);
+            GXSetTevColorIn(GX_TEVSTAGE1, GX_CC_CPREV, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO);
+            GXSetTevColorOp(GX_TEVSTAGE1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+            GXSetTevAlphaIn(GX_TEVSTAGE1, GX_CA_ZERO, GX_CA_TEXA, GX_CA_APREV, GX_CA_ZERO);
+            GXSetTevAlphaOp(GX_TEVSTAGE1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
         }
     }
 
     if (tevChanged || modeChanged) {
         GXClearVtxDesc();
-        GXSetVtxDesc(9, 1);
+        GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
         if (!is3D) {
-            GXSetVtxAttrFmt(0, 9, 0, 4, 0);
+            GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XY, GX_F32, 0);
         } else {
-            GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+            GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
         }
         if (useColor) {
-            GXSetVtxDesc(0xB, 1);
-            GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
+            GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+            GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
         }
     }
     if (useTex) {
@@ -574,25 +575,25 @@ extern "C" void SpriteHandle_DrawDefault(SpriteHandle *h) {
             if (h->tlut != 0) {
                 GXLoadTlut((GXTlutObj *)h->tlut, 0);
             }
-            GXLoadTexObj((GXTexObj *)h->texObj, 0);
+            GXLoadTexObj((GXTexObj *)h->texObj, GX_TEXMAP0);
             g_spriteCachedTexObj = (unsigned int)h->texObj;
         }
         if (tevChanged || modeChanged) {
-            GXSetVtxDesc(0xD, 1);
-            GXSetVtxAttrFmt(0, 0xD, 1, 4, 0);
+            GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+            GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
         }
     }
     if (useTex2) {
         if (h->tlut2 != 0) {
             GXLoadTlut((GXTlutObj *)h->tlut2, 1);
         }
-        GXLoadTexObj((GXTexObj *)h->texObj2, 1);
+        GXLoadTexObj((GXTexObj *)h->texObj2, GX_TEXMAP1);
         g_spriteCachedTexObj2 = (unsigned int)h->texObj2;
-        GXSetVtxDesc(0xE, 1);
-        GXSetVtxAttrFmt(0, 0xE, 1, 4, 0);
+        GXSetVtxDesc(GX_VA_TEX1, GX_DIRECT);
+        GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX1, GX_TEX_ST, GX_F32, 0);
     }
 
-    GXBegin(0x80, 0, 4);
+    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     for (i = 0; i < 4; i++) {
         if (!is3D) {
             GXPosition2f32(h->corner[i][0], h->corner[i][1]);
@@ -685,7 +686,6 @@ void DisplayBuffers_Reset(void);
 #include "game/LUT_Trig.h"
 signed char ResourceTable_GetFlagsByte(int id);
 void ResourceTable_GetScaleXY(int id, float *x, float *y);
-void *memset(void *p, int c, unsigned long n);
 void __destroy_arr(void *, void *, unsigned long, unsigned long);
 extern unsigned int g_spriteLists[];
 void __construct_array(void *, void *, void *, unsigned long, unsigned long);
@@ -805,10 +805,10 @@ extern "C" void SpriteHandle_DrawAllLayers(void) {
     for (i = 0; i < 8; i++) {
         SpriteHandle_DrawLayer(i);
     }
-    GXSetChanCtrl(4, 1, 1, 1, 1, 2, 2);
-    GXSetAlphaCompare(7, 0, 0, 7, 0);
+    GXSetChanCtrl(GX_COLOR0A0, 1, GX_SRC_VTX, GX_SRC_VTX, 1, GX_DF_CLAMP, GX_AF_NONE);
+    GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
     GXSetZCompLoc(1);
-    GXSetZMode(1, 3, 1);
+    GXSetZMode(1, GX_LEQUAL, 1);
     GXSetScissor(g_spriteSavedGXState.scissor[0], g_spriteSavedGXState.scissor[1], g_spriteSavedGXState.scissor[2], g_spriteSavedGXState.scissor[3]);
     GXSetViewport(g_spriteSavedGXState.viewport[0], g_spriteSavedGXState.viewport[1], g_spriteSavedGXState.viewport[2], g_spriteSavedGXState.viewport[3], g_spriteSavedGXState.viewport[4], g_spriteSavedGXState.viewport[5]);
     GXSetProjectionv(g_spriteSavedGXState.proj);
@@ -829,15 +829,15 @@ extern "C" void SpriteHandle_Begin2D(unsigned char a) {
     g_spriteCachedPosMode = a;
     GXSetZCompLoc(0);
     if (a == 1) {
-        GXSetZMode(1, 3, 1);
+        GXSetZMode(1, GX_LEQUAL, 1);
     } else {
-        GXSetZMode(0, 7, 1);
+        GXSetZMode(0, GX_ALWAYS, 1);
     }
     GXGetCullMode(&g_spriteSavedGXState.cullMode);
     GXGetProjectionv(g_spriteSavedGXState.proj);
     GXGetViewportv(g_spriteSavedGXState.viewport);
     GXGetScissor(&g_spriteSavedGXState.scissor[0], &g_spriteSavedGXState.scissor[1], &g_spriteSavedGXState.scissor[2], &g_spriteSavedGXState.scissor[3]);
-    GXSetCullMode(0);
+    GXSetCullMode(GX_CULL_NONE);
     GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
     if (!a) {
         n = 100.0f;
@@ -847,7 +847,7 @@ extern "C" void SpriteHandle_Begin2D(unsigned char a) {
         f = 301.0f;
     }
     C_MTXOrtho(proj, 240.0f, -240.0f, -320.0f, 320.0f, n, f);
-    GXSetProjection(proj, 1);
+    GXSetProjection(proj, GX_ORTHOGRAPHIC);
     GXSetScissor(0, 0, 640, 480);
     up.x = 0.0f;
     up.y = -1.0f;
@@ -859,10 +859,10 @@ extern "C" void SpriteHandle_Begin2D(unsigned char a) {
     at.y = pos.y;
     at.z = 0.0f;
     C_MTXLookAt(view, &pos, &up, &at);
-    GXLoadPosMtxImm(view, 0);
-    GXSetCurrentMtx(0);
-    GXSetAlphaCompare(4, 0, 1, 4, 0);
-    GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
+    GXLoadPosMtxImm(view, GX_PNMTX0);
+    GXSetCurrentMtx(GX_PNMTX0);
+    GXSetAlphaCompare(GX_GREATER, 0, GX_AOP_OR, GX_GREATER, 0);
+    GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_NONE, GX_AF_NONE);
     g_spriteCachedTevMode = 5;
     for (i = 0; i < 15; i++) {
         g_spriteCachedTexSlots[i] = 0;
@@ -1134,10 +1134,10 @@ extern "C" void SpriteHandle_DrawLayerMask(unsigned int mask) {
             SpriteHandle_DrawLayer(i);
         }
     }
-    GXSetChanCtrl(4, 1, 1, 1, 1, 2, 2);
-    GXSetAlphaCompare(7, 0, 0, 7, 0);
+    GXSetChanCtrl(GX_COLOR0A0, 1, GX_SRC_VTX, GX_SRC_VTX, 1, GX_DF_CLAMP, GX_AF_NONE);
+    GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
     GXSetZCompLoc(1);
-    GXSetZMode(1, 3, 1);
+    GXSetZMode(1, GX_LEQUAL, 1);
     GXSetScissor(g_spriteSavedGXState.scissor[0], g_spriteSavedGXState.scissor[1], g_spriteSavedGXState.scissor[2], g_spriteSavedGXState.scissor[3]);
     GXSetViewport(g_spriteSavedGXState.viewport[0], g_spriteSavedGXState.viewport[1], g_spriteSavedGXState.viewport[2], g_spriteSavedGXState.viewport[3], g_spriteSavedGXState.viewport[4], g_spriteSavedGXState.viewport[5]);
     GXSetProjectionv(g_spriteSavedGXState.proj);
@@ -1152,10 +1152,10 @@ extern "C" void SpriteHandle_DrawSingleLayer(int type) {
     }
     SpriteHandle_Begin2D(g_spriteCachedPosMode);
     SpriteHandle_DrawLayer(t);
-    GXSetChanCtrl(4, 1, 1, 1, 1, 2, 2);
-    GXSetAlphaCompare(7, 0, 0, 7, 0);
+    GXSetChanCtrl(GX_COLOR0A0, 1, GX_SRC_VTX, GX_SRC_VTX, 1, GX_DF_CLAMP, GX_AF_NONE);
+    GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_AND, GX_ALWAYS, 0);
     GXSetZCompLoc(1);
-    GXSetZMode(1, 3, 1);
+    GXSetZMode(1, GX_LEQUAL, 1);
     GXSetScissor(g_spriteSavedGXState.scissor[0], g_spriteSavedGXState.scissor[1], g_spriteSavedGXState.scissor[2], g_spriteSavedGXState.scissor[3]);
     GXSetViewport(g_spriteSavedGXState.viewport[0], g_spriteSavedGXState.viewport[1], g_spriteSavedGXState.viewport[2], g_spriteSavedGXState.viewport[3], g_spriteSavedGXState.viewport[4], g_spriteSavedGXState.viewport[5]);
     GXSetProjectionv(g_spriteSavedGXState.proj);

@@ -13,7 +13,7 @@ extern "C" {
 int Chara_GetIconId(int chara);
 const char *Chara_GetName(int id, int lang);
 int Cup_GetModelResource(int cup, int mode);
-int Cup_GetName(int id, int lang);
+const char *Cup_GetName(int id, int lang);
 float *ItemClass_GetColor(int a);
 struct ShowXform *Item_GetDisplayXform(int item);
 

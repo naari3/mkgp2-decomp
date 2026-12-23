@@ -41,9 +41,9 @@ struct clCGameKP : clCGame {
     float hitT;                 /* 0x98 */
     int shellWait;              /* 0x9C */
     float yaw;                  /* 0xA0 */
-    void *lavaJointA;           /* 0xA4 */
-    void *lavaJointB;           /* 0xA8 */
-    void *lavaJointC;           /* 0xAC */
+    struct HSD_JObj *lavaJointA;           /* 0xA4 */
+    struct HSD_JObj *lavaJointB;           /* 0xA8 */
+    struct HSD_JObj *lavaJointC;           /* 0xAC */
     HSD_JObj *skydome;          /* 0xB0 */
     HSD_JObj *skycloud;         /* 0xB4 */
     float skydomeAngle;         /* 0xB8 */

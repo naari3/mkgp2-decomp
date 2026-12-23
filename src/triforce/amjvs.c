@@ -1,4 +1,6 @@
 #include <triforce/amjvs_internal.h>
+/* A file setting: the unit is built with an unroll budget of 16 instructions. */
+#pragma opt_unroll_instr_count 16
 #include "triforce/amjvs.h"
 
 JvsMgr g_amJvs;
@@ -172,14 +174,12 @@ static inline s32 ReadCoins(s32 node, s16** out, u8* chans) {
     return 0;
 }
 
-/* The up-counting loop gives the target's cmplwi/ble guard; the smaller unroll
-   budget makes MWCC unroll it 4x (srwi. 2 / andi. 3) instead of 8x. */
-#pragma push
-#pragma opt_unroll_instr_count 16
+/* The up-counting loop gives the target's cmplwi/ble guard; the unit's
+   unroll budget (16, set at the top) makes MWCC unroll it 4x
+   (srwi. 2 / andi. 3) instead of 8x. */
 s32 AmJvs_GetCoinsNoLock(s32 node, s16** out, u8* chans) {
     return ReadCoins(node, out, chans);
 }
-#pragma pop
 
 s32 AmJvs_GetCoin(s32 node, u32 ch) {
     OSSemaphore* sem = &Mgr.sem;

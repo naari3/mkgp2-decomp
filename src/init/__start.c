@@ -1,14 +1,9 @@
-#pragma scheduling off
-
 extern void __init_hardware(void);
-extern void __check_pad3(void);
 extern void DBInit(void);
 extern void OSInit(void);
 extern void __init_user(void);
 extern void InitMetroTRK(void);
 extern void InitMetroTRK_BBA(void);
-extern void __set_debug_bba(void);
-extern int __get_debug_bba(void);
 extern int main(int argc, char *argv[]);
 extern void exit(int);
 extern void memcpy(void *dst, const void *src, unsigned long n);
@@ -16,6 +11,25 @@ extern void memset(void *dst, int c, unsigned long n);
 extern void __flush_cache(void *addr, unsigned long size);
 
 #include "PowerPC_EABI_Support/Runtime/__ppc_eabi_linker.h"
+
+extern void OSResetSystem(int reset, unsigned long reset_code, int force_menu);
+extern unsigned char Debug_BBA;
+
+__declspec(section ".init") void __check_pad3(void) {
+    if ((*(volatile unsigned short *)0x800030E4 & 0xEEF) == 0xEEF) {
+        OSResetSystem(0, 0, 0);
+    }
+}
+
+__declspec(section ".init") void __set_debug_bba(void) {
+    Debug_BBA = 1;
+}
+
+__declspec(section ".init") unsigned char __get_debug_bba(void) {
+    return Debug_BBA;
+}
+
+#pragma scheduling off
 
 __declspec(section ".init") static void __init_registers(void);
 __declspec(section ".init") static void __init_data(void);

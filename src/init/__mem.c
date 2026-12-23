@@ -1,6 +1,13 @@
 typedef unsigned char u8;
 typedef unsigned long u32;
 
+__declspec(section ".init") void __fill_mem(void *dst, int c, unsigned long n);
+
+__declspec(section ".init") void *memset(void *dst, int c, unsigned long n) {
+    __fill_mem(dst, c, n);
+    return dst;
+}
+
 __declspec(section ".init") void __fill_mem(void *dst, int c, unsigned long n) {
     u8 *cdest;
     u32 *idest;
@@ -52,5 +59,29 @@ __declspec(section ".init") void __fill_mem(void *dst, int c, unsigned long n) {
         do {
             *++cdest = (u8)cval;
         } while (--n);
+    }
+}
+
+__declspec(section ".init") void *memcpy(void *dst, const void *src, unsigned long n) {
+    unsigned char *__src;
+    unsigned char *__dst;
+    int i;
+
+    if (src >= dst) {
+        __src = ((unsigned char *)src) - 1;
+        __dst = ((unsigned char *)dst) - 1;
+        i = n + 1;
+        while (--i) {
+            *((unsigned char *)++__dst) = *((unsigned char *)++__src);
+        }
+        return dst;
+    } else {
+        __src = ((unsigned char *)src) + n;
+        __dst = ((unsigned char *)dst) + n;
+        i = n + 1;
+        while (--i) {
+            *((unsigned char *)--__dst) = *((unsigned char *)--__src);
+        }
+        return dst;
     }
 }

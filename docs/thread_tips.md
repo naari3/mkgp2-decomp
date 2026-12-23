@@ -6341,7 +6341,24 @@ Other holders checked the same day (each was a struct with `T *p` and
   (0x80053D80), which is defined just before it and calls it after
   `owners->damp.get()`. The other four TryArm functions use `get()` too and
   stay in place. Left as it is.
-- Not tried yet: clFlowCard's Own and OwnX, OwnPtr, PrintOwn (no
+- clFlowCard's Own and OwnX (flowcard/own.hpp): as std::auto_ptr all 68
+  functions match, but the four destructors land in front of ~KeyBoard and
+  ~KeyboardGroups where the target has them behind (0x801C1D40..). Reason:
+  under `-sym on` the per-file .text sections of a unit are ordered by the
+  first function each file emits, not by inclusion. `OwnedSprite` is
+  already std::auto_ptr<Sprite>, its destructor is the first thing emitted
+  from `<memory>` (ahead of ~KeyBoard, which needs it), so everything else
+  from `<memory>` follows it there. With OwnedSprite as a class of another
+  file the four auto_ptr destructors do land behind the keyboard and the
+  whole image matches (tried, cmp 0). So the target only says that the
+  sprite holder and the four panel holders come from two different files;
+  which of the two is `<memory>` cannot be read from it. Kept as it is
+  (sprite holder = auto_ptr, panels = Own in own.hpp), which also keeps
+  the host build's unique_ptr branch working.
+  The same rule explains NamCamFlow's holders and C7Owner above: moving a
+  destructor into `<memory>` moves it to where `<memory>`'s first function
+  was emitted.
+- Not tried yet: OwnPtr, PrintOwn (no
   constructor, so not auto_ptr as written), and the ones without `throw()`
   (ImageOwner, TransitionOwner, DetailHolder).
 - A header change needs `rm -rf build/GNLJ82/src` before judging: a stale
@@ -8029,6 +8046,12 @@ To retry one: `rmlocal`-style removal of the declaration, a clean build
   names follow the attribute). Used on CardCreate_Page. DrawNamCamImage.c
   was left as is: the mkgp2-pc patch rewrites those GX lines and two hunks
   stop applying. Compare the patch's dry run before taking a file.
+  A unit without GXEnum.h needs `#include <dolphin/gx/GXEnum.h>` and, if
+  it is not an MslObject, `-i include/libc` in configure.py (dolphin/types.h
+  pulls libc/stdio.h, which wants <stdarg.h>). The include renumbers @N:
+  take the at_label_remap snapshot before adding it (DbgMenu 165 keys,
+  KartItemRender 38). Done: KartItemRender, DbgMenu, SpriteHandle,
+  TransitionEffect, clCGameMR.
 
 ## Static inline copies of an extern function are not needed (sysdolphin, 12-23)
 

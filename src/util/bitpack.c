@@ -13,7 +13,8 @@
  *   0x10  u32   total_bits  (init result)
  *   0x14  u32   total_bytes (init result, ceil(total_bits/8) + sign-bit)
  *
- * The four routines in this TU are:
+ * bitpack_read_field_by_name reads slot `index` of a named field.
+ * The other four routines in this TU are:
  *   bitpack_write_field   - write a value into a named field by tag/index
  *   bitpack_get_used_bytes - accessor
  *   bitpack_get_used_bits  - accessor
@@ -41,19 +42,64 @@ extern int strcmp(const char *a, const char *b);
 extern void *memset(void *dst, int c, unsigned long n);
 
 
-static inline unsigned char bitpack_tag_equal(const char *a, const char *b) {
+static inline unsigned char bitpack_tag_equal(const char *a, const char *b)
+{
     return strcmp(a, b) == 0;
 }
 
-static inline int bitpack_find(Bitpack *self, const char *tag) {
+static inline int bitpack_find(Bitpack *ctx, const char *name)
+{
     int i;
 
-    for (i = 0; i < self->count; i++) {
-        if (bitpack_tag_equal(tag, self->schema[i].name) == 1) {
+    for (i = 0; i < ctx->count; i++) {
+        if (bitpack_tag_equal(name, ctx->schema[i].name) == 1) {
             return i;
         }
     }
     return -1;
+}
+
+static inline unsigned char bitpack_read_slot(Bitpack *ctx, int i, unsigned int *out, int index)
+{
+    unsigned char *buf;
+    BitpackEntry *e;
+    int bit;
+    int j;
+    int bytes[4];
+
+    *out = 0;
+    e = &ctx->schema[i];
+    buf = ctx->dest;
+    if (index >= e->slots) {
+        return 0;
+    }
+    bit = e->offset + (index + 1) * e->width;
+    memset(bytes, 0, sizeof(bytes));
+    for (j = 0; j < e->width; j++) {
+        bit--;
+        if ((unsigned char)((1 << (7 - bit % 8)) & buf[bit / 8])) {
+            bytes[3 - j / 8] |= 1 << (j % 8);
+        }
+    }
+    *out = (bytes[0] << 24) | (bytes[1] << 16) | (bytes[2] << 8) | bytes[3];
+    *out &= (1 << e->width) - 1;
+    return 1;
+}
+
+#pragma exceptions on
+int bitpack_read_field_by_name(Bitpack *ctx, const char *name, unsigned int *out, int index)
+{
+    int i;
+
+    i = bitpack_find(ctx, name);
+    if (i < 0) {
+        return 0;
+    }
+    if (!bitpack_read_slot(ctx, i, out, index)) {
+        return 0;
+    }
+    strcmp(name, "UPDATE");
+    return ctx->options != 1;
 }
 
 static inline void bitpack_put_bits(BitpackEntry *entry, unsigned char *dest, int bit, unsigned int value) {
@@ -75,7 +121,6 @@ static inline void bitpack_put_bits(BitpackEntry *entry, unsigned char *dest, in
 }
 
 /* --- C function: bitpack_write_field @ 0x80088A5C, size 0x14C --- */
-#pragma exceptions on
 int bitpack_write_field(Bitpack *self, unsigned int value, const char *tag, int index) {
     int idx;
     BitpackEntry *entry;
