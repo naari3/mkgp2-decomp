@@ -75,7 +75,10 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   compiler"). ApplyImpact's one Vec3c (sp+0x2c, the slot of `d`) is alive
   only from the EffectState_HasContent return to StrPcb_StartPulse, so it
   is a copy made inside that block; `Vec3c fwd(mtx[0..2])` there grows the
-  function by 12 bytes),
+  function by 12 bytes. Tick's Vec3c sits at sp+0x14 above the sqrtf
+  slot and the two terrain ints (sp+0x8..0x10): a block-scoped Vec3c gets
+  the right range but the lowest slot, a function-scope one the right slot
+  but a range to the end, and block-local ints go to registers),
   clMnPopup (data order), DbgMenu, Sci2Card, CardCreate_Page and RivalRun
   (pool order fixed by their literals).
 
