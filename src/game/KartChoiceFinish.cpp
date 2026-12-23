@@ -9,7 +9,7 @@
 extern "C" {
 extern int g_gameMode, g_pendingEnding, g_cc150RaceCount;
 extern unsigned char g_gameOverReturned;
-extern void *g_rankLog;
+extern struct RankLog *g_rankLog;
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);
 void SpriteHandle_DrawAllLayersThunk2();

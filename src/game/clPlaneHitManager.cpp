@@ -374,7 +374,11 @@ clPlaneHitManager::clPlaneHitManager(const FaceSourceGroup *src, int extra) {
 /* opt_strength_reduction off: the target's byte offset into faces.data is
  * the frontend index temp, coloured above the hoisted dtor address. */
 /* fakematch (pragma): opt_strength_reduction off only around this function; the target
- * does not come out without it. natural: the same code without the pragma. */
+ * does not come out without it. natural: the same code without the pragma.
+ * Tried 12-23 without the pragma, all 224 bytes with the same 9 lines of
+ * register choice left: a named local for the face, an int counter, a
+ * while loop, `*(faces.data + i)`, and size/element accessor inlines that
+ * return a reference. */
 #pragma opt_strength_reduction off
 clPlaneHitManager::~clPlaneHitManager() {
     for (unsigned int i = 0; i < faces.count; i++) {

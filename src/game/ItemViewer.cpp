@@ -10,6 +10,7 @@
  */
 
 #include "game/FlowScene.h"
+#include "game/TextRenderer_Draw.h"
 #include "game/types/clSceneInterface.h"
 
 #include "game/types/clCSModel.h"
@@ -37,8 +38,6 @@ float g_itemViewerColorB = 0.0f;
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int idx);
 #include "game/Debug.h"
-void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *ctx, TextManager *text, int a);
 }
 #pragma pop
 

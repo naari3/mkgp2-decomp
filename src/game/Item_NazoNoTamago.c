@@ -266,7 +266,7 @@ void Item_NazoNoTamago_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 
 static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub)
 {
-    unsigned char *e;
+    ItemObject *e;
 
     if (self->mode == 0 && sub->directHit != 0) {
         ItemHit_Dispatch(self, 0, &self->position, sub->target);
@@ -278,21 +278,21 @@ static inline void Item_ResolveHit(ItemObject *self, ItemWorkCommon *sub)
             SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_mystery_egg_top_joint", 0x10, 1);
             e = ItemObject_SpawnWithAlias(0x2B, 0xFF);
             if (e != 0) {
-                *(int *)(e + 0x10) = 1;
-                Vec3_Copy((Vec *)(e + 0xA0), &self->position);
-                *(void **)(e + 0x180) = sub->owner;
-                *(void **)(e + 0x184) = sub->driver;
-                *(void **)(e + 0x188) = sub->target;
+                e->variant = 1;
+                Vec3_Copy(&e->position, &self->position);
+                e->common.owner = sub->owner;
+                e->common.driver = sub->driver;
+                e->common.target = sub->target;
             }
             break;
         case 2:
             e = ItemObject_SpawnWithAlias(0x63, 0xFF);
             if (e != 0) {
-                e[0x1DC] = sub->aliased;
-                *(int *)(e + 0x1E0) = sub->aliasKind;
-                Vec3_Copy((Vec *)(e + 0xA0), &self->position);
-                *(void **)(e + 0x180) = sub->owner;
-                *(void **)(e + 0x184) = sub->driver;
+                *(unsigned char *)&e->common.aliased = sub->aliased; /* stored as a plain byte: the target reloads after it */
+                e->common.aliasKind = sub->aliasKind;
+                Vec3_Copy(&e->position, &self->position);
+                e->common.owner = sub->owner;
+                e->common.driver = sub->driver;
             }
             break;
         }

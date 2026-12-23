@@ -59,7 +59,7 @@ struct ItemWorkCommon {
     /* 0x034 */ Vec anchor;  /* launch point; offset from the kart it follows */
     /* 0x040 */ Vec vel;
     /* 0x04C */ union {
-        unsigned char *fx;  /* DrawEffect following the item */
+        struct DrawEffect *fx;  /* DrawEffect following the item */
         struct DrawEffect *effect;
     };
     /* 0x050 */ unsigned char pad_050[0xC];

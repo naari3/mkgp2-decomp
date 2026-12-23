@@ -260,7 +260,7 @@ void Item_Tick_NiseMarioCoin(ItemObject *self)
     BobItemWork *sub = (BobItemWork *)self->work;
     Vec pos;
     Vec rot;
-    unsigned char *o;
+    ItemObject *o;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -285,9 +285,9 @@ void Item_Tick_NiseMarioCoin(ItemObject *self)
         case 0:
             o = ItemObject_SpawnWithAlias(0x63, 0xFF);
             if (o) {
-                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
-                *(int *)(o + 0x180) = (int)sub->owner;
-                *(int *)(o + 0x184) = (int)sub->driver;
+                Vec3_Copy(&o->position, &self->position);
+                o->common.owner = sub->owner;
+                o->common.driver = sub->driver;
             }
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
@@ -296,9 +296,9 @@ void Item_Tick_NiseMarioCoin(ItemObject *self)
         case 4:
             o = ItemObject_SpawnWithAlias(0x63, 0xFF);
             if (o) {
-                Vec3_Copy((Vec *)(o + 0xA0), &self->position);
-                *(int *)(o + 0x180) = (int)sub->owner;
-                *(int *)(o + 0x184) = (int)sub->driver;
+                Vec3_Copy(&o->position, &self->position);
+                o->common.owner = sub->owner;
+                o->common.driver = sub->driver;
             }
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;

@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/types/DrawEffect.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
 #include "game/GameIds.h"
@@ -304,7 +305,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 extern void Effect_FourSpark_Res65_68_Update(void *e);
-extern unsigned char *DrawEffect_SpawnDirect(void (*cb)(void *));
+extern DrawEffect *DrawEffect_SpawnDirect(void (*cb)(void *));
 extern void JointByName_GetWorldPosition(void *out, void *slot, const char *name);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
@@ -352,14 +353,14 @@ void Item_Tick_Pooka(ItemObject *self)
                     ItemHit_Dispatch(self, 0, &self->position, sub->target);
                 }
                 {
-                    unsigned char *e;
+                    DrawEffect *e;
                     Vec snd;
 
                     e = DrawEffect_SpawnDirect(Effect_FourSpark_Res65_68_Update);
                     if (e != 0) {
-                        JointByName_GetWorldPosition(e + 0x8C, &self->sprite, "item_center_joint");
-                        *(float *)(e + 0xB0) = self->scale;
-                        *(void **)(e + 0x11C) = sub->target;
+                        JointByName_GetWorldPosition(&e->pos, &self->sprite, "item_center_joint");
+                        e->scale = self->scale;
+                        e->driver = sub->target;
                     }
                     snd = self->position;
                     SoundMgr_PlaySE_Positional(0xBB, &snd, 0);
@@ -381,14 +382,14 @@ void Item_Tick_Pooka(ItemObject *self)
             break;
         case 4:
             {
-                unsigned char *e;
+                DrawEffect *e;
                 Vec snd;
 
                 e = DrawEffect_SpawnDirect(Effect_FourSpark_Res65_68_Update);
                 if (e != 0) {
-                    JointByName_GetWorldPosition(e + 0x8C, &self->sprite, "item_center_joint");
-                    *(float *)(e + 0xB0) = self->scale;
-                    *(void **)(e + 0x11C) = sub->target;
+                    JointByName_GetWorldPosition(&e->pos, &self->sprite, "item_center_joint");
+                    e->scale = self->scale;
+                    e->driver = sub->target;
                 }
                 snd = self->position;
                 SoundMgr_PlaySE_Positional(0xBB, &snd, 0);
@@ -402,14 +403,14 @@ void Item_Tick_Pooka(ItemObject *self)
             break;
         case 7:
             {
-                unsigned char *e;
+                DrawEffect *e;
                 Vec snd;
 
                 e = DrawEffect_SpawnDirect(Effect_FourSpark_Res65_68_Update);
                 if (e != 0) {
-                    JointByName_GetWorldPosition(e + 0x8C, &self->sprite, "item_center_joint");
-                    *(float *)(e + 0xB0) = self->scale;
-                    *(void **)(e + 0x11C) = sub->target;
+                    JointByName_GetWorldPosition(&e->pos, &self->sprite, "item_center_joint");
+                    e->scale = self->scale;
+                    e->driver = sub->target;
                 }
                 snd = self->position;
                 SoundMgr_PlaySE_Positional(0xBB, &snd, 0);

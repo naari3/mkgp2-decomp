@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/types/DrawEffect.h"
 #include "game/Item.h"
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/MathLib.h"
@@ -12,7 +13,7 @@ extern void Effect_KartOrbitSpark_Update(void);
 #else /* with its parameter, as the definition has it */
 #include "game/DrawEffectHitFx.h"
 #endif
-extern unsigned char *DrawEffect_SpawnDirect(void (*fn)(void));
+extern DrawEffect *DrawEffect_SpawnDirect(void (*fn)(void));
 static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec *)out, m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 extern float g_superStarRiseAccel;
@@ -23,7 +24,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
 {
     float m[4][4];
     Vec v;
-    unsigned char *e;
+    DrawEffect *e;
 
     switch (self->step) {
     case 0:
@@ -56,8 +57,8 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
     if (sub->timers[0] == 0) {
         e = DrawEffect_SpawnDirect(Effect_KartOrbitSpark_Update);
         if (e) {
-            Vec3_Copy((Vec *)(e + 0x8C), &self->position);
-            *(void **)(e + 0x11C) = sub->driver;
+            Vec3_Copy(&e->pos, &self->position);
+            e->driver = sub->driver;
         }
         sub->timers[0] = 5;
     }
@@ -81,7 +82,7 @@ typedef struct SparkOffsets {
 extern void Effect_SparkSprayCompound_Update(void);
 #endif
 #ifdef __MWERKS__
-extern void Effect_SparkSpray_PlaceChildren(unsigned char *effect, Vec pos, float scale, float alpha);
+extern void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec pos, float scale, float alpha);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 #include "game/DrawEffectHitFx.h"
@@ -154,7 +155,7 @@ void Item_Tick_SuperStar(ItemObject *self)
         break;
     case ITEM_STATE_DONE:
         if (sub->fx) {
-            (sub->fx)[0xC9] = 1;
+            sub->fx->finished = 1;
         }
         sub->fx = 0;
         SpriteSlot_Container_Free(self);

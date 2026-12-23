@@ -3,6 +3,7 @@
  * spawns a blast trail when triggered, and scales its two bell joints along
  * keyframe curves while the second animation plays. */
 #include "game/types/ItemObject.h"
+#include "game/types/DrawEffect.h"
 #include "game/GameIds.h"
 #include "game/types/HornWork.h"
 #include "game/types/Vec.h"
@@ -44,8 +45,8 @@ extern void SpriteSlot_SetJointScaleByName(void *slot, const unsigned char *name
 #ifndef __MWERKS__ /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
 #endif
-extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
-extern void Effect_KartTrailRes3A_Update(unsigned char *self);
+extern DrawEffect *DrawEffect_SpawnDirect(void (*callback)(DrawEffect *));
+extern void Effect_KartTrailRes3A_Update(DrawEffect *self);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
@@ -72,7 +73,7 @@ void ItemObject_Tick_Kind2c_Horn(ItemObject *self)
     FloatTriple a;
     FloatTriple b;
     Vec sePos;
-    unsigned char *e;
+    DrawEffect *e;
     float *out;
     ScaleKey *k;
     float x;
@@ -129,8 +130,8 @@ void ItemObject_Tick_Kind2c_Horn(ItemObject *self)
         Item_PropagateHitToDriversInRadius(&hit, w->driver);
         e = DrawEffect_SpawnDirect(Effect_KartTrailRes3A_Update);
         if (e != 0) {
-            Vec3_Copy((Vec *)(e + 0x8C), &pos);
-            *(void **)(e + 0x11C) = w->driver;
+            Vec3_Copy(&e->pos, &pos);
+            e->driver = w->driver;
             Effect_KartTrailRes3A_Update(e);
         }
         sePos = self->position;

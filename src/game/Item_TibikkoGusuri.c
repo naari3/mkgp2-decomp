@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/types/DrawEffect.h"
 #include "game/Item.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
@@ -12,7 +13,7 @@
 #include "game/clGame.h"
 
 #include "game/DrawEffectHitFx.h"
-extern unsigned char * DrawEffect_SpawnDirect(void *);
+extern DrawEffect *DrawEffect_SpawnDirect(void *);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
@@ -70,7 +71,7 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub)
     Vec pos;
     int i;
     float r;
-    unsigned char *e;
+    DrawEffect *e;
 
     switch (self->step) {
     case ITEM_STEP_SETUP:
@@ -91,17 +92,17 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub)
         for (i = 0; i < 3; i++) {
             e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
             if (e) {
-                Vec3_Copy((Vec *)(e + 0x8C), &self->position);
+                Vec3_Copy(&e->pos, &self->position);
                 r = 0.6f * Rand_RangeFloat(0.7f, 1.3f);
-                GetSpawnPosition((Vec *)(e + 0xA4), 0.0f, 0.0f, r);
-                Vec2_RotateX((Vec *)(e + 0xA4), (Vec *)(e + 0xA4), 0.017453289f * Rand_RangeFloat((-60.0f), 0.0f));
-                Vec2_RotateY((Vec *)(e + 0xA4), (Vec *)(e + 0xA4), 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
-                e[0x190] = 1;
-                e[0x191] = 3;
-                *(void **)(e + 0x11C) = sub->target;
-                e[0x192] = 0;
-                GetSpawnPosition((Vec *)(e + 0x120), 0.5f, 1.0f, 1.0f);
-                e[0x193] = 1;
+                GetSpawnPosition(&e->vel, 0.0f, 0.0f, r);
+                Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat((-60.0f), 0.0f));
+                Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
+                e->flags[0] = 1;
+                e->flags[1] = 3;
+                e->driver = sub->target;
+                e->flags[2] = 0;
+                GetSpawnPosition(&e->offset, 0.5f, 1.0f, 1.0f);
+                e->flags[3] = 1;
             }
             pos = self->position;
             SoundMgr_PlaySE_Positional(0x87, &pos, 0);
@@ -236,22 +237,22 @@ extern void SpriteSlot_Container_Free(ItemObject *self);
 static inline void Item_Explode(ItemObject *self)
 {
     int i;
-    unsigned char *e;
+    DrawEffect *e;
     Vec snd;
 
     for (i = 0; i < 3; i++) {
         e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
         if (e != 0) {
-            Vec3_Copy((Vec *)(e + 0x8C), &self->position);
-            GetSpawnPosition((Vec *)(e + 0xA4), 0.0f, 0.0f,
+            Vec3_Copy(&e->pos, &self->position);
+            GetSpawnPosition(&e->vel, 0.0f, 0.0f,
                              0.6f * Rand_RangeFloat(0.7f, 1.3f));
-            Vec2_RotateX((Vec *)(e + 0xA4), (Vec *)(e + 0xA4), 0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
-            Vec2_RotateY((Vec *)(e + 0xA4), (Vec *)(e + 0xA4), 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-            e[0x190] = 1;
-            e[0x191] = 3;
-            e[0x192] = 0;
-            GetSpawnPosition((Vec *)(e + 0x120), 0.5f, 1.0f, 1.0f);
-            e[0x193] = 1;
+            Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
+            Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            e->flags[0] = 1;
+            e->flags[1] = 3;
+            e->flags[2] = 0;
+            GetSpawnPosition(&e->offset, 0.5f, 1.0f, 1.0f);
+            e->flags[3] = 1;
         }
     }
     snd = self->position;

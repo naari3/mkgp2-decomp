@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/types/DrawEffect.h"
 #include "game/SpriteSlot.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
@@ -7,7 +8,7 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/clGame.h"
 
-extern void *DrawEffect_SpawnDirect();
+extern DrawEffect *DrawEffect_SpawnDirect();
 #include "game/ItemAlias.h"
 #include "game/KartItem.h"
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
@@ -117,11 +118,11 @@ void MukadeItem_Tick_HeldAndHoming_3839(ItemObject *item, ItemWorkCommon *state)
                     SoundMgr_PlaySE_Positional(0x85, &pos, 0);
                 }
                 {
-                    char *fx = DrawEffect_SpawnDirect(Effect_KartJoint15_Res7B_Update);
+                    DrawEffect *fx = DrawEffect_SpawnDirect(Effect_KartJoint15_Res7B_Update);
                     if (fx != 0) {
-                        Vec3_Copy((Vec *)(fx + 0x8c), &item->position);
-                        *(float *)(fx + 0xb0) = item->scale;
-                        *(void **)(fx + 0x11c) = state->target;
+                        Vec3_Copy(&fx->pos, &item->position);
+                        fx->scale = item->scale;
+                        fx->driver = state->target;
                     }
                 }
                 break;

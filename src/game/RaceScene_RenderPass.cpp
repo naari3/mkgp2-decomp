@@ -150,7 +150,7 @@ extern class clCarObject *g_carObjects[4];
 extern ItemSelect *g_itemSelects[4];
 extern PlayerData g_playerData;
 extern unsigned char g_namCamFlag;
-extern void *g_playerRenderObj;
+extern struct KartDriver *g_playerRenderObj;
 extern unsigned char g_lakituStartAnimDone;
 extern clObjCollChecker *g_objCollChecker;
 extern int g_sceneTransitionTimer;
@@ -220,7 +220,7 @@ int TEXPalette_GetTotalLoadedSize(void);
 #include "game/CardReward.h"
 
 extern int g_currentSceneState;
-extern void *g_rankLog;
+extern struct RankLog *g_rankLog;
 #include "game/types/clScreenEffect.h"
 extern Deletable *g_itemBoxManager;
 Vec g_raceCamEye;
@@ -416,8 +416,8 @@ clGameSingle::clGameSingle()
     GetStartPosition(g_playerKartSlot, &startX, 0, &startY);
     g_carObjects[0] = new clCarObject(GetDisplayBufferIndex(), GetKartSlotCharId(g_playerKartSlot), startX, startY, GetCourseStartYaw(), CcClass_Get(), KartVariant_Get(), 1, -1, 1, 0);
     {
-        char *render = (char *)g_carObjects[0]->GetDriver();
-        *(int *)(render + 0x238) = 1;
+        KartDriver *render = g_carObjects[0]->GetDriver();
+        render->effectsEnabled = 1;
     }
     KartItem_SetPlayerName(g_carObjects[0]->GetDriver(), (unsigned short *)&g_playerData);
     VoiceSystem_BindKartCarObject(g_playerKartSlot, g_carObjects[0]);

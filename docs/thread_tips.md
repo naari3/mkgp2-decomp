@@ -6154,15 +6154,31 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   function generated first; `static const float` does not do that (it folds
   into a literal). A marked never-called routine after the last function
   now makes them (generated first under -inline deferred, dropped by the
-  linker), as in csSceneCoinMilage. Units that still use the
-  `extern const float X; ... extern const float X = v;` device for pool
-  order (59 files have such declarations) may hide the same pragma need.
+  linker), as in csSceneCoinMilage. No other unit under src/game defines
+  scalar `extern const float` objects of its own any more.
 - Checking only the functions is not enough for either change: both moved
   `@N` numbers. In clEzMenu the two RTTI base lists and four RTTI names are
   keyed by `@N` in tools/extab_user_renames.json; tools/fix_at_keys.py
   skipped the unit ("has no @N in the raw object") and the keys had to be
   shifted by hand (+8), otherwise the vtables come out in another order
   (154 bytes differ, far from the unit). New pool literals need keys too.
+- Optimisation pragmas around single functions that carry no fakematch mark
+  (found with `grep -rn "^#pragma opt_\|^#pragma scheduling" src/game`):
+  Backup.cpp FrameUpdate (opt_common_subs off: the target takes the record's
+  address twice, before and after the calibration words; the hand-expanded
+  record copy follows), ItemSelectAllowed.c, clMnPopup.cpp
+  clMnPopupManager_Update, CardSaveData_Parser.cpp, Sci2Card.cpp
+  Sci2Card_Tick, and CollisionFile.cpp (opt_strength_reduction off for the
+  whole file). They are not counted on the pages; whether they get a mark is
+  not decided.
+- Also tried 12-23 and recorded at the marks: clPlaneHitManager's destructor
+  (9 lines of register choice in every plain form), clCSSceneCardBrowse's
+  DrawTimeAttackData (without the pragma the row offsets move out of the
+  loop into f20..f31), Terrain_GetGroundHeightWithPenetration (plain reads
+  give the right order with the sentinel and x in each other's registers).
+  CarBodyDamage's ArmCrossCopy: `Vec3c axis = up; Cross(&axis, &v)` with a
+  const second parameter, a three-pointer cross and a temporary Vec3c give
+  1656, 1632 and 1680 bytes for 1644.
 - Not matched, forms recorded at the marks: RainScreen::Draw (target compares
   two zeros held in registers), CourseEnvironment::Load (the reverse flag is
   made 0/1 twice), ItemWnd::ShowItem (the white constant is copied between
@@ -7784,3 +7800,34 @@ whose name is already at its address: a .sdata2 literal can change size.
 - A unit whose static initializer is `__sinit_<name>_c` in the target was a .c file compiled as C++: keep the .c name and add `-lang=c++` (Sci2Card_BuildRetryReceiptLine.c, clGame.c, like clFlowKart_Init.c); a .cpp rename gives `__sinit_<name>_cpp`.
 - Stay C: Item_MameBlock and DListUtil.
 - Turning `X_Foo(T *self)` into `T::Foo()` by deleting `self->`: watch for locals that shadow a member (SharedRef::Update has `float t = Clamp(self->t / 10.0f)` blocks; those reads must stay `this->t`). They pass a `Vec` by value (or copy one), and C++ copies the trivially copyable struct with `lwz`/`stw` where the original has `lfs`/`stfs` (Item_Tick_MameBlock's FindNearestDriverWithinConeAndRadius call).
+
+## Own declarations left beside an owner header, and why (lane 1, 12-23)
+
+Most units now include the owner header (include/game/<Unit>.h) of the
+functions they call, with the header's types taken from the definition.
+The units below keep a hand-written declaration on purpose; switching them
+changes main.dol or does not compile:
+
+- `g_raceCamera`: clGame.h says `void *`; clCGameMR's constructor allocates
+  different registers when it is `clShadow *` (car.cpp, RaceScene_RenderPass
+  and TaModeInitPrivate.h keep `clShadow *`).
+- `SpriteHandle_SetCornerAlpha` / `SetActiveFlag`: the definition takes
+  `unsigned char`; SpritePairOwner.h, KartAlertPanel, ResultFx and clFlowItem
+  pass `int` and their call code depends on it. Units that hold handles as
+  pointers (CoinChallenge, ItemBanner) or `unsigned int` (Tachometer .inc
+  files) keep theirs too.
+- `SoundMgr_PlaySE_Positional` is defined by value; callers that pass `&pos`
+  without a copy (EggItem, ShellItem, TaruItem, MukadeItem, PowItem,
+  TornadoItem/TornadoFlight) keep a pointer declaration.
+- `ItemObject_GetGroundTypeAt` and `SpriteSlot_SetTransform`: the headers take
+  pointers (the definitions'); units that pass by value use a
+  `static inline *_ByValue` wrapper, except where the wrapper moves a float
+  load (BombItem, GabyouItem*, PowItem, ... keep their own declarations).
+- MathLib.h: PowItem, GabyouTriple, HandOverItem (float-order and by-value
+  differences) and clEnemyRunInterface (its own `PhysicsPlainVec`, a C++
+  type with a `set` method).
+- Including MiniGame.h in clCGameMR/RivalRun, TornadoEffect.h or
+  ItemTracker.h in car.cpp/KartItem.cpp changes code; they keep theirs.
+
+To retry one: `rmlocal`-style removal of the declaration, a clean build
+(`rm -rf build/GNLJ82/src`), and `python3 -I tools/host_check.py`.

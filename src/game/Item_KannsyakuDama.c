@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/types/DrawEffect.h"
 #include "game/Item.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
@@ -265,7 +266,7 @@ extern void Item_KannsyakuDama_PieceFlight(ItemObject *self, ItemWorkCommon *sub
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
-extern unsigned char *DrawEffect_SpawnDirect(void *fn);
+extern DrawEffect *DrawEffect_SpawnDirect(void *fn);
 extern void Effect_KartAttach_Res59_Update(void);
 extern unsigned char g_kannsyakuDamaSpriteAnims[4];
 
@@ -276,7 +277,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
     Vec rot;
     Vec se0;
     Vec se4;
-    unsigned char *e;
+    DrawEffect *e;
     int cb;
 
     switch (self->state) {
@@ -298,10 +299,10 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
             SoundMgr_PlaySE_Positional(0x94, &se0, 0);
             e = DrawEffect_SpawnDirect(Effect_KartAttach_Res59_Update);
             if (e) {
-                Vec3_Copy((Vec *)(e + 0x8C), &self->position);
-                *(int *)(e + 0x11C) = (int)sub->target;
+                Vec3_Copy(&e->pos, &self->position);
+                e->driver = sub->target;
                 if (self->mode == 0) {
-                    *(int *)(e + 0x10) = 1;
+                    e->variant = 1;
                 }
             }
             self->sprite.animated = 0;
@@ -316,10 +317,10 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
             SoundMgr_PlaySE_Positional(0x94, &se4, 0);
             e = DrawEffect_SpawnDirect(Effect_KartAttach_Res59_Update);
             if (e) {
-                Vec3_Copy((Vec *)(e + 0x8C), &self->position);
-                *(int *)(e + 0x11C) = (int)sub->target;
+                Vec3_Copy(&e->pos, &self->position);
+                e->driver = sub->target;
                 if (self->mode == 0) {
-                    *(int *)(e + 0x10) = 1;
+                    e->variant = 1;
                 }
             }
             self->sprite.animated = 0;
@@ -354,7 +355,7 @@ void Item_KannsyakuDama_PieceTick(ItemObject *self)
     ItemObject_TickTimer(&sub->timers[3]);
 }
 
-extern unsigned char *ItemObject_AllocFromPool(void (*fn)(void));
+extern ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 extern char lbl_80331628[];
 
 void Item_Tick_KannsyakuDama(ItemObject *self)
@@ -363,7 +364,7 @@ void Item_Tick_KannsyakuDama(ItemObject *self)
     Vec pos;
     Vec rot;
     int i;
-    unsigned char *o;
+    ItemObject *o;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -396,12 +397,12 @@ void Item_Tick_KannsyakuDama(ItemObject *self)
                 for (i = 0; i < 5; i++) {
                     o = ItemObject_AllocFromPool((void (*)())Item_KannsyakuDama_PieceTick);
                     if (o) {
-                        *(int *)(o + 0x10) = (signed char)i;
-                        o[0x1DC] = w->aliased;
-                        *(int *)(o + 0x1E0) = w->aliasKind;
-                        *(int *)(o + 0x180) = (int)w->owner;
-                        *(int *)(o + 0x184) = (int)w->driver;
-                        Vec3_Copy((Vec *)(o + 0x190), &w->dir);
+                        o->variant = (signed char)i;
+                        *(unsigned char *)&o->common.aliased = w->aliased; /* stored as a plain byte: the target reloads after it */
+                        o->common.aliasKind = w->aliasKind;
+                        o->common.owner = w->owner;
+                        o->common.driver = w->driver;
+                        Vec3_Copy(&o->common.dir, &w->dir);
                     }
                 }
             }

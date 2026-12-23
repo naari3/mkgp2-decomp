@@ -1,12 +1,13 @@
 #include "game/types/ItemObject.h"
+#include "game/types/DrawEffect.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/types/Vec.h"
 
-extern unsigned char *DrawEffect_SpawnDirect(void *fn);
+extern DrawEffect *DrawEffect_SpawnDirect(void *fn);
 extern void TripleBladeRing_Update(void);
 #include "game/MathLib.h"
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float *src);
-extern void TripleBladeRing_SetWorldYaw(unsigned char *e, void *mtx, float yaw);
+extern void TripleBladeRing_SetWorldYaw(DrawEffect *e, void *mtx, float yaw);
 #include "game/types/CameraView.h"
 #include "game/Item.h"
 #include "game/SpriteSlot.h"
@@ -54,7 +55,7 @@ void Item_Tick_Magnet(ItemObject *self)
         }
         if (w->launch) {
             if (w->fx) {
-                (w->fx)[0xC9] = 1;
+                w->fx->finished = 1;
             }
             SpriteSlot_Container_Free(self);
         }

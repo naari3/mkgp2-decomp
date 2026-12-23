@@ -379,7 +379,7 @@ void SpriteSlot_Destroy(SpriteSlot *self)
 /* Apply a visible sprite slot's colour and UV offset, then queue its
  * object for sorted drawing. Flag bits: 1 = no depth bias, 2 = hidden. */
 
-extern void *g_drawManager;
+extern struct clDrawManager *g_drawManager;
 extern void SpriteSlot_Render(void *object);
 extern void Object_SetColorRGBA(void *object, int joint, float r, float g, float b, float a);
 extern void JObjTree_TranslateAndMul(void *object, float u, float v, int joint);

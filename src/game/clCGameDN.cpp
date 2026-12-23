@@ -53,8 +53,8 @@ extern int g_ccClass;
 extern int g_characterId;
 extern int g_kartStartSlot;
 extern unsigned char g_lakituStartAnimDone;
-extern void *g_playerRenderObj;
-extern void *g_raceCamera;
+extern struct KartDriver *g_playerRenderObj;
+extern class clShadow *g_raceCamera;
 extern unsigned char g_raceEnded;
 extern float g_raceTimeRemaining;
 extern int g_reverseRoundFlag;
@@ -187,7 +187,7 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
 
 
 extern "C" {
-extern void *g_raceCamera;
+extern class clShadow *g_raceCamera;
 extern VObj *g_itemBoxManager;
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"

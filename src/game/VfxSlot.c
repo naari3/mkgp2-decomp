@@ -135,7 +135,7 @@ void VfxSlot_Release(VfxSlot *self)
 /* Queue a visible VFX slot for sorted drawing at its joint (or fixed)
  * position. Flag bits: 1 = no depth bias, 2 = hidden, 8 = fixed position. */
 
-extern void *g_drawManager;
+extern struct clDrawManager *g_drawManager;
 void VfxSlot_Render(VfxSlot *self);
 extern void cLNormal3DWrap_Slot_GetOrLoadJointTransform(void *slot, Vec *out);
 extern void clDrawMan_AddSorted_DepthRange(void *man, void (*draw)(void *), void *obj,

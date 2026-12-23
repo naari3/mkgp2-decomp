@@ -1,5 +1,6 @@
 /* ---- Item_Kamen.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/types/DrawEffect.h"
 #include "game/Item.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #include "game/MathLib.h"
@@ -18,7 +19,7 @@
 #include "game/Mtx_TransposeToMtx44.h"
 static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec *)out, m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
-extern unsigned char * DrawEffect_SpawnDirect(void *);
+extern DrawEffect *DrawEffect_SpawnDirect(void *);
 #include "game/DrawEffectHitFx.h"
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
@@ -132,7 +133,7 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
     float yaw;
     float yaw2;
     int i;
-    unsigned char *e;
+    DrawEffect *e;
 
     switch (self->step) {
     case 0:
@@ -178,16 +179,16 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
             for (i = 0; i < 6; i++) {
                 e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
                 if (e) {
-                    Vec3_Copy((Vec *)(e + 0x8C), &self->position);
-                    GetSpawnPosition((Vec *)(e + 0xA4), 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-                    Vec2_RotateX((Vec *)(e + 0xA4), (Vec *)(e + 0xA4), 0.017453289f * Rand_RangeFloat(-1.8e+02f, 1.8e+02f));
-                    Vec2_RotateY((Vec *)(e + 0xA4), (Vec *)(e + 0xA4), 0.017453289f * Rand_RangeFloat(-1.8e+02f, 1.8e+02f));
-                    e[0x190] = 1;
-                    e[0x191] = 2;
-                    e[0x192] = 1;
-                    *(int *)(e + 0x11C) = (int)sub->target;
-                    GetSpawnPosition((Vec *)(e + 0x120), 1.0f, 1.0f, 1.0f);
-                    e[0x193] = 1;
+                    Vec3_Copy(&e->pos, &self->position);
+                    GetSpawnPosition(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
+                    Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-1.8e+02f, 1.8e+02f));
+                    Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-1.8e+02f, 1.8e+02f));
+                    e->flags[0] = 1;
+                    e->flags[1] = 2;
+                    e->flags[2] = 1;
+                    e->driver = sub->target;
+                    GetSpawnPosition(&e->offset, 1.0f, 1.0f, 1.0f);
+                    e->flags[3] = 1;
                 }
             }
             PlaySE(self);

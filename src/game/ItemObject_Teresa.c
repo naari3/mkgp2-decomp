@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/types/DrawEffect.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
 #include "game/GameIds.h"
@@ -26,7 +27,7 @@ extern void SpriteSlot_SetScale(void *slot, float s);
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
 extern void JointByName_GetWorldPosition(Vec *out, void *slot, const char *name);
-extern unsigned char *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
+extern DrawEffect *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void Effect_ExplosionPiece_Update(unsigned char *self);
 #include "game/Mtx_TransposeToMtx44.h"
 
@@ -47,23 +48,23 @@ static void Teresa_Burst(ItemObject *self, TeresaWork *sub)
 {
     Vec jpos;
     Vec se;
-    unsigned char *e;
+    DrawEffect *e;
     int i;
 
     JointByName_GetWorldPosition(&jpos, &self->sprite, lbl_8032E630);
     for (i = 0; i < 6; i++) {
         e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
         if (e != 0) {
-            Vec3_Copy((Vec *)(e + 0x8C), &jpos);
-            GetSpawnPosition((Vec *)(e + 0xA4), 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-            Vec2_RotateX((Vec *)(e + 0xA4), (Vec *)(e + 0xA4), 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-            Vec2_RotateY((Vec *)(e + 0xA4), (Vec *)(e + 0xA4), 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-            e[0x190] = 1;
-            e[0x191] = 2;
-            e[0x192] = 1;
-            *(void **)(e + 0x11C) = sub->target;
-            GetSpawnPosition((Vec *)(e + 0x120), 1.0f, 1.0f, 1.0f);
-            e[0x193] = 1;
+            Vec3_Copy(&e->pos, &jpos);
+            GetSpawnPosition(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
+            Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            e->flags[0] = 1;
+            e->flags[1] = 2;
+            e->flags[2] = 1;
+            e->driver = sub->target;
+            GetSpawnPosition(&e->offset, 1.0f, 1.0f, 1.0f);
+            e->flags[3] = 1;
         }
     }
     se = self->position;
@@ -127,7 +128,7 @@ void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
     Vec local;
     Vec se3;
     Vec jpos;
-    unsigned char *e;
+    DrawEffect *e;
     int i;
 
     switch (self->step) {
@@ -181,16 +182,16 @@ void ItemObject_Teresa_TrackToKart_Sub(ItemObject *self, TeresaWork *sub)
             for (i = 0; i < 6; i++) {
                 e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
                 if (e != 0) {
-                    Vec3_Copy((Vec *)(e + 0x8C), &jpos);
-                    GetSpawnPosition((Vec *)(e + 0xA4), 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
-                    Vec2_RotateX((Vec *)(e + 0xA4), (Vec *)(e + 0xA4), 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-                    Vec2_RotateY((Vec *)(e + 0xA4), (Vec *)(e + 0xA4), 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-                    e[0x190] = 1;
-                    e[0x191] = 2;
-                    e[0x192] = 1;
-                    *(void **)(e + 0x11C) = sub->target;
-                    GetSpawnPosition((Vec *)(e + 0x120), 1.0f, 1.0f, 1.0f);
-                    e[0x193] = 1;
+                    Vec3_Copy(&e->pos, &jpos);
+                    GetSpawnPosition(&e->vel, 0.0f, 0.0f, 0.6f * Rand_RangeFloat(0.7f, 1.3f));
+                    Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+                    Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+                    e->flags[0] = 1;
+                    e->flags[1] = 2;
+                    e->flags[2] = 1;
+                    e->driver = sub->target;
+                    GetSpawnPosition(&e->offset, 1.0f, 1.0f, 1.0f);
+                    e->flags[3] = 1;
                 }
             }
             se3 = self->position;

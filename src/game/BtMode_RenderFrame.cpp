@@ -23,9 +23,9 @@ extern "C" {
 extern unsigned char g_taFirstFrameDone;
 extern class clCarObject *g_taGhostCar;
 extern struct ItemSelectChildSprite *g_taSound;
-extern void *g_drawManager;
+extern struct clDrawManager *g_drawManager;
 extern void *g_itemBoxManager;
-extern void *g_screenEffect;
+extern struct clScreenEffect *g_screenEffect;
 
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"

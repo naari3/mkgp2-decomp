@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/types/DrawEffect.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
@@ -24,23 +25,23 @@ extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int flag);
 static void Item_Explode(ItemObject *self, ItemWorkCommon *sub)
 {
     int i;
-    unsigned char *e;
+    DrawEffect *e;
     Vec snd;
 
     for (i = 0; i < 3; i++) {
         e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
         if (e != 0) {
-            Vec3_Copy((Vec *)(e + 0x8C), &self->position);
-            GetSpawnPosition((Vec *)(e + 0xA4), 0.0f, 0.0f,
+            Vec3_Copy(&e->pos, &self->position);
+            GetSpawnPosition(&e->vel, 0.0f, 0.0f,
                              0.6f * Rand_RangeFloat(0.7f, 1.3f));
-            Vec2_RotateX((Vec *)(e + 0xA4), (Vec *)(e + 0xA4), 0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
-            Vec2_RotateY((Vec *)(e + 0xA4), (Vec *)(e + 0xA4), 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
-            e[0x190] = 1;
-            e[0x191] = 3;
-            e[0x192] = 0;
-            *(void **)(e + 0x11C) = sub->target;
-            GetSpawnPosition((Vec *)(e + 0x120), 0.7f, 0.7f, 0.7f);
-            e[0x193] = 1;
+            Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-60.0f, 0.0f));
+            Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat(-180.0f, 180.0f));
+            e->flags[0] = 1;
+            e->flags[1] = 3;
+            e->flags[2] = 0;
+            e->driver = sub->target;
+            GetSpawnPosition(&e->offset, 0.7f, 0.7f, 0.7f);
+            e->flags[3] = 1;
         }
     }
     snd = self->position;
@@ -215,7 +216,7 @@ extern void SpriteSlot_Container_Free(void *);
 void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub)
 {
     int i;
-    unsigned char *e;
+    DrawEffect *e;
 
     switch (self->subStep) {
     case ITEM_STEP_SETUP:
@@ -242,13 +243,13 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub)
         for (i = 0; i < 6; i++) {
             e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
             if (e) {
-                Vec3_Copy((Vec *)(e + 0x8C), &self->position);
-                GetSpawnPosition((Vec *)(e + 0xA4), 0.0f, 0.0f, 1.0f);
-                Vec2_RotateX((Vec *)(e + 0xA4), (Vec *)(e + 0xA4), 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
-                Vec2_RotateY((Vec *)(e + 0xA4), (Vec *)(e + 0xA4), 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
-                e[0x191] = 1;
-                *(void **)(e + 0x11C) = sub->driver;
-                GetSpawnPosition((Vec *)(e + 0x120), 1.0f, 1.0f, 1.0f);
+                Vec3_Copy(&e->pos, &self->position);
+                GetSpawnPosition(&e->vel, 0.0f, 0.0f, 1.0f);
+                Vec2_RotateX(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
+                Vec2_RotateY(&e->vel, &e->vel, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
+                e->flags[1] = 1;
+                e->driver = sub->driver;
+                GetSpawnPosition(&e->offset, 1.0f, 1.0f, 1.0f);
             }
         }
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 0);

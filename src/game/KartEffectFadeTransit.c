@@ -57,7 +57,7 @@ unsigned char KartItem_Stub_Returns0(void)
     return 0;
 }
 
-extern void *g_screenEffect;
+extern struct clScreenEffect *g_screenEffect;
 extern void ShadowBillboard_BeginBoostScale(void *);
 #include "game/TransitionEffect.h"
 

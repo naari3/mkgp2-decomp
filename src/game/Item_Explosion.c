@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/types/DrawEffect.h"
 #include "game/ItemObjectManager.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
@@ -9,7 +10,7 @@
 #include "game/ItemTracker.h"
 #include "game/MathLib.h"
 
-extern unsigned char * DrawEffect_SpawnDirect(void *);
+extern DrawEffect *DrawEffect_SpawnDirect(void *);
 extern void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(void);
 #include "game/ItemHitRegistry.h"
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
@@ -24,7 +25,7 @@ extern void Effect_DustBurst4_Update(unsigned char *self);
 void Item_Tick_BikuuriBallBurst(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
-    unsigned char *e;
+    DrawEffect *e;
     Vec se;
     int hit;
 
@@ -36,7 +37,7 @@ void Item_Tick_BikuuriBallBurst(ItemObject *self)
         ItemTracker_SetTrackPhase(self, 1);
         e = DrawEffect_SpawnDirect(Effect_DustBurst4_Update);
         if (e) {
-            Vec3_Copy((Vec *)(e + 0x8C), &self->position);
+            Vec3_Copy(&e->pos, &self->position);
         }
         se = self->position;
         SoundMgr_PlaySE_Positional(0xC4, &se, 0);
@@ -101,8 +102,8 @@ void Item_Tick_SwarmCloud(ItemObject *self)
         self->scale = 40.0f;
         EFFECT = DrawEffect_SpawnDirect(DrawEffect_Cb_KartItemTrail_SpawnerSwarm);
         if (EFFECT) {
-            *(int *)(EFFECT + 0x10) = self->kind;
-            Vec3_Copy((Vec *)(EFFECT + 0x8C), &self->position);
+            EFFECT->variant = self->kind;
+            Vec3_Copy(&EFFECT->pos, &self->position);
         }
         w->timers[0] = 900;
         ItemHitRegistry_AddEntry(self);
@@ -193,7 +194,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
         if (ItemHitRegistry_RemoveEntry(self, (int)w->timers[0], 0)) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            EFFECT[0xC9] = 1;
+            EFFECT->finished = 1;
             EFFECT = 0;
             SpriteSlot_Container_Free(self);
             return;
@@ -206,20 +207,20 @@ void Item_Tick_SwarmCloud(ItemObject *self)
             case 0:
             case 4:
             case 5:
-                Vec3_Copy((Vec *)(EFFECT + 0xA4), &self->velocity);
-                *(void **)(EFFECT + 0x11C) = w->target;
-                EFFECT[0xC9] = 1;
+                Vec3_Copy(&EFFECT->vel, &self->velocity);
+                EFFECT->driver = w->target;
+                EFFECT->finished = 1;
                 EFFECT = 0;
                 break;
             case 3:
-                *(void **)(EFFECT + 0x11C) = w->target;
-                EFFECT[0xC9] = 2;
+                EFFECT->driver = w->target;
+                EFFECT->finished = 2;
                 EFFECT = 0;
                 self->sprite.alpha = 0.0f;
                 break;
             case 6:
-                *(void **)(EFFECT + 0xCC) = self->hitBy;
-                EFFECT[0xC9] = 3;
+                EFFECT->target = (unsigned char *)self->hitBy;
+                EFFECT->finished = 3;
                 EFFECT = 0;
                 self->sprite.alpha = 0.0f;
                 break;
@@ -241,7 +242,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
     }
     Vec3_Add_DestFirst(&self->position, &self->position, &self->velocity);
     if (EFFECT) {
-        Vec3_Copy((Vec *)(EFFECT + 0x8C), &self->position);
+        Vec3_Copy(&EFFECT->pos, &self->position);
     }
     ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
     ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
@@ -274,16 +275,16 @@ void Item_Tick_Explosion(ItemObject *self)
         }
         w->fx = DrawEffect_SpawnDirect(Effect_Explosion_Compound_Update);
         if (w->fx) {
-            Vec3_Copy((Vec *)(w->fx + 0x8C), &self->position);
+            Vec3_Copy(&w->fx->pos, &self->position);
             if (self->kind == 0x63) {
-                *(float *)(w->fx + 0xB0) = 1.0f;
+                w->fx->scale = 1.0f;
             } else {
-                *(float *)(w->fx + 0xB0) = 0.3f;
+                w->fx->scale = 0.3f;
             }
             if (self->kind == 0x63) {
-                (w->fx)[0x190] = 0;
+                w->fx->flags[0] = 0;
             } else {
-                (w->fx)[0x190] = 1;
+                w->fx->flags[0] = 1;
             }
         }
         pos = self->position;
@@ -296,7 +297,7 @@ void Item_Tick_Explosion(ItemObject *self)
         }
         if (w->timers[0] == 0) {
             if (w->fx) {
-                (w->fx)[0xC9] = 1;
+                w->fx->finished = 1;
             }
             w->fx = 0;
             SpriteSlot_Container_Free(self);

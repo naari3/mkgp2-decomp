@@ -13,6 +13,7 @@
  * starts with " ", "" and then the constructor's four constants, ahead of
  * SetPos's, which this order does not give (docs/thread_tips.md). */
 #include "game/sprite/Sprite.h"
+#include "game/TextRenderer_Draw.h"
 #include "game/types/FlowPanel.h"
 #include "game/types/TextManager.h"
 #include "game/FlowKartPosition_private.h"
@@ -207,8 +208,6 @@ void FlowPanel::Update(bool pressed) {
 
 
 extern "C" {
-void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *mgr, void *text, int layer);
 }
 
 void FlowPanel::Draw() {
