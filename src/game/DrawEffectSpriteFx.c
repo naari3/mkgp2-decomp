@@ -1,3 +1,4 @@
+#include <dolphin/gx/GXEnum.h>
 #include "game/types/c_region.h"
 #include "game/ItemObjectManager.h"
 #include "game/clNormal3D.h"
@@ -286,26 +287,26 @@ static inline unsigned char SpriteFx_SetupGX(void)
     if (cobj == 0) {
         return 0;
     }
-    GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), 0);
-    GXSetCurrentMtx(0);
-    GXSetAlphaCompare(4, 0, 1, 4, 0);
-    GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
+    GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), GX_PNMTX0);
+    GXSetCurrentMtx(GX_PNMTX0);
+    GXSetAlphaCompare(GX_GREATER, 0, GX_AOP_OR, GX_GREATER, 0);
+    GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_NONE, GX_AF_NONE);
     HSD_StateSetCullMode(0);
-    GXSetZMode(1, 3, 1);
-    GXSetBlendMode(1, 4, 5, 15);
+    GXSetZMode(1, GX_LEQUAL, 1);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
     GXSetNumTexGens(1);
-    GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
     GXSetNumChans(1);
     GXSetNumTevStages(1);
-    GXSetTevOrder(0, 0, 0, 4);
-    GXSetTevOp(0, 0);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
     GXClearVtxDesc();
-    GXSetVtxDesc(9, 1);
-    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
-    GXSetVtxDesc(11, 1);
-    GXSetVtxAttrFmt(0, 11, 1, 5, 0);
-    GXSetVtxDesc(13, 1);
-    GXSetVtxAttrFmt(0, 13, 1, 4, 0);
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
     return 1;
 }
 static inline void Carrot_ToCamera(Vec *pos, Vec in)
@@ -460,6 +461,7 @@ typedef struct PBVec3 {
 static inline PBVec3 Mtx44_TransformVec3_ByValue__ParticleBurst_Fn(const float *m, PBVec3 v) { PBVec3 port_ret; Mtx44_TransformVec3((Vec3 *)&port_ret, m, (Vec3 *)&v); return port_ret; }
 #define Mtx44_TransformVec3_ByValue__ParticleBurst(dst, arg0_, arg1_) ((dst) = Mtx44_TransformVec3_ByValue__ParticleBurst_Fn(arg0_, arg1_))
 #endif
+#if defined(__MWERKS__) || !defined(_DOLPHIN_CMATH_H_) /* the host's libm has them */
 static inline float sinf(float x)
 {
     return (float)sin(x);
@@ -468,6 +470,7 @@ static inline float cosf(float x)
 {
     return (float)cos(x);
 }
+#endif
 extern unsigned int g_risingTextDuration; /* boost frames */
 extern float g_risingTextVelocityY;        /* -25.0 start velocity */
 extern float g_risingTextBoostAccel;        /* 2.0 boost accel */
@@ -791,7 +794,7 @@ void ParticleBurst_Draw(DrawEffect *self) {
 
     HSD_StateSetCullMode(0);
     HSD_StateInitDirect(0, 0x40000002);
-    GXSetZMode(1, 3, 1);
+    GXSetZMode(1, GX_LEQUAL, 1);
     n = 0.02f;
     n = -n;
     for (i = 0; i < 36; i++) {
@@ -808,9 +811,9 @@ void ParticleBurst_Draw(DrawEffect *self) {
             Matrix4_PreMultiplyRotZ(PARTICLES(self)[i].rot, (float *)&m, (float *)&m);
             Matrix4_PreMultiplyTranslation(x, y, z, (float (*)[4])&m, (float (*)[4])&m);
             DbgScene_CopyMatrix3x4Transpose(&m34, (float (*)[4])&m);
-            GXLoadPosMtxImm(&m34, 0);
-            GXSetCurrentMtx(0);
-            GXBegin(0x80, 0, 4);
+            GXLoadPosMtxImm(&m34, GX_PNMTX0);
+            GXSetCurrentMtx(GX_PNMTX0);
+            GXBegin(GX_QUADS, GX_VTXFMT0, 4);
             zero = 0.0f;
             h = 0.02f;
             GXPosition3f32(n, n, zero);
@@ -1126,7 +1129,7 @@ void KartShellRibbonDraw(DrawEffect *self)
             if (!Resource_LoadTexUV(self->handle[1].id, uv0, 0)) {
                 return;
             }
-            GXBegin(0x80, 0, 4);
+            GXBegin(GX_QUADS, GX_VTXFMT0, 4);
             for (i = 0; i < 4; i++) {
                 Mtx44_TransformVec3_ByValue__KartShellRibbonDraw(&v, m, pts[i + 4]);
                 GXWGFifo.f = v.x;
@@ -1187,7 +1190,7 @@ void KartShellRibbonDraw(DrawEffect *self)
             if (!Resource_LoadTexUV(self->handle[0].id, uv1, 0)) {
                 return;
             }
-            GXBegin(0x80, 0, 4);
+            GXBegin(GX_QUADS, GX_VTXFMT0, 4);
             {
                 Vec *o = out;
                 int (*ui)[2] = uvIdx;
@@ -1451,7 +1454,7 @@ void CarrotItemEffect_Render(ItemObject *self)
                     return;
                 }
                 for (j = 0; j < 3; j++) {
-                    GXBegin(0x80, 0, 4);
+                    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
                     for (k = 0; k < 4; k++) {
                         GXWGFifo.f = out[i][j][k].x;
                         GXWGFifo.f = out[i][j][k].y;
