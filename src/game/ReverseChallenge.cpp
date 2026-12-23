@@ -143,7 +143,6 @@ extern void ChallengeGoalCamera_Update(void *goalCam, void *cam, void *mtx);
 extern void *GetInputManager(void);
 extern void HUD_FrameUpdate(void *hud);
 extern clInputInterface *InputMgr_GetPlayer(void *mgr, int index);
-extern void ItemObjectManager_PerFrameUpdate(void *ctx);
 extern void ItemObjectManager_Update(void);
 extern float (*KartDriver_GetKartRootMtx(void *obj))[4];
 extern float KartItem_GetCurrentSpeedWithBonus(RCCar *car);

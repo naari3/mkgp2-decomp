@@ -117,7 +117,6 @@ void SpriteHandle_Destroy(SpriteHandle *h);
 #include "game/CoinSystem.h"
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
-void RankingTable_Init(void *ctx);
 void SceneDrawList_Reset(void);
 void SpriteHandle_ResetAll(void);
 #include "game/clRom.h"

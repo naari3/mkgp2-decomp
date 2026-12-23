@@ -10,7 +10,7 @@
  * swings back (10 deg/frame) until the tracker reports the return. */
 
 #include "game/clGame.h"
-extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *ctx, int idx);
+#include "game/RaceContext.h"
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *, signed char anim, float frame);
 extern float Mtx44_GetYawOfPosZ(float m[4][4]);
 extern float Vec3_HorizontalYawTo(const Vec *from, const Vec *to);

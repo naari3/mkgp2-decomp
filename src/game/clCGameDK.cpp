@@ -68,7 +68,6 @@ void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
-void RankingTable_Init(void *ctx);
 #include "game/clItemBoxManager.h"
 #include "game/auto_ONKARTHIT_block.h"
 void KartMovement_EquipItem(void *obj, int item);

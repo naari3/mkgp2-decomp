@@ -186,7 +186,7 @@ void *CourseData_GetOrCreate(int cup, int longRound, int reverse);
 void *GetCourseDataPtr(void);
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
 void *GetRaceContextPtr(void);
-void RankingTable_Init(void *ctx);
+#include "game/RaceContext.h"
 void *GetCourseBgmEntry(void);
 void SoundDriver_GetOrCreate(void *entry);
 void CoinSystem_Init(int a, int b);
@@ -240,7 +240,6 @@ int rand(void);
 void TitleStats_FinalizeRace_WithRankSnapshot(void *stats);
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
-void ItemObjectManager_PerFrameUpdate(void *ctx);
 unsigned char IsRaceStarted(void);
 float CalcSoundDirection(void *render, void *path, float *steer, int flag);
 int GetCoinMilage(PlayerData *playerData);
