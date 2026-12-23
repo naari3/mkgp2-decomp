@@ -16,7 +16,8 @@ enum GameMode {
 enum CcClass {
     CCCLASS_50 = 0,
     CCCLASS_100 = 1,
-    CCCLASS_150 = 2
+    CCCLASS_150 = 2,
+    CCCLASS_COUNT = 3
 };
 
 /* g_cupId. 1-8: the stages, named after the clMapEffect class each one

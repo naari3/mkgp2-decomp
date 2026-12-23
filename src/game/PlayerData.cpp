@@ -373,7 +373,7 @@ static inline int CompletionStage(void) {
 }
 static inline unsigned char RankReached(PlayerData *p, int cc, int cup) {
     int rank;
-    if (cc < 0 || cc > 2) return 0;
+    if (cc < CCCLASS_50 || cc > CCCLASS_150) return 0;
     if (cup < CUP_MR || cup >= CUP_COUNT) return 0;
     if (cup >= CUP_MR_CHALLENGE) cup -= CUP_MR_CHALLENGE; else cup -= CUP_MR;
     rank = p->cupRank[(unsigned int)cc][cup];
@@ -394,7 +394,7 @@ static inline unsigned char AllCupsComplete(PlayerData *self, int cc) {
 /* Same test as RankReached above without the unsigned index of the class
  * row; the two readers were compiled from different spellings. */
 static inline unsigned char RankReachedSigned(PlayerData *p, int cc, int cup) {
-    if (cc < 0 || cc > 2) return 0;
+    if (cc < CCCLASS_50 || cc > CCCLASS_150) return 0;
     if (cup < CUP_MR || cup >= CUP_COUNT) return 0;
     if (cup >= CUP_MR_CHALLENGE) cup -= CUP_MR_CHALLENGE; else cup -= CUP_MR;
     { int rank = p->cupRank[cc][cup];
@@ -617,7 +617,7 @@ void PlayerData::Construct(int character, int count, int b, int c,
         int cup;
         int round;
         int i;
-        for (cc = 0; cc < 3; cc++) {
+        for (cc = CCCLASS_50; cc < CCCLASS_COUNT; cc++) {
             count = modes[cc];
             if (count > 0) {
                 g_ccClass = cc;
@@ -709,7 +709,7 @@ unsigned char PlayerData_HasItem(unsigned char *self, int id, unsigned char alia
 #pragma use_lmw_stmw on
 void PlayerData::RefreshAllCupsComplete() {
     int cc;
-    for (cc = 0; cc < 3; cc++) {
+    for (cc = CCCLASS_50; cc < CCCLASS_COUNT; cc++) {
         if (AllCupsCompleteSigned(this, cc) == 1) g_allCupsComplete[cc] = 1;
     }
 }
@@ -731,8 +731,8 @@ void PlayerData::RecordRoundClear(int cup, int round, unsigned char update) {
         if (old.cupRank[cc][cup] != this->cupRank[cc][cup]) {
             RoundResult *status = RoundResult_GetInstance();
             status->rankImproved = 1;
-            if (cc == 1) award = 2;
-            else if (cc == 2) award = 4;
+            if (cc == CCCLASS_100) award = 2;
+            else if (cc == CCCLASS_150) award = 4;
             else award = 0;
             if ((signed char)g_backupData.region == 2 ||
                 ((signed char)g_backupData.region == 1 && g_backupData.cardRw == 0)) {
@@ -773,7 +773,7 @@ void PlayerData::SetMissGp() {
 void PlayerData::MarkCourseCompleted() {
     int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
     int cc = g_ccClass;
-    if (cc <= 0 || cc > 2) return;
+    if (cc <= CCCLASS_50 || cc > CCCLASS_150) return;
     PlayerData *p = (PlayerData *)((unsigned char *)this + (cc - 1) * 32);
     p = (PlayerData *)((unsigned char *)p + index);
     unsigned char *flag = &p->completed[0][0][0];
@@ -787,7 +787,7 @@ void PlayerData::MarkCourseCompleted() {
 void PlayerData::MarkCourseVisited() {
     int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
     int cc = g_ccClass;
-    if (cc <= 0 || cc > 2) return;
+    if (cc <= CCCLASS_50 || cc > CCCLASS_150) return;
     PlayerData *p = (PlayerData *)((unsigned char *)this + (cc - 1) * 32);
     p = (PlayerData *)((unsigned char *)p + index);
     unsigned char *flag = &p->visited[0][0][0];

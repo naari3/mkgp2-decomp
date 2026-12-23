@@ -37,7 +37,7 @@ extern const char lbl_806DA100[5], lbl_806DA108[8];
 
 static inline u8 RankReached(PlayerData *p, int cc, int cup, int round) {
     int need;
-    if (cc < 0 || cc > 2) {
+    if (cc < CCCLASS_50 || cc > CCCLASS_150) {
         return 0;
     }
     if (cup < CUP_MR || cup >= CUP_COUNT) {
@@ -347,7 +347,7 @@ extern void calc_title_params(void *, u16 *, u8 *, u8, u8, u8);
 
 static inline u8 CupCleared(PlayerData *p, int cc, int cup, int round) {
     int need;
-    if (cc < 0 || cc > 2) {
+    if (cc < CCCLASS_50 || cc > CCCLASS_150) {
         return 0;
     }
     if (cup < CUP_MR || cup >= CUP_COUNT) {
@@ -496,7 +496,7 @@ void PlayerData::IncStreak() {
 
 
 int PlayerData::GetCupRank(int cc, int cup) {
-    if (cc < 0 || cc > 2) {
+    if (cc < CCCLASS_50 || cc > CCCLASS_150) {
         return 0;
     }
     if (cup < CUP_MR || cup >= CUP_COUNT) {
@@ -545,7 +545,7 @@ int PlayerData_IsCurrentCupStageCleared(PlayerData *p) {
     }
     cc = g_ccClass;
     cup = g_cupId;
-    if (cc < 0 || cc > 2) {
+    if (cc < CCCLASS_50 || cc > CCCLASS_150) {
         return 0;
     }
     if (cup < CUP_MR || cup >= CUP_COUNT) {
@@ -570,7 +570,7 @@ int RoundIsUnlocked(PlayerData *p, int round) {
     int need;
     int cc = g_ccClass;
     int cup = g_cupId;
-    if (cc < 0 || cc > 2) {
+    if (cc < CCCLASS_50 || cc > CCCLASS_150) {
         return 0;
     }
     if (cup < CUP_MR || cup >= CUP_COUNT) {
@@ -595,7 +595,7 @@ int RoundIsUnlocked(PlayerData *p, int round) {
  * changes the code of one caller. */
 static inline int RankReachedInt(PlayerData *p, int cc, int cup, int round) {
     int need;
-    if (cc < 0 || cc > 2) {
+    if (cc < CCCLASS_50 || cc > CCCLASS_150) {
         return 0;
     }
     if (cup < CUP_MR || cup >= CUP_COUNT) {
@@ -621,7 +621,7 @@ int PlayerData_HasReachedRound(PlayerData *p, int cc, int cup, int round) {
 }
 
 int RoundCupIsCompleted(PlayerData *p, int cc, int cup, int flag) {
-    if (cc < 0 || cc > 2) {
+    if (cc < CCCLASS_50 || cc > CCCLASS_150) {
         return 0;
     }
     if (cup < CUP_MR || cup >= CUP_COUNT) {
