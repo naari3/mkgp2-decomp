@@ -235,7 +235,6 @@ void SpriteLayer_SetResource(int sprite, int id);
 void SpriteHandle_SetActiveFlag(int sprite, int active);
 void SpriteHandle_SetCornerAlpha(int sprite, unsigned char alpha);
 void SpriteHandle_RecomputeCull(int sprite);
-void clCSPartsTARanking_Show(clCSPartsTARanking *p);
 clSceneInterface *clCSSceneGetTitle_Create(void);
 void ChoicePanel_Update(ChoicePanel *p, int dir, bool b);
 void NameEntry_Draw(NameEntry *n);

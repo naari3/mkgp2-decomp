@@ -33,6 +33,7 @@ struct clCSPartsTARanking : clCSPartsInerface {
     clCSPartsTARanking();
     clCSPartsTARanking(int a, int b, int c);
     void AdjustColumns();
+    void Show();
     void LoadColumns(Sprite *s) {
         for (int i = 0; i < 0x26; i++) {
             SpriteAnimSample info;
