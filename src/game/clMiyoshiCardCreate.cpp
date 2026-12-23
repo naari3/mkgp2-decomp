@@ -54,10 +54,19 @@ struct MiyoshiState {
     int kart, points;
     unsigned char flag3;
     MiyoshiState() {
-        character = 0; cc0 = 0; cc1 = 0; cc2 = 0;
-        flag0 = 0; flag1 = 0; flag2 = 0;
-        kart = 0; points = 0; selection = 0; flag3 = 0;
-        status = 0; counter = 0;
+        character = 0;
+        cc0 = 0;
+        cc1 = 0;
+        cc2 = 0;
+        flag0 = 0;
+        flag1 = 0;
+        flag2 = 0;
+        kart = 0;
+        points = 0;
+        selection = 0;
+        flag3 = 0;
+        status = 0;
+        counter = 0;
     }
 };
 /* clMiyoshi, the card-create test mode. Built with -RTTI on -rostr

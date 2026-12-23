@@ -52,11 +52,29 @@ void DrawNamCamImage(void *dst, void *src, unsigned short width, unsigned short 
     GXBegin(0x80, 0, 4);
     {
         float z, negX, negY;
-        negX = -x; z = -1.0f; negY = -y;
-        PIPE = negX; PIPE = y; PIPE = z; PIPE = s0; PIPE = t0;
-        PIPE = x; PIPE = y; PIPE = z; PIPE = s1; PIPE = t0;
-        PIPE = x; PIPE = negY; PIPE = z; PIPE = s1; PIPE = t1;
-        PIPE = negX; PIPE = negY; PIPE = z; PIPE = s0; PIPE = t1;
+        negX = -x;
+        z = -1.0f;
+        negY = -y;
+        PIPE = negX;
+        PIPE = y;
+        PIPE = z;
+        PIPE = s0;
+        PIPE = t0;
+        PIPE = x;
+        PIPE = y;
+        PIPE = z;
+        PIPE = s1;
+        PIPE = t0;
+        PIPE = x;
+        PIPE = negY;
+        PIPE = z;
+        PIPE = s1;
+        PIPE = t1;
+        PIPE = negX;
+        PIPE = negY;
+        PIPE = z;
+        PIPE = s0;
+        PIPE = t1;
     }
     GXDrawDone();
     GXSetTexCopySrc(0, 0, outWidth, outHeight);

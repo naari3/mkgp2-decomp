@@ -7024,7 +7024,8 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
                 invalid = 0;
                 for (p = open + 1; *p != *close; p++) {
                     NameBool found;
-                    single[0] = *p; single[1] = 0;
+                    single[0] = *p;
+                    single[1] = 0;
                     DebugPrintf("%s\n", single);
                     found = 0;
                     for (j = 0; j < 25; j++) {
@@ -7034,7 +7035,8 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
                 }
                 if (invalid == 1) break;
                 {
-                    NameCode *p; int j;
+                    NameCode *p;
+                    int j;
                     for (p = open + 1; *p != *close; p++) {
                         for (j = 0; (unsigned int)j < 5; j++) {
                             if (NAMECODE_STRNCMP(p, g_bannedNameWords[j], 2) == 0) return 1;
@@ -7047,8 +7049,16 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
     }
     open = (NameCode *)NAMECODE_STRSTR(buf, "Ｓ");
     if (open) {
-        NameCode *p; int count; NameBool prefix_found; const NameCode *q; NameBool found; int j; const NameCode *set; int bcount;
-        count = 0; prefix_found = 0;
+        NameCode *p;
+        int count;
+        NameBool prefix_found;
+        const NameCode *q;
+        NameBool found;
+        int j;
+        const NameCode *set;
+        int bcount;
+        count = 0;
+        prefix_found = 0;
         for (p = buf; *p != *open; p++) {
             for (j = 0; j < 3; j++) {
                 if (*p == sNameMarks[j]) { count++; break; }
@@ -7064,7 +7074,8 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
                 if (*open == sUpper[j]) { prefix_found = 1; break; }
                 if (prefix_found == 1) break;
             }
-            set = sUpper; bcount = 26;
+            set = sUpper;
+            bcount = 26;
             if (prefix_found == 1) { set = sLower; bcount = 26; }
             found = 0;
             if (open + 1) {
@@ -7080,8 +7091,16 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
     open = (NameCode *)NAMECODE_STRSTR(buf, "ＳＳ");
     DebugPrintf("SS: %s\n", open);
     if (open) {
-        NameCode *p; int count; NameBool prefix_found; const NameCode *q; NameBool found; int j; const NameCode *set; int bcount;
-        count = 0; prefix_found = 0;
+        NameCode *p;
+        int count;
+        NameBool prefix_found;
+        const NameCode *q;
+        NameBool found;
+        int j;
+        const NameCode *set;
+        int bcount;
+        count = 0;
+        prefix_found = 0;
         for (p = buf; *p != *open; p++) {
             for (j = 0; j < 3; j++) {
                 if (*p == sNameMarks[j]) { count++; break; }
@@ -7098,7 +7117,8 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
                 if (*open == sUpper[j]) { prefix_found = 1; break; }
                 if (prefix_found == 1) break;
             }
-            set = sUpper; bcount = 26;
+            set = sUpper;
+            bcount = 26;
             if (prefix_found == 1) { set = sLower; bcount = 26; }
             found = 0;
             if (open + 2) {

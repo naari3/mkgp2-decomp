@@ -81,10 +81,22 @@ static inline void Mtx44MulLocal(float out[4][4], float a[4][4], float b[4][4])
             tmp[i][j] = a[i][0] * b[0][j] + a[i][1] * b[1][j] + a[i][2] * b[2][j] + a[i][3] * b[3][j];
         }
     }
-    out[0][0] = tmp[0][0]; out[0][1] = tmp[0][1]; out[0][2] = tmp[0][2]; out[0][3] = tmp[0][3];
-    out[1][0] = tmp[1][0]; out[1][1] = tmp[1][1]; out[1][2] = tmp[1][2]; out[1][3] = tmp[1][3];
-    out[2][0] = tmp[2][0]; out[2][1] = tmp[2][1]; out[2][2] = tmp[2][2]; out[2][3] = tmp[2][3];
-    out[3][0] = tmp[3][0]; out[3][1] = tmp[3][1]; out[3][2] = tmp[3][2]; out[3][3] = tmp[3][3];
+    out[0][0] = tmp[0][0];
+    out[0][1] = tmp[0][1];
+    out[0][2] = tmp[0][2];
+    out[0][3] = tmp[0][3];
+    out[1][0] = tmp[1][0];
+    out[1][1] = tmp[1][1];
+    out[1][2] = tmp[1][2];
+    out[1][3] = tmp[1][3];
+    out[2][0] = tmp[2][0];
+    out[2][1] = tmp[2][1];
+    out[2][2] = tmp[2][2];
+    out[2][3] = tmp[2][3];
+    out[3][0] = tmp[3][0];
+    out[3][1] = tmp[3][1];
+    out[3][2] = tmp[3][2];
+    out[3][3] = tmp[3][3];
 }
 
 #include "game/LUT_Trig.h"

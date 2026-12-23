@@ -530,10 +530,14 @@ char *StrPcb_GetErrorCodeString(StrPcbCmd *pcb)
 
 void StrPcb_ResetCommands_Zero(StrPcbCmd *pcb, u8 resetValues)
 {
-    pcb->dirty = 1; pcb->forceLevel = 0;
-    pcb->dirty = 1; pcb->damperLevel = 0;
-    pcb->dirty = 1; pcb->vibrationLevel = 0;
-    pcb->dirty = 1; pcb->positionOffset = 0;
+    pcb->dirty = 1;
+    pcb->forceLevel = 0;
+    pcb->dirty = 1;
+    pcb->damperLevel = 0;
+    pcb->dirty = 1;
+    pcb->vibrationLevel = 0;
+    pcb->dirty = 1;
+    pcb->positionOffset = 0;
     StrPcb_ClearTransient(pcb);
     if (resetValues == 1) {
         pcb->gain = 1.0f;
@@ -782,9 +786,12 @@ StrPcb::StrPcb(int target) : buffer(new int)
     g_strPcbOutputPacket[7] = 0;
     g_strPcbOutputPacket[9] = 0;
     StrPcb_SetPositionTargetInline(this, positionTarget);
-    dirty = 1; forceLevel = 0;
-    dirty = 1; damperLevel = 0;
-    dirty = 1; vibrationLevel = 0;
+    dirty = 1;
+    forceLevel = 0;
+    dirty = 1;
+    damperLevel = 0;
+    dirty = 1;
+    vibrationLevel = 0;
     dirty = 0;
     status = 0;
     statusSent = 0;
