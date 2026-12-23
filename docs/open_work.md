@@ -70,7 +70,12 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   functions members. Next there: its STL helpers are MSL templates, so the
   unit could become an MslObject with the real `std::list` (StlList_*,
   clCollPlayer's list) and `std::vector<bool>` (Bitset_*, the
-  "vector::construction length error" string); see docs/notes/msl_cpp.md),
+  "vector::construction length error" string; MSL's vector<bool>::reference
+  {vec_, pos_} with test_bit/set is exactly BitsetRef and
+  Bitset_TestBit/SetBit). Blocker: car.cpp and shared headers carry
+  stand-ins that clash with the MSL headers (its own placement new,
+  game/types/StdLengthError.h's std::length_error, game/types/ClStr.h's
+  _RefCountedPtr); they have to go first. See docs/notes/msl_cpp.md),
   clMnPopup (data order), DbgMenu, Sci2Card, CardCreate_Page and RivalRun
   (pool order fixed by their literals).
 
