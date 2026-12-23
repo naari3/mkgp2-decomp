@@ -140,31 +140,12 @@ void operator delete(void *ptr);
 extern "C" {
 }
 
-static inline unsigned char matrix_is_clean(HSD_JObj *jobj)
-{
-    unsigned int flags;
-    unsigned char clean;
-    if (jobj == 0) __assert("jobj.h", 0x25D, "jobj");
-    flags = jobj->flags;
-    clean = 0;
-    if (!(flags & 0x00800000) && (flags & 0x40)) clean = 1;
-    return clean;
-}
-
+#include "game/JObjInline.h"
 static inline void dirty_matrix(HSD_JObj *jobj)
 {
     if (jobj != 0) {
-        if (!matrix_is_clean(jobj)) HSD_JObjSetMtxDirtySub(jobj);
+        if (!HSD_JObjMtxIsDirty(jobj)) HSD_JObjSetMtxDirtySub(jobj);
     }
-}
-
-static inline void set_scale(HSD_JObj *jobj, Vec3 *v)
-{
-    if (jobj == 0) __assert("jobj.h", 0x316, "jobj");
-    jobj->scale.x = v->x;
-    jobj->scale.y = v->y;
-    jobj->scale.z = v->z;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) dirty_matrix(jobj);
 }
 
 FinalLapBanner::FinalLapBanner(void *drv)
@@ -181,7 +162,7 @@ FinalLapBanner::FinalLapBanner(void *drv)
     }
     clNormal3D_SetAnimLoop(obj, 0.0f, 0, 1.0f, 0.0f, 150.0f);
     Vec3 pos = { 0.8f, 0.8f, 0.8f };
-    set_scale((HSD_JObj *)Archive_GetRootJObj(obj), &pos);
+    HSD_JObjSetScale((HSD_JObj *)Archive_GetRootJObj(obj), &pos);
     driver = drv;
 }
 #pragma cplusplus reset

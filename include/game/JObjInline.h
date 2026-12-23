@@ -129,4 +129,136 @@ static inline void HSD_JObjGetTranslation(HSD_JObj *jobj, Vec3 *t)
     t->z = jobj->translate.z;
 }
 
+static inline void HSD_JObjSetRotationX(HSD_JObj *jobj, float x)
+{
+    if (!jobj) {
+        __assert("jobj.h", 0x2a4, "jobj");
+    }
+    if (jobj->flags & JOBJ_USE_QUATERNION) {
+        __assert("jobj.h", 0x2a5, "!(jobj->flags & JOBJ_USE_QUATERNION)");
+    }
+    jobj->rotate.x = x;
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
+        HSD_JObjSetMtxDirty(jobj);
+    }
+}
+
+static inline void HSD_JObjSetRotationY(HSD_JObj *jobj, float y)
+{
+    if (!jobj) {
+        __assert("jobj.h", 0x2b8, "jobj");
+    }
+    if (jobj->flags & JOBJ_USE_QUATERNION) {
+        __assert("jobj.h", 0x2b9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
+    }
+    jobj->rotate.y = y;
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
+        HSD_JObjSetMtxDirty(jobj);
+    }
+}
+
+static inline void HSD_JObjSetRotationZ(HSD_JObj *jobj, float z)
+{
+    if (!jobj) {
+        __assert("jobj.h", 0x2cc, "jobj");
+    }
+    if (jobj->flags & JOBJ_USE_QUATERNION) {
+        __assert("jobj.h", 0x2cd, "!(jobj->flags & JOBJ_USE_QUATERNION)");
+    }
+    jobj->rotate.z = z;
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
+        HSD_JObjSetMtxDirty(jobj);
+    }
+}
+
+static inline void HSD_JObjSetScaleX(HSD_JObj *jobj, float x)
+{
+    if (!jobj) {
+        __assert("jobj.h", 0x325, "jobj");
+    }
+    jobj->scale.x = x;
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
+        HSD_JObjSetMtxDirty(jobj);
+    }
+}
+
+static inline void HSD_JObjSetScaleY(HSD_JObj *jobj, float y)
+{
+    if (!jobj) {
+        __assert("jobj.h", 0x333, "jobj");
+    }
+    jobj->scale.y = y;
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
+        HSD_JObjSetMtxDirty(jobj);
+    }
+}
+
+static inline void HSD_JObjSetScaleZ(HSD_JObj *jobj, float z)
+{
+    if (!jobj) {
+        __assert("jobj.h", 0x341, "jobj");
+    }
+    jobj->scale.z = z;
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
+        HSD_JObjSetMtxDirty(jobj);
+    }
+}
+
+static inline void HSD_JObjSetTranslateX(HSD_JObj *jobj, float x)
+{
+    if (!jobj) {
+        __assert("jobj.h", 0x3b8, "jobj");
+    }
+    jobj->translate.x = x;
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
+        HSD_JObjSetMtxDirty(jobj);
+    }
+}
+
+static inline void HSD_JObjSetTranslateY(HSD_JObj *jobj, float y)
+{
+    if (!jobj) {
+        __assert("jobj.h", 0x3c6, "jobj");
+    }
+    jobj->translate.y = y;
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
+        HSD_JObjSetMtxDirty(jobj);
+    }
+}
+
+static inline void HSD_JObjSetTranslateZ(HSD_JObj *jobj, float z)
+{
+    if (!jobj) {
+        __assert("jobj.h", 0x3d4, "jobj");
+    }
+    jobj->translate.z = z;
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
+        HSD_JObjSetMtxDirty(jobj);
+    }
+}
+
+static inline float HSD_JObjGetTranslationX(HSD_JObj *jobj)
+{
+    if (!jobj) {
+        __assert("jobj.h", 0x3f1, "jobj");
+    }
+    return jobj->translate.x;
+}
+
+static inline float HSD_JObjGetTranslationY(HSD_JObj *jobj)
+{
+    if (!jobj) {
+        __assert("jobj.h", 0x3fd, "jobj");
+    }
+    return jobj->translate.y;
+}
+
+static inline float HSD_JObjGetTranslationZ(HSD_JObj *jobj)
+{
+    if (!jobj) {
+        __assert("jobj.h", 0x409, "jobj");
+    }
+    return jobj->translate.z;
+}
+
 #endif /* GAME_JOBJINLINE_H */
