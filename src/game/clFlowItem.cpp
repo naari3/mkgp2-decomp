@@ -114,7 +114,7 @@ void TexMgr_ApplyAlign(TextManager *);
 void UiSE_Decide();
 void UiSE_KeyPress();
 #include "game/UISeHelpers.h"
-void clTimerDisp_SetTime(clTimerDisp *, float);
+#include "game/TimerDisp.h"
 void SpriteAnimHandle_Flush(void *);
 // Sprite-group descriptors (.sdata 0x806D0728..0x806D0784), in address order.
 int sRefillChoiceGroup1Id = 81;
