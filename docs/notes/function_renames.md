@@ -903,3 +903,7 @@ Offset- or number-style names left alone, and why:
   Mtx44_Translate and Effect_SparkSpray_PlaceChildren by address, as defined, and calls them
   through *_ByValue inline wrappers on every compiler; KartItem.cpp declares
   ItemObject_SetDirection by value on every compiler (the definition takes it by value).
+- 12-23, lane 1, car.cpp: CarObject_GetWallPoint returns its Vec3 by value
+  (`Vec3 CarObject_GetWallPoint(KartMovement *)`, same symbol; under MWCC the
+  hidden result pointer is the old first argument). The file-local PfsVec
+  struct is gone; its users take Vec3c (include/game/types/Vec3c.h).
