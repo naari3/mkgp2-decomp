@@ -95,7 +95,8 @@ clCrsDisp::clCrsDisp(int unused, int layer_)
 }
 
 /* fakematch (pragma): opt_common_subs off only around this function; the target
- * does not come out without it. natural: the same code without the pragma. */
+ * does not come out without it. natural: the same code without the pragma.
+ * Retried 12-23 with the auto_ptr members: still one register off throughout. */
 #pragma push
 #pragma opt_common_subs off
 clCrsDisp::~clCrsDisp() {
