@@ -136,23 +136,10 @@ const float lbl_8030E618[264] = {
     83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f,
     83.333336f, 5000.0f, 83.333336f
 };
+/* The "WINS" figure the card debug page shows for each rank. */
 static int s_cardCreateWins[16] = {
-    (int)0x0,
-    (int)0x4,
-    (int)0x9,
-    (int)0xE,
-    (int)0x13,
-    (int)0x18,
-    (int)0x1D,
-    (int)0x22,
-    (int)0x27,
-    (int)0x2C,
-    (int)0x31,
-    (int)0x3B,
-    (int)0x45,
-    (int)0x4F,
-    (int)0x59,
-    (int)0x63,
+    0, 4, 9, 14, 19, 24, 29, 34,
+    39, 44, 49, 59, 69, 79, 89, 99,
 };
 
 
