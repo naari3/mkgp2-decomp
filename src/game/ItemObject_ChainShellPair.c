@@ -150,6 +150,7 @@ extern void Item_HomingScanAndSteer(ItemObject *self, float *yaw, int mode);
 extern void Effect_SmokeRing3_Update(unsigned char *self);
 extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
+#include "game/types/DrawEffect.h"
 extern void Item_ComputeYawRelativeApproach(Vec *vel, void *kart, Vec *pos, Vec *prevVel);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
@@ -320,7 +321,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             se1 = self->position;
             SoundMgr_PlaySE_Positional(0xCB, &se1, 0);
             if (sub->smoke != 0) {
-                *(signed char *)(sub->smoke + 0xC9) = 1;
+                ((DrawEffect *)sub->smoke)->finished = 1;
             }
             sub->smoke = 0;
             if (sub->phase == 0 || sub->phase == 1) {
@@ -343,7 +344,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             if (sub->smoke != 0) {
-                *(signed char *)(sub->smoke + 0xC9) = 1;
+                ((DrawEffect *)sub->smoke)->finished = 1;
             }
             sub->smoke = 0;
             self->state = 2;
@@ -361,7 +362,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             if (sub->smoke != 0) {
-                *(signed char *)(sub->smoke + 0xC9) = 1;
+                ((DrawEffect *)sub->smoke)->finished = 1;
             }
             sub->smoke = 0;
             if ((int)self->hitSource == 1) {
@@ -424,7 +425,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
                 ItemTracker_ReleaseLock(self);
                 self->hitState = 0;
                 if (sub->smoke != 0) {
-                    *(signed char *)(sub->smoke + 0xC9) = 1;
+                    ((DrawEffect *)sub->smoke)->finished = 1;
                 }
                 sub->smoke = 0;
                 self->state = 3;
