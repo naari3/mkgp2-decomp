@@ -1,23 +1,5 @@
 /* clMenu: deferred generation, definitions in reverse target order. */
-typedef struct MenuEntry {
-    /* 0x0 */ struct FlowObject *(*create)(void);
-    /* 0x4 */ const char *name;
-    /* 0x8 */ unsigned char pad8;
-    /* 0x9 */ unsigned char hidden;
-} MenuEntry;
-
-#include "game/types/clJobRunner.h"
-
-struct clMenu : clJobRunner {
-    virtual int Update();
-    virtual void Draw();
-    virtual ~clMenu();
-    clMenu(MenuEntry *);
-    MenuEntry *entries;
-    int count;
-    int cursor;
-    int blink;
-};
+#include "game/types/clMenu.h"
 
 void operator delete(void *) throw();
 

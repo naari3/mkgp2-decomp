@@ -11059,7 +11059,7 @@
     "__ct__9CreditHudFi": "CreditHud_ctor",
     "__dt__9CreditHudFv": "CreditHud_dtor",
     "Update__9CreditHudFv": "CreditHud_Update",
-    "__ct__12SeqMenuSceneFP9FlowEntry": "SeqMenuScene_Init",
+    "__ct__6clMenuFP9MenuEntry": "SeqMenuScene_Init",
     "@28": "@etb_80005600",
     "@29": "@eti_8001F3A0",
     "@59": "@etb_80005608",
