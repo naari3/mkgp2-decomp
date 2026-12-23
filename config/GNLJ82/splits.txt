@@ -366,7 +366,7 @@ game/KartEffectFadeTransit.c:
 	.text       start:0x80056150 end:0x80056388
 	.sdata2     start:0x806D2890 end:0x806D28A8
 
-game/KartItemRender.c:
+game/KartItemRender.cpp:
 	extab       start:0x80007564 end:0x800075FC
 	extabindex  start:0x80020708 end:0x800207EC
 	.text       start:0x80056388 end:0x80056CB0
