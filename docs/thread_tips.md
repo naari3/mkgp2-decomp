@@ -7932,9 +7932,17 @@ AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
   read through `older` in r25, the target reads the frame slot 20(r1));
   `older->x` 16, struct copies `*head = *older; *older = *newer;` 52,
   `head[0] = head[1]; head[1] = head[2];` 238.
-- KeyBoard.h KeyboardGroups on a plain `std::vector<KeyGroup>` (the real MSL
-  vector, private base as now): .text grows by 0x20 (clFlowCard and
-  clCSSceneAccoladeTA), so the __vector_imp base stays.
+- KeyBoard.h KeyboardGroups (solved): there was no wrapper class.
+  `KeyBoard::groups` is a plain `std::vector<KeyGroup>` member built with
+  `groups(5)`; the function called ~KeyboardGroups (0x801C1CE8) is the weak
+  `std::vector<KeyGroup>` destructor (two `this` tests: vector, then
+  __vector_imp, then the deleter call), and ~KeyBoard's two `addic.` tests
+  are the same chain inlined. A wrapper with the vector as its private base
+  added one more level. The "+0x20" seen before was not .text: the vector's
+  `T()` default argument is a .bss template whose @N key moved, so the
+  extab_user_renames keys of clFlowCard (bss, data, rodata and extab alike)
+  had to be renumbered; they were mapped by section and offset between two
+  objects built with the unit's @N renames removed.
 - clCarObject::Collide impact midpoint: REMOVED once the owner test above
   went through operator->: `mx = 0.5f * (rm[0][3] + pB[12]);` per component
   (or `(...) * 0.5f`) matches; the y-first locals were compensating for the

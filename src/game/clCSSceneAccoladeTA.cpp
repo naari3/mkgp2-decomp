@@ -96,7 +96,7 @@ static inline int TA_chara() { return g_characterId; }
  * CoinContinue.
  * natural: the original instantiated the nsMenuUtil row classes with inline
  * members (clSpriteNode, clStringNode = FadeText) here, and name_entry.hpp's
- * inline NameEntry constructor (KeyboardGroups(5), whose vector init throws
+ * inline NameEntry constructor (KeyBoard::groups(5), whose vector init throws
  * "vector length error"; see game/clFlowCard.cpp); their weak copies were
  * dropped by the linker and only the pooled names and texts stayed. Needs
  * name_entry.hpp shared with clFlowCard and inline row classes. */
