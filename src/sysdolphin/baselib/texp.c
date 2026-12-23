@@ -941,6 +941,8 @@ static inline u32 TEUndef(u8 v, u32 def)
     return r;
 }
 
+/* fakematch (pragma): opt_propagation off around this function only; without
+ * it the target does not come out (tried 12-23). natural: no pragma. */
 #pragma push
 #pragma opt_propagation off
 void TExp2TevDesc(HSD_TExp* texp, HSD_TExpTevDesc* desc,
@@ -1057,6 +1059,8 @@ void TExp2TevDesc(HSD_TExp* texp, HSD_TExpTevDesc* desc,
 
 static GXTevKColorID tevk_ids[4] = { GX_KCOLOR0, GX_KCOLOR1, GX_KCOLOR2, GX_KCOLOR3 };
 static GXTevRegID tevreg_ids[3] = { GX_TEVREG0, GX_TEVREG1, GX_TEVREG2 };
+/* fakematch (pragma): optimization_level 3 around HSD_TExpSetReg only; without
+ * it the target does not come out (tried 12-23). natural: no pragma. */
 #pragma push
 #pragma optimization_level 3
 /* The list is walked with the parameter itself; a separate clist local

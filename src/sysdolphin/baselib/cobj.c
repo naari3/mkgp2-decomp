@@ -634,6 +634,8 @@ extern inline f32 cobj_get_up_x(Vec3* up)
     return up->x;
 }
 
+/* fakematch (pragma): optimization_level 3 around this function only; without
+ * it the target does not come out (tried 12-23). natural: no pragma. */
 #pragma push
 #pragma optimization_level 3
 void HSD_CObjSetUpVector(HSD_CObj* cobj, Vec3* up)
