@@ -277,34 +277,11 @@ extern void KartDriver_GetJoint13_WorldPos(Vec *out, void *driver);
 
 extern void Mtx_Copy(void *dst, const void *src);
 
-typedef struct KartVfx4BEffect {
-    unsigned char pad000[0x14];
-    unsigned char slot[0x14];
-    unsigned char visible;       /* 0x028 */
-    unsigned char pad029[0xB4 - 0x29];
-    signed char state;           /* 0x0B4 */
-    unsigned char pad0b5[0x150 - 0xB5];
-    float param[1];             /* 0x150 */
-} KartVfx4BEffect;
-
-
 static inline int Flash_AnimDone(DrawEffect *self)
 {
     return self->slot.animDone;
 }
 
-
-typedef struct UVScrollEffect {
-    unsigned char pad000[0x14];
-    unsigned char slot[0x14];
-    unsigned char visible;       /* 0x028 */
-    unsigned char pad029[0xB4 - 0x29];
-    signed char state;           /* 0x0B4 */
-    unsigned char pad0b5[0x150 - 0xB5];
-    float param[1];             /* 0x150 */
-    unsigned char pad154[0x180 - 0x154];
-    unsigned int timers[4];      /* 0x180 */
-} UVScrollEffect;
 
 #ifdef __MWERKS__
 extern float Item_ProbeForwardGroundPitch(Vec pos, float a, float b, float c);
@@ -358,21 +335,21 @@ void DrawEffect_KartItemTrail_ExplodeAndPropagate(DrawEffect *self, const void *
 void DrawEffect_Cb_KartShadow_TwoSlot(DrawEffect *self);
 void DrawEffect_Cb_KartImpactRing_Tick(DrawEffect *self);
 void DrawEffect_KartImpactRing_SpawnFromVfx(DrawEffect *self, void *mtx);
-void DrawEffect_Cb_KartVfx4B_StubInit(KartVfx4BEffect *self);
+void DrawEffect_Cb_KartVfx4B_StubInit(DrawEffect *self);
 void DrawEffect_Cb_CircleFlare_Tick(DrawEffect *self);
 void DrawEffect_Cb_ItemBoxBurstFlash_Tick(DrawEffect *self);
 void DrawEffect_Cb_ItemBoxBurstSpawner(DrawEffect *self);
 void DrawEffect_Cb_KartWheelSmokeOrbital_Tick(DrawEffect *self);
 void DrawEffect_KartImpactRing_AdvanceByVfxDelta(DrawEffect *self, const Vec *origin, float speed, float alpha);
-void DrawEffect_Cb_UVScroll_Tick(UVScrollEffect *self);
+void DrawEffect_Cb_UVScroll_Tick(DrawEffect *self);
 
-void DrawEffect_Cb_UVScroll_Tick(UVScrollEffect *self)
+void DrawEffect_Cb_UVScroll_Tick(DrawEffect *self)
 {
     switch (self->state) {
     case 0:
-        VfxSlot_BindResourceEx(self->slot, 0x3E, 0);
-        VfxSlot_SetUVScroll(self->slot, 0.0f, 0.033333335f);
-        self->visible = 0;
+        VfxSlot_BindResourceEx(&self->slot, 0x3E, 0);
+        VfxSlot_SetUVScroll(&self->slot, 0.0f, 0.033333335f);
+        self->slot.visible = 0;
         self->param[0] = 0.0f;
         self->timers[0] = 0;
         self->state++;
@@ -579,12 +556,12 @@ void DrawEffect_Cb_CircleFlare_Tick(DrawEffect *self)
     DrawEffect_TickTimer(&self->timers[3]);
 }
 
-void DrawEffect_Cb_KartVfx4B_StubInit(KartVfx4BEffect *self)
+void DrawEffect_Cb_KartVfx4B_StubInit(DrawEffect *self)
 {
     switch (self->state) {
     case 0:
-        VfxSlot_BindResource(self->slot, 0x4B);
-        self->visible = 0;
+        VfxSlot_BindResource(&self->slot, 0x4B);
+        self->slot.visible = 0;
         self->param[0] = 0.0f;
         self->state = 1;
         break;
