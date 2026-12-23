@@ -12,7 +12,7 @@ struct clRsContinue00 : clSceneInterface {
     virtual void Destroy();
     virtual void Update();
     virtual void Draw();
-    VHolder<FlowSceneList> list;
+    std::auto_ptr<FlowSceneList> list;
     int result;
     unsigned char missing;
     unsigned char align11[3];
@@ -39,21 +39,21 @@ static inline RankLog *RoleRankLog() { return SINGLETON_INSTANCE(g_rankLog); }
 
 void clRsContinue00::Draw() {
     if (!done) {
-        list.p->Draw();
+        list->Draw();
         HSD_StateInvalidate(~0U);
     }
 }
 
 void clRsContinue00::Update() {
     if (!done) {
-        clMnTaskInterface *task = MnTaskManager_Find(list.p, 0);
+        clMnTaskInterface *task = MnTaskManager_Find(list.get(), 0);
         if (task) {
             result = dynamic_cast<clMnCardT0Interface *>(task)->cursor;
         } else {
             ItemDisplay_GetOrCreate()->Hide();
             missing = 1;
         }
-        if (list.p->entries.count <= 0) {
+        if (list->entries.count <= 0) {
             done = 1;
             ItemDisplay_GetOrCreate()->Hide();
             RankLog *log = RoleRankLog();
@@ -65,14 +65,14 @@ void clRsContinue00::Update() {
                 }
             }
         }
-        list.p->Update();
+        list->Update();
     }
 }
 
 void clRsContinue00::Destroy() { delete this; }
 extern "C" clRsContinue00 *clRsContinue00_Create() { return new clRsContinue00; }
 clRsContinue00::~clRsContinue00() {
-    MnTaskManager_KillAll(list.p);
+    MnTaskManager_KillAll(list.get());
     ItemDisplay_GetOrCreate()->Hide();
 }
 
@@ -89,10 +89,10 @@ clRsContinue00::clRsContinue00() : list(new clMnTaskManager), result(0), missing
         SetSyncTarget(0x31);
         PcbRole_PromoteToClientConfirmed(REG_ARGS1(0)); /* the callee only returns its argument, and the result is dropped */
         PCBComm_PromoteToClientConfirmed();
-        FlowSceneList *target = list.p;
+        FlowSceneList *target = list.get();
         MnTaskManager_Add(target, clRsContinueTaskBT_Create(0), 0x28);
     } else {
-        FlowSceneList *target = list.p;
+        FlowSceneList *target = list.get();
         MnTaskManager_Add(target, clRsContinueTask_Create(0), 0x28);
     }
 }

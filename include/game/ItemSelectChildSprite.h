@@ -7,7 +7,7 @@ struct ItemSelectChildEffect {
     unsigned char active;
     float x, y, scale;
     int handles[2];
-    VHolder<clFloatCounter> fade;
+    std::auto_ptr<clFloatCounter> fade;
     ItemSelectChildEffect();
     ~ItemSelectChildEffect() {
         for (int i=0; i<2; ++i) SpriteHandle_Destroy(handles[i]);
@@ -17,8 +17,8 @@ struct ItemSelectChildOverlay {
     unsigned char active;
     float x, y, scale;
     int handles[2];
-    VHolder<clFloatCounter> fade;
-    VHolder<clIntCounter> alpha, pulse;
+    std::auto_ptr<clFloatCounter> fade;
+    std::auto_ptr<clIntCounter> alpha, pulse;
     ItemSelectChildOverlay();
     ~ItemSelectChildOverlay();
 };
@@ -26,8 +26,8 @@ struct ItemSelectChildSprite {
     ItemAliasSprite *item;
     ItemSelectChildEffect *effect;
     ItemSelectChildOverlay *overlay;
-    VHolder<clFloatCounter> slide;
-    VHolder<clIntCounter> timer;
+    std::auto_ptr<clFloatCounter> slide;
+    std::auto_ptr<clIntCounter> timer;
     int state, phase;
     float y, scale;
     int color;

@@ -5,9 +5,9 @@ struct clStartGo : clCTaskInterface {
     int layer;
     int state;
     int sprites[2];
-    VHolder<clIntCounter> scale;
-    VHolder<clIntCounter> fade1;
-    VHolder<clIntCounter> fade2;
+    std::auto_ptr<clIntCounter> scale;
+    std::auto_ptr<clIntCounter> fade1;
+    std::auto_ptr<clIntCounter> fade2;
     clStartGo(int layer_, int id_);
     ~clStartGo();
     void Finish() { delete this; }
@@ -20,15 +20,15 @@ struct clStartNum : clCTaskInterface {
     int state;
     int sprites[3];
     int kind;
-    VHolder<clIntCounter> fade;
-    VHolder<clIntCounter> scale;
+    std::auto_ptr<clIntCounter> fade;
+    std::auto_ptr<clIntCounter> scale;
     clStartNum(int kind_, int layer_, int id_)
         : clCTaskInterface(id_), layer(layer_), state(0), kind(kind_), fade(new clIntCounter),
           scale(new clIntCounter) {
         if (kind > 3 && kind < 1) {
             kind = 3;
         }
-        fade.p->Set(0x190, 0, 10);
+        fade->Set(0x190, 0, 10);
         {
             ResCtrl rc;
             rc.resId = kind + 0x13A2;

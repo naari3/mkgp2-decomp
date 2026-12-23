@@ -13,7 +13,7 @@ public:
     int layer;
     int state;
     unsigned char active;
-    VHolder<clFloatCounter> fade;
+    std::auto_ptr<clFloatCounter> fade;
     RivalPath *path;
     int order[8];
     KartDriver *karts[8];
@@ -23,7 +23,7 @@ public:
         for (int i=0; i<8; ++i) {
             order[i]=i; karts[i]=0; markers[i]=0;
         }
-        fade.p->Set(220.0f, 220.0f, 1);
+        fade->Set(220.0f, 220.0f, 1);
     }
     virtual ~clMrrDisp2();
     virtual void Update();

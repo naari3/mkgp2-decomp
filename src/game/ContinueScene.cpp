@@ -93,7 +93,7 @@ clRsContinueTask::clRsContinueTask(int id)
     state = 0;
     timer = g_continueTimerStart + 1;
     detail = new ChoicePanel(0, 0, 7);
-    fader.p->Set(0, 0x1E, 0x1E);
+    fader->Set(0, 0x1E, 0x1E);
     state = 1;
     CreditMgr_SetActiveSlot(1);
     counter = new CoinCounter(1);
@@ -149,7 +149,7 @@ void clRsContinueTask::Select() {
     clTimerDisp_SetTime(ItemMsg_Get(), (float)timer / lbl_806DC024);
     UiSE_CountdownTick(timer);
     if (noCred && noCredit != noCred && !started && cursor > 0) {
-        fader.p->Set(0, 0xF, 0xF);
+        fader->Set(0, 0xF, 0xF);
         started = 1;
         state = 3;
     }
@@ -185,7 +185,7 @@ void clRsContinueTask::Select() {
     if (timer <= 0) {
         g_continueChosen = 0;
         if (cursor == 0) {
-            fader.p->Set(0, 0xF, 0xF);
+            fader->Set(0, 0xF, 0xF);
             state = 4;
         } else {
             state = 7;
@@ -243,8 +243,8 @@ confirmed:
 
 void clRsContinueTask::Cancel() {
     ChoicePanel_Choose(detail, 0, 0);
-    fader.p->Step();
-    if (fader.p->Done()) {
+    fader->Step();
+    if (fader->Done()) {
         cursor = 0;
         state = 2;
     }
@@ -253,8 +253,8 @@ void clRsContinueTask::Cancel() {
 void clRsContinueTask::Confirm() {
     ChoicePanel_Choose(detail, 1, 0);
     ChoicePanel_Close(detail);
-    fader.p->Step();
-    if (fader.p->Done()) {
+    fader->Step();
+    if (fader->Done()) {
         cursor = 1;
         state = 7;
     }

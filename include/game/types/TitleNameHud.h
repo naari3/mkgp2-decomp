@@ -13,8 +13,8 @@ struct TitleNameHud : HudPart {
     int title;
     int pad_78;
     int pad_7C;
-    VHolder<clFloatCounter> slide;
-    VHolder<clFloatCounter> scale;
+    std::auto_ptr<clFloatCounter> slide;
+    std::auto_ptr<clFloatCounter> scale;
     char name[0x200];
     float xs[22];
     TitleNameHud(int layer_);

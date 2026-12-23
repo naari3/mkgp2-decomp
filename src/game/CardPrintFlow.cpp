@@ -66,23 +66,23 @@ void clRsCardT1::CheckErrors() {
     switch (card_rw_get_substate()) {
     case 0:
     case 1:
-        if (this->kart.p->layout != 5) {
-            this->kart.p->Close();
-            clFlowKart_SetupTextLayout(this->kart.p, 5);
+        if (this->kart->layout != 5) {
+            this->kart->Close();
+            clFlowKart_SetupTextLayout(this->kart.get(), 5);
         }
         break;
     case 2:
     case 3:
-        if (this->kart.p->layout != 2) {
-            this->kart.p->Close();
-            clFlowKart_SetupTextLayout(this->kart.p, 2);
+        if (this->kart->layout != 2) {
+            this->kart->Close();
+            clFlowKart_SetupTextLayout(this->kart.get(), 2);
         }
         break;
     }
 }
 
 clRsCardT1::~clRsCardT1() {
-    MnTaskManager_KillAll(list.p);
+    MnTaskManager_KillAll(list.get());
 }
 
 /* Dynamic initialization of the print message/configuration pointers.

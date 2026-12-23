@@ -53,8 +53,8 @@ static const Vec2 sGaugeDigitPos[2][9] = {
 
 struct GaugeMark {
     int sprite;
-    VHolder<clFloatCounter> scale;
-    VHolder<clIntCounter> fade;
+    std::auto_ptr<clFloatCounter> scale;
+    std::auto_ptr<clIntCounter> fade;
     unsigned char active;
     float x;
     GaugeMark(int layer)
@@ -69,8 +69,8 @@ struct GaugeMark {
     ~GaugeMark() { SpriteHandle_Destroy(sprite); }
     void Start(int d) {
         active = 1;
-        Tween_Set(scale.p, 0x1E, 2.5f, 1.0f);
-        fade.p->Set(-0x100, 0x100, 0x1E);
+        Tween_Set(scale.get(), 0x1E, 2.5f, 1.0f);
+        fade->Set(-0x100, 0x100, 0x1E);
         if (d >= 0 && d <= 5) {
             SpriteLayer_SetResource(sprite, d + 0xB35);
         }
@@ -84,22 +84,22 @@ struct GaugeMark {
         if (active) {
             int side;
             float px, s;
-            scale.p->Step();
-            fade.p->Step();
-            if (scale.p->Done()) {
-                Tween_Set(scale.p, 1, 1.0f, 1.0f);
+            scale->Step();
+            fade->Step();
+            if (scale->Done()) {
+                Tween_Set(scale.get(), 1, 1.0f, 1.0f);
             }
-            if (fade.p->Done()) {
-                fade.p->Set(0xFF, 0xFF, 1);
+            if (fade->Done()) {
+                fade->Set(0xFF, 0xFF, 1);
             }
-            SpriteHandle_SetCornerAlpha(sprite, fade.p->Value() < 0 ? 0 : (unsigned char)fade.p->Value());
+            SpriteHandle_SetCornerAlpha(sprite, fade->Value() < 0 ? 0 : (unsigned char)fade->Value());
             {
-                unsigned char c = 0x100 - ((fade.p->Value() + 0x100) >> 1);
+                unsigned char c = 0x100 - ((fade->Value() + 0x100) >> 1);
                 SpriteHandle_SetRGB(sprite, c, c, c);
             }
             side = g_gameMode == GAMEMODE_TA ? 1 : 0;
             px = x + sGaugeDigitPos[side][6].x;
-            s = Tween_GetValue(scale.p);
+            s = Tween_GetValue(scale.get());
             SpriteHandle_SetPos(sprite, px, sGaugeDigitPos[side][6].y);
             SpriteHandle_SetScale(sprite, s, s);
             SpriteHandle_SetActiveFlag(sprite, 1);
@@ -119,9 +119,9 @@ clTimDisp::clTimDisp(int layer_)
     PreloadResource(0xB34);
     PreloadResource(0xB2A);
     PreloadResource(0xB35);
-    Tween_Set(slide.p, 7, 220.0f, 0.0f);
-    Tween_Set(digitScale.p, 4, 0.9f, 1.08f);
-    Tween_Set(iconScale.p, 4, 1.0f, 1.2f);
+    Tween_Set(slide.get(), 7, 220.0f, 0.0f);
+    Tween_Set(digitScale.get(), 4, 0.9f, 1.08f);
+    Tween_Set(iconScale.get(), 4, 1.0f, 1.2f);
     {
         ResCtrl rc;
         rc.resId = 0xB29;
@@ -166,39 +166,39 @@ void clTimDisp::Update() {
         }
         return;
     case 0:
-        slide.p->Step();
-        if (slide.p->Done()) {
+        slide->Step();
+        if (slide->Done()) {
             state = 1;
         }
         break;
     case 1:
         if (g_countdownPhase <= 2) {
             state = 2;
-            Tween_Set(digitScale.p, 4, 0.9f, 1.08f);
-            Tween_Set(iconScale.p, 4, 1.0f, 1.2f);
+            Tween_Set(digitScale.get(), 4, 0.9f, 1.08f);
+            Tween_Set(iconScale.get(), 4, 1.0f, 1.2f);
         }
         break;
     case 2:
-        digitScale.p->Step();
-        iconScale.p->Step();
-        if (digitScale.p->Done()) {
+        digitScale->Step();
+        iconScale->Step();
+        if (digitScale->Done()) {
             state = 3;
-            Tween_Set(digitScale.p, 4, 1.08f, 0.9f);
-            Tween_Set(iconScale.p, 4, 1.2f, 1.0f);
+            Tween_Set(digitScale.get(), 4, 1.08f, 0.9f);
+            Tween_Set(iconScale.get(), 4, 1.2f, 1.0f);
         }
         break;
     case 3:
-        digitScale.p->Step();
-        iconScale.p->Step();
-        if (digitScale.p->Done()) {
+        digitScale->Step();
+        iconScale->Step();
+        if (digitScale->Done()) {
             state = 4;
         }
         break;
     case 4:
         break;
     case 5:
-        slide.p->Step();
-        if (slide.p->Done()) {
+        slide->Step();
+        if (slide->Done()) {
             state = 6;
             for (j = 0; j < 4; j++) {
                 SpriteHandle_SetActiveFlag(sprites[j], 0);
@@ -217,7 +217,7 @@ void clTimDisp::Update() {
         if (id <= 0) {
             id = 0;
             state = 5;
-            Tween_Set(slide.p, 7, 0.0f, 220.0f);
+            Tween_Set(slide.get(), 7, 0.0f, 220.0f);
         }
     }
     {
@@ -240,12 +240,12 @@ void clTimDisp::Update() {
             side = 1;
         }
         if (side == 0) {
-            off = Tween_GetValue(slide.p);
+            off = Tween_GetValue(slide.get());
         } else {
-            off = -Tween_GetValue(slide.p);
+            off = -Tween_GetValue(slide.get());
         }
-        ds = Tween_GetValue(digitScale.p);
-        is = Tween_GetValue(iconScale.p);
+        ds = Tween_GetValue(digitScale.get());
+        is = Tween_GetValue(iconScale.get());
         {
             int res = 0xB29;
             if (low) {

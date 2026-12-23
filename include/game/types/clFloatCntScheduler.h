@@ -26,13 +26,13 @@ public:
     virtual ~clFloatCntScheduler();
     void Load() {
         float t = cur->to;
-        tween.p->Set(cur->from, t, cur->dur);
-        cur = cur->next.p;
+        tween->Set(cur->from, t, cur->dur);
+        cur = cur->next.get();
     }
 
     clFloatCntSchedule *head;
     clFloatCntSchedule *cur;
-    VHolder<Tween> tween;
+    std::auto_ptr<Tween> tween;
 };
 
 #endif /* GAME_TYPES_CLFLOATCNTSCHEDULER_H */

@@ -22,7 +22,9 @@ static inline InputState *GetInput() {
 }
 
 
-#include "game/types/VHolder.h"
+extern "C++" { /* includers may wrap this header in extern "C" */
+#include <memory>
+}
 
 #include "game/types/clMnTaskInterface.h"
 

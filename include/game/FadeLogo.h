@@ -68,7 +68,7 @@ struct TaskListImpl : TaskListBase {
 struct FadeLogoScene : clCTaskInterface {
     virtual void _key();
     int layer;
-    VHolder<TaskListImpl> list;
+    std::auto_ptr<TaskListImpl> list;
     FadeLogoScene(int layer_, int id_);
     ~FadeLogoScene();
     void Finish();

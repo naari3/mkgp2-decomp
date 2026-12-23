@@ -45,20 +45,16 @@ extern int HSD_CObjSetCurrent_data_806D0D48;
 extern int HSD_CObjSetCurrent_data_806D0D4C;
 #define ref_width HSD_CObjSetCurrent_data_806D0D48
 #define ref_height HSD_CObjSetCurrent_data_806D0D4C
-extern char lbl_806D0D50[7];
-extern char lbl_806D0D58[5];
-extern char lbl_806D0D60[2];
-extern char lbl_804FC560[29];
-extern char lbl_804FC580[13];
-extern char lbl_804FC590[15];
-extern char HSD_CObjSetRoll_data_804FC5B8[56];
 extern Vec3 upvec2roll_orig;
 extern Vec3 upvec2roll_uy;
 extern Vec3 cobjload_default_up;
 #define orig upvec2roll_orig
 #define uy upvec2roll_uy
 #define DegToRad(a) ((a) * 0.01745329252F)
-#define COBJ_ASSERT(line, cond, text) ((cond) ? (void) 0 : __assert(lbl_806D0D50, line, text))
+#undef __FILE__
+#define __FILE__ "cobj.c"
+#undef HSD_ASSERT
+#define HSD_ASSERT(line, cond) ((cond) ? (void) 0 : __assert(__FILE__, line, #cond))
 void CObjUpdateFunc(void*, int, HSD_ObjData*);
 int CObjInit(HSD_Class*);
 int CObjLoad(HSD_CObj*, HSD_CObjDesc*);

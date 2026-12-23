@@ -1,17 +1,7 @@
 #include "tobj.h"
 
 GXTexCoordID pos_texgen_coord = GX_TEXCOORD_NULL;
-char lbl_806D0C94[7] = "tobj.c";
-char lbl_806D0C9C[5] = "tobj";
-char lbl_806D0CA4[5] = "cobj";
-char lbl_806D0CAC[2] = "0";
-char lbl_806D0CB0[5] = "tlut";
-#pragma explicit_zero_data on
-char HSD_Index2TexMtx_data_806D0CB8[4] = "";
-#pragma explicit_zero_data reset
-char lbl_806D0CBC[4] = "new";
-char lbl_806D0CC0[4] = "tev";
-char lbl_806D0CC4[6] = "idesc";
+
 Mtx pos_texgen_mtx;
 
 #include <placeholder.h>
@@ -28,6 +18,11 @@ Mtx pos_texgen_mtx;
 #include <dolphin/mtx.h>
 
 #define FLT_EPSILON 1.00000001335e-10F
+
+#undef __FILE__
+#define __FILE__ "tobj.c"
+#undef HSD_ASSERT
+#define HSD_ASSERT(line, cond) ((cond) ? (void) 0 : __assert(__FILE__, line, #cond))
 
 /* .sbss comes out in reverse order of definition. */
 HSD_TObj* tobj_head;
@@ -190,8 +185,6 @@ void HSD_TObjReqAnimAll(HSD_TObj* tobj, f32 startframe)
 
 #include "tobj_private.h"
 HSD_TObjInfo hsdTObj = { TObjInfoInit };
-static char update_imagetbl[0xF] = "tobj->imagetbl";
-extern char lbl_806D0C94[7];
 
 static inline f32 TObjClamp(f32 x, f32 lo, f32 hi)
 {
@@ -218,9 +211,7 @@ void TObjUpdateFunc(void* obj, enum_t type, HSD_ObjData* val)
     switch (type) {
     case HSD_A_T_TIMG: {
         int n;
-        if (!tobj->imagetbl) {
-            __assert(lbl_806D0C94, 385, update_imagetbl);
-        }
+        HSD_ASSERT(385, tobj->imagetbl);
         n = (int) val->fv;
         if (tobj->imagetbl[n]) {
             tobj->imagedesc = tobj->imagetbl[n];
@@ -342,12 +333,6 @@ void TObjUpdateFunc(void* obj, enum_t type, HSD_ObjData* val)
 #define HSD_TObjTevFree HSD_TObjTevFree__tobj_nm
 #define HSD_TObjTevRemove HSD_TObjTevRemove__tobj_nm
 #endif
-extern char lbl_806D0C94[7];
-extern char lbl_806D0C9C[5];
-#undef __FILE__
-#define __FILE__ lbl_806D0C94
-#undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? (void) 0 : __assert(__FILE__, line, lbl_806D0C9C))
 static inline void HSD_TObjAnim(HSD_TObj* tobj)
 {
     if (tobj == NULL) {
@@ -458,19 +443,9 @@ HSD_TObj* _HSD_TObjGetCurrentByType(HSD_TObj* from, u32 mapping)
 }
 
 #undef FLT_EPSILON
-#undef HSD_ASSERT
-#undef __FILE__
 
 #define FLT_EPSILON 1.00000001335e-10F
 
-char lbl_804FBA20[] = "unexpected texmap id.\n";
-#define HSD_Panic(file, line, msg) HSD_Panic(file, line, lbl_804FBA20)
-extern char lbl_806D0C94[7];
-extern char lbl_806D0C9C[5];
-#undef __FILE__
-#define __FILE__ lbl_806D0C94
-#undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? (void) 0 : __assert(__FILE__, line, lbl_806D0C9C))
 static u32 HSD_TexMapID2PTTexMtx(GXTexMapID id)
 {
     switch (id) {
@@ -497,9 +472,7 @@ static u32 HSD_TexMapID2PTTexMtx(GXTexMapID id)
 }
 
 #undef FLT_EPSILON
-#undef HSD_ASSERT
 #undef HSD_Panic
-#undef __FILE__
 
 #define FLT_EPSILON 1.00000001335e-10F
 
@@ -507,10 +480,7 @@ extern void* tobj_uv_mtx;
 extern f32 tobj_reflection_offset_u;
 extern f32 tobj_reflection_offset_v;
 extern int tobj_reflection_offset_on;
-extern char lbl_806D0C94[7];
-extern char lbl_806D0CA4[5];
 
-char lbl_804FBA58[33] = "tobj->repeat_s && tobj->repeat_t";
 
 extern GXTexCoordID pos_texgen_coord;
 extern Mtx pos_texgen_mtx;
@@ -523,9 +493,7 @@ void MakeTextureMtx(HSD_TObj* tobj)
     Quaternion rot;
 
     PAD_STACK(8);
-    (tobj->repeat_s && tobj->repeat_t)
-        ? (void) 0
-        : __assert(lbl_806D0C94, 722, lbl_804FBA58);
+    HSD_ASSERT(722, tobj->repeat_s && tobj->repeat_t);
 
     scale.x = (f32) __fabs(tobj->scale.x) < FLT_EPSILON
                   ? 0.0F
@@ -594,9 +562,7 @@ static void TObjSetupMtx(HSD_TObj* tobj)
             MtxPtr vmtx;
 
             cobj = HSD_CObjGetCurrent();
-            if (!cobj) {
-                __assert(lbl_806D0C94, 815, lbl_806D0CA4);
-            }
+            HSD_ASSERT(815, cobj);
             vmtx = HSD_CObjGetViewingMtxPtrDirect(cobj);
             HSD_LObjGetLightVector(lobj, &ldir);
             MTXMultVecSR(vmtx, &ldir, &ldir);
@@ -742,12 +708,6 @@ extern void* tobj_uv_mtx;
 extern f32 tobj_reflection_offset_u;
 extern f32 tobj_reflection_offset_v;
 extern int tobj_reflection_offset_on;
-extern char lbl_806D0C94[7];
-extern char lbl_806D0CAC[2];
-#undef __FILE__
-#define __FILE__ lbl_806D0C94
-#undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? (void) 0 : __assert(__FILE__, line, lbl_806D0CAC))
 static inline void TObjSetupTevModulateShadow(HSD_TObj* shadow)
 {
     static HSD_TevDesc tevdesc = {
@@ -1112,8 +1072,6 @@ void MakeColorGenTExp(u32 lightmap, HSD_TObj* tobj, HSD_TExp** c,
 }
 
 #undef FLT_EPSILON
-#undef HSD_ASSERT
-#undef __FILE__
 
 #define FLT_EPSILON 1.00000001335e-10F
 
@@ -1121,13 +1079,6 @@ extern void* tobj_uv_mtx;
 extern f32 tobj_reflection_offset_u;
 extern f32 tobj_reflection_offset_v;
 extern int tobj_reflection_offset_on;
-extern char lbl_806D0C94[7];
-extern char lbl_806D0CAC[2];
-extern char lbl_804FBA20[];
-#undef __FILE__
-#define __FILE__ lbl_806D0C94
-#undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? (void) 0 : __assert(__FILE__, line, lbl_806D0CAC))
 static inline u32 SetupTexMapID2PTTexMtx(GXTexMapID id)
 {
     switch (id) {
@@ -1148,7 +1099,7 @@ static inline u32 SetupTexMapID2PTTexMtx(GXTexMapID id)
     case GX_TEXMAP7:
         return GX_PTTEXMTX7;
     default:
-        HSD_Panic(lbl_806D0C94, 707, lbl_804FBA20);
+        HSD_Panic(__FILE__, 707, "unexpected texmap id.\n");
     }
     return 0;
 }
@@ -1365,8 +1316,6 @@ s32 HSD_TObjAssignResources(HSD_TObj* tobj_top)
 }
 
 #undef FLT_EPSILON
-#undef HSD_ASSERT
-#undef __FILE__
 
 #define FLT_EPSILON 1.00000001335e-10F
 
@@ -1374,14 +1323,9 @@ extern void* tobj_uv_mtx;
 extern f32 tobj_reflection_offset_u;
 extern f32 tobj_reflection_offset_v;
 extern int tobj_reflection_offset_on;
-extern char lbl_806D0C94[7];
-extern char lbl_806D0CAC[2];
-extern char lbl_806D0CB0[5];
 static HSD_TexLODDesc default_lod = {
     GX_LIN_MIP_LIN, 0.0F, GX_FALSE, GX_FALSE, GX_ANISO_1,
 };
-static char setup_imagedesc[10] = "imagedesc";
-static char setup_image_ptr[21] = "imagedesc->image_ptr";
 static inline bool DifferentTluts(HSD_Tlut* t0, HSD_Tlut* t1)
 {
     bool diff_tluts = true;
@@ -1423,12 +1367,8 @@ void HSD_TObjSetup(HSD_TObj* tobj)
         }
 
         TObjSetupMtx(tobj);
-        if (!imagedesc) {
-            __assert(lbl_806D0C94, 1750, setup_imagedesc);
-        }
-        if (!imagedesc->image_ptr) {
-            __assert(lbl_806D0C94, 1751, setup_image_ptr);
-        }
+        HSD_ASSERT(1750, imagedesc);
+        HSD_ASSERT(1751, imagedesc->image_ptr);
 
         lod = tobj->lod != NULL ? tobj->lod : &default_lod;
         min_filter = lod->minFilt;
@@ -1445,9 +1385,7 @@ void HSD_TObjSetup(HSD_TObj* tobj)
                 tlut = tobj->tlut;
             }
 
-            if (!tlut) {
-                __assert(lbl_806D0C94, 1767, lbl_806D0CB0);
-            }
+            HSD_ASSERT(1767, tlut);
 
             for (i = 0; i < nb_tluts; i++) {
                 if (!DifferentTluts(tluts[i], tlut)) {
@@ -1493,7 +1431,7 @@ void HSD_TObjSetup(HSD_TObj* tobj)
             break;
 
         default:
-            __assert(lbl_806D0C94, 1827, lbl_806D0CAC);
+            HSD_ASSERT(1827, 0);
         }
 
         if (!imagedesc->mipmap) {
@@ -1515,17 +1453,6 @@ extern void* tobj_uv_mtx;
 extern f32 tobj_reflection_offset_u;
 extern f32 tobj_reflection_offset_v;
 extern int tobj_reflection_offset_on;
-extern char lbl_806D0C94[7];
-extern char lbl_806D0CAC[2];
-extern char lbl_806D0CB0[5];
-extern char lbl_806D0CBC[4];
-extern char lbl_806D0CC0[4];
-extern char lbl_806D0CC4[6];
-#undef __FILE__
-#define __FILE__ lbl_806D0C94
-#undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? (void) 0 : __assert(__FILE__, line, (line) == 2212 ? lbl_806D0CBC : (line) == 2241 ? lbl_806D0CB0 : (line) == 2284 ? lbl_806D0CC0 : (line) == 2327 ? lbl_806D0CC4 : lbl_806D0CAC))
-#define HSD_Panic(file, line, msg) HSD_Panic(file, line, (line) == 2049 ? HSD_Index2TexMtx_data_806D0CB8 : (msg))
 u32 HSD_TGTex2Index(GXTexGenSrc tgtex)
 {
     switch (tgtex) {
@@ -1761,7 +1688,6 @@ HSD_TObj* HSD_TObjGetNext(HSD_TObj* tobj)
     return tobj->next;
 }
 
-#ifndef MUST_MATCH
 void HSD_TObjSetDefaultClass(HSD_TObjInfo* info)
 {
     if (info) {
@@ -1769,7 +1695,6 @@ void HSD_TObjSetDefaultClass(HSD_TObjInfo* info)
     }
     default_class = info;
 }
-#endif
 
 static inline HSD_TObjInfo* HSD_TObjGetDefaultClass(void)
 {
@@ -1872,9 +1797,7 @@ void HSD_ImageDescCopyFromEFB(HSD_ImageDesc* idesc, u16 origx, u16 origy,
 #endif
 
 #undef FLT_EPSILON
-#undef HSD_ASSERT
 #undef HSD_Panic
-#undef __FILE__
 
 #define FLT_EPSILON 1.00000001335e-10F
 
@@ -1938,13 +1861,10 @@ void TObjAmnesia(HSD_ClassInfo* info)
 
 #define FLT_EPSILON 1.00000001335e-10F
 
-static char tobj_unused_descendant[36] = "hsdIsDescendantOf(info, &hsdTObj)";
-static char tobj_library[24] = "sysdolphin_base_library";
-static char tobj_classname[16] = "hsd_tobj";
 void TObjInfoInit(void)
 {
     hsdInitClassInfo(HSD_CLASS_INFO(&hsdTObj), HSD_CLASS_INFO(&hsdObj),
-                     tobj_library, tobj_classname,
+                     "sysdolphin_base_library", "hsd_tobj",
                      sizeof(HSD_TObjInfo), sizeof(HSD_TObj));
 
     HSD_CLASS_INFO(&hsdTObj)->init = TObjInit;

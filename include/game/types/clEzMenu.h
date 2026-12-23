@@ -18,7 +18,7 @@ struct clEzMenu : clSceneInterface {
     virtual void Slot20() = 0;
     TPLHolder *context;
     G2DSprite *sprites;
-    VHolder<clIntCounter> fade;
+    std::auto_ptr<clIntCounter> fade;
     int pad_14;
     int selection;
     int option;

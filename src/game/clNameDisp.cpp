@@ -90,8 +90,8 @@ public:
     int layer;
     int state;
     int index;
-    VHolder<clFloatCounter> slide;
-    VHolder<clFloatCounter> fade;
+    std::auto_ptr<clFloatCounter> slide;
+    std::auto_ptr<clFloatCounter> fade;
     TextManager *text;
     int context;
     clNameDisp(int layer_);
@@ -108,8 +108,8 @@ public:
     int sprite;
     int state;
     int index;
-    VHolder<clFloatCounter> slide;
-    VHolder<clFloatCounter> scale;
+    std::auto_ptr<clFloatCounter> slide;
+    std::auto_ptr<clFloatCounter> scale;
     clNoDisp(int layer_);
     virtual ~clNoDisp();
     virtual void Update();
@@ -121,8 +121,8 @@ clNoDisp::clNoDisp(int layer_)
     : layer(layer_), sprite(0), state(-1), index(1),
       slide(new clFloatCounter(0.0f)), scale(new clFloatCounter(0.0f)) {
     PreloadResource(0xC29);
-    slide.p->Set(220.0f, 0.0f, 7);
-    scale.p->Set(1.0f, 1.0f, 1);
+    slide->Set(220.0f, 0.0f, 7);
+    scale->Set(1.0f, 1.0f, 1);
     int resource = 0xC29;
     int idx = GetDisplayBufferIndex();
     if (idx >= 0 && idx <= 3) resource = idx + 0xC29;
@@ -152,26 +152,26 @@ void clNoDisp::Update() {
         }
         return;
     case 0:
-        slide.p->Step();
-        if (slide.p->Done()) {
+        slide->Step();
+        if (slide->Done()) {
             state = 1;
-            slide.p->Set(0.0f, 0.0f, 1);
+            slide->Set(0.0f, 0.0f, 1);
         }
         break;
     case 1:
         if (g_countdownPhase <= 2) {
-            scale.p->Set(1.0f, 1.2f, 4);
+            scale->Set(1.0f, 1.2f, 4);
             state = 2;
         }
         break;
     case 2:
-        if (scale.p->Done() && scale.p->Value() == 1.0f)
+        if (scale->Done() && scale->Value() == 1.0f)
             state = 3;
         break;
     case 3: break;
     case 4:
-        slide.p->Step();
-        if (slide.p->Done()) {
+        slide->Step();
+        if (slide->Done()) {
             state = 5;
             SpriteHandle_SetActiveFlag(sprite, 0);
             SpriteHandle_RecomputeCull(sprite);
@@ -184,25 +184,25 @@ void clNoDisp::Update() {
     if (id > 0 && --id <= 0) {
         id = 0;
         state = 4;
-        slide.p->Set(0.0f, 220.0f, 7);
+        slide->Set(0.0f, 220.0f, 7);
     }
     /* fakematch (permuter): the redundant sign-bit mask triggers a second
      * schedule of the table-address and Y-fader loads.
      * natural: index the two positions directly with index. */
     float offset = g_nameDispPlatePos[(unsigned)index & 0x7FFFFFFFu].x
-                 - slide.p->Value();
-    clFloatCounter *y = scale.p;
+                 - slide->Value();
+    clFloatCounter *y = scale.get();
     SpriteHandle_SetScale(sprite, y->Value(), y->Value());
     SpriteHandle_SetPos(sprite, offset, g_nameDispPlatePos[index].y);
     SpriteHandle_SetActiveFlag(sprite, 1);
     SpriteHandle_RecomputeCull(sprite);
-    scale.p->Step();
-    if (scale.p->Done()) {
-        float value = scale.p->Value();
+    scale->Step();
+    if (scale->Done()) {
+        float value = scale->Value();
         if (1.2f == value)
-            scale.p->Set(1.2f, 1.0f, 4);
+            scale->Set(1.2f, 1.0f, 4);
         else if (1.0f == value)
-            scale.p->Set(1.0f, 1.0f, 1);
+            scale->Set(1.0f, 1.0f, 1);
     }
 }
 
@@ -217,8 +217,8 @@ clNameDisp::clNameDisp(int layer_)
       fade(new clFloatCounter(0.0f)) {
     text = new TextManager;
     context = TextRenderer_GetInstance();
-    slide.p->Set(220.0f, 0.0f, 7);
-    fade.p->Set(1.0f, 1.0f, 1);
+    slide->Set(220.0f, 0.0f, 7);
+    fade->Set(1.0f, 1.0f, 1);
     if (Sci2Card_IsCardInReader() == 1) {
         TexMgr_SetTextureW(text, (const char *)&g_playerData);
     } else {
@@ -254,24 +254,24 @@ void clNameDisp::Update() {
         if (g_countdownPhase <= 3) state = 0;
         return;
     case 0:
-        slide.p->Step();
-        if (slide.p->Done()) {
+        slide->Step();
+        if (slide->Done()) {
             state = 1;
-            slide.p->Set(0.0f, 0.0f, 1);
+            slide->Set(0.0f, 0.0f, 1);
         }
         break;
     case 1:
         if (g_countdownPhase <= 2) {
-            fade.p->Set(1.0f, 1.2f, 4);
+            fade->Set(1.0f, 1.2f, 4);
             state = 2;
         }
         break;
     case 2:
-        if (fade.p->Done() && fade.p->Value() == 1.0f) state = 3;
+        if (fade->Done() && fade->Value() == 1.0f) state = 3;
         break;
     case 4:
-        slide.p->Step();
-        if (slide.p->Done()) {
+        slide->Step();
+        if (slide->Done()) {
             state = 5;
             return;
         }
@@ -287,20 +287,20 @@ void clNameDisp::Update() {
         if (--id <= 0) {
             id = 0;
             state = 4;
-            slide.p->Set(0.0f, 220.0f, 7);
+            slide->Set(0.0f, 220.0f, 7);
         }
     }
-    float value = slide.p->Value();
+    float value = slide->Value();
     TexMgr_SetPos(text, g_nameDispTextPos[index].x - value,
                 g_nameDispTextPos[index].y);
-    float alpha = fade.p->Value();
+    float alpha = fade->Value();
     TexMgr_SetScale(text, alpha, alpha);
     TextRenderer_Draw(context, text, layer);
-    fade.p->Step();
-    if (fade.p->Done()) {
-        float v = fade.p->Value();
-        if (1.2f == v) fade.p->Set(1.2f, 1.0f, 4);
-        else if (1.0f == v) fade.p->Set(1.0f, 1.0f, 1);
+    fade->Step();
+    if (fade->Done()) {
+        float v = fade->Value();
+        if (1.2f == v) fade->Set(1.2f, 1.0f, 4);
+        else if (1.0f == v) fade->Set(1.0f, 1.0f, 1);
     }
 }
 

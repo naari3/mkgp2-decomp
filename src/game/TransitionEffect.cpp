@@ -56,10 +56,10 @@ GXTexObj *BackupBuffer_InitAsTexture();
 
 static inline void ScreenProjection(Mtx44 projection)
 {
-    C_MTXOrtho(projection, 2.4e+02f, (-2.4e+02f), (-3.2e+02f),
-               3.2e+02f, 1e+02f, 1e+03f);
+    C_MTXOrtho(projection, 240.0f, (-240.0f), (-320.0f),
+               320.0f, 100.0f, 1000.0f);
     GXSetProjection(projection, GX_ORTHOGRAPHIC);
-    GXSetViewport(0.0f, 0.0f, 6.4e+02f, 4.8e+02f,
+    GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f,
                   0.0f, 1.0f);
     GXSetScissor(0, 0, 640, 480);
 }
@@ -81,7 +81,7 @@ static inline void IrisCamera(Mtx view, double angle)
 static inline void FadeCamera(Mtx view)
 {
     Vec eye = { 0.0f, 0.0f, -300.0f };
-    static float angle = 9e+01f;
+    static float angle = 90.0f;
     Vec up = { 0.0f, 0.0f, 0.0f };
     up.x = (float)cos((float)(0.017453292519943295 * angle));
     up.y = -(float)sin((float)(0.017453292519943295 * angle));
@@ -92,7 +92,7 @@ static inline void FadeCamera(Mtx view)
 static inline void ShakeCamera(Mtx view)
 {
     Vec eye = { 0.0f, 0.0f, -300.0f };
-    static float angle = 9e+01f;
+    static float angle = 90.0f;
     Vec up = { 0.0f, 0.0f, 0.0f };
     up.x = (float)cos((float)(0.017453292519943295 * angle));
     up.y = -(float)sin((float)(0.017453292519943295 * angle));
@@ -123,7 +123,7 @@ static inline void RouletteQuadCamera(Mtx view, double angle)
 static inline void RouletteOverlayCamera(Mtx view)
 {
     Vec eye = { 0.0f, 0.0f, -300.0f };
-    static float angle = 9e+01f;
+    static float angle = 90.0f;
     Vec up = { 0.0f, 0.0f, 0.0f };
     up.x = (float)cos((float)(0.017453292519943295 * angle));
     up.y = -(float)sin((float)(0.017453292519943295 * angle));
@@ -222,7 +222,7 @@ static inline void ScreenTableQuad(float ox, float oy)
     };
     TransitionTextureVertex *v = verts;
     for (int i = 0; i < 16; ++i) {
-        ScreenPosition((v[0].x - 3.2e+02f) + ox, (v[0].y - 2.4e+02f) + oy);
+        ScreenPosition((v[0].x - 320.0f) + ox, (v[0].y - 240.0f) + oy);
         *(volatile unsigned int *)0xCC008000 = v[0].color;
         ScreenPosition(0.0015625f * v[0].u, 0.0020833334f * v[0].v);
         ++v;
@@ -254,7 +254,7 @@ extern "C" int CameraEffect_Apply(TransitionEffectView *self, float duration, in
         TransitionIris *p = self->iris;
         p->closing = 0;
         p->remaining = 1.0f;
-        p->step = 1.0f / (6e+01f * duration);
+        p->step = 1.0f / (60.0f * duration);
         break;
     }
     case 3: self->flash->remaining = duration; break;
@@ -309,10 +309,10 @@ extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRoulette *self
     Vec position;
     position.x = 0.0f;
     position.y = 0.0f;
-    position.z = (-5e+02f) * fade + (-1e+03f) * (1.0f - fade);
+    position.z = (-500.0f) * fade + (-1000.0f) * (1.0f - fade);
     PSMTXMultVec(matrix, &position, &position);
     Object_SetJObjPositionXYZ(self->holder.object, position.x, position.y, position.z);
-    Object_SetJObjScaleXYZ(self->holder.object, 4e+01f, 4e+01f, 4e+01f);
+    Object_SetJObjScaleXYZ(self->holder.object, 40.0f, 40.0f, 40.0f);
     Object_SetColorRGBA(self->holder.object, 0, fade, fade, fade, fade);
     JObjTree_TranslateAndMul(self->holder.object, 0.0f, angle, 0);
     Object_RenderJObjTree(self->holder.object, 7);
@@ -395,7 +395,7 @@ extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRoulette *self
     float ox = 0.0f, oy = 0.0f;
     for (int i = 0; i < 16; ++i) {
         TransitionTextureVertex *v = &verts[i];
-        ScreenPosition((v->x - 3.2e+02f) + ox, (v->y - 2.4e+02f) + oy);
+        ScreenPosition((v->x - 320.0f) + ox, (v->y - 240.0f) + oy);
         *(volatile unsigned int *)0xCC008000 = v->color;
         ScreenPosition(0.0015625f * v->u, 0.0020833334f * v->v);
     }
@@ -404,9 +404,9 @@ extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRoulette *self
 
 extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass)
 {
-    unsigned int a1;
+    unsigned int fadeAlpha;
     unsigned int r, g, b, a;
-    unsigned int r5, g5, b5, a5;
+    unsigned int quadR, quadG, quadB, quadA;
     /* Keep each pass's escaped matrices in the target stack order. */
     Mtx view1;
     Mtx44 projection1;
@@ -443,17 +443,17 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
         GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
         GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
         ScreenVertexFormat(true);
-        a1 = (int)Saturate_Double(2e+02f * ((TransitionFade *)payload)->remaining, 0.0f, 2e+02f);
+        fadeAlpha = (int)Saturate_Double(200.0f * ((TransitionFade *)payload)->remaining, 0.0f, 200.0f);
         GXBegin(GX_QUADS, GX_VTXFMT0, 4);
         float y1, t1, x1, t0, y0, x0;
         x0 = -320.0f; y0 = -240.0f; t0 = 0.0f; x1 = 320.0f; t1 = 1.0f; y1 = 240.0f;
-        ScreenPosition(x0, y0); ScreenColor(255,255,255,a1);
+        ScreenPosition(x0, y0); ScreenColor(255,255,255,fadeAlpha);
         ScreenPosition(t0, t0);
-        ScreenPosition(x1, y0); ScreenColor(255,255,255,a1);
+        ScreenPosition(x1, y0); ScreenColor(255,255,255,fadeAlpha);
         ScreenPosition(t1, t0);
-        ScreenPosition(x1, y1); ScreenColor(255,255,255,a1);
+        ScreenPosition(x1, y1); ScreenColor(255,255,255,fadeAlpha);
         ScreenPosition(t1, t1);
-        ScreenPosition(x0, y1); ScreenColor(255,255,255,a1);
+        ScreenPosition(x0, y1); ScreenColor(255,255,255,fadeAlpha);
         ScreenPosition(t0, t1);
         RestoreScreenChannel();
         break;
@@ -527,11 +527,11 @@ extern "C" void TransitionEffect_RenderPass(TransitionEffectView *self, int pass
         ScreenProjection(projection5);
         FlashCamera(view5, 1.5707963705062866);
         ScreenFlatMaterial(GX_BL_INVSRCALPHA);
-        r5 = (int)Saturate_Double(255.0f * ((TransitionQuad *)payload)->r, 0.0f, 255.0f);
-        g5 = (int)Saturate_Double(255.0f * ((TransitionQuad *)payload)->g, 0.0f, 255.0f);
-        b5 = (int)Saturate_Double(255.0f * ((TransitionQuad *)payload)->b, 0.0f, 255.0f);
-        a5 = (int)Saturate_Double(255.0f * ((TransitionQuad *)payload)->alpha, 0.0f, 255.0f);
-        ScreenFlatQuad(r5,g5,b5,a5);
+        quadR = (int)Saturate_Double(255.0f * ((TransitionQuad *)payload)->r, 0.0f, 255.0f);
+        quadG = (int)Saturate_Double(255.0f * ((TransitionQuad *)payload)->g, 0.0f, 255.0f);
+        quadB = (int)Saturate_Double(255.0f * ((TransitionQuad *)payload)->b, 0.0f, 255.0f);
+        quadA = (int)Saturate_Double(255.0f * ((TransitionQuad *)payload)->alpha, 0.0f, 255.0f);
+        ScreenFlatQuad(quadR,quadG,quadB,quadA);
         RestoreScreenChannel();
         break;
     }
@@ -571,10 +571,10 @@ extern "C" void TransitionEffect_Tick(TransitionEffectView *self)
     else {
         iris->remaining -= iris->step;
         if (iris->closing == 1) {
-            iris->radius = 4.8e+02f * (1.0f - iris->remaining);
+            iris->radius = 480.0f * (1.0f - iris->remaining);
             iris->alpha = (unsigned int)(255.0f * iris->remaining);
         } else {
-            iris->radius = 4.8e+02f * iris->remaining;
+            iris->radius = 480.0f * iris->remaining;
             iris->alpha = (unsigned int)(255.0f * (1.0f - iris->remaining));
             if (iris->remaining <= 0.0f) {
                 iris->closing = 1;

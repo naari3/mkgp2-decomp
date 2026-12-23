@@ -1,7 +1,9 @@
 #ifndef GAME_TYPES_CLFALLDISP_H
 #define GAME_TYPES_CLFALLDISP_H
 
-#include "game/types/VHolder.h"
+extern "C++" { /* includers may wrap this header in extern "C" */
+#include <memory>
+}
 
 class clIntCounter;
 struct clFloatCounter;
@@ -14,9 +16,9 @@ public:
     virtual void _pure() = 0;
     unsigned char visible;
     float x, y;
-    VHolder<clIntCounter> fade;
-    VHolder<clFloatCounter> slide;
-    VHolder<clFloatCounter> scale;
+    std::auto_ptr<clIntCounter> fade;
+    std::auto_ptr<clFloatCounter> slide;
+    std::auto_ptr<clFloatCounter> scale;
 
     clFAllDisp();
     void Update();

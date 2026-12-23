@@ -2,7 +2,9 @@
 #define GAME_TYPES_CLTIMDISP_H
 
 /* clTimDisp: the speed gauge of the race HUD (game/SpeedHud.cpp). */
-#include "game/types/VHolder.h"
+extern "C++" { /* includers may wrap this header in extern "C" */
+#include <memory>
+}
 #include "game/types/clCDispInterface.h"
 class clFloatCounter;
 struct GaugeMark;
@@ -10,9 +12,9 @@ struct clTimDisp : clCDispInterface {
     int layer;
     int sprites[4];
     int state;
-    VHolder<clFloatCounter> slide;
-    VHolder<clFloatCounter> digitScale;
-    VHolder<clFloatCounter> iconScale;
+    std::auto_ptr<clFloatCounter> slide;
+    std::auto_ptr<clFloatCounter> digitScale;
+    std::auto_ptr<clFloatCounter> iconScale;
     float value;
     unsigned char showDigits;
     unsigned char low;

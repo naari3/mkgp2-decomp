@@ -151,12 +151,12 @@ const float g_mgCardYI[6] = {
     75.0f
 };
 const float g_mgCardDN[6] = {
-    7e+01f,
-    7e+01f,
-    7e+01f,
-    7e+01f,
-    7e+01f,
-    7e+01f
+    70.0f,
+    70.0f,
+    70.0f,
+    70.0f,
+    70.0f,
+    70.0f
 };
 const int g_mgCoinDK[6] = {
     1,

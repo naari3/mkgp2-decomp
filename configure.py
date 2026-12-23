@@ -509,7 +509,6 @@ config.libs = [
             Object(Matching, "sysdolphin/baselib/archive.c"),
             Object(Matching, "sysdolphin/baselib/hash.c"),
             Object(Matching, "sysdolphin/baselib/texp.c"),
-            Object(Matching, "sysdolphin/baselib/texp_compile.c"),
             Object(Matching, "sysdolphin/baselib/texpdag.c"),
             Object(Matching, "sysdolphin/baselib/debug.c"),
             Object(Matching, "sysdolphin/baselib/class.c"),
@@ -1690,11 +1689,8 @@ def _inject_jvs_metrics_ctor_bridge() -> None:
 # and relocations stay native.
 DATA_ALIGN4_TUS = [
     "game/autodata/data_803F776C",
-    "game/clFlow",
-    "game/ItemSelect",
     "game/PreloadEffectResources",
     "sysdolphin/baselib/mobj",
-    "game/ContinueSceneTick",
     "game/ItemUseStats",
     "game/KartItemRender",
 ]
@@ -1748,6 +1744,9 @@ DATA_ALIGN4_WEAK_TUS = [
     "game/Item_KannsyakuDama",
     "game/Item_GunyaGummi",
     "game/ItemObject_Tick",
+    "game/clFlow",
+    "game/ItemSelect",
+    "game/ContinueSceneTick",
 ]
 
 

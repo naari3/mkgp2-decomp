@@ -31,7 +31,9 @@ static inline InputState *GetInput() {
 }
 
 /* Owning pointer whose dtor deletes through the virtual dtor. */
-#include "game/types/VHolder.h"
+extern "C++" { /* includers may wrap this header in extern "C" */
+#include <memory>
+}
 
 /* The menu task bases. */
 #include "game/types/clYTaskInterface.h"
@@ -72,8 +74,8 @@ class clIntCounter;
  * in game/clMnCardT0Interface.cpp. */
 struct clMnCardT0Interface : clMnTaskInterface {
     virtual ~clMnCardT0Interface();
-    VHolder<FlowSceneList> list;
-    VHolder<clIntCounter> fader;
+    std::auto_ptr<FlowSceneList> list;
+    std::auto_ptr<clIntCounter> fader;
     int state;
     int subState;
     int timer;

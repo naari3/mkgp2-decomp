@@ -13,13 +13,13 @@ struct clMrrItemEffect {
     float x,y,scale;
     bool Draw(unsigned char);
     void SetPosition(float px, float py) { x=px; y=py; }
-    VHolder<clFloatCounter> fade, size;
-    VHolder<clIntCounter> alpha;
+    std::auto_ptr<clFloatCounter> fade, size;
+    std::auto_ptr<clIntCounter> alpha;
     clMrrItemEffect(void *c) : context(c), x(0.0f), y(0.0f), scale(1.0f),
         fade(new clFloatCounter(0.0f)), size(new clFloatCounter(0.0f)), alpha(new clIntCounter) {
-        fade.p->Set(0.0f, 1.0f, 10);
-        size.p->Set(0.0f, 1.5707964f, 20);
-        alpha.p->Set(0,255,10);
+        fade->Set(0.0f, 1.0f, 10);
+        size->Set(0.0f, 1.5707964f, 20);
+        alpha->Set(0,255,10);
     }
 };
 extern "C" {
@@ -33,7 +33,7 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
     bool result=1;
     ResCtrl c;
     int layer=(int)this->context;
-    float scale=this->scale * this->fade.p->Value();
+    float scale=this->scale * this->fade->Value();
     ResCtrl_Clear(&c);
     c.resId=0x1CD3;
     float x=this->x;
@@ -43,18 +43,18 @@ bool clMrrItemEffect::Draw(unsigned char draw) {
      * target. */
     c.flag=1; c.x=x; c.y=y; c.z=1.0f;
     c.SetScale(scale);
-    c.rotation=this->size.p->Value();
+    c.rotation=this->size->Value();
     c.blendMode=1; c.blendSrc=1; c.blendDst=1;
-    unsigned int color=(unsigned char)this->alpha.p->Value();
+    unsigned int color=(unsigned char)this->alpha->Value();
     c.SetColor((color<<24)|(color<<16)|(color<<8)|255);
     if (draw) SpriteHandle_DrawOnce(&c,layer);
-    MrrTweenTick(this->fade.p);
-    MrrTweenTick(this->size.p);
-    MrrTweenTick(this->alpha.p);
-    if (this->fade.p->frame >= this->fade.p->duration) {
-        if (1.0f == this->fade.p->Value()) {
-            this->fade.p->Set(1.0f,0.0f,10);
-            this->alpha.p->Set(255,0,10);
+    MrrTweenTick(this->fade.get());
+    MrrTweenTick(this->size.get());
+    MrrTweenTick(this->alpha.get());
+    if (this->fade->frame >= this->fade->duration) {
+        if (1.0f == this->fade->Value()) {
+            this->fade->Set(1.0f,0.0f,10);
+            this->alpha->Set(255,0,10);
         } else result=1;
     }
     return result;
@@ -69,12 +69,12 @@ clMrrItem::clMrrItem(KartDriver *o, int id, void *c)
  x(0.0f), y(0.0f), scale(1.0f), fade(new clFloatCounter(0.0f)),
  alpha(new clIntCounter), size(new clFloatCounter(0.0f)), color(new clIntCounter),
  flash(new clIntCounter), offset(new clFloatCounter(0.0f)), burst(0) {
- fade.p->Set(0.0f, 1.5f,8);
- alpha.p->Set(255,255,8);
- size.p->Set(0.0f,1.5f,8);
- color.p->Set(255,255,8);
- flash.p->Set(0,0,1);
- offset.p->Set(0.0f,0.0f,1);
+ fade->Set(0.0f, 1.5f,8);
+ alpha->Set(255,255,8);
+ size->Set(0.0f,1.5f,8);
+ color->Set(255,255,8);
+ flash->Set(0,0,1);
+ offset->Set(0.0f,0.0f,1);
 }
 
 clMrrItem::~clMrrItem() { delete burst; burst = 0; }
@@ -91,10 +91,10 @@ void clMrrItem::Trigger() {
    if (b > this->cat79) { this->category=2; this->cat79=b; }
    if (c > this->bananas) { this->category=3; this->bananas=c; }
    if (d > this->shells) { this->category=3; this->shells=d; }
-   this->fade.p->Set(1.0f,1.5f,10);
-   this->alpha.p->Set(255,255,1);
-   this->size.p->Set(1.0f,2.0f,10);
-   this->color.p->Set(255,255,1);
+   this->fade->Set(1.0f,1.5f,10);
+   this->alpha->Set(255,255,1);
+   this->size->Set(1.0f,2.0f,10);
+   this->color->Set(255,255,1);
    if (!this->burst) this->burst = new clMrrItemEffect(this->context);
    this->state=2;
   }
@@ -102,19 +102,19 @@ void clMrrItem::Trigger() {
 }
 
 void clMrrItem::Update() {
- this->fade.p->Step(); this->alpha.p->Step(); this->size.p->Step();
- this->color.p->Step(); this->flash.p->Step(); this->offset.p->Step();
- if (this->fade.p->Done()) {
-  float v = this->fade.p->Value();
+ this->fade->Step(); this->alpha->Step(); this->size->Step();
+ this->color->Step(); this->flash->Step(); this->offset->Step();
+ if (this->fade->Done()) {
+  float v = this->fade->Value();
   switch (this->state) {
   case 0: {
    float k = 1.5f;
    if (k == v) {
-    this->fade.p->Set(k,1.0f,8);
-    this->size.p->Set(1.5f,1.0f,8);
+    this->fade->Set(k,1.0f,8);
+    this->size->Set(1.5f,1.0f,8);
    } else {
-    this->fade.p->Set(1.0f,1.0f,1);
-    this->size.p->Set(1.0f,1.0f,1);
+    this->fade->Set(1.0f,1.0f,1);
+    this->size->Set(1.0f,1.0f,1);
     this->state=1;
    }
    break;
@@ -124,41 +124,41 @@ void clMrrItem::Update() {
    if (k == v) {
     switch (this->category) {
     case 1:
-     this->fade.p->Set(k,1.0f,10);
-     this->size.p->Set(2.0f,1.0f,10);
-     this->offset.p->Set(0.0f,(-59.0f),10);
+     this->fade->Set(k,1.0f,10);
+     this->size->Set(2.0f,1.0f,10);
+     this->offset->Set(0.0f,(-59.0f),10);
      break;
     case 3:
-     this->fade.p->Set(k,1.0f,10);
-     this->size.p->Set(2.0f,1.0f,10);
+     this->fade->Set(k,1.0f,10);
+     this->size->Set(2.0f,1.0f,10);
      break;
     default:
-     this->fade.p->Set(1.5f,1.0f,10);
-     this->size.p->Set(2.0f,1.0f,10);
-     this->alpha.p->Set(255,255,17);
-     this->offset.p->Set(0.0f,32.0f,10);
+     this->fade->Set(1.5f,1.0f,10);
+     this->size->Set(2.0f,1.0f,10);
+     this->alpha->Set(255,255,17);
+     this->offset->Set(0.0f,32.0f,10);
      break;
     }
    } else {
     switch (this->category) {
     case 1:
-     this->fade.p->Set(1.0f,1.2f,10);
-     this->size.p->Set(1.0f,1.2f,10);
-     this->flash.p->Set(0,255,10);
-     this->offset.p->Set((-59.0f),(-59.0f),1);
+     this->fade->Set(1.0f,1.2f,10);
+     this->size->Set(1.0f,1.2f,10);
+     this->flash->Set(0,255,10);
+     this->offset->Set((-59.0f),(-59.0f),1);
      this->state=3;
      break;
     case 3:
-     this->fade.p->Set(1.0f,1.2f,10);
-     this->size.p->Set(1.0f,1.2f,10);
-     this->flash.p->Set(0,255,10);
+     this->fade->Set(1.0f,1.2f,10);
+     this->size->Set(1.0f,1.2f,10);
+     this->flash->Set(0,255,10);
      this->state=3;
      break;
     default:
-     this->fade.p->Set(1.0f,1.0f,1);
-     this->size.p->Set(1.0f,1.0f,1);
-     this->alpha.p->Set(0,0,1);
-     this->offset.p->Set(32.0f,32.0f,1);
+     this->fade->Set(1.0f,1.0f,1);
+     this->size->Set(1.0f,1.0f,1);
+     this->alpha->Set(0,0,1);
+     this->offset->Set(32.0f,32.0f,1);
      this->state=5;
      break;
     }
@@ -170,21 +170,21 @@ void clMrrItem::Update() {
    break;
   case 3:
    if (1.2f == v) {
-    this->fade.p->Set(1.2f,1.0f,10);
-    this->size.p->Set(1.2f,1.0f,10);
-    this->flash.p->Set(255,0,10);
+    this->fade->Set(1.2f,1.0f,10);
+    this->size->Set(1.2f,1.0f,10);
+    this->flash->Set(255,0,10);
    } else {
-    this->fade.p->Set(1.0f,1.2f,10);
-    this->size.p->Set(1.0f,1.2f,10);
-    this->flash.p->Set(0,255,10);
+    this->fade->Set(1.0f,1.2f,10);
+    this->size->Set(1.0f,1.2f,10);
+    this->flash->Set(0,255,10);
    }
    break;
   }
  }
- if (this->alpha.p->Done()) {
-  int v = this->alpha.p->Value();
+ if (this->alpha->Done()) {
+  int v = this->alpha->Value();
   if (this->state==2 && this->category==2 && v==255)
-   this->alpha.p->Set(255,0,3);
+   this->alpha->Set(255,0,3);
  }
 }
 
@@ -210,9 +210,9 @@ void clMrrItem::Draw(unsigned char visible) {
         }
         if (changed) {
             this->category=4;
-            this->fade.p->Set(0.0f,0.0f,1);
-            this->size.p->Set(0.0f,0.0f,1);
-            this->flash.p->Set(0,0,1);
+            this->fade->Set(0.0f,0.0f,1);
+            this->size->Set(0.0f,0.0f,1);
+            this->flash->Set(0,0,1);
             this->state=5;
         }
     }
@@ -220,32 +220,32 @@ draw:
     ResCtrl r;
     int layer=(int)this->context;
     float scale=this->scale;
-    float offset=this->offset.p->Value();
+    float offset=this->offset->Value();
     if (this->burst) {
         this->burst->SetPosition(this->x,offset*scale+this->y);
         this->burst->scale=scale;
         if (!this->burst->Draw(visible)) { delete this->burst; this->burst=0; }
     }
     {
-        float size=scale*this->fade.p->Value();
+        float size=scale*this->fade->Value();
         ResCtrl_Clear(&r);
         r.resId=0xc2d;
         offset=offset*scale;
         r.Show(this->x,this->y+offset,1.0f);
         r.SetScale(size);
-        r.SetColor(MaskColor(this->alpha.p->Value()));
+        r.SetColor(MaskColor(this->alpha->Value()));
         if (visible) SpriteHandle_DrawOnce(&r,layer);
     }
     {
-        float size=scale*this->size.p->Value();
+        float size=scale*this->size->Value();
         ResCtrl_Clear(&r);
         r.resId=this->item;
         r.Show(this->x,this->y+offset,1.0f);
         r.SetScale(size);
-        r.SetColor(MaskColor(this->color.p->Value()));
+        r.SetColor(MaskColor(this->color->Value()));
         if (visible) SpriteHandle_DrawOnce(&r,layer);
         r.mode=3;
-        r.SetColor(MaskColor(this->flash.p->Value()));
+        r.SetColor(MaskColor(this->flash->Value()));
         if (visible) SpriteHandle_DrawOnce(&r,layer);
     }
     Update();
@@ -457,7 +457,7 @@ static inline float ScaleFromOffset(float offset, float range, float factor, flo
 }
 
 void clMrrDisp2::UpdateFaces() {
-    float fade = Tween_GetValue(this->fade.p);
+    float fade = Tween_GetValue(this->fade.get());
     clCarObject *player = GetPlayerCarObject();
     if (player) {
         RivalPosition position;
@@ -616,11 +616,11 @@ void clMrrDisp2::Update() {
     case -1:
         if (g_countdownPhase < 4) {
             state = 0;
-            Tween_Set(fade.p, 7, 220.0f, 0.0f);
+            Tween_Set(fade.get(), 7, 220.0f, 0.0f);
         }
         break;
     case 0:
-        if (fade.p->Done()) state = 1;
+        if (fade->Done()) state = 1;
         break;
     case 1:
         break;
@@ -637,7 +637,7 @@ void clMrrDisp2::Update() {
         --id;
         if (id == 0) {
             state = 2;
-            Tween_Set(fade.p, 7, 0.0f, 220.0f);
+            Tween_Set(fade.get(), 7, 0.0f, 220.0f);
         }
     }
     UpdateFaces();
@@ -645,7 +645,7 @@ void clMrrDisp2::Update() {
         clMrrFace *p = markers[order[i]];
         if (p) ItemPanel_Draw(p);
     }
-    fade.p->Step();
+    fade->Step();
 }
 
 void clMrrDisp2::Draw() {

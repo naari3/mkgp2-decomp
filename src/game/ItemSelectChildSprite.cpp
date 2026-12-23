@@ -45,8 +45,8 @@ extern const char childFloatCounterName[] = "clFloatCounter";
 static inline void DrawEffect(ItemSelectChildSprite *self, int active) {
     ItemSelectChildEffect *effect = self->effect;
     float sx = effect->scale;
-    float sy = effect->scale * Tween_GetValue(effect->fade.p);
-    float shift = effect->scale * (1.0f - Tween_GetValue(effect->fade.p));
+    float sy = effect->scale * Tween_GetValue(effect->fade.get());
+    float shift = effect->scale * (1.0f - Tween_GetValue(effect->fade.get()));
     for (int i = 0; i < 2; ++i) {
         SpriteHandle_SetPos(effect->handles[i],
             effect->scale * childEffectPositions[i][0] + effect->x,
@@ -56,33 +56,33 @@ static inline void DrawEffect(ItemSelectChildSprite *self, int active) {
         SpriteHandle_SetActiveFlag(effect->handles[i], active);
         SpriteHandle_RecomputeCull(effect->handles[i]);
     }
-    effect->fade.p->Step();
-    if (1.0f == Tween_GetValue(effect->fade.p)) effect->active = 0;
+    effect->fade->Step();
+    if (1.0f == Tween_GetValue(effect->fade.get())) effect->active = 0;
     else effect->active = 1;
 }
 static inline void DrawOverlay(ItemSelectChildSprite *self, int active) {
     ItemSelectChildOverlay *overlay;
     int pulse;
     overlay = self->overlay;
-    float scale = overlay->scale * Tween_GetValue(overlay->fade.p);
+    float scale = overlay->scale * Tween_GetValue(overlay->fade.get());
     SpriteHandle_SetPos(overlay->handles[0], overlay->x, overlay->y);
     SpriteHandle_SetScale(overlay->handles[0], scale, scale);
-    SpriteHandle_SetCornerAlpha(overlay->handles[0], (unsigned char)overlay->alpha.p->Value());
+    SpriteHandle_SetCornerAlpha(overlay->handles[0], (unsigned char)overlay->alpha->Value());
     SpriteHandle_SetActiveFlag(overlay->handles[0], active);
     SpriteHandle_RecomputeCull(overlay->handles[0]);
     pulse = 0;
-    if (1.0f == Tween_GetValue(overlay->fade.p)) pulse = active;
+    if (1.0f == Tween_GetValue(overlay->fade.get())) pulse = active;
     SpriteHandle_SetPos(overlay->handles[1], overlay->x, overlay->y);
     SpriteHandle_SetScale(overlay->handles[1], scale, scale);
-    SpriteHandle_SetCornerAlpha(overlay->handles[1], (unsigned char)overlay->pulse.p->Value());
+    SpriteHandle_SetCornerAlpha(overlay->handles[1], (unsigned char)overlay->pulse->Value());
     SpriteHandle_SetActiveFlag(overlay->handles[1], pulse);
     SpriteHandle_RecomputeCull(overlay->handles[1]);
-    overlay->fade.p->Step();
-    overlay->alpha.p->Step();
-    overlay->pulse.p->Step();
-    if (overlay->pulse.p->Done()) {
-        if (overlay->pulse.p->Value() == 255) overlay->pulse.p->Set(255, 0, 5);
-        else overlay->pulse.p->Set(0, 255, 5);
+    overlay->fade->Step();
+    overlay->alpha->Step();
+    overlay->pulse->Step();
+    if (overlay->pulse->Done()) {
+        if (overlay->pulse->Value() == 255) overlay->pulse->Set(255, 0, 5);
+        else overlay->pulse->Set(0, 255, 5);
     }
 }
 static inline void SetItemPos(ItemAliasSprite *item, float y, float x) {
@@ -137,11 +137,11 @@ void ItemSelectChildSprite::ApplyLayout(int active) {
 static void Overlay_SetEnabled(ItemSelectChildOverlay *overlay, unsigned char enabled) {
     if (!overlay->active && enabled) {
         overlay->active = 1;
-        Tween_Set(overlay->fade.p, 10, 2.0f, 1.0f);
-        overlay->alpha.p->Set(0, 255, 10);
+        Tween_Set(overlay->fade.get(), 10, 2.0f, 1.0f);
+        overlay->alpha->Set(0, 255, 10);
     } else if (overlay->active && !enabled) {
         overlay->active = 0;
-        Tween_Set(overlay->fade.p, 10, 1.0f, 0.0f);
+        Tween_Set(overlay->fade.get(), 10, 1.0f, 0.0f);
     }
 }
 void ItemSelectChildSprite::OnItemDecided() {
@@ -158,20 +158,20 @@ void ItemSelectChildSprite::SetItem(int item, unsigned char changed) {
     if (!((item > 0 && item < 0x115) || (item > 0x115 && item < 0x130))) {
         ItemSelectChildEffect *effect = this->effect;
         if (effect->active) {
-            float value = Tween_GetValue(effect->fade.p);
+            float value = Tween_GetValue(effect->fade.get());
             if (1.0f == value || 0.0f == value)
-                Tween_Set(effect->fade.p, 5, 0.0f, 1.0f);
+                Tween_Set(effect->fade.get(), 5, 0.0f, 1.0f);
         }
     } else {
         if (changed) {
             this->phase = 1;
-            this->timer.p->Set(0, 25, 25);
+            this->timer->Set(0, 25, 25);
         }
         ItemSelectChildEffect *effect = this->effect;
         if (effect->active != 1) {
-            float value = Tween_GetValue(effect->fade.p);
+            float value = Tween_GetValue(effect->fade.get());
             if (1.0f == value || 0.0f == value)
-                Tween_Set(effect->fade.p, 5, 1.0f, 0.0f);
+                Tween_Set(effect->fade.get(), 5, 1.0f, 0.0f);
         }
         this->item->SetItem(item);
     }
@@ -195,9 +195,9 @@ void ItemSelectChildSprite::Update(int active) {
         }
         break;
     case 0:
-        this->y = Tween_GetValue(this->slide.p);
-        this->slide.p->Step();
-        if (this->slide.p->Done()) {
+        this->y = Tween_GetValue(this->slide.get());
+        this->slide->Step();
+        if (this->slide->Done()) {
             this->state = 1;
             this->y = 0.0f;
         }
@@ -205,22 +205,22 @@ void ItemSelectChildSprite::Update(int active) {
     case 1:
         if (g_countdownPhase <= 2) {
             this->state = 2;
-            Tween_Set(this->slide.p, 4, 1.0f, 1.2f);
+            Tween_Set(this->slide.get(), 4, 1.0f, 1.2f);
         }
         break;
     case 2:
-        this->scale = Tween_GetValue(this->slide.p);
-        this->slide.p->Step();
-        if (this->slide.p->Done()) {
+        this->scale = Tween_GetValue(this->slide.get());
+        this->slide->Step();
+        if (this->slide->Done()) {
             this->state = 3;
-            Tween_Set(this->slide.p, 4, 1.2f, 1.0f);
+            Tween_Set(this->slide.get(), 4, 1.2f, 1.0f);
             this->scale = 1.2f;
         }
         break;
     case 3:
-        this->scale = Tween_GetValue(this->slide.p);
-        this->slide.p->Step();
-        if (this->slide.p->Done()) {
+        this->scale = Tween_GetValue(this->slide.get());
+        this->slide->Step();
+        if (this->slide->Done()) {
             this->state = 4;
             this->scale = 1.0f;
         }
@@ -228,13 +228,13 @@ void ItemSelectChildSprite::Update(int active) {
     case 4:
         if (g_raceEnded) {
             this->state = 5;
-            Tween_Set(this->slide.p, 7, 0.0f, 220.0f);
+            Tween_Set(this->slide.get(), 7, 0.0f, 220.0f);
         }
         break;
     case 5:
-        this->y = Tween_GetValue(this->slide.p);
-        this->slide.p->Step();
-        if (this->slide.p->Done()) {
+        this->y = Tween_GetValue(this->slide.get());
+        this->slide->Step();
+        if (this->slide->Done()) {
             this->state = 6;
             this->y = 220.0f;
         }
@@ -243,19 +243,19 @@ void ItemSelectChildSprite::Update(int active) {
     default: return;
     }
     if (this->phase != 0) {
-        int value = this->timer.p->Value();
+        int value = this->timer->Value();
         if (value <= 5) this->color = 0x7f7f7fff;
         else {
             if (value == 6 && this->mode) SoundMgr_PlaySE(0x4e);
             this->color = -1;
         }
-        this->timer.p->Step();
-        if (this->timer.p->Done()) {
+        this->timer->Step();
+        if (this->timer->Done()) {
             ++this->phase;
             if (this->phase > 3) {
                 this->phase = 0;
-                this->timer.p->Set(0, 0, 1);
-            } else this->timer.p->frame = 0;
+                this->timer->Set(0, 0, 1);
+            } else this->timer->frame = 0;
         }
     }
     if (this->countdown >= 10 && this->countdown <= 20) {
@@ -295,7 +295,7 @@ ItemSelectChildSprite::~ItemSelectChildSprite() {
 
 inline ItemSelectChildEffect::ItemSelectChildEffect()
     : active(0), x(0.0f), y(0.0f), scale(1.0f), fade(new clFloatCounter(0.0f)) {
-    Tween_Set(fade.p, 1, 1.0f, 1.0f);
+    Tween_Set(fade.get(), 1, 1.0f, 1.0f);
     ResCtrl rc;
     ResCtrl_Clear(&rc);
     rc.resId = 0xb4f;
@@ -309,9 +309,9 @@ inline ItemSelectChildOverlay::ItemSelectChildOverlay()
     : active(0), x(0.0f), y(0.0f), scale(1.0f), fade(new clFloatCounter(0.0f)),
       alpha(new clIntCounter), pulse(new clIntCounter) {
     PreloadResource(0x13b7);
-    Tween_Set(fade.p, 1, 0.0f, 0.0f);
-    alpha.p->Set(0, 0, 1);
-    pulse.p->Set(0, 255, 5);
+    Tween_Set(fade.get(), 1, 0.0f, 0.0f);
+    alpha->Set(0, 0, 1);
+    pulse->Set(0, 255, 5);
     ResCtrl rc;
     ResCtrl_Clear(&rc);
     rc.resId = 0x13b7;
@@ -335,7 +335,7 @@ ItemSelectChildSprite::ItemSelectChildSprite(int mode_)
     PreloadResource(0xb4f);
     PreloadResource(0xb50);
     for (int i=0; i<3; ++i) PreloadResource(Item_GetIconSprite(g_roundItemChoices[i], 0));
-    Tween_Set(slide.p, 7, 220.0f, 0.0f);
+    Tween_Set(slide.get(), 7, 220.0f, 0.0f);
     mode = mode_;
     countdown = 0;
     fade = new clFloatCounter(0.0f);

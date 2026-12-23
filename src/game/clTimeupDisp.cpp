@@ -46,18 +46,18 @@ public:
     virtual void Update();
     virtual void Draw();
 
-    VHolder<clFloatCntSchedule> key1;
-    VHolder<clFloatCntScheduler> seq1;
-    VHolder<clFloatCntSchedule> key2;
-    VHolder<clFloatCntScheduler> seq2;
-    VHolder<clFloatCntSchedule> key3;
-    VHolder<clFloatCntScheduler> seq3;
+    std::auto_ptr<clFloatCntSchedule> key1;
+    std::auto_ptr<clFloatCntScheduler> seq1;
+    std::auto_ptr<clFloatCntSchedule> key2;
+    std::auto_ptr<clFloatCntScheduler> seq2;
+    std::auto_ptr<clFloatCntSchedule> key3;
+    std::auto_ptr<clFloatCntScheduler> seq3;
 };
 
 #include "game/types/clTimeupDisp.h"
 
 inline clTimeupDisp::clTimeupDisp(int layer_, int id_) : clCTaskInterface(id_), layer(layer_), list(new clCTaskManager) {
-    clCTaskManager *l = list.p;
+    clCTaskManager *l = list.get();
     l->Add(new clTimeupTime(layer_, 0), 0);
 }
 
@@ -68,21 +68,21 @@ clTimeupInterface::~clTimeupInterface() {
 }
 
 clTimeupTime::clTimeupTime(int layer_, int id_) : clTimeupInterface(layer_, id_) {
-    key1.Reset(new clFloatCntSchedule(11, (-5.0f), 310.0f));
-    key1.p->Append(8, 280.0f);
-    key1.p->Append(7, 310.0f);
-    key1.p->Append(0x5A, 310.0f);
-    key2.Reset(new clFloatCntSchedule(11, 1.0f, 1.2f));
-    key2.p->Append(8, 0.8f);
-    key2.p->Append(7, 1.0f);
-    key2.p->Append(0x5A, 1.0f);
-    key3.Reset(new clFloatCntSchedule(11, 1.0f, 0.6f));
-    key3.p->Append(8, 1.25f);
-    key3.p->Append(7, 1.0f);
-    key3.p->Append(0x5A, 1.0f);
-    seq1.Reset(new clFloatCntScheduler(key1.p, false));
-    seq2.Reset(new clFloatCntScheduler(key2.p, false));
-    seq3.Reset(new clFloatCntScheduler(key3.p, false));
+    key1.reset(new clFloatCntSchedule(11, (-5.0f), 310.0f));
+    key1->Append(8, 280.0f);
+    key1->Append(7, 310.0f);
+    key1->Append(0x5A, 310.0f);
+    key2.reset(new clFloatCntSchedule(11, 1.0f, 1.2f));
+    key2->Append(8, 0.8f);
+    key2->Append(7, 1.0f);
+    key2->Append(0x5A, 1.0f);
+    key3.reset(new clFloatCntSchedule(11, 1.0f, 0.6f));
+    key3->Append(8, 1.25f);
+    key3->Append(7, 1.0f);
+    key3->Append(0x5A, 1.0f);
+    seq1.reset(new clFloatCntScheduler(key1.get(), false));
+    seq2.reset(new clFloatCntScheduler(key2.get(), false));
+    seq3.reset(new clFloatCntScheduler(key3.get(), false));
 }
 
 /* The key function, in a file of its own: under -sym on its .text section
@@ -97,13 +97,13 @@ void clTimeupTime::Finish() {
 void clTimeupTime::Update() {
     ResCtrl rc;
     rc.resId = 0x2AFA;
-    rc.Show(320.0f, seq1.p->tween.p->Value(), 1.0f);
-    rc.SetScaleXY(seq2.p->tween.p->Value(), seq3.p->tween.p->Value());
+    rc.Show(320.0f, seq1->tween->Value(), 1.0f);
+    rc.SetScaleXY(seq2->tween->Value(), seq3->tween->Value());
     SpriteHandle_DrawOnce(&rc, layer);
-    seq1.p->Update();
-    seq2.p->Update();
-    seq3.p->Update();
-    if (seq1.p->Done()) {
+    seq1->Update();
+    seq2->Update();
+    seq3->Update();
+    if (seq1->Done()) {
         finishState = 1;
     }
 }
@@ -131,12 +131,12 @@ void clTimeupDisp::Finish() {
 }
 
 void clTimeupDisp::Update() {
-    if (list.p->Count() <= 0) {
+    if (list->Count() <= 0) {
         finishState = 1;
     }
-    list.p->Update();
+    list->Update();
 }
 
 void clTimeupDisp::Draw() {
-    list.p->Draw();
+    list->Draw();
 }

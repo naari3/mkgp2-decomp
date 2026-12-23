@@ -206,13 +206,6 @@ void HSD_MObjAnim(HSD_MObj* mobj)
     HSD_TObjAnimAll(mobj->tobj);
 }
 
-char lbl_804FC24C[0x22] = "hsdIsDescendantOf(info, &hsdMObj)";
-/* Small string literals pooled in .sdata (assert file/condition text). */
-#define lbl_806D0CE8 "mobj.c"
-#define lbl_806D0CF0 "mobj"
-#define lbl_806D0CF8 "list"
-#define lbl_806D0D00 "mat"
-#define lbl_806D0D04 "tobj"
 
 int MObjLoad(HSD_MObj* mobj, HSD_MObjDesc* desc)
 {
@@ -233,7 +226,7 @@ void HSD_MObjSetDefaultClass(HSD_MObjInfo* info)
 {
     if (info) {
         if (!hsdIsDescendantOf(HSD_CLASS_INFO(info), HSD_CLASS_INFO(&hsdMObj))) {
-            __assert(lbl_806D0CE8, 367, lbl_804FC24C);
+            __assert("mobj.c", 367, "hsdIsDescendantOf(info, &hsdMObj)");
         }
     }
     default_class = HSD_CLASS_INFO(info);
@@ -257,7 +250,7 @@ HSD_MObj* HSD_MObjLoadDesc(HSD_MObjDesc* mobjdesc)
         } else {
             mobj = hsdNew(info);
             if (!mobj) {
-                __assert(lbl_806D0CE8, 406, lbl_806D0CF0);
+                __assert("mobj.c", 406, "mobj");
             }
         }
 
@@ -287,7 +280,7 @@ HSD_TExp* MObjMakeTExp(HSD_MObj* mobj, HSD_TObj* tobj_top, HSD_TExp** list)
     u32 diffuse_src, alpha_src;
 
     if (!list) {
-        __assert(lbl_806D0CE8, 428, lbl_806D0CF8);
+        __assert("mobj.c", 428, "list");
     }
     *list = NULL;
     for (tobj = tobj_top; tobj != NULL; tobj = tobj->next) {
@@ -510,12 +503,11 @@ HSD_TExp* MObjMakeTExp(HSD_MObj* mobj, HSD_TObj* tobj_top, HSD_TExp** list)
     return ext;
 }
 
-char MObjSetupTev_data_804FC270[14] = "mobj->tevdesc";
 
 #undef __FILE__
-#define __FILE__ lbl_806D0CE8
+#define __FILE__ "mobj.c"
 #undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? (void) 0 : __assert(__FILE__, line, (line) == 839 ? MObjSetupTev_data_804FC270 : (line) == 1148 ? lbl_806D0CF0 : (line) == 1176 ? lbl_806D0D00 : lbl_806D0D04))
+#define HSD_ASSERT(line, cond) ((cond) ? (void) 0 : __assert(__FILE__, line, #cond))
 void HSD_MObjCompileTev(HSD_MObj* mobj)
 {
     HSD_TObj *tobj, **tail;
@@ -638,6 +630,9 @@ HSD_TObjDesc tobj_toon_desc = { NULL,
                                        NULL,
                                        NULL };
 
+/* The toon report and assert of HSD_MObjSetToonTextureImage (below), which
+ * has no caller. It cannot be compiled for them: this unit is linked without
+ * .comment (postprocess_data_alignment.py), so the linker would keep it. */
 char lbl_804FC2DC[] = "cannot allocate tobj for toon.";
 char lbl_804FC2FC[] = "tobj_toon";
 
@@ -694,9 +689,9 @@ void HSD_MObjDestroy(HSD_MObj* mobj)
 }
 
 #undef __FILE__
-#define __FILE__ lbl_806D0CE8
+#define __FILE__ "mobj.c"
 #undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? (void) 0 : __assert(__FILE__, line, (line) == 839 ? MObjSetupTev_data_804FC270 : (line) == 1148 ? lbl_806D0CF0 : (line) == 1176 ? lbl_806D0D00 : lbl_806D0D04))
+#define HSD_ASSERT(line, cond) ((cond) ? (void) 0 : __assert(__FILE__, line, #cond))
 HSD_Material* HSD_MaterialAlloc(void)
 {
     HSD_Material* mat = hsdAllocMemPiece(sizeof(HSD_Material));
@@ -707,9 +702,9 @@ HSD_Material* HSD_MaterialAlloc(void)
 }
 
 #undef __FILE__
-#define __FILE__ lbl_806D0CE8
+#define __FILE__ "mobj.c"
 #undef HSD_ASSERT
-#define HSD_ASSERT(line, cond) ((cond) ? (void) 0 : __assert(__FILE__, line, (line) == 839 ? MObjSetupTev_data_804FC270 : (line) == 1148 ? lbl_806D0CF0 : (line) == 1176 ? lbl_806D0D00 : lbl_806D0D04))
+#define HSD_ASSERT(line, cond) ((cond) ? (void) 0 : __assert(__FILE__, line, #cond))
 void HSD_MObjAddShadowTexture(HSD_TObj* tobj)
 {
     HSD_TObj* cur;

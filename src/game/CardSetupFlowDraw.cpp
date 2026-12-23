@@ -135,8 +135,8 @@ inline SetupName::~SetupName() {
     SetRumbleOutput(1, 0);
 }
 struct clRsCard : clSceneInterface {
-    VHolder<FlowSceneList> list;
-    VHolder<clIntCounter> fader;
+    std::auto_ptr<FlowSceneList> list;
+    std::auto_ptr<clIntCounter> fader;
     int state, selection;
     SetupName *name;
     PrintKartHolder kart;
@@ -190,11 +190,11 @@ inline clRsCardT1::clRsCardT1() : clMnTaskInterface(3), list(new clMnTaskManager
     PreloadResource(0x1ECD);
     PreloadResource(0x72F);
     PreloadResource(0x734);
-    fader.p->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
-    kart.p->showBg = 1;
-    kart.p->autoClose = 0;
-    if (CardSession_IsRwDone() == 1) clFlowKart_SetupTextLayout((FlowPanel *)kart.p, 2);
-    else clFlowKart_SetupTextLayout((FlowPanel *)kart.p, 5);
+    fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
+    kart->showBg = 1;
+    kart->autoClose = 0;
+    if (CardSession_IsRwDone() == 1) clFlowKart_SetupTextLayout((FlowPanel *)kart.get(), 2);
+    else clFlowKart_SetupTextLayout((FlowPanel *)kart.get(), 5);
     CardSession_AbortForService();
     CardSession_Start(1);
     CardSession_RequestEject();
@@ -205,7 +205,7 @@ inline clRsCardT1::clRsCardT1() : clMnTaskInterface(3), list(new clMnTaskManager
 void clRsCard::Draw() {
     if (!this->done) {
         if (this->state == 4) NameEntry_Draw(this->name);
-        this->list.p->Draw();
+        this->list->Draw();
         this->kart.p->Draw();
         HSD_StateInvalidate(-1);
     }
@@ -222,8 +222,8 @@ void clRsCard::Update() {
         switch (this->state) {
         case 0: Initial(); break;
         case 2:
-            this->fader.p->Step();
-            if (this->fader.p->Done() || input->held == 1) {
+            this->fader->Step();
+            if (this->fader->Done() || input->held == 1) {
                 this->kart.p->Close();
                 this->state = 13;
             }
@@ -232,27 +232,27 @@ void clRsCard::Update() {
         case 4: Name(); break;
         case 5: Result(); break;
         case 6:
-            if (!MnTaskManager_Find(this->list.p, 3)) this->state = 13;
+            if (!MnTaskManager_Find(this->list.get(), 3)) this->state = 13;
             break;
         case 12: Receipt(); break;
         case 13: {
-            clMnTaskInterface *task = MnTaskManager_Find(this->list.p, 6);
+            clMnTaskInterface *task = MnTaskManager_Find(this->list.get(), 6);
             if (task) clMnHandleTask_Close(__dynamic_cast(task, 0, &__RTTI__14clMnHandleTask, &__RTTI__17clMnTaskInterface, 0));
-            task = MnTaskManager_Find(this->list.p, 5);
+            task = MnTaskManager_Find(this->list.get(), 5);
             if (task) clMnPedalSprTask_Close(__dynamic_cast(task, 0, &__RTTI__16clMnPedalSprTask, &__RTTI__17clMnTaskInterface, 0));
-            clMnTaskManager_Kill(this->list.p, 4);
+            clMnTaskManager_Kill(this->list.get(), 4);
             this->state = 14;
             ItemDisplay_GetOrCreate()->Hide();
             break;
         }
         case 14:
-            if (this->list.p->entries.count <= 0 && this->kart.p->state == 0) {
+            if (this->list->entries.count <= 0 && this->kart.p->state == 0) {
                 this->done = 1;
                 this->state = -1;
             }
             break;
         }
-        this->list.p->Update();
+        this->list->Update();
         if (this->receipt) CardEntry_Draw(this->receipt);
         this->kart.p->Update(0);
     }
@@ -271,14 +271,14 @@ void clRsCard::Receipt() {
     if (this->receipt->Done() == 1) {
         if (this->receipt->accepted == 1) {
             if (Sci2Card_GetUnpackStatusCode() == 5) {
-                FlowSceneList *list = this->list.p;
+                FlowSceneList *list = this->list.get();
                 MnTaskManager_Add(list, new clMnCardRenew(1, 2), 40);
                 if (Sci2Card_GetReceiptTestFlag()) {
-                    this->fader.p->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
+                    this->fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
                     this->state = 2;
                 } else this->state = 5;
             } else {
-                FlowSceneList *list = this->list.p;
+                FlowSceneList *list = this->list.get();
                 MnTaskManager_Add(list, (clMnTaskInterface *)new clRsCardT1, 0);
                 this->state = 6;
             }
@@ -292,20 +292,20 @@ void clRsCard::Receipt() {
 #include "game/types/PlayerData.h"
 extern "C" { extern PlayerData g_playerData, g_playerDataBackup; }
 void clRsCard::Result() {
-    clMnTaskInterface *task = MnTaskManager_Find(this->list.p, 2);
+    clMnTaskInterface *task = MnTaskManager_Find(this->list.get(), 2);
     if (task) {
         this->selection = ((clMnCardRenew *)__dynamic_cast(task, 0, &__RTTI__13clMnCardRenew, &__RTTI__17clMnTaskInterface, 0))->cursor;
         int result = ((clMnCardRenew *)__dynamic_cast(task, 0, &__RTTI__13clMnCardRenew, &__RTTI__17clMnTaskInterface, 0))->timer;
-        task = MnTaskManager_Find(this->list.p, 4);
+        task = MnTaskManager_Find(this->list.get(), 4);
         if (task) clMnTimeSprTask_SetTimer(__dynamic_cast(task, 0, &__RTTI__15clMnTimeSprTask, &__RTTI__17clMnTaskInterface, 0), result);
     } else {
-        task = MnTaskManager_Find(this->list.p, 6);
+        task = MnTaskManager_Find(this->list.get(), 6);
         if (task) clMnHandleTask_Close(__dynamic_cast(task, 0, &__RTTI__14clMnHandleTask, &__RTTI__17clMnTaskInterface, 0));
-        clMnTaskManager_Kill(this->list.p, 4);
-        task = MnTaskManager_Find(this->list.p, 5);
+        clMnTaskManager_Kill(this->list.get(), 4);
+        task = MnTaskManager_Find(this->list.get(), 5);
         if (task) clMnPedalSprTask_Close(__dynamic_cast(task, 0, &__RTTI__16clMnPedalSprTask, &__RTTI__17clMnTaskInterface, 0));
         if (this->selection == 0) {
-            FlowSceneList *list = this->list.p;
+            FlowSceneList *list = this->list.get();
             MnTaskManager_Add(list, (clMnTaskInterface *)new clRsCardT1, 0);
             this->state = 6;
         } else if ((int)g_playerData.cardState == 2) {
@@ -313,7 +313,7 @@ void clRsCard::Result() {
         } else {
             PlayerData *player = &g_playerData;
             *player = g_playerDataBackup;
-            FlowSceneList *list = this->list.p;
+            FlowSceneList *list = this->list.get();
             MnTaskManager_Add(list, (clMnTaskInterface *)new clRsCardT1, 0);
             this->state = 6;
         }
@@ -323,7 +323,7 @@ void clRsCard::Result() {
 void clRsCard::Name() {
     NameEntry_Update(this->name);
     if (this->name->Done() == 1) {
-        FlowSceneList *list = this->list.p;
+        FlowSceneList *list = this->list.get();
         MnTaskManager_Add(list, (clMnTaskInterface *)new clRsCardT1, 0);
         this->state = 6;
         card_force_backup_now();
@@ -333,19 +333,19 @@ void clRsCard::Name() {
 }
 
 void clRsCard::Select() {
-    clMnTaskInterface *task = MnTaskManager_Find(this->list.p, 1);
+    clMnTaskInterface *task = MnTaskManager_Find(this->list.get(), 1);
     if (task) {
         this->selection = ((clMnCardT0Interface *)__dynamic_cast(task, 0, &__RTTI__11clMnCardT01, &__RTTI__17clMnTaskInterface, 0))->cursor;
         int result = ((clMnCardT0Interface *)__dynamic_cast(task, 0, &__RTTI__11clMnCardT01, &__RTTI__17clMnTaskInterface, 0))->timer;
-        task = MnTaskManager_Find(this->list.p, 4);
+        task = MnTaskManager_Find(this->list.get(), 4);
         if (task) clMnTimeSprTask_SetTimer(__dynamic_cast(task, 0, &__RTTI__15clMnTimeSprTask, &__RTTI__17clMnTaskInterface, 0), result);
     } else {
-        task = MnTaskManager_Find(this->list.p, 6);
+        task = MnTaskManager_Find(this->list.get(), 6);
         if (task) clMnHandleTask_Close(__dynamic_cast(task, 0, &__RTTI__14clMnHandleTask, &__RTTI__17clMnTaskInterface, 0));
-        clMnTaskManager_Kill(this->list.p, 4);
-        task = MnTaskManager_Find(this->list.p, 5);
+        clMnTaskManager_Kill(this->list.get(), 4);
+        task = MnTaskManager_Find(this->list.get(), 5);
         if (task) clMnPedalSprTask_Close(__dynamic_cast(task, 0, &__RTTI__16clMnPedalSprTask, &__RTTI__17clMnTaskInterface, 0));
-        clMnTaskManager_Kill(this->list.p, 1);
+        clMnTaskManager_Kill(this->list.get(), 1);
         PlayStats_AccumulatePlayTime(1);
         if (this->selection == 0) {
             this->state = 4;
@@ -366,16 +366,16 @@ void clRsCard::Initial() {
         if (ServiceValue_Get()) {
             this->state = 2;
             int duration = g_cardFadeFrames;
-            this->fader.p->Set(0, duration, (short)duration);
+            this->fader->Set(0, duration, (short)duration);
             clFlowKart_SetupTextLayout(this->kart.p, 6);
         } else if (Sci2Card_GetReceiptTestFlag()) {
             this->state = 2;
             int duration = g_cardFadeFrames;
-            this->fader.p->Set(0, duration, (short)duration);
+            this->fader->Set(0, duration, (short)duration);
             clFlowKart_SetupTextLayout(this->kart.p, 7);
         } else {
             g_cardMenuStep = 5;
-            FlowSceneList *list = this->list.p;
+            FlowSceneList *list = this->list.get();
             MnTaskManager_Add(list, clMnCardT01_Create(1), 40);
             ItemDisplay_GetOrCreate()->Start(0x1AD5);
             this->state = 3;
@@ -383,17 +383,17 @@ void clRsCard::Initial() {
     } else if ((int)g_playerData.cardState != 2) this->state = 12;
     else if (Sci2Card_GetUnpackStatusCode() == 5) {
         if (Sci2Card_GetReceiptTestFlag()) {
-            FlowSceneList *list = this->list.p;
+            FlowSceneList *list = this->list.get();
             MnTaskManager_Add(list, new clMnCardRenew(1, 2), 40);
-            this->fader.p->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
+            this->fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
             this->state = 2;
         } else {
-            FlowSceneList *list = this->list.p;
+            FlowSceneList *list = this->list.get();
             MnTaskManager_Add(list, new clMnCardRenew(1, 2), 40);
             this->state = 5;
         }
     } else {
-        FlowSceneList *list = this->list.p;
+        FlowSceneList *list = this->list.get();
         MnTaskManager_Add(list, (clMnTaskInterface *)new clRsCardT1, 0);
         this->state = 6;
     }
@@ -405,19 +405,19 @@ extern "C" clRsCard *clRsCard_Create() { return new clRsCard; }
 clRsCard::~clRsCard() {
     if (GetInput()) SetInput(0);
     delete name;
-    MnTaskManager_KillAll(list.p);
+    MnTaskManager_KillAll(list.get());
 }
 clRsCard::clRsCard() : list(new clMnTaskManager), fader(new clIntCounter),
     state(0), selection(0), name(0), kart(new FlowPanel), receipt(0) {
     if (GetInput()) SetInput(1);
-    fader.p->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
+    fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
     name = new SetupName(!isJapanese());
     kart.p->showBg = 1;
     kart.p->autoClose = 0;
 }
 
 void clRsCardT1::Draw() {
-    this->kart.p->Draw();
+    this->kart->Draw();
 }
 
 void clRsCardT1::Update() {
@@ -430,38 +430,38 @@ void clRsCardT1::Update() {
     case 7: CheckErrors(); break;
     case 8:
         if (card_rw_get_substate() == 5) {
-            this->kart.p->Close();
-            this->fader.p->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
+            this->kart->Close();
+            this->fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
             this->phase = 9;
         }
         break;
     case 9:
-        this->fader.p->Step();
-        if (this->fader.p->Done()) {
-            this->kart.p->Close();
+        this->fader->Step();
+        if (this->fader->Done()) {
+            this->kart->Close();
             this->phase = 10;
         }
         break;
     case 10:
-        if (this->kart.p->state == 0) {
+        if (this->kart->state == 0) {
             if (g_playerData.playsLeft <= 0) {
-                clFlowKart_SetupTextLayout(this->kart.p, 8);
-                this->fader.p->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
+                clFlowKart_SetupTextLayout(this->kart.get(), 8);
+                this->fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
                 this->phase = 11;
-            } else { this->kart.p->Close(); this->phase = 14; }
+            } else { this->kart->Close(); this->phase = 14; }
         }
         break;
     case 11:
-        this->fader.p->Step();
-        if (this->fader.p->Done() || input->held == 1) {
-            this->kart.p->Close();
+        this->fader->Step();
+        if (this->fader->Done() || input->held == 1) {
+            this->kart->Close();
             this->phase = 14;
         }
         break;
     case 14:
-        if (this->kart.p->state == 0) { this->finishState = 1; this->phase = -1; }
+        if (this->kart->state == 0) { this->finishState = 1; this->phase = -1; }
         break;
     case -1: DrawError(); break;
     }
-    this->kart.p->Update(0);
+    this->kart->Update(0);
 }

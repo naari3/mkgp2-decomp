@@ -6,7 +6,9 @@
  * owns one, of either steering variant. C++ only. */
 #include "game/types/PhysicsVec.h"
 #include "game/types/EnemyRunMatrix.h"
-#include "game/types/VHolder.h"
+extern "C++" { /* includers may wrap this header in extern "C" */
+#include <memory>
+}
 #include "game/types/PathFollower.h"
 #include "game/types/Vec3.h"
 
@@ -19,7 +21,7 @@ public:
     virtual ~clEnemyRunInterface();
     virtual float CalcSteering(float input);
 
-    VHolder<PathFollower> path;
+    std::auto_ptr<PathFollower> path;
     KartDriver *owner;
     TornadoEffect *tornado;
     int kartId,pathId,characterId;

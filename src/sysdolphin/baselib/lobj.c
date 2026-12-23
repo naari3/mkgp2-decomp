@@ -224,15 +224,6 @@ extern int __float_epsilon[];
 #define LOBJ_FLT_EPSILON (*(float*) __float_epsilon)
 
 /* Shared assertion strings and constants from the original lobj TU. */
-char lbl_804FC3E4[9] = "object.h";
-char lbl_804FC3F0[39] = "HSD_OBJ(o)->ref_count != HSD_OBJ_NOREF";
-char lbl_806D0D20[7] = "lobj.c";
-char lbl_806D0D28[2] = "0";
-char lbl_806D0D2C[7] = "lobj.h";
-char lbl_806D0D34[5] = "lobj";
-char lbl_806D0D3C[4] = "new";
-char LObjLoad_data_806D0D40[1] = "";
-char lbl_806D0D44[3] = "*p";
 
 HSD_LObjInfo* lobj_default_class = NULL;
 
@@ -333,7 +324,7 @@ void HSD_LObjSetupSpecularInit(Mtx pmtx)
             break;
 
         default:
-            __assert(lbl_806D0D20, 634, lbl_806D0D28);
+            __assert("lobj.c", 634, "0");
         }
         if (LObjNormalizeNoCheck(&half, &half) != 0) {
             half.x = 0.0F;
@@ -360,7 +351,7 @@ static inline void setup_diffuse_lightobj(HSD_LObj* lobj)
     case LOBJ_INFINITE:
         break;
     default:
-        __assert(lbl_806D0D20, 664, lbl_806D0D28);
+        __assert("lobj.c", 664, "0");
     }
 
     if (lobj->flags & LOBJ_DIFFUSE) {
@@ -399,7 +390,7 @@ static inline void setup_spec_lightobj(HSD_LObj* lobj, Mtx mtx, s32 spec_id)
             VECNormalize(&lobj->lvec, &lobj->lvec);
             break;
         default:
-            __assert(lbl_806D0D20, 704, lbl_806D0D28);
+            __assert("lobj.c", 704, "0");
         }
         lobj->flags |= 0x100;
         lightmask_specular |= spec_id;
@@ -631,23 +622,19 @@ void HSD_LObjSetupInit(HSD_CObj* cobj)
 
 /* ---- lobj_current.c ---- */
 
-extern char lbl_804FC3E4[9];
-extern char lbl_804FC3F0[39];
-extern char lbl_806D0D2C[7];
-extern char lbl_806D0D34[5];
 
 static inline void PrivateRefINC(void* o)
 {
     if (o != NULL) {
         HSD_OBJ(o)->ref_count++;
         ((HSD_OBJ(o)->ref_count != HSD_OBJ_NOREF) ? ((void) 0) :
-         __assert(lbl_804FC3E4, 93, lbl_804FC3F0));
+         __assert("object.h", 93, "HSD_OBJ(o)->ref_count != HSD_OBJ_NOREF"));
     }
 }
 
 static inline u8 PrivatePriority(HSD_LObj* lobj)
 {
-    ((lobj) ? ((void) 0) : __assert(lbl_806D0D2C, 355, lbl_806D0D34));
+    ((lobj) ? ((void) 0) : __assert("lobj.h", 355, "lobj"));
     return lobj->priority;
 }
 
@@ -750,8 +737,6 @@ HSD_LObj* HSD_LObjGetCurrentByType(u16 flags)
 
 /* ---- lobj_id.c ---- */
 
-extern char lbl_806D0D20[7];
-extern char lbl_806D0D28[2];
 u32 HSD_LightID2Index(GXLightID id)
 {
     u32 index;
@@ -784,7 +769,7 @@ u32 HSD_LightID2Index(GXLightID id)
         index = 8;
         break;
     default:
-        __assert(lbl_806D0D20, 1192, lbl_806D0D28);
+        __assert("lobj.c", 1192, "0");
         break;
     }
     return index;
@@ -881,11 +866,6 @@ bool HSD_LObjGetInterest(HSD_LObj* lobj, Vec3* interest)
 
 /* ---- lobj_load.c ---- */
 
-extern char lbl_806D0D20[7];
-extern char lbl_806D0D3C[4];
-extern char LObjLoad_data_806D0D40[1];
-extern char lbl_806D0D44[3];
-extern char lbl_804FC480[];
 
 static inline void PrivateHSD_LObjSetFlags(HSD_LObj* lobj, u32 flags)
 {
@@ -952,15 +932,48 @@ static inline void PrivateHSD_LObjSetAttn(HSD_LObj* lobj, f32 a0, f32 a1, f32 a2
     PrivateHSD_LObjSetAttnK(lobj, k0, k1, k2);
 }
 
+/* HSD_LObjSetPosition, HSD_LObjSetInterest and HSD_LObjSetDefaultClass have
+ * no caller in this game and the linker drops them; their asserts are the
+ * unit's "lobj->position", "lobj->interest" and "hsdIsDescendantOf" strings
+ * (line numbers: the melee source's plus 22, as for HSD_LObjAlloc). */
+void HSD_LObjSetPosition(HSD_LObj* lobj, Vec3* position)
+{
+    ((lobj) ? ((void) 0) : __assert("lobj.c", 1391, "lobj"));
+    if (lobj->position == NULL) {
+        lobj->position = HSD_WObjAlloc();
+        ((lobj->position) ? ((void) 0) : __assert("lobj.c", 1394, "lobj->position"));
+    }
+    HSD_WObjSetPosition(lobj->position, position);
+}
+
+void HSD_LObjSetInterest(HSD_LObj* lobj, Vec3* interest)
+{
+    ((lobj) ? ((void) 0) : __assert("lobj.c", 1427, "lobj"));
+    if (lobj->interest == NULL) {
+        lobj->interest = HSD_WObjAlloc();
+        ((lobj->interest) ? ((void) 0) : __assert("lobj.c", 1430, "lobj->interest"));
+    }
+    HSD_WObjSetPosition(lobj->interest, interest);
+}
+
+void HSD_LObjSetDefaultClass(HSD_LObjInfo* info)
+{
+    if (info != NULL) {
+        ((hsdIsDescendantOf(info, &hsdLObj)) ? ((void) 0)
+             : __assert("lobj.c", 1442, "hsdIsDescendantOf(info, &hsdLObj)"));
+    }
+    lobj_default_class = info;
+}
+
 static inline HSD_LObjInfo* PrivateHSD_LObjGetDefaultClass(void)
 {
     return lobj_default_class ? lobj_default_class : &hsdLObj;
 }
 
-static inline HSD_LObj* PrivateHSD_LObjAlloc(void)
+HSD_LObj* HSD_LObjAlloc(void)
 {
     HSD_LObj* new = hsdNew(&PrivateHSD_LObjGetDefaultClass()->parent.parent);
-    ((new) ? ((void) 0) : __assert(lbl_806D0D20, 1500, lbl_806D0D3C));
+    ((new) ? ((void) 0) : __assert("lobj.c", 1500, "new"));
     return new;
 }
 
@@ -1039,8 +1052,8 @@ int LObjLoad(HSD_LObj* lobj, HSD_LightDesc* ldesc)
         }
         break;
     default:
-        OSReport(lbl_804FC480, ldesc->flags);
-        HSD_Panic(lbl_806D0D20, 1632, LObjLoad_data_806D0D40);
+        OSReport("unexpected lightdesc flags (%x)\n", ldesc->flags);
+        HSD_Panic("lobj.c", 1632, "");
         break;
     }
     return 0;
@@ -1056,10 +1069,10 @@ HSD_LObj* HSD_LObjLoadDesc(HSD_LightDesc* ldesc)
         if (!ldesc->class_name ||
             !(info = hsdSearchClassInfo(ldesc->class_name)))
         {
-            *p = PrivateHSD_LObjAlloc();
+            *p = HSD_LObjAlloc();
         } else {
             *p = hsdNew(info);
-            ((*p) ? ((void) 0) : __assert(lbl_806D0D20, 1666, lbl_806D0D44));
+            ((*p) ? ((void) 0) : __assert("lobj.c", 1666, "*p"));
         }
         HSD_LOBJ_METHOD(*p)->load(*p, ldesc);
         p = &(*p)->next;
@@ -1098,12 +1111,6 @@ void LObjAmnesia(HSD_ClassInfo* info)
 extern int LObjLoad(HSD_LObj*, HSD_LightDesc*);
 extern void LObjRelease(HSD_Class*);
 extern void LObjAmnesia(HSD_ClassInfo*);
-/* Shared strings used by the light position, load and class routines. */
-char lbl_804FC43C[0x44] =
-    "lobj->position\0\0"
-    "lobj->interest\0\0"
-    "hsdIsDescendantOf(info, &hsdLObj)";
-char lbl_804FC480[33] = "unexpected lightdesc flags (%x)\n";
 
 void LObjInfoInit(void)
 {

@@ -2,7 +2,7 @@
 #define GAME_NSWAKEUP_CLCARDPRINTERCHECKER_H
 namespace nsWakeup {
 struct clCardPrinterChecker : clInterface {
-    CardStep step; int result; unsigned char selected, pad19[3]; int frames; float leftX,rightX,y; int choice; VHolder<PrintState> job; unsigned int started; int error;
+    CardStep step; int result; unsigned char selected, pad19[3]; int frames; float leftX,rightX,y; int choice; std::auto_ptr<PrintState> job; unsigned int started; int error;
     clCardPrinterChecker() : step(__ptmf_null), result(0), selected(0), frames(0), leftX(0.0f), rightX(32.0f), y(32.0f), choice(-1), job(new PrintState) { leftX=176.0f; rightX=464.0f; y=224.0f; }
     void DrawLeftChoice() {
         ResCtrl rc;
@@ -103,14 +103,14 @@ struct clCardPrinterChecker : clInterface {
             DebugPrintf(lbl_80312EF4);
             self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::ExecCleaning); self->result=6;
             card_send_cleaning_cmd_init();
-            CardPrinterChecker_StartCleaningJob(self->job.p);
+            CardPrinterChecker_StartCleaningJob(self->job.get());
         }
         return 1;
     }
     int ExecCleaning() {
         PrintObject *self=this;
-        if (!CardTaskPrintJob_IsRunning_Thunk(self->job.p)) return 1;
-        if (CardTaskPrintJob_IsSuccess(self->job.p)==1) return 2;
+        if (!CardTaskPrintJob_IsRunning_Thunk(self->job.get())) return 1;
+        if (CardTaskPrintJob_IsSuccess(self->job.get())==1) return 2;
         DebugPrintf(lbl_80312F04);
         return self->CleaningError();
     }
@@ -211,7 +211,7 @@ inline void nsWakeup::clCardPrinterChecker::Draw() {
         SpriteHandle_DrawOnce(&right,0); }
         break;
     }
-    case 6: CardPrinterChecker_DrawErrorOverlay(self->job.p); break;
+    case 6: CardPrinterChecker_DrawErrorOverlay(self->job.get()); break;
     }
     if (self->Ready()==1) CardDrawFrame();
 }

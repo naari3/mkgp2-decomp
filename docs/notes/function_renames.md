@@ -1362,6 +1362,33 @@ clCGameDemoDN.cpp and ChallengeDemo_Create.cpp are MSL units.
 | `__dt__21PtrVec<P10clNormal3D>Fv` (0x8020FFB0) | `__dt__Q23std54vector<P10clNormal3D,Q23std24allocator<P10clNormal3D>>Fv` |
 | `__dt__17PtrVec<P7DemoObj>Fv` (0x80210014) | `__dt__Q23std66vector<P16clMapEffectParts,Q23std30allocator<P16clMapEffectParts>>Fv` |
 
+## Holder destructors: VHolder is std::auto_ptr (12-23, fable thread)
+
+The stand-in `VHolder<T>` (include/game/types/VHolder.h) became the real
+`std::auto_ptr<T>` of `<memory>`; its member `p` is reached with `get()` /
+`operator->`, `Reset` is `reset`. Thirteen destructors changed their mangled
+name (addresses unchanged):
+
+| old | new |
+|---|---|
+| `__dt__19VHolder<9clRubBack>Fv` | `__dt__Q23std20auto_ptr<9clRubBack>Fv` |
+| `__dt__19VHolder<9clRubMark>Fv` | `__dt__Q23std20auto_ptr<9clRubMark>Fv` |
+| `__dt__23VHolder<12CourseBanner>Fv` | `__dt__Q23std24auto_ptr<12CourseBanner>Fv` |
+| `__dt__23VHolder<12EnemyRunPath>Fv` | `__dt__Q23std24auto_ptr<12EnemyRunPath>Fv` |
+| `__dt__23VHolder<12clIntCounter>Fv` | `__dt__Q23std24auto_ptr<12clIntCounter>Fv` |
+| `__dt__24VHolder<13FlowSceneList>Fv` | `__dt__Q23std25auto_ptr<13FlowSceneList>Fv` |
+| `__dt__25VHolder<14clCTaskManager>Fv` | `__dt__Q23std26auto_ptr<14clCTaskManager>Fv` |
+| `__dt__25VHolder<14clFloatCounter>Fv` | `__dt__Q23std26auto_ptr<14clFloatCounter>Fv` |
+| `__dt__25VHolder<14clMnHandleFont>Fv` | `__dt__Q23std26auto_ptr<14clMnHandleFont>Fv` |
+| `__dt__28VHolder<17clMnPedalFontLeft>Fv` | `__dt__Q23std29auto_ptr<17clMnPedalFontLeft>Fv` |
+| `__dt__29VHolder<18clFloatCntSchedule>Fv` | `__dt__Q23std30auto_ptr<18clFloatCntSchedule>Fv` |
+| `__dt__29VHolder<18clMnPedalFontRight>Fv` | `__dt__Q23std30auto_ptr<18clMnPedalFontRight>Fv` |
+| `__dt__30VHolder<19clFloatCntScheduler>Fv` | `__dt__Q23std31auto_ptr<19clFloatCntScheduler>Fv` |
+
+`__dt__18VHolder<8LObjList>Fv` and `__dt__18VHolder<8clCamera>Fv` keep their
+names (the two holders that stay VHolder). 89 more units build with the MSL
+include path (`MslObject` in configure.py).
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
@@ -1703,8 +1730,24 @@ clCGameDemoDN.cpp and ChallengeDemo_Create.cpp are MSL units.
 
 - 2026-12-23 lane 1: clEnemyRunInterface.cpp .rodata restored to the compiler's own layout. `clEnemyRunInterface_rodata_803BD920` (0x408) is split into `clEnemyRunInterface_rodata_803BD920` (float[3]), `clEnemyRunInterface_rodata_803BD92C` (float[18][7][2]) and `clEnemyRunInterface_rodata_803BDD1C` (float[3]); `clEnemyRunInterface_rodata_803BDD28` is renamed `g_enemyRunGroundCorners` (const PhysicsPlainVec[4]). `EnemyRun_BaseInit_rodata_803BDD58` and `clEnemyRunInterface_rodata_803BDE24` are no longer source objects: they are the compiler's anonymous initialisers of 20 local `PhysicsPlainVec`/`Vec3` = {0, 0, 0} (their names stay in symbols.txt only). The tables now sit at the top of the file. Headers: PhysicsCollisionPrivate.h loses `clEnemyRunInterface_rodata_803BD920` and types the corner table; PhysicsGroundPrivate.h loses `clEnemyRunInterface_rodata_803BDE24`. The TU's `@N` renames in tools/extab_user_renames.json are renumbered.
 - 2026-12-23 lane 2: clGame.c's 32 item box tables (`g_*ItemBoxes`) are `ItemBoxSpawnEntry[]` and its 64 coin tables (`g_*Coins`, `g_*CoinsClass2`) are `CoinSpawn[]` (rows of x, y, z floats and flags) instead of `void *[]` with hex words; array lengths are now row counts (a quarter of the old ones). ItemBoxSpawnEntry moved to the light header game/types/ItemBoxSpawnEntry.h (game/ItemBoxSpawn.h includes it); CoinSpawn.h now typedefs CoinSpawn for C. No symbol names changed; the clGame.c port patch still applies as before.
-- 2026-12-23 lane 2: clGame.c's 32 item box tables (`g_*ItemBoxes`) are `ItemBoxSpawnEntry[]` and its 64 coin tables (`g_*Coins`, `g_*CoinsClass2`) are `CoinSpawn[]` (rows of x, y, z floats and flags) instead of `void *[]` with hex words, the 26 finish lines (`g_*FinishLine`) are `float[6]` and the 26 start grids (`g_*StartPos`) `Vec3f[8]`; array lengths of the spawn tables are now row counts (a quarter of the old ones). ItemBoxSpawnEntry moved to the light header game/types/ItemBoxSpawnEntry.h (game/ItemBoxSpawn.h includes it); CoinSpawn.h now typedefs CoinSpawn for C. No symbol names changed; the clGame.c port patch still applies as before.
+- 2026-12-23 lane 2: clGame.c's 32 item box tables (`g_*ItemBoxes`) are `ItemBoxSpawnEntry[]` and its 64 coin tables (`g_*Coins`, `g_*CoinsClass2`) are `CoinSpawn[]` (rows of x, y, z floats and flags) instead of `void *[]` with hex words, the 26 finish lines (`g_*FinishLine`) are `float[6]` and the 26 start grids (`g_*StartPos`) `Vec3f[8]`, the 8 object tables (`g_*Objects`) `CourseObject[]` (struct moved from game/CourseEnvironmentPrivate.h to the C-includable game/types/CourseObject.h); array lengths of the spawn tables are now row counts (a quarter of the old ones). ItemBoxSpawnEntry moved to the light header game/types/ItemBoxSpawnEntry.h (game/ItemBoxSpawn.h includes it); CoinSpawn.h now typedefs CoinSpawn for C. No symbol names changed; the clGame.c port patch still applies as before.
 
 - 2026-12-23 lane 2: PlayerData.cpp's `g_cardFieldLayout` (73 rows) and `g_cardVersionBitFields` (3 rows) are `BitpackEntry[]` instead of `void *[]` (PlayerDataCard.cpp declares them so, without casts at bitpack_init); the unreferenced tag tables lbl_8039DE0C/DED0/DFD8 are `const char *const[]`. clGame.c's `g_debugDaytimeLabels` is `char *[4]`. No symbol names changed.
 
 - 2026-12-23 lane 2: `g_cameraCheckerTexts` (CardTaskManager_RenderOverlay.cpp, declared in game/types/nsWakeup.h) is `const CardTextLine[8]` instead of `const void *const[64]`, and `g_printerCheckerTexts` is `const char *const[26]`. The float literals of clGame.c's converted tables are written without exponents.
+
+- 2026-12-23 lane 1: sysdolphin/baselib/texp_compile.c is merged into texp.c (it was the tail of the same unit: HSD_TExpSetupTev, HSD_TExpCompile, HSD_TExpFreeTevDesc; splits.txt and configure.py updated). texp.c's short assert strings are literals now: `lbl_806D0F38` "texp.c", `lbl_806D0F40` "texp", `lbl_806D0F48` "0", `lbl_806D0F4C` "desc" and `lbl_806D0F54` "tevdesc" are no longer source objects (names stay in symbols.txt only). TevAlloc/CnstAlloc moved to just after HSD_TExpGetType.
+
+- 2026-12-23 lane 1: sysdolphin/baselib/tobj.c uses string literals for all of its 15 named strings (`lbl_806D0C94`..`lbl_806D0CC4`, `HSD_Index2TexMtx_data_806D0CB8`, `update_imagetbl`, `lbl_804FBA20`, `lbl_804FBA58`, `tobj_unused_descendant`, `tobj_library`, `tobj_classname`, `setup_imagedesc`, `setup_image_ptr`); one HSD_ASSERT and one `__FILE__` for the whole file. HSD_TObjSetDefaultClass (melee source, no caller here, dropped by the linker) is compiled again: it owns the "hsdIsDescendantOf(info, &hsdTObj)" string.
+
+- 2026-12-23 lane 1: sysdolphin/baselib/lobj.c uses string literals for all its named strings (`lbl_804FC3E4`, `lbl_804FC3F0`, `lbl_806D0D20`..`lbl_806D0D44`, `LObjLoad_data_806D0D40`, `lbl_804FC43C`, `lbl_804FC480`). `PrivateHSD_LObjAlloc` (static inline) is the real extern `HSD_LObjAlloc` again (inlined into HSD_LObjLoadDesc, the copy is dropped by the linker), and HSD_LObjSetPosition / HSD_LObjSetInterest / HSD_LObjSetDefaultClass are compiled again from the melee source (no caller; they own three of the strings).
+
+- 2026-12-23 lane 1: sysdolphin/baselib/cobj.c uses string literals (`lbl_806D0D50` "cobj.c", `lbl_806D0D58`, `lbl_806D0D60`, `lbl_804FC560`, `lbl_804FC580`, `lbl_804FC590`, `HSD_CObjSetRoll_data_804FC5B8` are gone from the source; `lbl_804FC50C`/`lbl_804FC51C` stay: no known function owns them). COBJ_ASSERT in cobj_private.h is replaced by HSD_ASSERT with `#cond`. upvec2roll_orig/_uy and cobjload_default_up are defined just before their functions. HSD_CObjSetDefaultClass is compiled again (melee source, no caller).
+
+- 2026-12-23 lane 1: sysdolphin/baselib/mobj.c: the .sdata strings (`lbl_806D0CE8`..`lbl_806D0D04`, macros before), `lbl_804FC24C` and `MObjSetupTev_data_804FC270` are literals now; the line-keyed HSD_ASSERT is `#cond`. `lbl_804FC2DC`/`lbl_804FC2FC` stay named: their owner HSD_MObjSetToonTextureImage has no caller and this unit is linked without .comment, so the linker would keep a compiled copy.
+
+- 2026-12-23 lane 1: sysdolphin/baselib/texpdag.c: `lbl_804FDCF0` "texpdag.c", `texpdag_root_assert` and `texpdag_max_assert` are literals (HSD_ASSERT `#cond`, HSD_ASSERT_S gone); `texpdag_c_in`/`texpdag_a_in`/`texpdag_args` are the function statics `c_in`/`a_in`/`args` of HSD_TExpSchedule again, as in the melee source (their symbols.txt names are kept).
+
+- 2026-12-23 lane 1 (later): texp.c's .data strings are literals too: `lbl_804FD988`, `lbl_804FD994`, `texp_data_804FD9B0`, `lbl_804FDB04` and `texp_data_804FDC64` are gone from the source (HSD_ASSERT `#cond`; the two `char *strings` pool locals were the compiler's own section base). texp.c no longer defines any named string.
+- 2026-12-23 lane 2: `RenderObj_CleanupItem` (KartItem.cpp) takes `int cleanupMode` in place of `void *arg` (the value goes to StartCleanup). KartItem.cpp's shadow file name macros and clGame.c's `RACE_SLOTS`/`g_raceKartSlots` cast macros are gone; CardCreate_Page's `CardRWTopStep::run` is a `CardRWStepFn`. No symbol names changed.
+- 2026-12-23 lane 2: include/game/types/ItemPick.h (a per-TU view used only by KartItem.cpp) is gone; KartItem.cpp uses the real type, `RearTarget` (new include/game/types/RearTarget.h, moved out of ItemEffectState.cpp): `->index` is `->side`, the raw `[3]`/`[0]` reads are `->repeat`/`->kart`. No symbol names changed. Port-patched file touched: KartItem.cpp (its patch's dry run fails the same 2 hunks as before; the first hunk's last context line was the ItemPick include).

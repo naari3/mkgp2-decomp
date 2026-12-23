@@ -2,7 +2,7 @@
 /* SuikaBallObj_Render
  *
  * 0x801240B4 (size 0x30). Conditional tail-call wrapper around
- * Object_RenderJObjTree (Object_RenderJObjTree). Dereferences param_1 to get a JObj
+ * Object_RenderJObjTree (Object_RenderJObjTree). Dereferences its argument to get a JObj
  * pointer; if non-null, calls Object_RenderJObjTree(jobj, 7) and returns its
  * result. Otherwise returns 0 (the loaded null naturally lives in r3).
  *

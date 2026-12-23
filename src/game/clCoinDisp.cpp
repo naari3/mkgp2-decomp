@@ -43,9 +43,9 @@ clCoinDisp::clCoinDisp(int layer_)
     PreloadResource(0xB74);
     PreloadResource(0xB73);
     PreloadResource(0xBD4);
-    slide.p->Set((-220.0f), 0.0f, 7);
-    zoom.p->Set(1.0f, 1.0f, 1);
-    Tachometer_SetDisplaySpeedRef(slide.p->Value());
+    slide->Set((-220.0f), 0.0f, 7);
+    zoom->Set(1.0f, 1.0f, 1);
+    Tachometer_SetDisplaySpeedRef(slide->Value());
     if (g_gameMode == GAMEMODE_VS) {
         {
             ResCtrl a;
@@ -116,27 +116,27 @@ void clCoinDisp::Update() {
         }
         return;
     case 0:
-        slide.p->Step();
-        if (slide.p->Done()) {
+        slide->Step();
+        if (slide->Done()) {
             state = 1;
         }
         break;
     case 1:
         if (g_countdownPhase <= 2) {
-            zoom.p->Set(1.0f, 1.2f, 4);
+            zoom->Set(1.0f, 1.2f, 4);
             state = 2;
         }
         break;
     case 2:
-        if (zoom.p->Done() && 1.0f == zoom.p->Value()) {
+        if (zoom->Done() && 1.0f == zoom->Value()) {
             state = 3;
         }
         break;
     case 3:
         break;
     case 4:
-        slide.p->Step();
-        if (slide.p->Done()) {
+        slide->Step();
+        if (slide->Done()) {
             state = 5;
             ReleaseResource(0xB74);
             ReleaseResource(0xB73);
@@ -156,13 +156,13 @@ void clCoinDisp::Update() {
         if (id <= 0) {
             id = 0;
             state = 4;
-            slide.p->Set(0.0f, (-220.0f), 7);
+            slide->Set(0.0f, (-220.0f), 7);
         }
     }
     if (state >= 5) {
         return;
     }
-    float off = slide.p->Value();
+    float off = slide->Value();
     int big = 0;
     if (g_gameMode == GAMEMODE_VS) {
         big = 1;
@@ -172,21 +172,21 @@ void clCoinDisp::Update() {
     for (int i = 0; i < 6; i++) {
         const CountPos *p = &countPos[big][i];
         float x = p->x - off;
-        float s = p->scale * zoom.p->Value();
+        float s = p->scale * zoom->Value();
         SpriteHandle_SetPos(sprites[i], x, p->y);
         SpriteHandle_SetScale(sprites[i], s, s);
         SpriteHandle_SetActiveFlag(sprites[i], 1);
         SpriteHandle_RecomputeCull(sprites[i]);
     }
     Tachometer_SetDisplaySpeedRef(off);
-    Tachometer_SetMaxSpeedRef(zoom.p->Value());
-    zoom.p->Step();
-    if (zoom.p->Done()) {
-        float v = zoom.p->Value();
+    Tachometer_SetMaxSpeedRef(zoom->Value());
+    zoom->Step();
+    if (zoom->Done()) {
+        float v = zoom->Value();
         if (1.2f == v) {
-            zoom.p->Set(1.2f, 1.0f, 4);
+            zoom->Set(1.2f, 1.0f, 4);
         } else if (1.0f == v) {
-            zoom.p->Set(1.0f, 1.0f, 1);
+            zoom->Set(1.0f, 1.0f, 1);
         }
     }
 }

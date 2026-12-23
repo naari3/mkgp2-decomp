@@ -5,6 +5,7 @@
 
 #include "game/FlowScene.h"
 #include "game/types/clMnTaskInterface.h"
+#include "game/types/VHolder.h"
 
 struct LObjList;
 
@@ -68,8 +69,8 @@ struct clMnPedalFontRight {
     float y;
     float mul;
     int counter;
-    VHolder<clFloatCounter> scale;
-    VHolder<clIntCounter> fade;
+    std::auto_ptr<clFloatCounter> scale;
+    std::auto_ptr<clIntCounter> fade;
     clMnPedalFontRight(int type_, int layer_)
         : layer(layer_), unused0C(0), x(lbl_806DA880), y(lbl_806DA880), counter(0),
           scale(new clFloatCounter(lbl_806DA880)), fade(new clIntCounter) {
@@ -81,8 +82,8 @@ struct clMnPedalFontRight {
         PreloadResource(0x88D);
         PreloadResource(0x88E);
         PreloadResource(0x88F);
-        Tween_Set(scale.p, 0xA, lbl_806DA894, lbl_806DA898);
-        fade.p->Set(0xCC, 0xCC, 0xA);
+        Tween_Set(scale.get(), 0xA, lbl_806DA894, lbl_806DA898);
+        fade->Set(0xCC, 0xCC, 0xA);
     }
     void SetPos(float px, float py) {
         x = px;
@@ -101,8 +102,8 @@ struct clMnPedalFontLeft {
     float y;
     float mul;
     int counter;
-    VHolder<clFloatCounter> scale;
-    VHolder<clIntCounter> fade;
+    std::auto_ptr<clFloatCounter> scale;
+    std::auto_ptr<clIntCounter> fade;
     clMnPedalFontLeft(int type_, int layer_)
         : layer(layer_), unused0C(0), x(lbl_806DA880), y(lbl_806DA880), counter(0),
           scale(new clFloatCounter(lbl_806DA880)), fade(new clIntCounter) {
@@ -114,8 +115,8 @@ struct clMnPedalFontLeft {
         PreloadResource(0x88C);
         PreloadResource(0x890);
         PreloadResource(0x8A7);
-        Tween_Set(scale.p, 0x46, lbl_806DA894, lbl_806DA894);
-        fade.p->Set(0xCC, 0xCC, 0x46);
+        Tween_Set(scale.get(), 0x46, lbl_806DA894, lbl_806DA894);
+        fade->Set(0xCC, 0xCC, 0x46);
     }
     void SetPos(float px, float py) {
         x = px;
@@ -140,10 +141,10 @@ struct clMnPedalSprTask : clMnTaskInterface {
     float x;
     float y;
     int counter;
-    VHolder<clMnPedalFontRight> partA;
-    VHolder<clMnPedalFontLeft> partB;
-    VHolder<clFloatCounter> scale;
-    VHolder<clIntCounter> fade;
+    std::auto_ptr<clMnPedalFontRight> partA;
+    std::auto_ptr<clMnPedalFontLeft> partB;
+    std::auto_ptr<clFloatCounter> scale;
+    std::auto_ptr<clIntCounter> fade;
     int resId;
     void SetPos(float px, float py) {
         x = px;
@@ -161,9 +162,9 @@ struct clMnPedalSprTask : clMnTaskInterface {
 struct clMnHandleTask : clMnTaskInterface {
     int layer;
     int state;
-    VHolder<clMnHandleFont> part;
-    VHolder<FlowSceneList> list;
-    VHolder<clFloatCounter> scale;
+    std::auto_ptr<clMnHandleFont> part;
+    std::auto_ptr<FlowSceneList> list;
+    std::auto_ptr<clFloatCounter> scale;
     float x;
     float y;
     int counter;

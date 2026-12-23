@@ -4,7 +4,9 @@
 /* The card prompt shown on the challenge result (game/clCpop.cpp):
  * clCpopSuccess when the challenge was cleared, else clCpopFail. */
 #include "game/types/clYTaskInterface.h"
-#include "game/types/VHolder.h"
+extern "C++" { /* includers may wrap this header in extern "C" */
+#include <memory>
+}
 
 struct TaskListImpl;
 class clIntCounter;
@@ -27,7 +29,7 @@ struct clCpopSuccess : clCTaskInterface {
 
 /* Task list host that runs one clCpopFail1 (vtable __vt__10clCpopFail). */
 struct clCpopFail : clCTaskInterface {
-    VHolder<TaskListImpl> list;
+    std::auto_ptr<TaskListImpl> list;
     clCpopFail(int layer_, int id_);
     ~clCpopFail();
     void Finish();

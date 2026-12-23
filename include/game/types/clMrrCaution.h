@@ -5,9 +5,9 @@ struct clMrrCaution {
     virtual ~clMrrCaution();
     int kart, layer;
     float x, y, scale;
-    VHolder<clIntCounter> fade;
+    std::auto_ptr<clIntCounter> fade;
     clMrrCaution(int a, int b) : kart(a), layer(b), x(0.0f), y(0.0f), scale(1.0f), fade(new clIntCounter) {
-        fade.p->Set(0, 255, 5);
+        fade->Set(0, 255, 5);
     }
     void SetPosition(float px,float py) { x=px; y=py; }
     static void ShowYX(ResCtrl &r,float py,float px,float pz) {
@@ -22,10 +22,10 @@ struct clMrrCaution {
         ShowYX(r,y,x,1.0f);
         r.SetScale(s);
         if (visible) SpriteHandle_DrawOnce(&r,l);
-        fade.p->Step();
-        if (fade.p->Done()) {
-            if (fade.p->Value() == 255) fade.p->Set(255,0,5);
-            else fade.p->Set(0,255,5);
+        fade->Step();
+        if (fade->Done()) {
+            if (fade->Value() == 255) fade->Set(255,0,5);
+            else fade->Set(0,255,5);
         }
     }
 };
