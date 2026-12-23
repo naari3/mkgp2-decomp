@@ -333,15 +333,18 @@ used to force an order.
   returning the entry, over the local table or g_clRomTable, changes code). SuikaBallObj's goto went away (an `if` around the block).
 - **void * tables left in lane 2's range** (12-23, after typing clGame.c's
   spawn/finish/start tables, PlayerData's BitpackEntry layouts and the
-  card checker texts): clGame.c's
-  `g_kpCastleChallengeJointNames[88]` is a joint name list followed by object
-  rows in one object (two tables joined?); the object tables themselves
-  are typed since 18:15Z (CourseObject moved to game/types/CourseObject.h).
+  card checker texts): clGame.c has none left (the 88-word
+  `g_kpCastleChallengeJointNames` was the 18 joint names plus an unreferenced
+  `CourseObject g_testCourseObjects[10]`, split in symbols.txt on 12-23).
   CardCreate_Page's step tables cast only the two PostRace_StartScoreEntryFlow
   functions now (they really return void; the other prototypes match their
   unsigned char definitions since 12-23 evening). MiniGame.c's
   g_nokoNokoCoinTables mixes step tables with plain int arrays (YI), so its
   casts stay.
+  FlowDispatcher.cpp still prints its debug messages as `text + 0x42c` off
+  sSpeedCurves (the .rodata base) and kFlowDebugText: as literals they would
+  have to come out in kFlowDebugText's order ("application\n" first, which no
+  function before the inline constructor uses), not tried yet.
 
 ## Local structs that copy a shared type (lane 2, 12-23)
 

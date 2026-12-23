@@ -58,8 +58,8 @@ void RaceSlot_SetItemSlotByte(int, int, unsigned char);
 #include "game/clFlow.h"
 
 inline void nsFlowGpPlease::clItemInfoNode::Draw() {
-    holder.p->SetAlpha(tracks[0].value);
-    holder.p->Draw();
+    holder->SetAlpha(tracks[0].value);
+    holder->Draw();
 }
 
 typedef std::list<nsMenuUtil::clMenuNode *> GpNodeList;
@@ -100,8 +100,8 @@ clFlowGpPlease::clFlowGpPlease() {
     for (int i = 0; i < 3; i++) {
         panel = new nsFlowGpPlease::clItemInfoNode(g_roundItemChoices[i], 118 + i * 202);
         FadeNodeIn(panel);
-        (((nsFlowGpPlease::clItemInfoNode *)panel)->holder.p)->SetLayerAndSprite(5);
-        (((nsFlowGpPlease::clItemInfoNode *)panel)->holder.p)->SetLayer(6);
+        (((nsFlowGpPlease::clItemInfoNode *)panel)->holder.get())->SetLayerAndSprite(5);
+        (((nsFlowGpPlease::clItemInfoNode *)panel)->holder.get())->SetLayer(6);
         list.push_back(panel);
     }
     sprite = new Sprite(0x195, 1, 0);

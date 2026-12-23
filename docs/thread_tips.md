@@ -745,7 +745,7 @@ trees take about 10 GB with `--keep`.
 - `python3 -I tools/rename_unit.py [--write] --auto` renames every `fn_<addr>.c(pp)` unit whose function now has a plain name (git mv, configure.py, splits.txt, tools data); give `OLD=NEW` when the unit holds more than one function.
 - After either: `rm -rf build/GNLJ82/src`, full build, `cmp` main.dol, then land.sh. Put the evidence for a name in a comment next to the definition.
 - `python3 -I tools/hand_merge.py OUT.c PIECE.c ...` joins over-split units as they are (no `_pN` renaming) and rewires splits.txt and configure.py; then fix what the compiler and the main.dol compare report. Seen on acsocket (16 pieces): `#pragma pop` does not restore `#pragma cplusplus on` (use `cplusplus reset`), and a piece that ends with an open `#pragma push` leaks its options into the pieces after it.
-- Order of uninitialised globals in the object (amjvs, amcoin, TaPassword, 2026-12-03): one defined before its first use is emitted where it is first used; the ones defined after all their uses (or never used in the TU) come last, in reverse order of definition. A data-only unit (amcoin_state.c, amcoin_tables.c) is best left as its own unit. A 4-byte gap in .sbss between two pieces (dvdlow_data.c) is the alignment between two real translation units: do not merge across it.
+- Order of uninitialised globals in the object (amjvs, amcoin, TaPassword, 2026-12-03): one defined before its first use is emitted where it is first used; the ones defined after all their uses (or never used in the TU) come last, in reverse order of definition. amcoin_state.c turned out to be the data of amcoin.c: defining Coin, Event and StrBuf at the end of amcoin.c (after all their uses) gives the target's reverse order, and the two format strings are const globals at the top (12-23). amcoin_tables.c was its .rodata (DefaultConfig, CoinTable) and is merged too; amuart_state.c likewise into amuart.c. A 4-byte gap in .sbss between two pieces (dvdlow_data.c) is the alignment between two real translation units: do not merge across it.
 - Game-side merges (debugdraw 4 -> 1, dlistutil 13 -> 5, 2026-12-03): pieces that share a private header merge at once after `hand_merge.py --dedupe`; pieces with different private headers (three copies of the same types under other names in dlistutil) first need those headers unified, so merge per header family and leave the rest for a later pass.
 - Per-item merges (lane 3, 2026-12-03, 43 items in src/game/Item_*.c, ItemObject_*.c, TaruItem.c, BombItem*.c, BoomerangItem.c): the pieces declare the same callee with different struct views (`Item *` / `ItemObject *` / `TaruItem *`, `Vec` / `Vec3` / `float *`). A `void *` parameter in the one remaining prototype, or a `(void *)` cast at the call, changes no code. Not so for a struct passed by value in one piece and by address in another: keep the pointer prototype and send the by-value sites through `static inline F_ByValue(..., Vec v) { F(..., &v); }` (TaruItem.c, Item_GunyaGummi.c, Item_Kumo.c, Item_PumpShot.c all matched that way). Watch for a callee left with no prototype after the duplicates are dropped: floats then go out as doubles (`lfd`, TaruItem_Dispatch_25). A table first declared `extern const` and defined further down the same file lands in .data: define it above its first use (BoomerangItem.c). Item_OjamaFrame.c needs a file-wide `#pragma auto_inline off` (the tick would inline the homing step). Rename the pieces' entries in `DATA_ALIGN4_TUS` (configure.py) to the merged unit, or the jump table moves by 4.
 - C++ and mixed merges (lane 3, 2026-12-03): extern "C" prototypes that differ only in struct views are "illegal function overloading" in C++; keep one with `void *` parameters, and where a prototype clashes with the definition from another piece, drop the prototype and cast at the call (GabyouItemUpdate.cpp, HomingMarker.cpp). In a unit built with `-inline deferred` the out-of-line functions come out in reverse source order, so pieces that come first in the target go last in the file, reversed (TextRow_* in clCpop.cpp); keep `#include`d .inc files where the owning piece had them, since they place functions and extab. A piece that defines a .rodata table used by a later piece can make that later piece address the table off a section base instead of by symbol: leave the table owner as its own unit (HomingTarget_Update.cpp). C pieces after a `#pragma cplusplus on` piece need `#pragma cplusplus reset`, and a header first included in C mode cannot later be completed as a C++ class (clNormal3D via ItemObjectPool.h): split the group at the first C++ piece, or read the C++ header first, under `#pragma cplusplus on` / `reset` at the top of the merged file, so the C part finds the tag already defined (lane 2, 12-04: ItemObjectManager.c with ItemObject_SpawnWithAlias, nokonoko/NokoNoko.c with NokoNoko_Init). tools/merge_renames.py rebuilds the rename block of a hand merge.
@@ -6295,7 +6295,13 @@ Left as VHolder, with what was tried:
 
 - `VHolder<clCamera>` and `VHolder<LObjList>` (clMnPedalTasks.h): explicit
   specialisations whose destructors clMnBackTask_holders.inc writes out of
-  line to place them after ~clMnHandleFont. Not tried with auto_ptr yet.
+  line. Tried as plain std::auto_ptr members: every function matches and
+  the two destructors land at their addresses (0x8020203C, 0x802020B8) by
+  themselves, so the .text side needs no device. Only the unit's extab
+  order differs: the target has the two destructors' entries first, before
+  clMnBackTask::Draw's; as template instances their entries come last,
+  after the constructor's. What makes them be generated that early is the
+  open question.
 - `clCSResultChallenge::step`: with auto_ptr, Draw swaps r28/r29 in the
   spark loop. Tried `HudResSet_Draw(step.get())`, `(&*step)`, a local
   pointer first, and the helper as a member `step->Draw()`.
@@ -6303,6 +6309,39 @@ Left as VHolder, with what was tried:
   in r28 instead of r30 around `AddInitialTask`. Tried the call written out
   (`MnTaskManager_Add(list.get(), ...)`) and a helper taking the auto_ptr by
   reference. clMnSystem01Single's constructor matches with the same line.
+
+Other holders checked the same day (each was a struct with `T *p` and
+`~X() throw() { delete p; }`):
+
+- std::auto_ptr and matching: DigitOwner, FollowerCursorOwner,
+  GpPayloadHolder, C8PromptHolder, C8BoxHolder, PrintKartHolder,
+  CoinWindowHolder (the last two hold a FlowPanel; its destructor's home is
+  still named `__dt__15Own<9FlowPanel>Fv` in clFlowCard, reached through a
+  key in each unit's block).
+- The `Own<T>` of anon_8021BC44Types.h (clCSSceneAccoladeTA): with auto_ptr
+  the constructor differs by 24 bytes at 0x8021C4FC. Left as it is.
+- NamCamFlow's three (NamCamSessionHolder, NamCamScaleHolder,
+  NamCamListHolder) compile to the same code as auto_ptr but the unit's
+  weak destructors change order. Target: ~SessionHolder, ~BufferOwner,
+  ~ImageOwner, ~ByteHolder, ~auto_ptr<clFloatCounter>,
+  ~auto_ptr<FlowSceneList>. With auto_ptr for Scale and List only, the two
+  auto_ptr destructors come first; with Session as auto_ptr too, all three
+  come first. So either the session holder is not auto_ptr, or BufferOwner,
+  ImageOwner and ByteHolder are templates of the same header as well. Left
+  as they are.
+- AIOwn (clCarObject, clEnemyThink) has auto_ptr's interface, but see the
+  clCarObject::Tick note above before converting it.
+- C7Owner (CarBodyDamage.cpp, `-sym on`): with auto_ptr the four destructors
+  land where the target has them and everything matches except one swap:
+  `clSlipDamage::Init` (0x80053E68) is emitted before ItemEffectDamp_TryArm
+  (0x80053D80), which is defined just before it and calls it after
+  `owners->damp.get()`. The other four TryArm functions use `get()` too and
+  stay in place. Left as it is.
+- Not tried yet: clFlowCard's Own and OwnX, OwnPtr, PrintOwn (no
+  constructor, so not auto_ptr as written), and the ones without `throw()`
+  (ImageOwner, TransitionOwner, DetailHolder).
+- A header change needs `rm -rf build/GNLJ82/src` before judging: a stale
+  object of another unit made this batch look 36,000 bytes off.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 

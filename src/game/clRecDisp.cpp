@@ -178,11 +178,11 @@ clRecDisp::clRecDisp(int mode_, int layer_) : layer(layer_),state(-1),mode(mode_
     }
     int variant=0;
     if(g_gameMode==GAMEMODE_TA) variant++;
-    main.Reset(new DigitPanel(layer));
-    SetDigitPanelPosition(main.p,g_recDigitPanelPositions[variant][0]);
-    main.p->variant=1;
-    others[0].Reset(new DigitPanel(layer));
-    SetDigitPanelPosition(others[0].p,g_recDigitPanelPositions[variant][1]);
+    main.reset(new DigitPanel(layer));
+    SetDigitPanelPosition(main.get(),g_recDigitPanelPositions[variant][0]);
+    main->variant=1;
+    others[0].reset(new DigitPanel(layer));
+    SetDigitPanelPosition(others[0].get(),g_recDigitPanelPositions[variant][1]);
     slide->Set(220.0f,0.0f,7);
 }
 
@@ -216,11 +216,11 @@ void clRecDisp::SetLapTime(int lap,float input) {
         lastLap=lap;
         where=(LapNode *)list.first;
         RaceDigitList_Insert(&result,&list,&where,&value);
-        if(lap<5 && !others[lap].p) {
-            others[lap].Reset(new DigitPanel(layer));
+        if(lap<5 && !others[lap].get()) {
+            others[lap].reset(new DigitPanel(layer));
             int variant=0;
             if(g_gameMode==GAMEMODE_TA) variant++;
-            CopyPosition(others[lap].p, g_recDigitPanelPositions[variant][lap+1]);
+            CopyPosition(others[lap].get(), g_recDigitPanelPositions[variant][lap+1]);
         }
     }
 }
@@ -289,8 +289,8 @@ void clRecDisp::Update() {
         if(id<=0) {
             id=0; state=5;
             slide->Set(0.0f,220.0f,7);
-            if(main.p) BeginHidePanel(*main.p);
-            for(int i=0;i<5;i++) if(others[i].p) BeginHidePanel(*others[i].p);
+            if(main.get()) BeginHidePanel(*main.get());
+            for(int i=0;i<5;i++) if(others[i].get()) BeginHidePanel(*others[i].get());
         }
     }
     int variant=0;
@@ -299,22 +299,22 @@ void clRecDisp::Update() {
     for(cullIndex=0;cullIndex<4;cullIndex++) SpriteHandle_RecomputeCull(sprites[cullIndex]);
     RaceDigitIterator end=LapEnd(&list);
     RaceDigitIterator node=LapBegin(&list);
-    if(main.p) {
+    if(main.get()) {
         float total=0.0f;
         for(;node.node!=end.node;LapNext(node)) total+=LapValue(node);
         if(total<0.0f) total=0.0f;
         if(total>599.999f) total=599.999f;
-        main.p->number=total;
-        main.p->Update();
+        main->number=total;
+        main->Update();
     }
     node=LapBegin(&list);
     for(int i=0;i<5;i++,LapNext(node)) {
-        if(others[i].p) {
+        if(others[i].get()) {
             float value=LapValue(node);
             if(value<0.0f) value=0.0f;
             if(value>599.999f) value=599.999f;
-            others[i].p->number=value;
-            others[i].p->Update();
+            others[i]->number=value;
+            others[i]->Update();
         }
     }
 }

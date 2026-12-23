@@ -66,7 +66,7 @@ const char lbl_8030E598[] __attribute__((aligned(8))) = "50cc URA";
 static const char * s_cardCreateCc0Names[3] = {
     "Non",
     "50cc",
-    (const char *)&lbl_8030E598,
+    lbl_8030E598,
 };
 static const char * s_cardCreateCc1Names[3] = {
     "Non",

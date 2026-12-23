@@ -2422,12 +2422,12 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
             obj->homingMarker->SetTarget(0);
             obj->homingMarker->Start();
         } else if (ItemEffectMgr_GetPickedSlot(obj->effectState)->repeat <= 1) {
-            int id = (int)ItemEffectMgr_GetPickedSlot(obj->effectState)->kart;
-            if ((unsigned int)id == 0xFFFFFFFFU) {
+            KartDriver *target = ItemEffectMgr_GetPickedSlot(obj->effectState)->kart;
+            if (target == (KartDriver *)-1) {
                 obj->homingMarker->SetTarget(0);
                 obj->homingMarker->Stop();
             } else {
-                obj->homingMarker->SetTarget((void *)id);
+                obj->homingMarker->SetTarget(target);
                 obj->homingMarker->Start();
             }
         }
@@ -2726,8 +2726,6 @@ extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float 
     return 1;
 }
 
-#define overrideTbl ((const char *(*)[4])mario_b_handle_dat)
-#define specialEntries s_specialCharacterEntries
 static inline clNormal3D *LoadNormal(const char **resource) { return new clNormal3D((const char *)*resource,0); }
 static inline void BlendRoots(KartDriver *self, HSD_JObj *to) {
     ObjectTree_BlendOrCopy_Timed(self->driver, Archive_GetRootJObj(self->animation), to, 0.0f, 0);
@@ -2740,7 +2738,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     KartModelFiles *model; CharacterEntry *character;
     if (special>=0) {
         model=GetKartModelNameEntry(characterId,1);
-        character=&specialEntries[special];
+        character=&s_specialCharacterEntries[special];
     } else {
         model=GetKartModelNameEntry(characterId,mode);
         character=GetCharacterDataEntry(characterId);
@@ -2767,10 +2765,10 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
             if (character->motion[i]) this->parts[i]=new clNormal3D((const char *)character->motion[i],0);
             else this->parts[i]=0;
         } else {
-            if (i==0) this->parts[i]=new clNormal3D((const char *)overrideTbl[characterId][0],0);
-            else if (i==5) this->parts[i]=new clNormal3D((const char *)overrideTbl[characterId][1],0);
-            else if (i==10) this->parts[i]=new clNormal3D((const char *)overrideTbl[characterId][2],0);
-            else if (i==15) this->parts[i]=new clNormal3D((const char *)overrideTbl[characterId][3],0);
+            if (i==0) this->parts[i]=new clNormal3D(mario_b_handle_dat[characterId][0],0);
+            else if (i==5) this->parts[i]=new clNormal3D(mario_b_handle_dat[characterId][1],0);
+            else if (i==10) this->parts[i]=new clNormal3D(mario_b_handle_dat[characterId][2],0);
+            else if (i==15) this->parts[i]=new clNormal3D(mario_b_handle_dat[characterId][3],0);
             else if (character->motion[i]) this->parts[i]=new clNormal3D((const char *)character->motion[i],0);
             else this->parts[i]=0;
         }

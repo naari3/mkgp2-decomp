@@ -6,10 +6,5 @@ struct GpSpriteSlot {
 };
 #define KARTINFOPANEL_SPRITE GpSpriteSlot
 #include "game/types/KartInfoPanel.h"
-struct GpPayloadHolder {
-    KartInfoPanel *p;
-    GpPayloadHolder(KartInfoPanel *q) : p(q) {}
-    ~GpPayloadHolder() throw() { delete p; }
-};
 
 #endif

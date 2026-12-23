@@ -40,10 +40,6 @@ extern const MiniGameStep g_miniGameStepEnd0 = { -1, -1 };
 extern const MiniGameStep g_miniGameStepEnd1 = { -1, -1 };
 extern const MiniGameStep g_miniGameStepEnd2 = { -1, -1 };
 extern const MiniGameStep g_miniGameStepEnd3 = { -1, -1 };
-#define kStepEnd0 g_miniGameStepEnd0
-#define kStepEnd1 g_miniGameStepEnd1
-#define kStepEnd2 g_miniGameStepEnd2
-#define kStepEnd3 g_miniGameStepEnd3
 
 /* Defined in .data below; the coin tables point at them. */
 extern const MiniGameStep g_miniGameCoinStepsA0[];
@@ -363,30 +359,30 @@ const float *g_miniGameCardCourseData[8][3][2] = {
 /* Coin step tables, {threshold, coins} pairs ending in a {-1, -1} sentinel,
  * reached through g_nokoNokoCoinTables. The four groups A-D hold six copies
  * each of the same thresholds. */
-extern const MiniGameStep g_miniGameCoinStepsA0[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 }, { 100, 15 }, kStepEnd0 };
-extern const MiniGameStep g_miniGameCoinStepsA1[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 }, { 100, 15 }, kStepEnd0 };
-extern const MiniGameStep g_miniGameCoinStepsA2[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 }, { 100, 15 }, kStepEnd0 };
-extern const MiniGameStep g_miniGameCoinStepsA3[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 }, { 100, 15 }, kStepEnd0 };
-extern const MiniGameStep g_miniGameCoinStepsA4[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 }, { 100, 15 }, kStepEnd0 };
-extern const MiniGameStep g_miniGameCoinStepsA5[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 }, { 100, 15 }, kStepEnd0 };
-extern const MiniGameStep g_miniGameCoinStepsB0[5] = { { 15, 15 }, { 20, 10 }, { 25, 6 }, { 30, 3 }, kStepEnd2 };
-extern const MiniGameStep g_miniGameCoinStepsB1[5] = { { 15, 15 }, { 20, 10 }, { 25, 6 }, { 30, 3 }, kStepEnd2 };
-extern const MiniGameStep g_miniGameCoinStepsB2[5] = { { 15, 15 }, { 20, 10 }, { 25, 6 }, { 30, 3 }, kStepEnd2 };
-extern const MiniGameStep g_miniGameCoinStepsB3[5] = { { 15, 15 }, { 20, 10 }, { 25, 6 }, { 30, 3 }, kStepEnd2 };
-extern const MiniGameStep g_miniGameCoinStepsB4[5] = { { 15, 15 }, { 20, 10 }, { 25, 6 }, { 30, 3 }, kStepEnd2 };
-extern const MiniGameStep g_miniGameCoinStepsB5[5] = { { 15, 15 }, { 20, 10 }, { 25, 6 }, { 30, 3 }, kStepEnd2 };
-extern const MiniGameStep g_miniGameCoinStepsC0[5] = { { 30, 15 }, { 35, 10 }, { 40, 6 }, { 45, 3 }, kStepEnd1 };
-extern const MiniGameStep g_miniGameCoinStepsC1[5] = { { 30, 15 }, { 35, 10 }, { 40, 6 }, { 45, 3 }, kStepEnd1 };
-extern const MiniGameStep g_miniGameCoinStepsC2[5] = { { 30, 15 }, { 35, 10 }, { 40, 6 }, { 45, 3 }, kStepEnd1 };
-extern const MiniGameStep g_miniGameCoinStepsC3[5] = { { 30, 15 }, { 35, 10 }, { 40, 6 }, { 45, 3 }, kStepEnd1 };
-extern const MiniGameStep g_miniGameCoinStepsC4[5] = { { 30, 15 }, { 35, 10 }, { 40, 6 }, { 45, 3 }, kStepEnd1 };
-extern const MiniGameStep g_miniGameCoinStepsC5[5] = { { 30, 15 }, { 35, 10 }, { 40, 6 }, { 45, 3 }, kStepEnd1 };
-extern const MiniGameStep g_miniGameCoinStepsD0[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, kStepEnd3 };
-extern const MiniGameStep g_miniGameCoinStepsD1[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, kStepEnd3 };
-extern const MiniGameStep g_miniGameCoinStepsD2[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, kStepEnd3 };
-extern const MiniGameStep g_miniGameCoinStepsD3[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, kStepEnd3 };
-extern const MiniGameStep g_miniGameCoinStepsD4[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, kStepEnd3 };
-extern const MiniGameStep g_miniGameCoinStepsD5[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, kStepEnd3 };
+extern const MiniGameStep g_miniGameCoinStepsA0[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 }, { 100, 15 }, g_miniGameStepEnd0 };
+extern const MiniGameStep g_miniGameCoinStepsA1[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 }, { 100, 15 }, g_miniGameStepEnd0 };
+extern const MiniGameStep g_miniGameCoinStepsA2[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 }, { 100, 15 }, g_miniGameStepEnd0 };
+extern const MiniGameStep g_miniGameCoinStepsA3[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 }, { 100, 15 }, g_miniGameStepEnd0 };
+extern const MiniGameStep g_miniGameCoinStepsA4[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 }, { 100, 15 }, g_miniGameStepEnd0 };
+extern const MiniGameStep g_miniGameCoinStepsA5[6] = { { 20, 2 }, { 40, 4 }, { 60, 6 }, { 80, 10 }, { 100, 15 }, g_miniGameStepEnd0 };
+extern const MiniGameStep g_miniGameCoinStepsB0[5] = { { 15, 15 }, { 20, 10 }, { 25, 6 }, { 30, 3 }, g_miniGameStepEnd2 };
+extern const MiniGameStep g_miniGameCoinStepsB1[5] = { { 15, 15 }, { 20, 10 }, { 25, 6 }, { 30, 3 }, g_miniGameStepEnd2 };
+extern const MiniGameStep g_miniGameCoinStepsB2[5] = { { 15, 15 }, { 20, 10 }, { 25, 6 }, { 30, 3 }, g_miniGameStepEnd2 };
+extern const MiniGameStep g_miniGameCoinStepsB3[5] = { { 15, 15 }, { 20, 10 }, { 25, 6 }, { 30, 3 }, g_miniGameStepEnd2 };
+extern const MiniGameStep g_miniGameCoinStepsB4[5] = { { 15, 15 }, { 20, 10 }, { 25, 6 }, { 30, 3 }, g_miniGameStepEnd2 };
+extern const MiniGameStep g_miniGameCoinStepsB5[5] = { { 15, 15 }, { 20, 10 }, { 25, 6 }, { 30, 3 }, g_miniGameStepEnd2 };
+extern const MiniGameStep g_miniGameCoinStepsC0[5] = { { 30, 15 }, { 35, 10 }, { 40, 6 }, { 45, 3 }, g_miniGameStepEnd1 };
+extern const MiniGameStep g_miniGameCoinStepsC1[5] = { { 30, 15 }, { 35, 10 }, { 40, 6 }, { 45, 3 }, g_miniGameStepEnd1 };
+extern const MiniGameStep g_miniGameCoinStepsC2[5] = { { 30, 15 }, { 35, 10 }, { 40, 6 }, { 45, 3 }, g_miniGameStepEnd1 };
+extern const MiniGameStep g_miniGameCoinStepsC3[5] = { { 30, 15 }, { 35, 10 }, { 40, 6 }, { 45, 3 }, g_miniGameStepEnd1 };
+extern const MiniGameStep g_miniGameCoinStepsC4[5] = { { 30, 15 }, { 35, 10 }, { 40, 6 }, { 45, 3 }, g_miniGameStepEnd1 };
+extern const MiniGameStep g_miniGameCoinStepsC5[5] = { { 30, 15 }, { 35, 10 }, { 40, 6 }, { 45, 3 }, g_miniGameStepEnd1 };
+extern const MiniGameStep g_miniGameCoinStepsD0[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
+extern const MiniGameStep g_miniGameCoinStepsD1[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
+extern const MiniGameStep g_miniGameCoinStepsD2[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
+extern const MiniGameStep g_miniGameCoinStepsD3[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
+extern const MiniGameStep g_miniGameCoinStepsD4[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
+extern const MiniGameStep g_miniGameCoinStepsD5[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
 struct CoinTable * g_nokoNokoCoinTables[8][3][2] = { (struct CoinTable *)&g_mgCoinMR[0], (struct CoinTable *)&g_mgCoinMR[1], (struct CoinTable *)&g_mgCoinMR[2], (struct CoinTable *)&g_mgCoinMR[3], (struct CoinTable *)&g_mgCoinMR[4], (struct CoinTable *)&g_mgCoinMR[5], (struct CoinTable *)&g_mgCoinDK[0], (struct CoinTable *)&g_mgCoinDK[1], (struct CoinTable *)&g_mgCoinDK[2], (struct CoinTable *)&g_mgCoinDK[3], (struct CoinTable *)&g_mgCoinDK[4], (struct CoinTable *)&g_mgCoinDK[5], (struct CoinTable *)&g_mgCoinWC[0], (struct CoinTable *)&g_mgCoinWC[1], (struct CoinTable *)&g_mgCoinWC[2], (struct CoinTable *)&g_mgCoinWC[3], (struct CoinTable *)&g_mgCoinWC[4], (struct CoinTable *)&g_mgCoinWC[5], (struct CoinTable *)&g_mgCoinPC[0], (struct CoinTable *)&g_mgCoinPC[1], (struct CoinTable *)&g_mgCoinPC[2], (struct CoinTable *)&g_mgCoinPC[3], (struct CoinTable *)&g_mgCoinPC[4], (struct CoinTable *)&g_mgCoinPC[5], (struct CoinTable *)&g_mgCoinKP_cc0h0, (struct CoinTable *)&g_mgCoinKP_cc0h1, (struct CoinTable *)&g_mgCoinKP_cc1h0, (struct CoinTable *)&g_mgCoinKP_cc1h1, (struct CoinTable *)&g_mgCoinKP_cc2h0, (struct CoinTable *)&g_mgCoinKP_cc2h1, (struct CoinTable *)&g_mgCoinRB[0], (struct CoinTable *)&g_mgCoinRB[1], (struct CoinTable *)&g_mgCoinRB[2], (struct CoinTable *)&g_mgCoinRB[3], (struct CoinTable *)&g_mgCoinRB[4], (struct CoinTable *)&g_mgCoinRB[5], (struct CoinTable *)&g_mgCoinYI[0], (struct CoinTable *)&g_mgCoinYI[1], (struct CoinTable *)&g_mgCoinYI[2], (struct CoinTable *)&g_mgCoinYI[3], (struct CoinTable *)&g_mgCoinYI[4], (struct CoinTable *)&g_mgCoinYI[5], (struct CoinTable *)&g_mgCoinDN[0], (struct CoinTable *)&g_mgCoinDN[1], (struct CoinTable *)&g_mgCoinDN[2], (struct CoinTable *)&g_mgCoinDN[3], (struct CoinTable *)&g_mgCoinDN[4], (struct CoinTable *)&g_mgCoinDN[5] };
 const float * g_miniGameCourseData[8][3][2] = { (const float *)&g_mgCourseMR_cc0h0, (const float *)&g_mgCourseMR_cc0h1, (const float *)&g_mgCourseMR_cc1h0, (const float *)&g_mgCourseMR_cc1h1, (const float *)&g_mgCourseMR_cc2h0, (const float *)&g_mgCourseMR_cc2h1, (const float *)&g_mgCourseDK[0], (const float *)&g_mgCourseDK[1], (const float *)&g_mgCourseDK[2], (const float *)&g_mgCourseDK[3], (const float *)&g_mgCourseDK[4], (const float *)&g_mgCourseDK[5], 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, (const float *)&g_mgCourseKP_cc0h0, (const float *)&g_mgCourseKP_cc0h1, (const float *)&g_mgCourseKP_cc1h0, (const float *)&g_mgCourseKP_cc1h1, (const float *)&g_mgCourseKP_cc2h0, (const float *)&g_mgCourseKP_cc2h1, (const float *)&g_mgCourseRB_cc0h0, (const float *)&g_mgCourseRB_cc0h1, (const float *)&g_mgCourseRB_cc1h0, (const float *)&g_mgCourseRB_cc1h1, (const float *)&g_mgCourseRB_cc2h0, (const float *)&g_mgCourseRB_cc2h1, (const float *)&g_mgCourseYI[0], (const float *)&g_mgCourseYI[1], (const float *)&g_mgCourseYI[2], (const float *)&g_mgCourseYI[3], (const float *)&g_mgCourseYI[4], (const float *)&g_mgCourseYI[5], (const float *)&g_mgCourseDN[0], (const float *)&g_mgCourseDN[1], (const float *)&g_mgCourseDN[2], (const float *)&g_mgCourseDN[3], (const float *)&g_mgCourseDN[4], (const float *)&g_mgCourseDN[5] };
 /* Cup-to-course helpers for the NokoNoko challenge coin tables. MiniGame

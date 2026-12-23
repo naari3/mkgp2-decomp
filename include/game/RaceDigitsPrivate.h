@@ -40,13 +40,7 @@ struct DigitPanel {
     void SetPos(const DigitPosition &v) { float a=v.x; float b=v.y; position.x=a; position.y=b; }
     void Update();
 };
-struct DigitOwner {
-    DigitPanel *p;
-    DigitOwner() : p(0) {}
-    DigitOwner(DigitPanel *q) : p(q) {}
-    ~DigitOwner() throw() { delete p; }
-    void Reset(DigitPanel *q) throw() { if(p!=q) { delete p; p=q; } }
-};
+typedef std::auto_ptr<DigitPanel> DigitOwner;
 struct DigitNode { DigitNode *prev,*next; int value; };
 struct DigitIter { DigitNode *node; DigitIter() {} DigitIter(DigitNode *p):node(p) {} };
 struct DigitListBase {

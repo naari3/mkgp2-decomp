@@ -17,10 +17,10 @@ extern "C" {
 
 /* .data: the item list of each item variant (Items.cpp reads them), and
  * the header schema of the packed card record. */
-int *g_variantItemTables[6] = {
-    (int *)kVariantItems0, (int *)kVariantItems1,
-    (int *)kVariantItems2, (int *)kVariantItems3,
-    (int *)kVariantItems4, (int *)kVariantItems5,
+const int *g_variantItemTables[6] = {
+    kVariantItems0, kVariantItems1,
+    kVariantItems2, kVariantItems3,
+    kVariantItems4, kVariantItems5,
 };
 struct BitpackEntry g_cardHeaderFields[3] = {
     { "APP-CODE", 8, 3, 0 },

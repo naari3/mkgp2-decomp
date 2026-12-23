@@ -98,6 +98,19 @@ def text_functions(data: bytes, en: str, shdrs, symtab_idx: int, text_idx: Optio
 # names, and its offsets must not be matched against the target's.
 LOCAL_FUNCS: set = set()
 
+_SDATA2_NAMES: set = set()
+
+
+def sdata2_names() -> set:
+    """Names symbols.txt places in .sdata2."""
+    if not _SDATA2_NAMES:
+        syms = Path(__file__).resolve().parent.parent / "config" / "GNLJ82" / "symbols.txt"
+        for line in syms.read_text().splitlines():
+            m = re.match(r"(\S+) = \.sdata2:", line)
+            if m:
+                _SDATA2_NAMES.add(m.group(1))
+    return _SDATA2_NAMES
+
 
 def func_relative(funcs: List[Tuple[int, int, str]], r_off: int) -> Optional[Tuple[str, int]]:
     for value, size, name in funcs:
@@ -282,6 +295,14 @@ def post_process(in_path: Path, out_path: Path, target_path: Path) -> bool:
         if rel is not None and rel[0] in LOCAL_FUNCS and ("#func", rel[0]) not in target_relocs:
             continue
         expected = target_relocs.get(r_off) if primary else None
+        if (expected is not None and rel is not None
+                and ("#func", rel[0]) not in target_relocs
+                and expected not in sdata2_names()):
+            # matched by raw offset inside a function the target does not
+            # have (an uncalled global the link strips, such as
+            # clEzTopForText's constructor): the offset hit an unrelated
+            # load, e.g. a .sbss variable, so it says nothing
+            expected = None
         if rel is not None and ("#func", rel[0]) in target_relocs:
             # the target has this function: match by position in it only
             expected = target_relocs.get(rel)  # type: ignore[arg-type]

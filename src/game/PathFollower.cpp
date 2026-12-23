@@ -18,21 +18,21 @@ void PathFollower::RequestPath(int value) {
 }
 
 int PathFollower::FindNearestWaypoint(float x, float y, float z, float maxDist) {
-    return Waypoint_FindNearest(this->cursor.p, 0, x, y, z, maxDist);
+    return Waypoint_FindNearest(this->cursor.get(), 0, x, y, z, maxDist);
 }
 
 Waypoint * PathFollower::GetWaypointAhead(int offset) {
-    FollowerCursor *path = this->cursor.p;
+    FollowerCursor *path = this->cursor.get();
     int total = Path_GetTotalCount(path);
     return Path_GetWaypointPtr(path, (offset + Path_GetTotalCount(path)) % total);
 }
 
 FollowerCursor * PathFollower::GetCursor() {
-    return this->cursor.p;
+    return this->cursor.get();
 }
 
 int PathFollower::GetWaypointIndex() const {
-    return Path_GetCurrentIndex(this->cursor.p);
+    return Path_GetCurrentIndex(this->cursor.get());
 }
 
 int PathFollower::GetPath() {
@@ -40,11 +40,11 @@ int PathFollower::GetPath() {
 }
 
 void PathFollower::SetWaypointIndex(int index) {
-    PathCursor_SetIndex(this->cursor.p, index);
+    PathCursor_SetIndex(this->cursor.get(), index);
 }
 
 void PathFollower::AdvanceWaypoint() {
-    Waypoint_Advance(this->cursor.p);
+    Waypoint_Advance(this->cursor.get());
 }
 extern "C" {
 extern int g_gameMode, g_totalLaps;
@@ -58,15 +58,15 @@ int PathRule_GetPath(int);
 static inline void ResetFollower(PathFollower *self)
 {
     void *data = PathData_GetByContext(PathFollower_EnsureGlobalAlloc(), self->path);
-    if (self->cursor.p) {
-        PathCursor_ResetToPath(self->cursor.p, data);
+    if (self->cursor.get()) {
+        PathCursor_ResetToPath(self->cursor.get(), data);
     } else {
-        self->cursor.Assign(new FollowerCursor(data));
+        self->cursor.reset(new FollowerCursor(data));
     }
     Vec3 position;
     Mtx44_GetTranslation_RowMajor(&position, KartDriver_GetKartRootMtx(self->driver));
-    FollowerLocate(self->cursor.p, &position);
-    Waypoint_Advance(self->cursor.p);
+    FollowerLocate(self->cursor.get(), &position);
+    Waypoint_Advance(self->cursor.get());
 }
 
 void PathFollower::Update() {
@@ -182,15 +182,15 @@ PathFollower::PathFollower(KartDriver *owner, int id)
     selection = driver->rank;
     path = PathVariant_Select(selection);
     void *data = PathData_GetByContext(PathFollower_EnsureGlobalAlloc(), path);
-    if (cursor.p) {
-        PathCursor_ResetToPath(cursor.p, data);
+    if (cursor.get()) {
+        PathCursor_ResetToPath(cursor.get(), data);
     } else {
-        cursor.Assign(new FollowerCursor(data));
+        cursor.reset(new FollowerCursor(data));
     }
     Vec3 position;
     Mtx44_GetTranslation_RowMajor(&position, KartDriver_GetKartRootMtx(driver));
-    FollowerLocate(cursor.p, &position);
-    Waypoint_Advance(cursor.p);
+    FollowerLocate(cursor.get(), &position);
+    Waypoint_Advance(cursor.get());
     mode = -1;
     cooldown = 0;
     requested = -1;
