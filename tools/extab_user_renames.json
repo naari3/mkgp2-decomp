@@ -4632,6 +4632,7 @@
     "@2187": "@etb_8000CB98",
     "@2188": "@eti_80024ADC",
     "__ct__16KartAudioChannelFiUcUciPf": "KartAudioChannel_Init",
+    "__ct__7KPRivalFiPv": "__ct__11KartPreviewFiPv",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -10977,7 +10978,6 @@
   },
   "src/game/KartPreviewObj.cpp": {
     "#preserve_comment": "1",
-    "__ct__11KartPreviewFiPv": "__ct__7KPRivalFiPv",
     "__dt__11KartPreviewFv": "KartPreview_dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "@174": "@etb_8000C690",
