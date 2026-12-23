@@ -8017,6 +8017,12 @@ changes main.dol or does not compile:
 
 To retry one: `rmlocal`-style removal of the declaration, a clean build
 (`rm -rf build/GNLJ82/src`), and `python3 -I tools/host_check.py`.
+- tools/gx_enum_apply.py (12-23, lane 2) writes GX enum names for literal
+  or cast-literal arguments of GX calls (types from the prototypes in
+  include/dolphin/gx, names from GXEnum.h; GXSetVtxAttrFmt's count and type
+  names follow the attribute). Used on CardCreate_Page. DrawNamCamImage.c
+  was left as is: the mkgp2-pc patch rewrites those GX lines and two hunks
+  stop applying. Compare the patch's dry run before taking a file.
 
 ## Static inline copies of an extern function are not needed (sysdolphin, 12-23)
 
