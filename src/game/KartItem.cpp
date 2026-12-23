@@ -259,16 +259,16 @@ int AnimState_UpdateEquipped(KartDriver *kart)
             Vec3 pos;
             Vec3 dir;
 
-            if (kart->currentItemId == 0x6C) {
+            if (kart->currentItemId == ITEM_BANANA_HOU_2) {
                 id = 0x35;
                 alias = 0x35;
-            } else if (kart->currentItemId == 0x6D) {
+            } else if (kart->currentItemId == ITEM_DOKU_BANANA_HOU_2) {
                 id = 0x36;
                 alias = 0x36;
-            } else if (kart->currentItemId == 0x6E) {
+            } else if (kart->currentItemId == ITEM_KINOKO_HOU_2) {
                 id = 0x49;
                 alias = 0x49;
-            } else if (kart->currentItemId == 0x6F) {
+            } else if (kart->currentItemId == ITEM_KILLER_2) {
                 id = 0x70;
                 alias = 0x70;
             }
@@ -515,7 +515,7 @@ int KartItem_TickEffectStage_b(KartDriver *kart)
     kart->stageTimer = kart->stageTimer + kart->dt;
     if (kart->stageTimer >= 13.0f && kart->stageArmed == 1) {
         kart->stageArmed = 0;
-        if (kart->currentItemId == 4 || kart->currentItemId == 5) {
+        if (kart->currentItemId == ITEM_PIKOPIKO_HAMMER || kart->currentItemId == ITEM_PIKOPIKO_HAMMER_W) {
             float *mtx;
             Vec3f pos;
 
@@ -1147,40 +1147,40 @@ throwBack = 0;
 }
 if (throwBack == 1) {
 kart->itemKind = -1;
-} else if (kart->currentItemId == 0x6C) {
+} else if (kart->currentItemId == ITEM_BANANA_HOU_2) {
 kart->itemKind = 6;
-} else if (kart->currentItemId == 0x6D) {
+} else if (kart->currentItemId == ITEM_DOKU_BANANA_HOU_2) {
 kart->itemKind = 6;
-} else if (kart->currentItemId == 0x6E) {
+} else if (kart->currentItemId == ITEM_KINOKO_HOU_2) {
 kart->itemKind = 6;
 } else {
 kart->itemKind = data->equipEffect;
 }
-if (kart->currentItemId == 0xB) {
+if (kart->currentItemId == ITEM_BIYOYON_PUNCH) {
 SetAnimState(kart, 0x2D, (int)data, 0, 1.0f, 0.1f, 0.1f, 95.0f);
-} else if (kart->currentItemId == 0xD) {
+} else if (kart->currentItemId == ITEM_NINNIKU) {
 SetAnimState(kart, 0x2E, (int)data, 0, 1.0f, 0.1f, 0.1f, 25.0f);
-} else if (kart->currentItemId == 0x51) {
+} else if (kart->currentItemId == ITEM_ONARA) {
 SetAnimState(kart, 0x2F, (int)data, 0, 1.0f, 0.1f, 0.1f, 25.0f);
-} else if (kart->currentItemId == 0x15) {
+} else if (kart->currentItemId == ITEM_PRINCESS_DRINK) {
 SetAnimState(kart, 0x2D, (int)data, 0, 1.0f, 0.1f, 0.1f, 25.0f);
-} else if (kart->currentItemId == 0x14) {
+} else if (kart->currentItemId == ITEM_NIKU) {
 SetAnimState(kart, 0x2D, (int)data, 0, 1.0f, 0.1f, 0.1f, 25.0f);
-} else if (kart->currentItemId == 0x6F) {
+} else if (kart->currentItemId == ITEM_KILLER_2) {
 SetAnimState(kart, 0x2E, (int)data, 0, 1.0f, 0.1f, 0.1f, 50.0f);
-} else if (kart->currentItemId == 0x12) {
+} else if (kart->currentItemId == ITEM_HONOO_NO_MOTO) {
 SetAnimState(kart, 0x2F, (int)data, 0, 1.0f, 0.1f, 0.1f, 85.0f);
-} else if (kart->currentItemId == 0x13) {
+} else if (kart->currentItemId == ITEM_OISII_BANANA) {
 SetAnimState(kart, 0x2F, (int)data, 0, 1.0f, 0.1f, 0.1f, 25.0f);
-} else if (kart->currentItemId == 0x2A) {
+} else if (kart->currentItemId == ITEM_CONGA) {
 SetAnimState(kart, 0x30, (int)data, 0, 1.0f, 0.1f, 0.1f, 215.0f);
-} else if (kart->currentItemId == 0xF) {
+} else if (kart->currentItemId == ITEM_MONSTER_ESA) {
 SetAnimState(kart, 0x2D, (int)data, 0, 1.0f, 0.1f, 0.1f, 25.0f);
-} else if (kart->currentItemId == 0x7A) {
+} else if (kart->currentItemId == ITEM_BERO) {
 SetAnimState(kart, 0x2D, (int)data, 0, 1.0f, 0.1f, 0.1f, 95.0f);
 } else if (throwBack == 1) {
 SetAnimState(kart, 0x1C, (int)data, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
-} else if (kart->currentItemId == 0x37) {
+} else if (kart->currentItemId == ITEM_TARU) {
 SetAnimState(kart, 0x2D, (int)data, 0, 1.0f, 0.1f, 0.1f, 25.0f);
 } else if (data->category == 5) {
 SetAnimState(kart, 0x17, (int)data, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
@@ -1199,7 +1199,7 @@ SetAnimState(kart, 0x27, (int)data, 0, g_kartAnimUseCat09Speed, g_kartAnimUseCat
 } else {
 SetAnimState(kart, 0x17, (int)data, 0, g_kartAnimUseItemSpeed, g_kartAnimUseItemBlendIn, g_kartAnimUseItemBlendOut, g_kartAnimUseItemWeight);
 }
-if (kart->currentItemId == 0x2C) {
+if (kart->currentItemId == ITEM_KLAXON) {
 if (kart->starLocked == 1) {
 kart->starLocked = 0;
 kart->starTime = 60.0f;
@@ -1208,46 +1208,46 @@ kart->itemResult = 0x2716;
 } else {
 kart->hitDir = 0;
 }
-if (kart->currentItemId == 0x1) {
+if (kart->currentItemId == ITEM_HAMMER_L) {
 kart->itemResult = 20;
-} else if (kart->currentItemId == 0x2) {
+} else if (kart->currentItemId == ITEM_HAMMER_M) {
 kart->itemResult = 20;
-} else if (kart->currentItemId == 0x3) {
+} else if (kart->currentItemId == ITEM_KINOKO_HAMMER) {
 kart->itemResult = 20;
-} else if (kart->currentItemId == 0x4) {
+} else if (kart->currentItemId == ITEM_PIKOPIKO_HAMMER) {
 kart->itemResult = 20;
-} else if (kart->currentItemId == 0x5) {
+} else if (kart->currentItemId == ITEM_PIKOPIKO_HAMMER_W) {
 kart->itemResult = 20;
-} else if (kart->currentItemId == 0x6) {
+} else if (kart->currentItemId == ITEM_10T_HAMMER) {
 kart->itemResult = 20;
-} else if (kart->currentItemId == 0x7) {
+} else if (kart->currentItemId == ITEM_MONSTER_HAMMER) {
 kart->itemResult = 20;
-} else if (kart->currentItemId == 0x9) {
+} else if (kart->currentItemId == ITEM_HARISEN) {
 kart->itemResult = 20;
-} else if (kart->currentItemId == 0xB) {
+} else if (kart->currentItemId == ITEM_BIYOYON_PUNCH) {
 kart->itemResult = 20;
-} else if (kart->currentItemId == 0x7A) {
+} else if (kart->currentItemId == ITEM_BERO) {
 kart->itemResult = 20;
-} else if (kart->currentItemId == 0x8) {
+} else if (kart->currentItemId == ITEM_DENGEKI_STICK) {
 kart->itemResult = 20;
-} else if (kart->currentItemId == 0xA) {
+} else if (kart->currentItemId == ITEM_FRYING_PAN) {
 kart->itemResult = 20;
-} else if (kart->currentItemId == 0x2A) {
+} else if (kart->currentItemId == ITEM_CONGA) {
 kart->itemResult = 2;
-} else if (kart->currentItemId == 0x12) {
+} else if (kart->currentItemId == ITEM_HONOO_NO_MOTO) {
 kart->itemResult = 3;
-} else if (kart->currentItemId == 0x8F) {
+} else if (kart->currentItemId == ITEM_DODEKA_ENPITU) {
 kart->itemResult = 10;
-} else if (kart->currentItemId == 0x89) {
+} else if (kart->currentItemId == ITEM_SPANNER) {
 kart->itemResult = 10;
 }
 kart->spinAngle = 0.0f;
-if (kart->currentItemId == 0x6F) {
+if (kart->currentItemId == ITEM_KILLER_2) {
 kart->spinFrame = 0;
 } else {
 kart->spinFrame = -1;
 }
-if (kart->currentItemId == 8) {
+if (kart->currentItemId == ITEM_DENGEKI_STICK) {
 kart->seSlots[kart->currentISESlot]->StopEffect(1, 1);
 }
 if (data->category == 9) {
@@ -1261,13 +1261,13 @@ kart->throwBack = 1;
 } else {
 kart->throwBack = 0;
 }
-if (kart->currentItemId == 0x54) {
+if (kart->currentItemId == ITEM_MAGIC_HAND) {
 kart->noItems = 1;
-} else if (kart->currentItemId == 0x42) {
+} else if (kart->currentItemId == ITEM_HEART) {
 kart->noItems = 1;
-} else if (kart->currentItemId == 0x1A) {
+} else if (kart->currentItemId == ITEM_KYUUSYUU_KINOKO) {
 kart->noItems = 1;
-} else if (kart->currentItemId == 0x23) {
+} else if (kart->currentItemId == ITEM_HANSYA_SHIELD) {
 kart->noItems = 1;
 } else {
 kart->noItems = 0;
@@ -1359,16 +1359,16 @@ kart->a2BC = (-1.0f);
 kart->chargeIconPending = 0;
 kart->seSlots[slot]->Init(kart, kart->slot, kart->contextSlot, item);
 SetAnimState(kart, 1, 0, 1, g_kartAnimHoldShellSpeed, g_kartAnimHoldShellBlendIn, g_kartAnimHoldShellBlendOut, g_kartAnimHoldShellWeight);
-if (kart->chara == 2 && kart->currentItemId == 0x51) {
+if (kart->chara == 2 && kart->currentItemId == ITEM_ONARA) {
 kart->hitDir = 3;
 kart->face = 0;
-} else if (kart->chara == 2 && kart->currentItemId == 0x75) {
+} else if (kart->chara == 2 && kart->currentItemId == ITEM_HANAKUSO_BAKUDAN) {
 kart->hitDir = 4;
 kart->face = 2;
-} else if (kart->chara == 6 && kart->currentItemId == 0x34) {
+} else if (kart->chara == 6 && kart->currentItemId == ITEM_JUMBO_BANANA) {
 kart->hitDir = 3;
 kart->face = 1;
-} else if (kart->chara == 7 && kart->currentItemId == 0x7A) {
+} else if (kart->chara == 7 && kart->currentItemId == ITEM_BERO) {
 kart->hitDir = 3;
 kart->face = 0;
 } else if (ItemClass_LookupBounded(kart->currentItemId)->throwType == 0) {
@@ -1379,13 +1379,13 @@ kart->hitDir = 2;
 kart->face = 0;
 }
 if (GetItemKind(kart->currentItemId) == 9) {
-if (kart->currentItemId == 0x6C) {
+if (kart->currentItemId == ITEM_BANANA_HOU_2) {
 JObj_SetExpressionByIndex(kart, 0);
-} else if (kart->currentItemId == 0x6D) {
+} else if (kart->currentItemId == ITEM_DOKU_BANANA_HOU_2) {
 JObj_SetExpressionByIndex(kart, 1);
-} else if (kart->currentItemId == 0x6E) {
+} else if (kart->currentItemId == ITEM_KINOKO_HOU_2) {
 JObj_SetExpressionByIndex(kart, 2);
-} else if (kart->currentItemId == 0x6F) {
+} else if (kart->currentItemId == ITEM_KILLER_2) {
 JObj_SetExpressionByIndex(kart, 3);
 }
 kart->showAccessory = 1;
@@ -1398,13 +1398,13 @@ kart->fAllDisp->active = 1;
 if (GetItemKind(kart->currentItemId) == 7) {
 kart->fAllDisp->active = 1;
 }
-if (kart->currentItemId == 0x6F) {
+if (kart->currentItemId == ITEM_KILLER_2) {
 kart->fAllDisp->active = 1;
 }
 }
 if (kart->mslDisp != 0) {
 if ((GetItemKind(kart->currentItemId) == 5 || GetItemKind(kart->currentItemId) == 9) &&
-kart->currentItemId != 0x6F && (signed char)effect == -1) {
+kart->currentItemId != ITEM_KILLER_2 && (signed char)effect == -1) {
 kart->mslDisp->active = 1;
 }
 }
@@ -1545,7 +1545,7 @@ return 0;
 if (kart->wallHitTimer != 0) {
 return 0;
 }
-if (kart->currentItemId == 0x51) {
+if (kart->currentItemId == ITEM_ONARA) {
 return 0;
 }
 if (kart->hitDir == 0) {
@@ -1568,7 +1568,7 @@ return 0;
 if (kart->wallHitTimer != 0) {
 return 0;
 }
-if (kart->currentItemId == 0x51) {
+if (kart->currentItemId == ITEM_ONARA) {
 return 0;
 }
 if (kart->hitDir == 0) {
@@ -1634,7 +1634,7 @@ return 0;
 if (self->currentState != 0) {
 return 0;
 }
-if (self->currentItemId == 0x51) {
+if (self->currentItemId == ITEM_ONARA) {
 return 0;
 }
 SetAnimState(self, 0x16, 0, 1, g_kartAnimHitFrontSpeed, g_kartAnimHitFrontBlendIn, g_kartAnimHitFrontBlendOut, g_kartAnimHitFrontWeight);
@@ -1647,7 +1647,7 @@ return 0;
 if (self->currentState != 0) {
 return 0;
 }
-if (self->currentItemId == 0x51) {
+if (self->currentItemId == ITEM_ONARA) {
 return 0;
 }
 SetAnimState(self, 0x15, 0, 1, g_kartAnimHitSideSpeed, g_kartAnimHitSideBlendIn, g_kartAnimHitSideBlendOut, g_kartAnimHitSideWeight);
@@ -1657,7 +1657,7 @@ int KartReaction_Rear(KartDriver *self) {
 if (self->animLoop == 0) {
 return 0;
 }
-if (self->currentItemId == 0x51) {
+if (self->currentItemId == ITEM_ONARA) {
 return 0;
 }
 SetAnimState(self, 0x14, 0, 1, g_kartAnimFireballHitSpeed, g_kartAnimFireballHitBlendIn, g_kartAnimFireballHitBlendOut, g_kartAnimFireballHitWeight);
@@ -2437,9 +2437,9 @@ SetJointY(obj->body, steering);
 if (obj->model && obj->driver && obj->tireFX) obj->tireFX->AddSpinBoth(spin);
 KartDriver_SetEulerY_4Joints_LastMirrored_p27(obj, 0.6f * obj->steering);
 signed char itemType = ItemClass_LookupBounded(obj->currentItemId)->equipEffect;
-if (obj->currentItemId == 0x6C) itemType = 6;
-else if (obj->currentItemId == 0x6D) itemType = 6;
-else if (obj->currentItemId == 0x6E) itemType = 6;
+if (obj->currentItemId == ITEM_BANANA_HOU_2) itemType = 6;
+else if (obj->currentItemId == ITEM_DOKU_BANANA_HOU_2) itemType = 6;
+else if (obj->currentItemId == ITEM_KINOKO_HOU_2) itemType = 6;
 if (obj->effectState) ItemEffectMgr_TickPickLowestTimer(obj->effectState);
 if (obj->currentItemId >= 0 && itemType == 6 && obj->effectState) {
 if (!ItemEffectMgr_GetPickedSlot(obj->effectState)) {
@@ -2457,18 +2457,18 @@ obj->homingMarker->Start();
 }
 }
 if (obj->throwBack == 1) RenderObj_CleanupItem((KartDriver *)obj, (void *)6);
-else if (obj->currentItemId == 0x2C) ItemHandler_Star((KartDriver *)obj, (void *)arg);
-else if (obj->currentState == 0x2D && obj->currentItemId == 0xB) ItemHandler_Shell((KartDriver *)obj);
-else if (obj->currentState == 0x2E && obj->currentItemId == 0xD) RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
-else if (obj->currentState == 0x2F && obj->currentItemId == 0x51) RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
-else if (obj->currentState == 0x2D && obj->currentItemId == 0x15) RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
-else if (obj->currentState == 0x2D && obj->currentItemId == 0x14) RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
-else if (obj->currentState == 0x2F && obj->currentItemId == 0x12) KartItem_TickTrailingFx((KartDriver *)obj);
-else if (obj->currentState == 0x2D && obj->currentItemId == 0x37) RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
-else if (obj->currentState == 0x2F && obj->currentItemId == 0x13) RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
-else if (obj->currentState == 0x30 && obj->currentItemId == 0x2A) KartItem_TickStunStateMachine((KartDriver *)obj);
-else if (obj->currentState == 0x2D && obj->currentItemId == 0xF) RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
-else if (obj->currentState == 0x2D && obj->currentItemId == 0x7A) KartItem_TickEffectStage_a((KartDriver *)obj);
+else if (obj->currentItemId == ITEM_KLAXON) ItemHandler_Star((KartDriver *)obj, (void *)arg);
+else if (obj->currentState == 0x2D && obj->currentItemId == ITEM_BIYOYON_PUNCH) ItemHandler_Shell((KartDriver *)obj);
+else if (obj->currentState == 0x2E && obj->currentItemId == ITEM_NINNIKU) RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
+else if (obj->currentState == 0x2F && obj->currentItemId == ITEM_ONARA) RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
+else if (obj->currentState == 0x2D && obj->currentItemId == ITEM_PRINCESS_DRINK) RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
+else if (obj->currentState == 0x2D && obj->currentItemId == ITEM_NIKU) RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
+else if (obj->currentState == 0x2F && obj->currentItemId == ITEM_HONOO_NO_MOTO) KartItem_TickTrailingFx((KartDriver *)obj);
+else if (obj->currentState == 0x2D && obj->currentItemId == ITEM_TARU) RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
+else if (obj->currentState == 0x2F && obj->currentItemId == ITEM_OISII_BANANA) RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
+else if (obj->currentState == 0x30 && obj->currentItemId == ITEM_CONGA) KartItem_TickStunStateMachine((KartDriver *)obj);
+else if (obj->currentState == 0x2D && obj->currentItemId == ITEM_MONSTER_ESA) RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
+else if (obj->currentState == 0x2D && obj->currentItemId == ITEM_BERO) KartItem_TickEffectStage_a((KartDriver *)obj);
 else if (obj->currentState == 0x17) RenderObj_CleanupItem((KartDriver *)obj, (void *)5);
 else if (obj->currentState == 0x1C) RenderObj_CleanupItem((KartDriver *)obj, (void *)6);
 else if (obj->currentState == 0x26) RenderObj_CleanupItem((KartDriver *)obj, (void *)3);
@@ -2700,7 +2700,7 @@ static inline void BlendRoots(KartDriver *self, HSD_JObj *to) {
 int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int a8,int mode) {
     VoiceSystem_BindKartDriver(slot,id,characterId,this);
     int special=-1;
-    if (g_cupId==CUP_RB_CHALLENGE && id==6) { characterId=0; special=(g_roundIndex>=4) ? 1 : 0; }
+    if (g_cupId==CUP_RB_CHALLENGE && id==6) { characterId=CHARA_MARIO; special=(g_roundIndex>=4) ? 1 : 0; }
     int heap=HeapStats_DumpForTag("driver",0);
     KartModelFiles *model; CharacterEntry *character;
     if (special>=0) {
