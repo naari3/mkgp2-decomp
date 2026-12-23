@@ -218,6 +218,11 @@ SpritePairOwner_SetFrontPos	SetFrontPos__15SpritePairOwnerFff
 SpritePairOwner_Draw	Draw__15SpritePairOwnerFv
 SpritePairOwner_FadeOut	FadeOut__15SpritePairOwnerFv
 SpritePairOwner_FadeIn	FadeIn__15SpritePairOwnerFv
+ModelHandle_SetInstance	SetInstance__11ModelHandleFP10clNormal3D
+ModelHandle_DecRefcountToZero	DecRefcountToZero__11ModelHandleFv
+ModelHandle_IncRefcount	IncRefcount__11ModelHandleFv
+ModelHandle_GetInstance	GetInstance__11ModelHandleFv
+ModelHandle_GetArchive	GetArchive__11ModelHandleFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
