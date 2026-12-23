@@ -3,8 +3,11 @@
  * per-frame update, the result overlays, the display setters, the
  * constructor and destructor, and the scene list lookups.
  *
- * The manager owns a FlowSceneList at +0x00 and 23 HUD part slots at +0x10.
+ * The manager owns a clCTaskManager at +0x00 and 23 HUD part slots at +0x10.
+ * The task list members this unit uses are generated here; Find and Contains
+ * (FlowSceneList_Find / FlowSceneList_Contains) are kept from this unit.
  */
+#define CLCTASKMANAGER_MEMBERS
 
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/GameIds.h"
@@ -55,11 +58,6 @@ static inline clCoinDisp *AsCoinDisp(void *p) { return dynamic_cast<clCoinDisp *
 static inline clMrrDisp2 *AsMrrDisp2(void *p) { return dynamic_cast<clMrrDisp2 *>((clCDispInterface *)p); }
 static inline clCrsDisp *AsCrsDisp(void *p) { return dynamic_cast<clCrsDisp *>((clCDispInterface *)p); }
 
-extern "C" {
-bool FlowSceneList_Contains(FlowSceneList *list, unsigned int id);
-clMnTaskInterface *FlowSceneList_Find(FlowSceneList *list, unsigned int id);
-void TaskList_Add(FlowSceneList *list, void *task, int mode);
-}
 
 /* ---- was src/game/HudManager.cpp ---- */
 
@@ -163,7 +161,7 @@ void HudManager::DrawMasked(unsigned int mask) {
     }
     SpriteHandle_DrawLayerMask(flags);
     if (mask & 0x10000) {
-        clMnTaskInterface *t = FlowSceneList_Find(list.get(), 0x10);
+        clCTaskInterface *t = list->Find(0x10);
         if (t && t->CanDraw()) {
             t->Draw();
             switch (style) {
@@ -210,14 +208,13 @@ void HudManager::DrawAll() {
 
 extern "C" {
 
-void *clStartGo_Create(int layer, int id);
-void *clStartNum_Create(int kind, int layer, int id);
-void *clRaceCountNum_Create(int kind, int layer, int id);
+clCTaskInterface *clStartGo_Create(int layer, int id);
+clCTaskInterface *clStartNum_Create(int kind, int layer, int id);
+clCTaskInterface *clRaceCountNum_Create(int kind, int layer, int id);
 }
 
 void HudManager::FrameUpdate()
 {
-    FlowSceneList *list;
     int i;
     float next;
 
@@ -230,11 +227,9 @@ void HudManager::FrameUpdate()
     if (this->phase == g_countdownPhase) {
         int id = this->phase + 50;
         if (g_countdownPhase == 0) {
-            list = this->list.get();
-            TaskList_Add(list, clStartGo_Create(4, id), 0);
+            this->list->Add(clStartGo_Create(4, id), 0);
         } else {
-            list = this->list.get();
-            TaskList_Add(list, clStartNum_Create(this->phase, 4, id), 0);
+            this->list->Add(clStartNum_Create(this->phase, 4, id), 0);
         }
         this->phase--;
     }
@@ -243,8 +238,7 @@ void HudManager::FrameUpdate()
         next = this->warnSecond + 1;
         if (this->timeLeft <= next && next > 1.0f) {
             if (!g_raceEnded) {
-                list = this->list.get();
-                TaskList_Add(list, clRaceCountNum_Create(this->warnSecond, 4, this->warnSecond + 60), 0);
+                this->list->Add(clRaceCountNum_Create(this->warnSecond, 4, this->warnSecond + 60), 0);
                 this->warnSecond--;
             }
             if (SoundMgr_IsActive(3) == 1) {
@@ -339,27 +333,27 @@ void clRaceCountNum_Unload(void);
 }
 
 void HudManager::ShowTimeUp() {
-    if (!FlowSceneList_Contains(this->list.get(), 0x13)) {
-        FlowSceneList *list = this->list.get();
-        TaskList_Add(list, clTimeupDisp::Create(4, 0x13), 0);
+    if (!this->list->Contains(0x13)) {
+        clCTaskManager *tasks = this->list.get();
+        tasks->Add(clTimeupDisp::Create(4, 0x13), 0);
     }
 }
 
 bool HudManager::ResultOverlayDone() const {
-    return !FlowSceneList_Contains(this->list.get(), 0x10);
+    return !this->list->Contains(0x10);
 }
 
 void HudManager::ShowChallengeResult(unsigned char active, int unused, int mode) {
-    if (!FlowSceneList_Contains(this->list.get(), 0x10)) {
-        FlowSceneList *list = this->list.get();
-        TaskList_Add(list, new clCSResultChallenge(5, active, mode, 0x10), 0);
+    if (!this->list->Contains(0x10)) {
+        clCTaskManager *tasks = this->list.get();
+        tasks->Add(new clCSResultChallenge(5, active, mode, 0x10), 0);
         this->style = 2;
         this->HideAll();
     }
 }
 
 void HudManager::ShowFinish() {
-    if (!FlowSceneList_Contains(this->list.get(), 0x10)) {
+    if (!this->list->Contains(0x10)) {
         if (g_gameMode != GAMEMODE_VS) {
             clStartNum_Unload();
             clStartGo_Unload();
@@ -367,12 +361,12 @@ void HudManager::ShowFinish() {
             clTimeupDisp::Unload();
         }
         if (g_gameMode == GAMEMODE_TA) {
-            FlowSceneList *list = this->list.get();
-            TaskList_Add(list, new clCSResultTA(5, 0x10), 0);
+            clCTaskManager *tasks = this->list.get();
+            tasks->Add(new clCSResultTA(5, 0x10), 0);
             this->style = 1;
         } else {
-            FlowSceneList *list = this->list.get();
-            TaskList_Add(list, new clCSResultGP(5, 0x10), 0);
+            clCTaskManager *tasks = this->list.get();
+            tasks->Add(new clCSResultGP(5, 0x10), 0);
             this->style = 0;
         }
         this->HideAll();
@@ -383,10 +377,8 @@ void HudManager::ShowFinish() {
 /* HudManager: the final-lap banner hook. Only the scene-list lookup is
  * left (the callers set g_finalLapBannerShown themselves). */
 
-extern "C" {
 void HudManager::ShowFinalLap() {
-    FlowSceneList_Contains(this->list.get(), 0xF);
-}
+    this->list->Contains(0xF);
 }
 
 /* ---- was src/game/HudManagerDisp.cpp ---- */
@@ -481,7 +473,6 @@ void HudManager::SetCurrentLap(int currentLap) {
 
 extern "C" {
 void SetValue__9clTimDispFf(void *gauge, float v);
-void TaskListBase_KillAll(FlowSceneList *list);
 }
 
 void HudManager::SetSpeed(float v) {
@@ -507,8 +498,8 @@ void HudManager::SetSpeed(float v) {
 }
 
 HudManager::~HudManager() {
-    if (list->entries.count > 0) {
-        TaskListBase_KillAll(list.get());
+    if (list->Count() > 0) {
+        list->KillAll();
     }
     for (int i = 22; i >= 0; i--) {
         if (parts[i]) {
@@ -520,8 +511,6 @@ HudManager::~HudManager() {
 }
 
 /* ---- was src/game/HUD_Init.c ---- */
-/* Constructor-only observed lifetime views; no complete HUD class claimed.
- * Nontrivial owner and new expression generate the original cleanup actions. */
 extern "C" {
 #include "game/clItemBoxManager.h"
 void *memset(void *destination, int value, unsigned long size);
@@ -537,45 +526,17 @@ void clStartNum_Load(void);
 void clStartGo_Load(void);
 }
 
-struct HUDListBase {
-    virtual void key();
-    unsigned int list[3];
-    HUDListBase() { DoublyLinkedList_Init(list); }
-};
-struct HUDList : HUDListBase {
-    virtual void key();
-    HUDList() {}
-};
-struct HUDListOwner {
-    HUDList *pointer;
-    HUDListOwner(HUDList *p) : pointer(p) {}
-    ~HUDListOwner() throw();
-};
-struct HUDInitView {
-    HUDListOwner owner;
-    int phase;
-    int warnSecond;
-    int mode;
-    unsigned char entries[0x5c];
-    int lap;
-    float timeLeft;
-    float unused74;
-    float lapScale;
-    int style;
-    HUDInitView(int);
-};
-
-HUDInitView::HUDInitView(int value) : owner(new HUDList)
+HudManager::HudManager(PathManager *path_) : list(new clCTaskManager)
 {
     phase = 3;
     warnSecond = 5;
-    mode = value;
+    path = path_;
     lap = 0;
     timeLeft = 999.0f;
     lapScale = 0.0f;
-    unused74 = 0.0f;
+    bestLapTime = 0.0f;
     style = -1;
-    memset(entries, 0, sizeof(entries));
+    memset(parts, 0, sizeof(parts));
     if (g_cupId >= CUP_MR_CHALLENGE && g_cupId <= CUP_DN_CHALLENGE) {
         clStartGo_Load();
         clCpopSuccess_Preload();
@@ -594,42 +555,4 @@ HUDInitView::HUDInitView(int value) : owner(new HUDList)
     if (g_gameMode == GAMEMODE_VS) {
         clCSResultGP_Load();
     }
-}
-
-/* ---- was src/game/HudFind.cpp ---- */
-/*
- * Flow scene list lookups by task id @ 0x80254330..0x80254398.
- */
-
-namespace {
-struct It {
-    ListNode *node;
-    It(ListNode *n) : node(n) {}
-    It &operator++() {
-        node = node->next;
-        return *this;
-    }
-    bool operator!=(const It &o) const { return node != o.node; }
-};
-
-inline It End(FlowSceneList *list) { return It(list->entries.End()); }
-inline It Begin(FlowSceneList *list) { return It(list->entries.first); }
-}
-
-extern "C" bool FlowSceneList_Contains(FlowSceneList *list, unsigned int id) {
-    for (It it = Begin(list); it != End(list); ++it) {
-        if (id == (unsigned int)it.node->task->id) {
-            return 1;
-        }
-    }
-    return 0;
-}
-
-extern "C" clMnTaskInterface *FlowSceneList_Find(FlowSceneList *list, unsigned int id) {
-    for (It it = Begin(list); it != End(list); ++it) {
-        if (id == (unsigned int)it.node->task->id) {
-            return it.node->task;
-        }
-    }
-    return 0;
 }

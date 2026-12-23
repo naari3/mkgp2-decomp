@@ -6717,6 +6717,28 @@ literals. Writing them as literals (26 labels, values from the image:
   image's. The other list members are the same at both levels. A unit-wide
   pragma can be checked this way wherever the unit instantiates templates.
 
+## HudManager.cpp: the real clCTaskManager and constructor (12-23)
+
+- `HudManager::list` is `std::auto_ptr<clCTaskManager>` and the constructor
+  is written as one (`list(new clCTaskManager)`); the constructor-only view
+  (HUDInitView, HUDList, HUDListOwner) is gone.
+- FlowSceneList_Find and FlowSceneList_Contains, the two hand-written
+  functions at the end of the unit, are `clYTaskManager<clCTaskInterface>::Find`
+  and a second lookup that returns bool (named Contains here). They sit
+  behind the constructor because template members are generated at the end
+  of the file, and this unit is the first in link order that uses them; its
+  copies of Add and KillAll are dropped for clTimeupDisp.cpp's.
+- Template members come out in the reverse of their declaration order in
+  the class: Contains is declared before Find because Find has the lower
+  address.
+- Where a task is created in the call (`Add(new clCSResultGP(...), 0)`),
+  the image loads the manager before the allocation. `list->Add(new ...)`
+  loads it after; a local `clCTaskManager *tasks = list.get();` first gives
+  the image's order.
+- A header that includes a template header may itself be included inside
+  `extern "C" { }` by some unit: wrap the include in `extern "C++" { }`
+  (MWCC does not mind either way; the host compiler does).
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -7913,6 +7935,15 @@ AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
 - KeyBoard.h KeyboardGroups on a plain `std::vector<KeyGroup>` (the real MSL
   vector, private base as now): .text grows by 0x20 (clFlowCard and
   clCSSceneAccoladeTA), so the __vector_imp base stays.
+- clCarObject::Collide impact midpoint: REMOVED once the owner test above
+  went through operator->: `mx = 0.5f * (rm[0][3] + pB[12]);` per component
+  (or `(...) * 0.5f`) matches; the y-first locals were compensating for the
+  volatile. clCarObject::ApplyImpact's unmarked `(ItemEffectBus *)` cast on
+  `this->driver.p->itemBus` is `this->driver->itemBus` too. Its marked d
+  reload is still open: `proj = -(pw · d)` 30 off, `mtx[8..10] · d` 60.
+- ThinkBoxCreate ~AISystem: indexed loops (`delete Read_U32[i]` 7..0,
+  `ResetRecordSlot(&g_aiPairRecords[i])`) are 158 off with the pragma and 76
+  without it.
 - clGame clGame ctor CPU slots: one loop over 0..6, or slot 0 written with
   `[slot]` everywhere: 140 off.
 
@@ -8543,3 +8574,67 @@ Release. Tried without effect: ~clTaskInterface defined out of class in
 the header or before SceneCache_AcquireACamera, Release non-inline (key
 function), the Sales ctor inline after clCSPartsSales_Create. So the
 declared extab and text orders stay.
+
+## NamCamFlow: the Y-before-X label position (12-23, lane 1)
+
+clEzNamCam2's constructor loads the first label's Y through a pointer to
+the position table (in r4) before X (straight from the base, r31+1580) and
+the text pointer goes to r3; the mark at the volatile Y load stands. Passing
+both values from the table gives 16 words of difference (lane 3); any
+inline wrapper (x and y, the table pointer, the pair as a reference,
+parameters in either order) gives 10: X is loaded first, the table pointer
+takes r3 and the text pointer r4.
+
+## Register-allocation marks: forms tried (lane 2, 12-23)
+
+Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
+`build/GNLJ82/src/<unit>.o`; diffing against the .s mixes hex and decimal.
+
+- EffectSteering.c clActionDelay::Step (volatile out): `float out[1]`, a
+  struct holding the float, assignment apart from the declaration, the plain
+  form, and ESRing as a template `ESRingT<float>`: all keep `out` in f1 and
+  drop the stack frame (13 lines off).
+- ItemAliasSprite.cpp Draw (one-element range): `self = this` before or
+  after `DrawPrimarySprite(self)`, the helper returning `self`, and taking
+  `self` by reference all give 92 lines off.
+- NamCamFlow.cpp NamCam_TickCountdown: `UiSE_TimeVoice(--self->timer)`
+  (also `-= 1`, `= self->timer - 1`, through `int *`) is 5 lines off: the
+  target stores the decrement from r0 and reloads it into r3. The split
+  form `--self->timer; UiSE_TimeVoice(self->timer);` has that reload but
+  puts self in r26 instead of r31; moving `number` / `input` / `id`
+  declarations or making `finish` an int only brings it to 66..92 off.
+- PowItem.c: `sub->child = j = 0;` is an error in C (int to pointer);
+  `(ItemObject *)(j = 0)` matches without the `(long)` but is the same
+  trick. `j = 0;` beside `sub->child = 0;` (either order) loads the zero
+  into r0 again (15 lines off).
+- clDNStartDino.cpp SetEmberPosition: the velocity is reloaded in every
+  natural form; only the FPR choice differs (26 lines off). Scaling a copy
+  of g_emberScale, `sx *= vel.x`, or no locals at all do not help.
+- clEnemyRunInterface.cpp apply_push: copying self->push with set_vector,
+  member by member, or as a whole struct lets MWCC drop the stores that
+  set_vector overwrites (12 lines short).
+- RaceVoice.cpp `_p14` (RaceVoice_FindEntryByPlayer): calling the
+  definition directly inlines it into RaceVoice_TickMidRaceCall (1638
+  lines against 1431). `#pragma push` / `auto_inline off` / `pop` around
+  the definition matches byte for byte; 1 to 8 compiled-out `((void)0);`
+  in it do not stop the inlining in this C++ unit. Since the function lies
+  in front of its caller and is a call in the target, check the unit
+  boundary first (see "Lead for the `auto_inline off` pragmas" above); the
+  `_p47` and `_p50` marks are the same case.
+- ThinkBoxCreate.cpp Pair (scaleOffset): indexing both `Read_U32[kart]`
+  and `EnemyParam_GetKartSpeedScales()[kart]` already shares one `slwi`,
+  but the offset takes r24 instead of r26 (6 lines off), also with the
+  start-phase locals scoped inside the `if`. Passing `imin * scale` straight
+  to PairSetSpeed reorders the products (20 off).
+- amnet.c / amnet_priv.h trace slot: `g_amNetTrace + (n & 7)`,
+  `[n % 8]`, `(n & 7) + g_amNetTrace`, and byte-pointer sums with either
+  operand first all leave `add` with the operands swapped.
+- car.cpp PerFrameStep mode snapshots: an inline that writes terrainL/R
+  through two out pointers (`&modeA`, `&modeB`) drops the stack slots and
+  the frame shrinks by 16 (246 off).
+- CardSave_Tick_CaptureAndStart.cpp: the plain struct copy
+  `g_backupData.player = g_playerData;` (directly or through `bk`) is
+  still far off with the real PlayerData type (186 lines shorter).
+- car.cpp PerFrameStep v_vb: `PfsVecSet(&v_nb, v_vb.x, v_vb.y, v_vb.z)`
+  and `v_nb = v_vb;` are 14 lines off; member stores, or locals read x,y,z
+  or z,y,x, are 12 off: only x and z of the copy swap f4 and f6.

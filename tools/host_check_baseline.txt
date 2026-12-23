@@ -2,5 +2,4 @@
 # Written by `python3 -I tools/host_check.py --all --update-baseline`; see tools/host_check.py.
 src/game/Item.c 1
 src/game/KartItem.cpp 1
-src/game/clRecDisp.cpp 1
 src/sysdolphin/baselib/debug.c 1

@@ -2,16 +2,19 @@
 #define GAME_HUDMANAGER_H
 
 /*
- * HUD manager (built by HUD_Init.c): a FlowSceneList at +0x00 and 23 HudManager
- * part slots at +0x10.
+ * HUD manager: its task list (count-down numbers, result overlays) at +0x00
+ * and 23 part slots at +0x10.
  */
 
 #include "game/FlowScene.h"
+extern "C++" {
+#include "game/types/clCTaskManager.h"
+}
 
 #include "game/types/HudPart.h"
 
 struct HudManager {
-    std::auto_ptr<FlowSceneList> list;
+    std::auto_ptr<clCTaskManager> list;
     int phase;
     int warnSecond;
     struct PathManager *path; /* HUD_Init's argument; the course and mirror
