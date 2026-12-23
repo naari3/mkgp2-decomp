@@ -75,9 +75,9 @@ PCSpin::~PCSpin() {}
 
 void FinalLapCoinJump_SetEnable(ShadowBillboard *sb, int enabled)
 {
-    sb->flag18 = enabled;
-    sb->flag19 = 1;
-    g_finalLapCoinJumpEnabled = sb->flag18;
+    sb->coinJumpEnabled = enabled;
+    sb->snapNext = 1;
+    g_finalLapCoinJumpEnabled = sb->coinJumpEnabled;
 }
 
 /* Shake, spin and angle helpers. They are ordinary (not `inline`) functions:
@@ -121,10 +121,10 @@ void SBShake_Step(SBShake *sh) {
 
 void SBSpin_Start(ShadowBillboard *sb) {
     sb->spinFlash = 0;
-    sb->spinB0 = 0.0f;
-    sb->spinB4 = 0.0f;
+    sb->tiltStep = 0.0f;
+    sb->tilt = 0.0f;
     sb->spinFlash = 1;
-    sb->spinB0 = 0.1f;
+    sb->tiltStep = 0.1f;
 }
 
 float SB_Radians(float degrees) {
@@ -180,9 +180,9 @@ void ShadowBillboard_LerpMtx4x4(ShadowBillboard *sb, const float *target, float 
 
 void CObj_GetEyePosition(void *scene, Vec3f *out);
 
-void ShadowBillboard_SetField0xA4(ShadowBillboard *sb, float value)
+void ShadowBillboard_SetHeightOffset(ShadowBillboard *sb, float value)
 {
-    sb->heightA4 = value;
+    sb->heightOffset = value;
 }
 
 int ShadowBillboard_IsRenderReady(ShadowBillboard *sb)
@@ -190,11 +190,11 @@ int ShadowBillboard_IsRenderReady(ShadowBillboard *sb)
     return sb->introFade > 0.0f;
 }
 
-void ShadowBillboard_SetVec3At0x70(ShadowBillboard *sb, const Vec3f *v)
+void ShadowBillboard_SetFixedPosition(ShadowBillboard *sb, const Vec3f *v)
 {
-    sb->vec70.x = v->x;
-    sb->vec70.y = v->y;
-    sb->vec70.z = v->z;
+    sb->fixedPosition.x = v->x;
+    sb->fixedPosition.y = v->y;
+    sb->fixedPosition.z = v->z;
 }
 
 
@@ -520,15 +520,15 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
     float d;
 
     if (sb->spinFlash != 0) {
-        sb->spinB4 += sb->spinB0;
-        if (sb->spinB0 > 0.0f) {
-            if (sb->spinB4 > 1.0f) {
-                sb->spinB0 = -sb->spinB0;
+        sb->tilt += sb->tiltStep;
+        if (sb->tiltStep > 0.0f) {
+            if (sb->tilt > 1.0f) {
+                sb->tiltStep = -sb->tiltStep;
             }
-        } else if (sb->spinB4 < 0.0f) {
+        } else if (sb->tilt < 0.0f) {
             sb->spinFlash = 0;
-            sb->spinB0 = 0.0f;
-            sb->spinB4 = 0.0f;
+            sb->tiltStep = 0.0f;
+            sb->tilt = 0.0f;
         }
     }
 
@@ -577,27 +577,27 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
                 CObj_ApplyViewport(lineCam, &at);
             }
             if (rem < 20) {
-                sb->fxD0 -= 0.05f;
-                if (sb->fxD0 < 0.0f) {
-                    sb->fxD0 = 0.0f;
+                sb->effectLevel -= 0.05f;
+                if (sb->effectLevel < 0.0f) {
+                    sb->effectLevel = 0.0f;
                 }
-                ShadowBillboard_SetEffectParams(CamFx_Get(), 5, 0.0f, 0.0f, 0.0f, sb->fxD0);
+                ShadowBillboard_SetEffectParams(CamFx_Get(), 5, 0.0f, 0.0f, 0.0f, sb->effectLevel);
             } else if (100.0f < (float)rem) {
-                sb->fxD0 += 0.05f;
-                if (1.0f < sb->fxD0) {
-                    sb->fxD0 = 1.0f;
+                sb->effectLevel += 0.05f;
+                if (1.0f < sb->effectLevel) {
+                    sb->effectLevel = 1.0f;
                 }
-                ShadowBillboard_SetEffectParams(CamFx_Get(), 5, 0.0f, 0.0f, 0.0f, sb->fxD0);
+                ShadowBillboard_SetEffectParams(CamFx_Get(), 5, 0.0f, 0.0f, 0.0f, sb->effectLevel);
             }
-        } else if (sb->flag18 == 0) {
+        } else if (sb->coinJumpEnabled == 0) {
             float x;
             float y;
             float lo;
             float hi;
             float v;
-            if (sb->fxD0) {
+            if (sb->effectLevel) {
                 ShadowBillboard_SetEffectParams(CamFx_Get(), 5, 0.0f, 0.0f, 0.0f, 0.0f);
-                sb->fxD0 = 0.0f;
+                sb->effectLevel = 0.0f;
             }
             {
                 LineCamCObj *cobj = lineCam->cobj;
@@ -605,27 +605,27 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
                     LineCamCObj_ClearFlag2(cobj);
                 }
             }
-            if (sb->bumpA8 > 0.0f) {
-                sb->bumpA8 *= 0.8f;
+            if (sb->groundBump > 0.0f) {
+                sb->groundBump *= 0.8f;
             }
             x = 0.8333333f * sCamTable[sb->mode][sb->level][0];
-            y = 0.8333333f * sCamTable[sb->mode][sb->level][1] - sb->heightA4;
+            y = 0.8333333f * sCamTable[sb->mode][sb->level][1] - sb->heightOffset;
             lo = 0.8333333f * sCamTable[sb->mode][sb->level][2] + 0.8333333f * (15.0f * sb->saturation);
             hi = 0.8333333f * sCamTable[sb->mode][sb->level][3] + lo;
             if (sb->fadeMode == 0) {
                 hi = lo;
             } else {
-                sb->fade60 -= sb->fade64;
-                if (sb->fade60 < 0.0f) {
-                    sb->fade60 = 0.0f;
+                sb->fade -= sb->fadeStep;
+                if (sb->fade < 0.0f) {
+                    sb->fade = 0.0f;
                 }
                 if (sb->fadeMode == 1) {
-                    v = 1.0f - (float)sin((float)(0.017453292519943295 * SB_FadeAngle(sb->fade60)));
-                    if (sb->fade60 <= 0.0f) {
+                    v = 1.0f - (float)sin((float)(0.017453292519943295 * SB_FadeAngle(sb->fade)));
+                    if (sb->fade <= 0.0f) {
                         sb->fadeMode = 0;
                     }
                 } else {
-                    v = (float)sin((float)(0.017453292519943295 * SB_FadeAngle(sb->fade60)));
+                    v = (float)sin((float)(0.017453292519943295 * SB_FadeAngle(sb->fade)));
                 }
                 hi = lo * v + hi * (1.0f - v);
             }
@@ -637,7 +637,7 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
                     m.v[i] = sb->src->mtx[i];
                 }
                 Mtx44S_RotY180(&m);
-                Mtx44S_RotX(&m, 70.0f * -sb->spinB4);
+                Mtx44S_RotX(&m, 70.0f * -sb->tilt);
                 ShadowBillboard_LerpMtx4x4(sb, m.v, sb->src->lerpT);
                 Mtx4x4_TransposeTo4x3(sb->camMtx, out);
                 {
@@ -651,19 +651,19 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
                 float ground;
                 ground = 0.0f;
                 p = lbl_802EE4E4;
-                p.y = y + sb->bumpA8;
-                p.z = hi - sb->bumpA8;
+                p.y = y + sb->groundBump;
+                p.z = hi - sb->groundBump;
                 PSMTXMultVec(out, &p, &p);
                 if (Terrain_GetGroundHeightWithPenetration(&p, &ground, 0, 0, 10.0f) == 1 && p.y < ground) {
                     if (FAbs_FloatAsDouble(ground - p.y) >= 2.0f) {
-                        sb->bumpA8 = 2.0f;
+                        sb->groundBump = 2.0f;
                     } else {
-                        sb->bumpA8 += 1.2f * (ground - p.y);
+                        sb->groundBump += 1.2f * (ground - p.y);
                     }
                 }
                 }
-                y += sb->bumpA8;
-                CObj_LinePath_Step(lineCam, out, x, y, hi - sb->bumpA8);
+                y += sb->groundBump;
+                CObj_LinePath_Step(lineCam, out, x, y, hi - sb->groundBump);
             }
         } else {
             float x;
@@ -671,9 +671,9 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
             float lo;
             float hi;
             float v;
-            if (sb->fxD0) {
+            if (sb->effectLevel) {
                 ShadowBillboard_SetEffectParams(CamFx_Get(), 5, 0.0f, 0.0f, 0.0f, 0.0f);
-                sb->fxD0 = 0.0f;
+                sb->effectLevel = 0.0f;
             }
             {
                 Mtx44S m;
@@ -686,27 +686,27 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
                     m.v[i] = sb->src->mtx[i];
                 }
                 Mtx44S_RotY180(&m);
-                Mtx44S_RotX(&m, 70.0f * -sb->spinB4);
+                Mtx44S_RotX(&m, 70.0f * -sb->tilt);
                 ShadowBillboard_LerpMtx4x4(sb, m.v, sb->src->lerpT);
                 for (i = 0; i < 16; i++) {
                     m2.v[i] = sb->src->mtx58[i];
                 }
                 Mtx44S_RotY(&m2, 180.0f);
                 m2.v[13] += 8.0f;
-                dx = m2.v[12] - sb->mtx1C[12];
-                dz = m2.v[14] - sb->mtx1C[14];
+                dx = m2.v[12] - sb->smoothedMtx[12];
+                dz = m2.v[14] - sb->smoothedMtx[14];
                 if (dx * dx + dz * dz >= 3000.0f) {
-                    sb->flag19 = 1;
+                    sb->snapNext = 1;
                 }
-                if (sb->flag19 == 0) {
+                if (sb->snapNext == 0) {
                     for (i = 0; i < 16; i++) {
-                        m2.v[i] = sb->mtx1C[i] + (m2.v[i] - sb->mtx1C[i]) / 3.0f;
+                        m2.v[i] = sb->smoothedMtx[i] + (m2.v[i] - sb->smoothedMtx[i]) / 3.0f;
                     }
                 } else {
-                    sb->flag19 = 0;
+                    sb->snapNext = 0;
                 }
                 for (i = 0; i < 16; i++) {
-                    sb->mtx1C[i] = m2.v[i];
+                    sb->smoothedMtx[i] = m2.v[i];
                 }
                 Mtx4x4_TransposeTo4x3(m2.v, out);
                 {
@@ -716,23 +716,23 @@ void ShadowBillboard_Tick(ShadowBillboard *sb, LineCam *lineCam, void *worldObj)
                     out[2][0] += sh.z;
                 }
                 x = 0.8333333f * sCamTable[sb->mode][sb->level][0];
-                y = 0.8333333f * sCamTable[sb->mode][sb->level][1] - sb->heightA4;
+                y = 0.8333333f * sCamTable[sb->mode][sb->level][1] - sb->heightOffset;
                 lo = 0.8333333f * sCamTable[sb->mode][sb->level][2] + 0.8333333f * (15.0f * sb->saturation);
                 hi = 0.8333333f * sCamTable[sb->mode][sb->level][3] + lo;
                 if (sb->fadeMode == 0) {
                     hi = lo;
                 } else {
-                    sb->fade60 -= sb->fade64;
-                    if (sb->fade60 < 0.0f) {
-                        sb->fade60 = 0.0f;
+                    sb->fade -= sb->fadeStep;
+                    if (sb->fade < 0.0f) {
+                        sb->fade = 0.0f;
                     }
                     if (sb->fadeMode == 1) {
-                        v = 1.0f - (float)sin((float)(0.017453292519943295 * SB_FadeAngle(sb->fade60)));
-                        if (sb->fade60 <= 0.0f) {
+                        v = 1.0f - (float)sin((float)(0.017453292519943295 * SB_FadeAngle(sb->fade)));
+                        if (sb->fade <= 0.0f) {
                             sb->fadeMode = 0;
                         }
                     } else {
-                        v = (float)sin((float)(0.017453292519943295 * SB_FadeAngle(sb->fade60)));
+                        v = (float)sin((float)(0.017453292519943295 * SB_FadeAngle(sb->fade)));
                     }
                     hi = lo * v + hi * (1.0f - v);
                 }
@@ -775,7 +775,7 @@ void ShadowBillboard_StepSimple(ShadowBillboard *sb, void *lineCam, void *worldO
     }
 
     if (lineCam != 0) {
-        y = 0.8333333f * sCamTable[sb->mode][sb->level][0] + sb->heightA4;
+        y = 0.8333333f * sCamTable[sb->mode][sb->level][0] + sb->heightOffset;
         x = 0.8333333f * sCamTable[sb->mode][sb->level][1];
         lo = 0.8333333f * sCamTable[sb->mode][sb->level][2];
         hi = 0.8333333f * sCamTable[sb->mode][sb->level][3] + lo;
@@ -786,17 +786,17 @@ void ShadowBillboard_StepSimple(ShadowBillboard *sb, void *lineCam, void *worldO
             if (sb->fadeMode == 0) {
                 hi = lo;
             } else {
-                sb->fade60 -= sb->fade64;
-                if (sb->fade60 < 0.0f) {
-                    sb->fade60 = 0.0f;
+                sb->fade -= sb->fadeStep;
+                if (sb->fade < 0.0f) {
+                    sb->fade = 0.0f;
                 }
                 if (sb->fadeMode == 1) {
-                    v = 1.0f - (float)sin((float)(0.017453292519943295 * SB_FadeAngle(sb->fade60)));
-                    if (sb->fade60 <= 0.0f) {
+                    v = 1.0f - (float)sin((float)(0.017453292519943295 * SB_FadeAngle(sb->fade)));
+                    if (sb->fade <= 0.0f) {
                         sb->fadeMode = 0;
                     }
                 } else {
-                    v = (float)sin((float)(0.017453292519943295 * SB_FadeAngle(sb->fade60)));
+                    v = (float)sin((float)(0.017453292519943295 * SB_FadeAngle(sb->fade)));
                 }
                 hi = lo * v + hi * (1.0f - v);
             }
@@ -827,13 +827,13 @@ void ShadowBillboard_StepSimple(ShadowBillboard *sb, void *lineCam, void *worldO
                     CObj_LoadIntoGX(lineCam, &at);
                 }
             } else if (mode == 4) {
-                pos.x = sb->vec70.x;
-                pos.y = sb->vec70.y + y;
-                pos.z = sb->vec70.z;
+                pos.x = sb->fixedPosition.x;
+                pos.y = sb->fixedPosition.y + y;
+                pos.z = sb->fixedPosition.z;
             } else {
-                pos.x = sb->vec70.x;
+                pos.x = sb->fixedPosition.x;
                 pos.y = y + src->mtx[13];
-                pos.z = sb->vec70.z;
+                pos.z = sb->fixedPosition.z;
             }
             pos.x += sh.x;
             pos.y += sh.y;
@@ -884,8 +884,8 @@ void ShadowBillboard_BeginFadeCleanup(ShadowBillboard *sb) {
     if (sb->fadeMode == 1) {
         return;
     }
-    sb->fade60 = 1.0f;
-    sb->fade64 = 0.016666668f;
+    sb->fade = 1.0f;
+    sb->fadeStep = 0.016666668f;
     sb->fadeMode = 1;
 }
 
@@ -893,8 +893,8 @@ void ShadowBillboard_BeginBoostScale(ShadowBillboard *sb) {
     if (sb->fadeMode == 2) {
         return;
     }
-    sb->fade60 = 1.0f;
-    sb->fade64 = 0.033333335f;
+    sb->fade = 1.0f;
+    sb->fadeStep = 0.033333335f;
     sb->fadeMode = 2;
 }
 
@@ -968,30 +968,30 @@ struct clPlayCamera {
     int multiView;
     void *scene;
     void *src;
-    unsigned char flag18;
-    unsigned char flag19;
+    unsigned char coinJumpEnabled;
+    unsigned char snapNext;
     float mtx[16];
     PCMtxBuf view;
-    float fade60;
-    float fade64;
+    float fade;
+    float fadeStep;
     int fadeMode;
     int holdMode;
-    PCVec3 vec70;
+    PCVec3 fixedPosition;
     PCVec3 camPos;
     PCVec3 axis;
     float unused94;
     float targetSaturation;
     float saturation;
     float introFade;
-    float heightA4;
-    float bumpA8;
+    float heightOffset;
+    float groundBump;
     PCSpin spin;
     PCShake shake;
     int courseCam;
     float courseCamWeight;
 
     clPlayCamera(void *owner, int viewIndex, void *scene, void *src, unsigned char active,
-                 unsigned char isPlayer, unsigned char flag18, float yaw);
+                 unsigned char isPlayer, unsigned char coinJumpEnabled, float yaw);
     void RotateByYaw(float yaw) {
         Mtx44S rot;
         Mtx44S *dst = (Mtx44S *)view.m;
@@ -1015,12 +1015,12 @@ struct clPlayCamera {
 };
 
 clPlayCamera::clPlayCamera(void *owner_, int viewIndex_, void *scene_, void *src_, unsigned char active_,
-                           unsigned char isPlayer, unsigned char flag18_, float yaw)
+                           unsigned char isPlayer, unsigned char coinJumpEnabled_, float yaw)
     : active(active_), owner(owner_), viewIndex(viewIndex_), multiView(viewIndex_ > 1), scene(scene_),
-      src(src_), flag18(flag18_), flag19(1),
+      src(src_), coinJumpEnabled(coinJumpEnabled_), snapNext(1),
       view((float *)MemoryManager_AllocTagged(0x40, "playcamera.cpp", 0x8E)),
-      fade60(0.0f), fade64(0.0f), fadeMode(0), holdMode(0),
-      targetSaturation(0.0f), saturation(0.0f), introFade(0.0f), heightA4(0.0f), bumpA8(0.0f) {
+      fade(0.0f), fadeStep(0.0f), fadeMode(0), holdMode(0),
+      targetSaturation(0.0f), saturation(0.0f), introFade(0.0f), heightOffset(0.0f), groundBump(0.0f) {
     if (isPlayer == 1) {
         introFade = 1.0f;
     }

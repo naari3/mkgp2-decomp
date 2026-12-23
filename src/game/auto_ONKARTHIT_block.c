@@ -312,9 +312,9 @@ extern void SetAnimSpin(void *);
 extern unsigned char ShadowAreaMgr_QueryPoint(void *mgr, float x, float y, float z);
 extern unsigned char ShadowBillboard_IsRenderReady(void *billboard);
 extern void ShadowBillboard_SetHoldMode(void *bb, int mode);
-extern void ShadowBillboard_SetField0xA4(void *bb, float v);
+extern void ShadowBillboard_SetHeightOffset(void *bb, float v);
 extern void ShadowBillboard_SetTargetSaturation(void *, float);
-extern void ShadowBillboard_SetVec3At0x70(void *bb, void *vec);
+extern void ShadowBillboard_SetFixedPosition(void *bb, void *vec);
 extern void ShadowBillboard_StepSimple(void *, int, int);
 extern void ShadowBillboard_Tick(void *, int, int);
 extern void ShadowBillboard_TriggerSpinFlash(void *);
@@ -2141,7 +2141,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
                 ItemEffectBus_ApplyItemEventClear(owner->ownerDriver->itemBus, itemId);
                 EffectState_ReleaseAndClear(effectState);
                 MediaBoard_SendAndCheck(mediaReq);
-                ShadowBillboard_SetField0xA4(owner->billboard, lbl_806D26EC);
+                ShadowBillboard_SetHeightOffset(owner->billboard, lbl_806D26EC);
                 cursor->itemId = -1;
                 cursor->itemKind = -1;
                 cursor->state8 = 0;
@@ -2295,7 +2295,7 @@ int CarObject_HandleObstacleHit(KartItemOpsView *self, ObstacleHitEvent *evt) { 
                 ItemEffectBus_ApplyItemEventClear(owner->ownerDriver->itemBus, itemId);
                 EffectState_ReleaseAndClear(effectState);
                 MediaBoard_SendAndCheck(mediaReq);
-                ShadowBillboard_SetField0xA4(owner->billboard, lbl_806D26EC);
+                ShadowBillboard_SetHeightOffset(owner->billboard, lbl_806D26EC);
                 cursor->itemId = -1;
                 cursor->itemKind = -1;
                 cursor->state8 = 0;
@@ -4362,7 +4362,7 @@ int KartItem_CancelActiveEffect(KartItemOpsView *self) { /* 0x8004F340 size:0x11
             ItemEffectBus_ApplyItemEventClear(owner->ownerDriver->itemBus, itemId);
             EffectState_ReleaseAndClear(effectState);
             MediaBoard_SendAndCheck(mediaReq);
-            ShadowBillboard_SetField0xA4(owner->billboard, lbl_806D26EC);
+            ShadowBillboard_SetHeightOffset(owner->billboard, lbl_806D26EC);
             cursor->itemId = -1;
             cursor->itemKind = -1;
             cursor->state8 = 0;
@@ -4500,7 +4500,7 @@ void KartItem_OnFallOffOrDeath(KartItemOpsView *self) { /* 0x8004F6B0 size:0x1A8
             ItemEffectBus_ApplyItemEventClear(owner->ownerDriver->itemBus, itemId);
             EffectState_ReleaseAndClear(effectState);
             MediaBoard_SendAndCheck(mediaReq);
-            ShadowBillboard_SetField0xA4(owner->billboard, lbl_806D26EC);
+            ShadowBillboard_SetHeightOffset(owner->billboard, lbl_806D26EC);
             cursor->itemId = -1;
             cursor->itemKind = -1;
             cursor->state8 = 0;
@@ -4566,7 +4566,7 @@ static inline int HIE_CancelBodyA(KartItemOpsView *self) {
             ItemEffectBus_ApplyItemEventClear(owner->ownerDriver->itemBus, itemId);
             EffectState_ReleaseAndClear(effectState);
             MediaBoard_SendAndCheck(mediaReq);
-            ShadowBillboard_SetField0xA4(owner->billboard, lbl_806D26EC);
+            ShadowBillboard_SetHeightOffset(owner->billboard, lbl_806D26EC);
             cursor->itemId = -1;
             cursor->itemKind = -1;
             cursor->state8 = 0;
@@ -4614,7 +4614,7 @@ static inline int HIE_CancelBodyB(KartItemOpsView *self) {
             ItemEffectBus_ApplyItemEventClear(owner->ownerDriver->itemBus, itemId);
             EffectState_ReleaseAndClear(effectState);
             MediaBoard_SendAndCheck(mediaReq);
-            ShadowBillboard_SetField0xA4(owner->billboard, lbl_806D26EC);
+            ShadowBillboard_SetHeightOffset(owner->billboard, lbl_806D26EC);
             cursor->itemId = -1;
             cursor->itemKind = -1;
             cursor->state8 = 0;
@@ -4662,7 +4662,7 @@ static inline int HIE_CancelBodyC(KartItemOpsView *self) {
             ItemEffectBus_ApplyItemEventClear(owner->ownerDriver->itemBus, itemId);
             EffectState_ReleaseAndClear(effectState);
             MediaBoard_SendAndCheck(mediaReq);
-            ShadowBillboard_SetField0xA4(owner->billboard, lbl_806D26EC);
+            ShadowBillboard_SetHeightOffset(owner->billboard, lbl_806D26EC);
             cursor->itemId = -1;
             cursor->itemKind = -1;
             cursor->state8 = 0;
@@ -4933,7 +4933,7 @@ int ItemEffect_OnHit(ItemEffectTable *self, const ItemEffectDesc *desc, int item
         ItemEffectBus_ApplyItemEventClear(owner->ownerDriver->itemBus, id);
         EffectState_ReleaseAndClear(effectState);
         MediaBoard_SendAndCheck(mediaReq);
-        ShadowBillboard_SetField0xA4(owner->billboard, lbl_806D26EC);
+        ShadowBillboard_SetHeightOffset(owner->billboard, lbl_806D26EC);
         lane->itemId = -1;
         lane->itemKind = -1;
         lane->state8 = 0;
@@ -5193,7 +5193,7 @@ void KartItem_TickActiveEffectsTwoLane(ItemEffectTable *self) { /* 0x8005094C si
                 ItemEffectBus_ApplyItemEventClear(own->ownerDriver->itemBus, id);
                 EffectState_ReleaseAndClear(est);
                 MediaBoard_SendAndCheck(mreq);
-                ShadowBillboard_SetField0xA4(own->billboard, lbl_806D26EC);
+                ShadowBillboard_SetHeightOffset(own->billboard, lbl_806D26EC);
                 cursor->itemId = -1;
                 cursor->timer = -1;
                 cursor->desc = 0;
@@ -5367,7 +5367,7 @@ void KartItem_TickStatusEffectsByFlag(ItemEffectTable *self) { /* 0x80050CF0 siz
         }
         s = sin(3.1415927f * self->runBlend20);
         c = 1.0f - s;
-        ShadowBillboard_SetField0xA4(self->owner->billboard, 4.0f - 4.0f * c);
+        ShadowBillboard_SetHeightOffset(self->owner->billboard, 4.0f - 4.0f * c);
         c = 1.1f * c + 0.1f;
         s = 1.1f * s + 0.1f;
         TornadoEffect_SetColorRGBLerp(fx, 1, s, c, 1.0f);
@@ -5474,7 +5474,7 @@ static inline void TryStartBossGrab(ItemStateBlock *self, void *arg, int idx) {
         vg.y = gy;
         vg.z = gz;
     }
-    ShadowBillboard_SetVec3At0x70(bb2, &vg);
+    ShadowBillboard_SetFixedPosition(bb2, &vg);
     if (self->owner->strPcbGate20 != 0) {
         StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, lbl_806D26E4);
     }
@@ -5566,7 +5566,7 @@ int ItemEffect_TryStartByCategory(ItemStateBlock *self, int itemId, void *arg) {
             vt.y = fy;
             vt.z = fz;
         }
-        ShadowBillboard_SetVec3At0x70(bb, &vt);
+        ShadowBillboard_SetFixedPosition(bb, &vt);
         self->activeId = sTornadoItems[idx].valA;
         self->activeFlag = sTornadoItems[idx].valB;
         return 0;
@@ -5653,7 +5653,7 @@ void ItemEffect_Explosion(ItemStateBlock *self, int idx, const void *arg) { /* 0
         p.y = fy;
         p.z = fz;
     }
-    ShadowBillboard_SetVec3At0x70(bb, &p);
+    ShadowBillboard_SetFixedPosition(bb, &p);
     *(IdFlagPair *)&self->activeId = *(const IdFlagPair *)&sExplosionItems[idx].valA;
 }
 

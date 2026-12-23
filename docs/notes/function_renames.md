@@ -76,6 +76,8 @@ DrawEffect_SetBytePairD4D5	DrawEffect_SetTerrainTypes
 ItemObject_WriteVec3At0x190To	ItemObject_SetDirection
 KartItem_SetRaceTime	KartItem_SetPlayerName
 KartItem_SetField358	KartItem_SetRankIcon
+ShadowBillboard_SetField0xA4	ShadowBillboard_SetHeightOffset
+ShadowBillboard_SetVec3At0x70	ShadowBillboard_SetFixedPosition
 ```
 
 Members renamed along with them (struct fields, so they matter to a patch only
@@ -95,6 +97,10 @@ if it spells them):
 - KartDriver: a178 -> equipTimer, flag205 -> throwBack, a24C -> lapSegment,
   timer2A0 -> stageTimer, raceTime (0x34A, really the player name) ->
   playerName, a358 -> rankIcon, scale37C -> animStep.
+- ShadowBillboard (the race camera): flag18 -> coinJumpEnabled, flag19 ->
+  snapNext (skip smoothing for one frame), mtx1C -> smoothedMtx, fade60/64 ->
+  fade/fadeStep, vec70 -> fixedPosition, heightA4 -> heightOffset, bumpA8 ->
+  groundBump, spinB0/B4 -> tiltStep/tilt, fxD0 -> effectLevel.
 
 ## Kept as they are (12-23)
 
