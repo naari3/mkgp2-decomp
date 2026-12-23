@@ -92,7 +92,7 @@ int rand(void);
 double cos(double x);
 int sprintf(char *buf, const char *fmt, ...);
 char *strcpy(char *dst, const char *src);
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 #include "game/SpriteHandle.h"
 void ItemClass_GetColor(int id);
 const char *Chara_GetName(int id, int lang);

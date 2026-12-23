@@ -227,7 +227,7 @@ unsigned char NokoNoko_CheckHitAndKill(NkVec *pos, NkVec *hit, float radius);
 void KartItem_GetCarVelocityVec3(void *car, NkVelVec *out);
 void Vec3_Normalize(void *in, void *out);
 unsigned char IsCardValid();
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 NkSlot *KartItem_GetCurrentISESlot(void *);
 HSD_JObj *ResolveJointByName(void *model, const char *name);
 void __assert(const char *file, int line, const char *expr);

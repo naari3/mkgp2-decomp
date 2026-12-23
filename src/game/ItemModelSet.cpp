@@ -66,7 +66,7 @@ struct HSD_Obj;
 extern "C" {
 void Object_DtorWithGXSync(clNormal3D *obj, int del);
 #include "game/BootDispatcher.h"
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 }
 
 inline ItemModelSet::~ItemModelSet()

@@ -213,7 +213,7 @@ void PreloadItemResources(int item);
 #include "game/clEnemyParam.h"
 int *AI_GetItemList(void *param, int mode, int cup, int round, int index);
 void PlayStats_OnRaceSceneInit_Stub(void);
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 #include "game/Tachometer.h"
 void HitMessageOverlay_Init(void);
 void HUD_RegisterOverlay(RaceHud *hud, int id, int flag);

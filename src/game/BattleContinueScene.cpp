@@ -92,7 +92,7 @@ void **PtrVec_At(void *list, int index);
 ItemDisplay *ItemDisplay_GetOrCreate(void);
 void ItemDisplay_Hide(ItemDisplay *d);
 #include "game/UISeHelpers.h"
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 void CoinCounter_dtor(CoinCounter *p, int flag);
 void CoinCounter_Draw(CoinCounter *p);
 void CoinCounter_Update(CoinCounter *p);

@@ -77,7 +77,7 @@ extern const float lbl_806DB570;
 extern const char lbl_806DB574[7];
 extern const char lbl_806DB57C[5];
 void __assert(const char *file, int line, const char *cond);
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 HSD_JObj *Archive_GetRootJObj(clNormal3D *m);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);

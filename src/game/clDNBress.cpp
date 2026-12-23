@@ -64,7 +64,7 @@ const float *KartDriver_GetKartRootMtx(KartDriver *k);
 void TaskBucket_SeekMapAnims(clMapAnimManager *a, int b, int frame);
 void MapAnim_LoadGroup(clMapAnimManager *a, const char *file, int b, clNormal3D *m, const char **names);
 #include "game/LUT_Trig.h"
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 HSD_JObj *ResolveJointByName(clNormal3D *m, const char *name);
 void JObj_Hide(clNormal3D *m, HSD_JObj *jobj, int flags);
 }

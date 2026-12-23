@@ -28,7 +28,7 @@ PcbIpEntry g_pcbIpTable[4] = {
     { "192.168.29.152", "192.168.29.106" },
     { "192.168.29.153", "192.168.29.107" }
 };
-extern void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 extern int acModifyMyIPaddr(const char *ip, int mask);
 extern unsigned int AcSock_InetAddr(const char *ip);
 

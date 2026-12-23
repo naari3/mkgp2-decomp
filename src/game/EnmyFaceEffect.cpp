@@ -350,7 +350,7 @@ static inline void ReleaseFacePalettes() {
     }
 }
 
-extern "C" void OSReport(const char *fmt, ...);
+#include "game/Debug.h"
 
 /* Built with -inline deferred: functions are emitted in reverse source order. */
 clEFacePolyEffect::~clEFacePolyEffect() {}

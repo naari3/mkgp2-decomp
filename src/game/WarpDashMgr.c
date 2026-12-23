@@ -8,7 +8,7 @@
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 
-extern void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 #include "game/MemoryManager_Alloc.h"
 extern double cos(double);
 extern double sin(double);

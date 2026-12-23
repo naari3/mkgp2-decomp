@@ -94,7 +94,7 @@ extern const Vec3 g_suikaBallFenceEdges[4][2];
 extern void CObj_GetInterest(void *cobj, Vec3 *v);
 extern void CObj_GetEyePosition(void *cobj, Vec3 *v);
 extern void ChallengeGoalCamera_Update(void *cam, void *cobj, float (*mtx)[4]);
-extern void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 extern void *GetInputManager(void);
 extern void HUD_FrameUpdate(void *hud);
 extern InputPlayer *InputMgr_GetPlayer(void *mgr, int index);

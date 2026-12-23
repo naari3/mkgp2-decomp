@@ -41,7 +41,7 @@ static VsVec s_vsScissor;
 
 /* ==== clGameBattle::clGameBattle ==== */
 extern "C" {
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 void ItemUse_ResetAllKartUseSlots();
 void ProcessSystemTick(const char *name);
 void RaceScene_ClearPlayerSlotPointers();
@@ -661,7 +661,6 @@ unsigned char IsSyncReached(void);
 void SyncSlot_ApplyCourseChoice(void);
 void VSMode_Init(void *self);
 void SetSyncTarget(int target);
-void DebugPrintf(const char *fmt, ...);
 #include "game/DrawEffectPool.h"
 unsigned char *SyncSlot_GetRecv(void);
 void Rand_SetSeedDebug(int seed);

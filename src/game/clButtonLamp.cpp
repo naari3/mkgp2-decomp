@@ -6,7 +6,7 @@
  */
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 }
 
 #define CLBUTTONLAMP_CTOR

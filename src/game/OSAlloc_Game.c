@@ -52,7 +52,7 @@ extern void *ArenaStart;
 extern void *ArenaEnd;
 volatile int __OSCurrHeap = -1;
 
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 
 
 #define InRange(cell, arenaStart, arenaEnd) \

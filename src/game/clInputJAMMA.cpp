@@ -11,7 +11,7 @@
 #include "game/types/RawButtonMap.h"
 
 extern "C" {
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 void *memset(void *dest, int value, unsigned long size);
 #include "game/MemoryManager_Alloc.h"
 int AmJvs_GetBaseStatus(void);
