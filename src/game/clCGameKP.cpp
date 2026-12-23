@@ -35,7 +35,6 @@ extern HSD_JObj *Archive_GetRootJObj(void *);
 extern float (*CObj_GetProjMatrix_Cached(void *))[4];
 #include "game/CourseEnvironment.h"
 extern void DrawEffect_TickAndCull(void);
-#include "game/extlib.h"
 extern void *GetCourseScene3D(void);
 extern HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 extern void ItemObjectManager_Render(void);
@@ -368,7 +367,7 @@ inline void KoopaFireball::Draw() {
         m[1][3] = this->flames[i].pos.y;
         m[2][3] = this->flames[i].pos.z;
         Object_SetColorAlphaOnly(this->model, alpha, 0);
-        GXChannel_PushTransform(&channel, m);
+        channel.PushTransform(m);
         scale = this->flames[i].scale * g_koopaFlameInnerScale;
         alpha = this->flames[i].alpha * g_koopaFlameInnerAlpha;
         if (this->flames[i].life < 10.0f) {
@@ -380,7 +379,7 @@ inline void KoopaFireball::Draw() {
         m[1][3] = this->flames[i].pos.y;
         m[2][3] = this->flames[i].pos.z;
         Object_SetColorAlphaOnly(this->model, alpha, 0);
-        GXChannel_PushTransform(&channel, m);
+        channel.PushTransform(m);
     }
 }
 

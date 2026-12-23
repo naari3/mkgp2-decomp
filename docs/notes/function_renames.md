@@ -1040,3 +1040,12 @@ Offset- or number-style names left alone, and why:
   WarpZone_CheckEntry -> CheckEntry__13clWarpAutoRunFfff; ctor/dtor
   __ct__13clWarpAutoRunFb / __dt__13clWarpAutoRunFv, and
   __dt__22AIOwn<13clWarpAutoRun>Fv in car.cpp.
+- 12-23, lane 1: GXChannel is one class (include/game/types/GXChannel.h);
+  the C struct copy in GXChannelPrivate.h and include/game/extlib.h are gone.
+  GXChannel_PushTransform -> PushTransform__9GXChannelFPA4_f,
+  GXChannel_Unbind -> Unbind__9GXChannelFv, GXChannel_Bind ->
+  Bind__9GXChannelFv, GXChannel_Dtor -> __dt__9GXChannelFv, GXChannel_Init ->
+  __ct__9GXChannelFP8HSD_JObjP8HSD_DObjUiUc (the third argument is the
+  HSD_MObjSetup render mode, the fourth an unsigned char "bind now").
+  GXChannel_PushChannelColors stays a C function. Callers in clItemBox.cpp,
+  objview/*, clCGameKP.cpp and CoinSystem.c call the members.

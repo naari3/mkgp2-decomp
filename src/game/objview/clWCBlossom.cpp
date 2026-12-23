@@ -177,7 +177,6 @@ extern HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 extern unsigned char Cull_SphereVisible(Vec3f *pos, float radius);
 extern void PSMTXScale(Mtx m, float x, float y, float z);
 extern void Object_SetColorAlphaOnly(void *model, float alpha, int idx);
-extern void GXChannel_PushTransform(GXChannel *ch, Mtx m);
 }
 
 void clWCBlossom::Draw() {
@@ -200,7 +199,7 @@ void clWCBlossom::Draw() {
             m[1][3] = e->position.y;
             m[2][3] = e->position.z;
             Object_SetColorAlphaOnly(o->model, e->alpha, 0);
-            GXChannel_PushTransform(&ch, m);
+            ch.PushTransform(m);
         }
     }
 }
