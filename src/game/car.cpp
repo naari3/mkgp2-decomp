@@ -3397,25 +3397,12 @@ void clCarObject::SetSpeedScale(float v) { /* 0x8004F500 size:0xC KartMovement_S
     movement.get()->speedScale = v;
 }
 
-/* fakematch (volatile): the volatile z read pins the target z,y,x load order;
- * the volatile spill retains the original dead stack stores.
- * natural: *out = mv->velocity through a local Vec3 copy. */
 void clCarObject::GetVelocity(Vec3 *out) { /* 0x8004F50C size:0x34  KartItem_GetCarVelocityVec3 */
-    volatile Vec3 spill;
     KartMovement *mv = this->movement.get();
-    float x;
-    float y;
-    float z;
-
-    z = *(volatile float *)&mv->velocity.z;
-    y = mv->velocity.y;
-    x = mv->velocity.x;
-    spill.y = y;
-    out->x = x;
-    out->y = y;
-    spill.x = x;
-    spill.z = z;
-    out->z = z;
+    Vec3c v(mv->velocity.x, mv->velocity.y, mv->velocity.z);
+    out->x = v.x;
+    out->y = v.y;
+    out->z = v.z;
 }
 
 void clCarObject::SetVelocity(Vec3 *v) { /* 0x8004F540 size:0x20 KartItem_SetCarVelocityVec3 */
