@@ -35,11 +35,9 @@ struct HudResSet;
 /* TOP-END */
 
 extern "C" {
-void MemoryManager_TimedFree(void *p);
 const char *GetTextureByIdAndLang(int id, int lang);
 void PreloadResource(int id);
 void TexMgr_Apply(struct TextManager *t);
-void TexMgr_Init(void *t);
 void TexMgr_SetTexture(struct TextManager *t, const char *s, ...);
 extern int g_cupId;
 extern const float lbl_806D7C2C;

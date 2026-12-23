@@ -72,7 +72,6 @@ void PreviewModel_Queue(void *model, int a);
 const char *Item_GetLocalizedVariantText(int item, int line);
 extern void clRom_PurgeAll();
 extern void ResEntry_ReleaseAll();
-extern void SpriteHandle_ResetAll();
 extern void PreviewModel_FreeLists();
 void CalcEarnedCoins(void);
 const char *ItemRes_LookupByKey_Thunk(int key);
