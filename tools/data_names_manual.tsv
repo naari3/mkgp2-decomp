@@ -49,7 +49,7 @@ lbl_804FE080	g_backupBufferTexture	640x480 framebuffer copy (BackupBuffer_InitAs
 lbl_80677CC8	g_coinsCollectedBySlot	per kart slot coin counters (CoinSystem_UpdateAll)
 lbl_806D0F90	g_cardTaskManager	CardTaskManager destroyed by Game_Shutdown / ServiceButton_Handler
 lbl_806D10F4	g_sceneDrawListNextId	next archive id handed out by SceneDrawList_RegisterArchive
-lbl_803FE7E8	g_cardTaskFactories	{text, create} table used by card_task_manager_create
+lbl_803FE7E8	g_cardTaskFactories	{text, create} table used by the CardTaskManager constructor
 lbl_80598678	g_clRomTable	table cleared by ClRomTable_PurgeAll
 lbl_806CEFA0	g_texPaletteHeap	heap handle used by TEXLoadPalette / TEXReleasePalette
 lbl_806D11F8	g_texPaletteTotalLoadedSize	TEXPalette_GetTotalLoadedSize

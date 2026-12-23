@@ -344,6 +344,10 @@ clCSAnim_update	update__8clCSAnimFfff
 CSAnim_ResetTrack	ResetTrack__8clCSAnimFi
 CSAnim_PlayTrack	PlayTrack__8clCSAnimFi
 CSAnim_Append	Append__8clCSAnimFP8clCSAnim
+card_task_manager_create	__ct__15CardTaskManagerFUcUcUc
+CardTaskManager_Dtor	__dt__15CardTaskManagerFv
+CardTaskManager_Tick	Tick__15CardTaskManagerFv
+CardTaskManager_RenderOverlay	RenderOverlay__15CardTaskManagerFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
