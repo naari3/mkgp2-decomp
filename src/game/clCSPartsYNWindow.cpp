@@ -20,8 +20,6 @@ InputPlayer *InputMgr_GetPlayer(void **mgr, int idx);
 void UiSE_CountdownTick(int n);
 void UiSE_SelectChange(void);
 extern void clMnTimeSprTask_SetTimer(clMnTimeSprTask *c, int timer);
-extern void CSParts_PlayTrack1(LapItem *p);
-extern void CSParts_PlayTrack0(LapItem *p);
 extern void UiSE_Decide2(void);
 extern void clMnTimeSprTask_SetPos(clMnTimeSprTask *c, float x, float y);
 extern clMnTimeSprTask *clMnTimeSprTask_Create(int a, int b);
@@ -94,7 +92,7 @@ bool clCSPartsYNWindow::IsReady()
 void clCSPartsYNWindow::Render()
 {
     clCSPartsYNWindow *self = this;
-    MnPromptPair_Draw(self->prompts);
+    self->prompts->Draw();
     if (self->cd) {
         if (self->cd->CanDraw()) {
             self->cd->Draw();
@@ -167,7 +165,7 @@ void clCSPartsYNWindow::Draw()
         clMnTimeSprTask_SetTimer(self->cd, self->timer);
         self->cd->Update();
     }
-    MnPromptPair_Update(self->prompts);
+    self->prompts->Update();
     ((LapItem *)self->arrow)->Update();
     ((LapItem *)self->arrow)->Draw();
 }
@@ -194,16 +192,16 @@ void clCSPartsYNWindow::Update()
         if ((self->modeTimer += 1.0f) >= 15.0f) {
             self->mode = 1;
             self->modeTimer = 0.0f;
-            MnPromptPair_ShowPedal(self->prompts);
-            MnPromptPair_ShowHandle(self->prompts);
+            self->prompts->ShowPedal();
+            self->prompts->ShowHandle();
             if (self->cd == 0) {
                 self->cd = clMnTimeSprTask_Create(0, 0);
                 clMnTimeSprTask_SetPos(self->cd, 586.0f, 55.0f);
             }
             if (self->cur == 0) {
-                CSParts_PlayTrack1(((LapItem *)self->arrow));
+                self->arrow->PlayTrack1();
             } else {
-                CSParts_PlayTrack0(((LapItem *)self->arrow));
+                self->arrow->PlayTrack0();
             }
         }
         break;
@@ -240,9 +238,9 @@ void clCSPartsYNWindow::Update()
                     self->modeTimer = 0.0f;
                 }
                 if (i == 0) {
-                    CSParts_PlayTrack1(((LapItem *)self->arrow));
+                    self->arrow->PlayTrack1();
                 } else {
-                    CSParts_PlayTrack0(((LapItem *)self->arrow));
+                    self->arrow->PlayTrack0();
                 }
             } else {
                 s->scx = 1.0f;
@@ -272,8 +270,8 @@ void clCSPartsYNWindow::Update()
                 self->mode = 4;
             }
             self->modeTimer = 0.0f;
-            MnPromptPair_ClosePedal(self->prompts);
-            MnPromptPair_CloseHandle(self->prompts);
+            self->prompts->ClosePedal();
+            self->prompts->CloseHandle();
             UiSE_Decide2();
         }
         break;

@@ -1,5 +1,5 @@
 {
-  "src/game/auto_ONKARTHIT_block.c": {
+  "src/game/car.cpp": {
     ".data": [
       "CarObject_HandleItemEffect_data_803F75D0",
       "data_803F75D0_data_803F75EC",
@@ -8,7 +8,12 @@
       "jumptable_803F7668",
       "CarObjectManager_vtable_803F7690",
       "CarObject_data_803F769C",
-      "__vt__12clCollPlayer"
+      "__vt__12clCollPlayer",
+      "logic_error_bases",
+      "length_error_bases",
+      "__vt__Q23std12length_error",
+      "__vt__Q23std11logic_error",
+      "__vt__Q23std9exception"
     ],
     ".rodata": [
       "lbl_802EDA00",
@@ -27,7 +32,10 @@
       "__RTTI__18clItemBoxResponder",
       "__RTTI__11clCarObject",
       "lbl_806CEE10",
-      "__RTTI__12clCollPlayer"
+      "__RTTI__12clCollPlayer",
+      "__RTTI__Q23std9exception",
+      "__RTTI__Q23std11logic_error",
+      "__RTTI__Q23std12length_error"
     ]
   },
   "src/game/clMnPopup.cpp": {

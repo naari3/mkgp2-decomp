@@ -198,7 +198,7 @@ void RaceSlot_InitSlot(int, int, int, int, int);
 int GetStartPosition(int, float*, float*, float*);
 float GetCourseStartYaw();
 int GetKartSlotCharId(int);
-#include "game/auto_ONKARTHIT_block.h"
+#include "game/car.h"
 void KartItem_SetPlayerName(void*, unsigned short*);
 void KartItem_SetRankIcon(void*, int);
 void SetPlayerCarObject(CarObject*);
@@ -537,7 +537,7 @@ clGameBattle::~clGameBattle() {
         delete this->collision;
         ProcessSystemTick("coll free!");
         for (int i=0; i<4; ++i) {
-            if (g_itemSelects[i]) ItemSelect_Dtor(g_itemSelects[i], 1);
+            if (g_itemSelects[i]) delete g_itemSelects[i];
             g_itemSelects[i] = 0;
         }
         Tachometer_Destroy();

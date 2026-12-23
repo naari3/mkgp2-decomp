@@ -5,11 +5,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern char clMnPopup_rodata_803C0784[];
-extern char clMnPopup_rodata_803C07A8[];
-extern char lbl_803C10E4[];
-extern char lbl_803C10FC[];
-
 const int lbl_806DA848 = 120;
 const int lbl_806DA84C = 600;
 const int lbl_806DA850 = 120;

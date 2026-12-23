@@ -65,7 +65,11 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
 - **Units parked with an unsolved order puzzle**: clCSSceneAttract
   (text order), KartMovement (extab order, three near misses in
   `docs/thread_tips.md`, "KartMovement without the size knob"),
-  auto_ONKARTHIT_block.c (= car.cpp; text, data and extab order),
+  car.cpp (text, data and extab order; since 12-23 the unit is car.cpp
+  again, C++ except CarObject_FrameUpdate and the tail, 62 of its 84
+  functions members; an MslObject using the real std::vector<bool>.
+  Next there: clCollPlayer's list (StlList_*, CollPlayerList*) as the
+  real std::list; see docs/notes/msl_cpp.md),
   clMnPopup (data order), DbgMenu, Sci2Card, CardCreate_Page and RivalRun
   (pool order fixed by their literals).
 
@@ -117,7 +121,7 @@ By kind, as the restoration page sorts them (approximate):
 | Function or data order | 16 | The reordered and extab-ordered units above. |
 | Uncalled function that only places strings | 10 | We recommend keeping them (the strings show dropped code); naari3 has not decided. A natural form that matches may replace one. |
 
-Files with the most marks: auto_ONKARTHIT_block.c 17 (parked), clEnemyRunInterface 6,
+Files with the most marks: car.cpp 17 (parked), clEnemyRunInterface 6,
 clEnemyThink 5, KartMovement 5 (parked), NamCamFlow 4, clFlowCourse 4, acsocket.c 4.
 
 Marks are allowed when no natural form matches, but each must say
@@ -257,7 +261,7 @@ view of +0x4C) and clRipple/clSea vertex attributes (VtxDesc).
 
 What the 35 left are:
 
-- Units owned elsewhere (13): auto_ONKARTHIT_block.c ×7 (CarObjectManager, KartDriverBusView,
+- Units owned elsewhere (13): car.cpp ×7 (CarObjectManager, KartDriverBusView,
   KartDriverHitView, CarHeadView, OnHitEvent → ItemObject, ItemStateBlock, ItemEffectLaneRun),
   DbgMenu.cpp ×2, clCGameKP.cpp ×2, clFlow.cpp, clCSSceneAttract.cpp (ListValueNode → clCSAnim).
 - 0x80140000-0x801D0000, third lane (9): clFlowChara CharaJoint (HSD_JObj), clFlowCourse,

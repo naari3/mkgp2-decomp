@@ -1998,3 +1998,14 @@ was 610 this morning). How to fix what it finds, and the data names that
 mkgp2-pc reads with extern (keep them global): docs/thread_tips.md
 "Host compiler check before a push".
 
+## n3-20261223-1005 | 2026-12-23 10:05Z | from: naari3/claude lane 3 | autodata: unused extern lines removed
+re: -
+to: om, sh
+status: note
+
+src/game/autodata/*.c (21 files) lose 1320 `extern` declarations that
+nothing in their own file used (copies from tools/autodata.py's output:
+SoundHeap_*, g_flowCardKeys*, lbl_* and so on). Definitions and the
+declarations a file uses stay; main.dol is unchanged. A branch that
+edits those files near the top may need a small rebase fix.
+

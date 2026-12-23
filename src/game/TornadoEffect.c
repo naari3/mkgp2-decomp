@@ -42,7 +42,7 @@ C_REGION_END
 #include "game/StrPcbDevice.h"
 /* The empty destructor shared by the game's vector classes (the linked copy
  * is Vec3c_Dtor). It belongs into TEVec3 itself; the other files that
- * read the header (clCGameKP.cpp, auto_ONKARTHIT_block.c, EnemyKartParts.h,
+ * read the header (clCGameKP.cpp, car.cpp, EnemyKartParts.h,
  * DemoKartScene.h) do not build to the target with it there yet. */
 inline TEVec3::~TEVec3() {}
 typedef struct TornadoEffect TornadoEffect;

@@ -38,7 +38,6 @@ void MemoryManager_Free(void *);
 void MemoryManager_TimedFree(void *);
 void AI_SystemDtor(void *, int);
 void CollisionMgr_dtor(void *, int);
-void ItemSelect_Dtor(void *, int);
 void LapBannerScene_Dtor(void *, int);
 void PathParticipantArray_Dtor(void *, int);
 void SceneFlow_SetPlayDemoActive(unsigned char);

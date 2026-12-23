@@ -37,6 +37,7 @@ public:
     virtual void Finish() { delete this; }
     virtual void Update();
     virtual void Draw();
+    void TickHud();
 };
 
 #endif /* GAME_TYPES_CLCSRESULTCHALLENGE_H */

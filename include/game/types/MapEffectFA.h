@@ -6,7 +6,7 @@
 
 /* The fairy map effect (magic_stick / magic_pink / magic_white, 0xBC bytes):
  * src/game/mapeffect/MapEffectFA.cpp. clKPTrap gives one to each trap that
- * grows. MapEffectFA_Update / MapEffectFA_Draw are its frame. */
+ * grows. Update / Draw are its frame. */
 struct MapEffectPart {
     HSD_JObj *joint;
     int frame;
@@ -24,11 +24,8 @@ struct MapEffectFA {
     MapEffectPart parts[6];
     MapEffectFA();
     ~MapEffectFA();
+    void Update();
+    void Draw();
 };
-
-extern "C" {
-void MapEffectFA_Update(MapEffectFA *self);
-void MapEffectFA_Draw(MapEffectFA *self);
-}
 
 #endif /* GAME_TYPES_MAPEFFECTFA_H */

@@ -429,7 +429,7 @@ void clCSSceneAccoladeTA::Update() {
         state = 10;
         break;
     case 10:
-        clCSPartsTARanking_Show(record);
+        record->Show();
         timer = lbl_806DB074;
         state = 11;
         break;

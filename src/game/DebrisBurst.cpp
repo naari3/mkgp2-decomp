@@ -113,39 +113,39 @@ static inline float DebrisBurst_Rand(CastleDebris *self) {
 
 extern "C" {
 
-void DebrisBurst_Draw(CastleDebris *self) {
-    Object_RenderJObjTree(self->model, 7);
-    self->splash->Draw();
+void CastleDebris::Draw() {
+    Object_RenderJObjTree(this->model, 7);
+    this->splash->Draw();
 }
 
-void DebrisBurst_Update(CastleDebris *self) {
+void CastleDebris::Update() {
     unsigned int g;
     int i;
     Vec3f pos;
 
     for (g = 0; g < 4; g++) {
-        if (self->groups[g].active) {
+        if (this->groups[g].active) {
             for (i = 0; i < sDebrisSpawn[g].count; i++) {
-                if (self->groups[g].items[i].alive) {
-                    HSD_JObjGetTranslation(self->groups[g].items[i].jobj, &pos);
-                    if (self->groups[g].items[i].vel.y > -10.0f) {
-                        self->groups[g].items[i].vel.y -= 0.2f;
+                if (this->groups[g].items[i].alive) {
+                    HSD_JObjGetTranslation(this->groups[g].items[i].jobj, &pos);
+                    if (this->groups[g].items[i].vel.y > -10.0f) {
+                        this->groups[g].items[i].vel.y -= 0.2f;
                     }
-                    PSVECAdd(&pos, &self->groups[g].items[i].vel, &pos);
-                    HSD_JObjSetTranslate(self->groups[g].items[i].jobj, &pos);
+                    PSVECAdd(&pos, &this->groups[g].items[i].vel, &pos);
+                    HSD_JObjSetTranslate(this->groups[g].items[i].jobj, &pos);
                     if (pos.y < -110.0f) {
-                        self->splash->Spawn(pos.x, pos.y, pos.z, 2.5f);
-                        HSD_JObjSetFlags(self->groups[g].items[i].jobj, 0x10);
-                        self->groups[g].items[i].alive = 0;
+                        this->splash->Spawn(pos.x, pos.y, pos.z, 2.5f);
+                        HSD_JObjSetFlags(this->groups[g].items[i].jobj, 0x10);
+                        this->groups[g].items[i].alive = 0;
                     }
                 }
             }
         }
     }
-    self->splash->Update();
+    this->splash->Update();
 }
 
-int DebrisBurst_TriggerNear(CastleDebris *self, Vec3f *at, float radius) {
+int CastleDebris::TriggerNear(Vec3 *at, float radius) {
     unsigned int g;
     int i;
     float range;
@@ -154,21 +154,21 @@ int DebrisBurst_TriggerNear(CastleDebris *self, Vec3f *at, float radius) {
     range = 10.0f + radius;
     range = range * range;
     for (g = 0; g < 4; g++) {
-        if (!self->groups[g].active) {
+        if (!this->groups[g].active) {
             Vec3_Subtract(at, &sDebrisSpawn[g].pos, &d);
             d.y = 0.0f;
             if (PSVECSquareMag(&d) < range) {
-                HSD_JObjSetFlagsAll(self->groups[g].root, 0x10);
+                HSD_JObjSetFlagsAll(this->groups[g].root, 0x10);
                 for (i = 0; i < sDebrisSpawn[g].count; i++) {
-                    HSD_JObjClearFlags(self->groups[g].items[i].jobj, 0x10);
-                    self->groups[g].items[i].alive = 1;
-                    float angle = 360.0f * DebrisBurst_Rand(self);
-                    float speed = 5.0f * DebrisBurst_Rand(self);
-                    self->groups[g].items[i].vel.x = speed * LUT_Sin12Bit(angle);
-                    self->groups[g].items[i].vel.y = speed * LUT_Sin12Bit(90.0f * DebrisBurst_Rand(self));
-                    self->groups[g].items[i].vel.z = speed * LUT_CosineDeg(angle);
+                    HSD_JObjClearFlags(this->groups[g].items[i].jobj, 0x10);
+                    this->groups[g].items[i].alive = 1;
+                    float angle = 360.0f * DebrisBurst_Rand(this);
+                    float speed = 5.0f * DebrisBurst_Rand(this);
+                    this->groups[g].items[i].vel.x = speed * LUT_Sin12Bit(angle);
+                    this->groups[g].items[i].vel.y = speed * LUT_Sin12Bit(90.0f * DebrisBurst_Rand(this));
+                    this->groups[g].items[i].vel.z = speed * LUT_CosineDeg(angle);
                 }
-                self->groups[g].active = 1;
+                this->groups[g].active = 1;
                 return g;
             }
         }
@@ -176,23 +176,23 @@ int DebrisBurst_TriggerNear(CastleDebris *self, Vec3f *at, float radius) {
     return -1;
 }
 
-int DebrisBurst_CountActive(CastleDebris *self) {
+int CastleDebris::CountActive() {
     int n = 0;
     unsigned int g;
 
     for (g = 0; g < 4; g++) {
-        if (self->groups[g].active == 1) {
+        if (this->groups[g].active == 1) {
             n++;
         }
     }
     return n;
 }
 
-int DebrisBurst_AllActive(CastleDebris *self) {
+unsigned char CastleDebris::AllActive() {
     unsigned int g;
 
     for (g = 0; g < 4; g++) {
-        if (self->groups[g].active == 0) {
+        if (this->groups[g].active == 0) {
             return 0;
         }
     }

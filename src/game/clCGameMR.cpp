@@ -78,10 +78,9 @@ extern void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 extern void HSD_StateInvalidate(int state);
 #include "game/SpriteGroupCreate.h"
 extern void ItemObjectManager_Render(void);
-#include "game/auto_ONKARTHIT_block.h"
+#include "game/car.h"
 void Object_RenderJObjEx(void *o, void *node, int mask);
 #include "game/LakituStart.h"
-extern void SuikaBallObj_Render(void *o);
 #include "game/TransitionEffect.h"
 #include "game/TransparentDraw.h"
 extern void __assert(const char *file, int line, const char *cond);
@@ -144,7 +143,6 @@ void RankingTable_Init(void *ctx);
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
 void __dt__7clCGameFv(void *p, int flag);
-void SuikaBallObj_Dtor(void *p, int flag);
 extern Deletable *g_itemBoxManager;
 extern char __vt__9clCGameMR[];
 void SoundChannels_ClearAll(void);
@@ -607,7 +605,7 @@ clCGameMR::~clCGameMR()
         }
         delete self->environment;
         delete self->hud;
-        SuikaBallObj_Dtor(self->suikaBall, 1);
+        delete self->suikaBall;
         if (self->goalLine != 0) {
             MemoryManager_TimedFree(self->goalLine);
         }
@@ -831,7 +829,7 @@ void clCGameMR::Draw()
         CourseEnvironment_RenderObjects_Timed(self->environment);
         CourseEnvironment_RenderSubsystemPass2_Timed(self->environment);
         ItemObjectManager_Render();
-        SuikaBallObj_Render(self->suikaBall);
+        self->suikaBall->Render();
         self->sea->Draw();
         self->ripple->Draw();
         for (unsigned int i = 0; i < 3; i++) {

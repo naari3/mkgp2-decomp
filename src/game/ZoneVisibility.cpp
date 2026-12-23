@@ -10,29 +10,29 @@ void CObj_GetEyePosition(void *, Vec3f *);
 void HSD_JObjClearFlagsAll(HSD_JObj *, unsigned int);
 void HSD_JObjSetFlagsAll(HSD_JObj *, unsigned int);
 
-void ZoneVisibility_Update(ZoneVisibility *self) {
+void ZoneVisibility::Update() {
     Vec3f pos;
     unsigned int mask;
     Zone *zone;
-    if (!self->zones) return;
+    if (!this->zones) return;
     void *scene = GetCourseScene3D();
     if (!scene) return;
     CObj_GetEyePosition(scene, &pos);
-    self->cur = -1;
-    for (zone = self->zones; zone; zone = zone->next) {
+    this->cur = -1;
+    for (zone = this->zones; zone; zone = zone->next) {
         unsigned char contains;
         if (zone->vol) contains = zone->vol->Contains(&pos);
         else contains = 0;
         if (contains) {
             mask = zone->GetMask();
-            for (int i = 0; i < self->count; i++) {
-                HSD_JObj *joint = self->joints[i];
+            for (int i = 0; i < this->count; i++) {
+                HSD_JObj *joint = this->joints[i];
                 if (joint) {
                     if (mask & (1 << i)) HSD_JObjClearFlagsAll(joint, 0x10);
                     else HSD_JObjSetFlagsAll(joint, 0x10);
                 }
             }
-            self->cur = zone->id;
+            this->cur = zone->id;
             break;
         }
     }
@@ -46,7 +46,7 @@ void ZoneVisibility_Update(ZoneVisibility *self) {
  * constructor picks a joint-name list and a
  * zone list for the current cup and round, resolves the joints, and builds a
  * linked list of zones; each frame the first zone containing the camera
- * decides which joints are visible (ZoneVisibility_Update, at the top of the file).
+ * decides which joints are visible (Update, at the top of the file).
  * Real C++ for the inlined zone deletes; mangled names are bridged in
  * tools/extab_user_renames.json.
  */

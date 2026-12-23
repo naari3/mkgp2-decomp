@@ -96,7 +96,7 @@ static inline bool InRect(float x, float z, const float *r) {
 
 #pragma explicit_zero_data on
 #include "src/game/clDNBress_anim.inc"
-#include "game/auto_ONKARTHIT_block.h"
+#include "game/car.h"
 #include "game/clGame.h"
 #include "game/JObjInline.h"
 /* After the animation tables: second in .sdata2, behind kYIA_waterfall_Names. */

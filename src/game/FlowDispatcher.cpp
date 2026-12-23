@@ -258,21 +258,15 @@ extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
 
 #include "game/types/FlowDispatcher.h"
 
-/* 0x8002C554: deleting destructor of the flow dispatcher. */
-extern "C" FlowDispatcher *FlowDispatcher_Dtor(FlowDispatcher *self, short flag)
+/* 0x8002C554, linked as FlowDispatcher_Dtor (main.c calls it by that name). */
+FlowDispatcher::~FlowDispatcher()
 {
-    if (self != 0) {
-        if (self->current != 0) {
-            delete self->current;
-        }
-        if (self->menu != 0) {
-            delete self->menu;
-        }
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
+    if (current != 0) {
+        delete current;
     }
-    return self;
+    if (menu != 0) {
+        delete menu;
+    }
 }
 
 /* ---- MainGameLoop.cpp ---- */

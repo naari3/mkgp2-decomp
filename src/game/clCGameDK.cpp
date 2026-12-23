@@ -71,7 +71,7 @@ void CourseObjectManager_Init(void);
 #include "game/clGameMain.h"
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/clItemBoxManager.h"
-#include "game/auto_ONKARTHIT_block.h"
+#include "game/car.h"
 void KartMovement_EquipItem(void *obj, int item);
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 void Scene3D_SetupProjection(void *scene, float a, float b);

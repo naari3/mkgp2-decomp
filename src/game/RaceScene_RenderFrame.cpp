@@ -6,7 +6,7 @@
 #include "game/types/clCamera.h"
 #include "game/types/clGameBattle.h"
 #include "game/HudPartMask.h"
-#include "game/auto_ONKARTHIT_block.h"
+#include "game/car.h"
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 #include "game/clGameMain.h"

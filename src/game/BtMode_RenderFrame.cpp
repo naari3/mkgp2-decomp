@@ -30,7 +30,7 @@ extern void *g_screenEffect;
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
 #include "game/clGame.h"
-#include "game/auto_ONKARTHIT_block.h"
+#include "game/car.h"
 void clCamera_DebugDraw(clCamera *cam);
 #include "game/LakituStart.h"
 #include "game/JyugemuFlag.h"

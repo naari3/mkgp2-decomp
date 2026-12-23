@@ -7,8 +7,8 @@
 extern "C" {
 #pragma push
 #pragma use_lmw_stmw on
-/* ---- ItemObject_CheckKartCollision.c ---- */
-/* ItemObject_CheckKartCollision (0x800D78FC): item sphere vs kart cone hull.
+/* ---- ItemObject::CheckKartCollision.c ---- */
+/* 0x800D78FC->CheckKartCollision(): item sphere vs kart cone hull.
  * The kart is a vertical cone of height 60*scale whose radius blends from
  * 10*scale*k at the base to 40*scale*k at the top. On contact, collision priorities
  * 1..3 are knocked upward and remember the kart; kind 4 stops the kart. */
@@ -18,9 +18,7 @@ extern void Vec3_Copy(Vec *dst, const Vec *src);
 extern void GetSpawnPosition(Vec *out, float x, float y, float z);
 
 extern float Vec3_HorizontalDistance(const Vec *a, const Vec *b);
-
-void ItemObject_CheckKartCollision(ItemObject *kart, ItemObject *item)
-{
+void ItemObject::CheckKartCollision(ItemObject *item) {
     Vec kartPos;
     Vec itemPos;
     float kartY;
@@ -35,13 +33,13 @@ void ItemObject_CheckKartCollision(ItemObject *kart, ItemObject *item)
     float top;
     float dist;
 
-    if (kart == 0 || item == 0) {
+    if (this == 0 || item == 0) {
         return;
     }
 
-    Vec3_Copy(&kartPos, &kart->position);
-    scale = kart->scale;
-    radiusScale = kart->kartCollision.radiusScale;
+    Vec3_Copy(&kartPos, &this->position);
+    scale = this->scale;
+    radiusScale = this->kartCollision.radiusScale;
     height = 60.0f * scale;
     baseR = (10.0f * scale) * radiusScale;
     topR = (40.0f * scale) * radiusScale;
@@ -74,16 +72,16 @@ void ItemObject_CheckKartCollision(ItemObject *kart, ItemObject *item)
         item->hitState = 2;
         item->hitSource = 2;
         GetSpawnPosition(&item->hitImpulse, 0.0f, 1.0f, 0.0f);
-        item->hitBy = kart;
+        item->hitBy = this;
     } else if (item->hitPriority == 4) {
-        kart->hitState = 2;
-        kart->hitSource = 1;
-        GetSpawnPosition(&kart->hitImpulse, 0.0f, 0.0f, 0.0f);
+        this->hitState = 2;
+        this->hitSource = 1;
+        GetSpawnPosition(&this->hitImpulse, 0.0f, 0.0f, 0.0f);
     }
 }
 
-/* ---- ItemObject_CheckPairCollision.c ---- */
-/* ItemObject_CheckPairCollision (0x800D7ACC): sphere test between two item
+/* ---- ItemObject::CheckPairCollision.c ---- */
+/* 0x800D7ACC->CheckPairCollision(): sphere test between two item
  * objects; on overlap the lower-priority one (or both on a tie) is pushed out
  * along the centre line and flagged as hit. */
 #include "game/types/ItemObject.h"
@@ -94,9 +92,7 @@ extern void Vec3_Scale(float scale, Vec *dst, const Vec *src);
 extern void Vec3_Add_DestFirst(Vec *dst, const Vec *a, const Vec *b);
 
 extern float Vec3_DistanceSqrt(const Vec *a, const Vec *b);
-
-void ItemObject_CheckPairCollision(ItemObject *a, ItemObject *b)
-{
+void ItemObject::CheckPairCollision(ItemObject *b) {
     ItemObject *obj[2];
     Vec d;
     Vec pos[2];
@@ -104,12 +100,12 @@ void ItemObject_CheckPairCollision(ItemObject *a, ItemObject *b)
     int hit[2];
     int i;
 
-    if (a == 0 || b == 0) {
+    if (this == 0 || b == 0) {
         return;
     }
-    obj[0] = a;
+    obj[0] = this;
     obj[1] = b;
-    if (a->hitPriority == 1 && b->hitPriority == 1) {
+    if (this->hitPriority == 1 && b->hitPriority == 1) {
         return;
     }
 
@@ -277,12 +273,10 @@ static inline void DestroySlots(ItemObject *first)
 }
 
 extern "C" {
-void ItemObjectManager_RenderImpl(ItemObjectManager *manager);
-void ItemObjectManager_TickActiveItems(ItemObjectManager *manager);
 void ItemObjectManager_Render(void)
 {
     ScopedTimer timer(0x1D);
-    ItemObjectManager_RenderImpl(&g_itemObjectManager);
+    g_itemObjectManager.RenderImpl();
 }
 void ItemObjectManager_Reset(void)
 {
@@ -296,7 +290,7 @@ void ItemObjectManager_Reset(void)
 void ItemObjectManager_Update(void)
 {
     ScopedTimer timer(0x1C);
-    ItemObjectManager_TickActiveItems(&g_itemObjectManager);
+    g_itemObjectManager.TickActiveItems();
 }
 }
 
@@ -412,9 +406,9 @@ static inline void DrawShadow(ItemObjectManager *mgr, ItemObject *slot, float sc
     Object_RenderJObjTree(mgr->shadowObj, 7);
 }
 
-void ItemObjectManager_RenderImpl(ItemObjectManager *mgr)
+void ItemObjectManager::RenderImpl()
 {
-    ItemObject *slot = mgr->slots;
+    ItemObject *slot = this->slots;
     int i;
     float fwd;
     float lat;
@@ -442,7 +436,7 @@ void ItemObjectManager_RenderImpl(ItemObjectManager *mgr)
                 SpriteSlot_RegisterDraw(&slot->sprite);
             }
         }
-        if (mgr->shadowObj != 0 && slot->visible && slot->sprite.animated && slot->sprite.castShadow) {
+        if (this->shadowObj != 0 && slot->visible && slot->sprite.animated && slot->sprite.castShadow) {
             y = slot->center.y;
             if (ItemGround_RenderType(slot->center, &slot->center.y)) {
                 scale = 0.5f * slot->radius * ((200.0f - (y - slot->center.y)) / 200.0f);
@@ -451,7 +445,7 @@ void ItemObjectManager_RenderImpl(ItemObjectManager *mgr)
                     if (0.0f < alpha) {
                         fwd = ProbeForward(slot);
                         lat = ProbeLateral(slot);
-                        DrawShadow(mgr, slot, scale, alpha, fwd, lat);
+                        DrawShadow(this, slot, scale, alpha, fwd, lat);
                     }
                 }
             }
@@ -469,14 +463,12 @@ void ItemObjectManager_RenderImpl(ItemObjectManager *mgr)
 #include "game/types/ItemObjectManager.h"
 
 extern void ItemHitRegistry_PruneStale(void);
-extern void ItemObject_CheckKartCollision(ItemObject *kart, ItemObject *other);
-extern void ItemObject_CheckPairCollision(ItemObject *a, ItemObject *b);
 extern int JointByName_GetWorldPosition(Vec *out, void *sprite, const char *joint);
 extern void SpriteSlot_TickAnim(SpriteSlot *sprite);
 extern void Vec3_Copy(Vec *dst, const Vec *src);
 
 #pragma use_lmw_stmw on
-void ItemObjectManager_TickActiveItems(ItemObjectManager *m)
+void ItemObjectManager::TickActiveItems()
 {
     ItemObject *a;
     ItemObject *b;
@@ -484,7 +476,7 @@ void ItemObjectManager_TickActiveItems(ItemObjectManager *m)
     int j;
 
     for (i = 0; i < 256; i++) {
-        a = &m->slots[i];
+        a = &this->slots[i];
         if (a->inUse) {
             if (a->tick) {
                 a->tick(a);
@@ -499,7 +491,7 @@ void ItemObjectManager_TickActiveItems(ItemObjectManager *m)
     }
 
     for (i = 0; i < 256; i++) {
-        a = &m->slots[i];
+        a = &this->slots[i];
         if (a->inUse) {
             const ItemModelRow *desc = &g_itemDescriptorTable[a->sprite.cls];
             if (desc->hasJoint) {
@@ -517,12 +509,12 @@ void ItemObjectManager_TickActiveItems(ItemObjectManager *m)
     }
 
     for (i = 0; i < 255; i++) {
-        a = &m->slots[i];
+        a = &this->slots[i];
         if (!a->inUse || !a->hitPriority || !a->hitState) {
             continue;
         }
         for (j = i + 1; j < 256; j++) {
-            b = &m->slots[j];
+            b = &this->slots[j];
             if (!b->inUse || !b->hitPriority || !b->hitState) {
                 continue;
             }
@@ -542,16 +534,16 @@ void ItemObjectManager_TickActiveItems(ItemObjectManager *m)
                 continue;
             }
             if (a->hitPriority == 5) {
-                ItemObject_CheckKartCollision(a, b);
+                a->CheckKartCollision(b);
             } else if (b->hitPriority == 5) {
-                ItemObject_CheckKartCollision(b, a);
+                b->CheckKartCollision(a);
             } else {
-                ItemObject_CheckPairCollision(a, b);
+                a->CheckPairCollision(b);
             }
         }
     }
 
-    m->frame++;
+    this->frame++;
     ItemHitRegistry_PruneStale();
 }
 

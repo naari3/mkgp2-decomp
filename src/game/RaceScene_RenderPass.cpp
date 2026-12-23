@@ -194,7 +194,7 @@ int GetKartStartSlot(int displayIdx);
 void GetStartPosition(int slot, float *x, int flag, float *y);
 float GetCourseStartYaw(void);
 int GetKartSlotCharId(int slot);
-#include "game/auto_ONKARTHIT_block.h"
+#include "game/car.h"
 void SetPlayerCarObject(CarObject *car);
 void *CourseData_GetDefaultPathKey_Safe(void);
 void LakituStart_SetCountdownHoldFrames(LakituStart *lakitu, int frames);
@@ -294,7 +294,6 @@ void HSD_StateInvalidate(int mask);
 extern Deletable *g_courseData;
 
 void AI_SystemDtor(void *p, int flag);
-void ItemSelect_Dtor(void *p, int flag);
 void HitMessageOverlay_Destroy(void);
 void VfxSlotMgr_Shutdown(void);
 #include "game/ClRomTable_PurgeAll.h"
@@ -634,7 +633,7 @@ clGameSingle::~clGameSingle()
         AI_SystemDtor(this->ai, 1);
         delete this->coll;
         ProcessSystemTick("coll free!");
-        ItemSelect_Dtor(g_itemSelects[0], 1);
+        delete g_itemSelects[0];
         Tachometer_Destroy();
         HitMessageOverlay_Destroy();
         ProcessSystemTick("citemsel tachometer hitface free!");

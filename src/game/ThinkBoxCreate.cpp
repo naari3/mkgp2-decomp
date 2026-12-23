@@ -988,7 +988,7 @@ C_REGION_END
 #pragma use_lmw_stmw on
 #include "game/types/Vec3.h"
 #include "game/clNormal3D.h"
-#include "game/auto_ONKARTHIT_block.h"
+#include "game/car.h"
 #include "game/AIItemSlot.h"
 extern "C"{
 extern int g_totalLaps;

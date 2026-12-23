@@ -5,8 +5,6 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-extern void SoundHeap_Free();
-extern void SoundHeap_Alloc();
 extern char g_flowCardKeysHiragana[];
 extern char g_flowCardKeysHiraganaDakuten[];
 extern char g_flowCardKeysHiraganaHandakuten[];

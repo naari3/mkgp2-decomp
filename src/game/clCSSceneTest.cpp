@@ -35,7 +35,6 @@ void TaRecord_InsertResult(void *, int, int, int, int, float);
 unsigned char PlayerData_AllCupsCleared3rd(void *, int);
 void SetCourseParams(unsigned int, int, int, int);
 void SpriteHandle_DrawSingleLayer(int on);
-void clCSResultGP_DrawModels(void *d);
 void PreviewModel_RenderAll(void);
 void HSD_StateInvalidate(int state);
 char *get_title_name(void *, int, unsigned char, int, int);
@@ -592,7 +591,7 @@ void clCSSceneTest::Draw() {
         if (panel->CanDraw()) {
             panel->Draw();
             SpriteHandle_DrawSingleLayer(0);
-            clCSResultGP_DrawModels(panel);
+            ((clCSResultGP *)panel)->DrawModels();
             SpriteHandle_DrawSingleLayer(1);
         }
         break;

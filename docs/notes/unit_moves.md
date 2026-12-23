@@ -65,6 +65,8 @@ src/game/CSPartsResultRank.c	src/game/CSPartsResultRank.cpp
 src/game/CSPartsResultStage.c	src/game/CSPartsResultStage.cpp
 src/game/CSPartsResultTimeNum.c	src/game/CSPartsResultTimeNum.cpp
 src/game/clCSPartsYNWindow.c	src/game/clCSPartsYNWindow.cpp
+src/game/auto_ONKARTHIT_block.c	src/game/car.cpp
+include/game/auto_ONKARTHIT_block.h	include/game/car.h
 ```
 
 ## Edits to files that have a mkgp2-pc patch (not moves)
@@ -88,3 +90,7 @@ src/game/clCSPartsYNWindow.c	src/game/clCSPartsYNWindow.cpp
   `char *` names and `char **handleFiles`, and include/game/types/CourseData.h
   has `char *` for its file-name members. Port hunks whose context sits on
   these lines need it adjusted; some port fixes may no longer be needed.
+- car.cpp rename (12-23, lane 1): CoinChallenge.cpp, ThinkBoxCreate.cpp and
+  clGameBattle.cpp include "game/car.h" instead of
+  "game/auto_ONKARTHIT_block.h" (and a comment names car.cpp); a port hunk
+  on that line needs its context adjusted.

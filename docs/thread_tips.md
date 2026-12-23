@@ -2399,7 +2399,7 @@ Renamed from names the binary itself holds (assert, debug print and
 placement-new strings): Camera_Create.cpp -> shadow.cpp, InputCmd.cpp ->
 cmd.cpp, nsEffectSpeed.cpp -> ef_speed.cpp; SceneRender.cpp -> callback.cpp
 by analogy (ASSUMED). Still to rename: ShadowBillboard.c is playcamera.cpp
-(needs its C parts wrapped first), auto_ONKARTHIT_block.c is car.cpp,
+(needs its C parts wrapped first), car.cpp is car.cpp,
 clFlowCourse.cpp is flow_course.cpp and csAnim.c is csAnim.cpp (other lanes).
 
 ### An autodata string right before a unit's .rodata is usually that unit's
@@ -3336,7 +3336,7 @@ linker removes it from .text and only the constants remain.
   clCSScenePlayDemo.cpp, clCSSceneTest.cpp, MapEffectFA.cpp,
   clFlowBtPlease.cpp, PlayerData_GrantItem.c, clEnemyThink.cpp,
   Sci2Card_BuildRetryReceiptLine.c, RankLog_rodata.inc,
-  auto_ONKARTHIT_block.c, and the autodata units rodata_802E89A0.c,
+  car.cpp, and the autodata units rodata_802E89A0.c,
   rodata_8032D098.c (their first object). rodata_803C2840.c went into
   clYokome.cpp on 12-22: an autodata file that starts with this table is
   the head of the .rodata of the unit behind it.
@@ -5423,7 +5423,7 @@ opposite `-inline auto` / `noauto` setting and compares. Result on 12-23:
 
 79 marks in src and include on 12-23 (28 hand, 24 permuter, 8 register
 allocation / regalloc, 5 pragma, 4 scheduling, 10 single kinds; 11 of them in
-auto_ONKARTHIT_block.c, 9 in src/triforce). The stated `natural:` form of
+car.cpp, 9 in src/triforce). The stated `natural:` form of
 each of these was compiled against today's headers; none matches. Lines are
 differing instructions in the one function that changes:
 
@@ -5662,7 +5662,7 @@ definitions in another unit (43 hits); still open, by address:
 Object_DtorWithGXSync (clNormal3D.cpp), TerrainStepper_Dtor (StrPcb_988.c),
 Vec3c_Dtor (StrPcb.c), PathParticipantArray_Dtor (PathManager.cpp),
 PathCursor_Free / _InitFromPath (PathCursor.c), CourseEnvironment_Ctor /
-_Dtor, Quat_Dtor (auto_ONKARTHIT_block.c), KartEffectFadeTransit_Init /
+_Dtor, Quat_Dtor (car.cpp), KartEffectFadeTransit_Init /
 _Dtor, AudioChannel_DtorWithSeStop / KartAudioChannel_Init, ItemSelect_Init
 (takes the vtable as a parameter now), PlayCamera_Dtor (ShadowBillboard.c),
 GXChannel_Init / _Dtor (extlib.cpp uses the C struct of GXChannelPrivate.h
@@ -5712,6 +5712,20 @@ the C++ conversion first.
   written against stand-in node types), KartPreview_ctor and
   clModelMgr_Delete (stand-in class names that differ from the key's class).
 
+- 12-23, by shape instead of by key: a plain function `T *f(T *self, short
+  flag)` that ends in `if (flag > 0) MemoryManager_TimedFree(self); return
+  self;` is a destructor even when no user has a `__dt__` key for it (the
+  users then call it by its C name). Done that way: FlowDispatcher
+  (FlowDispatcher.cpp), KartPreview (KartPreviewObj.cpp, both members; the
+  users' key names the class `KPRival`, which does not matter because the
+  link name is the old C name). Left: DestroyCardTaskManager, FlowPanel,
+  KartDriver_Dtor, AI_SystemDtor, the clCSSceneAttract lists (lane 2's
+  units), CourseEnvironment_Dtor (view type), LGuard_dtor, clModelMgr_Delete.
+- Users: `X_Dtor(p, 1)` became `delete p` in RaceScene_RenderPass.cpp,
+  clGameBattle.cpp, clCSScenePlayDemo.cpp (ItemSelect) and clFlowItem.cpp
+  (SpriteAnimHandle, three of four sites: `bgSpr[i]` in the scene destructor
+  needs the call form, `delete` there is 4 bytes shorter).
+
 ## A hand copy of a function inside its caller: count the statements (12-23)
 
 - extlib.cpp: GXChannel's constructor carried a 60-line `BindInline` copy of
@@ -5751,7 +5765,7 @@ the C++ conversion first.
   one is in another unit).
 - Where to look next: units without `deferred` that have `*_Inline`,
   `*Local` or `*_inl` copies beside the real function (Backup.cpp,
-  auto_ONKARTHIT_block.c's `_inl`), and any unit whose leaf functions sit
+  car.cpp's `_inl`), and any unit whose leaf functions sit
   at the end of its .text.
 
 ## Inline helpers that repeat a real function of the same unit (12-23)
@@ -6597,7 +6611,7 @@ copies with guessed names. Method that kept every step byte-identical:
   The small `.bss`/`.sdata` ones left are mostly only ever reset, which says
   nothing about what they hold.
 
-## car.cpp (auto_ONKARTHIT_block.c) and the shared kart headers
+## car.cpp and the shared kart headers
 
 - The C part reads KartMovement, KartDriver, ItemEffectBus and CarObject
   through their headers, included at the top under `#pragma cplusplus on`
@@ -6786,7 +6800,7 @@ the code when a C unit became C++:
   it the link fails on the mangled names.
 - at_label_remap's snapshot is per path: copy
   build/at_label_snapshots/src__game__X.c.json to X.cpp.json before `apply`.
-- auto_ONKARTHIT_block.c sees ItemObject as 0xEC bytes (its frame shrank by
+- car.cpp sees ItemObject as 0xEC bytes (its frame shrank by
   0x100 with an ItemObject local), so the 0x1EC-byte hit event views stay.
 
 ## Function-body readability, lane 1 (12-23)
@@ -7111,7 +7125,7 @@ What the first pass did:
   are not a hidden boundary between two original files (tools: ranges were
   tried for CourseEnvironment, clCSSceneCardBrowse, clEnemyThink, clNormal3D,
   clPlaneHitManager, clMrrDisp2, EnmyFaceEffect).
-- The marked volatiles in car.cpp (auto_ONKARTHIT_block.c), Terrain.c and
+- The marked volatiles in car.cpp, Terrain.c and
   clActionDelay::Step are stack locals or plain reads of collision data, not
   variables an interrupt or another thread reads, so they keep their marks.
   clActionDelay: plain `float out`, `float out[1]`, a pointer copy and a
@@ -7212,7 +7226,7 @@ Left in the baseline on 12-23, with the reason:
 | --- | --- |
 | Item.c, KartItem.cpp, nokonoko/NokoNoko.c, voice/RaceVoice.c | a non-void function that falls off its end (`Item_OrbitAnchorKart`, `ItemHandler_Star`, `NokoNoko_CheckHitAndKill`, `RaceVoice_OnItemUse`); a `return` changes MWCC's code, so mkgp2-pc's port/patches add it |
 | sysdolphin/baselib/debug.c | PowerPC `asm` function; the port replaces the unit (port/nogfx/os_min.c) |
-| CardCreate_Page.cpp, RivalRun.cpp, auto_ONKARTHIT_block.c (car.cpp), kartmove/KartMovement.cpp | parked units (docs/open_work.md "Do not touch without asking"); linkage of a few data names and functions, an `extern "C"` brace that only MWCC opens, three dtors declared with other types in cmd.h. Small; whoever takes the unit fixes them |
+| CardCreate_Page.cpp, RivalRun.cpp, car.cpp, kartmove/KartMovement.cpp | parked units (docs/open_work.md "Do not touch without asking"); linkage of a few data names and functions, an `extern "C"` brace that only MWCC opens, three dtors declared with other types in cmd.h. Small; whoever takes the unit fixes them |
 
 Data that mkgp2-pc's own code reads by name with `extern` (port/platform):
 keep these defined at file scope with external linkage, under these names.
@@ -7255,7 +7269,7 @@ an EH cleanup action needs, e.g. `__dt__7CmuQuatFv`,
 that next function is compiled as C (`#pragma cplusplus off`), the weak
 function gets no extab entry; if it is C++, it gets one, whatever
 `#pragma exceptions` says around either definition. That is why
-auto_ONKARTHIT_block.c keeps CarObject_FrameUpdate (after
+car.cpp keeps CarObject_FrameUpdate (after
 CarObject_MainUpdate) and the tail StlList_InitEmpty /
 KartMovement_UpdateBoostVisualBlend (after StlList_InsertBefore) as C: an
 extra extabindex entry renames every later `@etb`/`@eti` and breaks the
@@ -7279,3 +7293,35 @@ KartItem_PerFrameStep), and in about ten functions the calls moved register
 allocation. Those functions read the member (`movement.p->x`); the others
 use `get()` / `->`. Check a conversion with the extabindex relocation list
 of the raw object and the per-function diff of main.dol.
+
+## Real MSL templates in a unit with C regions (car.cpp, 12-23)
+
+car.cpp became an MslObject and its Bitset_* helpers the weak members of
+the real `std::vector<bool>` (MSL's layout {capacity, size, data} and
+`reference {vec_, pos_}` are exactly the old view and its dead stores).
+What it took:
+
+- MWCC instantiates templates at the end of the unit, with the pragmas in
+  force there. A unit that ends in a C region (`#pragma cplusplus off`) or
+  with `#pragma exceptions off` fails ("name has not been declared",
+  "exception handling option is disabled"); end the file with
+  `#pragma cplusplus on` and `#pragma exceptions on`.
+- A function that needs template instantiation is generated at the end
+  too, so it can inline functions defined later in the file (Bitset_Init
+  inlined Bitset_MaxSize while it threw the real `std::length_error`
+  written by hand). With the real template members this solves itself.
+- The weak copies of `std::exception`/`logic_error`/`length_error` (vtables,
+  RTTI, base lists, destructors) that another unit owns in the target are
+  emitted here as well; mwld drops them, but tools/data_order.json and
+  tools/extab_order.json must list them, or the whole reorder is skipped.
+  The unit needs `"__nwa__FUl": "AllocArray"` (`_MSLstring` uses new[]).
+- Stand-ins for MSL types in game headers clash with the real headers
+  (placement new, std::length_error, std::_RefCountedPtr): remove them.
+- tools/at_label_remap.py now also matches data `@N` by their bytes and
+  relocations, and extab owners through the unit's rename entries, so a
+  function turned into a template member keeps its extab names.
+- The port's compat headers have <vector>, <list>, <deque>, <new>,
+  <memory> but no <stdexcept>: include <vector> only.
+- The list walk matched only with an iterator object (node pointer inside
+  a small class, as std::list's iterator); plain node pointers gave four
+  registers in another order whatever the declaration order.
