@@ -4863,8 +4863,11 @@ hand-written one, and its extab_order entry is gone.
   unit's own string pool: the unit instantiates the MSL function, the
   linker keeps another unit's copy of the code, but the strings cannot be
   dropped from the pool. It is a sign that the unit uses a real MSL
-  container. src/game/autodata/rodata_803EF4B4.c behind CardCreditFlow.cpp
-  is the same thing (lane 2's unit, not tried).
+  container. The one behind CardCreditFlow.cpp (0x803EF4B4, 0xFC bytes) is
+  gone since 12-23: the unit includes the yes/no panel's inline header and
+  emits the texts itself. game/autodata/rodata_803F08B4.c behind
+  ContinueScene.cpp is the same thing and still open (the file needs -rostr
+  and its string order first).
 
 ## Why a header function is generated behind its user and not expanded (12-23)
 

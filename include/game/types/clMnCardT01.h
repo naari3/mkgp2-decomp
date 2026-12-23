@@ -3,6 +3,7 @@
 
 #include "game/ChoicePanel.h"
 #include "game/types/clMnCardClasses.h"
+#include "game/TexMgr.h"
 #include "game/singleton.h"
 #include "game/types/clTimerDisp.h"
 
@@ -31,8 +32,6 @@ extern const float lbl_806DA7E8;
 extern const float lbl_806DA810;
 extern const float lbl_806DA7E4;
 int isJapanese(void);
-void TexMgr_SetTexture(TextManager *tm, const char *fmt, ...);
-void TexMgr_SetPos(TextManager *tm, float x, float y);
 void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
 void CoinCounter_dtor(CoinCounter *p, int flag);
 void CreditHud_SetActiveSlot(int mode);
