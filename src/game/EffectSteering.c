@@ -185,12 +185,12 @@ struct clActionLock : clAction {
 }
 using namespace nsEffectSteering;
 struct ESCtor {
-ESKart *owner; unsigned char mode; char pad5[3]; int start,end,cur,step;
-unsigned char active; char pad19[3]; int inputMode,input;
-ESOwn<clActionLock> scale;ESOwn<clActionVibrate> shake;ESOwn<clActionViscosity> split;ESOwn<clActionSplit> viscosity;
-ESOwn<clActionShake> vibrate;ESOwn<clActionInputViscosity> lock;ESOwn<clActionScale> range;
-clActionDelay *delay; float out44,out48;
-ESCtor(void*,unsigned char); float Speed(){return owner->speed;}
+    ESKart *owner; unsigned char mode; char pad5[3]; int start,end,cur,step;
+    unsigned char active; char pad19[3]; int inputMode,input;
+    ESOwn<clActionLock> scale;ESOwn<clActionVibrate> shake;ESOwn<clActionViscosity> split;ESOwn<clActionSplit> viscosity;
+    ESOwn<clActionShake> vibrate;ESOwn<clActionInputViscosity> lock;ESOwn<clActionScale> range;
+    clActionDelay *delay; float out44,out48;
+    ESCtor(void*,unsigned char); float Speed(){return owner->speed;}
 };
 
 struct ESListener {
