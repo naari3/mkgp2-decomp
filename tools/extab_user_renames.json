@@ -11080,7 +11080,7 @@
     "@491": "@etb_80005C88",
     "@492": "@eti_8001F8C8"
   },
-  "src/game/Metrics.c": {
+  "src/game/Metrics.cpp": {
     "__sinit_Metrics_c": "global:MetricsTable_Init",
     "__arraydtor$65": "global:MetricsTable_Shutdown",
     "__dt__10MetricSlotFv": "MetricsTable_DefaultDtor",

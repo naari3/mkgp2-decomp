@@ -198,7 +198,7 @@ game/clInputInterface.cpp:
 	.sdata      start:0x806CED88 end:0x806CED90
 	.sdata2     start:0x806D2440 end:0x806D2448
 
-game/Metrics.c:
+game/Metrics.cpp:
 	extab       start:0x80005E80 end:0x80005EA0
 	extabindex  start:0x8001FAFC end:0x8001FB2C
 	.text       start:0x80039B1C end:0x80039E10
