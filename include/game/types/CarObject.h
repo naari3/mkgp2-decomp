@@ -9,7 +9,7 @@ typedef struct CarObject CarObject;
 struct CarObject {
     /* 0x000 */ char pad_000[0x24];
     /* 0x024 */ void *soundCtrl;
-    /* 0x028 */ void *movement;  /* KartMovement (kart physics) */
+    /* 0x028 */ struct KartMovement *movement;  /* kart physics */
     /* 0x02C */ struct KartDriver *driver;  /* CarObject_GetRenderObj */
     /* 0x030 */ char pad_030[0x4];
     /* 0x034 */ void *kartBody;

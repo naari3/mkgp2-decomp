@@ -14,7 +14,6 @@
 #include "game/types/XZ.h"
 #include "game/types/Rect.h"
 #include "game/types/clInputInterface.h"
-#include "game/types/KartMove.h"
 #include "game/types/ResCtrl.h"
 typedef Vec3 Vec;
 
@@ -1076,7 +1075,7 @@ extern "C" void JumpDistanceMode_HandlePhysics(clCGameDN *self) {
             self->speed = KartMovement_GetVelocityMagnitude(CarObject_GetRenderObj(self->car));
         }
         steer = 0.0f;
-        heading = ((KartMove *)self->car->movement)->yaw;
+        heading = ((KartMovement *)self->car->movement)->yaw;
         heading = WrapAngle(heading);
         if (g_reverseRoundFlag == 0) {
             if (heading <= 175.0f) {
