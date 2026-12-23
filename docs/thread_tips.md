@@ -5720,8 +5720,14 @@ the C++ conversion first.
   users' key names the class `KPRival`, which does not matter because the
   link name is the old C name), FlowPanel and CardTaskManager (lane 2;
   BootDispatcher's `card`/`other` locals are unsigned char, which is why the
-  call passes them without clrlwi). Left:
-  KartDriver_Dtor, AI_SystemDtor, the clCSSceneAttract lists (lane 2's
+  call passes them without clrlwi), AISystem and KartDriver (lane 2;
+  KartDriver_Dtor keeps its C name because clFlowKart_Init.c calls it, and
+  each C++ unit that writes `delete` maps __dt__10KartDriverFv to it in the
+  rename json; only clCGameKP does so far: the demo scenes hold a
+  `DemoDriver *` (a derived helper), so `delete` there runs DemoDriver's
+  implicit destructor (__dt(p,0) + operator delete, 28 bytes longer), and in
+  clCSSceneAttract `delete drivers[i]` is 4 bytes shorter than the call, as
+  in clFlowItem). Left: the clCSSceneAttract lists (lane 2's
   units), CourseEnvironment_Dtor (view type), LGuard_dtor, clModelMgr_Delete.
 - Users: `X_Dtor(p, 1)` became `delete p` in RaceScene_RenderPass.cpp,
   clGameBattle.cpp, clCSScenePlayDemo.cpp (ItemSelect) and clFlowItem.cpp
@@ -5729,8 +5735,11 @@ the C++ conversion first.
   needs the call form, `delete` there is 4 bytes shorter).
 
 - 12-23, clCSSceneAccolade.cpp: ItemTrio_Init and PumpPair_Init are the
-  constructors of TripleHolder and PairHolder (ItemShowcase.cpp sees the same
-  classes as ShowShellA / ShowShellB; the two views are not merged yet). The
+  constructors of TripleHolder and PairHolder (include/game/types/
+  ItemHolders.h; ItemShowcase.cpp's stand-ins ShowShellA / ShowShellB are
+  gone, and with them the json keys that renamed one destructor to the
+  other's mangled name: a key whose value is itself a mangled name marks a
+  class that exists twice). The
   trio keeps its moving `c` cursor: with `parts[i]` and indexed tables the
   body is 21 to 42 words off (four forms).
 
@@ -5851,6 +5860,54 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   those first.
 - Use: when a helper is not inlined and inltrace shows `est` just above
   512 with the same number as one of its callees, the callee is the cause.
+
+## Classes that exist twice: json keys whose value is a mangled name (12-23)
+
+- In tools/extab_user_renames.json a key such as
+  `"__dt__8ShowAnimFv": "__dt__8clCSAnimFv"` says that a user unit declares
+  a stand-in class (ShowAnim, a padded struct with the right size) for a
+  class that has a real definition elsewhere (clCSAnim). 107 such
+  constructor/destructor keys on 12-23; about 39 of them name a stand-in
+  that still exists in the source (the others are template instances, or
+  keys left behind after the stand-in went away).
+- List them: for every `"__ct__..."`/`"__dt__..."` key whose value also
+  starts with `__ct__`/`__dt__`, take the class name from both (the digits
+  give its length) and `grep -rlw` the key's class in src and include.
+- Fix for one: include the real class's header in the user, replace the
+  stand-in's name, delete the stand-in header and the keys, `trynat`, clean
+  build. Done: ShowShellA/ShowShellB (TripleHolder/PairHolder), ShowAnim
+  (clCSAnim) in ItemShowcase.cpp.
+- Open on 12-23 (unit: stand-in -> real): clEnemyRunInterface EnemyRunPath
+  -> PathFollower; clEnemyThink AISteering -> SteerMgr, AIAux ->
+  DriveBehavior, AIRun1/2 -> clEnemyRunType1/2; KartMovement CarElem ->
+  SpecialFaceVec, MovementState -> CarTrivial; clFlowTaPlease
+  C8PromptHolder, ContinueScene / BattleContinueScene / clMnCardT01
+  CoinPromptHolder -> FlowChildOwner; StrPcbDevice /
+  Sci2Card_BuildRetryReceiptLine Stopwatch, CardTaskManager_RenderOverlay
+  CardFrameTimer -> BootWait; HudManager HUDInitView -> HudManager;
+  clCSSceneAttract KartDrv -> KartDriver, SprRes -> TPLHolder, RaceCamera
+  -> clShadow, DemoCam -> HomingMarker; clFlowBtPlease RankingSpriteSlot,
+  KartInfoPanel SpritePtr -> SpriteHolder; clEnemyFace Vec3c ->
+  SpecialFaceVec, FaceIcon -> clEName3D, FaceRing -> clENo3D, clEFaceModel
+  -> clEFacePoly; DbgMenu MenuJointView -> clCSSceneAttract; clMenuInput /
+  BootDispatcher ServiceMenu -> clTestMode; NamCamFlow NamCamText ->
+  TextManager; ThinkBoxCreate AIKart -> clEnemyThink; WarpDashMgr
+  WarpCorner -> SpecialFaceVec; KartItem HUD28 -> clFAllDisp; PCBCheck
+  LifecycleListener -> PcbListener; HomingMarker EffectObj -> TPLHolder.
+- Tried: HudManager.cpp's constructor is written on the stand-in
+  HUDInitView. On the real class with `list(new FlowSceneList)` it is 264
+  bytes against 276: the 12 bytes are the base class's vtable store. The
+  list is a clCTaskManager (the key `__dt__12HUDListOwnerFv ->
+  __dt__25VHolder<14clCTaskManager>Fv` says so), not a FlowSceneList;
+  HudManager.h would have to hold `VHolder<clCTaskManager>`, which pulls
+  `<list>` into its 21 includers, and HudManager.cpp has no MSL include
+  path. Not done.
+- The Sprite owners (SpritePtr, SpriteHolder, OwnPtr<Sprite>, Own<Sprite>)
+  are all `std::auto_ptr<Sprite>` (one key maps that template's destructor
+  to SpriteHolder's); the Vec3-with-constructor stand-ins (WarpCorner,
+  CarElem, Vec3c) share one class whose only name so far is the symbol
+  SpecialFaceVec. Both families need one shared header each before the
+  single units can be done.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 

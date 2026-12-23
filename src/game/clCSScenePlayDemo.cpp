@@ -79,12 +79,12 @@ Vec g_playDemoEye;
 Vec g_playDemoInterest;
 
 void clCSScenePlayDemo::Draw() {
-    if (!done && loader) DemoRace_Draw(loader);
+    if (!done && loader) loader->Draw();
 }
 
 void clCSScenePlayDemo::Update() {
     if (!done && loader) {
-        if (DemoRace_Tick(loader) == 1) done = 1;
+        if (loader->Tick() == 1) done = 1;
     }
 }
 
@@ -111,7 +111,7 @@ DemoRace::~DemoRace() {
     MemoryManager_Free(inputs);
     ProcessSystemTick(0);
     SetActiveCamera(0, 0);
-    AI_SystemDtor(ai, 1);
+    delete ai;
     delete collision;
     delete (ItemSelect *)g_itemSelects[0];
     SetCourseScene3D(0);
@@ -169,22 +169,22 @@ DemoRace::~DemoRace() {
     ProcessSystemTick(0);
 }
 
-extern "C" void DemoRace_Draw(DemoRace *s) {
-    if (s->done != 1 && s->ready) {
-        if (s->scene->Ready() == 1) {
+void DemoRace::Draw() {
+    if (this->done != 1 && this->ready) {
+        if (this->scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(GetDrawMan());
             TransparentDraw_SortAndDispatch();
-            s->scene->DebugFlush();
+            this->scene->DebugFlush();
             SceneFog_Apply();
-            clCamera_DebugDraw(s->scene);
-            Object_RenderJObjIfWithinRange(s->lakitu);
-            Jyugemu_Flag_Render(s->flag);
-            Jyugemu_ReverseFlag_Render(s->reverseFlag);
-            LapBannerScene_RenderIfActive(s->banner);
-            CourseEnvironment_RenderObjects_Timed(s->environment);
-            CourseEnvironment_RenderSubsystemPass2_Timed(s->environment);
-            AISystem_RenderAll(s->ai, 1);
-            CollisionMgr_Render(s->collision);
+            clCamera_DebugDraw(this->scene);
+            Object_RenderJObjIfWithinRange(this->lakitu);
+            Jyugemu_Flag_Render(this->flag);
+            Jyugemu_ReverseFlag_Render(this->reverseFlag);
+            LapBannerScene_RenderIfActive(this->banner);
+            CourseEnvironment_RenderObjects_Timed(this->environment);
+            CourseEnvironment_RenderSubsystemPass2_Timed(this->environment);
+            AISystem_RenderAll(this->ai, 1);
+            CollisionMgr_Render(this->collision);
             SoundDirection_DebugDraw();
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
@@ -200,61 +200,61 @@ extern "C" void DemoRace_Draw(DemoRace *s) {
             clItemBoxManager_Draw(BoxManager());
             clDrawMan_EndFrame_NoOp(GetDrawMan());
             clDrawMan_Buckets_Dispatch(GetDrawMan());
-            CourseEnvironment_RenderSubsystemPass4_Timed(s->environment);
+            CourseEnvironment_RenderSubsystemPass4_Timed(this->environment);
             TransitionEffect_RenderPass(Transition(), 5);
             TransitionEffect_RenderPass(Transition(), 3);
             if (g_currentLap < g_totalLaps + 1) ItemSelect_DrawUIHelperIfActive(g_itemSelects[0]);
             TransitionEffect_RenderPass(Transition(), 2);
             TransitionEffect_RenderPass(Transition(), 4);
             TransitionEffect_RenderPass(Transition(), 6);
-            s->scene->Render();
+            this->scene->Render();
             HSD_LObjDeleteCurrentAll(0);
         }
         TransitionEffect_RenderPass(Transition(), 1);
-        if (s->fade > 0.0f) {
-            DebugDraw_ScreenFill(s->scene, 0, 0, 0, (int)(255.0f * s->fade), 0, 1.0f);
+        if (this->fade > 0.0f) {
+            DebugDraw_ScreenFill(this->scene, 0, 0, 0, (int)(255.0f * this->fade), 0, 1.0f);
         }
         HSD_StateInvalidate(0x7f);
     }
 }
 
-extern "C" unsigned char DemoRace_Tick(DemoRace *s) {
-    if (s->done || s->time <= 0.0f) {
-        s->done = 1;
+unsigned char DemoRace::Tick() {
+    if (this->done || this->time <= 0.0f) {
+        this->done = 1;
         return 1;
     }
     g_raceFrameCounterLo2digits = (BattleRoulette_TickAndGetCounter() * 3 + 1) % 100;
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     float pedal;
-    CalcSoundDirection(CarObject_GetRenderObj(g_carObjects[0]), s->paths, &pedal, 0);
+    CalcSoundDirection(CarObject_GetRenderObj(g_carObjects[0]), this->paths, &pedal, 0);
     pedal = 1.0f;
     if (KartMovement_GetCurrentItemId(CarObject_GetRenderObj(g_carObjects[0])) != -1)
-        s->heldItemFrames++;
-    else s->heldItemFrames = 0;
-    if (s->recording == 1) {
+        this->heldItemFrames++;
+    else this->heldItemFrames = 0;
+    if (this->recording == 1) {
         InputPlayer *p = InputMgr_GetPlayer(GetInputManager(), 0);
-        s->inputs[s->inputIndex].steer = p->GetSteering();
-        s->inputs[s->inputIndex].pedal = p->GetAccelerator();
-        s->inputs[s->inputIndex].brake = p->GetBrake();
-        s->inputs[s->inputIndex].buttons = p->GetPressed(0xe3ff);
+        this->inputs[this->inputIndex].steer = p->GetSteering();
+        this->inputs[this->inputIndex].pedal = p->GetAccelerator();
+        this->inputs[this->inputIndex].brake = p->GetBrake();
+        this->inputs[this->inputIndex].buttons = p->GetPressed(0xe3ff);
     }
-    float steer = s->inputs[s->inputIndex].steer;
-    pedal = s->inputs[s->inputIndex].pedal;
-    float brake = s->inputs[s->inputIndex].brake;
-    int buttons = s->inputs[s->inputIndex].buttons;
-    if (s->inputIndex < 2699) s->inputIndex++;
+    float steer = this->inputs[this->inputIndex].steer;
+    pedal = this->inputs[this->inputIndex].pedal;
+    float brake = this->inputs[this->inputIndex].brake;
+    int buttons = this->inputs[this->inputIndex].buttons;
+    if (this->inputIndex < 2699) this->inputIndex++;
     if (g_raceEnded) {
-        steer = CalcSoundDirection(CarObject_GetRenderObj(g_carObjects[0]), s->paths, &pedal, 0);
+        steer = CalcSoundDirection(CarObject_GetRenderObj(g_carObjects[0]), this->paths, &pedal, 0);
         brake = 0.0f;
         buttons = 0;
     }
     CarObject_ApplyInput(g_carObjects[0], steer, pedal, brake, IsRaceStarted());
     CarObject_FrameUpdate(g_carObjects[0], 0);
     ItemBox_ProcessPickup(g_itemSelects[0], g_carObjects[0], 0, buttons, 0, brake);
-    RankingMgr_UpdatePositions(s->ai);
+    RankingMgr_UpdatePositions(this->ai);
     if ((unsigned char)IsRaceStarted() == 1) {
-        Checkpoint163 *a = Path_LookupCheckpointOffset(s->paths, 0, 0);
-        Checkpoint163 *b = Path_LookupCheckpointOffset(s->paths, 0, 1);
+        Checkpoint163 *a = Path_LookupCheckpointOffset(this->paths, 0, 0);
+        Checkpoint163 *b = Path_LookupCheckpointOffset(this->paths, 0, 1);
         Vec v = demoZero1;
         v.x = a->x;
         v.z = a->z;
@@ -262,21 +262,21 @@ extern "C" unsigned char DemoRace_Tick(DemoRace *s) {
         w.x = b->x;
         w.z = b->z;
         if (JObj_IsForwardDotBelowThreshold(CarObject_GetRenderObj(g_carObjects[0]), &v, &w) == 1)
-            Jyugemu_ReverseFlag_SetState(s->reverseFlag, 1);
-        else Jyugemu_ReverseFlag_SetState(s->reverseFlag, 0);
+            Jyugemu_ReverseFlag_SetState(this->reverseFlag, 1);
+        else Jyugemu_ReverseFlag_SetState(this->reverseFlag, 0);
     }
-    CollisionMgr_Update(s->collision);
-    if (!s->ready) s->ready = 1;
-    KartItem_UpdateShadowBillboardAndViewport(g_carObjects[0], s->scene, 0);
+    CollisionMgr_Update(this->collision);
+    if (!this->ready) this->ready = 1;
+    KartItem_UpdateShadowBillboardAndViewport(g_carObjects[0], this->scene, 0);
     Fog_UpdateFromCourseScene3D();
-    PathManager_UpdateAll(s->paths);
-    LakituStart_UpdateCountdown(s->lakitu);
-    Jyugemu_Flag_Tick(s->flag);
-    Jyugemu_ReverseFlag_Tick(s->reverseFlag);
-    LapBannerScene_UpdateAndDriveAnim(s->banner);
-    CourseEnvironment_UpdateAndCullZones_Timed(s->environment);
-    CObj_GetEyePosition(s->scene, &g_playDemoEye);
-    CObj_GetInterest(s->scene, &g_playDemoInterest);
+    PathManager_UpdateAll(this->paths);
+    LakituStart_UpdateCountdown(this->lakitu);
+    Jyugemu_Flag_Tick(this->flag);
+    Jyugemu_ReverseFlag_Tick(this->reverseFlag);
+    LapBannerScene_UpdateAndDriveAnim(this->banner);
+    CourseEnvironment_UpdateAndCullZones_Timed(this->environment);
+    CObj_GetEyePosition(this->scene, &g_playDemoEye);
+    CObj_GetInterest(this->scene, &g_playDemoInterest);
     ItemObjectManager_Update();
     VfxSlotMgr_Update(g_playDemoEye, g_playDemoInterest);
     if (g_rendererGateFlag == 1 && (unsigned char)IsRaceStarted() == 1 && !g_raceEnded) {
@@ -286,7 +286,7 @@ extern "C" unsigned char DemoRace_Tick(DemoRace *s) {
             g_raceTimeRemaining -= (1.0f / 60.0f);
             if (g_raceTimeRemaining < 0.0f) {
                 g_raceTimeRemaining = 0.0f;
-                CapTime(60.0f, s->time);
+                CapTime(60.0f, this->time);
             }
         }
     }
@@ -298,12 +298,12 @@ extern "C" unsigned char DemoRace_Tick(DemoRace *s) {
             CoinJumpFlasher_SetArmed(g_carObjects[0], 0);
             ItemSelect_Reset(g_itemSelects[0], 0);
             g_finalRacePosition = ((KartDriver *)g_playerRenderObj)->rank;
-            RaceResult_StoreLatest(GetKartSlotCharId(s->slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
-            g_raceResultCode = RaceResult_InsertSortedRank(GetKartSlotCharId(s->slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
+            RaceResult_StoreLatest(GetKartSlotCharId(this->slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
+            g_raceResultCode = RaceResult_InsertSortedRank(GetKartSlotCharId(this->slot), g_finalRacePosition, g_bestLapTime, g_totalRaceTime);
             SetRaceResultLatestPtr(REG_ARGS1((void *)g_raceResultCode)); /* r3 still holds the rank just stored */
-            CObj_SetMode(s->scene, 1);
+            CObj_SetMode(this->scene, 1);
             if (g_finalRacePosition == 0) {
-                Jyugemu_Flag_SetKartDriver(s->flag, CarObject_GetRenderObj(g_carObjects[0]));
+                Jyugemu_Flag_SetKartDriver(this->flag, CarObject_GetRenderObj(g_carObjects[0]));
                 KartMovement_ResetOnGoal(CarObject_GetRenderObj(g_carObjects[0]));
                 WeatherSystem_OnFinish(1);
             } else {
@@ -312,11 +312,11 @@ extern "C" unsigned char DemoRace_Tick(DemoRace *s) {
             }
             g_raceEnded = 1;
             g_lakituStartAnimDone = 0;
-            CapTime(60.0f, s->time);
+            CapTime(60.0f, this->time);
         } else if (g_lapChangePending) {
             if (g_finalLapBannerShown) {
                 WeatherSystem_OnFinalLap();
-                LapBannerScene_TriggerBannerAnim(s->banner);
+                LapBannerScene_TriggerBannerAnim(this->banner);
             } else WeatherSystem_OnLap();
             g_lapChangePending = 0;
         }
@@ -324,15 +324,15 @@ extern "C" unsigned char DemoRace_Tick(DemoRace *s) {
     clItemBoxManager_Update(BoxManager());
     CoinSystem_TimedUpdate();
     if (g_weatherSystem) WeatherSystem_Update((WeatherSystem *)g_weatherSystem);
-    if (s->time > 0.0f) s->time -= 1.0f;
+    if (this->time > 0.0f) this->time -= 1.0f;
     float duration = g_attractFadeFrames;
     float threshold = 2700.0f - duration;
-    float remaining = s->time;
+    float remaining = this->time;
     if (remaining > threshold)
-        s->fade = Saturate_Double((remaining - threshold) / duration, 0.0f, 1.0f);
+        this->fade = Saturate_Double((remaining - threshold) / duration, 0.0f, 1.0f);
     else if (remaining < duration)
-        s->fade = Saturate_Double(1.0f - remaining / duration, 0.0f, 1.0f);
-    else s->fade = 0.0f;
+        this->fade = Saturate_Double(1.0f - remaining / duration, 0.0f, 1.0f);
+    else this->fade = 0.0f;
     return 0;
 }
 

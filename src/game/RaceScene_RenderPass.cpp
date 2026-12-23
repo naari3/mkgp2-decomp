@@ -293,7 +293,6 @@ void HSD_StateInvalidate(int mask);
 
 extern Deletable *g_courseData;
 
-void AI_SystemDtor(void *p, int flag);
 void HitMessageOverlay_Destroy(void);
 void VfxSlotMgr_Shutdown(void);
 #include "game/ClRomTable_PurgeAll.h"
@@ -630,7 +629,7 @@ clGameSingle::~clGameSingle()
             this->overlay = 0;
         }
         ProcessSystemTick("OK Prize free!");
-        AI_SystemDtor(this->ai, 1);
+        delete this->ai;
         delete this->coll;
         ProcessSystemTick("coll free!");
         delete g_itemSelects[0];

@@ -67,11 +67,6 @@ void SpritePairOwner_Reset(struct SpritePairOwner *p);
 extern float g_totalRaceTime;
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
-#ifdef NON_MATCHING
-extern "C" void ChallengeResultHud_Update(struct HudResSet *set);
-#else
-void ChallengeResultHud_Update(struct HudResSet *o);
-#endif
 void clCSResultGP_Load(void);
 
 }

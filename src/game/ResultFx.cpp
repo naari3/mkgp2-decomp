@@ -23,7 +23,6 @@ extern "C" {
 extern int g_cupId;
 extern void PreloadResource(int resId);
 extern void ReleaseResource(int resId);
-extern void SpriteAnimHandle_Destroy(void *h, int flag);
 extern void SpriteHandle_Destroy(int h);
 extern void SpriteGroup_CreateOrInit(void *out, const char *name, int mode, float a, float b);
 extern void TexMgr_SetTexture(void *self, const char *fmt, ...);
@@ -153,7 +152,7 @@ clCSPartsChallenge::~clCSPartsChallenge() {
     }
     for (i = 0; i < 3; i++) {
         if (anims[i]) {
-            SpriteAnimHandle_Destroy(anims[i], 1);
+            delete anims[i];
             anims[i] = 0;
         }
     }

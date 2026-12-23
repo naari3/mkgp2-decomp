@@ -44,9 +44,6 @@ extern unsigned long strlen(const char *);
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
 void clCSResultChallenge_Load(void);
-extern "C" void ChallengeResultHud_Update(HudResSet *set);
-void ChallengeResultHud_AnimResult(struct HudResSet *o);
-void ChallengeResultHud_AnimExtra(struct HudResSet *o);
 
 }
 
@@ -434,8 +431,8 @@ static void Record_Rise(clCSResultChallenge *self) {
     }
 }
 
-extern "C" void ChallengeResultHud_AnimExtra(HudResSet *set) {
-    HudResSet *o = set;
+void HudResSet::AnimExtra() {
+    HudResSet *o = this;
 
     if (o->timer < 20) {
         float t = o->timer / 20.0f;
@@ -474,8 +471,8 @@ extern "C" void ChallengeResultHud_AnimExtra(HudResSet *set) {
     }
 }
 
-extern "C" void ChallengeResultHud_AnimResult(HudResSet *set) {
-    HudResSet *o = set;
+void HudResSet::AnimResult() {
+    HudResSet *o = this;
 
     if (1 == o->timer) {
         SoundMgr_Play(0x71);
@@ -519,8 +516,8 @@ extern "C" void ChallengeResultHud_AnimResult(HudResSet *set) {
     }
 }
 
-extern "C" void ChallengeResultHud_Update(HudResSet *set) {
-    HudResSet *o = set;
+void HudResSet::Update() {
+    HudResSet *o = this;
 
     switch (o->state) {
     case 0:
@@ -548,10 +545,10 @@ extern "C" void ChallengeResultHud_Update(HudResSet *set) {
         }
         break;
     case 2:
-        ChallengeResultHud_AnimExtra(set);
+        this->AnimExtra();
         break;
     case 3:
-        ChallengeResultHud_AnimResult(set);
+        this->AnimResult();
         break;
     case 4: {
         clInputInterface *in = InputMgr_GetPlayer(GetInputManager(), 0);
@@ -576,7 +573,7 @@ extern "C" void ChallengeResultHud_Update(HudResSet *set) {
  * generated behind the constructor and not last (docs/thread_tips.md). */
 #pragma auto_inline off
 void clCSResultChallenge::TickHud() {
-    ChallengeResultHud_Update(this->step.p);
+    this->step.p->Update();
     if (this->step.p->state == 5) {
         this->t = 0.0f;
         this->state = 4;

@@ -3,9 +3,7 @@
 
 /*
  * DemoRace (0x5C bytes): the one-kart race the attract play demo runs, owned
- * by clCSScenePlayDemo (game/types/clCSScenePlayDemo.h). The constructor
- * and destructor are linked under their old names DemoRace_Init and
- * DemoRace_Destroy (tools/extab_user_renames.json); DemoRace_Tick / Draw are
+ * by clCSScenePlayDemo (game/types/clCSScenePlayDemo.h). Tick and Draw are
  * its frame (game/clCSScenePlayDemo.cpp). It replays recorded inputs from
  * playlog*.bin, or records them when started in record mode.
  */
@@ -58,16 +56,9 @@ struct DemoRace {
 #ifdef __cplusplus
     DemoRace(void *desc, int record); /* desc is the demo entry index */
     ~DemoRace();
+    unsigned char Tick();
+    void Draw();
 #endif
 };
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-unsigned char DemoRace_Tick(DemoRace *self);
-void DemoRace_Draw(DemoRace *self);
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GAME_TYPES_DEMORACE_H */

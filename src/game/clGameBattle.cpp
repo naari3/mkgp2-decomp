@@ -533,7 +533,7 @@ clGameBattle::~clGameBattle() {
             this->finalObject = 0;
         }
         ProcessSystemTick("OK Prize free!");
-        AI_SystemDtor(this->ai, 1);
+        delete this->ai;
         delete this->collision;
         ProcessSystemTick("coll free!");
         for (int i=0; i<4; ++i) {

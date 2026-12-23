@@ -1137,7 +1137,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     delete lakitu;
     delete goalCam;
     SetPlayerCarObject(0);
-    KartDriver_Dtor(driver, 1);
+    delete driver;
     VisualEffectHolder_Dtor(tornado, 1);
     AudioChannel_DtorWithSeStop(audio, 1);
     KartPreview_dtor(rival, 1);

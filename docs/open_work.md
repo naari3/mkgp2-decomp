@@ -202,6 +202,12 @@ KartPreview. Left there, with the reason:
   joutyuu PaletteSets): only DbgMenu uses it, but the two PaletteSets are
   0x50 apart while the code reads only 0x14 bytes of the struct (pal,
   count, rgb, ci, color), so the rest of the type is unknown (12-23).
+- NamCamFlow .sbss 0x806D1960 (g_namCamLoadDelay, guard byte at +4): a
+  function-local static with a run-time initialiser, but both a plain
+  `static int` (no guard) and a static object with a constructor (guard
+  emitted first, before the value) give another layout (12-23).
+- CupRoundTable and clYokome: a singleton pointer, 0x1C empty bytes, then
+  the storage, all used by the one unit; what fills the gap is open.
 Done for text 0x801D0000 and up (lane 2, 12-18): clMnSetting, clMnLabel,
 clMnPopup, clMnYesNoWindow, ItemDisplay, CardSession, CoinMilage (.sbss and
 .bss), CreditHud, clButtonLamp, EnemyItemTable, EnemyItemTableAux,

@@ -111,7 +111,7 @@ void SpriteHandle_DrawOnce(void *ctrl, int layer);
 #include "game/clFlowCourse_Update_private.h"
 namespace course_update {
 
-/* clFlowCourse_Update, 801CF360..801D0C30 (6352 bytes). */
+/* clFlowCourse::Update, 801CF360..801D0C30 (6352 bytes). */
 
 typedef course_rows::RowLayout CourseLayout;
 struct ArrowLayout { float x, y, angle, x2, y2, angle2; };
@@ -518,12 +518,38 @@ static inline void UpdateRemoteIcons(clFlowCourse *self, float &pageX) {
 
 }
 #include "game/clFlowCourseBanner.h"
-namespace course_update {
 /* fakematch (pragma): opt_propagation off only around this function; the target
  * does not come out without it. natural: the same code without the pragma. */
 #pragma push
 #pragma opt_propagation off
-extern "C" int clFlowCourse_Update(clFlowCourse *self) {
+int clFlowCourse::Update() {
+    using course_update::CourseLayout;
+    using course_update::g_playerData;
+    using course_update::g_flowHintVariant;
+    using course_update::g_flowHintFade;
+    using course_update::animIds;
+    using course_update::courseArrows;
+    using course_update::g_courseRowLayouts;
+    using course_update::CourseRows_SetState;
+    using course_update::CourseRows_Advance;
+    using course_update::GetInputManager;
+    using course_update::InputMgr_GetPlayer;
+    using course_update::SetCourseParams;
+    using course_update::IsSyncReached;
+    using course_update::SyncSlot_GetRecv;
+    using course_update::CourseInput;
+    using course_update::SetSpritePosition;
+    using course_update::SetWhiteAlpha;
+    using course_update::UpdatePreview;
+    using course_update::UpdateArrows;
+    using course_update::ActivatePulse;
+    using course_update::DeactivatePulse;
+    using course_update::ShowPulse;
+    using course_update::HidePulse;
+    using course_update::PulseAlpha;
+    using course_update::SetupExitSprites;
+    using course_update::UpdateRemoteIcons;
+    clFlowCourse *self = this;
     RumbleUpdate();
     if (self->advance) { self->state++; self->advance = 0; }
     self->timer++;
@@ -809,7 +835,6 @@ extern "C" int clFlowCourse_Update(clFlowCourse *self) {
 }
 #pragma pop
 
-}
 void clFlowCourse::Draw() {
     CourseBanner *b;
     int i;
