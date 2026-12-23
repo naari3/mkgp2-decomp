@@ -14,6 +14,7 @@
  * The seven floats at 0x806D1930 are this TU's globals; their dynamic
  * initialisation is the TU's __sinit (0x801F0C80). */
 #include "game/ItemEffectBusPrivate.h"
+#include "game/TornadoEffect.h"
 #include "game/KartItem.h"
 #include "game/types/clCarObject.h"
 #include "game/types/KartTuningEntry.h"
@@ -851,7 +852,6 @@ namespace unit_fn_801EE36C {
  * The extra weak Vec destructor is unowned. */
 
 extern "C" {
-void KartBody_SetWarpTransitFlag(void *, int);
 }
 
 template <class V> static inline float MovementLength(const V &v)

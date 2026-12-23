@@ -81,6 +81,9 @@ struct FrameBackup {
     struct BackupWords26C block274;
     struct BackupWords2D00 block4E0;
     struct BackupWords3840 block31E0;
+#ifdef __cplusplus
+    void CaptureCalibration(const unsigned short *bits);
+#endif
 };
 typedef char CheckFrameBackupSize[sizeof(struct FrameBackup) == 0x6A20 ? 1 : -1];
 /* The record and the views its copy routines use. */

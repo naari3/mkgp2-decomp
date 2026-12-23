@@ -213,7 +213,7 @@ void clAccoladeTask::Draw() {
         confetti->Draw();
         SpriteHandle_DrawOnce(&dim, 0);
         SpriteHandle_DrawOnce(&fade, 7);
-        if (stage >= 3) SpriteAnim_Draw((Sprite *)sprite);
+        if (stage >= 3) SpriteAnim_Draw(sprite);
         for (i = 0; i < 8; i++) SpriteHandle_DrawSingleLayer(i);
         HSD_StateInvalidate(-1);
         drawPending = 0;
@@ -248,12 +248,12 @@ void clAccoladeTask::Update() {
         if (timer >= 30.0f) {
             timer = 0.0f;
             stage = 3;
-            Sprite_SetAnimTime((Sprite *)sprite, 0.0f);
+            Sprite_SetAnimTime(sprite, 0.0f);
         }
         break;
     }
     case 3:
-        if (!SpriteAnim_IsPlaying((Sprite *)sprite)) {
+        if (!SpriteAnim_IsPlaying(sprite)) {
             timer = 0.0f;
             stage = 4;
         }
@@ -277,7 +277,7 @@ void clAccoladeTask::Update() {
     timer += 1.0f;
     platform->Update();
     confetti->Update();
-    if (stage >= 3) Sprite_AdvanceAnim((Sprite *)sprite, 0.0165f);
+    if (stage >= 3) Sprite_AdvanceAnim(sprite, 0.0165f);
     if (!drawPending) drawPending = 1;
 }
 
@@ -286,7 +286,7 @@ unsigned char clAccoladeTask::IsFinished() {
 }
 
 clAccoladeTask::~clAccoladeTask() {
-    Sprite_Destroy((Sprite *)sprite, 1);
+    Sprite_Destroy(sprite, 1);
     delete confetti;
     delete platform;
     SpriteHandle_ResetAll();

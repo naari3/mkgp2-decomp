@@ -1,5 +1,6 @@
 /* Reverse-run minigame: real clCGameWC and compiler-emitted RTTI. */
 #include "game/types/ItemObject.h"
+#include "game/ItemObjectManager.h"
 #include "game/types/clCarObject.h"
 #include "game/HudManager.h"
 #include "game/GameIds.h"
@@ -23,7 +24,6 @@ extern "C" {
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 extern void ClRomTable_PurgeAll();
-extern void ItemObjectManager_Reset();
 #include "game/MemoryManager_Alloc.h"
 #include "game/RaceContext.h"
 #include "game/SceneDrawList.h"
@@ -94,7 +94,6 @@ extern "C" {
 #include "game/TransparentDraw.h"
 #include "game/car.h"
 #include "game/LakituStart.h"
-void ItemObjectManager_Render(void);
 
 void DrawEffect_TickAndCull(void);
 #include "game/TransitionEffect.h"
@@ -132,7 +131,6 @@ extern void CObj_GetEyePosition(void *cam, void *out);
 #include "game/CourseEnvironment.h"
 extern void *GetInputManager(void);
 extern clInputInterface *InputMgr_GetPlayer(void *mgr, int index);
-extern void ItemObjectManager_Update(void);
 extern float (*KartDriver_GetKartRootMtx(void *obj))[4];
 extern void KartMovement_ResetOnGoal(void *obj);
 extern void KartMovement_ResetOnTimeout(void *obj);
@@ -208,7 +206,6 @@ extern "C" {
 extern void CourseObjectManager_Init();
 #include "game/clGameMain.h"
 extern int IsUraCourseFromSubMode(void);
-extern void ItemObjectManager_Init();
 #include "game/PreloadEffectResources.h"
 extern HSD_LObj *HSD_LObjLoadDesc(void *desc);
 extern void Scene3D_GetCameraPos(void *scene, float *a, float *b);

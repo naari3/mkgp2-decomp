@@ -9,6 +9,7 @@
 struct CharacterDataEntry;
 struct KartDriver;
 struct RaceContextSlot;
+struct RankSlot;
 
 #ifdef __cplusplus
 extern "C" {
@@ -30,7 +31,7 @@ struct RaceContextSlot *GetRaceContextPtr(void);
 void GetStartPosition(int idx, float *x, float *y, float *z);
 unsigned char Input_IsItemButtonPressed(void *input);
 unsigned char IsRaceStarted(void);
-void IsTimerModeEnabled(void);
+int IsTimerModeEnabled(void);
 void ItemUse_ResetAllKartUseSlots(void);
 unsigned char NameCheck_CardName(unsigned short *);
 void PlayerData_ResetForFlow(void);
@@ -43,7 +44,7 @@ int RaceSlot_GetDriverId(int);
 void RaceSlot_InitSlot(int, int, int, int, int);
 void RaceSlot_ResetAll(void);
 int RaceSlot_SetItemSlotByte(int, int, unsigned char);
-unsigned char *RankSlot_GetByIndex(int i);
+struct RankSlot *RankSlot_GetByIndex(int i);
 void SetCardVolumeFlagByte(unsigned char);
 void SetCourseParams(int course, int a, int b, int c);
 void SetCourseScene3D(void *scene);
