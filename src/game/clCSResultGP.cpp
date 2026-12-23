@@ -53,12 +53,12 @@ void clCSResultGP::Update() {
                 this->e[i].count = 1;
                 this->e[i].obj = new clCSKartModel(slot->character, 1);
                 if (slot->active) {
-                    clCSKartModel_SetScale(this->e[i].obj, 0.014f, 0.014f, 0.014f);
-                    clCSKartModel_SetColor(this->e[i].obj, 1.0f, 1.0f, 1.0f, 1.0f);
+                    this->e[i].obj->SetScale(0.014f, 0.014f, 0.014f);
+                    this->e[i].obj->SetColor(1.0f, 1.0f, 1.0f, 1.0f);
                     this->highlight = i;
                 } else {
-                    clCSKartModel_SetScale(this->e[i].obj, 0.007f, 0.007f, 0.007f);
-                    clCSKartModel_SetColor(this->e[i].obj, 1.0f, 1.0f, 1.0f, 1.0f);
+                    this->e[i].obj->SetScale(0.007f, 0.007f, 0.007f);
+                    this->e[i].obj->SetColor(1.0f, 1.0f, 1.0f, 1.0f);
                 }
             }
         }
@@ -127,9 +127,9 @@ void clCSResultGP::Update() {
                         this->e[i].count++;
                         this->e[i].t = 0.0f;
                         if (i == 0) {
-                            clCSKartModel_PlayWinAnim(this->e[i].obj);
+                            this->e[i].obj->PlayWinAnim();
                         } else {
-                            clCSKartModel_PlayPlacedAnim(this->e[i].obj);
+                            this->e[i].obj->PlayPlacedAnim();
                         }
                     }
                     break;
@@ -158,10 +158,10 @@ void clCSResultGP::Update() {
                     break;
                 }
                 }
-                clCSKartModel_SetViewOffset(this->e[i].obj, x, y);
-                clCSKartModel_SetRotationY(this->e[i].obj, sx);
-                clCSKartModel_SetRotationX(this->e[i].obj, sy);
-                clCSKartModel_Animate(this->e[i].obj);
+                this->e[i].obj->SetViewOffset(x, y);
+                this->e[i].obj->SetRotationY(sx);
+                this->e[i].obj->SetRotationX(sy);
+                this->e[i].obj->Animate();
             }
         }
     }

@@ -36,20 +36,20 @@ struct clCSKartModel : clCSModelInterface {
     clCSKartModel(int chara, unsigned char flag);
     virtual ~clCSKartModel();
     virtual void Draw();
+    void PlayWinAnim();
+    void PlayPlacedAnim();
+    void Animate();
+    void SetViewOffset(float x, float y);
+    void SetScale(float x, float y, float z);
+    void SetRotationX(float r);
+    void SetRotationY(float r);
+    void SetColor(float r, float g, float b, float a);
+    void SetAlpha(float a);
 };
 
 /* The setters (game/KartPreview.cpp); they do nothing until the models are
  * loaded. */
 extern "C" {
-void clCSKartModel_PlayWinAnim(clCSKartModel *m);
-void clCSKartModel_PlayPlacedAnim(clCSKartModel *m);
-void clCSKartModel_Animate(clCSKartModel *m);
-void clCSKartModel_SetViewOffset(clCSKartModel *m, float x, float y);
-void clCSKartModel_SetScale(clCSKartModel *m, float x, float y, float z);
-void clCSKartModel_SetRotationX(clCSKartModel *m, float r);
-void clCSKartModel_SetRotationY(clCSKartModel *m, float r);
-void clCSKartModel_SetColor(clCSKartModel *m, float r, float g, float b, float a);
-void clCSKartModel_SetAlpha(clCSKartModel *m, float a);
 }
 
 #endif /* GAME_TYPES_CLCSKARTMODEL_H */

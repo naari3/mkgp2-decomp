@@ -693,52 +693,52 @@ clCSKartModel::~clCSKartModel() {
 
 }
 
-extern "C" void clCSKartModel_PlayWinAnim(clCSKartModel *p) {
-    p->anim_state = 2;
-    p->frame = 0.0f;
-    p->end_frame = GetCharacterDataEntry(p->chara)->winAnimEnd;
-    if (p->chara == CHARA_PEACH) {
-        HSD_JObjClearFlags(p->handPaJoint, JOBJ_HIDDEN);
-        HSD_JObjSetFlags(p->handGooJoint, JOBJ_HIDDEN);
-        HSD_JObjSetFlags(p->handFinJoint, JOBJ_HIDDEN);
+void clCSKartModel::PlayWinAnim() {
+    this->anim_state = 2;
+    this->frame = 0.0f;
+    this->end_frame = GetCharacterDataEntry(this->chara)->winAnimEnd;
+    if (this->chara == CHARA_PEACH) {
+        HSD_JObjClearFlags(this->handPaJoint, JOBJ_HIDDEN);
+        HSD_JObjSetFlags(this->handGooJoint, JOBJ_HIDDEN);
+        HSD_JObjSetFlags(this->handFinJoint, JOBJ_HIDDEN);
     } else {
-        HSD_JObjClearFlags(p->handGooJoint, JOBJ_HIDDEN);
-        HSD_JObjSetFlags(p->handPaJoint, JOBJ_HIDDEN);
-        HSD_JObjSetFlags(p->handFinJoint, JOBJ_HIDDEN);
+        HSD_JObjClearFlags(this->handGooJoint, JOBJ_HIDDEN);
+        HSD_JObjSetFlags(this->handPaJoint, JOBJ_HIDDEN);
+        HSD_JObjSetFlags(this->handFinJoint, JOBJ_HIDDEN);
     }
 }
 
-extern "C" void clCSKartModel_PlayPlacedAnim(clCSKartModel *p) {
-    p->anim_state = 3;
-    p->frame = 0.0f;
-    p->end_frame = GetCharacterDataEntry(p->chara)->placedAnimEnd;
-    HSD_JObjClearFlags(p->handGooJoint, JOBJ_HIDDEN);
-    HSD_JObjSetFlags(p->handPaJoint, JOBJ_HIDDEN);
-    HSD_JObjSetFlags(p->handFinJoint, JOBJ_HIDDEN);
+void clCSKartModel::PlayPlacedAnim() {
+    this->anim_state = 3;
+    this->frame = 0.0f;
+    this->end_frame = GetCharacterDataEntry(this->chara)->placedAnimEnd;
+    HSD_JObjClearFlags(this->handGooJoint, JOBJ_HIDDEN);
+    HSD_JObjSetFlags(this->handPaJoint, JOBJ_HIDDEN);
+    HSD_JObjSetFlags(this->handFinJoint, JOBJ_HIDDEN);
 }
 
-extern "C" void clCSKartModel_Animate(clCSKartModel *p) {
+void clCSKartModel::Animate() {
     void *anim;
     float frame;
-    if (p->driver) {
-        if (p->anim_state == 2) {
-            anim = p->anims[2];
-        } else if (p->anim_state == 3) {
-            anim = p->anims[3];
+    if (this->driver) {
+        if (this->anim_state == 2) {
+            anim = this->anims[2];
+        } else if (this->anim_state == 3) {
+            anim = this->anims[3];
         } else {
-            anim = p->anims[1];
+            anim = this->anims[1];
         }
-        clNormal3D_SetAnimLoop(p->bonePose, p->frame, anim, 0.0f, 0.0f, 0.0f);
-        ObjectTree_BlendOrCopy_Timed(p->driver, Archive_GetRootJObj(p->bonePose), Archive_GetRootJObj(p->driver), 0.0f, 0);
-        Object_DriveAnimMatrix(p->driver);
-        if (p->ponytail) {
-            clNormal3D_Exec(p->ponytail);
+        clNormal3D_SetAnimLoop(this->bonePose, this->frame, anim, 0.0f, 0.0f, 0.0f);
+        ObjectTree_BlendOrCopy_Timed(this->driver, Archive_GetRootJObj(this->bonePose), Archive_GetRootJObj(this->driver), 0.0f, 0);
+        Object_DriveAnimMatrix(this->driver);
+        if (this->ponytail) {
+            clNormal3D_Exec(this->ponytail);
         }
-        frame = p->frame;
+        frame = this->frame;
         frame += 1.0f;
-        p->frame = frame;
-        if (frame >= p->end_frame) {
-            p->frame = 0.0f;
+        this->frame = frame;
+        if (frame >= this->end_frame) {
+            this->frame = 0.0f;
         }
     }
 }
@@ -772,64 +772,64 @@ void clCSKartModel::Draw() {
     PreviewLight_Deactivate(PreviewLight_Get());
 }
 
-extern "C" void clCSKartModel_SetViewOffset(clCSKartModel *p, float x, float y) {
-    p->view_x = x;
-    p->view_y = y;
+void clCSKartModel::SetViewOffset(float x, float y) {
+    this->view_x = x;
+    this->view_y = y;
 }
 
-extern "C" void clCSKartModel_SetScale(clCSKartModel *p, float x, float y, float z) {
-    if (p->kart == 0 || p->driver == 0) {
+void clCSKartModel::SetScale(float x, float y, float z) {
+    if (this->kart == 0 || this->driver == 0) {
         return;
     }
-    Object_SetJObjScaleXYZ(p->kart, x, y, z);
-    Object_SetJObjScaleXYZ(p->tires, x, y, z);
-    Object_SetJObjScaleXYZ(p->driver, x, y, z);
-    Object_SetJObjScaleXYZ(p->bonePose, x, y, z);
-    if (p->ponytail) {
-        Object_SetJObjScaleXYZ(p->ponytail, x, y, z);
-    }
-}
-
-extern "C" void clCSKartModel_SetRotationX(clCSKartModel *p, float r) {
-    if (p->kart == 0 || p->driver == 0) {
-        return;
-    }
-    Object_SetJObjRotationX(p->kart, r);
-    Object_SetJObjRotationX(p->tires, r);
-    Object_SetJObjRotationX(p->driver, r);
-    Object_SetJObjRotationX(p->bonePose, r);
-}
-
-extern "C" void clCSKartModel_SetRotationY(clCSKartModel *p, float r) {
-    if (p->kart == 0 || p->driver == 0) {
-        return;
-    }
-    Object_SetJObjRotationY(p->kart, r);
-    Object_SetJObjRotationY(p->tires, r);
-    Object_SetJObjRotationY(p->driver, r);
-    Object_SetJObjRotationY(p->bonePose, r);
-}
-
-extern "C" void clCSKartModel_SetColor(clCSKartModel *p, float r, float g, float b, float a) {
-    if (p->kart == 0 || p->driver == 0) {
-        return;
-    }
-    Object_SetColorRGBA(p->kart, 0, r, g, b, a);
-    Object_SetColorRGBA(p->tires, 0, r, g, b, a);
-    Object_SetColorRGBA(p->driver, 0, r, g, b, a);
-    if (p->ponytail) {
-        Object_SetColorRGBA(p->ponytail, 0, r, g, b, a);
+    Object_SetJObjScaleXYZ(this->kart, x, y, z);
+    Object_SetJObjScaleXYZ(this->tires, x, y, z);
+    Object_SetJObjScaleXYZ(this->driver, x, y, z);
+    Object_SetJObjScaleXYZ(this->bonePose, x, y, z);
+    if (this->ponytail) {
+        Object_SetJObjScaleXYZ(this->ponytail, x, y, z);
     }
 }
 
-extern "C" void clCSKartModel_SetAlpha(clCSKartModel *p, float a) {
-    if (p->kart == 0 || p->driver == 0) {
+void clCSKartModel::SetRotationX(float r) {
+    if (this->kart == 0 || this->driver == 0) {
         return;
     }
-    Object_SetColorAlphaOnly(p->kart, a, 0);
-    Object_SetColorAlphaOnly(p->tires, a, 0);
-    Object_SetColorAlphaOnly(p->driver, a, 0);
-    if (p->ponytail) {
-        Object_SetColorAlphaOnly(p->ponytail, a, 0);
+    Object_SetJObjRotationX(this->kart, r);
+    Object_SetJObjRotationX(this->tires, r);
+    Object_SetJObjRotationX(this->driver, r);
+    Object_SetJObjRotationX(this->bonePose, r);
+}
+
+void clCSKartModel::SetRotationY(float r) {
+    if (this->kart == 0 || this->driver == 0) {
+        return;
+    }
+    Object_SetJObjRotationY(this->kart, r);
+    Object_SetJObjRotationY(this->tires, r);
+    Object_SetJObjRotationY(this->driver, r);
+    Object_SetJObjRotationY(this->bonePose, r);
+}
+
+void clCSKartModel::SetColor(float r, float g, float b, float a) {
+    if (this->kart == 0 || this->driver == 0) {
+        return;
+    }
+    Object_SetColorRGBA(this->kart, 0, r, g, b, a);
+    Object_SetColorRGBA(this->tires, 0, r, g, b, a);
+    Object_SetColorRGBA(this->driver, 0, r, g, b, a);
+    if (this->ponytail) {
+        Object_SetColorRGBA(this->ponytail, 0, r, g, b, a);
+    }
+}
+
+void clCSKartModel::SetAlpha(float a) {
+    if (this->kart == 0 || this->driver == 0) {
+        return;
+    }
+    Object_SetColorAlphaOnly(this->kart, a, 0);
+    Object_SetColorAlphaOnly(this->tires, a, 0);
+    Object_SetColorAlphaOnly(this->driver, a, 0);
+    if (this->ponytail) {
+        Object_SetColorAlphaOnly(this->ponytail, a, 0);
     }
 }
