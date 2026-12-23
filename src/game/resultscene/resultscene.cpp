@@ -166,10 +166,7 @@ void clMessageTask::Update() {
         unsigned int c;
         ((Sprite *)sprite.s)->alpha = t;
         c = (0xFFFFFF00 | (unsigned char)((int)(255.0f * t)));
-        message.colors[0] = c;
-        message.colors[1] = c;
-        message.colors[2] = c;
-        message.colors[3] = c;
+        message.SetColor(c);
         if (timer >= 30) {
             timer = 0;
             phase++;
@@ -187,10 +184,7 @@ void clMessageTask::Update() {
         unsigned int c;
         ((Sprite *)sprite.s)->alpha = t;
         c = (0xFFFFFF00 | (unsigned char)((int)(255.0f * t)));
-        message.colors[0] = c;
-        message.colors[1] = c;
-        message.colors[2] = c;
-        message.colors[3] = c;
+        message.SetColor(c);
         if (timer >= 30) {
             timer = 0;
             done = 1;
@@ -234,10 +228,7 @@ void clAccoladeTask::Update() {
     switch (stage) {
     case 0: {
         unsigned int c = (unsigned char)(int)(255.0f * (1.0f - timer / 30.0f));
-        fade.colors[0] = c;
-        fade.colors[1] = c;
-        fade.colors[2] = c;
-        fade.colors[3] = c;
+        fade.SetColor(c);
         if (timer >= 30.0f) {
             timer = 0.0f;
             stage = 1;
@@ -252,10 +243,7 @@ void clAccoladeTask::Update() {
         break;
     case 2: {
         unsigned int c = (unsigned char)(int)(90.0f * (timer / 30.0f));
-        dim.colors[0] = c;
-        dim.colors[1] = c;
-        dim.colors[2] = c;
-        dim.colors[3] = c;
+        dim.SetColor(c);
         if (timer >= 30.0f) {
             timer = 0.0f;
             stage = 3;
@@ -277,10 +265,7 @@ void clAccoladeTask::Update() {
         break;
     case 5: {
         unsigned int c = (unsigned char)(int)(255.0f * (timer / 80.0f));
-        fade.colors[0] = c;
-        fade.colors[1] = c;
-        fade.colors[2] = c;
-        fade.colors[3] = c;
+        fade.SetColor(c);
         if (timer >= 80.0f) {
             timer = 0.0f;
             stage = 6;
@@ -434,10 +419,7 @@ void clStaffrollTask::Update() {
         }
     }
     if (3042.2917f == timer) {
-        backdrop.colors[0] = -0x100;
-        backdrop.colors[1] = -0x100;
-        backdrop.colors[2] = -0x100;
-        backdrop.colors[3] = -0x100;
+        backdrop.SetColor(-0x100);
     }
     if (timer > 3042.2917f) {
         a = 480.0f - Saturate_Double(1.5f * (timer - 3042.2917f), 0.0f, 480.0f);
@@ -464,10 +446,7 @@ void clStaffrollTask::Update() {
         if ((fade += 1.0f) > 30.0f) fade = 30.0f;
         DrawScreenFill(0, 0.0f, 0.0f, 0.0f, fade / 30.0f);
         c = (unsigned char)(int)(255.0f * (fade / 30.0f));
-        fadeQuad.colors[0] = c;
-        fadeQuad.colors[1] = c;
-        fadeQuad.colors[2] = c;
-        fadeQuad.colors[3] = c;
+        fadeQuad.SetColor(c);
     }
     if (!drawPending) drawPending = 1;
 }
@@ -532,10 +511,7 @@ clStaffrollTask::clStaffrollTask(int n) {
     fadeQuad.x = 320.0f;
     fadeQuad.y = 240.0f;
     fadeQuad.z = 1.0f;
-    fadeQuad.colors[0] = 0;
-    fadeQuad.colors[1] = 0;
-    fadeQuad.colors[2] = 0;
-    fadeQuad.colors[3] = 0;
+    fadeQuad.SetColor(0);
     int i;
     for (i = 0; i < 13; i++) PreloadResource(lbl_806D8664[half] + i);
     for (i = 0x1da1; i <= 0x1de9; i++) PreloadResource(i);

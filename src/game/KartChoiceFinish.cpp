@@ -54,10 +54,7 @@ clGameOver::clGameOver() : state(0), sprite(0), handle(-1), timer(0) {
     res.x = 320.0f;
     res.y = 240.0f;
     res.z = 1.0f;
-    res.colors[0] = 0;
-    res.colors[1] = 0;
-    res.colors[2] = 0;
-    res.colors[3] = 0;
+    res.SetColor(0);
     handle = SpriteHandle_CreateDefault(&res, 5);
     SpriteHandle_SetActiveFlag(handle, 0);
     SpriteHandle_RecomputeCull(handle);
