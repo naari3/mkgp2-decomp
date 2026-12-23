@@ -398,7 +398,7 @@ void operator delete(void *p);
 extern "C" {
 void HSD_CObjEndCurrent(void *);
 void HSD_LObjSetupInit(HSDObj *);
-void Cull_BeginFrame(const float *, const void *);
+#include "game/Cull_SphereInFrustum.h"
 int HSD_CObjSetCurrent(HSDObj *);
 }
 void clCamera::Render() { HSD_CObjEndCurrent(this); }

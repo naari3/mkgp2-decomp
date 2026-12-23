@@ -380,7 +380,7 @@ extern void Object_DriveAnimMatrix(struct clNormal3D *obj);
 extern void Object_RenderJObjTree(struct clNormal3D *obj, int mask);
 extern void Object_SetColorRGBA(struct clNormal3D *obj, int mode, float r, float g, float b, float a);
 extern void SpriteSlot_RegisterDraw(SpriteSlot *slot);
-extern unsigned char Cull_SphereInFrustum(Vec *pos, float radius);
+#include "game/Cull_SphereInFrustum.h"
 
 static inline signed char ItemGround_RenderType(Vec pos, float *height)
 {

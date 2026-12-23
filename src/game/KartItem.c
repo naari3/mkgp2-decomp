@@ -2254,7 +2254,7 @@ extern void *GetCourseScene3D(void);
 extern void CObj_GetEyePosition(void *scene, Vec *out);
 extern void Object_GetJObjPositionVec(void *obj, Vec *out);
 extern float PSVECSquareDistance(const Vec *a, const Vec *b);
-extern unsigned char Cull_SphereInFrustum(Vec *pos, float radius);
+#include "game/Cull_SphereInFrustum.h"
 extern unsigned char IsRaceStarted(void);
 extern void Object_RenderJObjTree(void *obj, int flags);
 extern void KartTireFX_ApplyAndRender(void *fx);
