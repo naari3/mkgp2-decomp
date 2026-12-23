@@ -180,7 +180,7 @@ unsigned char* SyncSlot_GetRecv();
 unsigned char* SyncSlot_GetHostSend();
 #include "game/clRom.h"
 void DMAChannelManager_Init();
-void TransitionEffect_GetOrCreate();
+#include "game/TransitionEffect.h"
 void CourseData_GetOrCreate(int, int, int);
 void* GetCourseDataPtr();
 HSD_LObj *HSD_LObjLoadDesc(void *);
@@ -743,7 +743,6 @@ void HudManager_SetLapScale(void *hud, float v);
 void HudManager_SetBestLapTime(void *hud, float v);
 void HUD_SetRacePosition(void *hud, int pos);
 void HudManager_SetCoinCount(void *hud, int v);
-void TransitionEffect_Tick(void *fx);
 void HudManager_ShowFinalLap(void *hud);
 void CoinJumpFlasher_SetArmed(void *car, int armed);
 void ItemSelect_Reset(void *sel, int flag);

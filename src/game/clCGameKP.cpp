@@ -46,7 +46,7 @@ extern void Object_SetColorAlphaOnly(void *, float, int);
 extern void PSMTXConcat(float (*)[4], float (*)[4], float (*)[4]);
 extern void PSMTXRotRad(float (*)[4], char, float);
 extern void PSMTXScale(float (*)[4], float, float, float);
-extern void TransitionEffect_RenderPass(CoinVObj *, int);
+#include "game/TransitionEffect.h"
 extern void TransparentDraw_SortAndDispatch(void);
 extern void clDrawMan_Buckets_Dispatch(CoinVObj *);
 extern void clDrawMan_Buckets_Reset(CoinVObj *);
@@ -102,7 +102,6 @@ extern float Sinf_LUT_Wrap(float);
 extern void SoundObj_PlaySE(void *, int);
 extern void SoundObj_PlaySE_Direct(void *, int);
 extern void SoundVolumePan_Update(void *);
-extern void TransitionEffect_Tick(CoinVObj *);
 extern void Vec3_Normalize(Vec3 *, Vec3 *);
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
@@ -185,7 +184,6 @@ struct CoinStrPcb {
 };
 extern struct CoinStrPcb *StrPcb_GetInstance(void);
 extern void StrPcb_ResetCommands_Neutral(struct CoinStrPcb *, int);
-void TransitionEffect_GetOrCreate(void);
 void clNormal3D_SetFlags(void *o, unsigned int flags, int arg);
 extern int g_pcbSlotMode;
 #include "game/clMenuInput.h"

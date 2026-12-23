@@ -100,7 +100,7 @@ void DrawEffect_TickAndCull(void);
 void clDrawMan_EndFrame_NoOp(void *);
 void clDrawMan_Buckets_Dispatch(void *);
 void Subsystem36c_DispatchPass4_Timed(void *);
-void TransitionEffect_RenderPass(void *, int);
+#include "game/TransitionEffect.h"
 void HudManager_DrawMasked(void *, unsigned int);
 void HudManager_DrawAll(void *);
 void HSD_StateInvalidate(int);
@@ -169,7 +169,6 @@ extern void NokoNokoChallenge_SaveResult(void *self, int coins, unsigned char wo
 extern int NokoNokoChallenge_TransitionToResult(void *self);
 extern int Object_SetByte10_Return1(void *obj, int value);
 extern void SetCoinCount(int coins);
-extern void TransitionEffect_Tick(void *fx);
 extern float Vec3_Dot(Vec3 *a, Vec3 *b);
 extern void Vec3_Subtract(void *a, void *b, void *out);
 #ifdef __MWERKS__
@@ -250,7 +249,6 @@ extern void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 extern void Scene3D_SetupProjection(void *scene, float a, float b);
 extern void SoundChannels_ClearAll();
 #include "game/clItemBoxManager.h"
-extern void TransitionEffect_GetOrCreate();
 extern void Vec3_Normalize(void *src, void *dst);
 
 /* --- extern decls: sda21-referenced data --- */

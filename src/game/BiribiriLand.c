@@ -217,7 +217,6 @@ void NokoNokoChallenge_SaveResult(void *self, int coins, unsigned char success);
 int NokoNokoChallenge_TransitionToResult(void *self);
 int Object_SetByte10_Return1(void *o, int v);
 void SetCoinCount(int coins);
-void TransitionEffect_Tick(void *te);
 float Vec3_Dot(Vec *a, Vec *b);
 void Vec3_Subtract(Vec *a, Vec *b, Vec *out);
 void Vec3_Normalize(Vec *src, Vec *dst);

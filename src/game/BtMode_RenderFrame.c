@@ -58,7 +58,7 @@ void CoinRows_DrawTimed(void);
 #include "game/clItemBoxManager.h"
 void clDrawMan_EndFrame_NoOp(void *mgr);
 void clDrawMan_Buckets_Dispatch(void *mgr);
-void TransitionEffect_RenderPass(void *fx, int pass);
+#include "game/TransitionEffect.h"
 void HudManager_DrawMasked(void *hud, unsigned int layers);
 void ItemSelectChildSprite_Draw(void *p);
 void HudManager_DrawAll(void *hud);

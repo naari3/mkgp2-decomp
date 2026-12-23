@@ -65,7 +65,7 @@ extern int g_pcbSlotMode;
 void DrawManager_GetOrCreate(void);
 #include "game/clRom.h"
 void DMAChannelManager_Init(void);
-void TransitionEffect_GetOrCreate(void);
+#include "game/TransitionEffect.h"
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);
@@ -676,7 +676,6 @@ void HudManager_SetSpeed(void *, float);
 void HudManager_SetSpeedPercent(void *, float);
 void HudManager_SetKartSpeed(void *, float);
 void HUD_FrameUpdate(void *);
-void TransitionEffect_Tick(void *);
 void SetCoinCount(int);
 int MiniGame_GetTargetDistance();
 int NokoNokoChallenge_CalcResultText(void *, int, int);
@@ -901,7 +900,6 @@ void Object_RenderJObjIfWithinRange(void *obj);
 #include "game/CourseEnvironment.h"
 void ItemSelectChildSprite_Draw(void *p);
 void DrawEffect_TickAndCull(void);
-void TransitionEffect_RenderPass(VObj *t, int pass);
 void HudManager_DrawMasked(void *p, unsigned int color);
 void HudManager_DrawAll(void *p);
 unsigned char IsCardValid(void);

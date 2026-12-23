@@ -201,7 +201,7 @@ extern unsigned char lbl_806D27DC[8];
 #include "game/MemoryManager_Alloc.h"
 extern void AudioChannel_DtorWithSeStop();
 extern float *CObj_GetViewMatrix_Cached(void *scene);
-extern void CameraEffect_Apply(void *cam, float v, int kind);
+#include "game/TransitionEffect.h"
 extern void Camera_RotateByYaw(void *cam, float yaw);
 extern void KartMovement_Dtor();
 extern void CoinSystem_RemoveCoins(void *, int);
