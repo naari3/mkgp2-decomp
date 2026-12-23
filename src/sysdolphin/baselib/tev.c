@@ -367,13 +367,6 @@ int HSD_Index2TevStage(int idx)
     }
 }
 
-#ifdef MUST_MATCH
-#pragma push
-#endif
-#ifdef MUST_MATCH
-#pragma pop
-#endif
-
 int HSD_TevStage2Num(int stage)
 {
     switch (stage) {
@@ -468,13 +461,6 @@ int HSD_TexCoordID2Num(int id)
         return 0;
     }
 }
-
-#ifdef MUST_MATCH
-#pragma push
-#endif
-#ifdef MUST_MATCH
-#pragma pop
-#endif
 
 static HSD_Chan invalid_prev_ch[4] = {
     { NULL, 0, 0, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, 0xFF, 0, 0, 0, 0, 2, NULL },
