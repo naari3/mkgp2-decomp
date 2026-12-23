@@ -7913,6 +7913,15 @@ AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
 - KeyBoard.h KeyboardGroups on a plain `std::vector<KeyGroup>` (the real MSL
   vector, private base as now): .text grows by 0x20 (clFlowCard and
   clCSSceneAccoladeTA), so the __vector_imp base stays.
+- clCarObject::Collide impact midpoint: REMOVED once the owner test above
+  went through operator->: `mx = 0.5f * (rm[0][3] + pB[12]);` per component
+  (or `(...) * 0.5f`) matches; the y-first locals were compensating for the
+  volatile. clCarObject::ApplyImpact's unmarked `(ItemEffectBus *)` cast on
+  `this->driver.p->itemBus` is `this->driver->itemBus` too. Its marked d
+  reload is still open: `proj = -(pw · d)` 30 off, `mtx[8..10] · d` 60.
+- ThinkBoxCreate ~AISystem: indexed loops (`delete Read_U32[i]` 7..0,
+  `ResetRecordSlot(&g_aiPairRecords[i])`) are 158 off with the pragma and 76
+  without it.
 - clGame clGame ctor CPU slots: one loop over 0..6, or slot 0 written with
   `[slot]` everywhere: 140 off.
 
