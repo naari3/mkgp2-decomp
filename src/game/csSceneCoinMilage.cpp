@@ -135,7 +135,7 @@ void clCSOrgKartModel_SetViewOffset(clCSOrgKartModel *m, float x, float y);
 int ItemUnlockGrid_FindRow(int id);
 #include "game/ItemTables.h"
 #include "game/clGame.h"
-unsigned char IsCardValid(void);
+#include "game/SpriteGroupCreate.h"
 void AddCoinsFromExtraStage(void);
 void CalcEarnedCoins(void);
 int GetEarnedCoins(void);

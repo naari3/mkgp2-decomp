@@ -76,7 +76,7 @@ extern void *HSD_CObjGetCurrent(void);
 extern void *HSD_CObjGetViewingMtxPtr(void *cobj);
 extern void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 extern void HSD_StateInvalidate(int state);
-extern unsigned char IsCardValid(void);
+#include "game/SpriteGroupCreate.h"
 extern void ItemObjectManager_Render(void);
 #include "game/auto_ONKARTHIT_block.h"
 void Object_RenderJObjEx(void *o, void *node, int mask);

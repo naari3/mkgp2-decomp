@@ -81,7 +81,7 @@ extern unsigned char InputCmd_GetDetectedFlag(void *);
 #include "game/cmd.h"
 extern class clInputInterface *InputMgr_GetPlayer(void *, int);
 extern unsigned char Input_IsItemButtonPressed(unsigned int);
-extern unsigned char IsCardValid(void);
+#include "game/SpriteGroupCreate.h"
 extern unsigned char IsRaceStarted(void);
 #include "game/RaceContext.h"
 extern void ItemObjectManager_Update(void);

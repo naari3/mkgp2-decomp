@@ -561,7 +561,7 @@ extern "C" void JumpGauge_Update(JumpGauge *g, clCarObject *car) {
 
 extern "C" {
 void *memcpy(void *dst, const void *src, unsigned long n);
-unsigned char IsCardValid(void);
+#include "game/SpriteGroupCreate.h"
 float Cosf_LUT_Wrap(float x);
 extern const float g_randTable64[64];
 }
@@ -893,7 +893,6 @@ void ItemSelectChildSprite_Draw(void *p);
 void DrawEffect_TickAndCull(void);
 void HudManager_DrawMasked(void *p, unsigned int color);
 void HudManager_DrawAll(void *p);
-unsigned char IsCardValid(void);
 void HSD_StateInvalidate(int state);
 }
 

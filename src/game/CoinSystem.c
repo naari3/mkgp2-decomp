@@ -721,7 +721,7 @@ extern clNormal3D *g_itemCoinModel, *g_marioCoinModel, *g_coinSparkleModel;
 extern int g_coinRowCount, g_coinSparkDelay, g_coinSparkAngleIdx, g_coinSparkYIdx;
 extern void *g_rankLog;
 extern int g_coinsCollectedBySlot[4];
-unsigned char IsCardValid(void);
+#include "game/SpriteGroupCreate.h"
 CoinSpawn *GetCoinSpawnTable(void);
 unsigned char IsSpawnTableTerminator(const CoinSpawn *);
 #include "game/MemoryManager_Alloc.h"
