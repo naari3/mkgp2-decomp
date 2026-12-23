@@ -6336,17 +6336,17 @@ static inline int extract_two(const NameCode *buf, NameCode *out, int position,
     position = 0; \
     for (part = 0; part < 5; part++) { \
         length = 0; \
-        COLLECT_RUN(upper, 26); \
+        COLLECT_RUN(sUpper, 26); \
         if (length > 0) continue; \
-        COLLECT_RUN(lower, 26); \
+        COLLECT_RUN(sLower, 26); \
         if (length > 0) continue; \
-        COLLECT_RUN(katakana, 81); \
+        COLLECT_RUN(sHiragana, 81); \
         if (length > 0) continue; \
-        COLLECT_RUN(hiragana, 81); \
+        COLLECT_RUN(sKatakana, 81); \
         if (length > 0) continue; \
-        COLLECT_RUN(digits, 10); \
+        COLLECT_RUN(sDigits, 10); \
         if (length > 0) continue; \
-        if (WITH_SYMBOLS) { COLLECT_RUN(symbols, 25); } \
+        if (WITH_SYMBOLS) { COLLECT_RUN(sSymbols, 25); } \
     }
 
 #define CHECK_WORD(WORD) \
@@ -6388,12 +6388,6 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
     NameCode first[6], second[6];
     NameCode parts[5][5];
     NameCode single[2];
-#define upper sUpper
-#define lower sLower
-#define katakana sHiragana /* this function's names were swapped: 0x80320728 holds hiragana */
-#define hiragana sKatakana
-#define digits sDigits
-#define symbols sSymbols
     NameCode *open;
     const NameCode *boundary_set;
     NameCode *close, *p, *next;
@@ -6427,11 +6421,11 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
         }
     }
     for (group = 0; group < 12; group++) {
-        boundary_set = katakana;
+        boundary_set = sHiragana;
         boundary_count = 81;
-        if ((int)group >= 11) { boundary_set = lower; boundary_count = 26; }
-        else if ((int)group >= 10) { boundary_set = upper; boundary_count = 26; }
-        else if ((int)group >= 5) { boundary_set = hiragana; boundary_count = 81; }
+        if ((int)group >= 11) { boundary_set = sLower; boundary_count = 26; }
+        else if ((int)group >= 10) { boundary_set = sUpper; boundary_count = 26; }
+        else if ((int)group >= 5) { boundary_set = sKatakana; boundary_count = 81; }
         next = find_code(buf, g_nameDelimiterPairs[group].open);
         open = next;
         if (next) {
@@ -6454,7 +6448,7 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
                     DebugPrintf("%s\n", single);
                     found = 0;
                     for (j = 0; j < 25; j++) {
-                        if (*p == symbols[j]) { found = 1; break; }
+                        if (*p == sSymbols[j]) { found = 1; break; }
                     }
                     if (!found) { invalid = 1; break; }
                 }
@@ -6481,17 +6475,17 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
             }
             prefix_found = 0;
             for (j = 0; j < 25; j++) {
-                if (*p == symbols[j]) { prefix_found = 1; break; }
+                if (*p == sSymbols[j]) { prefix_found = 1; break; }
             }
             if (!prefix_found) count = 0;
         }
         if (count >= 2) {
             for (j = 0; j < 26; j++) {
-                if (*open == upper[j]) { prefix_found = 1; break; }
+                if (*open == sUpper[j]) { prefix_found = 1; break; }
                 if (prefix_found == 1) break;
             }
-            set = upper; bcount = 26;
-            if (prefix_found == 1) { set = lower; bcount = 26; }
+            set = sUpper; bcount = 26;
+            if (prefix_found == 1) { set = sLower; bcount = 26; }
             found = 0;
             if (open + 1) {
                 q = set;
@@ -6514,18 +6508,18 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
             }
             prefix_found = 0;
             for (j = 0; j < 25; j++) {
-                if (*p == symbols[j]) { prefix_found = 1; break; }
+                if (*p == sSymbols[j]) { prefix_found = 1; break; }
             }
             if (!prefix_found) count = 0;
         }
         DebugPrintf("Counter is%d\n", count);
         if (count >= 1) {
             for (j = 0; j < 26; j++) {
-                if (*open == upper[j]) { prefix_found = 1; break; }
+                if (*open == sUpper[j]) { prefix_found = 1; break; }
                 if (prefix_found == 1) break;
             }
-            set = upper; bcount = 26;
-            if (prefix_found == 1) { set = lower; bcount = 26; }
+            set = sUpper; bcount = 26;
+            if (prefix_found == 1) { set = sLower; bcount = 26; }
             found = 0;
             if (open + 2) {
                 q = set;
@@ -6541,41 +6535,41 @@ NameBool NameCheck_ScanBannedWords(NameCode *name)
     found = 0;
     for (k = 0; k < 5; k++) {
         for (j = 0; j < 81; j++) {
-            if (buf[k] == katakana[j]) { found = 1; break; }
+            if (buf[k] == sHiragana[j]) { found = 1; break; }
         }
         if (found) break;
     }
     for (k = 0; k < 5; k++) {
         for (j = 0; j < 81; j++) {
-            if (buf[k] == hiragana[j]) { found = 1; break; }
+            if (buf[k] == sKatakana[j]) { found = 1; break; }
         }
         if (found) break;
     }
     if (!found) {
         count = 0;
         for (k = 0; k < 5; k++) {
-            for (j = 0; j < 26; j++) if (buf[k] == upper[j]) { count++; break; }
+            for (j = 0; j < 26; j++) if (buf[k] == sUpper[j]) { count++; break; }
         }
         if (count >= 2) found = 1;
     }
     if (!found) {
         count = 0;
         for (k = 0; k < 5; k++) {
-            for (j = 0; j < 26; j++) if (buf[k] == lower[j]) { count++; break; }
+            for (j = 0; j < 26; j++) if (buf[k] == sLower[j]) { count++; break; }
         }
         if (count >= 2) found = 1;
     }
     if (!found) {
         count = 0;
         for (k = 0; k < 5; k++) {
-            for (j = 0; j < 10; j++) if (buf[k] == digits[j]) { count++; break; }
+            for (j = 0; j < 10; j++) if (buf[k] == sDigits[j]) { count++; break; }
         }
         if (count >= 2) found = 1;
     }
     if (found) {
         for (k = 0; k < 5;) {
             for (j = 0; j < 25; j++) {
-                if (buf[k] == symbols[j]) {
+                if (buf[k] == sSymbols[j]) {
                     for (j = k; j < 5; j++) buf[j] = buf[j + 1];
                     break;
                 }
