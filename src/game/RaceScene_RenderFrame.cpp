@@ -58,7 +58,7 @@ void clDrawMan_EndFrame_NoOp(void *mgr);
 void clDrawMan_Buckets_Dispatch(void *mgr);
 void TransitionEffect_RenderPass(void *fx, int pass);
 void HudManager_DrawMasked(void *hud, unsigned int layers);
-void ItemSelect_DrawUIHelperIfActive(void *sel);
+#include "game/ItemSelect.h"
 void ItemShowcase_Draw(void *p);
 void HSD_StateInvalidate(int mask);
 }

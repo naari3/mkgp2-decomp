@@ -255,7 +255,7 @@ extern void ItemEffect_TornadoLift(void *guard, float *mtx);
 extern int ItemObject_GetByteAt0xEC(void *itemObj, int idx);
 extern unsigned char ItemSelect_GiveItemOrQueueDrop(void *itemSelect, void *driver, int count, int flag);
 extern unsigned char ItemSelect_OnDropAllCancel(void *itemSelect, void *driver);
-extern int ItemSelect_StartRouletteSpin(void *, void *, int, int);
+#include "game/ItemSelect.h"
 extern unsigned char ItemStateGuard_IsActive(void *guard);
 extern unsigned char ItemStateGuard_PruneIfDeadAndReport(void *guard);
 extern void ItemStateSlotC_TryArm(void *, void *, void *, void *);
