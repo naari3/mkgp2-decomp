@@ -962,38 +962,38 @@ static char *mario_b_handle_dat[13][4] = {
     "mametch_b_tamb_l.dat",
     "mametch_b_tamb_r.dat"
 };
-static void *robo_mario_handle_dat[49] = {
-    (void *)"robo_mario_handle.dat",
-    (void *)"robo_mario_item_handle.dat",
-    (void *)"robo_mario_item_handle.dat",
+static const char *robo_mario_handle_dat[49] = {
+    "robo_mario_handle.dat",
+    "robo_mario_item_handle.dat",
+    "robo_mario_item_handle.dat",
     0,
     0,
-    (void *)"robo_mario_tamb_cen.dat",
-    (void *)"robo_mario_item_pa_tamb.dat",
-    (void *)"robo_mario_item_goo_tamb.dat",
+    "robo_mario_tamb_cen.dat",
+    "robo_mario_item_pa_tamb.dat",
+    "robo_mario_item_goo_tamb.dat",
     0,
     0,
-    (void *)"robo_mario_tamb_l.dat",
-    (void *)"robo_mario_item_pa_tamb_l.dat",
-    (void *)"robo_mario_item_goo_tamb_l.dat",
+    "robo_mario_tamb_l.dat",
+    "robo_mario_item_pa_tamb_l.dat",
+    "robo_mario_item_goo_tamb_l.dat",
     0,
     0,
-    (void *)"robo_mario_tamb_r.dat",
-    (void *)"robo_mario_item_pa_tamb_r.dat",
-    (void *)"robo_mario_item_goo_tamb_r.dat",
+    "robo_mario_tamb_r.dat",
+    "robo_mario_item_pa_tamb_r.dat",
+    "robo_mario_item_goo_tamb_r.dat",
     0,
     0,
     0,
     0,
     0,
-    (void *)"robo_mario_item_attack.dat",
-    (void *)"robo_mario_jump.dat",
-    (void *)"robo_mario_item_jump.dat",
+    "robo_mario_item_attack.dat",
+    "robo_mario_jump.dat",
+    "robo_mario_item_jump.dat",
     0,
     0,
-    (void *)"robo_mario_item_b_attack.dat",
-    (void *)"robo_mario_turbo_lv1.dat",
-    (void *)"robo_mario_item_turbo_lv1.dat",
+    "robo_mario_item_b_attack.dat",
+    "robo_mario_turbo_lv1.dat",
+    "robo_mario_item_turbo_lv1.dat",
     0,
     0,
     0,
@@ -1013,29 +1013,10 @@ static void *robo_mario_handle_dat[49] = {
     0,
     0
 };
-static void *s_specialCharacterEntries[22] = {
-    0,
-    (void *)"robo_mario_hyouji_b.dat",
-    (void *)"robo_mario_bone_a.dat",
-    (void *)"robo_mario_bone_b.dat",
-    0,
-    0,
-    (void *)&robo_mario_handle_dat,
-    0,
-    0,
-    0,
-    0,
-    0,
-    (void *)"robo_mario_hyouji_w.dat",
-    (void *)"robo_mario_bone_a.dat",
-    (void *)"robo_mario_bone_b.dat",
-    0,
-    0,
-    (void *)&robo_mario_handle_dat,
-    0,
-    0,
-    0,
-    0
+#include "game/types/CharacterEntry.h"
+static CharacterEntry s_specialCharacterEntries[2] = {
+    { { 0 }, "robo_mario_hyouji_b.dat", "robo_mario_bone_a.dat", "robo_mario_bone_b.dat", { 0 }, robo_mario_handle_dat, 0.0f, 0, { 0 }, 0.0f, 0, { 0 } },
+    { { 0 }, "robo_mario_hyouji_w.dat", "robo_mario_bone_a.dat", "robo_mario_bone_b.dat", { 0 }, robo_mario_handle_dat, 0.0f, 0, { 0 }, 0.0f, 0, { 0 } },
 };
 /* The robot driver's joint names KartDriver::InitFull looks up. */
 const char *g_jointNameInfo = "chara_robo_mario_info_null_joint";
@@ -2751,7 +2732,7 @@ extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float 
 #define shadowNear ((const char **)mario_shadow_dat)
 #define shadowFar ((const char **)mario_sp_shadow_dat)
 #define overrideTbl ((const char *(*)[4])mario_b_handle_dat)
-#define specialEntries ((CharacterEntry *)s_specialCharacterEntries)
+#define specialEntries s_specialCharacterEntries
 static inline clNormal3D *LoadNormal(const char **resource) { return new clNormal3D((const char *)*resource,0); }
 static inline void BlendRoots(KartDriver *self, HSD_JObj *to) {
     ObjectTree_BlendOrCopy_Timed(self->driver, Archive_GetRootJObj(self->animation), to, 0.0f, 0);
