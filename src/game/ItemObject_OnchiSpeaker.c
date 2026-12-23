@@ -12,21 +12,6 @@
 #include "game/KartItem.h"
 #include "game/clGame.h"
 
-typedef struct OnchiActiveState {
-    unsigned char pad0[4];
-    unsigned int timer;
-    unsigned int holdTimer;
-    unsigned int smokeTimer;
-    unsigned char pad10[4];
-    float blend;
-    float wobble;
-    unsigned char pad1c[0x34 - 0x1c];
-    Vec offset;
-    Vec delta;
-    DrawEffect *effect;
-    unsigned char pad50[0x9c - 0x50];
-    KartDriver *driver;
-} OnchiActiveState;
 
 extern float BuildOrientationFromYaw(float);
 extern void DrawEffect_Free(DrawEffect *);
@@ -120,7 +105,7 @@ static inline float OnchiSpeaker_Blend(float a, float b, float t)
     return a * t + b * (1.0f - t);
 }
 
-void OnchiSpeaker_State2_Active(ItemObject *item, OnchiActiveState *state)
+void OnchiSpeaker_State2_Active(ItemObject *item, ItemWorkCommon *state)
 {
     float m[4][4];
     Vec root;
@@ -141,14 +126,14 @@ void OnchiSpeaker_State2_Active(ItemObject *item, OnchiActiveState *state)
             SpriteSlot_SetScale(&item->sprite, 1.0f);
             GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
             item->sprite.castShadow = 0;
-            state->blend = 0.0f;
-            state->wobble = 0.0f;
-            state->timer = 1800;
-            state->holdTimer = 10;
-            state->smokeTimer = 0;
+            state->u14.t = 0.0f;
+            state->u18.f = 0.0f;
+            state->timers[0] = 1800;
+            state->timers[1] = 10;
+            state->timers[2] = 0;
             state->effect = DrawEffect_SpawnDirect(DrawEffect_Cb_UVScroll_Tick);
             if (state->effect) {
-                state->effect->driver = state->driver;
+                state->effect->driver = state->target;
                 state->effect->target = (unsigned char *)item;
             }
             item->subStep++;
@@ -156,12 +141,12 @@ void OnchiSpeaker_State2_Active(ItemObject *item, OnchiActiveState *state)
         case 1:
             break;
         }
-        if (FinalLapCoinJump_CheckActiveForObject(state->driver)) {
+        if (FinalLapCoinJump_CheckActiveForObject(state->target)) {
             item->sprite.animated = 0;
         } else {
             item->sprite.animated = 1;
         }
-        if (state->timer == 0) {
+        if (state->timers[0] == 0) {
             item->sprite.alpha -= 0.05f;
             if (item->sprite.alpha < 0.0f) {
                 item->sprite.animated = 0;
@@ -171,33 +156,33 @@ void OnchiSpeaker_State2_Active(ItemObject *item, OnchiActiveState *state)
                 item->step = 0;
                 break;
             }
-        } else if (state->smokeTimer == 0) {
+        } else if (state->timers[2] == 0) {
             smoke = DrawEffect_SpawnDirect(DrawEffect_Cb_KartWheelSmokeOrbital_Tick);
             if (smoke) {
                 JointByName_GetWorldPosition(&smoke->pos, &item->sprite, g_onchiSpeakerJointName);
-                smoke->driver = state->driver;
+                smoke->driver = state->target;
             }
-            state->smokeTimer = 10;
+            state->timers[2] = 10;
         }
-        Item_DecayVelocityScalar(item, 1.5f * KartFxParam_GetConst1p5(state->driver));
-        state->blend += 0.05f;
-        if (1.0f < state->blend) {
-            state->blend = 1.0f;
+        Item_DecayVelocityScalar(item, 1.5f * KartFxParam_GetConst1p5(state->target));
+        state->u14.t += 0.05f;
+        if (1.0f < state->u14.t) {
+            state->u14.t = 1.0f;
         }
-        state->wobble = BuildOrientationFromYaw(0.034906577f + state->wobble);
-        Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(state->driver));
+        state->u18.f = BuildOrientationFromYaw(0.034906577f + state->u18.f);
+        Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(state->target));
         Mtx44_GetTranslation_ColMajor(&root, m);
         local = g_onchiSpeakerKartOffset;
-        Vec2_RotateY(&local, &local, 1.0471973f * (float)sin(state->wobble));
+        Vec2_RotateY(&local, &local, 1.0471973f * (float)sin(state->u18.f));
         Mtx44_TransformVec3(&local, m, local);
         yaw = Vec3_HorizontalYawTo(&item->position, &root);
-        Vec3_Lerp(&item->position, local, item->position, state->blend);
-        item->rotation.x = BuildOrientationFromYaw(OnchiSpeaker_Blend(0.0f, item->rotation.x, state->blend));
-        item->rotation.y = BuildOrientationFromYaw(yaw * state->blend + item->rotation.y * (1.0f - state->blend));
-        if (state->holdTimer == 0) {
-            input = state->driver->itemBus;
+        Vec3_Lerp(&item->position, local, item->position, state->u14.t);
+        item->rotation.x = BuildOrientationFromYaw(OnchiSpeaker_Blend(0.0f, item->rotation.x, state->u14.t));
+        item->rotation.y = BuildOrientationFromYaw(yaw * state->u14.t + item->rotation.y * (1.0f - state->u14.t));
+        if (state->timers[1] == 0) {
+            input = state->target->itemBus;
             if ((input->mask & 0x02000000ULL) == 0) {
-                state->timer = 0;
+                state->timers[0] = 0;
             }
             if (input->mask & 0x00010000ULL) {
                 DrawEffect_Free(state->effect);
@@ -208,13 +193,13 @@ void OnchiSpeaker_State2_Active(ItemObject *item, OnchiActiveState *state)
         }
         break;
     case 2:
-        Mtx44_GetTranslation_RowMajor(&kart, KartDriver_GetKartRootMtx(state->driver));
+        Mtx44_GetTranslation_RowMajor(&kart, KartDriver_GetKartRootMtx(state->target));
         switch (item->subStep) {
         case 0:
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 1.0f);
-            Vec3_Subtract_DestFirst(&state->offset, &item->position, &kart);
-            GetSpawnPosition(&state->delta, 0.0f, 2.0f, 0.0f);
+            Vec3_Subtract_DestFirst(&state->anchor, &item->position, &kart);
+            GetSpawnPosition(&state->vel, 0.0f, 2.0f, 0.0f);
             item->subStep++;
             break;
         case 1:
@@ -228,10 +213,10 @@ void OnchiSpeaker_State2_Active(ItemObject *item, OnchiActiveState *state)
             break;
         }
         item->rotation.x = BuildOrientationFromYaw(item->rotation.x - 0.17453289f);
-        Item_DecayVelocityScalar(item, 1.5f * KartFxParam_GetConst1p5(state->driver));
-        state->delta.y += (-0.1f);
-        Vec3_Add_DestFirst(&state->offset, &state->offset, &state->delta);
-        Vec3_Add_DestFirst(&item->position, &kart, &state->offset);
+        Item_DecayVelocityScalar(item, 1.5f * KartFxParam_GetConst1p5(state->target));
+        state->vel.y += (-0.1f);
+        Vec3_Add_DestFirst(&state->anchor, &state->anchor, &state->vel);
+        Vec3_Add_DestFirst(&item->position, &kart, &state->anchor);
         break;
     }
 }
