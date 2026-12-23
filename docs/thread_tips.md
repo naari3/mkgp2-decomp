@@ -4147,6 +4147,16 @@ confirmed by a landed unit: none of the four passes the next check.
   inside NameEntry's constructor group, 193 and 346 inside CardEntry's
   constructor group. No real function generates only 450 that early; left
   as is (no helpers added just for the order).
+- clMnCardT01 and CardCreditFlow (12-23, after fable's ChoicePanel move;
+  CardCreditFlow with `--lo 0x806DBE08` for the six popup_tables.h strings)
+  fail the same way. Both constructors place the coin mark with the same
+  numbers: SetFrontPos(346, 454), SetFrontHandlePos(400, 450),
+  SetBackPos(193, 450), SetBackHandlePos(244, 450). Only the constructor
+  reads them in the target, yet the pool holds 244, 450, 400 at its very
+  front and 193, 346, 454 after Select's int-to-float double. That needs two
+  generated-and-dropped bodies with those calls; no shared header or other
+  unit has such a function (the other mark users, FlowCardCheck,
+  clCSSceneNextRaceBT, use other positions), so both stay in autodata.
 
 ## Class names left in a string pool: three real causes (12-22)
 
