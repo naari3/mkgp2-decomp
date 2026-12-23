@@ -1943,6 +1943,8 @@ void THPDecDecodeRGBA8(THPDecHandle* handle, u8* dst, u8 alpha)
     __THPGQRRestore(info);
 }
 
+/* fakematch (pragma): three settings around __THPGetBit only; as file
+ * settings they break the rest of the unit (tried 12-23). natural: no pragma. */
 #pragma push
 #pragma optimization_level 2
 #pragma scheduling off
