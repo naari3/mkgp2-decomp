@@ -202,7 +202,7 @@ void *WarpDashMgr_GetInstance(int);
 int WarpZone_FindContaining(void *,float,float,float);
 void WarpZone_CalcExitPosition(void *, int, float *, float *, float *, float *, float, float, float);
 void PhysicsState_RenewLine(void *);
-void RenderObj_ToggleLapSegment(void *,int),KartPhysics_UpdateSmoothing(void *);
+void RenderObj_ToggleLapSegment(void *,int),KartPhysics_UpdateSmoothing(clEnemyRunInterface *);
 void DriveBehavior_Update(void *);
 KCMatrix *DriveBehavior_GetMatrix(void *),*PhysicsState_GetOrientMatrixPtr(void *);
 AIPosition *PhysicsState_GetPositionPtr(void *);
