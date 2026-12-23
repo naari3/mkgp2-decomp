@@ -6192,6 +6192,16 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   `int offset = 4; ... if (!reverse) offset = 0;`), clFlowCourse::Update
   (over a thousand lines move without its pragma).
 
+## SteerPtr was MSL's auto_ptr (12-23)
+
+The stand-in template in game/SteerPtr.h (`p`, a destructor that deletes,
+`get`, `reset`) is `std::auto_ptr` from `<memory>`: with the real template
+clEnemyHitPosture.cpp gives the same eleven 0x90-byte destructors in the
+same place of .text (under -sym on they belong to `<memory>`'s section,
+between this file's and `<deque>`'s functions, as the stand-in header's
+did). Every unit that parses SteerMgr.h has to be an MSL unit;
+ThinkBoxCreate.cpp became one with no other change.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,

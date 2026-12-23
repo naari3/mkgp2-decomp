@@ -15,7 +15,7 @@
  *
  * -sym on: the out-of-line template and inline functions are generated in
  * the target's extab order, and each lands in the .text section of the file
- * it is defined in (this file, <deque>, game/SteerPtr.h, <cdeque>), which
+ * it is defined in (this file, <deque>, <memory>, <cdeque>), which
  * gives the target's .text order with no reorder tool.
  */
 #include <deque>
@@ -514,7 +514,7 @@ void SteerMgr::Update() {
     this->trans.Identity();
     if (this->state == 7 && !this->hold) {
         this->state = 6;
-        this->cur = this->a6.p;
+        this->cur = this->a6.get();
         this->cur->Start(0);
         this->timer = EnemyItemTable_GetDuration(EnemyItemTable_Get(), this->savedItem);
         this->timer += 30;
@@ -633,7 +633,7 @@ void SteerMgr::ApplyItemHit(int item, char *other) {
     if (this->hold) {
         this->state = 7;
         this->savedItem = this->item;
-        this->cur = this->a7.p;
+        this->cur = this->a7.get();
         this->cur->Start(0);
         return;
     }

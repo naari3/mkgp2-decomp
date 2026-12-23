@@ -1312,6 +1312,17 @@ Offset- or number-style names left alone, and why:
   SpriteGroup_CreateOrInit take `const int *`. `__restrict` is gone from
   these units (a host compiler no longer has to define it away).
 
+## SteerPtr is std::auto_ptr (12-23, fable thread)
+
+include/game/SteerPtr.h is gone; include/game/types/SteerMgr.h includes
+`<memory>` and its eleven owning members are `std::auto_ptr<T>`.
+clEnemyHitPosture.cpp reads them with `.get()` instead of `.p`.
+ThinkBoxCreate.cpp is an MSL unit now (it parses SteerMgr.h).
+
+| old | new |
+| --- | --- |
+| `__dt__NNSteerPtr<T>Fv` (11 symbols, 0x801E3A90..0x801E40C0) | `__dt__Q23stdNNauto_ptr<T>Fv` |
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
