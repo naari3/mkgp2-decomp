@@ -1186,3 +1186,4 @@ Offset- or number-style names left alone, and why:
   HUD_SetCurrentLap -> SetRacePosition / SetTotalLaps / SetCurrentLap__10HudManagerFi
   (the RaceHudSlots view is gone: lapDisp/rankDisp are parts[3]/parts[4],
   currentLap is lap).
+  clTimeupDisp_Create -> Create__12clTimeupDispFii (static, beside Preload/Unload).
