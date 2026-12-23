@@ -6750,14 +6750,15 @@
     "@888": "lbl_803EEC28"
   },
   "src/game/mapobject/DistanceSwitch.cpp": {
-    "@41": "global:SwitchList_ct_rodata_80371E98",
-    "@42": "lbl_80371EA4",
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@37": "global:SwitchList_ct_rodata_80371E98",
+    "@38": "lbl_80371EA4",
     "@20": "@etb_80011878",
     "@21": "@eti_800268B8",
-    "@36": "@etb_80011880",
-    "@37": "@eti_800268C4",
-    "@127": "@etb_80011888",
-    "@128": "@eti_800268D0"
+    "@32": "@etb_80011880",
+    "@33": "@eti_800268C4",
+    "@123": "@etb_80011888",
+    "@124": "@eti_800268D0"
   },
   "src/game/mapobject/mapobject.cpp": {
     "__nw__FUl": "Alloc",
@@ -10413,7 +10414,6 @@
   },
   "src/game/CourseEnvironment.cpp": {
     "__dt__13CollisionFileFv": "CollisionFile_Destroy",
-    "__dt__10SwitchListFv": "DistanceSwitchList_Destroy",
     "__dt__10clModelMgrFv": "clModelMgr_Delete",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
