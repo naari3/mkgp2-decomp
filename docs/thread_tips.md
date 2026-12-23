@@ -6077,6 +6077,22 @@ copies with guessed names. Method that kept every step byte-identical:
   clItemBoxManager has two `std::list` members, and the users are built
   without the MSL include path (`<list>` cannot be opened), so the class
   cannot go into a header they include.
+- clCGameKP's float tail (0x806D7130..0x806D7278, behind its "clCGame"
+  name): with every label a literal (CoinInput.h's 0.7f compared twice, its
+  1.0f and 3.0f too) the pool is right except g_kpHeldButtonBit /
+  g_kpAccelButtonBit (1 and 2, read from memory by CGameCoin_ProcessInput).
+  The target has them after every function's literals and before
+  ProcessInput's 0.7; defined at the end of the file or as statics inside
+  ProcessInput they land at the front (parse time). Left in autodata.
+- BiribiriLand's tail (0x806D7320..0x806D7378): with literals only the
+  "clCGame" name is misplaced (after the destructor's literals; the target
+  has it first). `-inline deferred` with the five functions in reverse
+  source order (ctor, dtor, UpdateObstacles, Update, Draw) gives the exact
+  pool and the same .text order, but the constructor then keeps `new`'s
+  result in r0 instead of r26 (stmw r27 vs r26) and .rodata puts 0x20 zero
+  bytes behind the class names instead of in front. Not landed.
+  tools/own_pool.py now follows a unit's own renamed RTTI-name key
+  (`"@229": "lbl_806D7318"`) by its bytes, as it did for `extern:` keys.
 - Unnamed data that code uses by name (restoration.py, 3,464 on 12-23): most
   are `.sdata2` floats (about 1,000 outside autodata; literals once their pool
   is written out) and `.rodata` strings kept named for pool order. Of the
