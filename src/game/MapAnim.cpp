@@ -5,7 +5,6 @@
 #include "game/GameIds.h"
 #include "game/types/clMapAnim.h"
 /* --- owned .rodata 0x803E5D38..0x803EEE30 (tools/own_data.py) --- */
-extern "C" const char *const lbl_806DBDD8[]; /* the waterfall joint name list (.sdata2) */
 extern "C" const unsigned int JointTracks_rodata_803E5D38[3] = { 0x00000000, 0x00000000, 0x00000000 };
 extern "C" const TrackSet kTrk_None = {{0, 0, 0, 0, 0, 0, 0, 0, 0}};
 extern "C" const TrackKey kTrk_YIA_booB_a_boo_tx[6] = { { 0, 0, 0.0f }, { 60, 0, -209.85f }, { 120, 0, 0.0f }, { 180, 0, 227.01f }, { 240, 0, 1.87f }, { -1, 0, 0.0f } };
@@ -194,6 +193,8 @@ extern "C" const char *const kChildren_YIA_ghost_candle[15] = {"YIA_ghost_candle
 extern "C" const char *const kChildren_YIA_ghost_chandelier[4] = {"YIA_ghost_chandelier_joint", "YIA_ghost_chandelier_nullA_joint", "YIA_ghost_chandelier_nullB_joint", 0};
 extern "C" const ChildBinding kAnim_YIA_ghost_Children[3] = {{"YIA_ghost_candle_joint", kChildren_YIA_ghost_candle}, {"YIA_ghost_chandelier_joint", kChildren_YIA_ghost_chandelier}, {0, 0}};
 extern "C" const char *const kAnim_YIA_ghost_Animated[11] = {"YIA_a_ghost_UV_joint", "YIA_ghost_fire_f_joint", "YIA_ghost_fire_e_joint", "YIA_ghost_fire_d_joint", "YIA_ghost_fire_c_joint", "YIA_ghost_fire_b_joint", "YIA_ghost_fire_a_joint", "YIA_ghost_chandelier_a_joint", "YIA_ghost_a_a_joint", "YIA_ghost_a_b_joint", 0};
+/* eight bytes, so in .sdata2 */
+extern "C" const char *const kAnim_YIA_waterfall_Animated[2] = {lbl_803E863C, 0};
 extern "C" const TrackKey kTrk_YIA_gondola_a_chara_rx[4] = { { 0, 0, 25.0f }, { 15, 0, -25.0f }, { 30, 0, 25.0f }, { -1, 0, 0.0f } };
 extern "C" const TrackSet kTrk_YIA_gondola_a_chara = {{0, 0, 0, kTrk_YIA_gondola_a_chara_rx, 0, 0, 0, 0, 0}};
 extern "C" const TrackKey kTrk_YIA_gondola_a_egg_ry[3] = { { 0, 0, 0.0f }, { 360, 0, 1440.0f }, { -1, 0, 0.0f } };
@@ -243,7 +244,7 @@ extern "C" const TrackSet kTrk_YIA_startB_b = {{0, 0, 0, 0, 0, 0, 0, kTrk_YIA_st
 extern "C" const TrackKey kTrk_YIA_startB_a_sy[12] = { { 0, 0, 1.0f }, { 15, 0, 1.0f }, { 30, 0, 0.99f }, { 90, 0, 0.91f }, { 105, 0, 0.9f }, { 120, 0, 0.9f }, { 135, 0, 0.9f }, { 150, 0, 0.91f }, { 210, 0, 0.99f }, { 225, 0, 1.0f }, { 240, 0, 1.0f }, { -1, 0, 0.0f } };
 extern "C" const TrackSet kTrk_YIA_startB_a = {{0, 0, 0, 0, 0, 0, 0, kTrk_YIA_startB_a_sy, 0}};
 extern "C" const TrackBinding kAnim_YIA_startB_Tracks[5] = {{"YIA_startB_a_joint", &kTrk_YIA_startB_a}, {"YIA_startB_b_joint", &kTrk_YIA_startB_b}, {"YIA_startB_c_joint", &kTrk_YIA_startB_c}, {"YIA_startB_s_joint", &kTrk_YIA_startB_s}, {0, &kTrk_None}};
-extern "C" const TrackGroup kMapAnimGroups_YIA[23] = {{"YIA_booB_a.dat", kAnim_YIA_booB_a_Tracks, kAnim_YIA_booB_a_Children, 0}, {"YIA_booB_b.dat", kAnim_YIA_booB_b_Tracks, kAnim_YIA_booB_b_Children, 0}, {"YIA_booB_c.dat", kAnim_YIA_booB_c_Tracks, kAnim_YIA_booB_c_Children, 0}, {"YIA_cake.dat", kAnim_YIA_cake_Tracks, 0, 0}, {"YIA_cakeB_a.dat", kAnim_YIA_cakeB_a_Tracks, 0, 0}, {"YIA_cakeB_b.dat", kAnim_YIA_cakeB_b_Tracks, 0, 0}, {"YIA_circus_a.dat", kAnim_YIA_circus_a_Tracks, 0, 0}, {"YIA_circus_b.dat", kAnim_YIA_circus_b_Tracks, 0, 0}, {"YIA_egg_a.dat", kAnim_YIA_egg_a_Tracks, 0, 0}, {"YIA_egg_b.dat", kAnim_YIA_egg_b_Tracks, 0, 0}, {"YIA_eggB.dat", kAnim_YIA_eggB_Tracks, kAnim_YIA_eggB_Children, 0}, {"YIA_kanransya.dat", kAnim_YIA_kanransya_Tracks, kAnim_YIA_kanransya_Children, 0}, {"YIA_ghost.dat", kAnim_YIA_ghost_Tracks, kAnim_YIA_ghost_Children, kAnim_YIA_ghost_Animated}, {"YIA_gear.dat", kAnim_YIA_gear_Tracks, 0, 0}, {"YIA_gearB_a.dat", kAnim_YIA_gearB_a_Tracks, 0, 0}, {"YIA_gearB_b.dat", kAnim_YIA_gearB_b_Tracks, 0, 0}, {"YIA_gondola.dat", kAnim_YIA_gondola_Tracks, 0, 0}, {"YIA_startB.dat", kAnim_YIA_startB_Tracks, 0, 0}, {"YIA_train_a.dat", kAnim_YIA_train_a_Tracks, 0, 0}, {"YIA_train_b.dat", kAnim_YIA_train_b_Tracks, 0, 0}, {"YIA_viking.dat", kAnim_YIA_viking_Tracks, 0, 0}, {"YIA_waterfall.dat", kAnim_YIA_waterfall_Tracks, 0, lbl_806DBDD8}, {0, 0, 0, 0}};
+extern "C" const TrackGroup kMapAnimGroups_YIA[23] = {{"YIA_booB_a.dat", kAnim_YIA_booB_a_Tracks, kAnim_YIA_booB_a_Children, 0}, {"YIA_booB_b.dat", kAnim_YIA_booB_b_Tracks, kAnim_YIA_booB_b_Children, 0}, {"YIA_booB_c.dat", kAnim_YIA_booB_c_Tracks, kAnim_YIA_booB_c_Children, 0}, {"YIA_cake.dat", kAnim_YIA_cake_Tracks, 0, 0}, {"YIA_cakeB_a.dat", kAnim_YIA_cakeB_a_Tracks, 0, 0}, {"YIA_cakeB_b.dat", kAnim_YIA_cakeB_b_Tracks, 0, 0}, {"YIA_circus_a.dat", kAnim_YIA_circus_a_Tracks, 0, 0}, {"YIA_circus_b.dat", kAnim_YIA_circus_b_Tracks, 0, 0}, {"YIA_egg_a.dat", kAnim_YIA_egg_a_Tracks, 0, 0}, {"YIA_egg_b.dat", kAnim_YIA_egg_b_Tracks, 0, 0}, {"YIA_eggB.dat", kAnim_YIA_eggB_Tracks, kAnim_YIA_eggB_Children, 0}, {"YIA_kanransya.dat", kAnim_YIA_kanransya_Tracks, kAnim_YIA_kanransya_Children, 0}, {"YIA_ghost.dat", kAnim_YIA_ghost_Tracks, kAnim_YIA_ghost_Children, kAnim_YIA_ghost_Animated}, {"YIA_gear.dat", kAnim_YIA_gear_Tracks, 0, 0}, {"YIA_gearB_a.dat", kAnim_YIA_gearB_a_Tracks, 0, 0}, {"YIA_gearB_b.dat", kAnim_YIA_gearB_b_Tracks, 0, 0}, {"YIA_gondola.dat", kAnim_YIA_gondola_Tracks, 0, 0}, {"YIA_startB.dat", kAnim_YIA_startB_Tracks, 0, 0}, {"YIA_train_a.dat", kAnim_YIA_train_a_Tracks, 0, 0}, {"YIA_train_b.dat", kAnim_YIA_train_b_Tracks, 0, 0}, {"YIA_viking.dat", kAnim_YIA_viking_Tracks, 0, 0}, {"YIA_waterfall.dat", kAnim_YIA_waterfall_Tracks, 0, kAnim_YIA_waterfall_Animated}, {0, 0, 0, 0}};
 extern "C" const TrackKey kTrk_DNA_airship_a_tx[10] = { { 0, 0, 2502.95f }, { 562, 0, 768.05f }, { 1125, 0, 616.48f }, { 1612, 0, 934.33f }, { 2250, 0, 2502.95f }, { 2737, 0, 4448.04f }, { 3225, 0, 4593.63f }, { 3787, 0, 3681.13f }, { 4500, 0, 2502.95f }, { -1, 0, 0.0f } };
 extern "C" const TrackKey kTrk_DNA_airship_a_ty[10] = { { 0, 0, 325.0f }, { 562, 0, 400.0f }, { 1125, 0, 325.0f }, { 1612, 0, 400.0f }, { 2250, 0, 325.0f }, { 2737, 0, 400.0f }, { 3225, 0, 325.0f }, { 3787, 0, 400.0f }, { 4500, 0, 325.0f }, { -1, 0, 0.0f } };
 extern "C" const TrackKey kTrk_DNA_airship_a_tz[10] = { { 0, 0, -7607.42f }, { 562, 0, -7386.14f }, { 1125, 0, -4045.66f }, { 1612, 0, -814.21f }, { 2250, 0, -1118.24f }, { 2737, 0, -1991.44f }, { 3225, 0, -4048.16f }, { 3787, 0, -6569.66f }, { 4500, 0, -7607.42f }, { -1, 0, 0.0f } };
@@ -515,41 +516,21 @@ clMapAnim::~clMapAnim() {
 
 }
 
-static inline float StepTrack(const TrackKey *keys, TrackState *state) {
-    int start;
-    if (state->frame > keys[state->key].frame) {
-        ++state->key;
-        if (keys[state->key].frame == -1) {
-            state->key = 1;
-            state->frame = 1;
-        }
-    }
-    const TrackKey *previous;
-    int index = state->key;
-    if (index == 0) previous = keys;
-    else previous = &keys[index - 1];
-    const TrackKey *next = &keys[index];
-    int frame = state->frame++;
-    start = previous->frame;
-    int elapsed = frame - start;
-    if (elapsed == 0) return previous->value;
-    return (float)elapsed / (float)(next->frame - start) *
-        (next->value - previous->value) + previous->value;
-}
+static float StepTrack(const TrackKey *keys, TrackState *state);
 
 static inline void SetTranslation(HSD_JObj *j, float v, int component, int line) {
-    if (!j) __assert(lbl_806DBDE4, line, lbl_806DBDEC);
+    if (!j) __assert("jobj.h", line, "jobj");
     Transform(j)->translation[component] = v;
     if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) DirtyMatrix(j);
 }
 static inline void SetRotation(HSD_JObj *j, float v, int component, int line) {
-    if (!j) __assert(lbl_806DBDE4, line, lbl_806DBDEC);
-    if (j->flags & JOBJ_USE_QUATERNION) __assert(lbl_806DBDE4, line + 1, "!(jobj->flags & JOBJ_USE_QUATERNION)");
+    if (!j) __assert("jobj.h", line, "jobj");
+    if (j->flags & JOBJ_USE_QUATERNION) __assert("jobj.h", line + 1, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     Transform(j)->rotation[component] = v;
     if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) DirtyMatrix(j);
 }
 static inline void SetScale(HSD_JObj *j, float v, int component, int line) {
-    if (!j) __assert(lbl_806DBDE4, line, lbl_806DBDEC);
+    if (!j) __assert("jobj.h", line, "jobj");
     Transform(j)->scale[component] = v;
     if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) DirtyMatrix(j);
 }
@@ -569,17 +550,17 @@ void clMapAnim::Update() {
     }
     if (this->tracks->channels[3]) {
         float v = StepTrack(this->tracks->channels[3], &this->state[3]);
-        v = lbl_806DBE00 * v;
+        v = 0.017453292f * v;
         SetRotation(this->joint, v, 0, 0x2A4);
     }
     if (this->tracks->channels[4]) {
         float v = StepTrack(this->tracks->channels[4], &this->state[4]);
-        v = lbl_806DBE00 * v;
+        v = 0.017453292f * v;
         SetRotation(this->joint, v, 1, 0x2B8);
     }
     if (this->tracks->channels[5]) {
         float v = StepTrack(this->tracks->channels[5], &this->state[5]);
-        v = lbl_806DBE00 * v;
+        v = 0.017453292f * v;
         SetRotation(this->joint, v, 2, 0x2CC);
     }
     if (this->tracks->channels[6]) {
@@ -594,6 +575,31 @@ void clMapAnim::Update() {
         float v = StepTrack(this->tracks->channels[8], &this->state[8]);
         SetScale(this->joint, v, 2, 0x341);
     }
+}
+
+/* An ordinary function after Update: compiled before it (deferred order), so the
+ * conversion constant precedes Update's 0.017453292; expanded into Update, and
+ * the linker drops the copy. */
+static float StepTrack(const TrackKey *keys, TrackState *state) {
+    int start;
+    if (state->frame > keys[state->key].frame) {
+        ++state->key;
+        if (keys[state->key].frame == -1) {
+            state->key = 1;
+            state->frame = 1;
+        }
+    }
+    const TrackKey *previous;
+    int index = state->key;
+    if (index == 0) previous = keys;
+    else previous = &keys[index - 1];
+    const TrackKey *next = &keys[index];
+    int frame = state->frame++;
+    start = previous->frame;
+    int elapsed = frame - start;
+    if (elapsed == 0) return previous->value;
+    return (float)elapsed / (float)(next->frame - start) *
+        (next->value - previous->value) + previous->value;
 }
 
 void clMapAnim::Draw() {

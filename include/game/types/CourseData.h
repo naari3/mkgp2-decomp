@@ -7,21 +7,21 @@
  * (clGame.c defines it and its accessors): file names, collision and the
  * two directions' placement tables. */
 typedef struct CourseDir {
-    void *finishLine;           /* 0x00 */
+    float *finishLine;          /* 0x00: two points, x y z each */
     Vec3f *startPos;            /* 0x04 */
     float startYaw;             /* 0x08 */
     char *bgmPath;              /* 0x0C */
     char *model[4];             /* 0x10 */
     char *modelTimer[4];        /* 0x20 */
-    void *objectTable[4];       /* 0x30 */
-    void *itemBoxes[4];         /* 0x40: clItemBoxManager placement table */
+    struct CourseObject *objectTable[4];        /* 0x30 */
+    struct ItemBoxSpawnEntry *itemBoxes[4];     /* 0x40: clItemBoxManager placement table */
     void *coins[4];             /* 0x50: coin placement (GetCoinSpawnTable) */
     char *collision[4];         /* 0x60 */
 } CourseDir;
 
 typedef struct CourseData {
     char *pad_0;                 /* 0x000 */
-    void *jointNames[4];        /* 0x004 */
+    char **jointNames[4];       /* 0x004 */
     char *collisionBin[4];      /* 0x014 */
     CourseDir dir[2];           /* 0x024 */
     char *variantTable[4];      /* 0x104 */

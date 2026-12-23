@@ -3,7 +3,7 @@
 #include "game/types/PlayerData.h"
 #include "game/types/clInputInterface.h"
 extern "C" {
-extern const int lbl_806DA860;
+extern const int g_mnProceedButtons;
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);
 void MsgPopup_Close();
@@ -88,7 +88,7 @@ void clMnCardT02::Select() {
         this->state = 6;
         this->kind = 5;
     }
-    if (input->IsPressed(lbl_806DA860)) {
+    if (input->IsPressed(g_mnProceedButtons)) {
         if (this->cursor == 0) {
             UiSE_Decide2();
             if (CreditMgr_TryConfirmPlay(this->slot)) {
@@ -163,7 +163,7 @@ void clMnCardT02::Eject() {
         break;
     case 2:
         this->fader->Step();
-        if (input->IsPressed(lbl_806DA860) || this->fader->frame >= this->fader->duration) {
+        if (input->IsPressed(g_mnProceedButtons) || this->fader->frame >= this->fader->duration) {
             MsgPopup_Close();
             this->subState = 3;
         }
@@ -219,7 +219,7 @@ void clMnCardT02::Save() {
         break;
     case 6:
         this->fader->Step();
-        if (input->IsPressed(lbl_806DA860) || this->fader->frame >= this->fader->duration) {
+        if (input->IsPressed(g_mnProceedButtons) || this->fader->frame >= this->fader->duration) {
             MsgPopup_Close();
             this->subState = 7;
         }
@@ -237,7 +237,7 @@ void clMnCardT02::Update() {
     clInputInterface *input = InputMgr_GetPlayer(GetInputManager(), 0);
     int state = this->state;
     if (state != 1 && state != 8) {
-        if (input->IsPressed(lbl_806DA860)) this->lightTimer = 10;
+        if (input->IsPressed(g_mnProceedButtons)) this->lightTimer = 10;
         if (this->lightTimer > 0) {
             --this->lightTimer;
             { clButtonLamp *mode = PcbLink_GetInstance(); mode->mode[0] = 4; }
@@ -269,10 +269,10 @@ void clMnCardT02::Update() {
         this->state = 1;
         break;
     case 1:
-        if (input->IsPressed(lbl_806DA860)) { clButtonLamp *mode = PcbLink_GetInstance(); mode->mode[0] = 0; }
+        if (input->IsPressed(g_mnProceedButtons)) { clButtonLamp *mode = PcbLink_GetInstance(); mode->mode[0] = 0; }
         else { clButtonLamp *mode = PcbLink_GetInstance(); mode->mode[0] = 1; }
         this->fader->Step();
-        if (this->fader->frame >= this->fader->duration || input->IsPressed(lbl_806DA860)) {
+        if (this->fader->frame >= this->fader->duration || input->IsPressed(g_mnProceedButtons)) {
             if (Sci2Card_GetReceiptTestFlag()) {
                 MsgPopup_Open(10);
                 this->fader->Set(0, g_cardFadeLength, (short)g_cardFadeLength);
@@ -285,11 +285,11 @@ void clMnCardT02::Update() {
         }
         break;
     case 2:
-        if (input->IsPressed(lbl_806DA860)) { clButtonLamp *mode = PcbLink_GetInstance(); mode->mode[0] = 0; }
+        if (input->IsPressed(g_mnProceedButtons)) { clButtonLamp *mode = PcbLink_GetInstance(); mode->mode[0] = 0; }
         else { clButtonLamp *mode = PcbLink_GetInstance(); mode->mode[0] = 1; }
         this->fader->Step();
         if (this->waitTimer != 0) --this->waitTimer;
-        else if (this->fader->frame >= this->fader->duration || input->IsPressed(lbl_806DA860)) {
+        else if (this->fader->frame >= this->fader->duration || input->IsPressed(g_mnProceedButtons)) {
             MsgPopup_Close();
             PlayerData_ResetForFlow();
             clMnSetting_Destroy();

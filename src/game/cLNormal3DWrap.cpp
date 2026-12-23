@@ -1,7 +1,9 @@
 /*
  * clNormal3DNodeManager (cLNormal3DWrap): pool of 0x200 render slots over
  * 0x99 shared model handles, 0x80088C84..0x80089834.
- * The base is clNodeManager<char *, clNormal3D *> (an std::map at +4).
+ * The base is clNodeManager<char *, clNormal3D *> (a std::map at +4); the
+ * map's tree functions (0x80089834..0x80089C58) are this unit's template
+ * instances and follow the header's destructor.
  *
  * Built with -RTTI on, -inline noauto,deferred and -sym on. Deferred
  * inlining emits the functions in reverse source order, so they are written
@@ -419,3 +421,10 @@ extern "C" int cLNormal3DWrap_Mgr_GetPeakActiveCount(void)
 {
     return g_normal3DWrapPeakCount;
 }
+
+/* fakematch (pragma): the members of the map's tree are instantiated at the
+ * end of the unit, and the image has them built with automatic inlining
+ * (__tree::destroy expands itself three levels deep, 0x3C8 bytes), while no
+ * function of this file is inlined automatically (-inline noauto). How the
+ * original build had both is not known. natural: no pragma. */
+#pragma auto_inline on

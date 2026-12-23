@@ -21,7 +21,6 @@ void TEXReleasePalette(void **palette);
 TEXDescriptor *TEXGetPaletteEntry(PaletteView *,int);
 void TEXBindPaletteEntry_CI(PaletteView *,void *,void *,int,int);
 void TEXBindPaletteEntry_RGB(PaletteView *,void *,int);
-extern const float lbl_806DA6C4,lbl_806DA708;
 }
 clTPLexp::~clTPLexp() {
     refs--;
@@ -32,6 +31,7 @@ clTPLexp::~clTPLexp() {
 }
 
 /* Deferred code generation: the functions are in reverse address order. */
+static float InvSize(unsigned short n);
 clTPLLoad::clTPLLoad(const char *name) : clTPLexp(name) {
     data=0;
     int i;
@@ -48,17 +48,24 @@ clTPLLoad::clTPLLoad(const char *name) : clTPLexp(name) {
         out->width=entry->tex->width;
         out->height=entry->tex->height;
         float invH;
-        float invW=lbl_806DA6C4/(float)out->width;
-        invH=lbl_806DA6C4/(float)out->height;
-        float u0=lbl_806DA708+out->x;
+        float invW=1.0f/(float)out->width;
+        invH=InvSize(out->height);
+        float u0=0.5f+out->x;
         u0 *= invW;
         out->u0=u0;
-        out->u1=invW*((float)out->x+out->width-lbl_806DA708);
-        float v0=lbl_806DA708+out->y;
+        out->u1=invW*((float)out->x+out->width-0.5f);
+        float v0=0.5f+out->y;
         v0 *= invH;
         out->v0=v0;
-        out->v1=invH*((float)out->y+out->height-lbl_806DA708);
+        out->v1=invH*((float)out->y+out->height-0.5f);
     }
+}
+
+/* An ordinary helper: compiled before the constructor (deferred order), so the
+ * unsigned conversion constant takes its pool slot ahead of the 0.5. The
+ * constructor gets it inlined; the linker drops the copy. */
+static float InvSize(unsigned short n) {
+    return 1.0f/(float)n;
 }
 
 clTPLLoad::~clTPLLoad() {
@@ -136,10 +143,6 @@ OverlayView g_overlayView;
 RotData g_overlayRotation;
 float g_overlayViewMtx[3][4];
 }
-extern "C" const float lbl_806DA6B0, lbl_806DA6B4, lbl_806DA6B8, lbl_806DA6BC;
-extern "C" const float lbl_806DA6C0, lbl_806DA6C4, lbl_806DA6C8, lbl_806DA6CC, lbl_806DA6D0;
-extern "C" const float lbl_806DA6D4, lbl_806DA6D8, lbl_806DA6DC, lbl_806DA6E0, lbl_806DA6E4, lbl_806DA6E8;
-extern "C" const float lbl_806DA6EC, lbl_806DA6F0;
 extern "C" void GXSetCullMode(int);
 extern "C" void GXSetViewport(float,float,float,float,float,float);
 extern "C" void C_MTXOrtho(float [4][4],float,float,float,float,float,float);
@@ -151,30 +154,31 @@ extern "C" void GXSetCurrentMtx(int);
 extern "C" void OverlayView_Setup(unsigned int mode) {
     float projection[4][4];
     GXSetCullMode(2);
-    GXSetViewport(lbl_806DA6C0,lbl_806DA6C0,lbl_806DA6B0,lbl_806DA6B4,lbl_806DA6C0,lbl_806DA6C4);
-    g_overlayView.left=lbl_806DA6B8; g_overlayView.right=lbl_806DA6BC; g_overlayView.bottom=g_overlayView.right; g_overlayView.top=lbl_806DA6C8;
+    GXSetViewport(0.0f,0.0f,640.0f,480.0f,0.0f,1.0f);
+    g_overlayView.left=2048.0f; g_overlayView.right=1024.0f; g_overlayView.bottom=g_overlayView.right; g_overlayView.top=512.0f;
     if (!(mode & 255)) {
-        C_MTXOrtho(projection,lbl_806DA6CC,lbl_806DA6D0,lbl_806DA6D4,lbl_806DA6D8,lbl_806DA6DC,lbl_806DA6E0);
+        C_MTXOrtho(projection,240.0f,-240.0f,-320.0f,320.0f,100.0f,1000.0f);
         GXSetProjection(projection,1);
     } else {
-        C_MTXOrtho(projection,lbl_806DA6CC,lbl_806DA6D0,lbl_806DA6D4,lbl_806DA6D8,lbl_806DA6E4,lbl_806DA6E8);
+        C_MTXOrtho(projection,240.0f,-240.0f,-320.0f,320.0f,300.0f,301.0f);
         GXSetProjection(projection,1);
     }
     g_overlayView.x=0; g_overlayView.y=0; g_overlayView.width=640; g_overlayView.height=480;
     GXSetScissor(0,0,640,480);
     {
         float dy; float d; float c; float dx; float cosine; float sine; float a; float b;
+        a=0.0f; b=-1.0f; c=320.0f; d=240.0f;
+        /* the constants are used before the offsets are converted (register order) */
+        OverlayRotation rotation(c,d,a,b);
         dx=((640-g_overlayView.width)>>1)-g_overlayView.x;
         dy=((480-g_overlayView.height)>>1)-g_overlayView.y;
-        a=lbl_806DA6C0; b=lbl_806DA6EC; c=lbl_806DA6D8; d=lbl_806DA6CC;
-        OverlayRotation rotation(c,d,a,b);
         float target[3]; float up[3]; float eye[3];
         g_overlayRotation=rotation;
-        up[0]=a; up[1]=lbl_806DA6EC; up[2]=lbl_806DA6C0;
+        up[0]=a; up[1]=-1.0f; up[2]=0.0f;
         sine=g_overlayRotation.values[2]; cosine=g_overlayRotation.values[3];
         eye[0]=c-sine*dy-cosine*dx;
         eye[1]=d+sine*dx-cosine*dy;
-        eye[2]=lbl_806DA6F0;
+        eye[2]=-300.0f;
         target[0]=eye[0]; target[1]=eye[1]; target[2]=a;
         C_MTXLookAt(g_overlayViewMtx,eye,up,target);
     }
@@ -192,4 +196,10 @@ extern "C" void OverlayView_Setup(unsigned int mode) {
 extern "C" void G2DSprite_GetWrapSize(float *w, float *h) {
     *w = 2048.0f;
     *h = 1024.0f;
+}
+
+/* The screen-size twin of G2DSprite_GetWrapSize: no caller, the linker drops it. */
+extern "C" void G2DSprite_GetScreenSize(float *w, float *h) {
+    *w = 640.0f;
+    *h = 480.0f;
 }

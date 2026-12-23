@@ -375,6 +375,44 @@ used to force an order.
   TaruState vs ItemWorkCommon, Tween_GetValue, TEXLoadPalette_Retry).
   SpriteGroup_CreateOrInit's was fixed on 12-23.
 
+## Pool order above 0x801D0000 (lane 1, 12-23)
+
+Landed: clMnPopup, clFlowBtPlease, KartInfoPanel, clTPLLoad, clMnBackTask,
+MapAnim
+(see docs/notes/function_renames.md). Tried and left as autodata:
+
+- **clMnCardT01** (0x806DA7E0..0x806DA830), **clFlowEntryBT**: the weak
+  ChoicePanel copies they emit add 12.0, 1.0 and 0.8 to the raw pool (the
+  link drops literals only the dropped copies use, so the order still
+  counts where 1.0 is shared), which the target run does not
+  have; ChoicePanel belongs to the fable thread. Its own constants also come
+  out in another order (target: " " 244 450 400 213 270 426 0.5 -1, sconv,
+  193 346 454 60 116 92 140 -2).
+- **NamCamFlow**: as literals, `(int)lbl` folds at compile time and the
+  stack frame changes; named kNamCamNamePos/kNamCamModePos objects and
+  literals in NamCamCountTask.h did not help.
+- **clDNStartDino**: tools/own_pool.py gets the pool right (all but the named
+  eight-byte lbl_806DB500 in front), but Hinoko::Spawn changes registers
+  around the inlined SetEmberPosition: the half constant loads into f2 instead
+  of f5. Not fixed by dropping `half`, by moving its assignment, or by folding
+  `sample` into one expression.
+- **Why the ChoicePanel units fail:** BattleContinueScene, ContinueScene,
+  clMnCardT01, clFlowEntryBT and CardCreditFlow start their .sdata2 with
+  640 480 320 240 1.0 / 244 450 400, the order of lbl_806D87CC..lbl_806D87EC
+  that ChoicePanel_Draw reads as externs today (640 480 320 240 1.0 130 244
+  450 400). The weak ChoicePanel copies were compiled first with literals;
+  the link keeps only the constants the unit's own code shares (130, 12, 0.8
+  vanish). These units wait for ChoicePanelInline.h to use literals (fable
+  thread, told 12-23 21:05Z).
+- **ContinueScene, CardCreditFlow, clMnCardT01** share one pool shape (244 450
+  400, conversion, 193 346 454, 60): the prompt layout calls. ContinueScene
+  also needs "" in .sdata2 (no -rostr today) and gets the weak ChoicePanel
+  constants. MapAnim landed (an ordinary StepTrack after Update).
+- **CardPrintFlow**: its autodata defines named g_nameKeys*Ptr objects.
+- **clEnemyRunInterface**: a dynamic initializer reads lbl_806DA548.
+- **clCardErrCheck**: needs the RTTI string clYTaskManager<clMnTaskInterface>;
+  its __FILE__ is "MnCardSys.cpp".
+
 ## Local structs that copy a shared type (lane 2, 12-23)
 
 `python3 -I tools/partial_views.py --md` lists structs defined inside a .c/.cpp whose

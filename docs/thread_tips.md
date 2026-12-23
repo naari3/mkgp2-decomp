@@ -1604,7 +1604,8 @@ None lands; the comments' explanations hold under GC/2.6 as well.
 - cLNormal3DWrap.cpp is byte-identical under GC/2.6 as well and now built with
   it; cLNormal3DWrap_Mgr_GetPeakActiveCount (the function in front of it) is
   its last function in the source (`-inline noauto,deferred`).
-- AssocTree: open. The eight functions are the red-black tree of the map in
+- AssocTree: done 12-23 ("cLNormal3DWrap: the node manager holds a real
+  std::map" below). Then: The eight functions are the red-black tree of the map in
   clNodeManager<K, V> (include/game/types/clNodeManager.h) and sit right after
   cLNormal3DWrap.cpp, whose manager uses it: almost certainly template
   instances of that file. Restoring the template in the header would let
@@ -3183,6 +3184,13 @@ sits in front of the first function's own constants is a dropped function.
 - clItemboxCheck.cpp (2 constants): with literals FindWithinRadiusXZ
   loads pos->z before 0.0f into the callee-saved registers (f29/f30
   swapped); local declaration order and a Vec local do not change it.
+  Tried again 12-23 evening (lane 3): `d.y = 0.0f` in the loop, the
+  assignment of py first, four declaration orders: the same 10-line diff.
+- PodiumPose.cpp "mspacman" (12-23 evening, lane 3, landed): a long string
+  that sits after strings defined later in the file comes from a table
+  defined there. g_podiumCharacterNames moved after sPoseJointFmt puts its
+  only .rodata literal (the other names are .sdata2 strings) in place; the
+  unit's keys from @121 shift by one.
 
 ## clGame.c owns its short strings (thread B, 12-18)
 
@@ -6458,6 +6466,74 @@ stands in). The object needs `extab_padding` in configure.py even though
 the value does not matter here: that option is what attaches
 tools/postprocess_extab_user.py (the renames) to a unit.
 
+## cLNormal3DWrap: the node manager holds a real std::map (12-23)
+
+`clNodeManager<K, V>` (include/game/types/clNodeManager.h) is now
+
+    template <class K, class V> class clNodeManager {
+    public:
+        virtual ~clNodeManager() {}
+        std::map<K, V> m_map;
+    };
+
+and `src/game/AssocTree.c` (a hand-expanded C copy of the tree's functions)
+and the stand-ins clNodeTree / clNodeMap / raw storage are gone. The eight
+functions 0x80089834..0x80089C58 are the unit's own template instances:
+`__tree::destroy` (0x3C8), `node_alloc`, `alloc`, the tree constructor, two
+`compressed_pair_imp::first`, the node allocator's `deallocate` and the
+value allocator's `destroy`, in MSL's file order (tree, msl_utility,
+memory), exactly as in STLContainer. Nothing inserts into the map; only
+its constructor and destructor are in the image. DrawEffectPool.cpp
+includes the header, so it is an MslObject too.
+
+One thing is not explained and is marked in the source: the unit is
+`-inline noauto,deferred` (no getter of ModelHandle is expanded into its
+callers), but the tree's destroy is expanded into itself three levels deep,
+which only automatic inlining does (destroy is not declared inline;
+`FUNC_AUTO_INLINE` is decided when a function is defined, for a template
+member at the end of the unit, with the setting in force there). A
+`#pragma auto_inline on` as the last line of the file gives that. What was
+tried instead:
+
+- `-inline deferred` (automatic inlining everywhere): ReleaseSlot 80 bytes
+  instead of 132, AcquireSlot 928 instead of 916, the constructor 512
+  instead of 492 (the getters are expanded).
+- `-inline deferred` with `#pragma auto_inline off` after the includes:
+  the setting still holds at the end of the unit, destroy is 96 bytes.
+- No `-inline` option (not deferred, automatic) with the file's functions
+  written in address order: every function has its size and place, since a
+  caller that precedes its callee does not expand it. But the two class
+  tables come out base first (image: clNormal3DNodeManager first). That
+  cannot be repaired in this mode: a class with a key function is queued
+  when the key function's definition starts (`CClass_MemberDef`), a class
+  without one when generated code first refers to its table
+  (`CInline_ObjectAddrRef`), and the queue is emitted last-in first-out at
+  the end. The destructor (key function) is generated before the
+  constructor (extab order, below), and it is the first generated code
+  that refers to the base table. With the constructor first in the source
+  the tables are right and the two functions are swapped.
+  Under `-inline deferred` the tables of key-function classes are emitted
+  before any deferred function is generated, so the derived table is first
+  whatever the order: the unit is deferred.
+
+Things worth reusing:
+
+- extab entries are in generation order (extabindex is sorted by address).
+  Decode the image's extabindex (function, size, extab pointer) and sort by
+  the extab pointer to read the order in which the original compiler
+  generated the functions that have a table; here Release, Acquire,
+  ~clNormal3DNodeManager, the constructor, ~clNodeManager, the slot's
+  functions, then the tree. The unit needs no declared extab order.
+- Without `-inline deferred` a function that waits for an instantiation is
+  generated as soon as its own definition is complete (the pending list is
+  emptied after each top-level definition), so it does not fall behind the
+  next function.
+- The trace compiler can be given more lines locally
+  (build/mweppc/src/compiler/frontend/CInline.c, `ci_trace()`; rebuild with
+  `ninja build/GC_2_6/native/mwcceppc` in build/mweppc): a line where a
+  function is put on the export list, one where it is taken off, and one
+  where it is generated at once showed all of the above in a minute.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -6773,7 +6849,7 @@ clEnemyParam's cast `(const AILapRule *)kAILapBonusRules_NonRaceCommon`:
 - CardCreditFlow's .sdata2 order (244 450 400, magic, 193 346 454, 60 -1) did
   not come out of literals, named statics, or int/float spellings: C++ folds a
   `static const float` into a literal, so "named first" does not apply. Left in
-  sdata2_806DBE00.c.
+  sdata2_806DBE08.c.
 - An autodata file that nothing reads is dropped by the link: list its object
   under force_active in config.yml (MapAnim's tail lbl_803EEE68 and
   CardCreditFlow's <vector> texts lbl_803EF4B4).

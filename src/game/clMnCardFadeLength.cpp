@@ -13,6 +13,6 @@
  */
 #include "game/types/clMnCardClasses.h"
 
-extern const int lbl_806DA848;
+extern const int g_mnFadeFrames;
 
-extern const int g_cardFadeLength = lbl_806DA848;
+extern const int g_cardFadeLength = g_mnFadeFrames;

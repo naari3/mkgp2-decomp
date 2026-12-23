@@ -21,8 +21,9 @@ extern int g_cardSaveStep, g_cardCmdSubStep, g_receiptErrorSource;
 unsigned int OSGetTick(void);
 #include "game/Sci2CardRW.h"
 void card_backup(void);
-void *Sci2Card_Singleton_Get(void);
-unsigned char Sci2Card_SendCmdCleaning(void *card);
+typedef struct Sci2Card Sci2Card; /* game/types/Sci2Card.h */
+Sci2Card *Sci2Card_Singleton_Get(void);
+unsigned char Sci2Card_SendCmdCleaning(Sci2Card *card);
 int rand(void);
 
 
@@ -38,7 +39,7 @@ static inline int OneIn(int n) { return (rand() % n == 0) ? 1 : 0; }
 
 unsigned char card_save_trigger(unsigned char mode)
 {
-    void *card;
+    Sci2Card *card;
 
     g_cardPrintErrorCode = 0;
     g_cardCmdBusy = 1;

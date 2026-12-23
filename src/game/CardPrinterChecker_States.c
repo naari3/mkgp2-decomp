@@ -27,11 +27,12 @@ int Sci2Card_GetPrintErrorCode(void);
 unsigned char Sci2Card_IsCardInReader(void);
 int Sci2Card_ClassifyStatusToCode(void);
 unsigned char Sci2Card_WaitCleaningComplete(void);
-void *Sci2Card_Singleton_Get(void);
-unsigned char Sci2Card_IsIdleOrExhausted(void *card);
-unsigned char Sci2Card_IsStatusOkNonTerm(void *card);
+typedef struct Sci2Card Sci2Card; /* game/types/Sci2Card.h */
+Sci2Card *Sci2Card_Singleton_Get(void);
+unsigned char Sci2Card_IsIdleOrExhausted(Sci2Card *card);
+unsigned char Sci2Card_IsStatusOkNonTerm(Sci2Card *card);
 void Sci2Card_BeginReset(void);
-unsigned char Sci2Card_GetResponseStatus(void *card, unsigned char *s1, unsigned char *s2, unsigned char *s3);
+unsigned char Sci2Card_GetResponseStatus(Sci2Card *card, unsigned char *s1, unsigned char *s2, unsigned char *s3);
 void CardPrinterChecker_DrawResponseStatusBytes(unsigned char s1, unsigned char s2, unsigned char s3);
 int Backup_PublishShadowCopy_Inline(void);
 
@@ -75,7 +76,7 @@ int CardPrinterChecker_State_CardEjectWait(CardPrinterChecker *self)
 
 int CardPrinterChecker_State_CleaningWait(CardPrinterChecker *self)
 {
-    void *card;
+    Sci2Card *card;
 
     if (!Sci2Card_WaitCleaningComplete()) {
         return 0;

@@ -40,13 +40,13 @@ static inline u8 RankReached(PlayerData *p, int cc, int cup, int round) {
     if (cc < 0 || cc > 2) {
         return 0;
     }
-    if (cup < 1 || cup >= 17) {
+    if (cup < CUP_MR || cup >= CUP_COUNT) {
         return 0;
     }
-    if (cup >= 9) {
-        cup -= 9;
+    if (cup >= CUP_MR_CHALLENGE) {
+        cup -= CUP_MR_CHALLENGE;
     } else {
-        cup -= 1;
+        cup -= CUP_MR;
     }
     need = (u8)(round + 1);
     if (round >= 4) {
@@ -350,13 +350,13 @@ static inline u8 CupCleared(PlayerData *p, int cc, int cup, int round) {
     if (cc < 0 || cc > 2) {
         return 0;
     }
-    if (cup < 1 || cup >= 17) {
+    if (cup < CUP_MR || cup >= CUP_COUNT) {
         return 0;
     }
-    if (cup >= 9) {
-        cup -= 9;
+    if (cup >= CUP_MR_CHALLENGE) {
+        cup -= CUP_MR_CHALLENGE;
     } else {
-        cup -= 1;
+        cup -= CUP_MR;
     }
     need = (u8)(round + 1);
     if (round >= 4) {
@@ -499,13 +499,13 @@ int PlayerData::GetCupRank(int cc, int cup) {
     if (cc < 0 || cc > 2) {
         return 0;
     }
-    if (cup < 1 || cup >= 17) {
+    if (cup < CUP_MR || cup >= CUP_COUNT) {
         return 0;
     }
-    if (cup >= 9) {
-        cup -= 9;
+    if (cup >= CUP_MR_CHALLENGE) {
+        cup -= CUP_MR_CHALLENGE;
     } else {
-        cup -= 1;
+        cup -= CUP_MR;
     }
     return this->cupRank[cc][cup];
 }
@@ -517,13 +517,13 @@ unsigned char PlayerData::IsCupCleared150(int cup, int flag) {
     if (flag == 0) {
         round = 3;
     }
-    if (cup < 1 || cup >= 17) {
+    if (cup < CUP_MR || cup >= CUP_COUNT) {
         return 0;
     }
-    if (cup >= 9) {
-        cup -= 9;
+    if (cup >= CUP_MR_CHALLENGE) {
+        cup -= CUP_MR_CHALLENGE;
     } else {
-        cup -= 1;
+        cup -= CUP_MR;
     }
     need = (unsigned char)(round + 1);
     if (round >= 4) {
@@ -548,13 +548,13 @@ int PlayerData_IsCurrentCupStageCleared(PlayerData *p) {
     if (cc < 0 || cc > 2) {
         return 0;
     }
-    if (cup < 1 || cup >= 17) {
+    if (cup < CUP_MR || cup >= CUP_COUNT) {
         return 0;
     }
-    if (cup >= 9) {
-        cup -= 9;
+    if (cup >= CUP_MR_CHALLENGE) {
+        cup -= CUP_MR_CHALLENGE;
     } else {
-        cup -= 1;
+        cup -= CUP_MR;
     }
     need = (unsigned char)(round + 1);
     if (round >= 4) {
@@ -573,13 +573,13 @@ int RoundIsUnlocked(PlayerData *p, int round) {
     if (cc < 0 || cc > 2) {
         return 0;
     }
-    if (cup < 1 || cup >= 17) {
+    if (cup < CUP_MR || cup >= CUP_COUNT) {
         return 0;
     }
-    if (cup >= 9) {
-        cup -= 9;
+    if (cup >= CUP_MR_CHALLENGE) {
+        cup -= CUP_MR_CHALLENGE;
     } else {
-        cup -= 1;
+        cup -= CUP_MR;
     }
     need = (unsigned char)(round + 1);
     if (round >= 4) {
@@ -598,13 +598,13 @@ static inline int RankReachedInt(PlayerData *p, int cc, int cup, int round) {
     if (cc < 0 || cc > 2) {
         return 0;
     }
-    if (cup < 1 || cup >= 17) {
+    if (cup < CUP_MR || cup >= CUP_COUNT) {
         return 0;
     }
-    if (cup >= 9) {
-        cup -= 9;
+    if (cup >= CUP_MR_CHALLENGE) {
+        cup -= CUP_MR_CHALLENGE;
     } else {
-        cup -= 1;
+        cup -= CUP_MR;
     }
     need = (unsigned char)(round + 1);
     if (round >= 4) {
@@ -624,13 +624,13 @@ int RoundCupIsCompleted(PlayerData *p, int cc, int cup, int flag) {
     if (cc < 0 || cc > 2) {
         return 0;
     }
-    if (cup < 1 || cup >= 17) {
+    if (cup < CUP_MR || cup >= CUP_COUNT) {
         return 0;
     }
-    if (cup >= 9) {
-        cup -= 9;
+    if (cup >= CUP_MR_CHALLENGE) {
+        cup -= CUP_MR_CHALLENGE;
     } else {
-        cup -= 1;
+        cup -= CUP_MR;
     }
     if (p->cupRank[cc][cup] >= (flag == 0 ? 5 : 10)) {
         return 1;

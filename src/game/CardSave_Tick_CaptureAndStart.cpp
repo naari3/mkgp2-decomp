@@ -86,8 +86,9 @@ unsigned int OSGetTick(void);
 unsigned char ServiceLatch_CheckTriggered(void);
 #include "game/Sci2CardRW.h"
 void card_backup(void);
-void *Sci2Card_Singleton_Get(void);
-unsigned char Sci2Card_SendCmdCleaning(void *);
+typedef struct Sci2Card Sci2Card; /* game/types/Sci2Card.h */
+Sci2Card *Sci2Card_Singleton_Get(void);
+unsigned char Sci2Card_SendCmdCleaning(Sci2Card *);
 
 unsigned char CardSave_Tick_CaptureAndStart(void)
 {

@@ -1449,6 +1449,24 @@ have yet (tools/host_check.py reports "'map' file not found" until it does).
 Nothing in the game uses the map, so a minimal `std::map` with `insert` and
 `std::make_pair` is enough.
 
+## cLNormal3DWrap's map is a std::map (12-23, fable thread)
+
+`src/game/AssocTree.c` and `include/game/AssocTreeFreeAll.h` are removed;
+its eight functions are template instances of `src/game/cLNormal3DWrap.cpp`
+now (0x80088C7C..0x80089C58). No symbol changed its name: `AssocTree_*` and
+`Allocator_*_Noop` / `Allocator_Identity_VoidVoid` are mapped from the MSL
+names in tools/extab_user_renames.json. `clNodeManager<K, V>`
+(include/game/types/clNodeManager.h) has a `std::map<K, V> m_map` member in
+place of `unsigned char m_map[0x10]`; clNodeTree, clNodeMap, clNodeKeyCmp
+and clNodeAlloc no longer exist. `src/game/DrawEffectPool.cpp` includes the
+header and is built with the MSL include path.
+
+For the port: both units need `<map>` in port/compat/include
+(tools/host_check_baseline.txt lists them until it exists). The game only
+constructs and destroys this map; the object must be 0x10 bytes
+(count, header pointer, comparator byte, leftmost... see AssocTree's old
+layout: 4 words) so that clNormal3DNodeManager keeps its 0x24 bytes.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
@@ -1842,5 +1860,15 @@ Nothing in the game uses the map, so a minimal `std::map` with `insert` and
 - 2026-12-23 lane 1: src/init/__exception.s moved to src/TRK_MINNOW_DOLPHIN/__exception.s (MetroTRK file; still listed in the init_sdk lib of configure.py because it sits in .init).
 - 2026-12-23 lane 1: clMnPopup.cpp: its .sdata2 pool (game/autodata/sdata2_806DA910.c and sdata2_806DAAD8.c, removed) is literals again; clMnPopup .sdata2 0x806DA910-0x806DAAF8. New names: g_namCamHintJp (was lbl_806DA94C) and g_namCamHintEn (lbl_806DA9EC), the NamCamFlow shutter hint tables defined in clMnPopup.cpp; their lines kNamCamHintJpLine1/2 (clMnPopup_rodata_803C0784/07A8), kNamCamHintEnLine1/2 (lbl_803C10E4/10FC); kPopupBlank (lbl_806DAA80, a named " "). The clMnPopup @N keys in tools/extab_user_renames.json moved.
 - 2026-12-23 lane 1: clFlowBtPlease.cpp: game/autodata/sdata2_806D9F70.c (its short character names) is literals again; the clFlowBtPlease @N keys in tools/extab_user_renames.json moved.
-- 2026-12-23 lane 2: signature and member types only, no symbol names changed: CourseTables.c's Course_GetName/Cup_GetName/Round_GetName/Chara_GetName and GetTextureByIdAndLang return `const char *` (CourseTables.h's Cup_GetName said int); Terrain.h's Terrain_GetGroundHeight takes `float *outNormal, unsigned int *outAttr`; clNormal3D.h's JObjTree_TranslateAndMul and ObjectTree_BlendOrCopy_Timed take `HSD_JObj *` joints; KartDriver::ground[4] and clCGameKP's lavaJointA..C are `HSD_JObj *`; CardCreate_Page's g_testModeSprite is `Sprite *`; RivalRun declares g_weatherSystem as `WeatherSystem *`.
 - 2026-12-23 lane 2: signature and member types only, no symbol names changed: CourseTables.c's Course_GetName/Cup_GetName/Round_GetName/Chara_GetName and GetTextureByIdAndLang return `const char *` (CourseTables.h's Cup_GetName said int); Terrain.h's Terrain_GetGroundHeight takes `float *outNormal, unsigned int *outAttr`; clNormal3D.h's JObjTree_TranslateAndMul and ObjectTree_BlendOrCopy_Timed take `HSD_JObj *` joints; KartDriver::ground[4] and clCGameKP's lavaJointA..C are `HSD_JObj *`; CardCreate_Page's g_testModeSprite is `Sprite *`; RivalRun declares g_weatherSystem as `WeatherSystem *`. clGame.c defines g_playerDataBackup as `PlayerData` (was `unsigned char[0x1DC]`); TEXPalette_GetTotalLoadedSize returns `unsigned int`.
+- 2026-12-23 lane 1: names for three shared .sdata2 constants (game/autodata/sdata2_806DA848.c): lbl_806DA848 -> g_mnFadeFrames (120), lbl_806DA85C -> g_countdownFrames (1200), lbl_806DA860 -> g_mnProceedButtons (0x2100 mask).
+- 2026-12-23 lane 1: KartInfoPanel.cpp owns its .sdata2 (0x806DA190-0x806DA1A8, autodata sdata2_806DA190.c removed); new static helper ResetAlpha (expanded into the constructor).
+- 2026-12-23 lane 1: clTPLLoad.cpp owns its .sdata2 (0x806DA6B0-0x806DA710; autodata sdata2_806DA6B0.c and sdata2_806DA708.c removed). New: extern "C" G2DSprite_GetScreenSize (uncalled twin of G2DSprite_GetWrapSize, dropped at link) and static InvSize (expanded into the clTPLLoad constructor).
+- 2026-12-23 lane 1: clMnBackTask.cpp owns its .sdata2 (0x806DA878-0x806DA8C8; cut from autodata sdata2_806DA848.c, which keeps only the named ints and prompt positions). lbl_806DA878..lbl_806DA8C0 are literals now, also in clCounters.h, clMnTimeSprTask.h, clMnPedalTasks.h and FlowCountdown.h (only clMnBackTask and the weak clFloatCounter ctor in clCpop expanded them).
+- 2026-12-23 lane 1: MapAnim.cpp owns .sdata2 0x806DBDD8-0x806DBE08 (autodata sdata2_806DBDD8.c removed; sdata2_806DBE00.c is now sdata2_806DBE08.c). lbl_806DBDD8 -> kAnim_YIA_waterfall_Animated (defined in MapAnim.cpp); the jobj.h assert strings, 0.0f and 0.017453292f are literals (also in clMapAnim.h); StepTrack is an ordinary static after clMapAnim::Update.
+- 2026-12-23 lane 2: type only, no symbol names changed: lbl_803160C0 (CardChecksumPoolPrivate.h) is `struct CardUnlockTable { CardUnlockRule rules[203]; char names[8][12]; }` (was `int[1039]`); the names are eight Shift-JIS character names no code reads.
+- 2026-12-23 lane 2: signature only (extern "C", no symbol names changed): the title-tracker functions defined in RankLog.cpp (get_title_result, get_title_name, RankLog_Reset, TitleStats_*, RankLog_On*, TitleTracker_ResetPerRound, RankLog_SetRaceResult and the rest) take `clRankLog *self` (was `void *`, unused by most); RankLog_SetRaceResult takes `int result` (was `void *`, stored as an int). Callers still declare `void *` locally.
+- 2026-12-23 lane 2: types only, no symbol names changed: card_send_track_data takes `Sci2Card *` (its partial view CardRW is gone; the fields are m_state, m_status, m_txBuf/m_txLen, m_rxBuf, m_rxLen, m_retry); Sci2Card_BuildRetryReceiptLine.c declares Sci2Card_Singleton_Get and the Sci2Card_* / card_eject / card_send_track_data calls with `Sci2Card *`. CardSave_Tick_CaptureAndStart, Sci2Card_BeginCleaning, Sci2Card_BeginReset, card_save_trigger and CardPrinterChecker_States declare them the same way.
+- 2026-12-23 lane 2: CardCreate_Page.cpp: the nine step-table structs (RenewStep, ReprintStep, CardStep, CardCheckStep, PrintStep, DispenseStep, ReadWriteStep, CleaningStep, CardRWTopStep) are one `CardFlowStep { CardRWStepFn tick; unsigned char checkError; }` (members run/fn are tick); no symbol names changed. TestPage.h already had a different CardRWStep (run, name).
+- 2026-12-23 lane 2: return types only, no symbol names changed: clGame.c's DebugOverlay_GetCupLabel/GetLongRoundLabel/GetDaytimeLabel, GetCharacterName, GetCollisionBinFilename, GetCollisionFilename and GetCourseModelFilename return `const char *` (were `void *`; the callers already declared `const char *`).
+- 2026-12-23 lane 2: types only, no symbol names changed: CourseData.h's CourseDir::finishLine is `float *`, objectTable `CourseObject *[4]`, itemBoxes `ItemBoxSpawnEntry *[4]`, CourseData::jointNames `char **[4]` (were `void *`); clGame.c's GetFinishLineSegment returns `float *`, GetJointNameTable `char **`, GetCourseObjectTable `CourseObject *`.

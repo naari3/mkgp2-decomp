@@ -1,6 +1,7 @@
 extern "C" {
 #include "game/types/text_word.h"
 #include "game/GameIds.h"
+typedef struct Sci2Card Sci2Card; /* game/types/Sci2Card.h; only pointers here */
 /* PlayerData is a C++ struct: its copies are member by member. */
 } /* extern "C" */
 #include "game/bitread/TaPassword.h"
@@ -89,19 +90,19 @@ sItemGetEn_Count, sItemGetEn_Basic, sItemGetEn_Gold, sItemGetEn_Plus, sItemGetEn
 };
 
 /* ==== game/Sci2Card_BuildRetryReceiptLine.c (0x80094d80) ==== */
-extern void *Sci2Card_Singleton_Get(void);
-extern unsigned char Sci2Card_IsIdleOrExhausted(void *card);
-extern unsigned char Sci2Card_IsStatusOkNonTerm(void *card);
-extern unsigned char Sci2Card_IsStatus3Five(void *card);
-extern unsigned char Sci2Card_IsRetryExhausted(void *card);
-extern unsigned char Sci2Card_IsStatus2Two(void *card);
-extern unsigned char Sci2Card_IsStatus2One(void *card);
-extern unsigned char Sci2Card_IsStatus2Three(void *card);
-extern unsigned char Sci2Card_IsStatus2Five(void *card);
-extern unsigned char Sci2Card_IsStatus2A(void *card);
-extern void Sci2Card_GetResponseStatus(void *card, unsigned char *a, unsigned char *b, unsigned char *c);
+extern Sci2Card *Sci2Card_Singleton_Get(void);
+extern unsigned char Sci2Card_IsIdleOrExhausted(Sci2Card *card);
+extern unsigned char Sci2Card_IsStatusOkNonTerm(Sci2Card *card);
+extern unsigned char Sci2Card_IsStatus3Five(Sci2Card *card);
+extern unsigned char Sci2Card_IsRetryExhausted(Sci2Card *card);
+extern unsigned char Sci2Card_IsStatus2Two(Sci2Card *card);
+extern unsigned char Sci2Card_IsStatus2One(Sci2Card *card);
+extern unsigned char Sci2Card_IsStatus2Three(Sci2Card *card);
+extern unsigned char Sci2Card_IsStatus2Five(Sci2Card *card);
+extern unsigned char Sci2Card_IsStatus2A(Sci2Card *card);
+extern void Sci2Card_GetResponseStatus(Sci2Card *card, unsigned char *a, unsigned char *b, unsigned char *c);
 extern unsigned char ServiceLatch_CheckTriggered(void);
-extern unsigned char Sci2Card_IsStatus3Zero(void *card);
+extern unsigned char Sci2Card_IsStatus3Zero(Sci2Card *card);
 extern int Sci2Card_BuildScoreReceiptLine(int line);
 extern int Sci2Card_BuildRetryReceiptLine(int line);
 unsigned char Sci2Card_PrintReceipt_PollState(void);
@@ -121,7 +122,7 @@ extern unsigned char g_cardReceiptRetry;
 extern int g_receiptHighlightLine;
 extern PlayerData g_playerData;
 static inline void Sci2Card_SetFailCode(void) {
-    void *card = Sci2Card_Singleton_Get();
+    Sci2Card *card = Sci2Card_Singleton_Get();
     unsigned char status1;
     unsigned char status2;
     unsigned char status3;
@@ -219,7 +220,7 @@ static inline unsigned char Receipt_StartFlow(int mode, unsigned char header, un
     return 1;
 }
 static inline unsigned char Receipt_PollState(void) {
-    void *card;
+    Sci2Card *card;
     unsigned char status1;
     unsigned char status2;
     unsigned char status3;
@@ -253,8 +254,8 @@ extern int sprintf(char *, const char *, ...);
 extern char *strcat(char *, const char *);
 extern int isJapanese(void);
 extern const char *Sci2Card_GetReceiptStringEntry_p0(int);
-extern void Sci2Card_SendCmdLedSet(void *, int, int);
-extern void Sci2Card_SendCmdRegister(void *, char *, unsigned char, unsigned char, unsigned char);
+extern void Sci2Card_SendCmdLedSet(Sci2Card *, int, int);
+extern void Sci2Card_SendCmdRegister(Sci2Card *, char *, unsigned char, unsigned char, unsigned char);
 
 extern const char *g_receiptDigitGlyphs[];
 extern const char *g_receiptRetryTitle[2];
@@ -287,7 +288,7 @@ int Sci2Card_BuildRetryReceiptLine(int line) {
     char scratch[0x200];
     unsigned char finish = 0;
     unsigned char update = 0;
-    void *card = Sci2Card_Singleton_Get();
+    Sci2Card *card = Sci2Card_Singleton_Get();
     if (line < 0) {
         if (g_cardSaveMode == 0) Sci2Card_SendCmdLedSet(card, 12, 1);
         return line + 1;
@@ -416,8 +417,8 @@ int Sci2Card_BuildRetryReceiptLine(int line) {
 extern const char *g_receiptDigitGlyphs[26];
 extern void *g_rankLog;
 
-extern unsigned char Sci2Card_SendCmdLedSet_p1(void *, unsigned char, unsigned char);
-extern unsigned char Sci2Card_SendCmdRegister_p1(void *, char *, unsigned char, unsigned char, unsigned char);
+extern unsigned char Sci2Card_SendCmdLedSet_p1(Sci2Card *, unsigned char, unsigned char);
+extern unsigned char Sci2Card_SendCmdRegister_p1(Sci2Card *, char *, unsigned char, unsigned char, unsigned char);
 extern char *Sci2Card_GetReceiptStringEntry(int);
 extern int GetCoinMilage(PlayerData *);
 extern char *get_title_name_global(void *);
@@ -458,7 +459,7 @@ int Sci2Card_BuildScoreReceiptLine(int line) {
     int key8;
     unsigned char final = 0;
     unsigned char highlight = 0;
-    void *card = Sci2Card_Singleton_Get();
+    Sci2Card *card = Sci2Card_Singleton_Get();
     if (line < 0) {
         if (g_cardSaveMode == 0) Sci2Card_SendCmdLedSet_p1(card, 12, 1);
         return line + 1;
@@ -632,7 +633,7 @@ int Sci2Card_BuildScoreReceiptLine(int line) {
 
 /* ==== game/Sci2Card_WriteTrackData.c (0x80095c5c) ==== */
 static inline void Sci2Card_SetFailCode_p2(void) {
-    void *card = Sci2Card_Singleton_Get();
+    Sci2Card *card = Sci2Card_Singleton_Get();
     unsigned char status1;
     unsigned char status2;
     unsigned char status3;
@@ -701,8 +702,8 @@ static inline unsigned char Receipt_Advance_p2(void) {
 
 
 extern void *card_pack(void *source, void *destination, int mode);
-extern unsigned char card_send_track_data(void *card, void *data, int size, int flags);
-extern unsigned char card_eject(void *card);
+extern unsigned char card_send_track_data(Sci2Card *card, void *data, int size, int flags);
+extern unsigned char card_eject(Sci2Card *card);
 extern unsigned char card_eject_state_machine(void);
 extern int g_cardCmdSubStep;
 extern int g_cardRwSubState;
@@ -711,7 +712,7 @@ extern unsigned char g_cardEjected;
 extern unsigned char g_receiptSkipHeader;
 extern unsigned char g_cardTrackBuf[];
 unsigned char Sci2Card_WriteTrackData_PollState(void) {
-    void *card;
+    Sci2Card *card;
     if (!ServiceLatch_CheckTriggered()) {
         g_cardPrintErrorCode = 1;
         return 1;
@@ -855,7 +856,7 @@ static inline void CardSM_GetPrintStatus(void)
 
 static inline unsigned char CardSM_ReceiptPoll(void)
 {
-    void *card;
+    Sci2Card *card;
 
     if (!ServiceLatch_CheckTriggered()) {
         g_cardPrintErrorCode = 1;
@@ -899,7 +900,7 @@ static inline void CardSM_WriteStart(void)
 
 static inline unsigned char CardSM_WritePoll(void)
 {
-    void *card;
+    Sci2Card *card;
 
     if (!ServiceLatch_CheckTriggered()) {
         g_cardPrintErrorCode = 1;
@@ -1090,7 +1091,7 @@ extern "C" {
 extern unsigned int OSGetTick(void);
 extern unsigned char card_rw_state_machine(void);
 extern unsigned char card_read_state_machine(void);
-extern unsigned char Sci2Card_SendCmdOptions(void *card, unsigned char read,
+extern unsigned char Sci2Card_SendCmdOptions(Sci2Card *card, unsigned char read,
 unsigned char option);
 /* The tick stamp class of the card code (its destructor is the shared empty
  * one at 0x8002F978): two of this unit's globals are stopwatches, so the
@@ -1139,7 +1140,7 @@ unsigned char card_send_read_cmd_init(void) {
     if (!ServiceLatch_CheckTriggered()) {
         g_cardPrintErrorCode = 1;
     } else {
-        void *card = Sci2Card_Singleton_Get();
+        Sci2Card *card = Sci2Card_Singleton_Get();
         g_cardCmdResult = Sci2Card_SendCmdOptions(card, 1, 0);
     }
     g_registerReceiptStep = -1;
@@ -1153,7 +1154,7 @@ unsigned char card_send_read_cmd_init(void) {
 extern "C" {
 extern unsigned char g_cardInReader;
 extern PlayerData g_playerDataBackup;
-extern void Sci2Card_GetResponsePayload(void *card, void *payload);
+extern void Sci2Card_GetResponsePayload(Sci2Card *card, void *payload);
 extern unsigned char PlayerData_LoadFromCard(void *player, const void *raw, unsigned char publish);
 extern void PlayerData_ResetForFlow(void);
 /* The player data as this function's copies show it
@@ -1227,7 +1228,7 @@ static inline void CardSM_Snapshot(void)
 
 unsigned char card_read_state_machine(void)
 {
-    void *card;
+    Sci2Card *card;
 
     if (!ServiceLatch_CheckTriggered()) {
         g_cardPrintErrorCode = 1;
@@ -1299,7 +1300,7 @@ unsigned char card_read_state_machine(void)
 extern "C" {
 
 /* ==== game/CardReadCommandUnused.c (0x80098320) ==== */
-extern unsigned char Sci2Card_SendCmdOptions(void *card, unsigned char read,
+extern unsigned char Sci2Card_SendCmdOptions(Sci2Card *card, unsigned char read,
 unsigned char option);
 unsigned char card_send_read_cmd_init_dup_unused(void) {
     g_cardPrintErrorCode = 0;
@@ -1320,8 +1321,8 @@ unsigned int card_is_ejected(void) {
 }
 
 /* ==== game/CardPingCommand.c (0x800983a0) ==== */
-extern unsigned char Sci2Card_SendCmdPing(void *card);
-extern unsigned char Sci2Card_GetResponseStatus_p9(void *card,
+extern unsigned char Sci2Card_SendCmdPing(Sci2Card *card);
+extern unsigned char Sci2Card_GetResponseStatus_p9(Sci2Card *card,
 unsigned char *status1,
 unsigned char *status2,
 unsigned char *status3);
@@ -1343,7 +1344,7 @@ static inline unsigned char CardPing_Begin(void) {
     return 1;
 }
 unsigned char card_ping_state_machine(void) {
-    void *card;
+    Sci2Card *card;
     unsigned char completedStatus3;
     unsigned char completedStatus2;
     unsigned char completedStatus1;
@@ -1468,14 +1469,14 @@ void card_ping_clear_pending_flag(void) {
 }
 
 /* ==== game/CardCleaningCommand.c (0x800987a8) ==== */
-extern unsigned char Sci2Card_SendCmdOptions(void *card, unsigned char read,
+extern unsigned char Sci2Card_SendCmdOptions(Sci2Card *card, unsigned char read,
 unsigned char option);
-extern unsigned char Sci2Card_ForceFailState(void *card);
+extern unsigned char Sci2Card_ForceFailState(Sci2Card *card);
 extern unsigned char g_cleaningBusy;
-extern unsigned char Sci2Card_IsStatusOk02(void *card);
-extern unsigned char Sci2Card_IsStatus1OneTwoThree(void *card);
+extern unsigned char Sci2Card_IsStatusOk02(Sci2Card *card);
+extern unsigned char Sci2Card_IsStatus1OneTwoThree(Sci2Card *card);
 static inline unsigned char CardCleaning_Begin(void) {
-    void *card;
+    Sci2Card *card;
     g_cleaningBusy = 1;
     if (!ServiceLatch_CheckTriggered()) {
         g_cardCmdBusy = 1;
@@ -1502,7 +1503,7 @@ static inline unsigned char CardCleaning_Begin(void) {
     return 1;
 }
 unsigned char card_cleaning_state_machine(void) {
-    void *card;
+    Sci2Card *card;
     if (!ServiceLatch_CheckTriggered()) {
         g_cardInReader = 0;
         g_cardUnpackStatus = 0;
@@ -1554,7 +1555,7 @@ unsigned char card_cleaning_state_machine(void) {
     return 0;
 }
 unsigned char card_send_cleaning_cmd_init(void) {
-    void *card;
+    Sci2Card *card;
     if (g_cleaningBusy == 1) {
         return 1;
     }
@@ -1585,10 +1586,10 @@ unsigned char card_send_cleaning_cmd_init(void) {
 }
 
 /* ==== game/CardEjectCommand.c (0x80098a90) ==== */
-extern unsigned int card_eject_p12(void *card);
-extern unsigned int Sci2Card_SendCmdSpace(void *card);
-extern unsigned char Sci2Card_IsStatus1OneTwoThree_p12(void *card);
-extern unsigned char Sci2Card_IsStatus1Zero(void *card);
+extern unsigned int card_eject_p12(Sci2Card *card);
+extern unsigned int Sci2Card_SendCmdSpace(Sci2Card *card);
+extern unsigned char Sci2Card_IsStatus1OneTwoThree_p12(Sci2Card *card);
+extern unsigned char Sci2Card_IsStatus1Zero(Sci2Card *card);
 extern int g_cardEjectRetriesLeft[2];
 static inline unsigned char CardEject_Begin(void) {
     g_cardPrintErrorCode = 0;
@@ -1605,7 +1606,7 @@ static inline unsigned char CardEject_Begin(void) {
     return 1;
 }
 unsigned char card_eject_state_machine(void) {
-    void *card;
+    Sci2Card *card;
     if (!ServiceLatch_CheckTriggered()) {
         g_cardPrintErrorCode = 1;
         return 1;
@@ -1716,12 +1717,12 @@ unsigned char Sci2Card_IsCardInReader(void) {
 }
 
 /* ==== game/Sci2Card_PollResponseStatusTri.c (0x800991fc) ==== */
-extern unsigned char Sci2Card_GetResponseStatus_p16(void *card, unsigned char *status1,
+extern unsigned char Sci2Card_GetResponseStatus_p16(Sci2Card *card, unsigned char *status1,
 unsigned char *status2, unsigned char *status3);
 
 
 int Sci2Card_PollResponseStatusTri(void) {
-    void *card;
+    Sci2Card *card;
     unsigned char status1;
     unsigned char status2;
     unsigned char status3;
@@ -1742,7 +1743,7 @@ int Sci2Card_GetPrintErrorCode(void) {
 }
 
 /* ==== game/Sci2Card_ResetRetryAndStatus.c (0x80099284) ==== */
-extern void Sci2Card_ResetRetryCount(void *card);
+extern void Sci2Card_ResetRetryCount(Sci2Card *card);
 
 
 void Sci2Card_ResetRetryAndStatus(void) {
