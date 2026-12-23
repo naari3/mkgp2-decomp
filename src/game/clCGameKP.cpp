@@ -930,11 +930,9 @@ inline CoinShell::~CoinShell() {
  * and the input step (types/CoinInput.h) are inline functions of their
  * headers and get .text sections of their own behind this file's.
  *
- * Fakematch (tools/extab_order.json): one pair is not explained. The target
- * generates the coins' Draw in front of clCGameKP_DrawRace; here DrawRace is
- * the last function read and comes first, with the coins' Draw behind it
- * (docs/thread_tips.md, coin classes section). Everything else in the entry
- * only lists the natural order. */
+ * The coins' Draw comes in front of clCGameKP_DrawRace in the tables: see
+ * clCGameKP_DrawDefeat at the end of the file (ASSUMED, dropped by the
+ * linker). No order file is needed. */
 extern "C" void CGameCoin_InitFields(clCGameKP *self) { /* 0x80130A88 size:0xD4 */
     self->cmd = 0;
     self->driver = 0;
@@ -1940,5 +1938,26 @@ extern "C" void clCGameKP_DrawRace(clCGameKP *self) { /* 0x8012BF5C size:0x370 *
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
         self->scene->Render();
+    }
+}
+
+/* ASSUMED: not in the target. A function read after clCGameKP_DrawRace and
+ * dropped by the linker. The target generates the coins' Draw before
+ * DrawRace although DrawRace is the first function of this file's text, and
+ * this file's text section is opened before the coin header's: so a function
+ * of this file was generated first and named the coins' Draw, and it is not
+ * in the image. Only that much is known; the body is the defeat scene's draw
+ * as Draw() has it. */
+extern "C" void clCGameKP_DrawDefeat(clCGameKP *self) {
+    if (self->defeatDemo->scene->Ready() == 1) {
+        clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
+        TransparentDraw_SortAndDispatch();
+        CObj_DebugVizPathFlush(self->defeatDemo->scene);
+        SceneFog_Apply();
+        DemoVfx_Draw(self->demoVfx);
+        self->particles->Draw();
+        clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
+        clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
+        self->defeatDemo->scene->Render();
     }
 }
