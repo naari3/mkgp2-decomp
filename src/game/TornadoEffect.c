@@ -737,22 +737,11 @@ void TornadoEffect_SpawnHitEffect(TornadoEffect *e, float x, float y, float z) {
  * source gets its own alias set (GC/2.6), so each load runs one ahead of the
  * previous store. */
 void TornadoEffect_SetModelMatrix(TornadoEffect *e, const float *m) {
-    e->modelMatrix[0] = m[0];
-    e->modelMatrix[1] = m[1];
-    e->modelMatrix[2] = m[2];
-    e->modelMatrix[3] = m[3];
-    e->modelMatrix[4] = m[4];
-    e->modelMatrix[5] = m[5];
-    e->modelMatrix[6] = m[6];
-    e->modelMatrix[7] = m[7];
-    e->modelMatrix[8] = m[8];
-    e->modelMatrix[9] = m[9];
-    e->modelMatrix[10] = m[10];
-    e->modelMatrix[11] = m[11];
-    e->modelMatrix[12] = m[12];
-    e->modelMatrix[13] = m[13];
-    e->modelMatrix[14] = m[14];
-    e->modelMatrix[15] = m[15];
+    int i;
+
+    for (i = 0; i < 16; i++) {
+        e->modelMatrix[i] = m[i];
+    }
 }
 
 /* 0x800578D4 size:0x8 */
@@ -1109,28 +1098,16 @@ TornadoEffect::TornadoEffect(unsigned char a, KartDriver *b, float x, float y, i
  * comes in f1..f3, passed straight through from the constructor. */
 extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, KartDriver *arg, float x, float y, float z)
 {
+    int i;
     Vec pos = { x, y, z };
     self->effect = DrawEffect_SpawnWithDescriptor(1, pos);
     DrawEffect_SetU32CC(self->effect, (int)arg);
     self->matrixRow.x = 0.0f;
     self->matrixRow.y = 0.0f;
     self->matrixRow.z = 0.0f;
-    self->localMatrix[0] = 0.0f;
-    self->localMatrix[1] = 0.0f;
-    self->localMatrix[2] = 0.0f;
-    self->localMatrix[3] = 0.0f;
-    self->localMatrix[4] = 0.0f;
-    self->localMatrix[5] = 0.0f;
-    self->localMatrix[6] = 0.0f;
-    self->localMatrix[7] = 0.0f;
-    self->localMatrix[8] = 0.0f;
-    self->localMatrix[9] = 0.0f;
-    self->localMatrix[10] = 0.0f;
-    self->localMatrix[11] = 0.0f;
-    self->localMatrix[12] = 0.0f;
-    self->localMatrix[13] = 0.0f;
-    self->localMatrix[14] = 0.0f;
-    self->localMatrix[15] = 0.0f;
+    for (i = 0; i < 16; i++) {
+        self->localMatrix[i] = 0.0f;
+    }
     self->localMatrix[15] = 1.0f;
     self->localMatrix[10] = 1.0f;
     self->localMatrix[5] = 1.0f;

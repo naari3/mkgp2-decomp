@@ -292,11 +292,9 @@ clCSPartsConquer::clCSPartsConquer() {
     clCSModel_SetColor(trophy, 1.17f, 1.17f, 1.17f, 1.0f);
     state = 0;
     t = 0.0f;
-    anims[0] = 0;
-    anims[1] = 0;
-    anims[2] = 0;
-    anims[3] = 0;
-    anims[4] = 0;
+    for (i = 0; i < 5; i++) {
+        anims[i] = 0;
+    }
     SpriteGroup_CreateOrInit(&anims[0], (const char *)&sResultSceneTopId, 0, 320.0f, 85.0f);
     SpriteGroup_CreateOrInit(&anims[1], (const char *)&sResultSceneBottomId, 0, 320.0f, 384.0f);
     SpriteGroup_CreateOrInit(&anims[3], (const char *)&sResultSceneTopFxId, 1, 320.0f, 85.0f);
