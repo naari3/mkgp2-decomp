@@ -2,7 +2,7 @@
 #include "game/singleton.h"
 #include "game/types/clResultType01.h"
 #include "game/RaceHudMethodsPrivate.h"
-clResultInterface::clResultInterface() : state(-1),child(0) {
+clResultInterface::clResultInterface() : state(RESULT_NONE),child(0) {
     if(!GetInput()) CreateHudInput();
     if(GetInput()) {
         InputState *in=GetInput();
@@ -26,7 +26,7 @@ void clResultInterface::Update() {
         FlashFx_Update(g_flashFx);
         ItemDisplay_Update(ItemDisplay_GetOrCreate());
         if(!this->child) {
-            if(this->state == -1) this->done=1;
+            if(this->state == RESULT_NONE) this->done=1;
             else this->Enter(this->state);
         }
         if(this->child) {
@@ -35,7 +35,7 @@ void clResultInterface::Update() {
         }
         if(HasEjectTask()) {
             if(this->child) this->Leave(this->state);
-            this->state=7;
+            this->state=RESULT_CARD_EJECT;
         }
         UpdateScenes();
         StatusOutput_Update(PcbLink_GetInstance());
