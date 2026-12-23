@@ -87,7 +87,7 @@ extern unsigned char IsRaceStarted(void);
 extern void ItemObjectManager_Update(void);
 #include "game/LakituStart.h"
 #include "game/MiniGame.h"
-extern void Object_SetByte10_Return1(void *, int);
+#include "game/CObjLineBuffer.h"
 extern void PSMTXCopy(float (*)[4], float (*)[4]);
 extern void PSMTXTrans(float (*)[4], float, float, float);
 extern float PSVECSquareMag(Vec3 *);

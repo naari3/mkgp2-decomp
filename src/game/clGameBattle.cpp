@@ -748,7 +748,7 @@ void RaceResult_StoreLatest(int charId, int pos, float best, float total);
 int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
 void SetRaceResultLatestPtr(REG_ARGS1(void *p));
 void HudManager_ShowFinish(void *hud);
-void Object_SetByte10_Return1(void *scene, int v);
+#include "game/CObjLineBuffer.h"
 void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
 }

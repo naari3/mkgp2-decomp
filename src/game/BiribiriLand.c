@@ -212,7 +212,7 @@ BiribiriCoinRank **NokoNokoChallenge_GetCoinDivisor(void);
 unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, bool brake);
 void NokoNokoChallenge_SaveResult(void *self, int coins, unsigned char success);
 int NokoNokoChallenge_TransitionToResult(void *self);
-int Object_SetByte10_Return1(void *o, int v);
+#include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
 float Vec3_Dot(Vec *a, Vec *b);
 void Vec3_Subtract(Vec *a, Vec *b, Vec *out);

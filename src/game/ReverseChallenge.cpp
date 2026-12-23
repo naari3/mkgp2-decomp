@@ -157,7 +157,7 @@ extern RCCoinTier **NokoNokoChallenge_GetCoinDivisor(void);
 extern unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, int holding);
 extern void NokoNokoChallenge_SaveResult(void *self, int coins, unsigned char won);
 extern int NokoNokoChallenge_TransitionToResult(void *self);
-extern int Object_SetByte10_Return1(void *obj, int value);
+#include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
 extern float Vec3_Dot(Vec3 *a, Vec3 *b);
 extern void Vec3_Subtract(void *a, void *b, void *out);

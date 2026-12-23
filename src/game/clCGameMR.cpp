@@ -109,7 +109,7 @@ extern int NokoNokoChallenge_CalcResultText(void *self, int goal, int flag);
 extern unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, unsigned char brake);
 extern void NokoNokoChallenge_SaveResult(void *self, int coins, unsigned char goal);
 extern int NokoNokoChallenge_TransitionToResult(void *self);
-extern void Object_SetByte10_Return1(void *o, int v);
+#include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
 extern void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, float (*mtx)[4], Vec3 *delta, float radius);
 extern void TransitionEffect_Tick(void *te);

@@ -280,7 +280,7 @@ void SetRaceResultLatestPtr(REG_ARGS1(void *p));
 void PlayerData_RecordRoundClear(PlayerData *playerData, int cup, int round, int win);
 void PlayerData_SetMissGp(PlayerData *playerData);
 void HudManager_ShowFinish(void *hud);
-void Object_SetByte10_Return1(void *scene, int v);
+#include "game/CObjLineBuffer.h"
 void PlayStats_OnRace1stPlace_Stub(void);
 void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
