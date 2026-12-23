@@ -7898,17 +7898,12 @@
     "@4733": "@eti_80022220"
   },
   "src/game/voice/RaceVoice.cpp": {
-    "RaceVoice_EntryCrossedSegment_p11": "RaceVoice_EntryCrossedSegment",
-    "RaceVoice_EntryCrossedSegment_p14": "RaceVoice_EntryCrossedSegment",
     "RaceVoice_FindEntryByPlayer_p14": "RaceVoice_FindEntryByPlayer",
-    "RaceVoice_EntryCrossedSegment_p16": "RaceVoice_EntryCrossedSegment",
-    "RaceVoice_EntryCrossedSegment_p19": "RaceVoice_EntryCrossedSegment",
     "g_raceCurrentSpeakerId_p30": "g_raceCurrentSpeakerId",
     "kVoiceMidRaceCheckpointByTotalLaps_p37": "kVoiceMidRaceCheckpointByTotalLaps",
     "kVoiceFinalLapCheckpointByTotalLaps_p37": "kVoiceFinalLapCheckpointByTotalLaps",
     "RaceVoice_KartDistanceBehind_p47": "RaceVoice_KartDistanceBehind",
     "RaceVoice_KartDistanceAhead_p47": "RaceVoice_KartDistanceAhead",
-    "RaceVoice_EntryCrossedSegment_p50": "RaceVoice_EntryCrossedSegment",
     "RaceVoice_CheckGoalTrigger_p50": "RaceVoice_CheckGoalTrigger",
     "RaceVoice_TickItemAttackCall_p50": "RaceVoice_TickItemAttackCall",
     "RaceVoice_TickHitCall_p50": "RaceVoice_TickHitCall",
