@@ -6139,3 +6139,16 @@ copies with guessed names. Method that kept every step byte-identical:
   the code although the type already matches. Item.c `ItemObject_p14` reads
   0xC8 unsigned (ItemObject::state is signed). DrawEffectKartFx `KartFxKart`
   types 0x304 as KartState where KartDriver has itemBus.
+- clCarObject (12-23): the class lives in types/clCarObject.h; car.cpp
+  includes it where the definition was, and defines the inline autoRunMode
+  after it (g_gameMode has different types in the units that include the
+  header). types/CarObject.h stays a second definition with the same names
+  and offsets, because C code cannot see a class with bases and AIOwn
+  members, and PlayerCar/RIPlayerCar/BLPlayerCar derive from it so as not to
+  emit a vtable in their units. Units that include clCarObject.h renumber
+  their `@N` (TaMode_FrameUpdate): snapshot/apply with at_label_remap.py.
+- Still views of clCarObject in car.cpp: `KartItemObj` (the destructor
+  written in C with its own owner wrappers, for the extab), `KartItemHit`
+  and `SweepCarObj` (they call through table slots 0x34 and 0x3C, which are
+  not in clCarObject's primary table as declared; which table they read is
+  not settled).
