@@ -29,6 +29,7 @@ inline C8SpriteBox::C8SpriteBox() {
 #include "game/types/PlayerData.h"
 #include "game/GpPleaseUpdate_private.h"
 #include "game/clFlow.h"
+#include "game/types/SpriteAnimSample.h"
 extern "C" {
 void *TextRenderer_GetInstance();
 void TextRenderer_Draw(void *, void *, int);
@@ -371,16 +372,16 @@ static inline void UpdateFade(clFlowTaPlease *self) {
 }
 int clFlowTaPlease::Update() {
     clFlowTaPlease *self = this;
-    float pos[12]; // Complete 0x30-byte sprite node record.
+    SpriteAnimSample pos;
     RumbleUpdate();
-    SpriteAnim_Sample(self->sprite, (int)(*self->params[0]), (SpriteAnimSample *)pos);
-    TexMgr_SetPos(self->text, pos[0], pos[1]);
-    SpriteAnim_Sample(self->sprite, (int)(*self->params[1]), (SpriteAnimSample *)pos);
-    TexMgr_SetPos(self->texts[0], pos[0], pos[1]);
-    SpriteAnim_Sample(self->sprite, (int)(*self->params[2]), (SpriteAnimSample *)pos);
-    TexMgr_SetPos(self->texts[1], pos[0], pos[1]);
-    SpriteAnim_Sample(self->sprite, (int)(*self->params[3]), (SpriteAnimSample *)pos);
-    TexMgr_SetPos(self->texts[2], pos[0], pos[1]);
+    SpriteAnim_Sample(self->sprite, (int)(*self->params[0]), &pos);
+    TexMgr_SetPos(self->text, pos.x, pos.y);
+    SpriteAnim_Sample(self->sprite, (int)(*self->params[1]), &pos);
+    TexMgr_SetPos(self->texts[0], pos.x, pos.y);
+    SpriteAnim_Sample(self->sprite, (int)(*self->params[2]), &pos);
+    TexMgr_SetPos(self->texts[1], pos.x, pos.y);
+    SpriteAnim_Sample(self->sprite, (int)(*self->params[3]), &pos);
+    TexMgr_SetPos(self->texts[2], pos.x, pos.y);
     Sprite_AdvanceAnim(self->sprite, 0.0165f);
     SpritePairOwner_Tick(self->prompt.p);
     C8SpriteBox *badge = self->box.p;

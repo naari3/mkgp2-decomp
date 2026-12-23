@@ -8,7 +8,7 @@
  * highlight sprite (Cursor is defined by the .cpp). */
 #include "game/types/clCSPartsInerface.h"
 #include "game/types/MenuNodeVector.h"
-#include "game/types/SpriteNodeInfo.h"
+#include "game/types/SpriteAnimSample.h"
 
 namespace nsMenuUtil { struct clMenuNode; }
 struct Sprite;
@@ -35,8 +35,8 @@ struct clCSPartsTARanking : clCSPartsInerface {
     void AdjustColumns();
     void LoadColumns(Sprite *s) {
         for (int i = 0; i < 0x26; i++) {
-            SpriteNodeInfo info;
-            SpriteAnim_Sample(s, g_taRankingColumnNodes[i], (struct SpriteAnimSample *)&info);
+            SpriteAnimSample info;
+            SpriteAnim_Sample(s, g_taRankingColumnNodes[i], &info);
             xs[i] = info.x;
         }
     }

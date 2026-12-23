@@ -7,7 +7,7 @@
  * methods reach the raw Sprite through .p or operator->.
  */
 #include "game/sprite/Sprite.h"
-#include "game/types/SpriteNodeInfo.h"
+#include "game/types/SpriteAnimSample.h"
 #include "game/types/Sprite.h"
 struct SpritePtr {
     Sprite *p;
@@ -140,7 +140,7 @@ KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(g_kartInfoPanel
 {
     int t;
     int i;
-    SpriteNodeInfo pos;
+    SpriteAnimSample pos;
     Sprite *spr;
 
     params[0] = g_kartInfoPanelEntries[kind].v[0];
@@ -158,7 +158,7 @@ KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(g_kartInfoPanel
     Sprite_SetAnimTime(spr, SpriteAnim_GetLength(spr));
     wmemset(name.buf, 0, 0x21);
     if (HasText(g_kartInfoPanelEntries[kind].name) == 1) {
-        if (SpriteAnim_Sample(sprite.p, (int)g_kartInfoPanelEntries[kind].name, (SpriteAnimSample *)(&pos)) == 1) {
+        if (SpriteAnim_Sample(sprite.p, (int)g_kartInfoPanelEntries[kind].name, &pos) == 1) {
             name.x = pos.x;
             name.y = pos.y;
         }
@@ -166,7 +166,7 @@ KartInfoPanel::KartInfoPanel(int k) : kind(k), sprite(new Sprite(g_kartInfoPanel
     for (i = 0; i < 3; i++) {
         wmemset(subs[i].buf, 0, 0x21);
         if (HasText(g_kartInfoPanelEntries[kind].text[i]) == 1) {
-            if (SpriteAnim_Sample(sprite.p, (int)g_kartInfoPanelEntries[kind].text[i], (SpriteAnimSample *)(&pos)) == 1) {
+            if (SpriteAnim_Sample(sprite.p, (int)g_kartInfoPanelEntries[kind].text[i], &pos) == 1) {
                 subs[i].x = pos.x;
                 subs[i].y = pos.y;
             }

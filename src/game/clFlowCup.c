@@ -29,6 +29,7 @@ extern unsigned char g_allCupsComplete[1];
 #include "game/types/clFlowProcess.h"
 
 #include "game/types/clFlowCup.h"
+#include "game/types/SpriteAnimSample.h"
 
 struct CupName {
     short id0;
@@ -37,17 +38,6 @@ struct CupName {
     float xJp;
 };
 #pragma pop
-
-struct SpriteInfo {
-    float x;
-    float y;
-    float pad8[3];
-    float r;
-    float g;
-    float b;
-    float a;
-    float pad24[5];
-};
 
 #ifdef __cplusplus
 extern "C" {
@@ -134,7 +124,7 @@ extern int CupTile_StateChange(clFlowCup *self, int idx, int mode);
 extern void *GetInputManager(void);
 extern void *InputMgr_GetPlayer(void *mgr, int idx);
 extern void SetCourseParams(int course, int a, int b, int c);
-extern void FigureUnlocks_Refresh(struct FigureUnlocks *self, int round);
+extern void FigureUnlocks_Refresh(clFlowCup *self, int round);
 extern unsigned char FigureSlot_Tick(clFlowCup *self, int idx);
 extern unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
 
@@ -227,7 +217,7 @@ static void StopTimer(clFlowCup *self);
 static inline void UpdateSides(clFlowCup *self) {
     Sprite *spr;
 
-    FigureUnlocks_Refresh((struct FigureUnlocks *)self, self->round);
+    FigureUnlocks_Refresh(self, self->round);
     self->showArrowLeft = 0;
     spr = self->arrowLeft;
     if (spr != 0) {
@@ -370,7 +360,7 @@ clFlowCup::clFlowCup() {
     message = new Sprite(0x1DE, 1, 553.0f, 370.0f, 1.0f, 1.0f, 0.0f, 0.0f);
     labelParam = SpriteAnim_FindParam(message, 0x175B);
     valueParam = SpriteAnim_FindParam(message, 0x1EA3);
-    FigureUnlocks_Refresh((struct FigureUnlocks *)this, round);
+    FigureUnlocks_Refresh(this, round);
     for (int k = 0; k < 9; k++) {
         icons[k] = new Sprite(0x180, 1, 0);
         Sprite_SetAnimParam(icons[k], 0x1777, g_cupIconIds[k].label);
@@ -776,13 +766,13 @@ void clFlowCup::Draw() {
     if (self->slots[self->round].sprite != 0) {
         SpriteAnim_Draw(self->slots[self->round].sprite);
         if (self->mode == 1) {
-            SpriteInfo info;
+            SpriteAnimSample info;
 
-            SpriteAnim_Sample(self->slots[self->round].sprite, (int)g_cupIconIds[self->round].sub, (SpriteAnimSample *)(&info));
+            SpriteAnim_Sample(self->slots[self->round].sprite, (int)g_cupIconIds[self->round].sub, &info);
             SprSlot_Create(0x15F4, 5, 0, 0, 0);
             SprSlot_SetPos(info.x - 40.0f, 42.0f + info.y);
             SprSlot_SetScale(0.8f, 0.8f);
-            SprSlot_SetColor(info.r, info.g, info.b, info.a);
+            SprSlot_SetColor(info.red, info.green, info.blue, info.alpha);
             SprSlot_Commit();
         }
     }
@@ -994,16 +984,9 @@ extern "C" unsigned char FigureSlot_Tick(clFlowCup* self,int index) {
 
 /* ---- clFlowFigure_Unlocks.c ---- */
 #include "game/types/PlayerData.h"
-/* Figure flow round availability, 801C64DC. FigureUnlocks is the part of
- * clFlowCup (types/clFlowCup.h) it touches. Under -inline deferred it is
- * generated last, so it comes first in .text. */
-typedef struct FigureUnlocks {
-    int v, cup; char pad08[0x1c-8]; void* message;
-    char pad20[0xb8-0x20]; int unlocked;
-    char padbc[8]; int rounds[4];
-    char padd4[0x100-0xd4]; short *label, *value;
-    char pad108[0x118-0x108]; unsigned char second;
-} FigureUnlocks;
+/* Figure flow round availability, 801C64DC: which rounds of the cup page are
+ * open. Under -inline deferred it is generated last, so it comes first in
+ * .text. */
 extern PlayerData g_playerData;
 extern "C" void SetCourseParams(int,int,int,int);
 extern "C" unsigned char RoundIsUnlocked(PlayerData *,int);
@@ -1012,39 +995,39 @@ typedef enum {
     FIGURE_LABEL_CUP_FIRST = 0x1EA2,
     FIGURE_LABEL_VARIANT_LAST = 0x1EB9
 } FigureLabelId;
-static inline FigureLabelId FigureLabel(FigureUnlocks* self) {
-    int label = g_figureCupLabelIds[self->cup];
-    int page = self->second == 1 ? 8 : 0;
+static inline FigureLabelId FigureLabel(clFlowCup *self) {
+    int label = g_figureCupLabelIds[self->round];
+    int page = self->mode == 1 ? 8 : 0;
     return (FigureLabelId)(label + page);
 }
-extern "C" void FigureUnlocks_Refresh(FigureUnlocks* self, int) {
+extern "C" void FigureUnlocks_Refresh(clFlowCup *self, int) {
     unsigned char first;
     int i;
     int offset;
-    if(self->cup == 0) SetCourseParams(7,0,0,0);
-    if(self->cup == 1) SetCourseParams(1,0,0,0);
-    if(self->cup == 2) SetCourseParams(8,0,0,0);
-    if(self->cup == 3) SetCourseParams(2,0,0,0);
-    if(self->cup == 4) SetCourseParams(3,0,0,0);
-    if(self->cup == 5) SetCourseParams(4,0,0,0);
-    if(self->cup == 6) SetCourseParams(5,0,0,0);
-    if(self->cup == 7) SetCourseParams(6,0,0,0);
-    self->unlocked=0;
+    if(self->round == 0) SetCourseParams(7,0,0,0);
+    if(self->round == 1) SetCourseParams(1,0,0,0);
+    if(self->round == 2) SetCourseParams(8,0,0,0);
+    if(self->round == 3) SetCourseParams(2,0,0,0);
+    if(self->round == 4) SetCourseParams(3,0,0,0);
+    if(self->round == 5) SetCourseParams(4,0,0,0);
+    if(self->round == 6) SetCourseParams(5,0,0,0);
+    if(self->round == 7) SetCourseParams(6,0,0,0);
+    self->unlockedRounds=0;
     first=1;
-    offset=self->second == 1 ? 4 : 0;
+    offset=self->mode == 1 ? 4 : 0;
     for(i=0;i<4;i++) {
         if(RoundIsUnlocked(&g_playerData,i+offset)) {
-            self->rounds[i]=1; self->unlocked++;
-        } else if(first) { self->rounds[i]=0; first=0; }
-        else self->rounds[i]=-1;
+            self->roundState[i]=1; self->unlockedRounds++;
+        } else if(first) { self->roundState[i]=0; first=0; }
+        else self->roundState[i]=-1;
     }
     if(self->message) {
-        if(RoundIsUnlocked(&g_playerData,self->second == 0 ? 3 : 7) == 1) {
-            *self->label=0x175c;
-            *self->value=FigureLabel(self)+8;
+        if(RoundIsUnlocked(&g_playerData,self->mode == 0 ? 3 : 7) == 1) {
+            *self->labelParam=0x175c;
+            *self->valueParam=FigureLabel(self)+8;
         } else {
-            *self->label=0x175b;
-            *self->value=g_figureCupLabelIds[self->cup];
+            *self->labelParam=0x175b;
+            *self->valueParam=g_figureCupLabelIds[self->round];
         }
     }
 }
