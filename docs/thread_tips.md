@@ -5606,6 +5606,29 @@ clFlowRound.c lost its fakematch mark (`opt_common_subs off`), both
   form when a helper explains the pool but costs a register swap. Also
   there: the cursor fade in Update was `/ 8.0f`, not `* 0.125f`.
 
+## WarpAutoRun constructor: the scheduling mark is not a unit setting (12-23)
+
+- `WarpAutoRun_Init` and `Free_IfOwnedShort` in WarpDashMgr.cpp were the
+  constructor `WarpAutoRun(bool)` and the destructor of the header's class
+  (car.cpp already called them through the renames); they are written so now.
+- The mark stays. Target `li r0,0; lfs f0; stw r0,0; li r0,-1; stw r0,4;
+  stfs f0,8`; the default model gives `li r5,0; li r0,-1; stw r5; lfs`.
+  As a free function `#pragma scheduling 601` gives the target, as the
+  constructor 601 gives `li r0,0; stw; li r0,-1; lfs` and 603 (also 602,
+  401, 403, 505, 555) gives the target; 604, 740, 750, 7400 give the
+  default and 801..860 a third form. So the model a function needs changes
+  with its form: retry the neighbouring models after restructuring.
+- 603 on the whole file breaks six other functions (GetOrCreate 6 words,
+  ProcessAutoRun 5, GetParam 72, CheckEntry 11, WarpZone's constructor 47
+  and destructor 3), so it is not the unit's `-proc`.
+- Tried without a pragma, all giving the default form: initializer list
+  (whole or partial), the zero as a local, as `register`, as an inline's
+  parameter (with and without the integer zero), a nested inline for the
+  first three stores, the vector set through an inline, a chained
+  assignment, and the 120 statement orders that start with `state` (each
+  order just moves the stores; `state, timer, zone` gives the target's
+  loads but stores timer before zone).
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
