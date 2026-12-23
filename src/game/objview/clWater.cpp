@@ -32,7 +32,7 @@ unsigned char Cull_SphereVisible(Vec3 *pos, float radius);
 void HSD_JObjDispAll(HSD_JObj *jobj, void *a, int b, int c);
 unsigned char IsRaceStarted(void);
 float (*KartDriver_GetKartRootMtx(void *kart))[4];
-extern void *g_playerRenderObj;
+extern struct KartDriver *g_playerRenderObj;
 extern unsigned int g_cupId;
 extern int g_longRoundFlag;
 }
@@ -242,7 +242,7 @@ clWater::~clWater() {
 }
 
 void clWater::Update() {
-    void *kart;
+    struct KartDriver *kart;
     float (*m)[4];
     WaterGroup *g;
     WaterItem *e;
