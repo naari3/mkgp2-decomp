@@ -768,3 +768,11 @@ Offset- or number-style names left alone, and why:
   instead of the C view CarObject* (C linkage, so no symbol changed), except
   CarObject_FrameUpdate, which is still compiled as C. CarObject.h stays for
   that one function and for the other units.
+- car.cpp (12-23, lane 1), third batch of clCarObject members with C-name
+  aliases: PlaySE09 (KartItem_PlaySE_0x09), CancelEffects
+  (KartItem_CancelActiveEffect), ApplyBoost (CarObject_ApplyDriftBoost),
+  OnFallOff (KartItem_OnFallOffOrDeath), UpdateCamera
+  (KartItem_UpdateShadowBillboardAndViewport), ApplyInputAI, ApplyInput,
+  Render (KartItem_RenderPipelinedWithEffects), UpdateCoinBonus
+  (CarObject_UpdateCoinSpeedBonus), ProcessWarp (CarObject_ProcessWarpAndDash),
+  HandleObstacleHit, GetVelocity (KartItem_GetCarVelocityVec3).
