@@ -480,7 +480,7 @@ s32 Net_SetBase(s32 idx, u32 base) {
 #define NET_WANT(m) (((m) | 1) & 0x7FFFFFFF)
 
 s32 Net_FindDeviceOfKind(s32 mask, u8 kind, u8* out) {
-    s32 rev = mask & 0x80000000;
+    s32 rev = mask & NET_FIND_REVERSE;
     NetDev* dev;
     u32 i;
 
@@ -502,7 +502,7 @@ s32 Net_FindDeviceOfKind(s32 mask, u8 kind, u8* out) {
 
 s32 Net_FindDevice(s32 mask, u8* out) {
     u32 want = (mask | 1) & 0x7FFFFFFF;
-    s32 rev = mask & 0x80000000;
+    s32 rev = mask & NET_FIND_REVERSE;
     NetDev* dev;
     u32 i;
 
