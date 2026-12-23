@@ -3139,7 +3139,7 @@
     "@160": "@etb_8000D80C",
     "@29": "PushPrompt_rodata_803607A8"
   },
-  "src/game/ResultFx.c": {
+  "src/game/ResultFx.cpp": {
     "__RTTI__17clCSPartsInerface": "data_8048E548_data_806CF694",
     "__dt__11TextManagerFv": "TextManager_Dtor",
     "__ct__11TextManagerFv": "TexMgr_Init",

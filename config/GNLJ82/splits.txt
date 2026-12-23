@@ -2150,7 +2150,7 @@ game/clCSPartsPedal.cpp:
 	.sdata      start:0x806CF668 end:0x806CF688
 	.sdata2     start:0x806D76F0 end:0x806D77A8
 
-game/ResultFx.c:
+game/ResultFx.cpp:
 	extab       start:0x8000D668 end:0x8000D714
 	extabindex  start:0x80024F8C end:0x80024FE0
 	.text       start:0x8013EC58 end:0x8014017C
