@@ -78,14 +78,15 @@ struct KartDriver {
     /* 0x1F4 */ int slot;  /* also: eventType, id */
     /* 0x1F8 */ int chara;  /* also: characterId, chr, kind */
     /* 0x1FC */ unsigned char pad_1FC[0x8];
-    /* 0x204 */ unsigned char flag204;
+    /* 0x204 */ unsigned char animLoop;  /* SetAnimState */
     /* 0x205 */ unsigned char flag205;  /* cleared whenever the held item is dropped */
     /* 0x206 */ unsigned char pad_206[0x12];
     /* 0x218 */ int contextSlot;
     /* 0x21C */ unsigned char pad_21C[0x10];
     /* 0x22C */ int a22C;
     /* 0x230 */ unsigned char unk230;  /* 1 at Init; nothing else reads it */
-    /* 0x231 */ unsigned char pad_231[0x7];
+    /* 0x231 */ unsigned char pad_231[0x3];
+    /* 0x234 */ int animParam;  /* SetAnimState */
     /* 0x238 */ int visible_238;  /* also: enabled, visible, wingEnabled */
     /* 0x23C */ int rank;  /* race position, 0 = first (was airState; also: slot) */
     /* 0x240 */ int lap;

@@ -269,7 +269,7 @@ int AnimState_UpdateEquipped(KartDriver *kart)
         if (kart->a178 == 0) {
             ClearCurrentItem(kart);
             kart->currentState = 0;
-            kart->flag204 = 1;
+            kart->animLoop = 1;
             kart->returnBlend = 1.2f;
         }
         if (kart->a178 == 30) {
@@ -317,68 +317,43 @@ int AnimState_UpdateEquipped(KartDriver *kart)
 
 /* ---- SetAnimState.c ---- */
 
-typedef struct AnimStateObj {
-    void *obj;
-    unsigned char pad_4[0x20];
-    void *anims[0x6A];
-    float speed;
-    float blendIn;
-    float t1d4;
-    float blendOut;
-    float t1dc;
-    float t1e0;
-    float weight;
-    unsigned char pad_1E8[4];
-    int prevBase;
-    int state;
-    unsigned char pad_1F4[0x10];
-    unsigned char loop;
-    unsigned char pad_205[0x2F];
-    int param;
-    unsigned char pad_238[0x58];
-    int fadeFrames;
-    float fadeScale;
-    unsigned char fading;
-    unsigned char pad_299[7];
-    float t2a0;
-    int stateBase;
-} AnimStateObj;
+#include "game/types/KartDriver.h"
 
 /* 0x8003E41C: switch to animation state `state` (-1 = none) and play the
  * sound effect tied to states 0x17 and 0x1C. */
 void SetAnimState(void *obj, int state, int param, unsigned char loop,
                   float speed, float blendIn, float blendOut, float weight)
 {
-    AnimStateObj *self = (AnimStateObj *)obj;
+    KartDriver *self = (KartDriver *)obj;
     float *m;
     int prev;
 
-    if (state != -1 && self->anims[state] == 0) {
+    if (state != -1 && self->parts[state] == 0) {
         return;
     }
-    prev = self->state;
+    prev = self->currentState;
     if (prev == 0) {
-        self->prevBase = prev + self->stateBase;
+        self->previousState = prev + self->hitDir;
     } else if (prev == -1) {
-        self->prevBase = prev + self->stateBase;
+        self->previousState = prev + self->hitDir;
     } else {
-        self->prevBase = prev;
+        self->previousState = prev;
     }
-    self->state = state;
-    self->loop = loop;
-    self->speed = speed;
-    self->blendIn = blendIn;
-    self->blendOut = blendOut;
-    self->weight = weight;
-    self->t1d4 = 0.0f;
-    self->t1dc = 0.0f;
-    self->t1e0 = 0.0f;
-    self->param = param;
-    self->t2a0 = 0.0f;
-    self->fadeFrames = 10;
-    self->fadeScale = (-1.0f);
-    self->fading = 1;
-    m = Object_GetJObjLocalMatrix(self->obj);
+    self->currentState = state;
+    self->animLoop = loop;
+    self->dt = speed;
+    self->blendStep = blendIn;
+    self->speed = blendOut;
+    self->frameEnd = weight;
+    self->stateBlend = 0.0f;
+    self->returnBlend = 0.0f;
+    self->animFrame = 0.0f;
+    self->animParam = param;
+    self->timer2A0 = 0.0f;
+    self->itemResult = 10;
+    self->stageLength = (-1.0f);
+    self->stageArmed = 1;
+    m = Object_GetJObjLocalMatrix(self->model);
     if (state == 0x17) {
         SoundMgr_PlaySE(0x68);
         SoundMgr_SetPosXYZ(0x68, m[3], m[7], m[11]);
@@ -943,7 +918,7 @@ static inline void CancelCurrentItem(KartDriver *kart) {
         }
         HomingMarker_Stop(kart->driver_29C);
     }
-    SetAnimState((AnimStateObj *)kart, -1, 0, 1, 1.0f, 1.0f, 0.1f, (-1.0f));
+    SetAnimState(kart, -1, 0, 1, 1.0f, 1.0f, 0.1f, (-1.0f));
     kart->hitDir = 0;
 }
 
@@ -1608,7 +1583,7 @@ kart->mslDisp->active = 0;
 }
 HomingMarker_Stop(kart->driver_29C);
 kart->currentState = 0x2A;
-kart->flag204 = 0;
+kart->animLoop = 0;
 kart->animFrame = 0.0f;
 kart->dt = 1.0f;
 kart->finished = 1;
@@ -1725,7 +1700,7 @@ extern float g_kartAnimHitFrontBlendOut;
 extern float g_kartAnimHitFrontWeight;
 
 int KartReaction_Front(KartDriver *self) {
-if (self->flag204 == 0) {
+if (self->animLoop == 0) {
 return 0;
 }
 if (self->currentState != 0) {
@@ -1738,7 +1713,7 @@ SetAnimState(self, 0x16, 0, 1, g_kartAnimHitFrontSpeed, g_kartAnimHitFrontBlendI
 return 1;
 }
 int KartReaction_Side(KartDriver *self) {
-if (self->flag204 == 0) {
+if (self->animLoop == 0) {
 return 0;
 }
 if (self->currentState != 0) {
@@ -1751,7 +1726,7 @@ SetAnimState(self, 0x15, 0, 1, g_kartAnimHitSideSpeed, g_kartAnimHitSideBlendIn,
 return 1;
 }
 int KartReaction_Rear(KartDriver *self) {
-if (self->flag204 == 0) {
+if (self->animLoop == 0) {
 return 0;
 }
 if (self->currentItemId == 0x51) {
@@ -2469,7 +2444,7 @@ if ((obj->animFrame += obj->dt) >= end) obj->animFrame = 0.0f;
 ScopedTimer timer(24);
 Object_DriveAnimAndSkin(obj->animation, neutralFrame, 0.0f, obj->parts[obj->hitDir]);
 if (obj->localPlayer) { Object_DriveAnimAndSkin(obj->other, (-1.0f), 0.0f, obj->parts[0]); { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->other), Archive_GetRootJObj(obj->animation), obj->returnBlend, Archive_GetRootJObj(obj->driver)); }; } else { { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); }; } ;
-if ((obj->returnBlend += obj->speed) >= 1.0f) { obj->currentState = 0; obj->flag204 = 1; }
+if ((obj->returnBlend += obj->speed) >= 1.0f) { obj->currentState = 0; obj->animLoop = 1; }
 } else if (obj->currentState != 0) {
 if (obj->currentState != -1 && obj->animFrame < obj->frameEnd) {
 ScopedTimer timer(24);
@@ -2490,7 +2465,7 @@ ScopedTimer timer(24);
 Object_DriveAnimAndSkin(obj->animation, neutralFrame, 0.0f, obj->parts[obj->turnBank + obj->hitDir]);
 if (obj->localPlayer) { Object_DriveAnimAndSkin(obj->other, (-1.0f), 0.0f, obj->parts[obj->currentState]); { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->other), Archive_GetRootJObj(obj->animation), obj->returnBlend, Archive_GetRootJObj(obj->driver)); }; } else { { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); }; } ;
 obj->returnBlend += obj->speed;
-if (obj->returnBlend >= 1.0f) { obj->currentState = 0; obj->flag204 = 1; }
+if (obj->returnBlend >= 1.0f) { obj->currentState = 0; obj->animLoop = 1; }
 }
 } else {
 if (-0.26f < obj->turnBlend && obj->turnBlend < 0.26f && -0.26f < steering && steering < 0.26f) {
@@ -3151,7 +3126,7 @@ void KartDriver::Init()
     animFrame = 0.0f;
     frameEnd = 60.0f;
     currentState = 0;
-    flag204 = 1;
+    animLoop = 1;
     hitDir = 0;
     face = 0;
     lastFace = -1;
