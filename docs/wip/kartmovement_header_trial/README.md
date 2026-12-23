@@ -49,4 +49,5 @@ What the layout says about the original:
   (`Vec3c delta(...)` or Set, Sub or a loop or three subtractions, Dot or
   ProjectionDot or written out, the old pre-evaluated z product with and
   without volatile, Scale or ProjectScale, Add or ProjectAdd); none is
-  closer than 8 words.
+  closer than 8 words. tools/helpers/cperm.py on that block and the two
+  Project helpers (about 10,000 rewrites) found nothing better either.

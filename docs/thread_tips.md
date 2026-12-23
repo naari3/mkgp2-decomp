@@ -8574,3 +8574,13 @@ Release. Tried without effect: ~clTaskInterface defined out of class in
 the header or before SceneCache_AcquireACamera, Release non-inline (key
 function), the Sales ctor inline after clCSPartsSales_Create. So the
 declared extab and text orders stay.
+
+## NamCamFlow: the Y-before-X label position (12-23, lane 1)
+
+clEzNamCam2's constructor loads the first label's Y through a pointer to
+the position table (in r4) before X (straight from the base, r31+1580) and
+the text pointer goes to r3; the mark at the volatile Y load stands. Passing
+both values from the table gives 16 words of difference (lane 3); any
+inline wrapper (x and y, the table pointer, the pair as a reference,
+parameters in either order) gives 10: X is loaded first, the table pointer
+takes r3 and the text pointer r4.
