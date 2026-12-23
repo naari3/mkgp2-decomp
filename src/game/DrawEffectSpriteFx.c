@@ -132,11 +132,7 @@ extern "C" void ReleaseResource(void *res);
 /* ---- CelebPop17Spawn.c ---- */
 typedef struct CelebPopFx CelebPopFx;
 struct CelebPopFx { char p0[16]; int index; char slot[20]; char visible; char p29[3]; float alpha; char p30[0x5c]; Vec pos; char p98[12]; Vec velocity; float scale; signed char state; char pb5[0xcb]; unsigned int timer; };
-typedef struct CelebVec CelebVec;
-struct CelebVec { float x,y,z; };
 /* Ghidra currently exposes an untyped parent; fields verified against target. */
-typedef struct CelebEffect CelebEffect;
-struct CelebEffect { char pad00[0x10]; int index; char pad14[0x78]; CelebVec position; };
 void CelebPop17_Update(CelebPopFx *e);
 /* ---- CelebPop17Update.c ---- */
 /* CelebPop17_Update. Its per-pop tables are file statics, read from the
@@ -470,13 +466,6 @@ static inline int Ribbon_GetKind(int id)
     }
 }
 /* ---- KartShellRibbon_DrawCb.c ---- */
-typedef struct RibbonVec3 {
-    float x, y, z;
-} RibbonVec3;
-typedef struct KartShellRibbon {
-    unsigned char pad000[0x8C];
-    RibbonVec3 pos;              /* 0x08C */
-} KartShellRibbon;
 extern void clDrawMan_AddSorted_DepthRange(void *man, void (*draw)(void *), void *obj,
                                            float x, float y, float z, float depth);
 static inline void *DrawMan_Get(void)
@@ -600,7 +589,7 @@ extern "C" void VfxSpritePopup_TickType1(Popup *p);
 extern "C" void VfxBannerSequence_Tick(DrawEffect *self);
 #pragma cplusplus reset
 
-void CelebPop17_SpawnAll(CelebEffect *parent);
+void CelebPop17_SpawnAll(DrawEffect *parent);
 
 void CelebPop17_Update(CelebPopFx *e);
 
@@ -636,7 +625,7 @@ void EffectActor_BindKartTargetPair(EffectActor* self, void* kart, void* target)
 
 void KartShellRibbonDraw(unsigned char *self);
 
-void KartShellRibbon_DrawCb(KartShellRibbon *self);
+void KartShellRibbon_DrawCb(DrawEffect *self);
 
 void KartShellRibbon_Update(DrawEffect *self);
 
@@ -1129,12 +1118,12 @@ void KartShellRibbon_Update(DrawEffect *self)
     }
 }
 
-void KartShellRibbon_DrawCb(KartShellRibbon *self)
+void KartShellRibbon_DrawCb(DrawEffect *self)
 {
-    RibbonVec3 at;
-    RibbonVec3 dir;
+    Vec at;
+    Vec dir;
 
-    Vec3_Subtract_DestFirst((void *)&dir, (void *)(RibbonVec3 *)(&g_drawEffectCamera.eye), (void *)&self->pos);
+    Vec3_Subtract_DestFirst((void *)&dir, (void *)&g_drawEffectCamera.eye, (void *)&self->pos);
     Vec3_Scale(1.0f / Vec3_Magnitude_Wrapper((void *)&dir), (void *)&dir, (void *)&dir);
     Vec3_Add_DestFirst((void *)&at, (void *)&self->pos, (void *)&dir);
     clDrawMan_AddSorted_DepthRange(DrawMan_Get(), (void *)KartShellRibbonDraw, self, at.x, at.y, at.z, 0.0f);
@@ -2121,11 +2110,11 @@ void CelebPop17_Update(CelebPopFx *e) {
     }
 }
 
-void CelebPop17_SpawnAll(CelebEffect *parent) {
+void CelebPop17_SpawnAll(DrawEffect *parent) {
     int i;
     for (i = 0; i < 17; ++i) {
-        CelebEffect *child = (CelebEffect *)DrawEffect_SpawnDirect((void *)CelebPop17_Update);
-        if (child) { child->index = i; Vec3_Copy((void *)&child->position, (void *)&parent->position); }
+        DrawEffect *child = (DrawEffect *)DrawEffect_SpawnDirect((void *)CelebPop17_Update);
+        if (child) { child->variant = i; Vec3_Copy((void *)&child->pos, (void *)&parent->pos); }
     }
     DrawEffect_Free(parent);
 }
