@@ -59,7 +59,7 @@ clFlowClass::clFlowClass() {
     indicatorStarted = 0;
     indicator = 0;
     elapsed = 0.0f;
-    state = 0;
+    state = STATE_INTRO;
     unknown40 = 0;
     advance = 0;
     selection = 1;
@@ -145,7 +145,7 @@ int clFlowClass::Update() {
     if (self->advance) { ++self->state; self->advance=0; }
     self->elapsed += 1.0f;
     switch (self->state) {
-    case 0: {
+    case STATE_INTRO: {
         if (!self->sprites[1] && self->elapsed > 3.0f) {
             self->sprites[1] = new Sprite(4,1,0);
             if (g_gameMode == GAMEMODE_VS) self->sprites[1]->SetPos(320.0f,230.0f);
@@ -181,7 +181,7 @@ int clFlowClass::Update() {
         }
         break;
     }
-    case 1: {
+    case STATE_SELECT: {
         clInputInterface *player = InputMgr_GetPlayer(GetInputManager(),0);
         if (g_gameMode != GAMEMODE_VS) {
             if (player->GetHeld(0x400)) {
@@ -252,7 +252,7 @@ int clFlowClass::Update() {
         }
         break;
     }
-    case 2:
+    case STATE_CLEAR_OTHERS:
         for (int i=0;i<3;++i) {
             if (self->sprites[i] && !Sprite_AdvanceAnim(self->sprites[i],0.0165f) && i != self->selection) {
                 Sprite_Destroy(self->sprites[i],1); self->sprites[i]=0; --self->count;
@@ -261,17 +261,17 @@ int clFlowClass::Update() {
         if (self->extra && !Sprite_AdvanceAnim(self->extra,0.0165f)) { Sprite_Destroy(self->extra,1); self->extra=0; --self->count; }
         if (self->count==0) self->advance=1;
         break;
-    case 3: {
+    case STATE_CONFIRM: {
         AnimIds anims = {{ 11, 1, 6 }};
         Sprite_SetupAnim(self->sprites[self->selection],anims.values[self->selection],1,0);
         Sprite_AdvanceAnim(self->sprites[self->selection],0.0165f);
         FlowGuide_Close(); SetRumbleOutput(0,0); SetRumbleOutput(1,0); self->advance=1;
         break;
     }
-    case 4:
+    case STATE_EXIT:
         if (!Sprite_AdvanceAnim(self->sprites[self->selection],0.0165f) && !FlowGuide_IsActive()) return self->result;
         break;
-    case 10:
+    case STATE_VS_SYNC:
         for (int i=0;i<3;++i) {
             if (self->sprites[i] && !Sprite_AdvanceAnim(self->sprites[i],0.0165f)) {
                 AnimIds anims = {{ 12, 2, 7 }};
@@ -282,7 +282,7 @@ int clFlowClass::Update() {
         if (self->extra) Sprite_AdvanceAnim(self->extra,0.0165f);
         if (g_currentSceneState==12) {
             SetSyncTarget(12);
-            if (IsSyncReached()) { g_ccClass=(SyncSlot_GetRecv()[1] >> 1) & 3; self->result=13; }
+            if (IsSyncReached()) { g_ccClass=(SyncSlot_GetRecv()[1] >> 1) & 3; self->result=FLOW_CHARA; }
             if (self->result != 12) {
                 Sprite_Destroy(self->extra,1); self->extra=0;
                 self->selection=g_ccClass; self->advance=1; self->ticks=0; self->fading=0;
@@ -300,7 +300,7 @@ int clFlowClass::Update() {
             }
         }
         break;
-    case 11:
+    case STATE_VS_SHOW_PICK:
         for (int i=0;i<3;++i) {
             if (self->sprites[i] && !Sprite_AdvanceAnim(self->sprites[i],0.0165f)) {
                 if (i==self->selection) {
@@ -320,7 +320,7 @@ int clFlowClass::Update() {
             self->advance=1; self->count=1; FlowGuide_Close();
         }
         break;
-    case 12:
+    case STATE_VS_EXIT:
         if (self->sprites[self->selection] && !Sprite_AdvanceAnim(self->sprites[self->selection],0.0165f)) {
             Sprite_Destroy(self->sprites[self->selection],1); self->sprites[self->selection]=0; --self->count;
         }
@@ -400,7 +400,7 @@ int clFlowClass_TickConfirm(clFlowClass *self) {
         if (self->selection == 2) g_ccClass = CCCLASS_150;
         if (g_gameMode != GAMEMODE_VS) {
             g_gameMode = self->mode != 0;
-            self->result = 13;
+            self->result = FLOW_CHARA;
             self->count = 3;
             for (int i = 0; i < 3; i++) {
                 if (self->sprites[i]) {
@@ -410,7 +410,7 @@ int clFlowClass_TickConfirm(clFlowClass *self) {
             }
         } else {
             self->result = 12;
-            self->state = 9;
+            self->state = clFlowClass::STATE_VS_DECIDED;
             for (int i = 0; i < 3; i++) {
                 if (self->sprites[i] && i == self->selection) Sprite_SetupAnim(self->sprites[i], selected.values[i], 1, 0);
             }
