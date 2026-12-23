@@ -454,7 +454,7 @@ config.libs = [
         "cflags": cflags_base,
         "progress_category": "sdk",
         "objects": [
-            Object(Matching, "init/__exception.s"),
+            Object(Matching, "TRK_MINNOW_DOLPHIN/__exception.s"),
             Object(Matching, "init/__mem.c"),
         ],
     },
