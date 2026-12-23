@@ -1160,7 +1160,7 @@ return 0;
 }
 data = ItemClass_LookupBounded(kart->currentItemId);
 stats = kart->itemStats;
-stats->flag14 = 1;
+stats->used = 1;
 switch (ItemClass_LookupBounded(stats->itemId)->category) {
 case 1:
 stats->banana++;
@@ -1343,7 +1343,7 @@ if (kart->finished == 1) {
 return 0;
 }
 state = kart->itemStats;
-state->flag15 = 1;
+state->equipped = 1;
 state->itemId = item;
 slot = kart->currentISESlot;
 if (slot != -1) {
@@ -2346,8 +2346,8 @@ obj->noItemsClearPending = 0;
 obj->noItems = 0;
 }
 ItemUseStats *stats = obj->itemStats;
-stats->flag14 = 0;
-stats->flag15 = 0;
+stats->used = 0;
+stats->equipped = 0;
 C_MTXTrans(obj->matrix, 0.0f, 0.0f, 0.0f);
 C_MTXConcat(obj->matrixSource, obj->matrix, obj->matrix);
 Object_DriveAnimMatrix(obj->model);

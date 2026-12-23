@@ -81,17 +81,17 @@ void ItemUseStats_Increment(ItemUseStats *stats, int category)
     ItemUseStats_IncrementCategory(stats, category);
 }
 
-int ItemUseStats_GetItemIdIfFlag15(ItemUseStats *stats)
+int ItemUseStats_GetEquippedItemId(ItemUseStats *stats)
 {
-    if (stats->flag15 == 1) {
+    if (stats->equipped == 1) {
         return stats->itemId;
     }
     return -1;
 }
 
-int ItemUseStats_GetItemIdIfFlag14(ItemUseStats *stats)
+int ItemUseStats_GetUsedItemId(ItemUseStats *stats)
 {
-    if (stats->flag14 == 1) {
+    if (stats->used == 1) {
         return stats->itemId;
     }
     return -1;
@@ -124,6 +124,6 @@ void ItemCategoryBudget_Decrement(ItemUseStats *stats, int itemId)
 
 void ItemUseStats_RegisterUse(ItemUseStats *stats)
 {
-    stats->flag14 = 1;
+    stats->used = 1;
     ItemUseStats_IncrementCategory(stats, ItemClass_LookupBounded(stats->itemId)->category);
 }

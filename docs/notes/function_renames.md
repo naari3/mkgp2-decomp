@@ -80,6 +80,8 @@ ShadowBillboard_SetField0xA4	ShadowBillboard_SetHeightOffset
 ShadowBillboard_SetVec3At0x70	ShadowBillboard_SetFixedPosition
 SceneRender_CmdA_8a9e8	clShadow_DeleteObject
 SceneRender_CmdB_8aa20	clShadow_AddObject
+ItemUseStats_GetItemIdIfFlag14	ItemUseStats_GetUsedItemId
+ItemUseStats_GetItemIdIfFlag15	ItemUseStats_GetEquippedItemId
 ```
 
 Members renamed along with them (struct fields, so they matter to a patch only
@@ -119,6 +121,7 @@ if it spells them):
   loopSeOn/loopSeVolume (0x40), d/x1c/x24 -> timedSeOn/timedSeVolume/
   timedSeFrames (0x3F).
 - KartAudioChannel: flag6 -> voicesOn.
+- ItemUseStats: flag14 -> used (set when the item is used), flag15 -> equipped.
 
 ## Kept as they are (12-23)
 
