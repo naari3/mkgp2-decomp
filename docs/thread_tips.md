@@ -6309,9 +6309,9 @@ Findings that may help later:
   the flag that frees the await-then-free placeholder and the homing match.
 - RivalRun: RRRivalAI is the C view of RIRival; both share RIRivalInfo
   (0x04 is the drift boost; > 0 marks a fast rival).
-### Second round (lane 2, 12-23 05:00Z): 115 -> 85
+### Second round (lane 2, 12-23 05:00Z): 115 -> 83
 
-header 3 -> 2, noheader 30 -> 21, cursor 5, unknown 47 -> 27, notview 30.
+header 3 -> 2, noheader 30 -> 21, cursor 5, unknown 47 -> 25, notview 30.
 
 - ThinkBoxCreate: one clEnemyThinkBox family (GrandPrix 0x30, the others
   0x14) plus AISystem (game/types/AISystem.h; AI_SystemInit is its
