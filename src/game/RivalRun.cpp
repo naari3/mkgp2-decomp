@@ -29,11 +29,12 @@ typedef struct RIRivalInfo {
     int farWeight[3];   /* 0x28 */
 } RIRivalInfo;
 struct PathManager;
+class clCarObject;
 /* The computer rival of the rival run (clCGameRB): its car, its path
  * follower and the state of its tactics. */
 struct RIRival {
     RIRivalInfo *info;         /* 0x00 */
-    void *car;                 /* 0x04 */
+    clCarObject *car;          /* 0x04 */
     RRVec3 pos;                /* 0x08 */
     PathManager *path;         /* 0x14 */
     int pathSlot;              /* 0x18 */
@@ -1529,10 +1530,6 @@ extern unsigned int g_objCollChecker;
 struct RRVirtual {
     virtual ~RRVirtual();
 };
-struct RRCarVirtual {
-    virtual void key();
-    virtual ~RRCarVirtual();
-};
 
 /* ref_DEC follows the canonical HSD object.h inline. */
 static inline int RRLightRefDec(HsdRefObj *obj)
@@ -1560,12 +1557,14 @@ static inline void RRCameraRelease(clShadow *camera)
         delete camera;
 }
 
+#include "game/types/clCarObject.h"
+
 static inline void RRDestroyRival(RIRival *rival)
 {
     if (rival) {
         if (rival->path && rival->pathSlot >= 0)
             Path_ResetCursorForKart(rival->path, rival->pathSlot);
-        delete (RRCarVirtual *)rival->car;
+        delete rival->car;
         if (rival->follower)
             MemoryManager_TimedFree(rival->follower);
         MemoryManager_TimedFree(rival);
@@ -1586,7 +1585,7 @@ clCGameRB::~clCGameRB()
         delete lakitu;
         delete goalCamera;
         SetPlayerCarObject(0);
-        delete (RRCarVirtual *)car;
+        delete car;
         RRDestroyRival(rival);
         g_raceCamera = 0;
         RRCameraRelease(shadow);
@@ -1649,20 +1648,11 @@ extern unsigned int g_totalLaps;
 void *operator new(size_t size);
 
 #include "game/types/CourseEnvironment.h"
-#include "game/types/CarObject.h"
 static inline int RIGetCC() { return (int)g_ccClass; }
 static inline int RIGetChara() { return (int)g_characterId; }
-struct RIPlayerCar : CarObject {
-    RIPlayerCar(RRVec3 *pos, int chara, int cc)
-        : CarObject(GetDisplayBufferIndex(), chara, pos->x, pos->z, GetCourseStartYaw(), cc, 0, 1, -1, 0, 0) {}
-};
 
 #include "game/types/PathManager.h"
 #include "game/types/clObjCollChecker.h"
-struct RIRivalCar : CarObject {
-    RIRivalCar(RRVec3 *pos, int cc, int lod)
-        : CarObject(6, 0, pos->x, pos->z, GetCourseStartYaw(), cc, 0, 0, lod, 0, 0) {}
-};
 #include "game/types/RaceHud.h"
 #include "game/types/WeatherSystem.h"
 
@@ -1709,7 +1699,7 @@ clCGameRB::clCGameRB() {
     SoundDriver_GetOrCreate(0);
     g_kartStartSlot = 0;
     GetStartPosition(0, &pos.x, &pos.y, &pos.z);
-    car = new RIPlayerCar(&pos, RIGetChara(), RIGetCC());
+    car = new clCarObject(GetDisplayBufferIndex(), RIGetChara(), pos.x, pos.z, GetCourseStartYaw(), RIGetCC(), 0, 1, -1, 0, 0);
     CarObject_SetPosition(car, &pos);
     {
         KartDriver *r = (KartDriver *)CarObject_GetRenderObj(car);
@@ -1718,7 +1708,7 @@ clCGameRB::clCGameRB() {
     *(void **)&g_playerRenderObj = CarObject_GetRenderObj(car);
     SetPlayerCarObject(car);
     mtx = CarObject_GetTransformMatrix(car);
-    participants = new PathManager(CourseData_GetDefaultPathKey_Safe(), car, CarObject_GetRenderObj(car), &mtx[12], &mtx[13], &mtx[14]);
+    participants = new PathManager(CourseData_GetDefaultPathKey_Safe(), (CarObject *)car, CarObject_GetRenderObj(car), &mtx[12], &mtx[13], &mtx[14]);
     collision = new clObjCollChecker;
     *(clObjCollChecker **)&g_objCollChecker = collision;
     rival = new RIRival(participants, 1, course);
@@ -1768,9 +1758,9 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
     path = p;
     GetStartPosition(startSlot, &pos.x, &pos.y, &pos.z);
     if ((int)g_ccClass == 2) {
-        car = new RIRivalCar(&pos, RIGetCC(), 5);
+        car = new clCarObject(6, 0, pos.x, pos.z, GetCourseStartYaw(), RIGetCC(), 0, 0, 5, 0, 0);
     } else {
-        car = new RIRivalCar(&pos, RIGetCC(), -1);
+        car = new clCarObject(6, 0, pos.x, pos.z, GetCourseStartYaw(), RIGetCC(), 0, 0, -1, 0, 0);
     }
     CarObject_SetPosition(car, &pos);
     ItemEffectBus_OrMask(((KartDriver *)CarObject_GetRenderObj(car))->itemBus, 0x0080000000000000ULL);

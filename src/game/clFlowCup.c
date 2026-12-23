@@ -8,9 +8,9 @@ extern "C" const short g_figureCupLabelIds[8] = {7842, 7843, 7844, 7845, 7846, 7
 extern unsigned char g_allCupsComplete[1];
 /* clFlowCup extab bundle: generated from target assembly. */
 /*
- * clFlowCup_Draw   @ 0x801C7360 (0x3CC)
- * clFlowCup_Update @ 0x801C772C (0x11C8)
- * clFlowCup_Dtor   @ 0x801C88F4 (0x1C0)
+ * clFlowCup::Draw    @ 0x801C7360 (0x3CC)
+ * clFlowCup::Update  @ 0x801C772C (0x11C8)
+ * clFlowCup::~clFlowCup @ 0x801C88F4 (0x1C0)
  * clFlowCup_Init   @ 0x801C8AB4 (0x7D4)
  *
  * Keep fragment order equal to target extab/extabindex and .text order.
@@ -73,7 +73,7 @@ extern int isJapanese(void);
 extern CupIcon g_cupIconIds[];
 
 /* --- function index (1 fns, .text 0x801C7360..0x801C772C) ---
- * [  0] 0x801C7360 size:0x3CC   global clFlowCup_Draw
+ * [  0] 0x801C7360 size:0x3CC   global Draw__9clFlowCupFv
  */
 
 /* --- forward decls --- */
@@ -129,7 +129,7 @@ extern void SetSyncTarget(int);
 extern unsigned char PlayerData_HasReachedRound(void *data, int cc, int idx, int n);
 
 
-/* === clFlowCup_Update (C++) === */
+/* === clFlowCup::Update === */
 extern int CupTile_StateChange(clFlowCup *self, int idx, int mode);
 extern void *GetInputManager(void);
 extern void *InputMgr_GetPlayer(void *mgr, int idx);
@@ -156,7 +156,7 @@ const CupSide g_cupArrowPositions[8] = {
 extern short g_cupMusicIds[];
 
 /* --- function index (1 fns, .text 0x801C772C..0x801C88F4) ---
- * [  0] 0x801C772C size:0x11C8  global clFlowCup_Update
+ * [  0] 0x801C772C size:0x11C8  global Update__9clFlowCupFv
  */
 
 /* --- forward decls --- */
@@ -214,7 +214,7 @@ static inline void SetScale(Sprite *spr, float sx, float sy) {
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
 
 /* --- function index (1 fns, .text 0x801C88F4..0x801C8AB4) ---
- * [  0] 0x801C88F4 size:0x1C0   global clFlowCup_Dtor
+ * [  0] 0x801C88F4 size:0x1C0   global __dt__9clFlowCupFv
  */
 
 /* --- forward decls --- */

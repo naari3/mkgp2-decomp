@@ -180,7 +180,6 @@ extern void SpriteHandle_ResetAll(void);
 #include "game/types/SpriteHolder.h"
 
 extern "C" {
-extern void LObjList_Destroy(void *l, int flag);
 extern void KartDriver_Dtor(void *k, int flag);
 }
 
@@ -729,7 +728,7 @@ struct ResultKartSet {
     ~ResultKartSet() {
         int i;
         delete cam;
-        LObjList_Destroy(model, 1);
+        delete model;
         for (i = 0; i < 13; i++) delete karts[i];
     }
     clCamera *cam;

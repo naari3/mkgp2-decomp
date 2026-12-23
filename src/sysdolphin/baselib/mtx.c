@@ -25,8 +25,8 @@ double cos(double);
 #define EPSILON 0.0000000001f
 #define FLOAT_MIN (*__float_min)
 
-HSD_ObjAllocData HSD_Mtx_804C2310;
-HSD_ObjAllocData HSD_Mtx_804C233C;
+HSD_ObjAllocData vec_alloc_data;
+HSD_ObjAllocData mtx_alloc_data;
 
 /// Calculates the determinant of the top 3x3 section of a 3x4 matrix
 static inline f32 HSD_CalcDeterminantMatrix3x4(Mtx m)
@@ -212,7 +212,7 @@ void HSD_MtxGetTranslate(Mtx mat, Vec3* vec)
     vec->z = mat[2][3];
 }
 
-void HSD_MtxGetScale(Mtx arg0, Vec3* arg1)
+void HSD_MtxGetScale(Mtx m, Vec3* out)
 {
     Vec3 vec1;
     Vec3 vec2;
@@ -222,88 +222,88 @@ void HSD_MtxGetScale(Mtx arg0, Vec3* arg1)
     f32 inv;
     f64 scale;
 
-    vec1.x = arg0[0][0];
-    vec1.y = arg0[1][0];
-    vec1.z = arg0[2][0];
+    vec1.x = m[0][0];
+    vec1.y = m[1][0];
+    vec1.z = m[2][0];
     sq = VECSquareMag(&vec1);
     if (sq > EPSILON) {
         inv = sqrtf(1.0F / sq);
-        arg1->x = 1.0F / inv;
+        out->x = 1.0F / inv;
         VECScale(&vec1, &vec1, inv);
 
-        vec2.x = arg0[0][1];
-        vec2.y = arg0[1][1];
-        vec2.z = arg0[2][1];
+        vec2.x = m[0][1];
+        vec2.y = m[1][1];
+        vec2.z = m[2][1];
         VECScale(&vec1, &vec4, VECDotProduct(&vec1, &vec2));
         VECSubtract(&vec2, &vec4, &vec2);
         sq = VECSquareMag(&vec2);
         if (sq > EPSILON) {
             inv = sqrtf(1.0F / sq);
-            arg1->y = 1.0F / inv;
+            out->y = 1.0F / inv;
             VECScale(&vec2, &vec2, inv);
 
-            vec3.x = arg0[0][2];
-            vec3.y = arg0[1][2];
-            vec3.z = arg0[2][2];
+            vec3.x = m[0][2];
+            vec3.y = m[1][2];
+            vec3.z = m[2][2];
             VECScale(&vec2, &vec4, VECDotProduct(&vec2, &vec3));
             VECSubtract(&vec3, &vec4, &vec3);
             VECScale(&vec1, &vec4, VECDotProduct(&vec1, &vec3));
             VECSubtract(&vec3, &vec4, &vec3);
             sq = VECSquareMag(&vec3);
             if (sq > EPSILON) {
-                arg1->z = sqrtf(sq);
+                out->z = sqrtf(sq);
                 VECCrossProduct(&vec2, &vec3, &vec4);
                 if (VECDotProduct(&vec1, &vec4) < 0.0) {
                     scale = -1.0;
-                    arg1->x *= scale;
-                    arg1->y *= scale;
-                    arg1->z *= scale;
+                    out->x *= scale;
+                    out->y *= scale;
+                    out->z *= scale;
                 }
             } else {
-                arg1->z = 0.0F;
+                out->z = 0.0F;
             }
         } else {
-            arg1->y = 0.0F;
-            vec3.x = arg0[0][2];
-            vec3.y = arg0[1][2];
-            vec3.z = arg0[2][2];
+            out->y = 0.0F;
+            vec3.x = m[0][2];
+            vec3.y = m[1][2];
+            vec3.z = m[2][2];
             VECScale(&vec1, &vec4, VECDotProduct(&vec1, &vec3));
             VECSubtract(&vec3, &vec4, &vec3);
             sq = VECSquareMag(&vec3);
             if (sq > EPSILON) {
-                arg1->z = sqrtf(sq);
+                out->z = sqrtf(sq);
             } else {
-                arg1->z = 0.0F;
+                out->z = 0.0F;
             }
         }
     } else {
-        arg1->x = 0.0F;
-        vec2.x = arg0[0][1];
-        vec2.y = arg0[1][1];
-        vec2.z = arg0[2][1];
+        out->x = 0.0F;
+        vec2.x = m[0][1];
+        vec2.y = m[1][1];
+        vec2.z = m[2][1];
         sq = VECSquareMag(&vec2);
         if (sq > EPSILON) {
             inv = sqrtf(1.0F / sq);
-            arg1->y = 1.0F / inv;
+            out->y = 1.0F / inv;
             VECScale(&vec2, &vec2, inv);
 
-            vec3.x = arg0[0][2];
-            vec3.y = arg0[1][2];
-            vec3.z = arg0[2][2];
+            vec3.x = m[0][2];
+            vec3.y = m[1][2];
+            vec3.z = m[2][2];
             VECScale(&vec2, &vec4, VECDotProduct(&vec2, &vec3));
             VECSubtract(&vec3, &vec4, &vec3);
-            arg1->z = VECMag(&vec3);
+            out->z = VECMag(&vec3);
         } else {
-            arg1->y = 0.0F;
-            vec3.x = arg0[0][2];
-            vec3.y = arg0[1][2];
-            vec3.z = arg0[2][2];
-            arg1->z = VECMag(&vec3);
+            out->y = 0.0F;
+            vec3.x = m[0][2];
+            vec3.y = m[1][2];
+            vec3.z = m[2][2];
+            out->z = VECMag(&vec3);
         }
     }
 }
 
-void HSD_MkRotationMtx(Mtx arg0, Vec3* arg1)
+void HSD_MkRotationMtx(Mtx m, Vec3* rot)
 {
     f32 sinX;
     f32 cosX;
@@ -314,27 +314,27 @@ void HSD_MkRotationMtx(Mtx arg0, Vec3* arg1)
     f32 temp1;
     f32 temp2;
 
-    sinX = sin(arg1->x);
-    cosX = cos(arg1->x);
-    sinY = sin(arg1->y);
-    cosY = cos(arg1->y);
-    sinZ = sin(arg1->z);
-    cosZ = cos(arg1->z);
+    sinX = sin(rot->x);
+    cosX = cos(rot->x);
+    sinY = sin(rot->y);
+    cosY = cos(rot->y);
+    sinZ = sin(rot->z);
+    cosZ = cos(rot->z);
 
     temp1 = sinX * sinY;
-    arg0[0][0] = cosY * cosZ;
-    arg0[1][0] = cosY * sinZ;
-    arg0[2][0] = -sinY;
+    m[0][0] = cosY * cosZ;
+    m[1][0] = cosY * sinZ;
+    m[2][0] = -sinY;
     temp2 = cosX * sinY;
-    arg0[0][1] = (cosZ * temp1) - (cosX * sinZ);
-    arg0[1][1] = (sinZ * temp1) + (cosX * cosZ);
-    arg0[2][1] = sinX * cosY;
-    arg0[0][2] = (cosZ * temp2) + (sinX * sinZ);
-    arg0[1][2] = (sinZ * temp2) - (sinX * cosZ);
-    arg0[2][2] = cosX * cosY;
-    arg0[0][3] = 0;
-    arg0[1][3] = 0;
-    arg0[2][3] = 0;
+    m[0][1] = (cosZ * temp1) - (cosX * sinZ);
+    m[1][1] = (sinZ * temp1) + (cosX * cosZ);
+    m[2][1] = sinX * cosY;
+    m[0][2] = (cosZ * temp2) + (sinX * sinZ);
+    m[1][2] = (sinZ * temp2) - (sinX * cosZ);
+    m[2][2] = cosX * cosY;
+    m[0][3] = 0;
+    m[1][3] = 0;
+    m[2][3] = 0;
 }
 
 static inline f32 HSD_SafeInv(f32 x)
@@ -420,26 +420,26 @@ void HSD_MtxSRTQuat(Mtx m, Vec3* s, Quaternion* r, Vec3* t, Vec3* ps)
     m[2][3] = t->z;
 }
 
-void HSD_MtxScaledAdd(Mtx arg0, Mtx arg1, Mtx arg2, f32 arg3)
+void HSD_MtxScaledAdd(Mtx add, Mtx base, Mtx dst, f32 scale)
 {
-    f32* arr0 = (&arg0[0][0]);
-    f32* arr1 = (&arg1[0][0]);
-    f32* arr2 = (&arg2[0][0]);
+    f32* arr0 = (&add[0][0]);
+    f32* arr1 = (&base[0][0]);
+    f32* arr2 = (&dst[0][0]);
 
-    *arr2++ = *arr1++ + (arg3 * *arr0++);
-    *arr2++ = *arr1++ + (arg3 * *arr0++);
-    *arr2++ = *arr1++ + (arg3 * *arr0++);
-    *arr2++ = *arr1++ + (arg3 * *arr0++);
+    *arr2++ = *arr1++ + (scale * *arr0++);
+    *arr2++ = *arr1++ + (scale * *arr0++);
+    *arr2++ = *arr1++ + (scale * *arr0++);
+    *arr2++ = *arr1++ + (scale * *arr0++);
 
-    *arr2++ = *arr1++ + (arg3 * *arr0++);
-    *arr2++ = *arr1++ + (arg3 * *arr0++);
-    *arr2++ = *arr1++ + (arg3 * *arr0++);
-    *arr2++ = *arr1++ + (arg3 * *arr0++);
+    *arr2++ = *arr1++ + (scale * *arr0++);
+    *arr2++ = *arr1++ + (scale * *arr0++);
+    *arr2++ = *arr1++ + (scale * *arr0++);
+    *arr2++ = *arr1++ + (scale * *arr0++);
 
-    *arr2++ = *arr1++ + (arg3 * *arr0++);
-    *arr2++ = *arr1++ + (arg3 * *arr0++);
-    *arr2++ = *arr1++ + (arg3 * *arr0++);
-    *arr2++ = *arr1++ + (arg3 * *arr0++);
+    *arr2++ = *arr1++ + (scale * *arr0++);
+    *arr2++ = *arr1++ + (scale * *arr0++);
+    *arr2++ = *arr1++ + (scale * *arr0++);
+    *arr2++ = *arr1++ + (scale * *arr0++);
 }
 
 void HSD_VecPerpendicular(Vec3* v, Vec3* out)
@@ -473,17 +473,17 @@ void HSD_VecPerpendicular(Vec3* v, Vec3* out)
 
 void* HSD_VecAlloc(void)
 {
-    void* vec = HSD_ObjAlloc(&HSD_Mtx_804C2310);
+    void* vec = HSD_ObjAlloc(&vec_alloc_data);
 
     HSD_ASSERT(908, vec);
 
     return vec;
 }
 
-void HSD_VecFree(void* arg0)
+void HSD_VecFree(void* vec)
 {
-    if (arg0 != NULL) {
-        HSD_ObjFree(&HSD_Mtx_804C2310, arg0);
+    if (vec != NULL) {
+        HSD_ObjFree(&vec_alloc_data, vec);
     }
 }
 
@@ -491,21 +491,21 @@ void* HSD_MtxAlloc(void)
 {
     void* mtx;
 
-    mtx = HSD_ObjAlloc(&HSD_Mtx_804C233C);
+    mtx = HSD_ObjAlloc(&mtx_alloc_data);
     HSD_ASSERT(939, mtx);
     return mtx;
 }
 
-void HSD_MtxFree(void* arg0)
+void HSD_MtxFree(void* mtx)
 {
-    if (arg0 != NULL) {
-        HSD_ObjFree(&HSD_Mtx_804C233C, arg0);
+    if (mtx != NULL) {
+        HSD_ObjFree(&mtx_alloc_data, mtx);
     }
 }
 
 HSD_ObjAllocData* HSD_VecGetAllocData(void)
 {
-    return &HSD_Mtx_804C2310;
+    return &vec_alloc_data;
 }
 
 void HSD_VecInitAllocData(void)
@@ -515,7 +515,7 @@ void HSD_VecInitAllocData(void)
 
 HSD_ObjAllocData* HSD_MtxGetAllocData(void)
 {
-    return &HSD_Mtx_804C233C;
+    return &mtx_alloc_data;
 }
 
 void HSD_MtxInitAllocData(void)

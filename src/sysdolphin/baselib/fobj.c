@@ -348,7 +348,7 @@ u32 FObjLoadData(HSD_FObj* fobj)
 
 void FObjUpdateAnim(HSD_FObj* fobj, void* obj, HSD_ObjUpdateFunc obj_update)
 {
-    f32 phi_f0;
+    f32 value;
     HSD_ObjData fobjdata;
 
     if (obj_update == NULL) {
@@ -366,11 +366,11 @@ void FObjUpdateAnim(HSD_FObj* fobj, void* obj, HSD_ObjUpdateFunc obj_update)
             break;
         case HSD_A_OP_CON:
             if (fobj->time >= fobj->fterm) {
-                phi_f0 = fobj->p1;
+                value = fobj->p1;
             } else {
-                phi_f0 = fobj->p0;
+                value = fobj->p0;
             }
-            fobjdata.fv = phi_f0;
+            fobjdata.fv = value;
             break;
         case HSD_A_OP_LIN:
             if (fobj->flags & 0x20) {
@@ -410,11 +410,11 @@ void FObjUpdateAnim(HSD_FObj* fobj, void* obj, HSD_ObjUpdateFunc obj_update)
             break;
         case HSD_A_OP_CON:
             if (fobj->time >= fobj->fterm) {
-                phi_f0 = fobj->p1;
+                value = fobj->p1;
             } else {
-                phi_f0 = fobj->p0;
+                value = fobj->p0;
             }
-            fobjdata.fv = phi_f0;
+            fobjdata.fv = value;
             break;
         case HSD_A_OP_LIN:
         case HSD_A_OP_SPL0:

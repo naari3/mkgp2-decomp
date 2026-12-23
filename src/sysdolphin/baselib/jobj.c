@@ -1256,7 +1256,7 @@ void resolveIKJoint1(HSD_JObj* jobj)
 
     f32 alongInvLen;
     f32 xInvLen;
-    f32 var_f5;
+    f32 k;
     s32 flip;
     HSD_RObj* robj;
     Vec3 xAxis;
@@ -1274,7 +1274,7 @@ void resolveIKJoint1(HSD_JObj* jobj)
     joint2 = jobj_get_joint2(jobj->child);
     origin = HSD_JObj_803B94C4;
     scl = jobj->scl;
-    var_f5 = 1e-8F;
+    k = 1e-8F;
     if (scl != NULL) {
         scale = *scl;
     }
@@ -1312,7 +1312,7 @@ void resolveIKJoint1(HSD_JObj* jobj)
         VECSubtract(&effector->translate, &origin, &toEffector);
         distSq = VECDotProduct(&toEffector, &toEffector);
 
-        if (distSq > var_f5) {
+        if (distSq > k) {
             dir = toEffector;
             if (HSD_RObjGetGlobalPosition(jobj->robj, 3, &up)) {
                 VECSubtract(&up, &origin, &up);
@@ -1344,8 +1344,8 @@ void resolveIKJoint1(HSD_JObj* jobj)
             alongSq = (len1Sq - hSq) / distSq;
             alongInvLen = sqrtf(1.0F / (1e-10F + alongSq));
             along = alongSq * alongInvLen;
-            var_f5 = sqrtf(1.0F / (1e-10F + hSq));
-            height = hSq * var_f5;
+            k = sqrtf(1.0F / (1e-10F + hSq));
+            height = hSq * k;
         } else {
             along = 0.0F;
             height = len1;

@@ -11,7 +11,6 @@ extern "C" {
 #endif
 
 void LObjList_ApplyForCObj(void *);
-void LObjList_Destroy(struct SceneModel *list, int flag);
 
 #ifdef __cplusplus
 }

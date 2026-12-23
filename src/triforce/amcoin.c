@@ -18,10 +18,10 @@ char* AmCoin_GetCreditString(u32 slot) {
         s = &Coin.slot[slot];
         StrBuf[0] = 0;
         if (s->perCredit <= 1 || s->credit != 0) {
-            sprintf(StrBuf, lbl_806DC920, StrBuf, s->credit);
+            sprintf(StrBuf, kAmCoinFmtCredit, StrBuf, s->credit);
         }
         if (s->perCredit > 1 && (s->credit == 0 || s->coin != 0)) {
-            sprintf(StrBuf, lbl_806DC928, StrBuf, s->coin, s->perCredit);
+            sprintf(StrBuf, kAmCoinFmtCoinsPerCredit, StrBuf, s->coin, s->perCredit);
         }
         ret = StrBuf;
     }

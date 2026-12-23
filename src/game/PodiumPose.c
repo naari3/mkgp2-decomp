@@ -27,10 +27,7 @@ typedef float (*MtxPtr)[4];
 
 #include "game/types/clCamera.h"
 
-struct SceneModel {
-    char pad[0x28];
-    SceneModel(const char *res, int flags);
-};
+#include "game/types/LObjList.h"
 
 
 
@@ -112,8 +109,7 @@ extern void Object_ClearJObjFlagsAll(void *model, int flags);
 extern void clNormal3D_Exec(void *model);
 extern void clNormal3D_SetFlags(void *model, unsigned int set, unsigned int clear);
 extern void clNormal3D_SetAnimLoop(void *model, float b, int a, float c, float d, float e);
-extern void LObjList_ApplyForCObj(SceneModel *list);
-extern void LObjList_Destroy(SceneModel *list, int flag);
+extern void LObjList_ApplyForCObj(LObjList *list);
 extern void CObj_DebugVizPathFlush(clCamera *cam);
 extern void CObj_GetEyePosition(clCamera *cam, Vec3 *v);
 extern void CObj_GetInterest(clCamera *cam, Vec3 *v);
@@ -471,7 +467,7 @@ clCSPartsPlatform::clCSPartsPlatform(unsigned char setCam) {
     clNormal3D_SetFlags(stage, 0x40000000, 0);
     clNormal3D_SetAnimLoop(stage, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     cam = new clCamera("ceremony.dat");
-    lights = new SceneModel("ceremony.dat", 1);
+    lights = new LObjList("ceremony.dat", 1);
     if (setCam == 1) {
         Vec3 v;
         v.x = g_podiumCamEyeAt[0].x;
@@ -490,7 +486,7 @@ clCSPartsPlatform::~clCSPartsPlatform() {
 
     Object_DtorWithGXSync(stage, 1);
     delete cam;
-    LObjList_Destroy(lights, 1);
+    delete lights;
     for (i = 0; i < 6; i++) {
         if (chars[i]) {
             delete chars[i];

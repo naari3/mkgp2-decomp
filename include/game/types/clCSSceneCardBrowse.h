@@ -11,9 +11,27 @@ struct clCSSceneCardBrowse : clSceneInterface {
     virtual void Destroy();
     virtual void Update();
     virtual void Draw();
+    /* state: fade in, browse a page, slide to the next page, leave (sets
+     * the sync target), fade out. */
+    enum State {
+        STATE_FADE_IN = 0,
+        STATE_BROWSE = 1,
+        STATE_SLIDE = 2,
+        STATE_LEAVE = 8,
+        STATE_FADE_OUT = 9
+    };
+    /* page / nextPage, after the CardBrowse_Draw*Data function each draws. */
+    enum Page {
+        PAGE_BASIC = 0,
+        PAGE_ITEM = 1,
+        PAGE_GRANDPRIX = 2,
+        PAGE_VERSUS = 3,
+        PAGE_TIMEATTACK = 4,
+        PAGE_COUNT = 5
+    };
     unsigned char active; char pad9[3];
     int state; float timer;
-    int page;                /* 0 basic data, 1 items, 2 grand prix, 3 versus, 4 time attack */
+    int page;                /* Page */
     int nextPage;
     unsigned char stickHeld, toggleEnabled; char pad1e[2];
     PlayerData *player;

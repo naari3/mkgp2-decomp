@@ -194,7 +194,6 @@ extern unsigned int g_playerRenderObj;
 extern void *g_raceCamera;
 void ClRomTable_PurgeAll(void);
 void ItemObjectManager_Reset(void);
-void LObjList_Destroy(void *p, int flag);
 void Object_DtorWithGXSync(void *o, int flag);
 void SceneDrawList_Reset(void);
 void SetCourseScene3D(void *s);
@@ -2417,7 +2416,7 @@ extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag)
                     delete (VObj *)obj;
                     break;
                 case 3:
-                    LObjList_Destroy(obj, 1);
+                    delete (LObjList *)obj;
                     break;
                 default:
                     MemoryManager_TimedFree(obj);
@@ -3039,7 +3038,7 @@ void clCSPartsSales2::Update() {
                         delete this->objs[k];
                     }
                     if (this->lists[k] != 0) {
-                        LObjList_Destroy(this->lists[k], 1);
+                        delete (LObjList *)this->lists[k];
                     }
                     if (this->models[k] != 0) {
                         Object_DtorWithGXSync(this->models[k], 1);
@@ -3446,7 +3445,7 @@ clCSPartsSales2::~clCSPartsSales2() {
             delete this->objs[i];
         }
         if (this->lists[i] != 0) {
-            LObjList_Destroy(this->lists[i], 1);
+            delete (LObjList *)this->lists[i];
         }
         if (this->models[i] != 0) {
             Object_DtorWithGXSync(this->models[i], 1);

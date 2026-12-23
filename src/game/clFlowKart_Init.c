@@ -89,7 +89,7 @@ void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,void*,int); void 
 
 void KartMovement_ResetOnGoal(void*); void* KartDriver_Dtor(void*,short);
 
-void LObjList_Destroy(void*,int); void MemoryManager_TimedFree(void*); void ReleaseResource(int);
+void MemoryManager_TimedFree(void*); void ReleaseResource(int);
 }
 static inline InputState* input() { return SINGLETON_INSTANCE(g_pInputState); }
 static inline int indexed_value(const int* table, unsigned int index) { return table[index]; }
@@ -231,7 +231,7 @@ clFlowKart::~clFlowKart() {
     KartDriver_Dtor(drivers[0], 1);
     KartDriver_Dtor(drivers[1], 1);
     delete scene;
-    LObjList_Destroy(model, 1);
+    delete model;
     Sprite_Destroy(sprites[3], 1);
     Sprite_Destroy(sprites[4], 1);
     Sprite_Destroy(sprites[5], 1);

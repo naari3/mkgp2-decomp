@@ -172,7 +172,7 @@ void HSD_AObjInterpretAnim(HSD_AObj* aobj, void* obj,
 
 HSD_AObj* HSD_AObjLoadDesc(HSD_AObjDesc* aobjdesc)
 {
-    HSD_JObj* phi_r30;
+    HSD_JObj* obj;
     HSD_FObj* fobj;
     HSD_AObj* aobj;
     HSD_FObjDesc* fobjdesc;
@@ -188,17 +188,17 @@ HSD_AObj* HSD_AObjLoadDesc(HSD_AObjDesc* aobjdesc)
         HSD_AObjSetFObj(aobj, fobj);
         id = (HSD_IDKey) aobjdesc->obj_id;
         if (id != 0U) {
-            phi_r30 = HSD_IDGetDataFromTable(0, id, 0);
-            if (phi_r30 != NULL) {
-                ref_INC(phi_r30);
+            obj = HSD_IDGetDataFromTable(0, id, 0);
+            if (obj != NULL) {
+                ref_INC(obj);
             } else {
-                phi_r30 = HSD_JObjLoadJoint((HSD_Joint*) aobjdesc->obj_id);
+                obj = HSD_JObjLoadJoint((HSD_Joint*) aobjdesc->obj_id);
             }
             if (aobj != NULL) {
                 if (aobj->jobj != NULL) {
                     HSD_JObjUnref(aobj->jobj);
                 }
-                aobj->jobj = phi_r30;
+                aobj->jobj = obj;
             }
         }
         return aobj;
