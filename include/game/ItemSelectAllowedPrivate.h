@@ -19,18 +19,18 @@ static inline unsigned char IsSpecialItemRound(void) {
 }
 static inline int SelectRoundItem(const int (*table)[4][3], int cup, int round, int slot) {
     int item, replacement, c, r;
-    if (cup < 1 || cup > 8) return 0x3D;
-    if (round < 0 || round > 7) return 0x3D;
-    c = cup - 1;
+    if (cup < CUP_MR || cup > CUP_DN) return ITEM_MIDORI_KOURA;
+    if (round < 0 || round > 7) return ITEM_MIDORI_KOURA;
+    c = cup - CUP_MR;
     r = round;
     if (round >= 4) r = round - 4;
     item = table[c][r][slot];
     if (g_cardUse == 1) {
         PlayerData *player = &g_playerData;
         replacement = 0;
-        if (item == 0x39) replacement = 0x3A;
-        else if (item == 0x32) replacement = 0x33;
-        else if (item == 0x3D) replacement = 0x3F;
+        if (item == ITEM_TARAI) replacement = ITEM_GOLD_TARAI;
+        else if (item == ITEM_BANANA) replacement = ITEM_GOLD_BANANA;
+        else if (item == ITEM_MIDORI_KOURA) replacement = ITEM_GOLD_KOURA;
         if (replacement != 0 && PlayerData_HasItem(player, replacement, 0) == 1)
             item = replacement;
     }
