@@ -70,10 +70,7 @@ typedef struct HSD_MObj {
 
 #include "game/types/HSD_JObj.h"
 
-typedef struct HSD_CObj {
-    u8 pad00[0x54];
-    Mtx view_mtx; /* 0x54 */
-} HSD_CObj;
+#include "game/types/HSD_CObj.h"
 
 #define JOBJ_LIGHTING (1 << 7)
 #define JOBJ_SPECULAR (1 << 16)

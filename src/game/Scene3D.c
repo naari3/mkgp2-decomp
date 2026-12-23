@@ -13,13 +13,7 @@
 
 typedef float Matrix3x4[3][4];
 
-/* The fields of an HSD_CObj that Scene3D_SetWorldMatrix writes. */
-typedef struct CObjSDKCameraView {
-    unsigned char pad00[8];
-    unsigned int flags;
-    unsigned char pad0C[0x48];
-    float worldMatrix[3][4];
-} CObjSDKCameraView;
+#include "game/types/HSD_CObj.h"
 
 extern int HSD_CObjGetProjectionType(void *);
 extern float HSD_CObjGetAspect(void *);
@@ -154,12 +148,12 @@ int CObj_LoadIntoGX(Scene3DView *self, const void *value) {
 }
 
 int CObj_SetWorldMatrix(Scene3DView *self, const void *matrix) {
-    CObjSDKCameraView *camera;
+    HSD_CObj *camera;
     if (self->active == 0) return 0;
-    camera = (CObjSDKCameraView *)self->camera;
+    camera = (HSD_CObj *)self->camera;
     if (camera == 0) __assert("cobj.h", 0x1A2, "cobj");
     camera->flags |= 0x80000002;
-    PSMTXCopy(matrix, camera->worldMatrix);
+    PSMTXCopy(matrix, camera->view_mtx);
     return 1;
 }
 
@@ -296,18 +290,17 @@ int CObj_LinePath_Step(CObjLinePathView *self, const float *matrix,
 }
 #pragma pop
 
-typedef struct CObjSDKCameraView CObjSDKCameraView;
 typedef struct CObjCachedView {
     unsigned char pad00[4];
-    CObjSDKCameraView *camera;
+    HSD_CObj *camera;
     unsigned char pad08[0x20];
     unsigned int ready;
 } CObjCachedView;
 
 /* Both status callees copy three words into the second argument. */
-extern void HSD_CObjGetInterest(CObjSDKCameraView *, void *output);
-extern void HSD_CObjGetEyePosition(CObjSDKCameraView *, void *output);
-extern float *HSD_CObjGetInvViewingMtxPtr(CObjSDKCameraView *);
+extern void HSD_CObjGetInterest(HSD_CObj *, void *output);
+extern void HSD_CObjGetEyePosition(HSD_CObj *, void *output);
+extern float *HSD_CObjGetInvViewingMtxPtr(HSD_CObj *);
 
 int CObj_GetInterest(CObjCachedView *self, void *output) {
     if (self->ready == 0) return 0;
@@ -404,7 +397,7 @@ int HSD_CObjSetCurrent(HSDObj *);
 void clCamera::Render() { HSD_CObjEndCurrent(this); }
 void clCamera::DebugFlush() {
     HSD_LObjSetupInit(cobj);
-    Cull_BeginFrame((const float *)HSD_CObjGetViewingMtxPtr((CObjSDKCameraView *)cobj), projection);
+    Cull_BeginFrame((const float *)HSD_CObjGetViewingMtxPtr((HSD_CObj *)cobj), projection);
 }
 unsigned char clCamera::Ready() {
     if (archive == 0) return 0;
