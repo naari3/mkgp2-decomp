@@ -92,13 +92,7 @@ void HSD_TExpUnref(HSD_TExp* texp, u8 sel)
     }
 }
 
-/* This file has its own static copy of functions the header declares extern.
- * Metrowerks accepts that; for other compilers the copy gets a name of its own. */
-#ifndef __MWERKS__
-#define HSD_TExpFree HSD_TExpFree__texp
-#endif
-
-static inline void HSD_TExpFree(HSD_TExp* texp)
+void HSD_TExpFree(HSD_TExp* texp)
 {
     switch (HSD_TExpGetType(texp)) {
     case HSD_TE_TEV:

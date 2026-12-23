@@ -7,16 +7,6 @@
 #include <dolphin/gx.h>
 #include <dolphin/vi.h>
 
-/* This file has its own static copy of functions the header declares extern.
- * Metrowerks accepts that; for other compilers the copy gets a name of its own. */
-#ifndef __MWERKS__
-#define HSD_VIGetXFBDrawEnable HSD_VIGetXFBDrawEnable__video
-#define HSD_VIWaitXFBDrawEnable HSD_VIWaitXFBDrawEnable__video
-#define HSD_VIGXSetDrawDone HSD_VIGXSetDrawDone__video
-#define HSD_VISetXFBWaitDone HSD_VISetXFBWaitDone__video
-#define HSD_VIDrawDoneXFB HSD_VIDrawDoneXFB__video
-#endif
-
 HSD_VIInfo HSD_VIData;
 static u8 garbage[HSD_ANTIALIAS_GARBAGE_SIZE] ATTRIBUTE_ALIGN(32);
 
@@ -137,7 +127,7 @@ static int HSD_VIGetDrawDoneWaitingFlag(void)
 #pragma pop
 #endif
 
-static inline int HSD_VIGetXFBDrawEnable(void)
+int HSD_VIGetXFBDrawEnable(void)
 {
     bool intr;
     int idx = -1;
@@ -156,7 +146,7 @@ static inline int HSD_VIGetXFBDrawEnable(void)
     return idx;
 }
 
-static inline int HSD_VIWaitXFBDrawEnable(void)
+int HSD_VIWaitXFBDrawEnable(void)
 {
     int idx = -1;
 
@@ -234,7 +224,7 @@ void HSD_VICopyEFB2XFBPtr(HSD_VIStatus* vi, void* buffer, HSD_RenderPass rpass)
     GXPixModeSync();
 }
 
-static inline void HSD_VIGXSetDrawDone(int arg)
+void HSD_VIGXSetDrawDone(int arg)
 {
     while (HSD_VIGetDrawDoneWaitingFlag()) {
         GXWaitDrawDone();
@@ -244,7 +234,7 @@ static inline void HSD_VIGXSetDrawDone(int arg)
     GXDrawDone();
 }
 
-static inline void HSD_VISetXFBWaitDone(int idx)
+void HSD_VISetXFBWaitDone(int idx)
 {
     bool intr;
 
@@ -272,7 +262,7 @@ void HSD_VICopyXFBAsync(HSD_RenderPass rpass)
     HSD_VIGXSetDrawDone(idx);
 }
 
-static inline void HSD_VIDrawDoneXFB(int idx)
+void HSD_VIDrawDoneXFB(int idx)
 {
     bool intr;
 

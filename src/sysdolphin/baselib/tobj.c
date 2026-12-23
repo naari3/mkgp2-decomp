@@ -56,16 +56,8 @@ void HSD_TObjClearReflectionOffset(void)
     tobj_reflection_offset_v = tobj_reflection_offset_u = 0.0F;
 }
 
-/* This file has its own static copy of functions the header declares extern.
- * Metrowerks accepts that; for other compilers the copy gets a name of its own. */
-#ifndef __MWERKS__
-#define HSD_TObjAddAnim HSD_TObjAddAnim__tobj_anim
-#define HSD_TObjReqAnimByFlags HSD_TObjReqAnimByFlags__tobj_anim
-#endif
-
 #define FLT_EPSILON 1.00000001335e-10F
 
-#ifndef MUST_MATCH
 void HSD_TObjRemoveAnim(HSD_TObj* tobj)
 {
     if (tobj == NULL) {
@@ -75,9 +67,7 @@ void HSD_TObjRemoveAnim(HSD_TObj* tobj)
     HSD_AObjRemove(tobj->aobj);
     tobj->aobj = NULL;
 }
-#endif
 
-#ifndef MUST_MATCH
 void HSD_TObjRemoveAnimAll(HSD_TObj* tobj)
 {
     HSD_TObj* tp;
@@ -88,7 +78,6 @@ void HSD_TObjRemoveAnimAll(HSD_TObj* tobj)
         }
     }
 }
-#endif
 
 static HSD_TexAnim* lookupTextureAnim(s32 id, HSD_TexAnim* texanim)
 {
@@ -101,7 +90,7 @@ static HSD_TexAnim* lookupTextureAnim(s32 id, HSD_TexAnim* texanim)
     return NULL;
 }
 
-static inline void HSD_TObjAddAnim(HSD_TObj* tobj, HSD_TexAnim* texanim)
+void HSD_TObjAddAnim(HSD_TObj* tobj, HSD_TexAnim* texanim)
 {
     s32 i;
     HSD_TexAnim* ta;
@@ -147,7 +136,7 @@ void HSD_TObjAddAnimAll(HSD_TObj* tobj, HSD_TexAnim* texanim)
     }
 }
 
-static inline void HSD_TObjReqAnimByFlags(HSD_TObj* tobj, f32 startframe, u32 flags)
+void HSD_TObjReqAnimByFlags(HSD_TObj* tobj, f32 startframe, u32 flags)
 {
     if (tobj != NULL) {
         if (flags & TOBJ_ANIM) {
@@ -167,19 +156,15 @@ void HSD_TObjReqAnimAllByFlags(HSD_TObj* tobj, f32 startframe, u32 flags)
     }
 }
 
-#ifndef MUST_MATCH
 void HSD_TObjReqAnim(HSD_TObj* tobj, f32 startframe)
 {
     HSD_TObjReqAnimByFlags(tobj, startframe, TOBJ_ANIM);
 }
-#endif
 
-#ifndef MUST_MATCH
 void HSD_TObjReqAnimAll(HSD_TObj* tobj, f32 startframe)
 {
     HSD_TObjReqAnimAllByFlags(tobj, startframe, TOBJ_ANIM);
 }
-#endif
 
 #define FLT_EPSILON 1.00000001335e-10F
 
@@ -324,16 +309,7 @@ void TObjUpdateFunc(void* obj, enum_t type, HSD_ObjData* val)
 
 #define FLT_EPSILON 1.00000001335e-10F
 
-/* This file has its own static copy of functions the header declares extern.
- * Metrowerks accepts that; for other compilers the copy gets a name of its own. */
-#ifndef __MWERKS__
-#define HSD_TObjAnim HSD_TObjAnim__tobj_nm
-#define HSD_TObjRemove HSD_TObjRemove__tobj_nm
-#define HSD_TObjGetDefaultClass HSD_TObjGetDefaultClass__tobj_nm
-#define HSD_TObjTevFree HSD_TObjTevFree__tobj_nm
-#define HSD_TObjTevRemove HSD_TObjTevRemove__tobj_nm
-#endif
-static inline void HSD_TObjAnim(HSD_TObj* tobj)
+void HSD_TObjAnim(HSD_TObj* tobj)
 {
     if (tobj == NULL) {
         return;
@@ -1665,7 +1641,7 @@ u32 HSD_TexMap2Index(GXTexMapID mapid)
     return 0;
 }
 
-static inline void HSD_TObjRemove(HSD_TObj* tobj)
+void HSD_TObjRemove(HSD_TObj* tobj)
 {
     hsdDelete(tobj);
 }
@@ -1696,7 +1672,7 @@ void HSD_TObjSetDefaultClass(HSD_TObjInfo* info)
     default_class = info;
 }
 
-static inline HSD_TObjInfo* HSD_TObjGetDefaultClass(void)
+HSD_TObjInfo* HSD_TObjGetDefaultClass(void)
 {
     return default_class ? default_class : &hsdTObj;
 }
@@ -1723,12 +1699,10 @@ HSD_Tlut* HSD_TlutAlloc(void)
     return tlut;
 }
 
-#ifndef MUST_MATCH
 void HSD_TlutFree(HSD_Tlut* tlut)
 {
     hsdFreeMemPiece(tlut, sizeof(HSD_Tlut));
 }
-#endif
 
 void HSD_TlutRemove(HSD_Tlut* tlut)
 {
@@ -1745,21 +1719,17 @@ HSD_TObjTev* HSD_TObjTevAlloc(void)
     return tev;
 }
 
-#ifndef MUST_MATCH
 void HSD_TObjTevFree(HSD_TObjTev* tev)
 {
     hsdFreeMemPiece(tev, sizeof(HSD_TObjTev));
 }
-#endif
 
-#ifndef MUST_MATCH
 void HSD_TObjTevRemove(HSD_TObjTev* tev)
 {
     if (tev) {
         HSD_TObjTevFree(tev);
     }
 }
-#endif
 
 HSD_ImageDesc* HSD_ImageDescAlloc(void)
 {
@@ -1774,7 +1744,6 @@ void HSD_ImageDescFree(HSD_ImageDesc* idesc)
     hsdFreeMemPiece(idesc, sizeof(HSD_ImageDesc));
 }
 
-#ifndef MUST_MATCH
 void HSD_ImageDescCopyFromEFB(HSD_ImageDesc* idesc, u16 origx, u16 origy,
                               GXBool clear, bool sync)
 {
@@ -1794,25 +1763,11 @@ void HSD_ImageDescCopyFromEFB(HSD_ImageDesc* idesc, u16 origx, u16 origy,
         GXInvalidateTexAll();
     }
 }
-#endif
 
 #undef FLT_EPSILON
 #undef HSD_Panic
 
 #define FLT_EPSILON 1.00000001335e-10F
-
-#ifdef MUST_MATCH
-static inline void HSD_TObjTevFree(HSD_TObjTev* tev)
-{
-    hsdFreeMemPiece(tev, sizeof(HSD_TObjTev));
-}
-static inline void HSD_TObjTevRemove(HSD_TObjTev* tev)
-{
-    if (tev) {
-        HSD_TObjTevFree(tev);
-    }
-}
-#endif
 
 int TObjInit(HSD_Class* o)
 {
