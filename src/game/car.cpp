@@ -243,7 +243,7 @@ extern unsigned char IsRaceStarted(void);
 #include "game/ItemEffectBus.h"
 extern void ItemEffectBus_ClearByTable8(void *, int);
 extern void ItemEffectBus_RegisterBonkPosition(void *, float, float, float);
-extern void ItemEffectBus_SnapshotAndClearSpawnFlags(void *);
+extern void ItemEffectBus_SnapshotAndClearSpawnFlags(struct ItemEffectBus *);
 extern void ItemEffectDamp_TryArm(void *guard, float *vec, int mode, float accel, float scale, float k);
 extern void ItemEffectImpact_TryArm(void *guard, float *vec, float *mtx, int mode);
 extern void ItemEffect_BossGrab(void *guard, float *mtx, void *arg, int param);
@@ -272,8 +272,8 @@ extern unsigned char KartItem_Stub_Returns0(void *obj, float t);
 extern int KartMovement_GetCurrentItemId(void *driver);
 extern void KartMovement_PhysicsStep(void *, float, float, float, int);
 extern void KartMovement_RotateByYaw(void *mv, float yaw);
-extern void KartReaction_Front(void *);
-extern void KartReaction_Side(void *);
+extern void KartReaction_Front(KartDriver *);
+extern void KartReaction_Side(KartDriver *);
 extern void MediaBoard_PollCompletion(void *snd, float v);
 extern void MediaBoard_SendAndCheck(void *);
 #include "game/Mtx4x4_TransposeTo4x3.h"
@@ -283,7 +283,7 @@ extern void RankLog_OnPlayerDefeated(void *, int);
 extern void RenderObj_ItemStateMachine_Timed(void *, void *, float, float);
 extern void RenderObj_ToggleLapSegment(void *obj, int seg);
 #include "game/StrPcbDevice.h"
-extern void SetAnimSpin(void *);
+extern void SetAnimSpin(KartDriver *);
 extern unsigned char ShadowAreaMgr_QueryPoint(void *mgr, float x, float y, float z);
 extern unsigned char ShadowBillboard_IsRenderReady(void *billboard);
 extern void ShadowBillboard_SetHoldMode(void *bb, int mode);
@@ -324,7 +324,7 @@ extern void TornadoEffect_SetSteer(void *obj, float v);
 extern void TornadoEffect_SetModelMatrix(void *obj, float *m);
 extern void TornadoEffect_SetMatrixRow0_5c(void *obj, float x, float y, float z);
 extern void TornadoEffect_TriggerShadowArea(void *obj);
-extern void TornadoEffect_StartWarpTransit(void *);
+extern void TornadoEffect_StartWarpTransit(TornadoEffect *);
 extern void TornadoEffect_TriggerWheelScaleAnim(void *fx, float scale);
 extern void *WarpDashMgr_GetInstance(unsigned char id);
 extern void WarpZone_CalcExitPosition(void *mgr, int zone, float *ox, float *oy, float *oz, float *yaw, float x, float y, float z);
