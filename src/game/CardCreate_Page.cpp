@@ -995,6 +995,7 @@ void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, 
 unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw, unsigned char retry, unsigned char recover);
 }
 #pragma cplusplus off
+C_REGION_BEGIN
 
 /* FAKEMATCH: never called, the linker drops it. The card R/W status line
  * of the card pages has its pool slot right after CardRW_ErrorDisplay's
@@ -1003,7 +1004,6 @@ unsigned char CardRW_ErrorDisplay(TestPage *self, unsigned char draw, unsigned c
 void CardRwStatus_DrawUnlinked(TestPage *self, int a, int b, int c);
 
 /* ==== game/UI_PageDispatcher.c (0x800668fc) ==== */
-C_REGION_BEGIN
 int BackupMemoryInitialize_Page(TestPage *, int, int);
 int CabinetSetting_Page(TestPage *, int, int);
 int CameraTest_Page(TestPage *, int, int);

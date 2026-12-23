@@ -891,12 +891,7 @@ extern void Vec3_Subtract(const RRVec3 *a, const RRVec3 *b, RRVec3 *out);
 extern void *WarpDashMgr_GetInstance(int create);
 extern int WarpZone_FindContaining(void *mgr, float x, float y, float z);
 
-/* --- extern decls: sda21-referenced data --- */
-extern float g_rivalAiSteerGain;
-extern float g_rivalAiSteerDeadzone;
-extern float g_rivalAiSpeedBase;
-extern float g_rivalAiSpeedRange;
-extern float g_rivalAiSteerFull;
+/* The g_rivalAi* tuning floats are defined above (C++ linkage). */
 
 /* --- function index (1 fns, .text 0x80135B7C..0x80135EFC) ---
  * [  0] 0x80135B7C size:0x380   global Update__7RIRivalFv
@@ -1821,4 +1816,6 @@ extern "C++" RRPathFollower::RRPathFollower(const RRVec3 *pos) {
     endDist = 0.0f;
     Update(pos);
 }
+#ifdef __MWERKS__
 } /* extern "C" */
+#endif
