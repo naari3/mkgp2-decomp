@@ -195,7 +195,7 @@ inline LandingGrid::LandingGrid(const char *m0, const char *m1, const Vec *pos, 
 extern "C" {
 extern void *g_raceCamera;
 extern VObj *g_itemBoxManager;
-extern VObj *g_screenEffect;
+#include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
 void WeatherSystem_Dtor(VObj *w, int del);
 void SetPlayerCarObject(void *car);
@@ -642,7 +642,6 @@ extern "C" {
 extern unsigned char g_raceEnded, g_lakituStartAnimDone;
 extern float g_raceTimeRemaining;
 extern WeatherSystem *g_weatherSystem;
-extern VObj *g_screenEffect;
 extern const float g_jumpDistanceHudPos[14];
 void *GetRaceContextPtr();
 
@@ -882,7 +881,6 @@ struct TransitionEffect;
 struct ItemBoxManager;
 
 extern "C" {
-extern VObj *g_screenEffect;
 extern VObj *g_itemBoxManager;
 #include "game/TransparentDraw.h"
 void CObj_DebugVizPathFlush(clCamera *scene);
@@ -898,7 +896,7 @@ static inline clDrawManager *GetDrawMan() {
     return SINGLETON_INSTANCE(g_drawManager);
 }
 
-static inline VObj *GetTransition() {
+static inline clScreenEffect *GetTransition() {
     return SINGLETON_INSTANCE(g_screenEffect);
 }
 

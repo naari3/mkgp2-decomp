@@ -51,7 +51,7 @@ typedef clInputInterface InputPlayer;
 extern "C" {
 #include "game/types/clDrawManager.h"
 extern VObj *g_itemBoxManager;
-extern VObj *g_screenEffect;
+#include "game/types/clScreenEffect.h"
 extern unsigned char g_raceEnded, g_lakituStartAnimDone, g_autoAccelerate;
 extern unsigned char g_coinChallengeBonusPending[8];
 extern float g_raceTimeRemaining;

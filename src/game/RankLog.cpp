@@ -5,6 +5,7 @@
  * (unused) and a display slot that must be the local player's.
  *
  * -inline deferred: the functions are defined in reverse address order. */
+#include "game/mapeffect/clItemboxCheck.h"
 #include "game/types/size_t.h"
 
 void operator delete(void *) throw();
@@ -262,8 +263,6 @@ static TargetCup sBattleTargets[8] = {
 };
 /* The title names: their file names are literals, right after the speed
  * table, ahead of the title table and of the functions' data. */
-extern "C" {
-}
 TitleName g_titleNames[38] = {
     { (char *)"ルーキー", (char *)"Rookie" },
     { (char *)"アタッカー", (char *)"Attacker" },
@@ -478,7 +477,6 @@ static inline int CupSlot(int cup)
 
 
 extern int g_coinsCollectedBySlot[4];
-extern int *clItemboxCheck_Get(void);
 extern int GetCoinMilage(PlayerData *p);
 extern signed char PlayerData_GetStreak(PlayerData *p);
 
@@ -558,7 +556,6 @@ extern float KartItem_GetMaxSpeedWithBonus(void *car);
 extern float KartMovement_GetVelocityMagnitude(KartDriver *obj);
 extern void *ZoneTable_Get(void);
 extern int ZoneTable_FindContaining(void *zones, Vec *pos);
-extern int clItemboxCheck_FindWithinRadiusXZ(void *zones, Vec *pos);
 
 
 }

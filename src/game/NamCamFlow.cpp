@@ -350,7 +350,10 @@ void clEzNamCamDebug::Draw() {
 
 void clEzNamCamDebug::Update() {}
 
-#pragma auto_inline off
+/* The two sprite requests are written out member by member: with them the
+ * function has 31 statements, one more than automatic inlining takes, so
+ * NamCamFlow::Draw calls it as the target does (docs/thread_tips.md, the 30
+ * statement rule). */
 extern "C" void NamCam_DrawPrompt(NamCamFlow *self) {
     ResCtrl rc;
     if (self->camera == 1) {
@@ -359,7 +362,10 @@ extern "C" void NamCam_DrawPrompt(NamCamFlow *self) {
         int resource = 0x1A8;
         if (!japanese) resource = 0x50E;
         rc.resId = resource;
-        rc.Show(kNamCamConfirm[0], kNamCamConfirm[1], lbl_806DA590);
+        rc.flag = 1;
+        rc.x = kNamCamConfirm[0];
+        rc.y = kNamCamConfirm[1];
+        rc.z = lbl_806DA590;
         SpriteHandle_DrawOnce(&rc, 1);
     }
     if (self->camera == 0) {
@@ -368,14 +374,16 @@ extern "C" void NamCam_DrawPrompt(NamCamFlow *self) {
         int resource = 0x1A7;
         if (!japanese) resource = 0x50D;
         rc.resId = resource;
-        rc.Show(lbl_806DA588, lbl_806DA594, lbl_806DA590);
+        rc.flag = 1;
+        rc.x = lbl_806DA588;
+        rc.y = lbl_806DA594;
+        rc.z = lbl_806DA590;
         SpriteHandle_DrawOnce(&rc, 1);
     } else if (self->timer <= lbl_806DA854) {
         TextRenderer_Draw(TextRenderer_GetInstance(), self->text + 1, 1);
         TextRenderer_Draw(TextRenderer_GetInstance(), self->text + 2, 1);
     }
 }
-#pragma auto_inline reset
 
 /* The body uses the plain view through a cast of this (a local alias
  * moves the first mr below the first load). */

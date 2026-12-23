@@ -32,7 +32,7 @@ extern void HudManager_dtor(void *, int);
 /* --- extern decls: sda21-referenced data --- */
 #include "game/clGame.h"
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
-extern unsigned int g_screenEffect;
+#include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
 extern unsigned int g_itemBoxManager;
 
@@ -509,7 +509,7 @@ int clCGameWC::Update()
     HudManager_SetSpeedPercent(hud, 100.0f * CarObject_CalcSpeedRatio(((CarObject *)car)));
     HudManager_SetKartSpeed(hud, KartItem_GetCurrentSpeedWithBonus(((CarObject *)car)));
     HUD_FrameUpdate(hud);
-    TransitionEffect_Tick(SINGLETON_INSTANCE(*(void **)&g_screenEffect));
+    TransitionEffect_Tick(SINGLETON_INSTANCE(g_screenEffect));
     if (x41) {
         if (x44 == 0) {
             int t;
@@ -567,14 +567,14 @@ void clCGameWC::Draw()
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
             CourseEnvironment_RenderSubsystemPass4_Timed(environment);
-            TransitionEffect_RenderPass(SINGLETON_INSTANCE(*(void **)&g_screenEffect), 2);
-            TransitionEffect_RenderPass(SINGLETON_INSTANCE(*(void **)&g_screenEffect), 4);
+            TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
+            TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
             HudManager_DrawMasked(hud, g_hudPartMask14 | g_hudPartMask6);
             scene->Render();
         }
         HudManager_DrawMasked(hud, g_hudPartMask16);
         HudManager_DrawAll(hud);
-        TransitionEffect_RenderPass(SINGLETON_INSTANCE(*(void **)&g_screenEffect), 1);
+        TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
         HSD_StateInvalidate(0x7f);
     }
 }
@@ -606,7 +606,7 @@ clCGameWC::~clCGameWC()
         delete (RCVirtual *)g_itemBoxManager;
         g_itemBoxManager = 0;
         SceneDrawList_Reset();
-        delete (RCVirtual *)g_screenEffect;
+        delete g_screenEffect;
         g_screenEffect = 0;
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();

@@ -93,7 +93,7 @@ void clDrawMan_SetMaxClipZ(void *dm, float z);
 void clItemBoxManager_Draw(void *m);
 void HudManager_DrawMasked(void *hud, unsigned int mask);
 void HudManager_DrawAll(void *hud);
-extern VObj *g_screenEffect;
+#include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
 extern VObj *g_itemBoxManager;
 extern void Vec3c_Dtor();
@@ -108,7 +108,6 @@ extern void *__vt__9clCGameDK[];
 extern void HUD_Init();
 extern void WeatherSystem_Init();
 extern void __construct_array();
-extern void __ct__10clNormal3DFPCcUc();
 extern unsigned int ResCtrl_Init[];
 extern void *__vt__15clCGameCoinBase[];
 extern void *__vt__13clCGameDKCoin[];
