@@ -73,11 +73,6 @@ extern "C" void ChallengeResultHud_Update(struct HudResSet *set);
 #else
 void ChallengeResultHud_Update(struct HudResSet *o);
 #endif
-#ifdef NON_MATCHING
-extern "C" struct HudResSet *HudResSet_ctor(struct HudResSet *set, int coins, int param, int ly);
-#else
-void HudResSet_ctor(void);
-#endif
 void clCSResultGP_DrawModels(class clCSResultGP *self);
 void clCSResultGP_Load(void);
 
