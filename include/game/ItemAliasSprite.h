@@ -16,6 +16,7 @@ struct ItemAliasSprite {
     ItemAliasSprite(int style, int layer);
     ~ItemAliasSprite();
     void Draw();
+    void SetItem(int item);
 };
 extern "C" {
 void SpriteLayer_SetResource(int,int);
