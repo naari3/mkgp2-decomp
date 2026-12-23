@@ -46,11 +46,9 @@ double cos(double);
 double sin(double);
 #include "game/clGame.h"
 float (*CObj_GetProjMatrix_Cached(void *))[4];
-void Object_SetJObjPositionXYZ(void *, float, float, float);
-void Object_SetJObjScaleXYZ(void *, float, float, float);
+#include "game/clNormal3D.h"
 void Object_SetColorRGBA(void *, int, float, float, float, float);
 void JObjTree_TranslateAndMul(void *, float, float, int);
-void Object_RenderJObjTree(void *, int);
 GXTexObj *BackupBuffer_InitAsTexture();
 }
 #include "game/types/TransitionTextureVertex.h"
