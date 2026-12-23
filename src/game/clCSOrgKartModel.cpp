@@ -1,5 +1,5 @@
 /*
- * 0x8021A7C8..0x8021B568: clCSOrgKartModel, the kart + driver model shown
+ * 0x8021A430..0x8021B568: clCSOrgKartModel, the kart + driver model shown
  * on the result / course select screens (vtable __vt__16clCSOrgKartModel, base
  * __vt__18clCSModelInterface). One TU, built with -inline deferred and -RTTI on, so the
  * functions are written in reverse address order (ctor, dtor, Update, Draw).
@@ -34,6 +34,13 @@ void PreviewLight_Deactivate(void *l);
 void PreviewLight_Release(void);
 void PreviewLight_Acquire(void);
 void Object_RenderJObjTree(clNormal3D *n, int mask);
+void Object_SetColorAlphaOnly(clNormal3D *obj, float a, int mode);
+void Object_SetColorRGBA(clNormal3D *obj, int mode, float r, float g, float b, float a);
+void Object_SetJObjRotationX(clNormal3D *obj, float v);
+void Object_SetJObjRotationY(clNormal3D *obj, float v);
+void Object_SetJObjRotationZ(clNormal3D *obj, float v);
+void Object_SetJObjScaleXYZ(clNormal3D *obj, float x, float y, float z);
+void Object_SetJObjPositionXYZ(clNormal3D *obj, float x, float y, float z);
 void Object_SetAnimBinding(clNormal3D *n, void *anim, int a);
 void Object_DriveAnimMatrix(clNormal3D *n);
 void clNormal3D_Exec(clNormal3D *n);
@@ -256,4 +263,77 @@ void clCSOrgKartModel::Draw() {
 extern "C" void clCSOrgKartModel_SetViewOffset(clCSOrgKartModel *m, float x, float y) {
     m->viewX = x;
     m->viewY = y;
+}
+
+/* ---- was ObjGroup.c (0x8021A430..0x8021A7BC): the setters that apply a
+ * colour or a transform to every model of the kart (kart and tires, then
+ * the driver pair, then the pony). Emitted first, so written last. ---- */
+extern "C" void ObjGroup_SetPos(clCSOrgKartModel *g, float x, float y, float z) {
+    if (g->kart != 0) {
+        Object_SetJObjPositionXYZ(g->kart, x, y, z);
+        Object_SetJObjPositionXYZ(g->tires, x, y, z);
+        if (g->driver != 0) {
+            Object_SetJObjPositionXYZ(g->driver, x, y, z);
+            Object_SetJObjPositionXYZ(g->driverAnim, x, y, z);
+        }
+    }
+}
+
+extern "C" void ObjGroup_SetScale(clCSOrgKartModel *g, float x, float y, float z) {
+    if (g->kart != 0) {
+        Object_SetJObjScaleXYZ(g->kart, x, y, z);
+        Object_SetJObjScaleXYZ(g->tires, x, y, z);
+        if (g->driver != 0) {
+            Object_SetJObjScaleXYZ(g->driver, x, y, z);
+            Object_SetJObjScaleXYZ(g->driverAnim, x, y, z);
+            if (g->pony != 0) {
+                Object_SetJObjScaleXYZ(g->pony, x, y, z);
+            }
+        }
+    }
+}
+
+extern "C" void ObjGroup_SetRotation(clCSOrgKartModel *g, float x, float y, float z) {
+    if (g->kart != 0) {
+        Object_SetJObjRotationX(g->kart, x);
+        Object_SetJObjRotationY(g->kart, y);
+        Object_SetJObjRotationZ(g->kart, z);
+        Object_SetJObjRotationX(g->tires, x);
+        Object_SetJObjRotationY(g->tires, y);
+        Object_SetJObjRotationZ(g->tires, z);
+        if (g->driver != 0) {
+            Object_SetJObjRotationX(g->driver, x);
+            Object_SetJObjRotationY(g->driver, y);
+            Object_SetJObjRotationZ(g->driver, z);
+            Object_SetJObjRotationX(g->driverAnim, x);
+            Object_SetJObjRotationY(g->driverAnim, y);
+            Object_SetJObjRotationZ(g->driverAnim, z);
+        }
+    }
+}
+
+extern "C" void ObjGroup_SetColor(clCSOrgKartModel *g, float r, float gr, float b, float a) {
+    if (g->kart != 0) {
+        Object_SetColorRGBA(g->kart, 0, r, gr, b, a);
+        Object_SetColorRGBA(g->tires, 0, r, gr, b, a);
+        if (g->driver != 0) {
+            Object_SetColorRGBA(g->driver, 0, r, gr, b, a);
+            if (g->pony != 0) {
+                Object_SetColorRGBA(g->pony, 0, r, gr, b, a);
+            }
+        }
+    }
+}
+
+extern "C" void ObjGroup_SetAlpha(clCSOrgKartModel *g, float a) {
+    if (g->kart != 0) {
+        Object_SetColorAlphaOnly(g->kart, a, 0);
+        Object_SetColorAlphaOnly(g->tires, a, 0);
+        if (g->driver != 0) {
+            Object_SetColorAlphaOnly(g->driver, a, 0);
+            if (g->pony != 0) {
+                Object_SetColorAlphaOnly(g->pony, a, 0);
+            }
+        }
+    }
 }
