@@ -697,7 +697,7 @@ signed char AIItemSlot_GetItemUse(int slot);
 void *GetRaceContextPtr(void);
 void ItemObjectManager_PerFrameUpdate(void *ctx);
 void RankingMgr_UpdatePositions(void *ai);
-void CollisionMgr_Update(void *coll);
+#include "game/clObjCollChecker.h"
 long long OSGetTime(void);
 float CalcSoundDirection(void *render, void *path, float *steer, int pathSlot);
 unsigned char IsRaceStarted(void);

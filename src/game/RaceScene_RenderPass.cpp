@@ -245,7 +245,7 @@ int GetCoinMilage(PlayerData *playerData);
 void CoinJumpFlasher_Toggle(void *car);
 void RankingMgr_UpdatePositions(void *ai);
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
-void CollisionMgr_Update(void *coll);
+#include "game/clObjCollChecker.h"
 unsigned char LakituStart_UpdateCountdown(void *lakitu);
 #include "game/JyugemuFlag.h"
 void Jyugemu_ReverseFlag_Tick(void *flag);
@@ -299,7 +299,6 @@ void CourseEnvironment_RenderObjects_Timed(void *p);
 void Subsystem36c_DispatchPass2_Timed(void *p);
 void Subsystem36c_DispatchPass4_Timed(void *p);
 void AISystem_RenderAll(void *p, int flag);
-void CollisionMgr_Render(void *p);
 void SoundDirection_DebugDraw(void);
 void DrawEffect_TickAndCull(void);
 void clItemBoxManager_Draw(void *mgr);
@@ -310,7 +309,6 @@ void HSD_StateInvalidate(int mask);
 extern Deletable *g_courseData;
 
 void AI_SystemDtor(void *p, int flag);
-void CollisionMgr_dtor(void *p, int flag);
 void ItemSelect_Dtor(void *p, int flag);
 void HitMessageOverlay_Destroy(void);
 void HudManager_dtor(void *p, int flag);

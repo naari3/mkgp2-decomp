@@ -49,7 +49,7 @@ void Jyugemu_ReverseFlag_Render(void *p);
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
 void AISystem_RenderAll(void *p, int flag);
-void CollisionMgr_Render(void *p);
+#include "game/clObjCollChecker.h"
 void SoundDirection_DebugDraw(void);
 void DrawEffect_TickAndCull(void);
 #include "game/CoinSystem.h"
