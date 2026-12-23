@@ -6539,6 +6539,40 @@ Things worth reusing:
   function is put on the export list, one where it is taken off, and one
   where it is generated at once showed all of the above in a minute.
 
+## ChoicePanelInline.h with literals: ChoicePanel_Draw falls under the inline limit (12-23)
+
+Lane 1 saw that the units above 0x801D0000 that include the panel open
+their .sdata2 with 640 480 320 240 1.0 / 244 450 400, the order in which
+ChoicePanel_Draw reads lbl_806D87CC.. today, so the header's constants were
+literals. Writing them as literals (26 labels, values from the image:
+12, 0, 640, 480, 320, 240, 1, 130, 244, 450, 400, 15, 255, 346, 454, 193,
+10, 213, 426, 0.0165, 128, 3.141592, 0.8, "", 250, -3) is mechanical, but:
+
+- The estimate of ChoicePanel_Draw drops from 515 to 494
+  (`python3 -I tools/inltrace.py game/resultscene/resultscene_nm1
+  'INLCHK.*<- ChoicePanel_Draw'`): a literal is one node, a named object two.
+  At 512 or less clCSPartsGetTitle::Draw expands it (708 bytes instead of
+  276) and every other unit's caller would too. The constructor (514) and
+  the destructor (513) stay calls. tools/own_pool.py reports this as "rename
+  key @1172 (extab) has no function to follow".
+- What moves the estimate, measured: reading the four part sprites through
+  an inline accessor of the holder (`void *get() const { return s; }`, what
+  std::auto_ptr's get or operator-> would cost) is +4 each, 510 in all;
+  typed vector iterators in place of the `void **` casts are -6 (a pointer
+  cast is a node). So the natural form (literals, auto_ptr access, typed
+  iterators) is at 504, nine short, and the form in the tree only passes
+  because of its casts and named constants. The missing nodes are in
+  inline members we do not have (ResCtrl's SetSize / Show / SetColor are
+  themselves guesses that were sized to pass the limit, see "Inline size
+  limit" above). Nothing in the image says which.
+- Not done: inventing setters to reach 513. If a later finding fixes
+  ResCtrl's real inline members (another unit where the same members decide
+  an inlining), redo this: the rewrite is /tmp-free, 26 replacements in
+  include/game/ChoicePanelInline.h, then own_pool.py for resultscene_nm1
+  (pool 0x806D87C4..0x806D8858 in src/game/autodata/sdata2_806D8798.c) and
+  the pools of the eight other users in one landing, because the weak
+  copies put the literals into every user's pool.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
