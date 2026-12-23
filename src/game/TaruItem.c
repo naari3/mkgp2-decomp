@@ -13,23 +13,6 @@
  * dependent), spins, steers its yaw towards the velocity, bounces off walls
  * and, on landing, tilts with the ground and veers down steep slopes. */
 
-typedef struct TaruItem {
-    unsigned char pad000[0x28];
-    signed char visible;    /* 0x028 */
-    unsigned char pad029[0x3];
-    float alpha;            /* 0x02C */
-    unsigned char pad030[0xA0 - 0x30];
-    Vec pos;                /* 0x0A0 */
-    float spin;             /* 0x0AC */
-    float yaw;              /* 0x0B0 */
-    float pitch;            /* 0x0B4 */
-    Vec vel;                /* 0x0B8 */
-    unsigned char pad0C4[0xC8 - 0xC4];
-    signed char state;      /* 0x0C8 */
-    signed char subState;   /* 0x0C9 */
-    unsigned char pad0CA;
-    signed char hitType;    /* 0x0CB */
-} TaruItem;
 
 typedef struct TaruTimers {
     unsigned int pad00;
@@ -48,7 +31,7 @@ extern int Item_CheckWallCollision(void *, void *, int mode);
 extern void Item_BounceOffWall(float restitution, float c, void *, Vec normal, int a, int b);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void Item_BounceOffWall_ByValue(float restitution, float c, TaruItem *self, Vec normal, int a, int b) { Item_BounceOffWall(restitution, c, self, &normal, a, b); }
+static inline void Item_BounceOffWall_ByValue(float restitution, float c, ItemObject *self, Vec normal, int a, int b) { Item_BounceOffWall(restitution, c, self, &normal, a, b); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
 extern int Item_AdvanceFallingDrop(void *, float gravity, int *landed, float *groundY);
@@ -140,50 +123,50 @@ static void TaruItem_ReboundHit(ItemObject *item, TaruState *state)
     }
 }
 
-void TaruItem_OnGroundDriftTick_25(TaruItem *self, TaruTimers *timers)
+void TaruItem_OnGroundDriftTick_25(ItemObject *self, TaruTimers *timers)
 {
     Vec normal;
     int landed;
     float groundY;
 
-    switch (self->subState) {
+    switch (self->step) {
     case 0:
-        if (self->hitType != 5) {
+        if (self->mode != 5) {
             timers->linger = 10;
         } else {
             timers->linger = 0;
         }
-        self->subState++;
+        self->step++;
     case 1:
         break;
     }
 
     if (timers->linger == 0) {
-        self->alpha -= 0.05f;
-        if (self->alpha < 0.0f) {
-            self->visible = 0;
+        self->sprite.alpha -= 0.05f;
+        if (self->sprite.alpha < 0.0f) {
+            self->sprite.animated = 0;
             self->state = 3;
-            self->subState = 0;
+            self->step = 0;
             return;
         }
     }
 
-    self->vel.y += -0.2f;
+    self->velocity.y += -0.2f;
     Item_AccelClampVelocity(self, g_ccClass == 0 ? 12.0f : 17.0f, g_ccClass == 0 ? 1.0f : 2.0f);
-    self->spin = BuildOrientationFromYaw(0.26179934f + self->spin);
-    self->yaw = AngleStepTowards_Shortest(self->yaw, Vec3_ToYaw(&self->vel), 0.17453289f);
+    self->rotation.x = BuildOrientationFromYaw(0.26179934f + self->rotation.x);
+    self->rotation.y = AngleStepTowards_Shortest(self->rotation.y, Vec3_ToYaw(&self->velocity), 0.17453289f);
     Item_DecayVelocityScalar(self, 5.0f);
     if (Item_CheckWallCollision(self, &normal, 0)) {
         Item_BounceOffWall(0.8f, 0.0f, self, normal, 0, 0);
     }
     if (Item_AdvanceFallingDrop(self, 1.6f, &landed, &groundY) && landed != 0) {
-        self->vel.y *= -0.2f;
-        self->pitch = Item_ProbeLateralGroundPitch(self->pos, self->yaw, 5.0f, self->pos.y - groundY);
-        if (0.26179934f < FAbs_FloatAsDouble(self->pitch)) {
-            if (0.0f < self->pitch) {
-                Vec2_RotateY(&self->vel, &self->vel, 0.1f * -(self->pitch - 0.26179934f));
+        self->velocity.y *= -0.2f;
+        self->rotation.z = Item_ProbeLateralGroundPitch(self->position, self->rotation.y, 5.0f, self->position.y - groundY);
+        if (0.26179934f < FAbs_FloatAsDouble(self->rotation.z)) {
+            if (0.0f < self->rotation.z) {
+                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(self->rotation.z - 0.26179934f));
             } else {
-                Vec2_RotateY(&self->vel, &self->vel, 0.1f * -(0.26179934f + self->pitch));
+                Vec2_RotateY(&self->velocity, &self->velocity, 0.1f * -(0.26179934f + self->rotation.z));
             }
         }
     }
