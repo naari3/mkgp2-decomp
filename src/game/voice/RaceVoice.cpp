@@ -17,9 +17,10 @@ static float g_voiceGoalLines[128] = { -201.18f, -213.533f, 183.614f, -230.03398
 #include "game/types/VoiceItemMap.h"
 static VoiceItemMap g_voiceItemMap[110] = { { 1, 267, -1 }, { 2, 267, -1 }, { 3, 268, -1 }, { 4, 270, -1 }, { 5, 270, -1 }, { 6, 265, -1 }, { 7, 271, -1 }, { 8, 264, -1 }, { 9, 266, -1 }, { 10, 269, -1 }, { 43, 185, 281 }, { 45, 186, 282 }, { 46, 202, -1 }, { 47, 203, -1 }, { 48, 205, -1 }, { 49, 204, -1 }, { 50, 239, -1 }, { 51, 263, -1 }, { 52, 248, -1 }, { 53, 196, -1 }, { 54, 197, 289 }, { 55, 224, -1 }, { 56, 225, -1 }, { 57, 184, -1 }, { 58, 212, -1 }, { 59, 250, -1 }, { 60, 193, 286 }, { 61, 213, -1 }, { 62, 215, -1 }, { 63, 238, -1 }, { 64, 243, 300 }, { 65, 226, -1 }, { 67, 253, -1 }, { 68, 253, -1 }, { 70, 240, 298 }, { 71, 229, -1 }, { 72, 255, -1 }, { 73, 198, -1 }, { 74, 241, 299 }, { 75, 241, 299 }, { 76, 251, -1 }, { 77, 201, -1 }, { 78, 214, -1 }, { 79, 214, -1 }, { 80, 237, -1 }, { 81, 252, -1 }, { 85, 195, 288 }, { 86, 256, -1 }, { 87, 256, -1 }, { 88, 254, -1 }, { 89, 199, 290 }, { 91, 189, 285 }, { 92, 188, 284 }, { 93, 187, 283 }, { 94, 194, 287 }, { 95, 228, -1 }, { 96, 228, -1 }, { 97, 257, -1 }, { 98, 257, -1 }, { 101, 243, 300 }, { 102, 254, -1 }, { 103, 252, -1 }, { 104, 258, -1 }, { 105, 242, -1 }, { 106, 233, -1 }, { 108, 196, -1 }, { 109, 197, 289 }, { 110, 198, -1 }, { 111, 236, -1 }, { 112, 236, -1 }, { 113, 191, -1 }, { 114, 192, -1 }, { 115, 190, -1 }, { 116, 200, 291 }, { 117, 227, 296 }, { 118, 231, -1 }, { 119, 249, -1 }, { 121, 258, -1 }, { 123, 216, -1 }, { 124, 244, -1 }, { 126, 247, -1 }, { 127, 217, -1 }, { 128, 245, -1 }, { 129, 218, 281 }, { 130, 246, -1 }, { 131, 219, 283 }, { 132, 220, 282 }, { 133, 221, 288 }, { 134, 222, -1 }, { 135, 223, -1 }, { 136, 234, 297 }, { 137, 272, -1 }, { 138, 261, 301 }, { 140, 211, -1 }, { 141, 211, -1 }, { 143, 273, -1 }, { 144, 262, -1 }, { 146, 210, -1 }, { 147, 207, 293 }, { 148, 206, 292 }, { 149, 208, 294 }, { 150, 260, -1 }, { 151, 259, -1 }, { 152, 209, 295 }, { 157, 274, -1 }, { 158, 274, -1 }, { 120, 230, -1 }, { 107, 232, -1 }, { 145, 235, -1 }, { -1, -1, -1 } };
 static float g_voiceMidRaceLines[64] = { 1513.771f, -765.106f, 1846.669f, -766.378f, 2600.11f, -2636.95f, 2933.008f, -2638.22f, 696.1717f, -241.489f, 1067.292f, -240.934f, -1880.87f, -1047.84f, -2004.88f, -796.566f, 1537.944f, -2329.95f, 2053.092f, -2342.32f, 3384.725f, -3132.9f, 3896.817f, -3060.55f, -4127.27f, -3961.02f, -3589.44f, -3977.87f, 7145.628f, -2856.37f, 7606.877f, -2847.26f, -534.448f, -313.593f, 40.6461f, -252.469f, 2421.138f, -922.672f, 2843.878f, -675.535f, -4231.98f, 133.9308f, -3808.65f, 143.2877f, -3932.68f, 1203.47f, -3793.16f, 1564.221f, -4204.87f, -13159.1f, -3639.53f, -13347.3f, -4324.41f, -14531.4f, -4021.85f, -14088.1f, 4416.588f, -3888.44f, 4798.145f, -3882.19f, 3391.91f, -3253.58f, 3575.005f, -3427.19f };
-/* Per checkpoint (five) two mid-race calls: the rank to watch and whether a line is used. */
+/* Two mid-race calls per checkpoint table row: the leader's laps left that
+ * fires the call, and whether it uses a line. */
 typedef struct MidRaceTrigger {
-    signed char rank;
+    signed char lapsLeft;
     unsigned char useLine;
 } MidRaceTrigger;
 static MidRaceTrigger g_voiceMidRaceTriggers[5][2] = {
@@ -868,7 +869,7 @@ typedef struct RaceEntry {
     unsigned char pad2C[0x4];
     unsigned char active; /* 0x30 */
     unsigned char participant; /* 0x31 */
-    signed char f32; /* 0x32 */
+    signed char lapsLeft; /* 0x32: total laps minus the kart's lap, at least -1 */
     signed char player; /* 0x33 */
     signed char pending; /* 0x34 */
     signed char hits; /* 0x35 */
@@ -2249,7 +2250,7 @@ if (g_voiceMidRaceIndex < 2 && g_currentVoiceSubId == -1 && IsRaceStarted() &&
 g_lastPlayerIndexCrossingCheckpoint != -1 && g_voiceMidRaceCheckpoint != -1) {
 if (g_gameMode == 0) {
 trigger = &g_voiceMidRaceTriggers[g_voiceMidRaceCheckpoint][g_voiceMidRaceIndex];
-if (trigger->rank == g_raceEntryArray[g_lastPlayerIndexCrossingCheckpoint].f32 &&
+if (trigger->lapsLeft == g_raceEntryArray[g_lastPlayerIndexCrossingCheckpoint].lapsLeft &&
 (!trigger->useLine || RaceVoice_EntryCrossedSegment_p14((g_voiceMidRaceLines + ((g_cupId - 1) * 8 + g_longRoundFlag * 4)) , &g_raceEntryArray[g_lastPlayerIndexCrossingCheckpoint]))) {
 if (VoiceQueue_GetRemainingSeconds() < 3.0f) {
 switch (g_raceEntryArray[g_taMinLapPlayerIndex] .player) {
@@ -2391,7 +2392,7 @@ for (i = 0; i < 8; i++) {
 byRank[i] = RaceVoice_FindEntryByPlayer_p14(i);
 if (byRank[i] && byRank[i]->active) count++;
 }
-if (trigger->rank != g_raceEntryArray[g_lastPlayerIndexCrossingCheckpoint].f32) return;
+if (trigger->lapsLeft != g_raceEntryArray[g_lastPlayerIndexCrossingCheckpoint].lapsLeft) return;
 if (trigger->useLine && !RaceVoice_EntryCrossedSegment_p14((g_voiceMidRaceLines + ((g_cupId - 1) * 8 + g_longRoundFlag * 4)) , &g_raceEntryArray[g_lastPlayerIndexCrossingCheckpoint])) return;
 if (count == 2) {
 first = -1;
@@ -2578,7 +2579,7 @@ int gap;
 RaceEntry *entry;
 if (!g_voiceFinalLapPlayed && g_currentVoiceSubId == -1 && IsRaceStarted() && g_voiceFinalLapCheckpoint != -1) {
 if (g_gameMode == 0) {
-if (g_voiceFinalLapCheckpoint == g_raceEntryArray[g_lastPlayerIndexCrossingCheckpoint].f32) {
+if (g_voiceFinalLapCheckpoint == g_raceEntryArray[g_lastPlayerIndexCrossingCheckpoint].lapsLeft) {
 RaceVoice_PushDirect((0x19B), 4, 0) ;
 RaceVoice_PushDirect((SelectCharacter(g_raceEntryArray[g_taMinLapPlayerIndex].character)), 4, 0) ;
 switch (g_raceEntryArray[g_taMinLapPlayerIndex].player) {
@@ -2611,7 +2612,7 @@ g_voiceFinalLapPlayed = 1;
 for (i = 0; i < 8; i++) {
 byRank[i] = RaceVoice_FindByRank(i);
 }
-if (byRank[0]->f32 == g_voiceFinalLapCheckpoint) {
+if (byRank[0]->lapsLeft == g_voiceFinalLapCheckpoint) {
 if (byRank[0]->active && byRank[1]->active && byRank[2]->active &&
 byRank[1]->distance + byRank[2]->distance <= 0) {
 RaceVoice_PushDirect((0x19B), 4, 0) ;
@@ -3824,7 +3825,7 @@ g_bgmStateId=0;
 } else {
 do { if (g_voiceTickCounter % 3 == 0) VoiceQueue_Push((0x1C8),(11),1,1); else if (g_voiceTickCounter % 3 == 1) VoiceQueue_Push((0x25A),(11),1,1); else VoiceQueue_Push((0x25B),(11),1,1); } while (0) ;
 g_itemCallTauntPlayed=1;
-if (ClipPlayed(g_voicePlayCountTable, 0x1E5)==0 && g_raceEntryArray[g_itemCallAttacker].f32>g_raceEntryArray[g_itemCallTarget].f32) {
+if (ClipPlayed(g_voicePlayCountTable, 0x1E5)==0 && g_raceEntryArray[g_itemCallAttacker].lapsLeft>g_raceEntryArray[g_itemCallTarget].lapsLeft) {
 VoiceQueue_Push((RaceVoice_Character(0,g_raceEntryArray[g_itemCallAttacker].character,g_raceEntryArray[g_itemCallAttacker].id)),(11),1,1) ;
 VoiceQueue_Push((0x1E5),(11),1,1) ;
 g_bgmStateId=0;
@@ -3849,7 +3850,7 @@ g_itemCallTarget=target->raceSlot;
 if (g_voiceTickCounter%3==0) VoiceQueue_Push((0x1C8),(11),1,1) ;
 else if (g_voiceTickCounter%3==1) { VoiceQueue_Push((RaceVoice_Character(0,g_raceEntryArray[g_itemCallTarget].character,g_raceEntryArray[g_itemCallTarget].id)),(11),1,1) ; VoiceQueue_Push((0x1C6),(11),1,1) ; }
 else { VoiceQueue_Push((RaceVoice_Character(0,g_raceEntryArray[g_itemCallTarget].character,g_raceEntryArray[g_itemCallTarget].id)),(11),1,1) ; VoiceQueue_Push((0x1C7),(11),1,1) ; }
-if (ClipPlayed(g_voicePlayCountTable, 0x1E5)==0 && g_raceEntryArray[g_itemCallAttacker].f32>g_raceEntryArray[g_itemCallTarget].f32) {
+if (ClipPlayed(g_voicePlayCountTable, 0x1E5)==0 && g_raceEntryArray[g_itemCallAttacker].lapsLeft>g_raceEntryArray[g_itemCallTarget].lapsLeft) {
 VoiceQueue_Push((RaceVoice_Character(0,g_raceEntryArray[g_itemCallAttacker].character,g_raceEntryArray[g_itemCallAttacker].id)),(11),1,1) ;
 VoiceQueue_Push((0x1E5),(11),1,1) ;
 g_bgmStateId=0;
@@ -4507,7 +4508,7 @@ return 0;
 if (kart < 0 || kart >= 8) {
 return 0;
 }
-g_raceEntryArray[kart].f32 = 0;
+g_raceEntryArray[kart].lapsLeft = 0;
 g_raceEntryArray[kart].id = playerType;
 g_raceEntryArray[kart].character = character;
 g_raceEntryArray[kart].kart = driver;
@@ -4721,15 +4722,15 @@ minIndex = -1;
 entry = entries;
 for (i = 0; i < 8; entry++, i++) {
 if (entry->id != -1) {
-entry->f32 = scalar - entry->kart->lap;
+entry->lapsLeft = scalar - entry->kart->lap;
 entry->player = entry->kart->rank;
-if (entry->f32 < -1) entry->f32 = -1;
+if (entry->lapsLeft < -1) entry->lapsLeft = -1;
 if (TickPlayerRank(entry) < minRank && entry->participant) {
 minRank = TickPlayerRank(entry);
 minIndex = i;
 }
 if (TickPlayerRank(entry) == 0) {
-g_lastPlayerCurrentCheckpoint = entry->f32;
+g_lastPlayerCurrentCheckpoint = entry->lapsLeft;
 g_lastPlayerIndexCrossingCheckpoint = i;
 }
 }
@@ -4976,7 +4977,7 @@ entry->id = -1;
 entry->character = -1;
 entry->rank = 0;
 entry->state = 0;
-entry->f32 = 0;
+entry->lapsLeft = 0;
 entry->item = 0;
 entry->kart = 0;
 entry->f28 = 0;
