@@ -20,7 +20,7 @@ extern void ItemTracker_SetTrackPhase(ItemObject *item, int phase);
 #include "game/SoundMgr_SE.h"
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 #include "game/KartItem.h"
-extern void Mtx_TransposeToMtx44(float dst[4][4], float src[3][4]);
+#include "game/Mtx_TransposeToMtx44.h"
 extern void Mtx44_GetTranslation_RowMajor(Vec *out, float mtx[3][4]);
 extern float BuildOrientationFromYaw(float yaw);
 

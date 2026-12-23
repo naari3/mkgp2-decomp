@@ -87,7 +87,7 @@ extern void Mtx44_GetTranslation_RowMajor();
 float Mtx44_GetYawOfPosZ();
 extern void Mtx44_Inverse_GaussJordan();
 extern void Mtx44_TransformVec3();
-extern void Mtx_TransposeToMtx44();
+#include "game/Mtx_TransposeToMtx44.h"
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *, int, float);
 extern void SpriteSlot_SetScale(void *, float);
 extern void Vec3_Add_DestFirst(Vec *, const Vec *, const Vec *);

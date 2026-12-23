@@ -18,7 +18,7 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 #include "game/ItemAlias.h"
 extern void ItemHit_Dispatch(ItemObject *self, int kind, void *pos, void *kart);
 extern ItemObject *ItemObject_AllocFromPool(void *update);
-extern void Mtx_TransposeToMtx44(Mtx44 out, void *src);
+#include "game/Mtx_TransposeToMtx44.h"
 extern unsigned int CourseInteractMover_Update[];
 extern unsigned int KartAttachedSpin_Update[];
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, ItemObject *self, int flag);

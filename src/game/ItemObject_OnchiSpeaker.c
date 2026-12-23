@@ -31,7 +31,7 @@ extern void Mtx44_TransformVec3(Vec *, float (*a1)[4], Vec *);
 static inline void Mtx44_TransformVec3_ByValue(Vec *a0, float (*a1)[4], Vec a2) { Mtx44_TransformVec3(a0, a1, &a2); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #endif
-extern void Mtx_TransposeToMtx44(float (*)[4], void *);
+#include "game/Mtx_TransposeToMtx44.h"
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *, int, float);
 extern void SpriteSlot_SetScale(void *, float);
 extern void Vec2_RotateY(Vec *, Vec *, float);
