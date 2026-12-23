@@ -64,7 +64,7 @@ static void TaruItem_Shatter(ItemObject *item, TaruState *state)
     SoundMgr_PlaySE_Positional(0xbe, &sound, 0);
     item->sprite.animated = 0;
     item->state = ITEM_STATE_DONE;
-    item->step = 0;
+    item->step = ITEM_STEP_SETUP;
 }
 
 /* Plain static helpers of TaruItem_Dispatch_25, inlined there: defined here,
@@ -84,7 +84,7 @@ static void TaruItem_TetherToKart(ItemObject *item, TaruState *state)
     if (Item_AdvanceTetherToJoint13(state->lift, 0.087266445f, 0.087266445f, item, &state->height)) {
         item->sprite.animated = 0;
         item->state = ITEM_STATE_DONE;
-        item->step = 0;
+        item->step = ITEM_STEP_SETUP;
     }
 }
 
@@ -108,7 +108,7 @@ static void TaruItem_ReboundHit(ItemObject *item, TaruState *state)
         SoundMgr_PlaySE_Positional(0xbe, &sound, 0);
         item->sprite.animated = 0;
         item->state = ITEM_STATE_DONE;
-        item->step = 0;
+        item->step = ITEM_STEP_SETUP;
     } else {
         velocity = state->velocity;
         Vec3_AddNormalizedXZ(item, &state->offset, &velocity);
@@ -141,7 +141,7 @@ void TaruItem_OnGroundDriftTick_25(ItemObject *self, TaruTimers *timers)
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             return;
         }
     }
@@ -231,11 +231,11 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
     float range;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         self->step = (unsigned char)self->step + 1;
         self->subStep = 0;
         /* fallthrough */
-    case 1:
+    case ITEM_STEP_RUN:
         switch (self->subStep) {
         case 0:
             sub->u00.directHit = 0;
@@ -263,7 +263,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
                 sub->launch = 0;
                 self->sprite.animated = 0;
                 self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                self->step = ITEM_STEP_SETUP;
                 return;
             }
             Mtx44_GetTranslation_RowMajor(&sub->anchor,
@@ -318,7 +318,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
                 sub->directHit = 0;
             }
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 0;
             return;
         case 3:
@@ -336,7 +336,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
             self->hitState = 0;
             TaruItem_StopRollSE(sub);
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 3;
             return;
         case 5:
@@ -352,7 +352,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
             GetSpawnPosition((Vec *)&self->velocity, 0.0f, 0.0f, 0.0f);
             TaruItem_StopRollSE(sub);
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 4;
             return;
         }
@@ -368,7 +368,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
                 GetSpawnPosition((Vec *)&self->velocity, 0.0f, 0.0f, 0.0f);
                 TaruItem_StopRollSE(sub);
                 self->state = ITEM_STATE_REACT;
-                self->step = 0;
+                self->step = ITEM_STEP_SETUP;
                 self->mode = 7;
                 return;
             }
@@ -412,7 +412,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
             self->hitState = 0;
             TaruItem_StopRollSE(sub);
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 9;
             return;
         }
@@ -423,7 +423,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
         self->hitState = 0;
         TaruItem_StopRollSE(sub);
         self->state = ITEM_STATE_REACT;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         self->mode = 5;
         return;
     }
@@ -446,7 +446,7 @@ void TaruItem_Dispatch_25(ItemObject *item)
         item->hitPriority = 4;
         item->hitState = 0;
         item->state = ITEM_STATE_ACTIVE;
-        item->step = 0;
+        item->step = ITEM_STEP_SETUP;
     case ITEM_STATE_ACTIVE:
         TaruItem_Tick_HeldAndHoming_25((void *)item, (void *)state);
         break;

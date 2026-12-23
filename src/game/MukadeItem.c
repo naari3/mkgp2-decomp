@@ -40,21 +40,21 @@ static inline void MukadeItem_BeginRetreat(ItemObject *item, ItemWorkCommon *sta
 static void MukadeItem_OrbitBack(ItemObject *item, ItemWorkCommon *state)
 {
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
         item->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&state->anchor, &item->position, &item->hitBy->position);
         state->timers[0] = 30;
         item->step++;
-    case 1:
+    case ITEM_STEP_RUN:
     default:
         break;
     }
     Item_DecayVelocityScalar(item, 3.0f);
     if (Item_OrbitAnchorKart(item, &state->anchor, state->timers[0], 0.26179934f, 0.26179934f)) {
         item->sprite.animated = 0;
-        item->state = 3;
-        item->step = 0;
+        item->state = ITEM_STATE_DONE;
+        item->step = ITEM_STEP_SETUP;
     }
 }
 
@@ -66,13 +66,13 @@ void MukadeItem_Tick_HeldAndHoming_3839(ItemObject *item, ItemWorkCommon *state)
     if (FinalLapCoinJump_CheckActiveForObject(state->target)) item->sprite.animated = 0;
     else item->sprite.animated = 1;
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
         if (item->kind == ITEM_TARAI) state->u00.count = 1;
         else state->u00.count = 3;
         item->step++;
         item->subStep = 0;
-    case 1:
+    case ITEM_STEP_RUN:
         switch (item->subStep) {
         case 0:
             state->timers[0] = 20;
@@ -172,8 +172,8 @@ void MukadeItem_Tick_HeldAndHoming_3839(ItemObject *item, ItemWorkCommon *state)
             item->sprite.alpha -= 0.05000000074505806f;
             if (item->sprite.alpha < 0.0f) {
                 item->sprite.animated = 0;
-                item->state = 3;
-                item->step = 0;
+                item->state = ITEM_STATE_DONE;
+                item->step = ITEM_STEP_SETUP;
                 return;
             }
         }
@@ -197,8 +197,8 @@ void MukadeItem_Tick_HeldAndHoming_3839(ItemObject *item, ItemWorkCommon *state)
         }
         if (Item_AdvanceTetherToJoint13(state->u18.lift, 0.08726644515991211f, 0.08726644515991211f, item, &state->u14.groundY)) {
             item->sprite.animated = 0;
-            item->state = 3;
-            item->step = 0;
+            item->state = ITEM_STATE_DONE;
+            item->step = ITEM_STEP_SETUP;
         }
         break;
     }
@@ -209,7 +209,7 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
     Vec bind;
     Vec wall;
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         if (item->variant != 0) {
             float speed = g_ccClass == CCCLASS_50 ? 17.0f : 22.0f;
             Vec probe = item->position;
@@ -228,7 +228,7 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
         }
         item->step++;
         item->subStep = 0;
-    case 1:
+    case ITEM_STEP_RUN:
         switch (item->subStep) {
         case 0:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
@@ -258,8 +258,8 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
             case 2:
                 state->launch = 0;
                 item->sprite.animated = 0;
-                item->state = 3;
-                item->step = 0;
+                item->state = ITEM_STATE_DONE;
+                item->step = ITEM_STEP_SETUP;
                 break;
             default:
                 Mtx44_GetTranslation_RowMajor(&state->anchor, KartDriver_GetJointByIdx(state->driver, 12));
@@ -301,8 +301,8 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
         }
         if (state->target != 0) {
             item->hitState = 0;
-            item->state = 2;
-            item->step = 0;
+            item->state = ITEM_STATE_REACT;
+            item->step = ITEM_STEP_SETUP;
             item->mode = 0;
             break;
         }
@@ -315,12 +315,12 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
                 item->velocity.y = 2.0f;
                 item->velocity.x *= 0.1f;
                 item->velocity.z *= 0.1f;
-                item->state = 2;
-                item->step = 0;
+                item->state = ITEM_STATE_REACT;
+                item->step = ITEM_STEP_SETUP;
                 item->mode = 4;
             } else {
-                item->state = 2;
-                item->step = 0;
+                item->state = ITEM_STATE_REACT;
+                item->step = ITEM_STEP_SETUP;
                 item->mode = 6;
             }
             break;
@@ -331,22 +331,22 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
             normal = wall;
             Item_BounceOffWall(0.2f, 2.0f, item, &normal, 0x86, 2);
             item->rotation.x = BuildOrientationFromYaw(0.17453289f + item->rotation.x);
-            item->state = 2;
-            item->step = 0;
+            item->state = ITEM_STATE_REACT;
+            item->step = ITEM_STEP_SETUP;
             item->mode = 7;
             break;
         }
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, item, &state->u14.groundY)) {
             item->hitState = 0;
-            item->state = 2;
-            item->step = 0;
+            item->state = ITEM_STATE_REACT;
+            item->step = ITEM_STEP_SETUP;
             item->mode = 9;
             break;
         }
         if (state->timers[0] == 0) {
             item->hitState = 0;
-            item->state = 2;
-            item->step = 0;
+            item->state = ITEM_STATE_REACT;
+            item->step = ITEM_STEP_SETUP;
             item->mode = 5;
         }
         break;
@@ -356,7 +356,7 @@ void MukadeItem_TickHeldOrSnake_3839(ItemObject *item, ItemWorkCommon *state)
 static inline void MukadeItem_FallAndFade(ItemObject *item, ItemWorkCommon *state)
 {
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         {
             Vec pos = item->position;
             ItemObject_GetGroundTypeAt(&pos, &state->u14.groundY, 0);
@@ -365,7 +365,7 @@ static inline void MukadeItem_FallAndFade(ItemObject *item, ItemWorkCommon *stat
         else state->timers[0] = 0;
         if (item->mode == 5) item->velocity.y = 0.0f;
         item->step++;
-    case 1:
+    case ITEM_STEP_RUN:
     default:
         break;
     }
@@ -373,8 +373,8 @@ static inline void MukadeItem_FallAndFade(ItemObject *item, ItemWorkCommon *stat
         item->sprite.alpha -= 0.05f;
         if (item->sprite.alpha < 0.0f) {
             item->sprite.animated = 0;
-            item->state = 3;
-            item->step = 0;
+            item->state = ITEM_STATE_DONE;
+            item->step = ITEM_STEP_SETUP;
             return;
         }
     }
@@ -395,17 +395,17 @@ void MukadeItem_Dispatch_3839(ItemObject *item)
 {
     ItemWorkCommon *state = &item->common;
     switch (item->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         if (item->kind == ITEM_TARAI) SpriteSlot_InitNonLoop(&item->sprite, 0x3d);
         else SpriteSlot_InitNonLoop(&item->sprite, 0x3e);
         item->hitPriority = 3;
         item->hitState = 0;
-        item->state = 1;
-        item->step = 0;
-    case 1:
+        item->state = ITEM_STATE_ACTIVE;
+        item->step = ITEM_STEP_SETUP;
+    case ITEM_STATE_ACTIVE:
         MukadeItem_TickHeldOrSnake_3839(item, state);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (item->mode) {
         case 0:
             MukadeItem_Tick_HeldAndHoming_3839(item, state);
@@ -427,7 +427,7 @@ void MukadeItem_Dispatch_3839(ItemObject *item)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         ItemObject_DecrementCategoryBudget(item);
         SpriteSlot_Container_Free(item);
         return;

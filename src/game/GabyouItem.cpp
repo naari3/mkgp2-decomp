@@ -134,8 +134,8 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec position, Vec
 
 static inline void MarkFinished(ItemObject *item) {
     item->sprite.animated = 0;
-    item->state = 3;
-    item->step = 0;
+    item->state = ITEM_STATE_DONE;
+    item->step = ITEM_STEP_SETUP;
 }
 static inline bool TickDecayLifetime(ItemObject *item, float decay) {
     float minimum = 0.0f;
@@ -146,13 +146,13 @@ static inline bool TickDecayLifetime(ItemObject *item, float decay) {
 static void GabyouItem_SpinDown(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         context->timers[0] = 10;
         context->u18.f = 0.34906578f;
         item->sprite.castShadow = 0;
         ++item->step;
         break;
-    case 1: break;
+    case ITEM_STEP_RUN: break;
     }
     if (context->timers[0] == 0) {
         if (TickDecayLifetime(item, 0.05f)) {
@@ -169,14 +169,14 @@ static void GabyouItem_SpinDown(ItemObject *item, ItemWorkCommon *context)
 static void GabyouItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
         item->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&context->anchor, &item->position, &item->hitBy->position);
         context->timers[0] = 30;
         ++item->step;
         break;
-    case 1: break;
+    case ITEM_STEP_RUN: break;
     }
     Item_DecayVelocityScalar(item, 2.0f);
     if (Item_OrbitAnchorKart(item, &context->anchor, context->timers[0], 0.26179934f, 0.26179934f))
@@ -186,14 +186,14 @@ static void GabyouItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
 static void GabyouItem_TetherToKart(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
         item->sprite.castShadow = 0;
         context->u14.angle = 0.0f;
         context->u18.f = item->scale;
         ++item->step;
         break;
-    case 1: break;
+    case ITEM_STEP_RUN: break;
     }
     if (Item_AdvanceTetherToJoint13(context->u18.f, 0.087266445f, 0.087266445f, item, &context->u14.angle))
         MarkFinished(item);
@@ -209,7 +209,7 @@ void GabyouItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
     Mtx_TransposeToMtx44(world.m, KartDriver_GetJointByIdx(context->target, 15));
     Mtx44_GetTranslation_ColMajor(&hand, world.m);
     switch (item->step) {
-    case 0: {
+    case ITEM_STEP_SETUP: {
         yaw = Vec3_ToYaw(&item->velocity);
         float limit = 1.570796f;
         for (;;) {
@@ -229,7 +229,7 @@ void GabyouItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
         ++item->step;
         break;
     }
-    case 1: break;
+    case ITEM_STEP_RUN: break;
     }
     radius = g_gabyouReturnRadius;
     Vec3_Scale((1.0f / Vec3_Magnitude_Wrapper(&context->anchor)) *
@@ -238,8 +238,8 @@ void GabyouItem_ReturnToHandTick(ItemObject *item, ItemWorkCommon *context)
         item->sprite.alpha -= 0.05f;
         if (item->sprite.alpha < 0.0f) {
             item->sprite.animated = 0;
-            item->state = 3;
-            item->step = 0;
+            item->state = ITEM_STATE_DONE;
+            item->step = ITEM_STEP_SETUP;
             return;
         }
     }
@@ -274,7 +274,7 @@ void GabyouItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
     Vec currentKartPosition;
     float height;
     switch (item->step) {
-    case 0: {
+    case ITEM_STEP_SETUP: {
         ItemObject_GetGroundTypeAt(item->position, &context->u14.groundY, 0);
         if ((int)item->mode != 5)
             context->timers[0] = 10;
@@ -291,14 +291,14 @@ void GabyouItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
         ++item->step;
         break;
     }
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (context->timers[0] == 0) {
         if (DecayLifetime(item, 0.05f)) {
             item->sprite.animated = 0;
-            item->state = 3;
-            item->step = 0;
+            item->state = ITEM_STATE_DONE;
+            item->step = ITEM_STEP_SETUP;
             return;
         }
     }
@@ -337,7 +337,7 @@ void GabyouItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *context)
 }
 }
 
-#define SET_REASON(n) do { item->state=2; item->step=0; item->mode=(n); } while(0)
+#define SET_REASON(n) do { item->state=ITEM_STATE_REACT; item->step=ITEM_STEP_SETUP; item->mode=(n); } while(0)
 #define PARTICLES(kind,angle) for(i=0;i<8;++i) { DrawEffect *effect=DrawEffect_SpawnDirect(Effect_HitFlash_Update); if(effect) InitializeParticle(effect,item,context,kind,angle); }
 extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *context)
 {
@@ -345,7 +345,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
     int alive,hitGround,i;
     float height,angle;
     switch(item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         if(item->variant) {
             Item_BendVelocityByGroundProbe(&item->velocity,item->position,item->rotation.y,10.0f,0.0f);
             KartDriver_TransformWorldToLocalY0(&item->position,item->position,context->driver);
@@ -353,7 +353,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
             item->sprite.animated=1; item->step=2; item->subStep=0; return;
         }
         ++item->step; item->subStep=0;
-    case 1:
+    case ITEM_STEP_RUN:
         switch(item->subStep) {
         case 0:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite,1);
@@ -371,7 +371,7 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
                 ++item->step; item->subStep=0; break;
             case 2:
                 context->launch=0; SpriteSlot_Container_Free(context->child); context->child=0;
-                item->sprite.animated=0; item->state=3; item->step=0; break;
+                item->sprite.animated=0; item->state=ITEM_STATE_DONE; item->step=ITEM_STEP_SETUP; break;
             }
         }
         return;
@@ -503,16 +503,16 @@ extern "C" void GabyouItem_FlightAndLockOnTick(ItemObject *item,ItemWorkCommon *
 void GabyouItem_Tick(ItemObject *item) {
     ItemWorkCommon *context = (ItemWorkCommon *)item->work;
     switch (item->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&item->sprite, 0x51);
         item->hitPriority = 2;
         item->hitState = 0;
-        item->state = 1;
-        item->step = 0;
-    case 1:
+        item->state = ITEM_STATE_ACTIVE;
+        item->step = ITEM_STEP_SETUP;
+    case ITEM_STATE_ACTIVE:
         GabyouItem_FlightAndLockOnTick(item, (ItemWorkCommon *)context);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (item->mode) {
         case 0: GabyouItem_ReturnToHandTick(item, (ItemWorkCommon *)context); break;
         case 1: GabyouItem_FallRecoveryTick(item, (ItemWorkCommon *)context); break;
@@ -531,7 +531,7 @@ void GabyouItem_Tick(ItemObject *item) {
         default: break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         ItemObject_DecrementCategoryBudget(item);
         SpriteSlot_Container_Free(item);
         return;

@@ -64,22 +64,22 @@ static inline void Effect_TwoChildRotate_FromPhase150_ByValue(DrawEffect *effect
 
 static inline void Finish(ItemObject *item) {
     item->sprite.animated = 0;
-    item->state = 3;
-    item->step = 0;
+    item->state = ITEM_STATE_DONE;
+    item->step = ITEM_STEP_SETUP;
 }
 
 
 static void GabyouItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
         item->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&context->anchor, &item->position, &item->hitBy->position);
         context->timers[0] = 30;
         ++item->step;
         break;
-    case 1: break;
+    case ITEM_STEP_RUN: break;
     }
     Item_DecayVelocityScalar(item, 1.0f);
     if (Item_OrbitAnchorKart(item, &context->anchor, context->timers[0], 0.26179934f, 0.26179934f)) {
@@ -97,14 +97,14 @@ static void GabyouItem_OrbitBack(ItemObject *item, ItemWorkCommon *context)
 static void GabyouItem_TetherToKart(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
         item->sprite.castShadow = 0;
         context->u14.angle = 0.0f;
         context->u18.f = item->scale;
         ++item->step;
         break;
-    case 1: break;
+    case ITEM_STEP_RUN: break;
     }
     if (Item_AdvanceTetherToJoint13(context->u18.f, 0.087266445f, 0.087266445f, item, &context->u14.angle))
         Finish(item);
@@ -171,8 +171,8 @@ void GabyouItem_OnHitFlush_2Eto31(ItemObject *item, ItemWorkCommon *context)
         break;
     }
     item->sprite.animated = 0;
-    item->state = 3;
-    item->step = 0;
+    item->state = ITEM_STATE_DONE;
+    item->step = ITEM_STEP_SETUP;
 }
 }
 
@@ -208,7 +208,7 @@ void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ItemWorkCommon *context)
     float groundY;
     float zero, decrement, lifetime;
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(item->position, &context->u14.groundY, 0);
         if ((int)item->mode != 5) context->timers[1] = 10;
         else context->timers[1] = 0;
@@ -223,7 +223,7 @@ void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ItemWorkCommon *context)
         InitializeImpactScale(item, context, 1.0f);
         ++item->step;
         break;
-    case 1:
+    case ITEM_STEP_RUN:
     default:
         break;
     }
@@ -234,8 +234,8 @@ void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ItemWorkCommon *context)
         item->sprite.alpha = lifetime - decrement;
         if (item->sprite.alpha < zero) {
             item->sprite.animated = 0;
-            item->state = 3;
-            item->step = 0;
+            item->state = ITEM_STATE_DONE;
+            item->step = ITEM_STEP_SETUP;
             return;
         }
     }
@@ -290,8 +290,8 @@ void ItemObject_TargetFirstHomingMatch(ItemObject *, KartDriver *);
 
 static inline void Recover(ItemObject *item, int kind)
 {
-    item->state = 2;
-    item->step = 0;
+    item->state = ITEM_STATE_REACT;
+    item->step = ITEM_STEP_SETUP;
     item->mode = kind;
 }
 
@@ -299,10 +299,10 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
 {
     int collision;
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         ++item->step;
         item->subStep = 0;
-    case 1:
+    case ITEM_STEP_RUN:
         switch (item->subStep) {
         case 0:
             SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
@@ -340,7 +340,7 @@ void GabyouItem_Tick_HeldAndHoming_2Eto31(ItemObject *item, ItemWorkCommon *cont
             case 2:
                 context->launch = 0;
                 item->sprite.animated = 0;
-                item->state = 3;
+                item->state = ITEM_STATE_DONE;
                 return;
             }
             Mtx44_GetTranslation_RowMajor(&context->anchor, KartDriver_GetJointByIdx(context->driver, 12));
@@ -618,7 +618,7 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
     Matrix4 jointMatrix, rotationMatrix;
     Vec effectPosition, cameraEffectPosition, cameraOffset;
     switch (item->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         switch (item->kind) {
         case ITEM_JIGEN_BAKUDAN_SMALL: SpriteSlot_InitNonLoop(&item->sprite, 0x30); break;
         case ITEM_JIGEN_BAKUDAN_BIG: SpriteSlot_InitNonLoop(&item->sprite, 0x32); break;
@@ -653,12 +653,12 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
         }
         item->hitPriority = 3;
         item->hitState = 0;
-        item->state = 1;
-        item->step = 0;
-    case 1:
+        item->state = ITEM_STATE_ACTIVE;
+        item->step = ITEM_STEP_SETUP;
+    case ITEM_STATE_ACTIVE:
         GabyouItem_Tick_HeldAndHoming_2Eto31(item, (ItemWorkCommon *)context);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (item->mode) {
         case 1: GabyouItem_OnHitFlush_2Eto31(item, (ItemWorkCommon *)context); break;
         case 3: GabyouItem_TetherToKart(item, context); break;
@@ -677,7 +677,7 @@ void GabyouItem_Dispatch_2Eto31(ItemObject *item)
         case 8: break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         switch (item->kind) {
         case ITEM_JIGEN_BAKUDAN_SMALL:
         case ITEM_JIGEN_BAKUDAN_BIG:

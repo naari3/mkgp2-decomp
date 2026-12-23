@@ -411,13 +411,13 @@ void BombItem_Tick(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x52);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
     case ITEM_STATE_ACTIVE:
         switch (self->step) {
-        case 0:
+        case ITEM_STEP_SETUP:
             self->sprite.alpha = 0.0f;
             self->step++;
-        case 1:
+        case ITEM_STEP_RUN:
             GabyouItem_BuildLocalTransformFromHandJoint(2.0f, 2.356194f, 1.2f, self, 1);
             if (FinalLapCoinJump_CheckActiveForObject(self->common.driver)) {
                 self->sprite.animated = 0;
@@ -436,7 +436,7 @@ void BombItem_Tick(ItemObject *self)
                 self->common.launch = 0;
                 self->sprite.animated = 0;
                 self->state = ITEM_STATE_DONE;
-                self->step = 0;
+                self->step = ITEM_STEP_SETUP;
                 break;
             }
             break;
@@ -482,7 +482,7 @@ void BombItem_Tick(ItemObject *self)
                 if (self->sprite.alpha < 0.0f) {
                     self->sprite.animated = 0;
                     self->state = ITEM_STATE_DONE;
-                    self->step = 0;
+                    self->step = ITEM_STEP_SETUP;
                 }
                 break;
             }

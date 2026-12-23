@@ -216,7 +216,7 @@ void GabyouTripleChild_Update(ItemObject *self)
         self->hitPriority = 2;
         self->hitState = 0;
         self->state = ITEM_STATE_ACTIVE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         /* fall through */
     case ITEM_STATE_ACTIVE:
         GabyouTripleChild_TickActive(self, sub);
@@ -313,13 +313,13 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
     float pitch;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         self->sprite.animated = 1;
         self->sprite.alpha = 1.0f;
         self->step = self->step + 1;
         self->subStep = 0;
         /* fall through */
-    case 1:
+    case ITEM_STEP_RUN:
     switch (self->subStep) {
     case 0:
         ItemTracker_AcquireLock(self);
@@ -370,7 +370,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         DrawEffect_Free(sub->fx);
         sub->fx = 0;
         self->state = ITEM_STATE_REACT;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         self->mode = 0;
         return;
     case 4:
@@ -380,7 +380,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         DrawEffect_Free(sub->fx);
         sub->fx = 0;
         self->state = ITEM_STATE_REACT;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         self->mode = 3;
         return;
     case 5:
@@ -401,12 +401,12 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
             self->velocity.x *= 0.2f;
             self->velocity.z *= 0.2f;
             self->state = ITEM_STATE_REACT;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             self->mode = 4;
             return;
         }
         self->state = ITEM_STATE_REACT;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         self->mode = 6;
         return;
     }
@@ -475,7 +475,7 @@ void GabyouTripleChild_TickActive(ItemObject *self, ItemWorkCommon *sub)
         DrawEffect_Free(sub->fx);
         sub->fx = 0;
         self->state = ITEM_STATE_REACT;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
         self->mode = 9;
         return;
     }
@@ -503,7 +503,7 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
     float groundY;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         pos = self->position;
         ItemObject_GetGroundTypeAt(&pos, &sub->u14.f, 0);
         if (self->mode != 5) {
@@ -519,7 +519,7 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
         }
         self->step = self->step + 1;
         break;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (sub->timers[0] == 0) {
@@ -527,7 +527,7 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
             self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            self->step = ITEM_STEP_SETUP;
             return;
         }
     }
@@ -570,27 +570,27 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
 static void GabyouTriple_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         sub->u14.f = 0.0f;
         sub->u18.f = self->scale;
         self->step = self->step + 1;
         break;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(sub->u18.f, 0.087266445f, 0.087266445f, self, &sub->u14.f) != 0) {
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
     }
 }
 
 static void GabyouTriple_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position,
@@ -598,7 +598,7 @@ static void GabyouTriple_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
         sub->timers[0] = 0x1E;
         self->step = self->step + 1;
         break;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 1.5f);
@@ -606,6 +606,6 @@ static void GabyouTriple_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
                              sub->timers[0]) != 0) {
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
-        self->step = 0;
+        self->step = ITEM_STEP_SETUP;
     }
 }

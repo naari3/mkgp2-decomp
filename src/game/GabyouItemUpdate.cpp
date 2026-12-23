@@ -77,8 +77,8 @@ int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
 static inline void Retire(ItemObject *item)
 {
     item->sprite.animated = 0;
-    item->state = 3;
-    item->step = 0;
+    item->state = ITEM_STATE_DONE;
+    item->step = ITEM_STEP_SETUP;
 }
 static inline bool DecayLifetime(ItemObject *item, float decay)
 {
@@ -98,14 +98,14 @@ static inline void ApplyGravityAndTurn(ItemObject *item, float turn)
 static void TetherToKart(ItemObject *item, ItemWorkCommon *context)
 {
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
         item->sprite.castShadow = 0;
         context->u14.tether = 0.0f;
         context->u18.tetherScale = item->scale;
         ++item->step;
         break;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(context->u18.tetherScale, 0.087266445f, 0.087266445f, item, &context->u14.tether) != 0)
@@ -114,14 +114,14 @@ static void TetherToKart(ItemObject *item, ItemWorkCommon *context)
 static void TickExpiry(ItemObject *item, ItemWorkCommon *context, int kind)
 {
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         if (kind != 5)
             context->timers[0] = 10;
         else
             context->timers[0] = 0;
         ++item->step;
         break;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (context->timers[0] == 0) {
@@ -147,11 +147,11 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
     float groundPitch;
     float lateralPitch;
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         ++item->step;
         item->subStep = 0;
         /* Initialization continues through the holding state. */
-    case 1:
+    case ITEM_STEP_RUN:
         switch (item->subStep) {
         case 0:
             context->u00.launched = 0;
@@ -176,8 +176,8 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
             case 2:
                 context->launch = 0;
                 item->sprite.animated = 0;
-                item->state = 3;
-                item->step = 0;
+                item->state = ITEM_STATE_DONE;
+                item->step = ITEM_STEP_SETUP;
                 break;
             }
             break;
@@ -234,8 +234,8 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
                 context->target = ItemTracker_GetTargetKart(item);
                 ItemTracker_ReleaseLock(item);
                 item->hitState = 0;
-                item->state = 2;
-                item->step = 0;
+                item->state = ITEM_STATE_REACT;
+                item->step = ITEM_STEP_SETUP;
                 item->mode = 0;
                 return;
             }
@@ -244,8 +244,8 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
             context->target = ItemTracker_GetTargetKart(item);
             ItemTracker_ReleaseLock(item);
             item->hitState = 0;
-            item->state = 2;
-            item->step = 0;
+            item->state = ITEM_STATE_REACT;
+            item->step = ITEM_STEP_SETUP;
             item->mode = 3;
             return;
         case 5:
@@ -261,8 +261,8 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
             item->velocity.y = 2.0f;
             item->velocity.x *= 0.2f;
             item->velocity.z *= 0.2f;
-            item->state = 2;
-            item->step = 0;
+            item->state = ITEM_STATE_REACT;
+            item->step = ITEM_STEP_SETUP;
             item->mode = 4;
             return;
         }
@@ -284,8 +284,8 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
         } else {
             ItemTracker_ReleaseLock(item);
             item->hitState = 0;
-            item->state = 2;
-            item->step = 0;
+            item->state = ITEM_STATE_REACT;
+            item->step = ITEM_STEP_SETUP;
             item->mode = 9;
             return;
         }
@@ -310,7 +310,7 @@ void GabyouItem_Update(ItemObject *item)
     ItemWorkCommon *context = (ItemWorkCommon *)item->work;
     float matrix[4][4];
     switch (item->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         context->active = 1;
         if (item->kind == ITEM_BLOCK_L)
             SpriteSlot_InitNonLoop(&item->sprite, 0x47);
@@ -327,13 +327,13 @@ void GabyouItem_Update(ItemObject *item)
         }
         item->hitPriority = 4;
         item->hitState = 0;
-        item->state = 1;
-        item->step = 0;
+        item->state = ITEM_STATE_ACTIVE;
+        item->step = ITEM_STEP_SETUP;
         /* fall through */
-    case 1:
+    case ITEM_STATE_ACTIVE:
         GabyouItem_TickActive((ItemObject *)item, (ItemWorkCommon *)context);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch ((signed char)item->mode) {
         case 0:
             ShellPile_Spawn(item, context);
@@ -356,7 +356,7 @@ void GabyouItem_Update(ItemObject *item)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         ItemObject_DecrementCategoryBudget(item);
         SpriteSlot_Container_Free(item);
         return;
