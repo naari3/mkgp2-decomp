@@ -1521,6 +1521,7 @@
     "__dt__12C7ItemOwnersFv": "KartItemSubObject_Dtor",
     "__nw__FUlPCci": "MemoryManager_AllocTagged",
     "__ct__13TornadoEffectFUcP10KartDriverffiUcf": "TornadoEffect_Ctor",
+    "SetViewport__8clShadowFffffff": "SceneRender_SetViewportRect",
     "__vt__27teSingleton<12clCollPlayer>": "CarObjectManager_vtable_803F7690",
     "__RTTI__27teSingleton<12clCollPlayer>": "lbl_806CEE10",
     "extab_KartItem_OnKartHit": "@etb_80006908",

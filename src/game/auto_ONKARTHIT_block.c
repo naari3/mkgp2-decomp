@@ -278,7 +278,6 @@ extern void RankLog_OnPlayerDefeated(void *, int);
 extern void RenderObj_ItemStateMachine_Timed(void *, void *, float, float);
 extern void RenderObj_ToggleLapSegment(void *obj, int seg);
 #include "game/StrPcbDevice.h"
-extern void SceneRender_SetViewportRect(unsigned int, float, float, float, float, float, float);
 extern void SetAnimSpin(void *);
 extern unsigned char ShadowAreaMgr_QueryPoint(void *mgr, float x, float y, float z);
 extern unsigned char ShadowBillboard_IsRenderReady(void *billboard);
@@ -368,7 +367,6 @@ extern unsigned long strlen(const char *);
 extern unsigned int g_gameMode;
 extern unsigned char g_lakituDropStarted;
 extern void *g_objCollChecker;
-extern unsigned int g_raceCamera;
 extern unsigned int g_ezTopUseMenuSystem;
 extern void *g_shadowAreaMgr;
 extern void *g_rankLog;
@@ -3421,6 +3419,10 @@ static inline float KartItem_CalcKeySpeedFromTable(KartMovement *mv) {
     return keySpeed;
 }
 
+C_REGION_END
+#include "game/types/clShadow.h"
+extern "C" clShadow *g_raceCamera; /* the race's course shadow (clCSSceneAttract.cpp sets it) */
+C_REGION_BEGIN
 void KartItem_UpdateShadowBillboardAndViewport(CarObject *self, int arg2, int arg3) { /* 0x8004EDD4 size:0x204 */
     KartMovement *mv;
     ItemEffectBus *bus;
@@ -3451,7 +3453,7 @@ void KartItem_UpdateShadowBillboardAndViewport(CarObject *self, int arg2, int ar
         bb = self->camera;
         ShadowBillboard_SetTargetSaturation(bb, Saturate_Double(sel + (float)self->coinCount / lbl_806D27B0, lbl_806D26EC, ratio + sel));
         ShadowBillboard_Tick(self->camera, arg2, arg3);
-        SceneRender_SetViewportRect(g_raceCamera,
+        g_raceCamera->SetViewport(
             self->movement->orientation[3][0], self->movement->orientation[3][1], self->movement->orientation[3][2],
             self->movement->orientation[2][0], self->movement->orientation[2][1], self->movement->orientation[2][2]);
     }
