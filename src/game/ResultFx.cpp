@@ -1,6 +1,5 @@
+extern "C" {
 #include "game/misc3d/Draw2D.h"
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /* --- owned .rodata 0x80360498..0x803604F8 (tools/own_data.py) --- */
 extern const int g_resultCupModelRes[8][2] = { 2720, 2721, 2692, 2693, 2678, 2679, 2734, 2735, 2706, 2707, 2752, 2753, 2772, 2773, 2762, 2763 };
 extern const int g_resultCupSpriteRes[8] = { 5286, 5284, 5283, 5287, 5285, 5288, 5290, 5289 };
@@ -9,8 +8,7 @@ extern const int g_resultCupSpriteRes[8] = { 5286, 5284, 5283, 5287, 5285, 5288,
  * screen (0x8013EC58..0x8014017C). Built with -RTTI on -inline deferred: the
  * unit emits the base list, vtable, names and records of the class.
  */
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/clsound/ClSound.h"

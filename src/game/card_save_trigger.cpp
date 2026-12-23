@@ -1,12 +1,8 @@
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /*
  * Card save trigger, 0x80093C28..0x8009450C.
  * Snapshots g_playerData into the card shadow (inlined card_force_backup_now)
  * and either starts the read/write state machine or a cleaning cycle.
  */
-C_REGION_END
-#pragma cplusplus on
 #include "game/mapeffect/WeatherSystem.h"
 #pragma exceptions on
 extern "C" {

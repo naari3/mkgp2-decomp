@@ -780,7 +780,7 @@
     "@747": "@etb_80008D04",
     "@748": "@eti_800217D0"
   },
-  "src/game/CardPrinterChecker_Draw.c": {
+  "src/game/CardPrinterChecker_Draw.cpp": {
     "__ct__11TextManagerFv": "TexMgr_Init",
     "__dt__11TextManagerFv": "TextManager_Dtor"
   },
@@ -832,14 +832,14 @@
     "extabindex_HeartCompoundItem_TickCarryPhase": "@eti_80023ED0",
     "extabindex_HeartCompoundItem_Update": "@eti_80023EDC"
   },
-  "src/game/TransparentDraw.c": {
+  "src/game/TransparentDraw.cpp": {
     "extab_TransparentDraw_DestroyEntry": "@etb_800080B8",
     "extab_TransparentDraw_SortAndDispatch": "@etb_800080C0",
     "extabindex_TransparentDraw_DestroyEntry": "@eti_80020F90",
     "extabindex_TransparentDraw_SortAndDispatch": "@eti_80020F9C",
     "__dt__15TDrawEntryOwnerFv": "TransparentDraw_DestroyEntry"
   },
-  "src/game/clMiyoshiCardCreate.c": {
+  "src/game/clMiyoshiCardCreate.cpp": {
     "__ct__14MiyoshiDisplayFv": "DisplayContext_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -885,7 +885,7 @@
     "@126": "@etb_80009490",
     "@127": "@eti_80022004"
   },
-  "src/game/CardSave_Tick_CaptureAndStart.c": {
+  "src/game/CardSave_Tick_CaptureAndStart.cpp": {
     "@63": "@etb_80009498",
     "@64": "@eti_80022010"
   },
@@ -2590,7 +2590,7 @@
     "@928": "@etb_80005D74",
     "@929": "@eti_8001F9D0"
   },
-  "src/game/csAnim.c": {
+  "src/game/csAnim.cpp": {
     "extab_fn_8013AE20": "@etb_8000D330",
     "extabindex_fn_8013AE20": "@eti_80024CBC",
     "extab_fn_8013B87C": "@etb_8000D350",
@@ -3139,7 +3139,7 @@
     "@160": "@etb_8000D80C",
     "@29": "PushPrompt_rodata_803607A8"
   },
-  "src/game/ResultFx.c": {
+  "src/game/ResultFx.cpp": {
     "__RTTI__17clCSPartsInerface": "data_8048E548_data_806CF694",
     "__dt__11TextManagerFv": "TextManager_Dtor",
     "__ct__11TextManagerFv": "TexMgr_Init",
@@ -7423,7 +7423,7 @@
     "@243": "@etb_8000D764",
     "@244": "@eti_80025040"
   },
-  "src/game/WarpDashMgr.c": {
+  "src/game/WarpDashMgr.cpp": {
     "__ct__11WarpDashMgrFiUcUcUc": "WarpDashMgr_Init",
     "__ct__8WarpZoneFPC8WarpNode": "WarpZone_CalcEdgeVectors",
     "__ct__10WarpCornerFv": "__ct__14SpecialFaceVecFv",
@@ -11080,7 +11080,7 @@
     "@491": "@etb_80005C88",
     "@492": "@eti_8001F8C8"
   },
-  "src/game/Metrics.c": {
+  "src/game/Metrics.cpp": {
     "__sinit_Metrics_c": "global:MetricsTable_Init",
     "__arraydtor$65": "global:MetricsTable_Shutdown",
     "__dt__10MetricSlotFv": "MetricsTable_DefaultDtor",
@@ -11303,7 +11303,7 @@
     "@510": "@etb_8000B754",
     "@511": "@eti_80024014"
   },
-  "src/game/ChallengeGoalCamera.c": {
+  "src/game/ChallengeGoalCamera.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@30": "@etb_8000BEB8",
@@ -11683,7 +11683,7 @@
     "@824": "@etb_80011E88",
     "@825": "@eti_80026EC4"
   },
-  "src/game/FlowPanel.c": {
+  "src/game/FlowPanel.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
@@ -11707,7 +11707,7 @@
     "@824": "@etb_80015560",
     "@825": "@eti_800281FC"
   },
-  "src/game/PcbListener.c": {
+  "src/game/PcbListener.cpp": {
     "__dt__11PcbListenerFv": "PcbListener_Dtor",
     "__ct__11PcbListenerFv": "PcbListener_Init",
     "@5": "@etb_80008EB4",
@@ -11877,7 +11877,7 @@
   "src/game/ItemAliasSprite.c": {
     "__ct__7ResCtrlFv": "ResCtrl_Init"
   },
-  "src/game/InputMgr.c": {
+  "src/game/InputMgr.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@11": "@etb_80005DF0",

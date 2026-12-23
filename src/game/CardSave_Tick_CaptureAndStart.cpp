@@ -1,8 +1,4 @@
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /* Card save tick: captures g_playerData into the backup shadow and starts the save. */
-C_REGION_END
-#pragma cplusplus on
 #pragma exceptions on
 extern "C" {
 #pragma pack(push, 1)
