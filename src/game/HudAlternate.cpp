@@ -15,7 +15,7 @@ clResultType02::clResultType02() {
 clResultType02::~clResultType02() {}
 void clResultType02::Enter(unsigned int state) {
     if (!this->child) {
-        RoundResult_UpdateShowResult(RoundResult_GetInstance());
+        (RoundResult_GetInstance())->UpdateShowResult();
         switch (state) {
         case RESULT_ACCOLADE:
             if (!clStream_IsPlaying(BGM_SYS_SLT)) { ClSound_PlayBgmStream(BGM_SYS_SLT,0); clStream_setVolume(BGM_SYS_SLT,ClSound_GetBgmVolume()); }

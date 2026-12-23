@@ -286,6 +286,12 @@ DebrisBurst_Update	Update__12CastleDebrisFv
 DebrisBurst_TriggerNear	TriggerNear__12CastleDebrisFP4Vec3f
 DebrisBurst_CountActive	CountActive__12CastleDebrisFv
 DebrisBurst_AllActive	AllActive__12CastleDebrisFv
+ItemObjectManager_RenderImpl	RenderImpl__17ItemObjectManagerFv
+ItemObjectManager_TickActiveItems	TickActiveItems__17ItemObjectManagerFv
+RoundResult_UpdateShowResult	UpdateShowResult__11RoundResultFv
+ItemObject_CheckKartCollision	CheckKartCollision__10ItemObjectFP10ItemObject
+ItemObject_CheckPairCollision	CheckPairCollision__10ItemObjectFP10ItemObject
+SuikaBallObj_Render	Render__12SuikaBallObjFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -663,6 +669,8 @@ RefillChoice_ctor	__ct__12RefillChoiceFv
 LampTester_Select	Select__12clAdjustmentFi
 LampTester_Update	Update__12clAdjustmentFv
 LampTester_Draw	Draw__12clAdjustmentFv
+SuikaBallObj_Init	__ct__12SuikaBallObjFPCc
+SuikaBallObj_Dtor	__dt__12SuikaBallObjFv
 ```
 
 ## Kept as they are (12-23)
