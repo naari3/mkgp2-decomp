@@ -298,7 +298,7 @@ extern void KartReaction_Front(void *);
 extern void KartReaction_Side(void *);
 extern void MediaBoard_PollCompletion(void *snd, float v);
 extern void MediaBoard_SendAndCheck(void *);
-extern void Mtx4x4_TransposeTo4x3(void *, void *);
+#include "game/Mtx4x4_TransposeTo4x3.h"
 extern void PlayCamera_Dtor();
 extern void PlayCamera_Init();
 extern void RankLog_OnHit(void *, int);
