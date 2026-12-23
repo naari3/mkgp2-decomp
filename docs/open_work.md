@@ -337,10 +337,9 @@ used to force an order.
   `g_kpCastleChallengeJointNames[88]` is a joint name list followed by object
   rows in one object (two tables joined?); the object tables themselves
   are typed since 18:15Z (CourseObject moved to game/types/CourseObject.h).
-  CardCreate_Page's step tables
-  cast their functions because the file's prototypes say `void f()` while
-  most definitions return unsigned char (card_eject_init and
-  PostRace_StartScoreEntryFlow really return void). MiniGame.c's
+  CardCreate_Page's step tables cast only the two PostRace_StartScoreEntryFlow
+  functions now (they really return void; the other prototypes match their
+  unsigned char definitions since 12-23 evening). MiniGame.c's
   g_nokoNokoCoinTables mixes step tables with plain int arrays (YI), so its
   casts stay.
 
