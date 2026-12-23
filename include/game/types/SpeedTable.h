@@ -1,7 +1,11 @@
 #ifndef GAME_TYPES_SPEEDTABLE_H
 #define GAME_TYPES_SPEEDTABLE_H
 
-struct SpeedPt;
+/* One point of a speed curve. */
+typedef struct SpeedPt {
+    float key;
+    float speed;
+} SpeedPt;
 
 /* Merged from 2 per-TU views by tools/struct_merge.py: members are
  * the ones some TU accesses; the size is the largest any view declared. */

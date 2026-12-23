@@ -22,11 +22,6 @@ SuspParam g_suspParams[2] = {
 
 /* ---- KartMovement_CalcMaxSpeed ---- */
 #pragma cplusplus off
-typedef struct SpeedPt {
-    float key;
-    float speed;
-} SpeedPt;
-
 #include "game/types/SpeedTable.h"
 
 
