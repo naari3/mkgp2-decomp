@@ -449,13 +449,17 @@ s32 acBind(s32 s, const void* addr, s32 len) {
     return k->result;
 }
 
-/* The staged address follows the 32-bit length word. The board uses 32-bit
+/* The staged accept request: the 32-bit length word, then the address. */
+struct AcAcceptRequest {
+    u32 length;
+    u8 address[0x40];
+};
+
+/* Board address of the request's address field. The board uses 32-bit
  * offsets, including when a host pointer is wider. */
 static inline u32 AcceptAddressOffset(u32 base, u32 off) {
 #ifdef __MWERKS__
-    /* fakematch (permuter): byte pointer indexing keeps the +4 before the
-     * board base addition. natural: base + sizeof(u32) + off. */
-    return (u32)(((u8*)base + sizeof(u32)) + off);
+    return (u32)((struct AcAcceptRequest*)(base + off))->address;
 #else
     return base + (u32)sizeof(u32) + off;
 #endif
