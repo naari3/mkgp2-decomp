@@ -2789,6 +2789,12 @@ statement orders); each step came from reading which value had which vreg.
 
 ## 98. One saved register off for a late inline `this` temp: move two named locals of an earlier block into a level-1 inline (fn_801BE170 = NameEntry::Update, 23 -> 0 lines, fakematch, 11-10)
 
+**Resolved 12-23 without the helper**: the key-move block is written out in
+`NameEntry::Update` again and the stick direction and held button come from
+two inline getters with a local each (`InputDir`, `InputHeld` in
+game/clFlowCard.cpp). Their locals become early temporaries, which gives the
+target registers. The text below is the history.
+
 Symptom: the owner pointer of `(*it)->Tick()` at the end of the function sits
 in r28 where the target has r26; everything else is equal. `mwtrace`
 (`Update__9NameEntryFv`, the mangled name is needed) shows the order of the

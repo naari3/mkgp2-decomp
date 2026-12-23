@@ -550,10 +550,16 @@ index 5d81f4b..782180c 100644
          while (1) {
              any_inline_expanded = FALSE;
 diff --git a/src/compiler/frontend/CParser.c b/src/compiler/frontend/CParser.c
-index c1cacc5..ebe1a21 100644
+index c1cacc5..9287c8c 100644
 --- a/src/compiler/frontend/CParser.c
 +++ b/src/compiler/frontend/CParser.c
-@@ -618,10 +618,14 @@ void CParser_SetUniqueID(SInt32 id) {
+@@ -1,3 +1,5 @@
++#include <stdio.h>
++#include <stdlib.h>
+ #include "compiler/CParser.h"
+ #include "compiler/IroPointerAnalysis.h"
+ #include "compiler/IrOptimizer.h"
+@@ -618,10 +620,14 @@ void CParser_SetUniqueID(SInt32 id) {
      uniqueid = id;
  }
  
@@ -569,6 +575,37 @@ index c1cacc5..ebe1a21 100644
      return GetHashNameNodeExport(buf);
  }
  
+@@ -3580,6 +3586,14 @@ static void CParser_GlobalCleanup(Boolean runClassActions) {
+ 
+         if (runClassActions) {
+             if (cparser_classactions) {
++                {
++                    const char* tp = getenv("MWCC_TRACE_INLINE");
++                    FILE* tf = tp ? fopen(tp, "a") : NULL;
++                    if (tf) {
++                        fprintf(tf, "CLASSACT run %s\n", cparser_classactions->tclass->classname ? cparser_classactions->tclass->classname->name : "-");
++                        fclose(tf);
++                    }
++                }
+                 CClass_ClassAction(cparser_classactions->tclass);
+                 cparser_classactions = cparser_classactions->next;
+                 working = TRUE;
+@@ -3665,6 +3679,15 @@ void CParser_NewCallBackAction(Object* obj, TypeClass* tclass) {
+ 
+ void CParser_NewClassAction(TypeClass* tclass) {
+     struct ClassAction* act = galloc(sizeof(struct ClassAction));
++    {
++        /* class action trace (MWCC_TRACE_INLINE=file, appended); output-neutral */
++        const char* tp = getenv("MWCC_TRACE_INLINE");
++        FILE* tf = tp ? fopen(tp, "a") : NULL;
++        if (tf) {
++            fprintf(tf, "CLASSACT push %s\n", tclass->classname ? tclass->classname->name : "-");
++            fclose(tf);
++        }
++    }
+     act->next = cparser_classactions;
+     act->tclass = tclass;
+     cparser_classactions = act;
 diff --git a/src/compiler/optimizer/IroUtil.c b/src/compiler/optimizer/IroUtil.c
 index 9cae5dd..e12b4bd 100644
 --- a/src/compiler/optimizer/IroUtil.c
@@ -586,3 +623,85 @@ index 9cae5dd..e12b4bd 100644
      expr->temp = create_temp_object(expr->linear->rtype);
      return IRO_FindVar(expr->temp, TRUE, TRUE);
  }
+diff --git a/src/compiler/backend/ObjGen_PPC_EABI.c b/src/compiler/backend/ObjGen_PPC_EABI.c
+index 20998a6..bd6861d 100644
+--- a/src/compiler/backend/ObjGen_PPC_EABI.c
++++ b/src/compiler/backend/ObjGen_PPC_EABI.c
+@@ -315,6 +315,12 @@ void ObjGen_SymFunc(Object* func) {
+ 
+ void ObjGen_SegmentName(HashNameNode* name) {}
+ 
++#include <stdlib.h>
++/* source-file trace (MWCC_TRACE_INLINE=file, appended); output-neutral */
++static FILE* og_trace(void) {
++    const char* p = getenv("MWCC_TRACE_INLINE");
++    return p ? fopen(p, "a") : NULL;
++}
+ void ObjGen_SrcBreakName(HashNameNode* name, SInt32 fileModDate, Boolean unused) {
+     CNameNode* file;
+     CNameNode* last;
+@@ -336,6 +342,13 @@ void ObjGen_SrcBreakName(HashNameNode* name, SInt32 fileModDate, Boolean unused)
+     CurFile->lastLine = -1;
+     CurFile->key = name;
+     CurFile->uid = ++uid_counter;
++    {
++        FILE* tf = og_trace();
++        if (tf) {
++            fprintf(tf, "SRCNEW %s\n", name->name);
++            fclose(tf);
++        }
++    }
+ }
+ 
+ void init_xref_anchors(void) {
+@@ -1233,6 +1246,13 @@ ObjGenSection* ObjGen_DeclareCode(Object* object, SInt32 size) {
+         size > 256) {
+         PPCError_Warning(PPCERR_INTERRUPT_FUNCTION_TOO_BIG, object, size);
+     }
++    {
++        FILE* tf = og_trace();
++        if (tf) {
++            fprintf(tf, "SRCFN %s file=%s sect=%d\n", CMangler_GetLinkName(object)->name, (CurFile && CurFile->key) ? CurFile->key->name : "-", (int)section->context);
++            fclose(tf);
++        }
++    }
+     sym = AddFunction(object, size, section);
+     if ((UInt32)sym->alignment > section->shdr.sh_addralign) {
+         section->shdr.sh_addralign = sym->alignment;
+diff --git a/src/compiler/frontend/CInit.c b/src/compiler/frontend/CInit.c
+index 752dab4..bdc7e90 100644
+--- a/src/compiler/frontend/CInit.c
++++ b/src/compiler/frontend/CInit.c
+@@ -1,4 +1,6 @@
+ #include "compiler/CInit.h"
++#include <stdio.h>
++#include <stdlib.h>
+ #include "compiler/CABI.h"
+ #include "compiler/CClass.h"
+ #include "compiler/CDecl.h"
+@@ -3422,6 +3424,25 @@ static void declaredata(
+         if (copts.filesyminfo) {
+             CPrep_SetSourceFile(&cparser_fileoffset);
+         }
++        {
++            /* data trace (MWCC_TRACE_INLINE=file, appended); output-neutral */
++            const char* tp = getenv("MWCC_TRACE_INLINE");
++            FILE* tf = tp ? fopen(tp, "a") : NULL;
++            if (tf) {
++                fprintf(tf, "DATA %s size=%d ro=%d", obj->name ? obj->name->name : "-", (int)size, (int)is_readonly);
++                if (is_readonly && data && size > 3 && size < 64) {
++                    int ti;
++                    fputs(" \"", tf);
++                    for (ti = 0; ti < size && ti < 40; ti++) {
++                        char tc = ((char*)data)[ti];
++                        fputc((tc >= 32 && tc < 127) ? tc : '.', tf);
++                    }
++                    fputs("\"", tf);
++                }
++                fputc('\n', tf);
++                fclose(tf);
++            }
++        }
+         if (is_readonly) {
+             ObjGen_DeclareReadOnlyData(obj, data, list, size);
+         } else {

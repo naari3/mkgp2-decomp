@@ -20,6 +20,26 @@ CInline.c; names are link names):
         a destructor, or is variadic), 3 = as a statement, 6 = as an expression.
   INLCHK caller <- callee no(body not seen)
 
+The same file also shows where things are generated (ObjGen_PPC_EABI.c,
+CInit.c, CParser.c), in order:
+
+  SRCFN <function> file=<source file> sect=<n>
+        one function generated; under -sym on it goes to the .text of that
+        file (the file its definition is in; the static initializer takes the
+        file of the function generated before it). Sections appear in the
+        object in the order of their first function.
+  SRCNEW <source file>          first function or data object of a file
+  DATA <object> size=<n> ro=<0|1> ["text"]
+        one data object declared (strings as they are pooled)
+  CLASSACT push|run <class>
+        a class table is queued (when its key function is defined, or when a
+        table without one is first referenced) / emitted. The queue is a
+        stack: emitted last-queued first, after the ordinary and inline
+        functions and before the template instances.
+
+Lines of the two kinds can share a text line (two writers): filter with
+a REGEX without ^, or grep -o.
+
 A function that is not expanded is generated right behind the first function
 that calls it (docs/thread_tips.md, "Why a header function is generated behind
 its user and not expanded").
@@ -43,7 +63,9 @@ def trace(unit: str) -> list[str]:
         o = cmd.index("-o")
         cmd[o + 1] = os.path.join(d, "out.o")
         tf = os.path.join(d, "inline.txt")
-        r = subprocess.run(cmd, cwd=mwtrace.ROOT, env=dict(os.environ, MWCC_TRACE_INLINE=tf),
+        env = dict(os.environ, MWCC_TRACE_INLINE=tf)
+        env.setdefault("MWCC_SJIS", "1")  # sources are UTF-8; the build converts them
+        r = subprocess.run(cmd, cwd=mwtrace.ROOT, env=env,
                            capture_output=True, text=True)
         if r.returncode:
             sys.exit(r.stdout + r.stderr)
