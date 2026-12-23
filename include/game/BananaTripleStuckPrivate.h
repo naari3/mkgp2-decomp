@@ -6,8 +6,8 @@ typedef struct BananaDriverState {
     unsigned char count, rebound, dispatchHit, pad3;
     unsigned int timer;
     unsigned char pad8[0x34 - 8];
-    Vec3 delta;
-    Vec3 offset;
+    Vec delta;
+    Vec offset;
     unsigned char pad4c[0x9c - 0x4c];
     void *driver;
 } BananaDriverState;

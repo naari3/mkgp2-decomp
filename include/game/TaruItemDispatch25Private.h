@@ -9,7 +9,7 @@ typedef struct TaruState {
     unsigned int timer, timer2, timer3, timer4;
     float height, lift;
     unsigned char pad1c[0x34-0x1c];
-    Vec3 velocity, offset;
+    Vec velocity, offset;
     unsigned char pad4c[0x9c-0x4c];
     void *driver;
 } TaruState;

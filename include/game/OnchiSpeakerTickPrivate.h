@@ -6,7 +6,7 @@ typedef struct OnchiSpeakerTickState {
     unsigned int timer, timer8, timerc, timer10;
     float height, lift;
     unsigned char pad1c[0x34 - 0x1c];
-    Vec3 delta;
+    Vec delta;
     unsigned char pad40[0xc];
     void *effect;
 } OnchiSpeakerTickState;
