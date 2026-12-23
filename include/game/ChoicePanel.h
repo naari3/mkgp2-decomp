@@ -9,11 +9,12 @@
  *
  * The units that own a panel include the bodies: resultscene_nm1,
  * clCSSceneAccoladeTA, clFlowCard, clCSSceneNextRaceBT, BattleContinueScene,
- * clFlowEntry, clFlowEntryBT, clMnCardT01, CardCreditFlow. Left:
- * ContinueScene.cpp with its parts ContinueSceneTick and ContinueSceneDraw,
- * which use the declarations below (the file needs -rostr and its string
- * order first: its .rodata ends with the vector texts at 0x803F08B4, now
- * game/autodata/rodata_803F08B4.c). What a unit needs:
+ * ContinueScene, clFlowEntry, clFlowEntryBT, clMnCardT01, CardCreditFlow.
+ * Left: ContinueSceneTick and ContinueSceneDraw, parts of ContinueScene.cpp
+ * still built apart with other flags, which use the declarations below.
+ * (ContinueScene.cpp's .rodata ends in the target with the vector texts at
+ * 0x803F08B4, now game/autodata/rodata_803F08B4.c: the file needs -rostr and
+ * its string order before it can own them.) What a unit needs:
  *   - game/ChoicePanelClass.h as its first include (the class with its
  *     std::vector lists and TextManager's inline destructor), then
  *     game/ChoicePanelInline.h behind its own headers;

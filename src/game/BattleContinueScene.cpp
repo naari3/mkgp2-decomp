@@ -344,7 +344,6 @@ confirmed_:
 }
 
 
-#pragma auto_inline off
 void clRsContinueTaskBT::Cancel() {
     ChoicePanel_Choose(detail, 0, 0);
     fader.p->Step();

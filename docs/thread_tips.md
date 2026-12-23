@@ -5045,6 +5045,13 @@ Two estimate and register facts from the same unit:
   `unsigned char`: `InputState::Decided()`. With it clFlowEntry and
   clFlowEntryBT pass a bool to ChoicePanel_Update as the real declaration
   wants, and clFlowCard's card state lost its cast mark.
+- `#pragma auto_inline off` in front of a task's own functions (Create
+  must call the constructor, not take it in) went away in
+  BattleContinueScene, ContinueScene and CardCreditFlow once the units
+  included the panel's inline header: the constructor calls
+  `new ChoicePanel(...)`, whose estimate (514) is counted into the
+  constructor's own, so the automatic inliner leaves it alone. A pragma of
+  that kind is a sign of a missing inline callee, not of a setting.
 - A value read through an inline getter that has its own local
   (`static inline int InputDir() { int d = GetInput()->dir; return d; }`)
   gets an early temporary, numbered above the caller's named locals, and so a
