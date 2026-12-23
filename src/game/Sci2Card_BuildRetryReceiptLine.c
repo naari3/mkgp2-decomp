@@ -1880,7 +1880,7 @@ return lbl_805AC5A4_p19;
 
 /* ==== game/Sci2Card_PopulateRankRowByMode.c (0x800997e4) ==== */
 extern unsigned char PlayerData_HasReachedRound(void *data, int key, int rank, int kind);
-extern int g_gameMode;
+#include "game/clGame.h"
 void Sci2Card_PopulateRankRowByMode(int *key, unsigned char *ranks, unsigned char *mode)
 {
 PlayerData *alt = &g_playerDataBackup;

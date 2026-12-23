@@ -13,7 +13,7 @@ extern "C" {
 unsigned char g_cardT02PopupAlt;
 int g_cardT02WaitStep;
 extern PlayerData g_playerData;
-extern int g_currentSceneState;
+#include "game/clGame.h"
 void MsgPopup_Open(int);
 void card_save_trigger(int);
 unsigned char CardSave_Tick();

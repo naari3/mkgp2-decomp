@@ -182,7 +182,7 @@ extern u32 isJapanese(void);
 extern void *memset(void *, int, unsigned int);
 extern u16 CardChar_ToSjis(u16);
 extern u8 NameCheck_CardName(u16 *);
-extern int g_characterId;
+#include "game/clGame.h"
 
 /* `flag` is declared before `progress` so that, with copy propagation off,
  * the loaded word keeps its own low-numbered register and `progress` is
@@ -379,7 +379,6 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
 extern void *memset(void *dst, int value, unsigned int size);
 extern u16 CardChar_ToSjis(u16 value);
 extern u8 NameCheck_CardName(u16 *name);
-extern int g_characterId;
 
 /* Sizes are the actual symbols.txt string extents, not guessed SDA hints. */
 
@@ -498,7 +497,6 @@ int bitpack_get_used_bits(void *);
 void MemoryManager_TimedFree(void *);
 void SetCardVolumeFlagByte(u8);
 extern PlayerData g_playerData;
-extern u8 g_cardHasUra;
 }
 void *operator new(size_t);
 void operator delete(void *);

@@ -9604,7 +9604,15 @@
     "kVariantItems4": "global:kVariantItems4",
     "kVariantItems5": "global:kVariantItems5",
     "__nw__FUl": "Alloc",
-    "__dl__FPv": "MemoryManager_TimedFree"
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@184": "@etb_80009370",
+    "@185": "@eti_80021E84",
+    "@222": "@etb_80009378",
+    "@223": "@eti_80021E90",
+    "@256": "@etb_80009380",
+    "@257": "@eti_80021E9C",
+    "@297": "@etb_80009388",
+    "@298": "@eti_80021EA8"
   },
   "src/game/RankLog.cpp": {
     "ms_instance__23teSingleton<9clRankLog>": "g_rankLog",

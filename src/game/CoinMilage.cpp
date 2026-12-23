@@ -117,7 +117,6 @@ int g_coinMilestoneRewardPos;
 int g_earnedCoins;
 int baseCoins;
 int g_coinMilageBeforeRace;
-extern int g_characterId;
 
 extern int g_coinMilestoneRewards[57];
 
@@ -264,12 +263,6 @@ extern int extraBattleBonus;
 extern int battleBonus;
 extern int positionBonus;
 extern int winBonus;
-extern int g_ccClass;
-extern int g_gameMode;
-extern int g_cupId;
-extern int g_longRoundFlag;
-extern int g_reverseRoundFlag;
-extern unsigned char g_raceEnded;
 extern float g_totalRaceTime;
 #include "game/RoundResult.h"
 
