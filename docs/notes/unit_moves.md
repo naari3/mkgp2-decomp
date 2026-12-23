@@ -128,3 +128,4 @@ include/game/auto_ONKARTHIT_block.h	include/game/car.h
   and include "game/GameIds.h" after their first #include; a port hunk on
   those lines needs its context adjusted. clFlow.cpp also passes
   BGM_SYS_SLT to its clStream/ClSound calls instead of 1.
+- 2026-12-23 lane 3: src/game/Item.c includes "game/GameIds.h" after its first #include (line 2) and names two item-kind comparisons (lines ~505 and ~1910); the port hunk at line 240 only moves by one line.
