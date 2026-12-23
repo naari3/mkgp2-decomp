@@ -5440,11 +5440,11 @@ unsigned char g_rendererGateFlag = 1;
 unsigned char g_namCamFlag = 1;
 int g_courseObjectLap = -1;
 int g_syncCupId = -1;
-void *g_debugDaytimeLabels[4] = {
-    (void *)&"DAYTIME",
-    (void *)&"EVENING",
-    (void *)&"NIGHT",
-    (void *)&SetCourseParams_rodata_80320604,
+char *g_debugDaytimeLabels[4] = {
+    "DAYTIME",
+    "EVENING",
+    "NIGHT",
+    (char *)SetCourseParams_rodata_80320604,
 };
 /* Left behind by code the original link dropped. */
 char clGame_data_8040E1D4[24] = "ERROR! No stage number.";
