@@ -14,6 +14,7 @@ struct Sci2Port;
 typedef struct Sci2Card {
 #ifdef __cplusplus
     Sci2Card();
+    void AllocAndOpenSci2();
 
     inline void ClearRx()
     {

@@ -35,17 +35,17 @@ extern "C" Sci2Card *const g_sci2CardInstance = 0;
 const double lbl_806D2EC0 = 106.921875;
 const double lbl_806D2EC8 = 0.41766357421875;
 
-extern "C" void Sci2Card_AllocAndOpenSci2(Sci2Card *card)
+void Sci2Card::AllocAndOpenSci2()
 {
     Sci2Port *port;
-    card->m_port = new Sci2Port;
-    port = card->m_port;
+    m_port = new Sci2Port;
+    port = m_port;
     port->Open();
 }
 
 Sci2Card::Sci2Card()
 {
-    Sci2Card_AllocAndOpenSci2(this);
+    AllocAndOpenSci2();
     m_txBuf = 0;
     m_rxBuf = 0;
     m_retry = 8;

@@ -426,10 +426,12 @@ struct NameEntry;
 
 /* --- the card flow itself --- */
 
+struct ResCtrl;
 struct KeyLabel {
     int res;
     int x;
     int y;
+    inline ResCtrl MakeResCtrl() const;
 };
 
 extern "C" int Glyph_GetLargeResource(unsigned short code);
@@ -768,7 +770,6 @@ static inline int IsAsciiKeyboard() {
     return isJapanese() == 0 ? 1 : 0;
 }
 
-extern "C" inline ResCtrl KeyLabel_MakeResCtrl(const KeyLabel *k);
 
 extern "C" {
 extern const float lbl_806D9A7C;
@@ -925,10 +926,10 @@ KeyTable g_kanaMarkTables[4] = {
 
 
 
-extern "C" inline ResCtrl KeyLabel_MakeResCtrl(const KeyLabel *k) {
+inline ResCtrl KeyLabel::MakeResCtrl() const {
     ResCtrl r;
-    r.resId = k->res;
-    r.Show(k->x, k->y, lbl_806D9A34);
+    r.resId = res;
+    r.Show(x, y, lbl_806D9A34);
     return r;
 }
 
@@ -938,7 +939,7 @@ extern "C" inline ResCtrl KeyLabel_MakeResCtrl(const KeyLabel *k) {
 template <class T> void ShowLabels(const T *list, int n, int layer) {
     const T *p = list;
     for (int i = 0; i < n; i++) {
-        ResCtrl r = KeyLabel_MakeResCtrl(p);
+        ResCtrl r = p->MakeResCtrl();
         SpriteHandle_DrawOnce(&r, layer);
         p++;
     }
