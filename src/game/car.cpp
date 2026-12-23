@@ -1076,7 +1076,6 @@ extern "C" void Vec3c_Dtor();
 extern "C" void __dt__Q23std9exceptionFv();
 extern "C" void Collide__11clCarObjectFP10KartDriver(); /* clCarObject::Collide */
 extern "C" void TryStartByCategory__14ItemStateBlockFiPv(); /* ItemStateBlock::TryStartByCategory */
-extern "C" void Explosion__14ItemStateBlockFiPCv(); /* ItemStateBlock::Explosion */
 extern "C" void Trap__14ItemStateBlockFiPv(); /* ItemStateBlock::Trap */
 extern "C" void Projectile__14ItemStateBlockFiPv(); /* ItemStateBlock::Projectile */
 extern "C" void ApplyImpact__11clCarObjectFifff(); /* clCarObject::ApplyImpact */
@@ -1088,7 +1087,6 @@ extern "C" void MainUpdate__11clCarObjectFPv(); /* clCarObject::MainUpdate */
 #pragma section R ".extab_user"
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_OnKartHit = { 0x380A0000, 0x000001E0, 0x00030010, 0x00000000, 0x82000008, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; void *f7; unsigned int f8; void *f9; } extab_ItemEffect_TryStartByCategory = { 0x280A0000, 0x000001FC, 0x00000018, 0x000002B8, 0x00000020, 0x00000000, 0x82000014, (void *)&Vec3c_Dtor, 0x82000008, (void *)&Vec3c_Dtor };
-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; void *f7; unsigned int f8; void *f9; unsigned int f10; void *f11; } extab_ItemEffect_Explosion = { 0x180A0000, 0x0000011C, 0x001A0020, 0x000001B0, 0x00000018, 0x00000000, 0x0200000C, (void *)&Vec3c_Dtor, 0x02000018, (void *)&Vec3c_Dtor, 0x82000024, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_ItemEffect_Trap = { 0x10CA0000, 0x000001E0, 0x00000010, 0x00000000, 0x82000014, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; unsigned int f6; void *f7; } extab_ItemEffect_Projectile = { 0x100A0000, 0x00000214, 0x00000010, 0x00000000, 0x0200001C, (void *)&Vec3c_Dtor, 0x82000028, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_ApplyImpactImpulseAndRumble = { 0x108A0000, 0x00000148, 0x00180010, 0x00000000, 0x8200002C, (void *)&Vec3c_Dtor };
@@ -1119,9 +1117,6 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 };
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffect_TryStartByCategory = {
     (void *)&TryStartByCategory__14ItemStateBlockFiPv, 0x00000344, (void *)&extab_ItemEffect_TryStartByCategory
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffect_Explosion = {
-    (void *)&Explosion__14ItemStateBlockFiPCv, 0x000001EC, (void *)&extab_ItemEffect_Explosion
 };
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffect_Trap = {
     (void *)&Trap__14ItemStateBlockFiPv, 0x0000023C, (void *)&extab_ItemEffect_Trap
@@ -4652,12 +4647,14 @@ static inline float ItemEffect_sqrtf(float x) {
     return x;
 }
 
-/* const arg: GC/2.6 then hoists the velocity loads into the prologue. */
+/* const arg: GC/2.6 then hoists the velocity loads into the prologue. The
+ * three vectors have destructors; p is declared where it is filled, so its
+ * cleanup range starts there as in the target's table. */
+#pragma exceptions reset
 void ItemStateBlock::Explosion(int idx, const void *arg) { /* 0x80051648 size:0x1EC  ItemEffect_Explosion */
     const ItemObject *obj = (const ItemObject *)arg;
-    Vec3 a; /* sp+0x24 */
-    Vec3 d; /* sp+0x18 */
-    Vec3 p; /* sp+0xc */
+    Vec3c a; /* sp+0x24 */
+    Vec3c d; /* sp+0x18 */
     void *bb;
     float vx, mag, vy, vz;
 
@@ -4697,6 +4694,7 @@ void ItemStateBlock::Explosion(int idx, const void *arg) { /* 0x80051648 size:0x
     }
     bb = this->owner->camera.get();
     ShadowBillboard_SetHoldMode(bb, 3);
+    Vec3c p; /* sp+0xc */
     {
         KartMovement *m2 = this->owner->movement.get();
         float fx, fy, fz;
@@ -4715,6 +4713,10 @@ void ItemStateBlock::Explosion(int idx, const void *arg) { /* 0x80051648 size:0x
  * (literal 1/60, multiplier through Proj_scale, id/flag pair copied as a struct). */
 static inline void Proj_scale(float *v, float k) { v[0] = v[0] * k; v[1] = v[1] * k; v[2] = v[2] * k; }
 void ItemStateBlock::Trap(int idx, void *arg) { /* 0x80051834 size:0x23C  ItemEffect_Trap */
+/* MWCC generates a function when it reaches the start of the next one, with
+ * the pragmas in force there: this one, inside Trap, still lets Explosion
+ * get its exception table from the compiler (Trap's is still written by hand). */
+#pragma exceptions off
     float scale = lbl_806D26FC;
     int i;
     if (arg != 0) {

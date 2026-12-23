@@ -7331,3 +7331,19 @@ What it took:
   local or `this` the compiler drops the `mr r5,r29` copy of the target.
 - The list<T*> destructors and Metrowerks::alloc_ptr's destructor are weak
   copies that mwld drops; list them in tools/extab_order.json too.
+
+## Hand-written extab back to the compiler (car.cpp, 12-23)
+
+A function with a hand-written entry (`.extab_user`) can get its table
+from the compiler again: give its locals their real class (`Vec3c`, with
+its empty destructor), declare each one where the target's table says its
+cleanup range starts, and compile it with exceptions on. Then name the
+compiler's `@N` entry and index with the old `@etb_`/`@eti_` names
+(`tools/at_label_remap.py apply --write` first, then replace the
+`extab_X`/`extabindex_X` keys).
+
+The catch: MWCC generates a function when it reaches the start of the
+next one, with the pragmas in force at that point. A `#pragma exceptions
+off` right after the function's closing brace already applies to it; put
+it inside the next function (ItemStateBlock::Explosion, whose `off` sits
+at the top of Trap's body).
