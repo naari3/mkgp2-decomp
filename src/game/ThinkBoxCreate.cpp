@@ -163,7 +163,7 @@ AIOwn<CollisionObject> extra;
 AIOwn<clEnemyRunInterface> run;
 AIOwn<AIItem> item;
 AIOwn<SteerMgr> steering;
-AIOwn<AIAux> aux;
+AIOwn<DriveBehavior> aux;
 AIPosition position;
 AIPosition previous;
 float matrix[12];

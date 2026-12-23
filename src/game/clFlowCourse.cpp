@@ -34,9 +34,6 @@ extern const float CourseNegativeOne;
 namespace course_rows {
 #include "game/C8CourseRowsPrivate.h"
 }
-#ifndef __MWERKS__ /* defined at the end of the file; declared here for the views in course_update */
-namespace course_rows { extern "C" { int CourseRows_SetState(CourseRows *self, int index, int state); int CourseRows_Advance(CourseRows *self, int index); } }
-#endif
 
 /* === .data 0x8049B1E0 === */
 namespace course_data {
@@ -186,13 +183,6 @@ extern short g_cupMapIds[][2];
 extern int g_gameMode, g_roundIndex, g_localPcbRole, g_syncCupId;
 extern signed char g_flowHintFade, g_flowHintVariant;
 extern PlayerData g_playerData;
-#ifdef __MWERKS__
-void CourseRows_SetState(clFlowCourse *, int, int);
-void CourseRows_Advance(clFlowCourse *, int);
-#else /* this namespace declares them with other types: views of the same functions */
-static inline void CourseRows_SetState(clFlowCourse *a0, int a1, int a2) { ((void (*)(clFlowCourse *, int, int))&course_rows::CourseRows_SetState)(a0, a1, a2); }
-static inline void CourseRows_Advance(clFlowCourse *a0, int a1) { ((void (*)(clFlowCourse *, int))&course_rows::CourseRows_Advance)(a0, a1); }
-#endif
 #ifdef __MWERKS__
 void ResCtrl_Clear(ResCtrl *);
 #else /* this namespace declares ResCtrl_Clear with other types: a view of the same object */
@@ -530,8 +520,6 @@ int clFlowCourse::Update() {
     using course_update::animIds;
     using course_update::courseArrows;
     using course_update::g_courseRowLayouts;
-    using course_update::CourseRows_SetState;
-    using course_update::CourseRows_Advance;
     using course_update::GetInputManager;
     using course_update::InputMgr_GetPlayer;
     using course_update::SetCourseParams;
@@ -555,14 +543,14 @@ int clFlowCourse::Update() {
     self->timer++;
     switch (self->state) {
     case clFlowCourse::STATE_INTRO:
-        if (self->timer == 1) CourseRows_SetState(self, 0, 1);
-        if (self->timer == 6) CourseRows_SetState(self, 1, 1);
-        if (self->timer == 10) CourseRows_SetState(self, 2, 1);
-        if (self->timer == 14) CourseRows_SetState(self, 3, 1);
-        if (self->timer == 18) CourseRows_SetState(self, 4, 1);
-        if (self->timer == 22) CourseRows_SetState(self, 5, 1);
-        if (self->timer == 26) CourseRows_SetState(self, 6, 1);
-        if (self->timer == 30) CourseRows_SetState(self, 7, 1);
+        if (self->timer == 1) self->SetRowState(0, 1);
+        if (self->timer == 6) self->SetRowState(1, 1);
+        if (self->timer == 10) self->SetRowState(2, 1);
+        if (self->timer == 14) self->SetRowState(3, 1);
+        if (self->timer == 18) self->SetRowState(4, 1);
+        if (self->timer == 22) self->SetRowState(5, 1);
+        if (self->timer == 26) self->SetRowState(6, 1);
+        if (self->timer == 30) self->SetRowState(7, 1);
         if (self->timer == 25) {
             self->cupName = new Sprite(0x84, 0, (3.2e+02f), (386.0f),
                 (CourseOne), (CourseOne), (CourseZero), (CourseOne));
@@ -577,9 +565,9 @@ int clFlowCourse::Update() {
             FlowTimer_Set(self->timeLeft);
             g_flowHintFade = 1; g_flowHintVariant = 0;
             UpdateArrows(self, courseArrows);
-            CourseRows_SetState(self, 0, 2);
-            for (int i = 1; i < 8; i++) CourseRows_SetState(self, i, 6);
-            for (int i = 8; i < 16; i++) CourseRows_SetState(self, i, 5);
+            self->SetRowState(0, 2);
+            for (int i = 1; i < 8; i++) self->SetRowState(i, 6);
+            for (int i = 8; i < 16; i++) self->SetRowState(i, 5);
             self->pageHintA = new Sprite(0x25, 1, (585.0f), (2.8e+02f),
                 (CourseOne), (CourseOne), (CourseZero), (CourseOne));
             self->pageHintB = new Sprite(0x28, 1, (704.0f), (2.8e+02f),
@@ -602,8 +590,8 @@ int clFlowCourse::Update() {
             if (self->firstHalfOnly && self->selection > 7) self->selection = 7;
         }
         if (previous != self->selection) {
-            CourseRows_SetState(self, previous, 6);
-            CourseRows_SetState(self, self->selection, 2);
+            self->SetRowState(previous, 6);
+            self->SetRowState(self->selection, 2);
             UpdatePreview(self, self->selection);
             UpdateArrows(self, courseArrows);
             if (previous == 7 && self->selection == 8) {
@@ -655,7 +643,7 @@ int clFlowCourse::Update() {
         default: break;
         }
         if (next != -1 || self->decided) {
-            CourseRows_SetState(self, self->selection, 3);
+            self->SetRowState(self->selection, 3);
             delete self->pageHintA; delete self->pageHintB;
             self->pageHintA = 0; self->pageHintB = 0; self->timer = 0;
             if (g_gameMode == GAMEMODE_VS) {
@@ -665,7 +653,7 @@ int clFlowCourse::Update() {
             } else {
                 self->state = clFlowCourse::STATE_DECIDED;
                 for (int i = 0; i < 18; i++)
-                    if (i != self->selection) CourseRows_SetState(self, i, 7);
+                    if (i != self->selection) self->SetRowState(i, 7);
             }
         }
         break;
@@ -694,8 +682,8 @@ int clFlowCourse::Update() {
     case clFlowCourse::STATE_VS_SHOW_PICK:
         if (self->timer < 5) break;
         if (self->timer == 5) {
-            for (int i = 0; i < 18; i++) if (i != self->selected) CourseRows_SetState(self, i, 7);
-            CourseRows_SetState(self, self->selected, 3);
+            for (int i = 0; i < 18; i++) if (i != self->selected) self->SetRowState(i, 7);
+            self->SetRowState(self->selected, 3);
         }
         if (self->timer <= 10) {
             float a = (CourseOne) - (float)(self->timer - 5) / (5.0f);
@@ -718,7 +706,7 @@ int clFlowCourse::Update() {
         }
         if (self->timer == 30) self->centerSelected = 1;
         if (self->timer == 120) {
-            CourseRows_SetState(self, self->selected, 4);
+            self->SetRowState(self->selected, 4);
             SetupExitSprites(self);
             self->exiting = 1; self->timer = 0; self->state = clFlowCourse::STATE_EXIT;
         }
@@ -729,7 +717,7 @@ int clFlowCourse::Update() {
             self->leftFrame->alpha = a; self->rightFrame->alpha = a;
         }
         if (self->timer > 42) {
-            CourseRows_SetState(self, self->selection, 4); SetupExitSprites(self);
+            self->SetRowState(self->selection, 4); SetupExitSprites(self);
             self->exiting = 1; self->advance = 1; self->timer = 0;
         }
         break;
@@ -822,7 +810,7 @@ int clFlowCourse::Update() {
     }
     if (self->prevArrow) Sprite_AdvanceAnim(self->prevArrow, (CourseAnimStep));
     if (self->nextArrow) Sprite_AdvanceAnim(self->nextArrow, (CourseAnimStep));
-    for (int i = 0; i < 18; i++) CourseRows_Advance(self, i);
+    for (int i = 0; i < 18; i++) self->AdvanceRow(i);
     if (self->centerSelected == 1 && self->slots[self->selected].sprite) {
         SetSpritePosition(self->slots[self->selected].sprite, (3.2e+02f), (218.0f));
     }
@@ -894,9 +882,13 @@ void clFlowCourse::Draw() {
         }
     }
 }
-namespace course_rows {
-extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
-    CourseRow *row = &self->rows[index];
+int clFlowCourse::SetRowState(int index, int state) {
+    using course_rows::RowAnimation;
+    using course_rows::RowLayout;
+    using course_rows::g_courseRowAnims;
+    using course_rows::g_courseRowLayouts;
+    using course_rows::SetRowScale;
+    CourseSlot *row = &slots[index];
     if (state != 5) {
         if (state == 1) { if (row->state != 0) return 0; }
         else { if (row->state == 0) return 0; }
@@ -913,7 +905,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
         SpriteAnim_Preload(row->sprite);
         SetRowScale(row->sprite,animations[1].scale);
-        row->sprite->SetPos(layout->x + self->x,layout->y);
+        row->sprite->SetPos(layout->x + scrollX,layout->y);
         break;
     }
     case 2: {
@@ -926,7 +918,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
         SpriteAnim_Preload(row->sprite);
         SetRowScale(row->sprite,animations[2].scale);
-        row->sprite->SetPos(layout->x + self->x,layout->alternateY);
+        row->sprite->SetPos(layout->x + scrollX,layout->alternateY);
         SpriteAnim_SetFlag(row->sprite,1);
         break;
     }
@@ -940,7 +932,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
         SpriteAnim_Preload(row->sprite);
         SetRowScale(row->sprite,animations[3].scale);
-        row->sprite->SetPos(layout->x + self->x,layout->alternateY);
+        row->sprite->SetPos(layout->x + scrollX,layout->alternateY);
         break;
     }
     case 4: {
@@ -953,7 +945,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
         SpriteAnim_Preload(row->sprite);
         SetRowScale(row->sprite,animations[4].scale);
-        row->sprite->SetPos(layout->x + self->x,layout->alternateY);
+        row->sprite->SetPos(layout->x + scrollX,layout->alternateY);
         break;
     }
     case 5: {
@@ -966,7 +958,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
         SpriteAnim_Preload(row->sprite);
         SetRowScale(row->sprite,animations[5].scale);
-        row->sprite->SetPos(layout->x + self->x,layout->y);
+        row->sprite->SetPos(layout->x + scrollX,layout->y);
         SpriteAnim_SetFlag(row->sprite,1);
         break;
     }
@@ -980,7 +972,7 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
         SpriteAnim_Preload(row->sprite);
         SetRowScale(row->sprite,animations[6].scale);
-        row->sprite->SetPos(layout->x + self->x,layout->y);
+        row->sprite->SetPos(layout->x + scrollX,layout->y);
         SpriteAnim_SetFlag(row->sprite,1);
         break;
     }
@@ -994,15 +986,20 @@ extern "C" int CourseRows_SetState(CourseRows *self, int index, int state) {
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
         SpriteAnim_Preload(row->sprite);
         SetRowScale(row->sprite,animations[7].scale);
-        row->sprite->SetPos(layout->x + self->x,layout->y);
+        row->sprite->SetPos(layout->x + scrollX,layout->y);
         break;
     }
     }
     return 1;
 }
 
-extern "C" int CourseRows_Advance(CourseRows *self, int index) {
-    CourseRow *row = &self->rows[index];
+int clFlowCourse::AdvanceRow(int index) {
+    using course_rows::RowAnimation;
+    using course_rows::RowLayout;
+    using course_rows::g_courseRowAnims;
+    using course_rows::g_courseRowLayouts;
+    using course_rows::SetRowScale;
+    CourseSlot *row = &slots[index];
     if (!row->sprite) return 0;
     if (Sprite_AdvanceAnim(row->sprite,(CourseAnimStep)) == 1) return 1;
     switch(row->state) {
@@ -1016,7 +1013,7 @@ extern "C" int CourseRows_Advance(CourseRows *self, int index) {
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
         SpriteAnim_Preload(row->sprite);
         SetRowScale(row->sprite,animations[5].scale);
-        row->sprite->SetPos(layout->x + self->x,layout->y);
+        row->sprite->SetPos(layout->x + scrollX,layout->y);
         SpriteAnim_SetFlag(row->sprite,1);
         break;
     }
@@ -1031,7 +1028,7 @@ extern "C" int CourseRows_Advance(CourseRows *self, int index) {
         Sprite_SetAnimParam(row->sprite,0x19AE,layout->c);
         SpriteAnim_Preload(row->sprite);
         SetRowScale(row->sprite,animations[2].scale);
-        row->sprite->SetPos(layout->x + self->x,layout->alternateY);
+        row->sprite->SetPos(layout->x + scrollX,layout->alternateY);
         SpriteAnim_SetFlag(row->sprite,1);
         break;
     }
@@ -1045,7 +1042,6 @@ extern "C" int CourseRows_Advance(CourseRows *self, int index) {
     return 1;
 }
 
-}
 namespace course_sel {
 extern "C" {
 void CourseSel_SetCourse(CourseSel *sel, int index) {

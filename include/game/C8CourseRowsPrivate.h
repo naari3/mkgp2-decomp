@@ -3,8 +3,6 @@
 
 #include "game/sprite/Sprite.h"
 #include "game/CreditHud.h"
-struct CourseRow { Sprite *sprite; int state; };
-struct CourseRows { char pad0[0x14]; float x; char pad18[0xC]; CourseRow rows[1]; };
 struct RowLayout { short a,b,c,pad; float x,y,alternateY; };
 struct RowAnimation { int resource; float scale; };
 struct RowSpriteView { int a,b,c; float x,y,scaleX,scaleY; };

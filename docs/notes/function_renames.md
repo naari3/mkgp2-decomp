@@ -417,6 +417,16 @@ BBox_HideAll	Hide__4BBoxFv
 BBox_HideEntries	HideList__4BBoxFv
 HomingTargetRef_Draw	Draw__9SharedRefFv
 HomingTargetRef_Update	Update__9SharedRefFv
+KartMovement_CalcMaxSpeed	CalcMaxSpeed__12KartMovementFi
+KartMovement_CalcCurrentSpeed	CalcCurrentSpeed__12KartMovementCFi
+KartMovement_CalcSpeedWithCoinBonus	CalcSpeedWithCoinBonus__12KartMovementCFUc
+KartMovement_SetPosition	SetPosition__12KartMovementFP4Vec3Uc
+KartMovement_GetWheelDrop	GetWheelDrop__12KartMovementFi
+KartMovement_SetTravelProgress	SetTravelProgress__12KartMovementFf
+KartMovement_TryJump	TryJump__12KartMovementFf
+KartMovement_SyncPrevMatrices	SyncPrevMatrices__12KartMovementFv
+CourseRows_SetState	SetRowState__12clFlowCourseFii
+CourseRows_Advance	AdvanceRow__12clFlowCourseFi
 clMrrDisp2_CalcCenter	CalcCenter__10clMrrDisp2FiPC13RivalPosition
 clMrrDisp2_UpdateFaces	UpdateFaces__10clMrrDisp2Fv
 clItemBoxManager_Draw_Inner	Draw_Inner__16clItemBoxManagerFv
@@ -479,6 +489,16 @@ clItemBoxResponder_IsCmdSlotFree	IsCmdSlotFree__18clItemBoxResponderFv
 BananaField_CheckCollision	CheckCollision__11BananaFieldFPA4_fP4Vec3
 BananaField_Render	Render__11BananaFieldFv
 LakituStart_UpdateCountdown	UpdateCountdown__11LakituStartFv
+DriveBehavior_Update	Update__13DriveBehaviorFv
+DriveBehavior_GetMatrix	GetMatrix__13DriveBehaviorFv
+DriveBehavior_IsItemLocked	IsItemLocked__13DriveBehaviorFv
+DriveBehavior_GetWpType9Flag	GetWpType9Flag__13DriveBehaviorFv
+DriveBehavior_GetSpeedScale	GetSpeedScale__13DriveBehaviorFv
+DriveBehavior_GetAcceleration	GetAcceleration__13DriveBehaviorFv
+DriveBehavior_GetSpeedFactor	GetSpeedFactor__13DriveBehaviorFv
+DriveBehavior_ShouldSpin	ShouldSpin__13DriveBehaviorFv
+DriveBehavior_QueueItemReaction	QueueItemReaction__13DriveBehaviorFi
+DriveBehavior_HandleWpType	HandleWpType__13DriveBehaviorFi
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -1462,3 +1482,16 @@ Offset- or number-style names left alone, and why:
   old name is gone; clGameBattle.cpp and TaMode_FrameUpdate.cpp, which have a
   mkgp2-pc port patch, call `path->RegisterCarObject(...)`; clEnemyThink's
   path field and its g_pathSystem extern are `PathManager *`).
+- 12-23, lane 2: DriveBehavior (clEnemyHitPosture.cpp) moved to
+  include/game/types/DriveBehavior.h and replaces clEnemyThink's AIAux
+  stand-in (EnemyKartParts.h keeps a forward declaration for ThinkBoxCreate).
+  clEnemyThink.cpp now builds as an MslObject with cflags_msl_cpp (the class
+  holds a std::deque). Renames: DriveBehavior_{Update, GetMatrix,
+  GetWpType9Flag, GetSpeedScale, GetAcceleration, GetSpeedFactor, ShouldSpin,
+  QueueItemReaction, HandleWpType} -> the DriveBehavior members
+  (`Update__13DriveBehaviorFv`, `QueueItemReaction__13DriveBehaviorFi`, ...);
+  PathFollower_IsItemLocked -> IsItemLocked__13DriveBehaviorFv;
+  __ct__13DriveBehaviorFPvPv -> __ct__13DriveBehaviorFP10KartDriverP13TornadoEffect;
+  __dt__5AIAuxFv -> __dt__13DriveBehaviorFv;
+  __dt__13AIOwn<5AIAux>Fv -> __dt__22AIOwn<13DriveBehavior>Fv. The two json
+  renames that tied AIAux to DriveBehavior are gone.

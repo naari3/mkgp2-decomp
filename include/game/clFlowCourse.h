@@ -23,7 +23,7 @@ struct CourseIcon {
 
 #include "game/types/CourseBanner.h"
 
-struct CourseSlot { Sprite *sprite; int state; };  /* same layout as CourseRow */
+struct CourseSlot { Sprite *sprite; int state; };
 /* The course select flow scene (game/clFlowCourse.cpp). */
 struct clFlowCourse : clFlowProcess {
     /* state. advance steps to the next number, so the order matters. Versus
@@ -63,6 +63,8 @@ struct clFlowCourse : clFlowProcess {
     virtual ~clFlowCourse();
     virtual int Update();
     virtual void Draw();
+    int SetRowState(int index, int state);  /* a course slot's sprite and state */
+    int AdvanceRow(int index);
 };
 
 extern "C" int FlowCourse_GetCup(int);

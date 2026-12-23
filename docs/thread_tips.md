@@ -7641,7 +7641,6 @@ a block that ends where its range ends.
 - Sci2Card_Tick: its only caller is BootDispatcher, and game/types/Sci2Card.h
   does not compile there (Sci2Port.h needs AmUart_* declarations);
   Sci2Card_Singleton_Get is `void *` in about ten units, two of them C.
-- ItemSelect_*, ItemStateGuard_*: car.cpp (lane 1) calls them through views.
 - clItemBoxManager Draw/Update/RegisterResponder/UnregisterResponder: the
   class holds two std::list members, so moving it to clItemBoxManager.h
   would make every caller (about 18 units, none built with cflags_msl_cpp)
@@ -7664,6 +7663,21 @@ a block that ends where its range ends.
 - KartDriver_GetJObjRootIfReady: the enemy AI calls it on `void *` drivers.
 - clCSSceneAttract: `delete drivers[i]` is 4 bytes shorter than the
   KartDriver_Dtor call, so the calls stay.
+- CollisionObject_SetBox/SetPosAndBounds: the callers pass three different
+  vector types (Vec3 in car.cpp, PhysicsPlainVec in clEnemyRunInterface,
+  Vec in clEnemyThink) where the definition takes const Vec *.
+- ChallengeGoalCamera_Update: it takes float (*)[4], and its eight callers
+  pass KartDriver_GetKartRootMtx, which units declare as float *, const
+  float * or float (*)[4]. Typing that function once comes first.
+- RaceDigitList_Insert: returns the iterator by hidden pointer; clRecDisp
+  and RaceDigitGapPrivate.h call it with their own DigitList/LapNode views.
+- ResourceSlot_Load/Clear: in a C region of SpriteHandle.cpp.
+- PtrHolder_Destroy: a deleting destructor written out by hand (flag
+  argument, returns this).
+- ItemStateGuard_IsActive/PruneIfDeadAndReport: ItemStateGuard is really
+  C7ItemOwners (active action at 0x18, CarBodyDamage.cpp has the full class);
+  the functions are its members once C7ItemOwners has a header that car.cpp,
+  CarBodyDamage.cpp and ItemStateGuard.cpp share.
 
 ## C units built with -Cpp_exceptions on, moved to .cpp (lane 3, 12-23)
 

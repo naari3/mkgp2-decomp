@@ -45,30 +45,30 @@ static inline float LookupSpeed(KartMovement *k) {
     return s;
 }
 
-float KartMovement_CalcMaxSpeed(KartMovement *k) {
-    return lbl_806D96DC * LookupSpeed(k);
+float KartMovement::CalcMaxSpeed(int) {
+    return lbl_806D96DC * LookupSpeed(this);
 }
 } /* extern "C" */
 
 /* ---- KartMovement_CalcCurrentSpeed ---- */
 extern "C" {
 #include "game/kartmove/speed_private.h"
-float KartMovement_CalcCurrentSpeed(const KartSpeedState *k) {
+float KartMovement::CalcCurrentSpeed(int) const {
     float s;
-    s = k->velocity.z*k->velocity.z + (k->velocity.x*k->velocity.x + k->velocity.y*k->velocity.y);
+    s = velocity.z*velocity.z + (velocity.x*velocity.x + velocity.y*velocity.y);
     KART_SPEED_ROOT(s);
     return s * lbl_806D96DC;
 }
 
 /* ---- KartMovement_CalcSpeedWithCoinBonus ---- */
 #include "game/kartmove/speed_private.h"
-float KartMovement_CalcSpeedWithCoinBonus(const KartSpeedState *k, unsigned char bonus) {
+float KartMovement::CalcSpeedWithCoinBonus(unsigned char bonus) const {
     float result;
     float s;
-    s = k->velocity.z*k->velocity.z + (k->velocity.x*k->velocity.x + k->velocity.y*k->velocity.y);
+    s = velocity.z*velocity.z + (velocity.x*velocity.x + velocity.y*velocity.y);
     KART_SPEED_ROOT(s);
     result = s;
-    if (bonus == 1) result = s * (lbl_806D96D4 + k->coinBonus);
+    if (bonus == 1) result = s * (lbl_806D96D4 + coinBonus);
     return result * lbl_806D96DC;
 }
 } /* extern "C" */
@@ -181,24 +181,24 @@ extern "C" {
 
 typedef unsigned char u8;
 
-void KartMovement_SetPosition(KartMovement *self, Vec3 *pos, u8 flag) {
+void KartMovement::SetPosition(Vec3 *pos, u8 flag) {
     float z, y, x;
 
     x = pos->x;
     y = pos->y;
-    self->orientation[3][0] = x;
+    orientation[3][0] = x;
     z = pos->z;
-    self->orientation[3][1] = y;
-    self->orientation[3][2] = z;
+    orientation[3][1] = y;
+    orientation[3][2] = z;
 
-    self->posXYZ.x = x;
-    self->posXYZ.y = y;
-    self->posXYZ.z = z;
+    posXYZ.x = x;
+    posXYZ.y = y;
+    posXYZ.z = z;
 
     if (flag == 1) {
-        self->prevPos.x = x;
-        self->prevPos.y = y;
-        self->prevPos.z = z;
+        prevPos.x = x;
+        prevPos.y = y;
+        prevPos.z = z;
     }
 }
 } /* extern "C" */
@@ -287,9 +287,9 @@ void KartMovement::SetRotation(float *m) {
 extern "C" {
 #include "game/KartMovement.h"
 
-float KartMovement_GetWheelDrop(KartMovement *o, int i) {
-    KartMoveParams *r = o->config;
-    float v = o->wheelValues[i];
+float KartMovement::GetWheelDrop(int i) {
+    KartMoveParams *r = config;
+    float v = wheelValues[i];
     float d = v - r->rearWheelRadius;
     if (i < 2) {
         d = v - r->frontWheelRadius;
@@ -301,11 +301,11 @@ float KartMovement_GetWheelDrop(KartMovement *o, int i) {
 #include "game/types/SpeedTable.h"
 
 
-void KartMovement_SetTravelProgress(KartMovement *k, float p) {
-    if (p > k->speedTable[k->speedClass].maxProgress) {
-        p = k->speedTable[k->speedClass].maxProgress;
+void KartMovement::SetTravelProgress(float p) {
+    if (p > speedTable[speedClass].maxProgress) {
+        p = speedTable[speedClass].maxProgress;
     }
-    k->progress = p;
+    progress = p;
 }
 } /* extern "C" */
 
@@ -327,36 +327,36 @@ static inline void RemoveComponent(Vec3 *v, Vec3 *n) {
     v->z -= n->z * d;
 }
 
-int KartMovement_TryJump(struct KartMovement *k, float f) {
+unsigned char KartMovement::TryJump(float f) {
     int n;
     float zero;
 
     n = 0;
-    if (k->wheelFlags[0] == 1) {
+    if (wheelFlags[0] == 1) {
         n++;
     }
-    if (k->wheelFlags[1] == 1) {
+    if (wheelFlags[1] == 1) {
         n++;
     }
-    if (k->wheelFlags[2] == 1) {
+    if (wheelFlags[2] == 1) {
         n++;
     }
-    if (k->wheelFlags[3] == 1) {
+    if (wheelFlags[3] == 1) {
         n++;
     }
-    if (n <= 1 || k->liftVelocity.y > (zero = lbl_806D96D0)) {
+    if (n <= 1 || liftVelocity.y > (zero = lbl_806D96D0)) {
         return 0;
     }
-    k->liftVelocity.y = lbl_806D9700 * (lbl_806D96D4 - k->orientation[1][1]) + lbl_806D9700 * f;
-    VecSet(&k->supportNormal, k->orientation[1][0], k->orientation[1][1], k->orientation[1][2]);
-    RemoveComponent(&k->velocity, &k->supportNormal);
-    k->fallVelocity.x = zero;
-    k->fallVelocity.y = zero;
-    k->fallVelocity.z = zero;
-    k->supportPoint.x = k->posXYZ.x;
-    k->supportPoint.y = k->posXYZ.y;
-    k->supportPoint.z = k->posXYZ.z;
-    k->jumping = 1;
+    liftVelocity.y = lbl_806D9700 * (lbl_806D96D4 - orientation[1][1]) + lbl_806D9700 * f;
+    VecSet(&supportNormal, orientation[1][0], orientation[1][1], orientation[1][2]);
+    RemoveComponent(&velocity, &supportNormal);
+    fallVelocity.x = zero;
+    fallVelocity.y = zero;
+    fallVelocity.z = zero;
+    supportPoint.x = posXYZ.x;
+    supportPoint.y = posXYZ.y;
+    supportPoint.z = posXYZ.z;
+    jumping = 1;
     return 1;
 }
 } /* extern "C" */
@@ -1079,17 +1079,17 @@ extern "C" void KartMovement_ApplyYaw(MovementInit *k) {
 extern "C" {
 #include "game/KartMovement.h"
 
-void KartMovement_SyncPrevMatrices(KartMovement *o) {
+void KartMovement::SyncPrevMatrices() {
     int i;
     int j;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 4; j++) {
-            o->matrixD8[i][j] = o->orientation[i][j];
+            matrixD8[i][j] = orientation[i][j];
         }
     }
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 4; j++) {
-            o->previous[i][j] = o->orientation[i][j];
+            previous[i][j] = orientation[i][j];
         }
     }
 }
@@ -1442,7 +1442,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
         SpeedCurve_UpdateSpeedCap((SpeedCurve *)&k->speedClass, (float)(lbl_806D97A0*(speed*factor)));
     }
     }
-    k->currentSpeed = KartMovement_CalcSpeedWithCoinBonus((KartSpeedState *)k, 0);
+    k->currentSpeed = ((KartMovement *)k)->CalcSpeedWithCoinBonus(0);
     {
         Vec3c forward(k->orientation.m[2][0], k->orientation.m[2][1], k->orientation.m[2][2]);
         float sign = Dot(k->velocity, forward) > lbl_806D96D0 ? lbl_806D96D4 : lbl_806D9794;
