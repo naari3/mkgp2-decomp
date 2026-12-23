@@ -12,7 +12,7 @@ extern int SoundMgr_PlaySE(unsigned int id);
 extern void SoundMgr_SetPos(unsigned int id, Vec3 *pos);
 extern void SoundMgr_SetPitch();
 extern unsigned char SoundMgr_IsActive();
-extern unsigned int Terrain_ApplyCup2FlagPatch(int flags);
+#include "game/Terrain_FlagsToTypeId.h"
 #include "game/ItemAlias.h"
 #include "game/MemoryManager_Alloc.h"
 extern void WeatherSystem_SetDuckLoopCA();
