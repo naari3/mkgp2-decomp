@@ -33,26 +33,25 @@ static inline unsigned char Ramp(SpeedInitOwner *o) {
 }
 
 
+/* Start counting to `frames` again, unless the count is still running. */
+static inline void RestartTimer(SpeedInitOwner *o, int frames) {
+    if (o->step > 0) {
+        if (o->endFrame < o->startFrame) return;
+    } else if (o->endFrame > o->startFrame) {
+        return;
+    }
+    o->startFrame = 0;
+    o->frame = o->startFrame;
+    o->endFrame = frames;
+    o->step = 1;
+    o->running = 1;
+}
 static inline bool Start(SpeedInitOwner *o, int mode, SpeedInitAction *const *holder, float sec) {
     if (o->mode != 0) {
         return false;
     }
     o->mode = mode;
-    if (o->step > 0) {
-        if (o->endFrame >= o->startFrame) goto init;
-        goto skip;
-    } else {
-        if (o->endFrame > o->startFrame) goto skip;
-    }
-init:
-    {
-        o->startFrame = 0;
-        o->frame = o->startFrame;
-        o->endFrame = (int)(60.0f * (60.0f * sec));
-        o->step = 1;
-        o->running = 1;
-    }
-skip:
+    RestartTimer(o, (int)(60.0f * (60.0f * sec)));
     o->active = 0;
     o->active = *holder;
     return true;

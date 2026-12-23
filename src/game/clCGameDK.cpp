@@ -291,7 +291,7 @@ static inline void NkSetCounter(IconSet *icons, int shown) {
 static inline void NkUpdateIcons(IconSet *icons) {
     int i;
     if (icons->exiting != 0) {
-        if (icons->slide >= 1.0f) goto done;
+        if (icons->slide >= 1.0f) return;
         icons->slide += 0.1f;
         for (i = 0; i < 8; i++) {
             icons->icons[i].Show(640.0f * icons->slide + s_iconPos[i].x, s_iconPos[i].y, 1.0f);
@@ -300,8 +300,6 @@ static inline void NkUpdateIcons(IconSet *icons) {
     for (i = 0; i < 8; i++) {
         SpriteHandle_DrawOnce(&icons->icons[i], 0);
     }
-done:
-    return;
 }
 
 static inline int NkShouldHoldBrake(float accel, float brake) {
