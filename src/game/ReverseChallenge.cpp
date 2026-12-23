@@ -238,8 +238,6 @@ extern unsigned int __vt__7clCGame[];
 
 /* --- native C++ ctor (same shape as JumpDistanceMode_Init.c) --- */
 } 
-void *operator new(size_t size);
-void operator delete(void *p);
 
 #include "game/types/CourseEnvironment.h"
 #include "game/types/CarObject.h"

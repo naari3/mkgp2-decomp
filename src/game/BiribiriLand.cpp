@@ -487,7 +487,6 @@ extern "C" {
 /* refine if the real prototype matters for header consumers. */
 extern void ClRomTable_PurgeAll();
 #include "game/MemoryManager_Alloc.h"
-extern void Object_DtorWithGXSync(void *, int);
 #include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
@@ -506,7 +505,6 @@ extern unsigned int g_weatherSystem;
 /* --- forward decls --- */
 
 } /* extern "C" */
-void operator delete(void *);
 
 /* ref_DEC follows the canonical HSD object.h inline. */
 /* The car is deleted through its second virtual slot. */
@@ -590,8 +588,6 @@ clCGamePC::~clCGamePC()
 
 
 /* === clCGamePC::clCGamePC: C++ ctor (same template as clCGameWC::clCGameWC / clCGameRB::clCGameRB) === */
-void *operator new(size_t size);
-void operator delete(void *p);
 
 extern "C" {
 void SoundChannels_ClearAll(void);
