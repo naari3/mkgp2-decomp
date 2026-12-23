@@ -15,6 +15,7 @@
    sized array gets a worst-case alias (optimizer/Alias.c make_alias), so
    ItemSelect_Update and the ItemSelectState ctor only match with the data owned
    here. */
+#include "game/ItemDisplay.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/types/size_t.h"
@@ -392,11 +393,11 @@ extern "C" {
 extern int g_gameMode;
 extern void *TextRenderer_GetInstance(void);
 extern void TextRenderer_Draw(void *ctx, void *item, int mode);
-extern void *ItemDisplay_GetOrCreate(void);
-extern void ItemDisplay_Draw(void *);
-extern void ItemDisplay_Update(void *disp);
-extern void ItemDisplay_Start(void *disp, int id);
-extern void ItemDisplay_Destroy(void);
+
+
+
+
+
 extern void clTimerDisp_Draw(clTimerDisp *wnd);
 extern void clTimerDisp_dtor(clTimerDisp *wnd, int flag);
 extern void SpriteHandle_ResetAll(void);
@@ -1162,7 +1163,7 @@ clFlowItem::clFlowItem() {
         GetTimerDisp();
         GetTimerDisp()->prio = 6;
         ItemDisplay_GetOrCreate();
-        ItemDisplay_Start(ItemDisplay_GetOrCreate(), 0x1AE6);
+        ItemDisplay_GetOrCreate()->Start(0x1AE6);
         InitRumbleController(1);
     }
 }
@@ -1328,7 +1329,7 @@ int clFlowItem::Update() {
         }
         clTimerDisp_SetTime(GetTimerDisp(), this->fadeAlpha);
     }
-    ItemDisplay_Update(ItemDisplay_GetOrCreate());
+    ItemDisplay_GetOrCreate()->Update();
     return this->nextSceneId;
 }
 
@@ -1347,6 +1348,6 @@ void clFlowItem::Draw() {
     if (this->itemGrid) {
         ItemGrid_Draw(this->itemGrid);
     }
-    ItemDisplay_Draw(ItemDisplay_GetOrCreate());
+    ItemDisplay_GetOrCreate()->Draw();
     clTimerDisp_Draw(GetTimerDisp());
 }

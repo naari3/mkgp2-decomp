@@ -1,5 +1,6 @@
 #ifndef GAME_RACEHUDMETHODSPRIVATE_H
 #define GAME_RACEHUDMETHODSPRIVATE_H
+#include "game/ItemDisplay.h"
 #include "game/RaceHudSceneCtorPrivate.h"
 /* Dispatch view of the scene prefix; secondary host starts at +8. */
 struct HudMethodScene : clSceneInterface {
@@ -10,7 +11,7 @@ struct HudMethodScene : clSceneInterface {
 extern "C" {
 #include "game/types/FlashFx.h"
 extern void *__vt__17clResultInterface[], *__vt__16clSceneInterface[];
-void ItemDisplay_Draw(void *); void ItemDisplay_Update(void *);
+
 void clTimerDisp_Draw(clTimerDisp *);
 void clMnCardT0Interface_DrawOwner(void *); void FlowSceneHost_UpdateScenes(void *);
 unsigned char FlowSceneHost_HasEjectTask(void *);
@@ -18,7 +19,7 @@ void SpriteHandle_DrawSingleLayer(int); void PreviewModel_RenderLayer(int);
 void CGameCoin_ProcessInput(InputState *);
 void clTimerDisp_dtor(clTimerDisp *,int);
 void SpriteHandle_TeardownHook(); void FlashFx_Destroy();
-void ItemDisplay_Destroy(); void __dt__14clCardErrCheckFv(void *,int);
+void __dt__14clCardErrCheckFv(void *,int);
 void MemoryManager_TimedFree(void *);
 }
 #endif

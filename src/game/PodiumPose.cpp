@@ -28,21 +28,7 @@ typedef float (*MtxPtr)[4];
 
 #include "game/types/LObjList.h"
 
-
-
 extern "C" {
-extern const char lbl_806D7A18[];
-extern const char lbl_806D7A20[];
-extern const char lbl_806D7A28[];
-extern const char lbl_806D7A30[];
-extern const char lbl_806D7A38[];
-extern const char lbl_806D7A40[];
-extern const char lbl_806D7A48[];
-extern const char lbl_806D7A50[];
-extern const char lbl_806D7A58[];
-extern const char lbl_806D7A60[];
-extern const char lbl_806D7A68[];
-extern const char lbl_806D7A70[];
 extern const char lbl_80360BB4[0x9];
 const char *g_ceremonyJointNames[6] = {
     "ceremony_take2_1_joint",
@@ -68,19 +54,19 @@ const char *g_podiumSetModelFiles[13] = {
     "mametch_set.dat",
 };
 const char *g_podiumCharacterNames[13] = {
-    lbl_806D7A18,
-    lbl_806D7A20,
-    lbl_806D7A28,
-    lbl_806D7A30,
-    lbl_806D7A38,
-    lbl_806D7A40,
-    lbl_806D7A48,
-    lbl_806D7A50,
-    lbl_806D7A58,
+    "mario",
+    "luigi",
+    "wario",
+    "peach",
+    "koopa",
+    "kinopio",
+    "donkey",
+    "yoshi",
+    "pacman",
     lbl_80360BB4,
-    lbl_806D7A60,
-    lbl_806D7A68,
-    lbl_806D7A70,
+    "monster",
+    "waluigi",
+    "mametch",
 };
 clNormal3D *g_podiumPropA;
 clNormal3D *g_podiumPropB;
@@ -88,9 +74,6 @@ HSD_JObj *g_podiumPropJointA;
 HSD_JObj *g_podiumPropJointB;
 int g_podiumPropRefs;
 
-extern const char lbl_806D7AA0[7]; /* lbl_806D7AA0 */
-extern const char lbl_806D7AA8[5]; /* "jobj" */
-extern const char lbl_806D7AC0[4]; /* "mtx" */
 extern void __assert(const char *file, int line, const char *expr);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 extern void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
@@ -121,12 +104,10 @@ extern void PSMTXScale(Mtx m, float x, float y, float z);
 extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 }
 
-
-
 static inline unsigned char JObjMtxIsDirty(HSD_JObj *jobj) {
     unsigned char result;
     if (!jobj) {
-        __assert(lbl_806D7AA0, 0x25D, lbl_806D7AA8);
+        __assert("jobj.h", 0x25D, "jobj");
     }
     result = 0;
     if (!(jobj->flags & 0x00800000) && (jobj->flags & 0x40)) {
@@ -146,7 +127,7 @@ static inline void JObjSetupMatrix(HSD_JObj *jobj) {
 
 static inline MtxPtr JObjGetMtxPtr(HSD_JObj *jobj) {
     if (!jobj) {
-        __assert(lbl_806D7AA0, 0x47C, lbl_806D7AA8);
+        __assert("jobj.h", 0x47C, "jobj");
     }
     JObjSetupMatrix(jobj);
     return jobj->mtx;
@@ -160,10 +141,10 @@ static inline void JObjSetMtxDirty(HSD_JObj *jobj) {
 
 static inline void JObjCopyMtx(HSD_JObj *jobj, MtxPtr mtx) {
     if (!jobj) {
-        __assert(lbl_806D7AA0, 0x495, lbl_806D7AA8);
+        __assert("jobj.h", 0x495, "jobj");
     }
     if (!mtx) {
-        __assert(lbl_806D7AA0, 0x496, lbl_806D7AC0);
+        __assert("jobj.h", 0x496, "mtx");
     }
     PSMTXCopy(mtx, jobj->mtx);
     jobj->flags |= 0x03800000;
@@ -172,21 +153,21 @@ static inline void JObjCopyMtx(HSD_JObj *jobj, MtxPtr mtx) {
 
 static inline float JObjGetScaleX(HSD_JObj *jobj) {
     if (!jobj) {
-        __assert(lbl_806D7AA0, 0x383, lbl_806D7AA8);
+        __assert("jobj.h", 0x383, "jobj");
     }
     return jobj->scale.x;
 }
 
 static inline float JObjGetScaleY(HSD_JObj *jobj) {
     if (!jobj) {
-        __assert(lbl_806D7AA0, 0x38F, lbl_806D7AA8);
+        __assert("jobj.h", 0x38F, "jobj");
     }
     return jobj->scale.y;
 }
 
 static inline float JObjGetScaleZ(HSD_JObj *jobj) {
     if (!jobj) {
-        __assert(lbl_806D7AA0, 0x39B, lbl_806D7AA8);
+        __assert("jobj.h", 0x39B, "jobj");
     }
     return jobj->scale.z;
 }
@@ -197,14 +178,14 @@ static inline HSD_JObj *JObjGetParent(HSD_JObj *jobj) {
 
 static inline void JObjGetTranslation(HSD_JObj *jobj, Vec3 *t) {
     if (!jobj) {
-        __assert(lbl_806D7AA0, 0x3E4, lbl_806D7AA8);
+        __assert("jobj.h", 0x3E4, "jobj");
     }
     *t = jobj->translate;
 }
 
 static inline float JObjGetRotationY(HSD_JObj *jobj) {
     if (!jobj) {
-        __assert(lbl_806D7AA0, 0x2FA, lbl_806D7AA8);
+        __assert("jobj.h", 0x2FA, "jobj");
     }
     return jobj->rotate.y;
 }

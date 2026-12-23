@@ -11,6 +11,7 @@
    defined below in reverse address order. The weak FlowChildOwner dtor
    (__dt__14FlowChildOwnerFv) is emitted right after the constructor, which needs it for
    its exception cleanup. */
+#include "game/ItemDisplay.h"
 #include "game/clFlow.h"
 #include "game/MenuInput.h"
 #include "game/GameIds.h"
@@ -41,11 +42,11 @@ extern int g_gameMode;
 extern PlayerData g_playerData;
 extern unsigned char g_roundItemChoices[4];
 void SetSyncTarget(int);
-void *ItemDisplay_GetOrCreate();
-void ItemDisplay_Start(void *, int);
-void ItemDisplay_Update(void *);
-void ItemDisplay_Stop(void *);
-void ItemDisplay_Destroy();
+
+
+
+
+
 unsigned char PreloadResource(int);
 void TexMgr_SetTexture(TextManager *, const char *, ...);
 void TexMgr_Apply(TextManager *);
@@ -63,7 +64,7 @@ void SpriteHandle_RecomputeCull(int);
 void SpriteHandle_Destroy(int);
 void TextRenderer_Draw(void *, void *, int);
 void *TextRenderer_GetInstance(void);
-void ItemDisplay_Draw(void *);
+
 int ItemUnlock_Get(int, int);
 int PlayerData_ResolveUnlockedIdByIndex(void *, int);
 void SpritePairOwner_Tick(SpritePairOwner *);
@@ -179,7 +180,7 @@ clFlowRoulette::clFlowRoulette() : timeLeft((-1.0f))
     InitBGM();
     SetupBgSprites(1);
     ItemDisplay_GetOrCreate();
-    ItemDisplay_Start(ItemDisplay_GetOrCreate(), 0x1AE7);
+    ItemDisplay_GetOrCreate()->Start(0x1AE7);
     PreloadResource(0x17AB);
     ticks = 0;
     stage = 0;
@@ -268,7 +269,7 @@ clFlowRoulette::~clFlowRoulette()
 {
     DestroyRumbleController();
     FlowTimer_Set((-1.0f));
-    ItemDisplay_Stop(ItemDisplay_GetOrCreate());
+    ItemDisplay_GetOrCreate()->Stop();
     ItemDisplay_Destroy();
     for (int i = 0; i < 3; ++i) {
         for (int j = 0; j < 4; ++j) {
@@ -374,7 +375,7 @@ int clFlowRoulette::Update() {
     } else self->timeLeft = (-1.0f);
     FlowTimer_Set(self->timeLeft);
     FlowTimer_UpdateDigits();
-    ItemDisplay_Update(ItemDisplay_GetOrCreate());
+    ItemDisplay_GetOrCreate()->Update();
     return self->Decide();
 }
 
@@ -394,7 +395,7 @@ void clFlowRoulette::Draw() {
         for (j = 0; j < 4; j++) TextRenderer_Draw(ctx, this->textures[i][j], 5);
     }
     this->child.payload->Draw();
-    ItemDisplay_Draw(ItemDisplay_GetOrCreate());
+    ItemDisplay_GetOrCreate()->Draw();
 }
 
 /* clFlowRoulette::Decide @ 0x801CB818: stop the reels one by one (button or

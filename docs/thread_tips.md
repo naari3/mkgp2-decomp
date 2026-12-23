@@ -5726,6 +5726,12 @@ the C++ conversion first.
   (SpriteAnimHandle, three of four sites: `bgSpr[i]` in the scene destructor
   needs the call form, `delete` there is 4 bytes shorter).
 
+- 12-23, clCSSceneAccolade.cpp: ItemTrio_Init and PumpPair_Init are the
+  constructors of TripleHolder and PairHolder (ItemShowcase.cpp sees the same
+  classes as ShowShellA / ShowShellB; the two views are not merged yet). The
+  trio keeps its moving `c` cursor: with `parts[i]` and indexed tables the
+  body is 21 to 42 words off (four forms).
+
 ## A hand copy of a function inside its caller: count the statements (12-23)
 
 - extlib.cpp: GXChannel's constructor carried a 60-line `BindInline` copy of
@@ -7322,6 +7328,31 @@ What it took:
   function turned into a template member keeps its extab names.
 - The port's compat headers have <vector>, <list>, <deque>, <new>,
   <memory> but no <stdexcept>: include <vector> only.
-- The list walk matched only with an iterator object (node pointer inside
-  a small class, as std::list's iterator); plain node pointers gave four
-  registers in another order whatever the declaration order.
+- The list walk matched only with an iterator object; plain node pointers
+  gave four registers in another order whatever the declaration order.
+  With the real `std::list<clCarObject *>` the inner iterator has to be
+  declared inside the outer loop (`iterator nb = list.begin();`); assigning
+  begin() to an outer iterator goes through two stack copies.
+- `list.remove(me)` needed `clCarObject *const me = this;`: with a plain
+  local or `this` the compiler drops the `mr r5,r29` copy of the target.
+- The list<T*> destructors and Metrowerks::alloc_ptr's destructor are weak
+  copies that mwld drops; list them in tools/extab_order.json too.
+
+## Hand-written extab back to the compiler (car.cpp, 12-23)
+
+A function with a hand-written entry (`.extab_user`) can get its table
+from the compiler again: give its locals their real class (`Vec3c`, with
+its empty destructor), declare each one where the target's table says its
+cleanup range starts, and compile it with exceptions on. Then name the
+compiler's `@N` entry and index with the old `@etb_`/`@eti_` names
+(`tools/at_label_remap.py apply --write` first, then replace the
+`extab_X`/`extabindex_X` keys).
+
+The catch: exceptions must be on both where the function starts and where
+the next function definition starts (an inline one counts), since MWCC
+generates a function only when it reaches the next one. A `#pragma
+exceptions off` right after the closing brace already takes the table
+away. In car.cpp the whole ItemStateBlock group (TryStartByCategory,
+Explosion, Trap, Projectile) now runs with exceptions on; each local that
+the target's table destroys is a Vec3c declared where its range starts, in
+a block that ends where its range ends.

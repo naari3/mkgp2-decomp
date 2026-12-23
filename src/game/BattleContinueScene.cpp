@@ -1,3 +1,4 @@
+#include "game/ItemDisplay.h"
 #include "game/ChoicePanelClass.h"
 #include "game/ChoicePanel.h"
 #include "game/singleton.h"
@@ -82,8 +83,8 @@ void SpritePairOwner_Tick(SpritePairOwner *p);
 #include "game/TimerDisp.h"
 void **PtrVec_At(void *list, int index);
 #include "game/clFloatCntScheduler.h"
-ItemDisplay *ItemDisplay_GetOrCreate(void);
-void ItemDisplay_Hide(ItemDisplay *d);
+
+
 #include "game/UISeHelpers.h"
 #include "game/Debug.h"
 void CoinCounter_dtor(CoinCounter *p, int flag);
@@ -438,7 +439,7 @@ void clRsContinueTaskBT::Update() {
         ChoicePanel_Close(detail);
         prompt.p->FadeOut();
         ItemMsg_Get()->Reset();
-        ItemDisplay_Hide(ItemDisplay_GetOrCreate());
+        ItemDisplay_GetOrCreate()->Hide();
         state = 10;
         break;
     case -1:

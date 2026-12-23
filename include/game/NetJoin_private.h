@@ -55,12 +55,12 @@ float PcbSyncTable_LookupValueByState(int state);
 void PCBComm_SetEntryPressed(void);
 unsigned char PCBComm_ConfirmHostBattle(void);
 void PlayStats_IncPlayCount(void);
-void FlowPanel_Draw(FlowPanel *p);
-void FlowPanel_Update(FlowPanel *p, int pressed);
-void FlowPanel_Destroy(FlowPanel *p, short flag);
-void FlowPanel_Close(FlowPanel *p);
-void FlowPanel_SetPos(FlowPanel *p, float x, float y);
-void FlowPanel_SetLayer(FlowPanel *p, int v);
+
+
+
+
+
+
 void clFlowKart_SetupTextLayout(FlowPanel *p, int layout);
 const char *GetTextureByIdAndLang(unsigned int id, int lang);
 void SpritePairOwner_Reset(SpritePairOwner *p);

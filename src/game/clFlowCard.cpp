@@ -1,3 +1,4 @@
+#include "game/ItemDisplay.h"
 #include "game/clFlow.h"
 #include "game/GameIds.h"
 /* The yes/no panel as the class it is, with its inline functions
@@ -109,20 +110,20 @@ void TexMgr_SetTextureW(void *t, const char *s, ...);
 const char *GetTextureByIdAndLang(int id, int lang);
 
 void ChoicePanel_Update(ChoicePanel *p, int dir, bool press);
-void FlowPanel_SetLayer(FlowPanel *w, int a);
+
 void clFlowKart_SetupTextLayout(FlowPanel *w, int kind);
-void FlowPanel_Close(FlowPanel *w);
-void FlowPanel_Draw(FlowPanel *w);
-void FlowPanel_Update(FlowPanel *w, bool held);
+
+
+
 void CoinCounter_Update(CoinCounter *v);
 void CoinCounter_Draw(CoinCounter *v);
 void CoinCounter_Show(CoinCounter *v);
 #include "game/TimerDisp.h"
-void *ItemDisplay_GetOrCreate(void);
-void ItemDisplay_Hide(void *d);
-void ItemDisplay_Draw(void *d);
-void ItemDisplay_Update(void *d);
-void ItemDisplay_Start(void *d, int id);
+
+
+
+
+
 
 void PlayerData_Reset(void *p, int a);
 unsigned char PlayerData_HasItem(void *pd, int id, int a);
@@ -399,7 +400,7 @@ struct CardRead {
     void Eject(int text) {
         state = 5;
         if (msg->state == 0) {
-            FlowPanel_Close(msg.p);
+            msg.p->Close();
         }
         clFlowKart_SetupTextLayout(msg.p, text);
         card_eject_init();

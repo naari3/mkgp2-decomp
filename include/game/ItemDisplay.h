@@ -11,7 +11,7 @@
  *
  * styleId / currentItemId semantics are inferred from the literal
  * constants written by GetOrCreate (style=4, currentItem=0) and the
- * pendingItemId reset to -1 already known from ItemDisplay_Stop.
+ * pendingItemId reset to -1 already known from ItemDisplay::Stop.
  */
 
 #ifndef GAME_ITEMDISPLAY_H
@@ -25,6 +25,22 @@ typedef struct ItemDisplay {
     /* +0x08 */ int styleId;
     /* +0x0C */ int currentItemId;
     /* +0x10 */ int pendingItemId;
+#ifdef __cplusplus
+    void Stop();
+    void Hide();
+    void Start(int item);
+    void Draw();
+    void Update();
+#endif
 } ItemDisplay;
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+ItemDisplay *ItemDisplay_GetOrCreate(void);
+void ItemDisplay_Destroy(void);
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* GAME_ITEMDISPLAY_H */

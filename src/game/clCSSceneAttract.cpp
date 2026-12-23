@@ -188,8 +188,6 @@ void KartDriver_Dtor(void *p, int flag);
 void SetActiveCamera(void *cam, int a);
 void TireEffect_ResetSpin(void *e, float a, float b);
 void VisualEffectHolder_Dtor(void *p, int flag);
-void clCSModel_SetAlpha(void *p, float a);
-void clCSModel_SetScreenScale(void *o, float a, float b);
 extern unsigned int g_playerRenderObj;
 extern void *g_raceCamera;
 void ClRomTable_PurgeAll(void);
@@ -255,11 +253,8 @@ extern void VfxSlotMgr_Update(struct VfxVec *, struct VfxVec *);
 #endif
 void __assert(char *file, int line, char *expr);
 float Vec3_DistanceSqrt(void *a, void *b);
-void clCSModel_SetRotation(void *p, float x, float y, float z);
 void clCSModel_SetScale(void *p, float x, float y, float z);
-void clCSModel_SetPos(void *p, float x, float y, float z);
 void clCSModel_SetScreenPos(void *p, float x, float y);
-void clCSModel_Exec(void *p);
 void PreviewModel_Queue(void *p, int layer);
 VoiceClip *VoiceClip_Get(int id);
 extern unsigned int g_pcbSyncReady;
@@ -3287,14 +3282,14 @@ void clCSPartsSales2::Update() {
         }
         s *= 0.01f;
         clCSModel_SetScreenPos(this->coin, x, y);
-        clCSModel_SetPos(this->coin, 0.0f, -0.16f, 0.0f);
-        clCSModel_SetRotation(this->coin, 0.0f, rot, 0.0f);
+        this->coin->SetPos(0.0f, -0.16f, 0.0f);
+        this->coin->SetRotation(0.0f, rot, 0.0f);
         {
             float k = 0.02f;
             clCSModel_SetScale(this->coin, s * k, s * k, s * k);
         }
-        clCSModel_SetAlpha(this->coin, 1.0f);
-        clCSModel_Exec(this->coin);
+        this->coin->SetAlpha(1.0f);
+        this->coin->Exec();
         PreviewModel_Queue(this->coin, 7);
     }
 }
@@ -3531,8 +3526,8 @@ extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg) 
         break;
     case 7:
         self->coin = new clCSModel((void *)"mario_coin.dat", 0);
-        clCSModel_SetScreenScale(self->coin, 0.0f, 1.0f);
-        clCSModel_SetAlpha(self->coin, 0.0f);
+        self->coin->SetScreenScale(0.0f, 1.0f);
+        self->coin->SetAlpha(0.0f);
         break;
     case 8:
         if (self->sprites[arg] == 0) {

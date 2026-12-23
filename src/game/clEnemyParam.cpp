@@ -319,7 +319,11 @@ float AI_CalcLapSpeedBonus(int kart, int lapsArg, int difference, int rankArg) {
          * does for this copy only; without it the offset is the load's
          * displacement (docs/regalloc_patterns.md section 135).
          * natural: unknown; probably the table's declared type differs from
-         * the parameter's, so that the call converts it. */
+         * the parameter's, so that the call converts it.
+         * Without the cast, 2 words off in every form tried 12-23: the plain
+         * name, `&x[0]`, `x + 0`, an inline getter, the table as `[1][5]`
+         * or unsized or `extern const`. Through a pointer constant or an
+         * array reference the function changes size. */
         if (!FindBonus(g_ccClass, (const AILapRule *)kAILapBonusRules_NonRaceCommon, round, kart, laps, difference, rank, &bonus)) {
             int course = cup - 1;
             FindBonus(g_ccClass, kAILapBonusRuleTable_NonRace[g_ccClass][course][round >= 4 ? round - 4 : round], round, kart, laps, difference, rank, &bonus);

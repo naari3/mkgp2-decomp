@@ -10,7 +10,7 @@ inline CoinWait::CoinWait()
     : panel(new ChoicePanel(1, 0, 4)), state(1), timeLeft(lbl_806D9AB8), coins(CreditMgr_GetCoinCount(0, -1)),
       errTex(lbl_806D9AB4), errCode(0), credit(new CoinCounter(2)), msg(new FlowPanel()) {
     msg->showBg = 1;
-    FlowPanel_SetLayer(msg.p, 5);
+    msg.p->SetLayer(5);
     CreditMgr_SetActiveSlot(2);
     FlowCoinDisplay_Show(-1);
     FlowCoinDisplay_Show(2);
@@ -140,7 +140,7 @@ extern "C" inline void CoinWait_Finish(CoinWait *self) {
     self->state = 4;
     ChoicePanel_Close(self->panel.p);
     if (self->msg->state != 0) {
-        FlowPanel_Close(self->msg.p);
+        self->msg.p->Close();
     }
     self->timeLeft = lbl_806D9AB0;
     FlowGuide_Close();
@@ -188,7 +188,7 @@ extern "C" inline void CoinWait_Update(CoinWait *self) {
     if (self->state != 1) {
         ChoicePanel_Update(self->panel.p, 0, 0);
     }
-    FlowPanel_Update(self->msg.p, 0);
+    self->msg.p->Update(0);
     CoinCounter_Draw(self->credit.p);
 }
 
@@ -203,7 +203,7 @@ extern "C" inline void CoinWait_Draw(CoinWait *self) {
         if (self->state != 7) {
             ChoicePanel_Draw(self->panel.p);
         }
-        FlowPanel_Draw(self->msg.p);
+        self->msg.p->Draw();
         CoinCounter_Update(self->credit.p);
     }
 }

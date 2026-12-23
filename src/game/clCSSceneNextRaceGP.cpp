@@ -49,7 +49,7 @@ struct clCSSceneNextRaceGP : clSceneInterface {
 };
 
 void clCSSceneNextRaceGP::Draw() {
-    FlowPanel_Draw(panel);
+    panel->Draw();
 }
 
 static void NextRaceGP_CountFrame(float *time)
@@ -58,7 +58,7 @@ static void NextRaceGP_CountFrame(float *time)
 }
 
 void clCSSceneNextRaceGP::Update() {
-    int pressed = GetInput()->held == 1 ? 1 : 0;
+    bool pressed = GetInput()->held == 1;
     if (done == 1) {
         return;
     }
@@ -88,12 +88,12 @@ void clCSSceneNextRaceGP::Update() {
         break;
     }
     NextRaceGP_CountFrame(&time);
-    FlowPanel_Update(panel, pressed);
+    panel->Update(pressed);
 }
 
 clCSSceneNextRaceGP::~clCSSceneNextRaceGP() {
     if (panel) {
-        FlowPanel_Destroy(panel, 1);
+        delete panel;
         panel = 0;
     }
 }

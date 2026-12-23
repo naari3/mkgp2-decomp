@@ -1,5 +1,6 @@
 #ifndef GAME_COINCONTINUEINLINE_H
 #define GAME_COINCONTINUEINLINE_H
+#include "game/ItemDisplay.h"
 
 /*
  * CoinContinue (the coin continue panel of the time attack result scene;
@@ -14,7 +15,7 @@ inline CoinContinue::CoinContinue()
     SetInput(1);
     ChoicePanel *popup = detail.p;
     popup->SetRect(lbl_806DB100, lbl_806DB104, lbl_806DB108, lbl_806DB104);
-    ItemDisplay_Start(ItemDisplay_GetOrCreate(), 0x1AE8);
+    ItemDisplay_GetOrCreate()->Start(0x1AE8);
     prompt.p->SetFrontPos(lbl_806DB110, lbl_806DB090);
     prompt.p->SetFrontHandlePos(lbl_806DB0CC, lbl_806DB098);
     prompt.p->SetBackPos(lbl_806DB114, lbl_806DB098);
@@ -77,7 +78,7 @@ inline void CoinContinue::Update() {
         break;
     case 2:
         if (detail.p->state == 6) {
-            ItemDisplay_Hide(ItemDisplay_GetOrCreate());
+            ItemDisplay_GetOrCreate()->Hide();
             FadeObj *o = objs.at(0);
             o->tracks[0].Set(lbl_806DB07C, lbl_806DB074, lbl_806DB0F4);
             o = objs.at(1);

@@ -1,5 +1,6 @@
 /* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
 #define TEXTMANAGER_EXTERN_CTOR
+#include "game/ItemDisplay.h"
 #include "game/ChoicePanelClass.h"
 #include "game/types/clMnCardT01.h"
 #include "game/types/clButtonLamp.h"
@@ -14,10 +15,10 @@ extern const int lbl_806DA848;
 
 unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int CardErr_CheckSaveAlt(int);
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
-void FlowPanel_Close(void *); int MsgPopup_GetCurrent();
+int MsgPopup_GetCurrent();
 void clTimerDisp_SetTime(clTimerDisp *, float);
 void CoinCounter_Draw(void *);
-void FlowPanel_Update(void *, unsigned char); void SpritePairOwner_Tick(SpritePairOwner *);
+void SpritePairOwner_Tick(SpritePairOwner *);
 }
 #include "game/TextRenderer.h"
 #include "game/ChoicePanelInline.h"
@@ -26,13 +27,13 @@ static inline void StepSaveFade(clMnCardT01 *self, InputState *input) {
     clIntCounter *f = (clIntCounter *)self->fader.p;
     BuyFadeTick(f);
     if (input->held == 1 || ((clIntCounter *)self->fader.p)->Done()) {
-        FlowPanel_Close(self->window.p);
+        self->window.p->Close();
         self->subState = 3;
     }
 }
-static inline void UpdateKart(void *kart) {
+static inline void UpdateKart(FlowPanel *kart) {
     InputState *input = SINGLETON_INSTANCE(g_pInputState);
-    FlowPanel_Update(kart, input->dir != 0);
+    kart->Update(input->dir != 0);
 }
 
 extern "C" {
@@ -45,9 +46,9 @@ int CreditMgr_GetCreditCount(int);
 void CoinCounter_Show(void *);
 void clTimerDisp_SetTime(clTimerDisp *, float);
 void UiSE_CountdownTick(int); void UiSE_SelectChange(); void UiSE_Decide2();
-void *ItemDisplay_GetOrCreate(); void ItemDisplay_Hide(void *);
+
 void card_save_trigger(int);
-void FlowPanel_Close(void *); unsigned char PlayerData_HasExtraItem(void *);
+unsigned char PlayerData_HasExtraItem(void *);
 void clFlowKart_SetupTextLayout(void *, int);
 }
 static inline unsigned char IsCreditOnly() {
@@ -172,12 +173,12 @@ void clMnCardT01::Select() {
     self->creditOnly = creditOnly;
     return;
 purchase:
-    ItemDisplay_Hide(ItemDisplay_GetOrCreate());
+    ItemDisplay_GetOrCreate()->Hide();
     clTimerDisp_SetTime(ItemMsg_Get(), lbl_806DA800);
     self->prompt.p->FadeOut(); ChoicePanel_Close(self->detail); UiSE_Decide2();
     self->state = 6; self->subState = 1;
     card_save_trigger(0);
-    if (*(int *)self->window.p) FlowPanel_Close(self->window.p);
+    if (*(int *)self->window.p) self->window.p->Close();
     if (PlayerData_HasExtraItem(&g_playerData) == 1) clFlowKart_SetupTextLayout(self->window.p, 1);
     else clFlowKart_SetupTextLayout(self->window.p, 0);
 }
@@ -237,7 +238,7 @@ void clMnCardT01::Update() {
                     TweenI_Set(self->fader.p, 0, lbl_806DA848, (short)lbl_806DA848);
                     CreditMgr_TryConfirmPlay(2);
                     break;
-                case 6: case 7: FlowPanel_Close(self->window.p); self->state = -1; break;
+                case 6: case 7: self->window.p->Close(); self->state = -1; break;
                 }
             }
             break;
@@ -246,7 +247,7 @@ void clMnCardT01::Update() {
             break;
         }
         case 3:
-            if (MsgPopup_GetCurrent() == -1) { FlowPanel_Close(self->window.p); self->state = 7; }
+            if (MsgPopup_GetCurrent() == -1) { self->window.p->Close(); self->state = 7; }
             break;
         }
         break;
@@ -274,11 +275,11 @@ void clMnCardT01::Update() {
     SpritePairOwner_Tick(self->prompt.p);
 }
 
-extern "C" { void CoinCounter_Update(void *); void FlowPanel_Draw(void *); }
+extern "C" { void CoinCounter_Update(void *); }
 void clMnCardT01::Draw() {
     if (detail) ChoicePanel_Draw(detail);
     if (counter) CoinCounter_Update(counter);
-    FlowPanel_Draw(window.p);
+    window.p->Draw();
     prompt.p->Draw();
 }
 

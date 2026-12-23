@@ -1,4 +1,5 @@
 #include <vector>
+#include <list>
 #include "game/types/c_region.h"
 #pragma cplusplus off /* Vec3.h goes in as C (see below) */
 C_REGION_BEGIN
@@ -763,35 +764,12 @@ typedef struct ObstacleHitEvent {
 
 
 
-typedef struct StlListNode StlListNode;
-
-typedef struct StlList {
-    unsigned long count;    /* +0x0 */
-    StlListNode *head;      /* +0x4 */
-    StlListNode *tail;      /* +0x8 */
-} StlList;
 
 
 
 
-struct StlListNode {
-    StlListNode *prev;      /* 0x0 */
-    StlListNode *next;      /* 0x4 */
-    struct clCarObject *obj; /* 0x8 */
-};
 
-/* collision sweep scratch object inited by __ct__15CollisionObjectFii / destroyed by __dt__15CollisionObjectFv */
-typedef struct CollProbe {
-    double pad[11];         /* 0x58 bytes, 8-aligned */
-} CollProbe;
 
-/* KartItem+0xc embedded handle passed to StlList_RemoveByValueField;
- * +0x4 holds the listed obj pointer compared against node->obj
- * (consumed by the parked RemoveByValueField C, HANDOFF appendix A) */
-typedef struct StlListValRef {
-    char pad_0x0[0x4];
-    struct clCarObject *val; /* 0x4 */
-} StlListValRef;
 
 
 
@@ -1085,49 +1063,17 @@ int ItemTable_FindTrapItem(ItemCatEntry24 *tbl, int count, int itemId);
 int ItemTable_FindProjectileItem(ItemCatEntry20 *tbl, int count, int itemId);
 void CarObject_GetWallPoint(Vec3 *out, KartMovement *car);
 void *Quat_Dtor(void *self, short flag);
-void StlList_RemoveByValueField(StlList *l, StlListValRef key);
 #ifdef __MWERKS__
 }
 #endif
 C_REGION_END
-struct StlEraseIter {
-    StlListNode *node;
-    StlEraseIter(StlListNode *n) : node(n) {}
-    StlEraseIter(const StlEraseIter &o) : node(o.node) {}
-};
-extern "C" StlEraseIter StlList_EraseRange(StlList *l, StlEraseIter first, StlEraseIter last);
-/* list<T>::insert node/value/iterator types (0x80052684) */
-struct StlInsValue {
-    void *obj;
-    StlInsValue(const StlInsValue &v) : obj(v.obj) {}
-};
-
-struct StlInsNode {
-    StlInsNode *prev;
-    StlInsNode *next;
-    StlInsValue value;
-};
-
-struct StlInsIter {
-    StlInsNode *node;
-    StlInsIter(StlInsNode *p) : node(p) {}
-    StlInsIter(const StlInsIter &p) : node(p.node) {}
-};
-
-extern "C" StlInsIter StlList_InsertBefore(StlList *l, StlInsIter &pos, const StlInsValue &value);
 C_REGION_BEGIN
-extern "C" void StlList_InitEmpty(StlList *l);
 extern "C" void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovement *mv, float *outA, float *outB, int *counter);
 
 /* --- extern decls: extab symbolic refs (dtors / typeids) --- */
 extern "C" void __dt__11ScopedTimerFv();
 extern "C" void Vec3c_Dtor();
 extern "C" void __dt__Q23std9exceptionFv();
-extern "C" void Collide__11clCarObjectFP10KartDriver(); /* clCarObject::Collide */
-extern "C" void TryStartByCategory__14ItemStateBlockFiPv(); /* ItemStateBlock::TryStartByCategory */
-extern "C" void Explosion__14ItemStateBlockFiPCv(); /* ItemStateBlock::Explosion */
-extern "C" void Trap__14ItemStateBlockFiPv(); /* ItemStateBlock::Trap */
-extern "C" void Projectile__14ItemStateBlockFiPv(); /* ItemStateBlock::Projectile */
 extern "C" void ApplyImpact__11clCarObjectFifff(); /* clCarObject::ApplyImpact */
 extern "C" void Tick__11clCarObjectFv(); /* clCarObject::Tick */
 extern "C" void PerFrameStep__11clCarObjectFPv(); /* clCarObject::PerFrameStep */
@@ -1135,11 +1081,6 @@ extern "C" void MainUpdate__11clCarObjectFPv(); /* clCarObject::MainUpdate */
 
 /* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
 #pragma section R ".extab_user"
-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_OnKartHit = { 0x380A0000, 0x000001E0, 0x00030010, 0x00000000, 0x82000008, (void *)&Vec3c_Dtor };
-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; void *f7; unsigned int f8; void *f9; } extab_ItemEffect_TryStartByCategory = { 0x280A0000, 0x000001FC, 0x00000018, 0x000002B8, 0x00000020, 0x00000000, 0x82000014, (void *)&Vec3c_Dtor, 0x82000008, (void *)&Vec3c_Dtor };
-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; void *f7; unsigned int f8; void *f9; unsigned int f10; void *f11; } extab_ItemEffect_Explosion = { 0x180A0000, 0x0000011C, 0x001A0020, 0x000001B0, 0x00000018, 0x00000000, 0x0200000C, (void *)&Vec3c_Dtor, 0x02000018, (void *)&Vec3c_Dtor, 0x82000024, (void *)&Vec3c_Dtor };
-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_ItemEffect_Trap = { 0x10CA0000, 0x000001E0, 0x00000010, 0x00000000, 0x82000014, (void *)&Vec3c_Dtor };
-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; unsigned int f6; void *f7; } extab_ItemEffect_Projectile = { 0x100A0000, 0x00000214, 0x00000010, 0x00000000, 0x0200001C, (void *)&Vec3c_Dtor, 0x82000028, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_ApplyImpactImpulseAndRumble = { 0x108A0000, 0x00000148, 0x00180010, 0x00000000, 0x8200002C, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_Tick = { 0x110A0000, 0x000003C4, 0x00000010, 0x00000000, 0x82000014, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; void *f7; unsigned int f8; void *f9; } extab_KartItem_PerFrameStep = { 0x184A0000, 0x00000320, 0x00A30018, 0x00000878, 0x00A20020, 0x00000000, 0x82000048, (void *)&Vec3c_Dtor, 0x8200003C, (void *)&Vec3c_Dtor };
@@ -1148,9 +1089,6 @@ __declspec(section ".extab_user") static const struct { unsigned int f0; unsigne
 
 /* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
 #pragma section R ".extabindex_user"
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_OnKartHit = {
-    (void *)&Collide__11clCarObjectFP10KartDriver, 0x00000680, (void *)&extab_KartItem_OnKartHit
-};
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_ApplyImpactImpulseAndRumble = {
     (void *)&ApplyImpact__11clCarObjectFifff, 0x00000520, (void *)&extab_KartItem_ApplyImpactImpulseAndRumble
 };
@@ -1166,18 +1104,6 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_CarObject_FrameUpdate = {
     (void *)&CarObject_FrameUpdate, 0x00000114, (void *)&extab_CarObject_FrameUpdate
 };
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffect_TryStartByCategory = {
-    (void *)&TryStartByCategory__14ItemStateBlockFiPv, 0x00000344, (void *)&extab_ItemEffect_TryStartByCategory
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffect_Explosion = {
-    (void *)&Explosion__14ItemStateBlockFiPCv, 0x000001EC, (void *)&extab_ItemEffect_Explosion
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffect_Trap = {
-    (void *)&Trap__14ItemStateBlockFiPv, 0x0000023C, (void *)&extab_ItemEffect_Trap
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffect_Projectile = {
-    (void *)&Projectile__14ItemStateBlockFiPv, 0x00000248, (void *)&extab_ItemEffect_Projectile
-};
 /* --- asm function bodies (.text order = fn address order) --- */
 C_REGION_END
 #pragma cplusplus on
@@ -1185,7 +1111,6 @@ static inline void OnHit_Sub3(float *o, float x, float y, float z, const float *
 static inline unsigned char OnHit_Test(ItemEffectBus *bus, unsigned long long mask) {
     return Flags_Test(bus->mask, mask);
 }
-#pragma exceptions off
 unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x680 */
     /* The three float blocks are separate locals written through pointer
      * locals: a local whose address is only held by a pointer keeps its
@@ -1194,10 +1119,8 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
      * (docs/regalloc_patterns.md section 131). */
     float mA[16];               /* sp+0x54 */
     float mB[16];               /* sp+0x14 */
-    float d[3];                 /* sp+0x8 */
     float *pA = mA;
     float *pB = mB;
-    float *pd = d;
     OnHitEvent ev;              /* sp+0x94 */
     ItemEffectBus *bus;          /* r25 */
     unsigned char fresh;        /* r26 */
@@ -1236,6 +1159,8 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
                 pA[i] = t[i];
             }
             {
+                Vec3c d;        /* sp+0x8 */
+                float *pd = &d.x;
                 float dot;
                 OnHit_Sub3(pd, rm[0][3], rm[1][3], rm[2][3], pA);
                 dot = pd[0] * pA[0] + pd[1] * pA[1] + pd[2] * pA[2];
@@ -1350,7 +1275,6 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
     }
     return ok;
 }
-#pragma exceptions reset
 C_REGION_BEGIN
 
 C_REGION_END
@@ -1396,21 +1320,6 @@ inline ItemSecondaryLane::ItemSecondaryLane(clCarObject *o, unsigned char act) :
  * WarpZone_Dtor.cpp; slot names as in clEnemyThink.cpp). */
 #include "game/types/clItemBoxResponder.h"
 #include "game/types/clHitReaction.h"
-/* std::list of the karts: three destructor levels, each re-guarding `this`. */
-struct CollPlayerListStorage {
-    StlList l;
-    CollPlayerListStorage() { StlList_InitEmpty(&l); }
-    ~CollPlayerListStorage() {
-        StlListNode *e = (StlListNode *)&l.head;
-        StlList_EraseRange(&l, StlEraseIter(e->next), StlEraseIter(e));
-    }
-};
-struct CollPlayerListBase : CollPlayerListStorage {
-    ~CollPlayerListBase() {}
-};
-struct CollPlayerList : CollPlayerListBase {
-    ~CollPlayerList() {}
-};
 /* One instance, registered by the constructor (g_carObjectList). */
 template <class T> class teSingleton {
 public:
@@ -1423,7 +1332,7 @@ public:
     clCollPlayer() : frame(0) {}
     virtual ~clCollPlayer();
     void RunCollisionSweep();
-    CollPlayerList list;    /* 0x4: the karts */
+    std::list<clCarObject *> list; /* 0x4: the karts */
     int frame;              /* 0x10: the sweep runs every g_carObjectCount frames */
 };
 #define SCOPEDTIMER_DIVISOR lbl_806D27C8
@@ -3164,14 +3073,6 @@ void clCarObject::ApplyInput(float in1, float in2, float in3, unsigned char acti
  * their destructor directly, since MWCC destructors test `this` themselves.
  * The owned classes' deleting destructors are renamed in
  * tools/extab_user_renames.json (__dt__11WarpAutoRunFv, ...). */
-struct KartItemListEq {
-};
-struct KartItemListKey {
-    KartItemListEq op;
-    void *val;
-    KartItemListKey(const KartItemListEq &o, void *v) : op(o), val(v) {}
-};
-typedef void (*KartItemRemoveFn)(void *, KartItemListKey);
 #define gCarList (*(clCollPlayer **)&g_carObjectList)
 clCarObject::~clCarObject()
 {
@@ -3183,11 +3084,8 @@ clCarObject::~clCarObject()
         StrPcb_SetVibrationLevel(StrPcb_GetInstance(), 0);
     }
     {
-        void *me = this;
-        char *l = (char *)&(gCarList == 0 ? (clCollPlayer *)0 : gCarList)->list;
-        KartItemListEq eq;
-        KartItemListKey key(eq, me);
-        ((KartItemRemoveFn)StlList_RemoveByValueField)(l, key);
+        clCarObject *const me = this;
+        (gCarList == 0 ? (clCollPlayer *)0 : gCarList)->list.remove(me);
     }
     {
         clCollPlayer *l = gCarList;
@@ -3260,8 +3158,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
     if ((int)g_gameMode != 1) {
         clCarObject *me = this;
         clCollPlayer *l = gCarList == 0 ? (clCollPlayer *)0 : gCarList;
-        StlInsIter end((StlInsNode *)&l->list.l.head);
-        StlList_InsertBefore(&l->list.l, end, *(StlInsValue *)&me);
+        l->list.push_back(me);
     }
     {
         ScopedTimer timer(0x28);
@@ -4587,24 +4484,25 @@ int ItemStateBlock::TryStart(int itemId, void *arg) { /* 0x800512E4 size:0x20  I
  * top), so the table walk is addressed off the section anchor
  * (addi r0,r31,K; add; lwz 4/8). The boss-grab branch is an inline: inlining
  * it makes MWCC give the idx<<4 offset r29 and the billboard r27. */
-#pragma exceptions off
 static inline void TryStartBossGrab(ItemStateBlock *self, void *arg, int idx) {
     void *bb2;
-    Vec3 vg;
     ItemEffect_BossGrab(self->guard.get(), self->owner->movement->orientation[0], arg, sBossGrabItems[idx].valA);
     bb2 = self->owner->camera.get();
     ShadowBillboard_SetHoldMode(bb2, 4);
     {
-        KartMovement *m3 = self->owner->movement.get();
-        float gz, gy, gx;
-        gz = m3->orientation[3][2];
-        gy = m3->orientation[3][1];
-        gx = m3->orientation[3][0];
-        vg.x = gx;
-        vg.y = gy;
-        vg.z = gz;
+        Vec3c vg;
+        {
+            KartMovement *m3 = self->owner->movement.get();
+            float gz, gy, gx;
+            gz = m3->orientation[3][2];
+            gy = m3->orientation[3][1];
+            gx = m3->orientation[3][0];
+            vg.x = gx;
+            vg.y = gy;
+            vg.z = gz;
+        }
+        ShadowBillboard_SetFixedPosition(bb2, &vg);
     }
-    ShadowBillboard_SetFixedPosition(bb2, &vg);
     if (self->owner->isPlayer != 0) {
         StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, lbl_806D26E4);
     }
@@ -4625,7 +4523,6 @@ static inline void TryStartBossGrab(ItemStateBlock *self, void *arg, int idx) {
 }
 int ItemStateBlock::TryStartByCategory(int itemId, void *arg) { /* 0x80051304 size:0x344  ItemEffect_TryStartByCategory */
     int idx;
-    Vec3 vt; /* sp+0x14, tornado branch */
 
     idx = ItemTable_FindProjectileItem((ItemCatEntry20 *)sProjectileItems, 0x1a, itemId);
     if (idx >= 0) {
@@ -4686,6 +4583,7 @@ int ItemStateBlock::TryStartByCategory(int itemId, void *arg) { /* 0x80051304 si
         }
         bb = this->owner->camera.get();
         ShadowBillboard_SetHoldMode(bb, 2);
+        Vec3c vt;
         {
             KartMovement *m2 = this->owner->movement.get();
             float fx, fy, fz;
@@ -4728,12 +4626,13 @@ static inline float ItemEffect_sqrtf(float x) {
     return x;
 }
 
-/* const arg: GC/2.6 then hoists the velocity loads into the prologue. */
+/* const arg: GC/2.6 then hoists the velocity loads into the prologue. The
+ * three vectors have destructors; p is declared where it is filled, so its
+ * cleanup range starts there as in the target's table. */
 void ItemStateBlock::Explosion(int idx, const void *arg) { /* 0x80051648 size:0x1EC  ItemEffect_Explosion */
     const ItemObject *obj = (const ItemObject *)arg;
-    Vec3 a; /* sp+0x24 */
-    Vec3 d; /* sp+0x18 */
-    Vec3 p; /* sp+0xc */
+    Vec3c a; /* sp+0x24 */
+    Vec3c d; /* sp+0x18 */
     void *bb;
     float vx, mag, vy, vz;
 
@@ -4773,6 +4672,7 @@ void ItemStateBlock::Explosion(int idx, const void *arg) { /* 0x80051648 size:0x
     }
     bb = this->owner->camera.get();
     ShadowBillboard_SetHoldMode(bb, 3);
+    Vec3c p; /* sp+0xc */
     {
         KartMovement *m2 = this->owner->movement.get();
         float fx, fy, fz;
@@ -4823,23 +4723,23 @@ void ItemStateBlock::Trap(int idx, void *arg) { /* 0x80051834 size:0x23C  ItemEf
     }
     {
         KartMovement *mv = this->owner->movement.get();
-        float v[3];
+        Vec3c v;
         float w[3];
         float *vel = &mv->velocity.x;
         { float vx, vy, vz;
           vz = vel[2]; vx = vel[0]; vy = vel[1];
           w[0] = vx; w[1] = vy; w[2] = vz; }
-        { float *q = w; v[0] = q[0]; v[1] = q[1]; v[2] = q[2]; }
+        { float *q = w; v.x = q[0]; v.y = q[1]; v.z = q[2]; }
         {
-            float *p = v;
-            Proj_scale(v, 1.0f / 60.0f);
+            float *p = &v.x;
+            Proj_scale(&v.x, 1.0f / 60.0f);
         }
         {
-            float *p = v;
-            Proj_scale(v, sTrapItems[idx].scaleA);
+            float *p = &v.x;
+            Proj_scale(&v.x, sTrapItems[idx].scaleA);
         }
         /* the declared sixth float (k) is not set up by this caller: f3 holds a leftover product */
-        ((void (*)(void *, float *, int, float, float))ItemEffectDamp_TryArm)(this->guard.get(), v, sTrapItems[idx].mode, mv->yaw, scale);
+        ((void (*)(void *, float *, int, float, float))ItemEffectDamp_TryArm)(this->guard.get(), &v.x, sTrapItems[idx].mode, mv->yaw, scale);
     }
     {
         this->owner->driver->itemBus->slipYawRate = scale;
@@ -4851,9 +4751,7 @@ void ItemStateBlock::Projectile(int idx, void *arg) { /* 0x80051A70 size:0x248  
     const ItemObject *obj = (const ItemObject *)arg;
     float mag2;
     float mag;
-    struct { float x, y, z, pad; } d;
-    float w2[3];
-    float w[3];
+    Vec3c d;
     float vx;
     float vy;
     KartMovement *mv;
@@ -4879,19 +4777,21 @@ void ItemStateBlock::Projectile(int idx, void *arg) { /* 0x80051A70 size:0x248  
         }
     }
     mv = this->owner->movement.get();
-    {
-        float *vel = &mv->velocity.x;
-        float *p;
-        /* fakematch (hand): the natural code is C++ `Vec3 v = mv->velocity; float len = v.length();`
-         * (two Vec3 objects with destructors, see extab). The TU builds as C, so the copies are
-         * spelled out; the three loads reuse s/vy/vx and the sum reuses vz so that the sum is
-         * coloured after the y and z values (target f7), and 1/60 is a literal, not the extern,
-         * so its load is a backend temp coloured before the products. */
-        s = vel[0]; vy = vel[1]; vx = vel[2]; w[0] = s; w[1] = vy; w[2] = vx;
-        { float *q = w; w2[0] = q[0]; w2[1] = q[1]; w2[2] = q[2]; }
-        p = w2;
-        vz = p[2] * p[2] + (p[0] * p[0] + p[1] * p[1]); mag2 = ItemEffect_sqrtf(vz);
-    }
+    /* fakematch (hand): natural would be `Vec3c v(mv->velocity); float len =
+     * v.length();`. d and w2 are the two Vec3c the target's exception table
+     * destroys (sp+0x28, sp+0x1c); w, the plain copy of the velocity in between,
+     * has no destructor. The three loads reuse s/vy/vx and the sum reuses vz so
+     * that the sum is coloured after the y and z values (target f7), and 1/60 is
+     * a literal, not the extern, so its load is a backend temp coloured before
+     * the products. */
+    float *vel = &mv->velocity.x;
+    s = vel[0]; vy = vel[1]; vx = vel[2];
+    Vec3c w2;
+    float w[3];
+    w[0] = s; w[1] = vy; w[2] = vx;
+    { float *q = w; w2.x = q[0]; w2.y = q[1]; w2.z = q[2]; }
+    float *p = &w2.x;
+    vz = p[2] * p[2] + (p[0] * p[0] + p[1] * p[1]); mag2 = ItemEffect_sqrtf(vz);
     d.x = d.x * mag2;
     d.y = d.y * mag2;
     d.z = d.z * mag2;
@@ -4904,6 +4804,7 @@ void ItemStateBlock::Projectile(int idx, void *arg) { /* 0x80051A70 size:0x248  
 }
 
 int ItemTable_FindBossGrabItem(ItemCatEntry16 *tbl, int count, int itemId) { /* 0x80051CB8 size:0x38 */
+#pragma exceptions off
     int i;
     for (i = 0; i < count; i++) {
         if (tbl->id == itemId) {
@@ -4963,18 +4864,10 @@ void CarObject_GetWallPoint(Vec3 *out, KartMovement *car) { /* 0x80051DD0 size:0
 }
 
 /* The bitset is std::vector<bool>; its weak members (init, test_bit, set,
- * max_size and the destructor) are generated here. */
+ * max_size and the destructor) are generated here. The inner iterator is
+ * declared in the loop: assigning list.begin() to an outer one copies the
+ * list<T*> iterator through the stack. */
 #pragma exceptions reset
-/* The list walk of RunCollisionSweep uses an iterator object, as the
- * original's std::list iterator did (a plain node pointer gives other
- * registers). TODO: clCollPlayer's list as the real std::list. */
-struct SweepIt {
-    StlListNode *n;
-    SweepIt(StlListNode *p) : n(p) {}
-    bool operator!=(const SweepIt &o) const { return n != o.n; }
-    SweepIt &operator++() { n = n->next; return *this; }
-    clCarObject *operator*() const { return n->obj; }
-};
 void clCollPlayer::RunCollisionSweep() { /* 0x80051DEC size:0x36C CarObjectManager_RunKartKartCollisionSweep */
     int i;
     int j;
@@ -4984,16 +4877,15 @@ void clCollPlayer::RunCollisionSweep() { /* 0x80051DEC size:0x36C CarObjectManag
         return;
     }
     frame = 0;
-    std::vector<bool> done(list.l.count, false);
-    for (int k = 0; k < list.l.count; k++) {
+    std::vector<bool> done(list.size(), false);
+    for (int k = 0; k < list.size(); k++) {
         done[k] = false;
     }
-    SweepIt na(list.l.tail);
-    SweepIt nb(list.l.tail);
-    SweepIt sent((StlListNode *)&list.l.head);
+    std::list<clCarObject *>::iterator na = list.begin();
+    std::list<clCarObject *>::iterator sent = list.end();
     i = 0;
     while (na != sent) {
-        nb = list.l.tail;
+        std::list<clCarObject *>::iterator nb = list.begin();
         if (!done[i]) {
             j = 0;
             CollisionObject objA(-1, 0);
@@ -5053,50 +4945,6 @@ clCollPlayer::~clCollPlayer() {} /* 0x80052158 CarObjectManager_Dtor */
  * (0x8005249C..0x800524CC) are generated by the compiler at the end of the
  * unit; tools/text_order.json moves them here (FAKEMATCH). */
 
-/* std::list<T> written as C++ with a by-value iterator class: erase(first,last)
- * inlined into remove(); begin is end()->next of the head/tail sentinel.
- * Defined ahead of Quat_Dtor on purpose: the erase() return temporary makes
- * CW emit this function one slot late, so this source position yields the
- * target .text order (Quat_Dtor, remove, StlList_EraseRange); here it also
- * gets no auto extab, so the manual entry above stays. */
-static inline StlEraseIter StlList_EraseInl(StlList *l, StlEraseIter first, StlEraseIter last) {
-    if (first.node == last.node) {
-        return last;
-    }
-    StlListNode *lastNode = last.node->prev;
-    first.node->prev->next = lastNode->next;
-    lastNode->next->prev = first.node->prev;
-    while (first.node != last.node) {
-        StlListNode *n = first.node;
-        first.node = n->next;
-        MemoryManager_TimedFree(n);
-        l->count -= 1;
-    }
-    return last;
-}
-/* std::list::remove(value): erase every run of nodes whose obj equals key.val.
- * The key is passed by value, as its caller in ~clCarObject passes it. */
-extern "C" void StlList_RemoveByValueField(StlList *l, StlListValRef key) { /* 0x80052508 size:0xCC */
-    StlEraseIter last((StlListNode *)&l->head);
-    StlEraseIter first(last.node->next);
-    while (first.node != last.node) {
-        if (first.node->obj == key.val) {
-            StlEraseIter next(first);
-            next.node = next.node->next;
-            while (next.node != last.node) {
-                if (next.node->obj != key.val) {
-                    break;
-                }
-                next.node = next.node->next;
-            }
-            first = StlList_EraseInl(l, first, next);
-            if (first.node == last.node) {
-                break;
-            }
-        }
-        first.node = first.node->next;
-    }
-}
 C_REGION_BEGIN
 void *Quat_Dtor(void *self, short flag) { /* 0x800524CC size:0x3C */
     if (self) {
@@ -5107,73 +4955,14 @@ void *Quat_Dtor(void *self, short flag) { /* 0x800524CC size:0x3C */
     return self;
 }
 
-
+/* clCollPlayer's std::list<clCarObject *> generates the weak members of
+ * std::__list_imp / __list_deleter<const void *> at the end of the unit:
+ * remove_if (StlList_RemoveByValueField), erase(first, last)
+ * (StlList_EraseRange), insert (StlList_InsertBefore) and the constructor
+ * (StlList_InitEmpty); tools/text_order.json places them here. */
 C_REGION_END
-/* std::list::erase(first, last): unlink the whole range, then free node by node.
- * The iterators are by-value class params (hidden pointers), which lets the
- * first->node load schedule into the prologue as in the target. */
-extern "C" StlEraseIter StlList_EraseRange(StlList *l, StlEraseIter first, StlEraseIter last) { /* 0x800525D4 size:0xB0 */
-    if (first.node == last.node) {
-        return last;
-    }
-    StlListNode *lastNode = last.node->prev;
-    first.node->prev->next = lastNode->next;
-    lastNode->next->prev = first.node->prev;
-    while (first.node != last.node) {
-        StlListNode *n = first.node;
-        first.node = n->next;
-        MemoryManager_TimedFree(n);
-        l->count -= 1;
-    }
-    return last;
-}
-C_REGION_BEGIN
-
-/* skipped (0 probes): -Cpp_exceptions on EH scaffolding class - FP prologue
- * `mr r31,r1`, back-chain epilogue, EH state store `stw r1,0x24(r31)` and dead
- * cleanup island `bl MemoryManager_TimedFree` after the `b` (frees the Alloc'd
- * node if the obj copy throws). Approach B cannot emit any of this; approach A
- * excluded by the 14.1 mix rule (manual-extab asm fns precede). Same class as
- * __dt__20AIOwn<11WarpAutoRun>Fv/800528B0 (exceptions-on-eh-scaffolding-unpromotable). */
-C_REGION_END
-
-struct StlInsNodeGuard {
-    StlInsNode **allocator;
-    StlInsNode *node;
-    StlInsNodeGuard(StlInsNode **a, StlInsNode *n) : allocator(a), node(n) {}
-    ~StlInsNodeGuard() { if (node) MemoryManager_TimedFree(node); }
-    StlInsNode *Release() {
-        StlInsNode *p = node;
-        node = 0;
-        return p;
-    }
-};
-
-static inline StlInsIter StlList_LinkNode(StlList *l, StlInsNode *at, StlInsNode *node) {
-    at->prev->next = node;
-    node->prev = at->prev;
-    at->prev = node;
-    node->next = at;
-    ++l->count;
-    return StlInsIter(node);
-}
-
-extern "C" StlInsIter StlList_InsertBefore(StlList *l, StlInsIter &pos, const StlInsValue &value) { /* 0x80052684 size:0xA8 */
-    StlInsNodeGuard guard((StlInsNode **)&l->head, (StlInsNode *)Alloc(sizeof(StlInsNode)));
-    new (&guard.node->value) StlInsValue(value);
-    return StlList_LinkNode(l, pos.node, guard.Release());
-}
 #pragma cplusplus off
 C_REGION_BEGIN
-
-#pragma exceptions off
-void StlList_InitEmpty(StlList *l) { /* 0x8005272C size:0x18 */
-    StlListNode *h = (StlListNode *)&l->head;
-    l->count = 0;
-    h->next = h;
-    h->prev = h;
-}
-#pragma exceptions reset
 
 /* 0x80052744: the weak teSingleton<clCollPlayer> destructor (__dt__27teSingleton<12clCollPlayer>Fv),
  * generated with clCollPlayer's tables and placed by tools/text_order.json. */

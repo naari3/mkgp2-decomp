@@ -45,6 +45,8 @@ fn_801E4AF4, fn_801E5454).
 | __dt__Q23std12out_of_rangeFv | `std::out_of_range::~out_of_range` |
 | dtor_80145F9C | `std::vector<FadeObj*>::~vector` |
 | fn_801C1964 / 1AA8 / 1BD8, dtor_801C1B78 / 1CE8 | `__vector_imp<KeyGroup,...,0>::init` / `at`, `__vector_deleter::clear` / dtor, `vector<KeyGroup>` dtor |
+| Bitset_Dtor / TestBit / SetBit / Init / MaxSize (car.cpp) | `std::vector<bool>` dtor / `test_bit` / `set` / `init(n, const bool&)` / `max_size` |
+| StlList_RemoveByValueField / EraseRange / InsertBefore / InitEmpty (car.cpp) | `__list_imp<const void*>::remove_if<binder2nd<equal_to<const void*>>>` / `__list_deleter<const void*>::erase(first, last)` / `insert` / ctor |
 
 Matched with the real headers after long hand sweeps had failed:
 

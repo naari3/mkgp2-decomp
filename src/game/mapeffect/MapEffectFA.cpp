@@ -67,16 +67,6 @@ const MapEffectDef g_magicEffectDefs[6] = {
     { 2, "ef_magic_white_joint", (void *)g_magicWhiteFadeKeys }
 };
 const Vec3f g_magicEffectOrigin = {0.0f, 0.0f, 0.0f};
-/* An HSD_JObj assert string and the Kamek model/joint names. */
-const char EffectFA_Draw_rodata_8036E054[84] = {
-    33, 40, 106, 111, 98, 106, 45, 62, 102, 108, 97, 103,
-    115, 32, 38, 32, 74, 79, 66, 74, 95, 85, 83, 69,
-    95, 81, 85, 65, 84, 69, 82, 78, 73, 79, 78, 41,
-    0, 0, 0, 0, 75, 80, 67, 95, 107, 97, 109, 101,
-    99, 107, 46, 100, 97, 116, 0, 0, 75, 80, 67, 95,
-    99, 104, 97, 114, 97, 95, 115, 116, 105, 99, 107, 95,
-    110, 117, 108, 108, 95, 106, 111, 105, 110, 116, 0, 0
-};
 }
 static inline void InitModels() {
     for (int i = 0; i < 3; i++) {
@@ -87,11 +77,10 @@ static inline void InitModels() {
 }
 
 MapEffectFA::MapEffectFA() {
-    const char *data = EffectFA_Ctor_rodata_8036D960;
     if (g_mapEffectFARefCount == 0) {
-        g_mapEffectFASharedModel = new clNormal3D(data + 0x71c, 1);
+        g_mapEffectFASharedModel = new clNormal3D("KPC_kameck.dat", 1);
         clNormal3D_SetAnimLoop(g_mapEffectFASharedModel, 0.0f, 0, 1.0f, 0.0f, 0.0f);
-        g_mapEffectFASharedJoint = ResolveJointByName(g_mapEffectFASharedModel, data + 0x72c);
+        g_mapEffectFASharedJoint = ResolveJointByName(g_mapEffectFASharedModel, "KPC_chara_stick_null_joint");
         MObjDefaultClass_Override();
         InitModels();
         MObjDefaultClass_Restore();
@@ -107,7 +96,7 @@ MapEffectFA::MapEffectFA() {
     phase = 0.0f;
     yaw = 0.0f;
     int i;
-    MapEffectDef *defs = (MapEffectDef *)(data + 0x6a0);
+    const MapEffectDef *defs = g_magicEffectDefs;
     for (i = 0; i < 6; i++) {
         parts[i].joint = ResolveJointByName(g_mapEffectFAModels[defs[i].model], defs[i].joint);
         parts[i].frame = -1;
@@ -253,7 +242,6 @@ void MapEffectFA::Update() {
 }
 
 extern "C" {
-extern const char EffectFA_Draw_rodata_8036E054[];
 void Object_SetJObjPositionVec(clNormal3D *, Vec3f *);
 void Object_SetJObjRotationY(clNormal3D *, float);
 void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
@@ -303,7 +291,7 @@ static inline void SetScaleZ(HSD_JObj *j, float f) {
 }
 static inline void SetRotationZ(HSD_JObj *j, float f) {
     if (!j) __assert("jobj.h", 0x2cc, "jobj");
-    if (j->flags & 0x20000) __assert("jobj.h", 0x2cd, (char *)EffectFA_Draw_rodata_8036E054);
+    if (j->flags & 0x20000) __assert("jobj.h", 0x2cd, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     j->rotate.z = f;
     if (!(j->flags & 0x2000000)) Dirty(j);
 }

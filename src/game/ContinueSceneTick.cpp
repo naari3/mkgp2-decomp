@@ -1,3 +1,4 @@
+#include "game/ItemDisplay.h"
 #include "game/types/clButtonLamp.h"
 #include "game/types/clRsContinueTask.h"
 extern "C" {
@@ -7,20 +8,20 @@ static inline void CounterDraw(CoinCounter *c, const char *base) {
     char buf[0x80];
     int idx;
     int credits = CreditMgr_GetCreditCount(c->slot);
-    FlowPanel_Update(c->window, GetInput()->held == 1);
+    c->window->Update(GetInput()->held == 1);
     if (c->done != 1) {
         idx = g_backupData.coin ? 1 : 0;
         if (isJapanese() == 0) {
             sprintf(buf, g_continueCreditFormats[idx], credits);
-            FlowPanel_SetText(c->window, buf, 1);
-            FlowPanel_SetText(c->window, base + 0x984, 2);
+            c->window->SetText(buf, 1);
+            c->window->SetText(base + 0x984, 2);
         } else {
             sprintf(buf, base + 0x998, credits);
-            FlowPanel_SetText(c->window, base + 0x768, 1);
-            FlowPanel_SetText(c->window, buf, 2);
+            c->window->SetText(base + 0x768, 1);
+            c->window->SetText(buf, 2);
         }
         if (credits <= 0 || c->window->state == 0) {
-            FlowPanel_Close(c->window);
+            c->window->Close();
             c->done = 1;
         }
     }
@@ -61,7 +62,7 @@ void clRsContinueTask::Update() {
         this->prompt.p->FadeOut();
         ChoicePanel_Close(this->detail);
         this->state = 8;
-        ItemDisplay_Hide(ItemDisplay_GetOrCreate());
+        ItemDisplay_GetOrCreate()->Hide();
         break;
     case 8:
         if (this->list.p->entries.count <= 0) {

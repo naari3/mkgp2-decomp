@@ -67,14 +67,14 @@ void clRsCardT1::CheckErrors() {
     case 0:
     case 1:
         if (this->kart.p->layout != 5) {
-            FlowPanel_Close(this->kart.p);
+            this->kart.p->Close();
             clFlowKart_SetupTextLayout(this->kart.p, 5);
         }
         break;
     case 2:
     case 3:
         if (this->kart.p->layout != 2) {
-            FlowPanel_Close(this->kart.p);
+            this->kart.p->Close();
             clFlowKart_SetupTextLayout(this->kart.p, 2);
         }
         break;

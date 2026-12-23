@@ -14,6 +14,11 @@ struct clCSModel : clCSModelInterface {
     clCSModel(void *resource, unsigned char flag);
     virtual ~clCSModel();
     virtual void Draw();
+    int SetScreenScale(float sx, float sy);
+    int Exec();
+    void SetPos(float x, float y, float z);
+    void SetRotation(float rx, float ry, float rz);
+    void SetAlpha(float a);
 };
 
 #endif /* GAME_TYPES_CLCSMODEL_H */

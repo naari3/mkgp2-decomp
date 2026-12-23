@@ -1,3 +1,4 @@
+#include "game/ItemDisplay.h"
 #include "game/Rumble.h"
 #include "game/FlowScene.h"
 #include "game/types/clSceneInterface.h"
@@ -68,11 +69,11 @@ CardFlowTypeInfo __RTTI__13clMnCardRenew = { g_rttiName_clMnCardRenew, g_rttiBas
 struct SetupReceipt;
 
 #include "game/types/clRsCardT1.h"
-extern "C" void FlowPanel_Destroy(FlowPanel *, short);
+
 struct PrintKartHolder {
     FlowPanel *p;
     PrintKartHolder(FlowPanel *q) : p(q) {}
-    ~PrintKartHolder() throw() { FlowPanel_Destroy(p, 1); }
+    ~PrintKartHolder() throw() { delete p; }
 };
 struct PrintSprite { ~PrintSprite(); };
 template <class T> struct PrintOwn {
@@ -160,12 +161,12 @@ void clMnHandleTask_Close(void *);
 void clMnPedalSprTask_Close(void *);
 void clMnTaskManager_Kill(FlowSceneList *, int);
 void PlayStats_AccumulatePlayTime(int);
-void *ItemDisplay_GetOrCreate();
-void ItemDisplay_Start(void *, int);
-void ItemDisplay_Hide(void *);
+
+
+
 void NameEntry_Draw(SetupName *);
 void NameEntry_Update(SetupName *);
-void FlowPanel_Draw(FlowPanel *);
+
 void HSD_StateInvalidate(int);
 void CardSession_AbortForService();
 void CardSession_Start(int);
@@ -174,9 +175,9 @@ void card_force_backup_now();
 void PreloadResource(int);
 }
 extern "C" {
-void FlowPanel_Close(FlowPanel *);
+
 void clFlowKart_SetupTextLayout(FlowPanel *, int);
-void FlowPanel_Update(FlowPanel *, int);
+
 unsigned char CardSession_IsRwDone();
 unsigned char CardSession_IsRwStarted();
 int card_rw_get_substate();
@@ -205,7 +206,7 @@ void clRsCard::Draw() {
     if (!this->done) {
         if (this->state == 4) NameEntry_Draw(this->name);
         this->list.p->Draw();
-        FlowPanel_Draw(this->kart.p);
+        this->kart.p->Draw();
         HSD_StateInvalidate(-1);
     }
 }
@@ -223,7 +224,7 @@ void clRsCard::Update() {
         case 2:
             this->fader.p->Step();
             if (this->fader.p->Done() || input->held == 1) {
-                FlowPanel_Close(this->kart.p);
+                this->kart.p->Close();
                 this->state = 13;
             }
             break;
@@ -241,7 +242,7 @@ void clRsCard::Update() {
             if (task) clMnPedalSprTask_Close(__dynamic_cast(task, 0, &__RTTI__16clMnPedalSprTask, &__RTTI__17clMnTaskInterface, 0));
             clMnTaskManager_Kill(this->list.p, 4);
             this->state = 14;
-            ItemDisplay_Hide(ItemDisplay_GetOrCreate());
+            ItemDisplay_GetOrCreate()->Hide();
             break;
         }
         case 14:
@@ -253,7 +254,7 @@ void clRsCard::Update() {
         }
         this->list.p->Update();
         if (this->receipt) CardEntry_Draw(this->receipt);
-        FlowPanel_Update(this->kart.p, 0);
+        this->kart.p->Update(0);
     }
 }
 
@@ -326,7 +327,7 @@ void clRsCard::Name() {
         MnTaskManager_Add(list, (clMnTaskInterface *)new clRsCardT1, 0);
         this->state = 6;
         card_force_backup_now();
-        ItemDisplay_Hide(ItemDisplay_GetOrCreate());
+        ItemDisplay_GetOrCreate()->Hide();
         CardSession_AbortForService();
     }
 }
@@ -348,7 +349,7 @@ void clRsCard::Select() {
         PlayStats_AccumulatePlayTime(1);
         if (this->selection == 0) {
             this->state = 4;
-            ItemDisplay_Start(ItemDisplay_GetOrCreate(), 0x1AD8);
+            ItemDisplay_GetOrCreate()->Start(0x1AD8);
         } else this->state = 13;
     }
 }
@@ -376,7 +377,7 @@ void clRsCard::Initial() {
             g_cardMenuStep = 5;
             FlowSceneList *list = this->list.p;
             MnTaskManager_Add(list, clMnCardT01_Create(1), 40);
-            ItemDisplay_Start(ItemDisplay_GetOrCreate(), 0x1AD5);
+            ItemDisplay_GetOrCreate()->Start(0x1AD5);
             this->state = 3;
         }
     } else if ((int)g_playerData.cardState != 2) this->state = 12;
@@ -416,7 +417,7 @@ clRsCard::clRsCard() : list(new clMnTaskManager), fader(new clIntCounter),
 }
 
 void clRsCardT1::Draw() {
-    FlowPanel_Draw(this->kart.p);
+    this->kart.p->Draw();
 }
 
 void clRsCardT1::Update() {
@@ -429,7 +430,7 @@ void clRsCardT1::Update() {
     case 7: CheckErrors(); break;
     case 8:
         if (card_rw_get_substate() == 5) {
-            FlowPanel_Close(this->kart.p);
+            this->kart.p->Close();
             this->fader.p->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
             this->phase = 9;
         }
@@ -437,7 +438,7 @@ void clRsCardT1::Update() {
     case 9:
         this->fader.p->Step();
         if (this->fader.p->Done()) {
-            FlowPanel_Close(this->kart.p);
+            this->kart.p->Close();
             this->phase = 10;
         }
         break;
@@ -447,13 +448,13 @@ void clRsCardT1::Update() {
                 clFlowKart_SetupTextLayout(this->kart.p, 8);
                 this->fader.p->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
                 this->phase = 11;
-            } else { FlowPanel_Close(this->kart.p); this->phase = 14; }
+            } else { this->kart.p->Close(); this->phase = 14; }
         }
         break;
     case 11:
         this->fader.p->Step();
         if (this->fader.p->Done() || input->held == 1) {
-            FlowPanel_Close(this->kart.p);
+            this->kart.p->Close();
             this->phase = 14;
         }
         break;
@@ -462,5 +463,5 @@ void clRsCardT1::Update() {
         break;
     case -1: DrawError(); break;
     }
-    FlowPanel_Update(this->kart.p, 0);
+    this->kart.p->Update(0);
 }

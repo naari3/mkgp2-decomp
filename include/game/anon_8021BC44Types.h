@@ -1,5 +1,6 @@
 #ifndef GAME_ANON_8021BC44_TYPES_H
 #define GAME_ANON_8021BC44_TYPES_H
+#include "game/ItemDisplay.h"
 
 #include "game/misc3d/Backup_Region.h"
 
@@ -243,9 +244,9 @@ short Course_GetPreviewAnimId(int cup, int round, int idx);
 float Course_GetRecordCursorX(int cup, int lng);
 void TexMgr_SetTextureW(TextSprite *t, const unsigned short *s, ...);
 void TexMgr_Apply(TextSprite *t);
-ItemDisplay *ItemDisplay_GetOrCreate(void);
-void ItemDisplay_Start(ItemDisplay *d, int id);
-void ItemDisplay_Hide(ItemDisplay *d);
+
+
+
 void TextRow_SetAlpha(TextRow *row, int alpha);
 void TextRow_Layout(TextRow *row);
 void TextRow_AddText(TextRow *row, const char *text, unsigned char r, unsigned char g, unsigned char b, float spacing);

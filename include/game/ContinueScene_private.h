@@ -1,5 +1,6 @@
 #ifndef CONTINUE_SCENE_PRIVATE_H
 #define CONTINUE_SCENE_PRIVATE_H
+#include "game/ItemDisplay.h"
 
 #include "game/ChoicePanel.h"
 /*
@@ -22,15 +23,6 @@
 
 #include "game/types/clTimerDisp.h"
 
-struct MsgParam {
-    int a;
-    int b;
-    const char *c;
-    const char *d;
-    const char *e;
-    int f;
-    int g;
-};
 
 
 struct ItemDisplay;
@@ -66,18 +58,18 @@ extern const float lbl_806DC00C;
 int CreditMgr_GetPlayState(int slot);
 int CreditMgr_GetCreditCount(int slot);
 bool CreditMgr_TryConfirmPlay(int slot);
-void FlowPanel_Destroy(FlowPanel *p, int flag);
-void FlowPanel_Draw(FlowPanel *p);
-void FlowPanel_Update(FlowPanel *p, bool on);
-void FlowPanel_SetText(FlowPanel *p, const char *text, int line);
-void FlowPanel_Close(FlowPanel *p);
-void FlowPanel_Open(FlowPanel *p, MsgParam *param);
+
+
+
+
+
+
 void SpritePairOwner_dtor(SpritePairOwner *p, int flag);
 void SpritePairOwner_Reset(SpritePairOwner *p);
 void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
 void TweenI_Set(clIntCounter *f, int a, int b, int c);
-ItemDisplay *ItemDisplay_GetOrCreate(void);
-void ItemDisplay_Hide(ItemDisplay *d);
+
+
 void UiSE_CountdownTick(int t);
 void TitleStats_ResetRaceStagingState(RankLog *log);
 void RankLog_OnRoundComplete(RankLog *log);

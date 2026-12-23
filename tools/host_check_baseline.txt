@@ -1,10 +1,7 @@
 # Units the host compiler (clang, PC port) rejects today, and their error count.
 # Written by `python3 -I tools/host_check.py --all --update-baseline`; see tools/host_check.py.
-src/game/CardCreate_Page.cpp 1
 src/game/Item.c 1
 src/game/KartItem.cpp 1
-src/game/RivalRun.cpp 6
-src/game/kartmove/KartMovement.cpp 4
 src/game/nokonoko/NokoNoko.c 1
 src/game/voice/RaceVoice.c 3
 src/sysdolphin/baselib/debug.c 1

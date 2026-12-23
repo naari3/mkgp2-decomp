@@ -225,20 +225,20 @@ clCSModel::~clCSModel() {
     PreviewLight_Release();
 }
 
-extern "C" int clCSModel_SetScreenScale(clCSModel *p, float sx, float sy) {
-    if (p->model == 0) {
+int clCSModel::SetScreenScale(float sx, float sy) {
+    if (this->model == 0) {
         return 0;
     } else {
-        return clNormal3D_SetAnimLoop(p->model, sx, 0, sy, 0.0f, 0.0f);
+        return clNormal3D_SetAnimLoop(this->model, sx, 0, sy, 0.0f, 0.0f);
     }
 }
 
-extern "C" int clCSModel_Exec(clCSModel *p) {
+int clCSModel::Exec() {
     int ret;
-    if (p->model == 0) {
+    if (this->model == 0) {
         ret = 0;
     } else {
-        ret = clNormal3D_Exec(p->model);
+        ret = clNormal3D_Exec(this->model);
     }
     return ret;
 }
@@ -262,9 +262,9 @@ extern "C" void clCSModel_SetScreenPos(clCSModel *p, float x, float y) {
     p->y = y;
 }
 
-extern "C" void clCSModel_SetPos(clCSModel *p, float x, float y, float z) {
-    if (p->model) {
-        Object_SetJObjPositionXYZ(p->model, x, y, z);
+void clCSModel::SetPos(float x, float y, float z) {
+    if (this->model) {
+        Object_SetJObjPositionXYZ(this->model, x, y, z);
     }
 }
 
@@ -274,11 +274,11 @@ extern "C" void clCSModel_SetScale(clCSModel *p, float x, float y, float z) {
     }
 }
 
-extern "C" void clCSModel_SetRotation(clCSModel *p, float rx, float ry, float rz) {
-    if (p->model) {
-        Object_SetJObjRotationZ(p->model, rz);
-        Object_SetJObjRotationX(p->model, rx);
-        Object_SetJObjRotationY(p->model, ry);
+void clCSModel::SetRotation(float rx, float ry, float rz) {
+    if (this->model) {
+        Object_SetJObjRotationZ(this->model, rz);
+        Object_SetJObjRotationX(this->model, rx);
+        Object_SetJObjRotationY(this->model, ry);
     }
 }
 
@@ -296,9 +296,9 @@ extern "C" void clCSModel_SetColor(clCSModel *p, float r, float g, float b, floa
     p->a = a;
 }
 
-extern "C" void clCSModel_SetAlpha(clCSModel *p, float a) {
-    Object_SetColorRGBA(p->model, 0, p->r, p->g, p->b, a);
-    p->a = a;
+void clCSModel::SetAlpha(float a) {
+    Object_SetColorRGBA(this->model, 0, this->r, this->g, this->b, a);
+    this->a = a;
 }
 
 #include "game/clCSModelInterface_impl.h"
