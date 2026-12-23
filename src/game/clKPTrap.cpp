@@ -44,7 +44,7 @@ extern int g_totalLaps;
 extern void *g_specialFaceMesh;
 KartDriver *GetKartSlotKartVariant(int);
 float *KartDriver_GetKartRootMtx(KartDriver *);
-unsigned char Contains__10ZoneVolumeFP4Vec3(void *, Vec3f *);
+unsigned char Contains__10ZoneVolumeFP3Vec(void *, Vec3f *);
 void SpecialFaceMesh_AddFace(void *, GrowFace *);
 void Object_DtorWithGXSync(void *, int);
 void __dt__10ZoneVolumeFv(void *, int);
@@ -202,7 +202,7 @@ void clKPTrap::Update() {
                     p.x = KartDriver_GetKartRootMtx(kart)[3];
                     p.y = KartDriver_GetKartRootMtx(kart)[7];
                     p.z = KartDriver_GetKartRootMtx(kart)[11];
-                    if (Contains__10ZoneVolumeFP4Vec3(e->trigger, &p)) {
+                    if (Contains__10ZoneVolumeFP3Vec(e->trigger, &p)) {
                         e->state = 1;
                         e->sub->active = 1;
                         break;

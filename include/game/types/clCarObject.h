@@ -32,7 +32,6 @@ struct ItemSecondaryLane;
 struct clWarpAutoRun;
 struct CollisionObject;
 struct ItemObject;
-struct Vec3;
 struct ObstacleHitEvent;
 
 class clCarObject : public clItemBoxResponder, clHitReaction {

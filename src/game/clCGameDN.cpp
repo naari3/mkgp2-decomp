@@ -16,7 +16,6 @@
 #include "game/types/Rect.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/ResCtrl.h"
-typedef Vec3 Vec;
 
 void operator delete(void *p) throw();
 

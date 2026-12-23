@@ -102,7 +102,7 @@ extern void __dt__15clCGameCoinBaseFv();
 struct HSD_JObj *Object_GetFirstChildJObj(void *o, struct HSD_JObj *target);
 void Object_RenderJObjTree(void *o, int mask);
 void Object_SetColorAlphaOnly(void *o, float a, int idx);
-void Object_SetJObjPositionVec(void *o, struct Vec3 *v);
+void Object_SetJObjPositionVec(void *o, struct Vec *v);
 void Object_SetJObjRotationY(void *o, float r);
 unsigned char Terrain_GetGroundHeightWithPenetration(Vec3 *pos, float *out, int a, int b, float c);
 extern float g_randTable64[];

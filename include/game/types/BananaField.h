@@ -3,7 +3,6 @@
 
 struct Banana;
 struct clNormal3D;
-struct Vec3;
 
 /* The bananas laid on the course of the reverse / WC challenges. The
  * constructor (BananaPositionData_Init.cpp) loads the banana model and drops
@@ -19,7 +18,7 @@ struct BananaField {
 #ifdef __cplusplus
     BananaField(int course);
     void Render();
-    void CheckCollision(float (*kart)[4], struct Vec3 *delta);
+    void CheckCollision(float (*kart)[4], struct Vec *delta);
 #endif
 };
 

@@ -11,6 +11,7 @@ C_REGION_BEGIN
  * "tornado.dat". */
 /* clNormal3D is a class: declared in C++ mode before the C views name it. */
 #pragma cplusplus on
+#include "game/types/Vec.h"
 #include "game/types/clNormal3D.h"
 #pragma cplusplus reset
 #include "game/ItemEffectBusPrivate.h"

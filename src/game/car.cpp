@@ -491,8 +491,8 @@ short CarObject_HandleItemEffect_data_803F75D0[14] = {
  * [ 39] 0x8004F450 size:0xA4    global ApplyBoost__11clCarObjectFif
  * [ 40] 0x8004F4F4 size:0xC     global SetGripScale__11clCarObjectFf
  * [ 41] 0x8004F500 size:0xC     global SetSpeedScale__11clCarObjectFf
- * [ 42] 0x8004F50C size:0x34    global GetVelocity__11clCarObjectFP4Vec3
- * [ 43] 0x8004F540 size:0x20    global SetVelocity__11clCarObjectFP4Vec3
+ * [ 42] 0x8004F50C size:0x34    global GetVelocity__11clCarObjectFP3Vec
+ * [ 43] 0x8004F540 size:0x20    global SetVelocity__11clCarObjectFP3Vec
  * [ 44] 0x8004F560 size:0x24    global SetTireColorY__11clCarObjectFf
  * [ 45] 0x8004F584 size:0xA4    global TryHop__11clCarObjectFUc
  * [ 46] 0x8004F628 size:0xC     global SetMaxFallSpeed__11clCarObjectFf
@@ -3379,7 +3379,7 @@ void clCarObject::SetSpeedScale(float v) { /* 0x8004F500 size:0xC SetSpeedScale_
     movement.get()->speedScale = v;
 }
 
-void clCarObject::GetVelocity(Vec3 *out) { /* 0x8004F50C size:0x34  GetVelocity__11clCarObjectFP4Vec3 */
+void clCarObject::GetVelocity(Vec3 *out) { /* 0x8004F50C size:0x34  GetVelocity__11clCarObjectFP3Vec */
     KartMovement *mv = this->movement.get();
     Vec3c v(mv->velocity.x, mv->velocity.y, mv->velocity.z);
     out->x = v.x;
@@ -3387,7 +3387,7 @@ void clCarObject::GetVelocity(Vec3 *out) { /* 0x8004F50C size:0x34  GetVelocity_
     out->z = v.z;
 }
 
-void clCarObject::SetVelocity(Vec3 *v) { /* 0x8004F540 size:0x20 SetVelocity__11clCarObjectFP4Vec3 */
+void clCarObject::SetVelocity(Vec3 *v) { /* 0x8004F540 size:0x20 SetVelocity__11clCarObjectFP3Vec */
     KartMovement *mv = movement.get();
     mv->velocity.x = v->x;
     mv->velocity.y = v->y;

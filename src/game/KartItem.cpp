@@ -1603,7 +1603,6 @@ typedef unsigned char u8;
 typedef int s32;
 #include "game/types/Quat.h"
 #include "game/types/Vec3.h"
-struct Vec3;
 typedef struct HSD_JObj HSD_JObj;
 #include "game/types/HSD_JObj.h"
 struct HSD_JObj;
@@ -1840,7 +1839,6 @@ HSD_JObjSetTranslateY(jobj, y);
 return 1;
 }
 
-struct Vec3;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
@@ -1857,7 +1855,6 @@ HSD_JObjSetTranslateY(jobj, y);
 return 1;
 }
 
-struct Vec3;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
@@ -1874,7 +1871,6 @@ HSD_JObjSetTranslateY(jobj, y);
 return 1;
 }
 
-struct Vec3;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
@@ -1891,7 +1887,6 @@ HSD_JObjSetTranslateY(jobj, y);
 return 1;
 }
 
-struct Vec3;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
@@ -1930,7 +1925,6 @@ HSD_JObjSetRotationY(this->wingJoint, -y);
 return 1;
 }
 
-struct Vec3;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
@@ -2021,7 +2015,6 @@ self->tireFX->SetYaw(value);
 return 1;
 }
 
-struct Vec3;
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;

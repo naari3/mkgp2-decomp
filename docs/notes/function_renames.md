@@ -1538,7 +1538,7 @@ Offset- or number-style names left alone, and why:
   CarObject_ApplyInput_AI -> ApplyInputAI__11clCarObjectFUcffff,
   CarObject_ApplyInput -> ApplyInput__11clCarObjectFfffUc,
   KartItem_CancelActiveEffect -> CancelEffects__11clCarObjectFv,
-  KartItem_GetCarVelocityVec3 -> GetVelocity__11clCarObjectFP4Vec3,
+  KartItem_GetCarVelocityVec3 -> GetVelocity__11clCarObjectFP4Vec3 (now FP3Vec, see below),
   CarObject_HandleObstacleHit -> HandleObstacleHit__11clCarObjectFP16ObstacleHitEvent,
   KartItem_OnFallOffOrDeath -> OnFallOff__11clCarObjectFv,
   KartItem_RenderPipelinedWithEffects -> Render__11clCarObjectFi (the callers
@@ -1552,3 +1552,22 @@ Offset- or number-style names left alone, and why:
   touched: CoinChallenge.cpp, KartItem.cpp, RivalRun.cpp,
   TaMode_FrameUpdate.cpp, ThinkBoxCreate.cpp, clCSScenePlayDemo.cpp, clGame.c,
   clGameBattle.cpp.
+
+- 2026-12-23 (lane 1): Vec3 is now a typedef of struct Vec (include/game/types/Vec3.h), so the game has one 3-float vector type. Every mangled name with a Vec3 parameter changed its `4Vec3` to `3Vec`:
+  GetVelocity__11clCarObjectFP4Vec3,
+  SetVelocity__11clCarObjectFP4Vec3,
+  Contains__10ZoneVolumeFP4Vec3,
+  Contains__10clAreaDataFP4Vec3,
+  Contains__15clAreaDataExactFP4Vec3,
+  Contains__16clAreaDataSimpleFP4Vec3,
+  Init__8OccluderFP4Vec3P4Vec3P4Vec3P4Vec3,
+  __ct__8PoseCharFiiPC4Vec3PC4Vec3Pf,
+  TriggerNear__12CastleDebrisFP4Vec3f,
+  SetPosition__12EffectHandleFP4Vec3,
+  Insert__4BBoxFP10FlagObjectP10FlagObjectP4Vec3f,
+  SetBounds__4BBoxFP4Vec3P4Vec3,
+  __ct__4BBoxFP4Vec3P4Vec3P4BBoxi,
+  FindContaining__9ZoneTableFP4Vec3,
+  CheckCollision__11BananaFieldFPA4_fP4Vec3,
+  SetPosition__12KartMovementFP4Vec3Uc.
+  (DebugDraw_Quad/Line/Point keep their C names; only their extab_user_renames keys changed.) Port-patched files touched: TaMode_FrameUpdate.cpp (g_taCamEye/g_taCamInterest are plain Vec, no longer tafu::Vec), car.cpp (comments only).

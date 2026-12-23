@@ -790,10 +790,10 @@ static inline void Shell_UpdateRolling(CoinShell *self) {
     self->mtx[1][3] = pos.y;
     self->mtx[2][3] = pos.z;
     if (!self->landed) {
-        if (Contains__10ZoneVolumeFP4Vec3(self->ground, &pos) == 1) {
+        if (Contains__10ZoneVolumeFP3Vec(self->ground, &pos) == 1) {
             self->landed = 1;
         }
-    } else if (pos.y < -110.0f || !Contains__10ZoneVolumeFP4Vec3(self->ground, &pos)) {
+    } else if (pos.y < -110.0f || !Contains__10ZoneVolumeFP3Vec(self->ground, &pos)) {
         self->state = 5;
         self->t = 0.0f;
     }

@@ -725,6 +725,6 @@ int clGameTimeAttack::Update()
 }
 
 extern "C" {
-tafu::Vec g_taCamEye;
-tafu::Vec g_taCamInterest;
+Vec g_taCamEye;
+Vec g_taCamInterest;
 }

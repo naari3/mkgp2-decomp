@@ -260,7 +260,7 @@ extern void *HSD_LObjLoadDesc(void *desc);
 extern void PreviewModel_InitLists();
 extern unsigned int g_courseVariantIdx;
 extern unsigned int g_longRoundFlag;
-extern void C_MTXLookAt(float m[3][4], const struct Vec3 *eye, const struct Vec3 *up, const struct Vec3 *target);
+extern void C_MTXLookAt(float m[3][4], const struct Vec *eye, const struct Vec *up, const struct Vec *target);
 extern void C_MTXOrtho(float m[4][4], float t, float b, float l, float r, float n, float f);
 extern void GXBegin(int prim, int fmt, unsigned short n);
 extern void GXClearVtxDesc(void);
