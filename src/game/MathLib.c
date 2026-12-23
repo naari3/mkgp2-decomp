@@ -57,11 +57,11 @@ void Vec3_OrthoProjectThenScaleByLen(Vec3f *out, const Vec3f *dir, const Vec3f *
 /* ---- AngleStepForward_OrSnap.c ---- */
 static inline float Angle_Wrap(float a)
 {
-    while (a > 3.1415920f) {
-        a -= 6.2831840f;
+    while (a > 3.141592f) {
+        a -= 6.283184f;
     }
-    while (a <= -3.1415920f) {
-        a += 6.2831840f;
+    while (a <= -3.141592f) {
+        a += 6.283184f;
     }
     return a;
 }
@@ -243,10 +243,10 @@ void Mtx44_FromEulerXYZTrans(float dst[4][4], const Vec3f *translation, const Ve
 /* ---- BuildOrientationFromYaw.c ---- */
 float BuildOrientationFromYaw(float angle)
 {
-    while (angle > 3.1415920f) {
+    while (angle > 3.141592f) {
         angle -= 6.283184f;
     }
-    while (angle <= -3.1415920f) {
+    while (angle <= -3.141592f) {
         angle += 6.283184f;
     }
     return angle;

@@ -18,7 +18,7 @@ static const float displayOrigin[3] = { 0.0f, 0.0f, 0.0f };
 static const float displayScale[4] = { 0.0f, 120.0f, 140.0f, 220.0f };
 static const char *const demoModels[13] = { "kart_demo_mario.dat", "kart_demo_luigi.dat", "kart_demo_pacman.dat", "kart_demo_waluigi.dat", "kart_demo_peach.dat", "kart_demo_yoshi.dat", "kart_demo_monster.dat", "kart_demo_mametch.dat", "kart_demo_mspacman.dat", "kart_demo_kinopio.dat", "kart_demo_wario.dat", "kart_demo_donkey.dat", "kart_demo_koopa.dat" };
 static const char *const selectModels[13] = { "select_mario.dat", "select_luigi.dat", "select_pacman.dat", "select_waluigi.dat", "select_peach.dat", "select_yoshi.dat", "select_monster.dat", "select_mametch.dat", "select_mspacman.dat", "select_kinopio.dat", "select_wario.dat", "select_donkey.dat", "select_koopa.dat" };
-static const float selectScale[3] = { 3.5999999046325684f, 0.0f, 0.0f };
+static const float selectScale[3] = { 3.6f, 0.0f, 0.0f };
 static const short characterAnims[14] = { 7486, 7487, 7488, 7489, 7490, 7491, 7492, 7493, 7494, 7495, 7496, 5785, 5786, 0 };
 static const int statAnims[5] = { 5812, 5811, 5810, 5809, 5808 };
 
@@ -52,9 +52,51 @@ struct FrameParam {
 extern "C" {
 
 signed char g_charaStatTable[3][13][3] = {
-    { { 3, 3, 3 }, { 3, 3, 3 }, { 2, 4, 4 }, { 5, 2, 2 }, { 2, 4, 4 }, { 4, 2, 3 }, { 2, 4, 4 }, { 5, 2, 2 }, { 3, 3, 3 }, { 4, 2, 3 }, { 5, 2, 2 }, { 3, 3, 3 }, { 4, 2, 3 } },
-    { { 2, 3, 4 }, { 2, 3, 4 }, { 1, 4, 5 }, { 4, 2, 3 }, { 1, 4, 5 }, { 3, 2, 4 }, { 1, 4, 5 }, { 4, 2, 3 }, { 2, 3, 4 }, { 3, 2, 4 }, { 4, 2, 3 }, { 2, 3, 4 }, { 3, 2, 4 } },
-    { { 3, 3, 4 }, { 3, 3, 4 }, { 2, 4, 5 }, { 5, 2, 3 }, { 2, 4, 5 }, { 4, 2, 4 }, { 2, 4, 5 }, { 5, 2, 3 }, { 3, 3, 4 }, { 4, 2, 4 }, { 5, 2, 3 }, { 3, 3, 4 }, { 4, 2, 4 } },
+    { /* variant 0 */
+        { 3, 3, 3 }, /* CHARA_MARIO */
+        { 3, 3, 3 }, /* CHARA_LUIGI */
+        { 2, 4, 4 }, /* CHARA_WARIO */
+        { 5, 2, 2 }, /* CHARA_PEACH */
+        { 2, 4, 4 }, /* CHARA_BOWSER */
+        { 4, 2, 3 }, /* CHARA_TOAD */
+        { 2, 4, 4 }, /* CHARA_DK */
+        { 5, 2, 2 }, /* CHARA_YOSHI */
+        { 3, 3, 3 }, /* CHARA_PACMAN */
+        { 4, 2, 3 }, /* CHARA_MSPACMAN */
+        { 5, 2, 2 }, /* CHARA_BLINKY */
+        { 3, 3, 3 }, /* CHARA_WALUIGI */
+        { 4, 2, 3 } /* CHARA_MAMETCH */
+    },
+    { /* variant 1 */
+        { 2, 3, 4 }, /* CHARA_MARIO */
+        { 2, 3, 4 }, /* CHARA_LUIGI */
+        { 1, 4, 5 }, /* CHARA_WARIO */
+        { 4, 2, 3 }, /* CHARA_PEACH */
+        { 1, 4, 5 }, /* CHARA_BOWSER */
+        { 3, 2, 4 }, /* CHARA_TOAD */
+        { 1, 4, 5 }, /* CHARA_DK */
+        { 4, 2, 3 }, /* CHARA_YOSHI */
+        { 2, 3, 4 }, /* CHARA_PACMAN */
+        { 3, 2, 4 }, /* CHARA_MSPACMAN */
+        { 4, 2, 3 }, /* CHARA_BLINKY */
+        { 2, 3, 4 }, /* CHARA_WALUIGI */
+        { 3, 2, 4 } /* CHARA_MAMETCH */
+    },
+    { /* variant 2 */
+        { 3, 3, 4 }, /* CHARA_MARIO */
+        { 3, 3, 4 }, /* CHARA_LUIGI */
+        { 2, 4, 5 }, /* CHARA_WARIO */
+        { 5, 2, 3 }, /* CHARA_PEACH */
+        { 2, 4, 5 }, /* CHARA_BOWSER */
+        { 4, 2, 4 }, /* CHARA_TOAD */
+        { 2, 4, 5 }, /* CHARA_DK */
+        { 5, 2, 3 }, /* CHARA_YOSHI */
+        { 3, 3, 4 }, /* CHARA_PACMAN */
+        { 4, 2, 4 }, /* CHARA_MSPACMAN */
+        { 5, 2, 3 }, /* CHARA_BLINKY */
+        { 3, 3, 4 }, /* CHARA_WALUIGI */
+        { 4, 2, 4 } /* CHARA_MAMETCH */
+    }
 };
 
 FrameParam g_charaFrameParams[13] = {

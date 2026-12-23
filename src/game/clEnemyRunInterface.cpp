@@ -1069,7 +1069,7 @@ static inline void apply_push(CollisionForceState *self, Vec &push) {
 
     if (self->airborne == 0) {
         /* Original damping is one ULP below 0.6f. */
-        scale = 0.599999964f;
+        scale = 0.59999996f;
         dx = rawX * scale;
         dy = rawY * scale;
         dz = rawZ * scale;

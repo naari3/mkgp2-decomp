@@ -40,7 +40,7 @@ static void ChainShell_OrbitBack(ItemObject *self, ChainShellWork *sub)
         break;
     }
     Item_DecayVelocityScalar(self, 1.0f);
-    if (Item_OrbitAnchorKart(self, &sub->u34.anchor, sub->timers[0], 0.52359867f, 0.26179934f) != 0) {
+    if (Item_OrbitAnchorKart(self, &sub->u34.anchor, sub->timers[0], 0.5235987f, 0.26179934f) != 0) {
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
         self->step = 0;
@@ -192,7 +192,7 @@ void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub)
             self->sprite.alpha = 0.0f;
             self->subStep++;
         case 1:
-            GabyouItem_BuildLocalTransformFromHandJoint(0.0f, -0.52359867f, 0.7f, self, 1);
+            GabyouItem_BuildLocalTransformFromHandJoint(0.0f, -0.5235987f, 0.7f, self, 1);
             if (FinalLapCoinJump_CheckActiveForObject(sub->driver)) {
                 self->sprite.animated = 0;
             } else {

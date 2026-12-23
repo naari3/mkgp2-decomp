@@ -103,7 +103,6 @@ void __destroy_arr(void *block, void *dtor, unsigned long size, unsigned long co
 void HudManager_dtor(void *hud, int del);
 void __dt__7ResCtrlFv(void);
 extern void *__vt__9clCGameDK[];
-extern void HUD_Init();
 extern void WeatherSystem_Init();
 extern void __construct_array();
 extern unsigned int ResCtrl_Init[];

@@ -621,7 +621,21 @@ int NokoNokoChallenge_CalcResultText(void *self, unsigned char goal, int text) {
 }
 
 /* Win and lose voice per character (.rodata 0x80355840..0x803558A8). */
-const int g_nokoNokoResultSounds[13][2] = { 234, 219, 255, 249, 268, 270, 297, 293, 318, 303, 340, 338, 361, 345, 382, 367, 403, 397, 424, 420, 445, 441, 467, 452, 488, 473 };
+const int g_nokoNokoResultSounds[13][2] = {
+    { 234, 219 }, /* CHARA_MARIO */
+    { 255, 249 }, /* CHARA_LUIGI */
+    { 268, 270 }, /* CHARA_WARIO */
+    { 297, 293 }, /* CHARA_PEACH */
+    { 318, 303 }, /* CHARA_BOWSER */
+    { 340, 338 }, /* CHARA_TOAD */
+    { 361, 345 }, /* CHARA_DK */
+    { 382, 367 }, /* CHARA_YOSHI */
+    { 403, 397 }, /* CHARA_PACMAN */
+    { 424, 420 }, /* CHARA_MSPACMAN */
+    { 445, 441 }, /* CHARA_BLINKY */
+    { 467, 452 }, /* CHARA_WALUIGI */
+    { 488, 473 } /* CHARA_MAMETCH */
+};
 
 void NokoNokoChallenge_SaveResult(void *game, int coins, unsigned int won) {
     int characterId = g_characterId;

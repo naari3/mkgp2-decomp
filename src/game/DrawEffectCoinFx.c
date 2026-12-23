@@ -189,10 +189,10 @@ void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect,const Vec *position,float 
                     if(i==0) {
                         group->param[index]+=0.5f;
                         if(90.0f<group->param[index]) group->param[index]-=90.0f;
-                        child->rot.z=BuildOrientationFromYaw(0.017453288659453392f*((-6.0f)*group->param[index]));
-                        child->scale*=(-0.006666666828095913f)*group->param[index]+1.0f;
+                        child->rot.z=BuildOrientationFromYaw(0.017453289f*((-6.0f)*group->param[index]));
+                        child->scale*=(-0.006666667f)*group->param[index]+1.0f;
                         if(0.0f<=group->param[index] && group->param[index]<=15.0f)
-                            child->slot.alpha*=0.06666667014360428f*group->param[index];
+                            child->slot.alpha*=0.06666667f*group->param[index];
                         else if(15.0f<=group->param[index] && group->param[index]<=70.0f) { }
                         else if(70.0f<=group->param[index] && group->param[index]<=90.0f)
                             child->slot.alpha*=(-0.05f)*(group->param[index]-70.0f)+1.0f;
@@ -206,10 +206,10 @@ void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect,const Vec *position,float 
                         Vec3_Scale(scale*(5.0f*inv), &delta, &delta);
                         Vec3_Add_DestFirst(&child->pos,&child->pos,&delta);
                         if(0.0f<=group->param[index] && group->param[index]<=30.0f)
-                            child->scale*=(-0.0033333341125398874f)*group->param[index]+1.0f;
-                        else child->scale*=(-0.026666665449738503f)*(group->param[index]-30.0f)+0.9f;
+                            child->scale*=(-0.003333334f)*group->param[index]+1.0f;
+                        else child->scale*=(-0.026666665f)*(group->param[index]-30.0f)+0.9f;
                         if(0.0f<=group->param[index] && group->param[index]<=15.0f)
-                            child->slot.alpha*=0.06666667014360428f*group->param[index];
+                            child->slot.alpha*=0.06666667f*group->param[index];
                     }
                     VfxSlot_SetPositionFromVec_ByValue(&child->slot,child->pos);
                     VfxSlot_SetRotationZ(child->rot.z, &child->slot);
@@ -232,7 +232,7 @@ void CoinJumpFx_UpdateParticleGrid(DrawEffect *effect,const Vec *position,float 
                 inv=1.0f/Vec3_Magnitude_Wrapper(&delta);
                 Vec3_Scale(scale*(6.0f*inv), &delta, &delta);
                 Vec3_Add_DestFirst(&child->pos,&child->pos,&delta);
-                child->rot.z=BuildOrientationFromYaw(0.017453288659453392f*(-group->param[4]));
+                child->rot.z=BuildOrientationFromYaw(0.017453289f*(-group->param[4]));
                 VfxSlot_SetPositionFromVec_ByValue(&child->slot,child->pos);
                 VfxSlot_SetRotationZ(child->rot.z, &child->slot);
                 VfxSlot_SetScaleUniform(child->scale, &child->slot);
