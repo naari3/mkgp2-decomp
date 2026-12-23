@@ -413,6 +413,16 @@ MapAnim
 - **clCardErrCheck**: needs the RTTI string clYTaskManager<clMnTaskInterface>;
   its __FILE__ is "MnCardSys.cpp".
 
+## unk members left in include/game (lanes 1 and 3, 12-23)
+
+Checked 12-23: every remaining `unk` member in include/game has no reader in
+the source, so its use cannot name it. KartMovement.h unk34, unk1C0, unk1D4,
+unk1EC, unk24C, unk250, unk2C0, unk2CC, unk2FD and unk31C are not accessed at
+all; unk2D0 is only cleared next to jumpBoost when a drift ends (car.cpp).
+KartTuningEntry.h unk08/unk0C/unk34/unk54, KartPreview.h unkD8 and
+KartDriver.h unk230 are written only. CarObject.h/clCarObject.h unkEC and
+unk100, LauncherItemWork.h unk_01C: written only (lane 3).
+
 ## Local structs that copy a shared type (lane 2, 12-23)
 
 `python3 -I tools/partial_views.py --md` lists structs defined inside a .c/.cpp whose
