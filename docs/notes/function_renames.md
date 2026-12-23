@@ -390,6 +390,8 @@ Caster_FreeProxies	FreeProxies__6CasterFv
 Caster_CollectProxies	CollectProxies__6CasterFv
 Caster_Clear	Clear__6CasterFv
 Caster_Setup	Setup__6CasterFP8HSD_JObjUc
+clMrrDisp2_CalcCenter	CalcCenter__10clMrrDisp2FiPC13RivalPosition
+clMrrDisp2_UpdateFaces	UpdateFaces__10clMrrDisp2Fv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)

@@ -272,8 +272,8 @@ double atan2(double, double);
 #include "game/types/clMrrDisp2.h"
 
 extern "C" {
-void clMrrDisp2_UpdateFaces(clMrrDisp2 *);
-float clMrrDisp2_CalcCenter(clMrrDisp2 *, int, const RivalPosition *);
+
+
 }
 
 #include "game/ItemPanelDrawPrivate.h"
@@ -455,8 +455,8 @@ static inline float ScaleFromOffset(float offset, float range, float factor, flo
     return range;
 }
 
-extern "C" void clMrrDisp2_UpdateFaces(clMrrDisp2 *self) {
-    float fade = Tween_GetValue(self->fade.p);
+void clMrrDisp2::UpdateFaces() {
+    float fade = Tween_GetValue(this->fade.p);
     void *player = GetPlayerCarObject();
     if (player) {
         RivalPosition position;
@@ -464,56 +464,56 @@ extern "C" void clMrrDisp2_UpdateFaces(clMrrDisp2 *self) {
         position.x = matrix[12];
         position.y = matrix[13];
         position.z = matrix[14];
-        RivalPath *path = self->path;
+        RivalPath *path = this->path;
         int total = Path_GetTotalCount(path);
         int nearest = Waypoint_FindNearest(path, 0, position.x, position.y, position.z, 800.0f);
-        float playerDistance = clMrrDisp2_CalcCenter(self, nearest, &position);
+        float playerDistance = CalcCenter(nearest, &position);
         int delta[8];
         float y = 465.0f + fade;
         for (int i = 0; i < 8; ++i) {
             unsigned char active = 0;
-            if (self->karts[i]) {
+            if (this->karts[i]) {
                 RivalPosition other;
-                float *m = KartDriver_GetKartRootMtx(self->karts[i]);
+                float *m = KartDriver_GetKartRootMtx(this->karts[i]);
                 other.x = m[3];
                 other.y = m[7];
                 other.z = m[11];
                 int otherNearest = Waypoint_FindNearest(path, 0, other.x, other.y, other.z, 800.0f);
-                float otherDistance = clMrrDisp2_CalcCenter(self, otherNearest, &other);
+                float otherDistance = CalcCenter(otherNearest, &other);
                 delta[i] = nearest - otherNearest;
                 while (delta[i] >= total) delta[i] -= total;
                 while (delta[i] <= -total) delta[i] += total;
                 /* 0x23C (KartDriver::rank) compared as a lap count */
-                if (CarObject_GetRenderObj(player)->rank < self->karts[i]->rank && delta[i] < 0) delta[i] += total;
+                if (CarObject_GetRenderObj(player)->rank < this->karts[i]->rank && delta[i] < 0) delta[i] += total;
                 float ratio = (120.0f - (otherDistance - playerDistance)) / 120.0f;
                 float scale = ScaleFromOffset((float)(delta[i] - 1), 29.0f, 0.6f, 0.4f);
                 float x = 261.0f * ratio;
                 x += 46.0f;
-                self->markers[i]->scale = scale;
-                if (delta[i] <= 30 && delta[i] >= 1 && x >= 46.0f && x <= 568.0f && self->karts[i]->visible != 0) active = 1;
-                SetPosition(self->markers[i], x, y);
-                if (!self->active) active = 0;
-                self->markers[i]->active = active;
+                this->markers[i]->scale = scale;
+                if (delta[i] <= 30 && delta[i] >= 1 && x >= 46.0f && x <= 568.0f && this->karts[i]->visible != 0) active = 1;
+                SetPosition(this->markers[i], x, y);
+                if (!this->active) active = 0;
+                this->markers[i]->active = active;
             } else {
                 delta[i] = 5000;
             }
         }
-        self->order[0] = 0;
-        self->order[1] = 1;
-        self->order[2] = 2;
-        self->order[3] = 3;
-        self->order[4] = 4;
-        self->order[5] = 5;
-        self->order[6] = 6;
-        self->order[7] = 7;
+        this->order[0] = 0;
+        this->order[1] = 1;
+        this->order[2] = 2;
+        this->order[3] = 3;
+        this->order[4] = 4;
+        this->order[5] = 5;
+        this->order[6] = 6;
+        this->order[7] = 7;
         int a, b;
         for (int i = 0; i < 7; ++i) {
             for (int j = i; j < 8; ++j) {
-                a = self->order[i];
-                b = self->order[j];
+                a = this->order[i];
+                b = this->order[j];
                 if (delta[a] < delta[b]) {
-                    self->order[i] = b;
-                    self->order[j] = a;
+                    this->order[i] = b;
+                    this->order[j] = a;
                 }
             }
         }
@@ -558,8 +558,8 @@ static inline float RotatedAngle(float ax, float az, float bx, float bz, double 
     return (float)atan2(x*c-z*s, x*s+z*c);
 }
 static inline RivalPath *PathOf(clMrrDisp2 *self) { return self->path; }
-extern "C" float clMrrDisp2_CalcCenter(clMrrDisp2 *self, int index, const RivalPosition *position) {
-    RivalPath *path = PathOf(self);
+float clMrrDisp2::CalcCenter(int index, const RivalPosition *position) {
+    RivalPath *path = PathOf(this);
     int total = Path_GetTotalCount(path);
     /* `long`: the advanced index becomes its own temp numbered above `position`
        (regalloc_patterns 95); with `int` it stays the parameter and r28/r29 swap. */
@@ -639,7 +639,7 @@ void clMrrDisp2::Update() {
             Tween_Set(fade.p, 7, 0.0f, 220.0f);
         }
     }
-    clMrrDisp2_UpdateFaces(this);
+    UpdateFaces();
     for (int i = 0; i < 8; ++i) {
         clMrrFace *p = markers[order[i]];
         if (p) ItemPanel_Draw(p);
