@@ -20,7 +20,7 @@ clResult::~clResult() {
         FlashFx_Destroy(); RoundResult_Destroy(); PreviewLight_Release(); CardName_ReleaseTexture();
         if(g_pInputState) ((HudModeInput *)g_pInputState)->Destroy(1);
         g_pInputState=0;
-        TaPassword_ClearSavedText(); CreditHud_dtor(display,1);
+        TaPassword_ClearSavedText(); delete display;
         if(g_continueChosen==1) PlayStats_TickActiveSessionSeconds();
 }
 int clResult::Update() {

@@ -129,7 +129,7 @@ extern "C" clEzTop *clEzTop_Create() {
 }
 
 clEzTop::~clEzTop() {
-    CreditHud_dtor(display, 1);
+    delete display;
     SetTimerModeEnabled(timer);
     SetCourseParams(cup, longRound, variant, reverse);
     int slot = VSMode_SeedRandomItemSequence(0, character, itemCount);

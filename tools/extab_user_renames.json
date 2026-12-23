@@ -663,7 +663,6 @@
   },
   "src/game/ItemSelect.cpp": {
     "__nw__FUl": "Alloc",
-    "__dt__10ItemSelectFv": "ItemSelect_Dtor",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@51": "@etb_80007DC0",
     "@52": "@eti_80020D5C",
@@ -1973,7 +1972,6 @@
     "extabindex_Backup_ClearHiScores": "@eti_80021254"
   },
   "src/game/clGameBattle.cpp": {
-    "__dt__10ItemSelectFv": "ItemSelect_Dtor",
     "__dt__16clObjCollCheckerFv": "CollisionMgr_dtor",
     "__dt__11PathManagerFv": "PathParticipantArray_Dtor",
     "__dt__14FinalLapBannerFv": "LapBannerScene_Dtor",
@@ -2202,7 +2200,6 @@
     "Update__Q210nsMenuUtil10clMenuNodeFv": "clMenuNode_Update",
     "__ct__11ChoicePanelFiii": "ChoicePanel_ctor",
     "__dt__11ChoicePanelFv": "ChoicePanel_dtor",
-    "__dt__11CoinCounterFv": "CoinCounter_dtor",
     "__dt__11clTimerDispFv": "clTimerDisp_dtor",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__dt__6SpriteFv": "Sprite_Destroy",
@@ -3211,7 +3208,6 @@
     "__ct__11ChoicePanelFiii": "ChoicePanel_ctor",
     "__dt__16CoinPromptHolderFv": "__dt__14FlowChildOwnerFv",
     "Draw__11CoinCounterFv": "CoinCounter_Draw",
-    "__dt__11CoinCounterFv": "CoinCounter_dtor",
     "Show__11CoinCounterFv": "CoinCounter_Show"
   },
   "src/game/BattleContinueScene.cpp": {
@@ -3795,7 +3791,6 @@
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
     "__dt__6SpriteFv": "Sprite_Destroy",
     "__dt__15SpritePairOwnerFv": "SpritePairOwner_dtor",
-    "__dt__9CreditHudFv": "CreditHud_dtor",
     "__dt__11clTimerDispFv": "clTimerDisp_dtor",
     "__ct__11ChoicePanelFiii": "ChoicePanel_ctor",
     "__dt__12DetailHolderFv": "__dt__19OwnX<11ChoicePanel>Fv",
@@ -8495,7 +8490,6 @@
     "@25": "@eti_800226A0"
   },
   "src/game/RaceScene_RenderPass.cpp": {
-    "__dt__10ItemSelectFv": "ItemSelect_Dtor",
     "__dt__16clObjCollCheckerFv": "CollisionMgr_dtor",
     "__dt__11PathManagerFv": "PathParticipantArray_Dtor",
     "__dt__14FinalLapBannerFv": "LapBannerScene_Dtor",
@@ -8835,7 +8829,6 @@
     "__RTTI__Q216clCSSceneAttract15clTaskInterface": "data_80490ACC_data_806CF970"
   },
   "src/game/clCSScenePlayDemo.cpp": {
-    "__dt__10ItemSelectFv": "ItemSelect_Dtor",
     "__dt__16clObjCollCheckerFv": "CollisionMgr_dtor",
     "__dt__11PathManagerFv": "PathParticipantArray_Dtor",
     "__dt__14FinalLapBannerFv": "LapBannerScene_Dtor",
@@ -10236,7 +10229,6 @@
     "__dt__14FlowDispatcherFv": "FlowDispatcher_Dtor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__9CreditHudFv": "CreditHud_dtor",
     "Update__9CreditHudFv": "CreditHud_Update",
     "@29": "@etb_80005600",
     "@30": "@eti_8001F3A0",
@@ -11056,7 +11048,6 @@
     "@92": "@eti_8002A1D0",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__dt__9CreditHudFv": "CreditHud_dtor",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__dt__6SpriteFv": "Sprite_Destroy",
     "__dt__15OwnPtr<6Sprite>Fv": "__dt__12SpriteHolderFv"

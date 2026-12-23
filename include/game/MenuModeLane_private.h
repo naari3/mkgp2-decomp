@@ -20,7 +20,6 @@ extern const float lbl_806DA690, lbl_806DA694, lbl_806DA698, lbl_806DA69C;
 void JobRunner_Destroy(); void CupRoundTable_Destroy();
 void CupRoundTable_GetInstance(); void JobRunner_GetInstance();
 void CreditHud_Draw(CreditHud *); void CreditHud_Update(CreditHud *);
-void CreditHud_dtor(CreditHud *, int);
 void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 void MemoryManager_TimedFree(void *);
 void __dt__11clJobRunnerFv(void *, int);

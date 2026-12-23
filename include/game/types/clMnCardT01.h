@@ -33,7 +33,6 @@ extern const float lbl_806DA810;
 extern const float lbl_806DA7E4;
 int isJapanese(void);
 void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
-void CoinCounter_dtor(CoinCounter *p, int flag);
 void CreditHud_SetActiveSlot(int mode);
 
 void SpritePairOwner_dtor(SpritePairOwner *p, int flag);
