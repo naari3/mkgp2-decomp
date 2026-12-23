@@ -622,26 +622,26 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
             KP_SetTranslate((tireSetRR), x, y, z);
         }
 
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden0), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden1), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden2), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden3), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden4), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden5), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden6), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden7), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden8), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden9), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden10), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden11), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden12), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden13), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden14), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden15), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden16), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden17), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden18), 0x10);
-        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden19), 0x10);
+        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden0), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden1), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden2), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden3), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden4), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden5), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden6), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden7), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden8), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden9), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden10), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden11), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden12), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden13), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden14), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden15), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden16), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden17), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden18), JOBJ_HIDDEN);
+        HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden19), JOBJ_HIDDEN);
 
         for (i = 0; i < 4; i++) {
             anims[i] = new clNormal3D(cd->anims[g_kartPreviewAnimIds[i]], 0);

@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/types/HSD_JObj.h"
 #include "game/GameIds.h"
 #include "game/SoundMgr_SE.h"
 #include "game/ItemTracker.h"
@@ -319,11 +320,11 @@ void GabyouItem_Update(ItemObject *item)
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
         context->u00.matrixEnabled = 1;
         if (item->kind == ITEM_BLOCK_L) {
-            SpriteSlot_SetJointVisibilityByName(&item->sprite, "item2_l_block_joint", 0x10, 0);
-            SpriteSlot_SetJointVisibilityByName(&item->sprite, "item2_hahen_joint", 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&item->sprite, "item2_l_block_joint", JOBJ_HIDDEN, 0);
+            SpriteSlot_SetJointVisibilityByName(&item->sprite, "item2_hahen_joint", JOBJ_HIDDEN, 1);
         } else {
-            SpriteSlot_SetJointVisibilityByName(&item->sprite, "item_m_block_joint", 0x10, 0);
-            SpriteSlot_SetJointVisibilityByName(&item->sprite, "item_hahen_joint", 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&item->sprite, "item_m_block_joint", JOBJ_HIDDEN, 0);
+            SpriteSlot_SetJointVisibilityByName(&item->sprite, "item_hahen_joint", JOBJ_HIDDEN, 1);
         }
         item->hitPriority = 4;
         item->hitState = 0;

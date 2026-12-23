@@ -206,33 +206,33 @@ int KartPreview::Update(float target) {
     Object_DriveAnimMatrix(this->body);
     if (this->pose == 2) {
         if (this->handGoo != 0) {
-            JObj_Hide(this->body, this->handGoo, 0x10);
+            JObj_Hide(this->body, this->handGoo, JOBJ_HIDDEN);
         }
         if (this->handPa != 0) {
-            JObj_Hide(this->body, this->handPa, 0x10);
+            JObj_Hide(this->body, this->handPa, JOBJ_HIDDEN);
         }
         if (this->handFin != 0) {
-            JObj_Show(this->body, this->handFin, 0x10);
+            JObj_Show(this->body, this->handFin, JOBJ_HIDDEN);
         }
     } else if (this->pose == 1) {
         if (this->handGoo != 0) {
-            JObj_Hide(this->body, this->handGoo, 0x10);
+            JObj_Hide(this->body, this->handGoo, JOBJ_HIDDEN);
         }
         if (this->handPa != 0) {
-            JObj_Show(this->body, this->handPa, 0x10);
+            JObj_Show(this->body, this->handPa, JOBJ_HIDDEN);
         }
         if (this->handFin != 0) {
-            JObj_Hide(this->body, this->handFin, 0x10);
+            JObj_Hide(this->body, this->handFin, JOBJ_HIDDEN);
         }
     } else {
         if (this->handGoo != 0) {
-            JObj_Show(this->body, this->handGoo, 0x10);
+            JObj_Show(this->body, this->handGoo, JOBJ_HIDDEN);
         }
         if (this->handPa != 0) {
-            JObj_Hide(this->body, this->handPa, 0x10);
+            JObj_Hide(this->body, this->handPa, JOBJ_HIDDEN);
         }
         if (this->handFin != 0) {
-            JObj_Hide(this->body, this->handFin, 0x10);
+            JObj_Hide(this->body, this->handFin, JOBJ_HIDDEN);
         }
     }
 

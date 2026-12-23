@@ -30,20 +30,20 @@ void TornadoItem_HoldTick(ItemObject *self)
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&sub->children[i]->sprite, 1);
                 switch (i) {
                 case 0:
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, tornadoHeldJoint1, 0x10, 0);
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, tornadoHeldJoint2, 0x10, 1);
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, tornadoHeldJoint3, 0x10, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, tornadoHeldJoint1, JOBJ_HIDDEN, 0);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, tornadoHeldJoint2, JOBJ_HIDDEN, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, tornadoHeldJoint3, JOBJ_HIDDEN, 1);
                     break;
                 case 1:
                     /* the target really addresses slot 0 here and slot 1 in case 2 */
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[0]->sprite, tornadoHeldJoint1, 0x10, 1);
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[0]->sprite, tornadoHeldJoint2, 0x10, 0);
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[0]->sprite, tornadoHeldJoint3, 0x10, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[0]->sprite, tornadoHeldJoint1, JOBJ_HIDDEN, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[0]->sprite, tornadoHeldJoint2, JOBJ_HIDDEN, 0);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[0]->sprite, tornadoHeldJoint3, JOBJ_HIDDEN, 1);
                     break;
                 case 2:
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[1]->sprite, tornadoHeldJoint1, 0x10, 1);
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[1]->sprite, tornadoHeldJoint2, 0x10, 1);
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[1]->sprite, tornadoHeldJoint3, 0x10, 0);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[1]->sprite, tornadoHeldJoint1, JOBJ_HIDDEN, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[1]->sprite, tornadoHeldJoint2, JOBJ_HIDDEN, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[1]->sprite, tornadoHeldJoint3, JOBJ_HIDDEN, 0);
                     break;
                 }
                 TORNADO_WORK(sub->children[i])->common.u14.angle = 0.0f;

@@ -96,37 +96,30 @@ extern const CardTextLine g_cameraCheckerTexts[8] = {
     { 100.0f, 360.0f, kMsgPressItemOrCancelJa2, 0, 255, 255, 255, 255 },
     { 132.0f, 360.0f, "Press Item button or Versus Cancel Button", 0, 255, 255, 255, 255 },
 };
-static const char lbl_80312DC4[] = "Device Check";
-static const char lbl_80312DD4[] = "MK2100-1-NA-MPR0-A36";
+static const char sDeviceCheckTitle[] = "Device Check";
+static const char sGameVersionCode[] = "MK2100-1-NA-MPR0-A36";
 
 }
 extern "C" {
-extern const char lbl_80312DEC[] = "time out error\n";
-extern const char lbl_80312DFC[] = "data recive error. retry %d\n";
-extern const char lbl_80312E1C[] = "trans extend font to card printer\n";
-extern const char CardTaskPrintJob_StepNoCardPrinter_rodata_80312E40[92] = {
-    110, 111, 32, 117, 115, 101, 100, 32, 99, 97, 114, 100,
-    32, 112, 114, 105, 110, 116, 101, 114, 10, 0, 0, 0,
-    99, 97, 114, 100, 32, 112, 114, 105, 110, 116, 101, 114,
-    32, 110, 111, 32, 101, 120, 101, 99, 10, 0, 0, 0,
-    116, 114, 97, 110, 115, 102, 101, 114, 32, 116, 105, 109,
-    101, 32, 105, 115, 32, 37, 102, 10, 0, 0, 0, 0,
-    99, 97, 114, 100, 32, 114, 101, 109, 97, 105, 110, 32,
-    99, 104, 101, 99, 107, 10, 0, 0
-};
-extern const char CardPrinterChecker_State_WaitStatus_rodata_80312E9C[88] = {
-    119, 97, 105, 116, 32, 115, 116, 97, 116, 117, 115, 10,
-    0, 0, 0, 0, 115, 101, 116, 117, 112, 32, 99, 108,
-    101, 97, 110, 105, 110, 103, 10, 0, 99, 108, 101, 97,
-    110, 105, 110, 103, 32, 115, 101, 108, 101, 99, 116, 10,
-    0, 0, 0, 0, 99, 97, 114, 100, 32, 101, 106, 101,
-    99, 116, 10, 0, 114, 101, 109, 97, 105, 110, 32, 99,
-    97, 114, 100, 32, 106, 111, 98, 32, 101, 110, 100, 32,
-    10, 0, 0, 0
-};
-extern const char lbl_80312EF4[] = "exec cleaning\n";
-extern const char lbl_80312F04[] = "cleaning error\n";
-extern const char lbl_80312F14[] = "error exec mode %d\n";
+extern const char g_cameraCheckTimeoutMsg[] = "time out error\n";
+extern const char g_cameraCheckRetryMsg[] = "data recive error. retry %d\n";
+extern const char g_printerFontTransferMsg[] = "trans extend font to card printer\n";
+/* Two pools of printer log lines: the code prints the first line of each
+ * by name; the lines after it are kept with their padding. */
+extern const char g_printerJobMsgs[92] =
+    "no used card printer\n\0\0\0"
+    "card printer no exec\n\0\0\0"
+    "transfer time is %f\n\0\0\0\0"
+    "card remain check\n\0";
+extern const char g_printerCheckerMsgs[88] =
+    "wait status\n\0\0\0\0"
+    "setup cleaning\n\0"
+    "cleaning select\n\0\0\0\0"
+    "card eject\n\0"
+    "remain card job end \n\0\0";
+extern const char g_printerCleaningMsg[] = "exec cleaning\n";
+extern const char g_printerCleaningErrorMsg[] = "cleaning error\n";
+extern const char g_printerExecModeErrorMsg[] = "error exec mode %d\n";
 }
 #include "game/types/CardTaskEntry.h"
 #include "game/types/CardTaskManager.h"
@@ -248,8 +241,8 @@ void CardTaskManager::RenderOverlay() {
         }
         TexMgr_DrawText_Format_Variant2(1, 60.0f, 0x3C + i * 0x26, "%s", desc);
         TexMgr_DrawText_Format_Variant2(1, 250.0f, 0x3C + i * 0x26, "%s", name);
-        TexMgr_DrawText_Format_Variant2(1, 32.0f, 32.0f, lbl_80312DC4);
-        TexMgr_DrawText_Format_Variant2(1, 32.0f, 444.0f, lbl_80312DD4);
+        TexMgr_DrawText_Format_Variant2(1, 32.0f, 32.0f, sDeviceCheckTitle);
+        TexMgr_DrawText_Format_Variant2(1, 32.0f, 444.0f, sGameVersionCode);
         if (i == this->current) {
             t->Draw();
         }

@@ -49,11 +49,11 @@ void Tornado_FlightTick(ItemObject *self)
                     SpriteSlot_SetTranslateDxDy(&sub->children[i]->sprite, 0.08888889f, 0.0f);
                 }
                 if (i == 0) {
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, tornadoFlightJoint, 0x10, 0);
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, tornadoFlightJoint2, 0x10, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, tornadoFlightJoint, JOBJ_HIDDEN, 0);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, tornadoFlightJoint2, JOBJ_HIDDEN, 1);
                 } else {
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, tornadoFlightJoint, 0x10, 1);
-                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, tornadoFlightJoint2, 0x10, 0);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, tornadoFlightJoint, JOBJ_HIDDEN, 1);
+                    SpriteSlot_SetJointVisibilityByName(&sub->children[i]->sprite, tornadoFlightJoint2, JOBJ_HIDDEN, 0);
                 }
             }
         }

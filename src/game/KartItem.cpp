@@ -79,28 +79,28 @@ int JObj_SetExpressionByIndex(KartDriver *self, int index)
     }
     switch (index) {
     case 0:
-        if (self->bazookaBananaJoint) JObj_Show(self->accessory, self->bazookaBananaJoint, 0x10);
-        if (self->bazookaPoisonBananaJoint) JObj_Hide(self->accessory, self->bazookaPoisonBananaJoint, 0x10);
-        if (self->bazookaDashMushroomJoint) JObj_Hide(self->accessory, self->bazookaDashMushroomJoint, 0x10);
-        if (self->bazookaKillerJoint) JObj_Hide(self->accessory, self->bazookaKillerJoint, 0x10);
+        if (self->bazookaBananaJoint) JObj_Show(self->accessory, self->bazookaBananaJoint, JOBJ_HIDDEN);
+        if (self->bazookaPoisonBananaJoint) JObj_Hide(self->accessory, self->bazookaPoisonBananaJoint, JOBJ_HIDDEN);
+        if (self->bazookaDashMushroomJoint) JObj_Hide(self->accessory, self->bazookaDashMushroomJoint, JOBJ_HIDDEN);
+        if (self->bazookaKillerJoint) JObj_Hide(self->accessory, self->bazookaKillerJoint, JOBJ_HIDDEN);
         break;
     case 1:
-        if (self->bazookaBananaJoint) JObj_Hide(self->accessory, self->bazookaBananaJoint, 0x10);
-        if (self->bazookaPoisonBananaJoint) JObj_Show(self->accessory, self->bazookaPoisonBananaJoint, 0x10);
-        if (self->bazookaDashMushroomJoint) JObj_Hide(self->accessory, self->bazookaDashMushroomJoint, 0x10);
-        if (self->bazookaKillerJoint) JObj_Hide(self->accessory, self->bazookaKillerJoint, 0x10);
+        if (self->bazookaBananaJoint) JObj_Hide(self->accessory, self->bazookaBananaJoint, JOBJ_HIDDEN);
+        if (self->bazookaPoisonBananaJoint) JObj_Show(self->accessory, self->bazookaPoisonBananaJoint, JOBJ_HIDDEN);
+        if (self->bazookaDashMushroomJoint) JObj_Hide(self->accessory, self->bazookaDashMushroomJoint, JOBJ_HIDDEN);
+        if (self->bazookaKillerJoint) JObj_Hide(self->accessory, self->bazookaKillerJoint, JOBJ_HIDDEN);
         break;
     case 2:
-        if (self->bazookaBananaJoint) JObj_Hide(self->accessory, self->bazookaBananaJoint, 0x10);
-        if (self->bazookaPoisonBananaJoint) JObj_Hide(self->accessory, self->bazookaPoisonBananaJoint, 0x10);
-        if (self->bazookaDashMushroomJoint) JObj_Show(self->accessory, self->bazookaDashMushroomJoint, 0x10);
-        if (self->bazookaKillerJoint) JObj_Hide(self->accessory, self->bazookaKillerJoint, 0x10);
+        if (self->bazookaBananaJoint) JObj_Hide(self->accessory, self->bazookaBananaJoint, JOBJ_HIDDEN);
+        if (self->bazookaPoisonBananaJoint) JObj_Hide(self->accessory, self->bazookaPoisonBananaJoint, JOBJ_HIDDEN);
+        if (self->bazookaDashMushroomJoint) JObj_Show(self->accessory, self->bazookaDashMushroomJoint, JOBJ_HIDDEN);
+        if (self->bazookaKillerJoint) JObj_Hide(self->accessory, self->bazookaKillerJoint, JOBJ_HIDDEN);
         break;
     default:
-        if (self->bazookaBananaJoint) JObj_Hide(self->accessory, self->bazookaBananaJoint, 0x10);
-        if (self->bazookaPoisonBananaJoint) JObj_Hide(self->accessory, self->bazookaPoisonBananaJoint, 0x10);
-        if (self->bazookaDashMushroomJoint) JObj_Hide(self->accessory, self->bazookaDashMushroomJoint, 0x10);
-        if (self->bazookaKillerJoint) JObj_Show(self->accessory, self->bazookaKillerJoint, 0x10);
+        if (self->bazookaBananaJoint) JObj_Hide(self->accessory, self->bazookaBananaJoint, JOBJ_HIDDEN);
+        if (self->bazookaPoisonBananaJoint) JObj_Hide(self->accessory, self->bazookaPoisonBananaJoint, JOBJ_HIDDEN);
+        if (self->bazookaDashMushroomJoint) JObj_Hide(self->accessory, self->bazookaDashMushroomJoint, JOBJ_HIDDEN);
+        if (self->bazookaKillerJoint) JObj_Show(self->accessory, self->bazookaKillerJoint, JOBJ_HIDDEN);
         break;
     }
     return 1;
@@ -1443,13 +1443,13 @@ void KartMovement_ResetOnTimeout(KartDriver *kart) {
     kart->finished = 1;
     kart->face = GetCharacterDataEntry(kart->chara)->timeoutAnim;
     if (kart->headHappyJoint != 0) {
-        JObj_Hide(kart->driver, kart->headHappyJoint, 0x10);
+        JObj_Hide(kart->driver, kart->headHappyJoint, JOBJ_HIDDEN);
     }
     if (kart->headNormalJoint != 0) {
-        JObj_Hide(kart->driver, kart->headNormalJoint, 0x10);
+        JObj_Hide(kart->driver, kart->headNormalJoint, JOBJ_HIDDEN);
     }
     if (kart->headSadJoint != 0) {
-        JObj_Show(kart->driver, kart->headSadJoint, 0x10);
+        JObj_Show(kart->driver, kart->headSadJoint, JOBJ_HIDDEN);
     }
 }
 void KartMovement_ResetOnGoal(KartDriver *kart) {
@@ -1482,13 +1482,13 @@ void KartMovement_ResetOnGoal(KartDriver *kart) {
     kart->finished = 1;
     kart->face = GetCharacterDataEntry(kart->chara)->goalAnim;
     if (kart->headHappyJoint != 0) {
-        JObj_Show(kart->driver, kart->headHappyJoint, 0x10);
+        JObj_Show(kart->driver, kart->headHappyJoint, JOBJ_HIDDEN);
     }
     if (kart->headNormalJoint != 0) {
-        JObj_Hide(kart->driver, kart->headNormalJoint, 0x10);
+        JObj_Hide(kart->driver, kart->headNormalJoint, JOBJ_HIDDEN);
     }
     if (kart->headSadJoint != 0) {
-        JObj_Hide(kart->driver, kart->headSadJoint, 0x10);
+        JObj_Hide(kart->driver, kart->headSadJoint, JOBJ_HIDDEN);
     }
 }
 int ItemHit_CommonKnockdown(KartDriver *kart) {
@@ -2326,17 +2326,17 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
     Object_DriveAnimMatrix(obj->driver);
     if (obj->lastFace != obj->face) {
         if (obj->face == 2) {
-            if (obj->handGoo) JObj_Hide(obj->driver, obj->handGoo, 16);
-            if (obj->handPa) JObj_Hide(obj->driver, obj->handPa, 16);
-            if (obj->handFinJoint) JObj_Show(obj->driver, obj->handFinJoint, 16);
+            if (obj->handGoo) JObj_Hide(obj->driver, obj->handGoo, JOBJ_HIDDEN);
+            if (obj->handPa) JObj_Hide(obj->driver, obj->handPa, JOBJ_HIDDEN);
+            if (obj->handFinJoint) JObj_Show(obj->driver, obj->handFinJoint, JOBJ_HIDDEN);
         } else if (obj->face == 1) {
-            if (obj->handGoo) JObj_Hide(obj->driver, obj->handGoo, 16);
-            if (obj->handPa) JObj_Show(obj->driver, obj->handPa, 16);
-            if (obj->handFinJoint) JObj_Hide(obj->driver, obj->handFinJoint, 16);
+            if (obj->handGoo) JObj_Hide(obj->driver, obj->handGoo, JOBJ_HIDDEN);
+            if (obj->handPa) JObj_Show(obj->driver, obj->handPa, JOBJ_HIDDEN);
+            if (obj->handFinJoint) JObj_Hide(obj->driver, obj->handFinJoint, JOBJ_HIDDEN);
         } else {
-            if (obj->handGoo) JObj_Show(obj->driver, obj->handGoo, 16);
-            if (obj->handPa) JObj_Hide(obj->driver, obj->handPa, 16);
-            if (obj->handFinJoint) JObj_Hide(obj->driver, obj->handFinJoint, 16);
+            if (obj->handGoo) JObj_Show(obj->driver, obj->handGoo, JOBJ_HIDDEN);
+            if (obj->handPa) JObj_Hide(obj->driver, obj->handPa, JOBJ_HIDDEN);
+            if (obj->handFinJoint) JObj_Hide(obj->driver, obj->handFinJoint, JOBJ_HIDDEN);
         }
         obj->lastFace = obj->face;
     }
@@ -2643,9 +2643,9 @@ extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float 
         self->ponytailJoint = 0;
         self->ponytail = 0;
     }
-    if (self->headHappyJoint) JObj_Hide(self->driver, self->headHappyJoint, 0x10);
-    if (self->headNormalJoint) JObj_Show(self->driver, self->headNormalJoint, 0x10);
-    if (self->headSadJoint) JObj_Hide(self->driver, self->headSadJoint, 0x10);
+    if (self->headHappyJoint) JObj_Hide(self->driver, self->headHappyJoint, JOBJ_HIDDEN);
+    if (self->headNormalJoint) JObj_Show(self->driver, self->headNormalJoint, JOBJ_HIDDEN);
+    if (self->headSadJoint) JObj_Hide(self->driver, self->headSadJoint, JOBJ_HIDDEN);
     self->engineRestY = KartDriver_GetJointByIdx(self, 8)->value;
     self->bodyRestY = KartDriver_GetJointByIdx(self, 9)->value;
     self->sway = 1.0f;
@@ -2793,9 +2793,9 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
         this->ponytail=new clNormal3D("peach_pony.dat",0);
         clNormal3D_SetAnimLoop(this->ponytail,0.0f,0,1.0f,0.0f,30.0f);
     } else { this->ponytailJoint=0; this->ponytail=0; }
-    if (this->headHappyJoint) JObj_Hide(this->driver,this->headHappyJoint,0x10);
-    if (this->headNormalJoint) JObj_Show(this->driver,this->headNormalJoint,0x10);
-    if (this->headSadJoint) JObj_Hide(this->driver,this->headSadJoint,0x10);
+    if (this->headHappyJoint) JObj_Hide(this->driver,this->headHappyJoint, JOBJ_HIDDEN);
+    if (this->headNormalJoint) JObj_Show(this->driver,this->headNormalJoint, JOBJ_HIDDEN);
+    if (this->headSadJoint) JObj_Hide(this->driver,this->headSadJoint, JOBJ_HIDDEN);
     this->engineRestY=KartDriver_GetJointByIdx(this,8)->value;
     this->bodyRestY=KartDriver_GetJointByIdx(this,9)->value;
     this->sway=1.0f;

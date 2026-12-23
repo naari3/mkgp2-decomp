@@ -1,4 +1,5 @@
 #include "game/types/c_region.h"
+#include "game/GameIds.h"
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/MathLib.h"
 #pragma cplusplus on
@@ -503,7 +504,7 @@ Vec3_Copy(outNormal, &normal);
 if (outHitPosition != 0) {
 Vec3_Copy(outHitPosition, &hitPosition);
 }
-if (item->kind != 0x3E && item->kind != 0x87 && item->kind != 0x2F) {
+if (item->kind != ITEM_BLACK_KOURA && item->kind != ITEM_TRIPLE_KURO_KOURA && item->kind != ITEM_JIGEN_BAKUDAN_BIG) {
 Voice_TryEnqueueAnnouncerByPhase(item->common.driver);
 }
 return 1;
@@ -1909,7 +1910,7 @@ extern "C" void ItemHit_Dispatch(ItemObject *self, signed char kind, Vec *pos, K
     }
     if (hit) {
         flag = 1;
-        if (self->kind == 0x52 || self->kind == 0x53) {
+        if (self->kind == ITEM_HIGH_BEAM || self->kind == 0x53) {
             flag = 0;
         }
         HitMessageOverlay_Show(w->driver, target, flag);

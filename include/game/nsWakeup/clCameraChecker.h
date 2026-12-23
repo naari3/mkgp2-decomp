@@ -20,7 +20,7 @@ struct clCameraChecker : clInterface {
         if (self->timeout-- < 0) {
             self->step=PMF_OF_AS(CardStep, &clCameraChecker::WaitButton1000); self->result=1;
             ServiceLatchAux97_Set(1); VBlankValue_Set(1);
-            DebugPrintf(lbl_80312DEC); ServiceButtonExtra_Set(1);
+            DebugPrintf(g_cameraCheckTimeoutMsg); ServiceButtonExtra_Set(1);
             return 3;
         }
         char imageInfo[0x10];
@@ -31,7 +31,7 @@ struct clCameraChecker : clInterface {
         unsigned int loaded=NamCam_LoadImage(handle,buffer,imageInfo)!=0;
         MemoryManager_Free(buffer);
         if (!loaded) {
-            DebugPrintf(lbl_80312DFC,--self->retries);
+            DebugPrintf(g_cameraCheckRetryMsg,--self->retries);
             if (self->retries<=0) { self->step=PMF_OF_AS(CardStep, &clCameraChecker::WaitButton1000); return 1; }
         }
         self->step=PMF_OF_AS(CardStep, &clCameraChecker::Finish); return 2;

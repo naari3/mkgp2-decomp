@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/types/HSD_JObj.h"
 #include "game/ItemObjectManager.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #include "game/MathLib.h"
@@ -431,8 +432,8 @@ void TaruItem_Dispatch_25(ItemObject *item)
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&item->sprite, 0x3b);
-        SpriteSlot_SetJointVisibilityByName(&item->sprite, g_taruJointName, 0x10, 0);
-        SpriteSlot_SetJointVisibilityByName(&item->sprite, g_taruShardJointName, 0x10, 1);
+        SpriteSlot_SetJointVisibilityByName(&item->sprite, g_taruJointName, JOBJ_HIDDEN, 0);
+        SpriteSlot_SetJointVisibilityByName(&item->sprite, g_taruShardJointName, JOBJ_HIDDEN, 1);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
         state->u00.matrixEnabled = 1;
         item->hitPriority = 4;
