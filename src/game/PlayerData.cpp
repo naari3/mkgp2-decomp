@@ -10,6 +10,7 @@
  * PlayerData_AllCupsCleared3rd sits between the two.
  */
 #include "game/clsound/ClSound.h"
+#include "game/GameIds.h"
 #include "game/types/PlayerData.h"
 
 extern "C" {
@@ -667,9 +668,9 @@ unsigned char PlayerData_HasItem(unsigned char *self, int id, unsigned char alia
                     else if (itemAlias == 0 && idAlias == 0) found = 1;
                     else if (itemAlias == 1 && idAlias == 1) found = 1;
                 }
-                if (id == 0x3F && itemSource == 0x3D) found = 1;
-                if (id == 0x3A && itemSource == 0x39) found = 1;
-                if (id == 0x33 && itemSource == 0x32) found = 1;
+                if (id == ITEM_GOLD_KOURA && itemSource == ITEM_MIDORI_KOURA) found = 1;
+                if (id == ITEM_GOLD_TARAI && itemSource == ITEM_TARAI) found = 1;
+                if (id == ITEM_GOLD_BANANA && itemSource == ITEM_BANANA) found = 1;
             }
             if (found == 1) return 1;
         }

@@ -1305,11 +1305,11 @@ int KartMovement_EquipItem(KartDriver *kart, int item) {
         return 0;
     }
     effect = ItemClass_LookupBounded(item)->equipEffect;
-    if (item == 0x6C) {
+    if (item == ITEM_BANANA_HOU_2) {
         effect = 6;
-    } else if (item == 0x6D) {
+    } else if (item == ITEM_DOKU_BANANA_HOU_2) {
         effect = 6;
-    } else if (item == 0x6E) {
+    } else if (item == ITEM_KINOKO_HOU_2) {
         effect = 6;
     }
     kart->starLocked = 1;

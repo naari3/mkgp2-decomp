@@ -1326,25 +1326,25 @@ extern "C++" void RIRival::Tactics() {
     }
     if (this->item == 0) {
         if (dist < -50.0f) {
-            this->item = 0x32;
+            this->item = ITEM_BANANA;
         } else if (dist > 50.0f) {
             if (dist < 500.0f) {
                 r = (int)RR_MILLISECONDS() % (RR_INFO(this)->nearWeight[0] + RR_INFO(this)->nearWeight[1] + RR_INFO(this)->nearWeight[2]);
                 if (r < RR_INFO(this)->nearWeight[0]) {
-                    this->item = 0x3E;
+                    this->item = ITEM_BLACK_KOURA;
                 } else if (r - RR_INFO(this)->nearWeight[0] < RR_INFO(this)->nearWeight[1]) {
-                    this->item = 0x6C;
+                    this->item = ITEM_BANANA_HOU_2;
                 } else {
-                    this->item = 0x3D;
+                    this->item = ITEM_MIDORI_KOURA;
                 }
             } else {
                 r = (int)RR_MILLISECONDS() % (RR_INFO(this)->farWeight[0] + RR_INFO(this)->farWeight[1] + RR_INFO(this)->farWeight[2]);
                 if (r < RR_INFO(this)->farWeight[0]) {
-                    this->item = 0x3E;
+                    this->item = ITEM_BLACK_KOURA;
                 } else if (r - RR_INFO(this)->farWeight[0] < RR_INFO(this)->farWeight[1]) {
-                    this->item = 0x6C;
+                    this->item = ITEM_BANANA_HOU_2;
                 } else {
-                    this->item = 0x3D;
+                    this->item = ITEM_MIDORI_KOURA;
                 }
             }
         }
@@ -1372,7 +1372,7 @@ extern "C++" void RIRival::Tactics() {
         Vec3_Normalize(&fwd, &fwd);
         if (Vec3_Dot(&n, &fwd) > 0.98f) {
             this->aimFrames = 0;
-        } else if (this->item != 0x32 && dist > 50.0f) {
+        } else if (this->item != ITEM_BANANA && dist > 50.0f) {
             if (!Terrain_RaycastWall(&other, &me, &hit, &nrm)) {
                 this->aim.x = other.x;
                 this->aim.y = other.y;
