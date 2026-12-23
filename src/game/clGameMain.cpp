@@ -60,7 +60,7 @@ extern void *CourseData_GetDefaultPathKey(void *);
  * attnflags 0; the union member is the pointer to the shininess float. */
 float g_courseLightShininess = 16.0f;
 BuiltinWObjDesc g_courseLightWObj = {
-    0, { 0.0f, 1e+04f, 0.0f }, 0
+    0, { 0.0f, 10000.0f, 0.0f }, 0
 };
 BuiltinLightDesc g_courseDataInstance = {
     0,
