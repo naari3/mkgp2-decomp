@@ -739,3 +739,7 @@ Offset- or number-style names left alone, and why:
   block (`evt->head.kind8`) and IdFlagPair is `int v[2]`, so that C++
   copies them as a whole like C did, and the open prototypes
   (`extern void Foo();`) of constructors and destructors are gone.
+  The prototype block before the definitions is C++ in `extern "C"` too;
+  what stays C is CarObject_FrameUpdate and the tail (docs/thread_tips.md,
+  "Weak inline functions in a .c unit with C++ regions") and the Vec3.h
+  include at the top.

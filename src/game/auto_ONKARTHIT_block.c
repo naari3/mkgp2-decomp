@@ -889,8 +889,10 @@ void CarObject_ApplyInput(CarObject *self, float in1, float in2, float in3, unsi
 #endif
 C_REGION_END
 #include "game/voice/RaceVoice.h"
-#pragma cplusplus off
 C_REGION_BEGIN
+#ifdef __MWERKS__
+extern "C" {
+#endif
 void KartItem_UpdateShadowBillboardAndViewport(CarObject *self, int arg2, int arg3);
 float KartItem_GetMaxSpeedWithBonus(CarObject *self);
 unsigned char CarObject_GetDrift(CarObject *self, float *outTime);
@@ -1121,8 +1123,10 @@ void Bitset_Init(Bitset *self, unsigned long n, const unsigned char *pval);
 unsigned long Bitset_MaxSize(void);
 void *Quat_Dtor(void *self, short flag);
 void StlList_RemoveByValueField(StlList *l, StlListValRef key);
+#ifdef __MWERKS__
+}
+#endif
 C_REGION_END
-#pragma cplusplus on
 struct StlEraseIter {
     StlListNode *node;
     StlEraseIter(StlListNode *n) : node(n) {}
