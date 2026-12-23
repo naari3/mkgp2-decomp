@@ -11047,7 +11047,20 @@
     "@303": "@eti_80020018"
   },
   "src/game/KartPreviewObj.cpp": {
-    "#preserve_comment": "1"
+    "#preserve_comment": "1",
+    "__ct__11KartPreviewFiPv": "KartPreview_ctor",
+    "__dt__11KartPreviewFv": "KartPreview_dtor",
+    "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
+    "@174": "@etb_8000C690",
+    "@175": "@eti_80024A1C",
+    "@376": "@etb_8000C698",
+    "@377": "@eti_80024A28",
+    "@408": "@etb_8000C6A0",
+    "@409": "@eti_80024A34",
+    "@486": "@etb_8000C6A8",
+    "@487": "@eti_80024A40",
+    "@605": "@etb_8000C720",
+    "@606": "@eti_80024A4C"
   },
   "src/game/DbgScene_InitAnimSlotArray.cpp": {
     "@2": "@etb_8000B0BC",

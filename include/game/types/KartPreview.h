@@ -6,8 +6,8 @@ struct KartTireFX;
 struct HSD_JObj;
 
 /* The kart preview of the challenge and attract scenes (KartPreviewObj.cpp:
- * KartPreview_ctor, _Update, _Draw, the animation requests, _Clear and the
- * deleting destructor). The models come from GetKartModelNameEntry and
+ * the constructor (linked as KartPreview_ctor), Update, Draw, the animation requests, Clear and the
+ * destructor (KartPreview_dtor)). The models come from GetKartModelNameEntry and
  * GetCharacterDataEntry. */
 typedef struct KartPreview KartPreview;
 struct KartPreview {
@@ -51,6 +51,8 @@ struct KartPreview {
     /* 0x15C */ struct HSD_JObj *handPa;
     /* 0x160 */ struct HSD_JObj *handFin;
     /* 0x164 */ struct HSD_JObj *rHandNull;
+    KartPreview(int id, void *anim); /* anim: the matrix the models follow */
+    ~KartPreview();
     void Draw();
     int Update(float target);
     int AnimDropShell();

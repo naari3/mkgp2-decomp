@@ -5712,6 +5712,20 @@ the C++ conversion first.
   written against stand-in node types), KartPreview_ctor and
   clModelMgr_Delete (stand-in class names that differ from the key's class).
 
+- 12-23, by shape instead of by key: a plain function `T *f(T *self, short
+  flag)` that ends in `if (flag > 0) MemoryManager_TimedFree(self); return
+  self;` is a destructor even when no user has a `__dt__` key for it (the
+  users then call it by its C name). Done that way: FlowDispatcher
+  (FlowDispatcher.cpp), KartPreview (KartPreviewObj.cpp, both members; the
+  users' key names the class `KPRival`, which does not matter because the
+  link name is the old C name). Left: DestroyCardTaskManager, FlowPanel,
+  KartDriver_Dtor, AI_SystemDtor, the clCSSceneAttract lists (lane 2's
+  units), CourseEnvironment_Dtor (view type), LGuard_dtor, clModelMgr_Delete.
+- Users: `X_Dtor(p, 1)` became `delete p` in RaceScene_RenderPass.cpp,
+  clGameBattle.cpp, clCSScenePlayDemo.cpp (ItemSelect) and clFlowItem.cpp
+  (SpriteAnimHandle, three of four sites: `bgSpr[i]` in the scene destructor
+  needs the call form, `delete` there is 4 bytes shorter).
+
 ## A hand copy of a function inside its caller: count the statements (12-23)
 
 - extlib.cpp: GXChannel's constructor carried a 60-line `BindInline` copy of
