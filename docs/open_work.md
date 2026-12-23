@@ -56,8 +56,12 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   CardCreate_Page), LavaSplash, clMnYesNoWindow, clMiyazaki and
   clCSSceneAccoladeTA. The evidence is in `docs/notes/open_work_history.md`
   ("Fakematch marks waiting for a decision"). If a natural form matches, the
-  mark may go. naari3 answered only for `bitpack_init`: unmark it (the fable
-  thread is doing that).
+  mark may go. naari3 answered only for `bitpack_init`
+  (src/util/bitpack.c, 12-23 「bitpack_init外して良さそう」): it is unmarked,
+  the byte offset is a variable of the original. Six natural
+  `self->schema[i]` loops differ only by register numbers; the compiler's
+  own induction variable takes r4, the target has the offset in r8 beside
+  `bits` and `i`, a register above the parameters.
 - **Units parked with an unsolved order puzzle**: clCSSceneAttract
   (text order), KartMovement (extab order, three near misses in
   `docs/thread_tips.md`, "KartMovement without the size knob"),
