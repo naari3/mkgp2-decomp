@@ -6672,3 +6672,26 @@ names but live in lane 3's range.
   *_OrbitBack statics (separate functions in the DOL, constants differ).
 - Not done for scope: the clMenuInput accessor (GetInput / input_state,
   about 25 copies) is mostly in lane 3's range or pc-patched files.
+
+## Permuter marks: natural forms tried (lane 1, 12-23)
+
+One pass over the permuter fakematch marks, starting from the plainly written
+form each time (not from the permuter output). Word counts are from a
+function diff against the target. One mark came off (acsocket
+AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
+(lane 2), CardCreate_Page, RivalRun, clMnPopup, KartMovement (excluded).
+
+- clNameDisp clNoDisp::Update: natural x-then-Value (nd1) is off by one lwz r30 scheduled after addi; pointer/local/reorder forms worse.
+- DrawEffectKartFx EffectItemChainIndicator_Tick: loop written in the caller with Chain_BuildMatrix + Chain_UpdateEnds(e, ec, &ec[1]) is one swap off (mr r31,r28 before addi r30); RebuildHead-in-loop, local e, hoisted right all much worse.
+- FlowKartPosition_private.h FKTextPosition: plain FKPosition by value 56 words off (x computed first); y-then-x assignment 64 off (stores interleave differently); constructor (x,y) 160 off.
+- TireSprite DrawTireVertices: s->vx[i]/vy[i]/vz[i] forms (tu/tv temps, pointer p[0]/p[4]/p[8], indexed table) 52-60 words off; the base-register sharing does not come back.
+- csSceneCoinMilage clGetCoinLine::Layout: SetDigitScale member inline makes the 12-19 branch match; the 23-30 branch stays 18 words off (FPR numbering) in the natural f = 1 - t/7 form, and with FlashAlpha/FlashStep(f, 0.2f) helpers it gets worse.
+- PodiumPose PoseChar ctor: field copies 28 off (target loads both vectors before storing), struct copies 32 off; the stores come after the prop setup's calls, so an initializer list cannot be it.
+- TaPassword ShufflePacked: every natural row pointer (g_taPasswordSwaps[s], *(t + s), via a rows pointer, int pointer + 2 stepping, indexed loop) is the same 18 words: register choice only (table in r6 instead of r3).
+- clCSSceneAccolade ItemTrio_Init: h->parts[i] (with or without a local model pointer, &parts[i] cursor, for-increment of the table pointers) 44-48 words off.
+- clRipple MorphNode ctor: the natural indexed loop (rp1) differs only by r30/r31 swapped between the handles[] cursor and the this cursor (44 words); reordering the arrays, a local h, a per-side inline helper all worse.
+- clGame ctor CPU slots: one loop over g_raceKartSlots (unrolled by CW) puts every slot on the anchor register; the target uses a second base (r6) for slots 1-6, 72 words off.
+- acsocket acModifyMyIPaddr (and the other acsocket/staging marks using AcSocket_GetStagingBuffer): target has 'addi r29,r5,0' (a zero-displacement add, offsetof(address)=0) before 'add bufAddr'; plain bufAddr+bufOff forms drop the addi and reschedule (65-93 words off).
+- acsocket AcceptAddressOffset: REMOVED. Real type struct AcAcceptRequest { u32 length; u8 address[0x40]; } and (u32)((AcAcceptRequest*)(base + off))->address matches. acsocket_staging: &req->address[n] and (bufOff+n)->address drop the zero-displacement addi (25/43 off).
+- acsocket acInetAddr/acConnect/acBind opt_lifetimes off: without it only one register differs (4 words); 'off += k->bufAddr' / 'off + k->bufAddr' get to 2 words (add operand order), separate address local / base passed into the stage helper / no local all worse. acModifyMyIPaddr without the pragma 30 off.
+- ClSound SoundMgr_Play: calling the existing SoundQueue_Release instead of StopExistingVoice is 230 words off (register roles r30/r31 swapped through the bubble loop); also giving SoundQueue_Push its own cursor 247 off.
