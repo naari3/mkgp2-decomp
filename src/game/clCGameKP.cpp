@@ -1,3 +1,4 @@
+#include "game/DemoVfx.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/Rumble.h"
@@ -51,7 +52,6 @@ extern void PSMTXScale(float (*)[4], float, float, float);
 #include "game/clDrawManager.h"
 extern void KartPreview_Draw(void *);
 extern void SceneFog_Apply(void);
-extern void DemoVfx_Draw(void *);
 extern void HomingTarget_Draw(struct EffectHandle *);
 extern float g_koopaFlameOuterScale;
 extern float g_koopaFlameOuterAlpha;
@@ -109,7 +109,6 @@ extern void KartPreview_AnimShellHit(void *);
 extern void KartPreview_AnimJump(void *);
 extern void KartPreview_AnimFireballHit(void *);
 extern void KartPreview_StartPose(void *);
-extern void DemoVfx_Update(void *);
 extern unsigned char HudManager_ResultOverlayDone(void *);
 extern void HudManager_ShowChallengeResult(void *, int, int, int);
 extern void HudManager_SetSpeed(void *, float);
