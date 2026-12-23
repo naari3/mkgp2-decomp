@@ -832,7 +832,7 @@
     "extabindex_HeartCompoundItem_TickCarryPhase": "@eti_80023ED0",
     "extabindex_HeartCompoundItem_Update": "@eti_80023EDC"
   },
-  "src/game/TransparentDraw.c": {
+  "src/game/TransparentDraw.cpp": {
     "extab_TransparentDraw_DestroyEntry": "@etb_800080B8",
     "extab_TransparentDraw_SortAndDispatch": "@etb_800080C0",
     "extabindex_TransparentDraw_DestroyEntry": "@eti_80020F90",

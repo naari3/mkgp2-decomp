@@ -490,7 +490,7 @@ game/LUT_Trig.c:
 	.sdata      start:0x806CEF18 end:0x806CEF20
 	.sdata2     start:0x806D2C50 end:0x806D2C68
 
-game/TransparentDraw.c:
+game/TransparentDraw.cpp:
 	extab       start:0x800080B0 end:0x800080C8
 	extabindex  start:0x80020F84 end:0x80020FA8
 	.text       start:0x80065990 end:0x8006609C
