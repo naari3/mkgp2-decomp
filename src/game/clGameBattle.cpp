@@ -553,7 +553,7 @@ clGameBattle::~clGameBattle() {
             g_carObjects[i] = 0;
         }
         if (this->camera) delete this->camera;
-        CourseEnvironment_Dtor(this->environment, 1);
+        delete this->environment;
         ProcessSystemTick("car shadow free!");
         if (g_vsShadowLight) {
             Release((RefObject162 *)g_vsShadowLight);
@@ -1129,7 +1129,7 @@ int clGameBattle::Update()
     Jyugemu_Flag_Tick(flag);
     Jyugemu_ReverseFlag_Tick(reverseFlag);
     LapBannerScene_UpdateAndDriveAnim(lapBanner);
-    CourseEnvironment_UpdateAndCullZones_Timed(environment);
+    environment->UpdateAndCullZones_Timed();
 
     /* rank among the humans, and the gap to the neighbours */
     for (int i = 0; i < 4; i++) {

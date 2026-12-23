@@ -644,7 +644,6 @@ void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
 #include "game/LUT_Trig.h"
 unsigned char Terrain_RaycastWall(Vec3 *, Vec3 *, Vec3 *, Vec3 *);
 #include "game/LakituStart.h"
-void CourseEnvironment_UpdateAndCullZones_Timed(void *);
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(Vec3, Vec3);
 #else
@@ -789,7 +788,7 @@ int clCGameDN::Update() {
     Fog_UpdateFromCourseScene3D();
     UpdateIntroCamera(introCam);
     LakituStart_UpdateCountdown(lakitu);
-    CourseEnvironment_UpdateAndCullZones_Timed(env);
+    env->UpdateAndCullZones_Timed();
     if (g_raceEnded == 0) {
         JumpDistanceMode_UpdateGameplay(this);
     }
@@ -910,15 +909,15 @@ void clCGameDN::Draw() {
             SceneFog_Apply();
             KartItem_RenderPipelinedWithEffects(car, 0);
             Object_RenderJObjIfWithinRange(lakitu);
-            CourseEnvironment_RenderObjects_Timed(env);
+            env->RenderObjects_Timed();
             itemSlot->Draw();
             clItemBoxManager_Draw(GetItemBoxMan());
-            CourseEnvironment_RenderSubsystemPass2_Timed(env);
+            env->RenderSubsystemPass2_Timed();
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
             clDrawMan_EndFrame_NoOp(GetDrawMan());
             clDrawMan_Buckets_Dispatch(GetDrawMan());
-            CourseEnvironment_RenderSubsystemPass4_Timed(env);
+            env->RenderSubsystemPass4_Timed();
             TransitionEffect_RenderPass(GetTransition(), 2);
             TransitionEffect_RenderPass(GetTransition(), 4);
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);

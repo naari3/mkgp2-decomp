@@ -1191,3 +1191,14 @@ Offset- or number-style names left alone, and why:
   (the RaceHudSlots view is gone: lapDisp/rankDisp are parts[3]/parts[4],
   currentLap is lap).
   clTimeupDisp_Create -> Create__12clTimeupDispFii (static, beside Preload/Unload).
+- 12-23, lane 1: CourseEnvironment is a real class (include/game/types/CourseEnvironment.h
+  holds the fields; CourseEnvironmentView and the 0x37C-byte stand-ins
+  RaceInputManager (clCSSceneAttract) and MenuInputManager (DbgMenu) are gone).
+  CourseEnvironment_Ctor -> __ct__17CourseEnvironmentFv, CourseEnvironment_Dtor ->
+  __dt__17CourseEnvironmentFv (callers `delete`), CourseScene_Load ->
+  Load__17CourseEnvironmentFi, CourseEnvironment_ZeroInit / _RenderObjects /
+  _RenderObjects_Timed / _UpdateAndCullZones / _UpdateAndCullZones_Timed /
+  _RenderSubsystemPass2_Timed / _RenderSubsystemPass4_Timed -> the same names
+  __17CourseEnvironmentFv, CourseEnvironment_ResolveJointInSlot0 ->
+  ResolveJointInSlot0__17CourseEnvironmentFPCc. Port-patched callers touched:
+  clGameBattle.cpp, CoinChallenge.cpp, RivalRun.cpp (call lines only).

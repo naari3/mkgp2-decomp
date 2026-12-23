@@ -175,8 +175,8 @@ void DemoRace::Draw() {
             Jyugemu_Flag_Render(this->flag);
             Jyugemu_ReverseFlag_Render(this->reverseFlag);
             LapBannerScene_RenderIfActive(this->banner);
-            CourseEnvironment_RenderObjects_Timed(this->environment);
-            CourseEnvironment_RenderSubsystemPass2_Timed(this->environment);
+            this->environment->RenderObjects_Timed();
+            this->environment->RenderSubsystemPass2_Timed();
             AISystem_RenderAll(this->ai, 1);
             CollisionMgr_Render(this->collision);
             SoundDirection_DebugDraw();
@@ -194,7 +194,7 @@ void DemoRace::Draw() {
             clItemBoxManager_Draw(BoxManager());
             clDrawMan_EndFrame_NoOp(GetDrawMan());
             clDrawMan_Buckets_Dispatch(GetDrawMan());
-            CourseEnvironment_RenderSubsystemPass4_Timed(this->environment);
+            this->environment->RenderSubsystemPass4_Timed();
             TransitionEffect_RenderPass(Transition(), 5);
             TransitionEffect_RenderPass(Transition(), 3);
             if (g_currentLap < g_totalLaps + 1) ItemSelect_DrawUIHelperIfActive(g_itemSelects[0]);
@@ -268,7 +268,7 @@ unsigned char DemoRace::Tick() {
     Jyugemu_Flag_Tick(this->flag);
     Jyugemu_ReverseFlag_Tick(this->reverseFlag);
     LapBannerScene_UpdateAndDriveAnim(this->banner);
-    CourseEnvironment_UpdateAndCullZones_Timed(this->environment);
+    this->environment->UpdateAndCullZones_Timed();
     CObj_GetEyePosition(this->scene, &g_playDemoEye);
     CObj_GetInterest(this->scene, &g_playDemoInterest);
     ItemObjectManager_Update();

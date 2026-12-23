@@ -132,7 +132,6 @@ extern void KartPreview_dtor(void *, int);
 extern void *g_raceCamera;
 extern CoinVObj *g_itemBoxManager;
 #include "game/MemoryManager_Alloc.h"
-struct HSD_JObj *CourseEnvironment_ResolveJointInSlot0(void *env, const char *name);
 void CourseObjectManager_Init(void);
 const char **GetKartModelNameEntry(int chara, int arg);
 void GetStartPosition(int idx, float *x, float *y, float *z);
@@ -1100,11 +1099,11 @@ clCGameKP::clCGameKP() {
     debris = new CastleDebris;
     demoVfx = new DemoVfx;
     defeatDemo = new DefeatDemo;
-    lavaJointA = CourseEnvironment_ResolveJointInSlot0(env, "KP_castle_zyougan01_joint");
-    lavaJointB = CourseEnvironment_ResolveJointInSlot0(env, "KP_castle_zyougan02_joint");
-    lavaJointC = CourseEnvironment_ResolveJointInSlot0(env, "KP_castle_zyougan03_joint");
-    skydome = CourseEnvironment_ResolveJointInSlot0(env, "KP_castle_kp01_skydome_joint");
-    skycloud = CourseEnvironment_ResolveJointInSlot0(env, "KP_castle_kp03_skycloud_joint");
+    lavaJointA = env->ResolveJointInSlot0("KP_castle_zyougan01_joint");
+    lavaJointB = env->ResolveJointInSlot0("KP_castle_zyougan02_joint");
+    lavaJointC = env->ResolveJointInSlot0("KP_castle_zyougan03_joint");
+    skydome = env->ResolveJointInSlot0("KP_castle_kp01_skydome_joint");
+    skycloud = env->ResolveJointInSlot0("KP_castle_kp03_skycloud_joint");
     particles = new clCGameKPCoin("mario_coin.dat", "k_kira13.dat");
     if (g_weatherSystem == 0) {
         g_weatherSystem = new WeatherSystem(1);
@@ -1749,7 +1748,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
 
     Fog_UpdateFromCourseScene3D();
     LakituStart_UpdateCountdown(lakitu);
-    CourseEnvironment_UpdateAndCullZones_Timed(env);
+    env->UpdateAndCullZones_Timed();
     particles->Update();
     debris->Update();
     demoVfx->Update();
@@ -1889,8 +1888,8 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             SceneFog_Apply();
             ((KartPreview *)rival)->Draw();
             Object_RenderJObjIfWithinRange(lakitu);
-            CourseEnvironment_RenderObjects_Timed(env);
-            CourseEnvironment_RenderSubsystemPass2_Timed(env);
+            env->RenderObjects_Timed();
+            env->RenderSubsystemPass2_Timed();
             demoVfx->Draw();
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
@@ -1915,9 +1914,9 @@ extern "C" void clCGameKP_DrawRace(clCGameKP *self) { /* 0x8012BF5C size:0x370 *
         ((KartPreview *)self->rival)->Draw();
         KartItem_EndRenderOverride(self->tornado);
         Object_RenderJObjIfWithinRange(self->lakitu);
-        CourseEnvironment_RenderObjects_Timed(self->env);
+        self->env->RenderObjects_Timed();
         self->debris->Draw();
-        CourseEnvironment_RenderSubsystemPass2_Timed(self->env);
+        self->env->RenderSubsystemPass2_Timed();
         self->particles->Draw();
         self->shellSet->Draw();
         ItemObjectManager_Render();
@@ -1926,7 +1925,7 @@ extern "C" void clCGameKP_DrawRace(clCGameKP *self) { /* 0x8012BF5C size:0x370 *
         self->demoVfx->Draw();
         clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
         clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
-        CourseEnvironment_RenderSubsystemPass4_Timed(self->env);
+        self->env->RenderSubsystemPass4_Timed();
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
         self->scene->Render();

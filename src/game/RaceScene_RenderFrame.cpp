@@ -88,8 +88,8 @@ extern "C" void RaceScene_RenderFrame(clGameBattle *self)
             Jyugemu_Flag_Render(self->flag);
             Jyugemu_ReverseFlag_Render(self->reverseFlag);
             LapBannerScene_RenderIfActive(self->lapBanner);
-            CourseEnvironment_RenderObjects_Timed(self->environment);
-            CourseEnvironment_RenderSubsystemPass2_Timed(self->environment);
+            self->environment->RenderObjects_Timed();
+            self->environment->RenderSubsystemPass2_Timed();
             ItemObjectManager_Render();
             AISystem_RenderAll(self->ai, 1);
             CollisionMgr_Render(self->collision);
@@ -112,7 +112,7 @@ extern "C" void RaceScene_RenderFrame(clGameBattle *self)
             clItemBoxManager_Draw(ItemBoxMgr());
             clDrawMan_EndFrame_NoOp(DrawMan());
             clDrawMan_Buckets_Dispatch(DrawMan());
-            CourseEnvironment_RenderSubsystemPass4_Timed(self->environment);
+            self->environment->RenderSubsystemPass4_Timed();
             TransitionEffect_RenderPass(Transition(), 5);
             TransitionEffect_RenderPass(Transition(), 3);
             if (IsRaceStarted() == 1) {

@@ -572,7 +572,7 @@ int clCGameDK::Update()
     }
     Fog_UpdateFromCourseScene3D();
     LakituStart_UpdateCountdown(lakitu);
-    CourseEnvironment_UpdateAndCullZones_Timed(this->input);
+    this->input->UpdateAndCullZones_Timed();
     water->Update();
 
     mtx = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(car));
@@ -713,17 +713,17 @@ void clCGameDK::Draw()
         SceneFog_Apply();
         KartItem_RenderPipelinedWithEffects(car, 0);
         Object_RenderJObjIfWithinRange(lakitu);
-        CourseEnvironment_RenderObjects_Timed(input);
+        input->RenderObjects_Timed();
         NokoNoko_Render();
         shots->Draw();
         clItemBoxManager_Draw(SINGLETON_INSTANCE(g_itemBoxManager));
-        CourseEnvironment_RenderSubsystemPass2_Timed(input);
+        input->RenderSubsystemPass2_Timed();
         ItemObjectManager_Render();
         water->Draw();
         DrawEffect_TickAndCull();
         clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
         clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
-        CourseEnvironment_RenderSubsystemPass4_Timed(input);
+        input->RenderSubsystemPass4_Timed();
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
         hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);

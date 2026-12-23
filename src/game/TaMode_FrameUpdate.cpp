@@ -642,7 +642,7 @@ int clGameTimeAttack::Update()
     Jyugemu_Flag_Tick(jyugemuFlag);
     Jyugemu_ReverseFlag_Tick(jyugemuReverse);
     LapBannerScene_UpdateAndDriveAnim(lapBanner);
-    CourseEnvironment_UpdateAndCullZones_Timed(environment);
+    environment->UpdateAndCullZones_Timed();
     CObj_GetEyePosition(scene, &g_taCamEye);
     CObj_GetInterest(scene, &g_taCamInterest);
     ItemObjectManager_Update();

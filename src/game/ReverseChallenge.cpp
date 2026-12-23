@@ -440,7 +440,7 @@ int clCGameWC::Update()
     }
     Fog_UpdateFromCourseScene3D();
     LakituStart_UpdateCountdown(lakitu);
-    CourseEnvironment_UpdateAndCullZones_Timed(environment);
+    environment->UpdateAndCullZones_Timed();
     {
         float (*m)[4] = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(((CarObject *)car)));
         cur.x = m[0][3];
@@ -538,15 +538,15 @@ void clCGameWC::Draw()
             SceneFog_Apply();
             KartItem_RenderPipelinedWithEffects(car, 0);
             Object_RenderJObjIfWithinRange(lakitu);
-            CourseEnvironment_RenderObjects_Timed(environment);
-            CourseEnvironment_RenderSubsystemPass2_Timed(environment);
+            environment->RenderObjects_Timed();
+            environment->RenderSubsystemPass2_Timed();
             ItemObjectManager_Render();
             BananaField_Render(banana);
             hud->DrawMasked(g_hudPartMask6);
             DrawEffect_TickAndCull();
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
             clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
-            CourseEnvironment_RenderSubsystemPass4_Timed(environment);
+            environment->RenderSubsystemPass4_Timed();
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 2);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 4);
             hud->DrawMasked(g_hudPartMask14 | g_hudPartMask6);
