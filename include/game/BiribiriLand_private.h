@@ -1,7 +1,7 @@
 #ifndef GAME_BIRIBIRILAND_PRIVATE_H
 #define GAME_BIRIBIRILAND_PRIVATE_H
 #include "game/MathInline.h"
-typedef Vec3f Vec;
+#include "game/types/Vec.h"
 
 typedef struct BiribiriObstacle {
     Vec a, b, center, direction;

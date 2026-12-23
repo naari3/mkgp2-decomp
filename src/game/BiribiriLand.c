@@ -1,3 +1,8 @@
+/* clNormal3D is a class (constructed further down); declare it in C++ mode
+ * before the item headers name it. */
+#pragma cplusplus on
+#include "game/types/clNormal3D.h"
+#pragma cplusplus reset
 #include "game/types/c_region.h"
 #include "game/HudPartMask.h"
 C_REGION_BEGIN
@@ -16,6 +21,7 @@ void CObj_DebugVizPathFlush(void *scene);
 #include "game/CourseEnvironment.h"
 void DrawEffect_TickAndCull(void);
 #include "game/ItemObjectManager.h"
+#include "game/types/ItemObject.h"
 void KartItem_RenderPipelinedWithEffects(void *car, int arg);
 void Object_RenderJObjIfWithinRange(void *o);
 void Object_RenderJObjTree(void *o, int mask);
@@ -170,13 +176,6 @@ C_REGION_END
 #include "game/types/clInputInterface.h"
 
 
-typedef struct BiribiriHitInfo {
-    char pad0[8];
-    int type;
-    char padC[0x94];
-    Vec pos;
-    char padAC[0x140];
-} BiribiriHitInfo;
 
 typedef struct BiribiriCoinRank {
     int time;
@@ -192,7 +191,7 @@ void CarObject_ApplyInput(void *car, float steering, float accelerator, float br
 float CarObject_CalcSpeedRatio(void *car);
 void CarObject_FrameUpdate(void *car, int arg);
 void *CarObject_GetRenderObj(void *car);
-void CarObject_HandleObstacleHit(void *car, BiribiriHitInfo *info);
+void CarObject_HandleObstacleHit(void *car, ItemObject *info);
 void ChallengeGoalCamera_Update(void *cam, void *scene, void *mtx);
 void *GetInputManager(void);
 void HUD_FrameUpdate(void *hud);
@@ -340,13 +339,13 @@ int clCGamePC::Update()
         pos.y = (*mtx)[1][3];
         pos.z = (*mtx)[2][3];
         if (BiribiriCheckObstacleHit(self->obstacles, &pos)) {
-            BiribiriHitInfo info;
+            ItemObject info;
             KartReaction_Rear(CarObject_GetRenderObj(self->car));
             memset(&info, 0, sizeof(info));
-            info.pos.x = pos.x;
-            info.pos.y = pos.y;
-            info.pos.z = pos.z;
-            info.type = 8;
+            info.position.x = pos.x;
+            info.position.y = pos.y;
+            info.position.z = pos.z;
+            info.kind = 8;
             CarObject_HandleObstacleHit(self->car, &info);
         }
         if (BiribiriCheckGoal(self->goal, &pos)) {
