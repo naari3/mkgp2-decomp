@@ -6317,7 +6317,7 @@ const char *GetCollisionBinFilename(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].collisionBin[g_courseVariantIdx];
 }
 
-void *GetJointNameTable(void)
+char **GetJointNameTable(void)
 {
     if (g_cupId < 0) {
         return 0;
@@ -6339,7 +6339,7 @@ const char *GetCollisionFilename(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].collision[g_courseVariantIdx];
 }
 
-void *GetCourseObjectTable(void)
+CourseObject *GetCourseObjectTable(void)
 {
     if (g_cupId < 0) {
         return 0;
@@ -6364,7 +6364,7 @@ const char *GetCourseModelFilename(void)
     return g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].modelTimer[g_courseVariantIdx];
 }
 
-void *GetFinishLineSegment(void)
+float *GetFinishLineSegment(void)
 {
     if (g_cupId < 0) {
         return 0;
