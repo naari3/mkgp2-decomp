@@ -1,5 +1,5 @@
 extern void *Sci2Card_Singleton_Get(void);
-extern unsigned char Sci2Card_SendCmdSpace(void *self);
+#include "game/Sci2Card_Status.h"
 
 extern int g_cardCmdRetriesLeft;
 extern int g_cardPrintErrorCode;

@@ -1,7 +1,7 @@
 #include "game/Sci2CardReceipt.h"
 #include "game/types/PlayerData.h"
 
-extern unsigned char card_rw_state_machine_short(void);
+#include "game/Sci2CardRW.h"
 extern unsigned char g_receiptSkipHeader;
 extern unsigned char g_cardRegisterWaitRw;
 

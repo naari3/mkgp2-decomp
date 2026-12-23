@@ -5,7 +5,7 @@ extern unsigned char g_abortReceiptPending, g_cardCmdBusy, g_cardCmdResult, g_ca
 extern unsigned int g_cardSaveStartTick;
 extern int g_cardPrintErrorCode, g_cardCmdRetriesLeft, g_cardCmdStep, g_cardRwSubState;
 unsigned int OSGetTick(void);
-unsigned char card_rw_state_machine(void);
+#include "game/Sci2CardRW.h"
 
 unsigned char CardSavedata_LoadShadow_TriggerUnused(void)
 {

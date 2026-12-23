@@ -6,6 +6,7 @@
  *
  * -inline deferred: the functions are defined in reverse address order. */
 #include "game/mapeffect/clItemboxCheck.h"
+#include "game/KartItem.h"
 #include "game/types/clCarObject.h"
 #include "game/objtable/ZoneTable.h"
 #include "game/types/size_t.h"
@@ -553,9 +554,7 @@ extern int g_airStateFrames;  /* frames since air-state change, -1 = unset */
 extern int g_rankLogStandstillFrames;  /* current standstill frames */
 extern int g_maxCoins;    /* longest standstill frames */
 extern int g_rankLogPrevZone;  /* previous hazard zone */
-extern float *KartDriver_GetKartRootMtx(void *driver);
 extern float KartItem_GetMaxSpeedWithBonus(void *car);
-extern float KartMovement_GetVelocityMagnitude(KartDriver *obj);
 
 
 }

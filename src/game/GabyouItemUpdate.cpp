@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/SpriteSlot.h"
 #include "game/ItemObjectManager.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #include "game/MathLib.h"
@@ -22,7 +23,6 @@ KartDriver *ItemTracker_GetTargetKart(ItemObject *);
 int ItemHitRegistry_AddEntry(ItemObject *);
 unsigned char ItemHitRegistry_RemoveEntry(ItemObject *, unsigned int, int *);
 void Item_HomingScanAndSteer(ItemObject *, float *, int);
-int JointByName_GetWorldPosition(Vec *, void *, const char *);
 void Item_DecayVelocityScalar(void *, float);
 int ItemCollision_Check(ItemObject *);
 short ItemAlias_HitRemapLookup(int);
@@ -305,9 +305,6 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
 /* ---- GabyouItemUpdate.cpp ---- */
 /* --- owned .rodata 0x8032F598..0x8032F994 (tools/own_data.py) --- */
 extern "C" {
-void SpriteSlot_InitNonLoop(void *, int);
-void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *, int);
-void SpriteSlot_SetJointVisibilityByName(void *, const char *, int, int);
 void ShellPile_Spawn(ItemObject *, ItemWorkCommon *);
 int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
 

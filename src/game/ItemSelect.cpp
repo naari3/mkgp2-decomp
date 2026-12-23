@@ -2,6 +2,7 @@
 /* Item roulette state of a kart: cancel a pending drop, hand over an item
  * (or queue it while one is held), and start a roulette spin. */
 #include "game/ItemSelectChildSprite.h"
+#include "game/KartItem.h"
 #include "game/types/clCarObject.h"
 
 extern "C" {
@@ -30,7 +31,6 @@ int g_multiItemByCount[13][3] = {
 };
 
 extern int BattleRoulette_TickAndGetCounter(void);
-extern void KartItem_CancelAndQueueDefault(KartDriver *kart);
 
 inline unsigned char ItemSelect::IsBusy(KartDriver *kart) {
     if (KartMovement_GetCurrentItemId(kart) != -1) {

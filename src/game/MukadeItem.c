@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/SpriteSlot.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
@@ -23,11 +24,8 @@ extern void Item_RenderCharacterScaledFromJoint12(void *item, const void *offset
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
 extern void Item_RenderCharacterScaledFromJoint12(void *item, const void *offset, const void *euler, int mode, float scale);
 #endif
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed();
 extern const Vec g_mukadeBindOffset;
 extern const Vec g_mukadeBindRotation;
-extern void SpriteSlot_InitNonLoop();
-extern void SpriteSlot_SetTransform(void *, void *, void *, float);
 
 /* Enter the retreat phase with the requested number of remaining tethers. */
 static inline void MukadeItem_BeginRetreat(ItemObject *item, ItemWorkCommon *state, unsigned char count)

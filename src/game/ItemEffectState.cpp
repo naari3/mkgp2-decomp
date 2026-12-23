@@ -1,4 +1,5 @@
 #include "game/KartMovement.h"
+#include "game/KartItem.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
 #include "game/types/pmf.h"
@@ -13,13 +14,9 @@
  * (the compiler writes them in the order the function names them). */
 
 extern "C" {
-float *KartDriver_GetKartRootMtx(KartDriver *);
-void KartDriver_GetJointPosition(KartDriver *, int, Vec3 *);
 float Vec3_Magnitude(Vec3 *);
 void Vec3_Normalize(Vec3 *, Vec3 *);
 float Vec3_Dot(Vec3 *, Vec3 *);
-void SetAnimWallHitA(KartDriver *);
-void SetAnimWallHitB(KartDriver *);
 #include "game/clGame.h"
 }
 

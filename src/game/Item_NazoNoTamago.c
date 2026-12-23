@@ -368,7 +368,7 @@ void Item_Tick_NazoNoTamago(ItemObject *self)
         rot = self->rotation;
         pos = self->position;
 
-        SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
+        SpriteSlot_SetTransform(&self->sprite, &pos, &rot, self->scale);
     }
     for (i = 0; i < 4; i++) {
         ItemObject_TickTimer(&sub->timers[i]);

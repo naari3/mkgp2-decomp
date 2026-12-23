@@ -6,6 +6,7 @@
  */
 
 #include "game/types/size_t.h"
+#include "game/KartItem.h"
 void *operator new(size_t size);
 void operator delete(void *p) throw();
 
@@ -19,7 +20,6 @@ void operator delete(void *p) throw();
 struct KartDriver;
 
 extern "C" {
-const float *KartDriver_GetKartRootMtx(KartDriver *k);
 }
 
 extern const float DNLensflare_rodata_803D08A8[4] = {5000.0f, -3000.0f, 2000.0f, -8000.0f};

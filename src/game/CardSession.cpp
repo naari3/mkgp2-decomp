@@ -17,13 +17,9 @@ unsigned char g_cardSessionFinished;
 int g_cardSessionRwError;
 int g_cardSessionEjectError;
 extern PlayerData g_playerData;
-unsigned char card_rw_kick_state_machine(void);
-unsigned char card_rw_state_machine_short(void);
+#include "game/Sci2CardRW.h"
 unsigned char Sci2Card_EjectAndFinalize_Step(void);
 int Sci2Card_GetPrintErrorCode(void);
-int Sci2Card_GetUnpackStatusCode(void);
-unsigned char Sci2Card_IsCardInReader(void);
-void card_eject_init(void);
 void CardSession_OnServiceTriggerAbort(void);
 void card_ping_clear_pending_flag(void);
 

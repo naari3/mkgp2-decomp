@@ -1294,13 +1294,7 @@ int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
 int Sci2Card_GetPrintErrorCode();
 unsigned char Sci2Card_IsCardInReader();
 void *Sci2Card_Singleton_Get();
-void Sci2Card_GetResponseStatus(void *, unsigned char *, unsigned char *, unsigned char *);
-unsigned char Sci2Card_IsRetryExhausted(void *);
-unsigned char Sci2Card_IsStatus2Two(void *);
-unsigned char Sci2Card_IsStatus2Three(void *);
-unsigned char Sci2Card_IsStatus2Five(void *);
-unsigned char Sci2Card_IsStatus2A(void *);
-unsigned char Sci2Card_IsStatus3Five(void *);
+#include "game/Sci2Card_Status.h"
 }
 static inline int Renew_CheckError()
 {
@@ -1357,18 +1351,8 @@ extern "C"{
 
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
 void *Sci2Card_Singleton_Get();
-void Sci2Card_SendCmdRetry(void *, int);
-unsigned char Sci2Card_IsIdleOrExhausted(void *);
-unsigned char Sci2Card_IsStatusOkNonTerm(void *);
-unsigned char Sci2Card_IsRetryExhausted(void *);
-unsigned char Sci2Card_IsStatus2Two(void *);
-unsigned char Sci2Card_IsStatus2Three(void *);
-unsigned char Sci2Card_IsStatus2Five(void *);
-unsigned char Sci2Card_IsStatus2A(void *);
-unsigned char Sci2Card_IsStatus3Five(void *);
 unsigned char CardPrintJob_KickFontTransfer_p14();
 unsigned char CardPrintJob_TickFontTransfer();
-void Sci2Card_GetResponseStatus(void *, unsigned char *, unsigned char *, unsigned char *);
 }
 static inline void HardwareInit_DrawItems(TestPage *self, MenuItem *it, int sel)
 {
@@ -1399,13 +1383,6 @@ int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
 int Sci2Card_GetPrintErrorCode();
 unsigned char Sci2Card_IsCardInReader();
 void *Sci2Card_Singleton_Get();
-void Sci2Card_GetResponseStatus(void *, unsigned char *, unsigned char *, unsigned char *);
-unsigned char Sci2Card_IsRetryExhausted(void *);
-unsigned char Sci2Card_IsStatus2Two(void *);
-unsigned char Sci2Card_IsStatus2Three(void *);
-unsigned char Sci2Card_IsStatus2Five(void *);
-unsigned char Sci2Card_IsStatus2A(void *);
-unsigned char Sci2Card_IsStatus3Five(void *);
 }
 static inline int Reprint_CheckError()
 {
@@ -1465,13 +1442,6 @@ int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
 int Sci2Card_GetPrintErrorCode();
 unsigned char Sci2Card_IsCardInReader();
 void *Sci2Card_Singleton_Get();
-void Sci2Card_GetResponseStatus(void *, unsigned char *, unsigned char *, unsigned char *);
-unsigned char Sci2Card_IsRetryExhausted(void *);
-unsigned char Sci2Card_IsStatus2Two(void *);
-unsigned char Sci2Card_IsStatus2Three(void *);
-unsigned char Sci2Card_IsStatus2Five(void *);
-unsigned char Sci2Card_IsStatus2A(void *);
-unsigned char Sci2Card_IsStatus3Five(void *);
 }
 extern "C"{
 
@@ -1497,15 +1467,8 @@ extern "C"{
 extern PlayerData g_playerData;
 void PlayerData_ResetForFlow(void);
 void *Sci2Card_Singleton_Get(void);
-unsigned char Sci2Card_IsRetryExhausted(void *card);
-unsigned char Sci2Card_IsStatus2Two(void *card);
-unsigned char Sci2Card_IsStatus2Three(void *card);
-unsigned char Sci2Card_IsStatus2Five(void *card);
-unsigned char Sci2Card_IsStatus2A(void *card);
-unsigned char Sci2Card_IsStatus3Five(void *card);
 int Sci2Card_GetPrintErrorCode(void);
 unsigned char Sci2Card_IsCardInReader(void);
-void Sci2Card_GetResponseStatus(void *card, unsigned char *a, unsigned char *b, unsigned char *c);
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
 }
 static inline unsigned char CardDataTransfer_IsError(TestPage *self)
@@ -1601,15 +1564,8 @@ extern "C"{
 extern PlayerData g_playerData;
 void Backup_PublishShadowCopy_Inline(void);
 void *Sci2Card_Singleton_Get(void);
-unsigned char Sci2Card_IsRetryExhausted(void *card);
-unsigned char Sci2Card_IsStatus2Two(void *card);
-unsigned char Sci2Card_IsStatus2Three(void *card);
-unsigned char Sci2Card_IsStatus2Five(void *card);
-unsigned char Sci2Card_IsStatus2A(void *card);
-unsigned char Sci2Card_IsStatus3Five(void *card);
 int Sci2Card_GetPrintErrorCode(void);
 unsigned char Sci2Card_IsCardInReader(void);
-void Sci2Card_GetResponseStatus(void *card, unsigned char *a, unsigned char *b, unsigned char *c);
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
 }
 static inline unsigned char CardDataCheck_IsError(TestPage *self)
@@ -1691,13 +1647,6 @@ extern "C"{
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
 int Sci2Card_GetPrintErrorCode();
 void *Sci2Card_Singleton_Get();
-void Sci2Card_GetResponseStatus(void *, unsigned char *, unsigned char *, unsigned char *);
-unsigned char Sci2Card_IsRetryExhausted(void *);
-unsigned char Sci2Card_IsStatus2Two(void *);
-unsigned char Sci2Card_IsStatus2Three(void *);
-unsigned char Sci2Card_IsStatus2Five(void *);
-unsigned char Sci2Card_IsStatus2A(void *);
-unsigned char Sci2Card_IsStatus3Five(void *);
 }
 static inline int Print_CheckError()
 {
@@ -1739,13 +1688,6 @@ extern "C"{
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
 int Sci2Card_GetPrintErrorCode();
 void *Sci2Card_Singleton_Get();
-void Sci2Card_GetResponseStatus(void *, unsigned char *, unsigned char *, unsigned char *);
-unsigned char Sci2Card_IsRetryExhausted(void *);
-unsigned char Sci2Card_IsStatus2Two(void *);
-unsigned char Sci2Card_IsStatus2Three(void *);
-unsigned char Sci2Card_IsStatus2Five(void *);
-unsigned char Sci2Card_IsStatus2A(void *);
-unsigned char Sci2Card_IsStatus3Five(void *);
 }
 static inline int Dispense_CheckError()
 {
@@ -1788,13 +1730,6 @@ void Backup_PublishShadowCopy_Inline();
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
 int Sci2Card_GetPrintErrorCode();
 void *Sci2Card_Singleton_Get();
-void Sci2Card_GetResponseStatus(void *, unsigned char *, unsigned char *, unsigned char *);
-unsigned char Sci2Card_IsRetryExhausted(void *);
-unsigned char Sci2Card_IsStatus2Two(void *);
-unsigned char Sci2Card_IsStatus2Three(void *);
-unsigned char Sci2Card_IsStatus2Five(void *);
-unsigned char Sci2Card_IsStatus2A(void *);
-unsigned char Sci2Card_IsStatus3Five(void *);
 }
 static inline int ReadWrite_CheckError()
 {
@@ -1838,7 +1773,6 @@ void Backup_PublishShadowCopy_Inline();
 int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
 int Sci2Card_GetPrintErrorCode();
 void *Sci2Card_Singleton_Get();
-void Sci2Card_GetResponseStatus(void *, unsigned char *, unsigned char *, unsigned char *);
 }
 static inline void Cleaning_DrawItems(TestPage *self, MenuItem *it, int sel)
 {
