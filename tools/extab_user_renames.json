@@ -3067,6 +3067,7 @@
     "@29": "PushPrompt_rodata_803607A8"
   },
   "src/game/ResultFx.cpp": {
+    "__dt__16SpriteAnimHandleFv": "SpriteAnimHandle_Destroy",
     "__RTTI__17clCSPartsInerface": "data_8048E548_data_806CF694",
     "__dt__11TextManagerFv": "TextManager_Dtor",
     "__ct__11TextManagerFv": "TexMgr_Init",
@@ -7459,6 +7460,7 @@
     "@127": "@eti_8002AD70"
   },
   "src/game/resultscene/resultscene_nm1.cpp": {
+    "__dt__16SpriteAnimHandleFv": "SpriteAnimHandle_Destroy",
     "__dt__Q23std56vector<P11TextManager,Q23std25allocator<P11TextManager>>Fv": "__dt__10ResultBuf1Fv",
     "__dt__Q23std44vector<P6Sprite,Q23std19allocator<P6Sprite>>Fv": "__dt__10ResultBuf2Fv",
     "init__Q23std38__vector_pod<Ul,Q23std13allocator<Ul>>FUlRCUl": "PtrVector_ConstructFill",
@@ -7494,6 +7496,7 @@
     "@2217": "@etb_8000F9D8"
   },
   "src/game/FlowCardCheck.cpp": {
+    "__dt__16SpriteAnimHandleFv": "SpriteAnimHandle_Destroy",
     "__ct__7ResCtrlFv": "ResCtrl_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",

@@ -122,7 +122,7 @@ clCSPartsGetTitle::~clCSPartsGetTitle() {
     if (detail) delete detail;
     for (i = 0; i < 3; i++) {
         if (anims[i]) {
-            SpriteAnimHandle_Destroy(anims[i], 1);
+            delete anims[i];
             anims[i] = 0;
         }
     }
