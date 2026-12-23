@@ -184,7 +184,7 @@ extern "C" void ItemEffectState_Init(RearTargetPicker *self, int type)
         self->find = PMF_OF(&RearTargetPicker::FindRearTarget_v1);
         break;
     default:
-        self->find = 0;
+        PMF_CLEAR(self->find);
         break;
     }
 }
@@ -243,6 +243,6 @@ extern "C" void ItemEffectState_DefaultInit(RearTargetPicker *self, KartDriver *
     self->kart = kart;
     self->type = -1;
     self->picked = -1;
-    self->find = 0;
+    PMF_CLEAR(self->find);
     self->cur.Reset();
 }

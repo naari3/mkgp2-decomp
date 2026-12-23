@@ -3,8 +3,10 @@
 #include "game/types/size_t.h"
 #include "game/types/PlayerData.h"
 #include "game/InputJumpMode.h"
+extern "C++" {
 void *operator new(size_t);
 void operator delete(void *) throw();
+}
 #include "game/types/MenuMode.h"
 extern "C" {
 extern int g_cupId, g_localPcbRole, g_characterId, g_gameMode, g_roundIndex;

@@ -20,8 +20,10 @@ extern u8 g_strPcbRespBuf[3];
 extern int g_strPcbRespLen;
 }
 
+extern "C++" {
 void *operator new(size_t size);
 void operator delete(void *ptr);
+}
 
 #include "game/types/Stopwatch.h"
 

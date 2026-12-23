@@ -2,7 +2,9 @@
 #define GAME_TYPES_CLCSPARTSGOAL_H
 
 #include "game/types/size_t.h"
+extern "C++" {
 void operator delete(void *);
+}
 extern "C" void MemoryManager_TimedFree(void *p);
 
 /* clCSPartsGoal (game/LogoAnim.c): the "goal" logo (resource 0x139F) the

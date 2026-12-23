@@ -27,8 +27,10 @@ void HSD_JObjAnim(HSD_JObj *);
 extern int g_cupId;
 }
 
+extern "C++" {
 void *operator new(size_t);
 void operator delete(void *);
+}
 
 // The canonical JObj header leaves the transform portion opaque.
 #include "game/types/JointTransform.h"

@@ -93,6 +93,7 @@ static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec
 
 extern void Mtx44_GetTranslation_ColMajor(Vec *, float m[4][4]);
 
+#include "game/ItemObjectManager.h"
 #ifdef __MWERKS__
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */

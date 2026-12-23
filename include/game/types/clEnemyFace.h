@@ -5,8 +5,10 @@
 // The remaining renderer units retain their existing private views.
 
 #include "game/types/size_t.h"
+extern "C++" {
 void *operator new(size_t size);
 void operator delete(void *p) throw();
+}
 
 typedef float Mtx[3][4];
 

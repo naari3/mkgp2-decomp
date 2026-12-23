@@ -39,6 +39,8 @@ void PlayStats_ShutdownStub(); void Backup_Shutdown(); void AcLib_Shutdown();
 void *OSGetArenaHi(); void *memset(void *,int,unsigned long);
 void AmBoot_Reboot(int,void *);
 }
+extern "C++" {
 void *operator new(size_t);
 void operator delete(void *);
+}
 #endif

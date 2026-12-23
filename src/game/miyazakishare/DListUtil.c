@@ -1328,6 +1328,9 @@ int DList_GetPObjWorldQuads(HSD_JObj *jobj, DListPObj *pobj, DListQuad *out) {
 
 #pragma push
 #pragma use_lmw_stmw on
+#ifndef __MWERKS__ /* MWCC takes the implicit declaration */
+unsigned int HSD_JObjGetFlags(HSD_JObj *jobj);
+#endif
 int JObjTree_GetBounds(HSD_JObj *root, BoundsVec *min, BoundsVec *max) {
     HSD_JObj *jobj;
     HSD_DObj *dobj;
@@ -1391,7 +1394,7 @@ int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, BoundsVec *lo, BoundsVec *hi) {
                 if (ReadBoundsPosition__DList_Bounds(p,&v)) {
                     if (j) {
                         SetupMatrix__Bounds(j);
-                        PSMTXMultVec((void *)j->mtx[0],&v,&v);
+                        PSMTXMultVec((float (*)[4])j->mtx[0],&v,&v);
                     }
                     Extend__Bounds(lo,hi,&v);
                 }
@@ -1443,9 +1446,9 @@ int DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, BoundsVec *out, float *radi
         case 0x600: center.y=0.0f; center.z=0.0f; break;
         case 0x800: center.x=0.0f; center.y=0.0f; break;
         }
-        SetupMatrix__Bounds(j); PSMTXMultVec((void *)j->mtx[0],&center,&center);
-        SetupMatrix__Bounds(j); PSMTXMultVec((void *)j->mtx[0],&lo,&lo);
-        SetupMatrix__Bounds(j); PSMTXMultVec((void *)j->mtx[0],&hi,&hi);
+        SetupMatrix__Bounds(j); PSMTXMultVec((float (*)[4])j->mtx[0],&center,&center);
+        SetupMatrix__Bounds(j); PSMTXMultVec((float (*)[4])j->mtx[0],&lo,&lo);
+        SetupMatrix__Bounds(j); PSMTXMultVec((float (*)[4])j->mtx[0],&hi,&hi);
     }
     Vec3_Subtract(&lo,&center,&lo);
     Vec3_Subtract(&hi,&center,&hi);

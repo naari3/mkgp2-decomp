@@ -88,7 +88,7 @@ static inline void set_mtx_dirty(HSD_JObj *jobj) {
 }
 
 static inline void set_position_x(void *obj, float v) {
-    HSD_JObj *jobj = Archive_GetRootJObj(obj);
+    HSD_JObj *jobj = (HSD_JObj *)Archive_GetRootJObj(obj);
 
     if (jobj == 0) {
         __assert("jobj.h", 0x3B8, "jobj");
@@ -98,7 +98,7 @@ static inline void set_position_x(void *obj, float v) {
 }
 
 static inline void set_position_y(void *obj, float v) {
-    HSD_JObj *jobj = Archive_GetRootJObj(obj);
+    HSD_JObj *jobj = (HSD_JObj *)Archive_GetRootJObj(obj);
 
     if (jobj == 0) {
         __assert("jobj.h", 0x3C6, "jobj");
@@ -108,7 +108,7 @@ static inline void set_position_y(void *obj, float v) {
 }
 
 static inline void set_position_z(void *obj, float v) {
-    HSD_JObj *jobj = Archive_GetRootJObj(obj);
+    HSD_JObj *jobj = (HSD_JObj *)Archive_GetRootJObj(obj);
 
     if (jobj == 0) {
         __assert("jobj.h", 0x3D4, "jobj");
@@ -118,7 +118,7 @@ static inline void set_position_z(void *obj, float v) {
 }
 
 static inline void set_rotation_y(void *obj, float v) {
-    HSD_JObj *jobj = Archive_GetRootJObj(obj);
+    HSD_JObj *jobj = (HSD_JObj *)Archive_GetRootJObj(obj);
 
     if (jobj == 0) {
         __assert("jobj.h", 0x2B8, "jobj");
@@ -203,7 +203,7 @@ int LapBannerScene_UpdateAndDriveAnim(LapBannerScene *self) {
 
     advance_timer(self);
 
-    mtx = KartDriver_GetKartRootMtx(self->driver);
+    mtx = (float *)KartDriver_GetKartRootMtx(self->driver);
 
     set_position_x(self->obj, mtx[3]);
     set_position_y(self->obj, 28.0f + mtx[7]);

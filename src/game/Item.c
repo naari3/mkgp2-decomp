@@ -633,7 +633,7 @@ goto steer;
 }
 } else if (scanEnabled != 0) {
 scanOrigin = origin;
-item->common.homing = ItemHoming_FindTarget(&scanOrigin, item->common.driver, currentYaw);
+item->common.homing = (KartDriver *)ItemHoming_FindTarget(&scanOrigin, item->common.driver, currentYaw);
 }
 if (item->common.homing != 0) {
 int index;

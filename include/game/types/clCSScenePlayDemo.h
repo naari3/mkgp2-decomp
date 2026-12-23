@@ -3,8 +3,10 @@
 #include "game/types/clSceneInterface.h"
 #include "game/types/size_t.h"
 #include "game/types/DemoRace.h"
+extern "C++" {
 void *operator new(size_t);
 void operator delete(void *);
+}
 struct clCSScenePlayDemo : clSceneInterface {
     virtual ~clCSScenePlayDemo();
     virtual void Destroy();

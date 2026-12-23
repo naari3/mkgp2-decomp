@@ -9,8 +9,10 @@
  * names in .rodata and records in .sdata.
  */
 
+extern "C++" {
 void *operator new(size_t);
 void operator delete(void *);
+}
 
 #include "game/types/clCSAnim.h"
 
