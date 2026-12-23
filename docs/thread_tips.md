@@ -1666,6 +1666,16 @@ shaped for the wrong compiler, so they keep their version:
   user constructor/destructor so the copy is memberwise, not a block copy.
   TimerDisplay's constructor became `inline` so the two come after
   clCGameDN's constructor in reverse statement order: TimerDisplay, copy.)
+  Which member types keep that copy byte-identical (12-23, tried in
+  clCGameDN): a Vec3-derived member with only a destructor (MovementVector)
+  or with an out-of-line constructor and destructor (CarTrivial written as
+  `struct CarTrivial : Vec3 { CarTrivial(); ~CarTrivial(); }`) still copies
+  as words; a class with its own float members and a constructor/destructor
+  copies them as lfs/stfs (wrong). MovementSettings and MovementState as
+  member classes are fine, but MovementSettings' named pad_23 is copied
+  too: leave padding unnamed. So KartMovement.h can take the constructor's
+  real member classes (carobject_init_private.h) once CarTrivial derives
+  from Vec3.
 - PlayerData_AllCupsCleared3rd: 1.2.5n strength-reduced pointer increments.
 The large diffs in the others are whole dtors/templates moving (inline and
 emission order), not tried further.
