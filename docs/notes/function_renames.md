@@ -731,3 +731,11 @@ Offset- or number-style names left alone, and why:
   (KartItem_TryArmBoostOnLanding), SetMaxFallSpeed, SetYaw, SetPosition,
   SetMatrix, SetRotation. KartItem_GetMaxSpeedWithBonus stays free (as a
   member its loop gets other registers).
+- car.cpp (12-23, lane 1): the head of the unit (ItemUse_Gateway, the
+  CoinEvent_* functions, the extern declarations and the item tables) is
+  C++ inside `extern "C"` (MWCC only; c_region.h covers the host). Three
+  things changed for it: the .sbss globals are declared in address order
+  (C lays them out backwards, C++ forwards), ObstacleHitEvent is one union
+  block (`evt->head.kind8`) and IdFlagPair is `int v[2]`, so that C++
+  copies them as a whole like C did, and the open prototypes
+  (`extern void Foo();`) of constructors and destructors are gone.

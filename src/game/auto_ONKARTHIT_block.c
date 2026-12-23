@@ -11,18 +11,21 @@ C_REGION_BEGIN
 #include "game/types/CarObject.h"
 #include "game/types/TornadoEffect.h"
 #include "game/types/clCarObject.h"
-#pragma cplusplus reset
+#ifdef __MWERKS__
+extern "C" {
+#endif
 #include "game/types/SpeedTable.h"
 #include "game/types/ItemObject.h"
 
-void *g_screenEffect;
-unsigned int g_playerCarObject;
-signed char g_coinSeAlternateInit;
-int g_coinSeAlternate;
-unsigned int g_carObjectList;
-int g_carObjectCount;
-float g_boostBlendScale;
+/* .sbss in declaration order (C++; C would lay them out backwards) */
 float g_boostBlendLevel;
+float g_boostBlendScale;
+int g_carObjectCount;
+unsigned int g_carObjectList;
+int g_coinSeAlternate;
+signed char g_coinSeAlternateInit;
+unsigned int g_playerCarObject;
+void *g_screenEffect;
 /* The two coin pickup sounds, played in turn. */
 int g_coinAlternatingSe[2] = { 7, 8 };
 
@@ -180,7 +183,6 @@ extern unsigned char lbl_806D27DC[8];
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 #include "game/MemoryManager_Alloc.h"
-extern void AudioChannel_DtorWithSeStop();
 extern float *CObj_GetViewMatrix_Cached(void *scene);
 #include "game/TransitionEffect.h"
 extern void Camera_RotateByYaw(void *cam, float yaw);
@@ -193,7 +195,6 @@ extern float EffectSpeed_TickAndGet(void *obj);
 extern void EffectSpeed_TickTimer(void *);
 extern unsigned char EffectState_HasContent(void *effectState);
 extern void EffectState_ReleaseAndClear(void *);
-extern void EffectSteering_Dtor();
 extern void EffectSteering_InitForDelay(void *, int, float);
 extern void EffectSteering_InitForLock(void *, float, float);
 extern void EffectSteering_InitForScale(void *, float, float);
@@ -230,13 +231,11 @@ extern unsigned char ItemSelect_OnDropAllCancel(void *itemSelect, void *driver);
 extern unsigned char ItemStateGuard_IsActive(void *guard);
 extern unsigned char ItemStateGuard_PruneIfDeadAndReport(void *guard);
 extern void ItemStateSlotC_TryArm(void *, void *, void *, void *);
-extern void KartAudioChannel_Init();
 extern void KartAudioChannel_PlayColorMatchSE(void *snd, int a, int b, float spd);
 extern void KartAudioChannel_PlayJumpSE(void *snd, int mode);
 extern void KartAudioChannel_SetMode(void *, int);
 extern void KartAudioChannel_StopSE8a(void *snd, int a);
 extern void KartBody_SetWarpTransitFlag(void *body, int flag);
-extern void KartDriver_Dtor();
 extern void *KartDriver_GetKartRootMtx(void *driver);
 extern void KartDriver_RenderTimed(void *, int, int);
 extern void KartDriver_SetWheel0TranslateY(void *, float);
@@ -245,9 +244,7 @@ extern void KartDriver_SetWheel2TranslateY(void *, float);
 extern void KartDriver_SetWheel3TranslateY(void *, float);
 extern void KartDriver_SetTireYaw(void *, float);
 extern void KartDriver_SetTirePitchAndPropeller(void *, float);
-extern void KartEffectFadeTransit_Dtor();
 extern unsigned int KartEffectFadeTransit_GetLevel(void *);
-extern void KartEffectFadeTransit_Init();
 extern unsigned char KartEffectFadeTransit_IsActive(void *obj);
 extern void KartEffectFadeTransit_Tick(void *);
 extern void KartItemAudio_PlayHitConfirmSE(void *, int);
@@ -261,7 +258,6 @@ extern float KartMovement_CalcCurrentSpeed(void *mov, int flag);
 extern float KartMovement_CalcMaxSpeed(void *mov, int flag);
 extern float KartMovement_CalcSpeedWithCoinBonus(void *mv, int flag);
 extern int KartMovement_GetCurrentItemId(void *driver);
-extern void KartMovement_Init();
 extern void KartMovement_PhysicsStep(void *, float, float, float, int);
 extern void KartMovement_RotateByYaw(void *mv, float yaw);
 extern void KartMovement_SetPosition(void *mv, void *pos, int flag);
@@ -349,7 +345,6 @@ extern void KartMovement_PitchUpAndLift(void *, float, float, float);
 extern void KartMovement_SyncPrevMatrices(void *);
 extern void CollisionObject_SetBox(void *obj, void *center, void *half, float f1, float f2, float f3);
 extern void __ct__15CollisionObjectFii(void *, int, int);
-extern void __throw();
 extern char *strcpy(char *, const char *);
 extern double cos(double x);
 extern double sin(double x);
@@ -602,8 +597,7 @@ typedef struct ItemCatEntry24 {
 
 /* 8-byte pair copied out of category tables into ItemStateBlock +0xc/+0x10 */
 typedef struct IdFlagPair {
-    int a;
-    int b;
+    int v[2]; /* an array, so that C++ copies the pair as one block */
 } IdFlagPair;
 
 /* CarObject aux view: Vec3 copied out by CarObject_GetWallPoint */
@@ -734,9 +728,13 @@ typedef struct ItemLaneRunCursor {
  * ItemObject, but this unit sees ItemObject without its anonymous `work`
  * union (sizeof 0xEC), so the copy needs the full-size view. */
 typedef struct ObstacleHitEvent {
-    char pad_0x0[0x8];
-    int kind8;                         /* 0x8 */
-    char pad_0xc[0x1e0];
+    union { /* one block, so that C++ copies it as a whole */
+        char raw[0x1ec];
+        struct {
+            char pad_0x0[0x8];
+            int kind8;                 /* 0x8 */
+        } head;
+    };
 } ObstacleHitEvent;
 
 
@@ -886,8 +884,10 @@ void CarObject_MainUpdate(struct CarObject *self, void *arg);
 void CarObject_FrameUpdate(CarObject *self, void *arg);
 void CarObject_ApplyInput_AI(CarObject *self, unsigned char active, float in1, float in2, float in3, float in4);
 void CarObject_ApplyInput(CarObject *self, float in1, float in2, float in3, unsigned char active);
+#ifdef __MWERKS__
+}
+#endif
 C_REGION_END
-#pragma cplusplus on
 #include "game/voice/RaceVoice.h"
 #pragma cplusplus off
 C_REGION_BEGIN
@@ -1738,9 +1738,9 @@ int CarObject_HandleObstacleHit(CarObject *self, ObstacleHitEvent *evt) { /* 0x8
         return 0;
     }
     copy = *evt;
-    if (evt->kind8 == 0x32) {
+    if (evt->head.kind8 == 0x32) {
         id = 0x32;
-    } else if (evt->kind8 == 8) {
+    } else if (evt->head.kind8 == 8) {
         id = 0x11c;
     } else {
         return 0;
