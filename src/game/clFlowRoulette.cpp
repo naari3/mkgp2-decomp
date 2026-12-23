@@ -20,7 +20,7 @@
 #include "game/types/PlayerData.h"
 #include "game/types/clFlowProcess.h"
 #include "game/types/InputState.h"
-#include "game/types/SpriteNodeInfo.h"
+#include "game/types/SpriteAnimSample.h"
 
 void operator delete(void *) throw();
 
@@ -479,7 +479,7 @@ void clFlowRoulette::CommitSlotAnim(int slot, int item)
 {
     Sprite *sprite;
     float savedTime;
-    SpriteNodeInfo pos;
+    SpriteAnimSample pos;
     int n;
     int i;
 
@@ -500,13 +500,13 @@ void clFlowRoulette::CommitSlotAnim(int slot, int item)
     sprite = this->groups[slot]->sprite;
     Sprite_SetAnimTime(sprite, SpriteAnim_GetLength(sprite));
 
-    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ECD, (SpriteAnimSample *)(&pos));
+    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ECD, &pos);
     TexMgr_SetPos(this->textures[slot][0], pos.x, pos.y);
-    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ECF, (SpriteAnimSample *)(&pos));
+    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ECF, &pos);
     TexMgr_SetPos(this->textures[slot][1], pos.x, pos.y);
-    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ED1, (SpriteAnimSample *)(&pos));
+    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ED1, &pos);
     TexMgr_SetPos(this->textures[slot][2], pos.x, pos.y);
-    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ED3, (SpriteAnimSample *)(&pos));
+    SpriteAnim_Sample(this->groups[slot]->sprite, 0x1ED3, &pos);
     TexMgr_SetPos(this->textures[slot][3], pos.x, pos.y);
 
     Sprite_SetAnimTime(this->groups[slot]->sprite, savedTime);

@@ -1,15 +1,17 @@
 #ifndef GAME_TYPES_REFILLCHOICE_H
 #define GAME_TYPES_REFILLCHOICE_H
 
-struct SpriteAnimHandle;
-struct TextManager;
+#include "game/types/TextManager.h"
 
-/* Merged from 1 per-TU views by tools/struct_merge.py: members are
- * the ones some TU accesses; the size is the largest any view declared. */
-typedef struct RefillChoice RefillChoice;
+struct SpriteAnimHandle;
+extern "C" void SpriteAnimHandle_Destroy(void *, int);
+
+/* The refill item chooser of the item select screen (0x54 bytes): its
+ * sprite groups and texts, the cursor and the items picked so far.
+ * ItemSelectState owns it. */
 struct RefillChoice {
     /* 0x000 */ struct SpriteAnimHandle *groups[4];
-    /* 0x010 */ struct TextManager *text[4];
+    /* 0x010 */ TextManager *text[4];
     /* 0x020 */ int phase;
     /* 0x024 */ int timer;
     /* 0x028 */ int row;
@@ -21,6 +23,15 @@ struct RefillChoice {
     /* 0x034 */ int resource;
     /* 0x038 */ int count;
     /* 0x03C */ int slots[3][2];
+
+    RefillChoice();
+    ~RefillChoice() {
+        for (int i = 0; i < 4; i++) if (groups[i]) {SpriteAnimHandle_Destroy(groups[i], 1); groups[i] = 0;}
+        for (int i = 0; i < 4; i++) if (text[i]) {delete text[i]; text[i] = 0;}
+    }
+    void Update();
+    void MoveCursor(int step);
+    void Draw();
 };
 
 #endif /* GAME_TYPES_REFILLCHOICE_H */

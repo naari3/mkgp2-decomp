@@ -5,7 +5,6 @@ C_REGION_BEGIN
  * 0x80146410..0x80147468: clCSPartsYNWindow, the yes/no (continue) window.
  */
 C_REGION_END
-#pragma cplusplus on
 #include "libc/stdarg.h"
 
 #include "game/types/InputPlayer.h"

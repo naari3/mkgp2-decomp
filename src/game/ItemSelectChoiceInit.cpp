@@ -10,27 +10,27 @@ static inline int ChoiceCharacter() {
     if (character >= 13) character = 0;
     return character;
 }
-extern "C" RefillChoice *RefillChoice_ctor(RefillChoice *self) {
-    self->phase = 0;
-    self->timer = 0;
-    self->row = 0;
-    self->column = 0;
-    self->active = 0;
-    self->selected = 0;
-    self->done = 1;
-    self->resource = 0x13b9;
-    self->count = 0;
+RefillChoice::RefillChoice() {
+    phase = 0;
+    timer = 0;
+    row = 0;
+    column = 0;
+    active = 0;
+    selected = 0;
+    done = 1;
+    resource = 0x13b9;
+    count = 0;
     for (int i = 0; i < 4; i++) {
-        self->groups[i] = 0;
+        groups[i] = 0;
     }
-    self->slots[0][0] = -1;
-    self->slots[0][1] = -1;
-    self->slots[1][0] = -1;
-    self->slots[1][1] = -1;
-    self->slots[2][0] = -1;
-    self->slots[2][1] = -1;
+    slots[0][0] = -1;
+    slots[0][1] = -1;
+    slots[1][0] = -1;
+    slots[1][1] = -1;
+    slots[2][0] = -1;
+    slots[2][1] = -1;
     for (int i = 0; i < 4; i++) {
-        self->text[i] = 0;
+        text[i] = 0;
     }
     TextManager text;
     PlayerData *player = &g_playerData;
@@ -50,5 +50,4 @@ extern "C" RefillChoice *RefillChoice_ctor(RefillChoice *self) {
             }
         }
     }
-    return self;
 }

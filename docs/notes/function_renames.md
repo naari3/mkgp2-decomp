@@ -242,6 +242,11 @@ HudManager_ShowFinalLap	ShowFinalLap__10HudManagerFv
 HudManager_SetCoinCount	SetCoinCount__10HudManagerFi
 HudManager_SetBestLapTime	SetBestLapTime__10HudManagerFf
 HudManager_ResultOverlayDone	ResultOverlayDone__10HudManagerCFv
+DefeatDemo_Update	Update__10DefeatDemoFv
+BossKoopa_UpdateAnim	UpdateAnim__9BossKoopaFv
+KoopaFireball_Update	Update__13KoopaFireballFv
+RefillChoice_Update	Update__12RefillChoiceFv
+RefillChoice_MoveCursor	MoveCursor__12RefillChoiceFi
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -611,6 +616,11 @@ PlayCamera_Init	__ct__12clPlayCameraFiiiP12KartMovementUcUcUcf
 PlayCamera_Dtor	__dt__12clPlayCameraFv
 __ct__11HUDInitViewFi	__ct__10HudManagerFP11PathManager
 HudManager_dtor	__dt__10HudManagerFv
+BossKoopa_Init	__ct__9BossKoopaFii
+CGameCoin_InitDefeatDemo	__ct__10DefeatDemoFv
+CoinParticle_Update	Update__13clCGameKPCoinFv
+CoinParticle_Draw	Draw__13clCGameKPCoinFv
+RefillChoice_ctor	__ct__12RefillChoiceFv
 ```
 
 ## Kept as they are (12-23)
@@ -764,3 +774,15 @@ Offset- or number-style names left alone, and why:
   __dt__26AIOwn<17ItemSecondaryLane>Fv, __dt__19AIOwn<10CarBlend4c>Fv ->
   __dt__24AIOwn<15ItemEffectTable>Fv. Twelve calls still cast the owner to
   the C view CarObject (free functions that take CarObject*).
+- car.cpp (12-23, lane 1): every function in the unit takes clCarObject*
+  instead of the C view CarObject* (C linkage, so no symbol changed), except
+  CarObject_FrameUpdate, which is still compiled as C. CarObject.h stays for
+  that one function and for the other units.
+- car.cpp (12-23, lane 1), third batch of clCarObject members with C-name
+  aliases: PlaySE09 (KartItem_PlaySE_0x09), CancelEffects
+  (KartItem_CancelActiveEffect), ApplyBoost (CarObject_ApplyDriftBoost),
+  OnFallOff (KartItem_OnFallOffOrDeath), UpdateCamera
+  (KartItem_UpdateShadowBillboardAndViewport), ApplyInputAI, ApplyInput,
+  Render (KartItem_RenderPipelinedWithEffects), UpdateCoinBonus
+  (CarObject_UpdateCoinSpeedBonus), ProcessWarp (CarObject_ProcessWarpAndDash),
+  HandleObstacleHit, GetVelocity (KartItem_GetCarVelocityVec3).

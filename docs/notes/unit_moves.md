@@ -54,6 +54,17 @@ src/game/KartPreviewObj.c	src/game/KartPreviewObj.cpp
 src/game/StrPcbDevice.c	src/game/StrPcbDevice.cpp
 src/game/KartItem.c	src/game/KartItem.cpp
 src/game/zprobe/ZProbe.c	src/game/zprobe/ZProbe.cpp
+src/game/clFlowCup.c	src/game/clFlowCup.cpp
+src/game/clFlowRound.c	src/game/clFlowRound.cpp
+src/game/ConfettiField.c	src/game/ConfettiField.cpp
+src/game/ResultFxScene.c	src/game/ResultFxScene.cpp
+src/game/LogoAnim.c	src/game/LogoAnim.cpp
+src/game/PushPrompt.c	src/game/PushPrompt.cpp
+src/game/PodiumPose.c	src/game/PodiumPose.cpp
+src/game/CSPartsResultRank.c	src/game/CSPartsResultRank.cpp
+src/game/CSPartsResultStage.c	src/game/CSPartsResultStage.cpp
+src/game/CSPartsResultTimeNum.c	src/game/CSPartsResultTimeNum.cpp
+src/game/clCSPartsYNWindow.c	src/game/clCSPartsYNWindow.cpp
 ```
 
 ## Edits to files that have a mkgp2-pc patch (not moves)

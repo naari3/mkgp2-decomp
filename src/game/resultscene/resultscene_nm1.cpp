@@ -9,6 +9,7 @@ struct TextManager;
 #define RESULTSCENE_INLINE_SPRITE_HOLDER
 #include "game/resultscene_shared.h"
 #include "game/resultscene_gettitle_panel.h"
+#include "game/types/SpriteAnimSample.h"
 #include "src/game/resultscene/resultscene_gettitle_rodata.inc"
 /* .sdata: the popup texts by language (Japanese first). */
 PopupInfo *g_popupInfoByLang[2] = { (PopupInfo *)g_popupInfoJP, (PopupInfo *)g_popupInfoEN };
@@ -297,11 +298,11 @@ void clCSPartsGetTitle::Draw() {
     }
     if (prompt) prompt->Draw();
     if (anims[0]) {
-        float pos[14];
+        SpriteAnimSample pos;
         void *mgr;
         int j;
-        SpriteAnim_Sample((Sprite *)(*(void **)anims[0]), 0x23e5, (SpriteAnimSample *)pos);
-        TexMgr_SetPos(texts[0], pos[0], 12.0f + pos[1]);
+        SpriteAnim_Sample((Sprite *)(*(void **)anims[0]), 0x23e5, &pos);
+        TexMgr_SetPos(texts[0], pos.x, 12.0f + pos.y);
         mgr = TextRenderer_GetInstance();
         for (j = 0; j < 2; j++) TextRenderer_Draw(mgr, texts[j], 6);
     }

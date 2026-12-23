@@ -7255,3 +7255,12 @@ Inline budget: CarObject_MainUpdate is one `always_inline` body
 (CmuMainBody) with nested inlines. Three extra `AIOwn::get()` calls in it
 were enough for CW to emit CmuMainBody and CmuRotateByAxis out of line;
 reading the member (`guard.p`) there keeps the body inlined.
+
+AIOwn accessors and codegen (car.cpp): `get()` and `operator->` are inline
+member functions, and calling them is not free in this unit. In a function
+under `#pragma exceptions off` an inlined call made CW emit a compiler
+extab entry for the function (KartItem_ApplyImpactImpulseAndRumble,
+KartItem_PerFrameStep), and in about ten functions the calls moved register
+allocation. Those functions read the member (`movement.p->x`); the others
+use `get()` / `->`. Check a conversion with the extabindex relocation list
+of the raw object and the per-function diff of main.dol.

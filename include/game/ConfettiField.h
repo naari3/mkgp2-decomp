@@ -1,7 +1,7 @@
 #ifndef GAME_CONFETTIFIELD_H
 #define GAME_CONFETTIFIELD_H
 
-/* game/ConfettiField.c: the confetti drawn over the result screens. Its
+/* game/ConfettiField.cpp: the confetti drawn over the result screens. Its
  * class is game/types/ConfettiField.h; the callers reach its Update, Draw
  * and destructor through these C names and pass the field as void *. */
 

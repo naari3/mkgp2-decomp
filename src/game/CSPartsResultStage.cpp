@@ -8,7 +8,6 @@ C_REGION_BEGIN
  * tables (by mode and by the long-round flag).
  */
 C_REGION_END
-#pragma cplusplus on
 
 #define CSPARTS_INLINE_DTOR
 #include "game/CSParts.h"

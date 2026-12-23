@@ -6,7 +6,6 @@ C_REGION_BEGIN
  * text-buffer initializer belong to this unit. Deferred definitions are
  * in reverse address order. */
 C_REGION_END
-#pragma cplusplus on
 #include "game/Rumble.h"
 
 typedef struct { char c[256]; } TextBuf;

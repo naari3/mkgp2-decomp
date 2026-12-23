@@ -1,7 +1,7 @@
 #ifndef GAME_TYPES_CLFLOWCUP_H
 #define GAME_TYPES_CLFLOWCUP_H
 
-/* The cup select flow (game/clFlowCup.c; FigureSlot_Tick.cpp animates its
+/* The cup select flow (game/clFlowCup.cpp; FigureSlot_Tick.cpp animates its
  * cup icons, clFlowFigure_Unlocks.c refreshes the rounds). */
 #include "game/types/Sprite.h"
 #include "game/types/CupSide.h"

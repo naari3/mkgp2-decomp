@@ -36,38 +36,38 @@ extern void DebugOverlay_KartPhysics(void *physics);
 
 #pragma exceptions on
 
-void CarObject_SetReverse(CarObject *self, int v) {
-    KartMovement_SetReverse(self->movement, v);
+void CarObject_SetReverse(clCarObject *self, int v) {
+    KartMovement_SetReverse(self->movement.get(), v);
 }
 
-void CoinEvent_PlayResultSE(CarObject *self, int result) {
+void CoinEvent_PlayResultSE(clCarObject *self, int result) {
     int se;
     if (self->driver->chara == 12) {
         if (result == 0) se = 0x13; else se = 4;
     } else {
         if (result == 0) se = 0x13; else se = 0xf;
     }
-    SoundObj_PlaySE(self->audio, se);
+    SoundObj_PlaySE(self->audio.get(), se);
     self->resultSePlayed = 1;
     self->coinSePending = 0;
 }
 
-void CoinEvent_PlayAlternatingSE(CarObject *self) {
+void CoinEvent_PlayAlternatingSE(clCarObject *self) {
     if (g_coinSeAlternateInit == 0) {
         g_coinSeAlternate = 0;
         g_coinSeAlternateInit = 1;
     }
     g_coinSeAlternate = WrapInRange(g_coinSeAlternate + 1, 0, 1);
-    SoundObj_PlaySE(self->audio, g_coinAlternatingSe[g_coinSeAlternate]);
+    SoundObj_PlaySE(self->audio.get(), g_coinAlternatingSe[g_coinSeAlternate]);
 }
 
-void CoinEvent_PlaySE_0x13(CarObject *self) {
-    SoundObj_PlaySE(self->audio, 0x13);
+void CoinEvent_PlaySE_0x13(clCarObject *self) {
+    SoundObj_PlaySE(self->audio.get(), 0x13);
 }
 
 void DebugOverlay_KartPhysicsForLocalPlayer(void) {
     if (g_playerCarObject != 0) {
-        DebugOverlay_KartPhysics(((CarObject *)g_playerCarObject)->movement);
+        DebugOverlay_KartPhysics(((clCarObject *)g_playerCarObject)->movement.get());
     }
 }
 #pragma exceptions reset
@@ -119,13 +119,13 @@ static inline void *rank_log(void) {
     return log;
 }
 
-int ItemUse_Gateway(CarObject *kart, int item, float distance) {
+int ItemUse_Gateway(clCarObject *kart, int item, float distance) {
     int effect;
     unsigned char strong;
     unsigned char close;
     void *log;
 
-    if (WarpAutoRun_HasZone(kart->autoRun) == 1) {
+    if (WarpAutoRun_HasZone(kart->autoRun.get()) == 1) {
         return 0;
     }
     if (has_flag(kart->driver->itemBus, 0x40000000) == 1) {
@@ -137,10 +137,10 @@ int ItemUse_Gateway(CarObject *kart, int item, float distance) {
     if (item == 0x7D) {
         item = 0x17;
     }
-    if (!KartMovement_CanReceiveItem(kart->driver, 1)) {
+    if (!KartMovement_CanReceiveItem(kart->driver.get(), 1)) {
         return 0;
     }
-    effect = CarObject_HandleItemEffect(kart->secondary, item);
+    effect = CarObject_HandleItemEffect(kart->secondary.get(), item);
     if (effect == 1) {
         return 0;
     }
@@ -152,7 +152,7 @@ int ItemUse_Gateway(CarObject *kart, int item, float distance) {
     if (distance < 0.1f) {
         close = 1;
     }
-    if (!RenderObj_UseItem(kart->driver, strong, close)) {
+    if (!RenderObj_UseItem(kart->driver.get(), strong, close)) {
         return 0;
     }
     log = rank_log();
@@ -681,7 +681,7 @@ struct ItemEffectDesc;
 
 /* per-desc apply hook at +0x50, invoked indirectly by ItemEffect_Dispatch
  * (isPrimary=1) and KartItem_TickActiveEffectsTwoLane (isPrimary=0) */
-typedef void (*ItemEffectApplyFn)(const struct ItemEffectDesc *desc, CarObject *owner,
+typedef void (*ItemEffectApplyFn)(const struct ItemEffectDesc *desc, clCarObject *owner,
                                   void *effectState, void *mediaReq, void *itemObj,
                                   unsigned char kind, int isPrimary);
 
@@ -882,20 +882,13 @@ static inline unsigned char ItemBus_TestFlags(ItemEffectBus *bus, unsigned long 
 }
 
 /* --- forward decls --- */
-int CarObject_HandleObstacleHit(CarObject *self, ObstacleHitEvent *evt);
-void KartItem_PlaySE_0x09(CarObject *self);
-void KartItem_ApplyImpactImpulseAndRumble(CarObject *self, int mode, float x, float y, float z);
-void KartItem_RenderPipelinedWithEffects(CarObject *self);
-void KartItem_Tick(CarObject *self);
+void KartItem_ApplyImpactImpulseAndRumble(clCarObject *self, int mode, float x, float y, float z);
+void KartItem_Tick(clCarObject *self);
 struct CarObject;
-void KartItem_PerFrameStep(struct CarObject *self, void *arg);
-void CarObject_UpdateCoinSpeedBonus(CarObject *self);
-void CarObject_ProcessWarpAndDash(CarObject *self);
+void KartItem_PerFrameStep(clCarObject *self, void *arg);
 struct CarObject;
-void CarObject_MainUpdate(struct CarObject *self, void *arg);
-void CarObject_FrameUpdate(CarObject *self, void *arg);
-void CarObject_ApplyInput_AI(CarObject *self, unsigned char active, float in1, float in2, float in3, float in4);
-void CarObject_ApplyInput(CarObject *self, float in1, float in2, float in3, unsigned char active);
+void CarObject_MainUpdate(clCarObject *self, void *arg);
+void CarObject_FrameUpdate(struct CarObject *self, void *arg);
 #ifdef __MWERKS__
 }
 #endif
@@ -905,24 +898,19 @@ C_REGION_BEGIN
 #ifdef __MWERKS__
 extern "C" {
 #endif
-void KartItem_UpdateShadowBillboardAndViewport(CarObject *self, int arg2, int arg3);
-float KartItem_GetMaxSpeedWithBonus(CarObject *self);
-unsigned char CarObject_GetDrift(CarObject *self, float *outTime);
-int KartItem_CancelActiveEffect(CarObject *self);
-unsigned char CarObject_ApplyDriftBoost(CarObject *self, int id, float amount);
-void KartItem_GetCarVelocityVec3(CarObject *self, Vec3 *out);
-void KartItem_OnFallOffOrDeath(CarObject *self);
+float KartItem_GetMaxSpeedWithBonus(clCarObject *self);
+unsigned char CarObject_GetDrift(clCarObject *self, float *outTime);
 int CarObject_HandleItemEffect(ItemSecondaryLane *self, int itemId);
 int ItemEffect_SelectAndDispatch_Wrap(ItemEffectTable *self, int itemId, void *itemObj, int arg4);
 int ItemEffect_SelectAndDispatch(ItemEffectTable *self, int itemId, void *itemObj, int arg4);
 int ItemEffect_GenericHandler(ItemEffectTable *self, int itemId, void *itemObj, int arg4);
 int ItemEffect_OnHit(ItemEffectTable *self, const ItemEffectDesc *desc, int itemId, void *itemObj, int arg4);
-void ItemEffect_Dispatch(ItemEffectLane *lane, CarObject *owner, unsigned char kind, void *effectState, void *mediaReq, const ItemEffectDesc *desc, int itemId, void *itemObj, int arg4, float intensity);
+void ItemEffect_Dispatch(ItemEffectLane *lane, clCarObject *owner, unsigned char kind, void *effectState, void *mediaReq, const ItemEffectDesc *desc, int itemId, void *itemObj, int arg4, float intensity);
 void KartItem_TickActiveEffectsTwoLane(ItemEffectTable *self);
 void KartItem_TickStatusEffectsByFlag(ItemEffectTable *self);
-int ItemEffectDesc_OnApply_BoostLandingSE(const ItemEffectDesc *desc, CarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary);
-int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, CarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary);
-int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, CarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary);
+int ItemEffectDesc_OnApply_BoostLandingSE(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary);
+int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary);
+int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary);
 
 /* .rodata 0x802EBA18..0x802EDB20 is owned by this TU: the tables are
  * file-local, so functions that touch two or more of them address them off
@@ -1328,7 +1316,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
                 this->coinCount = this->driver.p->coins;
             }
         }
-        KartItem_ApplyImpactImpulseAndRumble((CarObject *)this, 1, rm[0][3], rm[1][3], rm[2][3]);
+        KartItem_ApplyImpactImpulseAndRumble(this, 1, rm[0][3], rm[1][3], rm[2][3]);
         if (this->resultSePlayed == 1) {
             return 1;
         }
@@ -1489,20 +1477,20 @@ inline ItemEffectTable::ItemEffectTable(clCarObject *o) {
 C_REGION_BEGIN
 
 C_REGION_END
-#define self ((CarObject *)this)
+#define self this
 void clCarObject::PlayHitSE(KartDriver *victim, int channel) { /* 0x8004A8B8 size:0x60 KartItem_PlayHitSE_DifferentVictim */
-    if (IsAudioMutedItem(self->audio, channel) && victim != self->driver) {
-        SoundObj_PlaySE(self->audio, 0xb);
+    if (IsAudioMutedItem(self->audio.get(), channel) && victim != self->driver.get()) {
+        SoundObj_PlaySE(self->audio.get(), 0xb);
     }
 }
 #undef self
 
-#define self ((CarObject *)this)
+#define self this
 unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg) { /* 0x8004A918 size:0x510 CarObject_OnItemHit */
     int id;
     ItemEffectBus *bus;
     unsigned int i;
-    CarObject *owner;
+    clCarObject *owner;
     void *effectState;
     void *mediaReq;
     ItemSecondaryLane *sec2;
@@ -1523,11 +1511,11 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     unsigned char b;
 
     blocked = 0;
-    if (WarpAutoRun_HasZone(self->autoRun) == 1) {
+    if (WarpAutoRun_HasZone(self->autoRun.p) == 1) {
         blocked = 1;
-    } else if (ItemStateGuard_IsActive(self->stateBlock->guard.get()) == 1) {
+    } else if (ItemStateGuard_IsActive(self->stateBlock.p->guard.p) == 1) {
         blocked = 1;
-    } else if ((unsigned char)(self->effectTable->run14 > 0) == 1) {
+    } else if ((unsigned char)(self->effectTable.p->run14 > 0) == 1) {
         blocked = 1;
     } else if (self->itemHitCooldown > 0) {
         blocked = 1;
@@ -1539,11 +1527,11 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     }
     if (blocked == 1) {
         if (id == 0x6b) {
-            ItemEffectBus_ClearMask(self->driver->itemBus, 0x6bULL);
+            ItemEffectBus_ClearMask(self->driver.p->itemBus, 0x6bULL);
         }
         return 0;
     }
-    bus = self->driver->itemBus;
+    bus = self->driver.p->itemBus;
     if (!ItemEffectBus_ArmTornadoAndQuery(bus, id)) {
         if (self->drifting == 1) {
             /* class-1 recipe: explicit ==0 compare, then=0 / else=1 arm order */
@@ -1569,24 +1557,24 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     if (stats) {
         RankLog_OnHit(stats, self->kartSlot);
     }
-    switch (ItemEffect_TryStartByCategory_Wrap(self->stateBlock, id, itemObj)) {
+    switch (ItemEffect_TryStartByCategory_Wrap(self->stateBlock.p, id, itemObj)) {
     case 2:
         return 0;
     case 0:
-        tbl = self->effectTable;
+        tbl = self->effectTable.p;
         cursor = (ItemLaneCursor *)tbl;
         for (i = 0; i < 2; i++) {
             itemId = cursor->itemId;
             mediaReq = tbl->speed;
             effectState = tbl->steering;
-            owner = (CarObject *)tbl->owner;
+            owner = tbl->owner;
             if (itemId >= 0) {
-                TornadoEffect_ApplyItemVisual_Primary(owner->tornado, itemId);
-                KartItemAudio_StopSEByItemId(owner->audio, itemId);
-                ItemEffectBus_ApplyItemEventClear(owner->driver->itemBus, itemId);
+                TornadoEffect_ApplyItemVisual_Primary(owner->tornado.p, itemId);
+                KartItemAudio_StopSEByItemId(owner->audio.p, itemId);
+                ItemEffectBus_ApplyItemEventClear(owner->driver.p->itemBus, itemId);
                 EffectState_ReleaseAndClear(effectState);
                 MediaBoard_SendAndCheck(mediaReq);
-                ShadowBillboard_SetHeightOffset(owner->camera, lbl_806D26EC);
+                ShadowBillboard_SetHeightOffset(owner->camera.p, lbl_806D26EC);
                 cursor->itemId = -1;
                 cursor->itemKind = -1;
                 cursor->state8 = 0;
@@ -1601,32 +1589,32 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         tbl->runBlend20 = lbl_806D26EC;
         tbl->runBlend24 = lbl_806D26EC;
         self->hopping = 0;
-        sec = self->secondary;
+        sec = self->secondary.p;
         if (sec->itemId >= 0) {
-            TornadoEffect_ApplyItemVisual_Primary(sec->owner->tornado.get(), sec->itemId);
-            KartItemAudio_StopSEByItemId(sec->owner->audio.get(), sec->itemId);
-            ItemEffectBus_ApplyItemEventClear(sec->owner->driver->itemBus, sec->itemId);
+            TornadoEffect_ApplyItemVisual_Primary(sec->owner->tornado.p, sec->itemId);
+            KartItemAudio_StopSEByItemId(sec->owner->audio.p, sec->itemId);
+            ItemEffectBus_ApplyItemEventClear(sec->owner->driver.p->itemBus, sec->itemId);
             sec->itemId = -1;
             sec->blend = lbl_806D26EC;
         }
         ItemEffectBus_ApplyItemEventSet(bus, id, 0);
-        TornadoEffect_ApplyItemVisual_Secondary(self->tornado, id, 1);
-        KartItemAudio_PlayHitConfirmSE(self->audio, id);
+        TornadoEffect_ApplyItemVisual_Secondary(self->tornado.p, id, 1);
+        KartItemAudio_PlayHitConfirmSE(self->audio.p, id);
         if (self->coinSePending != 0) {
             if (self->kartSlot != 4) {
-                CoinSystem_RemoveCoins(self->driver, 1);
+                CoinSystem_RemoveCoins(self->driver.p, 1);
             } else {
-                drv = self->driver;
+                drv = self->driver.p;
                 t = drv->coins - 1;
                 if (t < 0) {
                     t = 0;
                 }
                 drv->coins = t;
             }
-            self->coinCount = self->driver->coins;
+            self->coinCount = self->driver.p->coins;
         }
         self->itemHitCooldown = 0x2d;
-        mv = self->movement;
+        mv = self->movement.p;
         mv->velocity.x = mv->velocity.x * lbl_806D26EC;
         mv->velocity.y = mv->velocity.y * lbl_806D26EC;
         mv->velocity.z = mv->velocity.z * lbl_806D26EC;
@@ -1640,41 +1628,41 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     default:
         break;
     }
-    switch (ItemEffect_SelectAndDispatch_Wrap(self->effectTable, id, itemObj, -1)) {
+    switch (ItemEffect_SelectAndDispatch_Wrap(self->effectTable.p, id, itemObj, -1)) {
     case 2:
         return 0;
     case 0:
         self->hopping = 0;
-        sec2 = self->secondary;
-        id2 = self->effectTable->run18;
+        sec2 = self->secondary.p;
+        id2 = self->effectTable.p->run18;
         if (sec2->itemId >= 0) {
-            TornadoEffect_ApplyItemVisual_Primary(sec2->owner->tornado.get(), sec2->itemId);
-            KartItemAudio_StopSEByItemId(sec2->owner->audio.get(), sec2->itemId);
-            ItemEffectBus_ApplyItemEventClear(sec2->owner->driver->itemBus, sec2->itemId);
+            TornadoEffect_ApplyItemVisual_Primary(sec2->owner->tornado.p, sec2->itemId);
+            KartItemAudio_StopSEByItemId(sec2->owner->audio.p, sec2->itemId);
+            ItemEffectBus_ApplyItemEventClear(sec2->owner->driver.p->itemBus, sec2->itemId);
             sec2->itemId = -1;
             sec2->blend = lbl_806D26EC;
         }
-        tbl2 = self->effectTable;
+        tbl2 = self->effectTable.p;
         if ((unsigned char)(tbl2->lanes[0].itemId >= 0) == 1) {
             arg5 = tbl2->lanes[0].state10;
         } else {
             arg5 = 0;
         }
         ItemEffectBus_ApplyItemEventSet(bus, id2, arg5);
-        TornadoEffect_ApplyItemVisual_Secondary(self->tornado, id2, 1);
-        KartItemAudio_PlayHitConfirmSE(self->audio, id2);
+        TornadoEffect_ApplyItemVisual_Secondary(self->tornado.p, id2, 1);
+        KartItemAudio_PlayHitConfirmSE(self->audio.p, id2);
         if (self->coinSePending != 0) {
             if (self->kartSlot != 4) {
-                CoinSystem_RemoveCoins(self->driver, 1);
+                CoinSystem_RemoveCoins(self->driver.p, 1);
             } else {
-                drv = self->driver;
+                drv = self->driver.p;
                 t = drv->coins - 1;
                 if (t < 0) {
                     t = 0;
                 }
                 drv->coins = t;
             }
-            self->coinCount = self->driver->coins;
+            self->coinCount = self->driver.p->coins;
         }
         return 1;
     default:
@@ -1684,9 +1672,9 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
 #undef self
 C_REGION_BEGIN
 
-int CarObject_HandleObstacleHit(CarObject *self, ObstacleHitEvent *evt) { /* 0x8004AE28 size:0x2F0 */
+int clCarObject::HandleObstacleHit(ObstacleHitEvent *evt) { /* 0x8004AE28 size:0x2F0  CarObject_HandleObstacleHit */
     unsigned int i;
-    CarObject *owner;
+    clCarObject *owner;
     void *effectState;
     void *mediaReq;
     ItemEffectBus *bus;
@@ -1701,13 +1689,13 @@ int CarObject_HandleObstacleHit(CarObject *self, ObstacleHitEvent *evt) { /* 0x8
     ObstacleHitEvent copy;
     int id;
 
-    if (WarpAutoRun_HasZone(self->autoRun) == 1) {
+    if (WarpAutoRun_HasZone(this->autoRun.p) == 1) {
         return 0;
     }
-    if (ItemStateGuard_IsActive(self->stateBlock->guard.get()) == 1) {
+    if (ItemStateGuard_IsActive(this->stateBlock.p->guard.p) == 1) {
         return 0;
     }
-    if ((unsigned char)(self->effectTable->run14 > 0) == 1) {
+    if ((unsigned char)(this->effectTable.p->run14 > 0) == 1) {
         return 0;
     }
     copy = *evt;
@@ -1718,28 +1706,28 @@ int CarObject_HandleObstacleHit(CarObject *self, ObstacleHitEvent *evt) { /* 0x8
     } else {
         return 0;
     }
-    bus = self->driver->itemBus;
+    bus = this->driver.p->itemBus;
     if (!ItemEffectBus_ArmTornadoAndQuery(bus, id)) {
         return 0;
     }
-    switch (ItemEffect_TryStartByCategory_Wrap(self->stateBlock, id, &copy)) {
+    switch (ItemEffect_TryStartByCategory_Wrap(this->stateBlock.p, id, &copy)) {
     case 2:
         return 0;
     case 0:
-        tbl = self->effectTable;
+        tbl = this->effectTable.p;
         cursor = (ItemLaneCursor *)tbl;
         for (i = 0; i < 2; i++) {
             itemId = cursor->itemId;
             mediaReq = tbl->speed;
             effectState = tbl->steering;
-            owner = (CarObject *)tbl->owner;
+            owner = tbl->owner;
             if (itemId >= 0) {
-                TornadoEffect_ApplyItemVisual_Primary(owner->tornado, itemId);
-                KartItemAudio_StopSEByItemId(owner->audio, itemId);
-                ItemEffectBus_ApplyItemEventClear(owner->driver->itemBus, itemId);
+                TornadoEffect_ApplyItemVisual_Primary(owner->tornado.p, itemId);
+                KartItemAudio_StopSEByItemId(owner->audio.p, itemId);
+                ItemEffectBus_ApplyItemEventClear(owner->driver.p->itemBus, itemId);
                 EffectState_ReleaseAndClear(effectState);
                 MediaBoard_SendAndCheck(mediaReq);
-                ShadowBillboard_SetHeightOffset(owner->camera, lbl_806D26EC);
+                ShadowBillboard_SetHeightOffset(owner->camera.p, lbl_806D26EC);
                 cursor->itemId = -1;
                 cursor->itemKind = -1;
                 cursor->state8 = 0;
@@ -1753,36 +1741,36 @@ int CarObject_HandleObstacleHit(CarObject *self, ObstacleHitEvent *evt) { /* 0x8
         tbl->run1c = 0;
         tbl->runBlend20 = lbl_806D26EC;
         tbl->runBlend24 = lbl_806D26EC;
-        self->hopping = 0;
-        tbl2 = self->effectTable;
+        this->hopping = 0;
+        tbl2 = this->effectTable.p;
         if ((unsigned char)(tbl2->lanes[0].itemId >= 0) == 1) {
             arg5 = tbl2->lanes[0].state10;
         } else {
             arg5 = 0;
         }
         ItemEffectBus_ApplyItemEventSet(bus, id, arg5);
-        TornadoEffect_ApplyItemVisual_Secondary(self->tornado, id, 1);
-        KartItemAudio_PlayHitConfirmSE(self->audio, id);
-        sec = self->secondary;
+        TornadoEffect_ApplyItemVisual_Secondary(this->tornado.p, id, 1);
+        KartItemAudio_PlayHitConfirmSE(this->audio.p, id);
+        sec = this->secondary.p;
         if (sec->itemId >= 0) {
-            TornadoEffect_ApplyItemVisual_Primary(sec->owner->tornado.get(), sec->itemId);
-            KartItemAudio_StopSEByItemId(sec->owner->audio.get(), sec->itemId);
-            ItemEffectBus_ApplyItemEventClear(sec->owner->driver->itemBus, sec->itemId);
+            TornadoEffect_ApplyItemVisual_Primary(sec->owner->tornado.p, sec->itemId);
+            KartItemAudio_StopSEByItemId(sec->owner->audio.p, sec->itemId);
+            ItemEffectBus_ApplyItemEventClear(sec->owner->driver.p->itemBus, sec->itemId);
             sec->itemId = -1;
             sec->blend = lbl_806D26EC;
         }
-        if (self->coinSePending != 0) {
-            if (self->kartSlot != 4) {
-                CoinSystem_RemoveCoins(self->driver, 1);
+        if (this->coinSePending != 0) {
+            if (this->kartSlot != 4) {
+                CoinSystem_RemoveCoins(this->driver.p, 1);
             } else {
-                drv = self->driver;
+                drv = this->driver.p;
                 t = drv->coins - 1;
                 if (t < 0) {
                     t = 0;
                 }
                 drv->coins = t;
             }
-            self->coinCount = self->driver->coins;
+            this->coinCount = this->driver.p->coins;
         }
         return 1;
     default:
@@ -1790,8 +1778,8 @@ int CarObject_HandleObstacleHit(CarObject *self, ObstacleHitEvent *evt) { /* 0x8
     }
 }
 
-void KartItem_PlaySE_0x09(CarObject *self) { /* 0x8004B118 size:0x28 */
-    SoundObj_PlaySE(self->audio, 0x9);
+void clCarObject::PlaySE09() { /* 0x8004B118 size:0x28  KartItem_PlaySE_0x09 */
+    SoundObj_PlaySE(this->audio.get(), 0x9);
 }
 
 /* The lane pointer has to be a later temp than the inlined result flag (lane r5,
@@ -1924,13 +1912,13 @@ static inline void KartItem_AddImpactClamped(KartMovement *mv, const float *v) {
 #pragma exceptions off
 static inline void KI_sub3(float *o, float x, float y, float z, const float *q) { o[0] = x - q[12]; o[1] = y - q[13]; o[2] = z - q[14]; }
 static inline float KI_len3(const float *p) { return KartItem_sqrtf(p[2] * p[2] + (p[0] * p[0] + p[1] * p[1])); }
-void KartItem_ApplyImpactImpulseAndRumble(CarObject *self, int mode, float x, float y, float z) { /* 0x8004B49C size:0x520 */
+void KartItem_ApplyImpactImpulseAndRumble(clCarObject *self, int mode, float x, float y, float z) { /* 0x8004B49C size:0x520 */
     float mtx[16];
     float d[3];
     float r[3];
     float w[3];
     float len;
-    float *t = self->movement->orientation[0];
+    float *t = self->movement.p->orientation[0];
     int i;
     for (i = 0; i < 16; i++) mtx[i] = t[i];
     {
@@ -1938,7 +1926,7 @@ void KartItem_ApplyImpactImpulseAndRumble(CarObject *self, int mode, float x, fl
         float *pd = d;
         KI_sub3(pd, x, y, z, q); len = KI_len3(pd);
     }
-    if (!EffectState_HasContent(self->steering)) {
+    if (!EffectState_HasContent(self->steering.p)) {
         float dot = d[0] * mtx[0] + d[1] * mtx[1] + d[2] * mtx[2];
         if (self->isPlayer == 1) {
             float tm;
@@ -1956,16 +1944,16 @@ void KartItem_ApplyImpactImpulseAndRumble(CarObject *self, int mode, float x, fl
         d[1] *= inv;
         d[2] *= inv;
     }
-    if (!(self->driver->itemBus->mask & 0x10000000ULL) || !(unsigned char)mode) {
+    if (!(self->driver.p->itemBus->mask & 0x10000000ULL) || !(unsigned char)mode) {
         float s = lbl_806D273C * len;
         d[0] *= s;
         d[1] *= s;
         d[2] *= s;
-        KartItem_AddImpactClamped(self->movement, d);
+        KartItem_AddImpactClamped(self->movement.p, d);
         len = lbl_806D2740 - len;
         if (len < lbl_806D26EC) len = 1.0f;
         len *= lbl_806D273C;
-    } else if (ItemBus_TestFlags((ItemEffectBus *)self->driver->itemBus, 0x10000000ULL) == 1) { /* the cast changes the code even though itemBus already has this type */
+    } else if (ItemBus_TestFlags((ItemEffectBus *)self->driver.p->itemBus, 0x10000000ULL) == 1) { /* the cast changes the code even though itemBus already has this type */
         len = lbl_806D2740 - len;
         if (len < lbl_806D26EC) len = 1.0f;
         len *= lbl_806D273C;
@@ -1978,7 +1966,7 @@ void KartItem_ApplyImpactImpulseAndRumble(CarObject *self, int mode, float x, fl
         pr[0] = d[0] * len;
         pr[1] = d[1] * len;
         pr[2] = d[2] * len;
-        { float *rp = &self->movement->positionOffset.x; rp[0] = pr[0]; rp[1] = pr[1]; rp[2] = pr[2]; }
+        { float *rp = &self->movement.p->positionOffset.x; rp[0] = pr[0]; rp[1] = pr[1]; rp[2] = pr[2]; }
         pw[0] = mtx[8];
         pw[1] = mtx[9];
         pw[2] = mtx[10];
@@ -2001,32 +1989,32 @@ void KartItem_ApplyImpactImpulseAndRumble(CarObject *self, int mode, float x, fl
         d[0] += pw[0];
         d[1] += pw[1];
         d[2] += pw[2];
-        KartItem_AddImpactClamped(self->movement, d);
+        KartItem_AddImpactClamped(self->movement.p, d);
     }
 }
 #pragma exceptions reset
 
-void KartItem_RenderPipelinedWithEffects(CarObject *self) { /* 0x8004B9BC size:0xF0 */
-    if (self->coinJumpEnabled == 0 || self->isPlayer == 0 ||
-        ShadowBillboard_IsRenderReady(self->camera) == 1) {
-        if (self->kartSlot == 4) {
-            TornadoEffect_SetSecondaryVisualState(self->tornado, 10, 0);
+void clCarObject::Render() { /* 0x8004B9BC size:0xF0  KartItem_RenderPipelinedWithEffects */
+    if (this->coinJumpEnabled == 0 || this->isPlayer == 0 ||
+        ShadowBillboard_IsRenderReady(this->camera.get()) == 1) {
+        if (this->kartSlot == 4) {
+            TornadoEffect_SetSecondaryVisualState(this->tornado.get(), 10, 0);
         }
-        KartItem_DispatchEffectRenderByState(self->tornado);
-        KartDriver_RenderTimed(self->driver, 3, 1);
-        if (self->kartType > 1) {
-            HSD_TObjSetReflectionOffset(self->postFxU, self->postFxV);
+        KartItem_DispatchEffectRenderByState(this->tornado.get());
+        KartDriver_RenderTimed(this->driver.get(), 3, 1);
+        if (this->kartType > 1) {
+            HSD_TObjSetReflectionOffset(this->postFxU, this->postFxV);
         }
-        KartDriver_RenderTimed(self->driver, 4, 1);
-        KartItem_EndRenderOverride(self->tornado);
-        if (self->kartType > 1) {
+        KartDriver_RenderTimed(this->driver.get(), 4, 1);
+        KartItem_EndRenderOverride(this->tornado.get());
+        if (this->kartType > 1) {
             HSD_TObjClearReflectionOffset();
         }
-        KartItem_FlushRenderIfReady(self->tornado);
-        KartDriver_RenderTimed(self->driver, 2, 1);
-        KartItem_FlushPendingRender(self->tornado);
+        KartItem_FlushRenderIfReady(this->tornado.get());
+        KartDriver_RenderTimed(this->driver.get(), 2, 1);
+        KartItem_FlushPendingRender(this->tornado.get());
     }
-    TornadoEffect_SubmitRender(self->tornado);
+    TornadoEffect_SubmitRender(this->tornado.get());
 }
 
 /* fakematch (hand): `e` is a local of KartItem_Tick that this inline writes through a
@@ -2051,7 +2039,7 @@ static inline void TickVecSet(float *v, float x, float y, float z) { v[0] = x; v
  * path (+8), and a block-local volatile moves the TU's constants. */
 #define VF(x) (*(volatile float *)&(x))
 #pragma exceptions off
-void KartItem_Tick(CarObject *self) { /* 0x8004BAAC size:0x874 */
+void KartItem_Tick(clCarObject *self) { /* 0x8004BAAC size:0x874 */
     struct {
         float sqD;          /* sp+0x8: sqrtf slot */
         int col2c8;         /* sp+0xc */
@@ -2090,14 +2078,14 @@ void KartItem_Tick(CarObject *self) { /* 0x8004BAAC size:0x874 */
     int mode;
     int st;
 
-    mtx = self->movement->previous[0];
+    mtx = self->movement.p->previous[0];
     if (GetCourseScene3D() != 0 && CObj_GetViewMatrix_Cached(GetCourseScene3D()) != 0) {
         float *vm;
         KartMovement *mv2;
         int i;
 
         vm = CObj_GetViewMatrix_Cached(GetCourseScene3D());
-        mv2 = self->movement;
+        mv2 = self->movement.p;
         TickVecSet(s.vel, mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
         for (i = 0; i < 16; i++) {
             s.m[i] = 0.0f;
@@ -2176,7 +2164,7 @@ void KartItem_Tick(CarObject *self) { /* 0x8004BAAC size:0x874 */
         }
     }
     if (ShadowAreaMgr_QueryPoint(g_shadowAreaMgr, mtx[12], mtx[13], mtx[14]) == 1) {
-        TornadoEffect_TriggerShadowArea(self->tornado);
+        TornadoEffect_TriggerShadowArea(self->tornado.p);
     }
     {
         float vy = 10.0f;
@@ -2192,62 +2180,62 @@ void KartItem_Tick(CarObject *self) { /* 0x8004BAAC size:0x874 */
         s.row[0] = rx;
         s.row[1] = ry;
         s.row[2] = rz;
-        TornadoEffect_SetMatrixRow0_5c(self->tornado, rx, ry, rz);
+        TornadoEffect_SetMatrixRow0_5c(self->tornado.p, rx, ry, rz);
     }
-    TornadoEffect_SetModelMatrix(self->tornado, mtx);
-    TornadoEffect_SetSteer(self->tornado, self->steerInput);
+    TornadoEffect_SetModelMatrix(self->tornado.p, mtx);
+    TornadoEffect_SetSteer(self->tornado.p, self->steerInput);
     {
         KartMovement *mv3;
 
-        mv3 = self->movement;
+        mv3 = self->movement.p;
         s.col2c4 = mv3->terrainL;
         s.col2c8 = mv3->terrainR;
         if (mv3->jumping == 0 && mv3->airborne == 0) {
             KartMovement *mv4;
 
-            if (ItemStateGuard_IsActive(self->stateBlock->guard.get()) == 0) {
-                TornadoEffect_SetTerrainTypes(self->tornado, s.col2c4, s.col2c8);
+            if (ItemStateGuard_IsActive(self->stateBlock.p->guard.p) == 0) {
+                TornadoEffect_SetTerrainTypes(self->tornado.p, s.col2c4, s.col2c8);
             }
             {
-                void *snd = self->audio;
+                void *snd = self->audio.p;
                 KartAudioChannel_PlayColorMatchSE(snd, s.col2c4, s.col2c8,
-                                                  KartMovement_CalcSpeedWithCoinBonus(self->movement, 0));
+                                                  KartMovement_CalcSpeedWithCoinBonus(self->movement.p, 0));
             }
-            if (self->movement->landed == 1) {
-                TornadoEffect_ResumeTireEffect(self->tornado, 2.3f * self->airTime);
+            if (self->movement.p->landed == 1) {
+                TornadoEffect_ResumeTireEffect(self->tornado.p, 2.3f * self->airTime);
                 if (self->isPlayer != 0) {
                     StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, -1.0f);
                 }
             }
-            mv4 = self->movement;
+            mv4 = self->movement.p;
             cond = (mv4->airborne == 1) ? 0 : mv4->yawThresholdExceeded;
             if (cond == 1) {
-                MediaBoard_PollCompletion(self->audio, 1.0f);
-                TornadoEffect_SetTireStrengthAndRate(self->tornado, 1.0f, 0.0f);
+                MediaBoard_PollCompletion(self->audio.p, 1.0f);
+                TornadoEffect_SetTireStrengthAndRate(self->tornado.p, 1.0f, 0.0f);
             } else {
-                MediaBoard_PollCompletion(self->audio, 0.0f);
-                TornadoEffect_SetTireStrengthAndRate(self->tornado, 0.0f, 1.0f);
+                MediaBoard_PollCompletion(self->audio.p, 0.0f);
+                TornadoEffect_SetTireStrengthAndRate(self->tornado.p, 0.0f, 1.0f);
             }
         } else {
-            if (ItemStateGuard_IsActive(self->stateBlock->guard.get()) == 1) {
-                TornadoEffect_SetTerrainTypes(self->tornado, 0, 0);
+            if (ItemStateGuard_IsActive(self->stateBlock.p->guard.p) == 1) {
+                TornadoEffect_SetTerrainTypes(self->tornado.p, 0, 0);
             }
-            MediaBoard_PollCompletion(self->audio, 0.0f);
-            KartAudioChannel_PlayColorMatchSE(self->audio, 0, 0, 0.0f);
-            TireEffect_ResetSpin(self->tornado, 0.0f, 0.0f);
-            TornadoEffect_SuppressTireEffect(self->tornado);
+            MediaBoard_PollCompletion(self->audio.p, 0.0f);
+            KartAudioChannel_PlayColorMatchSE(self->audio.p, 0, 0, 0.0f);
+            TireEffect_ResetSpin(self->tornado.p, 0.0f, 0.0f);
+            TornadoEffect_SuppressTireEffect(self->tornado.p);
         }
     }
-    if (self->movement->airborne == 1) {
+    if (self->movement.p->airborne == 1) {
         self->airTime += 0.016666668f;
         if (self->airTimeLimit > 0.0f && self->airTime > self->airTimeLimit) {
-            self->movement->maxFallSpeed = 80.0f;
+            self->movement.p->maxFallSpeed = 80.0f;
         }
     } else {
         self->airTime = 0.0f;
-        self->movement->maxFallSpeed = 35.0f;
+        self->movement.p->maxFallSpeed = 35.0f;
     }
-    if (KartEffectFadeTransit_IsActive(self->fade) == 0) {
+    if (KartEffectFadeTransit_IsActive(self->fade.p) == 0) {
         if (self->engineVolume > 0.78f) {
             self->engineVolume = self->engineVolume - 0.002f;
             if (self->engineVolume < 0.78f) {
@@ -2260,7 +2248,7 @@ void KartItem_Tick(CarObject *self) { /* 0x8004BAAC size:0x874 */
 
         gate = self->raceStarted;
         drift = self->engineVolume;
-        mv5 = self->movement;
+        mv5 = self->movement.p;
         if (gate == 1) {
             if (mv5->airborne == 1 && self->airTime > 0.06666667f) {
                 drift *= 1.1f;
@@ -2275,7 +2263,7 @@ void KartItem_Tick(CarObject *self) { /* 0x8004BAAC size:0x874 */
                         best = 55.555557f;
                     }
                 }
-                vol = Saturate_Double(drift * (KartMovement_CalcSpeedWithCoinBonus(self->movement, 0) / (3.6f * best)),
+                vol = Saturate_Double(drift * (KartMovement_CalcSpeedWithCoinBonus(self->movement.p, 0) / (3.6f * best)),
                                       0.0f, drift);
             } else {
                 float rr2 = mv5->progress / mv5->speedTable[mv5->speedClass].maxProgress - 0.1f;
@@ -2285,9 +2273,9 @@ void KartItem_Tick(CarObject *self) { /* 0x8004BAAC size:0x874 */
             float rr = mv5->progress / mv5->speedTable[mv5->speedClass].maxProgress;
             vol = Saturate_Double(rr * drift, 0.0f, drift);
         }
-        SoundCtrl_SetVolume(self->audio, vol);
+        SoundCtrl_SetVolume(self->audio.p, vol);
     }
-    st = self->tornado->wheelScaleChange;
+    st = self->tornado.p->wheelScaleChange;
     mode = -1;
     if (st != 0) {
         if (st == 1) {
@@ -2297,7 +2285,7 @@ void KartItem_Tick(CarObject *self) { /* 0x8004BAAC size:0x874 */
         }
     }
     b = 0;
-    if ((self->driver->itemBus->mask & 0x30ULL) == 0) {
+    if ((self->driver.p->itemBus->mask & 0x30ULL) == 0) {
         b = 0;
     } else {
         b = 1;
@@ -2306,12 +2294,12 @@ void KartItem_Tick(CarObject *self) { /* 0x8004BAAC size:0x874 */
         mode = 2;
     }
     if (mode == -1) {
-        KartAudioChannel_StopSE8a(self->audio, 1);
+        KartAudioChannel_StopSE8a(self->audio.p, 1);
     } else {
-        KartAudioChannel_PlayJumpSE(self->audio, mode);
+        KartAudioChannel_PlayJumpSE(self->audio.p, mode);
     }
-    TornadoEffect_Tick(self->tornado, self->kartSlot);
-    SoundVolumePan_Update(self->audio);
+    TornadoEffect_Tick(self->tornado.p, self->kartSlot);
+    SoundVolumePan_Update(self->audio.p);
 }
 #undef VF
 
@@ -2342,7 +2330,7 @@ static inline void PfsVecNormalize(PfsVec *v) {
         v->z *= inv;
     }
 }
-extern "C" void KartItem_PerFrameStep(CarObject *self, void *arg) { /* 0x8004C320 size:0xC44 */
+extern "C" void KartItem_PerFrameStep(clCarObject *self, void *arg) { /* 0x8004C320 size:0xC44 */
     float mtxPrev[16];          /* sp+0xa0 */
     float mtxC[16];             /* sp+0x60 */
     Vec3 v_scaled;
@@ -2366,13 +2354,13 @@ extern "C" void KartItem_PerFrameStep(CarObject *self, void *arg) { /* 0x8004C32
     float fwdSpeed;
 
     v_scaled = *(Vec3 *)KartItem_PerFrameStep_rodata_802ED9F4;
-    v_scaled.x = 0.016666668f * self->movement->velocity.x;
-    v_scaled.y = 0.016666668f * self->movement->velocity.y;
-    v_scaled.z = 0.016666668f * self->movement->velocity.z;
-    KartItem_SetVelocity(self->driver, &v_scaled);
+    v_scaled.x = 0.016666668f * self->movement.p->velocity.x;
+    v_scaled.y = 0.016666668f * self->movement.p->velocity.y;
+    v_scaled.z = 0.016666668f * self->movement.p->velocity.z;
+    KartItem_SetVelocity(self->driver.p, &v_scaled);
 
     {
-        KartMovement *mv = self->movement;
+        KartMovement *mv = self->movement.p;
         unsigned char mode;
         /* The previous matrix is its own local, written through a pointer
          * local: its stores then have an object alias and the sixteen loads
@@ -2393,13 +2381,13 @@ extern "C" void KartItem_PerFrameStep(CarObject *self, void *arg) { /* 0x8004C32
             KartMovement_SyncPrevMatrices(mv);
         }
     }
-    fwdSpeed = mtxPrev[4] * self->movement->orientation[1][0] + mtxPrev[5] * self->movement->orientation[1][1] + mtxPrev[6] * self->movement->orientation[1][2];
+    fwdSpeed = mtxPrev[4] * self->movement.p->orientation[1][0] + mtxPrev[5] * self->movement.p->orientation[1][1] + mtxPrev[6] * self->movement.p->orientation[1][2];
     if (self->rumbleCooldown > 0) {
         self->rumbleCooldown--;
     }
-    *pmA = self->movement->terrainL;
-    *pmB = self->movement->terrainR;
-    if (KartMovement_CalcSpeedWithCoinBonus(self->movement, 0) > 0.0f) {
+    *pmA = self->movement.p->terrainL;
+    *pmB = self->movement.p->terrainR;
+    if (KartMovement_CalcSpeedWithCoinBonus(self->movement.p, 0) > 0.0f) {
         if (fwdSpeed < 0.999f || *pmA == 4 || *pmB == 4) {
             if (self->rumbleCooldown <= 0) {
                 self->rumbleSign *= -1.0f;
@@ -2411,27 +2399,27 @@ extern "C" void KartItem_PerFrameStep(CarObject *self, void *arg) { /* 0x8004C32
             }
         }
     }
-    if (self->movement->landed == 1) {
+    if (self->movement.p->landed == 1) {
         if (self->hopping == 1) {
-            SoundObj_PlaySE_Direct(self->audio, 0x57);
+            SoundObj_PlaySE_Direct(self->audio.p, 0x57);
             self->drifting = 1;
             self->driftTime = 0.0f;
-            self->movement->jumpBoost = 1;
-            KartAudioChannel_SetMode(self->audio, 1);
-            TornadoEffect_SetFullTireStrength(self->tornado, 1);
-            TornadoEffect_SetTargetLean(self->tornado, (self->steerInput < 0.0f) ? 7.0f : -7.0f);
+            self->movement.p->jumpBoost = 1;
+            KartAudioChannel_SetMode(self->audio.p, 1);
+            TornadoEffect_SetFullTireStrength(self->tornado.p, 1);
+            TornadoEffect_SetTargetLean(self->tornado.p, (self->steerInput < 0.0f) ? 7.0f : -7.0f);
         } else if (IsRaceStarted() == 1) {
-            SoundObj_PlaySE_Direct(self->audio, 0x57);
+            SoundObj_PlaySE_Direct(self->audio.p, 0x57);
         }
         self->hopping = 0;
     }
-    if (self->movement->hit == 1) {
+    if (self->movement.p->hit == 1) {
         if (self->wallHitCooldown <= 0) {
-            if ((self->driver->itemBus->mask & 0x30000000ULL) == 0) {
-                CarObject_GetWallPoint(&v304, self->movement);
+            if ((self->driver.p->itemBus->mask & 0x30000000ULL) == 0) {
+                CarObject_GetWallPoint(&v304, self->movement.p);
                 *(Vec3 *)&v_pos = v304;
-                SoundObj_PlaySE(self->audio, 0x11);
-                SoundObj_PlaySE_Direct(self->audio, 0x59);
+                SoundObj_PlaySE(self->audio.p, 0x11);
+                SoundObj_PlaySE_Direct(self->audio.p, 0x59);
                 if (self->drifting != 0) {
                     if (self->driftTime >= 5.0f) {
                         if ((t = g_rankLog) == 0) {
@@ -2444,19 +2432,19 @@ extern "C" void KartItem_PerFrameStep(CarObject *self, void *arg) { /* 0x8004C32
                 }
                 self->drifting = 0;
                 self->driftTime = 0.0f;
-                self->movement->unk2D0 = 0;
-                self->movement->jumpBoost = 0;
-                TornadoEffect_SetFullTireStrength(self->tornado, 0);
-                TornadoEffect_SetTargetLean(self->tornado, 0.0f);
-                ItemEffectBus_ClearMask(self->driver->itemBus, 0x40ULL);
-                KartAudioChannel_SetMode(self->audio, 0);
-                sl = self->secondary;
+                self->movement.p->unk2D0 = 0;
+                self->movement.p->jumpBoost = 0;
+                TornadoEffect_SetFullTireStrength(self->tornado.p, 0);
+                TornadoEffect_SetTargetLean(self->tornado.p, 0.0f);
+                ItemEffectBus_ClearMask(self->driver.p->itemBus, 0x40ULL);
+                KartAudioChannel_SetMode(self->audio.p, 0);
+                sl = self->secondary.p;
                 if (sl->itemId >= 0) {
                     switch (sl->itemId) {
                     case 0x22:
-                        TornadoEffect_ApplyItemVisual_Compact(sl->owner->tornado.get(), sl->itemId, 1);
-                        KartItemAudio_PlayThrowConfirmSE(sl->owner->audio.get(), sl->itemId);
-                        ItemEffectBus_ApplyItemConfirm(sl->owner->driver->itemBus, sl->itemId);
+                        TornadoEffect_ApplyItemVisual_Compact(sl->owner->tornado.p, sl->itemId, 1);
+                        KartItemAudio_PlayThrowConfirmSE(sl->owner->audio.p, sl->itemId);
+                        ItemEffectBus_ApplyItemConfirm(sl->owner->driver.p->itemBus, sl->itemId);
                         break;
                     case 0xc: case 0xd: case 0xe: case 0xf: case 0x10: case 0x11:
                     case 0x13: case 0x14: case 0x15: case 0x16:
@@ -2472,43 +2460,43 @@ extern "C" void KartItem_PerFrameStep(CarObject *self, void *arg) { /* 0x8004C32
                     case 0xfa:
                     case 0x101:
                     case 0x107:
-                        TornadoEffect_ApplyItemVisual_Compact(sl->owner->tornado.get(), sl->itemId, 1);
-                        KartItemAudio_PlayThrowConfirmSE(sl->owner->audio.get(), sl->itemId);
-                        ItemEffectBus_ApplyItemConfirm(sl->owner->driver->itemBus, sl->itemId);
-                        ItemEffectBus_SnapshotAndClearSpawnFlags(sl->owner->driver->itemBus);
+                        TornadoEffect_ApplyItemVisual_Compact(sl->owner->tornado.p, sl->itemId, 1);
+                        KartItemAudio_PlayThrowConfirmSE(sl->owner->audio.p, sl->itemId);
+                        ItemEffectBus_ApplyItemConfirm(sl->owner->driver.p->itemBus, sl->itemId);
+                        ItemEffectBus_SnapshotAndClearSpawnFlags(sl->owner->driver.p->itemBus);
                         break;
                     }
                 }
                 if (self->coinSePending != 0) {
                     if (self->kartSlot != 4) {
-                        CoinSystem_RemoveCoins(self->driver, 1);
+                        CoinSystem_RemoveCoins(self->driver.p, 1);
                     } else {
-                        int n = self->driver->coins - 1;
+                        int n = self->driver.p->coins - 1;
                         if (n < 0) {
                             n = 0;
                         }
-                        self->driver->coins = n;
+                        self->driver.p->coins = n;
                     }
-                    self->coinCount = self->driver->coins;
+                    self->coinCount = self->driver.p->coins;
                 }
-                RaceVoice_MarkAnnounced(self->driver);
+                RaceVoice_MarkAnnounced(self->driver.p);
                 if ((t = g_rankLog) == 0) {
                     t = 0;
                 }
                 if (t != 0) {
                     RankLog_OnPlayerDefeated(t, self->kartSlot);
                 }
-                ItemEffectBus_RegisterBonkPosition(self->driver->itemBus, v_pos.x, v_pos.y, v_pos.z);
+                ItemEffectBus_RegisterBonkPosition(self->driver.p->itemBus, v_pos.x, v_pos.y, v_pos.z);
             }
             {
                 unsigned char b;
-                if ((self->driver->itemBus->mask & 0x10000000ULL) == 0) {
+                if ((self->driver.p->itemBus->mask & 0x10000000ULL) == 0) {
                     b = 0;
                 } else {
                     b = 1;
                 }
                 if (b == 1) {
-                    SoundObj_PlaySE_Direct(self->audio, 0xc6);
+                    SoundObj_PlaySE_Direct(self->audio.p, 0xc6);
                 }
             }
         }
@@ -2519,7 +2507,7 @@ extern "C" void KartItem_PerFrameStep(CarObject *self, void *arg) { /* 0x8004C32
         flag = 0;
         self->driftTime += 0.016666668f;
         {
-            KartMovement *mv2 = self->movement;
+            KartMovement *mv2 = self->movement.p;
             PfsVecSet(&v_vb, mv2->orientation[2][0], mv2->orientation[2][1], mv2->orientation[2][2]);
             if (mv2->response >= 0.2f) {
                 flag = 1;
@@ -2541,7 +2529,7 @@ extern "C" void KartItem_PerFrameStep(CarObject *self, void *arg) { /* 0x8004C32
             }
         }
         if (flag == 1) {
-            if (KartItem_Stub_Returns0(self->fade, self->driftTime) == 1) {
+            if (KartItem_Stub_Returns0(self->fade.p, self->driftTime) == 1) {
                 int t2 = (int)(12.0f * self->driftTime + 8.0f);
                 if (self->isPlayer != 0) {
                     StrPcb_StartShake(StrPcb_GetInstance(), t2, 3, -1.0f);
@@ -2559,19 +2547,19 @@ extern "C" void KartItem_PerFrameStep(CarObject *self, void *arg) { /* 0x8004C32
             }
             self->drifting = 0;
             self->driftTime = 0.0f;
-            self->movement->unk2D0 = 0;
-            self->movement->jumpBoost = 0;
-            TornadoEffect_SetFullTireStrength(self->tornado, 0);
-            TornadoEffect_SetTargetLean(self->tornado, 0.0f);
-            ItemEffectBus_ClearMask(self->driver->itemBus, 0x40ULL);
-            KartAudioChannel_SetMode(self->audio, 0);
-            sl = self->secondary;
+            self->movement.p->unk2D0 = 0;
+            self->movement.p->jumpBoost = 0;
+            TornadoEffect_SetFullTireStrength(self->tornado.p, 0);
+            TornadoEffect_SetTargetLean(self->tornado.p, 0.0f);
+            ItemEffectBus_ClearMask(self->driver.p->itemBus, 0x40ULL);
+            KartAudioChannel_SetMode(self->audio.p, 0);
+            sl = self->secondary.p;
             if (sl->itemId >= 0) {
                 switch (sl->itemId) {
                 case 0x22:
-                    TornadoEffect_ApplyItemVisual_Compact(sl->owner->tornado.get(), sl->itemId, 1);
-                    KartItemAudio_PlayThrowConfirmSE(sl->owner->audio.get(), sl->itemId);
-                    ItemEffectBus_ApplyItemConfirm(sl->owner->driver->itemBus, sl->itemId);
+                    TornadoEffect_ApplyItemVisual_Compact(sl->owner->tornado.p, sl->itemId, 1);
+                    KartItemAudio_PlayThrowConfirmSE(sl->owner->audio.p, sl->itemId);
+                    ItemEffectBus_ApplyItemConfirm(sl->owner->driver.p->itemBus, sl->itemId);
                     break;
                 case 0xc: case 0xd: case 0xe: case 0xf: case 0x10: case 0x11:
                 case 0x13: case 0x14: case 0x15: case 0x16:
@@ -2587,17 +2575,17 @@ extern "C" void KartItem_PerFrameStep(CarObject *self, void *arg) { /* 0x8004C32
                 case 0xfa:
                 case 0x101:
                 case 0x107:
-                    TornadoEffect_ApplyItemVisual_Compact(sl->owner->tornado.get(), sl->itemId, 1);
-                    KartItemAudio_PlayThrowConfirmSE(sl->owner->audio.get(), sl->itemId);
-                    ItemEffectBus_ApplyItemConfirm(sl->owner->driver->itemBus, sl->itemId);
-                    ItemEffectBus_SnapshotAndClearSpawnFlags(sl->owner->driver->itemBus);
+                    TornadoEffect_ApplyItemVisual_Compact(sl->owner->tornado.p, sl->itemId, 1);
+                    KartItemAudio_PlayThrowConfirmSE(sl->owner->audio.p, sl->itemId);
+                    ItemEffectBus_ApplyItemConfirm(sl->owner->driver.p->itemBus, sl->itemId);
+                    ItemEffectBus_SnapshotAndClearSpawnFlags(sl->owner->driver.p->itemBus);
                     break;
                 }
             }
         } else {
-            if ((self->driver->itemBus->mask & 0x40ULL) == 0) {
-                ItemEffectBus_OrMask(self->driver->itemBus, 0x40ULL);
-                SoundObj_PlaySE(self->audio, 2);
+            if ((self->driver.p->itemBus->mask & 0x40ULL) == 0) {
+                ItemEffectBus_OrMask(self->driver.p->itemBus, 0x40ULL);
+                SoundObj_PlaySE(self->audio.p, 2);
             }
         }
     }
@@ -2605,39 +2593,39 @@ extern "C" void KartItem_PerFrameStep(CarObject *self, void *arg) { /* 0x8004C32
         float px;
         float py;
         float pz;
-        pz = self->movement->orientation[3][2];
-        py = self->movement->orientation[3][1];
-        px = self->movement->orientation[3][0];
+        pz = self->movement.p->orientation[3][2];
+        py = self->movement.p->orientation[3][1];
+        px = self->movement.p->orientation[3][0];
         self->position.x = px;
         self->position.y = py;
         self->position.z = pz;
     }
-    TornadoEffect_SetSpinAngle(self->tornado, self->movement->driveWheelSpin);
-    TornadoEffect_ComposeRenderMatrix(self->tornado, self->movement->previous[0], mtxC);
+    TornadoEffect_SetSpinAngle(self->tornado.p, self->movement.p->driveWheelSpin);
+    TornadoEffect_ComposeRenderMatrix(self->tornado.p, self->movement.p->previous[0], mtxC);
     Mtx4x4_TransposeTo4x3(mtxC, self->worldMatrix);
-    drv = self->driver;
-    KartDriver_SetWheel0TranslateY(drv, -KartMovement_GetWheelDrop(self->movement, 0));
-    drv = self->driver;
-    KartDriver_SetWheel1TranslateY(drv, -KartMovement_GetWheelDrop(self->movement, 1));
-    drv = self->driver;
-    KartDriver_SetWheel2TranslateY(drv, -KartMovement_GetWheelDrop(self->movement, 2));
-    drv = self->driver;
-    KartDriver_SetWheel3TranslateY(drv, -KartMovement_GetWheelDrop(self->movement, 3));
-    drv = self->driver;
-    KartDriver_SetTirePitchAndPropeller(drv, TornadoEffect_GetSpinAngle(self->tornado));
-    drv = self->driver;
-    KartDriver_SetTireYaw(drv, TornadoEffect_GetSpinAngle(self->tornado));
+    drv = self->driver.p;
+    KartDriver_SetWheel0TranslateY(drv, -KartMovement_GetWheelDrop(self->movement.p, 0));
+    drv = self->driver.p;
+    KartDriver_SetWheel1TranslateY(drv, -KartMovement_GetWheelDrop(self->movement.p, 1));
+    drv = self->driver.p;
+    KartDriver_SetWheel2TranslateY(drv, -KartMovement_GetWheelDrop(self->movement.p, 2));
+    drv = self->driver.p;
+    KartDriver_SetWheel3TranslateY(drv, -KartMovement_GetWheelDrop(self->movement.p, 3));
+    drv = self->driver.p;
+    KartDriver_SetTirePitchAndPropeller(drv, TornadoEffect_GetSpinAngle(self->tornado.p));
+    drv = self->driver.p;
+    KartDriver_SetTireYaw(drv, TornadoEffect_GetSpinAngle(self->tornado.p));
     if (self->isPlayer == 1) {
         HSD_FObjForceLinearInterp(0);
     }
-    RenderObj_ItemStateMachine_Timed(self->driver, arg, -self->shownSteering, 0.0f);
+    RenderObj_ItemStateMachine_Timed(self->driver.p, arg, -self->shownSteering, 0.0f);
     HSD_FObjForceLinearInterp(1);
-    KartEffectFadeTransit_Tick(self->fade);
+    KartEffectFadeTransit_Tick(self->fade.p);
 }
 #pragma exceptions reset
 C_REGION_BEGIN
 
-void CarObject_UpdateCoinSpeedBonus(CarObject *self) { /* 0x8004CF64 size:0x244 */
+void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244  CarObject_UpdateCoinSpeedBonus */
     ItemEffectBus *bus;
     float outA;
     float outB;
@@ -2645,44 +2633,44 @@ void CarObject_UpdateCoinSpeedBonus(CarObject *self) { /* 0x8004CF64 size:0x244 
     float cur;
     unsigned char b;
 
-    bus = self->driver->itemBus;
-    if (self->fellOff == 1) {
+    bus = this->driver->itemBus;
+    if (this->fellOff == 1) {
         ItemEffectBus_OrMask(bus, 0x80ULL);
-        if (self->isPlayer) {
+        if (this->isPlayer) {
             StrPcb_SetForceLevel(StrPcb_GetInstance(), 0x28);
             StrPcb_SetDamperLevel(StrPcb_GetInstance(), 0x1e);
             StrPcb_SetPositionOffset(StrPcb_GetInstance(), 0);
             StrPcb_SetVibrationLevel(StrPcb_GetInstance(), 0);
         }
     }
-    self->movement->wallDamping = lbl_806D2778;
-    bonus = Saturate_Double(lbl_806D2784 * (float)self->coinCount, lbl_806D26EC, lbl_806D2788);
+    this->movement->wallDamping = lbl_806D2778;
+    bonus = Saturate_Double(lbl_806D2784 * (float)this->coinCount, lbl_806D26EC, lbl_806D2788);
     if ((int)g_gameMode == 2) {
-        KartMovement_UpdateBoostVisualBlend(self->driver, self->movement, &outA, &outB, &self->boostBlend);
+        KartMovement_UpdateBoostVisualBlend(this->driver.get(), this->movement.get(), &outA, &outB, &this->boostBlend);
         bonus += outA;
     }
-    cur = self->coinBonusSmoothed;
+    cur = this->coinBonusSmoothed;
     if (cur > bonus) {
-        self->coinBonusSmoothed = cur - lbl_806D26E8;
-        if (self->coinBonusSmoothed < bonus) {
-            self->coinBonusSmoothed = bonus;
+        this->coinBonusSmoothed = cur - lbl_806D26E8;
+        if (this->coinBonusSmoothed < bonus) {
+            this->coinBonusSmoothed = bonus;
         }
     } else {
-        self->coinBonusSmoothed = cur + lbl_806D26E8;
-        if (self->coinBonusSmoothed > bonus) {
-            self->coinBonusSmoothed = bonus;
+        this->coinBonusSmoothed = cur + lbl_806D26E8;
+        if (this->coinBonusSmoothed > bonus) {
+            this->coinBonusSmoothed = bonus;
         }
     }
-    if (self->coinBonusEnabled == 1) {
-        self->movement->coinBonus = self->coinBonusSmoothed;
+    if (this->coinBonusEnabled == 1) {
+        this->movement->coinBonus = this->coinBonusSmoothed;
     }
-    if (self->prevRank != self->driver->rank) {
-        if (self->prevRank < self->driver->rank) {
+    if (this->prevRank != this->driver->rank) {
+        if (this->prevRank < this->driver->rank) {
             ItemEffectBus_OrMask(bus, 0x80000000ULL);
         } else {
             ItemEffectBus_ClearMask(bus, 0x80000000ULL);
         }
-        self->prevRank = self->driver->rank;
+        this->prevRank = this->driver->rank;
     } else {
         ItemEffectBus_ClearMask(bus, 0x80000000ULL);
     }
@@ -2693,12 +2681,12 @@ void CarObject_UpdateCoinSpeedBonus(CarObject *self) { /* 0x8004CF64 size:0x244 
         b = 1;
     }
     if (b == 1) {
-        InputCmd_SetCooldown(self->input, 2);
+        InputCmd_SetCooldown(this->input.get(), 2);
     }
-    if (KartEffectFadeTransit_IsActive(self->fade) == 0) {
-        if (self->boosting == 1) {
+    if (KartEffectFadeTransit_IsActive(this->fade.get()) == 0) {
+        if (this->boosting == 1) {
             ItemEffectBus_ClearByTable8(bus, 0x40);
-            self->boosting = 0;
+            this->boosting = 0;
         }
     }
 }
@@ -2711,34 +2699,34 @@ static inline void CarObject_SetWarpVelocity(KartMovement *m, const Vec3c &v) {
     m->velocity.z = v.z;
 }
 
-extern "C" void CarObject_ProcessWarpAndDash(CarObject *self) { /* 0x8004D1A8 size:0x25C */
-    KartMovement *mv = self->movement;
+void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C  CarObject_ProcessWarpAndDash */
+    KartMovement *mv = this->movement.get();
     void *mgr;
     int zone;
     int dash;
 
-    if (WarpZone_CheckEntry(self->autoRun, mv->orientation[3][0], mv->orientation[3][1], mv->orientation[3][2]) == 1) {
-        WarpAutoRun_OnEnter(self->autoRun, mv->orientation[3][0], mv->orientation[3][1], mv->orientation[3][2],
-                            self->movement->yaw, self->movement->velocity.x, self->movement->velocity.y,
-                            self->movement->velocity.z);
-        if (self->isPlayer == 1) {
+    if (WarpZone_CheckEntry(this->autoRun.get(), mv->orientation[3][0], mv->orientation[3][1], mv->orientation[3][2]) == 1) {
+        WarpAutoRun_OnEnter(this->autoRun.get(), mv->orientation[3][0], mv->orientation[3][1], mv->orientation[3][2],
+                            this->movement->yaw, this->movement->velocity.x, this->movement->velocity.y,
+                            this->movement->velocity.z);
+        if (this->isPlayer == 1) {
             CameraEffect_Apply(SINGLETON_INSTANCE(g_screenEffect), 1.2f, 6);
         }
-        if (self->inWarpZone == 0 && self->isPlayer == 1) {
-            SoundObj_PlaySE(self->audio, 0x12);
-            SoundObj_PlaySE_Direct(self->audio, 0x55);
-            SoundObj_PlaySE_Direct(self->audio, 0x30);
+        if (this->inWarpZone == 0 && this->isPlayer == 1) {
+            SoundObj_PlaySE(this->audio.get(), 0x12);
+            SoundObj_PlaySE_Direct(this->audio.get(), 0x55);
+            SoundObj_PlaySE_Direct(this->audio.get(), 0x30);
         }
-        SoundCtrl_SetVolume(self->audio, 1.0f);
-        self->inWarpZone = 1;
+        SoundCtrl_SetVolume(this->audio.get(), 1.0f);
+        this->inWarpZone = 1;
     } else {
-        self->inWarpZone = 0;
+        this->inWarpZone = 0;
     }
-    dash = DashZone_ProcessAutoRun(self->autoRun, mv->orientation[3][0], mv->orientation[3][1], mv->orientation[3][2],
-                                   self->movement->yaw);
+    dash = DashZone_ProcessAutoRun(this->autoRun.get(), mv->orientation[3][0], mv->orientation[3][1], mv->orientation[3][2],
+                                   this->movement->yaw);
     if (dash == 1) {
         float vx, vy, vz, yaw;
-        KartMovement *m = self->movement;
+        KartMovement *m = this->movement.get();
         m->velocity.x = 0.0f;
         m->velocity.y = 0.0f;
         m->velocity.z = 0.0f;
@@ -2748,27 +2736,27 @@ extern "C" void CarObject_ProcessWarpAndDash(CarObject *self) { /* 0x8004D1A8 si
         m->movementOffset.x = 0.0f;
         m->movementOffset.y = 0.0f;
         m->movementOffset.z = 0.0f;
-        WarpAutoRun_GetParam(self->autoRun, &vx, &vy, &vz, &yaw);
+        WarpAutoRun_GetParam(this->autoRun.get(), &vx, &vy, &vz, &yaw);
         Vec3c vel(vx, vy, vz);
-        CarObject_SetWarpVelocity(self->movement, vel);
-        self->movement->yaw = yaw;
-        self->steerInput = 0.0f;
-        self->accelInput = 1.0f;
-        self->brakeInput = 0.0f;
-        KartBody_SetWarpTransitFlag(self->tornado, 1);
+        CarObject_SetWarpVelocity(this->movement.get(), vel);
+        this->movement->yaw = yaw;
+        this->steerInput = 0.0f;
+        this->accelInput = 1.0f;
+        this->brakeInput = 0.0f;
+        KartBody_SetWarpTransitFlag(this->tornado.get(), 1);
     } else if (dash == 2) {
-        KartBody_SetWarpTransitFlag(self->tornado, 0);
+        KartBody_SetWarpTransitFlag(this->tornado.get(), 0);
     }
-    mgr = WarpDashMgr_GetInstance(self->autoDrive);
+    mgr = WarpDashMgr_GetInstance(this->autoDrive);
     zone = WarpZone_FindContaining(mgr, mv->orientation[3][0], mv->orientation[3][1], mv->orientation[3][2]);
     if (zone != -1) {
         Vec3c pos;
         float yaw;
         WarpZone_CalcExitPosition(mgr, zone, &pos.x, &pos.y, &pos.z, &yaw, mv->orientation[3][0], mv->orientation[3][1], mv->orientation[3][2]);
-        KartMovement_SetPosition(self->movement, &pos, 1);
-        KartMovement_RotateByYaw(self->movement, yaw);
-        Camera_RotateByYaw(self->camera, yaw);
-        RenderObj_ToggleLapSegment(self->driver, -1);
+        KartMovement_SetPosition(this->movement.get(), &pos, 1);
+        KartMovement_RotateByYaw(this->movement.get(), yaw);
+        Camera_RotateByYaw(this->camera.get(), yaw);
+        RenderObj_ToggleLapSegment(this->driver.get(), -1);
     }
 }
 /* CarObject_MainUpdate: the function is C++ (the quaternion has a constructor
@@ -2916,11 +2904,11 @@ static inline void CmuRotateByAxis(CmuMtx *a, CmuMtx *b, float *t, const float *
  * which yields the same temporaries. */
 #pragma push
 #pragma always_inline on
-static inline void CmuMainBody(CarObject *self, void *arg) {
+static inline void CmuMainBody(clCarObject *self, void *arg) {
     int id;
     ItemSecondaryLane *sl2;
     int ev;
-    CarObject *obj;
+    clCarObject *obj;
     int state;
     ItemStateBlock *guard;
     ItemSecondaryLane *slot;
@@ -2928,14 +2916,14 @@ static inline void CmuMainBody(CarObject *self, void *arg) {
 
     bus = self->driver->itemBus;
     ItemEffectBus_SnapshotAndFullReset(bus);
-    CarObject_ProcessWarpAndDash(self);
+    (self)->ProcessWarp();
     if (self->coinCount < self->driver->coins) {
-        TornadoEffect_StartWarpTransit(self->tornado);
+        TornadoEffect_StartWarpTransit(self->tornado.p);
     }
     self->coinCount = self->driver->coins;
-    self->steerInput = EffectSpeed_TickAndGet(self->steering);
+    self->steerInput = EffectSpeed_TickAndGet(self->steering.p);
     self->steerInput = Saturate_Double(self->steerInput, -1.0f, 1.0f);
-    EffectSpeed_TickTimer(self->speed);
+    EffectSpeed_TickTimer(self->speed.p);
     if (self->itemHitCooldown > 0 || ItemStateGuard_IsActive(self->stateBlock->guard.p) == 1) {
         if (self->itemHitCooldown > 0) {
             self->itemHitCooldown--;
@@ -2953,7 +2941,7 @@ static inline void CmuMainBody(CarObject *self, void *arg) {
     if (self->wallHitCooldown > 0) {
         self->wallHitCooldown--;
     }
-    guard = self->stateBlock;
+    guard = self->stateBlock.p;
     if (guard->curItemId < 0) {
         state = 0;
     } else if (ItemStateGuard_PruneIfDeadAndReport(guard->guard.p) == 0) {
@@ -2961,9 +2949,9 @@ static inline void CmuMainBody(CarObject *self, void *arg) {
         {
             id = guard->curItemId;
             if (id >= 0) {
-                obj = (CarObject *)guard->owner;
-                TornadoEffect_ApplyItemVisual_Primary(obj->tornado, id);
-                KartItemAudio_StopSEByItemId(obj->audio, id);
+                obj = guard->owner;
+                TornadoEffect_ApplyItemVisual_Primary(obj->tornado.p, id);
+                KartItemAudio_StopSEByItemId(obj->audio.p, id);
                 ItemEffectBus_ApplyItemEventClear(obj->driver->itemBus, id);
                 guard->curItemId = -1;
             }
@@ -2977,29 +2965,29 @@ static inline void CmuMainBody(CarObject *self, void *arg) {
         self->steerInput = 0.0f;
         self->accelInput = 0.0f;
         self->brakeInput = 0.0f;
-        MediaBoard_PollCompletion(self->audio, 0.0f);
-        KartAudioChannel_PlayColorMatchSE(self->audio, 0, 0.0f, 0);
-        TornadoEffect_SetTerrainTypes(self->tornado, 0, 0);
-        TireEffect_ResetSpin(self->tornado, 0.0f, 0.0f);
+        MediaBoard_PollCompletion(self->audio.p, 0.0f);
+        KartAudioChannel_PlayColorMatchSE(self->audio.p, 0, 0.0f, 0);
+        TornadoEffect_SetTerrainTypes(self->tornado.p, 0, 0);
+        TireEffect_ResetSpin(self->tornado.p, 0.0f, 0.0f);
         self->itemHitCooldown = 0x2d;
         break;
     case 2: {
-        switch (ItemEffect_SelectAndDispatch_Wrap(self->effectTable, self->stateBlock->activeId, 0, self->stateBlock->activeFlag)) {
+        switch (ItemEffect_SelectAndDispatch_Wrap(self->effectTable.p, self->stateBlock->activeId, 0, self->stateBlock->activeFlag)) {
         case 0: {
             ItemEffectTable *it;
             unsigned char hasObj;
 
             self->hopping = 0;
-            it = self->effectTable;
+            it = self->effectTable.p;
             ev = it->run18;
             hasObj = it->lanes[0].itemId >= 0;
             ItemEffectBus_ApplyItemEventSet(bus, ev, (hasObj == 1) ? it->lanes[0].state10 : 0);
-            TornadoEffect_ApplyItemVisual_Secondary(self->tornado, ev, 1);
-            KartItemAudio_PlayHitConfirmSE(self->audio, ev);
-            sl2 = self->secondary;
+            TornadoEffect_ApplyItemVisual_Secondary(self->tornado.p, ev, 1);
+            KartItemAudio_PlayHitConfirmSE(self->audio.p, ev);
+            sl2 = self->secondary.p;
             if (sl2->itemId >= 0) {
-                TornadoEffect_ApplyItemVisual_Primary(sl2->owner->tornado.get(), sl2->itemId);
-                KartItemAudio_StopSEByItemId(sl2->owner->audio.get(), sl2->itemId);
+                TornadoEffect_ApplyItemVisual_Primary(sl2->owner->tornado.p, sl2->itemId);
+                KartItemAudio_StopSEByItemId(sl2->owner->audio.p, sl2->itemId);
                 ItemEffectBus_ApplyItemEventClear(sl2->owner->driver->itemBus, sl2->itemId);
                 sl2->itemId = -1;
                 sl2->blend = 0.0f;
@@ -3015,7 +3003,7 @@ static inline void CmuMainBody(CarObject *self, void *arg) {
     }
     case 0: {
         float t[16]; CmuMtx b; CmuMtx a2;
-        KartMovement *mv = self->movement;
+        KartMovement *mv = self->movement.p;
         const float *row = a2.f;
         a2.f[0] = mv->previous[0][0];
         a2.f[1] = mv->previous[0][1];
@@ -3044,7 +3032,7 @@ static inline void CmuMainBody(CarObject *self, void *arg) {
             PfsVecNormalize(&axis);
             CmuRotateByAxis(&a2, &b, t, row, &axis);
 
-            KartMovement_SetRotation(self->movement, a2.f);
+            KartMovement_SetRotation(self->movement.p, a2.f);
 
         }
         break;
@@ -3053,30 +3041,30 @@ static inline void CmuMainBody(CarObject *self, void *arg) {
         ((void (*)(const char *, ...))DebugPrintf)((const char *)"clCarObject::clBodyDamageEffector result is error\n");
         break;
     }
-    KartItem_TickActiveEffectsTwoLane(self->effectTable);
+    KartItem_TickActiveEffectsTwoLane(self->effectTable.p);
     {
-        slot = self->secondary;
+        slot = self->secondary.p;
         CmuSlotTick(slot);
     }
-    CarObject_UpdateCoinSpeedBonus(self);
-    InputCmd_PushSample(self->input, 0, self->steerInput, self->accelInput, self->brakeInput);
-    InputCmd_TickAndDetectAndClear(self->input);
+    (self)->UpdateCoinBonus();
+    InputCmd_PushSample(self->input.p, 0, self->steerInput, self->accelInput, self->brakeInput);
+    InputCmd_TickAndDetectAndClear(self->input.p);
     if (self->raceStarted == 1) {
-        if (InputCmd_GetDetectedFlag(self->input) == 1) {
+        if (InputCmd_GetDetectedFlag(self->input.p) == 1) {
             if ((self->driver->itemBus->mask & 0x0000000000800000ULL) == 0) {
-                SoundObj_PlaySE(self->audio, 1);
-                if (KartMovement_TryJump(self->movement, 1.0f) != 0) {
+                SoundObj_PlaySE(self->audio.p, 1);
+                if (KartMovement_TryJump(self->movement.p, 1.0f) != 0) {
                     void *t = SINGLETON_INSTANCE(g_rankLog); /* title stats singleton */
                     if (t != 0) {
                         TitleStats_IncTotalRaces(t, self->kartSlot);
                     }
-                    SoundObj_PlaySE_Direct(self->audio, 0x56);
-                    SetAnimSpin(self->driver);
-                    TornadoEffect_SuppressTireEffect(self->tornado);
+                    SoundObj_PlaySE_Direct(self->audio.p, 0x56);
+                    SetAnimSpin(self->driver.p);
+                    TornadoEffect_SuppressTireEffect(self->tornado.p);
                     self->hopping = 1;
                 }
             } else if (self->isPlayer != 0) {
-                SoundObj_PlaySE_Direct(self->audio, 0x9e);
+                SoundObj_PlaySE_Direct(self->audio.p, 0x9e);
             }
         }
     }
@@ -3090,7 +3078,7 @@ static inline void CmuMainBody(CarObject *self, void *arg) {
     }
     ItemEffectBus_TickTornadoCooldown(bus);
 }
-extern "C" void CarObject_MainUpdate(CarObject *self, void *arg) { /* 0x8004D404 size:0xAC8 */
+extern "C" void CarObject_MainUpdate(clCarObject *self, void *arg) { /* 0x8004D404 size:0xAC8 */
     CmuMainBody(self, arg);
 }
 #pragma pop
@@ -3113,7 +3101,7 @@ void CarObject_FrameUpdate(CarObject *self, void *arg) { /* 0x8004DECC size:0x11
 
     tm.id = 0x28;
     tm.start = OSGetTick();
-    CarObject_MainUpdate((struct CarObject *)self, arg);
+    CarObject_MainUpdate((struct clCarObject *)self, arg);
     t = g_rankLog;
     if (t != g_rankLog) {
     } else if (t == 0) {
@@ -3140,70 +3128,70 @@ C_REGION_END
 #pragma cplusplus on
 #pragma exceptions reset
 
-void CarObject_ApplyInput_AI(CarObject *self, unsigned char active, float in1, float in2, float in3, float in4) { /* 0x8004DFE0 size:0x174 */
-    self->shownSteering = in1;
-    self->steerInput = in1;
-    self->accelInput = in3;
-    self->brakeInput = in4;
-    if (self->raceStarted != 1) {
+void clCarObject::ApplyInputAI(unsigned char active, float in1, float in2, float in3, float in4) { /* 0x8004DFE0 size:0x174  CarObject_ApplyInput_AI */
+    this->shownSteering = in1;
+    this->steerInput = in1;
+    this->accelInput = in3;
+    this->brakeInput = in4;
+    if (this->raceStarted != 1) {
         if (g_lakituDropStarted == 1) {
-            self->startFrames++;
+            this->startFrames++;
         }
-        if (self->startFrames % 15 == 0) {
-            self->progressSnap = self->movement->progress;
-            self->rocketStart = 0;
+        if (this->startFrames % 15 == 0) {
+            this->progressSnap = this->movement->progress;
+            this->rocketStart = 0;
         }
-        if (self->startFrames > 0xf0 && self->startFrames < 0x14a) {
-            if (self->movement->progress - self->progressSnap > lbl_806D26EC) {
-                self->rocketStart = 1;
+        if (this->startFrames > 0xf0 && this->startFrames < 0x14a) {
+            if (this->movement->progress - this->progressSnap > lbl_806D26EC) {
+                this->rocketStart = 1;
             }
         }
-        if (self->raceStarted == 0 && active == 1) {
-            if (self->rocketStart == 1) {
-                KartMovement_SetTravelProgress(self->movement, lbl_806D27D8);
-                SpeedBoost_Apply(self->fade, 4, lbl_806D26FC);
-                SoundObj_PlaySE(self->audio, 6);
-                SoundObj_PlaySE_Direct(self->audio, 0x54);
+        if (this->raceStarted == 0 && active == 1) {
+            if (this->rocketStart == 1) {
+                KartMovement_SetTravelProgress(this->movement.get(), lbl_806D27D8);
+                SpeedBoost_Apply(this->fade.get(), 4, lbl_806D26FC);
+                SoundObj_PlaySE(this->audio.get(), 6);
+                SoundObj_PlaySE_Direct(this->audio.get(), 0x54);
             } else {
-                KartMovement_SetTravelProgress(self->movement, lbl_806D26EC);
+                KartMovement_SetTravelProgress(this->movement.get(), lbl_806D26EC);
             }
-            TireEffect_ResetSpin(self->tornado, lbl_806D26EC, lbl_806D26EC);
+            TireEffect_ResetSpin(this->tornado.get(), lbl_806D26EC, lbl_806D26EC);
         }
-        self->raceStarted = active;
+        this->raceStarted = active;
     }
-    self->shownSteering = in2;
+    this->shownSteering = in2;
 }
 
-void CarObject_ApplyInput(CarObject *self, float in1, float in2, float in3, unsigned char active) { /* 0x8004E154 size:0x15C */
-    self->shownSteering = in1;
-    self->steerInput = in1;
-    self->accelInput = in2;
-    self->brakeInput = in3;
-    if (self->raceStarted != 1) {
+void clCarObject::ApplyInput(float in1, float in2, float in3, unsigned char active) { /* 0x8004E154 size:0x15C  CarObject_ApplyInput */
+    this->shownSteering = in1;
+    this->steerInput = in1;
+    this->accelInput = in2;
+    this->brakeInput = in3;
+    if (this->raceStarted != 1) {
         if (g_lakituDropStarted == 1) {
-            self->startFrames++;
+            this->startFrames++;
         }
-        if (self->startFrames % 15 == 0) {
-            self->progressSnap = self->movement->progress;
-            self->rocketStart = 0;
+        if (this->startFrames % 15 == 0) {
+            this->progressSnap = this->movement->progress;
+            this->rocketStart = 0;
         }
-        if (self->startFrames > 0xf0 && self->startFrames < 0x14a) {
-            if (self->movement->progress - self->progressSnap > lbl_806D26EC) {
-                self->rocketStart = 1;
+        if (this->startFrames > 0xf0 && this->startFrames < 0x14a) {
+            if (this->movement->progress - this->progressSnap > lbl_806D26EC) {
+                this->rocketStart = 1;
             }
         }
-        if (self->raceStarted == 0 && active == 1) {
-            if (self->rocketStart == 1) {
-                KartMovement_SetTravelProgress(self->movement, lbl_806D27D8);
-                SpeedBoost_Apply(self->fade, 4, lbl_806D26FC);
-                SoundObj_PlaySE(self->audio, 6);
-                SoundObj_PlaySE_Direct(self->audio, 0x54);
+        if (this->raceStarted == 0 && active == 1) {
+            if (this->rocketStart == 1) {
+                KartMovement_SetTravelProgress(this->movement.get(), lbl_806D27D8);
+                SpeedBoost_Apply(this->fade.get(), 4, lbl_806D26FC);
+                SoundObj_PlaySE(this->audio.get(), 6);
+                SoundObj_PlaySE_Direct(this->audio.get(), 0x54);
             } else {
-                KartMovement_SetTravelProgress(self->movement, lbl_806D26EC);
+                KartMovement_SetTravelProgress(this->movement.get(), lbl_806D26EC);
             }
-            TireEffect_ResetSpin(self->tornado, lbl_806D26EC, lbl_806D26EC);
+            TireEffect_ResetSpin(this->tornado.get(), lbl_806D26EC, lbl_806D26EC);
         }
-        self->raceStarted = active;
+        this->raceStarted = active;
     }
 }
 
@@ -3313,7 +3301,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
     }
     {
         ScopedTimer timer(0x28);
-        CarObject_MainUpdate((struct CarObject *)this, 0);
+        CarObject_MainUpdate(this, 0);
         void *tracker = g_rankLog == 0 ? (void *)0 : g_rankLog;
         if (tracker) {
             TitleTracker_Empty_PreFinalizeHook((unsigned int)tracker, kartSlot);
@@ -3358,7 +3346,7 @@ C_REGION_END
 #include "game/types/clShadow.h"
 extern "C" clShadow *g_raceCamera; /* the race's course shadow (clCSSceneAttract.cpp sets it) */
 C_REGION_BEGIN
-void KartItem_UpdateShadowBillboardAndViewport(CarObject *self, int arg2, int arg3) { /* 0x8004EDD4 size:0x204 */
+void clCarObject::UpdateCamera(int arg2, int arg3) { /* 0x8004EDD4 size:0x204  KartItem_UpdateShadowBillboardAndViewport */
     KartMovement *mv;
     ItemEffectBus *bus;
     void *bb;
@@ -3367,13 +3355,13 @@ void KartItem_UpdateShadowBillboardAndViewport(CarObject *self, int arg2, int ar
     float sel;
     unsigned char b;
 
-    if (ItemStateGuard_IsActive(self->stateBlock->guard.get()) == 1) {
-        ShadowBillboard_StepSimple(self->camera, arg2, arg3);
+    if (ItemStateGuard_IsActive(this->stateBlock->guard.get()) == 1) {
+        ShadowBillboard_StepSimple(this->camera.get(), arg2, arg3);
     } else {
-        mv = self->movement;
+        mv = this->movement.get();
         keySpeed = KartItem_CalcKeySpeedFromTable(mv);
         ratio = Saturate_Double(KartMovement_CalcSpeedWithCoinBonus(mv, 0) / (lbl_806D2770 * keySpeed), lbl_806D26EC, lbl_806D26FC);
-        bus = self->driver->itemBus;
+        bus = this->driver->itemBus;
         /* fakematch (volatile): the volatile read defeats the CSE of the 0.0f load.
          * natural: sel = 0.0f; */
         sel = *(volatile const float *)&lbl_806D26EC;
@@ -3385,12 +3373,12 @@ void KartItem_UpdateShadowBillboardAndViewport(CarObject *self, int arg2, int ar
         if (b == 1) {
             sel = lbl_806D2708;
         }
-        bb = self->camera;
-        ShadowBillboard_SetTargetSaturation(bb, Saturate_Double(sel + (float)self->coinCount / lbl_806D27B0, lbl_806D26EC, ratio + sel));
-        ShadowBillboard_Tick(self->camera, arg2, arg3);
+        bb = this->camera.get();
+        ShadowBillboard_SetTargetSaturation(bb, Saturate_Double(sel + (float)this->coinCount / lbl_806D27B0, lbl_806D26EC, ratio + sel));
+        ShadowBillboard_Tick(this->camera.get(), arg2, arg3);
         g_raceCamera->SetViewport(
-            self->movement->orientation[3][0], self->movement->orientation[3][1], self->movement->orientation[3][2],
-            self->movement->orientation[2][0], self->movement->orientation[2][1], self->movement->orientation[2][2]);
+            this->movement->orientation[3][0], this->movement->orientation[3][1], this->movement->orientation[3][2],
+            this->movement->orientation[2][0], this->movement->orientation[2][1], this->movement->orientation[2][2]);
     }
 }
 
@@ -3414,7 +3402,7 @@ float clCarObject::GetSpeedRatio() { /* 0x8004EFFC size:0x44 CarObject_CalcSpeed
     return ratio;
 }
 
-static inline float KartItem_CalcMaxSpeedWithBonus_inl(CarObject *self) {
+static inline float KartItem_CalcMaxSpeedWithBonus_inl(clCarObject *self) {
     SpeedTable *e;
     int off;
     KartMovement *mv;
@@ -3422,7 +3410,7 @@ static inline float KartItem_CalcMaxSpeedWithBonus_inl(CarObject *self) {
     float keySpeed;
     float max;
 
-    mv = self->movement;
+    mv = self->movement.p;
     keySpeed = lbl_806D26EC;
     for (i = 0, off = i; i < (e = &mv->speedTable[mv->speedClass])->count; off += 8, i++) {
         if ((float)__fabs(*(const float *)((const char *)e->pts + off) - e->maxProgress) < lbl_806D26FC) {
@@ -3441,7 +3429,7 @@ static inline float KartItem_CalcMaxSpeedWithBonus_inl(CarObject *self) {
 }
 
 /* Stays a free function: as a member the loop gets other registers. */
-float KartItem_GetMaxSpeedWithBonus(CarObject *self) { /* 0x8004F040 size:0xB8 */
+float KartItem_GetMaxSpeedWithBonus(clCarObject *self) { /* 0x8004F040 size:0xB8 */
     return KartItem_CalcMaxSpeedWithBonus_inl(self);
 }
 
@@ -3471,7 +3459,7 @@ unsigned char clCarObject::IsInWarpZone() { /* 0x8004F144 size:0x8 CarObject_IsI
     return inWarpZone;
 }
 
-unsigned char CarObject_GetDrift(CarObject *__restrict self, float *__restrict outTime) { /* 0x8004F14C size:0x10 */
+unsigned char CarObject_GetDrift(clCarObject *__restrict self, float *__restrict outTime) { /* 0x8004F14C size:0x10 */
     *outTime = self->driftTime;
     return self->drifting;
 }
@@ -3522,9 +3510,9 @@ void clCarObject::SetWheelForce(float value) { /* 0x8004F2E8 size:0x58 KartItem_
     }
 }
 
-int KartItem_CancelActiveEffect(CarObject *self) { /* 0x8004F340 size:0x110 */
+int clCarObject::CancelEffects() { /* 0x8004F340 size:0x110  KartItem_CancelActiveEffect */
     unsigned int i;
-    CarObject *owner;
+    clCarObject *owner;
     void *effectState;
     void *mediaReq;
     ItemEffectTable *tbl;
@@ -3532,23 +3520,23 @@ int KartItem_CancelActiveEffect(CarObject *self) { /* 0x8004F340 size:0x110 */
     int itemId;
     ItemStateBlock *q;
 
-    q = self->stateBlock;
+    q = this->stateBlock.p;
     q->activeId = -1;
     q->activeFlag = i = 0;
-    tbl = self->effectTable;
+    tbl = this->effectTable.p;
     cursor = (ItemLaneCursor *)tbl;
     for (; i < 2; i++) {
         itemId = cursor->itemId;
         mediaReq = tbl->speed;
         effectState = tbl->steering;
-        owner = (CarObject *)tbl->owner;
+        owner = tbl->owner;
         if (itemId >= 0) {
-            TornadoEffect_ApplyItemVisual_Primary(owner->tornado, itemId);
-            KartItemAudio_StopSEByItemId(owner->audio, itemId);
-            ItemEffectBus_ApplyItemEventClear(owner->driver->itemBus, itemId);
+            TornadoEffect_ApplyItemVisual_Primary(owner->tornado.p, itemId);
+            KartItemAudio_StopSEByItemId(owner->audio.p, itemId);
+            ItemEffectBus_ApplyItemEventClear(owner->driver.p->itemBus, itemId);
             EffectState_ReleaseAndClear(effectState);
             MediaBoard_SendAndCheck(mediaReq);
-            ShadowBillboard_SetHeightOffset(owner->camera, lbl_806D26EC);
+            ShadowBillboard_SetHeightOffset(owner->camera.p, lbl_806D26EC);
             cursor->itemId = -1;
             cursor->itemKind = -1;
             cursor->state8 = 0;
@@ -3562,20 +3550,20 @@ int KartItem_CancelActiveEffect(CarObject *self) { /* 0x8004F340 size:0x110 */
     tbl->run1c = 0;
     tbl->runBlend20 = lbl_806D26EC;
     tbl->runBlend24 = lbl_806D26EC;
-    ItemEffectBus_ClearMask(self->driver->itemBus, 0xFFFFFFFFFFFFFFFFULL);
-    SoundObj_PlaySE_Direct(self->audio, 0x64);
+    ItemEffectBus_ClearMask(this->driver.p->itemBus, 0xFFFFFFFFFFFFFFFFULL);
+    SoundObj_PlaySE_Direct(this->audio.p, 0x64);
     return 1;
 }
 
-unsigned char CarObject_ApplyDriftBoost(CarObject *self, int id, float amount) { /* 0x8004F450 size:0xA4 */
-    if (ItemStateGuard_IsActive(self->stateBlock->guard.get()) == 1) {
+unsigned char clCarObject::ApplyBoost(int id, float amount) { /* 0x8004F450 size:0xA4  CarObject_ApplyDriftBoost */
+    if (ItemStateGuard_IsActive(this->stateBlock->guard.get()) == 1) {
         return 0;
     }
-    SoundObj_PlaySE(self->audio, 0x5);
-    SoundObj_PlaySE_Direct(self->audio, 0x55);
-    SpeedBoost_Apply(self->fade, id, amount);
-    self->boosting = 1;
-    self->engineVolume = lbl_806D26F4;
+    SoundObj_PlaySE(this->audio.get(), 0x5);
+    SoundObj_PlaySE_Direct(this->audio.get(), 0x55);
+    SpeedBoost_Apply(this->fade.get(), id, amount);
+    this->boosting = 1;
+    this->engineVolume = lbl_806D26F4;
     return 1;
 }
 
@@ -3590,9 +3578,9 @@ void clCarObject::SetSpeedScale(float v) { /* 0x8004F500 size:0xC KartMovement_S
 /* fakematch (volatile): the volatile z read pins the target z,y,x load order;
  * the volatile spill retains the original dead stack stores.
  * natural: *out = mv->velocity through a local Vec3 copy. */
-void KartItem_GetCarVelocityVec3(CarObject *self, Vec3 *out) { /* 0x8004F50C size:0x34 */
+void clCarObject::GetVelocity(Vec3 *out) { /* 0x8004F50C size:0x34  KartItem_GetCarVelocityVec3 */
     volatile Vec3 spill;
-    KartMovement *mv = self->movement;
+    KartMovement *mv = this->movement.get();
     float x;
     float y;
     float z;
@@ -3659,9 +3647,9 @@ void clCarObject::SetRotation(float *m) const { /* 0x8004F68C size:0x24 CarObjec
     KartMovement_SetRotation(movement.get(), m);
 }
 
-void KartItem_OnFallOffOrDeath(CarObject *self) { /* 0x8004F6B0 size:0x1A8 */
+void clCarObject::OnFallOff() { /* 0x8004F6B0 size:0x1A8  KartItem_OnFallOffOrDeath */
     unsigned int i;
-    CarObject *owner;
+    clCarObject *owner;
     void *effectState;
     void *mediaReq;
     ItemEffectTable *tbl;
@@ -3670,24 +3658,24 @@ void KartItem_OnFallOffOrDeath(CarObject *self) { /* 0x8004F6B0 size:0x1A8 */
     int itemId;
     ItemStateBlock *q;
 
-    self->fellOff = 1;
-    q = self->stateBlock;
+    this->fellOff = 1;
+    q = this->stateBlock.p;
     q->activeId = -1;
     q->activeFlag = i = 0;
-    tbl = self->effectTable;
+    tbl = this->effectTable.p;
     cursor = (ItemLaneCursor *)tbl;
     for (; i < 2; i++) {
         itemId = cursor->itemId;
         mediaReq = tbl->speed;
         effectState = tbl->steering;
-        owner = (CarObject *)tbl->owner;
+        owner = tbl->owner;
         if (itemId >= 0) {
-            TornadoEffect_ApplyItemVisual_Primary(owner->tornado, itemId);
-            KartItemAudio_StopSEByItemId(owner->audio, itemId);
-            ItemEffectBus_ApplyItemEventClear(owner->driver->itemBus, itemId);
+            TornadoEffect_ApplyItemVisual_Primary(owner->tornado.p, itemId);
+            KartItemAudio_StopSEByItemId(owner->audio.p, itemId);
+            ItemEffectBus_ApplyItemEventClear(owner->driver.p->itemBus, itemId);
             EffectState_ReleaseAndClear(effectState);
             MediaBoard_SendAndCheck(mediaReq);
-            ShadowBillboard_SetHeightOffset(owner->camera, lbl_806D26EC);
+            ShadowBillboard_SetHeightOffset(owner->camera.p, lbl_806D26EC);
             cursor->itemId = -1;
             cursor->itemKind = -1;
             cursor->state8 = 0;
@@ -3701,17 +3689,17 @@ void KartItem_OnFallOffOrDeath(CarObject *self) { /* 0x8004F6B0 size:0x1A8 */
     tbl->run1c = 0;
     tbl->runBlend20 = lbl_806D26EC;
     tbl->runBlend24 = lbl_806D26EC;
-    sec = self->secondary;
+    sec = this->secondary.p;
     if (sec->itemId >= 0) {
-        TornadoEffect_ApplyItemVisual_Primary(sec->owner->tornado.get(), sec->itemId);
-        KartItemAudio_StopSEByItemId(sec->owner->audio.get(), sec->itemId);
-        ItemEffectBus_ApplyItemEventClear(sec->owner->driver->itemBus, sec->itemId);
+        TornadoEffect_ApplyItemVisual_Primary(sec->owner->tornado.p, sec->itemId);
+        KartItemAudio_StopSEByItemId(sec->owner->audio.p, sec->itemId);
+        ItemEffectBus_ApplyItemEventClear(sec->owner->driver.p->itemBus, sec->itemId);
         sec->itemId = -1;
         sec->blend = lbl_806D26EC;
     }
-    ItemEffectBus_ClearMask(self->driver->itemBus, 0xFFFFFFFFFFFFFFFFULL);
-    ItemEffectBus_OrMask(self->driver->itemBus, 0x80ULL);
-    if (self->isPlayer) {
+    ItemEffectBus_ClearMask(this->driver.p->itemBus, 0xFFFFFFFFFFFFFFFFULL);
+    ItemEffectBus_OrMask(this->driver.p->itemBus, 0x80ULL);
+    if (this->isPlayer) {
         StrPcb_SetForceLevel(StrPcb_GetInstance(), 0x28);
         StrPcb_SetDamperLevel(StrPcb_GetInstance(), 0x1e);
         StrPcb_SetPositionOffset(StrPcb_GetInstance(), 0);
@@ -3727,33 +3715,33 @@ void KartItem_OnFallOffOrDeath(CarObject *self) { /* 0x8004F6B0 size:0x1A8 */
  * from all three case groups; that gives 172 register-only diff lines.
  * See docs/regalloc_patterns.md (wrapper level puts the inline's `self`
  * temps ahead of every body local). */
-static inline int HIE_CancelBodyA(CarObject *self) {
+static inline int HIE_CancelBodyA(clCarObject *self) {
     int itemId;
     ItemLaneCursor *cursor;
     void *mediaReq;
     void *effectState;
-    CarObject *owner;
+    clCarObject *owner;
     unsigned int i;
     ItemEffectTable *tbl;
     ItemStateBlock *q;
 
-    q = self->stateBlock;
+    q = self->stateBlock.p;
     q->activeId = -1;
     q->activeFlag = i = 0;
-    tbl = self->effectTable;
+    tbl = self->effectTable.p;
     cursor = (ItemLaneCursor *)tbl;
     for (; i < 2; i++) {
         itemId = cursor->itemId;
         mediaReq = tbl->speed;
         effectState = tbl->steering;
-        owner = (CarObject *)tbl->owner;
+        owner = tbl->owner;
         if (itemId >= 0) {
-            TornadoEffect_ApplyItemVisual_Primary(owner->tornado, itemId);
-            KartItemAudio_StopSEByItemId(owner->audio, itemId);
-            ItemEffectBus_ApplyItemEventClear(owner->driver->itemBus, itemId);
+            TornadoEffect_ApplyItemVisual_Primary(owner->tornado.p, itemId);
+            KartItemAudio_StopSEByItemId(owner->audio.p, itemId);
+            ItemEffectBus_ApplyItemEventClear(owner->driver.p->itemBus, itemId);
             EffectState_ReleaseAndClear(effectState);
             MediaBoard_SendAndCheck(mediaReq);
-            ShadowBillboard_SetHeightOffset(owner->camera, lbl_806D26EC);
+            ShadowBillboard_SetHeightOffset(owner->camera.p, lbl_806D26EC);
             cursor->itemId = -1;
             cursor->itemKind = -1;
             cursor->state8 = 0;
@@ -3767,41 +3755,41 @@ static inline int HIE_CancelBodyA(CarObject *self) {
     tbl->run1c = 0;
     tbl->runBlend20 = lbl_806D26EC;
     tbl->runBlend24 = lbl_806D26EC;
-    ItemEffectBus_ClearMask(self->driver->itemBus, 0xFFFFFFFFFFFFFFFFULL);
-    SoundObj_PlaySE_Direct(self->audio, 0x64);
+    ItemEffectBus_ClearMask(self->driver.p->itemBus, 0xFFFFFFFFFFFFFFFFULL);
+    SoundObj_PlaySE_Direct(self->audio.p, 0x64);
     return 1;
 }
 
-static inline int HIE_CancelA(CarObject *self) {
+static inline int HIE_CancelA(clCarObject *self) {
     return HIE_CancelBodyA(self);
 }
-static inline int HIE_CancelBodyB(CarObject *self) {
+static inline int HIE_CancelBodyB(clCarObject *self) {
     unsigned int i;
     ItemEffectTable *tbl;
     void *mediaReq;
     void *effectState;
-    CarObject *owner;
+    clCarObject *owner;
     ItemLaneCursor *cursor;
     int itemId;
     ItemStateBlock *q;
 
-    q = self->stateBlock;
+    q = self->stateBlock.p;
     q->activeId = -1;
     q->activeFlag = i = 0;
-    tbl = self->effectTable;
+    tbl = self->effectTable.p;
     cursor = (ItemLaneCursor *)tbl;
     for (; i < 2; i++) {
         itemId = cursor->itemId;
         mediaReq = tbl->speed;
         effectState = tbl->steering;
-        owner = (CarObject *)tbl->owner;
+        owner = tbl->owner;
         if (itemId >= 0) {
-            TornadoEffect_ApplyItemVisual_Primary(owner->tornado, itemId);
-            KartItemAudio_StopSEByItemId(owner->audio, itemId);
-            ItemEffectBus_ApplyItemEventClear(owner->driver->itemBus, itemId);
+            TornadoEffect_ApplyItemVisual_Primary(owner->tornado.p, itemId);
+            KartItemAudio_StopSEByItemId(owner->audio.p, itemId);
+            ItemEffectBus_ApplyItemEventClear(owner->driver.p->itemBus, itemId);
             EffectState_ReleaseAndClear(effectState);
             MediaBoard_SendAndCheck(mediaReq);
-            ShadowBillboard_SetHeightOffset(owner->camera, lbl_806D26EC);
+            ShadowBillboard_SetHeightOffset(owner->camera.p, lbl_806D26EC);
             cursor->itemId = -1;
             cursor->itemKind = -1;
             cursor->state8 = 0;
@@ -3815,41 +3803,41 @@ static inline int HIE_CancelBodyB(CarObject *self) {
     tbl->run1c = 0;
     tbl->runBlend20 = lbl_806D26EC;
     tbl->runBlend24 = lbl_806D26EC;
-    ItemEffectBus_ClearMask(self->driver->itemBus, 0xFFFFFFFFFFFFFFFFULL);
-    SoundObj_PlaySE_Direct(self->audio, 0x64);
+    ItemEffectBus_ClearMask(self->driver.p->itemBus, 0xFFFFFFFFFFFFFFFFULL);
+    SoundObj_PlaySE_Direct(self->audio.p, 0x64);
     return 1;
 }
 
-static inline int HIE_CancelB(CarObject *self) {
+static inline int HIE_CancelB(clCarObject *self) {
     return HIE_CancelBodyB(self);
 }
-static inline int HIE_CancelBodyC(CarObject *self) {
+static inline int HIE_CancelBodyC(clCarObject *self) {
     ItemEffectTable *tbl;
     unsigned int i;
     void *mediaReq;
     void *effectState;
-    CarObject *owner;
+    clCarObject *owner;
     ItemLaneCursor *cursor;
     int itemId;
     ItemStateBlock *q;
 
-    q = self->stateBlock;
+    q = self->stateBlock.p;
     q->activeId = -1;
     q->activeFlag = i = 0;
-    tbl = self->effectTable;
+    tbl = self->effectTable.p;
     cursor = (ItemLaneCursor *)tbl;
     for (; i < 2; i++) {
         itemId = cursor->itemId;
         mediaReq = tbl->speed;
         effectState = tbl->steering;
-        owner = (CarObject *)tbl->owner;
+        owner = tbl->owner;
         if (itemId >= 0) {
-            TornadoEffect_ApplyItemVisual_Primary(owner->tornado, itemId);
-            KartItemAudio_StopSEByItemId(owner->audio, itemId);
-            ItemEffectBus_ApplyItemEventClear(owner->driver->itemBus, itemId);
+            TornadoEffect_ApplyItemVisual_Primary(owner->tornado.p, itemId);
+            KartItemAudio_StopSEByItemId(owner->audio.p, itemId);
+            ItemEffectBus_ApplyItemEventClear(owner->driver.p->itemBus, itemId);
             EffectState_ReleaseAndClear(effectState);
             MediaBoard_SendAndCheck(mediaReq);
-            ShadowBillboard_SetHeightOffset(owner->camera, lbl_806D26EC);
+            ShadowBillboard_SetHeightOffset(owner->camera.p, lbl_806D26EC);
             cursor->itemId = -1;
             cursor->itemKind = -1;
             cursor->state8 = 0;
@@ -3863,12 +3851,12 @@ static inline int HIE_CancelBodyC(CarObject *self) {
     tbl->run1c = 0;
     tbl->runBlend20 = lbl_806D26EC;
     tbl->runBlend24 = lbl_806D26EC;
-    ItemEffectBus_ClearMask(self->driver->itemBus, 0xFFFFFFFFFFFFFFFFULL);
-    SoundObj_PlaySE_Direct(self->audio, 0x64);
+    ItemEffectBus_ClearMask(self->driver.p->itemBus, 0xFFFFFFFFFFFFFFFFULL);
+    SoundObj_PlaySE_Direct(self->audio.p, 0x64);
     return 1;
 }
 
-static inline int HIE_CancelC(CarObject *self) {
+static inline int HIE_CancelC(clCarObject *self) {
     return HIE_CancelBodyC(self);
 }
 static inline unsigned char HIE_IsRunKind(ItemEffectTable *tbl) {
@@ -3883,9 +3871,9 @@ static inline unsigned char HIE_IsRunKind(ItemEffectTable *tbl) {
 
 static inline void HIE_Clear(ItemSecondaryLane *self) {
     if (self->itemId >= 0) {
-        TornadoEffect_ApplyItemVisual_Primary(self->owner->tornado.get(), self->itemId);
-        KartItemAudio_StopSEByItemId(self->owner->audio.get(), self->itemId);
-        ItemEffectBus_ApplyItemEventClear(self->owner->driver->itemBus, self->itemId);
+        TornadoEffect_ApplyItemVisual_Primary(self->owner->tornado.p, self->itemId);
+        KartItemAudio_StopSEByItemId(self->owner->audio.p, self->itemId);
+        ItemEffectBus_ApplyItemEventClear(self->owner->driver.p->itemBus, self->itemId);
         self->itemId = -1;
         self->blend = lbl_806D26EC;
     }
@@ -3909,7 +3897,7 @@ int CarObject_HandleItemEffect(ItemSecondaryLane *self, int itemId) { /* 0x8004F
     if (!found) {
         return 0;
     }
-    if (ItemStateGuard_IsActive(self->owner->stateBlock->guard.get()) == 1) {
+    if (ItemStateGuard_IsActive(self->owner->stateBlock.p->guard.p) == 1) {
         return 1;
     }
     found2 = 0;
@@ -3921,7 +3909,7 @@ int CarObject_HandleItemEffect(ItemSecondaryLane *self, int itemId) { /* 0x8004F
         }
         p++;
     }
-    if (HIE_IsRunKind(self->owner->effectTable.get()) == 1 && !found2) {
+    if (HIE_IsRunKind(self->owner->effectTable.p) == 1 && !found2) {
         return 1;
     }
     ok = 1;
@@ -3931,23 +3919,23 @@ int CarObject_HandleItemEffect(ItemSecondaryLane *self, int itemId) { /* 0x8004F
     self->blend = lbl_806D26EC;
     switch (itemId) {
     case 0x17:
-        ok = CarObject_ApplyDriftBoost((CarObject *)self->owner, 5, lbl_806D26F0);
+        ok = (self->owner)->ApplyBoost(5, lbl_806D26F0);
         break;
     case 0x24: case 0x15: case 0x1F: case 0x1E: case 0x20: case 0x16: case 0x10: case 0x0E: case 0x28:
         self->blend = *(float *)&lbl_806D26F8;
-        ok = HIE_CancelA((CarObject *)self->owner);
+        ok = HIE_CancelA(self->owner);
         break;
     case 0x26: case 0x25: case 0x0C: case 0x14: case 0x0D: case 0x11: case 0x18: case 0x13: case 0x27: case 0x0F: case 0x8B: case 0x91:
         self->blend = lbl_806D2700;
-        ok = HIE_CancelB((CarObject *)self->owner);
+        ok = HIE_CancelB(self->owner);
         break;
     case 0x19:
         self->blend = lbl_806D2704;
-        self->owner->movement->scale = lbl_806D2708;
+        self->owner->movement.p->scale = lbl_806D2708;
         break;
     case 0x141:
-        HIE_CancelC((CarObject *)self->owner);
-        ok = CarObject_ApplyDriftBoost((CarObject *)self->owner, 6, lbl_806D26F0);
+        HIE_CancelC(self->owner);
+        ok = (self->owner)->ApplyBoost(6, lbl_806D26F0);
         break;
     case 0x1B:
         self->blend = lbl_806D2704;
@@ -3956,7 +3944,7 @@ int CarObject_HandleItemEffect(ItemSecondaryLane *self, int itemId) { /* 0x8004F
         self->blend = lbl_806D2704;
         break;
     case 0x142:
-        ok = CarObject_ApplyDriftBoost((CarObject *)self->owner, 6, lbl_806D26F0);
+        ok = (self->owner)->ApplyBoost(6, lbl_806D26F0);
         break;
     case 0x21:
         self->blend = *(float *)&lbl_806D270C;
@@ -3998,9 +3986,9 @@ int CarObject_HandleItemEffect(ItemSecondaryLane *self, int itemId) { /* 0x8004F
         return 1;
     }
     self->itemId = itemId;
-    TornadoEffect_ApplyItemVisual_Compact(self->owner->tornado.get(), self->itemId, 1);
-    KartItemAudio_PlayThrowConfirmSE(self->owner->audio.get(), self->itemId);
-    ItemEffectBus_ApplyItemConfirm(self->owner->driver->itemBus, self->itemId);
+    TornadoEffect_ApplyItemVisual_Compact(self->owner->tornado.p, self->itemId, 1);
+    KartItemAudio_PlayThrowConfirmSE(self->owner->audio.p, self->itemId);
+    ItemEffectBus_ApplyItemConfirm(self->owner->driver.p->itemBus, self->itemId);
     return 2;
 }
 
@@ -4058,7 +4046,7 @@ extern "C" int ItemEffect_SelectAndDispatch(ItemEffectTable *self, int itemId, v
     int id = FindIgnored(sel);
     if (id != -1) {
         struct { char pad0[8]; int id; char pad_c[0x94]; Vec3 pos; char rest[0x1f0 - 0xac]; } msg;
-        CarObject *o = (CarObject *)self->owner;
+        clCarObject *o = self->owner;
         float *pos = o->movement->orientation[3];
         msg.id = id;
         msg.pos.x = pos[0];
@@ -4077,12 +4065,12 @@ int ItemEffect_GenericHandler(ItemEffectTable *self, int itemId, void *itemObj, 
     if (ItemStateGuard_IsActive(self->owner->stateBlock->guard.get()) == 0 &&
         self->run14 <= 0 && itemId == 0x17) {
         self = (ItemEffectTable *)self->owner;
-        if (ItemStateGuard_IsActive(((CarObject *)self)->stateBlock->guard.get()) != 1) {
-            SoundObj_PlaySE(((CarObject *)self)->audio, 5);
-            SoundObj_PlaySE_Direct(((CarObject *)self)->audio, 0x55);
-            SpeedBoost_Apply(((CarObject *)self)->fade, 5, lbl_806D26F0);
-            ((CarObject *)self)->boosting = 1;
-            ((CarObject *)self)->engineVolume = lbl_806D26F4;
+        if (ItemStateGuard_IsActive(((clCarObject *)self)->stateBlock->guard.get()) != 1) {
+            SoundObj_PlaySE(((clCarObject *)self)->audio.get(), 5);
+            SoundObj_PlaySE_Direct(((clCarObject *)self)->audio.get(), 0x55);
+            SpeedBoost_Apply(((clCarObject *)self)->fade.get(), 5, lbl_806D26F0);
+            ((clCarObject *)self)->boosting = 1;
+            ((clCarObject *)self)->engineVolume = lbl_806D26F4;
         }
         return 2;
     }
@@ -4102,7 +4090,7 @@ int ItemEffect_GenericHandler(ItemEffectTable *self, int itemId, void *itemObj, 
 
 /* GC/2.6 (TU setting) hoists the desc->laneIdx load into the prologue. */
 int ItemEffect_OnHit(ItemEffectTable *self, const ItemEffectDesc *desc, int itemId, void *itemObj, int arg4) { /* 0x800502F0 size:0x120 */
-    CarObject *owner;
+    clCarObject *owner;
     void *effectState;
     void *mediaReq;
     int id;
@@ -4110,15 +4098,15 @@ int ItemEffect_OnHit(ItemEffectTable *self, const ItemEffectDesc *desc, int item
     mediaReq = self->speed;
     lane = &self->lanes[desc->laneIdx];
     effectState = self->steering;
-    owner = (CarObject *)self->owner;
+    owner = self->owner;
     id = lane->itemId;
     if (id >= 0) {
-        TornadoEffect_ApplyItemVisual_Primary(owner->tornado, id);
-        KartItemAudio_StopSEByItemId(owner->audio, id);
+        TornadoEffect_ApplyItemVisual_Primary(owner->tornado.get(), id);
+        KartItemAudio_StopSEByItemId(owner->audio.get(), id);
         ItemEffectBus_ApplyItemEventClear(owner->driver->itemBus, id);
         EffectState_ReleaseAndClear(effectState);
         MediaBoard_SendAndCheck(mediaReq);
-        ShadowBillboard_SetHeightOffset(owner->camera, lbl_806D26EC);
+        ShadowBillboard_SetHeightOffset(owner->camera.get(), lbl_806D26EC);
         lane->itemId = -1;
         lane->itemKind = -1;
         lane->state8 = 0;
@@ -4127,7 +4115,7 @@ int ItemEffect_OnHit(ItemEffectTable *self, const ItemEffectDesc *desc, int item
         lane->blend = lbl_806D26FC;
     }
     self->intensity10 *= lbl_806D26E4;
-    ItemEffect_Dispatch(lane, (CarObject *)self->owner, self->laneKindC, self->steering, self->speed, desc, itemId, itemObj, arg4, self->intensity10);
+    ItemEffect_Dispatch(lane, self->owner, self->laneKindC, self->steering, self->speed, desc, itemId, itemObj, arg4, self->intensity10);
     if (self->run14 < desc->priorityC) {
         self->run14 = desc->priorityC;
     }
@@ -4136,7 +4124,7 @@ int ItemEffect_OnHit(ItemEffectTable *self, const ItemEffectDesc *desc, int item
 }
 
 
-void ItemEffect_Dispatch(ItemEffectLane *lane_, CarObject *owner, unsigned char kind, void *effectState, void *mediaReq, const ItemEffectDesc *desc, int itemId, void *itemObj, int arg4, float intensity) { /* 0x80050410 size:0x53C */
+void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsigned char kind, void *effectState, void *mediaReq, const ItemEffectDesc *desc, int itemId, void *itemObj, int arg4, float intensity) { /* 0x80050410 size:0x53C */
     ItemEffectLaneRun *lane = (ItemEffectLaneRun *)lane_;
 
     lane->itemId = itemId;
@@ -4153,7 +4141,7 @@ void ItemEffect_Dispatch(ItemEffectLane *lane_, CarObject *owner, unsigned char 
             float mtx[16];
             float d[3];
             float dir[3];
-            float *t = owner->movement->orientation[0];
+            float *t = owner->movement.p->orientation[0];
             int i;
             for (i = 0; i < 16; i++) mtx[i] = t[i];
             {
@@ -4199,7 +4187,7 @@ void ItemEffect_Dispatch(ItemEffectLane *lane_, CarObject *owner, unsigned char 
         if (owner->isPlayer != 0) {
             StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, lbl_806D26E4);
         }
-        mov = owner->movement;
+        mov = owner->movement.p;
         mov->velocity.x = mov->velocity.x * lbl_806D2718;
         mov->velocity.y = mov->velocity.y * lbl_806D2718;
         mov->velocity.z = mov->velocity.z * lbl_806D2718;
@@ -4211,7 +4199,7 @@ void ItemEffect_Dispatch(ItemEffectLane *lane_, CarObject *owner, unsigned char 
             mov->progress = sp;
         }
         if (owner->itemHitCooldown <= 0) {
-            KartMovement_PitchUpAndLift(owner->movement, lbl_806D26EC, lbl_806D26EC, lbl_806D26EC);
+            KartMovement_PitchUpAndLift(owner->movement.p, lbl_806D26EC, lbl_806D26EC, lbl_806D26EC);
             owner->itemHitCooldown = 0x2d;
         }
     } else {
@@ -4279,8 +4267,8 @@ void ItemEffect_Dispatch(ItemEffectLane *lane_, CarObject *owner, unsigned char 
                 float f44 = d4->camParam44;
                 switch (camk) {
                 case 3:
-                    ShadowBillboard_TriggerSpinFlash(owner->camera);
-                    TornadoEffect_SetColorY(owner->tornado, lbl_806D2700);
+                    ShadowBillboard_TriggerSpinFlash(owner->camera.p);
+                    TornadoEffect_SetColorY(owner->tornado.p, lbl_806D2700);
                     break;
                 case 1: {
                     void *cam;
@@ -4316,7 +4304,7 @@ void ItemEffect_Dispatch(ItemEffectLane *lane_, CarObject *owner, unsigned char 
         if (d6->impactKind48 != 0 && io2 != 0) {
             switch (d6->impactKind48) {
             case 1: {
-                KartMovement *mv2 = owner->movement;
+                KartMovement *mv2 = owner->movement.p;
                 mv2->velocity.x = lbl_806D26EC;
                 mv2->velocity.y = lbl_806D26EC;
                 mv2->velocity.z = lbl_806D26EC;
@@ -4335,8 +4323,8 @@ void ItemEffect_Dispatch(ItemEffectLane *lane_, CarObject *owner, unsigned char 
 }
 
 void KartItem_TickActiveEffectsTwoLane(ItemEffectTable *self) { /* 0x8005094C size:0x3A4 */
-    CarObject *own2;
-    CarObject *own;
+    clCarObject *own2;
+    clCarObject *own;
     void *est2;
     void *est;
     void *mreq2;
@@ -4371,14 +4359,14 @@ void KartItem_TickActiveEffectsTwoLane(ItemEffectTable *self) { /* 0x8005094C si
             id = cursor->itemId;
             mreq = self->speed;
             est = self->steering;
-            own = (CarObject *)self->owner;
+            own = self->owner;
             if (id >= 0) {
-                TornadoEffect_ApplyItemVisual_Primary(own->tornado, id);
-                KartItemAudio_StopSEByItemId(own->audio, id);
+                TornadoEffect_ApplyItemVisual_Primary(own->tornado.get(), id);
+                KartItemAudio_StopSEByItemId(own->audio.get(), id);
                 ItemEffectBus_ApplyItemEventClear(own->driver->itemBus, id);
                 EffectState_ReleaseAndClear(est);
                 MediaBoard_SendAndCheck(mreq);
-                ShadowBillboard_SetHeightOffset(own->camera, lbl_806D26EC);
+                ShadowBillboard_SetHeightOffset(own->camera.get(), lbl_806D26EC);
                 cursor->itemId = -1;
                 cursor->timer = -1;
                 cursor->desc = 0;
@@ -4393,7 +4381,7 @@ void KartItem_TickActiveEffectsTwoLane(ItemEffectTable *self) { /* 0x8005094C si
                     mreq2 = self->speed;
                     est2 = self->steering;
                     other = (ItemLaneRunCursor *)((char *)self + n * 0x18);
-                    own2 = (CarObject *)self->owner;
+                    own2 = self->owner;
                     if (other->itemId >= 0) {
                         if (other->timer >= 0 && other->itemId >= 0) {
                             const ItemEffectDesc *d2;
@@ -4454,8 +4442,8 @@ void KartItem_TickActiveEffectsTwoLane(ItemEffectTable *self) { /* 0x8005094C si
                                     float f44 = d4->camParam44;
                                     switch (camk) {
                                     case 3:
-                                        ShadowBillboard_TriggerSpinFlash(own2->camera);
-                                        TornadoEffect_SetColorY(own2->tornado, lbl_806D2700);
+                                        ShadowBillboard_TriggerSpinFlash(own2->camera.get());
+                                        TornadoEffect_SetColorY(own2->tornado.get(), lbl_806D2700);
                                         break;
                                     case 1: {
                                         void *cam;
@@ -4485,7 +4473,7 @@ void KartItem_TickActiveEffectsTwoLane(ItemEffectTable *self) { /* 0x8005094C si
                                 }
                             }
                         }
-                        TornadoEffect_ApplyItemVisual_Secondary(own2->tornado, other->itemId, 1);
+                        TornadoEffect_ApplyItemVisual_Secondary(own2->tornado.get(), other->itemId, 1);
                     }
                 }
             }
@@ -4497,17 +4485,17 @@ void KartItem_TickActiveEffectsTwoLane(ItemEffectTable *self) { /* 0x8005094C si
     }
 }
 
-static inline unsigned char KartItem_PlayLandingBoostSE(CarObject *owner) {
+static inline unsigned char KartItem_PlayLandingBoostSE(clCarObject *owner) {
     void *stats;
 
-    if (!KartMovement_TryJump(owner->movement, 1.0f)) {
+    if (!KartMovement_TryJump(owner->movement.get(), 1.0f)) {
         return 0;
     }
     stats = SINGLETON_INSTANCE(g_rankLog);
     if (stats) {
         TitleStats_IncTotalRaces(stats, owner->kartSlot);
     }
-    SoundObj_PlaySE_Direct(owner->audio, 0x56);
+    SoundObj_PlaySE_Direct(owner->audio.get(), 0x56);
     return 1;
 }
 
@@ -4560,7 +4548,7 @@ void KartItem_TickStatusEffectsByFlag(ItemEffectTable *self) { /* 0x80050CF0 siz
     if (ItemBus_TestFlags(bus, 0x2000000000000ULL) == 1) {
         self->runBlend24 += 0.016666668f;
         if (self->runBlend24 > 0.5f) {
-            if (KartItem_PlayLandingBoostSE((CarObject *)self->owner) == 1) {
+            if (KartItem_PlayLandingBoostSE(self->owner) == 1) {
                 self->runBlend24 = 0.0f;
             }
         }
@@ -4578,9 +4566,9 @@ void KartItem_TickStatusEffectsByFlag(ItemEffectTable *self) { /* 0x80050CF0 siz
     }
 }
 
-int ItemEffectDesc_OnApply_BoostLandingSE(const ItemEffectDesc *desc, CarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051100 size:0x84 */
+int ItemEffectDesc_OnApply_BoostLandingSE(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051100 size:0x84 */
     if (isPrimary == 1) {
-        if (KartMovement_TryJump(owner->movement, lbl_806D26FC) != 0) {
+        if (KartMovement_TryJump(owner->movement.get(), lbl_806D26FC) != 0) {
             void *stats;
 
             if ((stats = g_rankLog) == 0) {
@@ -4589,23 +4577,23 @@ int ItemEffectDesc_OnApply_BoostLandingSE(const ItemEffectDesc *desc, CarObject 
             if (stats != 0) {
                 TitleStats_IncTotalRaces(stats, owner->kartSlot);
             }
-            SoundObj_PlaySE_Direct(owner->audio, 0x56);
+            SoundObj_PlaySE_Direct(owner->audio.get(), 0x56);
         }
     }
     return desc->itemId;
 }
 
-int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, CarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051184 size:0xD8 */
+int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051184 size:0xD8 */
     if (isPrimary == 0) {
         return desc->itemId;
     }
     if ((unsigned char)ItemObject_GetWorkByte(itemObj, 0) == 0) {
-        TornadoEffect_SetColorY(owner->tornado, lbl_806D27EC);
+        TornadoEffect_SetColorY(owner->tornado.get(), lbl_806D27EC);
         EffectSpeed_ApplySpeedScale(mediaReq, lbl_806D26E8, lbl_806D2738);
     } else {
         KartMovement *mov;
 
-        mov = owner->movement;
+        mov = owner->movement.get();
         mov->velocity.x = lbl_806D26EC;
         mov->velocity.y = lbl_806D26EC;
         mov->velocity.z = lbl_806D26EC;
@@ -4620,14 +4608,14 @@ int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, CarO
     return desc->itemId;
 }
 
-int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, CarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x8005125C size:0x88 */
+int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x8005125C size:0x88 */
     if (isPrimary == 0) {
         return desc->itemId;
     }
     if (ItemStateGuard_IsActive(owner->stateBlock->guard.get()) != 1) {
-        SoundObj_PlaySE(owner->audio, 5);
-        SoundObj_PlaySE_Direct(owner->audio, 0x55);
-        SpeedBoost_Apply(owner->fade, 5, lbl_806D26F0);
+        SoundObj_PlaySE(owner->audio.get(), 5);
+        SoundObj_PlaySE_Direct(owner->audio.get(), 0x55);
+        SpeedBoost_Apply(owner->fade.get(), 5, lbl_806D26F0);
         owner->boosting = 1;
         owner->engineVolume = lbl_806D26F4;
     }

@@ -19,7 +19,6 @@ C_REGION_BEGIN
  * is C++ `delete` through the virtual destructor.
  */
 C_REGION_END
-#pragma cplusplus on
 
 extern "C" {
 extern void PreloadResource(int resId);

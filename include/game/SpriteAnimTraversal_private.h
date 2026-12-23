@@ -19,11 +19,7 @@ typedef struct SpriteAnimFrame {
     float matrix[6];
 } SpriteAnimFrame;
 
-typedef struct SpriteAnimSample {
-    float x, y, scaleX, scaleY, rotation;
-    float red, green, blue, alpha;
-    short redOffset, greenOffset, blueOffset, alphaOffset;
-} SpriteAnimSample;
+#include "game/types/SpriteAnimSample.h"
 
 extern double cos(double);
 extern double sin(double);
