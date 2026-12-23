@@ -401,12 +401,10 @@ void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
 void Object_RenderJObjEx(void *, HSD_JObj *, int);
 void TaskBucket_DrawGroup(void *, int);
-void clModelMgr_Draw(clModelMgr *);
 void *CObj_GetViewMatrix_Cached(void *);
 void PSMTXCopy(void *, void *);
 void CObj_GetEyePosition(void *, void *);
 void clNormal3D_Exec(void *);
-void clModelMgr_Update(clModelMgr *);
 unsigned char TaskBucket_UpdateGroup(void *, int);
 void JObj_Show(void *, HSD_JObj *, int);
 void JObj_Hide(void *, HSD_JObj *, int);
@@ -507,7 +505,7 @@ void CourseEnvironment_RenderObjects(CourseEnvironmentView *self) {
             }
         }
     }
-    if (self->effects) clModelMgr_Draw(self->effects);
+    if (self->effects) self->effects->Draw();
 }
 
 void CourseEnvironment_RenderObjects_Timed(CourseEnvironmentView *self) {
@@ -540,7 +538,7 @@ void CourseEnvironment_UpdateAndCullZones(CourseEnvironmentView *self) {
         }
     }
     if (self->zoneVisibility) self->zoneVisibility->Update();
-    if (self->effects) clModelMgr_Update(self->effects);
+    if (self->effects) self->effects->Update();
     if (self->subsystem) self->subsystem->Update();
     if (self->zones) {
         float camera[3];

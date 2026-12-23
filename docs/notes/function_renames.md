@@ -358,6 +358,11 @@ ChallengeResultHud_AnimExtra	AnimExtra__9HudResSetFv
 clFlowEntry_Poll	Poll__11clFlowEntryFv
 clFlowTitle_PollEntry	PollEntry__11clFlowTitleFv
 AI_SystemDtor	__dt__8AISystemFv
+RainScreen_Draw	Draw__10RainScreenFv
+RainScreen_Update	Update__10RainScreenFP13CameraFrustumPA4_f
+clModelMgr_Draw	Draw__10clModelMgrFv
+clModelMgr_Update	Update__10clModelMgrFv
+clModelMgr_Delete	__dt__10clModelMgrFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)

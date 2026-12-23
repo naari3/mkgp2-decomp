@@ -10357,7 +10357,6 @@
   },
   "src/game/CourseEnvironment.cpp": {
     "__dt__13CollisionFileFv": "CollisionFile_Destroy",
-    "__dt__10clModelMgrFv": "clModelMgr_Delete",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
