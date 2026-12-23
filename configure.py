@@ -773,7 +773,7 @@ config.libs = [
             Object(Matching, "game/KartItem.c", extab_padding=b"", extra_cflags=["-rostr", "-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/GetTextureByIdAndLang.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/AssocTree.c", extra_cflags=["-use_lmw_stmw on"]),
-            Object(Matching, "game/ItemSelect.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
+            Object(Matching, "game/ItemSelect.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/clItemBox.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline deferred", "-rostr", "-use_lmw_stmw on"]),
             Object(Matching, "game/ItemBoxSpawn.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline deferred"]),
             MslObject(Matching, "game/clItemBoxManager.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred", "-sym on", *cflags_msl_cpp]),

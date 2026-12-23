@@ -11,7 +11,7 @@ typedef struct ItemSelect {
     int slot, lastSlot, result; /* 0x54 */
     unsigned char spinning, active, pad62[2]; /* 0x60 */
     int timer, pad_68, state, queuedItem, pad_74; /* 0x64 */
-    void *hud;                /* 0x78: ItemSelectChildSprite */
+    struct ItemSelectChildSprite *hud; /* 0x78 */
     unsigned char playSE, pad7d[3]; /* 0x7C: the player's roulette (sound, button lights) */
     int cooldown;             /* 0x80 */
     unsigned char visible;    /* 0x84: blink phase of the lights; set when a drop is cancelled */

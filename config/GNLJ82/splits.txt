@@ -440,7 +440,7 @@ game/clItemBoxResponder.cpp:
 	.data       start:0x803F9D00 end:0x803F9D10
 	.sdata      start:0x806CEEB8 end:0x806CEEC0
 
-game/ItemSelect.c:
+game/ItemSelect.cpp:
 	extab       start:0x80007DC0 end:0x80007E10
 	extabindex  start:0x80020D5C end:0x80020DBC
 	.text       start:0x8006012C end:0x80061054
