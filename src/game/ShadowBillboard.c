@@ -188,7 +188,7 @@ void ShadowBillboard_SetFixedPosition(ShadowBillboard *sb, const Vec3f *v)
 
 #include "game/types/PlayCamera.h"
 
-extern void *g_screenEffect; /* camera effect singleton */
+extern struct clScreenEffect *g_screenEffect; /* camera effect singleton */
 
 void CObj_GetEyePosition(void *scene, Vec3f *out);
 #include "game/TransitionEffect.h"
