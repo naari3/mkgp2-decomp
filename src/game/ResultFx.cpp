@@ -20,7 +20,7 @@ typedef float Mtx[3][4];
 #include "game/types/TextManager.h"
 
 extern "C" {
-extern int g_cupId;
+#include "game/clGame.h"
 extern void PreloadResource(int resId);
 extern void ReleaseResource(int resId);
 extern void SpriteHandle_Destroy(int h);
