@@ -5541,6 +5541,55 @@ clFlowRound.c lost its fakematch mark (`opt_common_subs off`), both
   side) matches. With its own `int i` the same inline is 39 words off
   (integer registers), so the counter is the caller's.
 
+- clCSResultChallenge.cpp, same reading (12-23), owns 0x806D7C18..0x806D7CD8:
+  target `90 conv | 180 0 | 160 | (HUD functions) | 60 200 550 30 70 108
+  0.75 138 | (Draw) | 360 4 ...`. The steps of Update are ordinary functions
+  again: Record_SpawnSpark last in the file, Record_WaitExit and
+  Record_WaitIntro in front of it (behind clCSResultChallenge_Load), the
+  rise (Record_Rise) between Draw and ChallengeResultHud_AnimExtra. Matched
+  at the first compile. The `auto_inline off` mark on
+  clCSResultChallenge_TickHud stays: it is the one step function of Update
+  that the target did not expand, and nothing found explains why. Ruled out
+  this time: the 512 estimate (ChallengeResultHud_Update as an inline
+  candidate, written with its inlines down to 29 statements, estimates 335,
+  TickHud 368, and then both are expanded), a destructor-carrying parameter
+  or result, more than 1024 bytes of locals (CInline_CanInline,
+  CInline_IsSmallFunction in the compiler source).
+- Units from `tools/own_pool.py --all` whose only obstacle is the literal
+  order, 12-23, none of them marked: Tachometer, clCSPartsTARanking,
+  PlayerDataCard, KartInfoPanel (the tool's own rewrite is needed first,
+  pool_literals.py misses their labels); clFlowEntry, clFlowEntryBT,
+  clMnCardT01, resultscene_nm1, BattleContinueScene, CardCreditFlow (their
+  compiled pool also holds the ChoicePanel inlines' literals 1.75 2.125 0.8
+  12, which the target keeps elsewhere: the ChoicePanel question, not an
+  order question); clFlowGpPlease (FADETRACK_ONE alias in a shared header),
+  clFlowBtPlease (two literals too many, 0.454102 0.494792, and 0.0165
+  pooled before the conversion constant), DisplayContext.
+  `OWN_POOL_KEEP=1 tools/own_pool.py UNIT` leaves the rewritten sources to
+  work on. MnPromptPair converts cleanly but its two literals lie in front
+  of pools of units that come before it in .text, and dtk refuses the link
+  order (cyclic dependency): not a candidate.
+
+- clFlowBtPlease.cpp, same reading (12-23), owns 0x806D9FA8..0x806DA020: the
+  code both arms of Update end in is one ordinary function behind Update
+  (WaitSync), which puts 0 1 1/30 30 and the conversion constant in front of
+  Update's 0.0165. Its two "literals too many" were g_faceIconScaleX/Y
+  written as numbers: when a compiled pool is longer than the run, look for
+  a literal that is another unit's named constant.
+- Leads left from the same list, not done:
+  - KartInfoPanel.cpp: only `1 0` against our `0 1`, in the constructor,
+    which stores x and y (0) before the alphas (1). `alpha(1.0f)` in the
+    initializer list gives the pool order but stores it early (143 words
+    off). Something pooled 1.0f first without storing it first.
+  - Tachometer.c: target `0.5 1.6 612 443 559 427 | 1.08 15 0 conv | 200 1
+    -1`: RenderDigits' speed conversion and frame positions were compiled
+    before UpdateDisplaySpeed although RenderDigits comes after it. The unit
+    is still a C file built `-inline noauto` out of .inc parts with
+    `*(float *)&` globals; its .text order (Set..., Update, Render, Destroy,
+    Init) is a deferred C++ file written Init first, with the two pieces as
+    ordinary functions between UpdateDisplaySpeed and SetCoinCount. Restoring
+    that is a rewrite of the unit, not a reordering.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -6472,6 +6521,33 @@ vtables whose register is reused, loop end pointers. What was left:
   .rodata) are not a reliable unit boundary: units that never included the
   header have none.
 
+### C units that match as C++ (lane 2, 12-23 05:30Z)
+
+ISESlot.c, KartItemRender.c and ObjGroup.c (joined into clCSOrgKartModel.cpp)
+build as C++ now, so they use the real classes (ISESlot's constructor and
+destructor, clCarObject, TornadoEffect, clCSOrgKartModel). What changed in
+the code when a C unit became C++:
+- A struct assignment copies member by member in C++ (`tmp = color` of a
+  GXColor became four byte copies, a Vec three float copies), where C
+  copies words. An initialization (`GXColor tmp = color;`) or passing the
+  struct by value (ItemObject_SetDirection takes its Vec by value, as
+  ItemTracker.h said) gives the word copy back.
+- ISESlot_FrameUpdate's stack order (vec below its by-value copy) came out
+  only with the aim step in an inline helper (AimItem).
+- A call to an inline member (`camera.get()`) moved CoinJumpFlasher_Toggle
+  after the next function; `camera.p` keeps the order.
+- In C++ `void (*)()` takes no arguments, so callbacks of other shapes
+  need a cast.
+- The C names of constructors and destructors come back through
+  tools/extab_user_renames.json (`__dt__13TornadoEffectFv` ->
+  VisualEffectHolder_Dtor, `__dl__FPv` -> MemoryManager_TimedFree). The
+  renames only run for units with `extab_padding` in configure.py; without
+  it the link fails on the mangled names.
+- at_label_remap's snapshot is per path: copy
+  build/at_label_snapshots/src__game__X.c.json to X.cpp.json before `apply`.
+- auto_ONKARTHIT_block.c sees ItemObject as 0xEC bytes (its frame shrank by
+  0x100 with an ItemObject local), so the 0x1EC-byte hit event views stay.
+
 ## Function-body readability, lane 1 (12-23)
 
 `python3 tools/decomp_style.py [--unused]` counts decompiler leftovers in
@@ -6569,3 +6645,30 @@ names but live in lane 3's range.
   button each is stays unproven, so they keep their numbers.
 - Applying: `ENUM_HDR=<struct header> python3 tools/enum_apply.py VAR PREFIX
   FILES`; check each receiver's type (a file can have several `self` types).
+
+## Folding hand-expanded inlines (lane 1, 12-23)
+
+- `python3 tools/dup_blocks.py [--names] [FILES]` lists runs of lines that
+  repeat (data tables left out); `--names` ignores variable names.
+- Shared inlines go in small headers included only by their users
+  (game/ItemTimer.h, game/JObjInline.h): an inline added to a widely included
+  header renumbers the @N extab names of every TU that includes it, and
+  tools/extab_renumber.py rewrites extab_user_renames.json with json.dumps,
+  which we do not run.
+- game/JObjInline.h holds the sysdolphin jobj.h accessors under their HSD
+  names (the assert line names each). Still local: KartPreview (different
+  code), KartTireFX (SetScale also asserts "scale"), and units in lane 3's
+  range or patched by mkgp2-pc.
+- Does not match: a block whose locals sit higher in the frame than the
+  caller's own. MWCC puts an inline's locals at the bottom of the frame, so
+  these stayed written out: the challenge demos' follow-the-joint block
+  (ChallengeDemoObj/Shell/Tornado/Ura, as a template too), and MathLib's
+  Mtx44_GetYawOfPosZ / GetPitchOfPosZ / GetPitchOfNegX_Lean, whose bodies
+  equal the AngleOf_* inlines of the _Padded variants.
+- Also kept apart: CarBodyDamage's four identical *Mtx_Identity(m, zero,
+  one) copies (one per merged-unit namespace; one shared copy at file scope
+  changes the code), extlib's GXChannel_BindInline (calling
+  GXChannel_Bind itself is not auto-inlined), and the per-item
+  *_OrbitBack statics (separate functions in the DOL, constants differ).
+- Not done for scope: the clMenuInput accessor (GetInput / input_state,
+  about 25 copies) is mostly in lane 3's range or pc-patched files.

@@ -4,7 +4,7 @@
 /*
  * clCSKartModel (RTTI): a kart with its driver as a 3D model on the 2D
  * screens (card browser, result podium, accolade). 0x90 bytes; the code is
- * in game/KartPreview.c, the setters are clCSKartModel_Set* there.
+ * in game/KartPreview.cpp, the setters are clCSKartModel_Set* there.
  */
 #include "game/types/clCSModelInterface.h"
 
@@ -38,7 +38,7 @@ struct clCSKartModel : clCSModelInterface {
     virtual void Draw();
 };
 
-/* The setters (game/KartPreview.c); they do nothing until the models are
+/* The setters (game/KartPreview.cpp); they do nothing until the models are
  * loaded. */
 extern "C" {
 void clCSKartModel_PlayWinAnim(clCSKartModel *m);

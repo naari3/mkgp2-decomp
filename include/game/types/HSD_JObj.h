@@ -3,6 +3,7 @@
 
 #include "game/types/Quat.h"
 #include "game/types/Vec3.h"
+#include "game/types/HSD_ClassInfo.h"
 
 struct Vec3;
 struct HSD_DObj;
@@ -49,10 +50,16 @@ typedef struct HSD_JObj HSD_JObj;
 #define JOBJ_ROOT_XLU           (1 << 29)
 #define JOBJ_ROOT_TEXEDGE       (1 << 30)
 
-/* The class record every joint points at (HSD_JObjInfo); +0x50 is the
+/* The class record every joint points at (sysdolphin's HSD_JObjInfo, 0x54
+ * bytes): the object class record, then the joint methods; `animate` is the
  * callback HSD_AObjInterpretAnim runs for each animated joint. */
 typedef struct HSD_JObjInfo {
-    /* 0x000 */ unsigned char pad_000[0x50];
+    /* 0x000 */ HSD_ClassInfo parent;
+    /* 0x03C */ int (*load)(struct HSD_JObj *jobj, void *desc);
+    /* 0x040 */ void (*make_mtx)(struct HSD_JObj *jobj);
+    /* 0x044 */ void (*make_pmtx)(struct HSD_JObj *jobj, float (*vmtx)[4], float (*pmtx)[4]);
+    /* 0x048 */ void (*disp)(struct HSD_JObj *jobj, float (*vmtx)[4], float (*pmtx)[4], int trsp_mask, unsigned int rendermode);
+    /* 0x04C */ void (*release_child)(struct HSD_JObj *jobj);
     /* 0x050 */ void (*animate)(void);
 } HSD_JObjInfo;
 

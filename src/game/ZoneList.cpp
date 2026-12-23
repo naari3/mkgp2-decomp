@@ -1,5 +1,3 @@
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /*
  * Trigger-zone lists (box and quad zones chained through `next`, vtable at
  * +4). The area classes own their compiler-emitted vtables and RTTI. The
@@ -11,8 +9,6 @@ C_REGION_BEGIN
  * to `this`, which GC/1.3.2 never does.
  */
 #include "game/types/size_t.h"
-C_REGION_END
-#pragma cplusplus on
 
 #include "game/types/Vec3.h"
 #include "game/types/ZoneVolume.h"
@@ -29,7 +25,7 @@ void *operator new(size_t size);
 
 void operator delete(void *p);
 
-extern "C" void Draw__10ZoneVolumeFv(void) {
+void ZoneVolume::Draw() {
 }
 
 struct clAreaData {
@@ -74,9 +70,9 @@ struct clAreaDataExact : clAreaData {
     virtual ~clAreaDataExact();
 };
 
-extern "C" int Contains__10ZoneVolumeFP4Vec3(ZoneVolume *l, Vec3 *pos) {
+unsigned char ZoneVolume::Contains(Vec3 *pos) {
     clAreaData *z;
-    for (z = l->head; z; z = z->next) {
+    for (z = head; z; z = z->next) {
         if (z->Contains(pos)) {
             return 1;
         }

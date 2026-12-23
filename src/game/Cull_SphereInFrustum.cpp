@@ -288,21 +288,7 @@ static inline HSD_DObj *DObjNext(HSD_DObj *d)
     return d != 0 ? d->next : 0;
 }
 
-static inline HSD_JObj *JObjChild(HSD_JObj *j)
-{
-    return j == 0 ? 0 : j->child;
-}
-
-static inline HSD_JObj *JObjNext(HSD_JObj *j)
-{
-    return j == 0 ? 0 : j->next;
-}
-
-static inline HSD_JObj *JObjParent(HSD_JObj *j)
-{
-    return j == 0 ? 0 : j->parent;
-}
-
+#include "game/JObjNav.h"
 extern "C" void Occluder_CollectFromJObj(HSD_JObj *root)
 {
     Vec3f v[4];
@@ -329,19 +315,19 @@ extern "C" void Occluder_CollectFromJObj(HSD_JObj *root)
                     }
                 }
             }
-            if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && (next = JObjChild(jobj))) {
+            if (!(HSD_JObjGetFlags(jobj) & JOBJ_INSTANCE) && (next = HSD_JObjGetChild(jobj))) {
                 depth++;
                 goto advance;
             }
-            if (depth <= 0 || !(next = JObjNext(jobj))) {
+            if (depth <= 0 || !(next = HSD_JObjGetNext(jobj))) {
                 do {
-                    next = JObjParent(jobj);
+                    next = HSD_JObjGetParent(jobj);
                     depth--;
                     if (!next) {
                         break;
                     }
                     jobj = next;
-                } while (!(next = JObjNext(jobj)));
+                } while (!(next = HSD_JObjGetNext(jobj)));
                 if (depth <= 0) {
                     break;
                 }

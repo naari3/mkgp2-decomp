@@ -69,22 +69,14 @@ void DebugOverlay_KartPhysicsForLocalPlayer(void) {
 }
 #pragma exceptions reset
 /* ---- was ItemUse_Gateway.c (0x8004A0A4): reads this unit's pool (0.1f) ---- */
-typedef struct ItemGuardHolder {
-    unsigned char pad[4];
-    void *guard;
-} ItemGuardHolder;
-
-typedef struct KartItemUser {
-    unsigned char pad_00[0x10];
-    int player;
-    unsigned char pad_14[0x18];
-    KartDriver *movement;
-    unsigned char pad_30[0x10];
-    ItemGuardHolder *guards;
-    unsigned char pad_44[0xC];
-    void *carObject;
-    void *slot;
-} KartItemUser;
+/* The kart's item state block (clCarObject +0x40). */
+typedef struct ItemStateBlock {
+    struct CarObject *owner;     /* 0x0 */
+    void *guard;                       /* 0x4 */
+    int curItemId;                     /* 0x8 */
+    int activeId;                      /* 0xc */
+    int activeFlag;                    /* 0x10 */
+} ItemStateBlock;
 
 extern void *g_rankLog;
 extern unsigned char WarpAutoRun_HasZone(void *);
@@ -116,28 +108,28 @@ static inline void *rank_log(void) {
     return log;
 }
 
-int ItemUse_Gateway(KartItemUser *kart, int item, float distance) {
+int ItemUse_Gateway(CarObject *kart, int item, float distance) {
     int effect;
     unsigned char strong;
     unsigned char close;
     void *log;
 
-    if (WarpAutoRun_HasZone(kart->slot) == 1) {
+    if (WarpAutoRun_HasZone(kart->autoRun) == 1) {
         return 0;
     }
-    if (has_flag(kart->movement->itemBus, 0x40000000) == 1) {
+    if (has_flag(kart->driver->itemBus, 0x40000000) == 1) {
         return 0;
     }
-    if (ItemStateGuard_IsActive(kart->guards->guard) == 1) {
+    if (ItemStateGuard_IsActive(kart->stateBlock->guard) == 1) {
         return 0;
     }
     if (item == 0x7D) {
         item = 0x17;
     }
-    if (!KartMovement_CanReceiveItem(kart->movement, 1)) {
+    if (!KartMovement_CanReceiveItem(kart->driver, 1)) {
         return 0;
     }
-    effect = CarObject_HandleItemEffect((struct ItemSecondaryLane *)kart->carObject, item);
+    effect = CarObject_HandleItemEffect(kart->secondary, item);
     if (effect == 1) {
         return 0;
     }
@@ -149,12 +141,12 @@ int ItemUse_Gateway(KartItemUser *kart, int item, float distance) {
     if (distance < 0.1f) {
         close = 1;
     }
-    if (!RenderObj_UseItem(kart->movement, strong, close)) {
+    if (!RenderObj_UseItem(kart->driver, strong, close)) {
         return 0;
     }
     log = rank_log();
     if (log != 0 && item < 0x115) {
-        RankLog_OnPlayerVictory(log, kart->player, (signed char)ItemClass_GetFlagByte1(item));
+        RankLog_OnPlayerVictory(log, kart->kartSlot, (signed char)ItemClass_GetFlagByte1(item));
     }
     return 1;
 }
@@ -597,13 +589,6 @@ short CarObject_HandleItemEffect_data_803F75D0[14] = {
 /* views for the 0x8004F174 StrPcb / item ops cluster */
 #include "game/types/Vec3.h"
 
-typedef struct ItemStateBlock {
-    struct CarObject *owner;     /* 0x0 */
-    void *guard;                       /* 0x4 */
-    int curItemId;                     /* 0x8 */
-    int activeId;                      /* 0xc */
-    int activeFlag;                    /* 0x10 */
-} ItemStateBlock;
 
 /* driver-side state view consumed by ItemEffect_TryStartByCategory */
 
@@ -765,7 +750,9 @@ typedef struct ItemLaneRunCursor {
 } ItemLaneRunCursor;
 
 /* item object position view (world pos at +0xa0) */
-/* obstacle hit event, copied by value (0x1EC bytes) before dispatch */
+/* obstacle hit event, copied by value (0x1EC bytes) before dispatch: an
+ * ItemObject, but this unit sees ItemObject without its anonymous `work`
+ * union (sizeof 0xEC), so the copy needs the full-size view. */
 typedef struct ObstacleHitEvent {
     char pad_0x0[0x8];
     int kind8;                         /* 0x8 */
@@ -857,7 +844,8 @@ typedef struct ProjFxEntry {
 
 /* --- views for KartItem_OnKartHit --- */
 
-/* 0x1EC-byte hit event record built on the stack and dispatched virtually */
+/* 0x1EC-byte hit event record built on the stack and dispatched virtually:
+ * an ItemObject too (kind 0x08, position 0xA0); see ObstacleHitEvent. */
 typedef struct OnHitEvent {
     char pad_0x0[0x8];
     int kind;               /* 0x8 */
@@ -868,14 +856,6 @@ typedef struct OnHitEvent {
     char pad_0xac[0x140];   /* total 0x1ec */
 } OnHitEvent;
 
-typedef struct HitDispatcher HitDispatcher;
-typedef struct HitDispatcherVt {
-    char pad_0x0[0x8];
-    void (*onHitEvent)(HitDispatcher *self, OnHitEvent *ev, int param); /* 0x8 */
-} HitDispatcherVt;
-struct HitDispatcher {
-    HitDispatcherVt *vt;    /* 0x0 */
-};
 
 struct KartDriver;
 

@@ -519,7 +519,11 @@ static inline int CharacterIndex(KartDriver *kart) {
 /* KartFx_MasterTick passes the owner's payload to the Group E dispatcher;
  * the master effect keeps its KartFxState from +0xCC (target) on. */
 
-static inline int KartTrail_GetCharacter(KartDriver *driver)
+/* The driver's character for the per-character trail, drift spark and
+ * star aura effects, or -1: only for slots 0-3, with g_kartVariant >= 2
+ * outside the challenge cups (in versus, bits 1-2 of the PCB slot's byte 6
+ * >= 2), and only for characters 0-14. */
+static inline int KartFx_GetCharacter(KartDriver *driver)
 {
     int slot;
     int character;
@@ -555,43 +559,6 @@ extern const Vec g_driftSparkColor;
 extern float Vec3_ToPitch(const Vec *v);
 
 extern float Vec3_ToYaw(const Vec *v);
-
-static inline int DriftSpark_GetCharacter(KartDriver *driver)
-{
-    int slot;
-    int character;
-
-    if (driver == 0) {
-        return -1;
-    }
-    slot = driver->slot;
-    if (slot < 0 || slot > 3) {
-        return -1;
-    }
-    if (g_gameMode == GAMEMODE_VS) {
-        if (((unsigned int)PcbSlot_GetByIndex(slot)[6] >> 1 & 3) < 2) {
-            return -1;
-        }
-    } else {
-        if (g_kartVariant < 2) {
-            return -1;
-        }
-        if (g_cupId >= CUP_MR_CHALLENGE) {
-            return -1;
-        }
-    }
-    character = driver->chara;
-    if (character < 0 || character >= 15) {
-        return -1;
-    }
-    return character;
-}
-
-
-
-
-
-
 
 static inline int VfxSlot_GetDoneFlag(DrawEffect *self)
 {
@@ -852,37 +819,6 @@ static inline float ItemStarAura_GetPitch(KartDriver *driver)
     return pitch;
 }
 
-static inline int ItemStarAura_GetCharacter(KartDriver *driver)
-{
-    int slot;
-    int character;
-
-    if (driver == 0) {
-        return -1;
-    }
-    slot = driver->slot;
-    if (slot < 0 || slot > 3) {
-        return -1;
-    }
-    if (g_gameMode == GAMEMODE_VS) {
-        if (((unsigned int)PcbSlot_GetByIndex(slot)[6] >> 1 & 3) < 2) {
-            return -1;
-        }
-    } else {
-        if (g_kartVariant < 2) {
-            return -1;
-        }
-        if (g_cupId >= CUP_MR_CHALLENGE) {
-            return -1;
-        }
-    }
-    character = driver->chara;
-    if (character < 0 || character >= 15) {
-        return -1;
-    }
-    return character;
-}
-
 /* KartFx_DispatchGroupB_AuxStarBurst: star aura, wing burst and horn blast
  * effects of the kart effect controller (KartFxState). The timer only enables the star variant; a zero timer does not clear it.
  */
@@ -1125,7 +1061,7 @@ void EffectVfx72_ItemStarAura_Tick(DrawEffect *self)
         Vec3_Subtract_DestFirst(&self->vel, &self->vel, &trans);
         GetSpawnPosition(&self->offset, 0.0f, 0.0f, 0.0f);
         self->param[0] = Rand_RangeFloat(0.8f, 1.2f);
-        character = ItemStarAura_GetCharacter(self->driver);
+        character = KartFx_GetCharacter(self->driver);
         self->param[1] = character < 0 ? 1.0f : g_starAuraCharScales[character];
         self->scale = self->param[0] * self->param[1];
         if (self->flags[0]) {
@@ -2648,7 +2584,7 @@ void EffectVfx9_DriftSpark_Tick(DrawEffect *self)
         } else {
             self->flags[0] = 0;
         }
-        if (DriftSpark_GetCharacter(self->driver) >= 0) {
+        if (KartFx_GetCharacter(self->driver) >= 0) {
             self->slot.color.x = g_driftSparkColor.x;
             self->slot.color.y = g_driftSparkColor.y;
             self->slot.color.z = g_driftSparkColor.z;
@@ -2747,7 +2683,7 @@ void EffectVfx10_KartTrail_Tick(DrawEffect *self)
         VfxSlot_SetMatrixSourceEnabled(&self->slot, 1);
         self->param[0] = 0.0f;
         self->param[1] = 0.0f;
-        if (KartTrail_GetCharacter(self->driver) >= 0) {
+        if (KartFx_GetCharacter(self->driver) >= 0) {
             const Vec *color = &g_driftSparkColor;
             self->slot.color.x = color->x;
             self->slot.color.y = color->y;
@@ -2755,7 +2691,7 @@ void EffectVfx10_KartTrail_Tick(DrawEffect *self)
         }
         self->state++;
         self->flags[0] = 0;
-        character = KartTrail_GetCharacter(self->driver);
+        character = KartFx_GetCharacter(self->driver);
         self->param[2] = character < 0 ? 1.0f : g_kartTrailCharScales[character];
     }
     case DRAWEFFECT_STATE_RUN:

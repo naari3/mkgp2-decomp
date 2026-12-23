@@ -242,7 +242,7 @@ game/shadow.cpp:
 	.sdata      start:0x806CEDA8 end:0x806CEDB8
 	.sdata2     start:0x806D24A8 end:0x806D24D8
 
-game/ClRomTable_PurgeAll.c:
+game/ClRomTable_PurgeAll.cpp:
 	extab       start:0x80005F6C end:0x80005F74
 	extabindex  start:0x8001FC10 end:0x8001FC1C
 	.text       start:0x8003AC84 end:0x8003AD4C
@@ -1918,7 +1918,7 @@ game/MiniGame.c:
 	.sdata      start:0x806CF460 end:0x806CF470
 	.sdata2     start:0x806D6E18 end:0x806D6E50
 
-game/ZoneList.c:
+game/ZoneList.cpp:
 	extab       start:0x8000BD9C end:0x8000BE44
 	extabindex  start:0x800247AC end:0x8002483C
 	.text       start:0x8012347C end:0x80123F34
@@ -2123,7 +2123,7 @@ game/GetTextureByIdAndLang.c:
 	extabindex  start:0x80024D94 end:0x80024DA0
 	.text       start:0x8013C2D4 end:0x8013C334
 
-game/RenderTargetSingleton.c:
+game/RenderTargetSingleton.cpp:
 	extab       start:0x8000D3D8 end:0x8000D400
 	extabindex  start:0x80024DA0 end:0x80024DC4
 	.text       start:0x8013C334 end:0x8013C4A4
@@ -2131,7 +2131,7 @@ game/RenderTargetSingleton.c:
 	.sdata      start:0x806CF648 end:0x806CF650
 	.sbss       start:0x806D1558 end:0x806D1560
 
-game/KartPreview.c:
+game/KartPreview.cpp:
 	extab       start:0x8000D400 end:0x8000D630
 	extabindex  start:0x80024DC4 end:0x80024F38
 	.text       start:0x8013C4A4 end:0x8013DD38
@@ -2262,9 +2262,6 @@ game/clCSPartsYNWindow.c:
 	.sdata      start:0x806CF7A0 end:0x806CF7B0
 	.sdata2     start:0x806D7B58 end:0x806D7C18
 
-game/autodata/sdata2_806D7C18.c:
-	.sdata2     start:0x806D7C18 end:0x806D7CD8
-
 game/clCSResultChallenge.cpp:
 	extab       start:0x8000DFAC end:0x8000E208
 	extabindex  start:0x80025328 end:0x800253DC
@@ -2272,6 +2269,7 @@ game/clCSResultChallenge.cpp:
 	.rodata     start:0x80362778 end:0x80362858
 	.data       start:0x8048F000 end:0x8048F038
 	.sdata      start:0x806CF7B0 end:0x806CF7C8
+	.sdata2     start:0x806D7C18 end:0x806D7CD8
 
 game/clCSResultGP.cpp:
 	extab       start:0x8000E208 end:0x8000E2A0
@@ -2708,7 +2706,7 @@ game/nokonoko/BBox_HideAll.c:
 	extabindex  start:0x80026DD4 end:0x80026DEC
 	.text       start:0x801891C4 end:0x80189808
 
-game/bbox/BBox.c:
+game/bbox/BBox.cpp:
 	extab       start:0x80011DBC end:0x80011E04
 	extabindex  start:0x80026DEC end:0x80026E40
 	.text       start:0x80189808 end:0x8018A32C
@@ -3078,7 +3076,7 @@ game/clFlowCourse.cpp:
 	.sdata2     start:0x806D9ED8 end:0x806D9F70
 
 game/autodata/sdata2_806D9F70.c:
-	.sdata2     start:0x806D9F70 end:0x806DA020
+	.sdata2     start:0x806D9F70 end:0x806D9FA8
 
 game/clFlowBtPlease.cpp:
 	extab       start:0x80014EB4 end:0x80015204
@@ -3087,6 +3085,7 @@ game/clFlowBtPlease.cpp:
 	.rodata     start:0x8039BF88 end:0x8039C600
 	.data       start:0x8049B4A8 end:0x8049B550
 	.sdata      start:0x806CFE78 end:0x806CFE98
+	.sdata2     start:0x806D9FA8 end:0x806DA020
 
 game/autodata/data_8049B550.c:
 	.data       start:0x8049B550 end:0x8049B5C8
@@ -3783,15 +3782,10 @@ game/FlashFx.cpp:
 	.rodata     start:0x803C4E50 end:0x803C4E60
 	.sdata2     start:0x806DAF60 end:0x806DAF78
 
-game/ObjGroup.c:
-	extab       start:0x8001AB40 end:0x8001AB68
-	extabindex  start:0x8002A26C end:0x8002A2A8
-	.text       start:0x8021A430 end:0x8021A7BC
-
 game/clCSOrgKartModel.cpp:
-	extab       start:0x8001AB68 end:0x8001AC8C
-	extabindex  start:0x8002A2A8 end:0x8002A2D8
-	.text       start:0x8021A7BC end:0x8021B568
+	extab       start:0x8001AB40 end:0x8001AC8C
+	extabindex  start:0x8002A26C end:0x8002A2D8
+	.text       start:0x8021A430 end:0x8021B568
 	.rodata     start:0x803C4E60 end:0x803C53C0
 	.data       start:0x804EDC88 end:0x804EDD20
 	.sdata      start:0x806D0488 end:0x806D0498

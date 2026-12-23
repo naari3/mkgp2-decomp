@@ -42,56 +42,9 @@ double cos(double);
 double sin(double);
 }
 
+#include "game/Matrix44Inline.h"
 /* A 4x4 matrix, read as rows (m) or as one array (v). */
-struct FxMatrix {
-    union {
-        float v[16];
-        float m[4][4];
-    };
-};
-
-/* Same row-major concat as clItemBoxResponder_DrawDebrisParticle.c. */
-static inline void FxConcat(FxMatrix *out, const FxMatrix *a, const FxMatrix *b) {
-    float tmp[16];
-    float *m;
-    int k, i, j;
-    if (out == a || out == b) m = tmp;
-    else m = out->v;
-    k = 0;
-    for (i = 0; i < 4; ++i) {
-        for (j = 0; j < 4; ++j) {
-            float sum = a->v[k] * b->v[j];
-            sum += a->v[k + 1] * b->v[4 + j];
-            sum += a->v[k + 2] * b->v[8 + j];
-            sum += a->v[k + 3] * b->v[12 + j];
-            m[k + j] = sum;
-        }
-        k += 4;
-    }
-    if (out == a || out == b) {
-        for (i = 0; i < 16; ++i) out->v[i] = tmp[i];
-    }
-}
-
-static inline void FxIdentity(FxMatrix *m) {
-    int i;
-    for (i = 0; i < 16; ++i) m->v[i] = 0.0f;
-    m->v[0] = m->v[5] = m->v[10] = m->v[15] = 1.0f;
-}
-
-static inline float FxCos(float angle) { return (float)cos(angle); }
-static inline float FxSin(float angle) { return (float)sin(angle); }
-
-static inline void FxRotateY(FxMatrix *out, const FxMatrix *in, float angle) {
-    FxMatrix rot;
-    float c, s;
-    FxIdentity(&rot);
-    c = FxCos(angle);
-    s = FxSin(angle);
-    rot.v[0] = c; rot.v[8] = s; rot.v[10] = c; rot.v[2] = -s;
-    FxConcat(&rot, &rot, in);
-    *out = rot;
-}
+typedef Matrix44 FxMatrix;
 
 /* C7Vec (C7ItemCtorPrivate.h): its empty out-of-line dtor is Vec3c_Dtor. */
 struct FxVec {
@@ -104,12 +57,6 @@ struct FxVec {
         z = vz;
     }
 };
-
-static inline void FxSetTrans(FxMatrix *m, float x, float y, float z) {
-    m->v[12] = x;
-    m->v[13] = y;
-    m->v[14] = z;
-}
 
 extern "C" {
 unsigned char KartItem_IsJumping(void *kart);
@@ -255,11 +202,11 @@ inline void nsCarBodyDamage::clTornadoDamage::Work() {
     if (r > 0) {
         angle = (float)(3.14159265358979323846 / 180.0 * (360.0f * ((float)r / 60.0f)));
     }
-    float amp = 45.0f * FxSin(3.1415927f * Saturate_Double((float)timer / 60.0f, 0.0f, 1.0f));
+    float amp = 45.0f * Mtx44Sin(3.1415927f * Saturate_Double((float)timer / 60.0f, 0.0f, 1.0f));
     angle = 2.0f * angle;
-    start.v[12] = amp * FxCos(angle) + base.x;
+    start.v[12] = amp * Mtx44Cos(angle) + base.x;
     start.v[13] += axis.y;
-    start.v[14] = amp * FxSin(angle) + base.z;
+    start.v[14] = amp * Mtx44Sin(angle) + base.z;
     void *mesh;
     if ((mesh = g_specialFaceMesh) == 0) {
         mesh = 0;
@@ -273,8 +220,8 @@ inline void nsCarBodyDamage::clTornadoDamage::Work() {
             start.v[13] = hit.y - 25.0f;
         }
     }
-    FxRotateY(&mtx, &mtx, 0.10471976f);
-    FxSetTrans(&mtx, start.v[12], start.v[13], start.v[14]);
+    Mtx44RotateY(&mtx, &mtx, 0.10471976f);
+    Mtx44SetTranslation(&mtx, start.v[12], start.v[13], start.v[14]);
     axis.y += -0.85f;
     timer--;
     if (axis.y < 0.0f) {
@@ -323,8 +270,8 @@ inline void nsCarBodyDamage::clTractorBeamDamage::Work() {
             start.v[13] = hit.y - 25.0f;
         }
     }
-    FxRotateY(&mtx, &mtx, 0.20943952f);
-    FxSetTrans(&mtx, start.v[12], start.v[13], start.v[14]);
+    Mtx44RotateY(&mtx, &mtx, 0.20943952f);
+    Mtx44SetTranslation(&mtx, start.v[12], start.v[13], start.v[14]);
     timer--;
     CarObject_SetMatrix(owner->kart, &mtx);
 }
@@ -1014,8 +961,8 @@ bool nsCarBodyDamage::clFlyDamage::Tick() {
         start.v[13] += vel.y;
         start.v[14] += vel.z;
         Snap();
-        FxConcat(&mtx, &mtx, &rot);
-        FxSetTrans(&mtx, start.v[12], start.v[13], start.v[14]);
+        Mtx44Concat(&mtx, &mtx, &rot);
+        Mtx44SetTranslation(&mtx, start.v[12], start.v[13], start.v[14]);
         vel.y += -1.0f;
         timer--;
         CarObject_SetMatrix(owner->kart, &mtx);
@@ -1066,8 +1013,8 @@ bool nsCarBodyDamage::clDamage::Tick() {
     start.v[12] += vel.x;
     start.v[13] += vel.y;
     start.v[14] += vel.z;
-    FxConcat(&mtx, &mtx, &rot);
-    FxSetTrans(&mtx, start.v[12], start.v[13], start.v[14]);
+    Mtx44Concat(&mtx, &mtx, &rot);
+    Mtx44SetTranslation(&mtx, start.v[12], start.v[13], start.v[14]);
     CarObject_SetRotation(owner->kart, &mtx);
     KartItem_SetCarVelocityVec3(owner->kart, &vel);
     return true;

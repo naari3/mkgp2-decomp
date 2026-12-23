@@ -5,7 +5,7 @@
  * the ones some TU accesses; the size is the largest any view declared. */
 typedef struct ClRomEntry ClRomEntry;
 struct ClRomEntry {
-    /* 0x000 */ void *rom;
+    /* 0x000 */ struct clRom *rom;
     /* 0x004 */ const char *path;
 };
 

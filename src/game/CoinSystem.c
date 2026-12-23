@@ -49,67 +49,13 @@ void CoinRows_DrawTimed(void);
 
 #include "game/extlib.h"
 
-static inline HSD_JObj *JObjNext(HSD_JObj *j)
-{
-    return j == 0 ? 0 : j->next;
-}
-
+#include "game/JObjNav.h"
 /* 4x4 matrix helpers, compiled as C. */
 #pragma cplusplus off
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 
-#include "game/types/Matrix44.h"
-
-static inline void Mtx44Identity(struct Matrix44 *m)
-{
-    int i;
-    for (i = 0; i < 16; ++i) m->v[i] = 0.0f;
-    m->v[0] = m->v[5] = m->v[10] = m->v[15] = 1.0f;
-}
-
-static inline void Mtx44Concat(struct Matrix44 *out, const struct Matrix44 *a, const struct Matrix44 *b)
-{
-    float tmp[16];
-    float *m;
-    int k, i, j;
-    if (out == a || out == b) m = tmp;
-    else m = out->v;
-    k = 0;
-    for (i = 0; i < 4; ++i) {
-        for (j = 0; j < 4; ++j) {
-            float sum = a->v[k] * b->v[j];
-            sum += a->v[k + 1] * b->v[4 + j];
-            sum += a->v[k + 2] * b->v[8 + j];
-            sum += a->v[k + 3] * b->v[12 + j];
-            m[k + j] = sum;
-        }
-        k += 4;
-    }
-    if (out == a || out == b) {
-        for (i = 0; i < 16; ++i) out->v[i] = tmp[i];
-    }
-}
-
-static inline float Cosine(float angle) { return (float)cos(angle); }
-static inline float Sine(float angle) { return (float)sin(angle); }
-
-static inline void Mtx44RotateY(struct Matrix44 *out, const struct Matrix44 *in, float angle)
-{
-    struct Matrix44 rot;
-    float c, s;
-    Mtx44Identity(&rot);
-    c = Cosine(angle);
-    s = Sine(angle);
-    rot.v[0] = c; rot.v[8] = s; rot.v[10] = c; rot.v[2] = -s;
-    Mtx44Concat(&rot, &rot, in);
-    *out = rot;
-}
-
-static inline void Mtx44SetTranslation(struct Matrix44 *m, float x, float y, float z)
-{
-    m->v[12] = x; m->v[13] = y; m->v[14] = z;
-}
+#include "game/Matrix44Inline.h"
 
 C_REGION_END
 #pragma cplusplus reset
@@ -194,8 +140,8 @@ extern "C" void CoinRows_Draw(void)
         }
     }
     {
-        HSD_JObj *jobj = JObjNext(Object_GetFirstChildJObj(g_marioCoinModel, 0));
-        GXChannel ch(jobj, HSD_JObjGetDObj(JObjNext(Object_GetFirstChildJObj(g_marioCoinModel, 0))), 0x40000000, 1);
+        HSD_JObj *jobj = HSD_JObjGetNext(Object_GetFirstChildJObj(g_marioCoinModel, 0));
+        GXChannel ch(jobj, HSD_JObjGetDObj(HSD_JObjGetNext(Object_GetFirstChildJObj(g_marioCoinModel, 0))), 0x40000000, 1);
         for (o = g_coinRows; o < g_coinRows + g_coinRowCount; o++) {
             if (o->visible && o->mode == 2) {
                 Object_SetColorAlphaOnly(g_marioCoinModel, o->scale, 0);
