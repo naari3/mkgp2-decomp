@@ -111,6 +111,9 @@ if it spells them):
   loopCAOn/loopCAFade, fade24 -> loopBFFade (the looping SEs it fades and
   ducks the BGM under).
 - clCGameMR: m1C -> goalCamera, m3C -> suikaBall.
+- clMapEffectKP (from its joint names and Update): x0c -> zoneFog, x10/x14 ->
+  fragJoint/fragPhase, x18 -> zoneSe, x1c/x20 -> skydome/skycloud, x24/x28 ->
+  skydomeYaw/skycloudYaw, x2c -> introSe.
 
 ## Kept as they are (12-23)
 

@@ -10,15 +10,15 @@ struct clNormal3D;
 struct clMapEffectKP : clMapEffect {
     PartsList *parts;
     ZoneVolume *zone;
-    float x0c;
-    HSD_JObj *x10;
-    float x14;
-    unsigned char x18;
-    HSD_JObj *x1c;
-    HSD_JObj *x20;
-    float x24;
-    float x28;
-    unsigned char x2c;
+    float zoneFog;
+    HSD_JObj *fragJoint;
+    float fragPhase;
+    unsigned char zoneSe;
+    HSD_JObj *skydome;
+    HSD_JObj *skycloud;
+    float skydomeYaw;
+    float skycloudYaw;
+    unsigned char introSe;
 
     virtual ~clMapEffectKP();
     virtual void Update();
