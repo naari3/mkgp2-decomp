@@ -11829,7 +11829,7 @@
     "@302": "@etb_800066D8",
     "@303": "@eti_80020018"
   },
-  "src/game/KartPreviewObj.c": {
+  "src/game/KartPreviewObj.cpp": {
     "#preserve_comment": "1",
     "__ct__10KartTireFXFiiP8HSD_JObjP8HSD_JObjP8HSD_JObjP8HSD_JObj": "KartTireFX_Ctor",
     "@36": "@etb_8000C690",
