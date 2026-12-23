@@ -62,12 +62,12 @@ KartAudioChannel *AudioChannel_DtorWithSeStop(KartAudioChannel *self, short flag
 }
 
 void KartAudioChannel_Init(KartAudioChannel *self, int charId, unsigned char flag,
-                           unsigned char flag6, int channel, struct SoundSource *source)
+                           unsigned char voicesOn, int channel, struct SoundSource *source)
 {
     self->charId = charId;
     self->enabled = flag;
     self->muted = flag;
-    self->flag6 = flag6;
+    self->voicesOn = voicesOn;
     self->channel = channel;
     self->source = source;
     self->targetVol = 0.0f;
@@ -369,7 +369,7 @@ static inline unsigned char KartItemAudio_IsVoicedItem(int itemId) {
 }
 
 #define KIA_PLAY_VOICE(self, ofs)                                       \
-    if (self->flag6 != 0) {                                           \
+    if (self->voicesOn != 0) {                                           \
         int se = kCharVoiceSeBase[self->charId] + (ofs);                    \
         isJapanese();                                                   \
         SoundMgr_PlaySE(se | ((self->channel & 0xF) << 27));            \
@@ -464,7 +464,7 @@ void SoundObj_PlaySE(KartAudioChannel *self, int ofs)
 {
     int se;
 
-    if (self->flag6 != 0) {
+    if (self->voicesOn != 0) {
         se = ofs + kCharVoiceSeBase[self->charId];
         if (isJapanese() == 1 && self->charId == 10 && ofs == 0) {
             se = 0x1BF;

@@ -118,6 +118,7 @@ if it spells them):
   (SE 0x3E), b/x20 -> shortSeOn/shortSeFrames (0x3B), c/x14 ->
   loopSeOn/loopSeVolume (0x40), d/x1c/x24 -> timedSeOn/timedSeVolume/
   timedSeFrames (0x3F).
+- KartAudioChannel: flag6 -> voicesOn.
 
 ## Kept as they are (12-23)
 
