@@ -560,7 +560,7 @@ config.libs = [
             Object(Matching, "game/KartFootEffect.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/SceneDrawList.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/BombItem_Active.c", extab_padding=b"\x00\x00"),
-            Object(Matching, "game/BtMode_RenderFrame.c", extab_padding=b"\x00\x00"),
+            Object(Matching, "game/BtMode_RenderFrame.cpp", extab_padding=b"\x00\x00"),
             Object(Matching, "game/Backup.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-rostr", "-use_lmw_stmw on"]),
             Object(Matching, "game/SoundMgr_SE.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/clGameBattle.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),

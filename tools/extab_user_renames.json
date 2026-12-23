@@ -1904,7 +1904,7 @@
     "@118": "lbl_80328580",
     "@117": "sdata_806CF1C0_data_80411DF8"
   },
-  "src/game/BtMode_RenderFrame.c": {
+  "src/game/BtMode_RenderFrame.cpp": {
     "extab_BtMode_RenderFrame": "@etb_80009A60",
     "extabindex_BtMode_RenderFrame": "@eti_80022310"
   },
