@@ -100,25 +100,21 @@ void MnPromptPair_Update(MnPromptPair *self) {
     }
 }
 
-MnPromptPair *MnPromptPair_dtor(MnPromptPair *self, short flag) {
-    if (self) {
-        if (self->pedal) {
-            self->pedal->Finish();
-        }
-        if (self->handle) {
-            self->handle->Finish();
-        }
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
+/* Linked as MnPromptPair_dtor. */
+extern "C++" MnPromptPair::~MnPromptPair() {
+    if (pedal) {
+        pedal->Finish();
     }
-    return self;
+    if (handle) {
+        handle->Finish();
+    }
 }
 
-void MnPromptPair_ctor(MnPromptPair *self, int layer) {
-    self->layer = layer;
-    self->pedal = 0;
-    self->handle = 0;
+/* Linked as MnPromptPair_ctor. */
+extern "C++" MnPromptPair::MnPromptPair(int layer) {
+    this->layer = layer;
+    pedal = 0;
+    handle = 0;
 }
 
 }

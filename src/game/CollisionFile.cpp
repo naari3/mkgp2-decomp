@@ -1,4 +1,4 @@
-/* CollisionFile, 0x801F98E8..0x801F9AAC: CollisionFile_Destroy, then
+/* CollisionFile, 0x801F98E8..0x801F9AAC: the destructor (CollisionFile_Destroy), then
  * CollisionFile_Load @ 0x801F9954, the constructor.
  * Native member initialization plus the inline type-count helper recover
  * the shared zero and indexed table walk. Remaining mismatch: the two
@@ -54,19 +54,17 @@ static inline int CountCollisionTypes(const CollisionTypeEntry *types) {
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
 
-/* The destructor, first in .text. */
-CollisionFile *CollisionFile_Destroy(CollisionFile *self, short flag) {
-    if (self != 0) {
-        if (self->data != 0) {
-            OSFreeToHeap(__OSCurrHeap, self->data);
-            self->data = 0;
-            self->size = 0;
-        }
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
+inline void CollisionFile::Free() {
+    if (data != 0) {
+        OSFreeToHeap(__OSCurrHeap, data);
+        data = 0;
+        size = 0;
     }
-    return self;
+}
+
+/* The destructor, first in .text (linked as CollisionFile_Destroy). */
+extern "C++" CollisionFile::~CollisionFile() {
+    Free();
 }
 
 }
@@ -97,11 +95,7 @@ CollisionFile::CollisionFile(const char *path) : size(0), data(0), collision(0) 
             goto close;
         }
     }
-    if (self->data) {
-        OSFreeToHeap(__OSCurrHeap, self->data);
-        self->data = 0;
-        self->size = 0;
-    }
+    Free();
     self->collision = 0;
 close:
     while (!DVDClose(&file)) {}

@@ -60,7 +60,7 @@ clCSPartsMsgWindow::clCSPartsMsgWindow() {
 
 clCSPartsMsgWindow::~clCSPartsMsgWindow() {
     ReleaseResource(0x57F);
-    MnPromptPair_dtor(prompts, 1);
+    delete prompts;
 }
 
 void clCSPartsMsgWindow::Put(int id, int flag, float x, float y, float w, float h, float r, float g, float b, float a) {

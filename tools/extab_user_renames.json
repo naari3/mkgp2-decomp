@@ -1,4 +1,24 @@
 {
+  "src/game/MnPromptPair.cpp": {
+    "__ct__12MnPromptPairFi": "MnPromptPair_ctor",
+    "__dt__12MnPromptPairFv": "MnPromptPair_dtor",
+    "@55": "@etb_8000FF60",
+    "@56": "@eti_80025E38",
+    "@65": "@etb_8000FF68",
+    "@66": "@eti_80025E44",
+    "@74": "@etb_8000FF70",
+    "@75": "@eti_80025E50",
+    "@85": "@etb_8000FF78",
+    "@86": "@eti_80025E5C",
+    "@96": "@etb_8000FF80",
+    "@97": "@eti_80025E68",
+    "@122": "@etb_8000FF88",
+    "@123": "@eti_80025E74",
+    "@152": "@etb_8000FF90",
+    "@153": "@eti_80025E80",
+    "@166": "@etb_8000FF98",
+    "@167": "@eti_80025E8C"
+  },
   "src/game/MemoryManager_Alloc.cpp": {
     "__nw__FUlPc": "MemoryManager_AllocTagged",
     "__dla__FPv": "MemoryManager_Free",
@@ -2976,26 +2996,27 @@
   },
   "src/game/PushPrompt.c": {
     "__ct__12MnPromptPairFi": "MnPromptPair_ctor",
+    "__dt__12MnPromptPairFv": "MnPromptPair_dtor",
     "extab_fn_80141B08": "@etb_8000D7EC",
     "extabindex_fn_80141B08": "@eti_800250AC",
     "__RTTI__17clCSPartsInerface": "data_8048EC90_data_806CF6E8",
+    "@69": "@etb_8000D7DC",
+    "@70": "@eti_80025094",
+    "@73": "@etb_8000D7E4",
+    "@74": "@eti_800250A0",
+    "@140": "@etb_8000D7EC",
+    "@141": "@eti_800250AC",
+    "@145": "@etb_8000D7F4",
+    "@146": "@eti_800250B8",
+    "@149": "@etb_8000D7FC",
+    "@150": "@eti_800250C4",
+    "@155": "@etb_8000D804",
+    "@156": "@eti_800250D0",
+    "@160": "@etb_8000D80C",
+    "@161": "@eti_800250DC",
     "@64": "global:lbl_803608A8",
     "@66": "global:lbl_803608BC",
     "@65": "sdata_806CF1C0_data_8048ED28",
-    "@70": "@eti_80025094",
-    "@69": "@etb_8000D7DC",
-    "@74": "@eti_800250A0",
-    "@73": "@etb_8000D7E4",
-    "@141": "@eti_800250AC",
-    "@140": "@etb_8000D7EC",
-    "@146": "@eti_800250B8",
-    "@145": "@etb_8000D7F4",
-    "@150": "@eti_800250C4",
-    "@149": "@etb_8000D7FC",
-    "@156": "@eti_800250D0",
-    "@155": "@etb_8000D804",
-    "@161": "@eti_800250DC",
-    "@160": "@etb_8000D80C",
     "@29": "PushPrompt_rodata_803607A8"
   },
   "src/game/ResultFx.cpp": {
@@ -7385,7 +7406,12 @@
     "@68": "lbl_806D7E20"
   },
   "src/game/CollisionFile.cpp": {
-    "__ct__13CollisionFileFPCc": "CollisionFile_Load"
+    "__ct__13CollisionFileFPCc": "CollisionFile_Load",
+    "__dt__13CollisionFileFv": "CollisionFile_Destroy",
+    "@34": "@etb_800176E8",
+    "@35": "@eti_800290E4",
+    "@66": "@etb_800176F0",
+    "@67": "@eti_800290F0"
   },
   "src/game/ItemSelectAllowed.c": {
     "@124": "lbl_803DC504",
@@ -8547,6 +8573,7 @@
   "src/game/clCSPartsYNWindow.c": {
     "__RTTI__17clCSPartsInerface": "data_8048EEE8_data_806CF7A0",
     "__ct__12MnPromptPairFi": "MnPromptPair_ctor",
+    "__dt__12MnPromptPairFv": "MnPromptPair_dtor",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "YnSelectSound": "UiSE_SelectChange",

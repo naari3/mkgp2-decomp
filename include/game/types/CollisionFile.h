@@ -11,7 +11,8 @@ typedef struct CollisionFile {
     void *collision;
 #ifdef __cplusplus
     CollisionFile(const char *path);
-    ~CollisionFile(); /* CollisionFile_Destroy */
+    ~CollisionFile(); /* linked as CollisionFile_Destroy */
+    void Free(); /* returns the buffer to the heap; inline in CollisionFile.cpp */
 #endif
 } CollisionFile;
 
