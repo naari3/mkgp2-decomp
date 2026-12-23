@@ -11,7 +11,6 @@ struct InputObject *InputMgr_GetPlayer(struct InputObject **mgr, unsigned int pl
 /* ---- InputObj_TickAndDispatch.cpp ---- */
 #pragma push
 #pragma exceptions on
-#pragma cplusplus on
 class InputDevice {
 public:
     virtual void v0();
@@ -42,12 +41,8 @@ extern "C" void InputObj_TickAndDispatch(InputObj *input) {
 /* ---- InputMgr.c ---- */
 #pragma push
 #pragma exceptions on
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /* Native C++ ownership for the input manager and its virtual input object. */
 #include "game/types/size_t.h"
-C_REGION_END
-#pragma cplusplus on
 void *operator new(size_t);
 void operator delete(void *);
 extern "C" void JvsInput_ResetCalibration(void);
