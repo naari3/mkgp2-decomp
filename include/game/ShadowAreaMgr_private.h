@@ -56,6 +56,7 @@ struct ShadowAreaEntry {
     ShadowAreaMesh src;
     ShadowAreaEdge edges[6];
     ShadowAreaEntry();
+    u8 Contains(const Vec3f &p) const;
     int ComputeEdgeNormals(struct ShadowAreaSrc *src);
 };
 
@@ -93,6 +94,7 @@ public:
 
     clShadowManager(void *archive);
     virtual ~clShadowManager();
+    int BuildFromArchive(void *archive);
 };
 typedef clShadowManager ShadowAreaMgr;
 

@@ -96,17 +96,17 @@ extern "C" int ShadowAreaMgr_Destroy(void)
     return 1;
 }
 
-static inline u8 ShadowAreaEntry_Contains(const ShadowAreaEntry *entry, const Vec3f &p)
+inline u8 ShadowAreaEntry::Contains(const Vec3f &p) const
 {
-    if (!entry->valid) {
+    if (!valid) {
         return FALSE;
     }
     for (int i = 0; i < 6; i++) {
         Vec3f d;
-        d.x = p.x - entry->edges[i].point.x;
-        d.y = p.y - entry->edges[i].point.y;
-        d.z = p.z - entry->edges[i].point.z;
-        if (d.Dot(entry->edges[i].normal) < 0.0f) {
+        d.x = p.x - edges[i].point.x;
+        d.y = p.y - edges[i].point.y;
+        d.z = p.z - edges[i].point.z;
+        if (d.Dot(edges[i].normal) < 0.0f) {
             return FALSE;
         }
     }
@@ -119,7 +119,7 @@ extern "C" int ShadowAreaMgr_QueryPoint(const ShadowAreaMgr *self, float x, floa
     int i = self->count;
     while (i > 0) {
         i--;
-        if (ShadowAreaEntry_Contains(&self->entries[i], p) == TRUE) {
+        if (self->entries[i].Contains(p) == TRUE) {
             return 1;
         }
     }
@@ -127,7 +127,7 @@ extern "C" int ShadowAreaMgr_QueryPoint(const ShadowAreaMgr *self, float x, floa
 }
 
 #pragma use_lmw_stmw on
-extern "C" int ShadowAreaMgr_BuildFromArchive(ShadowAreaMgr *self, void *archive)
+int clShadowManager::BuildFromArchive(void *archive)
 {
     u8 buf[0x120];
     HSD_JObj *root;
@@ -147,7 +147,7 @@ extern "C" int ShadowAreaMgr_BuildFromArchive(ShadowAreaMgr *self, void *archive
             it = DObjGetPObj(node);
             while (it != 0) {
                 if (DList_GetPObjWorldQuads(root, it, buf) == 1) {
-                    (&self->entries[count])->ComputeEdgeNormals((ShadowAreaSrc *)buf);
+                    (&entries[count])->ComputeEdgeNormals((ShadowAreaSrc *)buf);
                     it = PObjNext(it);
                     count++;
                     if (count >= 0x40) {
@@ -167,7 +167,7 @@ extern "C" int ShadowAreaMgr_BuildFromArchive(ShadowAreaMgr *self, void *archive
 clShadowManager::clShadowManager(void *archive)
 {
     count = 0;
-    count = ShadowAreaMgr_BuildFromArchive(this, archive);
+    count = BuildFromArchive(archive);
     DebugPrintf("all shadow area object %d\n", count);
 }
 

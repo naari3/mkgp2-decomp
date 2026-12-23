@@ -254,6 +254,7 @@ ItemSelectChildSprite_SetItem	SetItem__21ItemSelectChildSpriteFiUc
 ItemSelectChildSprite_Draw	Draw__21ItemSelectChildSpriteFv
 ItemSelectChildSprite_Update	Update__21ItemSelectChildSpriteFi
 ShadowAreaEntry_ComputeEdgeNormals	ComputeEdgeNormals__15ShadowAreaEntryFP13ShadowAreaSrc
+ShadowAreaMgr_BuildFromArchive	BuildFromArchive__15clShadowManagerFPv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
