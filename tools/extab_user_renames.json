@@ -10518,15 +10518,15 @@
     "@280": "@etb_80011DFC",
     "@281": "@eti_80026E34"
   },
-  "src/game/BananaField.c": {
+  "src/game/BananaField.cpp": {
     "@34": "@etb_800124B0",
     "@35": "@eti_80027314",
     "@62": "@etb_800124B8",
     "@63": "@eti_80027320",
-    "@91": "@etb_800124C0",
-    "@92": "@eti_8002732C",
-    "@113": "@etb_800124D8",
-    "@114": "@eti_80027338"
+    "@92": "@etb_800124C0",
+    "@93": "@eti_8002732C",
+    "@114": "@etb_800124D8",
+    "@115": "@eti_80027338"
   },
   "src/game/PathFollower.cpp": {
     "__ct__14FollowerCursorFPv": "PathCursor_InitFromPath",
