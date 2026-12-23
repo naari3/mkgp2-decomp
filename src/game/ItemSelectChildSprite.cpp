@@ -173,7 +173,7 @@ extern "C" void ItemSelectChildSprite_SetItem(ItemSelectChildSprite *self, int i
             if (1.0f == value || 0.0f == value)
                 Tween_Set(effect->fade.p, 5, 1.0f, 0.0f);
         }
-        ItemAliasSprite_SetItem(self->item, item);
+        self->item->SetItem(item);
     }
 }
 extern "C" void ItemSelectChildSprite_Draw(ItemSelectChildSprite *self) {

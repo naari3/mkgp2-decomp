@@ -18,6 +18,22 @@ public:
     virtual int Update();
     virtual void Draw();
 
+    /* state. advance steps to the next number. The other modes go SELECT,
+     * CLEAR_OTHERS, CONFIRM, EXIT; versus jumps from SELECT to VS_DECIDED
+     * and goes on through VS_SYNC (wait for the other cabinets'
+     * class), VS_SHOW_PICK and VS_EXIT. */
+    enum State {
+        STATE_INTRO = 0,
+        STATE_SELECT = 1,
+        STATE_CLEAR_OTHERS = 2,
+        STATE_CONFIRM = 3,
+        STATE_EXIT = 4,
+        STATE_VS_DECIDED = 9,
+        STATE_VS_SYNC = 10,
+        STATE_VS_SHOW_PICK = 11,
+        STATE_VS_EXIT = 12
+    };
+
     unsigned char advance;       /* 0x04 step to the next state */
     unsigned char mode;          /* 0x05 1 = extra mode */
     unsigned char fading;        /* 0x06 */

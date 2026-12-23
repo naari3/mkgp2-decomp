@@ -7,11 +7,11 @@ typedef struct KartEffectFadeTransit KartEffectFadeTransit;
 struct KartMovement;
 #ifdef __cplusplus
 struct TornadoEffect;
-struct PlayCamera;
+struct clPlayCamera;
 #endif
 struct KartEffectFadeTransit {
 #ifdef __cplusplus
-    KartEffectFadeTransit(struct KartMovement *, struct TornadoEffect *, struct PlayCamera *, unsigned char);
+    KartEffectFadeTransit(struct KartMovement *, struct TornadoEffect *, struct clPlayCamera *, unsigned char);
     ~KartEffectFadeTransit();
 #endif
     /* 0x000 */ unsigned char isPlayer;  /* also shakes the camera */

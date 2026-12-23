@@ -44,7 +44,6 @@ float Tween_GetValue(clCounterInterface *);
 #include "game/types/tween_set_order.h"
 void Tween_Set(clCounterInterface *, int, float, float);
 void TweenI_Set(clCounterInterface *, int, int, int);
-void ItemAliasSprite_SetItem(ItemAliasSprite *, int);
 void ItemAliasSprite_Render(ItemAliasSprite *);
 void SpriteHandle_DrawSingleLayer(int);
 }

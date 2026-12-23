@@ -472,36 +472,36 @@ static inline void AddLift(clCarObject *car, float lift) {
     CarObject_GetRenderObj(car)->swayPhase += lift;
 }
 
-extern "C" void JumpGauge_Update(JumpGauge *g, clCarObject *car) {
-    if ((g->running || g->start) && car != 0) {
+void JumpGauge::Update(clCarObject *car) {
+    if ((this->running || this->start) && car != 0) {
         KartPos pos;
         float *m = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(car));
         pos.Set(m[3], m[7], m[11]);
-        if (g->start == 1) {
-            g->start = 0;
-            if (!g->running && !g->landed) {
-                g->running = 1;
-                CarObject_GetRenderObj(car)->animStep = g->step;
-                CarObject_GetRenderObj(car)->dt = g->step;
+        if (this->start == 1) {
+            this->start = 0;
+            if (!this->running && !this->landed) {
+                this->running = 1;
+                CarObject_GetRenderObj(car)->animStep = this->step;
+                CarObject_GetRenderObj(car)->dt = this->step;
                 {
                     float speed = CarObject_GetRenderObj(car)->GetSpeed();
-                    float factor = g->step;
+                    float factor = this->step;
                     factor = MultiplySpeed(factor, speed);
                     CarObject_GetRenderObj(car)->speed = factor;
                 }
-                g->lift = -(98.67f * (1.0f - g->step));
+                this->lift = -(98.67f * (1.0f - this->step));
             }
         }
-        if (g->running == 1 && g->landed == 1) {
-            g->start = 0;
-            g->running = 0;
-            g->landed = 0;
+        if (this->running == 1 && this->landed == 1) {
+            this->start = 0;
+            this->running = 0;
+            this->landed = 0;
             car->physicsOn = 1;
             { KartDriver *r = CarObject_GetRenderObj(car); r->animStep = 1.0f; }
             { KartDriver *r = CarObject_GetRenderObj(car); r->dt = 1.0f; }
             {
                 float speed = CarObject_GetRenderObj(car)->GetSpeed();
-                float factor = g->div;
+                float factor = this->div;
                 factor = MultiplySpeed(factor, speed);
                 CarObject_GetRenderObj(car)->speed = factor;
             }
@@ -510,10 +510,10 @@ extern "C" void JumpGauge_Update(JumpGauge *g, clCarObject *car) {
             }
             return;
         }
-        if (++g->count >= g->div) {
-            g->count = 0;
+        if (++this->count >= this->div) {
+            this->count = 0;
             float h = TornadoEffect_GetSpinAngle(KartItem_GetCarObjectSoundCh(car));
-            memcpy(g->mtx, CarObject_GetTransformMatrix(car), 0x40);
+            memcpy(this->mtx, CarObject_GetTransformMatrix(car), 0x40);
             car->physicsOn = 1;
             CarObject_FrameUpdate(car, 0);
             car->physicsOn = 0;
@@ -521,7 +521,7 @@ extern "C" void JumpGauge_Update(JumpGauge *g, clCarObject *car) {
                 if (SoundMgr_IsActive(0x42) == 1) {
                     SoundMgr_FadeOut(0x42, 1);
                 }
-                g->landed = 1;
+                this->landed = 1;
             }
             m = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(car));
             float x = m[3];
@@ -530,32 +530,32 @@ extern "C" void JumpGauge_Update(JumpGauge *g, clCarObject *car) {
             float cur[16];
             memcpy(cur, CarObject_GetTransformMatrix(car), 0x40);
             for (int i = 0; i < 16; i++) {
-                g->delta[i] = g->step * (cur[i] - g->mtx[i]);
+                this->delta[i] = this->step * (cur[i] - this->mtx[i]);
             }
-            g->delta[12] = g->step * (x - pos.x);
-            g->delta[13] = g->step * (y - pos.y);
-            g->delta[14] = g->step * (z - pos.z);
-            g->spin = g->step * (TornadoEffect_GetSpinAngle(KartItem_GetCarObjectSoundCh(car)) - h);
+            this->delta[12] = this->step * (x - pos.x);
+            this->delta[13] = this->step * (y - pos.y);
+            this->delta[14] = this->step * (z - pos.z);
+            this->spin = this->step * (TornadoEffect_GetSpinAngle(KartItem_GetCarObjectSoundCh(car)) - h);
             {
-                float lift = g->lift;
+                float lift = this->lift;
                 KartDriver *r = CarObject_GetRenderObj(car);
                 r->swayPhase += lift;
             }
             if (CarObject_GetRenderObj(car)->ponytail != 0) {
-                Object_SetAnimSpeed(CarObject_GetRenderObj(car)->ponytail, g->step);
+                Object_SetAnimSpeed(CarObject_GetRenderObj(car)->ponytail, this->step);
             }
         }
-        float lift = g->lift;
+        float lift = this->lift;
         KartDriver *r = CarObject_GetRenderObj(car);
         r->swayPhase += lift;
-        g->mtx[12] = pos.x;
-        g->mtx[13] = pos.y;
-        g->mtx[14] = pos.z;
+        this->mtx[12] = pos.x;
+        this->mtx[13] = pos.y;
+        this->mtx[14] = pos.z;
         for (int i = 0; i < 16; i++) {
-            g->mtx[i] += g->delta[i];
+            this->mtx[i] += this->delta[i];
         }
-        CarObject_SetMatrix(car, g->mtx);
-        KartDriver_AddTireSpin(CarObject_GetRenderObj(car), g->spin * g->count);
+        CarObject_SetMatrix(car, this->mtx);
+        KartDriver_AddTireSpin(CarObject_GetRenderObj(car), this->spin * this->count);
     }
 }
 
@@ -575,64 +575,64 @@ static inline void TickSlot(GridSlot *s, float rise) {
     }
 }
 
-extern "C" void LandingGrid_Update(LandingGrid *g) {
+void LandingGrid::Update() {
     if (IsCardValid()) {
         float rise = 0.3f;
         for (int i = 0; i < 15; i++) {
             for (int j = 0; j < 5; j++) {
-                TickSlot(&g->cells[i].slots[j], rise);
+                TickSlot(&this->cells[i].slots[j], rise);
             }
-            if (g->cells[i].visible > 0) {
-                g->cells[i].y -= 0.5f * Cosf_LUT_Wrap(2.25f * g->cells[i].frame);
-                g->cells[i].rot += 10.0f;
-                g->cells[i].alpha = 1.0f - g->cells[i].frame / 40.0f;
-                if ((g->cells[i].frame & 3) == 0) {
+            if (this->cells[i].visible > 0) {
+                this->cells[i].y -= 0.5f * Cosf_LUT_Wrap(2.25f * this->cells[i].frame);
+                this->cells[i].rot += 10.0f;
+                this->cells[i].alpha = 1.0f - this->cells[i].frame / 40.0f;
+                if ((this->cells[i].frame & 3) == 0) {
                     for (int j = 0; j < 5; j++) {
-                        if (g->cells[i].slots[j].age < 0) {
-                            g->cells[i].slots[j].age = 0;
-                            g->cells[i].slots[j].x = 10.0f * LUT_Sin12Bit(360.0f * g_randTable64[g->sparkle]) + g->cells[i].x;
-                            g->cells[i].slots[j].y = 5.0f * LUT_Sin12Bit(360.0f * g_randTable64[g->sparkle]) + g->cells[i].y;
-                            if (++g->sparkle >= 64) {
-                                g->sparkle = 0;
+                        if (this->cells[i].slots[j].age < 0) {
+                            this->cells[i].slots[j].age = 0;
+                            this->cells[i].slots[j].x = 10.0f * LUT_Sin12Bit(360.0f * g_randTable64[this->sparkle]) + this->cells[i].x;
+                            this->cells[i].slots[j].y = 5.0f * LUT_Sin12Bit(360.0f * g_randTable64[this->sparkle]) + this->cells[i].y;
+                            if (++this->sparkle >= 64) {
+                                this->sparkle = 0;
                             }
                             break;
                         }
                     }
                 }
-                if (g->cells[i].frame >= 50) {
-                    g->cells2[i].visible = 1;
-                    g->cells[i].visible = 0;
+                if (this->cells[i].frame >= 50) {
+                    this->cells2[i].visible = 1;
+                    this->cells[i].visible = 0;
                 }
-                if (g->cells[i].frame < 300) {
-                    g->cells[i].frame++;
+                if (this->cells[i].frame < 300) {
+                    this->cells[i].frame++;
                 }
             }
-            if (g->cells2[i].visible > 0) {
-                if (g->cells2[i].frame < 40) {
-                    g->cells2[i].alpha = g->cells2[i].frame / 40.0f;
+            if (this->cells2[i].visible > 0) {
+                if (this->cells2[i].frame < 40) {
+                    this->cells2[i].alpha = this->cells2[i].frame / 40.0f;
                 }
-                g->cells2[i].rot = g->spin;
-                if (g->cells2[i].frame < 300) {
-                    g->cells2[i].frame++;
+                this->cells2[i].rot = this->spin;
+                if (this->cells2[i].frame < 300) {
+                    this->cells2[i].frame++;
                 }
             }
         }
-        g->spin += 1.0f;
-        if (g->spin > 360.0f) {
-            g->spin -= 360.0f;
+        this->spin += 1.0f;
+        if (this->spin > 360.0f) {
+            this->spin -= 360.0f;
         }
-        if (g->pending > 0 && g->delay <= 0) {
-            g->cells[g->next].visible = 1;
-            g->next++;
-            g->pending--;
-            g->delay = 10;
+        if (this->pending > 0 && this->delay <= 0) {
+            this->cells[this->next].visible = 1;
+            this->next++;
+            this->pending--;
+            this->delay = 10;
             if (SoundMgr_IsActive(0xAB) == 1) {
                 SoundMgr_Stop(0xAB);
             }
             SoundMgr_PlaySE(0xAB);
         }
-        if (g->delay > 0) {
-            g->delay--;
+        if (this->delay > 0) {
+            this->delay--;
         }
     }
 }
@@ -801,7 +801,7 @@ int clCGameDN::Update() {
         ready = 1;
     }
     ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
-    JumpGauge_Update(gauge, car);
+    gauge->Update(car);
     ItemSelectChildSprite_Update(itemSlot, ready);
     JumpDistanceMode_HandlePhysics(this);
     Fog_UpdateFromCourseScene3D();
@@ -826,7 +826,7 @@ int clCGameDN::Update() {
             g_raceEnded = 1;
         }
     }
-    LandingGrid_Update(grid);
+    grid->Update();
     HudManager_SetSpeed(hud, g_raceTimeRemaining);
     HudManager_SetSpeedPercent(hud, 100.0f * CarObject_CalcSpeedRatio(car));
     HudManager_SetKartSpeed(hud, KartItem_GetCurrentSpeedWithBonus(car));

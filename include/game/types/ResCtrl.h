@@ -70,6 +70,7 @@ struct ResCtrl {
         z = pz;
     }
 #endif
+    unsigned char IsOnScreen();
 };
 
 #endif /* GAME_TYPES_RESCTRL_H */

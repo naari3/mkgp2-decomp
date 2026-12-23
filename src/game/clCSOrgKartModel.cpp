@@ -260,9 +260,9 @@ void clCSOrgKartModel::Draw() {
 }
 
 
-extern "C" void clCSOrgKartModel_SetViewOffset(clCSOrgKartModel *m, float x, float y) {
-    m->viewX = x;
-    m->viewY = y;
+void clCSOrgKartModel::SetViewOffset(float x, float y) {
+    this->viewX = x;
+    this->viewY = y;
 }
 
 /* ---- was ObjGroup.c (0x8021A430..0x8021A7BC): the setters that apply a

@@ -218,6 +218,23 @@ SpritePairOwner_SetFrontPos	SetFrontPos__15SpritePairOwnerFff
 SpritePairOwner_Draw	Draw__15SpritePairOwnerFv
 SpritePairOwner_FadeOut	FadeOut__15SpritePairOwnerFv
 SpritePairOwner_FadeIn	FadeIn__15SpritePairOwnerFv
+ModelHandle_SetInstance	SetInstance__11ModelHandleFP10clNormal3D
+ModelHandle_DecRefcountToZero	DecRefcountToZero__11ModelHandleFv
+ModelHandle_IncRefcount	IncRefcount__11ModelHandleFv
+ModelHandle_GetInstance	GetInstance__11ModelHandleFv
+ModelHandle_GetArchive	GetArchive__11ModelHandleFv
+SpriteHandle_Draw	Draw__12SpriteHandleFv
+SpriteHandle_UpdateClipFlags	UpdateClipFlags__12SpriteHandleFv
+clItemBox_IsPickedUp	IsPickedUp__9clItemBoxFv
+clItemBox_ResetTimer	ResetTimer__9clItemBoxFv
+Occluder_Init	Init__8OccluderFPC4Vec3PC4Vec3PC4Vec3PC4Vec3
+FaceDrawModel_Draw	Draw__13FaceDrawModelFv
+ItemAliasSprite_SetItem	SetItem__15ItemAliasSpriteFi
+ResCtrl_IsOnScreen	IsOnScreen__7ResCtrlFv
+clAreaData_Append	Append__10clAreaDataFP10clAreaData
+JumpGauge_Update	Update__9JumpGaugeFP11clCarObject
+LandingGrid_Update	Update__11LandingGridFv
+clCSOrgKartModel_SetViewOffset	SetViewOffset__16clCSOrgKartModelFff
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -571,6 +588,20 @@ clCarObject_CancelItem	@12@CancelItem__11clCarObjectFv
 KartItem_ApplyImpactReflectAndDampVelocity	Respond__11clCarObjectFPfPfPf (now a member, car.cpp)
 KartItem_OnKartHit	Collide__11clCarObjectFP10KartDriver (now a member, car.cpp)
 clCarObject_Collide	@12@Collide__11clCarObjectFP10KartDriver
+WarpAutoRun_Init	__ct__11WarpAutoRunFb
+Free_IfOwnedShort	__dt__11WarpAutoRunFv
+InputCmd_Init	__ct__8InputCmdFi
+KartMovement_Dtor	__dt__12KartMovementFv
+clItemBoxResponder_Ctor	__ct__18clItemBoxResponderFPf
+clHitReaction_Init	__ct__13clHitReactionFv
+EffectSteering_Ctor	__ct__14EffectSteeringFP11clCarObjectUc
+KartItemSubObject_Dtor	__dt__12C7ItemOwnersFv
+KartItemSubObject_Ctor	__ct__12C7ItemOwnersFPv
+EffectSpeed_Init	__ct__14SpeedInitOwnerFPv
+EffectSpeed_Dtor	__dt__14SpeedInitOwnerFv
+InputCmd_Dtor	__dt__8InputCmdFv
+PlayCamera_Init	__ct__12clPlayCameraFiiiP12KartMovementUcUcUcf
+PlayCamera_Dtor	__dt__12clPlayCameraFv
 ```
 
 ## Kept as they are (12-23)
@@ -670,3 +701,14 @@ Offset- or number-style names left alone, and why:
 - include/game/types/ClStr.h: ClStr is now a typedef of std::_RefCountedPtr<char, std::_Array<char> >
   (MSL); car.cpp calls its constructor as __ct__Q23std34_RefCountedPtr<c,Q23std9_Array<c>>FPc
   (bound to SharedPtr_Init until STLContainer.cpp carries that name).
+- car.cpp (12-23, lane 1): the camera is clPlayCamera (types/clPlayCamera.h):
+  AIOwn<clPlayCamera>, symbol __dt__19AIOwn<10PlayCamera>Fv ->
+  __dt__21AIOwn<12clPlayCamera>Fv; KartEffectFadeTransit's constructor takes a
+  clPlayCamera*. clCarObject's constructor takes camArg as unsigned char (the
+  camera constructor's isPlayer; the target passes it unmasked), so its
+  symbol alias is __ct__11clCarObjectFiifffiiUciUcUc (CarObject_Init).
+  Most of car.cpp's former C blocks (HandleObstacleHit .. KartItem_Tick, the
+  hand extab tables) are compiled as C++ now; the prototype block, the
+  CarObject_FrameUpdate/ApplyInput block (C++ emits CmuQuat's weak dtor with
+  an extab entry), the ItemEffect_* block (one function schedules
+  differently) and the tail stay C.

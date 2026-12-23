@@ -5645,6 +5645,13 @@ Writing the real member in the defining unit is a pure restoration:
    otherwise the link fails with `undefined: 'Old_Name'`.
 4. `extab_renumber.py --write`, `fix_at_keys.py`, reconfigure, clean build.
 
+Not every such name is a constructor: TexMgr_Init calls memset and does
+not hand `self` back in r3 (as `TextManager::TextManager()` it is one
+instruction longer, 9 words off), so it is a plain Init function and the
+header's inline `TextManager() { TexMgr_Init(this); }` is the right form;
+the `TEXTMANAGER_EXTERN_CTOR` users with the `__ct__11TextManagerFv` rename
+are the stand-in. A leaf that never touches r3 cannot tell the two apart.
+
 Done: WarpDashMgr.cpp (WarpAutoRun), TransparentDraw.cpp (TDrawEntry),
 LObjList.cpp (LObjList), Sprite.cpp (Sprite, 3 + 1), MnPromptPair.cpp (its
 two users now `delete` it), CollisionFile.cpp (destructor, with an inline
@@ -5658,8 +5665,11 @@ PathCursor_Free / _InitFromPath (PathCursor.c), CourseEnvironment_Ctor /
 _Dtor, Quat_Dtor (auto_ONKARTHIT_block.c), KartEffectFadeTransit_Init /
 _Dtor, AudioChannel_DtorWithSeStop / KartAudioChannel_Init, ItemSelect_Init
 (takes the vtable as a parameter now), PlayCamera_Dtor (ShadowBillboard.c),
-GXChannel_Init / _Dtor (extlib.cpp uses the C struct of GXChannelPrivate.h;
-needs the class of types/GXChannel.h),
+GXChannel_Init / _Dtor (extlib.cpp uses the C struct of GXChannelPrivate.h
+inside a C region: with the class of types/GXChannel.h in its place
+GXChannel_PushTransform, an `int` function that falls off its end, stops
+compiling with "return value expected"; the unit has to leave the C region
+first),
 PcbConn_MarkDisabled (the class is a stand-in `TCPConnObject` in
 PCBCheck.c), LapBannerScene_Dtor, MemoryManager_TimedFreeIfActive and
 CardTaskPrintJob_InitStateVector (PrintState), ItemEffectBus_Init / _Dtor,

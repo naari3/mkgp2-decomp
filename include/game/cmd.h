@@ -9,7 +9,6 @@
 extern "C" {
 #endif
 
-void InputCmd_Dtor(void *, int);
 unsigned char InputCmd_GetDetectedFlag(void *cmd);
 void InputCmd_PushSample(void *, int, float, float, float);
 void InputCmd_TickAndDetectAndClear(void *);

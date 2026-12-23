@@ -23,6 +23,7 @@ struct FaceDrawModel {
     /* 0x02C */ struct FaceDrawSub *sub;
     /* 0x030 */ void *models[2];
     /* 0x038 */ int timer;
+    void Draw();
 };
 
 #endif /* GAME_TYPES_FACEDRAWMODEL_H */

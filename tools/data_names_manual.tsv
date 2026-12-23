@@ -34,10 +34,10 @@ lbl_803F7690	CarObjectManager_vtable_803F7690	vptr stored by the CarObjectManage
 lbl_803FE068	__vt__28teSingleton<13clDrawManager>	vptr stored by DrawManager_GetOrCreate / clDrawMan_Dtor
 lbl_803FE0B8	__vt__32teSingleton<17clPlaneHitManager>	vptr stored by SpecialFaceMesh_Ctor/Dtor
 lbl_803FE3C0	__vt__29teSingleton<14clScreenEffect>	vptr stored by TransitionEffect ctor/dtor
-lbl_803F9D00	clItemBoxResponder_vtable_803F9D00	vptr stored by clItemBoxResponder_Ctor
+lbl_803F9D00	clItemBoxResponder_vtable_803F9D00	vptr stored by __ct__18clItemBoxResponderFPf
 lbl_80411DD0	WarpZone_vtable_80411DD0	vptr restored by WarpZone_VtableTrim / dtor
 lbl_803F5658	ObjectBase_vtable_803F5658	base vptr stored by GameMode_BaseInit / ObjectBase_Dtor
-lbl_803F7738	KartItemSubObject_vtable_803F7738	base vptr stored by KartItemSubObject_Ctor and the ItemEffect* dtors
+lbl_803F7738	KartItemSubObject_vtable_803F7738	base vptr stored by __ct__12C7ItemOwnersFPv and the ItemEffect* dtors
 lbl_806D14A8	g_normal3DWrapMgr	cLNormal3DWrap_Mgr singleton (VfxSlot_BindResource acquires slots from it)
 lbl_803F57E0	g_mjobjClassInfo	HSD class info initialised by model_jobj_ClassInit
 lbl_803F5888	g_mobj1ClassInfo	HSD class info initialised by MObj1_ClassInit

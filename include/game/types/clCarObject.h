@@ -20,7 +20,7 @@ struct KartMovement;
 struct KartDriver;
 struct InputCmd;
 struct TornadoEffect;
-struct PlayCamera;
+struct clPlayCamera;
 struct KartEffectFadeTransit;
 struct CarSubOwned;
 struct EffectSteering;
@@ -44,7 +44,7 @@ public:
     AIOwn<KartDriver> driver;              /* 0x2c */
     AIOwn<InputCmd> input;               /* 0x30 */
     AIOwn<TornadoEffect> tornado;             /* 0x34 */
-    AIOwn<PlayCamera> camera;              /* 0x38 */
+    AIOwn<clPlayCamera> camera;              /* 0x38 */
     AIOwn<KartEffectFadeTransit> fade;                /* 0x3c */
     AIOwn<CarSubOwned> stateBlock;             /* 0x40 */
     AIOwn<EffectSteering> steering;            /* 0x44 */
@@ -79,7 +79,7 @@ public:
     unsigned char resultSePlayed;     /* 0x108 */
     float engineVolume, postFxU, postFxV;             /* 0x10c */
     unsigned char autoRunMode(int pathId) const;  /* car.cpp */
-    clCarObject(int slot, int character, float x, float y, float z, int a18, int a1c, unsigned char isPlayer, int pathId, int camArg, unsigned char keepWheelState);
+    clCarObject(int slot, int character, float x, float y, float z, int a18, int a1c, unsigned char isPlayer, int pathId, unsigned char camArg, unsigned char keepWheelState);
     /* ApplyIncomingItem is the key function (first declared, defined here
      * as a member, so the vtable, the RTTI and the `this -= 12` thunks are
      * generated in this unit). The declaration order also gives the order of

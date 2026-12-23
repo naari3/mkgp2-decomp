@@ -1,8 +1,8 @@
 #ifndef GAME_TYPES_PLAYCAMERA_H
 #define GAME_TYPES_PLAYCAMERA_H
 
-/* A kart's race camera (PlayCamera_Init/PlayCamera_Dtor in
- * ShadowBillboard.c); owned by clCarObject (car.cpp). */
+/* A kart's race camera as C code sees it; the class is clPlayCamera
+ * (types/clPlayCamera.h, ShadowBillboard.c), owned by clCarObject. */
 #ifdef __cplusplus
 struct KartMovement;
 #endif
