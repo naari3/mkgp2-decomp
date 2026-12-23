@@ -84,8 +84,8 @@ unsigned char g_playDemoActive;
  *    forces CW to materialize slot in a register before the load. Inline
  *    forms (`((PathSlot*)self)[ki].field`, `((PathSlot*)self + ki)->field`,
  *    or `*(int*)(self + ki*0x98 + off)`) all collapse into addi+lwzx.
- *  - The negative-offset loop uses a `do { if (iv >= 0) goto done; ... } while(1)`
- *    pattern, NOT `while (iv < 0) { ... }`. The latter produces a do/while
+ *  - The wrap loops test at the top and leave with `break`
+ *    (`for (;;) { if (iv >= 0) break; ... }`), NOT `while (iv < 0) { ... }`. The latter produces a do/while
  *    backward-test layout (`b test; loop:body; test:cmpwi/blt loop`), but
  *    target wants a top-tested forward-exit layout (`loop:cmpwi/bge exit;
  *    body; b loop`).
@@ -111,20 +111,20 @@ void *Path_LookupCheckpointOffset(void *self, int kartIndex, int offsetDelta) {
         slot += kartIndex;
         iv = slot->ids[0] + offsetDelta;
     }
-    if (offsetDelta < 0) goto neg_loop;
-    do {
-        total = Path_GetTotalCount(self);
-        if (iv < total) goto done;
-        total = Path_GetTotalCount(self);
-        iv -= total;
-    } while (1);
-neg_loop:
-    do {
-        if (iv >= 0) goto done;
-        total = Path_GetTotalCount(self);
-        iv += total;
-    } while (1);
-done:
+    if (offsetDelta >= 0) {
+        for (;;) {
+            total = Path_GetTotalCount(self);
+            if (iv < total) break;
+            total = Path_GetTotalCount(self);
+            iv -= total;
+        }
+    } else {
+        for (;;) {
+            if (iv >= 0) break;
+            total = Path_GetTotalCount(self);
+            iv += total;
+        }
+    }
     return Path_GetWaypointPtr(self, iv);
 }
 
@@ -146,20 +146,20 @@ void *Path_LookupMaxProgressOffset(void *self, int kartIndex, int offsetDelta) {
         slot += kartIndex;
         iv = slot->maxProgress + offsetDelta;
     }
-    if (offsetDelta < 0) goto neg_loop;
-    do {
-        total = Path_GetTotalCount(self);
-        if (iv < total) goto done;
-        total = Path_GetTotalCount(self);
-        iv -= total;
-    } while (1);
-neg_loop:
-    do {
-        if (iv >= 0) goto done;
-        total = Path_GetTotalCount(self);
-        iv += total;
-    } while (1);
-done:
+    if (offsetDelta >= 0) {
+        for (;;) {
+            total = Path_GetTotalCount(self);
+            if (iv < total) break;
+            total = Path_GetTotalCount(self);
+            iv -= total;
+        }
+    } else {
+        for (;;) {
+            if (iv >= 0) break;
+            total = Path_GetTotalCount(self);
+            iv += total;
+        }
+    }
     return Path_GetWaypointPtr(self, iv);
 }
 
@@ -635,20 +635,14 @@ extern void PathCursor_Free(void *self, short flag);
 
 #include "game/types/PathParticipant.h"
 
-typedef struct PathParticipantArray {
-    PathParticipant karts[8];
-    unsigned char pad_4C0[0x14];
-    unsigned char active[8];
-} PathParticipantArray;
-
 /* 0x8003D158: deleting destructor; detaches all eight karts first. */
-PathParticipantArray *PathParticipantArray_Dtor(PathParticipantArray *self, short flag)
+PathManager *PathParticipantArray_Dtor(PathManager *self, short flag)
 {
     int i;
 
     if (self != 0) {
         for (i = 0; i < 8; i++) {
-            self->karts[i].node = -1;
+            self->entries[i].node = -1;
             self->active[i] = 0;
         }
         PathCursor_Free(self, -1);

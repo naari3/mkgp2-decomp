@@ -142,11 +142,7 @@ void CelebPop17_Update(CelebPopFx *e);
 static inline void VfxSlot_SetPositionFromVec_ByValue__CelebPop17Update(void*a0, Vec a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #endif
 /* ---- CharaPop12_SpawnAll.c ---- */
-typedef struct ItemPoolObject {
-    unsigned char pad[0x10];
-    int index;
-} ItemPoolObject;
-extern ItemPoolObject *ItemObject_AllocFromPool(void (*update)(ItemPoolObject *));
+extern ItemObject *ItemObject_AllocFromPool(void (*update)(ItemObject *));
 extern void CharaPop12_Update();
 /* The callee takes the struct by value here: block-scope prototype. */
 #ifdef __MWERKS__
@@ -230,21 +226,6 @@ extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 #else
 static inline void Mtx44_TransformVec3_ByValue__KartBurstShard_SpawnSet(Vec *out, float m[4][4], Vec in) { Mtx44_TransformVec3((void *)out, (void *)m, (void *)&in); }
 #endif
-typedef struct CarrotItemEffect {
-    unsigned char pad000[0x14];
-    unsigned char sprite[0x14]; /* 0x014 */
-    signed char visible;        /* 0x028 */
-    unsigned char pad029[0x48 - 0x29];
-    float mtx[3][4];            /* 0x048 */
-    unsigned char pad078[0xA0 - 0x78];
-    Vec pos;                    /* 0x0A0 */
-    unsigned char pad0AC[0xC8 - 0xAC];
-    signed char state;          /* 0x0C8 */
-    unsigned char pad0C9[0xF0 - 0xC9];
-    unsigned int timers[4];     /* 0x0F0 */
-    unsigned char pad100[0x188 - 0x100];
-    KartDriver *driver;         /* 0x188 */
-} CarrotItemEffect;
 extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 /* The callee takes the struct by value here: block-scope prototype. */
 #ifdef __MWERKS__
@@ -601,7 +582,7 @@ void KartBurstShard_Update(DrawEffect *self);
 
 void KartBurstShard_SpawnSet(DrawEffect *self);
 
-void CarrotItemEffect_Update(CarrotItemEffect *self);
+void CarrotItemEffect_Update(ItemObject *self);
 
 void CarrotItemEffect_Render(CarrotEffect *self);
 
@@ -1530,7 +1511,7 @@ void CarrotItemEffect_Render(CarrotEffect *self)
  * early once its bus bit is gone (or, after 3 frames, when bit 16 is set it
  * clears bit 49).  While visible the sprite follows joint 15 of the kart,
  * scaled by 2 and offset per character. */
-void CarrotItemEffect_Update(CarrotItemEffect *self)
+void CarrotItemEffect_Update(ItemObject *self)
 {
     ItemEffectBus *bus;
     float joint[4][4];
@@ -1538,61 +1519,61 @@ void CarrotItemEffect_Update(CarrotItemEffect *self)
 
     switch (self->state) {
     case 0:
-        SpriteSlot_InitNonLoop(self->sprite, 0x8E);
-        SpriteSlot_SetAnimFrameAndApplyScale(self->sprite, 1, 0.0f);
-        SpriteSlot_SetJointVisibilityByName(self->sprite, "item_carrot_1_joint", 0x10, 1);
-        SpriteSlot_SetMatrixSourceEnabled_WithReseed(self->sprite, 1);
-        self->timers[0] = 600;
-        self->timers[1] = 3;
-        self->timers[2] = 60;
+        SpriteSlot_InitNonLoop(&self->sprite, 0x8E);
+        SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_carrot_1_joint", 0x10, 1);
+        SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
+        self->common.timers[0] = 600;
+        self->common.timers[1] = 3;
+        self->common.timers[2] = 60;
         self->state++;
     case 1:
         break;
     }
 
-    if (self->timers[1] == 0) {
-        bus = self->driver->itemBus;
+    if (self->common.timers[1] == 0) {
+        bus = self->common.target->itemBus;
         if ((bus->mask & 0x10000ULL) != 0) {
-            self->timers[0] = 0;
+            self->common.timers[0] = 0;
             ItemEffectBus_ClearMask(bus, 0x2000000000000ULL);
         }
     }
-    if (self->timers[2] == 0 && (self->driver->itemBus->mask & 0x2000000000000ULL) == 0) {
-        self->timers[0] = 0;
+    if (self->common.timers[2] == 0 && (self->common.target->itemBus->mask & 0x2000000000000ULL) == 0) {
+        self->common.timers[0] = 0;
     }
 
-    if (FinalLapCoinJump_CheckActiveForObject(self->driver)) {
-        self->visible = 0;
+    if (FinalLapCoinJump_CheckActiveForObject(self->common.target)) {
+        self->sprite.animated = 0;
     } else {
-        self->visible = 1;
+        self->sprite.animated = 1;
     }
 
-    if (self->timers[0] == 0) {
+    if (self->common.timers[0] == 0) {
         SpriteSlot_Container_Free((void *)self);
         return;
     }
 
-    if (self->visible) {
-        Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(self->driver, 15));
+    if (self->sprite.animated) {
+        Mtx_TransposeToMtx44(joint, KartDriver_GetJointByIdx(self->common.target, 15));
         Matrix4_Identity(m);
         Mtx44_Scale_Uniform(2.0f, m, m);
-        Mtx44_Translate_ByValue__CarrotItemEffect_Update(m, m, g_carrotEffectOffsets[KartCharacterParam_GetIdentityIndex(self->driver)]);
+        Mtx44_Translate_ByValue__CarrotItemEffect_Update(m, m, g_carrotEffectOffsets[KartCharacterParam_GetIdentityIndex(self->common.target)]);
         Matrix4_Multiply(m, m, joint);
-        DbgScene_CopyMatrix3x4Transpose(self->mtx, m);
-        Mtx44_GetTranslation_RowMajor(&self->pos, self->mtx);
+        DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m);
+        Mtx44_GetTranslation_RowMajor(&self->position, self->sprite.matrix);
     }
 
-    if (self->timers[0] != 0) {
-        self->timers[0]--;
+    if (self->common.timers[0] != 0) {
+        self->common.timers[0]--;
     }
-    if (self->timers[1] != 0) {
-        self->timers[1]--;
+    if (self->common.timers[1] != 0) {
+        self->common.timers[1]--;
     }
-    if (self->timers[2] != 0) {
-        self->timers[2]--;
+    if (self->common.timers[2] != 0) {
+        self->common.timers[2]--;
     }
-    if (self->timers[3] != 0) {
-        self->timers[3]--;
+    if (self->common.timers[3] != 0) {
+        self->common.timers[3]--;
     }
 }
 
@@ -2042,9 +2023,9 @@ void CharaPop12_SpawnAll(void *effect)
     int i;
 
     for (i = 0; i < 12; i++) {
-        ItemPoolObject *obj = ItemObject_AllocFromPool((void *)CharaPop12_Update);
+        ItemObject *obj = ItemObject_AllocFromPool((void *)CharaPop12_Update);
         if (obj != 0) {
-            obj->index = i;
+            obj->variant = i;
             CharaPop12_Update((void *)obj);
         }
     }

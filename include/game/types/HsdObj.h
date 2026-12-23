@@ -7,14 +7,10 @@
  * zero. */
 struct HsdObj;
 
-struct HsdClassInfo {
-    char pad[0x30];
-    void (*release)(struct HsdObj *o);
-    void (*destroy)(struct HsdObj *o);
-};
+#include "game/types/HSD_ClassInfo.h"
 
 struct HsdObj {
-    HsdClassInfo *info;
+    HSD_ClassInfo *info;
     unsigned short ref;
 };
 

@@ -5,7 +5,7 @@
 
 #include "game/misc3d/Draw2D.h"
 #include "game/types/size_t.h"
-void *operator new(size_t size);
+#include "game/CreditHud.h"
 void operator delete(void *p) throw();
 
 #include "game/types/clCSModel.h"
@@ -140,7 +140,6 @@ int ItemShowcase::Update() {
  * effect with a sparkle animation set) shown on the item get screen.
  */
 
-void *operator new(size_t size);
 void operator delete(void *p) throw();
 
 extern "C" {

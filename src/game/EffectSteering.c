@@ -46,6 +46,20 @@ struct ESCounter {
         }
         return active;
     }
+    /* Start counting to `frames` again, unless the count is still running. */
+    void Restart(int frames)
+    {
+        if (step > 0) {
+            if (end < start) return;
+        } else if (end > start) {
+            return;
+        }
+        start = 0;
+        cur = start;
+        end = frames;
+        step = 1;
+        active = 1;
+    }
 };
 struct ESRing {
     ESRing(int n) : count(n)
@@ -329,8 +343,7 @@ struct EffectInputScale {
     float scale;
 };
 struct EffectSteeringScale {
-    void *owner; unsigned char pad4[4]; int start; int end; int current; int step;
-    unsigned char active; unsigned char pad19[3]; volatile int mode;
+    void *owner; unsigned char pad4[4]; ESCounter counter; volatile int mode;
     EffectInputScale *input; EffectInputScale *inputs[8]; float output;
 };
 struct EffectInputShake {
@@ -339,12 +352,7 @@ struct EffectInputShake {
     unsigned char pad4[4];
     float amp;
     int period;
-    int start;    /* the half-period counter (ESCounter in clActionShake) */
-    int end;
-    int cur;
-    int step;
-    unsigned char active;
-    unsigned char pad21[3];
+    ESCounter counter;  /* the half-period counter (as in clActionShake) */
     float accum;
     float out;
 };
@@ -362,12 +370,7 @@ struct EffectInputVibrate {
     virtual void v0();
     virtual void reset();
     void *owner;
-    int start;
-    int end;
-    int current;
-    int step;
-    unsigned char active;
-    unsigned char pad19[3];
+    ESCounter counter;
     float amp;
     int frames;
 };
@@ -383,23 +386,12 @@ extern "C" int EffectSteering_InitForShake(EffectSteeringScale *self, float dura
 
 
 
-/* Initialization methods and Reset slots follow target text order. */
-extern "C" int EffectSteering_InitForDelay(EffectSteeringScale *self, int sample_count, float duration) {
-    unsigned char ok;
-    EffectInputDelay *input;
+/* clEffectSteering::initStandard, inlined into every Init* below: restart
+   the frame counter if it has run out, then pick the input for the mode. */
+static inline unsigned char EffectSteering_InitStandard(EffectSteeringScale *self, int mode, float duration) {
     if (self->mode != 0) self->input->reset();
-    self->mode = 9;
-    if (self->step > 0) {
-        if (self->end >= self->start) goto reset_delay;
-        goto no_reset_delay;
-    } else if (self->end > self->start) goto no_reset_delay;
-reset_delay:
-    self->start = 0;
-    self->current = self->start;
-    self->end = (int)(60.0f * duration);
-    self->step = 1;
-    self->active = 1;
-no_reset_delay:
+    self->mode = mode;
+    self->counter.Restart((int)(60.0f * duration));
     switch (self->mode) {
     case 1: self->input = self->inputs[0]; break;
     case 2:
@@ -410,11 +402,15 @@ no_reset_delay:
     case 7: self->input = self->inputs[5]; break;
     case 8: self->input = self->inputs[6]; break;
     case 9: self->input = self->inputs[7]; break;
-    default: DebugPrintf("clEffectSteering::initStandard type err\n"); ok = 0; goto selected_delay;
+    default: DebugPrintf("clEffectSteering::initStandard type err\n"); return 0;
     }
-    ok = 1;
-selected_delay:
-    if (!ok) return 0;
+    return 1;
+}
+
+/* Initialization methods and Reset slots follow target text order. */
+extern "C" int EffectSteering_InitForDelay(EffectSteeringScale *self, int sample_count, float duration) {
+    EffectInputDelay *input;
+    if (!EffectSteering_InitStandard(self, 9, duration)) return 0;
     input = (EffectInputDelay *)self->inputs[7];
     input->sample_count = sample_count;
     if (input->sample_count >= 13) input->sample_count = 12;
@@ -433,98 +429,20 @@ void clActionDelay::Reset() { /* 0x8005B43C size:0x54 */
 
 
 extern "C" int EffectSteering_InitForScale(EffectSteeringScale *self, float duration, float value) {
-    unsigned char ok;
-    if (self->mode != 0) {
-        self->input->reset();
-    }
-    self->mode = 8;
-    if (self->step > 0) {
-        if (self->end >= self->start) goto reset;
-        goto no_reset;
-    } else {
-        if (self->end > self->start) goto no_reset;
-    }
-reset:
-    self->start = 0;
-    self->current = self->start;
-    self->end = (int)(60.0f * duration);
-    self->step = 1;
-    self->active = 1;
-no_reset:
-    switch (self->mode) {
-    case 1: self->input = self->inputs[0]; break;
-    case 2:
-    case 4: self->input = self->inputs[1]; break;
-    case 3: self->input = self->inputs[2]; break;
-    case 5: self->input = self->inputs[3]; break;
-    case 6: self->input = self->inputs[4]; break;
-    case 7: self->input = self->inputs[5]; break;
-    case 8: self->input = self->inputs[6]; break;
-    case 9: self->input = self->inputs[7]; break;
-    default: DebugPrintf("clEffectSteering::initStandard type err\n"); ok = 0; goto selected;
-    }
-    ok = 1;
-selected:
-    if (!ok) return 0;
+    if (!EffectSteering_InitStandard(self, 8, duration)) return 0;
     self->inputs[6]->scale = value;
     return 1;
 }
 
 extern "C" int EffectSteering_InitForShake(EffectSteeringScale *self, float duration, float value, float cycle, float final_value) {
-    unsigned char ok;
     EffectInputShake *shake;
-    int half;
-    if (self->mode != 0) {
-        self->input->reset();
-    }
-    self->mode = 6;
-    if (self->step > 0) {
-        if (self->end >= self->start) goto reset;
-        goto no_reset;
-    } else {
-        if (self->end > self->start) goto no_reset;
-    }
-reset:
-    self->start = 0;
-    self->current = self->start;
-    self->end = (int)(60.0f * duration);
-    self->step = 1;
-    self->active = 1;
-no_reset:
-    switch (self->mode) {
-    case 1: self->input = self->inputs[0]; break;
-    case 2:
-    case 4: self->input = self->inputs[1]; break;
-    case 3: self->input = self->inputs[2]; break;
-    case 5: self->input = self->inputs[3]; break;
-    case 6: self->input = self->inputs[4]; break;
-    case 7: self->input = self->inputs[5]; break;
-    case 8: self->input = self->inputs[6]; break;
-    case 9: self->input = self->inputs[7]; break;
-    default: DebugPrintf("clEffectSteering::initStandard type err\n"); ok = 0; goto selected;
-    }
-    ok = 1;
-selected:
-    if (!ok) return 0;
+    if (!EffectSteering_InitStandard(self, 6, duration)) return 0;
     shake = (EffectInputShake *)self->inputs[4];
     shake->reset();
     shake->amp = value;
     shake->out = final_value;
     shake->period = (int)(2.0f * (60.0f * cycle));
-    half = shake->period / 2;
-    if (shake->step > 0) {
-        if (shake->end >= shake->start) goto shake_reset;
-        goto done;
-    } else {
-        if (shake->end > shake->start) goto done;
-    }
-shake_reset:
-    shake->start = 0;
-    shake->cur = shake->start;
-    shake->end = half;
-    shake->step = 1;
-    shake->active = 1;
-done:
+    shake->counter.Restart(shake->period / 2);
     return 1;
 }
 
@@ -570,36 +488,8 @@ static inline void SplitSetDamper(EffectSteeringResetState *owner, float value) 
         value * StrPcb_GetIntensityScale(StrPcb_GetInstance()));
 }
 extern "C" int EffectSteering_InitForSplit(EffectSteeringScale *self, int value, float duration) {
-    unsigned char ok;
     EffectInputSplit *input;
-    if (self->mode != 0) self->input->reset();
-    self->mode = 5;
-    if (self->step > 0) {
-        if (self->end >= self->start) goto reset_split;
-        goto no_reset_split;
-    } else if (self->end > self->start) goto no_reset_split;
-reset_split:
-    self->start = 0;
-    self->current = self->start;
-    self->end = (int)(60.0f * duration);
-    self->step = 1;
-    self->active = 1;
-no_reset_split:
-    switch (self->mode) {
-    case 1: self->input = self->inputs[0]; break;
-    case 2:
-    case 4: self->input = self->inputs[1]; break;
-    case 3: self->input = self->inputs[2]; break;
-    case 5: self->input = self->inputs[3]; break;
-    case 6: self->input = self->inputs[4]; break;
-    case 7: self->input = self->inputs[5]; break;
-    case 8: self->input = self->inputs[6]; break;
-    case 9: self->input = self->inputs[7]; break;
-    default: DebugPrintf("clEffectSteering::initStandard type err\n"); ok = 0; goto selected_split;
-    }
-    ok = 1;
-selected_split:
-    if (!ok) return 0;
+    if (!EffectSteering_InitStandard(self, 5, duration)) return 0;
     input = (EffectInputSplit *)self->inputs[3];
     input->reset();
     input->value = value;
@@ -644,36 +534,8 @@ extern "C" int EffectSteering_InitForViscosity(EffectSteeringScale *self, float 
                                                 float value8, float value10,
                                                 float valueC, float value14,
                                                 float value18) {
-    unsigned char ok;
     EffectInputViscosity *input;
-    if (self->mode != 0) self->input->reset();
-    self->mode = 3;
-    if (self->step > 0) {
-        if (self->end >= self->start) goto reset_viscosity;
-        goto no_reset_viscosity;
-    } else if (self->end > self->start) goto no_reset_viscosity;
-reset_viscosity:
-    self->start = 0;
-    self->current = self->start;
-    self->end = (int)(60.0f * duration);
-    self->step = 1;
-    self->active = 1;
-no_reset_viscosity:
-    switch (self->mode) {
-    case 1: self->input = self->inputs[0]; break;
-    case 2:
-    case 4: self->input = self->inputs[1]; break;
-    case 3: self->input = self->inputs[2]; break;
-    case 5: self->input = self->inputs[3]; break;
-    case 6: self->input = self->inputs[4]; break;
-    case 7: self->input = self->inputs[5]; break;
-    case 8: self->input = self->inputs[6]; break;
-    case 9: self->input = self->inputs[7]; break;
-    default: DebugPrintf("clEffectSteering::initStandard type err\n"); ok = 0; goto selected_viscosity;
-    }
-    ok = 1;
-selected_viscosity:
-    if (!ok) return 0;
+    if (!EffectSteering_InitStandard(self, 3, duration)) return 0;
     input = (EffectInputViscosity *)self->inputs[2];
     input->value = value8;
     input->hi = valueC;
@@ -688,37 +550,9 @@ extern "C" int EffectSteering_InitForViscosity_Uniform(EffectSteeringScale *self
 
 extern "C" int EffectSteering_InitForViscosity_Uniform(EffectSteeringScale *self, float duration,
                                                         float uniform_value, float value18) {
-    unsigned char ok;
     EffectInputViscosity *input;
     float zero;
-    if (self->mode != 0) self->input->reset();
-    self->mode = 3;
-    if (self->step > 0) {
-        if (self->end >= self->start) goto reset_uniform;
-        goto no_reset_uniform;
-    } else if (self->end > self->start) goto no_reset_uniform;
-reset_uniform:
-    self->start = 0;
-    self->current = self->start;
-    self->end = (int)(60.0f * duration);
-    self->step = 1;
-    self->active = 1;
-no_reset_uniform:
-    switch (self->mode) {
-    case 1: self->input = self->inputs[0]; break;
-    case 2:
-    case 4: self->input = self->inputs[1]; break;
-    case 3: self->input = self->inputs[2]; break;
-    case 5: self->input = self->inputs[3]; break;
-    case 6: self->input = self->inputs[4]; break;
-    case 7: self->input = self->inputs[5]; break;
-    case 8: self->input = self->inputs[6]; break;
-    case 9: self->input = self->inputs[7]; break;
-    default: DebugPrintf("clEffectSteering::initStandard type err\n"); ok = 0; goto selected_uniform;
-    }
-    ok = 1;
-selected_uniform:
-    if (!ok) return 0;
+    if (!EffectSteering_InitStandard(self, 3, duration)) return 0;
     input = (EffectInputViscosity *)self->inputs[2];
     zero = 0.0f;
     input->value = uniform_value;
@@ -732,50 +566,12 @@ selected_uniform:
 extern "C" int EffectSteering_InitForVibrate_Sub(EffectSteeringScale *self, float duration, float value);
 
 extern "C" int EffectSteering_InitForVibrate_Sub(EffectSteeringScale *self, float duration, float value) {
-    unsigned char ok;
     EffectInputVibrate *input;
-    if (self->mode != 0) self->input->reset();
-    self->mode = 4;
-    if (self->step > 0) {
-        if (self->end >= self->start) goto reset_vibrate_sub;
-        goto no_reset_vibrate_sub;
-    } else if (self->end > self->start) goto no_reset_vibrate_sub;
-reset_vibrate_sub:
-    self->start = 0;
-    self->current = self->start;
-    self->end = (int)(60.0f * duration);
-    self->step = 1;
-    self->active = 1;
-no_reset_vibrate_sub:
-    switch (self->mode) {
-    case 1: self->input = self->inputs[0]; break;
-    case 2:
-    case 4: self->input = self->inputs[1]; break;
-    case 3: self->input = self->inputs[2]; break;
-    case 5: self->input = self->inputs[3]; break;
-    case 6: self->input = self->inputs[4]; break;
-    case 7: self->input = self->inputs[5]; break;
-    case 8: self->input = self->inputs[6]; break;
-    case 9: self->input = self->inputs[7]; break;
-    default: DebugPrintf("clEffectSteering::initStandard type err\n"); ok = 0; goto selected_vibrate_sub;
-    }
-    ok = 1;
-selected_vibrate_sub:
-    if (!ok) return 0;
+    if (!EffectSteering_InitStandard(self, 4, duration)) return 0;
     input = (EffectInputVibrate *)self->inputs[1];
     input->reset();
     input->amp = value;
-    if (input->step > 0) {
-        if (input->end >= input->start) goto reset_input_vibrate;
-        goto done_vibrate_sub;
-    } else if (input->end > input->start) goto done_vibrate_sub;
-reset_input_vibrate:
-    input->start = 0;
-    input->current = input->start;
-    input->end = 10000;
-    input->step = 1;
-    input->active = 1;
-done_vibrate_sub:
+    input->counter.Restart(10000);
     return 1;
 }
 
@@ -796,53 +592,13 @@ extern "C" int EffectSteering_InitForVibrate(EffectSteeringScale *self, float du
 
 extern "C" int EffectSteering_InitForVibrate(EffectSteeringScale *self, float duration,
                                               float value, float input_duration) {
-    unsigned char ok;
     EffectInputVibrate *input;
-    int input_end;
-    if (self->mode != 0) self->input->reset();
-    self->mode = 2;
-    if (self->step > 0) {
-        if (self->end >= self->start) goto reset_vibrate;
-        goto no_reset_vibrate;
-    } else if (self->end > self->start) goto no_reset_vibrate;
-reset_vibrate:
-    self->start = 0;
-    self->current = self->start;
-    self->end = (int)(60.0f * duration);
-    self->step = 1;
-    self->active = 1;
-no_reset_vibrate:
-    switch (self->mode) {
-    case 1: self->input = self->inputs[0]; break;
-    case 2:
-    case 4: self->input = self->inputs[1]; break;
-    case 3: self->input = self->inputs[2]; break;
-    case 5: self->input = self->inputs[3]; break;
-    case 6: self->input = self->inputs[4]; break;
-    case 7: self->input = self->inputs[5]; break;
-    case 8: self->input = self->inputs[6]; break;
-    case 9: self->input = self->inputs[7]; break;
-    default: DebugPrintf("clEffectSteering::initStandard type err\n"); ok = 0; goto selected_vibrate;
-    }
-    ok = 1;
-selected_vibrate:
-    if (!ok) return 0;
+    if (!EffectSteering_InitStandard(self, 2, duration)) return 0;
     input = (EffectInputVibrate *)self->inputs[1];
     input->reset();
     input->amp = value;
     input->frames = (int)(60.0f * input_duration);
-    input_end = input->frames;
-    if (input->step > 0) {
-        if (input->end >= input->start) goto reset_input_vibrate;
-        goto done_input_vibrate;
-    } else if (input->end > input->start) goto done_input_vibrate;
-reset_input_vibrate:
-    input->start = 0;
-    input->current = input->start;
-    input->end = input_end;
-    input->step = 1;
-    input->active = 1;
-done_input_vibrate:
+    input->counter.Restart(input->frames);
     DebugPrintf("%f\n", value);
     return 1;
 }
@@ -850,36 +606,8 @@ done_input_vibrate:
 extern "C" int EffectSteering_InitForLock(EffectSteeringScale *self, float duration, float value);
 
 extern "C" int EffectSteering_InitForLock(EffectSteeringScale *self, float duration, float value) {
-    unsigned char ok;
     EffectInputScale *input;
-    if (self->mode != 0) self->input->reset();
-    self->mode = 1;
-    if (self->step > 0) {
-        if (self->end >= self->start) goto reset_lock;
-        goto no_reset_lock;
-    } else if (self->end > self->start) goto no_reset_lock;
-reset_lock:
-    self->start = 0;
-    self->current = self->start;
-    self->end = (int)(60.0f * duration);
-    self->step = 1;
-    self->active = 1;
-no_reset_lock:
-    switch (self->mode) {
-    case 1: self->input = self->inputs[0]; break;
-    case 2:
-    case 4: self->input = self->inputs[1]; break;
-    case 3: self->input = self->inputs[2]; break;
-    case 5: self->input = self->inputs[3]; break;
-    case 6: self->input = self->inputs[4]; break;
-    case 7: self->input = self->inputs[5]; break;
-    case 8: self->input = self->inputs[6]; break;
-    case 9: self->input = self->inputs[7]; break;
-    default: DebugPrintf("clEffectSteering::initStandard type err\n"); ok = 0; goto selected_lock;
-    }
-    ok = 1;
-selected_lock:
-    if (!ok) return 0;
+    if (!EffectSteering_InitStandard(self, 1, duration)) return 0;
     input = self->inputs[0];
     input->reset();
     ((clActionLock *)input)->offset = value;
@@ -955,21 +683,7 @@ void clActionInputViscosity::Step() {
 void clActionShake::Step() {
     if (!counter.Tick()) {
         int period = this->period;
-        if (counter.step > 0) {
-            if (counter.end >= counter.start) {
-                goto reset;
-            }
-            goto skip;
-        } else if (counter.end > counter.start) {
-            goto skip;
-        }
-    reset:
-        counter.start = 0;
-        counter.cur = counter.start;
-        counter.end = period;
-        counter.step = 1;
-        counter.active = 1;
-    skip:
+        counter.Restart(period);
         amp = -amp;
     }
     accum += amp;

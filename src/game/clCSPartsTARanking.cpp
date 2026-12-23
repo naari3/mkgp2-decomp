@@ -40,8 +40,8 @@ struct Pair { char pad[0xc]; float a, b; };
 /* TOP-END */
 
 extern "C" {
-void SpriteHandle_DrawAllLayersThunk2(void);
-extern unsigned char IsCardValid(void);
+#include "game/SpriteHandle.h"
+#include "game/SpriteGroupCreate.h"
 extern int g_reverseRoundFlag;
 extern const float lbl_806D7AE0;
 extern const float lbl_806D7AE4;
@@ -175,14 +175,14 @@ static inline void PanelItem_Tick(PanelItem *p)
 
 extern "C" {
 int TaRecord_GetLastInsertedRank(void);
-float TaRecord_GetTime_Current(int row);
+#include "game/Backup.h"
 TaEntry *TaRecord_GetEntry_Current(int row);
-int Chara_GetIconId(int chara);
+#include "game/CourseTables.h"
 int Glyph_GetLargeResource(unsigned short part);
 int Glyph_GetNormalResource(unsigned short ch);
-const char *get_title_name(void *mgr, int a, int b, int chara, int c);
+#include "game/RankLog.h"
 void *memcpy(void *dst, const void *src, unsigned long n);
-float Course_GetRecordCursorX(int cup, int longRound);
+#include "game/CourseUiTables.h"
 }
 
 using namespace std;

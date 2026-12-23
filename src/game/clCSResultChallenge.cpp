@@ -35,27 +35,20 @@ struct HudResSet;
 /* TOP-END */
 
 extern "C" {
-void MemoryManager_TimedFree(void *p);
 const char *GetTextureByIdAndLang(int id, int lang);
-void PreloadResource(int id);
-void TexMgr_Apply(struct TextManager *t);
-void TexMgr_Init(void *t);
-void TexMgr_SetTexture(struct TextManager *t, const char *s, ...);
+#include "game/SpriteHandle.h"
+#include "game/TextRenderer_Draw.h"
 extern int g_cupId;
 extern const float lbl_806D7C2C;
 void *GetInputManager(void);
 class clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
 extern const float lbl_806D7C38;
 extern const float lbl_806D7C40;
-unsigned char IsCardValid(void);
-void SpriteHandle_DrawSingleLayer(int layer);
-void SpriteHandle_DrawOnce(void *ctrl, int layer);
+#include "game/SpriteGroupCreate.h"
 void clCSModel_SetAlpha(void *model, float a);
 void clCSModel_SetRotationY(void *m, float a);
 void clCSModel_SetScale(void *m, float x, float y, float z);
 void clCSModel_SetScreenPos(void *m, float x, float y);
-void TextRenderer_Draw(void *ctx, void *tm, int layer);
-void *TextRenderer_GetInstance(void);
 extern const float lbl_806D7C74;
 extern const float lbl_806D7C78;
 extern const float lbl_806D7C7C;
@@ -63,21 +56,17 @@ extern const float lbl_806D7C80;
 extern const float lbl_806D7C84;
 extern const float lbl_806D7C88;
 extern const float lbl_806D7C8C;
-float Cosf_LUT_Wrap(float a);
-float Sinf_LUT_Wrap(float a);
+#include "game/LUT_Trig.h"
 int rand(void);
 extern const float lbl_806D7C6C;
 extern const float lbl_806D7C90;
-void ReleaseResource(int id);
 extern void CardName_ReleaseTexture();
-int Clamp_Int(int v, int lo, int hi);
+#include "game/StrPcbDevice.h"
 int GetCoinCount(void);
 void clCSModel_SetPos(void *m, float x, float y, float z);
 void clCSModel_SetScreenScale(void *m, float a, float b);
 extern const float lbl_806D7C98;
 extern "C" void DebugPrintf(const char *, ...);
-void TexMgr_ApplyAlign(void *);
-void TexMgr_SetPos(void *, float, float);
 extern unsigned long strlen(const char *);
 extern const float lbl_806D7C9C;
 extern const float lbl_806D7CA0;

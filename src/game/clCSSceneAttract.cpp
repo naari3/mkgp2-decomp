@@ -4248,7 +4248,6 @@ clCSPartsSales::clCSPartsSales(int a)
     PreloadItemResources(0x39);
     PreloadItemResources(8);
 }
-#pragma auto_inline off
 extern "C" void *clCSPartsSales_Create(int a) {
     Frame_PostDrawOverlay();
     Frame_UpdatePerFrameState();

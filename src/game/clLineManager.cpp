@@ -62,11 +62,7 @@ extern "C" void *CourseData_GetOrCreate(int first, int second, int third) {
 }
 
 extern "C" void *CourseData_GetPath(clLineManager *p, int idx) {
-    if (idx < 0) goto bad;
-    if (idx < 6) goto good;
-bad:
-    return 0;
-good:
+    if (idx < 0 || idx >= 6) return 0;
     return ((void **)p->keys)[idx];
 }
 

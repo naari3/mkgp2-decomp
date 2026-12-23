@@ -13,14 +13,10 @@ typedef struct BiribiriObstacles {
     void *model[7];
     BiribiriObstacle obstacles[9];
 } BiribiriObstacles;
-typedef struct BiribiriLightInfo {
-    unsigned char pad[0x30];
-    void (*release)(void *);
-    void (*destroy)(void *);
-} BiribiriLightInfo;
+#include "game/types/HSD_ClassInfo.h"
 /* The course light (HSD_LObj), seen as its class pointer and reference count. */
 typedef struct HSD_LObj {
-    BiribiriLightInfo *info;
+    HSD_ClassInfo *info;
     unsigned short references;
 } BiribiriLight;
 #endif

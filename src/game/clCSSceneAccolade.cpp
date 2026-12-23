@@ -70,9 +70,8 @@ int Item_GetOverlayIcon(int item);
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
 const char *Item_GetLocalizedVariantText(int item, int line);
-extern void clRom_PurgeAll();
+#include "game/clRom.h"
 extern void ResEntry_ReleaseAll();
-extern void SpriteHandle_ResetAll();
 extern void PreviewModel_FreeLists();
 void CalcEarnedCoins(void);
 const char *ItemRes_LookupByKey_Thunk(int key);
