@@ -6724,6 +6724,12 @@ AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
 - clGame ctor CPU slots: slot 0 written out with the constant index (RACE_SLOTS[0], no slot = 0) and the loop over 1..6 is 4 words off: slot 0's charId/unused08/kartVariant go through r25 where the target uses the loop's r6. The 24 orders of slot 0's stores all give the same code.
 - FKTextPosition with only a user destructor: 228 off (copies elided differently, frame 215 words long).
 
+### Non-permuter marks above 0x801D0000, structure first (lane 1, 12-23)
+
+- clEnemyThink KartController_Update scale: REMOVED. for (i = 0; i < 3; ++i) scaled.m[i][i] = 1.2f; (CW unrolls it). The two baseRow OR marks with plain baseRow then differ by one mr's position each; TransformRearPoint without its one-step loop and the left/right terrain query (plain, wheel[2] array, loop) 100-240 off.
+- clEnemyRunInterface SetScaledWallVector: the corner offset site matches naturally (scaled.set(offset); then x/y/z *= self->scale), but the wall push site needs the two-set form (in place 18, copy ctor 18, single scaled set 38, set then set from push 30), so the helper and its mark stay.
+- ItemAliasSprite::Draw: a shared per-handle helper (by handle value 184 off, by index 178 off) is further from the target than the one-element range; the receiver's late creation is still the only lead.
+
 ## C units that hold C++ become .cpp (lane 2, 12-23)
 
 79 of the 322 non-autodata `.c` files in src/game show C++ traces (mangled
