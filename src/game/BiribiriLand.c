@@ -196,7 +196,7 @@ void ChallengeGoalCamera_Update(void *cam, void *scene, void *mtx);
 void *GetInputManager(void);
 void HUD_FrameUpdate(void *hud);
 clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
-void ItemObjectManager_PerFrameUpdate(void *);
+#include "game/RaceContext.h"
 BiribiriMtx *KartDriver_GetKartRootMtx(void *obj);
 void KartItem_CancelActiveEffect(void *car);
 float KartItem_GetCurrentSpeedWithBonus(void *car);
@@ -212,7 +212,7 @@ BiribiriCoinRank **NokoNokoChallenge_GetCoinDivisor(void);
 unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, bool brake);
 void NokoNokoChallenge_SaveResult(void *self, int coins, unsigned char success);
 int NokoNokoChallenge_TransitionToResult(void *self);
-int Object_SetByte10_Return1(void *o, int v);
+#include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
 float Vec3_Dot(Vec *a, Vec *b);
 void Vec3_Subtract(Vec *a, Vec *b, Vec *out);
@@ -511,8 +511,7 @@ C_REGION_BEGIN
 extern void ClRomTable_PurgeAll();
 #include "game/MemoryManager_Alloc.h"
 extern void Object_DtorWithGXSync(void *, int);
-extern void RankingTable_Init(void *);
-extern void SceneDrawList_Reset();
+#include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
@@ -626,10 +625,9 @@ void *operator new(size_t size);
 void operator delete(void *p);
 
 extern "C" {
-void DMAChannelManager_Init(void);
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
-void *GetCourseDataPtr(void);
+#include "game/clGameMain.h"
 struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/clItemBoxManager.h"
 void CarObject_SetPosition(void *car, Vec *pos);

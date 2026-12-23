@@ -8,8 +8,7 @@
 #include "game/ItemObjectManager.h"
 #include "game/ItemTracker.h"
 
-extern void ItemHitRegistry_AddEntry(void *self);
-extern unsigned char ItemHitRegistry_RemoveEntry(void *self, int t, int a);
+#include "game/ItemHitRegistry.h"
 extern void Item_DecayVelocityScalar(void *, float k);
 extern int ItemCollision_Check(void *self);
 #include "game/ItemAlias.h"

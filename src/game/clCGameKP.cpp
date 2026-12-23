@@ -81,13 +81,13 @@ extern unsigned char InputCmd_GetDetectedFlag(void *);
 #include "game/cmd.h"
 extern class clInputInterface *InputMgr_GetPlayer(void *, int);
 extern unsigned char Input_IsItemButtonPressed(unsigned int);
-extern unsigned char IsCardValid(void);
+#include "game/SpriteGroupCreate.h"
 extern unsigned char IsRaceStarted(void);
-extern void ItemObjectManager_PerFrameUpdate(void *);
+#include "game/RaceContext.h"
 extern void ItemObjectManager_Update(void);
 #include "game/LakituStart.h"
 #include "game/MiniGame.h"
-extern void Object_SetByte10_Return1(void *, int);
+#include "game/CObjLineBuffer.h"
 extern void PSMTXCopy(float (*)[4], float (*)[4]);
 extern void PSMTXTrans(float (*)[4], float, float, float);
 extern float PSVECSquareMag(Vec3 *);
@@ -144,8 +144,7 @@ extern unsigned char Contains__10ZoneVolumeFP4Vec3(void *, Vec3 *);
 extern void ClRomTable_PurgeAll(void);
 extern void ItemObjectManager_Reset(void);
 extern void MemoryManager_TimedFree(void *);
-extern void RankingTable_Init(void *);
-extern void SceneDrawList_Reset(void);
+#include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 extern void SetPlayerCarObject(void *);
 #include "game/clRom.h"
@@ -157,7 +156,6 @@ extern CoinVObj *g_itemBoxManager;
 #include "game/MemoryManager_Alloc.h"
 struct HSD_JObj *CourseEnvironment_ResolveJointInSlot0(void *env, const char *name);
 void CourseObjectManager_Init(void);
-void DMAChannelManager_Init(void);
 const char **GetKartModelNameEntry(int chara, int arg);
 void GetStartPosition(int idx, float *x, float *y, float *z);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);

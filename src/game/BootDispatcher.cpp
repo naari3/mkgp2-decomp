@@ -14,7 +14,7 @@ extern "C" {
 #include "game/MemoryManager_Alloc.h"
 void *memset(void *, int, unsigned long);
 #include "game/Debug.h"
-void OverlayText(int, int, int, const char *, ...);
+#include "game/Profiler.h"
 void BootStateStruct_RefreshIfDue();
 unsigned int PPCMfhid0();
 void PPCMthid0(unsigned int);
@@ -41,9 +41,7 @@ void RaceContext_EnsureSingleton();
 void Sci2Card_FlagReceiptTestEnable();
 void InputMgr_Init();
 void StrPcb_EnsureInstance();
-void JvsInput_SetSteeringCalibration(int);
-void JvsInput_SetAccelCalibration(int);
-void JvsInput_SetBrakeCalibration(int);
+#include "game/clInputJAMMA.h"
 void *StrPcb_GetInstance();
 void StrPcb_SetIntensityMode(void *, int);
 void ClStream_SetBus0Volume(unsigned char);

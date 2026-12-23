@@ -1,0 +1,20 @@
+#ifndef GAME_CUPROUNDTABLE_H
+#define GAME_CUPROUNDTABLE_H
+
+/* Declarations of this unit's functions that other units call (written
+ * by tools/owner_header.py from the callers' own declarations). */
+
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void CupRoundTable_Destroy(void);
+int CupRoundTable_GetCourse(void *p, int a, int b);
+int CupRoundTable_GetVariant(void *p, int a, int b);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* GAME_CUPROUNDTABLE_H */

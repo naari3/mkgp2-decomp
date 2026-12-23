@@ -240,18 +240,16 @@ extern "C" {
 extern float AngleStepTowards_Shortest(float cur, float target, float step);
 extern float BuildOrientationFromYaw(float yaw);
 #ifdef __MWERKS__
-extern void DrawEffect_ItemHitBurst_Spawn(Vec pos, Vec vel, int kind);
+#include "game/DrawEffectCallbacks.h"
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void DrawEffect_ItemHitBurst_Spawn(Vec *, Vec *, int);
 static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
 #endif
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 #include "game/ItemAlias.h"
 extern int ItemCollision_Check(ItemObject *self);
-extern void ItemHitRegistry_AddEntry(ItemObject *self);
-extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int id, int flag);
+#include "game/ItemHitRegistry.h"
 extern void ItemObject_DecrementCategoryBudget(void *self);
 extern void ItemTracker_AcquireLock(ItemObject *self);
 extern KartDriver *ItemTracker_GetTargetKart(ItemObject *self);

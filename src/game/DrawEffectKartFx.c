@@ -216,9 +216,8 @@ static inline void SetPosV(void *slot, Vec v) { VfxSlot_SetPositionFromVec(slot,
 extern void Mtx44_Inverse_GaussJordan(float dst[4][4], float src[4][4]);
 
 
-extern void DrawEffect_KartWheel_TripleChildSpawn(DrawEffect *self);
+#include "game/DrawEffectSmokeFx.h"
 
-extern void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *child, Vec *pos, float scale, float alpha);
 
 static inline float sinf(float x)
 {

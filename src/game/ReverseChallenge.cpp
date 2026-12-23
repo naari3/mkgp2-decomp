@@ -22,8 +22,8 @@ extern "C" {
 extern void ClRomTable_PurgeAll();
 extern void ItemObjectManager_Reset();
 #include "game/MemoryManager_Alloc.h"
-extern void RankingTable_Init(void *);
-extern void SceneDrawList_Reset();
+#include "game/RaceContext.h"
+#include "game/SceneDrawList.h"
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
 extern void __dt__7clCGameFv(void *, int);
@@ -143,7 +143,6 @@ extern void ChallengeGoalCamera_Update(void *goalCam, void *cam, void *mtx);
 extern void *GetInputManager(void);
 extern void HUD_FrameUpdate(void *hud);
 extern clInputInterface *InputMgr_GetPlayer(void *mgr, int index);
-extern void ItemObjectManager_PerFrameUpdate(void *ctx);
 extern void ItemObjectManager_Update(void);
 extern float (*KartDriver_GetKartRootMtx(void *obj))[4];
 extern float KartItem_GetCurrentSpeedWithBonus(RCCar *car);
@@ -158,7 +157,7 @@ extern RCCoinTier **NokoNokoChallenge_GetCoinDivisor(void);
 extern unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, int holding);
 extern void NokoNokoChallenge_SaveResult(void *self, int coins, unsigned char won);
 extern int NokoNokoChallenge_TransitionToResult(void *self);
-extern int Object_SetByte10_Return1(void *obj, int value);
+#include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
 extern float Vec3_Dot(Vec3 *a, Vec3 *b);
 extern void Vec3_Subtract(void *a, void *b, void *out);
@@ -228,8 +227,7 @@ extern "C" {
 extern void CarObject_SetReverse(void *car, int arg);
 extern void CarObject_SetPosition(void *car, void *pos);
 extern void CourseObjectManager_Init();
-extern void DMAChannelManager_Init();
-extern void *GetCourseDataPtr(void);
+#include "game/clGameMain.h"
 extern void HUD_RegisterOverlay(void *hud, int id, int arg);
 extern int IsUraCourseFromSubMode(void);
 extern void ItemObjectManager_Init();

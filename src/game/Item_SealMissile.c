@@ -61,7 +61,7 @@ static inline char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *y, void *n
 extern void DrawEffect_ItemHitOriented_Spawn(Vec pos, Vec vel, int mode);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void DrawEffect_ItemHitOriented_Spawn(Vec *, Vec *, int);
+#include "game/DrawEffectCallbacks.h"
 static inline void DrawEffect_ItemHitOriented_Spawn_ByValue(Vec pos, Vec vel, int mode) { DrawEffect_ItemHitOriented_Spawn(&pos, &vel, mode); }
 #define DrawEffect_ItemHitOriented_Spawn DrawEffect_ItemHitOriented_Spawn_ByValue
 #endif

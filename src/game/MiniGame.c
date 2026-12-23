@@ -19,7 +19,7 @@ extern "C" {
 #include "game/clGame.h"
 extern const int g_mgTimeLimitCard[][3][2];
 extern const int g_mgTimeLimit[][3][2];
-extern unsigned char IsCardValid(void);
+#include "game/SpriteGroupCreate.h"
 void HSD_FObjForceLinearInterp(int);
 void clEnemyParam_Release();
 struct CoinTable;
@@ -391,7 +391,6 @@ const float * g_miniGameCourseData[8][3][2] = { (const float *)&g_mgCourseMR_cc0
 /* Cup-to-course helpers for the NokoNoko challenge coin tables. MiniGame
  * emits the card-valid table before the card-invalid table.
  */
-extern unsigned char IsCardValid(void);
 
 static inline int course_index(void) {
     int course = g_cupId;

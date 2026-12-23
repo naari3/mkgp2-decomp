@@ -146,8 +146,7 @@ extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *po
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outGroundY, int mode);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_HomingScanAndSteer(ItemObject *self, float *yaw, int mode);
-extern void ItemHitRegistry_AddEntry(ItemObject *self);
-extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int entryId, int mode);
+#include "game/ItemHitRegistry.h"
 extern void Effect_SmokeRing3_Update(unsigned char *self);
 extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"

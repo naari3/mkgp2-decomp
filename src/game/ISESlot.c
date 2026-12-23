@@ -6,7 +6,7 @@ extern struct ItemObject *ItemObject_SpawnWithAlias(int id, int alias);
 #include "game/types/RaceContextSlot.h"
 
 #include "game/clGame.h"
-extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *slots, int idx);
+#include "game/RaceContext.h"
 extern int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *target,
                                                Vec *out, float magnitude);
 
@@ -155,7 +155,6 @@ unsigned char ISESlot_IsActive(ISESlot *slot)
 
 extern void ItemSpawner_TimedRemapAndSpawn(ISESlot *slot);
 extern struct ItemObject *ItemObject_SpawnWithAlias(int kind, int alias);
-extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *slots, int idx);
 extern int ISE_ScaleColumnDirectionByMagnitude(RaceContextSlot *slot, RaceContextSlot *target,
                                                Vec *out, float magnitude);
 

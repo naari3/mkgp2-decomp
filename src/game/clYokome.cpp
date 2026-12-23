@@ -18,7 +18,7 @@ void *memset(void *dst, int c, unsigned long n);
 int sprintf(char *s, const char *format, ...);
 unsigned int OSGetTick(void);
 void OverlayText(int layer, int x, int y, const char *fmt, ...);
-void DeadCounter_Set_ced48(unsigned int v);
+#include "game/Profiler.h"
 #include "game/clRom.h"
 void *GetInputManager(void);
 }

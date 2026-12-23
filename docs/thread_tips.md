@@ -5058,6 +5058,44 @@ Two estimate and register facts from the same unit:
   different saved register than a named local of the caller. This replaced
   the MoveKeys helper of regalloc_patterns 98.
 
+## `#pragma auto_inline off` around one function: the 30 statement rule (12-23)
+
+From the compiler source (CInline.c, CInline_GenFunc / CInline_IsSmallFunction)
+and `python3 -I tools/inltrace.py UNIT AUTOINL`:
+
+- With automatic inlining an ordinary function becomes an inline candidate
+  when it has at most 30 statements and at most 1024 bytes of locals. The
+  count is taken before anything is expanded (see tools/inltrace.py for what
+  counts). A candidate is expanded into a caller under the usual estimate
+  rule (512), and its estimate is added to the estimate of whatever calls it.
+- So a small function that the target calls (and that we keep out of line
+  with a pragma) has one of two natural explanations: it, or a function it
+  calls, is over the estimate because of a real inline callee we do not
+  have; or the function it calls is itself a candidate (30 statements or
+  fewer) and big, which puts the caller over 512.
+- Solved this way on 12-23: the three continue and card tasks. Their
+  constructors call `new ChoicePanel(...)`, an inline function of 514.
+- clMnYesNoWindow_Create (`return new clMnYesNoWindow(...)`, estimate 22):
+  the constructor has 40 statements as written, so it is no candidate and
+  Create goes into YesNo_Open. With the constructor at 30 or fewer, Create is
+  estimated at 514 and stays a call, without the pragma (checked with a
+  helper; the constructor then differed). What matched and what did not:
+  an inline `SetPos(x, y)` in both branches and an inline `Place(x, kind)`
+  on the button keep the constructor equal (34 statements); writing the
+  cursor's `visible = choice == 0` without the local is 33 but 9 words off;
+  every form of the three `Add` calls without the `l = list.p` local (direct,
+  inline member, through an arrow operator) loads the list after the `new`
+  and is 12 bytes short. Four statements are still to find. (The earlier
+  finding that 28 empty statements in Create stop the inlining is the same
+  rule seen from the other side.)
+- Numbers for the other marks of this kind (pragma lifted for the measure):
+  RefillChoice_MoveCursor (clFlowItem) 23 statements, estimate 399;
+  NamCam_DrawPrompt (NamCamFlow) 25 statements, estimate 236;
+  clCSResultChallenge_TickHud 5 statements; clCSPartsSales_Create
+  (clCSSceneAttract) 5 statements, estimate 21, its constructor 97
+  statements. Each needs either more than 30 statements or inline callees
+  worth the difference to 512.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,

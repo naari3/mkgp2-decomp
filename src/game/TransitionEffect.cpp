@@ -22,7 +22,7 @@ extern "C" {
 void __ct__10clNormal3DFPCcUc(void *, const char *, int);
 void Object_JObjUpdate_870(void *, int);
 void Object_SetByte48(void *, int);
-void NamCamTexture_ctor(void *);
+#include "game/clTPLLoad.h"
 extern void *__vt__14clScreenEffect[];
 }
 void *operator new(size_t);
@@ -226,8 +226,6 @@ static inline void RestoreScreenChannel()
 extern "C" void TransitionEffect_DrawCarRouletteAndQuad(TransitionRoulette *self, float fade, float angle);
 
 extern "C" {
-void OverlayView_Setup(int);
-void NamCamTexture_Restore(void *);
 void HSD_StateInvalidate(unsigned long);
 }
 extern "C" void TransitionEffect_DrawCarRouletteOverlay(TransitionRoulette *);

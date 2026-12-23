@@ -328,7 +328,7 @@ extern "C" void NamCam_TickCountdown(NamCamFlow *self) {
 /* The photo position debug scene. Nothing in the game creates it, so the
  * linker drops its code, table and record; its coordinates, strings and
  * class name stay in the unit's .rodata (0x803BE5A4..0x803BE658). */
-extern "C" void OverlayText(int, int, int, const char *, ...);
+#include "game/Profiler.h"
 class clEzNamCamDebug : public clNamcamMenuInterface {
 public:
     clEzNamCamDebug(int player) : clNamcamMenuInterface(player) {}

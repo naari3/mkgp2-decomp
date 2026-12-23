@@ -59,9 +59,7 @@ void GXSetChanCtrl(int, int, int, int, int, int, int);
 void GXSetAlphaCompare(int, int, int, int, int);
 void GXSetZCompLoc(int);
 void GXSetZMode(int, int, int);
-void NamCamTexture_Restore(void *);
-void NamCamTexture_ctor(void *);
-void OverlayView_Setup(unsigned int);
+#include "game/clTPLLoad.h"
 void HSD_StateInvalidate(unsigned int);
 }
 

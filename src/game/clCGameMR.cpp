@@ -76,7 +76,7 @@ extern void *HSD_CObjGetCurrent(void);
 extern void *HSD_CObjGetViewingMtxPtr(void *cobj);
 extern void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 extern void HSD_StateInvalidate(int state);
-extern unsigned char IsCardValid(void);
+#include "game/SpriteGroupCreate.h"
 extern void ItemObjectManager_Render(void);
 #include "game/auto_ONKARTHIT_block.h"
 void Object_RenderJObjEx(void *o, void *node, int mask);
@@ -98,7 +98,7 @@ extern void ChallengeGoalCamera_Update(void *cam, void *cobj, float (*mtx)[4]);
 extern void *GetInputManager(void);
 extern void HUD_FrameUpdate(void *hud);
 extern InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
-extern void ItemObjectManager_PerFrameUpdate(void *);
+#include "game/RaceContext.h"
 extern void ItemObjectManager_Update(void);
 extern float (*KartDriver_GetKartRootMtx(void *drv))[4];
 extern void KartMovement_ResetOnGoal(void *drv);
@@ -109,7 +109,7 @@ extern int NokoNokoChallenge_CalcResultText(void *self, int goal, int flag);
 extern unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, unsigned char brake);
 extern void NokoNokoChallenge_SaveResult(void *self, int coins, unsigned char goal);
 extern int NokoNokoChallenge_TransitionToResult(void *self);
-extern void Object_SetByte10_Return1(void *o, int v);
+#include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
 extern void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, float (*mtx)[4], Vec3 *delta, float radius);
 extern void TransitionEffect_Tick(void *te);
@@ -143,7 +143,7 @@ extern void ItemObjectManager_Reset();
 void MemoryManager_Free(void *p);
 #include "game/MemoryManager_Alloc.h"
 void RankingTable_Init(void *ctx);
-extern void SceneDrawList_Reset();
+#include "game/SceneDrawList.h"
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown();
 void __dt__7clCGameFv(void *p, int flag);
@@ -151,11 +151,10 @@ void SuikaBallObj_Dtor(void *p, int flag);
 void HudManager_dtor(void *p, int flag);
 extern Deletable *g_itemBoxManager;
 extern char __vt__9clCGameMR[];
-void DMAChannelManager_Init(void);
 void SoundChannels_ClearAll(void);
 void ItemObjectManager_Init(void);
 void CourseObjectManager_Init(void);
-void *GetCourseDataPtr(void);
+#include "game/clGameMain.h"
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/clItemBoxManager.h"
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);

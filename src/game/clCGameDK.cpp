@@ -62,13 +62,12 @@ struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 
 #include "game/clDrawManager.h"
 #include "game/clRom.h"
-void DMAChannelManager_Init(void);
+#include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
-void *GetCourseDataPtr(void);
+#include "game/clGameMain.h"
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
-void RankingTable_Init(void *ctx);
 #include "game/clItemBoxManager.h"
 #include "game/auto_ONKARTHIT_block.h"
 void KartMovement_EquipItem(void *obj, int item);
@@ -100,7 +99,6 @@ extern VObj *g_itemBoxManager;
 extern void Vec3c_Dtor();
 void ClRomTable_PurgeAll(void);
 #include "game/MemoryManager_Alloc.h"
-void SceneDrawList_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void __destroy_arr(void *block, void *dtor, unsigned long size, unsigned long count);
 void NokoNoko_Shutdown(void);
@@ -214,7 +212,7 @@ struct IconSet {
 
 extern "C" {
 Vec3 g_nokoNokoCamEye, g_nokoNokoCamInterest;
-void ItemObjectManager_PerFrameUpdate(void *);
+#include "game/RaceContext.h"
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void *, int);
 float (*KartDriver_GetKartRootMtx(void *))[4];
@@ -225,7 +223,7 @@ void RenderObj_UseItem(void *, int, int);
 unsigned char NokoNoko_CheckHitAndKill(NkVec *pos, NkVec *hit, float radius);
 void KartItem_GetCarVelocityVec3(void *car, NkVelVec *out);
 void Vec3_Normalize(void *in, void *out);
-unsigned char IsCardValid();
+#include "game/SpriteGroupCreate.h"
 #include "game/Debug.h"
 NkSlot *KartItem_GetCurrentISESlot(void *);
 HSD_JObj *ResolveJointByName(void *model, const char *name);
@@ -255,7 +253,7 @@ void HUD_FrameUpdate(void *);
 void HudManager_ShowChallengeResult(void *, int, int, int);
 void KartMovement_ResetOnGoal(void *);
 void KartMovement_ResetOnTimeout(void *);
-int Object_SetByte10_Return1(void *, int);
+#include "game/CObjLineBuffer.h"
 unsigned char HudManager_ResultOverlayDone(void *);
 }
 

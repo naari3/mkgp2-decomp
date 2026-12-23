@@ -64,15 +64,15 @@ extern int g_pcbSlotMode;
 
 #include "game/clDrawManager.h"
 #include "game/clRom.h"
-void DMAChannelManager_Init(void);
+#include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
-void *GetCourseDataPtr(void);
+#include "game/clGameMain.h"
 struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
 void ProcessSystemTick(int arg);
 void *GetRaceContextPtr(void);
-void RankingTable_Init(void *);
+#include "game/RaceContext.h"
 #include "game/clItemBoxManager.h"
 int GetKartStartSlot(int);
 void GetStartPosition(int idx, float *x, float *y, float *z);
@@ -203,8 +203,6 @@ void SetPlayerCarObject(void *car);
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
 void *GetRaceContextPtr(void);
-void RankingTable_Init(void *ctx);
-void SceneDrawList_Reset(void);
 void SpriteHandle_ResetAll(void);
 }
 
@@ -563,7 +561,7 @@ extern "C" void JumpGauge_Update(JumpGauge *g, clCarObject *car) {
 
 extern "C" {
 void *memcpy(void *dst, const void *src, unsigned long n);
-unsigned char IsCardValid(void);
+#include "game/SpriteGroupCreate.h"
 float Cosf_LUT_Wrap(float x);
 extern const float g_randTable64[64];
 }
@@ -648,7 +646,6 @@ extern WeatherSystem *g_weatherSystem;
 extern VObj *g_screenEffect;
 extern const float g_jumpDistanceHudPos[14];
 void *GetRaceContextPtr();
-void ItemObjectManager_PerFrameUpdate(void *);
 
 void ItemSelectChildSprite_Update(void *, unsigned char);
 void JumpDistanceMode_HandlePhysics(clCGameDN *);
@@ -683,7 +680,7 @@ void HudManager_ShowChallengeResult(void *, int, int, int);
 void KartMovement_ResetOnGoal(void *);
 void KartMovement_ResetOnTimeout(void *);
 void NokoNokoChallenge_SaveResult(void *, int, unsigned char);
-int Object_SetByte10_Return1(void *, int);
+#include "game/CObjLineBuffer.h"
 unsigned char HudManager_ResultOverlayDone(void *);
 int NokoNokoChallenge_TransitionToResult(void *);
 }
@@ -896,7 +893,6 @@ void ItemSelectChildSprite_Draw(void *p);
 void DrawEffect_TickAndCull(void);
 void HudManager_DrawMasked(void *p, unsigned int color);
 void HudManager_DrawAll(void *p);
-unsigned char IsCardValid(void);
 void HSD_StateInvalidate(int state);
 }
 

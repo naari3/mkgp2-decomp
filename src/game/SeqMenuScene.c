@@ -35,7 +35,7 @@ struct InputObject {
 extern "C" {
 
 extern void DeadCounter_SetIfPositive(int);
-extern void OverlayText(int, int, int, const char *, ...);
+#include "game/Profiler.h"
 extern InputObject **GetInputManager(void);
 extern InputObject *InputMgr_GetPlayer(InputObject **mgr, unsigned int playerIdx);
 extern void *__dt__11clJobRunnerFv(void *self, short flag);

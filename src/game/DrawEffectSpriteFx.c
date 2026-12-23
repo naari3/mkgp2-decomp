@@ -425,7 +425,6 @@ extern unsigned int __cvt_fp2unsigned(float f);
 static inline void Mtx44_TransformVec3_ByValue__KartShellRibbonDraw(Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3((void *)out, (void *)m, (void *)&v); }
 #endif
 extern float FAbs_FloatAsDouble(float f);
-extern void ResourceTable_GetSizeXY(int id, float *x, float *y);
 static inline unsigned char Ribbon_SetupGX(void)
 {
     void *cobj = HSD_CObjGetCurrent();

@@ -4,7 +4,7 @@
 #include "game/types/RaceContextSlot.h"
 
 #include "game/clGame.h"
-extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *slots, int index);
+#include "game/RaceContext.h"
 extern int RaceContextSlot_Free(RaceContextSlot *slots, int index);
 extern int RaceContextSlot_AllocItem(RaceContextSlot *slots, int id, ItemObject *item,
                                     int ownerIndex, KartDriver *ownerKart);

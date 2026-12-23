@@ -11,7 +11,7 @@
 extern float KartFxParam_GetConst1p5(void *kart);
 extern void KartDriver_TransformWorldToLocalY0(void *dst, Vec *src, void *kart);
 extern void Item_BendVelocityByGroundProbe(void *vel, Vec *pos, float yaw, float speed, float pitch);
-extern void ItemHitRegistry_AddEntry(ItemObject *self);
+#include "game/ItemHitRegistry.h"
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
@@ -24,7 +24,6 @@ extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec *n, int
 extern char ItemObject_GetGroundTypeAt(Vec *pos, float *y, Vec *n);
 extern float Item_ProbeForwardGroundPitch(Vec *pos, float yaw, float a, float b);
 extern void Vec3_OrthoProjectThenScaleByLen(void *dst, Vec *v, Vec *n);
-extern unsigned char ItemHitRegistry_RemoveEntry(ItemObject *self, int id, int flag);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(void *);
 
