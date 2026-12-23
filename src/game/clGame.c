@@ -5853,7 +5853,7 @@ RaceContextSlot *GetRaceContextPtr(void)
     return g_raceContexts.slots;
 }
 
-int RaceResult_InsertSortedRank(int a, int b, float score, float time)
+int RaceResult_InsertSortedRank(int charId, int pos, float score, float time)
 {
     RankEntry *e;
     int off;
@@ -5879,14 +5879,14 @@ int RaceResult_InsertSortedRank(int a, int b, float score, float time)
             e[j].time = e[j - 1].time;
         }
     }
-    e[i].a = a;
+    e[i].a = charId;
     {
         unsigned char *u = (unsigned char *)g_raceResultRankEntries;
         RankEntry *t;
 
         u += off;
         t = (RankEntry *)u + i;
-        t->b = b;
+        t->b = pos;
         t->score = score;
         t->time = time;
     }
@@ -5901,10 +5901,10 @@ RankEntry *RaceResult_GetRankEntry(int i)
     return &g_raceResultRankEntries[g_longRoundFlag][i];
 }
 
-void RaceResult_StoreLatest(int a, int b, float score, float time)
+void RaceResult_StoreLatest(int charId, int pos, float score, float time)
 {
-    g_latestRaceResult.entry.a = a;
-    g_latestRaceResult.entry.b = b;
+    g_latestRaceResult.entry.a = charId;
+    g_latestRaceResult.entry.b = pos;
     g_latestRaceResult.entry.score = score;
     g_latestRaceResult.entry.time = time;
 }

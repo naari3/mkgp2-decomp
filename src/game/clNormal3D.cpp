@@ -776,17 +776,17 @@ int clNormal3D_CountJObjs(clNormal3D *self, HSD_JObj *jobj, int count)
 
 
 /* 0x80032A70: set three float fields if the object is bound and a >= min. */
-int Object_StartAnim(clNormal3D *obj, float a, float b, float c)
+int Object_StartAnim(clNormal3D *obj, float frame, float speed, float endFrame)
 {
     if (obj->root == 0) {
         return 0;
     }
-    if (a < 0.0f) {
+    if (frame < 0.0f) {
         return 0;
     }
-    obj->frame = a;
-    obj->speed = b;
-    obj->endFrame = c;
+    obj->frame = frame;
+    obj->speed = speed;
+    obj->endFrame = endFrame;
     return 1;
 }
 
