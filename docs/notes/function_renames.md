@@ -536,6 +536,7 @@ AI_UpdatePerFrameState	Update__24clEnemyThinkBoxGrandPrixFv
 KartInfoPanel_Construct	__ct__13KartInfoPanelFi
 HudResSet_ctor	__ct__9HudResSetFiii
 ItemShowcase_ctor	__ct__12ItemShowcaseFi
+RainScreen_Dtor	__dt__10RainScreenFv
 ```
 
 ## Kept as they are (12-23)

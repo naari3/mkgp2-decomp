@@ -4993,7 +4993,6 @@
     "@99": "lbl_8036CED0"
   },
   "src/game/mapeffect/Cave16ACtor.cpp": {
-    "__dt__10RainScreenFv": "RainScreen_Dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "@92": "@eti_80026090",
     "@91": "@etb_800102E0",
