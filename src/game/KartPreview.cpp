@@ -1,9 +1,7 @@
 /* KartPreview + PreviewModel: one TU (0x8013C4A4..0x8013DD38), they share
  * one float pool. -inline deferred emits the functions in reverse source
  * order, so PreviewModel (the later addresses) comes first. */
-#include "game/types/c_region.h"
 #include "game/GameIds.h"
-C_REGION_BEGIN
 /* clCSModel and the eight preview layers (0x8013D4B0..0x8013DD38).
  * -inline deferred: the definitions are in reverse address order. The key
  * function clCSModelInterface::Draw is defined in
@@ -16,8 +14,6 @@ C_REGION_BEGIN
  * path as the C entry points.
  */
 #include "game/types/size_t.h"
-C_REGION_END
-#pragma cplusplus on
 #include "game/types/RenderTargetHolder.h"
 /* Declarations both parts use, in the one form that fits both. */
 extern "C" {
@@ -30,7 +26,6 @@ extern void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
 extern int PreviewLight_Apply(RenderTargetHolder *h);
 extern void PreviewLight_Deactivate(RenderTargetHolder *h);
 extern RenderTargetHolder *PreviewLight_Get(void);
-extern void __ct__10clNormal3DFPCcUc(void *self, const char *name, int flags);
 extern int clNormal3D_Exec(void *obj);
 extern void clNormal3D_SetFlags(void *obj, unsigned int set, unsigned int clear);
 extern int clNormal3D_SetAnimLoop(void *obj, float frame, void *anim, float a, float b, float c);
@@ -309,13 +304,10 @@ extern "C" void clCSModel_SetAlpha(clCSModel *p, float a) {
 #include "game/clCSModelInterface_impl.h"
 
 /* ---- KartPreview ---- */
-#pragma cplusplus reset
-#include "game/types/c_region.h"
-C_REGION_BEGIN
 /*
  * Kart/driver preview model shown on the select screens
  * (0x8013C4A4..0x8013D4B0): model wrapper setters, render, anim, dtor
- * and ctor. The render target singleton lives in RenderTargetSingleton.c.
+ * and ctor. The render target singleton lives in RenderTargetSingleton.cpp.
  *
  * The model setters and the render function start with
  * `if (kart == 0 || driver == 0) return;`, which is what produces the
@@ -325,10 +317,6 @@ C_REGION_BEGIN
  * The base Draw method and strong destructor are in the PreviewModel part
  * above.
  */
-
-#include "game/types/size_t.h"
-C_REGION_END
-#pragma cplusplus on
 
 extern "C" {
 
@@ -485,7 +473,6 @@ char *g_kartPreviewCharaNames[13] = {
     "waluigi",
     "mametch"
 };
-extern void __dt__18clCSModelInterfaceFv();
 
 static inline void KP_GetTranslate(HSD_JObj *j, Vec3 *v) {
     if (!j) {

@@ -2131,7 +2131,7 @@ game/RenderTargetSingleton.cpp:
 	.sdata      start:0x806CF648 end:0x806CF650
 	.sbss       start:0x806D1558 end:0x806D1560
 
-game/KartPreview.c:
+game/KartPreview.cpp:
 	extab       start:0x8000D400 end:0x8000D630
 	extabindex  start:0x80024DC4 end:0x80024F38
 	.text       start:0x8013C4A4 end:0x8013DD38
