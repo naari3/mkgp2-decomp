@@ -85,7 +85,7 @@ struct CarObject {
     /* 0x0FE */ unsigned char coinBonusEnabled;  /* the coin bonus is passed to the movement */
     /* 0x0FF */ unsigned char coinJumpEnabled;  /* the final-lap coin jump flasher (CoinJumpFlasher_Toggle) */
     /* 0x100 */ int unk100;
-    /* 0x104 */ void *itemSelect;  /* the kart's ItemSelect (VS mode links them after creation) */
+    /* 0x104 */ struct ItemSelect *itemSelect;  /* the kart's ItemSelect (VS mode links them after creation) */
     /* 0x108 */ unsigned char autoDrive;  /* the extra kart of the attract demo drives itself (no path, slot 4, game mode 1) */
     /* 0x109 */ unsigned char resultSePlayed;  /* CoinEvent_PlayResultSE sets it */
     /* 0x10A */ char pad_10A[0x2];

@@ -29,7 +29,7 @@ struct clCSOrgKartModel : clCSModelInterface {
     int animSel;
     float animTime;
     float animEnd;
-    void *kartMtx;          /* the matrix the kart is bound to, 0 for its own (clFlowChara sets it) */
+    float (*kartMtx)[4];    /* the matrix the kart is bound to, 0 for its own (clFlowChara sets it) */
     float viewX;            /* frustum shift (clCSOrgKartModel::SetViewOffset) */
     float viewY;
     clCSOrgKartModel(int character_, int variant, unsigned char withDriver, unsigned char flag);
@@ -57,7 +57,7 @@ struct clCSOrgKartModel : clCSModelInterface {
             HSD_JObj *j = ponyJoint;
             if (j != 0) {
                 HSD_JObjSetupMatrix(j);
-                Object_SetAnimBinding(pony, j->mtx, 0);
+                pony->SetAnimBinding(j->mtx, 0);
                 Object_DriveAnimMatrix(pony);
                 Object_RenderJObjTree(pony, 7);
             }

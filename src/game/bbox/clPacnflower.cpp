@@ -160,7 +160,6 @@ void clPacnflower::Update() {
 
 extern "C" {
 extern unsigned char Cull_SphereVisible(Vec *p, float radius);
-extern void Object_SetAnimFrame(void *model, float v);
 extern void clNormal3D_Exec(void *model);
 extern void Object_SetJObjPositionVec(void *model, Vec *p);
 extern void Object_SetJObjRotationY(void *model, float r);
@@ -180,7 +179,7 @@ void clPacnflower::Draw() {
         p.z = src->z;
         p.y = p.y + yoff;
         if (Cull_SphereVisible(&p, radius)) {
-            Object_SetAnimFrame(model, frames[i].time);
+            model->SetAnimFrame(frames[i].time);
             clNormal3D_Exec(model);
             Object_SetJObjPositionVec(model, &pos[i]);
             Object_SetJObjRotationY(model, rot[i]);

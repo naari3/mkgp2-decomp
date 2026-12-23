@@ -224,7 +224,6 @@ KCMatrix *DriveBehavior_GetMatrix(void *),*PhysicsState_GetOrientMatrixPtr(void 
 AIPosition *PhysicsState_GetPositionPtr(void *);
 void *KartDriver_GetJObjRootIfReady(void *);
 void PSMTXMultVec(const void *,const void *,void *),PSVECAdd(const void *,const void *,void *),PSVECScale(const void *,void *,float);
-float Object_GetJObjRotationZ(void *),Object_GetJObjRotationX(void *),PhysicsState_GetHeading(void *);
 void CollisionObject_SetPosAndBounds(void *, const void *, const void *, float, float, float);
 void PhysicsState_SetCollidedObject(void *,void *);
 float PhysicsState_GetSpeed(void *),PhysicsState_GetAngularVelocity(void *);
@@ -338,6 +337,8 @@ extern "C" {
 // Shared AI tuning curves, followed by kart bounds and attachment offsets.
 #include "game/speed_curves.h"
 #include "game/ItemEffectBus.h"
+#include "game/types/clNormal3D.h"
+float PhysicsState_GetHeading(void *);
 static const KCVec sKartBounds = {9.6f, 9.6f, 12.0f};
 static const KCVec sKartCorners[4] = {
     {7.2000003f, 0.0f, 9.6f},
@@ -470,9 +471,9 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     PSVECAdd(&center,&velocity,&center);
     bounds=sKartBounds;
     PSVECScale(&bounds,&bounds,self->fa4);
-    float z=Object_GetJObjRotationZ(KartDriver_GetJObjRootIfReady(self->driver.p));
+    float z=((clNormal3D *)KartDriver_GetJObjRootIfReady(self->driver.p))->GetJObjRotationZ();
     float heading=PhysicsState_GetHeading(self->run.p);
-    rotation.x=Object_GetJObjRotationX(KartDriver_GetJObjRootIfReady(self->driver.p));
+    rotation.x=((clNormal3D *)KartDriver_GetJObjRootIfReady(self->driver.p))->GetJObjRotationX();
     rotation.y=heading; rotation.z=z;
     CollisionObject_SetPosAndBounds(self->extra.p, &center, &rotation, bounds.x, bounds.y, bounds.z);
     PhysicsState_SetCollidedObject(self->run.p,self->extra.p);

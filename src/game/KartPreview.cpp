@@ -27,7 +27,6 @@ extern int PreviewLight_Apply(RenderTargetHolder *h);
 extern void PreviewLight_Deactivate(RenderTargetHolder *h);
 extern RenderTargetHolder *PreviewLight_Get(void);
 extern int clNormal3D_Exec(void *obj);
-extern void clNormal3D_SetFlags(void *obj, unsigned int set, unsigned int clear);
 extern int clNormal3D_SetAnimLoop(void *obj, float frame, void *anim, float a, float b, float c);
 }
 
@@ -213,7 +212,7 @@ extern "C++" clCSModel::clCSModel(void *resource, unsigned char flag) {
     b = 1.0f;
     model = new clNormal3D((const char *)resource, flag);
     if (flag) {
-        clNormal3D_SetFlags(model, 0x40000000, 0);
+        model->SetFlags(0x40000000, 0);
     }
 }
 
@@ -337,7 +336,6 @@ extern void *HSD_LObjLoadDesc(void *desc);
 extern void Object_SetColorAlphaOnly(void *obj, float a, int);
 extern void __assert(char *file, int line, char *expr);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
-extern void Object_SetAnimBinding(void *obj, void *anim, int);
 extern void Object_DriveAnimMatrix(void *obj);
 extern void *Archive_GetRootJObj(void *obj);
 extern void ObjectTree_BlendOrCopy_Timed(void *obj, void *a, void *b, float t, int);
@@ -384,7 +382,7 @@ static inline void HSD_JObjSetupMatrix(HSD_JObj *jobj)
     }
 }
 
-static inline void *HSD_JObjGetMtxPtr(HSD_JObj *jobj)
+static inline float (*HSD_JObjGetMtxPtr(HSD_JObj *jobj))[4]
 {
     if (jobj == 0) {
         __assert("jobj.h", 0x47C, "jobj");
@@ -655,8 +653,8 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         clNormal3D_SetAnimLoop(bonePose, 30.0f, anims[0], 0.0f, 0.0f, 0.0f);
         ObjectTree_BlendOrCopy_Timed(driver, Archive_GetRootJObj(bonePose), Archive_GetRootJObj(driver), 0.0f, 0);
         if (flag) {
-            clNormal3D_SetFlags(kart, 0x40000000, 0);
-            clNormal3D_SetFlags(driver, 0x40000000, 0);
+            kart->SetFlags(0x40000000, 0);
+            driver->SetFlags(0x40000000, 0);
         }
     }
     return;
@@ -764,7 +762,7 @@ void clCSKartModel::Draw() {
     Object_RenderJObjTree(p->tires, 7);
     Object_RenderJObjTree(p->driver, 7);
     if (p->ponytail != 0 && p->ponytailJoint != 0) {
-        Object_SetAnimBinding(p->ponytail, HSD_JObjGetMtxPtr(p->ponytailJoint), 0);
+        p->ponytail->SetAnimBinding(HSD_JObjGetMtxPtr(p->ponytailJoint), 0);
         Object_DriveAnimMatrix(p->ponytail);
         Object_RenderJObjTree(p->ponytail, 7);
     }

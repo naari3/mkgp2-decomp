@@ -181,7 +181,7 @@ extern "C" void *GameMode_DispatchSceneInit(void) {
  * for each of the 4 players). */
 extern "C" {
 void *g_carObjects[4];
-void *g_itemSelects[4];
+struct ItemSelect *g_itemSelects[4];
 int g_carPathIds[4];
 }
 

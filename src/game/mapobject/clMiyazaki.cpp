@@ -781,7 +781,6 @@ extern "C" bool g_miyazakiViewerDrawNormals;
 void GXDrawDone(void);
 void SetCourseScene3D(clCamera *scene);
 void TransparentDraw_RemoveByOwner(int owner);
-void clNormal3D_SetFlags(clNormal3D *obj, unsigned int flags, int arg);
 int SceneDrawList_RegisterArchive(void *archive, int layer);
 void HSD_CObjSetEyePosition(HSDObj *cobj, Vec3f *pos);
 void HSD_CObjSetInterest(HSDObj *cobj, Vec3f *pos);
@@ -838,7 +837,7 @@ extern "C++" void MiyazakiConsole_LoadCamera(const char *name) {
     }
     g_miyazakiViewerCamera = new clCamera(name);
     g_miyazakiViewerModel = new clNormal3D(name, 0);
-    clNormal3D_SetFlags(g_miyazakiViewerModel, 0x40000000, 0);
+    g_miyazakiViewerModel->SetFlags(0x40000000, 0);
     if (g_miyazakiViewerCamera == 0 || g_miyazakiViewerModel == 0) {
         return;
     }

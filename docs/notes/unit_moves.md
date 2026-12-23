@@ -67,6 +67,7 @@ src/game/CSPartsResultTimeNum.c	src/game/CSPartsResultTimeNum.cpp
 src/game/clCSPartsYNWindow.c	src/game/clCSPartsYNWindow.cpp
 src/game/ShadowTree.c	src/game/ShadowTree.cpp
 src/game/nokonoko/NokoNoko.c	src/game/nokonoko/NokoNoko.cpp
+src/game/BananaField.c	src/game/BananaField.cpp
 src/game/auto_ONKARTHIT_block.c	src/game/car.cpp
 include/game/auto_ONKARTHIT_block.h	include/game/car.h
 ```

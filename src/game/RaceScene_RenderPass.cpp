@@ -484,15 +484,15 @@ clGameSingle::clGameSingle()
     g_carObjects[0]->itemSelect = g_itemSelects[0];
     KartRender_SetItemSelect(CarObject_GetRenderObj(g_carObjects[0]), g_itemSelects[0]);
     if (g_itemChoiceMode == 1) {
-        ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[0], 1);
-        ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[1], 1);
-        ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[2], 1);
+        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[0], 1);
+        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[1], 1);
+        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[2], 1);
     } else {
-        ItemSelect_AddSlotItem(g_itemSelects[0], g_roundItemChoices[0], 1);
-        ItemSelect_AddSlotItem(g_itemSelects[0], 0x3D, 1);
-        ItemSelect_AddSlotItem(g_itemSelects[0], 0x2B, 1);
-        ItemSelect_AddSlotItem(g_itemSelects[0], 0x17, 1);
-        ItemSelect_AddSlotItem(g_itemSelects[0], 0x32, 1);
+        g_itemSelects[0]->AddSlotItem(g_roundItemChoices[0], 1);
+        g_itemSelects[0]->AddSlotItem(0x3D, 1);
+        g_itemSelects[0]->AddSlotItem(0x2B, 1);
+        g_itemSelects[0]->AddSlotItem(0x17, 1);
+        g_itemSelects[0]->AddSlotItem(0x32, 1);
     }
     ProcessSystemTick("OK sprite item!");
     SetCourseScene3D(scene);
@@ -551,7 +551,7 @@ clGameSingle::clGameSingle()
     PreloadEffectResources(10);
     ProcessSystemTick("OK effect_LoadData(EF_ITEM);");
     for (i = 0; i < (g_itemChoiceMode == 1 ? 3 : 5); i++) {
-        unsigned char item = ItemSelect_GetSlotItemId(g_itemSelects[0], i);
+        unsigned char item = g_itemSelects[0]->GetSlotItemId(i);
         if (item != 0) {
             PreloadItemResources(item);
             PreloadResource(Item_GetResourceId(item));
@@ -861,7 +861,7 @@ int clGameSingle::Update()
             g_hitMessageEnabled = 0;
             KartItem_OnFallOffOrDeath(g_carObjects[0]);
             CoinJumpFlasher_SetArmed(g_carObjects[0], 0);
-            ItemSelect_Reset(g_itemSelects[0], 0);
+            g_itemSelects[0]->Reset(0);
             g_finalRacePosition = ((KartDriver *)g_playerRenderObj)->rank;
             RaceResult_StoreLatest(GetKartSlotCharId(g_playerKartSlot), g_finalRacePosition, g_bestLapTime,
                                    g_totalRaceTime);

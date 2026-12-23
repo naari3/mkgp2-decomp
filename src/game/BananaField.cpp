@@ -1,10 +1,9 @@
 /* clNormal3D and BananaField are C++ classes: declare them before the C part names them. */
-#pragma cplusplus on
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/Banana.h"
 #include "game/types/BananaField.h"
-#pragma cplusplus reset
+extern "C" {
 
 /* BananaField_Render (0x80196AA0): draws idle bananas, then the bouncing/fading hit ones. */
 
@@ -49,7 +48,7 @@ void BananaField_Render(BananaField *self) {
 #include "game/types/Vec.h"
 
 extern int g_characterId;
-extern int BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius); /* the caller tests only the low byte (clrlwi.) */
+extern bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius);
 extern double atan2(double, double);
 
 void BananaField_CheckCollision(BananaField *self, char *kart) {
@@ -65,7 +64,7 @@ void BananaField_CheckCollision(BananaField *self, char *kart) {
             pos.x = b->x;
             pos.y = 5.0f + b->y;
             pos.z = b->z;
-            if ((unsigned char)BananaField_TestHitBox(g_characterId, (float (*)[4])kart, &pos, 5.0f)) {
+            if (BananaField_TestHitBox(g_characterId, (float (*)[4])kart, &pos, 5.0f)) {
                 self->hit = 1;
                 b->state = 1;
                 b->timer = 0.0f;
@@ -80,13 +79,12 @@ void BananaField_CheckCollision(BananaField *self, char *kart) {
     }
 }
 
-#pragma cplusplus on
+} /* extern "C" */
 extern "C" {
 void *AllocArray(int size);
 void Object_SetJObjScaleXYZ(void *, float, float, float);
 void Object_SetJObjRotationY(void *, float);
 void clNormal3D_SetAnimLoop(void *, float, int, float, float, float);
-int Object_SetAnimFrame(void *, float);
 void clNormal3D_Exec(void *);
 unsigned char IsSpawnTableTerminator(void *);
 unsigned char Terrain_GetGroundHeight(float *pos, float *height, int, int);
@@ -196,7 +194,7 @@ BananaField::BananaField(int course) {
     Object_SetJObjScaleXYZ(model, 2.5f, 2.5f, 2.5f);
     Object_SetJObjRotationY(model, 3.141592f);
     clNormal3D_SetAnimLoop(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    Object_SetAnimFrame(model, 153.0f);
+    model->SetAnimFrame(153.0f);
     clNormal3D_Exec(model);
     spawn = g_bananaSpawnTables[course];
     count = 0;
@@ -221,9 +219,7 @@ BananaField::BananaField(int course) {
         }
     }
 }
-#ifdef __MWERKS__
-#pragma cplusplus reset
-#endif
+extern "C" {
 
 /* BananaField_TestHitBox (0x80196F60): oriented-box test of a point against the kart
  * matrix, using the per-character half extents in g_bananaKartHalfExtents. */
@@ -232,7 +228,7 @@ extern float Vec3_Dot(const Vec *a, const Vec *b);
 extern float Vec3_Magnitude(const Vec *v);
 extern void PSVECScale(const Vec *src, Vec *dst, float s);
 
-int BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius) {
+bool BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius) {
     const Vec *ext = &g_bananaKartHalfExtents[chara];
     Vec rel;
     Vec axis;
@@ -277,4 +273,4 @@ int BananaField_TestHitBox(int chara, float (*mtx)[4], Vec *pos, float radius) {
     }
     return !(d < -(ext->y * mag));
 }
-
+} /* extern "C" */

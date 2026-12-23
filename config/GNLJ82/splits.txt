@@ -2857,7 +2857,7 @@ game/objview/clWCBlossom.cpp:
 	.sdata      start:0x806CFCC0 end:0x806CFCD0
 	.sdata2     start:0x806D9560 end:0x806D95B8
 
-game/BananaField.c:
+game/BananaField.cpp:
 	extab       start:0x800124B0 end:0x800124E0
 	extabindex  start:0x80027314 end:0x80027344
 	.text       start:0x80196AA0 end:0x80197130

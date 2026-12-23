@@ -674,7 +674,6 @@ extern int g_coinsCollectedBySlot[4];
 CoinSpawn *GetCoinSpawnTable(void);
 unsigned char IsSpawnTableTerminator(const CoinSpawn *);
 #include "game/MemoryManager_Alloc.h"
-void clNormal3D_SetFlags(clNormal3D *, unsigned int, void *);
 void HSD_JObjSetFlags(void *, unsigned int);
 void RankLog_UpdateTechnicalFlag(void *, int);
 unsigned char Terrain_GetGroundHeight(float *, float *, float *, unsigned int *);
@@ -733,8 +732,8 @@ extern "C" int CoinSystem_Init(CoinSpawn *table, int mode)
     g_marioCoinModel = new clNormal3D((char *)"mario_coin.dat", 1);
     g_coinSparkleModel = new clNormal3D((char *)"k_kira13.dat", 1);
     if (!g_itemCoinModel || !g_marioCoinModel || !g_coinSparkleModel) goto fail;
-    clNormal3D_SetFlags(g_itemCoinModel, 0x40000000, 0);
-    clNormal3D_SetFlags(g_marioCoinModel, 0x40000000, 0);
+    g_itemCoinModel->SetFlags(0x40000000, 0);
+    g_marioCoinModel->SetFlags(0x40000000, 0);
     HSD_JObjSetFlags(Archive_GetRootJObj(g_coinSparkleModel), 0x200);
     if (!table) table = GetCoinSpawnTable();
     if (!table) goto fail;

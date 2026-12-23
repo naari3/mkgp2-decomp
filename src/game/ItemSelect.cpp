@@ -31,61 +31,57 @@ int g_multiItemByCount[13][3] = {
 extern int BattleRoulette_TickAndGetCounter(void);
 extern void KartItem_CancelAndQueueDefault(KartDriver *kart);
 
-static inline unsigned char ItemSelect_IsBusy(ItemSelect *self, KartDriver *kart)
-{
+inline unsigned char ItemSelect::IsBusy(KartDriver *kart) {
     if (KartMovement_GetCurrentItemId(kart) != -1) {
         return 1;
     }
-    if (self->timer != 0) {
+    if (this->timer != 0) {
         return 1;
     }
     return 0;
 }
 
-static inline void ItemSelect_RollSlot(ItemSelect *self)
-{
-    self->slot = BattleRoulette_TickAndGetCounter() % 3;
-    if (self->slot == self->lastSlot) {
-        self->slot = (self->slot + 1) % 3;
+inline void ItemSelect::RollSlot() {
+    this->slot = BattleRoulette_TickAndGetCounter() % 3;
+    if (this->slot == this->lastSlot) {
+        this->slot = (this->slot + 1) % 3;
     }
 }
 
-int ItemSelect_OnDropAllCancel(ItemSelect *self, KartDriver *kart)
-{
-    if (self->slot == -1) {
+unsigned char ItemSelect::OnDropAllCancel(KartDriver *kart) {
+    if (this->slot == -1) {
         return 0;
     }
-    self->slot = -1;
-    self->queuedItem = -1;
-    self->state = 0;
-    self->timer = 0;
-    if (self->hud != 0) {
-        self->hud->SetItem(-1, 0);
+    this->slot = -1;
+    this->queuedItem = -1;
+    this->state = 0;
+    this->timer = 0;
+    if (this->hud != 0) {
+        this->hud->SetItem(-1, 0);
     }
     KartItem_CancelAndQueueDefault(kart);
-    self->cooldown = 0x1e;
-    self->visible = 1;
+    this->cooldown = 0x1e;
+    this->visible = 1;
     return 1;
 }
 
-int ItemSelect_GiveItemOrQueueDrop(ItemSelect *self, KartDriver *kart, int item, unsigned char queue)
-{
-    if (ItemSelect_IsBusy(self, kart) == 1) {
-        if (queue == 1 && self->queuedItem == -1) {
+unsigned char ItemSelect::GiveItemOrQueueDrop(KartDriver *kart, int item, unsigned char queue) {
+    if (IsBusy(kart) == 1) {
+        if (queue == 1 && this->queuedItem == -1) {
             if (KartMovement_GetCurrentItemId(kart) == 0x7a || KartMovement_GetCurrentItemId(kart) == 0xef) {
-                self->queuedItem = item;
+                this->queuedItem = item;
             }
         }
         return 0;
     }
-    self->slots[3].itemId = item;
-    self->slots[3].uses = 1;
-    self->slot = 3;
-    self->lastSlot = 3;
-    self->timer = 1;
-    self->active = 1;
-    self->state = 1;
-    switch (self->slots[3].itemId) {
+    this->slots[3].itemId = item;
+    this->slots[3].uses = 1;
+    this->slot = 3;
+    this->lastSlot = 3;
+    this->timer = 1;
+    this->active = 1;
+    this->state = 1;
+    switch (this->slots[3].itemId) {
     case 0x7b:
     case 0x7c:
     case 0x7d:
@@ -99,21 +95,20 @@ int ItemSelect_GiveItemOrQueueDrop(ItemSelect *self, KartDriver *kart, int item,
     case 0x85:
     case 0x86:
     case 0x87:
-        self->state = 3;
+        this->state = 3;
         break;
     }
     return 1;
 }
 
-int ItemSelect_StartRouletteSpin(ItemSelect *self, KartDriver *kart, int unused, int forced)
-{
-    if (self->queuedItem != -1) {
+int ItemSelect::StartRouletteSpin(KartDriver *kart, int unused, int forced) {
+    if (this->queuedItem != -1) {
         return -1;
     }
-    if (self->state != 0) {
+    if (this->state != 0) {
         return -1;
     }
-    if (ItemSelect_IsBusy(self, kart) == 1) {
+    if (IsBusy(kart) == 1) {
         return -1;
     }
     if (kart->noItems == 1) {
@@ -121,28 +116,28 @@ int ItemSelect_StartRouletteSpin(ItemSelect *self, KartDriver *kart, int unused,
     }
     if (g_gameMode == GAMEMODE_VS) {
         if (g_isCommHost == 1) {
-            ItemSelect_RollSlot(self);
+            RollSlot();
         } else if (forced > 0) {
-            self->slot = forced - 1;
+            this->slot = forced - 1;
         } else {
             return -1;
         }
     } else {
-        ItemSelect_RollSlot(self);
+        RollSlot();
     }
-    self->lastSlot = self->slot;
-    self->result = -1;
-    self->timer = 0x78;
-    if (self->hud != 0) {
-        self->hud->OnRouletteStart();
+    this->lastSlot = this->slot;
+    this->result = -1;
+    this->timer = 0x78;
+    if (this->hud != 0) {
+        this->hud->OnRouletteStart();
     }
-    if (self->playSE != 0) {
+    if (this->playSE != 0) {
         SoundMgr_PlaySE(0x4d);
     }
-    self->state = -2;
-    self->active = 1;
-    self->spinning = 1;
-    return self->slot;
+    this->state = -2;
+    this->active = 1;
+    this->spinning = 1;
+    return this->slot;
 }
 
 
@@ -321,7 +316,7 @@ extern BackupData g_backupData;
 
 
 
-int ItemSelect_GetSlotItemId(ItemSelect *self, int idx) {
+int ItemSelect::GetSlotItemId(int idx) {
     int maxSlot;
     if (idx <= -1) {
         maxSlot = (g_itemChoiceMode == 1) ? 3 : 5;
@@ -329,14 +324,14 @@ int ItemSelect_GetSlotItemId(ItemSelect *self, int idx) {
             return -1;
         }
     }
-    return self->slots[idx].itemId;
+    return this->slots[idx].itemId;
 }
 
-int ItemSelect_AddSlotItem(ItemSelect *self, int itemId, int uses) {
+int ItemSelect::AddSlotItem(int itemId, int uses) {
     for (int i = 0; i < ((g_itemChoiceMode == 1) ? 3 : 5) + 1; i++) {
-        if (self->slots[i].itemId == 0) {
-            self->slots[i].itemId = itemId;
-            self->slots[i].uses = uses;
+        if (this->slots[i].itemId == 0) {
+            this->slots[i].itemId = itemId;
+            this->slots[i].uses = uses;
             return 1;
         }
     }
@@ -344,14 +339,14 @@ int ItemSelect_AddSlotItem(ItemSelect *self, int itemId, int uses) {
 }
 
 
-void ItemSelect_Reset(ItemSelect *self, unsigned char newValue) {
-    if (self->playSE == 1) {
-        self->cooldown = 0;
-        if (self->playSE == 1) {
+void ItemSelect::Reset(unsigned char newValue) {
+    if (this->playSE == 1) {
+        this->cooldown = 0;
+        if (this->playSE == 1) {
             ClearLights();
         }
     }
-    self->playSE = newValue;
+    this->playSE = newValue;
 }
 
 extern "C++" ItemSelect::~ItemSelect() {

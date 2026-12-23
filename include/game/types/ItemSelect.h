@@ -3,6 +3,7 @@
 
 /* A kart's item roulette (0x88 bytes; ItemSelect.cpp has its members, the
  * race scenes create it). Slot 3 is also the direct-give staging slot. */
+struct KartDriver;
 typedef struct ItemSlot { int itemId; int uses; } ItemSlot;
 typedef struct ItemSelect {
     int kart;                 /* 0x00 the kart's start slot */
@@ -17,6 +18,16 @@ typedef struct ItemSelect {
 #ifdef __cplusplus
     ItemSelect(int kart, int player);
     ~ItemSelect();
+#endif
+#ifdef __cplusplus
+    unsigned char OnDropAllCancel(KartDriver *kart);
+    unsigned char GiveItemOrQueueDrop(KartDriver *kart, int item, unsigned char queue);
+    int StartRouletteSpin(KartDriver *kart, int unused, int forced);
+    int GetSlotItemId(int idx);
+    int AddSlotItem(int itemId, int uses);
+    void Reset(unsigned char newValue);
+    unsigned char IsBusy(KartDriver *kart);
+    void RollSlot();
 #endif
 } ItemSelect;
 

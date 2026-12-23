@@ -85,6 +85,8 @@ struct ListPos {
 
 #include "game/types/ListHead.h"
 
+#include "game/types/G2DSprite.h"
+#include "game/types/TPLHolder.h"
 #include "game/types/VObj.h"
 
 extern "C" {
@@ -98,7 +100,6 @@ void *AllocArray(int size);
 extern void ItemObjectManager_Init();
 extern void KartDriver_Init(void *drv, int a, int kart, float (*mtx)[4], int slot, int b, int c);
 void MemoryManager_Free(void *p);
-void Object_ReleaseAnimResource(void *o);
 extern void PSMTXIdentity(float (*m)[4]);
 void PreloadEffectResources(int id);
 void PreloadItemResources(int id);
@@ -231,7 +232,6 @@ void KartDriver_SetTirePitchAndPropeller(void *drv, float z);
 float Mtx44_GetPitchOfPosZ_Padded(void *m);
 void Mtx44_GetTranslation_RowMajor(void *out, void *m);
 float Mtx44_GetYawOfPosZ_Padded(void *m);
-void Object_SetAnimFrame(void *o, float v);
 void PSMTXCopy(const void *src, void *dst);
 unsigned char *PcbSyncTable_Ptr(void);
 void RenderObj_ItemStateMachine_Timed(void *o, int a, float b, float c);
@@ -306,14 +306,6 @@ void TornadoEffect_ApplyItemVisual_Secondary(void *e, int item, int a);
 void TornadoEffect_ResumeTireEffect(void *e, float v);
 ListPos CacheList_Insert(List *l, const ListPos &pos, const struct ListValue &value);
 struct LPos LList_Insert(struct LList *l, const struct LPos &pos, const struct LValue &value);
-void SpriteTex_SetRect(void *d, void *name, int a, int b);
-void SpriteParams_SetPos(void *d, int a, int b);
-void SpriteParams_SetRGBA(void *d, int r, int g, int b, int a);
-void SpriteParams_SetScale(void *d, float sx, float sy);
-void Spinner_SetAngle(void *d, float rot);
-void ScrollState_SetXY(void *d, float x, float y, float z);
-void G2DSprite_SelectTexture(void *res, void *d, int a);
-void G2DSprite_Init(void *res, void *d);
 void G2DNodeDesc_ctor(void *d);
 void HSD_JObjClearFlagsAll(void *j, int flags);
 void HSD_JObjDispAll(void *j, int a, int b, int c);
@@ -430,7 +422,6 @@ struct SetSubList {
 
 extern "C" void GX_EndDraw(int a);
 extern "C" void GX_BeginDraw(void);
-extern "C" void G2DSprite_DrawAtZ(void *obj, void *data, float a);
 
 struct ObjListSet {
     char pad0[0x18];
@@ -442,7 +433,7 @@ struct ObjListSet {
             GX_EndDraw(0);
             e = sub[layer].end();
             for (n = sub[layer].begin(); n != e; n = n->next) {
-                G2DSprite_DrawAtZ(n->obj, n->data, -1.0f);
+                ((TPLHolder *)n->obj)->DrawAtZ((G2DSprite *)n->data, -1.0f);
             }
             GX_BeginDraw();
             sub[layer].clear();
@@ -1024,7 +1015,7 @@ public:
     int state;
     float t;
     float alpha;
-    void *stage;
+    clNormal3D *stage;
     clACamera *cam;
     void *lobjs;
     void *scene;
@@ -1338,7 +1329,7 @@ public:
     HsdObj *lights;
     RaceCam *objs[21];
     void *lists[21];
-    void *models[21];
+    clNormal3D *models[21];
     KartDriver *drivers[11];
     TornadoFx *effects[11];
     float mtx[11][3][4];
@@ -1820,7 +1811,7 @@ inline void clCSPartsExplain::Update() {
         CamAnim_Tick((CourseCamAnim *)this->cam);
     }
     if (this->scene != 0) {
-        Object_SetAnimFrame(this->scene, this->phaseT);
+        ((clNormal3D *)this->scene)->SetAnimFrame(this->phaseT);
         clNormal3D_Exec(this->scene);
     }
     SetCourseScene3D(this->cam);
@@ -2163,15 +2154,15 @@ void SprScene::Draw(unsigned int layer, unsigned int id, unsigned int flags, flo
         return;
     }
     SprInst inst(res);
-    G2DSprite_Init(res, &inst.d);
-    G2DSprite_SelectTexture(inst.res, &inst.d, 0);
-    SpriteTex_SetRect(&inst.d, &e->x, 0, 0);
-    ScrollState_SetXY(&inst.d, x, y, 1.0f);
-    SpriteParams_SetScale(&inst.d, sx, sy);
-    Spinner_SetAngle(&inst.d, rot);
-    SpriteParams_SetRGBA(&inst.d, (int)(255.0f * r), (int)(255.0f * g), (int)(255.0f * b), (int)(255.0f * a));
+    ((TPLHolder *)res)->InitSprite((G2DSprite *)&inst.d);
+    ((TPLHolder *)inst.res)->SelectTexture((G2DSprite *)&inst.d, 0);
+    ((G2DSprite *)&inst.d)->SetRect((G2DRect *)&e->x, 0, 0);
+    ((G2DSprite *)&inst.d)->SetPos(x, y, 1.0f);
+    ((G2DSprite *)&inst.d)->SetScale(sx, sy);
+    ((G2DSprite *)&inst.d)->SetAngle(rot);
+    ((G2DSprite *)&inst.d)->SetRGBA((int)(255.0f * r), (int)(255.0f * g), (int)(255.0f * b), (int)(255.0f * a));
     if (flags & 1) {
-        SpriteParams_SetPos(&inst.d, 4, 1);
+        ((G2DSprite *)&inst.d)->SetBlend(4, 1);
     }
     if (flags & 2) {
         inst.d.f2C = 1;
@@ -2214,7 +2205,7 @@ inline void clCSPartsSales::Update() {
         CamAnim_Tick((CourseCamAnim *)this->cam);
     }
     if (this->scene != 0) {
-        Object_SetAnimFrame(this->scene, this->keyT);
+        ((clNormal3D *)this->scene)->SetAnimFrame(this->keyT);
         clNormal3D_Exec(this->scene);
     }
     SetCourseScene3D(this->cam);
@@ -3069,7 +3060,7 @@ void clCSPartsSales2::Update() {
             CamAnim_Tick((CourseCamAnim *)this->objs[this->mode]);
         }
         if (this->models[this->mode] != 0) {
-            Object_SetAnimFrame(this->models[this->mode], (float)this->timer);
+            this->models[this->mode]->SetAnimFrame((float)this->timer);
             clNormal3D_Exec(this->models[this->mode]);
         }
         SetCourseScene3D(this->objs[this->mode]);
@@ -4201,7 +4192,7 @@ clCSPartsSales::clCSPartsSales(int a)
     color = 1;
     stage = new clNormal3D("MR_highway_DEMO_A.dat", 0);
     flare = (CourseFx *)new clLensFlare("halation.dat", (HSD_JObj *)ResolveJointByName(stage, (char *)"MR_highway_sun_joint"), 1.0f, 1.0f);
-    Object_ReleaseAnimResource(stage);
+    stage->ReleaseAnimResource();
     confettiOn = 0;
     confetti = new ConfettiField;
     confetti->spawnInterval = 3;

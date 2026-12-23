@@ -456,7 +456,6 @@ extern "C" {
 float *KartDriver_GetKartRootMtx(void *r);
 void *KartItem_GetCarObjectSoundCh(clCarObject *car);
 
-void Object_SetAnimSpeed(void *jobj, float v);
 }
 
 
@@ -503,7 +502,7 @@ void JumpGauge::Update(clCarObject *car) {
                 CarObject_GetRenderObj(car)->speed = factor;
             }
             if (CarObject_GetRenderObj(car)->ponytail != 0) {
-                Object_SetAnimSpeed(CarObject_GetRenderObj(car)->ponytail, 1.0f);
+                (CarObject_GetRenderObj(car)->ponytail)->SetAnimSpeed(1.0f);
             }
             return;
         }
@@ -539,7 +538,7 @@ void JumpGauge::Update(clCarObject *car) {
                 r->swayPhase += lift;
             }
             if (CarObject_GetRenderObj(car)->ponytail != 0) {
-                Object_SetAnimSpeed(CarObject_GetRenderObj(car)->ponytail, this->step);
+                (CarObject_GetRenderObj(car)->ponytail)->SetAnimSpeed(this->step);
             }
         }
         float lift = this->lift;

@@ -8,7 +8,7 @@
 
 extern "C" {
 extern void *g_carObjects[4];
-extern void *g_itemSelects[4];
+extern struct ItemSelect *g_itemSelects[4];
 extern void *g_itemBoxManager;
 extern void *g_screenEffect;
 extern int g_totalLaps;

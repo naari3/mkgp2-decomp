@@ -39,10 +39,11 @@ public:
     std::list<clItemBoxResponder *> responders;
     std::list<clItemBox *> boxes;
     unsigned char active;
+
+    void Draw_Inner();
+    void Update_Inner();
 };
 
-extern "C" void clItemBoxManager_Update_Inner(clItemBoxManager *self);
-extern "C" void clItemBoxManager_Draw_Inner(clItemBoxManager *self);
 
 struct BoxVec3 {
     float x, y, z;
@@ -66,23 +67,22 @@ extern "C" clItemBoxManager *clItemBoxManager_GetOrCreate(void *table)
 extern "C" void clItemBoxManager_Update(clItemBoxManager *self)
 {
     ScopedTimer timer(0x24);
-    clItemBoxManager_Update_Inner(self);
+    self->Update_Inner();
 }
 
-extern "C" void clItemBoxManager_Update_Inner(clItemBoxManager *self)
-{
-    if (!self->active) {
+void clItemBoxManager::Update_Inner() {
+    if (!this->active) {
         return;
     }
-    if (self->boxes.empty()) {
+    if (this->boxes.empty()) {
         return;
     }
-    for (std::list<clItemBox *>::iterator it = self->boxes.begin(); it != self->boxes.end(); ++it) {
+    for (std::list<clItemBox *>::iterator it = this->boxes.begin(); it != this->boxes.end(); ++it) {
         clItemBox *box = *it;
         if (static_cast<unsigned char>(box->Tick()) != 1) {
             continue;
         }
-        for (std::list<clItemBoxResponder *>::iterator rt = self->responders.begin(); rt != self->responders.end(); ++rt) {
+        for (std::list<clItemBoxResponder *>::iterator rt = this->responders.begin(); rt != this->responders.end(); ++rt) {
             clItemBoxResponder *responder = *rt;
             float *p = clItemBoxResponder_GetBoundPosVec3(responder);
             BoxVec3 d(p[0], p[1], p[2]);
@@ -101,7 +101,7 @@ extern "C" void clItemBoxManager_Update_Inner(clItemBoxManager *self)
             }
         }
     }
-    for (std::list<clItemBoxResponder *>::iterator rt = self->responders.begin(); rt != self->responders.end(); ++rt) {
+    for (std::list<clItemBoxResponder *>::iterator rt = this->responders.begin(); rt != this->responders.end(); ++rt) {
         clItemBoxResponder_CmdSlotCountdown(*rt);
     }
 }
@@ -109,27 +109,26 @@ extern "C" void clItemBoxManager_Update_Inner(clItemBoxManager *self)
 extern "C" void clItemBoxManager_Draw(clItemBoxManager *self)
 {
     ScopedTimer timer(0x24);
-    clItemBoxManager_Draw_Inner(self);
+    self->Draw_Inner();
 }
 
-extern "C" void clItemBoxManager_Draw_Inner(clItemBoxManager *self)
-{
-    if (self->boxes.empty()) {
+void clItemBoxManager::Draw_Inner() {
+    if (this->boxes.empty()) {
         return;
     }
-    std::list<clItemBox *>::iterator end = self->boxes.end();
+    std::list<clItemBox *>::iterator end = this->boxes.end();
     clItemBoxManager_Bind(0);
-    for (std::list<clItemBox *>::iterator it = self->boxes.begin(); it != end; ++it) {
+    for (std::list<clItemBox *>::iterator it = this->boxes.begin(); it != end; ++it) {
         (*it)->Draw();
     }
     clItemBoxManager_UnbindCurrent();
     clItemBoxManager_Bind(1);
-    for (std::list<clItemBox *>::iterator it = self->boxes.begin(); it != end; ++it) {
+    for (std::list<clItemBox *>::iterator it = this->boxes.begin(); it != end; ++it) {
         (*it)->Draw();
     }
     clItemBoxManager_UnbindCurrent();
     clItemBoxManager_Bind(2);
-    for (std::list<clItemBox *>::iterator it = self->boxes.begin(); it != end; ++it) {
+    for (std::list<clItemBox *>::iterator it = this->boxes.begin(); it != end; ++it) {
         (*it)->Draw();
     }
     clItemBoxManager_UnbindCurrent();

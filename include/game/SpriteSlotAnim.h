@@ -9,7 +9,6 @@ struct clNormal3D;
 extern "C" {
 #endif
 int clNormal3D_SetAnimLoop(struct clNormal3D *, float, struct clNormal3D *, float, float, float);
-int Object_SetAnimSpeed(struct clNormal3D *, float);
 #ifdef __cplusplus
 }
 #endif
@@ -27,7 +26,7 @@ static inline float SpriteSlot_GetFrame(SpriteSlot *slot)
 
 static void SpriteSlot_ClearField14(SpriteSlot *slot)
 {
-    Object_SetAnimSpeed((struct clNormal3D *)slot->object, 0.0f);
+    ((struct clNormal3D *)slot->object)->SetAnimSpeed(0.0f);
 }
 
 static inline void SpriteSlot_SetAnimFrame(SpriteSlot *slot, signed char anim, float frame)
