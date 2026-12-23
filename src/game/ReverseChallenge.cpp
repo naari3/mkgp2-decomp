@@ -148,7 +148,7 @@ extern float CarObject_CalcSpeedRatio(RCCar *car);
 extern void CarObject_FrameUpdate(RCCar *car, int arg);
 extern void CarObject_HandleObstacleHit(RCCar *car, RCHitInfo *info);
 extern void ChallengeGoalCamera_Update(void *goalCam, void *cam, void *mtx);
-extern void CourseEnvironment_UpdateAndCullZones_Timed(void *env);
+#include "game/CourseEnvironment.h"
 extern void *GetInputManager(void);
 extern void HUD_FrameUpdate(void *hud);
 extern clInputInterface *InputMgr_GetPlayer(void *mgr, int index);

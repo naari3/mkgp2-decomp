@@ -718,7 +718,7 @@ void __dt__11LakituStartFv(void *lakitu, int flag);
 void Jyugemu_Flag_Tick(void *flag);
 void Jyugemu_ReverseFlag_Tick(void *flag);
 void LapBannerScene_UpdateAndDriveAnim(void *banner);
-void CourseEnvironment_UpdateAndCullZones_Timed(void *env);
+#include "game/CourseEnvironment.h"
 int Race_CompareKartProgress(void *path, int a, int b);
 void CObj_GetEyePosition(void *scene, VsVec *v);
 void CObj_GetInterest(void *scene, VsVec *v);

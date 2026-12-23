@@ -54,7 +54,7 @@ typedef clCGameMR SuikaBall;
 
 extern "C" {
 extern void CObj_DebugVizPathFlush(void *cobj);
-extern void CourseEnvironment_RenderObjects_Timed(void *env);
+#include "game/CourseEnvironment.h"
 extern void DrawEffect_TickAndCull(void);
 extern void GXBegin(int type, int fmt, unsigned short n);
 extern void GXClearVtxDesc(void);
@@ -80,8 +80,6 @@ extern void ItemObjectManager_Render(void);
 #include "game/auto_ONKARTHIT_block.h"
 void Object_RenderJObjEx(void *o, void *node, int mask);
 extern void Object_RenderJObjIfWithinRange(void *o);
-extern void Subsystem36c_DispatchPass2_Timed(void *env);
-extern void Subsystem36c_DispatchPass4_Timed(void *env);
 extern void SuikaBallObj_Render(void *o);
 extern void TransitionEffect_RenderPass(void *te, int pass);
 extern void TransparentDraw_SortAndDispatch(void);
@@ -97,7 +95,6 @@ extern const Vec3 g_suikaBallFenceEdges[4][2];
 extern void CObj_GetInterest(void *cobj, Vec3 *v);
 extern void CObj_GetEyePosition(void *cobj, Vec3 *v);
 extern void ChallengeGoalCamera_Update(void *cam, void *cobj, float (*mtx)[4]);
-extern void CourseEnvironment_UpdateAndCullZones_Timed(void *env);
 extern void DebugPrintf(const char *fmt, ...);
 extern void *GetInputManager(void);
 extern void HUD_FrameUpdate(void *hud);

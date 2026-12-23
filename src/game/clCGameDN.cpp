@@ -900,9 +900,7 @@ void clDrawMan_Buckets_Dispatch(VObj *dm);
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(clCamera *scene);
 void Object_RenderJObjIfWithinRange(void *obj);
-void CourseEnvironment_RenderObjects_Timed(void *env);
-void Subsystem36c_DispatchPass2_Timed(void *env);
-void Subsystem36c_DispatchPass4_Timed(void *env);
+#include "game/CourseEnvironment.h"
 void ItemSelectChildSprite_Draw(void *p);
 void clItemBoxManager_Draw(VObj *m);
 void DrawEffect_TickAndCull(void);

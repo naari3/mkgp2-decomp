@@ -13,7 +13,7 @@ C_REGION_BEGIN
 #include "game/singleton.h"
 
 void CObj_DebugVizPathFlush(void *scene);
-void CourseEnvironment_RenderObjects_Timed(void *env);
+#include "game/CourseEnvironment.h"
 void DrawEffect_TickAndCull(void);
 #include "game/ItemObjectManager.h"
 void KartItem_RenderPipelinedWithEffects(void *car, int arg);
@@ -24,8 +24,6 @@ void Object_SetJObjPositionVec(void *o, Vec *v);
 void Object_SetJObjPositionX(void *o, float v);
 void Object_SetJObjPositionY(void *o, float v);
 void Object_SetJObjRotationY(void *o, float r);
-void Subsystem36c_DispatchPass2_Timed(void *env);
-void Subsystem36c_DispatchPass4_Timed(void *env);
 void TransitionEffect_RenderPass(void *te, int pass);
 void TransparentDraw_SortAndDispatch(void);
 void clDrawMan_Buckets_Dispatch(void *dm);
@@ -198,7 +196,6 @@ void CarObject_FrameUpdate(void *car, int arg);
 void *CarObject_GetRenderObj(void *car);
 void CarObject_HandleObstacleHit(void *car, BiribiriHitInfo *info);
 void ChallengeGoalCamera_Update(void *cam, void *scene, void *mtx);
-void CourseEnvironment_UpdateAndCullZones_Timed(void *env);
 void *GetInputManager(void);
 void HUD_FrameUpdate(void *hud);
 clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
