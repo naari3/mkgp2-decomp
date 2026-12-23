@@ -150,7 +150,7 @@ extern class clCarObject *g_carObjects[4];
 extern ItemSelect *g_itemSelects[4];
 extern PlayerData g_playerData;
 extern unsigned char g_namCamFlag;
-extern void *g_playerRenderObj;
+extern struct KartDriver *g_playerRenderObj;
 extern unsigned char g_lakituStartAnimDone;
 extern clObjCollChecker *g_objCollChecker;
 extern int g_sceneTransitionTimer;
@@ -220,7 +220,7 @@ int TEXPalette_GetTotalLoadedSize(void);
 #include "game/CardReward.h"
 
 extern int g_currentSceneState;
-extern void *g_rankLog;
+extern struct RankLog *g_rankLog;
 #include "game/types/clScreenEffect.h"
 extern Deletable *g_itemBoxManager;
 Vec g_raceCamEye;
