@@ -631,12 +631,12 @@ struct ItemEffectTable {
     float runBlend20;                  /* 0x20 */
     float runBlend24;                  /* 0x24 */
     ItemEffectLane lanes[2];           /* 0x28 */
-    int Apply(int itemId, void *itemObj, int arg4);
-    int SelectAndDispatch(int itemId, void *itemObj, int arg4);
-    int OnHit(const struct ItemEffectDesc *desc, int itemId, void *itemObj, int arg4);
+    int Apply(int itemId, void *itemObj, int duration);
+    int SelectAndDispatch(int itemId, void *itemObj, int duration);
+    int OnHit(const struct ItemEffectDesc *desc, int itemId, void *itemObj, int duration);
     void TickLanes();
     void TickStatus();
-    int GenericHandler(int itemId, void *itemObj, int arg4);
+    int GenericHandler(int itemId, void *itemObj, int duration);
     inline ItemEffectTable(clCarObject *o);
 };
 
@@ -828,7 +828,7 @@ extern "C" {
 #endif
 float KartItem_GetMaxSpeedWithBonus(clCarObject *self);
 unsigned char CarObject_GetDrift(clCarObject *self, float *outTime);
-void ItemEffect_Dispatch(ItemEffectLane *lane, clCarObject *owner, unsigned char kind, void *effectState, void *mediaReq, const ItemEffectDesc *desc, int itemId, void *itemObj, int arg4, float intensity);
+void ItemEffect_Dispatch(ItemEffectLane *lane, clCarObject *owner, unsigned char kind, void *effectState, void *mediaReq, const ItemEffectDesc *desc, int itemId, void *itemObj, int duration, float intensity);
 int ItemEffectDesc_OnApply_BoostLandingSE(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary);
 int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary);
 int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary);
@@ -1335,7 +1335,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     float spd;
     float ref;
     int t;
-    int arg5;
+    int eventMode;
     unsigned char b;
 
     blocked = 0;
@@ -1472,11 +1472,11 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         }
         tbl2 = this->effectTable.p;
         if ((unsigned char)(tbl2->lanes[0].itemId >= 0) == 1) {
-            arg5 = tbl2->lanes[0].state10;
+            eventMode = tbl2->lanes[0].state10;
         } else {
-            arg5 = 0;
+            eventMode = 0;
         }
-        ItemEffectBus_ApplyItemEventSet(bus, id2, arg5);
+        ItemEffectBus_ApplyItemEventSet(bus, id2, eventMode);
         TornadoEffect_ApplyItemVisual_Secondary(this->tornado.p, id2, 1);
         KartItemAudio_PlayHitConfirmSE(this->audio.p, id2);
         if (this->coinSePending != 0) {
@@ -1512,7 +1512,7 @@ int clCarObject::HandleObstacleHit(ObstacleHitEvent *evt) { /* 0x8004AE28 size:0
     ItemEffectTable *tbl2;
     KartDriver *drv;
     int t;
-    int arg5;
+    int eventMode;
     ObstacleHitEvent copy;
     int id;
 
@@ -1571,11 +1571,11 @@ int clCarObject::HandleObstacleHit(ObstacleHitEvent *evt) { /* 0x8004AE28 size:0
         this->hopping = 0;
         tbl2 = this->effectTable.p;
         if ((unsigned char)(tbl2->lanes[0].itemId >= 0) == 1) {
-            arg5 = tbl2->lanes[0].state10;
+            eventMode = tbl2->lanes[0].state10;
         } else {
-            arg5 = 0;
+            eventMode = 0;
         }
-        ItemEffectBus_ApplyItemEventSet(bus, id, arg5);
+        ItemEffectBus_ApplyItemEventSet(bus, id, eventMode);
         TornadoEffect_ApplyItemVisual_Secondary(this->tornado.p, id, 1);
         KartItemAudio_PlayHitConfirmSE(this->audio.p, id);
         sec = this->secondary.p;
@@ -3132,7 +3132,7 @@ C_REGION_END
 #include "game/types/clShadow.h"
 extern "C" clShadow *g_raceCamera; /* the race's course shadow (clCSSceneAttract.cpp sets it) */
 C_REGION_BEGIN
-void clCarObject::UpdateCamera(void *arg2, int arg3) { /* 0x8004EDD4 size:0x204  UpdateCamera__11clCarObjectFPvi */
+void clCarObject::UpdateCamera(void *lineCam, int worldObj) { /* 0x8004EDD4 size:0x204  UpdateCamera__11clCarObjectFPvi */
     KartMovement *mv;
     ItemEffectBus *bus;
     void *bb;
@@ -3142,7 +3142,7 @@ void clCarObject::UpdateCamera(void *arg2, int arg3) { /* 0x8004EDD4 size:0x204 
     unsigned char b;
 
     if (ItemStateGuard_IsActive(this->stateBlock->guard.get()) == 1) {
-        ShadowBillboard_StepSimple(this->camera.get(), arg2, arg3);
+        ShadowBillboard_StepSimple(this->camera.get(), lineCam, worldObj);
     } else {
         mv = this->movement.get();
         keySpeed = KartItem_CalcKeySpeedFromTable(mv);
@@ -3159,7 +3159,7 @@ void clCarObject::UpdateCamera(void *arg2, int arg3) { /* 0x8004EDD4 size:0x204 
         }
         bb = this->camera.get();
         ShadowBillboard_SetTargetSaturation(bb, Saturate_Double(sel + (float)this->coinCount / lbl_806D27B0, lbl_806D26EC, ratio + sel));
-        ShadowBillboard_Tick(this->camera.get(), arg2, arg3);
+        ShadowBillboard_Tick(this->camera.get(), lineCam, worldObj);
         g_raceCamera->SetViewport(
             this->movement->orientation[3][0], this->movement->orientation[3][1], this->movement->orientation[3][2],
             this->movement->orientation[2][0], this->movement->orientation[2][1], this->movement->orientation[2][2]);
@@ -3763,8 +3763,8 @@ int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Handle__17
     return 2;
 }
 
-int ItemEffectTable::Apply(int itemId, void *itemObj, int arg4) { /* 0x80050010 size:0x20  Apply__15ItemEffectTableFiPvi */
-    return this->SelectAndDispatch(itemId, itemObj, arg4);
+int ItemEffectTable::Apply(int itemId, void *itemObj, int duration) { /* 0x80050010 size:0x20  Apply__15ItemEffectTableFiPvi */
+    return this->SelectAndDispatch(itemId, itemObj, duration);
 }
 
 /* Matched (GC/2.6, compiler-emitted extab): the remap scan is an inline
@@ -3812,7 +3812,7 @@ static inline int FindIgnored(int id) {
     }
     return -1;
 }
-int ItemEffectTable::SelectAndDispatch(int itemId, void *itemObj, int arg4) { /* 0x80050030 size:0x180  SelectAndDispatch__15ItemEffectTableFiPvi */
+int ItemEffectTable::SelectAndDispatch(int itemId, void *itemObj, int duration) { /* 0x80050030 size:0x180  SelectAndDispatch__15ItemEffectTableFiPvi */
     int sel = RemapItem(itemId, itemObj);
     int id = FindIgnored(sel);
     if (id != -1) {
@@ -3826,10 +3826,10 @@ int ItemEffectTable::SelectAndDispatch(int itemId, void *itemObj, int arg4) { /*
         ((ItemMsgTarget *)o)->Dispatch(&msg, -1);
         return 1;
     }
-    return GenericHandler(sel, itemObj, arg4);
+    return GenericHandler(sel, itemObj, duration);
 }
 
-int ItemEffectTable::GenericHandler(int itemId, void *itemObj, int arg4) { /* 0x800501B0 size:0x140 GenericHandler__15ItemEffectTableFiPvi */
+int ItemEffectTable::GenericHandler(int itemId, void *itemObj, int duration) { /* 0x800501B0 size:0x140 GenericHandler__15ItemEffectTableFiPvi */
     unsigned int n;
     ItemEffectDesc *desc;
 
@@ -3845,7 +3845,7 @@ int ItemEffectTable::GenericHandler(int itemId, void *itemObj, int arg4) { /* 0x
                 run14 > 0) {
                 return 2;
             }
-            return OnHit(desc, itemId, itemObj, arg4);
+            return OnHit(desc, itemId, itemObj, duration);
         }
         desc++;
     }
@@ -3853,7 +3853,7 @@ int ItemEffectTable::GenericHandler(int itemId, void *itemObj, int arg4) { /* 0x
 }
 
 /* GC/2.6 (TU setting) hoists the desc->laneIdx load into the prologue. */
-int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, void *itemObj, int arg4) { /* 0x800502F0 size:0x120  OnHit__15ItemEffectTableFPC14ItemEffectDesciPvi */
+int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, void *itemObj, int duration) { /* 0x800502F0 size:0x120  OnHit__15ItemEffectTableFPC14ItemEffectDesciPvi */
     clCarObject *owner;
     void *effectState;
     void *mediaReq;
@@ -3879,7 +3879,7 @@ int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, void *itemObj
         lane->blend = lbl_806D26FC;
     }
     this->intensity10 *= -1.0f;
-    ItemEffect_Dispatch(lane, this->owner, this->laneKindC, this->steering, this->speed, desc, itemId, itemObj, arg4, this->intensity10);
+    ItemEffect_Dispatch(lane, this->owner, this->laneKindC, this->steering, this->speed, desc, itemId, itemObj, duration, this->intensity10);
     if (this->run14 < desc->priorityC) {
         this->run14 = desc->priorityC;
     }
@@ -3888,16 +3888,16 @@ int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, void *itemObj
 }
 
 
-void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsigned char kind, void *effectState, void *mediaReq, const ItemEffectDesc *desc, int itemId, void *itemObj, int arg4, float intensity) { /* 0x80050410 size:0x53C */
+void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsigned char kind, void *effectState, void *mediaReq, const ItemEffectDesc *desc, int itemId, void *itemObj, int duration, float intensity) { /* 0x80050410 size:0x53C */
     ItemEffectLaneRun *lane = (ItemEffectLaneRun *)lane_;
 
     lane->itemId = itemId;
     lane->itemObj = itemObj;
     lane->desc = desc;
-    if (arg4 < 0) {
+    if (duration < 0) {
         lane->timer = lane->desc->duration10;
     } else {
-        lane->timer = arg4;
+        lane->timer = duration;
     }
     if (lane->desc->kind14 == 1) {
         if (lane->itemObj != 0) {
