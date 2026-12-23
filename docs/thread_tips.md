@@ -7852,6 +7852,9 @@ AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
   read through `older` in r25, the target reads the frame slot 20(r1));
   `older->x` 16, struct copies `*head = *older; *older = *newer;` 52,
   `head[0] = head[1]; head[1] = head[2];` 238.
+- KeyBoard.h KeyboardGroups on a plain `std::vector<KeyGroup>` (the real MSL
+  vector, private base as now): .text grows by 0x20 (clFlowCard and
+  clCSSceneAccoladeTA), so the __vector_imp base stays.
 - clGame clGame ctor CPU slots: one loop over 0..6, or slot 0 written with
   `[slot]` everywhere: 140 off.
 
