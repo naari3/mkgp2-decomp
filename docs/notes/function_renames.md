@@ -557,6 +557,17 @@ clRsCard_Destroy	Destroy__8clRsCardFv
 LObjList_Destroy	__dt__8LObjListFv
 SceneModel_Init	__ct__8LObjListFPCcUc
 CObj_DebugVizPathFlush	DebugFlush__8clCameraFv
+KartItem_PlayHitSE_DifferentVictim	PlayHitSE__11clCarObjectFP10KartDriveri
+CarObject_OnItemHit	ApplyIncomingItem__11clCarObjectFP10ItemObjecti
+KartItem_Dtor	__dt__11clCarObjectFv
+CarObjectManager_Dtor	__dt__12clCollPlayerFv
+clCarObject_dtor	@12@__dt__11clCarObjectFv
+KartItem_PlayHitSE_DifferentVictim_AdjThunk	@12@PlayHitSE__11clCarObjectFP10KartDriveri
+KartItem_ApplyEffectToVictim_AdjThunk	@12@ApplyIncomingItem__11clCarObjectFP10ItemObjecti
+KartItem_TryDropCoinsAndPlaySE	GrantItem__11clCarObjectFiUc (now a member, car.cpp)
+KartItem_TryCancelIfDropAllowed	CancelItem__11clCarObjectFv (now a member, car.cpp)
+KartItem_TryDropCoinsAndPlaySE_AdjThunk	@12@GrantItem__11clCarObjectFiUc
+clCarObject_CancelItem	@12@CancelItem__11clCarObjectFv
 ```
 
 ## Kept as they are (12-23)

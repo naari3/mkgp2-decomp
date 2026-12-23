@@ -74,7 +74,7 @@ public:
     int rumbleCooldown;                            /* 0xf8 */
     unsigned char fellOff, coinSePending, coinBonusEnabled, coinJumpEnabled;   /* 0xfc */
     int unk100;                           /* 0x100 */
-    int itemSelect;                           /* 0x104 */
+    void *itemSelect;                         /* 0x104: the kart's ItemSelect */
     bool autoDrive;
     unsigned char resultSePlayed;     /* 0x108 */
     float engineVolume, postFxU, postFxV;             /* 0x10c */

@@ -896,8 +896,6 @@ unsigned char KartItem_OnKartHit(struct clCarObject *self, KartDriver *victim);
 int CarObject_HandleObstacleHit(CarObject *self, ObstacleHitEvent *evt);
 void KartItem_PlaySE_0x09(CarObject *self);
 int KartItem_ApplyImpactReflectAndDampVelocity(CarObject *self, float *ox, float *oy, float *oz);
-unsigned char KartItem_TryDropCoinsAndPlaySE(CarObject *self, int count, unsigned char force);
-int KartItem_TryCancelIfDropAllowed(CarObject *self);
 void KartItem_ApplyImpactImpulseAndRumble(CarObject *self, int mode, float x, float y, float z);
 void KartItem_RenderPipelinedWithEffects(CarObject *self);
 void KartItem_Tick(CarObject *self);
@@ -1946,33 +1944,37 @@ int KartItem_ApplyImpactReflectAndDampVelocity(CarObject *self, float *ox, float
     return 1;
 }
 
-unsigned char KartItem_TryDropCoinsAndPlaySE(CarObject *self, int count, unsigned char force) { /* 0x8004B394 size:0x9C */
+C_REGION_END
+#pragma cplusplus on
+unsigned char clCarObject::GrantItem(int count, unsigned char force) { /* 0x8004B394 size:0x9C */
     if (count <= 0) {
         return 0;
     }
     if (!force) {
-        if (KartMovement_GetCurrentItemId(self->driver) >= 0) {
+        if (KartMovement_GetCurrentItemId(driver.get()) >= 0) {
             return 0;
         }
     }
-    if (self->itemSelect) {
-        if (!ItemSelect_GiveItemOrQueueDrop(self->itemSelect, self->driver, count, 1)) {
+    if (itemSelect) {
+        if (!ItemSelect_GiveItemOrQueueDrop(itemSelect, driver.get(), count, 1)) {
             return 0;
         }
     }
-    SoundObj_PlaySE(self->audio, 0x9);
+    SoundObj_PlaySE(audio.get(), 0x9);
     return 1;
 }
 
-int KartItem_TryCancelIfDropAllowed(CarObject *self) { /* 0x8004B430 size:0x6C */
-    int ret = KartItem_CancelIfNotForced(self->driver);
-    if (ret != -1 && self->itemSelect) {
-        if (!ItemSelect_OnDropAllCancel(self->itemSelect, self->driver)) {
+int clCarObject::CancelItem() { /* 0x8004B430 size:0x6C */
+    int ret = KartItem_CancelIfNotForced(driver.get());
+    if (ret != -1 && itemSelect) {
+        if (!ItemSelect_OnDropAllCancel(itemSelect, driver.get())) {
             return -1;
         }
     }
     return ret;
 }
+#pragma cplusplus off
+C_REGION_BEGIN
 
 /* 0.5 / 3.0 are literals on purpose: with the extern doubles the sum is coloured before
  * the two constants (f2 instead of f4), regalloc_patterns 83. */
