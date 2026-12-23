@@ -36,7 +36,7 @@ def flat_body(a,b):
     return len(body)>=1 and len(flat)*2>len(body)
 while i<len(L):
     l=L[i]
-    isfunc=re.match(r'^[A-Za-z_].*\)\s*(const\s*)?(throw\(\))?\s*\{?\s*$',l) and not l.endswith(';') and not l.startswith(('if','for','while','switch','else','#')) and not re.match(r'extern\s*"C"\s*\{',l)
+    isfunc=re.match(r'^[A-Za-z_].*\)\s*(\[\w+\])*\s*(const\s*)?(throw\(\))?\s*\{?\s*$',l) and not l.endswith(';') and not l.startswith(('if','for','while','switch','else','#')) and not re.match(r'extern\s*"C"\s*\{',l)
     isagg=re.match(r'^(typedef\s+)?(struct|union|enum|class)\b[^;]*\{\s*$',l)
     if isfunc or isagg:
         j=i if l.rstrip().endswith('{') else i+1
@@ -44,8 +44,12 @@ while i<len(L):
             if isfunc:
                 if j==i: att+=1
                 else: own+=1
-            k=j+1
-            while k<len(L) and not L[k].startswith('}'): k+=1
+            k=j; d=0
+            while k<len(L):
+                code=re.sub(r'"(\\.|[^"\\])*"|\'(\\.|[^\'\\])*\'|//.*','',L[k])
+                d+=code.count('{')-code.count('}')
+                if d<=0 and k>j or (d<=0 and '}' in code): break
+                k+=1
             if flat_body(j+1,k) and not any(re.search(r'\basm\b',x) for x in L[i:k]):
                 ranges.append((i+1,k+1))
             i=k
