@@ -17,6 +17,11 @@ struct ItemWorkCommon {
         unsigned char count;
         unsigned char pattern;
         unsigned char kind;  /* shell pile piece: kind of the item it broke from */
+        unsigned char attached;  /* Gabyou: stuck to the kart it hit */
+        unsigned char launched;
+        unsigned char impactReady;
+        unsigned char matrixEnabled;
+        unsigned char flag;
     } u00;
     /* 0x001 */ unsigned char directHit;  /* kinds that keep 0x00 for something else */
     /* 0x002 */ unsigned char bounces;  /* wall bounces left */
@@ -55,8 +60,11 @@ struct ItemWorkCommon {
     /* 0x040 */ Vec vel;
     /* 0x04C */ unsigned char *fx;  /* DrawEffect following the item */
     /* 0x050 */ unsigned char pad_050[0xC];
-    /* 0x05C */ struct ItemObject *child;  /* second item object (bomb: its explosion) */
-    /* 0x060 */ unsigned char pad_060[0x1C];
+    /* 0x05C */ union {
+        struct ItemObject *child;  /* second item object (bomb: its explosion) */
+        struct ItemObject *children[2];  /* Gabyou: its two child objects */
+    };
+    /* 0x064 */ unsigned char pad_064[0x18];
     /* 0x07C */ union {
         KartDriver *homing;  /* kart the item homes on, 0 = none (ItemObject_SetField168) */
         unsigned int wallResponse;  /* Item_CheckWallCollision: how a wall hit is answered */
