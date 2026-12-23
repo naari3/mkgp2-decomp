@@ -5,13 +5,16 @@
  * range in splits.txt). */
 #include "game/autodata.h"
 
-const int lbl_806DA848 = 120;
+/* Fade length of the card menus (clMnCardT01, the two *FadeLength units, CardPrintFlow). */
+const int g_mnFadeFrames = 120;
 const int lbl_806DA84C = 600;
 const int lbl_806DA850 = 120;
 const int lbl_806DA854 = 600;
 const int lbl_806DA858 = 120;
-const int lbl_806DA85C = 1200;
-const int lbl_806DA860[2] = {
+/* Start of the continue / next race countdowns. */
+const int g_countdownFrames = 1200;
+/* Buttons that skip or close the card menu pages (0x2000 and INPUT_ACCEL). */
+const int g_mnProceedButtons[2] = {
     8448, 0
 };
 /* The prompt positions MnPromptPair.cpp and ResultFx.cpp read. MnPromptPair's

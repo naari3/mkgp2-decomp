@@ -22,7 +22,7 @@ void YesNo_Close();
 unsigned char YesNo_IsOpen();
 int Sci2Card_PollResponseStatusTri();
 void UiSE_CountdownTick(int);
-extern const int lbl_806DA860;
+extern const int g_mnProceedButtons;
 extern const int g_cardMenuRetryTimeouts[];
 extern PlayerData g_playerData;
 void *GetInputManager(void);
@@ -65,7 +65,7 @@ void clMnCardT00::CleanCard() {
     }
     YesNo_SetChoice(this->cursor);
     done = card_cleaning_state_machine();
-    if (input->IsPressed(lbl_806DA860)) {
+    if (input->IsPressed(g_mnProceedButtons)) {
         if (this->cursor == 1) {
             this->state = 3;
             done = 0;
@@ -184,7 +184,7 @@ void clMnCardT00::PrintCard() {
         break;
     case 2:
         this->fader->Step();
-        if (input->IsPressed(lbl_806DA860) || this->fader->Done()) {
+        if (input->IsPressed(g_mnProceedButtons) || this->fader->Done()) {
             card_eject_init();
             g_playerData.Reset(1);
             MsgPopup_Open(1);
@@ -215,7 +215,7 @@ void clMnCardT00::PrintCard() {
         break;
     case 4:
         this->fader->Step();
-        if (input->IsPressed(lbl_806DA860) || this->fader->Done()) {
+        if (input->IsPressed(g_mnProceedButtons) || this->fader->Done()) {
             MsgPopup_Close();
             Sci2Card_ResetRetryAndStatus();
             if (clMnSetting_GetInstance()->checkCount < 3 && this->timer > 1) {
@@ -249,7 +249,7 @@ void clMnCardT00::Update() {
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
     int state = this->state;
     if (state != 7 && state != 8) {
-        if (input->IsPressed(lbl_806DA860)) this->flash = 10;
+        if (input->IsPressed(g_mnProceedButtons)) this->flash = 10;
         if (this->flash > 0) {
             this->flash--;
             clButtonLamp *m = PcbLink_GetInstance();

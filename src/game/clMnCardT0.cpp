@@ -40,7 +40,7 @@ struct clMnCardT0 : clMnTaskInterface {
 #include "game/types/clInputInterface.h"
 struct StepSeq { void Add(void *, int); };
 extern "C" {
-extern const int lbl_806DA860;
+extern const int g_mnProceedButtons;
 void *GetInputManager(); clInputInterface *InputMgr_GetPlayer(void *,int);
 void MsgPopup_Close();
 
@@ -155,10 +155,10 @@ void clMnCardT0::Update() { clMnCardT0 *self = this;
     switch (self->state) {
     case 0: Start(); break;
     case 1:
-        if (input->IsPressed(lbl_806DA860)) { clButtonLamp *m = PcbLink_GetInstance(); m->mode[0] = 0; }
+        if (input->IsPressed(g_mnProceedButtons)) { clButtonLamp *m = PcbLink_GetInstance(); m->mode[0] = 0; }
         else { clButtonLamp *m = PcbLink_GetInstance(); m->mode[0] = 1; }
         self->fade->Step();
-        if (input->IsPressed(lbl_806DA860) || self->fade->frame >= self->fade->duration) {
+        if (input->IsPressed(g_mnProceedButtons) || self->fade->frame >= self->fade->duration) {
             MsgPopup_Close();
             self->state = 8;
         }

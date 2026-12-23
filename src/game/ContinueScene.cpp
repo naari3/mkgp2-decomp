@@ -19,8 +19,8 @@
 #include "game/ChoicePanelInline.h"
 
 extern "C" {
-extern const int lbl_806DA85C;
-extern const int g_continueTimerStart = lbl_806DA85C;
+extern const int g_countdownFrames;
+extern const int g_continueTimerStart = g_countdownFrames;
 }
 
 /* --- owned .rodata 0x803F0860..0x803F08B4 (tools/own_data.py) --- */

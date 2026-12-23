@@ -10,7 +10,7 @@
 #include "game/singleton.h"
 extern "C" {
 extern const float lbl_806DA7F0, lbl_806DA7F4, lbl_806DA7F8, lbl_806DA7FC;
-extern const int lbl_806DA848;
+extern const int g_mnFadeFrames;
 
 unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int CardErr_CheckSaveAlt(int);
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
@@ -242,7 +242,7 @@ void clMnCardT01::Update() {
                 switch (CardErr_CheckSaveAlt(Sci2Card_GetPrintErrorCode())) {
                 case 0:
                     self->subState = 2;
-                    self->fader->Set(0, lbl_806DA848, (short)lbl_806DA848);
+                    self->fader->Set(0, g_mnFadeFrames, (short)g_mnFadeFrames);
                     CreditMgr_TryConfirmPlay(2);
                     break;
                 case 6: case 7: self->window->Close(); self->state = -1; break;
