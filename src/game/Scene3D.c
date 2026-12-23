@@ -356,7 +356,7 @@ HSDObj *HSD_CObjLoadDesc(void *desc);
 float HSD_CObjGetNear(HSDObj *cobj);
 float HSD_CObjGetFar(HSDObj *cobj);
 void Frustum_Build(void *proj, float fov, float aspect, float near, float far);
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 #include "game/MemoryManager_Alloc.h"
 
 static inline int ref_DEC(void *o)
@@ -398,7 +398,7 @@ void operator delete(void *p);
 extern "C" {
 void HSD_CObjEndCurrent(void *);
 void HSD_LObjSetupInit(HSDObj *);
-void Cull_BeginFrame(const float *, const void *);
+#include "game/Cull_SphereInFrustum.h"
 int HSD_CObjSetCurrent(HSDObj *);
 }
 void clCamera::Render() { HSD_CObjEndCurrent(this); }

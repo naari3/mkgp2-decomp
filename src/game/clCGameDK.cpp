@@ -165,7 +165,6 @@ static const IconPos s_iconPos[8] = {
 };
 /* ASSUMED, not in the target (matching_rules §0, dead-stripped user rule): an uncalled
  * type check retains the original RTTI-name pool order. */
-extern "C" void DebugPrintf(const char *, ...);
 
 
 
@@ -222,12 +221,12 @@ float (*KartDriver_GetKartRootMtx(void *))[4];
 void ChallengeGoalCamera_Update(void *, void *, void *);
 unsigned char KartMovement_CanReceiveItem(void *, int);
 void RenderObj_UseItem(void *, int, int);
-void LakituStart_UpdateCountdown(void *);
+#include "game/LakituStart.h"
 unsigned char NokoNoko_CheckHitAndKill(NkVec *pos, NkVec *hit, float radius);
 void KartItem_GetCarVelocityVec3(void *car, NkVelVec *out);
 void Vec3_Normalize(void *in, void *out);
 unsigned char IsCardValid();
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 NkSlot *KartItem_GetCurrentISESlot(void *);
 HSD_JObj *ResolveJointByName(void *model, const char *name);
 void __assert(const char *file, int line, const char *expr);

@@ -284,7 +284,7 @@ static inline void ESCmd2f(ESCtor *s, float v)
 
 
 
-extern "C" void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 extern "C" void KartItem_ResetStrPcbToIdle(void *owner);
 extern "C" float StrPcb_GetIntensityScale(void *pcb);
 extern "C" void KartItem_SetStrPcbCmd2dFromFloat(void *kart, float value);

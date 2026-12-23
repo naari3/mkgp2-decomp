@@ -1,17 +1,4 @@
-#include <vector>
-/* The panel as the class it is (game/ChoicePanelInline.h). */
-#define CHOICEPANEL_INLINE
-struct Sprite;
-struct TextManager;
-#define CHOICEPANEL_SPRITE_LIST std::vector<Sprite *>
-#define CHOICEPANEL_TEXT_LIST std::vector<TextManager *>
-#define RESULTSCENE_INLINE_SPRITE_HOLDER
-#include "game/types/SpriteHolder.h"
-/* TextManager with its inline destructor, as the panel's destructor needs it
- * to stay out of line here (its estimate, 513, is above the limit only with
- * that destructor counted). */
-#include "game/types/TextManager.h"
-#define CHOICEPANEL_PART SpriteHolder
+#include "game/ChoicePanelClass.h"
 #include "game/NetJoin_private.h"
 #include "game/ChoicePanelInline.h"
 

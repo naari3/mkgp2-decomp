@@ -78,7 +78,7 @@ public:
 
 extern "C" unsigned char PathFollower_IsItemLocked(void *follower);
 extern "C" {
-extern void *EnemyItemTable_Get(void);
+#include "game/EnemyItemTable.h"
 extern int EnemyItemTable_GetEffectKind(void *, int);
 extern int EnemyItemTable_GetDuration(void *, int);
 extern void ItemHolder_SetItem(void *, int, int);
@@ -109,7 +109,7 @@ static inline void ResetEffects(clEnemyThink *self, int category) {
 extern "C" {
 extern unsigned char IsIdle__15clEnemyItemDeguFv(int);
 extern int ItemHolder_GetItemType(void *holder);
-extern void SoundObj_PlaySE(void *sound, int seId);
+#include "game/KartAudioChannel.h"
 extern int KartItem_CancelIfNotForced(void *item);
 extern void Cancel__15clEnemyItemDeguFv(void *holder);
 
@@ -252,7 +252,7 @@ extern "C" {
 extern void *g_pathSystem;
 #include "game/PathManager.h"
 void GetStartPosition(int, float *, float *, float *);
-void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 void KartItem_SetField2ac(KartDriver *, int);
 #include "game/clEnemyParam.h"
 int IsTimerModeEnabled();

@@ -1564,7 +1564,7 @@ extern "C" {
 extern void clModelM_Construct(AnimRow*, void**, HSD_JObj**);
 extern HSD_JObj* HSD_JObjLoadJoint(void*);
 extern int clNormal3D_FlattenJObjTree(HSD_JObj*, HSD_JObj**, int);
-extern void DebugPrintf(const char*, ...);
+#include "game/Debug.h"
 
 static inline void* FirstAnimation(void** list)
 {

@@ -11,7 +11,7 @@ void *operator new(size_t size);
 void operator delete(void *p);
 
 extern "C" {
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 #include "game/MemoryManager_Alloc.h"
 }
 
@@ -431,21 +431,6 @@ float LateralOffset_GetMagnitude(int kart) {
 
 /* clEnemyParam4Player (the name is in its _ct/_dt debug strings): per-course
  * enemy tuning for GP, indexed by cup, cc class and round. */
-typedef struct CourseTuning {
-    int pad_0;
-    float boostBonus;
-    float leadGap;
-    float brakePenalty;
-    float trailGap;
-    float bonus;
-    int count;
-    float bonusAlt;
-    int value;
-    float bonus2;
-    int count2;
-    float bonus2Alt;
-    int value2;
-} CourseTuning;
 
 
 static inline int CourseTuning_Index(void) {
@@ -457,15 +442,15 @@ static inline int CourseTuning_Index(void) {
     return (cup - 1) * 0x18 + g_ccClass * 8 + round;
 }
 
-static inline CourseTuning *CourseTuning_Get(void) {
+static inline const AICourseTuning *CourseTuning_Get(void) {
     if (g_gameMode == 0) {
-        return (CourseTuning *)&g_aiCourseTuning[CourseTuning_Index()];
+        return &g_aiCourseTuning[CourseTuning_Index()];
     }
     return 0;
 }
 
 int clEnemyParam4Player_GetHitPenaltyFrames(void) {
-    CourseTuning *t = CourseTuning_Get();
+    const AICourseTuning *t = CourseTuning_Get();
     if (t == 0) {
         return 0;
     }
@@ -476,7 +461,7 @@ int clEnemyParam4Player_GetHitPenaltyFrames(void) {
 }
 
 float clEnemyParam4Player_GetHitPenalty(void) {
-    CourseTuning *t = CourseTuning_Get();
+    const AICourseTuning *t = CourseTuning_Get();
     if (t == 0) {
         return 0.0f;
     }
@@ -487,7 +472,7 @@ float clEnemyParam4Player_GetHitPenalty(void) {
 }
 
 int clEnemyParam4Player_GetBonkPenaltyFrames(void) {
-    CourseTuning *t = CourseTuning_Get();
+    const AICourseTuning *t = CourseTuning_Get();
     if (t == 0) {
         return 0;
     }
@@ -498,7 +483,7 @@ int clEnemyParam4Player_GetBonkPenaltyFrames(void) {
 }
 
 float clEnemyParam4Player_GetBonkPenalty(void) {
-    CourseTuning *t = CourseTuning_Get();
+    const AICourseTuning *t = CourseTuning_Get();
     if (t == 0) {
         return 0.0f;
     }
@@ -509,7 +494,7 @@ float clEnemyParam4Player_GetBonkPenalty(void) {
 }
 
 float clEnemyParam4Player_GetTrailGap(void) {
-    CourseTuning *t = CourseTuning_Get();
+    const AICourseTuning *t = CourseTuning_Get();
     if (t != 0) {
         return t->trailGap;
     }
@@ -517,7 +502,7 @@ float clEnemyParam4Player_GetTrailGap(void) {
 }
 
 float clEnemyParam4Player_GetBrakePenalty(void) {
-    CourseTuning *t = CourseTuning_Get();
+    const AICourseTuning *t = CourseTuning_Get();
     if (t != 0) {
         return t->brakePenalty;
     }
@@ -525,7 +510,7 @@ float clEnemyParam4Player_GetBrakePenalty(void) {
 }
 
 float clEnemyParam4Player_GetLeadGap(void) {
-    CourseTuning *t = CourseTuning_Get();
+    const AICourseTuning *t = CourseTuning_Get();
     if (t != 0) {
         return t->leadGap;
     }
@@ -533,7 +518,7 @@ float clEnemyParam4Player_GetLeadGap(void) {
 }
 
 float clEnemyParam4Player_GetBoostBonus(void) {
-    CourseTuning *t = CourseTuning_Get();
+    const AICourseTuning *t = CourseTuning_Get();
     if (t != 0) {
         return t->boostBonus;
     }

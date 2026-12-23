@@ -1,4 +1,5 @@
 /* Reverse-run minigame: real clCGameWC and compiler-emitted RTTI. */
+#include "game/types/ItemObject.h"
 #include "game/SceneFog.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/clsound/ClSound.h"
@@ -91,7 +92,7 @@ extern "C" {
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(void *);
 void KartItem_RenderPipelinedWithEffects(void *, int);
-void Object_RenderJObjIfWithinRange(void *);
+#include "game/LakituStart.h"
 void CourseEnvironment_RenderObjects_Timed(void *);
 void Subsystem36c_DispatchPass2_Timed(void *);
 void ItemObjectManager_Render(void);
@@ -124,13 +125,6 @@ extern "C" {
 
 typedef struct RCCarData { char pad0[0x1c8]; float yaw; } RCCarData;
 typedef struct RCCar { char pad0[0x28]; RCCarData *data; } RCCar;
-typedef struct RCHitInfo {
-    char pad0[8];
-    int kind;
-    char padC[0x94];
-    Vec3 pos;
-    char padAC[0x1ec - 0xac];
-} RCHitInfo;
 typedef struct RCCoinTier { int limit; int coins; } RCCoinTier;
 
 
@@ -143,7 +137,7 @@ extern void CObj_GetEyePosition(void *cam, void *out);
 extern void CarObject_ApplyInput(RCCar *car, float steer, float accel, float brake, unsigned char started);
 extern float CarObject_CalcSpeedRatio(RCCar *car);
 extern void CarObject_FrameUpdate(RCCar *car, int arg);
-extern void CarObject_HandleObstacleHit(RCCar *car, RCHitInfo *info);
+extern void CarObject_HandleObstacleHit(RCCar *car, ItemObject *info);
 extern void ChallengeGoalCamera_Update(void *goalCam, void *cam, void *mtx);
 #include "game/CourseEnvironment.h"
 extern void *GetInputManager(void);
@@ -157,7 +151,6 @@ extern void KartItem_UpdateShadowBillboardAndViewport(RCCar *car, void *cam, int
 extern void KartMovement_ResetOnGoal(void *obj);
 extern void KartMovement_ResetOnTimeout(void *obj);
 extern void KartMovement_SetSpeedScale(RCCar *car, float scale);
-extern void LakituStart_UpdateCountdown(void *lakitu);
 extern int MiniGame_GetTimerValue(void);
 #include "game/MathLib.h"
 extern int NokoNokoChallenge_CalcResultText(void *self, int won, int arg);
@@ -395,7 +388,7 @@ static inline bool IsIdleInput(float accel, float brake)
 
 int clCGameWC::Update()
 {
-    RCHitInfo info;
+    ItemObject info;
     Vec3 pos;
     Vec3 eye;
     Vec3 at;
@@ -485,9 +478,9 @@ int clCGameWC::Update()
         BananaField_CheckCollision(banana, m, &delta);
         if (banana->hit) {
             memset(&info, 0, sizeof(info));
-            info.pos.x = cur.x;
-            info.pos.y = cur.y;
-            info.pos.z = cur.z;
+            info.position.x = cur.x;
+            info.position.y = cur.y;
+            info.position.z = cur.z;
             info.kind = 0x32;
             CarObject_HandleObstacleHit(((RCCar *)car), &info);
         }

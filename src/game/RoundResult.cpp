@@ -16,7 +16,7 @@ const char lbl_803F0A58[] = "clRsInfomation : _ct.\n";
 extern int g_finalRacePosition;
 #include "game/types/PlayerData.h"
 extern PlayerData g_playerData;
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 void *memset(void *dst, int c, unsigned long n);
 unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
 unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mode);

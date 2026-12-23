@@ -84,13 +84,13 @@ extern "C" void PathFollower_Update(PathFollower *self)
     AIPairRecord *input = &g_aiPairRecords[self->index];
     switch (self->mode) {
     case 0:
-        if (input->steering < 0) {
+        if (input->rankDifference < 0) {
             self->mode = -1;
             self->selection = -1;
         }
         return;
     case 1:
-        if (input->steering > 0) {
+        if (input->rankDifference > 0) {
             self->mode = -1;
             self->selection = -1;
         }
@@ -118,7 +118,7 @@ extern "C" void PathFollower_Update(PathFollower *self)
     while (candidate != -1) {
         switch (PathRule_GetKind(candidate)) {
         case 0:
-            if (input->steering > 0) {
+            if (input->rankDifference > 0) {
                 self->mode = 0;
                 self->path = PathRule_GetPath(candidate);
                 ResetFollower(self);
@@ -127,7 +127,7 @@ extern "C" void PathFollower_Update(PathFollower *self)
             }
             break;
         case 1:
-            if (input->steering < 0) {
+            if (input->rankDifference < 0) {
                 self->mode = 1;
                 self->path = PathRule_GetPath(candidate);
                 ResetFollower(self);

@@ -43,7 +43,7 @@ void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(SceneCamera *cam);
 #include "game/clGame.h"
 void clCamera_DebugDraw(SceneCamera *cam);
-void Object_RenderJObjIfWithinRange(void *obj);
+#include "game/LakituStart.h"
 void Jyugemu_Flag_Render(void *p);
 void Jyugemu_ReverseFlag_Render(void *p);
 void LapBannerScene_RenderIfActive(void *p);
@@ -52,7 +52,7 @@ void AISystem_RenderAll(void *p, int flag);
 void CollisionMgr_Render(void *p);
 void SoundDirection_DebugDraw(void);
 void DrawEffect_TickAndCull(void);
-void CoinRows_DrawTimed(void);
+#include "game/CoinSystem.h"
 #include "game/clItemBoxManager.h"
 #include "game/TransitionEffect.h"
 void HudManager_DrawMasked(void *hud, unsigned int layers);

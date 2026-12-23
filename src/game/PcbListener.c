@@ -1,10 +1,15 @@
 /* PcbListener: the listening socket of the cabinet link (former units
  * joined by tools/join_units.py; the block comments name them). */
 
+/* Declared in C++ mode so that class PcbListener below can derive from it. */
+#pragma cplusplus on
+extern "C" {
 #include "game/TCPListenPoll.h"
+}
+#pragma cplusplus reset
 
 /* ---- PcbListener_GetStateName.c ---- */
-extern const char *PcbConnStateIdToName(int state_id);
+#include "game/TCPConn.h"
 
 const char *PcbListener_GetStateName(TCPListenState *self)
 {
@@ -169,21 +174,8 @@ extern BackupData g_backupData;
 #include "game/Backup.h"
 }
 
-struct PcbListener {
-    int socket;
-    int state;
-    int pending;
-    int acceptedSocket;
-    int addressSize;
-    int retries;
-    int portCycle;
-    int timeout;
-    unsigned char addressLength;
-    unsigned char addressFamily;
-    unsigned short port;
-    unsigned int address;
-    unsigned char addressTail[8];
-
+/* The C functions above see the same object as TCPListenState. */
+struct PcbListener : TCPListenState {
     PcbListener();
     ~PcbListener();
     void closeSocket();

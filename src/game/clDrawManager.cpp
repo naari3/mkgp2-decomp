@@ -8,7 +8,7 @@ void *operator new[](size_t);
 void operator delete[](void *);
 
 extern "C" {
-void DebugPrintf(const char *, ...);
+#include "game/Debug.h"
 #include "game/StrPcbDevice.h"
 #include "game/clGame.h"
 void CObj_UnprojectPoint(void *, float, float, float, float *, float *, float *);

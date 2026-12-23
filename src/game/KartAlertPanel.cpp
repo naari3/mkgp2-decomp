@@ -39,7 +39,7 @@ void ResCtrl_Clear(ResCtrl *ctrl);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetTextureW(TextManager *tm, const unsigned short *text, ...);
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 }
 
 #include "game/speed_curves.h"

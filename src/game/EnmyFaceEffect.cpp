@@ -27,8 +27,7 @@ void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXTrans(Mtx m, float x, float y, float z);
 void PSMTXRotRad(Mtx m, char axis, float rad);
-float Sinf_LUT_Wrap(float deg);
-float Cosf_LUT_Wrap(float deg);
+#include "game/LUT_Trig.h"
 int rand(void);
 void PreloadResource(int id);
 void ReleaseResource(int id);
@@ -53,7 +52,7 @@ struct Vec3c : Vec3 {
 #include "game/ItemEffectBusPrivate.h"
 
 int KartSlot_GetHitFaceVariant(KartDriver *kart);
-unsigned char FaceEffect_IsEmblemId__Fi(int id);
+#include "game/FaceEffect.h"
 int FaceEffect_EmblemIndex__Fi(int id);
 
 #include "game/types/clNormal3D.h"
@@ -351,7 +350,7 @@ static inline void ReleaseFacePalettes() {
     }
 }
 
-extern "C" void OSReport(const char *fmt, ...);
+#include "game/Debug.h"
 
 /* Built with -inline deferred: functions are emitted in reverse source order. */
 clEFacePolyEffect::~clEFacePolyEffect() {}
@@ -1120,7 +1119,6 @@ void PSMTXConcat(const float (*)[4],const float (*)[4],FaceMtx);
 void PSMTXMultVec(const float (*)[4],const FaceDrawVec *,FaceDrawVec *);
 void Vec3_Normalize(FaceDrawVec *,FaceDrawVec *);
 unsigned char Resource_LoadTexUV(int,float *,float *);
-void DebugPrintf(const char *,...);
 void Object_SetAnimBinding(void *,FaceMtx,int);
 void Object_SetField8_AndDirty(void *,float);
 void clNormal3D_Exec(void *); void Object_DriveAnimMatrix(void *);

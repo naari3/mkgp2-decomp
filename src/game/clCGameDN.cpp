@@ -657,10 +657,9 @@ int CObj_GetInterest(void *, Vec3 *);
 int CObj_GetEyePosition(void *, Vec3 *);
 int CObj_LoadIntoGX(void *, Vec3 *);
 void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
-float LUT_Cosine(float);
-float LUT_Sine(float);
+#include "game/LUT_Trig.h"
 unsigned char Terrain_RaycastWall(Vec3 *, Vec3 *, Vec3 *, Vec3 *);
-void LakituStart_UpdateCountdown(void *);
+#include "game/LakituStart.h"
 void CourseEnvironment_UpdateAndCullZones_Timed(void *);
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(Vec3, Vec3);
@@ -892,7 +891,6 @@ extern VObj *g_screenEffect;
 extern VObj *g_itemBoxManager;
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(clCamera *scene);
-void Object_RenderJObjIfWithinRange(void *obj);
 #include "game/CourseEnvironment.h"
 void ItemSelectChildSprite_Draw(void *p);
 void DrawEffect_TickAndCull(void);

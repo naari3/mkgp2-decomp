@@ -9,7 +9,7 @@
 #include "game/voice/RaceVoice.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
-#include "game/types/HitEffect.h"
+#include "game/types/DrawEffect.h"
 #include "game/types/SpriteSlot.h"
 #include "game/SpriteSlot.h"
 
@@ -54,7 +54,7 @@ extern void DbgScene_CopyMatrix3x4Transpose(float *dst, float *src);
 extern float AngleStepForward_OrSnap(float current, float target, float step);
 extern void DrawEffect_Free(void *effect);
 extern void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, int mode);
-extern HitEffect *DrawEffect_SpawnDirect(void *factory);
+extern DrawEffect *DrawEffect_SpawnDirect(void *factory);
 extern float FAbs_FloatAsDouble(float x);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float a, float b, float c, void *self, int mode);
 #include "game/ItemAlias.h"
@@ -98,7 +98,7 @@ typedef struct PowWork {
     float groundY, tetherScale;
     unsigned char pad1C[0x34 - 0x1C];
     Vec anchorOffset, anchorVelocity;
-    HitEffect *effect;
+    DrawEffect *effect;
     unsigned char pad50[0x5C - 0x50];
     ItemObject *child;
     unsigned char pad60[0x7C - 0x60];
@@ -120,18 +120,18 @@ static inline void PowItem_Fall(float *v, float g)
 static void PowItem_SpawnHitFlash(Vec *pos, void *owner)
 {
     int i;
-    HitEffect *fx;
+    DrawEffect *fx;
 
     for (i = 0; i < 8; i++) {
         fx = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
         if (fx != 0) {
-            Vec3_Copy(&fx->position.x, (float *)pos);
-            GetSpawnPosition(0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f), (float *)fx->velocity);
-            Vec2_RotateX((float *)fx->velocity, (float *)fx->velocity, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
-            Vec2_RotateY((float *)fx->velocity, (float *)fx->velocity, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
-            fx->kind = 0;
-            fx->target = owner;
-            fx->item = 0;
+            Vec3_Copy(&fx->pos.x, (float *)pos);
+            GetSpawnPosition(0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f), &fx->vel.x);
+            Vec2_RotateX(&fx->vel.x, &fx->vel.x, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
+            Vec2_RotateY(&fx->vel.x, &fx->vel.x, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
+            fx->variant = 0;
+            fx->driver = owner;
+            fx->target = 0;
         }
     }
 }
@@ -262,7 +262,7 @@ void PowItem_TickHitResolve(ItemObject *self, PowWork *sub)
 
 static inline void PowItem_DropChildren(PowWork *sub)
 {
-    HitEffect *fx = sub->effect;
+    DrawEffect *fx = sub->effect;
     if (fx != 0) {
         fx->finished = 1;
     }
@@ -278,7 +278,7 @@ void PowItem_TickActive(ItemObject *self, PowWork *sub)
 {
     int hit;
     int hit2;
-    HitEffect *fx;
+    DrawEffect *fx;
     void *owner;
     int i;
     ItemObject *child;
@@ -484,13 +484,13 @@ void PowItem_TickActive(ItemObject *self, PowWork *sub)
                 for (i = 0; i < 8; i++) {
                     fx = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
                     if (fx != 0) {
-                        Vec3_Copy(&fx->position.x, (float *)&posE);
-                        GetSpawnPosition(0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f), (float *)fx->velocity);
-                        Vec2_RotateX((float *)fx->velocity, (float *)fx->velocity, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
-                        Vec2_RotateY((float *)fx->velocity, (float *)fx->velocity, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
-                        fx->kind = 0;
+                        Vec3_Copy(&fx->pos.x, (float *)&posE);
+                        GetSpawnPosition(0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f), &fx->vel.x);
+                        Vec2_RotateX(&fx->vel.x, &fx->vel.x, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
+                        Vec2_RotateY(&fx->vel.x, &fx->vel.x, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
+                        fx->variant = 0;
+                        fx->driver = 0;
                         fx->target = 0;
-                        fx->item = 0;
                     }
                 }
                 self->state = 2;
@@ -503,15 +503,15 @@ void PowItem_TickActive(ItemObject *self, PowWork *sub)
             for (; j < 8; j++) {
                 fx = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
                 if (fx != 0) {
-                    Vec3_Copy(&fx->position.x, (float *)&posF);
+                    Vec3_Copy(&fx->pos.x, (float *)&posF);
                     if (owner == 0) {
-                        GetSpawnPosition(0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f), (float *)fx->velocity);
-                        Vec2_RotateX((float *)fx->velocity, (float *)fx->velocity, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
-                        Vec2_RotateY((float *)fx->velocity, (float *)fx->velocity, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
+                        GetSpawnPosition(0.0f, 0.0f, Rand_RangeFloat(1.0f, 1.5f), &fx->vel.x);
+                        Vec2_RotateX(&fx->vel.x, &fx->vel.x, 0.017453289f * Rand_RangeFloat((-90.0f), (-30.0f)));
+                        Vec2_RotateY(&fx->vel.x, &fx->vel.x, 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f));
                     }
-                    fx->kind = 0;
-                    fx->target = 0;
-                    fx->item = owner;
+                    fx->variant = 0;
+                    fx->driver = 0;
+                    fx->target = owner;
                 }
             }
             self->state = 2;
@@ -537,7 +537,7 @@ void PowItem_TickActive(ItemObject *self, PowWork *sub)
                 self->velocity.y = 0.0f;
                 sub->effect = DrawEffect_SpawnDirect(EffectVfx4E_TextSplash_Tick);
                 if (sub->effect != 0) {
-                    Vec3_Copy(&sub->effect->position.x, &self->position.x);
+                    Vec3_Copy(&sub->effect->pos.x, &self->position.x);
                 }
                 if (sub->child != 0) {
                     ((PowWork *)sub->child->work)->alias = sub->alias;
@@ -562,7 +562,7 @@ void PowItem_TickActive(ItemObject *self, PowWork *sub)
             }
             self->position.y = 1.2f * self->scale + groundY;
             if (sub->effect != 0) {
-                Vec3_Copy(&sub->effect->position.x, &self->position.x);
+                Vec3_Copy(&sub->effect->pos.x, &self->position.x);
             }
             posH = self->position;
             pitch = BuildOrientationFromYaw(1.570796f + Item_ProbeForwardGroundPitch(&posH, self->rotation.y, 2.0f, 1.2f * self->scale));
@@ -582,7 +582,7 @@ void PowItem_TickActive(ItemObject *self, PowWork *sub)
             posI = self->position;
             self->rotation.x = BuildOrientationFromYaw(1.570796f + Item_ProbeForwardGroundPitch(&posI, self->rotation.y, 2.0f, 1.2f * self->scale));
             if (sub->effect != 0) {
-                Vec3_Copy(&sub->effect->position.x, &self->position.x);
+                Vec3_Copy(&sub->effect->pos.x, &self->position.x);
             }
             excess = Vec3_Magnitude_Wrapper(&self->velocity.x) - 0.3f;
             if (0.0f < excess) {

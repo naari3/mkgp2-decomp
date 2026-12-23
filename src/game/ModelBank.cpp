@@ -16,7 +16,7 @@ inline ModelPair::~ModelPair() {
 
 extern "C" {
 extern const char lbl_803BFB08[];
-void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 }
 
 inline ModelBank::~ModelBank() {

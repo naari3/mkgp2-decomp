@@ -66,7 +66,6 @@ void CObj_DebugVizPathFlush(void*);
 #include "game/auto_ONKARTHIT_block.h"
 void Object_RenderJObjIfWithinRange(void*);
 #include "game/CourseEnvironment.h"
-void CoinRows_DrawTimed();
 #include "game/clItemBoxManager.h"
 void DrawEffect_TickAndCull();
 void TransitionEffect_RenderPass(void*, int);
@@ -83,8 +82,7 @@ InputPlayer *InputMgr_GetPlayer(void *, int);
 unsigned char IsRaceStarted();
 unsigned char NokoNokoChallenge_HandleBrakeInput(void *, int);
 void ChallengeGoalCamera_Update(void *, void *, void *);
-void LakituStart_UpdateCountdown(void *);
-void CoinSystem_TimedUpdate();
+#include "game/LakituStart.h"
 void SpriteLayer_SetResource(void *, int);
 unsigned char IsCardValid();
 int CObj_GetEyePosition(void *, Vec3 *);
@@ -116,7 +114,7 @@ int NokoNokoChallenge_TransitionToResult(void *);
 #include "game/BootDispatcher.h"
 void SetPlayerCarObject(void *car);
 void SpriteHandle_Destroy(SpriteHandle *h);
-void CoinSystem_Shutdown(void);
+#include "game/CoinSystem.h"
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
 void RankingTable_Init(void *ctx);
@@ -139,7 +137,6 @@ int Scene3D_SetupProjection(clCamera*,float,float);
 void HUD_RegisterOverlay(HUD*,int,int); void SetCourseScene3D(clCamera*);
 int MiniGame_GetTimerValue(); void PreloadEffectResources(int);
 const float* MiniGame_GetCourseData(); int* NokoNokoChallenge_GetCoinDivisor();
-void CoinSystem_Init(int,int);
 void CourseObjects_Activate();
 }
 

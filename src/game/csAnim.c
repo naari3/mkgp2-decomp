@@ -32,7 +32,7 @@ extern const int kCSAnimFlagPlaying;
 /* .rodata 0x8035C678..0x8035C6B8 (owned) */
 
 extern void SpriteHandle_DrawOnce(void *res, void *arg);
-extern void OSPanic(const char *file, int line, const char *msg, ...);
+#include "game/Debug.h"
 extern void ResCtrl_Init(void *res);
 
 void clCSAnim_update(clCSAnim *n, float x, float y, float alpha);

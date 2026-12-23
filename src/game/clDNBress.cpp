@@ -63,9 +63,8 @@ void clNormal3D_SetScale(clNormal3D *m, float x, int idx, float y, float z, floa
 const float *KartDriver_GetKartRootMtx(KartDriver *k);
 void TaskBucket_SeekMapAnims(clMapAnimManager *a, int b, int frame);
 void MapAnim_LoadGroup(clMapAnimManager *a, const char *file, int b, clNormal3D *m, const char **names);
-float LUT_Cosine(float a);
-float LUT_Sine(float a);
-void DebugPrintf(const char *fmt, ...);
+#include "game/LUT_Trig.h"
+#include "game/Debug.h"
 HSD_JObj *ResolveJointByName(clNormal3D *m, const char *name);
 void JObj_Hide(clNormal3D *m, HSD_JObj *jobj, int flags);
 }

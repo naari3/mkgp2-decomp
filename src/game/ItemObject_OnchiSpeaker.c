@@ -1,19 +1,11 @@
 #include "game/voice/RaceVoice.h"
+#include "game/types/DrawEffect.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/OnchiSpeakerFlightPrivate.h"
 #include "game/OnchiSpeakerTickPrivate.h"
 
 /* Active (attached to kart) state for the Onchi Speaker item. */
-
-typedef struct OnchiEffect {
-    unsigned char pad0[0x8c];
-    Vec pos;
-    unsigned char pad98[0xcc - 0x98];
-    ItemObject *item;
-    unsigned char padd0[0x11c - 0xd0];
-    void *driver;
-} OnchiEffect;
 
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/KartDriver.h"
@@ -31,14 +23,14 @@ typedef struct OnchiActiveState {
     unsigned char pad1c[0x34 - 0x1c];
     Vec offset;
     Vec delta;
-    OnchiEffect *effect;
+    DrawEffect *effect;
     unsigned char pad50[0x9c - 0x50];
     KartDriver *driver;
 } OnchiActiveState;
 
 extern float BuildOrientationFromYaw(float);
-extern void DrawEffect_Free(OnchiEffect *);
-extern OnchiEffect *DrawEffect_SpawnDirect(void *);
+extern void DrawEffect_Free(DrawEffect *);
+extern DrawEffect *DrawEffect_SpawnDirect(void *);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
 extern void GetSpawnPosition(Vec *, float, float, float);
 extern void Item_DecayVelocityScalar(ItemObject *, float);
@@ -134,7 +126,7 @@ void OnchiSpeaker_State2_Active(ItemObject *item, OnchiActiveState *state)
     Vec root;
     Vec local;
     Vec kart;
-    OnchiEffect *smoke;
+    DrawEffect *smoke;
     ItemEffectBus *input;
     float yaw;
 
@@ -157,7 +149,7 @@ void OnchiSpeaker_State2_Active(ItemObject *item, OnchiActiveState *state)
             state->effect = DrawEffect_SpawnDirect(DrawEffect_Cb_UVScroll_Tick);
             if (state->effect) {
                 state->effect->driver = state->driver;
-                state->effect->item = item;
+                state->effect->target = (unsigned char *)item;
             }
             item->subStep++;
             break;

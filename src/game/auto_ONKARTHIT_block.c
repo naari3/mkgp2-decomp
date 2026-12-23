@@ -33,7 +33,7 @@ float g_boostBlendLevel;
 int g_coinAlternatingSe[2] = { 7, 8 };
 
 extern void KartMovement_SetReverse(void *, int);
-extern void SoundObj_PlaySE(void *, int);
+#include "game/KartAudioChannel.h"
 extern int WrapInRange(int, int, int);
 extern void DebugOverlay_KartPhysics(void *physics);
 
@@ -207,7 +207,7 @@ extern void KartMovement_Dtor();
 extern void CoinSystem_RemoveCoins(void *, int);
 extern float CollisionTest_CalcPenetration(void *checker, void *a, void *b);
 extern int DashZone_ProcessAutoRun(void *ctx, float x, float y, float z, float yaw);
-extern void DebugPrintf(void *);
+#include "game/Debug.h"
 extern void EffectSpeed_ApplySpeedScale(void *req, float a, float b);
 extern void EffectSpeed_Init();
 extern float EffectSpeed_TickAndGet(void *obj);
@@ -233,11 +233,9 @@ extern void *GetInputManager(void);
 extern void GetKartParamBlock();
 extern int GetKartStartSlot(int);
 extern void InputCmd_Dtor();
-extern unsigned char InputCmd_GetDetectedFlag(void *cmd);
+#include "game/cmd.h"
 extern void InputCmd_Init();
-extern void InputCmd_PushSample(void *, int, float, float, float);
 extern void InputCmd_SetCooldown(void *, int);
-extern void InputCmd_TickAndDetectAndClear(void *);
 extern void InputMgr_GetPlayer(void *, int);
 extern void InterpolationStep(void *, float, float);
 extern unsigned char IsAudioMutedItem(void *soundCtrl, int channel);
@@ -323,8 +321,6 @@ extern void ShadowBillboard_TriggerSpinFlash(void *);
 extern void SharedPtr_Init();
 extern void SoundCtrl_SetVolume(void *snd, float v);
 extern void SoundObj_PlaySE(void *snd, int id);
-extern void SoundObj_PlaySE_Direct(void *snd, int id);
-extern void SoundVolumePan_Update(void *snd);
 extern void SpeedBoost_Apply(void *obj, int id, float v);
 extern void StrPcb_SetCmdByte2d(void *pcb, int v);
 extern void StrPcb_SetCmdByte2e(void *pcb, int v);

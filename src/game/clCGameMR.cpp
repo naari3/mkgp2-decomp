@@ -80,7 +80,7 @@ extern unsigned char IsCardValid(void);
 extern void ItemObjectManager_Render(void);
 #include "game/auto_ONKARTHIT_block.h"
 void Object_RenderJObjEx(void *o, void *node, int mask);
-extern void Object_RenderJObjIfWithinRange(void *o);
+#include "game/LakituStart.h"
 extern void SuikaBallObj_Render(void *o);
 #include "game/TransitionEffect.h"
 extern void TransparentDraw_SortAndDispatch(void);
@@ -94,7 +94,7 @@ extern const Vec3 g_suikaBallFenceEdges[4][2];
 extern void CObj_GetInterest(void *cobj, Vec3 *v);
 extern void CObj_GetEyePosition(void *cobj, Vec3 *v);
 extern void ChallengeGoalCamera_Update(void *cam, void *cobj, float (*mtx)[4]);
-extern void DebugPrintf(const char *fmt, ...);
+#include "game/Debug.h"
 extern void *GetInputManager(void);
 extern void HUD_FrameUpdate(void *hud);
 extern InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
@@ -104,9 +104,7 @@ extern float (*KartDriver_GetKartRootMtx(void *drv))[4];
 extern void KartMovement_ResetOnGoal(void *drv);
 extern void KartMovement_ResetOnTimeout(void *drv);
 extern void KartReaction_Rear(void *drv);
-extern float LUT_Cosine(float a);
-extern float LUT_Sine(float a);
-extern void LakituStart_UpdateCountdown(void *lakitu);
+#include "game/LUT_Trig.h"
 extern int NokoNokoChallenge_CalcResultText(void *self, int goal, int flag);
 extern unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, unsigned char brake);
 extern void NokoNokoChallenge_SaveResult(void *self, int coins, unsigned char goal);
