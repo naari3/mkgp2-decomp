@@ -12,7 +12,7 @@ public:
     float offset, scale;
     std::auto_ptr<clFloatCounter> slide;
     int lastLap;
-    DigitList list;
+    std::list<float> list;   /* one lap time per entry, newest first */
     DigitOwner main, others[5];
     clRecDisp(int, int);
     virtual ~clRecDisp();

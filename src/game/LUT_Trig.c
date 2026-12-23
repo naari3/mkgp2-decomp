@@ -1,7 +1,7 @@
 /* Sine and cosine by table: 0x8000 steps of half a period, angles in degrees
  * (the *_Wrap pair) or radians. */
 unsigned short g_sineLutIndexMask = 0xFFFF;
-const float LUT_Sine_rodata_802EE580[32769] = {
+const float g_sineTable[32769] = {
     1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f,
     1.0f, 1.0f, 1.0f, 0.999998987f, 0.999998987f, 0.999998987f, 0.999998987f, 0.999998987f,
     0.999998987f, 0.999998987f, 0.999998987f, 0.999997973f, 0.999997973f, 0.999997973f, 0.999997973f, 0.999997973f,
@@ -4125,7 +4125,7 @@ float Cosf_LUT_Wrap(float angle)
     if ((unsigned short)idx > 0x7FFF) {
         idx = (0x10000 - idx) & 0xFFFF;
     }
-    return LUT_Sine_rodata_802EE580[(unsigned short)idx];
+    return g_sineTable[(unsigned short)idx];
 }
 
 /* Sine of an angle in degrees. The table holds half a period; the upper
@@ -4137,7 +4137,7 @@ float Sinf_LUT_Wrap(float angle)
     if ((unsigned short)idx > 0x7FFF) {
         idx = (0x10000 - idx) & 0xFFFF;
     }
-    return LUT_Sine_rodata_802EE580[(unsigned short)idx];
+    return g_sineTable[(unsigned short)idx];
 }
 
 /* Cosine of an angle in radians. */
@@ -4151,7 +4151,7 @@ float LUT_Cosine(float angle)
     if ((unsigned short)idx > 0x7FFF) {
         idx = (0x10000 - idx) & 0xFFFF;
     }
-    return LUT_Sine_rodata_802EE580[(unsigned short)idx];
+    return g_sineTable[(unsigned short)idx];
 }
 
 /* Sine of an angle in radians. `idx &= g_sineLutIndexMask` as a compound
@@ -4163,5 +4163,5 @@ float LUT_Sine(float angle)
     if ((unsigned short)idx > 0x7FFF) {
         idx = (0x10000 - idx) & 0xFFFF;
     }
-    return LUT_Sine_rodata_802EE580[(unsigned short)idx];
+    return g_sineTable[(unsigned short)idx];
 }

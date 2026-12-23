@@ -186,7 +186,7 @@ extern void PSMTXCopy(const Mtx src, Mtx dst);
 extern void PSMTXRotRad(Mtx m, char axis, float rad);
 extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 extern void Object_BindMatrixSource(void *obj, Mtx m, int flag);
-extern void Object_DriveAnimMatrix(void *obj);
+extern void Object_DriveAnimMatrix(clNormal3D *obj);
 #ifdef __MWERKS__
 extern void ItemObject_WritePositionTo(void *obj, Vec3 v);
 #else
@@ -1029,7 +1029,7 @@ static const char sBazookaBananaJoint[28] = "item_bazooka_banana_joint";
 static const char sBazookaPoisonBananaJoint[32] = "item_bazooka_doku_banana_joint";
 static const char sBazookaDashMushroomJoint[32] = "item_bazooka_dash_kinoko_joint";
 static const char sBazookaKillerJoint[28] = "item_bazooka_killer_joint";
-extern const char KartDriver_InitFull_rodata_802EADBC[40] = "!(jobj->flags & JOBJ_USE_QUATERNION)";
+extern const char sJObjNoQuatAssert[40] = "!(jobj->flags & JOBJ_USE_QUATERNION)";
 static const char sMametchiHappyHeadJoint[32] = "hchara_mametch_haed_happy_joint";
 static const char sMametchiNormalHeadJoint[32] = "chara_mametch_haed_normal_joint";
 static const char sMametchiSadHeadJoint[32] = "chara_mametch_haed_sad_joint";
@@ -1816,7 +1816,7 @@ static inline void HSD_JObjSetRotationY(HSD_JObj *jobj, float y) {
         __assert("jobj.h", 0x2b8, "jobj");
     }
     if (jobj->flags & JOBJ_USE_QUATERNION) {
-        __assert("jobj.h", 0x2b9, KartDriver_InitFull_rodata_802EADBC);
+        __assert("jobj.h", 0x2b9, sJObjNoQuatAssert);
     }
     jobj->rotate.y = y;
     if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
@@ -1922,7 +1922,7 @@ static inline void HSD_JObjSetRotationZ(HSD_JObj *jobj, float z) {
         __assert("jobj.h", 0x2cc, "jobj");
     }
     if (jobj->flags & JOBJ_USE_QUATERNION) {
-        __assert("jobj.h", 0x2cd, KartDriver_InitFull_rodata_802EADBC);
+        __assert("jobj.h", 0x2cd, sJObjNoQuatAssert);
     }
     jobj->rotate.z = z;
     if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
@@ -1988,11 +1988,11 @@ void *KartDriver_GetJObjRootIfReady(KartDriver *self) {
 #include "game/ItemEffectBusPrivate.h"
 extern void *GetCourseScene3D(void);
 extern void CObj_GetEyePosition(void *scene, Vec *out);
-extern void Object_GetJObjPositionVec(void *obj, Vec *out);
+extern void Object_GetJObjPositionVec(clNormal3D *obj, Vec *out);
 extern float PSVECSquareDistance(const Vec *a, const Vec *b);
 #include "game/Cull_SphereInFrustum.h"
 extern unsigned char IsRaceStarted(void);
-extern void Object_RenderJObjTree(void *obj, int flags);
+extern void Object_RenderJObjTree(clNormal3D *obj, int flags);
 inline unsigned char KartDriver::IsHidden() {
     return (this->itemBus->mask & 0x8000000000ULL) == 0 ? 0 : 1;
 }
@@ -2083,15 +2083,15 @@ extern "C"{
 void C_MTXTrans(Mtx, float, float, float);
 void C_MTXConcat(const Mtx, const Mtx, Mtx);
 void PSMTXCopy(const Mtx, Mtx);
-HSD_JObj *Archive_GetRootJObj(void *);
+HSD_JObj *Archive_GetRootJObj(clNormal3D *);
 void ObjectTree_BlendOrCopy_Timed(void *, HSD_JObj *, HSD_JObj *, float, HSD_JObj *);
-void clNormal3D_Exec(void *);
+void clNormal3D_Exec(clNormal3D *);
 /* _p27/_p28 below: both are defined in this merged unit; called by their own
  * names the compiler would inline them, which the original separate TUs
  * could not. tools/extab_user_renames.json links them to the real symbols. */
 void KartDriver_SetEulerY_4Joints_LastMirrored_p27(KartDriver *, float);
 void ItemEffectMgr_TickPickLowestTimer(void *);
-void Object_StartAnim(void *, float, float, float);
+void Object_StartAnim(clNormal3D *, float, float, float);
 float (*CObj_GetViewMatrix_Cached(void *))[4];
 extern unsigned char g_finalLapCoinJumpEnabled;
 #include "game/KartJointData.h"
@@ -2432,7 +2432,7 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
         steering = (float)bounce;
         HSD_JObj *joint = obj->barJoint;
         if (!joint) __assert("jobj.h", 0x2A4, "jobj");
-        if (joint->flags & JOBJ_USE_QUATERNION) __assert("jobj.h", 0x2A5, KartDriver_InitFull_rodata_802EADBC);
+        if (joint->flags & JOBJ_USE_QUATERNION) __assert("jobj.h", 0x2A5, sJObjNoQuatAssert);
         joint->rotate.x = (float)(0.017453292519943295 * steering);
         if (!(joint->flags & JOBJ_MTX_INDEPEND_SRT) && joint && !MatrixDirty(joint)) HSD_JObjSetMtxDirtySub(joint);
     }

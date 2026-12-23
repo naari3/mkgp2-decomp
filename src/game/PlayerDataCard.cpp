@@ -225,7 +225,7 @@ typedef unsigned char u8;
 #include "game/types/PlayerData.h"
 #include "game/types/LegacyCardData.h"
 extern "C" {
-void bitpack_write_field(void *, unsigned int, const char *, int);
+void bitpack_write_field(Bitpack *, unsigned int, const char *, int);
 extern BitpackEntry g_cardVersionBitFields[];
 extern signed char g_cardAppCode[4];
 extern const char g_cardAppCodeCharFormat[4], g_cardAppCodeEnd[4];

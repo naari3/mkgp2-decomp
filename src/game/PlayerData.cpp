@@ -77,7 +77,7 @@ extern const float PlayerData_GrantItem_rodata_8039C718[255] = {
     83.33333587646484f, 3000.0f, 83.33333587646484f, 4000.0f, 83.33333587646484f, 5000.0f, 83.33333587646484f,
 };
 #pragma pop
-SHARED_STATIC const int PlayerData_GrantItem_rodata_8039CB14[61] = {
+SHARED_STATIC const int g_grantItemPoolNormal[61] = {
     ITEM_TARAI, ITEM_TERESA, ITEM_HARISENBON, ITEM_KAKUKAKU_TIYA,
     ITEM_DEKATIBI_TIYA, ITEM_ONBORO_HANDLE, ITEM_JIGEN_BAKUDAN_SMALL, ITEM_MIDORI_KOURA,
     ITEM_BANANA, ITEM_TATUMAKI, ITEM_GABYOU, ITEM_NEBANEBA_OIL,
@@ -95,7 +95,7 @@ SHARED_STATIC const int PlayerData_GrantItem_rodata_8039CB14[61] = {
     ITEM_KYUUSYUU_KINOKO, ITEM_SHIELD, ITEM_HANSYA_SHIELD, ITEM_JUMP_FUUIN_MISILE,
     ITEM_NURUNURU_KINOKO,
 };
-SHARED_STATIC const int PlayerData_GrantItem_rodata_8039CC08[5] = {
+SHARED_STATIC const int g_grantItemPoolNamco[5] = {
     ITEM_POWER_ESA, ITEM_PIKOPIKO_HAMMER, ITEM_RARRY_X, ITEM_FAIRY,
     ITEM_BOSS_GARAGA,
 };
@@ -110,19 +110,19 @@ SHARED_STATIC const int PlayerData_GrantItem_rodata_8039CC1C[44] = {
 SHARED_STATIC const int PlayerData_GrantItem_rodata_8039CCCC[6] = {
     258, 252, 254, 253, 257, 254,
 };
-SHARED_STATIC const int PlayerData_GrantItem_rodata_8039CCE4[6] = {
+SHARED_STATIC const int g_grantItemPoolTripleA[6] = {
     ITEM_TRIPLE_SHELL, ITEM_TRIPLE_BANANA, ITEM_TRIPLE_TARAI, ITEM_TRIPLE_ENMAKU,
     ITEM_TRIPLE_TERESA, ITEM_TRIPLE_PIE,
 };
-SHARED_STATIC const int PlayerData_GrantItem_rodata_8039CCFC[6] = {
+SHARED_STATIC const int g_grantItemPoolTripleB[6] = {
     ITEM_TRIPLE_GABYOU, ITEM_TRIPLE_KAKUKAKU_TIYA, ITEM_TRIPLE_HARISENBON, ITEM_TRIPLE_TATUMAKI,
     ITEM_TRIPLE_KURO_KOURA, ITEM_TRIPLE_RAKUGAKI_PEN,
 };
-SHARED_STATIC const UnlockCategories lbl_8039CD14 = {
-    {63, 51, 58}, {
-        {PlayerData_GrantItem_rodata_8039CB14, 61}, {PlayerData_GrantItem_rodata_8039CC1C, 44}, {PlayerData_GrantItem_rodata_8039CCE4, 6},
-        {PlayerData_GrantItem_rodata_8039CCFC, 6}, {PlayerData_GrantItem_rodata_8039CC08, 5}, {PlayerData_GrantItem_rodata_8039CCCC, 6},
-        {lbl_8039CD14.first, 3}
+SHARED_STATIC const UnlockCategories g_grantItemPoolLists = {
+    {ITEM_GOLD_KOURA, ITEM_GOLD_BANANA, ITEM_GOLD_TARAI}, {
+        {g_grantItemPoolNormal, 61}, {PlayerData_GrantItem_rodata_8039CC1C, 44}, {g_grantItemPoolTripleA, 6},
+        {g_grantItemPoolTripleB, 6}, {g_grantItemPoolNamco, 5}, {PlayerData_GrantItem_rodata_8039CCCC, 6},
+        {g_grantItemPoolLists.gold, 3}
     }
 };
 extern const int kItemBaseIdTable[PLAYERDATA_ITEM_COUNT] = {
@@ -1065,7 +1065,7 @@ BitpackEntry g_cardFieldLayout[73] = {
  * strings of card2.cpp's pack, unpack and dump code, which the original
  * build compiled out. With -rostr the tag literals above land in .rodata in
  * the order the tables name them, before these objects. */
-const char *const lbl_8039DE0C[22] = {
+const char *const g_cardCourseTags[22] = {
     "RESULT-GP-MR",
     "RESULT-GP-DK",
     "RESULT-GP-WC",
@@ -1089,8 +1089,8 @@ const char *const lbl_8039DE0C[22] = {
     "WIN-GHOST-YI",
     "WIN-GHOST-DN"
 };
-extern const char lbl_8039DE64[] = "ITEMPACK-2";
-const char *const lbl_8039DED0[6] = {
+extern const char g_cardItemPack2Tag[] = "ITEMPACK-2";
+const char *const g_cardChallengeResultTags[6] = {
     "RESULT-CG-MR",
     "RESULT-CG-DK",
     "RESULT-CG-WC",
@@ -1098,7 +1098,7 @@ const char *const lbl_8039DED0[6] = {
     "RESULT-CG-KP",
     "RESULT-CG-RB"
 };
-const char *const lbl_8039DFD8[36] = {
+const char *const g_cardBattleResultTags[36] = {
     "BATTLE-WIN-MR-TAG",
     "BATTLE-LOSE-MR-TAG",
     "BATTLE-WIN-DK-TAG",

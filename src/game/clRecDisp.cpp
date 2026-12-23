@@ -1,57 +1,92 @@
-/* Unit setting: #pragma optimization_level 3 for the whole file. The target matches with it
- * applied to every function here, so it was most likely the original
- * build option for this file rather than a per-function trick. */
+/* Unit setting: #pragma optimization_level 3 for every function written in
+ * this file (reset at the end of the file). The target matches with it
+ * applied to all of them, so it was most likely the original setting of the
+ * file rather than a per-function trick. */
 #pragma optimization_level 3
 /* clRecDisp: the race HUD's lap-time panel (total time and one line per lap)
  * and its digit panels. One TU from clRecDisp::Start (0x80246460) to
- * ~DigitListBase (0x80247B8C); the list template code and the static
- * initializer after it stay in their own units for now. Deferred inlining:
- * functions are defined in reverse address order. */
+ * the static initializer of the digit tables (0x80248028), with the
+ * std::list<float> functions between. Deferred inlining: functions are
+ * defined in reverse address order. */
 #include "game/RaceDigitsMatchPrivate.h"
 #include "game/GameIds.h"
 #include "game/RaceDigitGapPrivate.h"
-#include "game/RaceDigitListPrivate.h"
 #include "game/types/clCDispInterface.h"
 
 #include "game/types/clRecDisp.h"
 
 extern "C" {
+/* Each digit starts where the one before it ends, so the x offsets after the
+ * first are computed at startup (the static initializer). */
 float g_recDigitOffsets[3][10][2] = {
-    { { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f } },
-    { { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f } },
-    { { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 0.0f }, { 0.0f, 4.0f }, { 0.0f, 4.0f }, { 0.0f, 4.0f } }
+    {
+        { 0.0f, 0.0f },
+        { 11.0f + g_recDigitOffsets[0][0][0], 0.0f },
+        { 11.0f + g_recDigitOffsets[0][1][0], 0.0f },
+        { 7.0f + g_recDigitOffsets[0][2][0], 0.0f },
+        { 11.0f + g_recDigitOffsets[0][3][0], 0.0f },
+        { 11.0f + g_recDigitOffsets[0][4][0], 0.0f },
+        { 7.0f + g_recDigitOffsets[0][5][0], 0.0f },
+        { 11.0f + g_recDigitOffsets[0][6][0], 0.0f },
+        { 11.0f + g_recDigitOffsets[0][7][0], 0.0f },
+        { 11.0f + g_recDigitOffsets[0][8][0], 0.0f }
+    },
+    {
+        { 0.0f, 0.0f },
+        { 11.0f + g_recDigitOffsets[1][0][0], 0.0f },
+        { 11.0f + g_recDigitOffsets[1][1][0], 0.0f },
+        { 7.0f + g_recDigitOffsets[1][2][0], 0.0f },
+        { 11.0f + g_recDigitOffsets[1][3][0], 0.0f },
+        { 11.0f + g_recDigitOffsets[1][4][0], 0.0f },
+        { 7.0f + g_recDigitOffsets[1][5][0], 0.0f },
+        { 11.0f + g_recDigitOffsets[1][6][0], 0.0f },
+        { 11.0f + g_recDigitOffsets[1][7][0], 0.0f },
+        { 11.0f + g_recDigitOffsets[1][8][0], 0.0f }
+    },
+    {
+        { 0.0f, 0.0f },
+        { 24.0f + g_recDigitOffsets[2][0][0], 0.0f },
+        { 18.0f + g_recDigitOffsets[2][1][0], 0.0f },
+        { 18.0f + g_recDigitOffsets[2][2][0], 0.0f },
+        { 24.0f + g_recDigitOffsets[2][3][0], 0.0f },
+        { 18.0f + g_recDigitOffsets[2][4][0], 0.0f },
+        { 12.0f + g_recDigitOffsets[2][5][0], 0.0f },
+        { 16.8f + g_recDigitOffsets[2][6][0], 4.0f },
+        { 16.8f + g_recDigitOffsets[2][7][0], 4.0f },
+        { 16.8f + g_recDigitOffsets[2][8][0], 4.0f }
+    }
 };
+/* The lap lines from the fourth on are 18 below the one before. */
 DigitPosition g_recDigitPanelPositions[2][10] = {
     {
         { 32.0f, 116.0f },
         { 32.0f, 163.0f },
         { 32.0f, 190.0f },
-        { 32.0f, 0.0f },
-        { 32.0f, 0.0f },
-        { 32.0f, 0.0f },
-        { 32.0f, 0.0f },
-        { 32.0f, 0.0f },
-        { 32.0f, 0.0f },
-        { 32.0f, 0.0f }
+        { 32.0f, 18.0f + g_recDigitPanelPositions[0][2].y },
+        { 32.0f, 18.0f + g_recDigitPanelPositions[0][3].y },
+        { 32.0f, 18.0f + g_recDigitPanelPositions[0][4].y },
+        { 32.0f, 18.0f + g_recDigitPanelPositions[0][5].y },
+        { 32.0f, 18.0f + g_recDigitPanelPositions[0][6].y },
+        { 32.0f, 18.0f + g_recDigitPanelPositions[0][7].y },
+        { 32.0f, 18.0f + g_recDigitPanelPositions[0][8].y }
     },
     {
         { 30.0f, 60.0f },
         { 32.0f, 124.0f },
         { 32.0f, 151.0f },
-        { 32.0f, 0.0f },
-        { 32.0f, 0.0f },
-        { 32.0f, 0.0f },
-        { 32.0f, 0.0f },
-        { 32.0f, 0.0f },
-        { 32.0f, 0.0f },
-        { 32.0f, 0.0f }
+        { 32.0f, 18.0f + g_recDigitPanelPositions[1][2].y },
+        { 32.0f, 18.0f + g_recDigitPanelPositions[1][3].y },
+        { 32.0f, 18.0f + g_recDigitPanelPositions[1][4].y },
+        { 32.0f, 18.0f + g_recDigitPanelPositions[1][5].y },
+        { 32.0f, 18.0f + g_recDigitPanelPositions[1][6].y },
+        { 32.0f, 18.0f + g_recDigitPanelPositions[1][7].y },
+        { 32.0f, 18.0f + g_recDigitPanelPositions[1][8].y }
     }
 };
 const DigitPosition g_raceDigitPositions[2][4] = {
     { { 62.0f, 146.0f }, { 62.0f, 99.0f }, { 80.0f, 155.0f }, { 80.0f, 107.0f } },
     { { 62.0f, 106.0f }, { 75.0f, 30.0f }, { 80.0f, 115.0f }, { 105.0f, 50.0f } }
 };
-int RaceDigits_data_806D0860[1] = { 0 };
 }
 
 DigitPanel::DigitPanel(int layer_) : layer(layer_),state(-1),variant(0),
@@ -149,7 +184,7 @@ void DigitPanel::Update() {
 }
 
 clRecDisp::clRecDisp(int mode_, int layer_) : layer(layer_),state(-1),mode(mode_),
-    offset(220.0f),scale(1.0f),slide(new clFloatCounter(0.0f)),lastLap(0),main(0) {
+    offset(220.0f),scale(1.0f),slide(new clFloatCounter(0.0f)),lastLap(0),list(5),main(0) {
     PreloadResource(0xB53); PreloadResource(0xBD3);
     if(g_gameMode==GAMEMODE_TA) { PreloadResource(0xBE5); PreloadResource(0xBF1); }
     {
@@ -188,9 +223,7 @@ clRecDisp::clRecDisp(int mode_, int layer_) : layer(layer_),state(-1),mode(mode_
 
 clRecDisp::~clRecDisp() {
     for (int i = 0; i < 4; ++i) SpriteHandle_Destroy(sprites[i]);
-    DigitIter end(list.End());
-    DigitIter begin(list.first);
-    list.Erase(begin, end);
+    list.clear();
 }
 
 extern "C" clRecDisp *clRecDisp_Create(int mode, int layer) { return new clRecDisp(mode, layer); }
@@ -205,17 +238,14 @@ static inline void CopyPosition(DigitPanel *dst, const DigitPosition &src) {
 }
 void clRecDisp::SetLapTime(int lap,float input) {
     float value=input;
-    LapNode *where;
-    int result;
     if(lap>=g_totalLaps) return;
     if(value<0.0f) value=0.0f;
     if(value>599.999f) value=599.999f;
     if(lastLap==lap) {
-        ((LapNode *)list.first)->value=value;
+        list.front()=value;
     } else {
         lastLap=lap;
-        where=(LapNode *)list.first;
-        RaceDigitList_Insert(&result,&list,&where,&value);
+        list.push_front(value);
         if(lap<5 && !others[lap].get()) {
             others[lap].reset(new DigitPanel(layer));
             int variant=0;
@@ -225,14 +255,6 @@ void clRecDisp::SetLapTime(int lap,float input) {
     }
 }
 
-static inline RaceDigitIterator LapBegin(DigitList *list) {
-    return ((RaceDigitList *)list)->Begin();
-}
-static inline RaceDigitIterator LapEnd(DigitList *list) {
-    return ((RaceDigitList *)list)->Finish();
-}
-static inline void LapNext(RaceDigitIterator &it) { it.node=it.node->next; }
-static inline float LapValue(const RaceDigitIterator &it) { return it.node->value; }
 static inline void BeginHidePanel(DigitPanel &panel) {
     if(panel.state<5) {
         panel.state=5;
@@ -297,20 +319,20 @@ void clRecDisp::Update() {
     if(g_gameMode==GAMEMODE_TA) variant=1;
     if(state!=4) ShowHudSprites(*this,variant);
     for(cullIndex=0;cullIndex<4;cullIndex++) SpriteHandle_RecomputeCull(sprites[cullIndex]);
-    RaceDigitIterator end=LapEnd(&list);
-    RaceDigitIterator node=LapBegin(&list);
+    std::list<float>::iterator end=list.end();
+    std::list<float>::iterator node=list.begin();
     if(main.get()) {
         float total=0.0f;
-        for(;node.node!=end.node;LapNext(node)) total+=LapValue(node);
+        for(;node!=end;++node) total+=*node;
         if(total<0.0f) total=0.0f;
         if(total>599.999f) total=599.999f;
         main->number=total;
         main->Update();
     }
-    node=LapBegin(&list);
-    for(int i=0;i<5;i++,LapNext(node)) {
+    node=list.begin();
+    for(int i=0;i<5;i++,++node) {
         if(others[i].get()) {
-            float value=LapValue(node);
+            float value=*node;
             if(value<0.0f) value=0.0f;
             if(value>599.999f) value=599.999f;
             others[i]->number=value;
@@ -321,3 +343,7 @@ void clRecDisp::Update() {
 
 void clRecDisp::Draw() { if (state == 6) return; }
 void clRecDisp::Start(int delay) { if (state < 5) id = delay + 1; }
+
+/* The unit setting ends here: the std::list<float> members, instantiated at
+ * the end of the file, are compiled at the default level (init() shows it). */
+#pragma optimization_level reset

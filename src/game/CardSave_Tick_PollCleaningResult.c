@@ -1,6 +1,6 @@
 #include "game/Sci2CardReceipt.h"
 
-extern unsigned char Sci2Card_SendCmdCleaning(void *card);
+extern unsigned char Sci2Card_SendCmdCleaning(struct Sci2Card *card);
 #include "game/Sci2Card_Status.h"
 extern void Backup_PublishShadowCopy_Inline(void);
 extern int g_cardCmdSubStep;

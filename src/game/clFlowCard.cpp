@@ -106,7 +106,7 @@ extern PlayerData g_playerData;
 
 void DebugPrintf(const char *fmt, ...);
 void SpriteHandle_DrawAllLayersThunk2(void);
-void TexMgr_SetTextureW(void *t, const char *s, ...);
+void TexMgr_SetTextureW(TextManager *t, const char *s, ...);
 const char *GetTextureByIdAndLang(int id, int lang);
 void clFlowKart_SetupTextLayout(FlowPanel *w, int kind);
 

@@ -2,9 +2,11 @@
 #define GAME_RACE_DIGITS_PRIVATE_H
 #define GAME_FLOWFADERF_DEFAULT_CTOR_OUT_OF_LINE
 #include "game/FlowScene.h"
+extern "C++" {
+#include <list>
+}
 extern "C" {
 extern int g_gameMode, g_countdownPhase;
-extern int RaceDigits_data_806D0860[1];
 extern float g_recDigitOffsets[3][10][2];
 #include "game/types/DigitPosition.h"
 extern DigitPosition g_recDigitPanelPositions[2][10];
@@ -41,24 +43,6 @@ struct DigitPanel {
     void Update();
 };
 typedef std::auto_ptr<DigitPanel> DigitOwner;
-struct DigitNode { DigitNode *prev,*next; int value; };
-struct DigitIter { DigitNode *node; DigitIter() {} DigitIter(DigitNode *p):node(p) {} };
-struct DigitListBase {
-    int count;
-    DigitNode *last,*first;
-    DigitListBase();
-    DigitNode *End() { return (DigitNode *)&last; }
-    DigitIter Erase(const DigitIter &, const DigitIter &);
-    ~DigitListBase() { Erase(DigitIter(End()->next),DigitIter(End())); }
-};
-struct DigitListMid : DigitListBase {
-    DigitListMid() { Init(5,RaceDigits_data_806D0860); }
-    ~DigitListMid() {}
-    void Init(int,const int *);
-};
-struct DigitList : DigitListMid {
-    ~DigitList() {}
-};
 struct DigitHudBase {
     virtual void Key();
     virtual ~DigitHudBase();
@@ -72,7 +56,7 @@ struct DigitHud : DigitHudBase {
     float offset,scale;
     std::auto_ptr<clFloatCounter> slide;
     int pad30;
-    DigitList list;
+    std::list<float> list;
     DigitOwner main, others[5];
     DigitHud(int,int);
     virtual void Key();

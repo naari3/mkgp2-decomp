@@ -43,7 +43,7 @@ void CoinCounter_Show(void *);
 void UiSE_CountdownTick(int); void UiSE_SelectChange(); void UiSE_Decide2();
 
 void card_save_trigger(int);
-void clFlowKart_SetupTextLayout(void *, int);
+void clFlowKart_SetupTextLayout(FlowPanel *, int);
 }
 static inline unsigned char IsCreditOnly() {
     if (CreditMgr_GetPlayState(0) == 3) return 1;

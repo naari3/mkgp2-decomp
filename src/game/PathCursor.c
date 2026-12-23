@@ -257,7 +257,7 @@ int Waypoint_FindNearest(PathCursor *path, float *outDist, float x, float y, flo
 #include "game/types/PathCursor.h"
 
 void *g_courseData;
-extern int CourseData_ResolveByKey(void *courseData, Waypoint *points);
+extern int CourseData_ResolveByKey(struct clLineManager *courseData, struct Waypoint *points);
 
 void PathCursor_ResetToPath(PathCursor *self, Waypoint *points)
 {

@@ -6603,61 +6603,103 @@ literals. Writing them as literals (26 labels, values from the image:
   include/game/anon_8021BC44Types.h (the AccoladeTA side, which waits for
   the user).
 
-## SpriteHandle.cpp: C++ throughout; its lists are two global std::list arrays (12-23, open)
+## SpriteHandle.cpp: C++ throughout; its lists are two global std::list arrays (12-23)
 
-- Landed: the unit no longer has `-lang=c` with `#pragma cplusplus on`
-  regions. The former C parts are `extern "C" { }` blocks and the whole
-  file compiles as C++ to the same bytes. It was the last `-lang=c` unit.
-- Open (trial: /mnt/project-files/sh_lists2.patch): the
-  hand-written `__sinit_SpriteHandle_cpp` (SpriteHandle_sinit.inc), the
-  LList / LListImp stand-ins and nine helper functions are what these give:
+- The unit has no `-lang=c` and no `#pragma cplusplus on` regions any more;
+  the former C parts are `extern "C" { }` blocks. It was the last
+  `-lang=c` unit.
+- The hand-written static initializer (SpriteHandle_sinit.inc), the LList /
+  LListImp stand-ins and nine helper functions were what these give:
 
-      struct SpriteListHolder { std::list<void *> lists[16]; };
+      struct SpriteListHolder { std::list<void *> lists[16]; ~SpriteListHolder() {} };
       std::list<int> g_spriteLists[8];      /* element types not known */
       SpriteListHolder g_spriteListHolder;
       ResourceSlot g_spriteResSlots[600];   /* ResourceSlot_Clear is its constructor */
 
-  LListImpArray16_Destroy is ~SpriteListHolder (0x60), LListArray8_Destroy
-  the `__arraydtor` of the first array (0x38), LListImp_Init / LList_Init the
-  two list constructors (0x30), LListImp_Reset
-  `__list_deleter<int>::__list_deleter()` (0x18), LListImp_Erase
-  `__list_deleter<const void *>::erase(iterator)` (0x78; clMnPopup and
-  clCTaskManager call this copy, so some function of this unit that the
-  linker dropped erases from a pointer list), and the generated
-  static initializer is 0xB0 like the hand-written one. With the unit as an
-  MslObject every other function keeps its size.
+  LListImpArray16_Destroy is ~SpriteListHolder, LListArray8_Destroy the
+  `__arraydtor` of the first array, LListImp_Init / LList_Init the two list
+  constructors, LListImp_Delete / LList_Delete the two list destructors,
+  LListImp_Reset `__list_deleter<int>::__list_deleter()`, LListImp_Erase
+  `__list_deleter<const void *>::erase(iterator)`.
 - The element type of the 8 lists is not a pointer: LList_Init calls its own
-  deleter constructor (LListImp_Reset, kept here), while LListImp_Init calls
-  DoublyLinkedList_Init, the `__list_deleter<const void *>` constructor that
-  an earlier unit already has.
-- The destructors are 0xB4 (base destructors and the range erase expanded
-  in place) only when the range erase is already instantiated before the
-  end of the file; otherwise they are 120 bytes and call it. A template
-  member is instantiated after the first top-level function that uses it,
-  and that first user calls it out of line. So the unit had functions the
-  linker dropped: one that erases one element of a pointer list (its
-  out-of-line `erase(iterator)` is LListImp_Erase, kept because clMnPopup
-  and clCTaskManager call the same weak copy) and one or more that clear
-  lists of both kinds (their out-of-line range erase went away with them,
-  or is the earlier unit's DoublyLinkedList_EraseRange). With two assumed
-  functions of that kind behind ResCtrl_Init every size matches; the
-  unreferenced `~__list_imp` / `~__list_deleter` copies are stripped by the
-  linker.
-- Not solved: placement. Image: ~SpriteListHolder and ~list<void *> in the
-  main file's .text behind ResCtrl_Init; in `<list>`'s .text erase,
-  list<void *>(), the array destructor, ~list<int>, list<int>(), the
-  deleter constructor and the static initializer LAST. Built: the static
-  initializer and the two destructors come right behind erase in
-  `<list>`'s .text. The image's extab order is the built one (erase, the
-  initializer, ~SpriteListHolder, ~list<void *>, list<void *>(), ...), so
-  only the file each function is filed under differs. Under `-sym on` a
-  function goes to the section of `cparser_fileoffset`'s file: a deferred
-  function sets it to its own definition, a function generated at once
-  uses the parser's position, and the static initializer and implicit
-  functions use whatever was set last (CInline.c, the three
-  CPrep_SetSourceFile calls). The assumed functions therefore have to be
-  of a kind and in an order that leaves the main file current when the
-  two destructors are generated. Trial: /mnt/project-files/sh_lists2.patch.
+  deleter constructor (kept in this unit), LListImp_Init calls
+  DoublyLinkedList_Init, the `__list_deleter<const void *>` constructor an
+  earlier unit already has.
+- Four functions at the end of the file are assumed (the linker dropped the
+  real users of the lists). What main.dol shows of them, and how to read the
+  same signs elsewhere:
+  1. List destructors of 0xB4 with the range erase expanded in place: a
+     template member is instantiated only at the end of the file, but once
+     some function has used it, it is an inline candidate for the implicit
+     destructors generated after it. Without a user of `clear()` the
+     destructors are 120 bytes and call the range erase.
+  2. An out-of-line `erase(iterator)` on a pointer list (LListImp_Erase;
+     clMnPopup and clCTaskManager call this copy): a function erased one
+     element.
+  3. The static initializer is the LAST function of the unit, behind
+     `<list>`'s functions, although its extab entry comes before theirs.
+     Under `-sym on` it is filed under the file of the last function
+     generated before it. That was a template function of another header:
+     `push_back` instantiates `insert`, whose `Metrowerks::alloc_ptr`
+     destructor (another MSL header) is generated last. It has to be an
+     insert into the non-pointer list; with only a pointer-list insert the
+     initializer stays in `<list>`'s section. The insert copies and the
+     alloc_ptr destructors are stripped with the dropped functions.
+  4. ~SpriteListHolder and ~list<void *> are in the main file's section
+     although they are generated after the initializer: the holder's
+     destructor is written in the class (`~SpriteListHolder() {}`), so it
+     carries the main file's position, and the implicit ~list<void *> that
+     follows inherits it. An implicit ~SpriteListHolder is filed where the
+     initializer is.
+- General rule behind 3 and 4 (CInline.c, ObjGen_PPC_EABI.c): a function's
+  .text section under `-sym on` is the file current when it is assembled. A
+  written function switches to its own file; an implicit function and the
+  static initializer switch to nothing and take what is current.
+- A small file is enough to study such a layout: a scratch .cpp with the
+  globals and the candidate functions, compiled with the unit's flags, then
+  `readelf -s` sorted by section and address against the image's order.
+
+## ThinkBoxCreate.cpp: the box is std::auto_ptr; its static initializer stays written (12-23)
+
+- AISystemBox (pointer, destructor that frees it, `reset`) was
+  `std::auto_ptr<clEnemyThinkBoxInterface>`: same destructor (AISystemBox_Dtor),
+  same constructor and ~AISystem code, and the `if (p) { free; p = 0; }` in
+  the constructor's other branch is `box.reset()`. The second, hand-written
+  copy of the destructor (ThinkBoxStorageDtor.h) was not needed.
+- Not done: `__sinit_ThinkBoxCreate_cpp` is still a written function in
+  ThinkBoxSinit.h. The real thing is
+  `int g_aiStartPhaseFrames = EnemyParam_GetStartPhaseSeconds() * 60;` and it
+  compiles to the same 0x28 bytes, generated last as in the image, but it is
+  filed in the main file's .text behind ThinkBox_Create; the image has it
+  behind AISystemBox_Dtor, that is in a header's section. After the last
+  function the class tables are emitted, and each data object switches the
+  current file to that of the function unpacked last (declaredata in
+  CInit.c). So in the original the function unpacked last was a header's,
+  not ThinkBox_Create: a function this unit generated behind ThinkBox_Create
+  and the linker dropped (a weak copy an earlier unit already had). Not
+  found which; candidates are inline members of a shared header used by
+  ThinkBox_Create or the think box constructors.
+
+## clRecDisp.cpp: std::list<float>, the digit tables' own initializer, RaceDigitList.cpp merged in (12-23)
+
+- RaceDigitList.cpp was the tail of clRecDisp.cpp: the `std::list<float>`
+  members the lap list instantiates (range erase, insert, the deleter's
+  constructor, `init(n, value)`) and the unit's static initializer, written
+  by hand as RaceDigits_BuildPositions with its own `.ctors` entry. One unit
+  now; `clRecDisp::list` is `std::list<float>`, built with `list(5)`
+  (the `float()` it passes is the 4-byte object RaceDigits_data_806D0860).
+- RaceDigits_BuildPositions is the compiler's `__sinit_clRecDisp_cpp`: in
+  g_recDigitOffsets and g_recDigitPanelPositions each element after the
+  first is written as a step plus the element before it
+  (`{ 11.0f + g_recDigitOffsets[0][0][0], 0.0f }`), which cannot be folded
+  and is stored at startup. A hand-written function registered in `.ctors`
+  that only fills tables from their own earlier elements is this.
+- `#pragma optimization_level 3` at the top is reset at the end of the
+  file. Template members are instantiated at the end of the file and take the
+  level current there: `__list_imp<float>::init` is 4 bytes longer at the
+  default level (one register copy is not propagated) and that is the
+  image's. The other list members are the same at both levels. A unit-wide
+  pragma can be checked this way wherever the unit instantiates templates.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
@@ -7813,6 +7855,51 @@ AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
 - Vec operator hypothesis (12-23): Vec3c_Dtor (0x80036E40, the empty inline destructor of a float triple) is referenced from the extab of KartMovement (55), clEnemyRunInterface (20), auto_ONKARTHIT (19), EnmyFaceEffect (16), CarBodyDamage (15), clPlaneHitManager (14), clEnemyFace (12), WarpDashMgr (8), clEnemyThink (5) and a few more; our builds already emit the same entries, so the destructor-bearing vector types are already modelled. A value-returning operator* on PhysicsCollisionVec (which has that destructor) at the wall push site adds temporaries and cleanup actions (440-484 off); the target's extab has none there, so that site never built a temporary of a destructor type. FlowPanel's extab has no destructor actions, so FKTextPosition is not a destructor type either.
 - apply_push: the copy source self->push is a PhysicsPlainVec while the parameter is a Vec, so the natural `push = self->push` needs push typed PhysicsPlainVec; with that, CW drops the copy's stores that set_vector overwrites (229 against 241 words, 96 off). The target keeps both sets of stores, as if the first copy went somewhere CW could not see as dead.
 
+### Source-shape and permuter marks, second pass (lane 3, 12-23 evening)
+
+- clNoDisp::Update (clNameDisp.cpp): REMOVED. `scale->Value()` twice
+  through the owning pointer, in place of a local `clFloatCounter *y =
+  scale.get()`, and a plain `g_nameDispPlatePos[index]`: the target's
+  schedule. Keep the local only when a match needs it; an extra pointer
+  local moves loads.
+- clEzNamCamCount::Update (NamCamFlow.cpp): REMOVED. `0xFFFFFF00 |
+  (unsigned char)fade->Value()` gives the rlwimi now (the counter types are
+  real classes since). FlowPanel::Update's two `__rlwimi` (not marked) stay:
+  the same form is 24 words off there (a float-to-int source).
+- FlowPanel ShowPanelIcon: FKShowIcon / FKShowIconAt / Show with the sum in
+  a local: 8, 8, 132 words off (x and y swap f0/f1). SetPanelIconPosition
+  with a plain `icon->y = position.y`: SetPos 46 off.
+- amcoin AmCoin_ApplyConfigBytes: `CoinTable + tmp.coinSetting`,
+  `&CoinTable[tmp.coinSetting]`, an `(int)` index: 22 off; `src[3]` 35.
+- clEnemyRunInterface KartCollisionCheck: `if (HasCollisionFlag(..))`, a
+  plain mask test, the bus's mask, a bool-returning helper, a byte local: 94
+  off; `== 1` 57. AI_CalcRivalAvoidance with `&candidate.position` in both
+  raycasts: 100 off.
+- clMrrDisp2 CalcCenter: `RivalVector projection(end); projection.Scale(amount);`
+  (Scale: `x *= s; ...` or through three locals) is 12 words off, only x's
+  load moves (target loads x first, into f6); `s * x` order 14, z-first 32,
+  `end * amount` 366, the four-float constructor without the copy 27.
+- DrawEffectKartFx EffectItemChainIndicator_Tick: the loop written in place
+  (`for (i = 0; i < 5; i++)`, `Chain_UpdateEnds(CHILD(c, i), ec, &ec[1])` or
+  `ec + 1`) is 2 words off: `addi r30,&ec[1]` comes after `mr r31,r28` where
+  the target has it first. A named `Vec *right` (any declaration place, or a
+  block): 291 off.
+- clCarObject::Collide (car.cpp) second owner test: REMOVED. The volatile
+  cast was standing in for the smart pointer: `this->driver->itemBus->mask`
+  (operator->) reloads the bus pointer and flags; the other three tests keep
+  `drv2` / `vf`. All four through `this->driver->` is 85 off. Lesson, also
+  from clNoDisp: a mark that reloads through an owner may be an
+  operator-> / .get() access, not a volatile.
+- DListUtil ShiftWindow: plain `head->x = head[1].x` is 2 words off (pos[1].x
+  read through `older` in r25, the target reads the frame slot 20(r1));
+  `older->x` 16, struct copies `*head = *older; *older = *newer;` 52,
+  `head[0] = head[1]; head[1] = head[2];` 238.
+- KeyBoard.h KeyboardGroups on a plain `std::vector<KeyGroup>` (the real MSL
+  vector, private base as now): .text grows by 0x20 (clFlowCard and
+  clCSSceneAccoladeTA), so the __vector_imp base stays.
+- clGame clGame ctor CPU slots: one loop over 0..6, or slot 0 written with
+  `[slot]` everywhere: 140 off.
+
 ## C units that hold C++ become .cpp (lane 2, 12-23)
 
 79 of the 322 non-autodata `.c` files in src/game show C++ traces (mangled
@@ -8388,3 +8475,55 @@ match under GC/2.7, so state.c is one unit again, built with GC/2.7. Before
 keeping a split whose only reason is a per-object `mw_version`, build the
 neighbours with that version too. The same check did not help cobj's pool
 order, MWRTTI_bad_cast's string order, or the pragmas left in cobj and texp.
+
+## clCSSceneAttract with real std::list: one order left (12-23, lane 1)
+
+The unit is an MslObject; its scene set is `SprScene` with three
+`std::list`s (docs/notes/function_renames.md, same date). All 98 functions
+match. What decided the generation order, in case it helps elsewhere:
+
+- `-inline deferred`: an inline function generated by reference (a vtable
+  slot, an EH action, a call it could not expand) does not run the pending
+  template instantiations first. A template inline member (iterator copy
+  ctor, `operator=`, `operator->`, `push_back`) first needed in such a
+  function is "body not seen" and stays a call. Fix by having an earlier
+  generated plain function use it: the copy-init
+  `for (iterator n = cache->begin(); ...)` in SprCache_Get (expanded into
+  the Explain ctor) gives the copy ctor, the shared ReleaseUnused gives
+  `operator=`; `(*n).x` instead of `n->x` uses the already instantiated
+  `operator*`; Draw's push_back is written as `l->insert(l->end(), *h)`.
+- A reference local (`SprCacheVal &v = *n; if (v.key == key)`) gives the
+  target's `cmplw` operand order; `n->key == key` and `key == n->key` both
+  give the other one.
+- ~SprScene is `ClearLayers(); FreeSprites(); FreeScenes();` (three inline
+  members). Written out in the destructor the loop counter and pointer
+  swap registers and the erase temporaries swap stack slots.
+- Class templates are instantiated at the member declarations of SprScene
+  (scenes, cache, layers): the template instances come out in that class
+  order, each class's members in reverse declaration order. SprCache_Get
+  had to move behind the class, or `cache->size()` instantiated
+  list<SprCacheVal> first.
+- SceneCache_Acquire and its three wrappers are inline: Acquire is over the
+  512 limit, so the wrappers (estimate includes Acquire) are never expanded
+  and are generated as references of the Explain ctor, after the list
+  destructors it names. That put LayerList/SprListC/SceneListA after
+  SceneCache_AcquireACamera as in the image. SprScene::Draw is inline for
+  the same reason (generated after Sales::Update, its first user); the
+  Explain sprites call it through a macro, an inline wrapper would not be
+  expanded either.
+- The __list_imp / __list_deleter destructor copies and two alloc_ptr
+  destructors are referenced only by their own extabindex entries and are
+  dropped at link; they are listed at the end of the extab order.
+
+Left: the image generates ~clTaskInterface as the first reference of the
+Explain ctor (#12), we generate it behind clCSSceneAttract(int, void *)
+(the inline clCSPartsNamcam ctor runs clTaskInterface's class action
+there). The text layout is `-sym on`: with that flag, the text_order entry
+removed and clTaskInterface's Draw/IsDone/Update/Release defined in
+clCSSceneAttract.h (guarded; clCSPartsPlayDemo includes the header) only
+the header section's order differs: image Draw, IsDone, Update,
+~clTaskInterface, Release; ours ~clTaskInterface, Draw, Update, IsDone,
+Release. Tried without effect: ~clTaskInterface defined out of class in
+the header or before SceneCache_AcquireACamera, Release non-inline (key
+function), the Sales ctor inline after clCSPartsSales_Create. So the
+declared extab and text orders stay.

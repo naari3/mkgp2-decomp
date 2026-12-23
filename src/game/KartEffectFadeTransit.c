@@ -2,7 +2,7 @@
 #include "game/types/KartEffectFadeTransit.h"
 #include "game/TornadoEffect.h"
 
-extern void ShadowBillboard_BeginFadeCleanup(void *shadowBillboard);
+extern void ShadowBillboard_BeginFadeCleanup(struct ShadowBillboard *shadowBillboard);
 #include "game/ShadowBillboard.h"
 
 /* Back to the idle state. */
@@ -58,7 +58,7 @@ unsigned char KartItem_Stub_Returns0(void)
 }
 
 extern struct clScreenEffect *g_screenEffect;
-extern void ShadowBillboard_BeginBoostScale(void *);
+extern void ShadowBillboard_BeginBoostScale(struct ShadowBillboard *);
 #include "game/TransitionEffect.h"
 
 static inline void kart_set_level(KartMovement *kart, int level, float minTimer) {

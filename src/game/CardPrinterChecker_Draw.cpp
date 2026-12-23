@@ -36,10 +36,10 @@ extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern int vsprintf(char *, const char *, va_list);
 extern unsigned long strlen(const char *s);
-void TexMgr_SetTexture(void *self, const char *text, ...);
-void TexMgr_SetPos(void *self, float x, float y);
+void TexMgr_SetTexture(TextManager *self, const char *text, ...);
+void TexMgr_SetPos(TextManager *self, float x, float y);
 void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *mgr, void *self, int flag);
+void TextRenderer_Draw(void *mgr, TextManager *self, int flag);
 void *Sci2Card_Singleton_Get(void);
 #include "game/Sci2Card_Status.h"
 void TexMgr_DrawText_Format_Variant4(int mode, float x, float y, const char *fmt, ...);
