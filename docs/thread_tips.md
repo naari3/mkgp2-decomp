@@ -6309,9 +6309,9 @@ Findings that may help later:
   the flag that frees the await-then-free placeholder and the homing match.
 - RivalRun: RRRivalAI is the C view of RIRival; both share RIRivalInfo
   (0x04 is the drift boost; > 0 marks a fast rival).
-### Second round (lane 2, 12-23 05:00Z): 115 -> 86
+### Second round (lane 2, 12-23 05:00Z): 115 -> 85
 
-header 3 -> 2, noheader 30 -> 21, cursor 5, unknown 47 -> 28, notview 30.
+header 3 -> 2, noheader 30 -> 21, cursor 5, unknown 47 -> 27, notview 30.
 
 - ThinkBoxCreate: one clEnemyThinkBox family (GrandPrix 0x30, the others
   0x14) plus AISystem (game/types/AISystem.h; AI_SystemInit is its
@@ -6331,7 +6331,12 @@ header 3 -> 2, noheader 30 -> 21, cursor 5, unknown 47 -> 28, notview 30.
   description (its 0x08/0x0C are sin and -cos of the angle, not an anchor),
   PosCache and MarkerHandle (HomingMarker.cpp) = EffectHandle,
   BrakeHoldState = clCGame (0x04 is the idle-input hold time), SpecialFace
-  (clRom.cpp) = SpecialFaceSource (0x30 is the corner count, 3).
+  (clRom.cpp) = SpecialFaceSource (0x30 is the corner count, 3),
+  ISESlotOwner (BtMode_RenderFrame) = ISESlot; the ghost's held item is
+  hidden through item->sprite.animated.
+- clCGameDK's NkSlot/NkModel are ISESlot and ItemObject too, but including
+  ItemObject.h there pulls KartDriver.h and a weak Vec3c_Dtor the binary
+  lacks (the dol grows), so they stay with a note.
 - clCamera's 0x48-byte projection block (0x3034, CObj_GetLineBufferPtr)
   has three views still: LineBuffer (clCGameDemoYI), ProjParams (LensFlare)
   and Cam (RainScreen). A struct for it in clCamera.h would fold all three.

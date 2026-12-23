@@ -15,10 +15,8 @@ C_REGION_END
 #include "game/ItemObjectManager.h"
 #include "game/clGameMain.h"
 
-struct ISESlotOwner {
-    unsigned char pad00[0x18];
-    unsigned char *iseState; /* 0x18 */
-};
+#include "game/types/ISESlot.h"
+#include "game/types/ItemObject.h"
 
 extern "C" {
 extern unsigned char g_taFirstFrameDone;
@@ -91,9 +89,10 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
             KartItem_RenderPipelinedWithEffects(g_carObjects[0], 0);
             if (g_taGhostCar != 0) {
                 if (!IsRaceStarted()) {
-                    unsigned char *ise = KartItem_GetCurrentISESlot(CarObject_GetRenderObj(g_taGhostCar))->iseState;
-                    if (ise != 0) {
-                        ise[0x28] = 0;
+                    /* the ghost's held item stays hidden until the start */
+                    ItemObject *item = KartItem_GetCurrentISESlot(CarObject_GetRenderObj(g_taGhostCar))->item;
+                    if (item != 0) {
+                        item->sprite.animated = 0;
                     }
                 }
                 KartItem_RenderPipelinedWithEffects(g_taGhostCar, 0);
