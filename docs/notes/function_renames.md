@@ -1312,6 +1312,45 @@ Offset- or number-style names left alone, and why:
   SpriteGroup_CreateOrInit take `const int *`. `__restrict` is gone from
   these units (a host compiler no longer has to define it away).
 
+## SteerPtr is std::auto_ptr (12-23, fable thread)
+
+include/game/SteerPtr.h is gone; include/game/types/SteerMgr.h includes
+`<memory>` and its eleven owning members are `std::auto_ptr<T>`.
+clEnemyHitPosture.cpp reads them with `.get()` instead of `.p`.
+ThinkBoxCreate.cpp is an MSL unit now (it parses SteerMgr.h).
+
+| old | new |
+| --- | --- |
+| `__dt__NNSteerPtr<T>Fv` (11 symbols, 0x801E3A90..0x801E40C0) | `__dt__Q23stdNNauto_ptr<T>Fv` |
+
+## MenuNodeVector.h is gone (12-23, fable thread)
+
+include/game/types/MenuNodeVector.h (stand-ins for std::vector, std::auto_ptr
+and std::out_of_range) is removed. clCSPartsTARanking.h includes `<vector>`,
+`<memory>`; its members are `std::vector<nsMenuUtil::clMenuNode *> vec`
+and `std::auto_ptr<Cursor> cursor`. clCSPartsTARanking.cpp and
+clCSSceneTest.cpp are MSL units; the first reads the cursor with `.get()` and
+walks the rows with `begin()`/`end()`, the second declares AllocArray itself.
+Symbol names in symbols.txt are unchanged (PtrVec_At, PtrVec_InsertFill,
+`__dt__18ScopedPtr<6Cursor>Fv`, `__dt__38PtrVector<...>Fv`); the unit's keys in
+tools/extab_user_renames.json map the MSL names to them.
+
+## clPlaneHitManager keeps its faces in std::vector (12-23, fable thread)
+
+include/game/FacePtrVec.h (hand-written storage, insert and reserve) is
+removed; the class moved to include/game/types/clPlaneHitManager.h with
+`std::vector<SpecialFaceNative *> faces`. clPlaneHitManager.cpp is an MSL
+unit and no longer defines Vec3c's constructor out of line
+(`VEC3C_CTOR_OUT_OF_LINE` is gone from types/Vec3c.h).
+
+| old | new |
+| --- | --- |
+| `__dt__10FacePtrVecFv` (0x8007C5E0) | `__dt__Q23std68vector<P17SpecialFaceNative,Q23std31allocator<P17SpecialFaceNative>>Fv` |
+
+PtrVec_InsertFill (0x8007C644) and PtrVec_Reserve (0x8007CABC) keep their
+names; they are `std::__vector_pod<unsigned long>::insert` and `reserve`,
+and this unit holds the linked copies.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
@@ -1637,3 +1676,9 @@ Offset- or number-style names left alone, and why:
 - 2026-12-23 lane 1: DbgMenu, ResultFx, clCGameDemoYI, clEnemyRunInterface, clFlowItem and clGameBattle use the owner headers (Terrain.h, MiniGame.h, LUT_Trig.h, clGameMain.h, ItemTables.h, TextRenderer_Draw.h) instead of their own declarations. clCGameMR and RivalRun keep theirs (including MiniGame.h there changes the Update code). No symbol names changed. Port-patched files touched: clFlowItem.cpp, clGameBattle.cpp (declaration lines only).
 
 - 2026-12-23 lane 1: 14 more units (BiribiriLand, CoinSystem, FlowDispatcher, PcbConn, ResourceTable_GetFlagsByte, ResultFx, ReverseChallenge, SpriteHandle, clCGameKP, clCGameMR, clDNStartDino, clEnemyRunInterface, clGame, clSpriteViewer) include the small owner headers (CreditMgr.h, BootDispatcher.h, RaceContext.h, ClRomTable_PurgeAll.h, texPalette.h, clItemBoxManager.h, ResourceTable_GetFlagsByte.h, clEnemyParam.h, TCPConn.h, LakituStart.h, Backup.h and others) instead of identical hand-written declarations. No symbol names changed. Port-patched files touched: FlowDispatcher.cpp, SpriteHandle.cpp, clGame.c (declaration lines only).
+
+- 2026-12-23 lane 1: include/game/TextRenderer_Draw.h takes the definition's types (TexMgr_ApplyAlign / SetAlign / SetPos / SetScale / SetTextureW take `struct TextManager *`, TexMgr_Apply takes `void *`). FlowPanel, ItemViewer, KartAlertPanel, clCpop, clMnPopup and clMnYesNoWindow use it instead of their own declarations. No symbol names changed.
+
+- 2026-12-23 lane 1: g_drawManager and g_screenEffect are `struct clDrawManager *` / `struct clScreenEffect *` (their classes, include/game/types/clDrawManager.h and clScreenEffect.h) in the C units and BtMode_RenderFrame.cpp that declared them `void *`; TornadoEffect.c defines g_drawManager with that type. No symbol names changed. Port-patched file touched: DrawEffectKartFx.c (two declaration lines).
+- 2026-12-23 lane 2: `Sci2Card_AllocAndOpenSci2` -> `Sci2Card::AllocAndOpenSci2()` (symbol `AllocAndOpenSci2__8Sci2CardFv`, declared in include/game/types/Sci2Card.h); `KeyLabel_MakeResCtrl` (clFlowCard.cpp, an `extern "C" inline`) -> `KeyLabel::MakeResCtrl() const` (weak symbol `MakeResCtrl__8KeyLabelCFv`). Neither file is port-patched.
+- 2026-12-23 lane 2: `KartDriver_DetachModel` (a static inline in KartItem.cpp, no symbol) -> inline `KartDriver::DetachModel()`, declared in include/game/types/KartDriver.h.

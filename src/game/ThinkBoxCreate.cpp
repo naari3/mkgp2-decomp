@@ -10,6 +10,7 @@
  * (GrandPrix 0x30, the others 0x14).
  */
 #include "game/types/clCarObject.h"
+#include "game/GameIds.h"
 #include "game/KartItem.h"
 class clEnemyThinkBoxInterface {
 public:
@@ -119,9 +120,9 @@ break;
 inline clEnemyThinkBoxVSsvr::clEnemyThinkBoxVSsvr() { AIItemSlot_ResetAll(); }
 inline clEnemyThinkBoxVScli::clEnemyThinkBoxVScli() { AIItemSlot_ResetAll(); }
 extern "C"clEnemyThinkBoxInterface *ThinkBox_Create() {
-if (g_gameMode == 0) return new clEnemyThinkBoxGrandPrix;
+if (g_gameMode == GAMEMODE_GP) return new clEnemyThinkBoxGrandPrix;
 if (g_isCommHost) {
-if (g_gameMode == 2) return new clEnemyThinkBoxVSsvr;
+if (g_gameMode == GAMEMODE_VS) return new clEnemyThinkBoxVSsvr;
 return new clEnemyThinkBoxGrandPrix;
 }
 return new clEnemyThinkBoxVScli;
@@ -223,7 +224,7 @@ AIKart *ctrl = new AIKart(character, i, flag, i);
 Read_U32[i] = ctrl;
 g_aiPairRecords[i].kartId = AI_GetPathId(ctrl);
 g_aiPairRecords[i].driver = KartController_GetRenderObj(ctrl);
-if (g_gameMode == 0) {
+if (g_gameMode == GAMEMODE_GP) {
 KartTuningEntry *tuning = GetSlotTuning(i);
 if (tuning->avoidMode == 1) AI_SetAvoidance(ctrl, 0);
 else AI_SetAvoidance(ctrl, 1);
@@ -240,7 +241,7 @@ AISystem::AISystem(PathManager *path, clObjCollChecker *coll, int flag) {
 g_pseudoRandomCounter = 0;
 g_pathSystem = path;
 for (int i = 0; i < 8; ++i) ResetRecord(&g_aiPairRecords[i]);
-if (g_gameMode != 1) {
+if (g_gameMode != GAMEMODE_TA) {
 g_aiCollisionMgr = coll;
 GetEnemyParam();
 clEnemyParam4Player_Get();
@@ -400,7 +401,7 @@ static inline clEnemyThinkBoxInterface *GetThinkBox(AISystem *self) {
 return self->box.p;
 }
 void RankingMgr_UpdatePositions(AISystem *self) {
-if (g_gameMode == 1) return;
+if (g_gameMode == GAMEMODE_TA) return;
 if (IsRaceStarted()) {
 clEnemyThinkBoxInterface *box = GetThinkBox(self);
 box->car = FindLast();
@@ -421,7 +422,7 @@ extern void PathFollower_Render(void *pf, int arg);
 extern void AI_Render(void *kart, int arg);
 void AISystem_RenderAll(void *self, int arg) {
 int i;
-if (g_gameMode != 1) {
+if (g_gameMode != GAMEMODE_TA) {
 for (i = 0; i < 8; i++) {
 if (Read_U32[i] != 0) {
 AI_Render(Read_U32[i], arg);
@@ -443,7 +444,7 @@ float PseudoRandom_Next(void)
 {
 float tbl[16] = {0.625f, 0.25f, 1.0f, 0.0625f, 0.125f, 0.75f, 0.4375f, 0.9375f,
 0.375f, 0.6875f, 0.1875f, 0.875f, 0.5625f, 0.8125f, 0.3125f, 0.5f};
-if (g_gameMode == 2) {
+if (g_gameMode == GAMEMODE_VS) {
 return SyncSlot_GetRecv()->randomSeed / 255.0f;
 }
 return tbl[g_pseudoRandomCounter++ % 16];
@@ -451,7 +452,7 @@ return tbl[g_pseudoRandomCounter++ % 16];
 int PseudoRandom_NextIndex(void)
 {
 int tbl[16] = {13, 7, 8, 9, 10, 12, 2, 1, 3, 14, 11, 4, 6, 0, 15, 5};
-if (g_gameMode == 2) {
+if (g_gameMode == GAMEMODE_VS) {
 return SyncSlot_GetRecv()->randomSeed % 16;
 }
 return tbl[g_pseudoRandomCounter++ % 16];

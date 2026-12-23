@@ -13,6 +13,7 @@
  */
 #define FLOWSCENE_NO_TASKMANAGER /* clMnTaskManager below */
 #include "game/FlowScene.h"
+#include "game/TextRenderer_Draw.h"
 #include "game/types/clMnTaskInterface.h"
 #include "game/types/clYTaskManager.h"
 #include "game/types/MsgPopupState.h"
@@ -42,8 +43,6 @@ const char *MsgPopup_GetText(int msg, int line);
 int MsgPopup_GetBadge(int msg);
 #include "game/types/tween_set_order.h"
 #include "game/clFloatCntScheduler.h"
-void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 #include "game/Debug.h"
 class clMnTaskManager;
 extern "C" {

@@ -395,6 +395,10 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
      * gives them distinct registers across the optional rival adjustment. */
     float heading, distance;
     float oldTurn, savedStep;
+    /* fakematch: reads its vector initialisers at offsets into the TU's
+     * hand-ordered .rodata block instead of naming the objects there.
+     * natural: aggregate-initialised local vectors, their constants placed by the compiler
+     * (docs/matching_rules.md section 5, "Pooled base registers"). */
     const char *constants=clEnemyRunInterface_rodata_803BD920;
     if (self->cooldown>0) --self->cooldown;
     if (!self->active) return;
@@ -773,6 +777,10 @@ struct RivalProbeOffset {
         : x(distance * cosine), z(distance * sine) {}
 };
 extern "C" float AI_CalcRivalAvoidance(clEnemyRunInterface *self) {
+    /* fakematch: reads its vector initialisers at offsets into the TU's
+     * hand-ordered .rodata block instead of naming the objects there.
+     * natural: aggregate-initialised local vectors, their constants placed by the compiler
+     * (docs/matching_rules.md section 5, "Pooled base registers"). */
     const char *constants=clEnemyRunInterface_rodata_803BD920;
     PathEntry *entry=PathManager_GetEntrySubStruct(g_pathSystem,self->pathId);
     if(!entry || entry->node<0) return 0.0f;
@@ -1442,6 +1450,10 @@ static inline unsigned char HasCollisionFlag(unsigned long long flags, unsigned 
 extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
 {
     self->collidedKart = 0;
+    /* fakematch: reads its vector initialisers and a float at offsets into the TU's
+     * hand-ordered .rodata block instead of naming the objects there.
+     * natural: aggregate-initialised local vectors, their constants placed by the compiler and a named float
+     * (docs/matching_rules.md section 5, "Pooled base registers"). */
     char *strings = clEnemyRunInterface_rodata_803BD920;
     unsigned char hit = 0;
     PhysicsCollisionHit *collision = (PhysicsCollisionHit *)self->collidedObject;

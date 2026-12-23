@@ -10,6 +10,7 @@
  */
 
 #include "game/types/size_t.h"
+#include "game/GameIds.h"
 void *operator new(size_t size);
 void operator delete(void *p) throw();
 
@@ -79,7 +80,7 @@ clENo3D::clENo3D(KartDriver *k, int p) {
     if (resId < 0) {
         enabled = 0;
     }
-    if (g_gameMode != 2) {
+    if (g_gameMode != GAMEMODE_VS) {
         enabled = 0;
     }
 }
@@ -150,7 +151,7 @@ clEName3D::clEName3D(KartDriver *k, int p) {
     } else {
         TexMgr_SetTextureW(tex, wname);
     }
-    if (g_gameMode == 2) {
+    if (g_gameMode == GAMEMODE_VS) {
         big = 1;
     }
     if (big == 1) {

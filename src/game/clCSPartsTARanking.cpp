@@ -18,8 +18,10 @@
 #include "game/types/nsMenuUtil.h"
 typedef nsMenuUtil::clMenuNode PanelItem;
 typedef nsMenuUtil::clSpriteNode PanelIcon;
-#include "game/types/MenuNodeVector.h"
-typedef PtrVector<PanelItem *> EntryVec;
+#include <string.h>
+#include <vector>
+#include <memory>
+typedef std::vector<PanelItem *> EntryVec;
 struct Sprite;
 struct Cursor {
     Cursor();
@@ -30,7 +32,7 @@ struct Cursor {
     char pad6[2];
     int timer;
 };
-typedef ScopedPtr<Cursor> CursorPtr;
+typedef std::auto_ptr<Cursor> CursorPtr;
 struct clCSPartsTARanking;
 typedef clCSPartsTARanking RankPanel;
 #define FADETRACK_EXTERN_CTOR
@@ -146,7 +148,6 @@ TaEntry *TaRecord_GetEntry_Current(int row);
 int Glyph_GetLargeResource(unsigned short part);
 int Glyph_GetNormalResource(unsigned short ch);
 #include "game/RankLog.h"
-void *memcpy(void *dst, const void *src, unsigned long n);
 #include "game/CourseUiTables.h"
 }
 
@@ -323,7 +324,7 @@ extern "C++" void clCSPartsTARanking::Close() {
     e->tracks[0].SetAll(1.0f, 0.0f, 0.1f, 0.0f, 1.0f);
     e = self->vec.at(0x17f);
     e->tracks[0].SetAll(1.0f, 0.0f, 0.1f, 0.0f, 1.0f);
-    Cursor *c = self->cursor.p;
+    Cursor *c = self->cursor.get();
     if (c->on && c->state != 1) {
         c->state = 1;
         c->timer = 0;
@@ -349,7 +350,7 @@ extern "C++" void clCSPartsTARanking::Update() {
                 self->timer = 0.0f;
                 self->state = 2;
                 if (g_reverseRoundFlag == 1) {
-                    Cursor *c = self->cursor.p;
+                    Cursor *c = self->cursor.get();
                     if (c->on != 1 || c->state != 0) {
                         c->on = 1;
                         c->state = 0;
@@ -377,10 +378,10 @@ extern "C++" void clCSPartsTARanking::Update() {
             break;
         }
         self->timer += 1.0f;
-        for (PanelItem **it = self->vec.data; it != self->vec.data + self->vec.size; it++) {
+        for (PanelItem **it = self->vec.begin(); it != self->vec.end(); it++) {
             PanelItem_Tick(*it);
         }
-        Cursor *c = self->cursor.p;
+        Cursor *c = self->cursor.get();
         if (c->on) {
             if (c->timer <= 8) {
                 float a;
@@ -403,7 +404,7 @@ extern "C++" void clCSPartsTARanking::Update() {
 extern "C++" void clCSPartsTARanking::Draw() {
     RankPanel *self = this;
     if (self->state != 0 && self->visible) {
-        for (PanelItem **it = self->vec.data; it != self->vec.data + self->vec.size; it++) {
+        for (PanelItem **it = self->vec.begin(); it != self->vec.end(); it++) {
             DrawItem(*it);
         }
         if (self->cursor->on) {

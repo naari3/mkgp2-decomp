@@ -22,11 +22,7 @@ struct Vec3c {
 };
 #else
 struct Vec3c : Vec3 {
-#ifdef VEC3C_CTOR_OUT_OF_LINE
-    Vec3c(); /* clPlaneHitManager.cpp defines the linked copy */
-#else
     Vec3c() {}
-#endif
     Vec3c(float px, float py, float pz) { x = px; y = py; z = pz; }
     Vec3c(const Vec3 &v) : Vec3(v) {}
     Vec3c(const Vec3c &v) : Vec3(v) {}

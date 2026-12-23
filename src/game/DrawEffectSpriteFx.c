@@ -220,7 +220,7 @@ extern void AnimStatePool_Free(void *anim);
 extern int AnimState_Step(AnimState *anim);
 extern void DrawEffect_NoopUpdate(void);
 extern void *g_courseScene3D;
-extern void *g_drawManager;
+extern struct clDrawManager *g_drawManager;
 extern CameraView g_drawEffectCamera;
 extern int Rand_RangeInt(int lo, int hi);
 /* ---- KartBurstShard_SpawnSet.c ---- */
@@ -409,7 +409,7 @@ typedef struct RibbonTexIds { int id[4]; } RibbonTexIds;
 /* callees */
 extern void Matrix4_PreMultiplyRotZ(float angle, float *dst, float *src);
 /* data */
-extern void *g_drawManager;               /* draw manager instance */
+extern struct clDrawManager *g_drawManager;               /* draw manager instance */
 /* sdata2 literal pool constants */
 extern double sin(double x); /* sin */
 extern void DrawEffect_NoopUpdate(void); /* draw-effect factory descriptor */
@@ -494,7 +494,7 @@ static inline void ScreenToWorld(Vec *out, Vec screen)
 extern void clItemBoxResponder_Rebind(void *responder);
 /* ---- DebrisArrayDraw.c ---- */
 /* Narrow layout from target access and existing DrawForward ABI. */
-extern void *g_drawManager;
+extern struct clDrawManager *g_drawManager;
 void DebrisArray_DrawForward(DebrisArray*);
 unsigned char clItemBoxResponder_TickDebris(DebrisResponder*);
 void clItemBoxResponder_DebrisArray_Dtor(DebrisResponder*,int);

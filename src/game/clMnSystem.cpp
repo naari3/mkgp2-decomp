@@ -30,7 +30,7 @@ clMnSystem::clMnSystem() : task(0), state(0) {
     } else {
         (clMnSetting_GetInstance())->Reset();
         if (clMnSetting_GetInstance()->mode == 0) {
-            g_ccClass = 2;
+            g_ccClass = CCCLASS_150;
         }
         role = g_localPcbRole;
         g_playConfirmed = 1;

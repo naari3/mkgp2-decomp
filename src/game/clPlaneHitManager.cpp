@@ -9,19 +9,18 @@
  * -inline deferred: the definitions are in reverse address order. It owns
  * .rodata 0x80311BA8..0x80311C50, .data 0x803FE0A0..0x803FE0C8 and .sdata
  * 0x806CEF88..0x806CEF98; the compiler emits the class names, RTTI, base
- * list and both vtables. Under -sym on the header functions (FacePtrVec
- * and its helpers, ~teSingleton) follow the file's .text; the constructor
+ * list and both vtables. Under -sym on the header functions (Vec3c(),
+ * the vector's destructor, insert and reserve, ~teSingleton) follow the
+ * file's .text; the constructor
  * leaves its inline callees and cleanup destructors pending, and they are
  * flushed in reverse order of reference (docs/notes/rtti_classes.md).
  */
 #include "game/types/size_t.h"
 #include "game/MathInline.h"
 #include "game/types/SpecialFaceSource.h"
-/* This unit holds the linked copy of Vec3c's empty constructor (0x8007C5DC,
- * after clPlaneHitManager_Create). Written inline it is emitted after
- * SpecialFace_BuildPlaneAndEdges instead, so it is defined out of line
- * below. */
-#define VEC3C_CTOR_OUT_OF_LINE
+/* This unit holds the linked copy of Vec3c's empty constructor (0x8007C5DC):
+ * under -sym on it and the vector's destructor follow the unit's own
+ * functions, ahead of <vector>'s insert and reserve. */
 #include "game/types/Vec3c.h"
 struct SpecialFaceNative {
     SpecialFaceSource source;
@@ -32,27 +31,13 @@ struct SpecialFaceNative {
     SpecialFaceNative(const SpecialFaceSource *);
 };
 extern "C" void SpecialFace_BuildPlaneAndEdges(SpecialFaceNative *, const SpecialFaceSource *);
-#include "game/WarpZoneInsertPrivate.h"
+#include <vector>
 #include "game/singleton.h"
 
 void operator delete(void *) throw();
 
-extern "C" {
-void PtrVec_InsertFill(void *, SpecialFaceNative **, unsigned int, SpecialFaceNative **);
-}
 
-#include "game/FacePtrVec.h"
-
-class clPlaneHitManager;
-#include "game/types/teSingleton.h"
-
-
-class clPlaneHitManager : public teSingleton<clPlaneHitManager> {
-public:
-    FacePtrVec faces;
-    clPlaneHitManager(const FaceSourceGroup *, int);
-    virtual ~clPlaneHitManager();
-};
+#include "game/types/clPlaneHitManager.h"
 
 struct FaceRaySegment {
     Vec3c endpoints[2];
@@ -68,7 +53,6 @@ unsigned char SpecialFaceMesh_Raycast(clPlaneHitManager *, const Vec3f *,
                                     const Vec3f *, Vec3f *, Vec3f *);
 }
 
-Vec3c::Vec3c() {}
 
 extern "C" void clPlaneHitManager_Create(FaceSourceGroup *src, int extra) {
     clPlaneHitManager *mesh = SINGLETON_INSTANCE(teSingleton<clPlaneHitManager>::ms_instance);
@@ -77,7 +61,7 @@ extern "C" void clPlaneHitManager_Create(FaceSourceGroup *src, int extra) {
 
 extern "C" unsigned char SpecialFaceMesh_AddFace(clPlaneHitManager *self, const SpecialFaceSource *src) {
     SpecialFaceNative *face = new SpecialFaceNative(src);
-    PtrVec_InsertFill(&self->faces, self->faces.data + self->faces.count, 1, &face);
+    self->faces.push_back(face);
     return 1;
 }
 
@@ -284,8 +268,8 @@ extern "C" unsigned char SpecialFaceMesh_Raycast(clPlaneHitManager *self,
     bounds.maxZ = maxZ;
     bounds.minX = minX;
     bounds.maxX = maxX;
-    SpecialFaceNative **p = self->faces.data;
-    int count = self->faces.count;
+    SpecialFaceNative **p = self->faces.begin();
+    int count = self->faces.size();
     while (count-- > 0) {
         if (*p && SpecialFace_RaycastSegment(*p, &bounds, &ray, out, normal) == 1) return 1;
         ++p;
@@ -356,7 +340,7 @@ inline SpecialFaceNative::SpecialFaceNative(const SpecialFaceSource *src) {
 }
 
 clPlaneHitManager::clPlaneHitManager(const FaceSourceGroup *src, int extra) {
-    PtrVec_Reserve(&faces, src->count + extra);
+    faces.reserve(src->count + extra);
     int count;
     const unsigned char *data;
     int offset;
@@ -367,22 +351,13 @@ clPlaneHitManager::clPlaneHitManager(const FaceSourceGroup *src, int extra) {
     offset = 0;
     for (; i < count; offset += sizeof(SpecialFaceSource), i++) {
         SpecialFaceNative *face = new SpecialFaceNative((const SpecialFaceSource *)(data + offset));
-        PtrVec_InsertFill(&faces, faces.data + faces.count, 1, &face);
+        faces.push_back(face);
     }
 }
 
-/* opt_strength_reduction off: the target's byte offset into faces.data is
- * the frontend index temp, coloured above the hoisted dtor address. */
-/* fakematch (pragma): opt_strength_reduction off only around this function; the target
- * does not come out without it. natural: the same code without the pragma.
- * Tried 12-23 without the pragma, all 224 bytes with the same 9 lines of
- * register choice left: a named local for the face, an int counter, a
- * while loop, `*(faces.data + i)`, and size/element accessor inlines that
- * return a reference. */
-#pragma opt_strength_reduction off
+/* The counter is a plain int compared with size(). */
 clPlaneHitManager::~clPlaneHitManager() {
-    for (unsigned int i = 0; i < faces.count; i++) {
-        delete faces.data[i];
+    for (int i = 0; i < faces.size(); i++) {
+        delete faces[i];
     }
 }
-#pragma opt_strength_reduction reset

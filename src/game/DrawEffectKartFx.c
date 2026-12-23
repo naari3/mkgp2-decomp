@@ -290,7 +290,7 @@ int Rand_RangeIntMax(int max);
 static inline void VfxSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { VfxSlot_SetPositionFromVec(slot, &pos); }
 
 
-extern void *g_screenEffect;
+extern struct clScreenEffect *g_screenEffect;
 
 #include "game/TransitionEffect.h"
 
@@ -881,7 +881,7 @@ void EffectVfx83_ItemWingBurst_Tick(DrawEffect *);
 
 void EffectVfx55_HornBlastTrio_Tick(DrawEffect *);
 
-extern void *g_drawManager;
+extern struct clDrawManager *g_drawManager;
 
 #include "game/cLNormal3DWrap.h"
 

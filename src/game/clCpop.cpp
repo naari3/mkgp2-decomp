@@ -7,6 +7,7 @@
  */
 #define GAME_FLOWFADERI_CTOR_OUT_OF_LINE
 #include "game/CoinMilestone.h"
+#include "game/TextRenderer_Draw.h"
 #include "game/GameIds.h"
 #include "game/FadeLogo.h"
 #include "game/types/TextManager.h"
@@ -22,8 +23,6 @@
 
 
 extern "C" {
-void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *list, TextManager *t, int layer);
 /* The TextRow part reads its own pool (.sdata2 0x806DAEC0..0x806DAED8,
  * padded to 8, with its own 0.0 and 1.0): it looks like a unit of its own,
  * so its constants stay in autodata while the rest of the file pools its

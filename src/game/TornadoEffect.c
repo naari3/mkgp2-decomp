@@ -89,7 +89,7 @@ extern void Object_GetJObjPositionVec(void *obj, Vec *out);
 extern void clDrawMan_AddSorted(void *mgr, void (*fn)(), void *obj,
                                 float x, float y, float z, float bias);
 extern unsigned int TornadoEffect_bss_806D10A8;
-extern void *g_drawManager;
+extern struct clDrawManager *g_drawManager;
 extern void DrawEffect_SetDrawSpecialEffect(void *fx, int on);
 extern void DrawEffect_SetAverageTireStrength(void *fx, float l, float r);
 extern void DrawEffect_SetPendingTireStrength(void *fx, float v);
@@ -1161,5 +1161,5 @@ extern "C" void TornadoEffect_InitDetails(TornadoEffect *self, KartDriver *arg, 
 
 /* .sbss 0x806D10A8..0x806D10B0, last definition first (C unit). The draw
  * manager pointer stands in this file's data, 4 bytes behind the counter. */
-void *g_drawManager;
+struct clDrawManager *g_drawManager;
 unsigned int TornadoEffect_bss_806D10A8;

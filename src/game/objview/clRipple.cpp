@@ -13,6 +13,7 @@
  * list and vtable.
  */
 #include "game/miyazakishare/DListUtil.h"
+#include "game/GameIds.h"
 #include "game/types/clMapEffectParts.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/gx_data.h"
@@ -231,14 +232,14 @@ clRipple::clRipple() {
     model=0; head=0; phase=0.0f;
     name=0; pairs=0; count=0;
     switch (g_cupId) {
-    case 1:
+    case CUP_MR:
         switch (g_courseVariantIdx) {
         case 0: name=sDayModel; pairs=sDayPairs; count=3; break;
         case 1: name=sTwilightModel; pairs=sTwilightPairs; count=3; break;
         case 2: name=sNightModel; pairs=sNightPairs; count=3; break;
         }
         break;
-    case 9: name=sDayModel; pairs=sDayPairs; count=3; break;
+    case CUP_MR_CHALLENGE: name=sDayModel; pairs=sDayPairs; count=3; break;
     }
     if (!name || !pairs) return;
     MObjDefaultClass_Override();

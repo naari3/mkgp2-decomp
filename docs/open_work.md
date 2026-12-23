@@ -270,6 +270,57 @@ initializer the original does not have. g_itemBoxManager is the
 teSingleton<clItemBoxManager> instance (left with the template);
 DisplayContext.c does not use g_displayContext.
 
+## Card units: pool order and the PlayerData file (lane 2, 12-23)
+
+Tried on 12-23 evening; none landed. No stand-in functions or pragmas were
+used to force an order.
+
+- **PlayerData is one file.** PlayerData_FromLegacyCard.cpp (0x801D4118),
+  PlayerDataCard.cpp, PlayerData_AllCupsCleared3rd.c and PlayerData.cpp
+  have no data of their own except PlayerData.cpp, whose .rodata,
+  .data and the .sdata2 run 0x806DA080..0x806DA120 cover all four; the run
+  holds PlayerData's eight names first and PlayerDataCard's field names
+  (VERSION .. MISS-GP, "MKA", "%c", "\n") after them, the reverse of
+  their text order, which only one file explains. The merge waits on
+  AllCupsCleared3rd: under GC/2.6 the plain loop gives `lbz 442..449(r3)`;
+  the target (GC/1.2.5n) keeps `lbz 443(r3); addi r3,r3,1`. About 30 forms
+  were tried under GC/2.6 (C and C++, -inline deferred, every single
+  opt_* pragma off, -O3/-O2/size, index types, pointer walks, while/do,
+  the CupRank inline): the best is the plain loop, 9 instructions off.
+  The four units also differ in flags (-Cpp_exceptions, -rostr,
+  -inline deferred,noauto, -use_lmw_stmw), which a merged file has to
+  settle with the original's pragmas.
+- **PlayerDataCard's .sdata2 strings**: they are this pool's tail, so they
+  come with the merge above; as their own unit the order cannot match.
+- **clMnCardT01 (.sdata2 0x806DA7E4..0x806DA830)**: with the labels as
+  literals (-inline deferred, so functions are generated last-defined
+  first) the constructor's six prompt positions land at the end, in the
+  order 814 818 7EC 7E8 810 7E4. The target puts 7E4 7E8 7EC first and
+  810 814 818 just before the function at line 158's 81C, as if the two
+  halves of the prompt setup were two functions defined late in the file
+  (an inline of the prompt class?). Not found.
+- **CardPrintFlow (.sdata2 0x806DBF80..)**: the run starts with the eight
+  name-key page pointers (`g_nameKeys*Ptr`, const pointers with
+  initialisers in autodata sdata2_806DBF80.c), which own_pool does not
+  handle. Defined in the file they land first, but then 1.0 still comes
+  before DrawError's 640/480/320/240 (docs/thread_tips.md, "CardPrintFlow.cpp
+  (not landed)"). The run sits in link order right after clRnkDisp and
+  before CardSetupFlowDraw, which has no .sdata2 and defines the kana rows
+  the pointers point to: one more sign that CardSetupFlowDraw and
+  CardPrintFlow are one file (thread_tips, "CardSetupFlowDraw (+
+  CardPrintFlow)"); CardSetupFlowDraw reads no float, so the 1.0 is not
+  explained by the merge alone.
+- **CardCreditFlow**: the compiled pool is 0x58 bytes against a 0x2C run;
+  the extra literals come from inlines whose copies the linker drops.
+- **CardTaskManager_RenderOverlay strings**: "Device Check" and
+  "MK2100-1-NA-MPR0-A36" stand before the nsWakeup checkers' debug
+  strings, but MWCC emits literals after every named .rodata object, so
+  they become literals only if the checkers' strings do too. All of those
+  are used only by the nsWakeup headers this unit includes, but two of the
+  objects (`..._rodata_80312E40`, `..._rodata_80312E9C`) hold three
+  strings each that no code reads (dropped code), so they stay data, and
+  with them the two strings in front.
+
 ## Local structs that copy a shared type (lane 2, 12-23)
 
 `python3 -I tools/partial_views.py --md` lists structs defined inside a .c/.cpp whose

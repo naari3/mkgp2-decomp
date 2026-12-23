@@ -944,6 +944,10 @@ float LookupCos(float a) {
 }
 
 void DList_SetupVtxLayout(VtxDesc *verts) {
+    /* fakematch: reads its debug format strings at offsets into the TU's
+     * hand-ordered .rodata block instead of naming the objects there.
+     * natural: string literals
+     * (docs/matching_rules.md section 5, "Pooled base registers"). */
     const char *messages = DListUtil_rodata_80376F60;
     int i;
     g_dlistVtxSize = 0;
@@ -1354,6 +1358,10 @@ advance:
 #pragma push
 #pragma use_lmw_stmw on
 int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, BoundsVec *lo, BoundsVec *hi) {
+    /* fakematch: reads its zero vector at offsets into the TU's
+     * hand-ordered .rodata block instead of naming the objects there.
+     * natural: aggregate-initialised local vectors, their constants placed by the compiler
+     * (docs/matching_rules.md section 5, "Pooled base registers"). */
     const char *messages=DListUtil_rodata_80376F60;
     BoundsVec v;
     HSD_PObj *pobj;
@@ -1393,6 +1401,10 @@ int DObj_ExtendBounds(HSD_JObj *j, HSD_DObj *d, BoundsVec *lo, BoundsVec *hi) {
 #pragma push
 #pragma use_lmw_stmw on
 int DObj_GetBoundingSphere(HSD_JObj *j, HSD_DObj *d, BoundsVec *out, float *radius) {
+    /* fakematch: reads its zero vector initialisers at offsets into the TU's
+     * hand-ordered .rodata block instead of naming the objects there.
+     * natural: aggregate-initialised local vectors, their constants placed by the compiler
+     * (docs/matching_rules.md section 5, "Pooled base registers"). */
     const char *messages=DListUtil_rodata_80376F60;
     BoundsVec v=*(const BoundsVec *)(messages+0x0c);
     BoundsVec lo=*(const BoundsVec *)(messages+0x18);

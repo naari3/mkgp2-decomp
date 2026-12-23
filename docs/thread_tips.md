@@ -6192,6 +6192,42 @@ the same unit). Each same-unit hit was tried as a call to the real function.
   `int offset = 4; ... if (!reverse) offset = 0;`), clFlowCourse::Update
   (over a thousand lines move without its pragma).
 
+## SteerPtr was MSL's auto_ptr (12-23)
+
+The stand-in template in game/SteerPtr.h (`p`, a destructor that deletes,
+`get`, `reset`) is `std::auto_ptr` from `<memory>`: with the real template
+clEnemyHitPosture.cpp gives the same eleven 0x90-byte destructors in the
+same place of .text (under -sym on they belong to `<memory>`'s section,
+between this file's and `<deque>`'s functions, as the stand-in header's
+did). Every unit that parses SteerMgr.h has to be an MSL unit;
+ThinkBoxCreate.cpp became one with no other change.
+
+The time attack ranking panel was the same case: MenuNodeVector.h's
+PtrVector, ScopedPtr and exception classes are `std::vector<T *>` (the
+`__vector_pod<unsigned long>` specialisation: `at` 0xD0 bytes, `insert` 0x478),
+`std::auto_ptr` and `<stdexcept>`. With the real headers
+clCSPartsTARanking.cpp emits the same four out-of-line functions after its
+own (~auto_ptr 0x98, ~vector 0x64, at, ~out_of_range 0x90); the other weak
+copies (insert, ~length_error, the string's reference count) are dropped at
+link time as in clCSSceneAccoladeTA.cpp, whose key list was the model for
+the renames. A unit that declared `memcpy` itself has to include
+`<string.h>` instead once it is an MSL unit (the port has no `<cstring>` or
+`<stdexcept>` shim, and `<vector>` brings the exception classes anyway).
+
+clPlaneHitManager.cpp holds the linked copies of the vector's `insert`
+(0x478 bytes) and `reserve` (0x198), until now hand-written in
+game/FacePtrVec.h as PtrVec_InsertFill and PtrVec_Reserve. With
+`std::vector<SpecialFaceNative *>` the real templates give both, and two
+devices fall away: the destructor's `opt_strength_reduction off` (the loop
+is `for (int i = 0; i < faces.size(); i++) delete faces[i];`, an int counter
+against size(); with `unsigned int` two registers swap) and Vec3c's
+out-of-line constructor. Under -sym on the unit's own section is followed by
+one that holds the inline Vec3c() and the vector's implicit destructor, then
+`<vector>`'s section (insert, reserve), then teSingleton.h's: the target's
+order 0x8007C5DC, C5E0, C644, CABC, CC54. When a hand-written container
+helper has the size of an MSL member (0x478, 0x198, 0xD0 for `at`), try the
+real header first.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
@@ -7773,6 +7809,14 @@ whose name is already at its address: a .sdata2 literal can change size.
   against its own RTTI objects, and including types/clMnTimeSprTask.h there
   moves its data (the class header's RTTI strings).
 - KartDriver_GetJObjRootIfReady: the enemy AI calls it on `void *` drivers.
+- KartDriver_SetTiresVisible/SetLeftTireStage/SetRightTireStage
+  (ItemEffectBus.c), SetUniformScale_4Wheels (TornadoEffect.c),
+  GetJointMatrix4x3 (SpriteSlot.c), clRom_Release (Scene3D.c): a caller is
+  a C unit.
+- CardBuy_RWError (clFlowCard.cpp): as an inline member of CardBuy the
+  unit's code changes; it stays a static inline.
+- PlayerData_IsCurrentCupStageCleared: the PC port's patches call it by
+  that name.
 - clCSSceneAttract: `delete drivers[i]` is 4 bytes shorter than the
   KartDriver_Dtor call, so the calls stay.
 - CollisionObject_SetBox/SetPosAndBounds: the callers pass three different
@@ -7800,3 +7844,34 @@ whose name is already at its address: a .sdata2 literal can change size.
 - A unit whose static initializer is `__sinit_<name>_c` in the target was a .c file compiled as C++: keep the .c name and add `-lang=c++` (Sci2Card_BuildRetryReceiptLine.c, clGame.c, like clFlowKart_Init.c); a .cpp rename gives `__sinit_<name>_cpp`.
 - Stay C: Item_MameBlock and DListUtil.
 - Turning `X_Foo(T *self)` into `T::Foo()` by deleting `self->`: watch for locals that shadow a member (SharedRef::Update has `float t = Clamp(self->t / 10.0f)` blocks; those reads must stay `this->t`). They pass a `Vec` by value (or copy one), and C++ copies the trivially copyable struct with `lwz`/`stw` where the original has `lfs`/`stfs` (Item_Tick_MameBlock's FindNearestDriverWithinConeAndRadius call).
+
+## Own declarations left beside an owner header, and why (lane 1, 12-23)
+
+Most units now include the owner header (include/game/<Unit>.h) of the
+functions they call, with the header's types taken from the definition.
+The units below keep a hand-written declaration on purpose; switching them
+changes main.dol or does not compile:
+
+- `g_raceCamera`: clGame.h says `void *`; clCGameMR's constructor allocates
+  different registers when it is `clShadow *` (car.cpp, RaceScene_RenderPass
+  and TaModeInitPrivate.h keep `clShadow *`).
+- `SpriteHandle_SetCornerAlpha` / `SetActiveFlag`: the definition takes
+  `unsigned char`; SpritePairOwner.h, KartAlertPanel, ResultFx and clFlowItem
+  pass `int` and their call code depends on it. Units that hold handles as
+  pointers (CoinChallenge, ItemBanner) or `unsigned int` (Tachometer .inc
+  files) keep theirs too.
+- `SoundMgr_PlaySE_Positional` is defined by value; callers that pass `&pos`
+  without a copy (EggItem, ShellItem, TaruItem, MukadeItem, PowItem,
+  TornadoItem/TornadoFlight) keep a pointer declaration.
+- `ItemObject_GetGroundTypeAt` and `SpriteSlot_SetTransform`: the headers take
+  pointers (the definitions'); units that pass by value use a
+  `static inline *_ByValue` wrapper, except where the wrapper moves a float
+  load (BombItem, GabyouItem*, PowItem, ... keep their own declarations).
+- MathLib.h: PowItem, GabyouTriple, HandOverItem (float-order and by-value
+  differences) and clEnemyRunInterface (its own `PhysicsPlainVec`, a C++
+  type with a `set` method).
+- Including MiniGame.h in clCGameMR/RivalRun, TornadoEffect.h or
+  ItemTracker.h in car.cpp/KartItem.cpp changes code; they keep theirs.
+
+To retry one: `rmlocal`-style removal of the declaration, a clean build
+(`rm -rf build/GNLJ82/src`), and `python3 -I tools/host_check.py`.

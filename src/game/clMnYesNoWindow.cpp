@@ -4,6 +4,7 @@
 /* Its tables leave Finish/Update/Draw pure (null slots). */
 #define CLYTASK_EMIT_VTABLES
 #include "game/types/clMnYesNo.h"
+#include "game/TextRenderer_Draw.h"
 /* The window's default position and the two button offset pairs: named
  * objects, the head of the .sdata2 pool (0x806DAAF8..0x806DAB10). */
 const YesNoPos lbl_806DAAF8 = { 314.0f, 242.0f };
@@ -74,9 +75,6 @@ static inline void SpawnSpark(FlowSceneList *l, int id, int layer, float x, floa
 
 extern "C" {
 #include "game/clFloatCntScheduler.h"
-void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *a, TextManager *tm, int layer);
-void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 extern const float lbl_806DAB00[2];
 extern const float lbl_806DAB08[2];
 extern const float kNoLabelOffsetX[3];

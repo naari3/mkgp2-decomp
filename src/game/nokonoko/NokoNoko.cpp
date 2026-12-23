@@ -539,20 +539,18 @@ void NokoNoko_Render(void) {
 
 void NokoNoko_StopAllAlive(void) {
     NokoNoko *p;
-    float fVar1;
 
     if (g_nokonokoEnable == 0) {
         return;
     }
     p = g_nokonokoHead;
-    fVar1 = 0.0f;
     for (; p != 0; p = p->next) {
         if (p->state < 4) {
             p->state = 0;
             p->model = 0;
             p->timer = -1;
-            p->speed = fVar1;
-            p->radius = fVar1;
+            p->speed = 0.0f;
+            p->radius = 0.0f;
         }
     }
 }
