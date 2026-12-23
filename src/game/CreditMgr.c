@@ -8,12 +8,6 @@ C_REGION_BEGIN
 #include "game/types/CoinCounters.h"
 
 
-typedef struct CoinStatus {
-    int credits; /* 0x00 */
-    int coins; /* 0x04 */
-    unsigned int coinsPerCredit; /* 0x08 */
-    unsigned char pad0C[0x34];
-} CoinStatus;
 
 #include "triforce/coin_config.h"
 
@@ -28,7 +22,7 @@ unsigned int AmCoin_GetCreditString(int ch);
 int AmCoin_StartGame(int ch, int kind);
 unsigned int AmCoin_CanStart(int ch, int alt);
 void AmCoin_GetStats(CoinCounters *out);
-void AmCoin_GetSlots(CoinStatus *out);
+void AmCoin_GetSlots(CoinSlot *out);
 void AmCoin_GetConfig(CoinConfig *out);
 void PlayStats_IncCoinInserted(void);
 void PlayStats_IncServiceCredit(void);
@@ -97,20 +91,20 @@ static int BannerPlayState(int alt) {
 /* Same body as CreditMgr_GetCoinCount(0) below. */
 static int BannerCoinCount(void) {
     CoinConfig cfg;
-    CoinStatus st;
+    CoinSlot st[4];
     unsigned int ok;
     int n;
 
     ok = AmCoin_GetCreditString(0);
-    AmCoin_GetSlots(&st);
+    AmCoin_GetSlots(st);
     if (ok == 0) {
         return 99;
     }
     AmCoin_GetConfig(&cfg);
     if (cfg.coinMul[0] > 1) {
-        n = st.credits;
+        n = st[0].credit;
     } else {
-        n = st.coins + st.credits * st.coinsPerCredit;
+        n = st[0].coin + st[0].credit * st[0].perCredit;
     }
     if (n > 99) {
         n = 99;
@@ -352,14 +346,14 @@ int CreditMgr_SetActiveSlot(int slot) {
 
 int CreditMgr_GetCreditCount(int slot) {
     CoinConfig cfg;
-    CoinStatus st;
+    CoinSlot st[4];
     unsigned int ok;
     int n;
     int count;
     int r;
 
     ok = AmCoin_GetCreditString(0);
-    AmCoin_GetSlots(&st);
+    AmCoin_GetSlots(st);
     if (ok == 0) {
         return -1;
     }
@@ -377,23 +371,23 @@ int CreditMgr_GetCreditCount(int slot) {
         slot = g_creditActiveSlot;
     }
     g_creditQueriedSlot = slot;
-    if ((unsigned int)st.credits >= cfg.startCost[slot]) {
+    if ((unsigned int)st[0].credit >= cfg.startCost[slot]) {
         return 0;
     }
-    n = st.credits;
+    n = st[0].credit;
     count = 0;
     while (n < cfg.startCost[slot]) {
         n += cfg.coinMul[0];
         count++;
     }
-    if (st.coinsPerCredit == 1) {
+    if (st[0].perCredit == 1) {
         if (fmod(count, cfg.coinsPerCredit) == 0.0) {
             r = count / cfg.coinsPerCredit;
         } else {
             r = count / cfg.coinsPerCredit + 1;
         }
     } else {
-        r = st.coinsPerCredit * count - st.coins;
+        r = st[0].perCredit * count - st[0].coin;
     }
     if (r > 99) {
         r = 99;
@@ -403,12 +397,12 @@ int CreditMgr_GetCreditCount(int slot) {
 
 int CreditMgr_GetCoinsPerCredit(int slot) {
     CoinConfig cfg;
-    CoinStatus st;
+    CoinSlot st[4];
     unsigned int ok;
     int n;
 
     ok = AmCoin_GetCreditString(0);
-    AmCoin_GetSlots(&st);
+    AmCoin_GetSlots(st);
     if (ok == 0) {
         return -1;
     }
@@ -429,7 +423,7 @@ int CreditMgr_GetCoinsPerCredit(int slot) {
     if (cfg.coinMul[0] > 1) {
         n = cfg.startCost[slot];
     } else {
-        n = st.coinsPerCredit * cfg.startCost[slot];
+        n = st[0].perCredit * cfg.startCost[slot];
     }
     if (n > 99) {
         n = 99;
@@ -439,20 +433,20 @@ int CreditMgr_GetCoinsPerCredit(int slot) {
 
 int CreditMgr_GetCoinCount(unsigned char noClamp) {
     CoinConfig cfg;
-    CoinStatus st;
+    CoinSlot st[4];
     unsigned int ok;
     int n;
 
     ok = AmCoin_GetCreditString(0);
-    AmCoin_GetSlots(&st);
+    AmCoin_GetSlots(st);
     if (ok == 0) {
         return 99;
     }
     AmCoin_GetConfig(&cfg);
     if (cfg.coinMul[0] > 1) {
-        n = st.credits;
+        n = st[0].credit;
     } else {
-        n = st.coins + st.credits * st.coinsPerCredit;
+        n = st[0].coin + st[0].credit * st[0].perCredit;
     }
     if (!noClamp && n > 99) {
         n = 99;
