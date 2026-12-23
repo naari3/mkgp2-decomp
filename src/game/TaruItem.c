@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemObjectManager.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
@@ -434,7 +435,6 @@ extern void ItemHit_Dispatch(ItemObject *, int, int, void *);
 extern void Vec3_AddNormalizedXZ(ItemObject *, Vec *, Vec *);
 extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *);
-extern void SpriteSlot_Container_Free(ItemObject *);
 extern char g_taruJointName[], g_taruShardJointName[];
 void TaruItem_Dispatch_25(ItemObject *item)
 {

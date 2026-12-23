@@ -16,6 +16,7 @@
  * update reads the karts and item roulettes through CarObject and
  * ItemSelectView layouts. */
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/ItemObjectManager.h"
 #include "game/types/clCarObject.h"
 #include "game/voice/RaceVoice.h"
 #include "game/clsound/ClSound.h"
@@ -187,7 +188,6 @@ void* GetCourseDataPtr();
 HSD_LObj *HSD_LObjLoadDesc(void *);
 #include "game/BootDispatcher.h"
 void SoundChannels_ClearAll();
-void ItemObjectManager_Init();
 void CourseObjectManager_Init();
 void* GetRaceContextPtr();
 #include "game/RaceContext.h"
@@ -508,7 +508,6 @@ extern HSD_LObj *g_vsShadowLight;
 
 void ItemShowcase_dtor(void *, int);
 
-void ItemObjectManager_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 #include "game/ClRomTable_PurgeAll.h"
 void Tachometer_Destroy();
@@ -706,7 +705,6 @@ void Jyugemu_ReverseFlag_Tick(void *flag);
 int Race_CompareKartProgress(void *path, int a, int b);
 void CObj_GetEyePosition(void *scene, VsVec *v);
 void CObj_GetInterest(void *scene, VsVec *v);
-void ItemObjectManager_Update(void);
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(VsVec a, VsVec b);
 #else

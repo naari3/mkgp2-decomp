@@ -4,6 +4,7 @@
  */
 
 #include "game/types/size_t.h"
+#include "game/clNormal3D.h"
 #include "game/types/HSD_JObj.h"
 
 #include "game/types/RenderTargetHolder.h"
@@ -41,24 +42,12 @@ extern void HSD_LObjAddCurrent(void *rt);
 extern void HSD_LObjRemoveAll(void *rt);
 extern void *HSD_LObjLoadDesc(void *desc);
 #include "game/MemoryManager_Alloc.h"
-extern void Object_SetColorAlphaOnly(void *obj, float a, int);
-extern void Object_SetColorRGBA(void *obj, int, float r, float g, float b, float a);
-extern void Object_SetJObjRotationY(void *obj, float r);
-extern void Object_SetJObjRotationX(void *obj, float r);
-extern void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
 #include "game/OrthoCam.h"
-extern void Object_RenderJObjTree(void *obj, int flags);
 extern void __assert(char *file, int line, char *expr);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
-extern void Object_DriveAnimMatrix(void *obj);
-extern void clNormal3D_SetAnimLoop(void *obj, float frame, void *anim, float a, float b, float c);
-extern void *Archive_GetRootJObj(void *obj);
-extern void ObjectTree_BlendOrCopy_Timed(void *obj, void *a, void *b, float t, int);
-extern void clNormal3D_Exec(void *obj);
 #include "game/clGame.h"
 extern void HSD_JObjClearFlags(HSD_JObj *jobj, int flags);
 extern void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);
-extern void Object_DtorWithGXSync(void *obj, int flag);
 
 void PreviewLight_Deactivate(RenderTargetHolder *h) {
     if (h->active) {

@@ -1,4 +1,6 @@
 #include "game/types/c_region.h"
+#include "game/ItemObjectManager.h"
+#include "game/clNormal3D.h"
 C_REGION_BEGIN
 /* Classes with constructors: declared as C++. */
 
@@ -150,7 +152,6 @@ void CelebPop17_Update(CelebPopFx *e);
 static inline void VfxSlot_SetPositionFromVec_ByValue__CelebPop17Update(void*a0, Vec a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
 #endif
 /* ---- CharaPop12_SpawnAll.c ---- */
-extern ItemObject *ItemObject_AllocFromPool(void (*update)(ItemObject *));
 #ifdef __MWERKS__
 extern void CharaPop12_Update();
 #else
@@ -162,7 +163,6 @@ void CharaPop12_Update(ItemObject *self);
 #else
 static inline void SpriteSlot_SetTransform_ByValue__CharaPop12_Update(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, (float *)&pos, (float *)&rot, scale); }
 #endif
-extern void SpriteSlot_Container_Free(ItemObject *self);
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec *);
 /* The callee takes the struct by value here: block-scope prototype. */
 #ifdef __MWERKS__
@@ -268,9 +268,6 @@ extern void Matrix4_PreMultiplyRotY(float angle, float dst[4][4], float src[4][4
 #else
 static inline void Mtx44_Translate_ByValue__CarrotItemEffect_Render(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
 #endif
-extern void Object_BindMatrixSource(void *obj, float m[3][4], int flag);
-extern void Object_DriveAnimMatrix(void *obj);
-extern void Object_RenderJObjTree(void *obj, int flags);
 #include "game/FaceEffect.h"
 extern unsigned char Resource_LoadTexUV(int id, float uv[2][2], int flags);
 /* The callee takes the struct by value here: block-scope prototype. */

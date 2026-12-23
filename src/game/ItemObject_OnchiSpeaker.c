@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemObjectManager.h"
 #include "game/Item.h"
 #include "game/GameIds.h"
 #include "game/types/DrawEffect.h"
@@ -490,7 +491,6 @@ extern void DrawEffect_KartImpactRing_AdvanceByVfxDelta(void *, Vec *, float, fl
 static inline void DrawEffect_KartImpactRing_AdvanceByVfxDelta_ByValue(void *a0, Vec a1, float a2, float a3) { DrawEffect_KartImpactRing_AdvanceByVfxDelta(a0, &a1, a2, a3); }
 #define DrawEffect_KartImpactRing_AdvanceByVfxDelta DrawEffect_KartImpactRing_AdvanceByVfxDelta_ByValue
 #endif
-extern void SpriteSlot_Container_Free(ItemObject *);
 extern void SpriteSlot_InitNonLoop(void *, int);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(void *, Vec, Vec, float);

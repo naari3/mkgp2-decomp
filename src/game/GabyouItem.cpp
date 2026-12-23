@@ -5,6 +5,7 @@
  * the scale expression so it remains a temporary across the magnitude call.
  */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/types/DrawEffect.h"
@@ -48,7 +49,6 @@ void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *,int);
 ItemObject *ItemObject_AllocGabyou();
 void Item_RenderFlyingFromKart(ItemObject *,void *,int,float,float,float);
 unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
-void SpriteSlot_Container_Free(void *);
 void Item_InitLaunchFromKart(float, float, ItemObject *, int);
 void ItemTracker_AcquireLock(ItemObject *);
 void ItemTracker_SetTrackPhase(ItemObject *,int);

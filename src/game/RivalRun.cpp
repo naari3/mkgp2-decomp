@@ -1,4 +1,5 @@
 #include "game/types/WeatherSystem.h"
+#include "game/ItemObjectManager.h"
 #include "game/types/clCarObject.h"
 #include "game/types/VObj.h"
 #include "game/HudManager.h"
@@ -659,7 +660,6 @@ extern const char g_lakituStartFile[] = "jyugemu_start.dat";
 /* refine if the real prototype matters for header consumers. */
 #include "game/CourseEnvironment.h"
 extern void DrawEffect_TickAndCull();
-extern void ItemObjectManager_Render();
 #include "game/car.h"
 extern void Object_RenderJObjIfWithinRange(void *);
 extern void TransitionEffect_RenderPass(void *, int);
@@ -725,7 +725,6 @@ extern void CObj_GetEyePosition(void *, void *);
 extern void *GetInputManager(void);
 extern void *InputMgr_GetPlayer(void *mgr, int idx);
 extern void ItemObjectManager_PerFrameUpdate(void *);
-extern void ItemObjectManager_Update();
 extern float *KartDriver_GetKartRootMtx(void *render);
 extern void KartMovement_ResetOnGoal(void *);
 extern void KartMovement_ResetOnTimeout(void *);
@@ -1492,7 +1491,6 @@ extern "C++" float RRPathFollower::CalcDistance(RRVec3 *from, RRVec3 *to) {
 extern void ClRomTable_PurgeAll();
 #include "game/types/PathManager.h"
 #include "game/types/clObjCollChecker.h"
-extern void ItemObjectManager_Reset();
 #include "game/MemoryManager_Alloc.h"
 extern void Path_ResetCursorForKart(void *, int);
 extern void RankingTable_Init(void *);
@@ -1612,7 +1610,6 @@ extern "C" {
 #include "game/clGameMain.h"
 #include "game/clLineManager.h"
 extern void CourseObjectManager_Init();
-extern void ItemObjectManager_Init();
 extern void *MiniGame_GetCourseData(void);
 extern int MiniGame_GetTimerValue(void);
 #include "game/PreloadEffectResources.h"

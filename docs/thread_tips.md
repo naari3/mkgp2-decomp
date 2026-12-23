@@ -7640,6 +7640,16 @@ Explosion, Trap, Projectile) now runs with exceptions on; each local that
 the target's table destroys is a Vec3c declared where its range starts, in
 a block that ends where its range ends.
 
+## Check extab label names after a member-function pass (lane 2, 12-23)
+
+main.dol stays identical when the `@N -> @etb_/@eti_` keys of a unit go
+stale, so the sha check does not catch it. After editing a C++ unit, run
+`python3 -I tools/extab_renumber.py FILE` (dry run): anything but `ok` means
+the keys need the printed mapping. On 12-23 lane 2 found 28 of its units
+stale or RISKY after at_label_remap plus a put-back of dropped keys, and
+applied the dry-run mapping to the json by text (no json.dump). Units
+without a json section print STALE too; that is their normal state.
+
 ## Free functions left as they are, and why (lane 2, 12-23)
 
 - NamCamTexture_ctor/Restore: defined in a C region of clTPLLoad.cpp; the

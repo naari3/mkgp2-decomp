@@ -5,6 +5,7 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 struct ItemObject;
+#include "game/types/Vec.h"
 
 #ifdef __cplusplus
 extern "C" {

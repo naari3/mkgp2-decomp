@@ -5,7 +5,7 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 struct HSD_JObj;
-struct Vec3f;
+struct clNormal3D;
 
 #ifdef __cplusplus
 extern "C" {
@@ -13,7 +13,7 @@ extern "C" {
 
 struct HSD_JObj *Archive_GetRootJObj(void *);
 void JObjTree_TranslateAndMul(void *object, float u, float v, int joint);
-void JObj_Hide(clNormal3D *, struct HSD_JObj *, int);
+void JObj_Hide(struct clNormal3D *, struct HSD_JObj *, int);
 void JObj_SetRotationQuat(void *model, float x, float y, float z);
 void JObj_Show(void *character, void *joint, unsigned int flags);
 struct HSD_JObj *Object_GetFirstChildJObj(void *o, struct HSD_JObj *target);
@@ -22,20 +22,20 @@ void Object_BindMatrixSource(void *obj, float m[3][4], int flag);
 void Object_ClearAnimBinding(void *);
 void Object_DriveAnimMatrix(void *obj);
 void Object_DtorWithGXSync(void *, int);
-void Object_GetJObjPositionVec(void *, struct Vec *);
-void Object_RenderJObjTree(void *, int);
-void Object_SetColorAlphaOnly(clNormal3D *, float, int);
+void Object_GetJObjPositionVec(void *obj, void *pos);
+int Object_RenderJObjTree(void *, int);
+void Object_SetColorAlphaOnly(struct clNormal3D *, float, int);
 void Object_SetColorRGBA(void *obj, int, float r, float g, float b, float a);
 void Object_StartAnim(void *, float, float, float);
-void Object_SetJObjPositionVec(void *, struct Vec3f *);
+void Object_SetJObjPositionVec(void *obj, void *pos);
 void Object_SetJObjPositionXYZ(void *, float, float, float);
 void Object_SetJObjRotationX(void *obj, float v);
 void Object_SetJObjRotationY(void *, float);
 void Object_SetJObjRotationZ(void *, float);
 void Object_SetJObjScaleXYZ(void *, float, float, float);
-struct HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
+struct HSD_JObj *ResolveJointByName(struct clNormal3D *, const char *);
 void clNormal3D_Exec(void *);
-void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
+void clNormal3D_SetAnimLoop(struct clNormal3D *, float, int, float, float, float);
 
 #ifdef __cplusplus
 }

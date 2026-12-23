@@ -1,4 +1,5 @@
 #include "game/types/clItemBox.h"
+#include "game/clNormal3D.h"
 /*
  * clItemBox: item box objects, the manager's assets and the debris burst with
  * its responder, 0x8005D954..0x8005F5CC (GC/2.6). The .data at 0x803F9C60 holds the
@@ -41,9 +42,6 @@ void *g_itemBoxJointA;
 clNormal3D *g_itemBoxDebrisModel;
 void *g_itemBoxDebrisJoint;
 
-void Object_DtorWithGXSync(void *object, int flag);
-void *ResolveJointByName(void *object, const char *name);
-void JObj_Hide(void *object, void *jobj, int flags);
 void HSD_JObjSetFlags(void *jobj, int flags);
 void *HSD_JObjGetDObj(void *jobj);
 
@@ -190,9 +188,6 @@ int clItemBox::Tick()
 extern "C" {
 extern int clItemBoxResponder_DrawDebris(DebrisBurst *self);
 extern unsigned char Cull_SphereVisibleEx(const Vec3f *pos, Vec3f *out, float radius);
-extern void Object_SetColorAlphaOnly(void *object, float alpha, int joint);
-extern void Object_SetJObjPositionXYZ(void *object, float x, float y, float z);
-extern void Object_SetJObjRotationY(void *object, float y);
 }
 
 inline void clItemBox::DrawModel() {
