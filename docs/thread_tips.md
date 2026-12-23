@@ -6773,7 +6773,7 @@ clEnemyParam's cast `(const AILapRule *)kAILapBonusRules_NonRaceCommon`:
 - CardCreditFlow's .sdata2 order (244 450 400, magic, 193 346 454, 60 -1) did
   not come out of literals, named statics, or int/float spellings: C++ folds a
   `static const float` into a literal, so "named first" does not apply. Left in
-  sdata2_806DBE00.c.
+  sdata2_806DBE08.c.
 - An autodata file that nothing reads is dropped by the link: list its object
   under force_active in config.yml (MapAnim's tail lbl_803EEE68 and
   CardCreditFlow's <vector> texts lbl_803EF4B4).
