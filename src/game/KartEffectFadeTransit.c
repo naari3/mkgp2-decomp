@@ -1,14 +1,6 @@
-#include "game/types/BoostKart.h"
+#include "game/KartMovement.h"
 #include "game/types/KartEffectFadeTransit.h"
 #include "game/TornadoEffect.h"
-
-typedef struct KartEffectFadeTransitOwner {
-    unsigned char pad[8];
-    unsigned int speedClass;
-    float progress;
-    unsigned char pad10[0x18];
-    int numSpeedCurves;
-} KartEffectFadeTransitOwner;
 
 extern void ShadowBillboard_BeginFadeCleanup(void *shadowBillboard);
 extern void ShadowBillboard_SetField0xA4(void *shadowBillboard, float value);
@@ -16,9 +8,9 @@ extern void ShadowBillboard_SetField0xA4(void *shadowBillboard, float value);
 /* Back to the idle state. */
 static inline void Clear(KartEffectFadeTransit *self)
 {
-    self->value = 0.0f;
-    self->target = 0.0f;
-    self->timer = 0;
+    self->duration = 0.0f;
+    self->elapsed = 0.0f;
+    self->level = 0;
 }
 
 /* ASSUMED: a function the linker dropped. The unit's literal pool starts
@@ -32,30 +24,30 @@ void KartEffectFadeTransit_Reset(KartEffectFadeTransit *self)
 
 void KartEffectFadeTransit_Tick(KartEffectFadeTransit *self)
 {
-    KartEffectFadeTransitOwner *owner;
+    KartMovement *owner;
     float limit;
 
-    if ((self->timer != 0) && (self->target < self->value)) {
+    if ((self->level != 0) && (self->elapsed < self->duration)) {
         limit = 8.0f / 60.0f;
-        self->target += 1.0f / 60.0f;
-        if (self->target <= limit) {
+        self->elapsed += 1.0f / 60.0f;
+        if (self->elapsed <= limit) {
             ShadowBillboard_SetField0xA4(
-                self->shadowBillboard,
-                -3.0f * ((limit - self->target) / limit));
+                self->shadow,
+                -3.0f * ((limit - self->elapsed) / limit));
         }
-        if (self->target >= self->value) {
-            ShadowBillboard_SetField0xA4(self->shadowBillboard, 0.0f);
+        if (self->elapsed >= self->duration) {
+            ShadowBillboard_SetField0xA4(self->shadow, 0.0f);
             Clear(self);
 
-            owner = self->owner;
+            owner = self->kart;
             if (owner->numSpeedCurves > 0) {
                 if (owner->progress < 0.0f) {
                     owner->progress = 0.0f;
                 }
                 owner->speedClass = 0;
             }
-            KartBody_SetWarpTransitFlag(self->kartBody, 0);
-            ShadowBillboard_BeginFadeCleanup(self->shadowBillboard);
+            KartBody_SetWarpTransitFlag(self->body, 0);
+            ShadowBillboard_BeginFadeCleanup(self->shadow);
         }
     }
 }
@@ -65,28 +57,17 @@ unsigned char KartItem_Stub_Returns0(void)
     return 0;
 }
 
-typedef struct SpeedBoost {
-    unsigned char isPlayer;
-    unsigned char pad_01[3];
-    BoostKart *kart;
-    void *body;
-    void *shadow;
-    float duration;
-    float elapsed;
-    int level;
-} SpeedBoost;
-
 extern void *g_screenEffect;
 extern void ShadowBillboard_BeginBoostScale(void *);
 #include "game/TransitionEffect.h"
 extern void ShadowBillboard_SetField0xA4(void *, float);
 
-static inline void kart_set_level(BoostKart *kart, int level, float minTimer) {
-    if (level >= 0 && level < kart->levelCount) {
-        if (kart->timer < minTimer) {
-            kart->timer = minTimer;
+static inline void kart_set_level(KartMovement *kart, int level, float minTimer) {
+    if (level >= 0 && level < kart->numSpeedCurves) {
+        if (kart->progress < minTimer) {
+            kart->progress = minTimer;
         }
-        kart->level = level;
+        kart->speedClass = level;
     }
 }
 
@@ -99,12 +80,12 @@ static inline void *camera_effect(void) {
     return mgr;
 }
 
-void SpeedBoost_Apply(SpeedBoost *boost, int level, float duration) {
+void SpeedBoost_Apply(KartEffectFadeTransit *boost, int level, float duration) {
     if (level != 0) {
         boost->level = level;
         boost->duration = duration;
         boost->elapsed = 0.0f;
-        boost->kart->accelScale = 0.6f;
+        boost->kart->response = 0.6f;
         kart_set_level(boost->kart, boost->level, 0.0f);
         KartBody_SetWarpTransitFlag(boost->body, 1);
         ShadowBillboard_BeginBoostScale(boost->shadow);
@@ -117,12 +98,12 @@ void SpeedBoost_Apply(SpeedBoost *boost, int level, float duration) {
 
 unsigned int KartEffectFadeTransit_GetActiveValue(KartEffectFadeTransit *self)
 {
-    return self->timer;
+    return self->level;
 }
 
 unsigned char KartEffectFadeTransit_IsActive(KartEffectFadeTransit *self)
 {
-    return self->timer != 0;
+    return self->level != 0;
 }
 
 #include "game/MemoryManager_Alloc.h"
@@ -139,13 +120,13 @@ KartEffectFadeTransit *KartEffectFadeTransit_Dtor(
 }
 
 KartEffectFadeTransit *KartEffectFadeTransit_Init(
-    KartEffectFadeTransit *self, void *owner, void *effect, void *camera,
-    unsigned char active)
+    KartEffectFadeTransit *self, KartMovement *kart, void *body, void *shadow,
+    unsigned char isPlayer)
 {
-    self->active = active;
-    self->owner = owner;
-    self->kartBody = effect;
-    self->shadowBillboard = camera;
+    self->isPlayer = isPlayer;
+    self->kart = kart;
+    self->body = body;
+    self->shadow = shadow;
     Clear(self);
     return self;
 }

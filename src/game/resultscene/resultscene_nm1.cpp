@@ -2,9 +2,9 @@
 /* The choice panel's two lists are std::vector here, the unit that holds the
  * panel's functions (game/resultscene_gettitle_panel.h). */
 struct Sprite;
-struct ResultPopupText;
+struct TextManager;
 #define CHOICEPANEL_SPRITE_LIST std::vector<Sprite *>
-#define CHOICEPANEL_TEXT_LIST std::vector<ResultPopupText *>
+#define CHOICEPANEL_TEXT_LIST std::vector<TextManager *>
 #define CLSCENEINTERFACE_WEAK_TABLE
 #define RESULTSCENE_INLINE_SPRITE_HOLDER
 #include "game/resultscene_shared.h"
@@ -82,7 +82,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int a, int b) : clCTaskInterface(b) {
     SpriteAnimParamBlock_SetAnimParamCached(anims[2], 0x1ad4, 0x1ad9);
     ((Sprite *)*(void **)anims[1])->alpha = lbl_806D87C8;
     SpriteAnim_SetFlag((Sprite *)(*(void **)anims[1]), 1);
-    texts[0] = new ResultPopupText;
+    texts[0] = new TextManager;
     int charId = g_characterId;
     TexMgr_SetTexture(texts[0], get_title_name(TitleTracker_Get(), title, rank, charId, character));
     texts[0]->color = 0xFFFFFF00;
@@ -93,7 +93,7 @@ clCSPartsGetTitle::clCSPartsGetTitle(int a, int b) : clCTaskInterface(b) {
         texts[0]->advance = lbl_806D8864;
     }
     TexMgr_ApplyAlign(texts[0]);
-    texts[1] = new ResultPopupText;
+    texts[1] = new TextManager;
     TexMgr_SetTexture(texts[1], get_title_name_global(TitleTracker_Get()));
     texts[1]->color = 0xFFFFFF00;
     TexMgr_SetAlign(texts[1], 1);

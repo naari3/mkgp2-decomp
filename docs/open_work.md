@@ -95,7 +95,7 @@ byte-offset accesses and unit names are essentially done.
 | `.sdata2` pools still in autodata (`python3 -I tools/own_pool.py --list`) | 58 units | every one fails `own_pool.py` for a reason it prints; `docs/thread_tips.md` "own_pool.py leftovers on 12-22" sorts them (literal order, longer compiled pool, non-float label, volatile reads). Lane 2 holds the clFlow ones |
 | Marked fakematches | 129 comments in 71 files | one function at a time: find the natural form (`docs/matching_rules.md` section 3) |
 | Units reordered after compiling (text / data) | 8 (222 functions, 97 data) | `tools/text_order.json`, `tools/data_order.json` |
-| Units with a declared extab order | 5 | `tools/extab_order.json`; generation-order notes below (C. "-sym on" and the deferred units). Parked by the coordinator on 12-22; clCGameDK and clCGameMR solved the same day (inline coin classes of CGameCoin.hpp, docs/thread_tips.md); clItemBoxManager solved with the real std::list (docs/thread_tips.md, "std::list in clItemBoxManager") |
+| Units with a declared extab order | 4 | `tools/extab_order.json`; generation-order notes below (C. "-sym on" and the deferred units). Parked by the coordinator on 12-22; clCGameDK and clCGameMR solved the same day (inline coin classes of CGameCoin.hpp, docs/thread_tips.md); clItemBoxManager solved with the real std::list (docs/thread_tips.md, "std::list in clItemBoxManager"); clFlowCard solved 12-23 (state classes in include/game/flowcard/, docs/thread_tips.md, "Where a function lands in a `-sym on` unit") |
 | Code-generation pragmas (opt_*, scheduling, ...) | 42 | `tools/prune_pragmas.py` keeps only the ones that change the object |
 | Units still NonMatching | 0 | |
 | Data-only units | 92 | autodata pieces; they go away as their users own their data |
@@ -3011,6 +3011,70 @@ Left there, with the reason:
   of the unit's text, "---- DbgConsole.cpp ----" in the file) was probably
   a TU of its own with an 8-byte .sbss.
 - clFlowCard (.sbss 0x806D1860.., .bss 0x806792B8): deferred with the unit.
+
+### Local structs that copy a shared type (lane 2, 12-23)
+
+`python3 -I tools/partial_views.py --md` lists structs defined inside a .c/.cpp whose
+named members sit at the offsets and sizes of a type in include/game. Count on 12-23
+before the folding pass: 63 local structs in 43 files looked like partial copies of 49 shared types.
+Earlier on 12-23 the objview headers and 17 item/effect views were folded already
+(Gabyou*, GabyouTriple, TaruItem, Item_FireBall, PowItem and friends), so they are not
+in it. A hit is a lead: several are unrelated records that happen to share offsets
+(Bitpack, ShadowEntry, FadeTrack...), and item work-area views match whichever kind's
+work type comes first (StarWork, TaruState, BananaState) when the real home is
+ItemWorkCommon or the kind's own work. Folding method: docs/thread_tips.md, "Folding
+per-file item and effect views". Units owned elsewhere (auto_ONKARTHIT_block,
+clCSSceneAttract, DbgMenu, clFlow, the 0x80140000-0x801D0000 screens) wait.
+
+- `StarWork` (include/game/StarItemPrivate.h): FlightContext in GabyouItem.cpp, HeldContext in GabyouItemHeld.cpp, GabyouActiveContext in GabyouItemUpdate.cpp, GabyouTripleChildSub in GabyouTriple.c
+- `Bitpack` (include/game/types/Bitpack.h): PaletteSet in DbgMenu.cpp, ESRing in EffectSteering.c, CarObjectManager in auto_ONKARTHIT_block.c
+- `HitEffect` (include/game/types/HitEffect.h): KartVfx4BEffect in DrawEffectItemFx.c, UVScrollEffect in DrawEffectItemFx.c, OnchiEffect in ItemObject_OnchiSpeaker.c
+- `KartDriver` (include/game/types/KartDriver.h): AnimStateObj in KartItem.c, KartDriverBusView in auto_ONKARTHIT_block.c, KartDriverHitView in auto_ONKARTHIT_block.c
+- `BananaState` (include/game/BananaTripleDispatchPrivate.h): GabyouDispatchContext in GabyouItemHeld.cpp, GabyouUpdateContext in GabyouItemUpdate.cpp
+- `ItemObject` (include/game/types/ItemObject.h): RCHitInfo in ReverseChallenge.cpp, OnHitEvent in auto_ONKARTHIT_block.c
+- `TaruState` (include/game/TaruItemDispatch25Private.h): ImpactContext in GabyouItemHeld.cpp, OnchiActiveState in ItemObject_OnchiSpeaker.c
+- `VtxDesc` (include/game/types/VtxDesc.h): MorphAttr in objview/clRipple.cpp, VtxAttr in objview/clSea.cpp
+- `clCSAnim` (include/game/types/clCSAnim.h): ListValueNode in clCSSceneAttract.cpp, CSAnimHead in csAnim_Reset.c
+- `AICourseTuning` (include/game/AI_CalcLapSpeedBonus_pool.h): CourseTuning in clEnemyParam.cpp
+- `AINonRaceParameters` (include/game/AI_CalcLapSpeedBonus_pool.h): SpecialFaceNative in clPlaneHitManager.cpp
+- `AIPairRecord` (include/game/types/AIPairRecord.h): FramePairRecord in ThinkBoxCreate.cpp
+- `BackupWords` (include/game/BackupShadowCopy.h): SceneWords in DbgMenu.cpp
+- `BananaDriverState` (include/game/BananaTripleStuckPrivate.h): GabyouReturnContext in GabyouItem.cpp
+- `BuiltinImageDesc` (include/game/types/hsd_desc.h): HsdFog in SceneFog.c
+- `C8ParamSprite` (include/game/types/clFlowTaPlease.h): Ostrich in mapeffect/clDKOstrich.cpp
+- `CSAnimKey` (include/game/types/CSAnimKey.h): EffectKey in mapeffect/MapEffectFA.cpp
+- `CarObject` (include/game/types/CarObject.h): CarHeadView in auto_ONKARTHIT_block.c
+- `ClStream` (include/game/types/ClStream.h): StreamBuf in clstream/ClStream.c
+- `DrawEffect` (include/game/types/DrawEffect.h): GabyouSprite in Item.c
+- `Ember` (include/game/types/Ember.h): BubbleParticle in objview/clRBBubble.cpp
+- `EnrakuWork` (include/game/types/EnrakuWork.h): GabyouHitContext in GabyouItemHeld.cpp
+- `FadeTrack` (include/game/types/FadeTrack.h): OrthoCamObj in OrthoCam.c
+- `FirePuff` (include/game/types/FirePuff.h): KoopaFlame in clCGameKP.cpp
+- `FlowDispatcher` (include/game/types/FlowDispatcher.h): TextureBank801F in G2DLoad.cpp
+- `HSD_JObj` (include/game/types/HSD_JObj.h): CharaJoint in clFlowChara.cpp
+- `HSD_VtxDescList` (include/game/GXChannelPrivate.h): KPCourseData in clCGameKP.cpp
+- `InputState` (include/game/types/InputState.h): CourseInputImpl in clFlow.cpp
+- `ItemShowcase` (include/game/types/ItemShowcase.h): PCShake in ShadowBillboard.c
+- `ItemUseStats` (include/game/types/ItemUseStats.h): ItemStateBlock in auto_ONKARTHIT_block.c
+- `KartEffectFadeTransit` (include/game/types/KartEffectFadeTransit.h): SpeedBoost in KartEffectFadeTransit.c
+- `KartFxState` (include/game/types/KartFxState.h): KartTrailPayload in DrawEffectKartFx.c
+- `KartInfoPanel` (include/game/types/KartInfoPanel.h): ItemEffectLaneRun in auto_ONKARTHIT_block.c
+- `KartSpeedCurve` (include/game/types/KartParamSet.h): SpeedCurveTbl in kartmove/KartMovement.cpp
+- `KartTireFX` (include/game/types/KartTireFX.h): Debris in DebrisBurst.cpp
+- `MovementSettings` (include/game/kartmove/carobject_init_private.h): SpeedCurve in kartmove/KartMovement.cpp
+- `OnchiFlightState` (include/game/OnchiSpeakerFlightPrivate.h): GabyouFallContext in GabyouItem.cpp
+- `OnchiSpeakerTickState` (include/game/OnchiSpeakerTickPrivate.h): GabyouTickContext in GabyouItem.cpp
+- `PCCourseCamEntry` (include/game/types/PCCourseCamEntry.h): RIFollower in RivalRun.c
+- `PhysicsCollisionHit` (include/game/PhysicsCollisionPrivate.h): CamView in OrthoCam.c
+- `RivalAvoidanceCandidate` (include/game/RivalAvoidanceUnlockPrivate.h): ArrowLayout in clFlowCourse.cpp
+- `ShadowEntry` (include/game/types/BBox.h): WaterItem in objview/clWater.cpp
+- `SprMgr` (include/game/types/SprMgr.h): ShowAnimCommand in ItemShowcase.cpp
+- `SpriteSlot` (include/game/types/SpriteSlot.h): SpriteSlotInit in SpriteSlot.c
+- `TCPConn` (include/game/types/PcbLinkSlot.h): PcbConn in PcbConn.c
+- `TCPListenState` (include/game/TCPListenPoll.h): PcbListener in PcbListener.c
+- `TEXHeader` (include/game/types/TEXHeader.h): DisplayBufferState in DisplayBuffer.c
+- `TerrainStepper` (include/game/types/TerrainStepper.h): ActionShakeResetState in EffectSteering.c
+- `WarpAutoRun` (include/game/types/WarpAutoRun.h): DKBirdMarker in CourseMarker.cpp
 
 ## Not remaining work
 

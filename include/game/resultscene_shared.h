@@ -10,6 +10,8 @@
 #include "game/misc3d/Draw2D.h"
 
 #include "game/resultscene_private.h"
+#include "game/TexMgr.h"
+#include "game/TextRenderer.h"
 #include "game/types/PlayerData.h"
 #include "game/singleton.h"
 
@@ -244,7 +246,7 @@ struct clCSPartsGetTitle : clCTaskInterface {
     char pad2e[2];
     int title, rank, character;
     void *sprite;
-    ResultPopupText *texts[2];
+    TextManager *texts[2];
     void *anims[3];
     SpritePairOwner *prompt;
     ChoicePanel *detail;
@@ -279,9 +281,6 @@ clSceneInterface *clCSSceneGetTitle_Create(void) ;
 clSceneInterface *clCSSceneEnding_Create(int cup) ;
 
 extern void SpritePairOwner_Draw(void *p);
-extern void TexMgr_SetPos(void *t, float x, float y);
-extern void *TextRenderer_GetInstance(void);
-extern void TextRenderer_Draw(void *a, void *b, int c);
 extern void ChoicePanel_Draw(ChoicePanel *p);
 
 extern void ResCtrl_Clear(ResCtrl *r);
@@ -314,7 +313,6 @@ void ChoicePanel_TickHide(ChoicePanel *o) ;
 void ChoicePanel_StartConfirm(ChoicePanel *o) ;
 
 extern void UiSE_Decide2(void);
-extern void TexMgr_SetTexture(void *tm, const char *fmt, ...);
 extern const char lbl_806D884C[4];
 
 void ChoicePanel_TickConfirm(ChoicePanel *o) ;
@@ -332,12 +330,12 @@ static inline void PopupSprite_SetScale(Sprite *s, float k) {
     s->scaleY = k;
 }
 
-static inline void PopupText_SetCol(ResultPopupText *t, unsigned int c) {
+static inline void PopupText_SetCol(TextManager *t, unsigned int c) {
     t->color = c;
 }
 
 #define POPUP_SPR(o, i) ((Sprite *)*PtrVec_At(&(o)->sprites, (i)))
-#define POPUP_TXT(o, i) ((ResultPopupText *)*PtrVec_At(&(o)->labels, (i)))
+#define POPUP_TXT(o, i) ((TextManager *)*PtrVec_At(&(o)->labels, (i)))
 
 void ChoicePanel_RefreshLayout(ChoicePanel *o) ;
 
@@ -440,8 +438,6 @@ extern const float lbl_806D87C8;
 extern const float lbl_806D87C4;
 extern const float lbl_806D8848;
 extern const float lbl_806D87F4;
-extern void TexMgr_SetScale(void *t, float sx, float sy);
-extern void TexMgr_SetAngle(void *t, float angle);
 
 void ChoicePanel_PlaceTexts(ChoicePanel *o) ;
 }
@@ -449,7 +445,6 @@ void ChoicePanel_PlaceTexts(ChoicePanel *o) ;
 extern "C" {
 extern int CreditMgr_GetCreditCount(int slot);
 extern int CreditMgr_GetCoinsPerCredit(int slot);
-extern void TexMgr_ApplyAlign(void *text);
 extern InputState *g_pInputState;
 
 static inline InputState *PopupInput_Get() {
@@ -492,7 +487,6 @@ extern void ConfettiField_Update(void *p);
 extern "C" {
 extern const float lbl_806D8818, lbl_806D881C, lbl_806D8850, lbl_806D8854;
 extern const float lbl_806D8804, lbl_806D87FC, lbl_806D8800;
-extern void TexMgr_SetAlign(void *text, int mode);
 }
 
 extern "C" {
@@ -546,11 +540,11 @@ static inline void RSDetail_Layout(ChoicePanel *d) {
         float dx = (const volatile float &)d->offs[0][0];
         float y = (const volatile float &)d->ay;
         float dy = (const volatile float &)d->offs[0][1];
-        TexMgr_SetPos(label, x + dx, y + dy);
+        TexMgr_SetPos((TextManager *)label, x + dx, y + dy);
     }
-    TexMgr_SetPos(*PtrVec_At(&d->labels, 1), d->ax + d->offs[1][0], d->ay + d->offs[1][1]);
-    TexMgr_SetPos(*PtrVec_At(&d->labels, 2), d->bx + d->offs[2][0], d->by + d->offs[2][1]);
-    TexMgr_SetPos(*PtrVec_At(&d->labels, 3), d->bx + d->offs[3][0], d->by + d->offs[3][1]);
+    TexMgr_SetPos(POPUP_TXT(d, 1), d->ax + d->offs[1][0], d->ay + d->offs[1][1]);
+    TexMgr_SetPos(POPUP_TXT(d, 2), d->bx + d->offs[2][0], d->by + d->offs[2][1]);
+    TexMgr_SetPos(POPUP_TXT(d, 3), d->bx + d->offs[3][0], d->by + d->offs[3][1]);
     {
         float k = lbl_806D8820;
         PopupSprite_SetPos((Sprite *)d->cursor.s, k * (d->bx - d->ax) + d->ax, k * (d->by - d->ay) + d->ay);

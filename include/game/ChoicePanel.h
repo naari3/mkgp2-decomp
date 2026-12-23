@@ -8,7 +8,11 @@
  *
  * A unit that defines CHOICEPANEL_INLINE includes the bodies themselves
  * (game/ChoicePanelInline.h), as the original units did, and skips these
- * declarations.
+ * declarations. Done so far: resultscene_nm1, clCSSceneAccoladeTA,
+ * clFlowCard, clCSSceneNextRaceBT. What a unit needs first: the TexMgr_*
+ * setters declared with TextManager * (game/TexMgr.h, game/TextRenderer.h),
+ * the MSL headers (MslObject in configure.py) and the list and slot types
+ * defined as at the top of game/clCSSceneNextRaceBT.cpp.
  *
  * ChoicePanel_Update(panel, dir, confirm) is left to each caller: the
  * definition takes a bool, and the callers pass the flag as a bool, a byte

@@ -4,7 +4,7 @@
 /* Native AI parameter tables, in original pool order. */
 typedef struct AIBaseSpeed { float min, max; } AIBaseSpeed; /* 145..180, 160..200 in the race table */
 typedef struct AICourseTuning {
-    float speedFactor, f4, f8, fC, f10, bonus;
+    float speedFactor, boostBonus, leadGap, brakePenalty, trailGap, bonus;
     int count; float bonusAlt; int value;
     float bonus2; int count2; float bonus2Alt; int value2;
 } AICourseTuning;

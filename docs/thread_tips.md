@@ -4947,6 +4947,69 @@ Answer to "What does not explain ..." above, read from the compiler source
     functions they call (468, 482), i.e. right at 512. The numbers to hit
     are now visible with the tool.
 
+## Where a function lands in a `-sym on` unit, and when tables and template instances come (clFlowCard, 12-23)
+
+Read from the compiler source (build/mweppc: ObjGen_PPC_EABI.c, CParser.c,
+CInit.c) and checked on game/clFlowCard.cpp, which now has no extab order, no
+data order and no size knob. `python3 -I tools/inltrace.py UNIT 'SRCFN|CLASSACT|DATA'`
+prints all of it for a unit.
+
+- Text section: under `-sym on` a function goes to the `.text` of the file its
+  definition is in. A member the compiler writes itself (implicit destructor,
+  template instance) belongs to the file being read when it is first needed,
+  so an implicit `vector` destructor sits with the header of the class that
+  holds the vector. Sections come in the order of their first generated
+  function, and a weak function dropped at link still opens its file's
+  section. A function that stands alone between two headers' code therefore
+  names a file of its own (flowcard/string_node.hpp).
+- The static initializer takes the file of the function generated just before
+  it, not the main file. In clFlowCard that is `<vector>`, so the real
+  initializers of the key tables are plain C++ initializers
+  (`KeyTable g_kanaMarkTables[4] = { ... }`) and the hand-written init
+  function with its `.ctors` line is gone.
+- Class tables are queued on a stack: at parse for a class whose key function
+  is defined out of line, at first reference for a class whose virtuals are
+  all inline. Those on top after parsing come out before the functions; the
+  rest come out after every ordinary and inline function, last queued first.
+  An inline virtual is generated with its table. Template instances follow
+  the tables, MSL ones last, then the static initializer.
+- So a virtual destructor found behind all the unit's functions, with its
+  class's table behind another class's, is an inline destructor of a class
+  with no out-of-line virtual, not a function to place with an order file.
+  clStringNode and clSpriteNode are such classes: clFlowCard is only the first
+  unit that builds one and keeps the weak copies.
+- A function found right behind the tables that takes a pointer and a count is
+  probably a template instance (`ShowLabels<KeyLabel>` in clFlowCard).
+- Strings: a literal is pooled when the function using it is parsed, so the
+  pool order is definition order of the users, headers included. Stand-in
+  named arrays that only fixed that order went away once the classes were in
+  their headers in the right order.
+- After such a change every `@N` key of the unit in
+  tools/extab_user_renames.json is stale and tools/fix_at_keys.py refuses the
+  unit. Rebuild the non-extab keys by place (same section and offset in the
+  compiled object and in build/GNLJ82/obj), then run extab_renumber. A stale
+  `extern:` key for a .bss object leaves a second copy in .bss and shifts
+  everything behind it (clFlowCard: 7954 differing bytes from one key).
+
+Two estimate and register facts from the same unit:
+
+- An inline function whose estimate is a little under 512 and that the target
+  does not expand: look for a call the original made through one more inline
+  (`rc.SetColor(PackColor(255, 255, 255, al))` in NameEntry::DrawKeys, 498 to
+  514).
+- The estimate of an inline function depends on what the including unit
+  sees of its callees. `~ChoicePanel` is 502 (expanded) where TextManager's
+  destructor is only declared (TEXTMANAGER_EXTERN_DTOR, as game/FlowScene.h
+  sets it) and 513 (a call) where it is the inline `{}`. A unit whose target
+  calls ChoicePanel_dtor therefore saw the inline destructor: include
+  game/types/TextManager.h before game/FlowScene.h (clCSSceneNextRaceBT).
+  clCSSceneAccoladeTA is the opposite case (expanded in the holder).
+- A value read through an inline getter that has its own local
+  (`static inline int InputDir() { int d = GetInput()->dir; return d; }`)
+  gets an early temporary, numbered above the caller's named locals, and so a
+  different saved register than a named local of the caller. This replaced
+  the MoveKeys helper of regalloc_patterns 98.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,

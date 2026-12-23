@@ -355,6 +355,10 @@ chain; `const Matrix44 *__restrict a` removes those edges.
   (limit per caller, estimate and verdict per call). Rules and reading:
   docs/thread_tips.md, "Why a header function is generated behind its user and
   not expanded".
+  The same output lists every generated function with its source file
+  (`SRCFN`), data objects (`DATA`) and class tables queued and emitted
+  (`CLASSACT`): docs/thread_tips.md, "Where a function lands in a `-sym on`
+  unit".
 - `python3 tools/mwtrace.py UNIT FN [--only KINDS]`: compiles the unit with the
   native mweppc build patched with tools/mweppc_trace/trace.patch and prints
   every decision for FN: vreg numbering (VREG), each copy the coalescer saw
