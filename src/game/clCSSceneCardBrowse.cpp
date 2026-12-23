@@ -73,6 +73,7 @@ extern unsigned int g_rankLog;
 // Shared curve, color and layout tables, followed by the scene text pool.
 #include "game/speed_curves.h"
 #include "game/SpriteHandle.h"
+#include "game/InputButtons.h"
 
 /* RGB colours, three words each. */
 struct OptionColor { unsigned int r, g, b; };
@@ -854,7 +855,7 @@ void clCSSceneCardBrowse::Update()
         toggleEnabled = 0;
     }
     if (state == STATE_BROWSE) {
-        if (timeout == 0 || player0()->IsPressed(0x100) || player0()->IsPressed(0x2000)) {
+        if (timeout == 0 || player0()->IsPressed(INPUT_ACCEL) || player0()->IsPressed(0x2000)) {
             SetRumbleMode(0, 4, 10);
             UiSE_Decide2();
             SetSyncTarget(14);
