@@ -5342,6 +5342,21 @@ opposite `-inline auto` / `noauto` setting and compares. Result on 12-23:
 - Plain automatic inlining without `deferred` gives identical functions in
   clFlowRoulette, clMnPopup and clCTaskManager, but the functions then come
   out in source order (the reverse of the target), so main.dol differs.
+- Without `deferred`, automatic inlining only expands a function that is
+  already defined when its caller is compiled. So a unit whose kept callees
+  all lie AFTER their callers in the target can be built with plain auto and
+  its functions in target order instead of `deferred,noauto` (lane 1,
+  12-23): SceneRoleRender (the constructor after clRsContinue00_Create) and
+  StrPcbDevice (game/Clamp.h included at the end, after a prototype; its
+  ASSUMED compiled-out assertion is still needed, because InputTick comes
+  before OutputTick). Tried and not taken: RacePopups (the weak
+  ~PopupRoot / ~clIntCounter are then generated and kept, the Finish
+  functions move), cLNormal3DWrap (the class-name strings and the template
+  destructor's place change), WarpZoneVector_Insert (the destructor is
+  generated first). It cannot help when a kept callee lies before its
+  caller (ISESlot, Tachometer, AnimState, clCTaskManager, most of
+  csSceneCoinMilage): in target order it is defined first and gets
+  expanded.
 - Ten units carried a noauto setting they did not need; it was removed
   (ReverseChallenge, clCSSceneCardBrowse, resultscene_nm1, clCSScenePlayDemo,
   clFlow, clFlowEntry, clFlowCard, clMnCardT01, clFlowEntryBT,
