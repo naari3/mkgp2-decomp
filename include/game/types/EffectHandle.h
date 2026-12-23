@@ -17,6 +17,10 @@ struct EffectHandle {
     EffectHandle();
     ~EffectHandle();
     void Draw();
+    void Update();
+    void SetPosition(Vec3f *pos);
+    void Reset();
+    int Arm();
 #endif
 };
 

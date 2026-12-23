@@ -14,7 +14,7 @@ extern const char *g_homingMarkerTextures[2];
 }
 /* The homing marker .rodata 0x8036E8B0..0x8036E978 (texture names, slot
    table, colors, wobble offsets; the zero initializer of the screen position
-   follows from HomingTarget_Update). */
+   follows from EffectHandle::Update). */
 extern "C" const char *g_homingMarkerTextures[2] = { "homing_target.tpl", "target_line.tpl" };
 extern "C" const SlotDesc kMarkerSlots[4] = {
     {{1.0f, 1.0f, 78.0f, 78.0f}, 0},
@@ -193,25 +193,25 @@ void *GetCourseScene3D(void);
 void CObj_ProjectPoint(void *, float *, float *, float *, float *, float, float, float);
 void HomingTargetRef_Update(SharedRef *);
 
-void HomingTarget_Update(EffectHandle *self) {
+void EffectHandle::Update() {
     void *scene;
     Vec3f screen = {0.0f, 0.0f, 0.0f};
     float depth;
 
     scene = GetCourseScene3D();
     if (scene) {
-        CObj_ProjectPoint(scene, &screen.x, &screen.y, &screen.z, &depth, self->anchor.x, self->anchor.y,
-                          self->anchor.z);
+        CObj_ProjectPoint(scene, &screen.x, &screen.y, &screen.z, &depth, anchor.x, anchor.y,
+                          anchor.z);
     }
-    self->blend += 0.033333335f;
-    if (self->blend > 1.0f) {
-        self->blend = 1.0f;
+    blend += 0.033333335f;
+    if (blend > 1.0f) {
+        blend = 1.0f;
     }
-    self->cur.x += self->blend * (screen.x - self->cur.x);
-    self->cur.y += self->blend * (screen.y - self->cur.y);
-    self->cur.z += self->blend * (screen.z - self->cur.z);
-    self->ref->SetPos(self->cur.x, self->cur.y, self->cur.z);
-    HomingTargetRef_Update(self->ref);
+    cur.x += blend * (screen.x - cur.x);
+    cur.y += blend * (screen.y - cur.y);
+    cur.z += blend * (screen.z - cur.z);
+    ref->SetPos(cur.x, cur.y, cur.z);
+    HomingTargetRef_Update(ref);
 }
 
 }
@@ -471,30 +471,30 @@ void CObj_ProjectPoint(void *, float *, float *, float *, float *, float, float,
 extern "C" {
 
 /* Move the effect's anchor; the blend toward it starts again. */
-void PosCache_SetPosition(EffectHandle *self, Vec3f *pos) {
-    if (self->anchor.x != pos->x || self->anchor.y != pos->y || self->anchor.z != pos->z) {
-        self->anchor.x = pos->x;
-        self->anchor.y = pos->y;
-        self->anchor.z = pos->z;
-        self->blend = 0.0f;
+void EffectHandle::SetPosition(Vec3f *pos) {
+    if (anchor.x != pos->x || anchor.y != pos->y || anchor.z != pos->z) {
+        anchor.x = pos->x;
+        anchor.y = pos->y;
+        anchor.z = pos->z;
+        blend = 0.0f;
     }
 }
 
-void MarkerHandle_Reset(EffectHandle *self) {
-    if (self->ref->id != -1) {
-        self->ref->id = -1;
+void EffectHandle::Reset() {
+    if (ref->id != -1) {
+        ref->id = -1;
     }
 }
 
-int MarkerHandle_Arm(EffectHandle *self) {
-    SharedRef *st = self->ref;
+int EffectHandle::Arm() {
+    SharedRef *st = ref;
 
     if (st->id == -1) {
         st->id = 0;
         st->t = 0.0f;
         st->active = 0;
     }
-    self->blend = 1.0f;
+    blend = 1.0f;
     return 1;
 }
 
