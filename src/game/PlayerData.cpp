@@ -763,27 +763,29 @@ void PlayerData_SetMissGp(PlayerData *self) {
 }
 #pragma pop
 
-void PlayerProgress_MarkCourseCompleted(PlayerProgress *self) {
+void PlayerData::MarkCourseCompleted() {
     int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
     int cc = g_ccClass;
     if (cc <= 0 || cc > 2) return;
-    self = (PlayerProgress *)((unsigned char *)self + (cc - 1) * 32);
-    self = (PlayerProgress *)((unsigned char *)self + index);
-    if (self->completed[0][0] == 0) {
+    PlayerData *p = (PlayerData *)((unsigned char *)this + (cc - 1) * 32);
+    p = (PlayerData *)((unsigned char *)p + index);
+    unsigned char *flag = &p->completed[0][0][0];
+    if (*flag == 0) {
         RoundResult *result = RoundResult_GetInstance();
         result->firstClear = 1;
-        self->completed[0][0] = 1;
+        *flag = 1;
     }
 }
 
-void PlayerProgress_MarkCourseVisited(PlayerProgress *self) {
+void PlayerData::MarkCourseVisited() {
     int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
     int cc = g_ccClass;
     if (cc <= 0 || cc > 2) return;
-    self = (PlayerProgress *)((unsigned char *)self + (cc - 1) * 32);
-    self = (PlayerProgress *)((unsigned char *)self + index);
-    if (self->visited[0][0] == 0) {
-        self->visited[0][0] = 1;
+    PlayerData *p = (PlayerData *)((unsigned char *)this + (cc - 1) * 32);
+    p = (PlayerData *)((unsigned char *)p + index);
+    unsigned char *flag = &p->visited[0][0][0];
+    if (*flag == 0) {
+        *flag = 1;
     }
 }
 

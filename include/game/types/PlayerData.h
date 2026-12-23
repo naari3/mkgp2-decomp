@@ -49,6 +49,10 @@ struct PlayerData {
     /* 0x1D8 */ unsigned char lastClearCupUra; /* LAST-CLEAR-CUP-URA-TAG (round >= 4) */
     /* 0x1D9 */ signed char cardState; /* card format version (PlayerData_LoadFromCard: 2 = current, 0/1 = legacy) */
     /* 0x1DA */ signed char streak; /* RANKIN-TAG */
+#ifdef __cplusplus
+    void MarkCourseCompleted();
+    void MarkCourseVisited();
+#endif
 };
 
 typedef char PlayerData_size_check[sizeof(PlayerData) == 0x1DC ? 1 : -1];
