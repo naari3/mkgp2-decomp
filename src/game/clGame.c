@@ -3823,7 +3823,7 @@ unsigned char g_cardUse; /* 806D12AD */
 unsigned char clGame_bss_806D12AE; /* 806D12AE */
 unsigned char g_cardHasUra; /* 806D12AF */
 unsigned char g_playConfirmed; /* 806D12B0 */
-void *g_playerRenderObj; /* 806D12B4 */
+struct KartDriver *g_playerRenderObj; /* 806D12B4 */
 int g_raceFrameCounterLo2digits; /* 806D12B8 */
 int g_pcbSlotMode; /* 806D12BC */
 int g_raceCounter; /* 806D12C0 */

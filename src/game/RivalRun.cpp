@@ -1675,7 +1675,7 @@ clCGameRB::clCGameRB() {
         KartDriver *r = car->GetDriver();
         r->effectsEnabled = 1;
     }
-    *(void **)&g_playerRenderObj = car->GetDriver();
+    g_playerRenderObj = car->GetDriver();
     SetPlayerCarObject(car);
     mtx = car->GetTransformMatrix();
     participants = new PathManager(CourseData_GetDefaultPathKey_Safe(), car, car->GetDriver(), &mtx[12], &mtx[13], &mtx[14]);
