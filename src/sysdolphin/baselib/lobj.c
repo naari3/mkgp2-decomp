@@ -2,9 +2,35 @@
 #undef __FILE__
 #define __FILE__ "lobj.c"
 
+u32 HSD_LObjGetFlags(HSD_LObj* lobj)
+{
+    return lobj ? lobj->flags : 0;
+}
+
+void HSD_LObjSetFlags(HSD_LObj* lobj, u32 flags)
+{
+    if (lobj == NULL) {
+        return;
+    }
+    lobj->flags |= flags;
+}
+
+void HSD_LObjClearFlags(HSD_LObj* lobj, u32 flags)
+{
+    if (lobj == NULL) {
+        return;
+    }
+    lobj->flags &= ~flags;
+}
+
 GXLightID HSD_LObjGetLightMaskDiffuse(void)
 {
     return lightmask_diffuse;
+}
+
+s32 HSD_LObjGetLightMaskAttnFunc(void)
+{
+    return lightmask_attnfunc;
 }
 
 s32 HSD_LObjGetLightMaskAlpha(void)
@@ -15,6 +41,27 @@ s32 HSD_LObjGetLightMaskAlpha(void)
 s32 HSD_LObjGetLightMaskSpecular(void)
 {
     return lightmask_specular;
+}
+
+u32 HSD_LObjGetType(HSD_LObj* lobj)
+{
+    return lobj->flags & LOBJ_TYPE_MASK;
+}
+
+void HSD_LObjSetActive(HSD_LObj* lobj)
+{
+    int idx;
+
+    if (HSD_LObjGetType(lobj) == LOBJ_AMBIENT) {
+        idx = MAX_GXLIGHT - 1;
+        if (active_lights[idx]) {
+            return;
+        }
+    } else {
+        idx = nb_active_lights++;
+    }
+    active_lights[idx] = lobj;
+    lobj->id = HSD_Index2LightID(idx);
 }
 
 s32 HSD_LObjGetNbActive(void)
@@ -39,6 +86,16 @@ HSD_LObj* HSD_LObjGetActiveByIndex(s32 idx)
     } else {
         return NULL;
     }
+}
+
+void HSD_LObjClearActive(void)
+{
+    int i;
+
+    for (i = 0; i < MAX_GXLIGHT; i++) {
+        active_lights[i] = NULL;
+    }
+    nb_active_lights = 0;
 }
 
 #include "lobj_private.h"
@@ -205,9 +262,6 @@ void HSD_LObjSetup(HSD_LObj* lobj, GXColor color, f32 shininess)
     }
 }
 
-#include "lobj_inline.h"
-#undef HSD_LObjGetPosition
-#undef HSD_LObjGetInterest
 extern int __float_epsilon[];
 #define LOBJ_FLT_EPSILON (*(float*) __float_epsilon)
 
@@ -597,14 +651,6 @@ void HSD_LObjSetupInit(HSD_CObj* cobj)
     }
 }
 
-#undef HSD_LObjGetFlags
-#undef HSD_LObjSetFlags
-#undef HSD_LObjClearFlags
-#undef HSD_LObjGetType
-#undef HSD_LObjSetActive
-#undef HSD_LObjClearActive
-#undef HSD_LObjGetPosition
-#undef HSD_LObjGetInterest
 
 
 static inline void PrivateRefINC(void* o)
