@@ -37,11 +37,6 @@ void card_send_read_cmd_init_dup_unused();
 #include "game/types/text_word.h"
 
 
-
-
-
-
-
 /* anchor pool cut into its strings and numbers by value (text, floats, small integers),
  * not from code */
 typedef struct data_803FDF28_rodata_8031125C_Pool {
@@ -1049,7 +1044,6 @@ typedef clInputInterface InputPlayer;
 extern "C"{
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 static inline void TestPage_DrawItems(TestPage *self, MenuItem *it, int sel)
 {
@@ -1074,9 +1068,6 @@ extern "C"int SystemInfo_UI(TestPage *self, int phase, int arg);
 
 /* ==== game/BackupMemoryInitialize_Page.cpp (0x80066e10) ==== */
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
@@ -1091,13 +1082,9 @@ extern "C"int BackupMemoryInitialize_Page(TestPage *self, int phase, int arg);
 /* ==== game/NetDiag_QualityPage.c (0x80067494) ==== */
 
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
-int OperationTime_Page(TestPage *, int, int);
 int Bookkeeping_CharacterPage(TestPage *self, int phase, int arg);
 }
 
@@ -1109,10 +1096,6 @@ int Bookkeeping_CharacterPage(TestPage *self, int phase, int arg);
 extern "C"{
 
 
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-int Bookkeeping_CharacterPage(TestPage *, int, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 static inline void DrawMenu(TestPage *self, MenuItem *items)
 {
 int selected = self->cursor + 11;
@@ -1131,13 +1114,9 @@ int Bookkeeping_StaffGhostPage(TestPage *self, int mode, int arg);
 
 /* ==== game/Stats_PacketStats_UI.cpp (0x8006830c) ==== */
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
-int Bookkeeping_StaffGhostPage(TestPage *, int, int);
 }
 extern "C"int Bookkeeping_TimeAttackPage(TestPage *self, int phase, int unused);
 
@@ -1145,15 +1124,10 @@ extern "C"int Bookkeeping_TimeAttackPage(TestPage *self, int phase, int unused);
 /* ==== game/NetDiag_PacketPage.c (0x80068d00) ==== */
 
 
-
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
-int Bookkeeping_TimeAttackPage(TestPage *, int, int);
 static inline unsigned int VersusPlayCount(TestPage *self)
 {
 PlayStats *stats = &self->data->stats;
@@ -1164,14 +1138,10 @@ int Bookkeeping_VersusPage(TestPage *self, int phase, int arg);
 
 /* ==== game/Stats_Display_UI.cpp (0x80069720) ==== */
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
 
-int Bookkeeping_VersusPage(TestPage *, int, int);
 }
 extern "C"int Bookkeeping_GrandPrixPage(TestPage *self, int phase, int arg);
 
@@ -1179,30 +1149,21 @@ extern "C"int Bookkeeping_GrandPrixPage(TestPage *self, int phase, int arg);
 /* ==== game/NetDiag_PacketRatioPage.c (0x80069ab0) ==== */
 
 
-
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
-int Bookkeeping_GrandPrixPage(TestPage *, int, int);
 int Bookkeeping_CardPage(TestPage *self, int phase, int arg);
 }
 
 
 /* ==== game/OperationTime_Page.cpp (0x8006a160) ==== */
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
 unsigned int OperationClock_GetLifetimeSeconds(void);
 void OperationClock_Commit(void);
-int Bookkeeping_CardPage(TestPage *, int, int);
 }
 static inline void OperationTime_DrawHMS(TestPage *self, int y, unsigned int secs)
 {
@@ -1213,36 +1174,25 @@ extern "C"int OperationTime_Page(TestPage *self, int phase, int arg);
 
 /* ==== game/ClockSetting_Page.cpp (0x8006a500) ==== */
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 typedef long long OSTime;
 extern "C"{
 
-void Backup_PublishShadowCopy_Inline(void);
 }
 extern "C"int ClockSetting_Page(TestPage *self, int phase, int arg);
 
 
 /* ==== game/CabinetSetting_Page.cpp (0x8006aa84) ==== */
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
-void Backup_PublishShadowCopy_Inline(void);
 }
 extern "C"int CabinetSetting_Page(TestPage *self, int phase, int arg);
 
 
 /* ==== game/CardCreate_Page.cpp (0x8006ad0c) ==== */
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 struct CardCreateState {
 int phase;
@@ -1267,20 +1217,14 @@ void card_save_trigger(int);
 unsigned char CardSave_Tick(void);
 void card_rw_kick_state_machine(void);
 unsigned char card_rw_state_machine(void);
-int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
 }
 extern "C"int CardCreate_Page(TestPage *self, int phase, int arg);
-
 
 
 /* ==== game/CardRW_Renew_Page.c (0x8006b32c) ==== */
 
 
-
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 struct RenewCount {
 unsigned char remaining;
@@ -1290,7 +1234,6 @@ extern "C"{
 extern PlayerData g_playerData;
 
 
-int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
 int Sci2Card_GetPrintErrorCode();
 unsigned char Sci2Card_IsCardInReader();
 void *Sci2Card_Singleton_Get();
@@ -1341,16 +1284,10 @@ extern "C"int CardRW_Renew_Page(TestPage *self, int phase, int arg);
 /* ==== game/CardRW_HardwareInit_Page.c (0x8006bb04) ==== */
 
 
-
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
-int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
-void *Sci2Card_Singleton_Get();
 unsigned char CardPrintJob_KickFontTransfer_p14();
 unsigned char CardPrintJob_TickFontTransfer();
 }
@@ -1370,19 +1307,11 @@ extern "C"int CardRW_HardwareInit_Page(TestPage *self, int phase, int arg);
 /* ==== game/CardRW_Reprint_Page.c (0x8006c0f4) ==== */
 
 
-
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
 
-int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
-int Sci2Card_GetPrintErrorCode();
-unsigned char Sci2Card_IsCardInReader();
-void *Sci2Card_Singleton_Get();
 }
 static inline int Reprint_CheckError()
 {
@@ -1429,19 +1358,11 @@ extern "C"int CardRW_Reprint_Page(TestPage *self, int phase, int arg);
 /* ==== game/CardRW_DataRepair_Page.c (0x8006c810) ==== */
 
 
-
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
 
-int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
-int Sci2Card_GetPrintErrorCode();
-unsigned char Sci2Card_IsCardInReader();
-void *Sci2Card_Singleton_Get();
 }
 extern "C"{
 
@@ -1457,9 +1378,6 @@ extern "C"int CardRW_DataRepair_Page(TestPage *self, int phase, int arg);
 
 /* ==== game/CardDataTransfer_UI.cpp (0x8006d308) ==== */
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
@@ -1469,7 +1387,6 @@ void PlayerData_ResetForFlow(void);
 void *Sci2Card_Singleton_Get(void);
 int Sci2Card_GetPrintErrorCode(void);
 unsigned char Sci2Card_IsCardInReader(void);
-int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
 }
 static inline unsigned char CardDataTransfer_IsError(TestPage *self)
 {
@@ -1554,19 +1471,11 @@ extern "C"int CardDataTransfer_UI(TestPage *self, int phase, int arg);
 
 /* ==== game/CardDataCheck_UI.cpp (0x8006db90) ==== */
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
 
 extern PlayerData g_playerData;
-void Backup_PublishShadowCopy_Inline(void);
-void *Sci2Card_Singleton_Get(void);
-int Sci2Card_GetPrintErrorCode(void);
-unsigned char Sci2Card_IsCardInReader(void);
-int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
 }
 static inline unsigned char CardDataCheck_IsError(TestPage *self)
 {
@@ -1635,18 +1544,11 @@ extern "C"int CardDataCheck_UI(TestPage *self, int phase, int arg);
 /* ==== game/CardRW_PrintTest_Page.c (0x8006e308) ==== */
 
 
-
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
 
-int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
-int Sci2Card_GetPrintErrorCode();
-void *Sci2Card_Singleton_Get();
 }
 static inline int Print_CheckError()
 {
@@ -1676,18 +1578,11 @@ extern "C"int CardRW_PrintTest_Page(TestPage *self, int phase, int arg);
 /* ==== game/CardRW_DispenseTest_Page.c (0x8006e7d0) ==== */
 
 
-
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
 
-int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
-int Sci2Card_GetPrintErrorCode();
-void *Sci2Card_Singleton_Get();
 }
 static inline int Dispense_CheckError()
 {
@@ -1717,19 +1612,12 @@ extern "C"int CardRW_DispenseTest_Page(TestPage *self, int phase, int arg);
 /* ==== game/CardRW_ReadWriteTest_Page.c (0x8006ec24) ==== */
 
 
-
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
 
 void Backup_PublishShadowCopy_Inline();
-int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
-int Sci2Card_GetPrintErrorCode();
-void *Sci2Card_Singleton_Get();
 }
 static inline int ReadWrite_CheckError()
 {
@@ -1759,20 +1647,12 @@ extern "C"int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int arg);
 /* ==== game/CardRW_CleaningTest_Page.c (0x8006f200) ==== */
 
 
-
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
 
 void Backup_PublishShadowCopy();
-void Backup_PublishShadowCopy_Inline();
-int CardRW_TestTopMenu_Page(struct TestPage *, int, int);
-int Sci2Card_GetPrintErrorCode();
-void *Sci2Card_Singleton_Get();
 }
 static inline void Cleaning_DrawItems(TestPage *self, MenuItem *it, int sel)
 {
@@ -1790,9 +1670,6 @@ extern "C"int CardRW_CleaningTest_Page(TestPage *self, int phase, int arg);
 /* ==== game/CardRW_TestTopMenu_Page.c (0x8006f608) ==== */
 
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 extern int g_printFontSent;
@@ -1800,32 +1677,23 @@ extern int g_printFontSent;
 
 void CardPrintJob_KickFontTransfer(void);
 unsigned char CardPrintJob_TickFontTransfer(void);
-int Sci2Card_GetPrintErrorCode(void);
 unsigned char Sci2Card_BeginSpace(void);
 unsigned char Sci2Card_WaitPingStatus(void);
-unsigned char Sci2Card_IsCardInReader(void);
 void UI_PageDispatcher_p23(TestPage *, int, int);
 int CardRW_TestTopMenu_Page(TestPage *self, int phase, int arg);
 }
 
 /* ==== game/SpeakerTest_Page.cpp (0x8006fa1c) ==== */
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
-void Backup_PublishShadowCopy_Inline(void);
 }
 extern "C"int SpeakerTest_Page(TestPage *self, int phase, int arg);
 
 
 /* ==== game/LampTest_Page.cpp (0x80070238) ==== */
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 #include "game/types/clAdjustment.h"
 extern "C"{
@@ -1840,16 +1708,11 @@ extern "C"int LampTest_Page(TestPage *self, int phase, int arg);
 /* The camera test edits BackupData::namCamOffsetY ("V POSITION", -12..12,
  * drawn negated) and namCamOffsetX ("H POSITION", -16..16). */
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
 extern void *g_testModeSprite;
-void *Alloc(unsigned long size);
 void MemoryManager_Free(void *p);
-void MemoryManager_TimedFree(void *p);
 void *AllocArray(int size);
 unsigned char GetVBlankFlag(void);
 void NamCam_Init(void);
@@ -1858,10 +1721,8 @@ int NamCam_GetImageHandle(void *out, int arg);
 void NamCam_LoadImage(void *handle, void *buf, void *out);
 void *StrPcb_GetInstance(void);
 unsigned char StrPcb_IsInErrorState(void *pcb);
-void Backup_PublishShadowCopy_Inline(void);
 int MonitorTest_Page(TestPage *self, int phase, int arg);
 void SpriteHandle_DrawAllLayersThunk1(void);
-void SpriteHandlePool_GC(void);
 }
 class CameraImage {
 public:
@@ -1919,7 +1780,6 @@ g_cameraTestImage = 0;
 extern "C"int CameraTest_Page(TestPage *self, int phase, int arg);
 
 
-
 /* ==== game/FlashFadeOverlay_Draw.c (0x80070ea8) ==== */
 #pragma cplusplus off
 C_REGION_BEGIN
@@ -1940,30 +1800,19 @@ C_REGION_END
 /* ==== game/LampTestIndiv_Page.cpp (0x800712d8) ==== */
 #pragma cplusplus on
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
-void *StrPcb_GetInstance(void);
 void StrPcb_SetStatusBits(void *pcb, int bits, int on);
 void StrPcb_ClearStatusBits(void *pcb, int bits);
-int MonitorTest_Page(TestPage *, int, int);
 }
 extern "C"int LampTestIndiv_Page(TestPage *self, int phase, int arg);
 
 
 /* ==== game/SwitchTest_Page.cpp (0x800715ac) ==== */
 extern "C" {
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
-}
-extern "C" {
 extern unsigned short g_jvsOperatorBits[16];
 
-int MonitorTest_Page(TestPage *, int, int);
 }
 static inline void SwitchTest_DrawItems(TestPage *self, MenuItem *it, int sel)
 {
@@ -1990,14 +1839,10 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg);
 
 /* ==== game/HandleInitialize_Page.cpp (0x80071ae0) ==== */
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 extern unsigned short g_jvsOperatorBits[16];
 
-void *StrPcb_GetInstance(void);
 void StrPcb_BeginTimedNeutral(void *pcb);
 int StrPcb_TimerTick(void *pcb);
 int StrPcb_GetReceivedPosData(void *pcb);
@@ -2005,22 +1850,16 @@ void StrPcb_SetPositionTarget(void *pcb, short pos);
 void JvsInput_SetSteeringCalibration(int raw);
 void JvsInput_SetAccelCalibration(int raw);
 void JvsInput_SetBrakeCalibration(int raw);
-void Backup_PublishShadowCopy_Inline(void);
-int SwitchTest_Page(TestPage *, int, int);
 }
 extern "C"int HandleInitialize_Page(TestPage *self, int phase, int arg);
 
 
 /* ==== game/MonitorTest_Page.cpp (0x80071e1c) ==== */
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
 extern int g_bootCountdownFrames;
-int UI_PageDispatcher(TestPage *self, int phase);
 }
 static inline unsigned char MonitorTest_IsSettled(void)
 {
@@ -2035,13 +1874,9 @@ extern "C"int MonitorTest_Page(TestPage *self, int phase, int arg);
 /* ==== game/GameSetting.c (0x80072074) ==== */
 
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
-void Backup_PublishShadowCopy_Inline(void);
 void PcbIdToIpAndModify(int);
 unsigned char PcbSlot_IsReadyByIndex(int);
 int PcbSync_CountJoinedPcbs(void);
@@ -2069,15 +1904,11 @@ int GameSetting_Page_VariantB(TestPage *self, int phase, int arg);
 int GameSetting_Page(TestPage *self, int phase, int arg);
 
 
-
 C_REGION_END
 
 /* ==== game/GameTestTopMenu_Page.cpp (0x80073878) ==== */
 #pragma cplusplus on
 extern "C"{
-void *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(void *, int);
-void DrawText(void *ctx, int x, int y, int color, float scale, const char *fmt, ...);
 }
 extern "C"{
 
@@ -2108,7 +1939,6 @@ int GameTestTopMenu_Page(TestPage *self, int mode, int arg);
 /* ==== game/ServiceMenu_Page.c (0x80073b00) ==== */
 #include "game/types/clJobRunner.h"
 extern "C"{
-int UI_PageDispatcher(TestPage *, int);
 extern void DisplayContext_Flush(void *ctx);
 extern void OperationClock_Commit(void);
 extern void ReleaseResource(int resId);
@@ -2288,12 +2118,6 @@ return 1;
 C_REGION_BEGIN
 
 
-
-
-
-
-
-
 int GameSetting_Page(TestPage *self, int phase, int arg)
 {
 InputPlayer *pl;
@@ -2437,12 +2261,6 @@ DrawText(self->text, 0x15e, 0x138, 4, 1.0f, "RED");
 }
 return 1;
 }
-
-
-
-
-
-
 
 
 int GameSetting_Page_VariantB(TestPage *self, int phase, int arg)
@@ -2613,9 +2431,6 @@ return 1;
 }
 
 
-
-
-
 int GameSetting_Page_VariantA(TestPage *self, int phase, int arg)
 {
 InputPlayer *pl;
@@ -2739,7 +2554,6 @@ C_REGION_END
 #pragma cplusplus on
 
 
-
 extern "C"int MonitorTest_Page(TestPage *self, int phase, int arg)
 {
 InputPlayer *pl;
@@ -2783,7 +2597,6 @@ DrawText(self->text, 0x2A, 0xA8, 7, 1.0f, "CAMERA CHECK");
 }
 return 1;
 }
-
 
 
 extern "C"int HandleInitialize_Page(TestPage *self, int phase, int arg)
@@ -2955,7 +2768,6 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
 #pragma pop
 
 
-
 extern "C"int LampTestIndiv_Page(TestPage *self, int phase, int arg)
 {
 InputPlayer *pl;
@@ -3020,7 +2832,6 @@ return 1;
 }
 #pragma cplusplus off
 C_REGION_BEGIN
-
 
 
 void FlashFadeOverlay_Draw(struct FlashOverlay *self, float x0, float y0, float x1, float y1, float u, float v)
@@ -3088,7 +2899,6 @@ HSD_StateInvalidate(0x7F);
 }
 C_REGION_END
 #pragma cplusplus on
-
 
 
 extern "C"int CameraTest_Page(TestPage *self, int phase, int arg)
@@ -3272,7 +3082,6 @@ return 1;
 }
 
 
-
 extern "C"int LampTest_Page(TestPage *self, int phase, int arg)
 {
 InputPlayer *pl;
@@ -3319,7 +3128,6 @@ SpriteHandlePool_GC();
 }
 return 1;
 }
-
 
 
 extern "C"int SpeakerTest_Page(TestPage *self, int phase, int arg)
@@ -4018,7 +3826,6 @@ return 1;
 }
 
 
-
 extern "C"int CardDataTransfer_UI(TestPage *self, int phase, int arg)
 {
 InputPlayer *pl;
@@ -4584,7 +4391,6 @@ return 1;
 }
 
 
-
 extern "C"int CardCreate_Page(TestPage *self, int phase, int arg)
 {
 
@@ -4727,7 +4533,6 @@ return 1;
 }
 
 
-
 extern "C"int CabinetSetting_Page(TestPage *self, int phase, int arg)
 {
 InputPlayer *pl;
@@ -4784,7 +4589,6 @@ DrawText(self->text, 0x1DC, 0x78, 2, 1.0f, "OFF");
 }
 return 1;
 }
-
 
 
 extern "C"int ClockSetting_Page(TestPage *self, int phase, int arg)
@@ -4887,7 +4691,6 @@ days[t.wday], t.hour, t.min, t.sec);
 }
 return 1;
 }
-
 
 
 extern "C"int OperationTime_Page(TestPage *self, int phase, int arg)
@@ -5003,7 +4806,6 @@ DrawText(self->text, 420, (row + 7) * 24, 7, 1.0f, "%05.1f%%", 100.0f * ta150Sha
 return 1;
 }
 }
-
 
 
 extern "C"int Bookkeeping_GrandPrixPage(TestPage *self, int phase, int arg)
@@ -5146,7 +4948,6 @@ DrawText(self->text, 126, (row + 7) * 24, 7, 1.0f, "%05.1f%%, %05.1f%%, %05.1f%%
 return 1;
 }
 }
-
 
 
 extern "C"int Bookkeeping_TimeAttackPage(TestPage *self, int phase, int unused)
@@ -5366,7 +5167,6 @@ return 1;
 }
 
 
-
 extern "C"int BackupMemoryInitialize_Page(TestPage *self, int phase, int arg)
 {
 InputPlayer *pl;
@@ -5505,7 +5305,6 @@ return 1;
 }
 
 
-
 extern "C"int SystemInfo_UI(TestPage *self, int phase, int arg)
 {
 OSCalendarTime t;
@@ -5541,7 +5340,6 @@ return 1;
 }
 #pragma cplusplus off
 C_REGION_BEGIN
-
 
 
 int UI_PageDispatcher(TestPage *self, int phase)
