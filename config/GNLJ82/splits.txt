@@ -5051,9 +5051,6 @@ triforce/amboot.c:
 	.rodata     start:0x803F25F0 end:0x803F2668
 	.sdata      start:0x806D0C20 end:0x806D0C28
 
-triforce/amcoin_tables.c:
-	.rodata     start:0x803F2668 end:0x803F2768
-
 triforce/ambackup.c:
 	.text       start:0x80288048 end:0x80288CC8
 	.bss        start:0x806835E0 end:0x80690E20
@@ -5061,6 +5058,7 @@ triforce/ambackup.c:
 
 triforce/amcoin.c:
 	.text       start:0x80288CC8 end:0x8028A598
+	.rodata     start:0x803F2668 end:0x803F2768
 	.bss        start:0x80690E20 end:0x806910B8
 	.sdata2     start:0x806DC920 end:0x806DC930
 

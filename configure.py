@@ -1408,7 +1408,6 @@ config.libs = [
             Object(Matching, "triforce/amboot.c"),
             Object(Matching, "triforce/ambackup.c", extra_cflags=["-use_lmw_stmw on"], mw_version="GC/1.3"),
             Object(Matching, "triforce/amcoin.c", extra_cflags=["-use_lmw_stmw on"]),
-            Object(Matching, "triforce/amcoin_tables.c", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "triforce/amjvs.c", extra_cflags=["-rostr", "-use_lmw_stmw on"]),
             Object(Matching, "triforce/amnet.c", extra_cflags=["-rostr", "-use_lmw_stmw on"]),
             Object(Matching, "triforce/amsock.c", extra_cflags=["-use_lmw_stmw on"]),

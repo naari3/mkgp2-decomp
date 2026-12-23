@@ -1753,3 +1753,4 @@ include path (`MslObject` in configure.py).
 - 2026-12-23 lane 2: include/game/types/ItemPick.h (a per-TU view used only by KartItem.cpp) is gone; KartItem.cpp uses the real type, `RearTarget` (new include/game/types/RearTarget.h, moved out of ItemEffectState.cpp): `->index` is `->side`, the raw `[3]`/`[0]` reads are `->repeat`/`->kart`. No symbol names changed. Port-patched file touched: KartItem.cpp (its patch's dry run fails the same 2 hunks as before; the first hunk's last context line was the ItemPick include).
 
 - 2026-12-23 lane 1: triforce/amcoin_state.c is merged into triforce/amcoin.c (unit removed; splits.txt and configure.py updated). `Coin`, `Event`, `StrBuf` are defined at the end of amcoin.c, `kAmCoinFmtCredit`/`kAmCoinFmtCoinsPerCredit` at its top. No port patch names either file.
+- 2026-12-23 lane 1: triforce/amcoin_tables.c is merged into triforce/amcoin.c as well (`DefaultConfig`, `CoinTable` at the top).
