@@ -47,7 +47,7 @@ void CObj_DebugVizPathFlush(SceneCamera *cam);
 #include "game/clGame.h"
 #include "game/auto_ONKARTHIT_block.h"
 void clCamera_DebugDraw(SceneCamera *cam);
-void Object_RenderJObjIfWithinRange(void *obj);
+#include "game/LakituStart.h"
 void Jyugemu_Flag_Render(void *p);
 void Jyugemu_ReverseFlag_Render(void *p);
 void LapBannerScene_RenderIfActive(void *p);

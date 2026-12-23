@@ -85,7 +85,7 @@ extern unsigned char IsCardValid(void);
 extern unsigned char IsRaceStarted(void);
 extern void ItemObjectManager_PerFrameUpdate(void *);
 extern void ItemObjectManager_Update(void);
-extern void LakituStart_UpdateCountdown(void *);
+#include "game/LakituStart.h"
 #include "game/MiniGame.h"
 extern void Object_SetByte10_Return1(void *, int);
 extern void PSMTXCopy(float (*)[4], float (*)[4]);

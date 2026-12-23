@@ -82,7 +82,7 @@ InputPlayer *InputMgr_GetPlayer(void *, int);
 unsigned char IsRaceStarted();
 unsigned char NokoNokoChallenge_HandleBrakeInput(void *, int);
 void ChallengeGoalCamera_Update(void *, void *, void *);
-void LakituStart_UpdateCountdown(void *);
+#include "game/LakituStart.h"
 void SpriteLayer_SetResource(void *, int);
 unsigned char IsCardValid();
 int CObj_GetEyePosition(void *, Vec3 *);
