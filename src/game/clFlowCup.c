@@ -16,6 +16,7 @@ extern unsigned char g_allCupsComplete[1];
  * Keep fragment order equal to target extab/extabindex and .text order.
  */
 #include "game/clFlow.h"
+#include "game/MenuInput.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/types/InputState.h"
@@ -52,7 +53,6 @@ struct SpriteInfo {
 extern "C" {
 #endif
 extern CupName g_cupNames[];
-extern InputState *g_pInputState;
 extern int g_roundIndex;
 void ReleaseResource(int);
 
@@ -128,14 +128,6 @@ extern void PreloadResource(int);
 extern void SetSyncTarget(int);
 extern unsigned char PlayerData_HasReachedRound(void *data, int cc, int idx, int n);
 
-static inline InputState *input_state(void) {
-    InputState *state = g_pInputState;
-
-    if (state == 0) {
-        return 0;
-    }
-    return state;
-}
 
 /* === clFlowCup_Update (C++) === */
 extern int CupTile_StateChange(clFlowCup *self, int idx, int mode);
@@ -396,8 +388,8 @@ clFlowCup::clFlowCup() {
         pageCaption = new Sprite(0xC8, 0, (-26.0f), 45.0f, 1.0f, 1.0f, 0.0f, 1.0f);
         Sprite_SetAnimParam(pageCaption, 0x1AD4, 0x1AE3);
     }
-    if (input_state() != 0) {
-        InputState *s = input_state();
+    if (MenuInput_Get() != 0) {
+        InputState *s = MenuInput_Get();
         s->enabled = 1;
         s->held = 0;
         s->edge = 0;
@@ -417,8 +409,8 @@ clFlowCup::~clFlowCup() {
 
     DestroyRumbleController();
     g_roundIndex = GetRound(self);
-    if (input_state() != 0) {
-        InputState *state = input_state();
+    if (MenuInput_Get() != 0) {
+        InputState *state = MenuInput_Get();
 
         state->enabled = 0;
         state->held = 0;
@@ -525,8 +517,8 @@ int clFlowCup::Update() {
         int prev = self->round;
         int st;
 
-        if (input_state() != 0) {
-            { InputState *st = input_state(); self->round += st->dir; }
+        if (MenuInput_Get() != 0) {
+            { InputState *st = MenuInput_Get(); self->round += st->dir; }
             if (self->round > 6) {
                 if (self->mode == 0 && self->lastCupOpen == 0) {
                     self->round = 6;
@@ -573,10 +565,10 @@ int clFlowCup::Update() {
         case -1:
             CountDown(self);
             InputMgr_GetPlayer(GetInputManager(), 0);
-            if (input_state()->held == 1 || self->timeLeft < 0.0f) {
+            if (MenuInput_Get()->held == 1 || self->timeLeft < 0.0f) {
                 SetRumbleMode(0, 1, 1);
-                if (input_state() != 0) {
-                    InputState *state = input_state();
+                if (MenuInput_Get() != 0) {
+                    InputState *state = MenuInput_Get();
 
                     state->enabled = 0;
                     state->held = 0;

@@ -1,4 +1,5 @@
 #include "game/clFlow.h"
+#include "game/MenuInput.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/types/bitfields.h"
@@ -39,7 +40,6 @@ void SetSyncTarget(int);
 int RoundTiles_SetState(clFlowRound *self, int i, int flag);
 extern int g_ccClass;
 extern int g_cupId;
-extern InputState *g_pInputState;
 extern int g_roundIndex;
 extern PlayerData g_playerData;
 short GetCourseShortIdByCupAndMirror(int cup, int mirror);
@@ -116,18 +116,10 @@ const RoundArrow kRoundArrows[4] = {
 };
 }
 
-static inline InputState *input_state(void) {
-    InputState *state = g_pInputState;
-
-    if (state == 0) {
-        return 0;
-    }
-    return state;
-}
 
 static inline void input_reset(void) {
-    if (input_state() != 0) {
-        InputState *state = input_state();
+    if (MenuInput_Get() != 0) {
+        InputState *state = MenuInput_Get();
 
         state->enabled = 0;
         state->held = 0;
@@ -331,8 +323,8 @@ clFlowRound::clFlowRound() {
     if (self->mode == 1) {
         self->modeFlag = new SprFlag;
     }
-    if (input_state() != 0) {
-        InputState *state = input_state();
+    if (MenuInput_Get() != 0) {
+        InputState *state = MenuInput_Get();
 
         state->enabled = 1;
         state->held = 0;
@@ -443,8 +435,8 @@ int clFlowRound::Update() {
         break;
     case 1:
         prev = self->round;
-        if (input_state() != 0) {
-            { InputState *st = input_state(); self->round += st->dir; }
+        if (MenuInput_Get() != 0) {
+            { InputState *st = MenuInput_Get(); self->round += st->dir; }
             if (self->round > self->unlocked - 1) {
                 self->round = self->unlocked - 1;
             }
@@ -667,7 +659,7 @@ static int CheckDecide(clFlowRound *self) {
     case -1:
         self->timeLeft -= 0.016666668f;
         InputMgr_GetPlayer(GetInputManager(), 0);
-        if (input_state()->held == 1 || self->timeLeft < 0.0f) {
+        if (MenuInput_Get()->held == 1 || self->timeLeft < 0.0f) {
             input_reset();
             SetRumbleMode(0, 1, 1);
             {

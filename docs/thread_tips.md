@@ -6790,8 +6790,13 @@ Voice ids (RaceVoice file table) have names but are not applied yet.
   changes the code), extlib's GXChannel_BindInline (calling
   GXChannel_Bind itself is not auto-inlined), and the per-item
   *_OrbitBack statics (separate functions in the DOL, constants differ).
-- Not done for scope: the clMenuInput accessor (GetInput / input_state,
-  about 25 copies) is mostly in lane 3's range or pc-patched files.
+- The clMenuInput accessor (GetInput / input_state): lane 3 moved the
+  copies in clFlowCup, clFlowRound, clFlowRoulette, clFlowNamcam and
+  clCSSceneNextRace to game/MenuInput.h (MenuInput_Get). The `if (s == 0)
+  return 0; return s;` form compiles the same as SINGLETON_INSTANCE. Kept:
+  clFlowCard's GetInput (a local copy first changes the register),
+  clFlowChara (declares g_pInputState as char * and expands it by hand),
+  and the copies in shared headers and pc-patched files.
 
 ## Permuter marks: natural forms tried (lane 1, 12-23)
 

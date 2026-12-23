@@ -23,6 +23,7 @@
  *     the namcam pointer in r30 as in the target.
  */
 #include "game/sprite/Sprite.h"
+#include "game/MenuInput.h"
 #include "game/GameIds.h"
 #include "game/voice/RaceVoice.h"
 #include "game/Rumble.h"
@@ -37,7 +38,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern "C" {
-extern InputState *g_pInputState;
 
 void *GetInputManager(void);
 class clInputInterface *InputMgr_GetPlayer(void *mgr, int index);
@@ -85,9 +85,6 @@ extern const f32 FLOAT_NAMCAM_BOTTOM;
 
 #include "game/types/clInputInterface.h"
 
-static inline InputState *GetInput(void) {
-    return SINGLETON_INSTANCE(g_pInputState);
-}
 
 struct MileageEntry {
     int miles;
@@ -154,7 +151,7 @@ clFlowNamcam::clFlowNamcam() {
     namcam=new NamCamCapture;
     next=-1;
     namcam->Start();
-    if(GetInput()) { InputState* input=GetInput(); input->enabled=1; input->held=0; input->edge=0; }
+    if(MenuInput_Get()) { InputState* input=MenuInput_Get(); input->enabled=1; input->held=0; input->edge=0; }
     SetupBgSprites(0); g_confirmFlag=0;
     unsigned char allow=1;
     if(g_gameMode != GAMEMODE_VS && !g_playerData.camera) allow=0;
@@ -177,8 +174,8 @@ clFlowNamcam::~clFlowNamcam() {
     int i;
 
     EndScreenFade(1);
-    if (GetInput()) {
-        InputState *input = GetInput();
+    if (MenuInput_Get()) {
+        InputState *input = MenuInput_Get();
         input->enabled = 0;
         input->held = 0;
         input->edge = 0;
@@ -246,10 +243,10 @@ int clFlowNamcam::Update() {
     }
     Sprite_AdvanceAnim(background, 0.0165f);
     namcam->Pump();
-    input = GetInput();
+    input = MenuInput_Get();
     if (input != 0) {
         prev = selection;
-        if (GetInput()->dir > 0) {
+        if (MenuInput_Get()->dir > 0) {
             for (n = 0xb; n != 0; n--) {
                 if (++selection >= 0xb) {
                     selection = 0;
@@ -258,7 +255,7 @@ int clFlowNamcam::Update() {
                     break;
                 }
             }
-        } else if (GetInput()->dir < 0) {
+        } else if (MenuInput_Get()->dir < 0) {
             for (n = 0xb; n != 0; n--) {
                 if (--selection < 0) {
                     selection = 0xa;
