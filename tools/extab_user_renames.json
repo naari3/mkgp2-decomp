@@ -7059,11 +7059,6 @@
     "@87": "global:lbl_803EF8F4",
     "@88": "global:sdata_806D0728_data_804EEC10"
   },
-  "src/game/ConfettiField.cpp": {
-    "Draw__13ConfettiFieldFv": "ConfettiField_Draw",
-    "Update__13ConfettiFieldFv": "ConfettiField_Update",
-    "__dt__13ConfettiFieldFv": "ConfettiField_dtor"
-  },
   "src/game/ResultFxScene.cpp": {
     "__RTTI__17clCSPartsInerface": "data_8048EC90_data_806CF6BC",
     "@254": "lbl_80360744",

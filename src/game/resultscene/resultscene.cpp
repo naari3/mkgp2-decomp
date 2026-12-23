@@ -210,7 +210,7 @@ void clAccoladeTask::Draw() {
     int i;
     if (drawPending) {
         platform->Render();
-        ConfettiField_Draw(confetti);
+        confetti->Draw();
         SpriteHandle_DrawOnce(&dim, 0);
         SpriteHandle_DrawOnce(&fade, 7);
         if (stage >= 3) SpriteAnim_Draw((Sprite *)sprite);
@@ -276,7 +276,7 @@ void clAccoladeTask::Update() {
     }
     timer += 1.0f;
     platform->Update();
-    ConfettiField_Update(confetti);
+    confetti->Update();
     if (stage >= 3) Sprite_AdvanceAnim((Sprite *)sprite, 0.0165f);
     if (!drawPending) drawPending = 1;
 }
@@ -287,7 +287,7 @@ unsigned char clAccoladeTask::IsFinished() {
 
 clAccoladeTask::~clAccoladeTask() {
     Sprite_Destroy((Sprite *)sprite, 1);
-    ConfettiField_dtor(confetti, 1);
+    delete confetti;
     delete platform;
     SpriteHandle_ResetAll();
 }
