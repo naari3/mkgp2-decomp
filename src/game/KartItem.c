@@ -1752,10 +1752,6 @@ out[3][2] = m[2][3];
 typedef struct HSD_AObj HSD_AObj;
 typedef struct HSD_DObj HSD_DObj;
 typedef struct HSD_RObj HSD_RObj;
-typedef struct KartDriverJoints {
-unsigned char pad000[0xE8];
-HSD_JObj *joints[18];
-} KartDriverJoints;
 extern void __assert(const char *file, int line, const char *expr);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 static inline unsigned char HSD_JObjMtxIsDirty_p8(HSD_JObj *jobj)
@@ -1775,58 +1771,58 @@ static inline float (*JointMatrix_p8(HSD_JObj *jobj))[4]
 return jobj == 0 ? 0 : HSD_JObjGetMtxPtr(jobj);
 }
 
-float (*KartDriver_GetJointByIdx_p8(KartDriverJoints *driver, int idx))[4]
+float (*KartDriver_GetJointByIdx_p8(KartDriver *driver, int idx))[4]
 {
 if (idx == 0) {
-return JointMatrix_p8(driver->joints[0]);
+return JointMatrix_p8(driver->wheel[0]);
 }
 if (idx == 1) {
-return JointMatrix_p8(driver->joints[1]);
+return JointMatrix_p8(driver->wheel[1]);
 }
 if (idx == 2) {
-return JointMatrix_p8(driver->joints[2]);
+return JointMatrix_p8(driver->wheel[2]);
 }
 if (idx == 3) {
-return JointMatrix_p8(driver->joints[3]);
+return JointMatrix_p8(driver->wheel[3]);
 }
 if (idx == 4) {
-return JointMatrix_p8(driver->joints[4]);
+return JointMatrix_p8((HSD_JObj *)driver->ground[0]);
 }
 if (idx == 5) {
-return JointMatrix_p8(driver->joints[5]);
+return JointMatrix_p8((HSD_JObj *)driver->ground[1]);
 }
 if (idx == 6) {
-return JointMatrix_p8(driver->joints[6]);
+return JointMatrix_p8((HSD_JObj *)driver->ground[2]);
 }
 if (idx == 7) {
-return JointMatrix_p8(driver->joints[7]);
+return JointMatrix_p8((HSD_JObj *)driver->ground[3]);
 }
 if (idx == 8) {
-return JointMatrix_p8(driver->joints[9]);
+return JointMatrix_p8(driver->engine);
 }
 if (idx == 9) {
-return JointMatrix_p8(driver->joints[10]);
+return JointMatrix_p8(driver->body);
 }
 if (idx == 12) {
-return JointMatrix_p8(driver->joints[13]);
+return JointMatrix_p8(driver->handNull);
 }
 if (idx == 13) {
-return JointMatrix_p8(driver->joints[14]);
+return JointMatrix_p8(driver->teresa);
 }
 if (idx == 14) {
-return JointMatrix_p8(driver->joints[15]);
+return JointMatrix_p8(driver->info);
 }
 if (idx == 15) {
-return JointMatrix_p8(driver->joints[16]);
+return JointMatrix_p8(driver->head);
 }
-if (idx == 16 && driver->joints[17] != 0) {
-return JointMatrix_p8(driver->joints[17]);
+if (idx == 16 && driver->fireJoint != 0) {
+return JointMatrix_p8(driver->fireJoint);
 }
 if (idx == 10) {
-return JointMatrix_p8(driver->joints[11]);
+return JointMatrix_p8(driver->mufflerL);
 }
 if (idx == 11) {
-return JointMatrix_p8(driver->joints[12]);
+return JointMatrix_p8(driver->mufflerR);
 }
 return 0;
 }
