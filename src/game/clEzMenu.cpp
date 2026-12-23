@@ -191,16 +191,13 @@ void clEzMenu::TickFinish() {
     self->done = 1;
 }
 
-/* The target indexes sprites[i] without strength reduction in this function. */
-/* fakematch (pragma): opt_strength_reduction off only around this function; the target
- * does not come out without it. natural: the same code without the pragma. */
-#pragma opt_strength_reduction off
+/* The grey is written out in each call; a local holding the packed colour
+ * changes which saved register the loop offset gets. */
 void clEzMenu::TickLevelFadeOut() {
     clEzMenu *self = this;
     unsigned int v = self->fade.p->Value();
-    unsigned int c = MenuRGBA(v, v, v, 255);
-    for (int i = 26; i < 32; ++i) self->sprites[i].SetColor(c);
-    for (int i = 32; i < 35; ++i) self->sprites[i].SetColor(c);
+    for (int i = 26; i < 32; ++i) self->sprites[i].SetColor(MenuRGBA(v, v, v, 255));
+    for (int i = 32; i < 35; ++i) self->sprites[i].SetColor(MenuRGBA(v, v, v, 255));
     self->fade.p->Step();
     if (self->fade.p->Done()) {
         for (int i = 26; i < 32; ++i) self->sprites[i].SetColor(255);
@@ -208,7 +205,6 @@ void clEzMenu::TickLevelFadeOut() {
         self->state = 13;
     }
 }
-#pragma opt_strength_reduction reset
 
 void clEzMenu::DrawLevel() {
     clEzMenu *self = this;
