@@ -4142,6 +4142,11 @@ confirmed by a landed unit: none of the four passes the next check.
   CardBuy's constructor) has to come before 20.0f, and CardEntry's
   constructor reads 213, 426, 193, 346, 290, 0.5, 100, 126, `"'"`, 160, 152 in
   the target against 213, 290, 426, 0.5, 100, 126, `"'"`, 193, 160, 152 built.
+  SpritePair's constructor (expanded into clFlowCard's) holds 193/450 and
+  346/454, but the target pools them apart: 450 alone at 0x806D9A48, 454
+  inside NameEntry's constructor group, 193 and 346 inside CardEntry's
+  constructor group. No real function generates only 450 that early; left
+  as is (no helpers added just for the order).
 
 ## Class names left in a string pool: three real causes (12-22)
 
