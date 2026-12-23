@@ -28,15 +28,15 @@ struct BootState {
     unsigned short mbVer;
     Word2 gameId;              /* 0x08 */
     unsigned char commVer;     /* 0x10 */
-    unsigned char unk11;
+    unsigned char pad11;       /* AmInfo (amsys.c) padding; copied, never read */
     unsigned short boardId;    /* 0x12 */
     unsigned short netVer;
-    unsigned short unk16;
+    unsigned short pad16;      /* AmInfo pad16 */
     Word5 serial;              /* 0x18, "MAIN  BD ID" */
     Word5 mbSerial;            /* 0x2C, "MEDIA BD ID" */
     Word2 date;                /* 0x40 */
     Word5 netSerial;           /* 0x48 */
-    unsigned int unk5C;
+    unsigned int pad5C;        /* first word of AmInfo pad5C */
 
     /* Written out: with the implicit one the compiler emits
      * ServiceButton_Handler and Frame_UpdatePerFrameState after the
@@ -49,15 +49,15 @@ struct BootState {
         mbVer = o.mbVer;
         gameId = o.gameId;
         commVer = o.commVer;
-        unk11 = o.unk11;
+        pad11 = o.pad11;
         boardId = o.boardId;
         netVer = o.netVer;
-        unk16 = o.unk16;
+        pad16 = o.pad16;
         serial = o.serial;
         mbSerial = o.mbSerial;
         date = o.date;
         netSerial = o.netSerial;
-        unk5C = o.unk5C;
+        pad5C = o.pad5C;
         return *this;
     }
 };
