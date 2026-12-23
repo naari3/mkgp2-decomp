@@ -189,6 +189,7 @@ static inline void Mtx44_FromEulerXYZTrans_ByValue(Matrix*m,MgrVec v,EulerAngles
 #endif
 void Mtx44_Inverse_GaussJordan(Matrix*,const Matrix*);
 extern Camera g_drawEffectCamera;
+DrawEffect g_drawEffectSlots[0x200];
 }
 static inline void BuildCamera(MgrVec origin,const MgrVec& target) {
     EulerAngles rotation;
