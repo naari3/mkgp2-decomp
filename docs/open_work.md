@@ -341,6 +341,10 @@ used to force an order.
   unsigned char definitions since 12-23 evening). MiniGame.c's
   g_nokoNokoCoinTables mixes step tables with plain int arrays (YI), so its
   casts stay.
+  FlowDispatcher.cpp still prints its debug messages as `text + 0x42c` off
+  sSpeedCurves (the .rodata base) and kFlowDebugText: as literals they would
+  have to come out in kFlowDebugText's order ("application\n" first, which no
+  function before the inline constructor uses), not tried yet.
 
 ## Local structs that copy a shared type (lane 2, 12-23)
 
