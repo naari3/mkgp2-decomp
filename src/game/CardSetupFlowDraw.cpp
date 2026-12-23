@@ -70,11 +70,6 @@ struct SetupReceipt;
 
 #include "game/types/clRsCardT1.h"
 
-struct PrintKartHolder {
-    FlowPanel *p;
-    PrintKartHolder(FlowPanel *q) : p(q) {}
-    ~PrintKartHolder() throw() { delete p; }
-};
 struct PrintSprite { ~PrintSprite(); };
 template <class T> struct PrintOwn {
     T *p;
@@ -139,7 +134,7 @@ struct clRsCard : clSceneInterface {
     std::auto_ptr<clIntCounter> fader;
     int state, selection;
     SetupName *name;
-    PrintKartHolder kart;
+    std::auto_ptr<FlowPanel> kart;
     SetupReceipt *receipt;
     clRsCard();
     ~clRsCard();
@@ -206,7 +201,7 @@ void clRsCard::Draw() {
     if (!this->done) {
         if (this->state == 4) NameEntry_Draw(this->name);
         this->list->Draw();
-        this->kart.p->Draw();
+        this->kart->Draw();
         HSD_StateInvalidate(-1);
     }
 }
@@ -224,7 +219,7 @@ void clRsCard::Update() {
         case 2:
             this->fader->Step();
             if (this->fader->Done() || input->held == 1) {
-                this->kart.p->Close();
+                this->kart->Close();
                 this->state = 13;
             }
             break;
@@ -246,7 +241,7 @@ void clRsCard::Update() {
             break;
         }
         case 14:
-            if (this->list->entries.count <= 0 && this->kart.p->state == 0) {
+            if (this->list->entries.count <= 0 && this->kart->state == 0) {
                 this->done = 1;
                 this->state = -1;
             }
@@ -254,7 +249,7 @@ void clRsCard::Update() {
         }
         this->list->Update();
         if (this->receipt) CardEntry_Draw(this->receipt);
-        this->kart.p->Update(0);
+        this->kart->Update(0);
     }
 }
 
@@ -367,12 +362,12 @@ void clRsCard::Initial() {
             this->state = 2;
             int duration = g_cardFadeFrames;
             this->fader->Set(0, duration, (short)duration);
-            clFlowKart_SetupTextLayout(this->kart.p, 6);
+            clFlowKart_SetupTextLayout(this->kart.get(), 6);
         } else if (Sci2Card_GetReceiptTestFlag()) {
             this->state = 2;
             int duration = g_cardFadeFrames;
             this->fader->Set(0, duration, (short)duration);
-            clFlowKart_SetupTextLayout(this->kart.p, 7);
+            clFlowKart_SetupTextLayout(this->kart.get(), 7);
         } else {
             g_cardMenuStep = 5;
             FlowSceneList *list = this->list.get();
@@ -412,8 +407,8 @@ clRsCard::clRsCard() : list(new clMnTaskManager), fader(new clIntCounter),
     if (GetInput()) SetInput(1);
     fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
     name = new SetupName(!isJapanese());
-    kart.p->showBg = 1;
-    kart.p->autoClose = 0;
+    kart->showBg = 1;
+    kart->autoClose = 0;
 }
 
 void clRsCardT1::Draw() {

@@ -24,7 +24,7 @@ static inline void StepSaveFade(clMnCardT01 *self, InputState *input) {
     clIntCounter *f = (clIntCounter *)self->fader.get();
     BuyFadeTick(f);
     if (input->held == 1 || ((clIntCounter *)self->fader.get())->Done()) {
-        self->window.p->Close();
+        self->window->Close();
         self->subState = 3;
     }
 }
@@ -92,7 +92,7 @@ clMnCardT01::clMnCardT01(int arg)
     prompt.p->SetBackHandlePos(lbl_806DA7E4, lbl_806DA7E8);
     SpritePairOwner_Tick(prompt.p);
     prompt.p->FadeIn();
-    window.p->showBg = 1;
+    window->showBg = 1;
 }
 
 clMnCardT01::~clMnCardT01() {
@@ -172,9 +172,9 @@ purchase:
     self->prompt.p->FadeOut(); ChoicePanel_Close(self->detail); UiSE_Decide2();
     self->state = 6; self->subState = 1;
     card_save_trigger(0);
-    if (*(int *)self->window.p) self->window.p->Close();
-    if (g_playerData.HasExtraItem() == 1) clFlowKart_SetupTextLayout(self->window.p, 1);
-    else clFlowKart_SetupTextLayout(self->window.p, 0);
+    if (*(int *)self->window.get()) self->window->Close();
+    if (g_playerData.HasExtraItem() == 1) clFlowKart_SetupTextLayout(self->window.get(), 1);
+    else clFlowKart_SetupTextLayout(self->window.get(), 0);
 }
 
 void clMnCardT01::FadeOut() {
@@ -232,7 +232,7 @@ void clMnCardT01::Update() {
                     self->fader->Set(0, lbl_806DA848, (short)lbl_806DA848);
                     CreditMgr_TryConfirmPlay(2);
                     break;
-                case 6: case 7: self->window.p->Close(); self->state = -1; break;
+                case 6: case 7: self->window->Close(); self->state = -1; break;
                 }
             }
             break;
@@ -241,7 +241,7 @@ void clMnCardT01::Update() {
             break;
         }
         case 3:
-            if (MsgPopup_GetCurrent() == -1) { self->window.p->Close(); self->state = 7; }
+            if (MsgPopup_GetCurrent() == -1) { self->window->Close(); self->state = 7; }
             break;
         }
         break;
@@ -265,7 +265,7 @@ void clMnCardT01::Update() {
         else ChoicePanel_Update(self->detail, SINGLETON_INSTANCE(g_pInputState)->dir, 0);
     }
     CoinCounter_Draw(self->counter);
-    UpdateKart(self->window.p);
+    UpdateKart(self->window.get());
     SpritePairOwner_Tick(self->prompt.p);
 }
 
@@ -273,7 +273,7 @@ extern "C" { void CoinCounter_Update(void *); }
 void clMnCardT01::Draw() {
     if (detail) ChoicePanel_Draw(detail);
     if (counter) CoinCounter_Update(counter);
-    window.p->Draw();
+    window->Draw();
     prompt.p->Draw();
 }
 

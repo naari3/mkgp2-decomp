@@ -6308,7 +6308,12 @@ Other holders checked the same day (each was a struct with `T *p` and
 `~X() throw() { delete p; }`):
 
 - std::auto_ptr and matching: DigitOwner, FollowerCursorOwner,
-  GpPayloadHolder, C8PromptHolder, C8BoxHolder.
+  GpPayloadHolder, C8PromptHolder, C8BoxHolder, PrintKartHolder,
+  CoinWindowHolder (the last two hold a FlowPanel; its destructor's home is
+  still named `__dt__15Own<9FlowPanel>Fv` in clFlowCard, reached through a
+  key in each unit's block).
+- The `Own<T>` of anon_8021BC44Types.h (clCSSceneAccoladeTA): with auto_ptr
+  the constructor differs by 24 bytes at 0x8021C4FC. Left as it is.
 - NamCamFlow's three (NamCamSessionHolder, NamCamScaleHolder,
   NamCamListHolder) compile to the same code as auto_ptr but the unit's
   weak destructors change order. Target: ~SessionHolder, ~BufferOwner,
@@ -6321,9 +6326,11 @@ Other holders checked the same day (each was a struct with `T *p` and
 - AIOwn (clCarObject, clEnemyThink) has auto_ptr's interface, but see the
   clCarObject::Tick note above before converting it.
 - Not tried yet: C7Owner (CarBodyDamage, its destructors are placed by the
-  header's section), Own, OwnX, OwnPtr, PrintOwn, PrintKartHolder,
-  CoinWindowHolder, and the ones without `throw()` (ImageOwner,
-  TransitionOwner, DetailHolder).
+  header's section), clFlowCard's Own and OwnX, OwnPtr, PrintOwn (no
+  constructor, so not auto_ptr as written), and the ones without `throw()`
+  (ImageOwner, TransitionOwner, DetailHolder).
+- A header change needs `rm -rf build/GNLJ82/src` before judging: a stale
+  object of another unit made this batch look 36,000 bytes off.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
