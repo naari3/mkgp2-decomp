@@ -4978,7 +4978,7 @@ void ItemEffect_Trap(ItemStateBlock *self, int idx, void *arg) { /* 0x80051834 s
     }
     {
         typedef struct { int a, b; } TrapPair;
-        self->owner->driver->itemBus->timer28 = scale;
+        self->owner->driver->itemBus->slipYawRate = scale;
         *(TrapPair *)&self->activeId = *(const TrapPair *)&sTrapItems[idx].valC;
     }
 }

@@ -189,3 +189,4 @@ Offset- or number-style names left alone, and why:
 - BackupData: itemButton2000/itemButton400 -> itemButtonBlue/itemButtonRed
   (the ITEM BUTTON setting shows BLUE, RED or BLUE&RED); clButtonChecker:
   button2000/button400 -> bluePressed/redPressed.
+- clCGameMR: m60 -> coinBurst. ItemEffectBus: timer28 -> slipYawRate.
