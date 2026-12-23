@@ -47,7 +47,6 @@ extern unsigned long strlen(const char *);
 void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
 void clCSResultChallenge_Load(void);
-void clCSResultChallenge_TickHud(class clCSResultChallenge *self);
 extern "C" void ChallengeResultHud_Update(HudResSet *set);
 void ChallengeResultHud_AnimResult(struct HudResSet *o);
 void ChallengeResultHud_AnimExtra(struct HudResSet *o);
@@ -367,7 +366,7 @@ void clCSResultChallenge::Update() {
         Record_Rise(this);
         break;
     case 2:
-        clCSResultChallenge_TickHud(this);
+        TickHud();
         break;
     case 4:
         Record_WaitExit(this);
@@ -579,11 +578,11 @@ extern "C" void ChallengeResultHud_Update(HudResSet *set) {
  * the class destructor (368 bytes instead of 456), or, declared inline, it is
  * generated behind the constructor and not last (docs/thread_tips.md). */
 #pragma auto_inline off
-extern "C" void clCSResultChallenge_TickHud(clCSResultChallenge *self) {
-    ChallengeResultHud_Update(self->step.p);
-    if (self->step.p->state == 5) {
-        self->t = 0.0f;
-        self->state = 4;
+void clCSResultChallenge::TickHud() {
+    ChallengeResultHud_Update(this->step.p);
+    if (this->step.p->state == 5) {
+        this->t = 0.0f;
+        this->state = 4;
     }
 }
 #pragma auto_inline reset
