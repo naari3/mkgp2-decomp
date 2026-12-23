@@ -11903,7 +11903,7 @@
     "select_803BFA98": "global:lbl_803BFA98",
     "select_803BFAAC": "global:lbl_803BFAAC"
   },
-  "src/game/ItemAliasSprite.c": {
+  "src/game/ItemAliasSprite.cpp": {
     "__ct__7ResCtrlFv": "ResCtrl_Init"
   },
   "src/game/InputMgr.cpp": {
