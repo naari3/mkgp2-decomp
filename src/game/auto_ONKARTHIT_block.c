@@ -33,7 +33,7 @@ float g_boostBlendLevel;
 int g_coinAlternatingSe[2] = { 7, 8 };
 
 extern void KartMovement_SetReverse(void *, int);
-extern void SoundObj_PlaySE(void *, int);
+#include "game/KartAudioChannel.h"
 extern int WrapInRange(int, int, int);
 extern void DebugOverlay_KartPhysics(void *physics);
 
@@ -323,8 +323,6 @@ extern void ShadowBillboard_TriggerSpinFlash(void *);
 extern void SharedPtr_Init();
 extern void SoundCtrl_SetVolume(void *snd, float v);
 extern void SoundObj_PlaySE(void *snd, int id);
-extern void SoundObj_PlaySE_Direct(void *snd, int id);
-extern void SoundVolumePan_Update(void *snd);
 extern void SpeedBoost_Apply(void *obj, int id, float v);
 extern void StrPcb_SetCmdByte2d(void *pcb, int v);
 extern void StrPcb_SetCmdByte2e(void *pcb, int v);

@@ -95,7 +95,7 @@ extern float PSVECSquareMag(Vec3 *);
 #include "game/KartItem.h"
 #include "game/CoinMilage.h"
 extern void SetCourseScene3D(void *);
-extern void SoundObj_PlaySE(void *, int);
+#include "game/KartAudioChannel.h"
 extern void SoundObj_PlaySE_Direct(void *, int);
 extern void SoundVolumePan_Update(void *);
 extern void Vec3_Normalize(Vec3 *, Vec3 *);
@@ -142,7 +142,6 @@ extern float g_koopaFlameGrowMin;
 extern float g_koopaFlameGrowRange;
 int g_koopaFireballCooldown;
 extern unsigned char Contains__10ZoneVolumeFP4Vec3(void *, Vec3 *);
-extern void AudioChannel_DtorWithSeStop(void *, int);
 extern void ClRomTable_PurgeAll(void);
 extern void InputCmd_Dtor(void *, int);
 extern void ItemObjectManager_Reset(void);
