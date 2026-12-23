@@ -7603,6 +7603,17 @@ a block that ends where its range ends.
 
 ## Free functions left as they are, and why (lane 2, 12-23)
 
+- clCarObject's other C-named members (CarObject_GetRenderObj, _SetPosition,
+  _SetMatrix, _ApplyInput, KartItem_GetCurrentSpeedWithBonus and so on, lane 1
+  12-23): every caller must switch at once, and the callers hold the kart as
+  `void *` or as the C view CarObject (g_carObjects is `void *` in
+  clGameMain.cpp, CarObject * in clGameBattle, RaceScene_RenderPass and
+  TaModeInit, clCarObject * in TaMode_FrameUpdate). The PlayerCar helpers
+  (RCPlayerCar and the like) derive from the view on purpose (see
+  types/clCarObject.h). Typing g_carObjects as clCarObject * means
+  `new clCarObject` in the four scenes and clCarObject * parameters in
+  VoiceSystem_BindKartCarObject (RaceVoice), SetPlayerCarObject and the C
+  declarations: one coordinated pass, not started.
 - NamCamTexture_ctor/Restore: defined in a C region of clTPLLoad.cpp; the
   callers pass SavedGXState-shaped views (G2DGXState, TransitionEffect's
   rest + 3, NamCamFlow's display bytes, a local in clCSSceneAttract).
