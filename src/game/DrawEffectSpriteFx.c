@@ -270,7 +270,10 @@ extern unsigned char Resource_LoadTexUV(int id, float uv[2][2], int flags);
 static inline void Mtx44_TransformVec3_ByValue__CarrotItemEffect_Render(Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3((void *)out, (void *)m, (void *)&v); }
 #endif
 #define GXWGFifo (*(volatile WGPipeWord *)0xCC008000)
-static inline unsigned char Carrot_SetupGX(void)
+/* GX state for the carrot and ribbon trails: camera view matrix, alpha
+ * blend, one texture; position (f32), color (rgba8) and texcoord (f32)
+ * sent direct. 0 when there is no current camera. */
+static inline unsigned char SpriteFx_SetupGX(void)
 {
     void *cobj = HSD_CObjGetCurrent();
     if (cobj == 0) {
@@ -368,34 +371,6 @@ extern unsigned int __cvt_fp2unsigned(float f);
 static inline void Mtx44_TransformVec3_ByValue__KartShellRibbonDraw(Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3((void *)out, (void *)m, (void *)&v); }
 #endif
 extern float FAbs_FloatAsDouble(float f);
-static inline unsigned char Ribbon_SetupGX(void)
-{
-    void *cobj = HSD_CObjGetCurrent();
-    if (cobj == 0) {
-        return 0;
-    }
-    GXLoadPosMtxImm(HSD_CObjGetViewingMtxPtr(cobj), 0);
-    GXSetCurrentMtx(0);
-    GXSetAlphaCompare(4, 0, 1, 4, 0);
-    GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
-    HSD_StateSetCullMode(0);
-    GXSetZMode(1, 3, 1);
-    GXSetBlendMode(1, 4, 5, 15);
-    GXSetNumTexGens(1);
-    GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
-    GXSetNumChans(1);
-    GXSetNumTevStages(1);
-    GXSetTevOrder(0, 0, 0, 4);
-    GXSetTevOp(0, 0);
-    GXClearVtxDesc();
-    GXSetVtxDesc(9, 1);
-    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
-    GXSetVtxDesc(11, 1);
-    GXSetVtxAttrFmt(0, 11, 1, 5, 0);
-    GXSetVtxDesc(13, 1);
-    GXSetVtxAttrFmt(0, 13, 1, 4, 0);
-    return 1;
-}
 static inline int Ribbon_GetKind(int id)
 {
     switch (id) {
@@ -1107,7 +1082,7 @@ static const RibbonUvIdx sRibbonUvIdx = {{{0, 1}, {1, 1}, {1, 0}, {0, 0}}};
  * calculation. */
 void KartShellRibbonDraw(unsigned char *self)
 {
-    if (Ribbon_SetupGX()) {
+    if (SpriteFx_SetupGX()) {
         int color;
         Vec pts[8];
         float m[4][4];
@@ -1427,7 +1402,7 @@ void CarrotItemEffect_Render(ItemObject *self)
         Object_RenderJObjTree(self->sprite.object, 7);
     }
 
-    if (Carrot_SetupGX()) {
+    if (SpriteFx_SetupGX()) {
         Vec pts[8] = {
         {-1.61452f, 1.54501f, 0.18735999f},
         {1.58029f, 1.54501f, 0.18735999f},
