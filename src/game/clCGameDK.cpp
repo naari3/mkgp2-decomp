@@ -62,7 +62,7 @@ struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 
 #include "game/clDrawManager.h"
 #include "game/clRom.h"
-void DMAChannelManager_Init(void);
+#include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
@@ -99,7 +99,6 @@ extern VObj *g_itemBoxManager;
 extern void Vec3c_Dtor();
 void ClRomTable_PurgeAll(void);
 #include "game/MemoryManager_Alloc.h"
-void SceneDrawList_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void __destroy_arr(void *block, void *dtor, unsigned long size, unsigned long count);
 void NokoNoko_Shutdown(void);

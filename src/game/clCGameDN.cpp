@@ -64,7 +64,7 @@ extern int g_pcbSlotMode;
 
 #include "game/clDrawManager.h"
 #include "game/clRom.h"
-void DMAChannelManager_Init(void);
+#include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
@@ -203,7 +203,6 @@ void SetPlayerCarObject(void *car);
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
 void *GetRaceContextPtr(void);
-void SceneDrawList_Reset(void);
 void SpriteHandle_ResetAll(void);
 }
 

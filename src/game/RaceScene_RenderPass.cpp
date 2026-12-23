@@ -178,7 +178,7 @@ void SetSyncTarget(int target);
 void ItemUse_ResetAllKartUseSlots(void);
 void RaceScene_ClearPlayerSlotPointers(void);
 void ProcessSystemTick(const char *msg);
-void DMAChannelManager_Init(void);
+#include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
@@ -315,7 +315,6 @@ void HudManager_dtor(void *p, int flag);
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
 void CourseBgm_Free(void);
-void SceneDrawList_Reset(void);
 #include "game/clRom.h"
 #include "game/MemoryManager_Alloc.h"
 }
