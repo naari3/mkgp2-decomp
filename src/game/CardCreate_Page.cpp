@@ -4965,40 +4965,40 @@ Bookkeeping_GrandPrixPage(self, 0, -1);
 if (phase == 2) {
 BackupData *data = self->data;
 unsigned int total = data->stats.playCount;
-float r0 = (float)data->stats.cardPlays / (float)total;
-float r1 = (float)data->stats.cardOuts / (float)total;
-float r2 = (float)data->stats.gpByCc[0] / (float)total;
-float r3 = (float)data->stats.gpByCc[1] / (float)total;
-float r4 = (float)data->stats.gpByCc[2] / (float)total;
-float r5 = (float)data->stats.vsByCc[0] / (float)total;
-float r6 = (float)data->stats.vsByCc[1] / (float)total;
-float r7 = (float)data->stats.vsByCc[2] / (float)total;
-float r8 = (float)data->stats.ta100cc / (float)total;
-float r9 = (float)data->stats.ta150cc / (float)total;
+float cardShare = (float)data->stats.cardPlays / (float)total;
+float outShare = (float)data->stats.cardOuts / (float)total;
+float gp50Share = (float)data->stats.gpByCc[0] / (float)total;
+float gp100Share = (float)data->stats.gpByCc[1] / (float)total;
+float gp150Share = (float)data->stats.gpByCc[2] / (float)total;
+float vs50Share = (float)data->stats.vsByCc[0] / (float)total;
+float vs100Share = (float)data->stats.vsByCc[1] / (float)total;
+float vs150Share = (float)data->stats.vsByCc[2] / (float)total;
+float ta100Share = (float)data->stats.ta100cc / (float)total;
+float ta150Share = (float)data->stats.ta150cc / (float)total;
 int row;
 if (total == 0) {
-r0 = r1 = r8 = r9 = r5 = r6 = r7 = r2 = r3 = r4 = 0.0f;
+cardShare = outShare = ta100Share = ta150Share = vs50Share = vs100Share = vs150Share = gp50Share = gp100Share = gp150Share = 0.0f;
 }
 if (self->variant != 2) {
 TestPage_DrawItems(self, g_bookkeepingCardItems, self->cursor + 15);
 DrawText(self->text, 420, 48, 7, 1.0f, "%08d", self->data->stats.cardPlays);
-DrawText(self->text, 420, 72, 7, 1.0f, "%05.1f%%", 100.0f * r0);
+DrawText(self->text, 420, 72, 7, 1.0f, "%05.1f%%", 100.0f * cardShare);
 DrawText(self->text, 420, 96, 7, 1.0f, "%08d", self->data->stats.cardOuts);
-DrawText(self->text, 420, 120, 7, 1.0f, "%05.1f%%", 100.0f * r1);
+DrawText(self->text, 420, 120, 7, 1.0f, "%05.1f%%", 100.0f * outShare);
 DrawText(self->text, 420, 144, 7, 1.0f, "%08d", self->data->stats.cardRewrites);
 row = 8;
 } else {
 TestPage_DrawItems(self, g_bookkeepingCardItemsV2, self->cursor + 10);
 row = 3;
 }
-DrawText(self->text, 420, row * 24, 7, 1.0f, "%05.1f%%", 100.0f * r2);
-DrawText(self->text, 420, (row + 1) * 24, 7, 1.0f, "%05.1f%%", 100.0f * r3);
-DrawText(self->text, 420, (row + 2) * 24, 7, 1.0f, "%05.1f%%", 100.0f * r4);
-DrawText(self->text, 420, (row + 3) * 24, 7, 1.0f, "%05.1f%%", 100.0f * r5);
-DrawText(self->text, 420, (row + 4) * 24, 7, 1.0f, "%05.1f%%", 100.0f * r6);
-DrawText(self->text, 420, (row + 5) * 24, 7, 1.0f, "%05.1f%%", 100.0f * r7);
-DrawText(self->text, 420, (row + 6) * 24, 7, 1.0f, "%05.1f%%", 100.0f * r8);
-DrawText(self->text, 420, (row + 7) * 24, 7, 1.0f, "%05.1f%%", 100.0f * r9);
+DrawText(self->text, 420, row * 24, 7, 1.0f, "%05.1f%%", 100.0f * gp50Share);
+DrawText(self->text, 420, (row + 1) * 24, 7, 1.0f, "%05.1f%%", 100.0f * gp100Share);
+DrawText(self->text, 420, (row + 2) * 24, 7, 1.0f, "%05.1f%%", 100.0f * gp150Share);
+DrawText(self->text, 420, (row + 3) * 24, 7, 1.0f, "%05.1f%%", 100.0f * vs50Share);
+DrawText(self->text, 420, (row + 4) * 24, 7, 1.0f, "%05.1f%%", 100.0f * vs100Share);
+DrawText(self->text, 420, (row + 5) * 24, 7, 1.0f, "%05.1f%%", 100.0f * vs150Share);
+DrawText(self->text, 420, (row + 6) * 24, 7, 1.0f, "%05.1f%%", 100.0f * ta100Share);
+DrawText(self->text, 420, (row + 7) * 24, 7, 1.0f, "%05.1f%%", 100.0f * ta150Share);
 }
 return 1;
 }
@@ -5307,58 +5307,58 @@ OperationTime_Page(self, 0, -1);
 }
 if (phase == 2) {
 PlayStats *stats = &self->data->stats;
-float a0 = (float)stats->charPlays[0][1] / (float)stats->nonCardPlays;
-float a1 = (float)stats->charPlays[1][1] / (float)stats->nonCardPlays;
-float a2 = (float)stats->charPlays[2][1] / (float)stats->nonCardPlays;
-float a3 = (float)stats->charPlays[3][1] / (float)stats->nonCardPlays;
-float a4 = (float)stats->charPlays[4][1] / (float)stats->nonCardPlays;
-float a5 = (float)stats->charPlays[5][1] / (float)stats->nonCardPlays;
-float a6 = (float)stats->charPlays[6][1] / (float)stats->nonCardPlays;
-float a7 = (float)stats->charPlays[7][1] / (float)stats->nonCardPlays;
-float a8 = (float)stats->charPlays[8][1] / (float)stats->nonCardPlays;
-float a9 = (float)stats->charPlays[9][1] / (float)stats->nonCardPlays;
-float a10 = (float)stats->charPlays[10][1] / (float)stats->nonCardPlays;
-float a11 = (float)stats->charPlays[11][1] / (float)stats->nonCardPlays;
-float a12 = (float)stats->charPlays[12][1] / (float)stats->nonCardPlays;
+float noCardChar0 = (float)stats->charPlays[0][1] / (float)stats->nonCardPlays;
+float noCardChar1 = (float)stats->charPlays[1][1] / (float)stats->nonCardPlays;
+float noCardChar2 = (float)stats->charPlays[2][1] / (float)stats->nonCardPlays;
+float noCardChar3 = (float)stats->charPlays[3][1] / (float)stats->nonCardPlays;
+float noCardChar4 = (float)stats->charPlays[4][1] / (float)stats->nonCardPlays;
+float noCardChar5 = (float)stats->charPlays[5][1] / (float)stats->nonCardPlays;
+float noCardChar6 = (float)stats->charPlays[6][1] / (float)stats->nonCardPlays;
+float noCardChar7 = (float)stats->charPlays[7][1] / (float)stats->nonCardPlays;
+float noCardChar8 = (float)stats->charPlays[8][1] / (float)stats->nonCardPlays;
+float noCardChar9 = (float)stats->charPlays[9][1] / (float)stats->nonCardPlays;
+float noCardChar10 = (float)stats->charPlays[10][1] / (float)stats->nonCardPlays;
+float noCardChar11 = (float)stats->charPlays[11][1] / (float)stats->nonCardPlays;
+float noCardChar12 = (float)stats->charPlays[12][1] / (float)stats->nonCardPlays;
 if (stats->nonCardPlays == 0) {
-a0 = a1 = a2 = a3 = a4 = a5 = a6 = a7 = a8 = a9 = a10 = a11 = a12 = 0.0f;
+noCardChar0 = noCardChar1 = noCardChar2 = noCardChar3 = noCardChar4 = noCardChar5 = noCardChar6 = noCardChar7 = noCardChar8 = noCardChar9 = noCardChar10 = noCardChar11 = noCardChar12 = 0.0f;
 }
 if (self->variant != 2) {
 PlayStats *s = &self->data->stats;
-float b0 = (float)s->charPlays[0][0] / (float)s->cardBuys;
-float b1 = (float)s->charPlays[1][0] / (float)s->cardBuys;
-float b2 = (float)s->charPlays[2][0] / (float)s->cardBuys;
-float b3 = (float)s->charPlays[3][0] / (float)s->cardBuys;
-float b4 = (float)s->charPlays[4][0] / (float)s->cardBuys;
-float b5 = (float)s->charPlays[5][0] / (float)s->cardBuys;
-float b6 = (float)s->charPlays[6][0] / (float)s->cardBuys;
-float b7 = (float)s->charPlays[7][0] / (float)s->cardBuys;
-float b8 = (float)s->charPlays[8][0] / (float)s->cardBuys;
-float b9 = (float)s->charPlays[9][0] / (float)s->cardBuys;
-float b10 = (float)s->charPlays[10][0] / (float)s->cardBuys;
-float b11 = (float)s->charPlays[11][0] / (float)s->cardBuys;
-float b12 = (float)s->charPlays[12][0] / (float)s->cardBuys;
+float cardChar0 = (float)s->charPlays[0][0] / (float)s->cardBuys;
+float cardChar1 = (float)s->charPlays[1][0] / (float)s->cardBuys;
+float cardChar2 = (float)s->charPlays[2][0] / (float)s->cardBuys;
+float cardChar3 = (float)s->charPlays[3][0] / (float)s->cardBuys;
+float cardChar4 = (float)s->charPlays[4][0] / (float)s->cardBuys;
+float cardChar5 = (float)s->charPlays[5][0] / (float)s->cardBuys;
+float cardChar6 = (float)s->charPlays[6][0] / (float)s->cardBuys;
+float cardChar7 = (float)s->charPlays[7][0] / (float)s->cardBuys;
+float cardChar8 = (float)s->charPlays[8][0] / (float)s->cardBuys;
+float cardChar9 = (float)s->charPlays[9][0] / (float)s->cardBuys;
+float cardChar10 = (float)s->charPlays[10][0] / (float)s->cardBuys;
+float cardChar11 = (float)s->charPlays[11][0] / (float)s->cardBuys;
+float cardChar12 = (float)s->charPlays[12][0] / (float)s->cardBuys;
 if (s->cardBuys == 0) {
-b0 = b1 = b2 = b3 = b4 = b5 = b6 = b7 = b8 = b9 = b10 = b11 = b12 = 0.0f;
+cardChar0 = cardChar1 = cardChar2 = cardChar3 = cardChar4 = cardChar5 = cardChar6 = cardChar7 = cardChar8 = cardChar9 = cardChar10 = cardChar11 = cardChar12 = 0.0f;
 }
 if (self->variant == 0)
 TestPage_DrawItems(self, (MenuItem *)(tables + 0x191C), self->cursor + 12);
 else
 TestPage_DrawItems(self, (MenuItem *)(tables + 0x19DC), self->cursor + 12);
-DrawText(self->text, 98, 120, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * b0, 100.0f * b1, 100.0f * b2, 100.0f * b3);
-DrawText(self->text, 98, 144, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * b4, 100.0f * b5, 100.0f * b6, 100.0f * b7);
-DrawText(self->text, 98, 168, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * b8, 100.0f * b9, 100.0f * b10, 100.0f * b11);
-DrawText(self->text, 98, 192, 7, 1.0f, "%05.1f%%", 100.0f * b12);
-DrawText(self->text, 98, 240, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * a0, 100.0f * a1, 100.0f * a2, 100.0f * a3);
-DrawText(self->text, 98, 264, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * a4, 100.0f * a5, 100.0f * a6, 100.0f * a7);
-DrawText(self->text, 98, 288, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * a8, 100.0f * a9, 100.0f * a10, 100.0f * a11);
-DrawText(self->text, 98, 312, 7, 1.0f, "%05.1f%%", 100.0f * a12);
+DrawText(self->text, 98, 120, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * cardChar0, 100.0f * cardChar1, 100.0f * cardChar2, 100.0f * cardChar3);
+DrawText(self->text, 98, 144, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * cardChar4, 100.0f * cardChar5, 100.0f * cardChar6, 100.0f * cardChar7);
+DrawText(self->text, 98, 168, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * cardChar8, 100.0f * cardChar9, 100.0f * cardChar10, 100.0f * cardChar11);
+DrawText(self->text, 98, 192, 7, 1.0f, "%05.1f%%", 100.0f * cardChar12);
+DrawText(self->text, 98, 240, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * noCardChar0, 100.0f * noCardChar1, 100.0f * noCardChar2, 100.0f * noCardChar3);
+DrawText(self->text, 98, 264, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * noCardChar4, 100.0f * noCardChar5, 100.0f * noCardChar6, 100.0f * noCardChar7);
+DrawText(self->text, 98, 288, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * noCardChar8, 100.0f * noCardChar9, 100.0f * noCardChar10, 100.0f * noCardChar11);
+DrawText(self->text, 98, 312, 7, 1.0f, "%05.1f%%", 100.0f * noCardChar12);
 } else {
 TestPage_DrawItems(self, (MenuItem *)(tables + 0x1A9C), self->cursor + 6);
-DrawText(self->text, 98, 96, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * a0, 100.0f * a1, 100.0f * a2, 100.0f * a3);
-DrawText(self->text, 98, 120, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * a4, 100.0f * a5, 100.0f * a6, 100.0f * a7);
-DrawText(self->text, 98, 144, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * a8, 100.0f * a9, 100.0f * a10, 100.0f * a11);
-DrawText(self->text, 98, 168, 7, 1.0f, "%05.1f%%", 100.0f * a12);
+DrawText(self->text, 98, 96, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * noCardChar0, 100.0f * noCardChar1, 100.0f * noCardChar2, 100.0f * noCardChar3);
+DrawText(self->text, 98, 120, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * noCardChar4, 100.0f * noCardChar5, 100.0f * noCardChar6, 100.0f * noCardChar7);
+DrawText(self->text, 98, 144, 7, 1.0f, "%05.1f%%,   %05.1f%%,   %05.1f%%,   %05.1f%%", 100.0f * noCardChar8, 100.0f * noCardChar9, 100.0f * noCardChar10, 100.0f * noCardChar11);
+DrawText(self->text, 98, 168, 7, 1.0f, "%05.1f%%", 100.0f * noCardChar12);
 }
 }
 return 1;
