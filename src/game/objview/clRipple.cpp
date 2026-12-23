@@ -24,10 +24,9 @@
 
 struct HSD_JObj;
 
-/* The display object views this unit reads (HSD_DObj, HSD_VtxDescList). */
 #include "game/types/VtxDesc.h"
-typedef struct MorphHandle { char pad[8]; VtxDesc *attrs; } MorphHandle;
-typedef struct MorphDObj { char pad8[8]; void *material; MorphHandle *handle; } MorphDObj;
+#include "game/types/HSD_DObj.h"
+#include "game/types/HSD_PObj.h"
 typedef struct MorphVec { float x,y,z; } MorphVec;
 
 extern "C" {
@@ -35,11 +34,11 @@ void DebugPrintf(const char *fmt, ...);
 void *HSD_MemAlloc(unsigned int size);
 void HSD_Free(void *p);
 void *memcpy(void *dst, const void *src, unsigned int n);
-MorphDObj *HSD_JObjGetDObj(HSD_JObj *jobj);
-int DList_CountVertices(MorphHandle *h);
-unsigned char DList_GetIndices(MorphHandle *h, int attr, void *out, int count);
-unsigned char DList_SetSequentialIndices(MorphHandle *h, int attr);
-void DList_SetIndices(MorphHandle *h, int attr, void *indices, int count);
+HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
+int DList_CountVertices(HSD_PObj *h);
+unsigned char DList_GetIndices(HSD_PObj *h, int attr, void *out, int count);
+unsigned char DList_SetSequentialIndices(HSD_PObj *h, int attr);
+void DList_SetIndices(HSD_PObj *h, int attr, void *indices, int count);
 void DCFlushRange(void *p, unsigned int n);
 void GXInvalidateVtxCache(void);
 void Object_RenderJObjTree(clNormal3D *model, int mask);
@@ -51,7 +50,7 @@ extern int g_courseVariantIdx;
 /* Two joints of the same mesh; their positions are blended into output. */
 struct MorphNode {
     MorphNode *next;
-    MorphDObj *obj[2];
+    HSD_DObj *obj[2];
     VtxDesc *original[2];
     VtxDesc *copy[2];
     MorphVec *input[2];
@@ -67,18 +66,18 @@ struct MorphNode {
     MorphNode(HSD_JObj *a, HSD_JObj *b) {
         MorphNode *n=this;
         MorphNode *cur;
-        MorphHandle **h;
+        HSD_PObj **h;
         int *sz;
         int i,j,attr,bytes;
         n->next=0;
     n->Clear();
     {
         int sizes[2] = { -1, -1 };
-        MorphHandle *handles[2] = { 0, 0 };
+        HSD_PObj *handles[2] = { 0, 0 };
         n->obj[0]=HSD_JObjGetDObj(a);
         n->obj[1]=HSD_JObjGetDObj(b);
-        handles[0]=n->obj[0] ? n->obj[0]->handle : 0;
-        handles[1]=n->obj[1] ? n->obj[1]->handle : 0;
+        handles[0]=n->obj[0] ? n->obj[0]->pobj : 0;
+        handles[1]=n->obj[1] ? n->obj[1]->pobj : 0;
         if (!handles[0] || !handles[1]) goto fail;
         n->count=DList_CountVertices(handles[0]);
         if (n->count<=0) goto fail;
@@ -90,7 +89,7 @@ struct MorphNode {
          * natural: cur=n; */
         cur=(MorphNode *)((uintptr_t)n | (uintptr_t)(void *)n);
         for (i=0;i<2;i++,h++,cur=(MorphNode *)((char *)cur+4),sz++) {
-            cur->original[0]=(*h)->attrs;
+            cur->original[0]=(*h)->verts;
             for (j=0;(attr=cur->original[0][j].attr)!=255;j++) {
                 VtxDesc *d=&cur->original[0][j];
                 if (attr==9) {
@@ -114,9 +113,9 @@ struct MorphNode {
         }
         if (!DList_SetSequentialIndices(handles[0],9)) goto fail;
         if (!DList_SetSequentialIndices(handles[1],9)) goto fail;
-        handles[0]->attrs=n->copy[0];
+        handles[0]->verts=n->copy[0];
         n->copy[0][sizes[0]].array=(float *)n->output[0];
-        handles[1]->attrs=n->copy[1];
+        handles[1]->verts=n->copy[1];
         n->copy[1][sizes[1]].array=(float *)n->output[1];
         return;
     fail:
@@ -133,9 +132,9 @@ struct MorphNode {
         int i;
         for (i = 0; i < 2; i++) {
             if (obj[i] != 0) {
-                MorphHandle *t = obj[i] ? obj[i]->handle : 0;
+                HSD_PObj *t = obj[i] ? obj[i]->pobj : 0;
                 DList_SetIndices(t, 9, indices[i], count);
-                t->attrs = original[i];
+                t->verts = original[i];
             }
             if (copy[i] != 0) HSD_Free(copy[i]);
             if (indices[i] != 0) HSD_Free(indices[i]);
@@ -213,7 +212,7 @@ static inline void MorphSides(MorphNode *n, float angles[2]) {
         }
         blend=Clamp(blend);
         alpha=Clamp(alpha);
-        material=n->obj[side] ? n->obj[side]->material : 0;
+        material=n->obj[side] ? n->obj[side]->mobj : 0;
         if (material) SetMObjFlag((HSD_MObj *)material,(int)(255.0f*alpha));
         MorphBlend(n,side,blend);
     }

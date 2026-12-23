@@ -125,13 +125,7 @@ int Rand_RangeIntMax(int);
 extern double cos(double x);
 
 
-/* The wheel effect's view of itself from 0xCC on: three sub-effects. */
-typedef struct WheelTrio {
-    unsigned char pad00[0x10];
-    DrawEffect *child[3];  /* 0xDC */
-} WheelTrio;
-
-#define CH (d->child[i])
+#define CH (d->children[i])
 
 /* Keep the offset and child-size products separate: each rounds to float. */
 static inline float ChildLineScale(float inverseLength, float offset,
@@ -141,11 +135,6 @@ static inline float ChildLineScale(float inverseLength, float offset,
     offset = childScale * offset;
     return factor * offset;
 }
-
-typedef struct WheelWork {
-    unsigned char pad00[0x10];
-    DrawEffect *children[3];  /* 0x0DC */
-} WheelWork;
 
 #ifdef __MWERKS__
 #else
@@ -905,7 +894,7 @@ void EffectVfx82_FieldItemDropPuff_Tick(DrawEffect *self)
 
 void DrawEffect_KartWheel_TripleChildSpawn(DrawEffect *self)
 {
-    WheelWork *work = (WheelWork *)(&self->target);
+    DrawEffectLinks *work = (DrawEffectLinks *)(&self->target);
     int i;
 
     switch (self->state) {
@@ -947,7 +936,7 @@ void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *self, Vec *pos, float sc
 {
     Vec diff;
     Vec dir;
-    WheelTrio *d;
+    DrawEffectLinks *d;
     float len;
     float s1;
     float s2;
@@ -960,7 +949,7 @@ void DrawEffect_KartWheel_TripleChildUpdate(DrawEffect *self, Vec *pos, float sc
     int i;
 
     if (self != 0) {
-        d = (WheelTrio *)&self->target;
+        d = (DrawEffectLinks *)&self->target;
         Vec3_Subtract_DestFirst(&diff, &self->pos, pos);
         len = Vec3_Magnitude_Wrapper(&diff);
         if (0.1f < len) {

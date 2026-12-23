@@ -45,14 +45,6 @@ void HSD_JObjClearFlagsAll(HSD_JObj *jobj, unsigned int flags);
 void DemoVfx_Update(DemoVfx *vfx);
 }
 
-/* HSD_JObj transform block (jobj.h). */
-struct DemoJObjXform {
-    char pad00[0x1C];
-    float rotX, rotY, rotZ, rotW;
-    float scaleX, scaleY, scaleZ;
-    float transX, transY, transZ;
-};
-
 /* jobj.h inlines */
 static inline unsigned char DemoJObjMtxIsDirty(HSD_JObj *jobj) {
     unsigned char result;
@@ -96,7 +88,7 @@ static inline void DemoJObjSetRotationY(HSD_JObj *jobj, float y) {
     if (jobj->flags & 0x20000) {
         __assert("jobj.h", 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     }
-    ((DemoJObjXform *)jobj)->rotY = y;
+    jobj->rotate.y = y;
     if (!(jobj->flags & 0x2000000)) {
         DemoJObjSetMtxDirty(jobj);
     }
@@ -106,7 +98,7 @@ static inline void DemoJObjSetScaleX(HSD_JObj *jobj, float x) {
     if (!jobj) {
         __assert("jobj.h", 0x325, "jobj");
     }
-    ((DemoJObjXform *)jobj)->scaleX = x;
+    jobj->scale.x = x;
     if (!(jobj->flags & 0x2000000)) {
         DemoJObjSetMtxDirty(jobj);
     }
@@ -116,7 +108,7 @@ static inline void DemoJObjSetScaleY(HSD_JObj *jobj, float y) {
     if (!jobj) {
         __assert("jobj.h", 0x333, "jobj");
     }
-    ((DemoJObjXform *)jobj)->scaleY = y;
+    jobj->scale.y = y;
     if (!(jobj->flags & 0x2000000)) {
         DemoJObjSetMtxDirty(jobj);
     }
@@ -126,7 +118,7 @@ static inline void DemoJObjSetScaleZ(HSD_JObj *jobj, float z) {
     if (!jobj) {
         __assert("jobj.h", 0x341, "jobj");
     }
-    ((DemoJObjXform *)jobj)->scaleZ = z;
+    jobj->scale.z = z;
     if (!(jobj->flags & 0x2000000)) {
         DemoJObjSetMtxDirty(jobj);
     }
@@ -136,9 +128,9 @@ static inline void DemoJObjSetTranslate(HSD_JObj *jobj, const Vec *t) {
     if (!jobj) {
         __assert("jobj.h", 0x3A9, "jobj");
     }
-    ((DemoJObjXform *)jobj)->transX = t->x;
-    ((DemoJObjXform *)jobj)->transY = t->y;
-    ((DemoJObjXform *)jobj)->transZ = t->z;
+    jobj->translate.x = t->x;
+    jobj->translate.y = t->y;
+    jobj->translate.z = t->z;
     if (!(jobj->flags & 0x2000000)) {
         DemoJObjSetMtxDirty(jobj);
     }

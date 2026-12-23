@@ -5342,6 +5342,21 @@ opposite `-inline auto` / `noauto` setting and compares. Result on 12-23:
 - Plain automatic inlining without `deferred` gives identical functions in
   clFlowRoulette, clMnPopup and clCTaskManager, but the functions then come
   out in source order (the reverse of the target), so main.dol differs.
+- Without `deferred`, automatic inlining only expands a function that is
+  already defined when its caller is compiled. So a unit whose kept callees
+  all lie AFTER their callers in the target can be built with plain auto and
+  its functions in target order instead of `deferred,noauto` (lane 1,
+  12-23): SceneRoleRender (the constructor after clRsContinue00_Create) and
+  StrPcbDevice (game/Clamp.h included at the end, after a prototype; its
+  ASSUMED compiled-out assertion is still needed, because InputTick comes
+  before OutputTick). Tried and not taken: RacePopups (the weak
+  ~PopupRoot / ~clIntCounter are then generated and kept, the Finish
+  functions move), cLNormal3DWrap (the class-name strings and the template
+  destructor's place change), WarpZoneVector_Insert (the destructor is
+  generated first). It cannot help when a kept callee lies before its
+  caller (ISESlot, Tachometer, AnimState, clCTaskManager, most of
+  csSceneCoinMilage): in target order it is defined first and gets
+  expanded.
 - Ten units carried a noauto setting they did not need; it was removed
   (ReverseChallenge, clCSSceneCardBrowse, resultscene_nm1, clCSScenePlayDemo,
   clFlow, clFlowEntry, clFlowCard, clMnCardT01, clFlowEntryBT,
@@ -6147,8 +6162,13 @@ copies with guessed names. Method that kept every step byte-identical:
   members, and PlayerCar/RIPlayerCar/BLPlayerCar derive from it so as not to
   emit a vtable in their units. Units that include clCarObject.h renumber
   their `@N` (TaMode_FrameUpdate): snapshot/apply with at_label_remap.py.
-- Still views of clCarObject in car.cpp: `KartItemObj` (the destructor
-  written in C with its own owner wrappers, for the extab), `KartItemHit`
-  and `SweepCarObj` (they call through table slots 0x34 and 0x3C, which are
-  not in clCarObject's primary table as declared; which table they read is
-  not settled).
+- clCarObject's table (__vt__11clCarObject): RTTI, 0, Respond (+0x08), the
+  destructor (+0x0C), then the clHitReaction table (+0x10..+0x30, the
+  `this -= 12` thunks), then the overriders the class appends: +0x34
+  ApplyIncomingItem, +0x38 PlayHitSE, +0x3C Collide (KartItem_OnKartHit),
+  +0x40 CancelItem, +0x44 GrantItem. So the old views' "+0x34 applyEffect"
+  and "+0x3C onKartCollide" were ApplyIncomingItem and Collide called through
+  clCarObject; KartItem_OnKartHit and the collision sweep now do that. The
+  stack `OnHitEvent` it passes is an ItemObject-shaped event (kind at 0x08,
+  position at 0xA0). Still a view: `KartItemObj`, the destructor written in
+  C with its own owner wrappers (for the extab).

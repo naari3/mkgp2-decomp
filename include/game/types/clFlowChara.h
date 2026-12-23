@@ -12,7 +12,7 @@ struct LObjList;
 struct clNormal3D;
 struct clCSOrgKartModel;
 struct TextManager;
-struct CharaJoint;
+struct HSD_JObj;
 
 /* clFlowChara, the character select flow. */
 class clFlowChara : public clFlowProcess {
@@ -42,7 +42,7 @@ public:
     clCSOrgKartModel* models[13];         /* 0x144 */
     TextManager* texMgr;                 /* 0x178 */
     ResCtrl resCtrl;                /* 0x17C */
-    CharaJoint* joint;              /* 0x1D4 */
+    struct HSD_JObj* joint;         /* 0x1D4 */
 
     clFlowChara();
     virtual ~clFlowChara();

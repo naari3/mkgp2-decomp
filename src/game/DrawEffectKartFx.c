@@ -84,21 +84,6 @@ Vec g_itemStatusScales[11] = {
     { 0.9f, 0.9f, 0.9f }
 };
 
-typedef struct DrawEffectParamView {
-    unsigned char pad000[0xCC];
-    int target;                 /* 0x0CC */
-    unsigned char pad0d0[4];
-    unsigned char leftTerrainType;    /* 0x0D4 */
-    unsigned char rightTerrainType;   /* 0x0D5 */
-    unsigned char pad0d6[0x104 - 0xD6];
-    unsigned char drawSpecialEffect;  /* 0x104 */
-    unsigned char pad105[3];
-    float averageTireStrength;        /* 0x108 */
-    unsigned char warpTransit;        /* 0x10C */
-    unsigned char pad10d[3];
-    float pendingTireStrength;        /* 0x110 */
-} DrawEffectParamView;
-
 #define RELEASE(m, v)                                  \
     do {                                               \
         if (fx->m != 0) {                              \
@@ -680,24 +665,12 @@ extern void PSMTXMultVec(void *m, const Vec *src, Vec *dst);
 
 void EffectItemChainIndicator_Tick(DrawEffect *self);
 
-/* The chain's own view of the effect from 0xCC on (child = 0xDC,
- * kart = driver, type..color = flags[0..3]). */
-typedef struct ChainData {
-    unsigned char pad0[0x10];
-    DrawEffect *child[5];    /* 0x10 */
-    unsigned char pad24[0x2C];
-    KartDriver *kart;        /* 0x50 */
-    Vec prevPos;             /* 0x54 */
-    unsigned char pad60[0x64];
-    signed char type;        /* 0xC4 */
-    signed char variant;     /* 0xC5 */
-    signed char visCheck;    /* 0xC6 */
-    unsigned char color;     /* 0xC7 */
-} ChainData;
+/* The chain reaches its children, kart and flags (type, variant, visibility
+ * check, colour = flags[0..3]) through &self->target. */
 
-#define CHILD(c, i) ((c)->child[i])
+#define CHILD(c, i) ((c)->children[i])
 
-#define KART(c) ((c)->kart)
+#define KART(c) ((c)->driver)
 
 static inline int Chain_GetColorIndex(KartDriver *kart)
 {
@@ -775,7 +748,7 @@ static inline void Chain_Link(DrawEffect *cur, DrawEffect *prev)
 /* fakematch (permuter): sharing the caller's index keeps it in r29 while
  * the saved output pointer is initialized before the child cursor.
  * natural: a loop-local index with &ends[1] computed in Chain_UpdateEnds. */
-static inline void Chain_UpdateChildren(ChainData *c, const Vec *pos, float matrix[4][4],
+static inline void Chain_UpdateChildren(DrawEffectLinks *c, const Vec *pos, float matrix[4][4],
                                         Vec ends[2], int *index)
 {
     Vec *right = &ends[1];
@@ -854,16 +827,6 @@ void EffectVfx1C_DriftSparkRing_Tick(DrawEffect *);
 void EffectVfx84_85_BoostChargeRing_Tick(DrawEffect *);
 
 void EffectVfx86_BoostRingCenter_Tick(DrawEffect *);
-
-typedef struct HornBlastExt {
-    unsigned char pad0[0x10];
-    DrawEffect *children[3];
-    unsigned char pad1C[0x50 - 0x1C];
-    unsigned char *driver;
-    unsigned char pad54[0x84 - 0x54];
-    float timer;
-} HornBlastExt;
-
 
 extern void EffectVfx_KartChildAttached_RenderHook(VfxSlot *self);
 
@@ -993,12 +956,12 @@ extern void Mtx44_GetTranslation_ColMajor(Vec *dst, float src[4][4]);
 
 extern double sin(double angle);
 
-void DrawEffect_SetPendingTireStrength(DrawEffectParamView *self, float value);
-void DrawEffect_SetWarpTransit(DrawEffectParamView *self, unsigned char value);
-void DrawEffect_SetDrawSpecialEffect(DrawEffectParamView *self, unsigned char value);
-void DrawEffect_SetTerrainTypes(DrawEffectParamView *self, unsigned char left, unsigned char right);
-void DrawEffect_SetAverageTireStrength(DrawEffectParamView *self, float a, float b);
-DrawEffectParamView *DrawEffect_SetU32CC(DrawEffectParamView *self, int value);
+void DrawEffect_SetPendingTireStrength(DrawEffect *self, float value);
+void DrawEffect_SetWarpTransit(DrawEffect *self, unsigned char value);
+void DrawEffect_SetDrawSpecialEffect(DrawEffect *self, unsigned char value);
+void DrawEffect_SetTerrainTypes(DrawEffect *self, unsigned char left, unsigned char right);
+void DrawEffect_SetAverageTireStrength(DrawEffect *self, float a, float b);
+DrawEffect *DrawEffect_SetU32CC(DrawEffect *self, int value);
 void DrawEffect_ReleaseCallbackResources(DrawEffect *self);
 void FinalLapCoinJump_Tick(DrawEffect *self);
 void DrawEffect_Cb_KartVfx_Bind6_YawZ(DrawEffect *self);
@@ -1333,13 +1296,13 @@ void EffectVfx83_ItemWingBurst_Tick(DrawEffect *self)
 
 void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
 {
-    HornBlastExt *ext;
+    DrawEffectLinks *ext;
     HornBlastCurve *curve;
     unsigned char **child;
     int i;
     int j;
 
-    ext = (HornBlastExt *)(&self->target);
+    ext = (DrawEffectLinks *)(&self->target);
     switch (self->state) {
     case 0:
         for (i = 0; i < 3; i++) {
@@ -1360,14 +1323,14 @@ void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
                 GetSpawnPosition(&ext->children[i]->slot.color, 1.0f, 0.5f, 0.0f);
             }
         }
-        ext->timer = 0.0f;
+        ext->param[0] = 0.0f;
         self->state++;
     case 1:
         break;
     }
 
-    ext->timer += 0.5f;
-    if (7.0f < ext->timer) {
+    ext->param[0] += 0.5f;
+    if (7.0f < ext->param[0]) {
         DrawEffect_Free(ext->children[0]);
         DrawEffect_Free(ext->children[1]);
         DrawEffect_Free(ext->children[2]);
@@ -1395,10 +1358,10 @@ void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
 
             Vec3_Copy(&ext->children[i]->pos, &self->pos);
             curve = &g_hornBlastCurves[i];
-            if (curve->keys[0] <= ext->timer && ext->timer < curve->keys[2]) {
+            if (curve->keys[0] <= ext->param[0] && ext->param[0] < curve->keys[2]) {
                 for (j = 0; j < 2; j++) {
-                    if (curve->keys[j] <= ext->timer && ext->timer < curve->keys[j + 1]) {
-                        float f = (ext->timer - curve->keys[j]) * (1.0f / (curve->keys[j + 1] - curve->keys[j]));
+                    if (curve->keys[j] <= ext->param[0] && ext->param[0] < curve->keys[j + 1]) {
+                        float f = (ext->param[0] - curve->keys[j]) * (1.0f / (curve->keys[j + 1] - curve->keys[j]));
                         ext->children[i]->scale =
                             f * (curve->scale[j + 1] - curve->scale[j]) + curve->scale[j];
                         ext->children[i]->slot.alpha =
@@ -1973,7 +1936,7 @@ void EffectVfx6D_KartSmokeSpark_Tick(DrawEffect *self)
 
 void EffectItemChainIndicator_Tick(DrawEffect *self)
 {
-    ChainData *c = (ChainData *)&self->target;
+    DrawEffectLinks *c = (DrawEffectLinks *)&self->target;
     float m[4][4];
     float mc[4][4];
     float ms[4][4];
@@ -2012,7 +1975,7 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
     case 0: {
         int idx;
 
-        switch (c->variant) {
+        switch (c->flags[1]) {
         case 1:
             self->slot.active = 0;
             break;
@@ -2026,35 +1989,35 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
             self->slot.active = 0;
             break;
         }
-        if (c->type == 5) {
+        if (c->flags[0] == 5) {
             self->slot.active++;
         }
         self->slot.draw = (void (*)(VfxSlot *))TireSprite_Queue;
         self->slot.alpha = 0.8f;
         self->slot.visible = 0;
-        c->visCheck = 0;
-        if (c->type == 0) {
-            Vec3_Copy(&c->prevPos, &pos);
+        c->flags[2] = 0;
+        if (c->flags[0] == 0) {
+            Vec3_Copy(&c->offset, &pos);
             for (i = 0; i < 5; i++) {
                 CHILD(c, i) = (DrawEffect *)DrawEffect_SpawnDirect(EffectItemChainIndicator_Tick);
                 if (CHILD(c, i) != 0) {
                     CHILD(c, i)->flags[0] = i + 1;
-                    CHILD(c, i)->flags[1] = c->variant;
+                    CHILD(c, i)->flags[1] = c->flags[1];
                     CHILD(c, i)->driver = KART(c);
                 }
             }
         }
         idx = Chain_GetColorIndex(KART(c));
         if (idx < 0) {
-            c->color = 2;
+            c->flags[3] = 2;
         } else {
-            c->color = (int)g_chainIndicatorScales[idx];
+            c->flags[3] = (int)g_chainIndicatorScales[idx];
         }
         self->state++;
     }
     case 1:
-        if (c->type == 0) {
-            if (6.0f < Vec3_DistanceSqrt(&pos, &c->prevPos)) {
+        if (c->flags[0] == 0) {
+            if (6.0f < Vec3_DistanceSqrt(&pos, &c->offset)) {
                 for (i = 4; i >= 1; i--) {
                     DrawEffect *cur = CHILD(c, i);
                     if (cur != 0 && CHILD(c, i - 1) != 0) {
@@ -2065,7 +2028,7 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
                     }
                 }
                 if (CHILD(c, 0) != 0) {
-                    Vec3_Subtract_DestFirst(&d, &pos, &c->prevPos);
+                    Vec3_Subtract_DestFirst(&d, &pos, &c->offset);
                     Vec3_Copy(&CHILD(c, 0)->pos, &pos);
                     CHILD(c, 0)->rot.x = Vec3_ToPitch(&d);
                     CHILD(c, 0)->rot.y = Vec3_ToYaw(&d);
@@ -2086,10 +2049,10 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
                         }
                     }
                 }
-                Vec3_Copy(&c->prevPos, &pos);
+                Vec3_Copy(&c->offset, &pos);
             }
             Vec3_Copy(&self->pos, &pos);
-            Vec3_Subtract_DestFirst(&self->vel, &self->pos, &c->prevPos);
+            Vec3_Subtract_DestFirst(&self->vel, &self->pos, &c->offset);
             self->scale = Vec3_Magnitude_Wrapper(&self->vel);
             self->rot.x = Vec3_ToPitch(&self->vel);
             self->rot.y = Vec3_ToYaw(&self->vel);
@@ -2100,7 +2063,7 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
             Vec3_Copy(&self->slot.fixedPos, &pos);
         }
         if (self->finished == 1) {
-            if (c->type == 0) {
+            if (c->flags[0] == 0) {
                 for (i = 0; i < 5; i++) {
                     if (CHILD(c, i) != 0) {
                         CHILD(c, i)->finished = 1;
@@ -2139,7 +2102,7 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
         break;
     }
 
-    if (c->visCheck) {
+    if (c->flags[2]) {
         if (KART(c)->effectsEnabled == 0) {
             self->slot.visible = 0;
         } else if (FinalLapCoinJump_CheckActiveForObject(KART(c))) {
@@ -5494,48 +5457,48 @@ void DrawEffect_ReleaseCallbackResources(DrawEffect *self)
     DrawEffect_Free(self);
 }
 
-DrawEffectParamView *DrawEffect_SetU32CC(DrawEffectParamView *self, int value)
+DrawEffect *DrawEffect_SetU32CC(DrawEffect *self, int value)
 {
     if (self != 0) {
-        self->target = value;
+        self->target = (unsigned char *)value;
     }
     return self;
 }
 
-void DrawEffect_SetAverageTireStrength(DrawEffectParamView *self, float a, float b)
+void DrawEffect_SetAverageTireStrength(DrawEffect *self, float a, float b)
 {
     if (self != 0) {
         a += b;
-        self->averageTireStrength = a / 2.0f;
+        ((KartFxState *)&self->target)->charge = a / 2.0f;
     }
 }
 
-void DrawEffect_SetTerrainTypes(DrawEffectParamView *self, unsigned char left, unsigned char right)
+void DrawEffect_SetTerrainTypes(DrawEffect *self, unsigned char left, unsigned char right)
 {
     if (self != 0) {
-        self->leftTerrainType = left;
-        self->rightTerrainType = right;
+        ((KartFxState *)&self->target)->state[0] = left;
+        ((KartFxState *)&self->target)->state[1] = right;
     }
 }
 
-void DrawEffect_SetDrawSpecialEffect(DrawEffectParamView *self, unsigned char value)
+void DrawEffect_SetDrawSpecialEffect(DrawEffect *self, unsigned char value)
 {
     if (self != 0) {
-        self->drawSpecialEffect = value;
+        ((KartFxState *)&self->target)->auxAccel = value;
     }
 }
 
-void DrawEffect_SetWarpTransit(DrawEffectParamView *self, unsigned char value)
+void DrawEffect_SetWarpTransit(DrawEffect *self, unsigned char value)
 {
     if (self != 0) {
-        self->warpTransit = value;
+        ((KartFxState *)&self->target)->active = value;
     }
 }
 
-void DrawEffect_SetPendingTireStrength(DrawEffectParamView *self, float value)
+void DrawEffect_SetPendingTireStrength(DrawEffect *self, float value)
 {
     if (self != 0) {
-        self->pendingTireStrength = value;
+        ((KartFxState *)&self->target)->strength = value;
     }
 }
 

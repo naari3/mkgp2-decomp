@@ -5,6 +5,7 @@
 #include "game/types/ItemWorkCommon.h"
 #include "game/SpriteSlot.h"
 #include "game/KartItem.h"
+#include "game/types/DrawEffect.h"
 
 /*
  * ItemObject (0x800F3B20..0x800F4914) - unit claim #67.
@@ -21,12 +22,7 @@ typedef float Mtx44[4][4];
 
 
 
-typedef struct DrawEffectPartial {
-    /* 0x00 */ char pad_00[0x8C];
-    /* 0x8C */ Vec trailEnd_8c;
-    /* 0x98 */ char pad_98[0x18];
-    /* 0xB0 */ float scale_b0;
-} DrawEffectPartial;
+
 
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outGroundY, int mode);
 extern void Mtx44_GetTranslation_RowMajor(void *, void *);
@@ -273,8 +269,8 @@ void GabyouTripleChild_Update(ItemObject *self)
     if (sub->fx != 0) {
         trail = sTrailEnd;
         Mtx_TransposeToMtx44(m44b, self->sprite.matrix);
-        Mtx44_TransformVec3(&((DrawEffectPartial *)sub->fx)->trailEnd_8c, m44b, trail);
-        ((DrawEffectPartial *)sub->fx)->scale_b0 = self->scale;
+        Mtx44_TransformVec3(&((DrawEffect *)sub->fx)->pos, m44b, trail);
+        ((DrawEffect *)sub->fx)->scale = self->scale;
     }
     if (sub->timers[0] != 0) {
         sub->timers[0] = sub->timers[0] - 1;

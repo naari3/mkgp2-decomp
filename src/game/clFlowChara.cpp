@@ -154,10 +154,7 @@ void MemoryManager_TimedFree(void *p);
 #include "game/types/clNormal3D.h"
 #include "game/types/clCSOrgKartModel.h"
 #include "game/types/Sprite.h"
-struct CharaJoint {
-    unsigned char pad[0x14]; unsigned int flags;
-    unsigned char pad18[0x2C]; CharaMatrix matrix;
-};
+#include "game/types/HSD_JObj.h"
 
 extern "C" {
 extern signed char g_flowHintFade, g_flowHintVariant;
@@ -174,11 +171,11 @@ void PSMTXConcat(CharaMatrix*, CharaMatrix*, CharaMatrix*);
 int clNormal3D_Exec(clNormal3D*);
 float Object_GetAnimFrame(clNormal3D*);
 int Object_DriveAnimMatrix(clNormal3D*);
-int Object_SetAnimBinding(clNormal3D*, CharaMatrix*, CharaJoint*);
+int Object_SetAnimBinding(clNormal3D*, CharaMatrix*, HSD_JObj*);
 void ObjGroup_SetScale(clCSOrgKartModel*, float, float, float);
 void ObjGroup_SetPos(clCSOrgKartModel*, float, float, float);
 void __assert(const char*, int, const char*);
-void HSD_JObjSetupMatrixSub(CharaJoint*);
+void HSD_JObjSetupMatrixSub(HSD_JObj*);
 }
 static inline int ApplyCharaInput(clFlowChara* self, InputState* input)
 {
@@ -186,7 +183,7 @@ static inline int ApplyCharaInput(clFlowChara* self, InputState* input)
     self->selection += input->dir;
     return previous;
 }
-static inline CharaMatrix* CharaJointMatrix(CharaJoint* joint)
+static inline CharaMatrix* CharaJointMatrix(HSD_JObj* joint)
 {
     if (!joint) __assert("jobj.h", 0x47C, "jobj");
     if (joint) {
@@ -195,7 +192,7 @@ static inline CharaMatrix* CharaJointMatrix(CharaJoint* joint)
         if (!(joint->flags & 0x00800000) && (joint->flags & 0x40)) update = 1;
         if (update) HSD_JObjSetupMatrixSub(joint);
     }
-    return &joint->matrix;
+    return &joint->mtx;
 }
 
 /* ------------------------------------------------------------------ */
@@ -781,7 +778,7 @@ extern "C" void CharaSelect_SetupCharacterDisplay(clFlowChara *self, int charact
         float initialTime = 0.0f;
         clNormal3D_SetAnimLoop(self->alternateNormals[self->selection], fullAlpha, 0, fullAlpha, initialTime, initialTime);
     }
-    self->joint = (CharaJoint *)ResolveJointByName(self->normals[self->selection], "demo_chara_kart_null_joint");
+    self->joint = (HSD_JObj *)ResolveJointByName(self->normals[self->selection], "demo_chara_kart_null_joint");
     Sprite_Destroy(self->stats[0], 1);
     Sprite_Destroy(self->stats[1], 1);
     Sprite_Destroy(self->stats[2], 1);

@@ -3,6 +3,7 @@
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/clsound/ClSound.h"
+#include "game/nokonoko/NokoNoko.h"
 #include "game/types/size_t.h"
 #include "game/HudPartMask.h"
 #include "game/types/LakituStart.h"
@@ -75,7 +76,6 @@ void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 void Scene3D_SetupProjection(void *scene, float a, float b);
 void HUD_RegisterOverlay(void *hud, int id, int arg);
 #include "game/PreloadEffectResources.h"
-void NokoNoko_Init(float speed);
 #include "game/SpriteHandle.h"
 void clNormal3D_SetFlags(void *o, unsigned int flags, int arg);
 void *Archive_GetRootJObj(void *o);
@@ -86,7 +86,6 @@ void CObj_DebugVizPathFlush(void *scene);
 #include "game/CourseEnvironment.h"
 void DrawEffect_TickAndCull(void);
 void HSD_StateInvalidate(int mask);
-void NokoNoko_Render(void);
 void Object_RenderJObjIfWithinRange(void *o);
 #include "game/TransparentDraw.h"
 void clDrawMan_SetMaxClipZ(void *dm, float z);
@@ -101,7 +100,6 @@ extern void Vec3c_Dtor();
 #include "game/MemoryManager_Alloc.h"
 void VfxSlotMgr_Shutdown(void);
 void __destroy_arr(void *block, void *dtor, unsigned long size, unsigned long count);
-void NokoNoko_Shutdown(void);
 void HudManager_dtor(void *hud, int del);
 void __dt__7ResCtrlFv(void);
 extern void *__vt__9clCGameDK[];
@@ -218,7 +216,6 @@ float (*KartDriver_GetKartRootMtx(void *))[4];
 unsigned char KartMovement_CanReceiveItem(void *, int);
 void RenderObj_UseItem(void *, int, int);
 #include "game/LakituStart.h"
-unsigned char NokoNoko_CheckHitAndKill(NkVec *pos, NkVec *hit, float radius);
 void KartItem_GetCarVelocityVec3(void *car, NkVelVec *out);
 void Vec3_Normalize(void *in, void *out);
 #include "game/SpriteGroupCreate.h"
@@ -227,10 +224,6 @@ NkSlot *KartItem_GetCurrentISESlot(void *);
 HSD_JObj *ResolveJointByName(void *model, const char *name);
 void __assert(const char *file, int line, const char *expr);
 void HSD_JObjSetupMatrixSub(HSD_JObj *);
-void NokoNoko_UpdateAll();
-int NokoNoko_CountDefeated();
-void NokoNoko_StopAllAlive();
-unsigned char NokoNoko_FindNearest(NkVec *pos, NkVec *out);
 void Vec3_Subtract(NkVec *a, NkVec *b, NkVec *out);
 float Vec3_Dot(NkVec *a, NkVec *b);
 int CObj_GetEyePosition(void *, Vec3 *);

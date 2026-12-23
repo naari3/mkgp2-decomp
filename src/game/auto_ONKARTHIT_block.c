@@ -10,6 +10,7 @@ C_REGION_BEGIN
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/CarObject.h"
 #include "game/types/TornadoEffect.h"
+#include "game/types/clCarObject.h"
 #pragma cplusplus reset
 #include "game/types/SpeedTable.h"
 #include "game/types/ItemObject.h"
@@ -802,24 +803,11 @@ typedef struct CarObjectManager {
     int frame;              /* 0x10: sweep cadence counter, signed cmp vs g_carObjectCount */
 } CarObjectManager;
 
-typedef struct SweepCarObj SweepCarObj;
-
-typedef struct SweepCarObjVt {
-    char pad_0x0[0x3c];
-    void (*onKartCollide)(SweepCarObj *self, void *other);  /* 0x3c */
-} SweepCarObjVt;
-
-struct SweepCarObj {
-    SweepCarObjVt *vt;      /* 0x0 */
-    char pad_0x4[0x24];
-    KartMovement *movement; /* 0x28 */
-    void *coll2c;           /* 0x2c: collision payload passed to the vcall */
-};
 
 struct StlListNode {
     StlListNode *prev;      /* 0x0 */
     StlListNode *next;      /* 0x4 */
-    SweepCarObj *obj;       /* 0x8 */
+    struct clCarObject *obj; /* 0x8 */
 };
 
 /* collision sweep scratch object inited by __ct__15CollisionObjectFii / destroyed by __dt__15CollisionObjectFv */
@@ -832,7 +820,7 @@ typedef struct CollProbe {
  * (consumed by the parked RemoveByValueField C, HANDOFF appendix A) */
 typedef struct StlListValRef {
     char pad_0x0[0x4];
-    SweepCarObj *val;       /* 0x4 */
+    struct clCarObject *val; /* 0x4 */
 } StlListValRef;
 
 /* vector<bool>::reference-style proxy temp; the original keeps the dead ctor
@@ -897,27 +885,6 @@ struct KartDriver;
 /* item bus view with the last-victim slot at +0x8 exposed */
 
 
-typedef struct KartItemHit KartItemHit;
-typedef struct KartItemHitVt {
-    char pad_0x0[0x34];
-    void (*applyEffect)(KartItemHit *self, OnHitEvent *ev, int param);  /* 0x34 */
-} KartItemHitVt;
-struct KartItemHit {
-    KartItemHitVt *vt;                  /* 0x0 */
-    char pad_0x4[0xc];
-    int raceScore10;                    /* 0x10 */
-    char pad_0x14[0x10];
-    void *soundCtrl;                    /* 0x24 */
-    KartMovement *movement;    /* 0x28 */
-    KartDriver *ownerDriver;     /* 0x2c */
-    char pad_0x30[0x94];
-    int hitTimerC4;                     /* 0xc4 */
-    int coinSnapC8;                     /* 0xc8 */
-    char pad_0xcc[0x31];
-    unsigned char coinPenaltyFD;        /* 0xfd */
-    char pad_0xfe[0xb];
-    unsigned char hitState109;          /* 0x109 */
-};
 
 /* --- views for KartItem_Tick --- */
 
@@ -954,7 +921,7 @@ static inline unsigned char ItemBus_TestFlags(ItemEffectBus *bus, unsigned long 
 }
 
 /* --- forward decls --- */
-unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriver *victim);
+unsigned char KartItem_OnKartHit(struct clCarObject *self, KartDriver *victim);
 int CarObject_HandleObstacleHit(CarObject *self, ObstacleHitEvent *evt);
 void KartItem_PlaySE_0x09(CarObject *self);
 int KartItem_ApplyImpactReflectAndDampVelocity(CarObject *self, float *ox, float *oy, float *oz);
@@ -1327,29 +1294,12 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 /* --- asm function bodies (.text order = fn address order) --- */
 C_REGION_END
 #pragma cplusplus on
-struct OnHitDispatcherCpp {
-    virtual void onHitEvent(OnHitEvent *ev, int param);     /* vtable +0x8 */
-};
-struct OnHitSelfCpp {
-    virtual void v08();
-    virtual void v0c();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1c();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2c();
-    virtual void v30();
-    virtual void applyEffect(OnHitEvent *ev, int param);    /* vtable +0x34 */
-};
 static inline void OnHit_Sub3(float *o, float x, float y, float z, const float *q) { o[0] = x - q[12]; o[1] = y - q[13]; o[2] = z - q[14]; }
 static inline unsigned char OnHit_Test(ItemEffectBus *bus, unsigned long long mask) {
     return Flags_Test(bus->mask, mask);
 }
 #pragma exceptions off
-extern "C" unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriver *victim) { /* 0x8004A238 size:0x680 */
+extern "C" unsigned char KartItem_OnKartHit(clCarObject *self, KartDriver *victim) { /* 0x8004A238 size:0x680 */
     /* The three float blocks are separate locals written through pointer
      * locals: a local whose address is only held by a pointer keeps its
      * stores (as plain arrays the unread copy slots disappear) and those
@@ -1377,10 +1327,10 @@ extern "C" unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriver *victi
     float my;
     float mz;
 
-    bus = self->ownerDriver->itemBus;
+    bus = self->driver.p->itemBus;
     ok = IsRaceStarted();
     if (ok != 0) {
-        if (self->hitState109 == 0) {
+        if (self->resultSePlayed == 0) {
             if (OnHit_Test(bus, 0x80ULL) == 1) {
                 return 0;
             }
@@ -1389,12 +1339,12 @@ extern "C" unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriver *victi
             }
         }
         rm = (KartRootMtxView *)KartDriver_GetKartRootMtx(victim);
-        drv = self->ownerDriver;
+        drv = self->driver.p;
         if ((drv->itemBus->mask & 0x30000000ULL) == 0) {
             float *t;
             int i;
 
-            t = self->movement->orientation[0];
+            t = self->movement.p->orientation[0];
             for (i = 0; i < 16; i++) {
                 pA[i] = t[i];
             }
@@ -1411,50 +1361,50 @@ extern "C" unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriver *victi
         }
         fresh = 0;
         if (bus->nextTarget == 0) {
-            if ((self->ownerDriver->itemBus->mask & 0x30000000ULL) == 0) {
-                SoundObj_PlaySE_Direct(self->soundCtrl, 0x58);
-                SoundObj_PlaySE(self->soundCtrl, 0x11);
-                RaceVoice_SetRivalPair((struct KartDriver *)self->ownerDriver, (struct KartDriver *)victim);
-                if (self->hitTimerC4 <= 0) {
+            if ((self->driver.p->itemBus->mask & 0x30000000ULL) == 0) {
+                SoundObj_PlaySE_Direct(self->audio.p, 0x58);
+                SoundObj_PlaySE(self->audio.p, 0x11);
+                RaceVoice_SetRivalPair((struct KartDriver *)self->driver.p, (struct KartDriver *)victim);
+                if (self->timerC4 <= 0) {
                     void *rank;
 
                     fresh = 1;
                     rank = SINGLETON_INSTANCE(g_rankLog);
                     if (rank != 0) {
-                        RankLog_OnMatchEnd(rank, self->raceScore10, self->ownerDriver, victim);
+                        RankLog_OnMatchEnd(rank, self->kartSlot, self->driver.p, victim);
                     }
                 }
             }
-            if (OnHit_Test(self->ownerDriver->itemBus, 0x10000000ULL) == 1) {
-                SoundObj_PlaySE_Direct(self->soundCtrl, 0xc6);
+            if (OnHit_Test(self->driver.p->itemBus, 0x10000000ULL) == 1) {
+                SoundObj_PlaySE_Direct(self->audio.p, 0xc6);
             }
-            self->hitTimerC4 = 0x3c;
+            self->timerC4 = 0x3c;
         }
         bus->nextTarget = victim;
         if (fresh == 1) {
-            if (self->coinPenaltyFD != 0) {
-                if (self->raceScore10 != 4) {
-                    CoinSystem_RemoveCoins(self->ownerDriver, 1);
+            if (self->coinSePending != 0) {
+                if (self->kartSlot != 4) {
+                    CoinSystem_RemoveCoins(self->driver.p, 1);
                 } else {
-                    KartDriver *d2 = self->ownerDriver;
+                    KartDriver *d2 = self->driver.p;
                     int n = d2->coins - 1;
                     if (n < 0) {
                         n = 0;
                     }
                     d2->coins = n;
                 }
-                self->coinSnapC8 = self->ownerDriver->coins;
+                self->coinCount = self->driver.p->coins;
             }
         }
         KartItem_ApplyImpactImpulseAndRumble((CarObject *)self, 1, rm->posX, rm->posY, rm->posZ);
-        if (self->hitState109 == 1) {
+        if (self->resultSePlayed == 1) {
             return 1;
         }
         /* fakematch (hand): the volatile read in the second owner test makes
          * the owner's bus pointer and flags load twice, as in the target (the
          * first test can be plain); the victim's flags load once (vf).
          * natural: unknown, four plain tests share both loads. */
-        drv2 = self->ownerDriver;
+        drv2 = self->driver.p;
         b28 = Flags_Test(drv2->itemBus->mask, 0x20000000ULL);
         vf = victim->itemBus->mask;
         b27 = Flags_Test(vf, 0x20000000ULL);
@@ -1465,7 +1415,7 @@ extern "C" unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriver *victi
             float *t2;
             int j;
 
-            t2 = self->movement->orientation[0];
+            t2 = self->movement.p->orientation[0];
             for (j = 0; j < 16; j++) {
                 pB[j] = t2[j];
             }
@@ -1489,25 +1439,25 @@ extern "C" unsigned char KartItem_OnKartHit(KartItemHit *self, KartDriver *victi
         if (b28 == 1 && b27 == 0) {
             if (victim->slot >= 0 && victim->slot <= 3) {
                 ev.kind = 2;
-                ((OnHitDispatcherCpp *)victim->hitReaction)->onHitEvent(&ev, 0x122);
+                victim->hitReaction->ApplyIncomingItem((ItemObject *)&ev, 0x122);
             } else {
                 ev.kind = 0x3d;
-                ((OnHitDispatcherCpp *)victim->hitReaction)->onHitEvent(&ev, -1);
+                victim->hitReaction->ApplyIncomingItem((ItemObject *)&ev, -1);
             }
         } else if (b28 == 0 && b27 == 1) {
             ev.kind = 2;
-            ((OnHitSelfCpp *)self)->applyEffect(&ev, -1);
+            self->ApplyIncomingItem((ItemObject *)&ev, -1);
         } else if (b26 == 1 && b25 == 0) {
             if (victim->slot >= 0 && victim->slot <= 3) {
                 ev.kind = 2;
-                ((OnHitDispatcherCpp *)victim->hitReaction)->onHitEvent(&ev, 0x123);
+                victim->hitReaction->ApplyIncomingItem((ItemObject *)&ev, 0x123);
             } else {
                 ev.kind = 0x3d;
-                ((OnHitDispatcherCpp *)victim->hitReaction)->onHitEvent(&ev, -1);
+                victim->hitReaction->ApplyIncomingItem((ItemObject *)&ev, -1);
             }
         } else if (b26 == 0 && b25 == 1) {
             ev.kind = 2;
-            ((OnHitSelfCpp *)self)->applyEffect(&ev, 0x123);
+            self->ApplyIncomingItem((ItemObject *)&ev, 0x123);
         }
         return 1;
     }
@@ -1631,7 +1581,6 @@ public:
 };
 #define SCOPEDTIMER_DIVISOR lbl_806D27C8
 #include "game/types/ScopedTimer.h"
-#include "game/types/clCarObject.h"
 inline unsigned char clCarObject::autoRunMode(int pathId) const {
     return pathId == -1 && kartSlot == 4 && (int)g_gameMode == 1;
 }
@@ -5305,13 +5254,6 @@ void CarObject_GetWallPoint(Vec3 *out, KartMovement *car) { /* 0x80051DD0 size:0
  * is coalesced with it, and &bs is written at each use instead of a pointer local. */
 C_REGION_END
 #pragma cplusplus on
-struct SweepKartBase {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38();
-    virtual void OnKartCollide(void *other);
-};
 void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
     CollProbe objA;
     CollProbe objB;
@@ -5369,7 +5311,7 @@ void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
         if (!((unsigned char (*)(Bitset *, int))Bitset_TestBit)(&bs, i)) {
             j = 0;
             __ct__15CollisionObjectFii(&objA, -1, 0);
-            mt = na->obj->movement->orientation[0];
+            mt = na->obj->movement.p->orientation[0];
             Mtx4x4_TransposeTo4x3(mt, mtxA);
             HSD_MtxGetRotation(mtxA, scrA);
             halfA = sSweepHalfExtentA;
@@ -5387,7 +5329,7 @@ void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
                     ref3.b = &bs;
                     if (!Bitset_TestBit(&bs, j)) {
                         __ct__15CollisionObjectFii(&objB, -1, 0);
-                        mt = nb->obj->movement->orientation[0];
+                        mt = nb->obj->movement.p->orientation[0];
                         Mtx4x4_TransposeTo4x3(mt, mtxB);
                         HSD_MtxGetRotation(mtxB, scrB);
                         halfB = sSweepHalfExtentB;
@@ -5401,8 +5343,8 @@ void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
                         CollisionObject_SetBox(&objB, &centerB, &halfB, lbl_806D2704, lbl_806D27B0, lbl_806D2714);
                         if (g_objCollChecker) {
                             if (CollisionTest_CalcPenetration(g_objCollChecker, &objA, &objB) > lbl_806D26EC) {
-                                ((SweepKartBase *)na->obj)->OnKartCollide(nb->obj->coll2c);
-                                ((SweepKartBase *)nb->obj)->OnKartCollide(na->obj->coll2c);
+                                na->obj->Collide(nb->obj->driver.p);
+                                nb->obj->Collide(na->obj->driver.p);
                                 *(volatile int *)&ref4.i = i;
                                 ref4.b = &bs;
                                 ((void (*)(Bitset *, int, unsigned char))Bitset_SetBit)(&bs, i, 1);
