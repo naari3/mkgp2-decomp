@@ -550,6 +550,8 @@ struct CoinTable *NokoNokoChallenge_GetCoinDivisor(void) {
  * above, which puts the timer in this file. */
 /* They were written in C, like the rest of the challenge code. */
 #pragma cplusplus off
+#include "game/types/c_region.h"
+C_REGION_BEGIN
 #include "game/types/PlayerData.h"
 #include "game/types/RoundResult.h"
 #include "game/singleton.h"
@@ -670,3 +672,4 @@ unsigned char NokoNokoChallenge_HandleBrakeInput(struct clCGame *self, unsigned 
     }
     return 0;
 }
+C_REGION_END

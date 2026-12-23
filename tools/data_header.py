@@ -149,7 +149,11 @@ def write(owner, hdr):
         return
     tags = sorted({m.group(1) for d, _ in add.values() for m in re.finditer(r"struct (\w+)", d)})
     block = ["/* Data of this unit that other units use (tools/data_header.py, from the", " * users' own declarations). */"]
+    # extern "C": MWCC does not mangle data, other C++ compilers check that
+    # every declaration of a name has the same language linkage
+    block += ['#ifdef __cplusplus', 'extern "C" {', '#endif']
     block += ["struct %s;" % t for t in tags] + [add[n][0] for n in sorted(add)]
+    block += ['#ifdef __cplusplus', '}', '#endif']
     if old is None:
         guard = "GAME_" + re.sub(r"\W", "_", os.path.splitext(hdr.split("include/game/", 1)[-1])[0]).upper() + "_H"
         text = "\n".join(["#ifndef " + guard, "#define " + guard, ""] + block + ["", "#endif /* %s */" % guard, ""])

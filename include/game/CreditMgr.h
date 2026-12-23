@@ -23,6 +23,12 @@ unsigned char CreditMgr_TryConfirmPlay(int);
 
 /* Data of this unit that other units use (tools/data_header.py, from the
  * users' own declarations). */
+#ifdef __cplusplus
+extern "C" {
+#endif
 extern unsigned char g_noCreditAtTitle;
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* GAME_CREDITMGR_H */

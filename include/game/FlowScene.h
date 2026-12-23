@@ -13,10 +13,12 @@
  * tools/extab_user_renames.json.
  */
 
+extern "C++" { /* includers may wrap this header in extern "C" */
 void *operator new(size_t size);
 void operator delete(void *p) throw();
 void *operator new[](size_t size);
 void operator delete[](void *p) throw();
+}
 
 #include "game/types/VObject.h"
 

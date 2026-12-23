@@ -244,7 +244,7 @@ void SpriteSlot_SetJointScaleByName(SpriteSlot *self, const char *name, float x,
     void *jobj;
 
     if (self != 0) {
-        jobj = ResolveJointByName(self->object, (void *)name);
+        jobj = ResolveJointByName(self->object, (char *)name);
         if (jobj != 0) {
             JObj_SetScale(self->object, jobj, x, y, z);
         }
@@ -262,7 +262,7 @@ void SpriteSlot_SetJointVisibilityByName(SpriteSlot *self, const char *name, int
     void *jobj;
 
     if (self != 0) {
-        jobj = ResolveJointByName(self->object, (void *)name);
+        jobj = ResolveJointByName(self->object, (char *)name);
         if (jobj != 0) {
             if (hide) {
                 JObj_Hide(self->object, jobj, flag);

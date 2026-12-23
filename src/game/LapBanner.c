@@ -1,8 +1,12 @@
+#include "game/types/c_region.h"
+C_REGION_BEGIN
 /* clNormal3D and FinalLapBanner are C++ classes: declare them before the C part names them. */
+C_REGION_END
 #pragma cplusplus on
 #include "game/types/clNormal3D.h"
 #include "game/types/FinalLapBanner.h"
 #pragma cplusplus reset
+C_REGION_BEGIN
 /*
  * LapBannerScene @ 0x800882B8..0x80088700 (.text)
  *
@@ -126,6 +130,7 @@ static inline void set_rotation_y(void *obj, float v) {
     set_mtx_dirty(jobj);
 }
 
+C_REGION_END
 #pragma cplusplus on
 /* FinalLapBanner ctor @ 0x80088700..0x80088880. Builds the final-lap banner
  * model (Japanese or overseas variant) used by LapBannerScene.c and places
@@ -166,6 +171,7 @@ FinalLapBanner::FinalLapBanner(void *drv)
     driver = drv;
 }
 #pragma cplusplus reset
+C_REGION_BEGIN
 
 void *LapBannerScene_Dtor(LapBannerScene *self, short flag) {
     if (self != 0) {
@@ -241,3 +247,4 @@ void LapBannerScene_TriggerBannerAnim(LapBannerScene *self) {
     clNormal3D_SetAnimLoop(self->obj, zero, 0, step, zero, limit);
     Jyugemu_ReverseFlag_SetEnable(0);
 }
+C_REGION_END

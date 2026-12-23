@@ -1,3 +1,5 @@
+#include "game/types/c_region.h"
+C_REGION_BEGIN
 #include "game/types/GXColor.h"
 #include "game/types/WGPipe.h"
 #include "game/types/Vec3f.h"
@@ -596,6 +598,7 @@ static inline void GXPosition3f32__DebugDraw(float x, float y, float z) {
 extern void PSVECScale(const Vec3f *src, Vec3f *dst, float scale);
 extern void PSVECAdd(const Vec3f *a, const Vec3f *b, Vec3f *out);
 
+C_REGION_END
 #pragma cplusplus on
 #include "game/miyazakishare/DListUtil.h"
 extern "C" MObjClassView hsdMObj;
@@ -633,6 +636,7 @@ typedef struct FlagObj {
     unsigned int flags;
 } FlagObj;
 #pragma cplusplus reset
+C_REGION_BEGIN
 
 void DebugDraw_ScreenFill(void *scene, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char additive, float depth);
 
@@ -646,6 +650,7 @@ void Curve_QuadBezier(const Vec3f *p0, const Vec3f *p1, const Vec3f *p2, Vec3f *
 
 void Curve_SinArcPoint(const Vec3f *a, const Vec3f *b, const Vec3f *c, Vec3f *out, float t);
 
+C_REGION_END
 #pragma cplusplus on
 extern "C" void MObj_SetRenderModeFlags(FlagObj *obj, unsigned int flags);
 
@@ -674,6 +679,7 @@ extern "C" HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 extern "C" void TObjTranslate(HSD_TObj *tobj, float x, float y);
 extern "C" void DObjsTranslate(HSD_DObj *dobj, float x, float y);
 #pragma cplusplus reset
+C_REGION_BEGIN
 
 extern const char lbl_80376F9C[];
 extern const char lbl_80376FB0[];
@@ -871,6 +877,7 @@ static inline void QuadReadPosition__DList_WorldFaces(unsigned char *p, DListVec
 extern const char DListUtil_rodata_80376F60[];
 extern void DebugPrintf(const char *, ...);
 
+C_REGION_END
 #pragma cplusplus on
 extern "C" void JObjTranslateDObjs(HSD_JObj *jobj, float x, float y);
 
@@ -880,6 +887,7 @@ extern "C" void DObjsTranslate(HSD_DObj *dobj, float x, float y);
 
 extern "C" void TObjTranslate(HSD_TObj *tobj, float x, float y);
 #pragma cplusplus reset
+C_REGION_BEGIN
 
 int DList_SetSequentialIndices(PObjView *pobj, int attr);
 
@@ -1666,6 +1674,7 @@ int DList_SetSequentialIndices(PObjView *pobj, int attr) {
     return 1;
 }
 
+C_REGION_END
 #pragma cplusplus on
 #pragma push
 #pragma use_lmw_stmw on
@@ -1780,9 +1789,11 @@ extern "C" void MObj_SetBuffer(HSD_MObj *mobj, void *src) {
     }
 }
 #pragma cplusplus reset
+C_REGION_BEGIN
 #pragma pop
 
 /* ---- DebugDrawMObj (0x80181790..0x80182684) ---- */
+C_REGION_END
 #pragma cplusplus on
 /* LUT_Sin12Bit
  *

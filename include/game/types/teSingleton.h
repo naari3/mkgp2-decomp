@@ -8,6 +8,9 @@
  * TESINGLETON_DTOR_SPECIALIZED: only declare the destructor; the unit
  * defines teSingleton<T>::~teSingleton itself as an explicit
  * specialization (a strong function in its own place). */
+/* extern "C++": units include this inside extern "C" blocks; MWCC takes
+ * templates there, other compilers do not. */
+extern "C++" {
 template <class T> class teSingleton {
 public:
     teSingleton() { ms_instance = (T *)this; }
@@ -18,5 +21,6 @@ public:
 #endif
     static T *ms_instance;
 };
+}
 
 #endif

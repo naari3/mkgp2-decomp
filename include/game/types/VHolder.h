@@ -3,6 +3,7 @@
 
 /* An owning pointer: deletes what it holds (through the virtual
  * destructor) when destroyed or reset. */
+extern "C++" { /* includers may wrap this header in extern "C" */
 template <class T> struct VHolder {
     T *p;
     VHolder() : p(0) {}
@@ -15,5 +16,6 @@ template <class T> struct VHolder {
         }
     }
 };
+}
 
 #endif /* GAME_TYPES_VHOLDER_H */

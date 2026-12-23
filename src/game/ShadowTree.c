@@ -1,3 +1,5 @@
+#include "game/types/c_region.h"
+C_REGION_BEGIN
 /* ---- ShadowTree_Counts.c ---- */
 int g_shadowDObjCount;
 int g_shadowJObjCount;
@@ -15,6 +17,7 @@ int ShadowTree_GetJObjCount(void) {
 /* ---- ShadowCaster.cpp ---- */
 #pragma push
 #pragma exceptions on
+C_REGION_END
 #pragma cplusplus on
 /*
  * 0x801746A8..0x80174D94: a shadow caster bound to a model's joint tree.

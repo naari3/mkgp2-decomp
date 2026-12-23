@@ -758,7 +758,9 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
 
 extern void SpriteSlot_TickAnim(void *slot);
 extern void Effect_SparkSprayCompound_Init(unsigned char *self);
+#ifdef __MWERKS__ /* elsewhere DrawEffectCoinFx.h declares it */
 extern void Effect_BindRes25_Init(unsigned char *self);
+#endif
 extern double sin(double x);
 extern void Mtx44_Inverse_GaussJordan(float dst[4][4], float src[4][4]);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
@@ -1192,7 +1194,6 @@ extern void JointByName_GetWorldPosition(Vec *out, void *slot, const char *name)
 extern void CoinJumpFx_UpdateParticleGrid(unsigned char *e, Vec pos, float scale, float alpha);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void CoinJumpFx_UpdateParticleGrid(unsigned char *, Vec *, float, float);
 static inline void CoinJumpFx_UpdateParticleGrid_ByValue(unsigned char *e, Vec pos, float scale, float alpha) { CoinJumpFx_UpdateParticleGrid(e, &pos, scale, alpha); }
 #define CoinJumpFx_UpdateParticleGrid CoinJumpFx_UpdateParticleGrid_ByValue
 #endif

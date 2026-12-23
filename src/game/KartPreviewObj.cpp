@@ -320,7 +320,9 @@ KartPreview *KartPreview_dtor(KartPreview *self, short flag)
     return self;
 }
 
+#ifdef __MWERKS__
 } /* extern "C" */
+#endif
 /*
  * 0x8012B48C..0x8012B924: challenge scene init.
  */
@@ -633,4 +635,6 @@ void KartPreview::Clear() {
     this->handFin = 0;
     this->rHandNull = 0;
 }
+#ifdef __MWERKS__
 } /* extern "C" */
+#endif

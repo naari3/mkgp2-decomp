@@ -1,5 +1,8 @@
+#include "game/types/c_region.h"
+C_REGION_BEGIN
 /* Classes with constructors: declared as C++. */
 
+C_REGION_END
 #pragma cplusplus on
 #include "game/types/ResCtrl.h"
 #include "game/GameIds.h"
@@ -8,6 +11,7 @@
 #include "game/types/DebrisResponder.h"
 #include "game/types/DebrisArray.h"
 #pragma cplusplus reset
+C_REGION_BEGIN
 
 #include "game/DrawEffectAccess.h"
 #include "game/types/DrawEffect.h"
@@ -107,6 +111,7 @@ AnimEntry g_twinOverlayAnimB[6] = {
 const unsigned char g_particleBurstColors[20] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0x00, 0xFF, 0x00, 0x00 };
 /* ---- VfxSpritePopup.c ---- */
 
+C_REGION_END
 #pragma cplusplus on
 extern "C" void ResCtrl_Clear(ResCtrl *);
 extern "C" void *SpriteHandle_CreateDefault(ResCtrl *,int);
@@ -126,6 +131,7 @@ extern "C" void SpriteHandle_Destroy(void *h);
 extern "C" void PreloadResource(void *res);
 extern "C" void ReleaseResource(void *res);
 #pragma cplusplus reset
+C_REGION_BEGIN
 
 /* ---- CelebPop17Spawn.c ---- */
 typedef struct CelebPopFx CelebPopFx;
@@ -498,6 +504,7 @@ static inline void *GetDrawManager() {
 }
 /* ---- DebrisArray.c ---- */
 
+C_REGION_END
 #pragma cplusplus on
 void *operator new(size_t);
 void operator delete(void *);
@@ -510,6 +517,7 @@ extern "C" void VfxSpritePopup_TickType1(DrawEffect *p);
 
 extern "C" void VfxBannerSequence_Tick(DrawEffect *self);
 #pragma cplusplus reset
+C_REGION_BEGIN
 
 void CelebPop17_SpawnAll(DrawEffect *parent);
 
@@ -569,6 +577,7 @@ void DebrisArray_DrawForward(DebrisArray *self);
 
 void DebrisArray_DrawCb(DebrisArray *self);
 
+C_REGION_END
 #pragma cplusplus on
 extern "C" void DebrisArray_Update(DebrisArray *self);
 #pragma cplusplus reset
@@ -596,6 +605,7 @@ extern "C" void DebrisArray_Update(DebrisArray *self)
     }
 }
 #pragma cplusplus reset
+C_REGION_BEGIN
 
 void DebrisArray_DrawCb(DebrisArray *self) {
  clDrawMan_AddSorted_DepthRange(GetDrawManager(),(void *)DebrisArray_DrawForward,self,self->position.x,self->position.y,self->position.z,0.0f);
@@ -2058,6 +2068,7 @@ const int g_vfxBannerFrames[68] = {
     2838, 2839, 2840, 2841,
 };
 
+C_REGION_END
 #pragma cplusplus on
 /* VfxBannerSequence_Tick (0x800B08FC): plays the 68-frame banner flipbook
  * (g_vfxBannerFrames) from frame 82 on, preloading two frames ahead and

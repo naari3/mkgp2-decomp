@@ -66,7 +66,9 @@ void Profiler_RecordFrame(int slot, float value) {
 }
 
 #pragma push
+#ifdef __MWERKS__
 } /* extern "C" */
+#endif
 
 #include "game/types/MetricSlot.h"
 

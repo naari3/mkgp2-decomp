@@ -50,9 +50,8 @@ extern void Matrix4_PreMultiplyRotX(float angle, float dst[4][4], float src[4][4
 
 extern void Matrix4_PreMultiplyRotZ(float angle, float dst[4][4], float src[4][4]);
 
-extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec v);
-
 #ifdef __MWERKS__
+extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec v);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec *);
@@ -95,21 +94,12 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec a0, float a1, float
 #ifdef __MWERKS__
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t);
 #else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
 #endif
 
-#ifdef __MWERKS__
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *y, void *n) { return ItemObject_GetGroundTypeAt(&pos, y, n); }
-#endif
 
 #ifdef __MWERKS__
 extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float a, float b);
 #else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float a, float b) { return Item_ProbeLateralGroundPitch(&pos, yaw, a, b); }
 #endif
 
 extern void Matrix4_PreMultiplyRotZ(float a, float dst[4][4], float src[4][4]);
@@ -136,24 +126,15 @@ static inline float ChildLineScale(float inverseLength, float offset,
     return factor * offset;
 }
 
-#ifdef __MWERKS__
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
-#endif
 
 #ifdef __MWERKS__
 extern float Item_ProbeForwardGroundPitch(Vec pos, float a, float b, float c);
 #else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float a, float b, float c) { return Item_ProbeForwardGroundPitch(&pos, a, b, c); }
 #endif
 
 #ifdef __MWERKS__
 extern float Item_ProbeLateralGroundPitch(Vec pos, float a, float b, float c);
 #else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float a, float b, float c) { return Item_ProbeLateralGroundPitch(&pos, a, b, c); }
 #endif
 
 typedef struct RingPair { float value[2]; } RingPair;
