@@ -2,11 +2,10 @@
  * joined by tools/join_units.py; the block comments name them). */
 
 /* Declared in C++ mode so that class PcbListener below can derive from it. */
-#pragma cplusplus on
 extern "C" {
 #include "game/TCPListenPoll.h"
 }
-#pragma cplusplus reset
+extern "C" {
 
 /* ---- PcbListener_GetStateName.c ---- */
 #include "game/TCPConn.h"
@@ -163,12 +162,9 @@ unsigned char TCPListen_Poll(TCPListenState *self, unsigned char pause)
 }
 
 /* ---- PcbListenerLifetime.c ---- */
-#include "game/types/c_region.h"
 #include "game/types/BackupData.h"
-C_REGION_BEGIN
 /* Only the listener fields observed in the authoritative lifetime routines. */
-C_REGION_END
-#pragma cplusplus on
+} /* extern "C" */
 extern "C" {
 extern BackupData g_backupData;
 #include "game/Backup.h"

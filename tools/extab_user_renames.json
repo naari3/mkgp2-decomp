@@ -11707,7 +11707,7 @@
     "@824": "@etb_80015560",
     "@825": "@eti_800281FC"
   },
-  "src/game/PcbListener.c": {
+  "src/game/PcbListener.cpp": {
     "__dt__11PcbListenerFv": "PcbListener_Dtor",
     "__ct__11PcbListenerFv": "PcbListener_Init",
     "@5": "@etb_80008EB4",

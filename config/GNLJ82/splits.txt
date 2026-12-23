@@ -703,7 +703,7 @@ game/TCPConn.c:
 	.sbss       start:0x806D11D0 end:0x806D11D8
 	.sdata2     start:0x806D31D0 end:0x806D3228
 
-game/PcbListener.c:
+game/PcbListener.cpp:
 	extab       start:0x80008EB4 end:0x80008ED4
 	extabindex  start:0x800219D4 end:0x80021A04
 	.text       start:0x80087C34 end:0x800882B8
