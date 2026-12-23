@@ -4632,7 +4632,6 @@
     "@2187": "@etb_8000CB98",
     "@2188": "@eti_80024ADC",
     "__ct__16KartAudioChannelFiUcUciPf": "KartAudioChannel_Init",
-    "__ct__7KPRivalFiPv": "__ct__11KartPreviewFiPv",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },
@@ -7483,7 +7482,6 @@
     "@68": "lbl_806D7E20"
   },
   "src/game/CollisionFile.cpp": {
-    "__dt__13CollisionFileFv": "CollisionFile_Destroy",
     "@34": "@etb_800176E8",
     "@35": "@eti_800290E4",
     "@66": "@etb_800176F0",
@@ -10325,7 +10323,6 @@
     "@223": "@eti_8001FCF4"
   },
   "src/game/CourseEnvironment.cpp": {
-    "__dt__13CollisionFileFv": "CollisionFile_Destroy",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -10978,7 +10975,6 @@
   },
   "src/game/KartPreviewObj.cpp": {
     "#preserve_comment": "1",
-    "__dt__11KartPreviewFv": "KartPreview_dtor",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "@174": "@etb_8000C690",
     "@175": "@eti_80024A1C",

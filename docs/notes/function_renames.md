@@ -1341,3 +1341,7 @@ Offset- or number-style names left alone, and why:
   clCSModel_SetScale -> SetScale__9clCSModelFfff, clCSModel_SetRotationY ->
   SetRotationY__9clCSModelFf, clCSModel_SetColor -> SetColor__9clCSModelFffff
   (callers in 12 files).
+- 12-23, lane 1: CollisionFile_Destroy -> __dt__13CollisionFileFv (clCGameDemoYI
+  uses `delete`), KartPreview_dtor -> __dt__11KartPreviewFv (clCGameKP: the
+  KPRival stand-in is KartPreview, `delete rival`; CoinShell takes the
+  rHandNull joint as HSD_JObj *).

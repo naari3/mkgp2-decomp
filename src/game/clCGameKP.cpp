@@ -128,7 +128,6 @@ extern void MemoryManager_TimedFree(void *);
 extern void SetPlayerCarObject(void *);
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown(void);
-extern void KartPreview_dtor(void *, int);
 extern void *g_raceCamera;
 extern CoinVObj *g_itemBoxManager;
 #include "game/MemoryManager_Alloc.h"
@@ -304,7 +303,7 @@ struct CoinShell {
     Vec3 aim;
     Vec3 vel;
     float speed;
-    CoinShell(int target, float spd);
+    CoinShell(HSD_JObj *target, float spd);
     ~CoinShell();
     void Aim(const float *target);
     void Arm(const float *target);
@@ -392,7 +391,7 @@ inline void ShotVec::Zero() { x = y = z = lbl_806D7150; }
 /* The coin game classes (RTTI names "clCGameKP", "clCGame", "clJobRunner",
  * "clCGameKPCoin", "clCGameCoinBase"). */
 #include "game/types/clJobRunner.h"
-struct InputCmd; struct TornadoEffect; struct KPRival;
+struct InputCmd; struct TornadoEffect;
 struct LakituStart; struct CourseEnvironment; struct ChallengeGoalCamera;
 struct HudManager; struct CastleDebris; struct DemoVfx; struct KPCourseData; struct clCGameKPCoin;
 struct KartAudioChannel;
@@ -846,11 +845,6 @@ struct PlayerDriver : KartDriver {
 };
 #include "game/types/TornadoEffect.h"
 #include "game/types/KartAudioChannel.h"
-struct KPRival {
-    char pad0[0x164];
-    int x164;
-    KPRival(int chara, void *start);
-};
 #include "game/HudManager.h"
 #include "game/types/WeatherSystem.h"
 #include "game/types/EffectHandle.h"
@@ -863,7 +857,7 @@ struct KPRival {
 
 
 
-inline CoinShell::CoinShell(int target, float spd) {
+inline CoinShell::CoinShell(HSD_JObj *target, float spd) {
     effect = 0;
     model = 0;
     state = 0;
@@ -878,7 +872,7 @@ inline CoinShell::CoinShell(int target, float spd) {
     effect = new EffectHandle;
     model = new clNormal3D("it_a_03_black_shell.dat", 1);
     model->SetFlags(0x40000000, 0);
-    joint = (HSD_JObj *)target;
+    joint = target;
     speed = spd;
     ground = new ZoneVolume(&s_shellPathData, 1);
 }
@@ -1073,7 +1067,7 @@ clCGameKP::clCGameKP() {
     TornadoEffect_SetTerrainTypes(tornado, 1, 1);
     audio = new KartAudioChannel(g_characterId, 1, 1, 0, 0);
     KartAudioChannel_ResetSEsAndSetFlag(audio, 1);
-    rival = new KPRival(g_characterId, kartMtx);
+    rival = new KartPreview(g_characterId, kartMtx);
     lakitu = new LakituStart("jyugemu_start.dat", 0, lbl_806D7150, lbl_806D7150, lbl_806D7150);
     scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
     goalCam = new ChallengeGoalCamera;
@@ -1094,7 +1088,7 @@ clCGameKP::clCGameKP() {
     if (course == 0) {
         course = (KPCourseData *)&s_defaultCourse;
     }
-    shellSet = new CoinShell(rival->x164, course->speed);
+    shellSet = new CoinShell(rival->rHandNull, course->speed);
     koopa = new BossKoopa(course->koopaA, course->koopaB);
     debris = new CastleDebris;
     demoVfx = new DemoVfx;
@@ -1139,7 +1133,7 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     delete driver;
     VisualEffectHolder_Dtor(tornado, 1);
     AudioChannel_DtorWithSeStop(audio, 1);
-    KartPreview_dtor(rival, 1);
+    delete rival;
     delete cmd;
     g_raceCamera = 0;
     if (m60 != 0) {
@@ -1554,7 +1548,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 }
                 break;
             case 2:
-                if (((KartPreview *)rival)->AnimHoldShell()) {
+                if (rival->AnimHoldShell()) {
                     shellSet->Arm(s_laneTargets + laneTarget * 3);
                     shellWait = course->shellWait;
                     SetRumbleOutput(0, 1);
@@ -1565,7 +1559,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 if (!busy) {
                     if (shell.active->IsReady()
                         && Input_IsItemButtonPressed(pad->GetPressed(0xE3FF))
-                        && ((KartPreview *)rival)->AnimThrowShell()) {
+                        && rival->AnimThrowShell()) {
                         SetRumbleOutput(0, 0);
                         SetRumbleOutput(1, 0);
                         SetRumbleMode(0, 4, 0x1E);
@@ -1595,7 +1589,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                         koopa->reqState = 3;
                     }
                     SoundObj_PlaySE(audio, 0xB);
-                    ((KartPreview *)rival)->AnimShellHit();
+                    rival->AnimShellHit();
                     if (debris->CountActive() < 4) {
                         DebugPrintf("Hit No = %d\n", hit);
                         shell.particleKind = CoinHitIsNear(hit);
@@ -1611,7 +1605,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 jumpT = 0.0f;
                 TornadoEffect_SuppressTireEffect(tornado);
                 SoundObj_PlaySE_Direct(audio, 0x56);
-                ((KartPreview *)rival)->AnimJump();
+                rival->AnimJump();
                 busy = 1;
             }
             if (!busy) {
@@ -1633,7 +1627,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                         shellSet->UpdateAim(s_laneTargets + laneTarget * 3);
                         TornadoEffect_SuppressTireEffect(tornado);
                         SoundObj_PlaySE_Direct(audio, 0x56);
-                        ((KartPreview *)rival)->AnimJump();
+                        rival->AnimJump();
                     }
                 }
             }
@@ -1688,7 +1682,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                     ss->t = 0.0f;
                     MarkerHandle_Reset(ss->effect);
                 }
-                ((KartPreview *)rival)->AnimDropShell();
+                rival->AnimDropShell();
             }
             ss = shellSet;
             if (ss->IsFlying()) {
@@ -1697,7 +1691,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             ItemEffectBus_ApplyItemEventSet(driver->itemBus, 0x5F, 1);
             TornadoEffect_ApplyItemVisual_Secondary(tornado, 0x5F, 1);
             SoundObj_PlaySE(audio, 0xC);
-            ((KartPreview *)rival)->AnimFireballHit();
+            rival->AnimFireballHit();
             this->hitT = 0.0f;
         }
         if (this->hitT >= 0.0f) {
@@ -1713,7 +1707,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         RenderObj_ItemStateMachine_Timed(driver, 0, 0.0f, 0.0f);
         TornadoEffect_Tick(tornado, GetDisplayBufferIndex());
         SoundVolumePan_Update(audio);
-        ((KartPreview *)rival)->Update(-steer);
+        rival->Update(-steer);
         ItemEffectBus_TickTornadoCooldown(driver->itemBus);
 
         at.x = eye.x = 0.0f;
@@ -1742,7 +1736,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         PSMTXConcat(tmp, me->kartMtx, me->kartMtx);
         RenderObj_ItemStateMachine_Timed(driver, 0, 0.0f, 0.0f);
         TornadoEffect_Tick(tornado, GetDisplayBufferIndex());
-        ((KartPreview *)rival)->Update(0.0f);
+        rival->Update(0.0f);
         ChallengeGoalCamera_Update(goalCam, scene, kartMtx);
     }
 
@@ -1816,7 +1810,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 if (SoundMgr_IsActive(0x37) == 1) {
                     SoundMgr_Stop(0x37);
                 }
-                ((KartPreview *)rival)->StartPose();
+                rival->StartPose();
                 hud->ShowChallengeResult(0, NokoNokoChallenge_CalcResultText(this, 0, 0), debris->CountActive());
                 CObj_SetMode(scene, 1);
                 WeatherSystem_OnFinish(0);
@@ -1886,7 +1880,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
             TransparentDraw_SortAndDispatch();
             scene->DebugFlush();
             SceneFog_Apply();
-            ((KartPreview *)rival)->Draw();
+            rival->Draw();
             Object_RenderJObjIfWithinRange(lakitu);
             env->RenderObjects_Timed();
             env->RenderSubsystemPass2_Timed();
