@@ -657,8 +657,7 @@ int CObj_GetInterest(void *, Vec3 *);
 int CObj_GetEyePosition(void *, Vec3 *);
 int CObj_LoadIntoGX(void *, Vec3 *);
 void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
-float LUT_Cosine(float);
-float LUT_Sine(float);
+#include "game/LUT_Trig.h"
 unsigned char Terrain_RaycastWall(Vec3 *, Vec3 *, Vec3 *, Vec3 *);
 void LakituStart_UpdateCountdown(void *);
 void CourseEnvironment_UpdateAndCullZones_Timed(void *);

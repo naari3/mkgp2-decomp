@@ -27,8 +27,7 @@ void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 void PSMTXScale(Mtx m, float x, float y, float z);
 void PSMTXTrans(Mtx m, float x, float y, float z);
 void PSMTXRotRad(Mtx m, char axis, float rad);
-float Sinf_LUT_Wrap(float deg);
-float Cosf_LUT_Wrap(float deg);
+#include "game/LUT_Trig.h"
 int rand(void);
 void PreloadResource(int id);
 void ReleaseResource(int id);

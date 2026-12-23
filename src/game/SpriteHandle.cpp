@@ -689,8 +689,7 @@ extern ResEntry g_spriteResSlots[600];
 extern float g_spriteProfileTimes[];
 extern int g_spriteResRefCounts[600];
 void DisplayBuffers_Reset(void);
-float LUT_Cosine(float);
-float LUT_Sine(float);
+#include "game/LUT_Trig.h"
 signed char ResourceTable_GetFlagsByte(int id);
 void ResourceTable_GetScaleXY(int id, float *x, float *y);
 void *memset(void *p, int c, unsigned long n);
