@@ -70,6 +70,12 @@ src/game/nokonoko/NokoNoko.c	src/game/nokonoko/NokoNoko.cpp
 src/game/BananaField.c	src/game/BananaField.cpp
 src/game/mapeffect/WeatherSystem.c	src/game/mapeffect/WeatherSystem.cpp
 src/game/clstream/ClStream.c	src/game/clstream/ClStream.cpp
+src/game/HomingTarget_Draw.c	src/game/HomingTarget_Draw.cpp
+src/game/SceneFog.c	src/game/SceneFog.cpp
+src/game/bitread/TaPassword.c	src/game/bitread/TaPassword.cpp
+src/game/kartmove/DebugOverlay_KartPhysics.c	src/game/kartmove/DebugOverlay_KartPhysics.cpp
+src/game/misc3d/Backup_Region.c	src/game/misc3d/Backup_Region.cpp
+src/game/nokonoko/BBox_HideAll.c	src/game/nokonoko/BBox_HideAll.cpp
 src/game/auto_ONKARTHIT_block.c	src/game/car.cpp
 include/game/auto_ONKARTHIT_block.h	include/game/car.h
 ```

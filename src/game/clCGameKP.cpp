@@ -1,3 +1,4 @@
+#include "game/types/EffectHandle.h"
 #include "game/types/DemoVfx.h"
 #include "game/HudManager.h"
 #include "game/mapeffect/WeatherSystem.h"
@@ -50,7 +51,6 @@ extern void PSMTXScale(float (*)[4], float, float, float);
 #include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
 extern void SceneFog_Apply(void);
-extern void HomingTarget_Draw(struct EffectHandle *);
 extern float g_koopaFlameOuterScale;
 extern float g_koopaFlameOuterAlpha;
 extern float g_koopaFlameInnerScale;
@@ -328,7 +328,7 @@ inline void CoinShell::Draw() {
     Object_DriveAnimMatrix(this->model);
     Object_SetColorAlphaOnly(this->model, this->alpha, 0);
     Object_RenderJObjTree(this->model, 7);
-    HomingTarget_Draw(this->effect);
+    this->effect->Draw();
 }
 
 inline void KoopaFireball::Draw() {

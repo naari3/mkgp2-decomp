@@ -10842,7 +10842,7 @@
     "@488": "@etb_8001A300",
     "@489": "@eti_80029FD8"
   },
-  "src/game/bitread/TaPassword.c": {
+  "src/game/bitread/TaPassword.cpp": {
     "@91": "@etb_80011E50",
     "@92": "@eti_80026E70",
     "@109": "@etb_80011E58",
