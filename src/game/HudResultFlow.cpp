@@ -7,7 +7,7 @@
 extern "C" {
 clSceneInterface *clCSSceneAccoladeTA_Create();
 clSceneInterface *clRsContinueTA_Create();
-void CalcEarnedCoins();
+#include "game/CoinMilage.h"
 }
 clResultType01::clResultType01() {
     CalcEarnedCoins();

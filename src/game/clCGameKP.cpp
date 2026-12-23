@@ -94,7 +94,7 @@ extern void PSMTXCopy(float (*)[4], float (*)[4]);
 extern void PSMTXTrans(float (*)[4], float, float, float);
 extern float PSVECSquareMag(Vec3 *);
 #include "game/KartItem.h"
-extern void SetCoinCount(int);
+#include "game/CoinMilage.h"
 extern void SetCourseScene3D(void *);
 extern float Sinf_LUT_Wrap(float);
 extern void SoundObj_PlaySE(void *, int);

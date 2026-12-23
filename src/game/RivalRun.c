@@ -734,7 +734,7 @@ extern void NokoNokoChallenge_SaveResult(void *, int, int);
 extern int NokoNokoChallenge_TransitionToResult(void *self);
 extern void PathManager_UpdateAll(void *);
 extern void RivalRun_RivalAIUpdate(RRRivalAI *self);
-extern void SetCoinCount(int);
+#include "game/CoinMilage.h"
 #include "game/TransitionEffect.h"
 #ifdef __MWERKS__
 extern void VfxSlotMgr_Update(RRVec3 a, RRVec3 b);
