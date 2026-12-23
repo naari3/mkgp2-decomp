@@ -816,8 +816,8 @@ int clCGameRB::Update()
     ItemObjectManager_Update();
     VfxSlotMgr_Update(*(RRVec3 *)g_rivalRunCamEye, *(RRVec3 *)g_rivalRunCamInterest);
     if (IsRaceStarted() && finished == 0 && g_raceTimeRemaining >= 0.0f) {
-        mine = ((KartDriver *)car->GetDriver())->lap;
-        rival = ((KartDriver *)this->rival->car->GetDriver())->lap;
+        mine = car->GetDriver()->lap;
+        rival = this->rival->car->GetDriver()->lap;
         if (mine <= 0) {
             finished = 1;
             won = 1;
@@ -968,7 +968,7 @@ extern "C++" void RIRival::Update() {
         this->car->ApplyInput(steer, accel, 0.0f, IsRaceStarted());
     }
     CarObject_FrameUpdate(this->car, 0);
-    ItemEffectBus_OrMask(((KartDriver *)this->car->GetDriver())->itemBus, 0x0080000000000000ULL);
+    ItemEffectBus_OrMask(this->car->GetDriver()->itemBus, 0x0080000000000000ULL);
     this->pos.x = mtx[3];
     this->pos.y = mtx[7];
     this->pos.z = mtx[11];
@@ -1672,7 +1672,7 @@ clCGameRB::clCGameRB() {
     car = new clCarObject(GetDisplayBufferIndex(), RIGetChara(), pos.x, pos.z, GetCourseStartYaw(), RIGetCC(), 0, 1, -1, 0, 0);
     car->SetPosition(&pos);
     {
-        KartDriver *r = (KartDriver *)car->GetDriver();
+        KartDriver *r = car->GetDriver();
         r->effectsEnabled = 1;
     }
     *(void **)&g_playerRenderObj = car->GetDriver();
@@ -1728,7 +1728,7 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
         car = new clCarObject(6, 0, pos.x, pos.z, GetCourseStartYaw(), RIGetCC(), 0, 0, -1, 0, 0);
     }
     car->SetPosition(&pos);
-    ItemEffectBus_OrMask(((KartDriver *)car->GetDriver())->itemBus, 0x0080000000000000ULL);
+    ItemEffectBus_OrMask(car->GetDriver()->itemBus, 0x0080000000000000ULL);
     pathSlot = -1;
     pathSlot = path->RegisterCarObject(
         &pos.x, &pos.y, &pos.z, car, car->GetDriver(), -1);
