@@ -7813,6 +7813,38 @@ AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
 - Vec operator hypothesis (12-23): Vec3c_Dtor (0x80036E40, the empty inline destructor of a float triple) is referenced from the extab of KartMovement (55), clEnemyRunInterface (20), auto_ONKARTHIT (19), EnmyFaceEffect (16), CarBodyDamage (15), clPlaneHitManager (14), clEnemyFace (12), WarpDashMgr (8), clEnemyThink (5) and a few more; our builds already emit the same entries, so the destructor-bearing vector types are already modelled. A value-returning operator* on PhysicsCollisionVec (which has that destructor) at the wall push site adds temporaries and cleanup actions (440-484 off); the target's extab has none there, so that site never built a temporary of a destructor type. FlowPanel's extab has no destructor actions, so FKTextPosition is not a destructor type either.
 - apply_push: the copy source self->push is a PhysicsPlainVec while the parameter is a Vec, so the natural `push = self->push` needs push typed PhysicsPlainVec; with that, CW drops the copy's stores that set_vector overwrites (229 against 241 words, 96 off). The target keeps both sets of stores, as if the first copy went somewhere CW could not see as dead.
 
+### Source-shape and permuter marks, second pass (lane 3, 12-23 evening)
+
+- clNoDisp::Update (clNameDisp.cpp): REMOVED. `scale->Value()` twice
+  through the owning pointer, in place of a local `clFloatCounter *y =
+  scale.get()`, and a plain `g_nameDispPlatePos[index]`: the target's
+  schedule. Keep the local only when a match needs it; an extra pointer
+  local moves loads.
+- clEzNamCamCount::Update (NamCamFlow.cpp): REMOVED. `0xFFFFFF00 |
+  (unsigned char)fade->Value()` gives the rlwimi now (the counter types are
+  real classes since). FlowPanel::Update's two `__rlwimi` (not marked) stay:
+  the same form is 24 words off there (a float-to-int source).
+- FlowPanel ShowPanelIcon: FKShowIcon / FKShowIconAt / Show with the sum in
+  a local: 8, 8, 132 words off (x and y swap f0/f1). SetPanelIconPosition
+  with a plain `icon->y = position.y`: SetPos 46 off.
+- amcoin AmCoin_ApplyConfigBytes: `CoinTable + tmp.coinSetting`,
+  `&CoinTable[tmp.coinSetting]`, an `(int)` index: 22 off; `src[3]` 35.
+- clEnemyRunInterface KartCollisionCheck: `if (HasCollisionFlag(..))`, a
+  plain mask test, the bus's mask, a bool-returning helper, a byte local: 94
+  off; `== 1` 57. AI_CalcRivalAvoidance with `&candidate.position` in both
+  raycasts: 100 off.
+- clMrrDisp2 CalcCenter: `RivalVector projection(end); projection.Scale(amount);`
+  (Scale: `x *= s; ...` or through three locals) is 12 words off, only x's
+  load moves (target loads x first, into f6); `s * x` order 14, z-first 32,
+  `end * amount` 366, the four-float constructor without the copy 27.
+- DrawEffectKartFx EffectItemChainIndicator_Tick: the loop written in place
+  (`for (i = 0; i < 5; i++)`, `Chain_UpdateEnds(CHILD(c, i), ec, &ec[1])` or
+  `ec + 1`) is 2 words off: `addi r30,&ec[1]` comes after `mr r31,r28` where
+  the target has it first. A named `Vec *right` (any declaration place, or a
+  block): 291 off.
+- clGame clGame ctor CPU slots: one loop over 0..6, or slot 0 written with
+  `[slot]` everywhere: 140 off.
+
 ## C units that hold C++ become .cpp (lane 2, 12-23)
 
 79 of the 322 non-autodata `.c` files in src/game show C++ traces (mangled
