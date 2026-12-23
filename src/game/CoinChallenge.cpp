@@ -63,7 +63,6 @@ extern int g_characterId, g_roundIndex, g_ccClass, g_pcbSlotMode, g_courseObject
 /* Draw */
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
-void CObj_DebugVizPathFlush(void*);
 #include "game/auto_ONKARTHIT_block.h"
 #include "game/CourseEnvironment.h"
 #include "game/clItemBoxManager.h"
@@ -451,7 +450,7 @@ void clCGameYI::Draw() {
             clDrawMan_Buckets_Reset(PresentOrNull(g_drawManager));
             clDrawMan_SetMaxClipZ(PresentOrNull(g_drawManager), 2000.0f);
             TransparentDraw_SortAndDispatch();
-            CObj_DebugVizPathFlush(scene);
+            scene->DebugFlush();
             SceneFog_Apply();
             KartItem_RenderPipelinedWithEffects(car, 0);
             Object_RenderJObjIfWithinRange(lakitu);

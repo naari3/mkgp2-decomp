@@ -117,7 +117,7 @@ void clCGameDemoWC::Draw()
     if (this->scene->Ready() == 1) {
         clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
         TransparentDraw_SortAndDispatch();
-        CObj_DebugVizPathFlush(this->scene);
+        this->scene->DebugFlush();
         SceneFog_Apply();
         Object_RenderJObjTree(this->normal, 7);
         KartDriver_RenderTimed(this->driver, 0, 1);

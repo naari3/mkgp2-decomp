@@ -1073,7 +1073,6 @@ void MapDebug_UpdateEdit();
 void OverlayText(int,int,int,const char *,...);
 void DbgConsole_Printf(int,int,const char *,...);
 void TransparentDraw_SortAndDispatch();
-void CObj_DebugVizPathFlush(MapDebugCamera *);
 void clNormal3D_Exec(clNormal3D *);
 void Object_RenderJObjTree(clNormal3D *,int);
 void GXDrawDone();
@@ -1260,7 +1259,7 @@ extern "C++" int MapDebug_OnFileMenu(int event, int unused, unsigned int item, i
         }
         if (g_miyazakiViewerCamera && g_miyazakiViewerModel && g_miyazakiViewerCamera->Begin() == 1) {
             TransparentDraw_SortAndDispatch();
-            CObj_DebugVizPathFlush(g_miyazakiViewerCamera);
+            ((clCamera *)g_miyazakiViewerCamera)->DebugFlush();
             if (g_miyazakiViewerDrawNormals) clNormal3D_Exec(g_miyazakiViewerModel);
             Object_RenderJObjTree(g_miyazakiViewerModel, 7);
             if (g_miyazakiViewerTool == 2) {

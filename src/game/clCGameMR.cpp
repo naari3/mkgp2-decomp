@@ -55,7 +55,6 @@ typedef clCGameMR SuikaBall;
 /* TOP-END */
 
 extern "C" {
-extern void CObj_DebugVizPathFlush(void *cobj);
 #include "game/CourseEnvironment.h"
 extern void DrawEffect_TickAndCull(void);
 extern void GXBegin(int type, int fmt, unsigned short n);
@@ -828,7 +827,7 @@ void clCGameMR::Draw()
     if (self->scene->Ready() == 1) {
         clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
         TransparentDraw_SortAndDispatch();
-        CObj_DebugVizPathFlush(self->scene);
+        self->scene->DebugFlush();
         SceneFog_Apply();
         KartItem_RenderPipelinedWithEffects(self->car, 0);
         Object_RenderJObjIfWithinRange(self->lakitu);

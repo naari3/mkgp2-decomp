@@ -93,8 +93,8 @@ typedef struct AmBackupDesc {
 } AmBackupDesc;
 
 
-extern s32 exi_disconnect(s32 a0);
-extern s32 exi_connect2(s32 a0, s32 a1);
+extern s32 exi_disconnect(s32 chan);
+extern s32 exi_connect2(s32 chan, s32 dev);
 extern s32 BackupWriteSlot0(s32 a, AmBackup* bk);
 extern u32 BackupRead(s32 a, AmBackup* bk);
 extern void AmBackup_Shutdown(void);
@@ -620,16 +620,16 @@ s32 AmSys_Init(s32 mode, s32 netArg, AmOptions* optIn) {
     return 0;
 }
 
-s32 AmSys_ExiRelease(s32 a0) {
+s32 AmSys_ExiRelease(s32 chan) {
     if (--g_amSysExiRefCount == 0) {
-        return exi_disconnect(a0);
+        return exi_disconnect(chan);
     }
     return 1;
 }
 
-s32 AmSys_ExiAcquire(s32 a0, s32 a1) {
+s32 AmSys_ExiAcquire(s32 chan, s32 dev) {
     if (g_amSysExiRefCount++ == 0) {
-        return exi_connect2(a0, a1);
+        return exi_connect2(chan, dev);
     }
     return 1;
 }

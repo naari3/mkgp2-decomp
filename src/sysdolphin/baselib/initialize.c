@@ -51,7 +51,7 @@ static GXRenderModeObj* rmode = &GXNtsc480IntDf;
 static int current_z_fmt = GX_ZC_MID;
 static u32 iparam_fifo_size = HSD_DEFAULT_FIFO_SIZE;
 static int iparam_xfb_max_num = HSD_DEFAULT_XFB_MAX_NUM;
-static GXColor HSD_Init_804D5E1C = { 0 };
+static GXColor light_black = { 0 };
 
 /* Not in mkgp2 (dead-stripped); it is what places FrameBuffer before
  * memReport in .bss. */
@@ -158,7 +158,7 @@ void HSD_GXInit(void)
     GXInitLightPos(&lightobj, 1.0F, 0.0F, 0.0F);
     GXInitLightDir(&lightobj, 1.0F, 0.0F, 0.0F);
     GXInitLightAttn(&lightobj, 1.0F, 0.0F, 0.0F, 1.0F, 0.0F, 0.0F);
-    GXInitLightColor(&lightobj, HSD_Init_804D5E1C);
+    GXInitLightColor(&lightobj, light_black);
 
     for (i = 0; i < 8; i++) {
         GXLoadLightObjImm(&lightobj, HSD_Index2LightID(i));

@@ -128,7 +128,10 @@ def main():
     ap.add_argument("--show", action="store_true", help="print clang's own messages (with line numbers) for failing units")
     args = ap.parse_args()
 
-    cc = load_census(pc_checkout(args.pull))
+    pc = pc_checkout(args.pull)
+    cc = load_census(pc)
+    head = subprocess.run(["git", "-C", pc, "log", "-1", "--format=%h %cs"], capture_output=True, text=True).stdout.strip()
+    print(f"host_check: mkgp2-pc at {pc} ({head or 'not a git checkout'}); an old checkout gives other results")
     units = all_units() if args.all else (args.units or changed_units())
     if not units:
         print("host_check: no changed units")

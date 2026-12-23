@@ -538,6 +538,25 @@ HudResSet_ctor	__ct__9HudResSetFiii
 ItemShowcase_ctor	__ct__12ItemShowcaseFi
 RainScreen_Dtor	__dt__10RainScreenFv
 DistanceSwitchList_Destroy	__dt__10SwitchListFv
+clCSAnim_ctor	__ct__8clCSAnimFiiiPCvi
+RivalRun_RivalAIUpdate	Update__7RIRivalFv
+RivalRun_UpdatePathFollower	Update__14RRPathFollowerFPC6RRVec3
+RivalRun_RivalTactics	Tactics__7RIRivalFv
+RivalRun_CalcPathDistance	CalcDistance__14RRPathFollowerFP6RRVec3P6RRVec3
+RivalRun_PathFollowerInit	__ct__14RRPathFollowerFPC6RRVec3
+clFlowCup_Draw	Draw__9clFlowCupFv
+clFlowCup_Update	Update__9clFlowCupFv
+clFlowCup_Dtor	__dt__9clFlowCupFv
+clRsCardT1_Finish	Finish__10clRsCardT1Fv
+clRsCardT1_Update	Update__10clRsCardT1Fv
+clRsCardT1_Draw	Draw__10clRsCardT1Fv
+clRsCard_dtor	__dt__8clRsCardFv
+clRsCard_Draw	Draw__8clRsCardFv
+clRsCard_Update	Update__8clRsCardFv
+clRsCard_Destroy	Destroy__8clRsCardFv
+LObjList_Destroy	__dt__8LObjListFv
+SceneModel_Init	__ct__8LObjListFPCcUc
+CObj_DebugVizPathFlush	DebugFlush__8clCameraFv
 ```
 
 ## Kept as they are (12-23)
@@ -584,3 +603,42 @@ Offset- or number-style names left alone, and why:
   clMnSetting: flag194 -> standalone.
 - BackupData: freeSlot4 -> freeCardRewrite (credit mode 4 is the card rewrite);
   PlayStats: renewOrSlot4 -> freeCardServices.
+
+## AM library data (12-23, lane 1)
+
+- acsocket.c: acsocket_nm7_bss_806992A0 -> g_acSockRxBounce,
+  acsocket_nm6_bss_8069D2A0 -> g_acSockTxBounce, acsocket_nm7_bss_806A12A0 ->
+  g_acSockBuf, acsocket_nm7_bss_806A14A0 -> g_acSockState (the RxBounce,
+  TxBounce, Buf, State macros of acsocket_private.h).
+- amnet.c: amnet_nm3_bss_80693940 -> g_amNetLog, amnet_nm3_bss_806D1E40 ->
+  g_amNetLogPos (the LOG() ring), lbl_806DC930 -> kAmMediaBoardIds.
+- amcoin: lbl_806DC920 -> kAmCoinFmtCredit, lbl_806DC928 ->
+  kAmCoinFmtCoinsPerCredit.
+- amsock.c: the request parameters a0..a4 have their socket names (domain,
+  type, protocol, s, buf, len, flags, addr, addrlen, backlog, nfds, readfds,
+  writefds, exceptfds, tv, str, netmask); no symbol changed.
+- acSetTimeOuts / NetSock_SetTimeOuts parameters a0..a3 -> s, sendTimeout,
+  recvTimeout, connectTimeout (the PcbConn.cpp callers); AmSys_ExiAcquire /
+  AmSys_ExiRelease a0, a1 -> chan, dev (exi_connect2's). NetLinkA (amsrv):
+  unk18/unk1C -> alignTx/alignRx (set to 1 like AcState's), unk30 -> id.
+- sysdolphin (12-23, lane 1): mtx.c data mtx_bss_806CE740 / mtx_bss_806CE76C ->
+  vec_alloc_data / mtx_alloc_data (the source called them HSD_Mtx_804C2310 /
+  HSD_Mtx_804C233C; same pattern as aobj_alloc_data etc.); texpdag.c
+  texpdag_nm1_data_806D0F68 -> zero_arg (the {ZERO, HSD_TE_0} input that
+  SimplifySrc puts in place of a folded source). Parameter names in
+  state_cache.c (the GX names: enable, func, update, comp0, ref0, op, ...),
+  mtx.c, texpdag.c and spline.c, and m2c locals in aobj/fobj/jobj/spline.
+- sysdolphin data (12-23, lane 1): aobj.c HSD_AObj_804D762C / HSD_AObj_804D7630
+  -> aobj_still_count / aobj_running_count (AObjs updated with and without
+  AOBJ_NO_ANIM; end callbacks run when only still ones were seen); tobj.c
+  HSD_TObjSetupTextureCoordGen_data_806D0C90 / _bss_806CCF80 ->
+  pos_texgen_coord / pos_texgen_mtx, HSD_TObjSetupTextureCoordGen_data_804FBAAC
+  -> bump_texgen, TObjSetupMtx_data_804FBA7C -> const_st_mtx; texp.c
+  TExpAssignReg_data_804FDBC4 -> alpha_reg_args; cobj.c
+  upvec2roll_data_804FC5A0 / _804FC5AC -> upvec2roll_orig / upvec2roll_uy
+  (the `orig` and `uy` of cobj_private.h), CObjLoad_data_804FC5F0 ->
+  cobjload_default_up.
+- initialize.c HSD_Init_804D5E1C -> light_black; jobj.c statics
+  HSD_JObj_803B94C4 / HSD_JObj_803B94D0 -> zero_vec / unit_scale (symbols.txt
+  `zero_vec$3074`); robj.c HSD_RObj_80406E74 -> col_scale_tracks (the three
+  track ids fed with the matrix column lengths). These were Melee addresses.

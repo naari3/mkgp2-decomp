@@ -182,7 +182,7 @@ extern "C" {
 
 
 void SpriteHandle_DrawAllLayersThunk2();
-void LObjList_ApplyForCObj(void*); void CObj_DebugVizPathFlush(void*);
+void LObjList_ApplyForCObj(void*); 
 void Object_RenderJObjTree(void*,int);
 void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,TextManager*,int); void SpriteHandle_DrawOnce(void*,int);
 }
@@ -190,7 +190,6 @@ void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,TextManager*,int)
 /* ------------------------------------------------------------------ */
 /* clFlowChara_Update (0x801C3D48) */
 extern "C" {
-void LObjList_Destroy(void *l, int del);
 void MemoryManager_TimedFree(void *p);
 }
 #include "game/types/clFlowChara.h"
@@ -415,7 +414,7 @@ clFlowChara::~clFlowChara() {
     }
     clRom_PurgeAll();
     delete owner;
-    LObjList_Destroy(lightList, 1);
+    delete lightList;
     owner = 0;
     lightList = 0;
     display = 0;
@@ -578,7 +577,7 @@ int clFlowChara::Update()
             if (self->result == 15) FlowCaption_Decide(soundCopy.ids[self->selection]);
             else FlowCaption_Close(soundCopy.ids[self->selection]);
             delete self->owner;
-            LObjList_Destroy(self->lightList, 1);
+            delete self->lightList;
             self->owner = 0; self->lightList = 0; self->display = 0;
             Sprite_Destroy(self->header, 1); self->header = 0;
             Sprite_Destroy(self->stats[0], 1); Sprite_Destroy(self->stats[1], 1); Sprite_Destroy(self->stats[2], 1);
@@ -672,7 +671,7 @@ void clFlowChara::Draw() {
         if(stats[1]) SpriteAnim_Draw(stats[1]);
         if(stats[2]) SpriteAnim_Draw(stats[2]);
         if(owner && owner->Ready()) {
-            LObjList_ApplyForCObj(lightList); CObj_DebugVizPathFlush(owner);
+            LObjList_ApplyForCObj(lightList); owner->DebugFlush();
             if(alternateNormals[selection]) Object_RenderJObjTree(alternateNormals[selection],7);
             if(models[selection]) models[selection]->Draw();
             if(normals[selection]) Object_RenderJObjTree(normals[selection],7);

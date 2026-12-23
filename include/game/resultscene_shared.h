@@ -180,7 +180,6 @@ extern void SpriteHandle_ResetAll(void);
 #include "game/types/SpriteHolder.h"
 
 extern "C" {
-extern void LObjList_Destroy(void *l, int flag);
 extern void KartDriver_Dtor(void *k, int flag);
 }
 
@@ -389,7 +388,6 @@ extern void clCSModel_SetRotation(clCSModel *p, float x, float y, float z);
 extern void SpriteHandle_DrawAllLayersThunk2(void);
 extern void SetCourseScene3D(clCamera *s);
 extern void LObjList_ApplyForCObj(void *l);
-extern void CObj_DebugVizPathFlush(clCamera *s);
 extern void KartDriver_RenderTimed(void *d, int a, int b);
 
 static inline void ResultStar_Draw(ResultFlakes *p, ResultStar *e) {
@@ -729,7 +727,7 @@ struct ResultKartSet {
     ~ResultKartSet() {
         int i;
         delete cam;
-        LObjList_Destroy(model, 1);
+        delete model;
         for (i = 0; i < 13; i++) delete karts[i];
     }
     clCamera *cam;
@@ -744,7 +742,7 @@ static inline void KartSet_Draw(ResultKartSet *k) {
         if (k->cam->Ready()) {
             int i;
             LObjList_ApplyForCObj(k->model);
-            CObj_DebugVizPathFlush(k->cam);
+            k->cam->DebugFlush();
             for (i = 0; i < 13; i++) {
                 ResultKartSlot *kt = k->karts[i];
                 if (!(kt->x < -70.0f || kt->x > 70.0f)) {

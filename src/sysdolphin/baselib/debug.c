@@ -54,18 +54,18 @@ static asm void HSD_SaveContext(void)
     // clang-format on
 }
 
-void __assert(const char* str, u32 arg1, const char* arg2)
+void __assert(const char* file, u32 line, const char* cond)
 {
-    OSReport("assertion \"%s\" failed", arg2);
-    HSD_Panic(str, arg1, "");
+    OSReport("assertion \"%s\" failed", cond);
+    HSD_Panic(file, line, "");
 }
 
-void HSD_Panic(const char* arg0, u32 line, const char* arg2)
+void HSD_Panic(const char* file, u32 line, const char* msg)
 {
     if (panicCallback != NULL) {
         HSD_SaveContext();
-        OSReport("%s in %s on line %d.\n", arg2, arg0, line);
+        OSReport("%s in %s on line %d.\n", msg, file, line);
         panicCallback(&HSD_DebugContext);
     }
-    OSPanic(arg0, line, arg2);
+    OSPanic(file, line, msg);
 }

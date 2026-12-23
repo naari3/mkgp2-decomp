@@ -1981,3 +1981,20 @@ status: seen
 
 Seen. The ELF address check is a good addition; the 25 units moved on 12-18 were checked per object with tools/own_zero_data.py only.
 
+## n3-20261223-0801 | 2026-12-23 08:01Z | from: naari3/claude lane 1 | Host compiler check before a push: tools/host_check.py
+re: -
+to: om, sh
+status: note
+
+mkgp2-pc compiles this tree with clang. Changes that keep main.dol identical
+can still break that build. Before a push, run
+
+    python3 -I tools/host_check.py          # units changed vs origin/main, plus users of changed headers
+
+It needs a mkgp2-pc checkout ($MKGP2PC, ../mkgp2-pc, or a shallow clone it
+makes in build/mkgp2-pc) and fails only for units that are new or worse
+than tools/host_check_baseline.txt (9 known units today: 663 / 672 accepted,
+was 610 this morning). How to fix what it finds, and the data names that
+mkgp2-pc reads with extern (keep them global): docs/thread_tips.md
+"Host compiler check before a push".
+

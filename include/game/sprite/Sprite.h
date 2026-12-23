@@ -32,7 +32,7 @@ struct Sprite *SpriteAnim_Create(struct Sprite *s, int id, unsigned char flag, f
 struct Sprite *Sprite_CreateWithParams(struct Sprite *s, int id, unsigned char flag, float c0, float c1, float c2, float c3, float c4, float c5);
 void *Sprite_Destroy(struct Sprite *self, short deleteFlag);
 void Sprite_SetupAnim(struct Sprite *s, int id, unsigned char preload, short *params);
-int SpriteAnim_Load(struct Sprite *s, int id, unsigned char preload, short *params);
+unsigned char SpriteAnim_Load(struct Sprite *s, int id, unsigned char preload, short *params);
 int SpriteAnim_Preload(struct Sprite *s);
 int SpriteAnim_Release(struct Sprite *s);
 

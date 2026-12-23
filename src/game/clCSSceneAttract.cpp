@@ -194,14 +194,12 @@ extern unsigned int g_playerRenderObj;
 extern void *g_raceCamera;
 void ClRomTable_PurgeAll(void);
 void ItemObjectManager_Reset(void);
-void LObjList_Destroy(void *p, int flag);
 void Object_DtorWithGXSync(void *o, int flag);
 void SceneDrawList_Reset(void);
 void SetCourseScene3D(void *s);
 void VfxSlotMgr_Shutdown(void);
 void PreviewModel_FreeLists(void);
 extern struct VObj *g_drawManager;
-void CObj_DebugVizPathFlush(void *c);
 void CourseEnvironment_RenderObjects_Timed(void *env);
 void DrawEffect_TickAndCull(void);
 void HSD_LObjDeleteCurrentAll(int a);
@@ -1757,7 +1755,7 @@ inline void clCSPartsExplain::Draw() {
     if (this->cam->Ready()) {
         int j;
         LObjList_ApplyForCObj(this->lobjs);
-        CObj_DebugVizPathFlush(this->cam);
+        this->cam->DebugFlush();
         clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
         Object_RenderJObjTree(this->stage, 7);
         for (j = 0; j < 2; j++) {
@@ -2102,7 +2100,7 @@ inline void clCSPartsSales::Draw() {
     if (this->active && this->cam->Ready()) {
         int j;
         LObjList_ApplyForCObj(this->lobjs);
-        CObj_DebugVizPathFlush(this->cam);
+        this->cam->DebugFlush();
         clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
         Object_RenderJObjTree(this->stage, 7);
         for (j = 0; j < 6; j++) {
@@ -2417,7 +2415,7 @@ extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag)
                     delete (VObj *)obj;
                     break;
                 case 3:
-                    LObjList_Destroy(obj, 1);
+                    delete (LObjList *)obj;
                     break;
                 default:
                     MemoryManager_TimedFree(obj);
@@ -3039,7 +3037,7 @@ void clCSPartsSales2::Update() {
                         delete this->objs[k];
                     }
                     if (this->lists[k] != 0) {
-                        LObjList_Destroy(this->lists[k], 1);
+                        delete (LObjList *)this->lists[k];
                     }
                     if (this->models[k] != 0) {
                         Object_DtorWithGXSync(this->models[k], 1);
@@ -3311,7 +3309,7 @@ void clCSPartsSales2::Draw() {
             if (g_salesPages[this->mode].transparent) {
                 TransparentDraw_SortAndDispatch();
             }
-            CObj_DebugVizPathFlush(this->objs[this->mode]);
+            ((clACamera *)this->objs[this->mode])->DebugFlush();
             if (this->env != 0 && g_salesPages[this->mode].env) {
                 CourseEnvironment_RenderObjects_Timed(this->env);
                 CourseEnvironment_RenderSubsystemPass2_Timed(this->env);
@@ -3446,7 +3444,7 @@ clCSPartsSales2::~clCSPartsSales2() {
             delete this->objs[i];
         }
         if (this->lists[i] != 0) {
-            LObjList_Destroy(this->lists[i], 1);
+            delete (LObjList *)this->lists[i];
         }
         if (this->models[i] != 0) {
             Object_DtorWithGXSync(this->models[i], 1);

@@ -166,7 +166,7 @@ void clCGameDemoDK::Draw() {
     if (scene->Ready() == 1) {
         clDrawMan_Buckets_Reset(GetDrawMan());
         TransparentDraw_SortAndDispatch();
-        CObj_DebugVizPathFlush(scene);
+        scene->DebugFlush();
         SceneFog_Apply();
         Object_RenderJObjTree(normal, 7);
         Object_RenderJObjTree(shells, 7);

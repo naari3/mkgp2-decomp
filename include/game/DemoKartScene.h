@@ -112,7 +112,6 @@ void SetPlayerCarObject(void *obj);
 void clDrawMan_Buckets_Reset(DrawMan *dm);
 void clDrawMan_EndFrame_NoOp(DrawMan *dm);
 void clDrawMan_Buckets_Dispatch(DrawMan *dm);
-void CObj_DebugVizPathFlush(clCamera *scene);
 void CObj_GetEyePosition(clCamera *scene, Vec *out);
 void CObj_GetInterest(clCamera *scene, Vec *out);
 void KartDriver_RenderTimed(KartDriver *driver, int a, int b);

@@ -185,7 +185,7 @@ HSD_Class* _hsdClassAlloc(HSD_ClassInfo* info)
     return mem_piece;
 }
 
-int _hsdClassInit(HSD_Class* arg0)
+int _hsdClassInit(HSD_Class* cls)
 {
     return 0;
 }

@@ -173,7 +173,7 @@ void clCGameDemoYI::Draw() {
     if (scene->Ready() == 1) {
         clDrawMan_Buckets_Reset(GetDrawMan());
         TransparentDraw_SortAndDispatch();
-        CObj_DebugVizPathFlush(scene);
+        scene->DebugFlush();
         LineBuffer buf = *CObj_GetLineBufferPtr(scene);
         buf.rect[0] += 20.0f;
         buf.rect[1] += 20.0f;

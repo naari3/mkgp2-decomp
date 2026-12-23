@@ -25,7 +25,6 @@ extern void *g_itemBoxManager;
 
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
-void CObj_DebugVizPathFlush(clCamera *cam);
 #include "game/clGame.h"
 void clCamera_DebugDraw(clCamera *cam);
 #include "game/LakituStart.h"
@@ -79,7 +78,7 @@ extern "C" void RaceScene_RenderFrame(clGameBattle *self)
         if (self->scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(DrawMan());
             TransparentDraw_SortAndDispatch();
-            CObj_DebugVizPathFlush(self->scene);
+            self->scene->DebugFlush();
             SceneFog_Apply();
             if (g_cupId == 0) {
                 IsTimerModeEnabled();

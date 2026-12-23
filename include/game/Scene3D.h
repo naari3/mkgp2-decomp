@@ -13,7 +13,6 @@ extern "C" {
 #endif
 
 void CObj_ApplyViewport(void *cam, struct Vec *v);
-void CObj_DebugVizPathFlush(void *);
 void CObj_GetEyePosition(void *, struct Vec3f *);
 void CObj_GetInterest(void *scene, struct Vec *v);
 float *CObj_GetProjMatrix_Cached(void *);

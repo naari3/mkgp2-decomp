@@ -19,7 +19,6 @@ extern "C" {
 
 #include "game/singleton.h"
 
-void CObj_DebugVizPathFlush(void *scene);
 #include "game/CourseEnvironment.h"
 void DrawEffect_TickAndCull(void);
 #include "game/ItemObjectManager.h"
@@ -140,7 +139,7 @@ void clCGamePC::Draw()
     if (self->scene->Ready() == 1) {
         clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
         TransparentDraw_SortAndDispatch();
-        CObj_DebugVizPathFlush(self->scene);
+        self->scene->DebugFlush();
         SceneFog_Apply();
         KartItem_RenderPipelinedWithEffects(self->car, 0);
         Object_RenderJObjIfWithinRange(self->lakitu);

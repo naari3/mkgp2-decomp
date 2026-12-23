@@ -51,9 +51,6 @@ void KartDriver_RenderTimed(RankingDriver *, int, int);
 }
 #include "game/types/clCamera.h"
 #include "game/types/LObjList.h"
-extern "C" {
-void CObj_DebugVizPathFlush(clCamera *);
-}
 
 #define MENUNODE_SPRITE Sprite
 #include "game/types/clMenuNode.h"
@@ -276,7 +273,7 @@ inline void nsFlowBtPlease::clPlayerPlate::Draw() {
     SetCourseScene3D(self->scene);
     if (self->scene->Ready()) {
         LObjList_ApplyForCObj(self->lights);
-        CObj_DebugVizPathFlush(self->scene);
+        self->scene->DebugFlush();
         KartDriver_RenderTimed(self->driver.p, 0, 1);
         self->scene->Render();
         SetCourseScene3D(0);

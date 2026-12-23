@@ -312,7 +312,7 @@ static inline HSD_JObj* jobj_parent(HSD_JObj* jobj)
     return jobj->parent;
 }
 
-static int HSD_RObj_80406E74[3] = { 0x32, 0x33, 0x34 };
+static int col_scale_tracks[3] = { 0x32, 0x33, 0x34 };
 
 static inline HSD_RObj* inlined_HSD_RObjGetByType(HSD_RObj* robj, u32 type,
                                                   u32 subtype)
@@ -373,7 +373,7 @@ static void resolveCnsOrientation(HSD_RObj* robj, void* obj,
         v.x *= sval;
         v.y *= sval;
         v.z *= sval;
-        update_func(obj, HSD_RObj_80406E74[i], (HSD_ObjData*) &v);
+        update_func(obj, col_scale_tracks[i], (HSD_ObjData*) &v);
     }
     update_func(obj, 0x37, NULL);
 }

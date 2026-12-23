@@ -11,7 +11,7 @@ s32 Net_SendChannel(u8 ch) {
 }
 
 NetTrace g_amNetTrace[8];
-u32 amnet_nm3_bss_80693940[0x1000];
+u32 g_amNetLog[0x1000];
 NetChan g_amNetChans[64];
 NetState g_amNet;
 
@@ -36,18 +36,18 @@ const NetDispatch kAmSrvDispatch[3] = {
     {0, 0, NULL},
 };
 
-const u8 lbl_806DC930[] = {0x21, 0x29, 0};
+const u8 kAmMediaBoardIds[] = {0x21, 0x29, 0};
 
 /* Debug helper stripped from the final link; fixes the order of the statics. */
 void NetResetTrace(void) {
     g_amNetTrace[0].flags = 0;
-    amnet_nm3_bss_80693940[0] = 0;
+    g_amNetLog[0] = 0;
     g_amNetChans[0].dev = 0;
     g_amNet.numDev = 0;
 }
 
 u32 g_amNetTraceSeq;
-u32 amnet_nm3_bss_806D1E40;
+u32 g_amNetLogPos;
 
 /* Net_HandleIrqImpl calls g_amNetIrqHandlers[kind] with the kind it decoded
  * from the IRQ status bits (and Net_Init calls entry 4 once); Net_SendChannelImpl
@@ -865,7 +865,7 @@ u8 Net_DetectMediaBoard(void) {
     memset(&block, 0, sizeof(block));
     v = DVDCmd65Sync(&block);
     id = BSWAP32(v);
-    for (p = lbl_806DC930; *p != 0;) {
+    for (p = kAmMediaBoardIds; *p != 0;) {
         if (*p++ == id) {
             if (FindDev(id) == NULL && g_amNet.numDev < 2) {
                 g_amNet.dev[g_amNet.numDev++].id = id;

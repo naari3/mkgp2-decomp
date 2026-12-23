@@ -21,8 +21,8 @@
 HSD_ObjAllocData aobj_alloc_data;
 
 
-static s32 HSD_AObj_804D762C;
-static s32 HSD_AObj_804D7630;
+static s32 aobj_still_count;
+static s32 aobj_running_count;
 static HSD_SList* endcallback_list;
 
 void HSD_AObjInitAllocData(void)
@@ -70,15 +70,15 @@ void HSD_AObjSetFObj(HSD_AObj* aobj, HSD_FObj* fobj)
 
 void HSD_AObjInitEndCallBack(void)
 {
-    HSD_AObj_804D762C = 0;
-    HSD_AObj_804D7630 = 0;
+    aobj_still_count = 0;
+    aobj_running_count = 0;
 }
 
 void HSD_AObjInvokeCallBacks(void)
 {
     HSD_SList* list;
 
-    if (HSD_AObj_804D762C != 0 && HSD_AObj_804D7630 == 0) {
+    if (aobj_still_count != 0 && aobj_running_count == 0) {
         list = endcallback_list;
         while (list) {
             void (*func)(void) = list->data;
@@ -164,15 +164,15 @@ void HSD_AObjInterpretAnim(HSD_AObj* aobj, void* obj,
     }
 
     if (aobj->flags & AOBJ_NO_ANIM) {
-        HSD_AObj_804D762C += 1;
+        aobj_still_count += 1;
     } else {
-        HSD_AObj_804D7630 += 1;
+        aobj_running_count += 1;
     }
 }
 
 HSD_AObj* HSD_AObjLoadDesc(HSD_AObjDesc* aobjdesc)
 {
-    HSD_JObj* phi_r30;
+    HSD_JObj* obj;
     HSD_FObj* fobj;
     HSD_AObj* aobj;
     HSD_FObjDesc* fobjdesc;
@@ -188,17 +188,17 @@ HSD_AObj* HSD_AObjLoadDesc(HSD_AObjDesc* aobjdesc)
         HSD_AObjSetFObj(aobj, fobj);
         id = (HSD_IDKey) aobjdesc->obj_id;
         if (id != 0U) {
-            phi_r30 = HSD_IDGetDataFromTable(0, id, 0);
-            if (phi_r30 != NULL) {
-                ref_INC(phi_r30);
+            obj = HSD_IDGetDataFromTable(0, id, 0);
+            if (obj != NULL) {
+                ref_INC(obj);
             } else {
-                phi_r30 = HSD_JObjLoadJoint((HSD_Joint*) aobjdesc->obj_id);
+                obj = HSD_JObjLoadJoint((HSD_Joint*) aobjdesc->obj_id);
             }
             if (aobj != NULL) {
                 if (aobj->jobj != NULL) {
                     HSD_JObjUnref(aobj->jobj);
                 }
-                aobj->jobj = phi_r30;
+                aobj->jobj = obj;
             }
         }
         return aobj;

@@ -11,13 +11,13 @@
 
 struct clNormal3D;
 struct clCamera;
-struct SceneModel;
+struct LObjList;
 struct PoseChar;
 
 struct clCSPartsPlatform : clCSPartsInerface {
     clNormal3D *stage;
     clCamera *cam;
-    SceneModel *lights;
+    LObjList *lights;
     PoseChar *chars[6];
     int timer;
     int state;              /* 5 when the ceremony is over (IsDone) */
