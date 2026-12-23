@@ -253,7 +253,6 @@ extern void ReleaseResource(int id);
 /* ------------------------------------------------------------------ */
 /* -inline deferred: the definitions below come in reverse address order. */
 extern "C" {
-int GetFrameIdxFromVisualIdx(void *self, int visualIdx);
 extern "C" void CharaSelect_SetupModelMatrix(clFlowChara *self);
 }
 
@@ -309,7 +308,7 @@ clFlowChara::clFlowChara() {
     stats[2] = 0;
     texMgr = new TextManager;
     for (i = 0; i < 0xd; i++) {
-        int f = GetFrameIdxFromVisualIdx(this, i);
+        int f = GetFrameIdxFromVisualIdx(i);
         if (f == (signed char)g_playerData.variant) {
             selection = i;
             break;
@@ -338,7 +337,7 @@ clFlowChara::clFlowChara() {
         normals[k] = 0;
         alternateNormals[k] = 0;
         models[k] = 0;
-        j = GetFrameIdxFromVisualIdx(this, k);
+        j = GetFrameIdxFromVisualIdx(k);
         if (mileage >= fullThresholds[j]) {
             variants[j] = 2;
         } else if (mileage >= partialThresholds[j]) {
@@ -355,7 +354,7 @@ clFlowChara::clFlowChara() {
     TextManager tm;
 
     TexMgr_SetTexture(&tm, GetTextureByIdAndLang(
-                               textureIds[GetFrameIdxFromVisualIdx(this, selection)] + 0x95, -1));
+                               textureIds[GetFrameIdxFromVisualIdx(selection)] + 0x95, -1));
     TexMgr_Apply(&tm);
     resCtrl.resId = 0x1d5c;
     resCtrl.scaleX = 0.5f;
@@ -444,8 +443,8 @@ int clFlowChara::Update()
             FileLoader_Open(selectModels[self->frame - 2]);
         if (self->frame >= 15 && self->frame <= 27) {
             int visual = self->frame - 15;
-            if (self->variants[GetFrameIdxFromVisualIdx(self, visual)] >= 1)
-                FileLoader_Open(*GetKartModelNameEntry(GetFrameIdxFromVisualIdx(self, visual), 2));
+            if (self->variants[self->GetFrameIdxFromVisualIdx(visual)] >= 1)
+                FileLoader_Open(*GetKartModelNameEntry(self->GetFrameIdxFromVisualIdx(visual), 2));
             else FileLoader_Open(demoModels[visual]);
         }
         if (self->frame == 28) {
@@ -456,8 +455,8 @@ int clFlowChara::Update()
         }
         if (self->frame == 29) {
             for (int i = 0; i < 13; ++i) {
-                if (self->variants[GetFrameIdxFromVisualIdx(self, i)] >= 1) {
-                    self->models[i] = new clCSOrgKartModel(GetFrameIdxFromVisualIdx(self, i), 2, 0, 0);
+                if (self->variants[self->GetFrameIdxFromVisualIdx(i)] >= 1) {
+                    self->models[i] = new clCSOrgKartModel(self->GetFrameIdxFromVisualIdx(i), 2, 0, 0);
                     ObjGroup_SetScale(self->models[i], 0.35f, 0.35f, 0.35f);
                     ObjGroup_SetPos(self->models[i], -2.5f, -1.0f, -5.0f);
                 } else {
@@ -509,7 +508,7 @@ int clFlowChara::Update()
             for (int i = 0; i < 13; ++i) self->SetFrameSprite(i, 0x20, -1, 0.7f);
             FlowGuide_Open(0x1AE1);
             CharaSelect_SetupModelMatrix(self);
-            self->SetupCharacterDisplay(GetFrameIdxFromVisualIdx(self, self->selection));
+            self->SetupCharacterDisplay(self->GetFrameIdxFromVisualIdx(self->selection));
             self->display = 1; self->pending = 1;
         }
         break;
@@ -538,7 +537,7 @@ int clFlowChara::Update()
             if (previous != self->selection) {
                 self->SetFrameSprite(previous, 0x168, -1, 0.7f);
                 self->SetFrameSprite(self->selection, 0x1E, -1, 1.0f);
-                self->SetupCharacterDisplay(GetFrameIdxFromVisualIdx(self, self->selection));
+                self->SetupCharacterDisplay(self->GetFrameIdxFromVisualIdx(self->selection));
                 FlowCaption_SetValue(soundCopy.ids[self->selection]); PlaySelectChangeSE();
             if (self->leftArrow) {
                 self->leftArrow->SetPos(g_tierCursorPosTable[self->selection][0], g_tierCursorPosTable[self->selection][1]);
@@ -697,7 +696,7 @@ int clFlowChara::HandleConfirm() {
     if (*(int *)(input + 0x18) == 1 || this->timeLeft < 0.0f) {
         SetRumbleMode(0, 1, 1);
         pd = &g_playerData;
-        g_characterId = GetFrameIdxFromVisualIdx(this, this->selection);
+        g_characterId = GetFrameIdxFromVisualIdx(this->selection);
         if (this->variants[this->cursor] >= 1) {
             SetKartVariant(2);
             this->result = 0xF;
@@ -748,7 +747,7 @@ void clFlowChara::SetFrameSprite(int slot, int anim, int index, float scale) {
     this->sprites[slot]->SetScale(scale);
 }
 
-extern "C" int GetFrameIdxFromVisualIdx(void *self, int visualIdx) {
+int clFlowChara::GetFrameIdxFromVisualIdx(int visualIdx) {
     int frame = 0;
     if (visualIdx == 0) {
         frame = 0;
