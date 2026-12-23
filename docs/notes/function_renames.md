@@ -245,6 +245,8 @@ HudManager_ResultOverlayDone	ResultOverlayDone__10HudManagerCFv
 DefeatDemo_Update	Update__10DefeatDemoFv
 BossKoopa_UpdateAnim	UpdateAnim__9BossKoopaFv
 KoopaFireball_Update	Update__13KoopaFireballFv
+RefillChoice_Update	Update__12RefillChoiceFv
+RefillChoice_MoveCursor	MoveCursor__12RefillChoiceFi
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -618,6 +620,7 @@ BossKoopa_Init	__ct__9BossKoopaFii
 CGameCoin_InitDefeatDemo	__ct__10DefeatDemoFv
 CoinParticle_Update	Update__13clCGameKPCoinFv
 CoinParticle_Draw	Draw__13clCGameKPCoinFv
+RefillChoice_ctor	__ct__12RefillChoiceFv
 ```
 
 ## Kept as they are (12-23)

@@ -1,19 +1,9 @@
 #ifndef GAME_ITEMSELECTSTATE_H
 #define GAME_ITEMSELECTSTATE_H
 typedef unsigned int u32;
-struct IconValue { char opaque[4]; ~IconValue() {} };
-extern "C" void SpriteAnimHandle_Destroy(void *, int);
-struct IconPack {
-    void *handles[4]; IconValue *values[4]; char pad20[0x18]; int mode; char tail[0x18];
-    IconPack();
-    ~IconPack() {
-        for(int i=0;i<4;i++) if(handles[i]) {SpriteAnimHandle_Destroy(handles[i],1);handles[i]=0;}
-        for(int i=0;i<4;i++) if(values[i]) {delete values[i];values[i]=0;}
-    }
-};
-#include "game/types/TextManager.h"
+#include "game/types/RefillChoice.h"
 struct ItemSelectState {
-    IconPack *iconArray;
+    RefillChoice *iconArray;
     void *groups[9];
     u32 sprites[5];
     u32 itemSprites[66];
