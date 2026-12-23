@@ -4655,6 +4655,7 @@ TRK_MINNOW_DOLPHIN/flush_cache.c:
 	.text       start:0x8026D98C end:0x8026D9C4
 
 TRK_MINNOW_DOLPHIN/mem_TRK.c:
+	.init       start:0x80003458 end:0x800034AC
 	.text       start:0x8026D9C4 end:0x8026DA7C
 
 TRK_MINNOW_DOLPHIN/targimpl.c:
@@ -4666,7 +4667,11 @@ TRK_MINNOW_DOLPHIN/targimpl.c:
 TRK_MINNOW_DOLPHIN/mpc_7xx_603e.c:
 	.text       start:0x8026F4BC end:0x8026F82C
 
+init/__exception.s:
+	.init       start:0x800034AC end:0x800053E0
+
 TRK_MINNOW_DOLPHIN/dolphin_trk.c:
+	.init       start:0x800053E0 end:0x8000540C
 	.text       start:0x8026F82C end:0x8026FB48
 	.data       start:0x804F4740 end:0x804F4780
 	.bss        start:0x8067D108 end:0x8067D110
@@ -5563,18 +5568,6 @@ zlib/inffast.c:
 	extabindex  start:0x8002BC64 end:0x8002BC70
 	.text       start:0x802E82E8 end:0x802E88D0
 	.data       start:0x804FDFF8 end:0x804FE048
-
-init/memset_returning_dst.c:
-	.init       start:0x80003458 end:0x80003488
-
-init/memcpy_bytewise.c:
-	.init       start:0x80003488 end:0x800034AC
-
-init/__exception.s:
-	.init       start:0x800034AC end:0x800053E0
-
-init/OSResetSystem_NoArgs.c:
-	.init       start:0x800053E0 end:0x8000540C
 
 init/memset.c:
 	.init       start:0x8000540C end:0x8000543C

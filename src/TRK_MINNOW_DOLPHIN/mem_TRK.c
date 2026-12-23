@@ -6,6 +6,26 @@
 
 DECL_SECT(".init") void* TRK_memcpy(void* dst, const void* src, size_t n);
 DECL_SECT(".init") void* TRK_memset(void* dst, int val, size_t n);
+void TRK_fill_mem(void* dst, int val, size_t n);
+
+void* TRK_memcpy(void* dst, const void* src, size_t n) {
+    unsigned char *__src;
+    unsigned char *__dst;
+    int i;
+
+    __src = ((unsigned char *)src) - 1;
+    __dst = ((unsigned char *)dst) - 1;
+    i = n + 1;
+    while (--i) {
+        *((unsigned char *)++__dst) = *((unsigned char *)++__src);
+    }
+    return dst;
+}
+
+void* TRK_memset(void* dst, int val, size_t n) {
+    TRK_fill_mem(dst, val, n);
+    return dst;
+}
 
 /**
  * @note Address: 0x800BDDF0
@@ -64,5 +84,3 @@ void TRK_fill_mem(void* dst, int val, size_t n)
 
 	return;
 }
-
-/* TRK_memcpy and TRK_memset live in .init (init/memcpy_bytewise.c, init/memset_returning_dst.c) */

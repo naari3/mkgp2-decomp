@@ -24,7 +24,9 @@ static u32 TRK_ISR_OFFSETS[15] = { PPC_SystemReset,
                                    PPC_SystemManagementInterrupt,
                                    PPC_ThermalManagementInterrupt };
 
-/* __TRK_reset lives in .init (init/OSResetSystem_NoArgs.c) */
+__declspec(section ".init") void __TRK_reset(void) {
+    OSResetSystem(0, 0, 0);
+}
 
 /**
  * @note Address: 0x800C03EC
