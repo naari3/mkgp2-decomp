@@ -1,6 +1,7 @@
 /* --- owned .data 0x804220C8..0x80422188 (tools/own_data.py) --- */
 char g_bananaTrainJointNames[3][64] = { 105, 116, 101, 109, 95, 98, 97, 110, 97, 110, 97, 95, 121, 117, 114, 97, 51, 95, 106, 111, 105, 110, 116, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 105, 116, 101, 109, 95, 98, 97, 110, 97, 110, 97, 95, 121, 117, 114, 97, 50, 95, 106, 111, 105, 110, 116, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 105, 116, 101, 109, 95, 98, 97, 110, 97, 110, 97, 95, 121, 117, 114, 97, 49, 95, 106, 111, 105, 110, 116, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 #include "game/voice/RaceVoice.h"
+#include "game/types/HSD_JObj.h"
 #include "game/types/GabyouTripleWork.h"
 #include "game/types/ItemWorkCommon.h"
 #include "game/ItemEffectBusPrivate.h"
@@ -238,7 +239,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub)
             if (ITEM(sub, i) != 0) {
                 SpriteSlot_SetMatrixSourceEnabled_WithReseed(&ITEM(sub, i)->sprite, 1);
                 if (i != 0) {
-                    SpriteSlot_SetJointVisibilityByName(&ITEM(sub, i)->sprite, "item_banana_head_joint", 0x10, 1);
+                    SpriteSlot_SetJointVisibilityByName(&ITEM(sub, i)->sprite, "item_banana_head_joint", JOBJ_HIDDEN, 1);
                 }
             }
         }
@@ -268,7 +269,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub)
             for (i = 0; i < 3; i++) {
                 if (ITEM(sub, i) != 0) {
                     SpriteSlot_SetMatrixSourceEnabled_WithReseed(&ITEM(sub, i)->sprite, 0);
-                    SpriteSlot_SetJointVisibilityByName(&ITEM(sub, i)->sprite, "item_banana_head_joint", 0x10, 0);
+                    SpriteSlot_SetJointVisibilityByName(&ITEM(sub, i)->sprite, "item_banana_head_joint", JOBJ_HIDDEN, 0);
                     ITEM(sub, i)->sprite.alpha = 1.0f;
                     Mtx_TransposeToMtx44(m, ITEM(sub, i)->sprite.matrix);
                     ITEM(sub, i)->rotation.y = Mtx44_GetYawOfPosZ(m);

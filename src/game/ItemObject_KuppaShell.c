@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/types/HSD_JObj.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
@@ -352,8 +353,8 @@ void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self)
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x45);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, "it_n_01_k_koura_null_joint", 0x10, 0);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, "it_n_01_koware_joint", 0x10, 1);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, "it_n_01_k_koura_null_joint", JOBJ_HIDDEN, 0);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, "it_n_01_koware_joint", JOBJ_HIDDEN, 1);
         self->hitPriority = 4;
         self->hitState = 0;
         self->state = ITEM_STATE_ACTIVE;

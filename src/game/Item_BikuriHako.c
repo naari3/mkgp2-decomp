@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/types/HSD_JObj.h"
 #include "game/types/DrawEffect.h"
 #include "game/Item.h"
 #include "game/types/ItemObject.h"
@@ -188,7 +189,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
         SpriteSlot_InitNonLoop(&self->sprite, 0x90);
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 3, 0.0f);
         SpriteSlot_SetScale(&self->sprite, -1.0f);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_hahen_null_joint", 0x10, 1);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, "item_hahen_null_joint", JOBJ_HIDDEN, 1);
         self->hitPriority = 2;
         self->hitState = 0;
         self->state = ITEM_STATE_ACTIVE;

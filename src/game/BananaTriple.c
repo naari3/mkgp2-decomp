@@ -1,5 +1,6 @@
 /* ---- BananaTriple_StuckOnDriverTick.c ---- */
 #include "game/types/c_region.h"
+#include "game/types/HSD_JObj.h"
 #include "game/ItemTracker.h"
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
@@ -412,8 +413,8 @@ void BananaTriple_Tick_HeldAndHoming_32to36(ItemObject *self, BananaWork *w)
             ItemTracker_SetTrackPhase(self, 1);
             self->hitState = 1;
             self->sprite.castShadow = 1;
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_bananaTripleJointNames[w->variant][0], 0x10, 0);
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_bananaTripleJointNames[w->variant][1], 0x10,
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_bananaTripleJointNames[w->variant][0], JOBJ_HIDDEN, 0);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, g_bananaTripleJointNames[w->variant][1], JOBJ_HIDDEN,
                                                 1);
             ItemObject_GetGroundTypeAt(*(Vec *)&self->position, &w->u18.groundY, 0);
             w->u18.groundY = self->position.y - w->u18.groundY;
@@ -634,8 +635,8 @@ void BananaTriple_Dispatch_32to36(ItemObject *item)
         item->sprite.flags = 4;
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&item->sprite, 1);
         state->matrixEnabled = 1;
-        SpriteSlot_SetJointVisibilityByName(&item->sprite, g_bananaTripleJointNames[state->variant][0], 16, 1);
-        SpriteSlot_SetJointVisibilityByName(&item->sprite, g_bananaTripleJointNames[state->variant][1], 16, 0);
+        SpriteSlot_SetJointVisibilityByName(&item->sprite, g_bananaTripleJointNames[state->variant][0], JOBJ_HIDDEN, 1);
+        SpriteSlot_SetJointVisibilityByName(&item->sprite, g_bananaTripleJointNames[state->variant][1], JOBJ_HIDDEN, 0);
         switch (item->kind) {
         case ITEM_BANANA: case ITEM_GOLD_BANANA: case 0x35:
             item->hitPriority = 2;

@@ -1,4 +1,5 @@
 #include "game/types/ItemObject.h"
+#include "game/types/HSD_JObj.h"
 #include "game/types/DrawEffect.h"
 #include "game/ItemTimer.h"
 #include "game/GameIds.h"
@@ -150,11 +151,11 @@ void ShellPilePiece_Tick(ItemObject *self)
             break;
         }
         SpriteSlot_InitNonLoop(&self->sprite, cfg->anim);
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, cfg->mainJoint, 0x10, 1);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, cfg->mainJoint, JOBJ_HIDDEN, 1);
         for (i = 0; i < cfg->count; i++) {
-            SpriteSlot_SetJointVisibilityByName(&self->sprite, cfg->pieces[i].joint, 0x10, 1);
+            SpriteSlot_SetJointVisibilityByName(&self->sprite, cfg->pieces[i].joint, JOBJ_HIDDEN, 1);
         }
-        SpriteSlot_SetJointVisibilityByName(&self->sprite, cfg->pieces[self->variant].joint, 0x10, 0);
+        SpriteSlot_SetJointVisibilityByName(&self->sprite, cfg->pieces[self->variant].joint, JOBJ_HIDDEN, 0);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         Vec2_RotateY(&self->velocity, &self->velocity, 0.017453289f * Rand_RangeFloat((-15.0f), 15.0f));
         w->u14.spin = Vec3_Magnitude_Wrapper(&self->velocity);
