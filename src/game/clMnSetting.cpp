@@ -6,7 +6,7 @@ void *operator new(size_t);
 void operator delete(void *) throw();
 typedef unsigned char u8;
 extern "C" {
-void CupRoundTable_Destroy(void);
+#include "game/CupRoundTable.h"
 void JobRunner_Destroy(void);
 void wcsncpy(void *, const void *, int);
 extern char *g_pInputState;
