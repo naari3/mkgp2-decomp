@@ -1440,3 +1440,5 @@ Offset- or number-style names left alone, and why:
   clCarObject *, and so are the constructor parameters:
   __ct__12C7ItemOwnersFPv -> __ct__12C7ItemOwnersFP11clCarObject,
   __ct__14SpeedInitOwnerFPv -> __ct__14SpeedInitOwnerFP11clCarObject.
+- 12-23, lane 1: ISESlot_Dtor -> __dt__7ISESlotFv (KartItem.cpp, which has a
+  mkgp2-pc port patch, now uses `delete seSlots[i]`).

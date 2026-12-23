@@ -2870,7 +2870,6 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,float
 
 extern "C" {
 HSD_JObj *Archive_GetRootJObj(void *obj);
-void ISESlot_Dtor(void *slot, int flags);
 #include "game/MemoryManager_Alloc.h"
 void Object_DtorWithGXSync(void *obj, int flags);
 void ItemEffectBus_Dtor(void *obj, int flags);
@@ -2910,7 +2909,7 @@ KartDriver::~KartDriver()
     delete rubDisp;
     delete rubStar;
     for (i = 0; i < 10; i++) {
-        ISESlot_Dtor(seSlots[i], 1);
+        delete seSlots[i];
     }
     for (i = 0; i < 49; i++) {
         Object_DtorWithGXSync(parts[i], 1);

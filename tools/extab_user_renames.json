@@ -10253,7 +10253,6 @@
     "@1045": "@eti_8002009C"
   },
   "src/game/ISESlot.cpp": {
-    "__dt__7ISESlotFv": "ISESlot_Dtor",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@106": "@etb_80006888",
     "@107": "@eti_80020138",

@@ -264,7 +264,7 @@ int ISESlot::Init(struct KartDriver *owner, int mode, int ownerSlot, int type) {
     return 1;
 }
 
-/* The destructor (ISESlot_Dtor): the slot lets go of its item as
+/* The destructor (__dt__7ISESlotFv): the slot lets go of its item as
  * ISESlot::Deactivate does; the deleting form frees it. */
 ISESlot::~ISESlot() {
     if (active != 0) {
