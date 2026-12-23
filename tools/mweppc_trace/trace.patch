@@ -476,6 +476,79 @@ index 6f1b69c..7056647 100644
      object->name = CParser_GetUniqueName();
      object->type = type;
      CFunc_SetupLocalVarInfo(object);
+diff --git a/src/compiler/frontend/CInline.c b/src/compiler/frontend/CInline.c
+index 5d81f4b..782180c 100644
+--- a/src/compiler/frontend/CInline.c
++++ b/src/compiler/frontend/CInline.c
+@@ -113,6 +113,24 @@ static Boolean recursive_inline;
+ static Object* expanding_function;
+ static Boolean cinline_funccallfound;
+ 
++#include <stdio.h>
++#include <stdlib.h>
++/* inline-decision trace (MWCC_TRACE_INLINE=file, appended); output-neutral */
++static FILE* ci_trace(void) {
++    static FILE* f;
++    static int init;
++    if (!init) {
++        const char* p = getenv("MWCC_TRACE_INLINE");
++        init = 1;
++        if (p) {
++            f = fopen(p, "a");
++        }
++    }
++    return f;
++}
++static const char* ci_name(Object* o) {
++    return o ? CMangler_GetLinkName(o)->name : "-";
++}
+ static ENode* CInline_FoldConst(ENode* expr);
+ static ENode* CInline_CopyNodes(ENode* node);
+ static SInt32 CInline_EstimateSizeOfFunc(CI_FuncData* funcdata, SInt32 size, SInt32 level);
+@@ -1981,6 +1999,10 @@ static Boolean CInline_InlineFunctionCheck(ENode* expr) {
+         if (copts.inline_bottom_up) {
+             CI_FuncData* funcdata;
+             if (!(funcdata = object->u.func.u.ifuncdata)) {
++                if (ci_trace()) {
++                    fprintf(ci_trace(), "INLCHK %s <- %s no(body not seen)\n",
++                            ci_name(expanding_function), ci_name(object));
++                }
+                 return FALSE;
+             }
+ 
+@@ -1990,8 +2012,17 @@ static Boolean CInline_InlineFunctionCheck(ENode* expr) {
+                 level = copts.inlinelevel - cinline_level - 1;
+             }
+ 
+-            if (CInline_EstimateSizeOfFunc(funcdata, 0, level) > inline_max_size) {
+-                return FALSE;
++            {
++                SInt32 ci_est = CInline_EstimateSizeOfFunc(funcdata, 0, level);
++                if (ci_trace()) {
++                    fprintf(ci_trace(), "INLCHK %s <- %s est=%ld max=%ld depth=%ld form=%d %s\n",
++                            ci_name(expanding_function), ci_name(object), (long)ci_est,
++                            (long)inline_max_size, (long)cinline_level, (int)funcdata->can_inline,
++                            ci_est > inline_max_size ? "no" : (funcdata->can_inline ? "yes" : "no(form)"));
++                }
++                if (ci_est > inline_max_size) {
++                    return FALSE;
++                }
+             }
+         } else if (cinline_level > 0 && copts.inlinelevel == 0) {
+             CI_FuncData* funcdata;
+@@ -3273,6 +3304,12 @@ static void CInline_Expand(Statement* stmt) {
+             }
+         }
+ 
++        if (ci_trace()) {
++            fprintf(ci_trace(), "INLMAX %s max=%ld total=%ld limit=%ld\n", ci_name(expanding_function),
++                    (long)inline_max_size,
++                    copts.inline_bottom_up ? (long)EstimateExpandedSizeOfFunction(stmt) : -1L,
++                    (long)copts.inlinemaxtotalsize);
++        }
+         cinline_level = 0;
+         while (1) {
+             any_inline_expanded = FALSE;
 diff --git a/src/compiler/frontend/CParser.c b/src/compiler/frontend/CParser.c
 index c1cacc5..ebe1a21 100644
 --- a/src/compiler/frontend/CParser.c

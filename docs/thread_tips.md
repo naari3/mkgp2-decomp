@@ -1666,6 +1666,16 @@ shaped for the wrong compiler, so they keep their version:
   user constructor/destructor so the copy is memberwise, not a block copy.
   TimerDisplay's constructor became `inline` so the two come after
   clCGameDN's constructor in reverse statement order: TimerDisplay, copy.)
+  Which member types keep that copy byte-identical (12-23, tried in
+  clCGameDN): a Vec3-derived member with only a destructor (MovementVector)
+  or with an out-of-line constructor and destructor (CarTrivial written as
+  `struct CarTrivial : Vec3 { CarTrivial(); ~CarTrivial(); }`) still copies
+  as words; a class with its own float members and a constructor/destructor
+  copies them as lfs/stfs (wrong). MovementSettings and MovementState as
+  member classes are fine, but MovementSettings' named pad_23 is copied
+  too: leave padding unnamed. So KartMovement.h can take the constructor's
+  real member classes (carobject_init_private.h) once CarTrivial derives
+  from Vec3.
 - PlayerData_AllCupsCleared3rd: 1.2.5n strength-reduced pointer increments.
 The large diffs in the others are whole dtors/templates moving (inline and
 emission order), not tried further.
@@ -4694,6 +4704,10 @@ the units:
 
 Not tried: the real MSL containers in place of our reconstructions.
 
+Answered on 12-23: see "Why a header function is generated behind its user
+and not expanded" below (the estimate includes the inline functions the
+callee calls, and a big caller lowers the limit).
+
 ## Marks below 0x801D0000: classes, and what was tried on 12-22
 
 - 49 marks besides the two decided ones (StrippedHeaderFunction.h and
@@ -4840,6 +4854,71 @@ hand-written one, and its extab_order entry is gone.
   dropped from the pool. It is a sign that the unit uses a real MSL
   container. src/game/autodata/rodata_803EF4B4.c behind CardCreditFlow.cpp
   is the same thing (lane 2's unit, not tried).
+
+## Why a header function is generated behind its user and not expanded (12-23)
+
+Answer to "What does not explain ..." above, read from the compiler source
+(build/mweppc/src/compiler/frontend/CInline.c) and checked with a trace.
+
+- A function generated right behind the first function that calls it is an
+  inline function (declared `inline` or defined in its class) whose call
+  was not expanded: the back end meets the reference
+  (`CInline_ObjectAddrRef`) and queues the body next.
+- A call is not expanded when (`CInline_InlineFunctionCheck`, GC/2.6,
+  `inline_bottom_up` on, the default):
+  1. the callee's estimate is above the current limit. The estimate
+     (`CInline_EstimateSizeOfFunc`) is its statements plus expression
+     nodes, PLUS the estimate of every inline function it calls, down to 8
+     levels. So a 32-byte member that only calls a big inline function is
+     itself too big. Limit: `inline_max_size`, 512 by default.
+  2. the caller is big: before expanding anything in a function the limit
+     is halved (512, 256, 128, ...) until the caller's estimated expanded
+     size is at most `inline_max_total_size` (7000). A large function
+     therefore expands only its smallest callees.
+  3. the callee can never be expanded (`CInline_CanInline`): it returns a
+     class that has a destructor, takes such a class by value, or is
+     variadic.
+  4. the body has not been seen (declared only).
+  `-inline noauto` only stops functions that are NOT inline from being
+  treated as inline; `dont_inline` and the limits are read when the code is
+  generated, so under `-inline deferred` only their value at the end of
+  the file counts.
+- Tool: `python3 -I tools/inltrace.py UNIT [REGEX]` prints the limit used
+  in each caller (`INLMAX`) and every check (`INLCHK caller <- callee
+  est=.. max=.. yes|no`). Needs the native compiler
+  (`sh tools/install_mweppc.sh --build`); the trace is in
+  tools/mweppc_trace/trace.patch.
+- Seen with it in resultscene_nm1: `ChoicePanel_Draw` est 514 against 512,
+  so its callers keep the call; `ChoicePanel_Choose` (five statements) is
+  not expanded because it calls `ChoicePanel_Update`.
+- Trial in clCSSceneAccoladeTA (not landed): the five CoinContinue members
+  as `inline` functions of an included file with `-sym on`. The
+  constructor and Update are then generated behind
+  clCSSceneAccoladeTA::Update as in the target, but Draw, Select and the
+  destructor are expanded, because the panel functions they call are plain
+  external functions there (one node each). With stand-in inline bodies
+  above the limit for `ChoicePanel_Draw` and `ChoicePanel_Choose`, Draw
+  and Select stay out of line and match. So the original included the
+  panel's inline functions (game/resultscene_gettitle_panel.h, kept by
+  resultscene_nm1) in every unit that uses the panel; the other units'
+  copies were dropped by the linker. RecordBanner's Update and constructor
+  sit in the unit's main .text between Update and DrawResult: a class
+  defined in the .cpp with its members in the class body.
+- What this means for the open units:
+  - clCSSceneAccoladeTA, clFlowCard (state classes, down to
+    CoinWait_TickFinish) and the other panel users: the state classes are
+    header classes with inline members, and the entries go once the
+    classes they call (ChoicePanel, the nsMenuUtil rows, name_entry.hpp)
+    are included as real inline code, so that the estimates are the
+    original's.
+  - KartMovement: as it is (`inline_max_size(100000)`)
+    KartMovement_PhysicsStep has total 5507. With the eleven helpers
+    inline the target needs a limit of 128 or less inside PhysicsStep
+    (Car_Vec3Length is 131, Car_Vec3Normalize 193, Car_Mtx44PreRotateY
+    360, SpeedCurve_UpdateSpeedCap 358) while its own small helpers stay
+    at or under the limit; the two lookups are 35 and 55 plus the curve
+    functions they call (468, 482), i.e. right at 512. The numbers to hit
+    are now visible with the tool.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 

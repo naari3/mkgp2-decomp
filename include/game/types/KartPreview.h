@@ -1,0 +1,58 @@
+#ifndef GAME_TYPES_KARTPREVIEW_H
+#define GAME_TYPES_KARTPREVIEW_H
+
+struct clNormal3D;
+struct KartTireFX;
+struct HSD_JObj;
+
+/* The kart preview of the challenge and attract scenes (KartPreviewObj.c:
+ * KartPreview_ctor, _Update, _Draw, the animation requests, _Clear and the
+ * deleting destructor). The models come from GetKartModelNameEntry and
+ * GetCharacterDataEntry. */
+typedef struct KartPreview KartPreview;
+struct KartPreview {
+    /* 0x000 */ struct clNormal3D *kart;
+    /* 0x004 */ struct KartTireFX *tireFx;
+    /* 0x008 */ struct clNormal3D *body;    /* the driver: chara->body, drawn after the kart */
+    /* 0x00C */ struct clNormal3D *hand;    /* chara->hand, blended onto body */
+    /* 0x010 */ struct clNormal3D *effect;  /* chara->effect */
+    /* 0x014 */ struct clNormal3D *parts[49]; /* chara->parts: the animations, indexed by animNext */
+    /* 0x0D8 */ int unkD8;                  /* 0 at Clear */
+    /* 0x0DC */ float vel[3];
+    /* 0x0E8 */ int characterId;
+    /* 0x0EC */ int animCur;
+    /* 0x0F0 */ int animNext;               /* the animation requests set it */
+    /* 0x0F4 */ int animBase;
+    /* 0x0F8 */ float steer;
+    /* 0x0FC */ float lean;
+    /* 0x100 */ float leanBlend;
+    /* 0x104 */ int leanSet;
+    /* 0x108 */ float frame;
+    /* 0x10C */ float speed;                /* g_kartAnim*Speed */
+    /* 0x110 */ float frameEnd;             /* g_kartAnim*Weight */
+    /* 0x114 */ float inBlend;
+    /* 0x118 */ float inBlendStep;          /* g_kartAnim*BlendIn */
+    /* 0x11C */ float outBlend;
+    /* 0x120 */ float outBlendStep;         /* g_kartAnim*BlendOut */
+    /* 0x124 */ struct clNormal3D *attach;  /* Peach's pony.dat */
+    /* 0x128 */ struct HSD_JObj *attachJoint; /* chara_peach_pony_null_joint */
+    /* 0x12C */ struct HSD_JObj *engine;    /* bobbed by Update */
+    /* 0x130 */ struct HSD_JObj *cartBody;
+    /* 0x134 */ float bobAmp;
+    /* 0x138 */ float bobPhase;
+    /* 0x13C */ float engineY;              /* rest heights of engine and cartBody */
+    /* 0x140 */ float bodyY;
+    /* 0x144 */ struct HSD_JObj *tireFL;
+    /* 0x148 */ struct HSD_JObj *tireFR;
+    /* 0x14C */ struct HSD_JObj *tireRL;
+    /* 0x150 */ struct HSD_JObj *tireRR;
+    /* 0x154 */ int pose;                   /* CharacterDataEntry::pose (StartPose); the hand pose Update shows */
+    /* 0x158 */ struct HSD_JObj *handGoo;
+    /* 0x15C */ struct HSD_JObj *handPa;
+    /* 0x160 */ struct HSD_JObj *handFin;
+    /* 0x164 */ struct HSD_JObj *rHandNull;
+};
+
+typedef char KartPreview_size_check[sizeof(KartPreview) == 0x168 ? 1 : -1];
+
+#endif /* GAME_TYPES_KARTPREVIEW_H */

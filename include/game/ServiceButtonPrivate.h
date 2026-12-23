@@ -4,13 +4,6 @@
 #include "game/types/clInputInterface.h"
 #include "game/types/ServiceMenu.h"
 class ServiceOwned { public: virtual ~ServiceOwned(); };
-struct ServiceMode {
-    unsigned short v0,v2,v4,v6;
-    struct Pair { unsigned int a,b; } v8;
-    unsigned char v10,v11;
-    unsigned short v12,v14,v16;
-    unsigned int v18[5],v2C[5],v40[7],v5C;
-};
 struct ServiceVI { unsigned char pad[0x48]; unsigned char r,g,b,a; };
 struct ServiceColor { unsigned char r,g,b,a; };
 extern "C" {
@@ -19,7 +12,6 @@ extern unsigned char g_serviceButtonExtra,g_bootStatsOverlay,g_serviceEnable,g_s
 extern void *g_cardTaskManager,*g_bootTextBuffer,*g_bootTextChars;
 extern ServiceOwned *g_clGameInstance;
 extern unsigned int *g_bootTimer;
-extern ServiceMode g_bootState;
 extern ServiceVI HSD_VIData;
 extern ServiceColor g_frameClearColor;
 void *Sci2Card_Singleton_Get();
@@ -35,7 +27,7 @@ void GXDrawDone(); void ZProbe_SampleAll();
 void HSD_VICopyXFBAsync(int); void HSD_VIDrawDoneXFBAll();
 void VIWaitForRetrace(); void GXInvalidateTexAll();
 void Sci2Card_Tick(void *); void AcLib_Update();
-ServiceMode *AmSys_GetInfo(); unsigned int OSGetTick();
+unsigned int OSGetTick();
 void InputObj_TickAndDispatch(void *); void *StrPcb_GetInstance();
 void StrPcb_OutputTick(void *); void ClSound_Update(); void FrameUpdate();
 void CreditMgr_PollInsertAndPlay(int);
