@@ -1496,28 +1496,23 @@ extern "C" {
 extern void GXDrawDone(void);
 extern void HSD_JObjUnref(void *);
 
-clNormal3D *Object_DtorWithGXSync(clNormal3D *self, short flags) {
-    if (self != 0) {
-        GXDrawDone();
-        if (self->archive != 0 || self->flag_39 == 1) {
-            if (self->model != 0) {
-                HSD_JObjUnref(self->model);
-            } else if (self->root != 0) {
-                HSD_JObjUnref(self->root);
-            }
-            if (self->archive != 0) {
-                clRom_Release(self->archive);
-            }
+/* Linked as Object_DtorWithGXSync. */
+extern "C++" clNormal3D::~clNormal3D() {
+    GXDrawDone();
+    if (archive != 0 || flag_39 == 1) {
+        if (model != 0) {
+            HSD_JObjUnref(model);
+        } else if (root != 0) {
+            HSD_JObjUnref(root);
         }
-        if (self->savedRotation != 0) {
-            MemoryManager_Free(self->savedRotation);
-        }
-        MemoryManager_Free(self->table);
-        if (flags > 0) {
-            MemoryManager_TimedFree(self);
+        if (archive != 0) {
+            clRom_Release(archive);
         }
     }
-    return self;
+    if (savedRotation != 0) {
+        MemoryManager_Free(savedRotation);
+    }
+    MemoryManager_Free(table);
 }
 }
 

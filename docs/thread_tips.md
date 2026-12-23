@@ -5645,6 +5645,13 @@ Writing the real member in the defining unit is a pure restoration:
    otherwise the link fails with `undefined: 'Old_Name'`.
 4. `extab_renumber.py --write`, `fix_at_keys.py`, reconfigure, clean build.
 
+Not every such name is a constructor: TexMgr_Init calls memset and does
+not hand `self` back in r3 (as `TextManager::TextManager()` it is one
+instruction longer, 9 words off), so it is a plain Init function and the
+header's inline `TextManager() { TexMgr_Init(this); }` is the right form;
+the `TEXTMANAGER_EXTERN_CTOR` users with the `__ct__11TextManagerFv` rename
+are the stand-in. A leaf that never touches r3 cannot tell the two apart.
+
 Done: WarpDashMgr.cpp (WarpAutoRun), TransparentDraw.cpp (TDrawEntry),
 LObjList.cpp (LObjList), Sprite.cpp (Sprite, 3 + 1), MnPromptPair.cpp (its
 two users now `delete` it), CollisionFile.cpp (destructor, with an inline
