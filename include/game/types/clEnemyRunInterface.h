@@ -8,6 +8,7 @@
 #include "game/types/EnemyRunMatrix.h"
 #include "game/types/VHolder.h"
 #include "game/types/PathFollower.h"
+#include "game/types/Vec3.h"
 
 struct KartDriver;
 struct TornadoEffect;
@@ -22,7 +23,7 @@ public:
     KartDriver *owner;
     TornadoEffect *tornado;
     int kartId,pathId,characterId;
-    char reserved1C[0x30];
+    Vec3 corners[4];             /* 0x1C: ground probe points (KartPhysics_AlignToGround) */
     PhysicsCollisionVec position,previous;
     unsigned char active;
     char reserved65[3];
@@ -36,7 +37,7 @@ public:
     unsigned char grounded,spinning; /* spinning: set by clEnemyRunInterface::StartSpin */
     char reservedA6[2];
     PhysicsCollisionVec vectorA8,vectorB4;
-    int collisionTimer,itemHitMode,unusedC8;
+    int collisionTimer,itemHitMode,transitTimer;
     PhysicsCollisionVec push,collision;
     EnemyRunMatrix world;
     void *collidedObject;        /* 0x124: set by clEnemyRunInterface::SetCollidedObject */
@@ -50,7 +51,7 @@ public:
     int runChanceFrames;
     float avoidanceOffset;
     int selectedPath,previousSelectedPath;
-    float unused168;
+    float fallingVelocity;
     unsigned char airborne;
     char reserved16D[3];
     PhysicsPlainVec targetPosition,velocity;
