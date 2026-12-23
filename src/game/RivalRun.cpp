@@ -1486,8 +1486,8 @@ extern void RankingTable_Init(void *);
 extern void VfxSlotMgr_Shutdown();
 
 /* --- extern decls: sda21-referenced data --- */
-extern unsigned int g_courseData;
-extern unsigned int g_objCollChecker;
+extern void *g_courseData;
+extern clObjCollChecker *g_objCollChecker;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -1679,7 +1679,7 @@ clCGameRB::clCGameRB() {
     mtx = car->GetTransformMatrix();
     participants = new PathManager(CourseData_GetDefaultPathKey_Safe(), car, car->GetDriver(), &mtx[12], &mtx[13], &mtx[14]);
     collision = new clObjCollChecker;
-    *(clObjCollChecker **)&g_objCollChecker = collision;
+    g_objCollChecker = collision;
     rival = new RIRival(participants, 1, course);
     rival->render = car->GetDriver();
     lakitu = new LakituStart(g_lakituStartFile, 0, 0.0f, 0.0f, 0.0f);

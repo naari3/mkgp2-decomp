@@ -204,7 +204,7 @@ static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&
 #endif
 void *memset(void *p, int c, unsigned long n);
 
-extern unsigned int g_weatherSystem;
+extern WeatherSystem *g_weatherSystem;
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
 extern float g_raceTimeRemaining;
@@ -379,7 +379,7 @@ int clCGamePC::Update()
         self->resultTimer++;
     }
     if (g_weatherSystem) {
-        ((WeatherSystem *)g_weatherSystem)->Update();
+        g_weatherSystem->Update();
     }
     return -2;
 }
@@ -540,7 +540,7 @@ clCGamePC::~clCGamePC()
     clCGamePC *self = this;
     {
         if (g_weatherSystem) {
-            delete (WeatherSystem *)g_weatherSystem;
+            delete g_weatherSystem;
             g_weatherSystem = 0;
         }
         SetActiveCamera(0, 0);
@@ -702,8 +702,8 @@ clCGamePC::clCGamePC() {
     PreloadEffectResources(0xA);
     obstacles = (BiribiriObstacles *)new BLObstacles;
     goal = new BLGoalLine;
-    if ((void *)g_weatherSystem == 0) {
-        *(void **)&g_weatherSystem = new WeatherSystem(1);
+    if (g_weatherSystem == 0) {
+        g_weatherSystem = new WeatherSystem(1);
     }
     SetResourceLoadingFlag(1);
 }
