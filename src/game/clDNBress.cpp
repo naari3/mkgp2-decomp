@@ -118,7 +118,13 @@ extern "C" {
  * and the next table). MWCC cannot move a read outside an object's known
  * bounds across the initializer's stores, and the original does move them:
  * it did not know the lists' sizes here. These block-scope declarations hide
- * the bounds; how the original was written is unknown. */
+ * the bounds; how the original was written is unknown.
+ * Tried 12-23 (target initializer 340 bytes): file-scope `extern const
+ * Vec3f x[];` with the two tables defined after the spread array 252 (the
+ * initializer is compiled at the end of the file, where the sizes are known
+ * again); the end points as Vec3f[2] with the rectangle as its own table
+ * 252; start, end and rectangle as one struct 316; as one float array read
+ * through a cast 348. */
 inline const Vec3f *BreathStart() { extern const Vec3f g_dnBressSpawnOrigin[]; return g_dnBressSpawnOrigin; }
 inline const Vec3f *BreathEnd() { extern const float g_dnBressSpawnEnd[]; return (const Vec3f *)g_dnBressSpawnEnd; }
 
