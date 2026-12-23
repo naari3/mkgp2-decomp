@@ -302,8 +302,14 @@ used to force an order.
 - **CardPrintFlow (.sdata2 0x806DBF80..)**: the run starts with the eight
   name-key page pointers (`g_nameKeys*Ptr`, const pointers with
   initialisers in autodata sdata2_806DBF80.c), which own_pool does not
-  handle. Moving them into the unit is the next step; the comment above
-  CardPrintConfigInit explains the data versus text link-order cycle.
+  handle. Defined in the file they land first, but then 1.0 still comes
+  before DrawError's 640/480/320/240 (docs/thread_tips.md, "CardPrintFlow.cpp
+  (not landed)"). The run sits in link order right after clRnkDisp and
+  before CardSetupFlowDraw, which has no .sdata2 and defines the kana rows
+  the pointers point to: one more sign that CardSetupFlowDraw and
+  CardPrintFlow are one file (thread_tips, "CardSetupFlowDraw (+
+  CardPrintFlow)"); CardSetupFlowDraw reads no float, so the 1.0 is not
+  explained by the merge alone.
 - **CardCreditFlow**: the compiled pool is 0x58 bytes against a 0x2C run;
   the extra literals come from inlines whose copies the linker drops.
 - **CardTaskManager_RenderOverlay strings**: "Device Check" and
