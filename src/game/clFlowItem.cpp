@@ -113,9 +113,7 @@ void TexMgr_SetPos(TextManager *, float, float);
 void TexMgr_ApplyAlign(TextManager *);
 void UiSE_Decide();
 void UiSE_KeyPress();
-void UiSE_Decide2();
-void UiSE_CursorMove();
-void UiSE_SelectChange();
+#include "game/UISeHelpers.h"
 void clTimerDisp_SetTime(clTimerDisp *, float);
 void SpriteAnimHandle_Flush(void *);
 // Sprite-group descriptors (.sdata 0x806D0728..0x806D0784), in address order.
