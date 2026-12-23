@@ -218,16 +218,11 @@ void HSD_LObjGetLightVector(HSD_LObj* lobj, Vec3* dir)
     }
 }
 
-static inline u32 LObjType(HSD_LObj* lobj)
-{
-    return lobj->flags & LOBJ_TYPE_MASK;
-}
-
 void HSD_LObjSetup(HSD_LObj* lobj, GXColor color, f32 shininess)
 {
     f32 k0 = shininess;
 
-    if (lobj->flags & LOBJ_HIDDEN || LObjType(lobj) == LOBJ_AMBIENT) {
+    if (lobj->flags & LOBJ_HIDDEN || HSD_LObjGetType(lobj) == LOBJ_AMBIENT) {
         return;
     }
 
@@ -297,6 +292,9 @@ static inline int LObjNormalizeInit(Vec3* src, Vec3* dst)
     return LObjNormalizeNoCheck(src, dst);
 }
 
+/* These three stay as file-local copies: calling the real
+ * HSD_LObjGetActiveByIndex/ByID/GetNbActive instead (each tried alone,
+ * 12-23) changes HSD_LObjSetupInit's registers. */
 static inline HSD_LObj* LObjGetActiveByIndex(int idx)
 {
     if (0 <= idx && idx < MAX_GXLIGHT - 1) {
@@ -520,45 +518,6 @@ static void setup_spot_lightobj(HSD_LObj* lobj, Mtx mtx)
     }
 }
 
-static inline void LObjSetup(HSD_LObj* lobj, GXColor color, f32 shininess)
-{
-    f32 k0 = shininess;
-
-    if (lobj->flags & LOBJ_HIDDEN || HSD_LObjGetType(lobj) == LOBJ_AMBIENT) {
-        return;
-    }
-
-    if ((lobj->flags & (LOBJ_DIFFUSE | LOBJ_ALPHA)) != 0) {
-        if (lobj->hw_color.r != color.r || lobj->hw_color.g != color.g ||
-            lobj->hw_color.b != color.b || lobj->hw_color.a != color.a)
-        {
-            GXInitLightColor(&lobj->lightobj, color);
-            lobj->hw_color = color;
-            lobj->flags |= LOBJ_DIFF_DIRTY;
-        }
-
-        if (lobj->flags & LOBJ_DIFF_DIRTY) {
-            GXLoadLightObjImm(&lobj->lightobj, lobj->id);
-            lobj->flags &= ~LOBJ_DIFF_DIRTY;
-        }
-    }
-
-    if (lobj->spec_id != GX_LIGHT_NULL) {
-        if (lobj->shininess != shininess) {
-            lobj->shininess = shininess;
-            k0 *= 0.5F;
-            GXInitLightAttn(&lobj->spec_lightobj, 0.0F, 0.0F, 1.0F, k0, 0.0F,
-                            1.0F - k0);
-            lobj->flags |= LOBJ_SPEC_DIRTY;
-        }
-
-        if (lobj->flags & LOBJ_SPEC_DIRTY) {
-            GXLoadLightObjImm(&lobj->spec_lightobj, lobj->spec_id);
-            lobj->flags &= ~LOBJ_SPEC_DIRTY;
-        }
-    }
-}
-
 static inline MtxPtr LObjGetViewMtx(HSD_CObj* cobj)
 {
     return cobj->view_mtx;
@@ -646,7 +605,7 @@ void HSD_LObjSetupInit(HSD_CObj* cobj)
     for (i = 0; i < num; i++) {
         HSD_LObj* lobj = LObjGetActiveByIndex(i);
         if (lobj != NULL) {
-            LObjSetup(lobj, lobj->color, lobj->shininess);
+            HSD_LObjSetup(lobj, lobj->color, lobj->shininess);
         }
     }
 }
