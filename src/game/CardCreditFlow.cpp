@@ -23,7 +23,7 @@ clMnCardRenew::clMnCardRenew(int mode_,int id) : clMnCardT0Interface(id) {
 }
 
 clMnCardRenew::~clMnCardRenew() {
-    CreditMgr_SetActiveSlot(0); CreditHud_SetActiveSlot(0); CoinCounter_dtor(prompt,1);
+    CreditMgr_SetActiveSlot(0); CreditHud_SetActiveSlot(0); delete prompt;
     if(text) delete text;
     if(choice) delete choice;
     if(mark) SpritePairOwner_dtor(mark,1);

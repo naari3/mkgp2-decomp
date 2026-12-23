@@ -13,7 +13,6 @@ C_REGION_END
 
 /* TOP-END */
 
-class LapItem;
 extern "C" {
 void **GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void **mgr, int idx);
@@ -99,20 +98,6 @@ void clCSPartsYNWindow::Render()
     }
 }
 
-struct LapHead {
-    int ctx;
-    unsigned char done;
-    char pad5[0xf];
-};
-class LapItem : public LapHead {
-public:
-    virtual void v8();
-    virtual void vC();
-    virtual void v10();
-    virtual void Update();
-    virtual void Draw();
-};
-
 void clCSPartsYNWindow::Draw()
 {
     clCSPartsYNWindow *self = this;
@@ -165,8 +150,8 @@ void clCSPartsYNWindow::Draw()
         self->cd->Update();
     }
     self->prompts->Update();
-    ((LapItem *)self->arrow)->Update();
-    ((LapItem *)self->arrow)->Draw();
+    self->arrow->Update();
+    self->arrow->Draw();
 }
 
 void clCSPartsYNWindow::Update()

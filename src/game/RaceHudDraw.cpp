@@ -1,4 +1,5 @@
 /* Deferred generation: definitions are in reverse target-address order. */
+#include "game/types/clTimerDisp.h"
 #include "game/ItemDisplay.h"
 #include "game/singleton.h"
 #include "game/types/clResultType01.h"
@@ -17,7 +18,7 @@ clResultInterface::clResultInterface() : state(RESULT_NONE),child(0) {
     g_flowCardFader ? g_flowCardFader : (g_flowCardFader=new clTimerDisp);
 }
 clResultInterface::~clResultInterface() {
-    if(g_flowCardFader) { clTimerDisp_dtor(g_flowCardFader,1); g_flowCardFader=0; }
+    if(g_flowCardFader) { delete g_flowCardFader; g_flowCardFader=0; }
     SpriteHandle_TeardownHook(); PcbLink_GetInstance()->SetStatus(0);
     PcbLink_Destroy(); FlashFx_Destroy(); ItemDisplay_Destroy();
 }

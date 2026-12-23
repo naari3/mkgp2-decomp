@@ -76,12 +76,14 @@ src/game/bitread/TaPassword.c	src/game/bitread/TaPassword.cpp
 src/game/kartmove/DebugOverlay_KartPhysics.c	src/game/kartmove/DebugOverlay_KartPhysics.cpp
 src/game/misc3d/Backup_Region.c	src/game/misc3d/Backup_Region.cpp
 src/game/nokonoko/BBox_HideAll.c	src/game/nokonoko/BBox_HideAll.cpp
+src/game/voice/RaceVoice.c	src/game/voice/RaceVoice.cpp
 src/game/auto_ONKARTHIT_block.c	src/game/car.cpp
 include/game/auto_ONKARTHIT_block.h	include/game/car.h
 ```
 
 ## Edits to files that have a mkgp2-pc patch (not moves)
 
+- RaceVoice.c -> RaceVoice.cpp (12-23, lane 3): the three `return;` in RaceVoice_OnItemUse now carry the port patch's `#ifdef __MWERKS__` / `return (int)(g_bgmStateTime >> 32)` form in the decomp source, so RaceVoice.c.patch can be dropped; ClStream.c.patch must move to ClStream.cpp.
 - WeatherSystem members (12-23, lane 3): the frame call is `g_weatherSystem->Update()` (or `((WeatherSystem *)g_weatherSystem)->Update()` where the file sees another type) in CoinChallenge.cpp, RivalRun.cpp, TaMode_FrameUpdate.cpp, clCSScenePlayDemo.cpp and clGameBattle.cpp, and RivalRun/BiribiriLand `delete` it; their local WeatherSystem_Dtor / _Update prototypes went.
 - src/game/nokonoko/NokoNoko.cpp (was NokoNoko.c, 12-23, lane 3): the
   `#ifdef __MWERKS__` return of NokoNoko_CheckHitAndKill from the port's

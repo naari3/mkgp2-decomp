@@ -107,7 +107,7 @@ unsigned char KartEffectFadeTransit_IsActive(KartEffectFadeTransit *self)
 
 #include "game/MemoryManager_Alloc.h"
 
-KartEffectFadeTransit *KartEffectFadeTransit_Dtor(
+KartEffectFadeTransit *__dt__21KartEffectFadeTransitFv(
     KartEffectFadeTransit *self, short shouldFree)
 {
     if (self != 0) {
@@ -118,7 +118,7 @@ KartEffectFadeTransit *KartEffectFadeTransit_Dtor(
     return self;
 }
 
-KartEffectFadeTransit *KartEffectFadeTransit_Init(
+KartEffectFadeTransit *__ct__21KartEffectFadeTransitFP12KartMovementP13TornadoEffectP12clPlayCameraUc(
     KartEffectFadeTransit *self, KartMovement *kart, void *body, void *shadow,
     unsigned char isPlayer)
 {

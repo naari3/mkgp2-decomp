@@ -206,7 +206,7 @@ void KartMovement_SetPosition(KartMovement *self, Vec3 *pos, u8 flag) {
 }
 #pragma cplusplus reset
 
-/* ---- KartMovement_SetMatrix ---- */
+/* ---- KartMovement::SetMatrix ---- */
 #include "game/MathInline.h"
 
 #include "game/types/Vec3c.h"
@@ -224,16 +224,16 @@ static inline void SetV3(Vec3 *d, float x, float y, float z) {
     d->z = z;
 }
 
-extern "C" void KartMovement_SetMatrix(KartMovement *k, float *m) {
+void KartMovement::SetMatrix(float *m) {
     int i;
-    k->prevPos.x = k->posXYZ.x;
-    k->prevPos.y = k->posXYZ.y;
-    k->prevPos.z = k->posXYZ.z;
+    this->prevPos.x = this->posXYZ.x;
+    this->prevPos.y = this->posXYZ.y;
+    this->prevPos.z = this->posXYZ.z;
     for (i = 0; i < 16; i++) {
-        ((float *)k->orientation)[i] = m[i];
+        ((float *)this->orientation)[i] = m[i];
     }
-    SetV3(&k->posXYZ, m[12], m[13], m[14]);
-    Vec3c dir(k->orientation[2][0], 0.0f, k->orientation[2][2]);
+    SetV3(&this->posXYZ, m[12], m[13], m[14]);
+    Vec3c dir(this->orientation[2][0], 0.0f, this->orientation[2][2]);
     float len = MathInline_sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
     if (len <= 0.0f) {
         dir.z = 0.0f;
@@ -245,10 +245,10 @@ extern "C" void KartMovement_SetMatrix(KartMovement *k, float *m) {
         dir.y *= inv;
         dir.z *= inv;
     }
-    k->yaw = 57.29577951308232 * (float)atan2(dir.x, dir.z);
+    this->yaw = 57.29577951308232 * (float)atan2(dir.x, dir.z);
 }
 
-/* ---- KartMovement_SetRotation ---- */
+/* ---- KartMovement::SetRotation ---- */
 #include "game/MathInline.h"
 
 
@@ -260,18 +260,18 @@ extern double atan2(double y, double x);
 }
 
 
-extern "C" void KartMovement_SetRotation(KartMovement *k, float *m) {
+void KartMovement::SetRotation(float *m) {
     int i;
-    float tx = k->orientation[3][0];
-    float ty = k->orientation[3][1];
-    float tz = k->orientation[3][2];
+    float tx = this->orientation[3][0];
+    float ty = this->orientation[3][1];
+    float tz = this->orientation[3][2];
     for (i = 0; i < 16; i++) {
-        ((float *)k->orientation)[i] = m[i];
+        ((float *)this->orientation)[i] = m[i];
     }
-    k->orientation[3][0] = tx;
-    k->orientation[3][1] = ty;
-    k->orientation[3][2] = tz;
-    Vec3c dir(k->orientation[2][0], 0.0f, k->orientation[2][2]);
+    this->orientation[3][0] = tx;
+    this->orientation[3][1] = ty;
+    this->orientation[3][2] = tz;
+    Vec3c dir(this->orientation[2][0], 0.0f, this->orientation[2][2]);
     float len = MathInline_sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
     if (len <= 0.0f) {
         dir.z = 0.0f;
@@ -283,7 +283,7 @@ extern "C" void KartMovement_SetRotation(KartMovement *k, float *m) {
         dir.y *= inv;
         dir.z *= inv;
     }
-    k->yaw = 57.29577951308232 * (float)atan2(dir.x, dir.z);
+    this->yaw = 57.29577951308232 * (float)atan2(dir.x, dir.z);
 }
 
 /* ---- KartMovement_GetWheelDrop ---- */
@@ -774,7 +774,7 @@ extern "C" void KartMovement_CollisionUpdate(KartCollisionState* k) {
 }
 #pragma pop
 
-/* ---- KartMovement_OrientFromCorners ---- */
+/* ---- KartMovement::OrientFromCorners ---- */
 /* 0x8019BF80: rebuild the kart's orientation matrix from its four ground
  * contact corners. */
 
@@ -787,35 +787,35 @@ extern void QuadFrame_FromPackedCorners(Vec3c *corners, Vec3c *axes, float *h);
 extern void Mtx34_Orthonormalize(float *mtx);
 }
 
-extern "C" void KartMovement_OrientFromCorners(KartMovement *k) {
+void KartMovement::OrientFromCorners() {
     Vec3c c[4];
     Vec3c axes[3];
     float h;
-    c[0].x = ((Vec3 *)&k->elems[1])->x;
-    c[0].y = ((Vec3 *)&k->elems[1])->y;
-    c[0].z = ((Vec3 *)&k->elems[1])->z;
-    c[1].x = ((Vec3 *)&k->elems[0])->x;
-    c[1].y = ((Vec3 *)&k->elems[0])->y;
-    c[1].z = ((Vec3 *)&k->elems[0])->z;
-    c[2].x = ((Vec3 *)&k->elems[3])->x;
-    c[2].y = ((Vec3 *)&k->elems[3])->y;
-    c[2].z = ((Vec3 *)&k->elems[3])->z;
-    c[3].x = ((Vec3 *)&k->elems[2])->x;
-    c[3].y = ((Vec3 *)&k->elems[2])->y;
-    c[3].z = ((Vec3 *)&k->elems[2])->z;
+    c[0].x = ((Vec3 *)&this->elems[1])->x;
+    c[0].y = ((Vec3 *)&this->elems[1])->y;
+    c[0].z = ((Vec3 *)&this->elems[1])->z;
+    c[1].x = ((Vec3 *)&this->elems[0])->x;
+    c[1].y = ((Vec3 *)&this->elems[0])->y;
+    c[1].z = ((Vec3 *)&this->elems[0])->z;
+    c[2].x = ((Vec3 *)&this->elems[3])->x;
+    c[2].y = ((Vec3 *)&this->elems[3])->y;
+    c[2].z = ((Vec3 *)&this->elems[3])->z;
+    c[3].x = ((Vec3 *)&this->elems[2])->x;
+    c[3].y = ((Vec3 *)&this->elems[2])->y;
+    c[3].z = ((Vec3 *)&this->elems[2])->z;
     QuadFrame_FromPackedCorners(c, axes, &h);
-    k->posXYZ.y = h;
-    k->orientation[0][0] = axes[0].x;
-    k->orientation[0][1] = axes[0].y;
-    k->orientation[0][2] = axes[0].z;
-    k->orientation[1][0] = axes[1].x;
-    k->orientation[1][1] = axes[1].y;
-    k->orientation[1][2] = axes[1].z;
-    k->orientation[2][0] = axes[2].x;
-    k->orientation[2][1] = axes[2].y;
-    k->orientation[2][2] = axes[2].z;
-    k->orientation[3][1] = h;
-    Mtx34_Orthonormalize(&k->orientation[0][0]);
+    this->posXYZ.y = h;
+    this->orientation[0][0] = axes[0].x;
+    this->orientation[0][1] = axes[0].y;
+    this->orientation[0][2] = axes[0].z;
+    this->orientation[1][0] = axes[1].x;
+    this->orientation[1][1] = axes[1].y;
+    this->orientation[1][2] = axes[1].z;
+    this->orientation[2][0] = axes[2].x;
+    this->orientation[2][1] = axes[2].y;
+    this->orientation[2][2] = axes[2].z;
+    this->orientation[3][1] = h;
+    Mtx34_Orthonormalize(&this->orientation[0][0]);
 }
 
 /* ---- KartMovement_UpdateSuspension ---- */
@@ -1470,7 +1470,7 @@ extern "C" void KartMovement_PhysicsStep(MovementInit *k, float steering, float 
     KartMovement_UpdateGroundContact(k);
     Clear(k->impulse);
     KartMovement_UpdateSuspension((KartMovement *)k);
-    KartMovement_OrientFromCorners((KartMovement *)k);
+    ((KartMovement *)k)->OrientFromCorners();
     unsigned char collision = k->hit;
     k->hit = 0;
     KartMovement_CollisionUpdate((KartCollisionState *)k);

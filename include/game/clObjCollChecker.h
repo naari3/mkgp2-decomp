@@ -11,7 +11,6 @@ extern "C" {
 
 void CollisionMgr_Render(void *p);
 void CollisionMgr_Update(void *coll);
-void CollisionMgr_dtor(void *p, int flag);
 
 #ifdef __cplusplus
 }

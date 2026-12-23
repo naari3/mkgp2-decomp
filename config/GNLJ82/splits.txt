@@ -2924,7 +2924,7 @@ game/sprite/Sprite.cpp:
 	.sbss       start:0x806D16E0 end:0x806D16F0
 	.sdata2     start:0x806D97D8 end:0x806D97E8
 
-game/voice/RaceVoice.c:
+game/voice/RaceVoice.cpp:
 	extab       start:0x80012A60 end:0x80012BA8
 	extabindex  start:0x80027638 end:0x80027824
 	.text       start:0x801A1798 end:0x801B70EC

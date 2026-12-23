@@ -1,5 +1,5 @@
 /*
- * MemoryManager_TimedFreeIfActive and CardPrinterChecker_StartCleaningJob,
+ * __dt__10PrintStateFv and CardPrinterChecker_StartCleaningJob,
  * 0x8008F504..0x8008F5A4.
  */
 
@@ -15,7 +15,7 @@ unsigned char card_send_cleaning_cmd_init(void);
 
 #pragma exceptions on
 
-void *MemoryManager_TimedFreeIfActive(void *p, short flag)
+void *__dt__10PrintStateFv(void *p, short flag)
 {
     if (p != 0 && flag > 0) {
         MemoryManager_TimedFree(p);

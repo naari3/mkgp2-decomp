@@ -47,7 +47,6 @@ struct CreditHud;
 extern "C" {
 #endif
 
-void CreditHud_dtor(struct CreditHud *, int);
 
 #ifdef __cplusplus
 }

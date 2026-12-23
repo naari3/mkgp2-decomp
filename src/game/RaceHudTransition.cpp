@@ -1,4 +1,5 @@
 /* Deferred generation: definitions are in reverse target-address order. */
+#include "game/types/clTimerDisp.h"
 #include "game/ItemDisplay.h"
 #include "game/types/clResult.h"
 /* The input state (types/InputState.h) seen with its deleting destructor. */
@@ -8,7 +9,6 @@ void SprSlot_ClearAll(); void SpriteHandle_DrawSingleLayer(int); void ResEntry_R
 extern struct clTimerDisp *g_flowCardFader;
 void CupRoundTable_Destroy(); void JobRunner_Destroy(); void PreviewModel_FreeLists();
 void clMnSetting_Destroy(); void clMnLabelManager_Free(); void clMnPopupManager_Free(); void clMnYesNoManager_Free();
-void clTimerDisp_dtor(void *,int);
 void FlashFx_Destroy(); void PreviewLight_Release(); void CardName_ReleaseTexture(); void TaPassword_ClearSavedText();
 void PlayStats_TickActiveSessionSeconds();
 }
@@ -16,11 +16,11 @@ extern "C" clResult *clResult_Create() { return new clResult; }
 clResult::~clResult() {
     CupRoundTable_Destroy(); JobRunner_Destroy(); PreviewModel_FreeLists(); clMnSetting_Destroy();
         clMnLabelManager_Free(); clMnPopupManager_Free(); clMnYesNoManager_Free(); ItemDisplay_Destroy();
-        if(g_flowCardFader) { clTimerDisp_dtor(g_flowCardFader,1); g_flowCardFader=0; }
+        if(g_flowCardFader) { delete g_flowCardFader; g_flowCardFader=0; }
         FlashFx_Destroy(); RoundResult_Destroy(); PreviewLight_Release(); CardName_ReleaseTexture();
         if(g_pInputState) ((HudModeInput *)g_pInputState)->Destroy(1);
         g_pInputState=0;
-        TaPassword_ClearSavedText(); CreditHud_dtor(display,1);
+        TaPassword_ClearSavedText(); delete display;
         if(g_continueChosen==1) PlayStats_TickActiveSessionSeconds();
 }
 int clResult::Update() {

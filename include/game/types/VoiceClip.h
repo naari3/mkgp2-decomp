@@ -5,7 +5,7 @@ typedef struct VoiceClip {
     unsigned char playCount;
     char pad1[3];
     float length;
-    void *path;
+    const char *path;
 } VoiceClip;
 
 #endif /* GAME_TYPES_VOICECLIP_H */
