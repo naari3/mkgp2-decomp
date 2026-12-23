@@ -1063,7 +1063,6 @@ extern int g_buildTime;
 extern int g_buildDate;
 void *BootStateStruct_Get(void);
 }
-extern "C"int SystemInfo_UI(TestPage *self, int phase, int arg);
 
 
 /* ==== game/BackupMemoryInitialize_Page.cpp (0x80066e10) ==== */
@@ -1076,7 +1075,6 @@ void Backup_ClearBookkeeping(void);
 void Backup_ClearAll(void);
 void Backup_PublishShadowCopy_Inline(void);
 }
-extern "C"int BackupMemoryInitialize_Page(TestPage *self, int phase, int arg);
 
 
 /* ==== game/NetDiag_QualityPage.c (0x80067494) ==== */
@@ -1085,7 +1083,6 @@ extern "C"{
 }
 extern "C"{
 
-int Bookkeeping_CharacterPage(TestPage *self, int phase, int arg);
 }
 
 /* ==== game/NetDiag_CounterPage.c (0x80067f74) ==== */
@@ -1109,7 +1106,6 @@ DrawText(self->text, items[i].x * 14, items[i].y * 24, 7, 1.0f, items[i].text);
 }
 }
 }
-int Bookkeeping_StaffGhostPage(TestPage *self, int mode, int arg);
 }
 
 /* ==== game/Stats_PacketStats_UI.cpp (0x8006830c) ==== */
@@ -1118,7 +1114,6 @@ extern "C"{
 extern "C"{
 
 }
-extern "C"int Bookkeeping_TimeAttackPage(TestPage *self, int phase, int unused);
 
 
 /* ==== game/NetDiag_PacketPage.c (0x80068d00) ==== */
@@ -1133,7 +1128,6 @@ static inline unsigned int VersusPlayCount(TestPage *self)
 PlayStats *stats = &self->data->stats;
 return stats->vsByCc[0] + stats->vsByCc[1] + stats->vsByCc[2];
 }
-int Bookkeeping_VersusPage(TestPage *self, int phase, int arg);
 }
 
 /* ==== game/Stats_Display_UI.cpp (0x80069720) ==== */
@@ -1143,7 +1137,6 @@ extern "C"{
 
 
 }
-extern "C"int Bookkeeping_GrandPrixPage(TestPage *self, int phase, int arg);
 
 
 /* ==== game/NetDiag_PacketRatioPage.c (0x80069ab0) ==== */
@@ -1153,7 +1146,6 @@ extern "C"{
 }
 extern "C"{
 
-int Bookkeeping_CardPage(TestPage *self, int phase, int arg);
 }
 
 
@@ -1169,7 +1161,6 @@ static inline void OperationTime_DrawHMS(TestPage *self, int y, unsigned int sec
 {
 DrawText(self->text, 0x1A4, y, 7, 1.0f, "%04dh%02dm%02ds", secs / 3600, (secs / 60) % 60, secs % 60);
 }
-extern "C"int OperationTime_Page(TestPage *self, int phase, int arg);
 
 
 /* ==== game/ClockSetting_Page.cpp (0x8006a500) ==== */
@@ -1179,7 +1170,6 @@ typedef long long OSTime;
 extern "C"{
 
 }
-extern "C"int ClockSetting_Page(TestPage *self, int phase, int arg);
 
 
 /* ==== game/CabinetSetting_Page.cpp (0x8006aa84) ==== */
@@ -1188,7 +1178,6 @@ extern "C"{
 extern "C"{
 
 }
-extern "C"int CabinetSetting_Page(TestPage *self, int phase, int arg);
 
 
 /* ==== game/CardCreate_Page.cpp (0x8006ad0c) ==== */
@@ -1218,7 +1207,6 @@ unsigned char CardSave_Tick(void);
 void card_rw_kick_state_machine(void);
 unsigned char card_rw_state_machine(void);
 }
-extern "C"int CardCreate_Page(TestPage *self, int phase, int arg);
 
 
 /* ==== game/CardRW_Renew_Page.c (0x8006b32c) ==== */
@@ -1278,7 +1266,6 @@ if (error == 7) return 1;
 if (error == 255) return 1;
 return 0;
 }
-extern "C"int CardRW_Renew_Page(TestPage *self, int phase, int arg);
 
 
 /* ==== game/CardRW_HardwareInit_Page.c (0x8006bb04) ==== */
@@ -1301,7 +1288,6 @@ DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
 }
 }
 }
-extern "C"int CardRW_HardwareInit_Page(TestPage *self, int phase, int arg);
 
 
 /* ==== game/CardRW_Reprint_Page.c (0x8006c0f4) ==== */
@@ -1352,7 +1338,6 @@ if (error == 7) return 1;
 if (error == 255) return 1;
 return 0;
 }
-extern "C"int CardRW_Reprint_Page(TestPage *self, int phase, int arg);
 
 
 /* ==== game/CardRW_DataRepair_Page.c (0x8006c810) ==== */
@@ -1373,7 +1358,6 @@ static inline BackupData *Repair_GetBackup(TestPage *self)
 {
 return self->data;
 }
-extern "C"int CardRW_DataRepair_Page(TestPage *self, int phase, int arg);
 
 
 /* ==== game/CardDataTransfer_UI.cpp (0x8006d308) ==== */
@@ -1384,9 +1368,6 @@ extern "C"{
 
 extern PlayerData g_playerData;
 void PlayerData_ResetForFlow(void);
-void *Sci2Card_Singleton_Get(void);
-int Sci2Card_GetPrintErrorCode(void);
-unsigned char Sci2Card_IsCardInReader(void);
 }
 static inline unsigned char CardDataTransfer_IsError(TestPage *self)
 {
@@ -1466,7 +1447,6 @@ DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
 }
 }
 }
-extern "C"int CardDataTransfer_UI(TestPage *self, int phase, int arg);
 
 
 /* ==== game/CardDataCheck_UI.cpp (0x8006db90) ==== */
@@ -1538,7 +1518,6 @@ DrawText(self->text, it->x * 14, it->y * 24, 7, 1.0f, it->text);
  * records would copy member by member, which is not what these pages do. */
 struct CalendarImage { unsigned int words[sizeof(OSCalendarTime) / 4]; };
 struct PlayerDataImage { unsigned int words[sizeof(PlayerData) / 4]; };
-extern "C"int CardDataCheck_UI(TestPage *self, int phase, int arg);
 
 
 /* ==== game/CardRW_PrintTest_Page.c (0x8006e308) ==== */
@@ -1572,7 +1551,6 @@ DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
 }
 }
 }
-extern "C"int CardRW_PrintTest_Page(TestPage *self, int phase, int arg);
 
 
 /* ==== game/CardRW_DispenseTest_Page.c (0x8006e7d0) ==== */
@@ -1606,7 +1584,6 @@ DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
 }
 }
 }
-extern "C"int CardRW_DispenseTest_Page(TestPage *self, int phase, int arg);
 
 
 /* ==== game/CardRW_ReadWriteTest_Page.c (0x8006ec24) ==== */
@@ -1617,7 +1594,6 @@ extern "C"{
 extern "C"{
 
 
-void Backup_PublishShadowCopy_Inline();
 }
 static inline int ReadWrite_CheckError()
 {
@@ -1641,7 +1617,6 @@ DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
 }
 }
 }
-extern "C"int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int arg);
 
 
 /* ==== game/CardRW_CleaningTest_Page.c (0x8006f200) ==== */
@@ -1664,7 +1639,6 @@ DrawText(self->text, it[i].x * 14, it[i].y * 24, 7, 1.0f, it[i].text);
 }
 }
 }
-extern "C"int CardRW_CleaningTest_Page(TestPage *self, int phase, int arg);
 
 
 /* ==== game/CardRW_TestTopMenu_Page.c (0x8006f608) ==== */
@@ -1676,7 +1650,6 @@ extern int g_printFontSent;
 
 
 void CardPrintJob_KickFontTransfer(void);
-unsigned char CardPrintJob_TickFontTransfer(void);
 unsigned char Sci2Card_BeginSpace(void);
 unsigned char Sci2Card_WaitPingStatus(void);
 void UI_PageDispatcher_p23(TestPage *, int, int);
@@ -1689,7 +1662,6 @@ extern "C"{
 extern "C"{
 
 }
-extern "C"int SpeakerTest_Page(TestPage *self, int phase, int arg);
 
 
 /* ==== game/LampTest_Page.cpp (0x80070238) ==== */
@@ -1701,7 +1673,6 @@ extern "C"{
 void SpriteHandle_ResetAll(void);
 void SpriteHandlePool_GC(void);
 }
-extern "C"int LampTest_Page(TestPage *self, int phase, int arg);
 
 
 /* ==== game/CameraTest_Page.cpp (0x8007044c) ==== */
@@ -1721,7 +1692,6 @@ int NamCam_GetImageHandle(void *out, int arg);
 void NamCam_LoadImage(void *handle, void *buf, void *out);
 void *StrPcb_GetInstance(void);
 unsigned char StrPcb_IsInErrorState(void *pcb);
-int MonitorTest_Page(TestPage *self, int phase, int arg);
 void SpriteHandle_DrawAllLayersThunk1(void);
 }
 class CameraImage {
@@ -1777,7 +1747,6 @@ delete p;
 g_cameraTestImage = 0;
 }
 }
-extern "C"int CameraTest_Page(TestPage *self, int phase, int arg);
 
 
 /* ==== game/FlashFadeOverlay_Draw.c (0x80070ea8) ==== */
@@ -1785,7 +1754,6 @@ extern "C"int CameraTest_Page(TestPage *self, int phase, int arg);
 C_REGION_BEGIN
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
-extern unsigned char GetVBlankFlag(void);
 extern void HSD_StateInvalidate(unsigned int);
 extern double cos(double), sin(double);
 struct FlashOverlay { unsigned char unused, enabled; unsigned short pad; void *texture; };
@@ -1806,7 +1774,6 @@ extern "C"{
 void StrPcb_SetStatusBits(void *pcb, int bits, int on);
 void StrPcb_ClearStatusBits(void *pcb, int bits);
 }
-extern "C"int LampTestIndiv_Page(TestPage *self, int phase, int arg);
 
 
 /* ==== game/SwitchTest_Page.cpp (0x800715ac) ==== */
@@ -1832,7 +1799,6 @@ static inline void SwitchTest_DrawItems(TestPage *self, MenuItem *it, int sel)
  * register use of the three pedal readings. */
 #pragma push
 #pragma opt_propagation off
-extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg);
 
 #pragma pop
 
@@ -1851,7 +1817,6 @@ void JvsInput_SetSteeringCalibration(int raw);
 void JvsInput_SetAccelCalibration(int raw);
 void JvsInput_SetBrakeCalibration(int raw);
 }
-extern "C"int HandleInitialize_Page(TestPage *self, int phase, int arg);
 
 
 /* ==== game/MonitorTest_Page.cpp (0x80071e1c) ==== */
@@ -1868,7 +1833,6 @@ return 1;
 }
 return 0;
 }
-extern "C"int MonitorTest_Page(TestPage *self, int phase, int arg);
 
 
 /* ==== game/GameSetting.c (0x80072074) ==== */
@@ -1897,11 +1861,6 @@ static inline unsigned int GameSetting_Flag(unsigned int value)
 {
 return ((0U - value) | value) >> 31;
 }
-int GameSetting_Page_VariantA(TestPage *self, int phase, int arg);
-
-int GameSetting_Page_VariantB(TestPage *self, int phase, int arg);
-
-int GameSetting_Page(TestPage *self, int phase, int arg);
 
 
 C_REGION_END
@@ -1914,7 +1873,6 @@ extern "C"{
 
 
 void Game_Shutdown(void);
-int UI_PageDispatcher(TestPage *, int);
 static inline void DrawStandardItems(TestPage *self, MenuItem *items)
 {
 int i;
@@ -1933,14 +1891,12 @@ DrawText(self->text, items[i].x * 14, items[i].y * 24,
 }
 }
 }
-int GameTestTopMenu_Page(TestPage *self, int mode, int arg);
 }
 
 /* ==== game/ServiceMenu_Page.c (0x80073b00) ==== */
 #include "game/types/clJobRunner.h"
 extern "C"{
 extern void DisplayContext_Flush(void *ctx);
-extern void OperationClock_Commit(void);
 extern void ReleaseResource(int resId);
 extern void DisplayContext_Dtor(void *ctx, int flag);
 extern void PcbComm_Shutdown(void);
@@ -1951,8 +1907,6 @@ extern void Frame_SetClearColor(int, int, int, int);
 extern int isJapanese(void);
 extern unsigned int AmJvs_GetBaseStatus(void);
 extern void PreloadResource(int resId);
-extern void Backup_PublishShadowCopy_Inline(void);
-extern void *StrPcb_GetInstance(void);
 extern void StrPcb_ResetCommands_NeutralDefault(void *self);
 
 extern BackupData g_backupData;
