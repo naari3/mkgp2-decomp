@@ -77,7 +77,7 @@ void StrPcb_OutputTick(void *);
 void FrameUpdate();
 void CreditMgr_PollInsertAndPlay(int);
 unsigned char ServiceButton_Handler();
-unsigned char Sci2Card_IsIdleOrExhausted(void *);
+#include "game/Sci2Card_Status.h"
 void AcLib_DisableCoinInput();
 void GXInitTexObj(GXTexObj *, void *, unsigned short, unsigned short, int, int, int, unsigned char);
 void GXInitTexObjLOD(GXTexObj *, int, int, float, float, float, unsigned char, unsigned char, int);
