@@ -4,7 +4,7 @@ extern unsigned char Sci2Card_SendCmdReset(void *self);
 extern int g_cardCmdRetriesLeft;
 extern int g_cardPrintErrorCode;
 extern unsigned char g_cardCmdResult;
-extern unsigned char g_cardCmdBusy;
+#include "game/Sci2CardRW.h"
 
 /* 0x80092D04: start a reset command and remember whether it was sent. */
 unsigned char Sci2Card_BeginReset(void)

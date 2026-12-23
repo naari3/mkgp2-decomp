@@ -5,8 +5,7 @@ extern int g_receiptErrorSource;
 extern int g_cardPrintErrorCode;
 extern unsigned char g_cardCmdResult;
 extern int g_cardCmdStep;
-extern unsigned char g_cardCmdBusy;
-extern int g_printFontPage;
+#include "game/Sci2CardRW.h"
 
 static inline void CardPrintJob_ResetCommand(void)
 {

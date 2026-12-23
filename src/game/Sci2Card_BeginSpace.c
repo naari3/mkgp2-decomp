@@ -4,7 +4,7 @@ extern void *Sci2Card_Singleton_Get(void);
 extern int g_cardCmdRetriesLeft;
 extern int g_cardPrintErrorCode;
 extern unsigned char g_cardCmdResult;
-extern unsigned char g_cardCmdBusy;
+#include "game/Sci2CardRW.h"
 
 /* 0x80092B18: start a space command and remember whether it was sent. */
 unsigned char Sci2Card_BeginSpace(void)
