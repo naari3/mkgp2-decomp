@@ -65,3 +65,15 @@ src/game/zprobe/ZProbe.c	src/game/zprobe/ZProbe.cpp
 - include/game/BootDispatcher_private.h (12-23, lane 1): BootState's
   `unk11`, `unk16`, `unk5C` are `pad11`, `pad16`, `pad5C` (padding of
   amsys.c's AmInfo).
+- Host compiler fixes (12-23, lane 1; docs/thread_tips.md "Host compiler
+  check before a push"): small edits in files that port/patches also patch.
+  GabyouItem.cpp and GabyouItemHeld.cpp lost a duplicated
+  `ItemObject_GetGroundTypeAt_ByValue` block and got `(void *)` casts on
+  `DrawEffect_SpawnDirect` arguments; Item.c one cast on
+  `ItemHoming_FindTarget`; PCBCheck.c two casts on `GetDisplayContext`;
+  Scene3D.c and SpriteHandle.cpp C_REGION markers moved to the top (and
+  SpriteHandle.cpp's `GXWGFifo` is `#ifdef __MWERKS__`); clGame.c's
+  string tables are `char *` with `0` for null, `CharacterDataRow` has
+  `char *` names and `char **handleFiles`, and include/game/types/CourseData.h
+  has `char *` for its file-name members. Port hunks whose context sits on
+  these lines need it adjusted; some port fixes may no longer be needed.

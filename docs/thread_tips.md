@@ -7062,3 +7062,71 @@ What the first pass did:
 - A caller that read the old free function's result as a byte needs the
   member to return `unsigned char` (KartPreview::AnimHoldShell) or `int`
   (clEnemyItemDegu::GetItemType) as the caller compares it.
+
+## Host compiler check before a push (lane 1, 12-23)
+
+The PC port (mkgp2-pc) compiles this tree with clang. A change can keep
+main.dol identical and still break that build; the next upstream sync then
+has to find and fix it. Check the units you touched before you push:
+
+    python3 -I tools/host_check.py              # units changed vs origin/main (and users of changed headers)
+    python3 -I tools/host_check.py src/game/Foo.cpp --show   # clang's messages with line numbers
+    python3 -I tools/host_check.py --all        # every unit, about 10 s
+
+It needs a mkgp2-pc checkout for the port's flags and compatibility headers
+(`$MKGP2PC`, `../mkgp2-pc`, or a shallow clone it makes in build/mkgp2-pc).
+It exits 1 only for a unit that is not in tools/host_check_baseline.txt or
+has more errors than listed there. After fixing a listed unit, lower the
+baseline with `--all --update-baseline`. 12-23: 62 failing units before,
+9 after (663 / 672 accepted).
+
+What the fixes look like (all keep the objects identical):
+
+- A template or `operator new` in a header that a unit includes inside
+  `extern "C" { }`: wrap it in `extern "C++" { }` in the header. MWCC takes
+  templates under C linkage, clang does not. Never wrap the whole header:
+  its plain function declarations must keep C linkage.
+- A mixed unit (`#pragma cplusplus on/off/reset`) is one C++ file for clang.
+  The parts MWCC compiles as C need `C_REGION_BEGIN/END`
+  (include/game/types/c_region.h, `tools/c_regions.py`). Count `reset` as
+  "back to what it was before the last on/off", which `c_regions.py` gets
+  wrong when resets nest (CoinSystem.c, Scene3D.c, BananaTriple.c,
+  SpriteHandle.cpp, Tachometer.c were placed by hand).
+- Code in a C part still compiles as C++ on the host, so `void *` to a typed
+  pointer needs a cast: `(HSD_JObj *)Archive_GetRootJObj(obj)`. A function
+  passed as `void *`: `DrawEffect_SpawnDirect((void *)Fn)`. A string in a
+  `void *` table: make the table `char *` when it holds only strings and
+  nulls (clGame.c), or cast the strings when it is a record table in
+  disguise.
+- A function MWCC calls with a struct by value but defines by address
+  (docs/notes/port_abi.md): owner headers declare the MWCC form under
+  `#ifdef __MWERKS__` and the definition's own form in `#else`. A unit with
+  its own `_ByValue` wrapper keeps it; after a unit merge, delete the second
+  copy of a wrapper (only the `#else` branch).
+- Data headers (tools/data_header.py) put their block in `extern "C"`: MWCC
+  does not mangle data, clang checks that all declarations of a name agree.
+- Pointers to member functions: `PMF_CLEAR(pmf)` for `pmf = 0`
+  (include/game/types/pmf.h).
+
+Left in the baseline on 12-23, with the reason:
+
+| unit | why |
+| --- | --- |
+| Item.c, KartItem.cpp, nokonoko/NokoNoko.c, voice/RaceVoice.c | a non-void function that falls off its end (`Item_OrbitAnchorKart`, `ItemHandler_Star`, `NokoNoko_CheckHitAndKill`, `RaceVoice_OnItemUse`); a `return` changes MWCC's code, so mkgp2-pc's port/patches add it |
+| sysdolphin/baselib/debug.c | PowerPC `asm` function; the port replaces the unit (port/nogfx/os_min.c) |
+| CardCreate_Page.cpp, RivalRun.cpp, auto_ONKARTHIT_block.c (car.cpp), kartmove/KartMovement.cpp | parked units (docs/open_work.md "Do not touch without asking"); linkage of a few data names and functions, an `extern "C"` brace that only MWCC opens, three dtors declared with other types in cmd.h. Small; whoever takes the unit fixes them |
+
+Data that mkgp2-pc's own code reads by name with `extern` (port/platform):
+keep these defined at file scope with external linkage, under these names.
+A local `static` view that refers to `::name` is fine; renaming one means
+editing mkgp2-pc too (list it in docs/notes/function_renames.md).
+
+    g_SpriteHandlePool g_accelRange g_backupData g_brakeRange g_carObjects
+    g_currentSceneState g_glyphTable g_isCommHost g_namCam g_pathManager
+    g_raceEnded g_raceTimeRemaining g_steeringMaxRange
+    g_flowDispatcher g_pcbBroadcastSlot g_taPathManager g_vsPathManager
+    g_vsMyPcb g_spriteList
+
+(The last six still have their old names in mkgp2-pc: FlowDispatcher_Create_bss_806D0F80,
+PCBComm_BuildBroadcastSlot_bss_805A60C4, TaMode/VSMode_FrameUpdate_bss_*,
+lbl_806CF140, lbl_806D1500.)
