@@ -192,7 +192,7 @@ int Backup_LoadFromMemoryOrInit(void)
     g_backupData.d.volume = 0x0C;
     g_backupData.d.effectsVolume = 0x08;
     g_backupData.d.soundMode = 0x78;
-    g_backupData.d.b2F = 0x55;
+    g_backupData.d.seGain = 0x55;
     g_backupData.d.soundOption = 0x3F;
     g_backupData.d.streamVolume = 0x3F;
     g_backupData.d.steerCalib = 0x7FFF;

@@ -192,3 +192,5 @@ Offset- or number-style names left alone, and why:
 - clCGameMR: m60 -> coinBurst. ItemEffectBus: timer28 -> slipYawRate.
 - RaceContextSlot: the alias unions go; word08/word0C/index84/index90 ->
   phase/modeTimer/driverIndex/target (word9C, indexAC, payloadB4, wordB8 dropped).
+- TripleBladeRing: phase0 -> masterPhase. BackupData: b2F -> seGain.
+  clMnSetting: flag194 -> standalone.

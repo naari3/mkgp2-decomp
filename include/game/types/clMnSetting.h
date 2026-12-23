@@ -42,11 +42,11 @@ struct clMnSetting : clMnCardInfo {
     int variant;
     int pad184;
     int items[3];
-    unsigned char flag194;  /* clMnSystem skips the link and runs alone */
+    unsigned char standalone;  /* clMnSystem skips the link and runs as role 0 */
     unsigned char flag195;
     unsigned char flag196;
     unsigned char classChosen; /* the GP menu took the class from the card */
-    clMnSetting() : flag194(0), flag195(0), flag196(0), classChosen(0) {
+    clMnSetting() : standalone(0), flag195(0), flag196(0), classChosen(0) {
         DebugPrintf("clMnSetting _ct\n");
         CupRoundTable_GetInstance();
         JobRunner_GetInstance();

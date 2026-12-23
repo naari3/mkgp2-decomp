@@ -50,7 +50,7 @@ struct TripleBladeRing {
     unsigned char _padCA[0xCC - 0xCA];
     DrawEffectActor *slotA;                 /* 0xCC: child draw-effect actor A */
     DrawEffectActor *slotB;                 /* 0xD0: child draw-effect actor B */
-    float phase0;                           /* 0xD4: master phase */
+    float masterPhase;                      /* 0xD4: counts 0..90 by one a frame */
     float phaseSin;                         /* 0xD8: sin-shaped phase */
     float phases[3];                        /* 0xDC..0xE4: per-arm blade phases */
     float mtx[16];                          /* 0xE8: world matrix (4x4) */
@@ -60,7 +60,7 @@ struct TripleBladeRing {
 typedef struct TripleBladeRingFx {
     DrawEffectActor *slotA; /* +0x00 (self+0xCC) */
     DrawEffectActor *slotB; /* +0x04 */
-    float phase0;           /* +0x08 */
+    float masterPhase;           /* +0x08 */
     float phaseSin;         /* +0x0C */
     float phases[3];        /* +0x10 */
     float mtx[16];          /* +0x1C (self+0xE8) */
