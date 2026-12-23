@@ -178,19 +178,19 @@ TDrawEntryOwner::~TDrawEntryOwner() {
 
 extern "C" {
 
-void TransparentDraw_ResetEntry(TDrawEntry *self) {
-    self->handle = 0;
-    self->p04 = 0;
-    self->p08 = 0;
-    self->mode = 0xD;
-    self->p0E = 0;
-    self->r = 0x7F;
-    self->g = 0x7F;
-    self->b = 0x7F;
-    self->a = 0;
-    self->vecA = 0;
-    self->vecB = 0;
-    self->variant = 0;
+extern "C++" TDrawEntry::TDrawEntry() {
+    handle = 0;
+    p04 = 0;
+    p08 = 0;
+    mode = 0xD;
+    p0E = 0;
+    r = 0x7F;
+    g = 0x7F;
+    b = 0x7F;
+    a = 0;
+    vecA = 0;
+    vecB = 0;
+    variant = 0;
 }
 
 int TransparentDraw_SortAndDispatch(void) {

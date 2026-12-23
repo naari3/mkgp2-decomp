@@ -806,11 +806,18 @@
     "extabindex_HeartCompoundItem_Update": "@eti_80023EDC"
   },
   "src/game/TransparentDraw.cpp": {
+    "__ct__10TDrawEntryFv": "TransparentDraw_ResetEntry",
     "extab_TransparentDraw_DestroyEntry": "@etb_800080B8",
     "extab_TransparentDraw_SortAndDispatch": "@etb_800080C0",
     "extabindex_TransparentDraw_DestroyEntry": "@eti_80020F90",
     "extabindex_TransparentDraw_SortAndDispatch": "@eti_80020F9C",
-    "__dt__15TDrawEntryOwnerFv": "TransparentDraw_DestroyEntry"
+    "__dt__15TDrawEntryOwnerFv": "TransparentDraw_DestroyEntry",
+    "@18": "@etb_800080B0",
+    "@19": "@eti_80020F84",
+    "@54": "@etb_800080B8",
+    "@55": "@eti_80020F90",
+    "@149": "@etb_800080C0",
+    "@150": "@eti_80020F9C"
   },
   "src/game/clMiyoshiCardCreate.cpp": {
     "__ct__14MiyoshiDisplayFv": "DisplayContext_Init",
@@ -11652,12 +11659,14 @@
     "@55": "@eti_80020E94"
   },
   "src/game/LObjList.cpp": {
+    "__ct__8LObjListFPCcUc": "SceneModel_Init",
+    "__dt__8LObjListFv": "LObjList_Destroy",
     "@16": "@etb_80008360",
     "@17": "@eti_800212C0",
-    "@40": "@etb_80008368",
-    "@41": "@eti_800212CC",
-    "@115": "@etb_80008370",
-    "@116": "@eti_800212D8"
+    "@38": "@etb_80008368",
+    "@39": "@eti_800212CC",
+    "@113": "@etb_80008370",
+    "@114": "@eti_800212D8"
   },
   "src/game/model.c": {
     "@21": "@etb_80005ED0",

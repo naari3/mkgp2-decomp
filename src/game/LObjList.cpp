@@ -17,25 +17,21 @@ int LObjList_ApplyForCObj(LObjList* self) {
     }
     return 1;
 }
-LObjList* LObjList_Destroy(LObjList* self, short freeMemory) {
-    if (self) {
-        if (self->archive) {
-            for (int i = 0; i < 8; ++i) {
-                if (self->lights[i]) HSD_LObjRemoveAll(self->lights[i]);
-            }
-            clRom_Release(self->archive);
+extern "C++" LObjList::~LObjList() {
+    if (archive) {
+        for (int i = 0; i < 8; ++i) {
+            if (lights[i]) HSD_LObjRemoveAll(lights[i]);
         }
-        if (g_sceneLights) {
-            HSD_LObjRemoveAll(g_sceneLights);
-            g_sceneLights = 0;
-        }
-        if (freeMemory > 0) MemoryManager_TimedFree(self);
+        clRom_Release(archive);
     }
-    return self;
+    if (g_sceneLights) {
+        HSD_LObjRemoveAll(g_sceneLights);
+        g_sceneLights = 0;
+    }
 }
 }
 
-/* SceneModel_Init loads a scene archive and its lights into the list. */
+/* The constructor loads a scene archive and its lights into the list. */
 struct LObjEntry {
     void* desc;
 };
@@ -97,15 +93,14 @@ static inline void LoadSceneLights(LObjList* self, unsigned char chainLights) {
     }
 }
 
-LObjList* SceneModel_Init(LObjList* self, const char* path, unsigned char chainLights) {
+extern "C++" LObjList::LObjList(const char* path, unsigned char chainLights) {
     int i;
-    self->archive = 0;
-    for (i = 0; i < 8; ++i) self->lights[i] = 0;
-    self->archive = FileLoader_Open(path);
-    if (self->archive) {
-        self->scene = (LObjScene*)HSD_ArchiveGetPublicAddress(Archive_GetCurrent(self->archive), "scene_data");
-        LoadSceneLights(self, chainLights);
+    archive = 0;
+    for (i = 0; i < 8; ++i) lights[i] = 0;
+    archive = FileLoader_Open(path);
+    if (archive) {
+        scene = (LObjScene*)HSD_ArchiveGetPublicAddress(Archive_GetCurrent(archive), "scene_data");
+        LoadSceneLights(this, chainLights);
     }
-    return self;
 }
 }
