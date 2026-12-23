@@ -233,13 +233,13 @@ ItemShowcase::ItemShowcase(int t) {
         ShowXform *xf = Item_GetDisplayXform(id);
         model = new clCSModel(ItemRes_LookupByKey_Thunk(itemId), 1);
         model->SetScreenScale(0.0f, 1.0f);
-        clCSModel_SetScreenPos(model, 320.0f, 150.0f);
+        model->SetScreenPos(320.0f, 150.0f);
         model->SetPos(0.028f * xf->pos[0], 0.028f * xf->pos[1], 0.028f * xf->pos[2]);
         model->SetRotation(0.017453292f * xf->rot[0], 0.017453292f * xf->rot[1], 0.017453292f * xf->rot[2]);
         float s = 0.028f * xf->scale;
-        clCSModel_SetScale(model, s, s, s);
+        model->SetScale(s, s, s);
         if (itemId == 0x81) {
-            clCSModel_SetColor(model, 1.3f, 1.3f, 1.3f, alpha);
+            model->SetColor(1.3f, 1.3f, 1.3f, alpha);
         } else {
             model->SetAlpha(alpha);
         }

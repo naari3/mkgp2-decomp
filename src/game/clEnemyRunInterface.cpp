@@ -870,12 +870,12 @@ template <class V> static inline float MovementLength(const V &v)
     return squared;
 }
 
-static inline float MovementInverseLength(const CollisionVec &v)
+static inline float MovementInverseLength(const Vec3c &v)
 {
     return 1.0f / MovementLength(v);
 }
 
-static inline void ScaleTransit(CollisionVec &v, float scale)
+static inline void ScaleTransit(Vec3c &v, float scale)
 {
     v.x *= scale;
     v.y *= scale;
@@ -885,7 +885,7 @@ static inline void ScaleTransit(CollisionVec &v, float scale)
 extern "C" void KartPhysics_ApplyMovementForce(clEnemyRunInterface *self)
 {
     if (self->runChanceFrames > 0) {
-        CollisionVec delta(self->position.x, self->position.y, self->position.z);
+        Vec3c delta(self->position.x, self->position.y, self->position.z);
         delta.x -= self->previous.x;
         delta.y -= self->previous.y;
         delta.z -= self->previous.z;
@@ -903,7 +903,7 @@ extern "C" void KartPhysics_ApplyMovementForce(clEnemyRunInterface *self)
             return;
         }
     } else if (0.0f < self->runChanceRate) {
-        CollisionVec delta(self->position.x, self->position.y, self->position.z);
+        Vec3c delta(self->position.x, self->position.y, self->position.z);
         delta.x -= self->previous.x;
         delta.y -= self->previous.y;
         delta.z -= self->previous.z;
@@ -922,7 +922,7 @@ extern "C" void KartPhysics_ApplyMovementForce(clEnemyRunInterface *self)
     }
     if (self->transitTimer > 0) {
         float s = 0.0125f * (float)self->transitTimer + 1.0f;
-        CollisionVec delta(self->position.x, self->position.y, self->position.z);
+        Vec3c delta(self->position.x, self->position.y, self->position.z);
         delta.x -= self->previous.x;
         delta.y -= self->previous.y;
         delta.z -= self->previous.z;
@@ -1161,7 +1161,7 @@ static inline void ApplyYaw(PhysicsGroundMatrix &original, float yaw)
     original = rotation;
 }
 
-static inline void ScaleGroundCorner(CollisionVec &corner, float scale)
+static inline void ScaleGroundCorner(Vec3c &corner, float scale)
 {
     corner.x *= scale;
     corner.y *= scale;
@@ -1191,7 +1191,7 @@ extern "C" void KartPhysics_AlignToGround(clEnemyRunInterface *self, Vec3 *posit
         float height = 0.0f;
         PhysicsCollisionVec *src = &clEnemyRunInterface_rodata_803BDD28[corner];
         float y = src->y;
-        CollisionVec scaled(src->x, y, src->z);
+        Vec3c scaled(src->x, y, src->z);
         ScaleGroundCorner(scaled, self->scale);
         self->corners[corner].x = original.m[3][0] + (original.m[0][0] * scaled.x + scaled.y * original.m[1][0] + scaled.z * original.m[2][0]);
         self->corners[corner].y = original.m[3][1] + (original.m[0][1] * scaled.x + scaled.y * original.m[1][1] + scaled.z * original.m[2][1]);

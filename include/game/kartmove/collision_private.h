@@ -1,14 +1,7 @@
 #ifndef KART_COLLISION_PRIVATE_H
 #define KART_COLLISION_PRIVATE_H
 #include "game/kartmove/speed_private.h"
-/* Vec3 is the public storage type. These temporaries have the original
- * nontrivial lifetime, whose empty destructor is also used by terrain code. */
-struct CollisionVec {
-    float x, y, z;
-    CollisionVec() {}
-    CollisionVec(float px, float py, float pz) : x(px), y(py), z(pz) {}
-    ~CollisionVec() {}
-};
+#include "game/types/Vec3c.h"
 struct KartCollisionParams {
     unsigned char pad0[0x90];
     Vec3 probes[4];

@@ -65,7 +65,6 @@ void SpritePairOwner_dtor(void *p, int flag);
 int TaRecord_GetLastInsertedRank(void);
 void SpritePairOwner_Reset(struct SpritePairOwner *p);
 extern float g_totalRaceTime;
-void clCSModel_SetColor(void *model, float r, float g, float b, float a);
 void PreviewModel_Queue(void *model, int a);
 void clCSResultGP_Load(void);
 

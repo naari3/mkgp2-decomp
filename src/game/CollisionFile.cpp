@@ -1,4 +1,4 @@
-/* CollisionFile, 0x801F98E8..0x801F9AAC: the destructor (CollisionFile_Destroy), then
+/* CollisionFile, 0x801F98E8..0x801F9AAC: the destructor, then
  * CollisionFile_Load @ 0x801F9954, the constructor.
  * Native member initialization plus the inline type-count helper recover
  * the shared zero and indexed table walk. Remaining mismatch: the two
@@ -62,7 +62,7 @@ inline void CollisionFile::Free() {
     }
 }
 
-/* The destructor, first in .text (linked as CollisionFile_Destroy). */
+/* The destructor, first in .text. */
 extern "C++" CollisionFile::~CollisionFile() {
     Free();
 }

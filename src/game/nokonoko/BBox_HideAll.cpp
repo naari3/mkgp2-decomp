@@ -10,6 +10,7 @@
  * both recursive functions (without it they expand one level deeper). What
  * was asserted is not recoverable (docs/thread_tips.md, "Draw utility TU,
  * solved"). */
+extern "C" {
 #include "game/types/BBox.h"
 extern unsigned char Cull_SphereInFrustum(Vec3 *, float);
 extern unsigned char Cull_SphereVisible(Vec3 *, float);
@@ -51,3 +52,4 @@ void BBox_HideAll(BBox *box) {
         for (c = box->child; c; c = c->next) BBox_HideAll(c);
     }
 }
+} /* extern "C" */

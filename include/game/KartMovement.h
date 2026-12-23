@@ -35,11 +35,7 @@ typedef struct KartMoveParams {
 
 #ifdef __cplusplus
 struct KartAudioChannel;
-struct CarElem {
-    CarElem();
-    ~CarElem();
-    char pad[0xc];
-};
+#include "game/types/Vec3c.h"
 #endif
 typedef struct KartMovement {
     /* +0x000 */ void *owner;
@@ -98,7 +94,7 @@ typedef struct KartMovement {
     /* +0x250 */ float unk250;
     /* +0x254 */ unsigned char wheelFlags[4]; /* KartMovement_UpdateGroundContact: 0 when a wheel is past its suspension limit */
 #ifdef __cplusplus
-    /* +0x258 */ CarElem elems[4]; /* the only members with a destructor; they make the copy constructor memberwise */
+    /* +0x258 */ Vec3c elems[4]; /* the only members with a destructor; they make the copy constructor memberwise */
 #else
     /* +0x258 */ unsigned char elems[4][0xC];
 #endif

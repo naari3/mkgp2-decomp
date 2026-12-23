@@ -2403,7 +2403,7 @@ game/Rumble.cpp:
 	.text       start:0x80169978 end:0x80169DF0
 	.sbss       start:0x806D15B0 end:0x806D15B8
 
-game/misc3d/Backup_Region.c:
+game/misc3d/Backup_Region.cpp:
 	extab       start:0x800101D8 end:0x800101E0
 	extabindex  start:0x80025FDC end:0x80025FE8
 	.text       start:0x80169DF0 end:0x80169E34
@@ -2444,7 +2444,7 @@ game/mapeffect/Cave16ACtor.cpp:
 	.sdata      start:0x806CFA18 end:0x806CFA28
 	.sdata2     start:0x806D8A70 end:0x806D8A80
 
-game/SceneFog.c:
+game/SceneFog.cpp:
 	extab       start:0x80010364 end:0x8001038C
 	extabindex  start:0x800260A8 end:0x800260E4
 	.text       start:0x8016B0A0 end:0x8016B32C
@@ -2568,7 +2568,7 @@ game/LensFlare.cpp:
 	.sdata      start:0x806CFAB8 end:0x806CFAC8
 	.sdata2     start:0x806D8D48 end:0x806D8D90
 
-game/HomingTarget_Draw.c:
+game/HomingTarget_Draw.cpp:
 	extab       start:0x8001094C end:0x80010954
 	extabindex  start:0x80026498 end:0x800264A4
 	.text       start:0x8017218C end:0x801721B0
@@ -2702,7 +2702,7 @@ game/nokonoko/NokoNoko.cpp:
 	.sbss       start:0x806D1680 end:0x806D1690
 	.sdata2     start:0x806D9318 end:0x806D9358
 
-game/nokonoko/BBox_HideAll.c:
+game/nokonoko/BBox_HideAll.cpp:
 	extab       start:0x80011DAC end:0x80011DBC
 	extabindex  start:0x80026DD4 end:0x80026DEC
 	.text       start:0x801891C4 end:0x80189808
@@ -2724,7 +2724,7 @@ game/bbox/clPacnflower.cpp:
 	.sdata      start:0x806CFBE0 end:0x806CFBF8
 	.sdata2     start:0x806D9368 end:0x806D9388
 
-game/bitread/TaPassword.c:
+game/bitread/TaPassword.cpp:
 	extab       start:0x80011E50 end:0x80011E90
 	extabindex  start:0x80026E70 end:0x80026ED0
 	.text       start:0x8018A8D4 end:0x8018CD68
@@ -2829,7 +2829,7 @@ game/clsound/ClSound.c:
 	.sbss       start:0x806D16B0 end:0x806D16D0
 	.sdata2     start:0x806D94F0 end:0x806D9538
 
-game/clstream/ClStream.c:
+game/clstream/ClStream.cpp:
 	extab       start:0x80012314 end:0x80012354
 	extabindex  start:0x80027218 end:0x80027278
 	.text       start:0x80194184 end:0x801954F4
@@ -2896,7 +2896,7 @@ game/objview/Item_MameBlock.c:
 game/autodata/sdata2_806D96D0.c:
 	.sdata2     start:0x806D96D0 end:0x806D97D8
 
-game/kartmove/DebugOverlay_KartPhysics.c:
+game/kartmove/DebugOverlay_KartPhysics.cpp:
 	extab       start:0x800125F8 end:0x80012600
 	extabindex  start:0x800273C8 end:0x800273D4
 	.text       start:0x801998F8 end:0x801999D0
@@ -2924,7 +2924,7 @@ game/sprite/Sprite.cpp:
 	.sbss       start:0x806D16E0 end:0x806D16F0
 	.sdata2     start:0x806D97D8 end:0x806D97E8
 
-game/voice/RaceVoice.c:
+game/voice/RaceVoice.cpp:
 	extab       start:0x80012A60 end:0x80012BA8
 	extabindex  start:0x80027638 end:0x80027824
 	.text       start:0x801A1798 end:0x801B70EC

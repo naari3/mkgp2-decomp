@@ -9,10 +9,13 @@
 /* Joined 2026-12-03 from TaPassword_Read.c (the getters, first in .text) and
  * TaPassword_Build.c (one float pool). The data is defined above the getters,
  * so .rodata and .bss keep the order of the definitions. */
-const unsigned char g_taPasswordAlphabet[32] = "ztj6bkc9nh5v1sa2uwx47epymd08fgr3";
-const unsigned char g_taPasswordFieldBits[32] = {8, 8, 8, 8, 8, 4, 1, 2, 3, 1, 1, 4, 3, 4, 4, 4, 4, 1, 8, 8, 8, 3, 6, 3, 3, 2, 2, 2, 0, 0, 0, 0};
-const unsigned char g_taPasswordFieldStart[32] = {27, 82, 15, 41, 52, 90, 36, 2, 49, 23, 106, 70, 12, 107, 102, 37, 111, 35, 4, 60, 94, 24, 76, 120, 117, 115, 68, 74, 0, 0, 0, 0};
-const int g_taPasswordSwaps[6][12][2] = {
+extern "C" {
+extern const unsigned char g_taPasswordAlphabet[32] = {
+    'z', 't', 'j', '6', 'b', 'k', 'c', '9', 'n', 'h', '5', 'v', '1', 's', 'a', '2', 'u', 'w', 'x', '4', '7', 'e', 'p', 'y', 'm', 'd', '0', '8', 'f', 'g', 'r', '3'
+};
+extern const unsigned char g_taPasswordFieldBits[32] = {8, 8, 8, 8, 8, 4, 1, 2, 3, 1, 1, 4, 3, 4, 4, 4, 4, 1, 8, 8, 8, 3, 6, 3, 3, 2, 2, 2, 0, 0, 0, 0};
+extern const unsigned char g_taPasswordFieldStart[32] = {27, 82, 15, 41, 52, 90, 36, 2, 49, 23, 106, 70, 12, 107, 102, 37, 111, 35, 4, 60, 94, 24, 76, 120, 117, 115, 68, 74, 0, 0, 0, 0};
+extern const int g_taPasswordSwaps[6][12][2] = {
         {{2, 5}, {8, 6}, {18, 1}, {16, 7}, {21, 17}, {3, 14}, {-1, -1}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}},
         {{7, 1}, {16, 19}, {3, 15}, {22, 11}, {5, 18}, {2, 14}, {8, 4}, {20, 13}, {-1, -1}, {0, 0}, {0, 0}, {0, 0}},
         {{5, 1}, {11, 20}, {10, 17}, {14, 21}, {7, 16}, {2, 15}, {8, 18}, {19, 13}, {-1, -1}, {0, 0}, {0, 0}, {0, 0}},
@@ -23,8 +26,8 @@ const int g_taPasswordSwaps[6][12][2] = {
 extern unsigned char g_taPasswordBits[];
 extern unsigned char g_taPasswordText[];
 extern unsigned char g_taPasswordSavedText[];
-unsigned char g_taPasswordSaved;
 unsigned char g_taPasswordValid;
+unsigned char g_taPasswordSaved;
 
 static inline unsigned char ReadBits(int start, int n) {
     unsigned char result = 0;
@@ -125,8 +128,7 @@ void *TaPassword_GetText(void) {
     return 0;
 }
 
-extern signed long long OSGetTime(void);
-#define OSTicksToMilliseconds(ticks) ((ticks) / ((*(unsigned long *)0x800000F8 / 4) / 1000))
+#include "game/os_time.h"
 #include "game/CardEncodePrivate.h"
 #include "libc/stdint.h"
 
@@ -290,4 +292,4 @@ void TaPassword_Clear(void) {
     FillBytes(g_taPasswordBits, 0, 25);
     FillBytes(g_taPasswordText, 0, 0x1a);
 }
-
+} /* extern "C" */

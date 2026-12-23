@@ -31,6 +31,9 @@ struct ClStream {
     /* 0x06C */ unsigned int pos;
     /* 0x070 */ unsigned int fill;
     /* 0x074 */ unsigned char pad_074[0x4];
+#ifdef __cplusplus
+    void FillChunk();
+#endif
 };
 
 #endif /* GAME_TYPES_CLSTREAM_H */

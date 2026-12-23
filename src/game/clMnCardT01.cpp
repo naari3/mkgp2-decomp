@@ -105,7 +105,7 @@ clMnCardT01::~clMnCardT01() {
     if (detail) {
         delete detail;
     }
-    CoinCounter_dtor(counter, 1);
+    delete counter;
     delete[] texts;
     CreditMgr_SetActiveSlot(0);
     CreditHud_SetActiveSlot(0);

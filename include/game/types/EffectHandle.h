@@ -16,6 +16,7 @@ struct EffectHandle {
 #ifdef __cplusplus
     EffectHandle();
     ~EffectHandle();
+    void Draw();
 #endif
 };
 

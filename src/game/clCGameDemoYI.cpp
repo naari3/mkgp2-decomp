@@ -32,7 +32,6 @@ void CoinSystem_Shutdown(void);
 void CoinRows_CollectAll(void);
 const char *GetCollisionFilename(void);
 void Collision_SetGlobalData(void *data, int arg);
-void CollisionFile_Destroy(CollisionFile *c, int del);
 void CoinSystem_Init(DemoCoinSet *coins, int arg);
 }
 
@@ -97,7 +96,7 @@ clCGameDemoYI::~clCGameDemoYI() {
     SetPlayerCarObject(0);
     SetCourseScene3D(0);
     delete scene;
-    CollisionFile_Destroy(collision, 1);
+    delete collision;
     delete normal;
     delete tornado;
     delete driver;

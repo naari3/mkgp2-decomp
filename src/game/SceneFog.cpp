@@ -2,6 +2,7 @@
  * 0x8016B0A0..0x8016B32C: the scene's HSD fog object, kept in g_sceneFog
  * (apply/disable, start/end/type/colour setters, release, (re)create).
  */
+extern "C" {
 #include "game/SceneFog.h"
 
 #include "game/types/HSD_ClassInfo.h"
@@ -139,4 +140,4 @@ void SceneFog_Create(void *desc) {
         g_sceneFog = HSD_FogAlloc();
     }
 }
-
+} /* extern "C" */

@@ -87,7 +87,6 @@ void **PtrVec_At(void *list, int index);
 
 #include "game/UISeHelpers.h"
 #include "game/Debug.h"
-void CoinCounter_dtor(CoinCounter *p, int flag);
 #include "game/ContinueScene.h"
 void CourseBanner_Update(CourseBanner *b);
 float PcbSyncTable_LookupValueByState(int state);
@@ -213,7 +212,7 @@ clRsContinueTaskBT::~clRsContinueTaskBT() {
         waiter = 0;
     }
     if (counter) {
-        CoinCounter_dtor(counter, 1);
+        delete counter;
         counter = 0;
     }
 }
