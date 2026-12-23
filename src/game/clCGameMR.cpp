@@ -82,7 +82,7 @@ extern void ItemObjectManager_Render(void);
 void Object_RenderJObjEx(void *o, void *node, int mask);
 extern void Object_RenderJObjIfWithinRange(void *o);
 extern void SuikaBallObj_Render(void *o);
-extern void TransitionEffect_RenderPass(void *te, int pass);
+#include "game/TransitionEffect.h"
 extern void TransparentDraw_SortAndDispatch(void);
 extern void __assert(const char *file, int line, const char *cond);
 extern void clDrawMan_Buckets_Dispatch(void *dm);
@@ -157,7 +157,6 @@ extern Deletable *g_itemBoxManager;
 extern char __vt__9clCGameMR[];
 void DrawManager_GetOrCreate(void);
 void DMAChannelManager_Init(void);
-void TransitionEffect_GetOrCreate(void);
 void SoundChannels_ClearAll(void);
 void ItemObjectManager_Init(void);
 void CourseObjectManager_Init(void);

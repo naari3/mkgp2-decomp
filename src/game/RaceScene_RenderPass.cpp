@@ -179,7 +179,7 @@ void ItemUse_ResetAllKartUseSlots(void);
 void RaceScene_ClearPlayerSlotPointers(void);
 void ProcessSystemTick(const char *msg);
 void DMAChannelManager_Init(void);
-void TransitionEffect_GetOrCreate(void);
+#include "game/TransitionEffect.h"
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
 void *CourseData_GetOrCreate(int cup, int longRound, int reverse);

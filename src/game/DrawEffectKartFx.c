@@ -247,7 +247,7 @@ typedef struct KartFxKart { unsigned char pad00[0x238]; int enabled; unsigned ch
 
 extern void *g_screenEffect;
 
-int ShadowBillboard_SetEffectParams(void *, int, float, float, float, float);
+#include "game/TransitionEffect.h"
 
 extern void Vec3_Lerp(Vec *, Vec, Vec, float);
 
