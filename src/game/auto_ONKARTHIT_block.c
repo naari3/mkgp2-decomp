@@ -4117,7 +4117,7 @@ extern "C" int ItemEffect_SelectAndDispatch(ItemEffectTable *self, int itemId, v
     }
     return ItemEffect_GenericHandler(self, sel, itemObj, arg4);
 }
-#pragma cplusplus off
+//OFF
 C_REGION_BEGIN
 
 int ItemEffect_GenericHandler(ItemEffectTable *self, int itemId, void *itemObj, int arg4) { /* 0x800501B0 size:0x140 */
@@ -4947,9 +4947,8 @@ void ItemEffect_Trap(ItemStateBlock *self, int idx, void *arg) { /* 0x80051834 s
         ((void (*)(void *, float *, int, float, float))ItemEffectDamp_TryArm)(self->guard, v, sTrapItems[idx].mode, mv->yaw, scale);
     }
     {
-        typedef struct { int a, b; } TrapPair;
         self->owner->driver->itemBus->slipYawRate = scale;
-        *(TrapPair *)&self->activeId = *(const TrapPair *)&sTrapItems[idx].valC;
+        *(IdFlagPair *)&self->activeId = *(const IdFlagPair *)&sTrapItems[idx].valC;
     }
 }
 
@@ -5005,8 +5004,7 @@ void ItemEffect_Projectile(ItemStateBlock *self, int idx, void *arg) { /* 0x8005
     Proj_scale(&d.x, sProjectileItems[idx].scaleA);
     ItemEffectImpact_TryArm(self->guard, &d.x, self->owner->movement->orientation[0], sProjectileItems[idx].mode8);
     {
-        typedef struct { int a, b; } ProjPair;
-        *(ProjPair *)&self->activeId = *(const ProjPair *)&sProjectileItems[idx].valC;
+        *(IdFlagPair *)&self->activeId = *(const IdFlagPair *)&sProjectileItems[idx].valC;
     }
 }
 
@@ -5075,7 +5073,7 @@ void CarObject_GetWallPoint(Vec3 *out, KartMovement *car) { /* 0x80051DD0 size:0
  * of the outer loop reaches the bitset calls as int so no shared (unsigned long)i temp
  * is coalesced with it, and &bs is written at each use instead of a pointer local. */
 C_REGION_END
-#pragma cplusplus on
+//ON
 void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self) {
     CollProbe objA;
     CollProbe objB;
