@@ -553,7 +553,7 @@ config.libs = [
             # the postprocess hook runs.
             Object(Matching, "game/FlowDispatcher.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-lang=c++", "-sym on"]),
             Object(Matching, "game/CardTaskManager_RenderOverlay.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/RaceContext.cpp", extra_cflags=["-use_lmw_stmw on"]),
+            Object(Matching, "game/RaceContext.cpp", extab_padding=b"", extra_cflags=["-use_lmw_stmw on"]),
             Object(Matching, "game/Items.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/CardData_InitDefaults.c"),
             Object(Matching, "game/STLContainer.cpp", extab_padding=b"\x02\x55", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"]),

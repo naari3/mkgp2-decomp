@@ -1,4 +1,10 @@
 {
+  "src/game/RaceContext.cpp": {
+    "__ct__16RaceContextArrayFv": "RaceContextArray_Init",
+    "__dt__16RaceContextArrayFv": "RaceContextArray_Dtor",
+    "__ct__15RaceContextSlotFv": "RaceContextSlot_Init",
+    "__dt__15RaceContextSlotFv": "RaceContextSlot_Dtor"
+  },
   "src/game/MnPromptPair.cpp": {
     "__ct__12MnPromptPairFi": "MnPromptPair_ctor",
     "__dt__12MnPromptPairFv": "MnPromptPair_dtor",

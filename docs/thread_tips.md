@@ -5697,6 +5697,21 @@ the C++ conversion first.
   `x[i + 1].field` next to `x[i].other`, or a constructor argument stored
   through a cast into the first array element.
 
+- 12-23, more done: SpriteAnimHandle destructor (SpriteAnimParamBlock.cpp;
+  its users still call SpriteAnimHandle_Destroy(x, 1) and can become
+  `delete x` with the `__dt__16SpriteAnimHandleFv` key), TextRow constructor
+  (clCpop.cpp; the vector member constructs itself, no stores for it),
+  RaceContextArray (RaceContext.cpp): an empty destructor and a constructor
+  that only resets give the `__destroy_arr` / `__construct_array` calls once
+  the slot type declares its own constructor and destructor. The array class
+  is in its own header because clGame.c first includes the slot header in
+  its C region, where the `#ifdef __cplusplus` part is skipped and the
+  include guard then hides it for the C++ part.
+- Not done, with reasons: ResCtrl_Init (SpriteHandle.cpp is built `-lang=c`),
+  DigitListBase_ctor and the other RaceDigitList functions (MSL list code
+  written against stand-in node types), KartPreview_ctor and
+  clModelMgr_Delete (stand-in class names that differ from the key's class).
+
 ## A hand copy of a function inside its caller: count the statements (12-23)
 
 - extlib.cpp: GXChannel's constructor carried a 60-line `BindInline` copy of
