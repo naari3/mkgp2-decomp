@@ -220,6 +220,35 @@ def check(unit, obj, lo, hi, name2addr, rd, renames):
     for n, v, shndx, info, z in sorted(o.symsz, key=lambda x: x[1]):
         if shndx == sd and info >> 4 == 2 and v == wskip and '$localstatic' in n: wskip = v + z
     pool = pool[wskip:]
+    # literals that only weak copies of header inlines read (ChoicePanelInline.h:
+    # the kept copy is the ChoicePanel unit's): mwld drops the copy, and the
+    # literal, read by nothing then, goes with it, closing the pool
+    ren0 = {k: v.split(':')[-1] for k, v in renames.items() if isinstance(v, str)}
+    tnames = set(n for n, v, shndx, info, z in t.symsz if (info & 0xF) == 2)
+    weakf = set(n for n, v, shndx, info, z in o.symsz if (info & 0xF) == 2 and info >> 4 == 2)
+    readers = collections.defaultdict(set)
+    for ti, nm in enumerate(o.names):
+        if nm != '.text': continue
+        fns = [(v, z, n) for n, v, shndx, info, z in o.symsz if shndx == ti and (info & 0xF) == 2 and z]
+        for r in o.sh:
+            if r[1] == 4 and r[7] == ti:
+                for k in range(r[5] // 12):
+                    off, ri, add = struct.unpack('>IIi', o.d[r[4] + k * 12:r[4] + k * 12 + 12])
+                    n, v, shndx, _ = o.syms[ri >> 8]
+                    if shndx != sd: continue
+                    f = [fn for fv, fz, fn in fns if fv <= off < fv + fz]
+                    readers[v + add].add(f[0] if f else None)
+    for sec in ('.sdata', '.data', '.rodata', '.sdata2'):
+        if o.index(sec) < 0: continue
+        for off, info, add in o.relocs(sec):
+            if o.syms[info >> 8][2] == sd: readers[o.syms[info >> 8][1] + add].add(None)
+    cuts = []
+    for n, v, shndx, info, z in sorted(o.symsz, key=lambda x: x[1]):
+        rs = readers.get(v)
+        if shndx == sd and z and v >= wskip and rs and all(f is not None and f in weakf and ren0.get(f, f) not in tnames for f in rs):
+            cuts.append((v - wskip, (z + 3) & ~3))
+    shift = lambda v: v - sum(cz for cv, cz in cuts if cv < v - wskip)
+    for cv, cz in reversed(cuts): pool = pool[:cv] + pool[cv + cz:]
     if len(pool) > hi - lo: return 'compiled pool is longer than the run (%#x > %#x)' % (len(pool), hi - lo)
     if pool != rd(lo, len(pool)): return 'pool bytes differ (order of literals)'
     if len(pool) < hi - lo:
@@ -238,7 +267,8 @@ def check(unit, obj, lo, hi, name2addr, rd, renames):
     # and it places each named literal by itself: padding inside the pool (a
     # double after an odd number of floats) is closed (TaMode_FrameUpdate.cpp
     # and clSpriteViewer.cpp lost 4 bytes that way)
-    ext = sorted((v, z) for n, v, shndx, info, z in o.symsz if shndx == sd and z and v >= wskip)
+    cutv = set(cv + wskip for cv, cz in cuts)
+    ext = sorted((shift(v), z) for n, v, shndx, info, z in o.symsz if shndx == sd and z and v >= wskip and v not in cutv)
     for (v, z), (v2, z2) in zip(ext, ext[1:]):
         if ((v + z + 3) & ~3) < v2 and not os.environ.get('OWN_POOL_PADOK'): return 'padding inside the pool at +%#x (mwld closes it unless the rename entry has "#preserve_comment": "1"; rerun with OWN_POOL_PADOK=1 and add that key)' % (v + z)
     # read by code, or by data: the RTTI type name (`"clFlow"`) can open the
@@ -281,8 +311,8 @@ def check(unit, obj, lo, hi, name2addr, rd, renames):
         for off, (ty, (n, v, shndx, _), add) in ors.items():
             tn, tadd = trs[off][1][0], trs[off][2]
             if shndx == sd:
-                if tn not in name2addr or name2addr[tn] + tadd != lo + v + add - wskip:
-                    return 'literal at %s+%#x reads %#x, target %s' % (fn, off, lo + v + add - wskip, tn)
+                if tn not in name2addr or name2addr[tn] + tadd != lo + shift(v + add) - wskip:
+                    return 'literal at %s+%#x reads %#x, target %s' % (fn, off, lo + shift(v + add) - wskip, tn)
             elif tn in name2addr and lo <= name2addr[tn] < hi:
                 return '%s+%#x still reads %s through a symbol' % (fn, off, tn)
     return pad8

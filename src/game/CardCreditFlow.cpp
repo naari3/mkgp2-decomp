@@ -1,4 +1,5 @@
 #include "game/CardCreditFlowPrivate.h"
+#include "game/ChoicePanelInline.h"
 #include "game/shared_param_table.h"
 #include "game/popup_tables.h"
 /* The head of .rodata: the tables of those shared headers (nothing here reads
@@ -23,7 +24,7 @@ clMnCardRenew::clMnCardRenew(int mode_,int id) : clMnCardT0Interface(id) {
 clMnCardRenew::~clMnCardRenew() {
     CreditMgr_SetActiveSlot(0); CreditHud_SetActiveSlot(0); CoinCounter_dtor(prompt,1);
     if(text) FlowPanel_Destroy(text,1);
-    if(choice) ChoicePanel_dtor(choice,1);
+    if(choice) delete choice;
     if(mark) SpritePairOwner_dtor(mark,1);
 }
 

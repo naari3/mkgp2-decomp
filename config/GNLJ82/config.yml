@@ -39,7 +39,6 @@ force_active:
 - WarpZoneVector_rodata_80328518  # src/game/autodata/rodata_803284F8.c
 - lbl_803F1048  # src/game/autodata/rodata_803F1048.c
 - lbl_803F105C  # src/game/autodata/rodata_803F1048.c
-- lbl_803EF4B4  # src/game/autodata/rodata_803EF4B4.c (CardCreditFlow.cpp pool tail)
 - lbl_80332650  # src/game/SpriteHandle.cpp (debug texts)
 - lbl_80332668  # src/game/SpriteHandle.cpp (debug texts)
 
