@@ -10,12 +10,14 @@
  * #pragma exceptions on / reset.
  */
 
+#include "game/types/SuikaBallObj.h"
+
 extern "C" {
 extern int Object_RenderJObjTree(void *jobj, int flag);
 
 #pragma exceptions on
-int SuikaBallObj_Render(void **self) {
-    void *jobj = *self;
+int SuikaBallObj::Render() {
+    void *jobj = obj;
     if (jobj != 0) {
         return Object_RenderJObjTree(jobj, 7);
     }
@@ -164,34 +166,26 @@ collision_done:
 }
 #pragma pop
 
-extern void Object_DtorWithGXSync(void *obj, int flag);
-#include "game/MemoryManager_Alloc.h"
-
-void *SuikaBallObj_Dtor(void **self, short flag)
-{
-    if (self != 0) {
-        if (*self != 0) {
-            Object_DtorWithGXSync(*self, 1);
-        }
-        *self = 0;
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
-
 } /* extern "C" */
-/* The constructor (0x80124984, linked as SuikaBallObj_Init) loads the suika
- * ball model and sizes it from its bounding box. The bounds are copied as words like the target. */
 #include "game/types/size_t.h"
 void *operator new(size_t size);
+void operator delete(void *p);
 #include "game/types/Vec3.h"
 struct W3 { int a, b, c; };
 #include "game/types/clNormal3D.h"
-extern "C" {
 
-#include "game/types/SuikaBallObj.h"
+/* The destructor (0x8012491C) frees the model. */
+SuikaBallObj::~SuikaBallObj()
+{
+    if (obj != 0) {
+        delete obj;
+    }
+    obj = 0;
+}
+
+/* The constructor (0x80124984) loads the suika ball model and sizes it from
+ * its bounding box. The bounds are copied as words like the target. */
+extern "C" {
 
 extern void *Archive_GetRootJObj(void *obj);
 extern unsigned char JObjTree_GetBounds(void *jobj, Vec3 *min, Vec3 *max);
