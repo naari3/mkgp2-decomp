@@ -588,6 +588,17 @@ clCarObject_CancelItem	@12@CancelItem__11clCarObjectFv
 KartItem_ApplyImpactReflectAndDampVelocity	Respond__11clCarObjectFPfPfPf (now a member, car.cpp)
 KartItem_OnKartHit	Collide__11clCarObjectFP10KartDriver (now a member, car.cpp)
 clCarObject_Collide	@12@Collide__11clCarObjectFP10KartDriver
+WarpAutoRun_Init	__ct__11WarpAutoRunFb
+Free_IfOwnedShort	__dt__11WarpAutoRunFv
+InputCmd_Init	__ct__8InputCmdFi
+KartMovement_Dtor	__dt__12KartMovementFv
+clItemBoxResponder_Ctor	__ct__18clItemBoxResponderFPf
+clHitReaction_Init	__ct__13clHitReactionFv
+EffectSteering_Ctor	__ct__14EffectSteeringFP11clCarObjectUc
+KartItemSubObject_Dtor	__dt__12C7ItemOwnersFv
+KartItemSubObject_Ctor	__ct__12C7ItemOwnersFPv
+EffectSpeed_Init	__ct__14SpeedInitOwnerFPv
+EffectSpeed_Dtor	__dt__14SpeedInitOwnerFv
 ```
 
 ## Kept as they are (12-23)
