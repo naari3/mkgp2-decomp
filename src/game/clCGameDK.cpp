@@ -1,4 +1,5 @@
 
+#include "game/SceneFog.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/clsound/ClSound.h"
@@ -97,7 +98,6 @@ void clDrawMan_Buckets_Reset(void *dm);
 void clDrawMan_EndFrame_NoOp(void *dm);
 void clDrawMan_SetMaxClipZ(void *dm, float z);
 void clItemBoxManager_Draw(void *m);
-void SceneFog_Apply(void);
 void HudManager_DrawMasked(void *hud, unsigned int mask);
 void HudManager_DrawAll(void *hud);
 extern VObj *g_screenEffect;

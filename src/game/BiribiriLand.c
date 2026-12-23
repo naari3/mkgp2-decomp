@@ -31,7 +31,6 @@ void TransparentDraw_SortAndDispatch(void);
 void clDrawMan_Buckets_Dispatch(void *dm);
 void clDrawMan_Buckets_Reset(void *dm);
 void clDrawMan_EndFrame_NoOp(void *dm);
-void SceneFog_Apply(void);
 void HudManager_DrawMasked(void *hud, unsigned int mask);
 void HudManager_DrawAll(void *hud);
 void HSD_StateInvalidate(int mask);
@@ -74,6 +73,7 @@ extern const BiribiriObstacleDesc g_biribiriObstacles[9] = {
 
 C_REGION_END
 #pragma cplusplus on
+#include "game/SceneFog.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/clsound/ClSound.h"

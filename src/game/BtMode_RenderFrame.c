@@ -7,6 +7,7 @@ C_REGION_BEGIN
  * effects and the HUD layers, then flushes the HUD and GX state. */
 C_REGION_END
 #pragma cplusplus on
+#include "game/SceneFog.h"
 
 #include "game/types/SceneCamera.h"
 #include "game/KartItem.h"
@@ -43,7 +44,6 @@ extern void *g_screenEffect;
 void clDrawMan_Buckets_Reset(void *mgr);
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(SceneCamera *cam);
-void SceneFog_Apply(void);
 #include "game/clGame.h"
 #include "game/auto_ONKARTHIT_block.h"
 void clCamera_DebugDraw(SceneCamera *cam);
