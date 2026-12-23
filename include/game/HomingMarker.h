@@ -12,7 +12,6 @@ struct Vec3;
 extern "C" {
 #endif
 
-void HomingTargetRef_Draw(struct SharedRef *self);
 
 void __dt__12HomingMarkerFv(void *self, int flags);
 
