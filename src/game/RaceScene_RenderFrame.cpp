@@ -34,7 +34,7 @@ extern int g_vsMyPcb;
 extern int g_cupId;
 extern int g_totalLaps;
 extern int g_currentLap;
-extern void *g_drawManager;
+#include "game/types/clDrawManager.h"
 extern void *g_itemBoxManager;
 extern void *g_screenEffect;
 

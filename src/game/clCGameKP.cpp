@@ -58,7 +58,7 @@ extern float g_koopaFlameOuterAlpha;
 extern float g_koopaFlameInnerScale;
 extern float g_koopaFlameInnerAlpha;
 extern CoinVObj *g_screenEffect;
-extern CoinVObj *g_drawManager;
+#include "game/types/clDrawManager.h"
 extern const float lbl_806D7140;
 extern const float lbl_806D7150;
 extern void HSD_StateInvalidate(int);

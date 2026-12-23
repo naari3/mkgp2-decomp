@@ -94,7 +94,7 @@ void clItemBoxManager_Draw(void *m);
 void HudManager_DrawMasked(void *hud, unsigned int mask);
 void HudManager_DrawAll(void *hud);
 extern VObj *g_screenEffect;
-extern VObj *g_drawManager;
+#include "game/types/clDrawManager.h"
 extern VObj *g_itemBoxManager;
 extern void Vec3c_Dtor();
 #include "game/ClRomTable_PurgeAll.h"

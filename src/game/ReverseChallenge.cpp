@@ -33,7 +33,7 @@ extern void HudManager_dtor(void *, int);
 #include "game/clGame.h"
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 extern unsigned int g_screenEffect;
-extern unsigned int g_drawManager;
+#include "game/types/clDrawManager.h"
 extern unsigned int g_itemBoxManager;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
@@ -552,7 +552,7 @@ void clCGameWC::Draw()
 {
     if (x40) {
         if (scene->Ready() == 1) {
-            clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(*(void **)&g_drawManager));
+            clDrawMan_Buckets_Reset(SINGLETON_INSTANCE(g_drawManager));
             TransparentDraw_SortAndDispatch();
             CObj_DebugVizPathFlush(scene);
             SceneFog_Apply();
@@ -564,8 +564,8 @@ void clCGameWC::Draw()
             BananaField_Render(banana);
             HudManager_DrawMasked(hud, g_hudPartMask6);
             DrawEffect_TickAndCull();
-            clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(*(void **)&g_drawManager));
-            clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(*(void **)&g_drawManager));
+            clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
+            clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
             CourseEnvironment_RenderSubsystemPass4_Timed(environment);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(*(void **)&g_screenEffect), 2);
             TransitionEffect_RenderPass(SINGLETON_INSTANCE(*(void **)&g_screenEffect), 4);
@@ -610,6 +610,6 @@ clCGameWC::~clCGameWC()
         g_screenEffect = 0;
         SetResourceLoadingFlag(0);
         clRom_PurgeAll();
-        delete (RCVirtual *)g_drawManager;
+        delete g_drawManager;
         g_drawManager = 0;
 }

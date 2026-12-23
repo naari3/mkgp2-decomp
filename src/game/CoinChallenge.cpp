@@ -49,7 +49,7 @@ typedef clInputInterface InputPlayer;
 #include "game/types/HUD.h"
 
 extern "C" {
-extern VObj *g_drawManager;
+#include "game/types/clDrawManager.h"
 extern VObj *g_itemBoxManager;
 extern VObj *g_screenEffect;
 extern unsigned char g_raceEnded, g_lakituStartAnimDone, g_autoAccelerate;

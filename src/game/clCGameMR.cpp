@@ -89,7 +89,7 @@ extern void __assert(const char *file, int line, const char *cond);
 extern void HudManager_DrawMasked(void *hud, unsigned int flags);
 extern void HudManager_DrawAll(void *hud);
 extern Deletable *g_screenEffect;
-extern Deletable *g_drawManager;
+#include "game/types/clDrawManager.h"
 extern const Vec3 g_suikaBallFenceEdges[4][2];
 extern void CObj_GetInterest(void *cobj, Vec3 *v);
 extern void CObj_GetEyePosition(void *cobj, Vec3 *v);

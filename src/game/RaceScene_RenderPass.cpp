@@ -282,7 +282,7 @@ void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
 #include "game/CoinSystem.h"
 
-extern void *g_drawManager;
+#include "game/types/clDrawManager.h"
 
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"

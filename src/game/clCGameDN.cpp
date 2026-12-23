@@ -197,7 +197,7 @@ extern "C" {
 extern void *g_raceCamera;
 extern VObj *g_itemBoxManager;
 extern VObj *g_screenEffect;
-extern VObj *g_drawManager;
+#include "game/types/clDrawManager.h"
 void WeatherSystem_Dtor(VObj *w, int del);
 void SetPlayerCarObject(void *car);
 void VfxSlotMgr_Shutdown(void);
@@ -883,7 +883,6 @@ struct TransitionEffect;
 struct ItemBoxManager;
 
 extern "C" {
-extern VObj *g_drawManager;
 extern VObj *g_screenEffect;
 extern VObj *g_itemBoxManager;
 #include "game/TransparentDraw.h"
@@ -896,7 +895,7 @@ void HudManager_DrawAll(void *p);
 void HSD_StateInvalidate(int state);
 }
 
-static inline VObj *GetDrawMan() {
+static inline clDrawManager *GetDrawMan() {
     return SINGLETON_INSTANCE(g_drawManager);
 }
 
