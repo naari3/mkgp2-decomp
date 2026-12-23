@@ -5680,6 +5680,34 @@ the C++ conversion first.
   the real `X` lost, before anything else. `explicit inline` on Bind also
   matched the constructor but then Bind itself is not emitted.
 
+## MathLib: a deferred file written leaves first; hand copies gone (12-23)
+
+- Sign: the unit had no `-inline deferred`, its .text order is users first
+  (Mtx44_FromEulerXYZTrans, Matrix4_PreMultiply*) and leaf operations last
+  (Matrix4_Multiply, Matrix4_Identity, Matrix4_Copy, Vec3_*, Rand_*), and
+  every user carried a hand copy of a leaf (`Matrix4_IdentityInline`,
+  `Matrix4_MultiplyInline_Translation / _RotZ / _RotXY`, `Mtx44_Identity`,
+  `Mtx44_Mul`, `Mtx44IdentityLocal`, `Matrix4_CopyInline` ...).
+- Test, three steps, each compared: (1) add `-inline deferred` in
+  configure.py: all 55 bodies still match, only the order is reversed;
+  (2) `tools/reverse_unit.py` puts the emitted functions in reverse order:
+  main.dol identical; (3) replace a copy by a call to the real function.
+  The four PreMultiply functions became `Matrix4 m; Matrix4_Identity(m);
+  set four cells; Matrix4_Multiply(destination, source, m);` and match: the
+  `product` matrix and the copy loop they carried are Matrix4_Multiply's
+  own `result` and tail.
+- Matrix4_Identity is written on `Matrix4` (2-D) now; same code.
+- Still copies, the real function does not match in their place:
+  `Mtx44MulLocal` in Mtx44_FromEulerXYZTrans (unrolled copy-out, 568 words
+  off with Matrix4_Multiply), `Mtx44_CopyInline` in Mtx44_GetZAxisScale
+  (208 off with Matrix4_Copy), `Mtx44_Xform` (7 users, by-value vector;
+  Mtx44_TransformVec3 gives shorter code), Vec3_NormalizeInline (the real
+  one is in another unit).
+- Where to look next: units without `deferred` that have `*_Inline`,
+  `*Local` or `*_inl` copies beside the real function (Backup.cpp,
+  auto_ONKARTHIT_block.c's `_inl`), and any unit whose leaf functions sit
+  at the end of its .text.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,

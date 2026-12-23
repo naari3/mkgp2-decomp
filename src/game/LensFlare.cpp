@@ -39,7 +39,6 @@ extern GXRenderModeObj HSD_VIData;
 void __assert(char *, int, char *);
 void DebugPrintf(const char *, ...);
 void Object_DtorWithGXSync(void *, int);
-void __dt__6ZProbeFv(void *, int);
 void MemoryManager_TimedFree(void *);
 void *Archive_GetRootJObj(void *);
 HSD_DObj *HSD_JObjGetDObj(void *);
@@ -101,7 +100,7 @@ clLensFlare::clLensFlare(const char *res, float x, float y, float z, float scale
     edgeNeg.x = 0.0f;
     edgeNeg.y = 0.0f;
     edgeNeg.z = 0.0f;
-    state.visible = 0;
+    probe.active = 0;
     pos.x = x;
     pos.y = y;
     pos.z = z;
@@ -144,7 +143,7 @@ clLensFlare::clLensFlare(const char *res, HSD_JObj *at, float scale, float sprea
     edgeNeg.x = 0.0f;
     edgeNeg.y = 0.0f;
     edgeNeg.z = 0.0f;
-    state.visible = 0;
+    probe.active = 0;
     this->scale = scale;
     this->spread = spread;
     if (at) {
@@ -197,12 +196,12 @@ void clLensFlare::Update() {
     int a;
 
     if (model == 0) {
-        state.visible = 0;
+        probe.active = 0;
         return;
     }
     scene = GetCourseScene3D();
     if (scene == 0) {
-        state.visible = 0;
+        probe.active = 0;
         return;
     }
     view = CObj_GetViewMatrix_Cached(scene);
@@ -210,7 +209,7 @@ void clLensFlare::Update() {
     pp = CObj_GetLineBufferPtr(scene);
     PSMTXMultVec(view, &pos, &v);
     if (v.z > 0.0f) {
-        state.visible = 0;
+        probe.active = 0;
         alpha -= 0x20;
         a = alpha;
         alpha = a < 0 ? 0 : (a > 0xFF ? 0xFF : a);
@@ -228,7 +227,7 @@ void clLensFlare::Update() {
     PSMTXMultVec(proj, &edgeNeg, &edgeNeg);
     Vec3_Subtract(&edgeNeg, &edge, &edgeNeg);
     Object_SetJObjRotationZ(model, 4.712389f + (float)atan2(v.y, v.x));
-    if (state.frame < 0xFFFD34) {
+    if (probe.z < 0xFFFD34) {
         alpha -= 0x20;
     } else {
         alpha += 0x20;
@@ -236,20 +235,20 @@ void clLensFlare::Update() {
     a = alpha;
     alpha = a < 0 ? 0 : (a > 0xFF ? 0xFF : a);
     if (v.x < halfW || v.x > -halfW || v.y > halfH || v.y < -halfH) {
-        state.visible = 0;
+        probe.active = 0;
     } else {
         float d;
         d = (v.x - halfW) / (2.0f * halfW);
         if (d < 0.0f) {
             d = -d;
         }
-        state.x = 640.0f * d;
+        probe.x = 640.0f * d;
         d = (v.y - halfH) / (2.0f * halfH);
         if (d < 0.0f) {
             d = -d;
         }
-        state.y = 480.0f * d;
-        state.visible = 1;
+        probe.y = 480.0f * d;
+        probe.active = 1;
     }
 }
 

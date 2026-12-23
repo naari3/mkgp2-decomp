@@ -1010,6 +1010,7 @@ game/clGameMain.cpp:
 	.data       start:0x8040E780 end:0x8040E7D0
 	.bss        start:0x805D2AE0 end:0x805D2B10
 	.sdata      start:0x806CF168 end:0x806CF188
+	.sbss       start:0x806D1358 end:0x806D1360
 
 game/RaceScene_RenderPass.cpp:
 	extab       start:0x8000981C end:0x80009A60
@@ -1211,6 +1212,8 @@ game/DrawEffectPool.cpp:
 	extabindex  start:0x80022934 end:0x800229A0
 	.text       start:0x800AF4F8 end:0x800AFDB4
 	.data       start:0x80419FB8 end:0x8041A000
+	.bss        start:0x805DF468 end:0x80618C68
+	.sbss       start:0x806D14A8 end:0x806D14B0
 	.sdata2     start:0x806D4FD8 end:0x806D4FF8
 
 game/VfxSlot.c:
@@ -2456,6 +2459,7 @@ game/mapeffect/WeatherSystem.c:
 	.text       start:0x8016B32C end:0x8016C850
 	.data       start:0x80491098 end:0x80491100
 	.sdata      start:0x806CFA28 end:0x806CFA30
+	.sbss       start:0x806D15C0 end:0x806D15C8
 	.sdata2     start:0x806D8A80 end:0x806D8B00
 
 game/autodata/sdata2_806D8B00.c:
@@ -2784,7 +2788,7 @@ game/objview/clRBShootingStar.cpp:
 	.sdata      start:0x806CFC40 end:0x806CFC58
 	.sdata2     start:0x806D9440 end:0x806D9488
 
-game/zprobe/ZProbe.c:
+game/zprobe/ZProbe.cpp:
 	extab       start:0x80012044 end:0x80012054
 	extabindex  start:0x80026FE4 end:0x80026FFC
 	.text       start:0x8018F088 end:0x8018F1B0
@@ -3780,6 +3784,7 @@ game/FlashFx.cpp:
 	extabindex  start:0x8002A224 end:0x8002A26C
 	.text       start:0x80219FF4 end:0x8021A430
 	.rodata     start:0x803C4E50 end:0x803C4E60
+	.sbss       start:0x806D1A60 end:0x806D1A68
 	.sdata2     start:0x806DAF60 end:0x806DAF78
 
 game/clCSOrgKartModel.cpp:

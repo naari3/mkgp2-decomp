@@ -31,7 +31,7 @@ extern void clStream_fade(int, int);
 
 extern unsigned int g_cupId;
 unsigned char g_weatherSystemInitialized = 1;
-extern WeatherSystem *g_weatherSystem;
+WeatherSystem *g_weatherSystem;
 /* the two BGM streams of each cup */
 static const int kBgmIdList_Cup1[2] = { BGM_STG1, BGM_STG1_S };
 static const int kBgmIdList_Cup2[2] = { BGM_STG2, BGM_STG2_S };

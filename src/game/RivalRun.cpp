@@ -1,4 +1,5 @@
 #include "game/types/VObj.h"
+#include "game/HudManager.h"
 #include "game/types/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
 extern VObj *g_itemBoxManager;
@@ -659,7 +660,6 @@ extern void TransitionEffect_RenderPass(void *, int);
 #include "game/clDrawManager.h"
 extern void clItemBoxManager_Draw(void *);
 extern void HudManager_DrawMasked(void *, unsigned int);
-extern void HudManager_DrawAll(void *);
 extern void HSD_StateInvalidate(int);
 
 /* --- extern decls: sda21-referenced data --- */
@@ -698,7 +698,7 @@ void clCGameRB::Draw() {
             scene->Render();
         }
         HudManager_DrawMasked(hud, g_hudPartMask16);
-        HudManager_DrawAll(hud);
+        ((HudManager *)hud)->DrawAll();
         TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
         HSD_StateInvalidate(0x7F);
     }

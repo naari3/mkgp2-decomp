@@ -1,4 +1,5 @@
 #include "game/DemoVfx.h"
+#include "game/HudManager.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/GameIds.h"
 #include "game/miyazakishare/DListUtil.h"
@@ -63,7 +64,6 @@ extern const float lbl_806D7140;
 extern const float lbl_806D7150;
 extern void HSD_StateInvalidate(int);
 extern void HudManager_DrawMasked(void *, unsigned int);
-extern void HudManager_DrawAll(void *);
 extern void CObj_GetInterest(void *, void *);
 extern void CObj_ApplyViewport(void *, void *);
 extern void CObj_LoadIntoGX(void *, void *);
@@ -1896,7 +1896,7 @@ void clCGameKP::Draw() { /* 0x8012C2CC size:0x26C */
         }
     }
     HudManager_DrawMasked(hud, g_hudPartMask16);
-    HudManager_DrawAll(hud);
+    ((HudManager *)hud)->DrawAll();
     TransitionEffect_RenderPass(SINGLETON_INSTANCE(g_screenEffect), 1);
     HSD_StateInvalidate(0x7F);
 }

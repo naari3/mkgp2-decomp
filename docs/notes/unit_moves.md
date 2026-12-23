@@ -53,6 +53,7 @@ src/game/ItemAliasSprite.c	src/game/ItemAliasSprite.cpp
 src/game/KartPreviewObj.c	src/game/KartPreviewObj.cpp
 src/game/StrPcbDevice.c	src/game/StrPcbDevice.cpp
 src/game/KartItem.c	src/game/KartItem.cpp
+src/game/zprobe/ZProbe.c	src/game/zprobe/ZProbe.cpp
 ```
 
 ## Edits to files that have a mkgp2-pc patch (not moves)
