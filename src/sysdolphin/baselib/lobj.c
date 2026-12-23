@@ -829,33 +829,6 @@ s32 HSD_Index2LightID(u32 index)
     }
 }
 
-static inline void PrivateHSD_LObjUnrefThis(HSD_LObj* lobj)
-{
-    if (lobj != NULL && ref_DEC(lobj)) {
-        hsdDelete(lobj);
-    }
-}
-
-static inline void PrivateHSD_LObjDeleteCurrent(HSD_LObj* lobj)
-{
-    if (lobj != NULL) {
-        HSD_SList** p;
-        for (p = &current_lights; *p != NULL; p = &(*p)->next) {
-            if ((*p)->data == lobj) {
-                int i;
-                for (i = 0; i < MAX_GXLIGHT; i++) {
-                    if (lobj == active_lights[i]) {
-                        active_lights[i] = NULL;
-                    }
-                }
-                *p = HSD_SListRemove(*p);
-                PrivateHSD_LObjUnrefThis(lobj);
-                return;
-            }
-        }
-    }
-}
-
 void HSD_LObjRemoveAll(HSD_LObj* lobj)
 {
     HSD_LObj* next;
@@ -864,8 +837,8 @@ void HSD_LObjRemoveAll(HSD_LObj* lobj)
     cur = lobj;
     while (cur != NULL) {
         next = cur->next;
-        PrivateHSD_LObjDeleteCurrent(cur);
-        PrivateHSD_LObjUnrefThis(cur);
+        HSD_LObjDeleteCurrent(cur);
+        HSD_LObjUnrefThis(cur);
         cur = next;
     }
 }
@@ -888,14 +861,6 @@ bool HSD_LObjGetInterest(HSD_LObj* lobj, Vec3* interest)
     return false;
 }
 
-
-static inline void PrivateHSD_LObjSetFlags(HSD_LObj* lobj, u32 flags)
-{
-    if (lobj == NULL) {
-        return;
-    }
-    lobj->flags |= flags;
-}
 
 static inline void PrivateHSD_LObjSetColor(HSD_LObj* lobj, GXColor color)
 {
@@ -1038,7 +1003,7 @@ static inline void PrivateHSD_LObjSetInterestWObj(HSD_LObj* lobj, HSD_WObj* wobj
 int LObjLoad(HSD_LObj* lobj, HSD_LightDesc* ldesc)
 {
     PrivateHSD_LObjSetColor(lobj, ldesc->color);
-    PrivateHSD_LObjSetFlags(lobj, ldesc->flags);
+    HSD_LObjSetFlags(lobj, ldesc->flags);
     switch (ldesc->flags & LOBJ_TYPE_MASK) {
     case LOBJ_AMBIENT:
         break;
@@ -1048,7 +1013,7 @@ int LObjLoad(HSD_LObj* lobj, HSD_LightDesc* ldesc)
     case LOBJ_POINT:
         PrivateHSD_LObjSetPositionWObj(lobj, HSD_WObjLoadDesc(ldesc->position));
         if (ldesc->attnflags & LOBJ_LIGHT_ATTN) {
-            PrivateHSD_LObjSetFlags(lobj, LOBJ_RAW_PARAM);
+            HSD_LObjSetFlags(lobj, LOBJ_RAW_PARAM);
             PrivateHSD_LObjSetAttnK(lobj, ldesc->u.attn->k0, ldesc->u.attn->k1,
                              ldesc->u.attn->k2);
         } else {
@@ -1061,7 +1026,7 @@ int LObjLoad(HSD_LObj* lobj, HSD_LightDesc* ldesc)
         PrivateHSD_LObjSetPositionWObj(lobj, HSD_WObjLoadDesc(ldesc->position));
         PrivateHSD_LObjSetInterestWObj(lobj, HSD_WObjLoadDesc(ldesc->interest));
         if (ldesc->attnflags & LOBJ_LIGHT_ATTN) {
-            PrivateHSD_LObjSetFlags(lobj, LOBJ_RAW_PARAM);
+            HSD_LObjSetFlags(lobj, LOBJ_RAW_PARAM);
             PrivateHSD_LObjSetAttn(lobj, ldesc->u.attn->a0, ldesc->u.attn->a1,
                             ldesc->u.attn->a2, ldesc->u.attn->k0,
                             ldesc->u.attn->k1, ldesc->u.attn->k2);
