@@ -11,6 +11,7 @@ C_REGION_BEGIN
 #include "game/types/CarObject.h"
 #pragma cplusplus reset
 #include "game/types/SpeedTable.h"
+#include "game/types/ItemObject.h"
 
 void *g_screenEffect;
 unsigned int g_playerCarObject;
@@ -771,19 +772,6 @@ typedef struct ObstacleHitEvent {
     int kind8;                         /* 0x8 */
     char pad_0xc[0x1e0];
 } ObstacleHitEvent;
-
-typedef struct ItemObjectPosView {
-    char pad_0x0[0x8];
-    int itemId8;                       /* 0x8 */
-    char pad_0xc[0x94];
-    float posX;                        /* 0xa0 */
-    float posY;                        /* 0xa4 */
-    float posZ;                        /* 0xa8 */
-    char pad_0xac[0xc];
-    float velX;                        /* 0xb8 */
-    float velY;                        /* 0xbc */
-    float velZ;                        /* 0xc0 */
-} ItemObjectPosView;
 
 
 /* dynamic bitset (vector<bool>-like): cap = bits rounded to word, size = requested bits */
@@ -1769,7 +1757,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
         blocked = 1;
     }
     if (itemIdArg < 0) {
-        id = ((ItemObjectPosView *)itemObj)->itemId8;
+        id = ((ItemObject *)itemObj)->kind;
     } else {
         id = itemIdArg;
     }
@@ -4505,7 +4493,7 @@ void ItemEffect_Dispatch(ItemEffectLane *lane_, CarObject *owner, unsigned char 
     }
     if (lane->desc->kind14 == 1) {
         if (lane->itemObj != 0) {
-            ItemObjectPosView *o = (ItemObjectPosView *)lane->itemObj;
+            ItemObject *o = (ItemObject *)lane->itemObj;
             float mtx[16];
             float d[3];
             float dir[3];
@@ -4517,9 +4505,9 @@ void ItemEffect_Dispatch(ItemEffectLane *lane_, CarObject *owner, unsigned char 
                 float *pd = d;
                 float *pr = dir;
                 {
-                    float dy = o->posY - q[13];
-                    float dx = o->posX - q[12];
-                    float dz = o->posZ - q[14];
+                    float dy = o->position.y - q[13];
+                    float dx = o->position.x - q[12];
+                    float dz = o->position.z - q[14];
                     pd[0] = dx; pd[1] = dy; pd[2] = dz;
                 }
                 pr[0] = q[0]; pr[1] = q[1]; pr[2] = q[2];
@@ -4682,7 +4670,7 @@ void ItemEffect_Dispatch(ItemEffectLane *lane_, CarObject *owner, unsigned char 
                 mv2->movementOffset.x = lbl_806D26EC;
                 mv2->movementOffset.y = lbl_806D26EC;
                 mv2->movementOffset.z = lbl_806D26EC;
-                KartItem_ApplyImpactImpulseAndRumble(owner, 1, ((ItemObjectPosView *)io2)->posX, ((ItemObjectPosView *)io2)->posY, ((ItemObjectPosView *)io2)->posZ);
+                KartItem_ApplyImpactImpulseAndRumble(owner, 1, ((ItemObject *)io2)->position.x, ((ItemObject *)io2)->position.y, ((ItemObject *)io2)->position.z);
                 break;
             }
             }
@@ -4971,7 +4959,7 @@ int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, CarO
         mov->movementOffset.x = lbl_806D26EC;
         mov->movementOffset.y = lbl_806D26EC;
         mov->movementOffset.z = lbl_806D26EC;
-        KartItem_ApplyImpactImpulseAndRumble(owner, 1, ((ItemObjectPosView *)itemObj)->posX, ((ItemObjectPosView *)itemObj)->posY, ((ItemObjectPosView *)itemObj)->posZ);
+        KartItem_ApplyImpactImpulseAndRumble(owner, 1, ((ItemObject *)itemObj)->position.x, ((ItemObject *)itemObj)->position.y, ((ItemObject *)itemObj)->position.z);
     }
     return desc->itemId;
 }
@@ -5141,7 +5129,7 @@ static inline float ItemEffect_sqrtf(float x) {
 
 /* const arg: GC/2.6 then hoists the velocity loads into the prologue. */
 void ItemEffect_Explosion(ItemStateBlock *self, int idx, const void *arg) { /* 0x80051648 size:0x1EC */
-    const ItemObjectPosView *obj = (const ItemObjectPosView *)arg;
+    const ItemObject *obj = (const ItemObject *)arg;
     Vec3 a; /* sp+0x24 */
     Vec3 d; /* sp+0x18 */
     Vec3 p; /* sp+0xc */
@@ -5151,9 +5139,9 @@ void ItemEffect_Explosion(ItemStateBlock *self, int idx, const void *arg) { /* 0
     a.y = lbl_806D271C;
     a.x = lbl_806D26EC;
     a.z = lbl_806D26EC;
-    vx = obj->velX;
-    vy = obj->velY;
-    vz = obj->velZ;
+    vx = obj->velocity.x;
+    vy = obj->velocity.y;
+    vz = obj->velocity.z;
     d.x = vx;
     d.y = vy;
     d.z = vz;
@@ -5205,7 +5193,7 @@ void ItemEffect_Trap(ItemStateBlock *self, int idx, void *arg) { /* 0x80051834 s
     float scale = lbl_806D26FC;
     int i;
     if (arg != 0) {
-        ItemObjectPosView *o = (ItemObjectPosView *)arg;
+        ItemObject *o = (ItemObject *)arg;
         float mtx[16];
         float d[3];
         float dir[3];
@@ -5216,9 +5204,9 @@ void ItemEffect_Trap(ItemStateBlock *self, int idx, void *arg) { /* 0x80051834 s
             float *pd = d;
             float *pr = dir;
             {
-                float dy = o->posY - q[13];
-                float dx = o->posX - q[12];
-                float dz = o->posZ - q[14];
+                float dy = o->position.y - q[13];
+                float dx = o->position.x - q[12];
+                float dz = o->position.z - q[14];
                 pd[0] = dx; pd[1] = dy; pd[2] = dz;
             }
             pr[0] = q[0]; pr[1] = q[1]; pr[2] = q[2];
@@ -5260,7 +5248,7 @@ void ItemEffect_Trap(ItemStateBlock *self, int idx, void *arg) { /* 0x80051834 s
 }
 
 void ItemEffect_Projectile(ItemStateBlock *self, int idx, void *arg) { /* 0x80051A70 size:0x248 */
-    const ItemObjectPosView *obj = (const ItemObjectPosView *)arg;
+    const ItemObject *obj = (const ItemObject *)arg;
     float mag2;
     float mag;
     struct { float x, y, z, pad; } d;
@@ -5272,9 +5260,9 @@ void ItemEffect_Projectile(ItemStateBlock *self, int idx, void *arg) { /* 0x8005
     float vz;
     float s;
 
-    vy = obj->velY;
-    vx = obj->velX;
-    vz = obj->velZ;
+    vy = obj->velocity.y;
+    vx = obj->velocity.x;
+    vz = obj->velocity.z;
     d.x = vx;
     d.y = vy;
     d.z = vz;
