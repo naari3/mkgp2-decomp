@@ -515,7 +515,7 @@ void HudManager_dtor(void *, int);
 
 void ItemObjectManager_Reset(void);
 void VfxSlotMgr_Shutdown(void);
-void ClRomTable_PurgeAll(void);
+#include "game/ClRomTable_PurgeAll.h"
 void Tachometer_Destroy();
 void HitMessageOverlay_Destroy();
 

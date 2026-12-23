@@ -116,7 +116,7 @@ void SetPlayerCarObject(void *car);
 void SpriteHandle_Destroy(SpriteHandle *h);
 #include "game/CoinSystem.h"
 void VfxSlotMgr_Shutdown(void);
-void ClRomTable_PurgeAll(void);
+#include "game/ClRomTable_PurgeAll.h"
 #include "game/SceneDrawList.h"
 void SpriteHandle_ResetAll(void);
 #include "game/clRom.h"

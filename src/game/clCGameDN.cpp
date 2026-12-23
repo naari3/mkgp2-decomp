@@ -201,7 +201,7 @@ extern VObj *g_drawManager;
 void WeatherSystem_Dtor(VObj *w, int del);
 void SetPlayerCarObject(void *car);
 void VfxSlotMgr_Shutdown(void);
-void ClRomTable_PurgeAll(void);
+#include "game/ClRomTable_PurgeAll.h"
 void *GetRaceContextPtr(void);
 void SpriteHandle_ResetAll(void);
 }

@@ -97,7 +97,7 @@ extern VObj *g_screenEffect;
 extern VObj *g_drawManager;
 extern VObj *g_itemBoxManager;
 extern void Vec3c_Dtor();
-void ClRomTable_PurgeAll(void);
+#include "game/ClRomTable_PurgeAll.h"
 #include "game/MemoryManager_Alloc.h"
 void VfxSlotMgr_Shutdown(void);
 void __destroy_arr(void *block, void *dtor, unsigned long size, unsigned long count);

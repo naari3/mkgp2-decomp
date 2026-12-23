@@ -311,7 +311,7 @@ void ItemSelect_Dtor(void *p, int flag);
 void HitMessageOverlay_Destroy(void);
 void HudManager_dtor(void *p, int flag);
 void VfxSlotMgr_Shutdown(void);
-void ClRomTable_PurgeAll(void);
+#include "game/ClRomTable_PurgeAll.h"
 void CourseBgm_Free(void);
 #include "game/clRom.h"
 #include "game/MemoryManager_Alloc.h"
