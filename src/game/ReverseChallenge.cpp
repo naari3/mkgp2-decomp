@@ -94,7 +94,7 @@ extern "C" {
 #include "game/car.h"
 #include "game/LakituStart.h"
 void ItemObjectManager_Render(void);
-void BananaField_Render(void *);
+
 void DrawEffect_TickAndCull(void);
 #include "game/TransitionEffect.h"
 void HSD_StateInvalidate(int);
@@ -123,7 +123,6 @@ extern "C" {
 typedef struct RCCoinTier { int limit; int coins; } RCCoinTier;
 
 
-extern void BananaField_CheckCollision(BananaField *field, void *mtx, Vec3 *delta);
 extern void CObj_GetInterest(void *cam, void *out);
 extern void CObj_ApplyViewport(void *cam, void *in);
 extern void CObj_LoadIntoGX(void *cam, void *in);
@@ -450,7 +449,7 @@ int clCGameWC::Update()
         (*(Vec3 *)&x34).x = cur.x;
         (*(Vec3 *)&x34).y = cur.y;
         (*(Vec3 *)&x34).z = cur.z;
-        BananaField_CheckCollision(banana, m, &delta);
+        banana->CheckCollision(m, &delta);
         if (banana->hit) {
             memset(&info, 0, sizeof(info));
             info.position.x = cur.x;
@@ -541,7 +540,7 @@ void clCGameWC::Draw()
             environment->RenderObjects_Timed();
             environment->RenderSubsystemPass2_Timed();
             ItemObjectManager_Render();
-            BananaField_Render(banana);
+            banana->Render();
             hud->DrawMasked(g_hudPartMask6);
             DrawEffect_TickAndCull();
             clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));

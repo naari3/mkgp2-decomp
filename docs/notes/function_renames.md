@@ -476,6 +476,8 @@ KartMovement_OrientFromCorners	OrientFromCorners__12KartMovementFv
 clItemBoxResponder_CmdSlotCountdown	CmdSlotCountdown__18clItemBoxResponderFv
 clItemBoxResponder_GetBoundPosVec3	GetBoundPosVec3__18clItemBoxResponderFv
 clItemBoxResponder_IsCmdSlotFree	IsCmdSlotFree__18clItemBoxResponderFv
+BananaField_CheckCollision	CheckCollision__11BananaFieldFPA4_fP4Vec3
+BananaField_Render	Render__11BananaFieldFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
