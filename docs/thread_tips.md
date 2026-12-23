@@ -5149,6 +5149,77 @@ symbol at that address, which is another function. Cut the bytes out by
 symbol and section index and disassemble them as a raw binary
 (`objdump -D -b binary -m powerpc -EB`).
 
+## clCSSceneAttract order: what is solved, what the compiler source says (12-23)
+
+State: the text_order and extab_order entries stay. Landed: the page classes
+declare their virtuals as Release, destructor, Update, IsDone, Draw, which is
+the order a class action generates them in (the exception table diff against
+the target went from 64 lines to 30). Steps of the trial that worked (not
+landed, they need the rest to be of use):
+
+- `-sym on` with clTaskInterface's bodies in its header: the five functions
+  leave the main text and sit behind it, as in the target.
+- SceneListA_dtor, SprListC_dtor, CardBrowseList_ctor in a file of their own
+  included in front of LayerList_dtor: right place in the tables and in the
+  text (a section behind clTaskInterface's).
+- Left: `~clTaskInterface` is generated right behind the two-argument
+  constructor here (its unwind table names it, through the expanded
+  clCSPartsNamcam constructor) and behind SceneListA_dtor in the target,
+  with Draw, IsDone, Update in front of it in its section; the Sales helpers
+  (ObjListSetFull_Destroy, SprScene::Draw, ~SprInst) must come out behind
+  the Sales members that name them; the ten list functions are template
+  instances and belong behind the class tables (real `std::list`).
+- Tried for the destructor: all five as plain functions in a file included
+  behind clCSPartsSales_Create (right tables and right order inside the
+  section, but the page destructors call it); the same under
+  `#pragma auto_inline on` (page destructors match, but the class becomes
+  keyed, its table is first in .data and six functions change); out-of-class
+  `inline` definitions in that file (not pushed at parse, same as in-class).
+
+Read from build/mweppc (CInline.c, CParser.c, CClass.c, CExpr2.c), and
+checked against the traces of this unit:
+
+- Functions to emit are a LIFO list (`cinline_exportlist`). At its definition
+  a function is pushed when it is not inline, when it is small enough for
+  automatic inlining (such a function is pushed AND can be expanded), or when
+  it is inline and already marked referenced. Otherwise an inline function is
+  only stored, and pushed later by the first generated function that
+  references it (code or unwind table: CException.c calls
+  CInline_ObjectAddrRef for every destructor in the actions).
+- "Referenced" at parse is set by an explicit non-virtual call in the source
+  (CExpr_GenericFuncCall) and by taking the address. The implicit base and
+  member destructor calls of a destructor do not set it (CABI_DestroyObject
+  builds the call node itself). So an inline function defined below a
+  qualified call of it (`Base::Update();` in an override) is pushed where its
+  definition stands, like a plain function.
+- A compiler-written member (implicit constructor, destructor) referenced by
+  a plain function is put on a second list when that function is parsed
+  (CInline_CheckDependencies walks the function's statements, its unwind
+  actions and the stored inline functions it calls) and is built at the next
+  cleanup, that is right behind that top-level declaration.
+- After each top-level declaration the compiler runs
+  CParser_GlobalCleanup(FALSE): pending member instantiations and implicit
+  members, no class actions, and the export list only when codegen is not
+  deferred. At the end of the file: one class action (the last one queued),
+  then every function until the list is empty, then the next class action,
+  and so on. That is why exactly one table precedes the functions.
+- A class action is queued at parse when the key function's definition is
+  read; for a key function defined `inline` out of class the class becomes a
+  keyless one at that moment (table weak, queued at its first reference).
+  A table's emission references its virtuals in the order the class body
+  declares them, and the references push the inline ones.
+- A file's record under `-sym on` is created by the first thing emitted for
+  it, data included (CPrep_SetSourceFile in CInit.c's declaredata), not only
+  by its first function. A header that defines data therefore gets its text
+  section early even if its functions are generated late.
+- Reading of the target's order with these rules (not built yet):
+  clCSPartsSales's constructor is an inline function (it follows
+  clCSPartsSales_Create in the tables, which is where a stored inline
+  function named by Create comes out, and it would explain the
+  `#pragma auto_inline off` in front of Create), and the three list
+  helpers are implicit members built behind the plain function that first
+  needs them.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
