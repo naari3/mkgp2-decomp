@@ -33,17 +33,11 @@ void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 void HSD_JObjSetFlags(HSD_JObj *jobj, unsigned int flags);
 void HSD_JObjSetFlagsAll(HSD_JObj *jobj, unsigned int flags);
-void *OrthoCam_GetView(void);
+#include "game/OrthoCam.h"
 void *PreviewLight_Get(void);
-void CamView_ShiftFrustum(void *cam, float a, float b);
-unsigned char CamView_Begin(void *cam);
 void PreviewLight_Apply(void *l);
-void CamView_SetupLights(void *cam);
-void CamView_End(void *cam);
 void PreviewLight_Deactivate(void *l);
-void OrthoCam_Release(void);
 void PreviewLight_Release(void);
-void OrthoCam_Acquire(void);
 void PreviewLight_Acquire(void);
 void Object_RenderJObjTree(clNormal3D *n, int mask);
 void Object_SetAnimBinding(clNormal3D *n, void *anim, int a);
