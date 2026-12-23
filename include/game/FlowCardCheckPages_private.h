@@ -75,15 +75,13 @@ void SpriteAnimHandle_Destroy(SpriteAnimHandle *h, int flag);
 void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnimHandle *h, int oldParam, int newParam);
 }
 
-
 #include "game/FlowCardCheckUnlock_private.h"
-
 
 
 extern "C" const Vec2 g_cardCheckTitlePos;
 extern "C" {
 void ResCtrl_Clear(ResCtrl *ctrl);
-void SpriteAnimParamBlock_Reload(SpriteAnimHandle *group, int id);
+
 void SpritePairOwner_Reset(SpritePairOwner *ind);
 void TexMgr_SetTextureW(TextManager *text, const void *data, ...);
 void TexMgr_SetScale(TextManager *text, float sx, float sy);
@@ -97,7 +95,6 @@ class clFlowCCGP;
 class clFlowCCCharaItem;
 class clFlowCCItem;
 class clFlowCCDate;
-
 
 class clFlowCCBattle : public clFlowCCInterface {
 public:
@@ -201,6 +198,5 @@ static inline InputState *input_state() {
 static inline PlayerData *GetPlayerData() {
     return &g_playerData;
 }
-
 
 #endif

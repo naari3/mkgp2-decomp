@@ -16,7 +16,7 @@
 extern "C" {
 unsigned char *PcbSyncTable_Ptr(void);
 int PcbSlot_GetSceneByIndex(int slot);
-void SpriteAnimParamBlock_SetKey(SpriteAnimHandle *s, int key, int value);
+
 void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnimHandle *s, int key, int value);
 int GetDisplayBufferIndex(void);
 }
@@ -137,24 +137,24 @@ void clCSPartsContPlayerBT::Update() {
                 ic->state = t;
             }
             if (ic->state == 0) {
-                SpriteAnimParamBlock_SetKey(ic->anim, 0x1567, 0x156B);
+                ic->anim->SetKey(0x1567, 0x156B);
                 if (ic->isMe == 0) {
-                    SpriteAnimParamBlock_SetKey(ic->anim, 0x156D, ic->slot + 0x1575);
+                    ic->anim->SetKey(0x156D, ic->slot + 0x1575);
                 }
             } else {
-                SpriteAnimParamBlock_SetKey(ic->anim, 0x1567, ic->slot + 0x1567);
+                ic->anim->SetKey(0x1567, ic->slot + 0x1567);
                 if (ic->isMe == 0) {
-                    SpriteAnimParamBlock_SetKey(ic->anim, 0x156D, ic->slot + 0x156D);
+                    ic->anim->SetKey(0x156D, ic->slot + 0x156D);
                 } else {
-                    SpriteAnimParamBlock_SetKey(ic->anim, 0x156D, ic->slot + 0x1571);
+                    ic->anim->SetKey(0x156D, ic->slot + 0x1571);
                 }
             }
             if (ic->state != 1 && ic->state != 3) {
-                SpriteAnimParamBlock_SetKey(ic->anim, 0x156C, 0x1ECD);
+                ic->anim->SetKey(0x156C, 0x1ECD);
             } else {
-                SpriteAnimParamBlock_SetKey(ic->anim, 0x156C, 0x156C);
+                ic->anim->SetKey(0x156C, 0x156C);
             }
-            SpriteAnimParamBlock_SetKey(ic->anim, 0x157A, clCSPartsContPlayerBT_Update_rodata_803C53C0[ic->state]);
+            ic->anim->SetKey(0x157A, clCSPartsContPlayerBT_Update_rodata_803C53C0[ic->state]);
         }
         break;
     }

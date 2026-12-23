@@ -129,7 +129,6 @@ static inline int CardRes(PlayerData *pd, int i) {
 
 #include "game/SpriteAnimTraversal_private.h"
 
-
 inline void clFlowCCItem::PositionSelection() {
     float x = kItemX[cursorColumn];
     float y = kItemY[cursorRow];
@@ -216,7 +215,6 @@ static inline void PositionOffsetText(TextManager *text, const Vec2 &position, f
     float x = offset + position.x;
     TexMgr_SetPos(text, x + slide, position.y);
 }
-
 
 clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashTimer(0), indicator(0) {
     int i;
@@ -309,13 +307,13 @@ int clFlowCCDate::Update() {
             if (datePage == 0) {
                 datePage = 1;
                 changed = 1;
-                SpriteAnimParamBlock_Reload(grp[2], 0x166);
-                SpriteAnimParamBlock_Reload(grp[3], 0x163);
+                grp[2]->Reload(0x166);
+                grp[3]->Reload(0x163);
             } else {
                 datePage = 0;
                 changed = 1;
-                SpriteAnimParamBlock_Reload(grp[2], 0x165);
-                SpriteAnimParamBlock_Reload(grp[3], 0x164);
+                grp[2]->Reload(0x165);
+                grp[3]->Reload(0x164);
             }
         }
         if (changed) UiSE_SelectChange();
@@ -816,8 +814,8 @@ void clFlowCCCharaItem::Select(int delta) {
         { Sprite *sprite = grp[9]->sprite; sprite->x = x; sprite->y = y; }
         { Sprite *sprite = grp[10]->sprite; sprite->x = x; sprite->y = y; }
         if (oldGroup != cursorGroup) {
-            SpriteAnimParamBlock_Reload(grp[oldGroup + 2], 0x15E);
-            SpriteAnimParamBlock_Reload(grp[cursorGroup + 2], 0x15F);
+            grp[oldGroup + 2]->Reload(0x15E);
+            grp[cursorGroup + 2]->Reload(0x15F);
             SetPageCharaGroup(this, oldGroup);
             SetPageCharaGroup(this, cursorGroup);
         }
@@ -1366,7 +1364,6 @@ int clFlowCardCheck::Update() {
     FlowTimer_UpdateDigits();
     return result;
 }
-
 
 void clFlowCardCheck::Draw() {
     clFlowCCInterface *p = pages[page];

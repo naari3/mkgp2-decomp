@@ -52,5 +52,9 @@ struct SpriteAnimHandle {
             SpriteAnim_Release(sprite);
         }
     }
+#ifdef __cplusplus
+    void SetKey(int key, int param);
+    void Reload(int arg);
+#endif
 };
 #endif

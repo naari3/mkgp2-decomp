@@ -45,17 +45,15 @@ void SetSyncTarget(int);
 
 
 
-
-
 unsigned char PreloadResource(int);
 void TexMgr_SetTexture(TextManager *, const char *, ...);
 void TexMgr_Apply(TextManager *);
 void TexMgr_ApplyAlign(TextManager *);
 void TexMgr_SetPos(TextManager *, float, float);
 void SpriteGroup_CreateOrInit(SpriteAnimHandle **, const int *, int, float, float);
-void SpriteAnimParamBlock_Reload(SpriteAnimHandle *, int);
+
 void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnimHandle *, int, int);
-void SpriteAnimParamBlock_SetKey(SpriteAnimHandle *, int, int);
+
 void ResCtrl_Clear(ResCtrl *);
 int SpriteHandle_CreateDefault(ResCtrl *, int);
 void SpriteHandle_SetActiveFlag(int, int);
@@ -328,7 +326,7 @@ int clFlowRoulette::Update() {
             self->groups[2]->sprite->alpha = alpha;
         }
         if (self->intro == 16) {
-            SpriteAnimParamBlock_Reload(self->groups[3], 70);
+            self->groups[3]->Reload(70);
             SpriteAnim_SetFlag(self->groups[3]->sprite, 1);
             if (self->stage == 0) {
                 SpriteGroup_CreateOrInit(&self->groups[4], &sRouletteResultId, 1, 320.0f, 210.0f);
@@ -357,11 +355,11 @@ int clFlowRoulette::Update() {
             roll->counter = 6;
         }
         item = cursor->random[0]->last;
-        SpriteAnimParamBlock_SetKey(cursor->groups[0], 0x13b9, Item_GetIconSprite(item, 0));
+        cursor->groups[0]->SetKey(0x13b9, Item_GetIconSprite(item, 0));
         value = Item_GetOverlayIcon(item);
-        SpriteAnimParamBlock_SetKey(cursor->groups[0], 0x1e1d, value < 0 ? -1 : value + 0x1e1d);
+        cursor->groups[0]->SetKey(0x1e1d, value < 0 ? -1 : value + 0x1e1d);
         value = Item_GetTier(item);
-        SpriteAnimParamBlock_SetKey(cursor->groups[0], 0x17a4, value < 0 ? -1 : value + 0x17a3);
+        cursor->groups[0]->SetKey(0x17a4, value < 0 ? -1 : value + 0x17a3);
     }
     clFlowRoulette *animCursor;
     for (i = 0, animCursor = self; i < 5; ++i, animCursor = (clFlowRoulette *)((char *)animCursor + 4)) {
@@ -412,7 +410,7 @@ int clFlowRoulette::Decide() {
         ++self->stage;
         if(self->stage==1) {
             if(self->groups[4]) {
-                SpriteAnimParamBlock_Reload(self->groups[4],0x54);
+                self->groups[4]->Reload(0x54);
                 self->groups[4]->sprite->layer=6;
                 SpriteAnim_SetFlag(self->groups[4]->sprite,0);
             }
@@ -442,7 +440,7 @@ int clFlowRoulette::Decide() {
             self->textures[1][1]->color=0xFFFFFFFF;
             self->textures[1][2]->color=0xFFFFFFFF;
             self->textures[1][3]->color=0xFFFFFFFF;
-            SpriteAnimParamBlock_Reload(self->groups[3],0x45);
+            self->groups[3]->Reload(0x45);
             SpriteHandle_SetCornerAlpha(self->sprite[0],0);
         } else if(self->countdown==0) {
             SetRumbleOutput(0,0);
@@ -484,13 +482,13 @@ void clFlowRoulette::CommitSlotAnim(int slot, int item)
     int n;
     int i;
 
-    SpriteAnimParamBlock_Reload(this->groups[slot], 0x53);
+    this->groups[slot]->Reload(0x53);
     SpriteAnim_Preload(this->groups[slot]->sprite);
-    SpriteAnimParamBlock_SetKey(this->groups[slot], 0x13B9, Item_GetIconSprite(item, 0));
+    this->groups[slot]->SetKey(0x13B9, Item_GetIconSprite(item, 0));
     n = Item_GetOverlayIcon(item);
-    SpriteAnimParamBlock_SetKey(this->groups[slot], 0x1E1D, n < 0 ? -1 : n + 0x1E1D);
+    this->groups[slot]->SetKey(0x1E1D, n < 0 ? -1 : n + 0x1E1D);
     n = Item_GetTier(item);
-    SpriteAnimParamBlock_SetKey(this->groups[slot], 0x17A4, n < 0 ? -1 : n + 0x17A3);
+    this->groups[slot]->SetKey(0x17A4, n < 0 ? -1 : n + 0x17A3);
 
     for (i = 0; i < 4; i++) {
         this->textures[slot][i]->color = 0xFFFFFF00;

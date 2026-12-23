@@ -10,6 +10,7 @@ struct TextManager;
 #include "game/resultscene_shared.h"
 #include "game/resultscene_gettitle_panel.h"
 #include "game/types/SpriteAnimSample.h"
+#include "game/SpriteAnimHandle_private.h"
 #include "src/game/resultscene/resultscene_gettitle_rodata.inc"
 /* .sdata: the popup texts by language (Japanese first). */
 PopupInfo *g_popupInfoByLang[2] = { (PopupInfo *)g_popupInfoJP, (PopupInfo *)g_popupInfoEN };
@@ -81,8 +82,8 @@ clCSPartsGetTitle::clCSPartsGetTitle(int a, int b) : clCTaskInterface(b) {
     SpriteGroup_CreateOrInit(&anims[1], g_titleResultGroup1Id, 0, lbl_806D87D4, lbl_806D87D8);
     SpriteGroup_CreateOrInit(&anims[2], g_titleResultGroup2Id, 0, lbl_806D8858, lbl_806D885C);
     SpriteAnimParamBlock_SetAnimParamCached(anims[2], 0x1ad4, 0x1ad9);
-    ((Sprite *)*(void **)anims[1])->alpha = lbl_806D87C8;
-    SpriteAnim_SetFlag((Sprite *)(*(void **)anims[1]), 1);
+    anims[1]->sprite->alpha = lbl_806D87C8;
+    SpriteAnim_SetFlag(anims[1]->sprite, 1);
     texts[0] = new TextManager;
     int charId = g_characterId;
     TexMgr_SetTexture(texts[0], get_title_name(TitleTracker_Get(), title, rank, charId, character));
@@ -153,14 +154,14 @@ void clCSPartsGetTitle::Update() {
         if (lbl_806D87C8 == s->timer) s->prompt->SetFrontHandleActive(1);
         {
             float a = s->timer / lbl_806D87F0;
-            ((Sprite *)*(void **)s->anims[1])->alpha = a;
+            s->anims[1]->sprite->alpha = a;
             s->texts[0]->color = (0xFFFFFF00 | (unsigned char)((int)(lbl_806D87F4 * a)));
         }
         if (s->timer >= lbl_806D87F0) {
-            SpriteAnimParamBlock_Reload(s->anims[2], 0x1dd);
+            s->anims[2]->Reload(0x1dd);
             SpriteAnimParamBlock_SetAnimParamCached(s->anims[2], 0x1ad4, 0x1ad9);
-            SpriteAnimParamBlock_Reload(s->anims[0], 0x1c1);
-            ((Sprite *)*(void **)s->anims[1])->alpha = lbl_806D87DC;
+            s->anims[0]->Reload(0x1c1);
+            s->anims[1]->sprite->alpha = lbl_806D87DC;
             s->texts[0]->color = 0xFFFFFFFF;
             s->state = 1;
             s->timer = lbl_806D87C8;
@@ -178,7 +179,7 @@ void clCSPartsGetTitle::Update() {
                 s->state = 5;
                 SpriteHandle_SetCornerAlpha(s->sprite, 0);
                 SpriteHandle_SetActiveFlag(s->sprite, 1);
-                SpriteAnimParamBlock_Reload(s->anims[2], 0xc7);
+                s->anims[2]->Reload(0xc7);
                 SpriteAnimParamBlock_SetAnimParamCached(s->anims[2], 0x1ad4, 0x1ad9);
                 s->prompt = new SpritePairOwner(0x74, 0x4a, 0x1874, 0x1875, 5);
                 s->prompt->SetFrontPos(lbl_806D87FC, lbl_806D8800);
@@ -207,11 +208,11 @@ void clCSPartsGetTitle::Update() {
     case 5:
         if (s->timer <= lbl_806D880C) {
             float y = lbl_806D8810 * (s->timer / lbl_806D880C) + lbl_806D87D8;
-            ((Sprite *)*(void **)s->anims[0])->y = y;
-            ((Sprite *)*(void **)s->anims[1])->y = y;
+            s->anims[0]->sprite->y = y;
+            s->anims[1]->sprite->y = y;
         }
         if (lbl_806D87F0 == s->timer) {
-            SpriteAnimParamBlock_Reload(s->anims[2], 0xc8);
+            s->anims[2]->Reload(0xc8);
             SpriteAnimParamBlock_SetAnimParamCached(s->anims[2], 0x1ad4, 0x1ada);
         }
         if (s->timer >= lbl_806D8808) {
@@ -222,7 +223,7 @@ void clCSPartsGetTitle::Update() {
         if (s->timer >= lbl_806D8814) {
             s->state = 6;
             s->timer = lbl_806D87C8;
-            SpriteAnimParamBlock_Reload(s->anims[2], 0x1dd);
+            s->anims[2]->Reload(0x1dd);
             SpriteAnimParamBlock_SetAnimParamCached(s->anims[2], 0x1ad4, 0x1ada);
             s->detail = new ChoicePanel(0, 1, 0);
             RSDetail_SetPos(s->detail, lbl_806D8818, lbl_806D87D4, lbl_806D881C, lbl_806D87D4);
@@ -268,7 +269,7 @@ void clCSPartsGetTitle::Update() {
     }
     s->timer += lbl_806D87DC;
     for (i = 0; i < 3; i++) {
-        if (s->anims[i]) Sprite_AdvanceAnim((Sprite *)(*(void **)s->anims[i]), lbl_806D8830);
+        if (s->anims[i]) Sprite_AdvanceAnim(s->anims[i]->sprite, lbl_806D8830);
     }
     if (s->prompt) SpritePairOwner_Tick(s->prompt);
     if (s->detail) {
@@ -294,14 +295,14 @@ void clCSPartsGetTitle::Draw() {
     int i;
     if (state == 99) return;
     for (i = 0; i < 3; i++) {
-        if (anims[i]) SpriteAnim_Draw((Sprite *)(*(void **)anims[i]));
+        if (anims[i]) SpriteAnim_Draw(anims[i]->sprite);
     }
     if (prompt) prompt->Draw();
     if (anims[0]) {
         SpriteAnimSample pos;
         void *mgr;
         int j;
-        SpriteAnim_Sample((Sprite *)(*(void **)anims[0]), 0x23e5, &pos);
+        SpriteAnim_Sample(anims[0]->sprite, 0x23e5, &pos);
         TexMgr_SetPos(texts[0], pos.x, 12.0f + pos.y);
         mgr = TextRenderer_GetInstance();
         for (j = 0; j < 2; j++) TextRenderer_Draw(mgr, texts[j], 6);

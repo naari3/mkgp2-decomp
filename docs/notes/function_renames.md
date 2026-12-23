@@ -348,6 +348,8 @@ card_task_manager_create	__ct__15CardTaskManagerFUcUcUc
 CardTaskManager_Dtor	__dt__15CardTaskManagerFv
 CardTaskManager_Tick	Tick__15CardTaskManagerFv
 CardTaskManager_RenderOverlay	RenderOverlay__15CardTaskManagerFv
+SpriteAnimParamBlock_SetKey	SetKey__16SpriteAnimHandleFii
+SpriteAnimParamBlock_Reload	Reload__16SpriteAnimHandleFi
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
