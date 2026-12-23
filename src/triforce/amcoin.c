@@ -720,7 +720,8 @@ s32 AmCoin_ApplyConfigBytes(CoinConfig* dst, u8* src) {
     if (tmp.coinSetting != 0) {
         /* fakematch (hand): natural code is `&CoinTable[tmp.coinSetting]`. Read
            through a cast, the second load is not a frontend CSE temp but a
-           backend one numbered after the src[4..7] loads (regfix diag). */
+           backend one numbered after the src[4..7] loads (regfix diag).
+           Retried 12-23 with CoinTable defined in this file: same. */
         t = &CoinTable[*(u8 *)&tmp.coinSetting];
         tmp.coinMul[0] = t->mul0;
         if (tmp.separate == 0 && t->perCredit != 1) {
