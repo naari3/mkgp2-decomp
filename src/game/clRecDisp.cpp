@@ -1,3 +1,7 @@
+/* Unit setting: #pragma optimization_level 3 for the whole file. The target matches with it
+ * applied to every function here, so it was most likely the original
+ * build option for this file rather than a per-function trick. */
+#pragma optimization_level 3
 /* clRecDisp: the race HUD's lap-time panel (total time and one line per lap)
  * and its digit panels. One TU from clRecDisp::Start (0x80246460) to
  * ~DigitListBase (0x80247B8C); the list template code and the static
@@ -144,10 +148,6 @@ void DigitPanel::Update() {
     }
 }
 
-/* fakematch (pragma): optimization_level 3 only around this function; the target
- * does not come out without it. natural: the same code without the pragma. */
-#pragma push
-#pragma optimization_level 3
 clRecDisp::clRecDisp(int mode_, int layer_) : layer(layer_),state(-1),mode(mode_),
     offset(220.0f),scale(1.0f),slide(new clFloatCounter(0.0f)),lastLap(0),main(0) {
     PreloadResource(0xB53); PreloadResource(0xBD3);
@@ -185,7 +185,6 @@ clRecDisp::clRecDisp(int mode_, int layer_) : layer(layer_),state(-1),mode(mode_
     SetDigitPanelPosition(others[0].p,g_recDigitPanelPositions[variant][1]);
     slide.p->Set(220.0f,0.0f,7);
 }
-#pragma pop
 
 clRecDisp::~clRecDisp() {
     for (int i = 0; i < 4; ++i) SpriteHandle_Destroy(sprites[i]);

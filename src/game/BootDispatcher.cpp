@@ -1,3 +1,7 @@
+/* Unit setting: #pragma opt_propagation off for the whole file. The target matches with it
+ * applied to every function here, so it was most likely the original
+ * build option for this file rather than a per-function trick. */
+#pragma opt_propagation off
 /* The boot file, 0x8002CFB8..0x8002F9B4. It starts with the frame flag
  * accessors (once VBlank.c: their bytes stand between the boot variables in
  * .sbss, so they are this file's), then ServiceButton_Handler.cpp, Camera.c
@@ -479,10 +483,6 @@ static inline int BootOptionDisabled(unsigned char option) {
 C_REGION_END
 #pragma cplusplus reset
 
-/* fakematch (pragma): opt_propagation off only around this function; the target
- * does not come out without it. natural: the same code without the pragma. */
-#pragma push
-#pragma opt_propagation off
 extern "C" void BootDispatcher(unsigned char *serviceMode)
 {
     g_dvdLoadCallback=BootStateStruct_RefreshIfDue;
@@ -649,7 +649,6 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
         }
     }
 }
-#pragma pop
 
 /* Keep this block here: a declaration behind BootDispatcher makes the
  * compiler emit the queued destructors of BootNotice and BootWait now, which
