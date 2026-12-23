@@ -820,6 +820,8 @@ static inline void ResetDevAddress(u32* address, NetDev* dev) {
     }
 }
 
+/* fakematch (pragma): opt_dead_assignments off around this function only; as a
+ * file setting it breaks other functions (tried 12-23). natural: no pragma. */
 #pragma push
 #pragma opt_dead_assignments off
 s32 Net_ResetDevice(u8 id) {
