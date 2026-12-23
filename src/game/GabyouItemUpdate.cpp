@@ -29,7 +29,7 @@ void Item_ComputeYawRelativeApproach(Vec *, void *, Vec, Vec);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_ComputeYawRelativeApproach(Vec *, void *, Vec *, Vec *);
-static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *a0, void *a1, Vec a2, Vec a3) { Item_ComputeYawRelativeApproach(a0, a1, &a2, &a3); }
+static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *out, void *kart, Vec position, Vec direction) { Item_ComputeYawRelativeApproach(out, kart, &position, &direction); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 #endif
 void ItemHit_Dispatch(ItemObject *, void *, int, int);
@@ -39,7 +39,7 @@ void Item_BounceOffWall(float, float, ItemObject *, Vec, unsigned int, signed ch
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, unsigned int, signed char);
-static inline void Item_BounceOffWall_ByValue(float a4, float a5, ItemObject *a0, Vec a1, unsigned int a2, signed char a3) { Item_BounceOffWall(a4, a5, a0, &a1, a2, a3); }
+static inline void Item_BounceOffWall_ByValue(float horizontalScale, float verticalVelocity, ItemObject *item, Vec normal, unsigned int sound, signed char effect) { Item_BounceOffWall(horizontalScale, verticalVelocity, item, &normal, sound, effect); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
 int Item_AdvanceFallingDrop(ItemObject *, float, int *, float *);
@@ -48,7 +48,7 @@ void DrawEffect_ItemHitBurst_Spawn(Vec, Vec, signed char);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void DrawEffect_ItemHitBurst_Spawn(Vec *, Vec *, signed char);
-static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec a0, Vec a1, signed char a2) { DrawEffect_ItemHitBurst_Spawn(&a0, &a1, a2); }
+static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, signed char strength) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, strength); }
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
 #endif
 #ifdef __MWERKS__
@@ -56,7 +56,7 @@ float Item_ProbeForwardGroundPitch(Vec, float, float, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern float Item_ProbeForwardGroundPitch(Vec *, float, float, float);
-static inline float Item_ProbeForwardGroundPitch_ByValue(Vec a0, float a1, float a2, float a3) { return Item_ProbeForwardGroundPitch(&a0, a1, a2, a3); }
+static inline float Item_ProbeForwardGroundPitch_ByValue(Vec origin, float yaw, float distance, float heightAdjustment) { return Item_ProbeForwardGroundPitch(&origin, yaw, distance, heightAdjustment); }
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
 #endif
 #ifdef __MWERKS__
@@ -64,7 +64,7 @@ float Item_ProbeLateralGroundPitch(Vec, float, float, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern float Item_ProbeLateralGroundPitch(Vec *, float, float, float);
-static inline float Item_ProbeLateralGroundPitch_ByValue(Vec a0, float a1, float a2, float a3) { return Item_ProbeLateralGroundPitch(&a0, a1, a2, a3); }
+static inline float Item_ProbeLateralGroundPitch_ByValue(Vec origin, float yaw, float distance, float heightAdjustment) { return Item_ProbeLateralGroundPitch(&origin, yaw, distance, heightAdjustment); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
 void ItemObject_DecrementCategoryBudget(void *);

@@ -19,7 +19,7 @@
 struct GabyouReturnMatrix { float m[4][4]; };
 struct GabyouReturnTable { float value[11]; };
 extern "C" {
-static inline void Mtx44_TransformVec3_ByValue(Vec *a0, float a1[4][4], Vec a2) { Mtx44_TransformVec3(a0, a1, &a2); }
+static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3(out, m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 int KartCharacterParam_GetIdentityIndex(void *);
 float KartFxParam_GetConst1p5(void *);
@@ -37,7 +37,7 @@ void Item_BendVelocityByGroundProbe(Vec *,Vec,float,float,float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_BendVelocityByGroundProbe(Vec *, Vec *, float, float, float);
-static inline void Item_BendVelocityByGroundProbe_ByValue(Vec *a0, Vec a1, float a2, float a3, float a4) { Item_BendVelocityByGroundProbe(a0, &a1, a2, a3, a4); }
+static inline void Item_BendVelocityByGroundProbe_ByValue(Vec *vel, Vec pos, float yaw, float speed, float pitch) { Item_BendVelocityByGroundProbe(vel, &pos, yaw, speed, pitch); }
 #define Item_BendVelocityByGroundProbe Item_BendVelocityByGroundProbe_ByValue
 #endif
 #ifdef __MWERKS__
@@ -45,7 +45,7 @@ void KartDriver_TransformWorldToLocalY0(Vec *,Vec,void *);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void KartDriver_TransformWorldToLocalY0(Vec *, Vec *, void *);
-static inline void KartDriver_TransformWorldToLocalY0_ByValue(Vec *a0, Vec a1, void *a2) { KartDriver_TransformWorldToLocalY0(a0, &a1, a2); }
+static inline void KartDriver_TransformWorldToLocalY0_ByValue(Vec *out, Vec world, void *kart) { KartDriver_TransformWorldToLocalY0(out, &world, kart); }
 #define KartDriver_TransformWorldToLocalY0 KartDriver_TransformWorldToLocalY0_ByValue
 #endif
 void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *,int);
@@ -53,7 +53,7 @@ ItemObject *ItemObject_AllocGabyou();
 void Item_RenderFlyingFromKart(ItemObject *,void *,int,float,float,float);
 unsigned char FinalLapCoinJump_CheckActiveForObject(void *);
 void Item_InitLaunchFromKart(float, float, ItemObject *, int);
-static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec a0, float *a1, int a2) { return ItemObject_GetGroundTypeAt(&a0, a1, a2); }
+static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec position, float *height, int hit) { return ItemObject_GetGroundTypeAt(&position, height, hit); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 void Item_AccelClampVelocity(ItemObject *,float,float);
 void Item_HomingScanAndSteer(ItemObject *,float *,int);
@@ -68,7 +68,7 @@ void Item_ComputeYawRelativeApproach(Vec *,void *,Vec,Vec);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_ComputeYawRelativeApproach(Vec *, void *, Vec *, Vec *);
-static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *a0, void *a1, Vec a2, Vec a3) { Item_ComputeYawRelativeApproach(a0, a1, &a2, &a3); }
+static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *out, void *kart, Vec position, Vec direction) { Item_ComputeYawRelativeApproach(out, kart, &position, &direction); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 #endif
 int Item_CheckWallCollision(ItemObject *,Vec *,void *);
@@ -80,7 +80,7 @@ void DrawEffect_ItemHitOriented_Spawn(Vec,Vec,int);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void DrawEffect_ItemHitOriented_Spawn(Vec *, Vec *, int);
-static inline void DrawEffect_ItemHitOriented_Spawn_ByValue(Vec a0, Vec a1, int a2) { DrawEffect_ItemHitOriented_Spawn(&a0, &a1, a2); }
+static inline void DrawEffect_ItemHitOriented_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitOriented_Spawn(&pos, &vel, kind); }
 #define DrawEffect_ItemHitOriented_Spawn DrawEffect_ItemHitOriented_Spawn_ByValue
 #endif
 #ifdef __MWERKS__
@@ -88,7 +88,7 @@ float Item_ProbeForwardGroundPitch(Vec,float,float,float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern float Item_ProbeForwardGroundPitch(Vec *, float, float, float);
-static inline float Item_ProbeForwardGroundPitch_ByValue(Vec a0, float a1, float a2, float a3) { return Item_ProbeForwardGroundPitch(&a0, a1, a2, a3); }
+static inline float Item_ProbeForwardGroundPitch_ByValue(Vec origin, float yaw, float distance, float heightAdjustment) { return Item_ProbeForwardGroundPitch(&origin, yaw, distance, heightAdjustment); }
 #define Item_ProbeForwardGroundPitch Item_ProbeForwardGroundPitch_ByValue
 #endif
 }
@@ -128,7 +128,7 @@ void SpriteSlot_SetTransform(void *, Vec, Vec, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
-static inline void SpriteSlot_SetTransform_ByValue(void *a0, Vec a1, Vec a2, float a3) { SpriteSlot_SetTransform(a0, &a1, &a2, a3); }
+static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec position, Vec rotation, float scale) { SpriteSlot_SetTransform(slot, &position, &rotation, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
 

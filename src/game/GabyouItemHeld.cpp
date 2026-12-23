@@ -37,7 +37,7 @@ void SpriteSlot_SetTransform(void *, Vec, Vec, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
-static inline void SpriteSlot_SetTransform_ByValue(void *a0, Vec a1, Vec a2, float a3) { SpriteSlot_SetTransform(a0, &a1, &a2, a3); }
+static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec position, Vec rotation, float scale) { SpriteSlot_SetTransform(slot, &position, &rotation, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
 void SpriteSlot_TickAnim(void *);
@@ -50,7 +50,7 @@ void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *, Vec, float, float
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxEffect_UpdateTwoChildSpinAndSound_Helper(DrawEffect *, Vec *, float, float);
-static inline void VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue(DrawEffect *a0, Vec a1, float a2, float a3) { VfxEffect_UpdateTwoChildSpinAndSound_Helper(a0, &a1, a2, a3); }
+static inline void VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue(DrawEffect *self, Vec position, float scale, float alpha) { VfxEffect_UpdateTwoChildSpinAndSound_Helper(self, &position, scale, alpha); }
 #define VfxEffect_UpdateTwoChildSpinAndSound_Helper VfxEffect_UpdateTwoChildSpinAndSound_Helper_ByValue
 #endif
 #ifdef __MWERKS__
@@ -58,7 +58,7 @@ void Effect_TwoChildRotate_FromPhase150(DrawEffect *, Vec, float, float);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Effect_TwoChildRotate_FromPhase150(DrawEffect *, Vec *, float, float);
-static inline void Effect_TwoChildRotate_FromPhase150_ByValue(DrawEffect *a0, Vec a1, float a2, float a3) { Effect_TwoChildRotate_FromPhase150(a0, &a1, a2, a3); }
+static inline void Effect_TwoChildRotate_FromPhase150_ByValue(DrawEffect *effect, Vec position, float scale, float alpha) { Effect_TwoChildRotate_FromPhase150(effect, &position, scale, alpha); }
 #define Effect_TwoChildRotate_FromPhase150 Effect_TwoChildRotate_FromPhase150_ByValue
 #endif
 
@@ -190,7 +190,7 @@ signed char ItemObject_GetGroundTypeAt(Vec, float *, int);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern signed char ItemObject_GetGroundTypeAt(Vec *, float *, int);
-static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec a0, float *a1, int a2) { return ItemObject_GetGroundTypeAt(&a0, a1, a2); }
+static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec position, float *height, int hit) { return ItemObject_GetGroundTypeAt(&position, height, hit); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #endif
 #include "game/KartItem.h"
@@ -283,7 +283,7 @@ signed char ItemObject_GetGroundTypeAt(Vec, float *, int);
 #else
 #endif
 int ItemAlias_HitRemapLookup(int);
-static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *a0, KartDriver *a1, Vec a2, Vec a3) { Item_ComputeYawRelativeApproach(a0, a1, &a2, &a3); }
+static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *out, KartDriver *kart, Vec position, Vec direction) { Item_ComputeYawRelativeApproach(out, kart, &position, &direction); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 void Effect_TwoChild_Res8F_Update(void *);
 void ItemObject_TargetFirstHomingMatch(ItemObject *, KartDriver *);

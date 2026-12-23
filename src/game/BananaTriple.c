@@ -55,7 +55,7 @@ extern void Vec3_AddNormalizedXZ(ItemObject *, Vec *, Vec);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Vec3_AddNormalizedXZ(ItemObject *, Vec *, Vec *);
-static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *a0, Vec *a1, Vec a2) { Vec3_AddNormalizedXZ(a0, a1, &a2); }
+static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *owner, Vec *pos, Vec dir) { Vec3_AddNormalizedXZ(owner, pos, &dir); }
 #define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
 #endif
 extern void ItemHit_Dispatch(ItemObject *, int, Vec *, void *);
@@ -169,7 +169,7 @@ void BananaTriple_StuckOnDriverTick_32to36(ItemObject *item, BananaDriverState *
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
 
-static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec a0, float *a1, int a2) { return ItemObject_GetGroundTypeAt(&a0, a1, a2); }
+static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec position, float *height, int hit) { return ItemObject_GetGroundTypeAt(&position, height, hit); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 
 void BananaTriple_OnImpactTick_32to36(ItemObject *item, ItemWorkCommon *state)

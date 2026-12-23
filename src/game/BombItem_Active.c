@@ -72,7 +72,7 @@ extern Vec JointByName_GetWorldPosition(void *, const char *);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void JointByName_GetWorldPosition(Vec *, void *, const char *);
-static inline Vec JointByName_GetWorldPosition_ByValue(void *a0, const char *a1) { Vec port_ret; JointByName_GetWorldPosition(&port_ret, a0, a1); return port_ret; }
+static inline Vec JointByName_GetWorldPosition_ByValue(void *holder, const char *name) { Vec port_ret; JointByName_GetWorldPosition(&port_ret, holder, name); return port_ret; }
 #define JointByName_GetWorldPosition JointByName_GetWorldPosition_ByValue
 #endif
 extern void SpriteSlot_Container_Free(ItemObject *);
