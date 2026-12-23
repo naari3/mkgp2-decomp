@@ -2060,7 +2060,7 @@ game/BiribiriLand.cpp:
 game/autodata/sdata2_806D7320.c:
 	.sdata2     start:0x806D7320 end:0x806D7378
 
-game/RivalRun.c:
+game/RivalRun.cpp:
 	extab       start:0x8000D014 end:0x8000D228
 	extabindex  start:0x80024BA8 end:0x80024C20
 	.text       start:0x8013558C end:0x801375D8
