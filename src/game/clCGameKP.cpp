@@ -78,8 +78,7 @@ extern void HSD_JObjSetMtxDirtySub(struct HSD_JObj *);
 extern void HSD_JObjSetupMatrixSub(struct HSD_JObj *);
 extern void HUD_FrameUpdate(void *);
 extern unsigned char InputCmd_GetDetectedFlag(void *);
-extern void InputCmd_PushSample(void *, int, float, float, float);
-extern void InputCmd_TickAndDetectAndClear(void *);
+#include "game/cmd.h"
 extern class clInputInterface *InputMgr_GetPlayer(void *, int);
 extern unsigned char Input_IsItemButtonPressed(unsigned int);
 extern unsigned char IsCardValid(void);
@@ -143,7 +142,6 @@ extern float g_koopaFlameGrowRange;
 int g_koopaFireballCooldown;
 extern unsigned char Contains__10ZoneVolumeFP4Vec3(void *, Vec3 *);
 extern void ClRomTable_PurgeAll(void);
-extern void InputCmd_Dtor(void *, int);
 extern void ItemObjectManager_Reset(void);
 extern void MemoryManager_TimedFree(void *);
 extern void RankingTable_Init(void *);

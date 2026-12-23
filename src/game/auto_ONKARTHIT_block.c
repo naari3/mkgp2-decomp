@@ -233,11 +233,9 @@ extern void *GetInputManager(void);
 extern void GetKartParamBlock();
 extern int GetKartStartSlot(int);
 extern void InputCmd_Dtor();
-extern unsigned char InputCmd_GetDetectedFlag(void *cmd);
+#include "game/cmd.h"
 extern void InputCmd_Init();
-extern void InputCmd_PushSample(void *, int, float, float, float);
 extern void InputCmd_SetCooldown(void *, int);
-extern void InputCmd_TickAndDetectAndClear(void *);
 extern void InputMgr_GetPlayer(void *, int);
 extern void InterpolationStep(void *, float, float);
 extern unsigned char IsAudioMutedItem(void *soundCtrl, int channel);
