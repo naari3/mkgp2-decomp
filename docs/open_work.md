@@ -84,7 +84,12 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   vectors in the `if` block, but its table lists the vectors in reverse
   (target: axis 0x1c, colY 0x28, up 0x34, so axis is built last yet has
   the lowest slot); nesting the declarations swaps the slots instead.
-  Doing it also means generating CmuQuat's destructor as Quat_Dtor),
+  Doing it also means generating CmuQuat's destructor as Quat_Dtor.
+  BiribiriLand, ReverseChallenge, ThinkBoxCreate and ef_speed keep their
+  own declarations of car.cpp functions: include/game/car.h disagrees with
+  them (CarObject_GetRenderObj returns KartDriver *, HandleObstacleHit
+  takes BiribiriHitInfo * where callers pass ItemObject *), so the shared
+  event and kart types come first),
   clMnPopup (data order), DbgMenu, Sci2Card, CardCreate_Page and RivalRun
   (pool order fixed by their literals).
 
