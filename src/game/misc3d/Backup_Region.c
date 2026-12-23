@@ -2,6 +2,7 @@
  * the reader, and two fields of the backup data (card reader/writer present,
  * region). */
 #include "game/types/BackupData.h"
+#include "game/misc3d/Backup_Region.h"
 
 extern unsigned char Sci2Card_IsCardInReader(void);
 extern BackupData g_backupData;

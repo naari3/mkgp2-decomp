@@ -1,6 +1,8 @@
 #ifndef GAME_ANON_8021BC44_TYPES_H
 #define GAME_ANON_8021BC44_TYPES_H
 
+#include "game/misc3d/Backup_Region.h"
+
 #include "game/bitread/TaPassword.h"
 
 #include "game/miyazakishare/DListUtil.h"
@@ -234,7 +236,6 @@ void SpriteHandle_RecomputeCull(int sprite);
 void clCSPartsTARanking_Show(clCSPartsTARanking *p);
 clSceneInterface *clCSSceneGetTitle_Create(void);
 void ChoicePanel_Update(ChoicePanel *p, int dir, bool b);
-unsigned char Card_IsCardInReader(void);
 void NameEntry_Draw(NameEntry *n);
 void NameEntry_Update(NameEntry *n);
 short Course_GetPreviewAnimId(int cup, int round, int idx);

@@ -18,6 +18,7 @@
  * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
  */
 #include "game/ConfettiField.h"
+#include "game/misc3d/Backup_Region.h"
 #include "game/HomingMarker.h"
 #include "game/clFlow.h"
 #include "game/miyazakishare/DListUtil.h"
@@ -112,8 +113,6 @@ void *SceneCache_AcquireModel(void *spr, int phase);
 void *SceneCache_AcquireACamera(void *spr, int phase);
 extern void ObjList_Init(struct List *l);
 extern void CacheList_Init(struct List *l);
-extern unsigned char Backup_IsCardRwAvailable(void);
-int Backup_GetRegion(void);
 char *AmSys_GetInfo(void);
 int isJapanese(void);
 extern unsigned int g_kartStartSlot;
