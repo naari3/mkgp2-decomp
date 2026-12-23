@@ -233,8 +233,7 @@ extern unsigned char g_rendererGateFlag;
 extern unsigned char g_nonFirstFinishFlag;
 #include "game/clEzTop.h"
 
-unsigned char ItemShowcase_Update(void *overlay);
-void ItemShowcase_dtor(void *overlay, int flag);
+#include "game/ItemShowcase.h"
 int rand(void);
 #include "game/PathManager.h"
 void TitleStats_FinalizeRace_WithRankSnapshot(void *stats);
@@ -306,7 +305,6 @@ void DrawEffect_TickAndCull(void);
 void clItemBoxManager_Draw(void *mgr);
 void TransitionEffect_RenderPass(void *fx, int pass);
 void HudManager_DrawMasked(void *hud, unsigned int layers);
-void ItemShowcase_Draw(void *p);
 void HSD_StateInvalidate(int mask);
 
 extern Deletable *g_courseData;

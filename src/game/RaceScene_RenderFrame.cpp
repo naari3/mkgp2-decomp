@@ -57,7 +57,7 @@ void DrawEffect_TickAndCull(void);
 #include "game/TransitionEffect.h"
 void HudManager_DrawMasked(void *hud, unsigned int layers);
 #include "game/ItemSelect.h"
-void ItemShowcase_Draw(void *p);
+#include "game/ItemShowcase.h"
 void HSD_StateInvalidate(int mask);
 }
 

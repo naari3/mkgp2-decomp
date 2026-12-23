@@ -680,8 +680,7 @@ void PCBComm_Process(int a, int b);
 unsigned char CommBroadcast_ScanForMySyncMatch(void);
 unsigned char *SyncSlot_GetHostSend(void);
 void LakituStart_SetCountdownHoldFrames(LakituStart *lakitu, int frames);
-unsigned char ItemShowcase_Update(void *overlay);
-void ItemShowcase_dtor(void *overlay, int flag);
+#include "game/ItemShowcase.h"
 void race_result_handler(void *stats, int pos, int running);
 void PathManager_RefreshFinishPositions(void *path);
 int CountPeersWithRole(int role);
