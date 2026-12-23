@@ -7279,3 +7279,35 @@ KartItem_PerFrameStep), and in about ten functions the calls moved register
 allocation. Those functions read the member (`movement.p->x`); the others
 use `get()` / `->`. Check a conversion with the extabindex relocation list
 of the raw object and the per-function diff of main.dol.
+
+## Real MSL templates in a unit with C regions (car.cpp, 12-23)
+
+car.cpp became an MslObject and its Bitset_* helpers the weak members of
+the real `std::vector<bool>` (MSL's layout {capacity, size, data} and
+`reference {vec_, pos_}` are exactly the old view and its dead stores).
+What it took:
+
+- MWCC instantiates templates at the end of the unit, with the pragmas in
+  force there. A unit that ends in a C region (`#pragma cplusplus off`) or
+  with `#pragma exceptions off` fails ("name has not been declared",
+  "exception handling option is disabled"); end the file with
+  `#pragma cplusplus on` and `#pragma exceptions on`.
+- A function that needs template instantiation is generated at the end
+  too, so it can inline functions defined later in the file (Bitset_Init
+  inlined Bitset_MaxSize while it threw the real `std::length_error`
+  written by hand). With the real template members this solves itself.
+- The weak copies of `std::exception`/`logic_error`/`length_error` (vtables,
+  RTTI, base lists, destructors) that another unit owns in the target are
+  emitted here as well; mwld drops them, but tools/data_order.json and
+  tools/extab_order.json must list them, or the whole reorder is skipped.
+  The unit needs `"__nwa__FUl": "AllocArray"` (`_MSLstring` uses new[]).
+- Stand-ins for MSL types in game headers clash with the real headers
+  (placement new, std::length_error, std::_RefCountedPtr): remove them.
+- tools/at_label_remap.py now also matches data `@N` by their bytes and
+  relocations, and extab owners through the unit's rename entries, so a
+  function turned into a template member keeps its extab names.
+- The port's compat headers have <vector>, <list>, <deque>, <new>,
+  <memory> but no <stdexcept>: include <vector> only.
+- The list walk matched only with an iterator object (node pointer inside
+  a small class, as std::list's iterator); plain node pointers gave four
+  registers in another order whatever the declaration order.

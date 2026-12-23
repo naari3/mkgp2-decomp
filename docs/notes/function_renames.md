@@ -770,6 +770,11 @@ Offset- or number-style names left alone, and why:
 - include/game/types/ClStr.h: ClStr is now a typedef of std::_RefCountedPtr<char, std::_Array<char> >
   (MSL); car.cpp calls its constructor as __ct__Q23std34_RefCountedPtr<c,Q23std9_Array<c>>FPc
   (bound to SharedPtr_Init until STLContainer.cpp carries that name).
+- car.cpp (12-23, lane 1): include/game/types/ClStr.h and StdLengthError.h are gone; car.cpp
+  uses MSL's <vector> (an MslObject now). Bitset_Dtor/TestBit/SetBit/Init/MaxSize are the weak
+  members of std::vector<bool> (__dt__, test_bit__, set__, init__, max_size__ of
+  Q23std30vector<b,Q23std12allocator<b>>), bound to the old names in
+  tools/extab_user_renames.json; the Bitset type is gone.
 - car.cpp (12-23, lane 1): the camera is clPlayCamera (types/clPlayCamera.h):
   AIOwn<clPlayCamera>, symbol __dt__19AIOwn<10PlayCamera>Fv ->
   __dt__21AIOwn<12clPlayCamera>Fv; KartEffectFadeTransit's constructor takes a

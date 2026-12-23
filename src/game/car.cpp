@@ -1,3 +1,4 @@
+#include <vector>
 #include "game/types/c_region.h"
 #pragma cplusplus off /* Vec3.h goes in as C (see below) */
 C_REGION_BEGIN
@@ -761,12 +762,6 @@ typedef struct ObstacleHitEvent {
 } ObstacleHitEvent;
 
 
-/* dynamic bitset (vector<bool>-like): cap = bits rounded to word, size = requested bits */
-typedef struct Bitset {
-    unsigned long cap;      /* 0x0 */
-    unsigned long size;     /* 0x4 */
-    unsigned long *data;    /* 0x8 */
-} Bitset;
 
 typedef struct StlListNode StlListNode;
 
@@ -776,11 +771,6 @@ typedef struct StlList {
     StlListNode *tail;      /* +0x8 */
 } StlList;
 
-/* inlined length_error exception object thrown by Bitset_Init */
-typedef struct BitsetLengthErr {
-    unsigned int *vt;   /* 0x0 */
-    char *str;          /* 0x4 */
-} BitsetLengthErr;
 
 
 
@@ -803,18 +793,7 @@ typedef struct StlListValRef {
     struct clCarObject *val; /* 0x4 */
 } StlListValRef;
 
-/* vector<bool>::reference-style proxy temp; the original keeps the dead ctor
- * stores, volatile fields reproduce them without disturbing the call args.
- * fakematch (volatile): the volatile members (and the volatile index stores in
- * ObjCollChecker's pair loop) keep those dead stores.
- * natural: a real bit-reference proxy class built by the bitset accessors. */
-typedef struct BitsetRef {
-    Bitset * volatile b;        /* 0x0 */
-    volatile unsigned long i;   /* 0x4 */
-} BitsetRef;
 
-unsigned char Bitset_TestBit(Bitset *self, unsigned long idx);
-void Bitset_SetBit(Bitset *self, unsigned long idx, unsigned char val);
 
 /* --- views for ItemEffect_Trap / ItemEffect_Projectile --- */
 
@@ -1105,11 +1084,6 @@ int ItemTable_FindExplosionItem(ItemCatEntry12 *tbl, int count, int itemId);
 int ItemTable_FindTrapItem(ItemCatEntry24 *tbl, int count, int itemId);
 int ItemTable_FindProjectileItem(ItemCatEntry20 *tbl, int count, int itemId);
 void CarObject_GetWallPoint(Vec3 *out, KartMovement *car);
-Bitset *Bitset_Dtor(Bitset *self, short flag);
-unsigned char Bitset_TestBit(Bitset *self, unsigned long idx);
-void Bitset_SetBit(Bitset *self, unsigned long idx, unsigned char val);
-void Bitset_Init(Bitset *self, unsigned long n, const unsigned char *pval);
-unsigned long Bitset_MaxSize(void);
 void *Quat_Dtor(void *self, short flag);
 void StlList_RemoveByValueField(StlList *l, StlListValRef key);
 #ifdef __MWERKS__
@@ -1150,7 +1124,6 @@ extern "C" void __dt__11ScopedTimerFv();
 extern "C" void Vec3c_Dtor();
 extern "C" void __dt__Q23std9exceptionFv();
 extern "C" void Collide__11clCarObjectFP10KartDriver(); /* clCarObject::Collide */
-extern "C" void RunCollisionSweep__12clCollPlayerFv(); /* clCollPlayer::RunCollisionSweep */
 extern "C" void TryStartByCategory__14ItemStateBlockFiPv(); /* ItemStateBlock::TryStartByCategory */
 extern "C" void Explosion__14ItemStateBlockFiPCv(); /* ItemStateBlock::Explosion */
 extern "C" void Trap__14ItemStateBlockFiPv(); /* ItemStateBlock::Trap */
@@ -1171,7 +1144,6 @@ __declspec(section ".extab_user") static const struct { unsigned int f0; unsigne
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_Tick = { 0x110A0000, 0x000003C4, 0x00000010, 0x00000000, 0x82000014, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; void *f7; unsigned int f8; void *f9; } extab_KartItem_PerFrameStep = { 0x184A0000, 0x00000320, 0x00A30018, 0x00000878, 0x00A20020, 0x00000000, 0x82000048, (void *)&Vec3c_Dtor, 0x8200003C, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; unsigned int f6; void *f7; unsigned int f8; void *f9; unsigned int f10; void *f11; } extab_CarObject_MainUpdate = { 0x314A0000, 0x00000504, 0x00D50010, 0x00000000, 0x0200000C, (void *)&Quat_Dtor, 0x0200001C, (void *)&Vec3c_Dtor, 0x02000028, (void *)&Vec3c_Dtor, 0x82000034, (void *)&Vec3c_Dtor };
-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; unsigned int f7; unsigned int f8; unsigned int f9; unsigned int f10; unsigned int f11; unsigned int f12; void *f13; unsigned int f14; void *f15; unsigned int f16; void *f17; } extab_CarObjectManager_RunKartKartCollisionSweep = { 0x480A0000, 0x00000080, 0x00170040, 0x000000F4, 0x00340038, 0x000001DC, 0x00490030, 0x0000030C, 0x00040038, 0x00000338, 0x00000040, 0x00000000, 0x020000F0, (void *)&__dt__15CollisionObjectFv, 0x02000148, (void *)&__dt__15CollisionObjectFv, 0x82000084, (void *)&Bitset_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_CarObject_FrameUpdate = { 0x104A0000, 0x00000040, 0x00170010, 0x00000000, 0x82000008, (void *)&__dt__11ScopedTimerFv };
 
 /* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
@@ -1205,9 +1177,6 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 };
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffect_Projectile = {
     (void *)&Projectile__14ItemStateBlockFiPv, 0x00000248, (void *)&extab_ItemEffect_Projectile
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_CarObjectManager_RunKartKartCollisionSweep = {
-    (void *)&RunCollisionSweep__12clCollPlayerFv, 0x0000036C, (void *)&extab_CarObjectManager_RunKartKartCollisionSweep
 };
 /* --- asm function bodies (.text order = fn address order) --- */
 C_REGION_END
@@ -4993,196 +4962,92 @@ void CarObject_GetWallPoint(Vec3 *out, KartMovement *car) { /* 0x80051DD0 size:0
     *out = car->wallPoint;
 }
 
-/* Matched 2026-11-10 (regalloc_patterns 90). Levers: the four start vectors are separate
- * .rodata objects addressed from the pooled base (an out-of-bounds view of sSpeedCurves
- * changes the 12-byte copies), the collide callback is a real virtual call, the index
- * of the outer loop reaches the bitset calls as int so no shared (unsigned long)i temp
- * is coalesced with it, and &bs is written at each use instead of a pointer local. */
+/* The bitset is std::vector<bool>; its weak members (init, test_bit, set,
+ * max_size and the destructor) are generated here. */
+#pragma exceptions reset
+/* The list walk of RunCollisionSweep uses an iterator object, as the
+ * original's std::list iterator did (a plain node pointer gives other
+ * registers). TODO: clCollPlayer's list as the real std::list. */
+struct SweepIt {
+    StlListNode *n;
+    SweepIt(StlListNode *p) : n(p) {}
+    bool operator!=(const SweepIt &o) const { return n != o.n; }
+    SweepIt &operator++() { n = n->next; return *this; }
+    clCarObject *operator*() const { return n->obj; }
+};
 void clCollPlayer::RunCollisionSweep() { /* 0x80051DEC size:0x36C CarObjectManager_RunKartKartCollisionSweep */
-    CollProbe objA;
-    CollProbe objB;
-    float mtxA[12];
-    float mtxB[12];
-    Bitset bs;
-    float scrA[4];
-    Vec3 halfA;
-    Vec3 centerA;
-    float scrB[4];
-    Vec3 halfB;
-    Vec3 centerB;
-    BitsetRef ref1;
-    BitsetRef ref2;
-    BitsetRef ref3;
-    BitsetRef ref4;
-    BitsetRef ref5;
-    unsigned char flagFalse;
-    StlListNode *na;
-    StlListNode *nb;
-    StlListNode *sent;
     int i;
     int j;
-    float *mt;
-    int k;
-    Bitset *bp;
-    unsigned long n;                /* count temp for Bitset_Init */
 
     frame = frame + 1;
     if (frame < g_carObjectCount) {
         return;
     }
     frame = 0;
-    flagFalse = 0;
-    n = list.l.count;
-    bs.cap = 0;
-    bs.size = 0;
-    bs.data = 0;
-    Bitset_Init(&bs, n, &flagFalse);
-    bp = &bs;
-    for (k = 0; k < list.l.count; k++) {
-        unsigned long uk = k;
-        ref1.b = bp;
-        ref1.i = uk;
-        Bitset_SetBit(bp, uk, 0);
+    std::vector<bool> done(list.l.count, false);
+    for (int k = 0; k < list.l.count; k++) {
+        done[k] = false;
     }
-    {
-    na = list.l.tail;
-    sent = (StlListNode *)&list.l.head;
-        i = 0;
-    /* fakematch (volatile): the volatile index stores into ref2/ref4 below are
-     * the BitsetRef dead stores. natural: bitset[i] through a proxy class. */
+    SweepIt na(list.l.tail);
+    SweepIt nb(list.l.tail);
+    SweepIt sent((StlListNode *)&list.l.head);
+    i = 0;
     while (na != sent) {
-        ref2.b = &bs;
-        *(volatile int *)&ref2.i = i;
         nb = list.l.tail;
-        if (!((unsigned char (*)(Bitset *, int))Bitset_TestBit)(&bs, i)) {
+        if (!done[i]) {
             j = 0;
-            __ct__15CollisionObjectFii(&objA, -1, 0);
-            mt = na->obj->movement.p->orientation[0];
+            CollisionObject objA(-1, 0);
+            float mtxA[12];
+            float scrA[4];
+            float *mt = (*na)->movement.p->orientation[0];
             Mtx4x4_TransposeTo4x3(mt, mtxA);
             HSD_MtxGetRotation(mtxA, scrA);
-            halfA = sSweepHalfExtentA;
+            Vec3 halfA = sSweepHalfExtentA;
             halfA.x = lbl_806D27AC * scrA[0];
             halfA.y = lbl_806D27AC * scrA[1];
             halfA.z = lbl_806D27AC * scrA[2];
-            centerA = sSweepCentreA;
+            Vec3 centerA = sSweepCentreA;
             centerA.x = mt[12];
             centerA.y = mt[13];
             centerA.z = mt[14];
             CollisionObject_SetBox(&objA, &centerA, &halfA, lbl_806D2704, lbl_806D27B0, lbl_806D2714);
             while (nb != sent) {
-                if (i != j) {
-                    ref3.i = j;
-                    ref3.b = &bs;
-                    if (!Bitset_TestBit(&bs, j)) {
-                        __ct__15CollisionObjectFii(&objB, -1, 0);
-                        mt = nb->obj->movement.p->orientation[0];
-                        Mtx4x4_TransposeTo4x3(mt, mtxB);
-                        HSD_MtxGetRotation(mtxB, scrB);
-                        halfB = sSweepHalfExtentB;
-                        halfB.x = lbl_806D27AC * scrB[0];
-                        halfB.y = lbl_806D27AC * scrB[1];
-                        halfB.z = lbl_806D27AC * scrB[2];
-                        centerB = sSweepCentreB;
-                        centerB.x = mt[12];
-                        centerB.y = mt[13];
-                        centerB.z = mt[14];
-                        CollisionObject_SetBox(&objB, &centerB, &halfB, lbl_806D2704, lbl_806D27B0, lbl_806D2714);
-                        if (g_objCollChecker) {
-                            if (CollisionTest_CalcPenetration(g_objCollChecker, &objA, &objB) > lbl_806D26EC) {
-                                na->obj->Collide(nb->obj->driver.p);
-                                nb->obj->Collide(na->obj->driver.p);
-                                *(volatile int *)&ref4.i = i;
-                                ref4.b = &bs;
-                                ((void (*)(Bitset *, int, unsigned char))Bitset_SetBit)(&bs, i, 1);
-                                ref5.i = j;
-                                ref5.b = &bs;
-                                Bitset_SetBit(&bs, j, 1);
-                                __dt__15CollisionObjectFv(&objB, -1);
-                                break;
-                            }
-                        }
-                        __dt__15CollisionObjectFv(&objB, -1);
+                if (i != j && !done[j]) {
+                    CollisionObject objB(-1, 0);
+                    float mtxB[12];
+                    float scrB[4];
+                    mt = (*nb)->movement.p->orientation[0];
+                    Mtx4x4_TransposeTo4x3(mt, mtxB);
+                    HSD_MtxGetRotation(mtxB, scrB);
+                    Vec3 halfB = sSweepHalfExtentB;
+                    halfB.x = lbl_806D27AC * scrB[0];
+                    halfB.y = lbl_806D27AC * scrB[1];
+                    halfB.z = lbl_806D27AC * scrB[2];
+                    Vec3 centerB = sSweepCentreB;
+                    centerB.x = mt[12];
+                    centerB.y = mt[13];
+                    centerB.z = mt[14];
+                    CollisionObject_SetBox(&objB, &centerB, &halfB, lbl_806D2704, lbl_806D27B0, lbl_806D2714);
+                    if (g_objCollChecker && CollisionTest_CalcPenetration(g_objCollChecker, &objA, &objB) > lbl_806D26EC) {
+                        (*na)->Collide((*nb)->driver.p);
+                        (*nb)->Collide((*na)->driver.p);
+                        done[i] = true;
+                        done[j] = true;
+                        break;
                     }
                 }
-                nb = nb->next;
+                ++nb;
                 j++;
             }
-            __dt__15CollisionObjectFv(&objA, -1);
         }
-        na = na->next;
+        ++na;
         i++;
     }
-    }
-    if (bs.data) {
-        MemoryManager_TimedFree(bs.data);
-    }
 }
-#pragma exceptions reset
 
 /* The vtable, the base list and the RTTI of clCollPlayer and the weak
  * teSingleton<clCollPlayer> table and destructor are generated here. */
 clCollPlayer::~clCollPlayer() {} /* 0x80052158 CarObjectManager_Dtor */
-C_REGION_BEGIN
-
-/* Bitset deleting dtor: free word buffer, then free self when flag > 0 */
-Bitset *Bitset_Dtor(Bitset *self, short flag) { /* 0x80052200 size:0x5C */
-    if (self) {
-        if (self->data) {
-            MemoryManager_TimedFree(self->data);
-        }
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
-
-unsigned char Bitset_TestBit(Bitset *self, unsigned long idx) { /* 0x8005225C size:0x2C */
-    return ((1 << (idx & 0x1f)) & self->data[idx >> 5]) != 0;
-}
-
-void Bitset_SetBit(Bitset *self, unsigned long idx, unsigned char val) { /* 0x80052288 size:0x48 */
-    unsigned long w = idx >> 5;
-    unsigned long mask = 1 << (idx & 0x1f);
-    if (val) {
-        self->data[w] |= mask;
-    } else {
-        self->data[w] &= ~mask;
-    }
-}
-
-/* The exception hierarchy and string member generate Bitset_Init's cleanup
- * actions. Read-only exception names replace the corresponding raw pool data. */
-C_REGION_END
-#include "game/types/StdLengthError.h"
-
-/* A boolean bitset initializes every storage word to the same bit value. */
-static inline unsigned long Bitset_FillWord(unsigned char value) {
-    return value ? 0xFFFFFFFF : 0;
-}
-
-extern "C" void Bitset_Init(Bitset *self, unsigned long n, const unsigned char *pval) {
-    if (n > Bitset_MaxSize()) throw std::length_error((const char *)"vector::construction length error");
-    if (n != 0) {
-        self->size = n;
-        self->cap = n + 32 - (((n - 1) & 31) + 1);
-        unsigned long words = (self->cap - 1) / 32 + 1;
-        self->data = (unsigned long *)Alloc(words * sizeof(unsigned long));
-        unsigned long fill = Bitset_FillWord(*pval);
-        for (unsigned long i = 0; i < words; i++) self->data[i] = fill;
-    }
-}
-C_REGION_BEGIN
-static const char lbl_802EDADC[18] = "std::length_error";
-static const char lbl_802EDAF0[15] = "std::exception";
-static const char lbl_802EDB00[17] = "std::logic_error";
-static const char lbl_802EDB14[10] = "exception";
-
-
-
-unsigned long Bitset_MaxSize(void) { /* 0x80052494 size:0x8 */
-    return 0xFFFFFFFF;
-}
 
 /* The `this -= 12` thunks of clCarObject's clHitReaction slots
  * (0x8005249C..0x800524CC) are generated by the compiler at the end of the
@@ -5194,7 +5059,6 @@ unsigned long Bitset_MaxSize(void) { /* 0x80052494 size:0x8 */
  * CW emit this function one slot late, so this source position yields the
  * target .text order (Quat_Dtor, remove, StlList_EraseRange); here it also
  * gets no auto extab, so the manual entry above stays. */
-C_REGION_END
 static inline StlEraseIter StlList_EraseInl(StlList *l, StlEraseIter first, StlEraseIter last) {
     if (first.node == last.node) {
         return last;
@@ -5272,8 +5136,6 @@ C_REGION_BEGIN
  * excluded by the 14.1 mix rule (manual-extab asm fns precede). Same class as
  * __dt__20AIOwn<11WarpAutoRun>Fv/800528B0 (exceptions-on-eh-scaffolding-unpromotable). */
 C_REGION_END
-inline void *operator new(size_t, void *p) { return p; }
-inline void operator delete(void *, void *) {}
 
 struct StlInsNodeGuard {
     StlInsNode **allocator;
@@ -5361,3 +5223,7 @@ void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovement *mv, floa
 }
 C_REGION_END
 
+/* MWCC instantiates templates (std::vector<bool>, std::length_error) at the
+ * end of the unit with the pragmas in force there: C++ and exceptions on. */
+#pragma cplusplus on
+#pragma exceptions on
