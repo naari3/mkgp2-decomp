@@ -49,7 +49,7 @@ typedef clInputInterface InputPlayer;
 #include "game/types/HUD.h"
 
 extern "C" {
-extern VObj *g_drawManager;
+#include "game/types/clDrawManager.h"
 extern VObj *g_itemBoxManager;
 extern VObj *g_screenEffect;
 extern unsigned char g_raceEnded, g_lakituStartAnimDone, g_autoAccelerate;
@@ -64,7 +64,6 @@ extern int g_characterId, g_roundIndex, g_ccClass, g_pcbSlotMode, g_courseObject
 #include "game/TransparentDraw.h"
 void CObj_DebugVizPathFlush(void*);
 #include "game/auto_ONKARTHIT_block.h"
-void Object_RenderJObjIfWithinRange(void*);
 #include "game/CourseEnvironment.h"
 #include "game/clItemBoxManager.h"
 void DrawEffect_TickAndCull();
@@ -252,7 +251,7 @@ clCGameYI::clCGameYI() {
     RankingTable_Init(GetRaceContextPtr()); g_pcbSlotMode=0; SoundDriver_GetOrCreate(0);
     float x,z; GetStartPosition(0,&x,0,&z);
     car=(clCarObject*)new CICar(&x,&z); car->coinSePending=0; car->coinSeFE=0;
-    {KartDriver*r=CarObject_GetRenderObj(car); r->visible_238=1;}
+    {KartDriver*r=CarObject_GetRenderObj(car); r->effectsEnabled=1;}
     {KartDriver*r=CarObject_GetRenderObj(car); r->localPlayer=1;}
     SetPlayerCarObject(car);
     lakitu=new LakituStart("jyugemu_start.dat",0,0.0f,0.0f,0.0f);

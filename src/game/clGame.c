@@ -440,7 +440,7 @@ void *mametch_handle_dat[49] = {
 typedef struct CharacterDataRow {
     void *name;
     void *driver_model;
-    void *kart_model;
+    void *bone_model;
     void *p0C[4];
     float winAnimEnd;
     unsigned char flag20;

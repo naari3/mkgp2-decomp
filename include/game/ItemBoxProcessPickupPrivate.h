@@ -11,7 +11,7 @@ extern int g_multiItemByCount[39];
 extern void *CarObject_GetRenderObj(void *);
 extern int KartMovement_GetCurrentItemId(void *);
 extern unsigned char KartMovement_EquipItem(void *, int);
-extern unsigned char KartItem_GetCarObjectState_2bc(void *);
+extern unsigned char KartItem_IsJumping(void *);
 extern unsigned char Input_IsItemButtonPressed(void *);
 extern unsigned char ItemUse_Gateway(void *, int, float);
 extern void *StrPcb_GetInstance(void);

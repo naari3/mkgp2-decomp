@@ -14,7 +14,6 @@
 #include "game/types/XZ.h"
 #include "game/types/Rect.h"
 #include "game/types/clInputInterface.h"
-#include "game/types/KartMove.h"
 #include "game/types/ResCtrl.h"
 typedef Vec3 Vec;
 
@@ -197,7 +196,7 @@ extern "C" {
 extern void *g_raceCamera;
 extern VObj *g_itemBoxManager;
 extern VObj *g_screenEffect;
-extern VObj *g_drawManager;
+#include "game/types/clDrawManager.h"
 void WeatherSystem_Dtor(VObj *w, int del);
 void SetPlayerCarObject(void *car);
 void VfxSlotMgr_Shutdown(void);
@@ -333,7 +332,7 @@ clCGameDN::clCGameDN() {
     CarObject_SetPosition(car, &pos);
     {
         KartDriver *r = CarObject_GetRenderObj(car);
-        r->visible_238 = 1;
+        r->effectsEnabled = 1;
     }
     {
         KartDriver *r = CarObject_GetRenderObj(car);
@@ -496,7 +495,7 @@ extern "C" void JumpGauge_Update(JumpGauge *g, clCarObject *car) {
             g->start = 0;
             g->running = 0;
             g->landed = 0;
-            car->stepping = 1;
+            car->physicsOn = 1;
             { KartDriver *r = CarObject_GetRenderObj(car); r->animStep = 1.0f; }
             { KartDriver *r = CarObject_GetRenderObj(car); r->dt = 1.0f; }
             {
@@ -514,9 +513,9 @@ extern "C" void JumpGauge_Update(JumpGauge *g, clCarObject *car) {
             g->count = 0;
             float h = TornadoEffect_GetSpinAngle(KartItem_GetCarObjectSoundCh(car));
             memcpy(g->mtx, CarObject_GetTransformMatrix(car), 0x40);
-            car->stepping = 1;
+            car->physicsOn = 1;
             CarObject_FrameUpdate(car, 0);
-            car->stepping = 0;
+            car->physicsOn = 0;
             if (!CarObject_IsAirborne(car)) {
                 if (SoundMgr_IsActive(0x42) == 1) {
                     SoundMgr_FadeOut(0x42, 1);
@@ -883,7 +882,6 @@ struct TransitionEffect;
 struct ItemBoxManager;
 
 extern "C" {
-extern VObj *g_drawManager;
 extern VObj *g_screenEffect;
 extern VObj *g_itemBoxManager;
 #include "game/TransparentDraw.h"
@@ -896,7 +894,7 @@ void HudManager_DrawAll(void *p);
 void HSD_StateInvalidate(int state);
 }
 
-static inline VObj *GetDrawMan() {
+static inline clDrawManager *GetDrawMan() {
     return SINGLETON_INSTANCE(g_drawManager);
 }
 
@@ -1077,7 +1075,7 @@ extern "C" void JumpDistanceMode_HandlePhysics(clCGameDN *self) {
             self->speed = KartMovement_GetVelocityMagnitude(CarObject_GetRenderObj(self->car));
         }
         steer = 0.0f;
-        heading = ((KartMove *)self->car->movement)->yaw;
+        heading = ((KartMovement *)self->car->movement)->yaw;
         heading = WrapAngle(heading);
         if (g_reverseRoundFlag == 0) {
             if (heading <= 175.0f) {

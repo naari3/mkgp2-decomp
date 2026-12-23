@@ -272,7 +272,7 @@ extern void KartDriver_SetWheel3TranslateY(void *, float);
 extern void KartDriver_SetTireYaw(void *, float);
 extern void KartDriver_SetTirePitchAndPropeller(void *, float);
 extern void KartEffectFadeTransit_Dtor();
-extern unsigned int KartEffectFadeTransit_GetActiveValue(void *);
+extern unsigned int KartEffectFadeTransit_GetLevel(void *);
 extern void KartEffectFadeTransit_Init();
 extern unsigned char KartEffectFadeTransit_IsActive(void *obj);
 extern void KartEffectFadeTransit_Tick(void *);
@@ -509,7 +509,7 @@ extern unsigned int __vt__11clCarObject[];
  * [ 18] 0x8004E2B0 size:0x368   global KartItem_Dtor
  * [ 19] 0x8004E618 size:0x7BC   global CarObject_Init
  * [ 20] 0x8004EDD4 size:0x204   global KartItem_UpdateShadowBillboardAndViewport
- * [ 21] 0x8004EFD8 size:0x24    global KartItem_AdvanceAnim3c
+ * [ 21] 0x8004EFD8 size:0x24    global KartItem_GetBoostLevel
  * [ 22] 0x8004EFFC size:0x44    global CarObject_CalcSpeedRatio
  * [ 23] 0x8004F040 size:0xB8    global KartItem_GetMaxSpeedWithBonus
  * [ 24] 0x8004F0F8 size:0x28    global KartItem_GetCurrentSpeedWithBonus
@@ -520,12 +520,12 @@ extern unsigned int __vt__11clCarObject[];
  * [ 29] 0x8004F144 size:0x8     global KartItem_GetByte_f4
  * [ 30] 0x8004F14C size:0x10    global KartItem_GetBoostArmedAndTimer
  * [ 31] 0x8004F15C size:0xC     global CarObject_IsAirborne
- * [ 32] 0x8004F168 size:0xC     global KartItem_GetCarObjectState_2bc
+ * [ 32] 0x8004F168 size:0xC     global KartItem_IsJumping
  * [ 33] 0x8004F174 size:0x58    global KartItem_ResetStrPcbToIdle
  * [ 34] 0x8004F1CC size:0x6C    global KartItem_SetStrPcbIntensityFromSpeed
- * [ 35] 0x8004F238 size:0x58    global KartItem_SetStrPcbCmd2fFromFloat
- * [ 36] 0x8004F290 size:0x58    global KartItem_SetStrPcbCmd2eFromFloat
- * [ 37] 0x8004F2E8 size:0x58    global KartItem_SetStrPcbCmd2dFromFloat
+ * [ 35] 0x8004F238 size:0x58    global KartItem_SetStrPcbVibrationLevel
+ * [ 36] 0x8004F290 size:0x58    global KartItem_SetStrPcbDamperLevel
+ * [ 37] 0x8004F2E8 size:0x58    global KartItem_SetStrPcbForceLevel
  * [ 38] 0x8004F340 size:0x110   global KartItem_CancelActiveEffect
  * [ 39] 0x8004F450 size:0xA4    global CarObject_ApplyDriftBoost
  * [ 40] 0x8004F4F4 size:0xC     global KartMovement_SetMueScale
@@ -534,8 +534,8 @@ extern unsigned int __vt__11clCarObject[];
  * [ 43] 0x8004F540 size:0x20    global KartItem_SetCarVelocityVec3
  * [ 44] 0x8004F560 size:0x24    global KartItem_StopCarObjectSE
  * [ 45] 0x8004F584 size:0xA4    global KartItem_TryArmBoostOnLanding
- * [ 46] 0x8004F628 size:0xC     global KartItem_SetCarObjectField2d4Float
- * [ 47] 0x8004F634 size:0xC     global KartItem_SetCarObjectField1c8Float
+ * [ 46] 0x8004F628 size:0xC     global KartItem_SetMaxFallSpeed
+ * [ 47] 0x8004F634 size:0xC     global KartItem_SetYaw
  * [ 48] 0x8004F640 size:0x28    global CarObject_SetPosition
  * [ 49] 0x8004F668 size:0x24    global CarObject_SetMatrix
  * [ 50] 0x8004F68C size:0x24    global CarObject_SetRotation
@@ -556,12 +556,12 @@ extern unsigned int __vt__11clCarObject[];
  * [ 65] 0x80051648 size:0x1EC   global ItemEffect_Explosion
  * [ 66] 0x80051834 size:0x23C   global ItemEffect_Trap
  * [ 67] 0x80051A70 size:0x248   global ItemEffect_Projectile
- * [ 68] 0x80051CB8 size:0x38    global ItemTable_FindEntryByIdStride16
- * [ 69] 0x80051CF0 size:0x38    global ItemTable_FindEntryByIdStride12_v1
- * [ 70] 0x80051D28 size:0x38    global ItemTable_FindEntryByIdStride12_v2
- * [ 71] 0x80051D60 size:0x38    global ItemTable_FindEntryByIdStride24
- * [ 72] 0x80051D98 size:0x38    global ItemTable_FindEntryByIdStride20
- * [ 73] 0x80051DD0 size:0x1C    global CarObject_GetField304Vec3
+ * [ 68] 0x80051CB8 size:0x38    global ItemTable_FindBossGrabItem
+ * [ 69] 0x80051CF0 size:0x38    global ItemTable_FindTornadoItem
+ * [ 70] 0x80051D28 size:0x38    global ItemTable_FindExplosionItem
+ * [ 71] 0x80051D60 size:0x38    global ItemTable_FindTrapItem
+ * [ 72] 0x80051D98 size:0x38    global ItemTable_FindProjectileItem
+ * [ 73] 0x80051DD0 size:0x1C    global CarObject_GetWallPoint
  * [ 74] 0x80051DEC size:0x36C   global CarObjectManager_RunKartKartCollisionSweep
  * [ 75] 0x80052158 size:0xA8    global CarObjectManager_Dtor (clCollPlayer::~clCollPlayer)
  * [ 76] 0x80052200 size:0x5C    global Bitset_Dtor
@@ -703,12 +703,12 @@ typedef struct KartMovementSpeedView {
     float impact1b4;                 /* 0x1b4 */
     float impactCap1b8;              /* 0x1b8 */
     char pad_0x1bc[0xc];
-    float accel1c8;                  /* 0x1c8 */
+    float yaw;                  /* 0x1c8 */
     char pad_0x1cc[0xf0];
-    unsigned char state2bc;          /* 0x2bc */
-    unsigned char airborne2bd;       /* 0x2bd */
+    unsigned char jumping;          /* 0x2bc */
+    unsigned char airborne;       /* 0x2bd */
     char pad_0x2be[0x16];
-    float steer2d4;                  /* 0x2d4 */
+    float maxFallSpeed;                  /* 0x2d4 */
     float speedScale2d8;             /* 0x2d8 */
     char pad_0x2dc[0x4];
     float coinBonus;                 /* 0x2e0 */
@@ -792,10 +792,10 @@ typedef struct IdFlagPair {
     int b;
 } IdFlagPair;
 
-/* CarObject aux view: Vec3 copied out by CarObject_GetField304Vec3 */
+/* CarObject aux view: Vec3 copied out by CarObject_GetWallPoint */
 typedef struct CarObjAux304View {
     char pad_0x0[0x304];
-    Vec3 vec304;                       /* 0x304 */
+    Vec3 wallPoint;                       /* 0x304 */
 } CarObjAux304View;
 
 typedef struct ItemEffectLane {
@@ -1182,16 +1182,16 @@ typedef struct KartMovementTickView {
     float velY;                 /* 0x180 */
     float velZ;                 /* 0x184 */
     char pad_0x188[0x134];
-    unsigned char state2bc;     /* 0x2bc */
-    unsigned char airborne2bd;  /* 0x2bd */
-    unsigned char flag2be;      /* 0x2be */
+    unsigned char jumping;     /* 0x2bc */
+    unsigned char airborne;  /* 0x2bd */
+    unsigned char landed;      /* 0x2be */
     char pad_0x2bf[0x5];
     int col2c4;                 /* 0x2c4 */
     int col2c8;                 /* 0x2c8 */
     char pad_0x2cc[0x8];
-    float steer2d4;             /* 0x2d4 */
+    float maxFallSpeed;             /* 0x2d4 */
     char pad_0x2d8[0x4];
-    unsigned char flag2dc;      /* 0x2dc */
+    unsigned char yawThresholdExceeded;      /* 0x2dc */
 } KartMovementTickView;
 
 typedef struct KartItemTickView {
@@ -1315,7 +1315,7 @@ extern "C" void *KartItem_Dtor(KartItemObj *self, short flag);
 #pragma cplusplus off
 C_REGION_BEGIN
 void KartItem_UpdateShadowBillboardAndViewport(KartItemOpsView *self, int arg2, int arg3);
-unsigned int KartItem_AdvanceAnim3c(const KartItemOpsView *self);
+unsigned int KartItem_GetBoostLevel(const KartItemOpsView *self);
 float CarObject_CalcSpeedRatio(KartItemOpsView *self);
 float KartItem_GetMaxSpeedWithBonus(KartItemOpsView *self);
 float KartItem_GetCurrentSpeedWithBonus(const KartItemOpsView *self);
@@ -1326,12 +1326,12 @@ void *CarObject_GetRenderObj(CarObjGetterView *self);
 unsigned char KartItem_GetByte_f4(CarObjGetterView *self);
 unsigned char KartItem_GetBoostArmedAndTimer(CarObjGetterView *self, float *outTimer);
 unsigned char CarObject_IsAirborne(CarObjGetterView *self);
-unsigned char KartItem_GetCarObjectState_2bc(CarObjGetterView *self);
+unsigned char KartItem_IsJumping(CarObjGetterView *self);
 void KartItem_ResetStrPcbToIdle(KartItemOpsView *self);
 void KartItem_SetStrPcbIntensityFromSpeed(KartItemOpsView *self, float speed);
-void KartItem_SetStrPcbCmd2fFromFloat(KartItemOpsView *self, float value);
-void KartItem_SetStrPcbCmd2eFromFloat(KartItemOpsView *self, float value);
-void KartItem_SetStrPcbCmd2dFromFloat(KartItemOpsView *self, float value);
+void KartItem_SetStrPcbVibrationLevel(KartItemOpsView *self, float value);
+void KartItem_SetStrPcbDamperLevel(KartItemOpsView *self, float value);
+void KartItem_SetStrPcbForceLevel(KartItemOpsView *self, float value);
 int KartItem_CancelActiveEffect(KartItemOpsView *self);
 unsigned char CarObject_ApplyDriftBoost(KartItemOpsView *self, int id, float amount);
 void KartMovement_SetMueScale(KartItemOpsView *self, float v);
@@ -1340,8 +1340,8 @@ void KartItem_GetCarVelocityVec3(KartItemOpsView *self, Vec3 *out);
 void KartItem_SetCarVelocityVec3(KartItemOpsView *self, Vec3 *v);
 void KartItem_StopCarObjectSE(KartItemOpsView *self, float y);
 unsigned char KartItem_TryArmBoostOnLanding(KartItemOpsView *self, unsigned char spin);
-void KartItem_SetCarObjectField2d4Float(KartItemOpsView *self, float v);
-void KartItem_SetCarObjectField1c8Float(KartItemOpsView *self, float v);
+void KartItem_SetMaxFallSpeed(KartItemOpsView *self, float v);
+void KartItem_SetYaw(KartItemOpsView *self, float v);
 void CarObject_SetPosition(KartItemOpsView *self, void *pos);
 void CarObject_SetMatrix(const KartItemOpsView *self, float *mtx);
 void CarObject_SetRotation(const KartItemOpsView *self, float *m);
@@ -1555,12 +1555,12 @@ int ItemEffect_TryStartByCategory(ItemStateBlock *self, int itemId, void *arg);
 void ItemEffect_Explosion(ItemStateBlock *self, int idx, const void *arg);
 void ItemEffect_Trap(ItemStateBlock *self, int idx, void *arg);
 void ItemEffect_Projectile(ItemStateBlock *self, int idx, void *arg);
-int ItemTable_FindEntryByIdStride16(ItemCatEntry16 *tbl, int count, int itemId);
-int ItemTable_FindEntryByIdStride12_v1(ItemCatEntry12 *tbl, int count, int itemId);
-int ItemTable_FindEntryByIdStride12_v2(ItemCatEntry12 *tbl, int count, int itemId);
-int ItemTable_FindEntryByIdStride24(ItemCatEntry24 *tbl, int count, int itemId);
-int ItemTable_FindEntryByIdStride20(ItemCatEntry20 *tbl, int count, int itemId);
-void CarObject_GetField304Vec3(Vec3 *out, CarObjAux304View *car);
+int ItemTable_FindBossGrabItem(ItemCatEntry16 *tbl, int count, int itemId);
+int ItemTable_FindTornadoItem(ItemCatEntry12 *tbl, int count, int itemId);
+int ItemTable_FindExplosionItem(ItemCatEntry12 *tbl, int count, int itemId);
+int ItemTable_FindTrapItem(ItemCatEntry24 *tbl, int count, int itemId);
+int ItemTable_FindProjectileItem(ItemCatEntry20 *tbl, int count, int itemId);
+void CarObject_GetWallPoint(Vec3 *out, CarObjAux304View *car);
 void CarObjectManager_RunKartKartCollisionSweep(CarObjectManager *self);
 Bitset *Bitset_Dtor(Bitset *self, short flag);
 unsigned char Bitset_TestBit(Bitset *self, unsigned long idx);
@@ -1999,7 +1999,7 @@ public:
     int fc0, fc4, coinCountC8;          /* 0xc0 */
     float fcc;                          /* 0xcc */
     int fd0;                            /* 0xd0 */
-    unsigned char fd4, fd5;             /* 0xd4 */
+    unsigned char physicsOn, fd5;             /* 0xd4 */
     int fd8;                            /* 0xd8 */
     unsigned char fdc;                  /* 0xdc */
     int fe0;                            /* 0xe0 */
@@ -2761,7 +2761,7 @@ void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
         mv3 = self->movement;
         s.col2c4 = mv3->col2c4;
         s.col2c8 = mv3->col2c8;
-        if (mv3->state2bc == 0 && mv3->airborne2bd == 0) {
+        if (mv3->jumping == 0 && mv3->airborne == 0) {
             KartMovementTickView *mv4;
 
             if (ItemStateGuard_IsActive(self->stateBlock->guard) == 0) {
@@ -2772,14 +2772,14 @@ void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
                 KartAudioChannel_PlayColorMatchSE(snd, s.col2c4, s.col2c8,
                                                   KartMovement_CalcSpeedWithCoinBonus(self->movement, 0));
             }
-            if (self->movement->flag2be == 1) {
+            if (self->movement->landed == 1) {
                 TornadoEffect_ResumeTireEffect(self->effectObj, 2.3f * self->airTimerB8);
                 if (self->strPcbGate20 != 0) {
                     StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, -1.0f);
                 }
             }
             mv4 = self->movement;
-            cond = (mv4->airborne2bd == 1) ? 0 : mv4->flag2dc;
+            cond = (mv4->airborne == 1) ? 0 : mv4->yawThresholdExceeded;
             if (cond == 1) {
                 MediaBoard_PollCompletion(self->soundCtrl, 1.0f);
                 TornadoEffect_SetTireStrengthAndRate(self->effectObj, 1.0f, 0.0f);
@@ -2797,14 +2797,14 @@ void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
             TornadoEffect_SuppressTireEffect(self->effectObj);
         }
     }
-    if (self->movement->airborne2bd == 1) {
+    if (self->movement->airborne == 1) {
         self->airTimerB8 += 0.016666668f;
         if (self->airCapBC > 0.0f && self->airTimerB8 > self->airCapBC) {
-            self->movement->steer2d4 = 80.0f;
+            self->movement->maxFallSpeed = 80.0f;
         }
     } else {
         self->airTimerB8 = 0.0f;
-        self->movement->steer2d4 = 35.0f;
+        self->movement->maxFallSpeed = 35.0f;
     }
     if (KartEffectFadeTransit_IsActive(self->boostObj) == 0) {
         if (self->driftTimer10C > 0.78f) {
@@ -2821,7 +2821,7 @@ void KartItem_Tick(KartItemTickView *self) { /* 0x8004BAAC size:0x874 */
         drift = self->driftTimer10C;
         mv5 = self->movement;
         if (gate == 1) {
-            if (mv5->airborne2bd == 1 && self->airTimerB8 > 0.06666667f) {
+            if (mv5->airborne == 1 && self->airTimerB8 > 0.06666667f) {
                 drift *= 1.1f;
                 vol = Saturate_Double(drift * (mv5->speed / mv5->table[mv5->tableIdx].refSpeed),
                                       0.0f, drift);
@@ -2934,7 +2934,7 @@ typedef struct PfsKartView {
     char pad_0xc4[0x4];
     int coinCountC8;            /* 0xc8 */
     char pad_0xcc[0x8];
-    unsigned char physModeD4;   /* 0xd4 */
+    unsigned char physicsOn;   /* 0xd4 */
     char pad_0xd5[0xf];
     float decayE4;              /* 0xe4 */
     float depthE8;              /* 0xe8 */
@@ -3007,7 +3007,7 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
          * of a struct whose other half is passed to a function, every store
          * is a worst-case one and the copy needs fifteen hand-ordered
          * temporaries. */
-        mode = self->physModeD4;
+        mode = self->physicsOn;
         float *mp = mtxPrev;
         int ci;
         for (ci = 0; ci < 16; ci++) {
@@ -3054,7 +3054,7 @@ extern "C" void KartItem_PerFrameStep(PfsKartView *self, void *arg) { /* 0x8004C
     if (self->movement->gate244 == 1) {
         if (self->timerC0 <= 0) {
             if ((self->ownerDriver->itemBus->flags & 0x30000000ULL) == 0) {
-                CarObject_GetField304Vec3(&v304, (CarObjAux304View *)self->movement);
+                CarObject_GetWallPoint(&v304, (CarObjAux304View *)self->movement);
                 *(Vec3 *)&v_pos = v304;
                 SoundObj_PlaySE(self->soundCtrl, 0x11);
                 SoundObj_PlaySE_Direct(self->soundCtrl, 0x59);
@@ -3345,7 +3345,7 @@ extern "C" void CarObject_ProcessWarpAndDash(CarObjWarpView *self) { /* 0x8004D1
 
     if (WarpZone_CheckEntry(self->warpCtx, mv->transform[12], mv->transform[13], mv->transform[14]) == 1) {
         WarpAutoRun_OnEnter(self->warpCtx, mv->transform[12], mv->transform[13], mv->transform[14],
-                            self->movement->accel1c8, self->movement->velX, self->movement->velY,
+                            self->movement->yaw, self->movement->velX, self->movement->velY,
                             self->movement->velZ);
         if (self->strPcbGate20 == 1) {
             CameraEffect_Apply(SINGLETON_INSTANCE(g_screenEffect), 1.2f, 6);
@@ -3361,7 +3361,7 @@ extern "C" void CarObject_ProcessWarpAndDash(CarObjWarpView *self) { /* 0x8004D1
         self->inWarpF4 = 0;
     }
     dash = DashZone_ProcessAutoRun(self->warpCtx, mv->transform[12], mv->transform[13], mv->transform[14],
-                                   self->movement->accel1c8);
+                                   self->movement->yaw);
     if (dash == 1) {
         float vx, vy, vz, yaw;
         KartMovementSpeedView *m = self->movement;
@@ -3377,7 +3377,7 @@ extern "C" void CarObject_ProcessWarpAndDash(CarObjWarpView *self) { /* 0x8004D1
         WarpAutoRun_GetParam(self->warpCtx, &vx, &vy, &vz, &yaw);
         Vec3c vel(vx, vy, vz);
         CarObject_SetWarpVelocity(self->movement, vel);
-        self->movement->accel1c8 = yaw;
+        self->movement->yaw = yaw;
         self->upX = 0.0f;
         self->upY = 1.0f;
         self->upZ = 0.0f;
@@ -4106,7 +4106,7 @@ clCarObject::clCarObject(int slot, int character, float x, float y, float z, int
       probe5c(new ((const char *)lbl_806D27DC, 0x18e) CollisionObject(-1, 0)),
       f9c(lbl_806D26EC), fa0(lbl_806D26EC), fa4(lbl_806D26EC), fa8(0), fac(lbl_806D26EC),
       fb0(0), fb1(0), fb4(lbl_806D26EC), fb8(lbl_806D26EC), fbc(lbl_806D26FC),
-      fc0(0x3c), fc4(0), coinCountC8(0), fcc(lbl_806D26EC), fd0(0), fd4(1), fd5(0), fd8(0), fdc(0),
+      fc0(0x3c), fc4(0), coinCountC8(0), fcc(lbl_806D26EC), fd0(0), physicsOn(1), fd5(0), fd8(0), fdc(0),
       fe0(0), fe4(lbl_806D26FC), fe8(lbl_806D26EC), fec(0), ff0(-1), ff4(0), ff8(0),
       ffc(0), ffd(1), ffe(1), fff(0), f100(0),
       autoRun108(autoRunMode(pathId)), f109(0),
@@ -4215,8 +4215,8 @@ void KartItem_UpdateShadowBillboardAndViewport(KartItemOpsView *self, int arg2, 
 /* Built with GC/2.6 (configure.py): with a const-qualified self its scheduler
  * hoists the field load above the LR save, as in the target. 1.3.2 never
  * does, and the rest of this TU compiles identically under both. */
-unsigned int KartItem_AdvanceAnim3c(const KartItemOpsView *self) { /* 0x8004EFD8 size:0x24 */
-    return KartEffectFadeTransit_GetActiveValue(self->boostObj);
+unsigned int KartItem_GetBoostLevel(const KartItemOpsView *self) { /* 0x8004EFD8 size:0x24 */
+    return KartEffectFadeTransit_GetLevel(self->boostObj);
 }
 
 float CarObject_CalcSpeedRatio(KartItemOpsView *self) { /* 0x8004EFFC size:0x44 */
@@ -4292,11 +4292,11 @@ unsigned char KartItem_GetBoostArmedAndTimer(CarObjGetterView *__restrict self, 
 }
 
 unsigned char CarObject_IsAirborne(CarObjGetterView *self) { /* 0x8004F15C size:0xC */
-    return self->movement->airborne2bd;
+    return self->movement->airborne;
 }
 
-unsigned char KartItem_GetCarObjectState_2bc(CarObjGetterView *self) { /* 0x8004F168 size:0xC */
-    return self->movement->state2bc;
+unsigned char KartItem_IsJumping(CarObjGetterView *self) { /* 0x8004F168 size:0xC */
+    return self->movement->jumping;
 }
 
 void KartItem_ResetStrPcbToIdle(KartItemOpsView *self) { /* 0x8004F174 size:0x58 */
@@ -4318,19 +4318,19 @@ void KartItem_SetStrPcbIntensityFromSpeed(KartItemOpsView *self, float speed) { 
     }
 }
 
-void KartItem_SetStrPcbCmd2fFromFloat(KartItemOpsView *self, float value) { /* 0x8004F238 size:0x58 */
+void KartItem_SetStrPcbVibrationLevel(KartItemOpsView *self, float value) { /* 0x8004F238 size:0x58 */
     if (self->strPcbGate20) {
         StrPcb_SetVibrationLevel(StrPcb_GetInstance(), (int)(lbl_806D27E8 * value));
     }
 }
 
-void KartItem_SetStrPcbCmd2eFromFloat(KartItemOpsView *self, float value) { /* 0x8004F290 size:0x58 */
+void KartItem_SetStrPcbDamperLevel(KartItemOpsView *self, float value) { /* 0x8004F290 size:0x58 */
     if (self->strPcbGate20) {
         StrPcb_SetDamperLevel(StrPcb_GetInstance(), (int)(lbl_806D27E8 * value));
     }
 }
 
-void KartItem_SetStrPcbCmd2dFromFloat(KartItemOpsView *self, float value) { /* 0x8004F2E8 size:0x58 */
+void KartItem_SetStrPcbForceLevel(KartItemOpsView *self, float value) { /* 0x8004F2E8 size:0x58 */
     if (self->strPcbGate20) {
         StrPcb_SetForceLevel(StrPcb_GetInstance(), (int)(lbl_806D27E8 * value));
     }
@@ -4452,12 +4452,12 @@ unsigned char KartItem_TryArmBoostOnLanding(KartItemOpsView *self, unsigned char
     return 1;
 }
 
-void KartItem_SetCarObjectField2d4Float(KartItemOpsView *self, float v) { /* 0x8004F628 size:0xC */
-    self->movement->steer2d4 = v;
+void KartItem_SetMaxFallSpeed(KartItemOpsView *self, float v) { /* 0x8004F628 size:0xC */
+    self->movement->maxFallSpeed = v;
 }
 
-void KartItem_SetCarObjectField1c8Float(KartItemOpsView *self, float v) { /* 0x8004F634 size:0xC */
-    self->movement->accel1c8 = v;
+void KartItem_SetYaw(KartItemOpsView *self, float v) { /* 0x8004F634 size:0xC */
+    self->movement->yaw = v;
 }
 
 void CarObject_SetPosition(KartItemOpsView *self, void *pos) { /* 0x8004F640 size:0x28 */
@@ -5497,7 +5497,7 @@ int ItemEffect_TryStartByCategory(ItemStateBlock *self, int itemId, void *arg) {
     int idx;
     Vec3 vt; /* sp+0x14, tornado branch */
 
-    idx = ItemTable_FindEntryByIdStride20((ItemCatEntry20 *)sProjectileItems, 0x1a, itemId);
+    idx = ItemTable_FindProjectileItem((ItemCatEntry20 *)sProjectileItems, 0x1a, itemId);
     if (idx >= 0) {
         if (self->curItemId >= 0) {
             return 2;
@@ -5512,7 +5512,7 @@ int ItemEffect_TryStartByCategory(ItemStateBlock *self, int itemId, void *arg) {
         ItemEffect_Projectile(self, idx, arg);
         return 0;
     }
-    idx = ItemTable_FindEntryByIdStride24((ItemCatEntry24 *)sTrapItems, 0xb, itemId);
+    idx = ItemTable_FindTrapItem((ItemCatEntry24 *)sTrapItems, 0xb, itemId);
     if (idx >= 0) {
         if (self->curItemId >= 0) {
             return 2;
@@ -5521,7 +5521,7 @@ int ItemEffect_TryStartByCategory(ItemStateBlock *self, int itemId, void *arg) {
         ItemEffect_Trap(self, idx, arg);
         return 0;
     }
-    idx = ItemTable_FindEntryByIdStride12_v2((ItemCatEntry12 *)sExplosionItems, 0x9, itemId);
+    idx = ItemTable_FindExplosionItem((ItemCatEntry12 *)sExplosionItems, 0x9, itemId);
     if (idx >= 0) {
         if (self->curItemId >= 0) {
             return 2;
@@ -5530,7 +5530,7 @@ int ItemEffect_TryStartByCategory(ItemStateBlock *self, int itemId, void *arg) {
         ItemEffect_Explosion(self, idx, arg);
         return 0;
     }
-    idx = ItemTable_FindEntryByIdStride12_v1((ItemCatEntry12 *)sTornadoItems, 0x1, itemId);
+    idx = ItemTable_FindTornadoItem((ItemCatEntry12 *)sTornadoItems, 0x1, itemId);
     if (idx >= 0) {
         void *bb;
 
@@ -5571,7 +5571,7 @@ int ItemEffect_TryStartByCategory(ItemStateBlock *self, int itemId, void *arg) {
         self->activeFlag = sTornadoItems[idx].valB;
         return 0;
     }
-    idx = ItemTable_FindEntryByIdStride16((ItemCatEntry16 *)sBossGrabItems, 0x1, itemId);
+    idx = ItemTable_FindBossGrabItem((ItemCatEntry16 *)sBossGrabItems, 0x1, itemId);
     if (idx >= 0) {
         if (self->curItemId >= 0) {
             return 2;
@@ -5709,7 +5709,7 @@ void ItemEffect_Trap(ItemStateBlock *self, int idx, void *arg) { /* 0x80051834 s
             Proj_scale(v, sTrapItems[idx].scaleA);
         }
         /* the declared sixth float (k) is not set up by this caller: f3 holds a leftover product */
-        ((void (*)(void *, float *, int, float, float))ItemEffectDamp_TryArm)(self->guard, v, sTrapItems[idx].mode, mv->accel1c8, scale);
+        ((void (*)(void *, float *, int, float, float))ItemEffectDamp_TryArm)(self->guard, v, sTrapItems[idx].mode, mv->yaw, scale);
     }
     {
         typedef struct { int a, b; } TrapPair;
@@ -5775,7 +5775,7 @@ void ItemEffect_Projectile(ItemStateBlock *self, int idx, void *arg) { /* 0x8005
     }
 }
 
-int ItemTable_FindEntryByIdStride16(ItemCatEntry16 *tbl, int count, int itemId) { /* 0x80051CB8 size:0x38 */
+int ItemTable_FindBossGrabItem(ItemCatEntry16 *tbl, int count, int itemId) { /* 0x80051CB8 size:0x38 */
     int i;
     for (i = 0; i < count; i++) {
         if (tbl->id == itemId) {
@@ -5786,7 +5786,7 @@ int ItemTable_FindEntryByIdStride16(ItemCatEntry16 *tbl, int count, int itemId) 
     return -1;
 }
 
-int ItemTable_FindEntryByIdStride12_v1(ItemCatEntry12 *tbl, int count, int itemId) { /* 0x80051CF0 size:0x38 */
+int ItemTable_FindTornadoItem(ItemCatEntry12 *tbl, int count, int itemId) { /* 0x80051CF0 size:0x38 */
     int i;
     for (i = 0; i < count; i++) {
         if (tbl->id == itemId) {
@@ -5797,7 +5797,7 @@ int ItemTable_FindEntryByIdStride12_v1(ItemCatEntry12 *tbl, int count, int itemI
     return -1;
 }
 
-int ItemTable_FindEntryByIdStride12_v2(ItemCatEntry12 *tbl, int count, int itemId) { /* 0x80051D28 size:0x38 */
+int ItemTable_FindExplosionItem(ItemCatEntry12 *tbl, int count, int itemId) { /* 0x80051D28 size:0x38 */
     int i;
     for (i = 0; i < count; i++) {
         if (tbl->id == itemId) {
@@ -5808,7 +5808,7 @@ int ItemTable_FindEntryByIdStride12_v2(ItemCatEntry12 *tbl, int count, int itemI
     return -1;
 }
 
-int ItemTable_FindEntryByIdStride24(ItemCatEntry24 *tbl, int count, int itemId) { /* 0x80051D60 size:0x38 */
+int ItemTable_FindTrapItem(ItemCatEntry24 *tbl, int count, int itemId) { /* 0x80051D60 size:0x38 */
     int i;
     for (i = 0; i < count; i++) {
         if (tbl->id == itemId) {
@@ -5819,7 +5819,7 @@ int ItemTable_FindEntryByIdStride24(ItemCatEntry24 *tbl, int count, int itemId) 
     return -1;
 }
 
-int ItemTable_FindEntryByIdStride20(ItemCatEntry20 *tbl, int count, int itemId) { /* 0x80051D98 size:0x38 */
+int ItemTable_FindProjectileItem(ItemCatEntry20 *tbl, int count, int itemId) { /* 0x80051D98 size:0x38 */
     int i;
     for (i = 0; i < count; i++) {
         if (tbl->id == itemId) {
@@ -5830,8 +5830,8 @@ int ItemTable_FindEntryByIdStride20(ItemCatEntry20 *tbl, int count, int itemId) 
     return -1;
 }
 
-void CarObject_GetField304Vec3(Vec3 *out, CarObjAux304View *car) { /* 0x80051DD0 size:0x1C */
-    *out = car->vec304;
+void CarObject_GetWallPoint(Vec3 *out, CarObjAux304View *car) { /* 0x80051DD0 size:0x1C */
+    *out = car->wallPoint;
 }
 
 /* Matched 2026-11-10 (regalloc_patterns 90). Levers: the four start vectors are separate

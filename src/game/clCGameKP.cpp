@@ -58,7 +58,7 @@ extern float g_koopaFlameOuterAlpha;
 extern float g_koopaFlameInnerScale;
 extern float g_koopaFlameInnerAlpha;
 extern CoinVObj *g_screenEffect;
-extern CoinVObj *g_drawManager;
+#include "game/types/clDrawManager.h"
 extern const float lbl_806D7140;
 extern const float lbl_806D7150;
 extern void HSD_StateInvalidate(int);
@@ -140,7 +140,7 @@ extern float g_koopaFlameVelScale;
 extern float g_koopaFlameGrowMin;
 extern float g_koopaFlameGrowRange;
 int g_koopaFireballCooldown;
-extern unsigned char Contains__10ZoneVolumeFP4Vec3(void *, Vec3 *);
+#include "game/ZoneList.h"
 extern void ClRomTable_PurgeAll(void);
 extern void ItemObjectManager_Reset(void);
 extern void MemoryManager_TimedFree(void *);
@@ -1076,7 +1076,7 @@ clCGameKP::clCGameKP() {
     SoundDriver_GetOrCreate(0);
     GetStartPosition(0, &x, &y, &z);
     driver = new PlayerDriver(g_characterId, kartMtx);
-    driver->visible_238 = 1;
+    driver->effectsEnabled = 1;
     tornado = new TornadoEffect(1, driver, lbl_806D7150, lbl_806D7150, g_characterId, 1, lbl_806D7150);
     TireEffect_ResetSpin(tornado, lbl_806D7150, lbl_806D7140);
     TornadoEffect_SetTerrainTypes(tornado, 1, 1);

@@ -283,7 +283,7 @@ void ItemBox_ProcessPickup(ItemSelect *self, void *car, int unused, void *input,
         }
     } else {
         self->result = -1;
-        if (KartItem_GetCarObjectState_2bc(car) != 1 && self->slot >= 0 && Input_IsItemButtonPressed(input)) {
+        if (KartItem_IsJumping(car) != 1 && self->slot >= 0 && Input_IsItemButtonPressed(input)) {
             if (UseItem(self, car, self->slot, value) == 1) {
                 self->state--;
                 if (self->state <= 0) {
@@ -310,7 +310,6 @@ extern BackupData g_backupData;
 #include "game/MemoryManager_Alloc.h"
 extern void __dt__21ItemSelectChildSpriteFv(void *child, int flag);   /* child-obj free */
 extern void __ct__21ItemSelectChildSpriteFi(void *child, int mode);   /* child-obj init  */
-extern void MemoryManager_TimedFree(void *self);            /* MemoryManager_TimedFree */
 
 /* Init retains the ordinary three-argument C ABI. */
 void *ItemSelect_Init(void *self, void *vtable, int mode);

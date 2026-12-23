@@ -82,6 +82,20 @@ SceneRender_CmdA_8a9e8	clShadow_DeleteObject
 SceneRender_CmdB_8aa20	clShadow_AddObject
 ItemUseStats_GetItemIdIfFlag14	ItemUseStats_GetUsedItemId
 ItemUseStats_GetItemIdIfFlag15	ItemUseStats_GetEquippedItemId
+ItemTable_FindEntryByIdStride16	ItemTable_FindBossGrabItem
+ItemTable_FindEntryByIdStride12_v1	ItemTable_FindTornadoItem
+ItemTable_FindEntryByIdStride12_v2	ItemTable_FindExplosionItem
+ItemTable_FindEntryByIdStride24	ItemTable_FindTrapItem
+ItemTable_FindEntryByIdStride20	ItemTable_FindProjectileItem
+KartItem_SetCarObjectField2d4Float	KartItem_SetMaxFallSpeed
+KartItem_SetCarObjectField1c8Float	KartItem_SetYaw
+KartItem_GetCarObjectState_2bc	KartItem_IsJumping
+CarObject_GetField304Vec3	CarObject_GetWallPoint
+KartItem_SetStrPcbCmd2dFromFloat	KartItem_SetStrPcbForceLevel
+KartItem_SetStrPcbCmd2eFromFloat	KartItem_SetStrPcbDamperLevel
+KartItem_SetStrPcbCmd2fFromFloat	KartItem_SetStrPcbVibrationLevel
+KartItem_AdvanceAnim3c	KartItem_GetBoostLevel
+KartEffectFadeTransit_GetActiveValue	KartEffectFadeTransit_GetLevel
 ```
 
 Members renamed along with them (struct fields, so they matter to a patch only
@@ -100,13 +114,14 @@ if it spells them):
   -> stickyError, state60 -> effectState, effectTimer64 -> effectTimer.
 - KartDriver: a178 -> equipTimer, flag205 -> throwBack, a24C -> lapSegment,
   timer2A0 -> stageTimer, raceTime (0x34A, really the player name) ->
-  playerName, a358 -> rankIcon, scale37C -> animStep.
+  playerName, a358 -> rankIcon, scale37C -> animStep, visible_238 ->
+  effectsEnabled.
 - ShadowBillboard (the race camera): flag18 -> coinJumpEnabled, flag19 ->
   snapNext (skip smoothing for one frame), mtx1C -> smoothedMtx, fade60/64 ->
   fade/fadeStep, vec70 -> fixedPosition, heightA4 -> heightOffset, bumpA8 ->
   groundBump, spinB0/B4 -> tiltStep/tilt, fxD0 -> effectLevel.
 - clCSKartModel (from the joint and file names it loads): obj8 -> tires
-  (cart_tire.dat), obj10 -> kartPose, anims14 -> anims, obj24/jobj28 ->
+  (cart_tire.dat), obj10 -> bonePose, anims14 -> anims, obj24/jobj28 ->
   ponytail/ponytailJoint (pony.dat, Peach), jobj2C..38 -> tireSetFL/FR/RL/RR,
   jobj3C/40/44 -> handGooJoint/handPaJoint/handFinJoint.
 - WeatherSystem: flag10/fade14 -> loopA8On/loopA8Fade, flag18/fade1c ->
@@ -123,28 +138,32 @@ if it spells them):
 - KartAudioChannel: flag6 -> voicesOn.
 - ItemUseStats: flag14 -> used (set when the item is used), flag15 -> equipped.
 - CharacterData: anim1C/anim24 -> winAnimEnd/placedAnimEnd (end frames of animations 0x2A and 0x2B).
+  kart_model -> bone_model (chara_bone_a.dat, the skeleton), and the
+  animation table at 0x18 is now named (anims).
+- auto_ONKARTHIT_block.c's KartMovement views take the KartMovement names:
+  accel1c8 -> yaw, state2bc -> jumping, airborne2bd -> airborne, flag2be ->
+  landed, steer2d4 -> maxFallSpeed (also JumpSimKart), flag2dc ->
+  yawThresholdExceeded, vec304 -> wallPoint.
+- CarObject / clCarObject +0xD4: stepping, physModeD4, fd4 -> physicsOn
+  (CarObject_FrameUpdate runs the physics step only while it is set).
+
+mkgp2-pc: port/patches/src/game/VSMode_FrameUpdate.c.patch calls
+KartItem_SetCarObjectField1c8Float; it is KartItem_SetYaw now.
 
 ## Kept as they are (12-23)
 
 Offset- or number-style names left alone, and why:
 
-- Defined in auto_ONKARTHIT_block.c, which another lane holds:
-  KartItem_SetStrPcbCmd2d/2e/2fFromFloat (they call StrPcb_SetForceLevel,
-  SetDamperLevel and SetVibrationLevel), KartItem_SetCarObjectField2d4Float,
-  KartItem_SetCarObjectField1c8Float (mkgp2-pc names it too),
-  CarObject_GetField304Vec3, ItemTable_FindEntryByIdStride12_v1/_v2/16/20/24,
-  KartItem_AdvanceAnim3c, KartItem_GetCarObjectState_2bc. Also
-  STLContainer_GlobalInit_854.
+- STLContainer_GlobalInit_854 (STLContainer is held by another lane).
 - Named after data that lane 1 is naming: ServiceLatchAux96_Set,
   ServiceLatchAux97_Set.
 - The member they touch has no known meaning yet: Object_SetByte10_Return1
   (scene byte 0xA; set to 1 when a challenge ends, 0 for the demo camera),
-  KartItem_SetField358, ShadowBillboard_SetField0xA4 (height offset added to
-  the camera table), ShadowBillboard_SetVec3At0x70, ItemClass_GetFlagByte0
+  ItemClass_GetFlagByte0
   (pickable in the easy-mode roulette?), ItemClass_GetFlagByte1 (an item
   category passed to the rank log), Sci2Card_IsStatusOk02,
   PlayStats_IncRenewOrSlot4, AmSrv_SetStateWord7, AmSrv_SetStateWords9And10,
-  DeadCounter_Set_ced48, SceneRender_CmdA_8a9e8, SceneRender_CmdB_8aa20,
+  DeadCounter_Set_ced48,
   Stub_NoOp_38dd0/38f54/38f58/38f80, KartItem_TickEffectStage_a/_b,
   KartItem_FlushPendingRender_v2, MukadeItem_*_3839 (mkgp2-pc names
   MukadeItem_Tick_HeldAndHoming_3839).

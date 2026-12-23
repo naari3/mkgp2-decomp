@@ -263,7 +263,7 @@ void Item_Tick_BikuriHako(ItemObject *self)
                 self->step++;
             case 1:
                 ItemHit_Dispatch(self, 0, &self->position, sub->target);
-                if (sub->target->visible_238 != 0) {
+                if (sub->target->effectsEnabled != 0) {
                     e = DrawEffect_SpawnDirect(SpawnRisingTextAndBurst);
                     Vec3_Copy(e + 0x8C, &self->position);
                 } else {

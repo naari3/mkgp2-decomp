@@ -32,7 +32,6 @@ extern PlayerData g_playerData;
 void CardName_ReleaseTexture();
 int TextRenderer_GetInstance();
 void TexMgr_SetTextureW(TextManager *, const char *, ...);
-void TexMgr_SetScale(TextManager *, float, float);
 void TextRenderer_Draw(int, TextManager *, int);
 void TexMgr_Apply(TextManager *);
 }

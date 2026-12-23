@@ -13,7 +13,7 @@
  * address, still a separate unit).
  *
  * Every part uses the real symbol names (no `_pN` aliases left); the frame
- * update reads the karts and item roulettes through the VsCarObject and
+ * update reads the karts and item roulettes through CarObject and
  * ItemSelectView layouts. */
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/voice/RaceVoice.h"
@@ -318,7 +318,7 @@ void VSMode_Init(void* self_)
     ProcessSystemTick("OK Player car");
     g_playerRenderObj = CarObject_GetRenderObj(g_carObjects[g_vsMyPcb]);
     SetPlayerCarObject(g_carObjects[g_vsMyPcb]);
-    g_playerRenderObj->visible_238 = 1;
+    g_playerRenderObj->effectsEnabled = 1;
 
     for (i = 0; i < 4; ++i) {
         if (g_carObjects[i]) {
@@ -610,12 +610,8 @@ extern unsigned char g_vsIdleAutoSteer[4];
 #include "game/types/AIItemSlot.h"
 #include "game/types/ItemSelectView.h"
 #include "game/types/KartDriver.h"
-#include "game/types/KartMove.h"
-/* the car object as Update sees it */
-struct VsCarObject {
-    unsigned char pad00[0x28];
-    KartMove *move;
-};
+#include "game/KartMovement.h"
+#include "game/types/CarObject.h"
 #include "game/types/clInputInterface.h"
 #include "game/RankLog.h"
 #include "game/HitMessageOverlay.h"
@@ -1056,10 +1052,10 @@ int clGameBattle::Update()
             slot->pos[0] = m[12];
             slot->pos[1] = m[13];
             slot->pos[2] = m[14];
-            slot->yaw = ((VsCarObject *)g_carObjects[i])->move->yaw;
+            slot->yaw = ((CarObject *)g_carObjects[i])->movement->yaw;
         } else {
             CarObject_SetPosition(g_carObjects[i], slot->pos);
-            KartItem_SetCarObjectField1c8Float(g_carObjects[i], slot->yaw);
+            KartItem_SetYaw(g_carObjects[i], slot->yaw);
         }
 
         if (i == g_vsMyPcb) {

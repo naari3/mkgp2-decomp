@@ -89,7 +89,7 @@ extern void __assert(const char *file, int line, const char *cond);
 extern void HudManager_DrawMasked(void *hud, unsigned int flags);
 extern void HudManager_DrawAll(void *hud);
 extern Deletable *g_screenEffect;
-extern Deletable *g_drawManager;
+#include "game/types/clDrawManager.h"
 extern const Vec3 g_suikaBallFenceEdges[4][2];
 extern void CObj_GetInterest(void *cobj, Vec3 *v);
 extern void CObj_GetEyePosition(void *cobj, Vec3 *v);
@@ -610,7 +610,7 @@ clCGameMR::clCGameMR() {
     CarObject_SetPosition(car, &pos);
     {
         KartDriver *r = (KartDriver *)CarObject_GetRenderObj(car);
-        r->visible_238 = 1;
+        r->effectsEnabled = 1;
     }
     SetPlayerCarObject(car);
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);

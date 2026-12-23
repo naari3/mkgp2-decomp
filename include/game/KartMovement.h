@@ -53,7 +53,7 @@ typedef struct KartMovement {
     /* +0x020 */ unsigned char capped;
     /* +0x021 */ unsigned char reverse;
     /* +0x022 */ unsigned char clamp;
-    /* +0x024 */ int speedTable;
+    /* +0x024 */ struct SpeedTable *speedTable; /* indexed by speedClass */
     /* +0x028 */ int numSpeedCurves;
     /* +0x02C */ float wallDamping;
     /* +0x030 */ unsigned char reverseSteer; /* KartMovement_SetReverse writes it with reverse */

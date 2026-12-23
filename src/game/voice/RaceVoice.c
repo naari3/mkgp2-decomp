@@ -2763,7 +2763,7 @@ if (count == g_voiceFirstLapCount) g_voiceFirstLapCallDone = 1;
 
 extern unsigned char g_voiceOpeningCallDone;
 extern OSTime g_voiceOpeningTime;
-extern int KartItem_AdvanceAnim3c(void *);
+extern int KartItem_GetBoostLevel(void *);
 void RaceVoice_TickOpeningCall(void) {
 OSTime now = OSGetTime();
 int count, finished, i;
@@ -2773,7 +2773,7 @@ g_voiceOpeningTime = now;
 } else {
 if ((float)((now - g_voiceOpeningTime) / (((*(unsigned long *)0x800000F8) / 4) / 1000)) / 1000.0f < 1.0f) return;
 if (g_gameMode == 0) {
-if (KartItem_AdvanceAnim3c(g_raceEntryArray[g_taMinLapPlayerIndex].item) == 4) {
+if (KartItem_GetBoostLevel(g_raceEntryArray[g_taMinLapPlayerIndex].item) == 4) {
 SpriteVoice_Push(SelectCharacter(g_raceEntryArray [g_taMinLapPlayerIndex].character), 0, 0, 0);
 switch (g_voiceTickCounter % 3) {
 case 0: SpriteVoice_Push(0x190, 0, 0, 0); break;
@@ -2799,12 +2799,12 @@ finished = 0;
 for (i = 0; i < 8; i++) {
 if (g_raceEntryArray [i].participant) {
 count++;
-if (KartItem_AdvanceAnim3c(g_raceEntryArray[i].item) == 4) finished++;
+if (KartItem_GetBoostLevel(g_raceEntryArray[i].item) == 4) finished++;
 }
 }
 if (finished == 1 || finished == 2) {
 for (i = 0; i < 8; i++) {
-if (g_raceEntryArray [i].participant && KartItem_AdvanceAnim3c(g_raceEntryArray[i].item) == 4)
+if (g_raceEntryArray [i].participant && KartItem_GetBoostLevel(g_raceEntryArray[i].item) == 4)
 SpriteVoice_Push(SpriteVoice_Select(g_raceEntryArray [i].character, g_raceEntryArray [i].id), 0, 0, 0);
 }
 switch (g_voiceTickCounter % 3) {
@@ -2814,7 +2814,7 @@ default: SpriteVoice_Push(0x192, 0, 0, 0); break;
 }
 } else if (count == 4 && finished == 3) {
 for (i = 0; i < 8; i++) {
-if (g_raceEntryArray [i].participant && KartItem_AdvanceAnim3c(g_raceEntryArray[i].item) != 4)
+if (g_raceEntryArray [i].participant && KartItem_GetBoostLevel(g_raceEntryArray[i].item) != 4)
 SpriteVoice_Push(SpriteVoice_Select(g_raceEntryArray [i].character, g_raceEntryArray [i].id), 0, 0, 0);
 }
 SpriteVoice_Push(0x196, 0, 0, 0);
