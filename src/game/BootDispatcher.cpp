@@ -2,6 +2,7 @@
  * accessors (once VBlank.c: their bytes stand between the boot variables in
  * .sbss, so they are this file's), then ServiceButton_Handler.cpp, Camera.c
  * and BackupBuffer_InitAsTexture.c. */
+#include "game/clstream/ClStream.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/size_t.h"
 #pragma inline_max_size(10000)
@@ -44,8 +45,6 @@ void StrPcb_EnsureInstance();
 #include "game/clInputJAMMA.h"
 void *StrPcb_GetInstance();
 void StrPcb_SetIntensityMode(void *, int);
-void ClStream_SetBus0Volume(unsigned char);
-void ClStream_SetBus1Volume(unsigned char);
 void Sci2Card_Singleton_GetOrCreate(int);
 void HSD_VISetBlack(int);
 #include "game/TextRenderer_Draw.h"

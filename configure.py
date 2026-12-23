@@ -599,7 +599,7 @@ config.libs = [
             Object(Matching, "game/SpritePairOwner.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/KartVariantBindings.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/clMnCardRenewFadeLength.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr"]),
-            Object(Matching, "game/clMrrDisp2.cpp", extab_padding=b"\x00\x00" * 3, extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred,noauto", "-rostr"]),
+            Object(Matching, "game/clMrrDisp2.cpp", extab_padding=b"\x00\x00" * 3, extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-inline deferred", "-rostr"]),
 
             Object(Matching, "game/ShadowTree.c", extab_padding=b"", extra_cflags=["-inline noauto", "-rostr", "-use_lmw_stmw on"]),
             Object(Matching, "game/ItemAliasSprite.c", extab_padding=b"", extra_cflags=["-rostr"]),
@@ -783,7 +783,7 @@ config.libs = [
             Object(Matching, "game/clFlowNamcam.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,noauto"]),
             Object(Matching, "game/clFlowCup.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-lang=c++", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/YamanaScene_Create.c"),
-            Object(Matching, "game/NamCam.c", extab_padding=b"", extra_cflags=["-rostr", "-inline deferred,noauto", "-use_lmw_stmw on"]),
+            Object(Matching, "game/NamCam.c", extab_padding=b"", extra_cflags=["-rostr", "-inline deferred", "-use_lmw_stmw on"]),
             Object(Matching, "game/WarpZoneVector_Insert.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-rostr", "-inline noauto,deferred", "-sym on"]),
             Object(Matching, "game/WarpDashMgr.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-sym on"]),
             Object(Matching, "game/WarpZone_Dtor.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),

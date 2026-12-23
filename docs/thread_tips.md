@@ -5323,13 +5323,25 @@ opposite `-inline auto` / `noauto` setting and compares. Result on 12-23:
   That is what automatic inlining leaves behind, and these units are spread
   over the whole address range, so the game was built with it. Do not make
   noauto the default.
-- 24 units need `-inline noauto`: the target calls a small function that
+- 24 units needed `-inline noauto` (22 after the two solved below): the target calls a small function that
   automatic inlining would expand (StrPcbDevice: Clamp_Int, Saturate_Int;
   cLNormal3DWrap: six ModelHandle functions; csSceneCoinMilage: ItemWnd_*).
   The callee lies after its caller about as often as before it, so
   "defined later, no deferred inlining" does not explain them as a group.
   Each is an open question; the 30-statement rule and CInline_CanInline's
   exclusions (see above) are the first things to check per function.
+- Solved with the 30-statement rule, noauto removed: NamCam.c
+  (Asset_LoadAndDecompressByType had exactly 30; a `default: break;` in its
+  switch is the 31st) and clMrrDisp2.cpp (clMrrItemEffect::Draw had 30;
+  ResCtrl::Show written out gives 33). Same idea did not work for
+  clCSSceneCourceAdj_LoadViewer (30): splitting its `||` test changes the
+  code and a trailing `return;` does not count. Others near the limit:
+  BBox_EnsureChild 30, Caster_InsertDObjs 29, DateTitle_GetMonthSeasonIndex
+  29; their units also keep much smaller functions out of line, so the rule
+  alone does not free them.
+- Plain automatic inlining without `deferred` gives identical functions in
+  clFlowRoulette, clMnPopup and clCTaskManager, but the functions then come
+  out in source order (the reverse of the target), so main.dol differs.
 - Ten units carried a noauto setting they did not need; it was removed
   (ReverseChallenge, clCSSceneCardBrowse, resultscene_nm1, clCSScenePlayDemo,
   clFlow, clFlowEntry, clFlowCard, clMnCardT01, clFlowEntryBT,
@@ -6093,6 +6105,10 @@ copies with guessed names. Method that kept every step byte-identical:
   bytes behind the class names instead of in front. Not landed.
   tools/own_pool.py now follows a unit's own renamed RTTI-name key
   (`"@229": "lbl_806D7318"`) by its bytes, as it did for `extern:` keys.
+- clFlowItem.cpp keeps `extern long g_characterId;`: as `int` (clGame.h)
+  ItemSelect_FillRemainingSlots allocates other registers (r30/r29 for
+  r26) and reaches its layout table through the section symbol. Tachometer
+  and the tornado fragments read g_ccClass through clGame.h.
 - Unnamed data that code uses by name (restoration.py, 3,464 on 12-23): most
   are `.sdata2` floats (about 1,000 outside autodata; literals once their pool
   is written out) and `.rodata` strings kept named for pool order. Of the
@@ -6123,3 +6139,16 @@ copies with guessed names. Method that kept every step byte-identical:
   the code although the type already matches. Item.c `ItemObject_p14` reads
   0xC8 unsigned (ItemObject::state is signed). DrawEffectKartFx `KartFxKart`
   types 0x304 as KartState where KartDriver has itemBus.
+- clCarObject (12-23): the class lives in types/clCarObject.h; car.cpp
+  includes it where the definition was, and defines the inline autoRunMode
+  after it (g_gameMode has different types in the units that include the
+  header). types/CarObject.h stays a second definition with the same names
+  and offsets, because C code cannot see a class with bases and AIOwn
+  members, and PlayerCar/RIPlayerCar/BLPlayerCar derive from it so as not to
+  emit a vtable in their units. Units that include clCarObject.h renumber
+  their `@N` (TaMode_FrameUpdate): snapshot/apply with at_label_remap.py.
+- Still views of clCarObject in car.cpp: `KartItemObj` (the destructor
+  written in C with its own owner wrappers, for the extab), `KartItemHit`
+  and `SweepCarObj` (they call through table slots 0x34 and 0x3C, which are
+  not in clCarObject's primary table as declared; which table they read is
+  not settled).

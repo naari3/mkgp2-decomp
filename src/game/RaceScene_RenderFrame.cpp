@@ -3,28 +3,13 @@
  * the other karts before the local one. */
 
 #include "game/SceneFog.h"
-#include "game/types/SceneCamera.h"
+#include "game/types/clCamera.h"
+#include "game/types/clGameBattle.h"
 #include "game/HudPartMask.h"
 #include "game/auto_ONKARTHIT_block.h"
 #include "game/KartItem.h"
 #include "game/ItemObjectManager.h"
 #include "game/clGameMain.h"
-
-struct VsScene {
-    void *vtable;
-    void *object;          /* 0x04 */
-    void *jyugemuFlag;     /* 0x08 */
-    void *jyugemuReverse;  /* 0x0C */
-    void *lapBanner;       /* 0x10 */
-    void *environment;     /* 0x14 */
-    SceneCamera *camera;   /* 0x18 */
-    void *pad1C[2];
-    void *hud;             /* 0x24 */
-    void *pad28;
-    void *hud2C;           /* 0x2C */
-    void *hud30;           /* 0x30 */
-    void *overlay;         /* 0x34 */
-};
 
 extern "C" {
 extern int g_currentSceneState;
@@ -40,9 +25,9 @@ extern void *g_itemBoxManager;
 
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
-void CObj_DebugVizPathFlush(SceneCamera *cam);
+void CObj_DebugVizPathFlush(clCamera *cam);
 #include "game/clGame.h"
-void clCamera_DebugDraw(SceneCamera *cam);
+void clCamera_DebugDraw(clCamera *cam);
 #include "game/LakituStart.h"
 #include "game/JyugemuFlag.h"
 void Jyugemu_ReverseFlag_Render(void *p);
@@ -85,32 +70,32 @@ static inline void *Transition(void)
     return g_screenEffect;
 }
 
-extern "C" void RaceScene_RenderFrame(VsScene *self)
+extern "C" void RaceScene_RenderFrame(clGameBattle *self)
 {
     int i;
     int j;
 
     if (g_currentSceneState >= 0x2C && g_vsSeedDelay == 0 && g_vsFirstFrameDone == 1) {
-        if (self->camera->Begin() == 1) {
+        if (self->scene->Ready() == 1) {
             clDrawMan_Buckets_Reset(DrawMan());
             TransparentDraw_SortAndDispatch();
-            CObj_DebugVizPathFlush(self->camera);
+            CObj_DebugVizPathFlush(self->scene);
             SceneFog_Apply();
             if (g_cupId == 0) {
                 IsTimerModeEnabled();
             }
-            clCamera_DebugDraw(self->camera);
-            if (self->object != 0) {
-                Object_RenderJObjIfWithinRange(self->object);
+            clCamera_DebugDraw(self->scene);
+            if (self->lakitu != 0) {
+                Object_RenderJObjIfWithinRange(self->lakitu);
             }
-            Jyugemu_Flag_Render(self->jyugemuFlag);
-            Jyugemu_ReverseFlag_Render(self->jyugemuReverse);
+            Jyugemu_Flag_Render(self->flag);
+            Jyugemu_ReverseFlag_Render(self->reverseFlag);
             LapBannerScene_RenderIfActive(self->lapBanner);
             CourseEnvironment_RenderObjects_Timed(self->environment);
             CourseEnvironment_RenderSubsystemPass2_Timed(self->environment);
             ItemObjectManager_Render();
-            AISystem_RenderAll(self->hud2C, 1);
-            CollisionMgr_Render(self->hud30);
+            AISystem_RenderAll(self->ai, 1);
+            CollisionMgr_Render(self->collision);
             SoundDirection_DebugDraw();
             DrawEffect_TickAndCull();
             for (i = 0; i < 4; i++) {
@@ -146,12 +131,12 @@ extern "C" void RaceScene_RenderFrame(VsScene *self)
             TransitionEffect_RenderPass(Transition(), 2);
             TransitionEffect_RenderPass(Transition(), 4);
             TransitionEffect_RenderPass(Transition(), 6);
-            self->camera->End();
+            self->scene->Render();
         }
         HudManager_DrawMasked(self->hud, g_hudPartMask16);
         TransitionEffect_RenderPass(Transition(), 1);
-        if (self->overlay != 0) {
-            ItemShowcase_Draw(self->overlay);
+        if (self->finalObject != 0) {
+            ItemShowcase_Draw(self->finalObject);
         }
         HSD_StateInvalidate(0x7F);
     }

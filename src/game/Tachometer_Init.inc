@@ -5,7 +5,7 @@ C_REGION_BEGIN
  * its destroy-local actions. */
 
 extern void PreloadResource(int id);
-extern unsigned int g_ccClass;
+#include "game/clGame.h"
 extern int g_tachometer_ccOffset;
 extern const float lbl_806D4E78;
 extern const float lbl_806D4E7C;

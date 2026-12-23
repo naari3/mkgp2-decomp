@@ -1,4 +1,5 @@
 /* ---- ClSound.c ---- */
+#include "game/clstream/ClStream.h"
 #include "game/types/ClStreamSlot.h"
 #include "game/types/SoundEvent.h"
 #include "game/clsound_spatial_private.h"
@@ -560,7 +561,6 @@ unsigned char ClSound_Initialized;
 extern ClStreamSlot ClSound_ActiveStreams[4];
 extern void DebugPrintf(const char *fmt, ...);
 
-extern unsigned char ClStream_SetVolume(unsigned int handle, unsigned char vol);
 
 int clStream_setVolume(unsigned int id, unsigned char vol) {
     int i;
@@ -592,7 +592,6 @@ unsigned char clStream_IsPlaying(unsigned int id) {
     return 0;
 }
 
-extern unsigned char ClStream_Stop(unsigned int handle);
 
 int clStream_StopAll(void) {
     int i;
@@ -628,7 +627,6 @@ int clStream_stop(unsigned int id) {
     return 1;
 }
 
-extern unsigned char ClStream_FadeOut(unsigned int handle, unsigned int arg);
 
 int clStream_fade(unsigned int id, unsigned int arg) {
     int i;
@@ -648,10 +646,6 @@ int clStream_fade(unsigned int id, unsigned int arg) {
 
 typedef struct ClBgmFiles { const char* left; const char* right; } ClBgmFiles;
 extern void DebugPrintf(const char*, ...);
-extern unsigned char ClStream_Stop(unsigned int);
-extern unsigned char ClStream_IsActive(unsigned int);
-extern unsigned int ClStream_PlayStereo(const char*, const char*, unsigned int);
-extern unsigned int ClStream_PlayMono(const char*, unsigned int, unsigned int);
 static inline unsigned char StopBgm(unsigned int id) {
     int i;
     if (!ClSound_Initialized) return 1;
@@ -1485,7 +1479,6 @@ void Fog_UpdateFromCourseScene3D(void) {
     }
 }
 
-extern void ClStream_SetAttractMode(unsigned char v);
 
 void ClSound_SetAttractMode(unsigned char v) {
     if (g_soundAttractMode != v) {
@@ -1495,7 +1488,6 @@ void ClSound_SetAttractMode(unsigned char v) {
 }
 
 extern unsigned char g_soundAttractVolume;
-extern void ClStream_SetAttractVolume(unsigned char v);
 
 void clSound_setAttractVolume(unsigned char v) {
     if (v > 0x80) {
@@ -1509,7 +1501,6 @@ void clSound_setAttractVolume(unsigned char v) {
 }
 
 extern unsigned char g_soundGameVolume;
-extern void ClStream_SetGameVolume(unsigned char v);
 
 void ClSound_SetGameVolume(unsigned char v) {
     if (v > 0x80) {
@@ -1572,7 +1563,6 @@ void ClSound_DrawDebugEvents(void) {
 }
 
 extern void ClSound_UpdateVoices(void);
-extern void ClStream_UpdateAll(void);
 
 static inline void UpdateSoundEvents(void) {
     SoundEvent *next;
@@ -1620,7 +1610,6 @@ void ClSound_Update(void) {
 }
 
 extern int __OSCurrHeap;
-extern void ClStream_Shutdown(void);
 extern void sndQuit(void);
 extern void ARReset(void);
 extern void AIReset(void);
@@ -1676,10 +1665,6 @@ extern void AIInit(void *);
 extern int DVDLoad_WaitIfSamePage(unsigned int);
 extern void DVDLoad_RecordOpStart(unsigned int);
 extern void *memset(void *, int, unsigned long);
-extern void ClStream_Init(void);
-extern void ClStream_SetGameVolume(unsigned char);
-extern void ClStream_SetAttractVolume(unsigned char);
-extern void ClStream_SetAttractMode(unsigned char);
 
 static inline void LoadSoundFile(const char *name, void **output) {
     DVDFileInfo file;

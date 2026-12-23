@@ -21,6 +21,7 @@
  * clCSPartsExplain and clCSPartsSales2 had to use their real members.
  * Notes: docs/notes/rtti_classes.md, "clCSSceneAttract".
  */
+#include "game/clstream/ClStream.h"
 #include "game/ConfettiField.h"
 #include "game/misc3d/Backup_Region.h"
 #include "game/HomingMarker.h"
@@ -225,9 +226,6 @@ void HSD_TObjClearReflectionOffset(void);
 float BuildOrientationFromYaw(float yaw);
 void CObj_GetInterest(void *cam, void *out);
 void CObj_GetEyePosition(void *cam, void *out);
-unsigned char ClStream_IsActive(int h);
-int ClStream_PlayMono(void *path, int a, int b);
-void ClStream_Stop(int h);
 void CourseEnvironment_UpdateAndCullZones_Timed(void *env);
 void *DrawEffect_SpawnByType(unsigned char type);
 void HSD_JObjSetupMatrixSub(void *jobj);
@@ -266,7 +264,6 @@ void clCSModel_SetPos(void *p, float x, float y, float z);
 void clCSModel_SetScreenPos(void *p, float x, float y);
 void clCSModel_Exec(void *p);
 void PreviewModel_Queue(void *p, int layer);
-void ClStream_SetVolume(int h, int vol);
 VoiceClip *VoiceClip_Get(int id);
 extern unsigned int g_pcbSyncReady;
 extern unsigned int g_drawEffectTypeCallbacks[];
@@ -3170,7 +3167,7 @@ void clCSPartsSales2::Update() {
                     ClStream_Stop(this->stream);
                     this->stream = -1;
                 }
-                this->stream = ClStream_PlayMono(VoiceClip_Get(this->script[this->scriptIdx].arg)->path, 0, 0);
+                this->stream = ClStream_PlayMono((const char *)VoiceClip_Get(this->script[this->scriptIdx].arg)->path, 0, 0);
                 if (this->stream != -1) {
                     ClStream_SetVolume(this->stream, (((unsigned char *)g_backupData)[0x31] & 0x7F) * 2);
                 }
