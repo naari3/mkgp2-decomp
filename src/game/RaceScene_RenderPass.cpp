@@ -250,7 +250,7 @@ void CollisionMgr_Update(void *coll);
 unsigned char LakituStart_UpdateCountdown(void *lakitu);
 #include "game/JyugemuFlag.h"
 void Jyugemu_ReverseFlag_Tick(void *flag);
-void LapBannerScene_UpdateAndDriveAnim(void *banner);
+#include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
 void CObj_GetEyePosition(void *scene, Vec *v);
 void CObj_GetInterest(void *scene, Vec *v);
@@ -283,7 +283,6 @@ void PlayerData_SetMissGp(PlayerData *playerData);
 void HudManager_ShowFinish(void *hud);
 void Object_SetByte10_Return1(void *scene, int v);
 void PlayStats_OnRace1stPlace_Stub(void);
-void LapBannerScene_TriggerBannerAnim(void *banner);
 void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
 #include "game/CoinSystem.h"
@@ -297,7 +296,6 @@ void IsTimerModeEnabled(void);
 void clCamera_DebugDraw(clCamera *scene);
 void Object_RenderJObjIfWithinRange(void *obj);
 void Jyugemu_ReverseFlag_Render(void *p);
-void LapBannerScene_RenderIfActive(void *p);
 void CourseEnvironment_RenderObjects_Timed(void *p);
 void Subsystem36c_DispatchPass2_Timed(void *p);
 void Subsystem36c_DispatchPass4_Timed(void *p);

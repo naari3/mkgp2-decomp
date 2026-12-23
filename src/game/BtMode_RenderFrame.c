@@ -50,7 +50,7 @@ void clCamera_DebugDraw(SceneCamera *cam);
 #include "game/LakituStart.h"
 #include "game/JyugemuFlag.h"
 void Jyugemu_ReverseFlag_Render(void *p);
-void LapBannerScene_RenderIfActive(void *p);
+#include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
 void SoundDirection_DebugDraw(void);
 void DrawEffect_TickAndCull(void);
