@@ -15,7 +15,7 @@
 #include "game/FlowScene.h"
 
 #include "game/types/clFloatCntScheduler.h"
-#include "game/types/TweenI.h"
+#include "game/types/clCounters.h"
 
 /* ---- decimal digit helpers ---- */
 
@@ -81,27 +81,27 @@ void clFloatCntSchedule::Append(int dur, float to) {
     tail->next.Reset(new clFloatCntSchedule(dur, from, to));
 }
 
-void TweenI::Set(int f, int t, short d) {
-    from = f;
-    to = t;
+void clIntCounter::Set(int f, int t, short d) {
+    x = f;
+    y = t;
     duration = d;
     frame = 0;
-    rate = ((t - f) << 16) / d;
+    z = ((t - f) << 16) / d;
 }
 
-extern "C" int TweenI_GetValue(TweenI *self) {
-    short n = self->duration;
-    short t = self->frame;
+int clIntCounter::Value() {
+    short n = duration;
+    short t = frame;
     int result;
 
     if (t <= 0) {
-        result = self->from;
+        result = x;
     } else if (t >= n) {
-        result = self->to;
+        result = y;
     } else {
-        int value = self->rate * t;
+        int value = z * t;
         int step = value >> 16;
-        value = step + self->from;
+        value = step + x;
         result = value;
     }
     return result;

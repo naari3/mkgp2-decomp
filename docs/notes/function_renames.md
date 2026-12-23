@@ -322,6 +322,8 @@ CamView_ShiftFrustum	ShiftFrustum__7CamViewFff
 CamView_End	End__7CamViewFv
 CamView_SetupLights	SetupLights__7CamViewFv
 CamView_Begin	Begin__7CamViewFv
+TweenI_GetValue	Value__12clIntCounterFv
+TweenI_Set	Set__12clIntCounterFiis
 ```
 
 ## Symbols of member functions that had free-function names (12-23)

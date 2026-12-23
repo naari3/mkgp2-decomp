@@ -63,8 +63,6 @@ extern clEzMenuMethod clEzMenu_data_804E5050[], clEzMenu_data_804E51A0[];
 void DebugHook_EzMenuDone(clEzMenu *);
 void DebugHook_Flush();
 void DebugHook_SetPhase(int);
-int TweenI_GetValue(clIntCounter *);
-void TweenI_Set(clIntCounter *, int, int, int);
 void SpriteParams_SetColor(EffectSlot *, unsigned int);
 void G2DSprite_DrawAtZ(void *, EffectSlot *, float);
 void SpriteTex_SetRect(EffectSlot *, void *, int, int);

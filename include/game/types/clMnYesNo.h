@@ -23,8 +23,6 @@ extern const YesNoPos lbl_806DAAF8;
 
 #include "game/types/tween_set_order.h"
 void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
-void TweenI_Set(clCounterInterface *fader, int a, int b, int c);
-int TweenI_GetValue(clCounterInterface *fader);
 void PreloadResource(int id);
 void ReleaseResource(int id);
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
@@ -139,7 +137,7 @@ struct clMnSelYes : clMnYesNoInterface {
         fader70(new clIntCounter), fader74(new clFloatCounter(0.0f)), fader78(new clFloatCounter(0.0f)) {
         PreloadResource(0x729);
         PreloadResource(0x730);
-        TweenI_Set(fader70.p, 0, 0, 1);
+        fader70.p->Set(0, 0, 1);
         Tween_Set(fader74.p, 1, 0.5f, 0.5f);
         Tween_Set(fader78.p, 1, 0.5f, 0.5f);
         texts = new TextManager[2];
@@ -207,7 +205,7 @@ struct clMnCdAllow : clMnTaskInterface {
         : clMnTaskInterface(0xA), list(new clMnTaskManager), timer(new clIntCounter), layer(layer_),
           x(lbl_806DAAF8.x), y(lbl_806DAAF8.y), visible(1) {
         PreloadResource(0x8A3);
-        TweenI_Set(timer.p, 0, 0x3C, 0x3C);
+        timer.p->Set(0, 0x3C, 0x3C);
     }
     ~clMnCdAllow();
     virtual void Finish();

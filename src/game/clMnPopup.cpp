@@ -860,7 +860,7 @@ clMnPopup::clMnPopup(int msg, int layer_, int id)
       scale(new clFloatCounter(lbl_806DAADC)), state(0), x(lbl_806DAADC), y(lbl_806DAADC),
       badge(MsgPopup_GetBadge(msg)) {
     int i;
-    TweenI_Set(fade.p, 0, 0x7F, 0xA);
+    fade.p->Set(0, 0x7F, 0xA);
     Tween_Set(scaleX.p, 0xA, lbl_806DAAA8, lbl_806DAA98);
     Tween_Set(scaleY.p, 0xA, lbl_806DAAB4, lbl_806DAAA0);
     Tween_Set(scale.p, 0xA, lbl_806DAAB8, lbl_806DAAA8);
@@ -946,7 +946,7 @@ void clMnPopup::Update() {
                 Tween_Set(scaleY.p, 0xA, lbl_806DAAA0, lbl_806DAAB4);
                 Tween_Set(scale.p, 0xA, lbl_806DAAA8, lbl_806DAAB8);
             } else {
-                TweenI_Set(fade.p, 0x7F, 0, 0xA);
+                fade.p->Set(0x7F, 0, 0xA);
                 state = 5;
             }
         }
@@ -966,7 +966,7 @@ void clMnPopup::Update() {
     float sy = Tween_GetValue(scaleY.p);
     s = Tween_GetValue(scale.p);
     ResCtrl unused;
-    ctrls[0].SetColor(TweenI_GetValue(fade.p));
+    ctrls[0].SetColor(fade.p->Value());
     float off = lbl_806DAABC * s;
     ctrls[1].SetScaleXY(sx, sy);
     {

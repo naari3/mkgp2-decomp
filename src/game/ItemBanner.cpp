@@ -43,7 +43,7 @@ struct clRubBack {
         : active(0), x(320.0f), y(118.0f), frame(0), loop(0), loops(6),
           scale(new clFloatCounter(0.0f)), fade(new clIntCounter) {
         Tween_Set(scale.p, 0xD, 0.0f, 1.4f);
-        TweenI_Set(fade.p, 0, 0xFF, 0xD);
+        fade.p->Set(0, 0xFF, 0xD);
         {
             ResCtrl rc;
             rc.resId = isJapanese() == 0 ? 0x155C : 0xD7C;
@@ -79,8 +79,8 @@ clRubMark::clRubMark()
       scale(new clFloatCounter(0.0f)), fade0(new clIntCounter), fade1(new clIntCounter) {
     int i;
     Tween_Set(scale.p, 0xD, 3.5f, 1.0f);
-    TweenI_Set(fade0.p, 0, 0xFF, 0xD);
-    TweenI_Set(fade1.p, 0, 0, 9);
+    fade0.p->Set(0, 0xFF, 0xD);
+    fade1.p->Set(0, 0, 9);
     {
         ResCtrl rc;
         ResCtrl_Clear(&rc);
@@ -120,8 +120,8 @@ void clRubMark::Show(int id) {
         frame = 0;
         loop = 0;
         Tween_Set(scale.p, 0xD, 3.5f, 1.0f);
-        TweenI_Set(fade0.p, 0, 0xFF, 0xD);
-        TweenI_Set(fade1.p, 0, 0, 9);
+        fade0.p->Set(0, 0xFF, 0xD);
+        fade1.p->Set(0, 0, 9);
         kind = -1;
         switch (item) {
         case 0x2E:
@@ -177,8 +177,8 @@ void clRubMark::Update() {
         px = (-18.0f) * t + x;
         py = (-2.0f) * t + y;
         unsigned char alpha[2] = {0, 0};
-        alpha[0] = TweenI_GetValue(fade0.p);
-        alpha[1] = TweenI_GetValue(fade1.p);
+        alpha[0] = fade0.p->Value();
+        alpha[1] = fade1.p->Value();
         for (i = 0; i <= 1; i++) {
             SpriteHandle_SetPos(sprites[i], px, py);
             SpriteHandle_SetScale(sprites[i], t, t);
@@ -202,9 +202,9 @@ void clRubMark::Update() {
     if (loop == 0) {
         if (fade1.p->Done()) {
             if (frame == 9) {
-                TweenI_Set(fade1.p, 0, 0xFF, 4);
+                fade1.p->Set(0, 0xFF, 4);
             } else if (frame == 0xD) {
-                TweenI_Set(fade1.p, 0xFF, 0, 4);
+                fade1.p->Set(0xFF, 0, 4);
             }
         }
         frame++;
@@ -215,9 +215,9 @@ void clRubMark::Update() {
     } else {
         if (fade1.p->Done()) {
             if (frame == 3) {
-                TweenI_Set(fade1.p, 0, 0xFF, 5);
+                fade1.p->Set(0, 0xFF, 5);
             } else if (frame == 8) {
-                TweenI_Set(fade1.p, 0xFF, 0, 4);
+                fade1.p->Set(0xFF, 0, 4);
             }
         }
         frame++;
@@ -245,14 +245,14 @@ void clRubBack::Update() {
         float s = Tween_GetValue(scale.p);
         SpriteHandle_SetPos(sprite, px, py);
         SpriteHandle_SetScale(sprite, s, s);
-        SpriteHandle_SetCornerAlpha(sprite, TweenI_GetValue(fade.p));
+        SpriteHandle_SetCornerAlpha(sprite, fade.p->Value());
         scale.p->Step();
         fade.p->Step();
         if (loop == 0) {
             if (frame == 0xD) {
                 Tween_Set(scale.p, 7, 1.4f, 1.0f);
             } else if (frame == 0x14) {
-                TweenI_Set(fade.p, 0xFF, 0, 4);
+                fade.p->Set(0xFF, 0, 4);
             }
             frame++;
             if (frame >= 0x18) {
@@ -262,10 +262,10 @@ void clRubBack::Update() {
         } else {
             if (frame == 0) {
                 Tween_Set(scale.p, 7, 1.0f, 1.4f);
-                TweenI_Set(fade.p, 0, 0xFF, 7);
+                fade.p->Set(0, 0xFF, 7);
             } else if (frame == 7) {
                 Tween_Set(scale.p, 7, 1.4f, 1.0f);
-                TweenI_Set(fade.p, 0xFF, 0, 4);
+                fade.p->Set(0xFF, 0, 4);
             }
             frame++;
             if (frame >= 0x14) {
@@ -311,7 +311,7 @@ void clRubDisp::Show(int id) {
             f->loop = 0;
             f->loops = 6;
             Tween_Set(f->scale.p, 0xD, 0.0f, 1.4f);
-            TweenI_Set(f->fade.p, 0, 0xFF, 0xD);
+            f->fade.p->Set(0, 0xFF, 0xD);
         }
         SpriteHandle_SetActiveFlag(f->sprite, f->active);
     }

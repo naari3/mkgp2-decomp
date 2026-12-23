@@ -22,9 +22,7 @@ void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 void PreloadResource(int id);
 #include "game/types/tween_set_order.h"
 void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
-void TweenI_Set(clCounterInterface *fader, int a, int b, int c);
 float Tween_GetValue(clCounterInterface *fader);
-int TweenI_GetValue(clCounterInterface *fader);
 extern const float kCountdownLightOffsets[15][2];
 extern const float kCountdownDigitOffsets[2][2];
 void ResCtrl_Clear(ResCtrl *ctrl);

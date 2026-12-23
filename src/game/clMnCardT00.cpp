@@ -43,7 +43,6 @@ int CardErr_CheckEject(int code);
 clMnSetting *clMnSetting_GetInstance(void);
 void PlayerData_ResetForFlow(void);
 void MsgPopup_Open(int id);
-void TweenI_Set(clIntCounter *f, int a, int b, int c);
 void card_eject_init(void);
 void PlayerData_Reset(PlayerData *data, int arg);
 unsigned char card_eject_state_machine(void);
@@ -190,7 +189,7 @@ void clMnCardT00::PrintCard() {
         PlayerData_ResetForFlow();
         (clMnSetting_GetInstance())->Reset();
         MsgPopup_Open(voice);
-        TweenI_Set(this->fader.p, 0, 0x78, 0x78);
+        this->fader.p->Set(0, 0x78, 0x78);
         this->subState = 2;
         break;
     case 2:
@@ -208,7 +207,7 @@ void clMnCardT00::PrintCard() {
         }
         switch (CardErr_CheckEject(Sci2Card_GetPrintErrorCode())) {
         case 0:
-            TweenI_Set(this->fader.p, 0, 0x78, 0x78);
+            this->fader.p->Set(0, 0x78, 0x78);
             this->subState = 4;
             break;
         case 6:
@@ -272,7 +271,7 @@ void clMnCardT00::Update() {
         YesNo_Open(0, 1);
         if (g_yesNoHideButtonText) YesNo_ShowButtonText(0);
         card_send_cleaning_cmd_init();
-        TweenI_Set(this->fader.p, 0, 30, 30);
+        this->fader.p->Set(0, 30, 30);
         this->state = 1;
         break;
     case 1:

@@ -67,7 +67,6 @@ bool CreditMgr_TryConfirmPlay(int slot);
 void SpritePairOwner_dtor(SpritePairOwner *p, int flag);
 void SpritePairOwner_Reset(SpritePairOwner *p);
 void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
-void TweenI_Set(clIntCounter *f, int a, int b, int c);
 
 
 void UiSE_CountdownTick(int t);

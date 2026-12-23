@@ -61,7 +61,7 @@ void clMnCardT0::Start() { clMnCardT0 *self = this;
     void *p;
 
     if (ServiceValue_Get()) {
-        TweenI_Set(self->fade.p, 0, 0x78, 0x78);
+        self->fade.p->Set(0, 0x78, 0x78);
         MsgPopup_Open(9);
         self->state = 1;
         return;
@@ -94,7 +94,7 @@ void clMnCardT0::Start() { clMnCardT0 *self = this;
         StepSeq *seq = (StepSeq *)self->seq.p;
         seq->Add(clMnCardT00_Create(2), 0x28);
     }
-    TweenI_Set(self->fade.p, 0, 0x3C, 0x3C);
+    self->fade.p->Set(0, 0x3C, 0x3C);
     self->state = 2;
 }
 
@@ -129,7 +129,7 @@ void clMnCardT0::Advance() { clMnCardT0 *self = this;
             } else self->state = 8;
         } else if ((int)p == 2) self->state = 8;
         else if (Sci2Card_GetReceiptTestFlag()) {
-            TweenI_Set(self->fade.p, 0, 0x78, 0x78);
+            self->fade.p->Set(0, 0x78, 0x78);
             MsgPopup_Open(10);
             self->state = 1;
         } else {
@@ -159,7 +159,7 @@ void clMnCardT0::Update() { clMnCardT0 *self = this;
     case 2:
         self->fade.p->Step();
         if (self->fade.p->frame >= self->fade.p->duration) {
-            TweenI_Set(self->fade.p, 0, 0, 1);
+            self->fade.p->Set(0, 0, 1);
             if (MnTaskManager_Find(self->seq.p, 4)) {
                 self->state = 5; clMnLabel_Select(0x10);
             } else { self->state = 3; clMnLabel_Select(0x12); }

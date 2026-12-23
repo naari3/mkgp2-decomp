@@ -28,7 +28,7 @@ struct clStartNum : clCTaskInterface {
         if (kind > 3 && kind < 1) {
             kind = 3;
         }
-        TweenI_Set(fade.p, 0x190, 0, 10);
+        fade.p->Set(0x190, 0, 10);
         {
             ResCtrl rc;
             rc.resId = kind + 0x13A2;

@@ -93,7 +93,7 @@ clRsContinueTask::clRsContinueTask(int id)
     state = 0;
     timer = g_continueTimerStart + 1;
     detail = new ChoicePanel(0, 0, 7);
-    TweenI_Set(fader.p, 0, 0x1E, 0x1E);
+    fader.p->Set(0, 0x1E, 0x1E);
     state = 1;
     CreditMgr_SetActiveSlot(1);
     counter = new CoinCounter(1);
@@ -149,7 +149,7 @@ void clRsContinueTask::Select() {
     clTimerDisp_SetTime(ItemMsg_Get(), (float)timer / lbl_806DC024);
     UiSE_CountdownTick(timer);
     if (noCred && noCredit != noCred && !started && cursor > 0) {
-        TweenI_Set(fader.p, 0, 0xF, 0xF);
+        fader.p->Set(0, 0xF, 0xF);
         started = 1;
         state = 3;
     }
@@ -185,7 +185,7 @@ void clRsContinueTask::Select() {
     if (timer <= 0) {
         g_continueChosen = 0;
         if (cursor == 0) {
-            TweenI_Set(fader.p, 0, 0xF, 0xF);
+            fader.p->Set(0, 0xF, 0xF);
             state = 4;
         } else {
             state = 7;
