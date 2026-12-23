@@ -78,7 +78,7 @@ public:
 
 extern "C" unsigned char PathFollower_IsItemLocked(void *follower);
 extern "C" {
-extern void *EnemyItemTable_Get(void);
+#include "game/EnemyItemTable.h"
 extern int EnemyItemTable_GetEffectKind(void *, int);
 extern int EnemyItemTable_GetDuration(void *, int);
 extern void ItemHolder_SetItem(void *, int, int);
