@@ -574,7 +574,7 @@ int SpriteAnim_Preload(SpriteAnim *s) {
     return SpriteAnimData_Preload(d);
 }
 
-int SpriteAnim_Load(SpriteAnim *s, int id, unsigned char preload, short *params) {
+unsigned char SpriteAnim_Load(SpriteAnim *s, int id, unsigned char preload, short *params) {
     if (s->data != 0) {
         return 0;
     }
@@ -666,31 +666,10 @@ void *Sprite_Destroy(Sprite *self, short deleteFlag) {
     return self;
 }
 
-static inline unsigned char LoadAnim(SpriteAnim *s, int id, unsigned char preload, short *params) {
-    if (s->data != 0) {
-        return 0;
-    }
-    if (id >= 0x1ec) {
-        return 0;
-    }
-    id = Remap_(id);
-    s->name = g_spriteAnimNames[id];
-    if (s->name == 0) {
-        return 0;
-    }
-    s->data = SpriteAnimData_Load(s->name, preload, params);
-    if (s->data == 0) {
-        return 0;
-    }
-    s->time = 0.0f;
-    s->loop = 0;
-    return 1;
-}
-
 SpriteAnim *Sprite_CreateWithParams(SpriteAnim *s, int id, unsigned char flag, float c0, float c1, float c2, float c3, float c4, float c5) {
     s->name = 0;
     s->data = 0;
-    if (LoadAnim(s, id, 1, 0)) {
+    if (SpriteAnim_Load(s, id, 1, 0)) {
         s->x = c0;
         s->y = c1;
         s->scaleX = c2;
@@ -707,7 +686,7 @@ SpriteAnim *Sprite_CreateWithParams(SpriteAnim *s, int id, unsigned char flag, f
 SpriteAnim *SpriteAnim_Create(SpriteAnim *s, int id, unsigned char flag, float x, float y) {
     s->name = 0;
     s->data = 0;
-    if (LoadAnim(s, id, 1, 0)) {
+    if (SpriteAnim_Load(s, id, 1, 0)) {
         s->x = x;
         s->y = y;
         s->scaleX = 1.0f;
@@ -724,7 +703,7 @@ SpriteAnim *SpriteAnim_Create(SpriteAnim *s, int id, unsigned char flag, float x
 SpriteAnim *Sprite_InitWithAnim(SpriteAnim *s, int id, unsigned char preload, short *params) {
     s->name = 0;
     s->data = 0;
-    if (LoadAnim(s, id, preload, params)) {
+    if (SpriteAnim_Load(s, id, preload, params)) {
         s->x = 0.0f;
         s->y = 0.0f;
         s->scaleX = 1.0f;

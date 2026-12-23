@@ -5725,8 +5725,12 @@ the same unit). Each same-unit hit was tried as a call to the real function.
 - Do not match as a call (the copy is inlined where the real one is defined
   later or is too large): CoinMilage FindMilestone / GetMilestone (98, 107
   words), PCBCheck PcbSync_CountJoined (100), card CardEject_Begin /
-  CardPing_Begin (186, 197), RaceVoice SpriteVoice_Push (538+), Sprite.cpp
-  LoadAnim (1 word in three functions: worth a look).
+  CardPing_Begin (186, 197), RaceVoice SpriteVoice_Push (538+).
+- Sprite.cpp LoadAnim was 1 word off in three functions (`cmpwi` against
+  the copy's `clrlwi.`): the copy returned `unsigned char`, the real
+  SpriteAnim_Load `int`. With the real one returning `unsigned char` its
+  own code is the same and the copy is gone. A one-word difference after
+  such a replacement is the return or a parameter type of the real one.
 - Other units' functions repeated as a local inline (need a shared header):
   JObj_GetChild / JObj_GetNext / DObj_GetNext of clRom.cpp in clKPTrap,
   clNormal3D, clPCFruit, LensFlare; Mtx_TransposeToMtx44 in MathLib;
