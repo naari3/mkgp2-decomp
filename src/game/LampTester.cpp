@@ -1,14 +1,18 @@
+/* clAdjustment's Draw, Update and Select (the test menu's lamp tester): a
+ * file of their own behind clAdjustment.cpp. */
+#include "game/types/clAdjustment.h"
+
 /* ---- LampTester_Draw.c ---- */
 extern "C" {
 extern void SpriteHandle_DrawAllLayersThunk2(void);
+} /* extern "C" */
 
-void LampTester_Draw(void) {
+void clAdjustment::Draw() {
     SpriteHandle_DrawAllLayersThunk2();
 }
 
 /* ---- LampTester_Update.cpp ---- */
 #pragma push
-} /* extern "C" */
 #include "game/types/ResCtrl.h"
 
 extern "C" {
@@ -16,10 +20,10 @@ void SpriteHandle_DrawOnce(ResCtrl *rc, int arg);
 extern void *resourceIds[];
 }
 
-extern "C" void LampTester_Update(char *self) {
+void clAdjustment::Update() {
     ResCtrl rc;
 
-    rc.resId = (int)resourceIds[*(int *)(self + 0x8)];
+    rc.resId = (int)resourceIds[arg];
     rc.flag = 1;
     rc.x = 320.0f;
     rc.y = 240.0f;
@@ -27,20 +31,12 @@ extern "C" void LampTester_Update(char *self) {
     SpriteHandle_DrawOnce(&rc, 0);
 }
 #pragma pop
-extern "C" {
 
 /* ---- LampTester_Select.c ---- */
 #pragma push
 #pragma exceptions off
-/* Lamp test screen: the selected lamp; LampTester_Update indexes its
- * resource table with the int at 0x08. */
-typedef struct LampTester {
-    unsigned char pad_0[0x8];
-    int selection; /* 0x08 */
-} LampTester;
-
-void LampTester_Select(LampTester *self, int value) {
-    self->selection = value;
+/* The selected lamp: Update indexes its resource table with it. */
+void clAdjustment::Select(int group) {
+    arg = group;
 }
 #pragma pop
-} /* extern "C" */

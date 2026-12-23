@@ -183,7 +183,6 @@ void *DVDFile_LoadSync(const char *);
 int PathManager_RegisterCarObject(PathManager *, float *, float *, float *, CarObject *, void *, int);
 void KartMovement_EquipItem(void *, int);
 void ItemEffectBus_OrMask(void *, unsigned long long);
-void ItemSelectChildSprite_SetItem(ItemSelectChildSprite *, int, int);
 void *StrPcb_GetInstance();
 void StrPcb_SetStatusBits(void *, int, int);
 int IsTimerModeEnabled();

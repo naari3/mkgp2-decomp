@@ -3387,28 +3387,28 @@ self->cursor = 0;
 }
 if (pl->IsPressed(0x1000)) {
 if (self->cursor == 4) {
-delete (clAdjustment *)self->lampTester;
+delete self->lampTester;
 self->lampTester = 0;
 self->next = 0;
 }
 if (self->sub == -1) {
 self->sub = self->cursor;
 if (self->lampTester != 0) {
-((class clAdjustment *)self->lampTester)->Select(self->sub);
+self->lampTester->Select(self->sub);
 }
 } else {
 self->sub = -1;
 }
 }
 if (self->lampTester != 0) {
-((class clAdjustment *)self->lampTester)->Update();
+self->lampTester->Update();
 }
 }
 if (phase == 2) {
 if (self->sub == -1) {
 TestPage_DrawItems(self, g_lampTestItems, self->cursor + 1);
 } else if (self->lampTester != 0) {
-((class clAdjustment *)self->lampTester)->Draw();
+self->lampTester->Draw();
 }
 SpriteHandlePool_GC();
 }

@@ -38,6 +38,12 @@ struct ItemSelectChildSprite {
     float x, baseY;
     ItemSelectChildSprite(int mode);
     ~ItemSelectChildSprite();
+    void ApplyLayout(int active);
+    void OnItemDecided();
+    void OnRouletteStart();
+    void SetItem(int item, unsigned char changed);
+    void Draw();
+    void Update(int active);
 };
 extern "C" {
 float Tween_GetValue(clCounterInterface *);

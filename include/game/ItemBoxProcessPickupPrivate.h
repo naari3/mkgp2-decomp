@@ -17,8 +17,5 @@ extern unsigned char ItemUse_Gateway(void *, int, float);
 extern void *StrPcb_GetInstance(void);
 extern void StrPcb_ClearStatusBits(void *, int);
 extern void StrPcb_SetStatusBits(void *, int, int);
-extern void ItemSelectChildSprite_Update(void *, int);
-extern void ItemSelectChildSprite_OnItemDecided(void *);
-extern void ItemSelectChildSprite_SetItem(void *, int, int);
 extern void KartItem_PlaySE_0x09(void *);
 #endif

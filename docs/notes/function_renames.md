@@ -247,6 +247,14 @@ BossKoopa_UpdateAnim	UpdateAnim__9BossKoopaFv
 KoopaFireball_Update	Update__13KoopaFireballFv
 RefillChoice_Update	Update__12RefillChoiceFv
 RefillChoice_MoveCursor	MoveCursor__12RefillChoiceFi
+ItemSelectChildSprite_ApplyLayout	ApplyLayout__21ItemSelectChildSpriteFi
+ItemSelectChildSprite_OnItemDecided	OnItemDecided__21ItemSelectChildSpriteFv
+ItemSelectChildSprite_OnRouletteStart	OnRouletteStart__21ItemSelectChildSpriteFv
+ItemSelectChildSprite_SetItem	SetItem__21ItemSelectChildSpriteFiUc
+ItemSelectChildSprite_Draw	Draw__21ItemSelectChildSpriteFv
+ItemSelectChildSprite_Update	Update__21ItemSelectChildSpriteFi
+ShadowAreaEntry_ComputeEdgeNormals	ComputeEdgeNormals__15ShadowAreaEntryFP13ShadowAreaSrc
+ShadowAreaMgr_BuildFromArchive	BuildFromArchive__15clShadowManagerFPv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -621,6 +629,9 @@ CGameCoin_InitDefeatDemo	__ct__10DefeatDemoFv
 CoinParticle_Update	Update__13clCGameKPCoinFv
 CoinParticle_Draw	Draw__13clCGameKPCoinFv
 RefillChoice_ctor	__ct__12RefillChoiceFv
+LampTester_Select	Select__12clAdjustmentFi
+LampTester_Update	Update__12clAdjustmentFv
+LampTester_Draw	Draw__12clAdjustmentFv
 ```
 
 ## Kept as they are (12-23)
@@ -786,3 +797,28 @@ Offset- or number-style names left alone, and why:
   Render (KartItem_RenderPipelinedWithEffects), UpdateCoinBonus
   (CarObject_UpdateCoinSpeedBonus), ProcessWarp (CarObject_ProcessWarpAndDash),
   HandleObstacleHit, GetVelocity (KartItem_GetCarVelocityVec3).
+- car.cpp (12-23, lane 1), fourth batch: SetReverse (CarObject_SetReverse),
+  PlayCoinResultSE (CoinEvent_PlayResultSE), PlayCoinSE
+  (CoinEvent_PlayAlternatingSE), PlayCoinMissSE (CoinEvent_PlaySE_0x13),
+  ApplyImpact (KartItem_ApplyImpactImpulseAndRumble), Tick (KartItem_Tick),
+  PerFrameStep (KartItem_PerFrameStep), MainUpdate (CarObject_MainUpdate).
+  The hand-written extabindex entries name the members through
+  `extern "C"` declarations of their mangled names, like Collide.
+- car.cpp (12-23, lane 1): members of the kart's parts, with C-name aliases:
+  ItemSecondaryLane::Handle (CarObject_HandleItemEffect),
+  ItemEffectTable::Apply (ItemEffect_SelectAndDispatch_Wrap),
+  ::SelectAndDispatch, ::OnHit (ItemEffect_OnHit), ::TickLanes
+  (KartItem_TickActiveEffectsTwoLane), ::TickStatus
+  (KartItem_TickStatusEffectsByFlag), ItemStateBlock::TryStart
+  (ItemEffect_TryStartByCategory_Wrap).
+  Then ItemStateBlock::TryStartByCategory, ::Explosion, ::Trap and
+  ::Projectile (ItemEffect_*; their hand extabindex entries name the
+  mangled symbols through extern "C" declarations).
+  And clCarObject::UseItem (ItemUse_Gateway; ItemSelect.cpp calls the C name).
+- car.cpp (12-23, lane 1): the C view CarObjectManager is gone;
+  CarObjectManager_RunKartKartCollisionSweep is clCollPlayer::RunCollisionSweep
+  (alias keeps the C name), clCollPlayer::f10 is `frame`.
+- car.cpp (12-23, lane 1): ItemEffect_GenericHandler is
+  ItemEffectTable::GenericHandler; its speed boost branch is a plain
+  `owner->ApplyBoost(5, ...)` call (inlined by CW), which replaces the old
+  reuse of `self` as the owner pointer.

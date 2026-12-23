@@ -106,6 +106,15 @@ public:
     void SetPosition(void *pos);
     void SetMatrix(float *mtx) const;
     void SetRotation(float *m) const;
+    int UseItem(int item, float distance);
+    void ApplyImpact(int mode, float x, float y, float z);
+    void Tick();
+    void PerFrameStep(void *arg);
+    void MainUpdate(void *arg);
+    void SetReverse(int v);
+    void PlayCoinResultSE(int result);
+    void PlayCoinSE();
+    void PlayCoinMissSE();
     void PlaySE09();
     int CancelEffects();
     unsigned char ApplyBoost(int id, float amount);

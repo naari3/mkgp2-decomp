@@ -135,10 +135,10 @@ struct TaBookend { Vec eye, target; };
 extern "C" {
 struct TaRecord { int character; const char *name; int score; float time; };
 extern Vec g_taCamEye, g_taCamInterest;
+extern ::ItemSelectChildSprite *g_taSound;
 #ifdef __MWERKS__
-extern void *g_taSound, *g_taPathManager, *g_taGhostCar;
+extern void *g_taPathManager, *g_taGhostCar;
 #else /* this namespace sees them with another type: views of the same objects */
-static void * &g_taSound = *(void * *)&::g_taSound;
 static void * &g_taPathManager = *(void * *)&::g_taPathManager;
 static void * &g_taGhostCar = *(void * *)&::g_taGhostCar;
 #endif
@@ -169,18 +169,12 @@ static unsigned int &g_taIdleSinceLo = *(unsigned int *)&::g_taIdleSinceLo;
 extern int g_longRoundFlag, g_reverseRoundFlag;
 extern float g_taFinishTime;
 int __ptmf_test(const void *);
-void ItemSelectChildSprite_Update(void *, int);
 int KartMovement_GetCurrentItemId(::KartDriver *);
 unsigned char CarObject_IsInWarpZone(void *);
 unsigned char Input_IsItemButtonPressed(int buttons);
 unsigned char RenderObj_UseItem(::KartDriver *, int, int);
 void RankLog_OnPlayerVictory(void *, int, int);
 void CarObject_ApplyDriftBoost(void *, int, float);
-#ifdef __MWERKS__
-void ItemSelectChildSprite_SetItem(void *, int, int);
-#else /* this namespace declares ItemSelectChildSprite_SetItem with other types: a view of the same object */
-static inline void ItemSelectChildSprite_SetItem(void * a0, int a1, int a2) { ((void (*)(void *, int, int))&::ItemSelectChildSprite_SetItem)(a0, a1, a2); }
-#endif
 #ifdef __MWERKS__
 void KartMovement_EquipItem(::KartDriver *, int);
 #else /* this namespace declares KartMovement_EquipItem with other types: a view of the same object */
