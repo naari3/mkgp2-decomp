@@ -1,4 +1,10 @@
 #include <dolphin/types.h>
+/* cobj.c's own .sdata2 pool, still a unit of its own: compiled into cobj.c
+ * the pool comes out 0.0f, 1.0f, u32/s32 magic, deg2rad, 0.5 (with
+ * makeProjectionMtx/setupOffscreenCamera/setupNormalCamera as plain statics
+ * before setupTopHalfCamera, as in melee), but the target starts with 0.5.
+ * melee's HSD_CObjEraseScreen (first in its file) would put 0.5 first, but
+ * it also has 0.5F, which the target pool lacks (lane 1, 12-23). */
 const double lbl_806DCC08 = 0.5;
 const float lbl_806DCC10 = 0.0f;
 const float lbl_806DCC14 = 1.0f;

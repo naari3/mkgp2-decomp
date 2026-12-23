@@ -337,7 +337,7 @@ void HSD_LObjSetupSpecularInit(Mtx pmtx)
     }
 }
 
-static inline void setup_diffuse_lightobj(HSD_LObj* lobj)
+static void setup_diffuse_lightobj(HSD_LObj* lobj)
 {
     GXInitLightColor(&lobj->lightobj, lobj->color);
     lobj->hw_color = lobj->color;
@@ -362,16 +362,14 @@ static inline void setup_diffuse_lightobj(HSD_LObj* lobj)
     }
 }
 
-extern const f32 lbl_806DCBFC;
-
-static inline void setup_spec_lightobj(HSD_LObj* lobj, Mtx mtx, s32 spec_id)
+static void setup_spec_lightobj(HSD_LObj* lobj, Mtx mtx, s32 spec_id)
 {
     f32 x;
 
     lobj->spec_id = spec_id;
     if (spec_id != 0) {
         GXInitLightColor(&lobj->spec_lightobj, lobj->color);
-        lobj->shininess = lbl_806DCBFC;
+        lobj->shininess = 50.0F;
 
         x = lobj->shininess;
 
@@ -397,7 +395,7 @@ static inline void setup_spec_lightobj(HSD_LObj* lobj, Mtx mtx, s32 spec_id)
     }
 }
 
-static inline void setup_infinite_lightobj(HSD_LObj* lobj, MtxPtr vmtx)
+static void setup_infinite_lightobj(HSD_LObj* lobj, MtxPtr vmtx)
 {
     Vec3 lpos;
 
@@ -415,7 +413,7 @@ static inline void setup_infinite_lightobj(HSD_LObj* lobj, MtxPtr vmtx)
     }
 }
 
-static inline void setup_point_lightobj(HSD_LObj* lobj, Mtx mtx)
+static void setup_point_lightobj(HSD_LObj* lobj, Mtx mtx)
 {
     Vec3 lpos;
 
@@ -444,7 +442,7 @@ static inline void setup_point_lightobj(HSD_LObj* lobj, Mtx mtx)
     }
 }
 
-static inline void setup_spot_lightobj(HSD_LObj* lobj, Mtx mtx)
+static void setup_spot_lightobj(HSD_LObj* lobj, Mtx mtx)
 {
     Vec3 lpos;
     Vec3 ldir;
