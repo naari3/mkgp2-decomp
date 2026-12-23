@@ -1,6 +1,6 @@
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/miyazakishare/DListUtil.h"
-#include "game/misc3d/RainScreen.h"
+#include "game/types/RainScreen.h"
 #include "game/types/reg_args.h"
 #include "../src/game/mapeffect/mapfx16a_private.h"
 #include "game/types/clDKRain.h"
@@ -85,7 +85,7 @@ void clDKRain::Update() {
                 SoundMgr_PlaySE(0x3A);
             }
             SoundMgr_SetVolume(0x3A, 0x64);
-            RainScreen_Update(model, CObj_GetLineBufferPtr(cam), view);
+            model->Update((CameraFrustum *)CObj_GetLineBufferPtr(cam), (float (*)[4])view);
         }
     }
     if (archive) {
@@ -108,6 +108,6 @@ void clDKRain::Draw() {
         Object_RenderJObjTree(archive, 7);
     }
     if (!hit) {
-        RainScreen_Draw(model);
+        model->Draw();
     }
 }

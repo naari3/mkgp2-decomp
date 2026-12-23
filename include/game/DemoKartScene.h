@@ -115,7 +115,6 @@ void clDrawMan_Buckets_Dispatch(DrawMan *dm);
 void CObj_GetEyePosition(clCamera *scene, Vec *out);
 void CObj_GetInterest(clCamera *scene, Vec *out);
 void KartDriver_RenderTimed(KartDriver *driver, int a, int b);
-void KartDriver_Dtor(KartDriver *driver, int del);
 void RenderObj_ItemStateMachine_Timed(KartDriver *driver, int a, float b, float c);
 void TornadoEffect_Tick(TornadoEffect *t, int disp);
 void VisualEffectHolder_Dtor(TornadoEffect *t, int del);

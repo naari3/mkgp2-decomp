@@ -17,7 +17,7 @@ struct DemoMode {
     clNormal3D *world, *extra, *effect;
     HSD_JObj *joint;
     HSD_JObj *joints[5];
-    DemoDriver *driver;
+    KartDriver *driver;
     TornadoEffect *tornado;
     Mtx matrix;
     HSD_JObj *anchor;

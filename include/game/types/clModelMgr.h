@@ -6,13 +6,15 @@ struct clModelGroup;
 
 /* The course's placed-object models (8 bytes): the model groups the course
  * table names (mapobject/fn_8017B1C0.cpp builds them from the course
- * model), drawn for the camera's zone in `zones` clModelMgr_Update / _Draw walk the
- * groups; clModelMgr_Delete is the deleting destructor. */
+ * model), drawn for the camera's zone in `zones`; Update and Draw walk the
+ * groups. */
 struct clModelMgr {
     ZoneVisibility *zones;
     clModelGroup *groups;
     clModelMgr(void *model);
-    ~clModelMgr(); /* clModelMgr_Delete */
+    ~clModelMgr();
+    void Draw();
+    void Update();
 };
 
 #endif /* GAME_TYPES_CLMODELMGR_H */

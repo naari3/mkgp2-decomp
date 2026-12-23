@@ -158,7 +158,7 @@ clCGameDemoKP::~clCGameDemoKP() {
     delete extra;
     delete effect;
     delete tornado;
-    KartDriver_Dtor(driver, 1);
+    delete driver;
     delete vfx;
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();

@@ -91,7 +91,7 @@ static inline void RCCameraRelease(clShadow *camera)
 extern "C" {
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
-void KartItem_RenderPipelinedWithEffects(void *, int);
+#include "game/car.h"
 #include "game/LakituStart.h"
 void ItemObjectManager_Render(void);
 void BananaField_Render(void *);
@@ -124,16 +124,11 @@ extern "C" {
 typedef struct RCCoinTier { int limit; int coins; } RCCoinTier;
 
 
-extern void *CarObject_GetRenderObj(void *car);
 extern void BananaField_CheckCollision(BananaField *field, void *mtx, Vec3 *delta);
 extern void CObj_GetInterest(void *cam, void *out);
 extern void CObj_ApplyViewport(void *cam, void *in);
 extern void CObj_LoadIntoGX(void *cam, void *in);
 extern void CObj_GetEyePosition(void *cam, void *out);
-extern void CarObject_ApplyInput(CarObject *car, float steer, float accel, float brake, unsigned char started);
-extern float CarObject_CalcSpeedRatio(CarObject *car);
-extern void CarObject_FrameUpdate(CarObject *car, int arg);
-extern void CarObject_HandleObstacleHit(CarObject *car, ItemObject *info);
 #include "game/ChallengeGoalCamera.h"
 #include "game/CourseEnvironment.h"
 extern void *GetInputManager(void);
@@ -141,11 +136,8 @@ extern void HUD_FrameUpdate(void *hud);
 extern clInputInterface *InputMgr_GetPlayer(void *mgr, int index);
 extern void ItemObjectManager_Update(void);
 extern float (*KartDriver_GetKartRootMtx(void *obj))[4];
-extern float KartItem_GetCurrentSpeedWithBonus(CarObject *car);
-extern void KartItem_UpdateShadowBillboardAndViewport(CarObject *car, void *cam, int arg);
 extern void KartMovement_ResetOnGoal(void *obj);
 extern void KartMovement_ResetOnTimeout(void *obj);
-extern void KartMovement_SetSpeedScale(CarObject *car, float scale);
 extern int MiniGame_GetTimerValue(void);
 #include "game/MathLib.h"
 extern int NokoNokoChallenge_CalcResultText(void *self, int won, int arg);
@@ -219,7 +211,6 @@ extern "C" {
 /* refine if the real prototype matters for header consumers. */
 #include "game/types/size_t.h"
 extern void CarObject_SetReverse(void *car, int arg);
-extern void CarObject_SetPosition(void *car, void *pos);
 extern void CourseObjectManager_Init();
 #include "game/clGameMain.h"
 extern void HUD_RegisterOverlay(void *hud, int id, int arg);

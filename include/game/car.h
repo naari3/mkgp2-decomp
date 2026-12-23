@@ -4,7 +4,7 @@
 /* Declarations of this unit's functions that other units call (written
  * by tools/owner_header.py from the callers' own declarations). */
 
-struct BiribiriHitInfo;
+struct ItemObject;
 struct CICar;
 struct KartDriver;
 
@@ -18,7 +18,7 @@ float CarObject_CalcSpeedRatio(void *car);
 void CarObject_FrameUpdate(void *, int);
 struct KartDriver *CarObject_GetRenderObj(void *car);
 float *CarObject_GetTransformMatrix(void *car);
-void CarObject_HandleObstacleHit(void *car, struct BiribiriHitInfo *info);
+void CarObject_HandleObstacleHit(void *car, struct ItemObject *info);
 void CarObject_Init(struct CICar*,int,int,int,int,unsigned char,int,int,unsigned char,float,float,float);
 unsigned char CarObject_IsAirborne(void *kart);
 void CarObject_SetMatrix(void *kart, void *mtx);

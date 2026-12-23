@@ -358,6 +358,11 @@ ChallengeResultHud_AnimExtra	AnimExtra__9HudResSetFv
 clFlowEntry_Poll	Poll__11clFlowEntryFv
 clFlowTitle_PollEntry	PollEntry__11clFlowTitleFv
 AI_SystemDtor	__dt__8AISystemFv
+RainScreen_Draw	Draw__10RainScreenFv
+RainScreen_Update	Update__10RainScreenFP13CameraFrustumPA4_f
+clModelMgr_Draw	Draw__10clModelMgrFv
+clModelMgr_Update	Update__10clModelMgrFv
+clModelMgr_Delete	__dt__10clModelMgrFv
 ```
 
 ## Symbols of member functions that had free-function names (12-23)
@@ -965,3 +970,9 @@ Offset- or number-style names left alone, and why:
   (where each of the six result models stops after sliding in from x 718).
 - resultscene.cpp: lbl_806D8664 -> g_resultFrameAnimBase (first resource id
   of the 13-frame animation, per half; preloaded and stepped through).
+- 12-23, lane 1: include/game/car.h declares CarObject_HandleObstacleHit with
+  `struct ItemObject *` (was BiribiriHitInfo *); nsEffectSpeed.h,
+  ItemBoxProcessPickupPrivate.h and PhysicsCollisionPrivate.h declare
+  CarObject_GetRenderObj as returning `struct KartDriver *` (was void *).
+  BiribiriLand.cpp, ReverseChallenge.cpp and ef_speed.cpp include car.h
+  instead of their own copies.

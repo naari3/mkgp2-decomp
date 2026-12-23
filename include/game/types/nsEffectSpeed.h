@@ -3,7 +3,7 @@
 #include "game/types/size_t.h"
 extern "C" {
 void *MemoryManager_AllocTagged(unsigned long, const char *, int);
-void *CarObject_GetRenderObj(void *);
+struct KartDriver *CarObject_GetRenderObj(void *);
 void ItemEffectBus_ClearMask(void *, unsigned long long);
 extern const char lbl_802EE510[];
 }
