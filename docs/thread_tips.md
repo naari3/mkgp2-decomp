@@ -6116,3 +6116,10 @@ copies with guessed names. Method that kept every step byte-identical:
   .sdata2 entries.
 - The old views named 0x58 `mtx`/`transform` and 0x98 `mtx98`/`mtx`; 0x58
   is `orientation`, 0x98 is `previous` (one view called 0x98 `mtx`).
+- Views left on purpose (12-23): car.cpp `OnHitEvent` is a stack object
+  smaller than ItemObject (a bigger frame changes the code); `KartItemUser`
+  in ItemUse_Gateway sits before ItemStateBlock is defined; the
+  `(ItemEffectBus *)` cast in KartItem_ApplyImpactImpulseAndRumble changes
+  the code although the type already matches. Item.c `ItemObject_p14` reads
+  0xC8 unsigned (ItemObject::state is signed). DrawEffectKartFx `KartFxKart`
+  types 0x304 as KartState where KartDriver has itemBus.
