@@ -1,6 +1,6 @@
 extern void *Sci2Card_Singleton_Get(void);
 #include "game/Sci2Card_Status.h"
-extern unsigned char card_rw_state_machine(void);
+#include "game/Sci2CardRW.h"
 
 extern int g_cardPrintErrorCode;
 

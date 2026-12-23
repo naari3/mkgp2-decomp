@@ -17,11 +17,7 @@ extern PlayerData g_playerData;
 extern const char clCardErrCheck_rodata_803BFEF8[];
 void DebugPrintf(const char *fmt, ...);
 void card_save_trigger(int mode);
-void card_eject_init(void);
-void card_send_read_cmd_init(void);
-void card_send_ping_cmd_init(void);
-void card_send_cleaning_cmd_init(void);
-int Sci2Card_GetUnpackStatusCode(void);
+#include "game/Sci2CardRW.h"
 int Sci2Card_GetPrintErrorCode(void);
 }
 

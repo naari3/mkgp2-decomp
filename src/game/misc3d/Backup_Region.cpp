@@ -5,7 +5,7 @@ extern "C" {
 #include "game/types/BackupData.h"
 #include "game/misc3d/Backup_Region.h"
 
-extern unsigned char Sci2Card_IsCardInReader(void);
+#include "game/Sci2CardRW.h"
 extern BackupData g_backupData;
 
 unsigned char Card_IsCardInReader(void) {
