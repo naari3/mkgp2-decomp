@@ -2711,9 +2711,6 @@
     "@101": "lbl_803BFF84",
     "@112": "lbl_803BFF98",
     "@120": "lbl_803BFFAC",
-    "CopyName__12clMnCardInfoFPv": "clMnCardInfo_CopyName",
-    "Reset__12clMnCardInfoFv": "clMnCardInfo_Reset",
-    "IncCardCheckCount__12clMnCardInfoFv": "clMnCardInfo_IncCardCheckCount",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree"
   },

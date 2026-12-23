@@ -36,7 +36,6 @@ extern void *clMenuInput_data_803FDF28[];
 extern void *clMenuInput_vtable_803FDF40[];
 void *Alloc(unsigned long size);
 clMnSetting *clMnSetting_GetInstance(void);
-void clMnCardInfo_Reset(clMnSetting *mgr);
 void SpriteHandle_DrawAllLayersThunk2(void);
 void SpriteHandle_TeardownHook(void);
 void SpriteHandle_ResetAll(void);

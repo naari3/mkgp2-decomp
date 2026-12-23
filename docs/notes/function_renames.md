@@ -514,6 +514,9 @@ ItemHolder_Update	Tick__15clEnemyItemDeguFv
 JvsInput_ResetCalibration	Initialize__12clInputJAMMAFv
 InputMgr_TeardownStub	Finalize__12clInputJAMMAFv
 clCSPartsPlatform_Spawn	Spawn__17clCSPartsPlatformFii
+clMnCardInfo_CopyName	CopyName__12clMnCardInfoFPv
+clMnCardInfo_IncCardCheckCount	IncCardCheckCount__12clMnCardInfoFv
+clMnCardInfo_Reset	Reset__12clMnCardInfoFv
 ```
 
 ## Kept as they are (12-23)

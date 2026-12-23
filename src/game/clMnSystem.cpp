@@ -28,7 +28,7 @@ clMnSystem::clMnSystem() : task(0), state(0) {
         g_playConfirmed = 0;
         state = 0;
     } else {
-        clMnCardInfo_Reset(clMnSetting_GetInstance());
+        (clMnSetting_GetInstance())->Reset();
         if (clMnSetting_GetInstance()->mode == 0) {
             g_ccClass = 2;
         }
@@ -130,7 +130,7 @@ void clMnSystem::StartTask(int st) {
             }
             OperationClock_Commit();
             RaceFlow_ResetState_FullColdInit();
-            clMnCardInfo_Reset(clMnSetting_GetInstance());
+            (clMnSetting_GetInstance())->Reset();
             task = clCSSceneAttract_Create();
             break;
         case 1:
@@ -422,7 +422,7 @@ void clMnSystem01Single::OnTaskDone(int st) {
             }
             break;
         case 3:
-            clMnCardInfo_CopyName(clMnSetting_GetInstance(), pd);
+            (clMnSetting_GetInstance())->CopyName(pd);
             state = 5;
             card_force_backup_now();
             break;
@@ -573,7 +573,7 @@ void clMnSystem01Battle::OnTaskDone(int st) {
             }
             break;
         case 3:
-            clMnCardInfo_CopyName(clMnSetting_GetInstance(), pd);
+            (clMnSetting_GetInstance())->CopyName(pd);
             state = 4;
             break;
         case 4:
