@@ -19,11 +19,8 @@ struct Occluder {
 
     inline Occluder(const Vec3f *a, const Vec3f *b, const Vec3f *c, const Vec3f *d);
 };
-struct PObj {
-    char pad0[4];
-    PObj *next;
-};
-#include "game/types/DObj.h"
+#include "game/types/HSD_DObj.h"
+#include "game/types/HSD_PObj.h"
 #include "game/types/HSD_JObj.h"
 
 /* TOP-END */
@@ -39,9 +36,9 @@ void PSVECCrossProduct(const Vec3f *a, const Vec3f *b, Vec3f *axb);
 void Vec3_Normalize(const Vec3f *src, Vec3f *dst);
 #include "game/MemoryManager_Alloc.h"
 
-DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
+HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 unsigned int HSD_JObjGetFlags(HSD_JObj *jobj);
-unsigned char DList_GetWorldQuad(HSD_JObj *jobj, PObj *pobj, Vec3f *a, Vec3f *b, Vec3f *c, Vec3f *d);
+unsigned char DList_GetWorldQuad(HSD_JObj *jobj, HSD_PObj *pobj, Vec3f *a, Vec3f *b, Vec3f *c, Vec3f *d);
 double tan(double);
 float Vec3_Magnitude(const Vec3f *v);
 void Vec3_Subtract(const Vec3f *a, const Vec3f *b, Vec3f *out);
@@ -276,17 +273,17 @@ inline Occluder::Occluder(const Vec3f *a, const Vec3f *b, const Vec3f *c, const 
     Occluder_Init(this, a, b, c, d);
 }
 
-static inline PObj *DObjPObj(DObj *d)
+static inline HSD_PObj *DObjPObj(HSD_DObj *d)
 {
     return d != 0 ? d->pobj : 0;
 }
 
-static inline PObj *PObjNext(PObj *p)
+static inline HSD_PObj *PObjNext(HSD_PObj *p)
 {
     return p != 0 ? p->next : 0;
 }
 
-static inline DObj *DObjNext(DObj *d)
+static inline HSD_DObj *DObjNext(HSD_DObj *d)
 {
     return d != 0 ? d->next : 0;
 }
@@ -316,8 +313,8 @@ extern "C" void Occluder_CollectFromJObj(HSD_JObj *root)
         HSD_JObj *next;
 
         while (jobj) {
-            for (DObj *dobj = HSD_JObjGetDObj(jobj); dobj; dobj = DObjNext(dobj)) {
-                for (PObj *pobj = DObjPObj(dobj); pobj; pobj = PObjNext(pobj)) {
+            for (HSD_DObj *dobj = HSD_JObjGetDObj(jobj); dobj; dobj = DObjNext(dobj)) {
+                for (HSD_PObj *pobj = DObjPObj(dobj); pobj; pobj = PObjNext(pobj)) {
                     if (DList_GetWorldQuad(jobj, pobj, &v[0], &v[1], &v[2], &v[3])) {
                         Occluder *o = new Occluder(&v[0], &v[1], &v[2], &v[3]);
                         Occluder *p;
