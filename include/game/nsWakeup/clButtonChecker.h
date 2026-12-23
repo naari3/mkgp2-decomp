@@ -13,7 +13,7 @@ CardTextLine CardTaskWaitInput_DrawByButtons_data_803FE5FC[3][2] = {
 namespace nsWakeup {
 struct clButtonChecker : clInterface {
     clButtonChecker() {}
-    unsigned char polling, button2000, button400, pad0B; int delay;
+    unsigned char polling, bluePressed, redPressed, pad0B; int delay;
     virtual ~clButtonChecker();
     virtual void Init();
     virtual int Tick();
@@ -25,7 +25,7 @@ inline nsWakeup::clButtonChecker::~clButtonChecker() {}
 inline void nsWakeup::clButtonChecker::Init() {
     WaitInputObject *self=this;
 
-    self->polling=1; self->button2000=0; self->button400=0; self->delay=60;
+    self->polling=1; self->bluePressed=0; self->redPressed=0; self->delay=60;
 }
 inline int nsWakeup::clButtonChecker::Tick() {
     WaitInputObject *self=this;
@@ -33,22 +33,22 @@ inline int nsWakeup::clButtonChecker::Tick() {
     if (self->delay != 0) { --self->delay; return 1; }
     if (self->polling) {
         clInputInterface *input = InputMgr_GetPlayer(GetInputManager(),0);
-        if (g_backupData.itemButton2000 && input->IsHeld(0x2000)==1) self->button2000=1;
-        if (g_backupData.itemButton400 && input->IsHeld(0x400)==1) self->button400=1;
+        if (g_backupData.itemButtonBlue && input->IsHeld(0x2000)==1) self->bluePressed=1;
+        if (g_backupData.itemButtonRed && input->IsHeld(0x400)==1) self->redPressed=1;
         self->polling=0;
     }
-    if (self->button2000) return 3;
-    return (self->button400 != 0) + 2;
+    if (self->bluePressed) return 3;
+    return (self->redPressed != 0) + 2;
 }
 inline void nsWakeup::clButtonChecker::After() {
 }
 inline void nsWakeup::clButtonChecker::Draw() {
     WaitInputObject *self=this;
 
-    if (self->button2000) {
+    if (self->bluePressed) {
         CardDrawWait(0x0);
         CardDrawWait(0x40);
-    } else if (self->button400) {
+    } else if (self->redPressed) {
         CardDrawWait(0x0);
         CardDrawWait(0x80);
     }

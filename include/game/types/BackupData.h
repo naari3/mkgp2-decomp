@@ -48,8 +48,8 @@ typedef struct BackupData {
     /* 0x038 */ int posCalib;
     /* 0x03C */ int brakeCalib;
     /* 0x040 */ int accelCalib;
-    /* 0x044 */ unsigned char itemButton2000; /* ITEM BUTTON */
-    /* 0x045 */ unsigned char itemButton400;
+    /* 0x044 */ unsigned char itemButtonBlue; /* ITEM BUTTON setting: BLUE, RED or BLUE&RED (status bit 4, JVS 0x2000) */
+    /* 0x045 */ unsigned char itemButtonRed;  /* status bit 8, JVS 0x400 */
     unsigned char pad046[2];
     /* 0x048 */ int namCamOffsetY; /* NamCam picture offsets, default 12 and -16 */
     /* 0x04C */ int namCamOffsetX;

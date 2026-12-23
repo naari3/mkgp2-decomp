@@ -199,8 +199,8 @@ int Backup_LoadFromMemoryOrInit(void)
     g_backupData.d.posCalib = 0x1FF;
     g_backupData.d.accelCalib = 0;
     g_backupData.d.brakeCalib = 0;
-    g_backupData.d.itemButton2000 = 1;
-    g_backupData.d.itemButton400 = 1;
+    g_backupData.d.itemButtonBlue = 1;
+    g_backupData.d.itemButtonRed = 1;
     g_backupData.d.namCamOffsetY = 0x0C;
     g_backupData.d.namCamOffsetX = -0x10;
     g_backupData.d.freeCardBuy = 0;

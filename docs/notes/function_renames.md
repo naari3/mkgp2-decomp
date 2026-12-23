@@ -186,3 +186,6 @@ Offset- or number-style names left alone, and why:
   inWarpZone, slowTimerF8 -> rumbleCooldown, fellOffFC -> fellOff,
   coinBonusEnabledFE -> coinBonusEnabled, renderGateFF -> coinJumpEnabled,
   driftTimer10C -> engineVolume.
+- BackupData: itemButton2000/itemButton400 -> itemButtonBlue/itemButtonRed
+  (the ITEM BUTTON setting shows BLUE, RED or BLUE&RED); clButtonChecker:
+  button2000/button400 -> bluePressed/redPressed.
