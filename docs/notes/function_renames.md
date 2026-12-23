@@ -1276,6 +1276,16 @@ Offset- or number-style names left alone, and why:
   member is `std::list<nsMenuUtil::clMenuNode *> list`. clFlow.cpp no
   longer includes that header (size-only declaration there).
 
+## Const dropped from six units (12-23, fable thread)
+
+- Symbols: `Init__8OccluderFPC4Vec3PC4Vec3PC4Vec3PC4Vec3` ->
+  `Init__8OccluderFP4Vec3P4Vec3P4Vec3P4Vec3`,
+  `__ct__12clModelGroupFPC10ModelEntry` -> `__ct__12clModelGroupFP10ModelEntry`.
+- Signatures without const now: Curve_QuadBezier (DListUtil.h),
+  Cull_SphereVisibleEx (Cull_SphereInFrustum.h), clModelGroup's constructor
+  (types/clModelGroup.h), CObj_LinePath_Step's matrix, MathLib's Matrix4
+  parameters.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX

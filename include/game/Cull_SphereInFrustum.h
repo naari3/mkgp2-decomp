@@ -14,7 +14,7 @@ extern "C" {
 void Cull_BeginFrame(const float *, const void *);
 unsigned char Cull_SphereInFrustum(struct Vec *pos, float radius);
 unsigned char Cull_SphereVisible(Vec3f *, float);
-unsigned char Cull_SphereVisibleEx(const struct Vec *p, struct Vec *out, float r);
+unsigned char Cull_SphereVisibleEx(struct Vec *p, struct Vec *out, float r);
 
 #ifdef __cplusplus
 }
