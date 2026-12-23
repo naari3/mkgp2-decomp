@@ -50,20 +50,20 @@ static inline void Enraku_KillSmoke(EnrakuWork *w)
 static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
         w->timers[0] = 30;
         Enraku_KillSmoke(w);
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -71,19 +71,19 @@ static void Enraku_OrbitBack(ItemObject *self, EnrakuWork *w)
 static void Enraku_TetherToKart(ItemObject *self, EnrakuWork *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         w->tether = 0.0f;
         w->tetherScale = self->scale;
         Enraku_KillSmoke(w);
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->tether)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -93,7 +93,7 @@ static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w)
     unsigned char *o;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         o = ItemObject_SpawnWithAlias(0x65, 0xFF);
         if (o != 0) {
             o[0x1DC] = w->shellColor;
@@ -105,14 +105,14 @@ static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w)
         }
         Enraku_KillSmoke(w);
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Vec3_Scale(0.5f, &self->velocity, &self->velocity);
     self->sprite.alpha -= 0.1f;
     if (self->sprite.alpha < 0.0f) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -120,11 +120,11 @@ static void Enraku_SpawnAndFade(ItemObject *self, EnrakuWork *w)
 static void Enraku_Fall(ItemObject *self, EnrakuWork *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         w->timers[0] = 10;
         Enraku_KillSmoke(w);
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     self->velocity.y += -0.1f;
@@ -134,7 +134,7 @@ static void Enraku_Fall(ItemObject *self, EnrakuWork *w)
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
         }
     }
@@ -183,7 +183,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
                     w->eff[0xC9] = 1;
                 }
                 w->eff = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 break;
             }
@@ -192,7 +192,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
             self->hitState = 1;
@@ -200,7 +200,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             w->timers[0] = 10;
             w->timers[1] = 0;
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         self->velocity.y += -0.1f;
@@ -220,7 +220,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             }
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 0;
             return;
@@ -237,7 +237,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 3;
             return;
@@ -252,12 +252,12 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             if ((signed char)self->hitSource == 1) {
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 4;
                 return;
             }
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 6;
             return;
@@ -266,7 +266,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 7;
             return;
@@ -276,7 +276,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
                 ItemTracker_ReleaseLock(self);
                 self->hitState = 0;
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 8;
                 return;
@@ -284,7 +284,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
         } else {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 9;
             return;
@@ -292,7 +292,7 @@ void Enraku_State1_Held(ItemObject *self, EnrakuWork *w)
         if (w->timers[0] == 0) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 5;
         }
@@ -339,17 +339,17 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
     Vec d;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x44);
         self->sprite.flags = 4;
         self->hitPriority = 2;
         self->hitState = 0;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         Enraku_State1_Held(self, w);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 0:
             Enraku_SpawnAndFade(self, w);
@@ -374,7 +374,7 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
             break;
         case 5:
             switch (self->step) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 o = ItemObject_SpawnWithAlias(0x65, 0xFF);
                 if (o != 0) {
                     o[0x1DC] = w->shellColor;
@@ -386,20 +386,20 @@ void ItemObject_Tick_Kind40_Enraku(ItemObject *self)
                 }
                 Enraku_KillSmoke(w);
                 self->step++;
-            case 1:
+            case ITEM_STEP_RUN:
                 break;
             }
             Vec3_Scale(0.5f, &self->velocity, &self->velocity);
             self->sprite.alpha -= 0.1f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
             }
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         Enraku_KillSmoke(w);
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);

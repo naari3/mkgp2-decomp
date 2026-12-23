@@ -235,18 +235,6 @@ extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
 static inline void Mtx44_Translate_ByValue__CarrotItemEffect_Update(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
 #endif
 /* ---- CarrotItemEffect_Render.c ---- */
-typedef struct CarrotSub {
-    unsigned char pad00[0x8];
-    int ids[2];         /* 0x08 */
-    unsigned char pad10[0x10];
-    float pos[3][2];    /* 0x20 */
-} CarrotSub;
-typedef struct CarrotEffect {
-    unsigned char pad000[0x18];
-    void *model;        /* 0x18 */
-    unsigned char pad01C[0xEC - 0x1C];
-    CarrotSub sub;      /* 0xEC */
-} CarrotEffect;
 extern void *HSD_CObjGetCurrent(void);
 extern void *HSD_CObjGetViewingMtxPtr(void *cobj);
 extern void HSD_StateSetCullMode(int mode);
@@ -349,8 +337,7 @@ static inline Vec3 Mtx44_TransformVec3_ByValue__CarrotItemEffect_AddDraw_Fn(cons
 typedef struct Carrots {
     KartDriver *kart;      /* 0x00 */
     KartDriver *owner;     /* 0x04 */
-    int voice;             /* 0x08 */
-    int line;              /* 0x0C */
+    int names[2];          /* 0x08 the two name sprites (NameSprites_Select) */
     int timer;             /* 0x10 */
     int skipDelay;         /* 0x14 */
     int holdDelay;         /* 0x18 */
@@ -372,11 +359,6 @@ extern float Rand_RangeFloatMax(float max);
 extern double sin(double);
 extern double cos(double);
 /* ---- EffectActor_BindKartTargetPair.c ---- */
-typedef struct EffectActor {
-    unsigned char _pad[0xEC];
-    void* kart;
-    void* target;
-} EffectActor;
 /* ---- KartShellRibbonDraw.c ---- */
 typedef struct RibbonPts { Vec p[8]; } RibbonPts;
 typedef struct RibbonSigns { int s[8][2]; } RibbonSigns;
@@ -585,13 +567,13 @@ void KartBurstShard_SpawnSet(DrawEffect *self);
 
 void CarrotItemEffect_Update(ItemObject *self);
 
-void CarrotItemEffect_Render(CarrotEffect *self);
+void CarrotItemEffect_Render(ItemObject *self);
 
 void CarrotItemEffect_AddDraw(char *self);
 
 void KartPair3ArmUpdate(ItemObject *self);
 
-void EffectActor_BindKartTargetPair(EffectActor* self, void* kart, void* target);
+void EffectActor_BindKartTargetPair(ItemObject *self, KartDriver *kart, KartDriver *target);
 
 void KartShellRibbonDraw(unsigned char *self);
 
@@ -1246,10 +1228,12 @@ void KartShellRibbonDraw(unsigned char *self)
 }
 #pragma pop
 
-void EffectActor_BindKartTargetPair(EffectActor* self, void* kart, void* target)
+/* The carrot effect's karts: the thrower and the kart it hit. */
+void EffectActor_BindKartTargetPair(ItemObject *self, KartDriver *kart, KartDriver *target)
 {
-    self->kart = kart;
-    self->target = target;
+    Carrots *c = (Carrots *)self->work;
+    c->kart = kart;
+    c->owner = target;
 }
 
 #pragma push
@@ -1269,7 +1253,7 @@ void KartPair3ArmUpdate(ItemObject *self)
         self->sprite.flags = 1;
         self->draw = (void *)CarrotItemEffect_AddDraw;
         self->drawArg = self;
-        NameSprites_Select(&c->voice, c->kart);
+        NameSprites_Select(c->names, c->kart);
         c->timer = 600;
         c->skipDelay = 3;
         c->holdDelay = 3;
@@ -1380,11 +1364,11 @@ void KartPair3ArmUpdate(ItemObject *self)
             SoundMgr_StopSE_OrSpecial(0xCD, c->se);
             c->se = -1;
         }
-        if (c->voice != -1) {
-            ReleaseResource((void *)c->voice);
+        if (c->names[0] != -1) {
+            ReleaseResource((void *)c->names[0]);
         }
-        if (c->line != -1) {
-            ReleaseResource((void *)c->line);
+        if (c->names[1] != -1) {
+            ReleaseResource((void *)c->names[1]);
         }
         SpriteSlot_Container_Free(self);
         return;
@@ -1423,12 +1407,12 @@ void CarrotItemEffect_AddDraw(char *self) {
  * camera and rendered, then the two trailing ribbons are drawn as quads
  * through each carrot's matrix. Its tables are initialized locals, whose
  * templates the compiler reads from the first static object of .rodata. */
-void CarrotItemEffect_Render(CarrotEffect *self)
+void CarrotItemEffect_Render(ItemObject *self)
 {
     int i;
     int k;
     int j;
-    CarrotSub *sub = &self->sub;
+    Carrots *sub = (Carrots *)self->work;
     Vec out[2][3][4];
     float m34[3][3][4];
     float m[3][4][4];
@@ -1436,16 +1420,16 @@ void CarrotItemEffect_Render(CarrotEffect *self)
     for (i = 0; i < 3; i++) {
         float depth[3] = {0.0f, 0.01f, 0.02f};
         Vec pos;
-        GetSpawnPosition(&pos, sub->pos[i][0], sub->pos[i][1], depth[i]);
+        GetSpawnPosition(&pos, sub->pos[i].x, sub->pos[i].y, depth[i]);
         Carrot_ToCamera(&pos, pos);
         Carrot_Billboard(m[i]);
         Mtx44_Translate_ByValue__CarrotItemEffect_Render(m[i], m[i], pos);
         DbgScene_CopyMatrix3x4Transpose(m34[i], m[i]);
     }
     for (i = 0; i < 3; i++) {
-        Object_BindMatrixSource(self->model, m34[i], 0);
-        Object_DriveAnimMatrix(self->model);
-        Object_RenderJObjTree(self->model, 7);
+        Object_BindMatrixSource(self->sprite.object, m34[i], 0);
+        Object_DriveAnimMatrix(self->sprite.object);
+        Object_RenderJObjTree(self->sprite.object, 7);
     }
 
     if (Carrot_SetupGX()) {
@@ -1461,8 +1445,8 @@ void CarrotItemEffect_Render(CarrotEffect *self)
         };
         int uvIdx[4][2] = {{0, 1}, {1, 1}, {1, 0}, {0, 0}};
         float uv[2][2];
-        if (sub->ids[1] != -1) {
-            if (!FaceEffect_IsEmblemId__Fi(sub->ids[0])) {
+        if (sub->names[1] != -1) {
+            if (!FaceEffect_IsEmblemId__Fi(sub->names[0])) {
                 pts[0].y += 0.47f;
                 pts[1].y += 0.47f;
                 pts[2].y += 0.47f;
@@ -1484,8 +1468,8 @@ void CarrotItemEffect_Render(CarrotEffect *self)
             }
         }
         for (i = 1; i >= 0; i--) {
-            if (sub->ids[i] != -1) {
-                if (!Resource_LoadTexUV(sub->ids[i], uv, 0)) {
+            if (sub->names[i] != -1) {
+                if (!Resource_LoadTexUV(sub->names[i], uv, 0)) {
                     return;
                 }
                 for (j = 0; j < 3; j++) {

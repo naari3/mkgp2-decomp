@@ -141,7 +141,7 @@ static void PowItem_OrbitBack(ItemObject *self, PowWork *sub)
     int code;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&sub->anchorOffset.x, &self->position.x,
@@ -149,7 +149,7 @@ static void PowItem_OrbitBack(ItemObject *self, PowWork *sub)
         sub->timer = 0x1e;
         self->step++;
         break;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 3.0f);
@@ -157,7 +157,7 @@ static void PowItem_OrbitBack(ItemObject *self, PowWork *sub)
                                 sub->timer);
     if (code != 0) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -167,20 +167,20 @@ static void PowItem_TetherToKart(ItemObject *self, PowWork *sub)
     int code;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(0.0f, 0.0f, 0.0f, &self->velocity.x);
         self->sprite.castShadow = 0;
         sub->groundY = 0.0f;
         sub->tetherScale = self->scale;
         self->step++;
         break;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     code = Item_AdvanceTetherToJoint13(sub->tetherScale, 0.087266445f, 0.087266445f, self, &sub->groundY);
     if (code != 0) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -194,7 +194,7 @@ void PowItem_TickHitResolve(ItemObject *self, PowWork *sub)
     Vec probePos;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         posCopy = self->position;
         ItemObject_GetGroundTypeAt((float *)&posCopy, &sub->groundY, 0);
         if ((int)(unsigned char)self->mode != 5) {
@@ -211,14 +211,14 @@ void PowItem_TickHitResolve(ItemObject *self, PowWork *sub)
         }
         self->step++;
         break;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (sub->timer == 0) {
         self->sprite.alpha = self->sprite.alpha - 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -337,7 +337,7 @@ void PowItem_TickActive(ItemObject *self, PowWork *sub)
             case 2:
                 sub->command = 0;
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 break;
             }
@@ -404,7 +404,7 @@ void PowItem_TickActive(ItemObject *self, PowWork *sub)
             posC = self->position;
             PowItem_SpawnHitFlash(&posC, owner);
             PowItem_DropChildren(sub);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 0;
             return;
@@ -414,7 +414,7 @@ void PowItem_TickActive(ItemObject *self, PowWork *sub)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             PowItem_DropChildren(sub);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 3;
             return;
@@ -493,7 +493,7 @@ void PowItem_TickActive(ItemObject *self, PowWork *sub)
                         fx->target = 0;
                     }
                 }
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 4;
                 return;
@@ -514,7 +514,7 @@ void PowItem_TickActive(ItemObject *self, PowWork *sub)
                     fx->target = owner;
                 }
             }
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 6;
             return;
@@ -597,7 +597,7 @@ void PowItem_TickActive(ItemObject *self, PowWork *sub)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             PowItem_DropChildren(sub);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 9;
             return;
@@ -636,20 +636,20 @@ void PowItem_Update(ItemObject *self)
     PowWork *sub = (PowWork *)self->work;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         sub->active = 1;
         SpriteSlot_InitNonLoop(&self->sprite, 0x4c);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         sub->matrixEnabled = 1;
         self->hitPriority = 3;
         self->hitState = 0;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         /* fallthrough */
-    case 1:
+    case ITEM_STATE_ACTIVE:
         PowItem_TickActive(self, sub);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 0:
             PowItem_TickHitResolve(self, sub);
@@ -671,7 +671,7 @@ void PowItem_Update(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);
         return;

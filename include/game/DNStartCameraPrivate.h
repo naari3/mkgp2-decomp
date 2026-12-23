@@ -101,11 +101,11 @@ static inline void JObjSetRotationY(HSD_JObj *jobj, float y) {
     if (jobj == 0) {
         __assert("jobj.h", 0x2B8, "jobj");
     }
-    if (jobj->flags & 0x20000) {
+    if (jobj->flags & JOBJ_USE_QUATERNION) {
         __assert("jobj.h", 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     }
     jobj->rotate.y = y;
-    if (!(jobj->flags & 0x02000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         if (jobj != 0 && !JObjMtxIsDirty(jobj)) {
             HSD_JObjSetMtxDirtySub(jobj);
         }

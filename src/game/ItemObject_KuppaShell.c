@@ -85,18 +85,18 @@ extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject
 static void KuppaShell_TetherToKart(ItemObject *self, KuppaShellWork *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         w->tether = 0.0f;
         w->tetherScale = self->scale;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->tether)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -108,21 +108,21 @@ static void KuppaShell_RollFade(ItemObject *self, KuppaShellWork *w)
     float gy;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         if (self->mode != 5) {
             w->timers[0] = 10;
         } else {
             w->timers[0] = 0;
         }
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (w->timers[0] == 0) {
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -184,7 +184,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
             case 2:
                 w->launch = 0;
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 break;
             default:
@@ -196,7 +196,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
             self->hitState = 1;
@@ -207,7 +207,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
             w->bounces = 8;
             w->seCh = -1;
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         self->velocity.y += -0.2f;
@@ -240,7 +240,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             KuppaShell_StopRollSE(w);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 3;
             return;
@@ -256,7 +256,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
             self->hitState = 0;
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
             KuppaShell_StopRollSE(w);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 4;
             return;
@@ -272,7 +272,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
                 self->hitState = 0;
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
                 KuppaShell_StopRollSE(w);
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 7;
                 return;
@@ -298,7 +298,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             KuppaShell_StopRollSE(w);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 9;
             return;
@@ -307,7 +307,7 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             KuppaShell_StopRollSE(w);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 5;
             return;
@@ -356,18 +356,18 @@ void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self)
     KuppaShellWork *w = (KuppaShellWork *)(self->work);
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x45);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, "it_n_01_k_koura_null_joint", 0x10, 0);
         SpriteSlot_SetJointVisibilityByName(&self->sprite, "it_n_01_koware_joint", 0x10, 1);
         self->hitPriority = 4;
         self->hitState = 0;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         KuppaShell_State1_Held(self, w);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 3:
             KuppaShell_TetherToKart(self, w);
@@ -375,13 +375,13 @@ void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self)
         case 4:
             ShellPile_Spawn(self, w);
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             break;
         case 7:
             ShellPile_Spawn(self, w);
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             break;
         case 9:
@@ -392,7 +392,7 @@ void ItemObject_Tick_Kind41_KuppaShell(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);
         return;

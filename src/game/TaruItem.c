@@ -69,7 +69,7 @@ static void TaruItem_Shatter(ItemObject *item, TaruState *state)
     sound = item->position;
     SoundMgr_PlaySE_Positional(0xbe, &sound, 0);
     item->sprite.animated = 0;
-    item->state = 3;
+    item->state = ITEM_STATE_DONE;
     item->step = 0;
 }
 
@@ -78,18 +78,18 @@ static void TaruItem_Shatter(ItemObject *item, TaruState *state)
 static void TaruItem_TetherToKart(ItemObject *item, TaruState *state)
 {
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition((Vec *)&item->velocity, 0.0f, 0.0f, 0.0f);
         item->sprite.castShadow = 0;
         state->height = 0.0f;
         state->lift = item->scale;
         item->step++;
         break;
-    case 1: break;
+    case ITEM_STEP_RUN: break;
     }
     if (Item_AdvanceTetherToJoint13(state->lift, 0.087266445f, 0.087266445f, item, &state->height)) {
         item->sprite.animated = 0;
-        item->state = 3;
+        item->state = ITEM_STATE_DONE;
         item->step = 0;
     }
 }
@@ -101,11 +101,11 @@ static void TaruItem_ReboundHit(ItemObject *item, TaruState *state)
     Vec velocity;
     Mtx44_GetTranslation_RowMajor(&base, KartDriver_GetKartRootMtx(state->driver));
     switch (item->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         Item_PrepareHitRebound(item, &state->offset, &state->velocity, &state->timer);
         item->step++;
         break;
-    case 1: break;
+    case ITEM_STEP_RUN: break;
     }
     if (state->timer == 0) {
         if (state->hit) ItemHit_Dispatch(item, 0, 0, state->driver);
@@ -113,7 +113,7 @@ static void TaruItem_ReboundHit(ItemObject *item, TaruState *state)
         sound = item->position;
         SoundMgr_PlaySE_Positional(0xbe, &sound, 0);
         item->sprite.animated = 0;
-        item->state = 3;
+        item->state = ITEM_STATE_DONE;
         item->step = 0;
     } else {
         velocity = state->velocity;
@@ -131,14 +131,14 @@ void TaruItem_OnGroundDriftTick_25(ItemObject *self, TaruTimers *timers)
     float groundY;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         if (self->mode != 5) {
             timers->linger = 10;
         } else {
             timers->linger = 0;
         }
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
 
@@ -146,7 +146,7 @@ void TaruItem_OnGroundDriftTick_25(ItemObject *self, TaruTimers *timers)
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -270,7 +270,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
             case 2:
                 sub->launch = 0;
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 return;
             }
@@ -325,7 +325,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
             } else {
                 sub->directHit = 0;
             }
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 0;
             return;
@@ -343,7 +343,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             TaruItem_StopRollSE(sub);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 3;
             return;
@@ -359,7 +359,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
             self->hitState = 0;
             GetSpawnPosition((Vec *)&self->velocity, 0.0f, 0.0f, 0.0f);
             TaruItem_StopRollSE(sub);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 4;
             return;
@@ -375,7 +375,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
                 self->hitState = 0;
                 GetSpawnPosition((Vec *)&self->velocity, 0.0f, 0.0f, 0.0f);
                 TaruItem_StopRollSE(sub);
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 7;
                 return;
@@ -419,7 +419,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             TaruItem_StopRollSE(sub);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 9;
             return;
@@ -430,7 +430,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         TaruItem_StopRollSE(sub);
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 5;
         return;
@@ -459,7 +459,7 @@ void TaruItem_Dispatch_25(ItemObject *item)
     float matrix[16];
     Vec translation;
     switch (item->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&item->sprite, 0x3b);
         SpriteSlot_SetJointVisibilityByName(&item->sprite, g_taruJointName, 0x10, 0);
         SpriteSlot_SetJointVisibilityByName(&item->sprite, g_taruShardJointName, 0x10, 1);
@@ -467,12 +467,12 @@ void TaruItem_Dispatch_25(ItemObject *item)
         state->render = 1;
         item->hitPriority = 4;
         item->hitState = 0;
-        item->state = 1;
+        item->state = ITEM_STATE_ACTIVE;
         item->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         TaruItem_Tick_HeldAndHoming_25((void *)item, (void *)state);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (item->mode) {
         case 0:
             TaruItem_ReboundHit(item, state);
@@ -491,7 +491,7 @@ void TaruItem_Dispatch_25(ItemObject *item)
         case 1: case 2: case 6: case 8: break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         ItemObject_DecrementCategoryBudget(item);
         SpriteSlot_Container_Free(item);
         return;

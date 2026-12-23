@@ -27,19 +27,19 @@ extern void GetSpawnPosition(void *out, float x, float y, float z);
 static void Hanakuso_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 1.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.0f, 0.0f)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -47,18 +47,18 @@ static void Hanakuso_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 static void Hanakuso_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         sub->u14.tether = 0.0f;
         sub->u18.tetherScale = self->scale;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.0f, 0.0f, self, &sub->u14.tether)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -70,7 +70,7 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
     float m[16];
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         sub->timers[0] = 10;
         if (sub->target) {
             Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
@@ -81,14 +81,14 @@ void Item_HanakusoBakudan_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         }
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (sub->timers[0] == 0) {
         self->sprite.alpha = self->sprite.alpha - 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -140,7 +140,7 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
             case 2:
                 sub->launch = 0;
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 break;
             default:
@@ -152,7 +152,7 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
             self->hitState = 1;
@@ -162,7 +162,7 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
             self->scale = 1.0f;
             sub->timers[0] = 0;
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         self->velocity.y += -0.05f;
@@ -186,12 +186,12 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             if (collision != 4) {
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 0;
                 return;
             }
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 3;
             return;
@@ -216,12 +216,12 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
             self->hitState = 0;
             if ((int)self->hitSource == 1) {
                 GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 4;
                 return;
             }
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 6;
             return;
@@ -230,7 +230,7 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
             GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 7;
             return;
@@ -240,14 +240,14 @@ void Item_HanakusoBakudan_Dropped(ItemObject *self, ItemWorkCommon *sub)
                 GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
                 ItemTracker_ReleaseLock(self);
                 self->hitState = 0;
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 8;
             }
         } else {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 9;
         }
@@ -273,16 +273,16 @@ void Item_Tick_HanakusoBakudan(ItemObject *self)
     Vec rot;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x70);
         self->hitPriority = 2;
         self->hitState = 0;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         Item_HanakusoBakudan_Dropped(self, sub);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 0:
             Item_HanakusoBakudan_StickAndFade(self, sub);
@@ -307,7 +307,7 @@ void Item_Tick_HanakusoBakudan(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);
         return;

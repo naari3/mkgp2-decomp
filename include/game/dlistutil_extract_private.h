@@ -76,7 +76,7 @@ static inline unsigned char DListMatrixDirty(HSD_JObj *jobj) {
     int dirty;
     if (!jobj) __assert("jobj.h", 0x25d, "jobj");
     dirty = 0;
-    if (!(jobj->flags & 0x800000) && (jobj->flags & 0x40)) dirty = 1;
+    if (!(jobj->flags & JOBJ_USER_DEFINED_MTX) && (jobj->flags & JOBJ_MTX_DIRTY)) dirty = 1;
     return dirty;
 }
 

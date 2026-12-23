@@ -84,7 +84,7 @@ extern int Item_OrbitAnchorKart(ItemObject *self, void *offset, unsigned int tim
 static void Item_WaraiBukuro_OrbitBack(ItemObject *self, StickyItemWork *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&w->offset, &self->position, &self->hitBy->position);
@@ -92,13 +92,13 @@ static void Item_WaraiBukuro_OrbitBack(ItemObject *self, StickyItemWork *w)
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 1.0f);
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 1.0f);
     if (Item_OrbitAnchorKart(self, &w->offset, w->timers[0], 0.26179934f, 0.26179934f)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -106,7 +106,7 @@ static void Item_WaraiBukuro_OrbitBack(ItemObject *self, StickyItemWork *w)
 static void Item_WaraiBukuro_TetherToKart(ItemObject *self, StickyItemWork *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         w->u14.tether = 0.0f;
@@ -114,12 +114,12 @@ static void Item_WaraiBukuro_TetherToKart(ItemObject *self, StickyItemWork *w)
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 1.0f);
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(w->u18.tetherScale, 0.087266445f, 0.087266445f, self, &w->u14.tether)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -227,7 +227,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
                 self->sprite.animated = 0;
                 DrawEffect_Free(w->fx);
                 w->fx = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 return;
             }
@@ -281,14 +281,14 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             w->timers[0] = 10;
             GetSpawnPosition(&w->vel, 0.0f, 2.0f, -1.0f);
             Vec2_RotateY(&w->vel, &w->vel, self->rotation.y);
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 0.0f);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         if (w->timers[0] == 0) {
@@ -297,7 +297,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
                 self->sprite.animated = 0;
                 DrawEffect_Free(w->fx);
                 w->fx = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 return;
             }
@@ -331,7 +331,7 @@ static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *out
 void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(*&self->position, &w->u14.groundY, 0);
         if (self->mode != 5) {
             w->timers[0] = 10;
@@ -351,7 +351,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 1.0f);
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
 
@@ -359,7 +359,7 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -461,7 +461,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
             case 2:
                 w->launch = 0;
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 break;
             default:
@@ -473,7 +473,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
             self->hitState = 1;
@@ -485,7 +485,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
             SpriteSlot_SetScale(&self->sprite, 1.0f);
             self->subStep++;
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         Item_AccelClampVelocity(self, g_ccClass == CCCLASS_50 ? 17.0f : 22.0f,
@@ -501,7 +501,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 0;
             return;
@@ -513,7 +513,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
             self->velocity.y = 2.0f;
             self->velocity.x *= 0.2f;
             self->velocity.z *= 0.2f;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 1;
             return;
@@ -531,7 +531,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 3;
             return;
@@ -553,12 +553,12 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
                 SoundMgr_PlaySE_Positional(0xCB, self->position, 0);
                 SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 0, 0.0f);
                 SpriteSlot_SetScale(&self->sprite, 1.0f);
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 4;
                 return;
             }
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 6;
             return;
@@ -567,7 +567,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             Item_BounceOffWall(0.2f, 2.0f, self, n, 0xCB, 2);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 7;
             return;
@@ -575,7 +575,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
         if (!Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &w->u14.groundY)) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 9;
             return;
@@ -583,7 +583,7 @@ void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)
         if (w->timers[0] == 0) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 5;
         }
@@ -640,17 +640,17 @@ void Item_Tick_WaraiBukuro(ItemObject *self)
     int j;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x5D);
         self->sprite.flags = 4;
         self->hitPriority = 2;
         self->hitState = 0;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         Item_WaraiBukuro_HeldThrown(self, w);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 0:
             Item_WaraiBukuro_ClingToKart(self, w);
@@ -678,7 +678,7 @@ void Item_Tick_WaraiBukuro(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);
         return;

@@ -6,8 +6,22 @@
  * same plus one texture descriptor per palette entry (game/clTPLLoad.cpp).
  * 0x14 bytes.
  */
+/* GXTexObj/GXTlutObj: the SDK's when the unit has them (G2DLoad.cpp), else
+ * the same-sized stand-ins (clTPLLoad.cpp builds without include/libc). */
+#ifndef _DOLPHIN_GX_GXSTRUCT_H_
+#include "game/types/GXTexObj.h"
+#include "game/types/GXTlutObj.h"
+#endif
+
 struct PaletteView { int unused; int count; };
-struct PaletteTextureView;
+/* One palette entry bound for drawing (TEXBindPaletteEntry_CI/_RGB), with
+ * its size and half-texel UV bounds. 0x44 bytes; G2DLoad.cpp draws them. */
+struct TPLTexture {
+    GXTexObj texObj;
+    GXTlutObj tlutObj;
+    unsigned short x, y, width, height;
+    float u0, v0, u1, v1;
+};
 extern "C" void TEXLoadPalette_Retry(PaletteView **, const char *);
 
 class clTPLexp {
@@ -24,7 +38,7 @@ public:
 };
 class clTPLLoad : public clTPLexp {
 public:
-    PaletteTextureView *data;
+    TPLTexture *data;
     clTPLLoad(const char *name);
     virtual ~clTPLLoad();
 };

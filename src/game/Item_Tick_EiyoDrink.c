@@ -41,13 +41,13 @@ void Item_Tick_EiyoDrink(ItemObject *self)
     Vec pos;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, (unsigned char)g_eiyoDrinkSpriteClass);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->sprite.alpha = 0.0f;
         w->fx = DrawEffect_SpawnDirect(Effect_BindRes25_Init);
-        self->state = 1;
-    case 1:
+        self->state = ITEM_STATE_ACTIVE;
+    case ITEM_STATE_ACTIVE:
         break;
     }
     GabyouItem_BuildLocalTransformFromHandJoint(g_eiyoDrinkHandHeight, g_eiyoDrinkHandYaw, g_eiyoDrinkHandScale, self, 1);

@@ -52,7 +52,7 @@ static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub)
         self->sprite.alpha = self->sprite.alpha - 0.1f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
         }
         break;
@@ -62,19 +62,19 @@ static void Item_OjamaFrame_GroundFade(ItemObject *self, ItemWorkCommon *sub)
 static void Item_OjamaFrame_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -93,7 +93,7 @@ static void Item_TickSpinFall(ItemObject *self, ItemWorkCommon *sub)
             self->sprite.alpha = self->sprite.alpha - 0.1f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
             }
         }
@@ -109,14 +109,14 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
 
     OJAMAFRAME_ASSERT(self != 0);
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         sub->u14.f = 0.0f;
         sub->timers[0] = 600;
         sub->timers[1] = 3;
         sub->timers[2] = 60;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (sub->timers[1] == 0) {
@@ -133,7 +133,7 @@ void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
         self->sprite.alpha = self->sprite.alpha - 0.1f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -181,7 +181,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
     float speedCap;
 
     switch (self->subStep) {
-    case 0:
+    case ITEM_STEP_SETUP:
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
         self->hitState = 1;
@@ -192,7 +192,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
         sub->timers[0] = 300;
         sub->timers[1] = 0;
         self->subStep++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_HomingScanAndSteer(self, &self->rotation.y, 0);
@@ -213,13 +213,13 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
             EffectActor_BindKartTargetPair(o, sub->driver, sub->target);
         }
         if (sub->target->effectsEnabled == 0) {
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 0;
             return;
         }
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
         return;
     case 2:
@@ -229,7 +229,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->velocity.x *= 0.2f;
         self->velocity.z *= 0.2f;
         self->velocity.y = 2.0f;
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 1;
         return;
@@ -263,12 +263,12 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
             self->velocity.y = 2.0f;
             sePos4 = self->position;
             SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos4, 0);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 4;
             return;
         }
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 6;
         return;
@@ -280,7 +280,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
         Item_BounceOffWall(0.2f, 2.0f, self, (float *)&wallVec, 0, 0);
         sePos7 = self->position;
         SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos7, 0);
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 7;
         return;
@@ -289,7 +289,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
         return;
     }
@@ -298,7 +298,7 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
     }
     ItemTracker_ReleaseLock(self);
     self->hitState = 0;
-    self->state = 2;
+    self->state = ITEM_STATE_REACT;
     self->step = 0;
     self->mode = 5;
 }
@@ -346,7 +346,7 @@ void Item_Tick_OjamaFrame(ItemObject *self)
     float yaw;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x8D);
         sub->fx = DrawEffect_SpawnDirect(KartShellRibbon_Update);
         if (sub->fx != 0) {
@@ -355,10 +355,10 @@ void Item_Tick_OjamaFrame(ItemObject *self)
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->hitPriority = 3;
         self->hitState = 0;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         self->subStep = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case 0:
             switch (self->subStep) {
@@ -385,7 +385,7 @@ void Item_Tick_OjamaFrame(ItemObject *self)
                 case 2:
                     sub->launch = 0;
                     self->sprite.animated = 0;
-                    self->state = 3;
+                    self->state = ITEM_STATE_DONE;
                     self->step = 0;
                     break;
                 default:
@@ -400,7 +400,7 @@ void Item_Tick_OjamaFrame(ItemObject *self)
             break;
         }
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 0:
             Item_OjamaFrame_OrbitKart(self, sub);
@@ -422,7 +422,7 @@ void Item_Tick_OjamaFrame(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         if (sub->fx != 0) {
             (sub->fx)[0xC9] = 1;
         }

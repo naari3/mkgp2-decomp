@@ -26,19 +26,19 @@ extern void Vec3_Subtract_DestFirst(void *dst, void *a, void *b);
 static void Item_GunyaGummi_OrbitBack(ItemObject *self, BounceItemWork *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -81,7 +81,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
         self->sprite.alpha = self->sprite.alpha - 0.05000000074505806f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -95,7 +95,7 @@ void Item_GunyaGummi_SquashOnLanding(ItemObject *self, BounceItemWork *sub)
         self->sprite.alpha = self->sprite.alpha - 0.10000000149011612f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -173,7 +173,7 @@ void Item_GunyaGummi_ReboundOffKart(ItemObject *self, BounceItemWork *sub)
         self->sprite.alpha = self->sprite.alpha - 0.10000000149011612f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -211,7 +211,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
     int hit;
 
     switch (self->subStep) {
-    case 0:
+    case ITEM_STEP_SETUP:
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 1, 0.0f);
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
@@ -219,7 +219,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
         w->timers[1] = 0;
         w->u14.groundY = 0.0f;
         self->subStep++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 2.0f);
@@ -248,7 +248,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
         } else {
             w->directHit = 0;
         }
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 0;
         return;
@@ -276,13 +276,13 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
             self->position.y = y;
             self->velocity.y = 1.5f;
             ItemTracker_ReleaseLock(self);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 8;
         }
     } else {
         ItemTracker_ReleaseLock(self);
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 9;
     }
@@ -309,7 +309,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
     int collision;
 
     switch (self->subStep) {
-    case 0:
+    case ITEM_STEP_SETUP:
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
         self->hitState = 1;
@@ -320,7 +320,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
         sub->timers[0] = 300;
         sub->timers[1] = 0;
         self->subStep++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_HomingScanAndSteer(self, &self->rotation.y, 0);
@@ -346,7 +346,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
         } else {
             sub->directHit = 0;
         }
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 0;
         return;
@@ -378,12 +378,12 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
             self->velocity.z *= 0.05f;
             sePos = self->position;
             SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos, 0);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 4;
             return;
         }
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 6;
         return;
@@ -403,7 +403,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 9;
         return;
@@ -413,7 +413,7 @@ void Item_GunyaGummi_Thrown(ItemObject *self, BounceItemWork *sub)
     }
     ItemTracker_ReleaseLock(self);
     self->hitState = 0;
-    self->state = 2;
+    self->state = ITEM_STATE_REACT;
     self->step = 0;
     self->mode = 5;
 }
@@ -502,7 +502,7 @@ void Item_GunyaGummi_Held(ItemObject *self, BounceItemWork *w)
             }
             w->anim = 0;
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -535,14 +535,14 @@ void Item_Tick_GunyaGummi(ItemObject *self)
     Vec rot;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x92);
         self->hitPriority = 2;
         self->hitState = 0;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         self->subStep = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case 0:
             Item_GunyaGummi_Held(self, sub);
@@ -555,7 +555,7 @@ void Item_Tick_GunyaGummi(ItemObject *self)
             break;
         }
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 0:
             Item_GunyaGummi_ReboundOffKart(self, sub);
@@ -580,7 +580,7 @@ void Item_Tick_GunyaGummi(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);
         return;

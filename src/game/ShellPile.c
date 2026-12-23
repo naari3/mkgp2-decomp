@@ -131,7 +131,7 @@ void ShellPilePiece_Tick(ItemObject *self)
     int i;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         switch (w->u00.kind) {
         case 0x37:
             cfg = &sPile37;
@@ -171,7 +171,7 @@ void ShellPilePiece_Tick(ItemObject *self)
             Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetKartRootMtx(w->target));
         }
         self->state++;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         break;
     }
 

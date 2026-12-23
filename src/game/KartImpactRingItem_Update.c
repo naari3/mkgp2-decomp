@@ -24,7 +24,7 @@ void KartImpactRingItem_Update(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         self->sprite.cls = 0x9B;
         w->u14.f = 0.0f;
         w->timers[0] = 1800;
@@ -32,9 +32,9 @@ void KartImpactRingItem_Update(ItemObject *self)
         if (w->fx != 0) {
             *(void **)(w->fx + 0x11C) = w->driver;
         }
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1: {
+    case ITEM_STATE_ACTIVE: {
         float m[4][4];
         float m34[3][4];
 
@@ -56,12 +56,12 @@ void KartImpactRingItem_Update(ItemObject *self)
             w->timers[0] = 0;
         }
         if (w->timers[0] == 0) {
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
         }
         break;
     }
-    case 3:
+    case ITEM_STATE_DONE:
         DrawEffect_Free(w->fx);
         w->fx = 0;
         SpriteSlot_Container_Free(self);

@@ -40,19 +40,19 @@ extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, flo
 static void Item_NezumiBakudan_OrbitBack(ItemObject *self, OrbitItemWork *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 3.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -127,7 +127,7 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 0;
         return;
@@ -149,12 +149,12 @@ extern "C" void Item_NezumiBakudan_CircleOnGround(ItemObject *self, OrbitItemWor
         self->hitState = 0;
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         if ((signed char)self->hitSource == 1) {
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 4;
             return;
         }
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 6;
         return;
@@ -217,16 +217,16 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
     Vec rot;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         sub->active = 1;
         SpriteSlot_InitNonLoop(&self->sprite, 0x8F);
         self->sprite.flags = 4;
         self->hitPriority = 3;
         self->hitState = 0;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         self->subStep = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case 0:
             switch (self->subStep) {
@@ -255,7 +255,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
                 case 2:
                     sub->launch = 0;
                     self->sprite.animated = 0;
-                    self->state = 3;
+                    self->state = ITEM_STATE_DONE;
                     self->step = 0;
                     break;
                 }
@@ -267,7 +267,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
             break;
         }
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 0:
             o = ItemObject_SpawnWithAlias(0x64, 0xFF);
@@ -277,7 +277,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
                 *(int *)(o + 0x184) = (int)sub->driver;
             }
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             break;
         case 4:
@@ -288,7 +288,7 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
                 *(int *)(o + 0x184) = (int)sub->driver;
             }
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             break;
         case 6:
@@ -302,12 +302,12 @@ void Item_Tick_NezumiBakudan(ItemObject *self)
                 *(int *)(o + 0x184) = (int)sub->driver;
             }
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         if (sub->fx) {
             (sub->fx)[0xC9] = 1;
         }

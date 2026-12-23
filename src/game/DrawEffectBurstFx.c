@@ -143,7 +143,7 @@ void DrawEffect_Cb_KartTwoPlaneRing_Tick(DrawEffect *self)
     int i;
 
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 2; i++) {
             work->children[i] = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (work->children[i] != 0) {
@@ -154,7 +154,7 @@ void DrawEffect_Cb_KartTwoPlaneRing_Tick(DrawEffect *self)
             }
         }
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
 

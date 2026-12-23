@@ -44,7 +44,7 @@ static inline bool HSD_JObjMtxIsDirty(HSD_JObj *jobj)
         __assert("jobj.h", 0x25d, "jobj");
     }
     result = false;
-    if (!(jobj->flags & 0x00800000) && (jobj->flags & 0x40)) {
+    if (!(jobj->flags & JOBJ_USER_DEFINED_MTX) && (jobj->flags & JOBJ_MTX_DIRTY)) {
         result = true;
     }
     return result;
@@ -75,11 +75,11 @@ static inline void HSD_JObjSetRotationX(HSD_JObj *jobj, float x)
     if (!jobj) {
         __assert("jobj.h", 0x2a4, "jobj");
     }
-    if (jobj->flags & 0x20000) {
+    if (jobj->flags & JOBJ_USE_QUATERNION) {
         __assert("jobj.h", 0x2a5, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     }
     jobj->rotate.x = x;
-    if (!(jobj->flags & 0x02000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         HSD_JObjSetMtxDirty(jobj);
     }
 }
@@ -93,7 +93,7 @@ static inline void HSD_JObjSetScale(HSD_JObj *jobj, Vec3 *scale)
         __assert("jobj.h", 0x317, "scale");
     }
     jobj->scale = *scale;
-    if (!(jobj->flags & 0x02000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         HSD_JObjSetMtxDirty(jobj);
     }
 }
@@ -121,7 +121,7 @@ static inline void HSD_JObjCopyMtx(HSD_JObj *jobj, Mtx mtx)
 static inline void HSD_JObjSetUserMtx(HSD_JObj *jobj, Mtx mtx)
 {
     HSD_JObjCopyMtx(jobj, mtx);
-    jobj->flags |= 0x03800000;
+    jobj->flags |= (JOBJ_USER_DEFINED_MTX | JOBJ_MTX_INDEPEND_PARNT | JOBJ_MTX_INDEPEND_SRT);
     HSD_JObjSetMtxDirty(jobj);
 }
 

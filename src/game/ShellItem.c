@@ -104,7 +104,7 @@ static void ShellItem_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
                                 (int)sub->timers[0]);
     if (code != 0) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -127,7 +127,7 @@ static void ShellItem_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
     code = Item_AdvanceTetherToJoint13(sub->u18.f, 0.087266445f, 0.087266445f, self, &sub->u14.groundY);
     if (code != 0) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -175,7 +175,7 @@ void ShellItem_TickReboundOrCarry(ItemObject *self, ItemWorkCommon *sub)
             self->sprite.alpha = self->sprite.alpha - 0.05f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 return;
             }
@@ -219,7 +219,7 @@ void ShellItem_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
         self->sprite.alpha = self->sprite.alpha - 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -312,7 +312,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 SpriteSlot_Container_Free(sub->child);
                 sub->child = 0;
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 return;
             }
@@ -323,7 +323,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         break;
     case 2:
         switch (self->subStep) {
-        case 0:
+        case ITEM_STEP_SETUP:
             self->sprite.animated = 1;
             ItemTracker_AcquireLock(self);
             ItemTracker_SetTrackPhase(self, 1);
@@ -336,7 +336,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             sub->timers[1] = 0;
             self->subStep = 1;
             /* fallthrough */
-        case 1:
+        case ITEM_STEP_RUN:
             break;
         }
         self->rotation.x = BuildOrientationFromYaw(0.34906578f + self->rotation.x);
@@ -390,7 +390,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             } else {
                 sub->u00.directHit = 0;
             }
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 0;
             return;
@@ -410,7 +410,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             sub->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 3;
             return;
@@ -431,12 +431,12 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
                 self->velocity.z *= 0.2f;
                 sePos = self->position;
                 SoundMgr_PlaySE_Positional(0xcb, (float *)&sePos, 0);
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 4;
                 return;
             }
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 6;
             return;
@@ -447,7 +447,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             wallVec = wallResult;
             Item_BounceOffWall(0.2f, 2.0f, self, (float *)&wallVec, 0xcb, 2);
             self->rotation.y = Vec3_ToYaw(&self->velocity.x);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 7;
             return;
@@ -456,7 +456,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             self->sprite.castShadow = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 9;
             return;
@@ -466,7 +466,7 @@ void ShellItem_TickActive(ItemObject *self, ItemWorkCommon *sub)
         }
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 5;
         return;
@@ -480,7 +480,7 @@ void ShellItem_Update(ItemObject *self)
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_DOKU_KINOKO:
             SpriteSlot_InitNonLoop(&self->sprite, 0x4a);
@@ -494,13 +494,13 @@ void ShellItem_Update(ItemObject *self)
         }
         self->hitPriority = 2;
         self->hitState = 0;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         /* fallthrough */
-    case 1:
+    case ITEM_STATE_ACTIVE:
         ShellItem_TickActive(self, sub);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 0:
             ShellItem_TickReboundOrCarry(self, sub);
@@ -525,7 +525,7 @@ void ShellItem_Update(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         if (self->kind != 0x49) {
             ItemObject_DecrementCategoryBudget(self);
         }

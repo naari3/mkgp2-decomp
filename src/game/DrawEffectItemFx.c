@@ -346,7 +346,7 @@ void DrawEffect_Cb_UVScroll_Tick(DrawEffect *self);
 void DrawEffect_Cb_UVScroll_Tick(DrawEffect *self)
 {
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&self->slot, 0x3E, 0);
         VfxSlot_SetUVScroll(&self->slot, 0.0f, 0.033333335f);
         self->slot.visible = 0;
@@ -354,7 +354,7 @@ void DrawEffect_Cb_UVScroll_Tick(DrawEffect *self)
         self->timers[0] = 0;
         self->state++;
         break;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
     if (self->timers[0] != 0) {
@@ -501,7 +501,7 @@ void DrawEffect_Cb_ItemBoxBurstFlash_Tick(DrawEffect *self)
     Vec pos;
 
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResource(&self->slot, 0x8D);
         VfxSlot_SetAnimSpeed(&self->slot, 1.0f);
         self->scale = 2.0f;
@@ -510,7 +510,7 @@ void DrawEffect_Cb_ItemBoxBurstFlash_Tick(DrawEffect *self)
         VfxSlot_SetScaleUniform(self->scale, &self->slot);
         self->state++;
         break;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
     if (Flash_AnimDone(self) == 1) {
@@ -524,7 +524,7 @@ void DrawEffect_Cb_CircleFlare_Tick(DrawEffect *self)
     Vec pos;
 
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResource(&self->slot, 0x8E);
         GetSpawnPosition(&self->vel, 0.0f, 0.0f, 1.5f);
         Vec2_RotateY(&self->vel, &self->vel, self->rot.y);
@@ -536,7 +536,7 @@ void DrawEffect_Cb_CircleFlare_Tick(DrawEffect *self)
         self->timers[0] = 5;
         self->state++;
         break;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
     Vec3_Add_DestFirst(&self->pos, &self->pos, &self->vel);
@@ -559,13 +559,13 @@ void DrawEffect_Cb_CircleFlare_Tick(DrawEffect *self)
 void DrawEffect_Cb_KartVfx4B_StubInit(DrawEffect *self)
 {
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResource(&self->slot, 0x4B);
         self->slot.visible = 0;
         self->param[0] = 0.0f;
         self->state = 1;
         break;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
 }
@@ -614,7 +614,7 @@ void DrawEffect_Cb_KartImpactRing_Tick(DrawEffect *self)
 
     Mtx44_GetTranslation_RowMajor(&kartPos, KartDriver_GetKartRootMtx(self->driver));
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&self->slot, 0x4A, 0);
         Vec3_Subtract_DestFirst(&self->offset, &self->pos, &kartPos);
         self->param[0] = 0.2f;
@@ -625,7 +625,7 @@ void DrawEffect_Cb_KartImpactRing_Tick(DrawEffect *self)
         self->param[4] = 0.017453289f * Rand_RangeFloat((-10.0f), 10.0f);
         self->timers[0] = 20;
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
 
@@ -660,7 +660,7 @@ void DrawEffect_Cb_KartShadow_TwoSlot(DrawEffect *self)
     int i;
 
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 2; i++) {
             work->children[i] = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (work->children[i] != 0) {
@@ -676,7 +676,7 @@ void DrawEffect_Cb_KartShadow_TwoSlot(DrawEffect *self)
         }
         self->state++;
         break;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
     if (self->finished) {
@@ -727,7 +727,7 @@ void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(DrawEffect *self)
     int i;
 
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 12; i++) {
             work->children[i] = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_Cb_KartItemTrail_4Phase);
             if (work->children[i] != 0) {
@@ -738,7 +738,7 @@ void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(DrawEffect *self)
         }
         self->state++;
         break;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
     for (i = 0; i < 16; i++) {
@@ -793,7 +793,7 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
         self->step = 0;
     case 1:
         switch (self->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             GetSpawnPosition(&self->origin, Rand_RangeFloat(-1.0f, 1.0f), Rand_RangeFloat(-1.0f, 1.0f),
                              Rand_RangeFloat(-1.0f, 1.0f));
             Vec3_Scale(16.0f, &self->origin, &self->origin);
@@ -812,7 +812,7 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
             self->timers[0] = 90;
             self->flags[2] = 1;
             self->step++;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             break;
         }
         switch (self->finished) {
@@ -846,9 +846,9 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
         break;
     case 2:
         switch (self->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             self->step++;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             break;
         }
         self->param[0] -= 0.05f;
@@ -863,7 +863,7 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
         break;
     case 3:
         switch (self->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             GetSpawnPosition(&self->vel, 0.0f, 0.0f, 0.0f);
             self->param[1] = 0.0f;
             self->param[2] = self->scale;
@@ -872,7 +872,7 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
                 self->flags[1] = 0;
             }
             self->step++;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             break;
         }
         self->param[1] += 0.04f;
@@ -896,11 +896,11 @@ void DrawEffect_Cb_KartItemTrail_4Phase(DrawEffect *self)
         break;
     case 4:
         switch (self->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             Vec3_Subtract_DestFirst(&self->offset, &self->pos, V_(self->target, 0xA0));
             self->timers[0] = 30;
             self->step++;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             break;
         }
         if (Item_AdvanceTrackedHomingState(self->target, &self->offset, 1.0f) == 1 || self->timers[0] == 0) {
@@ -980,7 +980,7 @@ void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self)
     Vec pos;
 
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&self->slot, 0x70, 0);
         VfxSlot_ResolveJoint(&self->slot, joints.name[self->variant]);
         Vec3_Scale(self->scale, &self->offset, &dirs.v[self->variant]);
@@ -993,7 +993,7 @@ void DrawEffect_Cb_RalySmokeVariant_Tick(DrawEffect *self)
             Mtx44_GetTranslation_RowMajor(&self->kartPos, KartDriver_GetKartRootMtx(self->driver));
         }
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
 

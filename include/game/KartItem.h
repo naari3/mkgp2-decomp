@@ -5,7 +5,7 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 struct DemoDriver;
-struct ISESlotOwner;
+struct ISESlot;
 struct KartDriver;
 struct Vec;
 struct Vec3;
@@ -24,7 +24,7 @@ void KartDriver_RenderTimed(void *, int, int);
 void KartDriver_SetTirePitchAndPropeller(void *, float);
 void KartItem_CancelAndQueueDefault(struct KartDriver *kart);
 void KartItem_CancelIfNotForced(void *render);
-struct ISESlotOwner *KartItem_GetCurrentISESlot(void *obj);
+struct ISESlot *KartItem_GetCurrentISESlot(void *obj);
 void KartItem_IsAtStartSlot(void *kart);
 void KartItem_SetParticipantIndex(void *kart, int slot);
 void KartItem_SetRankIcon(void *renderObj, int displayIdx);

@@ -493,12 +493,12 @@ void Effect_KartGlow_Update(DrawEffect *self)
     Vec pos;
 
     switch (self->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         VfxSlot_BindResourceEx(&self->slot, 0x49, 0);
         self->slot.alpha = 0.0f;
         self->scale = 1.5f;
         self->state++;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
 
@@ -546,11 +546,11 @@ void Effect_SmokeCloud_Update(DrawEffect *e)
     int i;
 
     switch (e->state) {
-    case 0:
+    case DRAWEFFECT_STATE_SETUP:
         set->timers[0] = 0;
         e->state++;
         break;
-    case 1:
+    case DRAWEFFECT_STATE_RUN:
         break;
     }
     for (i = 0; i < 8; i++) {
@@ -690,11 +690,11 @@ void EffectVfx7F_PulseFan_Tick(DrawEffect *self)
         self->step = 0;
     case 1:
         switch (self->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             self->slot.visible = 0;
             self->timers[0] = Rand_RangeIntMax(120);
             self->step++;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             break;
         }
         if (self->timers[0] == 0) {
@@ -704,7 +704,7 @@ void EffectVfx7F_PulseFan_Tick(DrawEffect *self)
         break;
     case 2:
         switch (self->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             self->slot.visible = 1;
             self->param[0] = 0.0f;
             self->rot.z = 0.017453289f * Rand_RangeFloat((-180.0f), 180.0f);
@@ -715,7 +715,7 @@ void EffectVfx7F_PulseFan_Tick(DrawEffect *self)
             }
             self->param[2] = 2.0f * Rand_RangeFloat(0.8f, 1.2f);
             self->step++;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             break;
         }
         {
@@ -797,11 +797,11 @@ void EffectVfx4E_TextSplash_Tick(DrawEffect *self)
         break;
     case 2:
         switch (self->step) {
-        case 0:
+        case DRAWEFFECT_STATE_SETUP:
             self->param[0] = 0.0f;
             self->param[1] = self->scale;
             self->step++;
-        case 1:
+        case DRAWEFFECT_STATE_RUN:
             break;
         }
         self->param[0] += 0.06f;

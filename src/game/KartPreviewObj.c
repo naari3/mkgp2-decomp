@@ -98,7 +98,7 @@ static inline int HSD_JObjMtxIsDirty(HSD_JObj *jobj)
         __assert("jobj.h", 0x25d, "jobj");
     }
     result = 0;
-    if (!(jobj->flags & 0x00800000) && (jobj->flags & 0x40)) {
+    if (!(jobj->flags & JOBJ_USER_DEFINED_MTX) && (jobj->flags & JOBJ_MTX_DIRTY)) {
         result = 1;
     }
     return result;
@@ -110,7 +110,7 @@ static inline void HSD_JObjSetTranslateY(HSD_JObj *jobj, float y)
         __assert("jobj.h", 0x3c6, "jobj");
     }
     jobj->translate.y = y;
-    if (!(jobj->flags & 0x02000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         if (jobj != 0 && !HSD_JObjMtxIsDirty(jobj)) {
             HSD_JObjSetMtxDirtySub(jobj);
         }
@@ -416,7 +416,7 @@ static inline bool JObjMtxIsDirty(HSD_JObj *jobj) {
         __assert("jobj.h", 0x25D, "jobj");
     }
     result = false;
-    if (!(jobj->flags & 0x00800000) && (jobj->flags & 0x40)) {
+    if (!(jobj->flags & JOBJ_USER_DEFINED_MTX) && (jobj->flags & JOBJ_MTX_DIRTY)) {
         result = true;
     }
     return result;

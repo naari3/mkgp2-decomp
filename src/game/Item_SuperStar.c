@@ -50,7 +50,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
             self->sprite.alpha = self->sprite.alpha - 0.1f;
             if (self->sprite.alpha < 0.0f) {
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 return;
             }
@@ -133,12 +133,12 @@ static inline void HeldTick(ItemObject *self, ItemWorkCommon *sub, SparkOffsets 
             Mtx44_Inverse_GaussJordan(m, m);
             Mtx44_TransformVec3(&sub->anchor, m, self->position);
         }
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         break;
     case 2:
         sub->launch = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
         break;
     }
@@ -150,20 +150,20 @@ void Item_Tick_SuperStar(ItemObject *self)
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, g_superStarSpriteClass);
         self->sprite.alpha = 0.0f;
         sub->fx = DrawEffect_SpawnDirect(Effect_SparkSprayCompound_Update);
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         HeldTick(self, sub, offsets);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         Item_SuperStar_OrbitKart(self, sub);
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         if (sub->fx) {
             (sub->fx)[0xC9] = 1;
         }

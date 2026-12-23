@@ -3,21 +3,16 @@
  * and release of the course BGM blob. */
 #include "game/types/PathEntry.h"
 
-typedef struct PathPoint {
-    unsigned char pad[4];
-    float x;
-    unsigned char pad_08[4];
-    float z;
-} PathPoint;
+#include "game/types/RivalWaypoint.h"
 
 int g_soundDirLookahead = 6;
 int g_soundDirLastSegment = -1;
 int *g_courseBgmSize;          /* .sbss 0x806D10EC: the same pointer again */
 int *g_courseBgm;              /* .sbss 0x806D10E8 */
-PathPoint *g_soundDirPoint;    /* .sbss 0x806D10E4 */
+RivalWaypoint *g_soundDirPoint;    /* .sbss 0x806D10E4 */
 int g_courseBgmLeadingZeroWords;  /* .sbss: leading empty entries */
 extern PathEntry *PathManager_GetEntrySubStruct(void *path, int index);
-extern PathPoint *Path_LookupMaxProgressOffset(void *path, int index, int depth);
+extern RivalWaypoint *Path_LookupMaxProgressOffset(void *path, int index, int depth);
 extern float (*KartDriver_GetKartRootMtx(void *kart))[4];
 extern void PSMTXCopy(float (*src)[4], float (*dst)[4]);
 extern void PSMTXMultVec(float (*mtx)[4], float *src, float *dst);
@@ -41,7 +36,7 @@ float CalcSoundDirection(void *kart, void *path, float *outVolume, int index) {
     float vec[3];
     float mtx[3][4];
     PathEntry *entry;
-    PathPoint *point;
+    RivalWaypoint *point;
     int segment;
     float pan;
 

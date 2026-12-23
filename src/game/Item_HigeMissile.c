@@ -50,7 +50,7 @@ static void Item_Explode(ItemObject *self, ItemWorkCommon *sub)
     snd = self->position;
     SoundMgr_PlaySE_Positional(0x87, &snd, 0);
     self->sprite.animated = 0;
-    self->state = 3;
+    self->state = ITEM_STATE_DONE;
     self->step = 0;
 }
 
@@ -59,18 +59,18 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub, Vec *g1, Vec *g
     float gy;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         *g1 = self->position;
         ItemObject_GetGroundTypeAt(g1, &sub->u14.groundY, 0);
         self->velocity.y = 0.0f;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     self->sprite.alpha = self->sprite.alpha - 0.1f;
     if (self->sprite.alpha < 0.0f) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
         return;
     }
@@ -85,19 +85,19 @@ static void Item_TickFall(ItemObject *self, ItemWorkCommon *sub, Vec *g1, Vec *g
 static void Item_HigeMissile_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&sub->anchor, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &sub->anchor, sub->timers[0], 0.26179934f, 0.26179934f)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -112,7 +112,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
     int collision;
 
     switch (self->subStep) {
-    case 0:
+    case ITEM_STEP_SETUP:
         ItemTracker_AcquireLock(self);
         ItemTracker_SetTrackPhase(self, 1);
         self->hitState = 1;
@@ -124,7 +124,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
         sub->timers[1] = 0;
         sub->fx = DrawEffect_SpawnDirect(Effect_Res76_MatrixSource_Init);
         self->subStep++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     range = (g_ccClass == CCCLASS_50) ? 1.0f : 2.0f;
@@ -150,7 +150,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
         } else {
             sub->u00.directHit = 0;
         }
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 0;
         return;
@@ -177,12 +177,12 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->hitState = 0;
         if ((int)self->hitSource == 1) {
             GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 4;
             return;
         }
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 6;
         return;
@@ -191,7 +191,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         GetSpawnPosition(&self->velocity.x, 0.0f, 0.0f, 0.0f);
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 7;
         return;
@@ -199,7 +199,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
-        self->state = 2;
+        self->state = ITEM_STATE_REACT;
         self->step = 0;
         self->mode = 5;
         return;
@@ -209,7 +209,7 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
     }
     ItemTracker_ReleaseLock(self);
     self->hitState = 0;
-    self->state = 2;
+    self->state = ITEM_STATE_REACT;
     self->step = 0;
     self->mode = 5;
 }
@@ -227,13 +227,13 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub)
     unsigned char *e;
 
     switch (self->subStep) {
-    case 0:
+    case ITEM_STEP_SETUP:
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         sub->child = ItemObject_AllocGabyou();
         self->sprite.animated = 1;
         self->sprite.alpha = 0.0f;
         self->subStep++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_RenderFlyingFromKart(self, sub->child, 1, 1.0f, 2.6179934f, 1.5f);
@@ -270,7 +270,7 @@ void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub)
         SpriteSlot_Container_Free(sub->child);
         sub->child = 0;
         self->sprite.alpha = 0.0f;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
         break;
     default:
@@ -319,14 +319,14 @@ void Item_Tick_HigeMissile(ItemObject *self)
     Vec f5a;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&self->sprite, 0x80);
         self->hitPriority = 3;
         self->hitState = 0;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
         self->subStep = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         switch (self->step) {
         case 0:
             Item_HigeMissile_Launch(self, sub);
@@ -336,15 +336,15 @@ void Item_Tick_HigeMissile(ItemObject *self)
             break;
         }
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 0:
             switch (self->step) {
-            case 0:
+            case ITEM_STEP_SETUP:
                 Vec3_Subtract_DestFirst(&self->position, &self->position, &self->velocity);
                 Item_PrepareHitRebound(self, &sub->vel, &sub->anchor, &sub->timers[0]);
                 self->step++;
-            case 1:
+            case ITEM_STEP_RUN:
                 break;
             }
             c = sub->anchor;
@@ -372,7 +372,7 @@ void Item_Tick_HigeMissile(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         if (sub->fx != 0) {
             DrawEffect_Free(sub->fx);
         }

@@ -465,11 +465,11 @@ static inline void CoinJObj_SetRotationY(HSD_JObj *jobj, float y) {
     if (jobj == 0) {
         __assert(lbl_806D7174, 0x2B8, lbl_806D717C);
     }
-    if (jobj->flags & 0x00020000) {
+    if (jobj->flags & JOBJ_USE_QUATERNION) {
         __assert(lbl_806D7174, 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     }
     jobj->rotate.y = y;
-    if (!(jobj->flags & 0x02000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         CoinJObj_SetMtxDirty(jobj);
     }
 }
@@ -479,7 +479,7 @@ static inline void CoinJObj_SetScaleX(HSD_JObj *jobj, float x) {
         __assert(lbl_806D7174, 0x325, lbl_806D717C);
     }
     jobj->scale.x = x;
-    if (!(jobj->flags & 0x02000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         CoinJObj_SetMtxDirty(jobj);
     }
 }
@@ -489,7 +489,7 @@ static inline void CoinJObj_SetScaleY(HSD_JObj *jobj, float y) {
         __assert(lbl_806D7174, 0x333, lbl_806D717C);
     }
     jobj->scale.y = y;
-    if (!(jobj->flags & 0x02000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         CoinJObj_SetMtxDirty(jobj);
     }
 }
@@ -499,7 +499,7 @@ static inline void CoinJObj_SetScaleZ(HSD_JObj *jobj, float z) {
         __assert(lbl_806D7174, 0x341, lbl_806D717C);
     }
     jobj->scale.z = z;
-    if (!(jobj->flags & 0x02000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         CoinJObj_SetMtxDirty(jobj);
     }
 }
@@ -1445,9 +1445,9 @@ extern "C" inline void DefeatDemo_Update(DefeatDemo *self) { /* 0x8012E69C size:
     CoinJObj_SetRotationY(self->wheelA, self->wheelAngleA);
     CoinJObj_SetRotationY(self->wheelB, self->wheelAngleB);
     if (self->frame < 192.0f || self->frame > 230.0f) {
-        HSD_JObjSetFlagsAll(self->flash, 0x10);
+        HSD_JObjSetFlagsAll(self->flash, JOBJ_HIDDEN);
     } else {
-        HSD_JObjClearFlagsAll(self->flash, 0x10);
+        HSD_JObjClearFlagsAll(self->flash, JOBJ_HIDDEN);
         s = Saturate_Double((self->frame - 192.0f) / 3.0f, 0.0f, 1.0f);
         CoinJObj_SetScaleX(self->flash, 0.5f * s + 0.5f);
         CoinJObj_SetScaleZ(self->flash, 0.5f * s + 0.5f);

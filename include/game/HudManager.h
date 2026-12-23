@@ -14,7 +14,8 @@ struct HudManager {
     VHolder<FlowSceneList> list;
     int phase;
     int warnSecond;
-    int mode;
+    struct PathManager *path; /* HUD_Init's argument; the course and mirror
+                               * displays are pointed at it */
     HudPart *parts[23];
     int lap;
     float timeLeft;

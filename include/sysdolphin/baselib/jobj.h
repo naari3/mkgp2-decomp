@@ -7,9 +7,7 @@ typedef struct HSD_RObj HSD_RObj;
 
 #include "game/types/HSD_JObj.h"
 
-#define JOBJ_PTCL     (1 << 5)   /* 0x00000020 */
-#define JOBJ_INSTANCE (1 << 12)  /* 0x00001000 */
-#define JOBJ_SPLINE   (1 << 14)  /* 0x00004000 */
+/* JOBJ_* flags: game/types/HSD_JObj.h */
 
 extern void HSD_AObjReqAnim(HSD_AObj* aobj, float frame);
 extern void HSD_DObjReqAnimAllByFlags(HSD_DObj* dobj, float frame, unsigned int flags);

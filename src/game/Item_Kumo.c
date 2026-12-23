@@ -160,7 +160,7 @@ extern int Item_OrbitAnchorKart(ItemObject *self, void *off, unsigned int t, flo
 static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 1.0f);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
@@ -168,13 +168,13 @@ static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub)
         Vec3_Subtract_DestFirst(&sub->offset, &self->position, &self->hitBy->position);
         sub->timers[0] = 30;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 3.0f);
     if (Item_OrbitAnchorKart(self, &sub->offset, sub->timers[0], 0.26179934f, 0.26179934f)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -182,7 +182,7 @@ static void Item_Kumo_OrbitBack(ItemObject *self, CloudItemWork *sub)
 static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 2, 0.0f);
         SpriteSlot_SetScale(&self->sprite, 1.0f);
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
@@ -190,12 +190,12 @@ static void Item_Kumo_TetherToKart(ItemObject *self, CloudItemWork *sub)
         sub->u14.grow = 0.0f;
         sub->tetherScale = self->scale;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(sub->tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.grow)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -294,7 +294,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
             DrawEffect_Free(sub->fx);
             sub->fx = 0;
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -325,7 +325,7 @@ void Item_Kumo_FollowKart(ItemObject *self, CloudItemWork *sub)
                 sub->seLoop = 0;
             }
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -464,7 +464,7 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub)
     float gy;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         g1 = self->position;
         ItemObject_GetGroundTypeAt(&g1, &sub->u14.grow, 0);
         if (self->mode != 5) {
@@ -476,14 +476,14 @@ static void Item_TickFallFade(ItemObject *self, CloudItemWork *sub)
             self->velocity.y = 0.0f;
         }
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (sub->timers[0] == 0) {
         self->sprite.alpha = self->sprite.alpha - 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -540,7 +540,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             case 2:
                 sub->launch = 0;
                 self->sprite.animated = 0;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 break;
             default:
@@ -601,15 +601,15 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             if (hit == 1) {
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 0;
             } else if (hit == 2) {
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 1;
             } else {
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 3;
             }
@@ -636,12 +636,12 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             self->hitState = 0;
             if ((signed char)self->hitSource == 1) {
                 GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 4;
                 return;
             }
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 6;
             return;
@@ -650,7 +650,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 7;
             return;
@@ -659,7 +659,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
             self->subStep == 2) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 9;
             return;
@@ -667,7 +667,7 @@ void Item_Kumo_HeldThrown(ItemObject *self, CloudItemWork *sub)
         if (sub->timers[0] == 0 && self->subStep == 2) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 5;
         }
@@ -705,7 +705,7 @@ void Item_Tick_Kumo(ItemObject *self)
     Vec c6;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_RAI_UN:
             SpriteSlot_InitNonLoop(&self->sprite, 0x6C);
@@ -720,12 +720,12 @@ void Item_Tick_Kumo(ItemObject *self)
         self->sprite.flags = 4;
         self->hitPriority = 3;
         self->hitState = 0;
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         Item_Kumo_HeldThrown(self, sub);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 0:
             Item_Kumo_FollowKart(self, sub);
@@ -733,7 +733,7 @@ void Item_Tick_Kumo(ItemObject *self)
         case 1:
             Item_Kumo_Burst(self, sub);
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             break;
         case 3:
@@ -742,7 +742,7 @@ void Item_Tick_Kumo(ItemObject *self)
         case 4:
             Item_Kumo_Burst(self, sub);
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             break;
         case 6:
@@ -751,7 +751,7 @@ void Item_Tick_Kumo(ItemObject *self)
         case 7:
             Item_Kumo_Burst(self, sub);
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             break;
         case 9:
@@ -762,7 +762,7 @@ void Item_Tick_Kumo(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         ItemObject_DecrementCategoryBudget(self);
         SpriteSlot_Container_Free(self);
         return;

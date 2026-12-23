@@ -151,7 +151,7 @@ static inline void Item8010376C_SpawnPieces(ItemObject *self, ThrownItemWork *w)
         }
     }
     SoundMgr_PlaySE_Positional(0x87, self->position, 0);
-    self->state = 3;
+    self->state = ITEM_STATE_DONE;
     self->step = 0;
 }
 
@@ -169,19 +169,19 @@ static void Item8010376C_Explode(ItemObject *self, ThrownItemWork *w)
 static void Item_KartPart_OrbitBack(ItemObject *self, ThrownItemWork *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
         w->timers[0] = 30;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     Item_DecayVelocityScalar(self, 2.0f);
     if (Item_OrbitAnchorKart(self, &w->anchor, w->timers[0], 0.26179934f, 0.26179934f)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -189,18 +189,18 @@ static void Item_KartPart_OrbitBack(ItemObject *self, ThrownItemWork *w)
 static void Item_KartPart_TetherToKart(ItemObject *self, ThrownItemWork *w)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         w->u18.groundY = 0.0f;
         w->tetherScale = self->scale;
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(w->tetherScale, 0.087266445f, 0.087266445f, self, &w->u18.groundY)) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -232,7 +232,7 @@ static void Item8010376C_Rebound(ItemObject *self, ThrownItemWork *w)
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -248,7 +248,7 @@ static void Item8010376C_GroundFade(ItemObject *self, ThrownItemWork *w)
     float gy;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         ItemObject_GetGroundTypeAt(self->position, &w->u18.groundY, 0);
         if (self->mode != 5) {
             w->timers[0] = 10;
@@ -259,14 +259,14 @@ static void Item8010376C_GroundFade(ItemObject *self, ThrownItemWork *w)
             self->velocity.y = 0.0f;
         }
         self->step++;
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (w->timers[0] == 0) {
         self->sprite.alpha -= 0.05f;
         if (self->sprite.alpha < 0.0f) {
             self->sprite.alpha = 0.0f;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
@@ -320,7 +320,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             case 2:
                 w->launch = 0;
                 self->sprite.alpha = 0.0f;
-                self->state = 3;
+                self->state = ITEM_STATE_DONE;
                 self->step = 0;
                 break;
             default:
@@ -376,7 +376,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             } else {
                 w->bounces = 0;
             }
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 0;
             return;
@@ -394,7 +394,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             w->target = ItemTracker_GetTargetKart(self);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 3;
             return;
@@ -409,12 +409,12 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             if ((signed char)self->hitSource == 1) {
-                self->state = 2;
+                self->state = ITEM_STATE_REACT;
                 self->step = 0;
                 self->mode = 4;
                 return;
             }
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 6;
             return;
@@ -423,7 +423,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
             GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 7;
             return;
@@ -431,7 +431,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
         if (!Item_AdvanceProjectileSimple(7.0f, 7.0f, self, &w->u18.groundY) && self->subStep == 2) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 9;
             return;
@@ -439,7 +439,7 @@ void Item_KartPart_HeldThrown(ItemObject *self, ThrownItemWork *w)
         if (w->timers[0] == 0 && self->subStep == 2) {
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;
-            self->state = 2;
+            self->state = ITEM_STATE_REACT;
             self->step = 0;
             self->mode = 5;
         }
@@ -474,7 +474,7 @@ void Item_Tick_KartPart(ItemObject *self)
     int k;
 
     switch (self->state) {
-    case 0:
+    case ITEM_STATE_SPAWN:
         switch (self->kind) {
         case ITEM_ONBORO_HANDLE:
             SpriteSlot_InitNonLoop(&self->sprite, 0x5A);
@@ -496,12 +496,12 @@ void Item_Tick_KartPart(ItemObject *self)
         if (w->fx != 0) {
             *(int *)(w->fx + 0x10) = self->kind;
         }
-        self->state = 1;
+        self->state = ITEM_STATE_ACTIVE;
         self->step = 0;
-    case 1:
+    case ITEM_STATE_ACTIVE:
         Item_KartPart_HeldThrown(self, w);
         break;
-    case 2:
+    case ITEM_STATE_REACT:
         switch (self->mode) {
         case 0:
             Item8010376C_Rebound(self, w);
@@ -526,7 +526,7 @@ void Item_Tick_KartPart(ItemObject *self)
             break;
         }
         break;
-    case 3:
+    case ITEM_STATE_DONE:
         if (w->fx != 0) {
             w->fx[0xC9] = 1;
         }

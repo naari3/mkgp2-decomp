@@ -86,7 +86,7 @@ static inline void JObjSetTranslate(HSD_JObj *jobj, Vec3 *t) {
     jobj->translate.x = t->x;
     jobj->translate.y = t->y;
     jobj->translate.z = t->z;
-    if (!(jobj->flags & 0x02000000)) {
+    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
         if (jobj != 0 && !JObjMtxIsDirty(jobj)) {
             HSD_JObjSetMtxDirtySub(jobj);
         }
@@ -148,8 +148,8 @@ clCSOrgKartModel::clCSOrgKartModel(int character_, int variant, unsigned char wi
         handJoints[1] = ResolveJointByName(driver, buf);
         sprintf(buf, "chara_%s_hand_fin_joint", drivers[character]);
         handJoints[2] = ResolveJointByName(driver, buf);
-        HSD_JObjSetFlags(handJoints[1], 0x10);
-        HSD_JObjSetFlags(handJoints[2], 0x10);
+        HSD_JObjSetFlags(handJoints[1], JOBJ_HIDDEN);
+        HSD_JObjSetFlags(handJoints[2], JOBJ_HIDDEN);
     }
     if (variant >= 2) {
         tires = new clNormal3D(tireFiles[character_], flag);

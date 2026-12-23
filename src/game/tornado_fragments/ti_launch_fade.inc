@@ -12,19 +12,19 @@ extern float Vec3_ToPitch();
 static void TornadoLaunch_Tether(ItemObject *self, ItemWorkCommon *work)
 {
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
         work->u14.tether = 0.0f;
         work->u18.tetherScale = self->scale;
         self->step++;
         /* fall through */
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (Item_AdvanceTetherToJoint13(work->u18.tetherScale, 0.087266445f, 0.087266445f, self, &work->u14.tether) != 0) {
         self->sprite.animated = 0;
-        self->state = 3;
+        self->state = ITEM_STATE_DONE;
         self->step = 0;
     }
 }
@@ -58,7 +58,7 @@ static inline void TornadoLaunch_FadeOut(ItemObject *self, ItemWorkCommon *work)
     float groundY;
 
     switch (self->step) {
-    case 0:
+    case ITEM_STEP_SETUP:
         initialPos = self->position;
         ItemObject_GetGroundTypeAt(&initialPos, &work->u14.groundY, 0);
         if (self->mode != 5) {
@@ -68,14 +68,14 @@ static inline void TornadoLaunch_FadeOut(ItemObject *self, ItemWorkCommon *work)
         }
         self->step++;
         /* fall through */
-    case 1:
+    case ITEM_STEP_RUN:
         break;
     }
     if (work->timers[0] == 0) {
         FadeAlpha(self);
         if (self->sprite.alpha < 0.0f) {
             self->sprite.animated = 0;
-            self->state = 3;
+            self->state = ITEM_STATE_DONE;
             self->step = 0;
             return;
         }
