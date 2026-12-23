@@ -9,6 +9,7 @@ C_REGION_BEGIN
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/CarObject.h"
+#include "game/types/TornadoEffect.h"
 #pragma cplusplus reset
 #include "game/types/SpeedTable.h"
 #include "game/types/ItemObject.h"
@@ -921,11 +922,6 @@ struct KartItemHit {
 /* --- views for KartItem_Tick --- */
 
 
-
-typedef struct TornadoStateView {
-    char pad_0x0[0x148];
-    int state148;                   /* 0x148 */
-} TornadoStateView;
 
 /* kart root matrix view (3x4 row-major, translation at column 3) */
 typedef struct KartRootMtxView {
@@ -2515,7 +2511,7 @@ void KartItem_Tick(CarObject *self) { /* 0x8004BAAC size:0x874 */
         }
         SoundCtrl_SetVolume(self->soundCtrl, vol);
     }
-    st = ((TornadoStateView *)self->kartBody)->state148;
+    st = self->kartBody->wheelScaleChange;
     mode = -1;
     if (st != 0) {
         if (st == 1) {

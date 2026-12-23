@@ -5,6 +5,7 @@
  * constructor. Names ending in an offset are not understood yet. */
 struct KartDriver;
 struct KartMovement;
+struct TornadoEffect;
 struct ItemStateBlock;
 struct ItemEffectTable;
 struct ItemSecondaryLane;
@@ -20,7 +21,7 @@ struct CarObject {
     /* 0x028 */ struct KartMovement *movement;  /* kart physics */
     /* 0x02C */ struct KartDriver *driver;  /* CarObject_GetRenderObj */
     /* 0x030 */ void *inputCmd;
-    /* 0x034 */ void *kartBody;  /* the TornadoEffect_* kart body effects */
+    /* 0x034 */ struct TornadoEffect *kartBody;  /* wheel, tire and tornado visuals */
     /* 0x038 */ void *billboard;  /* ShadowBillboard */
     /* 0x03C */ void *boostObj;  /* KartEffectFadeTransit */
     /* 0x040 */ struct ItemStateBlock *stateBlock;
