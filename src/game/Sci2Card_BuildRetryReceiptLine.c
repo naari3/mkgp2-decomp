@@ -1193,10 +1193,10 @@ struct CardReadRec {
     unsigned int rec[16];
 };
 struct CardReadArr {
-    unsigned char unlockFlags[0x79];
+    unsigned char unlockFlags[PLAYERDATA_ITEM_COUNT];
 };
 struct CardReadArr2 {
-    unsigned char bytes121[0x69];
+    unsigned char extraFlags[PLAYERDATA_EXTRA_COUNT];
 };
 struct CardReadInv {
     CardReadT3 t18C;
