@@ -6569,3 +6569,23 @@ names but live in lane 3's range.
   button each is stays unproven, so they keep their numbers.
 - Applying: `ENUM_HDR=<struct header> python3 tools/enum_apply.py VAR PREFIX
   FILES`; check each receiver's type (a file can have several `self` types).
+
+## Folding hand-expanded inlines (lane 1, 12-23)
+
+- `python3 tools/dup_blocks.py [--names] [FILES]` lists runs of lines that
+  repeat (data tables left out); `--names` ignores variable names.
+- Shared inlines go in small headers included only by their users
+  (game/ItemTimer.h, game/JObjInline.h): an inline added to a widely included
+  header renumbers the @N extab names of every TU that includes it, and
+  tools/extab_renumber.py rewrites extab_user_renames.json with json.dumps,
+  which we do not run.
+- game/JObjInline.h holds the sysdolphin jobj.h accessors under their HSD
+  names (the assert line names each). Still local: KartPreview (different
+  code), KartTireFX (SetScale also asserts "scale"), and units in lane 3's
+  range or patched by mkgp2-pc.
+- Does not match: a block whose locals sit higher in the frame than the
+  caller's own. MWCC puts an inline's locals at the bottom of the frame, so
+  these stayed written out: the challenge demos' follow-the-joint block
+  (ChallengeDemoObj/Shell/Tornado/Ura, as a template too), and MathLib's
+  Mtx44_GetYawOfPosZ / GetPitchOfPosZ / GetPitchOfNegX_Lean, whose bodies
+  equal the AngleOf_* inlines of the _Padded variants.
