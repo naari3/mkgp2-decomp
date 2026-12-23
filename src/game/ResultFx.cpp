@@ -52,7 +52,7 @@ extern void TexMgr_SetScale(void *tm, float sx, float sy);
 extern void TexMgr_ApplyAlign(void *tm);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern unsigned long strlen(const char *s);
-extern void SpriteAnimParamBlock_Reload(void *p, int id);
+
 extern void clMnPedalSprTask_Close(void *h);
 extern void SpriteAnimHandle_Flush(void *p);
 extern void SpriteAnimParamBlock_SetAnimParamCached(void *p, int id, int v);
@@ -97,6 +97,7 @@ extern "C" HandleF *clMnPedalSprTask_Create(int a, int obj, int b);
 #include "game/types/SpriteRef.h"
 
 /* The cup trophy shown on the result screen. */
+#include "game/SpriteAnimHandle_private.h"
 #include "game/types/clCSPartsChallenge.h"
 #include "game/BootDispatcher.h"
 
@@ -127,7 +128,7 @@ clCSPartsChallenge::clCSPartsChallenge() {
     PreloadResource(0x1CDD);
     SpriteGroup_CreateOrInit(&anims[0], (const char *)&sResultFxGroup0Id, 0, 320.0f, 120.0f);
     SpriteGroup_CreateOrInit(&anims[2], (const char *)&sResultFxGroup2Id, 1, 302.0f, 120.0f);
-    ((SpriteRef *)anims[2])->spr->alpha = 0.0f;
+    anims[2]->sprite->alpha = 0.0f;
     sprite = 0;
     PreloadResource(0x14E5);
     PreloadResource(0x1CDA);
@@ -191,7 +192,7 @@ void clCSPartsChallenge::Update() {
     case 0:
         u = t / 15.0f;
         done = (int)(128.0f * u);
-        ((SpriteRef *)anims[2])->spr->alpha = u;
+        anims[2]->sprite->alpha = u;
         if ((t += 1.0f) > 15.0f) {
             state++;
             t = 0.0f;
@@ -199,7 +200,7 @@ void clCSPartsChallenge::Update() {
         break;
     case 1:
         if (0.0f == t) {
-            SpriteAnimParamBlock_Reload(anims[0], 0x1BC);
+            anims[0]->Reload(0x1BC);
             if (handle) {
                 handle->Stop();
             }
@@ -274,7 +275,7 @@ void clCSPartsChallenge::Update() {
     t3 += 1.0f;
     for (i = 0; i < 3; i++) {
         if (anims[i]) {
-            Sprite_AdvanceAnim((Sprite *)(*(void **)anims[i]), 0.0165f);
+            Sprite_AdvanceAnim(anims[i]->sprite, 0.0165f);
         }
     }
     SpriteHandle_RecomputeCull(sprite);
@@ -514,7 +515,7 @@ void clCSPartsChallenge::Render() {
     int i;
     for (i = 0; i < 3; i++) {
         if (anims[i]) {
-            SpriteAnim_Draw((Sprite *)(*(void **)anims[i]));
+            SpriteAnim_Draw(anims[i]->sprite);
         }
     }
 }

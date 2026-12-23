@@ -41,8 +41,6 @@ extern const float g_ynWindowBurstDirs[2][2] = {
 };
 int vsprintf(char *buf, const char *fmt, va_list ap);
 class clCSPartsYNWindow;
-void clCSPartsYNWindow_DrawText(clCSPartsYNWindow *self, int idx, const char *fmt, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3, ...);
-void clCSPartsYNWindow_DrawSprite(clCSPartsYNWindow *self, int idx, int a, int b, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3);
 
 }
 
@@ -51,7 +49,8 @@ extern "C" void YnSelectSound(void *);
 #include "game/types/MnPromptPair.h"
 #include "game/types/clCSPartsWindowArrow.h"
 #include "game/types/clCSPartsYNWindow.h"
-inline bool TickTimer(clCSPartsYNWindow *self) {
+/* SetCursor and TickTimer as IsReady expands them. */
+inline bool CountDown(clCSPartsYNWindow *self) {
     if (self->timer > 0) {
         self->timer--;
         UiSE_CountdownTick(self->timer);
@@ -74,7 +73,7 @@ void clCSPartsYNWindow::DrawExtra() {}
 bool clCSPartsYNWindow::IsReady()
 {
     clCSPartsYNWindow *self = this;
-    if (!TickTimer(self)) {
+    if (!CountDown(self)) {
         return 1;
     }
     if (self->cur == 0) {
@@ -393,8 +392,7 @@ void clCSPartsYNWindow::Update()
     }
 }
 
-extern "C" void clCSPartsYNWindow_DrawText(clCSPartsYNWindow *self, int idx, const char *fmt, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3, ...)
-{
+void clCSPartsYNWindow::DrawText(int idx, const char *fmt, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3, ...) {
     if (idx < 0 || idx >= 2) {
         return;
     }
@@ -403,62 +401,61 @@ extern "C" void clCSPartsYNWindow_DrawText(clCSPartsYNWindow *self, int idx, con
     va_start(ap, c3);
     vsprintf(buf, fmt, ap);
     va_end(ap);
-    Draw2D_TextF1ScaledRGBA(self->obj, x * self->slots[idx].scx + self->slots[idx].ox, y * self->slots[idx].scy + self->slots[idx].oy, sx * self->slots[idx].scx, sy * self->slots[idx].scy, c0 * self->slots[idx].red, c1 * self->slots[idx].green, c2 * self->slots[idx].blue, c3 * self->slots[idx].alpha, buf);
+    Draw2D_TextF1ScaledRGBA(this->obj, x * this->slots[idx].scx + this->slots[idx].ox, y * this->slots[idx].scy + this->slots[idx].oy, sx * this->slots[idx].scx, sy * this->slots[idx].scy, c0 * this->slots[idx].red, c1 * this->slots[idx].green, c2 * this->slots[idx].blue, c3 * this->slots[idx].alpha, buf);
 }
 
-extern "C" void clCSPartsYNWindow_DrawSprite(clCSPartsYNWindow *self, int idx, int a, int b, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3)
-{
+void clCSPartsYNWindow::DrawSprite(int idx, int a, int b, float x, float y, float sx, float sy, float c0, float c1, float c2, float c3) {
     if (idx < 0 || idx >= 2) {
         return;
     }
-    Draw2D_SpriteScaledRGBA(self->obj, x * self->slots[idx].scx + self->slots[idx].ox, y * self->slots[idx].scy + self->slots[idx].oy, sx * self->slots[idx].scx, sy * self->slots[idx].scy, c0 * self->slots[idx].red, c1 * self->slots[idx].green, c2 * self->slots[idx].blue, c3 * self->slots[idx].alpha, a, b);
+    Draw2D_SpriteScaledRGBA(this->obj, x * this->slots[idx].scx + this->slots[idx].ox, y * this->slots[idx].scy + this->slots[idx].oy, sx * this->slots[idx].scx, sy * this->slots[idx].scy, c0 * this->slots[idx].red, c1 * this->slots[idx].green, c2 * this->slots[idx].blue, c3 * this->slots[idx].alpha, a, b);
 }
 
-extern "C" int clCSPartsYNWindow_GetCursor(clCSPartsYNWindow *self) {
-    return self->cur;
+int clCSPartsYNWindow::GetCursor() {
+    return this->cur;
 }
 
-extern "C" int clCSPartsYNWindow_SetCursor(clCSPartsYNWindow *self, int idx) {
+int clCSPartsYNWindow::SetCursor(int idx) {
     if (idx < 0 || idx >= 2) {
         return 0;
     }
-    if (self->mode == 1) {
-        if (self->cur != idx) {
-            if (self->slots[self->cur].t >= 0.0f) {
-                self->slots[self->cur].t = -1.0f;
+    if (this->mode == 1) {
+        if (this->cur != idx) {
+            if (this->slots[this->cur].t >= 0.0f) {
+                this->slots[this->cur].t = -1.0f;
             }
-            self->cur = idx;
-            self->modeTimer = 0.0f;
-            YnSelectSound(self);
+            this->cur = idx;
+            this->modeTimer = 0.0f;
+            YnSelectSound(this);
         }
         return 1;
     }
     return 0;
 }
 
-extern "C" void clCSPartsYNWindow_StartSlotAnim(clCSPartsYNWindow *self, int idx) {
+void clCSPartsYNWindow::StartSlotAnim(int idx) {
     if (idx < 0 || idx >= 2) {
         return;
     }
-    if (self->slots[idx].t < 0.0f) {
-        self->slots[idx].t = 0.0f;
+    if (this->slots[idx].t < 0.0f) {
+        this->slots[idx].t = 0.0f;
     }
 }
 
-extern "C" int clCSPartsYNWindow_TickTimer(clCSPartsYNWindow *self) {
-    if (self->timer > 0) {
-        self->timer = self->timer - 1;
-        UiSE_CountdownTick(self->timer);
+unsigned char clCSPartsYNWindow::TickTimer() {
+    if (this->timer > 0) {
+        this->timer = this->timer - 1;
+        UiSE_CountdownTick(this->timer);
         return 1;
     }
     return 0;
 }
 
-extern "C" void clCSPartsYNWindow_SetTimer(clCSPartsYNWindow *self, int v) {
+void clCSPartsYNWindow::SetTimer(int v) {
     if (v < 0) {
         return;
     }
-    self->timer = v;
+    this->timer = v;
 }
 
 clCSPartsYNWindow::~clCSPartsYNWindow() {

@@ -10,7 +10,6 @@
  * is why the label strings follow "clCSPartsYNWindow" in `.rodata` and the
  * two functions are the last code of the unit (0x80162D90, 0x8016303C).
  */
-#include "game/clCSPartsYNWindow.h"
 #include "game/MenuInput.h"
 #include "game/Rumble.h"
 #include "game/types/clSceneInterface.h"
@@ -35,9 +34,9 @@ int isJapanese();
 
 static inline void *TitleTracker() { return SINGLETON_INSTANCE(g_rankLog); }
 
-#define LABEL(p, slot, text, y) clCSPartsYNWindow_DrawText(p, slot, text, -105.0f, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f)
-#define COUNT_LABEL(p, text, y) clCSPartsYNWindow_DrawText(p, 0, text, -105.0f, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, p->credits)
-#define TEXTURE(p, slot, text, x) clCSPartsYNWindow_DrawText(p, slot, text, x, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f)
+#define LABEL(p, slot, text, y) p->DrawText(slot, text, -105.0f, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f)
+#define COUNT_LABEL(p, text, y) p->DrawText(0, text, -105.0f, y, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, p->credits)
+#define TEXTURE(p, slot, text, x) p->DrawText(slot, text, x, 46.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f)
 
 /* Yes/no window (table 0x8048EFD4). IsReady and DrawExtra are its last two
  * slots, overridden by the credit panel. */
@@ -50,7 +49,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
     int credits;
     unsigned char noCredits, expired, multiple, changed, confirmed;
     clCSPartsYNWindowNR() : clCSPartsYNWindow(0) {
-        clCSPartsYNWindow_SetTimer(this, 1200);
+        this->SetTimer(1200);
         credits = CreditMgr_GetCreditCount(1);
         changed = 0;
         int coins = CreditMgr_GetCoinsPerCredit(1);
@@ -68,7 +67,7 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
     s->credits = CreditMgr_GetCreditCount(1);
     if (oldCredits != s->credits) {
         s->changed = 1;
-        clCSPartsYNWindow_SetTimer(s, 1200);
+        s->SetTimer(1200);
     }
     unsigned char noCredits = HasNoCredits(s);
     int state = 0;
@@ -76,41 +75,41 @@ struct clCSPartsYNWindowNR : clCSPartsYNWindow {
     if (MenuInput_Get()) state = MenuInput_Get()->dir;
     if (InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x100) ||
         InputMgr_GetPlayer(GetInputManager(), 0)->IsPressed(0x2000)) pressed = 1;
-    if (!clCSPartsYNWindow_TickTimer(s)) {
-        clCSPartsYNWindow_SetCursor(s, 1);
+    if (!s->TickTimer()) {
+        s->SetCursor(1);
     } else {
-        if (clCSPartsYNWindow_GetCursor(s) == 0) {
+        if (s->GetCursor() == 0) {
             if (s->credits > 0) {
                 if (pressed) {
                     SetRumbleMode(0, 1, 1);
-                    clCSPartsYNWindow_StartSlotAnim(s, 0);
+                    s->StartSlotAnim(0);
                     if (!s->confirmed) {
                         s->confirmed = 1;
-                        clCSPartsYNWindow_SetTimer(s, 1200);
+                        s->SetTimer(1200);
                     }
                 }
             } else if (pressed) {
                 SetRumbleMode(0, 4, 10);
                 goto finish;
             }
-            if (state == 1) clCSPartsYNWindow_SetCursor(s, 1);
+            if (state == 1) s->SetCursor(1);
         } else {
             if (pressed) {
                 SetRumbleMode(0, 4, 10);
                 goto finish;
             }
             if (state == -1) {
-                clCSPartsYNWindow_SetCursor(s, 0);
+                s->SetCursor(0);
             } else if (noCredits && noCredits != s->noCredits && !s->expired) {
                 s->expired = 1;
-                clCSPartsYNWindow_SetCursor(s, 0);
+                s->SetCursor(0);
             }
         }
         s->noCredits = noCredits;
         return 0;
     }
 finish:
-    if (clCSPartsYNWindow_GetCursor(s) == 0) {
+    if (s->GetCursor() == 0) {
         if (s->credits <= 0 && CreditMgr_TryConfirmPlay(1)) {
             g_continueChosen = 1;
             void *t = TitleTracker();
@@ -119,14 +118,14 @@ finish:
                 RankLog_OnRoundComplete(t);
             }
         } else {
-            clCSPartsYNWindow_SetCursor(s, 1);
+            s->SetCursor(1);
         }
     }
     return 1;
 }
     virtual void DrawExtra() {
         clCSPartsYNWindowNR *s = this;
-    clCSPartsYNWindow_DrawSprite(s, 0, 0x737, 0, 4.0f, -29.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+    s->DrawSprite(0, 0x737, 0, 4.0f, -29.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
     if (s->credits > 0) {
         if (isJapanese() == 1) {
             if (s->changed) {
@@ -163,7 +162,7 @@ finish:
             TEXTURE(s, 0, (const char *)GetTextureByIdAndLang(0x4f, -1), -45.0f);
         }
     }
-    clCSPartsYNWindow_DrawSprite(s, 1, 0x73d, 0, 4.0f, -29.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+    s->DrawSprite(1, 0x73d, 0, 4.0f, -29.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
     TEXTURE(s, 1, (const char *)GetTextureByIdAndLang(0x50, -1), -57.0f);
 }
 };

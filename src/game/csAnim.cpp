@@ -10,7 +10,7 @@
  * recursively up to the inline depth limit, and only the innermost level
  * calls the ResCtrl member dtor out of line (weak copy __dt__7ResCtrlFv).
  *
- * clCSAnim_update (clCSAnim::update) is C++ with exceptions on.
+ * clCSAnim::update (clCSAnim::update) is C++ with exceptions on.
  */
 
 extern "C" {
@@ -22,16 +22,14 @@ extern "C" {
 typedef struct clCSAnim clCSAnim;
 
 /* .sdata2 0x806D7480..0x806D74A0 (owned): this flag word, the literals of
- * clCSAnim_update (1.0f, 255.0f, the int -> float conversion constant), then the
+ * clCSAnim::update (1.0f, 255.0f, the int -> float conversion constant), then the
  * second flag word, defined after that function. */
 const int kCSAnimFlagDone = 4;
 extern const int kCSAnimFlagPlaying;
 /* .rodata 0x8035C678..0x8035C6B8 (owned) */
 
-extern void SpriteHandle_DrawOnce(void *res, void *arg);
+extern void SpriteHandle_DrawOnce(ResCtrl *res, int layer);
 #include "game/Debug.h"
-
-void clCSAnim_update(clCSAnim *n, float x, float y, float alpha);
 
 inline void CSAnim_Reset(clCSAnim *n) {
     n->flags = 2;
@@ -39,12 +37,12 @@ inline void CSAnim_Reset(clCSAnim *n) {
     n->index = 0;
 }
 
-void CSAnim_DrawTrack(clCSAnim *n, void *arg, int id) {
-    if ((id < 0 || n->id == id) && n->keys && (n->flags & 4)) {
-        SpriteHandle_DrawOnce(&n->res, arg);
+void clCSAnim::DrawTrack(int layer, int id) {
+    if ((id < 0 || this->id == id) && this->keys && (this->flags & 4)) {
+        SpriteHandle_DrawOnce(&this->res, layer);
     }
-    if (n->next) {
-        CSAnim_DrawTrack(n->next, arg, id);
+    if (this->next) {
+        this->next->DrawTrack(layer, id);
     }
 }
 
@@ -55,7 +53,7 @@ static inline unsigned int CSAnim_Pack2(float r, float g, float b, float a) {
            ((unsigned char)(int)(255.0f * b) << 8) | (unsigned char)(int)a;
 }
 
-extern "C" void clCSAnim_update(clCSAnim *n, float x, float y, float alpha) {
+void clCSAnim::update(float x, float y, float alpha) {
     CSAnimKey *k;
     CSAnimKey *k2;
     int i;
@@ -66,79 +64,79 @@ extern "C" void clCSAnim_update(clCSAnim *n, float x, float y, float alpha) {
     float u10;
     float u14;
 
-    if (n->next) {
-        clCSAnim_update(n->next, x, y, alpha);
+    if (this->next) {
+        this->next->update(x, y, alpha);
     }
-    if (n->keys && (n->flags & 1)) {
-        k = &n->keys[n->index];
+    if (this->keys && (this->flags & 1)) {
+        k = &this->keys[this->index];
         for (;;) {
             if (k->type == 0) {
-                n->index++;
-                n->frame = 0;
-                k = &n->keys[n->index];
+                this->index++;
+                this->frame = 0;
+                k = &this->keys[this->index];
             } else if (k->type == 1) {
-                if (n->frame < k->count) {
-                    n->flags &= ~4;
-                    if (n->flags & 2) {
-                        n->flags &= ~2;
+                if (this->frame < k->count) {
+                    this->flags &= ~4;
+                    if (this->flags & 2) {
+                        this->flags &= ~2;
                     } else {
-                        n->frame++;
+                        this->frame++;
                     }
                     return;
                 }
-                n->index++;
-                n->frame = 0;
-                k = &n->keys[n->index];
+                this->index++;
+                this->frame = 0;
+                k = &this->keys[this->index];
             } else if (k->type == 2) {
-                if (n->frame < k->count) {
-                    if (n->flags & 2) {
-                        n->flags &= ~2;
+                if (this->frame < k->count) {
+                    if (this->flags & 2) {
+                        this->flags &= ~2;
                     } else {
-                        n->frame++;
+                        this->frame++;
                     }
                     break;
                 }
-                n->index++;
-                n->frame = 0;
-                k = &n->keys[n->index];
+                this->index++;
+                this->frame = 0;
+                k = &this->keys[this->index];
             } else if (k->type == 3) {
                 for (i = 0;; i++) {
-                    if (n->keys[i].type == 5) {
+                    if (this->keys[i].type == 5) {
                         OSPanic("csAnim.cpp", 0x86, "clCSAnim::update() : ACT_JUMP    not found LABEL\012");
                     }
-                    if (n->keys[i].type == 0 && k->count == n->keys[i].count) {
-                        n->index = i;
-                        n->frame = 0;
-                        k = &n->keys[n->index];
+                    if (this->keys[i].type == 0 && k->count == this->keys[i].count) {
+                        this->index = i;
+                        this->frame = 0;
+                        k = &this->keys[this->index];
                         goto next;
                     }
                 }
             } else if (k->type == 4) {
-                n->flags |= kCSAnimFlagDone;
+                this->flags |= kCSAnimFlagDone;
                 px = k->x;
                 py = k->y;
                 px += x;
                 py += y;
-                n->res.flag = 1;
-                n->res.x = px;
-                n->res.y = py;
-                n->res.z = 1.0f;
+                this->res.flag = 1;
+                this->res.x = px;
+                this->res.y = py;
+                this->res.z = 1.0f;
                 u10 = k->scaleX;
                 u14 = k->scaleY;
-                n->res.scaleX = u10;
-                n->res.scaleY = u14;
+                this->res.scaleX = u10;
+                this->res.scaleY = u14;
                 c = CSAnim_Pack2(k->r, k->g, k->b, 255.0f * k->a * alpha);
-                n->res.SetColor(c);
+                this->res.SetColor(c);
                 return;
             } else {
-                CSAnim_Reset(n);
+                CSAnim_Reset(this);
                 return;
             }
         next:;
         }
-        n->flags |= kCSAnimFlagDone;
-        k2 = &n->keys[n->index + 1];
-        t = (float)n->frame / (float)k->count;
+        this->flags |= kCSAnimFlagDone;
+        k2 = &this->keys[this->index + 1];
+        t = (float)this->frame / (float)k->count;
         {
             /* What the float registers and the conversion slots of the target fix
              * (docs/regalloc_patterns.md, csAnim section): the colour start values are
@@ -170,47 +168,47 @@ extern "C" void clCSAnim_update(clCSAnim *n, float x, float y, float alpha) {
             ig = (int)(255.0f * (g0 + t * (k2->g - g0)));
             ib = (int)(255.0f * (b0 + t * (k2->b - b0)));
             ia = (int)(alpha * (255.0f * (a0 + t * (k2->a - a0))));
-            n->res.flag = 1;
-            n->res.x = qx + x;
-            n->res.y = qy + y;
-            n->res.z = 1.0f;
-            n->res.scaleX = s10;
-            n->res.scaleY = s14;
-            n->res.rotation = s18;
+            this->res.flag = 1;
+            this->res.x = qx + x;
+            this->res.y = qy + y;
+            this->res.z = 1.0f;
+            this->res.scaleX = s10;
+            this->res.scaleY = s14;
+            this->res.rotation = s18;
             c = ((unsigned char)ir << 24) | ((unsigned char)ig << 16) | ((unsigned char)ib << 8) | (unsigned char)ia;
         }
-        n->res.SetColor(c);
+        this->res.SetColor(c);
     }
 }
 extern "C" {
 
 const int kCSAnimFlagPlaying = 1;
 
-void CSAnim_ResetTrack(clCSAnim *n, int id) {
-    if (id < 0 || n->id == id) {
-        CSAnim_Reset(n);
+void clCSAnim::ResetTrack(int id) {
+    if (id < 0 || this->id == id) {
+        CSAnim_Reset(this);
     }
-    if (n->next) {
-        CSAnim_ResetTrack(n->next, id);
-    }
-}
-
-void CSAnim_PlayTrack(clCSAnim *n, int id) {
-    if ((id < 0 || n->id == id) && n->keys && !(n->flags & 1)) {
-        CSAnim_Reset(n);
-        n->flags |= kCSAnimFlagPlaying;
-    }
-    if (n->next) {
-        CSAnim_PlayTrack(n->next, id);
+    if (this->next) {
+        this->next->ResetTrack(id);
     }
 }
 
-void CSAnim_Append(clCSAnim *n, clCSAnim *add) {
-    if (n->next) {
-        CSAnim_Append(n->next, add);
+void clCSAnim::PlayTrack(int id) {
+    if ((id < 0 || this->id == id) && this->keys && !(this->flags & 1)) {
+        CSAnim_Reset(this);
+        this->flags |= kCSAnimFlagPlaying;
+    }
+    if (this->next) {
+        this->next->PlayTrack(id);
+    }
+}
+
+void clCSAnim::Append(clCSAnim *add) {
+    if (this->next) {
+        this->next->Append(add);
         return;
     }
-    n->next = add;
+    this->next = add;
 }
 
 } /* extern "C" */

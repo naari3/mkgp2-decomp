@@ -20,7 +20,7 @@ extern "C" {
 extern int g_cupId;
 extern int g_gameMode;
 extern void PreloadResource(int id);
-extern void CSAnim_Append(clCSAnim *head, clCSAnim *next);
+
 }
 
 #include "game/types/clCSPartsInerface.h"
@@ -35,10 +35,7 @@ extern void CSAnim_Append(clCSAnim *head, clCSAnim *next);
  */
 #ifdef CSPARTS_MEMBERS
 extern "C" {
-extern void CSAnim_PlayTrack(clCSAnim *m, int n);
-extern void CSAnim_ResetTrack(clCSAnim *m, int n);
-extern void clCSAnim_update(clCSAnim *m, float x, float y, float a);
-extern void CSAnim_DrawTrack(clCSAnim *m, int obj, int n);
+
 }
 #endif
 struct clCSParts : clCSPartsInerface {
@@ -55,10 +52,10 @@ struct clCSParts : clCSPartsInerface {
     virtual ~clCSParts();
 #endif
 #ifdef CSPARTS_MEMBERS
-    virtual void Start() { CSAnim_PlayTrack(model, -1); }
-    virtual void Close() { CSAnim_ResetTrack(model, -1); }
-    virtual void Update() { clCSAnim_update(model, x, y, alpha); }
-    virtual void Draw() { CSAnim_DrawTrack(model, obj, -1); }
+    virtual void Start() { model->PlayTrack(-1); }
+    virtual void Close() { model->ResetTrack(-1); }
+    virtual void Update() { model->update(x, y, alpha); }
+    virtual void Draw() { model->DrawTrack(obj, -1); }
 #else
     virtual void Start();
     virtual void Close();
@@ -67,7 +64,7 @@ struct clCSParts : clCSPartsInerface {
 #endif
     void Add(clCSAnim *m) {
         if (model) {
-            CSAnim_Append(model, m);
+            model->Append(m);
         } else {
             model = m;
         }

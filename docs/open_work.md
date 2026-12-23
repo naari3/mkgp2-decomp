@@ -84,7 +84,12 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   vectors in the `if` block, but its table lists the vectors in reverse
   (target: axis 0x1c, colY 0x28, up 0x34, so axis is built last yet has
   the lowest slot); nesting the declarations swaps the slots instead.
-  Doing it also means generating CmuQuat's destructor as Quat_Dtor),
+  Doing it also means generating CmuQuat's destructor as Quat_Dtor.
+  BiribiriLand, ReverseChallenge, ThinkBoxCreate and ef_speed keep their
+  own declarations of car.cpp functions: include/game/car.h disagrees with
+  them (CarObject_GetRenderObj returns KartDriver *, HandleObstacleHit
+  takes BiribiriHitInfo * where callers pass ItemObject *), so the shared
+  event and kart types come first),
   clMnPopup (data order), DbgMenu, Sci2Card, CardCreate_Page and RivalRun
   (pool order fixed by their literals).
 
@@ -136,7 +141,7 @@ By kind, as the restoration page sorts them (approximate):
 | Function or data order | 16 | The reordered and extab-ordered units above. |
 | Uncalled function that only places strings | 10 | We recommend keeping them (the strings show dropped code); naari3 has not decided. A natural form that matches may replace one. |
 
-Files with the most marks: car.cpp 17 (parked), clEnemyRunInterface 6,
+Files with the most marks: car.cpp 12, clEnemyRunInterface 6,
 clEnemyThink 5, KartMovement 5 (parked), NamCamFlow 4, clFlowCourse 4, acsocket.c 4.
 
 Marks are allowed when no natural form matches, but each must say
@@ -193,6 +198,10 @@ KartPreview. Left there, with the reason:
   clMnYesNoWindow's g_yesNoHideButtonText (0x806D14A0).
 - Shared singletons (g_drawManager, g_raceCamera, g_lakituStartAnimDone):
   several users, owner not decided.
+- DbgMenu .bss 0x80638068..0x80638300 (g_dbgParticleUsed, the akabei and
+  joutyuu PaletteSets): only DbgMenu uses it, but the two PaletteSets are
+  0x50 apart while the code reads only 0x14 bytes of the struct (pal,
+  count, rgb, ci, color), so the rest of the type is unknown (12-23).
 Done for text 0x801D0000 and up (lane 2, 12-18): clMnSetting, clMnLabel,
 clMnPopup, clMnYesNoWindow, ItemDisplay, CardSession, CoinMilage (.sbss and
 .bss), CreditHud, clButtonLamp, EnemyItemTable, EnemyItemTableAux,

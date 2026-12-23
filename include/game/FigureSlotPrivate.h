@@ -3,7 +3,7 @@
 
 #include "game/sprite/Sprite.h"
 #include "game/types/size_t.h"
-/* FigureSlot_Tick: one cup icon of clFlowCup. */
+/* TickSlot: one cup icon of clFlowCup. */
 extern "C++" {
 void* operator new(size_t);
 void operator delete(void*) throw();

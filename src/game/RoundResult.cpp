@@ -8,7 +8,7 @@
 
 #include "game/types/size_t.h"
 extern "C" {
-extern unsigned char g_roundResultBuffer[0x24];
+unsigned char g_roundResultBuffer[0x24]; /* the one RoundResult */
 extern const char lbl_803F0A40[];
 extern const char lbl_803F0A58[];
 const char lbl_803F0A40[] = "clRsInfomation : _dt.\n";

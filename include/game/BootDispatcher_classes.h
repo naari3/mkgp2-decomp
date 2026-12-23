@@ -14,11 +14,6 @@ public:
             ((*(unsigned int *)0x800000F8/4)/125000))/1e+06f >= SAFE;
     }
 };
-class BootCardManager {
-    unsigned char data[0x14];
-public:
-    BootCardManager(unsigned char, int, int);
-};
 class BootDisplay {
     unsigned char data[0xD8];
 public:

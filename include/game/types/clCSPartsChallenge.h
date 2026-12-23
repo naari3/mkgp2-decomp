@@ -14,7 +14,7 @@ public:
     float t;
     float t2;
     HandleF *handle;
-    void *anims[3];
+    struct SpriteAnimHandle *anims[3];
     int sprite;
     unsigned char done;
     float t3;

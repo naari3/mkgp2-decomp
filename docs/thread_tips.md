@@ -5718,7 +5718,9 @@ the C++ conversion first.
   users then call it by its C name). Done that way: FlowDispatcher
   (FlowDispatcher.cpp), KartPreview (KartPreviewObj.cpp, both members; the
   users' key names the class `KPRival`, which does not matter because the
-  link name is the old C name). Left: DestroyCardTaskManager, FlowPanel,
+  link name is the old C name), FlowPanel and CardTaskManager (lane 2;
+  BootDispatcher's `card`/`other` locals are unsigned char, which is why the
+  call passes them without clrlwi). Left:
   KartDriver_Dtor, AI_SystemDtor, the clCSSceneAttract lists (lane 2's
   units), CourseEnvironment_Dtor (view type), LGuard_dtor, clModelMgr_Delete.
 - Users: `X_Dtor(p, 1)` became `delete p` in RaceScene_RenderPass.cpp,

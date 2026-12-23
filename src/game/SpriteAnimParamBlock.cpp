@@ -1,16 +1,17 @@
 /*
- * SpriteAnimParamBlock / SpriteAnimHandle (0x8023EF38..0x8023F444): a Sprite
+ * SpriteAnimHandle (0x8023EF38..0x8023F444): a Sprite
  * with a cached copy of its animation parameters. One C++ file (GC/1.3.2,
- * -Cpp_exceptions on): the three C-linkage ParamBlock functions, then
+ * -Cpp_exceptions on): SetKey, SetAnimParamCached and Reload (the old
+ * SpriteAnimParamBlock view was this class), then
  * SpriteAnimHandle's Flush, deleting destructor and constructor (joined
  * 12-04 from SpriteAnimParamBlock.c, SpriteAnimHandleFlush.cpp,
  * SpriteAnimHandleDestroy.cpp and SpriteAnimHandleCtor.cpp).
  *
- * SpriteAnimParamBlock_SetKey             @ 0x8023EF38 (size 0x8C)
+ * SpriteAnimHandle::SetKey                @ 0x8023EF38 (size 0x8C)
  * SpriteAnimParamBlock_SetAnimParamCached @ 0x8023EFC4 (size 0x98)
- * SpriteAnimParamBlock_Reload             @ 0x8023F05C (size 0x16C)
+ * SpriteAnimHandle::Reload                @ 0x8023F05C (size 0x16C)
  *
- * SpriteAnimParamBlock:
+ * SpriteAnimHandle:
  *   +0x00 : Sprite* sprite (0 = unbound)
  *   +0x04 : s16 keys[50]   (-1 terminated)
  *   +0x68 : s16 params[50] (cached anim params, mirrors keys layout)
@@ -31,7 +32,6 @@ typedef struct SpriteAnimRes {
 #include "game/sprite/Sprite.h"
 #include "game/types/Sprite.h"
 
-#include "game/types/SpriteAnimParamBlock.h"
 #define SPRITE_HANDLE_OUTLINE
 #include "game/SpriteAnimHandle_private.h"
 
@@ -39,24 +39,24 @@ extern "C" {
 
 
 
-void SpriteAnimParamBlock_SetKey(SpriteAnimParamBlock *block, int key, int param) {
+void SpriteAnimHandle::SetKey(int key, int param) {
     int i;
 
-    if (block->sprite) {
+    if (this->sprite) {
         for (i = 0; i < 50; i++) {
-            if (block->keys[i] == -1) {
+            if (this->keys[i] == -1) {
                 break;
             }
-            if (key == block->keys[i]) {
-                Sprite_SetAnimParam(block->sprite, block->params[i], param);
-                block->params[i] = param;
+            if (key == this->keys[i]) {
+                Sprite_SetAnimParam(this->sprite, this->params[i], param);
+                this->params[i] = param;
                 break;
             }
         }
     }
 }
 
-void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnimParamBlock *block, int oldParam, int newParam) {
+void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnimHandle *block, int oldParam, int newParam) {
     int i;
 
     if (block->sprite) {
@@ -73,7 +73,7 @@ void SpriteAnimParamBlock_SetAnimParamCached(SpriteAnimParamBlock *block, int ol
     }
 }
 
-static inline void SpriteAnimParamBlock_Flush(SpriteAnimParamBlock *block) {
+static inline void SpriteAnimParamBlock_Flush(SpriteAnimHandle *block) {
     int i;
 
     if (block->sprite) {
@@ -90,7 +90,7 @@ static inline void SpriteAnimParamBlock_Flush(SpriteAnimParamBlock *block) {
     }
 }
 
-static inline void SpriteAnimParamBlock_LoadKeys(SpriteAnimParamBlock *block) {
+static inline void SpriteAnimParamBlock_LoadKeys(SpriteAnimHandle *block) {
     int i;
     short *src;
 
@@ -104,11 +104,11 @@ static inline void SpriteAnimParamBlock_LoadKeys(SpriteAnimParamBlock *block) {
     }
 }
 
-void SpriteAnimParamBlock_Reload(SpriteAnimParamBlock *block, int arg) {
-    SpriteAnimParamBlock_Flush(block);
-    if (block->sprite) {
-        SpriteAnim_Load(block->sprite, arg, 1, 0);
-        SpriteAnimParamBlock_LoadKeys(block);
+void SpriteAnimHandle::Reload(int arg) {
+    SpriteAnimParamBlock_Flush(this);
+    if (this->sprite) {
+        SpriteAnim_Load(this->sprite, arg, 1, 0);
+        SpriteAnimParamBlock_LoadKeys(this);
     }
 }
 }

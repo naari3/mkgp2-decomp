@@ -3813,6 +3813,7 @@ game/clCSSceneAccoladeTA.cpp:
 	.ctors      start:0x802E8940 end:0x802E8944
 	.rodata     start:0x803C5400 end:0x803C65E0
 	.data       start:0x804EDD50 end:0x804EDE0C
+	.bss        start:0x80679C88 end:0x80679CA0
 	.sdata      start:0x806D04A8 end:0x806D04C0
 	.sbss       start:0x806D1A68 end:0x806D1A78
 
@@ -4286,6 +4287,7 @@ game/RoundResult.cpp:
 	extabindex  start:0x8002B778 end:0x8002B7A8
 	.text       start:0x8024F40C end:0x8024F618
 	.rodata     start:0x803F0A40 end:0x803F0A70
+	.bss        start:0x80679E00 end:0x80679E28
 	.sbss       start:0x806D1AC8 end:0x806D1AD0
 
 game/ItemBanner.cpp:

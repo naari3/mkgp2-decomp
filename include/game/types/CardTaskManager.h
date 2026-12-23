@@ -12,6 +12,12 @@ struct CardTaskManager {
     /* 0x008 */ int current;
     /* 0x00C */ int frame;
     /* 0x010 */ int linger;
+#ifdef __cplusplus
+    CardTaskManager(unsigned char welcome, unsigned char card, unsigned char other);
+    ~CardTaskManager();
+    int Tick();
+    void RenderOverlay();
+#endif
 };
 
 #endif /* GAME_TYPES_CARDTASKMANAGER_H */

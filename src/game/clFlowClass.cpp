@@ -18,7 +18,6 @@ extern InputState *g_pInputState;
 extern signed char g_flowHintFade,g_flowHintVariant;
 void *GetInputManager();
 clInputInterface *InputMgr_GetPlayer(void*,int);
-int clFlowClass_TickConfirm(clFlowClass*);
 void SetSyncTarget(int);
 unsigned char IsSyncReached();
 unsigned char *SyncSlot_GetRecv();
@@ -246,7 +245,7 @@ int clFlowClass::Update() {
         for (int i=0;i<3;++i) if (self->sprites[i]) Sprite_AdvanceAnim(self->sprites[i],0.0165f);
         if (self->indicator) Sprite_AdvanceAnim(self->indicator,0.0165f);
         if (self->extra) Sprite_AdvanceAnim(self->extra,0.0165f);
-        if (clFlowClass_TickConfirm(self) != -1) {
+        if (self->TickConfirm() != -1) {
             Sprite_Destroy(self->left,1); Sprite_Destroy(self->right,1);
             self->left=0; self->right=0; self->advance=1;
         }
@@ -375,19 +374,19 @@ void clFlowClass::Draw() {
     }
 }
 
-/* ---- clFlowClass_TickConfirm (first in .text: -inline deferred emits in reverse order) ---- */
+/* ---- clFlowClass::TickConfirm (first in .text: -inline deferred emits in reverse order) ---- */
 #include "game/FlowScene.h"
 extern "C" {
 extern int g_ccClass, g_gameMode;
 extern signed char g_flowHintFade;
 void SpriteHandle_Destroy(int);
-int clFlowClass_TickConfirm(clFlowClass *self) {
+int clFlowClass::TickConfirm() {
     AnimIds selected = {{13, 3, 8}};
     AnimIds normal = {{10, 0, 5}};
-    if (self->result != -1) return self->result;
-    self->timeLeft -= 0.016666668f;
+    if (this->result != -1) return this->result;
+    this->timeLeft -= 0.016666668f;
     InputMgr_GetPlayer(GetInputManager(), 0);
-    if (GetInput()->held == 1 || self->timeLeft < 0.0f) {
+    if (GetInput()->held == 1 || this->timeLeft < 0.0f) {
         SetRumbleMode(0, 1, 1);
         if (GetInput()) {
             InputState *input = GetInput();
@@ -395,40 +394,40 @@ int clFlowClass_TickConfirm(clFlowClass *self) {
             input->held = 0;
             input->edge = 0;
         }
-        if (self->selection == 0) g_ccClass = CCCLASS_50;
-        if (self->selection == 1) g_ccClass = CCCLASS_100;
-        if (self->selection == 2) g_ccClass = CCCLASS_150;
+        if (this->selection == 0) g_ccClass = CCCLASS_50;
+        if (this->selection == 1) g_ccClass = CCCLASS_100;
+        if (this->selection == 2) g_ccClass = CCCLASS_150;
         if (g_gameMode != GAMEMODE_VS) {
-            g_gameMode = self->mode != 0;
-            self->result = FLOW_CHARA;
-            self->count = 3;
+            g_gameMode = this->mode != 0;
+            this->result = FLOW_CHARA;
+            this->count = 3;
             for (int i = 0; i < 3; i++) {
-                if (self->sprites[i]) {
-                    if (i == self->selection) Sprite_SetupAnim(self->sprites[i], selected.values[i], 1, 0);
-                    else Sprite_SetupAnim(self->sprites[i], normal.values[i], 1, 0);
+                if (this->sprites[i]) {
+                    if (i == this->selection) Sprite_SetupAnim(this->sprites[i], selected.values[i], 1, 0);
+                    else Sprite_SetupAnim(this->sprites[i], normal.values[i], 1, 0);
                 }
             }
         } else {
-            self->result = 12;
-            self->state = clFlowClass::STATE_VS_DECIDED;
+            this->result = 12;
+            this->state = clFlowClass::STATE_VS_DECIDED;
             for (int i = 0; i < 3; i++) {
-                if (self->sprites[i] && i == self->selection) Sprite_SetupAnim(self->sprites[i], selected.values[i], 1, 0);
+                if (this->sprites[i] && i == this->selection) Sprite_SetupAnim(this->sprites[i], selected.values[i], 1, 0);
             }
         }
         /* Releases 0x18 and 0x1C as sprite handles, although Update keeps
          * flags there: this tick is from another version of the flow. */
-        if (self->selectedSpecial) SpriteHandle_Destroy(self->selectedSpecial);
-        if (self->indicatorStarted) SpriteHandle_Destroy(self->indicatorStarted);
-        if (self->extra) Sprite_SetupAnim(self->extra, 0x45, 1, 0);
-        Sprite_Destroy(self->indicator, 1);
-        self->indicator = 0;
-        self->selectedSpecial = 0;
-        self->indicatorStarted = 0;
-        self->timeLeft = (-1.0f);
+        if (this->selectedSpecial) SpriteHandle_Destroy(this->selectedSpecial);
+        if (this->indicatorStarted) SpriteHandle_Destroy(this->indicatorStarted);
+        if (this->extra) Sprite_SetupAnim(this->extra, 0x45, 1, 0);
+        Sprite_Destroy(this->indicator, 1);
+        this->indicator = 0;
+        this->selectedSpecial = 0;
+        this->indicatorStarted = 0;
+        this->timeLeft = (-1.0f);
         g_flowHintFade = -1;
         PlayDecideSE();
     }
-    FlowTimer_Set(self->timeLeft);
-    return self->result;
+    FlowTimer_Set(this->timeLeft);
+    return this->result;
 }
 }

@@ -93,7 +93,7 @@ extern clTimerDisp *g_flowCardFader;
 unsigned char ItemUnlock_Contains(int);
 int ItemUnlock_FindColumn(int);
 int PlayerData_ResolveUnlockedIdByIndex(PlayerData *, int);
-void SpriteAnimParamBlock_Reload(void *, int);
+
 void SpriteAnimParamBlock_SetAnimParamCached(void *, int, int);
 void SpriteGroup_CreateOrInit(void *, const void *, int, float, float);
 void PreloadResource(int);
@@ -187,7 +187,7 @@ static inline void SelectChoice(RefillChoice *choice, int slot, const int *resou
     PlayerData *playerData = &g_playerData;
     choice->selected = 1;
     choice->timer = 0;
-    SpriteAnimParamBlock_Reload(choice->groups[1], slot + 0x4e);
+    choice->groups[1]->Reload(slot + 0x4e);
     int resource = (short)Item_GetIconSprite(PlayerData_ResolveUnlockedIdByIndex(playerData,
         GridItem(g_itemGridIds, choice->column, choice->row)), 0);
     SpriteAnimParamBlock_SetAnimParamCached(choice->groups[1], resources[slot], resource);
@@ -396,8 +396,6 @@ extern void TextRenderer_Draw(void *ctx, void *item, int mode);
 
 
 
-
-
 extern void clTimerDisp_Draw(clTimerDisp *wnd);
 extern void clTimerDisp_dtor(clTimerDisp *wnd, int flag);
 extern void SpriteHandle_ResetAll(void);
@@ -503,7 +501,7 @@ void RefillChoice::Update() {
     if (selected) {
         if (++timer == 15) {
             horizontal = 1;
-            SpriteAnimParamBlock_Reload(groups[1], 0x51);
+            groups[1]->Reload(0x51);
             SpriteAnim_SetFlag(groups[1]->sprite, 1);
             SpriteAnimParamBlock_SetAnimParamCached(groups[1], 0x17e4, count + 0x17e4);
             resource = 0x13b9;
@@ -563,8 +561,8 @@ void RefillChoice::Update() {
         }
     }
     if (groups[0] && (horizontal != 0 || vertical != 0)) {
-        if (row > 2) SpriteAnimParamBlock_Reload(groups[0], 0x1a4);
-        else SpriteAnimParamBlock_Reload(groups[0], 0x1a3);
+        if (row > 2) groups[0]->Reload(0x1a4);
+        else groups[0]->Reload(0x1a3);
         phase = 0;
         groups[0]->sprite->alpha = 0.0f;
         text[0]->color = 0xffffff00;
@@ -694,8 +692,8 @@ extern "C" void ItemGrid_Update(ItemGridState *self) {
             if (self->selected > 1) self->selected = 1;
             if (previous != self->selected) UiSE_SelectChange();
             int other = (~self->selected) & 1;
-            SpriteAnimParamBlock_Reload(self->groups[self->selected + 1], 0x1a8);
-            SpriteAnimParamBlock_Reload(self->groups[other + 1], 0x1a7);
+            self->groups[self->selected + 1]->Reload(0x1a8);
+            self->groups[other + 1]->Reload(0x1a7);
             PresentationScale(self->groups[self->selected + 1]->sprite, 1.0f);
             PresentationScale(self->groups[other + 1]->sprite, 0.8f);
             PresentationParams(self);
@@ -717,7 +715,7 @@ extern "C" void ItemGrid_Update(ItemGridState *self) {
         }
         if (input->held == 1 || self->automatic == 1) {
             UiSE_Decide2();
-            SpriteAnimParamBlock_Reload(self->groups[self->selected + 1], 0x59);
+            self->groups[self->selected + 1]->Reload(0x59);
             if (self->selected == 1) PresentationParams(self);
             self->timer = 0;
             self->phase = 3;
@@ -733,7 +731,7 @@ extern "C" void ItemGrid_Update(ItemGridState *self) {
             SetTextAlpha(self, alpha);
         }
         if (self->timer == 15) {
-            SpriteAnimParamBlock_Reload(self->groups[0], 0x48);
+            self->groups[0]->Reload(0x48);
             PresentationParams(self);
             SpriteHandle_SetActiveFlag(self->handle, 0);
         }
