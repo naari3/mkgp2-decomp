@@ -11016,14 +11016,15 @@
   },
   "src/game/SuikaBallObj.cpp": {
     "__nw__FUl": "Alloc",
+    "__ct__12SuikaBallObjFPCc": "SuikaBallObj_Init",
     "@7": "@etb_8000BE88",
     "@8": "@eti_8002486C",
     "@170": "@etb_8000BE90",
     "@171": "@eti_80024878",
     "@183": "@etb_8000BE98",
     "@184": "@eti_80024884",
-    "@209": "@etb_8000BEA0",
-    "@210": "@eti_80024890"
+    "@210": "@etb_8000BEA0",
+    "@211": "@eti_80024890"
   },
   "src/game/SoundMgr_SE.c": {
     "@12": "@etb_8000B4CC",

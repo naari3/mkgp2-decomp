@@ -182,8 +182,8 @@ void *SuikaBallObj_Dtor(void **self, short flag)
 }
 
 } /* extern "C" */
-/* SuikaBallObj_Init (0x80124984): loads the suika ball model and sizes it
- * from its bounding box. The bounds are copied as words like the target. */
+/* The constructor (0x80124984, linked as SuikaBallObj_Init) loads the suika
+ * ball model and sizes it from its bounding box. The bounds are copied as words like the target. */
 #include "game/types/size_t.h"
 void *operator new(size_t size);
 #include "game/types/Vec3.h"
@@ -202,41 +202,40 @@ extern const Vec3 g_suikaBallZeroMin;
 extern const Vec3 g_suikaBallZeroMax;
 }
 
-extern "C" SuikaBallObj *SuikaBallObj_Init(SuikaBallObj *self, void *res)
+SuikaBallObj::SuikaBallObj(const char *file)
 {
     Vec3 min;
     Vec3 max;
 
-    self->obj = 0;
-    self->pos.x = 0.0f;
-    self->pos.y = 0.0f;
-    self->pos.z = 0.0f;
-    self->f44[0] = 0.0f;
-    self->f44[1] = 0.0f;
-    self->f44[2] = 0.0f;
-    self->f44[4] = 0.0f;
-    self->f44[5] = 0.0f;
-    self->f44[6] = 0.0f;
-    self->scale = 5.0f;
-    self->f44[3] = 0.0f;
-    self->hit = 0;
-    self->goal = 0;
-    self->params[0] = 0.3f;
-    self->params[1] = 0.4f;
-    self->params[2] = 0.8f;
-    self->params[3] = 0.1f;
-    self->params[4] = 0.98f;
-    self->params[5] = 0.96f;
-    clNormal3D *p = new clNormal3D((const char *)res, 0);
-    self->obj = p;
+    obj = 0;
+    pos.x = 0.0f;
+    pos.y = 0.0f;
+    pos.z = 0.0f;
+    f44[0] = 0.0f;
+    f44[1] = 0.0f;
+    f44[2] = 0.0f;
+    f44[4] = 0.0f;
+    f44[5] = 0.0f;
+    f44[6] = 0.0f;
+    scale = 5.0f;
+    f44[3] = 0.0f;
+    hit = 0;
+    goal = 0;
+    params[0] = 0.3f;
+    params[1] = 0.4f;
+    params[2] = 0.8f;
+    params[3] = 0.1f;
+    params[4] = 0.98f;
+    params[5] = 0.96f;
+    clNormal3D *p = new clNormal3D(file, 0);
+    obj = p;
     if (p != 0) {
         *(W3 *)&min = *(const W3 *)&g_suikaBallZeroMin;
         *(W3 *)&max = *(const W3 *)&g_suikaBallZeroMax;
-        if (JObjTree_GetBounds(Archive_GetRootJObj(self->obj), &min, &max)) {
-            self->scale = 0.5f * (max.x - min.x);
+        if (JObjTree_GetBounds(Archive_GetRootJObj(obj), &min, &max)) {
+            scale = 0.5f * (max.x - min.x);
         }
-        PSMTXIdentity(self->mtx);
-        Object_BindMatrixSource(self->obj, self->mtx, 0);
+        PSMTXIdentity(mtx);
+        Object_BindMatrixSource(obj, mtx, 0);
     }
-    return self;
 }
