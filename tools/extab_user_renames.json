@@ -7616,7 +7616,7 @@
     "@4197": "sMsgPair",
     "@4202": "sMsgCounter"
   },
-  "src/game/voice/RaceVoice.c": {
+  "src/game/voice/RaceVoice.cpp": {
     "RaceVoice_EntryCrossedSegment_p11": "RaceVoice_EntryCrossedSegment",
     "RaceVoice_EntryCrossedSegment_p14": "RaceVoice_EntryCrossedSegment",
     "RaceVoice_FindEntryByPlayer_p14": "RaceVoice_FindEntryByPlayer",
