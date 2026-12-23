@@ -5110,6 +5110,26 @@ and `python3 -I tools/inltrace.py UNIT AUTOINL`:
   (clCSSceneAttract) 5 statements, estimate 21, its constructor 97
   statements. Each needs either more than 30 statements or inline callees
   worth the difference to 512.
+- Two of them solved the first way (12-23, pragmas gone, same bytes): the
+  count is taken before expansion, so a helper of ours that stands for
+  several statements of the original hides them. NamCam_DrawPrompt with the
+  two sprite requests written out member by member (`rc.flag = 1; rc.x = ..`
+  for our `rc.Show(x, y, z)`) has 31; RefillChoice_MoveCursor with the
+  occupied test written out in the loop (for our ChoiceOccupied helper) has
+  31. When a small function must stay a call, count it with
+  `tools/inltrace.py UNIT AUTOINL` and look for a helper call that the
+  original had as plain statements.
+- clCSResultChallenge_TickHud (5 statements) is the second case and is not
+  solved: it calls ChallengeResultHud_Update, 41 statements. Folded to 29
+  with inline helpers (the four colour stores, state-and-timer pairs, the
+  text loop, the input poll; the function itself stays equal) it becomes a
+  candidate, but its estimate is only 354, so it and TickHud are then both
+  expanded into Update. It would need the two Anim functions it calls (46
+  and 49 statements) to be candidates as well.
+- What can never be a candidate, whatever its size (CInline_CanInline): a
+  function with `...`, one that takes a class with a destructor by value,
+  and one that returns a class with a destructor or a value in memory other
+  than a plain struct.
 
 ## KartMovement without the size knob: three near misses (12-23)
 
@@ -5212,13 +5232,84 @@ checked against the traces of this unit:
   it, data included (CPrep_SetSourceFile in CInit.c's declaredata), not only
   by its first function. A header that defines data therefore gets its text
   section early even if its functions are generated late.
-- Reading of the target's order with these rules (not built yet):
+- Built after that reading: with clCSPartsSales's and clCSPartsExplain's
+  constructors `inline` the code and the order are unchanged (each already
+  follows its Create function), so that part is free. The
+  `#pragma auto_inline off` in front of clCSPartsSales_Create is still
+  needed: without it the three SceneCache_Acquire wrappers, LayerList_dtor
+  and the list helpers are taken into their callers (Sales and Explain
+  Update and Draw grow by 44 to 52 bytes). Making SceneCache_Acquire inline
+  does not protect the wrappers; it is expanded as well (its estimate is
+  under 512).
+- Reading of the target's order with these rules:
   clCSPartsSales's constructor is an inline function (it follows
   clCSPartsSales_Create in the tables, which is where a stored inline
   function named by Create comes out, and it would explain the
   `#pragma auto_inline off` in front of Create), and the three list
   helpers are implicit members built behind the plain function that first
   needs them.
+
+## auto_ONKARTHIT (car.cpp) order: where the difference comes from (12-23)
+
+Not solved; the two order entries stay. The unit is not deferred, and the
+natural build differs in one way: about twenty functions
+(CarObject_HandleItemEffect, the ItemEffect_* dispatchers, KartItem_Tick,
+CarObject_MainUpdate, CarObject_FrameUpdate, CarObjectManager_Dtor) come out
+late here and in place in the target, or the reverse for the small helper
+destructors (Bitset_Dtor, Quat_Dtor). The compiler source gives the
+mechanism (CInline_GenFunc): in a unit that is not deferred a function is
+still held back when CInline_CheckDependencies finds that it uses a
+compiler-written member that is not built yet, an inline template function
+not yet instantiated, or a function waiting on the action list; it is then
+generated at the next cleanup, behind the members it waited for. So each
+out-of-place function says which of its callees was implicit or a template
+in the original and is hand-written here (AIOwn<T> destructors, the list
+helpers, Bitset, Quat), or the reverse. Start there: make the helper classes
+real ones and watch which functions stop moving.
+
+## StrippedHeaderFunction stand-ins reviewed with the generation rules (12-23)
+
+The five stand-ins stay (clGame, resultscene, HudFlow, HudResultFlow,
+HudAlternate). What the rules above say about them, tested on clGame.c:
+
+- The static initializer (and a destructor thunk) takes the file of the last
+  function generated. Emitting data does not move it: neither the class
+  action's table nor a template's static member (`template <class T> T
+  *teSingleton<T>::ms_instance;` in the header is instantiated after the
+  initializer is written).
+- `template <class T> teSingleton<T>::~teSingleton() {}` out of class, not
+  inline, is instantiated after the class actions, so it is the last function
+  and the initializer follows it in the header's section with no stand-in,
+  text order equal to the target. But then `~clGame` calls it (8 bytes
+  shorter than the target, which has the base destructor expanded), and the
+  target's tables have the destructor behind the constructor that names it,
+  not last. With `inline` it behaves like the in-class body again.
+- So the target generated `~teSingleton<clGame>` early and something else
+  last, from a file whose section comes behind the template header's, and
+  that something is not in the image: a weak copy the linker dropped or an
+  unused global function. A non-inline out-of-class member of a class
+  template is one natural candidate (instantiated at the very end when used),
+  but it would be in the image. Nothing in the unit names the function, so
+  the stand-in keeps its mark.
+- resultscene.cpp has the same shape as clCSSceneAttract: the scene's
+  clTaskInterface has Draw and Update at the end of the main text and
+  IsFinished and the destructor in the header's section.
+
+## `#pragma inline_max_size` reviewed unit by unit (12-23)
+
+Each pragma was deleted alone and the object compared; `tools/inltrace.py
+UNIT 'INLCHK'` shows which expansion the limit of 512 then refuses.
+
+- Not needed, removed: clGame.c (before extract_one) and TornadoEffect.c
+  (inline_max_size and inline_max_total_size before TE_Body; `always_inline
+  on` alone is enough and is still needed).
+- Needed: clEnemyThink.cpp (UpdateTerrainColors into KartController_Update),
+  Sci2Card_BuildRetryReceiptLine.c (CardReadPlayer's operator= into
+  CardSM_Snapshot, and that into card_read_state_machine), BootDispatcher.cpp
+  (ServiceFrame into ServiceButton_Handler), KartMovement.cpp (see above).
+- The trace prints est=513 to 517 for these. That is not a near miss: the
+  count stops as soon as it passes the limit, so the figure only says "more
+  than 512". Do not spend time shaving a few nodes off such a function.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 

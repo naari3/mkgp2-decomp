@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-void ShadowBillboard_SetField0xA4(void *shadowBillboard, float value);
+void ShadowBillboard_SetHeightOffset(void *shadowBillboard, float value);
 
 #ifdef __cplusplus
 }

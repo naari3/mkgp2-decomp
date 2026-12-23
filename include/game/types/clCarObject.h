@@ -15,7 +15,7 @@ public:
     /* 0x010 */ char pad010[0x28 - 0x10];
     /* 0x028 */ void *movement;           /* KartMovement */
     /* 0x02C */ char pad02C[0xD4 - 0x2C];
-    /* 0x0D4 */ unsigned char stepping;   /* set while a jump prediction steps the kart (clCGameDN) */
+    /* 0x0D4 */ unsigned char physicsOn;  /* CarObject_FrameUpdate runs the physics step only while set; clCGameDN's jump prediction sets it around its steps */
     /* 0x0D5 */ char pad0D5[0xFD - 0xD5];
     /* 0x0FD */ unsigned char coinSePending; /* CoinEvent_PlayResultSE clears it */
     /* 0x0FE */ unsigned char coinSeFE;

@@ -11,7 +11,7 @@ typedef struct SceneDef {
     unsigned int flags;
 } SceneDef;
 
-extern void ChallengeDemo_Create(void);
+#include "game/ChallengeDemo_Create.h"
 extern void DbgScene00_SpriteViewer_Ctor(void);
 extern void GameMode_CharacterSelect_Ctor(void);
 extern void GameMode_DispatchSceneInit(void);

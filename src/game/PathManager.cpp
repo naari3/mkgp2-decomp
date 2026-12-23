@@ -296,8 +296,8 @@ int PathManager_UpdateAll(UpdateManager *self)
     for (i = 0; i < 8; i++) {
         e = &self->entries[i];
         if (e->node < 0) continue;
-        if (e->pathVariant != e->kart->a24C) {
-            int variant = e->kart->a24C;
+        if (e->pathVariant != e->kart->lapSegment) {
+            int variant = e->kart->lapSegment;
             if (g_cupId == 4 && g_longRoundFlag == 1) {
                 if (g_reverseRoundFlag == 0) {
                     if (variant == 1) e->node = 0x2E; else e->node = 0x65;

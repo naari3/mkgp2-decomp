@@ -498,15 +498,15 @@ inline clMapEffectRB::clMapEffectRB(clNormal3D *root, int arg) {
 inline clMapEffectKP::clMapEffectKP(clNormal3D *root, int arg) {
     parts = 0;
     zone = 0;
-    x0c = 0.0f;
-    x10 = 0;
-    x14 = 0.0f;
-    x18 = 0;
-    x1c = 0;
-    x20 = 0;
-    x24 = 0.0f;
-    x28 = 0.0f;
-    x2c = 0;
+    zoneFog = 0.0f;
+    fragJoint = 0;
+    fragPhase = 0.0f;
+    zoneSe = 0;
+    skydome = 0;
+    skycloud = 0;
+    skydomeYaw = 0.0f;
+    skycloudYaw = 0.0f;
+    introSe = 0;
     parts = new PartsList();
     if (parts) {
         clMapEffectParts *a;
@@ -549,9 +549,9 @@ inline clMapEffectKP::clMapEffectKP(clNormal3D *root, int arg) {
             ((clKPBubble *)b)->splash = (clLavaSplash *)a;
         }
     }
-    x10 = ResolveJointByName(root, "KP_castle_kp_frag_joint");
-    x1c = ResolveJointByName(root, "KP_castle_kp01_skydome_joint");
-    x20 = ResolveJointByName(root, "KP_castle_kp03_skycloud_joint");
+    fragJoint = ResolveJointByName(root, "KP_castle_kp_frag_joint");
+    skydome = ResolveJointByName(root, "KP_castle_kp01_skydome_joint");
+    skycloud = ResolveJointByName(root, "KP_castle_kp03_skycloud_joint");
     zone = NewKPZone();
     {
         HSD_JObj *j;
@@ -567,7 +567,7 @@ inline clMapEffectKP::clMapEffectKP(clNormal3D *root, int arg) {
     SceneFog_SetStart(65535.0f);
     SceneFog_SetEnd(65535.0f);
     SceneFog_SetColor(0xFF, 0x7F, 0);
-    x0c = 0.0f;
+    zoneFog = 0.0f;
 }
 
 inline clMapEffectParts *PartsList::Find(unsigned int kind) {
@@ -971,10 +971,10 @@ inline clMapEffectKP::~clMapEffectKP() {
         delete zone;
     }
     SceneFog_Release();
-    if (x18) {
+    if (zoneSe) {
         SoundMgr_Stop(0x33);
     }
-    if (x2c) {
+    if (introSe) {
         SoundMgr_Stop(0x36);
     }
 }
@@ -983,74 +983,74 @@ inline void clMapEffectKP::Update() {
     if (parts) {
         parts->Update();
     }
-    if (x10) {
+    if (fragJoint) {
         float s;
         float sx;
         HSD_JObj *j;
 
-        x14 += 30.0f;
-        if (x14 >= 360.0f) {
-            x14 = 0.0f;
+        fragPhase += 30.0f;
+        if (fragPhase >= 360.0f) {
+            fragPhase = 0.0f;
         }
-        s = LUT_Sin12Bit(x14);
+        s = LUT_Sin12Bit(fragPhase);
         sx = 1.0f - 0.2f * (s < 0.0f ? -s : s);
-        HSD_JObj *p = x10;
+        HSD_JObj *p = fragJoint;
         for (j = p == 0 ? 0 : p->child; j; j = j == 0 ? 0 : j->next) {
             JObjSetScaleZ(j, s);
             JObjSetScaleX(j, sx);
         }
     }
-    if (x1c) {
-        x24 += 0.0008726644446142018f;
-        if (x24 >= 6.283184051513672f) {
-            x24 -= 6.283184051513672f;
+    if (skydome) {
+        skydomeYaw += 0.0008726644446142018f;
+        if (skydomeYaw >= 6.283184051513672f) {
+            skydomeYaw -= 6.283184051513672f;
         }
-        JObjSetRotationY(x1c, x24);
+        JObjSetRotationY(skydome, skydomeYaw);
     }
-    if (x20) {
-        x28 += 0.0005817763158120215f;
-        if (x28 >= 6.283184051513672f) {
-            x28 -= 6.283184051513672f;
+    if (skycloud) {
+        skycloudYaw += 0.0005817763158120215f;
+        if (skycloudYaw >= 6.283184051513672f) {
+            skycloudYaw -= 6.283184051513672f;
         }
-        JObjSetRotationY(x20, x28);
+        JObjSetRotationY(skycloud, skycloudYaw);
     }
     if (GetCourseScene3D()) {
         Vec3f pos;
 
         CObj_GetEyePosition(GetCourseScene3D(), &pos);
         if (zone->Contains(&pos)) {
-            x0c += 0.01666666753590107f;
+            zoneFog += 0.01666666753590107f;
         } else {
-            x0c -= 0.01666666753590107f;
+            zoneFog -= 0.01666666753590107f;
         }
-        x0c = x0c < 0.0f ? 0.0f : (x0c > 1.0f ? 1.0f : x0c);
-        if (x0c > 0.0f) {
+        zoneFog = zoneFog < 0.0f ? 0.0f : (zoneFog > 1.0f ? 1.0f : zoneFog);
+        if (zoneFog > 0.0f) {
             SceneFog_SetType(2);
         } else {
             SceneFog_SetType(0);
         }
-        SceneFog_SetStart(3000.0f - 2900.0f * x0c);
-        SceneFog_SetEnd(10000.0f - 3000.0f * x0c);
-        if (x0c > 0.0f) {
-            int vol = (int)(127.0f * x0c);
+        SceneFog_SetStart(3000.0f - 2900.0f * zoneFog);
+        SceneFog_SetEnd(10000.0f - 3000.0f * zoneFog);
+        if (zoneFog > 0.0f) {
+            int vol = (int)(127.0f * zoneFog);
 
-            if (!x18) {
-                x18 = SoundMgr_PlaySE(0x33);
+            if (!zoneSe) {
+                zoneSe = SoundMgr_PlaySE(0x33);
             }
             SoundMgr_SetVolume(0x33, vol);
-        } else if (x18) {
+        } else if (zoneSe) {
             SoundMgr_Stop(0x33);
-            x18 = 0;
+            zoneSe = 0;
         }
     }
     if (!IsRaceStarted()) {
-        if (!x2c) {
-            x2c = SoundMgr_PlaySE(0x36);
-            x2c = 1;
+        if (!introSe) {
+            introSe = SoundMgr_PlaySE(0x36);
+            introSe = 1;
         }
-    } else if (x2c == 1) {
-        x2c = SoundMgr_FadeOut(0x36, 1);
-        x2c = 0;
+    } else if (introSe == 1) {
+        introSe = SoundMgr_FadeOut(0x36, 1);
+        introSe = 0;
     }
 }
 

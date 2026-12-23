@@ -7,7 +7,7 @@
 #include "game/types/KartDriver.h"
 extern "C" {
 int Item_GetResourceId(int);
-int ItemUseStats_GetItemIdIfFlag14(ItemUseStats *);
+int ItemUseStats_GetUsedItemId(ItemUseStats *);
 int ItemUseStats_GetCountCat5_6_8(ItemUseStats *);
 int ItemUseStats_GetCountCat7_9(ItemUseStats *);
 int ItemUseStats_GetCountBanana(ItemUseStats *);

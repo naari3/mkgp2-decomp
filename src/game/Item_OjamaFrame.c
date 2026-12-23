@@ -207,11 +207,11 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
         ItemHit_Dispatch(self, 0, &self->position, sub->target);
-        if (sub->target->visible_238 != 0) {
+        if (sub->target->effectsEnabled != 0) {
             o = ItemObject_AllocFromPool(KartPair3ArmUpdate);
             EffectActor_BindKartTargetPair(o, sub->driver, sub->target);
         }
-        if (sub->target->visible_238 == 0) {
+        if (sub->target->effectsEnabled == 0) {
             self->state = 2;
             self->step = 0;
             self->mode = 0;

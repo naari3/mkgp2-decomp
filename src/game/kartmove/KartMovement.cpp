@@ -8,6 +8,7 @@
 #include "game/kartmove/rotation_private.h"
 #include "game/kartmove/collision_private.h"
 #include "game/types/SuspParam.h"
+#include "game/KartMovement.h"
 
 /* Debug messages for a kart that falls out of the course, and the two
  * suspension parameter sets. */
@@ -28,7 +29,6 @@ typedef struct SpeedPt {
 
 #include "game/types/SpeedTable.h"
 
-#include "game/types/KartMove.h"
 
 extern const float lbl_806D96D0;
 extern const float lbl_806D96D4;
@@ -36,23 +36,23 @@ extern const float lbl_806D96D8;
 extern const float lbl_806D96DC;
 extern double __fabs(double);
 
-static inline float LookupSpeed(KartMove *k) {
+static inline float LookupSpeed(KartMovement *k) {
     int i;
     float s = lbl_806D96D0;
-    for (i = 0; i < k->tables[k->table].count; i++) {
-        SpeedTable *t = &k->tables[k->table];
+    for (i = 0; i < k->speedTable[k->speedClass].count; i++) {
+        SpeedTable *t = &k->speedTable[k->speedClass];
         if ((float)__fabs(t->pts[i].key - t->maxProgress) < lbl_806D96D4) {
-            s = k->tables[k->table].pts[i].speed;
+            s = k->speedTable[k->speedClass].pts[i].speed;
             break;
         }
     }
-    if (k->limited == 1 && s >= lbl_806D96D8) {
+    if (k->clamp == 1 && s >= lbl_806D96D8) {
         s = lbl_806D96D8;
     }
     return s;
 }
 
-float KartMovement_CalcMaxSpeed(KartMove *k) {
+float KartMovement_CalcMaxSpeed(KartMovement *k) {
     return lbl_806D96DC * LookupSpeed(k);
 }
 #pragma cplusplus reset
@@ -222,28 +222,27 @@ struct Vec {
 
 #include "game/types/V3.h"
 
-#include "game/types/KartMove.h"
 
 extern "C" {
 extern double atan2(double y, double x);
 }
 
-static inline void SetV3(V3 *d, float x, float y, float z) {
+static inline void SetV3(Vec3 *d, float x, float y, float z) {
     d->x = x;
     d->y = y;
     d->z = z;
 }
 
-extern "C" void KartMovement_SetMatrix(KartMove *k, float *m) {
+extern "C" void KartMovement_SetMatrix(KartMovement *k, float *m) {
     int i;
-    k->prevPos.x = k->pos.x;
-    k->prevPos.y = k->pos.y;
-    k->prevPos.z = k->pos.z;
+    k->prevPos.x = k->posXYZ.x;
+    k->prevPos.y = k->posXYZ.y;
+    k->prevPos.z = k->posXYZ.z;
     for (i = 0; i < 16; i++) {
-        k->mtx[i] = m[i];
+        ((float *)k->orientation)[i] = m[i];
     }
-    SetV3(&k->pos, m[12], m[13], m[14]);
-    Vec dir(k->mtx[8], 0.0f, k->mtx[10]);
+    SetV3(&k->posXYZ, m[12], m[13], m[14]);
+    Vec dir(k->orientation[2][0], 0.0f, k->orientation[2][2]);
     float len = MathInline_sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
     if (len <= 0.0f) {
         dir.z = 0.0f;
@@ -264,25 +263,24 @@ extern "C" void KartMovement_SetMatrix(KartMove *k, float *m) {
 
 #include "game/types/V3.h"
 
-#include "game/types/KartMove.h"
 
 extern "C" {
 extern double atan2(double y, double x);
 }
 
 
-extern "C" void KartMovement_SetRotation(KartMove *k, float *m) {
+extern "C" void KartMovement_SetRotation(KartMovement *k, float *m) {
     int i;
-    float tx = k->mtx[12];
-    float ty = k->mtx[13];
-    float tz = k->mtx[14];
+    float tx = k->orientation[3][0];
+    float ty = k->orientation[3][1];
+    float tz = k->orientation[3][2];
     for (i = 0; i < 16; i++) {
-        k->mtx[i] = m[i];
+        ((float *)k->orientation)[i] = m[i];
     }
-    k->mtx[12] = tx;
-    k->mtx[13] = ty;
-    k->mtx[14] = tz;
-    Vec dir(k->mtx[8], 0.0f, k->mtx[10]);
+    k->orientation[3][0] = tx;
+    k->orientation[3][1] = ty;
+    k->orientation[3][2] = tz;
+    Vec dir(k->orientation[2][0], 0.0f, k->orientation[2][2]);
     float len = MathInline_sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
     if (len <= 0.0f) {
         dir.z = 0.0f;
@@ -314,11 +312,10 @@ float KartMovement_GetWheelDrop(KartMovement *o, int i) {
 /* ---- KartMovement_SetTravelProgress ---- */
 #include "game/types/SpeedTable.h"
 
-#include "game/types/KartMove.h"
 
-void KartMovement_SetTravelProgress(KartMove *k, float p) {
-    if (p > k->tables[k->table].maxProgress) {
-        p = k->tables[k->table].maxProgress;
+void KartMovement_SetTravelProgress(KartMovement *k, float p) {
+    if (p > k->speedTable[k->speedClass].maxProgress) {
+        p = k->speedTable[k->speedClass].maxProgress;
     }
     k->progress = p;
 }

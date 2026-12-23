@@ -51,7 +51,7 @@ extern void ZoneTable_Create(void);
 extern void *CourseData_GetDefaultPathKey(void *);
 }
 
-extern Scene *g_drawManager;
+#include "game/types/clDrawManager.h"
 
 /* The built-in light GetCourseDataPtr() returns and HSD_LObjLoadDesc() reads:
  * an HSD_WObjDesc for its position and an HSD_LightDesc (layouts as in
@@ -142,9 +142,7 @@ clGameMain::~clGameMain() {
     g_objCollChecker = 0;
     ZoneTable_Destroy();
     Backup_PublishShadowCopy_Inline();
-    if (g_drawManager != 0) {
-        g_drawManager->Destroy(1);
-    }
+    delete g_drawManager;
     g_drawManager = 0;
     HSD_FObjForceLinearInterp(0);
     PlayerData_UsePlay(&g_playerData);

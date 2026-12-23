@@ -603,13 +603,12 @@ void TornadoEffect_SetSecondaryVisualState(TornadoEffect *e, int v, unsigned cha
  *   natural: TE_MtxMul(rp, &a, t2).
  * - The kart position is read into a z/y/x struct through a pointer local, so
  *   the three floats stay on the stack at 0x10/0xC/0x8. natural: a Vec3 copy.
- * The raised inline limits are not put back: with -inline deferred the body is
- * inlined when the file has been read to its end, and limits popped behind
- * this function leave TE_Body out of line.
+ * always_inline is not put back: with -inline deferred the body is inlined
+ * when the file has been read to its end, and a setting popped behind this
+ * function leaves TE_Body out of line. Raised size limits are not needed with
+ * it (12-23: both removed, object unchanged).
  * GC/2.6 gives the const effect parameter its own alias set, allowing the
  * three scale loads to run between the identity stores. */
-#pragma inline_max_size(100000)
-#pragma inline_max_total_size(100000)
 #pragma always_inline on
 static inline void TE_Body(const TornadoEffect *e, const TEMtx *src, TEMtx *out)
 {

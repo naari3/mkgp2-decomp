@@ -488,7 +488,6 @@ static inline void *DrawMan_Get(void)
     return man;
 }
 typedef struct RibbonTexIds { int id[4]; } RibbonTexIds;
-extern int FaceEffect_GetNameRes(int slot, int character, int alt);
 /* callees */
 extern void Matrix4_PreMultiplyRotZ(float angle, float *dst, float *src);
 /* data */

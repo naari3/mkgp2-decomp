@@ -27,7 +27,7 @@ void CoinEvent_PlayResultSE(void *car, int pos);
 float KartItem_GetCurrentSpeedWithBonus(void *car);
 void KartItem_OnFallOffOrDeath(void *car);
 void KartItem_RenderPipelinedWithEffects(void *car, int flag);
-void KartItem_SetCarObjectField1c8Float(void *kart, float v);
+void KartItem_SetYaw(void *kart, float v);
 void KartItem_TryArmBoostOnLanding(void *kart, int arg);
 void KartItem_UpdateShadowBillboardAndViewport(void *, void *, int);
 void KartMovement_SetSpeedScale(void *car, float scale);

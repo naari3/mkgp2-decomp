@@ -175,9 +175,9 @@ extern "C" int KartPreview_Update(KartPreview *s, float target)
         Object_DriveAnimAndSkin(s->hand, s->frame, 0.0f, s->parts[action]);
         ObjectTree_BlendOrCopy_Timed(s->body, Archive_GetRootJObj(s->hand), Archive_GetRootJObj(s->body), 0.0f, 0);
         if (s->animNext == 0x2a) {
-            end = ((CharacterData *)GetCharacterDataEntry(s->characterId))->anim1C;
+            end = ((CharacterData *)GetCharacterDataEntry(s->characterId))->winAnimEnd;
         } else {
-            end = ((CharacterData *)GetCharacterDataEntry(s->characterId))->anim24;
+            end = ((CharacterData *)GetCharacterDataEntry(s->characterId))->placedAnimEnd;
         }
         if ((s->frame += s->speed) >= end) {
             s->frame = 0.0f;

@@ -82,12 +82,12 @@ WeatherSystem *WeatherSystem_Init(WeatherSystem *w, unsigned char kind) {
     if (w->bgm == 0) w->bgm = kBgmIdList_DefaultFallback;
     w->mode = 0;
     w->phase = 0;
-    w->flag10 = 0;
-    w->fade14 = 0.0f;
-    w->flag18 = 0;
-    w->fade1c = 0.0f;
+    w->loopA8On = 0;
+    w->loopA8Fade = 0.0f;
+    w->loopCAOn = 0;
+    w->loopCAFade = 0.0f;
     w->level = 0;
-    w->fade24 = 0.0f;
+    w->loopBFFade = 0.0f;
     w->duck = 1.0f;
     w->muted = 0;
     w->player = -1;
@@ -336,12 +336,12 @@ void WeatherSystem_Command(WeatherSystem *c, unsigned int cmd, int arg) {
         }
         break;
     case 6:
-        if (arg != 0) c->flag10 = 1;
-        else c->flag10 = 0;
+        if (arg != 0) c->loopA8On = 1;
+        else c->loopA8On = 0;
         break;
     case 7:
-        if (arg != 0) c->flag18 = 1;
-        else c->flag18 = 0;
+        if (arg != 0) c->loopCAOn = 1;
+        else c->loopCAOn = 0;
         break;
     case 8:
         if (arg != 0) {
@@ -426,41 +426,41 @@ void WeatherSystem_Update(WeatherSystem *w) {
                     if (k) PSMTXCopy(KartDriver_GetKartRootMtx(k), &w->matrix[i][0][0]);
                 }
             }
-            if (w->flag10) {
-                w->fade14 += 0.02f;
-                if (w->fade14 > 1.0f) w->fade14=1.0f;
+            if (w->loopA8On) {
+                w->loopA8Fade += 0.02f;
+                if (w->loopA8Fade > 1.0f) w->loopA8Fade=1.0f;
                 if (!(unsigned char)SoundMgr_IsActive(0xa8)) SoundMgr_PlaySE(0xa8);
-                SoundMgr_SetVolume(0xa8,(int)(127.0f*w->fade14));
+                SoundMgr_SetVolume(0xa8,(int)(127.0f*w->loopA8Fade));
             } else {
-                w->fade14 -= 0.02f;
-                if (w->fade14 < 0.0f) w->fade14=0.0f;
+                w->loopA8Fade -= 0.02f;
+                if (w->loopA8Fade < 0.0f) w->loopA8Fade=0.0f;
                 if ((unsigned char)SoundMgr_IsActive(0xa8)) {
-                    SoundMgr_SetVolume(0xa8,(int)(127.0f*w->fade14));
-                    if (0.0f == w->fade14) SoundMgr_Stop(0xa8);
+                    SoundMgr_SetVolume(0xa8,(int)(127.0f*w->loopA8Fade));
+                    if (0.0f == w->loopA8Fade) SoundMgr_Stop(0xa8);
                 }
             }
-            if (w->flag18) {
-                w->fade1c += 0.02f;
-                if (w->fade1c > 1.0f) w->fade1c=1.0f;
+            if (w->loopCAOn) {
+                w->loopCAFade += 0.02f;
+                if (w->loopCAFade > 1.0f) w->loopCAFade=1.0f;
                 if (!(unsigned char)SoundMgr_IsActive(0xca)) SoundMgr_PlaySE(0xca);
             } else {
-                w->fade1c -= 0.02f;
-                if (w->fade1c < 0.0f) w->fade1c=0.0f;
+                w->loopCAFade -= 0.02f;
+                if (w->loopCAFade < 0.0f) w->loopCAFade=0.0f;
                 if ((unsigned char)SoundMgr_IsActive(0xca)) SoundMgr_Stop(0xca);
             }
             if (w->level > 0) {
                 if (!(unsigned char)SoundMgr_IsActive(0xbf)) SoundMgr_PlaySE(0xbf);
-                w->fade24 += 0.02f;
-                if (w->fade24 > 1.0f) w->fade24=1.0f;
+                w->loopBFFade += 0.02f;
+                if (w->loopBFFade > 1.0f) w->loopBFFade=1.0f;
             } else {
-                w->fade24 -= 0.02f;
-                if (w->fade24 < 0.0f) {
-                    w->fade24=0.0f;
+                w->loopBFFade -= 0.02f;
+                if (w->loopBFFade < 0.0f) {
+                    w->loopBFFade=0.0f;
                     if ((unsigned char)SoundMgr_IsActive(0xbf)) SoundMgr_Stop(0xbf);
                 }
             }
-            if ((unsigned char)SoundMgr_IsActive(0xbf)) SoundMgr_SetVolume(0xbf,(int)(127.0f*w->fade24));
-            w->duck = 1.0f - Saturate_Double(w->fade24+(w->fade14+w->fade1c),0.0f,1.0f);
+            if ((unsigned char)SoundMgr_IsActive(0xbf)) SoundMgr_SetVolume(0xbf,(int)(127.0f*w->loopBFFade));
+            w->duck = 1.0f - Saturate_Double(w->loopBFFade+(w->loopA8Fade+w->loopCAFade),0.0f,1.0f);
         }
         if (old != w->duck) {
             if (clStream_IsPlaying(w->bgm[0])) clStream_setVolume(w->bgm[0],(float)w->volume*w->duck);

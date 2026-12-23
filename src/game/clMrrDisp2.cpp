@@ -77,7 +77,7 @@ clMrrItem::~clMrrItem() { delete burst; burst = 0; }
 void clMrrItem::Trigger() {
  if (this->state < 5) {
   ItemUseStats *s = this->owner->itemStats;
-  if (ItemUseStats_GetItemIdIfFlag14(s) > 0) {
+  if (ItemUseStats_GetUsedItemId(s) > 0) {
    int a = ItemUseStats_GetCountCat5_6_8(s);
    int b = ItemUseStats_GetCountCat7_9(s);
    int c = ItemUseStats_GetCountBanana(s);
@@ -275,7 +275,7 @@ float clMrrDisp2_CalcCenter(clMrrDisp2 *, int, const RivalPosition *);
 #include "game/ItemPanelDrawPrivate.h"
 static inline void DrawPanelItem(clMrrFace *self,float x,float y,float scale) {
     unsigned char visible=self->active;
-    int item=ItemUseStats_GetItemIdIfFlag15(self->render->itemStats);
+    int item=ItemUseStats_GetEquippedItemId(self->render->itemStats);
     if (item>-1) {
         if (self->item) delete self->item;
         /* The layer goes in as the context. */

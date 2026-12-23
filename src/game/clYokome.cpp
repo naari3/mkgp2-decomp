@@ -17,7 +17,6 @@ extern "C" {
 void *memset(void *dst, int c, unsigned long n);
 int sprintf(char *s, const char *format, ...);
 unsigned int OSGetTick(void);
-void OverlayText(int layer, int x, int y, const char *fmt, ...);
 #include "game/Profiler.h"
 #include "game/clRom.h"
 void *GetInputManager(void);

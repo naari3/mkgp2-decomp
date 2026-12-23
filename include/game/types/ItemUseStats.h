@@ -13,13 +13,13 @@ typedef struct ItemUseStats {
     int banana;
     int cat5_6_8;
     int cat7_9;
-    unsigned char flag14;
-    unsigned char flag15;
+    unsigned char used;
+    unsigned char equipped;
     unsigned char pad_16[2];
     int itemId;
 #ifdef __cplusplus
     /* banana is left as allocated */
-    ItemUseStats(KartDriver *p) { owner=p; shell=0; cat5_6_8=0; cat7_9=0; flag14=0; flag15=0; itemId=-1; }
+    ItemUseStats(KartDriver *p) { owner=p; shell=0; cat5_6_8=0; cat7_9=0; used=0; equipped=0; itemId=-1; }
 #endif
 } ItemUseStats;
 

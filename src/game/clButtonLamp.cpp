@@ -14,8 +14,6 @@ extern "C" {
 #include "game/StrPcbDevice.h"
 
 extern "C" const unsigned char lbl_806DA260, lbl_806DA261;
-extern "C" void StrPcb_SetStatusBits(void *, int, int);
-extern "C" void StrPcb_ClearStatusBits(void *, int);
 extern "C" void StatusOutput_Update(clButtonLamp *self) {
     unsigned int on, off;
     int frame;

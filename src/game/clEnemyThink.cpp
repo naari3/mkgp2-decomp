@@ -21,7 +21,6 @@ void operator delete(void *) throw();
 
 extern "C" {
 #include "game/Mtx4x4_TransposeTo4x3.h"
-void *GetEnemyParam();
 extern int g_roundIndex, g_cupId;
 }
 
@@ -80,7 +79,6 @@ extern "C" unsigned char PathFollower_IsItemLocked(void *follower);
 extern "C" {
 #include "game/EnemyItemTable.h"
 extern int EnemyItemTable_GetEffectKind(void *, int);
-extern int EnemyItemTable_GetDuration(void *, int);
 extern void ItemHolder_SetItem(void *, int, int);
 extern void ItemHolder_Update(void *);
 extern int ItemHolder_GetEffectCategory(void *);
@@ -414,7 +412,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     PhysicsState_SetWarped(self->run.p,0);
     void *warp=WarpDashMgr_GetInstance(0);
     int zone=WarpZone_FindContaining(warp,self->position.x,self->position.y,self->position.z);
-    if ((zone!=-1 && g_cupId==7) || zone==self->driver.p->a24C) {
+    if ((zone!=-1 && g_cupId==7) || zone==self->driver.p->lapSegment) {
         AIPosition exit;
         float angle;
         WarpZone_CalcExitPosition(warp, zone, &exit.x, &exit.y, &exit.z, &angle, self->position.x, self->position.y, self->position.z);

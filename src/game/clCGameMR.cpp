@@ -89,7 +89,7 @@ extern void __assert(const char *file, int line, const char *cond);
 extern void HudManager_DrawMasked(void *hud, unsigned int flags);
 extern void HudManager_DrawAll(void *hud);
 extern Deletable *g_screenEffect;
-extern Deletable *g_drawManager;
+#include "game/types/clDrawManager.h"
 extern const Vec3 g_suikaBallFenceEdges[4][2];
 extern void CObj_GetInterest(void *cobj, Vec3 *v);
 extern void CObj_GetEyePosition(void *cobj, Vec3 *v);
@@ -169,7 +169,7 @@ void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 void clNormal3D_SetAnimLoop(void *obj, float a, int arg, float b, float c, float d);
 void *AllocArray(unsigned long size);
 void *ResolveJointByName(void *obj, const char *name);
-void SceneRender_CmdB_8aa20(void *cam, void *jobj);
+void clShadow_AddObject(void *shadow, void *jobj);
 void Vec3_Normalize(Vec3 *src, Vec3 *dst);
 extern void *__vt__15clCGameCoinBase[];
 extern void *__vt__13clCGameMRCoin[];
@@ -530,8 +530,8 @@ struct JointSet {
  * Float literals in the joint-set loop keep 0.0f from being hoisted into f31.
  */
 inline void clCGameMR::AddBallToCamera(void *cam) {
-    if (cam != 0 && m3C->obj != 0) {
-        SceneRender_CmdB_8aa20(cam, Archive_GetRootJObj(m3C->obj));
+    if (cam != 0 && suikaBall->obj != 0) {
+        clShadow_AddObject(cam, Archive_GetRootJObj(suikaBall->obj));
     }
 }
 
@@ -610,12 +610,12 @@ clCGameMR::clCGameMR() {
     CarObject_SetPosition(car, &pos);
     {
         KartDriver *r = (KartDriver *)CarObject_GetRenderObj(car);
-        r->visible_238 = 1;
+        r->effectsEnabled = 1;
     }
     SetPlayerCarObject(car);
     lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
     scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
-    m1C = new ChallengeGoalCamera;
+    goalCamera = new ChallengeGoalCamera;
     ProcessSystemTick(0);
     Scene3D_GetCameraPos(scene, &camA, &camB);
     camA += 10.0f;
@@ -641,11 +641,11 @@ clCGameMR::clCGameMR() {
     prevPos.x = 0.0f;
     prevPos.y = 0.0f;
     prevPos.z = 0.0f;
-    if ((m3C = new SuikaBallObj("MRO_suikaball.dat")) != 0) {
-        m3C->SetPos(1950.6f, lbl_806D7300, lbl_806D7304);
+    if ((suikaBall = new SuikaBallObj("MRO_suikaball.dat")) != 0) {
+        suikaBall->SetPos(1950.6f, lbl_806D7300, lbl_806D7304);
         AddBallToCamera(g_raceCamera);
         if (courseData != 0) {
-            m3C->SetParams(courseData[0], courseData[1], courseData[2], courseData[3], courseData[4], courseData[5]);
+            suikaBall->SetParams(courseData[0], courseData[1], courseData[2], courseData[3], courseData[4], courseData[5]);
         }
     }
     sea = new clSea;
@@ -688,7 +688,7 @@ clCGameMR::~clCGameMR()
         SetActiveCamera(0, 0);
         delete self->scene;
         delete self->lakitu;
-        delete self->m1C;
+        delete self->goalCamera;
         SetPlayerCarObject(0);
         if (self->car != 0) {
             self->car->Destroy(1);
@@ -702,7 +702,7 @@ clCGameMR::~clCGameMR()
         }
         delete self->environment;
         HudManager_dtor(self->hud, 1);
-        SuikaBallObj_Dtor(self->m3C, 1);
+        SuikaBallObj_Dtor(self->suikaBall, 1);
         if (self->goalLine != 0) {
             MemoryManager_TimedFree(self->goalLine);
         }
@@ -794,7 +794,7 @@ int clCGameMR::Update()
         CarObject_ApplyInput(self->car, 0.0f, 0.0f, 0.0f, 1);
         KartMovement_SetSpeedScale(self->car, 0.5f);
         CarObject_FrameUpdate(self->car, 0);
-        ChallengeGoalCamera_Update(self->m1C, self->scene, KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car)));
+        ChallengeGoalCamera_Update(self->goalCamera, self->scene, KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car)));
     }
     Fog_UpdateFromCourseScene3D();
     LakituStart_UpdateCountdown(self->lakitu);
@@ -808,8 +808,8 @@ int clCGameMR::Update()
     self->prevPos.x = pos.x;
     self->prevPos.y = pos.y;
     self->prevPos.z = pos.z;
-    SuikaBallObj_UpdatePhysics(self->m3C, mtx, &delta, 12.0f);
-    if (self->m3C->hit) {
+    SuikaBallObj_UpdatePhysics(self->suikaBall, mtx, &delta, 12.0f);
+    if (self->suikaBall->hit) {
         KartReaction_Rear(CarObject_GetRenderObj(self->car));
         SoundMgr_PlaySE(0x5d);
         self->speedScale = 0.3f;
@@ -830,11 +830,11 @@ int clCGameMR::Update()
         mtx = KartDriver_GetKartRootMtx(CarObject_GetRenderObj(self->car));
         kx = mtx[0][3];
         kz = mtx[2][3];
-        pos.x = self->m3C->pos.x;
-        pos.y = self->m3C->pos.y;
-        pos.z = self->m3C->pos.z;
+        pos.x = self->suikaBall->pos.x;
+        pos.y = self->suikaBall->pos.y;
+        pos.z = self->suikaBall->pos.z;
         if (Gate_Side(self->goalLine, &pos) > 0.0f) {
-            self->m3C->goal = 1;
+            self->suikaBall->goal = 1;
             self->goalReached = 1;
             self->finished = 1;
             self->state = -50;
@@ -926,7 +926,7 @@ void clCGameMR::Draw()
         CourseEnvironment_RenderObjects_Timed(self->environment);
         CourseEnvironment_RenderSubsystemPass2_Timed(self->environment);
         ItemObjectManager_Render();
-        SuikaBallObj_Render(self->m3C);
+        SuikaBallObj_Render(self->suikaBall);
         self->sea->Draw();
         self->ripple->Draw();
         for (unsigned int i = 0; i < 3; i++) {

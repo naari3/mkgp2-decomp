@@ -189,7 +189,6 @@ void *GetRaceContextPtr(void);
 #include "game/RaceContext.h"
 void *GetCourseBgmEntry(void);
 void SoundDriver_GetOrCreate(void *entry);
-void CoinSystem_Init(int a, int b);
 int GetDisplayBufferIndex(void);
 int GetKartStartSlot(int displayIdx);
 void GetStartPosition(int slot, float *x, int flag, float *y);
@@ -211,7 +210,6 @@ void CourseBgm_Load(void);
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
 #include "game/clEnemyParam.h"
-int *AI_GetItemList(void *param, int mode, int cup, int round, int index);
 void PlayStats_OnRaceSceneInit_Stub(void);
 #include "game/Debug.h"
 #include "game/Tachometer.h"
@@ -271,7 +269,6 @@ void HudManager_SetLapScale(void *hud, float v);
 void HudManager_SetBestLapTime(void *hud, float v);
 void HUD_SetRacePosition(void *hud, int pos);
 void HudManager_SetCoinCount(void *hud, int v);
-void TransitionEffect_Tick(void *fx);
 void HudManager_ShowFinalLap(void *hud);
 void RaceResult_StoreLatest(int charId, int pos, float best, float total);
 int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
@@ -285,7 +282,7 @@ void HUD_FrameUpdate(void *hud);
 void clItemBoxManager_Update(void *mgr);
 #include "game/CoinSystem.h"
 
-extern void *g_drawManager;
+#include "game/types/clDrawManager.h"
 
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
@@ -294,13 +291,9 @@ void IsTimerModeEnabled(void);
 void clCamera_DebugDraw(clCamera *scene);
 void Object_RenderJObjIfWithinRange(void *obj);
 void Jyugemu_ReverseFlag_Render(void *p);
-void CourseEnvironment_RenderObjects_Timed(void *p);
-void CourseEnvironment_RenderSubsystemPass2_Timed(void *p);
-void CourseEnvironment_RenderSubsystemPass4_Timed(void *p);
 void SoundDirection_DebugDraw(void);
 void DrawEffect_TickAndCull(void);
 void clItemBoxManager_Draw(void *mgr);
-void TransitionEffect_RenderPass(void *fx, int pass);
 void HudManager_DrawMasked(void *hud, unsigned int layers);
 void HSD_StateInvalidate(int mask);
 
@@ -446,10 +439,10 @@ clGameSingle::clGameSingle()
         char *render = (char *)CarObject_GetRenderObj(g_carObjects[0]);
         *(int *)(render + 0x238) = 1;
     }
-    KartItem_SetRaceTime(CarObject_GetRenderObj(g_carObjects[0]), (unsigned char *)&g_playerData);
+    KartItem_SetPlayerName(CarObject_GetRenderObj(g_carObjects[0]), (unsigned char *)&g_playerData);
     VoiceSystem_BindKartCarObject(g_playerKartSlot, g_carObjects[0]);
     if (g_namCamFlag) {
-        KartItem_SetField358(CarObject_GetRenderObj(g_carObjects[0]), GetDisplayBufferIndex());
+        KartItem_SetRankIcon(CarObject_GetRenderObj(g_carObjects[0]), GetDisplayBufferIndex());
     }
     g_playerRenderObj = CarObject_GetRenderObj(g_carObjects[0]);
     heap = HeapStats_DumpForTag("player car", heap);
