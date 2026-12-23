@@ -331,6 +331,10 @@ used to force an order.
   csAnim/Cull_SphereInFrustum (loop escapes, natural), DVDLoad (error
   path), ClRomTable_PurgeAll's `goto found_entry` (a find-by-path inline
   returning the entry, over the local table or g_clRomTable, changes code). SuikaBallObj's goto went away (an `if` around the block).
+- **Hand-copied blocks left as they are** (12-23, lane 2): ShadowBillboard's
+  camera step computes the far distance and its fade twice (coin-jump
+  branch and the smoothed branch); an inline helper, with pointer outs or
+  returning the distance, changes code.
 - **void * tables left in lane 2's range** (12-23, after typing clGame.c's
   spawn/finish/start tables, PlayerData's BitpackEntry layouts and the
   card checker texts): clGame.c has none left (the 88-word
