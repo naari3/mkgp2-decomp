@@ -43,7 +43,7 @@ extern void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
 extern float KartCharacterParam_GetVfxBindHeightOffset(void *kart);
 extern int KartDriver_CancelItem(void *kart);
 extern void ItemHit_Dispatch(void *self, int kind, void *pos, void *kart);
-extern void SoundMgr_PlaySE_Positional(int id, Vec pos, int ch);
+#include "game/SoundMgr_SE.h"
 extern void Vec3_Copy(void *dst, Vec *src);
 extern float Vec3_HorizontalYawTo(Vec *a, Vec *b);
 extern void KartDriver_GrantItemIfBounded(void *kart, int item, unsigned char force);

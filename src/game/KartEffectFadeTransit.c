@@ -78,7 +78,7 @@ typedef struct SpeedBoost {
 
 extern void *g_screenEffect;
 extern void ShadowBillboard_BeginBoostScale(void *);
-extern void CameraEffect_Apply(void *, float, int);
+#include "game/TransitionEffect.h"
 extern void ShadowBillboard_SetField0xA4(void *, float);
 
 static inline void kart_set_level(BoostKart *kart, int level, float minTimer) {

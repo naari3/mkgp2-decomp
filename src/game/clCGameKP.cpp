@@ -36,8 +36,7 @@ extern void GXChannel_PushTransform(GXChannel *, float (*)[4]);
 extern void *GetCourseScene3D(void);
 extern HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 extern void ItemObjectManager_Render(void);
-extern void KartItem_DispatchEffectRenderByState(void *);
-extern void KartItem_FlushPendingRender_v2(void *);
+#include "game/KartItemRender.h"
 extern void Object_DriveAnimMatrix(void *);
 extern void Object_RenderJObjIfWithinRange(void *);
 extern void Object_RenderJObjTree(void *, int);
@@ -46,11 +45,9 @@ extern void Object_SetColorAlphaOnly(void *, float, int);
 extern void PSMTXConcat(float (*)[4], float (*)[4], float (*)[4]);
 extern void PSMTXRotRad(float (*)[4], char, float);
 extern void PSMTXScale(float (*)[4], float, float, float);
-extern void TransitionEffect_RenderPass(CoinVObj *, int);
+#include "game/TransitionEffect.h"
 extern void TransparentDraw_SortAndDispatch(void);
-extern void clDrawMan_Buckets_Dispatch(CoinVObj *);
-extern void clDrawMan_Buckets_Reset(CoinVObj *);
-extern void clDrawMan_EndFrame_NoOp(CoinVObj *);
+#include "game/clDrawManager.h"
 extern void KartPreview_Draw(void *);
 extern void SceneFog_Apply(void);
 extern void DebrisBurst_Draw(void *);
@@ -96,13 +93,12 @@ extern void PSMTXCopy(float (*)[4], float (*)[4]);
 extern void PSMTXTrans(float (*)[4], float, float, float);
 extern float PSVECSquareMag(Vec3 *);
 #include "game/KartItem.h"
-extern void SetCoinCount(int);
+#include "game/CoinMilage.h"
 extern void SetCourseScene3D(void *);
 extern float Sinf_LUT_Wrap(float);
 extern void SoundObj_PlaySE(void *, int);
 extern void SoundObj_PlaySE_Direct(void *, int);
 extern void SoundVolumePan_Update(void *);
-extern void TransitionEffect_Tick(CoinVObj *);
 extern void Vec3_Normalize(Vec3 *, Vec3 *);
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
@@ -158,7 +154,6 @@ extern void SceneDrawList_Reset(void);
 extern void SetPlayerCarObject(void *);
 #include "game/clRom.h"
 extern void VfxSlotMgr_Shutdown(void);
-extern void VisualEffectHolder_Dtor(void *, int);
 extern void KartPreview_dtor(void *, int);
 extern void HudManager_dtor(void *, int);
 extern void *g_raceCamera;
@@ -167,7 +162,6 @@ extern CoinVObj *g_itemBoxManager;
 struct HSD_JObj *CourseEnvironment_ResolveJointInSlot0(void *env, const char *name);
 void CourseObjectManager_Init(void);
 void DMAChannelManager_Init(void);
-void DrawManager_GetOrCreate(void);
 const char **GetKartModelNameEntry(int chara, int arg);
 void GetStartPosition(int idx, float *x, float *y, float *z);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
@@ -185,7 +179,6 @@ struct CoinStrPcb {
 };
 extern struct CoinStrPcb *StrPcb_GetInstance(void);
 extern void StrPcb_ResetCommands_Neutral(struct CoinStrPcb *, int);
-void TransitionEffect_GetOrCreate(void);
 void clNormal3D_SetFlags(void *o, unsigned int flags, int arg);
 extern int g_pcbSlotMode;
 #include "game/clMenuInput.h"

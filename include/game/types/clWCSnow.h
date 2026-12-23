@@ -6,13 +6,20 @@
 #include "game/types/Vec3f.h"
 struct clNormal3D;
 struct ZoneVolume;
-struct ViewParticle;
+
+/* One snowflake, swaying as it falls. */
+struct SnowParticle {
+    unsigned char active;
+    unsigned char pad[3];
+    float x, y, depth, alpha;
+    float speed, amplitude, angle, angularSpeed;
+};
 
 /* Falling snow (objview/clWCSnow.cpp). */
 struct clWCSnow : clMapEffectParts {
     clNormal3D *model;
     ZoneVolume *table;
-    ViewParticle *particles;
+    SnowParticle *particles;
     int delay;
     unsigned char reset, enabled;
     unsigned char pad16[2];

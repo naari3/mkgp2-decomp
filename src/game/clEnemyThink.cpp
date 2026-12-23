@@ -172,11 +172,8 @@ extern float PhysicsState_GetYaw(void *ctx);
 extern unsigned int ItemHolder_HasItem(void *holder);
 extern int PhysicsState_GetCollidedObject(void *phys);
 extern void EnemyRun_PickRunChance(void *phys);
-extern void KartItem_DispatchEffectRenderByState(void *item);
+#include "game/KartItemRender.h"
 extern void KartDriver_RenderTimed(void *driver, int pass, int arg);
-extern void KartItem_FlushPendingRender_v2(void *item);
-extern void KartItem_FlushRenderIfReady(void *item);
-extern void KartItem_FlushPendingRender(void *item);
 extern void TornadoEffect_SubmitRender(void *item);
 
 }
@@ -257,7 +254,7 @@ extern void *g_pathSystem;
 void GetStartPosition(int, float *, float *, float *);
 void DebugPrintf(const char *, ...);
 void KartItem_SetField2ac(KartDriver *, int);
-KartTuningEntry *GetKartTuningEntry(void *, int, int, int);
+#include "game/clEnemyParam.h"
 int IsTimerModeEnabled();
 }
 extern "C" {

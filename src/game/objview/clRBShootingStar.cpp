@@ -1,4 +1,9 @@
-#include "game/objview/emitter_private.h"
+#include "game/objview/part_render_private.h"
+extern "C" {
+void Object_SetField8_AndDirty(clNormal3D *, float);
+void Object_SetAnimBinding(clNormal3D *, Mtx, int);
+void Object_DriveAnimMatrix(clNormal3D *);
+}
 #include "game/types/clMapEffectParts.h"
 
 #include "game/types/clRBShootingStar.h"
@@ -23,28 +28,28 @@ const Vec3f kShootingStarPoints[12] = {
     { -650.0f, -724.0f, 0.0f }
 };
 
-static inline ViewJoint *child(ViewJoint *p) { if (p == 0) return 0; return p->child; }
-static inline ViewJoint *next(ViewJoint *p) { if (p == 0) return 0; return p->next; }
+static inline HSD_JObj *child(HSD_JObj *p) { if (p == 0) return 0; return p->child; }
+static inline HSD_JObj *next(HSD_JObj *p) { if (p == 0) return 0; return p->next; }
 clRBShootingStar::clRBShootingStar(clNormal3D *root) {
     DebugPrintf(" CreateMapEffect : clRBShootingStar\n");
     model = 0; billboard = 0; count = 0; matrices = 0; particles = 0;
     delay = 0; randomIndex = 0; variationIndex = 0;
-    ViewJoint *joint = (ViewJoint *)ResolveJointByName(root, "RB_road_rb_star_joint");
+    HSD_JObj *joint = (HSD_JObj *)ResolveJointByName(root, "RB_road_rb_star_joint");
     count = 0;
-    ViewJoint *j;
+    HSD_JObj *j;
     for (j = child(joint); j; j = next(j)) count++;
     if (count == 0) return;
     model = new clNormal3D(g_shootingStarModelName, 0);
     clNormal3D_SetScale(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     billboard = new clNormal3D(g_starDustModelName, 1);
-    matrices = (ViewMatrixParticle *)AllocArray(count * sizeof(ViewMatrixParticle));
+    matrices = (ShootingStar *)AllocArray(count * sizeof(ShootingStar));
     int i;
     for (i = 0, j = child(joint); i < count && j; i++, j = next(j)) {
         matrices[i].age = (-1.0f);
         matrices[i].joint = j;
     }
     for (i = 0; i < count; i++) matrices[i].age = (-1.0f);
-    particles = (ViewBillboardParticle *)AllocArray(60 * sizeof(ViewBillboardParticle));
+    particles = (StarSparkle *)AllocArray(60 * sizeof(StarSparkle));
     for (i = 0; i < 60; i++) particles[i].age = (-1.0f);
 }
 
@@ -59,13 +64,13 @@ clRBShootingStar::~clRBShootingStar() {
 extern "C" {
 extern float g_randTable64[], g_randTable48[];
 extern const Vec3f kShootingStarPoints[12];
-void HSD_JObjSetupMatrixSub(ViewJoint *);
+void HSD_JObjSetupMatrixSub(HSD_JObj *);
 }
 static inline float variation(clRBShootingStar *o) {
     if (o->variationIndex >= 48) o->variationIndex = 0;
     return g_randTable48[o->variationIndex++];
 }
-static inline void setup(ViewJoint *j) {
+static inline void setup(HSD_JObj *j) {
     if (!j) __assert("jobj.h", 0x47c, "jobj");
     if (j) {
         if (!j) __assert("jobj.h", 0x25d, "jobj");
@@ -74,13 +79,13 @@ static inline void setup(ViewJoint *j) {
         if (dirty) HSD_JObjSetupMatrixSub(j);
     }
 }
-static inline void freeParticle(clRBShootingStar *o, ViewBillboardParticle *&out) {
+static inline void freeParticle(clRBShootingStar *o, StarSparkle *&out) {
     for (int i = 0; i < 60; i++) {
         if (o->particles[i].age < 0.0f) { out = &o->particles[i]; return; }
     }
     out = 0;
 }
-static inline void updateParticle(ViewBillboardParticle *q) {
+static inline void updateParticle(StarSparkle *q) {
     if (q->age < 0.0f) return;
     q->scale += q->speed;
     if (q->age < 10.0f) q->alpha = q->maxAlpha * (q->age / 10.0f);
@@ -88,23 +93,23 @@ static inline void updateParticle(ViewBillboardParticle *q) {
     if ((q->age += 1.0f) > 40.0f) q->age = -1.0f;
 }
 static inline void initializeMatrix(clRBShootingStar *o, void *scene, int index) {
-    ViewJoint *joint;
+    HSD_JObj *joint;
     o->matrices[index].age = 0.0f;
     joint = o->matrices[index].joint;
     setup(joint);
     PSMTXScale(o->matrices[index].matrix, 1.0f + variation(o), 1.0f, 1.0f);
     PSMTXConcat(o->matrices[index].matrix, *CObj_GetProjMatrix_Cached(scene), o->matrices[index].matrix);
-    o->matrices[index].matrix[0][3] = joint->matrix[0][3];
-    o->matrices[index].matrix[1][3] = joint->matrix[1][3];
-    o->matrices[index].matrix[2][3] = joint->matrix[2][3];
+    o->matrices[index].matrix[0][3] = joint->mtx[0][3];
+    o->matrices[index].matrix[1][3] = joint->mtx[1][3];
+    o->matrices[index].matrix[2][3] = joint->mtx[2][3];
     o->delay = (int)(30.0f + 30.0f * variation(o));
 }
 static inline void updateMatrices(clRBShootingStar *o, int &i, unsigned int &matrixOffset) {
     unsigned int point;
-    ViewMatrixParticle *p;
-    ViewBillboardParticle *q;
-    for (i = 0, matrixOffset = 0; i < o->count; matrixOffset += sizeof(ViewMatrixParticle), i++) {
-        p = (ViewMatrixParticle *)((char *)o->matrices + matrixOffset);
+    ShootingStar *p;
+    StarSparkle *q;
+    for (i = 0, matrixOffset = 0; i < o->count; matrixOffset += sizeof(ShootingStar), i++) {
+        p = (ShootingStar *)((char *)o->matrices + matrixOffset);
         if (p->age < 0.0f) continue;
         if ((p->age += 1.0f) >= 89.0f) { p->age = -1.0f; continue; }
         if (p->age >= 20.0f) {
@@ -125,10 +130,10 @@ static inline void updateMatrices(clRBShootingStar *o, int &i, unsigned int &mat
 }
 static inline void updateBillboards(clRBShootingStar *o) {
     int k;
-    ViewBillboardParticle *q;
+    StarSparkle *q;
     unsigned int particleOffset;
-    for (k = 0, particleOffset = 0; k < 60; particleOffset += sizeof(ViewBillboardParticle), k++) {
-        q = (ViewBillboardParticle *)((char *)o->particles + particleOffset);
+    for (k = 0, particleOffset = 0; k < 60; particleOffset += sizeof(StarSparkle), k++) {
+        q = (StarSparkle *)((char *)o->particles + particleOffset);
         updateParticle(q);
     }
 }
@@ -156,8 +161,8 @@ void clRBShootingStar::Update() {
 void clRBShootingStar::Draw() {
     clRBShootingStar *o = this;
     int i;
-    ViewMatrixParticle *p;
-    ViewBillboardParticle *q;
+    ShootingStar *p;
+    StarSparkle *q;
     Mtx *view;
     Vec3f pos;
     if (o->count == 0) return;

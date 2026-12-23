@@ -5632,3 +5632,26 @@ main this way (fixed by 9498af9a3).
   on` (precedent: per-unit `-str reuse,readonly` in configure.py). Still
   open: 1.0 (DrawError's Show z) must come before 640/480/320/240; a local,
   `-inline deferred` and plain literals all give source order.
+
+## Folding per-file item and effect views into ItemObject / DrawEffect (lane 2, 12-23)
+
+Many item units declared their own partial ItemObject (FlightItem,
+GabyouTickView, TaruItem, the old objview `Item`/`State`) and DrawEffect
+copies with guessed names. Method that kept every step byte-identical:
+
+- Map each view member to the real member by offset and size (sprite slot
+  bytes 0x14..0x77 are `sprite.*`; a `char[0x14]` at 0x14 is `&sprite`; the
+  vector at 0x30 is the slot's colour `sprite.r..b`, not a scale; members
+  at 0xEC and up are `work` / `common.*`).
+- Rename the view's members to unique temporary names, compile with
+  `-maxerrors 2000` (take the command from `ninja -t commands`), and rewrite
+  only the member at each reported column ("is not a struct/union/class
+  member" in C, "undefined identifier" in C++). Names that exist in both
+  structs (`step`, `scale`) would otherwise compile silently at the wrong
+  offset. MWCC prints long lines shifted left, so find the printed text in
+  the source line before applying the column; a macro body has to be fixed
+  by hand, and in C++ an earlier error can make a local look undefined.
+- Then turn the temporary names into member paths, drop the view, and
+  switch the file's `Vec3` to `Vec` (ItemObject and DrawEffect use Vec).
+- Signedness is visible: ItemObject::hitSource is plain `char` because the
+  item code compares it without `extsb`.

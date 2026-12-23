@@ -192,7 +192,7 @@ void EnemyItemTable_GetAux();
 void EnemyParam_GetAux();
 int AI_GetPathId(AIKart *);
 KartDriver *KartController_GetRenderObj(void *);
-KartTuningEntry *GetKartTuningEntry(void *, int, int, int);
+#include "game/clEnemyParam.h"
 void AI_SetAvoidance(AIKart *, int);
 void AI_PickRunChance(AIKart *);
 void *CarObjects_FindByEventType(int, int *);
@@ -354,7 +354,6 @@ int frame;
 } AISpeedOwner;
 extern int g_cupId, g_roundIndex, g_totalLaps;
 extern const float lbl_806DA3E0, lbl_806DA3E4;
-extern void *GetEnemyParam(void);
 extern float GetBaseSpeedMin(void *, int, int);
 extern float GetBaseSpeedMax(void *, int, int);
 extern float *EnemyParam_GetKartSpeedScales(void);
@@ -762,7 +761,6 @@ extern int g_cupId;
 extern int g_roundIndex;
 extern const float lbl_806DA3E0;
 extern const float lbl_806DA3E4;
-void *GetEnemyParam(void);
 float GetKartTuningSpeedFactor(void *param, int cup, int round, int kart);
 void KartController_SetTargetSpeed(void *kart, float a, float b);
 void KartController_TimedUpdate(void *kart);
@@ -784,7 +782,6 @@ return lbl_806DA3E0 * (lbl_806DA3E4 * TuningFactor(kart));
 extern "C"{
 unsigned char AI_HasItemBoxHit(void *);
 void AI_SetItemBoxHit(void *, int);
-int *AI_GetItemList(void *, int, int, int, int);
 int ReplayRandCursor_Advance(void *, int, int);
 }
 static inline int *ItemList(int kart) {
@@ -1285,7 +1282,6 @@ for (i = 0, record = base; i < 8; ++i, ++record) ResetSpeedBonus(record);
 /* ==== game/fn_801E9CBC.cpp (0x801e9cbc) ==== */
 #pragma use_lmw_stmw on
 extern "C"{
-void *GetEnemyParam(void);
 float GetKartTuningSpeedFactor(void *param, int cup, int round, int kart);
 void KartController_SetTargetSpeed(void *kart, float a, float b);
 void KartController_TimedUpdate(void *kart);
@@ -1297,7 +1293,6 @@ void AI_SetItemRestore(void *kart, int v);
 extern "C"{
 unsigned char AI_HasItemBoxHit(void *);
 void AI_SetItemBoxHit(void *, int);
-int *AI_GetItemList(void *, int, int, int, int);
 int ReplayRandCursor_Advance(void *, int, int);
 }
 extern "C"{
@@ -1569,7 +1564,6 @@ FindNearestKart(record, base, &pos, &p);
 #undef self
 /* ==== game/fn_801E9594.cpp (0x801e9594) ==== */
 extern "C"{
-void *GetEnemyParam(void);
 float GetKartTuningSpeedFactor(void *param, int cup, int round, int kart);
 void KartController_SetTargetSpeed(void *kart, float a, float b);
 void KartController_TimedUpdate(void *kart);

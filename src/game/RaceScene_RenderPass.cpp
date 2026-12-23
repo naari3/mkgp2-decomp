@@ -179,7 +179,7 @@ void ItemUse_ResetAllKartUseSlots(void);
 void RaceScene_ClearPlayerSlotPointers(void);
 void ProcessSystemTick(const char *msg);
 void DMAChannelManager_Init(void);
-void TransitionEffect_GetOrCreate(void);
+#include "game/TransitionEffect.h"
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
 void *CourseData_GetOrCreate(int cup, int longRound, int reverse);
@@ -210,12 +210,11 @@ void SetCourseScene3D(clCamera *scene);
 void CourseBgm_Load(void);
 void PreloadEffectResources(int set);
 void PreloadItemResources(int item);
-void *GetEnemyParam(void);
-void clEnemyParam_FillItemListIds(void *param, int mode, int cup, int round);
+#include "game/clEnemyParam.h"
 int *AI_GetItemList(void *param, int mode, int cup, int round, int index);
 void PlayStats_OnRaceSceneInit_Stub(void);
 void DebugPrintf(const char *fmt, ...);
-void Tachometer_Init(void);
+#include "game/Tachometer.h"
 void HitMessageOverlay_Init(void);
 void HUD_RegisterOverlay(RaceHud *hud, int id, int flag);
 void HudManager_SetScale(RaceHud *hud, float scale);
@@ -265,7 +264,6 @@ static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
 void HudManager_ShowTimeUp(void *hud);
-void Tachometer_RenderDigits(void);
 void HitMessageOverlay_FrameUpdate(void);
 void HUD_SetCurrentLap(void *hud, int lap);
 void HudManager_SetSpeed(void *hud, float time);
@@ -294,7 +292,7 @@ void CoinSystem_TimedUpdate(void);
 
 extern void *g_drawManager;
 
-void clDrawMan_Buckets_Reset(void *mgr);
+#include "game/clDrawManager.h"
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(clCamera *scene);
 void IsTimerModeEnabled(void);
@@ -312,8 +310,6 @@ void SoundDirection_DebugDraw(void);
 void DrawEffect_TickAndCull(void);
 void CoinRows_DrawTimed(void);
 void clItemBoxManager_Draw(void *mgr);
-void clDrawMan_EndFrame_NoOp(void *mgr);
-void clDrawMan_Buckets_Dispatch(void *mgr);
 void TransitionEffect_RenderPass(void *fx, int pass);
 void HudManager_DrawMasked(void *hud, unsigned int layers);
 void ItemShowcase_Draw(void *p);
@@ -324,7 +320,6 @@ extern Deletable *g_courseData;
 void AI_SystemDtor(void *p, int flag);
 void CollisionMgr_dtor(void *p, int flag);
 void ItemSelect_Dtor(void *p, int flag);
-void Tachometer_Destroy(void);
 void HitMessageOverlay_Destroy(void);
 void HudManager_dtor(void *p, int flag);
 void VfxSlotMgr_Shutdown(void);

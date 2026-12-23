@@ -26,7 +26,7 @@ extern float Vec3_ToYaw(void *v);
 extern float FAbs_FloatAsDouble(float x);
 extern float Vec3_HorizontalMagnitude(void *v);
 extern void Vec3_ScaleXZ(void *dst, void *src, float s);
-extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
+#include "game/SoundMgr_SE.h"
 extern double sin(double);
 extern double cos(double);
 extern float Vec3_HorizontalYawTo(void *a, void *b);
@@ -402,7 +402,7 @@ extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern float Vec3_ToPitch(void *v);
 extern int ItemCollision_Check(ItemObject *self);
-extern short ItemAlias_HitRemapLookup(int id);
+#include "game/ItemAlias.h"
 extern void ItemHit_Dispatch(void *self, int kind, void *pos, void *kart);
 #ifdef __MWERKS__
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec pos, Vec v);

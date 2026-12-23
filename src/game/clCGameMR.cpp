@@ -82,12 +82,10 @@ extern void ItemObjectManager_Render(void);
 void Object_RenderJObjEx(void *o, void *node, int mask);
 extern void Object_RenderJObjIfWithinRange(void *o);
 extern void SuikaBallObj_Render(void *o);
-extern void TransitionEffect_RenderPass(void *te, int pass);
+#include "game/TransitionEffect.h"
 extern void TransparentDraw_SortAndDispatch(void);
 extern void __assert(const char *file, int line, const char *cond);
-extern void clDrawMan_Buckets_Dispatch(void *dm);
-extern void clDrawMan_Buckets_Reset(void *dm);
-extern void clDrawMan_EndFrame_NoOp(void *dm);
+#include "game/clDrawManager.h"
 extern void HudManager_DrawMasked(void *hud, unsigned int flags);
 extern void HudManager_DrawAll(void *hud);
 extern Deletable *g_screenEffect;
@@ -114,7 +112,7 @@ extern unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, unsigned cha
 extern void NokoNokoChallenge_SaveResult(void *self, int coins, unsigned char goal);
 extern int NokoNokoChallenge_TransitionToResult(void *self);
 extern void Object_SetByte10_Return1(void *o, int v);
-extern void SetCoinCount(int n);
+#include "game/CoinMilage.h"
 extern void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, float (*mtx)[4], Vec3 *delta, float radius);
 extern void TransitionEffect_Tick(void *te);
 extern float Vec3_Dot(Vec3 *a, Vec3 *b);
@@ -155,9 +153,7 @@ void SuikaBallObj_Dtor(void *p, int flag);
 void HudManager_dtor(void *p, int flag);
 extern Deletable *g_itemBoxManager;
 extern char __vt__9clCGameMR[];
-void DrawManager_GetOrCreate(void);
 void DMAChannelManager_Init(void);
-void TransitionEffect_GetOrCreate(void);
 void SoundChannels_ClearAll(void);
 void ItemObjectManager_Init(void);
 void CourseObjectManager_Init(void);

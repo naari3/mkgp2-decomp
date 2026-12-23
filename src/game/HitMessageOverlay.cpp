@@ -61,8 +61,7 @@ extern unsigned char FaceEffect_GetSlotRes(int *outVoice, int *outLine, int *out
 #include "game/types/tween_set_order.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"
-void Tween_Set(clFloatCounter *t, int frames, float from, float to);
-float Tween_GetValue(clFloatCounter *t);
+#include "game/clFloatCntScheduler.h"
 }
 
 extern "C" int HitMessageOverlay_Init(void)

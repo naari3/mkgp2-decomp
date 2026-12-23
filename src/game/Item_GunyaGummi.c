@@ -289,7 +289,7 @@ void Item_GunyaGummi_BounceInPlace(ItemObject *self, BounceItemWork *w)
 
 extern void Item_HomingScanAndSteer(void *self, float *heading, int flag);
 extern void Item_AccelClampVelocity(void *self, float accel, float maxv);
-extern int ItemAlias_HitRemapLookup(int itemId);
+#include "game/ItemAlias.h"
 extern int Item_AdvanceProjectileSimple(float k1, float k2, void *self, float *anchor);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif

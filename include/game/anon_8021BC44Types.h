@@ -1,6 +1,8 @@
 #ifndef GAME_ANON_8021BC44_TYPES_H
 #define GAME_ANON_8021BC44_TYPES_H
 
+#include "game/bitread/TaPassword.h"
+
 #include "game/miyazakishare/DListUtil.h"
 #include "game/ChoicePanel.h"
 
@@ -232,17 +234,6 @@ void clCSPartsTARanking_Show(clCSPartsTARanking *p);
 clSceneInterface *clCSSceneGetTitle_Create(void);
 void ChoicePanel_Update(ChoicePanel *p, int dir, bool b);
 unsigned char Card_IsCardInReader(void);
-float TaPassword_GetRecord(void);
-int TaPassword_GetDir(void);
-int TaPassword_GetType(void);
-int TaPassword_GetStage(void);
-int TaPassword_GetClass(void);
-int TaPassword_GetChara(void);
-void TaPassword_GetName(unsigned short *buf);
-void TaPassword_ClearSavedText(void);
-const char *TaPassword_GetText(void);
-void TaPassword_Build(PlayerData *pd, int chara, int kart, int cc, int cup, int lng, int rev, int coins, int a, int b, int c, int d, float time);
-void TaPassword_Clear(void);
 void NameEntry_Draw(NameEntry *n);
 void NameEntry_Update(NameEntry *n);
 short Course_GetPreviewAnimId(int cup, int round, int idx);

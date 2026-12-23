@@ -24,11 +24,9 @@ void Object_SetJObjPositionVec(void *o, Vec *v);
 void Object_SetJObjPositionX(void *o, float v);
 void Object_SetJObjPositionY(void *o, float v);
 void Object_SetJObjRotationY(void *o, float r);
-void TransitionEffect_RenderPass(void *te, int pass);
+#include "game/TransitionEffect.h"
 void TransparentDraw_SortAndDispatch(void);
-void clDrawMan_Buckets_Dispatch(void *dm);
-void clDrawMan_Buckets_Reset(void *dm);
-void clDrawMan_EndFrame_NoOp(void *dm);
+#include "game/clDrawManager.h"
 void HudManager_DrawMasked(void *hud, unsigned int mask);
 void HudManager_DrawAll(void *hud);
 void HSD_StateInvalidate(int mask);
@@ -216,8 +214,7 @@ unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, bool brake);
 void NokoNokoChallenge_SaveResult(void *self, int coins, unsigned char success);
 int NokoNokoChallenge_TransitionToResult(void *self);
 int Object_SetByte10_Return1(void *o, int v);
-void SetCoinCount(int coins);
-void TransitionEffect_Tick(void *te);
+#include "game/CoinMilage.h"
 float Vec3_Dot(Vec *a, Vec *b);
 void Vec3_Subtract(Vec *a, Vec *b, Vec *out);
 void Vec3_Normalize(Vec *src, Vec *dst);
@@ -630,9 +627,7 @@ void *operator new(size_t size);
 void operator delete(void *p);
 
 extern "C" {
-void DrawManager_GetOrCreate(void);
 void DMAChannelManager_Init(void);
-void TransitionEffect_GetOrCreate(void);
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);

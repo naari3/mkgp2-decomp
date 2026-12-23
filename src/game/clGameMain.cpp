@@ -43,7 +43,7 @@ extern void *ChallengeDemo_Create(void);
 extern void RankLog_InitStartRace(GMPlayerRecord *rec);
 extern void PlayerData_RefreshDerivedStats(GMPlayerRecord *rec);
 extern void card_force_backup_now(void);
-extern void *DrawManager_GetOrCreate(void);
+#include "game/clDrawManager.h"
 extern void PlayStats_AccumulateCcClassPlay(void);
 extern void PlayStats_AccumulatePlayTime(int);
 extern void ZoneTable_Create(void);

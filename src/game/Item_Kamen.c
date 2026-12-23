@@ -236,7 +236,7 @@ extern void Vec3_Add_DestFirst(void *, void *, void *);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
 extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, float *normal, int se, int flag);
 extern int Item_AdvanceProjectileSimple(float k1, float k2, ItemObject *self, void *);
-extern int ItemAlias_HitRemapLookup(int itemId);
+#include "game/ItemAlias.h"
 extern float BuildOrientationFromYaw(float yaw);
 extern double sin(double);
 

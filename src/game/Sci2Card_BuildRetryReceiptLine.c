@@ -2,6 +2,7 @@
 #include "game/types/c_region.h"
 /* PlayerData is a C++ struct: its copies are member by member. */
 #pragma cplusplus on
+#include "game/bitread/TaPassword.h"
 #include "game/types/PlayerData.h"
 #pragma cplusplus reset
 C_REGION_BEGIN
@@ -415,10 +416,6 @@ extern int GetCoinMilage(PlayerData *);
 extern char *get_title_name_global(void *);
 extern char *Sci2Card_BuildItemGetReceiptLine(void);
 extern void Sci2Card_PopulateRankRowByMode(int *, unsigned char *, unsigned char *);
-extern void TaPassword_Clear(void);
-extern char *TaPassword_GetSavedText(void);
-extern char *TaPassword_GetText(void);
-extern void TaPassword_Build(PlayerData *, int, int, int, int, int, int, int, int, int, int, int, float);
 static inline void *Receipt_TitleTracker(void)
 {
 void *tracker = g_rankLog;

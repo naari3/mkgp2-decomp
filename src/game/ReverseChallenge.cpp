@@ -87,7 +87,7 @@ static inline void RCCameraRelease(clShadow *camera)
 /* --- extern decls --- */
 
 extern "C" {
-void clDrawMan_Buckets_Reset(void *);
+#include "game/clDrawManager.h"
 void TransparentDraw_SortAndDispatch(void);
 void CObj_DebugVizPathFlush(void *);
 void KartItem_RenderPipelinedWithEffects(void *, int);
@@ -97,10 +97,8 @@ void Subsystem36c_DispatchPass2_Timed(void *);
 void ItemObjectManager_Render(void);
 void BananaField_Render(void *);
 void DrawEffect_TickAndCull(void);
-void clDrawMan_EndFrame_NoOp(void *);
-void clDrawMan_Buckets_Dispatch(void *);
 void Subsystem36c_DispatchPass4_Timed(void *);
-void TransitionEffect_RenderPass(void *, int);
+#include "game/TransitionEffect.h"
 void HudManager_DrawMasked(void *, unsigned int);
 void HudManager_DrawAll(void *);
 void HSD_StateInvalidate(int);
@@ -168,8 +166,7 @@ extern unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, int holding)
 extern void NokoNokoChallenge_SaveResult(void *self, int coins, unsigned char won);
 extern int NokoNokoChallenge_TransitionToResult(void *self);
 extern int Object_SetByte10_Return1(void *obj, int value);
-extern void SetCoinCount(int coins);
-extern void TransitionEffect_Tick(void *fx);
+#include "game/CoinMilage.h"
 extern float Vec3_Dot(Vec3 *a, Vec3 *b);
 extern void Vec3_Subtract(void *a, void *b, void *out);
 #ifdef __MWERKS__
@@ -239,7 +236,6 @@ extern void CarObject_SetReverse(void *car, int arg);
 extern void CarObject_SetPosition(void *car, void *pos);
 extern void CourseObjectManager_Init();
 extern void DMAChannelManager_Init();
-extern void DrawManager_GetOrCreate();
 extern void *GetCourseDataPtr(void);
 extern void HUD_RegisterOverlay(void *hud, int id, int arg);
 extern int IsUraCourseFromSubMode(void);
@@ -250,7 +246,6 @@ extern void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 extern void Scene3D_SetupProjection(void *scene, float a, float b);
 extern void SoundChannels_ClearAll();
 #include "game/clItemBoxManager.h"
-extern void TransitionEffect_GetOrCreate();
 extern void Vec3_Normalize(void *src, void *dst);
 
 /* --- extern decls: sda21-referenced data --- */

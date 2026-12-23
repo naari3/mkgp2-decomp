@@ -60,10 +60,10 @@ extern "C" {
 extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 
-void DrawManager_GetOrCreate(void);
+#include "game/clDrawManager.h"
 #include "game/clRom.h"
 void DMAChannelManager_Init(void);
-void TransitionEffect_GetOrCreate(void);
+#include "game/TransitionEffect.h"
 void SoundChannels_ClearAll(void);
 void CourseObjectManager_Init(void);
 void *GetCourseDataPtr(void);
@@ -89,11 +89,7 @@ void DrawEffect_TickAndCull(void);
 void HSD_StateInvalidate(int mask);
 void NokoNoko_Render(void);
 void Object_RenderJObjIfWithinRange(void *o);
-void TransitionEffect_RenderPass(void *te, int pass);
 void TransparentDraw_SortAndDispatch(void);
-void clDrawMan_Buckets_Dispatch(void *dm);
-void clDrawMan_Buckets_Reset(void *dm);
-void clDrawMan_EndFrame_NoOp(void *dm);
 void clDrawMan_SetMaxClipZ(void *dm, float z);
 void clItemBoxManager_Draw(void *m);
 void HudManager_DrawMasked(void *hud, unsigned int mask);
@@ -256,8 +252,7 @@ void HudManager_SetSpeed(void *, float);
 void HudManager_SetSpeedPercent(void *, float);
 void HudManager_SetKartSpeed(void *, float);
 void HUD_FrameUpdate(void *);
-void TransitionEffect_Tick(void *);
-void SetCoinCount(int);
+#include "game/CoinMilage.h"
 void HudManager_ShowChallengeResult(void *, int, int, int);
 void KartMovement_ResetOnGoal(void *);
 void KartMovement_ResetOnTimeout(void *);

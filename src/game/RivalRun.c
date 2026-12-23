@@ -653,9 +653,7 @@ extern void ItemObjectManager_Render();
 extern void Object_RenderJObjIfWithinRange(void *);
 extern void TransitionEffect_RenderPass(void *, int);
 extern void TransparentDraw_SortAndDispatch();
-extern void clDrawMan_Buckets_Dispatch(void *);
-extern void clDrawMan_Buckets_Reset(void *);
-extern void clDrawMan_EndFrame_NoOp(void *);
+#include "game/clDrawManager.h"
 extern void clItemBoxManager_Draw(void *);
 extern void HudManager_DrawMasked(void *, unsigned int);
 extern void HudManager_DrawAll(void *);
@@ -736,8 +734,8 @@ extern void NokoNokoChallenge_SaveResult(void *, int, int);
 extern int NokoNokoChallenge_TransitionToResult(void *self);
 extern void PathManager_UpdateAll(void *);
 extern void RivalRun_RivalAIUpdate(RRRivalAI *self);
-extern void SetCoinCount(int);
-extern void TransitionEffect_Tick(void *);
+#include "game/CoinMilage.h"
+#include "game/TransitionEffect.h"
 #ifdef __MWERKS__
 extern void VfxSlotMgr_Update(RRVec3 a, RRVec3 b);
 #else
@@ -1649,7 +1647,6 @@ extern void *CourseData_GetDefaultPathKey_Safe(void);
 extern void CourseData_GetOrCreate(int a, int b, int c);
 extern void CourseObjectManager_Init();
 extern void DMAChannelManager_Init();
-extern void DrawManager_GetOrCreate();
 extern void *GetCourseDataPtr(void);
 extern void HUD_RegisterOverlay(void *hud, int id, int arg);
 extern void ItemObjectManager_Init();

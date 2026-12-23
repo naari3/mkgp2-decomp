@@ -431,7 +431,7 @@ void clNormal3D_SetScale(void *, float, int, float, float, float);
 int strcmp(const char *, const char *);
 void MapAnim_LoadCupGroup(void *, const char *, int, void *);
 void clNormal3D_SetFlags(void *, unsigned int, HSD_JObj *);
-void Collision_SetGlobalData(void *, int);
+#include "game/Terrain.h"
 void clPlaneHitManager_Create(void *, int);
 void Collision_RegisterSpecialFaces();
 void *clMapEffect_CreateForCup(void *, void *);

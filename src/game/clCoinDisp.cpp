@@ -2,9 +2,8 @@
 #include "game/FadeLogo.h"
 
 extern "C" {
-int Fraction_GetDigit(int value, int digit);
-void Tachometer_SetDisplaySpeedRef(float v);
-void Tachometer_SetMaxSpeedRef(float v);
+#include "game/clFloatCntScheduler.h"
+#include "game/Tachometer.h"
 }
 
 /* ---- start countdown ---- */

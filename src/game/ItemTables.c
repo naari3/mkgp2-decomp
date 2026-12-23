@@ -7,7 +7,7 @@
 /* Bounds-checked: the signed flag byte 1 of the item class (0..0x115), 0
  * otherwise. */
 
-extern signed char ItemClass_GetFlagByte1(int idx);
+#include "game/ItemAlias.h"
 
 int GetCourseSectionType(int idx) {
     if (idx < 0 || 0x115 < idx) {
@@ -69,7 +69,6 @@ unsigned char ItemUnlock_Contains(int id)
 #include "game/types/ItemDescriptor.h"
 #include "game/BootDispatcher.h"
 
-extern int ItemAlias_DestToSource(int destId, unsigned char *foundOut);
 extern unsigned int g_itemIdToIndexTable[0x148];
 extern struct ItemDescriptor g_itemDescriptors[];
 /* Two entry points to ItemRes_LookupDatPathByKey: the item resource .dat

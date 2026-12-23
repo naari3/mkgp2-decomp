@@ -38,7 +38,7 @@ RaceContextSlot* RaceContextSlot_GetIfAlive(RaceContextSlot* slots, int index)
 typedef float Mtx[3][4];
 
 #include "game/clGame.h"
-extern signed char ItemClass_GetFlagByte1(int itemId);
+#include "game/ItemAlias.h"
 extern int ItemObject_TryAcquireTarget(RaceContextSlot *self, float range, float halfAngle,
                                        int selfIndex, int otherIndex, RaceContextSlot *other);
 extern void PSMTXIdentity(Mtx *m);

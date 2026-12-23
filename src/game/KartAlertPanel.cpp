@@ -35,8 +35,7 @@ void SpriteHandle_SetCornerAlpha(int sprite, int alpha);
 void SpriteLayer_SetResource(int sprite, int id);
 void ResCtrl_Clear(ResCtrl *ctrl);
 #include "game/types/tween_set_order.h"
-void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
-float Tween_GetValue(clCounterInterface *fader);
+#include "game/clFloatCntScheduler.h"
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetTextureW(TextManager *tm, const unsigned short *text, ...);

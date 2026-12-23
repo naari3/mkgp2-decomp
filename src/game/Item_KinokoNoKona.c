@@ -16,7 +16,7 @@ extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, void *po
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
-extern short ItemAlias_HitRemapLookup(int id);
+#include "game/ItemAlias.h"
 extern void ItemHit_Dispatch(ItemObject *self, int kind, void *pos, void *kart);
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec *pos, Vec *v);
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);

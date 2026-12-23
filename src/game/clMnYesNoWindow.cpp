@@ -73,7 +73,7 @@ static inline void SpawnSpark(FlowSceneList *l, int id, int layer, float x, floa
  */
 
 extern "C" {
-float Tween_GetValue(clCounterInterface *fader);
+#include "game/clFloatCntScheduler.h"
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
 void TexMgr_SetScale(TextManager *tm, float sx, float sy);

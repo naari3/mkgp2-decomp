@@ -3760,6 +3760,7 @@ typedef struct RaceKartSlot {
 
 C_REGION_END
 #pragma cplusplus on
+#include "game/bitread/TaPassword.h"
 extern "C" {
 RaceKartSlot g_raceKartSlots[8];
 /* The unit's small zero data, 0x806D1258..0x806D12E8, in address order; the
@@ -3878,7 +3879,6 @@ extern "C" {
 void ItemTable_PopulateAliasedSlots(void);
 int CreditMgr_GetCreditCount(int);
 void *TitleTracker_GetOrCreateSingleton(void);
-void TaPassword_Clear(void);
 void PlayerData_Reset(void *, int);
 void *memset(void *, int, unsigned long);
 extern int g_ccClass, g_consecutiveWinsTier;
@@ -4044,7 +4044,6 @@ extern int g_ccClass;
 
 extern void *memset(void *, int, unsigned long);
 extern void PlayerData_Reset(void *playerData, int enabled);
-extern void TaPassword_Clear(void);
 
 static inline void ResetRankSlot(RankSlot *slot, float zero, int enabled)
 {

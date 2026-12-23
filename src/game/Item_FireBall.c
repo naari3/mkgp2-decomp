@@ -1,5 +1,5 @@
 #include "game/voice/RaceVoice.h"
-#include "game/types/Vec3.h"
+#include "game/types/DrawEffect.h"
 #include "game/types/ItemObject.h"
 #include "game/types/ThrownItemWork.h"
 #include "game/types/Vec.h"
@@ -8,52 +8,23 @@
 #include "game/MathLib.h"
 #include "game/clGame.h"
 
-typedef struct HitFlashSrc {
-    unsigned char pad00[8];
-    int kind;                    /* 0x08 */
-    unsigned char pad0c[0x9C - 0x0C];
-    int param9C;                 /* 0x9C */
-    Vec3 pos;                    /* 0xA0 */
-} HitFlashSrc;
-
-typedef struct HitFlashTarget {
-    unsigned char pad00[0x98];
-    int param98;                 /* 0x98 */
-    int param9C;                 /* 0x9C */
-} HitFlashTarget;
-
-typedef struct HitFlashEffect {
-    unsigned char pad000[0x10];
-    int variant;                 /* 0x010 */
-    unsigned char pad014[0x8C - 0x14];
-    Vec3 pos;                    /* 0x08C */
-    unsigned char pad098[0xA4 - 0x98];
-    Vec3 dir;                    /* 0x0A4 */
-    unsigned char pad0b0[0xCC - 0xB0];
-    int paramCC;                 /* 0x0CC */
-    unsigned char pad0d0[0x11C - 0xD0];
-    int param11C;                /* 0x11C */
-    unsigned char pad120[0x190 - 0x120];
-    unsigned char flag190;       /* 0x190 */
-} HitFlashEffect;
-
 #include "game/DrawEffectHitFx.h"
-extern HitFlashEffect * DrawEffect_SpawnDirect(void *);
+extern DrawEffect *DrawEffect_SpawnDirect(void *);
 
-void Item_FireBall_SpawnHitFlash(HitFlashSrc *src, HitFlashTarget *target, signed char type, float yaw)
+void Item_FireBall_SpawnHitFlash(ItemObject *src, ThrownItemWork *work, signed char type, float yaw)
 {
-    Vec3 dir;
+    Vec dir;
     int i;
 
     for (i = 0; i < 8; i++) {
-        HitFlashEffect *e = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
+        DrawEffect *e = DrawEffect_SpawnDirect(Effect_HitFlash_Update);
         if (e != 0) {
             if (src->kind == 0x5F) {
                 e->variant = 3;
             } else {
                 e->variant = 4;
             }
-            Vec3_Copy(&e->pos, &src->pos);
+            Vec3_Copy(&e->pos, &src->position);
             GetSpawnPosition(&dir, 0.0f, 0.0f,
                              1.5f * Rand_RangeFloat(0.8f, 1.2f));
             switch (type) {
@@ -74,17 +45,17 @@ void Item_FireBall_SpawnHitFlash(HitFlashSrc *src, HitFlashTarget *target, signe
                 GetSpawnPosition(&dir, 0.0f, 0.0f, 0.0f);
                 break;
             }
-            Vec3_Copy(&e->dir, &dir);
+            Vec3_Copy(&e->vel, &dir);
             if (type == 0) {
-                e->param11C = target->param98;
+                e->driver = work->driver;
             } else {
-                e->param11C = target->param9C;
+                e->driver = work->target;
             }
             if (type == 6) {
-                e->paramCC = src->param9C;
+                e->target = (unsigned char *)src->hitBy;
             }
             if (type == 3 || type == 4 || type == 5) {
-                e->flag190 = 1;
+                e->flags[0] = 1;
             }
         }
     }
@@ -105,7 +76,7 @@ static inline char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *y, void *n
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
-extern short ItemAlias_HitRemapLookup(int id);
+#include "game/ItemAlias.h"
 #ifdef __MWERKS__
 extern void Item_ComputeYawRelativeApproach(void *vel, void *target, Vec pos, Vec v);
 #else
@@ -114,7 +85,7 @@ extern void Item_ComputeYawRelativeApproach(void *, void *, Vec *, Vec *);
 static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 #endif
-extern void SoundMgr_PlaySE_Positional(int se, Vec pos, int ch);
+#include "game/SoundMgr_SE.h"
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
 #ifdef __MWERKS__
 extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec n, int se, int flag);
@@ -139,7 +110,7 @@ static void Item_FireBall_OrbitBack(ItemObject *self, ThrownItemWork *w)
         self->sprite.castShadow = 0;
         Vec3_Subtract_DestFirst(&w->anchor, &self->position, &self->hitBy->position);
         w->timers[0] = 30;
-        Item_FireBall_SpawnHitFlash((void *)self, (void *)w, 6, 0.0f);
+        Item_FireBall_SpawnHitFlash(self, w, 6, 0.0f);
         self->step++;
     case 1:
         break;
@@ -277,7 +248,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
             w->timers[3] = 0;
             Vec3_Copy(&w->anchor, &self->velocity);
             SpriteSlot_SetScale(&self->sprite, 1.0f);
-            Item_FireBall_SpawnHitFlash((void *)self, (void *)w, 0, 0.0f);
+            Item_FireBall_SpawnHitFlash(self, w, 0, 0.0f);
             w->fx = (void *)DrawEffect_SpawnDirect(Effect_Cluster16_Update);
             if (w->fx != 0) {
                 switch (self->kind) {
@@ -382,7 +353,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
                 }
                 if (w->bounces != 0) {
                     if (w->timers[2] == 0) {
-                        Item_FireBall_SpawnHitFlash((void *)self, (void *)w, 1, self->rotation.y);
+                        Item_FireBall_SpawnHitFlash(self, w, 1, self->rotation.y);
                     }
                     if (w->timers[2] == 0) {
                         w->timers[1] = 3;
@@ -410,7 +381,7 @@ void Item_FireBall_HeldThrown(ItemObject *self, ThrownItemWork *w)
                     self->position.y = 0.6f * self->scale + gy;
                     self->velocity.y = 4.0f;
                     if (w->timers[2] == 0) {
-                        Item_FireBall_SpawnHitFlash((void *)self, (void *)w, 2, 0.0f);
+                        Item_FireBall_SpawnHitFlash(self, w, 2, 0.0f);
                     }
                     if (w->timers[2] == 0) {
                         w->timers[1] = 3;
@@ -482,13 +453,13 @@ static inline void Item8010670C_Finish(ItemObject *self, ThrownItemWork *w)
 {
     switch (self->mode) {
     case 1:
-        Item_FireBall_SpawnHitFlash((void *)self, (void *)w, 3, 0.0f);
+        Item_FireBall_SpawnHitFlash(self, w, 3, 0.0f);
         break;
     case 4:
-        Item_FireBall_SpawnHitFlash((void *)self, (void *)w, 4, 0.0f);
+        Item_FireBall_SpawnHitFlash(self, w, 4, 0.0f);
         break;
     case 7:
-        Item_FireBall_SpawnHitFlash((void *)self, (void *)w, 5, self->rotation.y);
+        Item_FireBall_SpawnHitFlash(self, w, 5, self->rotation.y);
         break;
     }
     self->sprite.animated = 0;
@@ -511,7 +482,7 @@ static inline void Item8010670C_Rebound(ItemObject *self, ThrownItemWork *w)
         if (w->bounces) {
             ItemHit_Dispatch(self, 0, 0, w->target);
         }
-        Item_FireBall_SpawnHitFlash((void *)self, (void *)w, 3, 0.0f);
+        Item_FireBall_SpawnHitFlash(self, w, 3, 0.0f);
         self->sprite.animated = 0;
         self->state = 3;
         self->step = 0;
