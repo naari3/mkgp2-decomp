@@ -12,7 +12,6 @@
 #include "game/objtable/ZoneTable.h"
 #include "game/types/size_t.h"
 
-void operator delete(void *) throw();
 class clRankLog;
 
 extern "C" {

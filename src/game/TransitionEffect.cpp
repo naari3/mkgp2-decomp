@@ -47,7 +47,6 @@ double sin(double);
 #include "game/clGame.h"
 float (*CObj_GetProjMatrix_Cached(void *))[4];
 #include "game/clNormal3D.h"
-void Object_SetColorRGBA(void *, int, float, float, float, float);
 GXTexObj *BackupBuffer_InitAsTexture();
 }
 #include "game/types/TransitionTextureVertex.h"
