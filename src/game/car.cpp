@@ -1075,7 +1075,6 @@ extern "C" void __dt__11ScopedTimerFv();
 extern "C" void Vec3c_Dtor();
 extern "C" void __dt__Q23std9exceptionFv();
 extern "C" void Collide__11clCarObjectFP10KartDriver(); /* clCarObject::Collide */
-extern "C" void TryStartByCategory__14ItemStateBlockFiPv(); /* ItemStateBlock::TryStartByCategory */
 extern "C" void ApplyImpact__11clCarObjectFifff(); /* clCarObject::ApplyImpact */
 extern "C" void Tick__11clCarObjectFv(); /* clCarObject::Tick */
 extern "C" void PerFrameStep__11clCarObjectFPv(); /* clCarObject::PerFrameStep */
@@ -1084,7 +1083,6 @@ extern "C" void MainUpdate__11clCarObjectFPv(); /* clCarObject::MainUpdate */
 /* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
 #pragma section R ".extab_user"
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_OnKartHit = { 0x380A0000, 0x000001E0, 0x00030010, 0x00000000, 0x82000008, (void *)&Vec3c_Dtor };
-__declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; void *f7; unsigned int f8; void *f9; } extab_ItemEffect_TryStartByCategory = { 0x280A0000, 0x000001FC, 0x00000018, 0x000002B8, 0x00000020, 0x00000000, 0x82000014, (void *)&Vec3c_Dtor, 0x82000008, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_ApplyImpactImpulseAndRumble = { 0x108A0000, 0x00000148, 0x00180010, 0x00000000, 0x8200002C, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; void *f5; } extab_KartItem_Tick = { 0x110A0000, 0x000003C4, 0x00000010, 0x00000000, 0x82000014, (void *)&Vec3c_Dtor };
 __declspec(section ".extab_user") static const struct { unsigned int f0; unsigned int f1; unsigned int f2; unsigned int f3; unsigned int f4; unsigned int f5; unsigned int f6; void *f7; unsigned int f8; void *f9; } extab_KartItem_PerFrameStep = { 0x184A0000, 0x00000320, 0x00A30018, 0x00000878, 0x00A20020, 0x00000000, 0x82000048, (void *)&Vec3c_Dtor, 0x8200003C, (void *)&Vec3c_Dtor };
@@ -1110,9 +1108,6 @@ __declspec(section ".extabindex_user") static const struct { void *fn; unsigned 
 };
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_CarObject_FrameUpdate = {
     (void *)&CarObject_FrameUpdate, 0x00000114, (void *)&extab_CarObject_FrameUpdate
-};
-__declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_ItemEffect_TryStartByCategory = {
-    (void *)&TryStartByCategory__14ItemStateBlockFiPv, 0x00000344, (void *)&extab_ItemEffect_TryStartByCategory
 };
 /* --- asm function bodies (.text order = fn address order) --- */
 C_REGION_END
@@ -4496,24 +4491,25 @@ int ItemStateBlock::TryStart(int itemId, void *arg) { /* 0x800512E4 size:0x20  I
  * top), so the table walk is addressed off the section anchor
  * (addi r0,r31,K; add; lwz 4/8). The boss-grab branch is an inline: inlining
  * it makes MWCC give the idx<<4 offset r29 and the billboard r27. */
-#pragma exceptions off
 static inline void TryStartBossGrab(ItemStateBlock *self, void *arg, int idx) {
     void *bb2;
-    Vec3 vg;
     ItemEffect_BossGrab(self->guard.get(), self->owner->movement->orientation[0], arg, sBossGrabItems[idx].valA);
     bb2 = self->owner->camera.get();
     ShadowBillboard_SetHoldMode(bb2, 4);
     {
-        KartMovement *m3 = self->owner->movement.get();
-        float gz, gy, gx;
-        gz = m3->orientation[3][2];
-        gy = m3->orientation[3][1];
-        gx = m3->orientation[3][0];
-        vg.x = gx;
-        vg.y = gy;
-        vg.z = gz;
+        Vec3c vg;
+        {
+            KartMovement *m3 = self->owner->movement.get();
+            float gz, gy, gx;
+            gz = m3->orientation[3][2];
+            gy = m3->orientation[3][1];
+            gx = m3->orientation[3][0];
+            vg.x = gx;
+            vg.y = gy;
+            vg.z = gz;
+        }
+        ShadowBillboard_SetFixedPosition(bb2, &vg);
     }
-    ShadowBillboard_SetFixedPosition(bb2, &vg);
     if (self->owner->isPlayer != 0) {
         StrPcb_StartShake(StrPcb_GetInstance(), 0xc, 2, lbl_806D26E4);
     }
@@ -4534,7 +4530,6 @@ static inline void TryStartBossGrab(ItemStateBlock *self, void *arg, int idx) {
 }
 int ItemStateBlock::TryStartByCategory(int itemId, void *arg) { /* 0x80051304 size:0x344  ItemEffect_TryStartByCategory */
     int idx;
-    Vec3 vt; /* sp+0x14, tornado branch */
 
     idx = ItemTable_FindProjectileItem((ItemCatEntry20 *)sProjectileItems, 0x1a, itemId);
     if (idx >= 0) {
@@ -4595,6 +4590,7 @@ int ItemStateBlock::TryStartByCategory(int itemId, void *arg) { /* 0x80051304 si
         }
         bb = this->owner->camera.get();
         ShadowBillboard_SetHoldMode(bb, 2);
+        Vec3c vt;
         {
             KartMovement *m2 = this->owner->movement.get();
             float fx, fy, fz;
@@ -4640,7 +4636,6 @@ static inline float ItemEffect_sqrtf(float x) {
 /* const arg: GC/2.6 then hoists the velocity loads into the prologue. The
  * three vectors have destructors; p is declared where it is filled, so its
  * cleanup range starts there as in the target's table. */
-#pragma exceptions reset
 void ItemStateBlock::Explosion(int idx, const void *arg) { /* 0x80051648 size:0x1EC  ItemEffect_Explosion */
     const ItemObject *obj = (const ItemObject *)arg;
     Vec3c a; /* sp+0x24 */

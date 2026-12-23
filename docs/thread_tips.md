@@ -7342,8 +7342,11 @@ compiler's `@N` entry and index with the old `@etb_`/`@eti_` names
 (`tools/at_label_remap.py apply --write` first, then replace the
 `extab_X`/`extabindex_X` keys).
 
-The catch: MWCC generates a function when it reaches the start of the
-next one, with the pragmas in force at that point. A `#pragma exceptions
-off` right after the function's closing brace already applies to it; put
-it inside the next function (ItemStateBlock::Explosion, whose `off` sits
-at the top of Trap's body).
+The catch: exceptions must be on both where the function starts and where
+the next function definition starts (an inline one counts), since MWCC
+generates a function only when it reaches the next one. A `#pragma
+exceptions off` right after the closing brace already takes the table
+away. In car.cpp the whole ItemStateBlock group (TryStartByCategory,
+Explosion, Trap, Projectile) now runs with exceptions on; each local that
+the target's table destroys is a Vec3c declared where its range starts, in
+a block that ends where its range ends.
