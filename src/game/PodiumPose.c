@@ -261,54 +261,8 @@ extern const Vec3 g_podiumCamEyeAt[6] = {
 extern const int g_podiumCamPhaseFrames[5] = {40, 140, 0, 40, 10};
 }
 
-struct PoseChar {
-    int kind;
-    int mode;
-    Vec3 pos;
-    Vec3 rot;
-    clNormal3D *model;
-    HSD_JObj *head;
-    HSD_JObj *propJointB;
-    HSD_JObj *propJointA;
-    float frame;
-
-    PoseChar(int kind, int mode, const Vec3 *pos, Vec3 *rot, float *scale);
-    ~PoseChar() {
-        if (model) {
-            Object_DtorWithGXSync(model, 1);
-        }
-        if (g_podiumPropRefs > 0) {
-            if (--g_podiumPropRefs == 0) {
-                if (g_podiumPropA) {
-                    Object_DtorWithGXSync(g_podiumPropA, 1);
-                }
-                if (g_podiumPropB) {
-                    Object_DtorWithGXSync(g_podiumPropB, 1);
-                }
-                g_podiumPropA = 0;
-                g_podiumPropB = 0;
-                g_podiumPropJointA = 0;
-                g_podiumPropJointB = 0;
-            }
-        }
-    }
-    void DrawScaled();
-    void Draw();
-};
-
-#include "game/types/clCSPartsPlatform.h"
-
-void clCSPartsPlatform::Start() {
-    started = 1;
-}
-
-PoseChar::PoseChar(int kind, int mode, const Vec3 *pos, Vec3 *rot, float *scale) {
-    char nameA[32];
-    char nameB[32];
-    char nameC[32];
-    char nameD[32];
-    float s;
-
+/* The trophy and flower props are shared by every posed character. */
+static inline void PodiumProps_Acquire(void) {
     if (g_podiumPropRefs == 0) {
         g_podiumPropA = 0;
         g_podiumPropB = 0;
@@ -323,33 +277,76 @@ PoseChar::PoseChar(int kind, int mode, const Vec3 *pos, Vec3 *rot, float *scale)
             g_podiumPropJointB = Archive_GetRootJObj(g_podiumPropB);
         }
     }
-    {
-        /* fakematch (permuter): the independent position input and ordered Y
-         * store let CW reuse the same register for position Y and frame zero.
-         * natural: copy both vectors and initialize the frame to zero. */
-        float py, zero, px, rz, ry, rx, pz;
-        px = pos->x;
-        ++g_podiumPropRefs;
-        py = pos->y;
-        pz = pos->z;
-        this->kind = kind;
-        rx = rot->x;
-        this->mode = mode;
-        ry = rot->y;
-        this->pos.x = px;
-        rz = rot->z;
-        *(volatile float *)&this->pos.y = py;
-        zero = lbl_806D7A88;
-        this->pos.z = pz;
-        this->rot.x = rx;
-        this->rot.y = ry;
-        this->rot.z = rz;
-        model = 0;
-        head = 0;
-        propJointB = 0;
-        propJointA = 0;
-        frame = zero;
+    ++g_podiumPropRefs;
+}
+
+static inline void PodiumProps_Release(void) {
+    if (g_podiumPropRefs > 0) {
+        if (--g_podiumPropRefs == 0) {
+            if (g_podiumPropA) {
+                Object_DtorWithGXSync(g_podiumPropA, 1);
+            }
+            if (g_podiumPropB) {
+                Object_DtorWithGXSync(g_podiumPropB, 1);
+            }
+            g_podiumPropA = 0;
+            g_podiumPropB = 0;
+            g_podiumPropJointA = 0;
+            g_podiumPropJointB = 0;
+        }
     }
+}
+
+struct PoseChar {
+    int kind;
+    int mode;
+    Vec3 pos;
+    Vec3 rot;
+    clNormal3D *model;
+    HSD_JObj *head;
+    HSD_JObj *propJointB;
+    HSD_JObj *propJointA;
+    float frame;
+
+    PoseChar(int kind, int mode, const Vec3 *pos, const Vec3 *rot, float *scale);
+    ~PoseChar() {
+        if (model) {
+            Object_DtorWithGXSync(model, 1);
+        }
+        PodiumProps_Release();
+    }
+    void DrawScaled();
+    void Draw();
+};
+
+#include "game/types/clCSPartsPlatform.h"
+
+void clCSPartsPlatform::Start() {
+    started = 1;
+}
+
+PoseChar::PoseChar(int kind, int mode, const Vec3 *pos, const Vec3 *rot, float *scale)
+{
+    char nameA[32];
+    char nameB[32];
+    char nameC[32];
+    char nameD[32];
+    float s;
+
+    PodiumProps_Acquire();
+    this->kind = kind;
+    this->mode = mode;
+    this->pos.x = pos->x;
+    this->pos.y = pos->y;
+    this->pos.z = pos->z;
+    this->rot.x = rot->x;
+    this->rot.y = rot->y;
+    this->rot.z = rot->z;
+    model = 0;
+    head = 0;
+    propJointB = 0;
+    propJointA = 0;
+    frame = 0.0f;
     if (this->kind < 0 || this->kind >= 13) {
         return;
     }

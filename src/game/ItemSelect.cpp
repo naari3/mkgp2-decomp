@@ -154,12 +154,12 @@ static inline unsigned char IsBusy(ItemSelect *self, void *car) {
     return 0;
 }
 static inline void ClearLights(void) {
-    if (g_backupData.itemButton2000 == 1) StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
-    if (g_backupData.itemButton400 == 1) StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
+    if (g_backupData.itemButtonBlue == 1) StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
+    if (g_backupData.itemButtonRed == 1) StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
 }
 static inline void SetLights(void) {
-    if (g_backupData.itemButton2000 == 1) StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
-    if (g_backupData.itemButton400 == 1) StrPcb_SetStatusBits(StrPcb_GetInstance(), 8, 0);
+    if (g_backupData.itemButtonBlue == 1) StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
+    if (g_backupData.itemButtonRed == 1) StrPcb_SetStatusBits(StrPcb_GetInstance(), 8, 0);
 }
 static inline void GiveItem(ItemSelect *self, void *car, int item) {
     if (IsBusy(self, car) == 1) return;

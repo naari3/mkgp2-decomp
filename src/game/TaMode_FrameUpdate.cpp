@@ -538,7 +538,7 @@ int clGameTimeAttack::Update()
         if (IsRaceStarted() == 1 && tafu::g_taBoostItemsLeft > 0) {
             ::KartDriver *render = CarObject_GetRenderObj(tafu::g_carObjects[0]);
             if (KartMovement_GetCurrentItemId(render) != -1) {
-                if (!KartItem_GetByte_f4(tafu::g_carObjects[0])) {
+                if (!CarObject_IsInWarpZone(tafu::g_carObjects[0])) {
                     if (Input_IsItemButtonPressed(pad->GetPressed(0xe3ff)) && RenderObj_UseItem(render, 0, 0)) {
                         void *stats = TitleStats();
                         if (stats) RankLog_OnPlayerVictory(stats, tafu::GetDisplayBufferIndex(), 0);

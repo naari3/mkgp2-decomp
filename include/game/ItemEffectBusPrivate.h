@@ -13,7 +13,7 @@ typedef struct ItemEffectBus {
     unsigned char positionPending;
     unsigned char pad21[3];
     float timer24;
-    float timer28;         /* also: a yaw step (horn effect, attract demo, hit posture) */
+    float slipYawRate;     /* yaw turned per frame by a slip or spin (horn, attract demo, hit posture, traps); above 4 degrees the skid effect shows */
     int actionMode;
     float position[3];
     float bonkPosition[3];
@@ -30,7 +30,7 @@ typedef struct ItemEffectBus {
         snapshot = o.snapshot;
         positionPending = o.positionPending;
         timer24 = o.timer24;
-        timer28 = o.timer28;
+        slipYawRate = o.slipYawRate;
         actionMode = o.actionMode;
         position[0] = o.position[0];
         position[1] = o.position[1];

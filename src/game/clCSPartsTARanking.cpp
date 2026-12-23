@@ -7,7 +7,6 @@
 #include "game/singleton.h"
 
 /* sdata symbols referenced from asm */
-extern unsigned char lbl_806D7B0C[1];
 /*
  * 0x80144430..0x80146160: clCSPartsTARanking (the time attack ranking board)
  * and its rows, nsMenuUtil::clMenuNode / clSpriteNode. Compiled with
@@ -15,7 +14,6 @@ extern unsigned char lbl_806D7B0C[1];
  * order and the compiler emits the RTTI, vtables and base lists of all five
  * classes (0x8048EEE8..0x8048EF78, 0x806CF750..0x806CF788).
  */
-
 
 #include "game/types/nsMenuUtil.h"
 typedef nsMenuUtil::clMenuNode PanelItem;
@@ -43,46 +41,13 @@ extern "C" {
 #include "game/SpriteHandle.h"
 #include "game/SpriteGroupCreate.h"
 extern int g_reverseRoundFlag;
-extern const float lbl_806D7AE0;
-extern const float lbl_806D7AE4;
-extern unsigned int lbl_806D7AE8;
-extern unsigned int lbl_806D7AEC;
-extern const float lbl_806D7AF0;
-extern unsigned int lbl_806D7AF4;
-extern const float lbl_806D7AF8;
 extern const float kTaRankingSlideX[2][3];
-extern const float lbl_806D7B08;
 extern int g_cupId;
 extern int g_longRoundFlag;
 extern void *g_rankLog;
-extern const float lbl_806D7B10;
-extern const float lbl_806D7B14;
-extern const float lbl_806D7B18;
-extern const float lbl_806D7B1C;
-extern const float lbl_806D7B20;
-extern const float lbl_806D7B24;
-extern const float lbl_806D7B28;
-extern const float lbl_806D7B2C;
-extern const float lbl_806D7B30;
-extern const float lbl_806D7B34;
-extern const float lbl_806D7B38;
-extern const float lbl_806D7B3C;
 extern const short kTaRankingCourseAnims[][2];
 void clCSPartsTARanking_Show(RankPanel *self);
 void Tween_ctor(Pair *p);
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 }
 
@@ -90,8 +55,6 @@ void Tween_ctor(Pair *p);
 
 #include "game/types/Sprite.h"
 extern "C" {
-extern const float lbl_806D7B40;
-extern const float lbl_806D7B44;
 extern const short g_taRankingColumnNodes[];
 }
 
@@ -120,7 +83,6 @@ extern const float kTaRankingSlideX[2][3] = {
 };
 }
 
-
 static inline void DrawItem(PanelItem *p)
 {
     if (p->active) {
@@ -135,15 +97,13 @@ static inline void DrawItem(PanelItem *p)
 }
 static inline void SetEntry(PanelItem *e, float y)
 {
-    e->tracks[0].from = lbl_806D7AF0;
-    e->tracks[0].to = lbl_806D7AE4;
+    e->tracks[0].from = 1.0f;
+    e->tracks[0].to = 0.0f;
     e->tracks[0].speed = y;
-    e->tracks[0].t = lbl_806D7AE4;
-    e->tracks[0].value = lbl_806D7AF0;
+    e->tracks[0].t = 0.0f;
+    e->tracks[0].value = 1.0f;
     e->tracks[0].active = 1;
 }
-
-
 
 #define RP_F(x) (*(float *)&(x))
 static inline void PanelItem_Tick(PanelItem *p)
@@ -165,7 +125,7 @@ static inline void PanelItem_Tick(PanelItem *p)
         if (p->tracks[2].active == 1) p->sprite->scaleY = p->tracks[2].Get();
         if (p->tracks[3].active == 1) p->sprite->x = p->tracks[3].Get();
         if (p->tracks[4].active == 1) p->sprite->y = p->tracks[4].Get();
-        Sprite_AdvanceAnim(p->sprite, RP_F(lbl_806D7AF4));
+        Sprite_AdvanceAnim(p->sprite, 0.0165f);
     }
 }
 
@@ -189,7 +149,6 @@ using namespace std;
 
 /* Definitions in reverse address order: -inline deferred emits them backwards. */
 
-
 extern "C++" void nsMenuUtil::clMenuNode::Update() {}
 
 extern "C++" void nsMenuUtil::clMenuNode::Draw() {}
@@ -204,10 +163,10 @@ extern "C++" clCSPartsTARanking::clCSPartsTARanking(int, int, int) : visible(0),
         float x = xs[7];
         for (int i = 0; i < 0x16; i++) {
             xs[7 + i] = x;
-            x += lbl_806D7B40;
+            x += 9.0f;
         }
     } else {
-        xs[0x12] = lbl_806D7B44 + xs[0x11];
+        xs[0x12] = 16.0f + xs[0x11];
     }
     delete s;
 }
@@ -220,18 +179,36 @@ extern "C++" clCSPartsTARanking::clCSPartsTARanking() : visible(0), timer(0.0f),
         float x = xs[7];
         for (int i = 0; i < 0x16; i++) {
             xs[7 + i] = x;
-            x += lbl_806D7B40;
+            x += 9.0f;
         }
     } else {
-        xs[0x12] = lbl_806D7B44 + xs[0x11];
+        xs[0x12] = 16.0f + xs[0x11];
     }
     delete s;
 }
 
+/* ASSUMED: a function the linker dropped. The pool has 9 and 16 in front of
+ * 394, but both constructors load 394 (the cursor sprite) first, so a function
+ * compiled before them used 9 and 16. The constructors do not call it: with
+ * the call the loop counter and the offset swap r3/r4. Name and exact body
+ * are guesses. */
+extern "C++" void clCSPartsTARanking::AdjustColumns()
+{
+    if (isJapanese()) {
+        float x = xs[7];
+        for (int i = 0; i < 0x16; i++) {
+            xs[7 + i] = x;
+            x += 9.0f;
+        }
+    } else {
+        xs[0x12] = 16.0f + xs[0x11];
+    }
+}
+
 extern "C" void Tween_ctor(Pair *p)
 {
-    p->a = lbl_806D7AE4;
-    p->b = lbl_806D7AE4;
+    p->a = 0.0f;
+    p->b = 0.0f;
 }
 
 extern "C" void clCSPartsTARanking_Show(RankPanel *self)
@@ -248,25 +225,25 @@ extern "C" void clCSPartsTARanking_Show(RankPanel *self)
     if (self->visible == 1)
         return;
     self->visible = 1;
-    title = (const char *)lbl_806D7B0C;
+    title = "";
     PanelItem *item = 0;
     mgr = SINGLETON_INSTANCE(g_rankLog);
     rank = TaRecord_GetLastInsertedRank();
-    y = lbl_806D7B10;
+    y = 90.0f;
     for (row = 0; row < 10; row++) {
         time = TaRecord_GetTime_Current(row);
         entry = TaRecord_GetEntry_Current(row);
-        self->vec.push_back(new PanelIcon(lbl_806D7B14 + self->xs[0], y, 0x1cde + row, 7));
-        self->vec.push_back(new PanelIcon(lbl_806D7B14 + self->xs[1], y, Chara_GetIconId(entry->chara), 7));
+        self->vec.push_back(new PanelIcon(960.0f + self->xs[0], y, 0x1cde + row, 7));
+        self->vec.push_back(new PanelIcon(960.0f + self->xs[1], y, Chara_GetIconId(entry->chara), 7));
         for (int part = 0; part < 5; part++) {
             res = Glyph_GetLargeResource(entry->name[part]);
-            self->vec.push_back(new PanelIcon(lbl_806D7B14 + self->xs[2 + part], y, res, 7));
+            self->vec.push_back(new PanelIcon(960.0f + self->xs[2 + part], y, res, 7));
             PreloadResource(res);
         }
         if (mgr)
             title = get_title_name(mgr, entry->title, entry->titleCount, entry->chara, entry->titleName);
         if (!IsCardValid())
-            title = (const char *)lbl_806D7B0C;
+            title = "";
         /* title: one label per character (2-byte SJIS or 1-byte ASCII), padded with blanks */
         int pos = 0;
         int n;
@@ -284,43 +261,43 @@ extern "C" void clCSPartsTARanking_Show(RankPanel *self)
                 ch = *c;
             pos++;
             res = Glyph_GetNormalResource(ch);
-            self->vec.push_back(new PanelIcon(lbl_806D7B14 + self->xs[7 + n], y, res, 7));
+            self->vec.push_back(new PanelIcon(960.0f + self->xs[7 + n], y, res, 7));
             PreloadResource(res);
         }
         for (; n < 0x16; n++)
-            self->vec.push_back(new PanelIcon(lbl_806D7B14 + self->xs[7 + n], y, 0x1ecd, 7));
+            self->vec.push_back(new PanelIcon(960.0f + self->xs[7 + n], y, 0x1ecd, 7));
         for (int d = 0; d < 9; d++) {
             int digit = Time_GetClockDigit(d, time);
-            self->vec.push_back(new PanelIcon(lbl_806D7B14 + self->xs[0x1d + d], y, 0x1ce8 + digit, 7));
+            self->vec.push_back(new PanelIcon(960.0f + self->xs[0x1d + d], y, 0x1ce8 + digit, 7));
         }
-        y += lbl_806D7B18;
+        y += 36.0f;
     }
 
-    item = new PanelIcon(lbl_806D7B1C, lbl_806D7B20, kTaRankingCourseAnims[g_cupId - 1][g_longRoundFlag], 5);
-    item->tracks[0].Set(0.0f, 1.0f, lbl_806D7AE0);
+    item = new PanelIcon(254.0f, 32.0f, kTaRankingCourseAnims[g_cupId - 1][g_longRoundFlag], 5);
+    item->tracks[0].Set(0.0f, 1.0f, 0.06666667f);
     self->vec.push_back(item);
 
-    item = new PanelIcon(lbl_806D7B24, 36.0f * rank + 90.0f, 0x1cf4, 3, 0x23, 1);
-    item->tracks[0].Set(0.0f, 1.0f, lbl_806D7AF8);
-    item->tracks[1].Set(lbl_806D7B28, lbl_806D7B28, lbl_806D7B2C);
+    item = new PanelIcon(320.0f, 36.0f * rank + 90.0f, 0x1cf4, 3, 0x23, 1);
+    item->tracks[0].Set(0.0f, 1.0f, 0.125f);
+    item->tracks[1].Set(1.25f, 1.25f, 1.0e39f);
     self->vec.push_back(item);
 
     Sprite *sprite = new Sprite(0x74, 1, 0);
-    sprite->x = lbl_806D7B30;
-    sprite->y = lbl_806D7B34;
+    sprite->x = 286.0f;
+    sprite->y = 454.0f;
     SpriteAnim_SetFlag(sprite, 1);
     item = new PanelItem(sprite, 0x2d);
-    item->tracks[0].Set(0.0f, 1.0f, lbl_806D7B08);
+    item->tracks[0].Set(0.0f, 1.0f, 0.1f);
     self->vec.push_back(item);
 
-    item = new PanelIcon(lbl_806D7B38, lbl_806D7B3C, 0x1872, 7, 0x2d);
-    item->tracks[0].Set(0.0f, 1.0f, lbl_806D7B08);
+    item = new PanelIcon(345.0f, 450.0f, 0x1872, 7, 0x2d);
+    item->tracks[0].Set(0.0f, 1.0f, 0.1f);
     self->vec.push_back(item);
 
     self->cursor->sprite->layer = 6;
     float cursorX = Course_GetRecordCursorX(g_cupId, g_longRoundFlag);
     self->cursor->sprite->x = cursorX;
-    self->cursor->sprite->y = lbl_806D7B20;
+    self->cursor->sprite->y = 32.0f;
     SetRumbleOutput(0, 1);
 }
 
@@ -331,20 +308,20 @@ extern "C++" clCSPartsTARanking::~clCSPartsTARanking() {
 extern "C++" void clCSPartsTARanking::Start() {
     RankPanel *self = this;
     self->state = 1;
-    self->timer = lbl_806D7AE4;
+    self->timer = 0.0f;
 }
 
 extern "C++" void clCSPartsTARanking::Close() {
     RankPanel *self = this;
     self->state = 3;
-    self->timer = lbl_806D7AE4;
+    self->timer = 0.0f;
     PanelItem *e;
     e = (PanelItem *)self->vec.at(0x17d);
-    e->tracks[0].SetAll(lbl_806D7AF0, lbl_806D7AE4, lbl_806D7AF8, lbl_806D7AE4, lbl_806D7AF0);
+    e->tracks[0].SetAll(1.0f, 0.0f, 0.125f, 0.0f, 1.0f);
     e = (PanelItem *)self->vec.at(0x17e);
-    e->tracks[0].SetAll(lbl_806D7AF0, lbl_806D7AE4, lbl_806D7B08, lbl_806D7AE4, lbl_806D7AF0);
+    e->tracks[0].SetAll(1.0f, 0.0f, 0.1f, 0.0f, 1.0f);
     e = (PanelItem *)self->vec.at(0x17f);
-    e->tracks[0].SetAll(lbl_806D7AF0, lbl_806D7AE4, lbl_806D7B08, lbl_806D7AE4, lbl_806D7AF0);
+    e->tracks[0].SetAll(1.0f, 0.0f, 0.1f, 0.0f, 1.0f);
     Cursor *c = self->cursor.p;
     if (c->on && c->state != 1) {
         c->state = 1;
@@ -362,12 +339,12 @@ extern "C++" void clCSPartsTARanking::Update() {
                 if ((int)self->timer == i * 2) {
                     int off = i * 0x26;
                     for (int k = 0; k < 0x26; k++) {
-                        ((PanelItem *)self->vec.at(off + k))->tracks[3].Set(self->xs[k] + kTaRankingSlideX[row][0], self->xs[k] + kTaRankingSlideX[row][1], lbl_806D7AE0);
+                        ((PanelItem *)self->vec.at(off + k))->tracks[3].Set(self->xs[k] + kTaRankingSlideX[row][0], self->xs[k] + kTaRankingSlideX[row][1], 0.06666667f);
                     }
                     break;
                 }
             }
-            if (self->timer >= RP_F(lbl_806D7AE8)) {
+            if (self->timer >= 45.0f) {
                 self->timer = 0.0f;
                 self->state = 2;
                 if (g_reverseRoundFlag == 1) {
@@ -386,12 +363,12 @@ extern "C++" void clCSPartsTARanking::Update() {
                 if ((int)self->timer == i * 2) {
                     int off = i * 0x26;
                     for (int k = 0; k < 0x26; k++) {
-                        ((PanelItem *)self->vec.at(off + k))->tracks[3].Set(self->xs[k] + kTaRankingSlideX[row][1], self->xs[k] + kTaRankingSlideX[row][2], lbl_806D7AE0);
+                        ((PanelItem *)self->vec.at(off + k))->tracks[3].Set(self->xs[k] + kTaRankingSlideX[row][1], self->xs[k] + kTaRankingSlideX[row][2], 0.06666667f);
                     }
                     break;
                 }
             }
-            if (self->timer >= RP_F(lbl_806D7AEC)) {
+            if (self->timer >= 35.0f) {
                 self->timer = 0.0f;
                 self->state = 0;
                 self->done = 1;
@@ -407,9 +384,9 @@ extern "C++" void clCSPartsTARanking::Update() {
             if (c->timer <= 8) {
                 float a;
                 if (c->state == 0) {
-                    a = (float)c->timer * lbl_806D7AF8;
+                    a = (float)c->timer / 8.0f;
                 } else {
-                    a = 1.0f - (float)c->timer * lbl_806D7AF8;
+                    a = 1.0f - (float)c->timer / 8.0f;
                 }
                 c->sprite->alpha = a;
                 if (c->timer++ == 8 && c->state != 0) {
@@ -417,7 +394,7 @@ extern "C++" void clCSPartsTARanking::Update() {
                     c->state = 0;
                 }
             }
-            Sprite_AdvanceAnim(c->sprite, RP_F(lbl_806D7AF4));
+            Sprite_AdvanceAnim(c->sprite, 0.0165f);
         }
     }
 }

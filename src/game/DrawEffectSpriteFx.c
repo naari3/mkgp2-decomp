@@ -821,7 +821,7 @@ void ParticleBurst_Draw(DrawEffect *self) {
  *
  * Per-frame update. First-frame init: spawns the two child draw-effect
  * actors from factory DrawEffect_NoopUpdate, binds sub-effect resources 0x90/0x91,
- * clears their +0x28 flags, seeds phase0 and installs
+ * clears their +0x28 flags, seeds masterPhase and installs
  * TripleBladeRing_DrawCb as the draw callback. On termination flag:
  * frees both children then self.
  *
@@ -840,7 +840,7 @@ void TripleBladeRing_Update(TripleBladeRing *self)
         VfxSlot_BindResource(self->slotB->bindSlot, 0x91);
         self->slotA->flag28 = 0;
         self->slotB->flag28 = 0;
-        self->phase0 = 0.0f;
+        self->masterPhase = 0.0f;
         self->drawFn = TripleBladeRing_DrawCb;
         self->drawArg = self;
         self->initFlag = self->initFlag + 1;
@@ -876,12 +876,12 @@ void TripleBladeRing_SetWorldYaw(TripleBladeRing *self, void *worldMtx, float ya
         self->angle = yaw;
         Mtx44_GetTranslation_ColMajor((void *)&self->pos, (void *)self->mtx);
 
-        self->phase0 += 1.0f;
-        if (90.0f < self->phase0) {
-            self->phase0 = self->phase0 - 90.0f;
+        self->masterPhase += 1.0f;
+        if (90.0f < self->masterPhase) {
+            self->masterPhase = self->masterPhase - 90.0f;
         }
 
-        self->phaseSin = self->phase0;
+        self->phaseSin = self->masterPhase;
         while (30.0f < self->phaseSin) {
             self->phaseSin -= 30.0f;
         }
@@ -892,7 +892,7 @@ void TripleBladeRing_SetWorldYaw(TripleBladeRing *self, void *worldMtx, float ya
             float stag[3] = {0.0f, 15.0f, 30.0f};
 
             for (i = 0; i < 3; ++i) {
-                self->phases[i] = self->phase0 + stag[i];
+                self->phases[i] = self->masterPhase + stag[i];
                 while (45.0f < self->phases[i]) {
                     self->phases[i] -= 45.0f;
                 }

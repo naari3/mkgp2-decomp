@@ -5589,6 +5589,22 @@ clFlowRound.c lost its fakematch mark (`opt_common_subs off`), both
     Init) is a deferred C++ file written Init first, with the two pieces as
     ordinary functions between UpdateDisplaySpeed and SetCoinCount. Restoring
     that is a rewrite of the unit, not a reordering.
+  - clFlowGpPlease.cpp: without the FADETRACK_ZERO/ONE aliases of
+    include/game/FlowGpPleaseNodes.h the only disagreement is `255` pooled
+    in front of `640 480` (clFilterNode::Draw). Computing the colour first
+    changes the code (29 to 46 words), and clSpriteNode::Draw, whose only
+    new literal is 255, is not emitted in that unit. Left as it was.
+- **A dropped function that nothing calls** (clCSPartsTARanking.cpp, owns
+  0x806D7AE0..0x806D7B50). The pool ends `9 16 394 255`, but both
+  constructors load 394 (the cursor sprite in the initializer list) before
+  the column code that uses 9 and 16. So 9 and 16 were pooled by a function
+  compiled in front of the constructors. As a helper the constructors call
+  (static or member, whole body or only the loop, eight loop spellings) the
+  pool is right and the loop counter and offset swap r3/r4 (6 words); with
+  the code left in the constructors and an uncalled member holding the same
+  lines (`AdjustColumns`, marked ASSUMED) everything matches. Check this
+  form when a helper explains the pool but costs a register swap. Also
+  there: the cursor fade in Update was `/ 8.0f`, not `* 0.125f`.
 
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
@@ -6695,6 +6711,26 @@ AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
 - acsocket AcceptAddressOffset: REMOVED. Real type struct AcAcceptRequest { u32 length; u8 address[0x40]; } and (u32)((AcAcceptRequest*)(base + off))->address matches. acsocket_staging: &req->address[n] and (bufOff+n)->address drop the zero-displacement addi (25/43 off).
 - acsocket acInetAddr/acConnect/acBind opt_lifetimes off: without it only one register differs (4 words); 'off += k->bufAddr' / 'off + k->bufAddr' get to 2 words (add operand order), separate address local / base passed into the stage helper / no local all worse. acModifyMyIPaddr without the pragma 30 off.
 - ClSound SoundMgr_Play: calling the existing SoundQueue_Release instead of StopExistingVoice is 230 words off (register roles r30/r31 swapped through the bubble loop); also giving SoundQueue_Push its own cursor 247 off.
+
+### Second pass: structure first (lane 1, 12-23)
+
+- FKTextPosition (FlowPanel_SetPos): the stack frame is 224 bytes against 160 for plain FKPosition: texts 0 and 1 each keep two 8-byte temporaries (the return value at 88/92 and the by-value argument at 176/180), copied as words, Y first. A plain copy constructor (y then x) lets CW elide both copies. So the original text-position type had a copy that CW could not elide; not found which.
+- TireSprite DrawTireVertices: the single base register comes from a real 2-D layout, float vertex[3][4] (axis, corner) in place of vx/vy/vz, with kEnemyFaceUVs[4][2] indexed by the loop counter. With tv computed before tu (both locals), only one FPR pair is swapped (24 words, from 60). TireTexCoords(u,v) four-store helper, TireVertex helper, operand orders: worse.
+- clCSSceneAccolade ItemTrio_Init: it has no callers in the source and returns h, so it is most likely the TripleHolder(int arg, float x, float y, float s) constructor (no this-null check, same length). As a constructor with h->parts[i] and the three table cursors the code is the same apart from register numbers: the parts cursor gets r31 where the target has r28 (the target allocates scale, pos, rot, then parts). A user cursor clCSModel **part = parts gets r28 but loses the +4 displacement (20 words). Renaming it needs a symbols.txt change, so it stays.
+- csSceneCoinMilage clGetCoinLine::Layout 23-30 branch: REMOVED. f = (flashTimer - 23) / 7.0f, then 300 * (1 - f) and 0.2f * (1 - f) + 0.8f matches (the fade-out written from its progress, like the 12-19 fade-in).
+- PodiumPose PoseChar ctor: natural form found (lane 3 asked before landing). The prop refcount pair is static inline PodiumProps_Acquire/Release (the destructor releases after the model, so the pair is a helper of its own); fields assigned plainly; rot is const Vec3 * (loads of rot are scheduled before the pos stores). 20 @N keys renumber.
+- ClSound SoundMgr_Play: writing the stop loop in place in SoundMgr_Play with the function's own queue variable is also 247 off; the target's bubble loop gives the found slot's cursor the register that SoundQueue_Release gives to q, so the caller-owned cursor stays the only form found.
+- Accolade: a per-part inline InitPart(parts[i], ...) gives the same register order as the indexed form (48).
+- clGame ctor CPU slots: slot 0 written out with the constant index (RACE_SLOTS[0], no slot = 0) and the loop over 1..6 is 4 words off: slot 0's charId/unused08/kartVariant go through r25 where the target uses the loop's r6. The 24 orders of slot 0's stores all give the same code.
+- FKTextPosition with only a user destructor: 228 off (copies elided differently, frame 215 words long).
+
+### Non-permuter marks above 0x801D0000, structure first (lane 1, 12-23)
+
+- clEnemyThink KartController_Update scale: REMOVED. for (i = 0; i < 3; ++i) scaled.m[i][i] = 1.2f; (CW unrolls it). The two baseRow OR marks with plain baseRow then differ by one mr's position each; TransformRearPoint without its one-step loop and the left/right terrain query (plain, wheel[2] array, loop) 100-240 off.
+- clEnemyRunInterface SetScaledWallVector: the corner offset site matches naturally (scaled.set(offset); then x/y/z *= self->scale), but the wall push site needs the two-set form (in place 18, copy ctor 18, single scaled set 38, set then set from push 30), so the helper and its mark stay.
+- ItemAliasSprite::Draw: a shared per-handle helper (by handle value 184 off, by index 178 off) is further from the target than the one-element range; the receiver's late creation is still the only lead.
+- Vec operator hypothesis (12-23): Vec3c_Dtor (0x80036E40, the empty inline destructor of a float triple) is referenced from the extab of KartMovement (55), clEnemyRunInterface (20), auto_ONKARTHIT (19), EnmyFaceEffect (16), CarBodyDamage (15), clPlaneHitManager (14), clEnemyFace (12), WarpDashMgr (8), clEnemyThink (5) and a few more; our builds already emit the same entries, so the destructor-bearing vector types are already modelled. A value-returning operator* on PhysicsCollisionVec (which has that destructor) at the wall push site adds temporaries and cleanup actions (440-484 off); the target's extab has none there, so that site never built a temporary of a destructor type. FlowPanel's extab has no destructor actions, so FKTextPosition is not a destructor type either.
+- apply_push: the copy source self->push is a PhysicsPlainVec while the parameter is a Vec, so the natural `push = self->push` needs push typed PhysicsPlainVec; with that, CW drops the copy's stores that set_vector overwrites (229 against 241 words, 96 off). The target keeps both sets of stores, as if the first copy went somewhere CW could not see as dead.
 
 ## C units that hold C++ become .cpp (lane 2, 12-23)
 

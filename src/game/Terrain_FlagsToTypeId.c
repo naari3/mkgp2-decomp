@@ -21,12 +21,12 @@ void RaceContextSlot_Init(RaceContextSlot *slot)
     slot->type = -1;
     slot->id = -1;
     slot->phase = 0;
-    slot->word0C = 0;
+    slot->modeTimer = 0;
     slot->driver = 0;
-    slot->index84 = 0;
+    slot->driverIndex = 0;
     slot->word88 = 0;
     slot->word8C = 0;
-    slot->index90 = -1;
+    slot->target = -1;
     slot->index94 = -1;
 }
 

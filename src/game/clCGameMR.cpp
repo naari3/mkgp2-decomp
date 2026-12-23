@@ -576,7 +576,7 @@ clCGameMR::clCGameMR() {
             s->jb[j] = ResolveJointByName(s->b, s_jointSets[i].joints[j * 2 + 1]);
         }
     }
-    m60 = new clCGameMRCoin("mario_coin.dat", "k_kira13.dat");
+    coinBurst = new clCGameMRCoin("mario_coin.dat", "k_kira13.dat");
     checkpoints = new GoalLineSet(g_suikaBallFenceEdges);
     coins = 0;
     if (g_weatherSystem == 0) {
@@ -588,7 +588,7 @@ clCGameMR::clCGameMR() {
 clCGameMR::~clCGameMR()
 {
     clCGameMR *self = this;
-        delete self->m60;
+        delete self->coinBurst;
         FreeBufs(self);
         SoundMgr_Stop(0x24);
         if (g_weatherSystem != 0) {
@@ -749,22 +749,22 @@ int clCGameMR::Update()
             self->finished = 1;
             self->state = -50;
             self->coins += 5;
-            Fireworks_Launch(self->m60, &pos, kx, kz, 0.0f);
-            Fireworks_Launch(self->m60, &pos, kx, kz, 0.5235987f);
-            Fireworks_Launch(self->m60, &pos, kx, kz, -0.5235987f);
-            Fireworks_Launch(self->m60, &pos, kx, kz, 1.570796f);
-            Fireworks_Launch(self->m60, &pos, kx, kz, -1.570796f);
+            Fireworks_Launch(self->coinBurst, &pos, kx, kz, 0.0f);
+            Fireworks_Launch(self->coinBurst, &pos, kx, kz, 0.5235987f);
+            Fireworks_Launch(self->coinBurst, &pos, kx, kz, -0.5235987f);
+            Fireworks_Launch(self->coinBurst, &pos, kx, kz, 1.570796f);
+            Fireworks_Launch(self->coinBurst, &pos, kx, kz, -1.570796f);
         }
         if (GateList_Update(self->checkpoints, &pos) == true) {
             if (self->checkpoints->next <= 3) {
-                Fireworks_Launch(self->m60, &pos, kx, kz, 0.5235987f);
-                Fireworks_Launch(self->m60, &pos, kx, kz, -0.5235987f);
+                Fireworks_Launch(self->coinBurst, &pos, kx, kz, 0.5235987f);
+                Fireworks_Launch(self->coinBurst, &pos, kx, kz, -0.5235987f);
                 self->coins += 2;
             } else {
-                Fireworks_Launch(self->m60, &pos, kx, kz, 0.5235987f);
-                Fireworks_Launch(self->m60, &pos, kx, kz, -0.5235987f);
-                Fireworks_Launch(self->m60, &pos, kx, kz, 1.570796f);
-                Fireworks_Launch(self->m60, &pos, kx, kz, -1.570796f);
+                Fireworks_Launch(self->coinBurst, &pos, kx, kz, 0.5235987f);
+                Fireworks_Launch(self->coinBurst, &pos, kx, kz, -0.5235987f);
+                Fireworks_Launch(self->coinBurst, &pos, kx, kz, 1.570796f);
+                Fireworks_Launch(self->coinBurst, &pos, kx, kz, -1.570796f);
                 self->coins += 4;
             }
         }
@@ -775,7 +775,7 @@ int clCGameMR::Update()
         clNormal3D_Exec(slot->objA);
         clNormal3D_Exec(slot->objB);
     }
-    self->m60->Update();
+    self->coinBurst->Update();
     CObj_GetEyePosition(self->scene, &g_suikaCamEye);
     CObj_GetInterest(self->scene, &g_suikaCamInterest);
     ItemObjectManager_Update();
@@ -860,7 +860,7 @@ void clCGameMR::Draw()
         if (IsCardValid()) {
             DrawCardWalls();
         }
-        self->m60->Draw();
+        self->coinBurst->Draw();
         clDrawMan_EndFrame_NoOp(SINGLETON_INSTANCE(g_drawManager));
         clDrawMan_Buckets_Dispatch(SINGLETON_INSTANCE(g_drawManager));
         CourseEnvironment_RenderSubsystemPass4_Timed(self->environment);

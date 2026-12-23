@@ -254,7 +254,7 @@ void clInputJAMMA::Read()
         }
     }
 
-    if (g_backupData.itemButton2000 == 1) {
+    if (g_backupData.itemButtonBlue == 1) {
         if (mPrev & 0x4000) {
             mRepeatA = 0x12;
         } else if (mRepeatA != 0) {
@@ -267,7 +267,7 @@ void clInputJAMMA::Read()
         bits &= ~0x4000;
     }
 
-    if (g_backupData.itemButton400 == 1) {
+    if (g_backupData.itemButtonRed == 1) {
         if (mPrev & 0x8000) {
             mRepeatB = 0x12;
         } else if (mRepeatB != 0) {

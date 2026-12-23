@@ -292,12 +292,12 @@ ISESlot::ISESlot() {
  * inline member moves this function after CoinJumpFlasher_SetArmed.) */
 extern "C" void CoinJumpFlasher_Toggle(clCarObject *self) {
     if (self->isPlayer != 0) {
-        if (self->renderGateFF == 1) {
-            self->renderGateFF = 0;
+        if (self->coinJumpEnabled == 1) {
+            self->coinJumpEnabled = 0;
         } else {
-            self->renderGateFF = 1;
+            self->coinJumpEnabled = 1;
         }
-        FinalLapCoinJump_SetEnable((ShadowBillboard *)self->camera.p, self->renderGateFF);
+        FinalLapCoinJump_SetEnable((ShadowBillboard *)self->camera.p, self->coinJumpEnabled);
     }
 }
 

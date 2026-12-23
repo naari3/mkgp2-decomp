@@ -94,7 +94,7 @@ void ItemEffectBus_Init(ItemEffectBus *bus, void *driver)
     bus->snapshot = 0;
     bus->positionPending = 0;
     bus->timer24 = 0.0f;
-    bus->timer28 = 0.0f;
+    bus->slipYawRate = 0.0f;
     bus->timer48 = 0.0f;
     bus->heldItemType = 0;
     bus->tornadoCooldown = 0;
@@ -285,7 +285,7 @@ void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, unsigned int event)
 {
     unsigned int bits = 0;
 
-    bus->timer28 = 0.0f;
+    bus->slipYawRate = 0.0f;
     switch (event) {
     case 0x2B:
     case 0x2D:
@@ -372,7 +372,7 @@ void ItemEffectBus_ApplyItemEventClear(ItemEffectBus *bus, unsigned int event)
     case 0x96:
     case 0x11C:
     case 0x121:
-        bus->timer28 = 0.0f;
+        bus->slipYawRate = 0.0f;
         bits = lbl_806D3504.bits; break;
     case 0x59:
         ItemEffectBus_ClearMaskI(bus, 0x800000ULL);

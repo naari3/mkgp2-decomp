@@ -778,7 +778,7 @@ void ClSound_UpdateVoices(void) {
                 if (voice->id != 1 && voice->id != 2) {
                     if (voice->category == 0 || voice->category == 1) {
                         float gain = 0.0078125f;
-                        voice->handle=sndFXStartEx(g_soundDefs[id].effect,(int)((float)g_soundDefs[id].volume*((float)g_backupData.b2F*gain)),255,0);
+                        voice->handle=sndFXStartEx(g_soundDefs[id].effect,(int)((float)g_soundDefs[id].volume*((float)g_backupData.seGain*gain)),255,0);
                     } else {
                         voice->handle=sndFXStartEx(g_soundDefs[id].effect,g_soundDefs[id].volume,255,0);
                     }
@@ -814,7 +814,7 @@ void ClSound_UpdateVoices(void) {
                     float gain, level, setting, product;
                     gain = 0.0078125f;
                     level = (float)(unsigned char)volume;
-                    setting = (float)g_backupData.b2F;
+                    setting = (float)g_backupData.seGain;
                     product = level * setting;
                     volume = (int)(product * gain);
                 }

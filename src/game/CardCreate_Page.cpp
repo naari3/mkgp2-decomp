@@ -2437,13 +2437,13 @@ else cs->vsBonus = 1;
 }
 if (self->cursor == 6) {
 cs = self->data;
-if (cs->itemButton2000 != 0) {
-if (cs->itemButton400 != 0) cs->itemButton400 = 0;
+if (cs->itemButtonBlue != 0) {
+if (cs->itemButtonRed != 0) cs->itemButtonRed = 0;
 else {
-cs->itemButton2000 = 0;
-self->data->itemButton400 = 1;
+cs->itemButtonBlue = 0;
+self->data->itemButtonRed = 1;
 }
-} else cs->itemButton2000 = 1;
+} else cs->itemButtonBlue = 1;
 }
 if (self->cursor == 7) {
 ServiceEnable_Set(self->data->cardRwAvailable);
@@ -2519,8 +2519,8 @@ DrawText(self->text, 0x2a, 0x120, 3, 1.0f, "VS BONUS              ON");
 DrawText(self->text, 0x2a, 0x120, 3, 1.0f, "VS BONUS              OFF");
 }
 }
-if (self->data->itemButton2000 != 0) {
-if (self->data->itemButton400 != 0) {
+if (self->data->itemButtonBlue != 0) {
+if (self->data->itemButtonRed != 0) {
 DrawText(self->text, 0x15e, 0x138, 2, 1.0f, "BLUE&RED");
 } else {
 DrawText(self->text, 0x15e, 0x138, 4, 1.0f, "BLUE");
@@ -2595,13 +2595,13 @@ else cs->vsBonus = 1;
 }
 if (self->cursor == 7) {
 cs = self->data;
-if (cs->itemButton2000 != 0) {
-if (cs->itemButton400 != 0) cs->itemButton400 = 0;
+if (cs->itemButtonBlue != 0) {
+if (cs->itemButtonRed != 0) cs->itemButtonRed = 0;
 else {
-cs->itemButton2000 = 0;
-self->data->itemButton400 = 1;
+cs->itemButtonBlue = 0;
+self->data->itemButtonRed = 1;
 }
-} else cs->itemButton2000 = 1;
+} else cs->itemButtonBlue = 1;
 }
 if (self->cursor == 8) {
 ServiceEnable_Set(self->data->cardRwAvailable);
@@ -2693,8 +2693,8 @@ DrawText(self->text, 0x2a, 0x138, 3, 1.0f, "VS BONUS              ON");
 DrawText(self->text, 0x2a, 0x138, 3, 1.0f, "VS BONUS              OFF");
 }
 }
-if (self->data->itemButton2000 != 0) {
-if (self->data->itemButton400 != 0) {
+if (self->data->itemButtonBlue != 0) {
+if (self->data->itemButtonRed != 0) {
 DrawText(self->text, 0x15e, 0x150, 2, 1.0f, "BLUE&RED");
 } else {
 DrawText(self->text, 0x15e, 0x150, 4, 1.0f, "BLUE");
@@ -2753,13 +2753,13 @@ else cs->vsBonus = 1;
 }
 if (self->cursor == 5) {
 cs = self->data;
-if (cs->itemButton2000 != 0) {
-if (cs->itemButton400 != 0) cs->itemButton400 = 0;
+if (cs->itemButtonBlue != 0) {
+if (cs->itemButtonRed != 0) cs->itemButtonRed = 0;
 else {
-cs->itemButton2000 = 0;
-self->data->itemButton400 = 1;
+cs->itemButtonBlue = 0;
+self->data->itemButtonRed = 1;
 }
-} else cs->itemButton2000 = 1;
+} else cs->itemButtonBlue = 1;
 }
 if (self->cursor == 6) {
 VBlankValue_Set(self->data->camera == 0);
@@ -2817,8 +2817,8 @@ DrawText(self->text, 0x2a, 0x108, 3, 1.0f, "VS BONUS              ON");
 DrawText(self->text, 0x2a, 0x108, 3, 1.0f, "VS BONUS              OFF");
 }
 }
-if (self->data->itemButton2000 != 0) {
-if (self->data->itemButton400 != 0) {
+if (self->data->itemButtonBlue != 0) {
+if (self->data->itemButtonRed != 0) {
 DrawText(self->text, 0x15e, 0x120, 2, 1.0f, "BLUE&RED");
 } else {
 DrawText(self->text, 0x15e, 0x120, 4, 1.0f, "BLUE");

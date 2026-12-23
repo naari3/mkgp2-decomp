@@ -655,7 +655,7 @@ void SteerMgr_Update(SteerMgr *self) {
         self->rot.Copy(self->cur->rot);
         self->trans.Copy(self->cur->trans);
         if (!(unsigned char)active) {
-            self->kart->itemBus->timer28 = 0.0f;
+            self->kart->itemBus->slipYawRate = 0.0f;
             self->cur = 0;
             self->state = 0;
         }
@@ -716,7 +716,7 @@ static inline void ForceAction(SteerMgr *self, int state) {
             self->cur = self->actions[state];
             t = self->cur->Start(self->item);
             if (state == 8) {
-                bus->timer28 = g_enemyHitSlipAngle / 60.0f;
+                bus->slipYawRate = g_enemyHitSlipAngle / 60.0f;
             }
             self->item = 2;
             self->timer = t;
@@ -775,7 +775,7 @@ void SteerMgr_ApplyItemHit(SteerMgr *self, int item, char *other) {
     self->cur = self->actions[st];
     t = self->cur->Start(self->item);
     if (st == 8) {
-        bus->timer28 = g_enemyHitSlipAngle / 60.0f;
+        bus->slipYawRate = g_enemyHitSlipAngle / 60.0f;
     }
     self->timer = EnemyItemTable_GetDuration(tbl, self->item);
     if (self->item != 0x6b && self->item != 0x102) {

@@ -29,7 +29,7 @@ struct clCGameMR : clCGame {
     float speedScale;
     Vec3 prevPos;
     SuikaSlot *slots;
-    clCGameMRCoin *m60;
+    clCGameMRCoin *coinBurst; /* the coins that fly out when the ball crosses the goal */
     GoalLineSet *checkpoints;
     int coins;
     clCGameMR();

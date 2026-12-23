@@ -176,7 +176,7 @@ extern float g_taFinishTime;
 int __ptmf_test(const void *);
 void ItemSelectChildSprite_Update(void *, int);
 int KartMovement_GetCurrentItemId(::KartDriver *);
-unsigned char KartItem_GetByte_f4(void *);
+unsigned char CarObject_IsInWarpZone(void *);
 unsigned char Input_IsItemButtonPressed(int buttons);
 unsigned char RenderObj_UseItem(::KartDriver *, int, int);
 void RankLog_OnPlayerVictory(void *, int, int);

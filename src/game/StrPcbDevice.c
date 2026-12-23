@@ -635,10 +635,10 @@ void StrPcb_ClearStatusBits(StrPcbCmd *pcb, u8 bits)
 
 void StrPcb_SetStatusBits(StrPcbCmd *pcb, u8 bits, u8 force)
 {
-    if (!force && (bits & 4) && g_backupData.itemButton2000 == 0) {
+    if (!force && (bits & 4) && g_backupData.itemButtonBlue == 0) {
         bits &= ~4;
     }
-    if (!force && (bits & 8) && g_backupData.itemButton400 == 0) {
+    if (!force && (bits & 8) && g_backupData.itemButtonRed == 0) {
         bits &= ~8;
     }
     pcb->status |= bits;

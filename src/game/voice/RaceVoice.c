@@ -1456,8 +1456,8 @@ float line[4];
 } RaceVoiceCourseLine;
 extern RaceVoiceCourseLine *g_voiceCupLongRoundTable;
 extern unsigned char RaceVoice_EntryCrossedSegment_p11(float *line, RaceEntry *entry);
-extern unsigned char KartItem_GetByte_f4(void *item);
-extern unsigned char KartItem_GetBoostArmedAndTimer(void *item, float *timer);
+extern unsigned char CarObject_IsInWarpZone(void *item);
+extern unsigned char CarObject_GetDrift(void *item, float *timer);
 static inline short RaceVoice_Character(RaceVoiceData *data, int character, int id) {
 short *normal = g_characterVoices;
 short *special = g_characterModeVoices;
@@ -1677,7 +1677,7 @@ return;
 }
 }
 }
-if (g_voiceCupLongRoundTable != 0 && !KartItem_GetByte_f4(g_raceEntryArray[g_taMinLapPlayerIndex].item)) {
+if (g_voiceCupLongRoundTable != 0 && !CarObject_IsInWarpZone(g_raceEntryArray[g_taMinLapPlayerIndex].item)) {
 {
 int i;
 for (i = 0;; i++) {
@@ -1743,7 +1743,7 @@ return;
 }
 if (g_gameMode == 0) {
 void *item = RaceVoice_Item(g_taMinLapPlayerIndex);
-if (item != 0 && KartItem_GetBoostArmedAndTimer(item, &timer)) {
+if (item != 0 && CarObject_GetDrift(item, &timer)) {
 if (!g_voiceBoostCallPlayed && timer >= 3.0f &&
 VoiceQueue_Push(RaceVoice_Character(data, (&g_raceEntryArray[g_taMinLapPlayerIndex])->character, (&g_raceEntryArray[g_taMinLapPlayerIndex])->id) , 0x1E, 0, 1)) {
 if (g_voiceTickCounter % 3 == 0) VoiceQueue_Push(0x25C, 0x1E, 0, 0);
@@ -1945,7 +1945,7 @@ VoiceQueueEntry g_voiceQueue[64];
 VoiceSpeaker g_raceCurrentSpeakerId;
 RaceEntry g_raceEntryArray[8];
 extern int g_currentVoiceSubId, g_goalFanfareVariant;
-extern unsigned char KartItem_GetByte_f4(void *);
+extern unsigned char CarObject_IsInWarpZone(void *);
 static inline unsigned char Countdown_Push(short id, short priority, unsigned char flag, unsigned char flush) {
 if (id == -1) {
 return 0;
@@ -2004,7 +2004,7 @@ g_raceCurrentSpeakerId.kart->slot), 8, 1, 1)) {
 available = 1;
 if (g_raceCurrentSpeakerId.disabled) available = 0;
 if (Countdown_Item(g_raceCurrentSpeakerId.kart->raceSlot) &&
-KartItem_GetByte_f4(Countdown_Item(g_raceCurrentSpeakerId.kart->raceSlot)))
+CarObject_IsInWarpZone(Countdown_Item(g_raceCurrentSpeakerId.kart->raceSlot)))
 available = 0;
 if (available) Countdown_Push(0x1DD, 8, 1, 0);
 else if (g_voiceTickCounter % 2 == 0) Countdown_Push(0x1CB, 8, 1, 1);
@@ -3605,7 +3605,7 @@ if (target == 0) {
 return 0;
 }
 item = g_raceEntryArray[target->raceSlot].item;
-if (item != 0 && KartItem_GetByte_f4(item)) {
+if (item != 0 && CarObject_IsInWarpZone(item)) {
 g_bgmStateId = 0;
 return 0;
 }
@@ -3627,7 +3627,7 @@ if (target == 0) {
 return 0;
 }
 item = g_raceEntryArray[target->raceSlot].item;
-if (item != 0 && KartItem_GetByte_f4(item)) {
+if (item != 0 && CarObject_IsInWarpZone(item)) {
 g_bgmStateId = 0;
 return 0;
 }
@@ -3649,7 +3649,7 @@ if (!g_voiceSystemInitDone) return 0;
 if (kart == 0) return 0;
 if (target == 0) return 0;
 item = g_raceEntryArray[target->raceSlot].item;
-if (item != 0 && KartItem_GetByte_f4(item)) {
+if (item != 0 && CarObject_IsInWarpZone(item)) {
 g_bgmStateId = 0;
 return 0;
 }
@@ -3795,7 +3795,7 @@ if (!g_voiceSystemInitDone) return 0;
 if (!kart) return 0;
 if (!target) return 0;
 held = g_raceEntryArray[target->raceSlot].item;
-if (held && KartItem_GetByte_f4(held)) { g_bgmStateId = 0; return 0; }
+if (held && CarObject_IsInWarpZone(held)) { g_bgmStateId = 0; return 0; }
 voice=RemapItemVoice(item);
 g_raceEntryArray[target->raceSlot].state=3;
 g_raceEntryArray[kart->raceSlot].state=2;
