@@ -12,7 +12,7 @@ static u8 garbage[HSD_ANTIALIAS_GARBAGE_SIZE] ATTRIBUTE_ALIGN(32);
 
 #define _p ((HSD_VIInfo*) &HSD_VIData)
 
-static inline int HSD_VISearchXFBByStatus(HSD_VIXFBDrawDispStatus status)
+static int HSD_VISearchXFBByStatus(HSD_VIXFBDrawDispStatus status)
 {
     int i;
 
@@ -159,7 +159,7 @@ int HSD_VIWaitXFBDrawEnable(void)
 }
 
 
-static inline void HSD_VICopyEFB2XFBHiResoAA(GXRenderModeObj* rmode)
+static void HSD_VICopyEFB2XFBHiResoAA(GXRenderModeObj* rmode)
 {
     int n_xfb_lines;
 
