@@ -4,6 +4,7 @@
 
 #define GAME_FLOWFADERF_DEFAULT_CTOR_OUT_OF_LINE
 #include "game/types/clMnTimeSprTask.h"
+#include "game/clNormal3D.h"
 #include "game/types/clMnPedalTasks.h"
 
 extern "C" {
@@ -86,11 +87,6 @@ const float kCountdownDigitOffsets[2][2] = {
 void HSD_StateInvalidate(int);
 #include "game/LObjList.h"
 #include "game/Scene3D.h"
-void Object_RenderJObjTree(void *, int);
-void clNormal3D_Exec(void *);
-void Object_DriveAnimMatrix(void *);
-void clNormal3D_SetAnimLoop(void *, float, int, float, float, float);
-void Object_SetColorRGBA(void *, int, float, float, float, float);
 }
 
 /* Gauge sprite (vtable __vt__14clMnHandleFont). */

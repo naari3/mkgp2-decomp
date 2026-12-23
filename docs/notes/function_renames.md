@@ -1601,3 +1601,5 @@ Offset- or number-style names left alone, and why:
   `PushSample__8InputCmdFifff`, `SetCooldown__8InputCmdFi`,
   `GetDetectedFlag__8InputCmdFv`); the static InputCmd_ClearSamples is
   InputCmd::ClearSamples.
+
+- 2026-12-23 (lane 1): clNormal3D.h and ItemObjectManager.h compile on their own now (struct clNormal3D forward declaration, Vec.h); Object_RenderJObjTree returns int (the definition), Object_Get/SetJObjPositionVec take void *pos. About 27 more units take clNormal3D.h / ItemObjectManager.h instead of their own declarations. No symbol names changed. Port-patched files touched: GabyouItem.cpp, MukadeItem.c, RivalRun.cpp, clGameBattle.cpp.

@@ -1,5 +1,6 @@
 /* ---- ItemObject_Tick.c ---- */
 #include "game/voice/RaceVoice.h"
+#include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
 #include "game/types/ItemObject.h"
@@ -92,7 +93,6 @@ extern const FloatTriple g_hornHeldOffset;
 extern const FloatTriple g_hornHeldRotations;
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
-extern void SpriteSlot_Container_Free(void *self);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
@@ -478,7 +478,6 @@ void ItemObject_Tick_Kind28_BananaTrioChild(ItemObject *self)
  * the three child bananas, and it retires itself after a full turn. The
  * offset radius and height blend toward kart-scaled targets as it turns. */
 
-extern unsigned char * ItemObject_AllocFromPool(void *);
 extern float KartFxParam_GetConst1p5(void *kart);
 
 void ItemObject_Tick_Kind28_BananaTrioSpawner(ItemObject *self, HandheldItemWork *w)

@@ -5,6 +5,8 @@
  */
 
 #include "game/SceneFog.h"
+#include "game/ItemObjectManager.h"
+#include "game/clNormal3D.h"
 #include "game/types/clCarObject.h"
 #include "game/HudManager.h"
 #include "game/miyazakishare/DListUtil.h"
@@ -77,7 +79,6 @@ extern void *HSD_CObjGetCurrent(void);
 extern void *HSD_CObjGetViewingMtxPtr(void *cobj);
 extern void HSD_StateInvalidate(int state);
 #include "game/SpriteGroupCreate.h"
-extern void ItemObjectManager_Render(void);
 #include "game/car.h"
 #include "game/LakituStart.h"
 #include "game/TransitionEffect.h"
@@ -94,7 +95,6 @@ extern void CObj_GetEyePosition(void *cobj, Vec3 *v);
 extern void *GetInputManager(void);
 extern InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 #include "game/RaceContext.h"
-extern void ItemObjectManager_Update(void);
 extern float (*KartDriver_GetKartRootMtx(void *drv))[4];
 extern void KartMovement_ResetOnGoal(void *drv);
 extern void KartMovement_ResetOnTimeout(void *drv);
@@ -118,7 +118,6 @@ static inline void VfxSlotMgr_Update_ByValue(Vec3 eye, Vec3 at) { VfxSlotMgr_Upd
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
 #endif
 extern double atan2(double y, double x);
-extern void clNormal3D_Exec(void *o);
 #include "game/clGame.h"
 extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
@@ -128,7 +127,6 @@ extern unsigned int lbl_806D72E8;
 Vec3 g_suikaCamEye;
 Vec3 g_suikaCamInterest;
 extern void ClRomTable_PurgeAll();
-extern void ItemObjectManager_Reset();
 #include "game/MemoryManager_Alloc.h"
 #include "game/SceneDrawList.h"
 #include "game/clRom.h"
@@ -137,7 +135,6 @@ void __dt__7clCGameFv(void *p, int flag);
 extern Deletable *g_itemBoxManager;
 extern char __vt__9clCGameMR[];
 void SoundChannels_ClearAll(void);
-void ItemObjectManager_Init(void);
 void CourseObjectManager_Init(void);
 #include "game/clGameMain.h"
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
@@ -147,19 +144,10 @@ void Scene3D_SetupProjection(void *scene, float a, float b);
 int MiniGame_GetTimerValue(void);
 #include "game/PreloadEffectResources.h"
 float *MiniGame_GetCourseData(void);
-void *Archive_GetRootJObj(void *o);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
-void clNormal3D_SetAnimLoop(void *obj, float a, int arg, float b, float c, float d);
-void *ResolveJointByName(void *obj, const char *name);
 void Vec3_Normalize(Vec3 *src, Vec3 *dst);
 extern void *__vt__15clCGameCoinBase[];
 extern void *__vt__13clCGameMRCoin[];
-struct HSD_JObj *Object_GetFirstChildJObj(void *o, struct HSD_JObj *target);
-void Object_RenderJObjTree(void *o, int mask);
-void Object_SetColorAlphaOnly(void *o, float a, int idx);
-void Object_SetJObjPositionVec(void *o, struct Vec *v);
-void Object_SetJObjRotationY(void *o, float r);
-void Object_SetJObjScaleXYZ(void *o, float x, float y, float z);
 unsigned char Terrain_GetGroundHeightWithPenetration(Vec3 *pos, float *height, void *a, void *b, float r);
 extern float g_randTable64[];
 extern float g_randTable48[];

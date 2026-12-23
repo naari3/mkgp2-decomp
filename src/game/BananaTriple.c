@@ -1,5 +1,6 @@
 /* ---- BananaTriple_StuckOnDriverTick.c ---- */
 #include "game/types/c_region.h"
+#include "game/ItemObjectManager.h"
 #include "game/MathLib.h"
 C_REGION_BEGIN
 #include "game/BananaTripleStuckPrivate.h"
@@ -306,7 +307,6 @@ extern void KartDriver_TransformWorldToLocalY0(void *, Vec *, void *);
 static inline void KartDriver_TransformWorldToLocalY0_ByValue(void *dst, Vec src, void *kart) { KartDriver_TransformWorldToLocalY0(dst, &src, kart); }
 #define KartDriver_TransformWorldToLocalY0 KartDriver_TransformWorldToLocalY0_ByValue
 #endif
-extern void SpriteSlot_Container_Free(void *self);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int visible);
 extern void SpriteSlot_SetScale(void *slot, float scale);

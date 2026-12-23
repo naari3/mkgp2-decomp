@@ -1,5 +1,6 @@
 #pragma cplusplus on
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/clNormal3D.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/voice/RaceVoice.h"
 #pragma push
@@ -29,10 +30,7 @@ int g_coinSparkAngleIdx;
 int g_coinSparkYIdx;
 
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
-HSD_JObj *Archive_GetRootJObj(void *model);
-HSD_JObj *Object_GetFirstChildJObj(void *model, int idx);
 #include "game/Mtx4x4_TransposeTo4x3.h"
-void Object_SetColorAlphaOnly(void *model, float alpha, int idx);
 void PSVECAdd(const Vec *a, const Vec *b, Vec *ab);
 double cos(double);
 double sin(double);

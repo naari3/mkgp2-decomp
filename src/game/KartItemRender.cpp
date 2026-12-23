@@ -6,6 +6,7 @@
  * colour constants come out in source order (.sdata2 0x806D28A8..0x806D28C8). */
 /* --- owned .data 0x803F7798..0x803F984C (tools/own_data.py) --- */
 #include "game/types/hsd_desc.h"
+#include "game/clNormal3D.h"
 #include "game/types/GXColor.h"
 #include "game/MemoryManager_Alloc.h"
 #include "game/types/TornadoEffect.h"
@@ -574,7 +575,6 @@ extern void GXSetTevSwapMode(int stage, int sel, int swap);
 extern void HSD_MObjSetTevStageCallback(int arg);
 extern void DrawEffect_ReleaseCallbackResources(void *drawEffect);
 extern void HSD_MObjClearOverride(void);
-extern void Object_DtorWithGXSync(void *object, int flag);
 }
 
 

@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemObjectManager.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
 #include "game/types/ItemObject.h"
@@ -25,7 +26,6 @@ extern void Item_RenderCharacterScaledFromJoint12(void *item, const void *offset
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed();
 extern const Vec g_mukadeBindOffset;
 extern const Vec g_mukadeBindRotation;
-extern void SpriteSlot_Container_Free();
 extern void SpriteSlot_InitNonLoop();
 extern void SpriteSlot_SetTransform(void *, void *, void *, float);
 

@@ -1,6 +1,7 @@
 /* clNormal3D is a class (constructed further down); declare it in C++ mode
  * before the item headers name it. */
 #include "game/types/WeatherSystem.h"
+#include "game/clNormal3D.h"
 #include "game/types/clCarObject.h"
 #include "game/types/clNormal3D.h"
 #include "game/HudManager.h"
@@ -27,9 +28,6 @@ void DrawEffect_TickAndCull(void);
 #include "game/types/ItemObject.h"
 #include "game/car.h"
 void Object_RenderJObjIfWithinRange(void *o);
-void Object_RenderJObjTree(void *o, int mask);
-void Object_SetJObjPositionVec(void *o, Vec *v);
-void Object_SetJObjRotationY(void *o, float r);
 #include "game/TransitionEffect.h"
 #include "game/TransparentDraw.h"
 #include "game/clDrawManager.h"
@@ -389,7 +387,6 @@ extern "C" {
 
 
 /* === BiribiriLand_UpdateObstacles === */
-void clNormal3D_Exec(void *o);
 float PSVECSquareMag(Vec *v);
 extern const float lbl_806D7350;
 extern const float lbl_806D7354;
@@ -593,8 +590,6 @@ void Vec3_Normalize(Vec *src, Vec *dst);
 void Scene3D_GetCameraPos(void *scene, float *a, float *b);
 void Scene3D_SetupProjection(void *scene, float a, float b);
 #include "game/PreloadEffectResources.h"
-void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
-void clNormal3D_SetAnimLoop(void *obj, float a, int arg, float b, float c, float d);
 extern const char *g_biribiriObjFiles[];
 }
 

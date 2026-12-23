@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/ItemObjectManager.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 #include "game/MathLib.h"
 #include "game/speed_curves.h"
@@ -70,7 +71,6 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec a0, float a1, float
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
 void ItemObject_DecrementCategoryBudget(void *);
-void SpriteSlot_Container_Free(void *);
 
 }
 /* Observed Gabyou item fields; no unobserved layout is asserted. */

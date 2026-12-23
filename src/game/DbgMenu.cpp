@@ -3,6 +3,8 @@
  * The unconverted test00 scene keeps its existing external table. */
 
 #include "game/sprite/Sprite.h"
+#include "game/ItemObjectManager.h"
+#include "game/clNormal3D.h"
 #include "game/MathLib.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/size_t.h"
@@ -130,7 +132,6 @@ extern void DrawManager_GetOrCreate(void);
 extern void SpriteHandle_ResetAll(void);
 extern void DMAChannelManager_Init(void);
 extern void SoundChannels_ClearAll(void);
-extern void ItemObjectManager_Init(void);
 extern void CourseObjectManager_Init(void);
 extern void TEXLoadPalette_Retry(PaletteSet *set, char *name);
 extern PaletteEntry *TEXGetPaletteEntry(void *pal, int i);
@@ -221,12 +222,6 @@ extern void GXLoadPosMtxImm(float m[3][4], int id);
 extern void GXSetCurrentMtx(int id);
 extern void GXSetAlphaCompare(int a, int b, int c, int d, int e);
 extern void GXSetChanCtrl(int a, int b, int c, int d, int e, int f, int g);
-extern void Object_SetColorRGBA(void *o, int a, float r, float g, float b, float al);
-extern void Object_SetJObjPositionXYZ(void *o, float x, float y, float z);
-extern void Object_SetJObjScaleXYZ(void *o, float x, float y, float z);
-extern void clNormal3D_Exec(void *o);
-extern void Object_DriveAnimMatrix(void *o);
-extern void Object_RenderJObjTree(void *o, int a);
 extern void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int a);
 extern void AnimState_Reset(void *anim, void *src);
 extern unsigned char AnimState_Step(void *anim);
@@ -293,8 +288,6 @@ extern "C" {
 extern char g_tplTestStageNames[];
 extern DbgModel *g_itemBoxManager;
 extern DbgModel *g_drawManager;
-extern void Object_DtorWithGXSync(void *p, int flag);
-extern void ItemObjectManager_Reset(void);
 extern void VfxSlotMgr_Shutdown(void);
 extern void ClRomTable_PurgeAll(void);
 extern void SceneDrawList_Reset(void);
@@ -303,7 +296,6 @@ extern void clDrawMan_EndFrame_NoOp(DbgModel *m);
 extern void clDrawMan_Buckets_Dispatch(DbgModel *m);
 extern void clItemBoxManager_Draw(DbgModel *m);
 extern void clItemBoxManager_Update(DbgModel *m);
-extern void Object_SetJObjPositionVec(void *o, Vec3 *v);
 extern KartModelFiles *GetKartModelNameEntry(int charId, int variant);
 extern void GetStartPosition(int a, float *x, float *y, float *z);
 extern float GetCourseStartYaw(void);
