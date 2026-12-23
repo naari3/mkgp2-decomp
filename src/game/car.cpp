@@ -509,29 +509,29 @@ short CarObject_HandleItemEffect_data_803F75D0[14] = {
  * [ 49] 0x8004F668 size:0x24    global CarObject_SetMatrix
  * [ 50] 0x8004F68C size:0x24    global CarObject_SetRotation
  * [ 51] 0x8004F6B0 size:0x1A8   global KartItem_OnFallOffOrDeath
- * [ 52] 0x8004F858 size:0x7B8   global CarObject_HandleItemEffect
- * [ 53] 0x80050010 size:0x20    global ItemEffect_SelectAndDispatch_Wrap
- * [ 54] 0x80050030 size:0x180   global ItemEffect_SelectAndDispatch
- * [ 55] 0x800501B0 size:0x140   global ItemEffect_GenericHandler
- * [ 56] 0x800502F0 size:0x120   global ItemEffect_OnHit
+ * [ 52] 0x8004F858 size:0x7B8   global Handle__17ItemSecondaryLaneFi
+ * [ 53] 0x80050010 size:0x20    global Apply__15ItemEffectTableFiPvi
+ * [ 54] 0x80050030 size:0x180   global SelectAndDispatch__15ItemEffectTableFiPvi
+ * [ 55] 0x800501B0 size:0x140   global GenericHandler__15ItemEffectTableFiPvi
+ * [ 56] 0x800502F0 size:0x120   global OnHit__15ItemEffectTableFPC14ItemEffectDesciPvi
  * [ 57] 0x80050410 size:0x53C   global ItemEffect_Dispatch
- * [ 58] 0x8005094C size:0x3A4   global KartItem_TickActiveEffectsTwoLane
- * [ 59] 0x80050CF0 size:0x410   global KartItem_TickStatusEffectsByFlag
+ * [ 58] 0x8005094C size:0x3A4   global TickLanes__15ItemEffectTableFv
+ * [ 59] 0x80050CF0 size:0x410   global TickStatus__15ItemEffectTableFv
  * [ 60] 0x80051100 size:0x84    global ItemEffectDesc_OnApply_BoostLandingSE
  * [ 61] 0x80051184 size:0xD8    global ItemEffectDesc_OnApply_FreezeKartOrSlowdown
  * [ 62] 0x8005125C size:0x88    global ItemEffectDesc_OnApply_MushroomBoost
- * [ 63] 0x800512E4 size:0x20    global ItemEffect_TryStartByCategory_Wrap
- * [ 64] 0x80051304 size:0x344   global ItemEffect_TryStartByCategory
- * [ 65] 0x80051648 size:0x1EC   global ItemEffect_Explosion
- * [ 66] 0x80051834 size:0x23C   global ItemEffect_Trap
- * [ 67] 0x80051A70 size:0x248   global ItemEffect_Projectile
+ * [ 63] 0x800512E4 size:0x20    global TryStart__14ItemStateBlockFiPv
+ * [ 64] 0x80051304 size:0x344   global TryStartByCategory__14ItemStateBlockFiPv
+ * [ 65] 0x80051648 size:0x1EC   global Explosion__14ItemStateBlockFiPCv
+ * [ 66] 0x80051834 size:0x23C   global Trap__14ItemStateBlockFiPv
+ * [ 67] 0x80051A70 size:0x248   global Projectile__14ItemStateBlockFiPv
  * [ 68] 0x80051CB8 size:0x38    global ItemTable_FindBossGrabItem
  * [ 69] 0x80051CF0 size:0x38    global ItemTable_FindTornadoItem
  * [ 70] 0x80051D28 size:0x38    global ItemTable_FindExplosionItem
  * [ 71] 0x80051D60 size:0x38    global ItemTable_FindTrapItem
  * [ 72] 0x80051D98 size:0x38    global ItemTable_FindProjectileItem
  * [ 73] 0x80051DD0 size:0x1C    global CarObject_GetWallPoint
- * [ 74] 0x80051DEC size:0x36C   global CarObjectManager_RunKartKartCollisionSweep
+ * [ 74] 0x80051DEC size:0x36C   global RunCollisionSweep__12clCollPlayerFv
  * [ 75] 0x80052158 size:0xA8    global __dt__12clCollPlayerFv
  * [ 76] 0x80052200 size:0x5C    global Bitset_Dtor
  * [ 77] 0x8005225C size:0x2C    global Bitset_TestBit
@@ -581,7 +581,7 @@ short CarObject_HandleItemEffect_data_803F75D0[14] = {
 #include "game/types/Vec3.h"
 
 
-/* driver-side state view consumed by ItemEffect_TryStartByCategory */
+/* driver-side state view consumed by TryStartByCategory__14ItemStateBlockFiPv */
 
 /* item category tables inside the sSpeedCurves rodata blob
  * (+0x1b9c stride 0x14 x26, +0x1da4 stride 0x18 x11, +0x1eac stride 0xc x9,
@@ -679,14 +679,14 @@ typedef struct ItemRemapEntry {
     int values[3];                     /* 0xc */
 } ItemRemapEntry;
 
-/* vtable slot 13 (offset 0x34) dispatch fn used by ItemEffect_SelectAndDispatch */
+/* vtable slot 13 (offset 0x34) dispatch fn used by SelectAndDispatch__15ItemEffectTableFiPvi */
 typedef int (*EffectDispatchFn)(void *obj, void *args, int mode);
 
 /* 58-entry x 0x64 item effect descriptor table (.rodata sItemEffectDescs) */
 struct ItemEffectDesc;
 
 /* per-desc apply hook at +0x50, invoked indirectly by ItemEffect_Dispatch
- * (isPrimary=1) and KartItem_TickActiveEffectsTwoLane (isPrimary=0) */
+ * (isPrimary=1) and TickLanes__15ItemEffectTableFv (isPrimary=0) */
 typedef void (*ItemEffectApplyFn)(const struct ItemEffectDesc *desc, clCarObject *owner,
                                   void *effectState, void *mediaReq, void *itemObj,
                                   unsigned char kind, int isPrimary);
@@ -730,7 +730,7 @@ typedef struct ItemEffectLaneRun {
 } ItemEffectLaneRun;
 
 /* cursor view of the same lane fields at displacement +0x28 (table-base walk
- * form used by KartItem_TickActiveEffectsTwoLane) */
+ * form used by TickLanes__15ItemEffectTableFv) */
 typedef struct ItemLaneRunCursor {
     char pad_0x0[0x28];
     int itemId;                        /* 0x28 */
@@ -766,7 +766,7 @@ typedef struct ObstacleHitEvent {
 
 
 
-/* --- views for ItemEffect_Trap / ItemEffect_Projectile --- */
+/* --- views for Trap__14ItemStateBlockFiPv / Projectile__14ItemStateBlockFiPv --- */
 
 /* trap effect table entry (stride 0x18, sTrapItems) */
 typedef struct TrapFxEntry {
@@ -860,7 +860,7 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject
 /* .rodata 0x802EBA18..0x802EDB20 is owned by this TU: the tables are
  * file-local, so functions that touch two or more of them address them off
  * one section anchor (lis/addi rBase, then addi rX, rBase, off), as
- * ItemEffect_TryStartByCategory does. */
+ * TryStartByCategory__14ItemStateBlockFiPv does. */
 /* element type read off the values (all floats), not from code */
 static const float sSpeedCurves[255] = {
     1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
@@ -900,7 +900,7 @@ static const float sBoostVisualBlend[8] = {
     0.625f, 0.5555556f, 0.1f, 0.0325f, 1.25f, 0.5555556f, 0.2f, 0.065f
 };
 /* Initial values of the half-extent / centre vectors in
- * CarObjectManager_RunKartKartCollisionSweep (kart A, then kart B). They are four
+ * RunCollisionSweep__12clCollPlayerFv (kart A, then kart B). They are four
  * separate objects: the function addresses them from the pooled .rodata base. */
 static const Vec3 sSweepHalfExtentA = { 0.0f, 0.0f, 0.0f };
 static const Vec3 sSweepCentreA = { 0.0f, 0.0f, 0.0f };
@@ -3506,7 +3506,7 @@ void clCarObject::OnFallOff() { /* 0x8004F6B0 size:0x1A8  KartItem_OnFallOffOrDe
     }
 }
 
-/* CarObject_HandleItemEffect inlines the cancel routine (same statements as
+/* Handle__17ItemSecondaryLaneFi inlines the cancel routine (same statements as
  * KartItem_CancelActiveEffect) three times through a one-line wrapper.
  * fakematch (hand): the three expansions only colour like the original when
  * each copy declares its locals in a different order (HIE_CancelBodyA/B/C).
@@ -3678,7 +3678,7 @@ static inline void HIE_Clear(ItemSecondaryLane *self) {
     }
 }
 
-int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  CarObject_HandleItemEffect */
+int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  Handle__17ItemSecondaryLaneFi */
     unsigned char found;
     unsigned int i;
     unsigned char found2;
@@ -3791,7 +3791,7 @@ int ItemSecondaryLane::Handle(int itemId) { /* 0x8004F858 size:0x7B8  CarObject_
     return 2;
 }
 
-int ItemEffectTable::Apply(int itemId, void *itemObj, int arg4) { /* 0x80050010 size:0x20  ItemEffect_SelectAndDispatch_Wrap */
+int ItemEffectTable::Apply(int itemId, void *itemObj, int arg4) { /* 0x80050010 size:0x20  Apply__15ItemEffectTableFiPvi */
     return this->SelectAndDispatch(itemId, itemObj, arg4);
 }
 
@@ -3840,7 +3840,7 @@ static inline int FindIgnored(int id) {
     }
     return -1;
 }
-int ItemEffectTable::SelectAndDispatch(int itemId, void *itemObj, int arg4) { /* 0x80050030 size:0x180  ItemEffect_SelectAndDispatch */
+int ItemEffectTable::SelectAndDispatch(int itemId, void *itemObj, int arg4) { /* 0x80050030 size:0x180  SelectAndDispatch__15ItemEffectTableFiPvi */
     int sel = RemapItem(itemId, itemObj);
     int id = FindIgnored(sel);
     if (id != -1) {
@@ -3857,7 +3857,7 @@ int ItemEffectTable::SelectAndDispatch(int itemId, void *itemObj, int arg4) { /*
     return GenericHandler(sel, itemObj, arg4);
 }
 
-int ItemEffectTable::GenericHandler(int itemId, void *itemObj, int arg4) { /* 0x800501B0 size:0x140 ItemEffect_GenericHandler */
+int ItemEffectTable::GenericHandler(int itemId, void *itemObj, int arg4) { /* 0x800501B0 size:0x140 GenericHandler__15ItemEffectTableFiPvi */
     unsigned int n;
     ItemEffectDesc *desc;
 
@@ -3881,7 +3881,7 @@ int ItemEffectTable::GenericHandler(int itemId, void *itemObj, int arg4) { /* 0x
 }
 
 /* GC/2.6 (TU setting) hoists the desc->laneIdx load into the prologue. */
-int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, void *itemObj, int arg4) { /* 0x800502F0 size:0x120  ItemEffect_OnHit */
+int ItemEffectTable::OnHit(const ItemEffectDesc *desc, int itemId, void *itemObj, int arg4) { /* 0x800502F0 size:0x120  OnHit__15ItemEffectTableFPC14ItemEffectDesciPvi */
     clCarObject *owner;
     void *effectState;
     void *mediaReq;
@@ -4114,7 +4114,7 @@ void ItemEffect_Dispatch(ItemEffectLane *lane_, clCarObject *owner, unsigned cha
     }
 }
 
-void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  KartItem_TickActiveEffectsTwoLane */
+void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__15ItemEffectTableFv */
     clCarObject *own2;
     clCarObject *own;
     void *est2;
@@ -4291,7 +4291,7 @@ static inline unsigned char KartItem_PlayLandingBoostSE(clCarObject *owner) {
     return 1;
 }
 
-void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410  KartItem_TickStatusEffectsByFlag */
+void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410  TickStatus__15ItemEffectTableFv */
     ItemEffectBus *bus;
     void *fx;
     unsigned char hit;
@@ -4414,7 +4414,7 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject
     /* target falls off without a return value on this path (r3 garbage) */
 }
 
-int ItemStateBlock::TryStart(int itemId, void *arg) { /* 0x800512E4 size:0x20  ItemEffect_TryStartByCategory_Wrap */
+int ItemStateBlock::TryStart(int itemId, void *arg) { /* 0x800512E4 size:0x20  TryStart__14ItemStateBlockFiPv */
     return this->TryStartByCategory(itemId, arg);
 }
 
@@ -4459,7 +4459,7 @@ static inline void TryStartBossGrab(ItemStateBlock *self, void *arg, int idx) {
     self->activeId = sBossGrabItems[idx].valB;
     self->activeFlag = sBossGrabItems[idx].valC;
 }
-int ItemStateBlock::TryStartByCategory(int itemId, void *arg) { /* 0x80051304 size:0x344  ItemEffect_TryStartByCategory */
+int ItemStateBlock::TryStartByCategory(int itemId, void *arg) { /* 0x80051304 size:0x344  TryStartByCategory__14ItemStateBlockFiPv */
     int idx;
 
     idx = ItemTable_FindProjectileItem((ItemCatEntry20 *)sProjectileItems, 0x1a, itemId);
@@ -4567,7 +4567,7 @@ static inline float ItemEffect_sqrtf(float x) {
 /* const arg: GC/2.6 then hoists the velocity loads into the prologue. The
  * three vectors have destructors; p is declared where it is filled, so its
  * cleanup range starts there as in the target's table. */
-void ItemStateBlock::Explosion(int idx, const void *arg) { /* 0x80051648 size:0x1EC  ItemEffect_Explosion */
+void ItemStateBlock::Explosion(int idx, const void *arg) { /* 0x80051648 size:0x1EC  Explosion__14ItemStateBlockFiPCv */
     const ItemObject *obj = (const ItemObject *)arg;
     Vec3c a; /* sp+0x24 */
     Vec3c d; /* sp+0x18 */
@@ -4625,10 +4625,10 @@ void ItemStateBlock::Explosion(int idx, const void *arg) { /* 0x80051648 size:0x
     *(IdFlagPair *)&this->activeId = *(const IdFlagPair *)&sExplosionItems[idx].valA;
 }
 
-/* ItemEffect_Trap / ItemEffect_Projectile: matched 2026-11-10, see regalloc_patterns §83
+/* Trap__14ItemStateBlockFiPv / Projectile__14ItemStateBlockFiPv: matched 2026-11-10, see regalloc_patterns §83
  * (literal 1/60, multiplier through Proj_scale, id/flag pair copied as a struct). */
 static inline void Proj_scale(float *v, float k) { v[0] = v[0] * k; v[1] = v[1] * k; v[2] = v[2] * k; }
-void ItemStateBlock::Trap(int idx, void *arg) { /* 0x80051834 size:0x23C  ItemEffect_Trap */
+void ItemStateBlock::Trap(int idx, void *arg) { /* 0x80051834 size:0x23C  Trap__14ItemStateBlockFiPv */
     float scale = lbl_806D26FC;
     int i;
     if (arg != 0) {
@@ -4685,7 +4685,7 @@ void ItemStateBlock::Trap(int idx, void *arg) { /* 0x80051834 size:0x23C  ItemEf
     }
 }
 
-void ItemStateBlock::Projectile(int idx, void *arg) { /* 0x80051A70 size:0x248  ItemEffect_Projectile */
+void ItemStateBlock::Projectile(int idx, void *arg) { /* 0x80051A70 size:0x248  Projectile__14ItemStateBlockFiPv */
     const ItemObject *obj = (const ItemObject *)arg;
     float mag2;
     float mag;
@@ -4806,7 +4806,7 @@ Vec3 CarObject_GetWallPoint(KartMovement *car) { /* 0x80051DD0 size:0x1C */
  * declared in the loop: assigning list.begin() to an outer one copies the
  * list<T*> iterator through the stack. */
 #pragma exceptions reset
-void clCollPlayer::RunCollisionSweep() { /* 0x80051DEC size:0x36C CarObjectManager_RunKartKartCollisionSweep */
+void clCollPlayer::RunCollisionSweep() { /* 0x80051DEC size:0x36C RunCollisionSweep__12clCollPlayerFv */
     int i;
     int j;
 

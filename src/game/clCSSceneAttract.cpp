@@ -115,8 +115,8 @@ void SpriteHandle_ResetAll(void);
 void *SceneCache_AcquireNormal(void *spr, int phase);
 void *SceneCache_AcquireModel(void *spr, int phase);
 void *SceneCache_AcquireACamera(void *spr, int phase);
-extern void ObjList_Init(struct List *l);
-extern void CacheList_Init(struct List *l);
+extern void __ct__10SceneListAFv(struct List *l);
+extern void __ct__8SprListCFv(struct List *l);
 char *AmSys_GetInfo(void);
 int isJapanese(void);
 extern unsigned int g_kartStartSlot;
@@ -498,9 +498,9 @@ extern "C" void RaceScene_LoadModeModel(clCSPartsSales2 *self, int mode);
 void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
 struct ObjListSetFull;
 ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag);
-void *CardBrowseList_ctor(void *l);
-ListHead *SprListC_dtor(ListHead *self, short flag);
-ListHead *SceneListA_dtor(ListHead *self, short flag);
+void *__ct__9LayerListFv(void *l);
+ListHead *__dt__8SprListCFv(ListHead *self, short flag);
+ListHead *__dt__10SceneListAFv(ListHead *self, short flag);
 
 }
 
@@ -696,7 +696,7 @@ extern const char *g_attractKindNames[15] = {
 #include "game/types/ListNode.h"
 #include "game/types/ListIter.h"
 #include "game/types/List.h"
-extern "C" List *LayerList_dtor(List *self, short flag);
+extern "C" List *__dt__9LayerListFv(List *self, short flag);
 
 /* TOP-END */
 
@@ -977,7 +977,7 @@ struct SceneCacheList {
 
 /* ---- formerly SceneCache_AcquireModel.c / SceneCache_AcquireACamera.c ---- */
 
-/* ---- formerly LayerList_dtor.cpp ---- */
+/* ---- formerly __dt__9LayerListFv.cpp ---- */
 /*
  * 0x8014E04C..0x8014E0C4: list holder dtor.
  */
@@ -985,7 +985,7 @@ struct SceneCacheList {
 /* TOP-END */
 
 extern "C" {
-List *LayerList_dtor(List *self, short flag);
+List *__dt__9LayerListFv(List *self, short flag);
 
 }
 
@@ -1563,9 +1563,9 @@ extern "C" void *clCSSceneAttract_Create(void);
 extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg);
 extern "C" void DrawColoredQuad(int r, int g, int b, int a, float x, float y, float w, float h);
 extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag);
-extern "C" void *CardBrowseList_ctor(void *l);
-extern "C" ListHead *SprListC_dtor(ListHead *self, short flag);
-extern "C" ListHead *SceneListA_dtor(ListHead *self, short flag);
+extern "C" void *__ct__9LayerListFv(void *l);
+extern "C" ListHead *__dt__8SprListCFv(ListHead *self, short flag);
+extern "C" ListHead *__dt__10SceneListAFv(ListHead *self, short flag);
 
 inline SprInst::~SprInst() {}
 inline void clCSSceneAttract::clTaskInterface::Draw() {}
@@ -1573,7 +1573,7 @@ inline unsigned char clCSSceneAttract::clTaskInterface::IsDone() { return 1; }
 inline void clCSSceneAttract::clTaskInterface::Update() {}
 inline void clCSSceneAttract::clTaskInterface::Release() {}
 
-extern "C" ListHead *SceneListA_dtor(ListHead *self, short flag) {
+extern "C" ListHead *__dt__10SceneListAFv(ListHead *self, short flag) {
     if (self != 0) {
         if (self != 0) {
             if (self != 0) {
@@ -1591,7 +1591,7 @@ extern "C" ListHead *SceneListA_dtor(ListHead *self, short flag) {
     }
     return self;
 }
-extern "C" ListHead *SprListC_dtor(ListHead *self, short flag) {
+extern "C" ListHead *__dt__8SprListCFv(ListHead *self, short flag) {
     if (self != 0) {
         if (self != 0) {
             if (self != 0) {
@@ -1609,7 +1609,7 @@ extern "C" ListHead *SprListC_dtor(ListHead *self, short flag) {
     }
     return self;
 }
-extern "C" void *CardBrowseList_ctor(void *l) {
+extern "C" void *__ct__9LayerListFv(void *l) {
     CardBrowseList_Init(l);
     return l;
 }
@@ -2398,7 +2398,7 @@ extern "C" ObjListSetFull *ObjListSetFull_Destroy(ObjListSetFull *o, short flag)
                 ObjList_Erase(&r, &o->objs, &p);
             }
         }
-        __destroy_arr(o->sub, (void *)LayerList_dtor, 0xc, 2);
+        __destroy_arr(o->sub, (void *)__dt__9LayerListFv, 0xc, 2);
         ModelsDtor3(&o->models);
         ObjsDtor3(&o->objs);
         if (flag > 0) {
@@ -4218,7 +4218,7 @@ extern "C" void *clCSPartsSales_Create(int a) {
     Frame_UpdatePerFrameState();
     return new clCSPartsSales(a);
 }
-extern "C" List *LayerList_dtor(List *self, short flag)
+extern "C" List *__dt__9LayerListFv(List *self, short flag)
 {
     if (self) {
         if (self) {
@@ -4531,14 +4531,14 @@ extern "C" void ObjList_Erase(LIter *ret_, void *list, LIter *it_)
     ret->n = r;
 }
 
-extern "C" ListPos ObjList_Insert(List *l, const ListPos &pos, const ListValue &value)
+extern "C" ListPos insert__14SceneCacheListFRC14SceneCacheIterRC15SceneCacheEntry(List *l, const ListPos &pos, const ListValue &value)
 {
     ListNodeGuard guard(&l->head.prev, (ListValueNode *)Alloc(sizeof(ListValueNode)));
     new (&guard.node->value) ListValue(value);
     return InsertNode(l, pos.n, guard.Release());
 }
 
-extern "C" void ObjList_Init(List *l)
+extern "C" void __ct__10SceneListAFv(List *l)
 {
     ListNode *h = &l->head;
     l->size = 0;
@@ -4586,7 +4586,7 @@ extern "C" ListPos CacheList_Insert(List *l, const ListPos &pos, const ListValue
     return InsertNode(l, pos.n, guard.Release());
 }
 
-extern "C" void CacheList_Init(List *l)
+extern "C" void __ct__8SprListCFv(List *l)
 {
     ListNode *h = &l->head;
     l->size = 0;

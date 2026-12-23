@@ -1364,3 +1364,54 @@ Offset- or number-style names left alone, and why:
   where the class is incomplete or a stand-in at the call, so the callers
   first need the real class in view): SpritePairOwner_dtor,
   SpriteAnimHandle_Destroy, VisualEffectHolder_Dtor, TPLHolder_dtor.
+- 12-23, lane 1: 50 member functions whose symbols still had C names now use their mangled names (symbols.txt, extab_order.json, text_order.json and comments; no code change):
+  Jyugemu_ReverseFlag_SetEnable -> SetEnable__18JyugemuReverseFlagFUc
+  KartEffectFadeTransit_Dtor -> __dt__21KartEffectFadeTransitFv
+  ItemEffect_GenericHandler -> GenericHandler__15ItemEffectTableFiPvi
+  CarObjectManager_RunKartKartCollisionSweep -> RunCollisionSweep__12clCollPlayerFv
+  ItemEffect_TryStartByCategory -> TryStartByCategory__14ItemStateBlockFiPv
+  ItemEffect_Explosion -> Explosion__14ItemStateBlockFiPCv
+  ItemEffect_Trap -> Trap__14ItemStateBlockFiPv
+  ItemEffect_Projectile -> Projectile__14ItemStateBlockFiPv
+  ItemEffect_SelectAndDispatch_Wrap -> Apply__15ItemEffectTableFiPvi
+  CarObject_HandleItemEffect -> Handle__17ItemSecondaryLaneFi
+  ItemEffect_OnHit -> OnHit__15ItemEffectTableFPC14ItemEffectDesciPvi
+  ItemEffect_SelectAndDispatch -> SelectAndDispatch__15ItemEffectTableFiPvi
+  KartItem_TickActiveEffectsTwoLane -> TickLanes__15ItemEffectTableFv
+  KartItem_TickStatusEffectsByFlag -> TickStatus__15ItemEffectTableFv
+  ItemEffect_TryStartByCategory_Wrap -> TryStart__14ItemStateBlockFiPv
+  KartEffectFadeTransit_Init -> __ct__21KartEffectFadeTransitFP12KartMovementP13TornadoEffectP12clPlayCameraUc
+  CardEntry_dtor -> __dt__9CardEntryFv
+  CardBuy_ctor -> __ct__7CardBuyFUc
+  CoinWait_ctor -> __ct__8CoinWaitFv
+  CardRead_ctor -> __ct__8CardReadFUc
+  NameEntry_BuildKeys -> BuildKeys__9NameEntryFv
+  KeyBoard_Navigate -> Navigate__8KeyBoardFv
+  NameBuf_Add -> Add__7NameBufFUs
+  NameEntry_DrawKeys -> DrawKeys__9NameEntryFv
+  NameEntry_Commit -> Commit__9NameEntryFv
+  ObjList_Insert -> insert__14SceneCacheListFRC14SceneCacheIterRC15SceneCacheEntry
+  ObjList_Init -> __ct__10SceneListAFv
+  SceneListA_dtor -> __dt__10SceneListAFv
+  CacheList_Init -> __ct__8SprListCFv
+  SprListC_dtor -> __dt__8SprListCFv
+  CardBrowseList_ctor -> __ct__9LayerListFv
+  LayerList_dtor -> __dt__9LayerListFv
+  TireSprite_Draw -> TireSprite_Draw__FP10TireSprite
+  MenuScene_Dispatch -> Update__6clFlowFv
+  JvsInput_TickPoll -> Tick__12clInputJAMMAFv
+  ActionSpeedScale_Process -> Process__Q213nsEffectSpeed18clActionSpeedScaleFv
+  MiyazakiConsole_VoicePlayerMenu -> MiyazakiConsole_VoicePlayerMenu__5view7FiPviiUi
+  CardTaskPrintJob_InitStateVector -> __ct__10PrintStateFv
+  MemoryManager_TimedFreeIfActive -> __dt__10PrintStateFv
+  DigitListBase_ctor -> __ct__13DigitListBaseFv
+  DigitListMid_Init -> Init__12DigitListMidFiPCi
+  ItemEffectState_DefaultInit -> __ct__11EffectStateFP10KartDriver
+  ItemEffectBus_Init -> __ct__9EffectBusFP10KartDriver
+  SprMgr_dtor -> __dt__6SprMgrFv
+  CarObject_MainUpdate -> MainUpdate__11clCarObjectFPv
+  CarObject_ProcessWarpAndDash -> ProcessWarp__11clCarObjectFv
+  CarObject_UpdateCoinSpeedBonus -> UpdateCoinBonus__11clCarObjectFv
+  KartItem_ApplyImpactImpulseAndRumble -> ApplyImpact__11clCarObjectFifff
+  KartItem_PerFrameStep -> PerFrameStep__11clCarObjectFPv
+  KartItem_Tick -> Tick__11clCarObjectFv
