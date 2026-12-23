@@ -7672,6 +7672,10 @@ a block that ends where its range ends.
 - PlayerData_LoadFromCard: Sci2Card_BuildRetryReceiptLine.c calls it on
   g_playerData_p23, its CardReadPlayer copy view of g_playerData.
 - PlayerData_RecordCupClear: its one caller sits in MiniGame.c's C region.
+- clMnTimeSprTask_SetTimer, clMnHandleTask_Close, clMnPedalSprTask_Close:
+  CardSetupFlowDraw.cpp calls them on hand-written __dynamic_cast results
+  against its own RTTI objects, and including types/clMnTimeSprTask.h there
+  moves its data (the class header's RTTI strings).
 - KartDriver_GetJObjRootIfReady: the enemy AI calls it on `void *` drivers.
 - clCSSceneAttract: `delete drivers[i]` is 4 bytes shorter than the
   KartDriver_Dtor call, so the calls stay.
