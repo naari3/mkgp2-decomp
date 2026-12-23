@@ -1,4 +1,5 @@
 #include <triforce/amnet_priv.h>
+#include "triforce/amnet.h"
 
 s32 Net_SendChannel(u8 ch) {
     OSSemaphore* sem = &g_amNet.sem;

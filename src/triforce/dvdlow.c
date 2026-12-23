@@ -1,4 +1,5 @@
 #include "game/types/reg_args.h"
+#include "triforce/dikey.h"
 /* Triforce replacement for dvdlow.c: DI commands go to the AM baseboard. */
 #include <dolphin.h>
 #include <dolphin/dvd.h>
@@ -52,10 +53,7 @@ extern void __DVDSetOptionalCommandChecker(void (*)(DVDCommandBlock*, DVDLowCall
 extern void __DVDSetImmCommand(u32 cmd);
 extern void __DVDSetDmaCommand(u32 cmd);
 extern void AmRand_Seed(REG_ARGS1(u32 seed));
-extern void DIKey_Save(void);
 extern u32 AmRand_Range(u32, u32);
-extern void DIKey_Begin(u32, u32, u32);
-extern BOOL DIKey_SendStep(void);
 
 static void CommandChecker(DVDCommandBlock* block, DVDLowCallback cb);
 BOOL DI_DMA_Write_LowLevel(void* addr, u32 length, u32 offset, DVDLowCallback callback);

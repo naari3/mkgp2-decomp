@@ -9,19 +9,12 @@
  * version and 0x301 serial, of the media board (device mask 0) or the
  * network board (0x80000000), and 0x100, whose reply AmSys stores as its IP. */
 #include <dolphin.h>
+#include "triforce/amsock.h"
+#include "triforce/amnet.h"
 #include <string.h>
 
 #include "triforce/net_packet.h"
 
-extern BOOL NetChan_HasReply(u8 id);
-extern s32 NetChan_SetDevice(u8 id, u8 dev);
-extern NetPacket* NetChan_GetTx(u8 id);
-extern NetPacket* NetChan_GetRx(u8 id);
-extern s32 NetChan_Free(u8 id);
-extern u8 NetChan_Alloc(void);
-extern s32 NetChan_Send(u8 id);
-extern s32 Net_GetTimeout(void);
-extern s32 Net_FindDevice(s32 mask, u8* out);
 
 #define BSWAP16(v) ((((v) << 8) & 0xFF00) | (((v) >> 8) & 0xFF))
 #define BSWAP32(v) (((v) << 24) | (((v) << 8) & 0xFF0000) | (((v) >> 8) & 0xFF00) | ((v) >> 24))

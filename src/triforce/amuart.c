@@ -1,6 +1,7 @@
 /* Triforce JVS-side serial channels: two receive rings filled by the JVS
  * I/O layer, drained into a scratch buffer and forwarded each frame. */
 #include <dolphin.h>
+#include "triforce/amuart.h"
 #include <string.h>
 
 #include <triforce/amuart_private.h>

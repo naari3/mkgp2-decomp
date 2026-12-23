@@ -1,4 +1,5 @@
 #include <triforce/jvsio_private.h>
+#include "triforce/jvsio_access.h"
 
 u8* Jvs_GetNodeCountPtr(void) {
     return &g_jvsCmd.nodeCount;

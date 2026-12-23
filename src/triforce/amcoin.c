@@ -1,4 +1,5 @@
 #include <triforce/amcoin_private.h>
+#include "triforce/amcoin.h"
 #include <stdio.h>
 #include <string.h>
 

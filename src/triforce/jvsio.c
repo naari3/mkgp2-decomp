@@ -1,4 +1,5 @@
 #include "game/types/shared_data.h"
+#include "triforce/jvsio.h"
 #ifndef __MWERKS__ /* the names other units use (tools/alias_census.py) */
 /* In front of the headers on purpose: JvsReq has a member called `cmd`, and
  * the macro has to rename it in its declaration as well as in its uses. */
