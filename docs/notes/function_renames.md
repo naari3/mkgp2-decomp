@@ -1427,3 +1427,16 @@ Offset- or number-style names left alone, and why:
   KartItem_ApplyImpactImpulseAndRumble -> ApplyImpact__11clCarObjectFifff
   KartItem_PerFrameStep -> PerFrameStep__11clCarObjectFPv
   KartItem_Tick -> Tick__11clCarObjectFv
+- 12-23, lane 1: clCarObject members whose callers used C names now called as
+  members, symbols mangled: CarObject_GetKartMovementPtr -> GetMovement,
+  KartItem_GetCarObjectSoundCh -> GetTornado, CarObject_SetRotation ->
+  SetRotation (const), KartItem_SetCarVelocityVec3 -> SetVelocity,
+  KartItem_SetMaxFallSpeed -> SetMaxFallSpeed, KartItem_StopCarObjectSE ->
+  SetTireColorY, KartItem_IsJumping -> IsJumping, CoinEvent_PlayAlternatingSE
+  -> PlayCoinSE, CoinEvent_PlaySE_0x13 -> PlayCoinMissSE, ItemUse_Gateway ->
+  UseItem (returns unsigned char), KartItem_PlaySE_0x09 -> PlaySE09,
+  KartMovement_SetMueScale -> SetGripScale (all __11clCarObject). The kart
+  pointers PathEntry::item, C7ItemOwners::kart and SpeedInitOwner::kart are
+  clCarObject *, and so are the constructor parameters:
+  __ct__12C7ItemOwnersFPv -> __ct__12C7ItemOwnersFP11clCarObject,
+  __ct__14SpeedInitOwnerFPv -> __ct__14SpeedInitOwnerFP11clCarObject.

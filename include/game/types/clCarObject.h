@@ -106,7 +106,7 @@ public:
     void SetPosition(void *pos);
     void SetMatrix(float *mtx) const;
     void SetRotation(float *m) const;
-    int UseItem(int item, float distance);
+    unsigned char UseItem(int item, float distance);
     void ApplyImpact(int mode, float x, float y, float z);
     void Tick();
     void PerFrameStep(void *arg);
