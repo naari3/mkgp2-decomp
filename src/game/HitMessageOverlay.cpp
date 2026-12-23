@@ -54,9 +54,7 @@ clFloatCounter *g_hitMessageBlinkTween;
 int g_hitMessageEmblemRes;
 int g_hitMessageScaleIndex;
 
-extern int FaceEffect_GetNameRes(int set, int character, int alt);
 #include "game/FaceEffect.h"
-extern unsigned char FaceEffect_IsEmblemId__Fi(int line);
 #include "game/types/tween_set_order.h"
 #include "game/SpriteHandle.h"
 #include "game/clGame.h"

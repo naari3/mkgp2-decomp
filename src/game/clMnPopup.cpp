@@ -44,7 +44,6 @@ int MsgPopup_GetBadge(int msg);
 #include "game/clFloatCntScheduler.h"
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *a, TextManager *tm, int layer);
-void TexMgr_SetScale(TextManager *tm, float sx, float sy);
 #include "game/Debug.h"
 class clMnTaskManager;
 extern "C" {

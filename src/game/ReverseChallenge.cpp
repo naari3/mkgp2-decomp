@@ -93,12 +93,9 @@ extern "C" {
 void CObj_DebugVizPathFlush(void *);
 void KartItem_RenderPipelinedWithEffects(void *, int);
 #include "game/LakituStart.h"
-void CourseEnvironment_RenderObjects_Timed(void *);
-void CourseEnvironment_RenderSubsystemPass2_Timed(void *);
 void ItemObjectManager_Render(void);
 void BananaField_Render(void *);
 void DrawEffect_TickAndCull(void);
-void CourseEnvironment_RenderSubsystemPass4_Timed(void *);
 #include "game/TransitionEffect.h"
 void HudManager_DrawMasked(void *, unsigned int);
 void HudManager_DrawAll(void *);

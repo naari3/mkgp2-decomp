@@ -21,7 +21,6 @@ void operator delete(void *) throw();
 
 extern "C" {
 #include "game/Mtx4x4_TransposeTo4x3.h"
-void *GetEnemyParam();
 extern int g_roundIndex, g_cupId;
 }
 
@@ -80,7 +79,6 @@ extern "C" unsigned char PathFollower_IsItemLocked(void *follower);
 extern "C" {
 #include "game/EnemyItemTable.h"
 extern int EnemyItemTable_GetEffectKind(void *, int);
-extern int EnemyItemTable_GetDuration(void *, int);
 extern void ItemHolder_SetItem(void *, int, int);
 extern void ItemHolder_Update(void *);
 extern int ItemHolder_GetEffectCategory(void *);

@@ -21,7 +21,6 @@
 
 
 extern "C" {
-void TexMgr_SetScale(TextManager *t, float sx, float sy);
 void *TextRenderer_GetInstance(void);
 void TextRenderer_Draw(void *list, TextManager *t, int layer);
 /* The TextRow part reads its own pool (.sdata2 0x806DAEC0..0x806DAED8,

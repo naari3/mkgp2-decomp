@@ -336,7 +336,6 @@ void Item_Tick_PumpShot(ItemObject *self)
 
 /* Triple-item throw phase: swing the held item, aim at the nearest kart and release it. */
 
-extern void AnimState_SetGlobalScale(void *anim, float s);
 extern void AnimState_SetEnabledTimers(void *anim, float t);
 #include "game/AnimState.h"
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, void *);
@@ -676,7 +675,6 @@ AnimEntry g_pumpAnimB[7] = {
     { 13, { 0, 0, 0 }, 0 }
 };
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(ItemObject *));
-extern void AnimStatePool_Free(void *p);
 extern void Item_Pump_Held(ItemObject *self, LauncherItemWork *sub);
 extern void Item_Pump_MountedAimFire(ItemObject *self, LauncherItemWork *sub);
 extern int g_pumpSpriteClass;
