@@ -414,6 +414,12 @@ Equivalent = config.non_matching  # Object should be linked when configured with
 # are left out of the build and the target objects are linked instead, so
 # main.dol stays OK and only their functions are missing from the report.
 HAVE_MSL_CPP = os.path.isfile("build/msl_cw25/MSL_C++/MSL_Common/Include/deque")
+if HAVE_MSL_CPP:
+    # Lines where the game's MSL differs from the fetched 2.5 copy
+    # (tools/fetch_msl.py REVISION_FIXES); a tree fetched earlier gets them here.
+    from tools.fetch_msl import apply_revision_fixes
+
+    apply_revision_fixes()
 _msl_skipped = []
 
 
@@ -438,9 +444,7 @@ config.libs = [
         "cflags": cflags_base,
         "progress_category": "game",
         "objects": [
-            Object(Matching, "init/__check_pad3.c"),
             Object(Matching, "init/__start.c", extra_cflags=["-i src/Runtime.PPCEABI.H/include"]),
-            Object(Matching, "init/debug_bba.c"),
             Object(Matching, "init/__ppc_eabi_init.c"),
         ],
     },
@@ -450,15 +454,8 @@ config.libs = [
         "cflags": cflags_base,
         "progress_category": "sdk",
         "objects": [
-            Object(Matching, "init/__init_hardware.c"),
-            Object(Matching, "init/__flush_cache.c"),
-            Object(Matching, "init/memset_returning_dst.c"),
-            Object(Matching, "init/memcpy_bytewise.c"),
             Object(Matching, "init/__exception.s"),
-            Object(Matching, "init/OSResetSystem_NoArgs.c"),
-            Object(Matching, "init/memset.c"),
-            Object(Matching, "init/__fill_mem.c"),
-            Object(Matching, "init/memcpy.c"),
+            Object(Matching, "init/__mem.c"),
         ],
     },
     {
@@ -484,10 +481,7 @@ config.libs = [
             Object(Matching, "sysdolphin/baselib/video.c"),
             Object(Matching, "sysdolphin/baselib/dobj.c"),
             Object(Matching, "sysdolphin/baselib/tobj.c"),
-            Object(Matching, "sysdolphin/baselib/state.c"),
-            Object(Matching, "sysdolphin/baselib/state_render.c"),
-            Object(Matching, "sysdolphin/baselib/state_color.c", mw_version="GC/2.7"),
-            Object(Matching, "sysdolphin/baselib/state_cache.c"),
+            Object(Matching, "sysdolphin/baselib/state.c", mw_version="GC/2.7"),
             Object(Matching, "sysdolphin/baselib/tev.c"),
             Object(Matching, "sysdolphin/baselib/mobj.c"),
             Object(Matching, "sysdolphin/baselib/lobj.c"),
@@ -507,7 +501,7 @@ config.libs = [
             Object(Matching, "sysdolphin/baselib/fog.c"),
             Object(Matching, "sysdolphin/baselib/archive.c"),
             Object(Matching, "sysdolphin/baselib/hash.c"),
-            Object(Matching, "sysdolphin/baselib/texp.c"),
+            Object(Matching, "sysdolphin/baselib/texp.c", extra_cflags=["-O3,p"]),
             Object(Matching, "sysdolphin/baselib/texpdag.c"),
             Object(Matching, "sysdolphin/baselib/debug.c"),
             Object(Matching, "sysdolphin/baselib/class.c"),
@@ -650,7 +644,7 @@ config.libs = [
             Object(Matching, "game/TornadoEffect.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-rostr", "-inline deferred", "-use_lmw_stmw on"]),
             Object(Matching, "game/CarBodyDamage.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-sym on"]),
             Object(Matching, "game/KartEffectFadeTransit.c", extra_cflags=["-Cpp_exceptions on"]),
-            Object(Matching, "game/KartItemRender.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline deferred", "-rostr"]),
+            Object(Matching, "game/KartItemRender.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-inline deferred", "-rostr", "-i include/libc"]),
             Object(Matching, "game/EffectSteering.c", extab_padding=b"", extra_cflags=["-lang=c++", "-Cpp_exceptions on", "-RTTI on", "-rostr", "-sym on"]),
             Object(Matching, "game/DemoFlow_ResetTwoFlags.c"),
             Object(Matching, "game/PreloadItemResources.c", extra_cflags=["-Cpp_exceptions on"]),
@@ -685,7 +679,7 @@ config.libs = [
             Object(Matching, "game/GameMode_TitleSelect.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-sym on"]),  #g2
             Object(Matching, "game/SpecialFaceTables.c"),
             Object(Matching, "game/RankLog.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred,noauto", "-use_lmw_stmw on", "-sym on"]),
-            Object(Matching, "game/DbgMenu.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on"], extab_padding=b""),  #g2
+            Object(Matching, "game/DbgMenu.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on", "-i include/libc"], extab_padding=b""),  #g2
             MslObject(Matching, "game/ShadowAreaMgr.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on", *cflags_msl_cpp]),  #g2
             Object(Matching, "game/ShellPile.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/ItemObject_Tick.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
@@ -780,8 +774,7 @@ config.libs = [
             Object(Matching, "game/clFlowCup.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred"]),
             Object(Matching, "game/YamanaScene_Create.c"),
             Object(Matching, "game/NamCam.c", extab_padding=b"", extra_cflags=["-rostr", "-inline deferred", "-use_lmw_stmw on"]),
-            Object(Matching, "game/WarpZoneVector_Insert.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-rostr", "-inline noauto,deferred", "-sym on"]),
-            Object(Matching, "game/WarpDashMgr.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-sym on"]),
+            MslObject(Matching, "game/WarpDashMgr.cpp", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-sym on", *cflags_msl_cpp]),
             Object(Matching, "game/WarpZone_Dtor.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred"]),
             MslObject(Matching, "game/clFlow.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred", "-use_lmw_stmw on", *cflags_msl_cpp]),
             Object(Matching, "game/UISeHelpers.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
@@ -1134,8 +1127,7 @@ config.libs = [
         "cflags": cflags_base,
         "progress_category": "game",
         "objects": [
-            Object(Matching, "util/bitpack_read.c", extra_cflags=["-rostr", "-use_lmw_stmw on"]),
-            Object(Matching, "util/bitpack.c", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on"]),
+            Object(Matching, "util/bitpack.c", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-use_lmw_stmw on"]),
         ],
     },
     {
@@ -1390,7 +1382,6 @@ config.libs = [
             Object(Matching, "triforce/jvsio.c"),
             Object(Matching, "triforce/dvdlow_data.c", extra_cflags=["-O4,p", "-inline noauto"]),
             Object(Matching, "triforce/dvdlow.c", extra_cflags=["-O4,p", "-inline noauto"]),
-            Object(Matching, "triforce/jvsio_access.c"),
             Object(Matching, "triforce/dikey.c", extra_cflags=["-O4,p", "-inline noauto"]),
             Object(Matching, "triforce/random.c", extra_cflags=["-O4,p", "-inline noauto"]),
             Object(Matching, "triforce/dvdcmd.c", extra_cflags=["-O4,p", "-inline noauto"]),
@@ -1434,7 +1425,7 @@ config.libs = [
             Object(Matching, "TRK_MINNOW_DOLPHIN/mutex_TRK.c"),
             Object(Matching, "TRK_MINNOW_DOLPHIN/notify.c"),
             Object(Matching, "TRK_MINNOW_DOLPHIN/flush_cache.c"),
-            Object(Matching, "TRK_MINNOW_DOLPHIN/mem_TRK.c"),
+            Object(Matching, "TRK_MINNOW_DOLPHIN/mem_TRK.c", extra_cflags=["-inline noauto"]),
             Object(Matching, "TRK_MINNOW_DOLPHIN/mpc_7xx_603e.c"),
             Object(Matching, "TRK_MINNOW_DOLPHIN/main_TRK.c"),
             Object(Matching, "TRK_MINNOW_DOLPHIN/dolphin_trk_glue.c"),

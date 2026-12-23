@@ -2,6 +2,7 @@
  * clHidaka and clHidaka_test01..13 own compiler-emitted vtables and RTTI.
  * The unconverted test00 scene keeps its existing external table. */
 
+#include <dolphin/gx/GXEnum.h>
 #include "game/sprite/Sprite.h"
 #include "game/GameIds.h"
 #include "game/InputButtons.h"
@@ -638,11 +639,11 @@ static inline void DbgScene_Setup2D(void)
     float d;
 
     GXSetZCompLoc(0);
-    GXSetZMode(0, 7, 1);
-    GXSetCullMode(2);
+    GXSetZMode(0, GX_ALWAYS, 1);
+    GXSetCullMode(GX_CULL_BACK);
     GXSetViewport(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f);
     C_MTXOrtho(proj, 240.0f, -240.0f, -320.0f, 320.0f, 100.0f, 1000.0f);
-    GXSetProjection(proj, 1);
+    GXSetProjection(proj, GX_ORTHOGRAPHIC);
     GXSetScissor(0, 0, 0x280, 0x1E0);
     up.x = 0.0f;
     up.y = -1.0f;
@@ -655,10 +656,10 @@ static inline void DbgScene_Setup2D(void)
     at.y = eye.y;
     at.z = up.x;
     C_MTXLookAt(view, &eye, &up, &at);
-    GXLoadPosMtxImm(view, 0);
-    GXSetCurrentMtx(0);
-    GXSetAlphaCompare(4, 0, 1, 4, 0);
-    GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
+    GXLoadPosMtxImm(view, GX_PNMTX0);
+    GXSetCurrentMtx(GX_PNMTX0);
+    GXSetAlphaCompare(GX_GREATER, 0, GX_AOP_OR, GX_GREATER, 0);
+    GXSetChanCtrl(GX_COLOR0A0, 0, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_NONE, GX_AF_NONE);
 }
 
 static inline void Particle_Reset(Particle *e, void *anim)
@@ -838,20 +839,20 @@ extern "C" void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int idx)
     float w;
     float h;
 
-    GXSetBlendMode(1, 4, 5, 0xF);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
     GXSetNumTexGens(1);
-    GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
     GXSetNumChans(1);
     GXSetNumTevStages(1);
-    GXSetTevOrder(0, 0, 0, 4);
-    GXSetTevOp(0, 0);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
     GXClearVtxDesc();
-    GXSetVtxDesc(9, 1);
-    GXSetVtxAttrFmt(0, 9, 0, 4, 0);
-    GXSetVtxDesc(0xB, 1);
-    GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
-    GXSetVtxDesc(0xD, 1);
-    GXSetVtxAttrFmt(0, 0xD, 1, 4, 0);
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XY, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
     e = (TexPalEntry *)TEXGetPaletteEntry(set->pal, idx);
     if (e->ci != 0) {
         int k;
@@ -864,15 +865,15 @@ extern "C" void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int idx)
             GXLoadTlut(set->ci + idx * 0xC, set->color);
             g_dbgLoadedTlut[k] = set->ci;
         }
-        GXLoadTexObj(set->rgb + idx * 0x20, 0);
+        GXLoadTexObj(set->rgb + idx * 0x20, GX_TEXMAP0);
     } else {
-        GXLoadTexObj(set->rgb + idx * 0x20, 0);
+        GXLoadTexObj(set->rgb + idx * 0x20, GX_TEXMAP0);
     }
     w = e->tex->width;
     h = e->tex->height;
     x = r->x;
     y = r->y;
-    GXBegin(0x80, 0, 4);
+    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     {
         float zero = 0.0f;
         float one = 1.0f;
@@ -1475,36 +1476,36 @@ void clHidaka_test03::Draw()
         SpriteHandle_DrawAllLayersThunk2();
     }
     DbgScene_Setup2D();
-    GXSetBlendMode(1, 4, 5, 0xF);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
     GXSetNumTexGens(2);
-    GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
-    GXSetTexCoordGen2(1, 1, 5, 0x3C, 0, 0x7D);
+    GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
+    GXSetTexCoordGen2(GX_TEXCOORD1, GX_TG_MTX2x4, GX_TG_TEX1, GX_IDENTITY, 0, GX_PTIDENTITY);
     GXSetNumChans(1);
     GXSetNumTevStages(2);
-    GXSetTevOrder(0, 0, 0, 4);
-    GXSetTevOrder(1, 1, 1, 0xFF);
-    GXSetTevOp(0, 0);
-    GXSetTevColorIn(1, 0, 0xF, 0xF, 0xF);
-    GXSetTevColorOp(1, 0, 0, 0, 1, 0);
-    GXSetTevAlphaIn(1, 7, 4, 0, 7);
-    GXSetTevAlphaOp(1, 0, 0, 0, 1, 0);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    GXSetTevOrder(GX_TEVSTAGE1, GX_TEXCOORD1, GX_TEXMAP1, GX_COLOR_NULL);
+    GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
+    GXSetTevColorIn(GX_TEVSTAGE1, GX_CC_CPREV, GX_CC_ZERO, GX_CC_ZERO, GX_CC_ZERO);
+    GXSetTevColorOp(GX_TEVSTAGE1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE1, GX_CA_ZERO, GX_CA_TEXA, GX_CA_APREV, GX_CA_ZERO);
+    GXSetTevAlphaOp(GX_TEVSTAGE1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
     GXClearVtxDesc();
-    GXSetVtxDesc(9, 1);
-    GXSetVtxAttrFmt(0, 9, 0, 4, 0);
-    GXSetVtxDesc(0xB, 1);
-    GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
-    GXSetVtxDesc(0xD, 1);
-    GXSetVtxAttrFmt(0, 0xD, 1, 4, 0);
-    GXSetVtxDesc(0xE, 1);
-    GXSetVtxAttrFmt(0, 0xE, 1, 4, 0);
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XY, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+    GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
+    GXSetVtxDesc(GX_VA_TEX1, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX1, GX_TEX_ST, GX_F32, 0);
     set = &g_dbgAkabeiPalette;
     e0 = (TexPalEntry *)TEXGetPaletteEntry(set->pal, 0);
     e1 = (TexPalEntry *)TEXGetPaletteEntry(g_dbgAkabeiPalette.pal, 1);
-    GXLoadTexObj(g_dbgAkabeiPalette.rgb, 0);
+    GXLoadTexObj(g_dbgAkabeiPalette.rgb, GX_TEXMAP0);
     if (e0->ci != 0) {
         GXLoadTlut(set->ci, 0);
     }
-    GXLoadTexObj(set->rgb + 0x20, 1);
+    GXLoadTexObj(set->rgb + 0x20, GX_TEXMAP1);
     if (e1->ci != 0) {
         GXLoadTlut(set->ci + 0xC, 1);
     }
@@ -1526,7 +1527,7 @@ void clHidaka_test03::Draw()
     uv[2][1] = 1.0f;
     uv[3][0] = 0.0f;
     uv[3][1] = 1.0f;
-    GXBegin(0x80, 0, 4);
+    GXBegin(GX_QUADS, GX_VTXFMT0, 4);
     for (i = 0; i < 4; i++) {
         Vtx(pos[i], uv[i]);
     }

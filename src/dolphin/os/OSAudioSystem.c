@@ -77,7 +77,10 @@ void __OSInitAudioSystem(void) {
         ASSERTMSGLINE(193, 0, "__OSInitAudioSystem(): DSP returns invalid message");
     }
 
-    reg16 != 0x81800;  // fake but fixes reg alloc on retail
+    /* fakematch (source shape): an expression statement with no effect; without
+     * it reg16 gets another register (tried 12-23). Probably the remnant of a
+     * check the debug SDK makes here. natural: no statement. */
+    reg16 != 0x81800;
     __DSPRegs[5] |= 4;
     __DSPRegs[5] = 0x8AC;
     __DSPRegs[5] |= 1;

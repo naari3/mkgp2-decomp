@@ -2,18 +2,18 @@
 #define GAME_WARPDASHMGR_H
 
 #include "game/types/WarpZone.h"
-#include "game/types/WarpZoneVectorStorage.h"
+extern "C++" {
+#include <vector>
+}
 
-/* std::vector<WarpZone>; ~WarpZoneVectorStorage is out of line in
- * WarpZoneVector_Insert.cpp. */
-struct WarpZoneList : WarpZoneVectorStorage {
-    const WarpZone &operator[](unsigned int index) const { return data[index]; }
-    ~WarpZoneList() {}
-};
+/* The image's WarpZone::operator= (0x800AA868) is a 0x20-byte function that
+ * calls itself. Nothing reaches it at run time: the lists are only filled
+ * by reserve + push_back, which copy-construct. It is defined here and not
+ * in WarpZone.h because its .text comes after <algorithm>'s, while
+ * ~WarpZone (WarpZone.h) comes before <vector>'s. */
+inline WarpZone &WarpZone::operator=(const WarpZone &rhs) { return *this = rhs; }
 
-struct WarpZoneSet : WarpZoneList {
-    ~WarpZoneSet() {}
-};
+typedef std::vector<WarpZone> WarpZoneSet;
 
 struct WarpZoneSource { const WarpNode *zones; int count; };
 

@@ -1,4 +1,8 @@
 #include "mkgp2_names.h"
+/* A file setting (this unit's build option in the original): with it the six
+ * function-local inline_max_size pragmas (600, one 550) are not needed; the
+ * default size, 300, 400, 512 and 1000 do not match (12-23). */
+#pragma inline_max_size(600)
 /* mkgp2's HSD 1.3 jobj.h has non-static inlines: their outlined copies are
  * weak and the linker keeps the global ones from the jobj*.c TUs above. */
 #define HSD_JObjMtxIsDirty jobj_header_mtx_is_dirty
@@ -69,8 +73,6 @@ void HSD_JObjCheckDepend(HSD_JObj* jobj)
     }
 }
 
-#pragma push
-#pragma inline_max_size(600)
 void HSD_JObjCheckDependAll(HSD_JObj* jobj)
 {
     HSD_JObj* child;
@@ -85,7 +87,6 @@ void HSD_JObjCheckDependAll(HSD_JObj* jobj)
         }
     }
 }
-#pragma pop
 
 double acos(double);
 
@@ -308,8 +309,6 @@ void HSD_JObjReqAnimByFlags(HSD_JObj* jobj, u32 flags, f32 frame)
 
 /* The child walk is inlined five levels deep in the target, which needs a
  * larger auto-inline size budget than the default. */
-#pragma push
-#pragma inline_max_size(600)
 void HSD_JObjReqAnimAllByFlags(HSD_JObj* jobj, u32 flags, f32 frame)
 {
     HSD_JObj* child;
@@ -324,7 +323,6 @@ void HSD_JObjReqAnimAllByFlags(HSD_JObj* jobj, u32 flags, f32 frame)
         }
     }
 }
-#pragma pop
 
 void HSD_JObjReqAnimAll(HSD_JObj* jobj, f32 frame)
 {
@@ -407,6 +405,9 @@ void HSD_JObjAddAnimAll(HSD_JObj* jobj, HSD_AnimJoint* ajoint,
 }
 
 typedef void (*ufc_callback)(HSD_JObj*, u32, f32);
+
+/* Two inline helpers melee does not have: with melee's in-place PATH code
+ * and callback loops (while or for), JObjUpdateFunc swaps r27/r28 (12-23). */
 
 static inline void JObjGetPathPoint(HSD_JObj* jobj, HSD_ObjData* val,
                                     Vec3* p)
@@ -758,8 +759,6 @@ s32 JObjLoad(HSD_JObj* jobj, HSD_Joint* joint, HSD_JObj* parent)
 }
 
 /* mkgp2: find the jobj built from `joint` in a tree loaded from joint_root. */
-#pragma push
-#pragma inline_max_size(600)
 HSD_JObj* HSD_JObjFindByJoint(HSD_Joint* joint, HSD_Joint* joint_root,
                       HSD_JObj* jobj_root)
 {
@@ -790,7 +789,6 @@ HSD_JObj* HSD_JObjFindByJoint(HSD_Joint* joint, HSD_Joint* joint_root,
     }
     return NULL;
 }
-#pragma pop
 
 HSD_JObj* HSD_JObjLoadJoint(HSD_Joint* joint)
 {
@@ -1120,8 +1118,6 @@ void HSD_JObjSetFlags(HSD_JObj* jobj, u32 flags)
     }
 }
 
-#pragma push
-#pragma inline_max_size(550)
 void HSD_JObjSetFlagsAll(HSD_JObj* jobj, u32 flags)
 {
     if (jobj != NULL) {
@@ -1134,7 +1130,6 @@ void HSD_JObjSetFlagsAll(HSD_JObj* jobj, u32 flags)
         }
     }
 }
-#pragma pop
 
 void HSD_JObjClearFlags(HSD_JObj* jobj, u32 mask)
 {
@@ -1146,8 +1141,6 @@ void HSD_JObjClearFlags(HSD_JObj* jobj, u32 mask)
     }
 }
 
-#pragma push
-#pragma inline_max_size(600)
 void HSD_JObjClearFlagsAll(HSD_JObj* jobj, u32 flags)
 {
     if (jobj != NULL) {
@@ -1160,7 +1153,6 @@ void HSD_JObjClearFlagsAll(HSD_JObj* jobj, u32 flags)
         }
     }
 }
-#pragma pop
 
 /* mkgp2: destroys the object through its class without releasing it first. */
 void HSD_JObjDestroy(HSD_JObj* jobj)
@@ -1570,8 +1562,6 @@ void HSD_JObjSetupMatrixSub(HSD_JObj* jobj)
     }
 }
 
-#pragma push
-#pragma inline_max_size(600)
 void HSD_JObjSetMtxDirtySub(HSD_JObj* jobj)
 {
     jobj->flags |= 0x40;
@@ -1587,7 +1577,6 @@ void HSD_JObjSetMtxDirtySub(HSD_JObj* jobj)
         }
     }
 }
-#pragma pop
 
 void HSD_JObjSetDPtclCallback(DPCtlCallback cb)
 {

@@ -383,8 +383,90 @@ extern const MiniGameStep g_miniGameCoinStepsD2[7] = { { 1, 2 }, { 30, 4 }, { 40
 extern const MiniGameStep g_miniGameCoinStepsD3[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
 extern const MiniGameStep g_miniGameCoinStepsD4[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
 extern const MiniGameStep g_miniGameCoinStepsD5[7] = { { 1, 2 }, { 30, 4 }, { 40, 6 }, { 50, 8 }, { 60, 10 }, { 70, 15 }, g_miniGameStepEnd3 };
-struct CoinTable * g_nokoNokoCoinTables[8][3][2] = { (struct CoinTable *)&g_mgCoinMR[0], (struct CoinTable *)&g_mgCoinMR[1], (struct CoinTable *)&g_mgCoinMR[2], (struct CoinTable *)&g_mgCoinMR[3], (struct CoinTable *)&g_mgCoinMR[4], (struct CoinTable *)&g_mgCoinMR[5], (struct CoinTable *)&g_mgCoinDK[0], (struct CoinTable *)&g_mgCoinDK[1], (struct CoinTable *)&g_mgCoinDK[2], (struct CoinTable *)&g_mgCoinDK[3], (struct CoinTable *)&g_mgCoinDK[4], (struct CoinTable *)&g_mgCoinDK[5], (struct CoinTable *)&g_mgCoinWC[0], (struct CoinTable *)&g_mgCoinWC[1], (struct CoinTable *)&g_mgCoinWC[2], (struct CoinTable *)&g_mgCoinWC[3], (struct CoinTable *)&g_mgCoinWC[4], (struct CoinTable *)&g_mgCoinWC[5], (struct CoinTable *)&g_mgCoinPC[0], (struct CoinTable *)&g_mgCoinPC[1], (struct CoinTable *)&g_mgCoinPC[2], (struct CoinTable *)&g_mgCoinPC[3], (struct CoinTable *)&g_mgCoinPC[4], (struct CoinTable *)&g_mgCoinPC[5], (struct CoinTable *)&g_mgCoinKP_cc0h0, (struct CoinTable *)&g_mgCoinKP_cc0h1, (struct CoinTable *)&g_mgCoinKP_cc1h0, (struct CoinTable *)&g_mgCoinKP_cc1h1, (struct CoinTable *)&g_mgCoinKP_cc2h0, (struct CoinTable *)&g_mgCoinKP_cc2h1, (struct CoinTable *)&g_mgCoinRB[0], (struct CoinTable *)&g_mgCoinRB[1], (struct CoinTable *)&g_mgCoinRB[2], (struct CoinTable *)&g_mgCoinRB[3], (struct CoinTable *)&g_mgCoinRB[4], (struct CoinTable *)&g_mgCoinRB[5], (struct CoinTable *)&g_mgCoinYI[0], (struct CoinTable *)&g_mgCoinYI[1], (struct CoinTable *)&g_mgCoinYI[2], (struct CoinTable *)&g_mgCoinYI[3], (struct CoinTable *)&g_mgCoinYI[4], (struct CoinTable *)&g_mgCoinYI[5], (struct CoinTable *)&g_mgCoinDN[0], (struct CoinTable *)&g_mgCoinDN[1], (struct CoinTable *)&g_mgCoinDN[2], (struct CoinTable *)&g_mgCoinDN[3], (struct CoinTable *)&g_mgCoinDN[4], (struct CoinTable *)&g_mgCoinDN[5] };
-const float * g_miniGameCourseData[8][3][2] = { (const float *)&g_mgCourseMR_cc0h0, (const float *)&g_mgCourseMR_cc0h1, (const float *)&g_mgCourseMR_cc1h0, (const float *)&g_mgCourseMR_cc1h1, (const float *)&g_mgCourseMR_cc2h0, (const float *)&g_mgCourseMR_cc2h1, (const float *)&g_mgCourseDK[0], (const float *)&g_mgCourseDK[1], (const float *)&g_mgCourseDK[2], (const float *)&g_mgCourseDK[3], (const float *)&g_mgCourseDK[4], (const float *)&g_mgCourseDK[5], 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, (const float *)&g_mgCourseKP_cc0h0, (const float *)&g_mgCourseKP_cc0h1, (const float *)&g_mgCourseKP_cc1h0, (const float *)&g_mgCourseKP_cc1h1, (const float *)&g_mgCourseKP_cc2h0, (const float *)&g_mgCourseKP_cc2h1, (const float *)&g_mgCourseRB_cc0h0, (const float *)&g_mgCourseRB_cc0h1, (const float *)&g_mgCourseRB_cc1h0, (const float *)&g_mgCourseRB_cc1h1, (const float *)&g_mgCourseRB_cc2h0, (const float *)&g_mgCourseRB_cc2h1, (const float *)&g_mgCourseYI[0], (const float *)&g_mgCourseYI[1], (const float *)&g_mgCourseYI[2], (const float *)&g_mgCourseYI[3], (const float *)&g_mgCourseYI[4], (const float *)&g_mgCourseYI[5], (const float *)&g_mgCourseDN[0], (const float *)&g_mgCourseDN[1], (const float *)&g_mgCourseDN[2], (const float *)&g_mgCourseDN[3], (const float *)&g_mgCourseDN[4], (const float *)&g_mgCourseDN[5] };
+struct CoinTable *g_nokoNokoCoinTables[8][3][2] = {
+    {
+        { (struct CoinTable *)&g_mgCoinMR[0], (struct CoinTable *)&g_mgCoinMR[1] },
+        { (struct CoinTable *)&g_mgCoinMR[2], (struct CoinTable *)&g_mgCoinMR[3] },
+        { (struct CoinTable *)&g_mgCoinMR[4], (struct CoinTable *)&g_mgCoinMR[5] },
+    },
+    {
+        { (struct CoinTable *)&g_mgCoinDK[0], (struct CoinTable *)&g_mgCoinDK[1] },
+        { (struct CoinTable *)&g_mgCoinDK[2], (struct CoinTable *)&g_mgCoinDK[3] },
+        { (struct CoinTable *)&g_mgCoinDK[4], (struct CoinTable *)&g_mgCoinDK[5] },
+    },
+    {
+        { (struct CoinTable *)&g_mgCoinWC[0], (struct CoinTable *)&g_mgCoinWC[1] },
+        { (struct CoinTable *)&g_mgCoinWC[2], (struct CoinTable *)&g_mgCoinWC[3] },
+        { (struct CoinTable *)&g_mgCoinWC[4], (struct CoinTable *)&g_mgCoinWC[5] },
+    },
+    {
+        { (struct CoinTable *)&g_mgCoinPC[0], (struct CoinTable *)&g_mgCoinPC[1] },
+        { (struct CoinTable *)&g_mgCoinPC[2], (struct CoinTable *)&g_mgCoinPC[3] },
+        { (struct CoinTable *)&g_mgCoinPC[4], (struct CoinTable *)&g_mgCoinPC[5] },
+    },
+    {
+        { (struct CoinTable *)&g_mgCoinKP_cc0h0, (struct CoinTable *)&g_mgCoinKP_cc0h1 },
+        { (struct CoinTable *)&g_mgCoinKP_cc1h0, (struct CoinTable *)&g_mgCoinKP_cc1h1 },
+        { (struct CoinTable *)&g_mgCoinKP_cc2h0, (struct CoinTable *)&g_mgCoinKP_cc2h1 },
+    },
+    {
+        { (struct CoinTable *)&g_mgCoinRB[0], (struct CoinTable *)&g_mgCoinRB[1] },
+        { (struct CoinTable *)&g_mgCoinRB[2], (struct CoinTable *)&g_mgCoinRB[3] },
+        { (struct CoinTable *)&g_mgCoinRB[4], (struct CoinTable *)&g_mgCoinRB[5] },
+    },
+    {
+        { (struct CoinTable *)&g_mgCoinYI[0], (struct CoinTable *)&g_mgCoinYI[1] },
+        { (struct CoinTable *)&g_mgCoinYI[2], (struct CoinTable *)&g_mgCoinYI[3] },
+        { (struct CoinTable *)&g_mgCoinYI[4], (struct CoinTable *)&g_mgCoinYI[5] },
+    },
+    {
+        { (struct CoinTable *)&g_mgCoinDN[0], (struct CoinTable *)&g_mgCoinDN[1] },
+        { (struct CoinTable *)&g_mgCoinDN[2], (struct CoinTable *)&g_mgCoinDN[3] },
+        { (struct CoinTable *)&g_mgCoinDN[4], (struct CoinTable *)&g_mgCoinDN[5] },
+    },
+};
+const float *g_miniGameCourseData[8][3][2] = {
+    {
+        { g_mgCourseMR_cc0h0, g_mgCourseMR_cc0h1 },
+        { g_mgCourseMR_cc1h0, g_mgCourseMR_cc1h1 },
+        { g_mgCourseMR_cc2h0, g_mgCourseMR_cc2h1 },
+    },
+    {
+        { (const float *)&g_mgCourseDK[0], (const float *)&g_mgCourseDK[1] },
+        { (const float *)&g_mgCourseDK[2], (const float *)&g_mgCourseDK[3] },
+        { (const float *)&g_mgCourseDK[4], (const float *)&g_mgCourseDK[5] },
+    },
+    {
+        { 0, 0 },
+        { 0, 0 },
+        { 0, 0 },
+    },
+    {
+        { 0, 0 },
+        { 0, 0 },
+        { 0, 0 },
+    },
+    {
+        { (const float *)&g_mgCourseKP_cc0h0, (const float *)&g_mgCourseKP_cc0h1 },
+        { (const float *)&g_mgCourseKP_cc1h0, (const float *)&g_mgCourseKP_cc1h1 },
+        { (const float *)&g_mgCourseKP_cc2h0, (const float *)&g_mgCourseKP_cc2h1 },
+    },
+    {
+        { (const float *)&g_mgCourseRB_cc0h0, (const float *)&g_mgCourseRB_cc0h1 },
+        { (const float *)&g_mgCourseRB_cc1h0, (const float *)&g_mgCourseRB_cc1h1 },
+        { (const float *)&g_mgCourseRB_cc2h0, (const float *)&g_mgCourseRB_cc2h1 },
+    },
+    {
+        { &g_mgCourseYI[0], &g_mgCourseYI[1] },
+        { &g_mgCourseYI[2], &g_mgCourseYI[3] },
+        { &g_mgCourseYI[4], &g_mgCourseYI[5] },
+    },
+    {
+        { &g_mgCourseDN[0], &g_mgCourseDN[1] },
+        { &g_mgCourseDN[2], &g_mgCourseDN[3] },
+        { &g_mgCourseDN[4], &g_mgCourseDN[5] },
+    },
+};
 /* Cup-to-course helpers for the NokoNoko challenge coin tables. MiniGame
  * emits the card-valid table before the card-invalid table.
  */

@@ -185,13 +185,34 @@ struct JointSetDesc {
  * (ASSUMED: one more unused static constant of a shared header). */
 static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
 extern "C" const char *const g_kinopioJointNames[20] = {
-    "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a1_joint", "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a2_joint", "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a3_joint", "MH_challenge_kino_b_joint", "MH_challenge_kino_set_b1_joint", "MH_challenge_kino_b_joint", "MH_challenge_kino_set_b2_joint", "MH_challenge_kino_b_joint", "MH_challenge_kino_set_b3_joint", "MH_challenge_kino_c_joint", "MH_challenge_kino_set_c1_joint", "MH_challenge_kino_c_joint", "MH_challenge_kino_set_c2_joint", "MH_challenge_kino_d_joint", "MH_challenge_kino_set_d1_joint", "MH_challenge_kino_d_joint", "MH_challenge_kino_set_d2_joint",
+    "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a1_joint",
+    "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a2_joint",
+    "MH_challenge_kino_a_joint", "MH_challenge_kino_set_a3_joint",
+    "MH_challenge_kino_b_joint", "MH_challenge_kino_set_b1_joint",
+    "MH_challenge_kino_b_joint", "MH_challenge_kino_set_b2_joint",
+    "MH_challenge_kino_b_joint", "MH_challenge_kino_set_b3_joint",
+    "MH_challenge_kino_c_joint", "MH_challenge_kino_set_c1_joint",
+    "MH_challenge_kino_c_joint", "MH_challenge_kino_set_c2_joint",
+    "MH_challenge_kino_d_joint", "MH_challenge_kino_set_d1_joint",
+    "MH_challenge_kino_d_joint", "MH_challenge_kino_set_d2_joint",
 };
 extern "C" const char *const g_monteJointNames[12] = {
-    "MH_challenge_monte_a_joint", "MH_challenge_monte_set_a1_joint", "MH_challenge_monte_a_joint", "MH_challenge_monte_set_a2_joint", "MH_challenge_monte_a_joint", "MH_challenge_monte_set_a3_joint", "MH_challenge_monte_b_joint", "MH_challenge_monte_set_b1_joint", "MH_challenge_monte_b_joint", "MH_challenge_monte_set_b2_joint", "MH_challenge_monte_b_joint", "MH_challenge_monte_set_b3_joint",
+    "MH_challenge_monte_a_joint", "MH_challenge_monte_set_a1_joint",
+    "MH_challenge_monte_a_joint", "MH_challenge_monte_set_a2_joint",
+    "MH_challenge_monte_a_joint", "MH_challenge_monte_set_a3_joint",
+    "MH_challenge_monte_b_joint", "MH_challenge_monte_set_b1_joint",
+    "MH_challenge_monte_b_joint", "MH_challenge_monte_set_b2_joint",
+    "MH_challenge_monte_b_joint", "MH_challenge_monte_set_b3_joint",
 };
 extern "C" const char *const g_poihanaJointNames[16] = {
-    "MH_challenge_poihana_a_joint", "MH_challenge_poihana_set_a1_joint", "MH_challenge_poihana_a_joint", "MH_challenge_poihana_set_a2_joint", "MH_challenge_poihana_a_joint", "MH_challenge_poihana_set_a3_joint", "MH_challenge_poihana_b_joint", "MH_challenge_poihana_set_b1_joint", "MH_challenge_poihana_c_joint", "MH_challenge_poihana_set_c1_joint", "MH_challenge_poihana_d_joint", "MH_challenge_poihana_set_d1_joint", "MH_challenge_poihana_d_joint", "MH_challenge_poihana_set_d2_joint", "MH_challenge_poihana_d_joint", "MH_challenge_poihana_set_d3_joint",
+    "MH_challenge_poihana_a_joint", "MH_challenge_poihana_set_a1_joint",
+    "MH_challenge_poihana_a_joint", "MH_challenge_poihana_set_a2_joint",
+    "MH_challenge_poihana_a_joint", "MH_challenge_poihana_set_a3_joint",
+    "MH_challenge_poihana_b_joint", "MH_challenge_poihana_set_b1_joint",
+    "MH_challenge_poihana_c_joint", "MH_challenge_poihana_set_c1_joint",
+    "MH_challenge_poihana_d_joint", "MH_challenge_poihana_set_d1_joint",
+    "MH_challenge_poihana_d_joint", "MH_challenge_poihana_set_d2_joint",
+    "MH_challenge_poihana_d_joint", "MH_challenge_poihana_set_d3_joint",
 };
 static const JointSetDesc s_jointSets[3] = {
     { "MH_challenge_kinopio.dat", "MH_challenge_kinopio_set.dat", g_kinopioJointNames, 10 },

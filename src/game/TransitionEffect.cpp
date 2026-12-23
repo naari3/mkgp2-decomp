@@ -76,7 +76,7 @@ static inline void IrisCamera(Mtx view, double angle)
     up.y = -(float)sin(angle);
     Vec target = { 0.0f, 0.0f, 0.0f };
     C_MTXLookAt(view, &eye, &up, &target);
-    GXLoadPosMtxImm(view, 0);
+    GXLoadPosMtxImm(view, GX_PNMTX0);
 }
 static inline void FadeCamera(Mtx view)
 {
@@ -87,7 +87,7 @@ static inline void FadeCamera(Mtx view)
     up.y = -(float)sin((float)(0.017453292519943295 * angle));
     Vec target = { 0.0f, 0.0f, 0.0f };
     C_MTXLookAt(view, &eye, &up, &target);
-    GXLoadPosMtxImm(view, 0);
+    GXLoadPosMtxImm(view, GX_PNMTX0);
 }
 static inline void ShakeCamera(Mtx view)
 {
@@ -98,7 +98,7 @@ static inline void ShakeCamera(Mtx view)
     up.y = -(float)sin((float)(0.017453292519943295 * angle));
     Vec target = { 0.0f, 0.0f, 0.0f };
     C_MTXLookAt(view, &eye, &up, &target);
-    GXLoadPosMtxImm(view, 0);
+    GXLoadPosMtxImm(view, GX_PNMTX0);
 }
 static inline void FlashCamera(Mtx view, double angle)
 {
@@ -108,7 +108,7 @@ static inline void FlashCamera(Mtx view, double angle)
     up.y = -(float)sin(angle);
     Vec target = { 0.0f, 0.0f, 0.0f };
     C_MTXLookAt(view, &eye, &up, &target);
-    GXLoadPosMtxImm(view, 0);
+    GXLoadPosMtxImm(view, GX_PNMTX0);
 }
 static inline void RouletteQuadCamera(Mtx view, double angle)
 {
@@ -118,7 +118,7 @@ static inline void RouletteQuadCamera(Mtx view, double angle)
     up.y = -(float)sin(angle);
     Vec target = { 0.0f, 0.0f, 0.0f };
     C_MTXLookAt(view, &eye, &up, &target);
-    GXLoadPosMtxImm(view, 0);
+    GXLoadPosMtxImm(view, GX_PNMTX0);
 }
 static inline void RouletteOverlayCamera(Mtx view)
 {
@@ -129,7 +129,7 @@ static inline void RouletteOverlayCamera(Mtx view)
     up.y = -(float)sin((float)(0.017453292519943295 * angle));
     Vec target = { 0.0f, 0.0f, 0.0f };
     C_MTXLookAt(view, &eye, &up, &target);
-    GXLoadPosMtxImm(view, 0);
+    GXLoadPosMtxImm(view, GX_PNMTX0);
 }
 static inline void ScreenVertexFormat(bool textured)
 {

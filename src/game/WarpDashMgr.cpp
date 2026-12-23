@@ -1,9 +1,17 @@
 /*
- * Warp/dash manager (0x800A8D34..0x800A9D84): the per-course zone tables and
+ * Warp/dash manager (0x800A8D34..0x800AA888): the per-course zone tables and
  * the manager constructor, the zone queries, the auto-run after a warp, and
- * the zone constructor. One TU: text, extab and the rodata the queries print
- * from are contiguous. -sym on puts the out-of-line copies of the inline
- * destructors (defined in the headers) after the file's own functions.
+ * the zone constructor. The two zone lists are std::vector<WarpZone>; the
+ * vector functions the constructor needs (insert, reserve, ...) are
+ * instantiated here and follow the file's own functions (-sym on gives each
+ * header its own .text, in the order of the first function it emits), and
+ * their strings and the RTTI names of the std exceptions follow the unit's
+ * own strings in .rodata.
+ *
+ * Order of the four zone functions: each of them is the first to use some
+ * std::vector member, so the compiler holds all four back until the members
+ * are instantiated and then generates them last-in first-out. They are
+ * written warp first, dash second, and come out dash first.
  */
 
 extern "C" {
@@ -12,9 +20,6 @@ extern "C" {
 extern double cos(double);
 extern double sin(double);
 
-extern const char g_noDashIdMsg[];
-extern const char g_noWarpIdMsg[];
-extern const char g_warpAutoRunParamErrorMsg[];
 
 #include "game/MathInline.h"
 
@@ -30,14 +35,9 @@ typedef struct WarpNode {
 
 } /* extern "C" */
 #include "game/types/WarpZone.h"
-#include "game/types/WarpZoneVectorStorage.h"
 
 #include "game/WarpDashMgr.h"
 
-extern "C" {
-void WarpZoneVector_Reserve(WarpZoneVectorStorage *, unsigned long);
-void WarpZoneVector_Insert(WarpZoneVectorStorage *, WarpZone *, unsigned long, const WarpZone *);
-}
 
 typedef struct WarpDashMgr WarpDashMgr;
 /* The two dash managers; an explicit zero initialiser keeps it in .sdata. */
@@ -185,12 +185,6 @@ extern "C" const WarpNode g_dashZones_c7_3[2] = {
 extern "C" const WarpZoneSource g_dashSets_c7[4] = {{g_dashZones_c7_0, 2}, {g_dashZones_c7_1, 2}, {g_dashZones_c7_2, 2}, {g_dashZones_c7_3, 2}};
 static const WarpZoneSource *const warpTable[17][2] = {{0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_warpSets_c4, g_warpSets_c4}, {0, 0}, {g_warpSets_c6, g_warpSets_c6_alt}, {g_warpSets_c7, g_warpSets_c7}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_warpSets_c6, g_warpSets_c6_alt}, {g_warpSets_c7, g_warpSets_c7}, {0, 0}};
 static const WarpZoneSource *const dashTable[17][2] = {{0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_dashSets_c4, g_dashSets_c4}, {0, 0}, {g_dashSets_c6, g_dashSets_c6_alt}, {g_dashSets_c7, g_dashSets_c7}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {g_dashSets_c6, g_dashSets_c6_alt}, {g_dashSets_c7, g_dashSets_c7}, {0, 0}};
-static const char warpFmt[] = "create warp offset %d member %d\n";
-static const char dashFmt[] = "create dash offset %d member %d\n";
-extern "C" const char g_noDashIdMsg[] = "no dash id\n";
-extern "C" const char g_noWarpIdMsg[] = "no warp id\n";
-extern "C" const char g_warpAutoRunParamErrorMsg[] = "error clWarpAutoRun::getParam %d\n";
-extern "C" const char g_warpVectorInsertLengthError[] = "vector::insert length error";
 
 WarpDashMgr::WarpDashMgr(int course, unsigned char first, unsigned char second, unsigned char alternate) : enabled(0) {
     const WarpZoneSource *table = warpTable[course][alternate != 0];
@@ -201,11 +195,11 @@ WarpDashMgr::WarpDashMgr(int course, unsigned char first, unsigned char second, 
         const WarpNode *nodes = table[index].zones;
         int count = table[index].count;
         if (nodes) {
-            DebugPrintf(warpFmt, index, count);
-            WarpZoneVector_Reserve(&zones, count);
+            DebugPrintf("create warp offset %d member %d\n", index, count);
+            zones.reserve(count);
             for (int i = 0; i < count; ++i) {
                 WarpZone value(&nodes[i]);
-                WarpZoneVector_Insert(&zones, zones.data + zones.count, 1, &value);
+                zones.push_back(value);
             }
         }
     }
@@ -217,29 +211,17 @@ WarpDashMgr::WarpDashMgr(int course, unsigned char first, unsigned char second, 
         const WarpNode *nodes = table[index].zones;
         int count = table[index].count;
         if (nodes) {
-            DebugPrintf(dashFmt, index, count);
-            WarpZoneVector_Reserve(&obbs, count);
+            DebugPrintf("create dash offset %d member %d\n", index, count);
+            obbs.reserve(count);
             for (int i = 0; i < count; ++i) {
                 WarpZone value(&nodes[i]);
-                WarpZoneVector_Insert(&obbs, obbs.data + obbs.count, 1, &value);
+                obbs.push_back(value);
             }
         }
     }
     enabled = 1;
 }
 
-extern "C" {
-static inline void WarpZone_GetOBBSpeed(WarpDashMgr *mgr, int zone, float *speed) {
-    if (mgr->enabled) {
-        if (zone == -1) {
-            DebugPrintf(g_noDashIdMsg);
-        } else {
-            *speed = mgr->obbs[zone].node->speed;
-        }
-    }
-}
-
-}
 extern "C" {
 static inline float WarpAutoRun_sinf(float x) {
     return sin(x);
@@ -299,16 +281,16 @@ static inline bool WarpZone_Contains(const WarpZone &zone, const WarpVec &p) {
     return true;
 }
 
-extern "C" int WarpZone_FindContainingOBB(WarpDashMgr *mgr, float x, float y, float z) {
+extern "C" int WarpZone_FindContaining(WarpDashMgr *mgr, float x, float y, float z) {
     if (!mgr->enabled) {
         return -1;
     }
-    if (mgr->obbs.count <= 0) {
+    if ((int)mgr->zones.size() <= 0) {
         return -1;
     }
     WarpVec p(x, y, z);
-    for (int i = 0; i < mgr->obbs.count; i++) {
-        if (WarpZone_Contains(mgr->obbs[i], p) == true) {
+    for (int i = 0; i < (int)mgr->zones.size(); i++) {
+        if (WarpZone_Contains(mgr->zones[i], p) == true) {
             return i;
         }
     }
@@ -318,7 +300,7 @@ extern "C" int WarpZone_FindContainingOBB(WarpDashMgr *mgr, float x, float y, fl
 extern "C" void WarpZone_CalcExitPosition(WarpDashMgr *mgr, int zone, float *ox, float *oy, float *oz, float *speed, float x, float y, float z) {
     if (mgr->enabled) {
         if (zone == -1) {
-            DebugPrintf(g_noWarpIdMsg);
+            DebugPrintf("no warp id\n");
         } else {
             const WarpZone *wz = &mgr->zones[zone];
             float t = WarpZone_PlaneDistance(*wz, x, y, z);
@@ -334,20 +316,33 @@ extern "C" void WarpZone_CalcExitPosition(WarpDashMgr *mgr, int zone, float *ox,
     }
 }
 
-extern "C" int WarpZone_FindContaining(WarpDashMgr *mgr, float x, float y, float z) {
+extern "C" int WarpZone_FindContainingOBB(WarpDashMgr *mgr, float x, float y, float z) {
     if (!mgr->enabled) {
         return -1;
     }
-    if (mgr->zones.count <= 0) {
+    if ((int)mgr->obbs.size() <= 0) {
         return -1;
     }
     WarpVec p(x, y, z);
-    for (int i = 0; i < mgr->zones.count; i++) {
-        if (WarpZone_Contains(mgr->zones[i], p) == true) {
+    for (int i = 0; i < (int)mgr->obbs.size(); i++) {
+        if (WarpZone_Contains(mgr->obbs[i], p) == true) {
             return i;
         }
     }
     return -1;
+}
+
+/* Only ProcessAutoRun calls this and expands it there, so the linker drops
+ * this copy; it is generated first of the four, which is why "no dash id"
+ * precedes "no warp id" in .rodata. */
+extern "C" void WarpZone_GetOBBSpeed(WarpDashMgr *mgr, int zone, float *speed) {
+    if (mgr->enabled) {
+        if (zone == -1) {
+            DebugPrintf("no dash id\n");
+        } else {
+            *speed = mgr->obbs[zone].node->speed;
+        }
+    }
 }
 
 inline WarpDashMgr::~WarpDashMgr() {}
@@ -461,7 +456,7 @@ int clWarpAutoRun::getParam(float *vx, float *vy, float *vz, float *yaw) {
         this->vel.x += WarpAutoRun_sinf(0.017453292519943295 * this->yawTarget);
         this->vel.z += WarpAutoRun_cosf(0.017453292519943295 * this->yawTarget);
     } else {
-        DebugPrintf(g_warpAutoRunParamErrorMsg, zone);
+        DebugPrintf("error clWarpAutoRun::getParam %d\n", zone);
         return 0;
     }
     len = MathInline_sqrtf(this->vel.x * this->vel.x + this->vel.y * this->vel.y + this->vel.z * this->vel.z);
@@ -501,11 +496,11 @@ static inline unsigned char WarpAutoRun_FindZone(clWarpAutoRun *self, float x, f
     }
     if (!mgr->enabled) {
         zone = -1;
-    } else if (mgr->obbs.count <= 0) {
+    } else if ((int)mgr->obbs.size() <= 0) {
         zone = -1;
     } else {
         WarpVec p(x, y, z);
-        for (i = 0; i < mgr->obbs.count; i++) {
+        for (i = 0; i < (int)mgr->obbs.size(); i++) {
             if (WarpZone_Contains(mgr->obbs[i], p) == true) {
                 zone = i;
                 goto done;

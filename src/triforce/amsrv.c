@@ -100,6 +100,8 @@ s32 AmSrv_WriteMemBlock(u8 ch) {
 
 #pragma pop
 
+/* fakematch (pragma): opt_common_subs off for this function (reset after it); as
+ * a file setting it breaks the unit (tried 12-23). natural: no pragma. */
 #pragma opt_common_subs off
 /* Matches with opt_common_subs off; the reply header is spelled out so the
  * flag word still goes through one byte-reversed store. */

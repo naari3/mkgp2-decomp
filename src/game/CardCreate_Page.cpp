@@ -1586,7 +1586,7 @@ void SpriteHandlePool_GC(void);
  * drawn negated) and namCamOffsetX ("H POSITION", -16..16). */
 extern "C"{
 
-extern void *g_testModeSprite;
+extern Sprite *g_testModeSprite;
 void MemoryManager_Free(void *p);
 void *AllocArray(int size);
 unsigned char GetVBlankFlag(void);
@@ -1639,7 +1639,7 @@ class CameraImage {
 };
 extern "C"void FlashFadeOverlay_Draw_p26(CameraImage *img, float x0, float y0, float x1, float y1, float dx, float dy);
 extern "C"{
-void *g_testModeSprite;
+Sprite *g_testModeSprite;
 CameraImage *g_cameraTestImage;
 int g_printFontSent;
 }
@@ -1877,7 +1877,7 @@ clTestMode::clTestMode(int pageId_)
 clTestMode::~clTestMode()
 {
     void *ctx;
-    Sprite_Destroy((Sprite *)g_testModeSprite, 1);
+    Sprite_Destroy(g_testModeSprite, 1);
     g_testModeSprite = 0;
     SpriteSystem_End(0);
     SpriteSystem_EnsureInit();
@@ -1956,7 +1956,7 @@ int GameTestTopMenu_Page(TestPage *self, int mode, int arg)
             if (selected > 4) {
                 selected -= 3;
             }
-            TestPage_DrawItems((TestPage *)self, g_gameTestItemsV2, selected + 2);
+            TestPage_DrawItems(self, g_gameTestItemsV2, selected + 2);
         } else {
             DrawStandardItems(self, g_gameTestItems);
         }
@@ -2527,7 +2527,7 @@ extern "C" int HandleInitialize_Page(TestPage *self, int phase, int arg)
             }
             return 1;
         }
-        TestPage_DrawItems((TestPage *)self, g_handleInitItems, -1);
+        TestPage_DrawItems(self, g_handleInitItems, -1);
         if (self->text != 0) {
             int ds = g_jvsOperatorBits[4] - self->steer;
             int da = g_jvsOperatorBits[5] - self->accel;
@@ -2581,7 +2581,7 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
         }
         if (pl->IsHeld(0x1000) && pl->IsHeld(0x800)) {
             self->next = 2;
-            MonitorTest_Page((TestPage *)self, 0, 1);
+            MonitorTest_Page(self, 0, 1);
         }
     }
     if (phase == 2) {
@@ -2641,7 +2641,7 @@ extern "C" int SwitchTest_Page(TestPage *self, int phase, int arg)
                 DrawText(self->text, 0x15E, 0x120, 7, 1.0f, "OFF");
             }
         }
-        SwitchTest_DrawItems((TestPage *)self, g_switchTestMenuItems, -1);
+        SwitchTest_DrawItems(self, g_switchTestMenuItems, -1);
     }
     return 1;
 }
@@ -2689,7 +2689,7 @@ extern "C" int LampTestIndiv_Page(TestPage *self, int phase, int arg)
                 StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
                 StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
                 self->next = 2;
-                MonitorTest_Page((TestPage *)self, 0, 2);
+                MonitorTest_Page(self, 0, 2);
             }
         }
     }
@@ -2959,8 +2959,8 @@ extern "C" int CameraTest_Page(TestPage *self, int phase, int arg)
                 FlashFadeOverlay_Draw_p26(g_cameraTestImage, 98.0f, 2.0f, 542.0f, 286.0f,
                     (float)self->data->namCamOffsetX, (float)self->data->namCamOffsetY);
                 SprSlot_ClearAll();
-                Sprite_AdvanceAnim((Sprite *)g_testModeSprite, 0.0165f);
-                SpriteAnim_Draw((Sprite *)g_testModeSprite);
+                Sprite_AdvanceAnim(g_testModeSprite, 0.0165f);
+                SpriteAnim_Draw(g_testModeSprite);
                 SpriteHandle_DrawAllLayersThunk1();
                 SpriteHandlePool_GC();
             }
@@ -3255,7 +3255,7 @@ int CardRW_TestTopMenu_Page(TestPage *self, int phase, int arg)
             if (self->blink <= 30)
                 DrawText(self->text, 154, 216, 7, 1.0f, "CARD INITIALIZE WAIT");
         } else {
-            TestPage_DrawItems((TestPage *)self, g_cardRwTopItems, self->cursor + 1);
+            TestPage_DrawItems(self, g_cardRwTopItems, self->cursor + 1);
         }
     }
     return 1;
@@ -3286,7 +3286,7 @@ extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int arg)
                     self->error = 1;
                 } else {
                     self->next = 5;
-                    CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 0);
+                    CardRW_TestTopMenu_Page(self, 0, 0);
                 }
             }
         } else {
@@ -3306,7 +3306,7 @@ extern "C" int CardRW_CleaningTest_Page(TestPage *self, int phase, int arg)
                         Backup_PublishShadowCopy();
                         Backup_PublishShadowCopy_Inline();
                         self->next = 5;
-                        CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 0);
+                        CardRW_TestTopMenu_Page(self, 0, 0);
                     }
                 }
             }
@@ -3381,7 +3381,7 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int arg)
                     }
                 } else {
                     self->next = 5;
-                    CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 1);
+                    CardRW_TestTopMenu_Page(self, 0, 1);
                 }
             }
         } else {
@@ -3402,7 +3402,7 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int arg)
                         backup->receiptTest = self->keptReceiptTest;
                         Backup_PublishShadowCopy_Inline();
                         self->next = 5;
-                        CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 1);
+                        CardRW_TestTopMenu_Page(self, 0, 1);
                     }
                 }
             }
@@ -3415,7 +3415,7 @@ extern "C" int CardRW_ReadWriteTest_Page(TestPage *self, int phase, int arg)
             Sci2Card_GetResponseStatus(Sci2Card_Singleton_Get(), &a, &b, &c);
             DrawText(self->text, 168, 72, 7, 1.0f, "   %02d   %02d   %02d", a, b, c);
         }
-        if (!CardRW_ErrorDisplay((TestPage *)self, 1, 1, 0) && self->text != 0) {
+        if (!CardRW_ErrorDisplay(self, 1, 1, 0) && self->text != 0) {
             switch (self->step) {
             case 1:
             case 2:
@@ -3473,7 +3473,7 @@ extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int arg)
                     }
                 } else {
                     self->next = 5;
-                    CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 2);
+                    CardRW_TestTopMenu_Page(self, 0, 2);
                 }
             }
         } else {
@@ -3487,7 +3487,7 @@ extern "C" int CardRW_DispenseTest_Page(TestPage *self, int phase, int arg)
                     self->tick = g_dispenseTestSteps[self->step].tick;
                     if (self->tick == 0) {
                         self->next = 5;
-                        CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 2);
+                        CardRW_TestTopMenu_Page(self, 0, 2);
                     }
                 }
             }
@@ -3550,7 +3550,7 @@ extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int arg)
                     }
                 } else {
                     self->next = 5;
-                    CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 3);
+                    CardRW_TestTopMenu_Page(self, 0, 3);
                 }
             }
         } else {
@@ -3564,7 +3564,7 @@ extern "C" int CardRW_PrintTest_Page(TestPage *self, int phase, int arg)
                     self->tick = g_printTestSteps[self->step].tick;
                     if (self->tick == 0) {
                         self->next = 5;
-                        CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 3);
+                        CardRW_TestTopMenu_Page(self, 0, 3);
                     }
                 }
             }
@@ -3661,7 +3661,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int arg)
                     }
                 } else {
                     self->next = 5;
-                    CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 4);
+                    CardRW_TestTopMenu_Page(self, 0, 4);
                 }
             }
         } else if (self->tick != 0) {
@@ -3689,7 +3689,7 @@ extern "C" int CardDataCheck_UI(TestPage *self, int phase, int arg)
                 backup->receiptTest = self->keptReceiptTest;
                 Backup_PublishShadowCopy_Inline();
                 self->next = 5;
-                CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 4);
+                CardRW_TestTopMenu_Page(self, 0, 4);
             }
         }
     }
@@ -3770,7 +3770,7 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int arg)
                     }
                 } else {
                     self->next = 5;
-                    CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 5);
+                    CardRW_TestTopMenu_Page(self, 0, 5);
                 }
             }
         } else if (self->tick != 0) {
@@ -3811,7 +3811,7 @@ extern "C" int CardDataTransfer_UI(TestPage *self, int phase, int arg)
             }
             if (!CardDataTransfer_IsError(self) || done) {
                 self->next = 5;
-                CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 5);
+                CardRW_TestTopMenu_Page(self, 0, 5);
             }
         }
     }
@@ -3918,13 +3918,13 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int arg)
                     }
                 } else {
                     self->next = 5;
-                    CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 6);
+                    CardRW_TestTopMenu_Page(self, 0, 6);
                 }
             }
         } else if (self->step >= 100) {
             if (++self->step >= 280) {
                 self->next = 5;
-                CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 6);
+                CardRW_TestTopMenu_Page(self, 0, 6);
             }
         } else {
             if (self->tick != 0) {
@@ -3949,7 +3949,7 @@ extern "C" int CardRW_DataRepair_Page(TestPage *self, int phase, int arg)
                 if (CardRW_ErrorDisplay(self, 0, 1, 0) && !input->IsPressed(0x1000)) leave = 0;
                 if (!Reprint_HasFatalError(self) || leave) {
                     self->next = 5;
-                    CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 6);
+                    CardRW_TestTopMenu_Page(self, 0, 6);
                 }
             }
         }
@@ -4038,7 +4038,7 @@ extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int arg)
                     }
                 } else {
                     self->next = 5;
-                    CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 7);
+                    CardRW_TestTopMenu_Page(self, 0, 7);
                 }
             }
         } else {
@@ -4064,7 +4064,7 @@ extern "C" int CardRW_Reprint_Page(TestPage *self, int phase, int arg)
                 if (CardRW_ErrorDisplay(self, 0, 1, 0) && !input->IsPressed(0x1000)) leave = 0;
                 if (!Reprint_HasFatalError(self) || leave) {
                     self->next = 5;
-                    CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 7);
+                    CardRW_TestTopMenu_Page(self, 0, 7);
                 }
             }
         }
@@ -4127,14 +4127,14 @@ extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int arg)
                     self->blink = 0;
                 } else {
                     self->next = 5;
-                    CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 8);
+                    CardRW_TestTopMenu_Page(self, 0, 8);
                 }
             }
         } else if (self->initError != 0) {
             InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
             if (input->IsPressed(0x1000)) {
                 self->next = 5;
-                CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 8);
+                CardRW_TestTopMenu_Page(self, 0, 8);
             }
         } else if (self->step == 1) {
             Sci2Card_SendCmdRetry(Sci2Card_Singleton_Get(), 1);
@@ -4168,7 +4168,7 @@ extern "C" int CardRW_HardwareInit_Page(TestPage *self, int phase, int arg)
         } else {
             if (++self->step >= 63) {
                 self->next = 5;
-                CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 8);
+                CardRW_TestTopMenu_Page(self, 0, 8);
             }
         }
     }
@@ -4242,7 +4242,7 @@ extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int arg)
                     }
                 } else {
                     self->next = 5;
-                    CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 9);
+                    CardRW_TestTopMenu_Page(self, 0, 9);
                 }
             }
         } else {
@@ -4273,7 +4273,7 @@ extern "C" int CardRW_Renew_Page(TestPage *self, int phase, int arg)
                 if (CardRW_ErrorDisplay(self, 0, 1, 0) && !input->IsPressed(0x1000)) leave = 0;
                 if (!Renew_HasFatalError(self) || leave) {
                     self->next = 5;
-                    CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 9);
+                    CardRW_TestTopMenu_Page(self, 0, 9);
                 }
             }
         }
@@ -4432,7 +4432,7 @@ extern "C" int CardCreate_Page(TestPage *self, int phase, int arg)
         if (st->phase == 3) {
             MemoryManager_TimedFree(self->createState);
             self->next = 5;
-            CardRW_TestTopMenu_Page((struct TestPage *)self, 0, 10);
+            CardRW_TestTopMenu_Page(self, 0, 10);
         }
     }
     if (phase == 2) {
@@ -4654,7 +4654,7 @@ extern "C" int OperationTime_Page(TestPage *self, int phase, int arg)
             OperationClock_Commit();
             if (self->cursor == 0) {
                 self->next = 0x1A;
-                Bookkeeping_CardPage((TestPage *)self, 0, -1);
+                Bookkeeping_CardPage(self, 0, -1);
             } else {
                 self->next = 0;
             }
@@ -4768,7 +4768,7 @@ extern "C" int Bookkeeping_GrandPrixPage(TestPage *self, int phase, int arg)
         if (pl->IsPressed(0x1000)) {
             if (self->cursor == 0) {
                 self->next = 0x1C;
-                Bookkeeping_VersusPage((TestPage *)self, 0, -1);
+                Bookkeeping_VersusPage(self, 0, -1);
             } else {
                 self->next = 0;
             }
@@ -4994,7 +4994,7 @@ int Bookkeeping_StaffGhostPage(TestPage *self, int mode, int arg)
         if (player->IsPressed(0x1000)) {
             if (self->cursor == 0) {
                 self->next = 0x1F;
-                Bookkeeping_CharacterPage((TestPage *)self, 0, -1);
+                Bookkeeping_CharacterPage(self, 0, -1);
             } else {
                 self->next = 0;
             }
@@ -5300,7 +5300,7 @@ int UI_PageDispatcher(TestPage *self, int phase)
         }
         return 1;
     case 2:
-        MonitorTest_Page((TestPage *)self, phase, -1);
+        MonitorTest_Page(self, phase, -1);
         return 1;
     case 11:
         HandleInitialize_Page(self, phase, -1);
@@ -5321,7 +5321,7 @@ int UI_PageDispatcher(TestPage *self, int phase)
         SpeakerTest_Page(self, phase, -1);
         return 1;
     case 5:
-        CardRW_TestTopMenu_Page((struct TestPage *)self, phase, -1);
+        CardRW_TestTopMenu_Page(self, phase, -1);
         return 1;
     case 15:
         CardRW_CleaningTest_Page(self, phase, -1);
@@ -5366,13 +5366,13 @@ int UI_PageDispatcher(TestPage *self, int phase)
         OperationTime_Page(self, phase, -1);
         return 1;
     case 26:
-        Bookkeeping_CardPage((TestPage *)self, phase, -1);
+        Bookkeeping_CardPage(self, phase, -1);
         return 1;
     case 27:
         Bookkeeping_GrandPrixPage(self, phase, -1);
         return 1;
     case 28:
-        Bookkeeping_VersusPage((TestPage *)self, phase, -1);
+        Bookkeeping_VersusPage(self, phase, -1);
         return 1;
     case 29:
         Bookkeeping_TimeAttackPage(self, phase, -1);
@@ -5381,7 +5381,7 @@ int UI_PageDispatcher(TestPage *self, int phase)
         Bookkeeping_StaffGhostPage(self, phase, -1);
         return 1;
     case 31:
-        Bookkeeping_CharacterPage((TestPage *)self, phase, -1);
+        Bookkeeping_CharacterPage(self, phase, -1);
         return 1;
     case 9:
         BackupMemoryInitialize_Page(self, phase, -1);

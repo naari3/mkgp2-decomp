@@ -1401,6 +1401,37 @@ DigitOwner stays as a typedef of `std::auto_ptr<DigitPanel>`; FollowerCursorOwne
 GpPayloadHolder, C8PromptHolder and C8BoxHolder are gone (their members are
 `std::auto_ptr<T>`).
 
+## WarpDashMgr uses std::vector<WarpZone> (12-23, fable thread)
+
+`src/game/WarpZoneVector_Insert.cpp`, its two `.inc` files,
+`include/game/WarpZoneInsertPrivate.h`, `types/WarpZoneVectorStorage.h`,
+`types/WarpErrorString.h` and `src/game/autodata/rodata_803284F8.c` are
+removed; their code and data are now what `std::vector<WarpZone>`
+instantiates in `src/game/WarpDashMgr.cpp` (0x800A8D34..0x800AA888, .rodata
+up to 0x80328560). `WarpZoneSet` is a typedef of `std::vector<WarpZone>`
+(`zones.count` is `zones.size()`, `WarpZoneVector_Reserve/Insert` are
+`reserve`/`push_back`). The unit's message strings are literals again
+(`g_noDashIdMsg`, `g_noWarpIdMsg`, `g_warpAutoRunParamErrorMsg`,
+`g_warpVectorInsertLengthError`, `warpFmt`, `dashFmt` no longer exist as
+objects in the source). `WarpZone_GetOBBSpeed` is an ordinary function now.
+
+| old symbol | new symbol |
+|---|---|
+| `__dt__11WarpZoneSetFv` | `__dt__Q23std46vector<8WarpZone,Q23std20allocator<8WarpZone>>Fv` |
+| `WarpZoneVector_Insert` | `insert__Q23std54__vector_imp<8WarpZone,Q23std20allocator<8WarpZone>,0>FP8WarpZoneUlRC8WarpZone` |
+| `WarpZoneVector_Reserve` | `reserve__Q23std54__vector_imp<8WarpZone,Q23std20allocator<8WarpZone>,0>FUl` |
+| `__dt__21WarpZoneVectorStorageFv` | `__dt__Q23std56__vector_deleter<8WarpZone,Q23std20allocator<8WarpZone>>Fv` |
+| `WarpZoneVector_Clear` | `clear__Q23std56__vector_deleter<8WarpZone,Q23std20allocator<8WarpZone>>Fv` |
+| `WarpZoneArray_UninitFillN` | `fill_n<P8WarpZone,Ul,8WarpZone>__3stdFP8WarpZoneUlRC8WarpZone` |
+| `WarpZoneArray_CopyBackward` | `copy_backward<8WarpZone>__3stdFP8WarpZoneP8WarpZoneP8WarpZone` |
+| `WarpZoneArray_CopyBackwardImpl` | `copy_backward__Q23std30__copy_backward<8WarpZone,0,0>FP8WarpZoneP8WarpZoneP8WarpZone` |
+| `WarpZone_OperatorAssign_LinkerStub` | `__as__8WarpZoneFRC8WarpZone` |
+
+A port patch that touches the removed files has nothing to apply to; the
+host build gets the same behaviour from its own `std::vector`.
+`WarpZone::operator=` is declared (it calls itself in the image and is never
+reached); host code must not assign WarpZone objects.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
@@ -1782,3 +1813,12 @@ GpPayloadHolder, C8PromptHolder and C8BoxHolder are gone (their members are
 - 2026-12-23 lane 2: include/game/SpriteGroupCreate.h declares `SpriteGroup_CreateOrInit(void *out, const int *resource, int mode, float x, float y)` like its definition (was `const char *name`); ResultFx.cpp passes its resource ids without casts. No symbol names changed.
 - 2026-12-23 lane 2: `Sci2Card_IsStatus1Zero` is declared with `void *card` like the other status checks (include/game/Sci2Card_Status.h; was `int *self`); Sci2Card_BuildRetryReceiptLine.c holds the card as `void *` without casts. No symbol names changed.
 - 2026-12-23 lane 2: `BombWork::fx` (include/game/types/BombWork.h) is `struct DrawEffect *fx[4]` (was `unsigned char *`); BombItem.c and BombItem_Active.c reach the effects' slot and `finished` by name instead of by byte offset. No symbol names changed.
+- 2026-12-23 lane 1: port-patched src/triforce/acsocket.c: `#pragma opt_unroll_instr_count 16` moved from before AcSock_Init to the top of the file (2 lines added after the first include; the patch hunk at line 800 only shifts). amjvs.c the same. texp.c builds with `-O3,p` (configure.py) instead of a pragma; jobj.c has one file-level `inline_max_size(600)`.
+- 2026-12-23 lane 1: util/bitpack_read.c is merged into util/bitpack.c (bitpack_read_field_by_name first, its helpers shared with bitpack_write_field; the unit builds with -rostr).
+- 2026-12-23 lane 1: triforce/jvsio_access.c is merged into the end of triforce/jvsio.c (Jvs_GetNodeCountPtr..Jvs_GetTxState now read `cmd`/`tx`, which the non-MWCC macros map to g_jvsCmd/g_jvsTx). include/triforce/jvsio_access.h stays.
+- 2026-12-23 lane 1: init units joined as in the SDK runtime: init/__check_pad3.c and init/debug_bba.c are now the start of init/__start.c (before its `#pragma scheduling off`, which they must not get); init/__init_hardware.c and init/__flush_cache.c are now the start of init/__ppc_eabi_init.c (its .init 0x80003400-0x80003458). The port does not build init/, so host_check errors on these asm units do not matter.
+- 2026-12-23 lane 1: TRK .init pieces back in their MetroTRK units: TRK_memset/TRK_memcpy (were init/memset_returning_dst.c, init/memcpy_bytewise.c) now at the top of TRK_MINNOW_DOLPHIN/mem_TRK.c (.init 0x80003458-0x800034AC; built with -inline noauto so TRK_fill_mem stays a call), __TRK_reset (was init/OSResetSystem_NoArgs.c) in TRK_MINNOW_DOLPHIN/dolphin_trk.c (.init 0x800053E0-0x8000540C). The port builds neither.
+- 2026-12-23 lane 1: init/memset.c, init/__fill_mem.c and init/memcpy.c are one unit, init/__mem.c (the runtime library's .init copies, in target order memset, __fill_mem, memcpy; .init 0x8000540C-0x80005544).
+- 2026-12-23 lane 1: sysdolphin/baselib/state_render.c, state_color.c and state_cache.c (and state_private.h) are joined into state.c in that order; the unit builds with GC/2.7 (all of it matches there). splits: state.c .text 0x802C0938-0x802C1518 plus .sbss 0x806D20D0-0x806D2110 and .sdata2 0x806DCBB8-0x806DCBC8.
+- 2026-12-23 lane 2: clGame.c `g_courseCoinTables` is `CoinSpawn *[8][2][2][2]` and `GetCoinSpawnTable` returns `CoinSpawn *` (CoinSystem.c already declared it so). include/game/types/PlayerData.h gains `enum PlayerDataSize` (PLAYERDATA_ITEM_COUNT 0x79, PLAYERDATA_EXTRA_COUNT 0x69, PLAYERDATA_NO_LAST_ITEM 0x7F) for the array sizes. KartItemRender.cpp and DbgMenu.cpp include dolphin/gx/GXEnum.h and get `-i include/libc` in configure.py; SpriteHandle.cpp drops its own memset declaration. No symbol names changed.
+- 2026-12-23 lane 2: clGame.c `g_courseCoinTables` is `CoinSpawn *[8][2][2][2]` and `GetCoinSpawnTable` returns `CoinSpawn *` (CoinSystem.c already declared it so). include/game/types/PlayerData.h gains `enum PlayerDataSize` (PLAYERDATA_ITEM_COUNT 0x79, PLAYERDATA_EXTRA_COUNT 0x69, PLAYERDATA_NO_LAST_ITEM 0x7F) for the array sizes. KartItemRender.cpp and DbgMenu.cpp include dolphin/gx/GXEnum.h and get `-i include/libc` in configure.py; SpriteHandle.cpp drops its own memset declaration. clGame.c defines `g_playerRenderObj` as `struct KartDriver *`, as clGame.h declares it. No symbol names changed.
