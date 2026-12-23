@@ -660,6 +660,11 @@ typedef struct CarObjInputAIView {
     float inputE8;                  /* 0xe8 */
 } CarObjInputAIView;
 
+#include "game/types/Vec3.h"
+#pragma cplusplus on
+#include "game/KartMovement.h"
+#pragma cplusplus reset
+
 /* views for the 0x8004EFD8 small getter cluster */
 typedef struct SpeedKeyPair {
     float key;                       /* 0x0 */
