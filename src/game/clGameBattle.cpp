@@ -216,8 +216,8 @@ void HitMessageOverlay_Init();
 void HUD_RegisterOverlay(HudManager*, int, int);
 int IsTimerModeEnabled();
 void HudManager_SetScale(HudManager*, float);
-void ItemSelect_AddSlotItem(ItemSelect*, int, int);
-unsigned char ItemSelect_GetSlotItemId(ItemSelect*, int);
+
+
 void SetCourseScene3D(clCamera*);
 void HUD_SetTotalLaps(HudManager*, int);
 void CourseBgm_Load();
@@ -396,20 +396,20 @@ void VSMode_Init(void* self_)
             ItemSelect* select = g_itemSelects[i];
             CarObject_GetRenderObj(g_carObjects[i])->itemSelect = select;
             if (g_itemChoiceMode == 1) {
-                ItemSelect_AddSlotItem(g_itemSelects[i], peer->info.items[0], 1);
-                ItemSelect_AddSlotItem(g_itemSelects[i], peer->info.items[1], 1);
-                ItemSelect_AddSlotItem(g_itemSelects[i], peer->info.items[2], 1);
+                g_itemSelects[i]->AddSlotItem(peer->info.items[0], 1);
+                g_itemSelects[i]->AddSlotItem(peer->info.items[1], 1);
+                g_itemSelects[i]->AddSlotItem(peer->info.items[2], 1);
                 if (i == g_vsMyPcb) {
                     g_roundItemChoices[0] = peer->info.items[0];
                     g_roundItemChoices[1] = peer->info.items[1];
                     g_roundItemChoices[2] = peer->info.items[2];
                 }
             } else {
-                ItemSelect_AddSlotItem(g_itemSelects[i], peer->info.items[0], 1);
-                ItemSelect_AddSlotItem(g_itemSelects[i], 0x3D, 1);
-                ItemSelect_AddSlotItem(g_itemSelects[i], 0x2B, 1);
-                ItemSelect_AddSlotItem(g_itemSelects[i], 0x17, 1);
-                ItemSelect_AddSlotItem(g_itemSelects[i], 0x32, 1);
+                g_itemSelects[i]->AddSlotItem(peer->info.items[0], 1);
+                g_itemSelects[i]->AddSlotItem(0x3D, 1);
+                g_itemSelects[i]->AddSlotItem(0x2B, 1);
+                g_itemSelects[i]->AddSlotItem(0x17, 1);
+                g_itemSelects[i]->AddSlotItem(0x32, 1);
             }
         } else {
             g_itemSelects[i] = 0;
@@ -462,7 +462,7 @@ void VSMode_Init(void* self_)
     for (int i = 0; i < 4; ++i) {
         if (g_itemSelects[i])
             for (int slot = 0; slot < (g_itemChoiceMode == 1 ? 3 : 5); ++slot) {
-                unsigned int item = ItemSelect_GetSlotItemId(g_itemSelects[i], slot);
+                unsigned char item = g_itemSelects[i]->GetSlotItemId(slot);
                 if (item) {
                     PreloadItemResources(item);
                     PreloadResource(Item_GetResourceId(item));
@@ -697,7 +697,7 @@ float CalcSoundDirection(void *render, void *path, float *steer, int pathSlot);
 unsigned char IsRaceStarted(void);
 void CarObject_ApplyInput_AI(void *car, unsigned char started, float accel, float padAccel, float steer, float brake);
 void ItemBox_ProcessPickup(void *sel, void *car, int a, unsigned int held, int local, float steer);
-int ItemSelect_StartRouletteSpin(void *sel, void *render, int unused, int forced);
+
 float *Path_LookupCheckpointOffset(void *path, int slot, int which);
 unsigned char JObj_IsForwardDotBelowThreshold(void *render, VsVec *a, VsVec *b);
 void Jyugemu_ReverseFlag_SetState(void *flag, int state);
@@ -731,7 +731,7 @@ void HudManager_SetSpeedPercent(void *hud, float v);
 void HudManager_SetKartSpeed(void *hud, float v);
 void HudManager_SetLapScale(void *hud, float v);
 void HUD_SetRacePosition(void *hud, int pos);
-void ItemSelect_Reset(void *sel, int flag);
+
 int GetKartSlotCharId(int slot);
 void RaceResult_StoreLatest(int charId, int pos, float best, float total);
 int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
@@ -1074,7 +1074,7 @@ int clGameBattle::Update()
     if (!g_isCommHost) {
         for (int i = 0; i < 4; i++) {
             if (g_carObjects[i] != 0 && CarObject_GetRenderObj(g_carObjects[i])->goalReached == 0) {
-                ItemSelect_StartRouletteSpin(g_itemSelects[i], CarObject_GetRenderObj(g_carObjects[i]), 0, RingBuffer_GetKartSlot(i)->rouletteSlot);
+                g_itemSelects[i]->StartRouletteSpin(CarObject_GetRenderObj(g_carObjects[i]), 0, RingBuffer_GetKartSlot(i)->rouletteSlot);
             }
         }
     }
@@ -1231,7 +1231,7 @@ int clGameBattle::Update()
             g_hitMessageEnabled = 0;
             KartItem_OnFallOffOrDeath(g_carObjects[g_vsMyPcb]);
             CoinJumpFlasher_SetArmed(g_carObjects[g_vsMyPcb], 0);
-            ItemSelect_Reset(g_itemSelects[g_vsMyPcb], 0);
+            g_itemSelects[g_vsMyPcb]->Reset(0);
             g_finalRacePosition = g_playerRenderObj->rank;
             RaceResult_StoreLatest(GetKartSlotCharId(g_vsKartSlot), g_finalRacePosition, g_bestLapTime,
                                    g_totalRaceTime);

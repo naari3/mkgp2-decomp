@@ -11,11 +11,11 @@ extern "C" {
 #endif
 
 void ItemBox_ProcessPickup(void *sel, void *car, int a, unsigned int held, int b, float steer);
-void ItemSelect_AddSlotItem(struct ItemSelect *sel, int item, int flag);
+
 void ItemSelect_DrawUIHelperIfActive(void *sel);
-int ItemSelect_GetSlotItemId(struct ItemSelect *sel, int slot);
-void ItemSelect_Reset(void *sel, int flag);
-int ItemSelect_StartRouletteSpin(void *, void *, int, int);
+
+
+
 
 #ifdef __cplusplus
 }

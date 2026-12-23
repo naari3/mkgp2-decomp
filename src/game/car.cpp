@@ -9,6 +9,7 @@ C_REGION_BEGIN
 #include "game/types/Vec3.h"
 #pragma cplusplus on
 #include "game/KartMovement.h"
+#include "game/types/ItemSelect.h"
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/CarObject.h"
@@ -246,8 +247,6 @@ extern void ItemEffectImpact_TryArm(void *guard, float *vec, float *mtx, int mod
 extern void ItemEffect_BossGrab(void *guard, float *mtx, void *arg, int param);
 extern void ItemEffect_TornadoLift(void *guard, float *mtx);
 extern int ItemObject_GetWorkByte(void *itemObj, int idx);
-extern unsigned char ItemSelect_GiveItemOrQueueDrop(void *itemSelect, void *driver, int count, int flag);
-extern unsigned char ItemSelect_OnDropAllCancel(void *itemSelect, void *driver);
 #include "game/ItemSelect.h"
 extern unsigned char ItemStateGuard_IsActive(void *guard);
 extern unsigned char ItemStateGuard_PruneIfDeadAndReport(void *guard);
@@ -1697,7 +1696,7 @@ int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0
     if (KartMovement_GetCurrentItemId(driver.get()) >= 0) {
         return 1;
     }
-    if (itemSelect != 0 && ItemSelect_StartRouletteSpin(itemSelect, driver.get(), 1, 0) >= 0) {
+    if (itemSelect != 0 && itemSelect->StartRouletteSpin(driver.get(), 1, 0) >= 0) {
         if ((stats = g_rankLog) == 0) {
             stats = 0;
         }
@@ -1719,7 +1718,7 @@ unsigned char clCarObject::GrantItem(int count, unsigned char force) { /* 0x8004
         }
     }
     if (itemSelect) {
-        if (!ItemSelect_GiveItemOrQueueDrop(itemSelect, driver.get(), count, 1)) {
+        if (!itemSelect->GiveItemOrQueueDrop(driver.get(), count, 1)) {
             return 0;
         }
     }
@@ -1730,7 +1729,7 @@ unsigned char clCarObject::GrantItem(int count, unsigned char force) { /* 0x8004
 int clCarObject::CancelItem() { /* 0x8004B430 size:0x6C */
     int ret = KartItem_CancelIfNotForced(driver.get());
     if (ret != -1 && itemSelect) {
-        if (!ItemSelect_OnDropAllCancel(itemSelect, driver.get())) {
+        if (!itemSelect->OnDropAllCancel(driver.get())) {
             return -1;
         }
     }
