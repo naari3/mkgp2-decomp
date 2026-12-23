@@ -50,7 +50,6 @@ extern "C" {
 extern float g_randTable48[48];
 void __assert(const char *file, int line, const char *cond);
 HSD_JObj *Object_GetFirstChildJObj(clNormal3D *m, int idx);
-void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 void Object_RenderJObjTree(clNormal3D *m, int mask);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *m);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);

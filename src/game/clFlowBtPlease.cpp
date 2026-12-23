@@ -40,7 +40,6 @@ void TexMgr_SetTextureW(void *, const char *, ...);
 #include "game/SpriteGroupCreate.h"
 unsigned char FaceEffect_IsSlotActive(int);
 #include "game/RankLog.h"
-int GetDisplayBufferIndex();
 short FaceEffect_GetEmblemId(int);
 int FaceEffect_GetEmblemRes(int);
 void RenderObj_ItemStateMachine_Timed(KartDriver *, int, float, float);

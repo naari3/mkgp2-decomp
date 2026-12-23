@@ -74,11 +74,9 @@ void Item_SpawnHitBurstParticles(ItemObject *item, StarWork *work, signed char k
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 float FAbs_FloatAsDouble(float);
-extern unsigned char FinalLapCoinJump_CheckActiveForObject();
 #include "game/Item.h"
 extern void JointByName_GetMatrix4x4Transposed();
 #include "game/KartItem.h"
-float KartFxParam_GetConst1p5();
 float Mtx44_GetPitchOfPosZ();
 extern void Mtx44_GetTranslation_ColMajor();
 extern void Mtx44_GetTranslation_RowMajor();
@@ -401,15 +399,12 @@ void StarItem_FallRecoveryTick(ItemObject *item, StarWork *work)
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 int ItemAlias_HitRemapLookup();
-int ItemCollision_Check();
-extern void ItemHit_Dispatch();
 extern void ItemTracker_AcquireLock();
 void *ItemTracker_GetTargetKart();
 extern void ItemTracker_ReleaseLock();
 extern void ItemTracker_SetTrackPhase();
 int Item_CheckWallCollision();
 extern void Item_ComputeYawRelativeApproach();
-extern void Item_HomingScanAndSteer();
 #ifdef __MWERKS__
 #else /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress

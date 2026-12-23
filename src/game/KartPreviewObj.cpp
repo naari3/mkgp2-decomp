@@ -12,7 +12,6 @@ extern "C" {
 
 
 extern void __assert(const char *file, int line, const char *expr);
-extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 extern void Object_RenderJObjTree(void *obj, int mask);
 extern void Object_DriveAnimMatrix(void *obj);
 
@@ -52,8 +51,6 @@ void KartPreview::Draw() {
 extern "C" {
 void *Archive_GetRootJObj(void *obj);
 CharacterDataEntry *GetCharacterDataEntry(int id);
-void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
-void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 void JObj_Hide(void *obj, void *part, int flag);
 void JObj_Show(void *obj, void *part, int flag);
 void ObjectTree_BlendOrCopy_Timed(void *obj, void *a, void *b, float t, void *c);
