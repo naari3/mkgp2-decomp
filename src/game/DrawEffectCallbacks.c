@@ -450,6 +450,7 @@ void DrawEffect_HitFlash_Update(DrawEffect *self)
 
 void DrawEffect_KartSparkTier_Update(DrawEffect *self)
 {
+    int i;
     switch (self->state) {
     case 0:
         if ((int)(unsigned char)self->flags[1] == 4) {
@@ -514,10 +515,9 @@ void DrawEffect_KartSparkTier_Update(DrawEffect *self)
         VfxSlot_SetPositionFromVec(&self->slot, &pos);
     }
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    for (i = 0; i < 4; i++) {
+        DrawEffect_TickTimer(&self->timers[i]);
+    }
 }
 
 /* DrawEffect_SmokeRingTimed_Update (0x800CB0C8): smoke ring (resource
@@ -657,6 +657,7 @@ void DrawEffect_KartDustRing_Update(DrawEffect *self)
 
 void DrawEffect_KartSpark_Update(DrawEffect *self)
 {
+    int i;
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         if (self->target == 0) {
@@ -710,8 +711,7 @@ void DrawEffect_KartSpark_Update(DrawEffect *self)
         VfxSlot_SetPositionFromVec(&self->slot, &pos);
     }
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    for (i = 0; i < 4; i++) {
+        DrawEffect_TickTimer(&self->timers[i]);
+    }
 }

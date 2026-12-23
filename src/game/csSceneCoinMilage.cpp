@@ -752,10 +752,9 @@ clCSSceneCoinMilage::clCSSceneCoinMilage()
         d->styleId = 2;
     }
     PreviewModel_InitLists();
-    lines[0] = 0;
-    lines[1] = 0;
-    lines[2] = 0;
-    lines[3] = 0;
+    for (int i = 0; i < 4; i++) {
+        lines[i] = 0;
+    }
     perfect = 0;
     for (int i = 0; i < 30; i++) {
         coins[i].x = (rand() % 6400) / 10.0f;

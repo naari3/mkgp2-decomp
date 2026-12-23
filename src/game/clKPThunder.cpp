@@ -20,10 +20,9 @@ clKPThunder::clKPThunder(HSD_JObj *at) {
     for (int i = 0; i < 5; i++) {
         sparks[i].active = 0;
     }
-    joints[0] = 0;
-    joints[1] = 0;
-    joints[2] = 0;
-    joints[3] = 0;
+    for (int i = 0; i < 4; i++) {
+        joints[i] = 0;
+    }
     cooldown = 0;
     randomIndex = 0;
     root = at;

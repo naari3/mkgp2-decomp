@@ -626,6 +626,7 @@ static inline void DestroyNormals() {
     }
 }
 extern "C" void NokoNoko_Init(float value) {
+    int i;
     if (g_nokonokoEnable) {
         while (g_nokonokoHead) {
             NokoNoko *p = g_nokonokoHead;
@@ -635,10 +636,9 @@ extern "C" void NokoNoko_Init(float value) {
         DestroyNormals();
     }
     g_nokonokoHead = 0;
-    g_nokonokoModels[0] = 0;
-    g_nokonokoModels[1] = 0;
-    g_nokonokoModels[2] = 0;
-    g_nokonokoModels[3] = 0;
+    for (i = 0; i < 4; i++) {
+        g_nokonokoModels[i] = 0;
+    }
     unsigned int tick = OSGetTick();
     int seconds = (int)(tick / (*(volatile unsigned int *)0x800000F8 >> 2));
     g_nokonokoEnable = 0;

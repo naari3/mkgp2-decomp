@@ -208,6 +208,7 @@ extern void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
 void Item_Tick_BikuuriBall(ItemObject *self)
 {
+    int i;
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     Vec pos;
     Vec rot;
@@ -309,8 +310,7 @@ void Item_Tick_BikuuriBall(ItemObject *self)
     rot = self->rotation;
     pos = self->position;
     SpriteSlot_SetTransform(&self->sprite, (float *)&pos, (float *)&rot, self->scale);
-    ItemObject_TickTimer(&sub->timers[0]);
-    ItemObject_TickTimer(&sub->timers[1]);
-    ItemObject_TickTimer(&sub->timers[2]);
-    ItemObject_TickTimer(&sub->timers[3]);
+    for (i = 0; i < 4; i++) {
+        ItemObject_TickTimer(&sub->timers[i]);
+    }
 }

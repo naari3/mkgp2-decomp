@@ -223,6 +223,7 @@ static inline void RenderHeld(ItemObject *self)
 
 void Item_Tick_RarryX(ItemObject *self)
 {
+    int i;
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
     Vec j10;
     Vec j11;
@@ -308,8 +309,7 @@ void Item_Tick_RarryX(ItemObject *self)
         SpriteSlot_Container_Free(self);
         return;
     }
-    ItemObject_TickTimer((unsigned int *)(&w->timers[0]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[1]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[2]));
-    ItemObject_TickTimer((unsigned int *)(&w->timers[3]));
+    for (i = 0; i < 4; i++) {
+        ItemObject_TickTimer((unsigned int *)(&w->timers[i]));
+    }
 }
