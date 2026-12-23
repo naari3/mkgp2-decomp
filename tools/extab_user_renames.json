@@ -11891,10 +11891,6 @@
     "select_803BFA98": "global:lbl_803BFA98",
     "select_803BFAAC": "global:lbl_803BFAAC"
   },
-  "src/game/ItemModelSet.cpp": {
-    "__dl__FPv": "MemoryManager_TimedFree",
-    "__nw__FUl": "Alloc"
-  },
   "src/game/ItemAliasSprite.c": {
     "__ct__7ResCtrlFv": "ResCtrl_Init"
   },

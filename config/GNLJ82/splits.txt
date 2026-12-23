@@ -3402,9 +3402,6 @@ game/TextRenderer_Draw.cpp:
 	.sbss       start:0x806D1978 end:0x806D1980
 	.sdata2     start:0x806DA738 end:0x806DA778
 
-game/autodata/sdata2_806DA778.c:
-	.sdata2     start:0x806DA778 end:0x806DA7D8
-
 game/TextDraw_ReleaseGlyphs.cpp:
 	extab       start:0x800176D0 end:0x800176E0
 	extabindex  start:0x800290C0 end:0x800290D8
@@ -3427,18 +3424,12 @@ game/CollisionFile.cpp:
 	.sbss       start:0x806D19A8 end:0x806D19B0
 
 game/ModelBank.cpp:
-	extab       start:0x800176F8 end:0x80017738
-	extabindex  start:0x800290FC end:0x80029114
-	.text       start:0x801F9AAC end:0x801F9CA8
-	.rodata     start:0x803BF440 end:0x803BFB30
-
-game/ItemModelSet.cpp:
-	extab       start:0x80017738 end:0x80017790
-	extabindex  start:0x80029114 end:0x8002912C
-	.text       start:0x801F9CA8 end:0x801F9F04
-	.rodata     start:0x803BFB30 end:0x803BFB90
+	extab       start:0x800176F8 end:0x80017790
+	extabindex  start:0x800290FC end:0x8002912C
+	.text       start:0x801F9AAC end:0x801F9F04
+	.rodata     start:0x803BF440 end:0x803BFB90
 	.data       start:0x804EB6B0 end:0x804EBD68
-	.sdata2     start:0x806DA7D8 end:0x806DA7E0
+	.sdata2     start:0x806DA778 end:0x806DA7E0
 
 game/autodata/sdata2_806DA7E0.c:
 	.sdata2     start:0x806DA7E0 end:0x806DA830

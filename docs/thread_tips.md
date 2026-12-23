@@ -6395,6 +6395,19 @@ header 3 -> 2, noheader 30 -> 21, cursor 5, unknown 47 -> 25, notview 30.
   CoinStrPcb (clCGameKP), Pair (clCSPartsTARanking), JointByNameView
   (SpriteSlot, lane 3), Node (clMiyazaki), SceneTpl (DbgMenu).
 
+### ModelBank.cpp + ItemModelSet.cpp were one unit (lane 2, 12-23 05:20Z)
+
+Evidence: ItemModelSet's constructor reached its strings as
+ModelBank_rodata_803BF440 + 0x708.. (one base register for the unit's
+.rodata, so both had to be in one unit); .text, extab and extabindex are
+contiguous; the character names in .sdata2 (0x806DA778.., an autodata unit)
+sit right before ItemModelSet's .sdata2; ItemModelSet's strings are in
+.rodata, so it was built with -rostr like ModelBank. After
+`join_units.py` (which dropped both units' rename entries: restore
+ModelBank's by hand) the ItemModelPool view and the owned byte array became
+plain string literals, and the character names became literals too: the
+short ones land in .sdata2 by themselves and "MSPACMAN" (9 bytes) in .rodata.
+
 ## Function-body readability, lane 1 (12-23)
 
 `python3 tools/decomp_style.py [--unused]` counts decompiler leftovers in
