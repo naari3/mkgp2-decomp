@@ -408,6 +408,9 @@ void HSD_JObjAddAnimAll(HSD_JObj* jobj, HSD_AnimJoint* ajoint,
 
 typedef void (*ufc_callback)(HSD_JObj*, u32, f32);
 
+/* Two inline helpers melee does not have: with melee's in-place PATH code
+ * and callback loops (while or for), JObjUpdateFunc swaps r27/r28 (12-23). */
+
 static inline void JObjGetPathPoint(HSD_JObj* jobj, HSD_ObjData* val,
                                     Vec3* p)
 {
