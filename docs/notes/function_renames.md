@@ -511,6 +511,8 @@ ItemHolder_GetItemType	GetItemType__15clEnemyItemDeguFv
 ItemHolder_HasItem	HasItem__15clEnemyItemDeguFv
 ItemHolder_SetItem	SetItem__15clEnemyItemDeguFii
 ItemHolder_Update	Tick__15clEnemyItemDeguFv
+JvsInput_ResetCalibration	Initialize__12clInputJAMMAFv
+InputMgr_TeardownStub	Finalize__12clInputJAMMAFv
 ```
 
 ## Kept as they are (12-23)

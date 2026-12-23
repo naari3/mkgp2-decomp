@@ -8504,8 +8504,6 @@
     "SetAccelCalibration__12clInputJAMMAFi": "JvsInput_SetAccelCalibration",
     "SetSteeringCalibration__12clInputJAMMAFi": "JvsInput_SetSteeringCalibration",
     "Tick__12clInputJAMMAFv": "JvsInput_TickPoll",
-    "Finalize__12clInputJAMMAFv": "InputMgr_TeardownStub",
-    "Initialize__12clInputJAMMAFv": "JvsInput_ResetCalibration",
     "@176": "lbl_802E98E0",
     "@177": "sdata_806CED20_data_803F5748",
     "@178": "lbl_802E98F0",
