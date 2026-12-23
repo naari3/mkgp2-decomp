@@ -1642,3 +1642,4 @@ Offset- or number-style names left alone, and why:
 
 - 2026-12-23 lane 1: g_drawManager and g_screenEffect are `struct clDrawManager *` / `struct clScreenEffect *` (their classes, include/game/types/clDrawManager.h and clScreenEffect.h) in the C units and BtMode_RenderFrame.cpp that declared them `void *`; TornadoEffect.c defines g_drawManager with that type. No symbol names changed. Port-patched file touched: DrawEffectKartFx.c (two declaration lines).
 - 2026-12-23 lane 2: `Sci2Card_AllocAndOpenSci2` -> `Sci2Card::AllocAndOpenSci2()` (symbol `AllocAndOpenSci2__8Sci2CardFv`, declared in include/game/types/Sci2Card.h); `KeyLabel_MakeResCtrl` (clFlowCard.cpp, an `extern "C" inline`) -> `KeyLabel::MakeResCtrl() const` (weak symbol `MakeResCtrl__8KeyLabelCFv`). Neither file is port-patched.
+- 2026-12-23 lane 2: `KartDriver_DetachModel` (a static inline in KartItem.cpp, no symbol) -> inline `KartDriver::DetachModel()`, declared in include/game/types/KartDriver.h.

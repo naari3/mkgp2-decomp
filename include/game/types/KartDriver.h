@@ -153,6 +153,7 @@ struct KartDriver {
     KartDriver(); /* KartDriver_New_Empty */
     void Init();  /* DisplayStruct_Init: clears the members */
     ~KartDriver(); /* link name KartDriver_Dtor */
+    inline void DetachModel();
     int GetSlot() const { return slot; }
     float GetSpeed() const { return speed; }  /* clCGameDN jump gauge */
     int AddTirePitch(float value);

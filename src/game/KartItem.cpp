@@ -2865,11 +2865,11 @@ void ItemEffectBus_Dtor(void *obj, int flags);
 extern void *g_raceCamera;
 }
 
-static inline void KartDriver_DetachModel(KartDriver *self)
+inline void KartDriver::DetachModel()
 {
     void *camera = g_raceCamera;
-    if (camera != 0 && self->shadow != 0) {
-        ((clShadow *)camera)->DeleteObject(Archive_GetRootJObj(self->shadow));
+    if (camera != 0 && shadow != 0) {
+        ((clShadow *)camera)->DeleteObject(Archive_GetRootJObj(shadow));
     }
 }
 
@@ -2878,7 +2878,7 @@ KartDriver::~KartDriver()
 {
     int i;
 
-    KartDriver_DetachModel(this);
+    DetachModel();
     Object_DtorWithGXSync(lodFar, 1);
     Object_DtorWithGXSync(lodMid, 1);
     Object_DtorWithGXSync(model, 1);
