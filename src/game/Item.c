@@ -967,23 +967,16 @@ Mtx44_GetTranslation_RowMajor(&item->position, item->sprite.matrix);
 /* ==== game/GabyouItem.c (0x800dabbc) ==== */
 #include "game/types/ItemObject.h"
 #include "game/types/ItemWorkCommon.h"
-typedef struct GabyouHandItem {
-unsigned char pad0[0x2c]; float growth;
-unsigned char pad30[0x18]; float matrix[3][4];
-unsigned char pad78[0x28]; Vec position;
-unsigned char padac[0x18]; float scale;
-unsigned char padc8[0xbc]; KartDriver *driver;
-} GabyouHandItem;
 extern void Matrix4_Identity(float [4][4]);
-static inline void GabyouItem_Grow(GabyouHandItem *item, float rate)
+static inline void GabyouItem_Grow(ItemObject *item, float rate)
 {
 float maximum = 1.0f;
-item->growth += rate;
-if (maximum < item->growth) item->growth = maximum;
+item->sprite.alpha += rate;
+if (maximum < item->sprite.alpha) item->sprite.alpha = maximum;
 }
 
 
-void GabyouItem_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, GabyouHandItem *item, int mode)
+void GabyouItem_BuildLocalTransformFromHandJoint(float height, float yaw, float scale, ItemObject *item, int mode)
 {
 float root[4][4];
 float local[4][4];
@@ -1000,7 +993,7 @@ case 1:
 GabyouItem_Grow(item, 0.1f);
 break;
 }
-switch (item->driver->chara) {
+switch (item->common.driver->chara) {
 case 0: factor = (1.0f); break;
 case 1: factor = (1.0f); break;
 case 2: factor = (1.0f); break;
@@ -1017,15 +1010,15 @@ case 12: factor = (1.0f); break;
 default: factor = (0.0f); break;
 }
 item->scale = scale * factor;
-Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(item->driver));
+Mtx_TransposeToMtx44(root, KartDriver_GetKartRootMtx(item->common.driver));
 Mtx44_GetTranslation_ColMajor(&rootPos, root);
-Mtx44_GetTranslation_RowMajor(&handPos, KartDriver_GetJointByIdx(item->driver, 12));
+Mtx44_GetTranslation_RowMajor(&handPos, KartDriver_GetJointByIdx(item->common.driver, 12));
 Matrix4_Copy(local, root);
 Matrix4_PreMultiplyTranslation(-rootPos.x, -rootPos.y, -rootPos.z, local, local);
 handPosCopy = handPos;
 Mtx44_Translate(local, local, &handPosCopy);
 Matrix4_Identity(adjust);
-switch (item->driver->chara) {
+switch (item->common.driver->chara) {
 case 0: offset = (0.5f); break;
 case 1: offset = (0.5f); break;
 case 2: offset = (0.5f); break;
@@ -1047,8 +1040,8 @@ Matrix4_Multiply(local, adjust, local);
 Matrix4_Identity(adjust);
 Mtx44_Scale_Uniform(item->scale, adjust, adjust);
 Matrix4_Multiply(local, adjust, local);
-DbgScene_CopyMatrix3x4Transpose(item->matrix, local);
-Mtx44_GetTranslation_RowMajor(&item->position, item->matrix);
+DbgScene_CopyMatrix3x4Transpose(item->sprite.matrix, local);
+Mtx44_GetTranslation_RowMajor(&item->position, item->sprite.matrix);
 }
 }
 
