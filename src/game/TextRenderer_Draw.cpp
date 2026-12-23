@@ -8,6 +8,7 @@
  * TextRenderer_GetInstance.c and TexMgr.cpp.
  */
 #include "game/TextDraw801F.h"
+#include "game/SpriteHandle.h"
 #include "game/GlyphTable.h"
 
 /* Glyph cell sizes { width, height } per language: the narrow (special)
@@ -1009,7 +1010,6 @@ void OSRestoreInterrupts(int);
 unsigned short *wcscpy(unsigned short *, const unsigned short *);
 int vsprintf(char *, const char *, va_list);
 void *memset(void *dst, int c, unsigned int n);
-void PreloadResource(void *res);
 }
 
 extern "C" {
@@ -1199,9 +1199,9 @@ void TexMgr_Apply(void *arg)
             break;
         }
         if (self->font == 1) {
-            PreloadResource((void *)g_glyphTable[self->glyphs[i]].largeResource);
+            PreloadResource((int)g_glyphTable[self->glyphs[i]].largeResource);
         } else {
-            PreloadResource((void *)g_glyphTable[self->glyphs[i]].normalResource);
+            PreloadResource((int)g_glyphTable[self->glyphs[i]].normalResource);
         }
     }
 }

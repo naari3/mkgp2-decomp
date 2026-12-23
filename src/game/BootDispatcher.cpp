@@ -12,6 +12,7 @@
 #pragma inline_max_size(10000)
 #include "game/BootDispatcher_private.h"
 #include "game/TestMenuPage.h"
+#include "game/SpriteHandle.h"
 #include "game/types/clTestMode.h"
 #include "game/types/GXTexObj.h"
 
@@ -61,7 +62,6 @@ void SpriteHandle_InitSystem();
 
 void HSD_StartRender(int);
 void HSD_EndRender();
-void SpriteHandlePool_GC();
 unsigned int GXGetTexBufferSize(int,int,int,int,int);
 void GXSetTexCopySrc(int,int,int,int);
 void GXSetTexCopyDst(int,int,int,int);
