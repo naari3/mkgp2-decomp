@@ -5311,6 +5311,34 @@ UNIT 'INLCHK'` shows which expansion the limit of 512 then refuses.
   count stops as soon as it passes the limit, so the figure only says "more
   than 512". Do not spend time shaving a few nodes off such a function.
 
+## Automatic inlining: which units depend on it (12-23)
+
+`python3 -I tools/inline_auto_sweep.py` compiles every game unit with the
+opposite `-inline auto` / `noauto` setting and compares. Result on 12-23:
+
+- 466 of 589 units built with automatic inlining are identical without it.
+- 123 need it. In 27 of them the target expands a function into a caller and
+  also keeps its out-of-line copy (BootDispatcher: Frame_Begin and four more;
+  WeatherSystem: six SoundMgr functions; DListUtil; clRom's constructor).
+  That is what automatic inlining leaves behind, and these units are spread
+  over the whole address range, so the game was built with it. Do not make
+  noauto the default.
+- 24 units need `-inline noauto`: the target calls a small function that
+  automatic inlining would expand (StrPcbDevice: Clamp_Int, Saturate_Int;
+  cLNormal3DWrap: six ModelHandle functions; csSceneCoinMilage: ItemWnd_*).
+  The callee lies after its caller about as often as before it, so
+  "defined later, no deferred inlining" does not explain them as a group.
+  Each is an open question; the 30-statement rule and CInline_CanInline's
+  exclusions (see above) are the first things to check per function.
+- Ten units carried a noauto setting they did not need; it was removed
+  (ReverseChallenge, clCSSceneCardBrowse, resultscene_nm1, clCSScenePlayDemo,
+  clFlow, clFlowEntry, clFlowCard, clMnCardT01, clFlowEntryBT,
+  clCSSceneAccoladeTA).
+- The dont_inline pragmas in clPCGrass (Float_Abs), clInputJAMMA
+  (ClearBuffers) and clFlowCourseBanner.h (CourseBanner_Update, 26
+  statements) can each be traded for a unit-wide noauto with the same object.
+  That only moves the setting, so they were left as they are.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
