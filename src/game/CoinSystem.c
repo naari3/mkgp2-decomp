@@ -215,7 +215,6 @@ extern void Vec3_Normalize(Vec *src, Vec *dst);
 extern void PSMTXRotRad(Mtx m, char axis, float rad);
 extern void PSMTXMultVec(Mtx m, Vec *src, Vec *dst);
 extern void PSVECScale(Vec *src, Vec *dst, float scale);
-extern void PSVECAdd(const Vec *a, const Vec *b, Vec *dst);
 extern float PSVECSquareMag(Vec *v);
 
 #define COIN_HOMING_BIT 0x400000000000ULL

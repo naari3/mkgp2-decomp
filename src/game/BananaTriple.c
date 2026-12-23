@@ -237,7 +237,6 @@ extern "C" {
 static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
 #endif
-extern unsigned char FinalLapCoinJump_CheckActiveForObject(void *kart);
 #include "game/ItemAlias.h"
 extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemHitRegistry.h"
@@ -298,9 +297,7 @@ extern void KartDriver_TransformWorldToLocalY0(void *, Vec *, void *);
 static inline void KartDriver_TransformWorldToLocalY0_ByValue(void *dst, Vec src, void *kart) { KartDriver_TransformWorldToLocalY0(dst, &src, kart); }
 #define KartDriver_TransformWorldToLocalY0 KartDriver_TransformWorldToLocalY0_ByValue
 #endif
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float scale);
 extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int visible);
-extern void SpriteSlot_SetScale(void *slot, float scale);
 
 #include "game/clGame.h"
 /* The joints each variant shows and hides: the two banana bodies and the

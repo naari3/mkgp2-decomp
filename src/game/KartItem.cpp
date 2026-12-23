@@ -1784,7 +1784,6 @@ return self->model->GetJObjLocalMatrix();
 struct HSD_JObj;
 struct ItemEffectBus;
 struct KartHelper;
-extern void __assert(const char *file, int line, const char *cond);
 extern void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 static inline int HSD_JObjMtxIsDirty_i(HSD_JObj *jobj)
 {
@@ -2181,23 +2180,15 @@ extern "C"{
 void C_MTXTrans(Mtx, float, float, float);
 void C_MTXConcat(const Mtx, const Mtx, Mtx);
 void PSMTXCopy(const Mtx, Mtx);
-void Object_DriveAnimMatrix(void *);
 HSD_JObj *Archive_GetRootJObj(void *);
 void ObjectTree_BlendOrCopy_Timed(void *, HSD_JObj *, HSD_JObj *, float, HSD_JObj *);
-CharacterEntry *GetCharacterDataEntry(int);
 void clNormal3D_Exec(void *);
-void HSD_JObjSetupMatrixSub(HSD_JObj *);
-void HSD_JObjSetMtxDirtySub(HSD_JObj *);
-void __assert(const char *, int, const char *);
-void JObj_Hide(void *, void *, unsigned int);
-void JObj_Show(void *, void *, unsigned int);
 /* _p27/_p28 below: both are defined in this merged unit; called by their own
  * names the compiler would inline them, which the original separate TUs
  * could not. tools/extab_user_renames.json links them to the real symbols. */
 void KartDriver_SetEulerY_4Joints_LastMirrored_p27(KartDriver *, float);
 void ItemEffectMgr_TickPickLowestTimer(void *);
 void Object_StartAnim(void *, float, float, float);
-void *GetCourseScene3D(void);
 float (*CObj_GetViewMatrix_Cached(void *))[4];
 extern unsigned char g_finalLapCoinJumpEnabled;
 #include "game/KartJointData.h"
@@ -2839,7 +2830,6 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
 #include "game/types/KartDriver.h"
 
 extern "C" {
-HSD_JObj *Archive_GetRootJObj(void *obj);
 #include "game/MemoryManager_Alloc.h"
 void Object_DtorWithGXSync(void *obj, int flags);
 void ItemEffectBus_Dtor(void *obj, int flags);

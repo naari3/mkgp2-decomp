@@ -4039,7 +4039,6 @@ extern int g_consecutiveWinsTier;
 extern int g_reverseRoundFlag;
 extern int g_ccClass;
 
-extern void *memset(void *, int, unsigned long);
 
 static inline void ResetRankSlot(RankSlot *slot, float zero, int enabled)
 {
@@ -5381,7 +5380,6 @@ static const NameCharacterSets sCharacterSets[10] = {
 };
 
 
-
 /* ==== RaceData_8009BEF4.c ==== */
 #define g_raceSlotCounters ((int *)g_raceSlotCounters)
 /* --- owned .data 0x8040E1C4..0x8040E450 (tools/own_data.py) --- */
@@ -5433,7 +5431,6 @@ int clGame_data_8040E204[147] = {
 #include "game/types/RankEntry.h"
 
 
-
 #include "game/types/CharacterData.h"
 
 extern int g_timerModeEnabled;
@@ -5442,32 +5439,8 @@ extern void *g_courseScene3D;
 extern struct clCarObject *g_playerCarObj;
 
 
-
 extern char *g_debugLongRoundLabels[2];
 extern char *g_debugCupLabels[17];
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 static inline Vec3f *GetStartPositionPtr(int i)
@@ -5483,22 +5456,6 @@ static inline Vec3f *GetStartPositionPtr(int i)
     }
     return &g_courseParamTable[g_cupId][g_longRoundFlag].dir[g_reverseRoundFlag].startPos[i];
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 void SetReverseRoundFlag(int v)
@@ -6015,7 +5972,6 @@ int VSMode_SeedRandomItemSequence(int slot, int exclude, int count)
 }
 
 
-
 typedef struct RankSlotName {
     unsigned short v[5];
 } RankSlotName;
@@ -6064,14 +6020,6 @@ int RankSlot_AppendOrUpdate(unsigned char kart, int slotIndex, int character, Ra
 
 extern int g_raceFrameCounterLo2digits;
 extern int g_kartVariant;
-
-
-
-
-
-
-
-
 
 
 RankSlot *RankSlot_GetByIndex(int i)
@@ -6152,7 +6100,6 @@ int Input_IsItemButtonPressed(int buttons)
 }
 
 
-
 /* ==== RaceScene_GetPerspFovyForCup ==== */
 float RaceScene_GetPerspFovyForCup(void)
 {
@@ -6214,7 +6161,6 @@ extern NameCode *wcscpy(NameCode *, const NameCode *);
 #include "game/Debug.h"
 extern unsigned int wcslen(const unsigned short *);
 extern unsigned char NameCheck_ScanBannedWords(unsigned short *);
-
 
 
 extern int strcmp(const void *, const void *);

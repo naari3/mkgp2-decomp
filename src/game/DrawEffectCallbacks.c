@@ -9,14 +9,6 @@ extern CameraView g_drawEffectCamera;
 extern int Item_AdvanceTrackedHomingState(void *item, Vec *offset, float k);
 
 
-
-
-
-
-
-
-
-
 /* The three tiers share the TU's data-section base register. */
 Vec g_groundTint1 = { 1.0f, 1.0f, 1.0f };
 
@@ -48,7 +40,6 @@ static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *out
 extern void DrawEffect_KartSpark_Update(DrawEffect *self);
 
 
-
 #include "game/DrawEffectHitFx.h"
 
 
@@ -61,15 +52,9 @@ static inline void TransformVelocity(Vec *v, float m[4][4])
 extern void DrawEffect_HitFlash_Update(DrawEffect *effect);
 
 
-
-
-
-
-void DrawEffect_KartSpark_Update(DrawEffect *self);
 void DrawEffect_KartDustRing_Update(DrawEffect *self);
 void DrawEffect_SmokeRingTimed_Update(DrawEffect *self);
 void DrawEffect_KartSparkTier_Update(DrawEffect *self);
-void DrawEffect_HitFlash_Update(DrawEffect *self);
 void DrawEffect_ItemHitFx_Spawn(const Vec *at, int owner);
 void DrawEffect_ItemHitOriented_Spawn(Vec *pos, Vec *vel, signed char kind);
 void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, signed char strength);

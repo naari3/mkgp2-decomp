@@ -375,8 +375,6 @@ u8 CardSaveData_Parser(LegacyCardData *dest, void *pack, u8 publish)
 
 /* Assembly-grounded v1 unpack view; unknown player fields stay opaque. */
 
-extern void *memset(void *dst, int value, unsigned int size);
-extern u16 CardChar_ToSjis(u16 value);
 
 /* Sizes are the actual symbols.txt string extents, not guessed SDA hints. */
 

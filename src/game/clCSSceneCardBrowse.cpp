@@ -102,7 +102,6 @@ static const int optionThresholds[17] = {
 };
 
 
-
 static inline InputPlayer *player0(void)
 {
     return InputMgr_GetPlayer(GetInputManager(), 0);
@@ -177,9 +176,6 @@ static inline RankLog *GetRankLog() { RankLog **pp = (RankLog **)&g_rankLog; ret
 
 extern "C" {
 extern void PreviewModel_FreeLists(void);
-extern unsigned char clStream_IsPlaying(int);
-extern int ClSound_GetBgmVolume(void);
-extern void clStream_setVolume(int, int);
 
 }
 
@@ -191,9 +187,7 @@ void SpriteHandle_ResetAll(); void PreviewModel_InitLists();
 clMnTimeSprTask *clMnTimeSprTask_Create(int,int); void clMnTimeSprTask_SetPos(clMnTimeSprTask *,float,float);
 
 void PreloadResource(int); int Item_GetIconSprite(int,int); int Item_GetOverlayIcon(int);
-unsigned char PlayerData_GetUnlockedItemIdByIndex_U8(int);
 unsigned char clStream_IsPlaying(int); int WeatherSystem_PickVariant(int); int ClSound_GetBgmVolume();
-void clStream_setVolume(int,int);
 }
 
 void clCSSceneCardBrowse::Destroy() { delete this; }

@@ -668,10 +668,6 @@ typedef ResourceSlot ResEntry;
 #include "game/types/SpriteHandle.h"
 
 extern "C" {
-void GXSetCullMode(int);
-void GXSetScissor(unsigned int, unsigned int, unsigned int, unsigned int);
-void GXSetViewport(float, float, float, float, float, float);
-void HSD_StateInvalidate(int);
 void SpriteHandle_DrawLayer(int type);
 extern SavedGXState g_spriteSavedGXState;
 void C_MTXLookAt(float (*)[4], const Vec3 *, const Vec3 *, const Vec3 *);
@@ -685,12 +681,6 @@ void GXSetCurrentMtx(unsigned int);
 void GXSetProjection(float (*)[4], int);
 extern unsigned int g_spriteCachedTexSlots[];
 extern SpriteHandle g_SpriteHandlePool[];
-unsigned char IsValidResourceId(int id);
-int ResourceTable_GetChainNextId(int id);
-int ResourceTable_GetGroupKey(int id);
-void ResourceTable_GetOffsetXY(int id, float *x, float *y);
-int ResourceTable_GetSlotIndex(int id);
-TEXDescriptor *TEXGetPaletteEntry(void *pal, unsigned int idx);
 extern ResEntry g_spriteResSlots[600];
 extern float g_spriteProfileTimes[];
 extern int g_spriteResRefCounts[600];

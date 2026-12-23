@@ -224,9 +224,7 @@ typedef unsigned char u8;
 #include "game/types/PlayerData.h"
 #include "game/types/LegacyCardData.h"
 extern "C" {
-void bitpack_read_field_by_name(void *, const char *, unsigned int *, int);
 void bitpack_write_field(void *, unsigned int, const char *, int);
-void DebugPrintf(const char *, ...);
 extern const char PlayerData_GrantItem_rodata_8039C718[];
 extern u8 g_cardVersionBitFields[];
 extern signed char lbl_806DA110[4];
@@ -343,10 +341,6 @@ typedef unsigned short u16;
 #include "game/types/Bitpack.h"
 
 extern "C" {
-extern void *memcpy(void *, const void *, unsigned long);
-extern int bitpack_get_used_bits(void *);
-extern int bitpack_get_used_bytes(void *);
-extern void bitpack_write_field(void *, unsigned int, const char *, int);
 extern unsigned short wchar_to_card_char(const unsigned short *);
 extern void calc_title_params(void *, u16 *, u8 *, u8, u8, u8);
 extern const char PlayerData_GrantItem_rodata_8039C718[];

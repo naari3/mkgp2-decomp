@@ -1148,9 +1148,6 @@ return 1;
 }
 
 /* ==== game/card_read_state_machine.c (0x800976c0) ==== */
-extern unsigned char Sci2Card_IsIdleOrExhausted(void *);
-extern unsigned char Sci2Card_IsStatusOkNonTerm(void *);
-extern void card_backup();
 #pragma push
 } /* extern "C" */
 #pragma inline_max_size(10000)

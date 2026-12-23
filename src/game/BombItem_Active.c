@@ -62,10 +62,8 @@ extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 extern void SpriteSlot_Container_Free(ItemObject *self);
 
 extern void BombItem_TickActive(ItemObject *, BombWork *);
-extern void ItemObject_DecrementCategoryBudget(ItemObject *);
 extern ItemObject *ItemObject_SpawnWithAlias(int, int);
 extern int Item_AdvanceTetherToJoint13(float, float, float, ItemObject *, float *);
-extern void Item_DecayVelocityScalar(ItemObject *, float);
 extern int Item_OrbitAnchorKart(ItemObject *, Vec *, unsigned int, float, float);
 #ifdef __MWERKS__
 extern Vec JointByName_GetWorldPosition(void *, const char *);
@@ -75,7 +73,6 @@ extern void JointByName_GetWorldPosition(Vec *, void *, const char *);
 static inline Vec JointByName_GetWorldPosition_ByValue(void *holder, const char *name) { Vec port_ret; JointByName_GetWorldPosition(&port_ret, holder, name); return port_ret; }
 #define JointByName_GetWorldPosition JointByName_GetWorldPosition_ByValue
 #endif
-extern void SpriteSlot_Container_Free(ItemObject *);
 extern void SpriteSlot_InitNonLoop(void *, int);
 extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
 extern void SpriteSlot_TickAnim(void *);

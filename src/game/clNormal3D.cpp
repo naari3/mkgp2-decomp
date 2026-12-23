@@ -37,11 +37,6 @@ extern "C" {
 typedef float Mtx[3][4];
 
 
-
-
-
-
-
 DObjView *HSD_JObjGetDObj(HSD_JObj *jobj);
 extern unsigned int HSD_JObjGetFlags(void *);
 TObjView *HSD_MObjGetTObj(MObjView *mobj);
@@ -276,9 +271,6 @@ void clNormal3D::SetJObjFlagsAll(unsigned int flags) {
 }
 
 
-
-
-
 static inline void update_matrix(HSD_JObj *jobj) {
     unsigned int flags;
     unsigned char skip;
@@ -317,8 +309,6 @@ void JObj_SetRotationQuat(clNormal3D *object, float x, float y, float z) {
         }
     }
 }
-
-
 
 
 void Object_SetJObjRotationZ(clNormal3D *object, float rotation) {
@@ -495,8 +485,6 @@ void Object_SetJObjPositionXYZ(clNormal3D *object, float position_x,
 }
 
 
-
-
 void Object_SetJObjPositionVec(clNormal3D *object, float *position) {
     HSD_JObj *jobj = object->root;
 
@@ -560,7 +548,6 @@ void clNormal3D::SetEnabled(unsigned char value)
 {
     this->enabled = value;
 }
-
 
 
 extern void HSD_MtxGetTranslate(void *, float *);
@@ -786,7 +773,6 @@ int clNormal3D_CountJObjs(clNormal3D *self, HSD_JObj *jobj, int count)
     }
     return count;
 }
-
 
 
 /* 0x80032A70: set three float fields if the object is bound and a >= min. */
@@ -1276,7 +1262,6 @@ extern "C" int clNormal3D_SetAnimLoop(clNormal3D *self, float frame,
 }
 
 
-
 #include "game/clRom.h"
 extern "C" void *HSD_ArchiveGetPublicAddress(void *archive, const char *name);
 extern "C" void *HSD_JObjFindByJoint(void *symbol, void *root, void *jobj);
@@ -1313,17 +1298,13 @@ extern "C" HSD_JObj *Archive_GetRootJObj(clNormal3D *archive) {
 
 /* Object JObj binding helpers, 0x80033F10..0x80034508: animation/matrix
  * source binding, JObj display, and the per-frame matrix drive (timed). */
-extern "C" {
-}
 
 
 extern "C" {
-void __assert(char *file, int line, char *cond);
 void HSD_JObjCheckDependAll(HSD_JObj *jobj);
 void HSD_JObjDispAll(HSD_JObj *jobj, void *mtx, int mode, int rendermode);
 void PSMTXCopy(float (*src)[4], float (*dst)[4]);
 }
-
 
 
 static inline unsigned char jobj_mtx_is_dirty(HSD_JObj *jobj)
@@ -1519,8 +1500,6 @@ extern "C" {
 /* The flag is an unsigned char all the way down: callers pass their byte
  * unconverted (KartPreview, clCSOrgKartModel, cLNormal3DWrap_Mgr_AcquireSlot)
  * and Load tests its low byte. */
-
-
 
 
 clNormal3D::clNormal3D(const char *filename, unsigned char useSkinModel) {

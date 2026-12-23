@@ -180,7 +180,6 @@ extern WeatherSystem* g_weatherSystem;
 extern PathManager* g_vsPathManager;
 extern PathManager* g_raceRankingPathObject;
 
-void ProcessSystemTick(const char*);
 unsigned char* SyncSlot_GetRecv();
 unsigned char* SyncSlot_GetHostSend();
 #include "game/clRom.h"
@@ -645,9 +644,7 @@ extern unsigned char g_lapChangePending;
 unsigned char IsSyncReached(void);
 void SyncSlot_ApplyCourseChoice(void);
 void VSMode_Init(void *self);
-void SetSyncTarget(int target);
 #include "game/DrawEffectPool.h"
-unsigned char *SyncSlot_GetRecv(void);
 void Rand_SetSeedDebug(int seed);
 void ReplayRandCursor_Reset(REG_ARGS1(void *self));
 void PcbSlot_ResetScratchAreas(void);
@@ -664,8 +661,6 @@ void VIWaitForRetrace(void);
 #include "game/TCPConn.h"
 void PCBComm_Process(int a, int b);
 unsigned char CommBroadcast_ScanForMySyncMatch(void);
-unsigned char *SyncSlot_GetHostSend(void);
-void LakituStart_SetCountdownHoldFrames(LakituStart *lakitu, int frames);
 #include "game/ItemShowcase.h"
 void race_result_handler(void *stats, int pos, int running);
 void PathManager_RefreshFinishPositions(void *path);
@@ -680,7 +675,6 @@ float *AIItemSlot_GetEntry(int slot);
 short AIItemSlot_GetGrantedItem(int slot);
 signed char AIItemSlot_GetItemTarget(int slot);
 signed char AIItemSlot_GetItemUse(int slot);
-void *GetRaceContextPtr(void);
 void ItemObjectManager_PerFrameUpdate(void *ctx);
 #include "game/ThinkBoxCreate.h"
 #include "game/clObjCollChecker.h"
@@ -712,7 +706,6 @@ CommRingEntry *RingBuffer_GetEntryHead(void);
 void Tachometer_RenderDigits(void);
 void HitMessageOverlay_FrameUpdate(void);
 
-int GetKartSlotCharId(int slot);
 void RaceResult_StoreLatest(int charId, int pos, float best, float total);
 int RaceResult_InsertSortedRank(int charId, int pos, float best, float total);
 void SetRaceResultLatestPtr(REG_ARGS1(void *p));
