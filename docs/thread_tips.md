@@ -7842,6 +7842,16 @@ AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
   `ec + 1`) is 2 words off: `addi r30,&ec[1]` comes after `mr r31,r28` where
   the target has it first. A named `Vec *right` (any declaration place, or a
   block): 291 off.
+- clCarObject::Collide (car.cpp) second owner test: REMOVED. The volatile
+  cast was standing in for the smart pointer: `this->driver->itemBus->mask`
+  (operator->) reloads the bus pointer and flags; the other three tests keep
+  `drv2` / `vf`. All four through `this->driver->` is 85 off. Lesson, also
+  from clNoDisp: a mark that reloads through an owner may be an
+  operator-> / .get() access, not a volatile.
+- DListUtil ShiftWindow: plain `head->x = head[1].x` is 2 words off (pos[1].x
+  read through `older` in r25, the target reads the frame slot 20(r1));
+  `older->x` 16, struct copies `*head = *older; *older = *newer;` 52,
+  `head[0] = head[1]; head[1] = head[2];` 238.
 - clGame clGame ctor CPU slots: one loop over 0..6, or slot 0 written with
   `[slot]` everywhere: 140 off.
 
