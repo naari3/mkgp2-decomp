@@ -212,27 +212,27 @@ HudResSet::HudResSet(int coins, int param, int ly) : HudResState(ly) {
     res[1].Show(400.0f, 375.0f, 1.0f);
     res[3].resId = v;
     res[3].Show(400.0f, 375.0f, 1.0f);
-    res[3].mode = 3;
+    res[3].mode = RESCTRL_TEV_TINT;
     v = coins % 10 + 0x14BA;
     res[2].resId = v;
     res[2].Show(450.0f, 375.0f, 1.0f);
     res[4].resId = v;
     res[4].Show(450.0f, 375.0f, 1.0f);
-    res[4].mode = 3;
+    res[4].mode = RESCTRL_TEV_TINT;
     t = sRecordDigitTex[param / 100];
     if (param / 100 == 0) t = 0x1ECD;
     res[5].resId = (short)t;
     res[8].resId = (short)t;
-    res[8].mode = 3;
+    res[8].mode = RESCTRL_TEV_TINT;
     t = sRecordDigitTex[(param / 10) % 10];
     if (param / 10 == 0) t = 0x1ECD;
     res[6].resId = (short)t;
     res[9].resId = (short)t;
-    res[9].mode = 3;
+    res[9].mode = RESCTRL_TEV_TINT;
     t = sRecordDigitTex[param % 10];
     res[7].resId = t;
     res[10].resId = t;
-    res[10].mode = 3;
+    res[10].mode = RESCTRL_TEV_TINT;
     for (i = 0; i < 11; i++) {
         HudRes_FillColors(&res[i], 0xFFFFFF00);
     }
@@ -385,7 +385,7 @@ void clCSResultChallenge::Update() {
 void clCSResultChallenge::Draw() {
     ResCtrl rc;
     rc.SetColor(this->glow);
-    rc.mode = 2;
+    rc.mode = RESCTRL_TEV_COLOR;
     rc.SetSize(640.0f, 480.0f);
     rc.Show(320.0f, 240.0f, 1.0f);
     SpriteHandle_DrawOnce(&rc, this->layer);

@@ -862,7 +862,7 @@ void SprSlot_Create(int id, int layer, short a, short b, short c) {
         ResCtrl_Clear(rc);
         rc->resId = id;
         if (a > 0 || b > 0 || c > 0) {
-            g_sprSlotState.rc.mode = 4;
+            g_sprSlotState.rc.mode = RESCTRL_TEV_ADD;
         }
         for (i = 0; i < 24; i++) {
             if (id == g_sprSlotSpecialIds[i]) {

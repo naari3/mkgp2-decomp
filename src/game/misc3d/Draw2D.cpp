@@ -44,7 +44,7 @@ extern "C" void Draw2D_Sprite(int layer, float x, float y, int id, unsigned int 
         r.blendDst = 1;
     }
     if (flags & 2) {
-        r.mode = 3;
+        r.mode = RESCTRL_TEV_TINT;
     }
     SpriteHandle_DrawOnce(&r, layer);
 }
@@ -67,7 +67,7 @@ extern "C" void Draw2D_SpriteScaled(int layer, float x, float y, float w2, float
         r.blendDst = 1;
     }
     if (flags & 2) {
-        r.mode = 3;
+        r.mode = RESCTRL_TEV_TINT;
     }
     SpriteHandle_DrawOnce(&r, layer);
 }
@@ -89,7 +89,7 @@ extern "C" void Draw2D_SpriteRotated(int layer, float x, float y, float w, int i
         r.blendDst = 1;
     }
     if (flags & 2) {
-        r.mode = 3;
+        r.mode = RESCTRL_TEV_TINT;
     }
     SpriteHandle_DrawOnce(&r, layer);
 }
@@ -102,7 +102,7 @@ void Draw2D_SpriteAlpha(int layer, float x, float y, float alpha, int id, unsign
     r.Show(x, y, 1.0f);
     r.SetColor(0xFFFFFF00 | (unsigned char)(int)(255.0f * alpha));
     if (flags & 1) { r.blendMode = 1; r.blendSrc = 4; r.blendDst = 1; }
-    if (flags & 2) r.mode = 3;
+    if (flags & 2) r.mode = RESCTRL_TEV_TINT;
     SpriteHandle_DrawOnce(&r, layer);
 }
 }
@@ -115,7 +115,7 @@ void Draw2D_SpriteRGBA(int layer, float x, float y, float red, float green, floa
     r.Show(x, y, 1.0f);
     r.SetColor(((unsigned char)(int)(255.0f * red) << 24) | ((unsigned char)(int)(255.0f * green) << 16) | ((unsigned char)(int)(255.0f * blue) << 8) | (unsigned char)(int)(255.0f * alpha));
     if (flags & 1) { r.blendMode = 1; r.blendSrc = 4; r.blendDst = 1; }
-    if (flags & 2) r.mode = 3;
+    if (flags & 2) r.mode = RESCTRL_TEV_TINT;
     SpriteHandle_DrawOnce(&r, layer);
 }
 }
@@ -129,7 +129,7 @@ void Draw2D_SpriteScaledAlpha(int layer, float x, float y, float sx, float sy, f
     r.SetScaleXY(sx, sy);
     r.SetColor(0xFFFFFF00 | (unsigned char)(int)(255.0f * alpha));
     if (flags & 1) { r.blendMode = 1; r.blendSrc = 4; r.blendDst = 1; }
-    if (flags & 2) r.mode = 3;
+    if (flags & 2) r.mode = RESCTRL_TEV_TINT;
     SpriteHandle_DrawOnce(&r, layer);
 }
 }
@@ -143,7 +143,7 @@ void Draw2D_SpriteScaledRGBA(int layer, float x, float y, float sx, float sy, fl
     r.SetScaleXY(sx, sy);
     r.SetColor(((unsigned char)(int)(255.0f * red) << 24) | ((unsigned char)(int)(255.0f * green) << 16) | ((unsigned char)(int)(255.0f * blue) << 8) | (unsigned char)(int)(255.0f * alpha));
     if (flags & 1) { r.blendMode = 1; r.blendSrc = 4; r.blendDst = 1; }
-    if (flags & 2) r.mode = 3;
+    if (flags & 2) r.mode = RESCTRL_TEV_TINT;
     SpriteHandle_DrawOnce(&r, layer);
 }
 }
@@ -158,7 +158,7 @@ void Draw2D_SpriteScaledRotAlpha(int layer, float x, float y, float sx, float sy
     r.rotation = rotation;
     r.SetColor(0xFFFFFF00 | (unsigned char)(int)(255.0f * alpha));
     if (flags & 1) { r.blendMode = 1; r.blendSrc = 4; r.blendDst = 1; }
-    if (flags & 2) r.mode = 3;
+    if (flags & 2) r.mode = RESCTRL_TEV_TINT;
     SpriteHandle_DrawOnce(&r, layer);
 }
 }
@@ -778,7 +778,7 @@ void Draw2D_TimeScaled(int layer, unsigned int flags, float x, float y, float sx
 extern "C" {
 void DrawScreenFill(int layer, float red, float green, float blue, float alpha) {
     ResCtrl r;
-    r.mode = 2;
+    r.mode = RESCTRL_TEV_COLOR;
     r.SetSize(640.0f, 480.0f);
     r.Show(320.0f, 240.0f, 1.0f);
     r.SetColor(((unsigned char)(int)(255.0f * red) << 24) |
