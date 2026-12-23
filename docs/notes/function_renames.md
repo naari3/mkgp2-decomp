@@ -569,6 +569,8 @@ KartItem_TryCancelIfDropAllowed	CancelItem__11clCarObjectFv (now a member, car.c
 KartItem_TryDropCoinsAndPlaySE_AdjThunk	@12@GrantItem__11clCarObjectFiUc
 clCarObject_CancelItem	@12@CancelItem__11clCarObjectFv
 KartItem_ApplyImpactReflectAndDampVelocity	Respond__11clCarObjectFPfPfPf (now a member, car.cpp)
+KartItem_OnKartHit	Collide__11clCarObjectFP10KartDriver (now a member, car.cpp)
+clCarObject_Collide	@12@Collide__11clCarObjectFP10KartDriver
 ```
 
 ## Kept as they are (12-23)

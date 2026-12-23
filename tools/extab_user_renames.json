@@ -1521,8 +1521,6 @@
     "__dt__12CarSubObjectFv": "KartItemSubObject_Dtor",
     "__nw__FUlPCci": "MemoryManager_AllocTagged",
     "__ct__13TornadoEffectFUcP10KartDriverffiUcf": "TornadoEffect_Ctor",
-    "Collide__11clCarObjectFP10KartDriver": "KartItem_OnKartHit",
-    "@12@Collide__11clCarObjectFP10KartDriver": "clCarObject_Collide",
     "__vt__27teSingleton<12clCollPlayer>": "CarObjectManager_vtable_803F7690",
     "__RTTI__27teSingleton<12clCollPlayer>": "lbl_806CEE10",
     "extab_KartItem_OnKartHit": "@etb_80006908",

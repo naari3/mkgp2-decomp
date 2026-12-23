@@ -892,7 +892,6 @@ static inline unsigned char ItemBus_TestFlags(ItemEffectBus *bus, unsigned long 
 }
 
 /* --- forward decls --- */
-unsigned char KartItem_OnKartHit(struct clCarObject *self, KartDriver *victim);
 int CarObject_HandleObstacleHit(CarObject *self, ObstacleHitEvent *evt);
 void KartItem_PlaySE_0x09(CarObject *self);
 void KartItem_ApplyImpactImpulseAndRumble(CarObject *self, int mode, float x, float y, float z);
@@ -1207,6 +1206,7 @@ void KartMovement_UpdateBoostVisualBlend(KartDriver *drv, KartMovement *mv, floa
 extern void __dt__11ScopedTimerFv();
 extern void Vec3c_Dtor();
 extern void __dt__Q23std9exceptionFv();
+extern void Collide__11clCarObjectFP10KartDriver(); /* clCarObject::Collide */
 
 /* --- extab (manual emit, .extab_user -> extab via objcopy) --- */
 #pragma section R ".extab_user"
@@ -1225,7 +1225,7 @@ __declspec(section ".extab_user") static const struct { unsigned int f0; unsigne
 /* --- extabindex (manual emit, .extabindex_user -> extabindex via objcopy) --- */
 #pragma section R ".extabindex_user"
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_OnKartHit = {
-    (void *)&KartItem_OnKartHit, 0x00000680, (void *)&extab_KartItem_OnKartHit
+    (void *)&Collide__11clCarObjectFP10KartDriver, 0x00000680, (void *)&extab_KartItem_OnKartHit
 };
 __declspec(section ".extabindex_user") static const struct { void *fn; unsigned int fn_size; void *extab; } extabindex_KartItem_ApplyImpactImpulseAndRumble = {
     (void *)&KartItem_ApplyImpactImpulseAndRumble, 0x00000520, (void *)&extab_KartItem_ApplyImpactImpulseAndRumble
@@ -1265,7 +1265,7 @@ static inline unsigned char OnHit_Test(ItemEffectBus *bus, unsigned long long ma
     return Flags_Test(bus->mask, mask);
 }
 #pragma exceptions off
-extern "C" unsigned char KartItem_OnKartHit(clCarObject *self, KartDriver *victim) { /* 0x8004A238 size:0x680 */
+unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x680 */
     /* The three float blocks are separate locals written through pointer
      * locals: a local whose address is only held by a pointer keeps its
      * stores (as plain arrays the unread copy slots disappear) and those
@@ -1293,10 +1293,10 @@ extern "C" unsigned char KartItem_OnKartHit(clCarObject *self, KartDriver *victi
     float my;
     float mz;
 
-    bus = self->driver.p->itemBus;
+    bus = this->driver.p->itemBus;
     ok = IsRaceStarted();
     if (ok != 0) {
-        if (self->resultSePlayed == 0) {
+        if (this->resultSePlayed == 0) {
             if (OnHit_Test(bus, 0x80ULL) == 1) {
                 return 0;
             }
@@ -1305,12 +1305,12 @@ extern "C" unsigned char KartItem_OnKartHit(clCarObject *self, KartDriver *victi
             }
         }
         rm = (float (*)[4])KartDriver_GetKartRootMtx(victim);
-        drv = self->driver.p;
+        drv = this->driver.p;
         if ((drv->itemBus->mask & 0x30000000ULL) == 0) {
             float *t;
             int i;
 
-            t = self->movement.p->orientation[0];
+            t = this->movement.p->orientation[0];
             for (i = 0; i < 16; i++) {
                 pA[i] = t[i];
             }
@@ -1327,50 +1327,50 @@ extern "C" unsigned char KartItem_OnKartHit(clCarObject *self, KartDriver *victi
         }
         fresh = 0;
         if (bus->nextTarget == 0) {
-            if ((self->driver.p->itemBus->mask & 0x30000000ULL) == 0) {
-                SoundObj_PlaySE_Direct(self->audio.p, 0x58);
-                SoundObj_PlaySE(self->audio.p, 0x11);
-                RaceVoice_SetRivalPair((struct KartDriver *)self->driver.p, (struct KartDriver *)victim);
-                if (self->kartHitCooldown <= 0) {
+            if ((this->driver.p->itemBus->mask & 0x30000000ULL) == 0) {
+                SoundObj_PlaySE_Direct(this->audio.p, 0x58);
+                SoundObj_PlaySE(this->audio.p, 0x11);
+                RaceVoice_SetRivalPair((struct KartDriver *)this->driver.p, (struct KartDriver *)victim);
+                if (this->kartHitCooldown <= 0) {
                     void *rank;
 
                     fresh = 1;
                     rank = SINGLETON_INSTANCE(g_rankLog);
                     if (rank != 0) {
-                        RankLog_OnMatchEnd(rank, self->kartSlot, self->driver.p, victim);
+                        RankLog_OnMatchEnd(rank, this->kartSlot, this->driver.p, victim);
                     }
                 }
             }
-            if (OnHit_Test(self->driver.p->itemBus, 0x10000000ULL) == 1) {
-                SoundObj_PlaySE_Direct(self->audio.p, 0xc6);
+            if (OnHit_Test(this->driver.p->itemBus, 0x10000000ULL) == 1) {
+                SoundObj_PlaySE_Direct(this->audio.p, 0xc6);
             }
-            self->kartHitCooldown = 0x3c;
+            this->kartHitCooldown = 0x3c;
         }
         bus->nextTarget = victim;
         if (fresh == 1) {
-            if (self->coinSePending != 0) {
-                if (self->kartSlot != 4) {
-                    CoinSystem_RemoveCoins(self->driver.p, 1);
+            if (this->coinSePending != 0) {
+                if (this->kartSlot != 4) {
+                    CoinSystem_RemoveCoins(this->driver.p, 1);
                 } else {
-                    KartDriver *d2 = self->driver.p;
+                    KartDriver *d2 = this->driver.p;
                     int n = d2->coins - 1;
                     if (n < 0) {
                         n = 0;
                     }
                     d2->coins = n;
                 }
-                self->coinCount = self->driver.p->coins;
+                this->coinCount = this->driver.p->coins;
             }
         }
-        KartItem_ApplyImpactImpulseAndRumble((CarObject *)self, 1, rm[0][3], rm[1][3], rm[2][3]);
-        if (self->resultSePlayed == 1) {
+        KartItem_ApplyImpactImpulseAndRumble((CarObject *)this, 1, rm[0][3], rm[1][3], rm[2][3]);
+        if (this->resultSePlayed == 1) {
             return 1;
         }
         /* fakematch (hand): the volatile read in the second owner test makes
          * the owner's bus pointer and flags load twice, as in the target (the
          * first test can be plain); the victim's flags load once (vf).
          * natural: unknown, four plain tests share both loads. */
-        drv2 = self->driver.p;
+        drv2 = this->driver.p;
         b28 = Flags_Test(drv2->itemBus->mask, 0x20000000ULL);
         vf = victim->itemBus->mask;
         b27 = Flags_Test(vf, 0x20000000ULL);
@@ -1381,7 +1381,7 @@ extern "C" unsigned char KartItem_OnKartHit(clCarObject *self, KartDriver *victi
             float *t2;
             int j;
 
-            t2 = self->movement.p->orientation[0];
+            t2 = this->movement.p->orientation[0];
             for (j = 0; j < 16; j++) {
                 pB[j] = t2[j];
             }
@@ -1412,7 +1412,7 @@ extern "C" unsigned char KartItem_OnKartHit(clCarObject *self, KartDriver *victi
             }
         } else if (b28 == 0 && b27 == 1) {
             ev.kind = 2;
-            self->ApplyIncomingItem((ItemObject *)&ev, -1);
+            this->ApplyIncomingItem((ItemObject *)&ev, -1);
         } else if (b26 == 1 && b25 == 0) {
             if (victim->slot >= 0 && victim->slot <= 3) {
                 ev.kind = 2;
@@ -1423,7 +1423,7 @@ extern "C" unsigned char KartItem_OnKartHit(clCarObject *self, KartDriver *victi
             }
         } else if (b26 == 0 && b25 == 1) {
             ev.kind = 2;
-            self->ApplyIncomingItem((ItemObject *)&ev, 0x123);
+            this->ApplyIncomingItem((ItemObject *)&ev, 0x123);
         }
         return 1;
     }
