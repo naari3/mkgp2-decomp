@@ -138,10 +138,10 @@ int clCGameDemoRB::Update() {
         PSVECCrossProduct(&d, &fwd, &c);
         angle = 4.0f * (float)asin(c.x + c.y + c.z);
     }
-    ItemEffectBus_SnapshotAndFullReset(((KartDriver *)driver)->itemBus);
+    ItemEffectBus_SnapshotAndFullReset(driver->itemBus);
     RenderObj_ItemStateMachine_Timed(driver, 0, angle, 0.06981111f * dist);
     TornadoEffect_Tick(tornado, GetDisplayBufferIndex());
-    ItemEffectBus_TickTornadoCooldown(((KartDriver *)driver)->itemBus);
+    ItemEffectBus_TickTornadoCooldown(driver->itemBus);
     Vec eye;
     Vec target;
     CObj_GetEyePosition(scene, &eye);
