@@ -360,8 +360,8 @@ ReleaseResource(0x1873);
 ReleaseResource(0x1874);
 ReleaseResource(0x1875);
 if (g_flowBgmStarted) {
-if (clStream_IsPlaying(1)) {
-clStream_stop(1);
+if (clStream_IsPlaying(BGM_SYS_SLT)) {
+clStream_stop(BGM_SYS_SLT);
 }
 clStream_StopAll();
 g_flowBgmStarted = 0;
@@ -992,8 +992,8 @@ if (g_flowBgmStarted != 0) {
 return 0;
 }
 clStream_StopAll();
-ClSound_PlayBgmStream(1, 0);
-clStream_setVolume(1, ClSound_GetBgmVolume());
+ClSound_PlayBgmStream(BGM_SYS_SLT, 0);
+clStream_setVolume(BGM_SYS_SLT, ClSound_GetBgmVolume());
 g_flowBgmStarted = 1;
 return 1;
 }
