@@ -499,6 +499,8 @@ clPathNode_Append	Append__10clPathNodeFP10clPathNode
 __sinit_StrPcbDevice_c	__sinit_StrPcbDevice_cpp
 clRubStar_OnItem	OnItem__9clRubStarFiP10KartDriver
 clRubStar_Update	Update__9clRubStarFv
+clShadow_AddObject	AddObject__8clShadowFPv
+clShadow_DeleteObject	DeleteObject__8clShadowFPv
 ```
 
 ## Kept as they are (12-23)
