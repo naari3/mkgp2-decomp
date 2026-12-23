@@ -764,3 +764,7 @@ Offset- or number-style names left alone, and why:
   __dt__26AIOwn<17ItemSecondaryLane>Fv, __dt__19AIOwn<10CarBlend4c>Fv ->
   __dt__24AIOwn<15ItemEffectTable>Fv. Twelve calls still cast the owner to
   the C view CarObject (free functions that take CarObject*).
+- car.cpp (12-23, lane 1): every function in the unit takes clCarObject*
+  instead of the C view CarObject* (C linkage, so no symbol changed), except
+  CarObject_FrameUpdate, which is still compiled as C. CarObject.h stays for
+  that one function and for the other units.
