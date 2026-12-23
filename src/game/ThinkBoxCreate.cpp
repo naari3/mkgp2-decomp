@@ -193,7 +193,7 @@ void EnemyParam_GetAux();
 int AI_GetPathId(AIKart *);
 KartDriver *KartController_GetRenderObj(void *);
 #include "game/clEnemyParam.h"
-void AI_SetAvoidance(AIKart *, int);
+void AI_SetAvoidance(AIKart *, unsigned char);
 void AI_PickRunChance(AIKart *);
 KartDriver *CarObjects_FindByEventType(int, int *);
 }

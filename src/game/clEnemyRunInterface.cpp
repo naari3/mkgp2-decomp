@@ -1546,33 +1546,31 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
 }
 
 /* 0x801ECB04..0x801ECB88 (was fn_801ECB04.c) */
-namespace unit_fn_801ECB04 {
 extern "C" {
 extern void SetAnimSpin(KartDriver *obj);
 extern const float lbl_806DA46C;
 
 
-void PhysicsState_StartSpin(clEnemyRunInterface *self) {
+void clEnemyRunInterface::StartSpin() {
     unsigned char busy;
 
-    if (self->grounded) {
+    if (this->grounded) {
         busy = 0;
-        if (self->spinning || self->collisionTimer > 0) {
+        if (this->spinning || this->collisionTimer > 0) {
             busy = 1;
         }
         if (!busy) {
-            self->spinning = 1;
-            SetAnimSpin(self->owner);
-            self->vectorA8.y = lbl_806DA46C;
-            self->vectorB4.x = constView::lbl_806DA42C;
-            self->vectorB4.y = constView::lbl_806DA42C;
-            self->vectorB4.z = constView::lbl_806DA42C;
+            this->spinning = 1;
+            SetAnimSpin(this->owner);
+            this->vectorA8.y = lbl_806DA46C;
+            this->vectorB4.x = constView::lbl_806DA42C;
+            this->vectorB4.y = constView::lbl_806DA42C;
+            this->vectorB4.z = constView::lbl_806DA42C;
         }
     }
 }
 
 
-}
 }
 
 /* 0x801ECAFC */
@@ -1686,28 +1684,25 @@ void EnemyRun_PickRunChance(clEnemyRunInterface *self) {
 }
 
 /* 0x801EC99C..0x801EC9AC (was PhysicsState.c) */
-namespace unit_PhysicsState {
 extern "C" {
 /*
  * PhysicsState byte-field setters.
  *
  * dtk reversed-extab group auto_03_801EC99C_text (eg_sz=2):
- *   PhysicsState_SetBrake @ 0x801EC99C: stb r4, 0x88(r3); blr
- *   PhysicsState_SetAccel @ 0x801EC9A4: stb r4, 0x64(r3); blr
+ *   clEnemyRunInterface::SetBrake @ 0x801EC99C: stb r4, 0x88(r3); blr
+ *   clEnemyRunInterface::SetAccel @ 0x801EC9A4: stb r4, 0x64(r3); blr
  */
-void PhysicsState_SetAccel(clEnemyRunInterface *self, unsigned char value) {
-    self->active = value;
+void clEnemyRunInterface::SetAccel(unsigned char value) {
+    this->active = value;
 }
-void PhysicsState_SetBrake(clEnemyRunInterface *self, unsigned char value) {
-    self->enabled = value;
-}
+void clEnemyRunInterface::SetBrake(unsigned char value) {
+    this->enabled = value;
 }
 }
 
-/* 0x801EC894..0x801EC99C (was PhysicsState_AccelInterpolate.c) */
-namespace unit_PhysicsState_AccelInterpolate {
+/* 0x801EC894..0x801EC99C (was clEnemyRunInterface::AccelInterpolate.c) */
 extern "C" {
-/* PhysicsState_AccelInterpolate: step the current accel values at +0x6C/+0x74
+/* clEnemyRunInterface::AccelInterpolate: step the current accel values at +0x6C/+0x74
  * toward the requested a/b by the kart's tuned accel rate. */
 extern int g_roundIndex;
 extern int g_cupId;
@@ -1719,88 +1714,85 @@ static inline float AccelRate(KartTuningEntry *entry) {
     return lbl_806DA448 * entry->accelRate;
 }
 
-void PhysicsState_AccelInterpolate(clEnemyRunInterface *self, float a, float b) {
+void clEnemyRunInterface::AccelInterpolate(float a, float b) {
     int round = g_roundIndex;
     int cup = g_cupId;
-    float step = lbl_806DA444 * AccelRate(GetKartTuningEntry(GetEnemyParam(), cup, round, self->kartId));
-    float d = a - self->minimumSpeed;
-    if (step < d) self->minimumSpeed += step;
-    else if (d < -step) self->minimumSpeed -= step;
-    else self->minimumSpeed = a;
-    self->targetMinimumSpeed = a;
+    float step = lbl_806DA444 * AccelRate(GetKartTuningEntry(GetEnemyParam(), cup, round, this->kartId));
+    float d = a - this->minimumSpeed;
+    if (step < d) this->minimumSpeed += step;
+    else if (d < -step) this->minimumSpeed -= step;
+    else this->minimumSpeed = a;
+    this->targetMinimumSpeed = a;
     {
-        float d = b - self->maximumSpeed;
-        if (step < d) self->maximumSpeed += step;
-        else if (d < -step) self->maximumSpeed -= step;
-        else self->maximumSpeed = b;
+        float d = b - this->maximumSpeed;
+        if (step < d) this->maximumSpeed += step;
+        else if (d < -step) this->maximumSpeed -= step;
+        else this->maximumSpeed = b;
     }
-    self->targetMaximumSpeed = b;
+    this->targetMaximumSpeed = b;
 }
 
 
 }
-}
 
-/* 0x801EC734..0x801EC894 (was PhysicsState_GetSpeed.c) */
-namespace unit_PhysicsState_GetSpeed {
+/* 0x801EC734..0x801EC894 (was clEnemyRunInterface::GetSpeed.c) */
 extern "C" {
 
-void PhysicsState_SetSpeedImmediate(clEnemyRunInterface *self, float a, float b) {
-    self->minimumSpeed = a;
-    self->targetMinimumSpeed = a;
-    self->maximumSpeed = b;
-    self->targetMaximumSpeed = b;
+void clEnemyRunInterface::SetSpeedImmediate(float a, float b) {
+    this->minimumSpeed = a;
+    this->targetMinimumSpeed = a;
+    this->maximumSpeed = b;
+    this->targetMaximumSpeed = b;
 }
-void PhysicsState_SetYawBias(clEnemyRunInterface *self, float v) { self->yawBias = v; }
-void PhysicsState_SetTurnStep(clEnemyRunInterface *self, float v) { self->turnStep = v; }
-void PhysicsState_SetGrounded(clEnemyRunInterface *self, unsigned char v) { self->grounded = v; }
-void PhysicsState_SetPosition(clEnemyRunInterface *self, float *pos) {
-    PhysicsCollisionVec *p = &self->position;
+void clEnemyRunInterface::SetYawBias(float v) { this->yawBias = v; }
+void clEnemyRunInterface::SetTurnStep(float v) { this->turnStep = v; }
+void clEnemyRunInterface::SetGrounded(unsigned char v) { this->grounded = v; }
+void clEnemyRunInterface::SetPosition(float *pos) {
+    PhysicsCollisionVec *p = &this->position;
     p->x = pos[0];
     p->y = pos[1];
     p->z = pos[2];
 }
-void PhysicsState_AddYaw(clEnemyRunInterface *self, float v) {
-    self->yaw += v;
-    self->matrixYaw += v;
+void clEnemyRunInterface::AddYaw(float v) {
+    this->yaw += v;
+    this->matrixYaw += v;
 }
-void PhysicsState_SetYaw(clEnemyRunInterface *self, float v) { self->yaw = v; }
-void PhysicsState_SetMatrixYaw(clEnemyRunInterface *self, float v) { self->matrixYaw = v; }
-void PhysicsState_SetCollidedObject(clEnemyRunInterface *self, void *obj) { self->collidedObject = obj; }
-void PhysicsState_SetAvoidance(clEnemyRunInterface *self, unsigned char v) { self->avoidanceEnabled = v; }
-void PhysicsState_SetItemHitMode(clEnemyRunInterface *self, unsigned char flag) {
+void clEnemyRunInterface::SetYaw(float v) { this->yaw = v; }
+void clEnemyRunInterface::SetMatrixYaw(float v) { this->matrixYaw = v; }
+void clEnemyRunInterface::SetCollidedObject(void *obj) { this->collidedObject = obj; }
+void clEnemyRunInterface::SetAvoidance(unsigned char v) { this->avoidanceEnabled = v; }
+void clEnemyRunInterface::SetItemHitMode(unsigned char flag) {
     if (flag) {
-        self->itemHitMode = 2;
+        this->itemHitMode = 2;
     } else {
-        self->itemHitMode = 0;
+        this->itemHitMode = 0;
     }
 }
-void PhysicsState_SetScale(clEnemyRunInterface *self, float v) { self->scale = v; }
-void PhysicsState_AddPush(clEnemyRunInterface *self, const float *v) {
-    PhysicsCollisionVec *p = &self->collision;
+void clEnemyRunInterface::SetScale(float v) { this->scale = v; }
+void clEnemyRunInterface::AddPush(const float *v) {
+    PhysicsCollisionVec *p = &this->collision;
     p->x = p->x + v[0];
     p->y = p->y + v[1];
     p->z = p->z + v[2];
 }
-void PhysicsState_SetWarped(clEnemyRunInterface *self, unsigned char v) { self->warped = v; }
-int PhysicsState_IsColliding(clEnemyRunInterface *self) {
+void clEnemyRunInterface::SetWarped(unsigned char v) { this->warped = v; }
+int clEnemyRunInterface::IsColliding() {
     int result = 0;
-    if (self->spinning != 0 || self->collisionTimer > 0) {
+    if (this->spinning != 0 || this->collisionTimer > 0) {
         result = 1;
     }
     return result;
 }
-int PhysicsState_GetCollidedObject(clEnemyRunInterface *self) { return (int)self->collidedObject; }
-int PhysicsState_GetCollisionKartIdx(clEnemyRunInterface *self) { return (int)self->collidedKart; }
+int clEnemyRunInterface::GetCollidedObject() { return (int)this->collidedObject; }
+int clEnemyRunInterface::GetCollisionKartIdx() { return (int)this->collidedKart; }
 void *PhysicsState_GetPositionPtr(clEnemyRunInterface *self) { return &self->position; }
-float PhysicsState_GetHeading(clEnemyRunInterface *self) { return self->matrixYaw; }
-float PhysicsState_GetYaw(clEnemyRunInterface *self) { return self->yaw; }
-float PhysicsState_GetYawF(clEnemyRunInterface *self) { return self->yaw; }
-float PhysicsState_GetMatrixYaw(clEnemyRunInterface *self) { return self->matrixYaw; }
+float clEnemyRunInterface::GetHeading() { return this->matrixYaw; }
+float clEnemyRunInterface::GetYaw() { return this->yaw; }
+float clEnemyRunInterface::GetYawF() { return this->yaw; }
+float clEnemyRunInterface::GetMatrixYaw() { return this->matrixYaw; }
 void *PhysicsState_GetOrientMatrixPtr(clEnemyRunInterface *self) { return &self->world; }
-float PhysicsState_GetAngularVelocity(clEnemyRunInterface *self) { return self->angularVelocity; }
-float PhysicsState_GetSpeed(clEnemyRunInterface *self) { return self->speed; }
-}
+float clEnemyRunInterface::GetAngularVelocity() { return this->angularVelocity; }
+float clEnemyRunInterface::GetSpeed() { return this->speed; }
 }
 
 /* 0x801EC700..0x801EC734 (was fn_801EC700.c) */

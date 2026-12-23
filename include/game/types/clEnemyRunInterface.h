@@ -33,13 +33,13 @@ public:
     unsigned char avoidanceEnabled,avoiding;
     char reserved9E[2];
     int cooldown;
-    unsigned char grounded,spinning; /* spinning: set by PhysicsState_StartSpin */
+    unsigned char grounded,spinning; /* spinning: set by clEnemyRunInterface::StartSpin */
     char reservedA6[2];
     PhysicsCollisionVec vectorA8,vectorB4;
     int collisionTimer,itemHitMode,unusedC8;
     PhysicsCollisionVec push,collision;
     EnemyRunMatrix world;
-    void *collidedObject;        /* 0x124: set by PhysicsState_SetCollidedObject */
+    void *collidedObject;        /* 0x124: set by clEnemyRunInterface::SetCollidedObject */
     void *collidedKart;          /* 0x128: render object of the kart hit this frame */
     PhysicsCollisionVec vector12C;
     unsigned char wallHit;       /* 0x138 */
@@ -58,6 +58,34 @@ public:
     char reserved189[3];
     int currentPath,previousPath;
     float pathBlend;
+
+    void StartSpin();
+    void SetAccel(unsigned char value);
+    void SetBrake(unsigned char value);
+    void AccelInterpolate(float a, float b);
+    void SetSpeedImmediate(float a, float b);
+    void SetYawBias(float v);
+    void SetTurnStep(float v);
+    void SetGrounded(unsigned char v);
+    void SetPosition(float *pos);
+    void AddYaw(float v);
+    void SetYaw(float v);
+    void SetMatrixYaw(float v);
+    void SetCollidedObject(void *obj);
+    void SetAvoidance(unsigned char v);
+    void SetItemHitMode(unsigned char flag);
+    void SetScale(float v);
+    void AddPush(const float *v);
+    void SetWarped(unsigned char v);
+    int IsColliding();
+    int GetCollidedObject();
+    int GetCollisionKartIdx();
+    float GetHeading();
+    float GetYaw();
+    float GetYawF();
+    float GetMatrixYaw();
+    float GetAngularVelocity();
+    float GetSpeed();
 };
 
 class clEnemyRunType1 : public clEnemyRunInterface {
