@@ -27,7 +27,19 @@ typedef struct SurfaceSE {
 /* .rodata 0x802EDC70..0x802EDD54 */
 /* per-character voice base */
 const int kCharVoiceSeBase[13] = {
-    0xD7, 0xEC, 0x101, 0x116, 0x12B, 0x141, 0x156, 0x16B, 0x180, 0x195, 0x1AA, 0x1C0, 0x1D5,
+    0xD7, /* CHARA_MARIO */
+    0xEC, /* CHARA_LUIGI */
+    0x101, /* CHARA_WARIO */
+    0x116, /* CHARA_PEACH */
+    0x12B, /* CHARA_BOWSER */
+    0x141, /* CHARA_TOAD */
+    0x156, /* CHARA_DK */
+    0x16B, /* CHARA_YOSHI */
+    0x180, /* CHARA_PACMAN */
+    0x195, /* CHARA_MSPACMAN */
+    0x1AA, /* CHARA_BLINKY */
+    0x1C0, /* CHARA_WALUIGI */
+    0x1D5 /* CHARA_MAMETCH */
 };
 const int kUnvoicedItems[6] = { 0x52, 0x53, 0xA7, 0x10A, 0x2A, 0xFB };
 const SurfaceSE kSurfaceSeTable[13] = {

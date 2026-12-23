@@ -53,7 +53,21 @@ extern "C" {
 /* Three zero floats after them; nothing reads them either. */
 static const float sUnusedZero[3] = { 0.0f, 0.0f, 0.0f };
 static const int kCpuNameRes[30] = {0x00000C49, 0x00000C4A, 0x00000C4B, 0x00000C4C, 0x00000C51, 0x00000C52, 0x00000C53, 0x00000C54, 0x00000C59, 0x00000C5A, 0x00000C5B, 0x00000C5C, 0x00000C5E, 0x00000C61, 0x00000C62, 0x00000C4D, 0x00000C4E, 0x00000C4F, 0x00000C50, 0x00000C55, 0x00000C56, 0x00000C57, 0x00000C58, 0x00000C5D, 0x00000C5A, 0x00000C5B, 0x00000C60, 0x00000C5F, 0x00000C61, 0x00000C62};
-static const int kNameRes[13] = {0x00000C32, 0x00000C33, 0x00000C3C, 0x00000C36, 0x00000C3E, 0x00000C3B, 0x00000C3D, 0x00000C37, 0x00000C34, 0x00000C3A, 0x00000C38, 0x00000C35, 0x00000C39};
+static const int kNameRes[13] = {
+    0x00000C32, /* CHARA_MARIO */
+    0x00000C33, /* CHARA_LUIGI */
+    0x00000C3C, /* CHARA_WARIO */
+    0x00000C36, /* CHARA_PEACH */
+    0x00000C3E, /* CHARA_BOWSER */
+    0x00000C3B, /* CHARA_TOAD */
+    0x00000C3D, /* CHARA_DK */
+    0x00000C37, /* CHARA_YOSHI */
+    0x00000C34, /* CHARA_PACMAN */
+    0x00000C3A, /* CHARA_MSPACMAN */
+    0x00000C38, /* CHARA_BLINKY */
+    0x00000C35, /* CHARA_WALUIGI */
+    0x00000C39 /* CHARA_MAMETCH */
+};
 static const int kFlagRes[4] = {0x00002B00, 0x00002B01, 0x00002B02, 0x00002B03};
 static const int kEmblemRes[4] = {0x00000C24, 0x00000C25, 0x00000C26, 0x00000C27};
 static const int kModeRes[10] = {0x00000C66, 0x00000C66, 0x00000C68, 0x00000C69, 0x00000C6B, 0x00000C6A, 0x00000C67, 0x00000C63, 0x00000C65, 0x00000C64};
@@ -70,7 +84,21 @@ const float lbl_803DB4B8[56] = {
 
 #include "game/types/Vec2.h"
 
-static const Vec2 kIconOffset[13] = {{0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 8.0f}, {0.0f, 0.0f}, {0.0f, 10.0f}, {0.0f, 0.0f}, {0.0f, -16.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 8.0f}};
+static const Vec2 kIconOffset[13] = {
+    {0.0f, 0.0f}, /* CHARA_MARIO */
+    {0.0f, 0.0f}, /* CHARA_LUIGI */
+    {0.0f, 0.0f}, /* CHARA_WARIO */
+    {0.0f, 8.0f}, /* CHARA_PEACH */
+    {0.0f, 0.0f}, /* CHARA_BOWSER */
+    {0.0f, 10.0f}, /* CHARA_TOAD */
+    {0.0f, 0.0f}, /* CHARA_DK */
+    {0.0f, -16.0f}, /* CHARA_YOSHI */
+    {0.0f, 0.0f}, /* CHARA_PACMAN */
+    {0.0f, 0.0f}, /* CHARA_MSPACMAN */
+    {0.0f, 0.0f}, /* CHARA_BLINKY */
+    {0.0f, 0.0f}, /* CHARA_WALUIGI */
+    {0.0f, 8.0f} /* CHARA_MAMETCH */
+};
 
 struct EmblemRes {
     int score;

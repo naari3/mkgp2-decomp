@@ -104,40 +104,39 @@ def row_comments(path, table, names, base):
     m = re.search(r'\b%s\s*(\[[^\]]*\]\s*)+=\s*\{' % re.escape(table), t)
     if not m:
         sys.exit('table %s not found in %s' % (table, path))
-    i = m.end(); depth = 1; row = 0; out = []; n = 0
+    i = m.end(); n = 0
     start = i
-    if not t[i:].lstrip().startswith('{'):
-        e = t.index('}', i)
-        elems = [x.strip() for x in re.sub(r'/\*.*?\*/', '', t[i:e], flags=re.S).split(',') if x.strip()]
-        indent = '    '
-        lines = []
-        for k, v in enumerate(elems):
-            name = names.get(base + k)
-            lines.append('%s%s,%s' % (indent, v, (' /* %s */' % name) if name else ''))
-            n += 1 if name else 0
-        lines[-1] = lines[-1].replace(',', '', 1) if lines[-1].count(',') == 1 else lines[-1][::-1].replace(',', '', 1)[::-1]
-        t = t[:start] + '\n' + '\n'.join(lines) + '\n' + t[e:]
-        open(path, 'w').write(t)
-        print('%s: %d row comments in %s' % (path, n, table))
-        return
-    while depth:
-        c = t[i]
+    depth = 1; j = i; elems = []; cur = ''
+    while True:
+        c = t[j]
+        if c == '/' and t[j:j + 2] == '/*':
+            e = t.index('*/', j) + 2; j = e; continue
+        if c == '"':
+            e = j + 1
+            while t[e] != '"':
+                e += 2 if t[e] == '\\' else 1
+            cur += t[j:e + 1]; j = e + 1; continue
         if c == '{':
-            if depth == 1:
-                name = names.get(base + row)
-                if name and not t[start:i].rstrip().endswith('*/'):
-                    out.append('/* %s */ ' % name); n += 1
-                row += 1
             depth += 1
         elif c == '}':
             depth -= 1
-        elif c == '"':
-            e = i + 1
-            while t[e] != '"':
-                e += 2 if t[e] == '\\' else 1
-            out.append(t[i:e + 1]); i = e + 1; continue
-        out.append(c); i += 1
-    t = t[:start] + ''.join(out) + t[i:]
+            if depth == 0:
+                break
+        if c == ',' and depth == 1:
+            elems.append(cur); cur = ''
+        else:
+            cur += c
+        j += 1
+    if cur.strip():
+        elems.append(cur)
+    elems = [' '.join(x.split()) for x in elems]
+    lines = []
+    for k, v in enumerate(elems):
+        name = names.get(base + k)
+        n += 1 if name else 0
+        comma = ',' if k < len(elems) - 1 else ''
+        lines.append('    %s%s%s' % (v, comma, (' /* %s */' % name) if name else ''))
+    t = t[:start] + '\n' + '\n'.join(lines) + '\n' + t[j:]
     open(path, 'w').write(t)
     print('%s: %d row comments in %s' % (path, n, table))
 

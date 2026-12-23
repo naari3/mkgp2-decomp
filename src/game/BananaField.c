@@ -93,11 +93,19 @@ unsigned char Terrain_GetGroundHeight(float *pos, float *height, int, int);
 /* .rodata: per-character half extents of the kart box BananaField_TestHitBox
  * tests against, then the banana model. */
 const Vec g_bananaKartHalfExtents[13] = {
-    { 10.0f, 10.0f, 6.0f }, { 10.0f, 10.0f, 6.0f }, { 11.0f, 10.0f, 7.0f },
-    { 10.0f, 10.0f, 6.0f }, { 12.0f, 10.0f, 7.0f }, { 9.0f, 10.0f, 6.0f },
-    { 12.0f, 10.0f, 7.0f }, { 10.0f, 10.0f, 6.0f }, { 10.0f, 10.0f, 6.0f },
-    { 10.0f, 10.0f, 6.0f }, { 9.0f, 10.0f, 6.0f }, { 10.0f, 10.0f, 6.0f },
-    { 10.0f, 10.0f, 6.0f },
+    { 10.0f, 10.0f, 6.0f }, /* CHARA_MARIO */
+    { 10.0f, 10.0f, 6.0f }, /* CHARA_LUIGI */
+    { 11.0f, 10.0f, 7.0f }, /* CHARA_WARIO */
+    { 10.0f, 10.0f, 6.0f }, /* CHARA_PEACH */
+    { 12.0f, 10.0f, 7.0f }, /* CHARA_BOWSER */
+    { 9.0f, 10.0f, 6.0f }, /* CHARA_TOAD */
+    { 12.0f, 10.0f, 7.0f }, /* CHARA_DK */
+    { 10.0f, 10.0f, 6.0f }, /* CHARA_YOSHI */
+    { 10.0f, 10.0f, 6.0f }, /* CHARA_PACMAN */
+    { 10.0f, 10.0f, 6.0f }, /* CHARA_MSPACMAN */
+    { 9.0f, 10.0f, 6.0f }, /* CHARA_BLINKY */
+    { 10.0f, 10.0f, 6.0f }, /* CHARA_WALUIGI */
+    { 10.0f, 10.0f, 6.0f } /* CHARA_MAMETCH */
 };
 }
 
