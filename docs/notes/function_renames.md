@@ -1218,6 +1218,12 @@ Offset- or number-style names left alone, and why:
   types/WarpPlainVector.h are deleted. car.cpp and ShadowBillboard.c define
   VEC3C_PLAIN (plain three-float form) because Vec3 is a C struct there.
   A PC build can use one definition for all of them.
+- Second batch: CollisionVec (kartmove/collision_private.h), InitVec,
+  MovementVector, CarElem (game/KartMovement.h) and SpecialFaceVec
+  (clPlaneHitManager.cpp) are Vec3c too. Symbol `__ct__14SpecialFaceVecFv`
+  (0x8007C5DC) is `__ct__5Vec3cFv`; clPlaneHitManager.cpp holds its
+  definition (VEC3C_CTOR_OUT_OF_LINE), every other unit has the inline
+  empty constructor.
 
 ## Result screen data (12-23, lane 3)
 
