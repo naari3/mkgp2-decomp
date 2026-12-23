@@ -782,7 +782,21 @@
     "extabindex_SpriteAnimParamBlock_Reload": "@eti_8002AF2C",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim"
+    "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
+    "__dt__6SpriteFv": "Sprite_Destroy",
+    "__dt__16SpriteAnimHandleFv": "SpriteAnimHandle_Destroy",
+    "@31": "@etb_8001CD94",
+    "@32": "@eti_8002AF14",
+    "@50": "@etb_8001CD9C",
+    "@51": "@eti_8002AF20",
+    "@101": "@etb_8001CDA4",
+    "@102": "@eti_8002AF2C",
+    "@120": "@etb_8001CDAC",
+    "@121": "@eti_8002AF38",
+    "@141": "@etb_8001CDB4",
+    "@142": "@eti_8002AF44",
+    "@158": "@etb_8001CDBC",
+    "@159": "@eti_8002AF50"
   },
   "src/game/Tachometer.c": {
     "extab_Tachometer_UpdateDisplaySpeed": "@etb_8000A074",
