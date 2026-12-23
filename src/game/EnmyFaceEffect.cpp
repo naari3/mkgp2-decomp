@@ -1120,7 +1120,7 @@ void PSMTXMultVec(const float (*)[4],const FaceDrawVec *,FaceDrawVec *);
 void Vec3_Normalize(FaceDrawVec *,FaceDrawVec *);
 unsigned char Resource_LoadTexUV(int,float *,float *);
 void Object_SetAnimBinding(void *,FaceMtx,int);
-void Object_SetField8_AndDirty(void *,float);
+void Object_SetAnimFrame(void *,float);
 void clNormal3D_Exec(void *); void Object_DriveAnimMatrix(void *);
 void Object_RenderJObjTree(void *,int);
 }
@@ -1407,7 +1407,7 @@ extern "C" void FaceDrawModel_Draw(FaceDrawModel *self) {
         PSMTXConcat(projection,self->sub->animMtx,temporary);
         PSMTXConcat(translation,temporary,temporary);
         Object_SetAnimBinding(self->models[kind],temporary,0);
-        Object_SetField8_AndDirty(self->models[kind],frame);
+        Object_SetAnimFrame(self->models[kind],frame);
         if (kind==0) {
             clNormal3D_Exec(self->models[kind]);
             if (self->timer>=160) self->sub->finished=1;
@@ -1433,12 +1433,12 @@ static void ReportLoadErrors(int line) {
 
 /* clEFaceModel::Trigger (0x8022BF2C): start the item reaction on the face
  * polygon and reset both models. Last in the source, first in the text. */
-extern "C" void clNormal3D_SetScale(void *model, float a, int b, float c, float d, float e);
+extern "C" void clNormal3D_SetAnimLoop(void *model, float a, int b, float c, float d, float e);
 
 extern "C" void Trigger__12clEFaceModelFi(FaceDrawModel *self, int arg) {
     ((clEFacePolyEffect *)self->sub)->Start(arg);
     for (int i = 0; i < 2; i++) {
-        clNormal3D_SetScale(self->models[i], 0.0f, 0, 1.0f, 0.0f, 0.0f);
+        clNormal3D_SetAnimLoop(self->models[i], 0.0f, 0, 1.0f, 0.0f, 0.0f);
     }
     self->timer = 0;
 }

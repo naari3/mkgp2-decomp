@@ -7,7 +7,7 @@ void CObj_GetEyePosition(void *, Vec3f *);
 void CObj_GetInterest(void *, Vec3f *);
 void Vec3_Normalize(const Vec3f *, Vec3f *);
 
-float Object_GetField8(clNormal3D *);
+float Object_GetAnimFrame(clNormal3D *);
 #include "game/PCBCheck.h"
 void JObj_Hide(clNormal3D *, HSD_JObj *, int);
 void JObj_Show(clNormal3D *, HSD_JObj *, int);
@@ -116,7 +116,7 @@ extern "C" int LakituStart_UpdateCountdown(LakituStart *self) {
         rotation.y = g_lakituStartYawOffset + (float)atan2(dir.x, dir.z);
         SetYaw(Archive_GetRootJObj(self->model), rotation.y);
     }
-    self->frame = Object_GetField8(self->model);
+    self->frame = Object_GetAnimFrame(self->model);
     if (0.0f == self->released && self->frame >= g_lakituStartReleaseFrame) {
         self->released = 1.0f;
         SetRaceStartFlag(1);
@@ -201,7 +201,7 @@ LakituStart::LakituStart(const char *desc, int start, float px, float py, float 
     g_lakituDropStarted = 0;
     model = new clNormal3D(desc, 0);
     if (model) {
-        clNormal3D_SetScale(model, 0.0f, 0, g_lakituStartInitScale, 0.0f, 0.0f);
+        clNormal3D_SetAnimLoop(model, 0.0f, 0, g_lakituStartInitScale, 0.0f, 0.0f);
         float sz, sx;
         GetStartPosition(start, &sx, 0, &sz);
         matrix[0][3] = sx + g_lakituStartOffsetX;

@@ -25,7 +25,7 @@ void DrawEffect_TickAndCull(void);
 void KartItem_RenderPipelinedWithEffects(void *car, int arg);
 void Object_RenderJObjIfWithinRange(void *o);
 void Object_RenderJObjTree(void *o, int mask);
-void Object_SetJObjField40(void *o, float v);
+void Object_SetJObjPositionZ(void *o, float v);
 void Object_SetJObjPositionVec(void *o, Vec *v);
 void Object_SetJObjPositionX(void *o, float v);
 void Object_SetJObjPositionY(void *o, float v);
@@ -110,7 +110,7 @@ static inline void BiribiriDrawObstacles(BiribiriObstacles *obs)
         if (g_biribiriObstacles[i].glow) {
             Object_SetJObjPositionX(obs->model[5], obs->obstacles[i].a.x);
             Object_SetJObjPositionY(obs->model[5], obs->obstacles[i].a.y + g_biribiriGlowYOffset);
-            Object_SetJObjField40(obs->model[5], obs->obstacles[i].a.z);
+            Object_SetJObjPositionZ(obs->model[5], obs->obstacles[i].a.z);
             Object_SetJObjRotationY(obs->model[5], yaw);
             Object_RenderJObjTree(obs->model[5], 7);
         }
@@ -120,7 +120,7 @@ static inline void BiribiriDrawObstacles(BiribiriObstacles *obs)
         if (g_biribiriObstacles[i].glow) {
             Object_SetJObjPositionX(obs->model[5], obs->obstacles[i].b.x);
             Object_SetJObjPositionY(obs->model[5], obs->obstacles[i].b.y + g_biribiriGlowYOffset);
-            Object_SetJObjField40(obs->model[5], obs->obstacles[i].b.z);
+            Object_SetJObjPositionZ(obs->model[5], obs->obstacles[i].b.z);
             Object_SetJObjRotationY(obs->model[5], yaw);
             Object_RenderJObjTree(obs->model[5], 7);
         }
@@ -637,7 +637,7 @@ void Scene3D_SetupProjection(void *scene, float a, float b);
 void HUD_RegisterOverlay(void *hud, int id, int arg);
 void PreloadEffectResources(int id);
 void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
-void clNormal3D_SetScale(void *obj, float a, int arg, float b, float c, float d);
+void clNormal3D_SetAnimLoop(void *obj, float a, int arg, float b, float c, float d);
 extern const char *g_biribiriObjFiles[];
 extern char __vt__7clCGame[];
 }
@@ -664,7 +664,7 @@ struct BLObstacles {
                 Object_SetJObjScaleXYZ(model[i], 12.5f, 12.5f, 12.5f);
             }
         }
-        clNormal3D_SetScale(model[6], 0.0f, 0, 1.0f, 0.0f, 0.0f);
+        clNormal3D_SetAnimLoop(model[6], 0.0f, 0, 1.0f, 0.0f, 0.0f);
         for (j = 0; j < 9; j++) {
             Vec d;
             obstacles[j].a.x = g_biribiriObstacles[j].a.x;

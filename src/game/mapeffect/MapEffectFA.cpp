@@ -90,7 +90,7 @@ MapEffectFA::MapEffectFA() {
     const char *data = EffectFA_Ctor_rodata_8036D960;
     if (g_mapEffectFARefCount == 0) {
         g_mapEffectFASharedModel = new clNormal3D(data + 0x71c, 1);
-        clNormal3D_SetScale(g_mapEffectFASharedModel, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+        clNormal3D_SetAnimLoop(g_mapEffectFASharedModel, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         g_mapEffectFASharedJoint = ResolveJointByName(g_mapEffectFASharedModel, data + 0x72c);
         MObjDefaultClass_Override();
         InitModels();
@@ -261,7 +261,7 @@ void Object_SetJObjPositionVec(clNormal3D *, Vec3f *);
 void Object_SetJObjRotationY(clNormal3D *, float);
 void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
 void Object_SetColorAlphaOnly(clNormal3D *, float, int);
-void Object_SetField8_AndDirty(clNormal3D *, float);
+void Object_SetAnimFrame(clNormal3D *, float);
 void clNormal3D_Exec(clNormal3D *);
 void Object_RenderJObjTree(clNormal3D *, int);
 void HSD_JObjSetupMatrixSub(HSD_JObj *);
@@ -316,7 +316,7 @@ extern "C" void MapEffectFA_Draw(MapEffectFA *self) {
     Object_SetJObjRotationY(g_mapEffectFASharedModel, self->yaw);
     Object_SetJObjScaleXYZ(g_mapEffectFASharedModel, self->radius, self->radius, self->radius);
     Object_SetColorAlphaOnly(g_mapEffectFASharedModel, self->alpha, 0);
-    Object_SetField8_AndDirty(g_mapEffectFASharedModel, self->phase);
+    Object_SetAnimFrame(g_mapEffectFASharedModel, self->phase);
     clNormal3D_Exec(g_mapEffectFASharedModel);
     Object_RenderJObjTree(g_mapEffectFASharedModel, 7);
     float (*matrix)[4] = GetMatrix(g_mapEffectFASharedJoint);

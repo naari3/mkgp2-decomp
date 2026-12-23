@@ -2352,8 +2352,8 @@ void KartDriver_SetEulerY_4Joints_LastMirrored_p27(KartDriver *, float);
 void ItemEffectMgr_TickPickLowestTimer(void *);
 unsigned char ISESlot_IsActive(void *);
 void ISESlot_FrameUpdate(void *);
-float Object_GetField8(void *);
-void Object_SetField8_10_14(void *, float, float, float);
+float Object_GetAnimFrame(void *);
+void Object_StartAnim(void *, float, float, float);
 void Draw__10clFAllDispFv(void *);
 void *GetCourseScene3D(void);
 float (*CObj_GetViewMatrix_Cached(void *))[4];
@@ -2644,13 +2644,13 @@ if (!(joint->flags & 0x02000000) && joint && !MatrixDirty(joint)) HSD_JObjSetMtx
 }
 if (obj->propellerJoint) obj->baseRotZ += 0.1f;
 if (obj->ponytailJoint && obj->ponytail) {
-if ((int)Object_GetField8(obj->ponytail) % 30 == 0) {
+if ((int)Object_GetAnimFrame(obj->ponytail) % 30 == 0) {
 int frame = 0;
 float speed = Vec3_Magnitude((Vec3 *)&obj->velocity);
 if (speed > 0.6f) frame = 90;
 else if (speed > 0.4f) frame = 60;
 else if (speed > 0.2f) frame = 30;
-Object_SetField8_10_14(obj->ponytail, (float)frame, 1.0f, (float)(frame + 30));
+Object_StartAnim(obj->ponytail, (float)frame, 1.0f, (float)(frame + 30));
 }
 Object_SetAnimBinding(obj->ponytail, JointMatrix_p27(obj->ponytailJoint), 0);
 clNormal3D_Exec(obj->ponytail);
@@ -2719,7 +2719,7 @@ int RaceSlot_SetDriverPtr(int,KartDriver*);
 HSD_JObj *ResolveJointByName(clNormal3D*,const char*);
 JointMatrix *KartDriver_GetJointByIdx(KartDriver*,int);
 #include "game/shadow.h"
-int clNormal3D_SetScale(clNormal3D*,float,clNormal3D*,float,float,float);
+int clNormal3D_SetAnimLoop(clNormal3D*,float,clNormal3D*,float,float,float);
 }
 extern "C"{
 extern int g_kartStartSlot; extern void *g_raceCamera;
@@ -2811,7 +2811,7 @@ self->bouncePhase=0.0f;
 if (self->chara==3) {
 self->ponytailJoint=ResolveJointByName(self->driver,sPeachPonytailJoint);
 self->ponytail=new clNormal3D((const char *)"peach_pony.dat",0);
-clNormal3D_SetScale(self->ponytail,0.0f,0,1.0f,0.0f,30.0f);
+clNormal3D_SetAnimLoop(self->ponytail,0.0f,0,1.0f,0.0f,30.0f);
 } else { self->ponytailJoint=0; self->ponytail=0; }
 if (self->headHappyJoint) JObj_Hide(self->driver,self->headHappyJoint,0x10);
 if (self->headNormalJoint) JObj_Show(self->driver,self->headNormalJoint,0x10);
@@ -2949,7 +2949,7 @@ extern "C" int KartDriver_InitFull(KartDriver *self,int id,int characterId,float
     if (self->chara==3) {
         self->ponytailJoint=ResolveJointByName(self->driver,sPeachPonytailJoint);
         self->ponytail=new clNormal3D((const char *)"peach_pony.dat",0);
-        clNormal3D_SetScale(self->ponytail,0.0f,0,1.0f,0.0f,30.0f);
+        clNormal3D_SetAnimLoop(self->ponytail,0.0f,0,1.0f,0.0f,30.0f);
     } else { self->ponytailJoint=0; self->ponytail=0; }
     if (self->headHappyJoint) JObj_Hide(self->driver,self->headHappyJoint,0x10);
     if (self->headNormalJoint) JObj_Show(self->driver,self->headNormalJoint,0x10);

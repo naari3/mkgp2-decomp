@@ -83,9 +83,9 @@ void JObj_Show(void *obj, void *part, int flag);
 void ObjectTree_BlendOrCopy_Timed(void *obj, void *a, void *b, float t, void *c);
 void Object_DriveAnimAndSkin(void *obj, float frame, float rate, void *anim);
 void Object_DriveAnimMatrix(void *obj);
-float Object_GetField8(void *obj);
+float Object_GetAnimFrame(void *obj);
 void Object_SetAnimBinding(void *obj, float (*mtx)[4], int flag);
-void Object_SetField8_10_14(void *obj, float a, float b, float c);
+void Object_StartAnim(void *obj, float a, float b, float c);
 float Vec3_Magnitude(float *v);
 void __assert(const char *file, int line, const char *expr);
 void clNormal3D_Exec(void *obj);
@@ -315,7 +315,7 @@ extern "C" int KartPreview_Update(KartPreview *s, float target)
         HSD_JObj *joint;
 
         clNormal3D_Exec(s->attach);
-        if ((int)Object_GetField8(s->attach) % 30 == 0) {
+        if ((int)Object_GetAnimFrame(s->attach) % 30 == 0) {
             float mag;
 
             t = 0;
@@ -327,7 +327,7 @@ extern "C" int KartPreview_Update(KartPreview *s, float target)
             } else if (mag > 0.2f) {
                 t = 30;
             }
-            Object_SetField8_10_14(s->attach, t, 1.0f, t + 30);
+            Object_StartAnim(s->attach, t, 1.0f, t + 30);
         }
         joint = s->attachJoint;
         HSD_JObjSetupMatrix(joint);
@@ -408,7 +408,7 @@ KartModelFiles *GetKartModelNameEntry(int id, int variant);
 CharacterDataEntry *GetCharacterDataEntry(int id);
 HSD_JObj *ResolveJointByName(clNormal3D *obj, const char *name);
 void KartTireFX_SetVisibleAll4Wheels(KartTireFX *fx, int visible);
-void clNormal3D_SetScale(clNormal3D *obj, float t, int anim, float a, float b, float c);
+void clNormal3D_SetAnimLoop(clNormal3D *obj, float t, int anim, float a, float b, float c);
 }
 
 static inline bool JObjMtxIsDirty(HSD_JObj *jobj) {
@@ -487,7 +487,7 @@ extern "C" KartPreview *KartPreview_ctor(KartPreview *s, int id, void *anim) {
     if (s->characterId == 3) {
         s->attachJoint = ResolveJointByName(s->body, "chara_peach_pony_null_joint");
         s->attach = new clNormal3D("pony.dat", 0);
-        clNormal3D_SetScale(s->attach, 0.0f, 0, 1.0f, 0.0f, 30.0f);
+        clNormal3D_SetAnimLoop(s->attach, 0.0f, 0, 1.0f, 0.0f, 30.0f);
     }
     s->engineY = JObjGetWorldY(s->engine);
     s->bodyY = JObjGetWorldY(s->cartBody);

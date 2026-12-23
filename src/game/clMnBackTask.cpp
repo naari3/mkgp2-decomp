@@ -89,7 +89,7 @@ void LObjList_ApplyForCObj(void *);
 void Object_RenderJObjTree(void *, int);
 void clNormal3D_Exec(void *);
 void Object_DriveAnimMatrix(void *);
-void clNormal3D_SetScale(void *, float, int, float, float, float);
+void clNormal3D_SetAnimLoop(void *, float, int, float, float, float);
 void Object_SetColorRGBA(void *, int, float, float, float, float);
 }
 
@@ -166,10 +166,10 @@ clMnBackTask::clMnBackTask(int id) : clMnTaskInterface(id), fade(new clFloatCoun
     scene.Reset(new clCamera(name));
     lobj.Reset(new LObjList(name, 1));
     model0.Reset(new clNormal3D(name, 0));
-    clNormal3D_SetScale(model0.p, lbl_806DA880, 0, lbl_806DA8C0, lbl_806DA880, lbl_806DA880);
+    clNormal3D_SetAnimLoop(model0.p, lbl_806DA880, 0, lbl_806DA8C0, lbl_806DA880, lbl_806DA880);
     name = kSelectBgFiles[1];
     model1.Reset(new clNormal3D(name, 1));
-    clNormal3D_SetScale(model1.p, lbl_806DA880, 0, lbl_806DA8C0, lbl_806DA880, lbl_806DA880);
+    clNormal3D_SetAnimLoop(model1.p, lbl_806DA880, 0, lbl_806DA8C0, lbl_806DA880, lbl_806DA880);
     if (ccClass != 0) {
         Tween_Set(fade.p, 1, lbl_806DA878, lbl_806DA878);
         Object_SetColorRGBA(model1.p, 0, lbl_806DA878, lbl_806DA878, lbl_806DA878, lbl_806DA878);

@@ -17,10 +17,10 @@
 
 /* ---- LinkedNode_GetField10_OrFallback.c ---- */
 extern "C" {
-/* LinkedNode_GetField10_OrFallback: the first child of `target`, or of the
+/* Object_GetFirstChildJObj: the first child of `target`, or of the
  * model's root joint (at 0x2C of the model object) when target is null. */
 
-HSD_JObj *LinkedNode_GetField10_OrFallback(clNormal3D *self, HSD_JObj *target)
+HSD_JObj *Object_GetFirstChildJObj(clNormal3D *self, HSD_JObj *target)
 {
     if (target == 0) {
         target = self->root;
@@ -314,13 +314,13 @@ void JObj_Hide(void *unused, void *jobj, unsigned int flags) {
 /* Small Object wrappers around the HSD_JObj flag update helpers. */
 
 
-void Object_JObjUpdate_be4(clNormal3D *object, unsigned int flags) {
+void Object_ClearJObjFlagsAll(clNormal3D *object, unsigned int flags) {
     if (object->root != 0) {
         HSD_JObjClearFlagsAll(object->root, flags);
     }
 }
 
-void Object_JObjUpdate_870(clNormal3D *object, unsigned int flags) {
+void Object_SetJObjFlagsAll(clNormal3D *object, unsigned int flags) {
     if (object->root != 0) {
         HSD_JObjSetFlagsAll(object->root, flags);
     }
@@ -476,7 +476,7 @@ void Object_SetJObjScaleVec(clNormal3D *object, float *scale) {
     }
 }
 
-void Object_SetJObjField40(clNormal3D *object, float value) {
+void Object_SetJObjPositionZ(clNormal3D *object, float value) {
     HSD_JObj *jobj = object->root;
 
     if (jobj != 0) {
@@ -611,7 +611,7 @@ float Object_GetJObjRotationX(clNormal3D *object) {
 
 /* ---- Object_SetByte48.c ---- */
 
-void Object_SetByte48(clNormal3D *object, unsigned char value)
+void Object_SetEnabled(clNormal3D *object, unsigned char value)
 {
     object->enabled = value;
 }
@@ -677,21 +677,21 @@ void *Object_GetJObjLocalMatrix(clNormal3D *object) {
     return jobj->mtx;
 }
 
-int Object_SetField14_IfValid(clNormal3D *object, float end_frame) {
+int Object_SetAnimSpeed(clNormal3D *object, float speed) {
     if (object->root == 0) {
         return 0;
     }
     if (object->frame < 0.0f) {
         return 0;
     }
-    if (end_frame < 0.0f) {
+    if (speed < 0.0f) {
         return 0;
     }
-    object->x = end_frame;
+    object->speed = speed;
     return 1;
 }
 
-int Object_SetField8_AndDirty(clNormal3D *object, float frame) {
+int Object_SetAnimFrame(clNormal3D *object, float frame) {
     if (object->root == 0) {
         return 0;
     }
@@ -706,7 +706,7 @@ int Object_SetField8_AndDirty(clNormal3D *object, float frame) {
     return 1;
 }
 
-float Object_GetField8(clNormal3D *object) {
+float Object_GetAnimFrame(clNormal3D *object) {
     float frame;
 
     if (object->root == 0) {
@@ -886,7 +886,7 @@ int clNormal3D_CountJObjs(clNormal3D *self, HSD_JObj *jobj, int count)
 
 
 /* 0x80032A70: set three float fields if the object is bound and a >= min. */
-int Object_SetField8_10_14(clNormal3D *obj, float a, float b, float c)
+int Object_StartAnim(clNormal3D *obj, float a, float b, float c)
 {
     if (obj->root == 0) {
         return 0;
@@ -895,8 +895,8 @@ int Object_SetField8_10_14(clNormal3D *obj, float a, float b, float c)
         return 0;
     }
     obj->frame = a;
-    obj->x = b;
-    obj->z = c;
+    obj->speed = b;
+    obj->endFrame = c;
     return 1;
 }
 
@@ -1109,8 +1109,8 @@ extern "C" int clNormal3D_Exec(clNormal3D *self)
     if (self->changed) {
         self->changed=0;
     } else {
-        self->frame=self->frame+self->x;
-        if (0.0f < self->z && self->z < self->frame) self->frame=self->y;
+        self->frame=self->frame+self->speed;
+        if (0.0f < self->endFrame && self->endFrame < self->frame) self->frame=self->loopFrame;
     }
     AnimRow *row=self->row;
     if (!First(row->joint) && !First(row->material) && !First(row->shape)) return 1;
@@ -1245,7 +1245,7 @@ extern "C" int Object_DriveAnimAndSkin(clNormal3D *self, float frame, float spee
     if (!self->root) return 0;
     PrepareRotations(self);
     self->changed=1;
-    self->x=speed;
+    self->speed=speed;
     if (!source) {
         if (frame>=0.0f) self->frame=frame;
         { ScopedTimer timer(8); Attach(self,self->row); }
@@ -1298,14 +1298,14 @@ static inline void RequestSelf(clNormal3D *self) {
     }
 }
 static inline int HasDObjScale(HSD_JObj *node) { if (node->flags & 0x4020) return 0; return 1; }
-extern "C" int clNormal3D_SetScale(clNormal3D *self, float frame,
-    clNormal3D *source, float x, float y, float z)
+extern "C" int clNormal3D_SetAnimLoop(clNormal3D *self, float frame,
+    clNormal3D *source, float speed, float loopFrame, float endFrame)
 {
     if (self->root == 0) return 0;
     self->changed = 1;
-    self->x = x;
-    self->y = y;
-    self->z = z;
+    self->speed = speed;
+    self->loopFrame = loopFrame;
+    self->endFrame = endFrame;
     unsigned char updated = 0;
     if (source == 0) {
         if (frame >= 0.0f) self->frame = frame;

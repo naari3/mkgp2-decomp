@@ -442,7 +442,7 @@ void SpriteSlot_Render(void *object)
 /* ---- SpriteSlot_TickAnim.c ---- */
 /* Advance a sprite slot through its model animation and apply the frame. */
 
-extern void Object_SetField8_10_14(void *m, float a, float b, float c);
+extern void Object_StartAnim(void *m, float a, float b, float c);
 extern void clNormal3D_Exec(void *m);
 extern void Object_DriveAnimMatrix(void *m);
 
@@ -480,7 +480,7 @@ static inline void SpriteSlot_UpdateAnim__SpriteSlot_TickAnim(SpriteSlot *slot)
         break;
     }
     if (slot->animated) {
-        Object_SetField8_10_14(slot->object, e->start + slot->frame, 0.0f,
+        Object_StartAnim(slot->object, e->start + slot->frame, 0.0f,
                                e->start + slot->frame);
         clNormal3D_Exec(slot->object);
     }
@@ -518,7 +518,7 @@ struct SpriteSlotInit {
     Vec position;
 };
 extern "C" {
-void Object_JObjUpdate_870(clNormal3D*, unsigned int);
+void Object_SetJObjFlagsAll(clNormal3D*, unsigned int);
 void GetSpawnPosition(Vec*, float, float, float);
 
 static inline float SpriteSlotInit_GetFrame(SpriteSlotInit *slot)
@@ -546,8 +546,8 @@ void SpriteSlot_InitLoop(SpriteSlotInit* self, unsigned char modelIndex)
     self->state = 0;
     self->modelIndex = modelIndex;
     self->object = new clNormal3D(g_itemDescriptorTable[modelIndex].model, 1);
-    Object_JObjUpdate_870(self->object, 0x800);
-    Object_SetField14_IfValid(self->object, 0.0f);
+    Object_SetJObjFlagsAll(self->object, 0x800);
+    Object_SetAnimSpeed(self->object, 0.0f);
     self->speed = 1.0f;
     self->looping = 1;
     self->scale = 1.0f;
@@ -555,9 +555,9 @@ void SpriteSlot_InitLoop(SpriteSlotInit* self, unsigned char modelIndex)
     if (self->object != 0) {
         SpriteSlot_SelectRow(self, 0, 0.0f);
         float scaleFrame = SpriteSlotInit_GetFrame(self);
-        clNormal3D_SetScale(self->object, scaleFrame, 0,
+        clNormal3D_SetAnimLoop(self->object, scaleFrame, 0,
             1.0f, 0.0f, 0.0f);
-        Object_SetField14_IfValid(self->object, 0.0f);
+        Object_SetAnimSpeed(self->object, 0.0f);
     }
 }
 }
@@ -579,7 +579,7 @@ void SpriteSlot_InitNonLoop(SpriteSlotInit* self, unsigned char modelIndex)
     self->state = 1;
     self->modelIndex = modelIndex;
     self->object = new clNormal3D(g_itemDescriptorTable[modelIndex].model, 1);
-    Object_SetField14_IfValid(self->object, 0.0f);
+    Object_SetAnimSpeed(self->object, 0.0f);
     self->speed = 1.0f;
     self->looping = 1;
     self->scale = 1.0f;
@@ -587,9 +587,9 @@ void SpriteSlot_InitNonLoop(SpriteSlotInit* self, unsigned char modelIndex)
     if (self->object != 0) {
         SpriteSlot_SelectRow(self, 0, 0.0f);
         float scaleFrame = SpriteSlotInit_GetFrame(self);
-        clNormal3D_SetScale(self->object, scaleFrame, 0,
+        clNormal3D_SetAnimLoop(self->object, scaleFrame, 0,
             1.0f, 0.0f, 0.0f);
-        Object_SetField14_IfValid(self->object, 0.0f);
+        Object_SetAnimSpeed(self->object, 0.0f);
     }
 }
 }

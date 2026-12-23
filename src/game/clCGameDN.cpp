@@ -459,7 +459,7 @@ extern "C" {
 float *KartDriver_GetKartRootMtx(void *r);
 void *KartItem_GetCarObjectSoundCh(clCarObject *car);
 void KartDriver_TickAction_79244(KartDriver *r, float t);
-void Object_SetField14_IfValid(void *jobj, float v);
+void Object_SetAnimSpeed(void *jobj, float v);
 }
 
 
@@ -506,7 +506,7 @@ extern "C" void JumpGauge_Update(JumpGauge *g, clCarObject *car) {
                 CarObject_GetRenderObj(car)->speed = factor;
             }
             if (CarObject_GetRenderObj(car)->ponytail != 0) {
-                Object_SetField14_IfValid(CarObject_GetRenderObj(car)->ponytail, 1.0f);
+                Object_SetAnimSpeed(CarObject_GetRenderObj(car)->ponytail, 1.0f);
             }
             return;
         }
@@ -542,7 +542,7 @@ extern "C" void JumpGauge_Update(JumpGauge *g, clCarObject *car) {
                 r->swayPhase += lift;
             }
             if (CarObject_GetRenderObj(car)->ponytail != 0) {
-                Object_SetField14_IfValid(CarObject_GetRenderObj(car)->ponytail, g->step);
+                Object_SetAnimSpeed(CarObject_GetRenderObj(car)->ponytail, g->step);
             }
         }
         float lift = g->lift;

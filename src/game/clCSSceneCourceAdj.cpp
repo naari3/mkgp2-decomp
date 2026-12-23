@@ -33,7 +33,7 @@ float g_adjModelZ;
 ViewerVec g_adjEyePos;
 void clCSSceneCourceAdj_LoadViewer(const char *, float);
 void Object_SetJObjPositionX(void *, float);
-void Object_SetJObjField40(void *, float);
+void Object_SetJObjPositionZ(void *, float);
 void HSD_CObjSetEyePosition(void *, const ViewerVec *);
 }
 // The viewer owns this shared course-model and adjustment-step table.
@@ -169,7 +169,7 @@ void clCSSceneCourceAdj::Update() {
     if (!g_adjViewerScene || !g_adjViewerModel) return;
     {
         Object_SetJObjPositionX(g_adjViewerModel, g_adjModelX);
-        Object_SetJObjField40(g_adjViewerModel, g_adjModelZ);
+        Object_SetJObjPositionZ(g_adjViewerModel, g_adjModelZ);
         /* fakematch (hand): natural code is `entry = &g_adjCourseModels[g_adjCourse]`.
            The target keeps the scaled index in the entry register and adds the
            table base to it, so the offset has to be a named value first. */

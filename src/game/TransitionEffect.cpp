@@ -20,8 +20,8 @@ void operator delete(void *) throw();
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
 void __ct__10clNormal3DFPCcUc(void *, const char *, int);
-void Object_JObjUpdate_870(void *, int);
-void Object_SetByte48(void *, int);
+void Object_SetJObjFlagsAll(void *, int);
+void Object_SetEnabled(void *, int);
 #include "game/clTPLLoad.h"
 extern void *__vt__14clScreenEffect[];
 }
@@ -61,8 +61,8 @@ struct TransitionRouletteInit {
     float elapsed;
     unsigned char active;
     TransitionRouletteInit() {
-        Object_JObjUpdate_870(holder.object, 0x200);
-        Object_SetByte48(holder.object, 1);
+        Object_SetJObjFlagsAll(holder.object, 0x200);
+        Object_SetEnabled(holder.object, 1);
         remaining = 0.0f;
     }
 };

@@ -33,7 +33,7 @@ typedef struct DKBirdMarker {
 
 extern "C" {
 extern unsigned char Cull_SphereVisible(Vec3f *, float);
-extern void Object_SetField8_AndDirty(clNormal3D *, float);
+extern void Object_SetAnimFrame(clNormal3D *, float);
 extern void clNormal3D_Exec(clNormal3D *);
 extern void Object_SetJObjPositionVec(clNormal3D *, Vec3f *);
 extern void Object_SetJObjRotationY(clNormal3D *, float);
@@ -46,7 +46,7 @@ extern double atan2(double, double);
 extern void MemoryManager_Free(void *);
 extern void MemoryManager_TimedFree(void *);
 extern void DebugPrintf(const char *, ...);
-extern void clNormal3D_SetScale(clNormal3D *, float, int, float, float, float);
+extern void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
 extern void *AllocArray(int);
 }
 
@@ -72,7 +72,7 @@ void clMapEffectParts::Enable(bool) {}
 clDKBirdB::clDKBirdB() {
     DebugPrintf(" CreateMapEffect : clDKBirdB\n");
     model = new clNormal3D(sModelName, 0);
-    clNormal3D_SetScale(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(model, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     markers = (DKBirdMarker *)AllocArray(sizeof(DKBirdMarker) * 3);
     markers[0].state = 0;
     markers[1].state = 0;
@@ -136,7 +136,7 @@ void clDKBirdB::Draw() {
 
     for (i = 0; i < 3; i++) {
         if (markers[i].state == 1 && Cull_SphereVisible(&markers[i].pos, 30.0f)) {
-            Object_SetField8_AndDirty(model, markers[i].frame);
+            Object_SetAnimFrame(model, markers[i].frame);
             clNormal3D_Exec(model);
             Object_SetJObjPositionVec(model, &markers[i].pos);
             Object_SetJObjRotationY(model, markers[i].rotY);

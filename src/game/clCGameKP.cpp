@@ -126,7 +126,7 @@ extern unsigned int lbl_806D7194;
 
 extern void HSD_JObjClearFlagsAll(struct HSD_JObj *, int);
 extern void HSD_JObjSetFlagsAll(struct HSD_JObj *, int);
-extern void Object_SetField8_AndDirty(void *, float);
+extern void Object_SetAnimFrame(void *, float);
 extern float Saturate_Double(float, float, float);
 extern void clNormal3D_Exec(void *);
 extern int g_characterId;
@@ -177,13 +177,13 @@ void clNormal3D_SetFlags(void *o, unsigned int flags, int arg);
 extern int g_pcbSlotMode;
 #include "game/clMenuInput.h"
 extern struct HSD_JObj *ResolveJointByName(void *, const char *);
-extern void clNormal3D_SetScale(void *, float, int, float, float, float);
+extern void clNormal3D_SetAnimLoop(void *, float, int, float, float, float);
 extern unsigned long OSGetTick(void);
 extern void Object_SetJObjPositionXYZ(void *, float, float, float);
 extern float g_koopaFireballAngleOther;
 extern float g_koopaFireballAngleKoopa;
 extern void PSMTXIdentity(float (*)[4]);
-extern void *LinkedNode_GetField10_OrFallback(void *, int);
+extern void *Object_GetFirstChildJObj(void *, int);
 extern void Object_RenderJObjEx(void *, void *, int);
 extern void Object_SetJObjPositionVec(void *, void *);
 extern void Object_SetJObjRotationY(void *, float);
@@ -1009,13 +1009,13 @@ inline BossKoopa::BossKoopa(int waitMin, int waitMax) { /* 0x8013068C size:0x3FC
         fireball->jobj = ResolveJointByName(anims[1], "_2challenge_koopa_flame_null_1_joint");
         fireball->angle = g_koopaFireballAngleOther;
     }
-    clNormal3D_SetScale(anims[0], 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(anims[0], 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetJObjPositionXYZ(anims[0], 0.0f, 15.0f, 40.0f);
-    clNormal3D_SetScale(anims[1], 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(anims[1], 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetJObjPositionXYZ(anims[1], 0.0f, 15.0f, 40.0f);
-    clNormal3D_SetScale(anims[2], 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(anims[2], 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetJObjPositionXYZ(anims[2], 0.0f, 15.0f, 40.0f);
-    clNormal3D_SetScale(anims[3], 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(anims[3], 0.0f, 0, 1.0f, 0.0f, 0.0f);
     Object_SetJObjPositionXYZ(anims[3], 0.0f, 15.0f, 40.0f);
 }
 
@@ -1043,9 +1043,9 @@ inline DefeatDemo::DefeatDemo() { /* 0x801303E4 size:0x2A8 */
         hand = new clNormal3D("boss_koopa_end.dat", 0);
     }
     effect = new clNormal3D("koopadead.dat", 0);
-    clNormal3D_SetScale(body, 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    clNormal3D_SetScale(hand, 0.0f, 0, 1.0f, 0.0f, 0.0f);
-    clNormal3D_SetScale(effect, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(body, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(hand, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(effect, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     scene = new clACamera("challenge_demo_KP_end.dat");
     scene->Start(0.0f, 1.0f);
     spinA = ResolveJointByName(body, "KP_callenge_zyougan01_joint");
@@ -1399,7 +1399,7 @@ extern "C" inline void BossKoopa_UpdateAnim(BossKoopa *self) { /* 0x8012EC44 siz
         }
         break;
     }
-    Object_SetField8_AndDirty(self->anims[self->state], self->frame);
+    Object_SetAnimFrame(self->anims[self->state], self->frame);
     clNormal3D_Exec(self->anims[self->state]);
     if (self->state == 1 && self->frame >= 60.0f && self->frame <= 150.0f) {
         KoopaFireball_SetActive(self->fireball, 1);
@@ -1431,11 +1431,11 @@ extern "C" inline void DefeatDemo_Update(DefeatDemo *self) { /* 0x8012E69C size:
     }
     CoinScene3D_SetAnimFrame(self->scene, self->frame);
     CoinScene3D_UpdateAnim(self->scene);
-    Object_SetField8_AndDirty(self->body, self->frame);
+    Object_SetAnimFrame(self->body, self->frame);
     clNormal3D_Exec(self->body);
-    Object_SetField8_AndDirty(self->hand, self->frame);
+    Object_SetAnimFrame(self->hand, self->frame);
     clNormal3D_Exec(self->hand);
-    Object_SetField8_AndDirty(self->effect, self->frame);
+    Object_SetAnimFrame(self->effect, self->frame);
     clNormal3D_Exec(self->effect);
     JObjTree_TranslateTObjs((HSD_JObj *)self->spinA, 0.0f, 0.002f);
     JObjTree_TranslateTObjs((HSD_JObj *)self->spinB, 0.0f, -0.002f);

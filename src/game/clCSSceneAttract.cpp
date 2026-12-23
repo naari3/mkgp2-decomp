@@ -105,7 +105,7 @@ void TexMgr_SetTexture(void *t, const char *fmt, ...);
 void TornadoEffect_SetFlagC0(void *e);
 extern void __construct_array();
 extern void __ct__10clNormal3DFPCcUc();
-void clNormal3D_SetScale(void *o, float x, int a, float y, float z, float w);
+void clNormal3D_SetAnimLoop(void *o, float x, int a, float y, float z, float w);
 void SpriteHandle_ResetAll(void);
 void *SceneCache_AcquireNormal(void *spr, int phase);
 void *SceneCache_AcquireModel(void *spr, int phase);
@@ -236,7 +236,7 @@ void KartDriver_TickAction_79268_AndSetSlot5aEulerZ(void *drv, float z);
 float Mtx44_GetPitchOfPosZ_Padded(void *m);
 void Mtx44_GetTranslation_RowMajor(void *out, void *m);
 float Mtx44_GetYawOfPosZ_Padded(void *m);
-void Object_SetField8_AndDirty(void *o, float v);
+void Object_SetAnimFrame(void *o, float v);
 void PSMTXCopy(const void *src, void *dst);
 unsigned char *PcbSyncTable_Ptr(void);
 void RenderObj_ItemStateMachine_Timed(void *o, int a, float b, float c);
@@ -1836,7 +1836,7 @@ inline void clCSPartsExplain::Update() {
         CamAnim_Tick((CourseCamAnim *)this->cam);
     }
     if (this->scene != 0) {
-        Object_SetField8_AndDirty(this->scene, this->phaseT);
+        Object_SetAnimFrame(this->scene, this->phaseT);
         clNormal3D_Exec(this->scene);
     }
     SetCourseScene3D(this->cam);
@@ -2230,7 +2230,7 @@ inline void clCSPartsSales::Update() {
         CamAnim_Tick((CourseCamAnim *)this->cam);
     }
     if (this->scene != 0) {
-        Object_SetField8_AndDirty(this->scene, this->keyT);
+        Object_SetAnimFrame(this->scene, this->keyT);
         clNormal3D_Exec(this->scene);
     }
     SetCourseScene3D(this->cam);
@@ -3085,7 +3085,7 @@ void clCSPartsSales2::Update() {
             CamAnim_Tick((CourseCamAnim *)this->objs[this->mode]);
         }
         if (this->models[this->mode] != 0) {
-            Object_SetField8_AndDirty(this->models[this->mode], (float)this->timer);
+            Object_SetAnimFrame(this->models[this->mode], (float)this->timer);
             clNormal3D_Exec(this->models[this->mode]);
         }
         SetCourseScene3D(this->objs[this->mode]);
@@ -3562,7 +3562,7 @@ extern "C" void RaceScene_LoadModeModel(clCSPartsSales2 *self, int mode) {
     if (self->models[mode] == 0) {
         self->models[mode] = new clNormal3D(path, 0);
         if (self->models[mode] != 0) {
-            clNormal3D_SetScale(self->models[mode], 0.0f, 0, 1.0f, 0.0f, 0.0f);
+            clNormal3D_SetAnimLoop(self->models[mode], 0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
         if (self->models[mode] != 0) {
             clNormal3D_Exec(self->models[mode]);
@@ -4239,7 +4239,7 @@ clCSPartsSales::clCSPartsSales(int a)
         SceneCache_AcquireACamera(list, g_salesCameraKeys[j].id);
         SceneCache_AcquireModel(list, g_salesCameraKeys[j].id);
         if ((o = SceneCache_AcquireNormal(list, g_salesCameraKeys[j].id)) != 0) {
-            clNormal3D_SetScale(o, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+            clNormal3D_SetAnimLoop(o, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
     }
     PreloadEffectResources(1);
@@ -4381,13 +4381,13 @@ clCSPartsExplain::clCSPartsExplain()
     {
         void *o;
         if ((o = SceneCache_AcquireNormal(cache, 10)) != 0) {
-            clNormal3D_SetScale(o, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+            clNormal3D_SetAnimLoop(o, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
         if ((o = SceneCache_AcquireNormal(cache, 11)) != 0) {
-            clNormal3D_SetScale(o, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+            clNormal3D_SetAnimLoop(o, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
         if ((o = SceneCache_AcquireNormal(cache, 12)) != 0) {
-            clNormal3D_SetScale(o, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+            clNormal3D_SetAnimLoop(o, 0.0f, 0, 1.0f, 0.0f, 0.0f);
         }
     }
     PreloadEffectResources(2);

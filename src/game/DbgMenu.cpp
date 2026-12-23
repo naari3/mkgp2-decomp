@@ -314,7 +314,7 @@ extern void CourseEnvironment_RenderObjects_Timed(void *e);
 extern void Subsystem36c_DispatchPass2_Timed(void *e);
 extern void clItemBoxManager_Draw(DbgModel *m);
 extern void clItemBoxManager_Update(DbgModel *m);
-extern void Object_JObjUpdate_870(void *o, int flags);
+extern void Object_SetJObjFlagsAll(void *o, int flags);
 extern void Object_SetJObjPositionVec(void *o, Vec3 *v);
 extern void CourseEnvironment_Ctor(void *p);
 extern KartModelFiles *GetKartModelNameEntry(int charId, int variant);
@@ -1465,7 +1465,7 @@ void clHidaka_test02::Draw()
         CourseEnvironment_RenderObjects_Timed(self->env);
         Subsystem36c_DispatchPass2_Timed(self->env);
         clItemBoxManager_Draw(ItemBoxMan());
-        Object_JObjUpdate_870(self->obj, 0x800);
+        Object_SetJObjFlagsAll(self->obj, 0x800);
         Object_SetJObjPositionVec(self->obj, &self->target);
         Object_SetJObjScaleXYZ(self->obj, 1.0f, 1.0f, 1.0f);
         Object_DriveAnimMatrix(self->obj);

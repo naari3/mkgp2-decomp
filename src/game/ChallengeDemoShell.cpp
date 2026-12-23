@@ -59,7 +59,7 @@ clCGameDemoDK::clCGameDemoDK() {
     scene = new clACamera(g_challengeDemoDKFile, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new clNormal3D(g_challengeDemoDKFile, 0);
-    clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
@@ -67,7 +67,7 @@ clCGameDemoDK::clCGameDemoDK() {
     KartMovement_EquipItem(driver, 6);
     ProcessSystemTick(0);
     shells = new clNormal3D("challenge_demo_nokonoko.dat", 0);
-    clNormal3D_SetScale(shells, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(shells, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     g_raceCamera = 0;
     g_lakituStartAnimDone = 0;
     SetCourseScene3D(scene);
@@ -105,7 +105,7 @@ int clCGameDemoDK::Update() {
             return 0xF;
         }
     }
-    Object_SetField8_AndDirty(normal, time);
+    Object_SetAnimFrame(normal, time);
     clNormal3D_Exec(normal);
     {
         clACamera *s = scene;
@@ -116,7 +116,7 @@ int clCGameDemoDK::Update() {
         }
     }
     scene->Tick(-1.0f);
-    Object_SetField8_AndDirty(shells, time);
+    Object_SetAnimFrame(shells, time);
     clNormal3D_Exec(shells);
     Vec prev;
     prev.x = matrix[0][3];

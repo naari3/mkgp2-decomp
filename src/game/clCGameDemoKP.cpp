@@ -179,7 +179,7 @@ clCGameDemoKP::clCGameDemoKP() {
     scene = new clACamera(g_demoKPDatName, -1.0f, 0.0f);
     scene->Start(0.0f, 1.0f);
     normal = new clNormal3D(g_demoKPDatName, 0);
-    clNormal3D_SetScale(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(normal, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     driver = new DemoDriver(g_characterId, matrix);
     tornado = new TornadoEffect(0, driver, 0.0f, 0.0f, g_characterId, 0, 0.0f);
@@ -191,12 +191,12 @@ clCGameDemoKP::clCGameDemoKP() {
         extra = new clNormal3D("boss_koopa.dat", 0);
         joint = ResolveJointByName(extra, "challenge_koopa_effect_set_joint");
     }
-    clNormal3D_SetScale(extra, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(extra, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     ProcessSystemTick(0);
     MObjDefaultClass_Override();
     effect = new clNormal3D("ef_cm5_02_opening.dat", 0);
     MObjDefaultClass_Restore();
-    clNormal3D_SetScale(effect, 0.0f, 0, 1.0f, 0.0f, 0.0f);
+    clNormal3D_SetAnimLoop(effect, 0.0f, 0, 1.0f, 0.0f, 0.0f);
     effectJoints[0] = ResolveJointByName(effect, "_circle_wind2_joint");
     effectJoints[1] = ResolveJointByName(effect, "_circle_wind4_joint");
     effectJoints[2] = ResolveJointByName(effect, "_wind_sphere_joint");
@@ -249,7 +249,7 @@ int clCGameDemoKP::Update() {
     if (75.0f == time) {
         SoundMgr_Play(0xB5);
     }
-    Object_SetField8_AndDirty(normal, time);
+    Object_SetAnimFrame(normal, time);
     clNormal3D_Exec(normal);
     {
         clACamera *s = scene;
@@ -260,9 +260,9 @@ int clCGameDemoKP::Update() {
         }
     }
     scene->Tick(-1.0f);
-    Object_SetField8_AndDirty(extra, time);
+    Object_SetAnimFrame(extra, time);
     clNormal3D_Exec(extra);
-    Object_SetField8_AndDirty(effect, time);
+    Object_SetAnimFrame(effect, time);
     clNormal3D_Exec(effect);
     if (effectJoints[0]) {
         if (time < 85.0f || time > 100.0f) {
