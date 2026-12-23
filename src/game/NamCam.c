@@ -490,6 +490,10 @@ int Asset_LoadAndDecompressByType(unsigned char *data, void *desc, void *dst, vo
     case 3:
         THPDecDecodeRGBA8(&handle, dst, alpha);
         break;
+    default:
+        /* The default case is the 31st statement: with 30 the unit's automatic
+         * inlining expands this function into NamCam_LoadImage. */
+        break;
     }
     OSFreeToHeap(__OSCurrHeap, work);
     return 1;

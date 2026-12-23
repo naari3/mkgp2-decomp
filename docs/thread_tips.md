@@ -5323,13 +5323,25 @@ opposite `-inline auto` / `noauto` setting and compares. Result on 12-23:
   That is what automatic inlining leaves behind, and these units are spread
   over the whole address range, so the game was built with it. Do not make
   noauto the default.
-- 24 units need `-inline noauto`: the target calls a small function that
+- 24 units needed `-inline noauto` (22 after the two solved below): the target calls a small function that
   automatic inlining would expand (StrPcbDevice: Clamp_Int, Saturate_Int;
   cLNormal3DWrap: six ModelHandle functions; csSceneCoinMilage: ItemWnd_*).
   The callee lies after its caller about as often as before it, so
   "defined later, no deferred inlining" does not explain them as a group.
   Each is an open question; the 30-statement rule and CInline_CanInline's
   exclusions (see above) are the first things to check per function.
+- Solved with the 30-statement rule, noauto removed: NamCam.c
+  (Asset_LoadAndDecompressByType had exactly 30; a `default: break;` in its
+  switch is the 31st) and clMrrDisp2.cpp (clMrrItemEffect::Draw had 30;
+  ResCtrl::Show written out gives 33). Same idea did not work for
+  clCSSceneCourceAdj_LoadViewer (30): splitting its `||` test changes the
+  code and a trailing `return;` does not count. Others near the limit:
+  BBox_EnsureChild 30, Caster_InsertDObjs 29, DateTitle_GetMonthSeasonIndex
+  29; their units also keep much smaller functions out of line, so the rule
+  alone does not free them.
+- Plain automatic inlining without `deferred` gives identical functions in
+  clFlowRoulette, clMnPopup and clCTaskManager, but the functions then come
+  out in source order (the reverse of the target), so main.dol differs.
 - Ten units carried a noauto setting they did not need; it was removed
   (ReverseChallenge, clCSSceneCardBrowse, resultscene_nm1, clCSScenePlayDemo,
   clFlow, clFlowEntry, clFlowCard, clMnCardT01, clFlowEntryBT,
