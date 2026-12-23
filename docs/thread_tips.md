@@ -6395,7 +6395,7 @@ header 3 -> 2, noheader 30 -> 21, cursor 5, unknown 47 -> 25, notview 30.
   CoinStrPcb (clCGameKP), Pair (clCSPartsTARanking), JointByNameView
   (SpriteSlot, lane 3), Node (clMiyazaki), SceneTpl (DbgMenu).
 
-### ModelBank.cpp + ItemModelSet.cpp were one unit (lane 2, 12-23 05:20Z)
+### ModelBank.cpp + ItemModelSet.cpp were one unit (lane 2, 12-23 05:10Z)
 
 Evidence: ItemModelSet's constructor reached its strings as
 ModelBank_rodata_803BF440 + 0x708.. (one base register for the unit's
@@ -6407,6 +6407,33 @@ sit right before ItemModelSet's .sdata2; ItemModelSet's strings are in
 ModelBank's by hand) the ItemModelPool view and the owned byte array became
 plain string literals, and the character names became literals too: the
 short ones land in .sdata2 by themselves and "MSPACMAN" (9 bytes) in .rodata.
+
+### Searching for units that are one file (lane 2, 12-23 05:10Z)
+
+Two mechanical scans over build/GNLJ82/src/**/*.o (scripts were throwaway):
+1. a base register formed with `addi rX, sym@l` and then used with a
+   displacement that leaves `sym` and lands in another unit's section;
+2. a relocation to an unnamed object (`lbl_`, `X_rodata_N`, `@N`) that splits.txt
+   places in a different real unit.
+Most hits are noise: autodata .sdata2 float pools shared by many units,
+vtables whose register is reused, loop end pointers. What was left:
+- joined: ModelBank + ItemModelSet (base + 0x708), ItemAliasSprite + ItemTables
+  (ItemTables' strings interleaved with ItemAliasSprite's .rodata objects).
+- strong but blocked: PlayerDataCard -> PlayerData_AllCupsCleared3rd ->
+  PlayerData.cpp. PlayerDataCard reads its messages as offsets from
+  PlayerData's .rodata, but AllCupsCleared3rd sits between them and only
+  matches with GC/1.2.5n (its 8-step loop is unrolled with `addi r3,r3,1`
+  per step; the default compiler folds the offsets), and PlayerData.cpp uses
+  `-inline deferred,noauto`.
+- weak, left alone: Item_WaraiBukuro .. Item_Tick_Killer2Shot (8 units): the
+  strings and tables of RarryX, KannsyakuDama, PetitMonster, BossGaraga and
+  Killer2Shot sit in WaraiBukuro's .rodata range, but in .text order with no
+  padding, so separate units fit too. clCSPartsPlayDemo reads two strings of
+  clCSScenePlayDemo (lane 3's range). Five units read clMenuInput_data_803FDF28
+  and two read clTimeupDisp_data_804ECAC0: shared globals, not one file.
+- The `sSpeedCurves` copies (63 of them, each at the start of a unit's
+  .rodata) are not a reliable unit boundary: units that never included the
+  header have none.
 
 ## Function-body readability, lane 1 (12-23)
 
