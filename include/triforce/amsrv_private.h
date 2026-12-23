@@ -9,11 +9,11 @@
 
 typedef struct NetLinkA {
     /* 0x00 */ u32 cfg[6];
-    /* 0x18 */ s32 unk18;
-    /* 0x1C */ s32 unk1C;
+    /* 0x18 */ s32 alignTx; /* set to 1 like AcState.alignTx */
+    /* 0x1C */ s32 alignRx;
     /* 0x20 */ OSSemaphore sem;
     /* 0x2C */ s32 ready;
-    /* 0x30 */ u8 unk30;
+    /* 0x30 */ u8 id; /* request channel, as AcSock.id */
     /* 0x31 */ u8 busy;
     /* 0x34 */ s32 result;
     /* 0x38 */ u32 cfg0;

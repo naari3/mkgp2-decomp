@@ -24,7 +24,7 @@ s32 acSocket(s32 domain, s32 type, s32 proto) {
     return k->result;
 }
 
-s32 acSetTimeOuts(s32 s, s32 a0, s32 a1, s32 a2) {
+s32 acSetTimeOuts(s32 s, s32 sendTimeout, s32 recvTimeout, s32 connectTimeout) {
     OSSemaphore* sem;
     AcSock* k = SOCK(s);
 
@@ -39,7 +39,7 @@ s32 acSetTimeOuts(s32 s, s32 a0, s32 a1, s32 a2) {
     memset(&k->addrOff, 0, 0x10);
     OSSignalSemaphore(sem);
     k->cmd = 16;
-    k->result = NetSock_SetTimeOuts(s, a0, a1, a2);
+    k->result = NetSock_SetTimeOuts(s, sendTimeout, recvTimeout, connectTimeout);
     OSWaitSemaphore(sem);
     k->ready = 1;
     OSSignalSemaphore(sem);

@@ -13,7 +13,7 @@ s32 AmSrv_LinkARequest106(void) {
     sem = &l->sem;
     OSWaitSemaphore(sem);
     l->ready = 0;
-    l->unk30 = 0;
+    l->id = 0;
     l->result = 0;
     OSSignalSemaphore(sem);
     l->busy = 1;
@@ -33,8 +33,8 @@ s32 AmSrv_InitLinkA(u32* cfg) {
     LinkA.cfg[3] = cfg[3];
     LinkA.cfg[4] = cfg[4];
     LinkA.cfg[5] = cfg[5];
-    LinkA.unk18 = 1;
-    LinkA.unk1C = 1;
+    LinkA.alignTx = 1;
+    LinkA.alignRx = 1;
     LinkA.ready = 1;
     LinkA.cfg0 = cfg[0];
     return 0;

@@ -604,3 +604,7 @@ Offset- or number-style names left alone, and why:
 - amsock.c: the request parameters a0..a4 have their socket names (domain,
   type, protocol, s, buf, len, flags, addr, addrlen, backlog, nfds, readfds,
   writefds, exceptfds, tv, str, netmask); no symbol changed.
+- acSetTimeOuts / NetSock_SetTimeOuts parameters a0..a3 -> s, sendTimeout,
+  recvTimeout, connectTimeout (the PcbConn.cpp callers); AmSys_ExiAcquire /
+  AmSys_ExiRelease a0, a1 -> chan, dev (exi_connect2's). NetLinkA (amsrv):
+  unk18/unk1C -> alignTx/alignRx (set to 1 like AcState's), unk30 -> id.

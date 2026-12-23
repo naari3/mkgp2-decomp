@@ -40,21 +40,21 @@ typedef struct AcState {
 
 extern void Net_DevWrite(void* buf, u32 addr, u32 len);
 extern void Net_DevRead(u32 addr, void* buf, u32 len);
-extern s32 NetSock_Socket(s32 a0, s32 a1, s32 a2);
+extern s32 NetSock_Socket(s32 domain, s32 type, s32 protocol);
 extern s32 NetSock_PollReply(u8 id);
-extern s32 NetSock_SetTimeOuts(s32 a0, s32 a1, s32 a2, s32 a3);
-extern u8 NetSock_SendRequest(s32 mask, s32 a0, u32 a1, s32 a2, s32 a3);
-extern s32 NetSock_Select(s32 a0, u32 a1, u32 a2, u32 a3, u32 a4);
-extern u8 NetSock_RecvRequest(s32 mask, s32 a0, u32 a1, s32 a2, s32 a3);
-extern s32 NetSock_ModifyMyIPaddr(u32 a0, u32 a1, s32 a2);
-extern s32 NetSock_Listen(s32 a0, s32 a1);
-extern s32 NetSock_InetAddr(u32 a0, u32 a1);
+extern s32 NetSock_SetTimeOuts(s32 s, s32 sendTimeout, s32 recvTimeout, s32 connectTimeout);
+extern u8 NetSock_SendRequest(s32 mask, s32 s, u32 buf, s32 len, s32 flags);
+extern s32 NetSock_Select(s32 nfds, u32 readfds, u32 writefds, u32 exceptfds, u32 tv);
+extern u8 NetSock_RecvRequest(s32 mask, s32 s, u32 buf, s32 len, s32 flags);
+extern s32 NetSock_ModifyMyIPaddr(u32 addr, u32 len, s32 netmask);
+extern s32 NetSock_Listen(s32 s, s32 backlog);
+extern s32 NetSock_InetAddr(u32 str, u32 len);
 extern s32 NetSock_PollReplyRaw(u8 id);
-extern s32 NetSock_GetLastError(s32 a0);
-extern u8 NetSock_ConnectRequest(s32 mask, s32 a0, u32 a1, u32 a2);
-extern s32 NetSock_Closesocket(s32 a0);
-extern s32 NetSock_Bind(s32 a0, u32 a1, u32 a2);
-extern u8 NetSock_AcceptRequest(s32 mask, s32 a0, u32 a1, u32 a2);
+extern s32 NetSock_GetLastError(s32 s);
+extern u8 NetSock_ConnectRequest(s32 mask, s32 s, u32 addr, u32 addrlen);
+extern s32 NetSock_Closesocket(s32 s);
+extern s32 NetSock_Bind(s32 s, u32 addr, u32 addrlen);
+extern u8 NetSock_AcceptRequest(s32 mask, s32 s, u32 addr, u32 addrlen);
 
 #define BSWAP32(v) (((v) << 24) | (((v) << 8) & 0xFF0000) | (((v) >> 8) & 0xFF00) | ((v) >> 24))
 
