@@ -177,7 +177,7 @@ static inline void ClearCurrentItem(KartDriver *kart)
         kart->fAllDisp->active = 0;
     }
     if (kart->mslDisp != 0) {
-        kart->mslDisp->active = 0;
+        kart->mslDisp->flag = 0;
     }
     kart->homingMarker->Stop();
 }
@@ -844,7 +844,7 @@ static inline void CancelCurrentItem(KartDriver *kart) {
             kart->fAllDisp->active = 0;
         }
         if (kart->mslDisp != 0) {
-            kart->mslDisp->active = 0;
+            kart->mslDisp->flag = 0;
         }
         kart->homingMarker->Stop();
     }
@@ -1290,7 +1290,7 @@ int KartMovement_EquipItem(KartDriver *kart, int item) {
             kart->fAllDisp->active = 0;
         }
         if (kart->mslDisp != 0) {
-            kart->mslDisp->active = 0;
+            kart->mslDisp->flag = 0;
         }
         kart->homingMarker->Stop();
     }
@@ -1372,7 +1372,7 @@ int KartMovement_EquipItem(KartDriver *kart, int item) {
     if (kart->mslDisp != 0) {
         if ((GetItemKind(kart->currentItemId) == 5 || GetItemKind(kart->currentItemId) == 9) &&
             kart->currentItemId != ITEM_KILLER_2 && (signed char)effect == -1) {
-            kart->mslDisp->active = 1;
+            kart->mslDisp->flag = 1;
         }
     }
     kart->chargeIconPending = 0;
@@ -1434,7 +1434,7 @@ void KartMovement_ResetOnTimeout(KartDriver *kart) {
         kart->fAllDisp->active = 0;
     }
     if (kart->mslDisp != 0) {
-        kart->mslDisp->active = 0;
+        kart->mslDisp->flag = 0;
     }
     kart->homingMarker->Stop();
     kart->currentState = 0x2B;
@@ -1472,7 +1472,7 @@ void KartMovement_ResetOnGoal(KartDriver *kart) {
         kart->fAllDisp->active = 0;
     }
     if (kart->mslDisp != 0) {
-        kart->mslDisp->active = 0;
+        kart->mslDisp->flag = 0;
     }
     kart->homingMarker->Stop();
     kart->currentState = 0x2A;
@@ -2060,7 +2060,7 @@ int KartDriver::Render(int mode) {
             ((clFAllDisp *)this->fAllDisp)->Update();
         }
         if (this->mslDisp != 0) {
-            ((clMslDisp *)this->mslDisp)->Draw();
+            this->mslDisp->Draw();
         }
     }
     return 1;
@@ -2457,7 +2457,7 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
     if (obj->wallHitTimer != 0) --obj->wallHitTimer;
     if (obj->fAllDisp) ((clFAllDisp *)obj->fAllDisp)->Draw();
     if (obj->mslDisp) {
-        if (obj->mslDisp->active == 1) {
+        if (obj->mslDisp->flag == 1) {
             float(*matrix)[4];
             if (!obj->model || !obj->driver)
                 matrix = 0;
@@ -2477,11 +2477,11 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
             float dot = Vec3_Dot((Vec3 *)&camera, (Vec3 *)&forward);
             if (dot > 0.25f) dot = 0.25f;
             if (dot < (-0.25f)) dot = (-0.25f);
-            clMslDisp *overlay = (clMslDisp *)obj->mslDisp;
+            clMslDisp *overlay = obj->mslDisp;
             overlay->x = (float)((int)(560.0f * dot) + 310);
             overlay->y = (float)((int)(120.0f * (float)__fabs(dot)) + 180);
         }
-        ((clMslDisp *)obj->mslDisp)->Update();
+        obj->mslDisp->Update();
     }
     if (obj->rubDispId != -1) obj->rubDisp->Update();
     if (obj->rubStar) obj->rubStar->Update();
@@ -2818,7 +2818,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     }
     if (this->localPlayer==1) {
         this->fAllDisp=(struct KartHelper *)new HUD28();
-        this->mslDisp=(struct KartHelper *)new clMslDisp();
+        this->mslDisp=new clMslDisp();
         HUD28 *h28=(HUD28 *)this->fAllDisp;
         if (h28) { h28->x=390.0f; h28->y=350.0f; }
         clMslDisp *h16=(clMslDisp *)this->mslDisp;
