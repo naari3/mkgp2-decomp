@@ -5,6 +5,7 @@
 #include "game/types/clNormal3D.h"
 #pragma cplusplus reset
 #include "game/types/SpriteSlot.h"
+#include "game/JointByName.h"
 #include "game/SpriteSlotAnim.h"
 #include "game/types/HSD_JObj.h"
 #include "game/types/Vec.h"
@@ -58,13 +59,8 @@ void SpriteSlot_SetAnimFrameAndApplyScale(SpriteSlot *slot, signed char anim, fl
 
 typedef float Mtx[3][4];
 
-typedef struct JointByNameView {
-    unsigned char pad00[0x4]; /* +0x000 */
-    void *model;              /* +0x004 */
-} JointByNameView;
-
 extern void __assert(char *, int, char *);
-extern HSD_JObj *ResolveJointByName(void *model, char *name);
+extern HSD_JObj *ResolveJointByName(void *model, const char *name);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 extern void PSMTXCopy(const Mtx src, Mtx dst);
 extern void Mtx_TransposeToMtx44(float *dst, const Mtx src);
@@ -83,12 +79,12 @@ static inline void update_matrix__JointByName(HSD_JObj *jobj) {
     }
 }
 
-void JointByName_GetLocalMatrix4x3(Mtx dst, JointByNameView *holder, char *name) {
+void JointByName_GetLocalMatrix4x3(Mtx dst, SpriteSlot *holder, const char *name) {
     HSD_JObj *jobj;
     float(*mtx)[4];
 
     if (holder != 0) {
-        jobj = ResolveJointByName(holder->model, name);
+        jobj = ResolveJointByName(holder->object, name);
         if (jobj != 0) {
             if (jobj == 0) {
                 __assert("jobj.h", 0x47C, "jobj");
@@ -107,12 +103,12 @@ void JointByName_GetLocalMatrix4x3(Mtx dst, JointByNameView *holder, char *name)
     }
 }
 
-void JointByName_GetMatrix4x4Transposed(float *dst, JointByNameView *holder, char *name) {
+void JointByName_GetMatrix4x4Transposed(float dst[4][4], SpriteSlot *holder, const char *name) {
     HSD_JObj *jobj;
     float(*mtx)[4];
 
     if (holder != 0) {
-        jobj = ResolveJointByName(holder->model, name);
+        jobj = ResolveJointByName(holder->object, name);
         if (jobj != 0) {
             if (jobj == 0) {
                 __assert("jobj.h", 0x47C, "jobj");
@@ -125,13 +121,13 @@ void JointByName_GetMatrix4x4Transposed(float *dst, JointByNameView *holder, cha
             }
             mtx = jobj->mtx;
             if (mtx != 0) {
-                Mtx_TransposeToMtx44(dst, mtx);
+                Mtx_TransposeToMtx44(*dst, mtx);
             }
         }
     }
 }
 
-int JointByName_GetWorldPosition(float *out, JointByNameView *holder, char *name) {
+int JointByName_GetWorldPosition(Vec *out, SpriteSlot *holder, const char *name) {
     HSD_JObj *jobj;
     void *model;
     float(*mtx)[4];
@@ -139,7 +135,7 @@ int JointByName_GetWorldPosition(float *out, JointByNameView *holder, char *name
     if (holder == 0) {
         return 0;
     }
-    model = holder->model;
+    model = holder->object;
     if (model == 0) {
         return 0;
     }
@@ -160,9 +156,9 @@ int JointByName_GetWorldPosition(float *out, JointByNameView *holder, char *name
     if (mtx == 0) {
         return 0;
     }
-    out[0] = mtx[0][3];
-    out[1] = mtx[1][3];
-    out[2] = mtx[2][3];
+    out->x = mtx[0][3];
+    out->y = mtx[1][3];
+    out->z = mtx[2][3];
     return 1;
 }
 

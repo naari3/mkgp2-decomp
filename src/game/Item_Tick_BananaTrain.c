@@ -258,7 +258,7 @@ void Item_BananaTrain_Held(ItemObject *self, GabyouTripleWork *sub)
         }
         for (i = 0; i < 3; i++) {
             if (ITEM(sub, i) != 0) {
-                JointByName_GetLocalMatrix4x3(ITEM(sub, i)->sprite.matrix, &self->sprite, g_bananaTrainJointNames[i]);
+                JointByName_GetLocalMatrix4x3((float (*)[4])ITEM(sub, i)->sprite.matrix, &self->sprite, g_bananaTrainJointNames[i]);
                 Mtx44_GetTranslation_RowMajor(&ITEM(sub, i)->position, ITEM(sub, i)->sprite.matrix);
                 ITEM(sub, i)->sprite.alpha = self->sprite.alpha;
                 ITEM(sub, i)->sprite.animated = self->sprite.animated;

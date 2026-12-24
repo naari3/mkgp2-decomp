@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/JointByName.h"
 #include "game/types/DrawEffect.h"
 #include "game/types/ItemObject.h"
 #include "game/ItemTimer.h"
@@ -325,7 +326,6 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
 extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
-extern void JointByName_GetWorldPosition(void *out, void *slot, const char *name);
 extern void Effect_SmokeCloud_DriveSubslots(DrawEffect *e, Vec pos, Vec dir, float alpha);
 
 void ItemObject_Tick_Kind40_Enraku(ItemObject *self)

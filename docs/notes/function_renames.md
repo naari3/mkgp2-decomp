@@ -2176,3 +2176,11 @@ as the wide string), csSceneCoinMilage.cpp and clCSSceneAccoladeTA.cpp via
 anon_8021BC44Types.h (TextSprite), clFlowCard/clFlowBtPlease/clNameDisp and
 nsMenuUtilStringNode.h (wide strings typed const char *), FlowCardCheckPages_private.h.
 CardChar_ToGlyphCode is not in the header: its callers declare u8 and int parameters.
+2026-12-24 (lane 1): JointByName_GetLocalMatrix4x3 / GetMatrix4x4Transposed / GetWorldPosition
+(SpriteSlot.c, originally JointByName.c) take the SpriteSlot their callers pass instead of the
+local JointByNameView (gone; its model at +4 is SpriteSlot.object), a const char * name, a
+float[4][4] for the transposed matrix and a Vec * for the position. New owner header
+include/game/JointByName.h (SpriteSlot.h includes it); 15 files include it instead of their
+own declarations. Kept: BombItem_Active.c (declares the struct-return form) and Item.c (its own
+SpriteSlot). SpriteSlot.matrix is float[12] although it is a 3x4 matrix (115 uses), so two
+callers cast it to float (*)[4].

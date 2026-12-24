@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/JointByName.h"
 #include "game/types/HSD_JObj.h"
 #include "game/GameIds.h"
 #include "game/DrawEffectAccess.h"
@@ -48,7 +49,6 @@ static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Le
 extern float Vec3_HorizontalYawTo(void *a, void *b);
 extern float Vec3_PitchTo(void *a, void *b);
 extern float AngleStepTowards_Shortest(float cur, float target, float step);
-extern void JointByName_GetWorldPosition(Vec *out, void *slot, const char *name);
 extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *slot, const char *name, int a, int b);
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int enabled);
 extern float Vec3_DistanceSqrt(void *a, void *b);

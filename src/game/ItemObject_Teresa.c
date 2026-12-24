@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/JointByName.h"
 #include "game/types/DrawEffect.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
@@ -27,7 +28,6 @@ extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
 extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
-extern void JointByName_GetWorldPosition(Vec *out, void *slot, const char *name);
 extern DrawEffect *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 extern void Effect_ExplosionPiece_Update(unsigned char *self);
 #include "game/Mtx_TransposeToMtx44.h"

@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/JointByName.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
 #include "game/MathLib.h"
@@ -451,7 +452,6 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 extern void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub);
 extern void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *sub);
-extern void JointByName_GetMatrix4x4Transposed(float dst[4][4], void *slot, const char *name);
 
 static inline void ChainShell_FallAndFade(ItemObject *self, ChainShellWork *sub)
 {

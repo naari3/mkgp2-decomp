@@ -3,6 +3,7 @@
  * clNormal3D is the C++ class; it is declared before the C part so the C
  * headers see the same tag. */
 #include "game/types/clNormal3D.h"
+#include "game/JointByName.h"
 #include "game/clNormal3D.h"
 #include "game/MathLib.h"
 #include "game/GameIds.h"
@@ -430,7 +431,6 @@ void ItemObjectManager::RenderImpl()
 #include "game/types/ItemObjectManager.h"
 
 extern void ItemHitRegistry_PruneStale(void);
-extern int JointByName_GetWorldPosition(Vec *out, void *sprite, const char *joint);
 extern void SpriteSlot_TickAnim(SpriteSlot *sprite);
 
 void ItemObjectManager::TickActiveItems()

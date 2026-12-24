@@ -1,4 +1,5 @@
 #include "game/types/BoomerangWork.h"
+#include "game/JointByName.h"
 #include "game/types/HSD_JObj.h"
 #include "game/MathLib.h"
 #include "game/types/ItemObject.h"
@@ -497,7 +498,6 @@ static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec
 #define Mtx44_Translate Mtx44_Translate_ByValue
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
-extern void JointByName_GetWorldPosition(void *out, void *slot, const char *name);
 #ifdef __MWERKS__
 extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
 #else

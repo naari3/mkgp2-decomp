@@ -1,4 +1,5 @@
 #include "game/voice/RaceVoice.h"
+#include "game/JointByName.h"
 #include "game/ItemTracker.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
@@ -21,7 +22,6 @@ extern float BuildOrientationFromYaw(float);
 extern void DrawEffect_Free(DrawEffect *);
 extern DrawEffect *DrawEffect_SpawnDirect(void *);
 extern void GetSpawnPosition(Vec *, float, float, float);
-extern void JointByName_GetWorldPosition(Vec *, void *, const char *);
 extern void Mtx44_GetTranslation_ColMajor(Vec *, float (*)[4]);
 extern void Mtx44_GetTranslation_RowMajor(Vec *, void *);
 #ifdef __MWERKS__

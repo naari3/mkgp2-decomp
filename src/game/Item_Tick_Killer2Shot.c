@@ -2,6 +2,7 @@
  * when fired (g_itemAliasTable {111, 112}). Item_Killer2Shot_Fly is its homing
  * flight step: lock on, fly at 30 (40 above class 0), report the hit. */
 #include "game/voice/RaceVoice.h"
+#include "game/JointByName.h"
 #include "game/types/DrawEffect.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
@@ -176,7 +177,6 @@ extern void DrawEffect_Free(DrawEffect *e);
 struct SpriteSlot;
 extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, float *pos, float *rot, float scale);
 extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
-extern void JointByName_GetLocalMatrix4x3(void *out, void *slot, const char *name);
 extern void VfxEffect_UpdateChildSpinMatrix_Helper(DrawEffect *e, void *m);
 extern char g_itemCenterJointName[];
 
