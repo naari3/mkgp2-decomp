@@ -6949,6 +6949,16 @@ SlideIn(int) was that (docs/notes/function_renames.md).
     the call; through an inline taking `path` and `index`, or through a
     pointer or reference to `path[index]`, the product and one of the
     aggregate's initial words exchange r10 and r12.
+- Values that the target loads in front of a loop, in an order no set of
+  locals gives: write them inside the loop and let the compiler move them.
+  RRPathFollower::Update (RivalRun.cpp) loads `pos->x`, 0.0f, `pos->z`,
+  150.0f before its loop, into f28..f31 in that order. Four locals assigned
+  in that order needed the two constants read through labels (as literals
+  they are numbered first and loaded last). With `pos->x`, `0.0f`,
+  `pos->z` and `150.0f` written where the loop uses them, the hoisted
+  temporaries come out in the target's order and registers. (A call inside
+  the loop stops the member reads from moving, so this is for loops
+  without one, or for the constants only.)
 - The whole unit then took its pool (0x806DA428..0x806DA54C, 68 reads, the
   autodata file is gone). Every function's code is the target's with the
   labels as literals, no pragma, and two more plain forms: `if (savedStep)`

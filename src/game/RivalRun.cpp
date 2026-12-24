@@ -1103,42 +1103,35 @@ static inline int RR_FindNearest(RRVec3 *pts, int count, const RRVec3 *pos) {
     return best;
 }
 
-/* These two zero/150 loads and RIRival's zero stay reads of the pool
- * labels: as literals MWCC schedules the loads earlier, so the pool stays
- * in autodata (sdata2_806D7380.c). */
+/* RIRival's constructor still reads the pool's zero through its label (see
+ * the mark there), so the pool stays in autodata (sdata2_806D7380.c). */
 extern const float lbl_806D738C;
-extern unsigned int lbl_806D73A0;
 
 static inline void RR_Follow(RRPathFollower *pf, RRVec3 *pts, int last, const RRVec3 *pos, RRVec3 *relp) {
-    float px;
-    float zero;
-    float pz;
-    float one;
-
-    px = pos->x;
-    zero = lbl_806D738C;
-    pz = pos->z;
-    one = *(const float *)&lbl_806D73A0;
+    /* The position and the two constants are read inside the loop: the
+     * compiler moves all four in front of it, in the target's order (x,
+     * 0.0f, z, 150.0f). Locals for them in front of the loop come out as
+     * x, z and then the constants, in other registers. */
     for (;;) {
         float dot;
         pf->target.x = pts[pf->seg].x;
-        pf->target.y = zero;
+        pf->target.y = 0.0f;
         pf->target.z = pts[pf->seg].z;
         if (pf->seg == last) {
             RRVec3 *c = &pts[pf->seg];
             pf->dir.x = c[0].x - c[-1].x;
-            pf->dir.y = zero;
+            pf->dir.y = 0.0f;
             pf->dir.z = c[0].z - c[-1].z;
         } else {
             RRVec3 *c = &pts[pf->seg];
             pf->dir.x = c[1].x - c[0].x;
-            pf->dir.y = zero;
+            pf->dir.y = 0.0f;
             pf->dir.z = c[1].z - c[0].z;
         }
         Vec3_Normalize(&pf->dir, &pf->dir);
-        relp->x = pf->target.x - px;
-        relp->y = zero;
-        relp->z = pf->target.z - pz;
+        relp->x = pf->target.x - pos->x;
+        relp->y = 0.0f;
+        relp->z = pf->target.z - pos->z;
         dot = Vec3_Dot(relp, &pf->dir);
         if (pf->seg == last) {
             if (dot < pf->endDist) {
@@ -1148,7 +1141,7 @@ static inline void RR_Follow(RRPathFollower *pf, RRVec3 *pts, int last, const RR
             }
             return;
         }
-        if (dot < one) {
+        if (dot < 150.0f) {
             pf->seg++;
         } else {
             return;
@@ -1762,7 +1755,13 @@ RIRival::RIRival(PathManager *p, int startSlot, void *course) {
          * with the speed read ahead of it the speed load leads (6 lines),
          * and with the speed read after it the load waits behind the store
          * (5 lines). Wanted: a form that reads the hold value, then the
-         * speed, then stores, without the volatile read. */
+         * speed, then stores, without the volatile read.
+         * 12-24, the zero: as a literal (`speed > 0.0f`, or `zero = 0.0f`)
+         * its load is issued before the hold store and the compare before
+         * the reload of `info` (4 lines); the target has both after. With
+         * the literal and no volatile, plain statements give hold, zero,
+         * store, ..., speed, compare; an inline taking (hold, boost) or
+         * (boost, hold) loads the speed first. */
         float zero, speed;
         int hold = *(const volatile int *)&info->holdFrames;
         speed = courseInfo->driftBoost;
