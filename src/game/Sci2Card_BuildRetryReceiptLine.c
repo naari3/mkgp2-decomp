@@ -100,7 +100,7 @@ extern unsigned char Sci2Card_IsStatus2One(Sci2Card *card);
 extern unsigned char Sci2Card_IsStatus2Three(Sci2Card *card);
 extern unsigned char Sci2Card_IsStatus2Five(Sci2Card *card);
 extern unsigned char Sci2Card_IsStatus2A(Sci2Card *card);
-extern void Sci2Card_GetResponseStatus(Sci2Card *card, unsigned char *a, unsigned char *b, unsigned char *c);
+extern unsigned char Sci2Card_GetResponseStatus(Sci2Card *card, unsigned char *a, unsigned char *b, unsigned char *c);
 extern unsigned char ServiceLatch_CheckTriggered(void);
 extern unsigned char Sci2Card_IsStatus3Zero(Sci2Card *card);
 extern int Sci2Card_BuildScoreReceiptLine(int line);
