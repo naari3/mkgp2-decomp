@@ -12520,16 +12520,19 @@
     "@146": "@eti_80026240"
   },
   "src/game/DisplayContext.c": {
+    "__dt__14DisplayContextFv": "DisplayContext_Dtor",
+    "__ct__14DisplayContextFv": "DisplayContext_Init",
+    "__dl__FPv": "MemoryManager_TimedFree",
     "@44": "@etb_800156C4",
     "@45": "@eti_80028298",
     "@62": "@etb_800156CC",
     "@63": "@eti_800282A4",
     "@71": "@etb_800156D4",
     "@72": "@eti_800282B0",
-    "@87": "@etb_800156DC",
-    "@88": "@eti_800282BC",
-    "@100": "@etb_800156E4",
-    "@101": "@eti_800282C8"
+    "@85": "@etb_800156DC",
+    "@86": "@eti_800282BC",
+    "@98": "@etb_800156E4",
+    "@99": "@eti_800282C8"
   },
   "src/game/clFlowTitle_PollEntry.cpp": {
     "@35": "@etb_80012BFC",

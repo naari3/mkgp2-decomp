@@ -1,3 +1,7 @@
+/* Compiled as C++ (the debug text console is a class); the drawing
+ * functions keep C names. */
+#pragma cplusplus on
+extern "C" {
 #include "game/DisplayContext.h"
 #include <game/DebugTextPrivate.h>
 #include <game/DisplayContextFlushPrivate.h>
@@ -99,8 +103,34 @@ void TextRenderer_DrawEntry(DisplayContext *self, TextEntry *entry)
 }
 
 extern void C_MTXOrtho(Mtx44 m, float t, float b, float l, float r, float n, float f);
+/* GX, as the C code called it (no prototypes in scope there). */
+void GXGetCullMode(int *mode);
+void GXGetProjectionv(float *p);
+void GXGetViewportv(float *vp);
+void GXGetScissor(unsigned int *l, unsigned int *t, unsigned int *w, unsigned int *h);
+void GXSetChanCtrl(int chan, int enable, int amb, int mat, int lights, int diff, int attn);
+void GXSetProjection(float (*m)[4], int type);
+void GXSetScissor(unsigned int l, unsigned int t, unsigned int w, unsigned int h);
+void GXLoadPosMtxImm(float (*m)[4], int id);
+void GXSetCurrentMtx(int id);
+void GXLoadTexMtxImm(float (*m)[4], int id, int type);
+void GXSetNumTexGens(int n);
+void GXSetCullMode(int mode);
+void GXSetZMode(int cmp, int func, int upd);
+void GXSetNumChans(int n);
+void GXSetNumTevStages(int n);
+void GXSetTevOp(int stage, int mode);
+void GXSetTevOrder(int stage, int coord, int map, int color);
+void GXSetBlendMode(int type, int src, int dst, int op);
+void GXClearVtxDesc(void);
+void GXSetVtxDescv(const void *list);
+void GXSetVtxAttrFmtv(int fmt, const void *list);
+void GXSetArray(int attr, void *base, int stride);
+void GXSetProjectionv(float *p);
 extern void GXSetViewport(float left, float top, float width, float height, float nearZ, float farZ);
 extern void PSMTXScale(Mtx m, float x, float y, float z);
+void PSMTXIdentity(Mtx m);
+void GXSetTexCoordGen2(int dst, int func, int src, int mtx, int normalize, int postmtx);
 
 void DisplayContext_Flush(DisplayContext *self)
 {
@@ -189,51 +219,47 @@ void DrawText(DisplayContext *ctx, int x, int y, int color, float scale, const c
 extern void OSFreeToHeap(void *heap, void *p);
 #include "game/MemoryManager_Alloc.h"
 
-/* DisplayContext destructor: frees the entry table and the font buffer. */
-DisplayContext *DisplayContext_Dtor(DisplayContext *self, short flag) {
-    if (self != 0) {
-        if (self->entries != 0) {
-            OSFreeToHeap(__OSCurrHeap, self->entries);
-            self->entries = 0;
-        }
-        if (self->font != 0) {
-            OSFreeToHeap(__OSCurrHeap, self->font);
-            self->font = 0;
-        }
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
+}
+/* The destructor frees the entry table and the font buffer; `delete` is
+ * MemoryManager_TimedFree. */
+DisplayContext::~DisplayContext() { /* DisplayContext_Dtor */
+    if (this->entries != 0) {
+        OSFreeToHeap(__OSCurrHeap, this->entries);
+        this->entries = 0;
     }
-    return self;
+    if (this->font != 0) {
+        OSFreeToHeap(__OSCurrHeap, this->font);
+        this->font = 0;
+    }
 }
 
-extern const float lbl_806DA288;
-extern void *memset(void *dst, int c, unsigned long n);
-extern unsigned short OSGetFontEncode(void);
-extern void *OSAllocFromHeap(void *heap, unsigned long size);
-extern int OSInitFont(void *fifo);
+extern "C" const float lbl_806DA288;
+extern "C" void *memset(void *dst, int c, unsigned long n);
+extern "C" unsigned short OSGetFontEncode(void);
+extern "C" void *OSAllocFromHeap(void *heap, unsigned long size);
+extern "C" int OSInitFont(void *fifo);
 
-DisplayContext *DisplayContext_Init(DisplayContext *self) {
-    self->font = 0;
-    self->current.x = 0;
-    self->current.y = 0;
-    self->current.color = 0xFF;
-    self->current.scale = lbl_806DA288;
-    memset(self->current.text, 0, 0x74);
-    self->count = 0;
-    if (self->font == 0) {
+DisplayContext::DisplayContext() { /* DisplayContext_Init */
+    this->font = 0;
+    this->current.x = 0;
+    this->current.y = 0;
+    this->current.color = 0xFF;
+    this->current.scale = lbl_806DA288;
+    memset(this->current.text, 0, 0x74);
+    this->count = 0;
+    if (this->font == 0) {
         if (OSGetFontEncode() == 1) {
-            self->font = OSAllocFromHeap(__OSCurrHeap, 0x120F00);
+            this->font = (struct DebugFontHeader *)OSAllocFromHeap(__OSCurrHeap, 0x120F00);
         } else {
-            self->font = OSAllocFromHeap(__OSCurrHeap, 0x20120);
+            this->font = (struct DebugFontHeader *)OSAllocFromHeap(__OSCurrHeap, 0x20120);
         }
-        if (OSInitFont(self->font) == 0) {
-            OSFreeToHeap(__OSCurrHeap, self->font);
-            self->font = 0;
+        if (OSInitFont(this->font) == 0) {
+            OSFreeToHeap(__OSCurrHeap, this->font);
+            this->font = 0;
         }
     }
-    memset(&self->current, 0, 0x84);
-    self->entries = OSAllocFromHeap(__OSCurrHeap, 0x4200);
-    return self;
+    memset(&this->current, 0, 0x84);
+    this->entries = (TextEntry *)OSAllocFromHeap(__OSCurrHeap, 0x4200);
+
 }
 
