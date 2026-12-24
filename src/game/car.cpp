@@ -295,12 +295,12 @@ extern void ShadowBillboard_Tick(clPlayCamera *, void *, int);
 extern void ShadowBillboard_TriggerSpinFlash(clPlayCamera *);
 extern void SoundCtrl_SetVolume(KartAudioChannel *snd, float v);
 extern void SpeedBoost_Apply(KartEffectFadeTransit *obj, int id, float v);
-extern void StrPcb_SetForceLevel(void *pcb, int v);
-extern void StrPcb_SetDamperLevel(void *pcb, int v);
-extern void StrPcb_SetVibrationLevel(void *pcb, int v);
-extern void StrPcb_SetPositionOffset(void *pcb, int v);
-extern void StrPcb_StartShake(void *pcb, int a, int b, float f);
-extern void StrPcb_StartPulse(void *pcb, float t, int mode);
+extern void StrPcb_SetForceLevel(struct StrPcb *pcb, int v);
+extern void StrPcb_SetDamperLevel(struct StrPcb *pcb, int v);
+extern void StrPcb_SetVibrationLevel(struct StrPcb *pcb, int v);
+extern void StrPcb_SetPositionOffset(struct StrPcb *pcb, int v);
+extern void StrPcb_StartShake(struct StrPcb *pcb, int a, int b, float f);
+extern void StrPcb_StartPulse(struct StrPcb *pcb, float t, int mode);
 extern void Tachometer_SetCoinCount(int count);
 extern void Tachometer_UpdateDisplaySpeed(float current, float max);
 extern void TitleStats_IncCurrentRaceScore(void *, int, int);
@@ -3265,7 +3265,7 @@ void clCarObject::SetWheelPosition(float speed) { /* 0x8004F1CC size:0x6C KartIt
     if (isPlayer) {
         float s = Saturate_Double(speed, -1.0f, lbl_806D26FC);
         float scaled;
-        void *pcb = StrPcb_GetInstance();
+        StrPcb *pcb = StrPcb_GetInstance();
         scaled = lbl_806D27E4 * s;
         StrPcb_SetPositionOffset(pcb, (int)(scaled * lbl_806D2700));
     }
