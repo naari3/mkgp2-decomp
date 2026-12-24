@@ -2260,3 +2260,5 @@ clCSModelInterface, not clCSModel. clCSSceneAttract.cpp keeps its void * copy.
 2026-12-24 (lane 1): TaModeInitPrivate.h, Scene_80164614Private.h and types/clMrrFace.h use
 clEnemyParam.h for GetEnemyParam / AI_GetItemList / clEnemyParam_FillItemListIds instead of
 void * copies.
+2026-12-24 (lane 1): LObjList.h: LObjList_ApplyForCObj takes struct LObjList * and returns int
+as defined; resultscene_shared.h, PodiumPose.cpp and clFlowChara.cpp include it.

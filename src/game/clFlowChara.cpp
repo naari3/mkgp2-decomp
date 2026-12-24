@@ -3,6 +3,7 @@
  * The original source was one C++ TU; functions use CSE'd pool bases into the
  * .data/.rodata of this TU, so they have to live together. */
 #include "game/clFlow.h"
+#include "game/LObjList.h"
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
@@ -183,7 +184,6 @@ extern "C" {
 
 
 void SpriteHandle_DrawAllLayersThunk2();
-void LObjList_ApplyForCObj(void*); 
 void Object_RenderJObjTree(struct clNormal3D *,int);
 void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,TextManager*,int); void SpriteHandle_DrawOnce(void*,int);
 }
