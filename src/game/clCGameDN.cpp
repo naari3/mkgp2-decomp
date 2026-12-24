@@ -649,8 +649,8 @@ unsigned char IsRaceStarted();
 int MiniGame_GetTargetDistance();
 int NokoNokoChallenge_CalcResultText(void *, int, int);
 
-void KartMovement_ResetOnGoal(void *);
-void KartMovement_ResetOnTimeout(void *);
+void KartMovement_ResetOnGoal(KartDriver *driver);
+void KartMovement_ResetOnTimeout(KartDriver *driver);
 void NokoNokoChallenge_SaveResult(void *, int, unsigned char);
 #include "game/CObjLineBuffer.h"
 int NokoNokoChallenge_TransitionToResult(void *);
