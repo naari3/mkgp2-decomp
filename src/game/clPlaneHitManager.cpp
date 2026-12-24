@@ -219,7 +219,11 @@ unsigned char clPlaneHitManager::Raycast(
      * inline writing through a pointer, with exactly one of the inputs
      * const, 396 but in another order (37 words); the same with the
      * difference computed first into a temporary, 400; a helper filling
-     * the whole segment through a pointer, 384. */
+     * the whole segment through a pointer, 384. 12-24 (lane 2): pointer
+     * locals (`Vec3f *d = &ray.delta`, `Vec3c *e = ray.endpoints`), the
+     * endpoints by Vec3c::Set or member-wise and `ray.delta = *to` first:
+     * 384 each (one read of `from`); assigning `*from` to a Vec3c builds a
+     * temporary, 456. */
     const volatile Vec3f &sampledEnd = *to;
     const volatile Vec3f &sampledStart = *from;
     endZ = to->z;
