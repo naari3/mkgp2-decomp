@@ -117,7 +117,6 @@ clCSSceneCourceAdj::~clCSSceneCourceAdj() {
     SpriteHandle_ResetAll();
 }
 
-static inline float ViewerMul(float a, float b) { return a * b; }
 void clCSSceneCourceAdj::Update() {
     if (InputMgr_GetPlayer(GetInputManager(),0)->GetAccelerator() > 0.7f) {
         if (g_adjCourseRepeat < 0) g_adjCourseRepeat = 0;
@@ -152,7 +151,7 @@ void clCSSceneCourceAdj::Update() {
     float step = 0.0f;
     if (g_adjValueRepeat == 1 || g_adjValueRepeat == 20) { const float *steps = viewerSteps; step = steps[g_adjAxis]; }
     if (g_adjValueRepeat == -1 || g_adjValueRepeat == -20) { const float *steps = viewerSteps; step = -steps[g_adjAxis]; }
-    if (InputMgr_GetPlayer(GetInputManager(),0)->IsHeld(0x2000)) step = ViewerMul(step, 10.0f);
+    if (InputMgr_GetPlayer(GetInputManager(),0)->IsHeld(0x2000)) step *= 10.0f;
     if (0.0f != step) {
         switch (g_adjAxis) {
         case 0: g_adjModelX += step; break;
