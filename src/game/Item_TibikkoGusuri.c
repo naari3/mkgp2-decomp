@@ -17,6 +17,8 @@
 #include "game/DrawEffectSpawn.h"
 
 #include "game/ItemObjectManager.h"
+static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }
+#define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
 
 static void Item_TickGroundFade(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -64,7 +66,6 @@ static void Item_TibikkoGusuri_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
 void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec t;
-    Vec dir;
     Vec pos;
     int i;
     float r;
@@ -78,8 +79,7 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_RUN:
         break;
     }
-    dir = sub->anchor;
-    Vec3_AddNormalizedXZ(self, &sub->vel, &dir);
+    Vec3_AddNormalizedXZ(self, &sub->vel, sub->anchor);
     Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(sub->target));
     Vec3_Add_DestFirst(&self->position, &t, &sub->vel);
     if (sub->timers[0] == 0) {
@@ -110,13 +110,13 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 }
 
 #include "game/ItemAlias.h"
+static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
+#define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 
 void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec wallResult;
     Vec posCopy;
-    Vec localPos;
-    Vec localVel;
     float range;
     float speedCap;
     int collision;
@@ -165,10 +165,7 @@ void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
     case 3:
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
         sub->homing = 0;
-        localVel = self->velocity;
-        localPos = self->position;
-        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                        &localPos, &localVel);
+        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[1] = 5;

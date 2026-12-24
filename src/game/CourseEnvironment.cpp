@@ -409,9 +409,7 @@ extern int g_cupId, g_gameMode, g_longRoundFlag, g_reverseRoundFlag;
 extern int g_courseObjectLap;
 void DistanceSwitchList_Update(SwitchList *);
 #include "sysdolphin/baselib/jobj.h"
-void TaskBucket_DrawGroup(clMapAnimManager *, int);
 void PSMTXCopy(void *, void *);
-unsigned char TaskBucket_UpdateGroup(clMapAnimManager *, int);
 void Occluder_FreeAll();
 #include "game/clGame.h"
 void TransparentDraw_RemoveByOwner(void *);
@@ -424,7 +422,6 @@ const char *GetCollisionBinFilename();
 CourseObject *GetCourseObjectTable();
 void *SceneDrawList_RegisterArchive(clRom *, int);
 int strcmp(const char *, const char *);
-void MapAnim_LoadCupGroup(clMapAnimManager *, const char *, int, clNormal3D *);
 #include "game/Terrain.h"
 struct FaceSourceGroup;
 void clPlaneHitManager_Create(struct FaceSourceGroup *, int);
@@ -507,7 +504,7 @@ void CourseEnvironment::RenderObjects() {
             if (s->references && s->model) {
                 HSD_JObj *joint = Object_GetFirstChildJObj(s->model, s->joint);
                 if (joint) ObjectChain_RenderInZRange((ChainCamera *)this, 0, joint, s->model, -1.0f, -1.0f);
-                TaskBucket_DrawGroup(this->zoneManager, i);
+                this->zoneManager->DrawGroup(i);
             }
         }
     }
@@ -581,7 +578,7 @@ void CourseEnvironment::UpdateAndCullZones() {
             CourseZoneSlot *s = &this->slots[i];
             if (s->references) {
                 if (s->filename) {
-                    if (s->model && !TaskBucket_UpdateGroup(this->zoneManager, i)) clNormal3D_Exec(s->model);
+                    if (s->model && !this->zoneManager->UpdateGroup(i)) clNormal3D_Exec(s->model);
                 } else if (s->joint) {
                     if (s->references == 100) JObj_Hide(this->models[0], s->joint, JOBJ_HIDDEN);
                     else if (s->references < 100) JObj_Show(this->models[0], s->joint, JOBJ_HIDDEN);
@@ -699,7 +696,7 @@ int CourseEnvironment::Load(int course) {
                         slot->references = 0;
                         if (slot->joint) JObj_Hide(this->models[0], slot->joint, JOBJ_HIDDEN);
                     }
-                    MapAnim_LoadCupGroup(this->zoneManager, slot->filename, used, slot->model);
+                    this->zoneManager->LoadCupGroup(slot->filename, used, slot->model);
                     o->slot = used;
                     slotOwner = (CourseEnvironment *)((char *)slotOwner + 0x14);
                     nextSlot = (CourseEnvironment *)((char *)nextSlot + 0x14);

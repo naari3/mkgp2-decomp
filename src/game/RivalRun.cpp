@@ -1583,7 +1583,7 @@ extern "C" {
 extern void CourseObjectManager_Init();
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
-extern struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
+#include "sysdolphin/baselib/lobj.h"
 extern void SoundChannels_ClearAll();
 
 /* --- extern decls: sda21-referenced data --- */

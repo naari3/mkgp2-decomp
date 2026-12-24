@@ -19,6 +19,8 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot
 extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float scale);
 #include "game/ItemAlias.h"
+static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
+#define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 
 
 
@@ -130,8 +132,6 @@ static void Item_Pooka_TickFallFade(ItemObject *self, ItemWorkCommon *sub, Vec *
 void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec g;
-    Vec apPos;
-    Vec apVel;
     int hit;
 
     switch (self->step) {
@@ -244,9 +244,7 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             return;
         case 3:
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
-            apVel = self->velocity;
-            apPos = self->position;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), &apPos, &apVel);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             sub->timers[1] = 5;

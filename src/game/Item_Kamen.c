@@ -200,6 +200,8 @@ extern struct ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
 #include "game/ItemAlias.h"
+static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
+#define Mtx44_Translate Mtx44_Translate_ByValue
 extern double sin(double);
 
 void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
@@ -342,7 +344,6 @@ void Item_Tick_Kamen(ItemObject *self)
 {
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     Mtx44 m;
-    Vec tp;
     Vec *cam;
     float pitch;
     float yaw;
@@ -450,8 +451,7 @@ void Item_Tick_Kamen(ItemObject *self)
     Matrix4_PreMultiplyRotZ(self->rotation.z, m.m, m.m);
     Matrix4_PreMultiplyRotX(pitch, m.m, m.m);
     Matrix4_PreMultiplyRotY(yaw, m.m, m.m);
-    tp = self->position;
-    Mtx44_Translate(m.m, m.m, &tp);
+    Mtx44_Translate(m.m, m.m, self->position);
     DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m.m);
     ItemObject_TickTimer(&sub->timers[0]);
     ItemObject_TickTimer(&sub->timers[1]);

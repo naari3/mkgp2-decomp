@@ -176,6 +176,8 @@ static inline void DrawEffect_ItemHitOriented_Spawn_ByValue(Vec pos, Vec vel, in
 #endif
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *kart);
 #include "game/ItemAlias.h"
+static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
+#define Mtx44_Translate Mtx44_Translate_ByValue
 extern int ItemCollision_Check(ItemObject *self);
 #ifdef __MWERKS__
 extern void Item_ComputeYawRelativeApproach(float *vel, struct KartDriver *target, Vec pos, Vec curVel);
@@ -421,7 +423,6 @@ void TaruItem_Dispatch_25(ItemObject *item)
 {
     ItemWorkCommon *state = (ItemWorkCommon *)item->work;
     float matrix[4][4];
-    Vec translation;
     switch (item->state) {
     case ITEM_STATE_SPAWN:
         SpriteSlot_InitNonLoop(&item->sprite, 0x3b);
@@ -467,8 +468,7 @@ void TaruItem_Dispatch_25(ItemObject *item)
         Matrix4_PreMultiplyRotX(item->rotation.x, matrix, matrix);
         Matrix4_PreMultiplyRotZ(item->rotation.z, matrix, matrix);
         Matrix4_PreMultiplyRotY(item->rotation.y, matrix, matrix);
-        translation = item->position;
-        Mtx44_Translate(matrix, matrix, &translation);
+        Mtx44_Translate(matrix, matrix, item->position);
         DbgScene_CopyMatrix3x4Transpose(item->sprite.matrix, matrix);
     }
     if (state->timers[0]) state->timers[0]--;

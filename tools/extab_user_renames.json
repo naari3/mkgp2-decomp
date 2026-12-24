@@ -390,6 +390,7 @@
     "@91": "lbl_802EDB5C"
   },
   "src/game/clEnemyRunInterface.cpp": {
+    "CalcPenetration__16clObjCollCheckerFP15CollisionObjectP15CollisionObject": "CollisionTest_CalcPenetration",
     "#preserve_comment": "1",
     "__dt__5Vec3cFv": "Vec3c_Dtor",
     "__nw__FUl": "Alloc",
@@ -414,8 +415,6 @@
     "@900017": "@eti_80028B08",
     "@900018": "@etb_80016C44",
     "@900019": "@eti_80028B14",
-    "@1456": "lbl_803BDEA8",
-    "@1457": "lbl_803BDEB4",
     "@900022": "@etb_80016C54",
     "@900023": "@eti_80028B2C",
     "@900024": "@etb_80016C5C",
@@ -442,11 +441,13 @@
     "@900045": "@eti_80028BB0",
     "@900046": "@etb_80016E6C",
     "@900047": "@eti_80028BC8",
-    "@1301": "lbl_804E4BE0",
-    "@1300": "lbl_803BDE48",
-    "@1302": "lbl_803BDE58",
-    "@1454": "lbl_803BDE6C",
-    "@1455": "lbl_803BDE94"
+    "@1526": "lbl_803BDEA8",
+    "@1527": "lbl_803BDEB4",
+    "@1371": "lbl_804E4BE0",
+    "@1370": "lbl_803BDE48",
+    "@1372": "lbl_803BDE58",
+    "@1524": "lbl_803BDE6C",
+    "@1525": "lbl_803BDE94"
   },
   "src/game/clEnemyThink.cpp": {
     "#preserve_comment": "1",
@@ -1461,6 +1462,7 @@
     "@2505": "@eti_800274DC"
   },
   "src/game/car.cpp": {
+    "CalcPenetration__16clObjCollCheckerFP15CollisionObjectP15CollisionObject": "CollisionTest_CalcPenetration",
     "RotateByYaw__12clPlayCameraFf": "Camera_RotateByYaw",
     "__dt__7CmuQuatFv": "Quat_Dtor",
     "@4827": "length_error_bases",
@@ -1753,22 +1755,22 @@
     "extabindex_EggItem_Tick_HeldAndHoming_3B3C": "@eti_80023DEC",
     "extab_EggItem_Dispatch_3B3C": "@etb_8000B5EC",
     "extabindex_EggItem_Dispatch_3B3C": "@eti_80023DF8",
-    "@76": "@etb_8000B5DC",
-    "@77": "@eti_80023DE0",
-    "@185": "@etb_8000B5E4",
-    "@186": "@eti_80023DEC",
-    "@230": "@etb_8000B5EC",
-    "@231": "@eti_80023DF8"
+    "@82": "@etb_8000B5DC",
+    "@83": "@eti_80023DE0",
+    "@197": "@etb_8000B5E4",
+    "@198": "@eti_80023DEC",
+    "@243": "@etb_8000B5EC",
+    "@244": "@eti_80023DF8"
   },
   "src/game/GabyouTriple.c": {
-    "@224": "@etb_8000B6A4",
-    "@225": "@eti_80023F0C",
-    "@295": "@etb_8000B6AC",
-    "@296": "@eti_80023F18",
-    "@338": "@etb_8000B6B4",
-    "@339": "@eti_80023F24",
-    "@394": "@etb_8000B6BC",
-    "@395": "@eti_80023F30"
+    "@247": "@etb_8000B6A4",
+    "@248": "@eti_80023F0C",
+    "@318": "@etb_8000B6AC",
+    "@319": "@eti_80023F18",
+    "@362": "@etb_8000B6B4",
+    "@363": "@eti_80023F24",
+    "@418": "@etb_8000B6BC",
+    "@419": "@eti_80023F30"
   },
   "src/game/TaruItem.c": {
     "extab_TaruItem_OnGroundDriftTick_25": "@etb_8000B5C4",
@@ -1779,10 +1781,10 @@
     "extabindex_TaruItem_Tick_HeldAndHoming_25": "@eti_80023DC8",
     "@84": "@etb_8000B5C4",
     "@85": "@eti_80023DBC",
-    "@225": "@etb_8000B5CC",
-    "@226": "@eti_80023DC8",
-    "@275": "@etb_8000B5D4",
-    "@276": "@eti_80023DD4"
+    "@228": "@etb_8000B5CC",
+    "@229": "@eti_80023DC8",
+    "@281": "@etb_8000B5D4",
+    "@282": "@eti_80023DD4"
   },
   "src/game/ItemObject_OnchiSpeaker.c": {
     "extab_OnchiSpeaker_State2_Active": "@etb_8000B624",
@@ -1894,12 +1896,12 @@
     "extabindex_MukadeItem_Tick_HeldAndHoming_3839": "@eti_80023E04",
     "extabindex_MukadeItem_TickHeldOrSnake_3839": "@eti_80023E10",
     "extabindex_MukadeItem_Dispatch_3839": "@eti_80023E1C",
-    "@90": "@etb_8000B5F4",
-    "@91": "@eti_80023E04",
-    "@147": "@etb_8000B5FC",
-    "@148": "@eti_80023E10",
-    "@259": "@etb_8000B604",
-    "@260": "@eti_80023E1C"
+    "@93": "@etb_8000B5F4",
+    "@94": "@eti_80023E04",
+    "@153": "@etb_8000B5FC",
+    "@154": "@eti_80023E10",
+    "@265": "@etb_8000B604",
+    "@266": "@eti_80023E1C"
   },
   "src/game/clFlowRound.cpp": {
     "#preserve_comment": "1",
@@ -3047,6 +3049,9 @@
     "@424": "ClassSelTask_data_804EC344"
   },
   "src/game/clObjCollChecker.cpp": {
+    "CalcPenetration__16clObjCollCheckerFP15CollisionObjectP15CollisionObject": "CollisionTest_CalcPenetration",
+    "SphereBox__16clObjCollCheckerFP15CollisionObjectP15CollisionObject": "Col_SphereBox",
+    "TestPair__16clObjCollCheckerFP15CollisionObjectP15CollisionObject": "CollisionTest_TestPair",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__Q23std64vector<P15CollisionObject,Q23std29allocator<P15CollisionObject>>Fv": "__dt__6PtrVecFv",
     "__ct__Q23std64vector<P15CollisionObject,Q23std29allocator<P15CollisionObject>>Fv": "__ct__6PtrVecFv",
@@ -4721,6 +4726,8 @@
     "@5944": "@eti_80025910"
   },
   "src/game/clDNBress.cpp": {
+    "LoadGroup__16clMapAnimManagerFPCciP10clNormal3DPC10TrackGroup": "MapAnim_LoadGroup",
+    "SeekMapAnims__16clMapAnimManagerFii": "TaskBucket_SeekMapAnims",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -4974,7 +4981,7 @@
   "src/game/clDNStartDino.cpp": {
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
-    "Load__16clMapAnimManagerFPCciP10clNormal3DPCv": "MapAnim_LoadGroup",
+    "LoadGroup__16clMapAnimManagerFPCciP10clNormal3DPC10TrackGroup": "MapAnim_LoadGroup",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "@812": "@etb_8001BD48",
     "@813": "@eti_8002A7DC",
@@ -5384,6 +5391,7 @@
     "@59": "global:sdata_806CF750_data_80491070"
   },
   "src/game/clFlowCourse.cpp": {
+    "SetCourse__12clFlowCourseFi": "CourseSel_SetCourse",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
     "__ct__6SpriteFiiffffff": "Sprite_CreateWithParams",
     "__dt__6SpriteFv": "Sprite_Destroy",
@@ -6557,6 +6565,12 @@
     "@350": "@eti_80026FD8"
   },
   "src/game/MapAnim.cpp": {
+    "LoadCupGroup__16clMapAnimManagerFPCciP10clNormal3D": "MapAnim_LoadCupGroup",
+    "LoadGroup__16clMapAnimManagerFPCciP10clNormal3DPC10TrackGroup": "MapAnim_LoadGroup",
+    "AddInstances__16clMapAnimManagerFPC12ChildBindingiP10clNormal3D": "MapAnim_AddInstances",
+    "UpdateGroup__16clMapAnimManagerFi": "TaskBucket_UpdateGroup",
+    "DrawGroup__16clMapAnimManagerFi": "TaskBucket_DrawGroup",
+    "SeekMapAnims__16clMapAnimManagerFii": "TaskBucket_SeekMapAnims",
     "__nwa__FUl": "AllocArray",
     "__dt__Q23std60vector<P13clMapAnimBase,Q23std27allocator<P13clMapAnimBase>>Fv": "TaskBucket_Dtor",
     "__ct__Q23std60vector<P13clMapAnimBase,Q23std27allocator<P13clMapAnimBase>>Fv": "TaskBucket_Init",
@@ -7469,6 +7483,8 @@
     "@378": "@eti_80029ABC"
   },
   "src/game/clPlaneHitManager.cpp": {
+    "Raycast__17clPlaneHitManagerFPC3VecPC3VecP3VecP3Vec": "SpecialFaceMesh_Raycast",
+    "RaycastSegment__17SpecialFaceNativeFPC13FaceRayBoundsPC14FaceRaySegmentP3VecP3Vec": "SpecialFace_RaycastSegment",
     "ms_instance__32teSingleton<17clPlaneHitManager>": "g_specialFaceMesh",
     "__dt__5Vec3cFv": "Vec3c_Dtor",
     "__ct__Q23std34_RefCountedPtr<c,Q23std9_Array<c>>FPc": "SharedPtr_Init",
@@ -10852,6 +10868,9 @@
     "@349": "@eti_8001FCF4"
   },
   "src/game/CourseEnvironment.cpp": {
+    "DrawGroup__16clMapAnimManagerFi": "TaskBucket_DrawGroup",
+    "UpdateGroup__16clMapAnimManagerFi": "TaskBucket_UpdateGroup",
+    "LoadCupGroup__16clMapAnimManagerFPCciP10clNormal3D": "MapAnim_LoadCupGroup",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -12280,10 +12299,10 @@
   "src/game/Item_Kamen.c": {
     "@135": "@etb_8000BA9C",
     "@136": "@eti_80024500",
-    "@171": "@etb_8000BAA4",
-    "@172": "@eti_8002450C",
-    "@241": "@etb_8000BAAC",
-    "@242": "@eti_80024518",
+    "@174": "@etb_8000BAA4",
+    "@175": "@eti_8002450C",
+    "@247": "@etb_8000BAAC",
+    "@248": "@eti_80024518",
     "@68": "sTargetOffset"
   },
   "src/sysdolphin/baselib/displayfunc.c": {
@@ -12520,16 +12539,19 @@
     "@146": "@eti_80026240"
   },
   "src/game/DisplayContext.c": {
+    "__dt__14DisplayContextFv": "DisplayContext_Dtor",
+    "__ct__14DisplayContextFv": "DisplayContext_Init",
+    "__dl__FPv": "MemoryManager_TimedFree",
     "@44": "@etb_800156C4",
     "@45": "@eti_80028298",
     "@62": "@etb_800156CC",
     "@63": "@eti_800282A4",
     "@71": "@etb_800156D4",
     "@72": "@eti_800282B0",
-    "@87": "@etb_800156DC",
-    "@88": "@eti_800282BC",
-    "@100": "@etb_800156E4",
-    "@101": "@eti_800282C8"
+    "@85": "@etb_800156DC",
+    "@86": "@eti_800282BC",
+    "@98": "@etb_800156E4",
+    "@99": "@eti_800282C8"
   },
   "src/game/clFlowTitle_PollEntry.cpp": {
     "@35": "@etb_80012BFC",
@@ -12780,36 +12802,36 @@
     "@363": "@eti_80023D50"
   },
   "src/game/Item_BossGaraga.c": {
-    "@118": "@etb_8000B8A4",
-    "@119": "@eti_8002420C",
-    "@152": "@etb_8000B8AC",
-    "@153": "@eti_80024218",
-    "@208": "@etb_8000B8B4",
-    "@209": "@eti_80024224",
-    "@245": "@etb_8000B8BC",
-    "@246": "@eti_80024230"
+    "@124": "@etb_8000B8A4",
+    "@125": "@eti_8002420C",
+    "@158": "@etb_8000B8AC",
+    "@159": "@eti_80024218",
+    "@220": "@etb_8000B8B4",
+    "@221": "@eti_80024224",
+    "@257": "@etb_8000B8BC",
+    "@258": "@eti_80024230"
   },
   "src/game/Item_GunyaGummi.c": {
-    "@55": "@etb_8000B9F4",
-    "@56": "@eti_80024404",
-    "@89": "@etb_8000B9FC",
-    "@90": "@eti_80024410",
-    "@140": "@etb_8000BA04",
-    "@141": "@eti_8002441C",
-    "@181": "@etb_8000BA0C",
-    "@182": "@eti_80024428",
-    "@207": "@etb_8000BA14",
-    "@208": "@eti_80024434",
-    "@243": "@etb_8000BA1C",
-    "@244": "@eti_80024440"
+    "@61": "@etb_8000B9F4",
+    "@62": "@eti_80024404",
+    "@101": "@etb_8000B9FC",
+    "@102": "@eti_80024410",
+    "@152": "@etb_8000BA04",
+    "@153": "@eti_8002441C",
+    "@193": "@etb_8000BA0C",
+    "@194": "@eti_80024428",
+    "@219": "@etb_8000BA14",
+    "@220": "@eti_80024434",
+    "@255": "@etb_8000BA1C",
+    "@256": "@eti_80024440"
   },
   "src/game/Item_HigeMissile.c": {
-    "@97": "@etb_8000B994",
-    "@98": "@eti_80024374",
-    "@123": "@etb_8000B99C",
-    "@124": "@eti_80024380",
-    "@216": "@etb_8000B9A4",
-    "@217": "@eti_8002438C"
+    "@106": "@etb_8000B994",
+    "@107": "@eti_80024374",
+    "@132": "@etb_8000B99C",
+    "@133": "@eti_80024380",
+    "@225": "@etb_8000B9A4",
+    "@226": "@eti_8002438C"
   },
   "src/game/Item_PumpShot.c": {
     "@127": "@etb_8000B9AC",
@@ -12824,18 +12846,18 @@
     "@338": "@eti_800243C8"
   },
   "src/game/Item_TibikkoGusuri.c": {
-    "@63": "@etb_8000BABC",
-    "@64": "@eti_80024530",
-    "@103": "@etb_8000BAC4",
-    "@104": "@eti_8002453C",
-    "@181": "@etb_8000BACC",
-    "@182": "@eti_80024548"
+    "@69": "@etb_8000BABC",
+    "@70": "@eti_80024530",
+    "@118": "@etb_8000BAC4",
+    "@119": "@eti_8002453C",
+    "@196": "@etb_8000BACC",
+    "@197": "@eti_80024548"
   },
   "src/game/Item_Tick_Killer2Shot.c": {
-    "@72": "@etb_8000B8C4",
-    "@73": "@eti_8002423C",
-    "@140": "@etb_8000B8CC",
-    "@141": "@eti_80024248"
+    "@81": "@etb_8000B8C4",
+    "@82": "@eti_8002423C",
+    "@149": "@etb_8000B8CC",
+    "@150": "@eti_80024248"
   },
   "src/game/Item_Tick_Triple.c": {
     "@43": "@etb_8000B97C",

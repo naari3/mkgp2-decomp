@@ -105,14 +105,5 @@ struct clMapAnimHSD : clMapAnimBase {
 typedef std::vector<clMapAnimBase *> TaskBucket;
 #define CLMAPANIMMANAGER_BUCKETS TaskBucket
 #include "game/types/clMapAnimManager.h"
-struct TrackGroup {
-    const char *name;
-    const TrackBinding *tracks;
-    const ChildBinding *children;
-    const char *const *animated;
-};
-extern "C" {
-void MapAnim_AddInstances(clMapAnimManager *, const ChildBinding *, int, struct clNormal3D *);
-int MapAnim_LoadGroup(clMapAnimManager *, const char *, int, struct clNormal3D *, const TrackGroup *);
-}
+#include "game/types/TrackGroup.h"
 #endif

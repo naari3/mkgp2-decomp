@@ -12,6 +12,8 @@
 #include "game/ItemTracker.h"
 
 #include "game/ItemAlias.h"
+static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
+#define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 
 
 
@@ -56,8 +58,6 @@ static void Item_BikuuriBall_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
 
 void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 {
-    Vec localPos;
-    Vec localVel;
     int landed;
     int collision;
 
@@ -146,10 +146,7 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
         case 3:
             RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
             sub->homing = 0;
-            localVel = self->velocity;
-            localPos = self->position;
-            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                            &localPos, &localVel);
+            Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
             ItemTracker_SetTrackPhase(self, 0);
             sub->timers[1] = 5;
             break;

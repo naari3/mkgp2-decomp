@@ -18,6 +18,8 @@
 typedef float Mtx44[4][4];
 
 #include "game/DrawEffectSpawn.h"
+static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
+#define Mtx44_Translate Mtx44_Translate_ByValue
 extern void Effect_SeC2_PositionalUpdate(struct DrawEffect *);
 extern void Effect_BindRes5Aor5B_AnimSpeed(DrawEffect *e, Mtx44 m, float speed);
 
@@ -87,7 +89,6 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
     Vec t4;
     Vec b;
     Vec a;
-    Vec p;
     float w;
 
     switch (self->step) {
@@ -199,8 +200,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
             Matrix4_PreMultiplyRotZ(self->rotation.z, m, m);
             Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
             Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
-            p = self->position;
-            Mtx44_Translate(m, m, &p);
+            Mtx44_Translate(m, m, self->position);
             if (self->sprite.animated != 0) {
                 Effect_BindRes5Aor5B_AnimSpeed(sub->fx, m, sub->u18.animSpeed);
             } else {
@@ -299,6 +299,8 @@ void Item_BossGaraga_StickAndFade(ItemObject *self, ItemWorkCommon *sub)
 }
 
 #include "game/ItemAlias.h"
+static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
+#define Item_BounceOffWall Item_BounceOffWall_ByValue
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif
@@ -316,7 +318,6 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
     Vec apPos;
     Vec apVel;
     Vec se;
-    Vec wall;
     float range;
     float speedCap;
 
@@ -456,8 +457,7 @@ void Item_BossGaraga_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
             return;
         }
         if (Item_CheckWallCollision(self, &n, 0)) {
-            wall = n;
-            Item_BounceOffWall(0.1f, 1.0f, self, &wall, 0xCB, 2);
+            Item_BounceOffWall(0.1f, 1.0f, self, n, 0xCB, 2);
             self->rotation.y = Vec3_ToYaw(&self->velocity);
             ItemTracker_ReleaseLock(self);
             self->hitState = 0;

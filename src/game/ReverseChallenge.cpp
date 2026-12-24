@@ -193,7 +193,7 @@ extern "C" {
 #include "game/types/size_t.h"
 #include "game/clGameMain.h"
 #include "game/PreloadEffectResources.h"
-extern HSD_LObj *HSD_LObjLoadDesc(void *desc);
+#include "sysdolphin/baselib/lobj.h"
 extern void SoundChannels_ClearAll();
 #include "game/clItemBoxManager.h"
 extern void Vec3_Normalize(void *src, void *dst);

@@ -69,7 +69,7 @@ struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 void SoundChannels_ClearAll(void);
 #include "game/DrawEffectPoolFns.h"
 #include "game/clGameMain.h"
-HSD_LObj *HSD_LObjLoadDesc(void *desc);
+#include "sysdolphin/baselib/lobj.h"
 #include "game/clItemBoxManager.h"
 #include "game/car.h"
 void KartMovement_EquipItem(struct KartDriver *obj, int item);

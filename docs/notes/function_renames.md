@@ -1628,6 +1628,19 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## Wall normals passed by value (12-24 19:05Z, fable thread)
+
+No renames. MukadeItem.c (the port has a patch for it) lost the local
+`Vec normal` in the wall bounce of its thrown state: the call is now
+`Item_BounceOffWall(0.2f, 2.0f, item, wall, 0x86, 2)` through the
+file-local `Item_BounceOffWall_ByValue` inline added after the includes.
+Item_HigeMissile.c (patched by the port) lost `Vec localPos; Vec localVel;`
+in the same way: `Item_ComputeYawRelativeApproach(&self->velocity,
+ItemTracker_GetTargetKart(self), self->position, self->velocity)`.
+The same edit in Item_PrincessBird.c, Item_UsaMimi.c,
+Item_ItemFuuinMisile.c, Item_PetitMonster.c and Item_BossGaraga.c, and in
+GabyouTriple.c `Mtx44_Translate` takes `self->position` by value.
+
 ## Local arrays and literals where the PC port has patches (12-24 18:45Z, fable thread)
 
 No function or symbol was renamed; these are source shapes in files that
@@ -2754,3 +2767,13 @@ callers stay void *.
 2026-12-24 (lane 2): ItemUseStats.c is joined into the end of KartItem.cpp (its .data starts four-byte aligned right behind KartItem.cpp's, so it was the same file; the DATA_ALIGN4_TUS entry in configure.py is gone). The functions are ItemUseStats methods, linked under their C names (json, KartItem.cpp section): Decrement, Increment, GetEquippedItemId, GetUsedItemId, GetCountBanana, GetCountCat7_9, GetCountShell, GetCountCat5_6_8, RegisterUse -> ItemUseStats_*; DecrementForItem -> ItemCategoryBudget_Decrement. The inline helpers ItemUseStats_DecrementCategory / _IncrementCategory are the inline members DecrementCategory / IncrementCategory. GetItemDataEntry_Bounded stays extern "C". Method names are guesses.
 
 2026-12-24 (lane 2): Scene3D.c: the 13 C functions after clCamera::Render are clCamera members, linked under their C names (json, Scene3D.c section): GetViewMatrix_Cached, GetProjMatrix_Cached, GetEyePosition, GetInterest, LinePath_Step, SetWorldMatrix, LoadIntoGX, ApplyViewport, UnprojectPoint, ProjectPoint, UpdatePerspParam -> CObj_*; SetupProjection -> Scene3D_SetupProjection; GetCameraPos -> Scene3D_GetCameraPos. The method names are guesses from the C names. clCamera_DebugDraw stays extern "C".
+2026-12-24 (lane 1): DisplayContext.c defines DisplayContext::DisplayContext() and ~DisplayContext() (symbols stay DisplayContext_Init / DisplayContext_Dtor through tools/extab_user_renames.json); the unit is compiled as C++ with its C functions (TextRenderer_DrawEntry, DisplayContext_Flush, DrawText) in `extern "C"`, and configure.py adds `extab_padding=b""` to its Object so the rename step runs. No mkgp2-pc patch names this file.
+
+
+2026-12-24 (lane 2): clObjCollChecker.cpp: the three box/sphere tests that take the checker are members, linked under their C names (json): CollisionTest_CalcPenetration -> CalcPenetration__16clObjCollCheckerFP15CollisionObjectP15CollisionObject (also keyed in car.cpp and clEnemyRunInterface.cpp, which call `g_objCollChecker->CalcPenetration(...)`), Col_SphereBox -> SphereBox__..., CollisionTest_TestPair -> TestPair__... CollisionMgr_Render stays a C function: callers declare it with a `void *` argument the definition lacks.
+
+2026-12-24 (lane 2): clPlaneHitManager.cpp: SpecialFaceMesh_Raycast -> Raycast__17clPlaneHitManagerFPC3VecPC3VecP3VecP3Vec and SpecialFace_RaycastSegment -> RaycastSegment__17SpecialFaceNativeFPC13FaceRayBoundsPC14FaceRaySegmentP3VecP3Vec are members under their C names (json). SpecialFaceMesh_RaycastThunk, the C wrapper the other units call, calls the member; it, SpecialFaceMesh_AddFace and clPlaneHitManager_Create stay C.
+
+2026-12-24 (lane 2): MapAnim.cpp: the clMapAnimManager functions are members under their C names (json, keyed also in clDNStartDino, clDNBress and CourseEnvironment): MapAnim_LoadCupGroup -> LoadCupGroup__16clMapAnimManagerFPCciP10clNormal3D, MapAnim_LoadGroup -> LoadGroup__16clMapAnimManagerFPCciP10clNormal3DPC10TrackGroup (replaces clDNStartDino's `Load__...PCv` view), MapAnim_AddInstances -> AddInstances__16clMapAnimManagerFPC12ChildBindingiP10clNormal3D, TaskBucket_UpdateGroup -> UpdateGroup__16clMapAnimManagerFi (returns unsigned char, as CourseEnvironment tested it), TaskBucket_DrawGroup -> DrawGroup__16clMapAnimManagerFi, TaskBucket_SeekMapAnims -> SeekMapAnims__16clMapAnimManagerFii. types/DinoMotionFile.h is types/TrackGroup.h (same four fields; the field names are MapAnim's).
+
+2026-12-24 (lane 2): clFlowCourse.cpp: CourseSel_SetCourse -> SetCourse__12clFlowCourseFi (json), the member clFlowCourse::SetCourse(int); nothing calls it. Its course_sel namespace keeps only the CupNames view of g_cupMapIds and the GetCourseShortIdByCupAndMirror declaration it reads.

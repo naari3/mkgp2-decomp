@@ -22,6 +22,8 @@
  * under -sym on it and the vector's destructor follow the unit's own
  * functions, ahead of <vector>'s insert and reserve. */
 #include "game/types/Vec3c.h"
+struct FaceRayBounds;
+struct FaceRaySegment;
 struct SpecialFaceNative {
     SpecialFaceSource source;
     Vec3c normal;
@@ -29,6 +31,7 @@ struct SpecialFaceNative {
     Vec3c edges[4];
     float minX, maxX, minZ, maxZ;
     SpecialFaceNative(const SpecialFaceSource *);
+    unsigned char RaycastSegment(const FaceRayBounds *, const FaceRaySegment *, Vec3f *, Vec3f *);
 };
 extern "C" void SpecialFace_BuildPlaneAndEdges(SpecialFaceNative *, const SpecialFaceSource *);
 #include <vector>
@@ -46,12 +49,6 @@ struct FaceRaySegment {
     ~FaceRaySegment();
 };
 struct FaceRayBounds { float minZ, maxZ, minX, maxX; };
-extern "C" {
-unsigned char SpecialFace_RaycastSegment(SpecialFaceNative *, const FaceRayBounds *,
-                                       const FaceRaySegment *, Vec3f *, Vec3f *);
-unsigned char SpecialFaceMesh_Raycast(clPlaneHitManager *, const Vec3f *,
-                                    const Vec3f *, Vec3f *, Vec3f *);
-}
 
 
 extern "C" void clPlaneHitManager_Create(FaceSourceGroup *src, int extra) {
@@ -65,9 +62,11 @@ extern "C" unsigned char SpecialFaceMesh_AddFace(clPlaneHitManager *self, const 
     return 1;
 }
 
+/* The C entry to Raycast for units that cannot see the class (its vector
+ * needs the MSL C++ headers): CarBodyDamage.cpp and Terrain.c. */
 extern "C" unsigned char SpecialFaceMesh_RaycastThunk(clPlaneHitManager *self,
         const Vec3f *from, const Vec3f *to, Vec3f *out, Vec3f *normal) {
-    return SpecialFaceMesh_Raycast(self, from, to, out, normal);
+    return self->Raycast(from, to, out, normal);
 }
 
 FaceRaySegment::~FaceRaySegment() {}
@@ -102,39 +101,39 @@ static inline void CrossRayEdge(Vec3c &cross, const Vec3c &edge,
     cross.z = z;
 }
 
-extern "C" unsigned char SpecialFace_RaycastSegment(SpecialFaceNative *self,
+unsigned char SpecialFaceNative::RaycastSegment(
         const FaceRayBounds *bounds, const FaceRaySegment *ray, Vec3f *out, Vec3f *normal) {
-    if (bounds->minZ > self->maxZ) return 0;
-    if (bounds->maxZ < self->minZ) return 0;
-    if (bounds->maxX < self->minX) return 0;
-    if (bounds->minX > self->maxX) return 0;
-    float normalX = self->normal.x, normalY = self->normal.y, normalZ = self->normal.z;
+    if (bounds->minZ > this->maxZ) return 0;
+    if (bounds->maxZ < this->minZ) return 0;
+    if (bounds->maxX < this->minX) return 0;
+    if (bounds->minX > this->maxX) return 0;
+    float normalX = this->normal.x, normalY = this->normal.y, normalZ = this->normal.z;
     if (normalX * ray->delta.x + normalY * ray->delta.y + normalZ * ray->delta.z > 0.0f) return 0;
     float startY = ray->endpoints[0].y, startZ = ray->endpoints[0].z;
     Vec3c a;
     a.x = ray->endpoints[0].x;
     a.y = startY;
     a.z = startZ;
-    a.x -= self->source.vertices[0].x;
-    a.y -= self->source.vertices[0].y;
-    a.z -= self->source.vertices[0].z;
+    a.x -= this->source.vertices[0].x;
+    a.y -= this->source.vertices[0].y;
+    a.z -= this->source.vertices[0].z;
     float endY = ray->endpoints[1].y, endZ = ray->endpoints[1].z;
     Vec3c b;
     b.x = ray->endpoints[1].x;
     b.y = endY;
     b.z = endZ;
 
-    b.x -= self->source.vertices[0].x;
-    b.y -= self->source.vertices[0].y;
-    b.z -= self->source.vertices[0].z;
+    b.x -= this->source.vertices[0].x;
+    b.y -= this->source.vertices[0].y;
+    b.z -= this->source.vertices[0].z;
     float ax = a.x * normalX, ay = a.y * normalY, az = a.z * normalZ;
     float bx = b.x * normalX, by = b.y * normalY, bz = b.z * normalZ;
     float da = az + (ax + ay), db = bz + (bx + by);
     if (da > 0.0f && db > 0.0f) return 0;
     if (da < 0.0f && db < 0.0f) return 0;
     const Vec3f *vertex;
-    int count = self->source.count;
-    vertex = self->source.vertices + count;
+    int count = this->source.count;
+    vertex = this->source.vertices + count;
     while (--vertex, count-- > 0) {
         float originY, originZ, dirX, dirZ, dirY;
         dirZ = ray->delta.z;
@@ -158,7 +157,7 @@ extern "C" unsigned char SpecialFace_RaycastSegment(SpecialFaceNative *self,
 
     float ny, nx, nz;
     float dy, dx, dz;
-    const Vec3c &planeNormal = self->normal;
+    const Vec3c &planeNormal = this->normal;
     const Vec3f &direction = ray->delta;
     nx = planeNormal.x;
     ny = planeNormal.y;
@@ -178,7 +177,7 @@ extern "C" unsigned char SpecialFace_RaycastSegment(SpecialFaceNative *self,
     float planeX = nx * origin.x;
     float planeY = ny * origin.y;
     float planeZ = nz * origin.z;
-    reciprocal *= -(planeZ + (planeX + planeY) - self->distance);
+    reciprocal *= -(planeZ + (planeX + planeY) - this->distance);
     Vec3c offset;
     offsetY = ray->delta.y;
     offsetX = ray->delta.x;
@@ -199,13 +198,13 @@ extern "C" unsigned char SpecialFace_RaycastSegment(SpecialFaceNative *self,
     out->x += offset.x;
     out->y += offset.y;
     out->z += offset.z;
-    normal->x = -self->normal.x;
-    normal->y = -self->normal.y;
-    normal->z = -self->normal.z;
+    normal->x = -this->normal.x;
+    normal->y = -this->normal.y;
+    normal->z = -this->normal.z;
     return 1;
 }
 
-extern "C" unsigned char SpecialFaceMesh_Raycast(clPlaneHitManager *self,
+unsigned char clPlaneHitManager::Raycast(
         const Vec3f *from, const Vec3f *to, Vec3f *out, Vec3f *normal) {
     FaceRaySegment ray;
     float endY, endX, startZ, startY, startX, endZ;
@@ -271,10 +270,10 @@ extern "C" unsigned char SpecialFaceMesh_Raycast(clPlaneHitManager *self,
     bounds.maxZ = maxZ;
     bounds.minX = minX;
     bounds.maxX = maxX;
-    SpecialFaceNative **p = self->faces.begin();
-    int count = self->faces.size();
+    SpecialFaceNative **p = this->faces.begin();
+    int count = this->faces.size();
     while (count-- > 0) {
-        if (*p && SpecialFace_RaycastSegment(*p, &bounds, &ray, out, normal) == 1) return 1;
+        if (*p && (*p)->RaycastSegment(&bounds, &ray, out, normal) == 1) return 1;
         ++p;
     }
     return 0;

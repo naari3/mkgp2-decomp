@@ -2,13 +2,14 @@
 #define GAME_TYPES_CLMAPANIMMANAGER_H
 
 struct clNormal3D;
+struct TrackGroup;
+struct ChildBinding;
 
 /* The map animation manager of imamura/MapAnim.cpp ("[ clMapAnimManager ]"):
  * 32 buckets of map animations, each a std::vector<clMapAnimBase *>
  * (0x180 bytes). MapAnim.cpp defines CLMAPANIMMANAGER_BUCKETS as that
- * vector; the other units only hold the object. The constructor,
- * destructor and Load are clMapAnimManager_Ctor/_Dtor and
- * MapAnim_LoadGroup. */
+ * vector; the other units only hold the object. The functions keep
+ * their C names (clMapAnimManager_Ctor/_Dtor, MapAnim_*, TaskBucket_*). */
 struct clMapAnimManager {
 #ifdef CLMAPANIMMANAGER_BUCKETS
     CLMAPANIMMANAGER_BUCKETS buckets[32];
@@ -17,8 +18,13 @@ struct clMapAnimManager {
 #endif
     clMapAnimManager();
     ~clMapAnimManager();
-    void Load(const char *name, int flags, clNormal3D *model, const void *desc);
+    int LoadCupGroup(const char *name, int group, clNormal3D *model);
+    int LoadGroup(const char *name, int group, clNormal3D *model, const TrackGroup *groups);
+    void AddInstances(const ChildBinding *binding, int group, clNormal3D *model);
     void Update();
+    unsigned char UpdateGroup(int group);
+    void DrawGroup(int group);
+    void SeekMapAnims(int group, int value);
 };
 
 #endif /* GAME_TYPES_CLMAPANIMMANAGER_H */

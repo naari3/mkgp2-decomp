@@ -65,7 +65,7 @@ extern float g_raceTimeRemaining;
 void SoundChannels_ClearAll(void);
 #include "game/DrawEffectPoolFns.h"
 #include "game/clGameMain.h"
-struct HSD_LObj *HSD_LObjLoadDesc(void *desc);
+#include "sysdolphin/baselib/lobj.h"
 #include "game/clGame.h"
 #include "game/RaceContext.h"
 #include "game/clItemBoxManager.h"

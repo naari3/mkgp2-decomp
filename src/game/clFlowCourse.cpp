@@ -1006,15 +1006,13 @@ int clFlowCourse::AdvanceRow(int index) {
     return 1;
 }
 
-namespace course_sel {
-extern "C" {
-void CourseSel_SetCourse(clFlowCourse *self, int index) {
+void clFlowCourse::SetCourse(int index) {
     int cup = index / 2;
     int cupId;
 
-    *self->mapIdA = g_cupMapIds[cup].first;
-    *self->mapIdB = g_cupMapIds[cup].second;
-    ResCtrl_Clear(&self->preview);
+    *this->mapIdA = course_sel::g_cupMapIds[cup].first;
+    *this->mapIdB = course_sel::g_cupMapIds[cup].second;
+    ResCtrl_Clear(&this->preview);
     switch (cup) {
     case 0:
         cupId = CUP_YI;
@@ -1044,12 +1042,8 @@ void CourseSel_SetCourse(clFlowCourse *self, int index) {
         cupId = CUP_MR;
         break;
     }
-    self->preview.resId = GetCourseShortIdByCupAndMirror(cupId, index % 2);
-    self->preview.Show((265.0f), (388.0f), (1.0f));
-}
-
-
-}
+    this->preview.resId = course_sel::GetCourseShortIdByCupAndMirror(cupId, index % 2);
+    this->preview.Show((265.0f), (388.0f), (1.0f));
 }
 namespace course_update {
 /* The other cabinets' cursors on the course rows. An ordinary function

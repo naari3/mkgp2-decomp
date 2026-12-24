@@ -12,12 +12,13 @@ extern void TripleBladeRing_SetWorldYaw(DrawEffect *e, void *mtx, float yaw);
 #include "game/Item.h"
 #include "game/SpriteSlot.h"
 #include "game/ItemObjectManager.h"
+static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
+#define Mtx44_Translate Mtx44_Translate_ByValue
 extern CameraView g_drawEffectCamera;
 
 void Item_Tick_Magnet(ItemObject *self)
 {
     ItemWorkCommon *w = (ItemWorkCommon *)self->work;
-    Vec pos;
     float m[4][4];
     Vec *cam;
 
@@ -38,8 +39,7 @@ void Item_Tick_Magnet(ItemObject *self)
         Mtx44_Scale_Uniform(self->scale, m, m);
         Matrix4_PreMultiplyRotX(self->rotation.x, m, m);
         Matrix4_PreMultiplyRotY(self->rotation.y, m, m);
-        pos = self->position;
-        Mtx44_Translate(m, m, &pos);
+        Mtx44_Translate(m, m, self->position);
         DbgScene_CopyMatrix3x4Transpose(self->sprite.matrix, m[0]);
         if (FinalLapCoinJump_CheckActiveForObject(w->driver)) {
             self->sprite.animated = 0;

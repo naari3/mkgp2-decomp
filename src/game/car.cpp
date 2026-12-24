@@ -331,6 +331,7 @@ extern unsigned long strlen(const char *);
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned char g_lakituDropStarted;
 #include "game/clObjCollChecker.h"
+#include "game/types/clObjCollChecker.h"
 #include "game/clGameMain.h"
 extern unsigned int g_ezTopUseMenuSystem;
 extern class clShadowManager *g_shadowAreaMgr;

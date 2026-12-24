@@ -171,7 +171,7 @@ unsigned char* SyncSlot_GetHostSend();
 #include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
 #include "game/clLineManager.h"
-HSD_LObj *HSD_LObjLoadDesc(void *);
+#include "sysdolphin/baselib/lobj.h"
 #include "game/BootDispatcher.h"
 void SoundChannels_ClearAll();
 void CourseObjectManager_Init();

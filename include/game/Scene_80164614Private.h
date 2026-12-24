@@ -66,7 +66,7 @@ void ItemUse_ResetAllKartUseSlots();
 void RaceScene_ClearPlayerSlotPointers();
 #include "game/TransitionEffect.h"
 void CourseData_GetOrCreate(int, int, int);
-HSD_LObj *HSD_LObjLoadDesc(void *);
+#include "sysdolphin/baselib/lobj.h"
 void CoinSystem_Init(int, int);
 float GetCourseStartYaw();
 struct KartDriver;

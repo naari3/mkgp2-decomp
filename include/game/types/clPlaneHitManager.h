@@ -11,6 +11,7 @@ public:
     std::vector<SpecialFaceNative *> faces;
     clPlaneHitManager(const FaceSourceGroup *, int);
     virtual ~clPlaneHitManager();
+    unsigned char Raycast(const Vec3f *from, const Vec3f *to, Vec3f *out, Vec3f *normal);
 };
 
 #endif

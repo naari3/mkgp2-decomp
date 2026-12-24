@@ -18,6 +18,8 @@
 
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemAlias.h"
+static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
+#define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 extern void Effect_Res76_MatrixSource_Init(struct DrawEffect *);
 
 
@@ -62,8 +64,6 @@ static void Item_Killer2Shot_Fade(ItemObject *self, ItemWorkCommon *sub)
 void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
 {
     Vec posCopy;
-    Vec localPos;
-    Vec localVel;
     float speed;
     float mag;
     int collision;
@@ -125,10 +125,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
         return;
     case 3:
         RaceVoice_OnItemResult3(sub->driver, ItemTracker_GetTargetKart(self));
-        localVel = self->velocity;
-        localPos = self->position;
-        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self),
-                                        &localPos, &localVel);
+        Item_ComputeYawRelativeApproach(&self->velocity, ItemTracker_GetTargetKart(self), self->position, self->velocity);
         self->rotation.y = Vec3_ToYaw(&self->velocity);
         ItemTracker_SetTrackPhase(self, 0);
         sub->timers[0] = 5;
