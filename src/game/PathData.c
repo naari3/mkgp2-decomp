@@ -11,7 +11,9 @@ int kDummyOnePointPath[8] = {
     1, 0, 0, 0, -1, 0, 0, 0
 };
 void *g_pathFollowerGlobalAlloc;
-extern void *CourseData_GetPath(void *courseData, int variant, int reverse);
+/* CourseData_GetPath (clLineManager.cpp) takes two arguments; this caller
+ * passes the reverse flag as a third one, so it keeps its own prototype. */
+extern struct Waypoint *CourseData_GetPath(struct clLineManager *courseData, int variant, int reverse);
 #include "game/MemoryManager_Alloc.h"
 
 /* AISystem_RenderAll calls this after AI_Render for each kart, with the
@@ -19,8 +21,8 @@ extern void *CourseData_GetPath(void *courseData, int variant, int reverse);
 void PathFollower_Render(void) {
 }
 
-static inline void *GetCourseData(void) {
-    void *cd = g_courseData;
+static inline struct clLineManager *GetCourseData(void) {
+    struct clLineManager *cd = g_courseData;
     if (cd == 0) {
         cd = 0;
     }
