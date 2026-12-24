@@ -11,10 +11,7 @@ int HSD_GetNbBits(unsigned int);
 void *AllocArray(unsigned long);
 int sprintf(char *, const char *, ...);
 HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
-GrowDObj *HSD_JObjGetDObj(HSD_JObj *);
-int DList_GetWorldQuads(HSD_JObj *, void *, DListQuadInfo *, int);
-int DList_CountFaces(void *);
-int DList_GetWorldFaces(HSD_JObj *, void *, void *, int);
+HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 void __assert(const char *, int, const char *);
 }
 
@@ -25,11 +22,11 @@ static const char sKPJointA[] = "_jkabe_A_joint";
 static const char sKPAtariA[] = "_kabe_atari_A_joint";
 static const char sKPHaniA[] = "_kabe_hani_A_joint";
 
-static inline void *GetPObj(GrowDObj *d) {
+static inline HSD_PObj *GetPObj(HSD_DObj *d) {
     if (d) return d->pobj;
     return 0;
 }
-static inline void *GetJointPObj(HSD_JObj *j) {
+static inline HSD_PObj *GetJointPObj(HSD_JObj *j) {
     return GetPObj(HSD_JObjGetDObj(j));
 }
 static inline Vec3f *GetPosition(HSD_JObj *j) {
@@ -44,7 +41,7 @@ extern int g_totalLaps;
 extern void *g_specialFaceMesh;
 KartDriver *GetKartSlotKartVariant(int);
 float *KartDriver_GetKartRootMtx(KartDriver *);
-void SpecialFaceMesh_AddFace(void *, GrowFace *);
+void SpecialFaceMesh_AddFace(void *, SpecialFaceSource *);
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);
 }
@@ -136,10 +133,10 @@ clKPTrap::clKPTrap() {
             if (DList_GetWorldQuads(b,GetJointPObj(b),&face,1)) {
                 e->trigger=new ZoneVolume((const ZoneSrc *)&face,1);
             }
-            void *pobj=GetJointPObj(a);
+            HSD_PObj *pobj=GetJointPObj(a);
             e->faceCount=DList_CountFaces(pobj);
             if (e->faceCount) {
-                e->faces=(GrowFace *)AllocArray(e->faceCount*0x34);
+                e->faces=(SpecialFaceSource *)AllocArray(e->faceCount*0x34);
                 int n=DList_GetWorldFaces(a,pobj,e->faces,e->faceCount);
                 if (n<e->faceCount) e->faceCount=n;
             }

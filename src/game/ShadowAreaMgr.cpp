@@ -9,6 +9,7 @@
  * list and vtables.
  */
 #include "game/ShadowAreaMgr_private.h"
+#include "game/miyazakishare/DListUtil.h"
 #include "libc/stddef.h"
 
 #include "game/Debug.h"
@@ -145,7 +146,7 @@ int clShadowManager::BuildFromArchive(void *archive)
         while (node != 0) {
             it = DObjGetPObj(node);
             while (it != 0) {
-                if (DList_GetPObjWorldQuads(root, it, buf) == 1) {
+                if (DList_GetPObjWorldQuads(root, it, (struct DListQuad *)buf) == 1) {
                     (&entries[count])->ComputeEdgeNormals((ShadowAreaSrc *)buf);
                     it = PObjNext(it);
                     count++;

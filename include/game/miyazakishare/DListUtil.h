@@ -3,8 +3,8 @@
 
 /* Shared helpers of the miyazaki code (src/game/miyazakishare/DListUtil.c):
  * table sine/cosine, curve points, JObj/MObj/TObj tree helpers and the
- * debug screen fill. The display-list walkers (DList_*) take views local
- * to their users and are declared there.
+ * debug screen fill, and the display-list walkers that read a polygon
+ * object's faces in world space.
  *
  * The byte arguments of SetMObjFlag, SetJObjDObjsFlag and
  * JObjTree_SetAdjustColorAlpha are declared int, the way most callers pass
@@ -19,6 +19,10 @@ extern "C" {
 struct HSD_JObj;
 struct HSD_MObj;
 struct HSD_TObj;
+struct HSD_PObj;
+struct DListQuad;
+struct DListQuadInfo;
+struct SpecialFaceSource;
 
 /* Table trigonometry. */
 float LUT_Sin12Bit(float angle);
@@ -42,6 +46,11 @@ void SetJObjDObjsFlag(struct HSD_JObj *jobj, int v);
 int MObjDefaultClass_Override(void);
 void MObjDefaultClass_Restore(void);
 
+/* Display lists. */
+unsigned int DList_CountFaces(struct HSD_PObj *pobj);
+unsigned char DList_GetPObjWorldQuads(struct HSD_JObj *jobj, struct HSD_PObj *pobj, struct DListQuad *out);
+int DList_GetWorldQuads(struct HSD_JObj *jobj, struct HSD_PObj *pobj, struct DListQuadInfo *out, int capacity);
+int DList_GetWorldFaces(struct HSD_JObj *jobj, struct HSD_PObj *pobj, struct SpecialFaceSource *faces, int capacity);
 /* Debug. */
 void DebugDraw_ScreenFill(struct clCamera *scene, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char additive, float depth);
 
