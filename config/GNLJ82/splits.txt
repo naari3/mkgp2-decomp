@@ -2308,9 +2308,6 @@ game/resultscene/resultscene.cpp:
 	.sdata      start:0x806CF8D8 end:0x806CF908
 	.sdata2     start:0x806D8650 end:0x806D8798
 
-game/autodata/sdata2_806D8798.c:
-	.sdata2     start:0x806D8798 end:0x806D8880
-
 game/resultscene/resultscene_nm1.cpp:
 	extab       start:0x8000F684 end:0x8000FA08
 	extabindex  start:0x80025AE4 end:0x80025C1C
@@ -2318,6 +2315,7 @@ game/resultscene/resultscene_nm1.cpp:
 	.rodata     start:0x80368D80 end:0x80369284
 	.data       start:0x80490A70 end:0x80490AF0
 	.sdata      start:0x806CF908 end:0x806CF948
+	.sdata2     start:0x806D8798 end:0x806D8880
 
 game/clCSSceneNextRace.cpp:
 	extab       start:0x8000FA08 end:0x8000FA88
@@ -2942,9 +2940,6 @@ game/clFlow.cpp:
 	.sbss       start:0x806D17F0 end:0x806D1860
 	.sdata2     start:0x806D9880 end:0x806D9960
 
-game/autodata/sdata2_806D9960.c:
-	.sdata2     start:0x806D9960 end:0x806D9AF0
-
 game/clFlowEntry.cpp:
 	extab       start:0x8001311C end:0x800131A4
 	extabindex  start:0x800279C8 end:0x80027A04
@@ -2952,6 +2947,10 @@ game/clFlowEntry.cpp:
 	.rodata     start:0x80399850 end:0x80399870
 	.data       start:0x8049A858 end:0x8049A890
 	.sdata      start:0x806CFD80 end:0x806CFD90
+	.sdata2     start:0x806D9960 end:0x806D9988
+
+game/autodata/sdata2_806D9988.c:
+	.sdata2     start:0x806D9988 end:0x806D9AF0
 
 game/clFlowCard.cpp:
 	extab       start:0x800131A4 end:0x80013D9C
@@ -3392,9 +3391,6 @@ game/ModelBank.cpp:
 	.sbss       start:0x806D19B0 end:0x806D19B8
 	.sdata2     start:0x806DA778 end:0x806DA7E0
 
-game/autodata/sdata2_806DA7E0.c:
-	.sdata2     start:0x806DA7E0 end:0x806DA830
-
 game/clMnCardT0.cpp:
 	extab       start:0x80017790 end:0x80017914
 	extabindex  start:0x8002912C end:0x800291B0
@@ -3418,6 +3414,7 @@ game/clMnCardT01.cpp:
 	.rodata     start:0x803BFCD8 end:0x803BFDC0
 	.data       start:0x804EBF58 end:0x804EBFEC
 	.sdata      start:0x806D0140 end:0x806D0160
+	.sdata2     start:0x806DA7E0 end:0x806DA830
 
 game/clMnCardT02.cpp:
 	extab       start:0x80017AEC end:0x80017B40
@@ -3603,9 +3600,6 @@ game/clFlowFigureBT.cpp:
 	.sdata      start:0x806D0338 end:0x806D0348
 	.sdata2     start:0x806DAC58 end:0x806DACA8
 
-game/autodata/sdata2_806DACA8.c:
-	.sdata2     start:0x806DACA8 end:0x806DACD8
-
 game/clFlowEntryBT.cpp:
 	extab       start:0x800198C8 end:0x80019950
 	extabindex  start:0x80029D5C end:0x80029D98
@@ -3613,6 +3607,7 @@ game/clFlowEntryBT.cpp:
 	.rodata     start:0x803C35D0 end:0x803C35F0
 	.data       start:0x804ECA50 end:0x804ECA88
 	.sdata      start:0x806D0348 end:0x806D0358
+	.sdata2     start:0x806DACA8 end:0x806DACD8
 
 game/clTimeupDisp.cpp:
 	extab       start:0x80019950 end:0x80019C80
@@ -4037,9 +4032,6 @@ game/MapAnim.cpp:
 	.sdata      start:0x806D07D0 end:0x806D07E8
 	.sdata2     start:0x806DBDD8 end:0x806DBE08
 
-game/autodata/sdata2_806DBE08.c:
-	.sdata2     start:0x806DBE08 end:0x806DBE60
-
 game/CardCreditFlow.cpp:
 	extab       start:0x8001CF90 end:0x8001D09C
 	extabindex  start:0x8002B094 end:0x8002B10C
@@ -4048,6 +4040,7 @@ game/CardCreditFlow.cpp:
 	.data       start:0x804EE6D8 end:0x804EE760
 	.sdata      start:0x806D07E8 end:0x806D0808
 	.sbss       start:0x806D1A90 end:0x806D1A98
+	.sdata2     start:0x806DBE08 end:0x806DBE60
 
 game/clMnCardRenewFadeLength.cpp:
 	.text       start:0x80242DE0 end:0x80242DEC
@@ -4168,7 +4161,7 @@ game/SceneRoleTransitions.cpp:
 	.sdata2     start:0x806DBFC8 end:0x806DBFE0
 
 game/autodata/sdata2_806DBFE0.c:
-	.sdata2     start:0x806DBFE0 end:0x806DC088
+	.sdata2     start:0x806DBFE0 end:0x806DC038
 
 game/autodata/sdata_806D0970.c:
 	.sdata      start:0x806D0970 end:0x806D0990
@@ -4223,6 +4216,7 @@ game/BattleContinueScene.cpp:
 	.data       start:0x804EF018 end:0x804EF09C
 	.sdata      start:0x806D09A8 end:0x806D09C8
 	.sbss       start:0x806D1AC0 end:0x806D1AC8
+	.sdata2     start:0x806DC038 end:0x806DC088
 
 game/autodata/sdata_806D09C8.c:
 	.sdata      start:0x806D09C8 end:0x806D09D0

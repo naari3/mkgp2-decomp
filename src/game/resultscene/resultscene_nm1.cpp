@@ -54,9 +54,9 @@ void clCSSceneGetTitle::Draw() {
 clCSPartsGetTitle::clCSPartsGetTitle(int a, int b) : clCTaskInterface(b) {
     mode = a;
     state = 0;
-    timer = lbl_806D87C8;
+    timer = 0.0f;
     flag = Card_IsCardInReader();
-    timer2 = lbl_806D87C8;
+    timer2 = 0.0f;
     hasTitle = 1;
     titleChanged = 0;
     resource = 0x1ad9;
@@ -64,8 +64,8 @@ clCSPartsGetTitle::clCSPartsGetTitle(int a, int b) : clCTaskInterface(b) {
     rank = 0;
     character = 0;
     sprite = (void *)-1;
-    scale = lbl_806D8828;
-    alpha = lbl_806D87C8;
+    scale = (-1.0f);
+    alpha = 0.0f;
     detail = 0;
     if (!g_playerData.title) hasTitle = 0;
     void *tracker = TitleTracker_Get();
@@ -76,11 +76,11 @@ clCSPartsGetTitle::clCSPartsGetTitle(int a, int b) : clCTaskInterface(b) {
     anims[0] = 0;
     anims[1] = 0;
     anims[2] = 0;
-    SpriteGroup_CreateOrInit(&anims[0], g_titleResultGroup0Id, 0, lbl_806D87D4, lbl_806D87D8);
-    SpriteGroup_CreateOrInit(&anims[1], g_titleResultGroup1Id, 0, lbl_806D87D4, lbl_806D87D8);
-    SpriteGroup_CreateOrInit(&anims[2], g_titleResultGroup2Id, 0, lbl_806D8858, lbl_806D885C);
+    SpriteGroup_CreateOrInit(&anims[0], g_titleResultGroup0Id, 0, 320.0f, 240.0f);
+    SpriteGroup_CreateOrInit(&anims[1], g_titleResultGroup1Id, 0, 320.0f, 240.0f);
+    SpriteGroup_CreateOrInit(&anims[2], g_titleResultGroup2Id, 0, (-26.0f), 45.0f);
     SpriteAnimParamBlock_SetAnimParamCached(anims[2], 0x1ad4, 0x1ad9);
-    anims[1]->sprite->alpha = lbl_806D87C8;
+    anims[1]->sprite->alpha = 0.0f;
     SpriteAnim_SetFlag(anims[1]->sprite, 1);
     texts[0] = new TextManager;
     int charId = g_characterId;
@@ -89,28 +89,28 @@ clCSPartsGetTitle::clCSPartsGetTitle(int a, int b) : clCTaskInterface(b) {
     texts[0]->font = 1;
     TexMgr_SetAlign(texts[0], 1);
     if (isJapanese() == 1) {
-        TexMgr_SetScale(texts[0], lbl_806D8860, lbl_806D8860);
-        texts[0]->advance = lbl_806D8864;
+        TexMgr_SetScale(texts[0], 0.9f, 0.9f);
+        texts[0]->advance = (-2.0f);
     }
     TexMgr_ApplyAlign(texts[0]);
     texts[1] = new TextManager;
     TexMgr_SetTexture(texts[1], get_title_name_global(TitleTracker_Get()));
     texts[1]->color = 0xFFFFFF00;
     TexMgr_SetAlign(texts[1], 1);
-    texts[1]->advance = lbl_806D8828;
-    if (!isJapanese()) TexMgr_SetPos(texts[1], lbl_806D8868, lbl_806D886C);
-    else TexMgr_SetPos(texts[1], lbl_806D8870, lbl_806D886C);
+    texts[1]->advance = (-1.0f);
+    if (!isJapanese()) TexMgr_SetPos(texts[1], 355.0f, 191.0f);
+    else TexMgr_SetPos(texts[1], 370.0f, 191.0f);
     TexMgr_ApplyAlign(texts[1]);
     PreloadResource(0x152c);
     ResCtrl r;
     r.resId = 0x152c;
     sprite = SpriteHandle_CreateDefault(&r, 1);
     SpriteHandle_SetActiveFlag(sprite, 0);
-    SpriteHandle_SetPos(sprite, lbl_806D87D4, lbl_806D886C);
+    SpriteHandle_SetPos(sprite, 320.0f, 191.0f);
     SpriteHandle_RecomputeCull(sprite);
     prompt = new SpritePairOwner(0x74, -1, 0x1872, -1, 5);
-    prompt->SetFrontPos(lbl_806D8874, lbl_806D8800);
-    prompt->SetFrontHandlePos(lbl_806D8878, lbl_806D87E8);
+    prompt->SetFrontPos(286.0f, 454.0f);
+    prompt->SetFrontHandlePos(345.0f, 450.0f);
     prompt->SetFrontHandleActive(0);
 }
 
@@ -149,29 +149,29 @@ void clCSPartsGetTitle::Update() {
     if (pressed == 1) SetRumbleMode(0, 1, 1);
     switch (s->state) {
     case 0:
-        if (lbl_806D87C8 == s->timer) s->prompt->SetFrontHandleActive(1);
+        if (0.0f == s->timer) s->prompt->SetFrontHandleActive(1);
         {
-            float a = s->timer / lbl_806D87F0;
+            float a = s->timer / 15.0f;
             s->anims[1]->sprite->alpha = a;
-            s->texts[0]->color = (0xFFFFFF00 | (unsigned char)((int)(lbl_806D87F4 * a)));
+            s->texts[0]->color = (0xFFFFFF00 | (unsigned char)((int)(255.0f * a)));
         }
-        if (s->timer >= lbl_806D87F0) {
+        if (s->timer >= 15.0f) {
             s->anims[2]->Reload(0x1dd);
             SpriteAnimParamBlock_SetAnimParamCached(s->anims[2], 0x1ad4, 0x1ad9);
             s->anims[0]->Reload(0x1c1);
-            s->anims[1]->sprite->alpha = lbl_806D87DC;
+            s->anims[1]->sprite->alpha = 1.0f;
             s->texts[0]->color = 0xFFFFFFFF;
             s->state = 1;
-            s->timer = lbl_806D87C8;
+            s->timer = 0.0f;
         }
         break;
     case 1:
         SetRumbleOutput(0, 1);
         s->state = 2;
-        s->timer = lbl_806D87C8;
+        s->timer = 0.0f;
         break;
     case 2:
-        if (s->timer >= lbl_806D87F8 || pressed) {
+        if (s->timer >= 300.0f || pressed) {
             RSSub_DeletePrompt(s);
             if (s->hasTitle) {
                 s->state = 5;
@@ -180,19 +180,19 @@ void clCSPartsGetTitle::Update() {
                 s->anims[2]->Reload(0xc7);
                 SpriteAnimParamBlock_SetAnimParamCached(s->anims[2], 0x1ad4, 0x1ad9);
                 s->prompt = new SpritePairOwner(0x74, 0x4a, 0x1874, 0x1875, 5);
-                s->prompt->SetFrontPos(lbl_806D87FC, lbl_806D8800);
-                s->prompt->SetFrontHandlePos(lbl_806D87EC, lbl_806D87E8);
-                s->prompt->SetBackPos(lbl_806D8804, lbl_806D87E8);
-                s->prompt->SetBackHandlePos(lbl_806D87E4, lbl_806D87E8);
+                s->prompt->SetFrontPos(346.0f, 454.0f);
+                s->prompt->SetFrontHandlePos(400.0f, 450.0f);
+                s->prompt->SetBackPos(193.0f, 450.0f);
+                s->prompt->SetBackHandlePos(244.0f, 450.0f);
             } else {
                 s->state = 3;
             }
-            s->timer = lbl_806D87C8;
+            s->timer = 0.0f;
         }
         break;
     case 3:
-        s->alpha = s->timer / lbl_806D8808;
-        if (s->timer >= lbl_806D8808) {
+        s->alpha = s->timer / 20.0f;
+        if (s->timer >= 20.0f) {
             s->state = 4;
             g_flashFx->Hide();
         }
@@ -200,74 +200,74 @@ void clCSPartsGetTitle::Update() {
     case 4:
         s->titleChanged = 1;
         s->state = 99;
-        s->timer = lbl_806D87C8;
+        s->timer = 0.0f;
         RSSub_SaveTitle(s);
         break;
     case 5:
-        if (s->timer <= lbl_806D880C) {
-            float y = lbl_806D8810 * (s->timer / lbl_806D880C) + lbl_806D87D8;
+        if (s->timer <= 10.0f) {
+            float y = (-118.0f) * (s->timer / 10.0f) + 240.0f;
             s->anims[0]->sprite->y = y;
             s->anims[1]->sprite->y = y;
         }
-        if (lbl_806D87F0 == s->timer) {
+        if (15.0f == s->timer) {
             s->anims[2]->Reload(0xc8);
             SpriteAnimParamBlock_SetAnimParamCached(s->anims[2], 0x1ad4, 0x1ada);
         }
-        if (s->timer >= lbl_806D8808) {
-            int v = (int)(lbl_806D87F4 * ((s->timer - lbl_806D8808) / lbl_806D880C));
+        if (s->timer >= 20.0f) {
+            int v = (int)(255.0f * ((s->timer - 20.0f) / 10.0f));
             s->texts[1]->color = (0xFFFFFF00 | (unsigned char)(v));
             SpriteHandle_SetCornerAlpha(s->sprite, v);
         }
-        if (s->timer >= lbl_806D8814) {
+        if (s->timer >= 30.0f) {
             s->state = 6;
-            s->timer = lbl_806D87C8;
+            s->timer = 0.0f;
             s->anims[2]->Reload(0x1dd);
             SpriteAnimParamBlock_SetAnimParamCached(s->anims[2], 0x1ad4, 0x1ada);
             s->detail = new ChoicePanel(0, 1, 0);
-            RSDetail_SetPos(s->detail, lbl_806D8818, lbl_806D87D4, lbl_806D881C, lbl_806D87D4);
-            s->scale = lbl_806D880C;
+            RSDetail_SetPos(s->detail, 213.0f, 320.0f, 426.0f, 320.0f);
+            s->scale = 10.0f;
         }
         break;
     case 6:
         if (!s->detail) {
             s->detail = new ChoicePanel(0, 1, 0);
-            RSDetail_SetPos(s->detail, lbl_806D8818, lbl_806D87D4, lbl_806D881C, lbl_806D87D4);
+            RSDetail_SetPos(s->detail, 213.0f, 320.0f, 426.0f, 320.0f);
         }
-        s->scale -= lbl_806D8824;
-        if (s->scale <= lbl_806D87C8) {
-            s->scale = lbl_806D8828;
+        s->scale -= 0.016666668f;
+        if (s->scale <= 0.0f) {
+            s->scale = (-1.0f);
             ChoicePanel_Choose(s->detail, 1, 0);
             ChoicePanel_Close(s->detail);
         }
-        if (RSDetail_Mode(s->detail) != 2 || s->scale <= lbl_806D87C8) {
+        if (RSDetail_Mode(s->detail) != 2 || s->scale <= 0.0f) {
             s->titleChanged = RSDetail_Accept(s->detail);
             s->state = 7;
-            s->timer = lbl_806D87C8;
-            s->scale = lbl_806D8828;
+            s->timer = 0.0f;
+            s->scale = (-1.0f);
             RSSub_SaveTitle(s);
         }
         break;
     case 7:
-        if (s->timer >= lbl_806D882C && RSDetail_Done(s->detail) == 1) {
+        if (s->timer >= 50.0f && RSDetail_Done(s->detail) == 1) {
             s->state = 8;
-            s->timer = lbl_806D87C8;
+            s->timer = 0.0f;
         }
         break;
     case 8:
-        s->alpha = s->timer / lbl_806D8808;
-        if (s->timer >= lbl_806D8808) {
+        s->alpha = s->timer / 20.0f;
+        if (s->timer >= 20.0f) {
             SpriteHandle_SetActiveFlag(s->sprite, 0);
             s->state = 99;
-            s->timer = lbl_806D87C8;
+            s->timer = 0.0f;
             g_flashFx->Hide();
             RSSub_DeletePrompt(s);
-            s->scale = lbl_806D8828;
+            s->scale = (-1.0f);
         }
         break;
     }
-    s->timer += lbl_806D87DC;
+    s->timer += 1.0f;
     for (i = 0; i < 3; i++) {
-        if (s->anims[i]) Sprite_AdvanceAnim(s->anims[i]->sprite, lbl_806D8830);
+        if (s->anims[i]) Sprite_AdvanceAnim(s->anims[i]->sprite, 0.0165f);
     }
     if (s->prompt) SpritePairOwner_Tick(s->prompt);
     if (s->detail) {

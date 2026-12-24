@@ -9,7 +9,6 @@
 
 #include "game/singleton.h"
 extern "C" {
-extern const float lbl_806DA7F0, lbl_806DA7F4, lbl_806DA7F8, lbl_806DA7FC;
 extern const int g_mnFadeFrames;
 
 unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int CardErr_CheckSaveAlt(int);
@@ -35,7 +34,6 @@ static inline void UpdateKart(FlowPanel *kart) {
 
 extern "C" {
 extern const int g_cardMenuRetryTimeouts[];
-extern const float lbl_806DA81C, lbl_806DA800;
 
 extern PlayerData g_playerData;
 int CreditMgr_GetCoinCount(int, int); int CreditMgr_GetPlayState(int);
@@ -70,33 +68,33 @@ clMnCardT01::clMnCardT01(int arg)
     texts[0].font = 1;
     texts[1].font = 1;
     texts[2].font = 1;
-    TexMgr_SetPos(&texts[0], lbl_806DA820, lbl_806DA824);
-    TexMgr_SetPos(&texts[1], lbl_806DA820, lbl_806DA820);
-    TexMgr_SetPos(&texts[2], lbl_806DA820, lbl_806DA828);
+    TexMgr_SetPos(&texts[0], 116.0f, 92.0f);
+    TexMgr_SetPos(&texts[1], 116.0f, 116.0f);
+    TexMgr_SetPos(&texts[2], 116.0f, 140.0f);
     jp = isJapanese() != 0;
     TexMgr_SetTexture(&texts[0], g_noCardWarningText[jp][0]);
     TexMgr_SetTexture(&texts[1], g_noCardWarningText[jp][1]);
     TexMgr_SetTexture(&texts[2], g_noCardWarningText[jp][2]);
     if (jp == 1) {
-        texts[0].advance = lbl_806DA82C;
-        texts[1].advance = lbl_806DA82C;
-        texts[2].advance = lbl_806DA82C;
+        texts[0].advance = (-2.0f);
+        texts[1].advance = (-2.0f);
+        texts[2].advance = (-2.0f);
     }
     CreditMgr_SetActiveSlot(2);
     CreditHud_SetActiveSlot(2);
     counter = new CoinCounter(2);
     SpritePairOwner_Reset(prompt.p);
-    prompt.p->SetFrontPos(lbl_806DA814, lbl_806DA818);
-    prompt.p->SetFrontHandlePos(lbl_806DA7EC, lbl_806DA7E8);
-    prompt.p->SetBackPos(lbl_806DA810, lbl_806DA7E8);
-    prompt.p->SetBackHandlePos(lbl_806DA7E4, lbl_806DA7E8);
+    prompt.p->SetFrontPos(346.0f, 454.0f);
+    prompt.p->SetFrontHandlePos(400.0f, 450.0f);
+    prompt.p->SetBackPos(193.0f, 450.0f);
+    prompt.p->SetBackHandlePos(244.0f, 450.0f);
     SpritePairOwner_Tick(prompt.p);
     prompt.p->FadeIn();
     window->showBg = 1;
 }
 
 clMnCardT01::~clMnCardT01() {
-    clTimerDisp_SetTime(ItemMsg_Get(), lbl_806DA800);
+    clTimerDisp_SetTime(ItemMsg_Get(), (-1.0f));
     if (detail) {
         delete detail;
     }
@@ -110,11 +108,9 @@ clMnCardT01::~clMnCardT01() {
     }
 }
 
-
 extern "C" clMnCardT01 *clMnCardT01_Create(int arg) {
     return new clMnCardT01(arg);
 }
-
 
 void clMnCardT01::Finish() { delete this; }
 void clMnCardT01::Select() {
@@ -160,7 +156,7 @@ void clMnCardT01::Select() {
         }
     }
     if (self->timer > 0) self->timer--;
-    clTimerDisp_SetTime(ItemMsg_Get(), self->timer / lbl_806DA81C);
+    clTimerDisp_SetTime(ItemMsg_Get(), self->timer / 60.0f);
     UiSE_CountdownTick(self->timer);
     if (old != self->cursor) UiSE_SelectChange();
     if (self->timer <= 0) {
@@ -175,7 +171,7 @@ void clMnCardT01::Select() {
     return;
 purchase:
     ItemDisplay_GetOrCreate()->Hide();
-    clTimerDisp_SetTime(ItemMsg_Get(), lbl_806DA800);
+    clTimerDisp_SetTime(ItemMsg_Get(), (-1.0f));
     self->prompt.p->FadeOut();
     ChoicePanel_Close(self->detail);
     UiSE_Decide2();
@@ -211,7 +207,7 @@ void clMnCardT01::Update() {
     case -1: break;
     case 0:
         self->detail = new ChoicePanel(0, 0, 4);
-        self->detail->SetRect(lbl_806DA7F0, lbl_806DA7F4, lbl_806DA7F8, lbl_806DA7F4);
+        self->detail->SetRect(213.0f, 270.0f, 426.0f, 270.0f);
         self->fader->Set(0, 30, 30);
         self->state = 1;
         break;
@@ -264,7 +260,7 @@ void clMnCardT01::Update() {
         break;
     case 7:
         self->prompt.p->FadeOut();
-        clTimerDisp_SetTime(ItemMsg_Get(), lbl_806DA800);
+        clTimerDisp_SetTime(ItemMsg_Get(), (-1.0f));
         if (self->detail->state == 6) self->state = 8;
         break;
     case 8: self->finishState = 1; self->state = -1; break;
@@ -298,9 +294,8 @@ extern const char kMsgNoCardLoseCoinsJa2[36] = "マリオコインはすべて�
 extern const char kMsgNoCardLoseCoins1[] = "If you do not have a card,";
 extern const char kMsgNoCardLoseCoins2[] = "you will lose all MARIO COIN";
 extern const char kMsgNoCardLoseCoins3[] = "received in this race.";
-extern const char lbl_806DA7E0[];
 const char *g_noCardWarningText[2][3] = {
-    kMsgNoCardLoseCoinsJa1, kMsgNoCardLoseCoinsJa2, lbl_806DA7E0,
+    kMsgNoCardLoseCoinsJa1, kMsgNoCardLoseCoinsJa2, " ",
     kMsgNoCardLoseCoins1, kMsgNoCardLoseCoins2, kMsgNoCardLoseCoins3
 };
 }

@@ -438,14 +438,11 @@ MapAnim
   around the inlined SetEmberPosition: the half constant loads into f2 instead
   of f5. Not fixed by dropping `half`, by moving its assignment, or by folding
   `sample` into one expression.
-- **Why the ChoicePanel units fail:** BattleContinueScene, ContinueScene,
-  clMnCardT01, clFlowEntryBT and CardCreditFlow start their .sdata2 with
-  640 480 320 240 1.0 / 244 450 400, the order of lbl_806D87CC..lbl_806D87EC
-  that ChoicePanel_Draw reads as externs today (640 480 320 240 1.0 130 244
-  450 400). The weak ChoicePanel copies were compiled first with literals;
-  the link keeps only the constants the unit's own code shares (130, 12, 0.8
-  vanish). These units wait for ChoicePanelInline.h to use literals (fable
-  thread, told 12-23 21:05Z).
+- **ChoicePanel units (12-24):** ChoicePanelInline.h uses literals now;
+  BattleContinueScene, clMnCardT01, clFlowEntryBT, CardCreditFlow,
+  clFlowEntry and resultscene_nm1 own their pools. ContinueScene and
+  clFlowCard are left (docs/thread_tips.md, "ChoicePanelInline.h with
+  literals").
 - **ContinueScene, CardCreditFlow, clMnCardT01** share one pool shape (244 450
   400, conversion, 193 346 454, 60): the prompt layout calls. ContinueScene
   also needs "" in .sdata2 (no -rostr today) and gets the weak ChoicePanel
