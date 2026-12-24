@@ -5938,6 +5938,9 @@
     "@119": "@eti_80022808"
   },
   "src/game/DbgMenu.cpp": {
+    "PollInput__15clHidaka_test02Fv": "DbgScene03_TplTest_PollInput",
+    "SelectStage__15clHidaka_test02Fv": "DbgScene03_TplTest_SelectStage",
+    "UpdateCamera__15clHidaka_test02Fv": "DbgScene03_TplTest_UpdateCamera",
     "#align4": ".rodata",
     "__RTTI__13clHidaka_base": "global:__RTTI__13clHidaka_base",
     "Draw__8clHidakaFv": "active:DbgMenu_TickSubScene",
