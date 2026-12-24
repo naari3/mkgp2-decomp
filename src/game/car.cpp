@@ -210,7 +210,6 @@ extern unsigned char lbl_806D27DC[8];
 #include "game/MemoryManager_Alloc.h"
 #include "game/Scene3D.h"
 #include "game/TransitionEffect.h"
-extern void Camera_RotateByYaw(clPlayCamera *cam, float yaw); /* ShadowBillboard.c sees clPlayCamera as its PlayCamera view */
 extern void CoinSystem_RemoveCoins(KartDriver *, int);
 #include "game/Debug.h"
 extern bool EffectSpeed_ApplySpeedScale(struct SpeedInitOwner *o, float sec, float value);
@@ -2458,7 +2457,7 @@ void clCarObject::ProcessWarp() { /* 0x8004D1A8 size:0x25C  CarObject_ProcessWar
         WarpZone_CalcExitPosition(mgr, zone, &pos.x, &pos.y, &pos.z, &yaw, mv->orientation[3][0], mv->orientation[3][1], mv->orientation[3][2]);
         this->movement.get()->SetPosition((Vec3 *)&pos, 1);
         KartMovement_RotateByYaw(this->movement.get(), yaw);
-        Camera_RotateByYaw(this->camera.get(), yaw);
+        this->camera->RotateByYaw(yaw);
         RenderObj_ToggleLapSegment(this->driver.get(), -1);
     }
 }
