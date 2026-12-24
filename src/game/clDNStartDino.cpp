@@ -44,13 +44,11 @@ typedef float Mtx[3][4];
 struct KartDriver;
 
 extern "C" {
-extern float g_randTable64[64];
 #pragma push
 #pragma explicit_zero_data on
 float g_dnStartDinoFireDirX = -1.0f;
 float g_dnStartDinoFireDirY = 0.0f;
 float g_dnStartDinoFireDirZ = 0.0f;
-extern float g_randTable48[48];
 extern const float lbl_806DB508;
 extern const float lbl_806DB50C;
 extern const float lbl_806DB510;

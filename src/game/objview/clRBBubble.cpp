@@ -65,7 +65,6 @@ void __assert(char *, int, char *);
 void *AllocArray(unsigned long);
 void MemoryManager_Free(void *p);
 void DebugPrintf(const char *fmt, ...);
-extern float g_randTable64[64], g_randTable48[48];
 }
 
 /* Bubble resources, particle parameters, and shared nearest-position origin. */

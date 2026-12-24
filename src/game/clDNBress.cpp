@@ -50,7 +50,6 @@ struct FireFuncs {
 };
 
 extern "C" {
-extern float g_randTable48[48];
 void __assert(const char *file, int line, const char *cond);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *jobj);
 void HSD_JObjSetFlags(HSD_JObj *jobj, int flags);

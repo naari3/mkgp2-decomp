@@ -95,8 +95,6 @@ extern void HSD_JObjClearFlagsAll(struct HSD_JObj *, int);
 extern void HSD_JObjSetFlagsAll(struct HSD_JObj *, int);
 extern float Saturate_Double(float, float, float);
 extern int g_characterId;
-extern float g_randTable64[];
-extern float g_randTable48[];
 extern void PSMTXMultVec(float (*)[4], Vec3 *, Vec3 *);
 extern float Vec3_Dot(Vec3 *, Vec3 *);
 extern float g_koopaFlameScaleMin;

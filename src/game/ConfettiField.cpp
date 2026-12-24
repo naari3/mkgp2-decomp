@@ -16,8 +16,7 @@ const unsigned int kConfettiColors[6] = {
     TEXT_WORD(0xFF, 0xFF, 0xFF, 0xBF), TEXT_WORD(0xFF, 0, 0, 0xBF), TEXT_WORD(0, 0xFF, 0, 0xBF),
     TEXT_WORD(0, 0, 0xFF, 0xBF), TEXT_WORD(0xFF, 0xFF, 0, 0xBF), TEXT_WORD(0xFF, 0, 0xFF, 0xBF)
 };
-extern float g_randTable64[];
-extern float g_randTable48[];
+#include "game/miyazakishare/DListUtil.h"
 #include "game/OrthoCam.h"
 #include "game/PreviewLight.h"
 

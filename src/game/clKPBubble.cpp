@@ -24,7 +24,6 @@ void operator delete(void *);
 typedef float Mtx[3][4];
 #include "game/types/GXChannel.h"
 extern "C" {
-extern const float g_randTable48[];
 void Vec3_Subtract(Vec3f *, Vec3f *, Vec3f *);
 void PSVECScale(Vec3f *, Vec3f *, float);
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);

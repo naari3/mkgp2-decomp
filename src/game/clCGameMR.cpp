@@ -141,8 +141,6 @@ void Vec3_Normalize(Vec3 *src, Vec3 *dst);
 extern void *__vt__15clCGameCoinBase[];
 extern void *__vt__13clCGameMRCoin[];
 #include "game/Terrain.h"
-extern float g_randTable64[];
-extern float g_randTable48[];
 
 #pragma section R ".extab_user"
 

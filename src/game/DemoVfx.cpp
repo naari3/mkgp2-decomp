@@ -28,8 +28,6 @@ void PSMTXConcat(Mtx, float *, Mtx);
 void Object_SetColorAlphaOnly(struct clNormal3D *, float, int);
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_TimedFree(void *);
-extern float g_randTable64[64];
-extern float g_randTable48[48];
 HSD_JObj *Archive_GetRootJObj(struct clNormal3D *);
 HSD_JObj *ResolveJointByName(struct clNormal3D *, const char *);
 }

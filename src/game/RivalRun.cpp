@@ -1172,7 +1172,7 @@ extern unsigned long OSGetTick(void);
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-extern float g_randTable64[64];
+#include "game/miyazakishare/DListUtil.h"
 
 /* --- function index (1 fns, .text 0x80136148..0x801367F4) ---
  * [  0] 0x80136148 size:0x6AC   global Tactics__7RIRivalFv

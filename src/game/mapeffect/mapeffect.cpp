@@ -48,8 +48,6 @@ void SoundMgr_SetPan(int id, int pan);
 void SoundMgr_SetVolumeScale(int id, float vol);
 #include "game/clGame.h"
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
-extern const float g_randTable64[];
-extern const float g_randTable48[];
 }
 
 #include "game/speed_curves.h"

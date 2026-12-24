@@ -1,4 +1,5 @@
 #include "game/objview/part_render_private.h"
+#include "game/miyazakishare/DListUtil.h"
 extern "C" {
 void Object_DriveAnimMatrix(clNormal3D *);
 }
@@ -60,7 +61,6 @@ clRBShootingStar::~clRBShootingStar() {
 }
 
 extern "C" {
-extern float g_randTable64[], g_randTable48[];
 extern const Vec3f kShootingStarPoints[12];
 void HSD_JObjSetupMatrixSub(HSD_JObj *);
 }

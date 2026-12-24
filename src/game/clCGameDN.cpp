@@ -543,7 +543,6 @@ extern "C" {
 void *memcpy(void *dst, const void *src, unsigned long n);
 #include "game/SpriteGroupCreate.h"
 float Cosf_LUT_Wrap(float x);
-extern const float g_randTable64[64];
 }
 
 static inline void TickSlot(GridSlot *s, float rise) {
