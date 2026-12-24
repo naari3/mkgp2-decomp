@@ -2845,3 +2845,5 @@ callers stay void *.
 
 2026-12-24 (lane 3): data: g_taIdleSinceHi + g_taIdleSinceLo (.sbss 0x806D13C0/0x806D13C4) -> g_taIdleSince (one unsigned long long OSTime at 0x806D13C0); TaMode_FrameUpdate.cpp now defines its .sbss 0x806D1388..0x806D13D0.
 2026-12-24 (lane 1): NamCamFlow.cpp owns .sbss 0x806D1960..0x806D1968: g_namCamLoadDelay / g_namCamLoadDelayInit are the function-local `static int loadDelay = 0;` of clNamCamFlow's draw and its guard (symbols.txt scope:local; the externs in NamCamFlow_missing_private.h are gone).
+
+2026-12-24 (lane 1): clEnemyRunInterface.cpp: clEnemyRunInterface_rodata_803BDD1C -> g_enemyKartHitRadius (the kart-to-kart contact radius, [0] read in the collision step). clEnemyHitPosture_bss_806D18D8 / 18EC / 18F0 / 1900 keep their address names: no source reads them (360, 8, 0.8 and 5 degrees in radians).
