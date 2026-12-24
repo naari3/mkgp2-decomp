@@ -2,7 +2,9 @@
 #define GAME_TYPES_SCI2CARD_H
 
 /* Sci2Card: the card reader link on SCI2 (game/Sci2Card.cpp). C units see
- * the fields only; the inline methods are C++ and, like types/Sci2Port.h,
+ * the fields only and call the methods by their C names (Sci2Card_SendCmdPing
+ * and so on, with the record as the first argument). The method names are
+ * guesses; the inline methods are C++ and, like types/Sci2Port.h,
  * use the AmUart/DebugPrintf declarations and strings that Sci2Card.cpp
  * provides before including this header. */
 #ifdef __cplusplus
@@ -15,6 +17,39 @@ typedef struct Sci2Card {
 #ifdef __cplusplus
     Sci2Card();
     void AllocAndOpenSci2();
+    unsigned char BuildPacket(unsigned char *buf, int *outLen, unsigned char frameType,
+                              unsigned char subCmd, unsigned char *data, int dataLen);
+    void Tick();
+    unsigned char SendCmdPing();
+    unsigned char SendCmdPrint(int len, const void *text);
+    unsigned char SendCmdReset();
+    unsigned char SendCmdLedSet(int last, int first);
+    unsigned char SendCmdRegister(const char *name, unsigned char kind, unsigned char flagA,
+                                  unsigned char flagB);
+    int SendTrackData(const void *data, int len, unsigned char track);
+    void GetResponsePayload(void *payload);
+    unsigned char ForceFailState();
+    unsigned char SendCmdOptions(unsigned char a, unsigned char b);
+    unsigned char SendCmdCleaning();
+    unsigned int Eject();
+    unsigned char SendCmdSpace();
+    unsigned char SendCmdRetry(unsigned char flag);
+    unsigned char GetResponseStatus(unsigned char *status1, unsigned char *status2,
+                                    unsigned char *status3);
+    unsigned char IsStatus3Zero();
+    unsigned char IsStatus1Zero();
+    unsigned char IsStatus1OneTwoThree();
+    unsigned char IsStatus3Five();
+    unsigned char IsStatus2A();
+    unsigned char IsStatus2Five();
+    unsigned char IsStatus2Three();
+    unsigned char IsStatus2One();
+    unsigned char IsStatus2Two();
+    unsigned char IsRetryExhausted();
+    unsigned char IsStatusOk02();
+    unsigned char IsStatusOkNonTerm();
+    void ResetRetryCount();
+    unsigned char IsIdleOrExhausted();
 
     inline void ClearRx()
     {
@@ -23,6 +58,16 @@ typedef struct Sci2Card {
         m_status[2] = 0;
         memset(m_rxBuf, 0, 0x102);
         m_rxLen = 0;
+    }
+
+    /* A built frame is queued: state 1 sends it, with a clean reply buffer
+     * and a fresh retry count. Every command sender ends this way (the name
+     * is a guess). */
+    inline void StartCommand()
+    {
+        m_state = 1;
+        ClearRx();
+        m_retry = 8;
     }
 
     inline void SetState(int state)
