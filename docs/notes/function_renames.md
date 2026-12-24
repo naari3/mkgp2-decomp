@@ -1637,9 +1637,9 @@ are `SpriteVoice_Select`; `SelectEvent` is `Goal_SelectFirst`;
 `DrawEffect_TickTimer`. kartmove/KartMovement.cpp: `VecSet` is `SetV3`.
 EnmyFaceEffect.cpp: `RotMtxVec` is `RotMtx`. DrawEffectKartFx.c:
 `AdvanceTimers` and `Timers` are `DrawEffect_TickTimers`. The port
-patches of RaceVoice.cpp, KartMovement.cpp, GabyouItem.cpp,
-DrawEffectKartFx.c, Item.c and CarBodyDamage.cpp fail on the same number
-of hunks before and after (5, 5, 3, 3, 0, 0).
+patches of RaceVoice.cpp, DrawEffectKartFx.c, GabyouItemHeld.cpp,
+GabyouItem.cpp and Item.c fail on the same number of hunks before and
+after (5, 3, 3, 0, 0); the other units have no patch.
 
 ## Inlines replacing written-out blocks, second batch (12-24 22:10Z, fable thread)
 
