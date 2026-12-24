@@ -112,12 +112,14 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   already; what is left is the name "clHidaka_test99" in
   autodata/rodata_8032D270.c, a class of which only the name is in the image
   (see that file), not an order question. Sci2Card has no order table, no
-  autodata and owns its pool: nothing is left there. CardCreate_Page: what
-  is left is the never-called stand-in CardRwStatus_DrawUnlinked (its
-  string's pool slot); the unit is `-inline deferred,noauto`, so no
-  ordinary helper is expanded, and an inline one would number the string
-  in its caller, so the rule does not replace the stand-in (the mark stays,
-  as decided for guessed stand-ins). RivalRun: see its sdata2_806D7380
+  autodata and owns its pool: nothing is left there. CardCreate_Page: the
+  never-called stand-in CardRwStatus_DrawUnlinked is gone (lane 2, 12-24
+  15:50Z): the status line the ten card pages print is CardRwStatus_Draw,
+  an ordinary function defined where the string is numbered. The unit is
+  `-inline deferred,noauto`, so the pages expand it only with
+  `#pragma auto_inline on` around its definition (marked); `inline` numbers
+  the string in each page, and the whole unit without noauto does not
+  match. RivalRun: see its sdata2_806D7380
   row in section A.
 
 ## A. Matching
