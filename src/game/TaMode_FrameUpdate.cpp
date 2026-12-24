@@ -213,8 +213,6 @@ void Tachometer_Destroy(void);
 void HitMessageOverlay_Destroy(void);
 void ItemObjectManager_Reset(void);
 void VfxSlotMgr_Shutdown(void);
-void *GetRaceContextPtr(void);
-void RankingTable_Init(void *ctx);
 void ClRomTable_PurgeAll(void);
 #ifdef __MWERKS__
 void SetPlayerCarObject(struct clCarObject *car);
@@ -458,7 +456,7 @@ clGameTimeAttack::~clGameTimeAttack()
     }
     ItemObjectManager_Reset();
     VfxSlotMgr_Shutdown();
-    tadtor::RankingTable_Init(tadtor::GetRaceContextPtr());
+    RankingTable_Init(GetRaceContextPtr());
     ClRomTable_PurgeAll();
     lakitu = 0;
     jyugemuFlag = 0;
@@ -501,7 +499,7 @@ int clGameTimeAttack::Update()
     signed char coins;
     void *camera;
     signed char started;
-    ItemObjectManager_PerFrameUpdate(tafu::GetRaceContextPtr());
+    ItemObjectManager_PerFrameUpdate(GetRaceContextPtr());
     if (tafu::g_taSound) tafu::g_taSound->Update(__ptmf_test(taMemberFunction) != 0);
     if (tafu::g_raceEnded != 1) {
         unsigned long long now = tafu::OSGetTime();
@@ -597,18 +595,18 @@ int clGameTimeAttack::Update()
     if (tafu::g_taItemUseCooldown != 0) {
         if (--tafu::g_taItemUseCooldown == 0) {
             if (tafu::g_taBoostItemsLeft != 0) {
-                tafu::StrPcb_SetStatusBits(tafu::StrPcb_GetInstance(), 4, 0);
-                tafu::StrPcb_SetStatusBits(tafu::StrPcb_GetInstance(), 8, 0);
+                StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
+                StrPcb_SetStatusBits(StrPcb_GetInstance(), 8, 0);
             } else {
-                StrPcb_ClearStatusBits(tafu::StrPcb_GetInstance(), 4);
-                StrPcb_ClearStatusBits(tafu::StrPcb_GetInstance(), 8);
+                StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
+                StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
             }
         } else if (!(tafu::g_taItemUseCooldown & 1)) {
-            tafu::StrPcb_SetStatusBits(tafu::StrPcb_GetInstance(), 4, 0);
-            tafu::StrPcb_SetStatusBits(tafu::StrPcb_GetInstance(), 8, 0);
+            StrPcb_SetStatusBits(StrPcb_GetInstance(), 4, 0);
+            StrPcb_SetStatusBits(StrPcb_GetInstance(), 8, 0);
         } else {
-            StrPcb_ClearStatusBits(tafu::StrPcb_GetInstance(), 4);
-            StrPcb_ClearStatusBits(tafu::StrPcb_GetInstance(), 8);
+            StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
+            StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
         }
     }
     if (!tafu::g_taFirstFrameDone) tafu::g_taFirstFrameDone = 1;

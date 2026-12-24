@@ -2206,3 +2206,7 @@ declarations: DbgParticle.anim is unsigned char[0xE8] while the merged AnimState
 (its d[8] tail is probably d[4]; not checked).
 PathCursor (PathCursor.cpp) not done: its callers pass g_pathSystem and RivalWaypoint views,
 and ThinkBoxCreate.cpp carries a mkgp2-pc patch.
+2026-12-24 (lane 1): TaMode_FrameUpdate_private.h no longer declares StrPcb_GetInstance /
+SetStatusBits / ClearStatusBits, GetRaceContextPtr or ItemObjectManager_PerFrameUpdate inside
+namespace tafu (they clashed with StrPcbDevice.h / RaceContext.h, which TaModeInitPrivate.h
+includes first, in the host build); TaMode_FrameUpdate.cpp calls the global ones.
