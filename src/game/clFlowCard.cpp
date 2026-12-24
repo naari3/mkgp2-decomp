@@ -124,13 +124,7 @@ unsigned char PlayerData_HasItem(void *pd, int id, int a);
 #include "game/clGame.h"
 void PlayStats_IncCardRewrite(void);
 
-unsigned char card_eject_state_machine(void);
-void card_eject_init(void);
-unsigned char card_rw_kick_state_machine(void);
-int Sci2Card_GetPrintErrorCode(void);
-unsigned char Sci2Card_IsCardInReader(void);
-unsigned char Sci2Card_GetReceiptTestFlag(void);
-int Sci2Card_GetUnpackStatusCode(void);
+#include "game/Sci2CardRW.h"
 }
 
 static inline InputState *GetInput() {
@@ -278,8 +272,6 @@ void CreditMgr_TryConfirmPlay(int slot);
 void card_save_trigger(int a);
 unsigned char CardSave_Tick(void);
 int CardRW_GetSubState(void);
-int card_rw_get_substate(void);
-unsigned char card_rw_state_machine(void);
 }
 
 
@@ -386,14 +378,7 @@ struct CardRead {
 
 extern "C" {
 extern unsigned char g_cardUse;
-unsigned char card_cleaning_state_machine(void);
-void card_send_cleaning_cmd_init(void);
-void card_send_ping_cmd_init(void);
-void card_send_read_cmd_init(void);
-unsigned char card_ping_state_machine(void);
-unsigned char card_read_tick(void);
 unsigned char Sci2Card_WaitPingStatus(void);
-void Sci2Card_ResetRetryAndStatus(void);
 void Sci2Card_BeginSpace(void);
 struct Sci2Card *Sci2Card_Singleton_Get(void);
 #include "game/Sci2Card_Status.h"
