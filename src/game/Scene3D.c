@@ -6,7 +6,9 @@
  * generated in the reverse of this order, the class's type-info name is
  * written ahead of them (0x802E96C4, right behind the zero vector), and the
  * string literals follow in the order the functions are generated. The
- * class itself is C++ (vtable at 0); the C part names it as struct clCamera. */
+ * class itself is C++ (vtable at 0). The members after Render were C
+ * functions on struct clCamera until 12-24; they keep those names as
+ * symbols (CObj_*, Scene3D_SetupProjection, Scene3D_GetCameraPos; json). */
 #pragma cplusplus on
 #include "game/types/clCamera.h"
 #pragma cplusplus reset
@@ -174,139 +176,136 @@ void clCamera::DebugFlush() {
 }
 
 void clCamera::Render() { HSD_CObjEndCurrent(this); }
-#pragma cplusplus reset
-C_REGION_BEGIN
-float (*CObj_GetViewMatrix_Cached(struct clCamera *self))[4] {
-    if (self->archive == 0) return 0;
-    return *HSD_CObjGetViewingMtxPtr(self->cobj);
+float (*clCamera::GetViewMatrix_Cached())[4] {
+    if (this->archive == 0) return 0;
+    return *HSD_CObjGetViewingMtxPtr(this->cobj);
 }
 
-float (*CObj_GetProjMatrix_Cached(struct clCamera *self))[4] {
-    if (self->archive == 0) return 0;
-    return HSD_CObjGetInvViewingMtxPtr(self->cobj);
+float (*clCamera::GetProjMatrix_Cached())[4] {
+    if (this->archive == 0) return 0;
+    return HSD_CObjGetInvViewingMtxPtr(this->cobj);
 }
 
-int CObj_GetEyePosition(struct clCamera *self, void *output) {
-    if (self->archive == 0) return 0;
-    HSD_CObjGetEyePosition(self->cobj, output);
+int clCamera::GetEyePosition(void *output) {
+    if (this->archive == 0) return 0;
+    HSD_CObjGetEyePosition(this->cobj, output);
     return 1;
 }
 
-int CObj_GetInterest(struct clCamera *self, void *output) {
-    if (self->archive == 0) return 0;
-    HSD_CObjGetInterest(self->cobj, output);
+int clCamera::GetInterest(void *output) {
+    if (this->archive == 0) return 0;
+    HSD_CObjGetInterest(this->cobj, output);
     return 1;
 }
 
-int CObj_LinePath_Step(struct clCamera *self, float *matrix,
-                      float height, float y, float z) {
+int clCamera::LinePath_Step(float *matrix, float height, float y, float z) {
     LinePoint vector;
     float x = 0.0f;
-    if (self->archive == 0) return 0;
+    if (this->archive == 0) return 0;
     vector.x = matrix[3];
     vector.y = matrix[7] + height;
     vector.z = matrix[11];
-    CObj_ApplyViewport(self, &vector);
+    ApplyViewport(&vector);
 
-    if (self->mode == 1) {
+    if (this->mode == 1) {
         float a;
         double radians;
-        x = -(self->radius * (float)sin((float)(0.017453292519943295 * self->angle)));
-        z = self->radius * (float)cos((float)(0.017453292519943295 * self->angle));
-        a = 280.0f + self->angle;
+        x = -(this->radius * (float)sin((float)(0.017453292519943295 * this->angle)));
+        z = this->radius * (float)cos((float)(0.017453292519943295 * this->angle));
+        a = 280.0f + this->angle;
         if (a >= 360.0f) a -= 360.0f;
         radians = 0.017453292519943295 * a;
-        self->offsetX = -(13.0f * (float)sin((float)radians));
-        self->offsetY = y - 5.0f;
-        self->offsetZ = 13.0f * (float)cos((float)radians);
+        this->offsetX = -(13.0f * (float)sin((float)radians));
+        this->offsetY = y - 5.0f;
+        this->offsetZ = 13.0f * (float)cos((float)radians);
         {
             float behind = 195.0f;
             float step = 0.8f;
-            a = behind + self->angle;
+            a = behind + this->angle;
             if (a >= 360.0f) a -= 360.0f;
-            self->yaw = 180.0f - a;
-            a = self->angle + step;
+            this->yaw = 180.0f - a;
+            a = this->angle + step;
         }
-        self->angle = a;
-        if (a >= 360.0f) self->angle -= 360.0f;
-    } else self->radius = z;
+        this->angle = a;
+        if (a >= 360.0f) this->angle -= 360.0f;
+    } else this->radius = z;
 
     vector.x = x;
     vector.y = y;
     vector.z = z;
-    if (self->mode == 1) {
+    if (this->mode == 1) {
         vector.x += matrix[3];
         vector.y += matrix[7];
         vector.z += matrix[11];
     } else C_MTXMultVec(matrix, &vector, &vector);
-    CObj_LoadIntoGX(self, &vector);
+    LoadIntoGX(&vector);
 
-    if (self->recording == 1 && self->pointCount > 10) {
-        float dz = matrix[11] - self->points[1][2];
-        float dx = matrix[3] - self->points[1][0];
+    if (this->recording == 1 && this->pointCount > 10) {
+        float dz = matrix[11] - this->points[1][2];
+        float dx = matrix[3] - this->points[1][0];
         float distance = MathInline_sqrtf(dx * dx + dz * dz);
         if (distance < 100.0f) {
             int i;
             DebugTextOutput(1, "stLine2 line_no1[] = {\n");
-            for (i = 1; i < self->pointCount; ++i)
-                DebugTextOutput(1, "\tLINE1(% 14ff, % 14ff, % 14ff),\n", self->points[i][0], self->points[i][1], self->points[i][2]);
-            DebugTextOutput(1, "\tLINE_END(%d),\n", self->pointCount - 1);
+            for (i = 1; i < this->pointCount; ++i)
+                DebugTextOutput(1, "\tLINE1(% 14ff, % 14ff, % 14ff),\n", this->points[i][0], this->points[i][1], this->points[i][2]);
+            DebugTextOutput(1, "\tLINE_END(%d),\n", this->pointCount - 1);
             DebugTextOutput(1, "};\n");
             DebugTextOutput(1, "\n");
-            self->recording = 0;
+            this->recording = 0;
         }
     }
-    if (self->recording == 1) {
-        float dx = matrix[3] - self->points[self->pointCount - 1][0];
-        float dz = matrix[11] - self->points[self->pointCount - 1][2];
+    if (this->recording == 1) {
+        float dx = matrix[3] - this->points[this->pointCount - 1][0];
+        float dz = matrix[11] - this->points[this->pointCount - 1][2];
         float distance = MathInline_sqrtf(dx * dx + dz * dz);
-        if (self->pointCount < 1024 && distance >= 100.0f) {
-            self->points[self->pointCount][0] = matrix[3];
-            self->points[self->pointCount][1] = matrix[7];
-            self->points[self->pointCount][2] = matrix[11];
-            ++self->pointCount;
+        if (this->pointCount < 1024 && distance >= 100.0f) {
+            this->points[this->pointCount][0] = matrix[3];
+            this->points[this->pointCount][1] = matrix[7];
+            this->points[this->pointCount][2] = matrix[11];
+            ++this->pointCount;
         }
     } else {
-        self->points[0][0] = matrix[3];
-        self->points[1][1] = matrix[3];
-        self->points[2][2] = matrix[3];
+        this->points[0][0] = matrix[3];
+        this->points[1][1] = matrix[3];
+        this->points[2][2] = matrix[3];
     }
     return 1;
 }
 
-int CObj_SetWorldMatrix(struct clCamera *self, const void *matrix) {
+int clCamera::SetWorldMatrix(const void *matrix) {
     HSD_CObj *camera;
-    if (self->archive == 0) return 0;
-    camera = (HSD_CObj *)self->cobj;
+    if (this->archive == 0) return 0;
+    camera = (HSD_CObj *)this->cobj;
     if (camera == 0) __assert("cobj.h", 0x1A2, "cobj");
     camera->flags |= 0x80000002;
     PSMTXCopy(matrix, camera->view_mtx);
     return 1;
 }
 
-int CObj_LoadIntoGX(struct clCamera *self, const void *value) {
-    if (self->archive == 0) return 0;
-    HSD_CObjSetEyePosition(self->cobj, value);
+int clCamera::LoadIntoGX(const void *value) {
+    if (this->archive == 0) return 0;
+    HSD_CObjSetEyePosition(this->cobj, value);
     return 1;
 }
 
-int CObj_ApplyViewport(struct clCamera *self, const void *value) {
-    if (self->archive == 0) return 0;
-    HSD_CObjSetInterest(self->cobj, value);
+int clCamera::ApplyViewport(const void *value) {
+    if (this->archive == 0) return 0;
+    HSD_CObjSetInterest(this->cobj, value);
     return 1;
 }
 
-int Scene3D_SetupProjection(struct clCamera *scene, float fov, float aspectIn) {
+int clCamera::SetupProjection(float fov, float aspectIn) {
     float aspect;
 
-    if (scene->archive == 0) {
+    if (this->archive == 0) {
         return 0;
     }
-    HSD_CObjSetPerspective(scene->cobj, fov, aspectIn);
-    if (HSD_CObjGetProjectionType(scene->cobj) == 1) {
-        aspect = HSD_CObjGetAspect(scene->cobj);
-        Frustum_Build(scene->projection, 0.017453292f * HSD_CObjGetFov(scene->cobj), aspect,
-                    scene->nearClip, scene->farClip);
+    HSD_CObjSetPerspective(this->cobj, fov, aspectIn);
+    if (HSD_CObjGetProjectionType(this->cobj) == 1) {
+        aspect = HSD_CObjGetAspect(this->cobj);
+        Frustum_Build(this->projection, 0.017453292f * HSD_CObjGetFov(this->cobj), aspect,
+                    this->nearClip, this->farClip);
     } else {
         /* Block scope: declared at file scope before the definition in the
          * clCamera part, the two strings would go to .data. */
@@ -317,20 +316,19 @@ int Scene3D_SetupProjection(struct clCamera *scene, float fov, float aspectIn) {
     return 1;
 }
 
-void Scene3D_GetCameraPos(struct clCamera *scene3d, float *fov, float *aspect) {
-    if (scene3d->archive != 0) {
-        HSD_CObjGetPerspective(scene3d->cobj, fov, aspect);
+void clCamera::GetCameraPos(float *fov, float *aspect) {
+    if (this->archive != 0) {
+        HSD_CObjGetPerspective(this->cobj, fov, aspect);
     }
 }
 
-void CObj_UnprojectPoint(struct clCamera *self, float x, float y, float z,
-                         float *outX, float *outY, float *outZ) {
+void clCamera::UnprojectPoint(float x, float y, float z, float *outX, float *outY, float *outZ) {
     float matrix[3][4];
     float vector[3];
     const void *source;
 
-    if (self->archive == 0) source = 0;
-    else source = HSD_CObjGetViewingMtxPtr(self->cobj);
+    if (this->archive == 0) source = 0;
+    else source = HSD_CObjGetViewingMtxPtr(this->cobj);
     PSMTXCopy(source, matrix);
     vector[0] = x;
     vector[1] = y;
@@ -341,8 +339,8 @@ void CObj_UnprojectPoint(struct clCamera *self, float x, float y, float z,
     if (outZ != 0) *outZ = vector[2];
 }
 
-void CObj_ProjectPoint(struct clCamera *self, float *outX, float *outY,
-                       float *outZ, float *outDepth, float x, float y, float z)
+void clCamera::ProjectPoint(float *outX, float *outY, float *outZ, float *outDepth, float x, float y,
+                            float z)
 {
     float projection[7];
     float viewport[6];
@@ -352,29 +350,29 @@ void CObj_ProjectPoint(struct clCamera *self, float *outX, float *outY,
 
     GXGetProjectionv(projection);
     GXGetViewportv(viewport);
-    matrix = Scene3D_GetView(self);
+    matrix = Scene3D_GetView(this);
     GXProject(x, y, z, *matrix, projection, viewport, outX, outY, outDepth);
     point = s_cameraOrigin;
     point.x = x;
     point.y = y;
     point.z = z;
-    HSD_CObjSetupViewingMtx(self->cobj);
-    matrix = Scene3D_GetView(self);
+    HSD_CObjSetupViewingMtx(this->cobj);
+    matrix = Scene3D_GetView(this);
     PSMTXMultVec(*matrix, &point, &transformed);
     *outZ = transformed.z;
 }
 
-int CObj_UpdatePerspParam(struct clCamera *self, float farPlane)
+int clCamera::UpdatePerspParam(float farPlane)
 {
     float aspect;
-    if (!self->archive) {
+    if (!this->archive) {
         return 0;
     }
-    self->farClip = farPlane;
-    if (HSD_CObjGetProjectionType(self->cobj) == 1) {
-        aspect = HSD_CObjGetAspect(self->cobj);
-        Frustum_Build(self->projection, 0.017453292f * HSD_CObjGetFov(self->cobj),
-                    aspect, self->nearClip, self->farClip);
+    this->farClip = farPlane;
+    if (HSD_CObjGetProjectionType(this->cobj) == 1) {
+        aspect = HSD_CObjGetAspect(this->cobj);
+        Frustum_Build(this->projection, 0.017453292f * HSD_CObjGetFov(this->cobj),
+                    aspect, this->nearClip, this->farClip);
     } else {
         /* Block scope: declared at file scope before the definition in the
          * clCamera part, the two strings would go to .data. */
@@ -384,4 +382,5 @@ int CObj_UpdatePerspParam(struct clCamera *self, float farPlane)
     }
     return 1;
 }
-C_REGION_END
+#pragma cplusplus reset
+
