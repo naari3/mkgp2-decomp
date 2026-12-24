@@ -22,7 +22,7 @@ unsigned char CardSession_PollFsmStatus();
 void PostRace_StartScoreEntryFlow();
 void PostRace_StartScoreEntryFlow_WithCardSave();
 unsigned char Sci2Card_BeginCleaning();
-unsigned char Sci2Card_BeginReset();
+unsigned char Sci2Card_BeginReset(void);
 unsigned char Sci2Card_PrintReceipt_PollState();
 unsigned char Sci2Card_WaitCleaningComplete();
 unsigned char Sci2Card_WaitResetComplete();
@@ -1174,7 +1174,7 @@ static inline unsigned char Renew_HasFatalError(TestPage *self)
 extern "C"{
 
 unsigned char CardPrintJob_KickFontTransfer_p14();
-unsigned char CardPrintJob_TickFontTransfer();
+unsigned char CardPrintJob_TickFontTransfer(void);
 }
 static inline void HardwareInit_DrawItems(TestPage *self, MenuItem *it, int sel)
 {

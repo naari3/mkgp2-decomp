@@ -301,7 +301,7 @@ Vec3_Add_DestFirst(pos, pos, &step);
 /* ==== game/Item.c (0x800d8ff0) ==== */
 typedef unsigned char u8;
 extern u8 g_finalLapCoinJumpEnabled;
-extern int ItemAlias_HitRemapLookup(int alias);
+extern int ItemAlias_HitRemapLookup(int srcId);
 extern int ItemAlias_DestToSource(int alias, int zero);
 extern u8 ItemAliasTable_LookupSlotIndex(u8 source);
 void Item_PrepareHitRebound(ItemObject *item, Vec *rebound, Vec *oldPosition,
@@ -478,7 +478,7 @@ return 0;
 }
 
 /* ==== game/ItemMotion.c (0x800d957c) ==== */
-extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int mode);
+extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
 int Item_AdvanceProjectileGravity(ItemObject *item, float *height,
 float targetHeight, float heightStep,
 float gravity)
@@ -627,8 +627,7 @@ extern void DrawEffect_TrailDot_Spawn(const Vec *position, const Vec *velocity,
 signed char effect, const Vec *normal);
 extern void Vec3_OrthoProjectThenScaleByLen(Vec *out, const Vec *velocity,
 const Vec *normal);
-extern unsigned char ItemObject_RaycastWallStub(Vec *from, Vec *to,
-Vec *hitPosition, Vec *normal);
+extern unsigned char ItemObject_RaycastWallStub(Vec *from, Vec *to, Vec *outPos, Vec *outNormal);
 void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect)
 {
 Vec soundPosition;
@@ -715,8 +714,7 @@ item->scale = (0.9f) * item->scale + (0.1f) * scalar;
 
 /* ==== game/ItemHoming.c (0x800d9d74) ==== */
 #include "game/types/Float3.h"
-extern unsigned char ItemObject_RaycastWallStub(Vec *from, Vec *to,
-Vec *hit, Vec *normal);
+extern unsigned char ItemObject_RaycastWallStub(Vec *from, Vec *to, Vec *outPos, Vec *outNormal);
 #include "game/clGame.h"
 extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *context, int index);
 static inline float ItemHoming_GetTargetYaw(const Vec *origin, struct KartDriver *driver)
@@ -1213,8 +1211,7 @@ ItemCategoryBudget_Decrement(item->common.driver->itemStats, item->kind);
 typedef struct HitMtx44 { float m[4][4]; } HitMtx44;
 #include "game/ItemEffectBusPrivate.h"
 #include "game/types/HitItem.h"
-extern void ItemHit_Dispatch(ItemObject *item, signed char mode,
-Vec *position, KartDriver *driver);
+extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 #include "game/ItemEffectBus.h"
 static inline unsigned char HitEffect_HasProtected(const ItemEffectBus *effects)
 {
@@ -2351,13 +2348,6 @@ extern signed char ItemClass_GetCategory(int idx);
 extern void RankLog_OnOpponentDefeated(struct clRankLog *log, int team, int flag);
 }
 
-static inline void Timer_Tick(unsigned int *t)
-{
-    if (*t != 0) {
-        (*t)--;
-    }
-}
-
 static inline int ItemCollision_IsContactActive(ItemObject *self)
 {
     ItemWorkCommon *w;
@@ -2387,25 +2377,6 @@ static inline int ItemCollision_IsContactActive(ItemObject *self)
         return 0;
     }
     return 0;
-}
-
-static inline KartDriver *ItemCollision_GetContactKart(ItemObject *self)
-{
-    ItemWorkCommon *w;
-    int slot;
-
-    if (self == 0) {
-        return 0;
-    }
-    w = &self->common;
-    if (w->contactState == 0) {
-        return 0;
-    }
-    slot = w->contactSlot;
-    if (slot == -1) {
-        return 0;
-    }
-    return RaceContextSlot_GetIfAlive(GetRaceContextPtr(), slot)->targetKart;
 }
 
 static inline unsigned char ItemCollision_HasFlag(ItemEffectBus *st, unsigned long long mask)
@@ -2496,11 +2467,11 @@ extern "C" int ItemCollision_Check(ItemObject *self)
         return 0;
     }
     w = &self->common;
-    Timer_Tick(&w->hitCooldown);
+    DrawEffect_TickTimer(&w->hitCooldown);
     if (!ItemCollision_IsContactActive(self)) {
         return 0;
     }
-    kart = ItemCollision_GetContactKart(self);
+    kart = ItemHit_GetContactKart(self);
     if (kart == 0) {
         return 5;
     }

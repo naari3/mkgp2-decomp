@@ -37,7 +37,7 @@ void Object_SetJObjScaleXYZ(clNormal3D *obj, float x, float y, float z);
 void Object_SetJObjPositionXYZ(clNormal3D *obj, float x, float y, float z);
 void Object_DriveAnimMatrix(clNormal3D *n);
 void clNormal3D_Exec(clNormal3D *n);
-void clNormal3D_SetAnimLoop(clNormal3D *n, float t, struct clNormal3D *anim, float a, float b, float c);
+int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *n);
 void ObjectTree_BlendOrCopy_Timed(clNormal3D *n, HSD_JObj *src, HSD_JObj *dst, float t, int a);
 HSD_JObj *ResolveJointByName(clNormal3D *n, const char *name);

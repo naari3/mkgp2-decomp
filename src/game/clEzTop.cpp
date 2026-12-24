@@ -53,7 +53,7 @@ clSceneInterface *clMnSystem_Create();
 void JobRunner_GetInstance();
 int SetTimerModeEnabled(int); int SetCourseParams(int, int, int, int);
 int VSMode_SeedRandomItemSequence(int, int, int);
-int GetDisplayBufferIndex();
+int GetDisplayBufferIndex(void);
 int RaceSlot_InitSlot(int, int, int, int, int);
 int RaceSlot_SetItemSlotByte(int, int, unsigned char);
 void SetKartVariant(int); void SetTableVariant(int);

@@ -85,7 +85,7 @@ extern "C" {
 void *AllocArray(int size);
 void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);
 void Object_SetJObjRotationY(struct clNormal3D *, float);
-void clNormal3D_SetAnimLoop(struct clNormal3D *, float, int, float, float, float);
+int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 void clNormal3D_Exec(struct clNormal3D *);
 #include "game/Terrain.h"
 /* .rodata: per-character half extents of the kart box BananaField_TestHitBox

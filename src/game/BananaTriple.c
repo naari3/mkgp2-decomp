@@ -56,7 +56,7 @@ extern void Vec3_AddNormalizedXZ(ItemObject *, Vec *, Vec *);
 static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *owner, Vec *pos, Vec dir) { Vec3_AddNormalizedXZ(owner, pos, &dir); }
 #define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
 struct KartDriver;
-extern void ItemHit_Dispatch(ItemObject *, int, Vec *, struct KartDriver *);
+extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 struct SpriteSlot;
 #include "game/SpriteSlot.h"
 void Item_DecayVelocityScalar(struct ItemObject *, float);
@@ -246,8 +246,8 @@ extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemHitRegistry.h"
 extern void ItemObject_DecrementCategoryBudget(struct ItemObject *self);
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
-extern int Item_AdvanceFallingDrop(ItemObject *self, float gravity, int *landed, float *groundY);
-extern int Item_AdvanceProjectileSimple(float a, float b, ItemObject *self, void *groundY);
+extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
+extern int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *item, float *height);
 #ifdef __MWERKS__
 struct Vec;
 extern void Item_BendVelocityByGroundProbe(struct Vec *vel, Vec pos, float yaw, float speed, float pitch);
@@ -258,16 +258,16 @@ static inline void Item_BendVelocityByGroundProbe_ByValue(struct Vec *vel, Vec p
 #define Item_BendVelocityByGroundProbe Item_BendVelocityByGroundProbe_ByValue
 #endif
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
+extern void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect);
 static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
-extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
+extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_ComputeYawRelativeApproach(struct Vec *, struct KartDriver *, Vec *, Vec *);
+extern void Item_ComputeYawRelativeApproach(Vec *out, struct KartDriver *kart, const Vec *position, const Vec *direction);
 static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, struct KartDriver *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
-extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
-extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, struct Vec *pos);
+extern void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
+extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
 #ifdef __MWERKS__
 extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float a, float b);
 #else
@@ -284,7 +284,7 @@ extern float Item_ProbeLateralGroundPitch(Vec *, float, float, float);
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, float a, float b) { return Item_ProbeLateralGroundPitch(&pos, yaw, a, b); }
 #define Item_ProbeLateralGroundPitch Item_ProbeLateralGroundPitch_ByValue
 #endif
-extern void Item_RenderCharacterScaledFromJoint12(ItemObject *self, Vec a, Vec b, int flag, float s);
+extern void Item_RenderCharacterScaledFromJoint12(ItemObject *item, Vec offset, Vec euler, int mode, float scale);
 extern void Item_SpawnGroundExplosionAndFX(ItemObject *self);
 #ifdef __MWERKS__
 extern void KartDriver_TransformWorldToLocalY0(struct Vec *dst, Vec src, struct KartDriver *kart);

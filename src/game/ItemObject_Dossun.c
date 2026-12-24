@@ -153,12 +153,12 @@ void Dossun_State2_Drop(ItemObject *self, DossunWork *w)
 
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 struct Vec;
-extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, struct Vec *pos);
-extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
+extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
+extern void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
 #include "game/SoundMgr_SE.h"
-extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
+extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
+extern void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect);
 static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #include "game/ItemHitRegistry.h"
@@ -190,7 +190,7 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, flo
 extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
 #include "game/types/DrawEffect.h"
-extern void ItemHit_Dispatch(ItemObject *self, int a, struct Vec *pos, int b);
+extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 
 static inline void Dossun_Kick(ItemObject *self, DossunWork *w)
 {

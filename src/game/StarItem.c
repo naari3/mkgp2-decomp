@@ -310,7 +310,7 @@ void StarItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern signed char ItemObject_GetGroundTypeAt();
+extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
 
 /* --- extern decls: sda21-referenced data --- */
 
@@ -383,7 +383,7 @@ void StarItem_FallRecoveryTick(ItemObject *item, ItemWorkCommon *work)
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-int ItemAlias_HitRemapLookup();
+int ItemAlias_HitRemapLookup(int srcId);
 #ifdef __MWERKS__
 #else /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress

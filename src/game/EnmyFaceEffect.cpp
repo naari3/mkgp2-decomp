@@ -133,32 +133,8 @@ static TEXPalette *sPalettes[12];
 static PalSlot sPalSlots[10];
 static unsigned char sLoaded;
 
-static inline void RotMtx(Mtx rot, float rx, float ry, float rz) {
-    float sx = Sinf_LUT_Wrap(rx);
-    float cx = Cosf_LUT_Wrap(rx);
-    float sy = Sinf_LUT_Wrap(ry);
-    float cy = Cosf_LUT_Wrap(ry);
-    float sz = Sinf_LUT_Wrap(rz);
-    float cz = Cosf_LUT_Wrap(rz);
-    rot[1][1] = sx;
-    rot[2][2] = sx;
-    rot[2][1] = -cx;
-    rot[1][2] = cx;
-    rot[0][0] = sy;
-    rot[2][2] *= sy;
-    rot[2][0] = cy;
-    rot[0][2] = -cy;
-    rot[0][0] *= sz;
-    rot[1][1] *= sz;
-    rot[1][0] = -cz;
-    rot[0][1] = cz;
-}
-
 /* The rotation part of a face matrix from three angles. */
-static inline void RotMtxVec(Vec3c &v, Mtx rot) {
-    float rz = v.z;
-    float ry = v.y;
-    float rx = v.x;
+static inline void RotMtx(Mtx rot, float rx, float ry, float rz) {
     float sx = Sinf_LUT_Wrap(rx);
     float cx = Cosf_LUT_Wrap(rx);
     float sy = Sinf_LUT_Wrap(ry);
@@ -194,7 +170,7 @@ static inline void MakeMtxVec(Mtx out, float s, const Vec3c &p, Vec3c &r) {
     PSMTXIdentity(rot);
     PSMTXScale(sc, s, s, s);
     PSMTXTrans(tr, p.x, p.y, p.z);
-    RotMtxVec(r, rot);
+    RotMtx(rot, r.x, r.y, r.z);
     PSMTXConcat(rot, sc, out);
     PSMTXConcat(tr, out, out);
 }
@@ -1303,7 +1279,7 @@ static void ReportLoadErrors(int line) {
 
 /* clEFacePoly::Trigger (0x8022BF2C): start the item reaction on the face
  * polygon and reset both models. Last in the source, first in the text. */
-extern "C" void clNormal3D_SetAnimLoop(struct clNormal3D *model, float a, int b, float c, float d, float e);
+extern "C" int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 
 void clEFacePoly::Trigger(int item) {
     effect->Start(item);

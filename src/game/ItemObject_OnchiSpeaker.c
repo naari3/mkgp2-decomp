@@ -285,7 +285,7 @@ void OnchiSpeaker_State2_Flight(ItemObject *item, OnchiFlightState *state)
 /* Held/launch/homing state for the Onchi Speaker item. */
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *, int);
-extern int ItemAlias_HitRemapLookup(int);
+extern int ItemAlias_HitRemapLookup(int srcId);
 extern float Vec3_ToYaw(Vec *);
 static inline void Item_BounceOffWall_ByValue(float a4, float a5, ItemObject *a0, Vec a1, int a2, int a3) { Item_BounceOffWall(a4, a5, a0, &a1, a2, a3); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue

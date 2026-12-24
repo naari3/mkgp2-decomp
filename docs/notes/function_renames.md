@@ -1628,6 +1628,33 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## Duplicate file-local inlines folded (12-24 22:35Z, fable thread)
+
+Static inlines only, no symbol changes. voice/RaceVoice.cpp:
+`Goal_SelectOther`, `SelectKartVoice`, `Goal_Select`, `RaceEvent_Select`
+are `SpriteVoice_Select`; `SelectEvent` is `Goal_SelectFirst`;
+`StopStream` is `StopCurrentVoice`. Item.c: `Timer_Tick` is
+`DrawEffect_TickTimer`. kartmove/KartMovement.cpp: `VecSet` is `SetV3`.
+Second pass (same-text inlines, same parameters): DrawEffectKartFx.c
+`SetPosition` is `VfxSlot_SetPositionFromVec_ByValue`; GabyouItem.cpp
+`DecayLifetime` is `TickDecayLifetime`; Item.c
+`ItemCollision_GetContactKart` is `ItemHit_GetContactKart`; KartItem.cpp
+`HSD_JObjMtxIsDirty_p8` is `HSD_JObjMtxIsDirty`; PcbConn.cpp
+`TCPConn_SendMask` is `TCPConn_SelectMask`; StrPcbDevice.cpp
+`StrPcb_HasErrorInt` is `HasErr`; clFlow.cpp `SetPosition` is
+`SpriteObj_SetPos`; KartMovement.cpp `MatrixIdentity` is `Identity`;
+RaceVoice.cpp `AdvanceGoalLine` is `RaceVoice_AdvanceGoalLine` and
+`Goal_EntryParticipant` is `MidRaceParticipant`.
+PcbConn.cpp: `TCPConn_AddReadSocket` and `TCPConn_AddWriteSocket` are
+one inline, `TCPConn_FdSet`. miyazakishare/DListUtil.c:
+`ExtendBounds__DList_Bounds` is `Extend__Bounds`
+(game/DListBoundsPrivate.h).
+EnmyFaceEffect.cpp: `RotMtxVec` is `RotMtx`. DrawEffectKartFx.c:
+`AdvanceTimers` and `Timers` are `DrawEffect_TickTimers`. The port
+patches of RaceVoice.cpp, DrawEffectKartFx.c, GabyouItemHeld.cpp,
+GabyouItem.cpp and Item.c fail on the same number of hunks before and
+after (5, 3, 3, 0, 0); the other units have no patch.
+
 ## Inlines replacing written-out blocks, second batch (12-24 22:10Z, fable thread)
 
 No function was renamed or moved. include/game/CupTileState_private.h is
@@ -2902,3 +2929,7 @@ callers stay void *.
 2026-12-24 (lane 2): 5 PathManager.cpp functions are PathManager members (types/PathManager.h); the symbols keep their C names through tools/extab_user_renames.json: Path_LookupMaxProgressOffset = LookupMaxProgressOffset, PathManager_GetEntrySubStruct = GetEntry, PathManager_RefreshFinishPositions = RefreshFinishPositions, Race_CompareKartProgress = CompareKartProgress, Path_ResetCursorForKart = ResetCursorForKart. Callers converted: clCrsDisp, clEnemyFace, clMrrDisp2, RaceScene_RenderPass, clGameBattle, RaceVoice, RivalRun.
 
 2026-12-24 (lane 2): CObj_SetMode is clCamera::SetMode (types/clCamera.h, defined in CObjLineBuffer.cpp); the symbol keeps the C name through tools/extab_user_renames.json, and configure.py adds game/CObjLineBuffer to the plain units that get the rename step (mkgp2-pc's configure.py needs the same line on the next sync).
+
+
+2026-12-24 (lane 3): header include/game/anon_8021BC44Types.h -> include/game/clCSSceneAccoladeTA_types.h, and anon_80224ECC_private.h -> clCSSceneGetRace_private.h (the units they belong to).
+2026-12-24 (lane 1): one prototype form for GetTextureByIdAndLang (10 files), clNormal3D_SetAnimLoop (`int (clNormal3D *, float, clNormal3D *source, float, float, float)`, 22 files incl. clNormal3D.h; the old third parameter `int`), GetDisplayBufferIndex (8; KartChoiceFinish's `signed char` and clEnemyFace.h's one-argument view are needed). Object_SetJObjPositionVec's definition takes `Vec *` (was `float *`); clNormal3D.h keeps `void *` because TransitionEffect sees dolphin's anonymous Vec.

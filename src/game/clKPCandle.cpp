@@ -19,7 +19,7 @@ void DebugPrintf(const char *, ...);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *);
 void HSD_JObjClearFlagsAll(HSD_JObj *, int);
 void HSD_JObjSetFlagsAll(HSD_JObj *, int);
-void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
+int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
 }
 

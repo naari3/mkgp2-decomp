@@ -144,7 +144,7 @@ void TextRenderer_Draw(void *, TextManager *, int);
 extern const float lbl_806DA588, lbl_806DA590, lbl_806DA594;
 extern const float lbl_806DA5C8, lbl_806DA5D8, lbl_806DA5DC;
 extern const int lbl_806DA854;
-int GetDisplayBufferIndex();
+int GetDisplayBufferIndex(void);
 void *SyncSlot_GetRecv();
 #include "game/clGame.h"
 extern const float lbl_806DA598, lbl_806DA5A8;

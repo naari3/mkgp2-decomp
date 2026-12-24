@@ -33,9 +33,7 @@ static inline void JObjAddRotationZ(HSD_JObj *jobj, float z) {
     }
     jobj->rotate.y += z;
     if (!(jobj->flags & 0x2000000)) {
-        if (jobj != 0 && !HSD_JObjMtxIsDirty(jobj)) {
-            HSD_JObjSetMtxDirtySub(jobj);
-        }
+        HSD_JObjSetMtxDirty(jobj);
     }
 }
 

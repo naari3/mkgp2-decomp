@@ -189,10 +189,10 @@ extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 extern int Object_BindMatrixSource(clNormal3D *obj, Mtx m, HSD_JObj *jobj);
 extern void Object_DriveAnimMatrix(clNormal3D *obj);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void ItemObject_WritePositionTo(struct ItemObject *, Vec3 *);
+extern void ItemObject_WritePositionTo(ItemObject *item, const Vec *position);
 static inline void ItemObject_WritePositionTo_ByValue(struct ItemObject *obj, Vec3 v) { ItemObject_WritePositionTo(obj, &v); }
 #define ItemObject_WritePositionTo ItemObject_WritePositionTo_ByValue
-extern void ItemObject_SetDirection(struct ItemObject *obj, Vec3 v); /* by value, as ItemTracker.c defines it */
+extern void ItemObject_SetDirection(ItemObject *item, Vec direction); /* by value, as ItemTracker.c defines it */
 extern void ItemObject_SetOwner(struct ItemObject *obj, int a, KartDriver *kart);
 extern void ItemObject_SetHomingTarget(struct ItemObject *obj, KartDriver *kart);
 #include "game/types/RearTarget.h"
@@ -1571,17 +1571,6 @@ void KartDriver_GetJointMatrix4x3(KartDriver *self, int idx, float out[4][4]) {
 typedef struct HSD_AObj HSD_AObj;
 typedef struct HSD_DObj HSD_DObj;
 typedef struct HSD_RObj HSD_RObj;
-static inline unsigned char HSD_JObjMtxIsDirty_p8(HSD_JObj *jobj) {
-    unsigned char result;
-    if (jobj == 0) {
-        __assert("jobj.h", 0x25D, "jobj");
-    }
-    result = 0;
-    if (!(jobj->flags & JOBJ_USER_DEFINED_MTX) && (jobj->flags & JOBJ_MTX_DIRTY)) {
-        result = 1;
-    }
-    return result;
-}
 static inline float (*JointMatrix_p8(HSD_JObj *jobj))[4] {
     return jobj == 0 ? 0 : HSD_JObjGetMtxPtr(jobj);
 }
@@ -2416,7 +2405,7 @@ HSD_JObj *ResolveJointByName(clNormal3D*,const char*);
 JointMatrix *KartDriver_GetJointByIdx(KartDriver*,int);
 #include "game/shadow.h"
 #include "game/types/clShadow.h"
-int clNormal3D_SetAnimLoop(clNormal3D*,float,clNormal3D*,float,float,float);
+int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 }
 extern "C"{
 extern int g_kartStartSlot; extern clShadow *g_raceCamera;

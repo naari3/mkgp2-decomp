@@ -74,7 +74,7 @@ HudPart *clMrrDisp2_Create(int layer);
 HudPart *clNameDisp_Create(int layer);
 HudPart *clNoDisp_Create(int layer);
 #include "game/Sci2CardRW.h"
-void SpriteHandle_DrawLayerMask(int flags);
+void SpriteHandle_DrawLayerMask(unsigned int mask);
 }
 
 HudPart *HudManager::CreatePart(int idx, unsigned char force) {

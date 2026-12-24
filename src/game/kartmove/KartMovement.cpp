@@ -321,12 +321,6 @@ extern "C" {
 #include "game/types/Vec3.h"
 extern const float lbl_806D9700;
 
-static inline void VecSet(Vec3 *d, float x, float y, float z) {
-    d->x = x;
-    d->y = y;
-    d->z = z;
-}
-
 static inline void RemoveComponent(Vec3 *v, Vec3 *n) {
     float d = v->x * n->x + v->y * n->y + v->z * n->z;
     v->x -= n->x * d;
@@ -355,7 +349,7 @@ unsigned char KartMovement::TryJump(float f) {
         return 0;
     }
     liftVelocity.y = lbl_806D9700 * (lbl_806D96D4 - orientation[1][1]) + lbl_806D9700 * f;
-    VecSet(&supportNormal, orientation[1][0], orientation[1][1], orientation[1][2]);
+    SetV3(&supportNormal, orientation[1][0], orientation[1][1], orientation[1][2]);
     RemoveComponent(&velocity, &supportNormal);
     fallVelocity.x = zero;
     fallVelocity.y = zero;
@@ -1517,12 +1511,6 @@ extern const float lbl_806D971C, lbl_806D97CC, lbl_806D97D0, lbl_806D9728;
 extern const double lbl_806D96F0;
 }
 
-static inline void MatrixIdentity(Matrix44 *a) {
-    for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) a->m[i][j] = 0.0f;
-    a->m[0][0] = a->m[1][1] = a->m[2][2] = a->m[3][3] = 1.0f;
-}
-
-
 static inline void MatrixMultiply(Matrix44 *dst, const Matrix44 *a, const Matrix44 *b) {
     float tmp[16];
     float *out;
@@ -1585,9 +1573,9 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *audio, float
     pos.Set(x, 0.0f, z);
     prev.Set(pos.x, pos.y, pos.z);
     yaw = angle;
-    MatrixIdentity(&orientation);
+    Identity(&orientation);
     Matrix44 rotation;
-    MatrixIdentity(&rotation);
+    Identity(&rotation);
     float radians = (float)(0.017453292519943295 * yaw);
     float c = (float)cos(radians);
     float sn = (float)sin(radians);
@@ -1596,7 +1584,7 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *audio, float
     MatrixMultiply(&rotation, &rotation, &orientation);
     orientation = rotation;
     for (int i = 0; i < 16; i++) ((float *)&previous)[i] = ((float *)&orientation)[i];
-    MatrixIdentity(&matrixD8);
+    Identity(&matrixD8);
     heading.Set(0.0f, 0.0f, 0.0f);
     velocityDelta.Set(0.0f, 0.0f, 0.0f);
     desiredVelocity.Set(0.0f, 0.0f, 0.0f);
@@ -1607,7 +1595,7 @@ CarMovementInit::CarMovementInit(void *o, unsigned char *cfg, void *audio, float
     response = 0.0f; damping = 0.0f; currentSpeed = 0.0f; wheelSpin = 0.0f; driveWheelSpin = 0.0f;
     v1ec.Set(0.0f, 0.0f, 0.0f);
     impulse.Set(0.0f, 0.0f, 0.0f);
-    MatrixIdentity(&matrix204);
+    Identity(&matrix204);
     hit = 0; frontHit = 0; rearHit = 0; hitTimer = 0; field24c = 1.0f; field250 = 0.0f;
     field1c0 = 0.0f; landed = 0;
     groundNormal.Set(0.0f, 1.0f, 0.0f);
@@ -1661,9 +1649,7 @@ float Car_Vec3CrossInPlace(Vec3 *a, const Vec3 *b) {
     float x = b->y * a->z - b->z * a->y;
     float y = b->z * a->x - b->x * a->z;
     float z = b->x * a->y - b->y * a->x;
-    a->x = x;
-    a->y = y;
-    a->z = z;
+    SetV3(a, x, y, z);
     return x + y + z;
 }
 

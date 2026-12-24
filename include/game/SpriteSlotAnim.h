@@ -8,7 +8,7 @@ struct clNormal3D;
 #ifdef __cplusplus
 extern "C" {
 #endif
-int clNormal3D_SetAnimLoop(struct clNormal3D *, float, struct clNormal3D *, float, float, float);
+int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 #ifdef __cplusplus
 }
 #endif

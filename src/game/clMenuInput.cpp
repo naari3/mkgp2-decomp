@@ -16,7 +16,7 @@ void operator delete(void *) throw();
 extern "C" {
 void ServiceButtonExtra_Set(unsigned char value);
 #include "game/clGame.h"
-void Sci2Card_PrintReceipt_StartFlow(int, int, int);
+unsigned char Sci2Card_PrintReceipt_StartFlow(int mode, unsigned char header, unsigned char retry);
 }
 
 #define CLMENUINPUT_DTOR_DEFINED

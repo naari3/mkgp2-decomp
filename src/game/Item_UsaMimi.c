@@ -12,7 +12,7 @@
 #include "game/MathLib.h"
 #include "game/clGame.h"
 
-extern signed char ItemObject_GetGroundTypeAt(struct Vec *, float *outY, int a);
+extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 

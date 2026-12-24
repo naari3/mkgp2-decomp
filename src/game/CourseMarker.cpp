@@ -44,7 +44,7 @@ extern float PSVECSquareMag(Vec3f *);
 extern double atan2(double, double);
 #include "game/MemoryManager_Alloc.h"
 extern void DebugPrintf(const char *, ...);
-extern void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
+extern int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 }
 
 #include "game/types/size_t.h"

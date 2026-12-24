@@ -169,9 +169,7 @@ void GabyouItem_OnHitFlush_2Eto31(ItemObject *item, ItemWorkCommon *context)
         }
         break;
     }
-    item->sprite.animated = 0;
-    item->state = ITEM_STATE_DONE;
-    item->step = ITEM_STEP_SETUP;
+    Finish(item);
 }
 }
 
@@ -227,9 +225,7 @@ void GabyouItem_OnImpactTick_2Eto31(ItemObject *item, ItemWorkCommon *context)
         decrement = 0.05f;
         item->sprite.alpha = lifetime - decrement;
         if (item->sprite.alpha < 0.0f) {
-            item->sprite.animated = 0;
-            item->state = ITEM_STATE_DONE;
-            item->step = ITEM_STEP_SETUP;
+            Finish(item);
             return;
         }
     }
@@ -275,7 +271,7 @@ void SpriteSlot_SetScale(SpriteSlot *, float);
 signed char ItemObject_GetGroundTypeAt(Vec, float *, int);
 #else
 #endif
-int ItemAlias_HitRemapLookup(int);
+int ItemAlias_HitRemapLookup(int srcId);
 static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *out, KartDriver *kart, Vec position, Vec direction) { Item_ComputeYawRelativeApproach(out, kart, &position, &direction); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 struct DrawEffect;

@@ -164,7 +164,7 @@ int SetCourseParams(int, int, int, int);
 void SetSyncTarget(int);
 unsigned char IsSyncReached();
 unsigned char *SyncSlot_GetRecv();
-int GetDisplayBufferIndex();
+int GetDisplayBufferIndex(void);
 CourseRecvSlot *PcbSlot_GetByIndex(int);
 }
 

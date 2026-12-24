@@ -20,10 +20,10 @@ extern "C" {
 void GabyouItem_BuildLocalTransformFromHandJoint(float, float, float, ItemObject *, int);
 struct KartDriver;
 unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
-void Item_InitLaunchFromKart(float, float, ItemObject *, const Vec *);
+void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
 int ItemHitRegistry_AddEntry(ItemObject *);
 unsigned char ItemHitRegistry_RemoveEntry(ItemObject *, unsigned int, int *);
-void Item_HomingScanAndSteer(ItemObject *, float *, int);
+void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
 void Item_DecayVelocityScalar(struct ItemObject *, float);
 int ItemCollision_Check(ItemObject *);
 #include "game/ItemAlias.h"
@@ -31,13 +31,13 @@ int ItemCollision_Check(ItemObject *);
 extern void Item_ComputeYawRelativeApproach(Vec *, struct KartDriver *, Vec *, Vec *);
 static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *out, struct KartDriver *kart, Vec position, Vec direction) { Item_ComputeYawRelativeApproach(out, kart, &position, &direction); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
-void ItemHit_Dispatch(ItemObject *, void *, int, int);
-int Item_CheckWallCollision(ItemObject *, Vec *, Vec *);
+void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
+int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, unsigned int, signed char);
+extern void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect);
 static inline void Item_BounceOffWall_ByValue(float horizontalScale, float verticalVelocity, ItemObject *item, Vec normal, unsigned int sound, signed char effect) { Item_BounceOffWall(horizontalScale, verticalVelocity, item, &normal, sound, effect); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
-int Item_AdvanceFallingDrop(ItemObject *, float, int *, float *);
+int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void DrawEffect_ItemHitBurst_Spawn(Vec *, Vec *, signed char);
 static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, signed char strength) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, strength); }
@@ -164,9 +164,7 @@ void GabyouItem_TickActive(ItemObject *item, ItemWorkCommon *context)
                 break;
             case 2:
                 context->launch = 0;
-                item->sprite.animated = 0;
-                item->state = ITEM_STATE_DONE;
-                item->step = ITEM_STEP_SETUP;
+                Retire(item);
                 break;
             }
             break;

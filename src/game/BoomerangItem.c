@@ -128,16 +128,16 @@ extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float 
 struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *driver);
 struct Vec;
-extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, struct Vec *pos);
+extern void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
 #include "game/ItemHitRegistry.h"
-extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
+extern void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
-extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
+extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
+extern void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect);
 static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
-extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *out, void *groundY);
+extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 #ifdef __MWERKS__
 #include "game/DrawEffectCallbacks.h"
 #else
@@ -164,7 +164,7 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, flo
 #endif
 extern int ItemCollision_Check(ItemObject *self);
 extern void KartDriver_CancelItem(struct KartDriver *kart);
-extern void ItemHit_Dispatch(ItemObject *self, int a, struct Vec *pos, int b);
+extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 
 static void Boomerang_FadeOut(ItemObject *self, BoomerangWork *w)
 {

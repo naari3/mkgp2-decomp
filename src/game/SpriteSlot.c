@@ -297,9 +297,7 @@ void SpriteSlot_SetRotationQuatFromVec(SpriteSlot *self, const Vec3 *v)
 
 void SpriteSlot_SetRotationQuat(SpriteSlot *slot, float x, float y, float z)
 {
-    if (slot->object != 0) {
-        JObj_SetRotationQuat(slot->object, x, y, z);
-    }
+    SpriteSlot_SetRotationQuatFromVec_Apply__SpriteSlot_SetRotationQuatFromVec(slot->object, x, y, z);
 }
 
 /* ---- SpriteSlot_SetPositionFromVec.c ---- */

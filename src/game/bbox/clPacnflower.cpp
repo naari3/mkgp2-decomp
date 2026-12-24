@@ -3,7 +3,7 @@
 extern "C" {
 #include "game/clGame.h"
 void DebugPrintf(const char *, ...);
-void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
+int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 #include "game/MemoryManager_Alloc.h"
 }
 /* This TU owns its rodata pool (0x803776C8..0x80377BC0); the ctor reaches

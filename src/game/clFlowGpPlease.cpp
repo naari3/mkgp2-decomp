@@ -27,10 +27,10 @@ void Sprite_Destroy(void *, int);
 int Round_GetLabelAnimId(int);
 short Cup_GetPanelSpriteId(int);
 void CardReward_RollRandomItem();
-void CardReward_Pick(int, int);
+int CardReward_Pick(int a, int b);
 
 
-int GetDisplayBufferIndex();
+int GetDisplayBufferIndex(void);
 }
 
 #include "game/FlowGpPleaseNodes.h"

@@ -8,7 +8,7 @@ extern "C" {
 #include "game/types/PrintErrorCaption.h"
 #include "game/SpriteHandle.h"
 extern PrintErrorCaption g_printErrorCaptions[];
-const char *GetTextureByIdAndLang(int, int);
+const char *GetTextureByIdAndLang(unsigned int id, int lang);
 }
 /* Shows a control at full size. An ordinary function in front of DrawError:
  * its 1.0 is numbered ahead of DrawError's literals, as in the target;

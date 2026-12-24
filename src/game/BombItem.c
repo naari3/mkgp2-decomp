@@ -93,14 +93,14 @@ void BombItem_DropAndSpawnExplosionTick(ItemObject *self)
 extern float KartFxParam_GetConst1p5(void *driver);
 extern void Item_PropagateHitToDriversInRadius(ItemObject *self, struct KartDriver *kart);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern unsigned char ItemObject_RaycastWallStub(Vec *, Vec *, Vec *, Vec *);
+extern unsigned char ItemObject_RaycastWallStub(Vec *from, Vec *to, Vec *outPos, Vec *outNormal);
 static inline unsigned char ItemObject_RaycastWallStub_ByValue(Vec from, Vec to, Vec *hit, Vec *normal) { return ItemObject_RaycastWallStub(&from, &to, hit, normal); }
 #define ItemObject_RaycastWallStub ItemObject_RaycastWallStub_ByValue
 extern double atan2(double y, double x);
 static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
 #define Mtx44_Translate Mtx44_Translate_ByValue
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern signed char ItemObject_GetGroundTypeAt(Vec *, float *, int);
+extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 #ifdef __MWERKS__

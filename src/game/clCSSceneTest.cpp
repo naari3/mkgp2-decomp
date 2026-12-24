@@ -43,11 +43,11 @@ char *Chara_GetName(int, int);
 void GXDrawDone();
 void PreviewModel_ClearLists();
 void *ItemRes_LookupByKey_Thunk(int);
-unsigned int Item_GetTier(unsigned int);
-unsigned int Item_GetOverlayIcon(unsigned int);
+unsigned int Item_GetTier(unsigned int itemDestId);
+unsigned int Item_GetOverlayIcon(unsigned int itemDestId);
 float *ItemClass_GetColor(int);
 int Cup_GetModelResource(int, int);
-int Item_GetIconSprite(int, int);
+unsigned int Item_GetIconSprite(unsigned int itemDestId, unsigned char *outAliasByte);
 char *Item_GetLocalizedName(int);
 char *Item_GetLocalizedVariantText(int, int);
 }

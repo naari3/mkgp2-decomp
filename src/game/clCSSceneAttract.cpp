@@ -111,7 +111,7 @@ extern void SoundChannels_ClearAll();
 #include "game/KartItemRender.h"
 extern void __construct_array();
 extern void __ct__10clNormal3DFPCcUc();
-void clNormal3D_SetAnimLoop(clNormal3D *o, float x, int a, float y, float z, float w);
+int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 #include "game/SpriteHandle.h"
 void *SceneCache_AcquireNormal(class SprScene *set, int id);
 void *SceneCache_AcquireModel(class SprScene *set, int id);

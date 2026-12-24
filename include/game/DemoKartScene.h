@@ -90,7 +90,7 @@ void DMAChannelManager_Init(void);
 void SoundChannels_ClearAll(void);
 #include "game/ItemObjectManager.h"
 void CourseObjectManager_Init(void);
-unsigned char clNormal3D_SetAnimLoop(clNormal3D *n, float x, struct clNormal3D *a, float y, float z, float w);
+int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 void clNormal3D_Exec(clNormal3D *n);
 void Object_RenderJObjTree(clNormal3D *n, int mask);
 void Object_DriveAnimMatrix(clNormal3D *n);

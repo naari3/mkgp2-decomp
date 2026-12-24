@@ -19,7 +19,7 @@
 
 extern void Item_AccelClampVelocity(struct ItemObject *, float accel, float maxv);
 extern void Item_DecayVelocityScalar(struct ItemObject *, float k);
-extern int Item_CheckWallCollision(struct ItemObject *, struct Vec *, int mode);
+extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 #ifdef __MWERKS__
 extern void Item_BounceOffWall(float restitution, float c, struct ItemObject *, Vec normal, int a, int b);
 #else
@@ -27,7 +27,7 @@ extern void Item_BounceOffWall(float restitution, float c, struct ItemObject *, 
 static inline void Item_BounceOffWall_ByValue(float restitution, float c, ItemObject *self, Vec normal, int a, int b) { Item_BounceOffWall(restitution, c, self, &normal, a, b); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
 #endif
-extern int Item_AdvanceFallingDrop(struct ItemObject *, float gravity, int *landed, float *groundY);
+extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 #ifdef __MWERKS__
 extern float Item_ProbeLateralGroundPitch(Vec pos, float yaw, float a, float b);
 #else
@@ -44,7 +44,7 @@ static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float yaw, flo
 extern void SoundMgr_PlaySE_Positional(int se, void *pos, int ch);
 extern void Item_PrepareHitRebound(ItemObject *, Vec *, Vec *, unsigned int *);
 struct KartDriver;
-extern void ItemHit_Dispatch(ItemObject *, int, int, struct KartDriver *);
+extern void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struct KartDriver *kart);
 #include "game/ShellPile.h"
 extern void Vec3_AddNormalizedXZ(ItemObject *, Vec *, Vec *);
 static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }
@@ -180,7 +180,7 @@ extern void Item_ComputeYawRelativeApproach(float *, struct KartDriver *, Vec *,
 static inline void Item_ComputeYawRelativeApproach_ByValue(float *vel, void *target, Vec pos, Vec curVel) { Item_ComputeYawRelativeApproach(vel, target, &pos, &curVel); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 extern void Item_InitLaunchFromKart(float k1, float k2, struct ItemObject *self, float *vel);
-extern void Item_RenderCharacterScaledFromJoint12(ItemObject *self, Vec ofs, Vec rot, int flag, float scale);
+extern void Item_RenderCharacterScaledFromJoint12(ItemObject *item, Vec offset, Vec euler, int mode, float scale);
 extern int SoundMgr_CountActiveSEInstances(int se);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress

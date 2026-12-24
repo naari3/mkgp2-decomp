@@ -1,5 +1,5 @@
-#ifndef GAME_ANON_8021BC44_TYPES_H
-#define GAME_ANON_8021BC44_TYPES_H
+#ifndef GAME_CLCSSCENEACCOLADETA_TYPES_H
+#define GAME_CLCSSCENEACCOLADETA_TYPES_H
 #include "game/ItemDisplay.h"
 
 #include "game/misc3d/Backup_Region.h"
@@ -223,7 +223,7 @@ void TextRow_AddText(TextRow *row, const char *text, unsigned char r, unsigned c
 void TextRow_Draw(TextRow *row);
 void SpritePairOwner_Tick(SpritePairOwner *p);
 void SpritePairOwner_Reset(SpritePairOwner *p);
-void *GetTextureByIdAndLang(int id, int lang);
+const char *GetTextureByIdAndLang(unsigned int id, int lang);
 int GetEarnedCoins(void);
 int GetCoinMilage(PlayerData *pd);
 int TaRecord_GetLastInsertedRank(void);
