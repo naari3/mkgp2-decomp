@@ -9000,6 +9000,16 @@ Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
   r29/r30. Where the target reuses the dead local's register (Start's 0x28
   T02 branch, both Advance calls), a fresh uncast local
   `FlowSceneList *list = self->seq.get();` takes that register.
+- CardCreate_Page.cpp SwitchTest_Page, `opt_propagation off` mark (lane 2,
+  12-24, after the fable thread's note): without the pragma, 34 lines off.
+  Dropping `ac` and dividing `phase` in place (`phase = phase / 64;`, the
+  prints use phase) gets 28, with every register right: what is left is
+  the three `/ 64` (srawi/addze), which the target computes right after the
+  clamps and ours computes inside `if (self->text != 0)` at each first use.
+  No better: a separate `ac` local (38), `/=` (42), the clamp in a `?:`
+  (60), fresh block locals (32), steer divided at its subtraction (36), the
+  divisions in a `do {} while (0)` (28), an early `goto` past the text
+  block (36).
 - car.cpp ItemEffectTable::TickStatus (lane 2, 12-24): the `void *fx`
   local typed `TornadoEffect *` swaps fx and the bus (r30/r31); with
   `fx = (TornadoEffect *)this->owner->tornado.get();`, a cast to its own
