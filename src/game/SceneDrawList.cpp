@@ -26,7 +26,7 @@ static inline TDrawSlot* FindSlot() {
     }
     return 0;
 }
-extern "C" int SceneDrawList_RegisterArchive(void* archive, int mode) {
+extern "C" int SceneDrawList_RegisterArchive(struct clRom *archive, int mode) {
     if (!archive) return -1;
     DrawArchive* desc=HSD_ArchiveGetPublicAddress(Archive_GetCurrent(archive),"scene_data");
     if (!desc) return -1;
