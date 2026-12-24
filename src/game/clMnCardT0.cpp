@@ -71,8 +71,10 @@ void clMnCardT0::Start() { clMnCardT0 *self = this;
         return;
     }
     mode = clMnSetting_GetInstance()->mode;
-    /* The casts to the list's own type below are not idle: without them the
-     * list and mode trade registers (r29/r30); the 0x28 branch wants none. */
+    /* fakematch (permuter): the casts of seq.get() to its own type below
+     * exist only for register allocation; without them the list and mode
+     * trade r29/r30 (the 0x28 branch wants none).
+     * natural: FlowSceneList *seq = self->seq.get(); */
     {
         FlowSceneList *seq = (FlowSceneList *)self->seq.get();
         seq->Add((clMnTaskInterface *)clMnTimeSprTask_Create(0, 8), 0);
