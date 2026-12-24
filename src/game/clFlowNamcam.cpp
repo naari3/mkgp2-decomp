@@ -42,12 +42,11 @@ extern "C" {
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
-void GX_BeginDraw(void);
+#include "game/G2DLoad.h"
 void GXTexModeSync(void);
 int GetDisplayBufferIndex(void);
 void *GetDisplayContext(int index);
 void DrawNamCamImage(void *ctx, void *tex, int w, int h, int fmt, u16 left, u16 top, u16 right, u16 bottom, int, int, int);
-void GX_EndDraw(int);
 void FlashFadeOverlay_Draw(void *overlay, f32, f32, f32, f32, f32, f32);
 #include "game/PCBCheck.h"
 void ResetIOPorts(void);
@@ -57,9 +56,9 @@ void NamCam_LoadImage(void *handle, void *tex, void *out);
 void NamCam_End(void);
 void NamCam_Init(void);
 void SetSyncTarget(int);
-int GetCoinMilage(PlayerData *playerData);
+#include "game/PlayerData.h"
 int rand(void);
-u8 IsCardValid(void);
+#include "game/SpriteGroupCreate.h"
 #include "game/MemoryManager_Alloc.h"
 void MemoryManager_Free(void *p);
 

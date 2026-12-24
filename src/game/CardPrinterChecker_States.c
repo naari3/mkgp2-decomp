@@ -19,12 +19,7 @@ extern BackupData g_backupData;
 void DebugPrintf(const char *fmt, ...);
 void TexMgr_DrawText_Format_Variant3(int mode, float x, float y, const char *fmt, ...);
 
-unsigned char card_eject_state_machine(void);
-unsigned char card_cleaning_state_machine(void);
-unsigned char card_eject_init(void);
-unsigned char card_send_cleaning_cmd_init(void);
-int Sci2Card_GetPrintErrorCode(void);
-unsigned char Sci2Card_IsCardInReader(void);
+#include "game/Sci2CardRW.h"
 int Sci2Card_ClassifyStatusToCode(void);
 unsigned char Sci2Card_WaitCleaningComplete(void);
 typedef struct Sci2Card Sci2Card; /* game/types/Sci2Card.h */

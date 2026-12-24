@@ -1628,6 +1628,30 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## clFlowBtPlease.cpp writes its own weak tables (12-24, fable thread)
+
+- src/game/autodata/data_8049B550.c and rodata_8039C600.c are gone, and
+  lbl_8039C600 with them; clFlowBtPlease.cpp's .data now ends at
+  0x8049B5C8 and its .rodata at 0x8039C658. No function changed.
+- include/game/types/clMenuNode.h: new switch MENUNODE_WEAK_TABLE
+  (Update and Draw declared inline), set by clFlowBtPlease.cpp only.
+- src/game/autodata/data_80491200.c is gone: clKPChara.cpp's .data ends
+  at 0x80491218 (CLMAPEFFECTPARTS_WEAK_TABLE, new switch in
+  include/game/types/clMapEffectParts.h).
+- src/game/autodata/rodata_803F1048.c is gone, lbl_803F1048 and
+  lbl_803F105C with it: KartAlertPanel.cpp defines
+  CLCOUNTERS_INLINE_DTORS and its .rodata ends at 0x803F1070.
+
+
+- src/game/autodata/sdata_806CF198.c is gone: g_taGhostItemUses and
+  g_taFinishTime are defined in src/game/TaMode_FrameUpdate.cpp, and the
+  two RTTI records (GameModeBase_RTTI_806CF1A0,
+  __RTTI__16clGameTimeAttack) are the ones the compiler writes for the
+  unit. No name changed.
+- src/game/autodata/sdata_806D09C8.c is gone: g_pendingEnding is an
+  `int` defined in src/game/RoundResult.cpp (it was `int[2]`, the second
+  word being padding).
+
 ## AI_GetHitCooldown.c and PathRule.c are the head of clEnemyParam.cpp (12-24, fable thread)
 
 - src/game/AI_GetHitCooldown.c and src/game/PathRule.c are gone; their
@@ -2623,3 +2647,4 @@ callers stay void *.
 2026-12-24 (lane 1): clCSSceneAttract takes SetActiveCamera from BootDispatcher.h (passes the clShadow) and the clItemBoxManager functions and g_itemBoxManager from clItemBoxManager.h / types/clItemBoxManager.h instead of its void * and VObj * views.
 
 2026-12-24 (lane 2): src/game/Items.cpp and src/game/CardData_InitDefaults.c are joined into src/game/CardSaveData_Parser.cpp (no renames; Items_ResolveOwnedAlias, its helpers and CardData_InitDefaults keep their names and C linkage). mkgp2-pc has no patch for the three files; its unit lists follow the decomp splits. src/game/autodata/rodata_803BFF40.c is removed: g_cardMenuTimeouts and g_cardMenuRetryTimeouts are defined in src/game/UISeHelpers.c.
+2026-12-24 (lane 2): RaceScene_RenderPass.cpp and clGameBattle.cpp call JyugemuReverseFlag's Tick, Render and SetState as members (the `void *` C declarations Jyugemu_ReverseFlag_* are gone; their rename blocks map the mangled names to the same C names). CalcSoundDirection, CourseBgm_Load/Free and SoundDirection_DebugDraw are declared in the new include/game/CalcSoundDirection.h. include/game/Sci2CardRW.h: card_eject_init and card_send_cleaning_cmd_init return unsigned char (as defined) and Sci2Card_GetPrintErrorCode is declared there.

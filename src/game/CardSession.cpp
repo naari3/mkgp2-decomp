@@ -19,7 +19,6 @@ int g_cardSessionEjectError;
 extern PlayerData g_playerData;
 #include "game/Sci2CardRW.h"
 unsigned char Sci2Card_EjectAndFinalize_Step(void);
-int Sci2Card_GetPrintErrorCode(void);
 void CardSession_OnServiceTriggerAbort(void);
 void card_ping_clear_pending_flag(void);
 

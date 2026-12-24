@@ -2329,6 +2329,16 @@ RankingCtorTables_801D286C.h are gone.
   the base lists can point at it. A real inline definition would need our
   mwld to zero-fill dropped weak tables instead of removing them, and the
   records would still come out of a GC/1.3.2 compile.
+  **12-24 (fable thread): done that way.** Our mwld does zero-fill them,
+  and it drops the three records because they are the last objects of the
+  unit's .sdata. The unit declares the three row classes with inline
+  virtuals it never defines (NSMENUUTIL_SPRITENODE_INLINE_DTOR,
+  NSMENUUTIL_STRINGNODE_INLINE, no NSMENUUTIL_FILTERNODE_EXTERN): their
+  Draw functions' literals (640, 480, 255) are not in this unit's pool,
+  so the bodies were not seen here. clMenuNode's Update and Draw are
+  inline too (MENUNODE_WEAK_TABLE): its weak table is the five zero words
+  at 0x8049B5B0, and the unit's .data ends at 0x8049B5C8. Both autodata
+  files and their force_active entries are gone.
 - Kept as before: the clPlayerPlate argument computation in the
   clFlowBtPlease constructor (fakematch: the screen nibble is read through
   an integer address); the list stays the hand-written DoublyLinkedList

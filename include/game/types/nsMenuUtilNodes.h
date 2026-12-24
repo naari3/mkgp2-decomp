@@ -53,9 +53,10 @@ public:
  * destructor and Draw inline, so every unit that builds one emits weak
  * copies of them and of its table; clFlowGpPlease (FlowGpPleaseNodes.h) and
  * csSceneCoinMilage define them where their -sym on placement wants them,
- * with their own constants. A unit whose copies were dropped at link
- * (clFlowBtPlease, docs/notes/rtti_classes.md) defines
- * NSMENUUTIL_FILTERNODE_EXTERN and sees them out of line. */
+ * with their own constants. clFlowBtPlease declares them inline without
+ * the bodies (its weak table is zero-filled at link,
+ * docs/notes/rtti_classes.md); NSMENUUTIL_FILTERNODE_EXTERN gives a unit
+ * the out-of-line declarations instead. */
 class clFilterNode : public clMenuNode {
 public:
     clFilterNode(int frames = 0, unsigned char r_ = 0, unsigned char g_ = 0, unsigned char b_ = 0, int layer_ = 7)

@@ -366,7 +366,7 @@ extern unsigned char g_continueChosen;
 void HSD_StateInvalidate(unsigned int);
 
 void CardSession_AbortForService();
-void CardSession_Start(int);
+#include "game/CardSession.h"
 void PcbRole_PromoteToClientConfirmed(REG_ARGS1(int arg));
 void PCBComm_PromoteToClientConfirmed();
 clMnTaskInterface *clRsContinueTaskBT_Create(int);

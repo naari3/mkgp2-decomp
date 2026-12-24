@@ -28,7 +28,7 @@ extern int g_cardMode;
 extern void *clMenuInput_data_803FDF28[];
 extern void *clMenuInput_vtable_803FDF40[];
 #include "game/MemoryManager_Alloc.h"
-clMnSetting *clMnSetting_GetInstance(void);
+#include "game/clMnSetting.h"
 #include "game/SpriteHandle.h"
 void SpriteHandle_TeardownHook(void);
 void CreditHud_Load(void);

@@ -43,8 +43,15 @@ struct clMenuNode {
         tracks[4].active = 0;
     }
     inline virtual ~clMenuNode();
+#ifdef MENUNODE_WEAK_TABLE
+    /* For a unit whose own copy of the table was dropped at link
+     * (clFlowBtPlease): all three virtuals inline, so the table is weak. */
+    inline virtual void Update();
+    inline virtual void Draw();
+#else
     virtual void Update();
     virtual void Draw();
+#endif
     MENUNODE_SPRITE *sprite;
     int delay;              /* frames before the row appears */
     FadeTrack tracks[5];    /* alpha, scale x, scale y, x, y */

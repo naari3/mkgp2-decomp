@@ -25,10 +25,10 @@ static inline int RegisterGhost(float *matrix, void *render) {
  * the record tables below) and the loading messages follow. */
 #include "game/speed_curves.h"
 extern "C" {
-#ifndef __MWERKS__
-/* The console compiler emits these symbols in the RTTI and message pool. */
-#endif
-
+/* .sdata 0x806CF198: the ghost's item allowance and the finish time's
+ * starting value; the two classes' RTTI records follow them. */
+int g_taGhostItemUses = 3;
+float g_taFinishTime = 10000.0f;
 }
 class clRankLog;
 class clCarObject;
@@ -177,7 +177,7 @@ void ItemObjectManager_Reset(void);
 void VfxSlotMgr_Shutdown(void);
 void ClRomTable_PurgeAll(void);
 void CoinSystem_Shutdown(void);
-void CourseBgm_Free(void);
+#include "game/CalcSoundDirection.h"
 void SceneDrawList_Reset(void);
 void clRom_PurgeAll(void);
 void MemoryManager_Free(void *p);

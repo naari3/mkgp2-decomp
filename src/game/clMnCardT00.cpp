@@ -11,7 +11,6 @@ extern "C" {
 extern unsigned char g_yesNoHideButtonText;
 #include "game/clMnYesNoWindow.h"
 void YesNo_ShowButtonText(int);
-int Sci2Card_GetPrintErrorCode();
 int CardErr_CheckCleaning(int, int);
 void UiSE_Decide2();
 void MsgPopup_Finish();

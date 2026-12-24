@@ -121,7 +121,7 @@ int g_coinMilageBeforeRace;
 
 extern int g_coinMilestoneRewards[57];
 
-int GetCoinMilage(PlayerData *playerData);
+#include "game/PlayerData.h"
 #include "game/CardReward.h"
 #include "game/Debug.h"
 

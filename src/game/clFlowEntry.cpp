@@ -20,7 +20,8 @@ extern "C" {
 /* Entry-screen animation for 0..4 peers. */
 int g_entryPeerAnimIds[5] = {6936, 6937, 6938, 6939, 7874};
 extern int g_gameMode, g_localPcbRole;
-void card_cleaning_state_machine(); int CountPeersWithRole(int);
+#include "game/Sci2CardRW.h"
+int CountPeersWithRole(int);
 
 float PcbSyncTable_GetMyValue(); void FlowTimer_Set(float);
 
@@ -34,7 +35,6 @@ extern InputState *g_pInputState;
 extern BackupData g_backupData;
 unsigned char ServiceEnable_Get(); unsigned char ServiceValue_Get();
 void SetLocalPcbRole(int); int SetupBgSprites(unsigned char);
-void card_send_cleaning_cmd_init();
 }
 static inline InputState *input_state() { return SINGLETON_INSTANCE(g_pInputState); }
 

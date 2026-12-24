@@ -1247,6 +1247,28 @@ between the units in splits.txt are not arguments: leave them out.
   connection object, and one block is C++ (`PcbConn::~PcbConn`). The whole
   file is probably one C++ class; unifying it needs the mangled names of all
   its functions in the rename table.
+- Signs that two adjacent units were NOT one file (lane 2, 12-24): the
+  target's .sdata2 holds the same constant twice, once in each unit's run
+  (CardPrinterChecker_States and _Draw both have the int-to-float double
+  0x43300000_80000000; one TU pools it once), or a weak function the first
+  unit emits sits in front of the second unit's functions
+  (`__dt__17clFlowCCInterfaceFv` before FlowCardCheck_hooks.cpp: a unit's
+  weak functions follow all of its own text).
+- Before a join, check for C stand-ins of C++ (`PMF_CALL`, `__ct__...` /
+  `__dt__...` written as C functions, `__ptmf_null`, a view struct with a
+  hand-written `operator=`): joined with `--cpp` they compile but change
+  their code (struct copies, `cmpwi` for `cmplwi` against character
+  literals, return types of prototypes that differ between the old units).
+  Such a group needs the C++ rewrite, not a join. A join that keeps C
+  blocks in a C++ file (or `#pragma cplusplus on` in a C file) and matches
+  is not the original file either.
+- Moving `@N` keys of several old units into the joined one: map each old
+  key through the old unit's tools/at_label_remap.py snapshot (extab by the
+  function the entry covers, data by its bytes) to the joined object's
+  numbering; take the snapshots of every old unit before the join.
+- A unit that matches with `-inline auto` may match with `-inline noauto`
+  too; try that before refusing a join over the flag (the Sci2Card C units
+  did).
 
 ## RsContinue00.cpp: the continue screen (2026-12-04)
 
@@ -6936,7 +6958,52 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
-## Initialised small data in autodata: one reader per object means the reader owns it now (12-24, fable thread)
+## Zero words behind a unit's tables are weak tables the linker emptied (12-24, fable thread)
+
+- clFlowBtPlease.cpp had 0x78 bytes behind its .data (three base lists,
+  each followed by five zero words, then six zero words) and three class
+  names behind its .rodata, kept as two force_active autodata files.
+- A class whose virtual functions are all declared `inline` has no key
+  function, so every unit that builds one writes a weak table, a base
+  list, a record and the name. For every copy but the first the linker
+  zero-fills the table where it stands, keeps the base list and the name,
+  and drops the record when it is among the last objects of .sdata. Our
+  mwld does all of that too (it was believed to remove the tables).
+- The bodies need not be visible: an `inline virtual` declared and never
+  defined in the unit still makes the table weak. Whether the bodies were
+  seen shows in the float pool: clFilterNode::Draw's 640, 480 and 255 are
+  not in clFlowBtPlease's pool, so that file never saw the body.
+- Five zero words with no base list in front are a class with no base:
+  here nsMenuUtil::clMenuNode with Update and Draw inline
+  (MENUNODE_WEAK_TABLE). A zero word after it is the section's padding.
+- Trying it costs one scratch compile: the object's .data and .rodata
+  grow by exactly the leftover's size and nothing else moves
+  (compare section sizes of the two objects, then run the full build).
+- clKPChara.cpp, same hour: the six zero words behind its tables are the
+  weak table of its base clMapEffectParts (record, 0, four virtuals, no
+  base list), with CLMAPEFFECTPARTS_WEAK_TABLE. Count the words: a table
+  is two words plus one per virtual function.
+- KartAlertPanel.cpp: two class names behind .rodata and nothing in
+  .data. With CLCOUNTERS_INLINE_DTORS the unit writes clCounterInterface's
+  and clFloatCounter's weak tables, base list and destructors; here the
+  linker removes all of them (they are the last objects of .data, with no
+  kept object behind them) and only the names stay. The json keys move:
+  run fix_at_keys and extab_renumber.
+- Not explained this way yet: data_803F776C (CarBodyDamage.cpp, five zero
+  words but no seventh class name in .rodata).
+- Open: when the linker zero-fills a dropped weak table and when it
+  removes it. Zero-filled in our build: clFlowBtPlease (four tables, the
+  last one the unit's last .data object), clKPChara (last object),
+  clEzTop, clNoDisp. Removed in our build: KartAlertPanel's two counter
+  tables with their base list (last objects; the target has nothing
+  there either) and NamCamFlow.cpp's three counter tables, where the
+  target has nine zero words and the FAKEMATCH array stands in. Tried on
+  NamCamFlow 12-24 14:12Z: the counters' destructors declared inline and
+  never defined (no weak destructor in the object, tables still weak):
+  the tables were removed all the same and .data came out 0x20 short. So
+  it is not the bodies, not the table size (3 words are zero-filled in
+  clNoDisp) and not the position alone.
+
 
 src/game/autodata/sdata_806CF3C0.c held 35 tuning values of eight item
 units, each object read by one unit and the objects of a unit contiguous
@@ -6952,9 +7019,19 @@ the `extern` lines, same order as the addresses), each unit got a
 - `extern const float` declarations of such values (written to make loads
   hoist) were not needed here; the plain definitions gave the same code.
 - sdata_806CF2F8.c went the same way an hour later (DrawEffectSpriteFx,
-  DrawEffectCoinFx, DbgMenu). Left: sdata_806CF198 (two values of
-  TaMode_FrameUpdate beside two type records the unit does not emit yet),
-  sdata_806D09C8 (one object, two readers).
+  DrawEffectCoinFx, DbgMenu).
+- sdata_806CF198.c (TaMode_FrameUpdate.cpp) held two scalars and two RTTI
+  records. The unit compiled those records all along; the json sent them
+  away with `extern:` keys. With the scalars defined in the file, a
+  `.sdata` line in splits.txt and the keys turned to `global:`, the
+  compiler's own records take the place. An `extern:` key on an
+  `__RTTI__` name in tools/extab_user_renames.json is the sign.
+- sdata_806D09C8.c (g_pendingEnding, read by PlayerData.cpp and
+  KartChoiceFinish.cpp) belonged to neither reader. Its address lies
+  between BattleContinueScene.cpp's and ItemBanner.cpp's .sdata, and the
+  one unit between them in link order is RoundResult.cpp, which had no
+  .sdata: the definition is there. When readers disagree, the address
+  names the file. No shared .sdata file is left in autodata.
 - sdata_806CFEF0.c showed a join instead: twelve table counts, ten read by
   clEnemyParam.cpp and, between them, one each by PathRule.c and
   AI_GetHitCooldown.c. A file writes its .sdata in definition order, so
@@ -9806,6 +9883,26 @@ the header or before SceneCache_AcquireACamera, Release non-inline (key
 function), the Sales ctor inline after clCSPartsSales_Create. So the
 declared extab and text orders stay.
 
+Looked at again 12-24 14:20Z (lane 1, with fable's helper rule and
+"deferred = last function first"): the target's own extab for
+clCSSceneAttract(int, void *) (its first entry, offset 0x98 in
+build/GNLJ82/obj/game/clCSSceneAttract.o) already names
+~clTaskInterface as a cleanup action, so the image does not generate it at
+its first reference either; what is late in the image is the moment the
+destructor is generated, i.e. clTaskInterface's class action. Moving
+clCSPartsNamcam's constructor out of the class to the end of the file
+(`inline`, still expanded under deferred) changes nothing. The helper rule
+does not apply here: the unit is `-inline deferred,noauto`, so no ordinary
+function is expanded. Raw compiles (rawcmp-style, generation order
+against the target): with `case 3` of clCSSceneAttract(int, void *) not
+creating a clCSPartsNamcam the destructor lands where the image has it
+(and Namcam's four members move up instead), so the expanded Namcam
+constructor is what pulls it in. No change from: dropping
+`clTaskInterface() {}`, ~clTaskInterface declared in the class and defined
+`inline` at the end of the file or right after the Explain constructor.
+Not tried: what makes a class action run after a given round
+(CParser_GlobalCleanup).
+
 ## NamCamFlow: the Y-before-X label position (12-23, lane 1)
 
 clEzNamCam2's constructor loads the first label's Y through a pointer to
@@ -10145,6 +10242,17 @@ per function, objdump labels a multi-section object wrongly):
   taken when the call is checked). So in the original either the code that
   calls Apply is not in one inline function with id, sl2, ev and obj, or
   Apply is not an inline function visible there. Open.
+- Fable's rule (an ordinary, non-inline function that `-inline auto` may
+  expand is numbered where it is defined) checked against this, 12-24
+  14:15Z (lane 1): the four ordinary functions Apply, SelectAndDispatch,
+  GenericHandler and OnHit moved, unchanged, in front of CmuStateBody (they
+  are defined after MainUpdate today). MainUpdate then calls CmuStateBody
+  instead of expanding it (542 diff lines) at `inline_max_size(2000)`, and
+  at 8000 it expands both and Apply too (814). So an ordinary function in
+  view counts into the estimate like an inline one; being non-inline is
+  not the way out. What is left: Apply defined behind MainUpdate (as now)
+  but generated in front of it, which only a header or a second pass
+  could give.
 
 ## Owner headers typed, and the ones left void * (lane 2, 12-24)
 

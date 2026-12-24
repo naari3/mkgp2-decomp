@@ -27,6 +27,11 @@ unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mode);
 #include "game/clGame.h"
 
 extern "C" { RoundResult *g_roundResult; int g_cc150RaceCount; }
+/* The ending the next result screen plays, -1 for none (.sdata
+ * 0x806D09C8). PlayerData.cpp sets it and KartChoiceFinish.cpp clears it;
+ * its place between BattleContinueScene.cpp's and ItemBanner.cpp's small
+ * data puts the definition in this file. */
+extern "C" { int g_pendingEnding = -1; }
 
 void RoundResult::operator delete(void *) {
     memset(g_roundResultBuffer, 0, 0x24);
