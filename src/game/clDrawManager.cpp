@@ -1,3 +1,5 @@
+#define CLDRAWMANAGER_OWNER
+#include "game/clDrawManager.h"
 #include "game/types/size_t.h"
 #include "game/Scene3D.h"
 

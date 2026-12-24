@@ -8,6 +8,8 @@
  * .data 0x804E54F0..0x804E5518, .sdata 0x806D0090..0x806D00A0, .sdata2
  * 0x806DA700..0x806DA708), compiled with -inline deferred: the definitions
  * are in reverse address order. docs/notes/rtti_classes.md, "clTPLLoad". */
+#define CLTPLLOAD_OWNER
+#include "game/clTPLLoad.h"
 #include "game/types/size_t.h"
 #include "game/types/clTPLLoad.h"
 void *operator new[](size_t);

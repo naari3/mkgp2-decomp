@@ -5,6 +5,8 @@
  * (unused) and a display slot that must be the local player's.
  *
  * -inline deferred: the functions are defined in reverse address order. */
+#define RANKLOG_OWNER
+#include "game/RankLog.h"
 #include "game/mapeffect/clItemboxCheck.h"
 #include "game/GameIds.h"
 #include "game/KartItem.h"

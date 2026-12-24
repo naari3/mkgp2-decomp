@@ -12,7 +12,9 @@ extern "C" {
 struct clObjCollChecker;
 struct CollisionObject;
 float CollisionTest_CalcPenetration(struct clObjCollChecker *self, struct CollisionObject *a, struct CollisionObject *b);
+#ifndef CLOBJCOLLCHECKER_OWNER /* the callers' view; clObjCollChecker.cpp defines it as `void CollisionMgr_Render(void)` */
 void CollisionMgr_Render(void *p);
+#endif
 void CollisionMgr_Update(void *coll);
 
 #ifdef __cplusplus

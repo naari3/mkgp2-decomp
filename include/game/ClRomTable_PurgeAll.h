@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-void ClRomTable_PurgeAll(void);
+int ClRomTable_PurgeAll(void);
 
 #ifdef __cplusplus
 }

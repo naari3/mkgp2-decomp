@@ -3,6 +3,8 @@
  * ("%s retry %d") is one string for the out-of-line constructor and for the
  * copy expanded into FileLoader_Open, and the destructor is expanded into the
  * three deletes. */
+#define CLROM_OWNER
+#include "game/clRom.h"
 #include "game/types/size_t.h"
 void *operator new(size_t size);
 void operator delete(void *ptr);

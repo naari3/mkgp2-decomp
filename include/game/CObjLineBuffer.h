@@ -10,7 +10,9 @@ struct CameraFrustum;
 extern "C" {
 #endif
 
+#ifndef COBJLINEBUFFER_OWNER /* the callers' view; CObjLineBuffer.cpp defines it as `void *CObj_GetLineBufferPtr(struct clCamera *self)` */
 struct CameraFrustum *CObj_GetLineBufferPtr(struct clCamera *self);
+#endif
 int CObj_SetMode(struct clCamera *self, unsigned char value);
 
 #ifdef __cplusplus

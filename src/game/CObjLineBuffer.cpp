@@ -1,5 +1,7 @@
 /* Both setters at the end work on a clCamera, a C++ class: declare it
  * before the C part names it. */
+#define COBJLINEBUFFER_OWNER
+#include "game/CObjLineBuffer.h"
 #include "game/types/clCamera.h"
 extern "C" {
 
