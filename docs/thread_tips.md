@@ -6911,6 +6911,16 @@ When a guessed parameter makes the compiler load a constant twice
 the parameter, the parameter is probably not there: the card check pages'
 SlideIn(int) was that (docs/notes/function_renames.md).
 
+## A compare written the way the compiler folds it hides the natural form (12-24)
+
+__OSInitAudioSystem had `if ((u32)(x) + 0x7FAC0000U != 0x4348) {}` with an
+empty body in release builds and needed a statement with no effect
+(`reg16 != 0x81800;`) to give reg16 its register. The source compare is
+`if (((reg16 << 16) | __DSPRegs[3]) != 0x80544348) { assert }`: an int
+expression against an unsigned constant, no cast. That matches with nothing
+added. When a source line has the shape of the generated code (`x + K != C`
+taken from a decompiler), write the constant back as `C - K` first.
+
 ## An enum-typed field read into an enum local keeps the load where it is written (12-24)
 
 coin_wait.hpp CoinWait_TickChoice had `#pragma opt_propagation off` so
