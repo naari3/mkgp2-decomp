@@ -6911,6 +6911,65 @@ When a guessed parameter makes the compiler load a constant twice
 the parameter, the parameter is probably not there: the card check pages'
 SlideIn(int) was that (docs/notes/function_renames.md).
 
+## A pragma or a mark may be standing in for a literal (12-24, fable thread)
+
+- KartPhysics_GroundedMovement (clEnemyRunInterface.cpp) had `#pragma
+  opt_common_subs off` and a register allocation mark on its first waypoint
+  read. Both were there because one constant, the 45 degree bend limit, was
+  read through `extern const float lbl_806DA4FC`. Two reads of an extern
+  label are a memory load, which common subexpression elimination merges
+  into one register; two uses of a literal are loaded where they are used,
+  as the target does. Turning elimination off un-merged the label, and the
+  rest of the function then had to be bent to what elimination would have
+  done by itself (a hand-computed byte offset to share `path + index * 16`).
+  With `45.0f` written in the source the function matches with default
+  settings and plain code.
+- So before working on a mark or an optimizer pragma in a function, look for
+  `lbl_806Dxxxx` float labels in it and try the values as literals first.
+  A literal needs no pool ownership: tools/postprocess_sdata2.py renames a
+  unit's anonymous `@N` .sdata2 objects to the shared pool's labels by
+  value, so `45.0f` links to lbl_806DA4FC as it is. (A value that the pool
+  holds twice is the case to check.) The `@N` extab keys of the unit do go
+  stale, since each literal takes a number: `python3 -I tools/fix_at_keys.py
+  --rank HEAD <src>` and `tools/extab_renumber.py --write <src>`.
+- What plain code needed once elimination was on, all found by compiling the
+  function without the pragma and looking at each place the target computes
+  a value twice:
+  - `K * old` multiplied out again after two loops: the operand was read
+    from the member again in between (`old = self->angularVelocity;` a
+    second time). The load itself is still shared, the product is not,
+    because the local was assigned again. An inline function called twice
+    does not do it (both expansions are merged), nor does swapping the
+    operands.
+  - `(max - min) / 45.0f * (45.0f - angle) + min` in an inline gave the
+    right instructions with two float registers exchanged; a local for the
+    quotient (`float range = (max - min) / 45.0f; return range * (45.0f -
+    angle) + min;`) fixes the fmadds operand order.
+  - `start.set(path[index].x, path[index].y, path[index].z)` written out at
+    the call; through an inline taking `path` and `index`, or through a
+    pointer or reference to `path[index]`, the product and one of the
+    aggregate's initial words exchange r10 and r12.
+- The whole unit was then tried with every pool label as a literal
+  (0x806DA428..0x806DA550, 68 reads) and no pragma: every function's code
+  is the target's with three more plain forms, `if (savedStep)` instead of
+  `savedStep != 0.0f` (the literal goes to the left of fcmpu otherwise),
+  `float speed = self->speed / 60.0f / 60.0f / 60.0f;` in
+  KartPhysics_UpdateSmoothing (the three-statement form exchanges f1 and
+  f2), and `float g = Tuned(x)` for the seven tuned globals. What is left
+  for the unit to own that pool is the order of three entries: the target
+  has 1.0f, then the doubles 0.5 and 3.0, between PickRunChance's 60.0f and
+  PhysicsState_RenewLine's 100000.0f, and the literal build has 1.0f and
+  the doubles where PhysicsState_KartCollisionCheck and the wall check
+  first use them. (Literals are numbered as the functions are generated,
+  which under `-inline deferred` is from the end of the file to its start.)
+  That is the order the older note below describes ("clEnemyRunInterface
+  .sdata2 0x806DA428..0x806DA550"): two plain `static` functions, the
+  square root loop and after it `1.0f / length`, defined between
+  PhysicsState_RenewLine and PickRunChance. std::sqrtf's weak `_half` and
+  `_three` also sit at the front of the unit's .sdata2
+  (`OWN_POOL_DROP_WEAK=1`). The literal rewrite itself is mechanical
+  (values from src/game/autodata/sdata2_806DA428.c).
+
 ## Per-function setting pragmas that are really the unit's flag (12-24)
 
 `#pragma push / use_lmw_stmw on / pop` around single functions was a
