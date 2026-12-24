@@ -521,6 +521,15 @@ used to force an order.
   clFlowCard's floats 640, 480, 320, 240, 1.0, -2, 270, 300, "E%d" are the
   error panel's in the order DrawError uses them, the order the
   CardPrintFlow merge above produces but its target does not.
+  Measured 12-24 20:45Z (lane 2): with the whole pool moved into
+  clFlowCard.cpp as named objects in address order, the unit compiles but
+  twelve values (1.0, 0.0, 0.5, -1, 20, 255, 0.25, 1/60, 0.05, 0.025, pi and
+  the int-to-float constant) are also the compiler's own literals, so they
+  have to be literals; and the unit then also emits std::sqrtf's weak
+  _half / _three statics at the pool's start and nine unnamed literals
+  after the named objects. The 8 keyboard pointers and the three caption
+  arrays sit between 8-aligned doubles, so own_pool.py cannot start the
+  run behind them either.
 - **PlayerDataCard's .sdata2 strings**: they are this pool's tail, so they
   come with the merge above; as their own unit the order cannot match.
 - **clMnCardT01 (.sdata2 0x806DA7E4..0x806DA830)**: with the labels as
