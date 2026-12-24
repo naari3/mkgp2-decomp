@@ -203,13 +203,31 @@ void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 
 extern void Item_BikuuriBall_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
 
+/* The ball bursts: its cloud takes over the alias, place and owner, and
+ * the ball is done. */
+static inline void BikuuriBall_Burst(ItemObject *self, ItemWorkCommon *sub)
+{
+    ItemObject *o;
+
+    o = ItemObject_SpawnWithAlias(0x68, 0xFF);
+    if (o) {
+        *(unsigned char *)&o->common.aliased = sub->aliased; /* stored as a plain byte: the target reloads after it */
+        o->common.aliasKind = sub->aliasKind;
+        Vec3_Copy(&o->position, &self->position);
+        o->common.owner = sub->owner;
+        o->common.driver = sub->driver;
+    }
+    self->sprite.animated = 0;
+    self->state = ITEM_STATE_DONE;
+    self->step = 0;
+}
+
 void Item_Tick_BikuuriBall(ItemObject *self)
 {
     int i;
     ItemWorkCommon *sub = (ItemWorkCommon *)self->work;
     Vec pos;
     Vec rot;
-    ItemObject *o;
 
     switch (self->state) {
     case ITEM_STATE_SPAWN:
@@ -226,75 +244,25 @@ void Item_Tick_BikuuriBall(ItemObject *self)
     case ITEM_STATE_REACT:
         switch (self->mode) {
         case 0:
-            o = ItemObject_SpawnWithAlias(0x68, 0xFF);
-            if (o) {
-                *(unsigned char *)&o->common.aliased = sub->aliased; /* stored as a plain byte: the target reloads after it */
-                o->common.aliasKind = sub->aliasKind;
-                Vec3_Copy(&o->position, &self->position);
-                o->common.owner = sub->owner;
-                o->common.driver = sub->driver;
-            }
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            BikuuriBall_Burst(self, sub);
             break;
         case 3:
             Item_BikuuriBall_TetherToKart(self, sub);
             break;
         case 4:
-            o = ItemObject_SpawnWithAlias(0x68, 0xFF);
-            if (o) {
-                *(unsigned char *)&o->common.aliased = sub->aliased; /* stored as a plain byte: the target reloads after it */
-                o->common.aliasKind = sub->aliasKind;
-                Vec3_Copy(&o->position, &self->position);
-                o->common.owner = sub->owner;
-                o->common.driver = sub->driver;
-            }
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            BikuuriBall_Burst(self, sub);
             break;
         case 6:
             Item_BikuuriBall_OrbitBack(self, sub);
             break;
         case 7:
-            o = ItemObject_SpawnWithAlias(0x68, 0xFF);
-            if (o) {
-                *(unsigned char *)&o->common.aliased = sub->aliased; /* stored as a plain byte: the target reloads after it */
-                o->common.aliasKind = sub->aliasKind;
-                Vec3_Copy(&o->position, &self->position);
-                o->common.owner = sub->owner;
-                o->common.driver = sub->driver;
-            }
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            BikuuriBall_Burst(self, sub);
             break;
         case 8:
-            o = ItemObject_SpawnWithAlias(0x68, 0xFF);
-            if (o) {
-                *(unsigned char *)&o->common.aliased = sub->aliased; /* stored as a plain byte: the target reloads after it */
-                o->common.aliasKind = sub->aliasKind;
-                Vec3_Copy(&o->position, &self->position);
-                o->common.owner = sub->owner;
-                o->common.driver = sub->driver;
-            }
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            BikuuriBall_Burst(self, sub);
             break;
         case 5:
-            o = ItemObject_SpawnWithAlias(0x68, 0xFF);
-            if (o) {
-                *(unsigned char *)&o->common.aliased = sub->aliased; /* stored as a plain byte: the target reloads after it */
-                o->common.aliasKind = sub->aliasKind;
-                Vec3_Copy(&o->position, &self->position);
-                o->common.owner = sub->owner;
-                o->common.driver = sub->driver;
-            }
-            self->sprite.animated = 0;
-            self->state = ITEM_STATE_DONE;
-            self->step = 0;
+            BikuuriBall_Burst(self, sub);
             break;
         }
         break;

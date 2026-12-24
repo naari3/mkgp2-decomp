@@ -1628,6 +1628,16 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## Inlines replacing written-out blocks, second batch (12-24 22:10Z, fable thread)
+
+No function was renamed or moved. include/game/CupTileState_private.h is
+removed (clFlowCup.cpp includes the three headers it pulled in).
+include/game/JObjInline.h gained `HSD_JObjGetMtxPtr`. KartPreview.cpp
+uses game/JObjInline.h instead of its own `KP_GetTranslate`,
+`KP_MtxIsDirty`, `KP_SetMtxDirty`, `KP_SetTranslate`,
+`HSD_JObjMtxIsDirty`, `HSD_JObjSetupMatrix` and `HSD_JObjGetMtxPtr`.
+Item_BikuuriBall.c: new inline `BikuuriBall_Burst`.
+
 ## Inlines replacing written-out blocks (12-24 21:40Z, fable thread)
 
 No function was renamed or moved. New inline `DrawEffect_TickTimers` in

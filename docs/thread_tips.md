@@ -6984,6 +6984,30 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## More written-out blocks, and one that is not an inline (12-24 22:10Z, fable thread)
+
+- Item_BikuuriBall.c: the five burst blocks of the tick are one inline,
+  `BikuuriBall_Burst(self, sub)`. The byte store through
+  `*(unsigned char *)&o->common.aliased` still has to stay inside it.
+- KartPreview.cpp: the four tire blocks that read `src->translate` into
+  three floats behind a "jobj.h" 0x3e4 assert are
+  `HSD_JObjGetTranslation(src, &v); HSD_JObjSetTranslate(tire, &v);`.
+  The file's own `KP_*` and `HSD_JObj*` copies are gone; it includes
+  game/JObjInline.h, which gained `HSD_JObjGetMtxPtr` (setup, then
+  `jobj->mtx`; the 0x47C assert is the one inside `HSD_JObjSetupMatrix`,
+  a second one in the getter makes .text 24 bytes longer).
+- KartItem.cpp cannot include game/JObjInline.h yet: the header chain
+  declares `JObj_IsForwardDotBelowThreshold` returning unsigned char
+  (include/game/KartItem.h) while the definition returns int.
+- clFlowCourse.cpp `SetRowState` / `AdvanceRow`: the nine row blocks are
+  NOT one inline. Every form tried (flag for the alternate y, x and y
+  passed in, member pointer, placement left to the caller) grows .text by
+  600 bytes or more and adds an extab entry: the helper is too large to
+  be inlined at each site and gets emitted. Left written out.
+- The round tile views of include/game/CupTileState_private.h had no
+  user and one of them re-declared `g_roundTilePos` with another type;
+  the header is removed.
+
 ## Written-out copies of an existing inline (12-24 21:40Z, fable thread)
 
 - `DrawEffect_TickTimers(timers)` in include/game/DrawEffectAccess.h is the
