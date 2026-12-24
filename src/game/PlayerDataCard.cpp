@@ -28,7 +28,8 @@ extern int isJapanese(void);
 extern u16 CardChar_ToGlyphCode(u8);
 extern void TitleDecode(void *, u8 *, u8 *, u8 *, u16, u8);
 extern const char PlayerData_GrantItem_rodata_8039C718[];
-extern void *g_rankLog;
+class clRankLog;
+extern clRankLog *g_rankLog;
 #include "game/clGame.h"
 extern const char g_cardTagVersion[8], g_cardTagCountry[8], g_cardTagRemain[7], g_cardTagUpdate[7];
 extern const char g_cardTagName[5], g_cardTagTitle[6], g_cardTagVolume[7], g_cardTagWins[5];

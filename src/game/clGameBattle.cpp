@@ -170,7 +170,8 @@ extern unsigned char g_finalLapBannerShown, g_lapChangePending, g_vsFirstFrameDo
 extern unsigned char g_vsReadySent, g_vsWaitingForReady, g_vsIdleAutoSteer[4], g_roundItemChoices[3];
 extern float g_bestLapTime, g_currentLapTime, g_totalRaceTime, g_raceTimeRemaining, g_lapBonusTimeDelta;
 extern unsigned int *HSD_RandSeedPtr;
-extern void* g_rankLog;
+class clRankLog;
+extern clRankLog *g_rankLog;
 extern HSD_LObj *g_vsShadowLight;
 extern KartDriver* g_playerRenderObj;
 extern clShadow* g_raceCamera;
@@ -195,7 +196,7 @@ void* GetRaceContextPtr();
 void* GetCourseBgmEntry();
 void SoundDriver_GetOrCreate(void*);
 #include "game/CoinSystem.h"
-void TitleTracker_OnRaceStart_Stub(void*);
+void TitleTracker_OnRaceStart_Stub(clRankLog *);
 void RaceSlot_InitSlot(int, int, int, int, int);
 int GetStartPosition(int, float*, float*, float*);
 float GetCourseStartYaw();
@@ -613,7 +614,7 @@ extern PlayerData g_playerData;
 extern unsigned char g_pcbLinkError;
 extern unsigned char g_vsReadySent;
 extern unsigned char g_vsWaitingForReady;
-extern void *g_rankLog;
+extern clRankLog *g_rankLog;
 extern int g_finalRacePosition;
 extern int g_sceneTransitionTimer;
 extern float g_raceTimeRemaining;
@@ -657,7 +658,7 @@ void VIWaitForRetrace(void);
 void PCBComm_Process(int a, int b);
 unsigned char CommBroadcast_ScanForMySyncMatch(void);
 #include "game/ItemShowcase.h"
-void race_result_handler(void *stats, int pos, int running);
+void race_result_handler(clRankLog *stats, int pos, int running);
 void PathManager_RefreshFinishPositions(void *path);
 int CountPeersWithRole(int role);
 int RaceSlot_GetDriverId(int slot);
@@ -708,7 +709,7 @@ void SetRaceResultLatestPtr(REG_ARGS1(void *p));
 void clItemBoxManager_Update(void *mgr);
 }
 
-static inline void *VsTitleStats(void)
+static inline clRankLog *VsTitleStats(void)
 {
     return SINGLETON_INSTANCE(g_rankLog);
 }
@@ -745,7 +746,7 @@ int clGameBattle::Update()
     unsigned int held[4];
     unsigned char *send;
     long long now;
-    void *stats;
+    clRankLog *stats;
 
     if (g_currentSceneState == 0x2A) {
         if (IsSyncReached()) {

@@ -415,17 +415,18 @@ int Sci2Card_BuildRetryReceiptLine(int line) {
 /* ==== game/Sci2Card_BuildScoreReceiptLine.c (0x80095388) ==== */
 
 extern const char *g_receiptDigitGlyphs[26];
-extern void *g_rankLog;
+struct clRankLog;
+extern struct clRankLog *g_rankLog;
 
 extern unsigned char Sci2Card_SendCmdLedSet_p1(Sci2Card *, unsigned char, unsigned char);
 extern unsigned char Sci2Card_SendCmdRegister_p1(Sci2Card *, char *, unsigned char, unsigned char, unsigned char);
 extern char *Sci2Card_GetReceiptStringEntry(int);
 extern int GetCoinMilage(PlayerData *);
-extern char *get_title_name_global(void *);
+extern char *get_title_name_global(struct clRankLog *);
 extern char *Sci2Card_BuildItemGetReceiptLine(void);
 extern void Sci2Card_PopulateRankRowByMode(int *, unsigned char *, unsigned char *);
-static inline void *Receipt_TitleTracker(void) {
-    void *tracker = g_rankLog;
+static inline struct clRankLog *Receipt_TitleTracker(void) {
+    struct clRankLog *tracker = g_rankLog;
     if (tracker == 0) return 0;
     return tracker;
 }
@@ -531,7 +532,7 @@ int Sci2Card_BuildScoreReceiptLine(int line) {
         memset(row, 0, sizeof(row));
         if (g_receiptHighlightLine == line) highlight = 1;
         {
-            void *title = Receipt_TitleTracker();
+            struct clRankLog *title = Receipt_TitleTracker();
             const char *text;
             if (title == 0)
                 text = "";

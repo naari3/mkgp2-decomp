@@ -2,15 +2,15 @@
 /* Convert a version 0/1 card record into PlayerData. */
 #include "game/types/PlayerData.h"
 #include "game/types/LegacyCardData.h"
-struct RankLog;
+class clRankLog;
 extern "C" {
 int Items_ResolveOwnedAlias(LegacyCardData *, int);
 unsigned char Items_PlayerOwnsAnyAlias(LegacyCardData *, int, unsigned char);
 int ItemAlias_DestToSource(int, unsigned char *);
-extern RankLog *g_rankLog;
-unsigned char get_title_result(RankLog *, int *, int *, int *);
+extern clRankLog *g_rankLog;
+unsigned char get_title_result(clRankLog *, int *, int *, int *);
 }
-static inline RankLog *GetSnapshotRankLog() {
+static inline clRankLog *GetSnapshotRankLog() {
     return SINGLETON_INSTANCE(g_rankLog);
 }
 unsigned char PlayerData::FromLegacyCard(LegacyCardData *card) {

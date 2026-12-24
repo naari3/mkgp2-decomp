@@ -105,13 +105,14 @@ struct ItemStateBlock {
     inline ItemStateBlock(clCarObject *o);
 };
 
-extern void *g_rankLog;
+class clRankLog;
+extern clRankLog *g_rankLog;
 extern unsigned char ItemStateGuard_IsActive(C7ItemOwners *guard);
 extern unsigned char KartMovement_CanReceiveItem(KartDriver *, int);
 struct ItemSecondaryLane;
 extern unsigned char RenderObj_UseItem(KartDriver *, unsigned char, unsigned char);
 #include "game/ItemAlias.h"
-extern void RankLog_OnPlayerVictory(void *, int, int);
+extern void RankLog_OnPlayerVictory(clRankLog *, int, int);
 
 static inline unsigned char has_flag(ItemEffectBus *flags, unsigned long long mask) {
     unsigned char result;
@@ -124,8 +125,8 @@ static inline unsigned char has_flag(ItemEffectBus *flags, unsigned long long ma
     return result;
 }
 
-static inline void *rank_log(void) {
-    void *log = g_rankLog;
+static inline clRankLog *rank_log(void) {
+    clRankLog *log = g_rankLog;
 
     if (log == 0) {
         return 0;
@@ -137,7 +138,7 @@ unsigned char clCarObject::UseItem(int item, float distance) { /* UseItem__11clC
     int effect;
     unsigned char strong;
     unsigned char close;
-    void *log;
+    clRankLog *log;
 
     if (this->autoRun.get()->HasZone() == 1) {
         return 0;
@@ -268,9 +269,9 @@ extern void KartReaction_Side(KartDriver *);
 extern void MediaBoard_PollCompletion(KartAudioChannel *snd, float v);
 extern void MediaBoard_SendAndCheck(SpeedInitOwner *);
 #include "game/Mtx4x4_TransposeTo4x3.h"
-extern void RankLog_OnHit(void *, int);
-extern void RankLog_OnMatchEnd(void *, int, void *, void *);
-extern void RankLog_OnPlayerDefeated(void *, int);
+extern void RankLog_OnHit(clRankLog *, int);
+extern void RankLog_OnMatchEnd(clRankLog *, int, void *, void *);
+extern void RankLog_OnPlayerDefeated(clRankLog *, int);
 extern void RenderObj_ItemStateMachine_Timed(KartDriver *driver, void *arg, float steering, float spin);
 extern void RenderObj_ToggleLapSegment(KartDriver *obj, int seg);
 #include "game/StrPcbDevice.h"
@@ -293,11 +294,11 @@ extern void StrPcb_StartShake(struct StrPcb *pcb, int a, int b, float f);
 extern void StrPcb_StartPulse(struct StrPcb *pcb, float t, int mode);
 extern void Tachometer_SetCoinCount(int count);
 extern void Tachometer_UpdateDisplaySpeed(float current, float max);
-extern void TitleStats_IncCurrentRaceScore(void *, int, int);
-extern void TitleStats_IncPerfectCount(void *stats, int score, signed char flag);
-extern void TitleStats_IncTotalRaces(void *stats, int score);
-extern void TitleStats_MarkAllCoursesClearedIfDistance(void *, int, float dist);
-extern void TitleStats_OnItemBoxHit(void *, int);
+extern void TitleStats_IncCurrentRaceScore(clRankLog *, int, int);
+extern void TitleStats_IncPerfectCount(clRankLog *stats, int score, signed char flag);
+extern void TitleStats_IncTotalRaces(clRankLog *stats, int score);
+extern void TitleStats_MarkAllCoursesClearedIfDistance(clRankLog *, int, float dist);
+extern void TitleStats_OnItemBoxHit(clRankLog *, int);
 extern void TitleTracker_Empty_PreFinalizeHook(unsigned int tracker, int kartSlot);
 extern void TornadoEffect_ComposeRenderMatrix(void *, void *, void *);
 #ifdef __MWERKS__
@@ -342,7 +343,7 @@ extern unsigned char g_lakituDropStarted;
 extern struct clObjCollChecker *g_objCollChecker;
 extern unsigned int g_ezTopUseMenuSystem;
 extern class clShadowManager *g_shadowAreaMgr;
-extern void *g_rankLog;
+extern clRankLog *g_rankLog;
 extern const int lbl_806D26E0[1];
 extern const float lbl_806D26E8;
 extern const float lbl_806D26EC; /* 0.0f */
@@ -1050,7 +1051,7 @@ unsigned char clCarObject::Collide(KartDriver *victim) { /* 0x8004A238 size:0x68
                 SoundObj_PlaySE(this->audio.p, 0x11);
                 RaceVoice_SetRivalPair((struct KartDriver *)this->driver.p, (struct KartDriver *)victim);
                 if (this->kartHitCooldown <= 0) {
-                    void *rank;
+                    clRankLog *rank;
 
                     fresh = 1;
                     rank = SINGLETON_INSTANCE(g_rankLog);
@@ -1221,7 +1222,7 @@ unsigned char clCarObject::ApplyIncomingItem(ItemObject *itemObj, int itemIdArg)
     int id2;
     ItemSecondaryLane *sec;
     ItemLaneCursor *cursor;
-    void *stats;
+    clRankLog *stats;
     int itemId;
     unsigned char blocked;
     ItemEffectTable *tbl2;
@@ -1520,7 +1521,7 @@ static inline unsigned char KartItem_IsReflectLane(const ItemSecondaryLane *sec)
 
 int clCarObject::Respond(float *ox, float *oy, float *oz) { /* 0x8004B140 size:0x254 */
     KartMovement *mv;
-    void *stats;
+    clRankLog *stats;
     float sq;
     if (driver.get()->goalReached == 1) {
         return 0;
@@ -2061,7 +2062,7 @@ void clCarObject::PerFrameStep(void *arg) { /* 0x8004C320 size:0xC44  KartItem_P
     unsigned int *pmB = &modeB;
     KartDriver *drv;
     ItemSecondaryLane *sl;
-    void *t;
+    clRankLog *t;
     float fwdSpeed;
 
     v_scaled = *(Vec3 *)KartItem_PerFrameStep_rodata_802ED9F4;
@@ -2783,7 +2784,7 @@ void clCarObject::MainUpdate(void *arg) { /* 0x8004D404 size:0xAC8  CarObject_Ma
             if ((this->driver->itemBus->mask & 0x0000000000800000ULL) == 0) {
                 SoundObj_PlaySE(this->audio.p, 1);
                 if (this->movement.p->TryJump(1.0f) != 0) {
-                    void *t = SINGLETON_INSTANCE(g_rankLog); /* title stats singleton */
+                    clRankLog *t = SINGLETON_INSTANCE(g_rankLog); /* title stats singleton */
                     if (t != 0) {
                         TitleStats_IncTotalRaces(t, this->kartSlot);
                     }
@@ -2814,7 +2815,7 @@ C_REGION_BEGIN
 void CarObject_FrameUpdate(CarObject *self, void *arg) { /* 0x8004DECC size:0x114 */
 #pragma exceptions reset
     ScopedTimer timer(0x28);
-    void *t;
+    clRankLog *t;
 
     ((struct clCarObject *)self)->MainUpdate(arg);
     t = g_rankLog;
@@ -2998,7 +2999,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
     {
         ScopedTimer timer(0x28);
         this->MainUpdate(0);
-        void *tracker = g_rankLog == 0 ? (void *)0 : g_rankLog;
+        clRankLog *tracker = g_rankLog == 0 ? (clRankLog *)0 : g_rankLog;
         if (tracker) {
             TitleTracker_Empty_PreFinalizeHook((unsigned int)tracker, kartSlot);
         }
@@ -3289,7 +3290,7 @@ void clCarObject::SetTireColorY(float y) { /* 0x8004F560 size:0x24 SetTireColorY
 }
 
 unsigned char clCarObject::TryHop(unsigned char spin) { /* 0x8004F584 size:0xA4 TryHop__11clCarObjectFUc */
-    void *tracker;
+    clRankLog *tracker;
     if (!movement.get()->TryJump(lbl_806D26FC)) {
         return 0;
     }
@@ -4167,7 +4168,7 @@ void ItemEffectTable::TickLanes() { /* 0x8005094C size:0x3A4  TickLanes__15ItemE
 }
 
 static inline unsigned char KartItem_PlayLandingBoostSE(clCarObject *owner) {
-    void *stats;
+    clRankLog *stats;
 
     if (!owner->movement.get()->TryJump(1.0f)) {
         return 0;
@@ -4250,7 +4251,7 @@ void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410  TickStatus__15Ite
 int ItemEffectDesc_OnApply_BoostLandingSE(const ItemEffectDesc *desc, clCarObject *owner, void *effectState, void *mediaReq, void *itemObj, unsigned char kind, unsigned char isPrimary) { /* 0x80051100 size:0x84 */
     if (isPrimary == 1) {
         if (owner->movement.get()->TryJump(lbl_806D26FC) != 0) {
-            void *stats;
+            clRankLog *stats;
 
             if ((stats = g_rankLog) == 0) {
                 stats = 0;

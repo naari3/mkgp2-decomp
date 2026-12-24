@@ -9684,3 +9684,19 @@ class name into a local class's type-info string and only suffixes the
 symbol names (`__vt__36clCounterInterface$609clNameDisp_cpp`), which the
 unit's json block renames. The same works wherever a unit must emit type
 info for a name that a header already uses for another class.
+
+## g_rankLog is the clRankLog singleton (lane 2, 12-24)
+
+`g_rankLog` is `teSingleton<clRankLog>::ms_instance` (RankLog.cpp's json
+block names it). Every unit now declares it as `clRankLog *` and the
+title-tracker functions of RankLog.cpp take a `clRankLog *`; the old names
+RankLog, TitleDB and GMPlayerRecord for the same object are gone. C files
+use `struct clRankLog`. TaMode_FrameUpdate.cpp includes its private header
+inside `namespace tafu`, so the forward declaration sits in the .cpp before
+the namespace; a `class clRankLog;` inside the header would make a second
+type, `tafu::clRankLog`.
+
+Left as it is: `void *db` in clCSPartsRanking::Update (clCSSceneAttract.cpp).
+With a `clRankLog *` local the target's copy after the null check
+(`lwz r0` / `li r0,0` / `mr r30,r0`) goes away; the void * conversion is what
+makes that copy, so get_title_name and TaDrawTitle keep a void * there.

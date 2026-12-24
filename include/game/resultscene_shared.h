@@ -347,11 +347,12 @@ static inline void ResultFlakes_Draw(ResultFlakes *p) {
 }
 
 extern "C" {
-extern void *g_rankLog;
+class clRankLog;
+extern clRankLog *g_rankLog;
 extern PlayerData g_playerData;
-extern unsigned char get_title_result(void *t, int *a, int *b, int *c);
+extern unsigned char get_title_result(clRankLog *t, int *a, int *b, int *c);
 
-static inline void *TitleTracker_Get(void) {
+static inline clRankLog *TitleTracker_Get(void) {
     return SINGLETON_INSTANCE(g_rankLog);
 }
 
@@ -402,8 +403,8 @@ extern "C" {
 extern void PreloadResource(int id);
 extern int g_titleResultGroup0Id[1], g_titleResultGroup1Id[1], g_titleResultGroup2Id[1];
 extern int g_characterId;
-extern const char *get_title_name(void *, int, unsigned char, int, int);
-extern const char *get_title_name_global(void *);
+extern const char *get_title_name(clRankLog *, int, unsigned char, int, int);
+extern const char *get_title_name_global(clRankLog *);
 extern void SpriteGroup_CreateOrInit(struct SpriteAnimHandle **, const int *, int, float, float);
 extern void SpriteAnimParamBlock_SetAnimParamCached(void *, int, int);
 extern void *SpriteHandle_CreateDefault(ResCtrl *, int);
@@ -496,7 +497,7 @@ static inline unsigned char RSDetail_Done(ChoicePanel *d) {
 }
 
 static inline void RSSub_SaveTitle(clCSPartsGetTitle *s) {
-    void *t = TitleTracker_Get();
+    clRankLog *t = TitleTracker_Get();
     if (s->titleChanged == 1 && t && get_title_result(t, &s->title, &s->rank, &s->character) == 1) {
         g_playerData.title = s->title;
         g_playerData.titleParam = s->rank;

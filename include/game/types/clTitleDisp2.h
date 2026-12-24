@@ -19,14 +19,14 @@
  * TextManager in TitleNameHud_Update emits it. */
 inline TextManager::~TextManager() {}
 
-struct RankLog;
+class clRankLog;
 
 extern "C" {
 extern PlayerData g_playerData;
-extern RankLog *g_rankLog;
+extern clRankLog *g_rankLog;
 extern int g_countdownPhase;
 extern int g_gameMode;
-const char *get_title_name_global(RankLog *log);
+const char *get_title_name_global(clRankLog *log);
 char *strncpy(char *dst, const char *src, unsigned long n);
 int GetDisplayBufferIndex(void);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
@@ -44,8 +44,8 @@ void ReleaseResource(int id);
 void DebugPrintf(const char *fmt, ...);
 }
 
-static inline RankLog *GetRankLog() {
-    return g_rankLog == 0 ? (RankLog *)0 : g_rankLog;
+static inline clRankLog *GetRankLog() {
+    return g_rankLog == 0 ? (clRankLog *)0 : g_rankLog;
 }
 
 #include "game/types/clCDispInterface.h"

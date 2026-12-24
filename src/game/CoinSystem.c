@@ -662,14 +662,15 @@ C_REGION_END
 extern "C" {
 extern clNormal3D *g_itemCoinModel, *g_marioCoinModel, *g_coinSparkleModel;
 extern int g_coinRowCount, g_coinSparkDelay, g_coinSparkAngleIdx, g_coinSparkYIdx;
-extern void *g_rankLog;
+struct clRankLog;
+extern struct clRankLog *g_rankLog;
 extern int g_coinsCollectedBySlot[4];
 #include "game/SpriteGroupCreate.h"
 CoinSpawn *GetCoinSpawnTable(void);
 unsigned char IsSpawnTableTerminator(const CoinSpawn *);
 #include "game/MemoryManager_Alloc.h"
 void HSD_JObjSetFlags(void *, unsigned int);
-void RankLog_UpdateTechnicalFlag(void *, int);
+void RankLog_UpdateTechnicalFlag(struct clRankLog *, int);
 unsigned char Terrain_GetGroundHeight(float *, float *, float *, unsigned int *);
 }
 static inline void CoinCleanup()
@@ -684,7 +685,7 @@ static inline void CoinCleanup()
     g_coinRows = 0;
     g_coinRowCount = 0;
 }
-static inline void *CoinRankLog()
+static inline struct clRankLog *CoinRankLog()
 {
     return SINGLETON_INSTANCE(g_rankLog);
 }
@@ -746,7 +747,7 @@ extern "C" int CoinSystem_Init(CoinSpawn *table, int mode)
     }
     if (g_coinRowCount == 0) goto fail;
     {
-        void *log = CoinRankLog();
+        struct clRankLog *log = CoinRankLog();
         if (log) RankLog_UpdateTechnicalFlag(log, g_coinRowCount);
     }
     g_coinRows = (Coin *)AllocArray(g_coinRowCount * sizeof(Coin));
