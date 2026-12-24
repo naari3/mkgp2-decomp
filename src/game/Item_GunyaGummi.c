@@ -15,7 +15,6 @@
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
 
-extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outY, int a);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, void *src);
 
 

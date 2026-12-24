@@ -7,7 +7,6 @@
 extern "C" {
 extern int g_cupId, g_longRoundFlag;
 #include "game/MemoryManager_Alloc.h"
-void MemoryManager_Free(void *p);
 }
 
 inline ZoneTable::~ZoneTable() {

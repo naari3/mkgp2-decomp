@@ -20,7 +20,7 @@ extern InputState *g_pInputState;
 extern clTimerDisp *g_flowCardFader;
 #include "game/UISeHelpers.h"
 extern const char *g_noCardWarningText[][3];
-int isJapanese(void);
+#include "game/BootDispatcher.h"
 void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
 void CreditHud_SetActiveSlot(int mode);
 

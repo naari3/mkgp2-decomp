@@ -16,7 +16,7 @@
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
 
-extern signed char ItemObject_GetGroundTypeAt(struct Vec *, float *outGroundY, int flag);
+#include "game/ItemObjectManager.h"
 
 static void Item_TickGroundFade(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -109,7 +109,6 @@ void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub)
     }
 }
 
-extern signed char ItemObject_GetGroundTypeAt(struct Vec *, float *outGroundY, int flag);
 #include "game/ItemAlias.h"
 
 void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub)
@@ -227,7 +226,6 @@ extern void Item_TibikkoGusuri_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_TibikkoGusuri_HitRebound(ItemObject *self, ItemWorkCommon *sub);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
-extern void SpriteSlot_Container_Free(ItemObject *self);
 
 static inline void Item_Explode(ItemObject *self)
 {

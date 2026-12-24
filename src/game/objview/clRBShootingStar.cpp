@@ -7,9 +7,8 @@ void Object_DriveAnimMatrix(clNormal3D *);
 
 #include "game/types/clRBShootingStar.h"
 extern "C" {
-void MemoryManager_Free(void *);
+#include "game/MemoryManager_Alloc.h"
 void Object_DtorWithGXSync(void *, int);
-void *AllocArray(unsigned long);
 }
 extern "C" { const char *g_shootingStarModelName = "shooting_star.dat"; const char *g_starDustModelName = "star_dust.dat"; }
 const Vec3f kShootingStarPoints[12] = {

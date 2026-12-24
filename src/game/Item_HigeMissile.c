@@ -14,7 +14,7 @@
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
 
-extern signed char ItemObject_GetGroundTypeAt(struct Vec *, float *outGroundY, int flag);
+#include "game/ItemObjectManager.h"
 #include "game/ItemAlias.h"
 #include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"
@@ -209,7 +209,6 @@ void Item_HigeMissile_Homing(ItemObject *self, ItemWorkCommon *sub)
     self->mode = 5;
 }
 
-extern void SpriteSlot_Container_Free(struct ItemObject *);
 
 void Item_HigeMissile_Launch(ItemObject *self, ItemWorkCommon *sub)
 {

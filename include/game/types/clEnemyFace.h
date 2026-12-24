@@ -41,8 +41,7 @@ extern int g_gameMode;
 extern KartDriver *g_playerRenderObj;
 void DebugPrintf(const char *fmt, ...);
 const char *ResourceTable_GetFilePathPtr(int id);
-void *AllocArray(unsigned long size);
-void MemoryManager_Free(void *p);
+#include "game/MemoryManager_Alloc.h"
 void GXSetCullMode(int mode);
 void GXClearVtxDesc(void);
 void GXSetVtxDesc(int attr, int type);

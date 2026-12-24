@@ -28,7 +28,7 @@ void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
 double sin(double);
 double cos(double);
 void Object_DtorWithGXSync(void *, int);
-void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 void DebugPrintf(const char *, ...);
 int sprintf(char *, const char *, ...);
 struct HSD_JObj *ResolveJointByName(struct clNormal3D *, char *);

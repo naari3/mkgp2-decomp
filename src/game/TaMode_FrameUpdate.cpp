@@ -173,14 +173,14 @@ extern class clShadow *g_raceCamera;
 void ItemShowcase_dtor(void *p, int flag);
 void Tachometer_Destroy(void);
 void HitMessageOverlay_Destroy(void);
-void ItemObjectManager_Reset(void);
+#include "game/ItemObjectManager.h"
 #include "game/DrawEffectPoolFns.h"
 void ClRomTable_PurgeAll(void);
 void CoinSystem_Shutdown(void);
 #include "game/CalcSoundDirection.h"
 void SceneDrawList_Reset(void);
 void clRom_PurgeAll(void);
-void MemoryManager_Free(void *p);
+#include "game/MemoryManager_Alloc.h"
 }
 
 static inline int HsdRef_Dec(HsdRefObj *o)

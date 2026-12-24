@@ -44,7 +44,7 @@ struct MiyoshiState;
 extern "C" {
 MiyoshiState *g_miyoshiState;
 extern DisplayContext *g_displayContext;
-void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 }
 struct MiyoshiState {
     int status, selection, counter, character, cc0, cc1, cc2;

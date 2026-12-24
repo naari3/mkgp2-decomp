@@ -8,7 +8,7 @@ extern "C" {
 extern int g_longRoundFlag, g_reverseRoundFlag;
 void DebugPrintf(const char *, ...);
 int HSD_GetNbBits(unsigned int);
-void *AllocArray(unsigned long);
+#include "game/MemoryManager_Alloc.h"
 int sprintf(char *, const char *, ...);
 #include "game/clNormal3D.h"
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
@@ -42,7 +42,6 @@ extern class clPlaneHitManager *g_specialFaceMesh;
 KartDriver *RaceSlot_GetDriverPtr(int);
 #include "game/KartItem.h"
 unsigned char SpecialFaceMesh_AddFace(class clPlaneHitManager *, const SpecialFaceSource *);
-void MemoryManager_Free(void *);
 }
 static inline HSD_JObj *HSD_JObjGetChild(HSD_JObj *jobj) {
     if (jobj == 0) {

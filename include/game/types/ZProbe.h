@@ -8,7 +8,7 @@
  * light is hidden. */
 
 #ifdef __cplusplus
-extern "C" void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 #endif
 
 typedef struct ZProbe {

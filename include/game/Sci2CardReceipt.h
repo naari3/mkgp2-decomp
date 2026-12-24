@@ -7,7 +7,7 @@
 
 extern struct Sci2Card *Sci2Card_Singleton_Get(void);
 #include "game/Sci2Card_Status.h"
-extern unsigned char ServiceLatch_CheckTriggered(void);
+#include "game/BootDispatcher.h"
 extern unsigned char Sci2Card_IsStatus3Zero(struct Sci2Card *card);
 extern int Sci2Card_BuildScoreReceiptLine(int line);
 extern int Sci2Card_BuildRetryReceiptLine(int line);

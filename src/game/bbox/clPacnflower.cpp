@@ -29,7 +29,6 @@ extern "C" const float sPacnRot[5] = {0.6200003f, 0.069999926f, -0.6099996f, 2.8
 
 extern "C" {
 void Object_DtorWithGXSync(void *obj, int flag);
-void MemoryManager_Free(void *p);
 }
 
 clPacnflower::clPacnflower() {

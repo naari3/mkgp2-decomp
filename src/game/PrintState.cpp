@@ -19,7 +19,7 @@ extern "C" {
 extern BackupData g_backupData;
 void DebugPrintf(const char *fmt, ...);
 void TexMgr_DrawText_Format_Variant3(int mode, float x, float y, const char *fmt, ...);
-void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 int Sci2Card_ClassifyStatusToCode(void);
 unsigned char Sci2Card_WaitCleaningComplete(void);
 struct Sci2Card *Sci2Card_Singleton_Get(void);

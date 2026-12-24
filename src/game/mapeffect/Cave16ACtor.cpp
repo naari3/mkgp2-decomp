@@ -30,7 +30,7 @@ extern void Object_SetColorAlphaOnly(struct clNormal3D *, float a, int);
 extern void Object_RenderJObjTree(struct clNormal3D *, int);
 #include "game/CObjLineBuffer.h"
 extern void Object_DtorWithGXSync(void *, int);
-extern void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 
 }
 

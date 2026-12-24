@@ -5,8 +5,7 @@
 
 extern "C" {
 #include "sysdolphin/baselib/jobj.h"
-void *Alloc(unsigned long);
-void MemoryManager_TimedFree(void *);
+#include "game/MemoryManager_Alloc.h"
 #include "game/clNormal3D.h"
 HSD_JObj *HSD_JObjAlloc();
 void HSD_JObjReqAnim(HSD_JObj *, float);

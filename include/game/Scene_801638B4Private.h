@@ -37,7 +37,6 @@ extern struct clScreenEffect *g_screenEffect;
 extern DeleteObject162 *g_courseData[2];
 void DebugPrintf(const char *, ...);
 #include "game/MemoryManager_Alloc.h"
-void MemoryManager_TimedFree(void *);
 void SceneFlow_SetPlayDemoActive(unsigned char);
 #include "game/clGame.h"
 void CoinSystem_Shutdown();
