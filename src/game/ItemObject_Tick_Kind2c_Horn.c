@@ -38,10 +38,11 @@ ScaleKey g_hornScaleKeys[2][3] = {
     },
 };
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
-extern void SpriteSlot_SetScale(void *slot, float s);
-extern void SpriteSlot_SetJointScaleByName(void *slot, const unsigned char *name, float x, float y, float z);
+struct SpriteSlot;
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float f);
+extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
+extern void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const unsigned char *name, float x, float y, float z);
 #ifndef __MWERKS__ /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
 #endif

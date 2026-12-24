@@ -15,8 +15,9 @@ static const Vec sHeldOffset = { 0.0f, -1.0f, -2.5f };
 static const Vec sHeldRotation = { -0.5235987f, 2.8797927f, 0.0f };
 static const char sEffectJoint[] = "item_effect_joint";
 #include "game/DrawEffectItemFx.h"
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int anim, float frame);
+struct SpriteSlot;
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
 extern struct DrawEffect *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
 #ifdef __MWERKS__
 extern void Item_RenderHandheldByCharacter(ItemObject *self, Vec ofs, Vec rot, int c, float scale);
@@ -76,8 +77,8 @@ static inline Vec JointByName_GetWorldPosition_ByValue(void *holder, const char 
 #define JointByName_GetWorldPosition JointByName_GetWorldPosition_ByValue
 #endif
 extern void SpriteSlot_InitNonLoop(void *, int);
-extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
-extern void SpriteSlot_TickAnim(void *);
+extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
+extern void SpriteSlot_TickAnim(struct SpriteSlot *);
 
 /* Plain static helpers of BombItem_Update, inlined there: defined here, their
  * constants open the unit's pool. */

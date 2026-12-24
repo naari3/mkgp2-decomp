@@ -19,8 +19,9 @@
  * position plus the stored offset. */
 
 
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
-extern void SpriteSlot_SetScale(void *slot, float s);
+struct SpriteSlot;
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float f);
+extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 
 static void ChainShell_OrbitBack(ItemObject *self, ChainShellWork *sub)
 {
@@ -136,9 +137,9 @@ void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *w)
  * smoke ring). Hits steal or knock the target per the ItemCollision result,
  * walls bounce it, and a planted shell ends when its hit entry expires. */
 
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *slot, int frame, float f);
-extern void SpriteSlot_SetScale(void *slot, float s);
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float f);
+extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outGroundY, int mode);
 #include "game/ItemHitRegistry.h"
 extern void Effect_SmokeRing3_Update(unsigned char *self);
@@ -440,14 +441,14 @@ ChainScaleKey g_chainShellScaleKeys[2] = {
 };
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 #ifdef __MWERKS__
-extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale);
+extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
+extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
-extern void SpriteSlot_TickAnim(void *slot);
+extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 extern void ItemObject_ChainShell_GrabAndArc_Sub(ItemObject *self, ChainShellWork *sub);
 extern void ItemObject_ChainShell_BoundOrbit_Sub(ItemObject *self, ChainShellWork *sub);
 extern void JointByName_GetMatrix4x4Transposed(float dst[4][4], void *slot, const char *name);

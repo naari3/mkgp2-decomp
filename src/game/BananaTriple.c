@@ -61,8 +61,9 @@ static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *owner, Vec *pos, Vec
 #endif
 struct KartDriver;
 extern void ItemHit_Dispatch(ItemObject *, int, Vec *, struct KartDriver *);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(void *, int, float);
-extern void SpriteSlot_SetScale(void *, float);
+struct SpriteSlot;
+extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *, int, float);
+extern void SpriteSlot_SetScale(struct SpriteSlot *, float);
 void Item_DecayVelocityScalar(void *, float);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
 #include "game/BananaTripleDispatchPrivate.h"
@@ -303,7 +304,7 @@ extern void KartDriver_TransformWorldToLocalY0(void *, Vec *, struct KartDriver 
 static inline void KartDriver_TransformWorldToLocalY0_ByValue(void *dst, Vec src, struct KartDriver *kart) { KartDriver_TransformWorldToLocalY0(dst, &src, kart); }
 #define KartDriver_TransformWorldToLocalY0 KartDriver_TransformWorldToLocalY0_ByValue
 #endif
-extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int visible);
+extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *slot, const char *name, int a, int visible);
 
 #include "game/clGame.h"
 /* The joints each variant shows and hides: the two banana bodies and the

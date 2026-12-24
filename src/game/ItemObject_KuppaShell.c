@@ -17,7 +17,8 @@
  * hopping along the ground, until a kart hit, a wall stop, a fall or a
  * timeout ends the flight. */
 
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(void *slot, int en);
+struct SpriteSlot;
+extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *driver);
@@ -333,16 +334,16 @@ void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w)
  * pile, or keep rolling while it fades out. */
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void SpriteSlot_SetJointVisibilityByName(void *slot, const char *name, int a, int b);
+extern void SpriteSlot_SetJointVisibilityByName(struct SpriteSlot *slot, const char *name, int a, int b);
 extern void KuppaShell_State1_Held(ItemObject *self, KuppaShellWork *w);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void ShellPile_Spawn(ItemObject *self, KuppaShellWork *w);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #ifdef __MWERKS__
-extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale);
+extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void SpriteSlot_SetTransform(void *, Vec *, Vec *, float);
+extern void SpriteSlot_SetTransform(struct SpriteSlot *, Vec *, Vec *, float);
 static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif

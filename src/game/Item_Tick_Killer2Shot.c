@@ -173,8 +173,9 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub);
 extern void DrawEffect_Free(DrawEffect *e);
-extern void SpriteSlot_SetTransform(void *slot, float *pos, float *rot, float scale);
-extern void SpriteSlot_TickAnim(void *slot);
+struct SpriteSlot;
+extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, float *pos, float *rot, float scale);
+extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 extern void JointByName_GetLocalMatrix4x3(void *out, void *slot, const char *name);
 extern void VfxEffect_UpdateChildSpinMatrix_Helper(DrawEffect *e, void *m);
 extern char g_itemCenterJointName[];
