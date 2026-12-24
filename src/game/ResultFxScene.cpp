@@ -1,4 +1,5 @@
 #include "game/types/c_region.h"
+#include "game/TextRenderer_Draw.h"
 #include "game/GameIds.h"
 #include "game/types/PlayerData.h"
 C_REGION_BEGIN
@@ -28,12 +29,9 @@ extern int g_cupId;
 extern void ReleaseResource(int resId);
 extern void SpriteAnimHandle_Destroy(void *h, int flag);
 extern void SpriteGroup_CreateOrInit(void *out, const char *name, int mode, float a, float b);
-extern void TexMgr_SetTexture(void *self, const char *fmt, ...);
 extern const char *GetTextureByIdAndLang(int id, int lang);
 extern int Cup_GetName(int id, int lang);
 extern void SpriteAnim_Draw(void *p);
-extern void *TextRenderer_GetInstance(void);
-extern void TextRenderer_Draw(void *p, void *tm, int n);
 }
 
 extern "C" {
@@ -71,9 +69,6 @@ static const int s_cupParam[8][3] = {
 #include "game/types/ResCtrl.h"
 
 extern "C" {
-extern void TexMgr_SetPos(void *tm, float x, float y);
-extern void TexMgr_SetAlign(void *tm, int on);
-extern void TexMgr_ApplyAlign(void *tm);
 extern void SpriteAnimHandle_Flush(void *p);
 extern void SpriteAnimParamBlock_SetAnimParamCached(void *p, int id, int v);
 extern unsigned char Sprite_AdvanceAnim(void *spr, float dt);

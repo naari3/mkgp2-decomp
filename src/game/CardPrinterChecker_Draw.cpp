@@ -1,5 +1,6 @@
 extern "C" {
 #include "game/types/text_word.h"
+#include "game/TextRenderer_Draw.h"
 /* --- owned .rodata 0x803134C0..0x80313648 (tools/own_data.py) --- */
 /* [error code - 1][isJapanese() == 0 ? Japanese : English][line] */
 const char *const g_printerErrorLabels[6][2][2] = {
@@ -35,10 +36,6 @@ extern int OSDisableInterrupts(void);
 extern void OSRestoreInterrupts(int);
 extern int vsprintf(char *, const char *, va_list);
 extern unsigned long strlen(const char *s);
-void TexMgr_SetTexture(TextManager *self, const char *text, ...);
-void TexMgr_SetPos(TextManager *self, float x, float y);
-void *TextRenderer_GetInstance(void);
-void TextRenderer_Draw(void *mgr, TextManager *self, int flag);
 struct Sci2Card *Sci2Card_Singleton_Get(void);
 #include "game/Sci2Card_Status.h"
 void TexMgr_DrawText_Format_Variant4(int mode, float x, float y, const char *fmt, ...);

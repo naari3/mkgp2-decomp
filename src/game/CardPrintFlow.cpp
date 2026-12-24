@@ -2,6 +2,7 @@
  * panel, the error checks, the destructor and the static initializer of
  * the print message pointers that closes the file. */
 #include "CardPrintFlowView.h"
+#include "game/TextRenderer_Draw.h"
 inline TextManager::~TextManager() {}
 extern "C" {
 extern const float lbl_806DBFA0, lbl_806DBFA4, lbl_806DBFA8, lbl_806DBFAC;
@@ -11,8 +12,6 @@ extern const char lbl_806DBFC0[4];
 #include "game/SpriteHandle.h"
 extern PrintErrorCaption g_printErrorCaptions[];
 const char *GetTextureByIdAndLang(int, int);
-void *TextRenderer_GetInstance();
-void TextRenderer_Draw(void *, TextManager *, int);
 }
 void clRsCardT1::DrawError() {
     int error = this->error - 100;

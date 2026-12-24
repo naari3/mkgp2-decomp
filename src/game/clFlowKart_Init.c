@@ -1,4 +1,5 @@
 #include "game/clFlow.h"
+#include "game/TextRenderer_Draw.h"
 #include "game/Scene3D.h"
 #include "game/GameIds.h"
 #include "game/sprite/Sprite.h"
@@ -69,8 +70,6 @@ void PSMTXConcat(const float*, const float*, float*);
 void PSMTXRotRad(float*, int, float);
 unsigned char RenderObj_ItemStateMachine_Timed(KartDriver*, int, float, float);
 #include "game/GetTextureByIdAndLang.h"
-void TexMgr_SetTexture(TextManager*, const char*, ...);
-void TexMgr_SetPos(TextManager*, float, float);
 #include "game/BootDispatcher.h"
 int GetCoinMilage(PlayerData *);
 void* GetInputManager();
@@ -82,7 +81,7 @@ void SpriteHandle_DrawAllLayersThunk2();
 void SetCourseScene3D(void*); void LObjList_ApplyForCObj(void*);
 void KartDriver_RenderTimed(KartDriver*,int,int);
 
-void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,void*,int); void SpriteHandle_DrawOnce(void*,int);
+void SpriteHandle_DrawOnce(void*,int);
 
 
 void KartMovement_ResetOnGoal(KartDriver*); void* KartDriver_Dtor(KartDriver*,short);

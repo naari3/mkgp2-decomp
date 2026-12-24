@@ -1,4 +1,5 @@
 #include "game/GameIds.h"
+#include "game/TextRenderer_Draw.h"
 #include "game/sprite/Sprite.h"
 #include "game/Rumble.h"
 #include "game/clsound/ClSound.h"
@@ -34,15 +35,11 @@
 
 extern "C" {
 const char *GetTextureByIdAndLang(int id, int lang);
-void TexMgr_SetTexture(struct TextManager *t, const char *s, ...);
 extern int g_cupId;
 extern unsigned int TextManager_Dtor[];
 void *GetInputManager(void);
 class clInputInterface *InputMgr_GetPlayer(void *mgr, int idx);
-void TextRenderer_Draw(void *ctx, void *tm, int layer);
-void *TextRenderer_GetInstance(void);
 void __destroy_arr(void *p, void *dtor, unsigned long size, unsigned long n);
-void TexMgr_SetPos(void *tm, float x, float y);
 struct RankSlot *RankSlot_GetByIndex(int i);
 extern const float g_faceIconScaleX;
 extern const float g_faceIconScaleY;
@@ -57,7 +54,6 @@ int Item_GetIconSprite(int item, int a);
 int Item_GetTier(int item);
 float *ItemClass_GetColor(int a);
 const char *Chara_GetName(int id, int lang);
-void TexMgr_SetScale(void *tm, float x, float y);
 const char *Item_GetLocalizedName(int item);
 extern const char *g_accoladeWinnerText[4];
 int Item_GetOverlayIcon(int item);

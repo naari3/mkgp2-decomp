@@ -2165,3 +2165,14 @@ sites need (byte-identical in StrPcbDevice.cpp): StrPcb_SetPositionTarget takes 
 StrPcb_DrainInputBuffer takes the (unread) StrPcb *. clButtonLamp's lamp masks are
 unsigned char (the u8 parameters of the status-bit setters). clCGameKP.cpp keeps its own
 declarations: it passes the CoinStrPcb view.
+2026-12-24 (lane 1): include/game/TextRenderer_Draw.h declares the text renderer's functions
+as TextRenderer_Draw.cpp defines them (TexMgr_SetMode/SetAngle/SetPosZ/Init added); 18 files
+include it instead of their own declarations (C linkage, no symbol changes). Left with their
+own declarations, because they pass another view of the text object or a different string
+type through the C-linkage name (an include would be an illegal overload): TexMgr.h and
+TextRenderer.h (included by those users), PCBCheck.c (TexMgr), clCSSceneAttract.cpp (raw
+offset), clFlowChara.cpp (void * format), NamCamFlow.cpp/_private.h (NamCamText, PlayerData
+as the wide string), csSceneCoinMilage.cpp and clCSSceneAccoladeTA.cpp via
+anon_8021BC44Types.h (TextSprite), clFlowCard/clFlowBtPlease/clNameDisp and
+nsMenuUtilStringNode.h (wide strings typed const char *), FlowCardCheckPages_private.h.
+CardChar_ToGlyphCode is not in the header: its callers declare u8 and int parameters.

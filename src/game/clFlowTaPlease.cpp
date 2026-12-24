@@ -1,4 +1,5 @@
 #include "game/sprite/Sprite.h"
+#include "game/TextRenderer_Draw.h"
 #include "game/Rumble.h"
 #include "game/misc3d/Draw2D.h"
 #include "game/types/clFlowTaPlease.h"
@@ -31,8 +32,6 @@ inline C8SpriteBox::C8SpriteBox() {
 #include "game/clFlow.h"
 #include "game/types/SpriteAnimSample.h"
 extern "C" {
-void *TextRenderer_GetInstance();
-void TextRenderer_Draw(void *, void *, int);
 void SpriteHandle_DrawOnce(ResCtrl *, int);
 void PcbSlot_ResetScratchAreas();
 void CommBroadcast_ClearTable();
