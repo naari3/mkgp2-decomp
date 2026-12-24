@@ -597,7 +597,10 @@ static inline void PrintRendererStatistics(const char *format, CourseEnvironment
  * the target turns it into 0/1 twice (`neg; or; srwi` two times). Tried 12-23
  * without the pragma, all fold to one test (3212 bytes for 3236): bool or int
  * or unsigned char helper, `!= 0`, `? true : false`, `== true`, an if/else
- * helper, an inline wrapper with bool parameters. */
+ * helper, an inline wrapper with bool parameters. Tried 12-24, same fold:
+ * bool helpers nested two and three deep (bool from int from the flag,
+ * `!= 0` or `!= false` at each level, through an unsigned char in the
+ * middle, an if/return and a `? true : false` at the outer level). */
 #pragma push
 #pragma opt_dead_assignments off
 int CourseEnvironment::Load(int course) {
