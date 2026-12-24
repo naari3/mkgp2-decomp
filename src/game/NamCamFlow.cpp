@@ -315,7 +315,13 @@ extern "C" void NamCam_TickCountdown(NamCamFlow *self) {
     } while (number > 0);
     --self->timer;
     /* fakematch (regalloc): the counted reload gives self one more interference edge.
-     * natural: UiSE_TimeVoice(self->timer); */
+     * natural: UiSE_TimeVoice(self->timer);
+     * Measured 12-24: the natural call has the target's instructions, the
+     * reload of the timer included; only the saved registers are permuted
+     * (self in r26 and the list in r31 where the target has self in r31 and
+     * the list in r30). The decrement spelled other ways, inline accessors
+     * for the timer and other declaration orders of number/time/id/input
+     * leave self last. */
     int timer = (const volatile int &)self->timer;
     UiSE_TimeVoice(timer);
     bool finish = false;
