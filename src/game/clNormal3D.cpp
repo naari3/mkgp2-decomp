@@ -996,7 +996,13 @@ static inline void RestoreAnimationState(clNormal3D *self) {
 
 /* The clear and restore loops reuse the same index. */
 /* fakematch (pragma): opt_lifetimes off only around this function; the target
- * does not come out without it. natural: the same code without the pragma. */
+ * does not come out without it. natural: the same code without the pragma.
+ * 12-24 (lane 1, colouring trace): without the pragma (114 diff lines) the
+ * compiler splits the reused index: the restore loop's `index = 0` starts a
+ * new range (TEMPNEW @1385 from SplitOffRange), one more value that takes a
+ * saved register (r26) and shifts the rest. No spill costs either way, so
+ * not the merged-copy case of thread_tips. A natural form would have to
+ * keep one live range across both loops. */
 #pragma push
 #pragma opt_lifetimes off
 extern "C" int clNormal3D_Exec(clNormal3D *self)
