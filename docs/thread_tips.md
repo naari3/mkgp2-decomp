@@ -8517,8 +8517,8 @@ Sci2Card_BuildRetryReceiptLine were done on 12-23).
   views), Wall/KartCollisionCheck (in namespaces with their own helpers),
   EnemyRun_GetWaypointIndex (a second copy of GetWaypointIndex).
   ThinkBoxCreate's AIKart is still a copy of clEnemyThink.
-- clMrrDisp2_SetPath: HudManager passes a PathManager * where clMrrDisp2
-  keeps a RivalPath stand-in.
+- clMrrDisp2_SetPath: now a member (12-24, lane 1); RivalPath was the
+  PathManager.
 - PlayerData_GetStreak: the body returns int (extsb in the callee) while
   RankLog's call expects signed char (extsb in the caller).
 - PlayerData_HasReachedRound: the same split. The body returns int (no
