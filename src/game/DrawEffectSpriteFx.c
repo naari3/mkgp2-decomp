@@ -832,12 +832,12 @@ void ParticleBurst_Draw(DrawEffect *self) {
 void TripleBladeRing_Update(TripleBladeRing *self)
 {
     if (self->initFlag == 0) {
-        self->slotA = (DrawEffectActor *)DrawEffect_SpawnDirect((DrawEffectCallback)DrawEffect_NoopUpdate);
-        self->slotB = (DrawEffectActor *)DrawEffect_SpawnDirect((DrawEffectCallback)DrawEffect_NoopUpdate);
-        VfxSlot_BindResource(self->slotA->bindSlot, 0x90);
-        VfxSlot_BindResource(self->slotB->bindSlot, 0x91);
-        self->slotA->flag28 = 0;
-        self->slotB->flag28 = 0;
+        self->slotA = DrawEffect_SpawnDirect((DrawEffectCallback)DrawEffect_NoopUpdate);
+        self->slotB = DrawEffect_SpawnDirect((DrawEffectCallback)DrawEffect_NoopUpdate);
+        VfxSlot_BindResource(&self->slotA->slot, 0x90);
+        VfxSlot_BindResource(&self->slotB->slot, 0x91);
+        self->slotA->slot.visible = 0;
+        self->slotB->slot.visible = 0;
         self->masterPhase = 0.0f;
         self->drawFn = TripleBladeRing_DrawCb;
         self->drawArg = self;
@@ -945,12 +945,12 @@ void TripleBladeRing_Draw(TripleBladeRing *self)
     int i;
     void *slot;
     float scale;
-    DrawEffectActor *actor;
+    DrawEffect *actor;
 
     actor = self->slotB;
     fx = (TripleBladeRingFx *)&self->slotA;
     if (actor != 0) {
-        slot = actor->wrapSlot;
+        slot = actor->slot.slot;
         cLNormal3DWrap_Slot_SetRotationQuat(slot, 1.0f, 1.0f, 1.0f, self->angle);
         for (i = 0; i < 3; i++) {
             scale = 0.4f * fx->phases[i];
