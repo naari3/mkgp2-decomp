@@ -6897,6 +6897,23 @@ comparison of the enum value is the second. A cast `(RoundDirection)(flag
 the optimizer "should" have simplified an int expression and the target did
 not, try an enum type for the value before reaching for a pragma.
 
+## A copy the target keeps (`mr rSaved, rVolatile`): both sides are the function's own locals (12-24)
+
+`tools/mwtrace.py UNIT FN --only COALESCE` prints every register copy and
+why it was or was not merged: `merge`, `interfere`, `same`, or `named`.
+`named` means both sides are locals of the function being compiled (their
+numbers are below `first_temp`), and such a copy is never merged. The
+parameters and locals of an expanded inline are temporaries, so a copy
+between them, or from one of them into a caller's local, disappears.
+
+So when the target has a plain copy that an inline helper form loses
+(Sci2Card_Tick case 3: `mr r30, r3` for `p = data`), the two values were
+locals of the caller in the original: code written out in the function (or
+a macro), not a call to an inline. Helpers that take references to the
+caller's locals reproduce it for the same reason. The other direction
+works too: a copy we have and the target does not is a sign that one side
+was an inline's parameter.
+
 ## "Scaled index in the pointer's register, table address in a scratch": first use through the index (12-24)
 
 amnet.c had four copies of one trace helper: two hand-shaped ones
