@@ -9025,3 +9025,11 @@ marked HEAD form gives 10 (relocation noise only), so 10 means matched.
 - Stand-in console classes (`MiyoshiDisplay`, `BootDisplay`, 0xD8 bytes) are
   `DisplayContext`: the ctor key in extab_user_renames.json becomes
   `__ct__14DisplayContextFv` (sed on that line) and the output is unchanged.
+- Hand calls of a destructor by its C name (`DisplayContext_Dtor(p, 1)`,
+  `Object_DtorWithGXSync(model, 1)`, `ItemEffectBus_Dtor(bus, 1)`) become
+  `delete p;` with a `"__dt__14DisplayContextFv": "DisplayContext_Dtor"` key
+  in the unit's section: MWCC calls the destructor with flag 1 and no null
+  test, as the C call did (KartDriver::~KartDriver, clItemBox, BootDispatcher,
+  CardCreate_Page, clMiyoshiCardCreate). `MemoryManager_TimedFree(p)` of a
+  struct with no destructor is `delete p;` too. Static members called by C
+  name (JvsInput_Set*Calibration) take the same kind of key.
