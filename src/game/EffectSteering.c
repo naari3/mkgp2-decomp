@@ -487,15 +487,14 @@ void clActionShake::Step() {
     ESSetForce(owner, out);
 }
 void clActionSplit::Step() {
-    float k = 1000.0f;
     EffectSteering *s = owner;
     float speed = s->owner->steerInput;
-    int t = k * speed;
+    int t = 1000.0f * speed;
 
     if (t != 0) {
         int q = 1000 / steps;
         int n = t / q;
-        s->speed = (float)(n * q) / k;
+        s->speed = (float)(n * q) / 1000.0f;
     } else {
         s->speed = 0.0f;
     }

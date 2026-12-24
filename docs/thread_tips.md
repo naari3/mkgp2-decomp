@@ -6984,6 +6984,31 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## Locals that only hold a literal (12-24 18:10Z, fable thread)
+
+`float zero = 0.0f;`, `float one = 1.0f;`, `float limit = 1.0f;`, `float
+minimum = 0.0f;`, `float k = 1000.0f;` and the like, never assigned again,
+were left over from matching by hand. Writing the literal at each use
+gives the same object in 37 of 49 cases tried: CarBodyDamage.cpp (8),
+DrawEffectKartFx.c (9), KartItem.cpp (6), GabyouItem.cpp (3),
+clMrrDisp2.cpp (2), LapBanner.c (3), ReverseChallenge.cpp (2), and one
+each in EffectSteering.c (2 names), G2DLoad.cpp, Scene3D.c,
+clCSScenePlayDemo.cpp, clFlow.cpp, GabyouItemUpdate.cpp,
+JyugemuReverseFlag.cpp, clCSSceneAccolade.cpp, clCrsDisp.cpp,
+clFlowChara.cpp, objview/clWCYukinko.cpp. clTPLLoad.cpp's four
+("register order") went the same way.
+- The local is needed (object differs) in: CarBodyDamage.cpp `half =
+  0.08975979f`, DrawEffectSpriteFx.c `k = 0.04f`, JyugemuReverseFlag.cpp
+  the second `step`, KartItem.cpp four `step`, Scene3D.c `step = 0.8f`,
+  clFlowItem.cpp two `k = 0.125f`. These are real: a literal used twice
+  through a local is loaded once and kept in a register.
+- MukadeItem.c `zero` also goes, but the PC port's patch for that file
+  then no longer applies; left for after the next port sync.
+- Scratch tool: /tmp/w/try/lit.py (name pattern as argument, `--write`);
+  it substitutes inside the enclosing block and compares section hashes.
+- Names not swept because they read as real constants: step, scale, angle,
+  alpha, width and the like where they are assigned later.
+
 ## An initialised all-float struct is copied as words (12-24 18:05Z, fable thread)
 
 GC/2.6 copies `Vec a = *p;` (initialisation of a plain struct of three

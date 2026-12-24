@@ -389,11 +389,10 @@ void clCrsDisp::Update() {
         SpriteHandle_SetScale(sprites[i], z, z);
         SpriteHandle_RecomputeCull(sprites[i]);
     }
-    float k = 0.7f;
     for (int i = 3; i < 11; i++) {
         float s;
         if (others[i - 3] == 1) {
-            s = k * zoom->Value();
+            s = 0.7f * zoom->Value();
         } else {
             s = zoom->Value();
         }

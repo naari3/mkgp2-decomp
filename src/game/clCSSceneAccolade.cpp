@@ -808,11 +808,10 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     } else {
         TexMgr_SetTexture(&tm, Item_GetLocalizedName(item));
         if (col != 0) {
-            float k = 255.0f;
-            unsigned char r = (int)(k * col[0]);
-            unsigned char g = (int)(k * col[1]);
-            unsigned char b = (int)(k * col[2]);
-            float ka = k * col[3];
+            unsigned char r = (int)(255.0f * col[0]);
+            unsigned char g = (int)(255.0f * col[1]);
+            unsigned char b = (int)(255.0f * col[2]);
+            float ka = 255.0f * col[3];
             unsigned char a = (int)(ka * alpha);
             tm.color = ((r & 0xFF) << 24) | ((g & 0xFF) << 16) | ((b & 0xFF) << 8) | (a & 0xFF);
         } else {
