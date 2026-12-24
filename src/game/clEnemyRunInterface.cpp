@@ -426,6 +426,15 @@ static inline void groundedTravel(clEnemyRunInterface *self) {
     self->position.z+=speed*LUT_Sine(self->yaw);
 }
 
+/* fakematch (pragma): common subexpression elimination is off for this one
+ * function. natural: no pragma.
+ * Measured 12-24: without it the function is three instructions short and
+ * differs in three places, all of them values the target computes twice:
+ * the candidate point's y is loaded before its z (the two reads of the
+ * record), the speed limit constant is loaded again inside
+ * groundedTargetSpeed, and `0.017453292f * oldTurn` is multiplied out a
+ * second time after the two wrap loops. The rest of the function is the
+ * same either way. */
 #pragma push
 #pragma opt_common_subs off
 extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
