@@ -53,22 +53,8 @@ clPCGrass::~clPCGrass() {
 }
 extern "C" void __assert(char *, int, char *);
 extern "C" void HSD_JObjSetMtxDirtySub(HSD_JObj *);
-static inline unsigned char IsDirty(HSD_JObj *j) {
-    unsigned int flags;
-    unsigned char dirty;
-    if (!j) __assert("jobj.h", 0x25d, "jobj");
-    flags = j->flags;
-    dirty = 0;
-    if (!(flags & 0x800000) && (flags & 0x40)) dirty = 1;
-    return dirty;
-}
-static inline void SetScaleY(HSD_JObj *j, float y) {
-    if (!j) __assert("jobj.h", 0x333, "jobj");
-    j->scale.y = y;
-    if (!(j->flags & 0x2000000)) {
-        if (j && !IsDirty(j)) HSD_JObjSetMtxDirtySub(j);
-    }
-}
+#include "game/JObjInline.h"
+
 static inline HSD_JObj *Child(HSD_JObj *j) { if (j == 0) return 0; return j->child; }
 static inline HSD_JObj *Next(HSD_JObj *j) { if (j == 0) return 0; return j->next; }
 void clPCGrass::Update() {
@@ -86,8 +72,8 @@ void clPCGrass::Update() {
             n=0;
             root=Archive_GetRootJObj(models[i]);
             for (j=Child(root); j; j=Next(j)) {
-                if (n & 1) SetScaleY(j, odd);
-                else SetScaleY(j, even);
+                if (n & 1) HSD_JObjSetScaleY(j, odd);
+                else HSD_JObjSetScaleY(j, even);
                 n++;
             }
         }

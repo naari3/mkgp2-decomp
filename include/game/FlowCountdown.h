@@ -12,12 +12,10 @@ extern const int kCountdownLightResIds[15];
 unsigned char SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
 unsigned char PreloadResource(int id);
 #include "game/types/tween_set_order.h"
-void Tween_Set(clCounterInterface *fader, int frames, float from, float to);
-float Tween_GetValue(clCounterInterface *fader);
+#include "game/clFloatCntScheduler.h"
 extern const float kCountdownLightOffsets[15][2];
 extern const float kCountdownDigitOffsets[2][2];
 void ResCtrl_Clear(ResCtrl *ctrl);
-int Fraction_GetDigit(int value, int digit);
 }
 
 #include "game/types/CountdownResStep.h"

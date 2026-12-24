@@ -10,7 +10,7 @@ int PathVariant_Select(int);
 void *PathFollower_EnsureGlobalAlloc(void);
 void *PathData_GetByContext(void *, int);
 void PathCursor_ResetToPath(PathCursor *, void *);
-void *KartDriver_GetKartRootMtx(KartDriver *);
+#include "game/KartItem.h"
 int Waypoint_FindNearest(PathCursor *, int, float, float, float, float);
 void PathCursor_SetIndex(PathCursor *, int);
 void Waypoint_Advance(PathCursor *);

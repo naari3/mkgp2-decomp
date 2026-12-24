@@ -668,18 +668,6 @@ unsigned char IsSpawnTableTerminator(const CoinSpawn *);
 void RankLog_UpdateTechnicalFlag(struct clRankLog *, int);
 #include "game/Terrain.h"
 }
-static inline void CoinCleanup()
-{
-    if (g_itemCoinModel) delete g_itemCoinModel;
-    if (g_marioCoinModel) delete g_marioCoinModel;
-    if (g_coinSparkleModel) delete g_coinSparkleModel;
-    if (g_coinRows) MemoryManager_Free(g_coinRows);
-    g_itemCoinModel = 0;
-    g_marioCoinModel = 0;
-    g_coinSparkleModel = 0;
-    g_coinRows = 0;
-    g_coinRowCount = 0;
-}
 static inline struct clRankLog *CoinRankLog()
 {
     return SINGLETON_INSTANCE(g_rankLog);
@@ -715,7 +703,7 @@ static inline void CoinFill(CoinSpawn *table, int mode)
 }
 extern "C" int CoinSystem_Init(CoinSpawn *table, int mode)
 {
-    if (g_coinRowCount != 0) CoinCleanup();
+    if (g_coinRowCount != 0) CoinSystem_Shutdown();
     if (mode == 0) goto fail;
     if (!IsCardValid()) mode = 1;
     g_coinChallengeBonusPending[0] = 0;
@@ -760,7 +748,7 @@ extern "C" int CoinSystem_Init(CoinSpawn *table, int mode)
     }
     return 1;
 fail:
-    CoinCleanup();
+    CoinSystem_Shutdown();
     return 0;
 }
 

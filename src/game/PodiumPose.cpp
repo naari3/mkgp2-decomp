@@ -80,37 +80,19 @@ extern void PSMTXScale(Mtx m, float x, float y, float z);
 extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 }
 
-static inline unsigned char JObjMtxIsDirty(HSD_JObj *jobj) {
-    unsigned char result;
-    if (!jobj) {
-        __assert("jobj.h", 0x25D, "jobj");
-    }
-    result = 0;
-    if (!(jobj->flags & 0x00800000) && (jobj->flags & 0x40)) {
-        result = 1;
-    }
-    return result;
-}
+#include "game/JObjInline.h"
 
 static inline void JObjSetupMatrix(HSD_JObj *jobj) {
     if (!jobj) {
         return;
     }
-    if (JObjMtxIsDirty(jobj)) {
+    if (HSD_JObjMtxIsDirty(jobj)) {
         HSD_JObjSetupMatrixSub(jobj);
     }
 }
 
-static inline MtxPtr JObjGetMtxPtr(HSD_JObj *jobj) {
-    if (!jobj) {
-        __assert("jobj.h", 0x47C, "jobj");
-    }
-    JObjSetupMatrix(jobj);
-    return jobj->mtx;
-}
-
 static inline void JObjSetMtxDirty(HSD_JObj *jobj) {
-    if (jobj && !JObjMtxIsDirty(jobj)) {
+    if (jobj && !HSD_JObjMtxIsDirty(jobj)) {
         HSD_JObjSetMtxDirtySub(jobj);
     }
 }
@@ -150,13 +132,6 @@ static inline float JObjGetScaleZ(HSD_JObj *jobj) {
 
 static inline HSD_JObj *JObjGetParent(HSD_JObj *jobj) {
     return !jobj ? 0 : jobj->parent;
-}
-
-static inline void JObjGetTranslation(HSD_JObj *jobj, Vec3 *t) {
-    if (!jobj) {
-        __assert("jobj.h", 0x3E4, "jobj");
-    }
-    *t = jobj->translate;
 }
 
 static inline float JObjGetRotationY(HSD_JObj *jobj) {
@@ -368,7 +343,7 @@ void PoseChar::Draw() {
     }
     Object_RenderJObjTree(model, 7);
     if (place == 0 && g_podiumPropJointA && propJointA) {
-        PSMTXCopy(JObjGetMtxPtr(propJointA), m);
+        PSMTXCopy(HSD_JObjGetMtxPtr(propJointA), m);
         if (kind == 5) {
             PSMTXIdentity(s);
             PSMTXScale(s, 0.7f, 0.7f, 0.7f);
@@ -378,11 +353,11 @@ void PoseChar::Draw() {
         Object_RenderJObjTree(g_podiumPropA, 7);
     }
     if (place == 1 && g_podiumPropJointB && propJointA) {
-        JObjCopyMtx(g_podiumPropJointB, JObjGetMtxPtr(propJointA));
+        JObjCopyMtx(g_podiumPropJointB, HSD_JObjGetMtxPtr(propJointA));
         Object_RenderJObjTree(g_podiumPropB, 7);
     }
     if ((place == 0 || place == 2) && g_podiumPropJointB && propJointB) {
-        JObjCopyMtx(g_podiumPropJointB, JObjGetMtxPtr(propJointB));
+        JObjCopyMtx(g_podiumPropJointB, HSD_JObjGetMtxPtr(propJointB));
         Object_RenderJObjTree(g_podiumPropB, 7);
     }
 }
@@ -397,14 +372,14 @@ void PoseChar::DrawScaled() {
         a[0][0] *= 0.7f;
         a[1][1] *= 0.7f;
         a[2][2] *= 0.7f;
-        PSMTXConcat(JObjGetMtxPtr(propJointA), a, a);
+        PSMTXConcat(HSD_JObjGetMtxPtr(propJointA), a, a);
     }
     if ((place == 0 || place == 2) && propJointB) {
         InvWorldScale(propJointB, b);
         b[0][0] *= 0.7f;
         b[1][1] *= 0.7f;
         b[2][2] *= 0.7f;
-        PSMTXConcat(JObjGetMtxPtr(propJointB), b, b);
+        PSMTXConcat(HSD_JObjGetMtxPtr(propJointB), b, b);
     }
     if (place == 0 && g_podiumPropJointA && propJointA) {
         JObjCopyMtx(g_podiumPropJointA, a);
@@ -491,7 +466,7 @@ unsigned char clCSPartsPlatform::Spawn(int slot, int kind) {
         place = -1;
     }
     joint = ResolveJointByName(stage, g_ceremonyJointNames[slot]);
-    JObjGetTranslation(joint, &pos);
+    HSD_JObjGetTranslation(joint, &pos);
     joint = ResolveJointByName(stage, g_ceremonyJointNames[slot]);
     rot.x = 0.0f;
     rot.y = 0.0f;

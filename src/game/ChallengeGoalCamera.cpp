@@ -5,6 +5,7 @@
 #include "game/Scene3D.h"
 #include "game/types/ChallengeGoalCamera.h"
 #include "game/types/clShadow.h"
+#include "game/ChallengeGoalCamera.h"
 extern "C" {
 
 /* ChallengeGoalCamera_Update (0x80124AE8): advances the challenge goal
@@ -17,7 +18,7 @@ extern void PSMTXMultVec(const float m[3][4], const Vec *src, Vec *dst);
 extern void Vec3_Normalize(const Vec *src, Vec *dst);
 #include "game/clGame.h"
 
-void ChallengeGoalCamera_Update(struct ChallengeGoalCamera *self, clCamera *cam, float (*mtx)[4])
+void ChallengeGoalCamera_Update(struct ChallengeGoalCamera *self, clCamera *cam, const float *mtx)
 {
     Vec scissor;
     Vec proj;
@@ -27,7 +28,7 @@ void ChallengeGoalCamera_Update(struct ChallengeGoalCamera *self, clCamera *cam,
     if (self->scene == 0 || cam == 0 || mtx == 0) {
         return;
     }
-    PSMTXCopy(mtx, m);
+    PSMTXCopy((const float (*)[4])mtx, m);
     Vec3_Normalize((Vec *)m[0], (Vec *)m[0]);
     Vec3_Normalize((Vec *)m[1], (Vec *)m[1]);
     Vec3_Normalize((Vec *)m[2], (Vec *)m[2]);

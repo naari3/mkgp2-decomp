@@ -67,15 +67,8 @@ static inline float variation(clRBShootingStar *o) {
     if (o->variationIndex >= 48) o->variationIndex = 0;
     return g_randTable48[o->variationIndex++];
 }
-static inline void setup(HSD_JObj *j) {
-    if (!j) __assert("jobj.h", 0x47c, "jobj");
-    if (j) {
-        if (!j) __assert("jobj.h", 0x25d, "jobj");
-        unsigned char dirty = 0;
-        if (!(j->flags & 0x800000) && (j->flags & 0x40)) dirty = 1;
-        if (dirty) HSD_JObjSetupMatrixSub(j);
-    }
-}
+#include "game/JObjInline.h"
+
 static inline void freeParticle(clRBShootingStar *o, StarSparkle *&out) {
     for (int i = 0; i < 60; i++) {
         if (o->particles[i].age < 0.0f) { out = &o->particles[i]; return; }
@@ -93,7 +86,7 @@ static inline void initializeMatrix(clRBShootingStar *o, clCamera *scene, int in
     HSD_JObj *joint;
     o->matrices[index].age = 0.0f;
     joint = o->matrices[index].joint;
-    setup(joint);
+    HSD_JObjSetupMatrix(joint);
     PSMTXScale(o->matrices[index].matrix, 1.0f + variation(o), 1.0f, 1.0f);
     PSMTXConcat(o->matrices[index].matrix, CObj_GetProjMatrix_Cached(scene), o->matrices[index].matrix);
     o->matrices[index].matrix[0][3] = joint->mtx[0][3];

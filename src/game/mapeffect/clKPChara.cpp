@@ -35,7 +35,7 @@ void Object_RenderJObjTree(struct clNormal3D *, int);
 void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
 void DebugPrintf(const char *, ...);
 #include "game/clGame.h"
-Mtx *KartDriver_GetKartRootMtx(KartDriver *k);
+#include "game/KartItem.h"
 void Vec3_Subtract(const Vec3 *a, const Vec3 *b, Vec3 *out);
 float PSVECSquareMag(const Vec3 *v);
 }
@@ -97,9 +97,9 @@ inline void clKPCharaData_NokoPata::Update() {
     for (i = 0; i < 8; i++) {
         k = RaceSlot_GetDriverPtr(i);
         if (k != 0 && k->chara == CHARA_BOWSER) {
-            v.x = (*KartDriver_GetKartRootMtx(k))[0][3];
-            v.y = (*KartDriver_GetKartRootMtx(k))[1][3];
-            v.z = (*KartDriver_GetKartRootMtx(k))[2][3];
+            v.x = KartDriver_GetKartRootMtx(k)[3];
+            v.y = KartDriver_GetKartRootMtx(k)[7];
+            v.z = KartDriver_GetKartRootMtx(k)[11];
             Vec3_Subtract(&v, (const Vec3 *)data, &v);
             if (PSVECSquareMag(&v) < 250000.0f) near = 1;
             break;

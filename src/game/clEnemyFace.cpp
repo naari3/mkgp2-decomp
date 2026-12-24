@@ -5,6 +5,7 @@
 #include "game/types/clEnemyFace.h"
 #include "game/types/clCamera.h"
 #include "libc/stddef.h"
+#include "game/types/PathManager.h"
 
 clEFace3D::~clEFace3D() {
     delete model;
@@ -44,7 +45,7 @@ clEnemyFace::clEnemyFace(PathManager *path, int p) : state(1), param(p), holder(
         return;
     }
     for (int i = 0; i < 4; i++) {
-        PathEntry *e = PathManager_GetEntrySubStruct(path, i);
+        PathEntry *e = path->GetEntry(i);
         karts[i] = 0;
         if (e && e->node != -1) {
             int slot = e->kart->slot;

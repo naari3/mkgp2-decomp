@@ -1,5 +1,6 @@
 #include "game/types/clCrsDisp.h"
 #include "game/GameIds.h"
+#include "game/types/PathManager.h"
 
 clCrsDisp::clCrsDisp(int unused, int layer_)
     : state(-1), layer(layer_), variant(0), resId(0), order(0), path(0), self(0), x(0.0f),
@@ -133,7 +134,7 @@ void clCrsDisp::SetPath(PathManager *pm) {
     int n = 0;
     int i;
     for (i = 0; i < 8; i++) {
-        e = PathManager_GetEntrySubStruct(pm, i);
+        e = pm->GetEntry(i);
         if (e == 0 || e->node == -1) {
             continue;
         }
@@ -224,7 +225,7 @@ void clCrsDisp::UpdateMarkers() {
         if (order[i] == -1) {
             continue;
         }
-        e = PathManager_GetEntrySubStruct(path, i);
+        e = path->GetEntry(i);
         slot = i + 3;
         marker.playerId = e->kart->slot;
         if (marker.playerId >= 0 && marker.playerId <= 3) {

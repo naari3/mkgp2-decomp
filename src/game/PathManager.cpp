@@ -131,7 +131,9 @@ void *Path_LookupCheckpointOffset(PathManager *self, int kartIndex, int offsetDe
     return Path_GetWaypointPtr(&self->cursor, iv);
 }
 
-void *Path_LookupMaxProgressOffset(PathManager *self, int kartIndex, int offsetDelta) {
+extern "C++" void *PathManager::LookupMaxProgressOffset(int kartIndex, int offsetDelta)
+{
+    PathManager *self = this;
     int iv;
     int total;
 
@@ -166,7 +168,9 @@ void *Path_LookupMaxProgressOffset(PathManager *self, int kartIndex, int offsetD
     return Path_GetWaypointPtr(&self->cursor, iv);
 }
 
-PathEntry *PathManager_GetEntrySubStruct(PathManager *self, int kartIndex) {
+extern "C++" PathEntry *PathManager::GetEntry(int kartIndex)
+{
+    PathManager *self = this;
     if (PathManager_HasPathLoaded(&self->cursor) == 0) {
         return 0;
     }
@@ -194,7 +198,9 @@ PathEntry *PathManager_GetEntrySubStruct(PathManager *self, int kartIndex) {
 
 extern int KartItem_GetOrAssignId(struct KartDriver *kart);
 
-void PathManager_RefreshFinishPositions(PathManager *self) {
+extern "C++" void PathManager::RefreshFinishPositions()
+{
+    PathManager *self = this;
     int playerIdx;
 
     playerIdx = 0;
@@ -517,8 +523,9 @@ int PathManager_UpdateAll(UpdateManager *self)
 extern int abs(int x);
 
 /* 0x8003CDD8: progress of kart a minus kart b, in path nodes. */
-int Race_CompareKartProgress(PathManager *self, int a, int b)
+extern "C++" int PathManager::CompareKartProgress(int a, int b)
 {
+    PathManager *self = this;
     int lapA;
     int lapB;
     int nodeA;
@@ -549,8 +556,9 @@ int Race_CompareKartProgress(PathManager *self, int a, int b)
 }
 
 /* 0x8003CEE4: forget the path node of kart `kart` (0..7). */
-void Path_ResetCursorForKart(PathManager *self, int kart)
+extern "C++" void PathManager::ResetCursorForKart(int kart)
 {
+    PathManager *self = this;
     if (PathManager_HasPathLoaded(&self->cursor) && kart >= 0 && kart < 8) {
         self->entries[kart].node = -1;
     }

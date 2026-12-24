@@ -9,7 +9,7 @@ extern "C" {
 float Jyugemu_Flag_Ctor_data_806CEFB8 = 1.0f;
 float Jyugemu_Flag_Ctor_data_806CEFBC = 120.0f;
 void __assert(const char *, int, const char *);
-float (*KartDriver_GetKartRootMtx(struct KartDriver *))[4];
+#include "game/KartItem.h"
 }
 
 #include "game/types/clCamera.h"
@@ -46,14 +46,14 @@ JyugemuFlag::~JyugemuFlag() {
  * member does, so the work sits in an inline member. */
 inline int JyugemuFlag::Update() {
     clCamera *scene;
-    float (*matrix)[4];
+    float *matrix;
     if (!this->model) return 0;
     if (!this->driver) return 0;
     scene = this->scene;
     matrix = KartDriver_GetKartRootMtx(this->driver);
-    HSD_JObjSetTranslateX(Archive_GetRootJObj(this->model), scene->offsetX + matrix[0][3]);
-    HSD_JObjSetTranslateY(Archive_GetRootJObj(this->model), scene->offsetY + matrix[1][3]);
-    HSD_JObjSetTranslateZ(Archive_GetRootJObj(this->model), scene->offsetZ + matrix[2][3]);
+    HSD_JObjSetTranslateX(Archive_GetRootJObj(this->model), scene->offsetX + matrix[3]);
+    HSD_JObjSetTranslateY(Archive_GetRootJObj(this->model), scene->offsetY + matrix[7]);
+    HSD_JObjSetTranslateZ(Archive_GetRootJObj(this->model), scene->offsetZ + matrix[11]);
     HSD_JObjSetRotationY(Archive_GetRootJObj(this->model), 0.017453292f * this->scene->yaw);
     clNormal3D_Exec(this->model);
     Object_DriveAnimMatrix(this->model);

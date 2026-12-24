@@ -23,6 +23,13 @@ struct PathManager {
     PathManager(void *pathKey, clCarObject *car, void *driver, float *x, float *y, float *z);
     ~PathManager();
     int RegisterCarObject(float *x, float *y, float *z, void *car, void *driver, int slot);
+    /* PathManager.cpp; the symbols keep the C names (Path_*, PathManager_*,
+     * Race_CompareKartProgress), which C units still call. */
+    void * LookupMaxProgressOffset(int kartIndex, int offsetDelta);
+    PathEntry * GetEntry(int kartIndex);
+    void RefreshFinishPositions();
+    int CompareKartProgress(int a, int b);
+    void ResetCursorForKart(int kart);
 
     void DetachAll()
     {

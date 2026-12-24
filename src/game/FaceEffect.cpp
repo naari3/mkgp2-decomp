@@ -302,7 +302,7 @@ short FaceEffect_GetEmblemId(int idx) {
     return sEmblems[idx].id;
 }
 
-int FaceEffect_GetRes(int *flag, int *name, int *emblem, int slot, int chara, unsigned char useSlot) {
+unsigned char FaceEffect_GetRes(int *flag, int *name, int *emblem, int slot, int chara, unsigned char useSlot) {
     unsigned char ok;
     if (useSlot == 1) {
         if (!GetVBlankFlag()) {
@@ -337,7 +337,7 @@ int FaceEffect_GetRes(int *flag, int *name, int *emblem, int slot, int chara, un
     return 0;
 }
 
-int FaceEffect_GetSlotRes(int *flag, int *name, int *emblem, int slot, int chara) {
+unsigned char FaceEffect_GetSlotRes(int *flag, int *name, int *emblem, int slot, int chara) {
     if (IsSlotActive(slot) == 1) {
         *flag = kFlagRes[slot];
         *name = NameResOf(chara, slot, 1);

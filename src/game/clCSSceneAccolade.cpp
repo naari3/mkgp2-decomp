@@ -48,8 +48,7 @@ extern const float g_faceIconScaleY;
 extern int g_gameMode;
 void SpritePairOwner_dtor(struct SpritePairOwner *p, int flag);
 extern void HSD_StateInvalidate(int n);
-extern unsigned char FaceEffect_GetSlotRes(int *a, int *b, int *c, int slot, int chara);
-extern unsigned char FaceEffect_GetRes(int *a, int *b, int *c, int slot, int chara, int special);
+#include "game/FaceEffect.h"
 extern unsigned char FaceEffect_IsEmblemId__Fi(int id);
 int Item_GetIconSprite(int item, int a);
 int Item_GetTier(int item);

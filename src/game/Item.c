@@ -238,7 +238,7 @@ extern void VfxSlot_SetRotationXYZFromVec(struct VfxSlot *slot, const Vec *rot);
 extern void VfxSlot_SetRotationXYZ(struct VfxSlot *slot, float x, float y, float z);
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 extern unsigned char FinalLapCoinJump_CheckActiveForObject_p28(void *driver);
-extern float *KartDriver_GetKartRootMtx(struct KartDriver *driver);
+#include "game/KartItem.h"
 extern void *KartDriver_GetJointByIdx(void *driver, int idx);
 static inline void DrawEffect_TickTimer(unsigned int *t)
 {

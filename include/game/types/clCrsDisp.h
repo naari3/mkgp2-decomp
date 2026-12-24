@@ -27,15 +27,14 @@ struct PathManager;
 extern "C" {
 extern const float g_crsDispPosByMode[3][2];
 extern const MapInfo kCourseMapInfo[][3];
-unsigned char PreloadResource(int res);
-int ReleaseResource(int res);
+unsigned char PreloadResource(int id);
+int ReleaseResource(int id);
 void SpriteHandle_GetResourceSize(int res, float *w, float *h);
 #include "game/SpriteHandle.h"
 void SpriteHandle_SetCornerAlpha(int sprite, unsigned char a);
 void SpriteLayer_SetResource(int sprite, int res);
 void SpriteHandle_SetRot(int sprite, float s);
 #include "game/clGame.h"
-PathEntry *PathManager_GetEntrySubStruct(PathManager *pm, int i);
 #include "game/KartItem.h"
 }
 

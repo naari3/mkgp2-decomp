@@ -347,44 +347,7 @@ extern void Object_DtorWithGXSync(void *obj, int flag);
 
 #include "game/types/clCSKartModel.h"
 
-extern "C" {
-
-/* jobj.h inlines (HSD_JObjMtxIsDirty / SetupMatrix / GetMtxPtr), as in
- * AnimState_UpdateEquipped.c. */
-static inline unsigned char HSD_JObjMtxIsDirty(HSD_JObj *jobj)
-{
-    unsigned char result;
-
-    if (jobj == 0) {
-        __assert("jobj.h", 0x25D, "jobj");
-    }
-    result = 0;
-    if (!(jobj->flags & JOBJ_USER_DEFINED_MTX) && (jobj->flags & JOBJ_MTX_DIRTY)) {
-        result = 1;
-    }
-    return result;
-}
-
-static inline void HSD_JObjSetupMatrix(HSD_JObj *jobj)
-{
-    if (jobj == 0) {
-        return;
-    }
-    if (HSD_JObjMtxIsDirty(jobj)) {
-        HSD_JObjSetupMatrixSub(jobj);
-    }
-}
-
-static inline float (*HSD_JObjGetMtxPtr(HSD_JObj *jobj))[4]
-{
-    if (jobj == 0) {
-        __assert("jobj.h", 0x47C, "jobj");
-    }
-    HSD_JObjSetupMatrix(jobj);
-    return jobj->mtx;
-}
-
-}
+#include "game/JObjInline.h"
 
 extern "C" {
 
@@ -465,44 +428,6 @@ char *g_kartPreviewCharaNames[13] = {
     "mametch"
 };
 
-static inline void KP_GetTranslate(HSD_JObj *j, Vec3 *v) {
-    if (!j) {
-        __assert("jobj.h", 0x3e4, "jobj");
-    }
-    *v = j->translate;
-}
-
-static inline unsigned char KP_MtxIsDirty(HSD_JObj *j) {
-    unsigned char ret;
-
-    if (!j) {
-        __assert("jobj.h", 0x25d, "jobj");
-    }
-    ret = 0;
-    if (!(j->flags & JOBJ_USER_DEFINED_MTX) && (j->flags & JOBJ_MTX_DIRTY)) {
-        ret = 1;
-    }
-    return ret;
-}
-
-static inline void KP_SetMtxDirty(HSD_JObj *j) {
-    if (j && !KP_MtxIsDirty(j)) {
-        HSD_JObjSetMtxDirtySub(j);
-    }
-}
-
-static inline void KP_SetTranslate(HSD_JObj *j, float x, float y, float z) {
-    if (!j) {
-        __assert("jobj.h", 0x3a9, "jobj");
-    }
-    j->translate.x = x;
-    j->translate.y = y;
-    j->translate.z = z;
-    if (!(j->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        KP_SetMtxDirty(j);
-    }
-}
-
 }
 
 /* Definitions below are emitted in reverse source order. */
@@ -563,60 +488,32 @@ clCSKartModel::clCSKartModel(int ch, unsigned char flag) {
         tireSetRR = ResolveJointByName(tires, sKPKartJoint3);
 
         {
-            float x;
-            float y;
-            float z;
+            Vec3 v;
             sprintf(buf, sKPFmtDriver0, g_kartPreviewCharaNames[chara]);
             src = ResolveJointByName(kart, buf);
-            if (!src) {
-                __assert("jobj.h", 0x3e4, "jobj");
-            }
-            x = src->translate.x;
-            y = src->translate.y;
-            z = src->translate.z;
-            KP_SetTranslate((tireSetFL), x, y, z);
+            HSD_JObjGetTranslation(src, &v);
+            HSD_JObjSetTranslate(tireSetFL, &v);
         }
         {
-            float x;
-            float y;
-            float z;
+            Vec3 v;
             sprintf(buf, sKPFmtDriver1, g_kartPreviewCharaNames[chara]);
             src = ResolveJointByName(kart, buf);
-            if (!src) {
-                __assert("jobj.h", 0x3e4, "jobj");
-            }
-            x = src->translate.x;
-            y = src->translate.y;
-            z = src->translate.z;
-            KP_SetTranslate((tireSetFR), x, y, z);
+            HSD_JObjGetTranslation(src, &v);
+            HSD_JObjSetTranslate(tireSetFR, &v);
         }
         {
-            float x;
-            float y;
-            float z;
+            Vec3 v;
             sprintf(buf, sKPFmtDriver2, g_kartPreviewCharaNames[chara]);
             src = ResolveJointByName(kart, buf);
-            if (!src) {
-                __assert("jobj.h", 0x3e4, "jobj");
-            }
-            x = src->translate.x;
-            y = src->translate.y;
-            z = src->translate.z;
-            KP_SetTranslate((tireSetRL), x, y, z);
+            HSD_JObjGetTranslation(src, &v);
+            HSD_JObjSetTranslate(tireSetRL, &v);
         }
         {
-            float x;
-            float y;
-            float z;
+            Vec3 v;
             sprintf(buf, sKPFmtDriver3, g_kartPreviewCharaNames[chara]);
             src = ResolveJointByName(kart, buf);
-            if (!src) {
-                __assert("jobj.h", 0x3e4, "jobj");
-            }
-            x = src->translate.x;
-            y = src->translate.y;
-            z = src->translate.z;
-            KP_SetTranslate((tireSetRR), x, y, z);
+            HSD_JObjGetTranslation(src, &v);
+            HSD_JObjSetTranslate(tireSetRR, &v);
         }
 
         HSD_JObjSetFlagsAll(ResolveJointByName(tires, sKPHidden0), JOBJ_HIDDEN);

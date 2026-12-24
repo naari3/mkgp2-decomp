@@ -384,67 +384,7 @@ float g_koopaFlameOuterAlpha = 0.8f;
 float g_koopaFlameInnerScale = 0.7f;
 float g_koopaFlameInnerAlpha = 1.0f;
 
-static inline void CoinJObj_SetMtxDirty(HSD_JObj *jobj) {
-    unsigned int flags;
-    unsigned char dirty;
-
-    if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x25D, "jobj");
-        }
-        flags = jobj->flags;
-        dirty = 0;
-        if (!(flags & 0x00800000) && (flags & 0x40)) {
-            dirty = 1;
-        }
-        if (!dirty) {
-            HSD_JObjSetMtxDirtySub(jobj);
-        }
-    }
-}
-
-static inline void CoinJObj_SetRotationY(HSD_JObj *jobj, float y) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x2B8, "jobj");
-    }
-    if (jobj->flags & JOBJ_USE_QUATERNION) {
-        __assert("jobj.h", 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
-    }
-    jobj->rotate.y = y;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        CoinJObj_SetMtxDirty(jobj);
-    }
-}
-
-static inline void CoinJObj_SetScaleX(HSD_JObj *jobj, float x) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x325, "jobj");
-    }
-    jobj->scale.x = x;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        CoinJObj_SetMtxDirty(jobj);
-    }
-}
-
-static inline void CoinJObj_SetScaleY(HSD_JObj *jobj, float y) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x333, "jobj");
-    }
-    jobj->scale.y = y;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        CoinJObj_SetMtxDirty(jobj);
-    }
-}
-
-static inline void CoinJObj_SetScaleZ(HSD_JObj *jobj, float z) {
-    if (jobj == 0) {
-        __assert("jobj.h", 0x341, "jobj");
-    }
-    jobj->scale.z = z;
-    if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
-        CoinJObj_SetMtxDirty(jobj);
-    }
-}
+#include "game/JObjInline.h"
 
 static inline void CoinScene3D_SetAnimFrame(clACamera *scene, float frame) {
     if (scene->frame < 0.0f || frame < 0.0f) {
@@ -469,30 +409,8 @@ static inline void CoinScene3D_UpdateAnim(clACamera *scene) {
 
 #include "game/types/CoinInput.h"
 
-static inline void CoinJObj_SetupMatrix(HSD_JObj *jobj) {
-    unsigned int flags;
-    unsigned char dirty;
-
-    if (jobj == 0) {
-        __assert("jobj.h", 0x47C, "jobj");
-    }
-    if (jobj != 0) {
-        if (jobj == 0) {
-            __assert("jobj.h", 0x25D, "jobj");
-        }
-        flags = jobj->flags;
-        dirty = 0;
-        if (!(flags & 0x00800000) && (flags & 0x40)) {
-            dirty = 1;
-        }
-        if (dirty) {
-            HSD_JObjSetupMatrixSub(jobj);
-        }
-    }
-}
-
 static inline float (*CoinJObj_GetMtxPtr(HSD_JObj *jobj))[4] {
-    CoinJObj_SetupMatrix(jobj);
+    HSD_JObjSetupMatrix(jobj);
     return jobj->mtx;
 }
 
@@ -648,7 +566,7 @@ inline void CoinShell::LaunchFromJoint() {
     float m[3][4];
     HSD_JObj *j = this->joint;
     if (j != 0) {
-        CoinJObj_SetupMatrix(j);
+        HSD_JObjSetupMatrix(j);
         PSMTXRotRad(this->mtx, 'Y', 3.1415927f);
         PSMTXScale(m, 1.0f, 1.0f, 1.0f);
         PSMTXConcat(this->mtx, m, this->mtx);
@@ -1349,19 +1267,19 @@ inline void DefeatDemo::Update() { /* 0x8012E69C size:0x5A8 */
     if (this->wheelAngleB >= 6.283184f) {
         this->wheelAngleB -= 6.283184f;
     }
-    CoinJObj_SetRotationY(this->wheelA, this->wheelAngleA);
-    CoinJObj_SetRotationY(this->wheelB, this->wheelAngleB);
+    HSD_JObjSetRotationY(this->wheelA, this->wheelAngleA);
+    HSD_JObjSetRotationY(this->wheelB, this->wheelAngleB);
     if (this->frame < 192.0f || this->frame > 230.0f) {
         HSD_JObjSetFlagsAll(this->flash, JOBJ_HIDDEN);
     } else {
         HSD_JObjClearFlagsAll(this->flash, JOBJ_HIDDEN);
         s = Saturate_Double((this->frame - 192.0f) / 3.0f, 0.0f, 1.0f);
-        CoinJObj_SetScaleX(this->flash, 0.5f * s + 0.5f);
-        CoinJObj_SetScaleZ(this->flash, 0.5f * s + 0.5f);
+        HSD_JObjSetScaleX(this->flash, 0.5f * s + 0.5f);
+        HSD_JObjSetScaleZ(this->flash, 0.5f * s + 0.5f);
         if (this->frame < 198.0f) {
-            CoinJObj_SetScaleY(this->flash, 8.0f * Saturate_Double((this->frame - 192.0f) / 6.0f, 0.0f, 1.0f) + 1.0f);
+            HSD_JObjSetScaleY(this->flash, 8.0f * Saturate_Double((this->frame - 192.0f) / 6.0f, 0.0f, 1.0f) + 1.0f);
         } else {
-            CoinJObj_SetScaleY(this->flash, 9.0f - 8.8f * Saturate_Double((this->frame - 198.0f) / 32.0f, 0.0f, 1.0f));
+            HSD_JObjSetScaleY(this->flash, 9.0f - 8.8f * Saturate_Double((this->frame - 198.0f) / 32.0f, 0.0f, 1.0f));
         }
     }
 }
@@ -1655,7 +1573,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
         RenderObj_ItemStateMachine_Timed(driver, 0, 0.0f, 0.0f);
         TornadoEffect_Tick(tornado, GetDisplayBufferIndex());
         rival->Update(0.0f);
-        ChallengeGoalCamera_Update(goalCam, scene, kartMtx);
+        ChallengeGoalCamera_Update(goalCam, scene, kartMtx[0]);
     }
 
     Fog_UpdateFromCourseScene3D();
@@ -1675,8 +1593,8 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     if (skycloudAngle >= 6.283184f) {
         skycloudAngle -= 6.283184f;
     }
-    CoinJObj_SetRotationY(skydome, skydomeAngle);
-    CoinJObj_SetRotationY(skycloud, skycloudAngle);
+    HSD_JObjSetRotationY(skydome, skydomeAngle);
+    HSD_JObjSetRotationY(skycloud, skycloudAngle);
 
     if (IsRaceStarted() && demoMode == 0) {
         if (debris->AllActive()) {
@@ -1730,7 +1648,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
                 }
                 rival->StartPose();
                 hud->ShowChallengeResult(0, CalcResultText(0, 0), debris->CountActive());
-                CObj_SetMode(scene, 1);
+                scene->SetMode(1);
                 WeatherSystem_OnFinish(0);
                 g_lakituStartAnimDone = 0;
             }

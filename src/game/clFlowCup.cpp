@@ -802,7 +802,11 @@ void clFlowCup::Draw() {
 #endif
 
 /* -inline deferred emits functions in reverse order of definition: these two come first in .text. */
-#include "game/CupTileState_private.h"
+#include "game/sprite/Sprite.h"
+#include "game/types/Sprite.h"
+extern "C" {
+#include "game/clGame.h"
+}
 
 /* Plain static helpers: each is generated on its own (in reverse source
  * order under -inline deferred), which is what puts their constants in the

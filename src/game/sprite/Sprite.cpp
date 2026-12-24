@@ -923,7 +923,7 @@ void SprSlot_ClearAll(void) {
 }
 
 extern int g_spriteSystemInited;
-extern int ReleaseResource(short id);
+extern int ReleaseResource(int id);
 #include "game/MemoryManager_Alloc.h"
 
 static inline void ReleaseParams(SpriteAnimData *d) {
@@ -955,7 +955,7 @@ int SpriteAnimData_Free(SpriteAnimData *d) {
 }
 
 extern short g_spritePreloadIds[];
-extern unsigned char PreloadResource(short id);
+extern unsigned char PreloadResource(int id);
 
 int SpriteAnimData_Preload(SpriteAnimData *d) {
     int i;
@@ -987,31 +987,6 @@ int SpriteAnimData_Preload(SpriteAnimData *d) {
 
 extern SpriteAnimData *DVDFile_LoadSync(const char *name);
 
-static inline void PreloadParams(SpriteAnimData *d) {
-    int i;
-    if (d == 0) return;
-    for (i = 0; d->params[i] != -1; i++) {
-        int n = g_spriteSystemInited;
-        unsigned char isNew = 1;
-        if (n != -1) {
-            int j;
-            for (j = 0; j < n; j++) {
-                if (g_spritePreloadIds[j] == d->params[i]) {
-                    isNew = 0;
-                    break;
-                }
-            }
-        }
-        if (isNew) {
-            if (n != -1) {
-                g_spritePreloadIds[n] = d->params[i];
-                g_spriteSystemInited++;
-            }
-            PreloadResource(d->params[i]);
-        }
-    }
-}
-
 SpriteAnimData *SpriteAnimData_Load(const char *name, unsigned char preload, short *params) {
     SpriteAnimData *d;
     if (g_spriteAnimDataRefCount == 0) {
@@ -1023,7 +998,7 @@ SpriteAnimData *SpriteAnimData_Load(const char *name, unsigned char preload, sho
     if (name == 0) return 0;
     d = DVDFile_LoadSync(name);
     SprFile_Relocate(d, params);
-    if (preload) PreloadParams(d);
+    if (preload) SpriteAnimData_Preload(d);
     return d;
 }
 
