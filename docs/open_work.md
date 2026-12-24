@@ -919,6 +919,10 @@ in docs/notes/function_renames.md, 12-24 lines):
 | TaMode_FrameUpdate namespaces | 0 | Gone 12-24 13:40Z: the tafu / tadtor namespaces of the three merged units are removed, every name has one global declaration (clGame.h, TaModeInitPrivate.h), and the two views that were left are casts at their one use: `HsdRef_Unref((HsdRefObj *)g_taShadowLight)` and `delete (Deletable *)g_screenEffect` (typing g_screenEffect as clScreenEffect needs types/clScreenEffect.h, which moves this unit's data). |
 | clEnemyThink | | Postponed (12-24 split). SpriteSlotInit is gone (lane 2, 12-24 10:07Z): the initialisers take the SpriteSlot. |
 
+## Units that do not include their own header yet (lane 1, 12-24 16:10Z)
+
+Since 12-24 afternoon 64 game units include `include/game/<Unit>.h` themselves (the eight owners above, 35 that needed nothing, 21 where a caller view that the code needs is hidden from the owner by `#ifndef <UNIT>_OWNER`, with the definition's signature in the comment). A unit compiled against its own header cannot drift from it. Not done, with the reason the include fails: Terrain.c (its header's `Vec` tag clashes with the unit's), TornadoEffect.c (the header and the unit both define struct TornadoEffect), StrPcb.c (a header type is used before it is declared), Tachometer.c, ChallengeGoalCamera.cpp, Cull_SphereInFrustum.cpp, clFloatCntScheduler.cpp (clCounterInterface not declared in the header), TimerDisp.cpp (a `throw ()` declaration); and the single-function units whose only declaration is a caller view (Mtx4x4_TransposeTo4x3, DbgScene_CopyMatrix3x4Transpose, Mtx_TransposeToMtx44, ChallengeDemo_Create, SpriteGroupCreate, acLib), where hiding it would check nothing. Item, card, DrawEffect and 0x80140000..0x801D0000 units were not tried (other lanes). Tools: /tmp scripts of lane 1 (ownfix.py, described in docs/notes/function_renames.md 12-24 lines) are not in the repo.
+
 ## clGame.c declarations left outside clGame.h (lane 1, 12-24 12:25Z)
 
 `owner_header.py use include/game/clGame.h FILE` was run on every file that
