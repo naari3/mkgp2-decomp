@@ -121,23 +121,7 @@ struct DetailHolder {
 };
 
 
-struct NameObj {
-    virtual ~NameObj();
-};
-
-struct NameEntry {
-    KeyBoard board;
-    char pad28[2];
-    unsigned short name[(0x40 - 0x2A) / 2];
-    Own<Sprite> cursor;
-    char *bufs[4][15];
-    int state;
-    char pad138[0x148 - 0x138];
-    PtrVec<NameObj *> objs;
-    NameEntry(bool english);
-    ~NameEntry();
-    bool Done() { return state == 5; }
-};
+struct NameEntry;
 
 /* The time attack record, laid out like PlayerData raceTime..kart. */
 struct TaEntry {
@@ -238,8 +222,6 @@ void SpriteHandle_SetCornerAlpha(int sprite, unsigned char alpha);
 void SpriteHandle_RecomputeCull(int sprite);
 clSceneInterface *clCSSceneGetTitle_Create(void);
 void ChoicePanel_Update(ChoicePanel *p, int dir, bool b);
-void NameEntry_Draw(NameEntry *n);
-void NameEntry_Update(NameEntry *n);
 short Course_GetPreviewAnimId(int cup, int round, int idx);
 float Course_GetRecordCursorX(int cup, int lng);
 void TexMgr_SetTextureW(TextSprite *t, const unsigned short *s, ...);
@@ -309,23 +291,10 @@ inline void ChoicePanel::SetRect(float x0, float y0, float x1, float y1) {
 }
 #endif
 
-inline NameEntry::~NameEntry() {
-    for (NameObj **it = objs.begin(); it != objs.end(); it++) {
-        delete *it;
-    }
-    for (int i = 0; i < 4; i++) {
-        for (int j = 0; j < 15; j++) {
-            operator delete(bufs[i][j]);
-        }
-    }
-    SetInput(0);
-    if (g_flowCardFader != 0) {
-        delete g_flowCardFader;
-        g_flowCardFader = 0;
-    }
-    SetRumbleOutput(0, 0);
-    SetRumbleOutput(1, 0);
-}
+/* NameEntry's sprite owner. clFlowCard.cpp uses std::auto_ptr<Sprite>; here
+ * the inlined ~NameEntry needs Own<Sprite>: with auto_ptr the destructor's
+ * extab gets one more exception-spec region (+0xc) than the target. */
+typedef Own<Sprite> OwnedSprite;
 
 #include "game/types/SpriteBox.h"
 
@@ -398,6 +367,10 @@ struct Blink {
 #include "game/types/clMenuNode.h"
 inline nsMenuUtil::clMenuNode::~clMenuNode() { delete sprite; }
 typedef nsMenuUtil::clMenuNode FadeObj;
+/* After clMenuNode is complete: ~NameEntry deletes its nodes through the
+ * virtual destructor. */
+extern "C" const float lbl_806D9A74;
+#include "game/types/NameEntry.h"
 
 struct FadeText : FadeObj {
     TextSprite text;
