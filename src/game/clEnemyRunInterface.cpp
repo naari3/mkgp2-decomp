@@ -317,7 +317,6 @@ extern "C" void KartPhysics_UpdateSmoothing(clEnemyRunInterface *self) {
 extern "C" {
 extern AIPairRecord g_aiPairRecords[8];
 extern void *g_courseData;
-extern const float lbl_806DA4FC;
 extern float g_enemySpeedDeltaLimit, g_enemySlipMaxSpeed;
 float PseudoRandom_Next();
 float LateralOffset_GetMagnitude(int kart);
@@ -365,41 +364,12 @@ static inline void groundedAngle(float &a) {
     while (a < -3.1415927f) a+=6.2831855f;
 }
 static inline float groundedTargetSpeed(float angle, float maximum, float minimum) {
-    return (maximum-minimum)/lbl_806DA4FC*(lbl_806DA4FC-angle)+minimum;
+    float range=(maximum-minimum)/45.0f;
+    return range*(45.0f-angle)+minimum;
 }
 /* The singleton accessor keeps its null fallback in the target. */
 static inline void *courseData() {
     return SINGLETON_INSTANCE(g_courseData);
-}
-
-#ifdef __MWERKS__
-// fakematch (register allocation): share the waypoint stride separately from
-// the component addresses. Natural code: read path[index].x, .y and .z.
-// What the trace shows (12-24): the image wants the product index * 16 in a
-// register numbered below the three words that initialise `start`, and the
-// pointer path + product in a temporary numbered above them; then the pointer
-// is coloured first (r10), the words after it (r9, r10, r11) and the product
-// last (r12). Every plain form numbers them the other way round (9 lines:
-// product r10, second word r12): a reference or pointer to path[index], in
-// this inline or at the call. Taking the pointer before `start` is declared
-// gives the product r12 but the pointer r11 (10 lines). path[index].x three
-// times through an inline parameter shares product + 4 and reads with lfsx.
-static inline float groundedWaypointComponent(const float *first, unsigned int byteOffset) {
-    unsigned long address = reinterpret_cast<unsigned long>(first) + byteOffset;
-    return *reinterpret_cast<const float *>(address);
-}
-#endif
-
-static inline void groundedSetWaypoint(PhysicsPlainVec &start, const GroundedWaypoint *path, int index) {
-#ifdef __MWERKS__
-    unsigned int byteOffset = static_cast<unsigned int>(index) * sizeof(GroundedWaypoint);
-    start.set(groundedWaypointComponent(&path->x, byteOffset),
-              groundedWaypointComponent(&path->y, byteOffset),
-              groundedWaypointComponent(&path->z, byteOffset));
-#else
-    const GroundedWaypoint &point = path[index];
-    start.set(point.x, point.y, point.z);
-#endif
 }
 
 static inline float groundedTravelSqrt(float v) {
@@ -426,22 +396,13 @@ static inline void groundedTravel(clEnemyRunInterface *self) {
     self->position.z+=speed*LUT_Sine(self->yaw);
 }
 
-/* fakematch (pragma): common subexpression elimination is off for this one
- * function. natural: no pragma.
- * Measured 12-24: without it the function is three instructions short and
- * differs in three places, all of them values the target computes twice:
- * the candidate point's y is loaded before its z (the two reads of the
- * record), the speed limit constant is loaded again inside
- * groundedTargetSpeed, and `0.017453292f * oldTurn` is multiplied out a
- * second time after the two wrap loops. The rest of the function is the
- * same either way. */
-#pragma push
-#pragma opt_common_subs off
 extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     /* fakematch: keeping these steering and distance locals in the outer scope
-     * gives them distinct registers across the optional rival adjustment. */
+     * gives them distinct registers across the optional rival adjustment.
+     * 12-24: declared at their first use instead, heading costs 65 lines,
+     * distance 52 and savedStep 42; oldTurn is fine in its block. */
     float heading, distance;
-    float oldTurn, savedStep;
+    float savedStep;
     if (self->cooldown>0) --self->cooldown;
     if (!self->active) return;
 
@@ -510,7 +471,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
                 int count=CourseData_ResolveByKey(courseData(),path);
                 int index=self->path->GetWaypointIndex()%count;
                 PhysicsPlainVec start = {0.0f, 0.0f, 0.0f};
-                groundedSetWaypoint(start, path, index);
+                start.set(path[index].x, path[index].y, path[index].z);
                 index=(index+1)%count;
                 PhysicsPlainVec end = {0.0f, 0.0f, 0.0f};
                 end.set(path[index].x,path[index].y,path[index].z);
@@ -569,7 +530,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     float bend=(float)atan2(ahead->x-self->position.x,ahead->z-self->position.z)-yaw;
     groundedAngle(bend);
     float angle=(float)__fabs(57.29578f*bend);
-    if (lbl_806DA4FC<=angle) angle=lbl_806DA4FC;
+    if (45.0f<=angle) angle=45.0f;
     float target=groundedTargetSpeed(angle,self->maximumSpeed,self->minimumSpeed);
     float delta=target-self->speed;
     float limit=g_enemySpeedDeltaLimit;
@@ -713,8 +674,7 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     float turn=0.1f*(speedFactor*(normalized*distanceFactor));
     savedStep = self->turnStep;
     if (savedStep != lbl_806DA42C) {
-        oldTurn = self->angularVelocity;
-
+        float oldTurn = self->angularVelocity;
         float retainedTurn=0.017453292f*oldTurn;
         turn -= retainedTurn;
         turn /= savedStep;
@@ -724,6 +684,9 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
         turn-=fraction;
         if (0.5f<=fraction) turn+=1.0f;
         else if (fraction<=-0.5f) turn-=1.0f;
+        /* Read again: with one read the product above is reused here, and
+         * the target multiplies a second time. */
+        oldTurn = self->angularVelocity;
         retainedTurn=0.017453292f*oldTurn;
         turn *= savedStep;
         turn+=retainedTurn;
@@ -755,7 +718,6 @@ extern "C" void KartPhysics_GroundedMovement(clEnemyRunInterface *self) {
     self->matrixYaw=self->yaw+slipYaw;
     groundedTravel(self);
 }
-#pragma pop
 
 
 #undef Vec3_Lerp
