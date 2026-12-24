@@ -78,8 +78,8 @@ extern float PSVECSquareMag(Vec3 *);
 #include "game/KartItem.h"
 #include "game/types/KartPreview.h"
 #include "game/CoinMilage.h"
-extern void SetCourseScene3D(void *);
 #include "game/KartAudioChannel.h"
+extern void SetCourseScene3D(struct clCamera *scene);
 extern void Vec3_Normalize(Vec3 *, Vec3 *);
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
