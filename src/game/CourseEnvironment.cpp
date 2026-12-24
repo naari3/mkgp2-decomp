@@ -1,5 +1,6 @@
 #define CLMAPEFFECT_OWNER
 #include "game/types/clMapEffect.h"
+struct clNormal3D;
 #pragma cplusplus off
 #include "game/types/c_region.h"
 #include "game/Scene3D.h"
@@ -39,7 +40,7 @@ void ObjectChain_Unused(float *out) {
  * `node->mtx` read directly after an inline setup (no pointer local) and
  * the accessor repeated at each use change the size (267, 207, 311
  * instructions). */
-void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, void *obj, float hi, float lo) {
+void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, struct clNormal3D *obj, float hi, float lo) {
     {
         ChainMtx *mtx;
         Vec pos;
