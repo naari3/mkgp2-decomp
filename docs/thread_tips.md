@@ -6931,10 +6931,16 @@ file with the unit's command line and dump .sdata2):
   inline virtual that another unit's copy replaces behaves the same, but it
   comes with the class's table and leaves the class name in the unit's
   strings.
+- A local aggregate initialiser of 8 bytes or less (`int j[2] = {2, 3}`,
+  `float a[2] = {...}`) is an object of its own in .sdata2, written when
+  the function is parsed, so ahead of every literal; a literal of the same
+  value does not share it.
 - So when a unit's pool has a constant ahead of the place its only user
   would put it (Tachometer: RenderDigits' six constants ahead of
   UpdateDisplaySpeed's; clFlowGpPlease: 255 ahead of 640 and 480 in
-  clFilterNode::Draw), and no order of the functions in the image gives it,
+  clFilterNode::Draw; DrawEffectKartFx: eight constants ahead of those of
+  the last function of the file), and no order of the functions in the
+  image gives it,
   a function that is not in the image was generated there. Look first for a
   weak copy that fits (clSpriteNode::Draw multiplies by 255.0f and is
   generated right ahead of clFilterNode::Draw: pool exact, code unchanged,
