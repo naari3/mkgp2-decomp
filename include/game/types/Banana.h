@@ -1,11 +1,11 @@
 #ifndef GAME_TYPES_BANANA_H
 #define GAME_TYPES_BANANA_H
 
+#include "game/types/Vec.h"
+
 typedef struct Banana {
     int state;
-    float x;
-    float y;
-    float z;
+    Vec pos;
     float angle;
     float timer;
 } Banana;

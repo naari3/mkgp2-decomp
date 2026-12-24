@@ -2375,3 +2375,4 @@ callers stay void *.
 2026-12-24 (lane 1): RivalRun's RRVec3 is Vec (types/RRPathFollower.h): RRPathFollower::Update/CalcDistance/constructor mangle with 3Vec now (symbols.txt: Update__14RRPathFollowerFPC3Vec, CalcDistance__14RRPathFollowerFP3VecP3Vec, __ct__14RRPathFollowerFPC3Vec); RivalRun includes Terrain.h.
 2026-12-24 (lane 1): g_courseScene3D, GetCourseScene3D and SetCourseScene3D use `struct clCamera *` in clGame.c and clGame.h (were void *); DrawEffectSpriteFx.c takes the CObj_* functions from Scene3D.h. ShadowBillboard.c keeps its own CObj_* lines: it is C and calls them with its LineCam view of clCamera (a class with virtuals C cannot see).
 2026-12-24 (lane 1): ThinkBoxCreate.h declares RankingMgr_UpdatePositions(struct AISystem *self) as defined; Scene_80163EF4Private.h includes it.
+2026-12-24 (lane 1): Banana (types/Banana.h) holds its position as Vec pos; BananaField.cpp includes Terrain.h.
