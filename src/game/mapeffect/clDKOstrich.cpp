@@ -25,7 +25,7 @@ extern "C" {
 void __assert(char *file, int line, char *expr);
 void HSD_JObjReqAnimAll(HSD_JObj *, float);
 void HSD_JObjAnimAll(HSD_JObj *);
-void HSD_JObjSetMtxDirtySub(HSD_JObj *);
+#include "sysdolphin/baselib/jobj.h"
 unsigned char Cull_SphereVisibleEx(Vec3f *pos, Vec3f *view, float radius);
 struct KartDriver *RaceSlot_GetDriverPtr(int);
 #include "game/KartItem.h"

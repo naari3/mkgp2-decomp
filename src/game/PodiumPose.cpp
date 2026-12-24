@@ -62,9 +62,7 @@ HSD_JObj *g_podiumPropJointB;
 int g_podiumPropRefs;
 
 extern void __assert(const char *file, int line, const char *expr);
-extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
-extern void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
-extern void HSD_JObjSetFlagsAll(HSD_JObj *jobj, unsigned int flags);
+#include "sysdolphin/baselib/jobj.h"
 extern HSD_JObj *ResolveJointByName(struct clNormal3D *model, const char *name);
 extern HSD_JObj *Archive_GetRootJObj(struct clNormal3D *model);
 extern void Object_RenderJObjTree(struct clNormal3D *model, int mask);

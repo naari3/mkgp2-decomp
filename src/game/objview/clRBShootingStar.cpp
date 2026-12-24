@@ -62,7 +62,7 @@ clRBShootingStar::~clRBShootingStar() {
 
 extern "C" {
 extern const Vec3f kShootingStarPoints[12];
-void HSD_JObjSetupMatrixSub(HSD_JObj *);
+#include "sysdolphin/baselib/jobj.h"
 }
 static inline float variation(clRBShootingStar *o) {
     if (o->variationIndex >= 48) o->variationIndex = 0;

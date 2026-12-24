@@ -1,4 +1,3 @@
-#pragma push
 /* TextManager's out-of-line constructor (TextManager::TextManager) is not emitted here. */
 #define TEXTMANAGER_EXTERN_CTOR
 /* Its tables leave Finish/Update/Draw pure (null slots). */
@@ -17,7 +16,6 @@ const float lbl_806DAB00[2] = { 10.0f, 0.0f };
 const float lbl_806DAB08[2] = { 10.0f, 0.0f };
 #include "game/shared_param_table.h"
 extern "C" {
-#pragma pop
 }
 static inline clMnYesNoWindow *CastYesNoTask(clMnTaskInterface *task) {
     return dynamic_cast<clMnYesNoWindow *>(task);

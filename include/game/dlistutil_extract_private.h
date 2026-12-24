@@ -30,7 +30,7 @@ extern const char lbl_80376FB0[];
 extern void DList_SetupVtxLayout(DListVtxDesc *);
 extern void OSPanic(const char *, int, const char *, ...);
 extern void __assert(const char *, int, const char *);
-extern void HSD_JObjSetupMatrixSub(HSD_JObj *);
+#include "sysdolphin/baselib/jobj.h"
 
 static inline unsigned int DListCmdSize(unsigned char *p) {
     switch (*p) {

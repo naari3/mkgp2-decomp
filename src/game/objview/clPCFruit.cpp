@@ -6,7 +6,7 @@
 extern "C" {
 void __assert(const char *, int, const char *);
 unsigned char Cull_SphereVisible(Vec3 *, float);
-void HSD_JObjSetMtxDirtySub(HSD_JObj *);
+#include "sysdolphin/baselib/jobj.h"
 void DebugPrintf(const char *, ...);
 }
 #include "game/types/clPCFruit.h"

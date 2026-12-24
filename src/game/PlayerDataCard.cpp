@@ -218,7 +218,6 @@ extern "C" u8 card_unpack(PlayerData *self, void *pack, u8 publish) {
 }
 
 /* ---- PlayerData_LoadFromCard.cpp ---- */
-#pragma push
 /* ---- PlayerData_ReadCardVersion.cpp ---- */
 #include "game/types/size_t.h"
 typedef unsigned char u8;
@@ -231,7 +230,6 @@ extern BitpackEntry g_cardVersionBitFields[];
 extern signed char g_cardAppCode[4];
 extern const char g_cardAppCodeCharFormat[4], g_cardAppCodeEnd[4];
 }
-#pragma pop
 extern "C" int PlayerData_ReadCardVersion(void *self, u8 *raw) {
     const char *const messages = PlayerData_GrantItem_rodata_8039C718;
     Bitpack pack;
@@ -477,7 +475,6 @@ extern "C" int card_pack(PlayerData *self, u8 *out) {
 }
 
 /* ---- PlayerData_CupRank.c ---- */
-#pragma push
 extern "C" {
 #include "game/types/PlayerData.h"
 
@@ -485,7 +482,6 @@ extern "C" {
 int PlayerData_GetStreak(PlayerData *p) {
     return p->streak;
 }
-#pragma pop
 
 void PlayerData::IncStreak() {
     if (++this->streak > 31) {

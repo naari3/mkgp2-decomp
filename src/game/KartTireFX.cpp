@@ -26,9 +26,7 @@ void operator delete(void *);
 
 extern "C" {
 void __assert(const char *file, int line, const char *cond);
-void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
-void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
-void HSD_JObjCheckDependAll(HSD_JObj *jobj);
+#include "sysdolphin/baselib/jobj.h"
 void PSMTXCopy(const Mtx src, Mtx dst);
 #include "game/clNormal3D.h"
 

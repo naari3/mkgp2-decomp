@@ -472,8 +472,6 @@ extern short g_flowCaptionParam;
 extern short *g_flowCoinTensDigit, *g_flowCoinUnitsDigit, *g_flowCostTensDigit, *g_flowCostUnitsDigit;
 }
 
-#pragma fp_contract off
-
 int clFlow::Update() {
     if (finished) return 4;
     if (GetInput()) CGameCoin_ProcessInput(GetInput());
@@ -612,9 +610,9 @@ int clFlow::Update() {
                 int frame = g_flowCaptionTimer;
                 float scale;
                 float y;
-                y = 210.0f + 1.8f * (float)frame;
+                y = 1.8f * (float)frame;
                 scale = 0.01f * (float)frame;
-                g_flowCaptionSprite->y = y;
+                g_flowCaptionSprite->y = 210.0f + y;
                 g_flowCaptionSprite->scaleY = 1.0f + scale;
                 if (g_flowCaptionTimer >= 10) ++g_flowCaptionState;
             }

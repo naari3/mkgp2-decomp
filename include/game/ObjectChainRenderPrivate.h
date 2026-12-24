@@ -5,7 +5,6 @@ typedef float ChainMtx[3][4];
 #include "game/types/Vec.h"
 typedef struct ChainCamera { char pad[0x74]; ChainMtx view; Vec eye; } ChainCamera;
 extern void __assert(const char *, int, const char *);
-extern void HSD_JObjSetupMatrixSub(HSD_JObj *);
 extern int JObj_NeedsEval(HSD_JObj *);
 extern void JObj_EvalIfDirty(HSD_JObj *);
 extern void *JObj_EvalIfDirtyAndGetMtxPtr(HSD_JObj *);

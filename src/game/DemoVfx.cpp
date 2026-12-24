@@ -21,7 +21,7 @@ void operator delete(void *);
 extern "C" {
 #include "game/clGame.h"
 double tan(double);
-HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
+#include "sysdolphin/baselib/jobj.h"
 void PSMTXMultVec(float *, Vec3f *, Vec3f *);
 void PSMTXScale(Mtx, float, float, float);
 void PSMTXConcat(Mtx, float *, Mtx);

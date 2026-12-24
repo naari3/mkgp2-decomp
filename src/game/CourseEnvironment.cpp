@@ -408,8 +408,7 @@ extern "C" {
 extern int g_cupId, g_gameMode, g_longRoundFlag, g_reverseRoundFlag;
 extern int g_courseObjectLap;
 void DistanceSwitchList_Update(SwitchList *);
-void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
-void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
+#include "sysdolphin/baselib/jobj.h"
 void TaskBucket_DrawGroup(clMapAnimManager *, int);
 void PSMTXCopy(void *, void *);
 unsigned char TaskBucket_UpdateGroup(clMapAnimManager *, int);

@@ -6,7 +6,7 @@ struct HSD_DObj;
 #include "game/types/GXChannel.h"
 extern "C" {
 #include "game/clGame.h"
-HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
+#include "sysdolphin/baselib/jobj.h"
 void PSMTXMultVec(const Mtx, const Vec3f *, Vec3f *);
 void PSMTXScale(Mtx, float, float, float);
 void Object_SetColorAlphaOnly(clNormal3D *, float, int);

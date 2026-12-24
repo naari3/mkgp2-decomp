@@ -171,7 +171,6 @@ void ClStream_UpdateAll(void) {
     }
 }
 
-#pragma push
 #include "game/types/DVDFileInfo.h"
 
 extern void *memset(void *, int, unsigned long);
@@ -318,7 +317,6 @@ int ClStream_FadeOut(unsigned int i, unsigned char v) {
     return 1;
 }
 
-#pragma push
 
 extern int OSRestoreInterrupts(int level);
 
@@ -401,7 +399,6 @@ int ClStream_PlayStereo(const char *left, const char *right, unsigned char a) {
     return i;
 }
 
-#pragma push
 
 int ClStream_PlayMono(const char *path, unsigned char a, unsigned char b) {
     unsigned int i;
@@ -490,7 +487,6 @@ void ClStream_Shutdown(void) {
     g_ClStream_Initialized = 0;
 }
 
-#pragma push
 
 extern unsigned int sndStreamAllocEx(unsigned int, void *, unsigned int, unsigned int,
     unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int,

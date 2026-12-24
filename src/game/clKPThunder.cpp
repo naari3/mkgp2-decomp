@@ -84,8 +84,7 @@ void clKPThunder::Update() {
 extern "C" {
 void __assert(char *, int, char *);
 unsigned char Cull_SphereVisible(float *, float);
-void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
-void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
+#include "sysdolphin/baselib/jobj.h"
 void Object_SetJObjRotationX(clNormal3D *, float);
 void Object_SetJObjRotationY(clNormal3D *, float);
 void Object_SetJObjRotationZ(clNormal3D *, float);

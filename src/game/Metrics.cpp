@@ -65,7 +65,6 @@ void Profiler_RecordFrame(int slot, float value) {
     g_metricsTable[slot].value += value;
 }
 
-#pragma push
 #ifdef __MWERKS__
 } /* extern "C" */
 #endif
@@ -75,5 +74,4 @@ void Profiler_RecordFrame(int slot, float value) {
 extern "C" {
 MetricSlot g_metricsTable[METRIC_SLOT_COUNT];
 }
-#pragma pop
 

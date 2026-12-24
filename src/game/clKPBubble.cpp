@@ -13,8 +13,7 @@ void DebugPrintf(const char *, ...);
 #include "game/MemoryManager_Alloc.h"
 void Object_SetJObjScaleXYZ(struct clNormal3D *,float,float,float);
 HSD_JObj *Archive_GetRootJObj(struct clNormal3D *);
-void HSD_JObjSetFlags(HSD_JObj *,unsigned int);
-HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
+#include "sysdolphin/baselib/jobj.h"
 void HSD_DObjSetFlags(HSD_DObj *,int);
 void __assert(char *,int,char *);
 }

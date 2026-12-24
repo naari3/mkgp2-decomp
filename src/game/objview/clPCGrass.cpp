@@ -9,17 +9,14 @@ extern int g_courseVariantIdx, g_longRoundFlag;
 #include "game/MemoryManager_Alloc.h"
 }
 /* Float_Abs (0x8018D638) follows the ctor in .text: -inline deferred emits
- * the functions in reverse source order, so it comes first here, and
- * dont_inline keeps Update calling it. */
-#pragma push
-#pragma dont_inline on
+ * the functions in reverse source order, so it comes first here. The unit
+ * is built with -inline noauto, so Update calls it. */
 extern "C" float Float_Abs(float x) {
     if (x < 0.0f) {
         return -x;
     }
     return x;
 }
-#pragma pop
 static const char *grassFiles[5] = {"PCA_grass_a.dat","PCA_grass_b.dat","PCA_grass_c.dat","PCA_grass_d.dat","PCA_grass_e.dat"};
 clPCGrass::clPCGrass() {
     int mask=0;

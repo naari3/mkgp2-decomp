@@ -245,7 +245,6 @@ extern "C" void DbgMenu_DrawAll(void) {
     }
 }
 
-#pragma push
 static inline void DrawBorderFrame(int x, int y, int lines) {
     TextBuffer buf = {0};
     int col;
@@ -367,7 +366,6 @@ void Menu::Clear() {
 
 MenuItem::~MenuItem() {}
 
-#pragma push
 void Menu::DeleteChildren() {
     if (this->child != 0) {
         this->child->DeleteChildren();

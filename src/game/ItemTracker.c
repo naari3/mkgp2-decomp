@@ -100,7 +100,6 @@ void ItemTracker_AcquireLock(ItemObject *self) {
     self->common.contactState = 1;
 }
 
-#pragma push
 #include "game/ItemObjectAccess.h"
 #include "game/types/ItemObject.h"
 
@@ -113,7 +112,6 @@ unsigned char ItemObject_GetWorkByte(ItemObject *item, int index) {
     }
     return item->work[index];
 }
-#pragma pop
 
 void ItemObject_SetWorkByte(ItemObject *item, int index, unsigned char value) {
     if (item == 0) {
@@ -163,7 +161,6 @@ void ItemObject_SetDirection(ItemObject *item, Vec direction)
     }
 }
 
-#pragma push
 #include "game/ItemObjectAccess.h"
 #include "game/types/ItemObject.h"
 
@@ -175,4 +172,3 @@ void ItemObject_SetLaunch(ItemObject *item, int value)
     }
     item->common.launch = value;
 }
-#pragma pop
