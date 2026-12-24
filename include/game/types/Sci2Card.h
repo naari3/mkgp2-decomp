@@ -252,7 +252,10 @@ typedef struct Sci2Card {
      * ResolveTxBuffer and SendRawRef, which reads like a macro expansion
      * (a null test on the address of a local). Not changed: SendBuffer(0, 0)
      * in case 1 costs 7 lines and RecvByte(&c) in case 2 moves the stack
-     * slots (11 lines). */
+     * slots (11 lines).
+     * Measured again 12-24 with Tick a method in the joined Sci2Card.cpp
+     * (the command senders after it): the natural SendBuffer, RecvByte and
+     * Receive still give 414 instructions where the target has 416. */
     inline void ResolveTxBuffer(unsigned char *&data, int &len)
     {
         if (data == 0) {
