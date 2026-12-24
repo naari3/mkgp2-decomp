@@ -18,12 +18,13 @@ C_REGION_BEGIN
 #include "game/types/KartDriver.h"
 #include "game/types/Vec.h"
 
-void DrawEffect_SetTerrainTypes(void *, signed char, signed char);
-void DrawEffect_SetWarpTransit(void *, int);
+struct DrawEffect;
+void DrawEffect_SetTerrainTypes(struct DrawEffect *fx, signed char, signed char);
+void DrawEffect_SetWarpTransit(struct DrawEffect *fx, int);
 unsigned int Terrain_ApplyCup2FlagPatch(unsigned int);
 int Terrain_FlagsToTypeId(unsigned int);
 #ifdef __MWERKS__
-void *DrawEffect_SpawnWithDescriptor(int, Vec);
+struct DrawEffect *DrawEffect_SpawnWithDescriptor(int, Vec);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 struct DrawEffect;
@@ -85,19 +86,19 @@ void TornadoEffect_Tick(TornadoEffect *e);
 void TornadoEffect_SubmitRender(TornadoEffect *self);
 void TornadoEffect_RenderCallback(void *e);
 
-extern void Object_GetJObjPositionVec(void *obj, Vec *out);
+extern void Object_GetJObjPositionVec(struct clNormal3D *obj, Vec *out);
 extern void clDrawMan_AddSorted(void *mgr, void (*fn)(), void *obj,
                                 float x, float y, float z, float bias);
 extern unsigned int TornadoEffect_bss_806D10A8;
 extern struct clDrawManager *g_drawManager;
-extern void DrawEffect_SetDrawSpecialEffect(void *fx, int on);
-extern void DrawEffect_SetAverageTireStrength(void *fx, float l, float r);
-extern void DrawEffect_SetPendingTireStrength(void *fx, float v);
-extern void KartDriver_SetUniformScale_4Wheels(void *kart, float s);
-extern void KartItem_BroadcastParamToCarAndISE(void *kart, int param);
-extern float Object_GetJObjRotationY(void *obj);
-extern void Object_SetColorAlphaOnly(void *obj, float a, int idx);
-extern void Object_SetJObjRotationY(void *obj, float ry);
+extern void DrawEffect_SetDrawSpecialEffect(struct DrawEffect *fx, int on);
+extern void DrawEffect_SetAverageTireStrength(struct DrawEffect *fx, float l, float r);
+extern void DrawEffect_SetPendingTireStrength(struct DrawEffect *fx, float v);
+extern void KartDriver_SetUniformScale_4Wheels(struct KartDriver *kart, float s);
+extern void KartItem_BroadcastParamToCarAndISE(struct KartDriver *kart, int param);
+extern float Object_GetJObjRotationY(struct clNormal3D *obj);
+extern void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, int idx);
+extern void Object_SetJObjRotationY(struct clNormal3D *obj, float ry);
 
 static inline unsigned char TE_StateHasFlag(ItemEffectBus *st, ItemEffectMask mask)
 {
@@ -267,9 +268,9 @@ static inline void TE_ReapplyCompact(TornadoEffect *e, int item, int flag)
     }
 }
 
-extern void Object_SetJObjPositionXYZ(void *obj, float x, float y, float z);
-extern void Object_SetJObjScaleXYZ(void *obj, float x, float y, float z);
-extern void *DrawEffect_SetU32CC(void *eff, int v); /* +0xCC: the owning driver */
+extern void Object_SetJObjPositionXYZ(struct clNormal3D *obj, float x, float y, float z);
+extern void Object_SetJObjScaleXYZ(struct clNormal3D *obj, float x, float y, float z);
+extern void *DrawEffect_SetU32CC(struct DrawEffect *eff, int v); /* +0xCC: the owning driver */
 
 /* 0x80058DDC size:0xC */
 void TornadoEffect_TriggerShadowArea(TornadoEffect *e) {
