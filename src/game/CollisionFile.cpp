@@ -1,8 +1,16 @@
 /* CollisionFile, 0x801F98E8..0x801F9AAC: the destructor, then
- * CollisionFile_Load @ 0x801F9954, the constructor.
- * Native member initialization plus the inline type-count helper recover
- * the shared zero and indexed table walk. Remaining mismatch: the two
- * loop increments are scheduled in the opposite order (99.74419%). */
+ * CollisionFile_Load @ 0x801F9954, the constructor. */
+/* fakematch (pragma): opt_strength_reduction off for the file. The count
+ * loop in the constructor walks the name table with a byte offset
+ * (`lwzx r0, rBase, rOff; addi rOff, rOff, 8`); with strength reduction on
+ * the compiler always makes it a pointer (`lwz r0, 0(rP)`, one instruction
+ * shorter). natural: the same code without the pragma.
+ * Tried 12-24 without the pragma, all 85 instructions against 86: the loop
+ * on the global instead of the parameter, one variable for index and
+ * count, a for loop, `for (;;)` with a break, a goto loop, a walking
+ * pointer, an unsigned or unsigned long index, `i = count`, an explicit
+ * byte offset through a char pointer, the table seen as pairs
+ * (`t[i][0]`), `t[i * 2]`, and `t[i]` with i stepping by 2. */
 #pragma opt_strength_reduction off
 extern "C" {
 #include "game/CollisionFile_Load_private.h"
