@@ -6849,6 +6849,29 @@ have the same shape (the static initializer behind a header destructor).
   tools/extab_user_renames.json like the eight units that had it, or the
   linker keeps a second copy (seen as 0x18 extra bytes of `.text`).
 
+## One local reassigned, read through a reference: "all but the last copy differ" (12-24)
+
+FlowPanel::SetPos and ::Open place three texts and three icons from
+`base + offset[i]`. With `Helper(obj, FKOffset(x, y, pos[i]))` (a temporary
+per call, helper taking the position by value) only the last call of each
+run matched; the earlier ones computed and copied Y before X, or swapped the
+two float registers, and were held by volatile reads (three marks). The form
+that gives the target for every call is the one clFlowKart_SetupTextLayout
+already had in its source:
+
+    FKPosition p;                       /* one local for the whole function */
+    p = FKOffset(x, y, g_flowKartPositions[1]);
+    FKPlaceText(this->texts[0], p);     /* helper takes const FKPosition & */
+    p = FKOffset(x, y, g_flowKartPositions[2]);
+    ...
+
+What did not work: a block-scoped `FKPosition p = ...` per call (by value or
+by reference), the same local with by-value helpers (72 instructions
+longer), a two-step loop over the first two texts, a constructor taking the
+two sums, Y assigned before X in the offset helper. Sign to look for: a run
+of the same inlined call in one block where the copy of a small struct
+(lwz/stw pairs) is ordered differently in all but the last.
+
 ## A hand-written library function at the head of a unit may belong to the unit before it (12-24)
 
 clCSSceneCardBrowse.cpp began with two C functions nobody in the unit called

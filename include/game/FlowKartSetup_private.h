@@ -10,5 +10,5 @@ void TexMgr_SetScale(TextManager *,float,float);
 void ResCtrl_Clear(ResCtrl *);
 void UiSE_PanelOpen();
 }
-static inline void FKShowIcon(ResCtrl *r,FKPosition p) { r->Show(p.x,p.y,1.0f); }
+static inline void FKShowIcon(ResCtrl *r, const FKPosition &p) { r->Show(p.x,p.y,1.0f); }
 #endif
