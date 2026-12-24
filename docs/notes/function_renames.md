@@ -1628,6 +1628,17 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## AI_GetHitCooldown.c and PathRule.c are the head of clEnemyParam.cpp (12-24, fable thread)
+
+- src/game/AI_GetHitCooldown.c and src/game/PathRule.c are gone; their
+  functions (AI_GetHitCooldown, PathRule_GetPath, PathRule_GetKind,
+  PathRule_FindNext) open src/game/clEnemyParam.cpp (.text from
+  0x801DC888). No name changed; PathRule's copy of the inline
+  KartCond_MatchesRace is the file's one.
+- src/game/autodata/sdata_806CFEF0.c is gone: the twelve `g_*Count`
+  objects are defined in clEnemyParam.cpp behind their tables as
+  sizeof quotients.
+
 ## DrawEffectSpriteFx, DrawEffectCoinFx and DbgMenu define their small data (12-24, fable thread)
 
 src/game/autodata/sdata_806CF2F8.c is gone. Same names, now defined in

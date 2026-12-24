@@ -6954,9 +6954,14 @@ the `extern` lines, same order as the addresses), each unit got a
 - sdata_806CF2F8.c went the same way an hour later (DrawEffectSpriteFx,
   DrawEffectCoinFx, DbgMenu). Left: sdata_806CF198 (two values of
   TaMode_FrameUpdate beside two type records the unit does not emit yet),
-  sdata_806CFEF0 (table counts of clEnemyParam with PathRule's and
-  AI_GetHitCooldown's between them: those two units are parts of
-  clEnemyParam's file), sdata_806D09C8 (one object, two readers).
+  sdata_806D09C8 (one object, two readers).
+- sdata_806CFEF0.c showed a join instead: twelve table counts, ten read by
+  clEnemyParam.cpp and, between them, one each by PathRule.c and
+  AI_GetHitCooldown.c. A file writes its .sdata in definition order, so
+  objects of other units inside a unit's run mean one file. The two units
+  (text and extab right in front of clEnemyParam's, no data of their own)
+  are the head of clEnemyParam.cpp, and each count is
+  `int g_xCount = sizeof(table) / sizeof(table[0]);` behind its table.
 - Who reads what: grep each symbol of the range in build/GNLJ82/asm (the
   table in docs/notes/autodata_users.md gives the counts only).
 

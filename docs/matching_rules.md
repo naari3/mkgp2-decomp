@@ -24,6 +24,9 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-24 13:40Z: `game/AI_GetHitCooldown.c` and `game/PathRule.c` are
+  gone, joined into `game/clEnemyParam.cpp` as its first functions. A
+  `[unit-claim]` on clEnemyParam.cpp covers them.
 - 2026-12-24 13:35Z: `game/ItemHitRegistry.c` is gone, joined into
   `game/Item.c` as its first functions (contiguous text, it searches
   Item.c's kind table). A `[unit-claim]` on Item.c covers the registry.
