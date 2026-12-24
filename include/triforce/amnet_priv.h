@@ -126,16 +126,16 @@ extern const char lbl_806DC934[5];
 #define BSWAP16(v) ((((v) & 0xFFu) << 8) | (((v) & 0xFF00u) >> 8))
 #define BSWAP32(v) ((((v) & 0xFFu) << 24) | (((v) & 0xFF00u) << 8) | (((v) & 0xFF0000u) >> 8) | ((v) >> 24))
 
+/* One entry of the transfer trace ring. The sequence number goes in through
+ * the index and the rest through a pointer to the entry: with this one form
+ * every expansion in amnet.c comes out (the packet paths, the device probe
+ * and the device reset), where an all-index or an all-pointer body each
+ * matches only some of them. */
 static inline void TraceAdd(u8 op, u8 dir, void* buf, u32 addr, u32 size) {
     NetTrace* t;
-    u32 n = g_amNetTraceSeq++;
-    /* fakematch (hand): natural code is `t = &g_amNetTrace[n & 7];`. The integer
-     * accumulate form computes the scaled index into t's register and the table
-     * address into a scratch (`add r8, r3, r8` instead of `add r8, r8, r3`). */
-    u32 i = (n & 7) * sizeof(NetTrace);
-    i += (u32)g_amNetTrace;
-    t = (NetTrace*)i;
-    t->seq = n;
+    u32 i = g_amNetTraceSeq & 7;
+    g_amNetTrace[i].seq = g_amNetTraceSeq++;
+    t = &g_amNetTrace[i];
     t->op = op;
     t->dir = dir;
     t->buf = buf;

@@ -56,32 +56,14 @@ u32 g_amNetLogPos;
 void (*g_amNetIrqHandlers[5])(void) = {NULL, Net_AckIrqKind1, Net_AckIrqKind2, Net_AckIrqKind3, Net_AckIrqKind4};
 void (*g_amNetAfterSendHandlers[5])(void) = {NULL, Net_AfterSendKind1, Net_AfterSendKind2, Net_AfterSendKind3, NULL};
 
-static inline void TracePacket(u8 op, u8 dir, void* buf, u32 addr, u32 size) {
-    NetTrace* t;
-    u32 n = g_amNetTraceSeq++;
-    /* fakematch (hand): natural code is `t = &g_amNetTrace[n & 7];`. The integer
-     * accumulate form computes the scaled index into t's register and the table
-     * address into a scratch (`add r8, r3, r8` instead of `add r8, r8, r3`). */
-    u32 i = (n & 7) * sizeof(NetTrace);
-    i += (u32)g_amNetTrace;
-    t = (NetTrace*)i;
-    t->seq = n;
-    t->op = op;
-    t->dir = dir;
-    t->buf = buf;
-    t->addr = addr;
-    t->size = size;
-    memcpy(t->data, buf, 0x20);
-}
-
 static inline void SendPacket(void* buf, NetDev* dev) {
     u32 addr = dev->statAddr;
     u8 id = dev->id;
-    if ((g_amNetTrace[0].flags & 1) && id == 0xA9) TracePacket('W', 'R', buf, addr, 0x20);
+    if ((g_amNetTrace[0].flags & 1) && id == 0xA9) TraceAdd('W', 'R', buf, addr, 0x20);
     DevWrite(buf, addr, 0x20);
     if ((g_amNetTrace[0].flags & 4) && id == 0xA9) {
         DCInvalidateRange(buf, 0x20);
-        TracePacket('W', '2', buf, -1, -1);
+        TraceAdd('W', '2', buf, -1, -1);
     }
 }
 
@@ -91,7 +73,7 @@ static inline void ClearPacket(NetDev* dev) {
     u32 addr = dev->cmdAddr;
     u8 id = dev->id;
     memset(buf, 0, 0x20);
-    if ((g_amNetTrace[0].flags & 2) && id == 0xA9) TracePacket('C', 'L', buf, addr, 0x20);
+    if ((g_amNetTrace[0].flags & 2) && id == 0xA9) TraceAdd('C', 'L', buf, addr, 0x20);
     DevSend(buf, addr, id);
 }
 
@@ -131,7 +113,7 @@ s32 Net_SendChannelImpl(u8 channel) {
     DevWaitIdle(dev->statAddr, AlignPacket(raw));
     pkt = TxPacket((u32)channel);
     if ((g_amNetTrace[0].flags & 2) && devId == 0xA9) {
-        TracePacket('T', 'R', pkt, dev->statAddr, 0x20);
+        TraceAdd('T', 'R', pkt, dev->statAddr, 0x20);
     }
     SendPacket(pkt, dev);
     {
@@ -531,18 +513,7 @@ u32 Net_GetCoinSlotCount(void) {
     return ret;
 }
 
-static inline void ProbeTraceAdd(u8 op, u8 dir, void* buf, u32 addr, u32 size) {
-    u32 i = g_amNetTraceSeq & 7;
-    g_amNetTrace[i].seq = g_amNetTraceSeq++;
-    g_amNetTrace[i].op = op;
-    g_amNetTrace[i].dir = dir;
-    g_amNetTrace[i].buf = buf;
-    g_amNetTrace[i].addr = addr;
-    g_amNetTrace[i].size = size;
-    memcpy(g_amNetTrace[i].data, buf, 0x20);
-}
-
-static inline void ProbeDevClear(u32 addr, NetDev* dev) {
+static inline void ResetDevClear(u32 addr, NetDev* dev) {
     u8 raw[0x40];
     u8 id;
     void* buf;
@@ -550,15 +521,15 @@ static inline void ProbeDevClear(u32 addr, NetDev* dev) {
     id = dev->id;
     memset(buf, 0, 0x20);
     if ((g_amNetTrace[0].flags & 2) && id == 0xA9) {
-        ProbeTraceAdd('C', 'L', buf, addr, 0x20);
+        TraceAdd('C', 'L', buf, addr, 0x20);
     }
     if ((g_amNetTrace[0].flags & 1) && id == 0xA9) {
-        ProbeTraceAdd('W', 'R', buf, addr, 0x20);
+        TraceAdd('W', 'R', buf, addr, 0x20);
     }
     DevWrite(buf, addr, 0x20);
     if ((g_amNetTrace[0].flags & 4) && id == 0xA9) {
         DCInvalidateRange(buf, 0x20);
-        ProbeTraceAdd('W', '2', buf, -1, -1);
+        TraceAdd('W', '2', buf, -1, -1);
     }
 }
 
@@ -617,12 +588,12 @@ static inline void WriteDeviceWord(u32 addr, u32 val) {
 
 static inline void InitializeDevSend(void* buf, u32 addr, u8 id) {
     if ((g_amNetTrace[0].flags & 1) && id == 0xA9) {
-        ProbeTraceAdd('W', 'R', buf, addr, 0x20);
+        TraceAdd('W', 'R', buf, addr, 0x20);
     }
     DevWrite(buf, addr, 0x20);
     if ((g_amNetTrace[0].flags & 4) && id == 0xA9) {
         DCInvalidateRange(buf, 0x20);
-        ProbeTraceAdd('W', '2', buf, -1, -1);
+        TraceAdd('W', '2', buf, -1, -1);
     }
 }
 
@@ -634,7 +605,7 @@ static inline void InitializeDevClear(u32 addr, NetDev* dev) {
     id = dev->id;
     memset(buf, 0, 0x20);
     if ((g_amNetTrace[0].flags & 2) && id == 0xA9) {
-        ProbeTraceAdd('C', 'L', buf, addr, 0x20);
+        TraceAdd('C', 'L', buf, addr, 0x20);
     }
     InitializeDevSend(buf, addr, id);
 }
@@ -649,7 +620,7 @@ static inline void InitializeDevCommand(NetDev* dev) {
     id = dev->id;
     memset(buf, 0, 0x20);
     if ((g_amNetTrace[0].flags & 2) && id == 0xA9) {
-        ProbeTraceAdd('C', 'L', buf, addr, 0x20);
+        TraceAdd('C', 'L', buf, addr, 0x20);
     }
     InitializeDevSend(buf, addr, id);
 }
@@ -766,38 +737,6 @@ s32 Net_SetupDevice(u8 id, NetBlob* blob) {
     }
 }
 
-static inline void ResetTraceAdd(u8 op, u8 dir, void* buf, u32 addr, u32 size) {
-    u32 n = g_amNetTraceSeq++;
-    u32 i = n & 7;
-    g_amNetTrace[i].seq = n;
-    g_amNetTrace[i].op = op;
-    g_amNetTrace[i].dir = dir;
-    g_amNetTrace[i].buf = buf;
-    g_amNetTrace[i].addr = addr;
-    g_amNetTrace[i].size = size;
-    memcpy(g_amNetTrace[i].data, buf, 0x20);
-}
-
-static inline void ResetDevClear(u32 addr, NetDev* dev) {
-    u8 raw[0x40];
-    u8 id;
-    void* buf;
-    buf = ALIGN32(raw);
-    id = dev->id;
-    memset(buf, 0, 0x20);
-    if ((g_amNetTrace[0].flags & 2) && id == 0xA9) {
-        ResetTraceAdd('C', 'L', buf, addr, 0x20);
-    }
-    if ((g_amNetTrace[0].flags & 1) && id == 0xA9) {
-        ResetTraceAdd('W', 'R', buf, addr, 0x20);
-    }
-    DevWrite(buf, addr, 0x20);
-    if ((g_amNetTrace[0].flags & 4) && id == 0xA9) {
-        DCInvalidateRange(buf, 0x20);
-        ResetTraceAdd('W', '2', buf, -1, -1);
-    }
-}
-
 static inline void ResetDevAddress(u32* address, NetDev* dev) {
     u8 raw[0x40];
     void* buf;
@@ -808,22 +747,18 @@ static inline void ResetDevAddress(u32* address, NetDev* dev) {
     id = dev->id;
     memset(buf, 0, 0x20);
     if ((g_amNetTrace[0].flags & 2) && id == 0xA9) {
-        ResetTraceAdd('C', 'L', buf, addr, 0x20);
+        TraceAdd('C', 'L', buf, addr, 0x20);
     }
     if ((g_amNetTrace[0].flags & 1) && id == 0xA9) {
-        ResetTraceAdd('W', 'R', buf, addr, 0x20);
+        TraceAdd('W', 'R', buf, addr, 0x20);
     }
     DevWrite(buf, addr, 0x20);
     if ((g_amNetTrace[0].flags & 4) && id == 0xA9) {
         DCInvalidateRange(buf, 0x20);
-        ResetTraceAdd('W', '2', buf, -1, -1);
+        TraceAdd('W', '2', buf, -1, -1);
     }
 }
 
-/* fakematch (pragma): opt_dead_assignments off around this function only; as a
- * file setting it breaks other functions (tried 12-23). natural: no pragma. */
-#pragma push
-#pragma opt_dead_assignments off
 s32 Net_ResetDevice(u8 id) {
     NetDev* dev = FindDev(id);
 
@@ -843,7 +778,6 @@ s32 Net_ResetDevice(u8 id) {
     }
     return 0;
 }
-#pragma pop
 
 u8 Net_AddDevice(u8 id) {
     switch (id) {

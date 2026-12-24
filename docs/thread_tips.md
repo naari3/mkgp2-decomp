@@ -6897,6 +6897,36 @@ comparison of the enum value is the second. A cast `(RoundDirection)(flag
 the optimizer "should" have simplified an int expression and the target did
 not, try an enum type for the value before reaching for a pragma.
 
+## "Scaled index in the pointer's register, table address in a scratch": first use through the index (12-24)
+
+amnet.c had four copies of one trace helper: two hand-shaped ones
+(`i = (n & 7) * sizeof(T); i += (u32)table; t = (T*)i;`), one all-index
+body, and one all-index body under `opt_dead_assignments off`. The target
+shape in every expansion is `mulli rT, rI, size; add rT, rBase, rT`: the
+product and the entry pointer are one node, the index is its own variable
+and the table address is a later temporary. `t = &table[i]` alone gives
+`addi rT, base; mulli rX; add rT, rT, rX` (the address goes into the
+pointer first).
+
+What gives the target without casts or pragmas, in all four places:
+
+    NetTrace* t;
+    u32 i = g_amNetTraceSeq & 7;
+    g_amNetTrace[i].seq = g_amNetTraceSeq++;   /* first use: through the index */
+    t = &g_amNetTrace[i];                       /* then the pointer */
+    t->op = op; ...
+
+The indexed store makes `i * size` a value of its own before the pointer
+exists; the pointer then starts from it. An all-index body matches some
+callers only, an all-pointer body none.
+
+How it was found: tools/mwtrace.py showed that under the pragma the index
+`i` kept a low (variable) number and the product one of its own, while the
+plain build had turned `i` into a late temporary. Two more forms keep `i` a
+variable and match the reset path alone: an enum-typed `i`, and `u32 i = n;
+i %= 8;` (assigned twice). The same shape is marked in amcoin.c,
+clCSSceneCourceAdj.cpp and TaPassword.cpp.
+
 ## An argument set up late, in the middle of straight code: a block ended there (12-24)
 
 AmSrv_ReadMemBlock and AmSrv_WriteMemBlock (amsrv.c) carried
