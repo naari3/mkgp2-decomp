@@ -37138,7 +37138,6 @@ data_804E5248_data_804E5248 = .data:0x804E5248; // type:object size:0xC scope:lo
 __vt__8clEzMenu = .data:0x804E5254; // type:object size:0x24
 data_804E5248_data_804E5278 = .data:0x804E5278; // type:object size:0xC scope:local
 __vt__12clIntCounter = .data:0x804E5284; // type:object size:0xC
-NamCamFlow_droppedWeakTables = .data:0x804E529C; // type:object size:0x24
 g_namCamTexCoords = .data:0x804E52C0; // type:object size:0x20 data:2byte
 g_namCamQuadPos = .data:0x804E52E0; // type:object size:0x10 data:2byte
 NamCamFlow_data_804E52F0 = .data:0x804E52F0; // type:object size:0xC scope:local

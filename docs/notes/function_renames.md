@@ -1628,6 +1628,17 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## NamCamFlow's zero array removed; clEzMenu gets a weak clSceneInterface table (12-24, fable thread)
+
+- `NamCamFlow_droppedWeakTables` (.data 0x804E529C, 0x24 bytes) no longer
+  exists. NamCamFlow.cpp's .data starts at 0x804E52C0;
+  `g_namCamTexCoords` and `g_namCamQuadPos` are
+  `__attribute__((aligned(32)))`.
+- clEzMenu.cpp defines CLSCENEINTERFACE_WEAK_TABLE before its includes,
+  so `clSceneInterface` there has the pure virtuals Destroy/Update/Draw
+  (include/game/types/clSceneInterface.h); its .data ends at 0x804E52B4.
+- No function was renamed or moved.
+
 ## KartItemRender.cpp's image is 32-aligned (12-24, fable thread)
 
 - src/game/autodata/data_803F776C.c and lbl_803F776C are gone; nothing

@@ -11,16 +11,10 @@
 
 /* Vertex texture coordinates and positions of the photo quad (written by
  * NamCamImage::Draw), and the photo position and scale. */
-/* FAKEMATCH: nine zero words at 0x804E529C, the size of this unit's three
- * weak counter tables (clCounterInterface, clFloatCounter, clIntCounter;
- * 3 words each). The original mwld zero-filled dropped weak tables in place
- * (see clEzTop in docs/notes/rtti_classes.md); ours removes them, so the
- * space is spelled out here. */
-#pragma force_active on
-static unsigned int NamCamFlow_droppedWeakTables[9] = {0};
-#pragma force_active reset
-short g_namCamTexCoords[16] = {0};
-short g_namCamQuadPos[8] = {0};
+/* GX vertex arrays (GXSetArray in NamCamImage::Draw): 32-byte aligned,
+ * which puts the unit's .data on a 32-byte boundary (0x804E52C0). */
+short g_namCamTexCoords[16] __attribute__((aligned(32))) = {0};
+short g_namCamQuadPos[8] __attribute__((aligned(32))) = {0};
 short g_namCamPhotoPosX = 305;
 short g_namCamPhotoPosY = 140;
 float g_namCamFrameScale = 1.0f;
