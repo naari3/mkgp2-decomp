@@ -46,14 +46,13 @@ RawButtonMap kRawGameMap_Raw0[5] = {
     { 0x1000, 0x6002 }
 };
 
-#pragma push
-#pragma dont_inline on
+/* The unit is built with -inline noauto: the target calls ClearBuffers
+ * where the automatic inliner would expand it. */
 void clInputJAMMA::ClearBuffers()
 {
     memset((void *)g_jvsPlayerButtons, 0, sizeof(g_jvsPlayerButtons));
     memset(g_jvsOperatorBits, 0, sizeof(g_jvsOperatorBits));
 }
-#pragma pop
 
 enum { CURRENT, PREVIOUS, PRESSED, RELEASED };
 enum { PLAYER_STRIDE = 4, ANALOG_BASE = 4, COUNTER_BASE = 12 };
