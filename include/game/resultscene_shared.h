@@ -213,7 +213,7 @@ extern struct InputManager *GetInputManager(void);
 
 extern "C" {
 
-extern void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 extern void SpriteHandle_DrawOnce(void *p, int n);
 extern void ChoicePanel_Update(ChoicePanel *o, int n, bool confirm);
 extern void ChoicePanel_StartConfirm(ChoicePanel *self);
@@ -235,7 +235,7 @@ void ChoicePanel_Draw(ChoicePanel *o) ;
 
 extern PopupInfo *g_popupInfoByLang[2];
 extern const PopupAnim g_titlePopupAnims[];
-extern int isJapanese(void);
+#include "game/BootDispatcher.h"
 extern void ChoicePanel_RefreshLayout(ChoicePanel *o);
 
 static inline PopupInfo *PopupInfo_Get(int k) {

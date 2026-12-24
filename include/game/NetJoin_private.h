@@ -52,8 +52,7 @@ extern int g_localPcbRole;
 #include "game/clGame.h"
 void SetSyncTarget(int target);
 float PcbSyncTable_LookupValueByState(int state);
-void PCBComm_SetEntryPressed(void);
-unsigned char PCBComm_ConfirmHostBattle(void);
+#include "game/PCBCheck.h"
 void PlayStats_IncPlayCount(void);
 
 

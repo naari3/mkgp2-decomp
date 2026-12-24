@@ -6,9 +6,8 @@
 extern "C" {
 extern int g_courseVariantIdx;
 unsigned char Cull_SphereVisible(Vec3f *, float);
-void *AllocArray(unsigned long);
+#include "game/MemoryManager_Alloc.h"
 void Object_DtorWithGXSync(void *, int);
-void MemoryManager_Free(void *);
 }
 #include "game/types/clMRAirShip.h"
 struct Path186Def {

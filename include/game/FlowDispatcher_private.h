@@ -9,6 +9,6 @@ void SpriteHandle_ResetAll();
 void SceneFlow_DefaultGetZero(int);
 void SceneFlow_InitCleanupList();
 void SceneFlow_SetCleanupTag(int);
-int HeapStats_DumpForTag(const char *, int);
+#include "game/BootDispatcher.h"
 }
 #endif

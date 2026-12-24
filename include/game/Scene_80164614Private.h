@@ -49,7 +49,7 @@ unsigned char RandSeedDebug_SetEnable(unsigned char);
 #include "game/clGame.h"
 void SetReverseRoundFlag(int);
 void DebugPrintf(const char *, ...);
-void *AllocArray(unsigned long);
+#include "game/MemoryManager_Alloc.h"
 void *memset(void *, int, unsigned long);
 void *memcpy(void *, const void *, unsigned long);
 int DVDOpen(const char *, DVDFile163 *);

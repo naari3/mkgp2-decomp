@@ -518,6 +518,7 @@ game/Backup.cpp:
 	.text       start:0x80073F6C end:0x80076370
 	.rodata     start:0x80310DE0 end:0x803114C0
 	.data       start:0x803FDF50 end:0x803FDF98
+	.bss        start:0x80598A60 end:0x805A5EC0
 	.sdata      start:0x806CEF68 end:0x806CEF70
 	.sbss       start:0x806D1110 end:0x806D1130
 	.sdata2     start:0x806D2EA0 end:0x806D2EB8
@@ -937,7 +938,7 @@ game/Sci2Card_BuildRetryReceiptLine.c:
 	.rodata     start:0x80317948 end:0x80318138
 	.data       start:0x803FFDF0 end:0x803FFEA8
 	.bss        start:0x805AC550 end:0x805AC600
-	.sbss       start:0x806D1228 end:0x806D1248
+	.sbss       start:0x806D1210 end:0x806D1258
 	.sdata2     start:0x806D3578 end:0x806D3600
 
 game/Sci2Card_ReceiptTables.c:
@@ -2044,7 +2045,7 @@ game/CoinSystem.c:
 	.rodata     start:0x8035C240 end:0x8035C678
 	.data       start:0x8048E4B8 end:0x8048E4E4
 	.bss        start:0x80677CC8 end:0x80677CD8
-	.sbss       start:0x806D1528 end:0x806D1548
+	.sbss       start:0x806D1528 end:0x806D1550
 	.sdata2     start:0x806D73E8 end:0x806D7480
 
 game/csAnim.cpp:
@@ -3377,6 +3378,7 @@ game/clMnCardT0.cpp:
 	.rodata     start:0x803BFB90 end:0x803BFC50
 	.data       start:0x804EBD68 end:0x804EBE90
 	.sdata      start:0x806D00C0 end:0x806D0120
+	.sbss       start:0x806D19B8 end:0x806D19C0
 
 game/clMnCardT00.cpp:
 	extab       start:0x80017914 end:0x8001795C
@@ -3424,6 +3426,7 @@ game/clMnCardErr.cpp:
 	.rodata     start:0x803BFE48 end:0x803BFEF8
 	.data       start:0x804EC0B0 end:0x804EC0E8
 	.sdata      start:0x806D0198 end:0x806D01B0
+	.sbss       start:0x806D19D0 end:0x806D19D8
 	.sdata2     start:0x806DA830 end:0x806DA840
 
 game/autodata/rodata_803BFEF8.c:
@@ -3926,6 +3929,7 @@ game/clFlowItem.cpp:
 	.rodata     start:0x803DC0C0 end:0x803DC318
 	.data       start:0x804EE520 end:0x804EE55C
 	.sdata      start:0x806D0728 end:0x806D0798
+	.sbss       start:0x806D1A88 end:0x806D1A90
 	.sdata2     start:0x806DB888 end:0x806DB970
 
 game/ItemSelectChoiceInit.cpp:

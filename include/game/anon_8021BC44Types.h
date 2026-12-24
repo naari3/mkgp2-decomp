@@ -208,7 +208,7 @@ extern int g_ccClass;
 extern int g_characterId;
 extern int g_kartVariant;
 extern int g_roundIndex;
-int isJapanese(void);
+#include "game/BootDispatcher.h"
 void DebugPrintf(const char *fmt, ...);
 void HSD_StateInvalidate(int state);
 #include "game/SpriteHandle.h"

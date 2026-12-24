@@ -9,7 +9,6 @@ struct clCamera {
     virtual unsigned char Ready();
     virtual void Render();
     void DebugFlush();
-    void PrintTypeName();
     clCamera(const char *name);
     HSDObj *cobj; /* 0x04 */
     unsigned char recording; /* 0x08: CObj_LinePath_Step records the kart's path into points */

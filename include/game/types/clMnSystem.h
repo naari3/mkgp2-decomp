@@ -35,17 +35,16 @@ extern unsigned char g_roundItemChoices[3];
 extern int g_cardMode;
 extern void *clMenuInput_data_803FDF28[];
 extern void *clMenuInput_vtable_803FDF40[];
-void *Alloc(unsigned long size);
+#include "game/MemoryManager_Alloc.h"
 clMnSetting *clMnSetting_GetInstance(void);
 #include "game/SpriteHandle.h"
 void SpriteHandle_TeardownHook(void);
 void CreditHud_Load(void);
 void ServiceMode_UpdateScheduleGate(void);
 #include "game/clGame.h"
-void Frame_PostDrawOverlay(void);
-void Frame_UpdatePerFrameState(void);
+#include "game/BootDispatcher.h"
 void DemoFlow_ResetTwoFlags(void);
-void OperationClock_Commit(void);
+#include "game/Backup.h"
 clSceneInterface *clCSSceneAttract_Create(void);
 clMnSystem01 *clMnSystem01_Create(void);
 void CGameCoin_ProcessInput(InputState *in);

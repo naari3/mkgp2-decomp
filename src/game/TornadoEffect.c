@@ -35,7 +35,8 @@ static inline struct DrawEffect *DrawEffect_SpawnWithDescriptor_ByValue(unsigned
 }
 #define DrawEffect_SpawnWithDescriptor DrawEffect_SpawnWithDescriptor_ByValue
 #endif
-void Object_RenderJObjTree(void *, int);
+struct clNormal3D;
+void Object_RenderJObjTree(struct clNormal3D *, int);
 
 C_REGION_END
 #pragma cplusplus on
@@ -1068,7 +1069,7 @@ void TornadoEffect_SubmitRender(TornadoEffect *self) {
 
 /* 0x80056F1C size:0x24 */
 void TornadoEffect_RenderCallback(void *e) {
-    Object_RenderJObjTree(e, 7);
+    Object_RenderJObjTree((struct clNormal3D *)e, 7);
 }
 C_REGION_END
 #pragma cplusplus on

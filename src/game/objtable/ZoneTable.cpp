@@ -6,7 +6,7 @@
 
 extern "C" {
 extern int g_cupId, g_longRoundFlag;
-void *AllocArray(unsigned long);
+#include "game/MemoryManager_Alloc.h"
 void MemoryManager_Free(void *p);
 }
 

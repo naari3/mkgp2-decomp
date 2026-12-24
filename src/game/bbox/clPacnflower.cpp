@@ -4,7 +4,7 @@ extern "C" {
 extern int g_cupId;
 void DebugPrintf(const char *, ...);
 void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
-void *AllocArray(unsigned long);
+#include "game/MemoryManager_Alloc.h"
 }
 /* This TU owns its rodata pool (0x803776C8..0x80377BC0); the ctor reaches
  * it through the section anchor, which is what puts the pool `lis` ahead of
@@ -30,7 +30,6 @@ extern "C" const float sPacnRot[5] = {0.6200003f, 0.069999926f, -0.6099996f, 2.8
 extern "C" {
 void Object_DtorWithGXSync(void *obj, int flag);
 void MemoryManager_Free(void *p);
-void MemoryManager_TimedFree(void *p);
 }
 
 clPacnflower::clPacnflower() {

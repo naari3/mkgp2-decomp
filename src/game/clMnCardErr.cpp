@@ -11,8 +11,8 @@
 #include "game/types/FlowController.h"
 
 extern "C" {
-extern int g_cardErrorCode;
-extern int g_cardErrorAction;
+int g_cardErrorCode;
+int g_cardErrorAction;
 
 }
 

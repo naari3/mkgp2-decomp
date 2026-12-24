@@ -3,7 +3,7 @@
 
 extern "C" {
 unsigned long strlen(const char *);
-void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 }
 
 typedef void (*MenuCallback)(int msg, void *user, int cursor, int arg3, int arg4);

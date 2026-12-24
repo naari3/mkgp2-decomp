@@ -6,8 +6,7 @@
 #include "game/clNormal3D.h"
 extern "C" {
 extern int g_courseVariantIdx, g_longRoundFlag;
-void *AllocArray(unsigned long);
-void MemoryManager_Free(void *);
+#include "game/MemoryManager_Alloc.h"
 }
 /* Float_Abs (0x8018D638) follows the ctor in .text: -inline deferred emits
  * the functions in reverse source order, so it comes first here, and

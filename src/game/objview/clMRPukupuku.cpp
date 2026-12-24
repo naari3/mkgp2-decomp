@@ -8,9 +8,8 @@ void *operator new(size_t);
 void operator delete(void *);
 extern "C" {
 void DebugPrintf(const char *, ...);
-void *AllocArray(unsigned long);
+#include "game/MemoryManager_Alloc.h"
 void Object_DtorWithGXSync(void *, int);
-void MemoryManager_Free(void *);
 unsigned char Cull_SphereVisible(Vec3 *, float);
 struct clNormal3D;
 void Object_SetJObjPositionVec(struct clNormal3D *, Vec3 *);

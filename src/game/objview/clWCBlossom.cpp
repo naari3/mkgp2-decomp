@@ -8,7 +8,7 @@
 extern "C" {
 extern struct BlossomEmitter kBlossomEmitters[7];
 void Object_DtorWithGXSync(void *, int);
-void MemoryManager_Free(void *);
+#include "game/MemoryManager_Alloc.h"
 }
 #ifndef __MWERKS__ /* the names other units use (tools/alias_census.py) */
 #define kEmitters kBlossomEmitters

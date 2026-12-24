@@ -4,7 +4,6 @@
  * queued. */
 #include "game/types/Sci2Card.h"
 
-extern void *memset(void *dst, int c, unsigned long n);
 extern void *memcpy(void *dst, const void *src, unsigned long n);
 extern unsigned char Sci2Card_BuildPacket(Sci2Card *self, unsigned char *outBuf, int *outLen, int frameType,
                                           int subCmd, unsigned char *data, int dataLen);

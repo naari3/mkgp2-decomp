@@ -42,11 +42,10 @@ extern float *KartDriver_GetKartRootMtx(KartDriver *);
 extern void Vec3_Subtract(const Vec3f *, Vec3f *, Vec3f *);
 extern float PSVECSquareMag(Vec3f *);
 extern double atan2(double, double);
-extern void MemoryManager_Free(void *);
+#include "game/MemoryManager_Alloc.h"
 extern void MemoryManager_TimedFree(void *);
 extern void DebugPrintf(const char *, ...);
 extern void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
-extern void *AllocArray(int);
 }
 
 #include "game/types/size_t.h"

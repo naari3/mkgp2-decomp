@@ -90,13 +90,12 @@ struct ListPos {
 #include "game/types/VObj.h"
 
 extern "C" {
-void *Alloc(unsigned long size);
+#include "game/MemoryManager_Alloc.h"
 void Frame_PostDrawOverlay(void);
 void Frame_UpdatePerFrameState(void);
-void MemoryManager_TimedFree(void *p);
 extern void CourseObjectManager_Init();
 extern void DrawManager_GetOrCreate();
-void *AllocArray(int size);
+void *AllocArray(unsigned long size);
 extern void ItemObjectManager_Init();
 extern void KartDriver_Init(void *drv, int a, int kart, float (*mtx)[4], int slot, int b, int c);
 void MemoryManager_Free(void *p);
@@ -122,7 +121,7 @@ extern unsigned int g_kartStartSlot;
 extern void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int count);
 extern void HSD_StateInvalidate(int mask);
 extern unsigned char IsCardValid(void);
-extern int PcbSync_CountJoinedPcbsAdvancedKarts(void);
+#include "game/PCBCheck.h"
 float Saturate_Double(float x, float lo, float hi);
 extern unsigned char Sci2Card_GetReceiptTestFlag(void);
 extern unsigned char ServiceEnable_Get(void);
@@ -171,7 +170,7 @@ extern unsigned char PcbSync_AllKartsInValidSelectState(void);
 void SpriteHandle_DrawOnce(struct ResCtrl *c, int layer);
 extern void ResCtrl_Clear(struct ResCtrl *c);
 void TextRenderer_Draw(void *a, struct TextManager *b, int c);
-void *TextRenderer_GetInstance(void);
+#include "game/TextRenderer_Draw.h"
 void TexMgr_SetScale(struct TextManager *t, float sx, float sy);
 void TexMgr_SetPos(struct TextManager *t, float x, float y);
 extern void JObj_Hide();
@@ -209,7 +208,6 @@ void ItemObjectManager_Update(void);
 void *KartDriver_GetJointByIdx(void *drv, int idx);
 #include "game/MathLib.h"
 void PSMTXCopy(const void *src, void *dst);
-unsigned char *PcbSyncTable_Ptr(void);
 void RenderObj_ItemStateMachine_Timed(struct KartDriver *o, int a, float b, float c);
 void SceneRender_SetViewportRect(void *cam, float a, float b, float c, float d, float e, float f);
 #ifdef __MWERKS__
@@ -266,13 +264,11 @@ void G2DNodeDesc_ctor(void *d);
 void HSD_JObjClearFlagsAll(void *j, int flags);
 void HSD_JObjDispAll(void *j, int a, int b, int c);
 void HSD_JObjSetFlagsAll(void *j, int flags);
-void CoinSystem_Shutdown(void);
+#include "game/CoinSystem.h"
 extern VObj *g_itemBoxManager;
 void PSMTXTrans(void *m, float x, float y, float z);
 void clItemBoxManager_Update(void *mgr);
-void CoinSystem_TimedUpdate(void);
 void clItemBoxManager_Draw(VObj *m);
-void CoinRows_DrawTimed(void);
 #include "game/types/clCSModel.h"
 
 struct PairPos {
@@ -603,7 +599,6 @@ extern const char *g_attractKindNames[15] = {
 extern "C" {
 int CreditMgr_GetCreditCount(int);
 void CreditMgr_SetActiveSlot(int);
-void *AllocArray(int);
 void SetLocalPcbRole(int);
 void SetResourceLoadingFlag(int);
 void SetSyncTarget(int);
@@ -611,7 +606,6 @@ void *clCSPartsSales_Create(int);
 void *clCSPartsPlayDemo_Create(void *);
 extern bool g_noCreditAtTitle;
 extern unsigned char g_playConfirmed;
-int CoinSystem_Init(struct CoinSpawn *table, int mode);
 void clItemBoxManager_GetOrCreate(const void *tbl);
 extern unsigned int g_kartStartSlot;
 void *clCSPartsExplain_Create(void);

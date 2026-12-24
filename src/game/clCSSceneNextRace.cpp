@@ -194,8 +194,7 @@ void SpriteHandle_DrawSingleLayer(int); void HSD_StateInvalidate(int);
 void SpriteHandle_ResetAll();
 }
 extern "C" {
-unsigned char ServiceEnable_Get(void);
-unsigned char ServiceValue_Get(void);
+#include "game/BootDispatcher.h"
 #include "game/types/RoundResult.h"
 int CupRoundTable_GetCourse(void *p, int a, int b);
 int CupRoundTable_GetVariant(void *p, int a, int b);

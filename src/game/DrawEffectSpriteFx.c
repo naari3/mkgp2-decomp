@@ -483,7 +483,8 @@ static inline void ScreenToWorld(Vec *out, Vec screen)
     PSMTXMultVec(CObj_GetProjMatrix_Cached(g_courseScene3D), (Vec3 *)&v, (Vec3 *)&v);
     Vec3_Copy(out, &v);
 }
-extern void clItemBoxResponder_Rebind(void *responder);
+struct DebrisResponder;
+extern void clItemBoxResponder_Rebind(struct DebrisResponder *responder);
 /* ---- DebrisArrayDraw.c ---- */
 /* Narrow layout from target access and existing DrawForward ABI. */
 extern struct clDrawManager *g_drawManager;

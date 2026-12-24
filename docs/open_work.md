@@ -53,8 +53,9 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
 - **Marks we recommend keeping; naari3 has not decided yet**: the uncalled
   stand-in functions that only place strings
   (`include/game/types/StrippedHeaderFunction.h`, csSceneCoinMilage,
-  CardCreate_Page), LavaSplash, clMnYesNoWindow, clMiyazaki and
-  clCSSceneAccoladeTA. The evidence is in `docs/notes/open_work_history.md`
+  CardCreate_Page), LavaSplash and clCSSceneAccoladeTA (the stand-ins of
+  clMiyazaki and clMnYesNoWindow went 12-24: every string had a real
+  place, see docs/thread_tips.md). The evidence is in `docs/notes/open_work_history.md`
   ("Fakematch marks waiting for a decision"). If a natural form matches, the
   mark may go. naari3 answered only for `bitpack_init`
   (src/util/bitpack.c, 12-23 「bitpack_init外して良さそう」): it is unmarked,
@@ -123,13 +124,13 @@ SDK and library sources too (`tools/original_asm.json`); that is not work left.
 | Accesses by byte offset | 2 | one at a time |
 | Initialised data defined by the unit that uses it | 99.3 % (2199413 of 2214186 bytes) | `tools/own_data.py`; `.sdata2` pools: `python3 -I tools/own_pool.py --list` (24 units, each fails for the reason it prints; sorted in `docs/thread_tips.md`, "own_pool.py leftovers") |
 | Data-only units | 65 | they go away as their users own their data |
-| Zero data (.bss / .sbss) no source defines | 33 ranges (36 before 12-23 evening) | section "Zero data" below; owned on 12-23: MameDrink, ModelBank (g_itemModelSet, g_modelBank), DrawEffectPool (all 0x200 slots, g_normal3DWrapMgr), WeatherSystem, clGameMain (g_objCollChecker), FlashFx |
+| Zero data (.bss / .sbss) no source defines | 25 ranges (12-24 12:55Z; 33 on 12-23) | section "Zero data" below; owned on 12-23: MameDrink, ModelBank (g_itemModelSet, g_modelBank), DrawEffectPool (all 0x200 slots, g_normal3DWrapMgr), WeatherSystem, clGameMain (g_objCollChecker), FlashFx |
 | Functions with a name | 7602 of 7611 | done: the 9 left are compiler `@N@` thunks |
 | Data symbols with a name | 8475 of 9822 that need one (86.3 %, 12-24 03:00Z; counted this way since 12-24: named + unnamed ones a source uses by name; left out as unnamed in the original too: 13707 strings, 6513 float/.sdata2 constants, 2675 other literal or pool entries, switch jump tables and .sbss2 initialiser copies; extab never counted; over every symbol it was 25.6 %) | The 1355 left: about 943 (12-24 01:30Z count) pool constants and 332 strings read by name become literals when their unit owns its pool or gets `-rostr` + `tools/str2lit.py`, so they need no name. The objects that really need a name were 261 (12-24 01:30Z); 36 clMnPopup tables are named, 11 turned out compiler-made; the rest and why are in "Objects still to name" below. |
 | Source units named by address | 1 of 540 | |
 | String data declared as a named object | 295 defined, 157 extern uses, in 89 files (12-24 12:30Z) | `python3 -I tools/string_objects.py`; literals go back with `tools/str2lit.py`, unit by unit (add `-rostr` first if the unit lacks it). Below 0x801D0000 and in the card / PlayerData units (lane 2, 12-24) what is left is not a literal: most are named only at their definition (PlayerData 46, BootDispatcher 13, BananaTriple 6, TornadoFlight 5, Item_WaraiBukuro 4, clKPTrap 3, ...): no code reads them, so a literal would not be emitted; the rest sit between objects in an order a literal cannot take (KartItem's bazooka and mametchi joints around sJObjNoQuatAssert, Item_WaraiBukuro's two joints before the next unit's Vec objects, CardTaskManager_RenderOverlay's message tables with padded Japanese arrays and the printer log pools). RaceVoice's g_characterVoices is a short table, not a string. `tools/str2lit.py` read another unit's copy of a static name before 12-24 (BombItem_Active's sEffectJoint came out as item_warai_effect_joint). |
-| Function names declared by hand in more than one file | 825 names in 184 owners | `python3 -I tools/owner_header.py survey`, then `write` / `use` one unit at a time |
-| `extern` data declared by hand in more than one file | 423 names in 82 owners (3375 local lines) | `python3 -I tools/data_header.py survey`; `tools/dup_decls.py` (279 local copies of what an included header already says, in 54 units) |
+| Function names declared by hand in more than one file | 544 names in 157 owners (12-24 12:50Z; 825 in 184 before) | `python3 -I tools/owner_header.py survey`, then `write` / `use` one unit at a time. Lane 1 did clGame, SpriteHandle, TextRenderer_Draw, PCBCheck, BootDispatcher, MemoryManager_Alloc, CourseTables, Backup, CoinSystem (files left and why: "clGame.c declarations left outside clGame.h" below); lane 3 takes ItemAliasSprite, WeatherSystem, clMnYesNoWindow, DListUtil, PlayerDataCard, CoinMilage; most other owners are item units (lane 2) or SDK/sysdolphin whose users still pass `void *` |
+| `extern` data declared by hand in more than one file | 45 names in 12 owners (1259 local lines, 12-24 12:45Z) | `python3 -I tools/data_header.py survey`; `tools/dup_decls.py` (209 local copies of what an included header already says, in 55 units). clGame.c (28) is lane 1's. Left on 12-24 by lane 2 because the users disagree on the type: g_drawManager (TornadoEffect.c: clCSSceneAttract says `VObj *` and deletes it, DbgMenu `DbgModel *`), g_screenEffect (car.cpp: TaMode_FrameUpdate `Deletable *`), g_courseData (PathCursor.cpp: `Deletable *` / `void *`; PathCursor.h also clashes with clEnemyRunInterface's Vec3_Normalize), __OSCurrHeap (`volatile` in NamCam and the SDK). Lines that declare several names (`extern float a[], b[];`) are not seen by the tool; clFlowCourse's g_flowHint lines stay because it re-exports them from a namespace. sdata_806CF0D0.c (card command state) waits for its card unit. dup_decls in the card units: clFlowCard.cpp keeps 32 of its 33 copies because the headers that make them are included further down, after the first users; Sci2Card.cpp, Sci2Card_SendCmds.c (memset), PlayerData.cpp and Sci2Card_BuildRetryReceiptLine.c do not build or do not match without theirs (not looked into further). |
 | Marked fakematches | 140 comments in 76 files | see "Fakematch marks" below |
 | Units reordered after compiling | text 2 units / 209 functions (car, clCSSceneAttract; STLContainer needs none since it uses the real std::map, 12-23); data 3 units / 19 symbols (auto_ONKARTHIT_block, clEzMenu, clMnPopup) | `-sym on` plus headers replaced most text orders (`docs/matching_rules.md` 12-02 line) |
 | Units with a declared extab order | 3 (auto_ONKARTHIT_block, clCSSceneAttract, KartMovement) | not counted as fakematch; parked |
@@ -260,8 +261,9 @@ CardCreditFlow. Left there, with the reason:
   (0x806D1980, storage 0x806D19A0): 0x1C bytes between the pointer and
   its storage that no unit names.
 - g_itemModelSet / g_modelBank (0x806D19B0/19B4): two units in one 8-byte
-  slot. g_cardMenuStep (CardSetupFlowDraw, clMnCardT0), g_cardErrorCode /
-  Action (clCardErrCheck, deferred clMnCardErr): more than one user.
+  slot. (g_cardMenuStep is clMnCardT0's and g_cardErrorCode / Action
+  clMnCardErr's since 12-24: each is the first user after the .sbss
+  neighbour in text order.)
   (g_cc150RaceCount shares RoundResult's 8-byte slot, so RoundResult.cpp
   defines it since 12-22.)
 - NamCamFlow's delay and guard (0x806D1960): looks like a function-local
@@ -305,6 +307,20 @@ with that file's Camera (MgrVec has a user constructor) it adds a static
 initializer the original does not have. g_itemBoxManager is the
 teSingleton<clItemBoxManager> instance (left with the template);
 DisplayContext.c does not use g_displayContext.
+
+Lane 2, 12-24 midday: Backup.cpp defines its .bss (g_backupData,
+g_backupShadowCopy, g_operationClock, g_backupReadDesc, 0x80598A60..);
+Sci2Card_BuildRetryReceiptLine.c the card state on both sides of its own
+.sbss (0x806D1210..0x806D1258, matched at once in definition order, with
+g_cardRegisterWaitRw as a plain byte); clFlowItem.cpp g_flowCardFader;
+CoinSystem.c g_coinChallengeBonusPending at the end of its .sbss. Left:
+g_dvdLoadCallback (0x806D2238) lies between wobj.c and class.c, and no
+unit between them uses it; the unnamed .bss gaps 0x8067E288 and
+0x80699218 are read by nothing; Debug_BBA, __global_destructor_chain and
+errno belong to the runtime libraries. The race timers 0x806D1328..0x806D1358 (g_raceHud ..
+g_lapChangePending) sit between Rand.c's and clGameMain.cpp's .sbss, two
+units that are next to each other in text and each hold one 8-byte slot,
+so no unit in text order is left to define them.
 
 ## Card units: pool order and the PlayerData file (lane 2, 12-23)
 
@@ -412,10 +428,10 @@ used to force an order.
   arrays; DK, KP and RB are other types). clGame.c's g_courseCoinTables is
   `CoinSpawn *` and Sci2Card_ReceiptTables' g_printGlyphs `unsigned char *`
   since 12-23 evening.
-  FlowDispatcher.cpp still prints its debug messages as `text + 0x42c` off
-  sSpeedCurves (the .rodata base) and kFlowDebugText: as literals they would
-  have to come out in kFlowDebugText's order ("application\n" first, which no
-  function before the inline constructor uses), not tried yet.
+  FlowDispatcher.cpp's debug messages are string literals since 12-24;
+  "application\n" stays a named object (the constructor loads it by its own
+  address and it lies ahead of the literals; as a literal of the inline
+  constructor it comes out last, also with the constructor defined first).
 - **Owner header prototypes that differ from their definitions** (12-23,
   lane 2): `python3 -I tools/proto_mismatch.py` lists 130. Most are the
   Vec / Vec3 / Vec3f / float * family or int vs unsigned char (the second
@@ -776,6 +792,7 @@ in docs/notes/function_renames.md, 12-24 lines):
 | clRom / Archive_GetCurrent, clRom_Release | 5 | Lane 2 types the archive fields of clNormal3D, clCamera and LObjList as clRom * (push 12-24 11:37Z). |
 | PathManager_UpdateAll | (counted) | Callers now use PathManager * as PathManager.h; the definition keeps its UpdateManager view, so the tool still counts them. |
 | NamCamTexture / NamCamTexture_Restore (clTPLLoad.h void *) | 4 | Each caller passes its own wrapper of the 0x4C-byte texture state: TransitionRenderState<T> (opaque bytes with an inline constructor), NamCamFlow's NamCamByteHolder (deletes it as bytes, so no destructor call), G2DLoad's G2DGXState (out-of-line destructor) and a clCSSceneAttract local. NamCamTexture has a user destructor, so putting it in those places changes what each unit emits; take each wrapper with its unit's order work. |
+| Single prototypes tried 12-24 12:20Z (lane 3) | ~20 | Typing the parameter fails because the caller holds another view of the object, so each needs that view replaced first: MJObj_SetColorRGBA_Float (clNormal3D.cpp passes void *), Waypoint_FindBestAhead (PathManager's UpdateManager), RankSlot_AppendOrUpdate (KartItem), ShadowBillboard_Tick / CObj_* (car.cpp's and ShadowBillboard's LineCam), PlayerData_LoadFromCard (CardReadPlayer), Path_CountWaypointsAndSnapGround (clLineManager's void * table), Item_PropagateHitToDriversInRadius / ItemHitRegistry_RemoveEntry (ItemObject passed as HitItem), StrPcb_ForceRun_Neutral (CoinStrPcb), clMnPedalSprTask_Close (ResultFx's HandleF; CardSetupFlowDraw's three take hand-written __dynamic_cast results), SpecialFaceMesh_AddFace (clKPTrap's void * mesh), MObj_SetRenderModeFlags (LensFlare), FlashFadeOverlay_Draw, PreviewModel_Queue, SpriteAnim_Draw, KartController_GetRenderObj (clEnemyRunInterface's Read_U32 table). |
 | CarObject | 2 units | BiribiriLand and ReverseChallenge build the kart through BLPlayerCar / RCPlayerCar on the CarObject view: their targets read g_characterId before GetDisplayBufferIndex. |
 | clMiyazaki.cpp (PcbLink, DbgMenu Menu, RankSlot, Archive_GetCurrent) | ~6 | Debug console with per-function view namespaces. |
 | TaMode_FrameUpdate tadtor views left | 2 | In tadtor g_taShadowLight (HsdRefObj, for the inline unref) and g_screenEffect (Deletable, for the delete). g_taGhostFrame (int), g_taGhostFrameCount and g_taIdleSince* (unsigned long) and g_taGhostCursor (a global TaGhostFrame *) have one type on both compilers since 11:48Z. g_taPathManager, g_carObjects, g_taGhostCar, g_weatherSystem and g_raceCamera are typed since 11:00Z. |
@@ -784,7 +801,7 @@ in docs/notes/function_renames.md, 12-24 lines):
 ## clGame.c declarations left outside clGame.h (lane 1, 12-24 12:25Z)
 
 `owner_header.py use include/game/clGame.h FILE` was run on every file that
-declares a clGame.c name by hand; 38 files now take clGame.h, after
+declares a clGame.c name by hand; 41 files now take clGame.h, after
 ProcessSystemTick, GetStartPosition, RaceSlot_InitSlot,
 GetKartModelNameEntry and g_playerRenderObj were made to agree with
 clGame.c. The rest keep their own lines because the header and the file
@@ -794,7 +811,6 @@ disagree, and the caller's type is what produces its code:
 | --- | --- | --- |
 | `Input_IsItemButtonPressed`, `IsRaceStarted` | `unsigned char` (callers) / `int` (definition) | clCGameKP, KartItem |
 | `GetKartSlotKartVariant` | `KartDriver *` (all callers) / `int` reading `kartVariant`; the slot field and the name are wrong, not the callers | |
-| `GetDisplayBufferIndex` | `(void)`; clEnemyFace.h says `(KartDriver *)`, KartChoiceFinish `signed char` | clEnemyFace.h, clCSPartsContPlayerBT, KartChoiceFinish |
+| `GetDisplayBufferIndex` | `(void)`; clEnemyFace.h says `(KartDriver *)`, KartChoiceFinish `signed char` | clEnemyFace.h (clEnemyFace.cpp passes `e->kart`, which loads it), KartChoiceFinish |
 | signedness / volatile / array size of data | `g_kartStartSlot`, `g_raceCounter`, `g_syncCupId`, `g_gameMode`, `g_cupId`, `g_ccClass`, `g_playConfirmed`, `g_allCupsComplete`, `g_roundItemChoices` | clCSSceneAttract, clEzTop, clFlowCourse, car, clWater, clCSSceneAccolade, clFlowTitle_PollEntry, clFlowCup, clFlowRoulette |
 | TaMode (namespace tafu views) | a global declaration next to the `tafu::` one is ambiguous | TaModeInitPrivate.h, TaMode_FrameUpdate_private.h |
-| others | `SetCourseParams`/`SetReverseRoundFlag` (CoinChallenge), `SetCardVolumeFlagByte` (clFlowTitle) | |

@@ -1899,6 +1899,17 @@ void Sci2Card_PopulateRankRowByMode(int *key, unsigned char *ranks, unsigned cha
 /* ==== the unit's zero-initialized globals (.bss 0x805AC550, .sbss 0x806D122C) ==== */
 } /* extern "C" */
 extern "C" {
+/* The card state the card units share: this unit's .sbss runs from
+ * 0x806D1210 to 0x806D1258 in this order. */
+int g_cardPrintErrorCode;
+int g_cardUnpackStatus;
+int g_cardReceiptLine;
+unsigned char g_cardCmdResult;
+int g_cardCmdStep;
+unsigned char g_cardInReader;
+unsigned char g_cardSaveMode;
+unsigned char g_cardReceiptTestFlag;
+unsigned char g_cardEjected;
 unsigned char g_abortReceiptPending;
 unsigned char g_registerReceiptPending;
 unsigned char g_cardCmdBusy;
@@ -1912,6 +1923,9 @@ int g_receiptHighlightLine;
 int g_printFontPage;
 char g_itemGetReceiptText[64];
 Stopwatch g_cardFontTransferStartTick;
+unsigned char g_cardSaveCleaning;
+int g_cardSaveStep;
+unsigned char g_cardRegisterWaitRw;
 /* 0x805AC5F0: 16 bytes of .bss that nothing in the image reads or writes
  * (the next unit's .bss is only 8-aligned, so it is not padding). */
 #pragma force_active on

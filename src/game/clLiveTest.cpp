@@ -5,7 +5,7 @@
 #include "game/types/DisplayContext.h"
 extern "C" {
 extern DisplayContext *g_displayContext;
-void Frame_SetClearColor(int, int, int, int);
+#include "game/BootDispatcher.h"
 }
 struct clLiveTest : clJobRunner {
     clLiveTest() {

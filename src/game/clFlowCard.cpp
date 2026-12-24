@@ -432,7 +432,6 @@ struct KeyLabel {
     inline ResCtrl MakeResCtrl() const;
 };
 
-extern "C" int Glyph_GetLargeResource(unsigned short code);
 
 extern "C" const char lbl_806D9AE4[2];
 struct KeyTable {
