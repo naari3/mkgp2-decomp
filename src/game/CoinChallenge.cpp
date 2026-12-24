@@ -312,7 +312,7 @@ struct InputManager;
 struct InputManager *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(struct InputManager *, int);
 unsigned char IsRaceStarted();
-unsigned char NokoNokoChallenge_HandleBrakeInput(void *, int);
+unsigned char NokoNokoChallenge_HandleBrakeInput(struct clCGame *, int);
 #include "game/ChallengeGoalCamera.h"
 #include "game/LakituStart.h"
 void SpriteLayer_SetResource(void *, int);
