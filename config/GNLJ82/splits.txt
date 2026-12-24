@@ -989,9 +989,6 @@ game/RaceScene_RenderPass.cpp:
 	.sbss       start:0x806D1360 end:0x806D1388
 	.sdata2     start:0x806D47D8 end:0x806D4830
 
-game/autodata/sdata_806CF198.c:
-	.sdata      start:0x806CF198 end:0x806CF1B0
-
 game/BtMode_RenderFrame.cpp:
 	extab       start:0x80009A60 end:0x80009A68
 	extabindex  start:0x80022310 end:0x8002231C
@@ -1004,6 +1001,7 @@ game/TaMode_FrameUpdate.cpp:
 	.rodata     start:0x80321980 end:0x80322120
 	.data       start:0x8040EA58 end:0x8040F0E8
 	.bss        start:0x805D2B28 end:0x805D2B40
+	.sdata      start:0x806CF198 end:0x806CF1B0
 	.sdata2     start:0x806D4830 end:0x806D4868
 
 game/RaceContext.cpp:
@@ -4136,15 +4134,13 @@ game/BattleContinueScene.cpp:
 	.sbss       start:0x806D1AC0 end:0x806D1AC8
 	.sdata2     start:0x806DC038 end:0x806DC088
 
-game/autodata/sdata_806D09C8.c:
-	.sdata      start:0x806D09C8 end:0x806D09D0
-
 game/RoundResult.cpp:
 	extab       start:0x8001E958 end:0x8001E988
 	extabindex  start:0x8002B778 end:0x8002B7A8
 	.text       start:0x8024F40C end:0x8024F618
 	.rodata     start:0x803F0A40 end:0x803F0A70
 	.bss        start:0x80679E00 end:0x80679E28
+	.sdata      start:0x806D09C8 end:0x806D09D0
 	.sbss       start:0x806D1AC8 end:0x806D1AD0
 
 game/ItemBanner.cpp:

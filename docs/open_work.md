@@ -337,11 +337,12 @@ first. Who takes which: card and menu units lane 2, item units fable thread.
 | 5 | CardPrinterChecker_States .. CardPrinterChecker_Draw (6 units, 0x8008F074..0x8008FA2C) | StartCleaning reads States' state constants; three of the six have no data; the state constants are C++ pointers to members, so the file was probably C++ | lane 2, tried 12-24 with tools/join_units.py (States' `-str reuse,readonly` is `-rostr`): every function keeps its size, but .text grows by 0x40 (the static CardPrinterChecker_DrawTitle, 0x70, is still emitted) and extab by 0x20 (the extab keys of the joined units were not moved yet); not landed. 12-24 13:57Z: CardPrinterChecker_Draw.cpp is a file of its own: its .sdata2 repeats the int-to-float constant 0x43300000_80000000 that States' .sdata2 already holds, and one file pools it once. The other five (States, IsRunning_Thunk, IsSuccess, StartCleaning, InitStateVector) join as C with a `#pragma cplusplus on` block and main.dol stays the same (with `--cpp` the CardPrinterStatePtr copies change), but they are C stand-ins for C++ (PMF_CALL, `__dt__10PrintStateFv` and `__ct__10PrintStateFv` written as C functions, `__ptmf_null`), so the join would not be the original file either; not landed. The real merge is a C++ rewrite with a PrintState class and pointers to members |
 | 6 | CardSaveData_Parser + Items + CardData_InitDefaults (0x8008FA2C..0x80090FF0) | Items reads Parser's .rodata tables (g_cardSlotItems, g_ownedItemAliasRows) and has no data | landed 12-24 (lane 2): one file, CardSaveData_Parser.cpp. Items uses the header's tables (g_ownedItemAliasRows read as AliasRow rows), CardData_InitDefaults drops its BootDispatcher.h include (isJapanese is unsigned in this file) |
 | 7 | PlayerData_FromLegacyCard + PlayerDataCard + PlayerData_AllCupsCleared3rd + PlayerData | one .sdata2 run for all four (section "Card units") | blocked: AllCupsCleared3rd is GC/1.2.5n |
-| 8 | ItemHitRegistry.c + Item.c | g_itemHitKinds (.rodata) read by both | fable thread (items) |
-| 9 | Item units 0x800E8818..0x8010BEE0 (34) | tu_audit M1: 25 .rodata objects (sHeldOffset ...) | fable thread; probably header tables, not one file |
-| 10 | Item_PumpShot, Item_SuperStar, Item_Tick_EiyoDrink, HeartCompoundItem, Item_Tick_MameDrink, ResourceTable_GetFlagsByte | autodata sdata_806CF3C0 | fable thread |
+| 8 | ItemHitRegistry.c + Item.c | g_itemHitKinds (.rodata) read by both | done 12-24: ItemHitRegistry.c is the head of Item.c |
+| 9 | Item units 0x800E8818..0x8010BEE0 (34) | tu_audit M1: 25 .rodata objects (sHeldOffset ...) | not one file (fable thread, 12-24): each of the 34 repeats .sdata2 values of its neighbour, which one file would pool once; the tables come from a header |
+| 10 | BananaTriple, HeartCompoundItem, Item_KannsyakuDama, Item_SuperStar, Item_PumpShot, Item_Tick_EiyoDrink, Item_Tick_MameDrink, ResourceTable_GetFlagsByte | autodata sdata_806CF3C0 | done 12-24 without a merge: every object has one reader, each unit defines its own |
 | 11 | FlowCardCheck.cpp + FlowCardCheck_hooks.cpp (0x80232884..0x802379F8) | the four empty clFlowCCInterface hooks follow FlowCardCheck's text and have no data | lane 2 12-24 14:00Z: not one file. In the target the weak `__dt__17clFlowCCInterfaceFv` (0x802379A0) comes before the hooks; inside FlowCardCheck.cpp (built -inline deferred) the hooks land in its main .text and the weak dtor after them, wherever they are defined. clFlowItem.cpp, next in text order, is deferred too, so the hooks stay a unit of their own |
 | 12 | Sci2Card.cpp + Sci2Card_SendCmds, card_send_track_data, Sci2Card_GetResponsePayload, Sci2Card_ForceFail, card_eject, Sci2Card_Status (.c, 0x8007660C..0x80077B..) | six data-less C units after the Sci2Card class file, all on the Sci2Card record | lane 2 12-24 14:02Z: the C units also match with Sci2Card.cpp's `-inline noauto`, and joined into Sci2Card.cpp (one prototype each for Sci2Card_BuildPacket, AllocArray, memcpy, memset) they compile, but six functions change: the status tests compare the m_status bytes with character literals and get `cmpwi` in C++ where C gives `cmplwi` (Sci2Card_IsStatusOk02, IsStatusOkNonTerm, IsStatus1OneTwoThree), and card_eject, SendCmdSpace and SendCmdRetry test `BuildPacket(...) & 0xFF` through an `unsigned int` prototype that C++ cannot keep next to the definition's `unsigned char`. Not landed; the C units are C stand-ins for Sci2Card methods, so the real merge is a C++ rewrite |
+| 13 | AI_GetHitCooldown.c + PathRule.c + clEnemyParam.cpp (0x801DC888..0x801DE7B0) | their two table counts lie between clEnemyParam's ten in .sdata; no data of their own | done 12-24: one file, clEnemyParam.cpp |
 
 Done on 12-24 without a merge (the data's owner was clear): rodata_803BFF40 to UISeHelpers.c, sdata_806CF0D0
 to Sci2Card_BuildRetryReceiptLine.c, data_803FE8D8 to
@@ -693,8 +694,9 @@ sdata2_806DBFE0 is gone (12-24: ContinueScene.cpp owns it).
   counter class names KartAlertPanel.cpp no longer emits), and the unread entries of rodata_803EFEA0 (17)
   and rodata_803F0824 (1).
 - Read by units named after one function, whose original TU is not known
-  yet: sdata_806CF198 (TaMode_FrameUpdate). They move when those units are merged into their
-  file. (sdata_806CFEF0 went 12-24 with PathRule.c and AI_GetHitCooldown.c
+  yet: none left in .sdata since 12-24 (sdata_806CF198 is
+  TaMode_FrameUpdate.cpp's own, sdata_806D09C8 RoundResult.cpp's).
+  (sdata_806CFEF0 went 12-24 with PathRule.c and AI_GetHitCooldown.c
   joined into clEnemyParam.cpp; rodata_8032D9C8 went to Item.c, ItemObject_Tick.c and
   ItemObject_Teresa.c on 12-24: each unit owned a part of it. sdata_806CF0D0,
   the card command settings, is Sci2Card_BuildRetryReceiptLine.c's .sdata
@@ -730,8 +732,7 @@ sdata2_806DBFE0 is gone (12-24: ContinueScene.cpp owns it).
 - Others with one reader but outside its unit's range: rodata_802E9828
   (Terrain), rodata_803BFEF8 (clCardErrCheck, needs the RTTI string, above),
   rodata_803BFF40 (clMnCardT0/T00/T01), rodata_803F1C9C (MWRTTI bad_cast
-  strings, runtime library),
-  sdata_806D09C8 (KartChoiceFinish, PlayerData).
+  strings, runtime library).
 
 ## Objects still to name (lane 3, 12-24)
 

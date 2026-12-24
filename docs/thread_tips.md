@@ -6952,9 +6952,19 @@ the `extern` lines, same order as the addresses), each unit got a
 - `extern const float` declarations of such values (written to make loads
   hoist) were not needed here; the plain definitions gave the same code.
 - sdata_806CF2F8.c went the same way an hour later (DrawEffectSpriteFx,
-  DrawEffectCoinFx, DbgMenu). Left: sdata_806CF198 (two values of
-  TaMode_FrameUpdate beside two type records the unit does not emit yet),
-  sdata_806D09C8 (one object, two readers).
+  DrawEffectCoinFx, DbgMenu).
+- sdata_806CF198.c (TaMode_FrameUpdate.cpp) held two scalars and two RTTI
+  records. The unit compiled those records all along; the json sent them
+  away with `extern:` keys. With the scalars defined in the file, a
+  `.sdata` line in splits.txt and the keys turned to `global:`, the
+  compiler's own records take the place. An `extern:` key on an
+  `__RTTI__` name in tools/extab_user_renames.json is the sign.
+- sdata_806D09C8.c (g_pendingEnding, read by PlayerData.cpp and
+  KartChoiceFinish.cpp) belonged to neither reader. Its address lies
+  between BattleContinueScene.cpp's and ItemBanner.cpp's .sdata, and the
+  one unit between them in link order is RoundResult.cpp, which had no
+  .sdata: the definition is there. When readers disagree, the address
+  names the file. No shared .sdata file is left in autodata.
 - sdata_806CFEF0.c showed a join instead: twelve table counts, ten read by
   clEnemyParam.cpp and, between them, one each by PathRule.c and
   AI_GetHitCooldown.c. A file writes its .sdata in definition order, so

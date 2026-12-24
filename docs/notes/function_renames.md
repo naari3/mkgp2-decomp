@@ -1628,6 +1628,17 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## TaMode_FrameUpdate.cpp and RoundResult.cpp define their small data (12-24, fable thread)
+
+- src/game/autodata/sdata_806CF198.c is gone: g_taGhostItemUses and
+  g_taFinishTime are defined in src/game/TaMode_FrameUpdate.cpp, and the
+  two RTTI records (GameModeBase_RTTI_806CF1A0,
+  __RTTI__16clGameTimeAttack) are the ones the compiler writes for the
+  unit. No name changed.
+- src/game/autodata/sdata_806D09C8.c is gone: g_pendingEnding is an
+  `int` defined in src/game/RoundResult.cpp (it was `int[2]`, the second
+  word being padding).
+
 ## AI_GetHitCooldown.c and PathRule.c are the head of clEnemyParam.cpp (12-24, fable thread)
 
 - src/game/AI_GetHitCooldown.c and src/game/PathRule.c are gone; their
