@@ -125,8 +125,6 @@ extern void SetCourseParams(int course, int a, int b, int c);
 extern unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
 
 extern unsigned int g_ccClass;
-extern signed char g_flowHintFade;
-extern unsigned char g_flowHintVariant;
 
 extern PlayerData g_playerData;
 const CupSide g_cupArrowPositions[8] = {

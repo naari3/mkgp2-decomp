@@ -17,7 +17,7 @@ extern "C" {
 #include "game/FlowPanel.h"
 #include "game/clGame.h"
 extern InputState *g_pInputState;
-extern unsigned char g_continueAsBattleGuest;
+#include "game/clFlow.h"
 }
 
 static inline InputState *GetInput() {

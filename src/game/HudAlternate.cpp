@@ -4,8 +4,8 @@
 /* Deferred generation: definitions are in reverse target-address order. */
 #include "game/HudFlowPrivate.h"
 #include "game/types/clResultType02.h"
+#include "game/clFlow.h"
 extern "C" {
-extern unsigned char g_continueAsBattleGuest, g_continueAfterGpClear;
 clSceneInterface *clRsContinueBT_Create();
 }
 clResultType02::clResultType02() {

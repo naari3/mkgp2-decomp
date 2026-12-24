@@ -61,7 +61,6 @@ extern "C" {
 #include "game/clGame.h"
 extern InputState* g_pInputState;
 extern PlayerData g_playerData;
-extern signed char g_flowHintFade, g_flowHintVariant;
 unsigned char PreloadResource(int);
 void PSMTXScale(float*, float, float, float);
 void PSMTXTrans(float*, float, float, float);

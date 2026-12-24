@@ -141,8 +141,6 @@ struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 unsigned char IsItemSelectAllowed(void);
 void SetCourseParams(int cup, int longRound, int variant, int reverse);
-extern signed char g_flowHintFade;
-extern signed char g_flowHintVariant;
 }
 
 static inline void SetPos(Sprite *spr, float x, float y) {

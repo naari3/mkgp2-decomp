@@ -204,7 +204,6 @@ void MemoryManager_TimedFree(void *p);
 
 #include "game/clRom.h"
 extern "C" {
-extern signed char g_flowHintFade, g_flowHintVariant;
 struct KartModelFiles *GetKartModelNameEntry(int, int);
 void PSMTXScale(CharaMatrix*, float, float, float);
 void PSMTXRotRad(CharaMatrix*, int, float);

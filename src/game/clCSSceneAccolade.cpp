@@ -80,8 +80,7 @@ unsigned char has_title_changed(void);
  * straight into its callee-saved register. */
 extern long g_ccClass;
 extern int g_roundIndex;
-extern unsigned char g_continueChosen;
-extern unsigned char g_continueAfterGpClear;
+#include "game/clFlow.h"
 extern PlayerData g_playerData;
 
 }

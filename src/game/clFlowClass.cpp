@@ -15,7 +15,6 @@
 extern "C" {
 extern int g_gameMode, g_currentSceneState, g_ccClass;
 extern InputState *g_pInputState;
-extern signed char g_flowHintFade,g_flowHintVariant;
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
@@ -378,7 +377,6 @@ void clFlowClass::Draw() {
 #include "game/FlowScene.h"
 extern "C" {
 extern int g_ccClass, g_gameMode;
-extern signed char g_flowHintFade;
 void SpriteHandle_Destroy(int);
 int clFlowClass::TickConfirm() {
     AnimIds selected = {{13, 3, 8}};

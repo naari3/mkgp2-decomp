@@ -272,7 +272,6 @@ struct CardBuy {
 
 extern "C" {
 extern const char lbl_806D9AB4[4];
-extern signed char g_flowHintFade;
 int CreditMgr_GetCoinCount(int a, int b);
 void CreditMgr_SetActiveSlot(int slot);
 void CreditMgr_TryConfirmPlay(int slot);
