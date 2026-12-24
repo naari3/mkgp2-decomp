@@ -11919,8 +11919,8 @@
     "@184": "@eti_8001F8EC"
   },
   "src/game/ItemStateGuard.cpp": {
-    "@10": "@etb_8000718C",
-    "@11": "@eti_8002057C"
+    "@15": "@etb_8000718C",
+    "@16": "@eti_8002057C"
   },
   "src/game/ItemUseStats.c": {
     "@13": "@etb_80006698",

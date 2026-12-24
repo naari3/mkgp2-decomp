@@ -106,7 +106,7 @@ struct ItemStateBlock {
 };
 
 extern void *g_rankLog;
-extern unsigned char ItemStateGuard_IsActive(void *);
+extern unsigned char ItemStateGuard_IsActive(C7ItemOwners *guard);
 extern unsigned char KartMovement_CanReceiveItem(KartDriver *, int);
 struct ItemSecondaryLane;
 extern unsigned char RenderObj_UseItem(KartDriver *, unsigned char, unsigned char);
@@ -245,8 +245,7 @@ extern void ItemEffect_BossGrab(C7ItemOwners *guard, float *mtx, void *arg, int 
 extern void ItemEffect_TornadoLift(C7ItemOwners *guard, float *mtx);
 extern int ItemObject_GetWorkByte(void *itemObj, int idx);
 #include "game/ItemSelect.h"
-extern unsigned char ItemStateGuard_IsActive(void *guard);
-extern unsigned char ItemStateGuard_PruneIfDeadAndReport(void *guard);
+extern unsigned char ItemStateGuard_PruneIfDeadAndReport(C7ItemOwners *guard);
 extern void ItemStateSlotC_TryArm(void *, void *, void *, void *);
 extern void KartAudioChannel_PlayColorMatchSE(void *snd, int a, int b, float spd);
 extern void KartAudioChannel_PlayJumpSE(KartAudioChannel *snd, int mode);

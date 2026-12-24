@@ -1,19 +1,17 @@
-/* ItemStateGuard, 0x80052F20..0x80052FB0: holds the item object a kart is
- * using and drops it once it reports itself dead. */
-#include "game/types/ItemStateGuard.h"
+/* 0x80052F20..0x80052FB0: the item state's hold on the running damage
+ * action (C7ItemOwners::active), dropped once its Tick reports it over. */
+#include "game/types/CarObject.h"
+#include "game/types/clCarObject.h"
+#include "game/types/KartDriver.h"
+#include "game/types/C7ItemOwners.h"
+#include "game/types/clDamageAction.h"
 
-class GuardedItem {
-public:
-    virtual void Destroy();
-    virtual unsigned char IsAlive();
-};
-
-extern "C" int ItemStateGuard_PruneIfDeadAndReport(ItemStateGuard *guard) {
+extern "C" int ItemStateGuard_PruneIfDeadAndReport(C7ItemOwners *guard) {
     if (guard->active == 0) {
         return 0;
     }
-    if (!guard->active->IsAlive()) {
-        guard->active->Destroy();
+    if (!guard->active->Tick()) {
+        guard->active->Init();
         guard->active = 0;
         return 0;
     }
@@ -22,7 +20,7 @@ extern "C" int ItemStateGuard_PruneIfDeadAndReport(ItemStateGuard *guard) {
 
 /* No exception table entry in the binary for this one. */
 #pragma push
-extern "C" unsigned char ItemStateGuard_IsActive(ItemStateGuard *guard) {
+extern "C" unsigned char ItemStateGuard_IsActive(C7ItemOwners *guard) {
     return guard->active != 0;
 }
 #pragma pop
