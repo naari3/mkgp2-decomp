@@ -90,13 +90,12 @@ struct ListPos {
 #include "game/types/VObj.h"
 
 extern "C" {
-void *Alloc(unsigned long size);
+#include "game/MemoryManager_Alloc.h"
 void Frame_PostDrawOverlay(void);
 void Frame_UpdatePerFrameState(void);
-void MemoryManager_TimedFree(void *p);
 extern void CourseObjectManager_Init();
 extern void DrawManager_GetOrCreate();
-void *AllocArray(int size);
+void *AllocArray(unsigned long size);
 extern void ItemObjectManager_Init();
 extern void KartDriver_Init(void *drv, int a, int kart, float (*mtx)[4], int slot, int b, int c);
 void MemoryManager_Free(void *p);
@@ -602,7 +601,6 @@ extern const char *g_attractKindNames[15] = {
 extern "C" {
 int CreditMgr_GetCreditCount(int);
 void CreditMgr_SetActiveSlot(int);
-void *AllocArray(int);
 void SetLocalPcbRole(int);
 void SetResourceLoadingFlag(int);
 void SetSyncTarget(int);

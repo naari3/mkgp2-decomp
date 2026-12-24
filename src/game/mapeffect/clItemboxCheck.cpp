@@ -8,8 +8,7 @@
 extern "C" {
 extern float PSVECSquareMag(const Vec *);
 extern void DebugPrintf(const char *, ...);
-extern void *AllocArray(int);
-void MemoryManager_Free(void *);
+#include "game/MemoryManager_Alloc.h"
 }
 
 inline clItemboxCheck::~clItemboxCheck() {

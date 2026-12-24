@@ -60,7 +60,7 @@ void SetSyncTarget(int);
 int GetCoinMilage(PlayerData *playerData);
 int rand(void);
 u8 IsCardValid(void);
-void *AllocArray(int);
+#include "game/MemoryManager_Alloc.h"
 void MemoryManager_Free(void *p);
 
 extern PlayerData g_playerData;

@@ -87,7 +87,7 @@ void NamCam_End();
 int NamCam_GetImageHandle(void **, int);
 int NamCam_LoadImage(void *, void *, void *);
 int NamCam_TickShutdownCountdown();
-void *AllocArray(unsigned int);
+#include "game/MemoryManager_Alloc.h"
 int OSDisableInterrupts();
 void OSRestoreInterrupts(int);
 int vsprintf(char *, const char *, va_list);
