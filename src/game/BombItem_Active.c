@@ -13,7 +13,6 @@
 
 static const Vec sHeldOffset = { 0.0f, -1.0f, -2.5f };
 static const Vec sHeldRotation = { -0.5235987f, 2.8797927f, 0.0f };
-static const char sEffectJoint[] = "item_effect_joint";
 #include "game/DrawEffectItemFx.h"
 struct SpriteSlot;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
@@ -388,7 +387,7 @@ void BombItem_Update(ItemObject *item)
     position = item->position;
     SpriteSlot_SetTransform(&item->sprite, &position, &rotation, item->scale);
     SpriteSlot_TickAnim(&item->sprite);
-    joint = JointByName_GetWorldPosition(&item->sprite, (char *)sEffectJoint);
+    joint = JointByName_GetWorldPosition(&item->sprite, (char *)"item_effect_joint");
     effectPosition = joint;
     VfxEffect_UpdateTwoChildSpinAndSound_Helper(work->fx, &effectPosition, item->scale, item->sprite.alpha);
     if (work->timers[0]) work->timers[0]--;

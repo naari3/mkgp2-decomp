@@ -1930,8 +1930,8 @@
     "extabindex_BombItem_Update": "@eti_80023F9C",
     "@128": "@etb_8000B6FC",
     "@129": "@eti_80023F90",
-    "@188": "@etb_8000B704",
-    "@189": "@eti_80023F9C"
+    "@189": "@etb_8000B704",
+    "@190": "@eti_80023F9C"
   },
   "src/game/VSModeIntro.cpp": {
     "__nw__FUl": "Alloc",
