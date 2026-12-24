@@ -157,14 +157,10 @@ CoinTable *NokoNokoChallenge_GetCoinDivisor(void);
 float Vec3_Dot(Vec *a, Vec *b);
 void Vec3_Subtract(Vec *a, Vec *b, Vec *out);
 void Vec3_Normalize(Vec *src, Vec *dst);
-#ifdef __MWERKS__
-void VfxSlotMgr_Update(Vec a, Vec b);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void VfxSlotMgr_Update(Vec *, Vec *);
 static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&a, &b); }
 #define VfxSlotMgr_Update VfxSlotMgr_Update_ByValue
-#endif
 void *memset(void *p, int c, unsigned long n);
 
 #include "game/clGame.h"

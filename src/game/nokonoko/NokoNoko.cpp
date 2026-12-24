@@ -313,14 +313,10 @@ extern float PSVECSquareMag(const Vec *v);
 extern double atan2(double y, double x);
 
 extern double atan2(double, double);
-#ifdef __MWERKS__
-extern void DrawEffect_SpawnWithDescriptor(int kind, Vec pos);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void DrawEffect_SpawnWithDescriptor(int, Vec *);
 static inline void DrawEffect_SpawnWithDescriptor_ByValue(int kind, Vec pos) { DrawEffect_SpawnWithDescriptor(kind, &pos); }
 #define DrawEffect_SpawnWithDescriptor DrawEffect_SpawnWithDescriptor_ByValue
-#endif
 
 /* ASSUMED: a function the linker dropped. the constructor's 3 follows
  * the 10 that NokoNoko::TryHit lifts the hit effect by, so code with that 10

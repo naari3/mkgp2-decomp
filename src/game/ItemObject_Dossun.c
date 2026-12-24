@@ -157,14 +157,10 @@ extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, struct V
 extern void Item_HomingScanAndSteer(ItemObject *self, void *yaw, int flag);
 #include "game/SoundMgr_SE.h"
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
-#ifdef __MWERKS__
-extern void Item_BounceOffWall(float k1, float k2, ItemObject *self, Vec n, int se, int flag);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
 static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
-#endif
 #include "game/ItemHitRegistry.h"
 #ifdef __MWERKS__
 #include "game/DrawEffectCallbacks.h"

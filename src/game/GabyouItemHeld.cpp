@@ -184,14 +184,10 @@ void GabyouItem_OnHitFlush_2Eto31(ItemObject *item, ItemWorkCommon *context)
  * The 1.0f scale literal (1.0f) fixes the counter store schedule.
  * Native text is 816 bytes; automatic extab/extabindex are exact. */
 extern "C" {
-#ifdef __MWERKS__
-signed char ItemObject_GetGroundTypeAt(Vec, float *, int);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern signed char ItemObject_GetGroundTypeAt(Vec *, float *, int);
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec position, float *height, int hit) { return ItemObject_GetGroundTypeAt(&position, height, hit); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
-#endif
 #include "game/KartItem.h"
 
 static inline void InitializeImpactScale(ItemObject *item, ItemWorkCommon *context, float scale)

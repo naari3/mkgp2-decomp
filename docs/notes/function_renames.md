@@ -1628,6 +1628,17 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## By-value helpers shared by both compilers (12-24 21:15Z, fable thread)
+
+No renames. In 31 units the `#ifdef __MWERKS__` / `#else` pairs around a
+by-value callee were reduced to the `#else` branch (pointer prototype,
+`Xxx_ByValue` inline, `#define`), which is what the port already
+compiled; nothing changes for the host build. The list of units is in
+docs/thread_tips.md under the same date. DrawEffectKartFx.c,
+GabyouItem.cpp and others with port patches are among them: the removed
+lines are the `#ifdef __MWERKS__`, the direct prototype, `#else` and
+`#endif` around each block.
+
 ## Statement macros became inline functions (12-24 21:05Z, fable thread)
 
 No function or data renames. DrawEffectKartFx.c and voice/RaceVoice.cpp

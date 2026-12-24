@@ -18,14 +18,10 @@ struct SpriteSlot;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
 #include "game/DrawEffectSpawn.h"
-#ifdef __MWERKS__
-extern void Item_RenderHandheldByCharacter(ItemObject *self, Vec ofs, Vec rot, int c, float scale);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_RenderHandheldByCharacter(ItemObject *, Vec *, Vec *, int, float);
 static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *self, Vec ofs, Vec rot, int c, float scale) { Item_RenderHandheldByCharacter(self, &ofs, &rot, c, scale); }
 #define Item_RenderHandheldByCharacter Item_RenderHandheldByCharacter_ByValue
-#endif
 struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *driver);
 struct Vec;
@@ -36,23 +32,15 @@ extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int ItemCollision_Check(ItemObject *self);
 #include "game/ItemAlias.h"
 extern void ItemHit_Dispatch(ItemObject *self, int a, struct Vec *pos, int b);
-#ifdef __MWERKS__
-extern void Item_ComputeYawRelativeApproach(struct Vec *vel, struct KartDriver *target, Vec pos, Vec v);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_ComputeYawRelativeApproach(struct Vec *, struct KartDriver *, Vec *, Vec *);
 static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
-#endif
 extern int Item_CheckWallCollision(ItemObject *self, Vec *n, int flag);
-#ifdef __MWERKS__
-extern void Item_BounceOffWall(float x, float y, ItemObject *self, Vec n, int a, int b);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_BounceOffWall(float, float, ItemObject *, Vec *, int, int);
 static inline void Item_BounceOffWall_ByValue(float x, float y, ItemObject *self, Vec n, int a, int b) { Item_BounceOffWall(x, y, self, &n, a, b); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
-#endif
 extern int Item_AdvanceFallingDrop(ItemObject *self, float f, int *landed, int *hit);
 #ifdef __MWERKS__
 #include "game/DrawEffectCallbacks.h"

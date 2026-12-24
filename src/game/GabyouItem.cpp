@@ -65,27 +65,19 @@ int ItemCollision_Check(ItemObject *);
 void ItemHit_Dispatch(ItemObject *,int,int,int);
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
-#ifdef __MWERKS__
-void Item_ComputeYawRelativeApproach(Vec *,struct KartDriver *,Vec,Vec);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Item_ComputeYawRelativeApproach(Vec *, struct KartDriver *, Vec *, Vec *);
 static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *out, struct KartDriver *kart, Vec position, Vec direction) { Item_ComputeYawRelativeApproach(out, kart, &position, &direction); }
 #define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
-#endif
 struct Vec;
 int Item_CheckWallCollision(ItemObject *,Vec *,struct Vec *);
 int Item_AdvanceProjectileSimple(float, float, ItemObject *, float *);
 double sin(double);
 int Item_AdvanceFallingDrop(ItemObject *, float, int *, float *);
-#ifdef __MWERKS__
-void DrawEffect_ItemHitOriented_Spawn(Vec,Vec,int);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void DrawEffect_ItemHitOriented_Spawn(Vec *, Vec *, int);
 static inline void DrawEffect_ItemHitOriented_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitOriented_Spawn(&pos, &vel, kind); }
 #define DrawEffect_ItemHitOriented_Spawn DrawEffect_ItemHitOriented_Spawn_ByValue
-#endif
 #ifdef __MWERKS__
 float Item_ProbeForwardGroundPitch(Vec,float,float,float);
 #else

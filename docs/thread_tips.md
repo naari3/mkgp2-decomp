@@ -6984,6 +6984,35 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## By-value helpers no longer differ per compiler (12-24 21:15Z, fable thread)
+
+- Many item and effect units declared a by-value callee twice: under
+  `#ifdef __MWERKS__` a direct prototype with `Vec` parameters, and in
+  the `#else` branch (the PC port's) the real pointer prototype plus a
+  `Xxx_ByValue` inline and a `#define`. The inline alone gives the same
+  object under MWCC in 47 of 128 such blocks, so those blocks now keep
+  only the inline, for both compilers. In DrawEffectSpriteFx.c the same
+  for 8 of 11 block-scope prototype macros.
+- 67 blocks differ (two by-value arguments in one call take their slots
+  in the other order through an inline, e.g. SpriteSlot_SetTransform's
+  pos and rot) and 14 do not compile without the direct prototype; both
+  kinds keep the `#ifdef`.
+- Units and block counts: BananaTriple.c (3), BiribiriLand.cpp (1), BombItem.c (2),
+  BombItem_Active.c (3), BoomerangItem.c (1), CoinChallenge.cpp (1),
+  DrawEffectPool.cpp (1), GabyouItem.cpp (2), GabyouItemHeld.cpp (1),
+  GabyouItemUpdate.cpp (3), GabyouTriple.c (1), HandOverItem.c (1),
+  ItemObject_Dossun.c (1), ItemObject_Enraku.c (1),
+  ItemObject_GreenShell.c (3), ItemObject_KuppaShell.c (2),
+  ItemObject_OnchiSpeaker.c (1), Item_FireBall.c (1),
+  Item_SealMissile.c (5), KartItem.cpp (1), RaceScene_RenderPass.cpp
+  (1), ReverseChallenge.cpp (1), TaruItem.c (2), ThinkBoxCreate.cpp
+  (1), clCGameDK.cpp (1), clCGameDN.cpp (1), clCGameMR.cpp (1),
+  clGameBattle.cpp (1), nokonoko/NokoNoko.cpp (1),
+  objview/Item_MameBlock.c (2).
+- After such a batch run tools/fix_at_keys.py twice: clCGameDK.cpp was
+  left with five extab keys on .sdata2 objects after the first pass
+  (extab_renumber reported RISKY) and was repaired by the second.
+
 ## One zero constant copied at many sites is one inline's local (12-24 21:10Z, fable thread)
 
 - KartAudioChannel.c had `const Vec3 kKartAudioZeroPos`, copied into a

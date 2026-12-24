@@ -24,14 +24,10 @@ extern float BuildOrientationFromYaw(float);
 extern void GetSpawnPosition(Vec *, float, float, float);
 extern void Mtx44_GetTranslation_ColMajor(Vec *, float (*)[4]);
 extern void Mtx44_GetTranslation_RowMajor(Vec *, void *);
-#ifdef __MWERKS__
-extern void Mtx44_TransformVec3(Vec *, float (*)[4], Vec);
-#else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 extern void Mtx44_TransformVec3(Vec *, float (*a1)[4], Vec *);
 static inline void Mtx44_TransformVec3_ByValue(Vec *a0, float (*a1)[4], Vec a2) { Mtx44_TransformVec3(a0, a1, &a2); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
-#endif
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/SoundMgr_SE.h"
 struct SpriteSlot;
