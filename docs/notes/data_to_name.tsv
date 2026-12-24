@@ -1,0 +1,215 @@
+# name	section	size	reads	writes	files  (lane 3, 12-24: objects that still need a name; reads/writes counted by tools from the sources, approximate)
+lbl_802E905C	.rodata	0x30	0	0	src/game/BootDispatcher.cpp
+lbl_802E908C	.rodata	0x3f0	0	0	src/game/BootDispatcher.cpp
+lbl_802E94FC	.rodata	0x10	0	0	src/game/BootDispatcher.cpp
+CObj_GlobalProjPushFrame_rodata_802E96B8	.rodata	0xc	2	0	src/game/Scene3D.c
+Terrain_WallEdgeTest_rodata_802E9828	.rodata	0x10	1	0	src/game/Terrain.c src/game/autodata/rodata_802E9828.c
+CourseEnvironment_rodata_802EB440	.rodata	0x90	3	0	src/game/CourseEnvironment_tables.inc
+CarObject_HandleItemEffect_rodata_802ED94C	.rodata	0x98	1	0	src/game/car.cpp
+KartItem_PerFrameStep_rodata_802ED9F4	.rodata	0xc	1	0	src/game/car.cpp
+CardSaveData_Parser_rodata_80315378	.rodata	0x3fc	1	0	include/game/CardChecksumPoolPrivate.h
+CardSaveData_Parser_rodata_8031587C	.rodata	0xb0	1	0	include/game/CardChecksumPoolPrivate.h
+CardSaveData_Parser_rodata_8031592C	.rodata	0x18	1	0	include/game/CardChecksumPoolPrivate.h
+RankLog_rodata_8032697C	.rodata	0x30	0	0	src/game/RankLog_titles.inc
+DbgMenu_rodata_8032D270	.rodata	0x20	0	0	src/game/autodata/rodata_8032D098.c
+GabyouItem_BuildOrUpdateAttachTransform_rodata_8032D9C8	.rodata	0x3fc	1	0	src/game/Item.c src/game/autodata/rodata_8032D9C8.c
+ItemObject_Tick_DispatchcTo15_rodata_8032E5EC	.rodata	0x2c	3	0	src/game/ItemObject_Tick.c src/game/autodata/rodata_8032D9C8.c
+clCGameKP_rodata_80356B2C	.rodata	0x1c	0	0	src/game/clCGameKP.cpp
+clCSResultChallenge_rodata_80362778	.rodata	0xc	0	0	src/game/clCSResultChallenge.cpp
+lbl_80363C54	.rodata	0xc	0	0	src/game/clCSSceneAccolade.cpp
+lbl_80363C78	.rodata	0xc	0	0	src/game/clCSSceneAccolade.cpp
+clCSSceneAttract_rodata_80364C50	.rodata	0x78	8	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_80364CC8	.rodata	0x78	8	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_80364D40	.rodata	0xc8	4	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_80364E08	.rodata	0xc8	4	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_80364ED0	.rodata	0xc8	4	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_80364F98	.rodata	0xc8	4	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_80365060	.rodata	0xc8	4	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_80365128	.rodata	0xc8	2	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_803651F0	.rodata	0xc8	1	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_803652B8	.rodata	0xc8	4	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_80365380	.rodata	0xc8	4	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_80365448	.rodata	0xc8	4	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_80365510	.rodata	0xc8	4	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_803655D8	.rodata	0xc8	4	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_803656A0	.rodata	0xc8	4	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_80365768	.rodata	0xc8	4	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_80365830	.rodata	0xc8	4	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_803658F8	.rodata	0xc8	1	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_803659C0	.rodata	0xf0	2	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_80365AB0	.rodata	0xf0	2	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_80365BA0	.rodata	0xf0	2	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_80365C90	.rodata	0xf0	2	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_80365D80	.rodata	0xa0	1	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_80365E20	.rodata	0xc8	1	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_80365EE8	.rodata	0x78	1	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_80365F60	.rodata	0x78	1	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_80365FD8	.rodata	0x1e0	2	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_803661B8	.rodata	0x1e0	2	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_80366398	.rodata	0x1e0	2	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_80366578	.rodata	0xc8	3	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_80366640	.rodata	0xa0	3	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_803666E0	.rodata	0xc8	3	0	src/game/clCSSceneAttract_rodata.inc
+clCSSceneAttract_rodata_803667A8	.rodata	0xa0	3	0	src/game/clCSSceneAttract_rodata.inc
+lbl_80367378	.rodata	0xc0	0	0	src/game/clCSSceneAttract_rodata.inc
+sdata_806CF750_rodata_80367808	.rodata	0x28	0	0	src/game/clCSSceneAttract_rodata.inc
+sdata_806CF750_rodata_80367830	.rodata	0x1c	0	0	src/game/clCSSceneAttract_rodata.inc
+data_8048FE08_rodata_80368990	.rodata	0x10	0	0	include/game/resultscene_shared.h
+Scene_80164614_rodata_80369798	.rodata	0x3fc	0	0	include/game/Scene_80164614Private.h src/game/clCSScenePlayDemo.cpp
+EffectFA_Ctor_rodata_8036D960	.rodata	0x3fc	0	0	include/game/EffectFA_private.h src/game/mapeffect/MapEffectFA.cpp
+sUnusedDefs_803733D8	.rodata	0x38	0	0	src/game/mapobject/mapobject.cpp
+DListUtil_rodata_80376F60	.rodata	0x3c	3	0	include/game/DListBoundsPrivate.h src/game/miyazakishare/DListUtil.c
+AdjustColorMObj_InitClass_rodata_80376FD8	.rodata	0x58	1	0	src/game/miyazakishare/DListUtil.c
+ClSound_SetPosXYZ_rodata_8037CEC4	.rodata	0x60	1	0	src/game/clsound/ClSound.c
+DebugOverlay_KartPhysics_rodata_8037DD78	.rodata	0x50	0	0	src/game/kartmove/DebugOverlay_KartPhysics.cpp
+clFlowCard_rodata_80399870	.rodata	0x124	0	0	src/game/clFlowCard.cpp
+lbl_8039C600	.rodata	0x58	0	1	src/game/autodata/rodata_8039C600.c
+PlayerData_GrantItem_rodata_8039C718	.rodata	0x3fc	4	0	include/game/PlayerData_GrantItemPrivate.h src/game/PlayerData.cpp src/game/PlayerDataCard.cpp
+PlayerData_GrantItem_rodata_8039CC1C	.rodata	0xb0	1	0	src/game/PlayerData.cpp
+PlayerData_GrantItem_rodata_8039CCCC	.rodata	0x18	1	0	src/game/PlayerData.cpp
+lbl_8039E9A0	.rodata	0xc	0	0	src/game/clFlowKart_Init.c
+AI_CalcLapSpeedBonus_rodata_8039FD90	.rodata	0x438	0	0	include/game/AI_CalcLapSpeedBonus_pool.h
+clMnSelYes_DrawCredits_rodata_803C25A8	.rodata	0xa8	1	0	src/game/clMnYesNoWindow.cpp
+clCrsDisp_rodata_803C4BF8	.rodata	0x18	2	0	include/game/types/clCrsDisp.h src/game/clCrsDisp.cpp
+clCSPartsContPlayerBT_Update_rodata_803C53C0	.rodata	0x10	1	0	src/game/clCSPartsContPlayerBT.cpp
+lbl_803C57FC	.rodata	0x264	0	0	src/game/clCSSceneAccoladeTA_rodata.inc
+clCSSceneAccoladeTA_rodata_803C5A60	.rodata	0x78	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
+clCSSceneAccoladeTA_rodata_803C5AD8	.rodata	0x78	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
+clCSSceneAccoladeTA_rodata_803C5B50	.rodata	0x78	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
+clCSSceneAccoladeTA_rodata_803C5BC8	.rodata	0x78	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
+clCSSceneAccoladeTA_rodata_803C5C40	.rodata	0x78	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
+clCSSceneAccoladeTA_rodata_803C5CB8	.rodata	0x78	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
+clCSSceneAccoladeTA_rodata_803C5D30	.rodata	0x78	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
+clCSSceneAccoladeTA_rodata_803C5DA8	.rodata	0xe8	1	0	src/game/autodata/sdata2_806DB018.c src/game/clCSSceneAccoladeTA_rodata.inc
+clCSSceneAccoladeTA_rodata_803C5E90	.rodata	0xc	1	0	src/game/clCSSceneAccoladeTA_rodata.inc
+clCSSceneAccoladeTA_rodata_803C5E9C	.rodata	0x10	3	0	src/game/clCSSceneAccoladeTA_rodata.inc
+clCSSceneAccoladeTA_rodata_803C5EAC	.rodata	0x10	1	0	src/game/clCSSceneAccoladeTA_rodata.inc
+clCSSceneAccoladeTA_rodata_803C5EBC	.rodata	0x10	1	0	src/game/clCSSceneAccoladeTA_rodata.inc
+clCSSceneAccoladeTA_rodata_803C5ECC	.rodata	0xc	3	0	src/game/clCSSceneAccoladeTA_rodata.inc
+clCSSceneAccoladeTA_rodata_803C5ED8	.rodata	0xc	1	0	src/game/clCSSceneAccoladeTA_rodata.inc
+clCSSceneAccoladeTA_rodata_803C5EE4	.rodata	0xc	1	0	src/game/clCSSceneAccoladeTA_rodata.inc
+clCSSceneAccoladeTA_rodata_803C5EF0	.rodata	0xc	2	0	src/game/clCSSceneAccoladeTA_rodata.inc
+clCSSceneAccoladeTA_rodata_803C5EFC	.rodata	0x10	2	0	src/game/clCSSceneAccoladeTA_rodata.inc
+clCSSceneAccoladeTA_rodata_803C5F0C	.rodata	0x10	2	0	src/game/clCSSceneAccoladeTA_rodata.inc
+clCSSceneAccoladeTA_rodata_803C5F1C	.rodata	0xc	1	0	src/game/clCSSceneAccoladeTA_rodata.inc
+clCSSceneAccoladeTA_rodata_803C5F28	.rodata	0xc	1	0	src/game/clCSSceneAccoladeTA_rodata.inc
+clCSSceneAccoladeTA_rodata_803C5F34	.rodata	0xc	1	0	src/game/clCSSceneAccoladeTA_rodata.inc
+lbl_803C5F40	.rodata	0x18c	2	0	src/game/clCSSceneAccoladeTA_rodata.inc
+lbl_803C60E8	.rodata	0x22c	3	0	src/game/clCSSceneAccoladeTA_rodata.inc
+lbl_803DB4B8	.rodata	0xe0	0	0	src/game/FaceEffect.cpp
+lbl_803DB630	.rodata	0xa0	0	0	src/game/FAllDisp.cpp
+ItemSelectState_rodata_803DC0C0	.rodata	0xb4	0	0	include/game/ItemSelectRefillPrivate.h src/game/clFlowItem.cpp
+ItemLocalizedName_rodata_803DE9AC	.rodata	0x524	2	0	src/game/ItemAliasSprite.cpp src/game/ItemAliasSprite_tables.inc
+ItemAliasLocalizedVariant_rodata_803DFF74	.rodata	0xed0	1	0	src/game/ItemAliasSprite.cpp src/game/ItemAliasSprite_tables.inc
+ItemLocalizedName_rodata_803E2914	.rodata	0x4f4	1	0	src/game/ItemAliasSprite.cpp src/game/ItemAliasSprite_tables.inc
+ItemAliasLocalizedVariant_rodata_803E3868	.rodata	0xed0	1	0	src/game/ItemAliasSprite.cpp src/game/ItemAliasSprite_tables.inc
+JointTracks_rodata_803E5D38	.rodata	0xc	0	0	src/game/MapAnim.cpp
+lbl_803EEC38	.rodata	0x40	0	0	src/game/MapAnim.cpp
+lbl_803EEC78	.rodata	0x34	0	0	src/game/MapAnim.cpp
+lbl_803EFEA0	.rodata	0x520	3	0	include/game/ContinueScene_private.h src/game/ContinueScene.cpp src/game/ContinueSceneTick.cpp src/game/autodata/rodata_803EFEA0.c
+lbl_803F03C0	.rodata	0xc	1	0	src/game/autodata/rodata_803EFEA0.c
+lbl_803F03CC	.rodata	0x10	3	0	src/game/autodata/rodata_803EFEA0.c
+lbl_803F03DC	.rodata	0x10	1	0	src/game/autodata/rodata_803EFEA0.c
+lbl_803F03EC	.rodata	0x10	1	0	src/game/autodata/rodata_803EFEA0.c
+lbl_803F03FC	.rodata	0xc	3	0	src/game/autodata/rodata_803EFEA0.c
+lbl_803F0408	.rodata	0xc	1	0	src/game/autodata/rodata_803EFEA0.c
+lbl_803F0414	.rodata	0xc	1	0	src/game/autodata/rodata_803EFEA0.c
+lbl_803F0420	.rodata	0xc	2	0	src/game/autodata/rodata_803EFEA0.c
+lbl_803F042C	.rodata	0x10	2	0	src/game/autodata/rodata_803EFEA0.c
+lbl_803F043C	.rodata	0x10	2	0	src/game/autodata/rodata_803EFEA0.c
+lbl_803F044C	.rodata	0xc	1	0	src/game/autodata/rodata_803EFEA0.c
+lbl_803F0458	.rodata	0xc	1	0	src/game/autodata/rodata_803EFEA0.c
+lbl_803F0464	.rodata	0xc	1	0	src/game/autodata/rodata_803EFEA0.c
+lbl_803F0470	.rodata	0x18c	2	0	src/game/autodata/rodata_803EFEA0.c
+lbl_803F0618	.rodata	0x18c	3	0	src/game/autodata/rodata_803EFEA0.c
+g_continueCreditFormats_rodata_803F07A4	.rodata	0x14	1	0	src/game/autodata/rodata_803EFEA0.c src/game/autodata/sdata_806D0970.c
+g_continueCreditFormats_rodata_803F07B8	.rodata	0xc	1	0	src/game/autodata/rodata_803EFEA0.c src/game/autodata/sdata_806D0970.c
+lbl_803F0824	.rodata	0x24	0	1	src/game/autodata/rodata_803F0824.c
+ContinueScene_rodata_803F0848	.rodata	0x18	1	0	include/game/ContinueScene_private.h src/game/ContinueScene.cpp src/game/autodata/rodata_803F0824.c
+ContinueScene_rodata_803F0860	.rodata	0x54	1	0	include/game/ContinueScene_private.h src/game/ContinueScene.cpp
+sdata_806D0728_rodata_803F08B4	.rodata	0x114	0	0	src/game/autodata/rodata_803F08B4.c
+ItemViewer_rodata_803F1208	.rodata	0xc	0	0	src/game/ItemViewer.cpp
+amcoin_tail_rodata_803F2668	.rodata	0x20	1	0	include/triforce/amcoin_private.h
+amcoin_tables_rodata_803F2688	.rodata	0xe0	1	0	include/triforce/amcoin_private.h
+KartDriver_InitFull_data_803F5928	.data	0x78	0	0	src/game/KartItem.cpp
+CourseEnvironment_data_803F62E8	.data	0x84	2	0	src/game/CourseEnvironment_tables.inc
+CourseEnvironment_data_803F636C	.data	0x84	4	0	src/game/CourseEnvironment_tables.inc
+CourseEnvironment_data_803F6D00	.data	0x48	1	0	src/game/CourseEnvironment_tables.inc
+CourseEnvironment_data_803F6D48	.data	0x48	1	0	src/game/CourseEnvironment_tables.inc
+CourseEnvironment_data_803F6D90	.data	0x24	1	0	src/game/CourseEnvironment_tables.inc
+CourseEnvironment_data_803F6DB4	.data	0x24	1	0	src/game/CourseEnvironment_tables.inc
+CourseEnvironment_data_803F6DD8	.data	0x3c	2	0	src/game/CourseEnvironment_tables.inc
+CourseEnvironment_data_803F6E74	.data	0x3c	1	0	src/game/CourseEnvironment_tables.inc
+CourseEnvironment_data_803F6EB0	.data	0x3c	1	0	src/game/CourseEnvironment_tables.inc
+CourseEnvironment_data_803F6EEC	.data	0x24	1	0	src/game/CourseEnvironment_tables.inc
+CourseEnvironment_data_803F6F10	.data	0x24	1	0	src/game/CourseEnvironment_tables.inc
+CourseEnvironment_data_803F6F34	.data	0x3c	2	0	src/game/CourseEnvironment_tables.inc
+CourseEnvironment_data_803F6F70	.data	0x24	1	0	src/game/CourseEnvironment_tables.inc
+CourseEnvironment_data_803F6F94	.data	0x24	1	0	src/game/CourseEnvironment_tables.inc
+CourseEnvironment_data_803F6FB8	.data	0x30	1	0	src/game/CourseEnvironment_tables.inc
+CarObject_HandleItemEffect_data_803F75D0	.data	0x1c	1	0	src/game/car.cpp
+lbl_803F776C	.data	0x14	0	0	src/game/autodata/data_803F776C.c
+clMenuInput_data_803FDF28	.data	0xc	5	0	include/game/RaceHudSceneCtorPrivate.h include/game/clMenuInput.h include/game/types/clMnSystem.h include/game/types/clMnSystem01Battle.h src/game/GameMode_TitleSelect.cpp src/game/clFlow.cpp src/game/clFlowTitle.cpp
+clMenuInput_vtable_803FDF40	.data	0x10	5	0	include/game/RaceHudSceneCtorPrivate.h include/game/clMenuInput.h include/game/types/clMnSystem.h include/game/types/clMnSystem01Battle.h src/game/GameMode_TitleSelect.cpp src/game/clFlow.cpp src/game/clFlowTitle.cpp
+CardTaskChecks_data_803FE480	.data	0x140	1	0	include/game/nsWakeup/clSteerChecker.h include/game/types/nsWakeup.h
+CardTaskWaitInput_DrawByButtons_data_803FE5FC	.data	0xc0	1	0	include/game/nsWakeup/clButtonChecker.h include/game/types/nsWakeup.h
+clGame_data_8040E204	.data	0x24c	0	0	src/game/clGame.c
+sdata_806CEFE0_data_8040F0A4	.data	0xc	1	0	src/game/autodata/sdata_806CF198.c
+HitMessageOverlay_data_80419DD4	.data	0xc	0	0	include/game/HitMessageOverlay.h
+data_8041A4F8_data_8041C894	.data	0xc	1	0	src/game/autodata/data_8041C7E0.c
+MiniGame_data_8048E138	.data	0xc	0	0	include/game/MiniGame.h
+lbl_80491200	.data	0x18	0	0	src/game/autodata/data_80491200.c
+lbl_8049B550	.data	0x78	0	0	src/game/autodata/data_8049B550.c
+clEzMenu_data_804E4C28	.data	0x108	0	0	include/game/types/clEzMenu.h
+clEzMenu_data_804E4D30	.data	0x20	0	0	include/game/types/clEzMenu.h
+clEzMenu_data_804E5050	.data	0xa8	2	0	include/game/types/clEzMenu.h src/game/clEzMenu.cpp
+clEzMenu_data_804E51A0	.data	0xa8	2	0	include/game/types/clEzMenu.h src/game/clEzMenu.cpp
+clTimeupDisp_data_804ECAC0	.data	0x14	0	0	include/game/FadeLogo.h
+clCSSceneAccoladeTA_data_804EDD50	.data	0x30	0	0	src/game/clCSSceneAccoladeTA.cpp
+clCSSceneGetRace_data_804EDF08	.data	0xc	0	0	src/game/clCSSceneGetRace.cpp
+clRsContinue00_Update_data_804EEF78	.data	0xc	1	0	src/game/autodata/data_804EEF78.c src/game/autodata/sdata_806D0970.c
+clRsContinue00_Update_data_804EEF84	.data	0x14	1	0	src/game/autodata/data_804EEF78.c src/game/autodata/sdata_806D0970.c
+Sci2Card_bss_805AC5F0	.bss	0x10	0	0	src/game/Sci2Card_BuildRetryReceiptLine.c
+amcoin_bss_80690E20	.bss	0x10	1	0	include/triforce/amcoin_private.h
+amcoin_bss_80690E30	.bss	0x10	1	0	include/triforce/amcoin_private.h
+amcoin_state_bss_80690E40	.bss	0x278	1	0	include/triforce/amcoin_private.h
+THPDec_bss_806A4A40	.bss	0x230	10	0	src/thp/THPDec.c
+DMAChannelManager_Init_data_806CEF20	.sdata	0x4	0	1	src/game/SceneDrawList.cpp
+SetCourseParams_data_806CF10C	.sdata	0x4	0	2	src/game/clGame.c
+BtMode_Init_data_806CF14C	.sdata	0x4	0	1	src/game/clGameBattle.cpp
+GameModeBase_RTTI_806CF1A0	.sdata	0x8	0	0	src/game/autodata/sdata_806CF198.c
+RankLog_data_806CF228	.sdata	0x8	0	0	src/game/RankLog.cpp
+ShadowAreaMgr_data_806CF248	.sdata	0x8	0	0	src/game/RankLog.cpp
+data_8041A4F8_data_806CF324	.sdata	0x8	2	0	src/game/autodata/data_8041C7E0.c src/game/autodata/sdata_806CF2F8.c
+clFlowBtPlease_data_806CFE88	.sdata	0x8	3	0	src/game/PlayerData.cpp src/game/autodata/data_8049B550.c
+clJobRunner_RTTI_806CFE98	.sdata	0x8	0	0	src/game/PlayerData.cpp
+clJobRunner_RTTI_806CFEAC	.sdata	0x8	0	0	src/game/PlayerData.cpp
+data_8049B530_data_806CFEC0	.sdata	0x8	0	0	src/game/PlayerData.cpp
+clFlowProcess_RTTI_806CFED8	.sdata	0x8	0	0	src/game/PlayerData.cpp
+clSceneInterface_RTTI_806D0054	.sdata	0x8	0	0	include/game/MenuModeLane_private.h
+FlowTask_RTTI_806D02A0	.sdata	0x8	0	0	src/game/clMnYesNoWindow.cpp
+YesNoCursor_RTTI_806D02B8	.sdata	0x8	0	0	src/game/clMnYesNoWindow.cpp
+YesNoButtonL_RTTI_806D02C0	.sdata	0x8	0	0	src/game/clMnYesNoWindow.cpp
+YesNoButtonR_RTTI_806D02C8	.sdata	0x8	0	0	src/game/clMnYesNoWindow.cpp
+lbl_806D0978	.sdata	0x8	2	0	src/game/autodata/data_804EEF78.c src/game/autodata/sdata_806D0970.c
+clRsContinue00_Update_data_806D0980	.sdata	0x8	1	0	src/game/autodata/data_804EEF78.c src/game/autodata/sdata_806D0970.c
+clRsContinue00_Update_data_806D0988	.sdata	0x8	0	0	src/game/autodata/sdata_806D0970.c
+HSD_CObjSetCurrent_data_806D0D48	.sdata	0x4	1	0	src/sysdolphin/baselib/cobj_private.h
+HSD_CObjSetCurrent_data_806D0D4C	.sdata	0x4	1	0	src/sysdolphin/baselib/cobj_private.h
+NamCam_GetImageHandle_bss_806D1074	.sbss	0x4	0	1	src/game/NamCam.c
+TornadoEffect_bss_806D10A8	.sbss	0x4	0	4	src/game/TornadoEffect.c
+PCBComm_BuildBroadcastSlot_bss_806D12A0	.sbss	0x1	1	0	src/game/PCBCheck.c src/game/clGame.c
+clGame_bss_806D12AE	.sbss	0x1	1	1	src/game/PCBCheck.c src/game/clGame.c
+PCBComm_BuildBroadcastSlot_bss_806D12C4	.sbss	0x1	1	0	src/game/PCBCheck.c src/game/clGame.c
+VSMode_Init_bss_806D1304	.sbss	0x4	0	1	src/game/clGameBattle.cpp
+VSMode_Init_bss_806D1308	.sbss	0x4	0	1	src/game/clGameBattle.cpp
+BtMode_Init_bss_806D130C	.sbss	0x1	0	1	src/game/clGameBattle.cpp
+DemoFlow_ResetTwoFlags_bss_806D14A4	.sbss	0x4	0	1	src/game/DemoFlow_ResetTwoFlags.c
+clFlowCard_bss_806D1860	.sbss	0x4	0	0	src/game/clFlowCard.cpp
+clFlowCard_bss_806D1864	.sbss	0x4	0	0	src/game/clFlowCard.cpp
+clFlowCard_bss_806D1868	.sbss	0x4	0	0	src/game/clFlowCard.cpp
+clFlowCard_bss_806D186C	.sbss	0x4	0	0	src/game/clFlowCard.cpp
+clCSSceneAccoladeTA_bss_806D1A68	.sbss	0x4	0	0	src/game/clCSSceneAccoladeTA.cpp
+clCSSceneAccoladeTA_bss_806D1A6C	.sbss	0x4	0	0	src/game/clCSSceneAccoladeTA.cpp
+clCSSceneAccoladeTA_bss_806D1A70	.sbss	0x4	0	0	src/game/clCSSceneAccoladeTA.cpp
+clCSSceneAccoladeTA_bss_806D1A74	.sbss	0x4	0	0	src/game/clCSSceneAccoladeTA.cpp

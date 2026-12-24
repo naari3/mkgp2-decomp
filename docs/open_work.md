@@ -587,6 +587,33 @@ table).
   strings, runtime library), sdata_806CF2F8 (DrawEffect*Fx, DbgMenu),
   sdata_806D09C8 (KartChoiceFinish, PlayerData).
 
+## Objects still to name (lane 3, 12-24)
+
+The 261 initialised and zero-data objects a source still spells by an
+address name (01:30Z): 36 clMnPopup tables are named by their text
+(docs/notes/function_renames.md), 11 were compiler-made (6 switch jump
+tables, 5 .sbss2 initialiser copies) and no longer count. The 214 left are
+listed with their source read/write counts in `docs/notes/data_to_name.tsv`.
+No name is guessed: an object gets one only when its readers show what it
+is.
+
+- **74 with no reader in any source** (defined, or only written): their
+  meaning cannot be checked, so they keep the address name. Kinds: variables
+  only ever set (SetCourseParams_data_806CF10C, BtMode_Init_*, VSMode_Init_*,
+  NamCam_GetImageHandle_bss_806D1074, DMAChannelManager_Init_data_806CEF20,
+  DemoFlow_ResetTwoFlags_bss_806D14A4, the TornadoEffect_bss_806D10A8
+  counter); objects only a static initializer sets (clFlowCard_bss_806D1860..
+  186C, clCSSceneAccoladeTA_bss_806D1A68..1A74); hand-built type_info of the
+  stand-in view classes (*_RTTI_*, whose real class names are not known);
+  tables kept for their bytes (sUnusedDefs_803733D8, BootDispatcher's three,
+  the autodata remnants in "Data left in src/game/autodata").
+- **140 with readers**, not yet looked at one by one. Most are tables read by
+  position: the attract and AccoladeTA sprite key tracks (each names only the
+  sprite it animates by index in a script table), CourseEnvironment's zone
+  tables (reached through the pool base), the ContinueScene and card tables.
+  Next: name those whose reader gives the meaning (a function that returns
+  the entry, a field name), as for clMnPopup.
+
 ## Not remaining work
 
 - Asm that is asm in the original sources (Dolphin OS/mtx, TRK, MusyX
