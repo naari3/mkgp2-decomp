@@ -4387,6 +4387,21 @@ Probe that shows the order quickly: add `Print_("QQ_long_enough")` calls
   continues: here the dropped weak table sits between two kept tables and
   leaves no bytes, while in clEzMenu the same situation left 12 zero bytes.
 
+  Third look (12-24 15:15Z, lane 1, with fable's "an unread object was
+  dropped by the linker" lead): without the data_order entry the unit
+  writes the two names right after clMnTaskInterface's (object .rodata
+  0x216C, before clMnPopupCoin and the free()/load() strings); the target
+  has them after load()'s string, at 0x21B8, behind 4 more zero bytes than
+  alignment needs (load()'s string ends at 0x21B1). So the names are
+  written after the functions' strings, and a 4-byte object nobody reads
+  may sit in front of them. Tried, none moves the names behind the strings
+  (all keep Manager before the template, so the pair's own order is
+  never the question): `const std::type_info *p = &typeid(clMnTaskManager);`
+  after the class (the names go to the very start of .rodata), and an
+  unused global function doing `dynamic_cast<clMnTaskManager *>` on a
+  `clYTaskManager<clMnTaskInterface> *`, defined right before
+  clMnPopupManager_Load or at the end of the file (no change: 0x216C).
+
 - Lead for the `auto_inline off` pragmas, not followed up yet (12-22):
   in a unit that is not deferred, a callee can only be expanded when it is
   defined in front of its caller, so first compare the address order with
