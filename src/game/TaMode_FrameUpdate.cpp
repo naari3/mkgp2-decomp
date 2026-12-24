@@ -174,7 +174,7 @@ void ItemShowcase_dtor(void *p, int flag);
 void Tachometer_Destroy(void);
 void HitMessageOverlay_Destroy(void);
 void ItemObjectManager_Reset(void);
-void VfxSlotMgr_Shutdown(void);
+#include "game/DrawEffectPoolFns.h"
 void ClRomTable_PurgeAll(void);
 void CoinSystem_Shutdown(void);
 #include "game/CalcSoundDirection.h"

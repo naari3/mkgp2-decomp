@@ -9,7 +9,7 @@
 
 #include "game/singleton.h"
 extern "C" {
-extern const int g_mnFadeFrames;
+#include "game/clMnSetting.h"
 
 unsigned char CardSave_Tick(); int Sci2Card_GetPrintErrorCode(); int CardErr_CheckSaveAlt(int);
 int CreditMgr_GetPlayState(int); int CreditMgr_GetCreditCount(int); void CreditMgr_TryConfirmPlay(int);
@@ -33,7 +33,7 @@ static inline void UpdateKart(FlowPanel *kart) {
 }
 
 extern "C" {
-extern const int g_cardMenuRetryTimeouts[];
+#include "game/UISeHelpers.h"
 
 extern PlayerData g_playerData;
 int CreditMgr_GetCoinCount(int, int); int CreditMgr_GetPlayState(int);

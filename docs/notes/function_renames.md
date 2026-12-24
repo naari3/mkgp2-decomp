@@ -1628,6 +1628,17 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## NamCamFlow's zero array removed; clEzMenu gets a weak clSceneInterface table (12-24, fable thread)
+
+- `NamCamFlow_droppedWeakTables` (.data 0x804E529C, 0x24 bytes) no longer
+  exists. NamCamFlow.cpp's .data starts at 0x804E52C0;
+  `g_namCamTexCoords` and `g_namCamQuadPos` are
+  `__attribute__((aligned(32)))`.
+- clEzMenu.cpp defines CLSCENEINTERFACE_WEAK_TABLE before its includes,
+  so `clSceneInterface` there has the pure virtuals Destroy/Update/Draw
+  (include/game/types/clSceneInterface.h); its .data ends at 0x804E52B4.
+- No function was renamed or moved.
+
 ## KartItemRender.cpp's image is 32-aligned (12-24, fable thread)
 
 - src/game/autodata/data_803F776C.c and lbl_803F776C are gone; nothing
@@ -2659,3 +2670,9 @@ callers stay void *.
 
 2026-12-24 (lane 2): src/game/Items.cpp and src/game/CardData_InitDefaults.c are joined into src/game/CardSaveData_Parser.cpp (no renames; Items_ResolveOwnedAlias, its helpers and CardData_InitDefaults keep their names and C linkage). mkgp2-pc has no patch for the three files; its unit lists follow the decomp splits. src/game/autodata/rodata_803BFF40.c is removed: g_cardMenuTimeouts and g_cardMenuRetryTimeouts are defined in src/game/UISeHelpers.c.
 2026-12-24 (lane 2): RaceScene_RenderPass.cpp and clGameBattle.cpp call JyugemuReverseFlag's Tick, Render and SetState as members (the `void *` C declarations Jyugemu_ReverseFlag_* are gone; their rename blocks map the mangled names to the same C names). CalcSoundDirection, CourseBgm_Load/Free and SoundDirection_DebugDraw are declared in the new include/game/CalcSoundDirection.h. include/game/Sci2CardRW.h: card_eject_init and card_send_cleaning_cmd_init return unsigned char (as defined) and Sci2Card_GetPrintErrorCode is declared there.
+
+2026-12-24 (lane 1): GetKartSlotKartVariant (0x8009C900) is RaceSlot_GetDriverPtr and returns struct KartDriver * (every caller already used it so): RaceKartSlot +0x10 is the driver pointer that RaceSlot_SetDriverPtr (now `int (int, struct KartDriver *)`, declared in clGame.h) stores, not a kart variant. The field is RaceKartSlot::driver. Renamed in symbols.txt and all callers.
+
+2026-12-24 (lane 1): IsRaceStarted and Input_IsItemButtonPressed (clGame.c) are defined returning `unsigned char`, as clGame.h and every caller declare them (no rename).
+
+2026-12-24 (lane 1): clGame.c includes clGame.h (with `#define CLGAME_OWNER`, which hides the REG_ARGS view of SetRaceResultLatestPtr). To agree with the definitions: ProcessSystemTick is defined `(const char *msg)`, SetTimerModeEnabled is declared `int` (clEzTop, clFlowEntry, clFlow too). Types: include/game/types/CharacterEntry.h and CharacterDataEntry.h are gone; every user takes types/CharacterData.h, now the full 0x2C row of g_characterDataTable (clGame.c's CharacterDataRow is gone too): name, driver_model (was file/body), bone_model (anim/hand), bone_b_model (other/effect), lod_model, mirror_model, anims (motion/parts/handleFiles), winAnimEnd (endFrame42), goalPose (goalAnim/flag20), placedAnimEnd (endFrame43), pose (timeoutAnim/x28). The *_handle_dat tables are `const char *[49]`. GetCharacterDataEntry returns `struct CharacterData *`.

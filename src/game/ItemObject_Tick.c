@@ -1627,6 +1627,9 @@ extern int ItemCollision_Check(ItemObject *self);
 extern void ItemHit_Dispatch(ItemObject *self, int a, Vec *pos, int b);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
+#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
+#define SoundMgr_PlaySE_WithChannel SoundMgr_PlaySE_WithChannel_ByAddress
+#endif
 extern void SoundMgr_PlaySE_WithChannel(int se, Vec *pos, int ch);
 extern int SoundMgr_CountActiveSEInstances(int se);
 extern void DrawEffect_KartItemTrail_ExplodeAndPropagate(unsigned char *e, void *mtx, float alpha);

@@ -1011,10 +1011,10 @@ static const char *robo_mario_handle_dat[49] = {
     0,
     0
 };
-#include "game/types/CharacterEntry.h"
-static CharacterEntry s_specialCharacterEntries[2] = {
-    { { 0 }, "robo_mario_hyouji_b.dat", "robo_mario_bone_a.dat", "robo_mario_bone_b.dat", { 0 }, robo_mario_handle_dat, 0.0f, 0, { 0 }, 0.0f, 0, { 0 } },
-    { { 0 }, "robo_mario_hyouji_w.dat", "robo_mario_bone_a.dat", "robo_mario_bone_b.dat", { 0 }, robo_mario_handle_dat, 0.0f, 0, { 0 }, 0.0f, 0, { 0 } },
+#include "game/types/CharacterData.h"
+static CharacterData s_specialCharacterEntries[2] = {
+    { 0, "robo_mario_hyouji_b.dat", "robo_mario_bone_a.dat", "robo_mario_bone_b.dat", 0, 0, robo_mario_handle_dat, 0.0f, 0, { 0 }, 0.0f, 0, { 0 } },
+    { 0, "robo_mario_hyouji_w.dat", "robo_mario_bone_a.dat", "robo_mario_bone_b.dat", 0, 0, robo_mario_handle_dat, 0.0f, 0, { 0 }, 0.0f, 0, { 0 } },
 };
 /* The robot driver's joint names KartDriver::InitFull looks up. */
 const char *g_jointNameInfo = "chara_robo_mario_info_null_joint";
@@ -1038,8 +1038,6 @@ static const char sWaluigiSuspensionJoint[32] = "waluigi_cart_Suspension_joint";
 static const char sMonsterKartPropellerJoint[32] = "monster_cart_propeller_joint";
 static const char sMonsterKartWingJoint[24] = "monster_cart_wing_joint";
 static const char sMametchiKartBarJoint[24] = "mametch_cart_bar_joint";
-/* [32]: four more zero bytes end the unit's .rodata (0x802EAEFC); kept here so the
- * section keeps its size */
 
 
 #include "game/ItemClassTable.h"
@@ -1399,7 +1397,7 @@ int KartMovement_GetCurrentItemId(KartDriver *km) {
     return km->currentItemId;
 }
 
-#include "game/types/CharacterEntry.h"
+#include "game/types/CharacterData.h"
 extern float g_kartAnimJumpSpeed;
 extern float g_kartAnimJumpBlendIn;
 extern float g_kartAnimJumpBlendOut;
@@ -1412,7 +1410,7 @@ extern float g_kartAnimKnockdownSpeed;
 extern float g_kartAnimKnockdownBlendIn;
 extern float g_kartAnimKnockdownBlendOut;
 extern float g_kartAnimKnockdownWeight;
-CharacterEntry *GetCharacterDataEntry(int id);
+CharacterData *GetCharacterDataEntry(int id);
 
 void KartMovement_ResetOnTimeout(KartDriver *kart) {
     if (kart->iseActive == 1) {
@@ -1441,7 +1439,7 @@ void KartMovement_ResetOnTimeout(KartDriver *kart) {
     kart->animFrame = 0.0f;
     kart->dt = 1.0f;
     kart->finished = 1;
-    kart->face = GetCharacterDataEntry(kart->chara)->timeoutAnim;
+    kart->face = GetCharacterDataEntry(kart->chara)->pose;
     if (kart->headHappyJoint != 0) {
         JObj_Hide(kart->driver, kart->headHappyJoint, JOBJ_HIDDEN);
     }
@@ -1480,7 +1478,7 @@ void KartMovement_ResetOnGoal(KartDriver *kart) {
     kart->animFrame = 0.0f;
     kart->dt = 1.0f;
     kart->finished = 1;
-    kart->face = GetCharacterDataEntry(kart->chara)->goalAnim;
+    kart->face = GetCharacterDataEntry(kart->chara)->goalPose;
     if (kart->headHappyJoint != 0) {
         JObj_Show(kart->driver, kart->headHappyJoint, JOBJ_HIDDEN);
     }
@@ -2169,9 +2167,9 @@ extern "C" int RenderObj_ItemStateMachine(KartDriver *obj, int arg, float steeri
             { ObjectTree_BlendOrCopy_Timed(obj->driver, Archive_GetRootJObj(obj->animation), Archive_GetRootJObj(obj->driver), 0.0f, 0); };
             float end;
             if (obj->currentState == 42)
-                end = GetCharacterDataEntry(obj->chara)->endFrame42;
+                end = GetCharacterDataEntry(obj->chara)->winAnimEnd;
             else
-                end = GetCharacterDataEntry(obj->chara)->endFrame43;
+                end = GetCharacterDataEntry(obj->chara)->placedAnimEnd;
             if ((obj->animFrame += obj->dt) >= end) obj->animFrame = 0.0f;
         } else if (obj->currentState == 1) {
             ScopedTimer timer(24);
@@ -2500,7 +2498,7 @@ extern "C" int RenderObj_ItemStateMachine_Timed(KartDriver *obj, int arg, float 
 
 #include "game/types/KartDriver.h"
 #include "game/types/KartModelFiles.h"
-#include "game/types/CharacterEntry.h"
+#include "game/types/CharacterData.h"
 #include "game/types/JointMatrix.h"
 extern "C" {
 extern int g_cupId,g_roundIndex; 
@@ -2533,13 +2531,13 @@ extern const char *mario_cart_teresa_null_joint[];
 extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float (*matrix)[4], int slot, int unused, int mode) {
     int heap = HeapStats_DumpForTag("driver", 0);
     KartModelFiles *model = GetKartModelNameEntry(characterId, mode);
-    CharacterEntry *character = GetCharacterDataEntry(characterId);
+    CharacterData *character = GetCharacterDataEntry(characterId);
     self->slot = id;
     self->chara = characterId;
     self->model = new clNormal3D((const char *)model->full, 0);
-    self->driver = new clNormal3D((const char *)character->file, 0);
-    self->animation = new clNormal3D((const char *)character->anim, 0);
-    self->other = new clNormal3D((const char *)character->other, 0);
+    self->driver = new clNormal3D((const char *)character->driver_model, 0);
+    self->animation = new clNormal3D((const char *)character->bone_model, 0);
+    self->other = new clNormal3D((const char *)character->bone_b_model, 0);
     self->rank = slot;
     self->raceSlot = slot;
     if (!self->model || !self->driver || !self->animation || !self->other) return 0;
@@ -2555,7 +2553,7 @@ extern "C" int KartDriver_Init(KartDriver *self, int id, int characterId, float 
     self->driver->DriveAnimAndSkin(0.0f, 1.0f, 0);
     for (int i = 0; i < 49; ++i) {
         if (i == 0)
-            self->parts[i] = new clNormal3D((const char *)character->motion[i], 0);
+            self->parts[i] = new clNormal3D((const char *)character->anims[i], 0);
         else
             self->parts[i] = 0;
     }
@@ -2678,7 +2676,7 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     if (g_cupId==CUP_RB_CHALLENGE && id==6) { characterId=CHARA_MARIO; special=(g_roundIndex>=4) ? 1 : 0; }
     int heap=HeapStats_DumpForTag("driver",0);
     KartModelFiles *model;
-    CharacterEntry *character;
+    CharacterData *character;
     if (special>=0) {
         model=GetKartModelNameEntry(characterId,1);
         character=&s_specialCharacterEntries[special];
@@ -2689,9 +2687,9 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     this->slot=id;
     this->chara=characterId;
     this->model=new clNormal3D((const char *)model->full,0);
-    this->driver=new clNormal3D((const char *)character->file,0);
-    this->animation=new clNormal3D((const char *)character->anim,0);
-    this->other=new clNormal3D((const char *)character->other,0);
+    this->driver=new clNormal3D((const char *)character->driver_model,0);
+    this->animation=new clNormal3D((const char *)character->bone_model,0);
+    this->other=new clNormal3D((const char *)character->bone_b_model,0);
     this->homingMarker=new HomingMarker(this);
     this->a22C=a22C;
     this->rank=slot;
@@ -2709,14 +2707,14 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
     this->driver->DriveAnimAndSkin(0.0f, 1.0f, 0);
     for (int i=0;i<49;++i) {
         if (g_cupId!=CUP_WC_CHALLENGE) {
-            if (character->motion[i]) this->parts[i]=new clNormal3D((const char *)character->motion[i],0);
+            if (character->anims[i]) this->parts[i]=new clNormal3D((const char *)character->anims[i],0);
             else this->parts[i]=0;
         } else {
             if (i==0) this->parts[i]=new clNormal3D(mario_b_handle_dat[characterId][0],0);
             else if (i==5) this->parts[i]=new clNormal3D(mario_b_handle_dat[characterId][1],0);
             else if (i==10) this->parts[i]=new clNormal3D(mario_b_handle_dat[characterId][2],0);
             else if (i==15) this->parts[i]=new clNormal3D(mario_b_handle_dat[characterId][3],0);
-            else if (character->motion[i]) this->parts[i]=new clNormal3D((const char *)character->motion[i],0);
+            else if (character->anims[i]) this->parts[i]=new clNormal3D((const char *)character->anims[i],0);
             else this->parts[i]=0;
         }
     }

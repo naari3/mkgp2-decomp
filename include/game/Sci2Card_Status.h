@@ -23,7 +23,7 @@ unsigned char Sci2Card_IsStatus2Two(struct Sci2Card *card);
 unsigned char Sci2Card_IsStatus3Five(struct Sci2Card *);
 unsigned char Sci2Card_IsStatusOkNonTerm(struct Sci2Card *card);
 void Sci2Card_ResetRetryCount(struct Sci2Card *card);
-void Sci2Card_SendCmdRetry(struct Sci2Card *, int);
+unsigned char Sci2Card_SendCmdRetry(struct Sci2Card *, int);
 unsigned char Sci2Card_SendCmdSpace(struct Sci2Card *self);
 
 #ifdef __cplusplus

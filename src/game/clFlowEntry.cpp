@@ -29,7 +29,7 @@ struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 
-void SetSyncTarget(int); unsigned char PCBComm_ConfirmHostLobby(); void SetTimerModeEnabled(int);
+void SetSyncTarget(int); unsigned char PCBComm_ConfirmHostLobby(); int SetTimerModeEnabled(int);
 extern InputState *g_pInputState;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
@@ -181,7 +181,6 @@ struct CardReader {
 extern "C" {
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
-void SetTimerModeEnabled(int enable);
 #include "game/clGame.h"
 }
 

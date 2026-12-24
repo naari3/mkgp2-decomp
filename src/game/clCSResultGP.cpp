@@ -203,7 +203,7 @@ extern "C" void clCSResultGP_Load(void) {
     if (g_gameMode == GAMEMODE_VS) {
         int i;
         for (i = 0; i < 8; i++) {
-            KartDriver *k = GetKartSlotKartVariant(i);
+            KartDriver *k = RaceSlot_GetDriverPtr(i);
             if (k != 0) {
                 int kind = k->slot;
                 int sub = k->chara;

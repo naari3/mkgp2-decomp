@@ -5,14 +5,27 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 struct InputPlayer;
+struct clMnSetting;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 int MenuInput_GetDir(struct InputPlayer *input);
-clMnSetting *clMnSetting_GetInstance(void);
+struct clMnSetting *clMnSetting_GetInstance(void);
 
+#ifdef __cplusplus
+}
+#endif
+
+/* Data of this unit that other units use (tools/data_header.py, from the
+ * users' own declarations). */
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern const int g_countdownFrames;
+extern const int g_mnFadeFrames;
+extern const int g_mnProceedButtons;
 #ifdef __cplusplus
 }
 #endif

@@ -2,6 +2,9 @@
 #include "game/Item.h"
 extern int SoundMgr_CountActiveSEInstances(int se);
 extern void SoundMgr_PlaySE_Positional();
+#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_SE.c) */
+#define SoundMgr_PlaySE_WithChannel SoundMgr_PlaySE_WithChannel_ByAddress
+#endif
 extern void SoundMgr_PlaySE_WithChannel();
 extern void SoundMgr_StopSE_OrSpecial();
 extern void SpriteSlot_InitNonLoop();

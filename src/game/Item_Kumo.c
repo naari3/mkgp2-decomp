@@ -107,14 +107,7 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub)
 struct DrawEffect;
 extern void DrawEffect_Free(struct DrawEffect *effect);
 extern int SoundMgr_CountActiveSEInstances(int se);
-#ifdef __MWERKS__
 extern void SoundMgr_PlaySE_WithChannel(int se, Vec pos, int ch);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void SoundMgr_PlaySE_WithChannel(int, Vec *, int);
-static inline void SoundMgr_PlaySE_WithChannel_ByValue(int se, Vec pos, int ch) { SoundMgr_PlaySE_WithChannel(se, &pos, ch); }
-#define SoundMgr_PlaySE_WithChannel SoundMgr_PlaySE_WithChannel_ByValue
-#endif
 extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
 #ifdef __MWERKS__
 #else

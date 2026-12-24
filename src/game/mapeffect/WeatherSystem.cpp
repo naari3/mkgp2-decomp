@@ -17,7 +17,7 @@
 #include "game/types/Vec.h"
 #include "game/types/KartDriver.h"
 extern "C" {
-extern KartDriver *GetKartSlotKartVariant(int);
+extern KartDriver *RaceSlot_GetDriverPtr(int);
 extern float *KartDriver_GetKartRootMtx(KartDriver *);
 extern void PSMTXCopy(const float *, float *);
 extern void Vec3_Subtract(const Vec *, const Vec *, Vec *);
@@ -382,7 +382,7 @@ void WeatherSystem::Update() {
         int i;
         g_weatherSystemInitialized=0;
         for (i=0;i<8;++i) {
-            KartDriver *k=GetKartSlotKartVariant(i);
+            KartDriver *k=RaceSlot_GetDriverPtr(i);
             if (k) {
                 if (k->localPlayer) this->player=i;
                 PSMTXCopy(KartDriver_GetKartRootMtx(k), &this->matrix[i][0][0]);
@@ -396,11 +396,11 @@ void WeatherSystem::Update() {
                 int i;
                 int nearest=-1;
                 float dist;
-                KartDriver *k=GetKartSlotKartVariant(this->player);
+                KartDriver *k=RaceSlot_GetDriverPtr(this->player);
                 KartPosition(k,&p);
                 for (i=0;i<8;++i) {
                     if (i != this->player) {
-                        k=GetKartSlotKartVariant(i);
+                        k=RaceSlot_GetDriverPtr(i);
                         if (k) {
                             float d;
                             KartPosition(k,&q);
@@ -414,7 +414,7 @@ void WeatherSystem::Update() {
                 if (nearest >= 0) {
                     unsigned short pitch;
                     float speed;
-                    k=GetKartSlotKartVariant(nearest);
+                    k=RaceSlot_GetDriverPtr(nearest);
                     KartPosition(k,&p);
                     q.x=this->matrix[nearest][0][3];
                     q.y=this->matrix[nearest][1][3];
@@ -440,7 +440,7 @@ void WeatherSystem::Update() {
                     }
                 }
                 for (i=0;i<8;++i) {
-                    k=GetKartSlotKartVariant(i);
+                    k=RaceSlot_GetDriverPtr(i);
                     if (k) PSMTXCopy(KartDriver_GetKartRootMtx(k), &this->matrix[i][0][0]);
                 }
             }

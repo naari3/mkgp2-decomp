@@ -30,13 +30,7 @@ static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *
 #define GetSpawnPosition GetSpawnPosition_Reordered
 #include "game/ItemAlias.h"
 #include "game/KartItem.h"
-extern int SoundMgr_CountActiveSEInstances(int se);
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
-extern void SoundMgr_PlaySE_Positional(int se, float *pos, int ch);
-extern void SoundMgr_PlaySE_WithChannel(int se, float *pos, int ch);
-extern void SoundMgr_StopSE_OrSpecial(int se, int ch);
+#include "game/SoundMgr_SE.h"
 struct ItemWorkCommon;
 extern void ShellPile_Spawn(struct ItemObject *self, struct ItemWorkCommon *sub);
 
@@ -179,8 +173,6 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
     Vec burstPos;
     Vec burstVel;
     Vec probePos;
-    Vec sePos1;
-    Vec sePos2;
     int landed;
     float groundY;
     int collision;
@@ -361,12 +353,10 @@ void EggItem_Tick_HeldAndHoming_3B3C(ItemObject *self, ItemWorkCommon *sub)
                 if (sub->rollSeCh < 0) {
                     sub->rollSeCh = SoundMgr_CountActiveSEInstances(200);
                     if (sub->rollSeCh >= 0) {
-                        sePos1 = self->position;
-                        SoundMgr_PlaySE_Positional(200, (float *)&sePos1, sub->rollSeCh);
+                        SoundMgr_PlaySE_Positional(200, self->position, sub->rollSeCh);
                     }
                 } else {
-                    sePos2 = self->position;
-                    SoundMgr_PlaySE_WithChannel(200, (float *)&sePos2, sub->rollSeCh);
+                    SoundMgr_PlaySE_WithChannel(200, self->position, sub->rollSeCh);
                 }
             } else {
                 EggItem_StopRollSE(sub);

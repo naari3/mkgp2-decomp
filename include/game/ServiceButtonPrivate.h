@@ -16,8 +16,7 @@ extern unsigned int *g_bootTimer;
 extern ServiceVI HSD_VIData;
 extern ServiceColor g_frameClearColor;
 struct Sci2Card *Sci2Card_Singleton_Get(void);
-struct Sci2Card;
-unsigned char Sci2Card_IsIdleOrExhausted(struct Sci2Card *);
+#include "game/Sci2Card_Status.h"
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"

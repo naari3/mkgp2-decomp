@@ -47,7 +47,8 @@
       "__vt__8clEzMenu",
       "data_804E5248_data_804E5278",
       "__vt__12clIntCounter",
-      "__vt__18clCounterInterface"
+      "__vt__18clCounterInterface",
+      "__vt__16clSceneInterface"
     ],
     ".rodata": [
       "lbl_803BDED8",

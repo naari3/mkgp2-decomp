@@ -51,7 +51,7 @@ void DisplayBuffers_Reset(); int GetTableVariant();
 clSceneInterface *clMnSystem_Create();
 void JobRunner_GetInstance();
 void CreditHud_Draw(CreditHud *); void CreditHud_Update(CreditHud *);
-void SetTimerModeEnabled(int); int SetCourseParams(int, int, int, int);
+int SetTimerModeEnabled(int); int SetCourseParams(int, int, int, int);
 int VSMode_SeedRandomItemSequence(int, int, int);
 int GetDisplayBufferIndex();
 int RaceSlot_InitSlot(int, int, int, int, int);
@@ -225,18 +225,19 @@ void clEzTopForText::Destroy() {
 }
 
 extern "C" {
-/* fakematch (data order): the .sdata2 run puts "BATTLE" right after "REVERSE",
- * ahead of the class names, while the .rodata run puts "GRAND PRIX" after the
- * item names, so no order of these tables places both with plain literals; the
- * named kEzBattle takes the early slot. natural: "BATTLE" written in
- * kEzGameModeNames, with the tables in their original order. */
+/* fakematch (assumed object): the .sdata2 run puts "BATTLE" right after
+ * "REVERSE", ahead of the class names, while kEzGameModeNames, which uses
+ * it, comes after the item names. Literals are pooled, so an object
+ * between the direction and the class tables named "BATTLE" first; nothing
+ * reads that object and the linker dropped it. kEzBattleName stands in for
+ * it (name and type are not known). natural: that object as it was. */
 const char *kEzDirectionNames[2] = {"STRAIGHT", "REVERSE"};
-static const char kEzBattle[] = "BATTLE";
+const char *kEzBattleName = "BATTLE";
 const char *kEzClassNames[3] = {" 50cc", "100cc", "150cc"};
 const char *kEzKartTypeNames[4] = {"NORMAL", "GOLD", "ORIGINAL", "ORIGINAL ENHANCED"};
 const char *kEzTimeCountNames[2] = {"OFF", "ON"};
 const char *kEzItemCategoryNames[12] = {"ERROR", "SWING", "USE", "EAT", "TAKE", "THROWFRONT", "THROWBACK", "PUTBACK", "PUTBACK", "SETBACK", "BAZOOKA", "SP"};
-const char *kEzGameModeNames[4] = {"GRAND PRIX", "TIME ATTACK", kEzBattle, "INTRUSION"};
+const char *kEzGameModeNames[4] = {"GRAND PRIX", "TIME ATTACK", "BATTLE", "INTRUSION"};
 extern const char *const kEzJumpTypeNames[3] = {"ACCEL And BRAKE", "ACCEL Add BRAKE", "DOUBLE ACCEL"};
 const char *kEzEnemyLevelNames[3] = {"LOW", "NORMAL", "HIGH"};
 

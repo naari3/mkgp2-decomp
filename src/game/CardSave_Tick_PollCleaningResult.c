@@ -4,9 +4,8 @@ extern unsigned char Sci2Card_SendCmdCleaning(struct Sci2Card *card);
 #include "game/Sci2Card_Status.h"
 extern void Backup_PublishShadowCopy_Inline(void);
 extern int g_cardCmdSubStep;
-extern unsigned char g_cardInReader;
+#include "game/Sci2CardRW.h"
 extern unsigned char g_cardSaveMode;
-extern unsigned char g_cardReceiptTestFlag;
 extern unsigned char g_cardSaveCleaning;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;

@@ -67,7 +67,7 @@ struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 #include "game/SceneDrawList.h"
 #include "game/TransitionEffect.h"
 void SoundChannels_ClearAll(void);
-void CourseObjectManager_Init(void);
+#include "game/DrawEffectPoolFns.h"
 #include "game/clGameMain.h"
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/clItemBoxManager.h"
@@ -80,7 +80,6 @@ void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 void Object_SetJObjScaleXYZ(struct clNormal3D *o, float x, float y, float z);
 
 #include "game/CourseEnvironment.h"
-void DrawEffect_TickAndCull(void);
 void HSD_StateInvalidate(int mask);
 #include "game/TransparentDraw.h"
 #include "game/types/clScreenEffect.h"
@@ -88,7 +87,6 @@ void HSD_StateInvalidate(int mask);
 extern void Vec3c_Dtor();
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/MemoryManager_Alloc.h"
-void VfxSlotMgr_Shutdown(void);
 void __destroy_arr(void *block, void *dtor, unsigned long size, unsigned long count);
 void __dt__7ResCtrlFv(void);
 extern void *__vt__9clCGameDK[];

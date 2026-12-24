@@ -21,7 +21,7 @@ unsigned char YesNo_IsOpen();
 int Sci2Card_PollResponseStatusTri();
 void UiSE_CountdownTick(int);
 extern const int g_mnProceedButtons;
-extern const int g_cardMenuRetryTimeouts[];
+#include "game/UISeHelpers.h"
 extern PlayerData g_playerData;
 struct InputManager;
 struct InputManager *GetInputManager(void);
@@ -34,7 +34,7 @@ int CardErr_CheckRead(int code);
 int CardErr_CheckEject(int code);
 clMnSetting *clMnSetting_GetInstance(void);
 #include "game/clGame.h"
-void MsgPopup_Open(int id);
+#include "game/clMnPopup.h"
 int MenuInput_GetDir(InputPlayer *input);
 void UiSE_SelectChange(void);
 }

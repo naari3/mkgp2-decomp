@@ -56,13 +56,11 @@ extern const char g_printerCheckerMsgs[], g_printerCleaningMsg[], g_printerClean
 extern const char lbl_80312F8C[], lbl_80312FA0[];
 void DebugPrintf(const char *, ...);
 struct Sci2Card;
-unsigned char Sci2Card_IsStatusOkNonTerm(struct Sci2Card *);
+#include "game/Sci2Card_Status.h"
 int Sci2Card_ClassifyStatusToCode();
-int Sci2Card_GetPrintErrorCode();
 unsigned char Sci2Card_IsCardInReader();
 unsigned char Sci2Card_BeginSpace();
 unsigned char Sci2Card_WaitPingStatus();
-void Sci2Card_SendCmdRetry(struct Sci2Card *, int);
 void CardPrintJob_KickFontTransfer();
 unsigned char CardPrintJob_TickFontTransfer(void *);
 void ServiceLatchAux96_Set(int);
@@ -74,9 +72,7 @@ void ServiceButtonExtra_Set(int);
 unsigned char ServiceEnable_Get();
 unsigned char GetVBlankFlag();
 unsigned char Backup_GetMinutesSinceBoot(int);
-void card_eject_init();
-unsigned char card_eject_state_machine();
-void card_send_cleaning_cmd_init();
+#include "game/Sci2CardRW.h"
 void CardPrinterChecker_StartCleaningJob(PrintState *);
 unsigned char CardTaskPrintJob_IsRunning_Thunk(PrintState *);
 unsigned char CardTaskPrintJob_IsSuccess(PrintState *);

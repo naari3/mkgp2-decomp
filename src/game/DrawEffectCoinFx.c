@@ -26,6 +26,7 @@ extern void DrawEffect_NoopUpdate(DrawEffect *self);
 
 /* The definitions take the position by address (see the wrappers below). */
 #include "game/Item.h"
+#include "game/SoundMgr_SE.h"
 static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float a, float b, float c) { return Item_ProbeForwardGroundPitch(&pos, a, b, c); }
 static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float a, float b, float c) { return Item_ProbeLateralGroundPitch(&pos, a, b, c); }
 
@@ -52,20 +53,9 @@ unsigned char g_spinBurstResIdsB[6] = { 0x44, 0x45, 0x46, 0x47, 0x48, 0 };
 
 
 
-extern int SoundMgr_CountActiveSEInstances(int sound);
 
-extern void SoundMgr_PlaySE_Positional(int id, Vec pos, int a);
 
-#ifdef __MWERKS__
-extern void SoundMgr_PlaySE_WithChannel(int sound, Vec position, int channel);
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void SoundMgr_PlaySE_WithChannel(int sound, const Vec *position, int channel);
-static inline void SoundMgr_PlaySE_WithChannel_ByValue(int sound, Vec position, int channel) { SoundMgr_PlaySE_WithChannel(sound, &position, channel); }
-#define SoundMgr_PlaySE_WithChannel SoundMgr_PlaySE_WithChannel_ByValue
-#endif
 
-void SoundMgr_StopSE_OrSpecial(int id, int handle);
 
 
 

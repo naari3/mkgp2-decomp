@@ -180,7 +180,7 @@ extern "C" int ItemEffectMgr_TickPickLowestTimer(RearTargetPicker *self)
     for (i = 0; i < 8; i++) {
         self->ResetEntry(&entries[i]);
         if (PMF_IS_SET(self->find)) {
-            PMF_CALL(self, self->find)(GetKartSlotKartVariant(i), &entries[i]);
+            PMF_CALL(self, self->find)(RaceSlot_GetDriverPtr(i), &entries[i]);
         }
     }
     best = -1;

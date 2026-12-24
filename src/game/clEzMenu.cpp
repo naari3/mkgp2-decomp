@@ -2,6 +2,11 @@
 #include "game/InputButtons.h"
 /* The counters of game/FlowScene.h, with the base destructor inline and
  * clIntCounter's destructor (defined at the end) as its key function. */
+/* clSceneInterface has no key function, so this unit writes a weak table
+ * for it; the linker keeps an earlier unit's and zero-fills this one, the
+ * 0x18 zero bytes behind clCounterInterface's (also weak) at the end of
+ * the unit's .data. */
+#define CLSCENEINTERFACE_WEAK_TABLE
 #define CLCOUNTERS_INLINE_BASE_DTOR
 #define CLINTCOUNTER_DTOR_KEY
 #include "game/types/clEzMenu.h"

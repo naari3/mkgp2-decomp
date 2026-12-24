@@ -1,7 +1,7 @@
 #include "game/BootDispatcher.h"
 
 extern int g_abortReceiptStep;
-extern unsigned char g_cardInReader;
+#include "game/Sci2CardRW.h"
 extern unsigned char g_abortReceiptPending;
 
 /* 0x80092408: abort a pending card session when the service latch fires. */

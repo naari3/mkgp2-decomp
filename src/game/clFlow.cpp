@@ -148,7 +148,7 @@ clSceneInterface *clMnSystem_Create();
 MenuModeBase *__dynamic_cast(clSceneInterface *, int, char *, char *, int);
 void CupRoundTable_GetInstance(); void JobRunner_GetInstance();
 void CreditHud_Draw(CreditHud *); void CreditHud_Update(CreditHud *);
-void SetTimerModeEnabled(int); int SetCourseParams(int,int,int,int);
+int SetTimerModeEnabled(int); int SetCourseParams(int,int,int,int);
 int GetDisplayBufferIndex();
 void SetKartVariant(int); void SetTableVariant(int);
 void SpriteHandle_ResetAll(); void clRom_PurgeAll();
@@ -240,7 +240,7 @@ extern Sprite *g_flowHintSpriteA, *g_flowHintSpriteB;
 void PcbLink_Destroy(); void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 void ProcessSystemTick(const char *msg); void PcbSlot_ResetScratchAreas(); void CommBroadcast_ClearTable(); void SyncSlot_Reset();
 unsigned char PreloadResource(int); int FlowTimer_Set(float);
-int CountPeersWithRole(int); void SetLocalPcbRole(int); void SetTimerModeEnabled(int);
+int CountPeersWithRole(int); void SetLocalPcbRole(int); int SetTimerModeEnabled(int);
 unsigned char PlayerData_IsCurrentCupStageCleared(PlayerData *);
 void FlowCoinDisplay_Show(int);
 }

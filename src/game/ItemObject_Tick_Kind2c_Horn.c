@@ -47,11 +47,8 @@ extern void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const unsign
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
 #endif
 #include "game/DrawEffectSpawn.h"
+#include "game/SoundMgr_SE.h"
 extern void Effect_KartTrailRes3A_Update(DrawEffect *self);
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
-extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
 
 static inline void ScaleKey_Eval(ScaleKey *k, float x, float *out)
 {
@@ -73,7 +70,6 @@ void ItemObject_Tick_Kind2c_Horn(ItemObject *self)
     Vec pos;
     FloatTriple a;
     FloatTriple b;
-    Vec sePos;
     DrawEffect *e;
     float *out;
     ScaleKey *k;
@@ -135,8 +131,7 @@ void ItemObject_Tick_Kind2c_Horn(ItemObject *self)
             e->driver = w->driver;
             Effect_KartTrailRes3A_Update(e);
         }
-        sePos = self->position;
-        SoundMgr_PlaySE_Positional(0x8D, &sePos, 0);
+        SoundMgr_PlaySE_Positional(0x8D, self->position, 0);
         w->blast = 0;
     }
     if (self->sprite.anim == 1 && self->sprite.state == 1) {

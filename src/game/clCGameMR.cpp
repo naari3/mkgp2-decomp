@@ -58,7 +58,7 @@ typedef clCGameMR SuikaBall;
 
 extern "C" {
 #include "game/CourseEnvironment.h"
-extern void DrawEffect_TickAndCull(void);
+#include "game/DrawEffectPoolFns.h"
 extern void GXBegin(int type, int fmt, unsigned short n);
 extern void GXClearVtxDesc(void);
 extern void GXLoadPosMtxImm(void *mtx, unsigned int id);
@@ -130,7 +130,6 @@ void __dt__7clCGameFv(void *p, int flag);
 extern Deletable *g_itemBoxManager;
 extern char __vt__9clCGameMR[];
 void SoundChannels_ClearAll(void);
-void CourseObjectManager_Init(void);
 #include "game/clGameMain.h"
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/clItemBoxManager.h"

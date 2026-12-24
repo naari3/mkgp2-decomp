@@ -6,16 +6,7 @@
  * copies live in Sci2Card_PrintReceipt.c; the session ticks inline them. */
 
 extern struct Sci2Card *Sci2Card_Singleton_Get(void);
-extern unsigned char Sci2Card_IsIdleOrExhausted(struct Sci2Card *card);
-extern unsigned char Sci2Card_IsStatusOkNonTerm(struct Sci2Card *card);
-extern unsigned char Sci2Card_IsStatus3Five(struct Sci2Card *card);
-extern unsigned char Sci2Card_IsRetryExhausted(struct Sci2Card *card);
-extern unsigned char Sci2Card_IsStatus2Two(struct Sci2Card *card);
-extern unsigned char Sci2Card_IsStatus2One(struct Sci2Card *card);
-extern unsigned char Sci2Card_IsStatus2Three(struct Sci2Card *card);
-extern unsigned char Sci2Card_IsStatus2Five(struct Sci2Card *card);
-extern unsigned char Sci2Card_IsStatus2A(struct Sci2Card *card);
-extern unsigned char Sci2Card_GetResponseStatus(struct Sci2Card *card, unsigned char *a, unsigned char *b, unsigned char *c);
+#include "game/Sci2Card_Status.h"
 extern unsigned char ServiceLatch_CheckTriggered(void);
 extern unsigned char Sci2Card_IsStatus3Zero(struct Sci2Card *card);
 extern int Sci2Card_BuildScoreReceiptLine(int line);

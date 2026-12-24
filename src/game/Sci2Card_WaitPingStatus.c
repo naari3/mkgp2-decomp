@@ -1,9 +1,6 @@
 extern struct Sci2Card *Sci2Card_Singleton_Get(void);
 #include "game/Sci2Card_Status.h"
 
-extern int g_cardPrintErrorCode;
-extern int g_cardUnpackStatus;
-extern unsigned char g_cardInReader;
 #include "game/Sci2CardRW.h"
 
 /* Map the card's failure status to an error code (0 = not determined). */

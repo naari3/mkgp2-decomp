@@ -186,7 +186,7 @@ void DemoRace::Draw() {
             ItemObjectManager_Render();
             DrawEffect_TickAndCull();
             for (int i = 0; i < 8; i++) {
-                KartDriver *kart = GetKartSlotKartVariant(i);
+                KartDriver *kart = RaceSlot_GetDriverPtr(i);
                 if (kart) {
                     KartItem_TriggerStateAction(kart);
                     KartItem_IsAtStartSlot(kart);
@@ -465,7 +465,7 @@ DemoRace::DemoRace(void *desc, int record) {
     g_itemSelects[1] = 0;
     g_itemSelects[2] = 0;
     g_itemSelects[3] = 0;
-    KartDriver *variant = GetKartSlotKartVariant(slot);
+    KartDriver *variant = RaceSlot_GetDriverPtr(slot);
     variant->localPlayer = 1;
     ItemSelect *select = new ItemSelect(slot, 0);
     g_itemSelects[0] = select;

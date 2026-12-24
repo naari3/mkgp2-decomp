@@ -1560,7 +1560,7 @@ static inline void Speed(clEnemyThinkBoxVScli *self, int kart) {
         min += bonus;
         max += bonus;
         if (AIItemSlot_GetItemUse(kart) != -1) {
-            AI_UseItem(Read_U32[kart], GetKartSlotKartVariant(AIItemSlot_GetItemTarget(kart)));
+            AI_UseItem(Read_U32[kart], RaceSlot_GetDriverPtr(AIItemSlot_GetItemTarget(kart)));
         }
         bonus = record->speedBonus;
         min += bonus;

@@ -6958,7 +6958,88 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
-## Two join candidates of tu_audit, one joined and one not (12-24, fable thread)
+## Zero words in front of a unit can belong to the unit before it (12-24 15:12Z, fable thread)
+
+NamCamFlow.cpp carried a FAKEMATCH array of nine zero words at 0x804E529C.
+They were never its own. The 0x30 zero bytes between clEzMenu's last live
+table and g_namCamTexCoords (0x804E5290..0x804E52C0) are three things:
+
+| Address | Size | What |
+|---|---|---|
+| 0x804E5290 | 0xC | clEzMenu.cpp's weak `__vt__18clCounterInterface`, zero-filled (was already there) |
+| 0x804E529C | 0x18 | clEzMenu.cpp's weak `__vt__16clSceneInterface`, zero-filled |
+| 0x804E52B4 | 0xC | padding: NamCamFlow's .data is 32-aligned |
+
+- clEzMenu.cpp now defines CLSCENEINTERFACE_WEAK_TABLE (the class has no
+  key function, as NamCamFlow_private.h already had it). The hint was in
+  .rodata all along: the unit carried the type name "clSceneInterface"
+  between "clEzMenu" and "clCounterInterface", so it had the class's RTTI
+  but our source gave it no table.
+- NamCamFlow's two GX vertex arrays (g_namCamTexCoords, g_namCamQuadPos,
+  GXSetArray in NamCamImage::Draw) are `__attribute__((aligned(32)))`,
+  like KartItemRender's image. Its .data starts at 0x804E52C0, the zero
+  array, its symbol and the unit's `#align4` key are gone.
+- Lesson for the counting: 0x24 zero bytes looked like "three 12-byte
+  tables" and sent three experiments after NamCamFlow's own weak tables.
+  Split a zero run by the neighbour's alignment first (0x804E52C0 is a
+  multiple of 32), then read the type names in the *previous* unit's
+  .rodata for a class with RTTI and no table.
+- The anchor rule of 14:31Z below does not hold as written: clEzMenu.o
+  has no `...data.0` symbol and no section-relative .data relocations,
+  and both weak duplicates at the end of its .data stay as zero words in
+  our link (`"#preserve_comment"` on or off makes no difference, tested on
+  KartAlertPanel 14:50Z). What the seven units have in common instead:
+  where the tables are removed (KartAlertPanel, clMnYesNoWindow,
+  HitMessageOverlay, NamCamFlow) each weak duplicate stands behind an
+  object that nothing refers to (the base list of a class whose table
+  the link drops); where they stay as zeros, the object before them is
+  live. Working model, not proven: the linker zero-fills a weak duplicate
+  in place, and removing a dead object takes the weak duplicates that
+  follow it along, up to the next live symbol.
+- Tried before the answer (15:08Z), for the record: the two arrays as
+  function-local statics of NamCamImage::Draw. Draw differs in 13 of 261
+  instructions and the arrays still come first in .data.
+- After adding a class with RTTI to a unit, the `@N` names behind it
+  shift; `fix_at_keys.py --rank` reported "@1271 has 0 objects" and left
+  three keys (two type names, one base list) for the hand:
+  read `readelf -s` of the new object against the target's order.
+
+## A literal that comes too early in the pool: an unread object the linker dropped (12-24, fable thread)
+
+- clEzTop.cpp: "BATTLE" stands in .sdata2 right behind "REVERSE", far
+  ahead of kEzGameModeNames, the only table that uses it. The source had
+  a named `static const char kEzBattle[]` placed there and the table
+  pointing at it. Literals are pooled, so the plain reading is an object
+  between the two tables that used "BATTLE" first and that nothing reads.
+- An unreferenced global in .sdata is taken out by the linker and the gap
+  closes (.sdata is not reached through an anchor). So
+  `const char *kEzBattleName = "BATTLE";` between the tables, with the
+  plain literal back in kEzGameModeNames, gives the target image: the
+  object file has four bytes more of .sdata and the link drops them.
+- The mark stays, as an assumed object (its name and type are guesses),
+  but the tables are now written the natural way. Use this before
+  rewiring a table to a named string.
+
+## Two never-called stand-ins the new lenses do not remove (12-24, fable thread)
+
+- csSceneCoinMilage.cpp, CoinMilage_FadeInUnlinked (its 0.0, 1.0, 1/30
+  open the pool). Update starts a fade with the same three values, so the
+  stand-in was tried as an ordinary helper called from there: the unit is
+  `-inline deferred,noauto`, the call stays a `bl`, and the text is 32
+  bytes short. The ordinary-function lens needs `auto`; check the unit's
+  flags first.
+- clFlowGpPlease.cpp, the three dynamic_cast probes (they put the name
+  "nsMenuUtil::clMenuNode" in front of "nsFlowGpPlease::clItemInfoNode").
+  Tried with clMenuNode's weak table in the unit (MENUNODE_WEAK_TABLE, as
+  in clFlowBtPlease) and no probes: the first two names come out right
+  without their probes, but the weak tables are written in the order
+  clItemInfoNode, clFilterNode, clMenuNode, and a class's name is made
+  with its own table, the base's name right behind it. Moving
+  ~clMenuNode's definition to the end of the file (it is then generated
+  second) and giving Update and Draw in-class bodies change neither
+  order. The target needs clMenuNode's type data made before
+  clItemInfoNode's; what does that without a cast is not found.
+
 
 - clFlowItem.cpp + ItemSelectChoiceInit.cpp (shared g_itemGridIds): one
   file. The second unit was RefillChoice's constructor alone, with no
@@ -7028,6 +7109,9 @@ adjacent, is the home.
   table or object is already written at the time the function that
   refers to it is generated (the -inline deferred class action before the
   constructor, TaMode_FrameUpdate.cpp's header comment).
+- SOLVED 15:12Z: the nine words are clEzMenu's weak clSceneInterface
+  table plus alignment padding, see "Zero words in front of a unit can
+  belong to the unit before it" above. The reading below was wrong.
 - NamCamFlow.cpp's nine zero words (FAKEMATCH array) read with this: the
   target's .data there is 0x114 bytes, exactly the three zero tables, the
   two arrays, and the tables and base lists the unit keeps, in one run.

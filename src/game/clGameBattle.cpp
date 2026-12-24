@@ -486,7 +486,7 @@ extern PathManager *g_vsPathManager;
 
 void ItemShowcase_dtor(void *, int);
 
-void VfxSlotMgr_Shutdown(void);
+#include "game/DrawEffectPoolFns.h"
 #include "game/ClRomTable_PurgeAll.h"
 void Tachometer_Destroy();
 void HitMessageOverlay_Destroy();

@@ -39,7 +39,7 @@ void Jyugemu_ReverseFlag_Render(void *p);
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
 #include "game/CalcSoundDirection.h"
-void DrawEffect_TickAndCull(void);
+#include "game/DrawEffectPoolFns.h"
 #include "game/CoinSystem.h"
 #include "game/clItemBoxManager.h"
 #include "game/TransitionEffect.h"
@@ -117,7 +117,7 @@ extern "C" void BtMode_RenderFrame(clGameTimeAttack *self)
             self->hud->DrawMasked(g_hudPartMask2 | g_hudPartMask1 | g_hudPartMask10 | g_hudPartMask11 | g_hudPartMask13 |
                                        g_hudPartMask7 | g_hudPartMask14 | g_hudPartMask15 | g_hudPartMask16);
             for (i = 0; i < 8; i++) {
-                KartDriver *kart = GetKartSlotKartVariant(i);
+                KartDriver *kart = RaceSlot_GetDriverPtr(i);
                 if (kart != 0) {
                     KartItem_TriggerStateAction(kart);
                     KartItem_IsAtStartSlot(kart);
