@@ -223,11 +223,11 @@ void SpriteSlot_SetTranslateDxDy(SpriteSlot *slot, float dx, float dy)
 /* ---- SpriteSlot_SetJointScaleByName.c ---- */
 /* Scale a named joint of the slot's object. */
 
-extern void JObj_SetScale(void *object, void *jobj, float x, float y, float z);
+extern void JObj_SetScale(void *object, struct HSD_JObj *jobj, float x, float y, float z);
 
 void SpriteSlot_SetJointScaleByName(SpriteSlot *self, const char *name, float x, float y, float z)
 {
-    void *jobj;
+    HSD_JObj *jobj;
 
     if (self != 0) {
         jobj = ResolveJointByName(self->object, (char *)name);
@@ -240,12 +240,12 @@ void SpriteSlot_SetJointScaleByName(SpriteSlot *self, const char *name, float x,
 /* ---- SpriteSlot_SetJointVisibilityByName.c ---- */
 /* Show or hide a named joint of the slot's object. */
 
-extern void JObj_Show(struct clNormal3D *object, void *jobj, int flag);
-extern void JObj_Hide(struct clNormal3D *object, void *jobj, int flag);
+extern void JObj_Show(struct clNormal3D *object, struct HSD_JObj *jobj, int flag);
+extern void JObj_Hide(struct clNormal3D *object, struct HSD_JObj *jobj, int flag);
 
 void SpriteSlot_SetJointVisibilityByName(SpriteSlot *self, const char *name, int flag, signed char hide)
 {
-    void *jobj;
+    HSD_JObj *jobj;
 
     if (self != 0) {
         jobj = ResolveJointByName(self->object, (char *)name);

@@ -19,7 +19,7 @@
 
 extern void Item_AccelClampVelocity(struct ItemObject *, float accel, float maxv);
 extern void Item_DecayVelocityScalar(struct ItemObject *, float k);
-extern int Item_CheckWallCollision(struct ItemObject *, void *, int mode);
+extern int Item_CheckWallCollision(struct ItemObject *, struct Vec *, int mode);
 #ifdef __MWERKS__
 extern void Item_BounceOffWall(float restitution, float c, struct ItemObject *, Vec normal, int a, int b);
 #else
@@ -349,7 +349,7 @@ void TaruItem_Tick_HeldAndHoming_25(ItemObject *self, ItemWorkCommon *sub)
             self->mode = 4;
             return;
         }
-        if (Item_CheckWallCollision(self, (float *)&wallResult, 0) != 0) {
+        if (Item_CheckWallCollision(self, &wallResult, 0) != 0) {
             if (sub->bounces != 0) {
                 sub->bounces = sub->bounces - 1;
             }
