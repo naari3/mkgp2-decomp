@@ -1231,11 +1231,7 @@ struct SpeedInitOwner {
     SpeedInitOwner(clCarObject *kart);
     ~SpeedInitOwner();
 };
-struct EffectSteering {
-    char opaque[0x4c];
-    EffectSteering(clCarObject *, unsigned char);
-    ~EffectSteering();
-};
+#include "game/types/EffectSteering.h"
 #include "game/types/KartEffectFadeTransit.h"
 #include "game/types/clPlayCamera.h"
 #include "game/InputCmd.h"
