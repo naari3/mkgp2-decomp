@@ -54,7 +54,6 @@
  * reels); defined below with clCamera. */
 class clACamera;
 
-struct VfxVec;
 struct GXColorB {
     unsigned char r, g, b, a;
 };
@@ -204,7 +203,6 @@ void clDrawMan_Buckets_Reset(VObj *dm);
 void clDrawMan_EndFrame_NoOp(VObj *dm);
 void HSD_TObjSetReflectionOffset(float u, float v);
 void HSD_TObjClearReflectionOffset(void);
-float BuildOrientationFromYaw(float yaw);
 void CObj_GetInterest(void *cam, void *out);
 void CObj_GetEyePosition(void *cam, void *out);
 void *DrawEffect_SpawnByType(unsigned char type);
@@ -212,25 +210,20 @@ void HSD_JObjSetupMatrixSub(void *jobj);
 #include "game/ItemEffectBus.h"
 void ItemObjectManager_Update(void);
 void *KartDriver_GetJointByIdx(void *drv, int idx);
-float Mtx44_GetPitchOfPosZ_Padded(void *m);
-void Mtx44_GetTranslation_RowMajor(void *out, void *m);
-float Mtx44_GetYawOfPosZ_Padded(void *m);
+#include "game/MathLib.h"
 void PSMTXCopy(const void *src, void *dst);
 unsigned char *PcbSyncTable_Ptr(void);
 void RenderObj_ItemStateMachine_Timed(struct KartDriver *o, int a, float b, float c);
 void SceneRender_SetViewportRect(void *cam, float a, float b, float c, float d, float e, float f);
-void Vec3_Copy(void *dst, void *src);
 #ifdef __MWERKS__
-void VfxSlotMgr_Update(struct VfxVec eye, struct VfxVec target);
+void VfxSlotMgr_Update(struct Vec eye, struct Vec target);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md.
- * VfxVec is not complete yet here, so the call is rewritten by a macro
- * instead of an inline wrapper; the callers pass named locals. */
-extern void VfxSlotMgr_Update(struct VfxVec *, struct VfxVec *);
+ * The call is rewritten by a macro; the callers pass named locals. */
+extern void VfxSlotMgr_Update(struct Vec *, struct Vec *);
 #define VfxSlotMgr_Update(eye, target) VfxSlotMgr_Update(&(eye), &(target))
 #endif
 void __assert(char *file, int line, char *expr);
-float Vec3_DistanceSqrt(void *a, void *b);
 #include "game/KartPreview.h"
 VoiceClip *VoiceClip_Get(int id);
 extern unsigned int g_pcbSyncReady;
@@ -1154,9 +1147,6 @@ struct CourseCamAnim {
     float frame;
 };
 
-struct VfxVec {
-    float x, y, z;
-};
 
 static inline unsigned char JObjMtxIsDirty(void *j) {
     if (j == 0) {
@@ -1759,8 +1749,8 @@ inline void clCSPartsExplain::Update() {
         CoinSystem_TimedUpdate();
     }
     {
-        VfxVec eye;
-        VfxVec target;
+        Vec eye;
+        Vec target;
         CObj_GetEyePosition(this->cam, &eye);
         CObj_GetInterest(this->cam, &target);
         ItemObjectManager_Update();
@@ -2085,8 +2075,8 @@ inline void clCSPartsSales::Update() {
         TextRenderer_Draw(TextRenderer_GetInstance(), (char *)this->arr + 0x230, 0);
     }
     {
-        VfxVec eye;
-        VfxVec target;
+        Vec eye;
+        Vec target;
         CObj_GetEyePosition(this->cam, &eye);
         CObj_GetInterest(this->cam, &target);
         ItemObjectManager_Update();
@@ -2713,7 +2703,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
 }
 void clCSPartsSales2::Update() {
     int i;
-    VfxVec scissor;
+    Vec scissor;
 
     if (!this->done) {
         this->timer++;
@@ -2830,7 +2820,7 @@ void clCSPartsSales2::Update() {
         case 1: {
             void *eff = DrawEffect_SpawnByType((unsigned char)this->script[this->scriptIdx].arg);
             if (eff != 0) {
-                VfxVec pos = *(const VfxVec *)&kSales2ZeroPos;
+                Vec pos = *(const Vec *)&kSales2ZeroPos;
                 if (this->script[this->scriptIdx].joint != 0 && this->models[this->mode] != 0) {
                     void *jobj = ResolveJointByName(this->models[this->mode], (char *)this->script[this->scriptIdx].joint);
                     if (jobj != 0) {
@@ -2889,8 +2879,8 @@ void clCSPartsSales2::Update() {
         }
     }
     {
-        VfxVec from;
-        VfxVec to;
+        Vec from;
+        Vec to;
         for (i = 0; i < 11; i++) {
             if (this->drivers[i] != 0) {
                 void *jobj = 0;
@@ -2938,8 +2928,8 @@ void clCSPartsSales2::Update() {
         this->env->UpdateAndCullZones_Timed();
     }
     {
-        VfxVec eye = *(const VfxVec *)&kSales2CamEye;
-        VfxVec target = *(const VfxVec *)&kSales2CamTarget;
+        Vec eye = *(const Vec *)&kSales2CamEye;
+        Vec target = *(const Vec *)&kSales2CamTarget;
         if (this->objs[this->mode] != 0) {
             CObj_GetEyePosition(this->objs[this->mode], &eye);
             CObj_GetInterest(this->objs[this->mode], &target);
