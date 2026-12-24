@@ -8941,3 +8941,20 @@ marked HEAD form gives 10 (relocation noise only), so 10 means matched.
   0xAC0 against 0xAC8, the frsp go missing).
 - 4686 Projectile: `Vec3c v(mv->velocity)` with one length gives about 30
   lines; the target keeps two velocity copies and rounds the loaded values.
+
+## Owner headers typed, and the ones left void * (lane 2, 12-24)
+
+- `StrPcbDevice.h` and `clGame.h` (`GetCourseScene3D` now returns
+  `struct clCamera *`) took real types with no other change: a clean build
+  stayed byte-identical and host_check accepted every includer. Try the owner
+  header first; a probe is `rm -rf build/GNLJ82/src; ninja -k 0` and a count
+  of the FAILED lines.
+- `KartItem.h`: typing the `void *kart` parameters as `struct KartDriver *`
+  breaks 7 units (ItemSelect, Item.c, RaceScene_RenderFrame/_RenderPass,
+  BtMode_RenderFrame, RivalRun, clEnemyRunInterface). Their callers hold the
+  kart as `void *`, and private headers (ItemBoxProcessPickupPrivate.h,
+  PhysicsCollisionPrivate.h) repeat the old `void *` declarations, which C++
+  then calls an illegal overload. Only `KartMovement_EquipItem` is typed so far.
+- Stand-in console classes (`MiyoshiDisplay`, `BootDisplay`, 0xD8 bytes) are
+  `DisplayContext`: the ctor key in extab_user_renames.json becomes
+  `__ct__14DisplayContextFv` (sed on that line) and the output is unchanged.
