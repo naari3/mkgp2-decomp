@@ -381,7 +381,16 @@ struct RunnerOwner {
  * this area's pooled layout tables (positions, rotations in degrees, scales).
  * fakematch (permuter): the slot cursor `c` walks the holder 4 bytes at a
  * time so that the parts pointer gets the target's register; the natural code
- * is `h->parts[i]` with i as the loop index. */
+ * is `h->parts[i]` with i as the loop index.
+ * Tried 12-24: `parts[i]` (also through a holder local, a `clCSModel **`
+ * local indexed by i, or a reference to the slot) gives the target's
+ * instructions with the same cursor (base = this, offset 4, stepped by 4);
+ * only the registers are permuted. The compiler's own cursor takes r31 ahead
+ * of the three declared table pointers (r30..r28), the target has the
+ * tables in r31..r29 and the cursor in r28, which is what a variable declared
+ * after them gets. With all three tables indexed too the registers follow
+ * the first use in the loop (parts, pos, scale, rot). `clCSModel **p =
+ * parts; *p ...; p++` has the right registers and the base this + 4. */
 
 class clCSSceneAccolade : public clSceneInterface {
 public:
