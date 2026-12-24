@@ -22,7 +22,7 @@ void Object_BindMatrixSource(void *obj, float m[3][4], int flag);
 void Object_ClearAnimBinding(struct clNormal3D *);
 void Object_DriveAnimMatrix(struct clNormal3D *obj);
 void Object_DtorWithGXSync(void *, int);
-void Object_GetJObjPositionVec(struct clNormal3D *obj, void *pos);
+int Object_GetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
 int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 void Object_SetColorAlphaOnly(struct clNormal3D *, float, int);
 void Object_SetColorRGBA(struct clNormal3D *obj, int, float r, float g, float b, float a);

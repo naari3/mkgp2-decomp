@@ -336,7 +336,7 @@ extern struct clDrawManager *g_drawManager;
 extern void SpriteSlot_Render(void *object);
 extern void Object_SetColorRGBA(struct clNormal3D *object, int joint, float r, float g, float b, float a);
 extern void JObjTree_TranslateAndMul(struct clNormal3D *object, float u, float v, struct HSD_JObj *jobj);
-extern void Object_GetJObjPositionVec(struct clNormal3D *object, Vec *out);
+extern int Object_GetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
 extern void clDrawMan_AddSorted_DepthRange(void *man, void (*draw)(void *), void *obj,
                                            float x, float y, float z, float depth);
 extern void clDrawMan_AddSorted_NoDepthBias(void *man, void (*draw)(void *), void *obj,

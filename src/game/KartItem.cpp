@@ -1884,7 +1884,7 @@ clNormal3D *KartDriver_GetJObjRootIfReady(KartDriver *self) {
 #include "game/types/Vec.h"
 #include "game/ItemEffectBusPrivate.h"
 extern struct clCamera *GetCourseScene3D(void);
-extern void Object_GetJObjPositionVec(clNormal3D *obj, Vec *out);
+extern int Object_GetJObjPositionVec(struct clNormal3D *object, struct Vec *position);
 extern float PSVECSquareDistance(const Vec *a, const Vec *b);
 #include "game/Cull_SphereInFrustum.h"
 extern unsigned char IsRaceStarted(void);
