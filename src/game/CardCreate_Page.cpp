@@ -1843,7 +1843,7 @@ clTestMode::clTestMode(int pageId_)
 clTestMode::~clTestMode()
 {
     DisplayContext *ctx;
-    Sprite_Destroy(g_testModeSprite, 1);
+    delete g_testModeSprite;
     g_testModeSprite = 0;
     SpriteSystem_End(0);
     SpriteSystem_EnsureInit();

@@ -8126,6 +8126,7 @@
     "@1588": "Sci2Card_RegisterReceiptBuffersCleanup_bss_805AC5E4"
   },
   "src/game/CardCreate_Page.cpp": {
+    "__dt__6SpriteFv": "Sprite_Destroy",
     "SetSteeringCalibration__12clInputJAMMAFi": "JvsInput_SetSteeringCalibration",
     "SetAccelCalibration__12clInputJAMMAFi": "JvsInput_SetAccelCalibration",
     "SetBrakeCalibration__12clInputJAMMAFi": "JvsInput_SetBrakeCalibration",
