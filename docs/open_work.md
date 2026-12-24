@@ -756,7 +756,16 @@ sdata2_806DBFE0 is gone (12-24: ContinueScene.cpp owns it).
 - rodata_803BFF40 (the card menu timeouts) is UISeHelpers.c's since 12-24:
   it opens the .rodata after clCardErrCheck's, 8-aligned (lane 2).
 - Others with one reader but outside its unit's range: rodata_802E9828
-  (Terrain), rodata_803BFEF8 (clCardErrCheck, needs the RTTI string, above),
+  (Terrain; measured 12-24 by the fable thread: Terrain_WallEdgeTest
+  matches only when the zero segment is declared without `const`. Every
+  const form, static, global, array, function-local, or extern const with
+  the definition behind the function, gives the same 19 different
+  instructions, and a local `= { 0 }` initialiser copies with four lwz.
+  So Terrain.c saw a non-const declaration while the object lies in
+  .rodata: it is defined `const` in another file. By link order that file
+  is one of the data-less units between clRom.cpp and StrPcbDevice.cpp:
+  CollisionFile_FixupPointers.c, StrPcb_988.c, QuadFrame.cpp, StrPcb.c;
+  nothing yet says which), rodata_803BFEF8 (clCardErrCheck, needs the RTTI string, above),
   rodata_803F1C9C (MWRTTI bad_cast
   strings, runtime library).
 
