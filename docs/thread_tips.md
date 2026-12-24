@@ -6877,6 +6877,26 @@ temporaries of the operand on its left, so it is coloured before them and
 gets the lower register; a named local is numbered before all of them.
 (`python3 tools/mwtrace.py ... --only PCODE` shows the vreg numbers.)
 
+## 0/1 made twice (`neg; or; srwi` two times): an enum between the two tests (12-24)
+
+Same family as the enum conditional above. CourseEnvironment::Load passes
+"is the round reversed" to WarpDashMgr_GetOrCreate and the target turns the
+flag into 0/1 twice. Every int, bool or unsigned char helper, nested up to
+three deep, is folded into one test; the fakematch kept both with
+`opt_dead_assignments off`. With an enum in between both stay:
+
+    enum RoundDirection { ROUND_FORWARD, ROUND_REVERSE };
+    static inline RoundDirection GetRoundDirection() {
+        return g_reverseRoundFlag != 0 ? ROUND_REVERSE : ROUND_FORWARD;
+    }
+    ... GetRoundDirection() != ROUND_FORWARD ...
+
+The conditional with arms 1 and 0 is the first `neg; or; srwi`, the
+comparison of the enum value is the second. A cast `(RoundDirection)(flag
+!= 0)` in the helper folds again; it has to be the conditional. Wherever
+the optimizer "should" have simplified an int expression and the target did
+not, try an enum type for the value before reaching for a pragma.
+
 ## Every saved register one off: one temporary too many (12-24)
 
 Symptom: all instructions right, the saved registers permuted through the
