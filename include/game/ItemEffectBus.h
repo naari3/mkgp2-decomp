@@ -5,18 +5,20 @@
  * by tools/owner_header.py from the callers' own declarations). */
 
 
+struct ItemEffectBus;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void ItemEffectBus_ApplyItemConfirm(void *, int);
-void ItemEffectBus_ApplyItemEventClear(void *, int);
-void ItemEffectBus_ApplyItemEventSet(void *, int, int);
-unsigned char ItemEffectBus_ArmTornadoAndQuery(void *bus, int id);
-void ItemEffectBus_ClearMask(void *bus, unsigned long long mask);
-void ItemEffectBus_OrMask(void *, unsigned long long);
-void ItemEffectBus_SnapshotAndFullReset(void *bus);
-void ItemEffectBus_TickTornadoCooldown(void *bus);
+void ItemEffectBus_ApplyItemConfirm(struct ItemEffectBus *bus, int);
+void ItemEffectBus_ApplyItemEventClear(struct ItemEffectBus *bus, int);
+void ItemEffectBus_ApplyItemEventSet(struct ItemEffectBus *bus, int, int);
+unsigned char ItemEffectBus_ArmTornadoAndQuery(struct ItemEffectBus *bus, int id);
+void ItemEffectBus_ClearMask(struct ItemEffectBus *bus, unsigned long long mask);
+void ItemEffectBus_OrMask(struct ItemEffectBus *bus, unsigned long long);
+void ItemEffectBus_SnapshotAndFullReset(struct ItemEffectBus *bus);
+void ItemEffectBus_TickTornadoCooldown(struct ItemEffectBus *bus);
 
 #ifdef __cplusplus
 }

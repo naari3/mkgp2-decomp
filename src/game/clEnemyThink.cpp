@@ -37,8 +37,6 @@ extern int g_roundIndex, g_cupId;
 extern "C" {
 #include "game/EnemyItemTable.h"
 extern int EnemyItemTable_GetEffectKind(void *, int);
-extern void TornadoEffect_ApplyItemVisual_Compact(void *, int, int);
-extern void TornadoEffect_ApplyItemVisual_Primary(void *, int);
 void AI_UpdateItemEffects(class clEnemyThink *self);
 }
 
@@ -102,10 +100,9 @@ static inline void ItemVectorLength(float &value) {
 extern "C" const int kEnemyItemVariants[3];
 
 extern "C" {
-extern int EnemyParam_RollRandRange(void *self);
-extern unsigned int EnemyRun_GetWaypointIndex(void *ctx);
+extern int EnemyParam_RollRandRange(clEnemyThink *self);
+extern unsigned int EnemyRun_GetWaypointIndex(clEnemyRunInterface *ctx);
 #include "game/KartItemRender.h"
-extern void TornadoEffect_SubmitRender(void *item);
 
 }
 struct KCMatrix {
@@ -149,16 +146,15 @@ extern void *g_shadowAreaMgr;
 void *WarpDashMgr_GetInstance(int);
 int WarpZone_FindContaining(void *,float,float,float);
 void WarpZone_CalcExitPosition(void *, int, float *, float *, float *, float *, float, float, float);
-void PhysicsState_RenewLine(void *);
-void RenderObj_ToggleLapSegment(void *,int),KartPhysics_UpdateSmoothing(clEnemyRunInterface *);
-KCMatrix *PhysicsState_GetOrientMatrixPtr(void *);
-AIPosition *PhysicsState_GetPositionPtr(void *);
+void PhysicsState_RenewLine(clEnemyRunInterface *);
+void RenderObj_ToggleLapSegment(KartDriver *,int),KartPhysics_UpdateSmoothing(clEnemyRunInterface *);
+KCMatrix *PhysicsState_GetOrientMatrixPtr(clEnemyRunInterface *);
+AIPosition *PhysicsState_GetPositionPtr(clEnemyRunInterface *);
 void PSMTXMultVec(const void *,const void *,void *),PSVECAdd(const void *,const void *,void *),PSVECScale(const void *,void *,float);
-void TornadoEffect_SetTireStrengthAndRate(void *,float,float),TornadoEffect_SetTerrainTypes(void *,int,int);
 unsigned char Terrain_GetGroundHeightWithPenetration(const void *,float *,void *,int *,float);
-void TornadoEffect_SetMatrixRow0_5c(void *,float,float,float),TornadoEffect_SetModelMatrix(void *,const void *),TornadoEffect_Tick(void *,int);
+void TornadoEffect_SetMatrixRow0_5c(TornadoEffect *,float,float,float),TornadoEffect_SetModelMatrix(TornadoEffect *,const KCMatrix *);
 unsigned char ShadowAreaMgr_QueryPoint(void *,float,float,float);
-void TornadoEffect_TriggerShadowArea(void *),ItemEffectBus_TickTornadoCooldown(void *);
+void TornadoEffect_TriggerShadowArea(TornadoEffect *);
 unsigned char EnemyParam_IsDebugTextOn(struct clEnemyParam *);
 #include "game/Profiler.h"
 }
@@ -262,6 +258,7 @@ extern "C" {
 // Shared AI tuning curves, followed by kart bounds and attachment offsets.
 #include "game/speed_curves.h"
 #include "game/ItemEffectBus.h"
+#include "game/TornadoEffect.h"
 #include "game/types/clNormal3D.h"
 static const Vec sKartBounds = {9.6f, 9.6f, 12.0f};
 static const Vec sKartCorners[4] = {
@@ -302,7 +299,7 @@ static inline void TransformRearPoint(const Vec &point, const KCMatrix &matrix,
     }
 }
 
-static void *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat, Vec &left, Vec &right, Vec &normal, float &ground, int &color);
+static TornadoEffect *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat, Vec &left, Vec &right, Vec &normal, float &ground, int &color);
 static void HalfStep(clEnemyThink *self, Vec &velocity);
 extern "C" void KartController_Update(clEnemyThink *self) {
     if (!self->path) return;
@@ -347,7 +344,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     self->steering.p->Update();
     self->aux.p->Update();
     if(self->aux.p->ShouldSpin()) self->run.p->StartSpin();
-    void *bus=self->driver.p->itemBus;
+    ItemEffectBus *bus=self->driver.p->itemBus;
     ItemEffectBus_SnapshotAndFullReset(bus);
     self->Collide((KartDriver *)self->run.p->GetCollisionKartIdx());
     KCMatrix mat;
@@ -408,7 +405,7 @@ extern "C" void KartController_Update(clEnemyThink *self) {
     Vec offset,normal,right,left;
     float ground;
     int color;
-    void *tornado=UpdateTerrainColors(self,mat,left,right,normal,ground,color);
+    TornadoEffect *tornado=UpdateTerrainColors(self,mat,left,right,normal,ground,color);
     const Vec *offsetData=&sKartAttachOffset;
     offset.x=offsetData->x; offset.y=offsetData->y; offset.z=offsetData->z;
     TransformOffset(&mat,&offset);
@@ -577,7 +574,7 @@ void AI_SetMatrixYaw(clEnemyThink *self, float v) {
 /* 0x801E68B4: an item hits this kart */
 unsigned char clEnemyThink::ApplyIncomingItem(ItemObject *itemObj, int id) {
     clEnemyThink *self = this;
-    void *bus = self->driver.p->itemBus;
+    ItemEffectBus *bus = self->driver.p->itemBus;
     int item = itemObj->kind;
     if (!ItemEffectBus_ArmTornadoAndQuery(bus, item)) return 0;
     if (self->cooldown > 0) return 0;
@@ -663,7 +660,7 @@ unsigned char clEnemyThink::Collide(KartDriver *otherKart) {
 /* 0x801E6670, 0x801E65B8 */
 /* Start an item effect for `duration` frames: confirm it on the item bus
  * and show it on the tornado visuals. */
-static inline void EffectTimer_Start(clEnemyThink *self, void *bus, int &timer, int duration, int id)
+static inline void EffectTimer_Start(clEnemyThink *self, ItemEffectBus *bus, int &timer, int duration, int id)
 {
     timer = duration;
     ItemEffectBus_ApplyItemConfirm(bus, id);
@@ -673,7 +670,7 @@ static inline void EffectTimer_Start(clEnemyThink *self, void *bus, int &timer, 
 /* Count an item effect's timer down; when it runs out, clear the effect
  * from the item bus and the tornado visuals. Each timer is named after its
  * item event id (timer52 for 0x52). */
-static inline void EffectTimer_Expire(clEnemyThink *self, void *bus, int &timer, int id)
+static inline void EffectTimer_Expire(clEnemyThink *self, ItemEffectBus *bus, int &timer, int id)
 {
     if (timer > 0) {
         --timer;
@@ -720,7 +717,7 @@ unsigned char AI_IsItemIdle(clEnemyThink *self) {
 extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
     void *catalog;
     int category;
-    void *bus;
+    ItemEffectBus *bus;
     if (!self->item.p) return;
     if (self->restoreTimer > 0) {
         --self->restoreTimer;
@@ -857,8 +854,8 @@ extern "C" void AI_UpdateItemEffects(clEnemyThink *self) {
  * deferred inliner expands into their caller, but each is still compiled
  * here, so their literals (0.5f, then 1.0f and 10.0f) are pooled right
  * after Respond's, as in the target. */
-static void *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat, Vec &left, Vec &right, Vec &normal, float &ground, int &color) {
-    void *tornado=self->tornado.p;
+static TornadoEffect *UpdateTerrainColors(clEnemyThink *self, const KCMatrix &mat, Vec &left, Vec &right, Vec &normal, float &ground, int &color) {
+    TornadoEffect *tornado=self->tornado.p;
     TornadoEffect_SetTireStrengthAndRate(tornado,0.0f,1.0f);
     int c0,c1; // Inline locals permit the shared zero to coalesce.
     c0=0; c1=0;

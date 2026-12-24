@@ -12,6 +12,7 @@ double cos(double);
 }
 
 struct KartDriver;
+struct TornadoEffect;
 class clEnemyHitPostureInterface;
 class clEnemyHitNormal;
 class clEnemyHitSmall;
@@ -110,7 +111,7 @@ struct Mtx44f {
 
 class SteerMgr {
 public:
-    SteerMgr(KartDriver *kart, void *effect);
+    SteerMgr(KartDriver *kart, TornadoEffect *effect);
     ~SteerMgr();
 
     void Update();
@@ -127,7 +128,7 @@ public:
     void ClearItem();
 
     KartDriver *kart;
-    void *effect;
+    TornadoEffect *effect;
     int pad08;
     int state;
     unsigned char hold;

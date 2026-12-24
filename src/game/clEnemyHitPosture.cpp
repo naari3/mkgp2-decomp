@@ -457,7 +457,7 @@ void clEnemyHitJump::Update() {
     this->trans.SetTrans(0.0f, Scaled(s, 5.0f), 0.0f);
 }
 
-SteerMgr::SteerMgr(KartDriver *kart, void *effect) {
+SteerMgr::SteerMgr(KartDriver *kart, TornadoEffect *effect) {
     int i;
     EnemyItemTable_Get();
     this->kart = kart;

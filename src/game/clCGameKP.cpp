@@ -1430,7 +1430,7 @@ inline void DefeatDemo::Update() { /* 0x8012E69C size:0x5A8 */
 }
 
 int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
-    void *bus;
+    ItemEffectBus *bus;
     clInputInterface *pad;
     CoinShell *ss;
     Vec3 pos;
