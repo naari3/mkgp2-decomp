@@ -530,8 +530,8 @@ boundaries.
 | autodata | Unit | Why it stays |
 |---|---|---|
 | sdata2_806D2380 | Terrain.c | the `const volatile float &` sentinel read needs an object, not a literal |
-| sdata2_806D26E0 | car.cpp | four entries are not floats (lbl_806D26E0, 2798, 27A0, 27D0); car.cpp order tables (lane 1) |
-| sdata2_806D4E48 | Tachometer.c | literal order: RenderDigits' constants come before UpdateDisplaySpeed's in the target, the reverse when compiled (tried 12-24) |
+| sdata2_806D26E0 | car.cpp | generation order: the item-effect handlers' constants open the target's pool (thread_tips "car.cpp data order"); the four non-float entries are a local `static const int` and three constants no code reads |
+| sdata2_806D4E48 | Tachometer.c | literal order: RenderDigits' constants come before UpdateDisplaySpeed's in the target, the reverse when compiled (tried 12-24). Compiled as C++ (`-lang=c++`, extern "C") every function still matches and the order is the same; with `-inline deferred` too. Untested: a dead function in front that read the six constants |
 | sdata2_806D51BC, sdata2_806D52E0 | DrawEffectKartFx | the unit already owns the start of its pool (0x806D51A0); own_pool does not extend an owned range, and the rest is in two files |
 | sdata2_806D5978 | ItemClassTable | no code reads it: the class table's initialisers point at these constants, so own_pool has no literal to write |
 | sdata2_806D7048, 7130, 7300 | clCGameDK, clCGameKP, clCGameMR | each unit already owns the first 8 bytes of its pool; own_pool does not extend an owned range |
@@ -541,12 +541,9 @@ boundaries.
 | sdata2_806D9E20 | clFlowGpPlease | literal order |
 | sdata2_806DA428 | clEnemyRunInterface | a header alias shared with another unit, and a dynamic initializer reads lbl_806DA548 |
 | sdata2_806DA570 | NamCamFlow | `(int)lbl` folds and the stack frame changes (section above) |
-| sdata2_806DA7E0 | clMnCardT01 | weak ChoicePanel copies (fable thread), then literal order |
-| sdata2_806DACA8 | clFlowEntryBT | same as clMnCardT01 |
 | sdata2_806DAEC0 | clCpop | same: it already owns the range after it (0x806DAED8) |
 | sdata2_806DB018 | clCSSceneAccoladeTA | two runs: 6 entries in the middle (0x806DB038..0x806DB064) are read by no code (weak ChoicePanel copies' constants, fable thread) |
 | sdata2_806DB500 | clDNStartDino | Hinoko::Spawn changes registers (section above) |
-| sdata2_806DBE08 | CardCreditFlow | compiled pool longer than the run (weak ChoicePanel constants) |
 | sdata2_806DBF80 | CardPrintFlow | named g_nameKeys*Ptr objects in the run |
 
 **.sdata2 pools read by several units**: sdata2_806D8798 (ChoicePanel's
