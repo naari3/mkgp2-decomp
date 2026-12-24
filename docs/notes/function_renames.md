@@ -2393,3 +2393,4 @@ callers stay void *.
 2026-12-24 (lane 1): DbgMenu.cpp takes AnimState_New / AnimState_Reset / AnimState_Step from AnimState.h (casts of Particle::anim to struct AnimState *); the local void * / unsigned char declarations are gone.
 2026-12-24 (lane 1): GetCoinMilage is declared with PlayerData * in clFlowNamcam.cpp, clFlowChara.cpp and FlowCardCheckPages_private.h; clCSSceneTest.cpp declares PlayerData_AllCupsCleared3rd(PlayerData *, int).
 2026-12-24 (lane 1): RivalRun.cpp declares Path_ResetCursorForKart(PathManager *, int); clGameBattle.cpp declares PathManager_RefreshFinishPositions(PathManager *).
+2026-12-24 (lane 1): car.cpp declares ItemObject_GetWorkByte as defined (unsigned char, struct ItemObject *); its two callers cast the void * itemObj.

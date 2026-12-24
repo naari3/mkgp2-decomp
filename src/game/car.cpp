@@ -245,7 +245,7 @@ extern void ItemEffectDamp_TryArm(void *guard, float *vec, int mode, float accel
 extern void ItemEffectImpact_TryArm(C7ItemOwners *guard, float *vec, float *mtx, int mode);
 extern void ItemEffect_BossGrab(C7ItemOwners *guard, float *mtx, void *arg, int param);
 extern void ItemEffect_TornadoLift(C7ItemOwners *guard, float *mtx);
-extern int ItemObject_GetWorkByte(void *itemObj, int idx);
+extern unsigned char ItemObject_GetWorkByte(struct ItemObject *itemObj, int idx);
 #include "game/ItemSelect.h"
 extern unsigned char ItemStateGuard_PruneIfDeadAndReport(C7ItemOwners *guard);
 struct Matrix44;
@@ -3703,7 +3703,7 @@ static inline int RemapPick(const ItemRemapEntry *e, int itemId, void *itemObj) 
     case 1:
         if (itemObj == 0) return e->values[0];
         {
-            int b = (unsigned char)ItemObject_GetWorkByte(itemObj, 0);
+            int b = (unsigned char)ItemObject_GetWorkByte((struct ItemObject *)itemObj, 0);
             if (b < 0 || b >= e->count) b = 0;
             return e->values[b];
         }
@@ -4268,7 +4268,7 @@ int ItemEffectDesc_OnApply_FreezeKartOrSlowdown(const ItemEffectDesc *desc, clCa
     if (isPrimary == 0) {
         return desc->itemId;
     }
-    if ((unsigned char)ItemObject_GetWorkByte(itemObj, 0) == 0) {
+    if ((unsigned char)ItemObject_GetWorkByte((struct ItemObject *)itemObj, 0) == 0) {
         TornadoEffect_SetColorY(owner->tornado.get(), lbl_806D27EC);
         EffectSpeed_ApplySpeedScale((struct SpeedInitOwner *)mediaReq, lbl_806D26E8, lbl_806D2738);
     } else {
