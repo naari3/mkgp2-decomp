@@ -48,9 +48,6 @@ static VsVec s_vsScissor;
 /* ==== clGameBattle::clGameBattle ==== */
 extern "C" {
 #include "game/Debug.h"
-void ItemUse_ResetAllKartUseSlots();
-void ProcessSystemTick(const char *name);
-void RaceSlot_ResetAll();
 #include "game/clGame.h"
 /* This file's link state, .sdata 0x806CF140..0x806CF150. */
 int g_vsMyPcb = -1;
@@ -84,7 +81,6 @@ clGameBattle::clGameBattle()
 
 /* ==== VSMode_Init ==== */
 /* VSMode_Init in C++. Layouts describe only the bytes this caller touches. */
-void* operator new(size_t);
 
 #include "game/types/clShadow.h"
 #include "game/types/PathManager.h"
@@ -180,24 +176,16 @@ HSD_LObj *HSD_LObjLoadDesc(void *);
 void SoundChannels_ClearAll();
 void CourseObjectManager_Init();
 #include "game/RaceContext.h"
-void* GetCourseBgmEntry();
 #include "game/CoinSystem.h"
 void TitleTracker_OnRaceStart_Stub(clRankLog *);
-int GetStartPosition(int, float*, float*, float*);
-float GetCourseStartYaw();
-int GetKartSlotCharId(int);
 #include "game/car.h"
 void KartItem_SetPlayerName(struct KartDriver *, unsigned short*);
 void KartItem_SetRankIcon(struct KartDriver *, int);
-KartModelFiles *GetKartModelNameEntry(int, int);
-float RaceScene_GetPerspFovyForCup();
 void CommBroadcast_SetKartRankNibble(int, int);
 void Tachometer_Init();
 void HitMessageOverlay_Init();
-int IsTimerModeEnabled();
 
 
-void SetCourseScene3D(clCamera*);
 #include "game/CalcSoundDirection.h"
 #include "game/PreloadEffectResources.h"
 #include "game/PreloadItemResources.h"
@@ -633,7 +621,6 @@ unsigned char CommBroadcast_ScanForMySyncMatch(void);
 void race_result_handler(clRankLog *stats, int pos, int running);
 void PathManager_RefreshFinishPositions(PathManager *path);
 int CountPeersWithRole(int role);
-int RaceSlot_GetDriverId(int slot);
 CommCpuSlot *RingBuffer_GetRankSlot(int n);
 void AIItemSlot_SetPosition(int slot, void *pos);
 void AIItemSlot_SetGrantedItem(int slot, int v);
