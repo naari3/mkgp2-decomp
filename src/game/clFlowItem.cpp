@@ -532,9 +532,9 @@ RefillChoice::RefillChoice() {
             else id = g_itemGridIds[row][column];
             if (player->unlockFlags[id] == 1) {
                 int descriptor = PlayerData_ResolveUnlockedIdByIndex(player, id);
-                TexMgr_SetTexture(&text, Item_GetLocalizedAsset(descriptor, 0));
+                text.SetTexture(Item_GetLocalizedAsset(descriptor, 0));
                 TexMgr_Apply(&text);
-                TexMgr_SetTexture(&text, Item_GetLocalizedAsset(descriptor, 1));
+                text.SetTexture(Item_GetLocalizedAsset(descriptor, 1));
             }
         }
     }
@@ -574,23 +574,23 @@ void RefillChoice::Update() {
                 // after ChoiceAdvanceRow's `resource` and resource keeps r28.
                 SpriteAnimHandle *group;
                 SpriteAnim_Sample(groups[0]->sprite, 0x1ecd, (SpriteAnimSample *)(&pos));
-                TexMgr_SetPos(text[0], pos.x, pos.y);
+                text[0]->SetPos(pos.x, pos.y);
                 group = groups[0];
                 SpriteAnim_Sample(group->sprite, 0x1ecf, (SpriteAnimSample *)(&pos));
-                TexMgr_SetPos(text[1], pos.x, pos.y);
+                text[1]->SetPos(pos.x, pos.y);
                 group = groups[0];
                 SpriteAnim_Sample(group->sprite, 0x1ed1, (SpriteAnimSample *)(&pos));
-                TexMgr_SetPos(text[2], pos.x, pos.y);
+                text[2]->SetPos(pos.x, pos.y);
                 group = groups[0];
                 SpriteAnim_Sample(group->sprite, 0x1ed3, (SpriteAnimSample *)(&pos));
-                TexMgr_SetPos(text[3], pos.x, pos.y);
+                text[3]->SetPos(pos.x, pos.y);
                 int row = this->row;
                 int column = this->column;
                 int descriptor = PlayerData_ResolveUnlockedIdByIndex(player, ChoiceItemRC(row, column));
-                TexMgr_SetTexture(text[0], Item_GetLocalizedName(descriptor));
-                TexMgr_SetTexture(text[1], Item_GetLocalizedAsset(descriptor, 0));
-                TexMgr_SetTexture(text[2], Item_GetLocalizedAsset(descriptor, 1));
-                TexMgr_SetTexture(text[3], Item_GetLocalizedAsset(descriptor, 2));
+                text[0]->SetTexture(Item_GetLocalizedName(descriptor));
+                text[1]->SetTexture(Item_GetLocalizedAsset(descriptor, 0));
+                text[2]->SetTexture(Item_GetLocalizedAsset(descriptor, 1));
+                text[3]->SetTexture(Item_GetLocalizedAsset(descriptor, 2));
                 groups[0]->SetAnimParamCached(0x1ecf, 0x1ecd);
                 groups[0]->SetAnimParamCached(0x1ed1, 0x1ecd);
                 groups[0]->SetAnimParamCached(0x1ed3, 0x1ecd);
@@ -689,7 +689,7 @@ ItemGridState::ItemGridState() {
     for (row=0;row<3;++row) {
         for (col=0;col<4;++col) {
             this->texts[row][col]=new TextManager;
-            TexMgr_SetTexture(this->texts[row][col],"");
+            this->texts[row][col]->SetTexture("");
             this->texts[row][col]->advance=(-1.0f);
         }
     }
@@ -835,17 +835,17 @@ extern "C" void ItemGrid_InitSprites(ItemGridState *self) {
         field = Item_GetTier(item);
         self->groups[group]->SetAnimParamCached(0x17a4, field < 0 ? -1 : field + 0x17a3);
         SpriteAnim_Sample(self->groups[group]->sprite, 0x1ecd, &pos);
-        TexMgr_SetPos(self->texts[i][0], pos.x, pos.y);
+        self->texts[i][0]->SetPos(pos.x, pos.y);
         SpriteAnim_Sample(self->groups[group]->sprite, 0x1ecf, &pos);
-        TexMgr_SetPos(self->texts[i][1], pos.x, pos.y);
+        self->texts[i][1]->SetPos(pos.x, pos.y);
         SpriteAnim_Sample(self->groups[group]->sprite, 0x1ed1, &pos);
-        TexMgr_SetPos(self->texts[i][2], pos.x, pos.y);
+        self->texts[i][2]->SetPos(pos.x, pos.y);
         SpriteAnim_Sample(self->groups[group]->sprite, 0x1ed3, &pos);
-        TexMgr_SetPos(self->texts[i][3], pos.x, pos.y);
-        TexMgr_SetTexture(self->texts[i][0], Item_GetLocalizedName(item));
-        TexMgr_SetTexture(self->texts[i][1], Item_GetLocalizedAsset(item, 0));
-        TexMgr_SetTexture(self->texts[i][2], Item_GetLocalizedAsset(item, 1));
-        TexMgr_SetTexture(self->texts[i][3], Item_GetLocalizedAsset(item, 2));
+        self->texts[i][3]->SetPos(pos.x, pos.y);
+        self->texts[i][0]->SetTexture(Item_GetLocalizedName(item));
+        self->texts[i][1]->SetTexture(Item_GetLocalizedAsset(item, 0));
+        self->texts[i][2]->SetTexture(Item_GetLocalizedAsset(item, 1));
+        self->texts[i][3]->SetTexture(Item_GetLocalizedAsset(item, 2));
         self->groups[group]->SetAnimParamCached(0x1ecf, 0x1ecd);
         self->groups[group]->SetAnimParamCached(0x1ed1, 0x1ecd);
         self->groups[group]->SetAnimParamCached(0x1ed3, 0x1ecd);
@@ -875,10 +875,10 @@ ItemSelectState::ItemSelectState() {
  sprites[1]=SpriteHandle_CreateDefault(&res,6);
  for(int i=0;i<5;i++){SpriteHandle_SetActiveFlag(sprites[i],0);SpriteHandle_RecomputeCull(sprites[i]);}
  auxBuffer=new TextManager;
- if(!isJapanese())TexMgr_SetTexture(auxBuffer,"アイテムを３つ選んで下さい");
- else {auxBuffer->advance=(-4.7f);TexMgr_SetTexture(auxBuffer,"3 items will be selected");}
+ if(!isJapanese())auxBuffer->SetTexture("アイテムを３つ選んで下さい");
+ else {auxBuffer->advance=(-4.7f);auxBuffer->SetTexture("3 items will be selected");}
  auxBuffer->font=1;
- TexMgr_SetPos(auxBuffer,123.0f,194.0f);TexMgr_ApplyAlign(auxBuffer);
+ auxBuffer->SetPos(123.0f,194.0f);auxBuffer->ApplyAlign();
  auxBuffer->color=0xffffff00;
  unsigned int *table; float *ys; PlayerData *player; int row; int col;
  table=(unsigned int *)g_itemGridIds;
@@ -1079,9 +1079,9 @@ extern "C" void ItemSelect_InitSprites(ItemSelectState *self) {
     RefillChoice *cursor = choice;
     for (i = 0; i < 4; ++i, cursor = (RefillChoice *)((char *)cursor + 4)) {
         cursor->text[0] = new TextManager;
-        TexMgr_SetTexture(cursor->text[0], "");
+        cursor->text[0]->SetTexture("");
         cursor->text[0]->advance = (-1.0f);
-        TexMgr_ApplyAlign(cursor->text[0]);
+        cursor->text[0]->ApplyAlign();
     }
     choice->phase = 0;
     choice->active = 1;

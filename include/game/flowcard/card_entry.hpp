@@ -18,7 +18,7 @@ static inline void SetButtonPos(ChoicePanel *p, int i, float x, float y) {
 /* ASSUMED place: the target has this function at the end of this header's
  * .text, behind CardEntry's constructor (see flowcard/string_node.hpp). */
 inline void nsMenuUtil::clStringNode::Draw() {
-    TexMgr_SetPos(&text, tracks[3].value, tracks[4].value);
+    text.SetPos(tracks[3].value, tracks[4].value);
     if (tracks[0].active == 1) {
         text.color = PackColor(red, green, blue, (int)(lbl_806D9A68 * tracks[0].value));
     }
@@ -30,7 +30,7 @@ inline void nsMenuUtil::clStringNode::Draw() {
     if (tracks[2].active == 1) {
         sy = tracks[2].value;
     }
-    TexMgr_SetScale(&text, sx * scale, sy * scale);
+    text.SetScale(sx * scale, sy * scale);
     TextRenderer_Draw(TextRenderer_GetInstance(), &text, layer);
 }
 
@@ -49,10 +49,10 @@ inline CardEntry::CardEntry(unsigned char items)
     SetButtonPos(p, 0, p->ax, ay);
     by = p->by; bx = p->bx;
     SetButtonPos(p, 1, bx, by);
-    TexMgr_SetPos(p->labels.at(0), p->ax + p->offs[0][0], p->ay + p->offs[0][1]);
-    TexMgr_SetPos(p->labels.at(1), p->ax + p->offs[1][0], p->ay + p->offs[1][1]);
-    TexMgr_SetPos(p->labels.at(2), p->bx + p->offs[2][0], p->by + p->offs[2][1]);
-    TexMgr_SetPos(p->labels.at(3), p->bx + p->offs[3][0], p->by + p->offs[3][1]);
+    (p->labels.at(0))->SetPos(p->ax + p->offs[0][0], p->ay + p->offs[0][1]);
+    (p->labels.at(1))->SetPos(p->ax + p->offs[1][0], p->ay + p->offs[1][1]);
+    (p->labels.at(2))->SetPos(p->bx + p->offs[2][0], p->by + p->offs[2][1]);
+    (p->labels.at(3))->SetPos(p->bx + p->offs[3][0], p->by + p->offs[3][1]);
     float cx = p->ax + 0.5f * (p->bx - p->ax);
     float cy = p->ay + 0.5f * (p->by - p->ay);
     Sprite *c = (Sprite *)p->cursor.s;

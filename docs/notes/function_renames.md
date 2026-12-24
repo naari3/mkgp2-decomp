@@ -1628,6 +1628,20 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## Inlines replacing written-out blocks (12-24 21:40Z, fable thread)
+
+No function was renamed or moved. New inline `DrawEffect_TickTimers` in
+include/game/DrawEffectAccess.h, called by DrawEffectCallbacks.c,
+DrawEffectSmokeFx.c, DrawEffectKartFx.c (patched by the port: the same
+three hunks fail before and after), DrawEffectBurstFx.c, DrawEffectSpriteFx.c and
+DrawEffectItemFx.c. KartItem.cpp (patched by the port: the hunks still
+apply) calls its own `ClearCurrentItem` at four more places.
+
+clFlowCup.cpp: new inline `ShowTile`; the view structs `CupTileOwner` and
+`CupTileSlot` (include/game/CupTileState_private.h) are removed, their
+fields are `clFlowCup::mode`, `lastCupOpen`, `lastCupOpenSecond` and
+`CupSlot`.
+
 ## By-value helpers shared by both compilers (12-24 21:15Z, fable thread)
 
 No renames. In 30 units the `#ifdef __MWERKS__` / `#else` pairs around a
@@ -2844,3 +2858,11 @@ callers stay void *.
 2026-12-24 (lane 1): Cull_SphereInFrustum.h declares the definitions' own types (Vec3f *, Cull_BeginFrame(float (*)[4], float *)) and the unit includes it; clCamera::projection is `float projection[18]` (was `unsigned char[0x48]`), Scene3D.c passes the view matrix as `float (*)[4]`; clWCBlossom.cpp includes the header instead of its own declaration.
 
 2026-12-24 (lane 3): data: g_taIdleSinceHi + g_taIdleSinceLo (.sbss 0x806D13C0/0x806D13C4) -> g_taIdleSince (one unsigned long long OSTime at 0x806D13C0); TaMode_FrameUpdate.cpp now defines its .sbss 0x806D1388..0x806D13D0.
+2026-12-24 (lane 1): NamCamFlow.cpp owns .sbss 0x806D1960..0x806D1968: g_namCamLoadDelay / g_namCamLoadDelayInit are the function-local `static int loadDelay = 0;` of clNamCamFlow's draw and its guard (symbols.txt scope:local; the externs in NamCamFlow_missing_private.h are gone).
+
+2026-12-24 (lane 1): clEnemyRunInterface.cpp: clEnemyRunInterface_rodata_803BDD1C -> g_enemyKartHitRadius (the kart-to-kart contact radius, [0] read in the collision step). clEnemyHitPosture_bss_806D18D8 / 18EC / 18F0 / 1900 keep their address names: no source reads them (360, 8, 0.8 and 5 degrees in radians).
+
+2026-12-24 (lane 2): the TextManager setters are members (types/TextManager.h, defined in TextRenderer_Draw.cpp); the symbols keep their C names through tools/extab_user_renames.json: TexMgr_ApplyAlign = TextManager::ApplyAlign, TexMgr_SetAlign = ::SetAlign(int), TexMgr_SetMode = ::SetMode(int), TexMgr_SetTextureW = ::SetTextureW(const void *, ...), TexMgr_SetTexture = ::SetTexture(const char *, ...), TexMgr_SetAngle, TexMgr_SetScale, TexMgr_SetPosZ, TexMgr_SetPos. 29 units and 8 headers call the members (keys in each unit's section). C units (PCBCheck.c, clFlowKart_Init.c) and units holding the object as another type (csSceneCoinMilage, clMnYesNoWindow, clCSSceneAttract, ChoicePanelInline.h, anon_8021BC44Types.h) keep the C names. TexMgr_Init and TexMgr_Apply stay C functions.
+
+
+2026-12-24 (lane 3): data: DNLensflare_rodata_803D08A8 -> g_dnLensflareHideArea ({xMax, zMax, xMin, zMin}: clDNLensflare::Draw draws the flares only when the player kart is outside it). Type: TableEntry_8049BC30 -> EnemyItemReaction (include/game/types/EnemyItemReaction.h, the row type of g_enemyItemTable).

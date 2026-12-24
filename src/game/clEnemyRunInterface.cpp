@@ -62,7 +62,9 @@ const float clEnemyRunInterface_rodata_803BD92C[18][7][2] = {
     {{0.0f, 0.0f}, {500.0f, 83.333336f}, {1000.0f, 83.333336f}, {2000.0f, 83.333336f}, {3000.0f, 83.333336f}, {4000.0f, 83.333336f}, {5000.0f, 83.333336f}},
     {{0.0f, 0.0f}, {500.0f, 83.333336f}, {1000.0f, 83.333336f}, {2000.0f, 83.333336f}, {3000.0f, 83.333336f}, {4000.0f, 83.333336f}, {5000.0f, 83.333336f}},
 };
-const float clEnemyRunInterface_rodata_803BDD1C[3] = {9.6f, 9.6f, 12.0f};
+/* Kart contact radius: two karts touch when their distance is below
+ * radius * scale + radius (only [0] is read). */
+const float g_enemyKartHitRadius[3] = {9.6f, 9.6f, 12.0f};
 const Vec3 g_enemyRunGroundCorners[4] = {
     {7.2000003f, 0.0f, 9.6f}, {-7.2000003f, 0.0f, 9.6f}, {7.2000003f, 0.0f, -9.6f}, {-7.2000003f, 0.0f, -9.6f},
 };
@@ -1442,7 +1444,7 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
                     Vec3_Subtract(&previous, &otherPosition, &delta);
                     Vec3_Normalize(&delta, &delta);
                     direction.Set(delta.x, delta.y, delta.z);
-                    penetration = clEnemyRunInterface_rodata_803BDD1C[0] * self->scale + clEnemyRunInterface_rodata_803BDD1C[0] - Vec3_Distance(&otherPosition, &previous);
+                    penetration = g_enemyKartHitRadius[0] * self->scale + g_enemyKartHitRadius[0] - Vec3_Distance(&otherPosition, &previous);
                     car->OnKartHit(KartController_GetRenderObj(Read_U32[self->kartId]));
                     break;
                 }

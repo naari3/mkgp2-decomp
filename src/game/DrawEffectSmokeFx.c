@@ -463,10 +463,7 @@ void Effect_KartGlow_Update(DrawEffect *self)
     } else {
         self->slot.visible = 1;
     }
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
 }
 
 /* Frees finished sub-puffs, spawns a new one every ten frames, and ticks
@@ -669,10 +666,7 @@ void EffectVfx7F_PulseFan_Tick(DrawEffect *self)
         }
         break;
     }
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
 }
 
 /* EffectVfx4E_TextSplash_Tick (0x800C3124): ground-aligned text splash
@@ -764,10 +758,7 @@ void EffectVfx4E_TextSplash_Tick(DrawEffect *self)
         Mtx44_Translate(m, m, self->pos);
         DbgScene_CopyMatrix3x4Transpose(self->slot.mtx, m);
     }
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
 }
 
 /* EffectVfx82_FieldItemDropPuff_Tick (0x800C2F48): resource 0x82 puff left
@@ -818,10 +809,7 @@ void EffectVfx82_FieldItemDropPuff_Tick(DrawEffect *self)
         VfxSlot_SetRotationXYZFromVec(&self->slot, &rot);
     }
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
 }
 
 void DrawEffect_KartWheel_TripleChildSpawn(DrawEffect *self)

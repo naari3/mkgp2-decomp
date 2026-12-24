@@ -22,37 +22,37 @@ clMnCardErr::clMnCardErr(int id) : clMnTaskInterface(id) {
     texts[0].font = 1;
     if (isJapanese() == 0) {
         x = 200.0f;
-        TexMgr_SetTexture(&texts[0], "係員を呼んでください");
+        texts[0].SetTexture("係員を呼んでください");
     } else {
         x = 320.0f;
-        TexMgr_SetAlign(&texts[0], 1);
-        TexMgr_SetTexture(&texts[0], "Please call an attendant");
-        TexMgr_ApplyAlign(&texts[0]);
+        texts[0].SetAlign(1);
+        texts[0].SetTexture("Please call an attendant");
+        texts[0].ApplyAlign();
     }
-    TexMgr_SetPos(&texts[0], x, 200.0f);
+    texts[0].SetPos(x, 200.0f);
     texts[1].font = 1;
     if (g_cardErrorAction == 5) {
         if (isJapanese() == 0) {
             x = 212.0f;
-            TexMgr_SetTexture(&texts[1], "カードがありません");
+            texts[1].SetTexture("カードがありません");
         } else {
             x = 320.0f;
-            TexMgr_SetAlign(&texts[1], 1);
-            TexMgr_SetTexture(&texts[1], "CARD EMPTY");
-            TexMgr_ApplyAlign(&texts[1]);
+            texts[1].SetAlign(1);
+            texts[1].SetTexture("CARD EMPTY");
+            texts[1].ApplyAlign();
         }
-        TexMgr_SetPos(&texts[1], x, 260.0f);
+        texts[1].SetPos(x, 260.0f);
     } else {
         if (isJapanese() == 0) {
             x = 200.0f;
-            TexMgr_SetTexture(&texts[1], "エラーコード：E%02d", g_cardErrorCode);
+            texts[1].SetTexture("エラーコード：E%02d", g_cardErrorCode);
         } else {
             x = 320.0f;
-            TexMgr_SetAlign(&texts[1], 1);
-            TexMgr_SetTexture(&texts[1], "ERROR CODE：E%02d", g_cardErrorCode);
-            TexMgr_ApplyAlign(&texts[1]);
+            texts[1].SetAlign(1);
+            texts[1].SetTexture("ERROR CODE：E%02d", g_cardErrorCode);
+            texts[1].ApplyAlign();
         }
-        TexMgr_SetPos(&texts[1], x, 260.0f);
+        texts[1].SetPos(x, 260.0f);
     }
 }
 

@@ -84,7 +84,7 @@ clTitleDisp2::clTitleDisp2(int layer_)
         {
             TextManager text;
             int j;
-            TexMgr_SetTexture(&text, name);
+            text.SetTexture(name);
             for (i = 1, j = 0; i < count; i++, j++) {
                 int code;
                 float s;

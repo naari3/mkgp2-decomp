@@ -188,22 +188,22 @@ typedef nsMenuUtil::clStringNode TextNode;
         rc.SetColor(0xFF);                                              \
         SpriteHandle_DrawOnce(&rc, 6);                                            \
         TextManager t;                                                  \
-        TexMgr_SetAlign(&t, 1);                                             \
+        t.SetAlign(1);                                             \
         t.font = 1;                                                     \
         t.advance = lbl_806D9A38;                                       \
         t.color = 0xFFFFFFFF;                                           \
-        TexMgr_SetPos(&t, lbl_806D9A2C, lbl_806D9A30);                    \
-        TexMgr_SetTexture(&t, GetTextureByIdAndLang(0x99, -1));         \
-        TexMgr_ApplyAlign(&t);                                                \
+        t.SetPos(lbl_806D9A2C, lbl_806D9A30);                    \
+        t.SetTexture(GetTextureByIdAndLang(0x99, -1));         \
+        t.ApplyAlign();                                                \
         TextRenderer_Draw(TextRenderer_GetInstance(), &t, 7);                              \
-        TexMgr_SetPos(&t, lbl_806D9A2C, lbl_806D9A3C);                    \
-        TexMgr_SetTexture(&t, TEX);                                     \
-        TexMgr_ApplyAlign(&t);                                                \
+        t.SetPos(lbl_806D9A2C, lbl_806D9A3C);                    \
+        t.SetTexture(TEX);                                     \
+        t.ApplyAlign();                                                \
         TextRenderer_Draw(TextRenderer_GetInstance(), &t, 7);                              \
         if (COND) {                                                     \
-            TexMgr_SetPos(&t, lbl_806D9A2C, lbl_806D9A40);                \
-            TexMgr_SetTexture(&t, lbl_806D9A44, CODE);                         \
-            TexMgr_ApplyAlign(&t);                                            \
+            t.SetPos(lbl_806D9A2C, lbl_806D9A40);                \
+            t.SetTexture(lbl_806D9A44, CODE);                         \
+            t.ApplyAlign();                                            \
             TextRenderer_Draw(TextRenderer_GetInstance(), &t, 7);                          \
         }                                                               \
     }

@@ -1,7 +1,8 @@
-#ifndef GAME_TYPES_TABLEENTRY_8049BC30_H
-#define GAME_TYPES_TABLEENTRY_8049BC30_H
+#ifndef GAME_TYPES_ENEMYITEMREACTION_H
+#define GAME_TYPES_ENEMYITEMREACTION_H
 
-typedef struct TableEntry_8049BC30 {
+/* One row of g_enemyItemTable: what a hit by one item does to a computer kart. */
+typedef struct EnemyItemReaction {
     int posture;     /* clEnemyHitPosture state to play */
     int duration;    /* frames */
     int cooldown;
@@ -10,6 +11,6 @@ typedef struct TableEntry_8049BC30 {
     int driveType;   /* DriveBehavior waypoint type */
     int pushBack;
     int effectKind;
-} TableEntry_8049BC30;
+} EnemyItemReaction;
 
-#endif /* GAME_TYPES_TABLEENTRY_8049BC30_H */
+#endif /* GAME_TYPES_ENEMYITEMREACTION_H */

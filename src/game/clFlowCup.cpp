@@ -817,84 +817,50 @@ static void CountDown(clFlowCup *self) {
     self->timeLeft -= 0.016666668f;
 }
 
-static inline float OffsetY(float d, float y) {
-    return d + y;
+/* Puts a cup tile's sprite on its animation, labels it and places it. The
+ * last cup shows the next entry's label while it is still locked. */
+static inline void ShowTile(clFlowCup *self, CupSlot *slot, int index, int anim, float dy)
+{
+    if (!slot->sprite) slot->sprite = new Sprite(anim, 0, 0);
+    else Sprite_SetupAnim(slot->sprite, anim, 0, 0);
+    if (self->mode == 0 && index == 7 && self->lastCupOpen == 0)
+        Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
+    else if (self->mode == 1 && index == 7 && self->lastCupOpenSecond == 0)
+        Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
+    else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].label);
+    Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
+    SpriteAnim_Preload(slot->sprite);
+    slot->sprite->SetPos(g_cupIconIds[index].x, dy + g_cupIconIds[index].y);
 }
 
 int clFlowCup::SetTileState(int index, int state) {
-    CupTileOwner *self = (CupTileOwner *)this;
-    CupTileSlot *slot = &self->slots[index];
+    CupSlot *slot = &this->slots[index];
     if (state == 1) { if (slot->state != 0) return 0; }
     else { if (slot->state == 0) return 0; }
     slot->state = state;
-    slot->timer = 0;
-    slot->frame = 0;
+    slot->phase = 0;
+    slot->ticks = 0;
     switch (state) {
     case 1:
-        if (!slot->sprite) slot->sprite = new Sprite(52, 0, 0);
-        else Sprite_SetupAnim(slot->sprite, 52, 0, 0);
-        if (self->mode == 0 && index == 7 && self->unlock154 == 0)
-            Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
-        else if (self->mode == 1 && index == 7 && self->unlock155 == 0)
-            Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
-        else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].label);
-        Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
-        SpriteAnim_Preload(slot->sprite);
-        slot->sprite->SetPos(g_cupIconIds[index].x, OffsetY(0.0f, g_cupIconIds[index].y));
+        ShowTile(this, slot, index, 52, 0.0f);
         slot->sprite->SetScale(0.7f);
         break;
     case 2:
-        if (!slot->sprite) slot->sprite = new Sprite(384, 0, 0);
-        else Sprite_SetupAnim(slot->sprite, 384, 0, 0);
-        if (self->mode == 0 && index == 7 && self->unlock154 == 0)
-            Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
-        else if (self->mode == 1 && index == 7 && self->unlock155 == 0)
-            Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
-        else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].label);
-        Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
-        SpriteAnim_Preload(slot->sprite);
-        slot->sprite->SetPos(g_cupIconIds[index].x, OffsetY(0.0f, g_cupIconIds[index].y));
+        ShowTile(this, slot, index, 384, 0.0f);
         slot->sprite->SetScale(0.7f);
         SpriteAnim_SetFlag(slot->sprite, 1);
         break;
     case 3:
-        if (!slot->sprite) slot->sprite = new Sprite(49, 0, 0);
-        else Sprite_SetupAnim(slot->sprite, 49, 0, 0);
-        if (self->mode == 0 && index == 7 && self->unlock154 == 0)
-            Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
-        else if (self->mode == 1 && index == 7 && self->unlock155 == 0)
-            Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
-        else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].label);
-        Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
-        SpriteAnim_Preload(slot->sprite);
-        slot->sprite->SetPos(g_cupIconIds[index].x, OffsetY(0.0f, g_cupIconIds[index].y));
+        ShowTile(this, slot, index, 49, 0.0f);
         slot->sprite->SetScale(0.7f);
         break;
     case 4:
-        if (!slot->sprite) slot->sprite = new Sprite(50, 0, 0);
-        else Sprite_SetupAnim(slot->sprite, 50, 0, 0);
-        if (self->mode == 0 && index == 7 && self->unlock154 == 0)
-            Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
-        else if (self->mode == 1 && index == 7 && self->unlock155 == 0)
-            Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
-        else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].label);
-        Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
-        SpriteAnim_Preload(slot->sprite);
-        slot->sprite->SetPos(g_cupIconIds[index].x, 15.0f + g_cupIconIds[index].y);
+        ShowTile(this, slot, index, 50, 15.0f);
         slot->sprite->SetScale(1.0f);
         SpriteAnim_SetFlag(slot->sprite, 1);
         break;
     case 5:
-        if (!slot->sprite) slot->sprite = new Sprite(51, 0, 0);
-        else Sprite_SetupAnim(slot->sprite, 51, 0, 0);
-        if (self->mode == 0 && index == 7 && self->unlock154 == 0)
-            Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
-        else if (self->mode == 1 && index == 7 && self->unlock155 == 0)
-            Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index + 1].label);
-        else Sprite_SetAnimParam(slot->sprite, 0x1777, g_cupIconIds[index].label);
-        Sprite_SetAnimParam(slot->sprite, 0x1780, g_cupIconIds[index].sub);
-        SpriteAnim_Preload(slot->sprite);
-        slot->sprite->SetPos(g_cupIconIds[index].x, 15.0f + g_cupIconIds[index].y);
+        ShowTile(this, slot, index, 51, 15.0f);
         slot->sprite->SetScale(1.0f);
         break;
     case 6: SpriteAnim_SetFlag(slot->sprite, 0); break;
@@ -916,16 +882,7 @@ unsigned char clFlowCup::TickSlot(int index) {
     if(Sprite_AdvanceAnim(slot->sprite,0.0165f) == 1) return 1;
     switch(slot->state) {
     case 1:
-        if(!slot->sprite) slot->sprite=new Sprite(0x182,0,0);
-        else Sprite_SetupAnim(slot->sprite,0x182,0,0);
-        if(this->mode == 0 && index == 7 && !this->lastCupOpen)
-            Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index+1].label);
-        else if(this->mode == 1 && index == 7 && !this->lastCupOpenSecond)
-            Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index+1].label);
-        else Sprite_SetAnimParam(slot->sprite,0x1777,g_cupIconIds[index].label);
-        Sprite_SetAnimParam(slot->sprite,0x1780,g_cupIconIds[index].sub);
-        SpriteAnim_Preload(slot->sprite);
-        slot->sprite->SetPos(g_cupIconIds[index].x,OffsetY(0.0f,g_cupIconIds[index].y));
+        ShowTile(this, slot, index, 0x182, 0.0f);
         slot->sprite->SetScale(0.7f);
         SpriteAnim_SetFlag(slot->sprite,1);
         break;

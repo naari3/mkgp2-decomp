@@ -806,7 +806,7 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
             Draw2D_TextF1Alpha(0, 287.0f, 395.0f, alpha, Item_GetLocalizedName(item));
         }
     } else {
-        TexMgr_SetTexture(&tm, Item_GetLocalizedName(item));
+        tm.SetTexture(Item_GetLocalizedName(item));
         if (col != 0) {
             unsigned char r = (int)(255.0f * col[0]);
             unsigned char g = (int)(255.0f * col[1]);
@@ -819,8 +819,8 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
             tm.color = 0xFFFFFF00 | (unsigned char)(int)(ka * alpha);
         }
         tm.font = 1;
-        TexMgr_SetPos(&tm, 287.0f, 395.0f);
-        TexMgr_SetScale(&tm, 0.8f, 0.8f);
+        tm.SetPos(287.0f, 395.0f);
+        tm.SetScale(0.8f, 0.8f);
         tm.advance = (-2.0f);
         TextRenderer_Draw(ctx, &tm, 0);
     }
@@ -830,12 +830,12 @@ void clCSSceneAccolade::DrawPrize(float alpha) {
     if (name[0] != 0) {
         TexMgr_Init(&tm);
         if (!isJapanese()) {
-            TexMgr_SetTexture(&tm, "%s%s%s", g_accoladeWinnerText[2], name, g_accoladeWinnerText[3]);
+            tm.SetTexture("%s%s%s", g_accoladeWinnerText[2], name, g_accoladeWinnerText[3]);
         } else {
-            TexMgr_SetTexture(&tm, "%s%s%s", g_accoladeWinnerText[0], name, g_accoladeWinnerText[1]);
+            tm.SetTexture("%s%s%s", g_accoladeWinnerText[0], name, g_accoladeWinnerText[1]);
         }
         tm.font = 1;
-        TexMgr_SetPos(&tm, 44.0f, 325.0f);
+        tm.SetPos(44.0f, 325.0f);
         tm.color = 0xFFFFFF00 | (unsigned char)(int)(255.0f * alpha);
         TextRenderer_Draw(ctx, &tm, 0);
     } else {

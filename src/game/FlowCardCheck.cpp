@@ -210,7 +210,7 @@ static inline int CharaCardCount(int which) {
 
 static inline void PositionOffsetText(TextManager *text, const Vec2 &position, float offset, float slide) {
     float x = offset + position.x;
-    TexMgr_SetPos(text, x + slide, position.y);
+    text->SetPos(x + slide, position.y);
 }
 
 clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashTimer(0), indicator(0) {
@@ -262,28 +262,28 @@ clFlowCCDate::clFlowCCDate() : datePage(1), dateMode(1), leverLatched(0), flashT
     text[9]->font = 0;
     text[10]->font = 0;
     text[11]->font = 0;
-    TexMgr_SetTexture(text[0], "1/8");
-    TexMgr_SetTexture(text[1], GetTextureByIdAndLang(0x76, -1));
-    TexMgr_SetTextureW(text[2], pd);
-    TexMgr_SetTexture(text[3], GetTextureByIdAndLang(0x77, -1), pd->playsLeft);
-    TexMgr_SetTexture(text[4], GetTextureByIdAndLang(0x78, -1), GetCoinMilage(pd));
-    TexMgr_SetTexture(text[5], get_title_name_global(SINGLETON_INSTANCE(g_rankLog)));
-    TexMgr_SetTexture(text[6], GetTextureByIdAndLang(0x79, -1));
-    TexMgr_SetTexture(text[7], GetTextureByIdAndLang(0x7A, -1));
-    TexMgr_SetTexture(text[8], GetTextureByIdAndLang(0x7B, -1));
-    TexMgr_SetTexture(text[9], GetTextureByIdAndLang(0x7C, -1));
-    TexMgr_SetTexture(text[10], GetTextureByIdAndLang(0x7D, -1));
-    TexMgr_SetTexture(text[11], GetTextureByIdAndLang(0x4B, -1));
+    text[0]->SetTexture("1/8");
+    text[1]->SetTexture(GetTextureByIdAndLang(0x76, -1));
+    text[2]->SetTextureW(pd->name);
+    text[3]->SetTexture(GetTextureByIdAndLang(0x77, -1), pd->playsLeft);
+    text[4]->SetTexture(GetTextureByIdAndLang(0x78, -1), GetCoinMilage(pd));
+    text[5]->SetTexture(get_title_name_global(SINGLETON_INSTANCE(g_rankLog)));
+    text[6]->SetTexture(GetTextureByIdAndLang(0x79, -1));
+    text[7]->SetTexture(GetTextureByIdAndLang(0x7A, -1));
+    text[8]->SetTexture(GetTextureByIdAndLang(0x7B, -1));
+    text[9]->SetTexture(GetTextureByIdAndLang(0x7C, -1));
+    text[10]->SetTexture(GetTextureByIdAndLang(0x7D, -1));
+    text[11]->SetTexture(GetTextureByIdAndLang(0x4B, -1));
     text[0]->advance = -6.0f;
     text[6]->advance = -1.0f;
     text[11]->advance = !isJapanese() ? -1.0f : -3.0f;
-    for (int i = 0; i < 12; i++) TexMgr_SetPos(text[i], kDateTextPos[i].x, kDateTextPos[i].y);
+    for (int i = 0; i < 12; i++) text[i]->SetPos(kDateTextPos[i].x, kDateTextPos[i].y);
     if (isJapanese()) {
-        TexMgr_SetPos(text[0], g_cardCheckTitlePos.x, g_cardCheckTitlePos.y);
-        TexMgr_SetPos(text[11], 15.0f + kDateTextPos[11].x, kDateTextPos[11].y);
-        TexMgr_SetScale(text[5], 0.8f, 0.8f);
+        text[0]->SetPos(g_cardCheckTitlePos.x, g_cardCheckTitlePos.y);
+        text[11]->SetPos(15.0f + kDateTextPos[11].x, kDateTextPos[11].y);
+        text[5]->SetScale(0.8f, 0.8f);
     }
-    for (i = 0; i < 12; i++) TexMgr_ApplyAlign(text[i]);
+    for (i = 0; i < 12; i++) text[i]->ApplyAlign();
 }
 
 clFlowCCDate::~clFlowCCDate() {
@@ -352,10 +352,10 @@ int clFlowCCDate::Update() {
         }
         for (int i = 0; i < 12; i++) {
             const Vec2 &p = kDateTextPos[i];
-            TexMgr_SetPos(text[i], p.x + slide, p.y);
+            text[i]->SetPos(p.x + slide, p.y);
         }
         if (isJapanese()) {
-            TexMgr_SetPos(text[0], g_cardCheckTitlePos.x + slide, g_cardCheckTitlePos.y);
+            text[0]->SetPos(g_cardCheckTitlePos.x + slide, g_cardCheckTitlePos.y);
             PositionOffsetText(text[11], kDateTextPos[11], 15.0f, slide);
         }
         indicator->SetFrontPos(525.0f + slide, 290.0f);
@@ -470,37 +470,37 @@ clFlowCCItem::clFlowCCItem() : cursorColumn(0), cursorRow(0), resId(0x13B9), par
     text[5]->font = 0;
     text[6]->font = 0;
     text[7]->font = 0;
-    TexMgr_SetTexture(text[0], "2/8");
-    TexMgr_SetTexture(text[1], GetTextureByIdAndLang(0x7E, -1));
-    TexMgr_SetTexture(text[2], GetTextureByIdAndLang(0x79, -1));
+    text[0]->SetTexture("2/8");
+    text[1]->SetTexture(GetTextureByIdAndLang(0x7E, -1));
+    text[2]->SetTexture(GetTextureByIdAndLang(0x79, -1));
     int count = 0;
     for (int row = 0; row < 5; row++) {
         for (int col = 0; col < 12; col++) if (pd->unlockFlags[kCards[row][col]] == 1) ++count;
     }
-    TexMgr_SetTexture(text[3], GetTextureByIdAndLang(0x7F, -1), count, 60);
-    TexMgr_SetTexture(text[4], " ");
-    TexMgr_SetTexture(text[5], " ");
-    TexMgr_SetTexture(text[6], " ");
-    TexMgr_SetTexture(text[7], " ");
+    text[3]->SetTexture(GetTextureByIdAndLang(0x7F, -1), count, 60);
+    text[4]->SetTexture(" ");
+    text[5]->SetTexture(" ");
+    text[6]->SetTexture(" ");
+    text[7]->SetTexture(" ");
     text[0]->advance = -6.0f;
     text[2]->advance = -1.0f;
     text[1]->advance = -2.0f;
     text[3]->advance = -1.0f;
     text[4]->advance = -1.0f;
-    TexMgr_SetPos(text[0], kItemTextPos[0].x, kItemTextPos[0].y);
-    TexMgr_SetPos(text[1], kItemTextPos[1].x, kItemTextPos[1].y);
-    TexMgr_SetPos(text[2], kItemTextPos[2].x, kItemTextPos[2].y);
-    TexMgr_SetPos(text[3], kItemTextPos[3].x, kItemTextPos[3].y);
-    TexMgr_SetPos(text[4], kItemTextPos[4].x, kItemTextPos[4].y);
-    TexMgr_SetPos(text[5], kItemTextPos[5].x, kItemTextPos[5].y);
-    TexMgr_SetPos(text[6], kItemTextPos[6].x, kItemTextPos[6].y);
-    TexMgr_SetPos(text[7], kItemTextPos[7].x, kItemTextPos[7].y);
+    text[0]->SetPos(kItemTextPos[0].x, kItemTextPos[0].y);
+    text[1]->SetPos(kItemTextPos[1].x, kItemTextPos[1].y);
+    text[2]->SetPos(kItemTextPos[2].x, kItemTextPos[2].y);
+    text[3]->SetPos(kItemTextPos[3].x, kItemTextPos[3].y);
+    text[4]->SetPos(kItemTextPos[4].x, kItemTextPos[4].y);
+    text[5]->SetPos(kItemTextPos[5].x, kItemTextPos[5].y);
+    text[6]->SetPos(kItemTextPos[6].x, kItemTextPos[6].y);
+    text[7]->SetPos(kItemTextPos[7].x, kItemTextPos[7].y);
     if (isJapanese()) {
-        TexMgr_SetPos(text[0], g_cardCheckTitlePos.x, g_cardCheckTitlePos.y);
-        TexMgr_SetPos(text[3], 365.0f, kItemTextPos[3].y);
+        text[0]->SetPos(g_cardCheckTitlePos.x, g_cardCheckTitlePos.y);
+        text[3]->SetPos(365.0f, kItemTextPos[3].y);
         text[1]->advance = -5.0f;
     }
-    for (i = 0; i < 8; i++) TexMgr_ApplyAlign(text[i]);
+    for (i = 0; i < 8; i++) text[i]->ApplyAlign();
     cursorColumn = -1;
     Select(1);
 }
@@ -558,11 +558,11 @@ int clFlowCCItem::Update() {
         }
         for (int i = 0; i < 8; i++) {
             const Vec2 &p = kItemTextPos[i];
-            TexMgr_SetPos(text[i], p.x + slide, p.y);
+            text[i]->SetPos(p.x + slide, p.y);
         }
         if (isJapanese()) {
-            TexMgr_SetPos(text[0], g_cardCheckTitlePos.x + slide, g_cardCheckTitlePos.y);
-            TexMgr_SetPos(text[3], 365.0f + slide, kItemTextPos[3].y);
+            text[0]->SetPos(g_cardCheckTitlePos.x + slide, g_cardCheckTitlePos.y);
+            text[3]->SetPos(365.0f + slide, kItemTextPos[3].y);
         }
         for (int row = 0; row < 5; row++) {
             float y = kItemY[row];
@@ -607,10 +607,10 @@ void clFlowCCItem::Select(int delta) {
         SpriteAnim_SetFlag(grp[4]->sprite, 1);
         PositionSelection();
         grp[1]->SetAnimParamCached(resId, res);
-        TexMgr_SetTexture(text[4], Item_GetLocalizedName(item));
-        TexMgr_SetTexture(text[5], Item_GetLocalizedVariantText(item, 0));
-        TexMgr_SetTexture(text[6], Item_GetLocalizedVariantText(item, 1));
-        TexMgr_SetTexture(text[7], Item_GetLocalizedVariantText(item, 2));
+        text[4]->SetTexture(Item_GetLocalizedName(item));
+        text[5]->SetTexture(Item_GetLocalizedVariantText(item, 0));
+        text[6]->SetTexture(Item_GetLocalizedVariantText(item, 1));
+        text[7]->SetTexture(Item_GetLocalizedVariantText(item, 2));
         int param = Item_GetOverlayIcon(item);
         int anim = -1;
         if (param >= 0) anim = param + 0x1E1D;
@@ -686,47 +686,47 @@ clFlowCCCharaItem::clFlowCCCharaItem(int which) : which(which), unlockedCount(0)
     text[5]->font = 0;
     text[6]->font = 0;
     text[7]->font = 0;
-    TexMgr_SetTexture(text[0], "%d/8", this->which == 0 ? 3 : 4);
-    TexMgr_SetTexture(text[1], GetTextureByIdAndLang(0x80, -1));
-    TexMgr_SetTexture(text[2], GetTextureByIdAndLang(0x79, -1));
+    text[0]->SetTexture("%d/8", this->which == 0 ? 3 : 4);
+    text[1]->SetTexture(GetTextureByIdAndLang(0x80, -1));
+    text[2]->SetTexture(GetTextureByIdAndLang(0x79, -1));
     for (int group = 0; group < 13; group++) {
         if (group != 1 && group != 9) {
             for (int j = 0; j < 5; j++) if (pd->unlockFlags[ItemUnlock_Get(group, j + 1)] == 1) ++unlockedCount;
         }
     }
     if (pd->unlockFlags[ItemUnlock_Get(0, 0)] == 1) ++unlockedCount;
-    TexMgr_SetTexture(text[3], GetTextureByIdAndLang(0x7F, -1), unlockedCount, 56);
-    TexMgr_SetTexture(text[4], " ");
-    TexMgr_SetTexture(text[5], " ");
-    TexMgr_SetTexture(text[6], " ");
-    TexMgr_SetTexture(text[7], " ");
+    text[3]->SetTexture(GetTextureByIdAndLang(0x7F, -1), unlockedCount, 56);
+    text[4]->SetTexture(" ");
+    text[5]->SetTexture(" ");
+    text[6]->SetTexture(" ");
+    text[7]->SetTexture(" ");
     text[0]->advance = -6.0f;
     text[2]->advance = -1.0f;
     text[1]->advance = -2.0f;
     text[3]->advance = -1.0f;
     text[4]->advance = -1.0f;
-    TexMgr_SetPos(text[0], kCharaTextPos[0].x, kCharaTextPos[0].y);
-    TexMgr_SetPos(text[1], kCharaTextPos[1].x, kCharaTextPos[1].y);
-    TexMgr_SetPos(text[2], kCharaTextPos[2].x, kCharaTextPos[2].y);
-    TexMgr_SetPos(text[3], kCharaTextPos[3].x, kCharaTextPos[3].y);
-    TexMgr_SetPos(text[4], kCharaTextPos[4].x, kCharaTextPos[4].y);
-    TexMgr_SetPos(text[5], kCharaTextPos[5].x, kCharaTextPos[5].y);
-    TexMgr_SetPos(text[6], kCharaTextPos[6].x, kCharaTextPos[6].y);
-    TexMgr_SetPos(text[7], kCharaTextPos[7].x, kCharaTextPos[7].y);
+    text[0]->SetPos(kCharaTextPos[0].x, kCharaTextPos[0].y);
+    text[1]->SetPos(kCharaTextPos[1].x, kCharaTextPos[1].y);
+    text[2]->SetPos(kCharaTextPos[2].x, kCharaTextPos[2].y);
+    text[3]->SetPos(kCharaTextPos[3].x, kCharaTextPos[3].y);
+    text[4]->SetPos(kCharaTextPos[4].x, kCharaTextPos[4].y);
+    text[5]->SetPos(kCharaTextPos[5].x, kCharaTextPos[5].y);
+    text[6]->SetPos(kCharaTextPos[6].x, kCharaTextPos[6].y);
+    text[7]->SetPos(kCharaTextPos[7].x, kCharaTextPos[7].y);
     if (unlockedCount == 0) {
-        TexMgr_SetTexture(text[4], "");
-        TexMgr_SetTexture(text[5], "");
-        TexMgr_SetTexture(text[6], "");
-        TexMgr_SetTexture(text[7], "");
+        text[4]->SetTexture("");
+        text[5]->SetTexture("");
+        text[6]->SetTexture("");
+        text[7]->SetTexture("");
         grp[1]->SetAnimParamCached(resId, 0x1ECD);
         grp[1]->SetAnimParamCached(paramId, 0x1ECD);
     }
     if (isJapanese()) {
-        TexMgr_SetPos(text[3], 365.0f, kItemTextPos[3].y);
-        TexMgr_SetPos(text[0], g_cardCheckTitlePos.x, g_cardCheckTitlePos.y);
+        text[3]->SetPos(365.0f, kItemTextPos[3].y);
+        text[0]->SetPos(g_cardCheckTitlePos.x, g_cardCheckTitlePos.y);
         text[1]->advance = -5.0f;
     }
-    for (i = 0; i < 8; i++) TexMgr_ApplyAlign(text[i]);
+    for (i = 0; i < 8; i++) text[i]->ApplyAlign();
     cursorSlot = -1;
     Select(1);
 }
@@ -774,11 +774,11 @@ int clFlowCCCharaItem::Update() {
         }
         for (int i = 0; i < 8; i++) {
             const Vec2 &p = kCharaTextPos[i];
-            TexMgr_SetPos(text[i], p.x + slide, p.y);
+            text[i]->SetPos(p.x + slide, p.y);
         }
         if (isJapanese()) {
-            TexMgr_SetPos(text[0], g_cardCheckTitlePos.x + slide, g_cardCheckTitlePos.y);
-            TexMgr_SetPos(text[3], 365.0f + slide, kItemTextPos[3].y);
+            text[0]->SetPos(g_cardCheckTitlePos.x + slide, g_cardCheckTitlePos.y);
+            text[3]->SetPos(365.0f + slide, kItemTextPos[3].y);
         }
     }
     for (int i = 0; i < 11; i++) {
@@ -822,10 +822,10 @@ void clFlowCCCharaItem::Select(int delta) {
         if (oldGroup == cursorGroup && oldSlot == cursorSlot) return;
         if (n >= max) {
             if (oldSlot < 0) {
-                TexMgr_SetTexture(text[4], "");
-                TexMgr_SetTexture(text[5], "");
-                TexMgr_SetTexture(text[6], "");
-                TexMgr_SetTexture(text[7], "");
+                text[4]->SetTexture("");
+                text[5]->SetTexture("");
+                text[6]->SetTexture("");
+                text[7]->SetTexture("");
                 grp[1]->SetAnimParamCached(resId, 0x1ECD);
                 grp[1]->SetAnimParamCached(paramId, 0x1ECD);
             }
@@ -837,10 +837,10 @@ void clFlowCCCharaItem::Select(int delta) {
         short res = Item_GetIconSprite(item, 0);
         grp[8]->SetAnimParamCached(resId, res);
         grp[1]->SetAnimParamCached(resId, res);
-        TexMgr_SetTexture(text[4], Item_GetLocalizedName(item));
-        TexMgr_SetTexture(text[5], Item_GetLocalizedVariantText(item, 0));
-        TexMgr_SetTexture(text[6], Item_GetLocalizedVariantText(item, 1));
-        TexMgr_SetTexture(text[7], Item_GetLocalizedVariantText(item, 2));
+        text[4]->SetTexture(Item_GetLocalizedName(item));
+        text[5]->SetTexture(Item_GetLocalizedVariantText(item, 0));
+        text[6]->SetTexture(Item_GetLocalizedVariantText(item, 1));
+        text[7]->SetTexture(Item_GetLocalizedVariantText(item, 2));
         int anim = Item_GetOverlayIcon(item);
         int newParam = -1;
         if (anim >= 0) newParam = anim + 0x1E1D;
@@ -935,28 +935,28 @@ clFlowCCGP::clFlowCCGP(int cc) : cc(cc), first(1) {
     text[1]->font = 1;
     text[2]->font = 1;
     text[3]->font = 0;
-    TexMgr_SetTexture(text[0], "%d/8", this->cc + 5);
-    TexMgr_SetTexture(text[1], GetTextureByIdAndLang(0x81, -1));
-    TexMgr_SetTexture(text[2], g_cardCheckCcNames[this->cc]);
-    TexMgr_SetTexture(text[3], GetTextureByIdAndLang(0x79, -1));
+    text[0]->SetTexture("%d/8", this->cc + 5);
+    text[1]->SetTexture(GetTextureByIdAndLang(0x81, -1));
+    text[2]->SetTexture(g_cardCheckCcNames[this->cc]);
+    text[3]->SetTexture(GetTextureByIdAndLang(0x79, -1));
     text[0]->advance = -6.0f;
     text[3]->advance = -1.0f;
     text[1]->advance = -2.0f;
     text[2]->advance = -6.0f;
     for (int positionIndex = 0; positionIndex < 4; positionIndex++) {
-        TexMgr_SetPos(text[positionIndex], kGPTextPos[positionIndex].x, kGPTextPos[positionIndex].y);
+        text[positionIndex]->SetPos(kGPTextPos[positionIndex].x, kGPTextPos[positionIndex].y);
     }
     if (PlayerData_AllCupsCleared3rd(pd, this->cc) == 1) {
-        TexMgr_SetPos(text[1], 79.0f, 99.0f);
-        TexMgr_SetPos(text[2], 274.0f, 99.0f);
+        text[1]->SetPos(79.0f, 99.0f);
+        text[2]->SetPos(274.0f, 99.0f);
     }
     if (isJapanese()) {
-        TexMgr_SetPos(text[0], g_cardCheckTitlePos.x, g_cardCheckTitlePos.y);
-        TexMgr_SetPos(text[2], 45.0f + text[2]->x, text[2]->y);
+        text[0]->SetPos(g_cardCheckTitlePos.x, g_cardCheckTitlePos.y);
+        text[2]->SetPos(45.0f + text[2]->x, text[2]->y);
         text[1]->advance = -4.0f;
     }
     for (i = 0; i < 4; i++) {
-        TexMgr_ApplyAlign(text[i]);
+        text[i]->ApplyAlign();
     }
 }
 
@@ -1011,19 +1011,19 @@ int clFlowCCGP::Update() {
         }
         for (int i = 0; i < 4; i++) {
             const Vec2 &p = kGPTextPos[i];
-            TexMgr_SetPos(text[i], p.x + slide, p.y);
+            text[i]->SetPos(p.x + slide, p.y);
         }
         for (int i = 0; i < 2; i++) {
             const Vec2 &p = kGPHandlePos[i];
             SpriteHandle_SetPos(handles[i], p.x + slide, p.y);
         }
         if (PlayerData_AllCupsCleared3rd(pd, cc) == 1) {
-            TexMgr_SetPos(text[1], 79.0f + slide, 99.0f);
-            TexMgr_SetPos(text[2], 274.0f + slide, 99.0f);
+            text[1]->SetPos(79.0f + slide, 99.0f);
+            text[2]->SetPos(274.0f + slide, 99.0f);
         }
         if (isJapanese()) {
-            TexMgr_SetPos(text[2], 45.0f + text[2]->x, text[2]->y);
-            TexMgr_SetPos(text[0], g_cardCheckTitlePos.x + slide, g_cardCheckTitlePos.y);
+            text[2]->SetPos(45.0f + text[2]->x, text[2]->y);
+            text[0]->SetPos(g_cardCheckTitlePos.x + slide, g_cardCheckTitlePos.y);
         }
     }
     for (int i = 0; i < 9; i++) {
@@ -1092,13 +1092,13 @@ clFlowCCBattle::clFlowCCBattle() : blink(0) {
     text[4]->font = 1;
     text[5]->font = 1;
     text[6]->font = 0;
-    TexMgr_SetTexture(text[0], "8/8");
-    TexMgr_SetTexture(text[1], GetTextureByIdAndLang(0x82, -1));
-    TexMgr_SetTexture(text[2], GetTextureByIdAndLang(0x83, -1));
-    TexMgr_SetTexture(text[3], GetTextureByIdAndLang(0x84, -1), pd->wins + pd->losses);
-    TexMgr_SetTexture(text[4], GetTextureByIdAndLang(0x85, -1));
-    TexMgr_SetTexture(text[5], GetTextureByIdAndLang(0x86, -1), pd->wins);
-    TexMgr_SetTexture(text[6], GetTextureByIdAndLang(0x79, -1));
+    text[0]->SetTexture("8/8");
+    text[1]->SetTexture(GetTextureByIdAndLang(0x82, -1));
+    text[2]->SetTexture(GetTextureByIdAndLang(0x83, -1));
+    text[3]->SetTexture(GetTextureByIdAndLang(0x84, -1), pd->wins + pd->losses);
+    text[4]->SetTexture(GetTextureByIdAndLang(0x85, -1));
+    text[5]->SetTexture(GetTextureByIdAndLang(0x86, -1), pd->wins);
+    text[6]->SetTexture(GetTextureByIdAndLang(0x79, -1));
     text[0]->advance = -6.0f;
     text[6]->advance = -1.0f;
     text[1]->advance = -2.0f;
@@ -1108,15 +1108,15 @@ clFlowCCBattle::clFlowCCBattle() : blink(0) {
     text[5]->advance = -1.0f;
     int i;
     for (i = 0; i < 7; i++) {
-        TexMgr_SetPos(text[i], kBattleTextPos[i].x, kBattleTextPos[i].y);
+        text[i]->SetPos(kBattleTextPos[i].x, kBattleTextPos[i].y);
     }
     if (isJapanese()) {
         text[2]->font = 0;
         text[4]->font = 0;
-        TexMgr_SetPos(text[0], g_cardCheckTitlePos.x, g_cardCheckTitlePos.y);
+        text[0]->SetPos(g_cardCheckTitlePos.x, g_cardCheckTitlePos.y);
     }
     for (i = 0; i < 7; i++) {
-        TexMgr_ApplyAlign(text[i]);
+        text[i]->ApplyAlign();
     }
 }
 
@@ -1158,12 +1158,12 @@ int clFlowCCBattle::Update() {
         }
         for (int i = 0; i < 7; i++) {
             const Vec2 &p = kBattleTextPos[i];
-            TexMgr_SetPos(text[i], p.x + slide, p.y);
+            text[i]->SetPos(p.x + slide, p.y);
         }
         if (isJapanese()) {
-            TexMgr_SetPos(text[0], g_cardCheckTitlePos.x + slide, g_cardCheckTitlePos.y);
-            TexMgr_SetPos(text[2], text[2]->x, 4.0f + text[2]->y);
-            TexMgr_SetPos(text[4], text[4]->x, 4.0f + text[4]->y);
+            text[0]->SetPos(g_cardCheckTitlePos.x + slide, g_cardCheckTitlePos.y);
+            text[2]->SetPos(text[2]->x, 4.0f + text[2]->y);
+            text[4]->SetPos(text[4]->x, 4.0f + text[4]->y);
         }
     }
     if (++blink >= 0) {

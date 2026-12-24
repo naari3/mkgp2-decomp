@@ -30,8 +30,8 @@ static inline void FKDrawText(KartInfoPanel *self,KartInfoLabel *part,unsigned c
     float x=self->x+part->x;
     const char *s=part->text;
     TextManager t;
-    TexMgr_SetTexture(&t,s);
-    TexMgr_SetPos(&t,x,y);
+    t.SetTexture(s);
+    t.SetPos(x,y);
     unsigned char a=(int)(255.0f*self->alpha);
     t.advance=(-1.0f);
     t.color=(r<<24)|(g<<16)|(b<<8)|a;
@@ -42,8 +42,8 @@ static inline void FKDrawWhiteText(KartInfoPanel *self,KartInfoLabel *part) {
     float x=self->x+part->x;
     const char *s=part->text;
     TextManager t;
-    TexMgr_SetTexture(&t,s);
-    TexMgr_SetPos(&t,x,y);
+    t.SetTexture(s);
+    t.SetPos(x,y);
     int a=(int)(255.0f*self->alpha);
     t.advance=(-1.0f);
     t.color = 0xFFFFFF00 | (a & 0xFF);

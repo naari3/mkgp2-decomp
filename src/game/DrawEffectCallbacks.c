@@ -556,10 +556,7 @@ void DrawEffect_SmokeRingTimed_Update(DrawEffect *self)
         VfxSlot_SetScaleUniform(self->scale, &self->slot);
         break;
     }
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
 }
 
 /* DrawEffect_KartDustRing_Update (0x800CAE78): coloured dust puff
@@ -616,10 +613,7 @@ void DrawEffect_KartDustRing_Update(DrawEffect *self)
         VfxSlot_SetPositionFromVec(&self->slot, &pos);
     }
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
 }
 
 /* DrawEffect_KartSpark_Update (0x800CABEC): spark (resource 0x13/0x14, or

@@ -50,13 +50,13 @@ extern "C" void TexMgr_DrawText_Format_Variant3(int mode, float x, float y, cons
 
     tm.font = mode;
     tm.color = -1;
-    TexMgr_SetPos(&tm, x, y);
+    tm.SetPos(x, y);
     enabled = OSDisableInterrupts();
     va_start(args, fmt);
     vsprintf(buf, fmt, args);
     va_end(args);
     OSRestoreInterrupts(enabled);
-    TexMgr_SetTexture(&tm, buf);
+    tm.SetTexture(buf);
     TextRenderer_Draw(TextRenderer_GetInstance(), &tm, 0);
 }
 
@@ -110,12 +110,12 @@ extern "C" void TexMgr_DrawText_Format_Variant4(int mode, float x, float y, cons
 
     tm.font = mode;
     tm.color = -1;
-    TexMgr_SetPos(&tm, x, y);
+    tm.SetPos(x, y);
     enabled = OSDisableInterrupts();
     va_start(args, fmt);
     vsprintf(buf, fmt, args);
     va_end(args);
     OSRestoreInterrupts(enabled);
-    TexMgr_SetTexture(&tm, buf);
+    tm.SetTexture(buf);
     TextRenderer_Draw(TextRenderer_GetInstance(), &tm, 0);
 }
