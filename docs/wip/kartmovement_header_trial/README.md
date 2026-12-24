@@ -260,3 +260,32 @@ Open:
   other options than PhysicsStep or the lookups are written differently.
 - The real nesting: which calls sit at which depth. The wrappers only show
   that a consistent assignment exists.
+
+## Non-inline function templates fit everything at once (12-24, fable thread)
+
+Later the same day, and better than the top-down reading above (which stays
+true as a measurement but is not needed): the library functions as function
+templates that are **not** declared `inline`.
+
+An instance of such a template is generated on demand, right behind the
+function that names it and in the `.text` of the template's own file, exactly
+like an inline function; but it is not `inline`, so under `-inline noauto`
+it is never a candidate and does not count toward the caller's total.
+
+Tried with Length, Normalize, Cross, TransformPoint and PreRotateY written as
+`template <int K> float Car_Vec3LengthT(const Vec3 *v) {...}` and called as
+`Car_Vec3LengthT<0>(...)`, the helpers ProjectOntoGround and ApplyLift as
+inline functions, and no pragma around PhysicsStep:
+
+- PhysicsStep's limit stays at 512 (total 5505), both helpers are expanded,
+  the five library functions are calls: 1310 instructions against 1310, and
+  the only differing words are the 25 calls whose symbol now has the
+  template's name;
+- UpdateSpeedCap keeps both lookups as calls (its estimate is 516, as in the
+  first trial).
+
+Still to do before this can replace the unit: the order of the instances
+inside the vector file's `.text` (the trial gives Normalize, Length, Cross
+and the target Cross, Length, Normalize, with ~CarTrivial behind them), the
+symbol names, and whether the speed and curve functions want the same form
+instead of the 513 estimates.
