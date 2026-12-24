@@ -431,7 +431,7 @@ void ItemObjectManager::RenderImpl()
 #include "game/types/ItemObjectManager.h"
 
 extern void ItemHitRegistry_PruneStale(void);
-extern void SpriteSlot_TickAnim(SpriteSlot *sprite);
+#include "game/SpriteSlot.h"
 
 void ItemObjectManager::TickActiveItems()
 {

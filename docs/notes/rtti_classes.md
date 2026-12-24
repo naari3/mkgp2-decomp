@@ -2199,6 +2199,10 @@ names; the hand-written FlowMsgPopup.h / MsgPopupCoin.h views are gone.
   late, no BCC/C34) creates the template's name first. `reorder_data.py`
   learned to keep the 16-byte name 8-aligned (4 zero bytes in front, the
   section grows by the same 4 bytes as in the target).
+  Also tried 12-24 15:30Z (lane 2): `virtual ~clMnTaskManager() { KillAll(); }`
+  inline in the header (NamCamFlow's copy is the one linked): clMnPopup's
+  .rodata still ends with the template's name, then clMnTaskManager's,
+  4-aligned with no gap.
 
 ### clFlowCard: Draw merged into clFlowCard.cpp, whole data in the TU (lane 2, landed 2026-12-01)
 

@@ -1,4 +1,6 @@
 #pragma cplusplus on
+#define PCBCHECK_OWNER
+#include "game/PCBCheck.h"
 #include "game/clFlow.h"
 #include "game/GameIds.h"
 #include "game/types/pcb_link.h"
@@ -1223,7 +1225,7 @@ int ResetIOPorts(void) {
 }
 
 /* ==== PcbSyncTable_Ptr.c ==== */
-void *PcbSyncTable_Ptr(void)
+unsigned char *PcbSyncTable_Ptr(void)
 {
     return g_pcbSyncTable;
 }
@@ -1239,16 +1241,16 @@ void *PcbSyncTable_Ptr(void)
 
 
 
-void *SyncSlot_GetHostSend(void) {
+unsigned char *SyncSlot_GetHostSend(void) {
     unsigned char *p;
-    if (g_isCommHost == 0) return (void *)0;
+    if (g_isCommHost == 0) return 0;
     p = &g_pcbHostSnapshots[0x1c];
     if (g_localPcbRole != 0) return p;
-    return (void *)0;
+    return 0;
 }
 
-void *SyncSlot_GetRecv(void) {
-    return g_pcbHostSnapshots;
+struct PcbSyncSnapshot *SyncSlot_GetRecv(void) {
+    return (struct PcbSyncSnapshot *)g_pcbHostSnapshots;
 }
 
 void SyncSlot_Reset(void) {
@@ -1403,7 +1405,7 @@ int PcbSyncTable_MyFlagIsSet(void)
 /* Only the observed sync bytes are viewed here; globals retain their ownership. */
 
 
-int PCBComm_ConfirmHostBattle(void)
+unsigned char PCBComm_ConfirmHostBattle(void)
 {
     int scene = g_currentSceneState;
     unsigned char *slot = g_pcbSyncTable + g_myPcbId;
@@ -1940,7 +1942,16 @@ extern "C" int PCBComm_Process(u8 receive, u8 send)
             sync = &g_pcbSyncTable;
             CopySyncHeader(sync, slots, 0);
             /* fakematch (schedule): materialize zero before the phase-table address.
-             * natural: initialize phases once and loop from slot zero. */
+             * natural: initialize phases once and loop from slot zero.
+             * Tried 12-24: the loop is unrolled either way and the first
+             * zero goes through the global itself. The loop from zero with
+             * the pointer set before it (before or after slots and sync, in
+             * the for initializer, with `i = 0` outside) is 2 lines off:
+             * `lbz r0, 0(r30)` comes before `li r8, 0` instead of after it.
+             * Slot zero outside the loop with `phases[0] = 0` or the global
+             * stored first: 3 lines. The store before the copy, the global
+             * indexed in the loop, a walking pointer and the pointer set
+             * after the loop are all further off (22 to 172). */
             *(phases = g_pcbSyncPhasePerPcb) = 0;
             for (i = 1; i < 4; ++i) {
                 CopySyncHeader(sync, slots, i);

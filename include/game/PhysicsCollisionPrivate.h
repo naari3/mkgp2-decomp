@@ -54,7 +54,7 @@ double atan2(double, double);
 struct KartDriver;
 void KartReaction_Front(struct KartDriver *);
 void KartReaction_Side(struct KartDriver *);
-void KartReaction_Rear(struct KartDriver *kart);
+#include "game/KartItem.h"
 double cos(double);
 double sin(double);
 }

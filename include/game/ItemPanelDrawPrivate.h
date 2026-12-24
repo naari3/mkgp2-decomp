@@ -9,7 +9,7 @@ extern const float g_faceIconScaleX,g_faceIconScaleY;
 #include "game/SpriteHandle.h"
 void ItemPanel_DrawCaution(clMrrFace *,float,float,float);
 int ItemUseStats_GetEquippedItemId(struct ItemUseStats *stats);
-int KartMovement_GetCurrentItemId(KartDriver *);
+#include "game/KartItem.h"
 }
 inline void SetMarkPos(clFaceEffect *m,float px,float py) { m->x=px; m->y=py; }
 inline void DrawPanelMark(clMrrFace *self,unsigned char enabled,float x,float y,float scale) {

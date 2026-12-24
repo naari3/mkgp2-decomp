@@ -162,7 +162,7 @@ struct AttractJoinState {
     int next;
 };
 extern "C" {
-extern int g_pcbCreditChanged;
+extern unsigned int g_pcbCreditChanged;
 void PlayStats_IncPlayCount();
 void PlayStats_BeginPlaySession();
 int AttractJoin_Poll(void *figure) {

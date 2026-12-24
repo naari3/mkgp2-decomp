@@ -89,7 +89,7 @@ extern unsigned char SoundMgr_IsActive(int);
 extern unsigned char SoundMgr_PlaySE(int);
 extern void SoundMgr_SetPosNearest(int, Vec *, int);
 extern struct KartDriver *RaceSlot_GetDriverPtr(int);
-extern float *KartDriver_GetKartRootMtx(struct KartDriver *);
+#include "game/KartItem.h"
 extern void Vec3_Subtract(Vec *, Vec *, Vec *);
 extern float PSVECSquareMag(Vec *);
 extern unsigned char SoundMgr_IsReady(int);

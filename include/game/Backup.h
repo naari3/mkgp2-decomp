@@ -9,10 +9,12 @@
 extern "C" {
 #endif
 
+#ifndef BACKUP_OWNER /* the callers' view; Backup.cpp defines it differently */
 void Backup_PublishShadowCopy(void *backup);
-void Backup_PublishShadowCopy_Inline(void);
+#endif
+int Backup_PublishShadowCopy_Inline(void);
 void OperationClock_Commit(void);
-unsigned long PcbIdToIp_GetCached(int);
+unsigned int PcbIdToIp_GetCached(int id);
 void *TaRecord_GetEntry_Indexed(int a, int b, int c, int d, int e);
 float TaRecord_GetTime_Current(int row);
 void card_backup(void);

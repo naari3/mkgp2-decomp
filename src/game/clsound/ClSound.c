@@ -1206,7 +1206,17 @@ int ClSound_FadeOut(unsigned int id, unsigned char v) {
 
 /* fakematch (permuter): keeping the queue cursor in the caller gives the
  * two inlined queue searches their original register assignments.
- * natural: give each helper its own cursor over the sound queue. */
+ * natural: give each helper its own cursor over the sound queue.
+ * Tried 12-24 (SoundMgr_Play, 416 lines): with the push helper's cursor a
+ * local of its own, 37 lines differ, registers only: the target keeps the
+ * queue address in r3 from the search to the insertion loop and gives the
+ * search a copy in r4, a local cursor goes to r7 and the search takes r3.
+ * The same 37 to 39 with the local declared before or after the id, the
+ * queue or the id passed by value, a caller local passed by value; the
+ * search over the global itself, 113. The stop helper's cursor does not
+ * matter once the push has its own (37 either way), but with the push as
+ * it is a local in the stop helper gives 79. Both written straight into
+ * SoundMgr_Play with one local: 342; the push alone in the body: 81. */
 static inline void StopExistingVoice(unsigned int id, SoundEvent **cursor) {
     SoundEvent *e;
     SoundEvent *prev;

@@ -1,4 +1,5 @@
 #pragma cplusplus on
+#include "game/CoinSystem.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/Cull_SphereInFrustum.h"
 #include "game/Scene3D.h"

@@ -737,8 +737,7 @@ short RaceVoice_RemapVoiceId(short id) {
 #include "game/types/Vec3.h"
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
-extern float *KartDriver_GetKartRootMtx(KartDriver *k);
-extern void KartDriver_GetJointPosition(KartDriver *k, int joint, Vec3 *out);
+#include "game/KartItem.h"
 extern float Vec3_Magnitude(Vec3 *v);
 extern void Vec3_Normalize(Vec3 *src, Vec3 *dst);
 extern float Vec3_Dot(Vec3 *a, Vec3 *b);
@@ -893,7 +892,6 @@ typedef struct RaceEntry {
     unsigned char announced; /* 0x64 */
     unsigned char pad65[0x3];
 } RaceEntry;
-extern float *KartDriver_GetKartRootMtx(KartDriver *kart);
 /* line: x1, z1, x2, z2 of a checkpoint segment in the course tables. */
 unsigned char RaceVoice_EntryCrossedSegment(float *line, RaceEntry *entry) {
     Seg *s = (Seg *)line;
@@ -4751,7 +4749,6 @@ extern OSTime g_voiceTickTime, g_bgmStateTime, g_goalFanfareStartTime;
 extern OSTime g_voiceStreamTime, g_voiceStreamStartTime, g_voiceStreamLastPollTime;
 
 extern unsigned char IsRaceStarted(void), RaceAnnouncer_TickAndEnqueue(void), VoiceEvent_PushRace(void);
-extern float *KartDriver_GetKartRootMtx(KartDriver *);
 extern void RaceVoice_TickCountdownCall(void), RaceVoice_TickItemUseCall(void);
 extern void RaceVoice_TickOpeningCall(void), RaceVoice_TickFirstLapCall(void), RaceVoice_TickFinalLapCall(void), RaceVoice_TickMidRaceCall(void), RaceVoice_TickReactionCalls(void);
 extern void RaceVoice_TickHitVictimCall(void), RaceVoice_TickGoalFanfare(void);

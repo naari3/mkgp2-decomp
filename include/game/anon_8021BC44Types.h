@@ -206,7 +206,7 @@ extern float g_totalRaceTime;
 void DebugPrintf(const char *fmt, ...);
 void HSD_StateInvalidate(int state);
 #include "game/SpriteHandle.h"
-void SpriteHandle_DrawOnce(ResCtrl *r, int layer);
+unsigned char SpriteHandle_DrawOnce(ResCtrl *r, int layer);
 void ResCtrl_Clear(ResCtrl *r);
 clSceneInterface *clCSSceneGetTitle_Create(void);
 void ChoicePanel_Update(ChoicePanel *p, int dir, bool b);

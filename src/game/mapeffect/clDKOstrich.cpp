@@ -28,7 +28,7 @@ void HSD_JObjAnimAll(HSD_JObj *);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 unsigned char Cull_SphereVisibleEx(Vec3f *pos, Vec3f *view, float radius);
 struct KartDriver *RaceSlot_GetDriverPtr(int);
-float *KartDriver_GetKartRootMtx(struct KartDriver *);
+#include "game/KartItem.h"
 #include "game/clGame.h"
 float Vec3_Dot(const Vec3f *, const Vec3f *);
 void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);

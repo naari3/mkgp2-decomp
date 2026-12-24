@@ -12,7 +12,7 @@ extern void SpriteSlot_SetJointVisibilityByName();
 extern void SpriteSlot_SetPositionFromVec();
 extern void SpriteSlot_SetRotationQuatFromVec();
 extern void SpriteSlot_SetScaleXYZ(void *slot, float x, float y, float z);
-extern void SpriteSlot_SetTranslateDxDy(void *slot, float dx, float dy);
+#include "game/SpriteSlot.h"
 extern double sin(double);
 
 extern void ItemObject_NullTick(void);

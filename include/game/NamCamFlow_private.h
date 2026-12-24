@@ -138,7 +138,7 @@ extern "C" {
 void SpriteHandle_DrawSingleLayer(int);
 void SpriteHandle_DrawAllLayersThunk2();
 void ResCtrl_Clear(ResCtrl *);
-void SpriteHandle_DrawOnce(ResCtrl *, int);
+unsigned char SpriteHandle_DrawOnce(ResCtrl *, int);
 void *TextRenderer_GetInstance();
 void TextRenderer_Draw(void *, TextManager *, int);
 extern const float lbl_806DA588, lbl_806DA590, lbl_806DA594;
