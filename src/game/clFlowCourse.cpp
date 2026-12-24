@@ -254,7 +254,7 @@ extern int g_gameMode, g_cupId, g_roundIndex, g_longRoundFlag, g_ccClass;
 void SetReverseRoundFlag(int);
 unsigned char PCBComm_PackAndTriggerCardSnapshot();
 void DebugPrintf(const char *, ...);
-unsigned char PreloadResource(int);
+unsigned char PreloadResource(int id);
 #include "game/clGame.h"
 void ResCtrl_Clear(ResCtrl *);
 #include "game/CourseUiTables.h"

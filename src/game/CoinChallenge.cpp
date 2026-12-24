@@ -387,7 +387,7 @@ extern const float g_coinChallengeHudPos[18] = {
 #include "game/StrPcbDevice.h"
 #include "game/ItemObjectManager.h"
 extern "C" {
-unsigned char PreloadResource(int res);
+unsigned char PreloadResource(int id);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void ResCtrl_Clear(ResCtrl *ctrl);
 }

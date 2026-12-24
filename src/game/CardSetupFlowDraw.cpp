@@ -139,7 +139,7 @@ void CardSession_AbortForService();
 #include "game/CardSession.h"
 void CardSession_RequestEject();
 void card_force_backup_now();
-unsigned char PreloadResource(int);
+unsigned char PreloadResource(int id);
 }
 extern "C" {
 

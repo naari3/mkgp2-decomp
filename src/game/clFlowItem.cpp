@@ -99,7 +99,7 @@ int ItemUnlock_FindColumn(int);
 int PlayerData_ResolveUnlockedIdByIndex(PlayerData *, int);
 
 void SpriteGroup_CreateOrInit(void *, const void *, int, float, float);
-unsigned char PreloadResource(int);
+unsigned char PreloadResource(int id);
 void ResCtrl_Clear(ResCtrl *);
 unsigned int SpriteHandle_CreateDefault(ResCtrl *, int);
 void SpriteHandle_SetActiveFlag(int, int);

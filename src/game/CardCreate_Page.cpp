@@ -1737,7 +1737,7 @@ extern void FreeMediaBuffers(void);
 extern void InitGlobalTimer(void);
 extern void PCBComm_Init(void);
 extern unsigned int AmJvs_GetBaseStatus(void);
-extern unsigned char PreloadResource(int resId);
+extern unsigned char PreloadResource(int id);
 
 extern BackupData g_backupData;
 extern unsigned char g_testModeActive;
