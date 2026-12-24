@@ -284,8 +284,33 @@ inline functions, and no pragma around PhysicsStep:
 - UpdateSpeedCap keeps both lookups as calls (its estimate is 516, as in the
   first trial).
 
-Still to do before this can replace the unit: the order of the instances
-inside the vector file's `.text` (the trial gives Normalize, Length, Cross
-and the target Cross, Length, Normalize, with ~CarTrivial behind them), the
-symbol names, and whether the speed and curve functions want the same form
-instead of the 513 estimates.
+When and in which order the instances come (measured, and
+`CTempl_Instantiate` in CTemplateNew.c, called from the end-of-unit loop in
+CParser.c):
+
+- instances of non-inline templates are generated at the end of the unit,
+  not behind their first user: function templates in the reverse order of
+  the templates' first declarations, and before that the referenced members
+  of class template instances, class by class. An instance goes to the
+  `.text` of the file that first declared its template;
+- an instance that names an inline function still to be generated is kept
+  back and comes out after the others (PreRotateY in the trial);
+- `inline` templates behave like plain inline functions here: the scan
+  before the caller is expanded instantiates them, so the body is known and
+  they are candidates again (tried with class template members and with
+  function templates behind a template wrapper).
+
+The target's order is PhysicsStep, UpdateSpeedCap with its lookups and curve
+functions, then (Cross,) Length, (TransformPoint,) PreRotateY, Normalize,
+then ~KartMovement and Init. With the instances at the end of the unit that
+needs ~KartMovement and Init to come out after the templates, which is what
+happens if they are generated from the end-of-unit class work (an inline
+virtual destructor named by the class's table is put on the deferred list
+there and the templates are instantiated before that list is emptied). Not
+tried yet. The template declarations would be in the order Normalize,
+PreRotateY, TransformPoint, Length, Cross, or PreRotateY, TransformPoint,
+Normalize, Length, Cross if Normalize is kept back like PreRotateY.
+
+Still to do before this can replace the unit: that order, ~KartMovement and
+Init behind the instances, the symbol names, and whether the speed and curve
+functions want the same form instead of the 513 estimates.
