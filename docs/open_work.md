@@ -69,7 +69,9 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   "clCSSceneAttract with real std::list"), KartMovement (extab order; a trial without the size knob has text and
   extab order right and only PhysicsStep 8 words off,
   `docs/wip/kartmovement_header_trial/README.md`),
-  car.cpp (text, data and extab order; since 12-23 the unit is car.cpp
+  car.cpp (data and extab order; the text order needs no table since
+  12-23 night: -sym on and four files of its own, thread_tips "car.cpp
+  under -sym on"; since 12-23 the unit is car.cpp
   again, C++ except CarObject_FrameUpdate and the tail, 62 of its 84
   functions members; an MslObject using the real std::vector<bool> and
   std::list, see docs/notes/msl_cpp.md. Six functions still carry a
@@ -399,8 +401,8 @@ comment (restoration.py FAKEMATCH_KINDS, first hit wins):
 By area: src/game 119, include 12, triforce 9, sysdolphin 2, thp 2, dolphin 1.
 Most marks: car.cpp 12, clEnemyRunInterface 6, clEnemyThink 5,
 KartMovement 5, NamCamFlow 4, DListUtil 4, acsocket 4.
-Not in the 145: the reorder tables, tools/text_order.json (clCSSceneAttract,
-car.cpp; 209 entries) and tools/data_order.json (car.cpp, clMnPopup, clEzMenu;
+Not in the 145: the reorder tables, tools/text_order.json (clCSSceneAttract;
+96 entries) and tools/data_order.json (car.cpp, clMnPopup, clEzMenu;
 21 entries). Pages lists them apart. tools/extab_order.json is a repair of
 hand-written tables and is not a fakematch.
 

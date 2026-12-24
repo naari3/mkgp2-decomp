@@ -7932,9 +7932,17 @@ AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
   read through `older` in r25, the target reads the frame slot 20(r1));
   `older->x` 16, struct copies `*head = *older; *older = *newer;` 52,
   `head[0] = head[1]; head[1] = head[2];` 238.
-- KeyBoard.h KeyboardGroups on a plain `std::vector<KeyGroup>` (the real MSL
-  vector, private base as now): .text grows by 0x20 (clFlowCard and
-  clCSSceneAccoladeTA), so the __vector_imp base stays.
+- KeyBoard.h KeyboardGroups (solved): there was no wrapper class.
+  `KeyBoard::groups` is a plain `std::vector<KeyGroup>` member built with
+  `groups(5)`; the function called ~KeyboardGroups (0x801C1CE8) is the weak
+  `std::vector<KeyGroup>` destructor (two `this` tests: vector, then
+  __vector_imp, then the deleter call), and ~KeyBoard's two `addic.` tests
+  are the same chain inlined. A wrapper with the vector as its private base
+  added one more level. The "+0x20" seen before was not .text: the vector's
+  `T()` default argument is a .bss template whose @N key moved, so the
+  extab_user_renames keys of clFlowCard (bss, data, rodata and extab alike)
+  had to be renumbered; they were mapped by section and offset between two
+  objects built with the unit's @N renames removed.
 - clCarObject::Collide impact midpoint: REMOVED once the owner test above
   went through operator->: `mx = 0.5f * (rm[0][3] + pB[12]);` per component
   (or `(...) * 0.5f`) matches; the y-first locals were compensating for the
@@ -7944,8 +7952,27 @@ AcceptAddressOffset, by the real request layout). Skipped: ThinkBoxCreate
 - ThinkBoxCreate ~AISystem: indexed loops (`delete Read_U32[i]` 7..0,
   `ResetRecordSlot(&g_aiPairRecords[i])`) are 158 off with the pragma and 76
   without it.
+- clEnemyThink with every `.p->` written `->` builds the same; with that,
+  the plain left terrain query (924) and TransformRearPoint without its
+  one-pass loop (335) still change main.dol.
+- FKTextPosition copy constructors: `y = o.y; x = o.x;` or `x; y` 204/160 off
+  (Open/SetPos), `: FKPosition(other) {}` 48/48, a struct assignment 220/184.
 - clGame clGame ctor CPU slots: one loop over 0..6, or slot 0 written with
   `[slot]` everywhere: 140 off.
+- clEzMenu counters (solved): the unit renamed FlowScene.h's counters to
+  FlowFader / FlowFaderI and declared them again at the end. One
+  declaration now: types/clCounters.h takes its base from
+  types/clCounterInterface.h, with knobs CLCOUNTERS_INLINE_BASE_DTOR and
+  CLINTCOUNTER_DTOR_KEY. Under -sym on a weak inline destructor's .text is
+  filed under the header that defines it, so the base must stay in
+  clCounterInterface.h (defined in clCounters.h, its weak copy shared a
+  section with __sinit and could not be stripped). Losing the weak
+  FlowFaderI dtor renumbered the extab keys: +2 for @192..@966, -6 from
+  @1012, @995/996 unchanged (extab_renumber said RISKY, so shifted by hand).
+  NamCamCounters.h (NamCamFlow) and clFloatCounter.h (HitMessageOverlay,
+  both -sym on) then folded in too with CLCOUNTERS_INLINE_DTORS: only the
+  base has to sit in its own header. clNameDisp's ten-pure-virtual clCounterInterface is a second class
+  of the same name in the target, so its rename stays.
 
 ## C units that hold C++ become .cpp (lane 2, 12-23)
 
@@ -8620,7 +8647,14 @@ Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
   in it do not stop the inlining in this C++ unit. Since the function lies
   in front of its caller and is a call in the target, check the unit
   boundary first (see "Lead for the `auto_inline off` pragmas" above); the
-  `_p47` and `_p50` marks are the same case.
+  `_p47` and `_p50` marks are the same case. tools/inltrace.py with the
+  direct call: `AUTOINL RaceVoice_FindEntryByPlayer statements=8 yes`,
+  TickMidRaceCall `total=3274` (far under 7000, so its limit stays 512),
+  `INLCHK ... <- RaceVoice_FindEntryByPlayer est=54 yes`, and RankVoice
+  (30) and MidRaceParticipant (9) are expanded in the same caller, as in
+  the target. Neither caller size nor the estimate can refuse it, so in the
+  original the function was not an automatic candidate here: another unit,
+  `auto_inline off`, or more than 30 statements.
 - ThinkBoxCreate.cpp Pair (scaleOffset): indexing both `Read_U32[kart]`
   and `EnemyParam_GetKartSpeedScales()[kart]` already shares one `slwi`,
   but the offset takes r24 instead of r26 (6 lines off), also with the
@@ -8638,3 +8672,65 @@ Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
 - car.cpp PerFrameStep v_vb: `PfsVecSet(&v_nb, v_vb.x, v_vb.y, v_vb.z)`
   and `v_nb = v_vb;` are 14 lines off; member stores, or locals read x,y,z
   or z,y,x, are 12 off: only x and z of the copy swap f4 and f6.
+- clEnemyRunInterface.cpp groundedSetWaypoint: `const GroundedWaypoint
+  &point = path[index]; start.set(point.x, point.y, point.z);` (or through
+  `path + index`) is 18 lines off: r10 and r12 swap around the stride.
+  Taking `follower->GetWaypointIndex()` or `self->path->GetPath()` in the
+  caller makes it worse (95, 20). pragmasweep on that form (GC/2.6, single
+  pragmas, 150 declaration orders) finds nothing under 14.
+- NamCamFlow.cpp with the split form and plain declarations: pragmasweep
+  (GC/2.6, single pragmas, 120 declaration orders) gets 96 down to 76 only.
+- car.cpp ItemSecondaryLane::Handle, cancel routine: one inline with
+  HIE_CancelBodyA's declaration order behind one wrapper, called from all
+  three case groups, is now 100 lines off (the mark says 172; lane 3's
+  operator-> changes came in between). The bus reads through
+  `driver->itemBus` change nothing; the body called without the wrapper is
+  198; CancelEffects' own declaration order 130; 80 random orders no better
+  than 120. `this->owner->CancelEffects()` is not expanded (a call).
+
+## car.cpp under -sym on (12-23 night, lane 1)
+
+car.cpp's text order needs no table any more (113 entries gone). What did it:
+
+- The target's extab is in generation order, and read next to the text
+  order it shows the file layout: under `-sym on` every file that functions
+  are generated from gets its own .text, in the order its first function
+  (including weak copies the linker drops) was generated, and inside one
+  .text the functions are in generation order. A function whose extab entry
+  sits early but whose code comes after the unit's own functions is in
+  another file. For car.cpp: RunCollisionSweep's entry follows MainUpdate's,
+  ~clCollPlayer's follows ~clCarObject's, but both are coded behind
+  CarObject_GetWallPoint; so they are a file of their own
+  (src/game/car_clCollPlayer.inc), and so are Quat_Dtor (CmuQuat's
+  destructor, include/game/types/CmuQuat.h), the teSingleton destructor
+  (include/game/types/teSingletonCarList.h) and
+  KartMovement_UpdateBoostVisualBlend (src/game/car_BoostVisualBlend.inc).
+- The section order then follows: car.cpp, car_clCollPlayer.inc, <vector>
+  (std::vector<bool>; the `this -= 12` thunks, generated at the end of the
+  unit, land in the .text that is current then), CmuQuat.h, <list> (created
+  early by a dropped __list_deleter destructor), teSingletonCarList.h,
+  AIOwn.h, car_BoostVisualBlend.inc.
+- In the target RunCollisionSweep, Bitset_Dtor, TickLanes, TickStatus and
+  Quat_Dtor are generated right after MainUpdate in that order: last-in
+  first-out of the inline functions MainUpdate referenced. So in the original
+  RunCollisionSweep is an inline function that was not expanded, and
+  ItemEffectTable's TickLanes/TickStatus (and probably the other functions
+  whose entries jump: ItemSecondaryLane::Handle, the ItemEffectTable and
+  ItemStateBlock members, the OnApply functions) are inline member functions
+  in headers. Here that clashes with CmuMainBody's `always_inline`: under it
+  every inline function is expanded (CInline.c: `if (copts.alwaysinline)
+  return TRUE`), and an inline RunCollisionSweep in reach makes CmuMainBody's
+  estimate 515 > 512, so MainUpdate stops expanding it. RunCollisionSweep is
+  therefore an ordinary function included before MainUpdate, which gives the
+  same sections; only its extab entry comes before MainUpdate's (the extab
+  order stays declared).
+- Quat_Dtor needs its compiler extab entry: a pending inline destructor is
+  generated when the next definition starts, with the exceptions state in
+  force there. MainUpdate keeps its hand-written table with `#pragma
+  exceptions off` inside its body and `reset` after it.
+- The @N keys moved: `at_label_remap.py snapshot` on the old tree, then
+  `apply --write` (139 keys; it edits the json as text).
+- tools/reorder_text.py moves functions inside one .text only, so it cannot
+  be combined with `-sym on`; its docstring's example (clEnemyHitPosture,
+  inline copies coded after the deque members but generated before them) is
+  the same pattern and worth the same reading.

@@ -2,58 +2,25 @@
 #define GAME_TYPES_KEYBOARD_H
 
 /* The name entry keyboard (clFlowCard.cpp has its members and tables;
- * clCSSceneAccoladeTA.cpp sees it inside NameEntry). A unit that must not
- * emit the two destructors defines KEYBOARD_DTOR_EXTERN. */
+ * clCSSceneAccoladeTA.cpp sees it inside NameEntry). The weak
+ * std::vector<KeyGroup> destructor keeps its old symbol name
+ * __dt__14KeyboardGroupsFv (tools/extab_user_renames.json). */
 #include <vector>
 #include "game/types/KeyGroup.h"
 
 extern "C" const int g_keyboardPageTargets[4][3];
 extern "C" const KeyGroup g_keyboardDefaultGroups[5];
 
-/* fakematch (hand): the named owner keeps its out-of-line destructor beside
- * the keyboard destructor. The original vector has one storage base at this
- * point; using the concrete MSL storage retains that depth under MWCC.
- * natural: std::vector<KeyGroup>. */
-#ifdef __MWERKS__
-typedef std::__vector_imp<KeyGroup, std::allocator<KeyGroup>, false> KeyboardGroupStorage;
-#else
-typedef std::vector<KeyGroup> KeyboardGroupStorage;
-#endif
-#ifdef __MWERKS__
-namespace std { template <> void __vector_deleter<KeyGroup, allocator<KeyGroup> >::clear(); }
-#endif
-class KeyboardGroups : private KeyboardGroupStorage {
-public:
-    KeyboardGroups() : KeyboardGroupStorage(5) {}
-#ifdef KEYBOARD_DTOR_EXTERN
-    ~KeyboardGroups();
-#else
-    ~KeyboardGroups() {}
-#endif
-    void RestoreLayout() {
-        for (int i = 0; i < size(); i++) {
-            at(i) = g_keyboardDefaultGroups[i];
-        }
-    }
-    using KeyboardGroupStorage::at;
-    using KeyboardGroupStorage::operator[];
-    using KeyboardGroupStorage::size;
-};
-
 struct KeyBoard {
     unsigned char ascii;
-    KeyboardGroups groups;
+    std::vector<KeyGroup> groups;
     int group;
     int page;
     unsigned char shift;
     int lastCol;
     int saveCol;
     int saveRow;
-#ifdef KEYBOARD_DTOR_EXTERN
-    ~KeyBoard();
-#else
     ~KeyBoard() {}
-#endif
     bool Navigate();
     void SelectGroupOf(int col) {
         for (int i = 0; i < groups.size(); i++) {
@@ -88,12 +55,17 @@ struct KeyBoard {
         }
         return page = g_keyboardPageTargets[page][group];
     }
-    KeyBoard(int a) : ascii(a) {
+    void RestoreLayout() {
+        for (int i = 0; i < groups.size(); i++) {
+            groups.at(i) = g_keyboardDefaultGroups[i];
+        }
+    }
+    KeyBoard(int a) : ascii(a), groups(5) {
         group = -1;
         page = (unsigned char)a == 1 ? 0 : 2;
         shift = 0;
         lastCol = -1;
-        groups.RestoreLayout();
+        RestoreLayout();
     }
 };
 

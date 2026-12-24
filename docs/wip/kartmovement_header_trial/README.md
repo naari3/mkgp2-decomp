@@ -51,3 +51,136 @@ What the layout says about the original:
   without volatile, Scale or ProjectScale, Add or ProjectAdd); none is
   closer than 8 words. tools/helpers/cperm.py on that block and the two
   Project helpers (about 10,000 rewrites) found nothing better either.
+
+## PhysicsStep: what the 8 words are (12-23, fable thread)
+
+Read with `python3 -I tools/mwtrace.py game/kartmove/KartMovement
+KartMovement_PhysicsStep --only COLOR,PCODE,VREG`, once on the trial and once
+on main (whose marked ProjectOntoGround gives the target's allocation).
+
+- Colouring takes the float registers in falling register number: first the
+  fresh ones (f690 and up), then the named temporaries (inline arguments and
+  locals, numbered below them). A node gets the lowest volatile register none
+  of its coloured neighbours has.
+- Trial: the copy's x load is f700 and the dot's z product is f703 (Dot's
+  locals are folded into `z + (x + y)`, z first). f703 is coloured first and
+  takes f3, f700 takes f4, and the negated dot (a named temporary, coloured
+  last) finds f3 free. Target: the x load has f3, the z product f4, and the
+  negated dot f9 because f3 to f8 are all in use.
+- So the target needs one of two things, and nothing else in the block has
+  to change:
+  1. the copy's x load is created after the z product (any higher number
+     works, also above the whole dot), with the normal still loaded twice; or
+  2. the z product is a named temporary that survives. On main it is the
+     local `zProduct` of the inline function, numbered just above the
+     argument temporaries (zProduct f110, x f109, y f108, z f107, normalY
+     f106, normalZ f105, scale f102). Then pos.x must be named too and
+     numbered below the product: with a fresh pos.x and a named product,
+     pos.x takes f4 and the product f5.
+- Why the obvious forms fail:
+  - Dot before the copy (a local `scale`, a helper taking the scale and the
+    components, a constructor taking both, in either argument order): the
+    compiler merges the loads of the normal, 3 instructions fewer. The
+    normal is loaded twice only when the copy (direct loads, then stores
+    through `this`) comes before a Dot that reads through its reference
+    parameters. Direct products after the copy (`delta.x *
+    k->supportNormal.x`, Sum3 of three products) are merged as well.
+  - A z product kept in an argument or local of a small helper
+    (`AddZ(x + y, a.z*b.z)`, `DotD(a, b, MulZ(a, b))`, `float z` declared
+    first in Dot): with no store between its definition and its use it is
+    folded back, f703 stays fresh, same 8 words (9 with one more elsewhere).
+  - `float z = MulZ(delta, normal)` before the copy: stays named but the
+    normal's z is loaded once (1309 instructions), with ny/nz loaded ahead of
+    delta as well. This is what the `volatile` on main is for.
+  - The marked form of main written in the body, with py, pz, ny, nz as
+    locals in any order: 11 or 17 words. Locals of PhysicsStep itself are
+    numbered f36 to f40, below every inline temporary, so the product is
+    coloured last and takes f12.
+  - The marked form in a helper that ends at the scale, or at the copy and
+    returns the product: not expanded (1288 and 1303 instructions), the
+    limit of 128 again.
+  - A helper taking the six components, the normal by reference, or all
+    three vectors by reference: not expanded either.
+- Shapes compiled for this: about 50, the lists are in the thread's scratch
+  (`kmv1.py` to `kmv13.py`); the ones above are the informative ones.
+
+Open idea not tried: an order of statements in which a store through a
+reference sits between the dot's z product and the rest of the sum for a
+reason of its own (for instance the product formed while delta is still being
+written), which would keep the product named without a helper.
+
+## PhysicsStep matches with main's two helpers; what is left is how the library functions stay out (12-23, fable thread)
+
+The six named temporaries on main are one inline function's local
+(`zProduct`) and its five float arguments, which statements in the body
+cannot produce. So the helpers were put back and the limit looked at instead.
+
+How the limit works (CInline_Expand, CInline_InlineFunctionCheck; trace with
+`tools/inltrace.py game/kartmove/KartMovement 'INLMAX|INLCHK'`):
+
+- For each function the limit starts at `inline_max_size` and is halved until
+  the estimated expanded total is at most `inline_max_total_size` (7000 here).
+  PhysicsStep: 512, 256, 128 (total 5188 at 128). From 10000 the steps are
+  5000, 2500, 1250, 625, 312, 156.
+- The value used is the one in force when the function is expanded. A
+  function with dependencies is deferred (DEFERPUSH/DEFERPOP in the trace)
+  and expanded after the parser has read the next token, so a
+  `#pragma pop` on the line after PhysicsStep is seen first and the pragma
+  does nothing for it (ApplyYaw is generated at once, which is why the same
+  lines work there). The pop has to come after the next declaration.
+- Only functions declared `inline` whose body has been seen are candidates;
+  every candidate at or under the limit counts toward the total. A function
+  of statement form is expanded only where the call is a statement or an
+  initializer of its own.
+
+Tried on top of the trial (ProjectOntoGround and ApplyLift called as on main,
+`#pragma inline_max_size(10000)` from before PhysicsStep to after the
+following includes):
+
+1. Library functions declared `inline` ahead of PhysicsStep and defined
+   behind it (the three definition includes moved): limit 10000, total 5498,
+   both helpers expanded, and **every function of the unit is identical and
+   in the target's order** (checked function by function against
+   build/GNLJ82/asm; only the keys had to be re-placed). What differs is the
+   extab order: the library functions are then generated in definition order
+   (Cross, Length, Normalize, TransformPoint, PreRotateY, UpdateSpeedCap,
+   LookupFromProgress, LookupFromSpeed, the two curve functions), while the
+   target has the order of generation on demand (UpdateSpeedCap,
+   LookupFromProgress, EvalCatmullRomInverse, LookupFromSpeed,
+   EvalCatmullRom, Length, PreRotateY, Normalize).
+2. Definitions ahead of PhysicsStep as in the trial: they are candidates,
+   the total passes 7000 at 312 and the limit ends at 156, so Length and
+   TransformPoint are expanded and the helpers are not (1583 instructions).
+3. The library functions as function templates (`template <int N> inline`):
+   instances are made when the call is parsed and are candidates like any
+   inline function; same result as 2.
+
+So the target needs both at once: the library functions generated on demand
+right after PhysicsStep (bodies known by then) and not counted as candidates
+while PhysicsStep is expanded with a limit of at least 314. Neither size
+(Cross is 107 written plainly) nor templates give that. Not tried: the
+library functions without `inline` under `#pragma defer_codegen` (functions
+defined in that state are kept back and generated last in, first out), and
+by-value class parameters or results (a class with a destructor makes a
+function not expandable at all).
+
+Numbers for whoever goes on: PhysicsStep calls Length 13 times and Normalize
+10 times, and each call of a candidate counts toward the total, which is why
+the limit collapses as soon as they are candidates. Generation on demand
+exists only for functions that are `inline` (or auto-inline): a plain or
+`static` function is generated where it is defined, so "not inline" does not
+explain the target's order either.
+
+The target's order is exactly the reverse of the first references in
+PhysicsStep (Normalize, PreRotateY, TransformPoint, Length, Cross,
+UpdateSpeedCap in source order), each followed by what it calls. That is
+generation on demand of inline functions whose bodies are known, as in the
+trial, so in the original the bodies were known and still not candidates
+next to two helpers of 314 and 171. With form 1 the same order can be had
+only by including the definitions behind PhysicsStep in the order curve,
+speed, Cross and Length, the two matrix functions, Normalize, which is an
+order table written as includes.
+
+If form 1 is acceptable with an extab order entry, it already removes the
+unit-wide `-pragma "inline_max_size(100000)"` and the size tricks on Cross
+and the curve functions; the mark on ProjectOntoGround stays as on main.
