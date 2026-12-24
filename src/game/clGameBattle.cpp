@@ -155,7 +155,6 @@ extern "C" {
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern class clCarObject *g_carObjects[4];
-extern ItemSelect* g_itemSelects[4];
 extern int g_carPathIds[];
 extern int g_cupId, g_longRoundFlag, g_reverseRoundFlag, g_localPcbRole, g_ccClass;
 extern int g_itemChoiceMode, g_battleLoadDone;
@@ -174,11 +173,8 @@ extern clRankLog *g_rankLog;
 extern HSD_LObj *g_vsShadowLight;
 extern KartDriver* g_playerRenderObj;
 extern clShadow* g_raceCamera;
-extern clObjCollChecker* g_objCollChecker;
 extern HudManager* g_raceHud;
-extern WeatherSystem* g_weatherSystem;
 extern PathManager* g_vsPathManager;
-extern PathManager* g_raceRankingPathObject;
 
 unsigned char* SyncSlot_GetRecv();
 unsigned char* SyncSlot_GetHostSend();
@@ -490,7 +486,6 @@ void VSMode_Init(void* self_)
 #include "game/Scene_801638B4Private.h"
 #include "game/types/clScreenEffect.h"
 extern "C" {
-extern WeatherSystem *g_weatherSystem;
 extern int g_currentSceneState, g_battleLoadDone;
 extern PathManager *g_vsPathManager;
 
@@ -609,7 +604,6 @@ extern unsigned char g_vsReadySent;
 extern unsigned char g_vsWaitingForReady;
 extern clRankLog *g_rankLog;
 extern int g_finalRacePosition;
-extern int g_sceneTransitionTimer;
 extern float g_raceTimeRemaining;
 extern int g_vsSyncPhase;
 extern AIItemSlot g_aiItemSlots[];
@@ -623,7 +617,6 @@ extern float g_currentLapTime;
 extern float g_bestLapTime;
 extern float g_totalRaceTime;
 extern unsigned char g_finalLapBannerShown;
-extern int g_raceResultCode;
 extern int g_vsKartSlot;
 extern int g_vsFramesSinceFinish;
 extern unsigned char g_lakituStartAnimDone;

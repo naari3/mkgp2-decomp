@@ -17,7 +17,7 @@ struct HudSprite2454 {
     HudByteTween *color;
 };
 extern "C" {
-void SpriteHandle_DrawOnce(ResCtrl *, int);
+#include "game/SpriteHandle.h"
 #include "game/types/tween_set_order.h"
 void Tween_Set(HudTween *, int, float, float);
 void MemoryManager_TimedFree(void *);

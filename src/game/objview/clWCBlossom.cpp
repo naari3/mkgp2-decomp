@@ -7,8 +7,6 @@
 #include "game/types/clWCBlossom.h"
 extern "C" {
 extern struct BlossomEmitter kBlossomEmitters[7];
-extern float g_randTable64[64];
-extern float g_randTable48[49];
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);
 }

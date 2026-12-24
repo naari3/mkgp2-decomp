@@ -53,8 +53,7 @@ class clRankLog;
 
 extern "C" {
 extern clTimerDisp *g_flowCardFader;
-extern unsigned char g_continueChosen;
-extern unsigned char g_continueAsBattleGuest;
+#include "game/clFlow.h"
 extern clRankLog *g_rankLog;
 #include "game/CreditMgr.h"
 void SpritePairOwner_dtor(SpritePairOwner *p, int flag);

@@ -7,6 +7,7 @@
  * -inline deferred: the functions are defined in reverse address order;
  * the data definitions come first, in address order. The C parts are
  * compiled as C (C_REGION, `#pragma cplusplus`). */
+#include "game/types/KartModelFiles.h"
 #include "game/types/text_word.h"
 #include "game/GameIds.h"
 #include "game/CreditMgr.h"
@@ -215,7 +216,7 @@ extern char *g_dkJungleChallengeJointNames[];
 extern char *g_pcLandChallengeJointNames[];
 extern char *g_kpCastleChallengeJointNames[];
 
-char *g_kartModelFileNames[3][13][3] = {
+KartModelFiles g_kartModelFileNames[3][13] = {
     "cart_mario.dat", "cart_mario_mid.dat", "cart_mario_low.dat", "cart_luigi.dat",
     "cart_luigi_mid.dat", "cart_luigi_low.dat", "cart_wario.dat", "cart_wario_mid.dat",
     "cart_wario_low.dat", "cart_peach.dat", "cart_peach_mid.dat", "cart_peach_low.dat",
@@ -6273,7 +6274,7 @@ const char *GetCharacterName(int i)
     return g_characterDataTable[i].name;
 }
 
-void *GetKartModelNameEntry(int chara, int kart)
+KartModelFiles *GetKartModelNameEntry(int chara, int kart)
 {
     int k;
 
@@ -6287,7 +6288,7 @@ void *GetKartModelNameEntry(int chara, int kart)
     if (kart == 3) {
         k = 2;
     }
-    return g_kartModelFileNames[k][chara];
+    return &g_kartModelFileNames[k][chara];
 }
 
 int GetKartStartSlot(int driver)

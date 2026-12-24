@@ -127,7 +127,7 @@ SDK and library sources too (`tools/original_asm.json`); that is not work left.
 | Functions with a name | 7602 of 7611 | done: the 9 left are compiler `@N@` thunks |
 | Data symbols with a name | 8475 of 9822 that need one (86.3 %, 12-24 03:00Z; counted this way since 12-24: named + unnamed ones a source uses by name; left out as unnamed in the original too: 13707 strings, 6513 float/.sdata2 constants, 2675 other literal or pool entries, switch jump tables and .sbss2 initialiser copies; extab never counted; over every symbol it was 25.6 %) | The 1355 left: about 943 (12-24 01:30Z count) pool constants and 332 strings read by name become literals when their unit owns its pool or gets `-rostr` + `tools/str2lit.py`, so they need no name. The objects that really need a name were 261 (12-24 01:30Z); 36 clMnPopup tables are named, 11 turned out compiler-made; the rest and why are in "Objects still to name" below. |
 | Source units named by address | 1 of 540 | |
-| String data declared as a named object | 492 defined, 1118 extern uses, in 132 files | `python3 -I tools/string_objects.py`; literals go back with `tools/str2lit.py`, unit by unit (add `-rostr` first if the unit lacks it). 184 + 836 of these are in `src/game/autodata` tables and wait for their users. |
+| String data declared as a named object | 295 defined, 157 extern uses, in 89 files (12-24 12:30Z) | `python3 -I tools/string_objects.py`; literals go back with `tools/str2lit.py`, unit by unit (add `-rostr` first if the unit lacks it). Below 0x801D0000 and in the card / PlayerData units (lane 2, 12-24) what is left is not a literal: most are named only at their definition (PlayerData 46, BootDispatcher 13, BananaTriple 6, TornadoFlight 5, Item_WaraiBukuro 4, clKPTrap 3, ...): no code reads them, so a literal would not be emitted; the rest sit between objects in an order a literal cannot take (KartItem's bazooka and mametchi joints around sJObjNoQuatAssert, Item_WaraiBukuro's two joints before the next unit's Vec objects, CardTaskManager_RenderOverlay's message tables with padded Japanese arrays and the printer log pools). RaceVoice's g_characterVoices is a short table, not a string. `tools/str2lit.py` read another unit's copy of a static name before 12-24 (BombItem_Active's sEffectJoint came out as item_warai_effect_joint). |
 | Function names declared by hand in more than one file | 825 names in 184 owners | `python3 -I tools/owner_header.py survey`, then `write` / `use` one unit at a time |
 | `extern` data declared by hand in more than one file | 423 names in 82 owners (3375 local lines) | `python3 -I tools/data_header.py survey`; `tools/dup_decls.py` (279 local copies of what an included header already says, in 54 units) |
 | Marked fakematches | 140 comments in 76 files | see "Fakematch marks" below |
@@ -326,6 +326,34 @@ used to force an order.
   The four units also differ in flags (-Cpp_exceptions, -rostr,
   -inline deferred,noauto, -use_lmw_stmw), which a merged file has to
   settle with the original's pragmas.
+- **CardSetupFlowDraw.cpp + CardPrintFlow.cpp are one file, named
+  CardPrintFlow.cpp** (lane 3, 12-24 12:00Z; not landed). Their extab,
+  extabindex and .text are contiguous (0x8024B77C), CardPrintFlow has no
+  data of its own, its float literals are sdata2_806DBFA0.c right after
+  CardSetupFlowDraw's .sdata2, the static initializer is called
+  `__sinit_CardPrintFlow_cpp`, and clRsCardT1's methods are split across
+  the two. Tried: CardSetupFlowDraw.cpp's text followed by CardPrintFlow.cpp's,
+  with CardSetupFlowDraw's flags (-RTTI on -rostr -use_lmw_stmw on) and
+  literals in place of the lbl_806DBFxx externs. Every non-weak function
+  keeps its size and the unit's own extab matches, but three things are
+  left: (1) the float pool comes out 640, 480, 320, 240, 1.0 (order of use
+  in DrawError) where the target has 1.0 first, so some earlier code in the
+  original file used 1.0f; (2) the TU's weak `erase` / `insert` of
+  std::__list_deleter<const void *> keep their extab in the output (0x10
+  bytes after 0x8001E26C) because other units rename those functions in
+  tools/extab_user_renames.json; (3) the `extern:` keys for the RTTI names
+  (`@1619`, `@1621` in the merged numbering) make mwldeppc fail with an
+  internal error at ELF_linker.c line 1993.
+- **The caption strings at the head of sdata2_806D9988.c (clFlowCard) and
+  sdata2_806DBFE0.c (ContinueScene)** are the same six (" ", "%d00円",
+  "作る", "する", "しない", "Please"), each at its pool's start: a header of
+  `static const char` captions that both files include. Taking them needs
+  the pools first, and own_pool.py refuses both (12-24 12:05Z): clFlowCard's
+  run holds the g_flowCardKeys*Ptr pointers (not a float, double or ASCII
+  string), and ContinueScene's .data changes with the literals.
+  clFlowCard's floats 640, 480, 320, 240, 1.0, -2, 270, 300, "E%d" are the
+  error panel's in the order DrawError uses them, the order the
+  CardPrintFlow merge above produces but its target does not.
 - **PlayerDataCard's .sdata2 strings**: they are this pool's tail, so they
   come with the merge above; as their own unit the order cannot match.
 - **clMnCardT01 (.sdata2 0x806DA7E4..0x806DA830)**: with the labels as
@@ -599,8 +627,9 @@ sdata2_806DBFE0 is gone (12-24: ContinueScene.cpp owns it).
   yet: data_803FE8D8 (CardPrinterChecker_*), sdata_806CF0D0 (Sci2Card_*,
   CardSave_*, CardRegister_*), sdata_806CF198 (TaMode_FrameUpdate),
   sdata_806CF3C0 (Item_* ticks), sdata_806CFEF0 (clEnemyParam, PathRule,
-  AI_GetHitCooldown), rodata_8032D9C8 (ItemObject_* and Item). They move
-  when those units are merged into their file.
+  AI_GetHitCooldown). They move when those units are merged into their
+  file. (rodata_8032D9C8 went to Item.c, ItemObject_Tick.c and
+  ItemObject_Teresa.c on 12-24: each unit owned a part of it.)
 - Debug menu: rodata_8032D270 only (the class names of DbgMenu.cpp's type
   records). Everything else is defined in DbgMenu.cpp since 12-24 (fable
   thread). The names stay because "clHidaka_test99" sits between
@@ -751,3 +780,21 @@ in docs/notes/function_renames.md, 12-24 lines):
 | clMiyazaki.cpp (PcbLink, DbgMenu Menu, RankSlot, Archive_GetCurrent) | ~6 | Debug console with per-function view namespaces. |
 | TaMode_FrameUpdate tadtor views left | 2 | In tadtor g_taShadowLight (HsdRefObj, for the inline unref) and g_screenEffect (Deletable, for the delete). g_taGhostFrame (int), g_taGhostFrameCount and g_taIdleSince* (unsigned long) and g_taGhostCursor (a global TaGhostFrame *) have one type on both compilers since 11:48Z. g_taPathManager, g_carObjects, g_taGhostCar, g_weatherSystem and g_raceCamera are typed since 11:00Z. |
 | clEnemyThink | | Postponed (12-24 split). SpriteSlotInit is gone (lane 2, 12-24 10:07Z): the initialisers take the SpriteSlot. |
+
+## clGame.c declarations left outside clGame.h (lane 1, 12-24 12:25Z)
+
+`owner_header.py use include/game/clGame.h FILE` was run on every file that
+declares a clGame.c name by hand; 38 files now take clGame.h, after
+ProcessSystemTick, GetStartPosition, RaceSlot_InitSlot,
+GetKartModelNameEntry and g_playerRenderObj were made to agree with
+clGame.c. The rest keep their own lines because the header and the file
+disagree, and the caller's type is what produces its code:
+
+| Name | clGame.h / clGame.c | Files that differ |
+| --- | --- | --- |
+| `Input_IsItemButtonPressed`, `IsRaceStarted` | `unsigned char` (callers) / `int` (definition) | clCGameKP, KartItem |
+| `GetKartSlotKartVariant` | `KartDriver *` (all callers) / `int` reading `kartVariant`; the slot field and the name are wrong, not the callers | |
+| `GetDisplayBufferIndex` | `(void)`; clEnemyFace.h says `(KartDriver *)`, KartChoiceFinish `signed char` | clEnemyFace.h, clCSPartsContPlayerBT, KartChoiceFinish |
+| signedness / volatile / array size of data | `g_kartStartSlot`, `g_raceCounter`, `g_syncCupId`, `g_gameMode`, `g_cupId`, `g_ccClass`, `g_playConfirmed`, `g_allCupsComplete`, `g_roundItemChoices` | clCSSceneAttract, clEzTop, clFlowCourse, car, clWater, clCSSceneAccolade, clFlowTitle_PollEntry, clFlowCup, clFlowRoulette |
+| TaMode (namespace tafu views) | a global declaration next to the `tafu::` one is ambiguous | TaModeInitPrivate.h, TaMode_FrameUpdate_private.h |
+| others | `SetCourseParams`/`SetReverseRoundFlag` (CoinChallenge), `SetCardVolumeFlagByte` (clFlowTitle) | |

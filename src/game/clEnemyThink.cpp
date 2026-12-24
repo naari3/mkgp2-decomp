@@ -157,7 +157,7 @@ extern "C" {
 extern PathManager *g_pathSystem;
 #include "game/PathManager.h"
 #include "game/types/PathManager.h"
-void GetStartPosition(int, float *, float *, float *);
+int GetStartPosition(int, float *, float *, float *);
 #include "game/Debug.h"
 #include "game/clEnemyParam.h"
 int IsTimerModeEnabled();

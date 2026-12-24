@@ -162,7 +162,7 @@ extern clTimerDisp *g_flowCardFader;
 extern void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
 extern void SpriteAnimHandle_Destroy(void *h, int flag);
 extern void SpriteHandle_Destroy(void *h);
-extern void ReleaseResource(int id);
+extern int ReleaseResource(int id);
 }
 
 static inline clTimerDisp *ItemMsg_Get() {
@@ -403,7 +403,7 @@ extern "C" {
 }
 
 extern "C" {
-extern void PreloadResource(int id);
+extern unsigned char PreloadResource(int id);
 extern int g_titleResultGroup0Id[1], g_titleResultGroup1Id[1], g_titleResultGroup2Id[1];
 extern int g_characterId;
 extern const char *get_title_name(clRankLog *, int, unsigned char, int, int);
@@ -582,7 +582,7 @@ extern void PSMTXIdentity(float m[3][4]);
 extern void PSMTXConcat(float a[3][4], float b[3][4], float ab[3][4]);
 extern void PSMTXRotRad(float m[3][4], char axis, float rad);
 extern void PSMTXTrans(float m[3][4], float x, float y, float z);
-extern void ProcessSystemTick(int);
+void ProcessSystemTick(const char *msg);
 extern const short g_resultFrameAnimBase[4];
 }
 

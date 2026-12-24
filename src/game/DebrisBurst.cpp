@@ -38,7 +38,6 @@ struct DebrisSpawn {
 #include "game/types/CastleDebris.h"
 
 extern "C" {
-extern float g_randTable64[64];
 void __assert(char *, int, char *);
 void Object_RenderJObjTree(struct clNormal3D *, int);
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);

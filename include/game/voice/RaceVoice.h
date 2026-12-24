@@ -67,4 +67,15 @@ int Voice_TryEnqueueAnnouncerByPhase(struct KartDriver *kart);
 }
 #endif
 
+/* Data of this unit that other units use (tools/data_header.py, from the
+ * users' own declarations). */
+#ifdef __cplusplus
+extern "C" {
+#endif
+struct PathManager;
+extern struct PathManager *g_raceRankingPathObject;
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_VOICE_RACEVOICE_H */

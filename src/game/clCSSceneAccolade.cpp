@@ -64,7 +64,7 @@ extern void ResEntry_ReleaseAll();
 void CalcEarnedCoins(void);
 const char *ItemRes_LookupByKey_Thunk(int key);
 void PlayerData_ApplyItemUnlockById(int id);
-void ProcessSystemTick(int t);
+void ProcessSystemTick(const char *msg);
 struct GtSync *SyncSlot_GetRecv(void);
 struct GtItemPose *Item_GetDisplayXform(int id);
 struct clSceneInterface;
@@ -80,8 +80,7 @@ unsigned char has_title_changed(void);
  * straight into its callee-saved register. */
 extern long g_ccClass;
 extern int g_roundIndex;
-extern unsigned char g_continueChosen;
-extern unsigned char g_continueAfterGpClear;
+#include "game/clFlow.h"
 extern PlayerData g_playerData;
 
 }

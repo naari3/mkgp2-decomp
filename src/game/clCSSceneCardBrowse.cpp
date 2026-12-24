@@ -185,7 +185,7 @@ extern PlayerData g_playerData;
 void SpriteHandle_ResetAll(); void PreviewModel_InitLists();
 clMnTimeSprTask *clMnTimeSprTask_Create(int,int); void clMnTimeSprTask_SetPos(clMnTimeSprTask *,float,float);
 
-void PreloadResource(int); int Item_GetIconSprite(int,int); int Item_GetOverlayIcon(int);
+unsigned char PreloadResource(int); int Item_GetIconSprite(int,int); int Item_GetOverlayIcon(int);
 unsigned char clStream_IsPlaying(int); int WeatherSystem_PickVariant(int); int ClSound_GetBgmVolume();
 }
 

@@ -49,7 +49,6 @@ clKPThunder::~clKPThunder() {
     DebugPrintf(" DeleteMapEffect : clKPThunder\n");
 }
 
-extern const float g_randTable64[64];
 
 void clKPThunder::Update() {
     int i;

@@ -551,7 +551,7 @@ config.libs = [
             MslObject(Matching, "game/STLContainer.cpp", extab_padding=b"\x02\x55", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-sym on", *cflags_msl_cpp]),
             Object(Matching, "game/KartFootEffect.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/SceneDrawList.cpp", extab_padding=b"\x00\x00", extra_cflags=["-rostr", "-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/BombItem_Active.c", extab_padding=b"\x00\x00"),
+            Object(Matching, "game/BombItem_Active.c", extab_padding=b"\x00\x00", extra_cflags=["-rostr"]),
             MslObject(Matching, "game/BtMode_RenderFrame.cpp", extab_padding=b"\x00\x00", extra_cflags=[*cflags_msl_cpp]),
             Object(Matching, "game/Backup.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-rostr", "-use_lmw_stmw on"]),
             Object(Matching, "game/SoundMgr_SE.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on"]),
@@ -636,7 +636,7 @@ config.libs = [
             Object(Matching, "game/ItemHitRegistry.c"),
             Object(Matching, "game/ItemSelectAllowed.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-rostr"]),
             Object(Matching, "game/StarItem.c", extra_cflags=["-rostr", "-Cpp_exceptions on", "-use_lmw_stmw on"], extab_padding=b""),
-            Object(Matching, "game/Item.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
+            Object(Matching, "game/Item.c", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-rostr"]),
             Object(Matching, "game/TransparentDraw.cpp", extra_cflags=["-Cpp_exceptions on"], extab_padding=b"\x00\x00"),
             Object(Matching, "game/TornadoEffect.c", extab_padding=b"\x00\x00", extra_cflags=["-Cpp_exceptions on", "-rostr", "-inline deferred", "-use_lmw_stmw on"]),
             Object(Matching, "game/CarBodyDamage.cpp", extab_padding=b"", extra_cflags=["-Cpp_exceptions on", "-RTTI on", "-rostr", "-sym on"]),
@@ -679,9 +679,9 @@ config.libs = [
             Object(Matching, "game/DbgMenu.cpp", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on", "-i include/libc"], extab_padding=b""),  #g2
             MslObject(Matching, "game/ShadowAreaMgr.cpp", extab_padding=b"\x00\x00", extra_cflags=["-use_lmw_stmw on", "-Cpp_exceptions on", "-RTTI on", "-rostr", "-inline deferred,auto", "-sym on", *cflags_msl_cpp]),  #g2
             Object(Matching, "game/ShellPile.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
-            Object(Matching, "game/ItemObject_Tick.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
+            Object(Matching, "game/ItemObject_Tick.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-rostr"]),
             Object(Matching, "game/ItemObject_Tick_Kind2c_Horn.c", extra_cflags=["-Cpp_exceptions on", "-rostr"]),  #g2
-            Object(Matching, "game/ItemObject_Teresa.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
+            Object(Matching, "game/ItemObject_Teresa.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on", "-rostr"]),
             Object(Matching, "game/ItemObject_Dossun.c", extra_cflags=["-Cpp_exceptions on"]),
             Object(Matching, "game/ItemObject_GreenShell.c", extra_cflags=["-Cpp_exceptions on", "-use_lmw_stmw on"]),
             Object(Matching, "game/ItemObject_Enraku.c", extra_cflags=["-Cpp_exceptions on"]),

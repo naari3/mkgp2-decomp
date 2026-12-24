@@ -3709,6 +3709,14 @@ Left, with what was found:
   `clStream_fade_rodata_8037CF74` before `clStream_fade`, `ClSound_rodata_8037D058` before
   `DrawSoundEvents`). The object must not be used before its definition
   (see the `.data` note above).
+- 12-24 lane 2 pass (below 0x801D0000 and the card units): try each name with
+  `str2lit`, then `at_label_remap.py apply --write`, then a build; without the
+  apply step a trial usually fails, because the new literal shifts the `@N` keys. A
+  build that matches can still leave `"@N": "lbl_X"` data keys one off: run
+  `data_key_check.py --write UNIT` and rebuild until it says fixable 0
+  (clMnCardT01 needed two rounds). First check that the name is read by code
+  at all (`grep -cw NAME FILE` above 1): a name used only at its definition
+  stays an object.
 
 ## clNormal3D PrepareRotations pointer call, retried (2026-12-22)
 
@@ -6927,6 +6935,37 @@ the block is that unit's .sdata2 and the autodata file is gone. For any
 other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
+
+## C units with joint names in .rodata were built with read-only strings (12-24, fable thread)
+
+Item.c, ItemObject_Tick.c and ItemObject_Teresa.c read joint names and
+small tables as `base + offset` off an autodata object (rodata_8032D9C8),
+and have no other string literal. They are C units built with `-rostr`:
+each owns the part of that .rodata that starts with its copy of
+speed_curves.h (Item.c 0x8032D9C8, ItemObject_Tick.c 0x8032E060) or with
+its one name (ItemObject_Teresa.c 0x8032E630).
+
+- Not one file: the units' .sdata2 pools repeat values (0.0174533, 1.0, 180
+  ... in Item, ShellPile, Tick and Teresa), and one file pools a value once.
+  Repeated pool values across neighbours are the quick test against a join;
+  all nine units between ItemHitRegistry.c and ItemObject_Teresa.c compile to
+  the same code under Item.c's flags, which by itself proves nothing.
+- Order inside a C unit's .rodata here: the header table, the file's const
+  objects, then the string literals in source order. Named `static const`
+  objects defined ahead of their function reproduce it and are loaded
+  through the section base when a function has enough references
+  (GabyouItem_BuildOrUpdateAttachTransform: two vectors and a name).
+- Two objects loaded by their own addresses in one function are not named
+  objects of the file (those share one base, also when they are global or
+  defined behind the function): they are local initialisers. In
+  Item_HomingScanAndSteer they are copied inside a loop into locals whose
+  stack order is the reverse of the objects' order; initialised
+  declarations inside the loop put the locals at the bottom of the frame
+  (locals are laid out downwards in order of appearance, inlined ones
+  last). An inline helper that fills both (`ItemHoming_GetProbeTables`,
+  ASSUMED) gives the code, the frame and the object order.
+- The unit's `.data` is unchanged by `-rostr` when it has no other literal:
+  check that before adding the flag.
 
 ## A unit that reads its strings off another unit's first object is the tail of that file (12-24, fable thread)
 

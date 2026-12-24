@@ -31,7 +31,7 @@ void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);
 void Object_RenderJObjTree(struct clNormal3D *, int);
 void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
 void DebugPrintf(const char *, ...);
-KartDriver *GetKartSlotKartVariant(int slot);
+#include "game/clGame.h"
 Mtx *KartDriver_GetKartRootMtx(KartDriver *k);
 void Vec3_Subtract(const Vec3 *a, const Vec3 *b, Vec3 *out);
 float PSVECSquareMag(const Vec3 *v);

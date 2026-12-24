@@ -742,7 +742,6 @@ static inline void VfxSlotMgr_Update_ByValue(Vec a, Vec b) { VfxSlotMgr_Update(&
 #include "game/clGame.h"
 #include "game/types/KartModelFiles.h"
 extern float g_raceTimeRemaining;
-extern WeatherSystem *g_weatherSystem;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -1172,7 +1171,7 @@ extern unsigned long OSGetTick(void);
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
 /* promote rewrites the asm_fn to C and references the symbol as `arr[i]`. */
-extern float g_randTable64[64];
+#include "game/miyazakishare/DListUtil.h"
 
 /* --- function index (1 fns, .text 0x80136148..0x801367F4) ---
  * [  0] 0x80136148 size:0x6AC   global Tactics__7RIRivalFv

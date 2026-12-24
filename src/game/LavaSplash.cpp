@@ -23,7 +23,7 @@ typedef float Mtx[3][4];
 /* Six zero floats nothing reads, ahead of the resource names. */
 static const float sUnusedZero[6] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
 extern "C" {
-extern float g_randTable64[64];
+#include "game/miyazakishare/DListUtil.h"
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
 double sin(double);
 double cos(double);

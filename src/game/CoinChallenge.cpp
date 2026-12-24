@@ -11,6 +11,7 @@
  * anon_80214B3C.cpp and CoinChallengeInit.cpp; 2026-12-03 ScoreDisplay.cpp
  * (CoinIcons::CoinIcons, last in .text, 0x802151C8..0x80215508).
  */
+#include "game/types/KartModelFiles.h"
 #include "game/SceneFog.h"
 #include "game/types/clItemBoxManager.h"
 #include "game/Scene3D.h"
@@ -290,7 +291,6 @@ extern "C" {
 extern unsigned char g_raceEnded, g_lakituStartAnimDone, g_autoAccelerate;
 extern unsigned char g_coinChallengeBonusPending[8];
 extern float g_raceTimeRemaining;
-extern WeatherSystem *g_weatherSystem;
 extern class clShadow *g_raceCamera;
 extern int g_characterId, g_roundIndex, g_ccClass, g_pcbSlotMode, g_courseObjectLap;
 
@@ -346,11 +346,11 @@ void DMAChannelManager_Init();
 void SoundChannels_ClearAll(); void ItemObjectManager_Init();
 void CourseObjectManager_Init(); void SetReverseRoundFlag(unsigned char);
 void* GetCourseDataPtr(); HSD_LObj* HSD_LObjLoadDesc(void*);
-void ProcessSystemTick(int);
+void ProcessSystemTick(const char *msg);
 int GetStartPosition(int,float*,float*,float*); float GetCourseStartYaw();
 int GetDisplayBufferIndex();
 struct CICar;
-const char** GetKartModelNameEntry(int,int);
+struct KartModelFiles *GetKartModelNameEntry(int,int);
 void SetCourseScene3D(clCamera*);
 int MiniGame_GetTimerValue(); void PreloadEffectResources(int);
 
@@ -399,7 +399,7 @@ extern const float g_coinChallengeHudPos[18] = {
 #include "game/StrPcbDevice.h"
 #include "game/ItemObjectManager.h"
 extern "C" {
-void PreloadResource(int res);
+unsigned char PreloadResource(int res);
 int SpriteHandle_CreateDefault(ResCtrl *ctrl, int layer);
 void ResCtrl_Clear(ResCtrl *ctrl);
 }
@@ -482,7 +482,7 @@ clCGameYI::clCGameYI() {
     {KartDriver*r=car->GetDriver(); r->localPlayer=1;}
     SetPlayerCarObject(car);
     lakitu=new LakituStart("jyugemu_start.dat",0,0.0f,0.0f,0.0f);
-    scene=new clCamera(*GetKartModelNameEntry(g_characterId,-1)); goalCam=new ChallengeGoalCamera; ProcessSystemTick(0);
+    scene=new clCamera(GetKartModelNameEntry(g_characterId,-1)->full); goalCam=new ChallengeGoalCamera; ProcessSystemTick(0);
     float projectionX,projectionZ;
     Scene3D_GetCameraPos(scene,&projectionX,&projectionZ);
     projectionX+=10.0f; Scene3D_SetupProjection(scene,projectionX,projectionZ);

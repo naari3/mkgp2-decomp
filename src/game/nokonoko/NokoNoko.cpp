@@ -309,7 +309,6 @@ void NokoNoko::Update() {
  * kind from the shared random table and faces it along the nearest path
  * segment. */
 
-extern float g_randTable64[];
 extern float PSVECSquareMag(const Vec *v);
 extern double atan2(double y, double x);
 

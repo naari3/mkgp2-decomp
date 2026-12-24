@@ -46,11 +46,8 @@ unsigned char SoundMgr_FadeOut(int id, int mode);
 void SoundMgr_SetVolume(int id, int vol);
 void SoundMgr_SetPan(int id, int pan);
 void SoundMgr_SetVolumeScale(int id, float vol);
-unsigned char IsRaceStarted(void);
-struct clCamera *GetCourseScene3D(void);
+#include "game/clGame.h"
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
-extern const float g_randTable64[];
-extern const float g_randTable48[];
 }
 
 #include "game/speed_curves.h"

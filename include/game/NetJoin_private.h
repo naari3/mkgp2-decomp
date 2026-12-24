@@ -49,7 +49,7 @@ extern unsigned char g_continueAsBattleGuest;
  * original const object here; the host declaration follows the C initializer. */
 extern const int g_nextRaceCountdownFrames;
 extern int g_localPcbRole;
-void SetLocalPcbRole(int role);
+#include "game/clGame.h"
 void SetSyncTarget(int target);
 float PcbSyncTable_LookupValueByState(int state);
 void PCBComm_SetEntryPressed(void);

@@ -1608,6 +1608,21 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## The item units own their tables and joint names (12-24, fable thread)
+
+- `src/game/autodata/rodata_8032D9C8.c` is gone. New header
+  `include/game/types/ItemKindDef.h` (the row type and the declaration of
+  `g_itemHitKinds`, which Item.c defines; `pad[0x14]` became `int params[5]`).
+- No longer source names: GabyouItem_BuildOrUpdateAttachTransform_rodata_8032D9C8
+  and g_itemTickSpeedCurves (the units' copies of speed_curves.h, and the
+  `base + offset` reads off them), g_homingProbeDistances and
+  g_homingTurnFactors (locals of the inline ItemHoming_GetProbeTables),
+  g_hitPropagateZero (static `s_hitPropagateOffset`, the value is {0, 5, 0}),
+  g_lightAttachmentRestOffset, g_hornHeldOffset, g_hornHeldRotations (static
+  `s_` objects of ItemObject_Tick.c, typed Vec), ItemObject_Tick_DispatchcTo15_rodata_8032E5EC,
+  lbl_8032E618 and g_teresaCenterJointName (string literals).
+- Item.c, ItemObject_Tick.c and ItemObject_Teresa.c are built with `-rostr`.
+
 ## The continue screen is one unit, ContinueScene.cpp (12-24, fable thread)
 
 - `src/game/SceneRoleRender.cpp` (clRsContinue00), `ContinueSceneDraw.cpp`
@@ -2466,3 +2481,9 @@ callers stay void *.
 2026-12-24 (lane 1): TaMode_FrameUpdate_private.h: g_taGhostFrame is int (as TaModeInitPrivate.h), host-view wrapper gone; the comparison with the unsigned long count converts it either way.
 2026-12-24 (lane 1): clGame.h declares g_raceCamera as struct clShadow * (as clGame.c defines it). clCGameMR::AddBallToCamera takes clShadow * (no cast inside); with the void * parameter the typed global costs the ctor a register swap (r26 vs r23).
 2026-12-24 (lane 1): clGame.h declares GetStartPosition and RaceSlot_InitSlot returning int (as defined); clGameBattle.cpp takes ten clGame.c functions from clGame.h (owner_header.py use).
+2026-12-24 (lane 1): 26 more files (mapeffect, RaceVoice, clFlowRound/Entry/Class, clMnSystem.h, clCrsDisp.h, RaceHud_support.h, PathManager_UpdateAllPrivate.h and others) take clGame.c functions from clGame.h instead of declaring them by hand (owner_header.py use). Files left and why: docs/open_work.md.
+2026-12-24 (lane 1): every declaration of ProcessSystemTick is (const char *msg) (callers pass a message or 0), GetStartPosition is int (int, float *, float *, float *) (callers that said (int, float *, int, float *) pass 0 for y), RaceSlot_InitSlot and RaceSlot_SetItemSlotByte return int, g_playerRenderObj is KartDriver * in the private headers; clFlow, clFlowGpPlease, clFlowTaPlease and clCGameDemoYI then take clGame.h.
+2026-12-24 (lane 1): g_kartModelFileNames is KartModelFiles [3][13] and GetKartModelNameEntry returns KartModelFiles * (was void *); every declaration says so, and callers that read *GetKartModelNameEntry(...) read ->full.
+2026-12-24 (lane 1): RaceScene_RenderPass, clCGameDN, clFlowChara, DemoKartScene.h, Scene_80163EF4Private.h, Scene_80164614Private.h and clCSPlayDemoDeleteView.h take clGame.h; IsTimerModeEnabled is int in RaceScene_RenderPass.
+2026-12-24 (lane 1): PreloadResource returns unsigned char and ReleaseResource int, as SpriteHandle.cpp defines them; SpriteHandle.h and every hand-written declaration (40 files) say so.
+2026-12-24 (lane 1): 18 files (clCSSceneAttract, clFlowClass, clTitleDisp2.h, clCrsDisp.h, anon_8021BC44Types.h, the clMnSystem headers and others) take SpriteHandle.cpp functions from SpriteHandle.h (owner_header.py use).

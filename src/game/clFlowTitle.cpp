@@ -43,12 +43,10 @@ static inline void CreateInputState() {
 }
 
 extern "C" {
-extern unsigned char g_noCreditAtTitle;
+#include "game/CreditMgr.h"
 extern unsigned char g_flowTitleActive;
 extern unsigned char g_playConfirmed;
-extern unsigned char g_continueChosen;
-extern unsigned char g_continueAsBattleGuest;
-extern unsigned char g_continueAfterGpClear;
+#include "game/clFlow.h"
 int CreditMgr_GetCreditCount(int arg);
 void PlayerData_ResetForFlow(void);
 void SetCardVolumeFlagByte(int arg);

@@ -103,8 +103,6 @@ void Object_SetColorAlphaOnly(struct clNormal3D *o, float a, int idx);
 void Object_SetJObjPositionVec(struct clNormal3D *o, struct Vec *v);
 void Object_SetJObjRotationY(struct clNormal3D *o, float r);
 #include "game/Terrain.h"
-extern float g_randTable64[];
-extern float g_randTable48[];
 
 #pragma section R ".extab_user"
 

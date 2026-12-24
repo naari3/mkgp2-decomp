@@ -1,4 +1,5 @@
 #define CLSCENEINTERFACE_WEAK_TABLE
+#include "game/types/KartModelFiles.h"
 #include "game/types/WeatherSystem.h"
 #include "game/GameIds.h"
 #include "game/types/clCarObject.h"
@@ -319,7 +320,7 @@ unsigned char DemoRace::Tick() {
     }
     clItemBoxManager_Update(BoxManager());
     CoinSystem_TimedUpdate();
-    if (g_weatherSystem) ((WeatherSystem *)g_weatherSystem)->Update();
+    if (g_weatherSystem) g_weatherSystem->Update();
     if (this->time > 0.0f) this->time -= 1.0f;
     float duration = g_attractFadeFrames;
     float threshold = 2700.0f - duration;
@@ -440,7 +441,7 @@ DemoRace::DemoRace(void *desc, int record) {
     float *matrix = g_carObjects[0]->GetTransformMatrix();
     SceneFlow_SetPlayDemoActive(1);
     paths = new PathManager(CourseData_GetDefaultPathKey_Safe(), g_carObjects[0], g_carObjects[0]->GetDriver(), matrix + 12, matrix + 13, matrix + 14);
-    scene = new clCamera((const char *)*GetKartModelNameEntry(GetKartSlotCharId(slot), -1));
+    scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(slot), -1)->full);
     float nearPlane, farPlane;
     Scene3D_GetCameraPos(scene, &nearPlane, &farPlane);
     Scene3D_SetupProjection(scene, 10.0f + nearPlane, farPlane);

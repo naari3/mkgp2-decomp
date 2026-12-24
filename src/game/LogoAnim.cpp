@@ -21,7 +21,7 @@ C_REGION_BEGIN
 C_REGION_END
 
 extern "C" {
-extern void PreloadResource(int resId);
+extern unsigned char PreloadResource(int resId);
 }
 
 /* The first user of the task interfaces in link order: it emits their weak

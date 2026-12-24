@@ -1742,7 +1742,7 @@ static inline void DrawStandardItems(TestPage *self, MenuItem *items)
 /* ==== game/ServiceMenu_Page.c (0x80073b00) ==== */
 #include "game/types/clJobRunner.h"
 extern "C"{
-extern void ReleaseResource(int resId);
+extern int ReleaseResource(int resId);
 extern void PcbComm_Shutdown(void);
 extern void FreeMediaBuffers(void);
 extern void InitGlobalTimer(void);
@@ -1750,7 +1750,7 @@ extern void PCBComm_Init(void);
 extern void Frame_SetClearColor(int, int, int, int);
 extern int isJapanese(void);
 extern unsigned int AmJvs_GetBaseStatus(void);
-extern void PreloadResource(int resId);
+extern unsigned char PreloadResource(int resId);
 
 extern BackupData g_backupData;
 extern unsigned char g_testModeActive;

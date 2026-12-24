@@ -58,4 +58,15 @@ void DebugDraw_ScreenFill(struct clCamera *scene, unsigned char r, unsigned char
 }
 #endif
 
+/* Data of this unit that other units use (tools/data_header.py, from the
+ * users' own declarations). */
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern float g_randTable48[];
+extern float g_randTable64[64];
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_MIYAZAKISHARE_DLISTUTIL_H */

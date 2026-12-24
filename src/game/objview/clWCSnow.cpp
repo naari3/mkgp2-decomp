@@ -11,8 +11,6 @@ void operator delete(void *) throw();
 extern "C" {
 void Vec3_Normalize(const Vec3f *, Vec3f *);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
-extern float g_randTable64[];
-extern float g_randTable48[];
 void Object_DtorWithGXSync(void *, int);
 void MemoryManager_Free(void *);
 void *AllocArray(unsigned long);

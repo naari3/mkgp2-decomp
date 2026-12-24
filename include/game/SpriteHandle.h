@@ -10,8 +10,8 @@ struct ResCtrl;
 extern "C" {
 #endif
 
-void PreloadResource(int);
-void ReleaseResource(int id);
+unsigned char PreloadResource(int id);
+int ReleaseResource(int id);
 void ResCtrl_Clear(struct ResCtrl *);
 unsigned char Resource_LoadTexUV(int id, float uv[2][2], int flags);
 void SpriteHandlePool_GC(void);

@@ -1458,7 +1458,7 @@ unsigned char ClSound_GetBgmVolume(void) {
     return 90;
 }
 
-extern struct clCamera *GetCourseScene3D(void);
+#include "game/clGame.h"
 void Fog_UpdateFromCourseScene3D(void) {
     if (GetCourseScene3D()) {
         float *m = CObj_GetViewMatrix_Cached(GetCourseScene3D())[0];

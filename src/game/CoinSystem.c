@@ -206,8 +206,6 @@ typedef float Mtx[3][4];
 extern unsigned char g_coinChallengeBonusPending[8];
 #include "game/clGame.h"
 int g_coinsCollectedBySlot[4];
-extern float g_randTable64[64];
-extern float g_randTable48[48];
 
 extern void Vec3_Subtract(Vec *a, Vec *b, Vec *dst);
 extern void Vec3_Normalize(Vec *src, Vec *dst);

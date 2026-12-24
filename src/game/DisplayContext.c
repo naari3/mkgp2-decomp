@@ -184,7 +184,7 @@ void DrawText(DisplayContext *ctx, int x, int y, int color, float scale, const c
     }
 }
 
-extern void *__OSCurrHeap;
+#include "game/OSAlloc_Game.h"
 extern void OSFreeToHeap(void *heap, void *p);
 #include "game/MemoryManager_Alloc.h"
 

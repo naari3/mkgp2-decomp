@@ -5,6 +5,7 @@
  * the vtable through the .data section anchor (target: anchor+0x658).
  * Render is BtMode_RenderFrame (own TU). */
 /* These class names appear in the original RTTI string pool. */
+#include "game/types/KartModelFiles.h"
 #include "game/voice/RaceVoice.h"
 #include "game/TaModeInitPrivate.h"
 #include "game/types/LakituStart.h"
@@ -301,7 +302,7 @@ clGameTimeAttack::clGameTimeAttack() {
     } else { g_taGhostCar = 0; g_taGhostFileData = 0; }
     ProcessSystemTick("OK ghost!!");
     lakitu = new LakituStart("jyugemu_start.dat", g_taKartSlot, 0.0f, 0.0f, 0.0f);
-    scene = new clCamera(*GetKartModelNameEntry(GetKartSlotCharId(g_taKartSlot), -1));
+    scene = new clCamera(GetKartModelNameEntry(GetKartSlotCharId(g_taKartSlot), -1)->full);
     jyugemuFlag = new JyugemuFlag(scene);
     jyugemuReverse = new JyugemuReverseFlag(g_carObjects[0]->GetDriver());
     lapBanner = new FinalLapBanner(g_carObjects[0]->GetDriver());
