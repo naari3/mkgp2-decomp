@@ -414,7 +414,7 @@ DemoRace::DemoRace(void *desc, int record) {
     CourseData_GetOrCreate(g_cupId, g_longRoundFlag, g_reverseRoundFlag);
     lights = HSD_LObjLoadDesc(GetCourseDataPtr());
     shadow = new clShadow(1000.0f, 0.1f, 512, 512, lights);
-    SetActiveCamera(0, (int)shadow);
+    SetActiveCamera(0, shadow);
     g_raceCamera = shadow;
     RankingTable_Init(GetRaceContextPtr());
     ProcessSystemTick(0);

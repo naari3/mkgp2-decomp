@@ -871,7 +871,7 @@ static inline void TransformCorner(Vec3 *dst, Matrix44 *m, Vec3 *v) {
 extern "C" void KartMovement_UpdateGroundContact(MovementInit *k) {
     Vec3c up;
     Vec3 normal;
-    int terrain;
+    unsigned int terrain;
     float height;
     unsigned char contact = 0;
     float lift;
@@ -1113,7 +1113,6 @@ double asin(double);
 void SpeedCurve_UpdateSpeedCap(struct SpeedCurve *, float);
 void KartMovement_ApplyYaw(MovementInit *);
 void KartMovement_UpdateGroundContact(MovementInit *);
-unsigned char Terrain_GetGroundHeight(Vec3 *, float *, void *, void *);
 }
 
 static inline float HalfPlusBase(float value) {

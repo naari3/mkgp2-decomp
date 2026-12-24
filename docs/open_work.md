@@ -595,9 +595,7 @@ conversion constant, "", 60, 346, 454, 400, 450, 193, 244 where the target
 has 244, 450, 400, conversion constant, "", 60, 346, 454, 193: the back and
 front handle positions were numbered first and in the other order, and the
 unit's object pools more than the run, so the unit boundaries around
-ContinueSceneDraw/Tick come first), sdata2_806D5868 ("10:---", read by the debug menu table in
-data_8041C7E0; the three file names in front of it are ItemModelTables.c's
-string literals since 12-24).
+ContinueSceneDraw/Tick come first).
 
 **.data/.rodata/.sdata objects**:
 - Remnants with no reader, kept for their bytes: data_803F776C,
@@ -611,8 +609,17 @@ string literals since 12-24).
   sdata_806CF3C0 (Item_* ticks), sdata_806CFEF0 (clEnemyParam, PathRule,
   AI_GetHitCooldown), rodata_8032D9C8 (ItemObject_* and Item). They move
   when those units are merged into their file.
-- Debug menu: data_8041C7E0, rodata_8032CB38, rodata_8032D098 (DbgMenu;
-  the tables reference each other, docs/wip/DbgMenu_PreloadResourceTree_r1a.cpp).
+- Debug menu: rodata_8032D270 only (the class names of DbgMenu.cpp's type
+  records). Everything else is defined in DbgMenu.cpp since 12-24 (fable
+  thread). The names stay because "clHidaka_test99" sits between
+  clHidaka_base's and clHidaka_test13's and no such class is in the image:
+  it was defined behind clHidaka_test13 and dropped by the linker; writing
+  it would be a guessed stand-in. Also open: the scene constructors are
+  named one row off (DbgScene01_SprMng2Test_Ctor builds clHidaka_test00,
+  whose label is "00:Spr Viewer", ..., TestMenuRaceStart_Ctor builds
+  clHidaka_test13 "13:Prx Test2", and DbgScene00_SpriteViewer_Ctor builds
+  the menu itself); so are the helpers named after them
+  (DbgScene03_TplTest_* work on clHidaka_test02, the map viewer).
 - Continue screen: rodata_803EFEA0, rodata_803F0824, rodata_803F08B4,
   sdata_806D0970 (only g_continueCreditFormats now; ContinueScene,
   ContinueSceneTick). The hand-built type info of RsContinue00 (names,
@@ -744,8 +751,6 @@ docs/notes/function_renames.md, 12-24 lines):
 | Type / functions | Count | Why it stays |
 |---|---|---|
 | clCSSceneAttract.cpp locals (TornadoEffect, TextManager, ItemEffectBus, NamCamTexture, FlashOverlay, clCSModel, CObj_*) | ~35 | The unit's order tables (extab_order 94, text_order 96) and view structs; including types/clCSPartsPlayDemo.h already moves the DOL. Do it together with that unit's order work. |
-| Vec3 / Terrain_RaycastWall, Terrain_GetGroundHeight* | 8 + 40 call sites | Terrain.c takes `float *pos`; callers pass Vec, Vec3c, PhysicsPlainVec, RRVec3 or float *. clEnemyRunInterface includes both collision private headers, so one header must change with all of them. |
-| clCGame / NokoNokoChallenge_* | 5 | Each challenge unit declares its own brake and coin-table types (handed to lane 3, 12-24 09:29Z). |
 | clRom / Archive_GetCurrent, clRom_Release | 5 | clNormal3D::archive is void *. |
 | CarObject | 2 units | BiribiriLand and ReverseChallenge build the kart through BLPlayerCar / RCPlayerCar on the CarObject view: their targets read g_characterId before GetDisplayBufferIndex. |
 | clLineManager / CourseData_* | 3 | GroundedWaypoint vs Waypoint views, ResolveByKey's second parameter (handed to lane 3). |

@@ -400,8 +400,8 @@ extern "C" unsigned char ServiceButton_Handler() {
 }
 
 /* Sets frame hook `idx` (0 = begin, 1 = end) and returns the old one. */
-extern "C" BootHook *SetActiveCamera(int idx, BootHook *hook) {
-    BootHook *old = (&g_frameHooks.begin)[idx];
+extern "C" clCallback *SetActiveCamera(int idx, clCallback *hook) {
+    clCallback *old = (&g_frameHooks.begin)[idx];
     (&g_frameHooks.begin)[idx] = hook;
     return old;
 }
@@ -437,7 +437,7 @@ extern "C" void Frame_PostDraw_BackupBuffer(void)
 {
     HSD_EndRender();
     SpriteHandlePool_GC();
-    if (g_frameHooks.end) g_frameHooks.end->Tick();
+    if (g_frameHooks.end) g_frameHooks.end->Exec();
     if (g_backupBufferCopyEnabled==1) {
         ScopedTimer timer(21);
         if ((unsigned int)g_backupBufferTexture & 31) {
@@ -456,7 +456,7 @@ extern "C" void Frame_PostDraw_BackupBuffer(void)
 
 extern "C" void Frame_Begin(void)
 {
-    if (g_frameHooks.begin) g_frameHooks.begin->Tick();
+    if (g_frameHooks.begin) g_frameHooks.begin->Exec();
     HSD_StartRender(0);
 }
 

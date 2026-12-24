@@ -33,7 +33,7 @@ extern int g_characterId, g_ccClass, g_cupId;
 class clRankLog;
 extern clRankLog *g_rankLog;
 void TaRecord_InsertResult(void *, int, int, int, int, float);
-unsigned char PlayerData_AllCupsCleared3rd(void *, int);
+unsigned char PlayerData_AllCupsCleared3rd(PlayerData *, int);
 void SetCourseParams(unsigned int, int, int, int);
 void HSD_StateInvalidate(int state);
 char *get_title_name(clRankLog *, int, unsigned char, int, int);

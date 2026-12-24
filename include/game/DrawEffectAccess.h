@@ -10,12 +10,13 @@
 #define SLOT(e) ((e) + 0x14)
 
 #include "game/DrawEffectSpawn.h"
-extern void DrawEffect_Free(void *e);
-extern void VfxSlot_BindResource(void *slot, int res);
-extern void VfxSlot_BindResourceEx(void *slot, unsigned int res, int flags);
+extern void DrawEffect_Free(struct DrawEffect *e);
+struct VfxSlot;
+extern void VfxSlot_BindResource(struct VfxSlot *slot, int res);
+extern void VfxSlot_BindResourceEx(struct VfxSlot *slot, unsigned int res, int flags);
 extern void VfxSlot_SetMatrixSourceEnabled(struct VfxSlot *slot, int enabled);
-extern void VfxSlot_SetPositionFromVec(void *slot, const Vec *pos);
-extern void VfxSlot_SetRotationZ(float angle, void *slot);
+extern void VfxSlot_SetPositionFromVec(struct VfxSlot *slot, const Vec *pos);
+extern void VfxSlot_SetRotationZ(float angle, struct VfxSlot *slot);
 extern void VfxSlot_SetRotationXYZFromVec(struct VfxSlot *slot, const Vec *rot);
 extern void VfxSlot_SetRotationXYZ(struct VfxSlot *slot, float x, float y, float z);
 extern float BuildOrientationFromYaw(float yaw);
@@ -26,7 +27,7 @@ extern void Matrix4_Multiply(float a[4][4], float b[4][4], float out[4][4]);
 extern void DbgScene_CopyMatrix3x4Transpose(void *dst, float src[4][4]);
 struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *driver);
-extern void VfxSlot_SetScaleUniform(float scale, void *slot);
+extern void VfxSlot_SetScaleUniform(float scale, struct VfxSlot *slot);
 extern void *KartDriver_GetKartRootMtx(struct KartDriver *driver);
 extern void Mtx44_GetTranslation_RowMajor(Vec *out, void *mtx);
 extern void Vec3_Copy(Vec *dst, const Vec *src);

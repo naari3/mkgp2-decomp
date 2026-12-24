@@ -70,7 +70,7 @@ struct BootError {
     unsigned int pad04, enabled;
     unsigned char pad0C[12];
 };
-struct BootHook { virtual void unused(); virtual void Tick(); };
+#include "game/types/clCallback.h"
 #include "game/types/BootHooks.h"
 #include "game/types/BootColor.h"
 struct BootVI { unsigned char pad00[0x48]; BootColor color; };

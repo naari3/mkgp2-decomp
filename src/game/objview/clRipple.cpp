@@ -28,7 +28,7 @@ struct HSD_JObj;
 #include "game/types/VtxDesc.h"
 #include "game/types/HSD_DObj.h"
 #include "game/types/HSD_PObj.h"
-typedef struct MorphVec { float x,y,z; } MorphVec;
+#include "game/types/Vec.h"
 
 extern "C" {
 void DebugPrintf(const char *fmt, ...);
@@ -54,9 +54,9 @@ struct MorphNode {
     HSD_DObj *obj[2];
     VtxDesc *original[2];
     VtxDesc *copy[2];
-    MorphVec *input[2];
+    Vec *input[2];
     unsigned short *indices[2];
-    MorphVec *output[2];
+    Vec *output[2];
     int count;
 
     void Clear() {
@@ -108,7 +108,7 @@ struct MorphNode {
                     if (d->count!=1) goto fail;
                     if (d->format!=4) goto fail;
                     *sz=j;
-                    cur->input[0]=(MorphVec *)cur->original[0][j].array;
+                    cur->input[0]=(Vec *)cur->original[0][j].array;
                 }
             }
             if (j<=0 || *sz<0) goto fail;
@@ -119,7 +119,7 @@ struct MorphNode {
             cur->indices[0]=(unsigned short *)HSD_MemAlloc(n->count*2);
             if (!cur->indices[0]) goto fail;
             if (!DList_GetIndices(*h,9,cur->indices[0],n->count)) goto fail;
-            cur->output[0]=(MorphVec *)HSD_MemAlloc(n->count*12);
+            cur->output[0]=(Vec *)HSD_MemAlloc(n->count*12);
             if (!cur->output[0]) goto fail;
             if (!DList_GetIndices(*h,9,cur->indices[0],n->count)) goto fail;
         }
@@ -191,7 +191,7 @@ static const RippleJointPair sNightPairs[3] = {
 static inline float Clamp(float f) {
     return f<0.0f ? 0.0f : (f>1.0f ? 1.0f : f);
 }
-static inline void BlendVector(MorphVec *dst, const MorphVec *b, const MorphVec *a, float blend) {
+static inline void BlendVector(Vec *dst, const Vec *b, const Vec *a, float blend) {
     int component;
     float *out=(float *)dst;
     const float *to=(const float *)a;
@@ -203,9 +203,9 @@ static inline void BlendVector(MorphVec *dst, const MorphVec *b, const MorphVec 
 static inline void MorphBlend(MorphNode *n, int side, float blend) {
     int i;
     for (i=0;i<n->count;i++) {
-        MorphVec *a=&n->input[0][n->indices[0][i]];
-        MorphVec *b=&n->input[1][n->indices[1][i]];
-        MorphVec *dst=&n->output[side][i];
+        Vec *a=&n->input[0][n->indices[0][i]];
+        Vec *b=&n->input[1][n->indices[1][i]];
+        Vec *dst=&n->output[side][i];
         BlendVector(dst,b,a,blend);
     }
 }

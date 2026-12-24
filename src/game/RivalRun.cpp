@@ -1465,7 +1465,7 @@ extern void ClRomTable_PurgeAll();
 #include "game/types/PathManager.h"
 #include "game/types/clObjCollChecker.h"
 #include "game/MemoryManager_Alloc.h"
-extern void Path_ResetCursorForKart(void *, int);
+extern void Path_ResetCursorForKart(PathManager *, int);
 #include "game/SceneDrawList.h"
 #include "game/BootDispatcher.h"
 #include "game/clRom.h"

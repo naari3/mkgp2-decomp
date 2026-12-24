@@ -9,6 +9,7 @@
 #include "game/ISESlot.h"
 #include "game/CObjLineBuffer.h"
 #include "game/car.h"
+#include "game/BootDispatcher.h"
 #include "game/ItemEffectBus.h"
 #include "game/RaceContext.h"
 #include "game/clItemBoxManager.h"
@@ -128,7 +129,6 @@ void ItemObjectManager_Init(void);
 void CourseObjectManager_Init(void);
 void *CourseData_GetOrCreate(int cup, int longRound, int reverse);
 HSD_LObj *HSD_LObjLoadDesc(void *desc);
-void SetActiveCamera(int index, clShadow *cam);
 struct RaceContextSlot *GetRaceContextPtr(void);
 void *GetCourseBgmEntry(void);
 void CoinSystem_Init(int a, int b);

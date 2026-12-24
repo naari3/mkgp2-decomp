@@ -255,20 +255,20 @@ static inline void DrawCardWalls(void)
 /* The goal line's end points and the ball's start height and depth stay
  * named: the pool has the first end point before the second, while the
  * literals of these by-value arguments are numbered last argument first. */
-struct GVec { float x, y, z; };
+#include "game/types/Vec.h"
 struct GoalSegment {
     Vec3 p0, p1, dir, normal;
-    GoalSegment(GVec a, GVec b) { Set(a, b); }
+    GoalSegment(Vec a, Vec b) { Set(a, b); }
     /* From the six coordinates: the two points are locals, filled in order
      * (a's constants are pooled ahead of b's), and go to Set() by value. */
     GoalSegment(float ax, float ay, float az, float bx, float by, float bz) {
-        GVec a;
-        GVec b;
+        Vec a;
+        Vec b;
         a.x = ax; a.y = ay; a.z = az;
         b.x = bx; b.y = by; b.z = bz;
         Set(a, b);
     }
-    void Set(GVec a, GVec b) {
+    void Set(Vec a, Vec b) {
         p0.x = a.x;
         p0.y = a.y;
         p0.z = a.z;
@@ -288,7 +288,7 @@ struct GoalLineSet {
     GoalLineSet(const Vec3 (*tbl)[2]) {
         next = 0;
         for (int i = 0; i < 4; i++) {
-            lines[i] = new GoalSegment(*(const GVec *)&tbl[i][0], *(const GVec *)&tbl[i][1]);
+            lines[i] = new GoalSegment(*(const Vec *)&tbl[i][0], *(const Vec *)&tbl[i][1]);
         }
     }
 };

@@ -656,7 +656,7 @@ void PCBComm_Process(int a, int b);
 unsigned char CommBroadcast_ScanForMySyncMatch(void);
 #include "game/ItemShowcase.h"
 void race_result_handler(clRankLog *stats, int pos, int running);
-void PathManager_RefreshFinishPositions(void *path);
+void PathManager_RefreshFinishPositions(PathManager *path);
 int CountPeersWithRole(int role);
 int RaceSlot_GetDriverId(int slot);
 CommCpuSlot *RingBuffer_GetRankSlot(int n);
@@ -670,7 +670,7 @@ signed char AIItemSlot_GetItemTarget(int slot);
 signed char AIItemSlot_GetItemUse(int slot);
 #include "game/ThinkBoxCreate.h"
 #include "game/clObjCollChecker.h"
-float CalcSoundDirection(struct KartDriver *render, void *path, float *steer, int pathSlot);
+float CalcSoundDirection(struct KartDriver *render, PathManager *path, float *steer, int pathSlot);
 unsigned char IsRaceStarted(void);
 #include "game/ItemSelect.h"
 

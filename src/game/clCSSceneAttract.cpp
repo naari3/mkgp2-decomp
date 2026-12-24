@@ -54,7 +54,6 @@
  * reels); defined below with clCamera. */
 class clACamera;
 
-struct VfxVec;
 struct GXColorB {
     unsigned char r, g, b, a;
 };
@@ -108,7 +107,8 @@ void *ResolveJointByName(void *root, char *name);
 void SetResourceLoadingFlag(int on);
 extern void SoundChannels_ClearAll();
 void TexMgr_SetTexture(void *t, const char *fmt, ...);
-void TornadoEffect_SuppressTireEffect(void *e);
+#include "game/TornadoEffect.h"
+#include "game/KartItemRender.h"
 extern void __construct_array();
 extern void __ct__10clNormal3DFPCcUc();
 void clNormal3D_SetAnimLoop(void *o, float x, int a, float y, float z, float w);
@@ -181,7 +181,6 @@ extern void JObj_Hide();
 void clNormal3D_Exec(void *o);
 void KartDriver_Dtor(void *p, int flag);
 void SetActiveCamera(void *cam, int a);
-void TireEffect_ResetSpin(void *e, float a, float b);
 void VisualEffectHolder_Dtor(void *p, int flag);
 extern unsigned int g_playerRenderObj;
 extern void *g_raceCamera;
@@ -191,59 +190,41 @@ void Object_DtorWithGXSync(void *o, int flag);
 void SceneDrawList_Reset(void);
 void SetCourseScene3D(void *s);
 void VfxSlotMgr_Shutdown(void);
-void PreviewModel_FreeLists(void);
 extern struct VObj *g_drawManager;
 void DrawEffect_TickAndCull(void);
 void HSD_LObjDeleteCurrentAll(int a);
 void ItemObjectManager_Render(void);
 void KartDriver_RenderTimed(struct KartDriver *d, int pass, int a);
-void KartItem_DispatchEffectRenderByState(void *e);
-void KartItem_FlushPendingRender(void *e);
-void KartItem_EndRenderOverride(void *e);
-void KartItem_FlushRenderIfReady(void *e);
 void LObjList_ApplyForCObj(void *l);
 void Object_RenderJObjTree(void *j, int mask);
-void TornadoEffect_SubmitRender(void *e);
 void TransparentDraw_SortAndDispatch(void);
 void clDrawMan_Buckets_Dispatch(VObj *dm);
 void clDrawMan_Buckets_Reset(VObj *dm);
 void clDrawMan_EndFrame_NoOp(VObj *dm);
-void PreviewModel_RenderLayer(int layer);
 void HSD_TObjSetReflectionOffset(float u, float v);
 void HSD_TObjClearReflectionOffset(void);
-float BuildOrientationFromYaw(float yaw);
 void CObj_GetInterest(void *cam, void *out);
 void CObj_GetEyePosition(void *cam, void *out);
 void *DrawEffect_SpawnByType(unsigned char type);
 void HSD_JObjSetupMatrixSub(void *jobj);
-void ItemEffectBus_SnapshotAndFullReset(void *bus);
-void ItemEffectBus_TickTornadoCooldown(void *bus);
+#include "game/ItemEffectBus.h"
 void ItemObjectManager_Update(void);
 void *KartDriver_GetJointByIdx(void *drv, int idx);
-float Mtx44_GetPitchOfPosZ_Padded(void *m);
-void Mtx44_GetTranslation_RowMajor(void *out, void *m);
-float Mtx44_GetYawOfPosZ_Padded(void *m);
+#include "game/MathLib.h"
 void PSMTXCopy(const void *src, void *dst);
 unsigned char *PcbSyncTable_Ptr(void);
 void RenderObj_ItemStateMachine_Timed(struct KartDriver *o, int a, float b, float c);
 void SceneRender_SetViewportRect(void *cam, float a, float b, float c, float d, float e, float f);
-void TornadoEffect_SetTerrainTypes(void *e, int a, int b);
-void TornadoEffect_SetFullTireStrength(void *e, int f);
-void TornadoEffect_SetTireStrengthAndRate(void *e, float a, float b);
-void TornadoEffect_Tick(void *e, int a);
-void Vec3_Copy(void *dst, void *src);
 #ifdef __MWERKS__
-void VfxSlotMgr_Update(struct VfxVec eye, struct VfxVec target);
+void VfxSlotMgr_Update(struct Vec eye, struct Vec target);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md.
- * VfxVec is not complete yet here, so the call is rewritten by a macro
- * instead of an inline wrapper; the callers pass named locals. */
-extern void VfxSlotMgr_Update(struct VfxVec *, struct VfxVec *);
+ * The call is rewritten by a macro; the callers pass named locals. */
+extern void VfxSlotMgr_Update(struct Vec *, struct Vec *);
 #define VfxSlotMgr_Update(eye, target) VfxSlotMgr_Update(&(eye), &(target))
 #endif
 void __assert(char *file, int line, char *expr);
-float Vec3_DistanceSqrt(void *a, void *b);
-void PreviewModel_Queue(void *p, int layer);
+#include "game/KartPreview.h"
 VoiceClip *VoiceClip_Get(int id);
 extern unsigned int g_pcbSyncReady;
 extern unsigned int g_drawEffectTypeCallbacks[];
@@ -252,7 +233,6 @@ struct clRom;
 extern clRom *FileLoader_Open(const char *path);
 extern void *GetCourseDataPtr();
 extern void *HSD_LObjLoadDesc(void *desc);
-extern void PreviewModel_InitLists();
 extern unsigned int g_courseVariantIdx;
 extern unsigned int g_longRoundFlag;
 extern void C_MTXLookAt(float m[3][4], const struct Vec *eye, const struct Vec *up, const struct Vec *target);
@@ -280,16 +260,11 @@ extern const GXColorB lbl_806DCF38;
 struct TaEntry *TaRecord_GetEntry_Indexed(int a, int b, int course, int c, int d);
 float TaRecord_GetTime_Indexed(int a, int b, int course, int c, int d);
 int Chara_GetIconId(int chr);
-const char *get_title_name(void *db, int title, int variant, int chr, int a);
+const char *get_title_name(clRankLog *db, int title, int variant, int chr, int a);
 extern void GXLoadTexObj(void *obj, int id);
 extern void GXSetTexCoordGen2(int dst, int func, int src, unsigned long mtx, unsigned char normalize, unsigned long postmtx);
 extern void NamCamTexture_Restore(void *p);
 extern void __destroy_arr(void *, void *, unsigned long, unsigned long);
-void ItemEffectBus_ApplyItemEventClear(void *bus, int item);
-void ItemEffectBus_ApplyItemEventSet(void *bus, int item, int a);
-void TornadoEffect_ApplyItemVisual_Primary(void *e, int item);
-void TornadoEffect_ApplyItemVisual_Secondary(void *e, int item, int a);
-void TornadoEffect_ResumeTireEffect(void *e, float v);
 void G2DNodeDesc_ctor(void *d);
 void HSD_JObjClearFlagsAll(void *j, int flags);
 void HSD_JObjDispAll(void *j, int a, int b, int c);
@@ -639,7 +614,7 @@ void *clCSPartsSales_Create(int);
 void *clCSPartsPlayDemo_Create(void *);
 extern bool g_noCreditAtTitle;
 extern unsigned char g_playConfirmed;
-void CoinSystem_Init(const void *tbl, int n);
+int CoinSystem_Init(struct CoinSpawn *table, int mode);
 void clItemBoxManager_GetOrCreate(const void *tbl);
 extern unsigned int g_kartStartSlot;
 void *clCSPartsExplain_Create(void);
@@ -685,11 +660,7 @@ struct clCSPartsNamcam : clCSSceneAttract::clTaskInterface {
     }
 };
 
-class TornadoFx {
-public:
-    char data[0x154];
-    TornadoFx(int a, void *kart, float x, float y, int id, int b, float z);
-};
+#include "game/types/TornadoEffect.h"
 
 struct SceneCacheEntry {
     unsigned int key;  /* id | type << 29 */
@@ -842,7 +813,7 @@ public:
     virtual ~clCSPartsKart();
     virtual int Respond(float *x, float *y, float *z);
     KartDriver *robj;
-    TornadoFx *effect;
+    TornadoEffect *effect;
     float mtx[3][4];
     float pos[3];
 
@@ -853,7 +824,7 @@ public:
         pos[2] = 0.0f;
         robj = new KartDriver;
         robj->InitFull(0, id, mtx, slot, 0, 0);
-        effect = new TornadoFx(0, robj, 0.0f, 0.0f, id, 1, 0.0f);
+        effect = new TornadoEffect(0, robj, 0.0f, 0.0f, id, 1, 0.0f);
     }
 };
 
@@ -953,7 +924,7 @@ public:
     unsigned int keyIdx;
     float keyT;
     KartDriver *drivers[6];
-    TornadoFx *effects[6];
+    TornadoEffect *effects[6];
     float mtx[6][3][4];
     void *jobjs[6];
     unsigned char hidden[6];
@@ -1176,9 +1147,6 @@ struct CourseCamAnim {
     float frame;
 };
 
-struct VfxVec {
-    float x, y, z;
-};
 
 static inline unsigned char JObjMtxIsDirty(void *j) {
     if (j == 0) {
@@ -1254,7 +1222,7 @@ public:
     void *lists[21];
     clNormal3D *models[21];
     KartDriver *drivers[11];
-    TornadoFx *effects[11];
+    TornadoEffect *effects[11];
     float mtx[11][3][4];
     unsigned char active[11];
     char pad397;
@@ -1285,7 +1253,7 @@ static inline void LoadCam_(clCSPartsSales2 *self, int mode, const char *path) {
 
 static inline void TaDrawTitle(void *db, TaEntry *e, float x, float y) {
     if (db != 0) {
-        const char *name = get_title_name(db, e->title, e->titleCount, e->chara, 0);
+        const char *name = get_title_name((clRankLog *)db, e->title, e->titleCount, e->chara, 0);
         if (name != 0) {
             if (isJapanese() == 1) {
                 Draw2D_TextF1Scaled(0, x, y, 0.9f, 1.0f, name);
@@ -1781,8 +1749,8 @@ inline void clCSPartsExplain::Update() {
         CoinSystem_TimedUpdate();
     }
     {
-        VfxVec eye;
-        VfxVec target;
+        Vec eye;
+        Vec target;
         CObj_GetEyePosition(this->cam, &eye);
         CObj_GetInterest(this->cam, &target);
         ItemObjectManager_Update();
@@ -2107,8 +2075,8 @@ inline void clCSPartsSales::Update() {
         TextRenderer_Draw(TextRenderer_GetInstance(), (char *)this->arr + 0x230, 0);
     }
     {
-        VfxVec eye;
-        VfxVec target;
+        Vec eye;
+        Vec target;
         CObj_GetEyePosition(this->cam, &eye);
         CObj_GetInterest(this->cam, &target);
         ItemObjectManager_Update();
@@ -2474,7 +2442,7 @@ inline void clCSPartsRanking::Update() {
         Draw2D_Sprite(0, 18.0f * (7 - i) + (255.0f + slideR), 180.0f, Time_GetClockDigit(i, time) + 0x778, 0);
     }
     if (db != 0) {
-        name = get_title_name(db, e->title, e->titleCount, e->chara, 0);
+        name = get_title_name((clRankLog *)db, e->title, e->titleCount, e->chara, 0);
         if (name != 0) {
             if (isJapanese() == 1) {
                 Draw2D_TextF1Scaled(0, 422.0f + slideR, 184.0f, 0.9f, 1.0f, name);
@@ -2700,7 +2668,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
             if (drivers[i] != 0) {
                 KartDriver_Init(drivers[i], 0, g_salesKarts[i].character, mtx[i], i, 0, 0);
             }
-            effects[i] = new TornadoFx(0, drivers[i], 0.0f, 0.0f, g_salesKarts[i].character, 1, 0.0f);
+            effects[i] = new TornadoEffect(0, drivers[i], 0.0f, 0.0f, g_salesKarts[i].character, 1, 0.0f);
             TireEffect_ResetSpin(effects[i], 0.0f, 1.0f);
             if (i == 0) {
                 g_playerRenderObj = (unsigned int)drivers[i];
@@ -2735,7 +2703,7 @@ clCSPartsSales2::clCSPartsSales2(unsigned char card, int mode) {
 }
 void clCSPartsSales2::Update() {
     int i;
-    VfxVec scissor;
+    Vec scissor;
 
     if (!this->done) {
         this->timer++;
@@ -2852,7 +2820,7 @@ void clCSPartsSales2::Update() {
         case 1: {
             void *eff = DrawEffect_SpawnByType((unsigned char)this->script[this->scriptIdx].arg);
             if (eff != 0) {
-                VfxVec pos = *(const VfxVec *)&kSales2ZeroPos;
+                Vec pos = *(const Vec *)&kSales2ZeroPos;
                 if (this->script[this->scriptIdx].joint != 0 && this->models[this->mode] != 0) {
                     void *jobj = ResolveJointByName(this->models[this->mode], (char *)this->script[this->scriptIdx].joint);
                     if (jobj != 0) {
@@ -2911,8 +2879,8 @@ void clCSPartsSales2::Update() {
         }
     }
     {
-        VfxVec from;
-        VfxVec to;
+        Vec from;
+        Vec to;
         for (i = 0; i < 11; i++) {
             if (this->drivers[i] != 0) {
                 void *jobj = 0;
@@ -2960,8 +2928,8 @@ void clCSPartsSales2::Update() {
         this->env->UpdateAndCullZones_Timed();
     }
     {
-        VfxVec eye = *(const VfxVec *)&kSales2CamEye;
-        VfxVec target = *(const VfxVec *)&kSales2CamTarget;
+        Vec eye = *(const Vec *)&kSales2CamEye;
+        Vec target = *(const Vec *)&kSales2CamTarget;
         if (this->objs[this->mode] != 0) {
             CObj_GetEyePosition(this->objs[this->mode], &eye);
             CObj_GetInterest(this->objs[this->mode], &target);
@@ -3226,7 +3194,7 @@ extern "C" void RaceScene_ReleasePart(clCSPartsSales2 *self, int part, int arg) 
                 if (self->drivers[i] != 0) {
                     KartDriver_Init(self->drivers[i], 0, k[i].character, self->mtx[i], i, 0, 2);
                 }
-                self->effects[i] = new TornadoFx(0, self->drivers[i], 0.0f, 0.0f, k[i].character, 1, 0.0f);
+                self->effects[i] = new TornadoEffect(0, self->drivers[i], 0.0f, 0.0f, k[i].character, 1, 0.0f);
                 TireEffect_ResetSpin(self->effects[i], 0.0f, 1.0f);
                 if (i == 0) {
                     g_playerRenderObj = (unsigned int)self->drivers[i];
@@ -3927,7 +3895,7 @@ clCSPartsSales::clCSPartsSales(int a)
         PSMTXIdentity(mtx[i]);
         drivers[i] = new KartDriver;
         KartDriver_Init(drivers[i], 0, g_opDemoCharacters[i], mtx[i], i, 0, 0);
-        effects[i] = new TornadoFx(0, drivers[i], 0.0f, 0.0f, g_opDemoCharacters[i], 1, 0.0f);
+        effects[i] = new TornadoEffect(0, drivers[i], 0.0f, 0.0f, g_opDemoCharacters[i], 1, 0.0f);
         jobjs[i] = 0;
         TornadoEffect_SuppressTireEffect(effects[i]);
         hidden[i] = 1;
@@ -4055,7 +4023,7 @@ clCSPartsExplain::clCSPartsExplain()
     lobjs = 0;
     scene = 0;
     clItemBoxManager_GetOrCreate(kDemoCoinTable);
-    CoinSystem_Init(kDemoCoinTable, 2);
+    CoinSystem_Init((CoinSpawn *)kDemoCoinTable, 2);
     SoundChannels_ClearAll();
     ItemObjectManager_Init();
     CourseObjectManager_Init();

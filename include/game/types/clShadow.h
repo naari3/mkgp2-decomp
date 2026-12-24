@@ -8,7 +8,7 @@
 
 struct HSD_LObj;
 struct HSD_Shadow;
-struct SRVec3 { float x, y, z; };
+#include "game/types/Vec.h"
 
 class clShadow : public clCallback {
 public:
@@ -26,8 +26,8 @@ private:
     HSD_LObj *m_lobj; /* 0x08 */
     int m_width; /* 0x0C */
     int m_height; /* 0x10 */
-    SRVec3 interest; /* 0x14 */
-    SRVec3 direction; /* 0x20 */
+    Vec interest; /* 0x14 */
+    Vec direction; /* 0x20 */
 };
 
 #endif /* GAME_TYPES_CLSHADOW_H */
