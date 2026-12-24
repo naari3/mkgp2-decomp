@@ -1628,6 +1628,14 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## Seven item units call SoundMgr_PlaySE_Positional by value (12-24 20:05Z, fable thread)
+
+No renames. Item_UsaMimi.c, ShellItem.c, Item_OjamaFrame.c, Item_Kamen.c,
+StarItem.c, ItemObject_ChainShellPair.c and Item_BossGaraga.c no longer
+define `SoundMgr_PlaySE_Positional` as `SoundMgr_PlaySE_Positional_ByAddress`
+for the host: they include game/SoundMgr_SE.h and pass the Vec by value.
+The `_ByAddress` entry in SoundMgr_SE.c stays for the other units.
+
 ## Wall normals passed by value (12-24 19:05Z, fable thread)
 
 No renames. MukadeItem.c (the port has a patch for it) lost the local

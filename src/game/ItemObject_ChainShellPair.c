@@ -151,12 +151,7 @@ static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *out
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
 static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
 #define Item_BounceOffWall Item_BounceOffWall_ByValue
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
-extern void SoundMgr_PlaySE_Positional(int se, Vec *pos, int ch);
-static inline void SoundMgr_PlaySE_Positional_ByValue(int se, Vec pos, int ch) { SoundMgr_PlaySE_Positional(se, &pos, ch); }
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByValue
+#include "game/SoundMgr_SE.h"
 extern void DrawEffect_ItemHitBurst_Spawn(Vec *pos, Vec *vel, int kind);
 static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue

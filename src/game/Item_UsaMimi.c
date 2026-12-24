@@ -89,12 +89,7 @@ extern ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 #include "game/DrawEffectSpawn.h"
 static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }
 #define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
-extern void SoundMgr_PlaySE_Positional(int id, void *, int a);
-static inline void SoundMgr_PlaySE_Positional_ByValue(int se, Vec pos, int ch) { SoundMgr_PlaySE_Positional(se, &pos, ch); }
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByValue
+#include "game/SoundMgr_SE.h"
 
 static inline void SetForward(void *p, float z)
 {

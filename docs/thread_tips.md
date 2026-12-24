@@ -7028,6 +7028,21 @@ adjacent, is the home.
   file's set before calling a copy a real local. A named local passed by
   value to such an inline costs no extra copy (the compiler forwards
   it); a member read through a pointer does.
+- Third pass (20:05Z): every subset of functions per file gave three
+  more units (BossGaraga, ShellItem, StarItem). What is left (EggItem,
+  PowItem, GabyouTriple `bounce`, KannsyakuDama, Item.c ...) has the copy
+  declared between other locals, e.g. EggItem's `wallVec` sits above
+  `probePos`, and no subset reproduces that, so those stay locals.
+- `SoundMgr_PlaySE_Positional` takes its position by value
+  (include/game/SoundMgr_SE.h). The units that declared it themselves
+  with a pointer and passed `&copy` needed a host shim
+  (`SoundMgr_PlaySE_Positional_ByAddress` under `#ifndef __MWERKS__`).
+  Once the copy is gone, the local prototype, the shim and the helper
+  all go and the header is enough: done in UsaMimi, ShellItem,
+  OjamaFrame, Kamen, StarItem, ChainShellPair and BossGaraga. The other
+  shim users (Kumo, PumpShot, TaruItem, ItemObject_Tick, GunyaGummi,
+  PrincessBird, ItemFuuinMisile, Explosion, PetitMonster, BikuriHako,
+  MukadeItem, PowItem) still pass an address somewhere.
 - Item_WaraiBukuro.c (not landed): the unit compiles as C++ inside
   `extern "C"` after two type fixes (the `(void *)` cast on
   `DrawEffect_SpawnDirect`, and `Vec *` / `KartDriver *` in

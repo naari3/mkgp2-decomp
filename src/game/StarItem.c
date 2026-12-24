@@ -183,6 +183,8 @@ void StarItem_BoundToVictimTick(ItemObject *, ItemWorkCommon *);
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/clGame.h"
+static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
+#define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
 
 void StarItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
 {
@@ -386,10 +388,7 @@ int ItemAlias_HitRemapLookup();
 #else /* this unit passes the two vectors as addresses of its own copies (ItemCharacterRender.c) */
 #define Item_RenderCharacterScaledFromJoint12 Item_RenderCharacterScaledFromJoint12_ByAddress
 #endif
-#ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
-#define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
-#endif
-extern void SoundMgr_PlaySE_Positional();
+#include "game/SoundMgr_SE.h"
 
 /* --- extern decls: sda21-referenced data --- */
 
@@ -509,8 +508,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
             Vec3_Copy(&item->position, &joint);
             SpriteSlot_SetAnimFrameAndApplyScale(&item->sprite, 0, 0.0f);
             SpriteSlot_SetScale(&item->sprite, 0.0f);
-            hitPos = item->position;
-            SoundMgr_PlaySE_Positional(0x84, &hitPos, 0);
+            SoundMgr_PlaySE_Positional(0x84, item->position, 0);
             item->state = ITEM_STATE_REACT;
             item->step = ITEM_STEP_SETUP;
             item->mode = 1;
@@ -518,9 +516,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
         case 3:
             RaceVoice_OnItemResult3(work->driver, ItemTracker_GetTargetKart(item));
             work->counter = 0;
-            approachVelocity = item->velocity;
-            approachPos = item->position;
-            Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), &approachPos, &approachVelocity);
+            Item_ComputeYawRelativeApproach(&item->velocity, ItemTracker_GetTargetKart(item), item->position, item->velocity);
             item->rotation.y = Vec3_ToYaw(&item->velocity);
             ItemTracker_SetTrackPhase(item, 0);
             work->timers[1] = 5;
@@ -552,8 +548,7 @@ void StarItem_FlightAndLockOnTick(ItemObject *item, ItemWorkCommon *work)
                 item->velocity.x *= 0.2f;
                 item->velocity.z *= 0.2f;
                 Item_SpawnHitBurstParticles(item, work, 0, 0.0f);
-                burstPos = item->position;
-                SoundMgr_PlaySE_Positional(0x84, &burstPos, 0);
+                SoundMgr_PlaySE_Positional(0x84, item->position, 0);
                 item->state = ITEM_STATE_REACT;
                 item->step = ITEM_STEP_SETUP;
                 item->mode = 4;
