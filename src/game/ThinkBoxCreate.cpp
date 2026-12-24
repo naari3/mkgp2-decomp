@@ -510,7 +510,7 @@ void *clEnemyParam4Player_Get();
 float clEnemyParam4Player_GetLeadGap();
 float clEnemyParam4Player_GetTrailGap();
 int GroupBonusRule_Find();
-float GroupBonusRule_GetRadius( );
+float GroupBonusRule_GetRadius(int);
 int GroupBonusRule_GetMinCount(int);
 float GroupBonusRule_GetBonus(int);
 }
@@ -677,7 +677,7 @@ void clEnemyThinkBoxGrandPrix::Update() {
     int mode = GroupBonusRule_Find();
     if (mode >= 0) {
         int count = 0;
-        float radius = GroupBonusRule_GetRadius();
+        float radius = GroupBonusRule_GetRadius(mode);
         float radius2 = radius * radius;
         int state[8];
         for (int i = 0; i < 8; ++i) {
@@ -1127,7 +1127,7 @@ extern const Vec3 kThinkBoxZero;
 /* With the zero vector defined here, Update matches only with this. */
 extern int Waypoint_FindNearest(void *, int, float, float, float, float);
 extern int GroupBonusRule_Find(void);
-extern float GroupBonusRule_GetRadius( );
+extern float GroupBonusRule_GetRadius(int);
 extern int GroupBonusRule_GetMinCount(int);
 extern float GroupBonusRule_GetBonus(int);
 static inline void UpdateRecord(AIPairRecord *record, AIPairRecord *base, Vec3 *player, float pz) {
@@ -1206,7 +1206,7 @@ static inline void UpdateRecords(int &i, AIPairRecord *base, Vec3 *position, flo
         UpdateRecord(record, base, position, pz);
     }
 }
-static inline float GetRangeSq( ) { float range = GroupBonusRule_GetRadius( ); range *= range; return range; }
+static inline float GetRangeSq(int setting) { float range = GroupBonusRule_GetRadius(setting); range *= range; return range; }
 }
 void clEnemyThinkBoxVSsvr::Update() {
     clEnemyThinkBoxVSsvr *self = this;
@@ -1240,7 +1240,7 @@ void clEnemyThinkBoxVSsvr::Update() {
         if (setting >= 0) {
             int states[8];
             int count = 0;
-            float range = GetRangeSq();
+            float range = GetRangeSq(setting);
             for (i = 0; i < 8; ++i) {
                 record = &base[i];
                 ClassifyRecord(record, range, &count, &states[i]);
