@@ -573,7 +573,7 @@ void EndingText_Draw(void *unused, float x, float y, int color, const char *text
 
 struct ResultVec { float x, y, z; };
 extern "C" {
-extern void KartMovement_ResetOnGoal(void *drv);
+extern void KartMovement_ResetOnGoal(struct KartDriver *drv);
 extern void PSMTXScale(float m[3][4], float x, float y, float z);
 extern void PSMTXIdentity(float m[3][4]);
 extern void PSMTXConcat(float a[3][4], float b[3][4], float ab[3][4]);

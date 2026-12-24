@@ -129,9 +129,9 @@ typedef struct RCCoinTier { int limit; int coins; } RCCoinTier;
 #include "game/CourseEnvironment.h"
 extern void *GetInputManager(void);
 extern clInputInterface *InputMgr_GetPlayer(void *mgr, int index);
-extern float (*KartDriver_GetKartRootMtx(void *obj))[4];
-extern void KartMovement_ResetOnGoal(void *obj);
-extern void KartMovement_ResetOnTimeout(void *obj);
+extern float (*KartDriver_GetKartRootMtx(struct KartDriver *obj))[4];
+extern void KartMovement_ResetOnGoal(struct KartDriver *obj);
+extern void KartMovement_ResetOnTimeout(struct KartDriver *obj);
 extern int MiniGame_GetTimerValue(void);
 #include "game/MathLib.h"
 extern int NokoNokoChallenge_CalcResultText(void *self, int won, int arg);

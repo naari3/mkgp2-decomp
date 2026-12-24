@@ -11,7 +11,7 @@ const float kMameBlockCharacterLift[12] = {
 };
 Vec g_mameBlockHeldPos = {0.0f, 1.5f, 0.0f};
 Vec g_mameBlockHeldRot = {0.34906578f, 2.6179934f, 0.0f};
-extern void *KartDriver_GetKartRootMtx(void *);
+extern void *KartDriver_GetKartRootMtx(struct KartDriver *);
 extern void Mtx44_GetTranslation_RowMajor(Vec *, void *);
 extern void GetSpawnPosition(Vec *, float, float, float);
 extern void *KartDriver_GetJointByIdx(void *, int);

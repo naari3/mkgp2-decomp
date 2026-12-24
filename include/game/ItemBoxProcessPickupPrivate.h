@@ -8,7 +8,7 @@ extern unsigned char g_isCommHost;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern int g_multiItemByCount[13][3];
-extern int KartMovement_GetCurrentItemId(void *);
+extern int KartMovement_GetCurrentItemId(struct KartDriver *kart);
 extern unsigned char KartMovement_EquipItem(struct KartDriver *, int);
 extern unsigned char Input_IsItemButtonPressed(int buttons);
 extern struct StrPcb *StrPcb_GetInstance(void);

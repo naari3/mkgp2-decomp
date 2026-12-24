@@ -536,7 +536,7 @@ struct RivalVector {
      * natural: copy end, then scale its components in place.
      * 12-24 (lane 1, colouring trace): `RivalVector projection(end);
      * projection.Scale(amount);` (x *= s ...) differs only in end.y and
-     * end.z trading f6/f7 (10 lines); as `= end`, with x = x * s, with the
+     * end.z trading f6/f7 (12 diff lines); as `= end`, with x = x * s, with the
      * products in locals or with a 3-float ctor, the same. The target needs
      * the copy's loads created x, z, y: member assigns in that order give
      * every register (6 lines left: the x load is scheduled first and the

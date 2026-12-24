@@ -95,10 +95,10 @@ extern const Vec3 g_suikaBallFenceEdges[4][2];
 extern void *GetInputManager(void);
 extern InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 #include "game/RaceContext.h"
-extern float (*KartDriver_GetKartRootMtx(void *drv))[4];
-extern void KartMovement_ResetOnGoal(void *drv);
-extern void KartMovement_ResetOnTimeout(void *drv);
-extern void KartReaction_Rear(void *drv);
+extern float (*KartDriver_GetKartRootMtx(struct KartDriver *drv))[4];
+extern void KartMovement_ResetOnGoal(struct KartDriver *drv);
+extern void KartMovement_ResetOnTimeout(struct KartDriver *drv);
+extern void KartReaction_Rear(struct KartDriver *drv);
 #include "game/LUT_Trig.h"
 extern int NokoNokoChallenge_CalcResultText(void *self, int goal, int flag);
 extern unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, unsigned char brake);

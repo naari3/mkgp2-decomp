@@ -17,16 +17,16 @@ extern "C" {
 #include "game/MemoryManager_Alloc.h"
 }
 
-struct AISingleton {
+struct clEnemyParam4Player {
     unsigned char dummy;
 
-    AISingleton() {
+    clEnemyParam4Player() {
         DebugPrintf("clEnemyParam4Player _ct\n");
     }
 };
 
 extern "C" { clEnemyParam *g_clEnemyParam;
-AISingleton *g_enemyParam4Player;
+clEnemyParam4Player *g_enemyParam4Player;
 int g_tableVariant; }
 
 extern "C" {
@@ -453,7 +453,7 @@ static inline const AICourseTuning *CourseTuning_Get(void) {
     return 0;
 }
 
-int clEnemyParam4Player_GetHitPenaltyFrames(void) {
+int clEnemyParam4Player_GetHitPenaltyFrames(clEnemyParam4Player *self) {
     const AICourseTuning *t = CourseTuning_Get();
     if (t == 0) {
         return 0;
@@ -464,7 +464,7 @@ int clEnemyParam4Player_GetHitPenaltyFrames(void) {
     return t->value;
 }
 
-float clEnemyParam4Player_GetHitPenalty(void) {
+float clEnemyParam4Player_GetHitPenalty(clEnemyParam4Player *self) {
     const AICourseTuning *t = CourseTuning_Get();
     if (t == 0) {
         return 0.0f;
@@ -475,7 +475,7 @@ float clEnemyParam4Player_GetHitPenalty(void) {
     return t->bonusAlt;
 }
 
-int clEnemyParam4Player_GetBonkPenaltyFrames(void) {
+int clEnemyParam4Player_GetBonkPenaltyFrames(clEnemyParam4Player *self) {
     const AICourseTuning *t = CourseTuning_Get();
     if (t == 0) {
         return 0;
@@ -486,7 +486,7 @@ int clEnemyParam4Player_GetBonkPenaltyFrames(void) {
     return t->count;
 }
 
-float clEnemyParam4Player_GetBonkPenalty(void) {
+float clEnemyParam4Player_GetBonkPenalty(clEnemyParam4Player *self) {
     const AICourseTuning *t = CourseTuning_Get();
     if (t == 0) {
         return 0.0f;
@@ -497,7 +497,7 @@ float clEnemyParam4Player_GetBonkPenalty(void) {
     return t->bonus;
 }
 
-float clEnemyParam4Player_GetTrailGap(void) {
+float clEnemyParam4Player_GetTrailGap(clEnemyParam4Player *self) {
     const AICourseTuning *t = CourseTuning_Get();
     if (t != 0) {
         return t->trailGap;
@@ -505,7 +505,7 @@ float clEnemyParam4Player_GetTrailGap(void) {
     return 0.0f;
 }
 
-float clEnemyParam4Player_GetBrakePenalty(void) {
+float clEnemyParam4Player_GetBrakePenalty(clEnemyParam4Player *self) {
     const AICourseTuning *t = CourseTuning_Get();
     if (t != 0) {
         return t->brakePenalty;
@@ -513,7 +513,7 @@ float clEnemyParam4Player_GetBrakePenalty(void) {
     return 0.0f;
 }
 
-float clEnemyParam4Player_GetLeadGap(void) {
+float clEnemyParam4Player_GetLeadGap(clEnemyParam4Player *self) {
     const AICourseTuning *t = CourseTuning_Get();
     if (t != 0) {
         return t->leadGap;
@@ -521,7 +521,7 @@ float clEnemyParam4Player_GetLeadGap(void) {
     return 0.0f;
 }
 
-float clEnemyParam4Player_GetBoostBonus(void) {
+float clEnemyParam4Player_GetBoostBonus(clEnemyParam4Player *self) {
     const AICourseTuning *t = CourseTuning_Get();
     if (t != 0) {
         return t->boostBonus;
@@ -547,9 +547,9 @@ void clEnemyParam4Player_Release(void) {
 }
 }
 
-extern "C" AISingleton *clEnemyParam4Player_Get(void) {
+extern "C" clEnemyParam4Player *clEnemyParam4Player_Get(void) {
     if (g_enemyParam4Player == 0) {
-        g_enemyParam4Player = new AISingleton;
+        g_enemyParam4Player = new clEnemyParam4Player;
     }
     return g_enemyParam4Player;
 }
@@ -581,7 +581,7 @@ static inline int EnemyItemList_Pick(int kart) {
     return 0;
 }
 
-void clEnemyParam_FillItemListIds(void) {
+void clEnemyParam_FillItemListIds(clEnemyParam *param, int mode, int cup, int round) {
     int kart;
 
     for (kart = 0; kart < 6; kart++) {
@@ -3699,7 +3699,7 @@ ItemList g_aiBattleTaItemList21 = {{ITEM_TERESA, ITEM_MIDORI_KOURA, ITEM_TARAI, 
 ItemList g_aiBattleTaItemList22 = {{ITEM_TERESA, ITEM_MIDORI_KOURA, ITEM_TARAI, 0xFFFFFFFF}};
 ItemList g_aiBattleTaItemList23 = {{ITEM_TERESA, ITEM_MIDORI_KOURA, ITEM_TARAI, 0xFFFFFFFF}};
 
-ItemList *AI_GetItemList(void *param, int mode, int cup, int round, int kart) {
+ItemList *AI_GetItemList(clEnemyParam *param, int mode, int cup, int round, int kart) {
     int idx = g_clEnemyParam->itemListIds[kart];
     if (idx < 0) {
         return g_aiItemLists;
@@ -3723,15 +3723,15 @@ static inline KartTuningEntry *TuningEntry(int cup, int round, int kart) {
     return &g_kartTuningTableNonRace[cup];
 }
 
-GPSpeedParams *GetKartTuningGPSpeedParams(void *param, int cup, int round, int kart) {
+GPSpeedParams *GetKartTuningGPSpeedParams(clEnemyParam *param, int cup, int round, int kart) {
     return &TuningEntry(cup, round, kart)->gpSpeed;
 }
 
-float GetKartTuningSpeedFactor(void *param, int cup, int round, int kart) {
+float GetKartTuningSpeedFactor(clEnemyParam *param, int cup, int round, int kart) {
     return TuningEntry(cup, round, kart)->speedFactor;
 }
 
-KartTuningEntry *GetKartTuningEntry(void *param, int cup, int round, int kart) {
+KartTuningEntry *GetKartTuningEntry(clEnemyParam *param, int cup, int round, int kart) {
     return TuningEntry(cup, round, kart);
 }
 
@@ -3753,16 +3753,16 @@ static inline const AIBaseSpeed *BaseSpeedEntry(int cup, int round) {
     return p;
 }
 
-float GetBaseSpeedMax(void *param, int cup, int round) {
+float GetBaseSpeedMax(clEnemyParam *param, int cup, int round) {
     return BaseSpeedEntry(cup, round)->max;
 }
 
-float GetBaseSpeedMin(void *param, int cup, int round) {
+float GetBaseSpeedMin(clEnemyParam *param, int cup, int round) {
     return BaseSpeedEntry(cup, round)->min;
 }
 
 /* Gates clEnemyThink's "GRID %d: speed ..." overlay; off in this build. */
-int EnemyParam_IsDebugTextOn(void) {
+int EnemyParam_IsDebugTextOn(clEnemyParam *param) {
     return 0;
 }
 }
@@ -3806,11 +3806,11 @@ inline clEnemyParam::clEnemyParam() {
     itemListIds[5] = -1;
 }
 
-extern "C" int *GetEnemyParam(void) {
+extern "C" clEnemyParam *GetEnemyParam(void) {
     if (g_clEnemyParam == 0) {
         g_clEnemyParam = new clEnemyParam;
     }
-    return g_clEnemyParam->itemListIds;
+    return g_clEnemyParam;
 }
 
 /* The AI parameter tables (.data 0x804E21B0..0x804E4828): lateral offsets,

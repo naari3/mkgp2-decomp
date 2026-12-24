@@ -29,53 +29,7 @@ extern int g_roundIndex, g_cupId;
 
 /* ---- the object's parts -------------------------------------------------- */
 
-#include "game/types/EnemyKartParts.h"
-#include "game/types/DriveBehavior.h"
-#include "game/AIOwn.h"
-
-
-#include "game/types/clItemBoxResponder.h"
-
-#include "game/types/clHitReaction.h"
-#include "game/types/ItemObject.h"
-
-struct PathManager;
-class clEnemyThink : public clItemBoxResponder, clHitReaction {
-public:
-    clEnemyThink(int chara, int id, int character, int arg);
-    virtual int Respond(float *x, float *y, float *z);
-    virtual ~clEnemyThink();
-    virtual unsigned char ApplyIncomingItem(ItemObject *item, int id);
-    virtual unsigned char Collide(KartDriver *other);
-    virtual int CancelItem();
-    virtual unsigned char GrantItem(int item, unsigned char force);
-
-    AIOwn<KartDriver> driver;               /* 0x10 */
-    AIOwn<TornadoEffect> tornado;             /* 0x14 */
-    AIOwn<KartAudioChannel> audio;                 /* 0x18 */
-    AIOwn<CollisionObject> extra;                 /* 0x1C */
-    AIOwn<clEnemyRunInterface> run;                     /* 0x20 */
-    AIOwn<clEnemyItemInterface> item;     /* 0x24 */
-    AIOwn<SteerMgr> steering;           /* 0x28 */
-    AIOwn<DriveBehavior> aux;             /* 0x2C */
-    AIPosition position;                  /* 0x30 */
-    AIPosition previous;                  /* 0x3C */
-    float matrix[12];                     /* 0x48 */
-    PathManager *path;                    /* 0x78 */
-    int pathId, kartId, characterId, arg7;
-    float maxSpeed, minSpeed;             /* 0x8C: target speeds (straight, sharpest corner) */
-    unsigned char flag94;                 /* 0x94: set when an item box hits */
-    int restoreTimer;                     /* 0x98 */
-    int restoreItem;                      /* 0x9C */
-    int cooldown;                         /* 0xA0 */
-    float fa4;                            /* 0xA4: bounds scale */
-    int category;                         /* 0xA8: item effect now shown */
-    int timer52, timer1B, timer23, timer1D, timer1C;   /* 0xAC */
-    int timer1A, timer22, timer55, timer75, speedTimer; /* 0xC0 */
-    int timer26, timer99, timer9A, timer8C, timer9B, timer9D; /* 0xD4 */
-    int itemTimer;                        /* 0xEC: EnemyParam_RollRandRange result; the item-use logic counts it down */
-    int hitTimer;                         /* 0xF0: 120 after a hit; counted down by the item-use logic (ThinkBoxCreate) */
-};
+#include "game/types/clEnemyThink.h"
 
 /* ==== declarations ==================================================== */
 
@@ -205,7 +159,7 @@ unsigned char Terrain_GetGroundHeightWithPenetration(const void *,float *,void *
 void TornadoEffect_SetMatrixRow0_5c(void *,float,float,float),TornadoEffect_SetModelMatrix(void *,const void *),TornadoEffect_Tick(void *,int);
 unsigned char ShadowAreaMgr_QueryPoint(void *,float,float,float);
 void TornadoEffect_TriggerShadowArea(void *),ItemEffectBus_TickTornadoCooldown(void *);
-unsigned char EnemyParam_IsDebugTextOn(void *);
+unsigned char EnemyParam_IsDebugTextOn(struct clEnemyParam *);
 #include "game/Profiler.h"
 }
 extern "C" {

@@ -6897,6 +6897,30 @@ comparison of the enum value is the second. A cast `(RoundDirection)(flag
 the optimizer "should" have simplified an int expression and the target did
 not, try an enum type for the value before reaching for a pragma.
 
+## An index sum held in its own local is not folded into the displacement (12-24)
+
+`a.c[i + 1]` with an int `i` folds the + 1 into the load's displacement
+(`slwi; add; lhz 0x2A`). The target of NameEntry::Draw has `addi; slwi;
+addi 0x28; lhzx`. A cast of the index to unsigned long gave that, and so
+does plain code: `int cell = i + 1; ch = name.c[cell];` (an unsigned local
+does too). An unsigned constant in the expression (`i + 1U`) does not (48
+lines). Try this before a cast when the target keeps an index sum apart.
+
+When a guessed parameter makes the compiler load a constant twice
+(`li r5, 18` for a store and `li r4, 18` for the argument) and no body reads
+the parameter, the parameter is probably not there: the card check pages'
+SlideIn(int) was that (docs/notes/function_renames.md).
+
+## A compare written the way the compiler folds it hides the natural form (12-24)
+
+__OSInitAudioSystem had `if ((u32)(x) + 0x7FAC0000U != 0x4348) {}` with an
+empty body in release builds and needed a statement with no effect
+(`reg16 != 0x81800;`) to give reg16 its register. The source compare is
+`if (((reg16 << 16) | __DSPRegs[3]) != 0x80544348) { assert }`: an int
+expression against an unsigned constant, no cast. That matches with nothing
+added. When a source line has the shape of the generated code (`x + K != C`
+taken from a decompiler), write the constant back as `C - K` first.
+
 ## An enum-typed field read into an enum local keeps the load where it is written (12-24)
 
 coin_wait.hpp CoinWait_TickChoice had `#pragma opt_propagation off` so
@@ -8998,7 +9022,8 @@ Sci2Card_BuildRetryReceiptLine were done on 12-23).
   GetPositionPtr (clEnemyThink reads them as its KCMatrix / AIPosition
   views), Wall/KartCollisionCheck (in namespaces with their own helpers),
   EnemyRun_GetWaypointIndex (a second copy of GetWaypointIndex).
-  ThinkBoxCreate's AIKart is still a copy of clEnemyThink.
+  ThinkBoxCreate's AIKart copy is gone (12-24, lane 3): the class is
+  include/game/types/clEnemyThink.h and Read_U32 holds clEnemyThink *.
 - clMrrDisp2_SetPath: now a member (12-24, lane 1); RivalPath was the
   PathManager.
 - PlayerData_GetStreak: the body returns int (extsb in the callee) while
@@ -9297,7 +9322,9 @@ Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
   type as in clMnCardT0, it matches (was marked fakematch). Natural form
   found the same day: read the member, `fx = this->owner->tornado.p;`,
   which matches with no cast; declaration and statement order changed
-  nothing (44 lines each). clMnCardT0 Start keeps its marked casts: without
+  nothing (44 lines each). (Solved later by the fable thread, 12-24 05:52:
+  `FlowSceneList *const seq = self->seq.get();`.) clMnCardT0 Start kept its
+  marked casts at first: without
   them 24 lines off (mode and the list trade r29/r30) whatever the order of
   `mode`, `p` and a function-level `seq`, with `self->seq->Add` directly,
   `&*self->seq`, `operator->()`, an inline `SeqOf(self)`, or `this` for the
@@ -9632,6 +9659,21 @@ and the older notes above ("mwcc-debugger", "PCBComm_Process").
    order, argument order: by-value arguments that are inline calls are
    evaluated last argument first); a named block local declared right
    after the local it must follow (PCBComm_Process).
+7. Measured 12-24 06:00Z (lane 1), the same shape in three places: a
+   vector copied member by member and then used (clMrrDisp2::CalcCenter
+   projection, KartMovement_PhysicsStep ground projection, CarBodyDamage arm
+   copy). The copy's loads must be created in an order other than x, y, z
+   while the stores stay x, y, z. clMrrDisp2: member assigns x, z, y give
+   every register, 6 lines left (load position and store order); a copy
+   constructor, `= end`, a 3-float constructor or a separate Scale all give
+   x, y, z (12 lines). If one natural spelling turns up for one of them,
+   try it on the other two.
+   - A named local the target treats as a fresh value: Terrain
+     GetGroundHeightWithPenetration's z. Named, it gets the lowest vreg
+     and is coloured last (41 lines); read as `pos[2]` in the expression
+     it is a fresh load and every register matches (4 lines, scheduling).
+   - Count lines beyond the matching build's own: a .o diff of a matching
+     function still shows the SDA relocations (clMnPopup: 29 lines).
 ## Two classes with one name in one TU: a local class (lane 3, 12-24)
 
 clNameDisp.cpp emits the type info of a ten-slot `clCounterInterface` that

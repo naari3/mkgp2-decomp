@@ -12,7 +12,7 @@
 extern "C" {
 unsigned char g_jyugemuReverseFlagEnabled = 1;
 void __assert(const char *, int, const char *);
-float (*KartDriver_GetKartRootMtx(void *))[4];
+float (*KartDriver_GetKartRootMtx(struct KartDriver *))[4];
 #include "game/clGame.h"
 void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 void Vec3_Normalize(Vec3 *, Vec3 *);
@@ -45,7 +45,7 @@ JyugemuReverseFlag::JyugemuReverseFlag(void *driver_) {
     clNormal3D_SetAnimLoop(this->model, 0.0f, 0, 1.0f, 0.0f, 100.0f);
     Vec3 scale = { 0.75f, 0.75f, 0.75f };
     HSD_JObjSetScale(Archive_GetRootJObj(this->model), &scale);
-    this->driver = driver_;
+    this->driver = (KartDriver *)driver_; /* the constructor takes a void * (FPv) */
 }
 
 JyugemuReverseFlag::~JyugemuReverseFlag() {

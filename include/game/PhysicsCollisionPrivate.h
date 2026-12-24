@@ -59,7 +59,7 @@ void TornadoEffect_SpawnHitEffect(void *, float, float, float, float, float, flo
 double atan2(double, double);
 void KartReaction_Front(void *);
 void KartReaction_Side(void *);
-void KartReaction_Rear(void *);
+void KartReaction_Rear(struct KartDriver *kart);
 unsigned char Terrain_RaycastWall(const void *, const void *, void *, void *);
 double cos(double);
 double sin(double);
