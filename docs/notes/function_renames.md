@@ -2262,3 +2262,12 @@ clEnemyParam.h for GetEnemyParam / AI_GetItemList / clEnemyParam_FillItemListIds
 void * copies.
 2026-12-24 (lane 1): LObjList.h: LObjList_ApplyForCObj takes struct LObjList * and returns int
 as defined; resultscene_shared.h, PodiumPose.cpp and clFlowChara.cpp include it.
+2026-12-24 (lane 1): class clItemBoxManager moved from clItemBoxManager.cpp to
+include/game/types/clItemBoxManager.h (with `extern "C" clItemBoxManager *g_itemBoxManager`,
+teSingleton's renamed ms_instance). RivalRun, clCGameDK, BiribiriLand, RaceScene_RenderPass,
+RaceScene_RenderFrame and the Scene_801638B4 / Scene_80163C68 private headers take
+g_itemBoxManager from it instead of VObj / Deletable / DeleteObject162 / void * views;
+clCSScenePlayDemo.cpp deletes it without the cast (its @N keys renumbered). Still on views:
+clCSSceneAttract.cpp, DbgMenu.cpp, TaMode_FrameUpdate(_private). clItemBoxManager.h's
+Draw/Update keep void * because its includers' SoundDriver_GetOrCreate (another name of
+clItemBoxManager_GetOrCreate) declarations disagree (int, void *, const void *).

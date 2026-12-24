@@ -142,7 +142,7 @@ DemoRace::~DemoRace() {
     scene = 0;
     environment = 0;
     SetPlayerCarObject(0);
-    delete (DeleteObject162 *)g_itemBoxManager;
+    delete g_itemBoxManager;
     g_itemBoxManager = 0;
     CoinSystem_Shutdown();
     g_raceCamera = 0;

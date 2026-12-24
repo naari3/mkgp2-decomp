@@ -1,0 +1,29 @@
+#ifndef GAME_TYPES_CLITEMBOXMANAGER_H
+#define GAME_TYPES_CLITEMBOXMANAGER_H
+
+/* clItemBoxManager (clItemBoxManager.cpp), the teSingleton that owns the
+ * course's item boxes; g_itemBoxManager is its instance (teSingleton's
+ * ms_instance). C++ only. */
+
+#include <list>
+#include "game/types/teSingleton.h"
+
+class clItemBoxResponder;
+struct clItemBox;
+
+/* The item boxes of a course and the karts that can pick them up. */
+class clItemBoxManager : public teSingleton<clItemBoxManager> {
+public:
+    clItemBoxManager(void *table);
+    virtual ~clItemBoxManager();
+    std::list<clItemBoxResponder *> responders;
+    std::list<clItemBox *> boxes;
+    unsigned char active;
+
+    void Draw_Inner();
+    void Update_Inner();
+};
+
+extern "C" clItemBoxManager *g_itemBoxManager;
+
+#endif /* GAME_TYPES_CLITEMBOXMANAGER_H */

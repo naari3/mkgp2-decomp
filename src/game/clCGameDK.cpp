@@ -1,5 +1,6 @@
 
 #include "game/SceneFog.h"
+#include "game/types/clItemBoxManager.h"
 #include "game/Scene3D.h"
 #include "game/types/clCarObject.h"
 #include "game/mapeffect/WeatherSystem.h"
@@ -86,7 +87,6 @@ void HSD_StateInvalidate(int mask);
 #include "game/TransparentDraw.h"
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
-extern VObj *g_itemBoxManager;
 extern void Vec3c_Dtor();
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/MemoryManager_Alloc.h"

@@ -1,6 +1,7 @@
 /* clNormal3D is a class (constructed further down); declare it in C++ mode
  * before the item headers name it. */
 #include "game/types/WeatherSystem.h"
+#include "game/types/clItemBoxManager.h"
 #include "game/LakituStart.h"
 #include "game/ClRomTable_PurgeAll.h"
 #include "game/Scene3D.h"
@@ -11,7 +12,6 @@
 #include "game/types/VObj.h"
 #include "game/types/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
-extern VObj *g_itemBoxManager;
 extern "C" {
 #include "game/HudPartMask.h"
 #include "game/types/size_t.h"

@@ -2,6 +2,7 @@
 #define GAME_SCENE_801638B4_PRIVATE_H
 
 #include "game/types/SceneRefObject.h"
+#include "game/types/clItemBoxManager.h"
 #include "game/LapBanner.h"
 #include "game/RaceContext.h"
 struct Trace162 { float x, y, z; int n; };
@@ -32,7 +33,6 @@ struct LoaderDelete162 {
 
 extern "C" {
 extern const char lbl_80369C94[], lbl_80369CCC[];
-extern DeleteObject162 *g_itemBoxManager;
 extern DeleteObject162 *g_screenEffect;
 extern DeleteObject162 *g_courseData[2];
 void DebugPrintf(const char *, ...);

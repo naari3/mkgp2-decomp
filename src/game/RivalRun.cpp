@@ -1,4 +1,5 @@
 #include "game/types/WeatherSystem.h"
+#include "game/types/clItemBoxManager.h"
 #include "game/WarpZoneQuery.h"
 #include "game/RaceContext.h"
 #include "game/LakituStart.h"
@@ -12,7 +13,6 @@
 #include "game/HudManager.h"
 #include "game/types/clDrawManager.h"
 #include "game/types/clScreenEffect.h"
-extern VObj *g_itemBoxManager;
 extern "C" {
 #include "game/HudPartMask.h"
 /* Exact asm_fn implementation for the remaining RivalRun unit members. */

@@ -4,6 +4,7 @@
 // This caller passes the full integer alpha, before the callee narrows it.
 #define DebugDraw_ScreenFill fn_80181790_ByteAlphaDeclaration
 #include "game/DemoKartScene.h"
+#include "game/types/clItemBoxManager.h"
 #include "game/LakituStart.h"
 #include "game/LapBanner.h"
 #include "game/Scene3D.h"
@@ -12,7 +13,6 @@
 extern "C" {
 extern class clCarObject *g_carObjects[4];
 extern struct ItemSelect *g_itemSelects[4];
-extern void *g_itemBoxManager;
 extern void *g_screenEffect;
 extern int g_totalLaps;
 extern int g_currentLap;
