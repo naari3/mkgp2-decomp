@@ -10,7 +10,7 @@ struct TornadoEffect;
 extern "C" {
 #endif
 
-void KartBody_SetWarpTransitFlag(void *kartBody, int enabled);
+void KartBody_SetWarpTransitFlag(struct TornadoEffect *e, unsigned char on);
 void TireEffect_ResetSpin(struct TornadoEffect *t, float a, float b);
 void TornadoEffect_ApplyItemVisual_Compact(struct TornadoEffect *fx, int, int);
 void TornadoEffect_ApplyItemVisual_Primary(struct TornadoEffect *fx, int);
