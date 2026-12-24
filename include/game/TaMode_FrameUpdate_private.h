@@ -99,11 +99,7 @@ extern Vec g_taCamEye, g_taCamInterest;
 extern ::ItemSelectChildSprite *g_taSound;
 extern ::PathManager *g_taPathManager;
 extern ::clCarObject *g_taGhostCar;
-#ifdef __MWERKS__
-extern void *g_raceCamera;
-#else /* this namespace sees g_raceCamera with another type: a view of the same object */
-static void * &g_raceCamera = *(void * *)&::g_raceCamera;
-#endif
+extern ::clShadow *g_raceCamera;
 #ifdef __MWERKS__
 extern TaGhostFrame *g_taGhostCursor;
 #else /* this namespace sees g_taGhostCursor with another type: a view of the same object */

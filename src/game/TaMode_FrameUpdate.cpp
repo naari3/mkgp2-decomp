@@ -32,6 +32,7 @@ class clRankLog;
 class clCarObject;
 struct PathManager;
 struct WeatherSystem;
+class clShadow;
 namespace tafu {
 /* Time-attack update, 0x800A2B90..0x800A38F8. */
 #include "game/Scene3D.h"
@@ -178,11 +179,7 @@ extern Deletable *g_screenEffect;
 static Deletable * &g_screenEffect = *(Deletable * *)&tafu::g_screenEffect;
 #endif
 extern Deletable *g_courseData;
-#ifdef __MWERKS__
 extern class clShadow *g_raceCamera;
-#else /* this namespace sees g_raceCamera with another type: a view of the same object */
-static void * &g_raceCamera = *(void * *)&::g_raceCamera;
-#endif
 
 void ItemShowcase_dtor(void *p, int flag);
 void ProcessSystemTick(const char *msg);
