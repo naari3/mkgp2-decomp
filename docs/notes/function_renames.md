@@ -1632,8 +1632,8 @@ and its `game/types/DataBuf.h` include went with them.
 
 No function was renamed or moved. New inline `DrawEffect_TickTimers` in
 include/game/DrawEffectAccess.h, called by DrawEffectCallbacks.c,
-DrawEffectSmokeFx.c, DrawEffectKartFx.c (patched by the port: the hunks
-still apply), DrawEffectBurstFx.c, DrawEffectSpriteFx.c and
+DrawEffectSmokeFx.c, DrawEffectKartFx.c (patched by the port: the same
+three hunks fail before and after), DrawEffectBurstFx.c, DrawEffectSpriteFx.c and
 DrawEffectItemFx.c. KartItem.cpp (patched by the port: the hunks still
 apply) calls its own `ClearCurrentItem` at four more places.
 
