@@ -317,7 +317,7 @@ Left there, with the reason:
   one object the variables come out packed, so DbgConsole (the start
   of the unit's text, "---- DbgConsole.cpp ----" in the file) was probably
   a TU of its own with an 8-byte .sbss.
-- clFlowCard (.sbss 0x806D1860.., .bss 0x806792B8): deferred with the unit.
+- clFlowCard (.sbss 0x806D1860.., .bss 0x806792B8): the .bss is the unit's own since 12-24 (lane 2): it is the compiler's 0x1C-byte zero KeyGroup that `std::vector<KeyGroup> groups(5)` copies from (@552, 8-aligned, padded to 0x20), so splits gives clFlowCard .bss 0x806792B8..0x806792D8 and the json's `extern:` rename is gone. The 8 bytes 0x806792B0..0x806792B8 before it stay an auto pad (clFlowEntry.cpp, the unit between clFlow and clFlowCard, has no .bss).
 
 Lane 1, 12-23 evening: g_drawEffectSlots is one 0x39800-byte array (0x200
 entries of 0x1CC) owned by DrawEffectPool.cpp; symbols.txt had cut it at
