@@ -4,7 +4,7 @@
  * PCB sync table and switches the icon's sprite keys.
  *
  * One unit with its class data: base list and vtable in .data, the RTTI
- * names in .rodata after clCSPartsContPlayerBT_Update_rodata_803C53C0, the typeinfos in .sdata. The base
+ * names in .rodata after g_contPlayerIconKeyByState, the typeinfos in .sdata. The base
  * clCSPartsInerface is keyed in clCSPartsPedal.cpp.
  */
 #include "game/sprite/Sprite.h"
@@ -22,7 +22,7 @@ int GetDisplayBufferIndex(void);
 }
 
 /* Value of sprite key 0x157A per icon state. */
-extern "C" const int clCSPartsContPlayerBT_Update_rodata_803C53C0[4] = {
+extern "C" const int g_contPlayerIconKeyByState[4] = {
     5499, 5498, 5497, 5498
 };
 
@@ -154,7 +154,7 @@ void clCSPartsContPlayerBT::Update() {
             } else {
                 ic->anim->SetKey(0x156C, 0x156C);
             }
-            ic->anim->SetKey(0x157A, clCSPartsContPlayerBT_Update_rodata_803C53C0[ic->state]);
+            ic->anim->SetKey(0x157A, g_contPlayerIconKeyByState[ic->state]);
         }
         break;
     }

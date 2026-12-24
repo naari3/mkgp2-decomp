@@ -1,7 +1,7 @@
 #ifndef GAME_NSWAKEUP_CLSTEERCHECKER_H
 #define GAME_NSWAKEUP_CLSTEERCHECKER_H
 extern "C" {
-CardTextLine CardTaskChecks_data_803FE480[5][2] = {
+CardTextLine g_steerCheckerLines[5][2] = {
     { { 232.0f, 300.0f, (const char *)kMsgProgramErrorJa, 1, 255, 255, 255, 255 },
       { 212.0f, 300.0f, (const char *)kMsgProgramError, 1, 255, 255, 255, 255 } },
     { { 144.0f, 348.0f, (const char *)kMsgDoNotTouchWheelJa, 1, 255, 0, 0, 255 },

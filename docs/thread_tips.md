@@ -6849,6 +6849,45 @@ have the same shape (the static initializer behind a header destructor).
   tools/extab_user_renames.json like the eight units that had it, or the
   linker keeps a second copy (seen as 0x18 extra bytes of `.text`).
 
+## One local reassigned, read through a reference: "all but the last copy differ" (12-24)
+
+FlowPanel::SetPos and ::Open place three texts and three icons from
+`base + offset[i]`. With `Helper(obj, FKOffset(x, y, pos[i]))` (a temporary
+per call, helper taking the position by value) only the last call of each
+run matched; the earlier ones computed and copied Y before X, or swapped the
+two float registers, and were held by volatile reads (three marks). The form
+that gives the target for every call is the one clFlowKart_SetupTextLayout
+already had in its source:
+
+    FKPosition p;                       /* one local for the whole function */
+    p = FKOffset(x, y, g_flowKartPositions[1]);
+    FKPlaceText(this->texts[0], p);     /* helper takes const FKPosition & */
+    p = FKOffset(x, y, g_flowKartPositions[2]);
+    ...
+
+What did not work: a block-scoped `FKPosition p = ...` per call (by value or
+by reference), the same local with by-value helpers (72 instructions
+longer), a two-step loop over the first two texts, a constructor taking the
+two sums, Y assigned before X in the offset helper. Sign to look for: a run
+of the same inlined call in one block where the copy of a small struct
+(lwz/stw pairs) is ordered differently in all but the last.
+
+## A hand-written library function at the head of a unit may belong to the unit before it (12-24)
+
+clCSSceneCardBrowse.cpp began with two C functions nobody in the unit called
+(`CardBrowseList_Init`, `LGuard_dtor`), written at the end of the file so
+that deferred generation put them first. They are template instances of the
+unit in front, clCSSceneAttract.cpp, which uses `std::list<SprInst>` and
+emits both itself (its copies were dropped at link time, as duplicates of the
+hand-written ones). Moving the split boundary behind them (text, extab,
+extabindex), deleting the copies, adding the two names to the attract
+unit's entries in tools/text_order.json and tools/extab_order.json and
+running `extab_renumber.py --write` on both units matched at once. Signs to
+look for: a library-shaped function (list or vector code) at one end of a
+unit that the unit never calls, a rename line for the same mangled name in
+the neighbouring unit's block of tools/extab_user_renames.json, and the
+neighbour's own library instances right next to it.
+
 ## The choice panel's vectors use at() (12-24)
 
 `POPUP_SPR` / `POPUP_TXT` in `game/ChoicePanelInline.h` and
@@ -8968,6 +9007,20 @@ Still declared (tools/data_order.json). Two readings checked:
   unit, so a second unit would most likely repeat 0.0f or 1.0f. (Not
   checked: where a split inside the text run would fall.)
 
+- .sdata2 pool (12-24 02:50Z, own_pool.py on main 810bc1243): the pool is
+  still out of order, and it says the same thing as the extab_order table.
+  The target's pool opens with the item-effect handlers' constants: 62 (the
+  one-entry id list FindIgnored reads, a function-local `static const int`
+  works), -1, 0.1, 0.0, 3.0 (ApplyBoost in the handlers ~line 3658), 0.858,
+  6.0, 1.0, 0.5, 8.0, 1.5, 5.0, 7.0, 10.0 (the same handlers), 0.35
+  (~3921), 20 (~4515), then sqrtf's 0.5 / 3.0 and the clCarObject methods'
+  constants. Our build allocates them in definition order, so these come
+  last. Text order is right only because `-sym on` files the sections;
+  the generation order (what the extab table and the pool record) is
+  still not. Constants are allocated in generation order, so the pool
+  needs the same fix as the extab_order entry. car.cpp's 29 extern
+  declarations of pool labels that no code read are gone.
+
 ## car.cpp marks: forms tried (12-24 01:00Z, lane 1)
 
 Counts are normalized fdiff lines for the one function; a clean build of the
@@ -9011,3 +9064,17 @@ marked HEAD form gives 10 (relocation noise only), so 10 means matched.
 - Stand-in console classes (`MiyoshiDisplay`, `BootDisplay`, 0xD8 bytes) are
   `DisplayContext`: the ctor key in extab_user_renames.json becomes
   `__ct__14DisplayContextFv` (sed on that line) and the output is unchanged.
+- Hand calls of a destructor by its C name (`DisplayContext_Dtor(p, 1)`,
+  `Object_DtorWithGXSync(model, 1)`, `ItemEffectBus_Dtor(bus, 1)`) become
+  `delete p;` with a `"__dt__14DisplayContextFv": "DisplayContext_Dtor"` key
+  in the unit's section: MWCC calls the destructor with flag 1 and no null
+  test, as the C call did (KartDriver::~KartDriver, clItemBox, BootDispatcher,
+  CardCreate_Page, clMiyoshiCardCreate). `MemoryManager_TimedFree(p)` of a
+  struct with no destructor is `delete p;` too. Static members called by C
+  name (JvsInput_Set*Calibration) take the same kind of key.
+- PathManager.cpp Path_LookupCheckpointOffset/MaxProgressOffset stay on
+  `void *self` and the PathSlot view: with `PathManager *` and
+  `PathEntry *entry = self->entries; entry += k;` CW adds an extra
+  `addi r3,self,16` (the target folds 0x10 into the load offset);
+  `&self->entries[k]` and `self->entries + k` give the addi+lwzx form the
+  file's comment warns about. GetEntrySubStruct takes the class.

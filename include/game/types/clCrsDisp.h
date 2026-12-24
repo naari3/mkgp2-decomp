@@ -25,7 +25,7 @@ struct PathManager;
 #include "game/types/MapInfo.h"
 
 extern "C" {
-extern const float clCrsDisp_rodata_803C4BF8[3][2];
+extern const float g_crsDispPosByMode[3][2];
 extern const MapInfo kCourseMapInfo[][3];
 extern int g_countdownPhase;
 extern int g_gameMode;
@@ -87,8 +87,8 @@ struct clCrsDisp : clCDispInterface {
         } else if (g_gameMode == GAMEMODE_VS) {
             m = 2;
         }
-        x = clCrsDisp_rodata_803C4BF8[m][0];
-        y = clCrsDisp_rodata_803C4BF8[m][1];
+        x = g_crsDispPosByMode[m][0];
+        y = g_crsDispPosByMode[m][1];
         scale = 0.0f;
         float w, h;
         SpriteHandle_GetResourceSize(resId, &w, &h);

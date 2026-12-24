@@ -24,6 +24,12 @@ UTC, where the full text is) and posts the same line on the agent board
 (`docs/agents/`). Drop lines older than about two weeks once the sections
 below say the same thing.
 
+- 2026-12-24 03:00Z: the boundary between `game/clCSSceneAttract.cpp` and
+  `game/clCSSceneCardBrowse.cpp` moved from 0x80157EA8 to 0x80157F1C (extab
+  0x8000F158, extabindex 0x8002591C). The two functions in between are
+  instances of the attract scene's `std::list<SprInst>` (the node deleter's
+  constructor and the node holder's destructor); the card browse unit had
+  hand-written copies of them and never used them. Both units still match.
 - 2026-12-23 20:05Z: `tools/fetch_msl.py` keeps a list (`REVISION_FIXES`) of
   lines where the game's MSL differs from the CodeWarrior 2.5 copy it
   fetches, and `configure.py` applies it to `build/msl_cw25` on every run,

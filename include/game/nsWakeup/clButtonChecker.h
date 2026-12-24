@@ -1,7 +1,7 @@
 #ifndef GAME_NSWAKEUP_CLBUTTONCHECKER_H
 #define GAME_NSWAKEUP_CLBUTTONCHECKER_H
 extern "C" {
-CardTextLine CardTaskWaitInput_DrawByButtons_data_803FE5FC[3][2] = {
+CardTextLine g_buttonCheckerLines[3][2] = {
     { { 212.0f, 256.0f, (const char *)kMsgCallAttendantJa, 1, 255, 255, 255, 255 },
       { 119.0f, 240.0f, (const char *)kMsgCallAttendant, 1, 255, 255, 255, 255 } },
     { { 160.0f, 300.0f, (const char *)kMsgItemButtonErrorJa, 1, 255, 255, 255, 255 },

@@ -23,7 +23,6 @@ extern "C" clCSSceneCardBrowse *clCSSceneCardBrowse_Create(void) {
  * Deferred generation emits these definitions in reverse source order.
  */
 
-#include "game/types/DataBuf.h"
 
 #include "game/types/InputState.h"
 
@@ -58,20 +57,6 @@ struct ItemColor;
 extern ItemColor *ItemClass_GetColor(int);
 extern const char *Item_GetLocalizedVariantText(int, int);
 extern const char *Item_GetLocalizedName(int);
-/* The browse list's hand-written view (count + sentinel node). */
-struct ListNode {
-    ListNode *prev;
-    ListNode *next;
-    void *data;
-};
-struct DoublyLinkedList {
-    int count;
-    ListNode *last;
-    ListNode *first;
-    ListNode *End() { return (ListNode *)&last; }
-};
-void CardBrowseList_Init(DoublyLinkedList *l);
-DataBuf *LGuard_dtor(DataBuf *self, short flag);
 
 const char *Chara_GetName(int,int);
 void PreviewModel_Queue(void *,int);
@@ -1019,25 +1004,4 @@ void clCSSceneCardBrowse::Draw()
         }
         HSD_StateInvalidate(-1);
     }
-}
-
-extern "C" DataBuf *LGuard_dtor(DataBuf *self, short flag)
-{
-    if (self) {
-        if (self->data) {
-            MemoryManager_TimedFree(self->data);
-        }
-        if (flag > 0) {
-            MemoryManager_TimedFree(self);
-        }
-    }
-    return self;
-}
-
-extern "C" void CardBrowseList_Init(DoublyLinkedList *l)
-{
-    ListNode *h = l->End();
-    l->count = 0;
-    h->next = h;
-    h->prev = h;
 }

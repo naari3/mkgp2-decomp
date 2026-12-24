@@ -404,10 +404,9 @@ void PSMTXCopy(void *, void *);
 void CObj_GetEyePosition(struct clCamera *, void *);
 void clNormal3D_Exec(clNormal3D *);
 unsigned char TaskBucket_UpdateGroup(clMapAnimManager *, int);
-void JObj_Show(void *, HSD_JObj *, int);
-void JObj_Hide(void *, HSD_JObj *, int);
+void JObj_Show(clNormal3D *, HSD_JObj *, unsigned int);
+void JObj_Hide(clNormal3D *, HSD_JObj *, unsigned int);
 void Occluder_FreeAll();
-void Object_DtorWithGXSync(void *, int);
 #include "game/clGame.h"
 void TransparentDraw_RemoveByOwner(void *);
 extern CourseSubsystem *g_specialFaceMesh;

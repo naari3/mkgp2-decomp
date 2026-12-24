@@ -1593,6 +1593,21 @@ clCpopFail's list is a `clCTaskManager` too, so `include/game/FadeLogo.h`
 (`TaskListBase`, `TaskListImpl`, `TaskEntries*`, `FadeLogoScene`) and
 `include/game/types/TaskNode.h`, `TaskIter.h`, `TaskEntriesMid.h` are gone.
 
+## Attract scene list instances (12-24, fable thread)
+
+Two functions moved from `src/game/clCSSceneCardBrowse.cpp` (hand-written C
+copies, removed) to `src/game/clCSSceneAttract.cpp`, where the unit's own
+`std::list<SprInst>` instances are now the linked ones. The unit boundary
+moved from 0x80157EA8 to 0x80157F1C.
+
+| address | old name | new name |
+|---|---|---|
+| 0x80157EA8 | `CardBrowseList_Init` | `__ct__Q23std52__list_deleter<7SprInst,Q23std19allocator<7SprInst>>Fv` |
+| 0x80157EC0 | `LGuard_dtor` | `__dt__Q210Metrowerks191alloc_ptr<Q33std52__list_deleter<7SprInst,Q23std19allocator<7SprInst>>4node,RQ23std76allocator<Q33std52__list_deleter<7SprInst,Q23std19allocator<7SprInst>>4node>,Q210Metrowerks12number<Ul,1>>Fv` |
+
+The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
+and its `game/types/DataBuf.h` include went with them.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
@@ -2048,3 +2063,22 @@ MsgPopup_GetBadge_rodata_803C1650 -> g_popupBadgeRes,
 YesNo_GetButtonRes_rodata_803C20D4 -> g_yesNoButtonRes,
 YesNo_GetButtonResAlt_rodata_803C210C -> g_yesNoButtonResAlt (resource ids
 returned by those functions).
+
+## Data named from their readers, second batch (12-24, lane 3)
+
+- car.cpp: CarObject_HandleItemEffect_rodata_802ED94C -> sHandledEffectItems
+  (the items HandleItemEffect takes on).
+- ItemAliasSprite: ItemLocalizedName_rodata_803DE9AC/803E2914 ->
+  g_itemNameTextJp/En; ItemAliasLocalizedVariant_rodata_803DFF74/803E3868 ->
+  g_itemDescTextJp/En (three description lines per item).
+- nsWakeup: CardTaskChecks_data_803FE480 -> g_steerCheckerLines,
+  CardTaskWaitInput_DrawByButtons_data_803FE5FC -> g_buttonCheckerLines.
+- clCrsDisp_rodata_803C4BF8 -> g_crsDispPosByMode (x, y for GP, TA, VS).
+- clCSPartsContPlayerBT_Update_rodata_803C53C0 -> g_contPlayerIconKeyByState.
+- cobj.c: HSD_CObjSetCurrent_data_806D0D48/4C -> ref_width/ref_height (the
+  names cobj.c already defines; cobj_private.h's aliases are gone).
+- clCSSceneAccoladeTA's copies of the name-entry keyboard pages (its .rodata
+  0x803C5A60..): -> g_accoladeKeysHiragana, ...HiraganaDakuten,
+  ...HiraganaHandakuten, ...Katakana, ...KatakanaDakuten,
+  ...KatakanaHandakuten, ...Upper, ...Lower (the same text as clFlowCard's
+  g_flowCardKeys*).

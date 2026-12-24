@@ -20,7 +20,6 @@
 #include "game/types/Sprite.h"
 #include "game/types/size_t.h"
 #include "game/FlowKartSetup_private.h"
-#include "game/types/Vec2.h"
 #include "game/types/ResCtrl.h"
 #include "game/FlowPanelNative.h"
 #include "game/SpriteHandle.h"
@@ -338,14 +337,6 @@ extern "C" const FKPosition g_flowKartPositions[10] = {
 extern "C" FlowPanelEntry *g_flowPanelTexts[2] = {
     (FlowPanelEntry *)sPanelTextsJP, (FlowPanelEntry *)sPanelTextsEN
 };
-static inline Vec2 operator+(const Vec2 &a, const Vec2 &b)
-{
-    Vec2 r;
-    r.x = a.x + b.x;
-    r.y = a.y + b.y;
-    return r;
-}
-
 extern "C" void clFlowKart_SetupTextLayout(FlowPanel *self, int kind)
 {
     if (self->Open(&g_flowPanelTexts[isJapanese()][kind]) == 1) {
@@ -354,12 +345,12 @@ extern "C" void clFlowKart_SetupTextLayout(FlowPanel *self, int kind)
         self->nextLayout = kind;
     }
     if (isJapanese() == 1 && self->layout == 8) {
-        Vec2 p;
-        p = ((const Vec2 *)g_flowKartPositions)[0] + ((const Vec2 *)g_flowKartPositions)[4];
+        FKPosition p;
+        p = g_flowKartPositions[0] + g_flowKartPositions[4];
         TexMgr_SetPos(self->texts[0], p.x - 10.0f, p.y);
-        p = ((const Vec2 *)g_flowKartPositions)[0] + ((const Vec2 *)g_flowKartPositions)[5];
+        p = g_flowKartPositions[0] + g_flowKartPositions[5];
         TexMgr_SetPos(self->texts[1], p.x - 10.0f, p.y);
-        p = ((const Vec2 *)g_flowKartPositions)[0] + ((const Vec2 *)g_flowKartPositions)[6];
+        p = g_flowKartPositions[0] + g_flowKartPositions[6];
         TexMgr_SetPos(self->texts[2], p.x - 10.0f, p.y);
         for (int i = 0; i < 3; i++) {
             TexMgr_SetScale(self->texts[i], 0.7f, 0.7f);
@@ -372,15 +363,9 @@ extern "C" void clFlowKart_SetupTextLayout(FlowPanel *self, int kind)
 #pragma push
 #pragma use_lmw_stmw on
 
-static inline void ShowPanelIcon(ResCtrl *icon, FKPosition position) {
-    /* fakematch (permuter): preserve the separate Y-coordinate load.
-     * natural: FKShowIcon(icon, position). */
-    float y = static_cast<const volatile float &>(position.y);
-    icon->Show(position.x, y, 1.0f);
-}
-
 unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     int i;
+    FKPosition p;
     if (this->state != 0) {
         memcpy(&this->pending,entry,0x1C);
         this->nextLayout=-1;
@@ -401,17 +386,19 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     TexMgr_SetTexture(this->texts[2],entry->text[2]);
     for(i=0;i<3;++i) TexMgr_SetAlign(this->texts[i],entry->mode);
     if (entry->mode==1) {
-        FKPlaceText(this->texts[0],
-                    FKTextOffset(g_flowKartPositions[0].x, g_flowKartPositions[0].y, g_flowKartPositions[1]));
-        FKPlaceText(this->texts[1],
-                    FKTextOffset(g_flowKartPositions[0].x, g_flowKartPositions[0].y, g_flowKartPositions[2]));
-        FKPlaceText(this->texts[2],g_flowKartPositions[0]+g_flowKartPositions[3]);
+        p = g_flowKartPositions[0] + g_flowKartPositions[1];
+        FKPlaceText(this->texts[0], p);
+        p = g_flowKartPositions[0] + g_flowKartPositions[2];
+        FKPlaceText(this->texts[1], p);
+        p = g_flowKartPositions[0] + g_flowKartPositions[3];
+        FKPlaceText(this->texts[2], p);
     } else {
-        FKPlaceText(this->texts[0],
-                    FKTextOffset(g_flowKartPositions[0].x, g_flowKartPositions[0].y, g_flowKartPositions[4]));
-        FKPlaceText(this->texts[1],
-                    FKTextOffset(g_flowKartPositions[0].x, g_flowKartPositions[0].y, g_flowKartPositions[5]));
-        FKPlaceText(this->texts[2],g_flowKartPositions[0]+g_flowKartPositions[6]);
+        p = g_flowKartPositions[0] + g_flowKartPositions[4];
+        FKPlaceText(this->texts[0], p);
+        p = g_flowKartPositions[0] + g_flowKartPositions[5];
+        FKPlaceText(this->texts[1], p);
+        p = g_flowKartPositions[0] + g_flowKartPositions[6];
+        FKPlaceText(this->texts[2], p);
     }
     float scale;
     if (isJapanese() == 0) scale=g_flowPanelTextScale; else scale=g_flowPanelTextScaleJP;
@@ -422,12 +409,15 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     }
     ResCtrl_Clear(this->icons[1]);
     this->icons[1]->resId=entry->resource[1];
-    FKShowIcon(this->icons[1],g_flowKartPositions[0]+g_flowKartPositions[7]);
+    p = g_flowKartPositions[0] + g_flowKartPositions[7];
+    FKShowIcon(this->icons[1], p);
     this->icons[0]->resId=0x1E86;
-    ShowPanelIcon(this->icons[0], g_flowKartPositions[0]+g_flowKartPositions[9]);
+    p = g_flowKartPositions[0] + g_flowKartPositions[9];
+    FKShowIcon(this->icons[0], p);
     ResCtrl_Clear(this->icons[2]);
     this->icons[2]->resId=entry->resource[0];
-    FKShowIcon(this->icons[2],g_flowKartPositions[0]+g_flowKartPositions[8]);
+    p = g_flowKartPositions[0] + g_flowKartPositions[8];
+    FKShowIcon(this->icons[2], p);
     this->iconMode=entry->state;
     if (this->iconMode==2) FKShowIcon(this->icons[1],g_flowKartPositions[0]+g_flowKartPositions[9]);
     if (entry->state==3) {
@@ -497,30 +487,30 @@ void FlowPanel::SetLayer(int v) {
 }
 
 
-static inline void SetPanelIconPosition(ResCtrl *icon, FKPosition position) {
-    icon->flag = 1;
-    icon->x = position.x;
-    /* fakematch (permuter): keep this Y load in its own local register.
-     * natural: icon->y = position.y. */
-    float y = static_cast<const volatile float &>(position.y);
-    icon->y = y;
-    icon->z = 1.0f;
-}
-
 void FlowPanel::SetPos(float x, float y) {
+    FKPosition p;
     if (this->labelA) FKSetSpritePos(this->labelA,x,y);
     if (this->mode == 1) {
-        FKPlaceText(this->texts[0],FKTextOffset(x,y,g_flowKartPositions[1]));
-        FKPlaceText(this->texts[1],FKTextOffset(x,y,g_flowKartPositions[2]));
-        FKPlaceText(this->texts[2], FKOffset(x,y,g_flowKartPositions[3]));
+        p = FKOffset(x, y, g_flowKartPositions[1]);
+        FKPlaceText(this->texts[0], p);
+        p = FKOffset(x, y, g_flowKartPositions[2]);
+        FKPlaceText(this->texts[1], p);
+        p = FKOffset(x, y, g_flowKartPositions[3]);
+        FKPlaceText(this->texts[2], p);
     } else {
-        FKPlaceText(this->texts[0],FKTextOffset(x,y,g_flowKartPositions[4]));
-        FKPlaceText(this->texts[1],FKTextOffset(x,y,g_flowKartPositions[5]));
-        FKPlaceText(this->texts[2], FKOffset(x,y,g_flowKartPositions[6]));
+        p = FKOffset(x, y, g_flowKartPositions[4]);
+        FKPlaceText(this->texts[0], p);
+        p = FKOffset(x, y, g_flowKartPositions[5]);
+        FKPlaceText(this->texts[1], p);
+        p = FKOffset(x, y, g_flowKartPositions[6]);
+        FKPlaceText(this->texts[2], p);
     }
-    SetPanelIconPosition(this->icons[1], FKOffset(x,y,g_flowKartPositions[7]));
-    SetPanelIconPosition(this->icons[0], FKOffset(x,y,g_flowKartPositions[9]));
-    FKShowIconAt(this->icons[2],FKOffset(x,y,g_flowKartPositions[8]));
+    p = FKOffset(x, y, g_flowKartPositions[7]);
+    FKShowIconAt(this->icons[1], p);
+    p = FKOffset(x, y, g_flowKartPositions[9]);
+    FKShowIconAt(this->icons[0], p);
+    p = FKOffset(x, y, g_flowKartPositions[8]);
+    FKShowIconAt(this->icons[2], p);
     if (this->iconMode == 2) FKShowIconAt(this->icons[1],FKOffset(x,y,g_flowKartPositions[9]));
     if (this->iconMode == 3) FKSetSpritePos(this->labelB,FKOffset(x,y,g_flowKartPositions[7]));
 }
