@@ -6984,6 +6984,35 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## Zero constants copied through a cast were local aggregate initialisers (12-24 18:35Z, fable thread)
+
+SuikaBallObj.cpp had four named `const` objects of zeros in .rodata
+(g_suikaBallZeroMin/Max, g_suikaBallZeroProbesOld/New) and copied them
+with `*(W3 *)&min = *(const W3 *)&g_suikaBallZeroMin;` and struct
+assignment. They are the images the compiler writes for
+`Vec3 min = { 0.0f, 0.0f, 0.0f };` and `BallProbes old_points = { ... };`
+inside the functions. What it took:
+- The images go to .rodata in source order, the functions to .text in
+  generation order. The image has Render, UpdatePhysics, destructor,
+  constructor in .text and the constructor's images first in .rodata, so
+  the source is constructor, destructor, UpdatePhysics, Render and the
+  unit is compiled with `-inline deferred` (added in configure.py). Extab
+  and extabindex came out right without any other change.
+- With the initialisers written at the place of the old copies, the
+  stack slots of UpdatePhysics were 0x30 off until `Mtx rolling_rotation;`
+  was declared after the probe sets: locals take their slots in
+  declaration order, so the original declared it further down.
+- While only two of the four were local, their images came after the two
+  named constants (named objects are written where they are defined);
+  convert all of a unit's at once.
+Same trail elsewhere: ThinkBoxCreate.cpp `*(Words *)&position =
+*(const Words *)&kThinkBoxZero;` (not tried yet), clDNBress.cpp
+`*(Vec3f*)freeSlot->c = *(const Vec3f*)g_dnBressStartColor;` (a copy into
+an existing object, so probably an assignment from a local).
+tools/data_key_check.py prints `UNRES src/game/Item_Kamen.c @68
+sTargetOffset`: the key is right but main.elf keeps the name `@68` at that
+address, as with displayfunc.c's zOne; harmless, not looked into.
+
 ## `(float)(double)x` was covering for a temporary (12-24 18:15Z, fable thread)
 
 - clGameBattle::Update: `float t = host ? g_raceTimeRemaining - step :
