@@ -581,10 +581,10 @@ int clGameTimeAttack::Update()
         }
         if (tafu::g_taGhostCar) {
             if (IsRaceStarted() == 1) {
-                void *bus = (tafu::g_taGhostCar)->GetDriver()->itemBus;
+                struct ItemEffectBus *bus = (tafu::g_taGhostCar)->GetDriver()->itemBus;
                 if (!(tafu::g_taGhostCar)->GetDriver()->goalReached)
                     ItemEffectBus_ClearMask(bus, 0x8000000000ULL);
-                else tafu::ItemEffectBus_OrMask(bus, 0x8000000000ULL);
+                else ItemEffectBus_OrMask(bus, 0x8000000000ULL);
             }
             (tafu::g_taGhostCar)->ApplyInput(steer, accel, brake, started != 0);
             CarObject_FrameUpdate(tafu::g_taGhostCar, 0);

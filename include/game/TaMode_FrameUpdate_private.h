@@ -150,8 +150,6 @@ int KartMovement_GetCurrentItemId(::KartDriver *);
 unsigned char Input_IsItemButtonPressed(int buttons);
 unsigned char RenderObj_UseItem(::KartDriver *, int, int);
 void RankLog_OnPlayerVictory(clRankLog *, int, int);
-void ItemEffectBus_ClearMask(void *, unsigned long long);
-void ItemEffectBus_OrMask(void *, unsigned long long);
 TaBookend *TaMode_GetDemoCameraBookend(void);
 void Vec3_Subtract(const Vec *, const Vec *, Vec *);
 void Vec3_Normalize(const Vec *, Vec *);

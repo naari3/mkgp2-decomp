@@ -2210,3 +2210,11 @@ and ThinkBoxCreate.cpp carries a mkgp2-pc patch.
 SetStatusBits / ClearStatusBits, GetRaceContextPtr or ItemObjectManager_PerFrameUpdate inside
 namespace tafu (they clashed with StrPcbDevice.h / RaceContext.h, which TaModeInitPrivate.h
 includes first, in the host build); TaMode_FrameUpdate.cpp calls the global ones.
+2026-12-24 (lane 1): ItemEffectBus mask functions: Item_Kumo.c, nsEffectSpeed.h,
+TaModeInitPrivate.h and TaMode_FrameUpdate(_private) use ItemEffectBus.h instead of void *
+copies. Left: clCSSceneAttract.cpp (its own effect views), and ItemEffectBus.h's
+ArmTornadoAndQuery still says what callers saw (u8, two arguments; the definition returns int
+and takes one). Not done, views on both sides: TransitionEffect (the definitions take
+TransitionEffectView, a view of clScreenEffect), texPalette (PaletteView / PaletteEntry),
+clItemBoxManager (the class is defined only in clItemBoxManager.cpp, callers hold VObj /
+Deletable views to delete it), clCarObject arrays held as void * in some callers.

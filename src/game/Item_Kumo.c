@@ -1,5 +1,6 @@
 #define MATHLIB_VEC3_LERP_BY_VALUE
 #include "game/voice/RaceVoice.h"
+#include "game/ItemEffectBus.h"
 #include "game/ItemObjectManager.h"
 #include "game/Item.h"
 #include "game/GameIds.h"
@@ -104,7 +105,6 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub)
 
 
 extern void DrawEffect_Free(void *effect);
-extern void ItemEffectBus_OrMask(void *bus, ItemEffectMask mask);
 extern int SoundMgr_CountActiveSEInstances(int se);
 #ifdef __MWERKS__
 extern void SoundMgr_PlaySE_WithChannel(int se, Vec pos, int ch);

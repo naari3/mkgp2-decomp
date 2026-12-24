@@ -2,6 +2,7 @@
 #define GAME_TA_MODE_INIT_PRIVATE_H
 
 #include "game/voice/RaceVoice.h"
+#include "game/ItemEffectBus.h"
 #include "game/RaceContext.h"
 #include "game/StrPcbDevice.h"
 #include "game/Scene3D.h"
@@ -176,7 +177,6 @@ void RaceSlot_InitSlot(int, int, int, int, int);
 unsigned char GetVBlankFlag();
 void *DVDFile_LoadSync(const char *);
 void KartMovement_EquipItem(struct KartDriver *, int);
-void ItemEffectBus_OrMask(void *, unsigned long long);
 int IsTimerModeEnabled();
 void PlayStats_IncTaPlay();
 }
