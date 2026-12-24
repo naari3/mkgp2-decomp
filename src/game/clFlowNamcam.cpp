@@ -49,10 +49,9 @@ void *GetDisplayContext(int index);
 void DrawNamCamImage(void *ctx, void *tex, int w, int h, int fmt, u16 left, u16 top, u16 right, u16 bottom, int, int, int);
 void GX_EndDraw(int);
 void FlashFadeOverlay_Draw(void *overlay, f32, f32, f32, f32, f32, f32);
-u8 IsSyncReached(void);
+#include "game/PCBCheck.h"
 void ResetIOPorts(void);
-u8 GetVBlankFlag(void);
-u8 VBlankValue_Get(void);
+#include "game/BootDispatcher.h"
 int NamCam_GetImageHandle(void *out, int);
 void NamCam_LoadImage(void *handle, void *tex, void *out);
 void NamCam_End(void);

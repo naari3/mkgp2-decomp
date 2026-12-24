@@ -18,8 +18,7 @@ extern Stopwatch g_strPcbLastOutputTick;
 extern Stopwatch g_strPcbLastResponseTick;
 }
 #pragma cplusplus reset
-extern void Frame_PostDrawOverlay(void);
-extern void Frame_UpdatePerFrameState(void);
+#include "game/BootDispatcher.h"
 
 static inline void StrPcb_ForceRun(StrPcb *pcb)
 {

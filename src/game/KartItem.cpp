@@ -2505,7 +2505,7 @@ extern "C" int RenderObj_ItemStateMachine_Timed(KartDriver *obj, int arg, float 
 extern "C" {
 extern int g_cupId,g_roundIndex; 
 extern const char *g_jointNameInfo,*g_jointNameHandNull,*g_jointNameHandGoo,*g_jointNameHandPa,*g_jointNameHead;
-int HeapStats_DumpForTag(const char *,int);
+#include "game/BootDispatcher.h"
 KartModelFiles *GetKartModelNameEntry(int,int);
 struct RaceContextSlot *GetRaceContextPtr(void);
 int RaceContextSlot_AllocDriver(void *,int,int,void*,KartDriver*,int);

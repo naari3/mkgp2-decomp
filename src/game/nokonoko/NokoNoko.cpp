@@ -567,7 +567,7 @@ void NokoNoko_UpdateAll(void) {
 
 extern struct clNormal3D *g_nokonokoModels[4];
 extern unsigned int OSGetTick(void);
-extern void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 extern void Object_DtorWithGXSync(void *obj, int flag);
 
 void NokoNoko_Shutdown(void) {

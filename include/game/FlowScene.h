@@ -44,7 +44,7 @@ extern "C++" { /* includers may wrap this header in extern "C" */
 #include "game/TexMgr.h"
 
 extern "C" {
-int isJapanese(void);
+#include "game/BootDispatcher.h"
 void CreditMgr_SetActiveSlot(int slot);
 int CreditMgr_GetCoinCount(int slot, int mode);
 }

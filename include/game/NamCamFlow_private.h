@@ -12,7 +12,7 @@ extern "C" const float lbl_806DA59C, lbl_806DA5C4, lbl_806DA5C8;
 extern "C" void PreloadResource(int);
 
 /* Private views of the camera capture flow, inferred from target accesses. */
-extern "C" void MemoryManager_Free(void *);
+#include "game/MemoryManager_Alloc.h"
 extern "C" void NamCam_End();
 
 struct NamCamByteHolder {
@@ -166,7 +166,6 @@ extern const float lbl_806DA5CC, lbl_806DA5D0, lbl_806DA5D4;
 extern const int lbl_806DA858;
 int ReleaseResource(int);
 void CardName_ReleaseTexture();
-void *AllocArray(unsigned long);
 void NamCam_Init();
 unsigned char GetVBlankFlag();
 unsigned char VBlankValue_Get();

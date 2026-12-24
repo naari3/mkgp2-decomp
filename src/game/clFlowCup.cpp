@@ -51,7 +51,7 @@ int ReleaseResource(int);
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern int isJapanese(void);
+#include "game/BootDispatcher.h"
 
 /* --- extern decls: sda21-referenced data --- */
 
@@ -111,7 +111,7 @@ CupName g_cupNames[9] = {
 };
 
 extern unsigned char IsCardValid(void);
-extern void PCBComm_PackAndTriggerCardSnapshot(void);
+#include "game/PCBCheck.h"
 extern unsigned char PreloadResource(int);
 extern void SetSyncTarget(int);
 extern unsigned char PlayerData_HasReachedRound(PlayerData *data, int cc, int idx, int n);

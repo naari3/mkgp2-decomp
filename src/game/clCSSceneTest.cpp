@@ -26,7 +26,7 @@ void operator delete(void *) throw();
 extern "C" {
 void clTitleDisp2_Load(void);
 void clTitleDisp2_Unload(void);
-void MemoryManager_Free(void *);
+#include "game/MemoryManager_Alloc.h"
 void DebugPrintf(const char *, ...);
 extern PlayerData g_playerData;
 extern int g_characterId, g_ccClass, g_cupId;

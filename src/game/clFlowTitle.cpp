@@ -13,7 +13,7 @@ extern InputState *g_pInputState;
 extern void *clMenuInput_data_803FDF28[];
 extern void *clMenuInput_vtable_803FDF40[];
 extern unsigned char g_flowTitleActive;
-void *Alloc(unsigned long size);
+#include "game/MemoryManager_Alloc.h"
 void RaceFlow_ResetState_FullColdInit(void);
 void RaceSlot_ResetAll(void);
 }

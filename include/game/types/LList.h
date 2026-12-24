@@ -3,7 +3,7 @@
 
 #include "game/types/LNode.h"
 
-extern "C" void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 
 /* A counted doubly linked list with a sentinel node; the destructor unlinks
  * and frees every node. */

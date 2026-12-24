@@ -2526,3 +2526,4 @@ callers stay void *.
 2026-12-24 (lane 1): RaceScene_RenderPass, clCGameDN, clFlowChara, DemoKartScene.h, Scene_80163EF4Private.h, Scene_80164614Private.h and clCSPlayDemoDeleteView.h take clGame.h; IsTimerModeEnabled is int in RaceScene_RenderPass.
 2026-12-24 (lane 1): PreloadResource returns unsigned char and ReleaseResource int, as SpriteHandle.cpp defines them; SpriteHandle.h and every hand-written declaration (40 files) say so.
 2026-12-24 (lane 1): 18 files (clCSSceneAttract, clFlowClass, clTitleDisp2.h, clCrsDisp.h, anon_8021BC44Types.h, the clMnSystem headers and others) take SpriteHandle.cpp functions from SpriteHandle.h (owner_header.py use).
+2026-12-24 (lane 1): 44 files take functions from TextRenderer_Draw.h, PCBCheck.h, BootDispatcher.h and MemoryManager_Alloc.h instead of declaring them by hand (owner_header.py use).

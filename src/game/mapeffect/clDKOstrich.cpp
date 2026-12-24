@@ -35,8 +35,7 @@ void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
 void DebugPrintf(const char *fmt, ...);
 void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
 HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
-void MemoryManager_Free(void *);
-void *AllocArray(unsigned long);
+#include "game/MemoryManager_Alloc.h"
 }
 
 /* jobj.h inlines */

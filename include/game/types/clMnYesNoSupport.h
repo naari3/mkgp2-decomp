@@ -33,7 +33,7 @@ extern "C++" { /* includers may wrap this header in extern "C" */
 #include "game/types/TextManager.h"
 
 extern "C" {
-int isJapanese(void);
+#include "game/BootDispatcher.h"
 int CreditMgr_GetCoinCount(int slot, int mode);
 }
 

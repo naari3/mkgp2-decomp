@@ -122,7 +122,7 @@ extern unsigned int g_kartStartSlot;
 extern void CreditMgr_DrawCoinCreditBanner(int slot, unsigned int color, int count);
 extern void HSD_StateInvalidate(int mask);
 extern unsigned char IsCardValid(void);
-extern int PcbSync_CountJoinedPcbsAdvancedKarts(void);
+#include "game/PCBCheck.h"
 float Saturate_Double(float x, float lo, float hi);
 extern unsigned char Sci2Card_GetReceiptTestFlag(void);
 extern unsigned char ServiceEnable_Get(void);
@@ -171,7 +171,7 @@ extern unsigned char PcbSync_AllKartsInValidSelectState(void);
 void SpriteHandle_DrawOnce(struct ResCtrl *c, int layer);
 extern void ResCtrl_Clear(struct ResCtrl *c);
 void TextRenderer_Draw(void *a, struct TextManager *b, int c);
-void *TextRenderer_GetInstance(void);
+#include "game/TextRenderer_Draw.h"
 void TexMgr_SetScale(struct TextManager *t, float sx, float sy);
 void TexMgr_SetPos(struct TextManager *t, float x, float y);
 extern void JObj_Hide();
@@ -209,7 +209,6 @@ void ItemObjectManager_Update(void);
 void *KartDriver_GetJointByIdx(void *drv, int idx);
 #include "game/MathLib.h"
 void PSMTXCopy(const void *src, void *dst);
-unsigned char *PcbSyncTable_Ptr(void);
 void RenderObj_ItemStateMachine_Timed(struct KartDriver *o, int a, float b, float c);
 void SceneRender_SetViewportRect(void *cam, float a, float b, float c, float d, float e, float f);
 #ifdef __MWERKS__

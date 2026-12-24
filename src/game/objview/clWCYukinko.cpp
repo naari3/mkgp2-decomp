@@ -39,7 +39,7 @@ unsigned char Cull_SphereVisible(Vec3f *, float);
 unsigned char Cull_SphereVisibleEx(Vec3f *, Vec3f *, float);
 void DebugPrintf(const char *, ...);
 void Object_DtorWithGXSync(void *, int);
-void MemoryManager_Free(void *);
+#include "game/MemoryManager_Alloc.h"
 void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
 HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 extern void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
@@ -62,7 +62,6 @@ static const Obj987Position sLongPositions[4] = {
 
 extern "C" {
 extern int g_longRoundFlag, g_courseVariantIdx;
-void *AllocArray(unsigned long);
 void Object_SetJObjPositionVec(clNormal3D *, const Vec3f *);
 void Object_SetJObjRotationY(clNormal3D *, float);
 }

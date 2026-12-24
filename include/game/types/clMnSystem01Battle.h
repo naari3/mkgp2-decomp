@@ -26,7 +26,7 @@ extern "C" {
 extern PlayerData g_playerData;
 extern void *clMenuInput_data_803FDF28[];
 extern void *clMenuInput_vtable_803FDF40[];
-void *Alloc(unsigned long size);
+#include "game/MemoryManager_Alloc.h"
 void DebugPrintf(const char *fmt, ...);
 SyncSlot *SyncSlot_GetRecv(void);
 SyncSlot *SyncSlot_GetHostSend(void);
@@ -41,8 +41,7 @@ clSceneInterface *clMnCard_Create(void);
 clSceneInterface *clEzNamCam2_Create(int chara, int arg);
 #include "game/SpriteHandle.h"
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
-unsigned char ServiceEnable_Get(void);
-unsigned char ServiceValue_Get(void);
+#include "game/BootDispatcher.h"
 unsigned char Sci2Card_IsCardInReader(void);
 int Sci2Card_GetUnpackStatusCode(void);
 }
