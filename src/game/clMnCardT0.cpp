@@ -38,13 +38,6 @@ struct clMnCardT0 : clMnTaskInterface {
 };
 
 #include "game/types/clInputInterface.h"
-/* FAKEMATCH (register allocation): StepSeq stands in for the task list
- * (seq is clYTaskManager<clMnTaskInterface>; extab_user_renames.json maps
- * Add__7StepSeqFPvi to the real Add). Calling the real Add makes Start swap
- * mode and the temporary (r29/r30), and Start and Advance also reuse a dead
- * local to hold the list ("mode = (int)self->seq.get()", "p = self->seq.get()").
- * Tried: the real type in every call (fable thread, 12-24). */
-struct StepSeq { void Add(void *, int); };
 extern "C" {
 extern const int g_mnProceedButtons;
 void *GetInputManager(); clInputInterface *InputMgr_GetPlayer(void *,int);
@@ -78,32 +71,33 @@ void clMnCardT0::Start() { clMnCardT0 *self = this;
         return;
     }
     mode = clMnSetting_GetInstance()->mode;
+    /* The casts to the list's own type below are not idle: without them the
+     * list and mode trade registers (r29/r30); the 0x28 branch wants none. */
     {
-        StepSeq *seq = (StepSeq *)self->seq.get();
-        seq->Add(clMnTimeSprTask_Create(0, 8), 0);
+        FlowSceneList *seq = (FlowSceneList *)self->seq.get();
+        seq->Add((clMnTaskInterface *)clMnTimeSprTask_Create(0, 8), 0);
     }
     p = self->seq->Find(8);
     if (p != 0) {
         clMnTimeSprTask_SetTimer(dynamic_cast<clMnTimeSprTask *>(p), g_cardMenuTimeouts[0] + 1);
     }
     {
-        StepSeq *seq = (StepSeq *)self->seq.get();
-        seq->Add(clMnPedalSprTask_Create(0, 0, 9), 0x32);
+        FlowSceneList *seq = (FlowSceneList *)self->seq.get();
+        seq->Add((clMnTaskInterface *)clMnPedalSprTask_Create(0, 0, 9), 0x32);
     }
     {
-        StepSeq *seq = (StepSeq *)self->seq.get();
-        seq->Add(clMnHandleTask_Create(0, 0xA), 0x32);
+        FlowSceneList *seq = (FlowSceneList *)self->seq.get();
+        seq->Add((clMnTaskInterface *)clMnHandleTask_Create(0, 0xA), 0x32);
     }
     if (mode == 2) {
-        StepSeq *seq = (StepSeq *)self->seq.get();
-        seq->Add(clMnCardT00_Create(2), 0x28);
+        FlowSceneList *seq = (FlowSceneList *)self->seq.get();
+        seq->Add((clMnTaskInterface *)clMnCardT00_Create(2), 0x28);
     } else if (Sci2Card_GetUnpackStatusCode() == 5) {
-        /* FAKEMATCH: reusing the dead mode slot gives the original register choice. */
-        mode = (int)self->seq.get();
-        ((StepSeq *)mode)->Add(new clMnCardT02(0, 4), 0x28);
+        FlowSceneList *list = self->seq.get();
+        list->Add(new clMnCardT02(0, 4), 0x28);
     } else {
-        StepSeq *seq = (StepSeq *)self->seq.get();
-        seq->Add(clMnCardT00_Create(2), 0x28);
+        FlowSceneList *seq = (FlowSceneList *)self->seq.get();
+        seq->Add((clMnTaskInterface *)clMnCardT00_Create(2), 0x28);
     }
     self->fade->Set(0, 0x3C, 0x3C);
     self->state = 2;
@@ -133,8 +127,8 @@ void clMnCardT0::Advance() { clMnCardT0 *self = this;
             if (Sci2Card_GetUnpackStatusCode() == 5) {
                 if ((int)p == 2) self->state = 8;
                 else {
-                    p = self->seq.get();
-                    ((StepSeq *)p)->Add(new clMnCardT02(0, 4), 0);
+                    FlowSceneList *list = self->seq.get();
+                    list->Add(new clMnCardT02(0, 4), 0);
                     clMnLabel_Select(0x10);
                     self->state = 5;
                 }
@@ -145,8 +139,8 @@ void clMnCardT0::Advance() { clMnCardT0 *self = this;
             MsgPopup_Open(10);
             self->state = 1;
         } else {
-            p = self->seq.get();
-            ((StepSeq *)p)->Add(clMnCardT01_Create(3), 0);
+            FlowSceneList *list = self->seq.get();
+            list->Add((clMnTaskInterface *)clMnCardT01_Create(3), 0);
             self->state = 4;
             clMnLabel_Select(0x11);
         }

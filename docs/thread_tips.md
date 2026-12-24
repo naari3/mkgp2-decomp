@@ -8851,11 +8851,13 @@ Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
   levels per site, and the real `ItemEffectLane` array (`&tbl->lanes[i]`
   150, `cursor = tbl->lanes; cursor++` 116). Per-site wrapper depth matters
   most (body called directly at any site: 146..238).
-- clMnCardT0.cpp Start/Advance (marked 12-24 from the fable thread's
-  report): the StepSeq stand-in for the task list and the reuse of a dead
-  local (`mode`, `p`) to hold `seq.get()`. With the real
-  clYTaskManager<clMnTaskInterface>::Add, Start swaps mode and the
-  temporary (r29/r30).
+- clMnCardT0.cpp Start/Advance (fable thread's report, solved 12-24): the
+  StepSeq stand-in and the dead-local reuse (`mode = (int)seq.get()`) went.
+  The real `FlowSceneList *seq = (FlowSceneList *)self->seq.get();` with a
+  cast to its own type matches; without the cast the list and mode trade
+  r29/r30. Where the target reuses the dead local's register (Start's 0x28
+  T02 branch, both Advance calls), a fresh uncast local
+  `FlowSceneList *list = self->seq.get();` takes that register.
 
 ## car.cpp under -sym on (12-23 night, lane 1)
 
