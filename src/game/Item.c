@@ -281,19 +281,7 @@ GetSpawnPosition(&d, 0.0f, d.y, k);
 Vec3_Add_DestFirst(out, &kartPos, &d);
 }
 /* ==== game/Vec3_AddNormalizedXZ.c (0x800d8f6c) ==== */
-static inline float MathInline_sqrtf(float x)
-{
-volatile float y;
-if (x > 0.0f) {
-double guess = __frsqrte(x);
-guess = 0.5 * guess * (3.0 - x * (guess * guess));
-guess = 0.5 * guess * (3.0 - x * (guess * guess));
-guess = 0.5 * guess * (3.0 - x * (guess * guess));
-y = (float)(x * guess);
-return y;
-}
-return x;
-}
+#include "game/MathInline.h"
 void Vec3_AddNormalizedXZ(void *owner, Vec *pos, const Vec *dir)
 {
 Vec step;

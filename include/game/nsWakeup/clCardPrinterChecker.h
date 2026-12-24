@@ -103,14 +103,14 @@ struct clCardPrinterChecker : clInterface {
             DebugPrintf(g_printerCleaningMsg);
             self->step=PMF_OF_AS(CardStep, &clCardPrinterChecker::ExecCleaning); self->result=6;
             card_send_cleaning_cmd_init();
-            CardPrinterChecker_StartCleaningJob(self->job.get());
+            self->job->StartCleaning();
         }
         return 1;
     }
     int ExecCleaning() {
         PrintObject *self=this;
-        if (!CardTaskPrintJob_IsRunning_Thunk(self->job.get())) return 1;
-        if (CardTaskPrintJob_IsSuccess(self->job.get())==1) return 2;
+        if (!self->job->IsRunning()) return 1;
+        if (self->job->IsSuccess()==1) return 2;
         DebugPrintf(g_printerCleaningErrorMsg);
         return self->CleaningError();
     }
@@ -211,7 +211,7 @@ inline void nsWakeup::clCardPrinterChecker::Draw() {
         SpriteHandle_DrawOnce(&right,0); }
         break;
     }
-    case 6: CardPrinterChecker_DrawErrorOverlay(self->job.get()); break;
+    case 6: self->job->DrawErrorOverlay(); break;
     }
     if (self->Ready()==1) CardDrawFrame();
 }

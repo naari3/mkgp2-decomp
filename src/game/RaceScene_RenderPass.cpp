@@ -692,7 +692,7 @@ int clGameSingle::Update()
         held = 0;
     }
     g_carObjects[0]->ApplyInput(accel, steer, brake, started);
-    CarObject_FrameUpdate(g_carObjects[0], held);
+    g_carObjects[0]->FrameUpdate(held);
     ItemBox_ProcessPickup(g_itemSelects[0], g_carObjects[0], 0, held, 1, steer);
     if (!g_raceEnded && pad->GetPressed(0x400) && GetCoinMilage(&g_playerData) >= 4000) {
         CoinJumpFlasher_Toggle(g_carObjects[0]);

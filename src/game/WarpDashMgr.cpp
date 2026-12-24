@@ -21,6 +21,7 @@ extern double cos(double);
 extern double sin(double);
 
 
+#include "game/types/Vec3f.h"
 #include "game/MathInline.h"
 
 /* Course-side warp node: four ground corners plus entry/exit points. */

@@ -6984,6 +6984,63 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## `Tuned(float)` was degrees to radians (12-24 17:45Z, fable thread)
+
+clEnemyHitPosture.cpp kept fifteen `extern const float` tuning values that
+the unit's `__sinit` stores at run time, written as `Tuned(0.7853982f)`
+with `static inline float Tuned(float v) { return v; }`. Every one is a
+round number of degrees: 45, 360, 720, 360, 360, 1440, 720, 15, 0.8, 8,
+0.8, 20, 40, 0, 5. `static inline float DegToRad(float deg) { return deg *
+0.017453292f; }` with those arguments gives the same object: the call is
+what forces run-time initialisation, the product is folded after inlining.
+`deg * (3.1415927f / 180.0f)` and `(float)(deg * 3.141592653589793 /
+180.0)` are the same too; `deg * 3.1415927f / 180.0f`, `deg / 180.0f *
+3.1415927f` and the two with pi first round differently (.sdata2 differs).
+The same `Tuned` is in clEnemyThink.cpp and clEnemyRunInterface.cpp (lane
+1's units now): the recipe is to convert each literal with
+`v * 180 / pi`, round to two places, compare the object.
+
+## Local sqrtf copies and a reference-result helper (12-24 17:40Z, fable thread)
+
+- Eight units defined the MSL sqrtf inline (`__frsqrte`, three Newton
+  steps, `volatile float y`) under a name of their own. Replacing the
+  definition by `#include "game/MathInline.h"` at the same place and the
+  calls by `MathInline_sqrtf` gives the same object in Scene3D.c,
+  QuadFrame.cpp, clObjCollChecker.cpp, CarBodyDamage.cpp (ArmAxisRoot),
+  clMrrDisp2.cpp, Item_Kamen.c, clCGameDN.cpp and KartMovement.cpp.
+- CarBodyDamage.cpp had three more shapes of the same root: PositiveRoot
+  (no test, a volatile result) under `Root(float &)` and `RowRoot`, and a
+  `Root` in ItemEffectImpactArmPrivate.h. All of them as MathInline_sqrtf
+  (`length = MathInline_sqrtf(length);`) give the same object; replacing
+  only some of them does not (registers differ), so swap them together.
+- Header copies left: PathCursor.h (PathCursor's own, many users) and the
+  KART_SPEED_ROOT macro of kartmove/speed_private.h (labels for the
+  doubles, KartMovement is parked).
+- ShadowAreaMgr.cpp and Item.c followed once MathInline.h stopped
+  including game/types/Vec3f.h (ShadowAreaMgr has a Vec3f class of its
+  own); CarBodyDamage.cpp, RaceContext.cpp, WarpDashMgr.cpp and MathLib.c
+  had been getting Vec3f through it and now include it themselves.
+- Not done: Terrain.c (its copy names the 0.5 and 3.0 doubles by label,
+  the shared one differs). Not tried: MathLib.c (lane 3), car.cpp (lane 1),
+  clEnemyThink.cpp and clEnemyRunInterface.cpp (lane 1); in those the
+  root is often part of a larger helper with a reference result.
+- Reference counters that stay (tried 17:36Z, all same size, registers
+  differ): ThinkBoxCreate.cpp FrameUpdatePairs, FrameFindRank and
+  UpdateRecords with a counter of their own; UpdateRecords written out
+  in clEnemyThinkBoxVSsvr::Update with the function's `i` (with `record`
+  or a new local, with `position.z` or a copy of it); EnmyFaceEffect.cpp
+  TransformQuads and DrawQuads with local counters.
+- `const int &` parameters that stay (17:40Z): FlowCardCheck.cpp
+  SetCharaGroupFrame, SetCharaGroup and ClearPage by value change the
+  size of .text (each alone and all three). clLineManager.cpp
+  LoadFileData(..., unsigned long &size) written out in LoadFileTable has
+  the same size but another object.
+- HomingMarker.cpp: `PulsePhase(float sample, float &out)` was not needed.
+  Pulse computing on its own parameter, and the lock-on case on its own
+  local (`float t = WrapFloat(...); if (t >= 5.0f) t = ...`), give the same
+  object. Forms that return the value from a second helper differ by 10
+  to 19 bytes.
+
 ## Shapes with no mark: `self = this`, helper inlines, comments that name registers (12-24 17:05Z, fable thread)
 
 - **`T *self = this;` at the top of a member function** (106 in 29 files,

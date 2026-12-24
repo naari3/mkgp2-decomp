@@ -793,12 +793,12 @@ int clCGameRB::Update()
             accelerator = 1.0f;
         }
         car->ApplyInput(input->GetSteering(), accelerator, brake, IsRaceStarted());
-        CarObject_FrameUpdate(car, 0);
+        car->FrameUpdate(0);
         car->UpdateCamera(scene, 0);
     } else {
         car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
         car->SetSpeedScale(0.5f);
-        CarObject_FrameUpdate(car, 0);
+        car->FrameUpdate(0);
         ChallengeGoalCamera_Update(goalCamera, scene, KartDriver_GetKartRootMtx(car->GetDriver()));
     }
     }
@@ -961,7 +961,7 @@ extern "C++" void RIRival::Update() {
     } else {
         this->car->ApplyInput(steer, accel, 0.0f, IsRaceStarted());
     }
-    CarObject_FrameUpdate(this->car, 0);
+    this->car->FrameUpdate(0);
     ItemEffectBus_OrMask(this->car->GetDriver()->itemBus, 0x0080000000000000ULL);
     this->pos.x = mtx[3];
     this->pos.y = mtx[7];

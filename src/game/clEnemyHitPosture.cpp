@@ -877,23 +877,27 @@ void DriveBehavior::HandleWpType(int waypoint) {
 /* Tuning values, initialised at run time by __sinit.                       */
 /* ------------------------------------------------------------------------ */
 
-static inline float Tuned(float v) { return v; }
+/* Every value is a round number of degrees (45, 360, 720, 15, 0.8, ...).
+ * Going through an inline function is what makes the compiler initialise
+ * them at run time; the product itself is folded. */
+
+static inline float DegToRad(float deg) { return deg * 0.017453292f; }
 
 extern "C" {
 
-extern const float g_enemyHitSmallAngle = Tuned(0.7853982f);
-extern const float g_enemyHitMediumAngle = Tuned(6.2831855f);
-extern const float g_enemyHitLargeAngle = Tuned(12.566371f);
-extern const float g_enemyHitFuttobiAngle = Tuned(6.2831855f);
-extern const float clEnemyHitPosture_bss_806D18D8 = Tuned(6.2831855f);
-extern const float g_enemyHitGaragaScale = Tuned(25.132742f);
-extern const float g_enemyHitSlipAngle = Tuned(12.566371f);
-extern const float g_enemyWeaveLimit = Tuned(0.2617994f);
-extern const float g_enemyWeaveStep = Tuned(0.013962634f);
-extern const float clEnemyHitPosture_bss_806D18EC = Tuned(0.13962634f);
-extern const float clEnemyHitPosture_bss_806D18F0 = Tuned(0.013962634f);
-extern const float g_enemyDriveType5Speed = Tuned(0.34906584f);
-extern const float g_enemyDriveType6Speed = Tuned(0.6981317f);
-extern const float g_enemyDriveType34Accel = Tuned(0.0f);
-extern const float clEnemyHitPosture_bss_806D1900 = Tuned(0.08726646f);
+extern const float g_enemyHitSmallAngle = DegToRad(45.0f);
+extern const float g_enemyHitMediumAngle = DegToRad(360.0f);
+extern const float g_enemyHitLargeAngle = DegToRad(720.0f);
+extern const float g_enemyHitFuttobiAngle = DegToRad(360.0f);
+extern const float clEnemyHitPosture_bss_806D18D8 = DegToRad(360.0f);
+extern const float g_enemyHitGaragaScale = DegToRad(1440.0f);
+extern const float g_enemyHitSlipAngle = DegToRad(720.0f);
+extern const float g_enemyWeaveLimit = DegToRad(15.0f);
+extern const float g_enemyWeaveStep = DegToRad(0.8f);
+extern const float clEnemyHitPosture_bss_806D18EC = DegToRad(8.0f);
+extern const float clEnemyHitPosture_bss_806D18F0 = DegToRad(0.8f);
+extern const float g_enemyDriveType5Speed = DegToRad(20.0f);
+extern const float g_enemyDriveType6Speed = DegToRad(40.0f);
+extern const float g_enemyDriveType34Accel = DegToRad(0.0f);
+extern const float clEnemyHitPosture_bss_806D1900 = DegToRad(5.0f);
 }

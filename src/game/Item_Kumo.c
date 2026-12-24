@@ -105,7 +105,7 @@ void Item_Kumo_Burst(ItemObject *self, CloudItemWork *sub)
 
 
 struct DrawEffect;
-extern void DrawEffect_Free(struct DrawEffect *effect);
+#include "game/DrawEffectPool.h"
 extern int SoundMgr_CountActiveSEInstances(int se);
 extern void SoundMgr_PlaySE_WithChannel(int se, Vec pos, int ch);
 extern void SoundMgr_StopSE_OrSpecial(int se, int ch);

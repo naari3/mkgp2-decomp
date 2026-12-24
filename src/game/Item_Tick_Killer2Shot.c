@@ -173,7 +173,7 @@ void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub)
 
 extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int animId);
 extern void Item_Killer2Shot_Fly(ItemObject *self, ItemWorkCommon *sub);
-extern void DrawEffect_Free(DrawEffect *e);
+#include "game/DrawEffectPool.h"
 struct SpriteSlot;
 extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, float *pos, float *rot, float scale);
 extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);

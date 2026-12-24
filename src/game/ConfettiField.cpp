@@ -1,3 +1,4 @@
+#include <dolphin/gx.h>
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 /*
@@ -27,9 +28,6 @@ extern void HSD_StateSetCullMode(int mode);
 extern void HSD_StateInitDirect(int a, int b);
 #include "sysdolphin/baselib/cobj.h"
 extern void HSD_CObjGetViewingMtx(void *cam, Mtx m);
-extern void GXSetCurrentMtx(int id);
-extern void GXLoadPosMtxImm(Mtx m, int id);
-extern void GXBegin(int prim, int fmt, int n);
 extern void PSMTXIdentity(Mtx m);
 extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
 extern void PSMTXRotRad(Mtx m, char axis, float rad);

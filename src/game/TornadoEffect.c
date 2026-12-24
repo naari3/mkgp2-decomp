@@ -28,7 +28,7 @@ struct DrawEffect *DrawEffect_SpawnWithDescriptor(int, Vec);
 #else
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
 struct DrawEffect;
-extern struct DrawEffect *DrawEffect_SpawnWithDescriptor(unsigned char type, const Vec *pos);
+#include "game/DrawEffectPool.h"
 static inline struct DrawEffect *DrawEffect_SpawnWithDescriptor_ByValue(unsigned char type, Vec pos)
 {
     return DrawEffect_SpawnWithDescriptor(type, &pos);
