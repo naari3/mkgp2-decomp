@@ -2789,3 +2789,5 @@ callers stay void *.
 2026-12-24 (lane 2): clCGameKP.cpp: clCGameKP_DrawRace -> DrawRace__9clCGameKPFv and CGameCoin_InitFields -> InitFields__9clCGameKPFv are members (Draw and the constructor call them on this; json).
 
 2026-12-24 (lane 2): LObjList.cpp: LObjList_ApplyForCObj -> ApplyForCObj__8LObjListFv, the member LObjList::ApplyForCObj (json there and in clFlowChara, clMnBackTask, PodiumPose, clFlowBtPlease, resultscene, resultscene_nm1, which call it as a member). clCSSceneAttract.cpp (avoided for now) and clFlowKart_Init.c keep calling the C name, which game/LObjList.h still declares.
+
+2026-12-24 (lane 2): clRom.cpp: Archive_GetCurrent -> GetCurrent__5clRomFv, the member clRom::GetCurrent just before the destructor (json there and in SceneDrawList, clNormal3D, LObjList, which call archive->GetCurrent()). Scene3D.c and clMiyazaki.cpp (its `void *` views) keep the C name, which game/clRom.h still declares.

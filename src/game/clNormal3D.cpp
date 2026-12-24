@@ -7,6 +7,7 @@
 #include "game/types/HSD_JObj.h"
 #include "game/types/AnimRow.h"
 #include "game/types/clNormal3D.h"
+#include "game/types/clRom.h"
 #include "game/types/TObjView.h"
 #include "game/types/MObjView.h"
 #include "game/types/DObjView.h"
@@ -1289,7 +1290,7 @@ extern "C" HSD_JObj *ResolveJointByName(clNormal3D *owner, const char *name) {
     if (owner->root == 0) {
         return 0;
     }
-    archive = Archive_GetCurrent(owner->archive);
+    archive = owner->archive->GetCurrent();
     jobj = owner->root;
     model = jobj == 0 ? 0 : owner->sceneData;
     if (jobj == 0) {
@@ -1456,7 +1457,7 @@ int clNormal3D::Load(const char* path, int slot, unsigned char construct)
     this->archive = FileLoader_Open(path);
     if (this->archive == 0) return 0;
     this->sceneData = (AnimRows*)HSD_ArchiveGetPublicAddress(
-        Archive_GetCurrent(this->archive), "scene_data");
+        this->archive->GetCurrent(), "scene_data");
     rows = this->sceneData->rows;
     if (rows == 0) return 0;
     for (cursor = rows, i = 0; i < slot; ++i, ++cursor) {

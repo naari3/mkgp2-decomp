@@ -6,6 +6,7 @@ void HSD_LObjDeleteCurrentAll(struct HSD_LObj *);
 void HSD_LObjAddCurrent(struct HSD_LObj *);
 void HSD_LObjRemoveAll(struct HSD_LObj *);
 #include "game/clRom.h"
+#include "game/types/clRom.h"
 #include "game/MemoryManager_Alloc.h"
 /* The head of the scene's light list (.sbss 0x806D1130). */
 struct HSD_LObj *g_sceneLights;
@@ -100,7 +101,7 @@ extern "C++" LObjList::LObjList(const char* path, unsigned char chainLights) {
     for (i = 0; i < 8; ++i) lights[i] = 0;
     archive = FileLoader_Open(path);
     if (archive) {
-        scene = (LObjScene*)HSD_ArchiveGetPublicAddress(Archive_GetCurrent(archive), "scene_data");
+        scene = (LObjScene*)HSD_ArchiveGetPublicAddress(archive->GetCurrent(), "scene_data");
         LoadSceneLights(this, chainLights);
     }
 }

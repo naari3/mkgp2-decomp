@@ -16,6 +16,7 @@ struct TDrawObj *g_transparentDrawHead;
 TDrawSlot g_transparentDrawSlots[32];
 unsigned int DMAChannelManager_Init_data_806CEF20 = 8;
 #include "game/clRom.h"
+#include "game/types/clRom.h"
 DrawArchive* HSD_ArchiveGetPublicAddress(void*, const char*);
 void TransparentDraw_InitEntry(TDrawEntry *, SceneDrawNode *);
 void TransparentDraw_DestroyEntry(void*, int);
@@ -29,7 +30,7 @@ static inline TDrawSlot* FindSlot() {
 }
 extern "C" int SceneDrawList_RegisterArchive(struct clRom *archive, int mode) {
     if (!archive) return -1;
-    DrawArchive* desc=HSD_ArchiveGetPublicAddress(Archive_GetCurrent(archive),"scene_data");
+    DrawArchive* desc=HSD_ArchiveGetPublicAddress(archive->GetCurrent(),"scene_data");
     if (!desc) return -1;
     if (!desc->roots) return -1;
     int count=0;

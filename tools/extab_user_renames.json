@@ -53,6 +53,7 @@
     "@340": "@eti_8001FC4C"
   },
   "src/game/clNormal3D.cpp": {
+    "GetCurrent__5clRomFv": "Archive_GetCurrent",
     "__dt__10clNormal3DFv": "Object_DtorWithGXSync",
     "@110": "@etb_80005950",
     "@111": "@eti_8001F604",
@@ -687,6 +688,7 @@
     "@398": "@eti_80021F5C"
   },
   "src/game/SceneDrawList.cpp": {
+    "GetCurrent__5clRomFv": "Archive_GetCurrent",
     "__ct__10TDrawEntryFv": "TransparentDraw_ResetEntry",
     "@57": "@etb_800080C8",
     "@76": "@etb_800080D0",
@@ -2602,6 +2604,7 @@
     "@174": "@eti_8001F8EC"
   },
   "src/game/clRom.cpp": {
+    "GetCurrent__5clRomFv": "Archive_GetCurrent",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@47": "@etb_80005BC0",
@@ -12080,6 +12083,7 @@
     "@55": "@eti_80020E94"
   },
   "src/game/LObjList.cpp": {
+    "GetCurrent__5clRomFv": "Archive_GetCurrent",
     "ApplyForCObj__8LObjListFv": "LObjList_ApplyForCObj",
     "@16": "@etb_80008360",
     "@17": "@eti_800212C0",
