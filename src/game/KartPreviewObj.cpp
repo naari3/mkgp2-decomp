@@ -329,7 +329,7 @@ extern char *mario_cart_tire_fr_joint[];
 extern char *mario_cart_tire_rl_joint[];
 extern char *mario_cart_tire_rr_joint[];
 HSD_JObj *ResolveJointByName(clNormal3D *obj, const char *name);
-void clNormal3D_SetAnimLoop(clNormal3D *obj, float t, int anim, float a, float b, float c);
+int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 }
 
 static inline void JObjSetupMatrix(HSD_JObj *jobj) {

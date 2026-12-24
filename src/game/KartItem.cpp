@@ -2405,7 +2405,7 @@ HSD_JObj *ResolveJointByName(clNormal3D*,const char*);
 JointMatrix *KartDriver_GetJointByIdx(KartDriver*,int);
 #include "game/shadow.h"
 #include "game/types/clShadow.h"
-int clNormal3D_SetAnimLoop(clNormal3D*,float,clNormal3D*,float,float,float);
+int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 }
 extern "C"{
 extern int g_kartStartSlot; extern clShadow *g_raceCamera;

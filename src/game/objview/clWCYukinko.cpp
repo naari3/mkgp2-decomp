@@ -39,7 +39,7 @@ void Object_RenderJObjTree(clNormal3D *, int);
 void DebugPrintf(const char *, ...);
 void Object_DtorWithGXSync(void *, int);
 #include "game/MemoryManager_Alloc.h"
-void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
+int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 HSD_JObj *ResolveJointByName(clNormal3D *, const char *);
 extern void Vec3_Subtract(const Vec3f *, const Vec3f *, Vec3f *);
 extern float PSVECSquareMag(const Vec3f *);
