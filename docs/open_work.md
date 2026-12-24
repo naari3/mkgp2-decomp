@@ -322,6 +322,29 @@ g_lapChangePending) sit between Rand.c's and clGameMain.cpp's .sbss, two
 units that are next to each other in text and each hold one 8-byte slot,
 so no unit in text order is left to define them.
 
+## Units that may once have been one file (lane 2, 12-24 13:20Z)
+
+Below 0x801D0000 and the card units; from `tools/tu_audit.py` (MERGE),
+docs/notes/autodata_users.md and units with no data of their own. Strongest
+first. Who takes which: card and menu units lane 2, item units fable thread.
+
+| # | Units (text order, adjacent) | Evidence | State |
+|---|---|---|---|
+| 1 | CardSetupFlowDraw.cpp + CardPrintFlow.cpp | `__sinit_CardPrintFlow_cpp`; contiguous text/extab; clRsCardT1 split across both; shared .sdata2 | lane 3 got it to three open points (section "Card units" below); lane 2 next |
+| 2 | clMnCardT0 + clMnCardT00 + clMnCardT01 (0x801F9F04..0x801FC614) | autodata rodata_803BFF40 read by all three | lane 2 |
+| 3 | clFlowEntry + clFlowCard (0x801BA1A4..0x801C1F88) | autodata sdata2_806D9960 read by both (9 + 73 objects) | lane 2; clFlowCard is parked (open order puzzles) |
+| 4 | Sci2Card_PollAndAdvanceState .. Sci2Card_PrintReceipt (20 units, 0x80091FD4..0x80094D80) + Sci2Card_BuildRetryReceiptLine | none of the 20 has data; all read the card state that Sci2Card_BuildRetryReceiptLine defines (.sbss 0x806D1210.., .sdata 0x806CF0D0..) | lane 2 |
+| 5 | CardPrinterChecker_States .. CardPrinterChecker_Draw (6 units, 0x8008F074..0x8008FA2C) | StartCleaning reads States' state constants; three of the six have no data | lane 2 |
+| 6 | CardSaveData_Parser + Items + CardData_InitDefaults (0x8008FA2C..0x80090FF0) | Items reads Parser's .rodata tables (g_cardSlotItems, g_ownedItemAliasRows) and has no data | lane 2 (weak: the tables are global) |
+| 7 | PlayerData_FromLegacyCard + PlayerDataCard + PlayerData_AllCupsCleared3rd + PlayerData | one .sdata2 run for all four (section "Card units") | blocked: AllCupsCleared3rd is GC/1.2.5n |
+| 8 | ItemHitRegistry.c + Item.c | g_itemHitKinds (.rodata) read by both | fable thread (items) |
+| 9 | Item units 0x800E8818..0x8010BEE0 (34) | tu_audit M1: 25 .rodata objects (sHeldOffset ...) | fable thread; probably header tables, not one file |
+| 10 | Item_PumpShot, Item_SuperStar, Item_Tick_EiyoDrink, HeartCompoundItem, Item_Tick_MameDrink, ResourceTable_GetFlagsByte | autodata sdata_806CF3C0 | fable thread |
+
+Done on 12-24 without a merge (the data's owner was clear): sdata_806CF0D0
+to Sci2Card_BuildRetryReceiptLine.c, data_803FE8D8 to
+CardPrinterChecker_States.c.
+
 ## Card units: pool order and the PlayerData file (lane 2, 12-23)
 
 Tried on 12-23 evening; none landed. No stand-in functions or pragmas were
