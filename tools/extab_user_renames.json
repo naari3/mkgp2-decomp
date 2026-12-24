@@ -5689,7 +5689,7 @@
   "src/game/clEnemyFace.cpp": {
     "EnemyFace_Request__FP10KartDriveri": "EnemyFace_Request",
     "EnemyFace_Preload__Fv": "EnemyFace_Preload",
-    "EnemyFace_Create__FPvi": "EnemyFace_Create",
+    "EnemyFace_Create__FP11PathManageri": "EnemyFace_Create",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "__dt__5Vec3cFv": "Vec3c_Dtor",
