@@ -36,7 +36,7 @@ struct InputManager *GetInputManager(void);
 int rand(void);
 extern void CardName_ReleaseTexture();
 #include "game/StrPcbDevice.h"
-int GetCoinCount(void);
+#include "game/CoinMilage.h"
 extern "C" void DebugPrintf(const char *, ...);
 extern unsigned long strlen(const char *);
 void clCSResultChallenge_Load(void);

@@ -61,7 +61,7 @@ int Item_GetOverlayIcon(int item);
 const char *Item_GetLocalizedVariantText(int item, int line);
 #include "game/clRom.h"
 extern void ResEntry_ReleaseAll();
-void CalcEarnedCoins(void);
+#include "game/CoinMilage.h"
 const char *ItemRes_LookupByKey_Thunk(int key);
 void PlayerData_ApplyItemUnlockById(int id);
 void ProcessSystemTick(const char *msg);

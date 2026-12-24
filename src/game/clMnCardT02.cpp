@@ -28,7 +28,7 @@ void card_eject_init();
 unsigned char card_eject_state_machine();
 unsigned char YesNo_GetPromptActive();
 int MenuInput_GetDir(clInputInterface *);
-void YesNo_SetChoice(int);
+#include "game/clMnYesNoWindow.h"
 int CreditMgr_GetPlayState(int);
 int CreditMgr_GetCreditCount(int);
 unsigned char CreditMgr_TryConfirmPlay(int);
@@ -39,7 +39,6 @@ struct clMnSetting *clMnSetting_GetInstance();
 void UiSE_CountdownTick(int);
 void YesNo_SetPromptActive(int);
 unsigned char Sci2Card_GetReceiptTestFlag();
-void YesNo_Open(int, int);
 void YesNo_Close();
 unsigned char YesNo_IsOpen();
 }
