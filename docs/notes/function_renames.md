@@ -1559,6 +1559,40 @@ The panel's lists are std::vector in every unit, so the view names go:
 `CHOICEPANEL_SPRITE_LIST` / `CHOICEPANEL_TEXT_LIST` are gone
 (include/game/types/ChoicePanel.h names the vectors itself).
 
+## Task manager template instances (12-24)
+
+The menus' task list is the real `clYTaskManager<clMnTaskInterface>` in
+every unit (`FlowSceneList` is a typedef of it, include/game/types/
+FlowSceneList.h), so the instances carry their own names and the C-style
+calls are member calls (`list->Add(task, 0)`, `list->Find(id)`,
+`list->KillAll()`, `list->Count()` for the old `entries.count`):
+
+| old | new |
+| --- | --- |
+| `MnTaskManager_Add` | `Add__35clYTaskManager<17clMnTaskInterface>FP17clMnTaskInterfacei` |
+| `MnTaskManager_Find` | `Find__35clYTaskManager<17clMnTaskInterface>Fi` |
+| `MnTaskManager_KillAll` | `KillAll__35clYTaskManager<17clMnTaskInterface>Fv` |
+| `clYTaskManager_Dtor` | `__dt__35clYTaskManager<17clMnTaskInterface>Fv` |
+| `FlowSceneList_vtable_804E533C` | `__vt__35clYTaskManager<17clMnTaskInterface>` |
+| `__dt__Q23std25auto_ptr<13FlowSceneList>Fv` | `__dt__Q23std47auto_ptr<35clYTaskManager<17clMnTaskInterface>>Fv` |
+| `TaskList_Add` | `Add__34clYTaskManager<16clCTaskInterface>FP16clCTaskInterfacei` |
+| `TaskListBase_KillAll` | `KillAll__34clYTaskManager<16clCTaskInterface>Fv` |
+| `FlowSceneList_Find` | `Find__34clYTaskManager<16clCTaskInterface>Fi` |
+| `FlowSceneList_Contains` | `Contains__34clYTaskManager<16clCTaskInterface>Fi` |
+| `__dt__12TaskListBaseFv` | `__dt__34clYTaskManager<16clCTaskInterface>Fv` |
+| `clTimeupDisp_data_804ECAC0` | `__vt__34clYTaskManager<16clCTaskInterface>` |
+
+Gone: the hand-written `struct FlowSceneList` with its `ListNode` /
+`ListIter` / `DoublyLinkedList` (the card browser keeps a local copy of the
+last two for its own list), the C prototypes `MnTaskManager_Find/Add/
+KillAll`, `include/game/types/clMnTaskManagerY.h` (merged into
+`clMnTaskManager.h`), and the switches `CLYTASKMANAGER_MEMBERS`,
+`CLCTASKMANAGER_MEMBERS`, `FLOWSCENE_NO_TASKMANAGER`.
+
+clCpopFail's list is a `clCTaskManager` too, so `include/game/FadeLogo.h`
+(`TaskListBase`, `TaskListImpl`, `TaskEntries*`, `FadeLogoScene`) and
+`include/game/types/TaskNode.h`, `TaskIter.h`, `TaskEntriesMid.h` are gone.
+
 ## Result screen data (12-23, lane 3)
 
 - clCSResultGP.cpp: clCSResultChallenge_rodata_80362858 -> g_resultGPSlotX
@@ -1990,3 +2024,6 @@ The panel's lists are std::vector in every unit, so the view names go:
 - 2026-12-23 lane 3: types only: BananaTriple.c uses BananaWork for every banana state; the views BananaState (BananaTripleDispatchPrivate.h) and BananaDriverState (BananaTripleStuckPrivate.h) are gone (matrixEnabled = applyTransform, timer..timer10 = timers[0..3], lift = u18.lift, effect = chained, dispatchHit = directHit, the stuck state's driver = target; BananaWork gained rebound (union with landed), delta, offset and active).
 - 2026-12-23 lane 3: types only: StarItem.c uses ItemWorkCommon for its work area; StarWork (include/game/StarItemPrivate.h, removed) is gone (timer..timer4 = timers[0..3], delta/velocity = anchor/vel, owner = driver, action = launch, contact = counter; height = u14.angle / u14.tether / u14.t / u14.groundY by state, lift = u18.spin / u18.tetherScale / u18.step). ItemWorkCommon's u18 gained spin and step.
 - 2026-12-23 lane 1: clCSSceneAttract.cpp uses real MSL lists (MslObject now): its scene/sprite set is `class SprScene { std::list<SceneCacheEntry> scenes; std::list<SprCacheVal> cache; std::list<SprInst> layers[2]; }` (the views SprSceneC, ObjListSet, ObjListSetFull, SprList/SprNode/SprIter, SceneListA, SprListC, LayerList, SetSubList/SetLNode, SceneCacheList and the SceneLists.cpp list code at the end of the file are gone). Symbol names did not change: the template instances keep their old names through tools/extab_user_renames.json (ObjList_*/insert__14SceneCacheList.../__ct__10SceneListAFv = `__list_deleter<SceneCacheEntry>` erase/insert/ctor, CacheList_*/__ct__8SprListCFv = `<SprCacheVal>`, SetSubList_EraseRange/LList_Insert/CardBrowseList_Init/LGuard_dtor = `<SprInst>`, __dt__9LayerListFv/__ct__9LayerListFv/__dt__8SprListCFv/__dt__10SceneListAFv = the `list<T>` ctor/dtors, ObjListSetFull_Destroy = `SprScene::~SprScene`). SceneCache_Acquire* take a SprScene and are inline (never expanded, too big); SprScene::Draw is inline. For the port: nothing outside the unit called these.
+- 2026-12-24 lane 2: `__ct__11EffectStateFP10KartDriver` -> `__ct__16RearTargetPickerFP10KartDriver` (symbols.txt too). KartDriver::effectState is the rear target picker of ItemEffectState.cpp; its struct moved to include/game/types/RearTargetPicker.h, the constructor is a real member, and KartItem.cpp news a RearTargetPicker instead of the opaque EffectState view. KartDriver::rubDisp/rubStar/mslDisp are typed clRubDisp/clRubStar/clMslDisp (were KartHelper; mslDisp's `active` is clMslDisp::flag).
+- 2026-12-24 lane 1: `clMrrDisp2_SetPath` -> `SetPath__10clMrrDisp2FP11PathManager` (symbols.txt too): a member of clMrrDisp2 taking the PathManager (HudManager calls `AsMrrDisp2(part)->SetPath(path)`). The RivalPath stand-in in types/clMrrDisp2.h and types/clMrrFace.h is PathManager (clMrrDisp2::path; Path_GetTotalCount, Path_GetWaypointPtr, Waypoint_FindNearest, PathManager_GetEntrySubStruct take PathManager *).
+- 2026-12-24 lane 1: `CollisionObject_SetBox` -> `SetBox__15CollisionObjectFPC3VecPC3Vecfff`, `CollisionObject_SetPosAndBounds` -> `SetPosAndBounds__15CollisionObjectFPC3VecPC3Vecfff` (symbols.txt too): members of CollisionObject (types/CollisionObject.h) taking `const Vec *`. clEnemyThink.cpp's local KCVec is Vec; clEnemyRunInterface's two box vectors are Vec (were PhysicsPlainVec).

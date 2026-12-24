@@ -115,14 +115,14 @@ SDK and library sources too (`tools/original_asm.json`); that is not work left.
 | Measure | Now | What is left, and what to try next |
 | --- | --- | --- |
 | Vtables the compiler emits from a class | 426 of 426, all with their original name | Done |
-| Type names with one definition | 1119 of 1127 (8 names) | NameEntry, clCounterInterface, clFlowGpPlease, clFlowCCInterface, EffectSteering and the MSL exception/logic_error/length_error copies. Each was tried and has its reason beside the definition (`docs/notes/restoration.md`, "Merging duplicate types"). Lane 2's partial views are the section below. |
+| Type names with one definition | 894 of 898 (4 names, 12-24) | C7ItemOwners, EffectSteering, clFlowCCInterface, clFlowGpPlease. Each was tried and has its reason beside the definition. NameEntry (12-24, `include/game/types/NameEntry.h`) and clCounterInterface are merged. Lane 2's partial views are the section below. |
 | Members still called `unk_` / `field_` | 27 (12-23 evening; 33 before) | BootState's three were AmInfo padding (now pad11/pad16/pad5C). The rest have no reader in game code: KartMovement.h (11, parked unit), KartTuningEntry 0x08/0x0C/0x34/0x54 (the three GetKartTuningEntry callers read only 0x2C, 0x30, 0x50 and the getters), CarObject unkEC/unk100 and KartDriver unk230 (set once in the ctor/Init), KartPreview unkD8 (cleared), LauncherItemWork unk_01C and MovementInit field23/24c/250 (written only). The 3 typedef lines in autodata.h are counted too. |
 | Accesses by byte offset | 2 | one at a time |
 | Initialised data defined by the unit that uses it | 99.3 % (2199413 of 2214186 bytes) | `tools/own_data.py`; `.sdata2` pools: `python3 -I tools/own_pool.py --list` (24 units, each fails for the reason it prints; sorted in `docs/thread_tips.md`, "own_pool.py leftovers") |
 | Data-only units | 65 | they go away as their users own their data |
 | Zero data (.bss / .sbss) no source defines | 33 ranges (36 before 12-23 evening) | section "Zero data" below; owned on 12-23: MameDrink, ModelBank (g_itemModelSet, g_modelBank), DrawEffectPool (all 0x200 slots, g_normal3DWrapMgr), WeatherSystem, clGameMain (g_objCollChecker), FlashFx |
 | Functions with a name | 7602 of 7611 | done: the 9 left are compiler `@N@` thunks |
-| Data symbols with a name | 8271 of 32823; 2692 unnamed ones a source still uses | most of the rest are pool literals and strings (`@N` in the original). Name by owning unit, from the use. |
+| Data symbols with a name | 8418 of 9954 that need one (84.6 %, counted this way since 12-24: named + unnamed ones a source uses by name; left out as unnamed in the original too: 13707 strings, 6513 float/.sdata2 constants, 2664 other literal or pool entries; extab never counted; over every symbol it was 25.6 %) | The 1536 left, by what they are (12-24): 943 pool constants read by name (337 of them only in autodata files) and 332 strings read by name (45 only in autodata) become literals when their unit owns its pool or gets `-rostr` + `tools/str2lit.py`, so they need no name; 239 initialised objects (33 only in autodata) and 22 zero-data objects are the real names still to give (by owning unit, from the use). |
 | Source units named by address | 1 of 540 | |
 | String data declared as a named object | 492 defined, 1118 extern uses, in 132 files | `python3 -I tools/string_objects.py`; literals go back with `tools/str2lit.py`, unit by unit (add `-rostr` first if the unit lacks it). 184 + 836 of these are in `src/game/autodata` tables and wait for their users. |
 | Function names declared by hand in more than one file | 825 names in 184 owners | `python3 -I tools/owner_header.py survey`, then `write` / `use` one unit at a time |
@@ -515,6 +515,80 @@ What the 35 left are:
 
 Not in the count: auto_ONKARTHIT_block.h still declares CarObject_HandleObstacleHit with
 `struct BiribiriHitInfo *`; the type is ItemObject (owned unit, left as is).
+
+## Data left in src/game/autodata, and why (lane 3, 12-24)
+
+55 files, 13,682 bytes ("Data in its own unit" on Pages: 99.4 %). Each one
+belongs to the units that read it (users from the built objects' undefined
+symbols; the full table with object counts is
+`docs/notes/autodata_users.md`). Nothing here can
+be moved by hand today: moving a pool needs the unit to compile the same
+literals in the same order (`tools/own_pool.py --all`, run on all 21
+candidates 12-24 01:30Z: only MnPromptPair passed, and it gives a dtk
+link-order cycle; reasons below), and moving an object needs its unit's
+boundaries.
+
+**.sdata2 pools read by one unit** (own_pool's reason, 12-24):
+
+| autodata | Unit | Why it stays |
+|---|---|---|
+| sdata2_806D2380 | Terrain.c | the `const volatile float &` sentinel read needs an object, not a literal |
+| sdata2_806D26E0 | car.cpp | four entries are not floats (lbl_806D26E0, 2798, 27A0, 27D0); car.cpp order tables (lane 1) |
+| sdata2_806D4E48 | Tachometer.c | literal order: RenderDigits' constants come before UpdateDisplaySpeed's in the target, the reverse when compiled (tried 12-24) |
+| sdata2_806D51BC, sdata2_806D52E0 | DrawEffectKartFx | the unit already owns the start of its pool (0x806D51A0); own_pool does not extend an owned range, and the rest is in two files |
+| sdata2_806D5978 | ItemClassTable | no code reads it: the class table's initialisers point at these constants, so own_pool has no literal to write |
+| sdata2_806D7048, 7130, 7300 | clCGameDK, clCGameKP, clCGameMR | each unit already owns the first 8 bytes of its pool; own_pool does not extend an owned range |
+| sdata2_806D7320, 7380 | BiribiriLand, RivalRun | same: they already own the first 8 bytes |
+| sdata2_806D8B00 | clItemboxCheck | FindWithinRadiusXZ's text changes with literals |
+| sdata2_806D96D0 | KartMovement | `*(const volatile float *)&` read; half done, thread_tips "own_pool.py leftovers" |
+| sdata2_806D9E20 | clFlowGpPlease | literal order |
+| sdata2_806DA428 | clEnemyRunInterface | a header alias shared with another unit, and a dynamic initializer reads lbl_806DA548 |
+| sdata2_806DA570 | NamCamFlow | `(int)lbl` folds and the stack frame changes (section above) |
+| sdata2_806DA7E0 | clMnCardT01 | weak ChoicePanel copies (fable thread), then literal order |
+| sdata2_806DACA8 | clFlowEntryBT | same as clMnCardT01 |
+| sdata2_806DAEC0 | clCpop | same: it already owns the range after it (0x806DAED8) |
+| sdata2_806DB018 | clCSSceneAccoladeTA | two runs: 6 entries in the middle (0x806DB038..0x806DB064) are read by no code (weak ChoicePanel copies' constants, fable thread) |
+| sdata2_806DB500 | clDNStartDino | Hinoko::Spawn changes registers (section above) |
+| sdata2_806DBE08 | CardCreditFlow | compiled pool longer than the run (weak ChoicePanel constants) |
+| sdata2_806DBF80 | CardPrintFlow | named g_nameKeys*Ptr objects in the run |
+
+**.sdata2 pools read by several units**: sdata2_806D8798 (ChoicePanel's
+constants: resultscene_nm1, BattleContinueScene, CardCreditFlow, AccoladeTA,
+NextRaceBT, clFlowCard; waits for ChoicePanelInline.h literals, fable
+thread), sdata2_806D9960 (clFlowCard + clFlowEntry; clFlowCard's keyboard
+pointers are not floats, clFlowEntry's order fails), sdata2_806DA080
+(PlayerData + PlayerDataCard, lane 2's card section), sdata2_806DA260
+(DisplayContext + clButtonLamp: lamp status bits are ints, DisplayContext's
+pool compiles longer), sdata2_806DA848 (prompt positions shared by NamCamFlow,
+MnPromptPair, ResultFx, CardPrintFlow and the clMn fade lengths; moving
+MnPromptPair's part gives a dtk link-order cycle, tried again 12-24),
+sdata2_806DBFE0 (BattleContinueScene + ContinueScene; ContinueScene's .data
+changes with literals), sdata2_806D5850 (ItemModelTables + the debug menu
+table).
+
+**.data/.rodata/.sdata objects**:
+- Remnants with no reader, kept for their bytes: data_803F776C,
+  data_80491200, data_8049B550 and rodata_8039C600 (dropped weak tables and
+  string pool of clFlowBtPlease.cpp, rtti_classes.md), rodata_803F1048 (the
+  counter class names KartAlertPanel.cpp no longer emits), and the unread entries of rodata_803EFEA0 (17)
+  and rodata_803F0824 (1).
+- Read by units named after one function, whose original TU is not known
+  yet: data_803FE8D8 (CardPrinterChecker_*), sdata_806CF0D0 (Sci2Card_*,
+  CardSave_*, CardRegister_*), sdata_806CF198 (TaMode_FrameUpdate),
+  sdata_806CF3C0 (Item_* ticks), sdata_806CFEF0 (clEnemyParam, PathRule,
+  AI_GetHitCooldown), rodata_8032D9C8 (ItemObject_* and Item). They move
+  when those units are merged into their file.
+- Debug menu: data_8041C7E0, rodata_8032CB38, rodata_8032D098 (DbgMenu;
+  the tables reference each other, docs/wip/DbgMenu_PreloadResourceTree_r1a.cpp).
+- Continue screen: data_804EEF78, rodata_803EFEA0, rodata_803F0824,
+  rodata_803F08B4, sdata_806D0970 (ContinueScene, ContinueSceneTick,
+  SceneRoleRender; the objects reference each other across .data/.sdata, and
+  ContinueScene's own pool fails above).
+- Others with one reader but outside its unit's range: rodata_802E9828
+  (Terrain), rodata_803BFEF8 (clCardErrCheck, needs the RTTI string, above),
+  rodata_803BFF40 (clMnCardT0/T00/T01), rodata_803F1C9C (MWRTTI bad_cast
+  strings, runtime library), sdata_806CF2F8 (DrawEffect*Fx, DbgMenu),
+  sdata_806D09C8 (KartChoiceFinish, PlayerData).
 
 ## Not remaining work
 

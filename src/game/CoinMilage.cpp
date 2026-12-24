@@ -12,7 +12,8 @@
 #include "game/types/text_word.h"
 #include "game/clGame.h"
 #include "game/CoinMilestone.h"
-#include "game/FadeLogo.h"
+#include "game/FlowScene.h"
+#include "game/types/clYTaskInterface.h"
 #include "game/types/CoinTimeTable.h"
 
 /* The reward tables and the time trial records (the constant pool of

@@ -1563,8 +1563,8 @@ void NamCam_Init(void);
 void NamCam_End(void);
 int NamCam_GetImageHandle(void *out, int arg);
 void NamCam_LoadImage(void *handle, void *buf, void *out);
-void *StrPcb_GetInstance(void);
-unsigned char StrPcb_IsInErrorState(void *pcb);
+struct StrPcb *StrPcb_GetInstance(void);
+unsigned char StrPcb_IsInErrorState(struct StrPcb *pcb);
 void SpriteHandle_DrawAllLayersThunk1(void);
 }
 class CameraImage {
@@ -1642,8 +1642,8 @@ C_REGION_END
 #pragma cplusplus on
 extern "C"{
 
-void StrPcb_SetStatusBits(void *pcb, int bits, int on);
-void StrPcb_ClearStatusBits(void *pcb, int bits);
+void StrPcb_SetStatusBits(struct StrPcb *pcb, int bits, int on);
+void StrPcb_ClearStatusBits(struct StrPcb *pcb, int bits);
 }
 
 
@@ -1677,10 +1677,10 @@ static inline void SwitchTest_DrawItems(TestPage *self, MenuItem *it, int sel)
 /* ==== game/HandleInitialize_Page.cpp (0x80071ae0) ==== */
 extern "C"{
 
-void StrPcb_BeginTimedNeutral(void *pcb);
-int StrPcb_TimerTick(void *pcb);
-int StrPcb_GetReceivedPosData(void *pcb);
-void StrPcb_SetPositionTarget(void *pcb, short pos);
+void StrPcb_BeginTimedNeutral(struct StrPcb *pcb);
+int StrPcb_TimerTick(struct StrPcb *pcb);
+int StrPcb_GetReceivedPosData(struct StrPcb *pcb);
+void StrPcb_SetPositionTarget(struct StrPcb *pcb, short pos);
 void JvsInput_SetSteeringCalibration(int raw);
 void JvsInput_SetAccelCalibration(int raw);
 void JvsInput_SetBrakeCalibration(int raw);
@@ -1760,7 +1760,7 @@ static inline void DrawStandardItems(TestPage *self, MenuItem *items)
 extern "C"{
 extern void DisplayContext_Flush(void *ctx);
 extern void ReleaseResource(int resId);
-extern void DisplayContext_Dtor(void *ctx, int flag);
+extern void DisplayContext_Dtor(struct DisplayContext *ctx, int flag);
 extern void PcbComm_Shutdown(void);
 extern void FreeMediaBuffers(void);
 extern void InitGlobalTimer(void);
@@ -1769,7 +1769,7 @@ extern void Frame_SetClearColor(int, int, int, int);
 extern int isJapanese(void);
 extern unsigned int AmJvs_GetBaseStatus(void);
 extern void PreloadResource(int resId);
-extern void StrPcb_ResetCommands_NeutralDefault(void *self);
+extern void StrPcb_ResetCommands_NeutralDefault(struct StrPcb *self);
 
 extern BackupData g_backupData;
 extern unsigned char g_testModeActive;
@@ -1845,7 +1845,7 @@ clTestMode::clTestMode(int pageId_)
 }
 clTestMode::~clTestMode()
 {
-    void *ctx;
+    DisplayContext *ctx;
     Sprite_Destroy(g_testModeSprite, 1);
     g_testModeSprite = 0;
     SpriteSystem_End(0);

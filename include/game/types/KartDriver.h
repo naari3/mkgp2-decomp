@@ -4,7 +4,7 @@
 struct HomingMarker;
 struct ISESlot;
 struct ItemUseStats;
-struct EffectState;
+struct RearTargetPicker;
 struct HSD_JObj;
 struct clHitReaction;
 struct ItemEffectBus;
@@ -130,7 +130,7 @@ struct KartDriver {
     /* 0x320 */ float swayPhase;
     /* 0x324 */ float engineRestY;  /* the engine joint's Y translation after Init (joint 8) */
     /* 0x328 */ float bodyRestY;  /* the body joint's Y translation after Init (joint 9) */
-    /* 0x32C */ struct EffectState *effectState;
+    /* 0x32C */ struct RearTargetPicker *effectState;
     /* 0x330 */ unsigned char pad_330[0x8];
     /* 0x338 */ float velocity[3];
     /* 0x344 */ struct ItemUseStats *itemStats;
@@ -138,15 +138,15 @@ struct KartDriver {
     /* 0x34A */ unsigned short playerName[6];  /* from PlayerData or the peer's info; copied into the rank slot */
     /* 0x358 */ int rankIcon;  /* RankSlot icon: the display buffer index or the camera peer */
     /* 0x35C */ struct KartHelper *fAllDisp;  /* clFAllDisp (localPlayer == 1 only) */
-    /* 0x360 */ struct KartHelper *mslDisp;  /* clMslDisp (localPlayer == 1 only) */
+    /* 0x360 */ struct clMslDisp *mslDisp;  /* localPlayer == 1 only */
     /* 0x364 */ struct ItemSelect *itemSelect;  /* the kart's ItemSelect */
     /* 0x368 */ unsigned char freezeAnim;
     /* 0x36C */ float spinAngle;  /* AnimState_UpdateEquipped spins the held item */
     /* 0x370 */ int spinFrame;
     /* 0x374 */ int rubDispId;
-    /* 0x378 */ struct KartHelper *rubDisp;  /* clRubDisp, drawn while rubDispId != -1 */
+    /* 0x378 */ struct clRubDisp *rubDisp;  /* drawn while rubDispId != -1 */
     /* 0x37C */ float animStep;  /* set with dt by the jump gauge, reset to 1 on landing */
-    /* 0x380 */ struct KartHelper *rubStar;  /* clRubStar */
+    /* 0x380 */ struct clRubStar *rubStar;
 #ifdef __cplusplus
     /* KartDriver_New_Full; start is the start matrix. */
     KartDriver(int disp, int chara, void *start, int slot, int a22C, int mode);

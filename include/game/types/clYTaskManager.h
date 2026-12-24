@@ -6,17 +6,21 @@
  * abstract Update/Draw pair. Two instances exist:
  *
  *   clYTaskManager<clMnTaskInterface> (RTTI record 0x806D0040, table
- *     0x804E533C): base of clMnTaskManager. Its destructor (clYTaskManager_Dtor) and
- *     KillAll/Find/Add (MnTaskManager_KillAll/Find/Add, 0x801F4D3C..
- *     0x801F4E78) are generated in game/NamCamFlow.cpp, the first unit that
- *     uses them.
+ *     0x804E533C): base of clMnTaskManager, and the menus' task list
+ *     (FlowSceneList, types/FlowSceneList.h).
  *   clYTaskManager<clCTaskInterface>: base of clCTaskManager
- *     (types/clCTaskManager.h); Add and KillAll are generated in
- *     game/clTimeupDisp.cpp.
+ *     (types/clCTaskManager.h).
  *
- * Needs the MSL C++ headers (docs/notes/msl_cpp.md). The members are
- * defined at the end, for the unit that defines CLYTASKMANAGER_MEMBERS
- * (under -sym on they are this header's .text, after the destructor).
+ * Every unit that uses a manager generates the destructor, the table and
+ * the members it calls; the linker keeps the first copy of each and drops
+ * the others. The kept ones: for clMnTaskInterface the destructor and
+ * KillAll/Find/Add (0x801F4C7C..0x801F4E78) from game/NamCamFlow.cpp; for
+ * clCTaskInterface the destructor, KillAll and Add from
+ * game/clTimeupDisp.cpp, Find and Contains from game/HudManager.cpp (the
+ * first unit that calls those two).
+ *
+ * Needs the MSL C++ headers (docs/notes/msl_cpp.md). Under -sym on the
+ * members are this header's .text, after the destructor.
  */
 
 #include <list>
@@ -38,7 +42,6 @@ public:
     std::list<T *> tasks;
 };
 
-#ifdef CLYTASKMANAGER_MEMBERS
 template <class T> bool clYTaskManager<T>::Add(T *task, int delay) {
     if (task == 0) {
         return false;
@@ -84,6 +87,5 @@ template <class T> void clYTaskManager<T>::KillAll() {
         Draw();
     }
 }
-#endif
 
 #endif /* GAME_TYPES_CLYTASKMANAGER_H */

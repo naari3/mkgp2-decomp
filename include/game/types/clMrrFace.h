@@ -5,7 +5,7 @@
 
 #include "game/types/clFaceEffect.h"
 #include "game/types/PathEntry.h"
-struct RivalPath;
+struct PathManager;
 struct clMrrFace {
     virtual ~clMrrFace();
     KartDriver *render;
@@ -23,9 +23,9 @@ struct clMrrFace {
 struct RivalPosition { float x, y, z; };
 #include "game/types/RivalWaypoint.h"
 extern "C" {
-int Path_GetTotalCount(RivalPath *);
-RivalWaypoint *Path_GetWaypointPtr(RivalPath *, int);
-int Waypoint_FindNearest(RivalPath *, int, float, float, float, float);
+int Path_GetTotalCount(PathManager *);
+RivalWaypoint *Path_GetWaypointPtr(PathManager *, int);
+int Waypoint_FindNearest(PathManager *, int, float, float, float, float);
 struct clCarObject *GetPlayerCarObject(void);
 float *KartDriver_GetKartRootMtx(KartDriver *);
 extern int g_countdownPhase, g_gameMode, g_roundIndex, g_cupId;
@@ -38,7 +38,7 @@ void *GetEnemyParam();
 int *AI_GetItemList(void *, int, int, int, int);
 }
 extern "C" {
-PathEntry *PathManager_GetEntrySubStruct(RivalPath *, int);
+PathEntry *PathManager_GetEntrySubStruct(PathManager *, int);
 int GetDisplayBufferIndex();
 unsigned char FaceEffect_GetRes(int *, int *, int *, int, int, unsigned char);
 unsigned char FaceEffect_GetSlotRes(int *, int *, int *, int, int);

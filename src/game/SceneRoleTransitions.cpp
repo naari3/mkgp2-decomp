@@ -51,7 +51,7 @@ inline clRsContinueGP::clRsContinueGP() {
 
 /* Deferred generation: reverse target order. */
 clRsContinue::~clRsContinue() {
-    MnTaskManager_KillAll(list.get());
+    list->KillAll();
     ItemDisplay_GetOrCreate()->Hide();
     ReleaseResource(0x72F);
     ReleaseResource(0x734);

@@ -11,7 +11,6 @@
  * front of its base's name (.rodata); MsgPopup_GetCurrent reads through volatile
  * (see there).
  */
-#define FLOWSCENE_NO_TASKMANAGER /* clMnTaskManager below */
 #include "game/FlowScene.h"
 #include "game/TextRenderer_Draw.h"
 #include "game/types/clMnTaskInterface.h"
@@ -38,7 +37,7 @@ extern const int MsgPopup_GetBadge_rodata_803C1650[30];
 extern BackupData g_backupData;
 }
 
-#include "game/types/clMnTaskManagerY.h"
+#include "game/types/clMnTaskManager.h"
 #include "game/SpriteHandle.h"
 
 static inline bool CanUpdate(clMnTaskInterface *t) {
@@ -49,11 +48,11 @@ static inline bool CanUpdate(clMnTaskInterface *t) {
 }
 
 static inline clMnTaskInterface *TaskFind(clMnTaskManager *list, int id) {
-    return (clMnTaskInterface *)MnTaskManager_Find((FlowSceneList *)list, id);
+    return (clMnTaskInterface *)((FlowSceneList *)list)->Find(id);
 }
 
 static inline void TaskInsert(clMnTaskManager *list, clMnTaskInterface *task, int mode) {
-    MnTaskManager_Add((FlowSceneList *)list, (clMnTaskInterface *)task, mode);
+    ((FlowSceneList *)list)->Add((clMnTaskInterface *)task, mode);
 }
 
 /* Message popup window. */
@@ -551,7 +550,7 @@ static inline int CloseMsgPopupQueued() {
     if (g_popupTasks == 0) {
         return 0;
     }
-    clMnTaskInterface *f = MnTaskManager_Find((FlowSceneList *)g_popupTasks, 0);
+    clMnTaskInterface *f = ((FlowSceneList *)g_popupTasks)->Find(0);
     clMnTaskInterface *t = (clMnTaskInterface *)f;
     if (t) {
         clMnPopup *p = dynamic_cast<clMnPopup *>(t);
@@ -588,7 +587,7 @@ static inline int OpenMsgPopupQueued(int msg, MsgPopupState *st, bool &open) {
             int layer = g_popupLayer;
             TaskInsert(g_popupTasks, new clMnPopup(msg, layer, 0), 0);
         }
-        clMnTaskInterface *f = MnTaskManager_Find((FlowSceneList *)g_popupTasks, 0);
+        clMnTaskInterface *f = ((FlowSceneList *)g_popupTasks)->Find(0);
         clMnTaskInterface *t = (clMnTaskInterface *)f;
         if (t) {
             clMnPopup *p = dynamic_cast<clMnPopup *>(t);
@@ -760,7 +759,7 @@ extern "C" int MsgPopup_GetCurrent(void) {
 /* fakematch (permuter): keeping the pending queue pointer and the open flag
  * in the caller gives r6 for the base, r4 for pending and r5 for the flag.
  * natural: read the queue by name and keep the flag in the open helper.
- * The two queued helpers call MnTaskManager_Find directly (not through TaskFind):
+ * The two queued helpers call Find directly (not through TaskFind):
  * through the inline the result is copied (`mr. r0,r3` instead of
  * `cmplwi r3,0`) in this function. opt_propagation is honoured per
  * function under -inline deferred (peephole is not, see MsgPopup_GetCurrent). */

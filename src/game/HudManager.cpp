@@ -4,10 +4,9 @@
  * constructor and destructor, and the scene list lookups.
  *
  * The manager owns a clCTaskManager at +0x00 and 23 HUD part slots at +0x10.
- * The task list members this unit uses are generated here; Find and Contains
- * (FlowSceneList_Find / FlowSceneList_Contains) are kept from this unit.
+ * The task list members this unit uses are generated here; the linker keeps
+ * Find and Contains from this unit (the first one that calls them).
  */
-#define CLCTASKMANAGER_MEMBERS
 
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/GameIds.h"
@@ -291,7 +290,6 @@ void HudManager::HideAll() {
 /* HUD parts are created lazily; the course and mirror displays then get the
  * path. */
 
-extern "C" void clMrrDisp2_SetPath(void *, void *);
 
 void HudManager::RegisterOverlay(int kind, unsigned char flag)
 {
@@ -313,7 +311,7 @@ void HudManager::RegisterOverlay(int kind, unsigned char flag)
     case 11:
         break;
     case 12:
-        clMrrDisp2_SetPath(AsMrrDisp2(this->parts[kind]), display);
+        AsMrrDisp2(this->parts[kind])->SetPath(display);
         break;
     }
 }

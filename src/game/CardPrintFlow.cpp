@@ -82,7 +82,7 @@ void clRsCardT1::CheckErrors() {
 }
 
 clRsCardT1::~clRsCardT1() {
-    MnTaskManager_KillAll(list.get());
+    list->KillAll();
 }
 
 /* Dynamic initialization of the print message/configuration pointers.

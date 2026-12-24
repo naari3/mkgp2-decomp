@@ -797,8 +797,8 @@ clMnTimeSprTask::clMnTimeSprTask(int layer_, int id)
     for (i = 0; i < 15; i++) {
         l = list.get();
         lay = layer;
-        MnTaskManager_Add(l, (clMnTaskInterface *)new clMnTimeLightsSpr(i, lay), 0);
-        clMnTaskInterface *t = MnTaskManager_Find(list.get(), i);
+        l->Add((clMnTaskInterface *)new clMnTimeLightsSpr(i, lay), 0);
+        clMnTaskInterface *t = list->Find(i);
         if (t) {
             CastCountdownDot(t)->SetPos(x, y);
         }
@@ -806,7 +806,7 @@ clMnTimeSprTask::clMnTimeSprTask(int layer_, int id)
 }
 
 clMnTimeSprTask::~clMnTimeSprTask() {
-    MnTaskManager_KillAll(list.get());
+    list->KillAll();
 }
 
 extern "C" clMnTimeSprTask *clMnTimeSprTask_Create(int layer, int id) {
@@ -822,7 +822,7 @@ extern "C" void clMnTimeSprTask_SetPos(clMnTimeSprTask *self, float x, float y) 
     self->x = x;
     self->y = y;
     for (i = 0; i < 15; i++) {
-        clMnTaskInterface *t = MnTaskManager_Find(self->list.get(), i);
+        clMnTaskInterface *t = self->list->Find(i);
         if (t) {
             CastCountdownDot(t)->SetPos(self->x, self->y);
         }
@@ -846,7 +846,7 @@ void clMnTimeSprTask::Update() {
         SpriteHandle_DrawOnce(&ctrl, self->layer);
         frac = self->timer % 60;
         if (frac % 4 == 0) {
-            clMnTaskInterface *t = MnTaskManager_Find(self->list.get(), frac / 4);
+            clMnTaskInterface *t = self->list->Find(frac / 4);
             if (t) {
                 clMnTimeLightsSpr *dot = CastCountdownDot(t);
                 dot->active = 1;
@@ -858,11 +858,11 @@ void clMnTimeSprTask::Update() {
             FlowSceneList *list;
             int secs = self->timer / 60;
             int id = secs + 10000;
-            if (MnTaskManager_Find(self->list.get(), id) == 0) {
+            if (self->list->Find(id) == 0) {
                 list = self->list.get();
                 int layer = self->layer;
-                MnTaskManager_Add(list, (clMnTaskInterface *)new clMnTimeNumSpr(id, layer, secs), 0);
-                clMnTaskInterface *t = MnTaskManager_Find(self->list.get(), id);
+                list->Add((clMnTaskInterface *)new clMnTimeNumSpr(id, layer, secs), 0);
+                clMnTaskInterface *t = self->list->Find(id);
                 if (t) {
                     CastCountdownDigit(t)->SetPos(self->x, self->y);
                 }
@@ -870,7 +870,7 @@ void clMnTimeSprTask::Update() {
         }
     }
     if (self->finishState >= 2) {
-        MnTaskManager_KillAll(self->list.get());
+        self->list->KillAll();
     }
     self->list->Update();
 }

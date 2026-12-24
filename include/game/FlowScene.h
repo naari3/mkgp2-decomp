@@ -51,13 +51,8 @@ int CreditMgr_GetCoinCount(int slot, int mode);
 
 #include "game/types/FlowSceneList.h"
 
-/* clMnTaskManager (RTTI): the menus' task list. Seen here as a
- * FlowSceneList child; game/NamCamFlow_private.h has the
- * clYTaskManager<clMnTaskInterface> form and defines
- * FLOWSCENE_NO_TASKMANAGER. */
-#ifndef FLOWSCENE_NO_TASKMANAGER
+/* clMnTaskManager: the menus' task list. */
 #include "game/types/clMnTaskManager.h"
-#endif /* FLOWSCENE_NO_TASKMANAGER */
 
 /* The counters: clCounterInterface and its float / int children. A unit
  * that sees another declaration of them (game/NamCamCounters.h) defines

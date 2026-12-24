@@ -5,7 +5,7 @@
 #include "game/FlowScene.h"
 #include "game/types/clCDispInterface.h"
 struct KartDriver;
-struct RivalPath;
+struct PathManager;
 struct clMrrFace;
 struct RivalPosition;
 class clMrrDisp2 : public clCDispInterface {
@@ -14,7 +14,7 @@ public:
     int state;
     unsigned char active;
     std::auto_ptr<clFloatCounter> fade;
-    RivalPath *path;
+    PathManager *path;
     int order[8];
     KartDriver *karts[8];
     clMrrFace *markers[8];
@@ -33,6 +33,7 @@ public:
 public:
     float CalcCenter(int index, const RivalPosition *position);
     void UpdateFaces();
+    void SetPath(PathManager *path);
 #endif
 };
 
