@@ -6897,6 +6897,33 @@ comparison of the enum value is the second. A cast `(RoundDirection)(flag
 the optimizer "should" have simplified an int expression and the target did
 not, try an enum type for the value before reaching for a pragma.
 
+## An argument set up late, in the middle of straight code: a block ended there (12-24)
+
+AmSrv_ReadMemBlock and AmSrv_WriteMemBlock (amsrv.c) carried
+`opt_common_subs off`. In the target the `mr r3, r29` for the last call
+sits after the seven byte-swapped stores and before the reply header, and
+the pointer lives in r3 until then; our code had the `mr` right after the
+previous call and the pointer in r4. `tools/mwtrace.py ... --only
+SBLOCK,SSKIP,PCODE` showed why: with the pragma the straight-line code is
+TWO blocks (the second starts in the middle of the header, between two
+statements), and the scheduler can lift the argument copy only to the top
+of its own block. The code generator starts a new block when the one it is
+filling gets long; without common subexpressions the byte swap macro
+generated enough code for that, with them it did not.
+
+The fix was the macro, not a setting: amnet_priv.h writes BSWAP32 as
+mask-then-shift (`((v) & 0xFF00u) << 8`), amsrv_private.h had
+shift-then-mask (`((v) << 8) & 0xFF0000`). Same instructions for one use,
+but more nodes; with the amnet form both handlers match as plain code
+(seven assignments and REPLY), no pragma, and the rest of the unit is
+unchanged.
+
+Take away: when a pragma mark only moves an argument copy or a constant
+load to a later point of straight-line code, look at the blocks in the
+trace. An extra block means the original expression was bigger than ours;
+look for the same macro or helper written differently in a sister file.
+(acsocket_private.h and amsock.c still have the short form.)
+
 ## A constant that must stay a variable: an enum-typed local (12-24)
 
 Third of the enum notes. In the two expanded copies of the default course
