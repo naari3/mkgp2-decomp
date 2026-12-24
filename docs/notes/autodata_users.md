@@ -9,7 +9,6 @@ Data-only units (src/game/autodata) and the units that use their objects (from t
 | data_80491200 | 1 | 1 |  |
 | data_8049B550 | 1 | 1 |  |
 | rodata_802E9828 | 1 | 0 | Terrain 1 |
-| rodata_8032D9C8 | 12 | 0 | ItemObject_Tick 6, Item 4, ItemHitRegistry 1, ItemObject_Teresa 1 |
 | rodata_8039C600 | 1 | 1 |  |
 | rodata_803BFEF8 | 1 | 0 | clCardErrCheck 1 |
 | rodata_803BFF40 | 2 | 0 | clMnCardT00 2, clMnCardT01 2, clMnCardT0 1 |

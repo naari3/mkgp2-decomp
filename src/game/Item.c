@@ -12,6 +12,10 @@
 #include "game/types/RaceContextSlot.h"
 #include "game/types/KartDriver.h"
 #pragma cplusplus reset
+#include "game/types/ItemKindDef.h"
+/* The shared speed curve table opens the unit's .rodata (0x8032D9C8); the
+ * file is built with read-only strings (-rostr). */
+#include "game/speed_curves.h"
 C_REGION_BEGIN
 /* 29 TUs merged by tools/merge_tus.py, .text 0x800d8e20..0x800dca70.
  * Each section is the preprocessed original TU. Names keep a _pN suffix only
@@ -526,8 +530,23 @@ extern unsigned char ItemObject_RaycastWallStub(Vec *from, Vec *to,
 Vec *hit, Vec *normal);
 #include "game/clGame.h"
 extern RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *context, int index);
-extern Float3 g_homingProbeDistances[];
-extern Float3 g_homingTurnFactors[];
+/* The three wall probes of the homing steer: how far ahead, and to which
+ * side (in units of 45 degrees). ASSUMED helper: the two tables are local
+ * initialisers (each loaded by its own address, created ahead of
+ * Item_HomingScanAndSteer and in this order) that are copied inside the
+ * probe loop into locals declared in the other order; an inline function
+ * that hands both out is the smallest source that gives all three. */
+static inline void ItemHoming_GetProbeTables(Float3 *distances, Float3 *factors)
+{
+Float3 d = { { 15.0f, 15.0f, 50.0f } };
+Float3 f = { { 0.0f, 1.0f, -1.0f } };
+*distances = d;
+*factors = f;
+}
+/* Start values of GabyouItem_BuildOrUpdateAttachTransform (0x8032DDDC,
+ * 0x8032DDE8: ahead of the hit table in .rodata, so defined up here). */
+static const Vec s_gabyouAttachPos = { 0.0f, 0.0f, 0.0f };
+static const Vec s_gabyouAttachRot = { 0.0f, 0.0f, 0.0f };
 static inline float ItemHoming_GetTargetYaw(const Vec *origin, struct KartDriver *driver)
 {
 Vec targetPosition;
@@ -618,8 +637,7 @@ float *turnFactor;
 probeDistance = probeDistances.value;
 turnFactor = turnFactors.value;
 for (index = 0; index < 3; index++, probeDistance++, turnFactor++) {
-probeDistances = g_homingProbeDistances[0];
-turnFactors = g_homingTurnFactors[0];
+ItemHoming_GetProbeTables(&probeDistances, &turnFactors);
 GetSpawnPosition(&avoidProbe, (0.0f), (0.0f),
 *probeDistance);
 Vec2_RotateY(&avoidProbe, &avoidProbe, BuildOrientationFromYaw(
@@ -1025,7 +1043,35 @@ typedef struct HitMtx44 { float m[4][4]; } HitMtx44;
 extern void ItemHit_Dispatch(ItemObject *item, signed char mode,
 Vec *position, KartDriver *driver);
 #include "game/ItemEffectBus.h"
-extern const Vec g_hitPropagateZero;
+static const Vec s_hitPropagateOffset = { 0.0f, 5.0f, 0.0f };
+/* The item kinds that register hits (ItemHitRegistry.c looks a kind up
+ * here), 0x8032DE00. */
+const ItemKindDef g_itemHitKinds[24] = {
+    { 45, 1, 1, 2, 3, 1 },
+    { 50, 1, 1, 2, 3, -1 },
+    { 51, 1, 1, 2, 3, -1 },
+    { 52, 1, 1, 2, 3, -1 },
+    { 53, 1, 1, 2, 3, -1 },
+    { 54, 1, 1, 2, 3, -1 },
+    { 59, 1, 1, 3, -1, -1 },
+    { 101, 1, 1, -1, -1, -1 },
+    { 102, 1, 1, -1, -1, -1 },
+    { 103, 1, 1, -1, -1, -1 },
+    { 67, 1, 1, 2, 2, -1 },
+    { 68, 1, 1, 2, 2, -1 },
+    { 70, 3, 1, 1, 3, -1 },
+    { 74, 1, 1, 2, 4, -1 },
+    { 76, 1, 1, 2, 2, -1 },
+    { 86, 1, 1, 3, 2, -1 },
+    { 98, 3, 1, 1, -1, -1 },
+    { 105, 5, 1, 1, 2, -1 },
+    { 119, 1, 1, 2, 2, -1 },
+    { 138, 1, 1, 1, 2, -1 },
+    { 144, 1, 1, 1, 2, -1 },
+    { 150, 1, 1, 1, 2, -1 },
+    { 151, 1, 1, 1, 2, -1 },
+    { 43, 1, -1, -1, -1, -1 },
+};
 static inline unsigned char HitEffect_HasProtected(const ItemEffectBus *effects)
 {
 unsigned char result;
@@ -1114,7 +1160,7 @@ if (excluded != 0 && excluded == driver) {
 continue;
 }
 Mtx_TransposeToMtx44(matrix.m, KartDriver_GetKartRootMtx(driver));
-position = g_hitPropagateZero;
+position = s_hitPropagateOffset;
 origin = position;
 Mtx44_TransformVec3(&position, matrix.m, &origin);
 if (Vec3_DistanceSqrt(&item->position, &position) < radius) {
@@ -1413,12 +1459,11 @@ struct ItemEffectBus;
 struct KartHelper;
 struct clNormal3D;
 struct TireFX;
-extern unsigned char GabyouItem_BuildOrUpdateAttachTransform_rodata_8032D9C8[];
 struct SpriteSlot;
 extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float scale);
 extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
-extern void JointByName_GetMatrix4x4Transposed(float dst[4][4], struct SpriteSlot *slot, const unsigned char *name);
+extern void JointByName_GetMatrix4x4Transposed(float dst[4][4], struct SpriteSlot *slot, const char *name);
 static inline float Gabyou_HandHeight(KartDriver *kart)
 {
 switch ((unsigned int)kart->chara) {
@@ -1485,7 +1530,6 @@ return 0.0f;
 }
 void GabyouItem_BuildOrUpdateAttachTransform(float dst[4][4], ItemObject *item, KartDriver *kart)
 {
-unsigned char *base = GabyouItem_BuildOrUpdateAttachTransform_rodata_8032D9C8;
 float m[4][4];
 float root[4][4];
 float mtx[4][4];
@@ -1501,12 +1545,12 @@ float b;
 float t;
 float x;
 Vec posCopy, handPosCopy;
-pos = *(Vec *)(base + 0x414);
+pos = s_gabyouAttachPos;
 if (kart != 0) {
 Mtx44_GetTranslation_RowMajor(&pos, KartDriver_GetJointByIdx(kart, 0xC));
 pos.y += Gabyou_HandHeight(kart);
 }
-rot = *(Vec *)(base + 0x420);
+rot = s_gabyouAttachRot;
 if (kart != 0) {
 rot.y = Mtx44_GetYawOfPosZ_Padded(KartDriver_GetKartRootMtx(kart));
 }
@@ -1567,7 +1611,7 @@ SpriteSlot_SetScale(&item->sprite, 1.3000001f);
 item->sprite.animated = 1;
 SpriteSlot_TickAnim(&item->sprite);
 item->sprite.animated = 0;
-JointByName_GetMatrix4x4Transposed(dst, &item->sprite, base + 0x678);
+JointByName_GetMatrix4x4Transposed(dst, &item->sprite, "gabyou_motion_EX_center_joint");
 }
 
 /* ==== game/ItemObject_AllocGabyou.c (0x800dc418) ==== */

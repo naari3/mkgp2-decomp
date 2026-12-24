@@ -291,11 +291,8 @@ extern "C" {
 /* 8-aligned in the original: probably the first object of a TU */
 extern const char kMsgNoCardLoseCoinsJa1[36] = "作らない場合、今回レースで獲得した";
 extern const char kMsgNoCardLoseCoinsJa2[36] = "マリオコインはすべてなくなります。";
-extern const char kMsgNoCardLoseCoins1[] = "If you do not have a card,";
-extern const char kMsgNoCardLoseCoins2[] = "you will lose all MARIO COIN";
-extern const char kMsgNoCardLoseCoins3[] = "received in this race.";
 const char *g_noCardWarningText[2][3] = {
     kMsgNoCardLoseCoinsJa1, kMsgNoCardLoseCoinsJa2, " ",
-    kMsgNoCardLoseCoins1, kMsgNoCardLoseCoins2, kMsgNoCardLoseCoins3
+    "If you do not have a card,", "you will lose all MARIO COIN", "received in this race."
 };
 }

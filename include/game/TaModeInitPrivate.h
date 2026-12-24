@@ -169,7 +169,8 @@ extern int g_taRandSeed, g_characterId, g_taKartSlot, g_taGhostFrame, g_taGhostH
 extern unsigned char g_taGhostEnabled, g_taFirstFrameDone, g_taAutoAccel;
 extern class clCarObject *g_taGhostCar;
 extern PathManager *g_taPathManager;
-extern void *g_taGhostFileData, *g_taGhostCursor;
+extern void *g_taGhostFileData;
+extern struct TaGhostFrame *g_taGhostCursor;
 extern HSD_LObj *g_taShadowLight;
 extern unsigned long g_taGhostFrameCount;
 extern ItemSelectChildSprite *g_taSound;

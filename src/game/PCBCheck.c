@@ -164,7 +164,7 @@ extern unsigned char TCPConn_Poll(TCPConn*, unsigned char);
 extern void TCPConn_Close(TCPConn*);
 extern int TCPConn_Reset(TCPConn*);
 extern void TCPConn_Init(TCPConn*, int, int, unsigned int);
-extern int PCBCheck_StateSet(void*);
+extern int PCBCheck_StateSet(TCPListenState *);
 
 static inline void PCBCheck_ClearSlotData(PcbLinkSlot* slot, int index)
 {

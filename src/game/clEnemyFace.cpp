@@ -32,7 +32,7 @@ static inline void FaceDepthRange(clCamera *scene) {
     HSD_CObjGetFar(cobj);
 }
 
-clEnemyFace::clEnemyFace(void *path, int p) : state(1), param(p), holder(0) {
+clEnemyFace::clEnemyFace(PathManager *path, int p) : state(1), param(p), holder(0) {
     for (int i = 0; i < 4; i++) {
         karts[i] = 0;
         faces[i] = 0;
@@ -76,7 +76,7 @@ clEnemyFace::~clEnemyFace() {
     }
 }
 
-clEnemyFace *EnemyFace_Create(void *path, int param) {
+clEnemyFace *EnemyFace_Create(PathManager *path, int param) {
     return new clEnemyFace(path, param);
 }
 

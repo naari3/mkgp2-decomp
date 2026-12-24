@@ -53,7 +53,7 @@ static inline void AppendSwitchPair(SwitchList *list, HSD_JObj *shown,
     if (shown && hidden) list->Append(new SwitchNode(shown, hidden));
 }
 
-SwitchList::SwitchList(void *root) {
+SwitchList::SwitchList(clNormal3D *root) {
         head=0;
         if (!root) return;
         switch (g_cupId) {

@@ -20,7 +20,7 @@ typedef float Mtx[3][4];
 extern "C" {
 void clNormal3D_SetAnimLoop(clNormal3D *, float, int, float, float, float);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *);
-HSD_JObj *ResolveJointByName(void *, const char *);
+HSD_JObj *ResolveJointByName(struct clNormal3D *, const char *);
 void DebugPrintf(const char *fmt, ...);
 void PSMTXRotRad(Mtx m, char axis, float rad);
 void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
