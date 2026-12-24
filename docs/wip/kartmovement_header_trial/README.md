@@ -217,3 +217,46 @@ from being expanded (CInline.c, `CInline_InlineFunctionCheck`,
 
 None of these fits all thirteen calls of Length by itself; the first one
 with a larger body than the code shows is the only one not tested.
+
+## Top-down expansion fits PhysicsStep with the helpers (12-24, fable thread)
+
+`#pragma inline_bottom_up off` selects the compiler's older expansion
+(`CInline_Expand`, `CInline_InlineFunctionCheck`): no size estimate at all.
+Pass 0 expands every inline call written in the function; pass 1 expands the
+calls those bodies brought in if the callee has at most 10 statements, pass 2
+at most 7, pass 3 at most 3, and then it stops.
+
+With the two helpers back (ProjectOntoGround, ApplyLift as inline functions,
+the form that gives the target's float registers on main) and PhysicsStep
+inside `#pragma push` / `#pragma inline_bottom_up off` / `#pragma pop`:
+
+- library functions called directly: everything is expanded (2298
+  instructions, as noted above);
+- each library function behind one inline wrapper (so it is met in pass 1):
+  Normalize, PreRotateY and UpdateSpeedCap stay calls, as in the target;
+  Length, TransformPoint and Cross are expanded (1643);
+- Length behind two wrappers (pass 2, limit 7), TransformPoint and Cross
+  behind three (pass 3, limit 3): 1310 instructions against the target's
+  1310, the same calls, and 7 words differ, all of them the float register
+  a wrapper's result passes through (two places after a Length call).
+
+`wrappers.txt` here is the block that was put in front of PhysicsStep. So the
+measured statement counts are: Length 8 to 10, TransformPoint and Cross 4 to
+7, the other three above 10, and the target's picture (two big helpers in,
+small library functions out) is what this mode gives when the library is
+reached through the game's own inline layer, for example Vec3c methods that
+call the C functions, inside inline steps of PhysicsStep. No size knob is
+involved.
+
+Open:
+
+- The on-demand functions are expanded with the options in force right after
+  PhysicsStep (the front-end options are not saved per function, only the
+  back-end ones, `CMach_GetBackEndOptions`), so UpdateSpeedCap is expanded
+  top-down too and takes both lookups in (120 instructions against 97). In
+  the target the lookups are calls. In this mode a call written in the
+  function is left alone only if the callee's body is not known yet or its
+  form cannot be expanded there, so either UpdateSpeedCap is expanded under
+  other options than PhysicsStep or the lookups are written differently.
+- The real nesting: which calls sit at which depth. The wrappers only show
+  that a consistent assignment exists.
