@@ -82,7 +82,6 @@ inline RumbleState::~RumbleState() {
 inline void RumbleState::operator delete(void *p) { MemoryManager_TimedFree(p); }
 
 #pragma push
-#pragma exceptions on
 extern "C" void RumbleUpdate(void) {
     int ch;
     RumbleState *cursor;
@@ -106,7 +105,6 @@ extern "C" void RumbleUpdate(void) {
 #pragma pop
 
 #pragma push
-#pragma exceptions on
 extern "C" void DestroyRumbleController(void) {
     if (g_rumble) {
         delete g_rumble;
@@ -116,7 +114,6 @@ extern "C" void DestroyRumbleController(void) {
 #pragma pop
 
 #pragma push
-#pragma exceptions on
 extern "C" {
 /*
  * InitRumbleController @ 0x80169D60 (size 0x90).

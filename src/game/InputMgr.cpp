@@ -11,7 +11,6 @@ struct InputObject *InputMgr_GetPlayer(struct InputObject **mgr, unsigned int pl
 
 /* ---- InputObj_TickAndDispatch.cpp ---- */
 #pragma push
-#pragma exceptions on
 } /* extern "C" */
 #include "game/types/size_t.h"
 void *operator new(size_t);
@@ -26,7 +25,6 @@ void InputManager::TickAndDispatch() {
 
 /* ---- InputMgr.c ---- */
 #pragma push
-#pragma exceptions on
 /* Native C++ ownership for the input manager and its virtual input object. */
 extern "C" {
 InputManager *g_inputManager;
