@@ -61,12 +61,14 @@ struct DemoBase : DemoRoot {
     virtual void _keyB();
 };
 
-#include "game/types/clDrawManager.h"
-#include "game/clDrawManager.h"
+struct DrawMan {
+    virtual ~DrawMan();
+};
 
 #include "game/types/InputPlayer.h"
 
 extern "C" {
+extern DrawMan *g_drawManager;
 extern class clShadow *g_raceCamera;
 void __assert(char *file, int line, char *expr);
 struct InputManager;
@@ -83,6 +85,7 @@ double asin(double x);
 #include "sysdolphin/baselib/jobj.h"
 void HSD_StateInvalidate(int state);
 void SetResourceLoadingFlag(unsigned char on);
+DrawMan *DrawManager_GetOrCreate(void);
 void DMAChannelManager_Init(void);
 void SoundChannels_ClearAll(void);
 #include "game/ItemObjectManager.h"
@@ -99,6 +102,9 @@ void SceneDrawList_Reset(void);
 void TransparentDraw_RemoveByOwner(int handle);
 void TransparentDraw_SortAndDispatch(void);
 #include "game/BootDispatcher.h"
+void clDrawMan_Buckets_Reset(DrawMan *dm);
+void clDrawMan_EndFrame_NoOp(DrawMan *dm);
+void clDrawMan_Buckets_Dispatch(DrawMan *dm);
 void KartDriver_RenderTimed(KartDriver *driver, int a, int b);
 void RenderObj_ItemStateMachine_Timed(KartDriver *driver, int a, float b, float c);
 void TornadoEffect_Tick(TornadoEffect *t, int disp);
@@ -117,8 +123,8 @@ void ClRomTable_PurgeAll(void);
 void clRom_PurgeAll(void);
 }
 
-static inline clDrawManager *GetDrawMan() {
-    return g_drawManager == 0 ? (clDrawManager *)0 : g_drawManager;
+static inline DrawMan *GetDrawMan() {
+    return g_drawManager == 0 ? (DrawMan *)0 : g_drawManager;
 }
 
 static inline float DemoClamp(float v, float lo, float hi) {
