@@ -6872,7 +6872,7 @@ one element (or a count the constructor compares with `i < 1`), a compare
 of two freshly loaded equal constants, a null test that skips more than the
 statement it seems to guard. The order of the operands matters (`i == j`
 swaps the compare), and so does writing the test in place: through an inline
-taking `j != i` the compare becomes `cmpwi r0, 0`.
+taking `j != i` the function is one instruction longer.
 
 The other "pragma" marks that say "the target does not come out without it"
 are worth reading for the same thing before trying statement orders.
