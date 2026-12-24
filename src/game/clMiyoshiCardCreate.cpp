@@ -1,7 +1,7 @@
 extern "C" {
 #include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
-#include "game/DebugTextPrivate.h"
+#include "game/types/DisplayContext.h"
 
 /* .rodata 0x802EE028..0x802EE320 belongs to this file (pool_audit): Draw
  * addresses its menu strings from the section start (lbl_802EE028 + 0x220..).
@@ -41,10 +41,9 @@ struct MiyoshiCardCmd sMiyCardCmds[4] = {
 void *operator new(size_t);
 void operator delete(void *);
 struct MiyoshiState;
-struct MiyoshiDisplay;
 extern "C" {
 MiyoshiState *g_miyoshiState;
-extern MiyoshiDisplay *g_displayContext;
+extern DisplayContext *g_displayContext;
 void MemoryManager_TimedFree(void *);
 void *DisplayContext_Dtor(void *, short);
 }
@@ -84,13 +83,9 @@ extern "C" {
 void DrawText(void *, int, int, int, float, const char *, ...);
 void DisplayContext_Flush(void *);
 }
-struct MiyoshiDisplay {
-    DebugDisplayContext context;
-    MiyoshiDisplay();
-};
 static inline void Miyoshi_EnsureContext() {
     if (g_displayContext == 0) {
-        g_displayContext = new MiyoshiDisplay;
+        g_displayContext = new DisplayContext;
     }
 }
 struct MiyoshiInput {
@@ -207,7 +202,7 @@ int clMiyoshi::Update() {
 running:
     return -2;
 }
-static inline void Miyoshi_DrawMenu(MiyoshiDisplay *context) {
+static inline void Miyoshi_DrawMenu(DisplayContext *context) {
     MiyoshiState *state;
     int points;
     int y;

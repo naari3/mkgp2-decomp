@@ -931,7 +931,7 @@
     "@150": "@eti_80020F9C"
   },
   "src/game/clMiyoshiCardCreate.cpp": {
-    "__ct__14MiyoshiDisplayFv": "DisplayContext_Init",
+    "__ct__14DisplayContextFv": "DisplayContext_Init",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@223": "jumptable_803F9F00",
