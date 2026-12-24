@@ -80,12 +80,7 @@ void DebugOverlay_KartPhysicsForLocalPlayer(void) {
 }
 #pragma exceptions reset
 /* ---- was UseItem__11clCarObjectFif.c (0x8004A0A4): reads this unit's pool (0.1f) ---- */
-/* The car body's damage actions (CarBodyDamage.cpp, defined there). */
-struct C7ItemOwners {
-    char opaque[0x1c];
-    C7ItemOwners(clCarObject *kart);
-    ~C7ItemOwners();
-};
+#include "game/types/C7ItemOwners.h"
 /* The kart's second item lane (clCarObject +0x50). */
 struct ItemSecondaryLane {
     clCarObject *owner;          /* 0x0 */
@@ -1236,11 +1231,7 @@ struct SpeedInitOwner {
     SpeedInitOwner(clCarObject *kart);
     ~SpeedInitOwner();
 };
-struct EffectSteering {
-    char opaque[0x4c];
-    EffectSteering(clCarObject *, unsigned char);
-    ~EffectSteering();
-};
+#include "game/types/EffectSteering.h"
 #include "game/types/KartEffectFadeTransit.h"
 #include "game/types/clPlayCamera.h"
 #include "game/InputCmd.h"

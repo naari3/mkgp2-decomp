@@ -314,3 +314,29 @@ Normalize, Length, Cross if Normalize is kept back like PreRotateY.
 Still to do before this can replace the unit: that order, ~KartMovement and
 Init behind the instances, the symbol names, and whether the speed and curve
 functions want the same form instead of the 513 estimates.
+
+### Where this leaves the unit (12-24)
+
+The target's order behind PhysicsStep (UpdateSpeedCap and what it calls, then
+Length, PreRotateY, Normalize, and only then ~KartMovement and Init) is the
+deferred list filled while PhysicsStep's code is written
+(`CInline_ObjectAddrRef`: an `inline` function with a known body, pushed at
+its first call, popped last in first out). End-of-unit template instances
+cannot stand in front of ~KartMovement and Init, and their order would have
+to be declared across two files in exactly the order of the first calls, so
+the non-inline templates give the right PhysicsStep for the wrong reason.
+
+That list only takes `inline` functions whose bodies are known, so at the
+moment PhysicsStep was expanded the library bodies were known, small, and
+still left as calls while the two helpers went in. Bottom-up cannot do that
+(Cross, 107, is under any limit that lets ProjectOntoGround, 314, in).
+Top-down can, when the library calls sit one to three levels below
+PhysicsStep, but the functions generated right behind PhysicsStep are then
+expanded top-down as well (front-end options are not kept per function), and
+UpdateSpeedCap takes its lookups in; RotateByYaw and ApplyYaw also change
+when the whole unit is top-down (Multiply is no longer expanded two levels
+down). Every other function of the unit is the same in both modes.
+
+Not tried: the whole unit top-down with RotateByYaw and ApplyYaw calling
+Multiply directly, and a form of the two lookups that cannot be expanded
+where UpdateSpeedCap calls them.

@@ -21,24 +21,12 @@ typedef clInputInterface InputPlayer;
 /* Flow base (ctor InitializeFrameSelection, dtor __dt__13clFlowProcessFv). */
 #include "game/types/clFlowProcess.h"
 
-
 extern "C" {
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 int g_entryBTPeerAnimIds[5] = {
     6936, 6937, 6938, 6939, 7874
 };
-extern const float lbl_806DACA8;
-extern const float lbl_806DACAC;
-extern const float lbl_806DACB0;
-extern const float lbl_806DACB4;
-extern const float lbl_806DACB8;
-extern const float lbl_806DACBC;
-extern const float lbl_806DACC0;
-extern const float lbl_806DACC4;
-extern const float lbl_806DACC8;
-extern const float lbl_806DACCC;
-extern const float lbl_806DACD0;
 void *GetInputManager(void);
 InputPlayer *InputMgr_GetPlayer(void *mgr, int index);
 int PcbSync_CountPeersAtSyncTargetPair_0_or_1(void);
@@ -66,7 +54,7 @@ int clFlowEntryBT::Step() {
         }
     } else {
         OSTime now = OSGetTime();
-        if (OSTicksToMilliseconds(now - startTime) / lbl_806DACA8 >= lbl_806DACAC && PCBComm_ConfirmHostBattle()) {
+        if (OSTicksToMilliseconds(now - startTime) / 1000.0f >= 0.5f && PCBComm_ConfirmHostBattle()) {
             if (g_localPcbRole != 0) {
                 g_gameMode = GAMEMODE_VS;
                 SetTimerModeEnabled(1);
@@ -84,7 +72,7 @@ void clFlowEntryBT::Draw() {
     if (icon != 0) {
         SpriteAnim_Draw(icon);
     }
-    if (sync < lbl_806DACB0 && fade != 0) {
+    if (sync < 6.0f && fade != 0) {
         SpriteAnim_Draw(fade);
     }
     if (dialog != 0) {
@@ -111,12 +99,12 @@ int clFlowEntryBT::Update() {
     FlowTimer_Set(sync);
     {
         float s = sync;
-        if (s < lbl_806DACB0 && fade != 0) {
-            Sprite_SetAnimTime(fade, lbl_806DACB0 - s);
+        if (s < 6.0f && fade != 0) {
+            Sprite_SetAnimTime(fade, 6.0f - s);
         }
     }
     if (icon != 0) {
-        Sprite_AdvanceAnim(icon, lbl_806DACC0);
+        Sprite_AdvanceAnim(icon, 0.0165f);
     }
     if (state == -1) {
         Step();
@@ -137,7 +125,7 @@ int clFlowEntryBT::Update() {
                         dialog = 0;
                         active = 0;
                     }
-                } else if (sync < lbl_806DACC4) {
+                } else if (sync < 1.5f) {
                     if (dialog != 0) {
                         ChoicePanel_Choose(dialog, 1, 0);
                         ChoicePanel_Close(dialog);
@@ -170,7 +158,7 @@ int clFlowEntryBT::Update() {
                         }
                     }
                 }
-            } else if (sync > lbl_806DACC8 && in->GetPressed(0x400)) {
+            } else if (sync > 3.0f && in->GetPressed(0x400)) {
                 SetRumbleMode(1, 1, 1);
                 active = 1;
                 finished = 0;
@@ -186,7 +174,7 @@ int clFlowEntryBT::Update() {
             return st;
         }
     }
-    if (sync > lbl_806DACCC && in->GetPressed(0x2000)) {
+    if (sync > 0.0f && in->GetPressed(0x2000)) {
         SetRumbleMode(0, 1, 1);
         PCBComm_SetEntryPressed();
     }
@@ -209,7 +197,7 @@ clFlowEntryBT::~clFlowEntryBT() {
     delete dialog;
     Sprite_Destroy(icon, 1);
     Sprite_Destroy(fade, 1);
-    FlowTimer_Set(lbl_806DACD0);
+    FlowTimer_Set((-1.0f));
 }
 
 clFlowEntryBT::clFlowEntryBT() {
@@ -222,8 +210,8 @@ clFlowEntryBT::clFlowEntryBT() {
     dialog = 0;
     sync = PcbSyncTable_GetMyValue();
     peerCount = CountPeersInBattleWithRole(g_localPcbRole);
-    icon = new Sprite(0x1E5, 1, lbl_806DACCC, lbl_806DACCC);
-    fade = new Sprite(0x5B, 0, lbl_806DACB4, lbl_806DACB8, lbl_806DACBC, lbl_806DACBC, lbl_806DACCC, lbl_806DACBC);
+    icon = new Sprite(0x1E5, 1, 0.0f, 0.0f);
+    fade = new Sprite(0x5B, 0, 320.0f, 240.0f, 1.0f, 1.0f, 0.0f, 1.0f);
     state = -1;
     cleaning = 1;
     Sprite_SetAnimParam(icon, 0x1B18, g_entryBTPeerAnimIds[peerCount]);

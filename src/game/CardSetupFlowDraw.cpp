@@ -70,40 +70,9 @@ struct SetupReceipt;
 
 #include "game/types/clRsCardT1.h"
 
-struct PrintSprite { ~PrintSprite(); };
 template <class T> struct PrintOwn {
     T *p;
     ~PrintOwn() throw() { delete p; }
-};
-template <class T> struct PrintVecData {
-    int cap, count;
-    T *data;
-    ~PrintVecData() { if (data) operator delete(data); }
-};
-template <class T> struct PrintVecBase : PrintVecData<T> { ~PrintVecBase() {} };
-template <class T> struct PrintVec : PrintVecBase<T> {
-    ~PrintVec() {}
-    T *begin() { return this->data; }
-    T *end() { return this->data + this->count; }
-};
-struct PrintKeyData { int cap, count; void *data; ~PrintKeyData(); };
-struct PrintKeyMid : PrintKeyData { ~PrintKeyMid() {} };
-struct PrintKeyVec : PrintKeyMid { ~PrintKeyVec() {} };
-struct PrintKeyboard {
-    unsigned char english;
-    PrintKeyVec groups;
-    char tail[0x40 - 0x10];
-};
-struct SetupName {
-    PrintKeyboard keyboard;
-    PrintOwn<PrintSprite> cursor;
-    char *bufs[4][15];
-    int phase;
-    char pad138[0x10];
-    PrintVec<VObject *> objs;
-    SetupName(bool english);
-    ~SetupName();
-    unsigned char Done() { return phase == 5 ? true : false; }
 };
 #include "game/types/clTimerDisp.h"
 extern "C" {
@@ -116,24 +85,19 @@ static inline void SetInput(unsigned char enabled) {
     in->held = 0;
     in->edge = 0;
 }
-inline SetupName::~SetupName() {
-    for (VObject **it = objs.begin(); it != objs.end(); it++) delete *it;
-    for (int i = 0; i < 4; i++) {
-        for (int j = 0; j < 15; j++) operator delete(bufs[i][j]);
-    }
-    SetInput(0);
-    if (g_flowCardFader) {
-        delete g_flowCardFader;
-        g_flowCardFader = 0;
-    }
-    SetRumbleOutput(0, 0);
-    SetRumbleOutput(1, 0);
-}
+/* The name entry screen (game/types/NameEntry.h). Its sprite owner is
+ * PrintOwn<Sprite>: std::auto_ptr would give the inlined destructor one more
+ * exception-spec region than the target (as in clCSSceneAccoladeTA). */
+#include "game/types/clMenuNode.h"
+typedef nsMenuUtil::clMenuNode FadeObj;
+typedef PrintOwn<Sprite> OwnedSprite;
+extern "C" const float lbl_806D9A74;
+#include "game/types/NameEntry.h"
 struct clRsCard : clSceneInterface {
     std::auto_ptr<FlowSceneList> list;
     std::auto_ptr<clIntCounter> fader;
     int state, selection;
-    SetupName *name;
+    NameEntry *name;
     std::auto_ptr<FlowPanel> kart;
     SetupReceipt *receipt;
     clRsCard();
@@ -159,8 +123,6 @@ void PlayStats_AccumulatePlayTime(int);
 
 
 
-void NameEntry_Draw(SetupName *);
-void NameEntry_Update(SetupName *);
 
 void HSD_StateInvalidate(int);
 void CardSession_AbortForService();
@@ -199,7 +161,7 @@ inline clRsCardT1::clRsCardT1() : clMnTaskInterface(3), list(new clMnTaskManager
 
 void clRsCard::Draw() {
     if (!this->done) {
-        if (this->state == 4) NameEntry_Draw(this->name);
+        if (this->state == 4) this->name->Draw();
         this->list->Draw();
         this->kart->Draw();
         HSD_StateInvalidate(-1);
@@ -316,8 +278,8 @@ void clRsCard::Result() {
 }
 
 void clRsCard::Name() {
-    NameEntry_Update(this->name);
-    if (this->name->Done() == 1) {
+    this->name->Update();
+    if (this->name->IsDone() == 1) {
         FlowSceneList *list = this->list.get();
         list->Add((clMnTaskInterface *)new clRsCardT1, 0);
         this->state = 6;
@@ -395,6 +357,10 @@ void clRsCard::Initial() {
 }
 
 
+static inline int IsAsciiKeyboard() {
+    return isJapanese() == 0 ? 1 : 0;
+}
+
 void clRsCard::Destroy() { delete this; }
 extern "C" clRsCard *clRsCard_Create() { return new clRsCard; }
 clRsCard::~clRsCard() {
@@ -406,7 +372,7 @@ clRsCard::clRsCard() : list(new clMnTaskManager), fader(new clIntCounter),
     state(0), selection(0), name(0), kart(new FlowPanel), receipt(0) {
     if (GetInput()) SetInput(1);
     fader->Set(0, g_cardFadeFrames, (short)g_cardFadeFrames);
-    name = new SetupName(!isJapanese());
+    name = new NameEntry(IsAsciiKeyboard());
     kart->showBg = 1;
     kart->autoClose = 0;
 }

@@ -9,7 +9,6 @@
 extern "C" {
 #endif
 
-void DoublyLinkedList_Init(void *list);
 void SoundDriver_GetOrCreate(int arg);
 void clItemBoxManager_Draw(void *mgr);
 void clItemBoxManager_Update(void *mgr);

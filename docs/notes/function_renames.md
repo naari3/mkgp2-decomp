@@ -2027,3 +2027,24 @@ clCpopFail's list is a `clCTaskManager` too, so `include/game/FadeLogo.h`
 - 2026-12-24 lane 2: `__ct__11EffectStateFP10KartDriver` -> `__ct__16RearTargetPickerFP10KartDriver` (symbols.txt too). KartDriver::effectState is the rear target picker of ItemEffectState.cpp; its struct moved to include/game/types/RearTargetPicker.h, the constructor is a real member, and KartItem.cpp news a RearTargetPicker instead of the opaque EffectState view. KartDriver::rubDisp/rubStar/mslDisp are typed clRubDisp/clRubStar/clMslDisp (were KartHelper; mslDisp's `active` is clMslDisp::flag).
 - 2026-12-24 lane 1: `clMrrDisp2_SetPath` -> `SetPath__10clMrrDisp2FP11PathManager` (symbols.txt too): a member of clMrrDisp2 taking the PathManager (HudManager calls `AsMrrDisp2(part)->SetPath(path)`). The RivalPath stand-in in types/clMrrDisp2.h and types/clMrrFace.h is PathManager (clMrrDisp2::path; Path_GetTotalCount, Path_GetWaypointPtr, Waypoint_FindNearest, PathManager_GetEntrySubStruct take PathManager *).
 - 2026-12-24 lane 1: `CollisionObject_SetBox` -> `SetBox__15CollisionObjectFPC3VecPC3Vecfff`, `CollisionObject_SetPosAndBounds` -> `SetPosAndBounds__15CollisionObjectFPC3VecPC3Vecfff` (symbols.txt too): members of CollisionObject (types/CollisionObject.h) taking `const Vec *`. clEnemyThink.cpp's local KCVec is Vec; clEnemyRunInterface's two box vectors are Vec (were PhysicsPlainVec).
+- 2026-12-24 lane 1: the ChoicePanel pool labels are gone (literals now): lbl_806D8798..lbl_806D887C (resultscene_nm1.cpp owns .sdata2 0x806D8798..0x806D8880), lbl_806DA7E0.. (clMnCardT01), lbl_806DBE08.. (CardCreditFlow), and the pools of clFlowEntry, clFlowEntryBT, BattleContinueScene. New inline members: `ResCtrl::Draw(int layer)` (game/ChoicePanelInline.h) and `SpriteHolder::get()`. No function symbol changed.
+
+## clMnPopup message tables named by their text (12-24, lane 3)
+
+Every table's strings say what it holds; the language is in the name
+(MsgPopup_GetText and YesNo_GetText pick the Jp table when isJapanese() is 0).
+msgTable_803C03EC/0430/0D48/0DD4 -> g_charNameTextJp, g_charShortNameTextJp,
+g_charNameTextEn, g_charShortNameTextEn; 04CC/04F8/0E78/0EAC ->
+g_faceRaceEntryMsgJp, g_noFaceRaceEntryMsgJp, g_faceRaceEntryMsgEn,
+g_noFaceRaceEntryMsgEn; 0604/0FA8 -> g_playModeDescJp/En; 0728/1078 ->
+g_cardSaveHintsJp/En (the Jp one ends with the three kart stat labels);
+10B8 -> g_kartStatLabelsEn; 07CC/1140 -> g_difficultyNameTextJp/En; 0814/11BC
+-> g_challengeRoundHintJp/En; 0954/1280/1590 -> g_courseConditionTextJp/En,
+g_courseConditionShortTextEn; 0B20/13B8 -> g_itemPackHintJp/En; 0BBC/1444 ->
+g_cupNameTextJp/En; 0CBC/1510 -> g_courseNameTextJp/En; 1A30/1EF4 ->
+g_popupTextJp/En; 21BC/2390 -> g_yesNoTextJp/En; 22D0/2444 ->
+g_yesNoAltTextJp/En; 24B4 -> g_popupFallbackText.
+MsgPopup_GetBadge_rodata_803C1650 -> g_popupBadgeRes,
+YesNo_GetButtonRes_rodata_803C20D4 -> g_yesNoButtonRes,
+YesNo_GetButtonResAlt_rodata_803C210C -> g_yesNoButtonResAlt (resource ids
+returned by those functions).

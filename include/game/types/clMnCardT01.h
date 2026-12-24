@@ -20,17 +20,6 @@ extern InputState *g_pInputState;
 extern clTimerDisp *g_flowCardFader;
 extern const int g_cardMenuTimeouts[];
 extern const char *g_noCardWarningText[][3];
-extern const float lbl_806DA800;
-extern const float lbl_806DA820;
-extern const float lbl_806DA824;
-extern const float lbl_806DA828;
-extern const float lbl_806DA82C;
-extern const float lbl_806DA814;
-extern const float lbl_806DA818;
-extern const float lbl_806DA7EC;
-extern const float lbl_806DA7E8;
-extern const float lbl_806DA810;
-extern const float lbl_806DA7E4;
 int isJapanese(void);
 void clTimerDisp_SetTime(clTimerDisp *wnd, float t);
 void CreditHud_SetActiveSlot(int mode);
@@ -48,7 +37,6 @@ void SpritePairOwner_Tick(SpritePairOwner *p);
 static inline clTimerDisp *ItemMsg_Get() {
     return g_flowCardFader ? g_flowCardFader : (g_flowCardFader = new clTimerDisp);
 }
-
 
 struct clMnCardT01 : clMnCardT0Interface {
     int kind;

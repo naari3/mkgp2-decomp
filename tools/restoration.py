@@ -297,7 +297,10 @@ def unnamed_in_source(P, syms, root):
     secs = P.DATA_SECS + ('.bss', '.sbss', '.sbss2')
     unnamed = [(n, sec) for n, sec, a, z, k in syms if k == 'object' and sec in secs
                and not n.startswith(('gap_', 'pad_')) and P.UNNAMED.search(n)]
-    left = [n for n, sec in unnamed if n in words]
+    # Switch jump tables and the .sbss2 copies of aggregate initialisers are
+    # compiler-made even where a source still spells them (12-24).
+    made_anyway = lambda n, sec: n.startswith('jumptable_') or sec == '.sbss2'
+    left = [n for n, sec in unnamed if n in words and not made_anyway(n, sec)]
     # The rest are what the compiler made without a name in the original too
     # (counted apart since 2026-12-24): string literals, floating-point pool
     # constants, and other literal or pool entries. extab / extabindex are not
@@ -312,7 +315,7 @@ def unnamed_in_source(P, syms, root):
         pass
     made = collections.Counter()
     for n, sec in unnamed:
-        if n in words:
+        if n in words and not made_anyway(n, sec):
             continue
         t = tags.get(n)
         if t == 'string':

@@ -3,6 +3,7 @@
 
 struct SpriteHolder {
     void *s;
+    struct Sprite *get() const { return (struct Sprite *)s; } /* auto_ptr's get */
     SpriteHolder(void *p) : s(p) {}
     ~SpriteHolder() throw();
 };
