@@ -10,7 +10,7 @@ struct LObjList;
 struct TextManager;
 struct KartDriver;
 
-struct FKVec { float x, y, z; };
+#include "game/types/Vec.h"
 
 /* The kart select flow scene (game/clFlowKart_Init.c). */
 class clFlowKart : public clFlowProcess {
@@ -26,7 +26,7 @@ public:
     LObjList* model;
     KartDriver* drivers[2];
     float matrix[12];
-    FKVec position;
+    Vec position;
     Sprite* sprites[6];
     TextManager* texture;
     ResCtrl resource;

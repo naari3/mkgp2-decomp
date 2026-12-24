@@ -42,7 +42,7 @@ void ObjectChain_Unused(float *out) {
 void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, void *obj, float hi, float lo) {
     {
         ChainMtx *mtx;
-        ChainVec pos;
+        Vec pos;
         if (!node) __assert("jobj.h", 0x47c, "jobj");
         if (node && HSD_JObjMtxIsDirty(node)) HSD_JObjSetupMatrixSub(node);
         mtx = (ChainMtx *)((char *)node + 0x44);
@@ -64,7 +64,7 @@ void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, voi
         if (node) {
             {
                 ChainMtx *mtx;
-                ChainVec pos;
+                Vec pos;
                 if (!node) __assert("jobj.h", 0x47c, "jobj");
                 if (node && JObj_NeedsEval(node)) HSD_JObjSetupMatrixSub(node);
                 mtx = (ChainMtx *)((char *)node + 0x44);
@@ -86,7 +86,7 @@ void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, voi
                 if (node) {
                     {
                         ChainMtx *mtx;
-                        ChainVec pos;
+                        Vec pos;
                         if (!node) __assert("jobj.h", 0x47c, "jobj");
                         JObj_EvalIfDirty(node);
                         mtx = (ChainMtx *)((char *)node + 0x44);
@@ -108,7 +108,7 @@ void ObjectChain_RenderInZRange(ChainCamera *cam, void *arg, HSD_JObj *node, voi
                         if (node) {
                             {
                                 ChainMtx *mtx;
-                                ChainVec pos;
+                                Vec pos;
                                 mtx = (ChainMtx *)JObj_EvalIfDirtyAndGetMtxPtr(node);
                                 if (hi >= 0.0f) {
                                     pos.x = (*mtx)[0][3] - cam->eye.x;

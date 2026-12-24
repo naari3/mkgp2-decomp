@@ -574,7 +574,7 @@ extern const float kStaffRollColors[][4];
 void EndingText_Draw(void *unused, float x, float y, int color, const char *text) ;
 }
 
-struct ResultVec { float x, y, z; };
+#include "game/types/Vec.h"
 extern "C" {
 extern void KartMovement_ResetOnGoal(struct KartDriver *drv);
 extern void PSMTXScale(float m[3][4], float x, float y, float z);
@@ -642,7 +642,7 @@ static inline void KartSlot_Init2(ResultKartSlot **karts, int i) {
 struct ResultKartSet {
     ResultKartSet() {
         int i;
-        ResultVec v;
+        Vec v;
         cam = new clCamera("cone.dat");
         model = new LObjList("cone.dat", 0);
         on = 0;
@@ -725,7 +725,7 @@ static inline void Fade_Draw(ResultFade *f) {
     SpriteHandle_DrawOnce(&f->a, 0);
 }
 
-static inline void Flake_SetPos(clCSModel *f, const ResultVec &v) {
+static inline void Flake_SetPos(clCSModel *f, const Vec &v) {
     f->SetPos(v.x, v.y, v.z);
 }
 
@@ -737,10 +737,10 @@ inline ResultFlakes::ResultFlakes() {
     a = new clCSModel((void *)"it_l_00_star.dat", 1);
     b = new clCSModel((void *)"k_kira13.dat", 1);
     a->SetScreenScale(0.0f, 1.0f);
-    { const ResultVec *v = (const ResultVec *)kResultModelPosA; a->SetPos(kResultModelPosA[0], v->y, v->z); }
+    { const Vec *v = (const Vec *)kResultModelPosA; a->SetPos(kResultModelPosA[0], v->y, v->z); }
     a->SetScale(0.05f, 0.05f, 0.05f);
     b->SetScreenScale(0.0f, 1.0f);
-    { const ResultVec *v = (const ResultVec *)kResultModelPosB; b->SetPos(kResultModelPosB[0], v->y, v->z); }
+    { const Vec *v = (const Vec *)kResultModelPosB; b->SetPos(kResultModelPosB[0], v->y, v->z); }
     b->SetScale(0.035f, 0.035f, 0.035f);
     for (i = 0; i < 3; i++) ResultStar_Reset(&e[i]);
 }
