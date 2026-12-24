@@ -7029,6 +7029,16 @@ Followed the same day:
   ItemObject_Tick_Kind2c_Horn.c (2), Item_KartPart.c, Item_Kumo.c (4),
   Item_WaraiBukuro.c (2), StarItem.c. Units with a PC port patch were
   skipped by the sweep (Item.c, DrawEffectKartFx.c and others).
+- One-member wrapper structs around a local initialised array
+  (`typedef struct { Vec v[4]; } DirTable; DirTable dirs = {{...}};`,
+  uses `dirs.v[i]`) are plain arrays (`Vec dirs[4] = {...};`): same object
+  in DrawEffectItemFx.c (DirTable), DrawEffectSmokeFx.c (RingPair),
+  Item_KartPart.c (BurstIdx), Item_NazoNoTamago.c (ItemPickTable),
+  Item_Unibo.c (F3). Also same but held back because the PC port's patch
+  stops applying: DrawEffectKartFx.c (BoostOffsets, RingAngles),
+  GabyouItemHeld.cpp (HeldRadii). Tool: /tmp/w/try/unwrap.py. It leaves a
+  wrapper alone when the variable is used whole (passed, assigned,
+  `sizeof`) or the struct is used outside local declarations (30 such).
 - clDNBress.cpp `*(Vec3f*)freeSlot->c = *(const Vec3f*)g_dnBressStartColor;`
   is a copy into an existing object, not looked at.
 tools/data_key_check.py prints `UNRES src/game/Item_Kamen.c @68
