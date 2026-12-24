@@ -6973,6 +6973,73 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## The order of class tables at the end of a unit (clEzMenu, 12-24 15:50Z, fable thread)
+
+clEzMenu.cpp lost its stand-ins (types/clIntCounter801F.h with a keyed
+`~clIntCounter` and a `Holder801F2724` class renamed to std::auto_ptr's
+destructor). It now has the counters' destructors inline like every other
+unit, and a constructor the linker dropped, defined after `~clEzMenu`.
+The data order (tools/data_order.json) is still moved; this is what was
+measured about it (GC/2.6, no `-inline deferred`, `-sym on -RTTI on`).
+
+How the compiler orders things, each checked by a scratch compile:
+
+- Tables are written at the end of the unit from a stack: the class whose
+  table was referred to last (in generated code) comes first. A probe
+  function at the top of the file that constructs a clIntCounter moved the
+  counters' tables behind clEzMenu's. The order of the class definitions,
+  which virtual is the key function, and whether an inline destructor is
+  defined inside or after the class make no difference. An inline
+  constructor nobody calls refers to nothing.
+- Popping a class writes its name, then for each base that has no record
+  yet the base's name and record, then its own record, base list and
+  table. So `.rodata` shows the pop order with the derived name first, and
+  a base name in front of its derived class means the base was popped
+  earlier (docs/notes/rtti_classes.md, "RTTI name order").
+- An inline function that is called or named by an exception table is
+  generated right after the function that first asks for it, and under
+  `-sym on` its .text section is created then; an inline destructor that
+  is only ever expanded comes at the end. The extab entries follow the
+  same order. This is what places the constructor: the target has
+  ~clIntCounter, then std::auto_ptr<clIntCounter>'s destructor, behind
+  ~clEzMenu in .text and in extab. ~clEzMenu expands auto_ptr's
+  destructor inline (it asks only for ~clIntCounter), nothing else in the
+  unit refers to the out-of-line one, and a constructor of the class does
+  (it must destroy `fade` if construction fails). Defined before
+  ~clEzMenu the constructor pulls both destructors in front of the menu
+  methods' extab entries (measured with an empty body, `fade(new
+  clIntCounter)` and `fade.reset(new clIntCounter)`); defined after it,
+  .text, extab and the section order are the target's.
+- The unit's `...data.0` anchor is renamed to `clEzMenu_data_804E4C28` in
+  the json, so `readelf -s | grep '\.\.\.data'` on the built object
+  does not show it. The anchor rule of 14:31Z stands; the paragraph in
+  the next section that doubts it was written before I saw the rename.
+
+What does not fit yet. The target's class data is
+
+| Section | Order |
+|---|---|
+| .data | clEzMenu's base list and table, clIntCounter's base list and table, 0x30 zero bytes |
+| .sdata | records of clSceneInterface, clEzMenu, clCounterInterface, clIntCounter |
+| .rodata | names clEzMenu, clSceneInterface, clCounterInterface, clIntCounter |
+
+- With the constructor last, the stack gives clCounterInterface,
+  clIntCounter, clSceneInterface, clEzMenu (the reverse groups).
+- With a constructor as the unit's first function the stack gives all
+  three sections right except one thing: clCounterInterface's dropped
+  table stands between clEzMenu's table and clIntCounter's base list
+  (popped before clIntCounter, which is what puts its name first), and
+  mwld zero-fills it in place, 0xC bytes too early. And the destructors
+  are then generated too early (above).
+- `fade(new clIntCounter)` with clIntCounter's constructor inline gives
+  the target's .data exactly, and the names clIntCounter,
+  clCounterInterface (one pair swapped).
+- So the target needs clCounterInterface's record before clIntCounter's
+  while its table comes after (or is removed by the linker, which it
+  does only behind a dead object), and nothing before ~clEzMenu may ask
+  for a destructor. A fifth class would leave a name (KartAlertPanel's
+  dropped classes do), and there are exactly four.
+
 ## Zero words in front of a unit can belong to the unit before it (12-24 15:12Z, fable thread)
 
 NamCamFlow.cpp carried a FAKEMATCH array of nine zero words at 0x804E529C.
@@ -6999,7 +7066,9 @@ table and g_namCamTexCoords (0x804E5290..0x804E52C0) are three things:
   Split a zero run by the neighbour's alignment first (0x804E52C0 is a
   multiple of 32), then read the type names in the *previous* unit's
   .rodata for a class with RTTI and no table.
-- The anchor rule of 14:31Z below does not hold as written: clEzMenu.o
+- CORRECTED 15:50Z: clEzMenu.o does have the anchor (renamed in the
+  json), so the rule of 14:31Z below holds for it. The rest of this
+  bullet was written without knowing that: clEzMenu.o
   has no `...data.0` symbol and no section-relative .data relocations,
   and both weak duplicates at the end of its .data stay as zero words in
   our link (`"#preserve_comment"` on or off makes no difference, tested on

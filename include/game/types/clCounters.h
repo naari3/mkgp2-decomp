@@ -14,8 +14,6 @@ extern "C" void MemoryManager_TimedFree(void *p);
  *   GAME_FLOWFADERF_DEFAULT_CTOR_OUT_OF_LINE  clFloatCounter() declared only;
  *   GAME_FLOWFADERI_CTOR_OUT_OF_LINE          clIntCounter() declared only;
  *   CLCOUNTERS_INLINE_BASE_DTOR               ~clCounterInterface() inline;
- *   CLINTCOUNTER_DTOR_KEY                     ~clIntCounter() is the key
- *       function instead of _key2 (game/clEzMenu.cpp defines it).
  *   CLCOUNTERS_INLINE_DTORS                   all three destructors inline,
  *       no _key2 (game/NamCamCounters.h, HitMessageOverlay.cpp).
  * The base class is types/clCounterInterface.h: under -sym on a weak
@@ -58,9 +56,6 @@ struct clIntCounter : clCounterInterface {
 #endif
 #if defined(CLCOUNTERS_INLINE_DTORS)
     virtual ~clIntCounter() {}
-#elif defined(CLINTCOUNTER_DTOR_KEY)
-    virtual ~clIntCounter();
-    static void operator delete(void *p) { MemoryManager_TimedFree(p); }
 #else
     virtual void _key2();
 #endif

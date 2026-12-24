@@ -9,6 +9,7 @@
 #include "game/types/TPLHolder.h"
 #include "game/types/clSceneInterface.h"
 struct clEzMenu : clSceneInterface {
+    clEzMenu(); /* dropped by the linker, see clEzMenu.cpp */
     virtual ~clEzMenu();
     virtual void Destroy();
     virtual void Update();

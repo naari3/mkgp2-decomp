@@ -1,14 +1,21 @@
 #include "game/types/pmf.h"
 #include "game/InputButtons.h"
-/* The counters of game/FlowScene.h, with the base destructor inline and
- * clIntCounter's destructor (defined at the end) as its key function. */
-/* clSceneInterface has no key function, so this unit writes a weak table
- * for it; the linker keeps an earlier unit's and zero-fills this one, the
- * 0x18 zero bytes behind clCounterInterface's (also weak) at the end of
- * the unit's .data. */
+/* The counters with every destructor inline, as in the other units that
+ * own one (types/clCounters.h), and clSceneInterface without a key
+ * function. This unit therefore writes weak tables for clIntCounter (the
+ * first in link order, kept: 0x804E5284), clCounterInterface and
+ * clSceneInterface (dropped by the linker: the zero bytes at the end of
+ * the unit's .data), and weak destructors that go to their headers'
+ * .text sections (-sym on).
+ *
+ * FAKEMATCH: tools/data_order.json moves the class data. The compiler
+ * writes tables, records and names at the end of the unit, last referenced
+ * first, which gives clCounterInterface, clIntCounter, clSceneInterface,
+ * clEzMenu here; the target has clEzMenu's table, record and name first
+ * and the two dropped tables last. What was tried is in
+ * docs/thread_tips.md ("The order of class tables at the end of a unit"). */
 #define CLSCENEINTERFACE_WEAK_TABLE
-#define CLCOUNTERS_INLINE_BASE_DTOR
-#define CLINTCOUNTER_DTOR_KEY
+#define CLCOUNTERS_INLINE_DTORS
 #include "game/types/clEzMenu.h"
 
 /* Menu layout coordinates (separate objects: the menu methods reach them through the
@@ -527,4 +534,14 @@ clEzMenu::~clEzMenu() {
     TPLHolder_dtor(context, 1);
 }
 
-#include "game/types/clIntCounter801F.h"
+/* fakematch (assumed function): nothing in the image constructs a clEzMenu
+ * (the class is abstract and no derived class is left), so the linker
+ * dropped its constructor. That it stood here is measured: the unit holds
+ * an out-of-line std::auto_ptr<clIntCounter> destructor that only other
+ * units' exception tables refer to, and ~clEzMenu expands its own copy
+ * inline. A constructor is what asks for the out-of-line one (to destroy
+ * `fade` if construction fails), and the destructor's place in .text and
+ * in extab, behind ~clIntCounter, puts that constructor after ~clEzMenu.
+ * The body is not known.
+ * natural: the same constructor with its real body. */
+clEzMenu::clEzMenu() {}

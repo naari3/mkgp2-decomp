@@ -1628,6 +1628,20 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## clEzMenu.cpp: stand-in classes removed, a constructor added (12-24, fable thread)
+
+- include/game/types/clIntCounter801F.h is deleted. `Holder801F2724`,
+  `Owned801F2724` and the CLINTCOUNTER_DTOR_KEY switch of
+  types/clCounters.h no longer exist. clEzMenu.cpp defines
+  CLCOUNTERS_INLINE_DTORS instead, so `~clIntCounter` and
+  `~clCounterInterface` are inline there and
+  `std::auto_ptr<clIntCounter>::~auto_ptr` is the real template's.
+- `clEzMenu::clEzMenu()` is new (declared in types/clEzMenu.h, defined at
+  the end of clEzMenu.cpp, empty body). The linker drops it from the
+  image; a host build keeps it.
+- No function was renamed or moved; the addresses of the unit are
+  unchanged.
+
 ## NamCamFlow's zero array removed; clEzMenu gets a weak clSceneInterface table (12-24, fable thread)
 
 - `NamCamFlow_droppedWeakTables` (.data 0x804E529C, 0x24 bytes) no longer
