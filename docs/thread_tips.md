@@ -9171,8 +9171,10 @@ Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
 - car.cpp ItemEffectTable::TickStatus (lane 2, 12-24): the `void *fx`
   local typed `TornadoEffect *` swaps fx and the bus (r30/r31); with
   `fx = (TornadoEffect *)this->owner->tornado.get();`, a cast to its own
-  type as in clMnCardT0, it matches. Both casts are marked fakematch
-  (docs/matching_rules.md section 3: casts only for register allocation).
+  type as in clMnCardT0, it matches (was marked fakematch). Natural form
+  found the same day: read the member, `fx = this->owner->tornado.p;`,
+  which matches with no cast; declaration and statement order changed
+  nothing (44 lines each).
 
 ## car.cpp under -sym on (12-23 night, lane 1)
 

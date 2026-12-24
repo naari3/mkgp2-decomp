@@ -4188,10 +4188,7 @@ void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410  TickStatus__15Ite
     float c;
 
     bus = this->owner->driver->itemBus;
-    /* fakematch (permuter): a cast to fx's own type, only for register
-     * allocation (without it fx and the bus trade r30/r31).
-     * natural: fx = this->owner->tornado.get(); */
-    fx = (TornadoEffect *)this->owner->tornado.get();
+    fx = this->owner->tornado.p; /* the member itself: get() here makes fx and the bus trade r30/r31 */
     {
         unsigned long long fl = bus->mask;
         if (Flags_Test(fl, 0x200000ULL) == 1 && Flags_Test(fl, 0x4000000000000000ULL) == 1) {
