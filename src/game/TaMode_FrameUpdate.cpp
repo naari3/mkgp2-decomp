@@ -169,11 +169,7 @@ extern void *g_itemSelects[];
 #else /* this namespace sees g_itemSelects with another type: a view of the same object */
 static void * *const g_itemSelects = (void * *)::g_itemSelects;
 #endif
-#ifdef __MWERKS__
 extern struct PathManager *g_taPathManager;
-#else /* this namespace sees g_taPathManager with another type: a view of the same object */
-static void * &g_taPathManager = *(void * *)&::g_taPathManager;
-#endif
 #ifdef __MWERKS__
 extern clCarObject *g_taGhostCar;
 #else /* this namespace sees g_taGhostCar with another type: a view of the same object */
