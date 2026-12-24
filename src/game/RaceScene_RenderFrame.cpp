@@ -102,7 +102,7 @@ extern "C" void RaceScene_RenderFrame(clGameBattle *self)
                 }
             }
             for (j = 0; j < 8; j++) {
-                void *kart = GetKartSlotKartVariant(j);
+                KartDriver *kart = GetKartSlotKartVariant(j);
                 if (kart != 0) {
                     KartItem_TriggerStateAction(kart);
                     KartItem_IsAtStartSlot(kart);
