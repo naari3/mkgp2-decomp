@@ -1,5 +1,6 @@
 /*
  * Trivial deleting destructor @ 0x80036988 (size 0x3C, 15 instr).
+ * (src/game/StrPcb_988.c until 12-24.)
  *
  * Body is byte-identical to Vec3c_Dtor but the binary contains two
  * separate instances (referenced from distinct vtables), so each lives in

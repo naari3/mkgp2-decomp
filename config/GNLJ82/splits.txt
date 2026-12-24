@@ -120,7 +120,7 @@ game/Terrain.c:
 	.text       start:0x80035268 end:0x80036988
 	.sdata      start:0x806CED58 end:0x806CED60
 
-game/StrPcb_988.c:
+game/TerrainStepperDtor.c:
 	extab       start:0x80005C90 end:0x80005C98
 	extabindex  start:0x8001F8D4 end:0x8001F8E0
 	.text       start:0x80036988 end:0x800369C4
