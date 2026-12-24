@@ -518,6 +518,7 @@ game/Backup.cpp:
 	.text       start:0x80073F6C end:0x80076370
 	.rodata     start:0x80310DE0 end:0x803114C0
 	.data       start:0x803FDF50 end:0x803FDF98
+	.bss        start:0x80598A60 end:0x805A5EC0
 	.sdata      start:0x806CEF68 end:0x806CEF70
 	.sbss       start:0x806D1110 end:0x806D1130
 	.sdata2     start:0x806D2EA0 end:0x806D2EB8

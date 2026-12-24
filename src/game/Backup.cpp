@@ -57,7 +57,11 @@ const wchar *g_defaultHiScoreNames[9] = {
     W_MARIO, W_MARIO, W_DK, W_WARIO, W_PAC, W_KING, W_PEACH, W_PEACH, W_PEACH
 };
 static const int sDefaultHiScoreKarts[9] = { 0, 0, 6, 2, 8, 4, 3, 3, 3 };
-extern OperationClockState g_operationClock;
+/* .bss: the working record, its published copy, the operation clock and
+ * the boot read descriptor, in this order. */
+BackupRecord g_backupData;
+BackupRecord g_backupShadowCopy;
+OperationClockState g_operationClock;
 unsigned char g_scheduleGateReload = 1;
 unsigned char g_scheduleGateValue = 1;
 
@@ -677,7 +681,7 @@ struct BootBackup { BootHead head; BootStats stats; BootLarge large; BootTail ta
 typedef char BootBackupSizeCheck[sizeof(BootBackup) == 0x6a20 ? 1 : -1];
 struct BootDescriptor { unsigned int words[2]; int size, type; };
 extern "C" {
-extern BootDescriptor g_backupReadDesc;
+BootDescriptor g_backupReadDesc;
 void CreditMgr_ResetState(int);
 int BackupReadConfigured(int, BootBackup *, BootDescriptor *);
 void *memcpy(void *, const void *, unsigned long);
