@@ -6958,7 +6958,25 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
-## Zero words behind a unit's tables are weak tables the linker emptied (12-24, fable thread)
+## Two join candidates of tu_audit, one joined and one not (12-24, fable thread)
+
+- clFlowItem.cpp + ItemSelectChoiceInit.cpp (shared g_itemGridIds): one
+  file. The second unit was RefillChoice's constructor alone, with no
+  data, right behind clFlowItem's text; clFlowItem.cpp is `-inline
+  deferred`, so the constructor is the file's FIRST definition, in front
+  of RefillChoice::Update. The join failed the first build by 0x60 bytes:
+  the small unit's json block renamed its weak `__dt__11TextManagerFv` to
+  TextManager_Dtor, and without that line in the joined unit's block the
+  linker kept a second copy of the destructor. Carry the function renames
+  of the removed unit's block over before running fix_at_keys.
+- clEnemyParam.cpp + EnemyParamAux.c (the getter returns
+  kAIKartSpeedScales of clEnemyParam's .rodata): two files. The pool does
+  not decide (clEnemyParam's has no 60.0, EnemyParamAux's only that), but
+  .sbss does: g_tableVariant at 0x806D18B8 is four bytes, g_enemyParamAux
+  stands at 0x806D18C0, and one file would have put it at 0x806D18BC. A
+  four-byte hole in .sbss between two units' objects is the end padding
+  of the first unit.
+
 
 - clFlowBtPlease.cpp had 0x78 bytes behind its .data (three base lists,
   each followed by five zero words, then six zero words) and three class

@@ -2099,3 +2099,9 @@ status: note
 
 game/AI_GetHitCooldown.c and game/PathRule.c no longer exist: they are the head of game/clEnemyParam.cpp since 12-24 13:40Z (text 0x801DC888..0x801DE7B0 is one unit). No function or object was renamed. The twelve g_*Count objects of autodata sdata_806CFEF0.c are defined in clEnemyParam.cpp behind their tables. Also today: autodata sdata_806CF3C0.c and sdata_806CF2F8.c went to the units that read them (eight item units; DrawEffectSpriteFx, DrawEffectCoinFx, DbgMenu). Notes: docs/thread_tips.md, "Initialised small data in autodata".
 
+## n3-20261224-1429 | 2026-12-24 14:29Z | from: naari3/claude fable thread | ItemSelectChoiceInit.cpp joined into clFlowItem.cpp
+re: -
+status: note
+
+game/ItemSelectChoiceInit.cpp no longer exists: RefillChoice::RefillChoice() (0x8023B1A8) is the first definition of game/clFlowItem.cpp since 12-24 14:30Z (text 0x802379F8..0x8023B318 is one unit). No function was renamed. Also since 14:26Z: clFlowBtPlease.cpp, clKPChara.cpp and KartAlertPanel.cpp write the weak class tables that autodata files spelled out before (docs/thread_tips.md, "Zero words behind a unit s tables"); six autodata files are gone.
+

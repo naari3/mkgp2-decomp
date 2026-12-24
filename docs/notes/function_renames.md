@@ -1628,6 +1628,12 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## ItemSelectChoiceInit.cpp is the head of clFlowItem.cpp (12-24, fable thread)
+
+- src/game/ItemSelectChoiceInit.cpp is gone: `RefillChoice::RefillChoice()`
+  (0x8023B1A8) is the first definition of src/game/clFlowItem.cpp, whose
+  .text now ends at 0x8023B318. No name changed.
+
 ## clFlowBtPlease.cpp writes its own weak tables (12-24, fable thread)
 
 - src/game/autodata/data_8049B550.c and rodata_8039C600.c are gone, and
