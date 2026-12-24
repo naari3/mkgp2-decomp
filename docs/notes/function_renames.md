@@ -2616,3 +2616,4 @@ callers stay void *.
 2026-12-24 (lane 1): clCGameKP takes clGame.h (Input_IsItemButtonPressed(int), g_raceCamera clShadow *).
 2026-12-24 (lane 1): CoinChallenge and clCGameDN drop local declarations their headers already give (dup_decls.py --apply; clCGameDN includes LUT_Trig.h first). KartAlertPanel, clCSOrgKartModel, clFlowBtPlease, clDNBress, EnmyFaceEffect and BattleContinueScene keep theirs: the header that gives them is included after the first use, and moving it up breaks the unit.
 2026-12-24 (lane 1): 52 files drop their own extern lines for clGame.c data and take them from clGame.h (data_header.py use): PCBCheck, RaceScene_RenderPass, clGameBattle, clCGameDN/KP, DbgMenu, the clFlow* units, mapeffect, mapobject, objview water/sea/ripple, clMnSystem headers and others.
+2026-12-24 (lane 1): clFlow, RaceVoice and resultscene_shared.h take clGame.c data from clGame.h (included near the top).

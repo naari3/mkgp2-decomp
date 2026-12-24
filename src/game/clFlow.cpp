@@ -8,6 +8,7 @@
  * through their part's view type.
  */
 #include "game/sprite/Sprite.h"
+#include "game/clGame.h"
 #include "game/GameIds.h"
 #include "game/clsound/ClSound.h"
 #include "game/types/c_region.h"
@@ -92,8 +93,6 @@ extern "C" {
 
 extern CourseSelectEntry g_courseSelectEntries[];
 extern CupCourseEntry g_cupCourseEntries[][8];
-extern int g_roundIndex;
-extern int g_cupId;
 
 CupCourseEntry *CupCourse_GetRoundEntry(int round) {
     int cup;
@@ -150,7 +149,6 @@ MenuModeBase *__dynamic_cast(clSceneInterface *, int, char *, char *, int);
 void CupRoundTable_GetInstance(); void JobRunner_GetInstance();
 void CreditHud_Draw(CreditHud *); void CreditHud_Update(CreditHud *);
 void SetTimerModeEnabled(int); int SetCourseParams(int,int,int,int);
-#include "game/clGame.h"
 int GetDisplayBufferIndex();
 void SetKartVariant(int); void SetTableVariant(int);
 void SpriteHandle_ResetAll(); void clRom_PurgeAll();
@@ -755,7 +753,6 @@ C_REGION_BEGIN
 /* ==== game/SetupBgSprites.cpp (0x801b8a80) ==== */
 C_REGION_END
 extern "C"{
-extern int g_gameMode;
 extern int g_flowBannerState;
 extern Sprite *g_flowBgSprite;
 extern Sprite *g_flowBannerSprite;
@@ -797,7 +794,6 @@ C_REGION_BEGIN
 extern "C" {
 extern struct Sprite *g_flowBgSprite;
 extern struct Sprite *g_flowBannerSprite;
-extern int g_gameMode;
 int FlowModeBanner_SetAnim(unsigned char flag) {
     void *sprite = g_flowBannerSprite;
     if (sprite == 0) {
