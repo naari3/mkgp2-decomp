@@ -2,6 +2,7 @@
  * functions in reverse source order (target: draw, update, destructor,
  * constructor). */
 #include "game/miyazakishare/DListUtil.h"
+#include "game/Scene3D.h"
 #include "game/EffectFA_private.h"
 
 /* The model and joint the effects share, and how many effects use them. */
@@ -136,8 +137,7 @@ MapEffectFA::~MapEffectFA() {
 extern "C" {
 extern const MapEffectDef g_magicEffectDefs[6];
 extern const Vec3f g_magicEffectOrigin;
-void *GetCourseScene3D();
-void CObj_GetEyePosition(void *, Vec3f *);
+struct clCamera *GetCourseScene3D(void);
 unsigned char SoundMgr_PlaySE(int);
 
 void MapEffectFA::Update() {
@@ -188,7 +188,7 @@ void MapEffectFA::Update() {
         }
         break;
     }
-    void *scene = GetCourseScene3D();
+    clCamera *scene = GetCourseScene3D();
     Vec3f delta = g_magicEffectOrigin;
     if (scene) {
         Vec3f camera;

@@ -2,6 +2,7 @@
 #define GAME_DEMOKARTSCENE_H
 
 #include "game/SceneFog.h"
+#include "game/Scene3D.h"
 
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/size_t.h"
@@ -111,8 +112,6 @@ void SetPlayerCarObject(struct clCarObject *car);
 void clDrawMan_Buckets_Reset(DrawMan *dm);
 void clDrawMan_EndFrame_NoOp(DrawMan *dm);
 void clDrawMan_Buckets_Dispatch(DrawMan *dm);
-void CObj_GetEyePosition(clCamera *scene, Vec *out);
-void CObj_GetInterest(clCamera *scene, Vec *out);
 void KartDriver_RenderTimed(KartDriver *driver, int a, int b);
 void RenderObj_ItemStateMachine_Timed(KartDriver *driver, int a, float b, float c);
 void TornadoEffect_Tick(TornadoEffect *t, int disp);

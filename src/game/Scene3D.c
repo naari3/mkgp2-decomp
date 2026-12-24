@@ -14,6 +14,7 @@
 #include "game/types/c_region.h"
 C_REGION_BEGIN
 #include "game/types/Vec3.h"
+#include "game/Scene3D.h"
 
 typedef float Matrix3x4[3][4];
 
@@ -265,7 +266,7 @@ int CObj_LinePath_Step(struct clCamera *self, float *matrix,
 /* Both status callees copy three words into the second argument. */
 extern void HSD_CObjGetInterest(void *, void *output);
 extern void HSD_CObjGetEyePosition(void *, void *output);
-extern float *HSD_CObjGetInvViewingMtxPtr(void *);
+extern float (*HSD_CObjGetInvViewingMtxPtr(void *))[4];
 
 int CObj_GetInterest(struct clCamera *self, void *output) {
     if (self->archive == 0) return 0;
@@ -279,14 +280,14 @@ int CObj_GetEyePosition(struct clCamera *self, void *output) {
     return 1;
 }
 
-float *CObj_GetProjMatrix_Cached(struct clCamera *self) {
+float (*CObj_GetProjMatrix_Cached(struct clCamera *self))[4] {
     if (self->archive == 0) return 0;
     return HSD_CObjGetInvViewingMtxPtr(self->cobj);
 }
 
-float *CObj_GetViewMatrix_Cached(struct clCamera *self) {
+float (*CObj_GetViewMatrix_Cached(struct clCamera *self))[4] {
     if (self->archive == 0) return 0;
-    return (float *)HSD_CObjGetViewingMtxPtr(self->cobj);
+    return *HSD_CObjGetViewingMtxPtr(self->cobj);
 }
 
 /* clCamera: 0x80030A48..0x80030D24.
@@ -361,7 +362,7 @@ unsigned char clCamera::Ready() {
     if (archive == 0) return 0;
     return HSD_CObjSetCurrent(cobj) != 0;
 }
-extern "C" void clCamera_DebugDraw(void) {}
+extern "C" void clCamera_DebugDraw(struct clCamera *) {}
 
 clCamera::~clCamera() {
     if (archive) {

@@ -64,14 +64,14 @@ clDKRain::~clDKRain() {
 }
 
 void clDKRain::Update() {
-    void *cam;
+    clCamera *cam;
     float *view;
     Vec3f p;
 
     cam = GetCourseScene3D();
     if (cam) {
         CObj_GetEyePosition(cam, &p);
-        view = CObj_GetViewMatrix_Cached(cam);
+        view = CObj_GetViewMatrix_Cached(cam)[0];
         p.x = 30.0f * view[2] + p.x;
         p.y = 30.0f * view[6] + p.y;
         p.z = 30.0f * view[10] + p.z;

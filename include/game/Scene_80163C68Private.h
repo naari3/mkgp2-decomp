@@ -4,6 +4,7 @@
 // This caller passes the full integer alpha, before the callee narrows it.
 #define DebugDraw_ScreenFill fn_80181790_ByteAlphaDeclaration
 #include "game/DemoKartScene.h"
+#include "game/Scene3D.h"
 #undef DebugDraw_ScreenFill
 
 extern "C" {
@@ -13,7 +14,6 @@ extern void *g_itemBoxManager;
 extern void *g_screenEffect;
 extern int g_totalLaps;
 extern int g_currentLap;
-void clCamera_DebugDraw(clCamera *);
 void Object_RenderJObjIfWithinRange(void *);
 void Jyugemu_Flag_Render(void *);
 void Jyugemu_ReverseFlag_Render(void *);

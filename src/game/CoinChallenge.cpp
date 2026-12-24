@@ -12,6 +12,7 @@
  * (CoinIcons::CoinIcons, last in .text, 0x802151C8..0x80215508).
  */
 #include "game/SceneFog.h"
+#include "game/Scene3D.h"
 #include "game/HudManager.h"
 #include "game/mapeffect/WeatherSystem.h"
 #include "game/clsound/ClSound.h"
@@ -315,8 +316,6 @@ unsigned char NokoNokoChallenge_HandleBrakeInput(void *, int);
 #include "game/LakituStart.h"
 void SpriteLayer_SetResource(void *, int);
 #include "game/SpriteGroupCreate.h"
-int CObj_GetEyePosition(void *, Vec3 *);
-int CObj_GetInterest(void *, Vec3 *);
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(Vec3, Vec3);
 #else
@@ -355,8 +354,6 @@ int GetStartPosition(int,float*,float*,float*); float GetCourseStartYaw();
 int GetDisplayBufferIndex();
 struct CICar;
 const char** GetKartModelNameEntry(int,int);
-void Scene3D_GetCameraPos(clCamera*,float*,float*);
-int Scene3D_SetupProjection(clCamera*,float,float);
 void SetCourseScene3D(clCamera*);
 int MiniGame_GetTimerValue(); void PreloadEffectResources(int);
 const float* MiniGame_GetCourseData(); int* NokoNokoChallenge_GetCoinDivisor();

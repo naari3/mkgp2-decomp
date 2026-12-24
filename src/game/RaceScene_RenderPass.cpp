@@ -1,6 +1,7 @@
 /* clGameSingle (0x800A0BE8..0x800A28D4): the race scene. The compiler emits
  * its vtable, base list and RTTI; deferred generation reverses method order. */
 #include "game/SceneFog.h"
+#include "game/Scene3D.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
 #include "game/mapeffect/WeatherSystem.h"
@@ -200,10 +201,7 @@ void SetPlayerCarObject(struct clCarObject *car);
 void *CourseData_GetDefaultPathKey_Safe(void);
 void LakituStart_SetCountdownHoldFrames(LakituStart *lakitu, int frames);
 KartModelFiles *GetKartModelNameEntry(int charId, int variant);
-void Scene3D_GetCameraPos(clCamera *scene, float *x, float *y);
-void Scene3D_SetupProjection(clCamera *scene, float x, float y);
 float RaceScene_GetPerspFovyForCup(void);
-void CObj_UpdatePerspParam(clCamera *scene, float fovy);
 struct KartDriver *GetKartSlotKartVariant(int slot);
 #include "game/ItemSelect.h"
 void SetCourseScene3D(clCamera *scene);
@@ -247,8 +245,6 @@ void Jyugemu_ReverseFlag_SetState(void *flag, int state);
 void Jyugemu_ReverseFlag_Tick(void *flag);
 #include "game/LapBanner.h"
 #include "game/CourseEnvironment.h"
-void CObj_GetEyePosition(void *scene, Vec *v);
-void CObj_GetInterest(void *scene, Vec *v);
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(Vec a, Vec b);
 #else
@@ -273,7 +269,6 @@ void clItemBoxManager_Update(void *mgr);
 #include "game/clDrawManager.h"
 #include "game/TransparentDraw.h"
 void IsTimerModeEnabled(void);
-void clCamera_DebugDraw(clCamera *scene);
 void Object_RenderJObjIfWithinRange(void *obj);
 void Jyugemu_ReverseFlag_Render(void *p);
 void SoundDirection_DebugDraw(void);

@@ -8,6 +8,7 @@
  */
 
 #include "game/miyazakishare/DListUtil.h"
+#include "game/Scene3D.h"
 #include "game/types/Vec3f.h"
 
 #include "game/types/HSD_JObj.h"
@@ -41,9 +42,7 @@ void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);
 void Object_SetJObjPositionXYZ(struct clNormal3D *, float, float, float);
 void Object_RenderJObjTree(struct clNormal3D *, int);
 void Object_SetJObjRotationZ(struct clNormal3D *, float);
-void *GetCourseScene3D(void);
-void *CObj_GetViewMatrix_Cached(void *);
-void *CObj_GetProjMatrix_Cached(void *);
+struct clCamera *GetCourseScene3D(void);
 CameraFrustum *CObj_GetLineBufferPtr(void *);
 void PSMTXMultVec(void *, Vec3f *, Vec3f *);
 void Vec3_Subtract(Vec3f *, Vec3f *, Vec3f *);
@@ -178,7 +177,7 @@ clLensFlare::~clLensFlare() {
 }
 
 void clLensFlare::Update() {
-    void *scene;
+    clCamera *scene;
     void *view;
     void *proj;
     CameraFrustum *pp;

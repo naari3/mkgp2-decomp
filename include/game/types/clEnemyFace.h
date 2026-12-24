@@ -5,6 +5,7 @@
 // The remaining renderer units retain their existing private views.
 
 #include "game/types/size_t.h"
+#include "game/Scene3D.h"
 extern "C++" {
 void *operator new(size_t size);
 void operator delete(void *p) throw();
@@ -75,8 +76,6 @@ float HSD_CObjGetNear(void *cobj);
 float HSD_CObjGetFar(void *cobj);
 struct clCamera;
 clCamera *GetCourseScene3D(void);
-void CObj_GetEyePosition(void *cobj, Vec3c *pos);
-void CObj_ProjectPoint(void *cobj, float *x, float *y, float *w, float *z, float fx, float fy, float fz);
 void clNormal3D_SetAnimLoop(clNormal3D *m, float t, int anim, float a, float b, float c);
 void clDrawMan_AddSorted_DepthRange(void *man, void (*fn)(TireSprite *), TireSprite *obj, float x, float y, float z, float bias);
 unsigned char IsRaceStarted(void);

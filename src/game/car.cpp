@@ -206,7 +206,7 @@ extern unsigned char lbl_806D27DC[8];
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
 #include "game/MemoryManager_Alloc.h"
-extern float *CObj_GetViewMatrix_Cached(struct clCamera *scene);
+#include "game/Scene3D.h"
 #include "game/TransitionEffect.h"
 extern void Camera_RotateByYaw(void *cam, float yaw);
 extern void CoinSystem_RemoveCoins(KartDriver *, int);
@@ -1812,7 +1812,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
         KartMovement *mv2;
         int i;
 
-        vm = CObj_GetViewMatrix_Cached(GetCourseScene3D());
+        vm = CObj_GetViewMatrix_Cached(GetCourseScene3D())[0];
         mv2 = this->movement.p;
         TickVecSet(s.vel, mv2->velocity.x, mv2->velocity.y, mv2->velocity.z);
         for (i = 0; i < 16; i++) {

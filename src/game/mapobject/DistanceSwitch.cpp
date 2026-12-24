@@ -2,12 +2,12 @@
  * distance (SwitchList). A unit of its own: the clModel code after it
  * (mapobject.cpp) reaches its .rodata from its own section start. */
 #include "game/mapobject/mapobject.h"
+#include "game/Scene3D.h"
 #include "game/GameIds.h"
 
 #include "game/types/SwitchList.h"
 extern "C" {
-void *GetCourseScene3D();
-void CObj_GetEyePosition(void *, Vec3f *);
+struct clCamera *GetCourseScene3D(void);
 unsigned char Cull_SphereInFrustum(Vec3f *, float);
 float PSVECSquareMag(const Vec3f *);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);

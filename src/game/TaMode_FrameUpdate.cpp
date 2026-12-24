@@ -31,6 +31,7 @@ extern "C" {
 class clRankLog;
 namespace tafu {
 /* Time-attack update, 0x800A2B90..0x800A38F8. */
+#include "game/Scene3D.h"
 #include "game/TaMode_FrameUpdate_private.h"
 
 /* Shared BATTLE prefix, followed by the time-attack record tables. */

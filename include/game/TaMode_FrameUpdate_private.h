@@ -63,8 +63,6 @@ void PathManager_UpdateAll(void *path);
 void Jyugemu_Flag_Tick(void *flag);
 void Jyugemu_ReverseFlag_Tick(void *flag);
 void LapBannerScene_UpdateAndDriveAnim(void *banner);
-void CObj_GetEyePosition(void *scene, Vec *v);
-void CObj_GetInterest(void *scene, Vec *v);
 void ItemObjectManager_Update(void);
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(Vec a, Vec b);
@@ -162,8 +160,6 @@ void StrPcb_ClearStatusBits(void *, int);
 TaBookend *TaMode_GetDemoCameraBookend(void);
 void Vec3_Subtract(const Vec *, const Vec *, Vec *);
 void Vec3_Normalize(const Vec *, Vec *);
-void CObj_LoadIntoGX(void *, Vec *);
-void CObj_ApplyViewport(void *, Vec *);
 void SceneRender_SetViewportRect(void *, float, float, float, float, float, float);
 int TaRecord_InsertResult(PlayerData *, int, int, int, int, float);
 

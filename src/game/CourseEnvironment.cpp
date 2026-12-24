@@ -1,5 +1,6 @@
 #pragma cplusplus off
 #include "game/types/c_region.h"
+#include "game/Scene3D.h"
 C_REGION_BEGIN
 #include "game/ObjectChainRenderPrivate.h"
 #include "game/GameIds.h"
@@ -406,9 +407,7 @@ void DistanceSwitchList_Update(SwitchList *);
 void HSD_JObjSetFlags(HSD_JObj *, unsigned int);
 void HSD_JObjClearFlags(HSD_JObj *, unsigned int);
 void TaskBucket_DrawGroup(clMapAnimManager *, int);
-void *CObj_GetViewMatrix_Cached(struct clCamera *);
 void PSMTXCopy(void *, void *);
-void CObj_GetEyePosition(struct clCamera *, void *);
 void clNormal3D_Exec(clNormal3D *);
 unsigned char TaskBucket_UpdateGroup(clMapAnimManager *, int);
 void JObj_Show(clNormal3D *, HSD_JObj *, unsigned int);

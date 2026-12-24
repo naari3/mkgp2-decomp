@@ -1,5 +1,6 @@
 /* ---- HomingMarker.cpp ---- */
 #include "game/mapeffect/WeatherSystem.h"
+#include "game/Scene3D.h"
 #include "game/miyazakishare/DListUtil.h"
 #include "game/types/Vec3f.h"
 #include "game/types/SlotDesc.h"
@@ -189,11 +190,10 @@ inline void SharedRef::SetPos(float x, float y, float z) {
 
 
 extern "C" {
-void *GetCourseScene3D(void);
-void CObj_ProjectPoint(void *, float *, float *, float *, float *, float, float, float);
+struct clCamera *GetCourseScene3D(void);
 
 void EffectHandle::Update() {
-    void *scene;
+    clCamera *scene;
     Vec3f screen = {0.0f, 0.0f, 0.0f};
     float depth;
 
@@ -461,9 +461,8 @@ inline SharedRef::~SharedRef() {
 
 extern "C" {
 extern const Vec2f kWobbleAmplitude[];
-void *GetCourseScene3D(void);
+struct clCamera *GetCourseScene3D(void);
 float *KartDriver_GetKartRootMtx(struct KartDriver *);
-void CObj_ProjectPoint(void *, float *, float *, float *, float *, float, float, float);
 }
 
 extern "C" {
@@ -521,7 +520,7 @@ void HomingMarker::Draw() {
 }
 
 void HomingMarker::Update() {
-    void *scene;
+    clCamera *scene;
     int state;
     float depth;
 

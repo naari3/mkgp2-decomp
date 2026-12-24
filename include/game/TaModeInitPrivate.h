@@ -2,6 +2,7 @@
 #define GAME_TA_MODE_INIT_PRIVATE_H
 
 #include "game/voice/RaceVoice.h"
+#include "game/Scene3D.h"
 #include "game/types/PlayerData.h"
 #include "game/types/size_t.h"
 extern "C++" {
@@ -134,10 +135,7 @@ void SetPlayerCarObject(struct clCarObject *car);
 void *CourseData_GetDefaultPathKey_Safe(void);
 void LakituStart_SetCountdownHoldFrames(LakituStart *lakitu, int frames);
 const char **GetKartModelNameEntry(int charId, int variant);
-void Scene3D_GetCameraPos(clCamera *scene, float *x, float *y);
-void Scene3D_SetupProjection(clCamera *scene, float x, float y);
 float RaceScene_GetPerspFovyForCup(void);
-void CObj_UpdatePerspParam(clCamera *scene, float fovy);
 unsigned char *GetKartSlotKartVariant(int slot);
 
 void SetCourseScene3D(clCamera *scene);

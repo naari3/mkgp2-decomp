@@ -7,6 +7,7 @@
 typedef float Mtx[3][4];
 
 #include "game/miyazakishare/DListUtil.h"
+#include "game/Scene3D.h"
 #include "game/types/Vec3f.h"
 #include "game/types/HSD_JObj.h"
 
@@ -18,9 +19,7 @@ void operator delete(void *);
 #include "game/types/GXChannel.h"
 
 extern "C" {
-void *GetCourseScene3D(void);
-float *CObj_GetProjMatrix_Cached(void *);
-void Scene3D_GetCameraPos(void *, float *, float *);
+struct clCamera *GetCourseScene3D(void);
 double tan(double);
 HSD_DObj *HSD_JObjGetDObj(HSD_JObj *);
 void PSMTXMultVec(float *, Vec3f *, Vec3f *);
@@ -54,7 +53,7 @@ extern "C" {
 void DemoVfx::Draw() {
     int layer;
     int i;
-    void *scene;
+    clCamera *scene;
     float *proj;
     float fov;
     float aspect;
@@ -65,7 +64,7 @@ void DemoVfx::Draw() {
         return;
     }
     scene = GetCourseScene3D();
-    proj = CObj_GetProjMatrix_Cached(scene);
+    proj = CObj_GetProjMatrix_Cached(scene)[0];
     Scene3D_GetCameraPos(scene, &fov, &aspect);
     tanHalf = tan(0.5f * (0.017453292f * fov));
     tanHalfX = tanHalf * aspect;

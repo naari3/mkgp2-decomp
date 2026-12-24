@@ -1,4 +1,5 @@
 #include "game/types/c_region.h"
+#include "game/Scene3D.h"
 #include "game/GameIds.h"
 C_REGION_BEGIN
 /*
@@ -73,10 +74,6 @@ extern void JObj_SetRotationQuat(struct clNormal3D *model, float x, float y, flo
 extern void clNormal3D_Exec(struct clNormal3D *model);
 extern void clNormal3D_SetAnimLoop(struct clNormal3D *model, float b, int a, float c, float d, float e);
 extern void LObjList_ApplyForCObj(LObjList *list);
-extern void CObj_GetEyePosition(clCamera *cam, Vec3 *v);
-extern void CObj_GetInterest(clCamera *cam, Vec3 *v);
-extern void CObj_LoadIntoGX(clCamera *cam, Vec3 *v);
-extern void CObj_ApplyViewport(clCamera *cam, Vec3 *v);
 extern float Sinf_LUT_Wrap(float deg);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern void PSMTXCopy(const Mtx src, Mtx dst);
