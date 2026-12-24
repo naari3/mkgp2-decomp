@@ -143,12 +143,7 @@ void CelebPop17_Update(DrawEffect *e);
  * first static object of .rodata (the speed table) with addi+lwzx. The pop
  * number is the effect's variant and its countdown timers[0].
  */
-/* The callee takes the struct by value here: block-scope prototype. */
-#ifdef __MWERKS__
-#define VfxSlot_SetPositionFromVec_ByValue__CelebPop17Update(arg0_, arg1_) { extern void VfxSlot_SetPositionFromVec(struct VfxSlot *a0, Vec a1); VfxSlot_SetPositionFromVec(arg0_, arg1_); }
-#else
 static inline void VfxSlot_SetPositionFromVec_ByValue__CelebPop17Update(struct VfxSlot *a0, Vec a1) { VfxSlot_SetPositionFromVec(a0, &a1); }
-#endif
 /* ---- CharaPop12_SpawnAll.c ---- */
 #ifdef __MWERKS__
 extern void CharaPop12_Update();
@@ -162,12 +157,7 @@ void CharaPop12_Update(ItemObject *self);
 static inline void SpriteSlot_SetTransform_ByValue__CharaPop12_Update(struct SpriteSlot *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #endif
 extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec *);
-/* The callee takes the struct by value here: block-scope prototype. */
-#ifdef __MWERKS__
-#define Mtx44_Translate_ByValue__CharaPop12_Update(arg0_, arg1_, arg2_) { extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t); Mtx44_Translate(arg0_, arg1_, arg2_); }
-#else
 static inline void Mtx44_Translate_ByValue__CharaPop12_Update(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
-#endif
 extern void Matrix4_PreMultiplyRotX(float a, float dst[4][4], float src[4][4]);
 extern void Matrix4_PreMultiplyRotY(float a, float dst[4][4], float src[4][4]);
 /* The callee takes the struct by value here: block-scope prototype. */
@@ -216,19 +206,9 @@ extern CameraView g_drawEffectCamera;
 extern int Rand_RangeInt(int lo, int hi);
 /* ---- KartBurstShard_SpawnSet.c ---- */
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
-/* The callee takes the struct by value here: block-scope prototype. */
-#ifdef __MWERKS__
-#define Mtx44_TransformVec3_ByValue__KartBurstShard_SpawnSet(arg0_, arg1_, arg2_) { extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec in); Mtx44_TransformVec3(arg0_, arg1_, arg2_); }
-#else
 static inline void Mtx44_TransformVec3_ByValue__KartBurstShard_SpawnSet(Vec *out, float m[4][4], Vec in) { Mtx44_TransformVec3((Vec3 *)out, (const float *)m, (Vec3 *)&in); }
-#endif
 extern void Mtx44_Scale_Uniform(float s, float dst[4][4], float src[4][4]);
-/* The callee takes the struct by value here: block-scope prototype. */
-#ifdef __MWERKS__
-#define Mtx44_Translate_ByValue__CarrotItemEffect_Update(arg0_, arg1_, arg2_) { extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t); Mtx44_Translate(arg0_, arg1_, arg2_); }
-#else
 static inline void Mtx44_Translate_ByValue__CarrotItemEffect_Update(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
-#endif
 /* ---- CarrotItemEffect_Render.c ---- */
 extern void *HSD_CObjGetCurrent(void);
 extern void *HSD_CObjGetViewingMtxPtr(void *cobj);
@@ -252,20 +232,10 @@ extern void GXSetVtxAttrFmt(int fmt, int attr, int cnt, int type, int frac);
 extern void GXBegin(int prim, int fmt, int n);
 extern void Matrix4_PreMultiplyRotX(float angle, float dst[4][4], float src[4][4]);
 extern void Matrix4_PreMultiplyRotY(float angle, float dst[4][4], float src[4][4]);
-/* The callee takes the struct by value here: block-scope prototype. */
-#ifdef __MWERKS__
-#define Mtx44_Translate_ByValue__CarrotItemEffect_Render(arg0_, arg1_, arg2_) { extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec v); Mtx44_Translate(arg0_, arg1_, arg2_); }
-#else
 static inline void Mtx44_Translate_ByValue__CarrotItemEffect_Render(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
-#endif
 #include "game/FaceEffect.h"
 extern unsigned char Resource_LoadTexUV(int id, float uv[2][2], int flags);
-/* The callee takes the struct by value here: block-scope prototype. */
-#ifdef __MWERKS__
-#define Mtx44_TransformVec3_ByValue__CarrotItemEffect_Render(arg0_, arg1_, arg2_) { extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec v); Mtx44_TransformVec3(arg0_, arg1_, arg2_); }
-#else
 static inline void Mtx44_TransformVec3_ByValue__CarrotItemEffect_Render(Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec3 *)out, (const float *)m, (Vec3 *)&v); }
-#endif
 #define GXWGFifo (*(volatile WGPipeWord *)0xCC008000)
 /* GX state for the carrot and ribbon trails: camera view matrix, alpha
  * blend, one texture; position (f32), color (rgba8) and texcoord (f32)
@@ -361,12 +331,7 @@ typedef struct RibbonF4 { float v[4]; } RibbonF4;
 typedef struct RibbonUvIdx { int i[4][2]; } RibbonUvIdx;
 #include "game/ResourceTable_GetFlagsByte.h"
 extern unsigned int __cvt_fp2unsigned(float f);
-/* The callee takes the struct by value here: block-scope prototype. */
-#ifdef __MWERKS__
-#define Mtx44_TransformVec3_ByValue__KartShellRibbonDraw(arg0_, arg1_, arg2_) { extern void Mtx44_TransformVec3(Vec *out, float m[4][4], Vec v); Mtx44_TransformVec3(arg0_, arg1_, arg2_); }
-#else
 static inline void Mtx44_TransformVec3_ByValue__KartShellRibbonDraw(Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec3 *)out, (const float *)m, (Vec3 *)&v); }
-#endif
 extern float FAbs_FloatAsDouble(float f);
 static inline int Ribbon_GetKind(int id)
 {
@@ -468,12 +433,7 @@ float g_risingTextAccel = 0.4f;
 float g_risingTextBoostGrowth = 1.5f;
 float g_risingTextMaxScale = 15.0f;
 float g_risingTextGrowth;        /* growth after the boost (zero: .sbss, never set) */
-/* The callee takes the struct by value here: block-scope prototype. */
-#ifdef __MWERKS__
-#define SpriteSlot_SetTransform_ByValue__RisingTextSprite_Update(arg0_, arg1_, arg2_, arg3_) { extern void SpriteSlot_SetTransform(void *slot, Vec pos, Vec rot, float scale); SpriteSlot_SetTransform(arg0_, arg1_, arg2_, arg3_); }
-#else
 static inline void SpriteSlot_SetTransform_ByValue__RisingTextSprite_Update(struct SpriteSlot *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
-#endif
 static inline void ScreenToWorld(Vec *out, Vec screen)
 {
     Vec v;
