@@ -12,9 +12,7 @@
 #include "game/MathLib.h"
 #include "game/clGame.h"
 
-extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
-static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
-#define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
+#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 
 
 static void Item_UsaMimi_OrbitBack(ItemObject *self, ItemWorkCommon *sub)
@@ -87,8 +85,7 @@ extern void CarrotItemEffect_Update(void);
 extern ItemObject *ItemObject_AllocFromPool(void (*fn)(void));
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
-static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, &b); }
-#define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
+#include "game/byvalue/Vec3_AddNormalizedXZ.h"
 #include "game/SoundMgr_SE.h"
 
 static inline void SetForward(void *p, float z)
@@ -152,10 +149,8 @@ void Item_UsaMimi_HitRebound(ItemObject *self, ItemWorkCommon *sub)
 }
 
 #include "game/ItemAlias.h"
-static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
-#define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
-static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
-#define Item_BounceOffWall Item_BounceOffWall_ByValue
+#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
+#include "game/byvalue/Item_BounceOffWall.h"
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #endif
 

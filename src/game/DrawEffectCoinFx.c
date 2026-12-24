@@ -27,11 +27,10 @@ extern void DrawEffect_NoopUpdate(DrawEffect *self);
 /* The definitions take the position by address (see the wrappers below). */
 #include "game/Item.h"
 #include "game/SoundMgr_SE.h"
-static inline float Item_ProbeForwardGroundPitch_ByValue(Vec pos, float a, float b, float c) { return Item_ProbeForwardGroundPitch(&pos, a, b, c); }
-static inline float Item_ProbeLateralGroundPitch_ByValue(Vec pos, float a, float b, float c) { return Item_ProbeLateralGroundPitch(&pos, a, b, c); }
+#include "game/byvalue/Item_ProbeForwardGroundPitch.h"
+#include "game/byvalue/Item_ProbeLateralGroundPitch.h"
 
-static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
-#define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
+#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 
 
 
@@ -39,9 +38,9 @@ static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *out
 
 double atan2(double, double);
 
-static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3(out, m, &v); }
+#include "game/byvalue/Mtx44_TransformVec3.h"
 
-static inline void VfxSlot_SetPositionFromVec_ByValue(void *slot, Vec pos) { VfxSlot_SetPositionFromVec(slot, &pos); }
+#include "game/byvalue/VfxSlot_SetPositionFromVec.h"
 
 /* Effect_SpinBurst_Update picks one of the first four resource ids at
  * random (.sdata 0x806CF310..0x806CF320). */
@@ -62,7 +61,7 @@ unsigned char g_spinBurstResIdsB[6] = { 0x44, 0x45, 0x46, 0x47, 0x48, 0 };
 
 /* The definitions take these structs by address: an MWCC by-value argument
  * is the address of a copy, which the wrappers make explicit. */
-static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
+#include "game/byvalue/Mtx44_Translate.h"
 
 extern void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, const Vec *position, float scale, float alpha);
 static inline void Effect_SparkSpray_PlaceChildren_ByValue(DrawEffect *effect, Vec position, float scale, float alpha) { Effect_SparkSpray_PlaceChildren(effect, &position, scale, alpha); }

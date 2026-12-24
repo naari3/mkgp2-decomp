@@ -27,10 +27,8 @@ typedef float Mtx34[3][4];
 extern void Effect_CompoundRing_PlaceChildren(DrawEffect *ring, Mtx34 *m, float yaw, float scale, float alpha);
 extern double sin(double x);
 #include "game/clGame.h"
-static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *item, Vec ofs, Vec rot, int flag, float scale) { Item_RenderHandheldByCharacter(item, &ofs, &rot, flag, scale); }
-#define Item_RenderHandheldByCharacter Item_RenderHandheldByCharacter_ByValue
-static inline void Mtx44_TransformVec3_ByValue(void *out, Mtx44 m, Vec v) { Mtx44_TransformVec3((Vec *)out, (float (*)[4])m, &v); }
-#define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
+#include "game/byvalue/Item_RenderHandheldByCharacter.h"
+#include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/RaceContext.h"
 extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, unsigned char id);
 struct SpriteSlot;

@@ -134,9 +134,7 @@ extern void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnable
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
 extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect);
-static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
-#define Item_BounceOffWall Item_BounceOffWall_ByValue
+#include "game/byvalue/Item_BounceOffWall.h"
 extern int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 #ifdef __MWERKS__
 #include "game/DrawEffectCallbacks.h"
@@ -491,8 +489,7 @@ extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot
 extern void Boomerang_LaunchAndTickStateMachine(ItemObject *self, BoomerangWork *w);
 extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject *self, float *tether);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
-static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec t) { Mtx44_Translate(dst, src, &t); }
-#define Mtx44_Translate Mtx44_Translate_ByValue
+#include "game/byvalue/Mtx44_Translate.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
 #ifdef __MWERKS__

@@ -1628,6 +1628,16 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## By-value helpers moved to include/game/byvalue/ (12-24 23:05Z, fable thread)
+
+No function was renamed or moved. 65 units under src/game lost their own
+`X_ByValue` helper lines for thirteen functions and include
+`game/byvalue/X.h` instead (same helper name, same macro). Of the units
+the port patches, DrawEffectCoinFx.c, DrawEffectKartFx.c,
+GabyouItemHeld.cpp and Item_HigeMissile.c fail on the same hunks as
+before (2, 3, 3, 2); GabyouItem.cpp, Item.c, MukadeItem.c and
+objview/Item_MameBlock.c still apply.
+
 ## Duplicate file-local inlines folded (12-24 22:35Z, fable thread)
 
 Static inlines only, no symbol changes. voice/RaceVoice.cpp:

@@ -82,15 +82,11 @@ extern void Mtx44_Scale_Uniform(float scale, Mtx44 dst, const Mtx44 src);
 extern void Matrix4_PreMultiplyRotZ(float angle, Mtx44 dst, const Mtx44 src);
 extern void Matrix4_PreMultiplyRotX(float angle, Mtx44 dst, const Mtx44 src);
 extern void Matrix4_PreMultiplyRotY(float angle, Mtx44 dst, const Mtx44 src);
-extern void Mtx44_Translate(Mtx44 dst, const Mtx44 src, const Vec *offset);
-static inline void Mtx44_Translate_ByValue(Mtx44 dst, const Mtx44 src, Vec offset) { Mtx44_Translate(dst, src, &offset); }
-#define Mtx44_Translate Mtx44_Translate_ByValue
+#include "game/byvalue/Mtx44_Translate.h"
 extern void DbgScene_CopyMatrix3x4Transpose(float *dst, const Mtx44 src);
 extern void Mtx_TransposeToMtx44(Mtx44 dst, const float *src);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Mtx44_TransformVec3(Vec *, const Mtx44, Vec *);
-static inline void Mtx44_TransformVec3_ByValue(Vec *out, const Mtx44 m, Vec in) { Mtx44_TransformVec3(out, m, &in); }
-#define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
+#include "game/byvalue/Mtx44_TransformVec3.h"
 
 /* Built with -inline deferred, which emits functions in reverse: written
  * Parent, Update, TickActive, TickHitResolve to come out in target order. */

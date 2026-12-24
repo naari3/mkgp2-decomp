@@ -12,8 +12,7 @@
 #include "game/DrawEffectSpawn.h"
 #include "game/ItemAlias.h"
 #include "game/KartItem.h"
-static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
-#define Item_BounceOffWall Item_BounceOffWall_ByValue
+#include "game/byvalue/Item_BounceOffWall.h"
 #include "game/SoundMgr_SE.h"
 extern double sin(double);
 extern void Effect_KartJoint15_Res7B_Update(struct DrawEffect *);

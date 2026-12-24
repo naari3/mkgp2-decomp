@@ -2322,8 +2322,6 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
     }
     }
 }
-#ifdef __MWERKS__
-#endif
 
 
 /* ---- ItemCollision_Check.cpp ---- */

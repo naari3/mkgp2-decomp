@@ -798,8 +798,6 @@ void clFlowCup::Draw() {
     }
 }
 #undef self
-#ifdef __MWERKS__
-#endif
 
 /* -inline deferred emits functions in reverse order of definition: these two come first in .text. */
 #include "game/sprite/Sprite.h"
@@ -871,8 +869,6 @@ int clFlowCup::SetTileState(int index, int state) {
     }
     return 1;
 }
-#ifdef __MWERKS__
-#endif
 
 #include "game/FigureSlotPrivate.h"
 
@@ -925,8 +921,6 @@ unsigned char clFlowCup::TickSlot(int index) {
     }
     return 1;
 }
-#ifdef __MWERKS__
-#endif
 
 /* ---- clFlowFigure_Unlocks.c ---- */
 #include "game/types/PlayerData.h"

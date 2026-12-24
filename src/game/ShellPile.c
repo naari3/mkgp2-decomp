@@ -111,8 +111,7 @@ static ShellPileConfig sPile44 = { 72, "item_m_center_joint", "item_m_block_join
 
 #include "game/Mtx_TransposeToMtx44.h"
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
-static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
-#define Mtx44_Translate Mtx44_Translate_ByValue
+#include "game/byvalue/Mtx44_Translate.h"
 
 void ShellPilePiece_Tick(ItemObject *self)
 {

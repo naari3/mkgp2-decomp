@@ -148,8 +148,6 @@ void clFlowFigure::Draw() {
         sprites[2]->Draw();
     }
 }
-#ifdef __MWERKS__
-#endif
 
 /* ---- AttractJoinInput (first in .text: -inline deferred emits in reverse order) ---- */
 #include "game/FlowScene.h"
@@ -207,5 +205,3 @@ int AttractJoin_Poll(void *figure) {
     return self->next;
 }
 }
-#ifdef __MWERKS__
-#endif

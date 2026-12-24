@@ -6984,6 +6984,41 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## By-value helpers in one header each (12-24 23:05Z, fable thread)
+
+- The triple `extern void X(..., Vec *, ...); static inline void
+  X_ByValue(..., Vec v, ...) { X(..., &v, ...); } #define X X_ByValue`
+  stood in every caller (Item_ComputeYawRelativeApproach in 30 files,
+  ItemObject_GetGroundTypeAt 26, Item_BounceOffWall 25, ...). Thirteen of
+  them are now `include/game/byvalue/X.h`: the prototype as the owner
+  header has it, the helper, the macro. 65 units include them and give
+  the same object; the helper's parameter names and a `void *` first
+  parameter do not matter.
+- One header per function, not one for all: a unit often calls one of
+  the functions through the helper and another one through a true
+  by-value prototype (the `#ifdef __MWERKS__` blocks that still differ),
+  and a header that redefined all of them would change those calls.
+- Never include one in the unit that defines the function (Item.c,
+  MathLib.c, SpriteSlot.c, VfxSlot, DrawEffectCallbacks.c): the macro
+  would rename the definition.
+- Removing the old lines by pattern: the prototype pattern must start at
+  column 0 with a type word, or it also deletes call statements (the
+  object then differs, which is how it showed).
+- Three by-value prototypes under `#ifdef __MWERKS__` turned out to be
+  replaceable by the helper after all once the helper came from the
+  header (DrawEffectKartFx.c Mtx44_Translate, KuppaShell
+  DrawEffect_ItemHitOriented_Spawn, TaruItem Item_BounceOffWall).
+- Not done: Vec3_Lerp, VfxSlotMgr_Update, DrawEffect_ItemHitBurst_Spawn
+  (their owner headers already switch between two prototypes), the
+  helpers with fewer than four users, and the other lane's
+  ItemObjectManager.cpp and SoundMgr_SE.c (both give the same object with
+  the headers). Blocks that still differ with the helper keep their true
+  by-value prototype: SpriteSlot_SetTransform and
+  Item_BendVelocityByGroundProbe everywhere, the two ground pitch probes
+  in about half of their users.
+- Thirteen empty `#ifdef __MWERKS__` / `#endif` pairs were removed
+  (FlowPanel.cpp, Item.c, clFlowCup.cpp, clFlowFigure.cpp).
+
 ## Scans for written-out inlines and duplicate inlines (12-24 22:35Z, fable thread)
 
 Three mechanical scans, each followed by "replace one thing, compile the

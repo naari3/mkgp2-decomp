@@ -183,8 +183,7 @@ void StarItem_BoundToVictimTick(ItemObject *, ItemWorkCommon *);
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/clGame.h"
-static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
-#define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
+#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 
 void StarItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
 {

@@ -12,8 +12,7 @@ extern void TripleBladeRing_SetWorldYaw(DrawEffect *e, void *mtx, float yaw);
 #include "game/Item.h"
 #include "game/SpriteSlot.h"
 #include "game/ItemObjectManager.h"
-static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
-#define Mtx44_Translate Mtx44_Translate_ByValue
+#include "game/byvalue/Mtx44_Translate.h"
 extern CameraView g_drawEffectCamera;
 
 void Item_Tick_Magnet(ItemObject *self)
