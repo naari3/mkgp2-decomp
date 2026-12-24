@@ -6936,6 +6936,34 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## A stand-in that prints the whole pool: remove it, compile, read the few strings that move (12-24, fable thread)
+
+clMiyazaki.cpp had an uncalled `PrintPool` that named all 86 strings of the
+unit in pool order. Without it the unit's .rodata was already right up to
+four strings, and each of the four named its own cause:
+
+- two menu titles ("Stream player", "FX player : %s") came out where the
+  menu callback is generated, the target has them between the strings of
+  two later handlers. A string is numbered where its function is generated,
+  also when every call of that function is inlined: the titles belong to
+  static functions defined next to those handlers (CreateNumberMenu takes
+  no argument, OpenFxPlayer holds the effect list's code). The callback's
+  code did not change, except that locals moved into the helper keep their
+  order of declaration (id before menu, or two registers swap).
+- two type names at the very end ("clMenuInput", "clSceneInterface") with
+  no table in the unit: weak tables the linker dropped (it keeps another
+  unit's copy), whose names stay because .rodata is one block. The unit
+  uses the headers' inline destructors (no CLMENUINPUT_DTOR_DEFINED /
+  TESINGLETON_DTOR_SPECIALIZED) and the scene interface without a key
+  function (CLSCENEINTERFACE_WEAK_TABLE).
+
+Method, ten minutes: copy the source without the stand-in, compile it
+(/tmp scratch), compare the two objects' .rodata string by string. Strings
+that only moved point at a helper defined elsewhere in the file; strings
+that are missing and stand 4-aligned at the end are type names of weak
+tables. `tools/fix_at_keys.py --rank HEAD~1 <src>` afterwards, the
+numbering of every literal shifts.
+
 ## A type-info name ahead of the unit's strings means -inline deferred, source reversed (12-24, fable thread)
 
 Scene3D.c matched without `-inline deferred`, functions in .text order, and

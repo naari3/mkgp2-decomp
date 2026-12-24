@@ -1608,6 +1608,18 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## clMiyazaki.cpp without PrintPool (12-24, fable thread)
+
+- `clMiyazaki::PrintPool` (uncalled, marked) is gone.
+- `CreateNumberMenu(const char *)` is `CreateNumberMenu()`; the title is
+  inside it.
+- New static `OpenFxPlayer(unsigned int sub)` (ASSUMED name) holds the code
+  of clMiyazaki_MenuCallback's "effect bank chosen" case.
+- The unit no longer defines CLMENUINPUT_DTOR_DEFINED and
+  TESINGLETON_DTOR_SPECIALIZED and defines CLSCENEINTERFACE_WEAK_TABLE: it
+  emits weak copies of clMenuInput's and clSceneInterface's destructors and
+  tables (dropped at link).
+
 ## Scene3D.c is in source order reversed; FlowDispatcher.cpp writes its texts (12-24, fable thread)
 
 - src/game/Scene3D.c: same functions, same names, defined in the reverse
