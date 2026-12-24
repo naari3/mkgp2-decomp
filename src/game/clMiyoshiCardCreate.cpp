@@ -45,7 +45,6 @@ extern "C" {
 MiyoshiState *g_miyoshiState;
 extern DisplayContext *g_displayContext;
 void MemoryManager_TimedFree(void *);
-void *DisplayContext_Dtor(void *, short);
 }
 struct MiyoshiState {
     int status, selection, counter, character, cc0, cc1, cc2;
@@ -114,7 +113,7 @@ clMiyoshi::~clMiyoshi() {
     g_miyoshiState = 0;
     /* Counterintuitive but authoritative: call when the pointer is NULL. */
     if (g_displayContext == 0) {
-        DisplayContext_Dtor(g_displayContext, 1);
+        delete g_displayContext;
         g_displayContext = 0;
     }
 }

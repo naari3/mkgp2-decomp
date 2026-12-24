@@ -11,9 +11,9 @@ int *g_courseBgmSize;          /* .sbss 0x806D10EC: the same pointer again */
 int *g_courseBgm;              /* .sbss 0x806D10E8 */
 RivalWaypoint *g_soundDirPoint;    /* .sbss 0x806D10E4 */
 int g_courseBgmLeadingZeroWords;  /* .sbss: leading empty entries */
-extern PathEntry *PathManager_GetEntrySubStruct(void *path, int index);
+extern PathEntry *PathManager_GetEntrySubStruct(struct PathManager *path, int index);
 extern RivalWaypoint *Path_LookupMaxProgressOffset(void *path, int index, int depth);
-extern float (*KartDriver_GetKartRootMtx(void *kart))[4];
+extern float (*KartDriver_GetKartRootMtx(struct KartDriver *kart))[4];
 extern void PSMTXCopy(float (*src)[4], float (*dst)[4]);
 extern void PSMTXMultVec(float (*mtx)[4], float *src, float *dst);
 extern double atan2(double, double);
@@ -31,7 +31,7 @@ void SoundDirection_DebugDraw(void) {
 }
 #pragma pop
 
-float CalcSoundDirection(void *kart, void *path, float *outVolume, int index) {
+float CalcSoundDirection(struct KartDriver *kart, struct PathManager *path, float *outVolume, int index) {
     float out[3];
     float vec[3];
     float mtx[3][4];

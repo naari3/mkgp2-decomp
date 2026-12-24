@@ -25,44 +25,7 @@ void operator delete(void *); void operator delete[](void *);
 #include "game/types/clCarObject.h"
 #include "game/StrPcbDevice.h"
 inline nsEffectSteering::clAction::~clAction() {}
-struct ESCounter {
-    int start, end, cur, step;
-    unsigned char active;
-
-    ESCounter() : start(0), end(0), step(0), active(0) {}
-
-    unsigned char Tick()
-    {
-        if (!active) {
-            return 0;
-        }
-        cur += step;
-        if (step > 0) {
-            if (end < cur) {
-                active = 0;
-                cur = end;
-            }
-        } else if (end > cur) {
-            active = 0;
-            cur = end;
-        }
-        return active;
-    }
-    /* Start counting to `frames` again, unless the count is still running. */
-    void Restart(int frames)
-    {
-        if (step > 0) {
-            if (end < start) return;
-        } else if (end > start) {
-            return;
-        }
-        start = 0;
-        cur = start;
-        end = frames;
-        step = 1;
-        active = 1;
-    }
-};
+#include "game/types/EffectSteering.h"
 struct ESRing {
     ESRing(int n) : count(n)
     {
@@ -186,36 +149,9 @@ struct clActionLock : clAction {
 };
 }
 using namespace nsEffectSteering;
-/* The kart's steering-wheel effect (clEffectSteering in its debug text).
- * One clAction per effect type; `input` is the one running, picked by
- * initStandard from `inputMode`. */
-struct EffectSteering {
-    clCarObject *owner;
-    unsigned char mode;
-    ESCounter counter;              /* 0x08 frames the effect runs */
-    int inputMode;                  /* 0x1C */
-    clAction *input;                /* 0x20 */
-    AIOwn<clActionLock> lock;       /* 0x24 mode 1 */
-    AIOwn<clActionVibrate> vibrate; /* 0x28 modes 2 and 4 */
-    AIOwn<clActionViscosity> viscosity; /* 0x2C mode 3 */
-    AIOwn<clActionSplit> split;     /* 0x30 mode 5 */
-    AIOwn<clActionShake> shake;     /* 0x34 mode 6 */
-    AIOwn<clActionInputViscosity> inputViscosity; /* 0x38 mode 7 */
-    AIOwn<clActionScale> scale;     /* 0x3C mode 8 */
-    AIOwn<clActionDelay> delay;     /* 0x40 mode 9 */
-    float speed;                    /* 0x44 the speed the effect hands back */
-    float force;                    /* 0x48 */
-    EffectSteering(clCarObject *, unsigned char);
-    ~EffectSteering();
-    float Speed() { return owner->steerInput; }
-};
+inline float EffectSteering::Speed() { return owner->steerInput; }
 
 extern "C" {
-void KartItem_ResetStrPcbToIdle(void *kart);
-void KartItem_SetStrPcbIntensityFromSpeed(void *kart, float value);
-void KartItem_SetStrPcbForceLevel(void *kart, float value);
-void KartItem_SetStrPcbDamperLevel(void *kart, float value);
-void KartItem_SetStrPcbVibrationLevel(void *kart, float value);
 float StrPcb_GetIntensityScale(struct StrPcb *pcb);
 int abs(int v);
 
@@ -264,17 +200,17 @@ extern "C" float EffectSpeed_TickAndGet(EffectSteering *s)
 
 static inline void ESSetForce(EffectSteering *s, float v)
 {
-    KartItem_SetStrPcbForceLevel(s->owner, v * StrPcb_GetIntensityScale(StrPcb_GetInstance()));
+    s->owner->SetWheelForce(v * StrPcb_GetIntensityScale(StrPcb_GetInstance()));
 }
 
 static inline void ESSetDamper(EffectSteering *s, float v)
 {
-    KartItem_SetStrPcbDamperLevel(s->owner, v * StrPcb_GetIntensityScale(StrPcb_GetInstance()));
+    s->owner->SetWheelDamper(v * StrPcb_GetIntensityScale(StrPcb_GetInstance()));
 }
 
 static inline void ESSetVibration(EffectSteering *s, float v)
 {
-    KartItem_SetStrPcbVibrationLevel(s->owner, v * StrPcb_GetIntensityScale(StrPcb_GetInstance()));
+    s->owner->SetWheelVibration(v * StrPcb_GetIntensityScale(StrPcb_GetInstance()));
 }
 
 
@@ -322,7 +258,7 @@ extern "C" int EffectSteering_InitForDelay(EffectSteering *self, int sample_coun
 }
 void clActionDelay::Reset() { /* 0x8005B43C size:0x54 */
     EffectSteering *s = owner;
-    KartItem_ResetStrPcbToIdle(s->owner);
+    s->owner->ResetWheel();
     s->force = 0.0f;
     ring.writeIndex = 0;
     ring.readIndex = 0;
@@ -357,7 +293,7 @@ void clActionShake::Reset() { /* 0x8005B880 size:0x4C */
     period = 0;
     accum = zero;
     s = owner;
-    KartItem_ResetStrPcbToIdle(s->owner);
+    s->owner->ResetWheel();
     s->force = 0.0f;
 }
 
@@ -376,7 +312,7 @@ extern "C" int EffectSteering_InitForSplit(EffectSteering *self, int value, floa
 
 void clActionSplit::Reset() { /* 0x8005BAB0 size:0x50 */
     EffectSteering *s = owner;
-    KartItem_ResetStrPcbToIdle(s->owner);
+    s->owner->ResetWheel();
     s->force = 0.0f;
     value = 0;
     timer = 0;
@@ -440,7 +376,7 @@ extern "C" int EffectSteering_InitForVibrate_Sub(EffectSteering *self, float dur
 
 void clActionVibrate::Reset() { /* 0x8005C0C4 size:0x38 */
     EffectSteering *s = owner;
-    KartItem_ResetStrPcbToIdle(s->owner);
+    s->owner->ResetWheel();
     s->force = 0.0f;
 }
 
@@ -474,7 +410,7 @@ extern "C" int EffectSteering_InitForLock(EffectSteering *self, float duration, 
 
 void clActionLock::Reset() {
     EffectSteering *s = owner;
-    KartItem_ResetStrPcbToIdle(s->owner);
+    s->owner->ResetWheel();
     s->force = 0.0f;
 }
 
@@ -525,7 +461,7 @@ void clActionDelay::Step() {
 }
 void clActionScale::Reset() {
     EffectSteering *s = owner;
-    KartItem_ResetStrPcbToIdle(s->owner);
+    s->owner->ResetWheel();
     s->force = 0.0f;
 }
 void clActionScale::Step() {
@@ -533,7 +469,7 @@ void clActionScale::Step() {
 }
 void clActionInputViscosity::Reset() {
     EffectSteering *s = owner;
-    KartItem_ResetStrPcbToIdle(s->owner);
+    s->owner->ResetWheel();
     s->force = 0.0f;
 }
 void clActionInputViscosity::Step() {
@@ -551,7 +487,7 @@ void clActionShake::Step() {
         amp = -amp;
     }
     accum += amp;
-    KartItem_SetStrPcbIntensityFromSpeed(owner->owner, accum);
+    owner->owner->SetWheelPosition(accum);
     owner->speed = owner->owner->steerInput;
     owner->force = accum;
     ESSetForce(owner, out);
@@ -580,7 +516,7 @@ void clActionSplit::Step() {
         if (timer <= 0) {
             timer = 0;
             s = owner;
-            KartItem_ResetStrPcbToIdle(s->owner);
+            s->owner->ResetWheel();
             s->force = 0.0f;
             ESSetForce(owner, 0.7f);
             ESSetDamper(owner, 1.0f);
@@ -589,7 +525,7 @@ void clActionSplit::Step() {
 }
 void clActionViscosity::Reset() {
     EffectSteering *s = owner;
-    KartItem_ResetStrPcbToIdle(s->owner);
+    s->owner->ResetWheel();
     s->force = 0.0f;
 }
 void clActionViscosity::Step() {
@@ -623,5 +559,5 @@ void clActionVibrate::Step() {
 void clActionLock::Step() {
     owner->speed = owner->owner->steerInput - offset;
     owner->force = owner->owner->steerInput - offset;
-    KartItem_SetStrPcbIntensityFromSpeed(owner->owner, -offset);
+    owner->owner->SetWheelPosition(-offset);
 }

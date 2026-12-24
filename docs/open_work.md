@@ -115,14 +115,14 @@ SDK and library sources too (`tools/original_asm.json`); that is not work left.
 | Measure | Now | What is left, and what to try next |
 | --- | --- | --- |
 | Vtables the compiler emits from a class | 426 of 426, all with their original name | Done |
-| Type names with one definition | 894 of 898 (4 names, 12-24) | C7ItemOwners, EffectSteering, clFlowCCInterface, clFlowGpPlease. Each was tried and has its reason beside the definition. NameEntry (12-24, `include/game/types/NameEntry.h`) and clCounterInterface are merged. Lane 2's partial views are the section below. |
+| Type names with one definition | 3 names left (12-24 02:25Z, port_readiness) | clFlowCCInterface (FlowCardCheckUnlock_private.h is a fakematch copy whose SlideIn/SlideOut take no argument, fable thread's marks), clFlowGpPlease (clFlow.cpp's size-only stand-in: the real class holds a std::list, and `<list>` makes clFlow emit std::sqrtf's weak statics ahead of their target place, see clFlow.cpp:164), ListNode (KartPreview.cpp and clCSSceneCardBrowse.cpp each spell a std::list node by hand; both lists should become std::list, which may meet the same sqrtf statics). Merged 12-24: EffectSteering (`include/game/types/EffectSteering.h`), NameEntry (`include/game/types/NameEntry.h`, also clRsCard's SetupName), C7ItemOwners (`include/game/types/C7ItemOwners.h`), clCounterInterface. Lane 2's partial views are the section below. |
 | Members still called `unk_` / `field_` | 27 (12-23 evening; 33 before) | BootState's three were AmInfo padding (now pad11/pad16/pad5C). The rest have no reader in game code: KartMovement.h (11, parked unit), KartTuningEntry 0x08/0x0C/0x34/0x54 (the three GetKartTuningEntry callers read only 0x2C, 0x30, 0x50 and the getters), CarObject unkEC/unk100 and KartDriver unk230 (set once in the ctor/Init), KartPreview unkD8 (cleared), LauncherItemWork unk_01C and MovementInit field23/24c/250 (written only). The 3 typedef lines in autodata.h are counted too. |
 | Accesses by byte offset | 2 | one at a time |
 | Initialised data defined by the unit that uses it | 99.3 % (2199413 of 2214186 bytes) | `tools/own_data.py`; `.sdata2` pools: `python3 -I tools/own_pool.py --list` (24 units, each fails for the reason it prints; sorted in `docs/thread_tips.md`, "own_pool.py leftovers") |
 | Data-only units | 65 | they go away as their users own their data |
 | Zero data (.bss / .sbss) no source defines | 33 ranges (36 before 12-23 evening) | section "Zero data" below; owned on 12-23: MameDrink, ModelBank (g_itemModelSet, g_modelBank), DrawEffectPool (all 0x200 slots, g_normal3DWrapMgr), WeatherSystem, clGameMain (g_objCollChecker), FlashFx |
 | Functions with a name | 7602 of 7611 | done: the 9 left are compiler `@N@` thunks |
-| Data symbols with a name | 8418 of 9954 that need one (84.6 %, counted this way since 12-24: named + unnamed ones a source uses by name; left out as unnamed in the original too: 13707 strings, 6513 float/.sdata2 constants, 2664 other literal or pool entries; extab never counted; over every symbol it was 25.6 %) | The 1536 left, by what they are (12-24): 943 pool constants read by name (337 of them only in autodata files) and 332 strings read by name (45 only in autodata) become literals when their unit owns its pool or gets `-rostr` + `tools/str2lit.py`, so they need no name; 239 initialised objects (33 only in autodata) and 22 zero-data objects are the real names still to give (by owning unit, from the use). |
+| Data symbols with a name | 8454 of 9943 that need one (85.0 %, 12-24 02:05Z; counted this way since 12-24: named + unnamed ones a source uses by name; left out as unnamed in the original too: 13707 strings, 6513 float/.sdata2 constants, 2675 other literal or pool entries, switch jump tables and .sbss2 initialiser copies; extab never counted; over every symbol it was 25.6 %) | The 1489 left: about 943 pool constants and 332 strings read by name become literals when their unit owns its pool or gets `-rostr` + `tools/str2lit.py`, so they need no name. The objects that really need a name were 261 (12-24 01:30Z); 36 clMnPopup tables are named, 11 turned out compiler-made; the rest and why are in "Objects still to name" below. |
 | Source units named by address | 1 of 540 | |
 | String data declared as a named object | 492 defined, 1118 extern uses, in 132 files | `python3 -I tools/string_objects.py`; literals go back with `tools/str2lit.py`, unit by unit (add `-rostr` first if the unit lacks it). 184 + 836 of these are in `src/game/autodata` tables and wait for their users. |
 | Function names declared by hand in more than one file | 825 names in 184 owners | `python3 -I tools/owner_header.py survey`, then `write` / `use` one unit at a time |
@@ -530,8 +530,8 @@ boundaries.
 | autodata | Unit | Why it stays |
 |---|---|---|
 | sdata2_806D2380 | Terrain.c | the `const volatile float &` sentinel read needs an object, not a literal |
-| sdata2_806D26E0 | car.cpp | four entries are not floats (lbl_806D26E0, 2798, 27A0, 27D0); car.cpp order tables (lane 1) |
-| sdata2_806D4E48 | Tachometer.c | literal order: RenderDigits' constants come before UpdateDisplaySpeed's in the target, the reverse when compiled (tried 12-24) |
+| sdata2_806D26E0 | car.cpp | generation order: the item-effect handlers' constants open the target's pool (thread_tips "car.cpp data order"); the four non-float entries are a local `static const int` and three constants no code reads |
+| sdata2_806D4E48 | Tachometer.c | literal order: RenderDigits' constants come before UpdateDisplaySpeed's in the target, the reverse when compiled (tried 12-24). Compiled as C++ (`-lang=c++`, extern "C") every function still matches and the order is the same; with `-inline deferred` too. Untested: a dead function in front that read the six constants |
 | sdata2_806D51BC, sdata2_806D52E0 | DrawEffectKartFx | the unit already owns the start of its pool (0x806D51A0); own_pool does not extend an owned range, and the rest is in two files |
 | sdata2_806D5978 | ItemClassTable | no code reads it: the class table's initialisers point at these constants, so own_pool has no literal to write |
 | sdata2_806D7048, 7130, 7300 | clCGameDK, clCGameKP, clCGameMR | each unit already owns the first 8 bytes of its pool; own_pool does not extend an owned range |
@@ -541,12 +541,9 @@ boundaries.
 | sdata2_806D9E20 | clFlowGpPlease | literal order |
 | sdata2_806DA428 | clEnemyRunInterface | a header alias shared with another unit, and a dynamic initializer reads lbl_806DA548 |
 | sdata2_806DA570 | NamCamFlow | `(int)lbl` folds and the stack frame changes (section above) |
-| sdata2_806DA7E0 | clMnCardT01 | weak ChoicePanel copies (fable thread), then literal order |
-| sdata2_806DACA8 | clFlowEntryBT | same as clMnCardT01 |
 | sdata2_806DAEC0 | clCpop | same: it already owns the range after it (0x806DAED8) |
 | sdata2_806DB018 | clCSSceneAccoladeTA | two runs: 6 entries in the middle (0x806DB038..0x806DB064) are read by no code (weak ChoicePanel copies' constants, fable thread) |
 | sdata2_806DB500 | clDNStartDino | Hinoko::Spawn changes registers (section above) |
-| sdata2_806DBE08 | CardCreditFlow | compiled pool longer than the run (weak ChoicePanel constants) |
 | sdata2_806DBF80 | CardPrintFlow | named g_nameKeys*Ptr objects in the run |
 
 **.sdata2 pools read by several units**: sdata2_806D8798 (ChoicePanel's
@@ -586,6 +583,33 @@ table).
   rodata_803BFF40 (clMnCardT0/T00/T01), rodata_803F1C9C (MWRTTI bad_cast
   strings, runtime library), sdata_806CF2F8 (DrawEffect*Fx, DbgMenu),
   sdata_806D09C8 (KartChoiceFinish, PlayerData).
+
+## Objects still to name (lane 3, 12-24)
+
+The 261 initialised and zero-data objects a source still spells by an
+address name (01:30Z): 36 clMnPopup tables are named by their text
+(docs/notes/function_renames.md), 11 were compiler-made (6 switch jump
+tables, 5 .sbss2 initialiser copies) and no longer count. The 214 left are
+listed with their source read/write counts in `docs/notes/data_to_name.tsv`.
+No name is guessed: an object gets one only when its readers show what it
+is.
+
+- **74 with no reader in any source** (defined, or only written): their
+  meaning cannot be checked, so they keep the address name. Kinds: variables
+  only ever set (SetCourseParams_data_806CF10C, BtMode_Init_*, VSMode_Init_*,
+  NamCam_GetImageHandle_bss_806D1074, DMAChannelManager_Init_data_806CEF20,
+  DemoFlow_ResetTwoFlags_bss_806D14A4, the TornadoEffect_bss_806D10A8
+  counter); objects only a static initializer sets (clFlowCard_bss_806D1860..
+  186C, clCSSceneAccoladeTA_bss_806D1A68..1A74); hand-built type_info of the
+  stand-in view classes (*_RTTI_*, whose real class names are not known);
+  tables kept for their bytes (sUnusedDefs_803733D8, BootDispatcher's three,
+  the autodata remnants in "Data left in src/game/autodata").
+- **140 with readers**, not yet looked at one by one. Most are tables read by
+  position: the attract and AccoladeTA sprite key tracks (each names only the
+  sprite it animates by index in a script table), CourseEnvironment's zone
+  tables (reached through the pool base), the ContinueScene and card tables.
+  Next: name those whose reader gives the meaning (a function that returns
+  the entry, a field name), as for clMnPopup.
 
 ## Not remaining work
 

@@ -18,7 +18,7 @@ public:
 class BootNotice {
 public:
     int remaining;
-    void *display;
+    DisplayContext *display;
     BootNotice() {
         remaining=599;
         if (!g_displayContext) g_displayContext=new DisplayContext;
@@ -26,7 +26,7 @@ public:
     }
     ~BootNotice() {
         if (!g_displayContext) {
-            DisplayContext_Dtor(g_displayContext,1);
+            delete g_displayContext;
             g_displayContext=0;
         }
     }

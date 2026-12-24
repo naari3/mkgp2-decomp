@@ -99,7 +99,6 @@ unsigned char BootPCBCheck_Poll();
 #include "game/PCBCheck.h"
 int BootNotice_CheckEnterCondition();
 void DisplayContext_Flush(void *);
-void DisplayContext_Dtor(void *,int);
 extern void (*g_dvdLoadCallback)();
 
 extern BackupData g_backupData;
@@ -137,7 +136,8 @@ unsigned char g_backupBufferCopyEnabled = 1;
 #define SAFE (1.0f / 60.0f)
 extern BootVI HSD_VIData;
 BootColor g_frameClearColor = { 0, 0, 0, 0xFF };
-extern void *g_displayContext, *g_clGameInstance;
+extern struct DisplayContext *g_displayContext;
+extern void *g_clGameInstance;
 extern char *g_bootTextChars;
 extern unsigned int g_bootTextCols, g_bootTextRows, g_bootTextCells;
 
@@ -549,9 +549,9 @@ extern "C" void BootDispatcher(unsigned char *serviceMode)
     InputMgr_Init();
     StrPcb_EnsureInstance();
     BackupData *calibration = &g_backupData;
-    JvsInput_SetSteeringCalibration(calibration->steerCalib);
-    JvsInput_SetAccelCalibration(calibration->accelCalib);
-    JvsInput_SetBrakeCalibration(calibration->brakeCalib);
+    clInputJAMMA::SetSteeringCalibration(calibration->steerCalib);
+    clInputJAMMA::SetAccelCalibration(calibration->accelCalib);
+    clInputJAMMA::SetBrakeCalibration(calibration->brakeCalib);
     StrPcb_SetPositionTarget(StrPcb_GetInstance(),(short)calibration->posCalib);
     StrPcb_SetIntensityMode(StrPcb_GetInstance(),config->steeringPower);
     ClSound_InitSoundSystem();

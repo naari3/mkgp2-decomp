@@ -47,34 +47,7 @@ typedef Matrix44 FxMatrix;
 extern "C" {
 }
 
-namespace nsCarBodyDamage {
-class clDamageAction;
-class clDamage;
-class clTornadoDamage;
-class clFlyDamage;
-class clSlipDamage;
-class clTractorBeamDamage;
-}
-
-/* The car body's damage actions: one of each, owned through C7Owner. */
-struct C7ItemOwners {
-    clCarObject *kart;
-    C7Owner<nsCarBodyDamage::clDamage> impact;
-    C7Owner<nsCarBodyDamage::clTornadoDamage> quake;
-    C7Owner<nsCarBodyDamage::clFlyDamage> jump;
-    C7Owner<nsCarBodyDamage::clSlipDamage> damp;
-    C7Owner<nsCarBodyDamage::clTractorBeamDamage> spin;
-    nsCarBodyDamage::clDamageAction *active; /* the running action, 0 when none */
-    C7ItemOwners(clCarObject *);
-    ~C7ItemOwners();
-
-    bool IsLanded() {
-        if (kart->IsAirborne() == 1 || kart->IsJumping() == 1) {
-            return true;
-        }
-        return false;
-    }
-};
+#include "game/types/C7ItemOwners.h"
 
 namespace nsCarBodyDamage {
 

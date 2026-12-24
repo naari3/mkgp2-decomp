@@ -65,8 +65,8 @@ int JObj_IsForwardDotBelowThreshold(KartDriver *o, Vec3 *from, Vec3 *to)
     return 0;
 }
 
-void JObj_Show(void *character, void *joint, unsigned int flags);
-void JObj_Hide(void *character, void *joint, unsigned int flags);
+void JObj_Show(struct clNormal3D *obj, struct HSD_JObj *jobj, unsigned int flags);
+void JObj_Hide(struct clNormal3D *obj, struct HSD_JObj *jobj, unsigned int flags);
 
 
 /* JObj_SetExpressionByIndex @ 0x8003DDAC: show the bazooka accessory's
@@ -185,7 +185,7 @@ static inline void ClearCurrentItem(KartDriver *kart)
 extern void PSMTXCopy(const Mtx src, Mtx dst);
 extern void PSMTXRotRad(Mtx m, char axis, float rad);
 extern void PSMTXConcat(const Mtx a, const Mtx b, Mtx ab);
-extern void Object_BindMatrixSource(void *obj, Mtx m, int flag);
+extern int Object_BindMatrixSource(clNormal3D *obj, Mtx m, HSD_JObj *jobj);
 extern void Object_DriveAnimMatrix(clNormal3D *obj);
 #ifdef __MWERKS__
 extern void ItemObject_WritePositionTo(struct ItemObject *obj, Vec3 v);
@@ -647,13 +647,13 @@ int RenderObj_CleanupItem(KartDriver *kart, int cleanupMode)
 
 #include "game/types/KartDriver.h"
 
-extern struct clCarObject *GetPlayerCarObject(void *item);
+extern struct clCarObject *GetPlayerCarObject(void);
 #include "game/car.h"
 
 /* 0x8003F2D8: pass a parameter to the player car's render object and ISE. */
 void KartItem_BroadcastParamToCarAndISE(KartDriver *item, int param)
 {
-    clCarObject *car = GetPlayerCarObject(item);
+    clCarObject *car = GetPlayerCarObject();
     clRubStar *target;
 
     if (car != 0) {
@@ -2848,8 +2848,6 @@ int KartDriver::InitFull(int id,int characterId,float (*matrix)[4],int slot,int 
 
 extern "C" {
 #include "game/MemoryManager_Alloc.h"
-void Object_DtorWithGXSync(void *obj, int flags);
-void ItemEffectBus_Dtor(void *obj, int flags);
 
 extern clShadow *g_raceCamera;
 }
@@ -2868,19 +2866,19 @@ KartDriver::~KartDriver()
     int i;
 
     DetachModel();
-    Object_DtorWithGXSync(lodFar, 1);
-    Object_DtorWithGXSync(lodMid, 1);
-    Object_DtorWithGXSync(model, 1);
-    Object_DtorWithGXSync(driver, 1);
-    Object_DtorWithGXSync(animation, 1);
-    Object_DtorWithGXSync(other, 1);
+    delete lodFar;
+    delete lodMid;
+    delete model;
+    delete driver;
+    delete animation;
+    delete other;
     delete homingMarker;
-    ItemEffectBus_Dtor(itemBus, 1);
-    Object_DtorWithGXSync(shadow, 1);
+    delete itemBus;
+    delete shadow;
     delete tireFX;
-    MemoryManager_TimedFree(effectState);
-    Object_DtorWithGXSync(ponytail, 1);
-    MemoryManager_TimedFree(itemStats);
+    delete effectState;
+    delete ponytail;
+    delete itemStats;
     delete fAllDisp;
     delete mslDisp;
     delete rubDisp;
@@ -2889,9 +2887,9 @@ KartDriver::~KartDriver()
         delete seSlots[i];
     }
     for (i = 0; i < 49; i++) {
-        Object_DtorWithGXSync(parts[i], 1);
+        delete parts[i];
     }
-    Object_DtorWithGXSync(accessory, 1);
+    delete accessory;
     accessory = 0;
     RaceSlot_SetDriverPtr((int)(unsigned long)raceSlot, 0);
 }

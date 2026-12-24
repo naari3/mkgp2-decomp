@@ -80,12 +80,7 @@ void DebugOverlay_KartPhysicsForLocalPlayer(void) {
 }
 #pragma exceptions reset
 /* ---- was UseItem__11clCarObjectFif.c (0x8004A0A4): reads this unit's pool (0.1f) ---- */
-/* The car body's damage actions (CarBodyDamage.cpp, defined there). */
-struct C7ItemOwners {
-    char opaque[0x1c];
-    C7ItemOwners(clCarObject *kart);
-    ~C7ItemOwners();
-};
+#include "game/types/C7ItemOwners.h"
 /* The kart's second item lane (clCarObject +0x50). */
 struct ItemSecondaryLane {
     clCarObject *owner;          /* 0x0 */
@@ -354,7 +349,6 @@ extern unsigned int g_ezTopUseMenuSystem;
 extern void *g_shadowAreaMgr;
 extern void *g_rankLog;
 extern const int lbl_806D26E0[1];
-extern const float lbl_806D26E4;
 extern const float lbl_806D26E8;
 extern const float lbl_806D26EC; /* 0.0f */
 extern const float lbl_806D26F0;
@@ -362,7 +356,6 @@ extern const float lbl_806D26F4;
 extern unsigned int lbl_806D26F8;
 extern const float lbl_806D26FC; /* 1.0f */
 extern const float lbl_806D2700;
-extern float lbl_806D2704;
 extern const float lbl_806D2708;
 extern unsigned int lbl_806D270C;
 extern unsigned int lbl_806D2710;
@@ -374,45 +367,18 @@ extern const double lbl_806D2728; /* 3.0 */
 extern const float lbl_806D2730;
 extern const float lbl_806D2734;
 extern const float lbl_806D2738;
-extern const float lbl_806D273C;
 extern const float lbl_806D2740;
 extern const float lbl_806D2744;
-extern unsigned int lbl_806D2748;
-extern const float lbl_806D274C;
-extern const float lbl_806D2750;
-extern const float lbl_806D2754;
-extern const float lbl_806D2758;
-extern const float lbl_806D275C;
-extern const float lbl_806D2760;
-extern const float lbl_806D2764;
-extern const float lbl_806D2768;
 extern const float lbl_806D276C;
-extern const float lbl_806D2770;
-extern unsigned int lbl_806D2774;
-extern const float lbl_806D2778;
-extern unsigned int lbl_806D277C;
-extern unsigned int lbl_806D2780;
 extern const float lbl_806D2784;
 extern const float lbl_806D2788;
-extern const double lbl_806D2790; /* 0x4330000080000000 int-to-float cookie */
-extern unsigned int lbl_806D2798;
-extern unsigned int lbl_806D27A0;
-extern unsigned int lbl_806D27A8;
 extern float lbl_806D27AC;
 extern float lbl_806D27B0;
-extern unsigned int lbl_806D27B4;
-extern unsigned int lbl_806D27B8;
-extern unsigned int lbl_806D27BC;
-extern unsigned int lbl_806D27C0;
-extern unsigned int lbl_806D27C4;
 extern const float lbl_806D27C8; /* 1e+06f (ScopedTimer divisor) */
-extern unsigned int lbl_806D27D0;
 extern const float lbl_806D27D8;
 extern const float lbl_806D27E4;
 extern const float lbl_806D27E8;
 extern const float lbl_806D27EC;
-extern const float lbl_806D27F0;
-extern const float lbl_806D27F4;
 
 /* --- extern decls: large-data refs (@ha/@l pairs) --- */
 /* Open array (`[]`) avoids sda21 strict-mode link errors when a future */
@@ -1236,11 +1202,7 @@ struct SpeedInitOwner {
     SpeedInitOwner(clCarObject *kart);
     ~SpeedInitOwner();
 };
-struct EffectSteering {
-    char opaque[0x4c];
-    EffectSteering(clCarObject *, unsigned char);
-    ~EffectSteering();
-};
+#include "game/types/EffectSteering.h"
 #include "game/types/KartEffectFadeTransit.h"
 #include "game/types/clPlayCamera.h"
 #include "game/InputCmd.h"
