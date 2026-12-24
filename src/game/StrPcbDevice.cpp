@@ -10,9 +10,9 @@ typedef struct StrPcbChanStatus {
 } StrPcbChanStatus;
 extern u8 g_strPcbOutputPacket[0xC];
 extern u8 g_strPcbRxLog[0x24];
-extern void *AmJvs_GetNodeCount(void);
-extern void AmJvs_GetErrorStats(void *chan, StrPcbChanStatus *status);
-extern int AmJvs_SetGpOut(void *chan, int count, u8 *data);
+extern long AmJvs_GetNodeCount(void);
+extern void AmJvs_GetErrorStats(long node, StrPcbChanStatus *status);
+extern int AmJvs_SetGpOut(long node, unsigned char n, u8 *data);
 extern int sprintf(char *buf, const char *fmt, ...);
 extern int AmUart_PutByte(int chan, u8 data);
 extern void *memcpy(void *dst, const void *src, unsigned long n);
@@ -209,7 +209,7 @@ void StrPcb_DrainInputBuffer(void);
 void StrPcb_StateTick(StrPcb *pcb)
 {
     StrPcbChanStatus status;
-    void *chan;
+    long node;
 
     if (pcb->linkState == 4) {
         pcb->status &= 0x7F;
@@ -234,9 +234,9 @@ void StrPcb_StateTick(StrPcb *pcb)
         pcb->status &= 0x7F;
     }
     pcb->statusSent = pcb->status;
-    chan = AmJvs_GetNodeCount();
-    AmJvs_GetErrorStats(chan, &status);
-    if (AmJvs_SetGpOut(chan, 1, &pcb->status) != 0 || status.errorCount >= 10) {
+    node = AmJvs_GetNodeCount();
+    AmJvs_GetErrorStats(node, &status);
+    if (AmJvs_SetGpOut(node, 1, &pcb->status) != 0 || status.errorCount >= 10) {
         pcb->commError = 1;
         pcb->stickyError = 1;
         pcb->linkState = 4;
