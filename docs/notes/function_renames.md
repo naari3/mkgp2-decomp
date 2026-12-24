@@ -1608,6 +1608,19 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## Scene3D.c is in source order reversed; FlowDispatcher.cpp writes its texts (12-24, fable thread)
+
+- src/game/Scene3D.c: same functions, same names, defined in the reverse
+  order (the unit is built `-inline deferred`). Gone: the uncalled
+  `clCamera::PrintTypeName` (also from include/game/types/clCamera.h),
+  g_cobjErrorRule, g_cobjNotPerspectiveMsg, g_lineDumpHeader,
+  g_lineDumpPoint, g_lineDumpEnd (string literals now), cameraOrigin and
+  CObj_GlobalProjPushFrame_rodata_802E96B8 (one static `s_cameraOrigin`).
+- src/game/FlowDispatcher.cpp: kFlowDebugText (a 380-byte block read by
+  offset) is gone; the texts are string literals and "application\n" is the
+  static `s_applicationLabel`. The inline copy of the speed curve table is
+  `#include "game/speed_curves.h"`.
+
 ## The item units own their tables and joint names (12-24, fable thread)
 
 - `src/game/autodata/rodata_8032D9C8.c` is gone. New header

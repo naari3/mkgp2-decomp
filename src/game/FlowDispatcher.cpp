@@ -3,74 +3,21 @@
 #include "game/clsound/ClSound.h"
 #include "game/FlowDispatcher_private.h"
 
-/* .rodata 0x802E89A0..0x802E8F38: a float table, the build stamp and the
- * dispatcher's debug messages (read as offsets from sSpeedCurves, the copy of the
- * speed_curves.h table, and from kFlowDebugText). */
+/* .rodata 0x802E89A0..0x802E8F38: the shared speed curve table, the build
+ * stamp, the label the constructor prints, then the string literals of the
+ * functions. The label is a named object: the constructor loads it by its
+ * own address, not through the section base the literals use, and it lies
+ * ahead of the literals of functions generated before the constructor. */
+#include "game/speed_curves.h"
 extern "C" {
-static const float sSpeedCurves[255] = {
-    1.0f, 0.7f, 0.9f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
-    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
-    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
-    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
-    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
-    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
-    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
-    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
-    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
-    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
-    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
-    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
-    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f,
-    66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f,
-    66.66667f, 0.0f, 0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f,
-    66.66667f, 3000.0f, 66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f,
-    0.0f, 500.0f, 66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f,
-    66.66667f, 4000.0f, 66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f,
-    66.66667f, 1000.0f, 66.66667f, 2000.0f, 66.66667f, 3000.0f, 66.66667f, 4000.0f,
-    66.66667f, 5000.0f, 66.66667f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f,
-    83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f,
-    83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f,
-    83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f,
-    0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f,
-    83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f,
-    83.333336f, 1000.0f, 83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f,
-    83.333336f, 5000.0f, 83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f,
-    83.333336f, 2000.0f, 83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f,
-    83.333336f, 0.0f, 0.0f, 500.0f, 83.333336f, 1000.0f, 83.333336f, 2000.0f,
-    83.333336f, 3000.0f, 83.333336f, 4000.0f, 83.333336f, 5000.0f, 83.333336f
-};
 extern const char *const g_buildStampLabel;
 const char *const g_buildStampLabel = "BUILD Feb  6 2007 : 08:25:20";
 extern "C" const char g_emptyLabel[] = "";
-extern const char kFlowDebugText[380] =
-    "application\n\0\0\0\0"
-    "return main menu\n\0\0\0"
-    "--- construct before ---\n\0\0\0"
-    "--- construct after ---\n\0\0\0\0"
-    "JOB    ave  %f\0\0"
-    "DRAW   ave  %f\0\0"
-    "RENDER ave  %f\0\0"
-    "SYNC        %f\0\0"
-    "ALL         %f\0\0"
-    "clRom          %04d\0"
-    "cLNormal3DWrap %04d\0"
-    "all alloc memory %d[kb]\0"
-    "max alloc memory %d[kb]\0"
-    "memory block     %d\0"
-    "all %2.5f\0\0\0"
-    "CARD REMAIN %d\n\0"
-    "draw after 0\n\0\0\0"
-    "run after 0\n\0\0\0\0"
-    "end of application\n\0"
-    "jump to test mode\n\0"
-    "";
+static const char s_applicationLabel[] = "application\n";
 }
 
 extern "C" void Flow_TransitionTo(FlowDispatcher *self, int index)
 {
-    const char *text = (const char *)sSpeedCurves;
     if (self->currentIndex != -4) {
         if (self->current) {
             delete self->current;
@@ -83,7 +30,7 @@ extern "C" void Flow_TransitionTo(FlowDispatcher *self, int index)
     ++self->cleanupTag;
     SceneFlow_SetCleanupTag(self->cleanupTag);
     if (index == -4) {
-        DebugPrintf(text + 0x42c);
+        DebugPrintf("return main menu\n");
         self->currentIndex = -4;
         self->current = self->menu;
     } else {
@@ -102,11 +49,11 @@ extern "C" void Flow_TransitionTo(FlowDispatcher *self, int index)
         } else {
             self->currentIndex = index;
         }
-        DebugPrintf(text + 0x440);
+        DebugPrintf("--- construct before ---\n");
         int size = HeapStats_DumpForTag(g_emptyLabel, 0);
         DebugPrintf(self->entries[self->currentIndex].name);
         self->current = self->entries[self->currentIndex].create();
-        DebugPrintf(text + 0x45c);
+        DebugPrintf("--- construct after ---\n");
         HeapStats_DumpForTag(g_emptyLabel, size);
     }
 }
@@ -126,7 +73,6 @@ void DebugOverlay_KartPhysicsForLocalPlayer();
 }
 extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
 {
-    const char *text = (const char *)sSpeedCurves;
     float frame;
     float update;
     float draw;
@@ -142,11 +88,11 @@ extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
         self->total[0] += update;
         self->total[1] += draw;
         self->total[2] += frame - (update + draw);
-        OverlayText(1, 0, 2, text + 0x478, self->average[0]);
-        OverlayText(1, 0, 3, text + 0x488, self->average[1]);
-        OverlayText(1, 0, 4, text + 0x498, self->average[2]);
-        OverlayText(1, 0, 5, text + 0x4a8, other);
-        OverlayText(1, 0, 6, text + 0x4b8, frame);
+        OverlayText(1, 0, 2, "JOB    ave  %f", self->average[0]);
+        OverlayText(1, 0, 3, "DRAW   ave  %f", self->average[1]);
+        OverlayText(1, 0, 4, "RENDER ave  %f", self->average[2]);
+        OverlayText(1, 0, 5, "SYNC        %f", other);
+        OverlayText(1, 0, 6, "ALL         %f", frame);
         if (self->frames >= 60) {
             self->average[0] = self->total[0] / self->frames;
             self->average[1] = self->total[1] / self->frames;
@@ -169,8 +115,8 @@ extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
         Profiler_DrawBar(2, 10, 39);
         Profiler_DrawBar(2, 11, 19);
         Profiler_DrawBar(2, 12, 15);
-        OverlayText(1, 2, 16, text + 0x4c8, clRom_GetActiveCount());
-        OverlayText(1, 2, 17, text + 0x4dc, cLNormal3DWrap_Mgr_GetPeakActiveCount());
+        OverlayText(1, 2, 16, "clRom          %04d", clRom_GetActiveCount());
+        OverlayText(1, 2, 17, "cLNormal3DWrap %04d", cLNormal3DWrap_Mgr_GetPeakActiveCount());
         break;
     case 3:
         Profiler_DrawBar(2, 0, 22);
@@ -204,9 +150,9 @@ extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
         MemoryHeap_GetStats(__OSCurrHeap, &total, &used, &count);
         total /= 1024;
         used /= 1024;
-        OverlayText(1, 0, 2, text + 0x4f0, total);
-        OverlayText(1, 0, 3, text + 0x508, used);
-        OverlayText(1, 0, 4, text + 0x520, count);
+        OverlayText(1, 0, 2, "all alloc memory %d[kb]", total);
+        OverlayText(1, 0, 3, "max alloc memory %d[kb]", used);
+        OverlayText(1, 0, 4, "memory block     %d", count);
         break;
     case 8:
         Profiler_DrawBar(2, 0, 7);
@@ -238,7 +184,7 @@ extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
         accumulated += Profiler_DrawBar(2, 15, 29);
         accumulated += Profiler_DrawBar(2, 16, 40);
         accumulated += Profiler_DrawBar(2, 17, 39) - 5.0f * (0.16666667f * drawTime);
-        OverlayText(1, 2, 20, text + 0x534, accumulated);
+        OverlayText(1, 2, 20, "all %2.5f", accumulated);
         break;
     }
     case 10: ClSound_DrawDebugEvents(); break;
@@ -246,7 +192,7 @@ extern "C" void DebugOverlay_Dispatch(FlowDispatcher *self)
     case 12: DebugOverlay_KartPhysicsForLocalPlayer(); break;
     case 13:
         OverlayText(1, 2, 2, g_buildStampLabel);
-        OverlayText(1, 2, 3, text + 0x540, g_playerData.playsLeft);
+        OverlayText(1, 2, 3, "CARD REMAIN %d\n", g_playerData.playsLeft);
         break;
     }
 }
@@ -302,7 +248,6 @@ void CreditHud_Draw(CreditHud *);
 #include "game/types/ScopedTimer.h"
 extern "C" void MainGameLoop(FlowDispatcher *self)
 {
-    const char *text = (const char *)sSpeedCurves;
     unsigned char error = 0;
     while (!error) {
         DebugOverlay_Dispatch(self);
@@ -315,16 +260,16 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
                 ScopedTimer draw(2);
                 Scene_Draw(self->current);
                 SpriteHandlePool_GC();
-                if (!self) DebugPrintf(text + 0x550);
+                if (!self) DebugPrintf("draw after 0\n");
             }
             Frame_PostDraw_BackupBuffer();
             {
                 ScopedTimer update(6);
                 int next = Vtable_CallSlot2(self->current);
-                if (!self) DebugPrintf(text + 0x560);
+                if (!self) DebugPrintf("run after 0\n");
                 if (next != -2) {
                     if (next == -3) {
-                        DebugPrintf(text + 0x570);
+                        DebugPrintf("end of application\n");
                         break;
                     }
                     GXDrawDone();
@@ -340,7 +285,7 @@ extern "C" void MainGameLoop(FlowDispatcher *self)
             ScopedTimer update(6);
             Frame_UpdatePerFrameState();
             if (ServiceButton_Handler() == 1) {
-                DebugPrintf(text + 0x584);
+                DebugPrintf("jump to test mode\n");
                 break;
             }
             {
@@ -419,7 +364,7 @@ extern "C" void DebugLog_LvIdMsg(int lv, int id, const char *msg);
 inline FlowDispatcher::FlowDispatcher(const FlowEntry *t, int s) {
     entries = t;
     currentIndex = s;
-    DebugPrintf(kFlowDebugText);
+    DebugPrintf(s_applicationLabel);
     HeapStats_DumpForTag(g_emptyLabel, 0);
     menu = (FlowObject *)new clMenu((MenuEntry *)entries);
     if (s == -4) {
@@ -439,7 +384,7 @@ inline FlowDispatcher::FlowDispatcher(const FlowEntry *t, int s) {
     frames = 0;
     cleanupTag = 0;
     HeapStats_DumpForTag(g_emptyLabel, 0);
-    DebugPrintf(kFlowDebugText);
+    DebugPrintf(s_applicationLabel);
     DebugLog_LvIdMsg(0, 0, g_emptyLabel);
 }
 

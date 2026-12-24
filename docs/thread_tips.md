@@ -6936,6 +6936,34 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## A type-info name ahead of the unit's strings means -inline deferred, source reversed (12-24, fable thread)
+
+Scene3D.c matched without `-inline deferred`, functions in .text order, and
+needed an uncalled `clCamera::PrintTypeName() { DebugPrintf("clCamera"); }`
+to put the class name at 0x802E96C4, ahead of the strings of the first
+functions (the compiler by itself wrote the name last). The original is the
+same file under `-inline deferred` with its functions in the reverse order
+(constructor first, CObj_UpdatePerspParam last):
+
+- at the end of a deferred file the table of the class queued last is
+  written first, and its type-info name with it, so the name lands right
+  behind the parse-time objects (here the zero vector) and ahead of every
+  function's strings;
+- the functions are then generated last-defined first, which gives the
+  .text order and the string order of the target at once.
+
+Checks that cost a minute before reordering anything: compile the file as it
+is with `-inline deferred` added and the stand-in removed
+(/tmp-style scratch, see tools/own_pool.py's compile helper). If every
+function keeps its size, .rodata is [objects][class name][strings in exact
+reverse function order] and .text is the mirror image, the reversed source
+will match. The unit then needed `"#preserve_comment": "1"` (its pool has
+doubles and the block has a `global:` rename).
+
+Other units with an uncalled function that only places strings ("Uncalled
+function that only places strings or literals" in docs/open_work.md's mark
+table) are the candidates for the same reading.
+
 ## C units with joint names in .rodata were built with read-only strings (12-24, fable thread)
 
 Item.c, ItemObject_Tick.c and ItemObject_Teresa.c read joint names and

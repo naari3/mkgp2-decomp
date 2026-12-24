@@ -412,10 +412,10 @@ used to force an order.
   arrays; DK, KP and RB are other types). clGame.c's g_courseCoinTables is
   `CoinSpawn *` and Sci2Card_ReceiptTables' g_printGlyphs `unsigned char *`
   since 12-23 evening.
-  FlowDispatcher.cpp still prints its debug messages as `text + 0x42c` off
-  sSpeedCurves (the .rodata base) and kFlowDebugText: as literals they would
-  have to come out in kFlowDebugText's order ("application\n" first, which no
-  function before the inline constructor uses), not tried yet.
+  FlowDispatcher.cpp's debug messages are string literals since 12-24;
+  "application\n" stays a named object (the constructor loads it by its own
+  address and it lies ahead of the literals; as a literal of the inline
+  constructor it comes out last, also with the constructor defined first).
 - **Owner header prototypes that differ from their definitions** (12-23,
   lane 2): `python3 -I tools/proto_mismatch.py` lists 130. Most are the
   Vec / Vec3 / Vec3f / float * family or int vs unsigned char (the second
