@@ -285,7 +285,7 @@ void CourseBgm_Free(void);
 #include "game/MemoryManager_Alloc.h"
 }
 
-static inline void *DrawMan() { return SINGLETON_INSTANCE(g_drawManager); }
+static inline struct clDrawManager *DrawMan() { return SINGLETON_INSTANCE(g_drawManager); }
 
 static inline void *ItemBoxMgr() { return SINGLETON_INSTANCE(g_itemBoxManager); }
 

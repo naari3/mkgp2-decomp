@@ -460,6 +460,10 @@ static inline void* PresentOrNull(void* p) {
     if (!p) p = 0;
     return p;
 }
+static inline clDrawManager *PresentOrNull(clDrawManager *p) {
+    if (!p) p = 0;
+    return p;
+}
 
 /* -inline deferred: functions are emitted in reverse source order. */
 clCGameYI::clCGameYI() {

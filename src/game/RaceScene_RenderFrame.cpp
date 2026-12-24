@@ -44,7 +44,7 @@ void DrawEffect_TickAndCull(void);
 void HSD_StateInvalidate(int mask);
 }
 
-static inline void *DrawMan(void)
+static inline struct clDrawManager *DrawMan(void)
 {
     if (g_drawManager == 0) {
         return 0;

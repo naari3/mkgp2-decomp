@@ -2248,3 +2248,8 @@ FindContainingOBB as defined (struct WarpDashMgr *), for C callers that cannot i
 WarpDashMgr.h; WarpDashMgr.cpp, Item.c, RivalRun.cpp and car.cpp use it. clEnemyThink.cpp
 (postponed type) keeps its void * copies.
 2026-12-24 (lane 2): SpriteSlot.object is a struct clNormal3D * (the slot model).
+2026-12-24 (lane 1): clDrawManager.h: the four clDrawMan_* bucket functions take the
+clDrawManager * they are defined with (DrawManager is clDrawManager's typedef). The DrawMan()
+inlines of RaceScene_RenderFrame / BtMode_RenderFrame / RaceScene_RenderPass return
+clDrawManager *, and CoinChallenge.cpp has a clDrawManager overload of PresentOrNull.
+clCSSceneAttract.cpp keeps its VObj declarations.
