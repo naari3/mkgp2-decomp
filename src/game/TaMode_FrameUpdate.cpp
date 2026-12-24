@@ -33,6 +33,11 @@ class clCarObject;
 struct PathManager;
 struct WeatherSystem;
 class clShadow;
+/* One recorded frame of the time-attack ghost (16 bytes). */
+struct TaGhostFrame {
+    float steer, accel, brake;
+    signed char started, item, coins, pad;
+};
 namespace tafu {
 /* Time-attack update, 0x800A2B90..0x800A38F8. */
 #include "game/Scene3D.h"
@@ -291,7 +296,7 @@ clGameTimeAttack::clGameTimeAttack() {
         g_taGhostHandle = RegisterGhost(matrix, g_taGhostCar->GetDriver());
         g_taGhostItemUses = 3;
         g_taGhostFileData = DVDFile_LoadSync(ghost.file);
-        g_taGhostCursor = g_taGhostFileData;
+        g_taGhostCursor = (TaGhostFrame *)g_taGhostFileData;
         g_taGhostFrameCount = ghost.size;
         if (g_taGhostCar) {
             KartMovement_EquipItem(g_taGhostCar->GetDriver(), 0x17);

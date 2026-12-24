@@ -4,10 +4,6 @@
 #include "game/clsound/ClSound.h"
 #include "game/singleton.h"
 #include "game/types/PlayerData.h"
-struct TaGhostFrame {
-    float steer, accel, brake;
-    signed char started, item, coins, pad;
-};
 #include "game/types/Vec.h"
 
 #include "game/types/clInputInterface.h"
@@ -100,11 +96,7 @@ extern ::ItemSelectChildSprite *g_taSound;
 extern ::PathManager *g_taPathManager;
 extern ::clCarObject *g_taGhostCar;
 extern ::clShadow *g_raceCamera;
-#ifdef __MWERKS__
-extern TaGhostFrame *g_taGhostCursor;
-#else /* this namespace sees g_taGhostCursor with another type: a view of the same object */
-static TaGhostFrame * &g_taGhostCursor = *(TaGhostFrame * *)&::g_taGhostCursor;
-#endif
+extern ::TaGhostFrame *g_taGhostCursor;
 extern unsigned long g_taGhostFrameCount;
 #ifdef __MWERKS__
 extern unsigned int g_taGhostFrame;
