@@ -191,17 +191,6 @@ static inline void DevSend(void* buf, u32 addr, u8 id) {
     }
 }
 
-static inline void DevClear(u32 addr, NetDev* dev) {
-    u8 raw[0x40];
-    void* buf = ALIGN32(raw);
-    u8 id = dev->id;
-    memset(buf, 0, 0x20);
-    if ((g_amNetTrace[0].flags & 2) && id == 0xA9) {
-        TraceAdd('C', 'L', buf, addr, 0x20);
-    }
-    DevSend(buf, addr, id);
-}
-
 static inline void DevPoke(u32 addr, u32 val) {
     u8 raw[0x40];
     void* buf = ALIGN32(raw);

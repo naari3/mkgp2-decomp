@@ -586,17 +586,6 @@ static inline void WriteDeviceWord(u32 addr, u32 val) {
     DevPoke(addr, val);
 }
 
-static inline void InitializeDevSend(void* buf, u32 addr, u8 id) {
-    if ((g_amNetTrace[0].flags & 1) && id == 0xA9) {
-        TraceAdd('W', 'R', buf, addr, 0x20);
-    }
-    DevWrite(buf, addr, 0x20);
-    if ((g_amNetTrace[0].flags & 4) && id == 0xA9) {
-        DCInvalidateRange(buf, 0x20);
-        TraceAdd('W', '2', buf, -1, -1);
-    }
-}
-
 static inline void InitializeDevClear(u32 addr, NetDev* dev) {
     u8 raw[0x40];
     u8 id;
@@ -607,7 +596,7 @@ static inline void InitializeDevClear(u32 addr, NetDev* dev) {
     if ((g_amNetTrace[0].flags & 2) && id == 0xA9) {
         TraceAdd('C', 'L', buf, addr, 0x20);
     }
-    InitializeDevSend(buf, addr, id);
+    DevSend(buf, addr, id);
 }
 
 static inline void InitializeDevCommand(NetDev* dev) {
@@ -622,7 +611,7 @@ static inline void InitializeDevCommand(NetDev* dev) {
     if ((g_amNetTrace[0].flags & 2) && id == 0xA9) {
         TraceAdd('C', 'L', buf, addr, 0x20);
     }
-    InitializeDevSend(buf, addr, id);
+    DevSend(buf, addr, id);
 }
 
 static inline NetDev* FindSetupDevice(u8 id) {
