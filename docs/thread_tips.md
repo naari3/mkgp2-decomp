@@ -9632,6 +9632,21 @@ and the older notes above ("mwcc-debugger", "PCBComm_Process").
    order, argument order: by-value arguments that are inline calls are
    evaluated last argument first); a named block local declared right
    after the local it must follow (PCBComm_Process).
+7. Measured 12-24 06:00Z (lane 1), the same shape in three places: a
+   vector copied member by member and then used (clMrrDisp2::CalcCenter
+   projection, KartMovement_PhysicsStep ground projection, CarBodyDamage arm
+   copy). The copy's loads must be created in an order other than x, y, z
+   while the stores stay x, y, z. clMrrDisp2: member assigns x, z, y give
+   every register, 6 lines left (load position and store order); a copy
+   constructor, `= end`, a 3-float constructor or a separate Scale all give
+   x, y, z (10 lines). If one natural spelling turns up for one of them,
+   try it on the other two.
+   - A named local the target treats as a fresh value: Terrain
+     GetGroundHeightWithPenetration's z. Named, it gets the lowest vreg
+     and is coloured last (41 lines); read as `pos[2]` in the expression
+     it is a fresh load and every register matches (4 lines, scheduling).
+   - Count lines beyond the matching build's own: a .o diff of a matching
+     function still shows the SDA relocations (clMnPopup: 29 lines).
 ## Two classes with one name in one TU: a local class (lane 3, 12-24)
 
 clNameDisp.cpp emits the type info of a ten-slot `clCounterInterface` that
