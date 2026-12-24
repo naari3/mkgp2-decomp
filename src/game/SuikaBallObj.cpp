@@ -24,7 +24,6 @@ int SuikaBallObj::Render() {
 }
 
 /* ---- SuikaBallObj.c ---- */
-#pragma push
 #include "game/SuikaBallObjPhysicsPrivate.h"
 #include "game/types/Vec3.h"
 
@@ -204,7 +203,6 @@ void SuikaBallObj_UpdatePhysics(SuikaBallPhysics *ball, Mtx kart, Vec *kart_velo
  ball->velocity.y-=ball->gravity;
  ball->spin*=0.98f;
 }
-#pragma pop
 
 } /* extern "C" */
 #include "game/types/size_t.h"

@@ -257,7 +257,6 @@ void PlayStats_IncVsPeerCount(void) {
 }
 
 /* ---- PlayStats_Counters.c ---- */
-#pragma push
 /*
  * Operator play statistics counters, 0x8008D87C..0x8008DC70.
  * Every counter saturates at 99999999.
@@ -281,7 +280,6 @@ void PlayStats_OnAllItemsUnlocked_Stub(void)
         return;
     }
 }
-#pragma pop
 
 void PlayStats_IncAllCupsClearedFinalMilestone(void)
 {

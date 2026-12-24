@@ -1,5 +1,4 @@
 /* ---- clFlowCup.cpp ---- */
-#pragma push
 
 /* Figure screen: the first label of each cup (+8 for the second page). */
 extern "C" const short g_figureCupLabelIds[8] = {7842, 7843, 7844, 7845, 7846, 7847, 7848, 7849};
@@ -36,7 +35,6 @@ struct CupName {
     float xEn;
     float xJp;
 };
-#pragma pop
 
 extern "C" {
 extern CupName g_cupNames[];

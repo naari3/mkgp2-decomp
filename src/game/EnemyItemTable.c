@@ -175,7 +175,6 @@ int EnemyItemTable_GetPosture(EnemyItemTable *self, int idx) { return g_enemyIte
 int EnemyItemTable_GetDuration(EnemyItemTable *self, int idx) { return g_enemyItemTable[idx].duration; }
 
 /* ---- EnemyItemTable_Release.c ---- */
-#pragma push
 #include "game/MemoryManager_Alloc.h"
 EnemyItemTable *g_enemyItemTableInstance;
 
@@ -185,7 +184,6 @@ void EnemyItemTable_Release(void) {
     }
     g_enemyItemTableInstance = 0;
 }
-#pragma pop
 
 /* ---- EnemyItemTable_Get.c ---- */
 
