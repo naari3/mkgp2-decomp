@@ -667,6 +667,30 @@ is.
     popup text copies (lbl_803F0470/0618, lbl_803C5F40/60E8: weak copies of
     ChoicePanel's tables, fable thread).
 
+## void * left above 0x801D0000 on purpose (lane 3, 12-24)
+
+- csSceneCoinMilage.cpp declares the TexMgr_* setters and TextRenderer_Draw
+  with void *, because it passes both TextManager (texts[7]) and TextSprite
+  (the per-row `text`/`tmp` members). TextSprite is a TextManager under its
+  own name so that the weak constructor and destructor stay where the
+  original has them (types/TextSprite.h). Including game/TexMgr.h needs
+  `.tm()` at about 30 TextSprite call sites, or TextSprite folded into
+  TextManager with the weak copies checked.
+- HudManager's part slots are HudPart * (types/HudPart.h), a stand-in for
+  clCDispInterface; the As* helpers still go through void *. Replacing
+  HudPart needs clCDispInterface's weak-table switch
+  (CLCDISPINTERFACE_WEAK_TABLE) worked out for HudManager and the
+  TitleNameHud headers.
+- clEzTop/clFlow/CardSetupFlowDraw/clCGameDK/clCGameMR/ReverseChallenge
+  still call some destructors by their mangled names; clEzTop's three
+  became `delete` with main.dol unchanged, so the others are worth the same
+  test. CardSetupFlowDraw's receipt is a SetupReceipt * passed to
+  CardEntry's destructor (card area, lane 2).
+- GetRaceContextPtr (0x8009C15C), CollisionTest_CalcPenetration's checker
+  and the SpriteHandle/clNormal3D re-declarations are below 0x801D0000 or
+  shared with lane 2's files; lane 2's tools/helpers/redecl_void_params.py
+  lists them.
+
 ## Not remaining work
 
 - Asm that is asm in the original sources (Dolphin OS/mtx, TRK, MusyX
