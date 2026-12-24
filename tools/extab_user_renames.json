@@ -2131,6 +2131,11 @@
     "@296": "@eti_800247A0"
   },
   "src/game/EffectSteering.c": {
+    "ResetWheel__11clCarObjectFv": "KartItem_ResetStrPcbToIdle",
+    "SetWheelPosition__11clCarObjectFf": "KartItem_SetStrPcbIntensityFromSpeed",
+    "SetWheelVibration__11clCarObjectFf": "KartItem_SetStrPcbVibrationLevel",
+    "SetWheelDamper__11clCarObjectFf": "KartItem_SetStrPcbDamperLevel",
+    "SetWheelForce__11clCarObjectFf": "KartItem_SetStrPcbForceLevel",
     "__dt__6ESCtorFv": "__dt__14EffectSteeringFv",
     "__vt__6ESBase": "__vt__Q216nsEffectSteering8clAction",
     "__vt__5ESScl": "__vt__Q216nsEffectSteering12clActionLock",
