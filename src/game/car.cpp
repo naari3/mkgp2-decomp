@@ -2010,7 +2010,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
                 TornadoEffect_SetTerrainTypes(this->tornado.p, s.col2c4, s.col2c8);
             }
             {
-                void *snd = this->audio.p;
+                KartAudioChannel *snd = this->audio.p;
                 KartAudioChannel_PlayColorMatchSE(snd, s.col2c4, s.col2c8,
                                                   this->movement.p->CalcSpeedWithCoinBonus(0));
             }
@@ -2912,11 +2912,11 @@ void CarObject_FrameUpdate(CarObject *self, void *arg) { /* 0x8004DECC size:0x11
         TitleTracker_Empty_PreFinalizeHook((unsigned int)t, self->kartSlot);
     }
     if (self->isPlayer == 1) {
-        void *mov;
+        KartMovement *mov;
         float maxSpd;
         mov = self->movement;
-        maxSpd = ((KartMovement *)mov)->CalcMaxSpeed(1);
-        Tachometer_UpdateDisplaySpeed(((KartMovement *)mov)->CalcCurrentSpeed(1), maxSpd);
+        maxSpd = mov->CalcMaxSpeed(1);
+        Tachometer_UpdateDisplaySpeed(mov->CalcCurrentSpeed(1), maxSpd);
         Tachometer_SetCoinCount(self->coinCount);
     }
 }
@@ -3089,9 +3089,9 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
             TitleTracker_Empty_PreFinalizeHook((unsigned int)tracker, kartSlot);
         }
         if (isPlayer == 1) {
-            void *mv = movement.p;
-            float max = ((KartMovement *)mv)->CalcMaxSpeed(1);
-            Tachometer_UpdateDisplaySpeed(((KartMovement *)mv)->CalcCurrentSpeed(1), max);
+            KartMovement *mv = movement.p;
+            float max = mv->CalcMaxSpeed(1);
+            Tachometer_UpdateDisplaySpeed(mv->CalcCurrentSpeed(1), max);
             Tachometer_SetCoinCount(coinCount);
         }
     }
