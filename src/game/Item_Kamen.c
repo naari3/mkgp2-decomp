@@ -19,7 +19,7 @@
 #include "game/Mtx_TransposeToMtx44.h"
 static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec *)out, m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
-extern DrawEffect *DrawEffect_SpawnDirect(void *);
+#include "game/DrawEffectSpawn.h"
 #include "game/DrawEffectHitFx.h"
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress

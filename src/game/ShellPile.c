@@ -216,8 +216,8 @@ void ShellPilePiece_Tick(ItemObject *self)
  * from the item's center. Not used in game mode 2. */
 
 extern void ShellPilePiece_Tick(ItemObject *self);
-extern DrawEffect *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
-extern void Effect_ExplosionPiece_Update(unsigned char *self);
+#include "game/DrawEffectSpawn.h"
+extern void Effect_ExplosionPiece_Update(struct DrawEffect *);
 
 void ShellPile_Spawn(ItemObject *item, ItemWorkCommon *owner)
 {

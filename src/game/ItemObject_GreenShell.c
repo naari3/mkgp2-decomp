@@ -43,8 +43,8 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *dr
 extern void Item_InitLaunchFromKart(float x, float y, ItemObject *self, struct Vec *pos);
 static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
 #define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
-extern void Effect_Cluster16_Update(unsigned char *self);
-extern DrawEffect *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
+extern void Effect_Cluster16_Update(struct DrawEffect *);
+#include "game/DrawEffectSpawn.h"
 extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern double sin(double x);
 extern void Item_DecayVelocityScalar(ItemObject *self, float k);
@@ -97,8 +97,8 @@ extern int Item_AdvanceTetherToJoint13(float scale, float a, float b, ItemObject
 extern int Item_OrbitAnchorKart(ItemObject *self, struct Vec *off, unsigned int t, float a, float b);
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
-extern void Effect_SparkSprayCompound_Update(unsigned char *self);
-extern void Effect_SpinBurst_Update(unsigned char *self);
+extern void Effect_SparkSprayCompound_Update(struct DrawEffect *);
+extern void Effect_SpinBurst_Update(struct DrawEffect *);
 extern void GreenShell_State1_Held(ItemObject *self, GreenShellWork *w);
 extern void Item_PrepareHitRebound(ItemObject *self, struct Vec *a, struct Vec *b, void *c);
 extern void ItemHit_Dispatch(ItemObject *self, int a, struct Vec *pos, struct KartDriver *b);

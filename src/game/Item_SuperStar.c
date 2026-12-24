@@ -9,11 +9,11 @@
 #include "game/ItemObjectManager.h"
 
 #ifdef __MWERKS__
-extern void Effect_KartOrbitSpark_Update(void);
+extern void Effect_KartOrbitSpark_Update(struct DrawEffect *);
 #else /* with its parameter, as the definition has it */
 #include "game/DrawEffectHitFx.h"
 #endif
-extern DrawEffect *DrawEffect_SpawnDirect(void (*fn)(void));
+#include "game/DrawEffectSpawn.h"
 static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec *)out, m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 extern float g_superStarRiseAccel;
@@ -79,7 +79,7 @@ typedef struct SparkOffsets {
 } SparkOffsets;
 
 #ifdef __MWERKS__ /* elsewhere DrawEffectHitFx.h declares it with its parameter */
-extern void Effect_SparkSprayCompound_Update(void);
+extern void Effect_SparkSprayCompound_Update(struct DrawEffect *);
 #endif
 #ifdef __MWERKS__
 extern void Effect_SparkSpray_PlaceChildren(DrawEffect *effect, Vec pos, float scale, float alpha);

@@ -14,7 +14,7 @@
 #include "game/ItemObjectManager.h"
 #include "game/clGame.h"
 
-extern void VfxLaughInner_Tick(unsigned char *self);
+extern void VfxLaughInner_Tick(struct DrawEffect *);
 struct SpriteSlot;
 extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float scale);

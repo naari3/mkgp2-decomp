@@ -19,8 +19,8 @@ extern const Vec g_enrakuHeldOffset;
 extern const Vec g_enrakuHeldRotation;
 struct SpriteSlot;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
-extern void Effect_SmokeCloud_Update(unsigned char *self);
-extern DrawEffect *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
+extern void Effect_SmokeCloud_Update(struct DrawEffect *);
+#include "game/DrawEffectSpawn.h"
 extern void Item_RenderCharacterScaledFromJoint12(ItemObject *self, Vec ofs, Vec rot, int c, float scale);
 struct KartDriver;
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *driver);

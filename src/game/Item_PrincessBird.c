@@ -14,8 +14,8 @@
 #include "game/ItemTracker.h"
 #include "game/clGame.h"
 
-extern void EffectVfx88_DustHelix_Tick(void);
-extern DrawEffect *DrawEffect_SpawnDirect(void (*fn)(void));
+extern void EffectVfx88_DustHelix_Tick(struct DrawEffect *);
+#include "game/DrawEffectSpawn.h"
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif

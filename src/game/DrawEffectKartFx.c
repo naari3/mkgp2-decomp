@@ -1296,7 +1296,7 @@ void EffectVfx55_HornBlastTrio_Tick(DrawEffect *self)
     switch (self->state) {
     case 0:
         for (i = 0; i < 3; i++) {
-            ext->children[i] = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+            ext->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             self->slot.draw = EffectVfx_KartChildAttached_RenderHook;
             if (ext->children[i] != 0) {
                 switch (i) {
@@ -1989,7 +1989,7 @@ void EffectItemChainIndicator_Tick(DrawEffect *self)
         if (c->flags[0] == 0) {
             Vec3_Copy(&c->offset, &pos);
             for (i = 0; i < 5; i++) {
-                CHILD(c, i) = (DrawEffect *)DrawEffect_SpawnDirect(EffectItemChainIndicator_Tick);
+                CHILD(c, i) = DrawEffect_SpawnDirect(EffectItemChainIndicator_Tick);
                 if (CHILD(c, i) != 0) {
                     CHILD(c, i)->flags[0] = i + 1;
                     CHILD(c, i)->flags[1] = c->flags[1];
@@ -4450,7 +4450,7 @@ void DrawEffect_Cb_DualBurstSpawner_2x4(DrawEffect *self)
 
     for (side = 0; side < 2; side++) {
         for (i = 0; i < 4; i++) {
-            DrawEffect *e = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_Cb_KartItem_Bind6E_3Phase);
+            DrawEffect *e = DrawEffect_SpawnDirect(DrawEffect_Cb_KartItem_Bind6E_3Phase);
             if (e != 0) {
                 e->variant = (unsigned char)side;
                 e->driver = self->driver;
@@ -4620,7 +4620,7 @@ void DrawEffect_Cb_KartFire_WithSE99(DrawEffect *self)
     case DRAWEFFECT_STATE_SETUP:
         self->children[0] = DrawEffect_SpawnDirect(Effect_TwoChild_Res3C_3D_Init);
         if (self->child != 0) {
-            Effect_TwoChild_Res3C_3D_Init(self->child);
+            Effect_TwoChild_Res3C_3D_Init((DrawEffect *)self->child);
         }
         self->flags[0] = -1;
         self->state++;
@@ -4904,7 +4904,7 @@ void DrawEffect_Cb_BurstSpawner_30Frame(DrawEffect *self)
             n = 1;
         }
         for (i = 0; i < n; i++) {
-            DrawEffect *e = (DrawEffect *)DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
+            DrawEffect *e = DrawEffect_SpawnDirect(Effect_ExplosionPiece_Update);
             if (e == 0) {
                 continue;
             }
@@ -5201,7 +5201,7 @@ void DrawEffect_Cb_BurstSpawner_Bind6Then4or5(DrawEffect *self)
 
     switch (self->state) {
     case 0:
-        child = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_Cb_KartVfx_Bind6_YawZ);
+        child = DrawEffect_SpawnDirect(DrawEffect_Cb_KartVfx_Bind6_YawZ);
         if (child != 0) {
             child->driver = self->driver;
         }
@@ -5210,7 +5210,7 @@ void DrawEffect_Cb_BurstSpawner_Bind6Then4or5(DrawEffect *self)
     case 1:
         if (self->timers[0] == 0) {
             for (i = 0; i < 2; i++) {
-                child = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_Cb_KartVfx_Bind4or5_Variant);
+                child = DrawEffect_SpawnDirect(DrawEffect_Cb_KartVfx_Bind4or5_Variant);
                 if (child != 0) {
                     child->variant = (unsigned char)i;
                     child->driver = self->driver;

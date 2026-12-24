@@ -143,7 +143,7 @@ extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int fr
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 extern signed char ItemObject_GetGroundTypeAt(Vec *pos, float *outGroundY, int mode);
 #include "game/ItemHitRegistry.h"
-extern void Effect_SmokeRing3_Update(unsigned char *self);
+extern void Effect_SmokeRing3_Update(struct DrawEffect *);
 #include "game/ItemAlias.h"
 #include "game/types/DrawEffect.h"
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */

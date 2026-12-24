@@ -15,8 +15,8 @@ extern void SpriteSlot_InitLoop(void *slot, int id);
 #include "game/SoundMgr_SE.h"
 #include "game/ItemAlias.h"
 extern void SpriteSlot_Container_Free(ItemObject *self);
-extern DrawEffect *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
-extern void DrawEffect_Cb_RalySmokeSpawner_4Wheel(unsigned char *e);
+#include "game/DrawEffectSpawn.h"
+extern void DrawEffect_Cb_RalySmokeSpawner_4Wheel(struct DrawEffect *);
 #ifdef __MWERKS__
 struct SpriteSlot;
 extern void SpriteSlot_SetTransform(struct SpriteSlot *slot, Vec pos, Vec rot, float scale);

@@ -18,7 +18,7 @@ static const char sEffectJoint[] = "item_effect_joint";
 struct SpriteSlot;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int en);
 extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int anim, float frame);
-extern struct DrawEffect *DrawEffect_SpawnDirect(void (*callback)(unsigned char *));
+#include "game/DrawEffectSpawn.h"
 #ifdef __MWERKS__
 extern void Item_RenderHandheldByCharacter(ItemObject *self, Vec ofs, Vec rot, int c, float scale);
 #else

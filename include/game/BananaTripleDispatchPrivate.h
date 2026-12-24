@@ -9,9 +9,9 @@
 extern unsigned char g_bananaTripleSpriteAnims[6];
 extern char g_bananaTripleJointNames[][3][0x40];
 extern const char g_bananaHitJointName[];
-extern void Effect_SparkSprayCompound_Update(void);
+extern void Effect_SparkSprayCompound_Update(struct DrawEffect *);
 struct DrawEffect;
-extern struct DrawEffect *DrawEffect_SpawnDirect(void (*)(void));
+#include "game/DrawEffectSpawn.h"
 extern void SpriteSlot_InitNonLoop(void *, int);
 struct SpriteSlot;
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *, int);

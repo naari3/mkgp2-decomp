@@ -833,7 +833,7 @@ void DrawEffect_KartWheel_TripleChildSpawn(DrawEffect *self)
     switch (self->state) {
     case 0:
         for (i = 0; i < 3; i++) {
-            work->children[i] = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+            work->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (work->children[i] != 0) {
                 if (i == 0) {
                     VfxSlot_BindResourceEx(&work->children[i]->slot, 0x55, 0);

@@ -617,7 +617,7 @@ void DebrisArray_DrawForward(DebrisArray *self) {
 void SpawnRisingTextAndBurst(DrawEffect *effect)
 {
     Vec3_Copy(&((ItemObject *)ItemObject_AllocFromPool((void (*)(ItemObject *))RisingTextSprite_Update))->position, &effect->pos);
-    DrawEffect_SpawnDirect((void *)ParticleBurst_Update);
+    DrawEffect_SpawnDirect(ParticleBurst_Update);
     DrawEffect_Free(effect);
 }
 
@@ -835,8 +835,8 @@ void ParticleBurst_Draw(DrawEffect *self) {
 void TripleBladeRing_Update(TripleBladeRing *self)
 {
     if (self->initFlag == 0) {
-        self->slotA = (DrawEffectActor *)DrawEffect_SpawnDirect((void *)DrawEffect_NoopUpdate);
-        self->slotB = (DrawEffectActor *)DrawEffect_SpawnDirect((void *)DrawEffect_NoopUpdate);
+        self->slotA = (DrawEffectActor *)DrawEffect_SpawnDirect((DrawEffectCallback)DrawEffect_NoopUpdate);
+        self->slotB = (DrawEffectActor *)DrawEffect_SpawnDirect((DrawEffectCallback)DrawEffect_NoopUpdate);
         VfxSlot_BindResource(self->slotA->bindSlot, 0x90);
         VfxSlot_BindResource(self->slotB->bindSlot, 0x91);
         self->slotA->flag28 = 0;
@@ -1543,13 +1543,13 @@ void KartBurstShard_SpawnSet(DrawEffect *self)
     Mtx44_GetTranslation_ColMajor(&pos, m);
     Matrix4_PreMultiplyTranslation(-pos.x, -pos.y, -pos.z, m, m);
 
-    child = (DrawEffect *)DrawEffect_SpawnDirect((void *)KartFadeInEffect_Update);
+    child = DrawEffect_SpawnDirect(KartFadeInEffect_Update);
     Vec3_Copy(&child->pos, &pos);
     child->driver = self->driver;
 
     angle = angles.a;
     for (i = 0; i < 6; i++) {
-        child = (DrawEffect *)DrawEffect_SpawnDirect((void *)KartBurstShard_Update);
+        child = DrawEffect_SpawnDirect(KartBurstShard_Update);
         Vec3_Copy(&child->pos, &pos);
         GetSpawnPosition(&child->vel, 0.0f, Rand_RangeFloat(0.4f, 0.6f), 0.0f);
         Vec2_RotateX(&child->vel, &child->vel, 0.785398f);
@@ -1654,8 +1654,8 @@ void TwinSpriteOverlay_Update(DrawEffect *self) {
     switch (self->state) {
     case 0:
         self->slot.active = 1;
-        self->children[0] = DrawEffect_SpawnDirect((void *)DrawEffect_NoopUpdate);
-        self->children[1] = DrawEffect_SpawnDirect((void *)DrawEffect_NoopUpdate);
+        self->children[0] = DrawEffect_SpawnDirect((DrawEffectCallback)DrawEffect_NoopUpdate);
+        self->children[1] = DrawEffect_SpawnDirect((DrawEffectCallback)DrawEffect_NoopUpdate);
         VfxSlot_BindResource(&self->children[1]->slot, 0x94);
         self->children[0]->slot.visible = 0;
         self->children[1]->slot.visible = 0;
@@ -2023,7 +2023,7 @@ void CelebPop17_Update(DrawEffect *e) {
 void CelebPop17_SpawnAll(DrawEffect *parent) {
     int i;
     for (i = 0; i < 17; ++i) {
-        DrawEffect *child = (DrawEffect *)DrawEffect_SpawnDirect((void *)CelebPop17_Update);
+        DrawEffect *child = DrawEffect_SpawnDirect((DrawEffectCallback)CelebPop17_Update);
         if (child) { child->variant = i; Vec3_Copy((Vec *)&child->pos, (const Vec *)&parent->pos); }
     }
     DrawEffect_Free(parent);

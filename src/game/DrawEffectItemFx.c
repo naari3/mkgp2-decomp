@@ -371,14 +371,14 @@ void DrawEffect_Cb_ItemBoxBurstSpawner(DrawEffect *self)
     float step;
     int i;
 
-    e = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_Cb_ItemBoxBurstFlash_Tick);
+    e = DrawEffect_SpawnDirect(DrawEffect_Cb_ItemBoxBurstFlash_Tick);
     if (e != 0) {
         Vec3_Copy(&e->pos, &self->pos);
     }
     yaw = 0.0f;
     step = 0.785398f;
     for (i = 0; i < 8; i++) {
-        e = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_Cb_CircleFlare_Tick);
+        e = DrawEffect_SpawnDirect(DrawEffect_Cb_CircleFlare_Tick);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->pos);
             e->rot.y = yaw;
@@ -482,7 +482,7 @@ void DrawEffect_KartImpactRing_SpawnFromVfx(DrawEffect *self, void *mtx)
         VfxSlot_SetRotationXYZ(&self->slot, BuildOrientationFromYaw(3.141592f + self->rot.x), self->rot.y, 0.0f);
         VfxSlot_SetScaleUniform(self->scale, &self->slot);
         self->slot.visible = 1;
-        e = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_Cb_KartImpactRing_Tick);
+        e = DrawEffect_SpawnDirect(DrawEffect_Cb_KartImpactRing_Tick);
         if (e != 0) {
             e->driver = self->driver;
             Vec3_Copy(&e->pos, &self->pos);
@@ -554,7 +554,7 @@ void DrawEffect_Cb_KartShadow_TwoSlot(DrawEffect *self)
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 2; i++) {
-            work->children[i] = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+            work->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (work->children[i] != 0) {
                 if (i == 0) {
                     VfxSlot_BindResource(&work->children[i]->slot, 0x29);
@@ -621,7 +621,7 @@ void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(DrawEffect *self)
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 12; i++) {
-            work->children[i] = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_Cb_KartItemTrail_4Phase);
+            work->children[i] = DrawEffect_SpawnDirect(DrawEffect_Cb_KartItemTrail_4Phase);
             if (work->children[i] != 0) {
                 work->children[i]->variant = self->variant;
                 Vec3_Copy(&work->children[i]->offset, &self->pos);
@@ -833,7 +833,7 @@ void DrawEffect_Cb_RalySmokeSpawner_4Wheel(DrawEffect *self)
     int i;
 
     for (i = 0; i < 4; i++) {
-        DrawEffect *e = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_Cb_RalySmokeVariant_Tick);
+        DrawEffect *e = DrawEffect_SpawnDirect(DrawEffect_Cb_RalySmokeVariant_Tick);
         if (e != 0) {
             e->variant = (signed char)i;
             Vec3_Copy(&e->pos, &self->pos);

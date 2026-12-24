@@ -306,8 +306,8 @@ void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub)
 
 extern void SpriteSlot_InitNonLoop(void *slot, int animId);
 extern void Item_Pooka_HeldThrown(ItemObject *self, ItemWorkCommon *sub);
-extern void Effect_FourSpark_Res65_68_Update(void *e);
-extern DrawEffect *DrawEffect_SpawnDirect(void (*cb)(void *));
+extern void Effect_FourSpark_Res65_68_Update(struct DrawEffect *);
+#include "game/DrawEffectSpawn.h"
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
 #define SoundMgr_PlaySE_Positional SoundMgr_PlaySE_Positional_ByAddress
 #endif

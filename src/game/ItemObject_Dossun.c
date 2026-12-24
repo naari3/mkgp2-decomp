@@ -173,7 +173,7 @@ static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *se
 static inline void DrawEffect_ItemHitBurst_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitBurst_Spawn(&pos, &vel, kind); }
 #define DrawEffect_ItemHitBurst_Spawn DrawEffect_ItemHitBurst_Spawn_ByValue
 #endif
-extern void DrawEffect_Cb_ItemBoxBurstSpawner(unsigned char *self);
+extern void DrawEffect_Cb_ItemBoxBurstSpawner(struct DrawEffect *);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *self);
 #ifdef __MWERKS__
 extern float Item_ProbeForwardGroundPitch(Vec pos, float yaw, float a, float b);

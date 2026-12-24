@@ -258,7 +258,7 @@ extern Vec g_lightAttachmentRestOffset;
 extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float f);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float s);
 extern void Item_PropagateHitToAllDrivers(ItemObject *self, struct KartDriver *driver);
-extern void Effect_TwoChild_Res35_36_Init(unsigned char *self);
+extern void Effect_TwoChild_Res35_36_Init(struct DrawEffect *);
 static inline void Vec3_Lerp_ByValue(void *dst, Vec a, Vec b, float t) { Vec3_Lerp(dst, &a, &b, t); }
 /* by-value call sites; the parameter is laid out like the argument copy */
 static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3(out, m, &v); }
@@ -749,9 +749,9 @@ void ItemObject_Tick_Kind2426_FastDrop(ItemObject *self, HandheldItemWork *work)
  * the kind's own tick. A child effect follows the item each frame. */
 
 extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
-extern void Effect_SparkSprayCompound_Init(unsigned char *self);
+extern void Effect_SparkSprayCompound_Init(struct DrawEffect *);
 #ifdef __MWERKS__ /* elsewhere DrawEffectCoinFx.h declares it */
-extern void Effect_BindRes25_Init(unsigned char *self);
+extern void Effect_BindRes25_Init(struct DrawEffect *);
 #endif
 extern double sin(double x);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */
@@ -1006,7 +1006,7 @@ void ItemObject_Tick_Dispatch24To29(ItemObject *self)
  * child effect follows it each frame. */
 
 extern void SpriteSlot_InitLoop(void *slot, int id);
-extern void Effect_BindRes31or34_Init(unsigned char *self);
+extern void Effect_BindRes31or34_Init(struct DrawEffect *);
 #ifdef __MWERKS__
 extern void Effect_ApplyUvScrollAlong_E4(DrawEffect *e, Vec pos, float scale, float alpha);
 #else
@@ -1176,7 +1176,7 @@ extern CameraView g_drawEffectCamera;
 #include "game/ItemAlias.h"
 #include "game/types/DrawEffect.h"
 extern void SpriteSlot_SetTranslateDxDy(struct SpriteSlot *slot, float dx, float dy);
-extern void CoinJumpFx_SpawnSlots(unsigned char *self);
+extern void CoinJumpFx_SpawnSlots(struct DrawEffect *);
 extern void GabyouItem_BuildLocalTransformFromHandJoint(float x, float y, float z, ItemObject *self, int a);
 #ifdef __MWERKS__
 extern void CoinJumpFx_UpdateParticleGrid(DrawEffect *e, Vec pos, float scale, float alpha);
@@ -1613,7 +1613,7 @@ void ItemObject_Tick_DispatchcTo15(ItemObject *self)
 
 extern const char lbl_8032E618[];
 extern void SpriteSlot_SetJointScaleByName(struct SpriteSlot *slot, const char *name, float x, float y, float z);
-extern void DrawEffect_Cb_KartShadow_TwoSlot(unsigned char *self);
+extern void DrawEffect_Cb_KartShadow_TwoSlot(struct DrawEffect *);
 extern int ItemCollision_Check(ItemObject *self);
 extern void ItemHit_Dispatch(ItemObject *self, int a, Vec *pos, int b);
 #ifndef __MWERKS__ /* this unit passes the position as the address of its own copy (SoundMgr_PlaySE_Positional.c) */

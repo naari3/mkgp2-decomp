@@ -13,10 +13,12 @@ struct AnimState;
  * members from 0x120 on mean what each callback makes of them; the names
  * are the common use. */
 typedef struct DrawEffect DrawEffect;
+/* The per-frame update an entry runs (DrawEffect_SpawnDirect). */
+typedef void (*DrawEffectCallback)(DrawEffect *);
 struct DrawEffect {
     /* 0x000 */ signed char active;
     /* 0x001 */ unsigned char pad_001[0x3];
-    /* 0x004 */ void *callback;  /* void (*)(DrawEffect *) */
+    /* 0x004 */ DrawEffectCallback callback;
     /* 0x008 */ int type;        /* index into the spawn table, g_drawEffectTypeCallbacks */
     /* 0x00C */ unsigned char pad_00C[0x4];
     /* 0x010 */ int variant;     /* which joint / colour / part */

@@ -7,9 +7,9 @@
 #include "game/SpriteSlot.h"
 #include "game/ItemObjectManager.h"
 
-extern DrawEffect *DrawEffect_SpawnDirect(void *);
+#include "game/DrawEffectSpawn.h"
 #include "game/Mtx_TransposeToMtx44.h"
-extern void Effect_BindRes25_Init(void);
+extern void Effect_BindRes25_Init(struct DrawEffect *);
 static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec *)out, m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
 #ifdef __MWERKS__

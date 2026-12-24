@@ -286,8 +286,8 @@ void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub)
     self->mode = 5;
 }
 
-extern void KartShellRibbon_Update(void *e);
-extern DrawEffect *DrawEffect_SpawnDirect(void (*cb)(void *));
+extern void KartShellRibbon_Update(struct DrawEffect *);
+#include "game/DrawEffectSpawn.h"
 extern void Item_OjamaFrame_Homing(ItemObject *self, ItemWorkCommon *sub);
 extern void Item_OjamaFrame_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
 extern void SpriteSlot_Container_Free(ItemObject *self);

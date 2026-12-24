@@ -38,7 +38,7 @@ void DrawEffect_Splatter_Update(DrawEffect *self)
     int i;
 
     for (i = 0; i < 8; i++) {
-        e = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_SparkDescend_Update);
+        e = DrawEffect_SpawnDirect(DrawEffect_SparkDescend_Update);
         if (e != 0) {
             yaw = 0.017453289f * Rand_RangeFloat((-20.0f), 20.0f) + base;
             GetSpawnPosition(&e->pos, 0.0f, 0.0f, Rand_RangeFloat(2.0f, 5.0f));
@@ -50,7 +50,7 @@ void DrawEffect_Splatter_Update(DrawEffect *self)
         }
         base += 0.785398f;
     }
-    e = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_SmokePuff_Update);
+    e = DrawEffect_SpawnDirect(DrawEffect_SmokePuff_Update);
     if (e != 0) {
         Vec3_Copy(&e->pos, &self->pos);
     }
@@ -141,7 +141,7 @@ void DrawEffect_Cb_KartTwoPlaneRing_Tick(DrawEffect *self)
     switch (self->state) {
     case DRAWEFFECT_STATE_SETUP:
         for (i = 0; i < 2; i++) {
-            work->children[i] = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
+            work->children[i] = DrawEffect_SpawnDirect(DrawEffect_NoopUpdate);
             if (work->children[i] != 0) {
                 VfxSlot_BindResourceEx(&work->children[i]->slot, 0x8B, 0);
                 work->children[i]->slot.alpha = alpha[i];
@@ -177,7 +177,7 @@ void DrawEffect_Cb_KartFlatBurst_Spawner(DrawEffect *self)
         self->state++;
     case 1:
         if (self->timers[0] == 0) {
-            e = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_Cb_KartFlatBurst_Tick);
+            e = DrawEffect_SpawnDirect(DrawEffect_Cb_KartFlatBurst_Tick);
             if (e != 0) {
                 e->pos.x = Rand_RangeFloat((-20.0f), 20.0f);
                 e->pos.y = Rand_RangeFloat(2.0f, 5.0f);
@@ -340,7 +340,7 @@ void DrawEffect_Cb_KartSparkleSpray_Spawner(DrawEffect *self)
         break;
     }
     if (self->timers[0] == 0) {
-        e = (DrawEffect *)DrawEffect_SpawnDirect(DrawEffect_Cb_KartSparkleSpray_Tick);
+        e = DrawEffect_SpawnDirect(DrawEffect_Cb_KartSparkleSpray_Tick);
         if (e != 0) {
             Vec3_Copy(&e->pos, &self->pos);
             e->variant = self->variant;

@@ -12,7 +12,7 @@
 #include "game/clGame.h"
 
 #include "game/DrawEffectHitFx.h"
-extern DrawEffect *DrawEffect_SpawnDirect(void *);
+#include "game/DrawEffectSpawn.h"
 
 void Item_FireBall_SpawnHitFlash(ItemObject *src, ThrownItemWork *work, signed char type, float yaw)
 {

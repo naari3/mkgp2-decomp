@@ -63,8 +63,8 @@ void Item_DecayVelocityScalar(struct ItemObject *, float);
 int ItemCollision_Check(ItemObject *);
 short ItemAlias_HitRemapLookup(int);
 void ItemHit_Dispatch(ItemObject *,int,int,int);
-void Effect_HitFlash_Update(void *);
-DrawEffect *DrawEffect_SpawnDirect(void (*)(void *));
+void Effect_HitFlash_Update(struct DrawEffect *);
+#include "game/DrawEffectSpawn.h"
 #ifdef __MWERKS__
 void Item_ComputeYawRelativeApproach(Vec *,struct KartDriver *,Vec,Vec);
 #else
