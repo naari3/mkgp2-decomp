@@ -6760,6 +6760,36 @@ literals. Writing them as literals (26 labels, values from the image:
 - A quick way to find who still uses a default view: point the default at an
   undeclared name and run `ninja -k 0`; the failing units are the users.
 
+## StrippedHeaderFunction in the three result flows: two readings ruled out (12-24)
+
+HudFlow / HudResultFlow / HudAlternate (clResultType00..02), looked at again
+with the generation trace (`tools/inltrace.py game/HudFlow
+'DEFERPOP|SRCFN|DATA __vt'`):
+
+- Without the stand-in the order is Destroy (inline, generated first when
+  the class table is written, in the class header's .text), then Leave,
+  Enter, the destructor and the constructor from the unit's file, and the
+  thunk lands behind the constructor: the thunk goes into the .text that is
+  current at the end, the constructor's.
+- Destroy written as the first ordinary function of the unit (so that it is
+  generated last and the thunk follows it) gives the target's code order
+  with no stand-in, in one .text, but the wrong extab order: the target's
+  tables are Destroy, Leave, Enter, destructor, constructor (sizes 8, 8,
+  0x18, 8, 0x1C), so Destroy is generated first there. It is the inline
+  member it is now.
+- "An inline function the constructor names and does not expand, generated
+  behind it and dropped by the linker": the only things all three
+  constructors name are clResultInterface's constructor (called) and
+  destructor (in the exception table), and both are ordinary functions of
+  RaceHudDraw.cpp, the next unit (Draw, Update, destructor, constructor in
+  the reverse of their definitions). Nothing else is named by
+  clResultType02's constructor.
+
+So what is generated last is not one of the visible functions and not
+something the constructor names; a function read first and stripped is
+still the only reading, and the stand-in stays. resultscene.cpp and clGame.c
+have the same shape (the static initializer behind a header destructor).
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
