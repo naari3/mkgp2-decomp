@@ -1608,6 +1608,20 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## clEnemyRunInterface owns its float pool (12-24, fable thread)
+
+- `src/game/autodata/sdata2_806DA428.c` is gone: clEnemyRunInterface.cpp
+  writes the constants 0x806DA428..0x806DA54C as literals. The labels
+  `lbl_806DA428` .. `lbl_806DA548` no longer exist as source names (the
+  declarations in PhysicsCollisionPrivate.h, PhysicsGroundPrivate.h and
+  RivalAvoidanceUnlockPrivate.h were removed with them).
+- `groundedTravel` / `groundedTravelSqrt` / `smoothingSqrt` (static
+  inlines) became one `static void TravelForward(clEnemyRunInterface *)`
+  with `TravelSqrt`, called from KartPhysics_GroundedMovement and
+  KartPhysics_UpdateSmoothing. `groundedSetWaypoint` and
+  `groundedWaypointComponent` are gone (the read is written at the call).
+- KartPhysics_GroundedMovement no longer has `#pragma opt_common_subs off`.
+
 ## Card check pages: SlideIn and SlideOut take no argument (12-24, fable thread)
 
 `clFlowCCInterface::SlideIn(int)` and `SlideOut(int)` and their overrides in

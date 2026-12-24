@@ -6949,26 +6949,30 @@ SlideIn(int) was that (docs/notes/function_renames.md).
     the call; through an inline taking `path` and `index`, or through a
     pointer or reference to `path[index]`, the product and one of the
     aggregate's initial words exchange r10 and r12.
-- The whole unit was then tried with every pool label as a literal
-  (0x806DA428..0x806DA550, 68 reads) and no pragma: every function's code
-  is the target's with three more plain forms, `if (savedStep)` instead of
-  `savedStep != 0.0f` (the literal goes to the left of fcmpu otherwise),
-  `float speed = self->speed / 60.0f / 60.0f / 60.0f;` in
-  KartPhysics_UpdateSmoothing (the three-statement form exchanges f1 and
-  f2), and `float g = Tuned(x)` for the seven tuned globals. What is left
-  for the unit to own that pool is the order of three entries: the target
-  has 1.0f, then the doubles 0.5 and 3.0, between PickRunChance's 60.0f and
-  PhysicsState_RenewLine's 100000.0f, and the literal build has 1.0f and
-  the doubles where PhysicsState_KartCollisionCheck and the wall check
-  first use them. (Literals are numbered as the functions are generated,
-  which under `-inline deferred` is from the end of the file to its start.)
-  That is the order the older note below describes ("clEnemyRunInterface
-  .sdata2 0x806DA428..0x806DA550"): two plain `static` functions, the
-  square root loop and after it `1.0f / length`, defined between
-  PhysicsState_RenewLine and PickRunChance. std::sqrtf's weak `_half` and
-  `_three` also sit at the front of the unit's .sdata2
-  (`OWN_POOL_DROP_WEAK=1`). The literal rewrite itself is mechanical
-  (values from src/game/autodata/sdata2_806DA428.c).
+- The whole unit then took its pool (0x806DA428..0x806DA54C, 68 reads, the
+  autodata file is gone). Every function's code is the target's with the
+  labels as literals, no pragma, and two more plain forms: `if (savedStep)`
+  instead of `savedStep != 0.0f` (the literal goes to the left of fcmpu
+  otherwise) and `float g = Tuned(x)` for the seven tuned globals.
+- The pool's order named a function that the source did not have. The
+  target has 1.0f and then the doubles 0.5 and 3.0 between PickRunChance's
+  60.0f and PhysicsState_RenewLine's 100000.0f, and neither function reads
+  them. Literals are numbered as functions are generated, under `-inline
+  deferred` from the end of the file to its start, so a function defined
+  between those two reads 60.0f, 1.0f, 0.5, 3.0 in that order: that is the
+  step along the heading (`speed / 60 / 60 / 60; if (speed < 1.0f) ...;
+  sqrt`), which the source had twice, as an inline of the grounded movement
+  and written out in KartPhysics_UpdateSmoothing. One plain `static void
+  TravelForward(self)` defined there and called from both gives the pool
+  order and the same code in both callers (the deferred inliner expands a
+  plain static). So when a pool has constants "too early", look for the
+  code that reads them in that order: it is probably one function, defined
+  at that place and expanded into its callers.
+- Two things the tool run needed: `OWN_POOL_DROP_WEAK=1` (std::sqrtf's weak
+  `_half` and `_three` sit at the front of the unit's .sdata2), and
+  lbl_806DA548 in symbols.txt was 8 bytes (its second word is the pad in
+  front of the next unit's pool), so the split "ended within a symbol"
+  until its size was 4.
 
 ## Per-function setting pragmas that are really the unit's flag (12-24)
 
