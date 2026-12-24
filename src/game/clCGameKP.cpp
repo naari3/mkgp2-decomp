@@ -80,16 +80,13 @@ extern void Vec3_Normalize(Vec3 *, Vec3 *);
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
 extern void __assert(const char *, int, const char *);
-extern unsigned char g_lakituStartAnimDone;
 extern struct InputState *g_pInputState;
-extern unsigned char g_raceEnded;
 extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
 
 extern void HSD_JObjClearFlagsAll(struct HSD_JObj *, int);
 extern void HSD_JObjSetFlagsAll(struct HSD_JObj *, int);
 extern float Saturate_Double(float, float, float);
-extern int g_characterId;
 extern void PSMTXMultVec(float (*)[4], Vec3 *, Vec3 *);
 extern float Vec3_Dot(Vec3 *, Vec3 *);
 extern float g_koopaFlameScaleMin;
@@ -118,7 +115,6 @@ struct CoinStrPcb {
 };
 extern struct CoinStrPcb *StrPcb_GetInstance(void);
 extern void StrPcb_ResetCommands_Neutral(struct CoinStrPcb *, int);
-extern int g_pcbSlotMode;
 #include "game/clMenuInput.h"
 extern unsigned long OSGetTick(void);
 extern float g_koopaFireballAngleOther;

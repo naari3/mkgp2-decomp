@@ -37,9 +37,6 @@ unsigned char PreloadResource(int id);
 unsigned char RoundCupIsCompleted(PlayerData *data, int cc, int cup, int mirror);
 unsigned char RoundIsUnlocked(PlayerData *data, int round);
 #include "game/clGame.h"
-extern int g_ccClass;
-extern int g_cupId;
-extern int g_roundIndex;
 extern PlayerData g_playerData;
 short GetCourseShortIdByCupAndMirror(int cup, int mirror);
 void SpriteHandle_DrawOnce(void *obj, int layer);

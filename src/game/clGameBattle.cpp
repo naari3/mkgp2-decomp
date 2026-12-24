@@ -52,9 +52,6 @@ void ItemUse_ResetAllKartUseSlots();
 void ProcessSystemTick(const char *name);
 void RaceSlot_ResetAll();
 #include "game/clGame.h"
-extern unsigned char g_finalLapCoinJumpEnabled;
-extern int g_gameMode;
-extern int g_spawnedKartCount;
 /* This file's link state, .sdata 0x806CF140..0x806CF150. */
 int g_vsMyPcb = -1;
 int g_vsMasterPcb = -1;
@@ -171,8 +168,6 @@ extern unsigned int *HSD_RandSeedPtr;
 class clRankLog;
 extern clRankLog *g_rankLog;
 extern HSD_LObj *g_vsShadowLight;
-extern KartDriver* g_playerRenderObj;
-extern clShadow* g_raceCamera;
 extern HudManager* g_raceHud;
 extern PathManager* g_vsPathManager;
 
@@ -591,13 +586,10 @@ extern unsigned char g_vsIdleAutoSteer[4];
 #include "game/RankLog.h"
 #include "game/HitMessageOverlay.h"
 extern "C" {
-extern int g_currentSceneState;
-extern unsigned char g_isCommHost;
 extern int g_tamagoPickCursor;
 extern int g_vsSharedSeed;
 extern int g_vsNoInputFrames;
 extern int g_vsSeedDelay;
-extern unsigned char g_raceEnded;
 extern PlayerData g_playerData;
 extern unsigned char g_pcbLinkError;
 extern unsigned char g_vsReadySent;
@@ -607,10 +599,7 @@ extern int g_finalRacePosition;
 extern float g_raceTimeRemaining;
 extern int g_vsSyncPhase;
 extern AIItemSlot g_aiItemSlots[];
-extern int g_ccClass;
-extern KartDriver *g_playerRenderObj;
 extern unsigned char g_vsFirstFrameDone;
-extern unsigned char g_rendererGateFlag;
 extern int g_currentLap;
 extern int g_totalLaps;
 extern float g_currentLapTime;
@@ -619,7 +608,6 @@ extern float g_totalRaceTime;
 extern unsigned char g_finalLapBannerShown;
 extern int g_vsKartSlot;
 extern int g_vsFramesSinceFinish;
-extern unsigned char g_lakituStartAnimDone;
 extern unsigned char g_lapChangePending;
 #include "game/clEzTop.h"
 

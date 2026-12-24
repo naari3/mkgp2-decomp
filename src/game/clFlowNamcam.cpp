@@ -66,11 +66,8 @@ void MemoryManager_Free(void *p);
 extern PlayerData g_playerData;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
-extern u8 g_namCamFlag;
+#include "game/clGame.h"
 extern u8 g_confirmFlag;
-extern int g_gameMode;
-extern int g_characterId;
-extern int g_consecutiveWinsTier;
 
 extern const f32 FLOAT_NAMCAM_LEFT;
 extern const f32 FLOAT_NAMCAM_TOP;

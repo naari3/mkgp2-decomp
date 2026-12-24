@@ -44,9 +44,7 @@ struct TriggerBox {
 #include "game/types/clDNFlash.h"
 
 extern "C" {
-extern KartDriver *g_playerRenderObj;
-extern int g_longRoundFlag;
-extern int g_reverseRoundFlag;
+#include "game/clGame.h"
 extern const Vec3f g_dnFlashAreaMin[4];
 extern const Vec3f g_dnFlashAreaMax[4];
 void __assert(const char *file, int line, const char *cond);

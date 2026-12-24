@@ -83,8 +83,6 @@ C_REGION_END
 void *operator new(size_t);
 void operator delete(void *) throw();
 extern "C"{
-extern int g_gameMode;
-extern unsigned char g_isCommHost;
 AIItemSlot g_aiItemSlots[8];
 AIPairRecord g_aiPairRecords[8];
 struct clEnemyThink *Read_U32[8];
@@ -659,8 +657,6 @@ void clEnemyThinkBoxGrandPrix::Update() {
 /* ==== game/AI_PerKartUpdate.cpp (0x801eaca0) ==== */
 #include "game/types/AIItemSlot.h"
 extern "C"{
-extern int g_cupId;
-extern int g_roundIndex;
 float GetKartTuningSpeedFactor(clEnemyParam *param, int cup, int round, int kart);
 void KartController_SetTargetSpeed(struct clEnemyThink *kart, float a, float b);
 void KartController_TimedUpdate(struct clEnemyThink *kart);

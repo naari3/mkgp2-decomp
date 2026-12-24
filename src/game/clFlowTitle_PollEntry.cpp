@@ -12,9 +12,7 @@ extern "C" int PcbSync_AnyPeerAtState5(void);
 extern "C" int PcbSync_CountJoinedPcbsAdvancedKarts(void);
 extern "C" void SetLocalPcbRole(int);
 #include "game/clGame.h"
-extern int g_gameMode;
 #include "game/CreditMgr.h"
-extern unsigned char g_playConfirmed;
 
 #include "game/types/clFlowTitle.h"
 

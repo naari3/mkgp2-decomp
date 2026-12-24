@@ -40,8 +40,7 @@ void DCFlushRange(void *p, unsigned int n);
 void GXInvalidateVtxCache(void);
 void Object_RenderJObjTree(clNormal3D *model, int mask);
 HSD_JObj *ResolveJointByName(clNormal3D *model, const char *name);
-extern int g_cupId;
-extern int g_courseVariantIdx;
+#include "game/clGame.h"
 }
 
 /* Two joints of the same mesh; their positions are blended into output. */

@@ -18,7 +18,6 @@
 
 extern "C" {
 extern int g_cupId, g_roundIndex, g_characterId, g_itemChoiceMode;
-extern unsigned char g_roundItemChoices[3];
 extern unsigned char g_lakituStartAnimDone, g_autoAccelerate, g_rendererGateFlag;
 extern PlayerData g_playerData;
 #include "game/clGame.h"

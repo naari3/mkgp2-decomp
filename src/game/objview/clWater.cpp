@@ -34,9 +34,6 @@ unsigned char Cull_SphereVisible(Vec3 *pos, float radius);
 void HSD_JObjDispAll(HSD_JObj *jobj, void *a, int b, int c);
 #include "game/clGame.h"
 float (*KartDriver_GetKartRootMtx(struct KartDriver *kart))[4];
-extern struct KartDriver *g_playerRenderObj;
-extern int g_cupId;
-extern int g_longRoundFlag;
 }
 
 /* One joint of a water model and its texture scroll. */

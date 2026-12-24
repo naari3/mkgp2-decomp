@@ -69,10 +69,7 @@ struct DrawMan {
 
 extern "C" {
 extern DrawMan *g_drawManager;
-extern int g_characterId;
-extern unsigned char g_lakituStartAnimDone;
 extern class clShadow *g_raceCamera;
-extern struct KartDriver *g_playerRenderObj;
 void __assert(char *file, int line, char *expr);
 struct InputManager;
 struct InputManager *GetInputManager(void);

@@ -34,12 +34,8 @@ extern const int g_continueTimerStart;
 extern unsigned char g_continueChosen;
 extern unsigned char g_continueAsBattleGuest;
 extern unsigned char g_continueAfterGpClear;
-extern int g_raceCounter;
+#include "game/clGame.h"
 extern clRankLog *g_rankLog;
-extern int g_gameMode;
-extern int g_cupId;
-extern int g_ccClass;
-extern int g_roundIndex;
 extern PlayerData g_playerData;
 extern const char *g_continueCreditFormats[2];
 #include "game/types/BackupData.h"

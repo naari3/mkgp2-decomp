@@ -34,8 +34,7 @@ void Object_RenderJObjTree(clNormal3D *model, int mask);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *model);
 HSD_JObj *ResolveJointByName(clNormal3D *model, const char *name);
 void DebugPrintf(const char *fmt, ...);
-extern int g_cupId;
-extern int g_courseVariantIdx;
+#include "game/clGame.h"
 }
 
 /* Texture-coordinate wave on one joint of the sea model. */

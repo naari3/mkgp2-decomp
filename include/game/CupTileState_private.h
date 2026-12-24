@@ -6,7 +6,7 @@
 #include "game/types/Sprite.h"
 
 extern "C" {
-extern int g_cupId;
+#include "game/clGame.h"
 }
 
 struct CupTileSlot {

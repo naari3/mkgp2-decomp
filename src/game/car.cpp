@@ -329,7 +329,6 @@ extern void *memset(void *, int, unsigned long);
 extern unsigned long strlen(const char *);
 
 /* --- extern decls: sda21-referenced data --- */
-extern int g_gameMode;
 extern unsigned char g_lakituDropStarted;
 #include "game/clObjCollChecker.h"
 #include "game/clGameMain.h"

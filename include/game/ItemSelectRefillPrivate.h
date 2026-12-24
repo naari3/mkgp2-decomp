@@ -16,7 +16,7 @@ struct RefillLayout {
 extern "C" {
 extern const RefillLayout ItemSelectState_rodata_803DC0C0;
 extern PlayerData g_playerData;
-extern int g_characterId;
+#include "game/clGame.h"
 int ItemUnlock_Get(int, int);
 int PlayerData_ResolveUnlockedIdByIndex(void *, int);
 int Item_GetIconSprite(int, void *);

@@ -201,13 +201,7 @@ extern PlayerData g_playerData;
 extern clTimerDisp *g_flowCardFader;
 #include "game/types/FlashFx.h"
 extern float g_totalRaceTime;
-extern int g_reverseRoundFlag;
-extern int g_longRoundFlag;
-extern int g_cupId;
-extern int g_ccClass;
-extern int g_characterId;
-extern int g_kartVariant;
-extern int g_roundIndex;
+#include "game/clGame.h"
 #include "game/BootDispatcher.h"
 void DebugPrintf(const char *fmt, ...);
 void HSD_StateInvalidate(int state);

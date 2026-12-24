@@ -55,16 +55,8 @@ extern const Rect g_jumpDistanceStartZone = { 300.0f, -7500.0f, 1000.0f, -800.0f
 extern const float g_jumpDistanceGoalZone[7] = { 1900.0f, -7800.0f, 2100.0f, -7400.0f, 0.0f, 0.0f, 0.0f };
 
 
-extern int g_ccClass;
-extern int g_characterId;
-extern int g_kartStartSlot;
-extern unsigned char g_lakituStartAnimDone;
-extern struct KartDriver *g_playerRenderObj;
 extern class clShadow *g_raceCamera;
-extern unsigned char g_raceEnded;
 extern float g_raceTimeRemaining;
-extern int g_reverseRoundFlag;
-extern int g_pcbSlotMode;
 
 #include "game/clDrawManager.h"
 #include "game/clRom.h"
@@ -918,7 +910,6 @@ void clCGameDN::Draw() {
 /* Per-frame physics (0x80211550), gameplay state machine (0x80210CD4) and
  * landing prediction (0x80210A50). */
 extern "C" {
-extern unsigned char g_autoAccelerate;
 extern const XZ lbl_806DCF60, lbl_806DCF68;
 struct InputManager;
 struct InputManager *GetInputManager(void);

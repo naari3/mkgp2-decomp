@@ -75,7 +75,6 @@ short GetCourseShortIdByCupAndMirror(int cup, int mirror);
 }
 }
 extern "C" {
-extern int g_gameMode;
 void SpriteHandle_DrawOnce(void *ctrl, int layer);
 }
 #include "game/clFlowCourse_Update_private.h"
@@ -252,7 +251,6 @@ static inline void SetupExitSprites(clFlowCourse *self) {
 #include "game/types/CourseData.h"
 extern "C" {
 extern int g_gameMode, g_cupId, g_roundIndex, g_longRoundFlag, g_ccClass;
-extern int g_syncCupId;
 void SetReverseRoundFlag(int);
 unsigned char PCBComm_PackAndTriggerCardSnapshot();
 void DebugPrintf(const char *, ...);

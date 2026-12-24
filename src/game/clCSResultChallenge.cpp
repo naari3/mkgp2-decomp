@@ -27,7 +27,7 @@ extern "C" {
 const char *GetTextureByIdAndLang(int id, int lang);
 #include "game/SpriteHandle.h"
 #include "game/TextRenderer_Draw.h"
-extern int g_cupId;
+#include "game/clGame.h"
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"

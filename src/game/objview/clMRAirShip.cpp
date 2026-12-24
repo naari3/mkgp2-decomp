@@ -4,7 +4,7 @@
 #include "game/types/clMRAirShip_inlines.h"
 #include "game/types/clMapEffectParts.h"
 extern "C" {
-extern int g_courseVariantIdx;
+#include "game/clGame.h"
 unsigned char Cull_SphereVisible(Vec3f *, float);
 #include "game/MemoryManager_Alloc.h"
 void Object_DtorWithGXSync(void *, int);

@@ -40,7 +40,6 @@ struct CupName {
 
 extern "C" {
 extern CupName g_cupNames[];
-extern int g_roundIndex;
 int ReleaseResource(int);
 
 /* === extracted from auto_clFlowCup_Draw_text === */
@@ -122,7 +121,6 @@ extern struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 extern unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
 
-extern int g_ccClass;
 
 extern PlayerData g_playerData;
 const CupSide g_cupArrowPositions[8] = {
