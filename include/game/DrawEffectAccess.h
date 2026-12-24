@@ -49,4 +49,13 @@ static inline void DrawEffect_TickTimer(unsigned int *t)
     }
 }
 
+/* Counts an effect's four timers down, each to zero. */
+static inline void DrawEffect_TickTimers(unsigned int *timers)
+{
+    DrawEffect_TickTimer(&timers[0]);
+    DrawEffect_TickTimer(&timers[1]);
+    DrawEffect_TickTimer(&timers[2]);
+    DrawEffect_TickTimer(&timers[3]);
+}
+
 #endif

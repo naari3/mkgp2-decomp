@@ -89,10 +89,7 @@ void DrawEffect_SparkDescend_Update(DrawEffect *self)
     pos = self->pos;
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
 }
 
 void DrawEffect_SmokePuff_Update(DrawEffect *self)
@@ -120,10 +117,7 @@ void DrawEffect_SmokePuff_Update(DrawEffect *self)
     pos = self->pos;
     VfxSlot_SetPositionFromVec(&self->slot, &pos);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
 }
 
 /* DrawEffect_Cb_KartTwoPlaneRing_Tick (0x800CA5EC): owns two child planes
@@ -190,10 +184,7 @@ void DrawEffect_Cb_KartFlatBurst_Spawner(DrawEffect *self)
         }
         break;
     }
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
 }
 
 /* DrawEffect_Cb_KartFlatBurst_Tick (0x800CA2C4): flat burst plane
@@ -239,10 +230,7 @@ void DrawEffect_Cb_KartFlatBurst_Tick(DrawEffect *self)
         float w = 3.0f * self->scale;
         VfxSlot_SetScaleVec3(&self->slot, w, self->scale, w);
     }
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
 }
 
 void DrawEffect_Cb_KartHaloPlate_Init(DrawEffect *self)
@@ -351,10 +339,7 @@ void DrawEffect_Cb_KartSparkleSpray_Spawner(DrawEffect *self)
             self->timers[0] = (unsigned char)Rand_RangeInt(0x5A, 0x96);
         }
     }
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
 }
 
 /* DrawEffect_Cb_KartSparkleSpray_Tick (0x800C9BE8): sparkle spray puff
@@ -416,8 +401,5 @@ void DrawEffect_Cb_KartSparkleSpray_Tick(DrawEffect *self)
     }
     VfxSlot_SetRotationZ(self->rot.z, &self->slot);
     VfxSlot_SetScaleUniform(self->scale, &self->slot);
-    DrawEffect_TickTimer(&self->timers[0]);
-    DrawEffect_TickTimer(&self->timers[1]);
-    DrawEffect_TickTimer(&self->timers[2]);
-    DrawEffect_TickTimer(&self->timers[3]);
+    DrawEffect_TickTimers(self->timers);
 }
