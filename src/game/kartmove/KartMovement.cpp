@@ -539,8 +539,6 @@ void KartMovement_AddHorizontalImpulse(KartForceState *k, const Vec3 *input) {
 } /* extern "C" */
 
 /* ---- KartMovement_CollisionUpdate ---- */
-#pragma push
-#pragma use_lmw_stmw on
 #include "game/MathInline.h"
 #include "libc/stddef.h"
 #include "game/kartmove/collision_private.h"
@@ -765,7 +763,6 @@ extern "C" void KartMovement_CollisionUpdate(KartCollisionState* k) {
         }
     } while (collided && retries < 16);
 }
-#pragma pop
 
 /* ---- KartMovement::OrientFromCorners ---- */
 /* 0x8019BF80: rebuild the kart's orientation matrix from its four ground
@@ -850,8 +847,6 @@ void KartMovement_UpdateSuspension(struct KartMovement *car) {
 } /* extern "C" */
 
 /* ---- KartMovement_UpdateGroundContact ---- */
-#pragma push
-#pragma use_lmw_stmw on
 #include "game/kartmove/ground_private.h"
 #include "game/kartmove/speed_private.h"
 
@@ -974,7 +969,6 @@ extern "C" void KartMovement_UpdateGroundContact(MovementInit *k) {
         k->groundNormal.x = x; k->groundNormal.y = y; k->groundNormal.z = z;
     }
 }
-#pragma pop
 
 /* ---- KartMovement_ApplyYaw ---- */
 #include "game/kartmove/rotation_private.h"

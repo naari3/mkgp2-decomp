@@ -515,8 +515,6 @@ extern void *memset(void *, int, unsigned long);
 
 
 /* ---- functions, in reverse address order (-inline deferred) ---- */
-#pragma push
-#pragma use_lmw_stmw on
 /* fakematch (trace, post-RA scheduler): natural code is a void function with three
  * direct g_allCupsComplete[n] = 0 stores. Returning the loop's base pointer adds a
  * `mr r3, base` to the last block; register allocation coalesces and deletes it,
@@ -597,10 +595,7 @@ unsigned char *PlayerData::Reset(unsigned char updateVolume) {
     this->legacyCard = 0;
     return p;
 }
-#pragma pop
 
-#pragma push
-#pragma use_lmw_stmw on
 void PlayerData::Construct(int character, int count, int b, int c,
     unsigned char freePlay, unsigned char allRare, unsigned char special,
     int value, int coins, unsigned char allItems) {
@@ -672,10 +667,7 @@ void PlayerData::Construct(int character, int count, int b, int c,
         }
     }
 }
-#pragma pop
 
-#pragma push
-#pragma use_lmw_stmw on
 unsigned char PlayerData_HasItem(unsigned char *self, int id, unsigned char aliases) {
     signed char idAlias = 0;
     int source = ItemAlias_DestToSource((unsigned char)id, &idAlias);
@@ -703,20 +695,14 @@ unsigned char PlayerData_HasItem(unsigned char *self, int id, unsigned char alia
     }
     return 0;
 }
-#pragma pop
 
-#pragma push
-#pragma use_lmw_stmw on
 void PlayerData::RefreshAllCupsComplete() {
     int cc;
     for (cc = CCCLASS_50; cc < CCCLASS_COUNT; cc++) {
         if (AllCupsCompleteSigned(this, cc) == 1) g_allCupsComplete[cc] = 1;
     }
 }
-#pragma pop
 
-#pragma push
-#pragma use_lmw_stmw on
 void PlayerData::RecordRoundClear(int cup, int round, unsigned char update) {
     g_pendingEnding = -1;
     if (update) {
@@ -759,16 +745,12 @@ void PlayerData::RecordRoundClear(int cup, int round, unsigned char update) {
         this->lastClearCupUra = round >= 4;
     }
 }
-#pragma pop
 
-#pragma push
-#pragma use_lmw_stmw on
 void PlayerData::SetMissGp() {
     if (this->missGp == 0) {
         this->missGp = 1;
     }
 }
-#pragma pop
 
 void PlayerData::MarkCourseCompleted() {
     int index = (g_cupId - 1) * 4 + g_longRoundFlag + g_reverseRoundFlag * 2;
@@ -796,8 +778,6 @@ void PlayerData::MarkCourseVisited() {
     }
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 void PlayerData_RecordCupClear(PlayerData *self, int cup, int mode, unsigned char update) {
     int pending = g_pendingEnding;
     RoundResult *result = RoundResult_GetInstance();
@@ -821,10 +801,7 @@ void PlayerData_RecordCupClear(PlayerData *self, int cup, int mode, unsigned cha
         }
     }
 }
-#pragma pop
 
-#pragma push
-#pragma use_lmw_stmw on
 void PlayerData::GrantSpecialItems(unsigned char a, unsigned char b, unsigned char c, int d) {
     if (a == 1) {
         GrantItem(0x3A, 1);
@@ -847,7 +824,6 @@ void PlayerData::GrantSpecialItems(unsigned char a, unsigned char b, unsigned ch
         return;
     }
 }
-#pragma pop
 
 int PlayerData_ResolveUnlockedIdByIndex(unsigned char *self, int idx) {
     int id;

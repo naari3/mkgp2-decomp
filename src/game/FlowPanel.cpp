@@ -24,8 +24,6 @@
 #include "game/FlowPanelNative.h"
 #include "game/SpriteHandle.h"
 
-#pragma push
-#pragma use_lmw_stmw on
 static inline void InitIcons(FlowPanel *panel) {
     FlowPanel *cursor = panel;
     panel->state = 0;
@@ -75,12 +73,9 @@ FlowPanel::FlowPanel() {
     pending.mode = 0;
     pending.state = -1;
 }
-#pragma pop
 #ifdef __MWERKS__
 #endif
 
-#pragma push
-#pragma use_lmw_stmw on
 
 static inline void FreeBuffer(void *p) {
     if (p != 0) {
@@ -112,7 +107,6 @@ FlowPanel::~FlowPanel() {
         }
     }
 }
-#pragma pop
 
 extern "C" {
 void UiSE_PanelClose();
@@ -360,8 +354,6 @@ extern "C" void clFlowKart_SetupTextLayout(FlowPanel *self, int kind)
 #ifdef __MWERKS__
 #endif
 
-#pragma push
-#pragma use_lmw_stmw on
 
 unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     int i;
@@ -431,7 +423,6 @@ unsigned char FlowPanel::Open(const FlowPanelEntry *entry) {
     UiSE_PanelOpen();
     return 1;
 }
-#pragma pop
 #ifdef __MWERKS__
 #endif
 

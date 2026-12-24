@@ -96,8 +96,6 @@ Stopwatch g_strPcbLastOutputTick;
 Stopwatch g_strPcbLastResponseTick;
 StrPcb *g_strPcbInstance;
 }
-#pragma push
-#pragma use_lmw_stmw on
 static inline void StrPcb_SetPositionTargetInline(StrPcb *pcb, int target)
 {
     pcb->dirty = 1;
@@ -134,7 +132,6 @@ inline StrPcb::~StrPcb()
     }
     AmUart_Close0();
 }
-#pragma pop
 extern "C" {
 /* Defined in game/Clamp.h, included at the end of the file. */
 int Saturate_Int(int v, int lo, int hi);
@@ -753,8 +750,6 @@ extern "C" void StrPcb_EnsureInstance(void);
 extern "C" void StrPcb_Shutdown(void);
 
 
-#pragma push
-#pragma use_lmw_stmw on
 StrPcb::StrPcb(int target) : buffer(new int)
 {
     int mode = Clamp_Int(1, 0, 2);
@@ -826,34 +821,24 @@ StrPcb::StrPcb(int target) : buffer(new int)
         }
     }
 }
-#pragma pop
 
-#pragma push
-#pragma use_lmw_stmw on
 extern "C" StrPcb *StrPcb_GetInstance(void)
 {
     return g_strPcbInstance;
 }
-#pragma pop
 
-#pragma push
-#pragma use_lmw_stmw on
 extern "C" void StrPcb_Shutdown(void)
 {
     delete g_strPcbInstance;
     g_strPcbInstance = 0;
 }
-#pragma pop
 
-#pragma push
-#pragma use_lmw_stmw on
 extern "C" void StrPcb_EnsureInstance(void)
 {
     if (g_strPcbInstance == 0) {
         g_strPcbInstance = new StrPcb(0x1FF);
     }
 }
-#pragma pop
 
 extern "C" {
 

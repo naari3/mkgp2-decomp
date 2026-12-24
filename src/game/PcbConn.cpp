@@ -18,8 +18,6 @@ const char *PcbConn_GetStateName(TCPConn *self)
 }
 
 /* ---- TCPConnRecv.c ---- */
-#pragma push
-#pragma use_lmw_stmw on
 /* Observed receive fields only; no complete TCPConn layout is claimed. */
 
 typedef struct RecvTimeout { unsigned int seconds, micros; } RecvTimeout;
@@ -113,7 +111,6 @@ int TCPConn_PollRecv(TCPConn *self)
     self->recvPending = 1;
     return result;
 }
-#pragma pop
 
 /* ---- TCPConnPoll.c: steps ---- */
 
@@ -234,8 +231,6 @@ int PcbConn_TryReceiveAck(TCPConn *conn)
 #pragma pop
 
 /* ---- TCPConnSend.c ---- */
-#pragma push
-#pragma use_lmw_stmw on
 /* Only fields observed by the send path are modeled. */
 
 
@@ -301,7 +296,6 @@ int TCPConn_PollSend(TCPConn *self)
     self->sendPending = 1;
     return 1;
 }
-#pragma pop
 
 /* ---- TCPConn.c ---- */
 #pragma push

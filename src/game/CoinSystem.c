@@ -7,7 +7,6 @@
 #include "game/miyazakishare/DListUtil.h"
 #include "game/voice/RaceVoice.h"
 #pragma push
-#pragma use_lmw_stmw on
 /*
  * 0x80138CE4..0x80139898: course object activation and the per-frame update/draw.
  *
@@ -639,8 +638,6 @@ extern "C" void CoinSystem_Shutdown(void)
     g_coinRowCount = 0;
 }
 
-#pragma push
-#pragma use_lmw_stmw on
 C_REGION_BEGIN
 #include "game/types/size_t.h"
 #include "game/singleton.h"
@@ -768,5 +765,4 @@ fail:
     CoinCleanup();
     return 0;
 }
-#pragma pop
 

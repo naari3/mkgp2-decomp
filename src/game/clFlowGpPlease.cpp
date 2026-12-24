@@ -77,7 +77,6 @@ public:
     int next;
 };
 
-#pragma use_lmw_stmw on
 clFlowGpPlease::clFlowGpPlease() {
     SetSyncTarget(37);
     active = 0; timer = 0; next = -1;
@@ -133,7 +132,6 @@ clFlowGpPlease::clFlowGpPlease() {
     CardReward_RollRandomItem();
     CardReward_Pick(g_cupId, g_roundIndex);
 }
-#pragma use_lmw_stmw reset
 
 clFlowGpPlease::~clFlowGpPlease() {
     for (GpNodeList::iterator it = list.begin(); it != list.end(); ++it) {

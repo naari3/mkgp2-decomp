@@ -222,7 +222,6 @@ void CourseBgm_Load();
 #include "game/clEnemyParam.h"
 long long OSGetTime(void);
 
-#pragma use_lmw_stmw on
 /* Small getters: their results are inline temps, numbered above every optimizer
  * temp, so they are coloured first (cc takes r20 in the car loop; row keeps r4). */
 static inline int VS_cc() { return g_ccClass; }

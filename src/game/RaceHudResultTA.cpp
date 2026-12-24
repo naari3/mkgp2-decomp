@@ -78,7 +78,6 @@ inline void clCSResultTA_DrawRank(clCSResultTA *self, float a) {
     self->gauge->Draw();
 }
 
-#pragma use_lmw_stmw on
 clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     int i;
     layer = ly;
@@ -113,7 +112,6 @@ clCSResultTA::clCSResultTA(int ly, int id) : clCTaskInterface(id) {
     StrPcb_ClearStatusBits(StrPcb_GetInstance(), 4);
     StrPcb_ClearStatusBits(StrPcb_GetInstance(), 8);
 }
-#pragma use_lmw_stmw reset
 
 clCSResultTA::~clCSResultTA() {
     int i;
