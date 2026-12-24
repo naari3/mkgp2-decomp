@@ -4,6 +4,7 @@
 #include "game/types/clACamera.h"
 #include "game/Scene3D.h"
 #include "game/types/ChallengeGoalCamera.h"
+#include "game/types/clShadow.h"
 extern "C" {
 
 /* ChallengeGoalCamera_Update (0x80124AE8): advances the challenge goal
@@ -14,8 +15,7 @@ extern "C" {
 extern void PSMTXCopy(const float src[3][4], float dst[3][4]);
 extern void PSMTXMultVec(const float m[3][4], const Vec *src, Vec *dst);
 extern void Vec3_Normalize(const Vec *src, Vec *dst);
-#include "game/shadow.h"
-extern void *g_raceCamera;
+extern clShadow *g_raceCamera;
 
 void ChallengeGoalCamera_Update(struct ChallengeGoalCamera *self, clCamera *cam, float (*mtx)[4])
 {
@@ -57,7 +57,7 @@ void ChallengeGoalCamera_Update(struct ChallengeGoalCamera *self, clCamera *cam,
     CObj_LoadIntoGX(cam, &proj);
     CObj_ApplyViewport(cam, &scissor);
     if (g_raceCamera != 0) {
-        SceneRender_SetViewportRect(g_raceCamera, m[0][3], m[1][3], m[2][3], m[0][1], m[1][1], m[2][1]);
+        g_raceCamera->SetViewport(m[0][3], m[1][3], m[2][3], m[0][1], m[1][1], m[2][1]);
     }
     if ((self->t += 1.0f) > 298.0f) {
         self->t = 298.0f;

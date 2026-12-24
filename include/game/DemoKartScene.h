@@ -71,7 +71,7 @@ extern "C" {
 extern DrawMan *g_drawManager;
 extern int g_characterId;
 extern unsigned char g_lakituStartAnimDone;
-extern void *g_raceCamera;
+extern class clShadow *g_raceCamera;
 extern void *g_playerRenderObj;
 void __assert(char *file, int line, char *expr);
 struct InputManager;

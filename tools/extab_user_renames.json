@@ -10975,6 +10975,7 @@
   },
   "src/game/ChallengeGoalCamera.cpp": {
     "__nw__FUl": "Alloc",
+    "SetViewport__8clShadowFffffff": "SceneRender_SetViewportRect",
     "__dl__FPv": "MemoryManager_TimedFree",
     "@52": "@etb_8000BEB8",
     "@53": "@eti_8002489C",

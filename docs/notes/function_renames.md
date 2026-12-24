@@ -2401,3 +2401,4 @@ callers stay void *.
 2026-12-24 (lane 1): TaMode_FrameUpdate: g_carObjects and g_taGhostCar are ::clCarObject * in the tafu and tadtor namespaces on both compilers (a global class clCarObject; before namespace tafu); their host-view wrappers are gone.
 2026-12-24 (lane 1): TaMode_FrameUpdate: g_weatherSystem is ::WeatherSystem * in tafu and tadtor (casts at the delete and the Update call dropped); host-view wrappers gone.
 2026-12-24 (lane 1): TaMode_FrameUpdate: g_raceCamera is ::clShadow * in tafu and tadtor; host-view wrappers gone.
+2026-12-24 (lane 1): ChallengeGoalCamera.cpp calls g_raceCamera->SetViewport (clShadow *, types/clShadow.h) in place of SceneRender_SetViewportRect(void *, ...); its extab_user_renames section maps SetViewport__8clShadowFffffff to SceneRender_SetViewportRect. DemoKartScene.h declares g_raceCamera as class clShadow *.
