@@ -51,6 +51,10 @@ unsigned int DList_CountFaces(struct HSD_PObj *pobj);
 unsigned char DList_GetPObjWorldQuads(struct HSD_JObj *jobj, struct HSD_PObj *pobj, struct DListQuad *out);
 int DList_GetWorldQuads(struct HSD_JObj *jobj, struct HSD_PObj *pobj, struct DListQuadInfo *out, int capacity);
 int DList_GetWorldFaces(struct HSD_JObj *jobj, struct HSD_PObj *pobj, struct SpecialFaceSource *faces, int capacity);
+int DList_CountVertices(struct HSD_PObj *pobj);
+unsigned char DList_GetIndices(struct HSD_PObj *pobj, int attr, unsigned short *indices, int count);
+int DList_SetIndices(struct HSD_PObj *pobj, int attr, unsigned short *indices, int count);
+unsigned char DList_SetSequentialIndices(struct HSD_PObj *pobj, int attr);
 /* Debug. */
 void DebugDraw_ScreenFill(struct clCamera *scene, unsigned char r, unsigned char g, unsigned char b, unsigned char a, unsigned char additive, float depth);
 

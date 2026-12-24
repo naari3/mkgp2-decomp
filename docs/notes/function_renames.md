@@ -2531,3 +2531,4 @@ callers stay void *.
 2026-12-24 (lane 1): CSPartsResultRank, clMnSystem.h and clCSSceneAttract take CourseTables.h, Backup.h and CoinSystem.h.
 2026-12-24 (lane 1): CoinChallenge and clFlowTitle take clGame.h (SetReverseRoundFlag(int), SetCardVolumeFlagByte(unsigned char) as defined; both callers pass 0).
 2026-12-24 (lane 1): clCSPartsContPlayerBT takes GetDisplayBufferIndex from clGame.h.
+2026-12-24 (lane 3): DListUtil.h also declares DList_CountVertices (returns int; was unsigned int in DListUtil.c, the callers' int), DList_GetIndices and DList_SetSequentialIndices (return unsigned char, the callers' view; the definitions compile the same) and DList_SetIndices; clRipple and clSea take them from it. FlowCardCheckPages_private.h, Scene_8016234CPrivate.h, clCSSceneCardBrowse and clFlowTaPlease take the Item_* names from ItemTables.h.
