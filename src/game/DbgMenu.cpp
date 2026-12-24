@@ -144,6 +144,53 @@ extern void ItemShowcase_dtor(void *p, int flag);
 extern void ItemShowcase_Draw(void *p);
 extern unsigned char ItemShowcase_Update(void *p);
 
+#include "game/types/AnimEntry.h"
+/* The test scenes' tables, in the order they are laid out. */
+extern "C" { extern char data_8041A4F8_data_806CF324[]; }
+int g_dbgPaletteColors[16] = {
+    0, 1, 2, 3, 4, 5, 6, 7,
+    8, 9, 10, 11, 12, 13, 14, 15
+};
+void *g_dbgLoadedTlut[16] = {
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+};
+int g_sprMng2TestResStops[13] = {
+    5305, 144, 239, 333, 423, 7885, 9189, 1014,
+    5047, 5049, 1267, 7052, 5041
+};
+/* element type read off the values (all small integers), not from code */
+int data_8041A4F8_data_8041C894[3] = {
+    0, 29, -2
+};
+AnimEntry g_dbgParticleResTree[4] = {
+    { 0, { 0, 0, 0 }, &data_8041A4F8_data_8041C894 },
+    { 8, { 0, 0, 0 }, &data_8041A4F8_data_806CF324 },
+    { 9, { 0, 0, 0 }, &data_8041A4F8_data_806CF324 },
+    { 13, { 0, 0, 0 }, 0 }
+};
+ScrollEntry g_scrollListEntries[6] = {
+    { 2621, 63.899994f, 239.5f, 0.0f },
+    { 2622, 383.9f, 239.5f, 0.0f },
+    { 2623, 147.9f, 239.5f, 0.0f },
+    { 2649, 304.25f, 236.85f, 0.0f },
+    { 2650, 582.4f, 236.85f, 0.0f },
+    { 2650, 419.9f, 421.5f, -1.570796f }
+};
 extern DbgMenuEntry g_dbgSceneEntries[];
 extern int g_dbgSceneCount;
 extern int g_scrollListCount;
@@ -165,13 +212,8 @@ int g_dbgNextPaletteColor;
 int g_dbgSprMng2TestResId;
 float g_scrollListY;
 signed char g_scrollListInit;
-extern int g_dbgPaletteColors[16];
 extern PaletteSet g_dbgAkabeiPalette;
 extern PaletteSet g_dbgJoutyuuPalette;
-extern char lbl_8032D064[];
-extern char lbl_8032D084[];
-extern char g_atrTestStrings[];
-extern ScrollEntry g_scrollListEntries[];
 extern int g_gameMode;
 extern int g_ccClass;
 extern int g_cupId;
@@ -196,7 +238,6 @@ extern "C" {
 extern void ModelView_Draw(DbgModel *p);
 extern unsigned char ModelView_UpdateDone(DbgModel *view);
 extern void __ct__16clCSSceneAttractFiPv(void *p, int a, int b);
-extern JointTable g_jointBrowserTable;
 extern void GXSetZCompLoc(int a);
 extern void GXSetZMode(int a, int b, int c);
 extern void GXSetCullMode(int a);
@@ -211,7 +252,6 @@ extern void GXSetAlphaCompare(int a, int b, int c, int d, int e);
 extern void GXSetChanCtrl(int a, int b, int c, int d, int e, int f, int g);
 extern void DbgScene_DrawTexturedQuad(PaletteSet *set, ResCtrl *r, int a);
 extern void DbgScene_PreloadResourceTree(ResNode *tree);
-extern unsigned char g_dbgParticleResTree[];
 extern Particle g_dbgParticles[500];
 extern char g_dbgParticleUsed[500];
 extern void *__vt__15clHidaka_test04[];
@@ -261,7 +301,21 @@ class clHidaka_test02;
 #include "game/types/KartModelFiles.h"
 
 extern "C" {
-extern char g_tplTestStageNames[];
+/* Joints of the test course. The ten names open the unit's .rodata and no
+ * code reads them, so whatever held them was written when the file was
+ * parsed and dropped afterwards. ASSUMED: a static list nothing uses. */
+static const char *s_testCourseJointNames[10] = {
+    "test_course_ph_pos_a_joint",
+    "test_course_ph_pos_b_joint",
+    "test_course_ph_pos_c_joint",
+    "test_course_p_flower_joint",
+    "test_course_kinopio_byebye_joint",
+    "test_course_kinopio_jump_joint",
+    "test_course_kinopio_sit_joint",
+    "test_course_f_ship_joint",
+    "test_course_start_gate_joint",
+    "test_course_coconut_joint",
+};
 extern DbgModel *g_itemBoxManager;
 extern DbgModel *g_drawManager;
 extern void VfxSlotMgr_Shutdown(void);
@@ -278,12 +332,9 @@ extern void DbgScene03_TplTest_SelectStage(clHidaka_test02 *s);
 extern void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *s);
 }
 
-#define STR(off) (str + (off))
 
 extern "C" {
 extern int g_sprMng2TestResStopCount;
-extern int g_sprMng2TestResStops[];
-extern void *g_dbgLoadedTlut[16];
 }
 
 static inline void SceneBase_Init(void *p)
@@ -486,7 +537,7 @@ public:
 public:
     clHidaka_test07() {
         clHidaka_test07 *p = this;
-        p->obj = new clNormal3D(g_atrTestStrings, 1);
+        p->obj = new clNormal3D("it_w_04_effect.dat", 1);
     }
 };
 
@@ -1127,7 +1178,6 @@ extern "C" void DbgScene03_TplTest_PollInput(clHidaka_test02 *self)
 
 extern "C" void DbgScene03_TplTest_SelectStage(clHidaka_test02 *self)
 {
-    char *str = g_tplTestStageNames;
     int row;
 
     if (self->next) {
@@ -1165,65 +1215,65 @@ extern "C" void DbgScene03_TplTest_SelectStage(clHidaka_test02 *self)
         }
     }
     row = 0;
-    OverlayText(2, 0, row++, STR(0x60C));
+    OverlayText(2, 0, row++, "[select]");
     OverlayText(2, 0, self->sel + 1, ">>");
     switch (self->cup) {
     case 0:
-        OverlayText(2, 2, row++, STR(0x618));
+        OverlayText(2, 2, row++, "stage:TEST");
         break;
     case CUP_MR:
-        OverlayText(2, 2, row++, STR(0x624));
+        OverlayText(2, 2, row++, "stage:MR_HIGHWAY");
         break;
     case CUP_DK:
-        OverlayText(2, 2, row++, STR(0x638));
+        OverlayText(2, 2, row++, "stage:DK_JUNGLE");
         break;
     case CUP_WC:
-        OverlayText(2, 2, row++, STR(0x648));
+        OverlayText(2, 2, row++, "stage:WC_DCITY");
         break;
     case CUP_PC:
-        OverlayText(2, 2, row++, STR(0x658));
+        OverlayText(2, 2, row++, "stage:PC_LAND");
         break;
     case CUP_KP:
-        OverlayText(2, 2, row++, STR(0x668));
+        OverlayText(2, 2, row++, "stage:KP_CASTLE");
         break;
     case CUP_RB:
-        OverlayText(2, 2, row++, STR(0x678));
+        OverlayText(2, 2, row++, "stage:RB_ROAD");
         break;
     case CUP_YI:
-        OverlayText(2, 2, row++, STR(0x688));
+        OverlayText(2, 2, row++, "stage:YI_LAND");
         break;
     case CUP_DN:
-        OverlayText(2, 2, row++, STR(0x698));
+        OverlayText(2, 2, row++, "stage:DN_STADIUM");
         break;
     }
     switch (self->lr) {
     case 0:
-        OverlayText(2, 2, row++, STR(0x6AC));
+        OverlayText(2, 2, row++, "type:SHORT");
         break;
     case 1:
-        OverlayText(2, 2, row++, STR(0x6B8));
+        OverlayText(2, 2, row++, "type:LONG");
         break;
     }
     switch (self->rev) {
     case 0:
-        OverlayText(2, 2, row++, STR(0x6C4));
+        OverlayText(2, 2, row++, "direction:STRAIGHT");
         break;
     case 1:
-        OverlayText(2, 2, row++, STR(0x6D8));
+        OverlayText(2, 2, row++, "direction:REVERSE");
         break;
     }
     switch (self->variant) {
     case 0:
-        OverlayText(2, 2, row, STR(0x6EC));
+        OverlayText(2, 2, row, "timezone:DAYTIME");
         break;
     case 1:
-        OverlayText(2, 2, row, STR(0x700));
+        OverlayText(2, 2, row, "timezone:EVENING");
         break;
     case 2:
-        OverlayText(2, 2, row, STR(0x714));
+        OverlayText(2, 2, row, "timezone:NIGHT");
         break;
     case 3:
-        OverlayText(2, 2, row, STR(0x724));
+        OverlayText(2, 2, row, "timezone:MIDNIGHT");
         break;
     }
     if (self->quit) {
@@ -1234,7 +1284,6 @@ extern "C" void DbgScene03_TplTest_SelectStage(clHidaka_test02 *self)
 
 extern "C" void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *self)
 {
-    char *str = g_tplTestStageNames;
     int row;
 
     if (self->inited == 0) {
@@ -1334,30 +1383,30 @@ extern "C" void DbgScene03_TplTest_UpdateCamera(clHidaka_test02 *self)
         self->t = 0.0f;
     }
     row = 0;
-    OverlayText(2, 0, row++, STR(0x574));
+    OverlayText(2, 0, row++, "[viewer]");
     switch (self->mode) {
     case 0:
-        OverlayText(2, 0, row++, STR(0x580));
+        OverlayText(2, 0, row++, "move all");
         break;
     case 1:
-        OverlayText(2, 0, row++, STR(0x58C));
+        OverlayText(2, 0, row++, "move target_pos");
         break;
     case 2:
-        OverlayText(2, 0, row++, STR(0x59C));
+        OverlayText(2, 0, row++, "move start_pos");
         break;
     case 3:
-        OverlayText(2, 0, row++, STR(0x5AC));
+        OverlayText(2, 0, row++, "move end_pos");
         break;
     case 4:
         OverlayText(2, 0, row++, "test");
         break;
     }
     row++;
-    OverlayText(2, 0, row++, STR(0x5BC), self->c.x, self->c.y, self->c.z);
-    OverlayText(2, 0, row++, STR(0x5D0), self->a.x, self->a.y, self->a.z);
-    OverlayText(2, 0, row, STR(0x5E4), self->b.x, self->b.y, self->b.z);
+    OverlayText(2, 0, row++, "target:%f, %f, %f", self->c.x, self->c.y, self->c.z);
+    OverlayText(2, 0, row++, " start:%f, %f, %f", self->a.x, self->a.y, self->a.z);
+    OverlayText(2, 0, row, "   end:%f, %f, %f", self->b.x, self->b.y, self->b.z);
     if (Pad0()->IsPressed(0x800)) {
-        DebugPrintf(STR(0x5F8), self->c.x, self->c.z, self->a.x, self->a.z);
+        DebugPrintf("\t%f, %f, %f, %f\n\n", self->c.x, self->c.z, self->a.x, self->a.z);
     }
     CObj_LoadIntoGX(self->scene, &self->pos);
     CObj_ApplyViewport(self->scene, &self->target);
@@ -1621,7 +1670,7 @@ unsigned char clHidaka_test08::Update()
         return 1;
     }
     if (!self->view) {
-        JointTable t = g_jointBrowserTable;
+        JointTable t = { { { "movie old", 0, 0 }, { "movie all", 1, -1 }, { "movie cut0", 1, 0 }, { "movie cut1", 1, 1 }, { "movie cut2", 1, 2 }, { "movie cut3", 1, 3 }, { "movie cut4", 1, 4 }, { "movie cut5", 1, 5 }, { "movie cut6", 1, 6 }, { "movie cut7", 1, 7 }, { "movie cut8", 1, 8 }, { "movie cut9", 1, 9 }, { "movie cut10", 1, 10 }, { "movie cut11", 1, 11 }, { "movie cut12", 1, 12 }, { "movie cut13", 1, 13 }, { "movie cut14", 1, 14 }, { "movie cut15", 1, 15 }, { "movie cut16", 1, 16 }, { "movie cut17", 1, 17 }, { "movie cut18", 1, 18 }, { "movie cut19", 1, 19 }, { "movie cut20", 1, 20 }, { "logo nintendo", 2, 0 }, { "logo bng1", 2, 1 }, { "logo namco", 2, 2 }, { "logo bng2", 2, 3 }, { "namcam old", 3, 0 }, { "namcam new", 4, 0 }, { "play 07 short", 5, 0 }, { "play 08 short", 5, 1 }, { "play 07 long", 5, 2 }, { "play 08 long", 5, 3 }, { "how to play", 6, 0 } } };
 
         if (pad->IsPressed(2)) {
             self->sel++;

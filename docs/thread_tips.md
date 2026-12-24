@@ -6928,6 +6928,22 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## Strings read as base + offset are the unit's own literals (12-24, fable thread)
+
+DbgMenu.cpp read 28 strings as `STR(0x574)` off `g_tplTestStageNames`,
+the first object of an autodata .rodata file. The compiler addresses every
+string of a unit from the start of the unit's .rodata, so a base register
+loaded with the address of "somebody's" table and used only with large
+offsets says that the table is the start of this unit's .rodata and
+everything up to the largest offset belongs to the unit. Written as
+literals (the text comes from the image at base + offset), with the two
+tables in front as what they are (ten strings nothing reads, a local
+`JointTable t = { ... }` initialiser), the compiled .rodata was the
+target's byte for byte up to the class names. Check with
+`objcopy -O binary -j .rodata` against the image before touching splits.
+One class name in the image without a class (clHidaka_test99) is what is
+left of a class the linker dropped.
+
 ## A table at the end of a deferred unit puts its strings ahead of the functions' (12-24, fable thread)
 
 DbgMenu.cpp (`-inline deferred -rostr`): the scene list

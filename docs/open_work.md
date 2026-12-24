@@ -609,8 +609,17 @@ ContinueSceneDraw/Tick come first).
   sdata_806CF3C0 (Item_* ticks), sdata_806CFEF0 (clEnemyParam, PathRule,
   AI_GetHitCooldown), rodata_8032D9C8 (ItemObject_* and Item). They move
   when those units are merged into their file.
-- Debug menu: data_8041C7E0, rodata_8032CB38, rodata_8032D098 (DbgMenu;
-  the tables reference each other, docs/wip/DbgMenu_PreloadResourceTree_r1a.cpp).
+- Debug menu: rodata_8032D270 only (the class names of DbgMenu.cpp's type
+  records). Everything else is defined in DbgMenu.cpp since 12-24 (fable
+  thread). The names stay because "clHidaka_test99" sits between
+  clHidaka_base's and clHidaka_test13's and no such class is in the image:
+  it was defined behind clHidaka_test13 and dropped by the linker; writing
+  it would be a guessed stand-in. Also open: the scene constructors are
+  named one row off (DbgScene01_SprMng2Test_Ctor builds clHidaka_test00,
+  whose label is "00:Spr Viewer", ..., TestMenuRaceStart_Ctor builds
+  clHidaka_test13 "13:Prx Test2", and DbgScene00_SpriteViewer_Ctor builds
+  the menu itself); so are the helpers named after them
+  (DbgScene03_TplTest_* work on clHidaka_test02, the map viewer).
 - Continue screen: rodata_803EFEA0, rodata_803F0824, rodata_803F08B4,
   sdata_806D0970 (only g_continueCreditFormats now; ContinueScene,
   ContinueSceneTick). The hand-built type info of RsContinue00 (names,

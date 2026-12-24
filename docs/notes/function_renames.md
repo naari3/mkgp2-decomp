@@ -1608,6 +1608,19 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## The rest of the debug menu's data is defined in DbgMenu.cpp (12-24, fable thread)
+
+- `src/game/autodata/data_8041C7E0.c`, `rodata_8032CB38.c` and
+  `rodata_8032D098.c` are gone; `rodata_8032D270.c` (class names) is new.
+- Defined in DbgMenu.cpp now, same names: g_dbgPaletteColors,
+  g_dbgLoadedTlut, g_sprMng2TestResStops, data_8041A4F8_data_8041C894,
+  g_dbgParticleResTree (an `AnimEntry[4]`; was declared `unsigned char[]`
+  by its reader), g_scrollListEntries.
+- No longer source names: g_tplTestStageNames (the ten strings are the
+  initialisers of the static `s_testCourseJointNames`), g_jointBrowserTable
+  (a local initialiser of clHidaka_test07's Update), g_atrTestStrings and
+  the `STR(offset)` reads (string literals), lbl_8032D064, lbl_8032D084.
+
 ## g_dbgSceneEntries is defined in DbgMenu.cpp (12-24, fable thread)
 
 No symbol changes. The debug menu's scene list moved from
