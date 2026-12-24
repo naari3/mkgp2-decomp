@@ -1942,7 +1942,16 @@ extern "C" int PCBComm_Process(u8 receive, u8 send)
             sync = &g_pcbSyncTable;
             CopySyncHeader(sync, slots, 0);
             /* fakematch (schedule): materialize zero before the phase-table address.
-             * natural: initialize phases once and loop from slot zero. */
+             * natural: initialize phases once and loop from slot zero.
+             * Tried 12-24: the loop is unrolled either way and the first
+             * zero goes through the global itself. The loop from zero with
+             * the pointer set before it (before or after slots and sync, in
+             * the for initializer, with `i = 0` outside) is 2 lines off:
+             * `lbz r0, 0(r30)` comes before `li r8, 0` instead of after it.
+             * Slot zero outside the loop with `phases[0] = 0` or the global
+             * stored first: 3 lines. The store before the copy, the global
+             * indexed in the loop, a walking pointer and the pointer set
+             * after the loop are all further off (22 to 172). */
             *(phases = g_pcbSyncPhasePerPcb) = 0;
             for (i = 1; i < 4; ++i) {
                 CopySyncHeader(sync, slots, i);

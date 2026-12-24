@@ -1,6 +1,7 @@
 /* ---- RaceContextSlotGet.c ---- */
 /* Observed slot view; the complete runtime class is not yet established. */
 extern "C" {
+#include "game/RaceContext.h"
 #include "game/types/RaceContextSlot.h"
 
 static inline unsigned char Slot_IsAlive(RaceContextSlot* slot)

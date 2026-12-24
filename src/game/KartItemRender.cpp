@@ -5,6 +5,7 @@
  * callbacks are defined before the dispatcher that passes them on, and the
  * colour constants come out in source order (.sdata2 0x806D28A8..0x806D28C8). */
 /* --- owned .data 0x803F7798..0x803F984C (tools/own_data.py) --- */
+#include "game/KartItemRender.h"
 #include <dolphin/gx/GXEnum.h>
 #include "game/types/hsd_desc.h"
 #include "game/clNormal3D.h"

@@ -1,3 +1,4 @@
+#include "game/ISESlot.h"
 #include "game/ItemObjectAccess.h"
 #include "game/GameIds.h"
 #include "game/types/ISESlot.h"

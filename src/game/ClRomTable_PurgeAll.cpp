@@ -4,6 +4,7 @@
  * in use.
  */
 
+#include "game/ClRomTable_PurgeAll.h"
 #include "game/types/ClRomEntry.h"
 #include "game/types/clRom.h"
 

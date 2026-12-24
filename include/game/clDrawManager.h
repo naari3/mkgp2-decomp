@@ -11,7 +11,9 @@ struct clDrawManager;
 extern "C" {
 #endif
 
+#ifndef CLDRAWMANAGER_OWNER /* the callers' view; clDrawManager.cpp defines it as `DrawManager *DrawManager_GetOrCreate()` */
 void DrawManager_GetOrCreate(void);
+#endif
 void clDrawMan_Buckets_Dispatch(struct clDrawManager *self);
 void clDrawMan_Buckets_Reset(struct clDrawManager *self);
 void clDrawMan_EndFrame_NoOp(struct clDrawManager *self);

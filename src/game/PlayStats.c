@@ -1,5 +1,7 @@
 /* ---- PlayStats.c ---- */
 /* ---- PlayStats_Accumulate.c ---- */
+#define PLAYSTATS_OWNER
+#include "game/PlayStats.h"
 #include "game/types/PlayerData.h"
 #include "game/GameIds.h"
 /*

@@ -1,4 +1,5 @@
 /* LObjList, 0x80076370..0x8007660C: a scene archive's lights. */
+#include "game/LObjList.h"
 #include "game/types/LObjList.h"
 extern "C" {
 void HSD_LObjDeleteCurrentAll(struct HSD_LObj *);

@@ -1,4 +1,5 @@
 #define CLMAPEFFECT_OWNER
+#include "game/CourseEnvironment.h"
 #include "game/types/clMapEffect.h"
 struct clNormal3D;
 #pragma cplusplus off

@@ -15,6 +15,7 @@
  */
 
 extern "C" {
+#include "game/TransparentDraw.h"
 #include "game/types/Vec3.h"
 #include "game/Scene3D.h"
 

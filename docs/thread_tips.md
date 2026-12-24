@@ -7050,6 +7050,23 @@ What does not fit yet. The target's class data is
   does only behind a dead object), and nothing before ~clEzMenu may ask
   for a destructor. A fifth class would leave a name (KartAlertPanel's
   dropped classes do), and there are exactly four.
+- Tried after landing (15:58Z): clCounterInterface's destructor declared
+  `inline virtual` in the class with the body right after the class, at
+  the end of the file, and just before the constructor. The table order
+  does not change in any of the three.
+- The same shape is open in clFlowGpPlease.cpp (its dynamic_cast probes):
+  there the names are clFlowGpPlease, clFlowProcess, clMenuNode,
+  clItemInfoNode. In both units the main class and its base come
+  derived first, as a pop writes them, and then the base of the helper
+  classes stands alone in front of the first helper class (clMenuNode
+  before clItemInfoNode, clCounterInterface before clIntCounter) although
+  its table is not written at that place. So in both originals something
+  makes the helper base's record after the main class is popped and
+  before the first helper class is. The only thing found that makes a
+  record without a table is a parsed dynamic_cast or typeid, and that
+  allocates the name at parse time, in front of everything (which is why
+  clFlowGpPlease needs three probes). Whoever finds a construct that does
+  it between two pops solves both units.
 
 ## Zero words in front of a unit can belong to the unit before it (12-24 15:12Z, fable thread)
 

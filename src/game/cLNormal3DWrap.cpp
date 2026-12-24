@@ -13,6 +13,8 @@
  * own .text after every function of this file.
  */
 
+#define CLNORMAL3DWRAP_OWNER
+#include "game/cLNormal3DWrap.h"
 #include "game/ItemModelTables.h"
 #include "game/types/clNormal3D.h"
 #include "game/types/size_t.h"

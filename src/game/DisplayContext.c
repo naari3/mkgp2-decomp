@@ -1,3 +1,4 @@
+#include "game/DisplayContext.h"
 #include <game/DebugTextPrivate.h>
 #include <game/DisplayContextFlushPrivate.h>
 #include "game/types/va_list.h"

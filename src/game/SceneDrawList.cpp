@@ -1,5 +1,6 @@
 /* Transparent draw list, 0x8006609C..0x80066350: the slot pool and the
  * registration of an archive's draw nodes. */
+#include "game/SceneDrawList.h"
 #include "game/types/SceneDrawNode.h"
 #include "game/types/TDrawEntry.h"
 struct DrawRoot { SceneDrawNode* nodes; };

@@ -7,6 +7,7 @@
  * and the functions are generated in reverse source order, so the
  * definitions below run from the last function in the binary to the first.
  * The base class is defined in clInputInterface.cpp. */
+#include "game/clInputJAMMA.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/RawButtonMap.h"
 

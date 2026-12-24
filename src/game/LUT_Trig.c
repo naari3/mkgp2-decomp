@@ -1,3 +1,4 @@
+#include "game/LUT_Trig.h"
 /* Sine and cosine by table: 0x8000 steps of half a period, angles in degrees
  * (the *_Wrap pair) or radians. */
 unsigned short g_sineLutIndexMask = 0xFFFF;

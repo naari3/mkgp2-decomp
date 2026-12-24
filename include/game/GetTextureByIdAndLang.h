@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-const char *GetTextureByIdAndLang(int id, int lang);
+const char *GetTextureByIdAndLang(unsigned int id, int lang);
 
 #ifdef __cplusplus
 }

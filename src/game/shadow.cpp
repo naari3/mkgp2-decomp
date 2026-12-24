@@ -7,6 +7,7 @@
 struct SRSList { SRSList *next; struct HSD_JObj *data; };
 struct HSD_CObj;
 
+#include "game/shadow.h"
 #include "game/types/HSD_LObj.h"
 #include "game/types/HSD_JObj.h"
 

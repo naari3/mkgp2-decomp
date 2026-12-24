@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-void TransparentDraw_SortAndDispatch(void);
+int TransparentDraw_SortAndDispatch(void);
 
 #ifdef __cplusplus
 }

@@ -30,7 +30,16 @@ static inline void DrawPrimarySprite(ItemAliasSprite *self) {
 }
 
 /* fakematch (register allocation): drawing a one-element range makes the
- * receiver survive the primary draw in r31. Natural: DrawPrimarySprite(this). */
+ * receiver survive the primary draw in r31. Natural: DrawPrimarySprite(this).
+ * Tried 12-24 (target: this r31, colour r30, show r29): every natural form
+ * keeps the instructions and gives this r29, with colour and show in r31 and
+ * r30 either way round. Forms: the helper on this before or after a local
+ * alias, no alias at all, the primary draw written in the body (colour
+ * shared, in its own block, show declared first or last, bool), the whole
+ * body or only the alias half in an inline taking the receiver, and the
+ * primary draw as a member of another type reached by a cast. The receiver
+ * needs to be a value made after the two locals, as the range helper's
+ * `last` is. */
 static inline ItemAliasSprite *DrawPrimarySprites(ItemAliasSprite *sprites, int count) {
     ItemAliasSprite *last = 0;
     while (count-- > 0) {

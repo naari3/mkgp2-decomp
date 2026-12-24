@@ -1,3 +1,4 @@
+#include "game/clGameMain.h"
 #include "game/objtable/ZoneTable.h"
 #include "game/types/clCarObject.h"
 /* clGameMain: the race game mode job (clJobRunner) and the race scene globals

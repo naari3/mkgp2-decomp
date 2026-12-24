@@ -1,3 +1,4 @@
+#include "game/car.h"
 #include <vector>
 #include "game/WarpZoneQuery.h"
 #include "game/GameIds.h"

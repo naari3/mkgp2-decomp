@@ -1,3 +1,5 @@
+#define TITLENAMEHUDUPDATE_OWNER
+#include "game/TitleNameHudUpdate.h"
 #include "game/types/sjis_word.h"
 #include "game/GameIds.h"
 #include "game/types/clTitleDisp2.h"

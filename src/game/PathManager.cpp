@@ -2,6 +2,8 @@
  * 0x8003B314..0x8003D2FC. Most of it is still written as C functions on the
  * class layout; the constructor at the end is the class member. */
 extern "C" {
+#define PATHMANAGER_OWNER
+#include "game/PathManager.h"
 #include "game/types/PathSlot.h"
 #include "game/types/clCarObject.h"
 #include "game/GameIds.h"
@@ -558,7 +560,7 @@ void Path_ResetCursorForKart(PathManager *self, int kart)
  * (first free one when slot == -1) for a car and reset its progress.
  * The free-slot search is a plain loop; mwcc fully unrolls it. */
 
-void KartItem_SetParticipantIndex(struct KartDriver *kart, int slot);
+#include "game/KartItem.h"
 
 int PathManager::RegisterCarObject(float *px, float *py, float *pz, void *obj, void *kart, int slot)
 {

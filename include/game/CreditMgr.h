@@ -9,13 +9,21 @@
 extern "C" {
 #endif
 
+#ifndef CREDITMGR_OWNER /* the callers' view; CreditMgr.c defines it as `int CreditMgr_AcceptorIsAbsent(void)` */
 unsigned char CreditMgr_AcceptorIsAbsent(void);
+#endif
+#ifndef CREDITMGR_OWNER /* the callers' view; CreditMgr.c defines it as `int CreditMgr_GetCoinCount(unsigned char noClamp)` */
 int CreditMgr_GetCoinCount(int a, int b);
+#endif
 int CreditMgr_GetCoinsPerCredit(int);
 int CreditMgr_GetCreditCount(int slot);
 int CreditMgr_GetPlayState(int slot);
+#ifndef CREDITMGR_OWNER /* the callers' view; CreditMgr.c defines it as `int CreditMgr_SetActiveSlot(int slot)` */
 void CreditMgr_SetActiveSlot(int slot);
+#endif
+#ifndef CREDITMGR_OWNER /* the callers' view; CreditMgr.c defines it as `int CreditMgr_TryConfirmPlay(int mode)` */
 unsigned char CreditMgr_TryConfirmPlay(int);
+#endif
 
 #ifdef __cplusplus
 }

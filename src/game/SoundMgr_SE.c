@@ -22,6 +22,7 @@ void SoundMgr_StopSE_OrSpecial(unsigned int id, int channel)
 /* ---- SoundMgr_PlaySE_WithChannel.c ---- */
 /* Play an SE id, tagging it with a channel number in bits 27..30. Ids 0 and
  * 0xBF are "no sound". */
+#include "game/SoundMgr_SE.h"
 #include "game/types/Vec.h"
 extern void SoundMgr_SetPos(unsigned int id, const Vec *pos);
 

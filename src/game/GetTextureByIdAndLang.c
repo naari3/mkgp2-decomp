@@ -1,3 +1,4 @@
+#include "game/GetTextureByIdAndLang.h"
 #include "game/BootDispatcher.h"
 /*
  * GetTextureByIdAndLang @ 0x8013C2D4 (size 0x60).

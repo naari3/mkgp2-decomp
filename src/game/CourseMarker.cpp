@@ -38,7 +38,7 @@ extern void Object_SetJObjPositionVec(clNormal3D *, Vec3f *);
 extern void Object_SetJObjRotationY(clNormal3D *, float);
 extern void Object_RenderJObjTree(clNormal3D *, int);
 extern KartDriver *RaceSlot_GetDriverPtr(int);
-extern float *KartDriver_GetKartRootMtx(KartDriver *);
+#include "game/KartItem.h"
 extern void Vec3_Subtract(const Vec3f *, Vec3f *, Vec3f *);
 extern float PSVECSquareMag(Vec3f *);
 extern double atan2(double, double);

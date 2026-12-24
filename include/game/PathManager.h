@@ -12,8 +12,12 @@ extern "C" {
 #endif
 
 void PathManager_RefreshFinishPositions(struct PathManager *path);
+#ifndef PATHMANAGER_OWNER /* the callers' view; PathManager.cpp defines it as `int PathManager_UpdateAll(UpdateManager *self)` */
 int PathManager_UpdateAll(struct PathManager *path);
+#endif
+#ifndef PATHMANAGER_OWNER /* the callers' view; PathManager.cpp defines it as `void *Path_LookupCheckpointOffset(PathManager *self, int kartIndex, int offsetDelta)` */
 float *Path_LookupCheckpointOffset(struct PathManager *path, int a, int b);
+#endif
 void Path_ResetCursorForKart(struct PathManager *path, int kart);
 int Race_CompareKartProgress(struct PathManager *path, int a, int b);
 

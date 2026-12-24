@@ -3,6 +3,7 @@
  * per-axis product of the four layer scales, the product of the four layer
  * alphas, and the global-scale / timer setters. */
 
+#include "game/AnimState.h"
 #include "game/types/AnimVec3.h"
 
 #include "game/types/AnimState.h"

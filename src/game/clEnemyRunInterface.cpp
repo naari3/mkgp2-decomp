@@ -1454,7 +1454,17 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
     unsigned long long flags = effects->mask;
     /* fakematch (branch layout): switching on the byte preserves the mask
      * result in r5 across the join in GC/1.3.2.
-     * natural: if (HasCollisionFlag(flags, 0x10000000ULL)) return 1; */
+     * natural: if (HasCollisionFlag(flags, 0x10000000ULL)) return 1;
+     * Tried 12-24 (target 344 lines): the target keeps the helper's two
+     * returns apart (`bne set; b join; set: li r5,1; join: clrlwi. r0,r5,24`,
+     * the zero result shared with the mask's high word in r5). Any plain
+     * test lets the compiler fold the helper's branch into the caller's:
+     * 338 lines with `if (...)`, `!= 0`, `!= false`, an empty then-branch,
+     * a cast, `? 1 : 0`, the result in a local first, the mask test written
+     * out, the helper behind a second inline (returning unsigned char, bool
+     * or int), and the helper as if/else, as a conditional or as a
+     * comparison. `== 1` gives 345. A helper with a result variable gives
+     * 343 with the zero in r6 and `beq` over the set. */
     switch (HasCollisionFlag(flags, 0x10000000ULL)) {
     case 0:
         break;
