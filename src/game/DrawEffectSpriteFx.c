@@ -139,14 +139,11 @@ extern "C" void ReleaseResource(void *res);
 C_REGION_BEGIN
 
 /* ---- CelebPop17Spawn.c ---- */
-typedef struct CelebPopFx CelebPopFx;
-struct CelebPopFx { char p0[16]; int index; char slot[20]; char visible; char p29[3]; float alpha; char p30[0x5c]; Vec pos; char p98[12]; Vec velocity; float scale; signed char state; char pb5[0xcb]; unsigned int timer; };
-/* Ghidra currently exposes an untyped parent; fields verified against target. */
-void CelebPop17_Update(CelebPopFx *e);
+void CelebPop17_Update(DrawEffect *e);
 /* ---- CelebPop17Update.c ---- */
 /* CelebPop17_Update. Its per-pop tables are file statics, read from the
- * first static object of .rodata (the speed table) with addi+lwzx. Ghidra
- * exposes an untyped self pointer.
+ * first static object of .rodata (the speed table) with addi+lwzx. The pop
+ * number is the effect's variant and its countdown timers[0].
  */
 /* The callee takes the struct by value here: block-scope prototype. */
 #ifdef __MWERKS__
@@ -521,7 +518,7 @@ C_REGION_BEGIN
 
 void CelebPop17_SpawnAll(DrawEffect *parent);
 
-void CelebPop17_Update(CelebPopFx *e);
+void CelebPop17_Update(DrawEffect *e);
 
 void CharaPop12_SpawnAll(void *effect);
 
@@ -1984,41 +1981,41 @@ static const int celebX1[17] = {160, 187, 116, 134, 188, 169, 241, 91, 157, 147,
 static const int celebY0[17] = {120, 150, 123, 149, 114, 154, 129, 142, 103, 128, 120, 150, 120, 129, 149, 158, 120};
 static const int celebY1[17] = {120, 150, 123, 149, 114, 154, 116, 150, 103, 128, -2, 243, 206, 38, 33, 168, 206};
 
-void CelebPop17_Update(CelebPopFx *e) {
+void CelebPop17_Update(DrawEffect *e) {
     switch(e->state) {
     case 0:
-        if(celebAnim[e->index]==0) VfxSlot_BindResourceEx(e->slot,0x95,0);
-        else VfxSlot_BindResourceEx(e->slot,0x96,0);
-        e->timer=celebDelay[e->index]-1;
-        e->alpha=1.0f;
+        if(celebAnim[e->variant]==0) VfxSlot_BindResourceEx(&e->slot,0x95,0);
+        else VfxSlot_BindResourceEx(&e->slot,0x96,0);
+        e->timers[0]=celebDelay[e->variant]-1;
+        e->slot.alpha=1.0f;
         e->scale=0.2f;
-        e->visible=0;
-        e->pos.x+=0.1f*((float)celebX0[e->index]-160.0f);
-        e->pos.y+=0.1f*((float)celebY0[e->index]-120.0f);
+        e->slot.visible=0;
+        e->pos.x+=0.1f*((float)celebX0[e->variant]-160.0f);
+        e->pos.y+=0.1f*((float)celebY0[e->variant]-120.0f);
         e->pos.y+=10.0f;
-        e->velocity.x=0.1f*((float)(celebX1[e->index]-celebX0[e->index])/(float)celebDuration[e->index]);
-        e->velocity.y=0.1f*((float)(celebY1[e->index]-celebY0[e->index])/(float)celebDuration[e->index]);
-        e->velocity.z=0.0f;
+        e->vel.x=0.1f*((float)(celebX1[e->variant]-celebX0[e->variant])/(float)celebDuration[e->variant]);
+        e->vel.y=0.1f*((float)(celebY1[e->variant]-celebY0[e->variant])/(float)celebDuration[e->variant]);
+        e->vel.z=0.0f;
         ++e->state;
     case 1:
-        if(e->timer) --e->timer;
-        if(!e->timer) { e->timer=celebDuration[e->index]; ++e->state; }
+        if(e->timers[0]) --e->timers[0];
+        if(!e->timers[0]) { e->timers[0]=celebDuration[e->variant]; ++e->state; }
         break;
     case 2:
-        e->visible=1;
-        if((int)(celebDuration[e->index]-e->timer)<5) {
+        e->slot.visible=1;
+        if((int)(celebDuration[e->variant]-e->timers[0])<5) {
             e->scale+=0.2f;
             if(1.0f<e->scale) e->scale=1.0f;
         } else {
-            e->scale+=0.20000005f/(float)(celebDuration[e->index]-5);
-            e->alpha-=1.0f/(float)(celebDuration[e->index]-5);
-            if(e->alpha<0.0f) e->alpha=0.0f;
+            e->scale+=0.20000005f/(float)(celebDuration[e->variant]-5);
+            e->slot.alpha-=1.0f/(float)(celebDuration[e->variant]-5);
+            if(e->slot.alpha<0.0f) e->slot.alpha=0.0f;
         }
-        Vec3_Add_DestFirst(&e->pos,&e->pos,&e->velocity);
-        VfxSlot_SetPositionFromVec_ByValue__CelebPop17Update(e->slot,e->pos);
-        VfxSlot_SetScaleUniform(0.3f*e->scale, e->slot);
-        if(e->timer) --e->timer;
-        if(!e->timer) DrawEffect_Free(e);
+        Vec3_Add_DestFirst(&e->pos,&e->pos,&e->vel);
+        VfxSlot_SetPositionFromVec_ByValue__CelebPop17Update(&e->slot,e->pos);
+        VfxSlot_SetScaleUniform(0.3f*e->scale, &e->slot);
+        if(e->timers[0]) --e->timers[0];
+        if(!e->timers[0]) DrawEffect_Free(e);
         break;
     }
 }
