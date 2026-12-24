@@ -6849,6 +6849,17 @@ have the same shape (the static initializer behind a header destructor).
   tools/extab_user_renames.json like the eight units that had it, or the
   linker keeps a second copy (seen as 0x18 extra bytes of `.text`).
 
+## After a header change, run host_check over all units (12-24)
+
+`tools/host_check.py` without arguments looks only at the units whose source
+changed. A header change reaches other units: the task list template landed
+with 50/50 accepted and still broke `src/game/BtMode_RenderFrame.cpp`, which
+gets the header through `game/HudManager.h` inside an `extern "C"` block
+(clang: templates must have C++ linkage; MWCC accepts it). Run
+`MKGP2PC=build/mkgp2-pc python3 -I tools/host_check.py --all` (about ten
+seconds) whenever a header changed. The fix for that kind of failure is to
+include the template header once before the `extern "C"` block.
+
 ## Triforce library: no unit-wide setting explains the scaled-index marks (12-22)
 
 The scaled-index marks cluster in src/triforce (amnet, acsocket, amcoin,
