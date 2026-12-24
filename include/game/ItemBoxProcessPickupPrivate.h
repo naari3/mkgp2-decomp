@@ -8,7 +8,6 @@ extern int g_gameMode, g_itemChoiceMode;
 #include "game/types/BackupData.h"
 extern BackupData g_backupData;
 extern int g_multiItemByCount[13][3];
-extern int KartMovement_GetCurrentItemId(struct KartDriver *kart);
-extern unsigned char KartMovement_EquipItem(struct KartDriver *, int);
+#include "game/KartItem.h"
 #include "game/clGame.h"
 #endif

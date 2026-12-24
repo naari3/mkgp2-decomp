@@ -28,7 +28,7 @@ int Path_GetTotalCount(PathManager *);
 RivalWaypoint *Path_GetWaypointPtr(PathManager *, int);
 int Waypoint_FindNearest(PathManager *, int, float, float, float, float);
 #include "game/clGame.h"
-float *KartDriver_GetKartRootMtx(KartDriver *);
+#include "game/KartItem.h"
 #include "game/types/tween_set_order.h"
 void Tween_Set(clCounterInterface *, int, float, float);
 float Tween_GetValue(clCounterInterface *);

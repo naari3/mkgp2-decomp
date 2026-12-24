@@ -1616,9 +1616,7 @@ struct KartHelper;
 struct clNormal3D;
 struct TireFX;
 struct SpriteSlot;
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
-extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float scale);
-extern void SpriteSlot_TickAnim(struct SpriteSlot *slot);
+#include "game/SpriteSlot.h"
 extern void JointByName_GetMatrix4x4Transposed(float dst[4][4], struct SpriteSlot *slot, const char *name);
 static inline float Gabyou_HandHeight(KartDriver *kart)
 {
@@ -1773,9 +1771,6 @@ JointByName_GetMatrix4x4Transposed(dst, &item->sprite, "gabyou_motion_EX_center_
 /* ==== game/ItemObject_AllocGabyou.c (0x800dc418) ==== */
 extern ItemObject *ItemObject_AllocFromPool(void (*update)(void));
 extern void ItemObject_NullTick(void);
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *slot, int model);
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int enabled);
-extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float t);
 ItemObject *ItemObject_AllocGabyou(void)
 {
 ItemObject *e = ItemObject_AllocFromPool(ItemObject_NullTick);

@@ -35,7 +35,7 @@ void *AllocArray(unsigned long);
 DObj16A *HSD_JObjGetDObj(HSD_JObj *);
 TObj16A *HSD_MObjGetTObj(void *);
 struct KartDriver *RaceSlot_GetDriverPtr(int);
-float *KartDriver_GetKartRootMtx(struct KartDriver *);
+#include "game/KartItem.h"
 struct clCamera *GetCourseScene3D(void);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
 }

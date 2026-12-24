@@ -460,7 +460,7 @@ inline SharedRef::~SharedRef() {
 
 extern "C" {
 extern const Vec2f kWobbleAmplitude[];
-float *KartDriver_GetKartRootMtx(struct KartDriver *);
+#include "game/KartItem.h"
 }
 
 extern "C" {

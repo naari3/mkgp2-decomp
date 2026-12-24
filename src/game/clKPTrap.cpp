@@ -40,7 +40,7 @@ void HSD_JObjDispAll(HSD_JObj *, int, int, int);
 extern int g_totalLaps;
 extern class clPlaneHitManager *g_specialFaceMesh;
 KartDriver *RaceSlot_GetDriverPtr(int);
-float *KartDriver_GetKartRootMtx(KartDriver *);
+#include "game/KartItem.h"
 unsigned char SpecialFaceMesh_AddFace(class clPlaneHitManager *, const SpecialFaceSource *);
 void MemoryManager_Free(void *);
 }

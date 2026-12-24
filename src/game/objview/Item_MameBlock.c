@@ -347,16 +347,14 @@ void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
 }
 
 float g_mameBlockHeldScale = 2.0f;
-extern void SpriteSlot_InitNonLoop(struct SpriteSlot *, int);
+#include "game/SpriteSlot.h"
 struct SpriteSlot;
-extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *, int);
 extern void Item_RenderHandheldByCharacter(ItemObject *, const Vec *, const Vec *, int, float);
 extern void Item_InitLaunchFromKart(float, float, ItemObject *, Vec *);
 extern void Item_MameBlock_Seek(ItemObject *, ItemWorkCommon *);
 extern void Item_MameBlock_HitKart(ItemObject *, ItemWorkCommon *);
 extern void ItemObject_DecrementCategoryBudget(ItemObject *);
 extern void SpriteSlot_Container_Free(ItemObject *);
-extern void SpriteSlot_SetTransform(struct SpriteSlot *, const Vec *, const Vec *, float);
 void Item_Tick_MameBlock(ItemObject *self) {
     /* Preserve the by-value vector copies used by these pointer ABIs. */
     Vec transformPos;

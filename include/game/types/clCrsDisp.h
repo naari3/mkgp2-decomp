@@ -36,7 +36,7 @@ void SpriteLayer_SetResource(int sprite, int res);
 void SpriteHandle_SetRot(int sprite, float s);
 #include "game/clGame.h"
 PathEntry *PathManager_GetEntrySubStruct(PathManager *pm, int i);
-float *KartDriver_GetKartRootMtx(KartDriver *kart);
+#include "game/KartItem.h"
 }
 
 static inline int CupIndex() {
