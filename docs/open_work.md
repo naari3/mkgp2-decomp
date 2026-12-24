@@ -122,7 +122,7 @@ SDK and library sources too (`tools/original_asm.json`); that is not work left.
 | Data-only units | 65 | they go away as their users own their data |
 | Zero data (.bss / .sbss) no source defines | 33 ranges (36 before 12-23 evening) | section "Zero data" below; owned on 12-23: MameDrink, ModelBank (g_itemModelSet, g_modelBank), DrawEffectPool (all 0x200 slots, g_normal3DWrapMgr), WeatherSystem, clGameMain (g_objCollChecker), FlashFx |
 | Functions with a name | 7602 of 7611 | done: the 9 left are compiler `@N@` thunks |
-| Data symbols with a name | 8467 of 9822 that need one (86.2 %, 12-24 03:00Z; counted this way since 12-24: named + unnamed ones a source uses by name; left out as unnamed in the original too: 13707 strings, 6513 float/.sdata2 constants, 2675 other literal or pool entries, switch jump tables and .sbss2 initialiser copies; extab never counted; over every symbol it was 25.6 %) | The 1355 left: about 943 (12-24 01:30Z count) pool constants and 332 strings read by name become literals when their unit owns its pool or gets `-rostr` + `tools/str2lit.py`, so they need no name. The objects that really need a name were 261 (12-24 01:30Z); 36 clMnPopup tables are named, 11 turned out compiler-made; the rest and why are in "Objects still to name" below. |
+| Data symbols with a name | 8475 of 9822 that need one (86.3 %, 12-24 03:00Z; counted this way since 12-24: named + unnamed ones a source uses by name; left out as unnamed in the original too: 13707 strings, 6513 float/.sdata2 constants, 2675 other literal or pool entries, switch jump tables and .sbss2 initialiser copies; extab never counted; over every symbol it was 25.6 %) | The 1355 left: about 943 (12-24 01:30Z count) pool constants and 332 strings read by name become literals when their unit owns its pool or gets `-rostr` + `tools/str2lit.py`, so they need no name. The objects that really need a name were 261 (12-24 01:30Z); 36 clMnPopup tables are named, 11 turned out compiler-made; the rest and why are in "Objects still to name" below. |
 | Source units named by address | 1 of 540 | |
 | String data declared as a named object | 492 defined, 1118 extern uses, in 132 files | `python3 -I tools/string_objects.py`; literals go back with `tools/str2lit.py`, unit by unit (add `-rostr` first if the unit lacks it). 184 + 836 of these are in `src/game/autodata` tables and wait for their users. |
 | Function names declared by hand in more than one file | 825 names in 184 owners | `python3 -I tools/owner_header.py survey`, then `write` / `use` one unit at a time |
@@ -604,12 +604,24 @@ is.
   stand-in view classes (*_RTTI_*, whose real class names are not known);
   tables kept for their bytes (sUnusedDefs_803733D8, BootDispatcher's three,
   the autodata remnants in "Data left in src/game/autodata").
-- **140 with readers**, not yet looked at one by one. Most are tables read by
-  position: the attract and AccoladeTA sprite key tracks (each names only the
-  sprite it animates by index in a script table), CourseEnvironment's zone
-  tables (reached through the pool base), the ContinueScene and card tables.
-  Next: name those whose reader gives the meaning (a function that returns
-  the entry, a field name), as for clMnPopup.
+- **140 with readers** (03:00Z): 19 more are named (items, checker lines,
+  course display, cobj's ref size, AccoladeTA's keyboard pages;
+  function_renames.md "second batch"), and the 26 ChoicePanel string copies
+  in AccoladeTA and the continue screen are tagged `data:string` (as strings
+  read by name they still count until they become literals). Kept by
+  address, with the reason:
+  - the attract screen's 33 sprite key tracks: each is only the track of the
+    sprite whose resource id stands beside it in a script table;
+  - CourseEnvironment's 15 zone object tables: near-identical variants of
+    the Yoshi land (YIA_*) and dino stadium (DNA_*) objects, told apart only
+    by the zone row (course layout) that points at them;
+  - item ids without an enum name (CardSaveData_Parser/PlayerData_GrantItem
+    pools 2 and 6: ids 159..258);
+  - compiler aggregate copies a source still spells (zero Vec3 in Scene3D.c
+    and car.cpp) and the amcoin/clEzMenu objects that already have readable
+    aliases (`#define Coin ...`, the PMF tables in clEzMenu's data order).
+  The rest (continue screen and debug menu tables in autodata, PCB flag
+  bytes, the THP perf counters, the 99-entry popup text copies) are next.
 
 ## Not remaining work
 
