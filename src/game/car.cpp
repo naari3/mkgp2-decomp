@@ -1743,7 +1743,11 @@ void clCarObject::Render(int) { /* 0x8004B9BC size:0xF0  Render__11clCarObjectFi
  * pointer. The index has to be a local of an inline (a front-end temporary, so that the
  * strength-reduced `i * 8` starts as `mr` from it, see docs/regalloc_patterns.md section 113, item 5)
  * while the entry pointer has to be numbered below `mv5`.
- * natural: one inline (or the function itself) owning both `i` and the entry pointer. */
+ * natural: one inline (or the function itself) owning both `i` and the entry pointer.
+ * Measured 12-24: the loop written in Tick with `SpeedTable *e` in the block and `int i`
+ * among Tick's own locals gives 12 lines at every one of the 29 positions (only the
+ * index start differs: the target forms the `i * 8` offset with `li` and copies it into
+ * `i` with `mr`); `int i` in the block next to `e` gives 46 or 54, `for (int i ...)` 54. */
 static inline void TickFindSpeed(KartMovement *mv5, float *best, SpeedTable **pe) {
     int i2;
     *best = 0.0f;
