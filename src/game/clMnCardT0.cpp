@@ -39,7 +39,7 @@ struct clMnCardT0 : clMnTaskInterface {
 
 #include "game/types/clInputInterface.h"
 extern "C" {
-extern const int g_mnProceedButtons;
+#include "game/clMnSetting.h"
 struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
