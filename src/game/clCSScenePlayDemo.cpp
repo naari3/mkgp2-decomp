@@ -245,7 +245,7 @@ unsigned char DemoRace::Tick() {
         buttons = 0;
     }
     g_carObjects[0]->ApplyInput(steer, pedal, brake, IsRaceStarted());
-    CarObject_FrameUpdate(g_carObjects[0], 0);
+    g_carObjects[0]->FrameUpdate(0);
     ItemBox_ProcessPickup(g_itemSelects[0], g_carObjects[0], 0, buttons, 0, brake);
     RankingMgr_UpdatePositions(this->ai);
     if ((unsigned char)IsRaceStarted() == 1) {

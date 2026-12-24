@@ -625,17 +625,17 @@ int clCGameMR::Update()
             accel = 1.0f;
         }
         this->car->ApplyInput(pad->GetSteering(), accel, brake, IsRaceStarted());
-        CarObject_FrameUpdate(this->car, 0);
+        this->car->FrameUpdate(0);
         this->car->UpdateCamera(this->scene, 0);
     } else if (this->state < 0) {
         this->car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
         this->car->SetSpeedScale(0.5f);
-        CarObject_FrameUpdate(this->car, 0);
+        this->car->FrameUpdate(0);
         this->car->UpdateCamera(this->scene, 0);
     } else {
         this->car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
         this->car->SetSpeedScale(0.5f);
-        CarObject_FrameUpdate(this->car, 0);
+        this->car->FrameUpdate(0);
         ChallengeGoalCamera_Update(this->goalCamera, this->scene, KartDriver_GetKartRootMtx(this->car->GetDriver()));
     }
     Fog_UpdateFromCourseScene3D();

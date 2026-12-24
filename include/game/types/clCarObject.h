@@ -115,6 +115,7 @@ public:
     void Tick();
     void PerFrameStep(unsigned int buttons);
     void MainUpdate(unsigned int buttons);
+    void FrameUpdate(unsigned int buttons);
     void SetReverse(int v);
     void PlayCoinResultSE(int result);
     void PlayCoinSE();

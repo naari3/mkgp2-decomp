@@ -588,12 +588,12 @@ int clCGameYI::Update() {
         if (IsIdleInput(accelerator, brake) && IsRaceStarted()) holding = 1;
         if (NokoNokoChallenge_HandleBrakeInput(this, holding) == 1) accelerator = 1.0f;
         car->ApplyInput(input->GetSteering(), accelerator, brake, IsRaceStarted());
-        CarObject_FrameUpdate(car, 0);
+        car->FrameUpdate(0);
         car->UpdateCamera(scene, 0);
     } else {
         car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
         car->SetSpeedScale(0.2f);
-        CarObject_FrameUpdate(car, 0);
+        car->FrameUpdate(0);
         if (endDelay > 0) car->UpdateCamera(scene, 0);
         else ChallengeGoalCamera_Update(goalCam, scene, KartDriver_GetKartRootMtx(car->GetDriver()));
     }

@@ -539,12 +539,12 @@ int clCGameDK::Update()
             accel = 1.0f;
         }
         car->ApplyInput(input->GetSteering(), accel, brake, IsRaceStarted());
-        CarObject_FrameUpdate(car, 0);
+        car->FrameUpdate(0);
         car->UpdateCamera(scene, 0);
     } else {
         car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
         car->SetSpeedScale(0.2f);
-        CarObject_FrameUpdate(car, 0);
+        car->FrameUpdate(0);
         if (x38 > 0) {
             car->UpdateCamera(scene, 0);
         } else {

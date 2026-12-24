@@ -484,7 +484,7 @@ void JumpGauge::Update(clCarObject *car) {
             float h = TornadoEffect_GetSpinAngle(car->GetTornado());
             memcpy(this->mtx, car->GetTransformMatrix(), 0x40);
             car->physicsOn = 1;
-            CarObject_FrameUpdate(car, 0);
+            car->FrameUpdate(0);
             car->physicsOn = 0;
             if (!car->IsAirborne()) {
                 if (SoundMgr_IsActive(0x42) == 1) {
@@ -1002,11 +1002,11 @@ void clCGameDN::HandlePhysics() {
                 SetRumbleOutput(1, 0);
             }
         }
-        CarObject_FrameUpdate(this->car, buttons);
+        this->car->FrameUpdate(buttons);
         this->car->UpdateCamera(this->scene, 0);
     } else if (this->state == 1 || this->state == 2) {
         this->car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
-        CarObject_FrameUpdate(this->car, 0);
+        this->car->FrameUpdate(0);
         this->car->UpdateCamera(this->scene, 0);
     } else if (this->state == 3) {
         float heading;
@@ -1031,7 +1031,7 @@ void clCGameDN::HandlePhysics() {
             }
         }
         this->car->ApplyInput(steer, this->speed, 0.0f, 1);
-        CarObject_FrameUpdate(this->car, 0);
+        this->car->FrameUpdate(0);
         this->car->UpdateCamera(this->scene, 0);
         if (this->speed < 0.8f) {
             this->speed += 0.02f;
@@ -1056,14 +1056,14 @@ void clCGameDN::HandlePhysics() {
             }
         }
         this->car->ApplyInput(goalSteer, this->speed > 0.8f ? 0.8f : this->speed, 0.0f, 1);
-        CarObject_FrameUpdate(this->car, 0);
+        this->car->FrameUpdate(0);
         this->car->UpdateCamera(this->scene, 0);
         if (this->speed > 0.0f) {
             this->speed -= 0.02f;
         }
     } else {
         this->car->ApplyInput(0.0f, 0.0f, 0.0f, 1);
-        CarObject_FrameUpdate(this->car, 0);
+        this->car->FrameUpdate(0);
         ChallengeGoalCamera_Update(this->goalCam, this->scene, KartDriver_GetKartRootMtx(this->car->GetDriver()));
     }
     mtx = KartDriver_GetKartRootMtx(this->car->GetDriver());

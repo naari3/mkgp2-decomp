@@ -974,7 +974,7 @@ int clGameBattle::Update()
         } else {
             g_carObjects[i]->ApplyInputAI(started, accel, accel, steer, brake);
         }
-        CarObject_FrameUpdate(g_carObjects[i], h);
+        g_carObjects[i]->FrameUpdate(h);
         if (i == g_vsMyPcb) {
             ItemBox_ProcessPickup(g_itemSelects[i], g_carObjects[i], 0, h, 1, steer);
         } else {

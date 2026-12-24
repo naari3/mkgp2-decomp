@@ -401,7 +401,7 @@ short CarObject_HandleItemEffect_data_803F75D0[14] = {
  * [ 12] 0x8004CF64 size:0x244   global CarObject_UpdateCoinSpeedBonus
  * [ 13] 0x8004D1A8 size:0x25C   global CarObject_ProcessWarpAndDash
  * [ 14] 0x8004D404 size:0xAC8   global CarObject_MainUpdate
- * [ 15] 0x8004DECC size:0x114   global CarObject_FrameUpdate
+ * [ 15] 0x8004DECC size:0x114   global FrameUpdate__11clCarObjectFUi
  * [ 16] 0x8004DFE0 size:0x174   global ApplyInputAI__11clCarObjectFUcffff
  * [ 17] 0x8004E154 size:0x15C   global ApplyInput__11clCarObjectFfffUc
  * [ 18] 0x8004E2B0 size:0x368   global __dt__11clCarObjectFv
@@ -720,8 +720,6 @@ static inline unsigned char ItemBus_TestFlags(ItemEffectBus *bus, unsigned long 
     return Flags_Test(bus->mask, mask);
 }
 
-/* --- forward decls --- */
-void CarObject_FrameUpdate(struct clCarObject *self, unsigned int buttons);
 #ifdef __MWERKS__
 }
 #endif
@@ -2807,32 +2805,29 @@ void clCarObject::MainUpdate(unsigned int buttons) { /* 0x8004D404 size:0xAC8  C
 }
 #pragma exceptions reset
 #pragma pop
-C_REGION_BEGIN
-
-void CarObject_FrameUpdate(clCarObject *self, unsigned int buttons) { /* 0x8004DECC size:0x114 */
+void clCarObject::FrameUpdate(unsigned int buttons) { /* 0x8004DECC size:0x114  FrameUpdate__11clCarObjectFUi */
 #pragma exceptions reset
     ScopedTimer timer(0x28);
     clRankLog *t;
 
-    self->MainUpdate(buttons);
+    this->MainUpdate(buttons);
     t = g_rankLog;
     if (t != g_rankLog) {
     } else if (t == 0) {
         t = 0;
     }
     if (t != 0) {
-        TitleTracker_Empty_PreFinalizeHook((unsigned int)t, self->kartSlot);
+        TitleTracker_Empty_PreFinalizeHook((unsigned int)t, this->kartSlot);
     }
-    if (self->isPlayer == 1) {
+    if (this->isPlayer == 1) {
         KartMovement *mov;
         float maxSpd;
-        mov = self->movement.p;
+        mov = this->movement.p;
         maxSpd = mov->CalcMaxSpeed(1);
         Tachometer_UpdateDisplaySpeed(mov->CalcCurrentSpeed(1), maxSpd);
-        Tachometer_SetCoinCount(self->coinCount);
+        Tachometer_SetCoinCount(this->coinCount);
     }
 }
-C_REGION_END
 
 void clCarObject::ApplyInputAI(unsigned char active, float in1, float in2, float in3, float in4) { /* 0x8004DFE0 size:0x174  ApplyInputAI__11clCarObjectFUcffff */
     this->shownSteering = in1;

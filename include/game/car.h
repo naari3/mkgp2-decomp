@@ -13,7 +13,6 @@ extern "C" {
 #endif
 
 struct clCarObject;
-void CarObject_FrameUpdate(struct clCarObject *self, unsigned int buttons);
 float KartItem_GetMaxSpeedWithBonus(struct clCarObject *self);
 /* The kart constructor (clCarObject::clCarObject), parameters in its order. */
 void CarObject_Init(struct CICar*,int,int,float,float,float,int,int,unsigned char,int,int,unsigned char);

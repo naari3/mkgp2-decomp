@@ -66,7 +66,7 @@ struct CarObject {
     /* 0x0C8 */ int coinCount;
     /* 0x0CC */ float coinBonusSmoothed;  /* the coin speed bonus, eased toward its target */
     /* 0x0D0 */ int itemHitCooldown;  /* frames after an item hit in which no other item hits */
-    /* 0x0D4 */ unsigned char physicsOn;  /* CarObject_FrameUpdate runs the physics step only while set (1 after construction) */
+    /* 0x0D4 */ unsigned char physicsOn;  /* clCarObject::FrameUpdate runs the physics step only while set (1 after construction) */
     /* 0x0D5 */ unsigned char rocketStart;  /* accelerated in the window before the start: boost at the signal */
     /* 0x0D6 */ char pad_0D6[0x2];
     /* 0x0D8 */ int startFrames;  /* frames since the start lakitu dropped, before the signal */
