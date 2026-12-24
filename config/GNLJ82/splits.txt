@@ -800,9 +800,6 @@ game/KartJointData.c:
 	.data       start:0x803FE918 end:0x803FED28
 	.sdata      start:0x806CF018 end:0x806CF0D0
 
-game/autodata/sdata_806CF0D0.c:
-	.sdata      start:0x806CF0D0 end:0x806CF100
-
 game/CardSaveData_Parser.cpp:
 	extab       start:0x80009370 end:0x800093B0
 	extabindex  start:0x80021E84 end:0x80021EB4
@@ -938,6 +935,7 @@ game/Sci2Card_BuildRetryReceiptLine.c:
 	.rodata     start:0x80317948 end:0x80318138
 	.data       start:0x803FFDF0 end:0x803FFEA8
 	.bss        start:0x805AC550 end:0x805AC600
+	.sdata      start:0x806CF0D0 end:0x806CF100
 	.sbss       start:0x806D1210 end:0x806D1258
 	.sdata2     start:0x806D3578 end:0x806D3600
 
