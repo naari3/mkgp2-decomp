@@ -8,7 +8,7 @@ extern "C" {
 void Vec3_Normalize(const Vec3f *, Vec3f *);
 
 #include "game/PCBCheck.h"
-void JObj_Hide(clNormal3D *, HSD_JObj *, int);
+void JObj_Hide(struct clNormal3D *unused, struct HSD_JObj *jobj, unsigned int flags);
 void JObj_Show(clNormal3D *, HSD_JObj *, int);
 int clNormal3D_Exec(struct clNormal3D *self);
 void Object_DriveAnimMatrix(clNormal3D *);

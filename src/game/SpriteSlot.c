@@ -202,7 +202,7 @@ void SpriteSlot_SetJointScaleByName(SpriteSlot *self, const char *name, float x,
 /* Show or hide a named joint of the slot's object. */
 
 extern void JObj_Show(struct clNormal3D *object, struct HSD_JObj *jobj, int flag);
-extern void JObj_Hide(struct clNormal3D *object, struct HSD_JObj *jobj, int flag);
+extern void JObj_Hide(struct clNormal3D *unused, struct HSD_JObj *jobj, unsigned int flags);
 
 void SpriteSlot_SetJointVisibilityByName(SpriteSlot *self, const char *name, int flag, signed char hide)
 {

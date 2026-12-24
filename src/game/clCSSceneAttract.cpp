@@ -158,7 +158,7 @@ extern const char *g_attractKindNames[];
 void FlashFadeOverlay_Draw(void *h, float a, float b, float c, float d, float e, float f);
 extern unsigned char PcbSync_AllKartsInValidSelectState(void);
 #include "game/TextRenderer_Draw.h"
-extern void JObj_Hide();
+extern void JObj_Hide(struct clNormal3D *unused, struct HSD_JObj *jobj, unsigned int flags);
 int clNormal3D_Exec(struct clNormal3D *self);
 void KartDriver_Dtor(void *p, int flag);
 void VisualEffectHolder_Dtor(void *p, int flag);

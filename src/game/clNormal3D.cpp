@@ -652,7 +652,7 @@ extern void ObjectTree_BlendQuatLerp(clNormal3D *object, HSD_JObj *src, HSD_JObj
  * Automatic EH references the canonical cross-TU ScopedTimer destructor;
  * the compiler's weak destructor copy is discarded by the linker. */
 extern "C" {
-void ObjectTree_BlendOrCopy_Timed(clNormal3D *object, HSD_JObj *source, HSD_JObj *destination, float weight, HSD_JObj *blend);
+void ObjectTree_BlendOrCopy_Timed(struct clNormal3D *object, struct HSD_JObj *source, struct HSD_JObj *destination, float weight, struct HSD_JObj *blend);
 void ObjectTree_BlendOrCopy(clNormal3D *object, HSD_JObj *src, HSD_JObj *dst, HSD_JObj *blend, float weight);
 }
 

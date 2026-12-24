@@ -67,7 +67,7 @@ int JObj_IsForwardDotBelowThreshold(KartDriver *o, Vec3 *from, Vec3 *to)
 }
 
 void JObj_Show(struct clNormal3D *obj, struct HSD_JObj *jobj, unsigned int flags);
-void JObj_Hide(struct clNormal3D *obj, struct HSD_JObj *jobj, unsigned int flags);
+void JObj_Hide(struct clNormal3D *unused, struct HSD_JObj *jobj, unsigned int flags);
 
 
 /* JObj_SetExpressionByIndex @ 0x8003DDAC: show the bazooka accessory's
@@ -1980,7 +1980,7 @@ void C_MTXTrans(Mtx, float, float, float);
 void C_MTXConcat(const Mtx, const Mtx, Mtx);
 void PSMTXCopy(const Mtx, Mtx);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *);
-void ObjectTree_BlendOrCopy_Timed(clNormal3D *object, HSD_JObj *, HSD_JObj *, float, HSD_JObj *);
+void ObjectTree_BlendOrCopy_Timed(struct clNormal3D *object, struct HSD_JObj *source, struct HSD_JObj *destination, float weight, struct HSD_JObj *blend);
 int clNormal3D_Exec(struct clNormal3D *self);
 /* _p27/_p28 below: both are defined in this merged unit; called by their own
  * names the compiler would inline them, which the original separate TUs
