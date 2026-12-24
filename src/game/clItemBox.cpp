@@ -135,7 +135,7 @@ void clItemBoxManager_UnbindCurrent(void)
     clItemBoxManager_UnbindInline();
 }
 
-extern "C" unsigned char Terrain_GetGroundHeight(Vec3f *, float *, Vec3f *, unsigned int *);
+#include "game/Terrain.h"
 
 clItemBox::clItemBox(float x, float z)
     : baseHeight(0.0f), debris(0), position(x, 0.0f, z),

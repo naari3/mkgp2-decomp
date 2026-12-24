@@ -144,7 +144,7 @@ void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 void Vec3_Normalize(Vec3 *src, Vec3 *dst);
 extern void *__vt__15clCGameCoinBase[];
 extern void *__vt__13clCGameMRCoin[];
-unsigned char Terrain_GetGroundHeightWithPenetration(Vec3 *pos, float *height, void *a, void *b, float r);
+#include "game/Terrain.h"
 extern float g_randTable64[];
 extern float g_randTable48[];
 

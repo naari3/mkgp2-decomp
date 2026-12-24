@@ -138,25 +138,25 @@ void Item_Kamen_StickToKart(ItemObject *self, ItemWorkCommon *sub)
     switch (self->step) {
     case 0:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
-        sub->u14.f = 0.0f;
+        sub->u14.t = 0.0f;
         Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->target));
         Mtx44_Inverse_GaussJordan(m, m);
         Mtx44_TransformVec3(&sub->anchor, m, self->position);
         self->step++;
     case 1:
-        sub->u14.f += 0.1f;
+        sub->u14.t += 0.1f;
         l1 = Item_sqrtf(sub->anchor.x * sub->anchor.x + sub->anchor.z * sub->anchor.z);
         l2 = Item_sqrtf(tgt.x * tgt.x + tgt.z * tgt.z);
-        s = l2 * sub->u14.f + l1 * (1.0f - sub->u14.f);
+        s = l2 * sub->u14.t + l1 * (1.0f - sub->u14.t);
         sub->anchor.x = s * (sub->anchor.x / l1);
         sub->anchor.z = s * (sub->anchor.z / l1);
         yaw = Vec3_ToYaw(&sub->anchor);
         yaw2 = Vec3_ToYaw(&tgt);
         Vec2_RotateY(&sub->anchor, &sub->anchor,
-                     (yaw2 * sub->u14.f + yaw * (1.0f - sub->u14.f)) - yaw);
-        sub->anchor.y = tgt.y * sub->u14.f + sub->anchor.y * (1.0f - sub->u14.f);
-        if (1.0f < sub->u14.f) {
-            sub->u14.f = 1.0f;
+                     (yaw2 * sub->u14.t + yaw * (1.0f - sub->u14.t)) - yaw);
+        sub->anchor.y = tgt.y * sub->u14.t + sub->anchor.y * (1.0f - sub->u14.t);
+        if (1.0f < sub->u14.t) {
+            sub->u14.t = 1.0f;
             Vec3_Copy(&sub->anchor, &tgt);
             sub->timers[0] = 20;
             SpriteSlot_SetAnimFrameAndApplyScale(&self->sprite, 9, 0.0f);
@@ -240,7 +240,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
         sub->u14.groundY = self->position.y - sub->u14.groundY;
         sub->timers[0] = 300;
         sub->timers[1] = 0;
-        sub->u18.f = 0.0f;
+        sub->u18.angle = 0.0f;
         self->subStep++;
     case ITEM_STEP_RUN:
         break;
@@ -325,7 +325,7 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->mode = 7;
         return;
     }
-    self->position.y = self->position.y - 1.5f * (float)sin(sub->u18.f);
+    self->position.y = self->position.y - 1.5f * (float)sin(sub->u18.angle);
     if (Item_AdvanceProjectileSimple(7.0f, 1.0f, self, &sub->u14.groundY) == 0) {
         ItemTracker_ReleaseLock(self);
         self->hitState = 0;
@@ -334,8 +334,8 @@ void Item_Kamen_Homing(ItemObject *self, ItemWorkCommon *sub)
         self->step = 0;
         return;
     }
-    sub->u18.f = BuildOrientationFromYaw(0.26179934f + sub->u18.f);
-    self->position.y = 1.5f * (float)sin(sub->u18.f) + self->position.y;
+    sub->u18.angle = BuildOrientationFromYaw(0.26179934f + sub->u18.angle);
+    self->position.y = 1.5f * (float)sin(sub->u18.angle) + self->position.y;
     if (sub->timers[0] != 0) {
         return;
     }

@@ -22,8 +22,7 @@ extern void Vec3_Subtract(const Vec *, const Vec *, Vec *);
 extern float Vec3_Magnitude(const Vec *);
 extern float Vec3_Dot(const Vec *, const Vec *);
 extern void Vec3_Normalize(const Vec *, Vec *);
-extern unsigned char Terrain_RaycastWall(const Vec *, const Vec *, Vec *, Vec *);
-extern unsigned char Terrain_GetGroundHeight(const Vec *, float *, void *, void *);
+#include "game/Terrain.h"
 extern void Object_DriveAnimMatrix(struct clNormal3D *);
 
 #endif

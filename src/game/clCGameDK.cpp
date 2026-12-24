@@ -102,7 +102,7 @@ void Object_RenderJObjTree(struct clNormal3D *o, int mask);
 void Object_SetColorAlphaOnly(struct clNormal3D *o, float a, int idx);
 void Object_SetJObjPositionVec(struct clNormal3D *o, struct Vec *v);
 void Object_SetJObjRotationY(struct clNormal3D *o, float r);
-unsigned char Terrain_GetGroundHeightWithPenetration(Vec3 *pos, float *out, int a, int b, float c);
+#include "game/Terrain.h"
 extern float g_randTable64[];
 extern float g_randTable48[];
 

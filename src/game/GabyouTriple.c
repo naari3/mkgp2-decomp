@@ -508,7 +508,7 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
     switch (self->step) {
     case ITEM_STEP_SETUP:
         pos = self->position;
-        ItemObject_GetGroundTypeAt(&pos, &sub->u14.f, 0);
+        ItemObject_GetGroundTypeAt(&pos, &sub->u14.groundY, 0);
         if (self->mode != 5) {
             sub->timers[0] = 10;
         } else {
@@ -559,8 +559,8 @@ void GabyouTripleChild_TickHitResolve(ItemObject *self, ItemWorkCommon *sub)
         }
         pos2 = self->position;
         if (ItemObject_GetGroundTypeAt(&pos2, &groundY, 0) != 0) {
-            self->position.y = self->position.y + (groundY - sub->u14.f);
-            sub->u14.f = groundY;
+            self->position.y = self->position.y + (groundY - sub->u14.groundY);
+            sub->u14.groundY = groundY;
         }
     } else {
         sub->vel.y += (-0.1f);
@@ -576,14 +576,14 @@ static void GabyouTriple_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
-        sub->u14.f = 0.0f;
-        sub->u18.f = self->scale;
+        sub->u14.tether = 0.0f;
+        sub->u18.tetherScale = self->scale;
         self->step = self->step + 1;
         break;
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(sub->u18.f, 0.087266445f, 0.087266445f, self, &sub->u14.f) != 0) {
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.087266445f, 0.087266445f, self, &sub->u14.tether) != 0) {
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
         self->step = ITEM_STEP_SETUP;

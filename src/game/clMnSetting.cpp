@@ -15,6 +15,30 @@ extern char *g_pInputState;
 #include "game/BootDispatcher.h"
 
 extern "C" { clMnSetting *g_mnSetting; }
+
+/* The menu's timing and layout settings, read by the card menu pages, the
+ * name camera, the result screen and the prompt pair. They are objects with
+ * a value no other file sees (clMnCardFadeLength.cpp copies one at start-up),
+ * and their .sdata2 block follows clCardErrCheck.cpp's and precedes
+ * clMnBackTask.cpp's. ASSUMED: this file defines them; by link order
+ * UISeHelpers.c, clFloatCntSchedule.cpp or the head of clMnBackTask.cpp
+ * could as well. */
+/* Fade length of the card menus (clMnCardT01, the two *FadeLength units, CardPrintFlow). */
+extern const int g_mnFadeFrames = 120;
+/* The name camera's timers (NamCamFlow.cpp). */
+extern const int lbl_806DA84C = 600;
+extern const int lbl_806DA850 = 120;
+extern const int lbl_806DA854 = 600;
+extern const int lbl_806DA858 = 120;
+/* Start of the continue / next race countdowns. */
+extern const int g_countdownFrames = 1200;
+/* Buttons that skip or close the card menu pages (0x2000 and INPUT_ACCEL). */
+extern const int g_mnProceedButtons[2] = { 0x2100, 0 };
+/* Where the handle and pedal prompts sit (MnPromptPair.cpp, ResultFx.cpp). */
+extern const float g_handlePromptX = 89.0f;
+extern const float g_handlePromptY = 458.0f;
+extern const float g_pedalPromptX = 315.0f;
+extern const float g_pedalPromptY = 457.0f;
 extern "C" int MenuInput_GetDir(void) {
     InputState *p;
     p = (InputState *)SINGLETON_INSTANCE(g_pInputState);

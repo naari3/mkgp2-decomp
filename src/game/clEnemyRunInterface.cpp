@@ -1428,7 +1428,7 @@ extern "C" int PhysicsState_KartCollisionCheck(clEnemyRunInterface *self)
                 position.z = matrix[14];
                 CollisionObject shape(-1, 0);
                 shape.SetBox(&position, &angles, 8.0f, 15.0f, 10.0f);
-                if (0.0f < CollisionTest_CalcPenetration(g_objCollChecker, &shape, self->collidedObject)) {
+                if (0.0f < CollisionTest_CalcPenetration(g_objCollChecker, &shape, (CollisionObject *)self->collidedObject)) {
                     hit = 1;
                     PhysicsPlainVec previous;
                     previous.set(self->previous.x, self->previous.y, self->previous.z);

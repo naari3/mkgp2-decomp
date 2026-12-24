@@ -237,7 +237,7 @@ void VfxSlot_TickAnim(VfxSlot *self, int update)
 /* Bind a VFX slot to a model resource: acquire a cLNormal3DWrap slot,
  * reset its animation and register the slot's draw callback. */
 
-extern void *cLNormal3DWrap_Mgr_AcquireSlot(void *mgr, unsigned char resource, unsigned char flag);
+extern struct cLNormal3DWrap_Slot *cLNormal3DWrap_Mgr_AcquireSlot(void *mgr, unsigned char resource, unsigned char flag);
 extern void cLNormal3DWrap_Slot_SetAnimSpeed(struct cLNormal3DWrap_Slot *slot, float speed);
 extern void VfxSlot_RegisterDraw(VfxSlot *self);
 

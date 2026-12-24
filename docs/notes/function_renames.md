@@ -1608,6 +1608,41 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## The keyboard page pointers are defined in CardSetupFlowDraw.cpp (12-24, fable thread)
+
+No symbol changes. g_nameKeysHiraganaPtr .. g_nameKeysLowerPtr (eight
+`const char *const`, 0x806DBF80..0x806DBFA0) moved from
+`src/game/autodata/sdata2_806DBF80.c` into `src/game/CardSetupFlowDraw.cpp`,
+behind the tables they point at; the rest of the autodata file is
+`sdata2_806DBFA0.c`.
+
+## CoinInputConst.cpp, and lbl_806D7270 is g_kpPedalThreshold (12-24, fable thread)
+
+- New unit `src/game/CoinInputConst.cpp` (data only, .sdata2
+  0x806D7268..0x806D7278): defines g_kpHeldButtonBit, g_kpAccelButtonBit and
+  g_kpPedalThreshold. A port's build has to list it.
+- `lbl_806D7270` -> `g_kpPedalThreshold`, now a `const float` (was read as
+  `*(float *)&lbl_806D7270`, an `unsigned int`).
+- `src/game/autodata/sdata2_806D7130.c` is gone: clCGameKP.cpp and
+  types/CoinInput.h write their constants as literals.
+
+## The lamp status bits are defined in clAdjustment.cpp (12-24, fable thread)
+
+No symbol changes. g_lamp0StatusBit and g_lamp1StatusBit moved from
+`src/game/autodata/sdata2_806DA260.c` to `extern "C" const unsigned char`
+definitions in `src/game/clAdjustment.cpp`; the rest of that autodata file
+is `sdata2_806DA268.c` (DisplayContext.c's constants). DisplayContext.c
+gained prototypes for C_MTXOrtho, GXSetViewport and PSMTXScale.
+
+## The menu constants at 0x806DA848 are defined in clMnSetting.cpp (12-24, fable thread)
+
+No symbol changes. `src/game/autodata/sdata2_806DA848.c` is gone; its eleven
+objects (g_mnFadeFrames, lbl_806DA84C..lbl_806DA858, g_countdownFrames,
+g_mnProceedButtons, g_handlePromptX/Y, g_pedalPromptX/Y) are now
+`extern const` definitions at the top of `src/game/clMnSetting.cpp`, with the
+same names, types and values. A port that listed the autodata file in its
+build drops it; the users' `extern` declarations are unchanged.
+
 ## clCGameMR: GoalSegment gets a six-float constructor (12-24, fable thread)
 
 No symbol changes (everything is inline). `src/game/clCGameMR.cpp`:
@@ -2336,3 +2371,9 @@ callers stay void *.
 2026-12-24 (lane 1): NokoNoko.h takes Vec pointers; clCGameDK's NkVec view is Vec. The two functions keep an unsigned char return in the header although NokoNoko.cpp defines them returning int: the caller's target masks the result (int there drops 8 bytes from clCGameDK::Update, unsigned char in the definition changes NokoNoko.cpp).
 
 2026-12-24 (lane 2): SpriteSlot_InitLoop / SpriteSlot_InitNonLoop take the SpriteSlot * (the SpriteSlotInit view is gone); SpriteSlot byte 0x001 is mode (0 = InitLoop, 1 = InitNonLoop).
+2026-12-24 (lane 1): Terrain_GetGroundHeight and Terrain_GetGroundHeightWithPenetration take `Vec3 *pos` and `Vec3 *outNormal` (were float *; the bodies read pos->x/y/z; a const pos changes the code). Terrain.h declares them so; ShadowBillboard, clItemBox, ItemObjectManager (ItemObject_RaycastWallStub now takes Vec *), clCGameDK, clCGameDN, clCGameMR, NokoNoko, ItemGroundProbe.h, PathCursor.h, LakituStartPrivate.h and SuikaBallObjPhysicsPrivate.h include it. Still on their own views: KartMovement.cpp / clEnemyRunInterface.cpp (collision_private.h, PhysicsPlainVec, int terrain flags), RivalRun (RRVec3), CoinSystem.c and BananaField.cpp (pass &obj->x of a struct with loose x, y, z), clEnemyThink.
+2026-12-24 (lane 1): RivalRun's RRVec3 is Vec (types/RRPathFollower.h): RRPathFollower::Update/CalcDistance/constructor mangle with 3Vec now (symbols.txt: Update__14RRPathFollowerFPC3Vec, CalcDistance__14RRPathFollowerFP3VecP3Vec, __ct__14RRPathFollowerFPC3Vec); RivalRun includes Terrain.h.
+2026-12-24 (lane 1): g_courseScene3D, GetCourseScene3D and SetCourseScene3D use `struct clCamera *` in clGame.c and clGame.h (were void *); DrawEffectSpriteFx.c takes the CObj_* functions from Scene3D.h. ShadowBillboard.c keeps its own CObj_* lines: it is C and calls them with its LineCam view of clCamera (a class with virtuals C cannot see).
+2026-12-24 (lane 1): ThinkBoxCreate.h declares RankingMgr_UpdatePositions(struct AISystem *self) as defined; Scene_80163EF4Private.h includes it.
+2026-12-24 (lane 1): Banana (types/Banana.h) holds its position as Vec pos; BananaField.cpp includes Terrain.h.
+2026-12-24 (lane 1): CollisionTest_CalcPenetration, Col_SphereBox and CollisionTest_TestPair take struct clObjCollChecker *self (unused; was void *); clObjCollChecker.h declares CollisionTest_CalcPenetration, car.cpp and PhysicsCollisionPrivate.h include it, and PhysicsCollisionPrivate.h's g_objCollChecker is clObjCollChecker *.

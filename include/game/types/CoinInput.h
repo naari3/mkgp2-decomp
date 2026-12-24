@@ -40,7 +40,7 @@ extern "C" inline void CGameCoin_ProcessInput(CoinInput *s)
     unsigned char moved;
     int cmd;
 
-    if (!(CoinPcbSpeed() < *(float *)&lbl_806D7140)) {
+    if (!(CoinPcbSpeed() < 1.0f)) {
         if (--s->idleTimer <= 0) {
             CoinStrPcb *pcb = StrPcb_GetInstance();
             if (pcb != 0) {
@@ -53,7 +53,7 @@ extern "C" inline void CGameCoin_ProcessInput(CoinInput *s)
     }
     pl = InputMgr_GetPlayer(GetInputManager(), 0);
     s->dir = 0;
-    target = Clamp_Int((int)(*(float *)&lbl_806D7194 * pl->GetSteering()), -3, 3);
+    target = Clamp_Int((int)(3.0f * pl->GetSteering()), -3, 3);
     notch = s->notch;
     moved = 0;
     flipped = 0;
@@ -116,7 +116,7 @@ extern "C" inline void CGameCoin_ProcessInput(CoinInput *s)
     }
     if (flipped == 1) {
         s->idleTimer = 0;
-        if (!(CoinPcbSpeed() < *(float *)&lbl_806D7140)) {
+        if (!(CoinPcbSpeed() < 1.0f)) {
             CoinStrPcb *pcb;
             s->idleTimer = 2;
             pcb = StrPcb_GetInstance();
@@ -130,12 +130,12 @@ extern "C" inline void CGameCoin_ProcessInput(CoinInput *s)
     if (pl->GetHeld(0x2000)) {
         s->buttons |= g_kpHeldButtonBit;
     }
-    if (pl->GetAccelerator() > *(float *)&lbl_806D7270) {
+    if (pl->GetAccelerator() > g_kpPedalThreshold) {
         s->buttons |= g_kpAccelButtonBit;
     }
     if (s->buttons & ~s->prevButtons) {
         cmd = 1;
-    } else if (pl->GetBrake() > *(float *)&lbl_806D7270) {
+    } else if (pl->GetBrake() > g_kpPedalThreshold) {
         cmd = 2;
     } else if (pl->GetHeld(0x400)) {
         cmd = 3;

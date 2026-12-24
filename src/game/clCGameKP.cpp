@@ -20,8 +20,6 @@
 #include "game/types/ChallengeGoalCamera.h"
 
 /* Assertion strings used by the JObj helpers. */
-extern char lbl_806D7174[7];
-extern char lbl_806D717C[5];
 /*
  * 0x8012BF5C..0x801313D0: coin game, boss Koopa, shells and coin particles.
  */
@@ -55,8 +53,6 @@ extern float g_koopaFlameInnerScale;
 extern float g_koopaFlameInnerAlpha;
 #include "game/types/clScreenEffect.h"
 #include "game/types/clDrawManager.h"
-extern const float lbl_806D7140;
-extern const float lbl_806D7150;
 extern void HSD_StateInvalidate(int);
 #include "game/ChallengeGoalCamera.h"
 #include "game/LUT_Trig.h"
@@ -82,8 +78,8 @@ extern float PSVECSquareMag(Vec3 *);
 #include "game/KartItem.h"
 #include "game/types/KartPreview.h"
 #include "game/CoinMilage.h"
-extern void SetCourseScene3D(void *);
 #include "game/KartAudioChannel.h"
+extern void SetCourseScene3D(struct clCamera *scene);
 extern void Vec3_Normalize(Vec3 *, Vec3 *);
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
@@ -93,7 +89,6 @@ extern struct InputState *g_pInputState;
 extern unsigned char g_raceEnded;
 extern float g_raceTimeRemaining;
 struct WeatherSystem; extern WeatherSystem *g_weatherSystem;
-extern unsigned int lbl_806D7194;
 
 extern void HSD_JObjClearFlagsAll(struct HSD_JObj *, int);
 extern void HSD_JObjSetFlagsAll(struct HSD_JObj *, int);
@@ -143,7 +138,7 @@ extern void StrPcb_ResetCommands_Zero(struct CoinStrPcb *, int);
 extern int abs(int);
 extern const unsigned int g_kpHeldButtonBit;
 extern const unsigned int g_kpAccelButtonBit;
-extern unsigned int lbl_806D7270;
+extern const float g_kpPedalThreshold;
 struct clCGameKP;
 void clCGameKP_DrawRace(clCGameKP *self);
 struct DefeatDemo;
@@ -156,8 +151,6 @@ struct CoinInput;
 void CGameCoin_ProcessInput(CoinInput *s);
 
 }
-
-
 
 #include "game/types/HSD_JObj.h"
 
@@ -262,7 +255,6 @@ struct BossKoopa {
     void UpdateAnim();
 };
 
-
 /* The shell Koopa throws: its homing target effect, model, flight state and
  * the zone it must stay in. */
 struct EffectHandle;
@@ -359,9 +351,9 @@ inline void BossKoopa::Draw() {
 }
 
 #include "game/types/ShotVec.h"
-inline void ShotVec::Zero() { x = y = z = lbl_806D7150; }
+inline void ShotVec::Zero() { x = y = z = 0.0f; }
 
-#define CGAMECOIN_ZERO lbl_806D7150
+#define CGAMECOIN_ZERO 0.0f
 #define CGAMECOIN_KP
 #include "game/CGameCoin.hpp"
 
@@ -379,8 +371,6 @@ struct KartAudioChannel;
 /* The coins shot out of a hit (seven trail points each). */
 
 #include "game/types/clCGameKP.h"
-
-
 
 /* .rodata starts with sSpeedCurves (game/speed_curves.h); nothing in the target reads the seven floats after it. */
 extern "C" const float clCGameKP_rodata_80356B2C[7] = { 0.0f, 0.0f, 0.0f, 60.0f, 200.0f, 70.0f, 70.0f };
@@ -419,7 +409,7 @@ static inline void CoinJObj_SetMtxDirty(HSD_JObj *jobj) {
 
     if (jobj != 0) {
         if (jobj == 0) {
-            __assert(lbl_806D7174, 0x25D, lbl_806D717C);
+            __assert("jobj.h", 0x25D, "jobj");
         }
         flags = jobj->flags;
         dirty = 0;
@@ -434,10 +424,10 @@ static inline void CoinJObj_SetMtxDirty(HSD_JObj *jobj) {
 
 static inline void CoinJObj_SetRotationY(HSD_JObj *jobj, float y) {
     if (jobj == 0) {
-        __assert(lbl_806D7174, 0x2B8, lbl_806D717C);
+        __assert("jobj.h", 0x2B8, "jobj");
     }
     if (jobj->flags & JOBJ_USE_QUATERNION) {
-        __assert(lbl_806D7174, 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
+        __assert("jobj.h", 0x2B9, "!(jobj->flags & JOBJ_USE_QUATERNION)");
     }
     jobj->rotate.y = y;
     if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
@@ -447,7 +437,7 @@ static inline void CoinJObj_SetRotationY(HSD_JObj *jobj, float y) {
 
 static inline void CoinJObj_SetScaleX(HSD_JObj *jobj, float x) {
     if (jobj == 0) {
-        __assert(lbl_806D7174, 0x325, lbl_806D717C);
+        __assert("jobj.h", 0x325, "jobj");
     }
     jobj->scale.x = x;
     if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
@@ -457,7 +447,7 @@ static inline void CoinJObj_SetScaleX(HSD_JObj *jobj, float x) {
 
 static inline void CoinJObj_SetScaleY(HSD_JObj *jobj, float y) {
     if (jobj == 0) {
-        __assert(lbl_806D7174, 0x333, lbl_806D717C);
+        __assert("jobj.h", 0x333, "jobj");
     }
     jobj->scale.y = y;
     if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
@@ -467,7 +457,7 @@ static inline void CoinJObj_SetScaleY(HSD_JObj *jobj, float y) {
 
 static inline void CoinJObj_SetScaleZ(HSD_JObj *jobj, float z) {
     if (jobj == 0) {
-        __assert(lbl_806D7174, 0x341, lbl_806D717C);
+        __assert("jobj.h", 0x341, "jobj");
     }
     jobj->scale.z = z;
     if (!(jobj->flags & JOBJ_MTX_INDEPEND_SRT)) {
@@ -496,10 +486,6 @@ static inline void CoinScene3D_UpdateAnim(clACamera *scene) {
     HSD_CObjAnim(scene->cobj);
 }
 
-
-
-
-
 #include "game/types/CoinInput.h"
 
 static inline void CoinJObj_SetupMatrix(HSD_JObj *jobj) {
@@ -507,11 +493,11 @@ static inline void CoinJObj_SetupMatrix(HSD_JObj *jobj) {
     unsigned char dirty;
 
     if (jobj == 0) {
-        __assert(lbl_806D7174, 0x47C, lbl_806D717C);
+        __assert("jobj.h", 0x47C, "jobj");
     }
     if (jobj != 0) {
         if (jobj == 0) {
-            __assert(lbl_806D7174, 0x25D, lbl_806D717C);
+            __assert("jobj.h", 0x25D, "jobj");
         }
         flags = jobj->flags;
         dirty = 0;
@@ -556,7 +542,6 @@ struct KPCourseData {
 };
 
 #include "game/types/clInputInterface.h"
-
 
 static inline void CoinShot_Spawn(clCGameCoinBase *pm, int kind, const Vec3 &pos, float angle) {
     int idx;
@@ -711,8 +696,6 @@ static inline float CoinQuantize(float v) {
     return (float)(int)(10000.0f * v) / 10000.0f;
 }
 
-
-
 inline void KoopaFireball::SetActive(unsigned char on) {
     if (this->active != on) {
         this->active = on;
@@ -737,7 +720,6 @@ inline float BossKoopa::Rand48() {
     return g_randTable48[this->attackRndIdx++];
 }
 
-
 inline float KoopaFireball::Rand64() {
     if (this->rnd64 >= 64) {
         this->rnd64 = 0;
@@ -751,7 +733,6 @@ inline float KoopaFireball::Rand48() {
     }
     return g_randTable48[this->rnd48++];
 }
-
 
 static inline void Shell_UpdateRolling(CoinShell *self) {
     Vec3 pos;
@@ -781,9 +762,7 @@ static inline void Shell_UpdateRolling(CoinShell *self) {
     }
 }
 
-
 #include "game/types/HsdObj.h"
-
 
 inline BossKoopa::~BossKoopa() {
     int i;
@@ -803,7 +782,6 @@ inline DefeatDemo::~DefeatDemo() {
     delete effect;
     delete scene;
 }
-
 
 #include "game/types/InputState.h"
 static inline InputState *input_state(void)
@@ -830,22 +808,18 @@ struct PlayerDriver : KartDriver {
 #include "game/ItemEffectBus.h"
 #include "game/TornadoEffect.h"
 
-
-
-
-
 inline CoinShell::CoinShell(HSD_JObj *target, float spd) {
     effect = 0;
     model = 0;
     state = 0;
-    t = lbl_806D7150;
-    alpha = lbl_806D7150;
+    t = 0.0f;
+    alpha = 0.0f;
     joint = 0;
     ground = 0;
     landed = 0;
-    aim.x = lbl_806D7150;
-    aim.y = lbl_806D7150;
-    aim.z = lbl_806D7150;
+    aim.x = 0.0f;
+    aim.y = 0.0f;
+    aim.z = 0.0f;
     effect = new EffectHandle;
     model = new clNormal3D("it_a_03_black_shell.dat", 1);
     model->SetFlags(0x40000000, 0);
@@ -860,22 +834,9 @@ inline CoinShell::~CoinShell() {
     delete ground;
 }
 
-
-
 #define OS_BUS_CLOCK (*(unsigned long *)0x800000F8)
 #define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
 #define OSTicksToSeconds(ticks) ((ticks) / OS_TIMER_CLOCK)
-
-
-
-
-
-
-
-
-
-
-
 
 /* The unit defers code generation (-inline deferred, -sym on), so the
  * functions below are written highest address first.
@@ -1039,13 +1000,13 @@ clCGameKP::clCGameKP() {
     GetStartPosition(0, &x, &y, &z);
     driver = new PlayerDriver(g_characterId, kartMtx);
     driver->effectsEnabled = 1;
-    tornado = new TornadoEffect(1, driver, lbl_806D7150, lbl_806D7150, g_characterId, 1, lbl_806D7150);
-    TireEffect_ResetSpin(tornado, lbl_806D7150, lbl_806D7140);
+    tornado = new TornadoEffect(1, driver, 0.0f, 0.0f, g_characterId, 1, 0.0f);
+    TireEffect_ResetSpin(tornado, 0.0f, 1.0f);
     TornadoEffect_SetTerrainTypes(tornado, 1, 1);
     audio = new KartAudioChannel(g_characterId, 1, 1, 0, 0);
     KartAudioChannel_ResetSEsAndSetFlag(audio, 1);
     rival = new KartPreview(g_characterId, kartMtx);
-    lakitu = new LakituStart("jyugemu_start.dat", 0, lbl_806D7150, lbl_806D7150, lbl_806D7150);
+    lakitu = new LakituStart("jyugemu_start.dat", 0, 0.0f, 0.0f, 0.0f);
     scene = new clCamera(*GetKartModelNameEntry(g_characterId, -1));
     goalCam = new ChallengeGoalCamera;
     ProcessSystemTick(0);
@@ -1140,7 +1101,6 @@ clCGameKP::~clCGameKP() { /* 0x8012F8B4 size:0x3A4 */
     delete g_drawManager;
     g_drawManager = 0;
 }
-
 
 extern "C" inline void Shell_UpdateState(CoinShell *self) { /* 0x8012F45C size:0x458 */
     if (self->state == 0) {

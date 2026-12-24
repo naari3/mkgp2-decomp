@@ -11,7 +11,7 @@ struct clLavaSplash;
 
 typedef Vec3f BoxVec;
 struct BoxSlot {
-    BoxVec points[3]; BoxVec pos; float rx, ry, unknown, t; int delay;
+    BoxVec points[3]; BoxVec pos; float rx, ry, rz, t; int delay;  /* rz is never changed from 0 */
     unsigned char visible; char pad[3];
     struct Shadow { BoxVec pos; float scale; } shadows[10];
     int cooldown, randIdx;

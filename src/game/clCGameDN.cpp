@@ -636,7 +636,7 @@ struct RaceContextSlot *GetRaceContextPtr(void);
 
 void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
 #include "game/LUT_Trig.h"
-unsigned char Terrain_RaycastWall(Vec3 *, Vec3 *, Vec3 *, Vec3 *);
+#include "game/Terrain.h"
 #include "game/LakituStart.h"
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(Vec3, Vec3);
@@ -949,7 +949,6 @@ float KartMovement_GetVelocityMagnitude(KartDriver *driver);
 float *KartMovement_GetVelocityPtr(KartDriver *driver);
 float Vec3_Dot(const void *a, const Vec3 *b);
 #include "game/ChallengeGoalCamera.h"
-unsigned char Terrain_GetGroundHeight(Vec3 *pos, float *height, int a, int b);
 struct CoinStep { int threshold; int coins; };
 struct CoinTable { CoinStep *steps; };
 CoinTable *NokoNokoChallenge_GetCoinDivisor(void);

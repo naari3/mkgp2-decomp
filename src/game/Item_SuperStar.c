@@ -28,7 +28,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
 
     switch (self->step) {
     case 0:
-        sub->u14.f = 0.0f;
+        sub->u14.height = 0.0f;
         sub->u18.f = 0.0f;
         sub->timers[0] = 0;
         self->step++;
@@ -36,13 +36,13 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
         sub->u18.f += 0.69813156f;
         if (12.740901f < sub->u18.f) {
             sub->u18.f = 0.0f;
-            sub->u1C.f = 0.0f;
+            sub->u1C.speed = 0.0f;
             self->step++;
         }
         break;
     case 2:
-        sub->u1C.f += g_superStarRiseAccel;
-        sub->u14.f += sub->u1C.f;
+        sub->u1C.speed += g_superStarRiseAccel;
+        sub->u14.height += sub->u1C.speed;
         if (g_superStarFadeHeight < sub->u18.f) {
             self->sprite.alpha = self->sprite.alpha - 0.1f;
             if (self->sprite.alpha < 0.0f) {
@@ -65,7 +65,7 @@ void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
     Item_DecayVelocityScalar(self, g_superStarVelDecay);
     if (sub->driver) {
         Vec3_Copy(&v, &sub->anchor);
-        v.y += sub->u14.f;
+        v.y += sub->u14.height;
         Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->driver));
         Mtx44_TransformVec3(&self->position, m, v);
         self->rotation.y = BuildOrientationFromYaw(sub->u18.f + (3.141592f + Mtx44_GetYawOfPosZ(m)));

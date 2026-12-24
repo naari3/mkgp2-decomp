@@ -6911,6 +6911,59 @@ When a guessed parameter makes the compiler load a constant twice
 the parameter, the parameter is probably not there: the card check pages'
 SlideIn(int) was that (docs/notes/function_renames.md).
 
+## A block of named constants several units read has a home by link order (12-24, fable thread)
+
+sdata2_806DA848.c held eleven `const int` / `const float` objects that six
+units read and none could own (moving a part to one reader gave a dtk
+link-order cycle). They are not anybody's literals: clMnCardFadeLength.cpp
+copies one of them in a static initialiser, so the value was not visible
+there, which is what an `extern const` defined in another file gives. The
+block sits between clCardErrCheck.cpp's pool and clMnBackTask.cpp's, and
+three units without a .sdata2 of their own have their .text between those
+two (UISeHelpers.c, clMnSetting.cpp, clFloatCntSchedule.cpp). Defined as
+`extern const int name = value;` at the top of clMnSetting.cpp
+(`tools/own_pool_manual.py game/clMnSetting.cpp 0x806DA848 0x806DA878`),
+the block is that unit's .sdata2 and the autodata file is gone. For any
+other shared autodata block: find the units whose .text lies between the
+.text of the pool's two neighbours; one with no .sdata2, or whose pool is
+adjacent, is the home.
+
+## Integer constants read from .sdata2 are another file's objects (12-24, fable thread)
+
+Measured with clButtonLamp.cpp's flags: an integer or char constant the
+file itself defines never gives the target's `lbz r0, sym@sda21`. Defined
+ahead of the use (plain, `static`, a class member, an array read with a
+constant index, also through an inline that takes the index) the value is
+folded into the instruction; declared `extern const` and defined behind the
+use, the object goes to .sdata, not .sdata2 (floats and doubles do land in
+.sdata2 that way, Sci2Card.cpp). `extern const unsigned char name = 4;`
+with no earlier declaration is a .sdata2 object. So the reader saw only a
+declaration and another file defines the constant: for the lamp bits
+clAdjustment.cpp (the lamp test screen), whose .text is the only one linked
+between the pool's neighbours besides the reader's. The two bytes are padded
+to 8 on both sides, which already said "an object file of its own".
+clCGameKP's pool ended with the ints 1 and 2 and a 0.7 that only
+CGameCoin_ProcessInput reads, far behind that function's other literals
+(1.0 and 3.0 sit near the front): the same case with a float along. No
+code is linked between clCGameKP.cpp and clCGameMR.cpp, so the three are a
+data-only unit, CoinInputConst.cpp; a unit without .text does not show up
+when you look for the units between two pools, think of one when the block
+is 8-aligned on both sides. With the three gone
+`OWN_POOL_PADOK=1 OWN_POOL_EXTEND=1 tools/own_pool.py game/clCGameKP.cpp`
+passed (the rename entry needs `"#preserve_comment": "1"` for the pad in
+front of the double).
+The same reading for pointers: CardPrintFlow.cpp copies eight `const
+char *const` at start-up (a static initialiser, so it did not see their
+values); they are defined in CardSetupFlowDraw.cpp, which also defines the
+tables they point at. `tools/own_pool_manual.py` compares wrongly when the
+unit has weak sqrtf statics and relocated pool entries (the relocations
+are not shifted with `OWN_POOL_DROP_WEAK=1`): edit splits.txt and the
+autodata file by hand there and let the clean build judge.
+In C a function's float literals are numbered before its int to float
+conversion constants (per function, in source order of the functions);
+DisplayContext.c's pool has the two conversion constants first, so a
+function ahead of its first one made them (docs/open_work.md).
+
 ## A pool numbered in two passes, and four more measurements (12-24, fable thread)
 
 Measured with NamCamFlow's flags (`-inline deferred,auto -rostr`), small

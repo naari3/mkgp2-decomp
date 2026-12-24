@@ -34,6 +34,8 @@ struct ItemWorkCommon {
         float t;        /* blend, 0..1 */
         float angle;
         float spin;     /* shell pile piece: tumble speed */
+        float height;   /* rising or falling: offset added to the position */
+        float size;     /* Pooka: grows to 5; the scale is size times the ratio in u18 or u1C */
     } u14;
     /* 0x018 */ union {
         float f;
@@ -43,6 +45,10 @@ struct ItemWorkCommon {
         float lift;     /* hop over the kart hit: height */
         float spin;     /* spinning down: turn per frame */
         float step;     /* blend step per frame (for u14.t) */
+        float groundY;  /* height above the ground */
+        float height;   /* Item_AdvanceProjectileSimple: current height */
+        float scaleRatio;  /* scale relative to the size in u14 */
+        float animSpeed;   /* speed passed to the effect's animation, 0..1 */
     } u18;
     /* 0x01C */ union {
         float f;

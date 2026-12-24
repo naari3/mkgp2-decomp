@@ -97,6 +97,10 @@ void TextRenderer_DrawEntry(DisplayContext *self, TextEntry *entry)
     }
 }
 
+extern void C_MTXOrtho(Mtx44 m, float t, float b, float l, float r, float n, float f);
+extern void GXSetViewport(float left, float top, float width, float height, float nearZ, float farZ);
+extern void PSMTXScale(Mtx m, float x, float y, float z);
+
 void DisplayContext_Flush(DisplayContext *self)
 {
     Mtx texture;

@@ -20,7 +20,7 @@ void KartImpactRingItem_Update(ItemObject *self)
     switch (self->state) {
     case ITEM_STATE_SPAWN:
         self->sprite.cls = 0x9B;
-        w->u14.f = 0.0f;
+        w->u14.t = 0.0f;
         w->timers[0] = 1800;
         w->fx = DrawEffect_SpawnDirect(DrawEffect_Cb_KartVfx4B_StubInit);
         if (w->fx != 0) {
@@ -34,13 +34,13 @@ void KartImpactRingItem_Update(ItemObject *self)
 
         Mtx_TransposeToMtx44(m, KartDriver_GetJointByIdx(w->driver, 0x10));
         Matrix4_Copy(w->mtx, m);
-        w->u14.f += 0.05f;
-        if (1.0f < w->u14.f) {
-            w->u14.f = 1.0f;
+        w->u14.t += 0.05f;
+        if (1.0f < w->u14.t) {
+            w->u14.t = 1.0f;
         }
-        self->scale = 5.0f * (4.0f * (9.0f * w->u14.f));
+        self->scale = 5.0f * (4.0f * (9.0f * w->u14.t));
         GetSpawnPosition(&self->position, 0.0f, 0.0f, 75.0f);
-        Vec3_Scale(w->u14.f, &self->position, &self->position);
+        Vec3_Scale(w->u14.t, &self->position, &self->position);
         Mtx44_TransformVec3(&self->position, w->mtx, self->position);
         Mtx44_GetTranslation_ColMajor(&w->anchor, w->mtx);
         DbgScene_CopyMatrix3x4Transpose(m34, w->mtx);

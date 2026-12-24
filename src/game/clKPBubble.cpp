@@ -89,7 +89,7 @@ clKPBubble::clKPBubble(HSD_JObj *root) {
         slots[i].pos.z = 0.0f;
         slots[i].rx = 0.0f;
         slots[i].ry = 0.0f;
-        slots[i].unknown = 0.0f;
+        slots[i].rz = 0.0f;
         slots[i].t = 0.0f;
         slots[i].delay = (i % 3) * 60;
         slots[i].cooldown = 0;
@@ -216,7 +216,7 @@ void clKPBubble::Draw() {
             Object_SetJObjPositionVec(modelA, &it->pos);
             Object_SetJObjRotationX(modelA, it->rx);
             Object_SetJObjRotationY(modelA, it->ry);
-            Object_SetJObjRotationZ(modelA, it->unknown);
+            Object_SetJObjRotationZ(modelA, it->rz);
             Object_RenderJObjTree(modelA, 7);
         }
     }
@@ -226,7 +226,7 @@ void clKPBubble::Draw() {
             Object_SetJObjPositionVec(modelB, &it->pos);
             Object_SetJObjRotationX(modelB, it->rx);
             Object_SetJObjRotationY(modelB, it->ry);
-            Object_SetJObjRotationZ(modelB, it->unknown);
+            Object_SetJObjRotationZ(modelB, it->rz);
             Object_RenderJObjTree(modelB, 7);
         }
     }

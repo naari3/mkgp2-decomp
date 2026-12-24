@@ -219,11 +219,6 @@ void CourseBgm_Free(void);
 void SceneDrawList_Reset(void);
 void SetResourceLoadingFlag(int flag);
 void clRom_PurgeAll(void);
-#ifdef __MWERKS__
-void SetCourseScene3D(void *scene);
-#else /* this namespace declares SetCourseScene3D with other types: a view of the same object */
-static inline void SetCourseScene3D(void * a0) { ((void (*)(void *))&::SetCourseScene3D)(a0); }
-#endif
 void MemoryManager_TimedFree(void *p);
 void MemoryManager_Free(void *p);
 }
@@ -363,7 +358,7 @@ clGameTimeAttack::clGameTimeAttack() {
     ProcessSystemTick("OK sprite cdisp()");
     g_sceneTransitionTimer = -1;
     g_lakituStartAnimDone = 0;
-    SetCourseScene3D(scene);
+    ::SetCourseScene3D(scene);
     g_raceEnded = 0;
     finishFrames = 0;
     demoCamera = 0;
@@ -476,7 +471,7 @@ clGameTimeAttack::~clGameTimeAttack()
     tadtor::ProcessSystemTick("effect autorun light free!");
     tadtor::SetResourceLoadingFlag(0);
     clRom_PurgeAll();
-    tadtor::SetCourseScene3D(0);
+    ::SetCourseScene3D(0);
 }
 
 int clGameTimeAttack::Update()
