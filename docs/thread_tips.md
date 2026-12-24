@@ -10601,7 +10601,14 @@ Still declared (tools/data_order.json). Two readings checked:
   Tick (Vec3c_Dtor on sp+0x14, the `s.row` slot, range from the return of
   TornadoEffect_SetMatrixRow0_5c): a block-local `Vec3c row(k0, vy, k0)`
   in place of s.row moves the frame (231 lines); splitting the `s` struct
-  into separate locals 550. Still hand-written, with MainUpdate.
+  into separate locals 550. Closest: s.row taken out of the struct (so
+  the struct is sqD, col2c8, col2c4, vel, m) and the block-local Vec3c:
+  48 lines, all stack slots: the Vec3c goes to sp+0x8 below the struct
+  (target: sqD 0x8, col2c8 0xc, col2c4 0x10, row 0x14, vel 0x20). With
+  sqD and the two terrain ints as block locals too, the ints go to
+  registers (280). So in the original sqD and the terrain ints are
+  memory locals declared after the row block's Vec3c, or temporaries of
+  inline functions. Still hand-written, with MainUpdate.
 - clEnemyRunInterface apply_push (mark at the pointer copy): writing the
   copy as three member stores followed by `float rawX = push.x, ...` grows
   the frame by 0x10 (142 lines against 8 for the marked form). The marks
