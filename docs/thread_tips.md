@@ -9269,6 +9269,11 @@ Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
   `&*self->seq`, `operator->()`, an inline `SeqOf(self)`, or `this` for the
   `self` alias (the alias itself is not needed: `this` with the casts also
   matches). Advance matches without casts in every one of these forms.
+  mwtrace COLOR shows why: with the cast each `seq` stays a named local
+  (vregs below `mode`, coloured after it, r29); without it `seq` is
+  copy-propagated into get()'s inline temporaries, numbered above `mode`,
+  which then take r30 first. auto_ptr's `ptr_` is private, so the car.cpp
+  fix (read the member) is not open here.
 
 ## car.cpp under -sym on (12-23 night, lane 1)
 
