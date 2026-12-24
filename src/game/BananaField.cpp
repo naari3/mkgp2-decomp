@@ -11,7 +11,7 @@ extern void Object_SetJObjRotationX(struct clNormal3D *obj, float v);
 extern void Object_SetJObjRotationZ(struct clNormal3D *obj, float v);
 extern void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, int idx);
 extern void Object_SetJObjPositionXYZ(struct clNormal3D *obj, float x, float y, float z);
-extern void Object_RenderJObjTree(struct clNormal3D *obj, int flags);
+extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 
 void BananaField::Render() {
     Banana *b;

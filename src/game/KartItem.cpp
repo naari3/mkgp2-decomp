@@ -1888,7 +1888,7 @@ extern void Object_GetJObjPositionVec(clNormal3D *obj, Vec *out);
 extern float PSVECSquareDistance(const Vec *a, const Vec *b);
 #include "game/Cull_SphereInFrustum.h"
 extern unsigned char IsRaceStarted(void);
-extern void Object_RenderJObjTree(clNormal3D *obj, int flags);
+extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 inline unsigned char KartDriver::IsHidden() {
     return (this->itemBus->mask & 0x8000000000ULL) == 0 ? 0 : 1;
 }

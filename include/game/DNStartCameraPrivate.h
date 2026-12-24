@@ -36,7 +36,7 @@ void HSD_JObjSetMtxDirtySub(HSD_JObj *jobj);
 void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 void Object_DtorWithGXSync(clNormal3D *m, int flag);
 void Object_SetColorAlphaOnly(clNormal3D *m, float alpha, int idx);
-void Object_RenderJObjTree(clNormal3D *m, int flags);
+int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 void clNormal3D_Exec(clNormal3D *m);
 void Object_DriveAnimMatrix(clNormal3D *m);

@@ -47,7 +47,7 @@ void HSD_DObjSetFlags(HSD_DObj *dobj, unsigned int flags);
 void HSD_DObjClearFlags(HSD_DObj *dobj, unsigned int flags);
 void Object_SetJObjPositionXYZ(clNormal3D *, float, float, float);
 void Object_SetJObjScaleXYZ(clNormal3D *, float, float, float);
-void Object_RenderJObjTree(clNormal3D *, int);
+int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 void PSMTXInverse(float (*src)[4], float (*dst)[4]);
 void PSMTXMultVec(float (*m)[4], Vec3 *src, Vec3 *dst);
 HSD_CObj *HSD_CObjGetCurrent(void);

@@ -13,7 +13,7 @@ extern "C" {
 
 
 extern void __assert(const char *file, int line, const char *expr);
-extern void Object_RenderJObjTree(struct clNormal3D *obj, int mask);
+extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 extern void Object_DriveAnimMatrix(struct clNormal3D *obj);
 
 #include "game/JObjInline.h"

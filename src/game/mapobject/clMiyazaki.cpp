@@ -1084,7 +1084,7 @@ void OverlayText(int,int,int,const char *,...);
 void DbgConsole_Printf(int,int,const char *,...);
 void TransparentDraw_SortAndDispatch();
 void clNormal3D_Exec(clNormal3D *);
-void Object_RenderJObjTree(clNormal3D *,int);
+int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 void GXDrawDone();
 void Object_DtorWithGXSync(clNormal3D *,int);
 void TransparentDraw_RemoveByOwner(int);

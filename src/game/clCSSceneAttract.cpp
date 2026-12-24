@@ -174,7 +174,7 @@ void HSD_LObjDeleteCurrentAll(int a);
 void ItemObjectManager_Render(void);
 void KartDriver_RenderTimed(struct KartDriver *d, int pass, int a);
 int LObjList_ApplyForCObj(struct LObjList *l);
-int Object_RenderJObjTree(clNormal3D *j, int mask);
+int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 void TransparentDraw_SortAndDispatch(void);
 void clDrawMan_Buckets_Dispatch(VObj *dm);
 void clDrawMan_Buckets_Reset(VObj *dm);

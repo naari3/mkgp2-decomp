@@ -27,7 +27,7 @@ const char *g_lakituCountdownJointNames[6] = {
     "jugem_start_blue_1_joint", "jugem_start_blue_2_joint", "jugem_start_blue_3_joint"
 };
 }
-extern "C" void Object_RenderJObjTree(clNormal3D *, int mask);
+extern "C" int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 
 extern "C" void LakituStart_SetCountdownHoldFrames(LakituStart *self, int frames) {
     self->holdFrames = frames;

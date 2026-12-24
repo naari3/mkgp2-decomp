@@ -162,7 +162,7 @@ struct clNormal3D;
 extern void clNormal3D_Exec(struct clNormal3D *model);
 extern void Object_SetJObjPositionVec(struct clNormal3D *model, Vec *p);
 extern void Object_SetJObjRotationY(struct clNormal3D *model, float r);
-extern void Object_RenderJObjTree(struct clNormal3D *model, int mask);
+extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 
 }
 void clPacnflower::Draw() {

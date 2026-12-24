@@ -18,7 +18,7 @@
 /* Declarations both parts use, in the one form that fits both. */
 extern "C" {
 #include "game/OrthoCam.h"
-extern void Object_RenderJObjTree(struct clNormal3D *obj, int flags);
+extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 extern void Object_SetColorRGBA(struct clNormal3D *obj, int, float r, float g, float b, float a);
 extern void Object_SetJObjRotationX(struct clNormal3D *obj, float r);
 extern void Object_SetJObjRotationY(struct clNormal3D *obj, float r);

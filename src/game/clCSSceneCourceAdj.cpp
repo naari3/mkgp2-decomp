@@ -12,7 +12,7 @@ extern "C" {
 void SpriteHandle_ResetAll();
 void GXDrawDone();
 void Object_DtorWithGXSync(void *, int);
-void Object_RenderJObjTree(struct clNormal3D *, int);
+int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 void SpriteHandle_DrawAllLayersThunk2();
 void HSD_StateInvalidate(int);
 }

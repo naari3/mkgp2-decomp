@@ -27,7 +27,7 @@ void HSD_JObjSetFlags(HSD_JObj *jobj, unsigned int flags);
 void HSD_JObjSetFlagsAll(HSD_JObj *jobj, unsigned int flags);
 #include "game/OrthoCam.h"
 #include "game/PreviewLight.h"
-void Object_RenderJObjTree(clNormal3D *n, int mask);
+int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 void Object_SetColorAlphaOnly(clNormal3D *obj, float a, int mode);
 void Object_SetColorRGBA(clNormal3D *obj, int mode, float r, float g, float b, float a);
 void Object_SetJObjRotationX(clNormal3D *obj, float v);

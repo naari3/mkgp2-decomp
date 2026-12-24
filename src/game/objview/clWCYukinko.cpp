@@ -34,7 +34,7 @@ void PSMTXConcat(const Mtx, const Mtx, Mtx);
 void Object_SetColorAlphaOnly(clNormal3D *, float, int);
 void Object_GetJObjPositionVec(clNormal3D *, Vec3f *);
 void clNormal3D_Exec(clNormal3D *);
-void Object_RenderJObjTree(clNormal3D *, int);
+int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 #include "game/Cull_SphereInFrustum.h"
 void DebugPrintf(const char *, ...);
 void Object_DtorWithGXSync(void *, int);

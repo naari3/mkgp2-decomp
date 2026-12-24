@@ -36,7 +36,7 @@ static inline struct DrawEffect *DrawEffect_SpawnWithDescriptor_ByValue(unsigned
 #define DrawEffect_SpawnWithDescriptor DrawEffect_SpawnWithDescriptor_ByValue
 #endif
 struct clNormal3D;
-void Object_RenderJObjTree(struct clNormal3D *, int);
+int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 
 C_REGION_END
 #pragma cplusplus on
