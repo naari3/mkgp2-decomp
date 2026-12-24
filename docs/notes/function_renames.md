@@ -2530,3 +2530,4 @@ callers stay void *.
 2026-12-24 (lane 1): AllocArray is (unsigned long) in every game declaration outside the card and item units (one of those changes code with it); eight more files take MemoryManager_Alloc.h.
 2026-12-24 (lane 1): CSPartsResultRank, clMnSystem.h and clCSSceneAttract take CourseTables.h, Backup.h and CoinSystem.h.
 2026-12-24 (lane 1): CoinChallenge and clFlowTitle take clGame.h (SetReverseRoundFlag(int), SetCardVolumeFlagByte(unsigned char) as defined; both callers pass 0).
+2026-12-24 (lane 1): clCSPartsContPlayerBT takes GetDisplayBufferIndex from clGame.h.
