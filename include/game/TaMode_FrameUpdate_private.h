@@ -18,11 +18,7 @@ extern clRankLog *g_rankLog; /* the includer declares clRankLog outside namespac
 extern struct clScreenEffect *g_screenEffect;
 extern unsigned char g_raceEnded;
 extern int g_ccClass;
-#ifdef __MWERKS__
-extern class clCarObject *g_carObjects[];
-#else /* this namespace sees g_carObjects with another type: a view of the same object */
-static class clCarObject * *const g_carObjects = (class clCarObject * *)::g_carObjects;
-#endif
+extern ::clCarObject *g_carObjects[];
 extern PlayerData g_playerData;
 extern unsigned char g_rendererGateFlag;
 extern float g_raceTimeRemaining;
@@ -106,11 +102,7 @@ struct TaRecord { int character; const char *name; int score; float time; };
 extern Vec g_taCamEye, g_taCamInterest;
 extern ::ItemSelectChildSprite *g_taSound;
 extern ::PathManager *g_taPathManager;
-#ifdef __MWERKS__
-extern class clCarObject *g_taGhostCar;
-#else /* this namespace sees it with another type: a view of the same object */
-static class clCarObject * &g_taGhostCar = *(class clCarObject * *)&::g_taGhostCar;
-#endif
+extern ::clCarObject *g_taGhostCar;
 #ifdef __MWERKS__
 extern void *g_raceCamera;
 #else /* this namespace sees g_raceCamera with another type: a view of the same object */

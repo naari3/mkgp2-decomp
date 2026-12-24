@@ -29,6 +29,7 @@ extern "C" {
 
 }
 class clRankLog;
+class clCarObject;
 struct PathManager;
 namespace tafu {
 /* Time-attack update, 0x800A2B90..0x800A38F8. */
@@ -159,22 +160,14 @@ extern struct WeatherSystem *g_weatherSystem;
 #else /* this namespace sees g_weatherSystem with another type: a view of the same object */
 static void * &g_weatherSystem = *(void * *)&::g_weatherSystem;
 #endif
-#ifdef __MWERKS__
 extern clCarObject *g_carObjects[];
-#else /* this namespace sees g_carObjects with another type: a view of the same object */
-static clCarObject * *const g_carObjects = (clCarObject * *)::g_carObjects;
-#endif
 #ifdef __MWERKS__
 extern void *g_itemSelects[];
 #else /* this namespace sees g_itemSelects with another type: a view of the same object */
 static void * *const g_itemSelects = (void * *)::g_itemSelects;
 #endif
 extern struct PathManager *g_taPathManager;
-#ifdef __MWERKS__
 extern clCarObject *g_taGhostCar;
-#else /* this namespace sees g_taGhostCar with another type: a view of the same object */
-static clCarObject * &g_taGhostCar = *(clCarObject * *)&::g_taGhostCar;
-#endif
 extern void *g_taGhostFileData;
 extern ::ItemSelectChildSprite *g_taSound;
 #ifdef __MWERKS__
