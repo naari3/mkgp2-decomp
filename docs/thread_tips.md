@@ -7016,6 +7016,21 @@ unit alone, keep it when every section hash is the same":
   lane that owns them: the pairs in ThinkBoxCreate, clCGameDN, clEzMenu,
   clMnYesNoWindow (0x801D0000 and up; all fold with the same object) and
   the per-function `_ByValue__*` copies of DrawEffectSpriteFx.c.
+- The same scan with the inline's parameters as wildcards (each body
+  line becomes a pattern, later uses of a parameter must repeat the first
+  capture; file-local inlines and those of directly included game/
+  headers; 28 hits). Kept: PcbConn.cpp (`TCPConn_AddReadSocket` and
+  `TCPConn_AddWriteSocket` were one helper, now `TCPConn_FdSet`, also
+  written out in `TCPConn_Readable`), SpriteSlot.c, TransitionEffect.cpp
+  `ScreenFlatMaterial`, bbox/BBox.cpp `ClearBounds`, KartMovement.cpp
+  `SetV3`, DListUtil.c (`GXPosition3f32__DebugDraw` at four sites, and
+  `ExtendBounds__DList_Bounds` is the header's `Extend__Bounds`),
+  clPCFruit.cpp `HSD_JObjSetMtxDirty`. Most of the other hits do not
+  compile as generated (a value where the helper takes a pointer) and
+  were not followed up: CarBodyDamage `SetVector`, ItemSelectChildSprite
+  `SetItemPos` / `SetPartPos`, RaceContext `Slot_Clear`, clCSSceneGetRace
+  `DeleteSprite`, KartMovement `ScaleCollisionVector` / `SetJumpNormal`,
+  RaceVoice `PlayVoice`; CardReward `Shuffle` compiles and differs.
 - EnmyFaceEffect.cpp `RotMtxVec(v, rot)` was `RotMtx(rot, v.x, v.y, v.z)`
   written out: the three reads in z, y, x order are the arguments being
   evaluated last to first.

@@ -1645,6 +1645,10 @@ Second pass (same-text inlines, same parameters): DrawEffectKartFx.c
 `SpriteObj_SetPos`; KartMovement.cpp `MatrixIdentity` is `Identity`;
 RaceVoice.cpp `AdvanceGoalLine` is `RaceVoice_AdvanceGoalLine` and
 `Goal_EntryParticipant` is `MidRaceParticipant`.
+PcbConn.cpp: `TCPConn_AddReadSocket` and `TCPConn_AddWriteSocket` are
+one inline, `TCPConn_FdSet`. miyazakishare/DListUtil.c:
+`ExtendBounds__DList_Bounds` is `Extend__Bounds`
+(game/DListBoundsPrivate.h).
 EnmyFaceEffect.cpp: `RotMtxVec` is `RotMtx`. DrawEffectKartFx.c:
 `AdvanceTimers` and `Timers` are `DrawEffect_TickTimers`. The port
 patches of RaceVoice.cpp, DrawEffectKartFx.c, GabyouItemHeld.cpp,

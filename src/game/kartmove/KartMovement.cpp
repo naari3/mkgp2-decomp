@@ -1649,9 +1649,7 @@ float Car_Vec3CrossInPlace(Vec3 *a, const Vec3 *b) {
     float x = b->y * a->z - b->z * a->y;
     float y = b->z * a->x - b->x * a->z;
     float z = b->x * a->y - b->y * a->x;
-    a->x = x;
-    a->y = y;
-    a->z = z;
+    SetV3(a, x, y, z);
     return x + y + z;
 }
 
