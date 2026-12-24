@@ -235,7 +235,7 @@ struct InputManager;
 struct InputManager *GetInputManager(void);
 #include "game/InputMgr.h"
 unsigned char IsRaceStarted(void);
-float CalcSoundDirection(struct KartDriver *render, void *path, float *steer, int flag);
+float CalcSoundDirection(struct KartDriver *render, PathManager *path, float *steer, int flag);
 int GetCoinMilage(PlayerData *playerData);
 #include "game/ISESlot.h"
 #include "game/ThinkBoxCreate.h"

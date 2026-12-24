@@ -31,7 +31,7 @@ extern int Cup_GetName(int id, int lang);
 
 extern "C" {
 
-extern unsigned char PlayerData_AllCupsCleared3rd(void *data, int cc);
+extern unsigned char PlayerData_AllCupsCleared3rd(PlayerData *data, int cc);
 extern int g_ccClass;
 extern int g_roundIndex;
 extern PlayerData g_playerData;
