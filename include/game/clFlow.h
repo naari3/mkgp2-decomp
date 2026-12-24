@@ -11,11 +11,13 @@
 struct CupCourseEntry;
 struct CourseSelectEntry;
 
+struct FlowObject;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void clFlow_Create(void);
+struct FlowObject *clFlow_Create(void);
 struct CupCourseEntry *CupCourse_GetRoundEntry(int round);
 struct CourseSelectEntry *GetCourseSelectEntry(int idx);
 

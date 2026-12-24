@@ -7,7 +7,7 @@ extern CameraView g_drawEffectCamera;
 
 
 struct ItemObject;
-extern int Item_AdvanceTrackedHomingState(void *item, Vec *offset, float k);
+extern int Item_AdvanceTrackedHomingState(struct ItemObject *item, Vec *offset, float k);
 
 
 /* The three tiers share the TU's data-section base register. */
@@ -600,7 +600,7 @@ void DrawEffect_KartDustRing_Update(DrawEffect *self)
         break;
     }
 
-    if (Item_AdvanceTrackedHomingState(self->target, &self->offset, 1.0f) == 1 || self->timers[0] == 0) {
+    if (Item_AdvanceTrackedHomingState(self->item, &self->offset, 1.0f) == 1 || self->timers[0] == 0) {
         self->param[1] += 0.1f;
         self->slot.alpha -= 0.1f;
         if (self->slot.alpha < 0.0f) {
@@ -667,7 +667,7 @@ void DrawEffect_KartSpark_Update(DrawEffect *self)
         break;
     }
 
-    if (Item_AdvanceTrackedHomingState(self->target, &self->offset, 1.0f) == 1 || self->timers[0] == 0) {
+    if (Item_AdvanceTrackedHomingState(self->item, &self->offset, 1.0f) == 1 || self->timers[0] == 0) {
         self->slot.alpha -= 0.2f;
         if (self->slot.alpha < 0.0f) {
             self->slot.visible = 0;

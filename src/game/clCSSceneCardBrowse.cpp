@@ -38,7 +38,7 @@ void HSD_StateInvalidate(int state);
 void PreviewModel_RenderLayer(int i);
 struct InputManager;
 struct InputManager *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int index);
+#include "game/InputMgr.h"
 void SetSyncTarget(int id);
 int WeatherSystem_PickVariant(int sel);
 void clStream_setVolume(int ch, int vol);

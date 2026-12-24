@@ -133,9 +133,9 @@ void ItemObject::CheckPairCollision(ItemObject *b) {
 }
 
 /* ---- ItemObject_RaycastWallStub.c ---- */
-extern unsigned char Terrain_RaycastWall(float *from, float *to, float *outPos, float *outNormal);
+#include "game/Terrain.h"
 
-unsigned char ItemObject_RaycastWallStub(float *from, float *to, float *outPos, float *outNormal)
+unsigned char ItemObject_RaycastWallStub(Vec *from, Vec *to, Vec *outPos, Vec *outNormal)
 {
     return Terrain_RaycastWall(from, to, outPos, outNormal);
 }

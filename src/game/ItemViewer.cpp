@@ -37,7 +37,7 @@ float g_itemViewerColorB = 0.0f;
 #include "game/CourseTables.h"
 struct InputManager;
 struct InputManager *GetInputManager(void);
-InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
+#include "game/InputMgr.h"
 #include "game/Debug.h"
 }
 #pragma pop

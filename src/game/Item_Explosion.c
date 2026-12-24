@@ -109,7 +109,7 @@ void Item_Tick_SwarmCloud(ItemObject *self)
         ItemHitRegistry_AddEntry(self);
         Vec3_Scale(0.2f, &self->velocity, &self->velocity);
         if (self->kind == 0x67 && w->driver) {
-            w->u14.f = 0.0f;
+            w->u14.t = 0.0f;
             Mtx44_GetTranslation_RowMajor(&w->anchor, KartDriver_GetKartRootMtx(w->driver));
         }
         se = self->position;
@@ -118,14 +118,14 @@ void Item_Tick_SwarmCloud(ItemObject *self)
         self->step = 0;
     case ITEM_STATE_ACTIVE:
         if (self->kind == 0x67 && w->driver) {
-            w->u14.f += 0.02f;
-            if (1.0f < w->u14.f) {
-                w->u14.f = 1.0f;
+            w->u14.t += 0.02f;
+            if (1.0f < w->u14.t) {
+                w->u14.t = 1.0f;
             }
-            if (w->u14.f < 1.0f) {
+            if (w->u14.t < 1.0f) {
                 Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(w->driver));
                 Vec3_Subtract_DestFirst(&d, &t, &w->anchor);
-                Vec3_Scale(1.0f - (float)sin(1.570796f * w->u14.f), &d, &d);
+                Vec3_Scale(1.0f - (float)sin(1.570796f * w->u14.t), &d, &d);
                 Vec3_Add_DestFirst(&self->position, &self->position, &d);
                 Vec3_Copy(&w->anchor, &t);
             }

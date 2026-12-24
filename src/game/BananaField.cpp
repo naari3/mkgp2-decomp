@@ -27,13 +27,13 @@ void BananaField::Render() {
     yofs = (-5.0f);
     for (; b < this->items + this->count; b++) {
         if (b->state == 0) {
-            Object_SetJObjPositionXYZ(this->model, b->x, yofs + b->y, b->z);
+            Object_SetJObjPositionXYZ(this->model, b->pos.x, yofs + b->pos.y, b->pos.z);
             Object_RenderJObjTree(this->model, 7);
         }
     }
     for (b = this->items; b < this->items + this->count; b++) {
         if (b->state == 1) {
-            Object_SetJObjPositionXYZ(this->model, b->x, 10.0f * LUT_Sin12Bit(4.5f * b->timer) + b->y, b->z);
+            Object_SetJObjPositionXYZ(this->model, b->pos.x, 10.0f * LUT_Sin12Bit(4.5f * b->timer) + b->pos.y, b->pos.z);
             Object_SetJObjRotationX(this->model, 0.017453292f * (5.0f * b->timer) * LookupCos(b->angle));
             Object_SetJObjRotationZ(this->model, 0.017453292f * (5.0f * b->timer) * LookupSin(b->angle));
             Object_SetColorAlphaOnly(this->model, 1.0f - 0.05f * b->timer, 0);
@@ -62,14 +62,14 @@ void BananaField::CheckCollision(float (*kart)[4], Vec3 *delta) {
     this->hit = 0;
     for (b = this->items; b < this->items + this->count; b++) {
         if (b->state == 0) {
-            pos.x = b->x;
-            pos.y = 5.0f + b->y;
-            pos.z = b->z;
+            pos.x = b->pos.x;
+            pos.y = 5.0f + b->pos.y;
+            pos.z = b->pos.z;
             if (BananaField_TestHitBox(g_characterId, kart, &pos, 5.0f)) {
                 this->hit = 1;
                 b->state = 1;
                 b->timer = 0.0f;
-                b->angle = atan2(kart[0][3] - b->x, kart[2][3] - b->z);
+                b->angle = atan2(kart[0][3] - b->pos.x, kart[2][3] - b->pos.z);
             }
         } else if (b->state == 1) {
             b->timer += 1.0f;
@@ -88,7 +88,7 @@ void Object_SetJObjRotationY(struct clNormal3D *, float);
 void clNormal3D_SetAnimLoop(struct clNormal3D *, float, int, float, float, float);
 void clNormal3D_Exec(struct clNormal3D *);
 unsigned char IsSpawnTableTerminator(void *);
-unsigned char Terrain_GetGroundHeight(float *pos, float *height, int, int);
+#include "game/Terrain.h"
 /* .rodata: per-character half extents of the kart box BananaField_TestHitBox
  * tests against, then the banana model. */
 const Vec g_bananaKartHalfExtents[13] = {
@@ -212,11 +212,11 @@ BananaField::BananaField(int course) {
     items = (Banana *)AllocArray(count * sizeof(Banana));
     for (i = 0; i < count; i++) {
         items[i].state = 0;
-        items[i].x = spawn[i].pos[0];
-        items[i].y = spawn[i].pos[1];
-        items[i].z = spawn[i].pos[2];
-        if (Terrain_GetGroundHeight(&items[i].x, &height, 0, 0)) {
-            items[i].y = height;
+        items[i].pos.x = spawn[i].pos[0];
+        items[i].pos.y = spawn[i].pos[1];
+        items[i].pos.z = spawn[i].pos[2];
+        if (Terrain_GetGroundHeight(&items[i].pos, &height, 0, 0)) {
+            items[i].pos.y = height;
         }
     }
 }

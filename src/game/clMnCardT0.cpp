@@ -41,7 +41,8 @@ struct clMnCardT0 : clMnTaskInterface {
 extern "C" {
 extern const int g_mnProceedButtons;
 struct InputManager;
-struct InputManager *GetInputManager(void); clInputInterface *InputMgr_GetPlayer(struct InputManager *,int);
+struct InputManager *GetInputManager(void);
+#include "game/InputMgr.h"
 void MsgPopup_Close();
 
 void clMnTimeSprTask_SetTimer(clMnTimeSprTask *,int); void clMnLabel_Select(int);

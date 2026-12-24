@@ -13,7 +13,7 @@ struct clRom;
 struct Caster;
 struct ZoneVisibility;
 struct clModelMgr;
-class CourseSubsystem;
+struct clMapEffect;
 struct SwitchList;
 struct clMapAnimManager;
 
@@ -58,7 +58,7 @@ public:
     Caster *secondaryRenderer;
     ZoneVisibility *zoneVisibility;
     clModelMgr *effects;
-    CourseSubsystem *subsystem;
+    clMapEffect *subsystem;
     SwitchList *objectManager;
     clMapAnimManager *zoneManager;
     unsigned char unused378;

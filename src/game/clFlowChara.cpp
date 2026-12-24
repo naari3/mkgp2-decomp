@@ -145,7 +145,7 @@ extern int g_gameMode;
 extern PlayerData g_playerData;
 struct InputManager;
 extern struct InputManager *GetInputManager(void);
-extern void InputMgr_GetPlayer(struct InputManager *mgr, int idx);
+#include "game/InputMgr.h"
 extern void SetKartVariant(int v);
 }
 

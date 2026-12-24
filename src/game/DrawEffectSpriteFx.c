@@ -12,9 +12,7 @@ C_REGION_END
 #include "game/types/ResCtrl.h"
 #include "game/GameIds.h"
 #include "game/types/size_t.h"
-#include "game/types/DebrisVec.h"
 #include "game/types/DebrisResponder.h"
-#include "game/types/DebrisArray.h"
 #pragma cplusplus reset
 C_REGION_BEGIN
 
@@ -192,9 +190,7 @@ typedef struct TwinOffsets {
 } TwinOffsets;
 typedef float Mtx44[4][4];
 typedef float Mtx34[3][4];
-extern void CObj_GetInterest(void *cobj, Vec3 *out);
-extern void *CObj_GetProjMatrix_Cached(void *cobj);
-extern void CObj_GetEyePosition(void *cobj, Vec3 *out);
+#include "game/Scene3D.h"
 extern void Mtx44_Scale_PerAxis(Mtx44 *dst, Mtx44 *src, float x, float y, float z);
 extern float Vec3_HorizontalYawTo(Vec3 *from, Vec3 *to);
 extern float Vec3_PitchTo(Vec3 *from, Vec3 *to);
@@ -213,7 +209,7 @@ static inline Vec3 Mtx44_TransformVec3_ByValue__TwinSpriteOverlay_Fn(const float
 extern int clDrawMan_AddSorted_NoDepthBias(void *mgr, void (*fn)(void *), void *obj,
                                             float x, float y, float z, float bias);
 extern void DrawEffect_NoopUpdate(void);
-extern void *g_courseScene3D;
+extern struct clCamera *g_courseScene3D;
 extern struct clDrawManager *g_drawManager;
 extern CameraView g_drawEffectCamera;
 extern int Rand_RangeInt(int lo, int hi);
@@ -477,7 +473,6 @@ float g_risingTextGrowth;        /* growth after the boost (zero: .sbss, never s
 #else
 static inline void SpriteSlot_SetTransform_ByValue__RisingTextSprite_Update(struct SpriteSlot *slot, Vec pos, Vec rot, float scale) { SpriteSlot_SetTransform(slot, &pos, &rot, scale); }
 #endif
-extern void *CObj_GetProjMatrix_Cached(void *scene);
 static inline void ScreenToWorld(Vec *out, Vec screen)
 {
     Vec v;
@@ -491,7 +486,7 @@ extern void clItemBoxResponder_Rebind(void *responder);
 /* ---- DebrisArrayDraw.c ---- */
 /* Narrow layout from target access and existing DrawForward ABI. */
 extern struct clDrawManager *g_drawManager;
-void DebrisArray_DrawForward(DebrisArray*);
+void DebrisArray_DrawForward(DrawEffect *);
 unsigned char clItemBoxResponder_TickDebris(DebrisResponder*);
 void clItemBoxResponder_DebrisArray_Dtor(DebrisResponder*,int);
 static inline void *GetDrawManager() {
@@ -570,21 +565,21 @@ void RisingTextSprite_Update(ItemObject *self);
 
 void SpawnRisingTextAndBurst(DrawEffect *effect);
 
-void DebrisArray_DrawForward(DebrisArray *self);
+void DebrisArray_DrawForward(DrawEffect *self);
 
-void DebrisArray_DrawCb(DebrisArray *self);
+void DebrisArray_DrawCb(DrawEffect *self);
 
 C_REGION_END
 #pragma cplusplus on
-extern "C" void DebrisArray_Update(DebrisArray *self);
+extern "C" void DebrisArray_Update(DrawEffect *self);
 #pragma cplusplus reset
 
 #pragma cplusplus on
-extern "C" void DebrisArray_Update(DebrisArray *self)
+extern "C" void DebrisArray_Update(DrawEffect *self)
 {
     switch (self->state) {
     case 0:
-        self->responder = new DebrisResponder(self->position, self->velocity);
+        self->responder = new DebrisResponder(self->pos, self->vel);
         self->slot.draw = reinterpret_cast<void (*)(VfxSlot *)>(DebrisArray_DrawCb);
         self->slot.drawArg = self;
         ++self->state;
@@ -596,7 +591,7 @@ extern "C" void DebrisArray_Update(DebrisArray *self)
             return;
         }
     }
-    if (self->cleanup) {
+    if (self->finished) {
         delete self->responder;
         DrawEffect_Free(self);
     }
@@ -604,12 +599,12 @@ extern "C" void DebrisArray_Update(DebrisArray *self)
 #pragma cplusplus reset
 C_REGION_BEGIN
 
-void DebrisArray_DrawCb(DebrisArray *self) {
- clDrawMan_AddSorted_DepthRange(GetDrawManager(),(void (*)(void *))DebrisArray_DrawForward,self,self->position.x,self->position.y,self->position.z,0.0f);
+void DebrisArray_DrawCb(DrawEffect *self) {
+ clDrawMan_AddSorted_DepthRange(GetDrawManager(),(void (*)(void *))DebrisArray_DrawForward,self,self->pos.x,self->pos.y,self->pos.z,0.0f);
 }
 
 /* ---- DebrisArray_DrawForward.c ---- */
-void DebrisArray_DrawForward(DebrisArray *self) {
+void DebrisArray_DrawForward(DrawEffect *self) {
     clItemBoxResponder_Rebind(self->responder);
 }
 
@@ -835,12 +830,12 @@ void ParticleBurst_Draw(DrawEffect *self) {
 void TripleBladeRing_Update(TripleBladeRing *self)
 {
     if (self->initFlag == 0) {
-        self->slotA = (DrawEffectActor *)DrawEffect_SpawnDirect((DrawEffectCallback)DrawEffect_NoopUpdate);
-        self->slotB = (DrawEffectActor *)DrawEffect_SpawnDirect((DrawEffectCallback)DrawEffect_NoopUpdate);
-        VfxSlot_BindResource(self->slotA->bindSlot, 0x90);
-        VfxSlot_BindResource(self->slotB->bindSlot, 0x91);
-        self->slotA->flag28 = 0;
-        self->slotB->flag28 = 0;
+        self->slotA = DrawEffect_SpawnDirect((DrawEffectCallback)DrawEffect_NoopUpdate);
+        self->slotB = DrawEffect_SpawnDirect((DrawEffectCallback)DrawEffect_NoopUpdate);
+        VfxSlot_BindResource(&self->slotA->slot, 0x90);
+        VfxSlot_BindResource(&self->slotB->slot, 0x91);
+        self->slotA->slot.visible = 0;
+        self->slotB->slot.visible = 0;
         self->masterPhase = 0.0f;
         self->drawFn = TripleBladeRing_DrawCb;
         self->drawArg = self;
@@ -948,12 +943,12 @@ void TripleBladeRing_Draw(TripleBladeRing *self)
     int i;
     void *slot;
     float scale;
-    DrawEffectActor *actor;
+    DrawEffect *actor;
 
     actor = self->slotB;
     fx = (TripleBladeRingFx *)&self->slotA;
     if (actor != 0) {
-        slot = actor->wrapSlot;
+        slot = actor->slot.slot;
         cLNormal3DWrap_Slot_SetRotationQuat(slot, 1.0f, 1.0f, 1.0f, self->angle);
         for (i = 0; i < 3; i++) {
             scale = 0.4f * fx->phases[i];

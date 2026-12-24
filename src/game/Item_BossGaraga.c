@@ -100,20 +100,20 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
     case 1:
         switch (self->subStep) {
         case 0:
-            sub->u14.f = 0.0f;
+            sub->u14.t = 0.0f;
             sub->fx = DrawEffect_SpawnDirect(Effect_SeC2_PositionalUpdate);
-            sub->u18.f = 0.0f;
+            sub->u18.animSpeed = 0.0f;
             Vec3_Copy(&sub->anchor, &self->position);
             Mtx44_GetTranslation_RowMajor(&t, KartDriver_GetKartRootMtx(sub->target));
             t.y += 25.0f;
             Vec3_Copy(&sub->anchor, &t);
             self->subStep++;
         case 1:
-            sub->u14.f += 0.05f;
-            if (1.0f < sub->u14.f) {
-                sub->u14.f = 1.0f;
+            sub->u14.t += 0.05f;
+            if (1.0f < sub->u14.t) {
+                sub->u14.t = 1.0f;
             }
-            if (1.0f == sub->u14.f && Kart_IsFlag200(sub->target) == 1) {
+            if (1.0f == sub->u14.t && Kart_IsFlag200(sub->target) == 1) {
                 self->subStep++;
             }
             if (!(KART_FLAGS(sub->target) & 0x400000000ULL)) {
@@ -121,23 +121,23 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
             }
             break;
         case 2:
-            sub->u18.f += 0.016666668f;
-            if (1.0f < sub->u18.f) {
-                sub->u18.f = 1.0f;
+            sub->u18.animSpeed += 0.016666668f;
+            if (1.0f < sub->u18.animSpeed) {
+                sub->u18.animSpeed = 1.0f;
             }
             if (!(KART_FLAGS(sub->target) & 0x20000000000ULL)) {
-                sub->u14.f = 0.0f;
+                sub->u14.t = 0.0f;
                 self->subStep++;
             }
             break;
         case 3:
-            sub->u14.f += 0.05f;
-            if (1.0f < sub->u14.f) {
-                sub->u14.f = 1.0f;
+            sub->u14.t += 0.05f;
+            if (1.0f < sub->u14.t) {
+                sub->u14.t = 1.0f;
             }
-            sub->u18.f = sub->u18.f - 0.016666668f;
-            if (sub->u18.f < 0.0f) {
-                sub->u18.f = 0.0f;
+            sub->u18.animSpeed = sub->u18.animSpeed - 0.016666668f;
+            if (sub->u18.animSpeed < 0.0f) {
+                sub->u18.animSpeed = 0.0f;
                 self->sprite.alpha = self->sprite.alpha - 0.05f;
                 if (self->sprite.alpha < 0.0f) {
                     if (sub->fx) {
@@ -157,13 +157,13 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
             t2.y += 25.0f;
             Vec3_Copy(&sub->anchor, &t2);
         }
-        if (1.0f != sub->u14.f || !(KART_FLAGS(sub->target) & 0x20000000000ULL)) {
+        if (1.0f != sub->u14.t || !(KART_FLAGS(sub->target) & 0x20000000000ULL)) {
             a = self->position;
             b = sub->anchor;
-            Vec3_Lerp(&self->position, &b, &a, sub->u14.f);
+            Vec3_Lerp(&self->position, &b, &a, sub->u14.t);
         }
         self->rotation.x = AngleStepTowards_Shortest(self->rotation.x, 1.570796f, 0.17453289f);
-        w = sub->u14.f;
+        w = sub->u14.t;
         self->rotation.y =
             self->rotation.y * (1.0f - w) + w * Vec3_HorizontalYawTo(&self->position, &g_drawEffectCamera.eye);
         Item_DecayVelocityScalar(self, KartFxParam_GetConst1p5(sub->target));
@@ -202,7 +202,7 @@ void Item_BossGaraga_SeekTarget(ItemObject *self, ItemWorkCommon *sub)
             p = self->position;
             Mtx44_Translate(m, m, &p);
             if (self->sprite.animated != 0) {
-                Effect_BindRes5Aor5B_AnimSpeed(sub->fx, m, sub->u18.f);
+                Effect_BindRes5Aor5B_AnimSpeed(sub->fx, m, sub->u18.animSpeed);
             } else {
                 Effect_BindRes5Aor5B_AnimSpeed(sub->fx, m, 0.0f);
             }

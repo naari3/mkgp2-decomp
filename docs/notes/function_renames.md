@@ -1608,6 +1608,14 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## Item class and model names are string literals of their tables (12-24, fable thread)
+
+The 34 labels lbl_806D5978..lbl_806D5A78 (ItemClassTable.c) and
+lbl_806D5850, lbl_806D5858, lbl_806D5860 (ItemModelTables.c) no longer
+exist as source names: the tables hold "test", "harisen", ..., "no_bone",
+"bb.dat", "rub.dat" directly. `sdata2_806D5978.c` is gone and
+`sdata2_806D5850.c` is `sdata2_806D5868.c` (one string).
+
 ## The keyboard page pointers are defined in CardSetupFlowDraw.cpp (12-24, fable thread)
 
 No symbol changes. g_nameKeysHiraganaPtr .. g_nameKeysLowerPtr (eight
@@ -2371,3 +2379,10 @@ callers stay void *.
 2026-12-24 (lane 1): NokoNoko.h takes Vec pointers; clCGameDK's NkVec view is Vec. The two functions keep an unsigned char return in the header although NokoNoko.cpp defines them returning int: the caller's target masks the result (int there drops 8 bytes from clCGameDK::Update, unsigned char in the definition changes NokoNoko.cpp).
 
 2026-12-24 (lane 2): SpriteSlot_InitLoop / SpriteSlot_InitNonLoop take the SpriteSlot * (the SpriteSlotInit view is gone); SpriteSlot byte 0x001 is mode (0 = InitLoop, 1 = InitNonLoop).
+2026-12-24 (lane 1): Terrain_GetGroundHeight and Terrain_GetGroundHeightWithPenetration take `Vec3 *pos` and `Vec3 *outNormal` (were float *; the bodies read pos->x/y/z; a const pos changes the code). Terrain.h declares them so; ShadowBillboard, clItemBox, ItemObjectManager (ItemObject_RaycastWallStub now takes Vec *), clCGameDK, clCGameDN, clCGameMR, NokoNoko, ItemGroundProbe.h, PathCursor.h, LakituStartPrivate.h and SuikaBallObjPhysicsPrivate.h include it. Still on their own views: KartMovement.cpp / clEnemyRunInterface.cpp (collision_private.h, PhysicsPlainVec, int terrain flags), RivalRun (RRVec3), CoinSystem.c and BananaField.cpp (pass &obj->x of a struct with loose x, y, z), clEnemyThink.
+2026-12-24 (lane 1): RivalRun's RRVec3 is Vec (types/RRPathFollower.h): RRPathFollower::Update/CalcDistance/constructor mangle with 3Vec now (symbols.txt: Update__14RRPathFollowerFPC3Vec, CalcDistance__14RRPathFollowerFP3VecP3Vec, __ct__14RRPathFollowerFPC3Vec); RivalRun includes Terrain.h.
+2026-12-24 (lane 1): g_courseScene3D, GetCourseScene3D and SetCourseScene3D use `struct clCamera *` in clGame.c and clGame.h (were void *); DrawEffectSpriteFx.c takes the CObj_* functions from Scene3D.h. ShadowBillboard.c keeps its own CObj_* lines: it is C and calls them with its LineCam view of clCamera (a class with virtuals C cannot see).
+2026-12-24 (lane 1): ThinkBoxCreate.h declares RankingMgr_UpdatePositions(struct AISystem *self) as defined; Scene_80163EF4Private.h includes it.
+2026-12-24 (lane 1): Banana (types/Banana.h) holds its position as Vec pos; BananaField.cpp includes Terrain.h.
+2026-12-24 (lane 1): CollisionTest_CalcPenetration, Col_SphereBox and CollisionTest_TestPair take struct clObjCollChecker *self (unused; was void *); clObjCollChecker.h declares CollisionTest_CalcPenetration, car.cpp and PhysicsCollisionPrivate.h include it, and PhysicsCollisionPrivate.h's g_objCollChecker is clObjCollChecker *.
+2026-12-24 (lane 3): DebrisResponder's constructor takes two Vec by value (the DebrisVec copy of Vec goes): `__ct__15DebrisResponderF9DebrisVec9DebrisVec` is now `__ct__15DebrisResponderF3Vec3Vec` (0x8005E46C, symbols.txt). DebrisArray_Update / DrawCb / DrawForward take the DrawEffect they are spawned as (DrawEffect.responder at 0xCC); types/DebrisArray.h and DebrisVec.h are gone.

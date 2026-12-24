@@ -74,12 +74,12 @@ unsigned char RenderObj_ItemStateMachine_Timed(KartDriver*, int, float, float);
 int GetCoinMilage(PlayerData *);
 struct InputManager;
 struct InputManager *GetInputManager(void);
-void InputMgr_GetPlayer(struct InputManager *, int);
+#include "game/InputMgr.h"
 #include "game/SpriteGroupCreate.h"
 
 
 void SpriteHandle_DrawAllLayersThunk2();
-void SetCourseScene3D(void*); void LObjList_ApplyForCObj(void*);
+void LObjList_ApplyForCObj(void*);
 void KartDriver_RenderTimed(KartDriver*,int,int);
 
 void SpriteHandle_DrawOnce(void*,int);

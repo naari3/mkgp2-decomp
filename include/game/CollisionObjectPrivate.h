@@ -6,7 +6,7 @@
  */
 
 extern "C" {
-void CollisionTest_TestPair(void *self, CollisionObject *a, CollisionObject *b);
+void CollisionTest_TestPair(struct clObjCollChecker *self, CollisionObject *a, CollisionObject *b);
 }
 
 #include "game/types/clObjCollChecker.h"

@@ -64,7 +64,7 @@ extern struct RaceContextSlot *GetRaceContextPtr(void);
 extern void HSD_JObjSetMtxDirtySub(struct HSD_JObj *);
 extern void HSD_JObjSetupMatrixSub(struct HSD_JObj *);
 #include "game/cmd.h"
-extern class clInputInterface *InputMgr_GetPlayer(struct InputManager *, int);
+#include "game/InputMgr.h"
 extern unsigned char Input_IsItemButtonPressed(unsigned int);
 #include "game/SpriteGroupCreate.h"
 extern unsigned char IsRaceStarted(void);
@@ -78,8 +78,8 @@ extern float PSVECSquareMag(Vec3 *);
 #include "game/KartItem.h"
 #include "game/types/KartPreview.h"
 #include "game/CoinMilage.h"
-extern void SetCourseScene3D(void *);
 #include "game/KartAudioChannel.h"
+extern void SetCourseScene3D(struct clCamera *scene);
 extern void Vec3_Normalize(Vec3 *, Vec3 *);
 extern void Vec3_Subtract(Vec3 *, Vec3 *, Vec3 *);
 extern void VfxSlotMgr_Update(Vec3 *, Vec3 *);
@@ -1409,7 +1409,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
     int hit;
     int n;
     int coins;
-    int *divisor;
+    CoinTable *divisor;
     int dir;
     KoopaFireball *fb;
     clCGameKP *me = this; /* the kart matrix is reached through a copy of
@@ -1727,7 +1727,7 @@ int clCGameKP::Update() { /* 0x8012C538 size:0x2164 */
             divisor = NokoNokoChallenge_GetCoinDivisor();
             if (divisor != 0) {
                 if (n > 0 && n <= 4) {
-                    coins = divisor[n - 1];
+                    coins = divisor->byCount[n - 1];
                 } else {
                     coins = 0;
                 }

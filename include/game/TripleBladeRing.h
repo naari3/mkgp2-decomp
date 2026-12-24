@@ -26,14 +26,7 @@ typedef struct TBRVec3 {
 
 typedef struct TripleBladeRing TripleBladeRing;
 
-/* Child draw-effect actor (only the fields these TUs touch). */
-typedef struct DrawEffectActor {
-    unsigned char _pad00[0x14];
-    unsigned char bindSlot[4];  /* +0x14: passed to VfxSlot_BindResource */
-    void *wrapSlot;             /* +0x18: cLNormal3DWrap slot instance */
-    unsigned char _pad1C[0x28 - 0x1C];
-    unsigned char flag28;       /* +0x28 */
-} DrawEffectActor;
+#include "game/types/DrawEffect.h"
 
 struct TripleBladeRing {
     unsigned char _pad00[0x2C];
@@ -48,8 +41,8 @@ struct TripleBladeRing {
     unsigned char _padB5[0xC9 - 0xB5];
     char termFlag;                          /* 0xC9 */
     unsigned char _padCA[0xCC - 0xCA];
-    DrawEffectActor *slotA;                 /* 0xCC: child draw-effect actor A */
-    DrawEffectActor *slotB;                 /* 0xD0: child draw-effect actor B */
+    DrawEffect *slotA;                      /* 0xCC: child effect A (blade model 0x90) */
+    DrawEffect *slotB;                      /* 0xD0: child effect B (blade model 0x91) */
     float masterPhase;                      /* 0xD4: counts 0..90 by one a frame */
     float phaseSin;                         /* 0xD8: sin-shaped phase */
     float phases[3];                        /* 0xDC..0xE4: per-arm blade phases */
@@ -58,8 +51,8 @@ struct TripleBladeRing {
 
 /* Sub-view of the fields from +0xCC, used by Draw via a base pointer. */
 typedef struct TripleBladeRingFx {
-    DrawEffectActor *slotA; /* +0x00 (self+0xCC) */
-    DrawEffectActor *slotB; /* +0x04 */
+    DrawEffect *slotA;      /* +0x00 (self+0xCC) */
+    DrawEffect *slotB;      /* +0x04 */
     float masterPhase;           /* +0x08 */
     float phaseSin;         /* +0x0C */
     float phases[3];        /* +0x10 */

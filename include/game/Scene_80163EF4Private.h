@@ -29,7 +29,7 @@ int KartMovement_GetCurrentItemId(struct KartDriver *);
 unsigned char IsRaceStarted();
 #include "game/car.h"
 #include "game/ItemSelect.h"
-void RankingMgr_UpdatePositions(void *);
+#include "game/ThinkBoxCreate.h"
 Checkpoint163 *Path_LookupCheckpointOffset(struct PathManager *path, int, int);
 unsigned char JObj_IsForwardDotBelowThreshold(struct KartDriver *, Vec *, Vec *);
 void Jyugemu_ReverseFlag_SetState(void *, int);

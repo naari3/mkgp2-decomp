@@ -135,7 +135,7 @@ void clItemBoxManager_UnbindCurrent(void)
     clItemBoxManager_UnbindInline();
 }
 
-extern "C" unsigned char Terrain_GetGroundHeight(Vec3f *, float *, Vec3f *, unsigned int *);
+#include "game/Terrain.h"
 
 clItemBox::clItemBox(float x, float z)
     : baseHeight(0.0f), debris(0), position(x, 0.0f, z),
@@ -359,7 +359,7 @@ float HSD_Randf(void);
 }
 
 #include "game/types/Vec3c.h"
-inline void DebrisBurst::Start(const Vec3c &pos, const DebrisVec &direction) {
+inline void DebrisBurst::Start(const Vec3c &pos, const Vec &direction) {
     unsigned int i;
     float bz, by, bx, x, y, dz, dy, dx;
     dz = direction.z;
@@ -390,7 +390,7 @@ inline void DebrisBurst::Start(const Vec3c &pos, const DebrisVec &direction) {
         p.age = 0.3f;
     }
 }
-DebrisResponder::DebrisResponder(DebrisVec position, DebrisVec direction)
+DebrisResponder::DebrisResponder(Vec position, Vec direction)
 {
     debris = new DebrisBurst;
     Vec3c pos(position.x, position.y, position.z);

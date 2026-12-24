@@ -645,7 +645,7 @@ void PlayStats_IncVsPlay(void);
 void PlayStats_IncVsPeerCount(void);
 struct InputManager;
 struct InputManager *GetInputManager(void);
-clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int index);
+#include "game/InputMgr.h"
 int GetCoinMilage(PlayerData *playerData);
 struct clCarObject *GetPlayerCarObject(void);
 #include "game/ISESlot.h"

@@ -151,7 +151,7 @@ static void GabyouItem_SpinDown(ItemObject *item, ItemWorkCommon *context)
     switch (item->step) {
     case ITEM_STEP_SETUP:
         context->timers[0] = 10;
-        context->u18.f = 0.34906578f;
+        context->u18.spin = 0.34906578f;
         item->sprite.castShadow = 0;
         ++item->step;
         break;
@@ -163,9 +163,9 @@ static void GabyouItem_SpinDown(ItemObject *item, ItemWorkCommon *context)
             return;
         }
     }
-    context->u18.f *= 0.8f;
+    context->u18.spin *= 0.8f;
     item->rotation.x = AngleStepTowards_Shortest(item->rotation.x, 1.570796f, 0.17453289f);
-    item->rotation.y = AngleStepTowards_Shortest(item->rotation.y, context->u14.angle, context->u18.f);
+    item->rotation.y = AngleStepTowards_Shortest(item->rotation.y, context->u14.angle, context->u18.spin);
     Item_DecayVelocityScalar(item, 2.0f);
 }
 
@@ -193,12 +193,12 @@ static void GabyouItem_TetherToKart(ItemObject *item, ItemWorkCommon *context)
         GetSpawnPosition(&item->velocity, 0.0f, 0.0f, 0.0f);
         item->sprite.castShadow = 0;
         context->u14.angle = 0.0f;
-        context->u18.f = item->scale;
+        context->u18.tetherScale = item->scale;
         ++item->step;
         break;
     case ITEM_STEP_RUN: break;
     }
-    if (Item_AdvanceTetherToJoint13(context->u18.f, 0.087266445f, 0.087266445f, item, &context->u14.angle))
+    if (Item_AdvanceTetherToJoint13(context->u18.tetherScale, 0.087266445f, 0.087266445f, item, &context->u14.angle))
         MarkFinished(item);
 }
 

@@ -176,7 +176,7 @@ static inline void ResCtrl_Clear(ResCtrl * a0) { ((void (*)(ResCtrl *))&course_s
 short GetCourseShortIdByCupAndMirror(int, int);
 struct InputManager;
 struct InputManager *GetInputManager(void);
-clInputInterface *InputMgr_GetPlayer(struct InputManager *, int);
+#include "game/InputMgr.h"
 int SetCourseParams(int, int, int, int);
 void SetSyncTarget(int);
 unsigned char IsSyncReached();

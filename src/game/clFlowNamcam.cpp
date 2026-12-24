@@ -41,7 +41,7 @@ extern "C" {
 
 struct InputManager;
 struct InputManager *GetInputManager(void);
-class clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int index);
+#include "game/InputMgr.h"
 void GX_BeginDraw(void);
 void GXTexModeSync(void);
 int GetDisplayBufferIndex(void);

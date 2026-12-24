@@ -203,7 +203,7 @@ void CObj_SetWorldMatrix(void *cobj, float (*m)[4]);
 unsigned int PSMTXInverse(float (*src)[4], float (*dst)[4]);
 void PSMTXMultVec(float (*m)[4], Vec3f *src, Vec3f *dst);
 void ShadowBillboard_LerpMtx4x4(struct ShadowBillboard *sb, const float *target, float t);
-unsigned char Terrain_GetGroundHeightWithPenetration(Vec3f *pos, float *out, void *a, void *b, float range);
+#include "game/Terrain.h"
 void __assert(const char *file, int line, const char *expr);
 double cos(double x);
 double sin(double x);

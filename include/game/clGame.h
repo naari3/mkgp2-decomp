@@ -12,6 +12,8 @@ struct KartDriver;
 struct RaceContextSlot;
 struct RankSlot;
 
+struct clCamera;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -48,7 +50,7 @@ int RaceSlot_SetItemSlotByte(int, int, unsigned char);
 struct RankSlot *RankSlot_GetByIndex(int i);
 void SetCardVolumeFlagByte(unsigned char);
 void SetCourseParams(int course, int a, int b, int c);
-void SetCourseScene3D(void *scene);
+void SetCourseScene3D(struct clCamera *scene);
 void SetKartVariant(int);
 void SetLocalPcbRole(int role);
 void SetPlayerCarObject(struct clCarObject *car);

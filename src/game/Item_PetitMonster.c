@@ -45,13 +45,13 @@ static void PetitMonster_TetherToKart(ItemObject *self, ItemWorkCommon *sub)
     case ITEM_STEP_SETUP:
         GetSpawnPosition(&self->velocity, 0.0f, 0.0f, 0.0f);
         self->sprite.castShadow = 0;
-        sub->u14.f = 0.0f;
+        sub->u14.tether = 0.0f;
         sub->u18.tetherScale = self->scale;
         self->step++;
     case ITEM_STEP_RUN:
         break;
     }
-    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.0f, 0.34906578f, self, &sub->u14.f)) {
+    if (Item_AdvanceTetherToJoint13(sub->u18.tetherScale, 0.0f, 0.34906578f, self, &sub->u14.tether)) {
         self->sprite.animated = 0;
         self->state = ITEM_STATE_DONE;
         self->step = 0;
@@ -304,7 +304,7 @@ static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub)
     switch (self->step) {
     case ITEM_STEP_SETUP:
         g1 = self->position;
-        ItemObject_GetGroundTypeAt(&g1, &sub->u14.f, 0);
+        ItemObject_GetGroundTypeAt(&g1, &sub->u14.groundY, 0);
         if (self->mode != 5) {
             sub->timers[1] = 10;
         } else {
@@ -331,8 +331,8 @@ static inline void Item_TickFallFade(ItemObject *self, ItemWorkCommon *sub)
     }
     g2 = self->position;
     if (ItemObject_GetGroundTypeAt(&g2, &gy, 0)) {
-        self->position.y = self->position.y + (gy - sub->u14.f);
-        sub->u14.f = gy;
+        self->position.y = self->position.y + (gy - sub->u14.groundY);
+        sub->u14.groundY = gy;
     }
     self->rotation.y = BuildOrientationFromYaw(0.34906578f + self->rotation.y);
     Item_DecayVelocityScalar(self, 5.0f);

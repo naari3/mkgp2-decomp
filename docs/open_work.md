@@ -562,7 +562,6 @@ boundaries.
 | sdata2_806D26E0 | car.cpp | generation order: the item-effect handlers' constants open the target's pool (thread_tips "car.cpp data order"); the four non-float entries are a local `static const int` and three constants no code reads |
 | sdata2_806D4E48 | Tachometer.c | only the six constants of Tachometer_RenderDigits are left (0.5, 1.6, 612, 443, 559, 427 at 0x806D4E48..0x806D4E60); the unit owns the rest of its pool from 0x806D4E60 since 12-24. The six sit in front of the literals of UpdateDisplaySpeed, which is generated first (its exception table is the unit's first), in the order RenderDigits reads them, and are read with direct loads. Tried 12-24 (fable thread): file-scope `const float` objects defined at the top give the place, but C folds a const float whose value is visible, so RenderDigits reads fresh literals and the pool has the six twice; three 8-byte const objects (`float[2]`, `{x, y}`) give the pool exactly but their second members are read through `li rN, sym@sda21`; `-sym on` with RenderDigits' file included first gives text and pool but the exception tables come out in the wrong order. What fits all of it: objects that RenderDigits sees only as `extern` declarations and that are defined ahead of UpdateDisplaySpeed, so in another object file linked in front, or a function that is not in the image |
 | sdata2_806D51BC, sdata2_806D52E0 | DrawEffectKartFx | literal order. Tried 12-24 with the two files joined and `OWN_POOL_EXTEND=1`: the compiled pool matches through 0x806D51BB (the owned part), then the target goes on with 2.0, 1.0, 0.1, 3.0, 0.2, 0.05 (first read by DrawEffect_Cb_WheelSpark_Bind4D and the KartItem/KartTrail callbacks) and ours with 15.0, 500.0, -20.0; 2.0 and 3.0 come only at +0x88/+0xC4. Looked at again 12-24 (fable thread): the source already has every constant as a literal, and the compiled pool is the target's with eight entries moved: the target has 2.0, 0.0, 1.0, 0.1, 5.0, 3.0, 0.2, 0.05 right after the initialiser objects and then exactly our order without them. KartFx_MasterTick is the last function of the file and so the first one generated, and it starts with 15.0, 0.0, 500.0, -20.0; no function of the unit reads the eight in that order (2.0 is first read by the 13th function, 3.0 by the 23rd). Small aggregate initialisers are written when parsed and are not shared with literals, so they are not it either. What fits is one or more functions defined after KartFx_MasterTick that are not in the image (thread_tips "A pool constant no function order explains"); their bodies would be a guess |
-| sdata2_806D5978 | ItemClassTable | no code reads it: the class table's initialisers point at these constants, so own_pool has no literal to write |
 | sdata2_806D7380 | RivalRun | `*(const volatile float *)&0.0f` read (tried with `OWN_POOL_EXTEND=1`) |
 | sdata2_806D96D0 | KartMovement | `*(const volatile float *)&` read; half done, thread_tips "own_pool.py leftovers" |
 | sdata2_806D9E20 | clFlowGpPlease | literal order (255 before 640/480 in clFilterNode::Draw; thread_tips. Also tried 12-24: a function-local `static const float` 255 is weak, sits at the front and the literal is still pooled at the end. Later on 12-24, twenty forms of Draw: literals are numbered where instructions are selected, in evaluation order, so 255 first needs the product formed before the size is stored, and every such form schedules the code differently (alpha in a local ahead of the stores, a fill helper taking the colour, a setup helper as the object of SetColor, a derived control). Emitting clSpriteNode::Draw weak in this unit (inline destructor, as clFlowCard) gives exactly 255, 640, 480 with unchanged code, since that Draw multiplies by 255 and is generated just ahead, but it also emits the class name string, which this unit does not have. What is left: a function with a 255.0f that was generated ahead of clFilterNode::Draw and is not in the image (dead-stripped), which would be a guess) |
@@ -588,8 +587,17 @@ TextRenderer_DrawEntry, the first function, converts signed first, so the two
 conversion constants were made by a function ahead of it that is not in the
 image; integer zeros for the three LOD arguments change nothing),
 sdata2_806DBFE0 (BattleContinueScene + ContinueScene; ContinueScene's .data
-changes with literals), sdata2_806D5850 (ItemModelTables + the debug menu
-table).
+changes with literals. Looked at 12-24, fable thread: the six short strings
+at the head are read only by the tables in rodata_803EFEA0, ContinueScene
+reads 0x806DC00C..0x806DC038 and BattleContinueScene the last two words.
+`OWN_POOL_RUN=0x806DC00C tools/own_pool.py game/ContinueScene.cpp` compiles
+conversion constant, "", 60, 346, 454, 400, 450, 193, 244 where the target
+has 244, 450, 400, conversion constant, "", 60, 346, 454, 193: the back and
+front handle positions were numbered first and in the other order, and the
+unit's object pools more than the run, so the unit boundaries around
+ContinueSceneDraw/Tick come first), sdata2_806D5868 ("10:---", read by the debug menu table in
+data_8041C7E0; the three file names in front of it are ItemModelTables.c's
+string literals since 12-24).
 
 **.data/.rodata/.sdata objects**:
 - Remnants with no reader, kept for their bytes: data_803F776C,
@@ -716,8 +724,10 @@ is.
   C++ class defined later.
 - DrawEffect callbacks defined on their own views keep a
   (DrawEffectCallback) cast at DrawEffect_SpawnDirect: CharaPop12_SpawnAll
-  (void *), DebrisArray_Update, TripleBladeRing_Update, CelebPop17_Update
-  and DrawEffect_NoopUpdate (void).
+  (void *), TripleBladeRing_Update (the ring's tail from 0xD4 is not
+  DrawEffect's), CelebPop17_Update and DrawEffect_NoopUpdate (void).
+  Item_Tick_Magnet.c still declares TripleBladeRing_SetWorldYaw with
+  DrawEffect * for the same reason.
 
 ## Not remaining work
 

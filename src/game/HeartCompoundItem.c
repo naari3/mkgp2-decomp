@@ -67,8 +67,8 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
     switch (self->subStep) {
     case 0:
         self->velocity.y = 0.0f;
-        sub->u14.f = 0.0f;
-        sub->u18.f = 0.0f;
+        sub->u14.height = 0.0f;
+        sub->u18.angle = 0.0f;
         sub->timers[0] = 10;
         sub->timers[1] = 20;
         if (sub->fx != 0) {
@@ -118,8 +118,8 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
     if (sub->timers[0] == 0) {
         self->velocity.y += 0.08f;
     }
-    sub->u14.f += self->velocity.y;
-    sub->u18.f += 0.69813156f;
+    sub->u14.height += self->velocity.y;
+    sub->u18.angle += 0.69813156f;
     if (sub->timers[1] == 0) {
         self->sprite.alpha -= 0.1f;
         if (self->sprite.alpha < 0.0f) {
@@ -133,8 +133,8 @@ void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {
     if (sub->driver != 0) {
         Mtx_TransposeToMtx44(m, KartDriver_GetKartRootMtx(sub->driver));
         Mtx44_TransformVec3(&self->position, m, sub->anchor);
-        self->position.y += sub->u14.f;
-        self->rotation.y = BuildOrientationFromYaw(sub->u18.f + Mtx44_GetYawOfPosZ(m));
+        self->position.y += sub->u14.height;
+        self->rotation.y = BuildOrientationFromYaw(sub->u18.angle + Mtx44_GetYawOfPosZ(m));
     }
 }
 
@@ -149,15 +149,15 @@ void HeartCompoundItem_TickCarryPhase(ItemObject *self, ItemWorkCommon *sub) {
         SpriteSlot_SetMatrixSourceEnabled_WithReseed(&self->sprite, 1);
         self->sprite.animated = 1;
         self->sprite.alpha = 0.0f;
-        sub->u14.f = 0.0f;
+        sub->u14.angle = 0.0f;
         self->subStep++;
     case 1:
-        sub->u14.f = BuildOrientationFromYaw(sub->u14.f + g_heartCarryPhaseStep);
+        sub->u14.angle = BuildOrientationFromYaw(sub->u14.angle + g_heartCarryPhaseStep);
         rot.x = g_heartCarryRot.x;
         rot.y = g_heartCarryRot.y;
-        rot.z = g_heartCarryRollAmp * (float)sin(sub->u14.f) + g_heartCarryRot.z;
+        rot.z = g_heartCarryRollAmp * (float)sin(sub->u14.angle) + g_heartCarryRot.z;
         ofs.x = g_heartCarryOffset.x;
-        s = sin(2.0f * sub->u14.f);
+        s = sin(2.0f * sub->u14.angle);
         ofs.y = g_heartCarryOffset.y + (g_heartCarryBobAmp * (float)s + g_heartCarryBobAmp);
         ofs.z = g_heartCarryOffset.z;
         Item_RenderHandheldByCharacter(self, ofs, rot, 1, g_heartCarryScale);

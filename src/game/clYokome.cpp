@@ -34,7 +34,7 @@ extern "C" JobRunner g_jobRunnerStorage;
 
 #include "game/types/InputPlayer.h"
 
-extern "C" InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int index);
+#include "game/InputMgr.h"
 
 #include "game/types/clResultType00.h"
 

@@ -3,16 +3,7 @@
 
 void operator delete(void *) throw();
 
-/* Input player object: virtual button-state query at vtable +0x20. */
-struct InputObject {
-    virtual unsigned char vf08();
-    virtual unsigned char vf0c();
-    virtual unsigned char vf10();
-    virtual unsigned char vf14();
-    virtual unsigned char vf18();
-    virtual unsigned char vf1c();
-    virtual unsigned char checkButton(unsigned int mask); /* +0x20 */
-};
+#include "game/types/clInputInterface.h"
 
 extern "C" {
 
@@ -20,7 +11,7 @@ extern void DeadCounter_SetIfPositive(int);
 #include "game/Profiler.h"
 struct InputManager;
 extern struct InputManager *GetInputManager(void);
-extern InputObject *InputMgr_GetPlayer(struct InputManager *mgr, unsigned int playerIdx);
+#include "game/InputMgr.h"
 #include "game/ObjectBase.h"
 #include "game/MemoryManager_Alloc.h"
 
@@ -49,18 +40,18 @@ clMenu::~clMenu() {}
 int clMenu::Update() {
     int dir;
     unsigned char decide;
-    InputObject *p;
+    clInputInterface *p;
 
     dir = 0;
     decide = 0;
     this->blink = this->blink + 1;
     this->blink = this->blink & 0x1F;
     p = InputMgr_GetPlayer(GetInputManager(), 0);
-    if (p->checkButton(0x40) == 1) {
+    if (p->IsPressed(0x40) == 1) {
         dir = -1;
-    } else if (p->checkButton(0x80) == 1 || p->checkButton(0x800) == 1) {
+    } else if (p->IsPressed(0x80) == 1 || p->IsPressed(0x800) == 1) {
         dir = 1;
-    } else if (p->checkButton(0x401) == 1) {
+    } else if (p->IsPressed(0x401) == 1) {
         decide = 1;
     }
 

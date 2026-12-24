@@ -4347,7 +4347,7 @@ unsigned char g_roundItemChoices[3]; /* 806D1264 */
 int g_longRoundFlag; /* 806D1268 */
 int g_courseVariantIdx; /* 806D126C */
 int g_reverseRoundFlag; /* 806D1270 */
-void *g_courseScene3D; /* 806D1274 */
+struct clCamera *g_courseScene3D; /* 806D1274 */
 struct clCarObject *g_playerCarObj; /* 806D1278 */
 int g_timerModeEnabled; /* 806D127C */
 void *g_raceResultLatest; /* 806D1280 */
@@ -6105,7 +6105,7 @@ int clGame_data_8040E204[49][3] = {
 
 extern int g_timerModeEnabled;
 extern int g_gameMode;
-extern void *g_courseScene3D;
+extern struct clCamera *g_courseScene3D;
 extern struct clCarObject *g_playerCarObj;
 
 
@@ -6498,12 +6498,12 @@ void SetRaceStartFlag(unsigned char v)
     g_raceStarted = v;
 }
 
-void *GetCourseScene3D(void)
+struct clCamera *GetCourseScene3D(void)
 {
     return g_courseScene3D;
 }
 
-void SetCourseScene3D(void *p)
+void SetCourseScene3D(struct clCamera *p)
 {
     g_courseScene3D = p;
 }

@@ -211,7 +211,6 @@ extern unsigned char lbl_806D27DC[8];
 #include "game/TransitionEffect.h"
 extern void Camera_RotateByYaw(void *cam, float yaw);
 extern void CoinSystem_RemoveCoins(KartDriver *, int);
-extern float CollisionTest_CalcPenetration(void *checker, CollisionObject *a, CollisionObject *b);
 #include "game/Debug.h"
 extern void EffectSpeed_ApplySpeedScale(void *req, float a, float b);
 extern float EffectSpeed_TickAndGet(EffectSteering *obj);
@@ -234,7 +233,7 @@ extern struct InputManager *GetInputManager(void);
 extern void GetKartParamBlock();
 extern int GetKartStartSlot(int);
 #include "game/cmd.h"
-extern void InputMgr_GetPlayer(struct InputManager *, int);
+#include "game/InputMgr.h"
 extern void InterpolationStep(SpeedInitOwner *, float, float);
 extern unsigned char IsAudioMutedItem(void *soundCtrl, int channel);
 extern unsigned char IsRaceStarted(void);
@@ -333,6 +332,7 @@ extern unsigned long strlen(const char *);
 /* --- extern decls: sda21-referenced data --- */
 extern unsigned int g_gameMode;
 extern unsigned char g_lakituDropStarted;
+#include "game/clObjCollChecker.h"
 extern struct clObjCollChecker *g_objCollChecker;
 extern unsigned int g_ezTopUseMenuSystem;
 extern class clShadowManager *g_shadowAreaMgr;

@@ -9,6 +9,9 @@
 extern "C" {
 #endif
 
+struct clObjCollChecker;
+struct CollisionObject;
+float CollisionTest_CalcPenetration(struct clObjCollChecker *self, struct CollisionObject *a, struct CollisionObject *b);
 void CollisionMgr_Render(void *p);
 void CollisionMgr_Update(void *coll);
 

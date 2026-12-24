@@ -20,7 +20,8 @@ void HSD_StateInvalidate(int);
 
 extern "C" {
 struct InputManager;
-struct InputManager *GetInputManager(void); clInputInterface *InputMgr_GetPlayer(struct InputManager *, int);
+struct InputManager *GetInputManager(void);
+#include "game/InputMgr.h"
 clCamera *g_adjViewerScene;
 clNormal3D *g_adjViewerModel;
 float g_courseAdjFov;

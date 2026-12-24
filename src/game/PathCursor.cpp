@@ -253,7 +253,7 @@ int Waypoint_FindNearest(PathCursor *path, float *outDist, float x, float y, flo
 }
 
 struct clLineManager *g_courseData;
-extern int CourseData_ResolveByKey(struct clLineManager *courseData, struct Waypoint *points);
+#include "game/clLineManager.h"
 #include "game/MemoryManager_Alloc.h"
 } /* extern "C" */
 

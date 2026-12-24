@@ -91,17 +91,14 @@ extern const Vec3 g_suikaBallFenceEdges[4][2];
 #include "game/Debug.h"
 struct InputManager;
 extern struct InputManager *GetInputManager(void);
-extern InputPlayer *InputMgr_GetPlayer(struct InputManager *mgr, int index);
+#include "game/InputMgr.h"
 #include "game/RaceContext.h"
 extern float (*KartDriver_GetKartRootMtx(struct KartDriver *drv))[4];
 extern void KartMovement_ResetOnGoal(struct KartDriver *drv);
 extern void KartMovement_ResetOnTimeout(struct KartDriver *drv);
 extern void KartReaction_Rear(struct KartDriver *drv);
 #include "game/LUT_Trig.h"
-extern int NokoNokoChallenge_CalcResultText(void *self, int goal, int flag);
-extern unsigned char NokoNokoChallenge_HandleBrakeInput(void *self, unsigned char brake);
-extern void NokoNokoChallenge_SaveResult(void *self, int coins, unsigned char goal);
-extern int NokoNokoChallenge_TransitionToResult(void *self);
+#include "game/MiniGame.h"
 #include "game/CObjLineBuffer.h"
 #include "game/CoinMilage.h"
 extern void SuikaBallObj_UpdatePhysics(SuikaBallObj *ball, float (*mtx)[4], Vec3 *delta, float radius);
@@ -139,12 +136,11 @@ HSD_LObj *HSD_LObjLoadDesc(void *desc);
 #include "game/clItemBoxManager.h"
 int MiniGame_GetTimerValue(void);
 #include "game/PreloadEffectResources.h"
-float *MiniGame_GetCourseData(void);
 void HSD_JObjSetFlags(void *jobj, unsigned int flags);
 void Vec3_Normalize(Vec3 *src, Vec3 *dst);
 extern void *__vt__15clCGameCoinBase[];
 extern void *__vt__13clCGameMRCoin[];
-unsigned char Terrain_GetGroundHeightWithPenetration(Vec3 *pos, float *height, void *a, void *b, float r);
+#include "game/Terrain.h"
 extern float g_randTable64[];
 extern float g_randTable48[];
 
@@ -622,7 +618,7 @@ int clCGameMR::Update()
     if (g_raceEnded != 1 && self->state >= 0) {
         float accel;
         float brake;
-        unsigned char braking;
+        int braking;
         if (g_autoAccelerate == 0) {
             accel = pad->GetAccelerator();
         } else {

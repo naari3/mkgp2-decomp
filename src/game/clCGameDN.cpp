@@ -16,6 +16,7 @@
 #include "game/types/size_t.h"
 #include "game/types/Vec3.h"
 #include "game/types/XZ.h"
+#include "game/MiniGame.h"
 #include "game/types/Rect.h"
 #include "game/types/clInputInterface.h"
 #include "game/types/ResCtrl.h"
@@ -88,7 +89,6 @@ struct clCamera;
 void SetCourseScene3D(clCamera *scene);
 int MiniGame_GetTimerValue(void);
 #include "game/PreloadEffectResources.h"
-float *MiniGame_GetCourseData(void);
 }
 
 #include "game/types/KartDriver.h"
@@ -276,7 +276,7 @@ inline TimerDisplay::TimerDisplay(int input) {
 clCGameDN::clCGameDN() {
     Vec pos;
     float camA, camB;
-    float *course;
+    const float *course;
 
     car = 0;
     lakitu = 0;
@@ -636,7 +636,7 @@ struct RaceContextSlot *GetRaceContextPtr(void);
 
 void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);
 #include "game/LUT_Trig.h"
-unsigned char Terrain_RaycastWall(Vec3 *, Vec3 *, Vec3 *, Vec3 *);
+#include "game/Terrain.h"
 #include "game/LakituStart.h"
 #ifdef __MWERKS__
 void VfxSlotMgr_Update(Vec3, Vec3);
@@ -650,13 +650,10 @@ unsigned char IsRaceStarted();
 
 #include "game/CoinMilage.h"
 int MiniGame_GetTargetDistance();
-int NokoNokoChallenge_CalcResultText(void *, int, int);
 
 void KartMovement_ResetOnGoal(KartDriver *driver);
 void KartMovement_ResetOnTimeout(KartDriver *driver);
-void NokoNokoChallenge_SaveResult(void *, int, unsigned char);
 #include "game/CObjLineBuffer.h"
-int NokoNokoChallenge_TransitionToResult(void *);
 }
 
 static inline float JD_sqrtf(float x) {
@@ -941,18 +938,13 @@ extern unsigned char g_autoAccelerate;
 extern const XZ lbl_806DCF60, lbl_806DCF68;
 struct InputManager;
 struct InputManager *GetInputManager(void);
-clInputInterface *InputMgr_GetPlayer(struct InputManager *mgr, int idx);
-unsigned char NokoNokoChallenge_HandleBrakeInput(clCGameDN *self, int brake);
+#include "game/InputMgr.h"
 unsigned char Input_IsItemButtonPressed(int buttons);
 unsigned char RenderObj_UseItem(KartDriver *driver, int a, int b);
 float KartMovement_GetVelocityMagnitude(KartDriver *driver);
 float *KartMovement_GetVelocityPtr(KartDriver *driver);
 float Vec3_Dot(const void *a, const Vec3 *b);
 #include "game/ChallengeGoalCamera.h"
-unsigned char Terrain_GetGroundHeight(Vec3 *pos, float *height, int a, int b);
-struct CoinStep { int threshold; int coins; };
-struct CoinTable { CoinStep *steps; };
-CoinTable *NokoNokoChallenge_GetCoinDivisor(void);
 void KartMovement_PhysicsStep(KartMovement *km, float a, float b, float c, int flag);
 }
 
