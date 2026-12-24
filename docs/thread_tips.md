@@ -7046,6 +7046,13 @@ adjacent, is the home.
   with the header: GunyaGummi, PrincessBird, PumpShot, BikuriHako,
   Item.c, Teresa, PowItem. Not compiled yet (another local prototype
   clashes with the header): Kumo, TaruItem, ItemObject_Tick, Unibo.
+- How to tell without compiling: by-value temporaries take rising
+  addresses in call order (first call lowest, above nothing but the
+  outgoing area), declared locals take falling addresses in declaration
+  order. In EggItem and TaruItem the copies fall in call order
+  (`wallVec` 0x1C then `probePos` 0x10; `sound` 0x1C then 0x10), so they
+  were declared, whether the call goes through an inline helper or
+  straight to a by-value prototype (both give the same slots).
 - Item_WaraiBukuro.c (not landed): the unit compiles as C++ inside
   `extern "C"` after two type fixes (the `(void *)` cast on
   `DrawEffect_SpawnDirect`, and `Vec *` / `KartDriver *` in
