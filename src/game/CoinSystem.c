@@ -203,7 +203,7 @@ typedef float Mtx[3][4];
 
 #include "game/types/RoundResult.h"
 
-extern unsigned char g_coinChallengeBonusPending[8];
+unsigned char g_coinChallengeBonusPending[8];
 #include "game/clGame.h"
 int g_coinsCollectedBySlot[4];
 

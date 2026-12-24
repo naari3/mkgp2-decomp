@@ -67,7 +67,7 @@ void CardPrintJob_KickFontTransfer();
 unsigned char CardPrintJob_TickFontTransfer(void *);
 void ServiceLatchAux96_Set(int);
 void ServiceLatchAux97_Set(int);
-void ServiceValue_Set(int);
+#include "game/BootDispatcher.h"
 void VBlankValue_Set(int);
 void VBlankEnable_Set(int);
 void ServiceButtonExtra_Set(int);
@@ -87,7 +87,7 @@ void NamCam_End();
 int NamCam_GetImageHandle(void **, int);
 int NamCam_LoadImage(void *, void *, void *);
 int NamCam_TickShutdownCountdown();
-void *AllocArray(unsigned int);
+#include "game/MemoryManager_Alloc.h"
 int OSDisableInterrupts();
 void OSRestoreInterrupts(int);
 int vsprintf(char *, const char *, va_list);

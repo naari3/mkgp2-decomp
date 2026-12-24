@@ -238,7 +238,7 @@ extern float g_screenFadeY, g_flowHintAlpha;
 extern signed char g_flowHintVariant;
 extern signed char g_flowHintFade;
 extern Sprite *g_flowHintSpriteA, *g_flowHintSpriteB;
-void Frame_SetClearColor(int,int,int,int);
+#include "game/BootDispatcher.h"
 void PcbLink_Destroy(); void SpriteHandle_ResetAll(); void clRom_PurgeAll();
 void ProcessSystemTick(const char *msg); void PcbSlot_ResetScratchAreas(); void CommBroadcast_ClearTable(); void SyncSlot_Reset();
 unsigned char PreloadResource(int); int FlowTimer_Set(float);

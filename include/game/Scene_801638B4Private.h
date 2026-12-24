@@ -36,7 +36,7 @@ extern const char lbl_80369C94[], lbl_80369CCC[];
 extern struct clScreenEffect *g_screenEffect;
 extern DeleteObject162 *g_courseData[2];
 void DebugPrintf(const char *, ...);
-void MemoryManager_Free(void *);
+#include "game/MemoryManager_Alloc.h"
 void MemoryManager_TimedFree(void *);
 void SceneFlow_SetPlayDemoActive(unsigned char);
 #include "game/clGame.h"

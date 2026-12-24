@@ -7,7 +7,7 @@ namespace nsFlowGpPlease {
 class clItemInfoNode : public nsMenuUtil::clMenuNode {
 public:
     clItemInfoNode(int id, int x) : nsMenuUtil::clMenuNode(0, 20), holder(new KartInfoPanel(0)) {
-        holder->SetPos((float)x, lbl_806D9E40);
+        holder->SetPos((float)x, 370.0f);
         ItemInfoPanel_SetItem(holder.get(), id, 1);
     }
     virtual ~clItemInfoNode() {}

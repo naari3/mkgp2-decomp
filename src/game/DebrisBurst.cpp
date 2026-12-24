@@ -43,10 +43,9 @@ void Object_RenderJObjTree(struct clNormal3D *, int);
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
 void HSD_JObjSetMtxDirtySub(HSD_JObj *);
 void HSD_JObjSetFlags(HSD_JObj *, int);
-void MemoryManager_Free(void *);
+#include "game/MemoryManager_Alloc.h"
 void MemoryManager_TimedFree(void *);
 void Object_DtorWithGXSync(void *, int);
-void *AllocArray(int);
 int sprintf(char *, const char *, ...);
 HSD_JObj *ResolveJointByName(struct clNormal3D *, char *);
 void HSD_JObjSetFlagsAll(HSD_JObj *, int);

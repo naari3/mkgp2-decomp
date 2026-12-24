@@ -10,6 +10,7 @@
 #include "game/sprite/Sprite.h"
 #include "game/SpriteAnimParamBlock.h"
 #include "game/CSParts.h"
+#include "game/clGame.h"
 
 #define SPRITE_HANDLE_OUTLINE
 #include "game/SpriteAnimHandle_private.h"
@@ -18,7 +19,6 @@ extern "C" {
 unsigned char *PcbSyncTable_Ptr(void);
 int PcbSlot_GetSceneByIndex(int slot);
 
-int GetDisplayBufferIndex(void);
 }
 
 /* Value of sprite key 0x157A per icon state. */
@@ -55,7 +55,6 @@ struct TeamIcon {
 
 #include "game/types/clCSPartsContPlayerBT.h"
 #include "game/SpriteHandle.h"
-#include "game/clGame.h"
 
 int clCSPartsContPlayerBT::CountFlagged() {
     int n = 0;

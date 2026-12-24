@@ -10,7 +10,7 @@
 #include "game/types/clMnPedalTasks.h"
 
 extern "C" {
-extern int g_cardMenuStep;
+int g_cardMenuStep;
 void SetSyncTarget(int); void *TextRenderer_GetInstance();
 void clMnYesNoManager_Load(int); void clMnPopupManager_Load(int); unsigned char PreloadResource(int);
 void clMnPopupManager_Free(); void clMnYesNoManager_Free(); void CardName_ReleaseTexture();
@@ -50,7 +50,6 @@ void clMnTaskManager_Kill(void *,int);  int MsgPopup_GetCurrent();
 clMnSetting *clMnSetting_GetInstance(); int Sci2Card_GetUnpackStatusCode(); unsigned char Sci2Card_GetReceiptTestFlag();
 void MsgPopup_Open(int); void *clMnCardT01_Create(int); unsigned char ServiceValue_Get();
 void *clMnTimeSprTask_Create(int,int); void *clMnCardT00_Create(int);
-int ReleaseResource(int);
 }
 
 

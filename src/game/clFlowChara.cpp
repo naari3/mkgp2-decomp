@@ -194,7 +194,7 @@ void* TextRenderer_GetInstance(); void TextRenderer_Draw(void*,TextManager*,int)
 /* ------------------------------------------------------------------ */
 /* clFlowChara_Update (0x801C3D48) */
 extern "C" {
-void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 }
 #include "game/types/clFlowChara.h"
 #include "game/types/clNormal3D.h"

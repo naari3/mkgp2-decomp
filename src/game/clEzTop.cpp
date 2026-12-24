@@ -239,18 +239,13 @@ const char *kEzItemCategoryNames[12] = {"ERROR", "SWING", "USE", "EAT", "TAKE", 
 const char *kEzGameModeNames[4] = {"GRAND PRIX", "TIME ATTACK", kEzBattle, "INTRUSION"};
 extern const char *const kEzJumpTypeNames[3] = {"ACCEL And BRAKE", "ACCEL Add BRAKE", "DOUBLE ACCEL"};
 const char *kEzEnemyLevelNames[3] = {"LOW", "NORMAL", "HIGH"};
-/* Brake pedal travel that counts as a press on the debug menu.
- * fakematch (data order): Draw is generated first, so a plain 0.5f in Update
- * would follow Draw's ">>"; the target has 0.5 first. Defined after Update
- * (below), the object is not folded into a literal and keeps its slot.
- * natural: 0.5f written in Update. */
-extern const float kEzBrakeThreshold;
 
 }
 
 static inline void *CourseTable801F() {
     return CupRoundTable_GetInstance();
 }
+bool EzBrakePressed(InputPlayer *player);
 void clEzTopForText::Update() {
     clEzTopForText *self = this;
     InputPlayer *input = InputMgr_GetPlayer(GetInputManager(), 0);
@@ -343,7 +338,7 @@ void clEzTopForText::Update() {
         player = InputMgr_GetPlayer(GetInputManager(), 0);
         down = player->IsPressed(1);
         held = player->IsHeld(1);
-        backward = player->GetBrake() >= kEzBrakeThreshold;
+        backward = EzBrakePressed(player);
         if (down == 1) self->state2 = 0;
         if (held == 1) {
             if (self->state2 > 0) self->state2--;
@@ -370,7 +365,7 @@ void clEzTopForText::Update() {
         player = InputMgr_GetPlayer(GetInputManager(), 0);
         down = player->IsPressed(1);
         held = player->IsHeld(1);
-        backward = player->GetBrake() >= kEzBrakeThreshold;
+        backward = EzBrakePressed(player);
         if (down == 1) self->state2 = 0;
         if (held == 1) {
             if (self->state2 > 0) self->state2--;
@@ -397,7 +392,7 @@ void clEzTopForText::Update() {
         player = InputMgr_GetPlayer(GetInputManager(), 0);
         down = player->IsPressed(1);
         held = player->IsHeld(1);
-        backward = player->GetBrake() >= kEzBrakeThreshold;
+        backward = EzBrakePressed(player);
         if (down == 1) self->state2 = 0;
         if (held == 1) {
             if (self->state2 > 0) self->state2--;
@@ -438,8 +433,6 @@ void clEzTopForText::Update() {
     if (input->IsPressed(0x400) == 1) self->done = 1;
 }
 
-const float kEzBrakeThreshold = 0.5f;
-
 void clEzTopForText::Draw() {
     clEzTopForText *self = this;
     OverlayText(2, 0, self->state, ">>");
@@ -475,4 +468,12 @@ void clEzTopForText::Draw() {
         self->widgets[1]->Draw();
         self->widgets[2]->Draw();
     }
+}
+
+/* Brake pedal travel that counts as a press on the debug menu. An ordinary
+ * function defined last: -inline deferred generates it first, so its 0.5f is
+ * numbered ahead of Draw's ">>" as in the target; the three calls in Update
+ * are inlined and the linker drops this copy. ASSUMED name. */
+bool EzBrakePressed(InputPlayer *player) {
+    return player->GetBrake() >= 0.5f;
 }

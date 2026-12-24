@@ -31,7 +31,7 @@ extern const PopupAnim g_titlePopupAnims[];
 extern PopupInfo *g_popupInfoByLang[2];
 extern InputState *g_pInputState;
 extern BackupData g_backupData;
-extern int isJapanese(void);
+#include "game/BootDispatcher.h"
 extern void UiSE_Decide2(void);
 extern void UiSE_SelectChange(void);
 extern int Clamp_Int(int v, int lo, int hi);

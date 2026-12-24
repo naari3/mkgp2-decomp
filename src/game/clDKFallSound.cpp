@@ -6,8 +6,7 @@
 void operator delete(void *) throw();
 #include "game/types/clDKFallSound.h"
 extern "C" {
-void MemoryManager_Free(void *);
-void *AllocArray(unsigned long);
+#include "game/MemoryManager_Alloc.h"
 }
 
 extern "C" {

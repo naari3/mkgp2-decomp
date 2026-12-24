@@ -111,7 +111,7 @@ MapEffectFA::MapEffectFA() {
 
 extern "C" {
 void Object_DtorWithGXSync(void *p, int flag);
-void MemoryManager_TimedFree(void *p);
+#include "game/MemoryManager_Alloc.h"
 }
 
 static inline void Release(void) {

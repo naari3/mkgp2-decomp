@@ -92,7 +92,7 @@ extern PlayerData g_playerData;
 extern long g_characterId;
 extern unsigned char g_roundItemChoices[3];
 extern InputState *g_pInputState;
-extern clTimerDisp *g_flowCardFader;
+clTimerDisp *g_flowCardFader;
 #include "game/ItemTables.h"
 unsigned char ItemUnlock_Contains(int);
 int ItemUnlock_FindColumn(int);

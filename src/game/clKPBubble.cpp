@@ -10,7 +10,7 @@
 #include "game/types/clLavaSplash.h"
 extern "C" {
 void DebugPrintf(const char *, ...);
-void *AllocArray(int);
+#include "game/MemoryManager_Alloc.h"
 void Object_SetJObjScaleXYZ(struct clNormal3D *,float,float,float);
 HSD_JObj *Archive_GetRootJObj(struct clNormal3D *);
 void HSD_JObjSetFlags(HSD_JObj *,unsigned int);
@@ -29,7 +29,6 @@ void PSVECScale(Vec3f *, Vec3f *, float);
 void PSVECAdd(Vec3f *, Vec3f *, Vec3f *);
 double atan2(double, double);
 void Object_DtorWithGXSync(void *, int);
-void MemoryManager_Free(void *);
 void MemoryManager_TimedFree(void *);
 void DebugPrintf(const char *, ...);
 

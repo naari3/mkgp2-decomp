@@ -12,8 +12,7 @@ extern "C" {
 void Vec3_Normalize(const Vec3f *, Vec3f *);
 float Vec3_Dot(const Vec3f *, const Vec3f *);
 void Object_DtorWithGXSync(void *, int);
-void MemoryManager_Free(void *);
-void *AllocArray(unsigned long);
+#include "game/MemoryManager_Alloc.h"
 }
 static const ZoneSrc sSnowZones[2] = {
     {{{154.16258f, 0.0f, -3856.4094f}, {2851.6177f, 0.0f, -3856.4097f}, {2851.6174f, 0.0f, -2856.4097f}, {154.16261f, 0.0f, -2856.4094f}}, 0, 0.0f, 0.0f},

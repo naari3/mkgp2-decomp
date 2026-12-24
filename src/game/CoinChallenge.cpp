@@ -306,7 +306,7 @@ void SpriteHandle_DrawSingleLayer(int);
 void HSD_StateInvalidate(int);
 
 /* Update */
-struct RaceContextSlot *GetRaceContextPtr(void);
+#include "game/clGame.h"
 #include "game/RaceContext.h"
 struct InputManager;
 struct InputManager *GetInputManager(void);
@@ -332,7 +332,6 @@ void SpriteHandle_RecomputeCull(void *);
 
 /* destructor */
 #include "game/BootDispatcher.h"
-void SetPlayerCarObject(struct clCarObject *car);
 void SpriteHandle_Destroy(SpriteHandle *h);
 #include "game/CoinSystem.h"
 void VfxSlotMgr_Shutdown(void);
@@ -344,9 +343,8 @@ void SpriteHandle_ResetAll(void);
 /* constructor */
 void DMAChannelManager_Init();
 void SoundChannels_ClearAll(); void ItemObjectManager_Init();
-void CourseObjectManager_Init(); void SetReverseRoundFlag(unsigned char);
+void CourseObjectManager_Init(); void SetReverseRoundFlag(int on);
 void* GetCourseDataPtr(); HSD_LObj* HSD_LObjLoadDesc(void*);
-void ProcessSystemTick(const char *msg);
 int GetStartPosition(int,float*,float*,float*); float GetCourseStartYaw();
 int GetDisplayBufferIndex();
 struct CICar;

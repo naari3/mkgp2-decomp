@@ -1628,6 +1628,45 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## CardPrintFlow.cpp owns its float pool (12-24, fable thread)
+
+- lbl_806DBFA0..lbl_806DBFC0 are literals in src/game/CardPrintFlow.cpp
+  (the unit is built `-rostr`, "E%d" is its string);
+  src/game/autodata/sdata2_806DBFA0.c is gone.
+- New `void ShowFullSize(ResCtrl &, float, float)` in front of
+  clRsCardT1::DrawError (ASSUMED name); the linker drops its copy.
+
+## clFlowGpPlease.cpp owns its float pool (12-24, fable thread)
+
+- lbl_806D9E20..lbl_806D9E80 are literals in src/game/clFlowGpPlease.cpp,
+  include/game/FlowGpPleaseNodes.h and FlowGpPleaseItemInfo.h;
+  src/game/autodata/sdata2_806D9E20.c is gone (.sdata2
+  0x806D9E20..0x806D9E88 is the unit's).
+- New `unsigned char FilterAlpha(float)` at the end of
+  FlowGpPleaseNodes.h (ASSUMED name), called by clFilterNode::Draw.
+
+## clEzTop.cpp: kEzBrakeThreshold is a literal in EzBrakePressed (12-24, fable thread)
+
+- `kEzBrakeThreshold` (named const float, data order mark) is gone.
+- New `bool EzBrakePressed(InputPlayer *)` at the end of the file (ASSUMED
+  name); clEzTopForText::Update calls it three times. The linker drops the
+  out-of-line copy.
+
+## clFlowCourse.cpp without FlowCourse_DroppedRoutine (12-24, fable thread)
+
+- `FlowCourse_DroppedRoutine` (uncalled, marked) is gone.
+- `course_update::UpdateRemoteIcons` was `static inline` ahead of Update;
+  it is an ordinary function at the end of the file (forward declared).
+- New `TickDecision(clFlowCourse *)` behind Update holds Update's
+  `case -1` countdown. Both names ASSUMED; the linker drops both copies.
+
+## LavaSplash.cpp: clLavaFalls and clLavaLake (12-24, fable thread)
+
+- `clLavaSplash::UnusedResources` is gone (also from clLavaSplash.h).
+- New in the file: `struct clLavaFalls` and `struct clLavaLake`
+  (clMapEffectParts, one `clNormal3D *model`, constructor and destructor;
+  members ASSUMED, still marked). The linker drops all of it.
+
 ## clLineManager.cpp without PrintLines (12-24, fable thread)
 
 - `clLineManager::PrintLines` (uncalled, guessed body) is gone.
@@ -2526,3 +2565,9 @@ callers stay void *.
 2026-12-24 (lane 1): RaceScene_RenderPass, clCGameDN, clFlowChara, DemoKartScene.h, Scene_80163EF4Private.h, Scene_80164614Private.h and clCSPlayDemoDeleteView.h take clGame.h; IsTimerModeEnabled is int in RaceScene_RenderPass.
 2026-12-24 (lane 1): PreloadResource returns unsigned char and ReleaseResource int, as SpriteHandle.cpp defines them; SpriteHandle.h and every hand-written declaration (40 files) say so.
 2026-12-24 (lane 1): 18 files (clCSSceneAttract, clFlowClass, clTitleDisp2.h, clCrsDisp.h, anon_8021BC44Types.h, the clMnSystem headers and others) take SpriteHandle.cpp functions from SpriteHandle.h (owner_header.py use).
+2026-12-24 (lane 1): 44 files take functions from TextRenderer_Draw.h, PCBCheck.h, BootDispatcher.h and MemoryManager_Alloc.h instead of declaring them by hand (owner_header.py use).
+2026-12-24 (lane 1): AllocArray is (unsigned long) in every game declaration outside the card and item units (one of those changes code with it); eight more files take MemoryManager_Alloc.h.
+2026-12-24 (lane 1): CSPartsResultRank, clMnSystem.h and clCSSceneAttract take CourseTables.h, Backup.h and CoinSystem.h.
+2026-12-24 (lane 1): CoinChallenge and clFlowTitle take clGame.h (SetReverseRoundFlag(int), SetCardVolumeFlagByte(unsigned char) as defined; both callers pass 0).
+2026-12-24 (lane 1): clCSPartsContPlayerBT takes GetDisplayBufferIndex from clGame.h.
+2026-12-24 (lane 3): DListUtil.h also declares DList_CountVertices (returns int; was unsigned int in DListUtil.c, the callers' int), DList_GetIndices and DList_SetSequentialIndices (return unsigned char, the callers' view; the definitions compile the same) and DList_SetIndices; clRipple and clSea take them from it. FlowCardCheckPages_private.h, Scene_8016234CPrivate.h, clCSSceneCardBrowse and clFlowTaPlease take the Item_* names from ItemTables.h.

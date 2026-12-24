@@ -43,8 +43,7 @@ clSceneInterface *clEzNamCam2_Create(int chara, int arg);
 clSceneInterface *clCSSceneCardBrowse_Create(void);
 #include "game/SpriteHandle.h"
 void SpriteHandle_DrawOnce(ResCtrl *ctrl, int layer);
-unsigned char ServiceEnable_Get(void);
-unsigned char ServiceValue_Get(void);
+#include "game/BootDispatcher.h"
 unsigned char Sci2Card_IsCardInReader(void);
 int Sci2Card_GetUnpackStatusCode(void);
 }

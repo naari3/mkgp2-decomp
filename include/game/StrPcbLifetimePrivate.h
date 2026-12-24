@@ -9,8 +9,7 @@ extern "C" {
 unsigned int OSGetTick(void);
 void *memset(void *dst, int c, unsigned long n);
 int Clamp_Int(int value, int min, int max);
-void Frame_PostDrawOverlay(void);
-void Frame_UpdatePerFrameState(void);
+#include "game/BootDispatcher.h"
 void AmUart_Open0(u8 *tx, int txSize, u8 *rx, int rxSize, void *owner);
 void AmUart_Close0(void);
 int AmUart_GetRxCount(int chan, int *count);

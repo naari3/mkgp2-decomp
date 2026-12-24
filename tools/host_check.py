@@ -130,6 +130,8 @@ def main():
 
     pc = pc_checkout(args.pull)
     cc = load_census(pc)
+    if hasattr(cc, "configure_lang_cxx"):
+        cc.configure_lang_cxx()  # fill its cache first: filled from several threads, a .c unit built with -lang=c++ can be checked as C
     head = subprocess.run(["git", "-C", pc, "log", "-1", "--format=%h %cs"], capture_output=True, text=True).stdout.strip()
     print(f"host_check: mkgp2-pc at {pc} ({head or 'not a git checkout'}); an old checkout gives other results")
     units = all_units() if args.all else (args.units or changed_units())

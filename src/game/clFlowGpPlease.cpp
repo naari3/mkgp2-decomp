@@ -21,12 +21,6 @@ extern int g_cupId, g_roundIndex, g_characterId, g_itemChoiceMode;
 extern unsigned char g_roundItemChoices[3];
 extern unsigned char g_lakituStartAnimDone, g_autoAccelerate, g_rendererGateFlag;
 extern PlayerData g_playerData;
-extern const float lbl_806D9E20, lbl_806D9E24, lbl_806D9E28, lbl_806D9E2C;
-extern const float lbl_806D9E30, lbl_806D9E34, lbl_806D9E38, lbl_806D9E3C;
-extern const float lbl_806D9E40, lbl_806D9E44, lbl_806D9E48, lbl_806D9E4C;
-extern const float lbl_806D9E50, lbl_806D9E54, lbl_806D9E58, lbl_806D9E5C;
-extern const float lbl_806D9E60, lbl_806D9E64, lbl_806D9E68;
-extern const float lbl_806D9E78, lbl_806D9E7C, lbl_806D9E80;
 #include "game/clGame.h"
 int Course_GetPreviewAnimId(int, int, int);
 void Sprite_SetAnimParam(Sprite *, int, int);
@@ -40,9 +34,6 @@ void CardReward_RollRandomItem();
 void CardReward_Pick(int, int);
 
 void ItemInfoPanel_SetItem(struct KartInfoPanel *self, int item, unsigned char loadText);
-
-
-
 
 int GetDisplayBufferIndex();
 }
@@ -80,7 +71,7 @@ clFlowGpPlease::clFlowGpPlease() {
     InputState *input = SINGLETON_INSTANCE(g_pInputState);
     input->enabled = 1; input->held = 0; input->edge = 0;
     Sprite *sprite = new Sprite(0x14f, 0, 0);
-    sprite->x = lbl_806D9E30; sprite->y = lbl_806D9E34;
+    sprite->x = 320.0f; sprite->y = 240.0f;
     Sprite_SetAnimParam(sprite, 0xa9c, Course_GetPreviewAnimId(g_cupId, g_roundIndex, 0));
     Sprite_SetAnimParam(sprite, 0xa9d, Course_GetPreviewAnimId(g_cupId, g_roundIndex, 1));
     SpriteAnim_Preload(sprite);
@@ -88,7 +79,7 @@ clFlowGpPlease::clFlowGpPlease() {
     nsMenuUtil::clMenuNode *panel = new nsMenuUtil::clMenuNode(sprite, 0);
     list.push_back(panel);
     sprite = new Sprite(0x193, 1, 0);
-    sprite->x = lbl_806D9E30; sprite->y = lbl_806D9E38;
+    sprite->x = 320.0f; sprite->y = 384.0f;
     panel = new nsMenuUtil::clMenuNode(sprite, 10);
     FadeNodeIn(panel);
     list.push_back(panel);
@@ -100,30 +91,30 @@ clFlowGpPlease::clFlowGpPlease() {
         list.push_back(panel);
     }
     sprite = new Sprite(0x195, 1, 0);
-    sprite->x = lbl_806D9E30; sprite->y = lbl_806D9E44;
+    sprite->x = 320.0f; sprite->y = 150.0f;
     Sprite_SetAnimParam(sprite, 0x1732, Round_GetLabelAnimId(g_roundIndex));
     panel = new nsMenuUtil::clMenuNode(sprite, 20);
     list.push_back(panel);
     sprite = new Sprite(0x194, 1, 0);
-    sprite->x = lbl_806D9E30; sprite->y = lbl_806D9E48;
-    sprite->scaleX = lbl_806D9E4C; sprite->scaleY = lbl_806D9E24;
+    sprite->x = 320.0f; sprite->y = 280.0f;
+    sprite->scaleX = 1.05f; sprite->scaleY = 1.0f;
     panel = new nsMenuUtil::clMenuNode(sprite, 20);
     list.push_back(panel);
-    panel = new nsMenuUtil::clSpriteNode(lbl_806D9E30, lbl_806D9E50, 0x17ae, 7, 20);
-    panel->tracks[1].SetAll(lbl_806D9E20, lbl_806D9E4C, lbl_806D9E54, lbl_806D9E20, lbl_806D9E20);
+    panel = new nsMenuUtil::clSpriteNode(320.0f, 114.0f, 0x17ae, 7, 20);
+    panel->tracks[1].SetAll(0.0f, 1.05f, 0.05f, 0.0f, 0.0f);
     FadeNodeIn(panel);
     list.push_back(panel);
-    panel = new nsMenuUtil::clSpriteNode(lbl_806D9E30, lbl_806D9E58, Cup_GetPanelSpriteId(g_cupId), 7, 20);
+    panel = new nsMenuUtil::clSpriteNode(320.0f, 90.0f, Cup_GetPanelSpriteId(g_cupId), 7, 20);
     FadeNodeIn(panel);
     list.push_back(panel);
     if (g_roundIndex >= 4) {
-        panel->tracks[3].SetAll(lbl_806D9E5C, lbl_806D9E5C, lbl_806D9E60, lbl_806D9E20, lbl_806D9E5C);
-        panel = new nsMenuUtil::clSpriteNode(lbl_806D9E64, lbl_806D9E58, 0x15f4, 7, 20);
+        panel->tracks[3].SetAll(350.0f, 350.0f, 1.0e39f, 0.0f, 350.0f);
+        panel = new nsMenuUtil::clSpriteNode(220.0f, 90.0f, 0x15f4, 7, 20);
         FadeNodeIn(panel);
         list.push_back(panel);
     }
     panel = new nsMenuUtil::clFilterNode(15, 60, 40, 10, 1);
-    panel->tracks[0].SetAll(lbl_806D9E20, lbl_806D9E68, lbl_806D9E3C, lbl_806D9E20, lbl_806D9E20);
+    panel->tracks[0].SetAll(0.0f, 0.3f, 0.1f, 0.0f, 0.0f);
     list.push_back(panel);
     CardReward_RollRandomItem();
     CardReward_Pick(g_cupId, g_roundIndex);
@@ -147,9 +138,9 @@ static inline void TickNodes(GpNodeList::iterator it, GpNodeList::iterator end) 
             if (entry->delay <= 0) entry->active = 1;
             for (int i = 0; i < 5; ++i) {
                 if (entry->tracks[i].active == 1) {
-                    entry->tracks[i].value = entry->tracks[i].from * (lbl_806D9E24 - entry->tracks[i].t) + entry->tracks[i].to * entry->tracks[i].t;
+                    entry->tracks[i].value = entry->tracks[i].from * (1.0f - entry->tracks[i].t) + entry->tracks[i].to * entry->tracks[i].t;
                     entry->tracks[i].t += entry->tracks[i].speed;
-                    if (entry->tracks[i].t > lbl_806D9E24) entry->tracks[i].t = lbl_806D9E24;
+                    if (entry->tracks[i].t > 1.0f) entry->tracks[i].t = 1.0f;
                 }
             }
             entry->Update();
@@ -159,7 +150,7 @@ static inline void TickNodes(GpNodeList::iterator it, GpNodeList::iterator end) 
                 if (entry->tracks[2].active == 1) entry->sprite->scaleY = entry->tracks[2].value;
                 if (entry->tracks[3].active == 1) entry->sprite->x = entry->tracks[3].value;
                 if (entry->tracks[4].active == 1) entry->sprite->y = entry->tracks[4].value;
-                Sprite_AdvanceAnim(entry->sprite, lbl_806D9E2C);
+                Sprite_AdvanceAnim(entry->sprite, 0.0165f);
             }
         }
     }
@@ -198,7 +189,7 @@ int clFlowGpPlease::Poll() {
     if ((timer >= 300 || (pressed == 1 && timer >= 180)) && active == 0) {
         active = 1; timer = 0;
         nsMenuUtil::clMenuNode *p = new nsMenuUtil::clFilterNode(0, 0, 0, 0, 7);
-        p->tracks[0].SetAll(lbl_806D9E20, lbl_806D9E24, lbl_806D9E28, lbl_806D9E20, lbl_806D9E20);
+        p->tracks[0].SetAll(0.0f, 1.0f, 0.033333335f, 0.0f, 0.0f);
         list.push_back(p);
     }
     if (active == 1 && timer > 31) {

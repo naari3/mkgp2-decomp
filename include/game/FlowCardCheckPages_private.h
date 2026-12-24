@@ -48,7 +48,7 @@ void UiSE_Decide2(void);
 void UiSE_CursorMove(void);
 void SpritePairOwner_Tick(SpritePairOwner *ind);
 int PlayerData_ResolveUnlockedIdByIndex(PlayerData *pd, int idx);
-int Item_GetIconSprite(int item, int a);
+#include "game/ItemTables.h"
 int Item_GetOverlayIcon(int item);
 int ReleaseResource(int id);
 unsigned char PreloadResource(int id);
