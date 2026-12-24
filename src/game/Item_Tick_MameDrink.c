@@ -10,8 +10,7 @@
 #include "game/DrawEffectSpawn.h"
 #include "game/Mtx_TransposeToMtx44.h"
 extern void Effect_BindRes25_Init(struct DrawEffect *);
-static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec *)out, m, &v); }
-#define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
+#include "game/byvalue/Mtx44_TransformVec3.h"
 #ifdef __MWERKS__
 extern void Effect_BuildYawPitchScaleMtx_48(DrawEffect *e, Vec pos, float scale, float yaw);
 #else

@@ -26,9 +26,7 @@
 /* --- extern decls: callees referenced from C bodies --- */
 extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
 #include "game/KartItem.h"
-extern void Vec3_AddNormalizedXZ(void *self, float *a, float *b);
-static inline void Vec3_AddNormalizedXZ_ByValue(ItemObject *self, void *a, Vec b) { Vec3_AddNormalizedXZ(self, a, (float *)&b); }
-#define Vec3_AddNormalizedXZ Vec3_AddNormalizedXZ_ByValue
+#include "game/byvalue/Vec3_AddNormalizedXZ.h"
 static inline void GetSpawnPosition_Reordered(float x, float y, float z, float *out) { GetSpawnPosition((Vec *)out, x, y, z); }
 #define GetSpawnPosition GetSpawnPosition_Reordered
 extern void Item_DecayVelocityScalar(ItemObject *item, float scalar);
@@ -49,9 +47,7 @@ extern void Item_AccelClampVelocity(ItemObject *self, float accel, float maxv);
 extern void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
 extern void Item_ComputeYawRelativeApproach(float *vel, struct KartDriver *target, float *pos, float *outVel);
 extern int Item_CheckWallCollision(ItemObject *self, float *out, int flag);
-extern void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect);
-static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
-#define Item_BounceOffWall Item_BounceOffWall_ByValue
+#include "game/byvalue/Item_BounceOffWall.h"
 extern int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *item, float *height);
 extern int Item_AdvanceTetherToJoint13(float anchor, float k2, float k3, struct ItemObject *self, float *state);
 #ifdef __MWERKS__

@@ -27,8 +27,8 @@ void HSD_JObjSetFlags(HSD_JObj *jobj, unsigned int flags);
 void HSD_JObjSetFlagsAll(HSD_JObj *jobj, unsigned int flags);
 #include "game/OrthoCam.h"
 #include "game/PreviewLight.h"
-void Object_RenderJObjTree(clNormal3D *n, int mask);
-void Object_SetColorAlphaOnly(clNormal3D *obj, float a, int mode);
+int Object_RenderJObjTree(struct clNormal3D *self, int mode);
+void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
 void Object_SetColorRGBA(clNormal3D *obj, int mode, float r, float g, float b, float a);
 void Object_SetJObjRotationX(clNormal3D *obj, float v);
 void Object_SetJObjRotationY(clNormal3D *obj, float v);
@@ -36,7 +36,7 @@ void Object_SetJObjRotationZ(clNormal3D *obj, float v);
 void Object_SetJObjScaleXYZ(clNormal3D *obj, float x, float y, float z);
 void Object_SetJObjPositionXYZ(clNormal3D *obj, float x, float y, float z);
 void Object_DriveAnimMatrix(clNormal3D *n);
-void clNormal3D_Exec(clNormal3D *n);
+int clNormal3D_Exec(struct clNormal3D *self);
 int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 HSD_JObj *Archive_GetRootJObj(clNormal3D *n);
 void ObjectTree_BlendOrCopy_Timed(clNormal3D *n, HSD_JObj *src, HSD_JObj *dst, float t, int a);

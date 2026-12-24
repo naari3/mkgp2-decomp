@@ -18,8 +18,7 @@ extern void VfxLaughInner_Tick(struct DrawEffect *);
 struct SpriteSlot;
 extern void SpriteSlot_SetAnimFrameAndApplyScale(struct SpriteSlot *slot, int frame, float scale);
 extern void SpriteSlot_SetScale(struct SpriteSlot *slot, float scale);
-static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec *)out, m, &v); }
-#define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
+#include "game/byvalue/Mtx44_TransformVec3.h"
 #include "game/SoundMgr_SE.h"
 extern double sin(double);
 extern double cos(double);
@@ -309,8 +308,7 @@ void Item_WaraiBukuro_ClingToKart(ItemObject *self, StickyItemWork *w)
  * ground. It fades out after 10 frames (immediately for kind 5) and spins
  * by kind. */
 
-static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
-#define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
+#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 
 void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
 {
@@ -382,10 +380,8 @@ void Item_WaraiBukuro_SettleOnGround(ItemObject *self, StickyItemWork *w)
 
 extern void SpriteSlot_SetMatrixSourceEnabled_WithReseed(struct SpriteSlot *slot, int enabled);
 #include "game/ItemAlias.h"
-static inline void Item_ComputeYawRelativeApproach_ByValue(void *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
-#define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
-static inline void Item_BounceOffWall_ByValue(float k1, float k2, ItemObject *self, Vec n, int se, int flag) { Item_BounceOffWall(k1, k2, self, &n, se, flag); }
-#define Item_BounceOffWall Item_BounceOffWall_ByValue
+#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
+#include "game/byvalue/Item_BounceOffWall.h"
 
 
 void Item_WaraiBukuro_HeldThrown(ItemObject *self, StickyItemWork *w)

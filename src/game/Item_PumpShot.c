@@ -338,10 +338,8 @@ extern void KartBurstShard_SpawnSet(struct DrawEffect *);
 extern int KartCharacterParam_GetIdentityIndex(struct KartDriver *kart);
 #include "game/KartItem.h"
 extern void Mtx44_Lerp(float dst[4][4], float a[4][4], float b[4][4], float t);
-static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec *)out, m, &v); }
-#define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
-static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
-#define Mtx44_Translate Mtx44_Translate_ByValue
+#include "game/byvalue/Mtx44_TransformVec3.h"
+#include "game/byvalue/Mtx44_Translate.h"
 extern void Mtx_TransposeToMtx44(void *, void *src);
 
 /* The unit's initialised small data (.sdata 0x806CF400..0x806CF428). */

@@ -19,8 +19,7 @@
 struct GabyouReturnMatrix { float m[4][4]; };
 struct GabyouReturnTable { float value[11]; };
 extern "C" {
-static inline void Mtx44_TransformVec3_ByValue(Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3(out, m, &v); }
-#define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
+#include "game/byvalue/Mtx44_TransformVec3.h"
 struct KartDriver;
 int KartCharacterParam_GetIdentityIndex(struct KartDriver *);
 float KartFxParam_GetConst1p5(void *);
@@ -55,8 +54,7 @@ ItemObject *ItemObject_AllocGabyou();
 void Item_RenderFlyingFromKart(ItemObject *item, void *attachment, int mode, float height, float yaw, float scale);
 unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
 void Item_InitLaunchFromKart(float distance, float bend, ItemObject *self, const Vec *origin);
-static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec position, float *height, int hit) { return ItemObject_GetGroundTypeAt(&position, height, hit); }
-#define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
+#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 void Item_AccelClampVelocity(ItemObject *,float,float);
 void Item_HomingScanAndSteer(ItemObject *item, float *yaw, int scanEnabled);
 void Item_DecayVelocityScalar(struct ItemObject *, float);
@@ -66,18 +64,14 @@ void ItemHit_Dispatch(struct ItemObject *self, signed char kind, Vec *pos, struc
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectSpawn.h"
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_ComputeYawRelativeApproach(Vec *, struct KartDriver *, Vec *, Vec *);
-static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *out, struct KartDriver *kart, Vec position, Vec direction) { Item_ComputeYawRelativeApproach(out, kart, &position, &direction); }
-#define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
+#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 struct Vec;
 int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *item, float *height);
 double sin(double);
 int Item_AdvanceFallingDrop(ItemObject *item, float clearance, int *landed, float *outGroundY);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void DrawEffect_ItemHitOriented_Spawn(Vec *, Vec *, int);
-static inline void DrawEffect_ItemHitOriented_Spawn_ByValue(Vec pos, Vec vel, int kind) { DrawEffect_ItemHitOriented_Spawn(&pos, &vel, kind); }
-#define DrawEffect_ItemHitOriented_Spawn DrawEffect_ItemHitOriented_Spawn_ByValue
+#include "game/byvalue/DrawEffect_ItemHitOriented_Spawn.h"
 #ifdef __MWERKS__
 float Item_ProbeForwardGroundPitch(Vec,float,float,float);
 #else

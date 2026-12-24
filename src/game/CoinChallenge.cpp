@@ -685,7 +685,7 @@ void clCGameYI::Draw() {
             scene->Render();
         }
         hud->DrawMasked(g_hudPartMask16);
-        ((HudManager *)hud)->DrawAll();
+        hud->DrawAll();
         TransitionEffect_RenderPass(PresentOrNull(g_screenEffect), 1);
         HSD_StateInvalidate(0x7f);
     }

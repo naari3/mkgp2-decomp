@@ -16,7 +16,7 @@ extern void HSD_DObjClearFlags(void *, unsigned int);
 extern void HSD_DObjSetFlags(void *, unsigned int);
 extern void Object_SetJObjPositionXYZ(struct clNormal3D *, float, float, float);
 extern void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);
-extern void Object_RenderJObjTree(struct clNormal3D *, int);
+extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 
 /* Draw: draws the rain overlay at its place and size, one pass per drop
  * layer with only that layer shown. There is one layer (dobjs[1]), so both

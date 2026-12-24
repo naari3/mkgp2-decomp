@@ -183,9 +183,7 @@ void GabyouItem_OnHitFlush_2Eto31(ItemObject *item, ItemWorkCommon *context)
  * Native text is 816 bytes; automatic extab/extabindex are exact. */
 extern "C" {
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern signed char ItemObject_GetGroundTypeAt(Vec *, float *, int);
-static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec position, float *height, int hit) { return ItemObject_GetGroundTypeAt(&position, height, hit); }
-#define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
+#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 #include "game/KartItem.h"
 
 static inline void InitializeImpactScale(ItemObject *item, ItemWorkCommon *context, float scale)
@@ -272,8 +270,7 @@ signed char ItemObject_GetGroundTypeAt(Vec, float *, int);
 #else
 #endif
 int ItemAlias_HitRemapLookup(int srcId);
-static inline void Item_ComputeYawRelativeApproach_ByValue(Vec *out, KartDriver *kart, Vec position, Vec direction) { Item_ComputeYawRelativeApproach(out, kart, &position, &direction); }
-#define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
+#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 struct DrawEffect;
 void Effect_TwoChild_Res8F_Update(struct DrawEffect *);
 void ItemObject_TargetFirstHomingMatch(ItemObject *, KartDriver *);

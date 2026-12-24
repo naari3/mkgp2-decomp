@@ -16,7 +16,6 @@ struct KartDriver;
 #include "game/KartItem.h"
 extern void Mtx44_GetTranslation_RowMajor(Vec *, void *);
 extern void GetSpawnPosition(Vec *, float, float, float);
-extern void *KartDriver_GetJointByIdx(void *, int);
 extern int KartCharacterParam_GetIdentityIndex(struct KartDriver *);
 #ifdef __MWERKS__
 extern void Vec3_Lerp(Vec *, Vec, Vec, float);
@@ -42,9 +41,7 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
 extern int Item_AdvanceProjectileSimple(float targetHeight, float heightStep, ItemObject *item, float *height);
 extern int Item_OrbitAnchorKart(ItemObject *self, Vec *off, unsigned int keep, float dYaw, float dPitch);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern char ItemObject_GetGroundTypeAt(Vec *, float *, void *);
-static inline char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *height, void *normal) { return ItemObject_GetGroundTypeAt(&pos, height, normal); }
-#define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
+#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 
 /* Phases 5, 6 and the fade of phases 1, 4 and 7 are static functions that
  * Item_Tick_MameBlock expands. Their stand-alone copies come first in the
@@ -253,12 +250,9 @@ extern void * FindNearestDriverWithinConeAndRadius(Vec *, void *, int, float, fl
 static inline void * FindNearestDriverWithinConeAndRadius_ByValue(Vec a0, void *a1, int a2, float a3, float a4, float a5) { return FindNearestDriverWithinConeAndRadius(&a0, a1, a2, a3, a4, a5); }
 #define FindNearestDriverWithinConeAndRadius FindNearestDriverWithinConeAndRadius_ByValue
 #endif
-extern void ItemTracker_ReleaseLock(ItemObject *);
 extern int Item_CheckWallCollision(ItemObject *item, Vec *outNormal, Vec *outHitPosition);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Item_BounceOffWall(float horizontalScale, float verticalVelocity, ItemObject *item, const Vec *normal, unsigned int sound, signed char effect);
-static inline void Item_BounceOffWall_ByValue(float a4, float a5, ItemObject *a0, Vec a1, int a2, int a3) { Item_BounceOffWall(a4, a5, a0, &a1, a2, a3); }
-#define Item_BounceOffWall Item_BounceOffWall_ByValue
+#include "game/byvalue/Item_BounceOffWall.h"
 
 void Item_MameBlock_Seek(ItemObject *self, ItemWorkCommon *state) {
     Vec wall;

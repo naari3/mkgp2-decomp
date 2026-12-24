@@ -456,9 +456,7 @@ extern void Matrix4_PreMultiplyRotX(float angle, float dst[4][4], float src[4][4
 
 extern void Matrix4_PreMultiplyRotZ(float angle, float dst[4][4], float src[4][4]);
 
-#ifdef __MWERKS__
-extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec v);
-#endif
+#include "game/byvalue/Mtx44_Translate.h"
 
 static inline int BurnCharacter(KartDriver *kart) {
     int c;
@@ -483,13 +481,6 @@ extern float Mtx44_GetYawOfPosZ(float m[4][4]);
 
 extern void Matrix4_Copy(float dst[4][4], float src[4][4]);
 
-#ifdef __MWERKS__
-#else
-/* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec *);
-static inline void Mtx44_Translate_ByValue(float dst[4][4], float src[4][4], Vec v) { Mtx44_Translate(dst, src, &v); }
-#define Mtx44_Translate Mtx44_Translate_ByValue
-#endif
 
 /* ---- KartFx_BoostExhaustRayTick (0x800BD1BC): boost exhaust ray ---- */
 
@@ -510,8 +501,7 @@ static inline void Vec3_Lerp_ByValue(Vec *a0, Vec a1, Vec a2, float a3) { Vec3_L
 #define Vec3_Lerp Vec3_Lerp_ByValue
 #endif
 
-static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec a0, float *a1, int a2) { return ItemObject_GetGroundTypeAt(&a0, a1, a2); }
-#define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
+#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 
 #ifdef __MWERKS__
 extern float Item_ProbeForwardGroundPitch(Vec, float, float, float);
@@ -602,10 +592,6 @@ static inline int VfxSlot_GetDoneFlag(DrawEffect *self)
 
 
 
-#ifdef __MWERKS__
-extern void Mtx44_Translate(float dst[4][4], float src[4][4], Vec t);
-#else
-#endif
 
 
 /* A two-row window: the value row is five floats after the key row. */

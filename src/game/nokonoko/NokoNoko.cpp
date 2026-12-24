@@ -125,14 +125,14 @@ inline void NokoNoko::TurnBack() {
 
 extern struct clNormal3D *g_nokonokoModels[];
 #include "game/Cull_SphereInFrustum.h"
-extern void clNormal3D_Exec(struct clNormal3D *obj);
+extern int clNormal3D_Exec(struct clNormal3D *self);
 struct HSD_JObj;
 extern struct HSD_JObj *Archive_GetRootJObj(struct clNormal3D *obj);
 extern void ObjectTree_BlendOrCopy_Timed(struct clNormal3D *obj, struct HSD_JObj *src, struct HSD_JObj *dst, float t, struct HSD_JObj *base);
-extern void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, int idx);
+extern void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
 extern void Object_SetJObjPositionVec(struct clNormal3D *obj, Vec *pos);
 extern void Object_SetJObjRotationY(struct clNormal3D *obj, float v);
-extern void Object_RenderJObjTree(struct clNormal3D *obj, int flags);
+extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 
 /* ASSUMED: one NokoNoko is drawn by a static function that NokoNoko_Render
  * expands; its stand-alone copy is generated first and dropped by the

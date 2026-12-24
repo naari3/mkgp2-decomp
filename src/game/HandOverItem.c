@@ -14,9 +14,7 @@ extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *ka
 extern void Mtx44_GetTranslation_ColMajor(Vec *out, float m[4][4]);
 extern void Mtx44_Inverse_GaussJordan(float dst[4][4], float src[4][4]);
 /* The definition takes these structs by address; see docs/notes/port_abi.md. */
-extern void Mtx44_TransformVec3(struct Vec *, float m[4][4], Vec *);
-static inline void Mtx44_TransformVec3_ByValue(struct Vec *out, float m[4][4], Vec v) { Mtx44_TransformVec3(out, m, &v); }
-#define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
+#include "game/byvalue/Mtx44_TransformVec3.h"
 extern float Mtx44_GetYawOfPosZ(float m[4][4]);
 #ifdef __MWERKS__
 extern void *FindNearestDriverWithinConeAndRadius(Vec pos, void *kart, int flag, float yaw, float cone, float radius);

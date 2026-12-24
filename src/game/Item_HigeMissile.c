@@ -20,8 +20,7 @@
 #include "game/DrawEffectHitFx.h"
 #include "game/DrawEffectItemFx.h"
 #include "game/SoundMgr_SE.h"
-static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
-#define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
+#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 
 
 static void Item_Explode(ItemObject *self, ItemWorkCommon *sub)

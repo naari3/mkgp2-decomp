@@ -18,13 +18,13 @@
 /* Declarations both parts use, in the one form that fits both. */
 extern "C" {
 #include "game/OrthoCam.h"
-extern void Object_RenderJObjTree(struct clNormal3D *obj, int flags);
+extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 extern void Object_SetColorRGBA(struct clNormal3D *obj, int, float r, float g, float b, float a);
 extern void Object_SetJObjRotationX(struct clNormal3D *obj, float r);
 extern void Object_SetJObjRotationY(struct clNormal3D *obj, float r);
 extern void Object_SetJObjScaleXYZ(struct clNormal3D *obj, float x, float y, float z);
 #include "game/PreviewLight.h"
-extern int clNormal3D_Exec(struct clNormal3D *obj);
+extern int clNormal3D_Exec(struct clNormal3D *self);
 extern int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 }
 
@@ -329,7 +329,7 @@ extern void HSD_LObjDeleteCurrentAll(int);
 extern void HSD_LObjAddCurrent(void *rt);
 extern void HSD_LObjRemoveAll(void *rt);
 extern void *HSD_LObjLoadDesc(void *desc);
-extern void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, int);
+extern void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
 extern void __assert(char *file, int line, char *expr);
 extern void HSD_JObjSetupMatrixSub(HSD_JObj *jobj);
 extern void Object_DriveAnimMatrix(struct clNormal3D *obj);

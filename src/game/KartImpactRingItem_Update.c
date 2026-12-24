@@ -10,8 +10,7 @@
 #include "game/ItemObjectManager.h"
 
 extern void DrawEffect_Cb_KartVfx4B_StubInit(struct DrawEffect *);
-static inline void Mtx44_TransformVec3_ByValue(Vec *out, void *m, Vec v) { Mtx44_TransformVec3(out, (float (*)[4])m, &v); }
-#define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
+#include "game/byvalue/Mtx44_TransformVec3.h"
 extern void DrawEffect_KartImpactRing_SpawnFromVfx(DrawEffect *e, float m[3][4]);
 
 void KartImpactRingItem_Update(ItemObject *self)

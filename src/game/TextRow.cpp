@@ -14,15 +14,15 @@
 
 /* FlowScene.h declares these on TextManager; same object. */
 static inline void SetText(TextManager *t, const char *s) {
-    ((TextManager *)t)->SetTexture(s);
+    t->SetTexture(s);
 }
 
 static inline void SetPos(TextManager *t, float x, float y) {
-    ((TextManager *)t)->SetPos(x, y);
+    t->SetPos(x, y);
 }
 
 static inline void SetAlign(TextManager *t, int mode) {
-    ((TextManager *)t)->SetAlign(mode);
+    t->SetAlign(mode);
 }
 
 static inline unsigned int PackColor(int r, int g, int b, int a) {

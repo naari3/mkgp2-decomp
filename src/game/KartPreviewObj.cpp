@@ -13,7 +13,7 @@ extern "C" {
 
 
 extern void __assert(const char *file, int line, const char *expr);
-extern void Object_RenderJObjTree(struct clNormal3D *obj, int mask);
+extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 extern void Object_DriveAnimMatrix(struct clNormal3D *obj);
 
 #include "game/JObjInline.h"
@@ -57,7 +57,7 @@ void JObj_Show(struct clNormal3D *obj, struct HSD_JObj *part, int flag);
 void ObjectTree_BlendOrCopy_Timed(struct clNormal3D *obj, struct HSD_JObj *a, struct HSD_JObj *b, float t, struct HSD_JObj *c);
 void Object_StartAnim(struct clNormal3D *obj, float a, float b, float c);
 float Vec3_Magnitude(float *v);
-void clNormal3D_Exec(struct clNormal3D *obj);
+int clNormal3D_Exec(struct clNormal3D *self);
 extern float g_kartSteerStep;
 }
 

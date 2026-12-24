@@ -65,12 +65,12 @@ extern void __assert(const char *file, int line, const char *expr);
 #include "sysdolphin/baselib/jobj.h"
 extern HSD_JObj *ResolveJointByName(struct clNormal3D *model, const char *name);
 extern HSD_JObj *Archive_GetRootJObj(struct clNormal3D *model);
-extern void Object_RenderJObjTree(struct clNormal3D *model, int mask);
+extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 extern void Object_DtorWithGXSync(void *model, int flag);
 extern void Object_SetJObjScaleXYZ(struct clNormal3D *model, float x, float y, float z);
 extern void Object_SetJObjPositionVec(struct clNormal3D *model, Vec3 *pos);
 extern void JObj_SetRotationQuat(struct clNormal3D *model, float x, float y, float z);
-extern void clNormal3D_Exec(struct clNormal3D *model);
+extern int clNormal3D_Exec(struct clNormal3D *self);
 extern int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
 extern float Sinf_LUT_Wrap(float deg);
 extern int sprintf(char *buf, const char *fmt, ...);

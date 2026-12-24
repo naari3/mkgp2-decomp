@@ -183,8 +183,7 @@ void StarItem_BoundToVictimTick(ItemObject *, ItemWorkCommon *);
 #include "game/types/KartDriver.h"
 #include "game/ItemEffectBusPrivate.h"
 #include "game/clGame.h"
-static inline void Item_ComputeYawRelativeApproach_ByValue(struct Vec *vel, void *target, Vec pos, Vec v) { Item_ComputeYawRelativeApproach(vel, target, &pos, &v); }
-#define Item_ComputeYawRelativeApproach Item_ComputeYawRelativeApproach_ByValue
+#include "game/byvalue/Item_ComputeYawRelativeApproach.h"
 
 void StarItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
 {
@@ -310,7 +309,6 @@ void StarItem_BoundToVictimTick(ItemObject *item, ItemWorkCommon *work)
 /* --- extern decls: branch callees (bl/b targets) --- */
 /* Open prototype (`extern void Foo();`) accepts any call signature; */
 /* refine if the real prototype matters for header consumers. */
-extern signed char ItemObject_GetGroundTypeAt(Vec *position, float *height, int hit);
 
 /* --- extern decls: sda21-referenced data --- */
 

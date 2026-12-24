@@ -239,7 +239,6 @@ extern void VfxSlot_SetRotationXYZ(struct VfxSlot *slot, float x, float y, float
 #include "game/DbgScene_CopyMatrix3x4Transpose.h"
 extern unsigned char FinalLapCoinJump_CheckActiveForObject_p28(void *driver);
 #include "game/KartItem.h"
-extern void *KartDriver_GetJointByIdx(void *driver, int idx);
 static inline void DrawEffect_TickTimer(unsigned int *t)
 {
 if (*t != 0) {
@@ -1602,7 +1601,6 @@ struct clNormal3D;
 struct TireFX;
 struct SpriteSlot;
 #include "game/SpriteSlot.h"
-extern void JointByName_GetMatrix4x4Transposed(float dst[4][4], struct SpriteSlot *slot, const char *name);
 static inline float Gabyou_HandHeight(KartDriver *kart)
 {
 switch ((unsigned int)kart->chara) {
@@ -1991,7 +1989,6 @@ extern int ItemAlias_SourceToDest(unsigned char id);
 extern void *memcpy(void *dst, const void *src, size_t n);
 extern void HitMessageOverlay_Show(struct KartDriver *owner, struct KartDriver *kart, int flag);
 extern void KartSlot_RecordItemHit(struct KartDriver *kart, int kind, unsigned char cls);
-extern int JointByName_GetWorldPosition(Vec *out, struct SpriteSlot *slot, const char *name);
 }
 
 static inline KartDriver *ItemHit_GetContactKart(ItemObject *self)
@@ -2322,8 +2319,6 @@ extern "C" void KartItem_ApplyEffectToTarget(ItemObject *item, KartDriver *targe
     }
     }
 }
-#ifdef __MWERKS__
-#endif
 
 
 /* ---- ItemCollision_Check.cpp ---- */

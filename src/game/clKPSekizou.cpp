@@ -11,7 +11,7 @@ extern "C" {
 void DebugPrintf(const char *, ...);
 void Object_GetJObjPositionVec(struct clNormal3D *, Vec3f *);
 #include "game/Cull_SphereInFrustum.h"
-void Object_RenderJObjTree(struct clNormal3D *, int);
+int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 void __assert(char *, int, char *);
 void Object_SetJObjRotationY(clNormal3D *, float);
 }

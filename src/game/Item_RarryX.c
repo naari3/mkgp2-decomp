@@ -16,8 +16,7 @@ extern void SpriteSlot_InitLoop(struct SpriteSlot *slot, int id);
 #include "game/ItemAlias.h"
 extern void SpriteSlot_Container_Free(ItemObject *self);
 #include "game/DrawEffectSpawn.h"
-static inline void Item_RenderHandheldByCharacter_ByValue(ItemObject *item, Vec ofs, Vec rot, int flag, float scale) { Item_RenderHandheldByCharacter(item, &ofs, &rot, flag, scale); }
-#define Item_RenderHandheldByCharacter Item_RenderHandheldByCharacter_ByValue
+#include "game/byvalue/Item_RenderHandheldByCharacter.h"
 extern void DrawEffect_Cb_RalySmokeSpawner_4Wheel(struct DrawEffect *);
 #ifdef __MWERKS__
 struct SpriteSlot;

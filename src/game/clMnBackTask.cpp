@@ -549,11 +549,11 @@ extern "C" clMnPedalSprTask *clMnPedalSprTask_Create(int type, int layer, int id
 /* Reuse the original RTTI records through the CW cast runtime. */
 
 static inline clMnTimeLightsSpr *CastCountdownDot(clMnTaskInterface *task) {
-    return dynamic_cast<clMnTimeLightsSpr *>((clMnTaskInterface *)task);
+    return dynamic_cast<clMnTimeLightsSpr *>(task);
 }
 
 static inline clMnTimeNumSpr *CastCountdownDigit(clMnTaskInterface *task) {
-    return dynamic_cast<clMnTimeNumSpr *>((clMnTaskInterface *)task);
+    return dynamic_cast<clMnTimeNumSpr *>(task);
 }
 
 #define LOOKUP_BANNER_RES()                         \
@@ -787,7 +787,7 @@ clMnTimeSprTask::clMnTimeSprTask(int layer_, int id)
     for (i = 0; i < 15; i++) {
         l = list.get();
         lay = layer;
-        l->Add((clMnTaskInterface *)new clMnTimeLightsSpr(i, lay), 0);
+        l->Add(new clMnTimeLightsSpr(i, lay), 0);
         clMnTaskInterface *t = list->Find(i);
         if (t) {
             CastCountdownDot(t)->SetPos(x, y);
@@ -850,7 +850,7 @@ void clMnTimeSprTask::Update() {
             if (this->list->Find(id) == 0) {
                 list = this->list.get();
                 int layer = this->layer;
-                list->Add((clMnTaskInterface *)new clMnTimeNumSpr(id, layer, secs), 0);
+                list->Add(new clMnTimeNumSpr(id, layer, secs), 0);
                 clMnTaskInterface *t = this->list->Find(id);
                 if (t) {
                     CastCountdownDigit(t)->SetPos(this->x, this->y);

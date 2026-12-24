@@ -16,8 +16,7 @@ extern void DrawEffect_Cb_KartItemTrail_SpawnerSwarm(struct DrawEffect *);
 #include "game/SoundMgr_SE.h"
 extern double sin(double);
 #include "game/ItemAlias.h"
-static inline signed char ItemObject_GetGroundTypeAt_ByValue(Vec pos, float *outGroundY, int mode) { return ItemObject_GetGroundTypeAt(&pos, outGroundY, mode); }
-#define ItemObject_GetGroundTypeAt ItemObject_GetGroundTypeAt_ByValue
+#include "game/byvalue/ItemObject_GetGroundTypeAt.h"
 
 extern void Effect_DustBurst4_Update(struct DrawEffect *);
 

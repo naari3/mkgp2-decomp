@@ -96,8 +96,8 @@ extern void *__vt__15clCGameCoinBase[];
 extern void *__vt__13clCGameDKCoin[];
 extern void __dt__15clCGameCoinBaseFv();
 struct HSD_JObj *Object_GetFirstChildJObj(struct clNormal3D *o, struct HSD_JObj *target);
-void Object_RenderJObjTree(struct clNormal3D *o, int mask);
-void Object_SetColorAlphaOnly(struct clNormal3D *o, float a, int idx);
+int Object_RenderJObjTree(struct clNormal3D *self, int mode);
+void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
 void Object_SetJObjPositionVec(struct clNormal3D *o, struct Vec *v);
 void Object_SetJObjRotationY(struct clNormal3D *o, float r);
 #include "game/Terrain.h"

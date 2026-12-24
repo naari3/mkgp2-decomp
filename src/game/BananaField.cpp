@@ -9,9 +9,9 @@ extern "C" {
 
 extern void Object_SetJObjRotationX(struct clNormal3D *obj, float v);
 extern void Object_SetJObjRotationZ(struct clNormal3D *obj, float v);
-extern void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, int idx);
+extern void Object_SetColorAlphaOnly(struct clNormal3D *obj, float a, void *model);
 extern void Object_SetJObjPositionXYZ(struct clNormal3D *obj, float x, float y, float z);
-extern void Object_RenderJObjTree(struct clNormal3D *obj, int flags);
+extern int Object_RenderJObjTree(struct clNormal3D *self, int mode);
 
 void BananaField::Render() {
     Banana *b;
@@ -86,7 +86,7 @@ void *AllocArray(int size);
 void Object_SetJObjScaleXYZ(struct clNormal3D *, float, float, float);
 void Object_SetJObjRotationY(struct clNormal3D *, float);
 int clNormal3D_SetAnimLoop(struct clNormal3D *self, float frame, struct clNormal3D *source, float speed, float loopFrame, float endFrame);
-void clNormal3D_Exec(struct clNormal3D *);
+int clNormal3D_Exec(struct clNormal3D *self);
 #include "game/Terrain.h"
 /* .rodata: per-character half extents of the kart box BananaField_TestHitBox
  * tests against, then the banana model. */
