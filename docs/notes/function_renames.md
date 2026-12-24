@@ -2436,3 +2436,4 @@ callers stay void *.
 2026-12-24 (lane 1): clFlowChara.cpp declares GetTextureByIdAndLang returning const char * and TexMgr_SetTexture(struct TextManager *, const char *, ...).
 2026-12-24 (lane 1): clFlowKart_Init.c declares LObjList_ApplyForCObj(struct LObjList *) returning int, as LObjList.h.
 2026-12-24 (lane 1): PlayerData * in CoinMilage.cpp (GetCoinMilage), clFlow.cpp (PlayerData_IsCurrentCupStageCleared) and ContinueScene_private.h (PlayerData_HasReachedRound); Cave16ACtor.cpp takes CObj_GetLineBufferPtr from CObjLineBuffer.h (the CameraFrustum * cast at the call is gone).
+2026-12-24 (lane 1): BananaField.cpp's SpawnEntry { float pos[3]; int extra; } is ItemBoxSpawnEntry (types/ItemBoxSpawnEntry.h, x/y/z/flags); IsSpawnTableTerminator comes from ItemBoxSpawn.h.
