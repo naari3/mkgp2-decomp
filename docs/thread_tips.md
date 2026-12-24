@@ -6911,6 +6911,40 @@ When a guessed parameter makes the compiler load a constant twice
 the parameter, the parameter is probably not there: the card check pages'
 SlideIn(int) was that (docs/notes/function_renames.md).
 
+## A pool numbered in two passes, and four more measurements (12-24, fable thread)
+
+Measured with NamCamFlow's flags (`-inline deferred,auto -rostr`), small
+test files:
+
+- A `float` local initialised with a literal and converted afterwards
+  (`float left = 100.75f; ... (int)left - width`) keeps the load and the
+  run-time conversion; the literal written in the cast folds. The value is
+  numbered where the function is generated, in statement order.
+- A string literal under `-rostr`, a file-scope `const float`, a
+  function-local `static const float` and the int to float conversion
+  constant are numbered when their function is generated, not when it is
+  parsed. Only aggregates (arrays, structs, local initialisers) and
+  function-local statics of inline functions are written at parse time.
+- A literal bound to a `const float &` or `const unsigned int &` parameter
+  of an inline function gets a temporary in .sdata, at parse time, and is
+  read from there (`lfs f1, @N@sda21`). It never lands in .sdata2.
+- Functions defined in a class body that are emitted (virtual ones) are
+  generated ahead of the other functions, in source order.
+- `tools/own_pool.py` takes `OWN_POOL_RUN=0x...` for a unit whose object
+  reads more than one run (NamCamFlow also reads 0x806DA84C..0x806DA85C).
+
+NamCamFlow's pool shows two passes over the functions, both from the last
+to the first: first 640, 480, 320, 240, 1.0, 160, 144, 0.0, the conversion
+constant, 0.75, the string, 1.25, then the capture rectangle and everything
+else. Per function the first pass takes only some of the constants (the
+conversion constant belongs to the unit's first function and sits in the
+middle), so it is not the functions of the image: code generated ahead of
+clEzNamCam2::Update, which under `-inline deferred` means defined behind
+it, and removed by the linker. A pool whose head repeats the order of the
+functions with the common screen constants, followed by a second run with
+the special ones, is this case; the row in docs/open_work.md has the
+values. Left alone, like DrawEffectKartFx: it needs functions nobody has.
+
 ## Two points whose constants come left to right were built as locals (12-24, fable thread)
 
 clCGameMR's goal line: `new GoalSegment(MkVec(a...), MkVec(b...))` matched
