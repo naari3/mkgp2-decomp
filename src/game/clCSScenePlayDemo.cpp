@@ -320,7 +320,7 @@ unsigned char DemoRace::Tick() {
     }
     clItemBoxManager_Update(BoxManager());
     CoinSystem_TimedUpdate();
-    if (g_weatherSystem) ((WeatherSystem *)g_weatherSystem)->Update();
+    if (g_weatherSystem) g_weatherSystem->Update();
     if (this->time > 0.0f) this->time -= 1.0f;
     float duration = g_attractFadeFrames;
     float threshold = 2700.0f - duration;

@@ -51,4 +51,15 @@ int SoundMgr_Calc3DParams(unsigned int id, const void *position, unsigned char *
 }
 #endif
 
+/* Data of this unit that other units use (tools/data_header.py, from the
+ * users' own declarations). */
+#ifdef __cplusplus
+extern "C" {
+#endif
+struct WeatherSystem;
+extern struct WeatherSystem *g_weatherSystem;
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* GAME_MAPEFFECT_WEATHERSYSTEM_H */

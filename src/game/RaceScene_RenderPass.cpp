@@ -168,7 +168,6 @@ extern unsigned char g_lapChangePending;
 extern int g_totalLaps;
 extern float g_raceTimeRemaining;
 extern float g_lapBonusTimeDelta;
-extern WeatherSystem *g_weatherSystem;
 extern int g_raceFrameCounterLo2digits;
 extern int g_roundIndex;
 extern HudManager *g_raceHud;

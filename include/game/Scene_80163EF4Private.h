@@ -17,7 +17,6 @@ extern "C" {
 extern int g_raceFrameCounterLo2digits, g_finalRacePosition, g_raceResultCode;
 extern unsigned char g_raceEnded, g_rendererGateFlag, g_finalLapBannerShown, g_lapChangePending;
 extern float g_raceTimeRemaining, g_bestLapTime, g_totalRaceTime;
-extern void *g_weatherSystem;
 extern const float g_attractFadeFrames;
 extern const Vec demoZero1, demoZero2;
 extern Vec g_playDemoEye, g_playDemoInterest;

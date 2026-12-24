@@ -63,7 +63,6 @@ extern class clShadow *g_raceCamera;
 extern unsigned char g_raceEnded;
 extern float g_raceTimeRemaining;
 extern int g_reverseRoundFlag;
-extern struct WeatherSystem *g_weatherSystem;
 extern int g_pcbSlotMode;
 
 #include "game/clDrawManager.h"
@@ -621,7 +620,6 @@ void LandingGrid::Update() {
 extern "C" {
 extern unsigned char g_raceEnded, g_lakituStartAnimDone;
 extern float g_raceTimeRemaining;
-extern WeatherSystem *g_weatherSystem;
 extern const float g_jumpDistanceHudPos[14];
 
 void Vec3_Subtract(const Vec3 *, const Vec3 *, Vec3 *);

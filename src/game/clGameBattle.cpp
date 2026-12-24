@@ -174,7 +174,6 @@ extern HSD_LObj *g_vsShadowLight;
 extern KartDriver* g_playerRenderObj;
 extern clShadow* g_raceCamera;
 extern HudManager* g_raceHud;
-extern WeatherSystem* g_weatherSystem;
 extern PathManager* g_vsPathManager;
 extern PathManager* g_raceRankingPathObject;
 
@@ -488,7 +487,6 @@ void VSMode_Init(void* self_)
 #include "game/Scene_801638B4Private.h"
 #include "game/types/clScreenEffect.h"
 extern "C" {
-extern WeatherSystem *g_weatherSystem;
 extern int g_currentSceneState, g_battleLoadDone;
 extern PathManager *g_vsPathManager;
 
