@@ -7004,6 +7004,11 @@ adjacent, is the home.
   passed in, member pointer, placement left to the caller) grows .text by
   600 bytes or more and adds an extab entry: the helper is too large to
   be inlined at each site and gets emitted. Left written out.
+- KartItem.cpp `RenderObj_ItemStateMachine`: the three steering blocks
+  (`turnBank` 5, 10, 15) are NOT one inline either: the helper is emitted
+  as a function of its own (.text 1176 bytes shorter, one more extab
+  entry). Blocks that hold `ScopedTimer` objects were written out, or
+  came from a macro.
 - The round tile views of include/game/CupTileState_private.h had no
   user and one of them re-declared `g_roundTilePos` with another type;
   the header is removed.
