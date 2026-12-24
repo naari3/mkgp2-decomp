@@ -1608,6 +1608,20 @@ moved from 0x80157EA8 to 0x80157F1C.
 The local `ListNode` / `DoublyLinkedList` views of clCSSceneCardBrowse.cpp
 and its `game/types/DataBuf.h` include went with them.
 
+## TextRow.cpp is cut from clCpop.cpp (12-24, fable thread)
+
+No name changes. `TextRow::TextRow`, `TextRow::~TextRow`, `TextRow_Draw`,
+`TextRow_AddText`, `TextRow_Layout` and `TextRow_SetAlpha` (0x802170F0..
+0x802174F4) moved from `src/game/clCpop.cpp` to the new
+`src/game/TextRow.cpp`, with the five small inline helpers only they used
+(SetText, SetPos, SetAlign, PackColor, Advance) and the inline
+`TextManager::~TextManager`. The unit has clCpop.cpp's flags. Its float
+constants are literals; `src/game/autodata/sdata2_806DAEC0.c` is removed.
+BiribiriLand.cpp in the same landing: `BiribiriLand_UpdateObstacles` is now
+`inline` and defined ahead of `clCGamePC::Draw` (same name, same code), the
+unit's labels are literals and `src/game/autodata/sdata2_806D7320.c` is
+removed.
+
 ## clItemboxCheck::FindWithinRadiusXZ takes a pointer to const (12-24, fable thread)
 
 - `FindWithinRadiusXZ__14clItemboxCheckFP3Vec` ->

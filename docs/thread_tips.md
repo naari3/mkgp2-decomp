@@ -6911,6 +6911,23 @@ When a guessed parameter makes the compiler load a constant twice
 the parameter, the parameter is probably not there: the card check pages'
 SlideIn(int) was that (docs/notes/function_renames.md).
 
+## A pool run with its own 0.0 is another unit (12-24, fable thread)
+
+One object file pools each float value once. clCpop.cpp's pool was owned
+from 0x806DAED8, and the run in front of it (0, 16, 24, 0.5, 1.0 and four
+zero bytes) was read only by the six TextRow functions at the head of the
+unit's .text, while the owned part has 1.0 and 0.0 again. Two copies of a
+value and a pad to 8 in between are two objects: TextRow.cpp is a unit of
+its own, and written with literals its pool is exactly the run (the pad is
+the next object's 8-byte alignment). The pieces had been merged on
+12-04 because their pool "group" touched clCpop's. Before giving a blocked
+pool up as "literal order", check whether a value of the run comes again
+in the owned part, and whether the readers of the run are a block of
+functions at one end of the unit. A new unit needs its own block in
+tools/extab_user_renames.json (the operator new/delete and MSL renames of
+the unit it came from, and its extab keys) and `extab_padding=b""` on its
+configure.py line, or the renames are not applied and the link fails.
+
 ## Reading the source order from where the objects of two sections sit (12-24, fable thread)
 
 BiribiriLand.cpp (not `-inline deferred`: functions are generated as they
