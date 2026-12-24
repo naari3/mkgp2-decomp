@@ -254,9 +254,6 @@ extern void KartAudioChannel_SetMode(KartAudioChannel *, int);
 extern void KartAudioChannel_StopSE8a(KartAudioChannel *snd, int a);
 extern void *KartDriver_GetKartRootMtx(KartDriver *driver);
 extern void KartDriver_RenderTimed(void *, int, int);
-extern unsigned int KartEffectFadeTransit_GetLevel(KartEffectFadeTransit *);
-extern unsigned char KartEffectFadeTransit_IsActive(KartEffectFadeTransit *obj);
-extern void KartEffectFadeTransit_Tick(KartEffectFadeTransit *);
 extern void KartItemAudio_PlayHitConfirmSE(KartAudioChannel *, int);
 extern void KartItemAudio_PlayThrowConfirmSE(KartAudioChannel *, int);
 extern void KartItemAudio_StopSEByItemId(KartAudioChannel *, int);
@@ -289,7 +286,6 @@ extern void ShadowBillboard_StepSimple(clPlayCamera *, void *, int);
 extern void ShadowBillboard_Tick(clPlayCamera *, void *, int);
 extern void ShadowBillboard_TriggerSpinFlash(clPlayCamera *);
 extern void SoundCtrl_SetVolume(KartAudioChannel *snd, float v);
-extern void SpeedBoost_Apply(KartEffectFadeTransit *obj, int id, float v);
 extern void StrPcb_SetForceLevel(struct StrPcb *pcb, int v);
 extern void StrPcb_SetDamperLevel(struct StrPcb *pcb, int v);
 extern void StrPcb_SetVibrationLevel(struct StrPcb *pcb, int v);
@@ -2009,7 +2005,7 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
         this->airTime = 0.0f;
         this->movement.p->maxFallSpeed = 35.0f;
     }
-    if (KartEffectFadeTransit_IsActive(this->fade.p) == 0) {
+    if (this->fade.p->IsActive() == 0) {
         if (this->engineVolume > 0.78f) {
             this->engineVolume = this->engineVolume - 0.002f;
             if (this->engineVolume < 0.78f) {
@@ -2385,7 +2381,7 @@ void clCarObject::PerFrameStep(void *arg) { /* 0x8004C320 size:0xC44  KartItem_P
     }
     RenderObj_ItemStateMachine_Timed(this->driver.p, arg, -this->shownSteering, 0.0f);
     HSD_FObjForceLinearInterp(1);
-    KartEffectFadeTransit_Tick(this->fade.p);
+    this->fade.p->Tick();
 }
 C_REGION_BEGIN
 
@@ -2447,7 +2443,7 @@ void clCarObject::UpdateCoinBonus() { /* 0x8004CF64 size:0x244  CarObject_Update
     if (b == 1) {
         this->input.get()->SetCooldown(2);
     }
-    if (KartEffectFadeTransit_IsActive(this->fade.get()) == 0) {
+    if (this->fade.get()->IsActive() == 0) {
         if (this->boosting == 1) {
             ItemEffectBus_ClearByTable8(bus, 0x40);
             this->boosting = 0;
@@ -2904,7 +2900,7 @@ void clCarObject::ApplyInputAI(unsigned char active, float in1, float in2, float
         if (this->raceStarted == 0 && active == 1) {
             if (this->rocketStart == 1) {
                 this->movement.get()->SetTravelProgress(lbl_806D27D8);
-                SpeedBoost_Apply(this->fade.get(), 4, lbl_806D26FC);
+                this->fade.get()->Apply(4, lbl_806D26FC);
                 SoundObj_PlaySE(this->audio.get(), 6);
                 SoundObj_PlaySE_Direct(this->audio.get(), 0x54);
             } else {
@@ -2938,7 +2934,7 @@ void clCarObject::ApplyInput(float in1, float in2, float in3, unsigned char acti
         if (this->raceStarted == 0 && active == 1) {
             if (this->rocketStart == 1) {
                 this->movement.get()->SetTravelProgress(lbl_806D27D8);
-                SpeedBoost_Apply(this->fade.get(), 4, lbl_806D26FC);
+                this->fade.get()->Apply(4, lbl_806D26FC);
                 SoundObj_PlaySE(this->audio.get(), 6);
                 SoundObj_PlaySE_Direct(this->audio.get(), 0x54);
             } else {
@@ -3127,7 +3123,7 @@ void clCarObject::UpdateCamera(void *lineCam, int worldObj) { /* 0x8004EDD4 size
  * hoists the field load above the LR save, as in the target. 1.3.2 never
  * does, and the rest of this TU compiles identically under both. */
 int clCarObject::GetBoostLevel() const { /* 0x8004EFD8 size:0x24 GetBoostLevel__11clCarObjectCFv */
-    return KartEffectFadeTransit_GetLevel(fade.get());
+    return fade.get()->GetLevel();
 }
 
 float clCarObject::GetSpeedRatio() { /* 0x8004EFFC size:0x44 GetSpeedRatio__11clCarObjectFv */
@@ -3302,7 +3298,7 @@ unsigned char clCarObject::ApplyBoost(int id, float amount) { /* 0x8004F450 size
     }
     SoundObj_PlaySE(this->audio.get(), 0x5);
     SoundObj_PlaySE_Direct(this->audio.get(), 0x55);
-    SpeedBoost_Apply(this->fade.get(), id, amount);
+    this->fade.get()->Apply(id, amount);
     this->boosting = 1;
     this->engineVolume = lbl_806D26F4;
     return 1;
@@ -4336,7 +4332,7 @@ int ItemEffectDesc_OnApply_MushroomBoost(const ItemEffectDesc *desc, clCarObject
     if (ItemStateGuard_IsActive(owner->stateBlock->guard.get()) != 1) {
         SoundObj_PlaySE(owner->audio.get(), 5);
         SoundObj_PlaySE_Direct(owner->audio.get(), 0x55);
-        SpeedBoost_Apply(owner->fade.get(), 5, lbl_806D26F0);
+        owner->fade.get()->Apply(5, lbl_806D26F0);
         owner->boosting = 1;
         owner->engineVolume = lbl_806D26F4;
     }

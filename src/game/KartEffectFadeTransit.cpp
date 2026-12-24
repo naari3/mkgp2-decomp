@@ -1,0 +1,112 @@
+#include "game/KartMovement.h"
+#include "game/types/KartEffectFadeTransit.h"
+#include "game/TornadoEffect.h"
+#include "game/TransitionEffect.h"
+#include "game/MemoryManager_Alloc.h"
+
+extern "C" {
+void ShadowBillboard_SetHeightOffset(clPlayCamera *camera, float offset);
+void ShadowBillboard_BeginFadeCleanup(clPlayCamera *camera);
+void ShadowBillboard_BeginBoostScale(clPlayCamera *camera);
+extern struct clScreenEffect *g_screenEffect;
+}
+
+/* ASSUMED: a function the linker dropped. The unit's literal pool starts
+ * with 0.0f although Tick, the first function in the text, meets 1/60,
+ * 8/60 and -3 before it; so something that uses 0.0f was generated in
+ * front of Tick. Its name and exact body are not known. */
+void KartEffectFadeTransit::Reset()
+{
+    Clear();
+}
+
+void KartEffectFadeTransit::Tick()
+{
+    KartMovement *owner;
+    float limit;
+
+    if ((this->level != 0) && (this->elapsed < this->duration)) {
+        limit = 8.0f / 60.0f;
+        this->elapsed += 1.0f / 60.0f;
+        if (this->elapsed <= limit) {
+            ShadowBillboard_SetHeightOffset(
+                this->shadow,
+                -3.0f * ((limit - this->elapsed) / limit));
+        }
+        if (this->elapsed >= this->duration) {
+            ShadowBillboard_SetHeightOffset(this->shadow, 0.0f);
+            Clear();
+
+            owner = this->kart;
+            if (owner->numSpeedCurves > 0) {
+                if (owner->progress < 0.0f) {
+                    owner->progress = 0.0f;
+                }
+                owner->speedClass = 0;
+            }
+            KartBody_SetWarpTransitFlag(this->body, 0);
+            ShadowBillboard_BeginFadeCleanup(this->shadow);
+        }
+    }
+}
+
+extern "C" unsigned char KartItem_Stub_Returns0(void)
+{
+    return 0;
+}
+
+static inline void kart_set_level(KartMovement *kart, int level, float minTimer) {
+    if (level >= 0 && level < kart->numSpeedCurves) {
+        if (kart->progress < minTimer) {
+            kart->progress = minTimer;
+        }
+        kart->speedClass = level;
+    }
+}
+
+static inline struct clScreenEffect *camera_effect(void) {
+    struct clScreenEffect *mgr = g_screenEffect;
+
+    if (mgr == 0) {
+        return 0;
+    }
+    return mgr;
+}
+
+void KartEffectFadeTransit::Apply(int level, float duration) {
+    if (level != 0) {
+        this->level = level;
+        this->duration = duration;
+        this->elapsed = 0.0f;
+        this->kart->response = 0.6f;
+        kart_set_level(this->kart, this->level, 0.0f);
+        KartBody_SetWarpTransitFlag(this->body, 1);
+        ShadowBillboard_BeginBoostScale(this->shadow);
+        if (this->isPlayer == 1) {
+            CameraEffect_Apply(camera_effect(), 0.25f, 4);
+            ShadowBillboard_SetHeightOffset(this->shadow, -3.0f);
+        }
+    }
+}
+
+unsigned int KartEffectFadeTransit::GetLevel()
+{
+    return this->level;
+}
+
+unsigned char KartEffectFadeTransit::IsActive()
+{
+    return this->level != 0;
+}
+
+KartEffectFadeTransit::~KartEffectFadeTransit() {}
+
+KartEffectFadeTransit::KartEffectFadeTransit(KartMovement *kart, TornadoEffect *body, clPlayCamera *shadow,
+                                             unsigned char isPlayer)
+{
+    this->isPlayer = isPlayer;
+    this->kart = kart;
+    this->body = body;
+    this->shadow = shadow;
+    Clear();
+}

@@ -2083,3 +2083,13 @@ returned by those functions).
   ...HiraganaHandakuten, ...Katakana, ...KatakanaDakuten,
   ...KatakanaHandakuten, ...Upper, ...Lower (the same text as clFlowCard's
   g_flowCardKeys*).
+## KartEffectFadeTransit as a C++ unit with methods (lane 2, 12-24)
+
+src/game/KartEffectFadeTransit.c -> src/game/KartEffectFadeTransit.cpp.
+KartEffectFadeTransit_Tick -> Tick__21KartEffectFadeTransitFv,
+SpeedBoost_Apply -> Apply__21KartEffectFadeTransitFif,
+KartEffectFadeTransit_GetLevel -> GetLevel__21KartEffectFadeTransitFv,
+KartEffectFadeTransit_IsActive -> IsActive__21KartEffectFadeTransitFv.
+The hand-written __ct__/__dt__21KartEffectFadeTransit definitions are now
+the real constructor and destructor (same symbols). The dropped
+KartEffectFadeTransit_Reset is KartEffectFadeTransit::Reset (not linked).

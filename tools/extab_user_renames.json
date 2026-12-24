@@ -11767,13 +11767,14 @@
     "@746": "@etb_80011AF0",
     "@747": "@eti_80026B10"
   },
-  "src/game/KartEffectFadeTransit.c": {
-    "@30": "@etb_8000754C",
-    "@31": "@eti_800206E4",
-    "@70": "@eti_800206F0",
-    "@88": "@eti_800206FC",
-    "@69": "@etb_80007554",
-    "@87": "@etb_8000755C"
+  "src/game/KartEffectFadeTransit.cpp": {
+    "__dl__FPv": "MemoryManager_TimedFree",
+    "@29": "@etb_8000754C",
+    "@30": "@eti_800206E4",
+    "@69": "@eti_800206F0",
+    "@85": "@eti_800206FC",
+    "@68": "@etb_80007554",
+    "@84": "@etb_8000755C"
   },
   "src/game/sprite/Sprite.cpp": {
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
