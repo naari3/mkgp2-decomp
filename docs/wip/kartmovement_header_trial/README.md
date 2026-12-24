@@ -357,3 +357,16 @@ alias (61), Dot's arguments swapped (20), the dot in a local after the copy
 (16), Dot against the copy (61), a helper taking the normal by value with the
 scale before or after it (75), the scale as an extra constructor argument
 between x and y (53).
+
+## 12-24 06:35Z (lane 1): permuter seeded with inline Dot / ProjectScale / ProjectAdd
+
+cperm (text permuter, -sym on, no inline_max_size pragma) on the ground
+projection block and the three inline vector helpers, 3 workers for 120
+minutes from 04:33Z: about 43,600 candidates, best score 8 throughout (the
+seed's own score). No rewrite of statement order, temporaries, inline
+argument order or helper bodies moved the copy's x load (fresh f700) after
+the dot's z product (f703). The same shape, a member-by-member copy whose
+loads must be created in an order other than x, y, z, is in
+clMrrDisp2::CalcCenter (x, z, y member assigns give every register there)
+and CarBodyDamage's arm copy; see docs/thread_tips.md, "Reading the
+colouring trace", item 7.
