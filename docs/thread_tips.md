@@ -6984,6 +6984,33 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
+## Shapes with no mark: `self = this`, helper inlines, comments that name registers (12-24 17:05Z, fable thread)
+
+- **`T *self = this;` at the top of a member function** (106 in 29 files,
+  left from the time the functions were free functions taking `self`):
+  84 functions in 26 units were rewritten to use `this`, one function at
+  a time, each kept only when the object did not change. All 84 went; not
+  one of them needed the copy. The 22 left are in clCSSceneAttract.cpp,
+  NamCamFlow.cpp and DbgMenu.cpp (other lanes).
+- **Comparing objects of `-sym on` units:** leave `.line`, `.debug` and
+  their relocation sections (`.rela.line`, `.rela.debug`) out. Removing one
+  source line changes them and nothing else; my first run reported all 23
+  functions of clEzMenu.cpp and 12 of clMnBackTask.cpp as changed for that
+  reason alone.
+- **clMslDisp::Update** was the one place where a comment said the copy of
+  `this` was needed for the registers. It is not: the two coordinates read
+  into locals before the call (`float px = x; float py = y;
+  c.Show(px, py, 1.0f);`) give the target, the copy adds nothing. Passing
+  the members straight to the inline is 4 bytes off.
+- **clCGameDN's `JD_mul(a, b)`** had a comment saying it kept two squares
+  from fusing into an fmadds. Nothing fuses either way; the helper only
+  moves x * x and z * z between f1 and f2. It now carries a fakematch mark
+  with the forms tried. A comment that explains a helper by an effect is
+  worth one compile without the helper.
+- To find more: `grep -rnE "keeps? .*(register|r[0-9]+|f[0-9]+)" src/game`
+  and the `fakematch:` marks written without a parenthesis (the count of
+  `fakematch (` misses them).
+
 ## Pragmas with no mark: four that plain code or a unit flag replaces (12-24 16:35Z, fable thread)
 
 A look at every `#pragma` in src/game that has no fakematch mark above it.
