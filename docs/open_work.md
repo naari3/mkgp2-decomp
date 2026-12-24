@@ -671,7 +671,7 @@ sdata2_806DBFE0 is gone (12-24: ContinueScene.cpp owns it).
   and rodata_803F0824 (1).
 - Read by units named after one function, whose original TU is not known
   yet: sdata_806CF198 (TaMode_FrameUpdate),
-  sdata_806CF3C0 (Item_* ticks), sdata_806CFEF0 (clEnemyParam, PathRule,
+  sdata_806CFEF0 (clEnemyParam, PathRule,
   AI_GetHitCooldown). They move when those units are merged into their
   file. (rodata_8032D9C8 went to Item.c, ItemObject_Tick.c and
   ItemObject_Teresa.c on 12-24: each unit owned a part of it. sdata_806CF0D0,
@@ -679,7 +679,9 @@ sdata2_806DBFE0 is gone (12-24: ContinueScene.cpp owns it).
   since 12-24: its strings are that unit's and it lies between
   KartJointData's and clGame's .sdata. data_803FE8D8, the printer checker's
   state constants, is CardPrinterChecker_States.c's .data: the unit defines
-  all four handlers.)
+  all four handlers. sdata_806CF3C0 went to its eight item units the same
+  day without a merge, docs/thread_tips.md "Initialised small data in
+  autodata".)
 - Debug menu: rodata_8032D270 only (the class names of DbgMenu.cpp's type
   records). Everything else is defined in DbgMenu.cpp since 12-24 (fable
   thread). The names stay because "clHidaka_test99" sits between

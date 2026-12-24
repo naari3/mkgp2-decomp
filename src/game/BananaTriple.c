@@ -67,6 +67,8 @@ extern void SpriteSlot_SetScale(struct SpriteSlot *, float);
 void Item_DecayVelocityScalar(struct ItemObject *, float);
 extern unsigned char FinalLapCoinJump_CheckActiveForObject(struct KartDriver *);
 #include "game/BananaTripleDispatchPrivate.h"
+/* The unit's initialised small data (.sdata 0x806CF3C0..0x806CF3C8). */
+unsigned char g_bananaTripleSpriteAnims[] = "7897:";
 
 static void BananaTriple_OrbitBack(ItemObject *item, BananaWork *state)
 {

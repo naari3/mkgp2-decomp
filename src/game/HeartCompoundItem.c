@@ -50,11 +50,12 @@ extern void Effect_KartGlow_Update(DrawEffect *self);
 /* Where the held heart sits on the kart, and its turn (165 degrees). */
 Vec g_heartCarryOffset = { 0.0f, 1.0f, 0.0f };
 Vec g_heartCarryRot = { 0.0f, 2.8797927f, 0.0f };
-extern int g_heartCompoundAnimId;
-extern float g_heartCarryScale;
-extern float g_heartCarryPhaseStep;
-extern float g_heartCarryRollAmp;
-extern float g_heartCarryBobAmp;
+/* The unit's initialised small data (.sdata 0x806CF3C8..0x806CF3E0). */
+int g_heartCompoundAnimId = 70;
+float g_heartCarryScale = 0.5f;
+float g_heartCarryPhaseStep = 0.043633223f;
+float g_heartCarryRollAmp = 0.17453289f;
+float g_heartCarryBobAmp = 1.0f;
 
 
 void HeartCompoundItem_TickReleasePhase(ItemObject *self, ItemWorkCommon *sub) {

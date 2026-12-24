@@ -1285,9 +1285,6 @@ game/DbgMenu.cpp:
 	.sbss       start:0x806D14C0 end:0x806D14D0
 	.sdata2     start:0x806D5868 end:0x806D5920
 
-game/autodata/sdata_806CF3C0.c:
-	.sdata      start:0x806CF3C0 end:0x806CF460
-
 game/autodata/rodata_8032D270.c:
 	.rodata     start:0x8032D270 end:0x8032D370
 
@@ -1422,6 +1419,7 @@ game/BananaTriple.c:
 	.text       start:0x800E8818 end:0x800E9E94
 	.rodata     start:0x8032EFF0 end:0x8032F544
 	.data       start:0x804211B0 end:0x80421598
+	.sdata      start:0x806CF3C0 end:0x806CF3C8
 	.sdata2     start:0x806D5D90 end:0x806D5DE0
 
 game/TaruItem.c:
@@ -1487,6 +1485,7 @@ game/HeartCompoundItem.c:
 	.text       start:0x800F2620 end:0x800F2D60
 	.rodata     start:0x8032F580 end:0x8032F598
 	.data       start:0x804216F8 end:0x80421710
+	.sdata      start:0x806CF3C8 end:0x806CF3E0
 	.sdata2     start:0x806D6060 end:0x806D6088
 
 game/GabyouItemUpdate.cpp:
@@ -1641,6 +1640,7 @@ game/Item_KannsyakuDama.c:
 	extabindex  start:0x800241C4 end:0x800241E8
 	.text       start:0x80108484 end:0x801092B0
 	.data       start:0x80421B30 end:0x80421BAC
+	.sdata      start:0x806CF3E0 end:0x806CF3E8
 	.sdata2     start:0x806D6718 end:0x806D6748
 
 game/Item_PetitMonster.c:
@@ -1739,6 +1739,7 @@ game/Item_SuperStar.c:
 	extabindex  start:0x8002435C end:0x80024374
 	.text       start:0x80112BE4 end:0x80113114
 	.data       start:0x80421DA0 end:0x80421DC8
+	.sdata      start:0x806CF3E8 end:0x806CF400
 	.sdata2     start:0x806D69A8 end:0x806D69C0
 
 game/Item_HigeMissile.c:
@@ -1753,6 +1754,7 @@ game/Item_PumpShot.c:
 	.text       start:0x80113F30 end:0x80115474
 	.rodata     start:0x80332498 end:0x803324C0
 	.data       start:0x80421DC8 end:0x80421FC0
+	.sdata      start:0x806CF400 end:0x806CF428
 	.sdata2     start:0x806D6A10 end:0x806D6A68
 
 game/Item_UsaMimi.c:
@@ -1773,6 +1775,7 @@ game/Item_Tick_EiyoDrink.c:
 	extab       start:0x8000BA24 end:0x8000BA2C
 	extabindex  start:0x8002444C end:0x80024458
 	.text       start:0x801172D8 end:0x80117494
+	.sdata      start:0x806CF428 end:0x806CF440
 	.sdata2     start:0x806D6B30 end:0x806D6B38
 
 game/Item_NezumiBakudan.c:
@@ -1828,6 +1831,7 @@ game/Item_Tick_MameDrink.c:
 	extab       start:0x8000BAB4 end:0x8000BABC
 	extabindex  start:0x80024524 end:0x80024530
 	.text       start:0x8011BE4C end:0x8011C008
+	.sdata      start:0x806CF440 end:0x806CF458
 	.sbss       start:0x806D14E8 end:0x806D14F0
 	.sdata2     start:0x806D6CD0 end:0x806D6CD8
 
@@ -1865,6 +1869,7 @@ game/ResourceTable_GetFlagsByte.c:
 	.text       start:0x801223E8 end:0x80122BB0
 	.rodata     start:0x80332678 end:0x80355078
 	.data       start:0x80422208 end:0x8048DAA8
+	.sdata      start:0x806CF458 end:0x806CF460
 	.sdata2     start:0x806D6DD8 end:0x806D6E18
 
 game/MiniGame.c:

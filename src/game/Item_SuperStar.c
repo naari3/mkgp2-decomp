@@ -16,9 +16,13 @@ extern void Effect_KartOrbitSpark_Update(struct DrawEffect *);
 #include "game/DrawEffectSpawn.h"
 static inline void Mtx44_TransformVec3_ByValue(void *out, float m[4][4], Vec v) { Mtx44_TransformVec3((Vec *)out, m, &v); }
 #define Mtx44_TransformVec3 Mtx44_TransformVec3_ByValue
-extern float g_superStarRiseAccel;
-extern float g_superStarFadeHeight;
-extern float g_superStarVelDecay;
+/* The unit's initialised small data (.sdata 0x806CF3E8..0x806CF400). */
+unsigned int g_superStarSpriteClass = 0x93;
+float g_superStarHandScale = 1.5f;
+float g_superStarSparkScale = 1.5f;
+float g_superStarRiseAccel = 0.02f;
+float g_superStarFadeHeight = 1e+01f;
+float g_superStarVelDecay = 1.8000001f;
 
 void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub)
 {
@@ -103,9 +107,6 @@ static inline void SpriteSlot_SetTransform_ByValue(void *slot, Vec pos, Vec rot,
 #define SpriteSlot_SetTransform SpriteSlot_SetTransform_ByValue
 #endif
 extern void Item_SuperStar_OrbitKart(ItemObject *self, ItemWorkCommon *sub);
-extern unsigned int g_superStarSpriteClass;
-extern float g_superStarHandScale;
-extern float g_superStarSparkScale;
 SparkOffsets g_superStarHandOffsets = {
     { 0.0f, 0.5f, 0.0f }, { 0.0f, 2.6179934f, 0.0f }, { 0.0f, 3.0f, 0.0f },
 };

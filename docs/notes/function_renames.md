@@ -1628,6 +1628,18 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## The item units define their own small data (12-24, fable thread)
+
+src/game/autodata/sdata_806CF3C0.c is gone. Same names, now defined in:
+BananaTriple.c (g_bananaTripleSpriteAnims), HeartCompoundItem.c
+(g_heartCompoundAnimId, g_heartCarry*), Item_KannsyakuDama.c
+(g_kannsyakuDamaSpriteAnims), Item_SuperStar.c (g_superStar*),
+Item_PumpShot.c (g_pump*), Item_Tick_EiyoDrink.c (g_eiyoDrink*),
+Item_Tick_MameDrink.c (g_mameDrink*), ResourceTable_GetFlagsByte.c
+(gResTableCacheKey, gResTableCacheIdx). g_heartCarryBobAmp,
+g_pumpChildSpriteClass and g_mameDrinkFxScale are scalars (were 8 bytes
+with padding).
+
 ## ItemHitRegistry.c is the head of Item.c (12-24, fable thread)
 
 - src/game/ItemHitRegistry.c is gone; its three functions, g_itemHitRegistry

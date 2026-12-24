@@ -20,12 +20,13 @@ extern void Effect_BuildYawPitchScaleMtx_48(DrawEffect *, Vec *, float, float);
 static inline void Effect_BuildYawPitchScaleMtx_48_ByValue(unsigned char *e, Vec pos, float scale, float yaw) { Effect_BuildYawPitchScaleMtx_48(e, &pos, scale, yaw); }
 #define Effect_BuildYawPitchScaleMtx_48 Effect_BuildYawPitchScaleMtx_48_ByValue
 #endif
-extern int g_mameDrinkSpriteClass;
+/* The unit's initialised small data (.sdata 0x806CF440..0x806CF458). */
+int g_mameDrinkSpriteClass = 136;
+float g_mameDrinkHandYaw = 2.7925262f;
+float g_mameDrinkHandScale = 0.8f;
+float g_mameDrinkFxHeight = 2.0f;
+float g_mameDrinkFxScale = 2.0f;
 float g_mameDrinkHandHeight;
-extern float g_mameDrinkHandYaw;
-extern float g_mameDrinkHandScale;
-extern float g_mameDrinkFxHeight;
-extern float g_mameDrinkFxScale;
 
 void Item_Tick_MameDrink(ItemObject *self)
 {
