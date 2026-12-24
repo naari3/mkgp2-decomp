@@ -39,7 +39,7 @@ public:
 
 typedef struct SceneObj {
     void *vt;
-    void *obj;
+    struct clNormal3D *obj;
 } SceneObj;
 
 
@@ -484,7 +484,7 @@ public:
     virtual unsigned char Update();
     virtual void Draw();
     virtual ~clHidaka_test07();
-    void *obj;
+    clNormal3D *obj;
 public:
     clHidaka_test07() {
         clHidaka_test07 *p = this;

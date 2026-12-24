@@ -13,7 +13,7 @@ RaceContextSlot *RaceContextSlot_GetIfAlive(RaceContextSlot *slots, int index);
 int g_deguItemIndex;
 int GetAnimState(KartDriver *);
 unsigned char RenderObj_UseItem(KartDriver *, int, int);
-void *KartDriver_GetJObjRootIfReady(struct KartDriver *);
+struct clNormal3D *KartDriver_GetJObjRootIfReady(struct KartDriver *);
 float Vec3_Distance(Vec3 *, Vec3 *);
 unsigned char KartMovement_CanReceiveItem(int, int);
 unsigned char KartMovement_EquipItem(int, int);

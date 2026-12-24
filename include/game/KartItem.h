@@ -8,6 +8,7 @@ struct KartDriver;
 struct ISESlot;
 struct KartDriver;
 struct Vec;
+struct clNormal3D;
 
 #ifdef __cplusplus
 extern "C" {
@@ -15,7 +16,7 @@ extern "C" {
 
 unsigned char JObj_IsForwardDotBelowThreshold(struct KartDriver *render, struct Vec *a, struct Vec *b);
 void KartDriver_Dtor(void *, int);
-void *KartDriver_GetJObjRootIfReady(struct KartDriver *);
+struct clNormal3D *KartDriver_GetJObjRootIfReady(struct KartDriver *);
 void *KartDriver_GetJointByIdx(void *kart, int idx);
 void KartDriver_GetJointPosition(struct KartDriver *, int, struct Vec *);
 float *KartDriver_GetKartRootMtx(struct KartDriver *kart);
