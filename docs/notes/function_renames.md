@@ -1628,6 +1628,15 @@ and its `game/types/DataBuf.h` include went with them.
   and clCounterInterface have inline destructors here and the unit emits
   weak copies of their tables and destructors (dropped at link).
 
+## clFlowGpPlease.cpp owns its float pool (12-24, fable thread)
+
+- lbl_806D9E20..lbl_806D9E80 are literals in src/game/clFlowGpPlease.cpp,
+  include/game/FlowGpPleaseNodes.h and FlowGpPleaseItemInfo.h;
+  src/game/autodata/sdata2_806D9E20.c is gone (.sdata2
+  0x806D9E20..0x806D9E88 is the unit's).
+- New `unsigned char FilterAlpha(float)` at the end of
+  FlowGpPleaseNodes.h (ASSUMED name), called by clFilterNode::Draw.
+
 ## clEzTop.cpp: kEzBrakeThreshold is a literal in EzBrakePressed (12-24, fable thread)
 
 - `kEzBrakeThreshold` (named const float, data order mark) is gone.

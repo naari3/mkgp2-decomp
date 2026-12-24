@@ -6968,6 +6968,14 @@ held the slot; `bool EzBrakePressed(InputPlayer *)` defined at the end of
 the file does it without a named object. Code written out several times in
 one function is a hint of such a helper.
 
+clFlowGpPlease.cpp, a pool that was blocked on "255 before 640 and 480 in
+clFilterNode::Draw" after twenty forms of Draw: the alpha conversion
+`(unsigned char)(255.0f * value)` as an ordinary function
+(`FilterAlpha`, defined behind Draw in FlowGpPleaseNodes.h) gives the order
+with Draw's code unchanged, and tools/own_pool.py then took the whole pool
+(OWN_POOL_PADOK=1 plus `"#preserve_comment": "1"`). Before trying forms of
+the function itself, try this.
+
 Fast check: compile the file without the stand-in and print the object's
 .sdata2 as floats beside the target's (ten lines of Python over the ELF
 section); the values that moved name the helper.

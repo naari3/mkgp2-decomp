@@ -2997,9 +2997,6 @@ game/clFlowRoulette.cpp:
 	.sdata      start:0x806CFE08 end:0x806CFE30
 	.sdata2     start:0x806D9DB0 end:0x806D9E20
 
-game/autodata/sdata2_806D9E20.c:
-	.sdata2     start:0x806D9E20 end:0x806D9E88
-
 game/clFlowGpPlease.cpp:
 	extab       start:0x8001482C end:0x80014B08
 	extabindex  start:0x80027EC0 end:0x80027F44
@@ -3007,6 +3004,7 @@ game/clFlowGpPlease.cpp:
 	.rodata     start:0x8039B3F8 end:0x8039B46C
 	.data       start:0x8049B160 end:0x8049B1C0
 	.sdata      start:0x806CFE30 end:0x806CFE58
+	.sdata2     start:0x806D9E20 end:0x806D9E88
 
 game/clFlowTaPlease.cpp:
 	extab       start:0x80014B08 end:0x80014C44
