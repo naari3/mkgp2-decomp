@@ -200,7 +200,7 @@ void clMnBackTask::Update() {
 void clMnBackTask::Draw() {
     HSD_StateInvalidate(-1);
     if (this->scene.p->Ready()) {
-        LObjList_ApplyForCObj(this->lobj.p);
+        this->lobj.p->ApplyForCObj();
         this->scene.p->DebugFlush();
         Object_RenderJObjTree(this->model0.get(), 7);
         Object_RenderJObjTree(this->model1.get(), 7);

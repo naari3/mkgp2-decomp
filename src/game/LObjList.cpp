@@ -10,11 +10,11 @@ void HSD_LObjRemoveAll(struct HSD_LObj *);
 /* The head of the scene's light list (.sbss 0x806D1130). */
 struct HSD_LObj *g_sceneLights;
 
-int LObjList_ApplyForCObj(LObjList* self) {
-    if (!self->archive) return 0;
+int LObjList::ApplyForCObj() {
+    if (!this->archive) return 0;
     HSD_LObjDeleteCurrentAll(0);
     for (int i = 0; i < 8; ++i) {
-        if (self->lights[i]) HSD_LObjAddCurrent(self->lights[i]);
+        if (this->lights[i]) HSD_LObjAddCurrent(this->lights[i]);
     }
     return 1;
 }

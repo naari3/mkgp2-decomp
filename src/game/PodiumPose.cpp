@@ -606,7 +606,7 @@ void clCSPartsPlatform::Render() {
     int i;
 
     if (cam->Ready()) {
-        LObjList_ApplyForCObj(lights);
+        lights->ApplyForCObj();
         cam->DebugFlush();
         root = Archive_GetRootJObj(stage);
         front = !root ? 0 : root->child;

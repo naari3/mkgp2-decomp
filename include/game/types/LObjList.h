@@ -13,6 +13,7 @@ struct LObjList {
 #ifdef __cplusplus
     LObjList(const char *path, unsigned char chainLights);
     ~LObjList();
+    int ApplyForCObj();
 #endif
 };
 

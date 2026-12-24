@@ -2912,6 +2912,7 @@
     "__dl__FPv": "MemoryManager_TimedFree"
   },
   "src/game/clMnBackTask.cpp": {
+    "ApplyForCObj__8LObjListFv": "LObjList_ApplyForCObj",
     "__ct__Q23std42__list_deleter<PCv,Q23std14allocator<PCv>>Fv": "DoublyLinkedList_Init",
     "__RTTI__17clMnTimeLightsSpr": "global:__RTTI__17clMnTimeLightsSpr",
     "__RTTI__14clMnTimeNumSpr": "global:__RTTI__14clMnTimeNumSpr",
@@ -3276,6 +3277,7 @@
     "@418": "@eti_80024FD4"
   },
   "src/game/PodiumPose.cpp": {
+    "ApplyForCObj__8LObjListFv": "LObjList_ApplyForCObj",
     "#preserve_comment": "1",
     "__nw__FUl": "Alloc",
     "__dl__FPv": "MemoryManager_TimedFree",
@@ -5657,6 +5659,7 @@
     "@236": "@eti_8002A7D0"
   },
   "src/game/clFlowBtPlease.cpp": {
+    "ApplyForCObj__8LObjListFv": "LObjList_ApplyForCObj",
     "#preserve_comment": "1",
     "__ct__9FadeTrackFv": "RankingTween_ctor",
     "__RTTI__Q210nsMenuUtil10clMenuNode": "global:clFlowBtPlease_data_806CFE88",
@@ -7736,6 +7739,7 @@
     "@66": "@eti_8001FB50"
   },
   "src/game/clFlowChara.cpp": {
+    "ApplyForCObj__8LObjListFv": "LObjList_ApplyForCObj",
     "#preserve_comment": "1",
     "partialThresholds": "global:g_frameUnlockThresholds_Partial",
     "fullThresholds": "global:g_frameUnlockThresholds_Full",
@@ -7859,6 +7863,7 @@
     "@131": "@eti_8002AD70"
   },
   "src/game/resultscene/resultscene_nm1.cpp": {
+    "ApplyForCObj__8LObjListFv": "LObjList_ApplyForCObj",
     "SetAnimParamCached__16SpriteAnimHandleFii": "SpriteAnimParamBlock_SetAnimParamCached",
     "#preserve_comment": "1",
     "__dt__16SpriteAnimHandleFv": "SpriteAnimHandle_Destroy",
@@ -11766,6 +11771,7 @@
     "@1632": "optionText658"
   },
   "src/game/resultscene/resultscene.cpp": {
+    "ApplyForCObj__8LObjListFv": "LObjList_ApplyForCObj",
     "at__Q23std38__vector_pod<Ul,Q23std13allocator<Ul>>FUl": "PtrVec_At",
     "#preserve_comment": "1",
     "__ct__6SpriteFiUcPs": "Sprite_InitWithAnim",
@@ -12074,6 +12080,7 @@
     "@55": "@eti_80020E94"
   },
   "src/game/LObjList.cpp": {
+    "ApplyForCObj__8LObjListFv": "LObjList_ApplyForCObj",
     "@16": "@etb_80008360",
     "@17": "@eti_800212C0",
     "@38": "@etb_80008368",
