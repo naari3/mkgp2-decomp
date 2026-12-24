@@ -106,7 +106,7 @@ struct ItemStateBlock {
 };
 
 extern void *g_rankLog;
-extern unsigned char ItemStateGuard_IsActive(void *);
+extern unsigned char ItemStateGuard_IsActive(C7ItemOwners *guard);
 extern unsigned char KartMovement_CanReceiveItem(KartDriver *, int);
 struct ItemSecondaryLane;
 extern unsigned char RenderObj_UseItem(KartDriver *, unsigned char, unsigned char);
@@ -245,25 +245,24 @@ extern void ItemEffect_BossGrab(C7ItemOwners *guard, float *mtx, void *arg, int 
 extern void ItemEffect_TornadoLift(C7ItemOwners *guard, float *mtx);
 extern int ItemObject_GetWorkByte(void *itemObj, int idx);
 #include "game/ItemSelect.h"
-extern unsigned char ItemStateGuard_IsActive(void *guard);
-extern unsigned char ItemStateGuard_PruneIfDeadAndReport(void *guard);
+extern unsigned char ItemStateGuard_PruneIfDeadAndReport(C7ItemOwners *guard);
 extern void ItemStateSlotC_TryArm(void *, void *, void *, void *);
-extern void KartAudioChannel_PlayColorMatchSE(void *snd, int a, int b, float spd);
+extern void KartAudioChannel_PlayColorMatchSE(KartAudioChannel *snd, int a, int b, float spd);
 extern void KartAudioChannel_PlayJumpSE(KartAudioChannel *snd, int mode);
 extern void KartAudioChannel_SetMode(KartAudioChannel *, int);
 extern void KartAudioChannel_StopSE8a(KartAudioChannel *snd, int a);
 extern void *KartDriver_GetKartRootMtx(KartDriver *driver);
-extern void KartDriver_RenderTimed(void *, int, int);
+extern void KartDriver_RenderTimed(KartDriver *driver, int mode, int context);
 extern void KartItemAudio_PlayHitConfirmSE(KartAudioChannel *, int);
 extern void KartItemAudio_PlayThrowConfirmSE(KartAudioChannel *, int);
 extern void KartItemAudio_StopSEByItemId(KartAudioChannel *, int);
 extern int KartItem_CancelIfNotForced(KartDriver *driver);
 #include "game/KartItemRender.h"
-extern void KartItem_SetVelocity(void *, void *);
+extern void KartItem_SetVelocity(KartDriver *kart, Vec3 *vec);
 extern unsigned char KartItem_Stub_Returns0(void *obj, float t);
 extern int KartMovement_GetCurrentItemId(KartDriver *driver);
-extern void KartMovement_PhysicsStep(void *, float, float, float, int);
-extern void KartMovement_RotateByYaw(void *mv, float yaw);
+extern void KartMovement_PhysicsStep(KartMovement *mv, float steering, float throttle, float brake, int active);
+extern void KartMovement_RotateByYaw(KartMovement *mv, float yaw);
 extern void KartReaction_Front(KartDriver *);
 extern void KartReaction_Side(KartDriver *);
 extern void MediaBoard_PollCompletion(KartAudioChannel *snd, float v);
@@ -272,11 +271,11 @@ extern void MediaBoard_SendAndCheck(SpeedInitOwner *);
 extern void RankLog_OnHit(void *, int);
 extern void RankLog_OnMatchEnd(void *, int, void *, void *);
 extern void RankLog_OnPlayerDefeated(void *, int);
-extern void RenderObj_ItemStateMachine_Timed(void *, void *, float, float);
+extern void RenderObj_ItemStateMachine_Timed(KartDriver *driver, void *arg, float steering, float spin);
 extern void RenderObj_ToggleLapSegment(KartDriver *obj, int seg);
 #include "game/StrPcbDevice.h"
 extern void SetAnimSpin(KartDriver *);
-extern unsigned char ShadowAreaMgr_QueryPoint(void *mgr, float x, float y, float z);
+extern unsigned char ShadowAreaMgr_QueryPoint(class clShadowManager *mgr, float x, float y, float z);
 extern unsigned char ShadowBillboard_IsRenderReady(clPlayCamera *billboard);
 extern void ShadowBillboard_SetHoldMode(clPlayCamera *bb, int mode);
 extern void ShadowBillboard_SetHeightOffset(clPlayCamera *bb, float v);
@@ -302,12 +301,12 @@ extern void TitleStats_OnItemBoxHit(void *, int);
 extern void TitleTracker_Empty_PreFinalizeHook(unsigned int tracker, int kartSlot);
 extern void TornadoEffect_ComposeRenderMatrix(void *, void *, void *);
 #ifdef __MWERKS__
-extern void TornadoEffect_SetColorRGBLerp(void *fx, int mode, float r, float g, float b);
+extern void TornadoEffect_SetColorRGBLerp(TornadoEffect *fx, int mode, float r, float g, float b);
 #else /* the definition's order (TornadoEffect.c) */
-extern void TornadoEffect_SetColorRGBLerp(void *fx, float r, float g, float b, unsigned char now);
+extern void TornadoEffect_SetColorRGBLerp(TornadoEffect *fx, float r, float g, float b, unsigned char now);
 #define TornadoEffect_SetColorRGBLerp(fx, mode, r, g, b) TornadoEffect_SetColorRGBLerp(fx, r, g, b, mode)
 #endif
-extern void TornadoEffect_SetColorY(void *, float); /* StopCarObjectSE forwards its own float argument (f1 is left alone) */
+extern void TornadoEffect_SetColorY(TornadoEffect *fx, float y); /* StopCarObjectSE forwards its own float argument (f1 is left alone) */
 extern void TornadoEffect_SetSpinAngle(TornadoEffect *, float);
 extern void TornadoEffect_SetTargetLean(TornadoEffect *, float);
 extern void TornadoEffect_SetSecondaryVisualState(TornadoEffect *, int, int);
@@ -316,14 +315,14 @@ extern void TornadoEffect_SetModelMatrix(TornadoEffect *obj, float *m);
 extern void TornadoEffect_SetMatrixRow0_5c(TornadoEffect *obj, float x, float y, float z);
 extern void TornadoEffect_TriggerShadowArea(TornadoEffect *obj);
 extern void TornadoEffect_StartWarpTransit(TornadoEffect *);
-extern void TornadoEffect_TriggerWheelScaleAnim(void *fx, float scale);
+extern void TornadoEffect_TriggerWheelScaleAnim(TornadoEffect *fx, float scale);
 extern struct WarpDashMgr *WarpDashMgr_GetInstance(unsigned char id);
 extern void WarpZone_CalcExitPosition(struct WarpDashMgr *mgr, int zone, float *ox, float *oy, float *oz, float *yaw, float x, float y, float z);
 extern int WarpZone_FindContaining(struct WarpDashMgr *mgr, float x, float y, float z);
 extern void __unexpected();
 extern void __dt__15CollisionObjectFv(void *, int);
 /* ForwardToCarMovement_8019a6a4 forwards its own second argument to KartMovement::SetRotation (r4 is left alone) */
-extern void KartMovement_PitchUpAndLift(void *, float, float, float);
+extern void KartMovement_PitchUpAndLift(KartMovement *mv, float, float, float);
 extern void __ct__15CollisionObjectFii(void *, int, int);
 extern char *strcpy(char *, const char *);
 extern double cos(double x);
@@ -342,7 +341,7 @@ extern unsigned int g_gameMode;
 extern unsigned char g_lakituDropStarted;
 extern struct clObjCollChecker *g_objCollChecker;
 extern unsigned int g_ezTopUseMenuSystem;
-extern void *g_shadowAreaMgr;
+extern class clShadowManager *g_shadowAreaMgr;
 extern void *g_rankLog;
 extern const int lbl_806D26E0[1];
 extern const float lbl_806D26E8;
@@ -503,22 +502,9 @@ short CarObject_HandleItemEffect_data_803F75D0[14] = {
  * [106] 0x80052DBC size:0x164   global KartMovement_UpdateBoostVisualBlend
  */
 
-/* --- struct views for promoted fns --- */
 
-
-
-
-
-
-/* views for the 0x8004EFD8 small getter cluster */
-
-
-
-/* views for the 0x8004F174 StrPcb / item ops cluster */
 #include "game/types/Vec3.h"
 
-
-/* driver-side state view consumed by TryStartByCategory__14ItemStateBlockFiPv */
 
 /* item category tables inside the sSpeedCurves rodata blob
  * (+0x1b9c stride 0x14 x26, +0x1da4 stride 0x18 x11, +0x1eac stride 0xc x9,
@@ -546,14 +532,12 @@ typedef struct ItemCatEntry24 {
     char pad_0x4[0x14];                /* stride 0x18 */
 } ItemCatEntry24;
 
-/* item category sub-tables with their own labels (inside sSpeedCurves blob) */
 
 /* 8-byte pair copied out of category tables into ItemStateBlock +0xc/+0x10 */
 typedef struct IdFlagPair {
     int v[2]; /* an array, so that C++ copies the pair as one block */
 } IdFlagPair;
 
-/* CarObject aux view: Vec3 copied out by CarObject_GetWallPoint */
 
 typedef struct ItemEffectLane {
     int itemId;                        /* +0x00 (table+0x28) */
@@ -605,7 +589,6 @@ struct ItemEffectTable {
 
 
 typedef struct ItemSecondaryLane ItemSecondaryLane;
-
 
 
 /* 7-entry x 0x18 item remap descriptor table (.rodata sItemRemapTable) */
@@ -678,7 +661,6 @@ typedef struct ItemLaneRunCursor {
     float blend;                       /* 0x3c */
 } ItemLaneRunCursor;
 
-/* item object position view (world pos at +0xa0) */
 /* obstacle hit event, copied by value (0x1EC bytes) before dispatch: an
  * ItemObject, but this unit sees ItemObject without its anonymous `work`
  * union (sizeof 0xEC), so the copy needs the full-size view. */
@@ -692,18 +674,6 @@ typedef struct ObstacleHitEvent {
     };
 } ObstacleHitEvent;
 
-
-
-
-
-
-
-
-
-
-
-
-/* --- views for Trap__14ItemStateBlockFiPv / Projectile__14ItemStateBlockFiPv --- */
 
 /* trap effect table entry (stride 0x18, sTrapItems) */
 typedef struct TrapFxEntry {
@@ -726,10 +696,6 @@ typedef struct ProjFxEntry {
 } ProjFxEntry;
 
 
-/* item bus view exposing the trap scale slot at +0x28 */
-
-/* --- views for KartItem_OnKartHit --- */
-
 /* 0x1EC-byte hit event record built on the stack and dispatched virtually:
  * an ItemObject too (kind 0x08, position 0xA0); see ObstacleHitEvent. */
 typedef struct OnHitEvent {
@@ -745,19 +711,6 @@ typedef struct OnHitEvent {
 
 struct KartDriver;
 
-/* item bus view with the last-victim slot at +0x8 exposed */
-
-
-
-/* --- views for KartItem_Tick --- */
-
-
-
-
-/* frame-update view of the car object (kart slot, player flag, movement, coins) */
-
-
-/* CarObject warp/dash-zone view (0x8004D1A8) */
 
 static inline unsigned char Flags_Test(unsigned long long flags, unsigned long long mask) {
     unsigned char result;
@@ -775,7 +728,6 @@ static inline unsigned char ItemBus_TestFlags(ItemEffectBus *bus, unsigned long 
 }
 
 /* --- forward decls --- */
-struct CarObject;
 struct CarObject;
 void CarObject_FrameUpdate(struct CarObject *self, void *arg);
 #ifdef __MWERKS__
@@ -2074,8 +2026,6 @@ void clCarObject::Tick() { /* 0x8004BAAC size:0x874  KartItem_Tick */
 #pragma exceptions reset
 #undef VF
 
-/* --- views for KartItem_PerFrameStep (0x8004C320) --- */
-
 
 C_REGION_END
 #pragma cplusplus on
@@ -2647,56 +2597,69 @@ static inline void CmuRotateByAxis(CmuMtx *a, CmuMtx *b, float *t, const float *
     CmuMtxFromQuat(b, &q);
     CmuMtxMul(a, b, t, row);
 }
-/* fakematch (hand): the whole body is one always-inline function, its locals
- * are declared in reverse (bus last), the row pointer is created before the
- * matrix is filled and handed to the multiply by value, and the quaternion
- * lives in a nested inline. Every local is then a compiler temporary: they
- * get their registers in the target's order (guard r30, obj/ev/sl2 r27,
- * id r26, row r26), and the copy `row = row` between two temporaries is
- * coalesced away, which makes the compiler schedule that block a second
- * time after register allocation (the order of the seven adds).
- * natural: unknown; most likely the original is built from nested inline
- * member functions (guard update, item hit, matrix copy and operator*),
- * which yields the same temporaries. */
-#pragma push
-#pragma always_inline on
-static inline void CmuMainBody(clCarObject *self, void *arg) {
+/* RunCollisionSweep is generated here, before MainUpdate, so that its file's
+ * .text and <vector>'s (its std::vector<bool>) are created before CmuQuat.h's
+ * (MainUpdate's pending Quat_Dtor). The target generated it right after
+ * MainUpdate (its extab entry follows MainUpdate's), so the extab order is
+ * still declared (tools/extab_order.json). */
+#include "src/game/car_clCollPlayer.inc"
+/* fakematch (hand): MainUpdate expands CmuStateBody and CmuUpright only
+ * under `inline_max_size(2000)` (1600 is too small); the body is otherwise
+ * written as it reads. The registers need CmuStateBody's locals in this
+ * order (id, sl2, ev, obj, ...): an inline function's locals become
+ * temporaries in reverse declaration order, the colouring takes the highest
+ * vreg first, and the target's order is bus, slot, guard, obj, ev, sl2, id,
+ * row (docs/thread_tips.md "car.cpp generation order: one list, no
+ * contradiction"). CmuUpright keeps the row pointer created before the
+ * matrix is filled and hands it to CmuRotateByAxis by value: the copy
+ * between two temporaries is coalesced away, which makes the compiler
+ * schedule that block a second time after register allocation (the order
+ * of the seven adds).
+ * natural: unknown; the limit says CmuStateBody is one inline function of
+ * more than 1600 estimated nodes (it calls ItemEffectTable::Apply, which
+ * the target does not expand, so in the original Apply is either not inline
+ * or not visible there). */
+static inline void CmuUpright(clCarObject *self) {
+    float t[16]; CmuMtx b; CmuMtx a2;
+    KartMovement *mv = self->movement.p;
+    const float *row = a2.f;
+    a2.f[0] = mv->previous[0][0];
+    a2.f[1] = mv->previous[0][1];
+    a2.f[2] = mv->previous[0][2];
+    a2.f[3] = mv->previous[0][3];
+    a2.f[4] = mv->previous[1][0];
+    a2.f[5] = mv->previous[1][1];
+    a2.f[6] = mv->previous[1][2];
+    a2.f[7] = mv->previous[1][3];
+    a2.f[8] = mv->previous[2][0];
+    a2.f[9] = mv->previous[2][1];
+    a2.f[10] = mv->previous[2][2];
+    a2.f[11] = mv->previous[2][3];
+    a2.f[12] = mv->previous[3][0];
+    a2.f[13] = mv->previous[3][1];
+    a2.f[14] = mv->previous[3][2];
+    a2.f[15] = mv->previous[3][3];
+    if (a2.f[5] < (float)cos(0.7853981852531433)) {
+        Vec3c axis;
+        Vec3c colY;
+        Vec3c up;
+        PfsVecSet(&axis, 0.0f, 1.0f, 0.0f);
+        PfsVecSet(&up, 0.0f, 1.0f, 0.0f);
+        PfsVecSet(&colY, a2.f[4], a2.f[5], a2.f[6]);
+        CmuVecCross(&axis, &colY, &up);
+        PfsVecNormalize(&axis);
+        CmuRotateByAxis(&a2, &b, t, row, &axis);
+        self->movement.p->SetRotation(a2.f);
+    }
+}
+static inline void CmuStateBody(clCarObject *self, ItemEffectBus *bus) {
     int id;
     ItemSecondaryLane *sl2;
     int ev;
     clCarObject *obj;
     int state;
     ItemStateBlock *guard;
-    ItemSecondaryLane *slot;
-    ItemEffectBus *bus;
 
-    bus = self->driver->itemBus;
-    ItemEffectBus_SnapshotAndFullReset(bus);
-    (self)->ProcessWarp();
-    if (self->coinCount < self->driver->coins) {
-        TornadoEffect_StartWarpTransit(self->tornado.p);
-    }
-    self->coinCount = self->driver->coins;
-    self->steerInput = EffectSpeed_TickAndGet(self->steering.p);
-    self->steerInput = Saturate_Double(self->steerInput, -1.0f, 1.0f);
-    EffectSpeed_TickTimer(self->speed.p);
-    if (self->itemHitCooldown > 0 || ItemStateGuard_IsActive(self->stateBlock->guard.p) == 1) {
-        if (self->itemHitCooldown > 0) {
-            self->itemHitCooldown--;
-        }
-        ItemEffectBus_OrMask(bus, 0x0080000000000000ULL);
-    } else {
-        ItemEffectBus_ClearMask(bus, 0x0080000000000000ULL);
-    }
-    if (self->kartHitCooldown > 0) {
-        self->kartHitCooldown--;
-        ItemEffectBus_OrMask(bus, 0x0040000000000000ULL);
-    } else {
-        ItemEffectBus_ClearMask(bus, 0x0040000000000000ULL);
-    }
-    if (self->wallHitCooldown > 0) {
-        self->wallHitCooldown--;
-    }
     guard = self->stateBlock.p;
     if (guard->curItemId < 0) {
         state = 0;
@@ -2757,75 +2720,81 @@ static inline void CmuMainBody(clCarObject *self, void *arg) {
         }
         break;
     }
-    case 0: {
-        float t[16]; CmuMtx b; CmuMtx a2;
-        KartMovement *mv = self->movement.p;
-        const float *row = a2.f;
-        a2.f[0] = mv->previous[0][0];
-        a2.f[1] = mv->previous[0][1];
-        a2.f[2] = mv->previous[0][2];
-        a2.f[3] = mv->previous[0][3];
-        a2.f[4] = mv->previous[1][0];
-        a2.f[5] = mv->previous[1][1];
-        a2.f[6] = mv->previous[1][2];
-        a2.f[7] = mv->previous[1][3];
-        a2.f[8] = mv->previous[2][0];
-        a2.f[9] = mv->previous[2][1];
-        a2.f[10] = mv->previous[2][2];
-        a2.f[11] = mv->previous[2][3];
-        a2.f[12] = mv->previous[3][0];
-        a2.f[13] = mv->previous[3][1];
-        a2.f[14] = mv->previous[3][2];
-        a2.f[15] = mv->previous[3][3];
-        if (a2.f[5] < (float)cos(0.7853981852531433)) {
-            Vec3c axis;
-            Vec3c colY;
-            Vec3c up;
-            PfsVecSet(&axis, 0.0f, 1.0f, 0.0f);
-            PfsVecSet(&up, 0.0f, 1.0f, 0.0f);
-            PfsVecSet(&colY, a2.f[4], a2.f[5], a2.f[6]);
-            CmuVecCross(&axis, &colY, &up);
-            PfsVecNormalize(&axis);
-            CmuRotateByAxis(&a2, &b, t, row, &axis);
-
-            self->movement.p->SetRotation(a2.f);
-
-        }
+    case 0:
+        CmuUpright(self);
         break;
-    }
     default:
         ((void (*)(const char *, ...))DebugPrintf)((const char *)"clCarObject::clBodyDamageEffector result is error\n");
         break;
     }
-    (self->effectTable.p)->TickLanes();
+}
+/* MainUpdate's own table is the hand-written one (exceptions off inside the
+ * body); Quat_Dtor, generated after it when the next definition starts, gets
+ * its compiler entry because exceptions are on again there. */
+#pragma push
+#pragma inline_max_size(2000)
+void clCarObject::MainUpdate(void *arg) { /* 0x8004D404 size:0xAC8  CarObject_MainUpdate */
+#pragma exceptions off
+    ItemEffectBus *bus;
+    ItemSecondaryLane *slot;
+
+    bus = this->driver->itemBus;
+    ItemEffectBus_SnapshotAndFullReset(bus);
+    this->ProcessWarp();
+    if (this->coinCount < this->driver->coins) {
+        TornadoEffect_StartWarpTransit(this->tornado.p);
+    }
+    this->coinCount = this->driver->coins;
+    this->steerInput = EffectSpeed_TickAndGet(this->steering.p);
+    this->steerInput = Saturate_Double(this->steerInput, -1.0f, 1.0f);
+    EffectSpeed_TickTimer(this->speed.p);
+    if (this->itemHitCooldown > 0 || ItemStateGuard_IsActive(this->stateBlock->guard.p) == 1) {
+        if (this->itemHitCooldown > 0) {
+            this->itemHitCooldown--;
+        }
+        ItemEffectBus_OrMask(bus, 0x0080000000000000ULL);
+    } else {
+        ItemEffectBus_ClearMask(bus, 0x0080000000000000ULL);
+    }
+    if (this->kartHitCooldown > 0) {
+        this->kartHitCooldown--;
+        ItemEffectBus_OrMask(bus, 0x0040000000000000ULL);
+    } else {
+        ItemEffectBus_ClearMask(bus, 0x0040000000000000ULL);
+    }
+    if (this->wallHitCooldown > 0) {
+        this->wallHitCooldown--;
+    }
+    CmuStateBody(this, bus);
+    (this->effectTable.p)->TickLanes();
     {
-        slot = self->secondary.p;
+        slot = this->secondary.p;
         CmuSlotTick(slot);
     }
-    (self)->UpdateCoinBonus();
-    self->input.p->PushSample(0, self->steerInput, self->accelInput, self->brakeInput);
-    self->input.p->TickAndDetectAndClear();
-    if (self->raceStarted == 1) {
-        if (self->input.p->GetDetectedFlag() == 1) {
-            if ((self->driver->itemBus->mask & 0x0000000000800000ULL) == 0) {
-                SoundObj_PlaySE(self->audio.p, 1);
-                if (self->movement.p->TryJump(1.0f) != 0) {
+    this->UpdateCoinBonus();
+    this->input.p->PushSample(0, this->steerInput, this->accelInput, this->brakeInput);
+    this->input.p->TickAndDetectAndClear();
+    if (this->raceStarted == 1) {
+        if (this->input.p->GetDetectedFlag() == 1) {
+            if ((this->driver->itemBus->mask & 0x0000000000800000ULL) == 0) {
+                SoundObj_PlaySE(this->audio.p, 1);
+                if (this->movement.p->TryJump(1.0f) != 0) {
                     void *t = SINGLETON_INSTANCE(g_rankLog); /* title stats singleton */
                     if (t != 0) {
-                        TitleStats_IncTotalRaces(t, self->kartSlot);
+                        TitleStats_IncTotalRaces(t, this->kartSlot);
                     }
-                    SoundObj_PlaySE_Direct(self->audio.p, 0x56);
-                    SetAnimSpin(self->driver.p);
-                    TornadoEffect_SuppressTireEffect(self->tornado.p);
-                    self->hopping = 1;
+                    SoundObj_PlaySE_Direct(this->audio.p, 0x56);
+                    SetAnimSpin(this->driver.p);
+                    TornadoEffect_SuppressTireEffect(this->tornado.p);
+                    this->hopping = 1;
                 }
-            } else if (self->isPlayer != 0) {
-                SoundObj_PlaySE_Direct(self->audio.p, 0x9e);
+            } else if (this->isPlayer != 0) {
+                SoundObj_PlaySE_Direct(this->audio.p, 0x9e);
             }
         }
     }
-    (self)->PerFrameStep(arg);
-    (self)->Tick();
+    this->PerFrameStep(arg);
+    this->Tick();
     InputMgr_GetPlayer(GetInputManager(), 0);
     {
         clCollPlayer *m;
@@ -2833,22 +2802,6 @@ static inline void CmuMainBody(clCarObject *self, void *arg) {
         m->RunCollisionSweep();
     }
     ItemEffectBus_TickTornadoCooldown(bus);
-}
-#pragma pop
-/* RunCollisionSweep is generated here, before MainUpdate, so that its file's
- * .text and <vector>'s (its std::vector<bool>) are created before CmuQuat.h's
- * (MainUpdate's pending Quat_Dtor). The target generated it right after
- * MainUpdate (its extab entry follows MainUpdate's), so the extab order is
- * still declared (tools/extab_order.json). */
-#include "src/game/car_clCollPlayer.inc"
-#pragma push
-#pragma always_inline on
-/* MainUpdate's own table is the hand-written one (exceptions off inside the
- * body); Quat_Dtor, generated after it when the next definition starts, gets
- * its compiler entry because exceptions are on again there. */
-void clCarObject::MainUpdate(void *arg) { /* 0x8004D404 size:0xAC8  CarObject_MainUpdate */
-#pragma exceptions off
-    CmuMainBody(this, arg);
 }
 #pragma exceptions reset
 #pragma pop
@@ -4218,13 +4171,13 @@ static inline unsigned char KartItem_PlayLandingBoostSE(clCarObject *owner) {
 
 void ItemEffectTable::TickStatus() { /* 0x80050CF0 size:0x410  TickStatus__15ItemEffectTableFv */
     ItemEffectBus *bus;
-    void *fx;
+    TornadoEffect *fx;
     unsigned char hit;
     float s;
     float c;
 
     bus = this->owner->driver->itemBus;
-    fx = this->owner->tornado.get();
+    fx = (TornadoEffect *)this->owner->tornado.get(); /* the cast to its own type keeps fx in r30 (without it fx and the bus trade r30/r31) */
     {
         unsigned long long fl = bus->mask;
         if (Flags_Test(fl, 0x200000ULL) == 1 && Flags_Test(fl, 0x4000000000000000ULL) == 1) {

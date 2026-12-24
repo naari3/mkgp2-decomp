@@ -365,7 +365,7 @@ unsigned char Terrain_FindTriangleAtPosition(TerrainStepper *stepper, float x, f
 
 /* 2D (XZ) segment intersection, 0x80036154..0x80036278. */
 
-unsigned char Math_SegmentIntersection2D(void *self, float ax, float az, float bx, float bz, float cx, float cz, float dx,
+unsigned char Math_SegmentIntersection2D(TerrainStepper *self, float ax, float az, float bx, float bz, float cx, float cz, float dx,
                                float dz, float *out)
 {
     float abx = bx - ax;
@@ -413,7 +413,7 @@ unsigned char Math_SegmentIntersection2D(void *self, float ax, float az, float b
 extern const double lbl_806D23A0;
 extern const double lbl_806D23A8;
 
-extern unsigned char Math_SegmentIntersection2D(void *self, float ax, float az, float bx, float bz, float cx,
+extern unsigned char Math_SegmentIntersection2D(TerrainStepper *self, float ax, float az, float bx, float bz, float cx,
                                                 float cz, float dx, float dz, float *out);
 
 unsigned char Terrain_WallSegmentTest(TerrainStepper *hit, TerrainCell *list, TerrainSegment *seg)

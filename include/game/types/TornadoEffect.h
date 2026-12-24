@@ -18,7 +18,7 @@ struct TornadoEffect {
     int characterId;
     unsigned char tireEffectsEnabled;
     KartDriver *driver;       /* 0x0C */
-    void *effect;             /* 0x10: DrawEffect */
+    struct DrawEffect *effect; /* 0x10 */
     void *x14;
     float wheelHeight;
     float modelMatrix[16];

@@ -1983,10 +1983,7 @@ game/clCGameDK.cpp:
 	.data       start:0x8048E318 end:0x8048E380
 	.bss        start:0x80677C58 end:0x80677C70
 	.sdata      start:0x806CF548 end:0x806CF570
-	.sdata2     start:0x806D7040 end:0x806D7048
-
-game/autodata/sdata2_806D7048.c:
-	.sdata2     start:0x806D7048 end:0x806D70C8
+	.sdata2     start:0x806D7040 end:0x806D70C8
 
 game/KartPreviewObj.cpp:
 	extab       start:0x8000C690 end:0x8000C728

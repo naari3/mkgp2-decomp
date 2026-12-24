@@ -5,6 +5,7 @@
     python3 -I tools/own_pool.py game/Terrain.c ...     # convert these units
     python3 -I tools/own_pool.py --all [--skip REGEX] [--max N]
     python3 -I tools/own_pool.py game/clFlow.cpp --lo 0x806D9880   # pool opens below the first named literal
+    OWN_POOL_EXTEND=1 python3 -I tools/own_pool.py game/clCGameDK.cpp  # the unit owns the pool's start already
 
 A unit qualifies when the pool objects its target code reads (SDA21
 relocations of build/GNLJ82/obj/<unit>.o) are read by no other unit and form
@@ -127,6 +128,9 @@ def all_addrs():
     return _ALL
 
 
+EXTEND = {}
+
+
 def load():
     sp = open(SPLITS).read()
     units = UNIT_RE.findall(sp)
@@ -167,6 +171,13 @@ def load():
     byu = collections.defaultdict(list)
     for r in runs: byu[r[0]].append(r)
     cands = {u: rs[0] for u, rs in byu.items() if u not in ('?', '*') and len(rs) == 1 and u not in own}
+    # OWN_POOL_EXTEND=1: a unit that already owns the start of its pool (a
+    # string or a conversion constant) and whose one run follows it directly
+    # takes the run too; its .sdata2 line is widened
+    if os.environ.get('OWN_POOL_EXTEND'):
+        for u, rs in byu.items():
+            if u in own and len(rs) == 1 and own[u][1] == rs[0][1]:
+                cands[u] = rs[0]; EXTEND[u] = own[u][0]
     return cands, name2addr, sizes
 
 
@@ -389,7 +400,12 @@ def add_split(unit, lo, hi):
     sp = open(SPLITS).read()
     m = re.search(r'^%s:\n((?:\t.*\n)+)' % re.escape(unit), sp, re.M)
     line = '\t%-11s start:0x%08X end:0x%08X\n' % ('.sdata2', lo, hi)
-    sp = sp[:m.end()] + line + sp[m.end():]
+    body = m.group(1)
+    if '\t.sdata2 ' in body:  # widened (OWN_POOL_EXTEND)
+        nb = re.sub(r'\t\.sdata2 .*\n', line, body)
+        sp = sp[:m.start(1)] + nb + sp[m.end(1):]
+    else:
+        sp = sp[:m.end()] + line + sp[m.end():]
     open(SPLITS, 'w').write(sp)
 
 
@@ -678,7 +694,7 @@ def convert(unit, run, name2addr, rd, renames, sizes):
         err, mapping = remap_keys(unit, old, obj, lo, hi, keys)
     if not err:
         ren2 = {mapping.get(k, k): v for k, v in keys.items() if mapping.get(k, k) is not None}
-        err = check(unit, obj, lo, hi, name2addr, rd, ren2)
+        err = check(unit, obj, EXTEND.get(unit, lo), hi, name2addr, rd, ren2)
         if err == 'PAD8': err, pad8 = None, True
     maps2 = {}
     for u2 in others:
@@ -690,7 +706,7 @@ def convert(unit, run, name2addr, rd, renames, sizes):
     if not err:
         err = carve(lo, hi, af, arange, name2addr, pad8)
         if not err:
-            add_split(unit, lo, hi)
+            add_split(unit, EXTEND.get(unit, lo), hi)
             write_keys(unit, mapping)
             for u2, m2 in maps2.items(): write_keys(u2, m2)
             drop_extern_renames(unit, lo, hi)

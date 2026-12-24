@@ -6849,6 +6849,79 @@ have the same shape (the static initializer behind a header destructor).
   tools/extab_user_renames.json like the eight units that had it, or the
   linker keeps a second copy (seen as 0x18 extra bytes of `.text`).
 
+## A pointer read twice with nothing stored between: two inline accessors (12-24)
+
+clEnemyThink::Collide was held by `#pragma opt_common_subs off`. All the
+pragma bought was one instruction: the target reads `driver->itemBus`
+again for the store that follows two flag tests, with the driver pointer
+itself still shared (`lwz r5, 0x304(r7)`). No store or call lies between
+the two reads, so the natural `drv->itemBus` twice (or `driver.p->itemBus`
+twice) shares the bus pointer too. What gives the target is the bus reached
+through two inline functions, both times:
+
+    static inline KartDriver *ThinkDriver(clEnemyThink *t) { return (KartDriver *)t->driver.p; }
+    static inline ItemEffectBus *DriverItemBus(KartDriver *k) { return k->itemBus; }
+    ... DriverItemBus(ThinkDriver(self))->mask ...
+    DriverItemBus(ThinkDriver(self))->nextTarget = other;
+
+One accessor is not enough (either one alone, or one doing both reads,
+shares everything). Same "one round" behaviour as the loop note below: the
+inner calls' results are merged, the outer reads were different expressions
+when the compiler looked. Sign: a second-level pointer (`a->b->c`) whose
+middle link is loaded again while the first link stays in its register, and
+no store, call or volatile between. Worth trying on marks that keep a value
+"live" or read it "a second time" through a volatile.
+
+## Offsets not moved out of a loop: the base is assigned inside it (12-24)
+
+clCSSceneCardBrowse::DrawTimeAttackData was held by `#pragma
+opt_loop_invariants off`: with `bx = 80.0f + x; by = 238.0f + y;` in front
+of the column loop the compiler moves every `by - 52.0f`, `15.0f + by` out
+into saved float registers, and the target does not. The target does have
+the two sums in front of the loop, though. Both are true when the sums are
+written inside the loop:
+
+    for (i = 0; i < 4; i++) {
+        px = 60.0f + (120.0f * (float)i + (80.0f + x));
+        by = 238.0f + y;
+        ...                      /* by - 52.0f stays in the loop */
+
+`238.0f + y` is invariant and is moved out; `by` itself is assigned in the
+loop, so nothing computed from it is. One round only: what was moved is not
+looked at again. Signs in the target: a sum of a parameter and a constant
+in front of a loop, its uses plus or minus constants recomputed in every
+pass, and the parameter's saved register reused for something else inside
+the loop (x and y are dead there). The order of the two statements sets
+the registers (px first: 0 lines; by first: 21 lines, x and y move).
+
+## Two constants compared in registers: loops that run once (12-24)
+
+RainScreen::Draw was held by `#pragma opt_propagation off` because the
+target loads two zeros and compares them (`li r0,0 ... li r4,0; cmpw r4,r0;
+bne`). Those are two loop counters. The class has `dobjs[1]`, and the
+source loops over the layers twice:
+
+    for (int i = 0; i < 1; i++) {
+        if (dobjs[i] != 0) {
+            for (int j = 0; j < 1; j++) {
+                if (j == i) HSD_DObjClearFlags(dobjs[j], 1);
+                else HSD_DObjSetFlags(dobjs[j], 1);
+            }
+            ... position, scale, render ...
+        }
+    }
+
+The loops are removed (one pass each), but the counters are not constants
+to the propagator, so `j == i` stays a register compare. Signs: an array of
+one element (or a count the constructor compares with `i < 1`), a compare
+of two freshly loaded equal constants, a null test that skips more than the
+statement it seems to guard. The order of the operands matters (`i == j`
+swaps the compare), and so does writing the test in place: through an inline
+taking `j != i` the function is one instruction longer.
+
+The other "pragma" marks that say "the target does not come out without it"
+are worth reading for the same thing before trying statement orders.
+
 ## One local reassigned, read through a reference: "all but the last copy differ" (12-24)
 
 FlowPanel::SetPos and ::Open place three texts and three icons from
@@ -8927,6 +9000,20 @@ Compare with `objdump -dr` of `build/GNLJ82/obj/<unit>.o` (target) against
   r29/r30. Where the target reuses the dead local's register (Start's 0x28
   T02 branch, both Advance calls), a fresh uncast local
   `FlowSceneList *list = self->seq.get();` takes that register.
+- CardCreate_Page.cpp SwitchTest_Page, `opt_propagation off` mark (lane 2,
+  12-24, after the fable thread's note): without the pragma, 34 lines off.
+  Dropping `ac` and dividing `phase` in place (`phase = phase / 64;`, the
+  prints use phase) gets 28, with every register right: what is left is
+  the three `/ 64` (srawi/addze), which the target computes right after the
+  clamps and ours computes inside `if (self->text != 0)` at each first use.
+  No better: a separate `ac` local (38), `/=` (42), the clamp in a `?:`
+  (60), fresh block locals (32), steer divided at its subtraction (36), the
+  divisions in a `do {} while (0)` (28), an early `goto` past the text
+  block (36).
+- car.cpp ItemEffectTable::TickStatus (lane 2, 12-24): the `void *fx`
+  local typed `TornadoEffect *` swaps fx and the bus (r30/r31); with
+  `fx = (TornadoEffect *)this->owner->tornado.get();`, a cast to its own
+  type as in clMnCardT0, it matches.
 
 ## car.cpp under -sym on (12-23 night, lane 1)
 
@@ -9095,15 +9182,46 @@ per function, objdump labels a multi-section object wrongly):
   ApplyBoost (45) is generated much later. An inline helper with
   ApplyBoost's body, defined before the include and called by Handle,
   GenericHandler and ApplyBoost, gives both handlers the target's calls.
-- Blocker: MainUpdate. Its fakematch (CmuMainBody under `always_inline`)
-  expands every inline function in reach, so ItemEffectTable::Apply and
-  TickLanes go into MainUpdate (the target calls them). With
+- Blocker (before 04:00Z): MainUpdate. Its old fakematch (CmuMainBody under
+  `always_inline`) expanded every inline function in reach, so
+  ItemEffectTable::Apply and TickLanes went into MainUpdate (the target
+  calls them). With
   `inline_max_size` in place of `always_inline` CmuMainBody is expanded at
   20000 and up, and Apply with it. So the order can only move after
   MainUpdate is written naturally, which is also what the three
   hand-written extab entries (ApplyImpact, Tick, MainUpdate: their Vec3c /
   CmuQuat locals) wait for. Until then the extab_order and data order
   tables and the pool stay as they are.
+- MainUpdate without `always_inline` (12-24 04:00Z, on main): MainUpdate is
+  an ordinary member function again; it expands two inline helpers,
+  CmuStateBody (the guard update and the switch on its result, locals
+  declared id, sl2, ev, obj, state, guard) and CmuUpright (the `case 0`
+  block, locals t, b, a2; axis, colY, up; the old CmuRotateByAxis with
+  the row pointer by value), under `#pragma inline_max_size(2000)` (1600
+  is too small; the mark stays for that knob). How the order was found,
+  from the colouring trace (`python3 tools/mwtrace.py UNIT FN --only
+  COLOR,VREG`; mwt.py in /mnt/project-files/lane1/car_genorder/ compiles
+  a copy outside the tree): a node takes the lowest register already in
+  use that none of its neighbours holds, nodes are coloured from the
+  highest vreg down, and an inline function's locals become temporaries in
+  reverse declaration order, above all named locals. The target colours
+  bus, slot, guard, obj, ev, sl2, id, row, so ev and sl2 must come after
+  obj (r27 already in use) and before id (r26 not yet): id, sl2, ev and
+  obj are locals of one inline function. With smaller helpers (guard
+  update and guard clear only) everything but ev/sl2 matched.
+- The new MainUpdate with the reworked file (Apply inline in car_items.inc,
+  /mnt/project-files/lane1/car_genorder/): the order up to MainUpdate is the
+  target's, but CmuStateBody is no longer expanded. The inline trace
+  (MWCC_TRACE_INLINE, inlt.py in the same folder) gives the reason:
+  ItemEffectTable::Apply is a 0x20-byte wrapper, but its estimate counts
+  SelectAndDispatch and everything below it, 1975 (515 against 512 in
+  ApplyIncomingItem, so it is generated behind it, as in the target);
+  CmuStateBody calls it, so its estimate is 3749. Any limit that expands
+  CmuStateBody also expands Apply (checked at 4000, 8000, 20000), and
+  defining CmuStateBody before Apply's body changes nothing (the estimate is
+  taken when the call is checked). So in the original either the code that
+  calls Apply is not in one inline function with id, sl2, ev and obj, or
+  Apply is not an inline function visible there. Open.
 
 ## Owner headers typed, and the ones left void * (lane 2, 12-24)
 

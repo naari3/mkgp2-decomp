@@ -48,18 +48,11 @@ extern "C" {
 }
 
 #include "game/types/C7ItemOwners.h"
+#include "game/types/clDamageAction.h"
 
 namespace nsCarBodyDamage {
 
-/* Init and Tick are pure, so the base table (0x803F7738) has zero slots. */
-class clDamageAction {
-public:
-    virtual void Init() = 0;
-    virtual bool Tick() = 0;
-    virtual ~clDamageAction() {}
-    void SetKartPos(float x, float y, float z);
-    C7ItemOwners *owner;
-};
+inline clDamageAction::~clDamageAction() {}
 
 /* Spin (tractor beam). */
 class clTractorBeamDamage : public clDamageAction {
