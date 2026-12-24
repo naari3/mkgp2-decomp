@@ -732,7 +732,15 @@ s32 AmCoin_ApplyConfigBytes(CoinConfig* dst, u8* src) {
            u8, const u8 or enum-typed local, `CoinTable + i`, a `u8 *` local
            to the member, an inline getter taking the index or the config.
            A getter for the member used in the test and the index loads it
-           twice (49 lines). */
+           twice (49 lines). A block local for the test and the index also
+           matches when its initializer has a conversion node of its own:
+           `u32 s = (u8)tmp.coinSetting;` or `u32 s = tmp.coinSetting & 0xFF;`
+           (const or not). Without the node (`const u32 s = tmp.coinSetting`,
+           unsigned long, u16, an enum type, `(u32)`, unary plus) 11 lines;
+           `const s32 s = (u8)...` 1 line. So what the target needs is a
+           read the frontend does not take for the member itself. The
+           whole test and lookup as an inline helper on `&tmp` (with or
+           without the setting passed in) is 11 lines again. */
         t = &CoinTable[*(u8 *)&tmp.coinSetting];
         tmp.coinMul[0] = t->mul0;
         if (tmp.separate == 0 && t->perCredit != 1) {
