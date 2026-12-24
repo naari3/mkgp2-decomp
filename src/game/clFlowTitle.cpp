@@ -43,7 +43,7 @@ static inline void CreateInputState() {
 }
 
 extern "C" {
-extern unsigned char g_noCreditAtTitle;
+#include "game/CreditMgr.h"
 extern unsigned char g_flowTitleActive;
 extern unsigned char g_playConfirmed;
 #include "game/clFlow.h"
