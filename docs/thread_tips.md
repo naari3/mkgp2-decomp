@@ -6984,7 +6984,7 @@ other shared autodata block: find the units whose .text lies between the
 .text of the pool's two neighbours; one with no .sdata2, or whose pool is
 adjacent, is the home.
 
-## A pointer local keeps a float in memory where `&x` does not (12-24 20:35Z, fable thread)
+## A pointer local keeps a float in memory where `&x` does not (12-24 20:28Z, fable thread)
 
 - EffectSteering.c, clActionDelay::Step: the target stores 0.0f to the
   stack, lets the inlined `ESRing::Pop(float *out)` store the sample
