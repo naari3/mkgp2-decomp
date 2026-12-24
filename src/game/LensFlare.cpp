@@ -9,6 +9,7 @@
 
 #include "game/miyazakishare/DListUtil.h"
 #include "game/Scene3D.h"
+#include "game/CObjLineBuffer.h"
 #include "game/types/Vec3f.h"
 
 #include "game/types/HSD_JObj.h"
@@ -43,7 +44,6 @@ void Object_SetJObjPositionXYZ(struct clNormal3D *, float, float, float);
 void Object_RenderJObjTree(struct clNormal3D *, int);
 void Object_SetJObjRotationZ(struct clNormal3D *, float);
 struct clCamera *GetCourseScene3D(void);
-CameraFrustum *CObj_GetLineBufferPtr(void *);
 void PSMTXMultVec(void *, Vec3f *, Vec3f *);
 void Vec3_Subtract(Vec3f *, Vec3f *, Vec3f *);
 double atan2(double, double);
