@@ -69,8 +69,9 @@ how each number is counted: `docs/notes/restoration.md`). Rules: `AGENTS.md`,
   "clCSSceneAttract with real std::list"), KartMovement (extab order; a trial without the size knob has text and
   extab order right and only PhysicsStep 8 words off,
   `docs/wip/kartmovement_header_trial/README.md`),
-  car.cpp (data and extab order: one consistent generation order, blocked by
-  MainUpdate's always_inline fakematch, thread_tips "car.cpp generation
+  car.cpp (data and extab order: one consistent generation order; MainUpdate
+  has no always_inline any more, but its inline CmuStateBody and an inline
+  ItemEffectTable::Apply do not go together, thread_tips "car.cpp generation
   order: one list, no contradiction"; the text order needs no table since
   12-23 night: -sym on and four files of its own, thread_tips "car.cpp
   under -sym on"; since 12-23 the unit is car.cpp
