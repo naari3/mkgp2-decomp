@@ -9975,3 +9975,18 @@ a time against all includers. What stops a row:
 owner header where they agree. In BombItem_Active.c and ItemObject_GreenShell.c
 including Item.h moved .sdata2 (main.dol grew by 0x60) though every unit
 compiled, so those two keep their own copies for now.
+More from the later passes (12-24 morning):
+- the tool reports the typedef name: `Vec3f` and `Vec3` are typedefs of
+  `struct Vec`, so retype those rows as `struct Vec *`, never `struct Vec3f *`
+  (a different tag; include/game/Terrain.h had that mistake);
+- rows inside `#else` (host only) build nothing under MWCC, so the trial
+  keeps them without testing; type the `_ByValue` wrapper too and run
+  host_check on the unit;
+- a `(float *)&v` cast at the call goes once the declaration takes `Vec *`;
+- a declaration inside a namespace without C linkage (clMiyazaki's
+  `namespace view10 { extern "C++" { ... } }`) links through a mangled key in
+  tools/extab_user_renames.json: retyping it changes the key
+  (`InputMgr_GetPlayer__6view10FP12InputManageri`), and a `struct X;` inside
+  the namespace makes `view10::X`, so leave the forward declaration outside;
+- return types count too: about 100 copies returned `void *` where the
+  definition returns `T *` (GetInputManager alone 54).
