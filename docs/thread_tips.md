@@ -8031,6 +8031,11 @@ Remaining functions off without the pragma, then with the unit-wide flag:
 - VolumeCalibration clCab::Update, WarpDashMgr clWarpAutoRun ctor
   (scheduling 603): 1 each; no `-proc` value fixes them without breaking
   others.
+- CardData_InitDefaults epilogue (natural fall-through): 2 lines off under
+  GC/1.3..2.7 and with `-inline deferred`, `-use_lmw_stmw on`, C++, `-sym
+  on`, `-O3`, `-inline off`; 1.0..1.2.5n, 3.0a3 and `-O4,s` are far off.
+- clMiyoshiCardCreate Update `return status == 3 ? -4 : -2;`: 7 off under
+  GC/1.3.2, 2.0, 2.5, 2.6, 2.7, with `-inline noauto` and with `-sym on`.
 So these are real per-function settings (or code the compiler would only
 give with them), not a unit setting written per function as RaceVoice's
 `-inline noauto` was.
