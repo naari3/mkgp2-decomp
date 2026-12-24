@@ -97,7 +97,7 @@ extern unsigned char g_nonFirstFinishFlag;
 extern int g_pcbSlotMode;
 extern unsigned char g_playConfirmed;
 extern struct KartDriver *g_playerRenderObj;
-extern void *g_raceCamera;
+extern struct clShadow *g_raceCamera;
 extern int g_raceCounter;
 extern unsigned char g_raceEnded;
 extern unsigned char g_rendererGateFlag;
