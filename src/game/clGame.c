@@ -4707,7 +4707,30 @@ extern "C" {
 
 /* SetCourseParams and the default reset below are two copies of one
  * routine in the image; they differ in how the compiler numbered their
- * locals, which the declaration order here reproduces. */
+ * locals, which the declaration order here reproduces.
+ *
+ * Measured 12-24 (trials outside the tree, no pragma anywhere): with
+ * SetCourseParams itself declared `inline` and both callers written
+ * `SetCourseParams(CUP_MR, 0, 0, 0);` there is no second routine, and the
+ * two expanded copies come out byte for byte when
+ *  - the rank block declares `RankEntry *p; RankSlot *rank;` and then an
+ *    enum-typed local for the long round (`enum RoundLength { ROUND_SHORT,
+ *    ROUND_LONG }; RoundLength length;`, `length = ROUND_LONG;` before the
+ *    second loop, `p->b = length;` in it, both loops `i = 0; i < 5`). An
+ *    int local or the literal 1 is propagated and leaves p and the 1 in
+ *    each other's registers (53 lines); the enum local stays a variable,
+ *    which is all `opt_dead_assignments off` was doing here;
+ *  - the constructor reads the cabinet as `signed char cabinet = (signed
+ *    char)g_backupData.cabinet;` and fills with `(signed char)(cabinet -
+ *    1)`: the target sign-extends twice, and the pragma was keeping the
+ *    first extension as well.
+ * Two things are open, so nothing is changed yet. (1) An `inline`
+ * SetCourseParams is not generated out of line, and the image has it at
+ * 0x8009CBFC in the middle of this file; a plain function is not expanded
+ * by automatic inlining (also with always_inline) when it is defined
+ * after its callers. (2) With the enum local the out-of-line copy loads
+ * the 1 twice (249 instructions for 248); only the literal form above
+ * matches it. */
 static inline void SetDefaultCourseParams(void)
 {
     int i;
