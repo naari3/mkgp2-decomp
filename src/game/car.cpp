@@ -32,7 +32,7 @@ int g_carObjectCount;
 unsigned int g_carObjectList;
 int g_coinSeAlternate;
 signed char g_coinSeAlternateInit;
-unsigned int g_playerCarObject;
+clCarObject *g_playerCarObject; /* the kart constructed last (DebugOverlay_KartPhysics shows it) */
 struct clScreenEffect *g_screenEffect;
 /* The two coin pickup sounds, played in turn. */
 int g_coinAlternatingSe[2] = { 7, 8 };
@@ -75,7 +75,7 @@ void clCarObject::PlayCoinMissSE() { /* PlayCoinMissSE__11clCarObjectFv */
 
 void DebugOverlay_KartPhysicsForLocalPlayer(void) {
     if (g_playerCarObject != 0) {
-        DebugOverlay_KartPhysics(((clCarObject *)g_playerCarObject)->movement.get());
+        DebugOverlay_KartPhysics(g_playerCarObject->movement.get());
     }
 }
 #pragma exceptions reset
@@ -3012,7 +3012,7 @@ clCarObject::clCarObject(int slot, int chara, float x, float y, float z, int a18
     if ((int)g_gameMode != 1) {
         (gCarList == 0 ? (clCollPlayer *)0 : gCarList)->frame = 0;
     }
-    g_playerCarObject = (unsigned int)this;
+    g_playerCarObject = this;
 }
 #undef gCarList
 C_REGION_BEGIN
